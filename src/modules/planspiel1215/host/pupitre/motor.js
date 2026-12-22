@@ -12,7 +12,7 @@ import { KETTEN } from "../../../../lib/vernetzung/ketten.gen.js";
 import { ketteKopf, ketteStufe } from "../../../zwillingRegler/vernetzung/ketteHilfe.js";
 import { steuerungElemente, leererEntwurf, entwurfAuswerten } from "../../../tagesbericht/netzSteuerung.js";
 import { grundOk, PROJEKTE_DOMAENE } from "./regeln.js";
-import GEN from "../../lesen/pupitre.gen.json";   // fix:planspiel_ketten_einzeln_1220 : le Bereich de chaque Ablauf (GEN.ablaeufe[id].d)
+import { pupitreGen } from "../../lesen/katalogD1Schalter1222.js";   // fix:planspiel_ketten_einzeln_1220 : le Bereich de chaque Ablauf (GEN.ablaeufe[id].d) ; fix:planspiel_katalog_d1_1222 (AUS) : le pupitre d'hier
 
 export const KETTE_MAX = 4;
 export const NETZ_MAX = 3;
@@ -28,12 +28,12 @@ export function stufenAus(pult) {
 
 /** Les chaînes : [{ id, titel, glieder, lohn, stufe (commune, null = gemischt ou nicht gesetzt) }], par titre. */
 /** fix:planspiel_ketten_einzeln_1220 : un Ablauf est de Projekte d'après GEN ; inconnu de GEN = Projekte (fermé par défaut). */
-export function istProjekteAblauf(id, gen = GEN) {
+export function istProjekteAblauf(id, gen = pupitreGen()) {
   const a = gen && gen.ablaeufe && typeof gen.ablaeufe === "object" && Object.prototype.hasOwnProperty.call(gen.ablaeufe, id) ? gen.ablaeufe[id] : null;
   return !(a && typeof a === "object" && typeof a.d === "string" && a.d !== PROJEKTE_DOMAENE);
 }
 
-export function kettenZeilen(pult, ketten = KETTEN, ohneProjekte = false, einzeln = false, gen = GEN) {
+export function kettenZeilen(pult, ketten = KETTEN, ohneProjekte = false, einzeln = false, gen = pupitreGen()) {
   const stufen = stufenAus(pult);
   // fix:planspiel_max_ohne_projekte_1220 : les Abläufe du Bereich Projekte (lus dans le Steuerpult) ; clé AUS : rien de plus dans la ligne
   const projekteIds = new Set();

@@ -15,7 +15,7 @@ import { readFromKarte } from "../../../../lib/schalterKarte.js";
 import { DROLE_LABEL } from "../../../../lib/roles.js";
 import { PLANSPIEL_LEITUNG } from "../schalter.js"; import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */
 import { pupitreLesen, schluesselAus } from "../../lesen/pupitre.js";
-import GEN from "../../lesen/pupitre.gen.json";
+import { pupitreGen } from "../../lesen/katalogD1Schalter1222.js";   // fix:planspiel_katalog_d1_1222 (AUS) : le pupitre d'hier, à l'octet ; AN : D1 réassemblé
 
 /** Les RPC que le Steuerpult appelle par `tor` (toutes existent dans supabase/migrations et servent déjà un écran). */
 export const PULT_RPC = Object.freeze({
@@ -51,7 +51,7 @@ export async function pultRohLesen({ profil = null, leser = PULT_LESER } = {}) {
   ]);
   return { karte, ablaufStufen, autopilot, auftraege, netzVerlauf };
 }
-export async function pultLesen({ profil = null, leser = PULT_LESER, gen = GEN } = {}) {
+export async function pultLesen({ profil = null, leser = PULT_LESER, gen = pupitreGen() } = {}) {
   const { karte, ablaufStufen, autopilot, auftraege, netzVerlauf } = await pultRohLesen({ profil, leser });
   // P3 (moteur) : la lecture brute de la Netz-Steuerung jointe (le brouillon du Netz-Motor part d'elle) ; P1 ne la lit pas
   return { ...pupitreLesen({ gen, karte, ablaufStufen, autopilot, auftraege, netzVerlauf, namen: DROLE_LABEL }), netzVerlauf };

@@ -81,6 +81,7 @@ import { PlanZwilling as PlanHost } from "../../planHost.jsx";
 import { WochePruefenErgebnis } from "../../../../einsatzsteuerung/components/WochePruefen.jsx";
 import { execFileSync } from "node:child_process";
 import KraftstoffZwillingPanel from "../../../../zwillingRegler/verhalten/KraftstoffZwilling.jsx";
+import { ohneReiterEmoji, reiterKomplementListe } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const BASIS = "5d2a49b44b";
 const amBasis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
@@ -161,6 +162,6 @@ describe("3b-2 · les hôtes", () => {
       expect(s.split("\n").length, p).toBe(amBasis(p).split("\n").length);
       expect(s, p).toContain(marke);
     }
-    for (const p of ["src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"]) expect(lies(p), p).toBe(amBasis(p));
+    for (const p of ["src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"]) expect(ohneReiterEmoji(lies(p), p), p).toBe(amBasis(p));
   });
 });

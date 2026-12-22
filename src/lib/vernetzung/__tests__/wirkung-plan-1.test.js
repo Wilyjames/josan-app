@@ -1,7 +1,7 @@
 // ============================================================
 //  VERNETZUNG V6.plan.1–6 (17.12.2026) — le domaine plan (wirkung/plan.js), complet :
 //   ① clé vernetzung:wirkung_plan_1217 AUS → rien n'est chargé, même avec verw AN ; AN → le domaine se charge
-//   ② 271 gestes sur 131 Abläufe (41 + 59 + 51 + 50 + 70) ; tous à 1 avec leur raison sauf le rappel d'Anforderung (3) ; ids uniques
+//   ② 275 gestes sur 134 Abläufe (41 + 59 + 51 + 50 + 70, + 4 au 22.12 — C2-ROUGES p14, D1 réassemblé : 1 pas de plus dans wocheBestaetigen, 3 Abläufe du lot V6.plan.7) ; tous à 1 avec leur raison sauf le rappel d'Anforderung (3) ; ids uniques
 //   ③ couverture : chaque pas des Abläufe confiés à V6.plan.1–6 (VERNETZUNG-ZUORDNUNG.json) a son geste au KATALOG.json
 //  Rejoué en UTC et Europe/Berlin.
 // ============================================================
@@ -32,21 +32,21 @@ describe("V6.plan.1 · ① la clé du domaine", () => {
 });
 
 describe("V6.plan.1 · ② ③ gestes, plafonds, couverture", () => {
-  it("271 gestes, 131 Abläufe, plafonds 1/2/3/4 (reprise), raison sous 4 ; ids uniques ; aucun pas oublié, aucun hors catalogue", () => {
-    expect(PLAN_GESTEN.length).toBe(271);
-    expect(new Set(PLAN_GESTEN.map((g) => g.id)).size).toBe(271);
-    expect(new Set(PLAN_GESTEN.map((g) => g.ablauf)).size).toBe(131);
+  it("275 gestes, 134 Abläufe, plafonds 1/2/3/4 (reprise), raison sous 4 ; ids uniques ; aucun pas oublié, aucun hors catalogue", () => {
+    expect(PLAN_GESTEN.length).toBe(275); // C2-ROUGES p14 (22.12.2026) : D1 réassemblé (488 gestes) — 271 + 4 (plafond 1)
+    expect(new Set(PLAN_GESTEN.map((g) => g.id)).size).toBe(275);
+    expect(new Set(PLAN_GESTEN.map((g) => g.ablauf)).size).toBe(134);
     expect(PLAN_AUSLOESER.map((a) => a.id)).toEqual(["pl.anforderungen.anforderungStellen.anforderungErinnern"]);
     // V6.reprise plan.r1 : les pas à porte de module montent à ce que le code permet (r1 + r2 : 10 à 2, 23 à 3, 17 à 4) ; voir wirkung-plan-reprise.test.js
     const stufen = {}; for (const g of PLAN_GESTEN) stufen[gesteDeckel(g, {})] = (stufen[gesteDeckel(g, {})] || 0) + 1;
-    expect(stufen).toEqual({ 1: 221, 2: 10, 3: 23, 4: 17 });
+    expect(stufen).toEqual({ 1: 225, 2: 10, 3: 23, 4: 17 });
     expect(PLAN_GESTEN.filter((g) => gesteDeckel(g, {}) < 4).every((g) => g.deckelGrund)).toBe(true);
     expect(gesteGrenzeText(PLAN_GESTEN.find((g) => g.id === "pl.app.lnKlassisch.lnGeprueft"))).toBe("Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb: höchstens Stufe 1");   // V6.reprise plan.r2 : setLnState
     expect(gesteGrenzeText(PLAN_GESTEN.find((g) => g.id === "pl.app.istZeitEntscheiden.istZeitBestaetigen"))).toBe("Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb: höchstens Stufe 1");   // V6.reprise plan.r2 : setIst
     const lot = new Set(ZUORDNUNG.regler_ohne_wirkung.filter((e) => e.ablauf && /^V6\.plan\./.test(String(e.lot || ""))).map((e) => e.ablauf));
     const haben = new Set(PLAN_GESTEN.map((g) => `${g.ablauf}|${g.schritt}`));
     const soll = KATALOG.ablaeufe.filter((a) => lot.has(a.id)).flatMap((a) => a.schritte.map((s) => `${a.id}|${s.geste}`));
-    expect(lot.size).toBe(131);
+    expect(lot.size).toBe(134);
     expect(soll.filter((k) => !haben.has(k))).toEqual([]);
     expect([...haben].filter((k) => !soll.includes(k))).toEqual([]);
   });

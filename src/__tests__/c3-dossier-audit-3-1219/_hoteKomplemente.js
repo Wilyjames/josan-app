@@ -29,6 +29,9 @@ export const HOTE = Object.freeze({
       [` const postGefallen = useLeseFehler(auditQuellen(["state:chatindex", "chat:konv:a_*"])) || (dossierAudit3An() && ((qcAudit.getQueryState(["chat-abt-buero", drole || "?", michId || "?", marke]) || {}).status === "error"));${FIX} : une lecture tombée n'est pas « keine Nachricht »`, ""],
       ['tt(leerText(postGefallen, NICHT_GELESEN.nachrichten, "Von diesem Mitarbeiter liegt hier nichts Offenes."))', 'tt("Von diesem Mitarbeiter liegt hier nichts Offenes.")'],
       ['tt(leerText(postGefallen, NICHT_GELESEN.nachrichten, "Noch keine Nachricht von einem Mitarbeiter an deine Abteilung."))', 'tt("Noch keine Nachricht von einem Mitarbeiter an deine Abteilung.")'],
+      // fix:datum_jjjj_1222 (C2-CSS-RESSOURCEN P4b, ordre COORD2 22.12 : la règle TT.MM.JJJJ passe avant le gel) — l'année du jour affiché
+      [` import { jahrStelle } from "../../../lib/dates.js";   // fix:datum_jjjj_1222 (AUS : « 2-digit », hier)`, ""],
+      ["year: jahrStelle() });", 'year: "2-digit" });'],
     ].map((p) => Object.freeze(p))),
   }),
   DatencenterDossiers: Object.freeze({
@@ -43,6 +46,10 @@ export const HOTE = Object.freeze({
     datei: "src/modules/datencenter/components/DatencenterView.jsx",
     liste: Object.freeze([
       [" nichtGelesen={!dz.laedt && !!dz.quellenFehler}", ""],
+      // fix:datum_jjjj_1222 (C2-CSS-RESSOURCEN P4b, ordre COORD2 22.12) — l'année des dates de document et de l'horodatage
+      ["import { isoDay, heuteIso, jahrStelle } from", "import { isoDay, heuteIso } from"],
+      ["year: jahrStelle(), ...(fixGros2An()", 'year: "2-digit", ...(fixGros2An()'],
+      ["year: jahrStelle(), hour:", 'year: "2-digit", hour:'],
     ].map((p) => Object.freeze(p))),
   }),
   KommTeam: Object.freeze({
