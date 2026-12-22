@@ -30,6 +30,7 @@ export function kartenModell(graph, { zoom = "unternehmen", projekt = null, lich
   const je = new Map();
   for (const s of sch) { const k = zeileVon(s); if (!je.has(k)) je.set(k, []); je.get(k).push(s); }
 
+  const ernst = new Map([...je].map(([id, l]) => [id, schwere(l)]));
   const hell = (ids) => (licht ? ids.some((x) => licht.has(x)) : null);
   const kachel = (l) => ({
     id: l.length === 1 ? l[0].id : null, ids: l.map((s) => s.id), art: "schicht", zustand: schlechtester(l.map((s) => s.zustand)), zahl: l.length, zaehler: zaehlen(l),
@@ -47,8 +48,8 @@ export function kartenModell(graph, { zoom = "unternehmen", projekt = null, lich
       const passt = h.length <= maxKacheln, einzeln = passt ? h : h.slice(0, maxKacheln - 1), rest = passt ? [] : h.slice(maxKacheln - 1);
       return { iso: t.iso, kacheln: [...einzeln.map((s) => kachel([s])), ...(rest.length ? [kachel(rest)] : [])], mehr: rest.length };
     });
-    return { id, name: d ? d.name : "Ohne Projekt", art: d ? d.art : "projekt", zustand: schlechtester(l.map((s) => s.zustand)), zaehler: zaehlen(l), schichten: l.length, stunden: l.reduce((n, s) => n + minuten(s.stunden), 0) / 60, zellen, licht: licht ? licht.has(id) || hell(l.map((s) => s.id)) : null, _s: schwere(l) };
-  }).sort((a, b) => b._s - a._s || b.stunden - a.stunden || cmp(a.name, b.name)).map(({ _s, ...z }) => z);
+    return { id, name: d ? d.name : "Ohne Projekt", art: d ? d.art : "projekt", zustand: schlechtester(l.map((s) => s.zustand)), zaehler: zaehlen(l), schichten: l.length, stunden: l.reduce((n, s) => n + minuten(s.stunden), 0) / 60, zellen, licht: licht ? licht.has(id) || hell(l.map((s) => s.id)) : null };
+  }).sort((a, b) => ernst.get(b.id) - ernst.get(a.id) || b.stunden - a.stunden || cmp(a.name, b.name));
   // une ligne allumée n'est jamais cachée par la limite
   const oben = zeilen.slice(0, maxZeilen), unten = zeilen.slice(maxZeilen), gerettet = licht ? unten.filter((z) => z.licht).slice(0, 4) : [];
   const versteckt = unten.filter((z) => !gerettet.includes(z));
