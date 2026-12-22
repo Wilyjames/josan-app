@@ -55,3 +55,19 @@ Fusionne-le dans ta branche, puis pose UN fichier `src/modules/planspiel1215/hos
 `export const an = () => …ta clé exactement « an »… ; export const laden = () => import("../../<paquet>/teil.js");`
 Aucune ligne partagée à modifier. `montieren(app)` est rappelé avant chaque lecture de la ville : il doit pouvoir passer deux fois sans rien doubler. Un pied d'intérieur se pose toujours par `host/pied1221/`.
 Déjà rouges sur la base h92 dans ce conteneur (13 fichiers, pas de toi) : 7 bancs de capture (Chromium introuvable : lancer avec `executablePath: "/opt/pw-browsers/chromium"`), puls-1218, einstellen-erhalten-1219-browser, einstellen-lesbar-1219, netzverlauf-ehrlich-1219, probe-fest-1219, rundgang-recette-1221.
+
+## L'audit du Chef (posé par COORD2 le 22.12. vers 11:12Z)
+Lis `docs/plan-1217/compte2/AUDIT-CHEF-1222.md` (le texte du Chef) et `AUDIT-ZUTEILUNG-1222.md` (le découpage). Tes lignes :
+| Fenêtre | Lignes |
+|---|---|
+| K1, K2, K3 | AU-5.9, AU-5.10 (inventaire commun et comptage nominal ; K1 tient le fichier, K2 et K3 donnent leur part) |
+| K4 | AU-4.6 |
+| K5 | AU-5.16, AU-8.5, AU-8.7, AU-10.C11 |
+| K6 | AU-3.4, AU-3b.8, AU-5.7, AU-6.3 |
+| K7 | AU-3.5, AU-5.14, AU-6.9, AU-9.8 |
+| K8 | AU-4.2c (ABNAHME : « 0 bei dir » contre « 3 offen », pas d'action unique, sur h94 405f0ba69ec) |
+| K9 | AU-2.2, AU-3.2, AU-3.3, AU-5.6, AU-5.7 |
+| K10 | AU-6.20 |
+| K11 | AU-8.2 |
+| K12 | AU-3.9, AU-5.15 |
+Façon de faire (audit §7) : fusionne la dernière `reprise/c2-hotfix-h94-1222`, éprouve d'abord tes lignes dessus avec les clés de la ville AN, à 1440 et 390 ; ce qui marche : écris la preuve ; ce qui manque : corrige ce manque. La ligne PRETS nomme les points AU et la preuve (version, clés, rôle, largeur, état de départ, clics, attendu, obtenu, relecture après). Seul ABNAHME met « fait ».
