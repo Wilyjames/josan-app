@@ -43,11 +43,11 @@ function Option({ z, offen, onAuf, stadt, stand }) {
   const g = z.entscheidenBis, l = z.losgehen;
   return (
     <li data-vf-option={z.art}>
-      <button type="button" className="vf-z" data-zustand={z.zustand} aria-expanded={offen} onClick={onAuf}>
-        <Zeichen zustand={z.zustand === "dringend" ? "spaet" : z.zustand === "abgelaufen" ? "blockiert" : z.zustand === "zu_pruefen" ? "ungelesen" : "neutral"} />
+      <button type="button" className="vf-z" data-zustand={z.geregelt ? "geregelt" : z.zustand} aria-expanded={offen} onClick={onAuf}>
+        <Zeichen zustand={z.geregelt ? "ok" : z.zustand === "dringend" ? "spaet" : z.zustand === "abgelaufen" ? "blockiert" : z.zustand === "zu_pruefen" ? "ungelesen" : "neutral"} />
         <span><b>{z.titel}</b>
           <span>{g.minute == null ? "Keine Uhrzeit im Plan" : z.zustand === "abgelaufen" ? `Entscheiden ging bis ${g.text}` : `Entscheiden bis ${g.text}`}</span>
-          <span className="vf-rest">{g.minute == null ? "Grenze nicht berechenbar" : g.rest}</span></span>
+          <span className="vf-rest">{z.geregelt ? "Steht nicht mehr aus" : g.minute == null ? "Grenze nicht berechenbar" : g.rest}</span></span>
       </button>
       {offen ? <div className="vf-innen">
         <p>{z.warum}.</p>
@@ -60,6 +60,9 @@ function Option({ z, offen, onAuf, stadt, stand }) {
   );
 }
 
+/** La ligne réglée garde sa place dans l'ordre des heures. */
+const reihenMit = (l, z) => { if (!z) return l; const i = l.findIndex((x) => x.entscheidenBis.minute > z.entscheidenBis.minute); return i < 0 ? [...l, z] : [...l.slice(0, i), z, ...l.slice(i)]; };
+
 /** `nur` : le nom d'une Baustelle (fiche bau.*) ; absent : toute la ville (Überblick). */
 export function OptionenAnsicht({ stadt, nur = null }) {
   const w = useBestand(stadt.bestand), [offen, setOffen] = useState(null), [alle, setAlle] = useState(false);
@@ -68,14 +71,16 @@ export function OptionenAnsicht({ stadt, nur = null }) {
   if (w.laedt || !w.optionen) return <section className="vf">{kopf()}<Laden>Fristen werden gelesen …</Laden></section>;
   const o = w.optionen, s = w.stand, hier = (l) => (nur == null ? l : l.filter((z) => z.baustelle && z.baustelle.toLowerCase() === nur.toLowerCase()));
   const Z = hier(o.zeilen), max = nur == null ? ZEIGEN : ZEIGEN_HAUS, zeigen = alle ? Z : Z.slice(0, max), weg = hier(o.abgelaufen), ohne = hier(o.ohneUhrzeit), dringend = Z.filter((z) => z.zustand === "dringend").length;
-  const st = { ...stadt, amHaus: nur != null }, reihe = (z) => <Option key={z.id} z={z} stand={s} stadt={st} offen={offen === z.id} onAuf={() => setOffen(offen === z.id ? null : z.id)} />;
+  const st = { ...stadt, amHaus: nur != null }, reihe = (z) => <Option key={z.id} z={z} stand={s} stadt={st} offen={!!offen && offen.id === z.id} onAuf={() => setOffen(offen && offen.id === z.id ? null : z)} />;
+  // la ligne ouverte reste, même quand le geste vient de la régler : son résultat et « Rückgängig » ne disparaissent pas sous le doigt
+  const weg0 = offen && ![...o.zeilen, ...o.abgelaufen, ...o.ohneUhrzeit].some((z) => z.id === offen.id) ? { ...offen, geregelt: true } : null;
   return (
     <section className="vf" data-vf="optionen" aria-label="Was abläuft">
       {kopf(o.gelesen ? Z.length : null, `Stand ${wannText(s.jetzt, s.jetzt)}`)}
       {!o.gelesen ? <p className="vf-satz">Wochenplan: nicht gelesen. Ohne ihn gibt es hier keine Fristen.</p>
         : Z.length ? <p className="vf-satz">{dringend ? `${dringend} ${dringend === 1 ? "Lösung geht" : "Lösungen gehen"} in den nächsten 24 Stunden verloren.` : "In den nächsten 24 Stunden geht keine Lösung verloren."}</p>
           : <p className="vf-satz">{nur ? "Auf dieser Baustelle läuft gerade nichts ab." : "In den nächsten 14 Tagen läuft nichts ab."}</p>}
-      {Z.length ? <ul className="vf-liste">{zeigen.map(reihe)}</ul> : null}
+      {Z.length || weg0 ? <ul className="vf-liste">{reihenMit(zeigen, weg0).map(reihe)}</ul> : null}
       {Z.length > max ? <Gesten><Knopf art="still" onClick={() => setAlle(!alle)}>{alle ? "Weniger zeigen" : `Alle ${Z.length} zeigen`}</Knopf></Gesten> : null}
       {weg.length ? <details className="vf-mehr"><summary>Zu spät · {weg.length}</summary><p className="vf-leise">Diese Grenze ist vorbei. Hier geht es nur noch mit einer anderen Lösung.</p><ul className="vf-liste">{weg.map(reihe)}</ul></details> : null}
       {ohne.length ? <details className="vf-mehr"><summary>Ohne Uhrzeit im Plan · {ohne.length}</summary><ul className="vf-liste">{ohne.map(reihe)}</ul></details> : null}

@@ -66,7 +66,7 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
   const da = erg || plan, geht = accordAn && plan && !erg ? wasGeht(plan.schritte, { ohne: weg, zugestimmt }) : null, nimmt = geht ? geht.ids.size : plan && !erg ? plan.schritte.filter((s) => s.stand === S.bereit && !weg.includes(s.id)).length : 0;
   const offen = erg ? erg.schritte.filter((s) => ![S.erledigt, S.wartet, S.zurueck].includes(s.stand)) : [];
   const nochZurueck = erg ? erg.schritte.filter(kannZurueck).length : 0;
-  const jaZu = laeuft ? "Läuft gerade" : plan && plan.veraltet ? "Erst neu rechnen" : !nimmt ? "Kein Schritt ist bereit" : "";
+  const jaZu = laeuft ? "Läuft gerade" : plan && plan.veraltet ? "Erst neu rechnen" : !nimmt ? (accordAn && plan && plan.schritte.some((x) => x.stand === S.bereit && x.accord === "neu") ? "Erst dem geänderten Schritt zustimmen" : "Kein Schritt ist bereit") : "";
   const neuSatz = accordAn && plan && !erg ? accordSatz(plan.schritte, zugestimmt) : "";
   const accord = accordAn ? { ja: zugestimmt, runde: (plan && plan.runde) || 0, wartet: geht ? geht.wartet : new Map(), stimmen: (id) => setZugestimmt((z) => (z.includes(id) ? z.filter((x) => x !== id) : [...z, id])),
     ersetzen: (id, werte) => { const akt = plan.schritte.map((x) => (x.id === id ? { ...x.aktion, werte, basis: undefined } : { ...x.aktion, basis: x.lage })); setListe(akt); lesen(akt, seit); } } : null;
@@ -74,7 +74,7 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
   const fuss = da ? <Gesten>
     {!erg && plan.veraltet ? <Knopf art="haupt" onClick={() => (onNeuRechnen ? onNeuRechnen() : neuLesen())}>{onNeuRechnen ? "Neu rechnen" : "Mit dem Stand von jetzt prüfen"}</Knopf>
       : !erg && plan.basisFehlt && !gesehen ? <Knopf art="haupt" onClick={() => setGesehen(true)}>Liste geprüft</Knopf>
-        : !erg ? <Knopf art="haupt" gesperrt={jaZu} onClick={ja} data-hand-ja="">{laeuft ? "Läuft …" : `Ja, ${nimmt === 1 ? "diesen Schritt" : `diese ${nimmt} Schritte`} übernehmen`}</Knopf> : null}
+        : !erg ? <Knopf art="haupt" gesperrt={jaZu} onClick={ja} data-hand-ja="">{laeuft ? "Läuft …" : neuSatz && !nimmt ? "Ja, übernehmen" : `Ja, ${nimmt === 1 ? "diesen Schritt" : `diese ${nimmt} Schritte`} übernehmen`}</Knopf> : null}
     {!erg && neuSatz && onNeuRechnen ? <Knopf gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => onNeuRechnen()}>Probe neu rechnen</Knopf> : null}
     {erg && nochZurueck > 1 ? <Knopf gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => zurueck(null)}>Alles rückgängig</Knopf> : null}
     {erg && offen.length && erg.stand !== "zurueck" ? <Knopf gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => neuLesen(offen.map((s) => s.aktion))}>Offene Schritte neu prüfen</Knopf> : null}
