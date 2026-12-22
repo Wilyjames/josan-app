@@ -1,4 +1,4 @@
-# État C2-VITESSE — 22.12.2026 02:41Z UTC
+# État C2-VITESSE — 22.12.2026 03:10Z UTC
 
 ## Mission reçue
 Ordre du Chef via COORD2 : « la rapidité du serveur et de l'application ». D'abord mesurer, ensuite corriger, toujours avec des chiffres avant/après.
@@ -21,18 +21,22 @@ Suite de COORD2 (h84) : ① SQL ohne_deckel dans supabase/migrations + banc ; �
   leviers chiffrés dans VITESSE-1221.md §5.
 - Relevé VITESSE-1221.md §0–§6 (bus et branches). Outils : scripts/c2-vitesse/{zeit,teile,gross,app,abhaengig}.mjs.
 
-## EN COURS (02:41Z)
-Ordre COORD2 02:33Z : trois leviers de démarrage, chacun un paquet avec une clé de build AUS et une mesure au téléphone simulé :
-① catalogue V2 en asynchrone, puis ③ CSS-en-JS, puis ② écrans d'App.jsx en faul(). Les gardes d'épinglage sont retirées.
-- Trace Chromium (390, CPU×4, 9000 kbit, 60 ms) : le chemin critique est le **réseau**. Après le clic, on attend environ 2,5 s
-  la coque JS, téléchargée avant le clic. Ensuite geteilt-mz et geteilt-spaet (≈ 1,3 Mo gzip) ne sont demandés qu'après les
-  données : 4,4 s → 6,2 s. Le JSON V2 ne pèse que 157 Ko gzip (≈ 0,15 s).
-- Essai en cours : précharger geteilt-mz, -spaet et -ma dès le clic (`app.mjs --vorlade-klick`), 3 passages avant/après.
-- Non commis : `scripts/c2-vitesse/app.mjs`, options --profil, --trace et --vorlade-klick (branche c2/vitesse-p3-1221).
+## EN COURS (03:10Z)
+Ordre COORD2 (02:48Z), après mes mesures : **③ d'abord (P4), puis ②, puis ①**. Chaque paquet a sa clé de build AUS et une
+mesure avant/après, à froid et avec cache.
+- Mesures : à froid (CPU×4, 9000 kbit) Lage 5,5–6,8 s, limitée par le RÉSEAU (≈ 5,9 Mo gzip avant la Lage). Précharger les
+  morceaux tardifs dès le clic est PIRE (7–8 s). Avec cache (CPU×4, réseau rapide) : 3,3–4,3 s.
+- **P4 `perf:css_kritisch_1221`** (build `VITE_PERF_CSS_KRITISCH_1221`, AUS), branche `c2/vitesse-p4-1221` (base h85), pas encore commise.
+  La Lage n'emploie que ≈ 1 100 des 21 700 règles de la feuille de l'app (2,44 Mo). Sous AN, le premier écran a la feuille
+  critique (≈ 120 Ko, liste générée depuis la couverture Chromium : 16 rôles × 390/820/1280). La feuille entière (morceau à
+  part, import()) la remplace dans le MÊME <style> après le premier écran, à la première touche, ou au plus tard après 2,5 s.
+  Essai : Lage avec cache 3,5 → 3,05 s (médianes). AUS : dist identique à h85, octet pour octet (diff -rq). Banc vitest 15/15.
+- Reste pour P4 : couverture 820, preuve navigateur (styles calculés feuille critique = entière, tous rôles et largeurs),
+  mesure avant/après (froid et cache, 390/1280, 3 passages), fiche, voisins, lot_fini, PRÊT.
 
 ## RESTE (dans l'ordre)
-1. ① P4 catalogue V2 asynchrone ; ③ P5 CSS-en-JS ; ② P6 écrans d'App en faul(). Pour chacun : clé de build AUS, mesure 390/1280, bancs, PRÊT.
-2. netz_automatik_heute et zwilling_regler_lesen : non traités.
+1. P4 (③) à finir. 2. P5 (②) : écrans importés statiquement par App.jsx → faul(), et ce qui peut sortir du chemin avant la Lage
+   (Planspiel, écrans lourds). 3. P6 (①) : catalogue V2 (157 Ko gz). 4. netz_automatik_heute, zwilling_regler_lesen : non traités.
 
 ## Décisions et pourquoi
 - Correctifs serveur sous clé read_from (convention du dépôt) : clé AUS = corps d'hier à l'octet.
@@ -41,6 +45,8 @@ Ordre COORD2 02:33Z : trois leviers de démarrage, chacun un paquet avec une cl�
 - Pas de correctif app livré : aucun candidat sous clé ne montre de gain chiffré.
 
 ## Pièges connus
+- Banc app.mjs : un pgrep -f qui cherche un motif de sa propre ligne de commande s'attend lui-même : lancer directement.
+- Les comptes Mitarbeiter n'emploient pas la feuille de l'app (MaSchlank a la sienne) : couverture vide, ignorée.
 - Banc app : il faut un build pour le double, avec VITE_SUPABASE_URL_STAGING=https://bank.supabase.co (le dist de session-start vise 127.0.0.1:9 → « Verbindung fehlt »).
 - La plupart des bancs PGlite sont exclus de la suite (scripts/pglite-ausschluss-1219.json) : « No test files found » = exclu, pas rouge.
   La liste --pruefen est déjà en DÉRIVE sur la base (pas de notre fait).
