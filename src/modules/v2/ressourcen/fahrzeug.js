@@ -19,7 +19,7 @@
 //  PUR.
 // ============================================================
 import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, deckt, ueberlappt } from "./kernBruecke.js";
-import { zuteilen, gruppen } from "./zuteilung.js";
+import { zuteilen, gruppen } from "./zuteilung.js"; import { plaetzeAn, geordnet, eigenes, mehrereFahrzeuge, PLAETZE_TEXT } from "./plaetze1222.js";   // AU-6.18 : fix:v2_fahrzeug_plaetze_1222 (AUS : comme avant)
 
 export const DOMAENE_FAHRZEUG = "fahrzeug";
 
@@ -98,6 +98,7 @@ export function fahrzeugePruefen({ bedarfe = [], fahrzeuge = null, belegt = [], 
   const fz = Array.isArray(fahrzeuge) ? fahrzeuge.filter((f) => f && f.id) : [];
   const eignung = new Map(ordnung.map((b) => [b, fz.map((f) => ({ f, e: fahrzeugEignung(f, b, { belegt }) }))]));
   const zug = new Map();   // besoin → { f, sicher }
+  const mitPlaetzen = plaetzeAn(), mehr = new Map(); if (mitPlaetzen) for (const [b, l] of eignung) eignung.set(b, geordnet(l, b, belegt, ueberlappt));   // AN : le véhicule de l'équipe d'abord
   for (const gruppe of gruppen(ordnung, (a, b) => ueberlappt(a.segment, b.segment))) {
     const mitglieder = gruppe.map((i) => ordnung[i]);
     const plaetze = new Map(fz.map((f) => [f.id, 1]));
@@ -109,10 +110,14 @@ export function fahrzeugePruefen({ bedarfe = [], fahrzeuge = null, belegt = [], 
     const s2 = zuteilen(rest, stufe(false));
     for (const [fid, l] of s2) for (const b of l) zug.set(b, { f: fz.find((x) => x.id === fid), sicher: false });
   }
+  if (mitPlaetzen) for (const b of ordnung) if (!zug.has(b)) {   // AN : une équipe plus grande qu'un véhicule en prend plusieurs, un conducteur chacun
+    const weg = new Set([...zug].filter(([x]) => ueberlappt(x.segment, b.segment)).map(([, v]) => v.f.id).concat([...mehr].filter(([x, v]) => v.reicht && !v.fahrerFehlen && ueberlappt(x.segment, b.segment)).flatMap(([, v]) => v.fahrzeuge.map((k) => k.f.id))));
+    mehr.set(b, mehrereFahrzeuge(fz.filter((f) => !weg.has(f.id)).map((f) => ({ f, e: fahrzeugEignung(f, { ...b, personen: 1 }, { belegt }), own: eigenes(f, b, belegt, ueberlappt) })).filter((k) => k.e.ok), b));
+  }
   const verdikte = [], zuteilungen = [];
   for (const b of liste) {
     const gruende = [], fehlend = [];
-    let zustand;
+    let zustand; const m = mehr.get(b) || null, viele = !!(m && m.reicht && !m.fahrerFehlen && m.fahrzeuge.length);
     const fahrer = fahrerStand(b.fahrer);
     const z = zug.get(b);
     if (!Array.isArray(fahrzeuge)) {
@@ -122,6 +127,11 @@ export function fahrzeugePruefen({ bedarfe = [], fahrzeuge = null, belegt = [], 
       gruende.push({ code: "FZ_ZUGETEILT", text: `${(z.f.eigenschaften && z.f.eigenschaften.kennzeichen) || z.f.id}: ${FZ_TEXT.ZUGETEILT}`, quelle: "fahrzeuge" }, ...e.gruende);
       zustand = z.sicher ? ZUSTAND.BEREIT : ZUSTAND.ZU_BESTAETIGEN;
       zuteilungen.push({ ressourceId: z.f.id, engagementId: b.engagementId, segment: { ...b.segment }, rolle: "fahrzeug" });
+    } else if (viele) {
+      gruende.push({ code: "FZ_MEHRERE", text: PLAETZE_TEXT.MEHRERE(m.fahrzeuge.length, Math.max(1, Number(b.personen) || 1), m.fahrzeuge.map((k) => (k.f.eigenschaften && k.f.eigenschaften.kennzeichen) || k.f.id).join(", ")), quelle: "fahrzeuge" }, ...m.fahrzeuge.flatMap((k) => k.e.gruende));
+      zustand = m.sicher ? ZUSTAND.BEREIT : ZUSTAND.ZU_BESTAETIGEN;
+      if ((b.fahrer || []).filter((x) => x && x.fuehrerschein === "gueltig").length < m.fahrzeuge.length) gruende.push({ code: "FAHRER_UNSICHER", text: PLAETZE_TEXT.OFFEN, quelle: "fuehrerscheine" });
+      for (const k of m.fahrzeuge) zuteilungen.push({ ressourceId: k.f.id, engagementId: b.engagementId, segment: { ...b.segment }, rolle: "fahrzeug" });
     } else {
       const geeignet = eignung.get(b).filter((x) => x.e.ok);
       if (geeignet.length) {
@@ -132,7 +142,10 @@ export function fahrzeugePruefen({ bedarfe = [], fahrzeuge = null, belegt = [], 
         gruende.push({ code: "FZ_KEIN_KANDIDAT", text: FZ_TEXT.KEIN_KANDIDAT, quelle: "fahrzeuge" });
         for (const x of eignung.get(b)) gruende.push(...x.e.gruende);
       }
-      fehlend.push({ typ: "fahrzeug", segment: { ...b.segment }, anzahl: 1 });
+      if (m && m.reicht && m.fahrerFehlen) gruende.unshift({ code: "FZ_FAHRER_JE_FAHRZEUG", text: PLAETZE_TEXT.FAHRER(m.fahrzeuge.length, m.fahrerFehlen), quelle: "fuehrerscheine" });
+      else if (m && m.plaetze > 0) gruende.unshift({ code: "FZ_PLAETZE_SUMME", text: PLAETZE_TEXT.ZU_WENIG(m.plaetze, Math.max(1, Number(b.personen) || 1)), quelle: "fahrzeuge" });
+      if (m && m.reicht && m.fahrerFehlen) { if (fahrer.stand !== "fehlt") fehlend.push({ funktion: "fahrer", segment: { ...b.segment }, anzahl: m.fahrerFehlen }); }
+      else fehlend.push({ typ: "fahrzeug", segment: { ...b.segment }, anzahl: 1 });
       zustand = ZUSTAND.NICHT_MOEGLICH;
     }
     if (fahrer.stand === "ok") gruende.push({ code: "FAHRER_OK", text: FZ_TEXT.FAHRER_OK, quelle: "fuehrerscheine" });
@@ -145,7 +158,7 @@ export function fahrzeugePruefen({ bedarfe = [], fahrzeuge = null, belegt = [], 
       zustand = ZUSTAND.NICHT_MOEGLICH;
     }
     verdikte.push(verdikt({ engagementId: b.engagementId, segment: b.segment, domaene: DOMAENE_FAHRZEUG, zustand, gruende, fehlend,
-      quellen: q, extra: { fahrzeugId: z ? z.f.id : null, betroffenePersonen: Math.max(1, Number(b.personen) || 1) } }));
+      quellen: q, extra: { fahrzeugId: z ? z.f.id : viele ? m.fahrzeuge[0].f.id : null, ...(viele ? { fahrzeugIds: m.fahrzeuge.map((k) => k.f.id) } : {}), betroffenePersonen: Math.max(1, Number(b.personen) || 1) } }));
   }
   return { verdikte, zuteilungen };
 }
