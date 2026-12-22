@@ -151,6 +151,7 @@ export function kurzVon(B, zustand, { vorbei = false, sonst = null } = {}) {
   if (zustand === "ok") return sonst || "in Ordnung";
   const h = haltepunkt(B, vorbei); if (!h) return sonst || "ohne Stand";
   if (h.zustand === "ohne") return "nicht gelesen";
+  if (h.id === "plan" && /noch nicht gesendet/.test(h.name)) return "noch nicht gesendet";
   if (h.id === "besetzt" && /niemand/.test(h.name)) return "niemand da";
   return h.id === "bestaetigt" && /abgelehnt/.test(h.name) ? "abgelehnt" : KURZ[h.id] || sonst || "offen";
 }

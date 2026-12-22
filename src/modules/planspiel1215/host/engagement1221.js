@@ -12,7 +12,6 @@ import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { offenePosten } from "../../../lib/planung/wochenVorschlag.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { ketteAus } from "./quellenLeser.js";
-import { netMinutes } from "../../../lib/lohn.js";   // la règle des heures du Wochenplan (weekEinsaetze l'appelle aussi)
 import { werteEchtAn } from "../lesen/werteEcht1222.js";
 import { lesenEngagement1221, ENGAGEMENT_SCHALTER } from "../lesen/engagement1221.js";
 
@@ -22,6 +21,13 @@ export const engagementAn = (an = schalterAn) => { try { return an(ENGAGEMENT_SC
 const obj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 const txt = (v) => (v == null ? "" : String(v).trim());
 const montagVon = (w) => { const d = w && w.monday ? dayDate(w.monday, 0) : null; return d ? isoDay(d) : ""; };
+
+/** Les minutes d'un poste ouvert : celles que weekEinsaetze (le Wochenplan) donnerait à la même Schicht, une fois pourvue. */
+function stundenWiePlan(w, o, einsaetze) {
+  const b = (Array.isArray(w.blocks) ? w.blocks : [])[o.bi]; if (!b) return 0;
+  const [e] = einsaetze({ ...w, blocks: [{ ...b, pers: [{ perDay: { [o.d]: { gemeldet: "Posten", funktion: o.funktion } } }] }] }) || [];
+  return Number(e && e.net) || 0;
+}
 
 /** Les sources du lecteur, depuis le Leitstand déjà lu (pur sauf weekEinsaetze, la fonction du Wochenplan de l'app). */
 export function engagementQuellen(daten, heute, { kette = ketteAus, einsaetze = weekEinsaetze, offen = offenePosten, echt = werteEchtAn } = {}) {
@@ -53,7 +59,7 @@ export function engagementQuellen(daten, heute, { kette = ketteAus, einsaetze = 
       const a = /^(\d{1,2}):(\d{2})/.exec(txt(o.von)), b = /^(\d{1,2}):(\d{2})/.exec(txt(o.bis));
       let min = a && b ? (Number(b[1]) * 60 + Number(b[2])) - (Number(a[1]) * 60 + Number(a[2])) : 0; if (min <= 0 && a && b) min += 1440;
       //  fix:planspiel_werte_echt_1222 AN (recette 60, D14) : la même règle que le poste pourvu à côté (Pause, nuit du changement d'heure)
-      if (echt()) min = Number(netMinutes(txt(o.von), txt(o.bis), dayDate(w.monday, o.d), o.uhrzeit)) || 0;
+      if (echt()) min = stundenWiePlan(w, o, einsaetze);
       schichten.push({ id: `offen_${o.bi}_${o.d}_${o.pi == null ? "s" : o.pi}`, iso, baustelle: txt(o.baustelle) || "—", block: o.bi == null ? null : o.bi, von: txt(o.von), bis: txt(o.bis),
         stunden: min / 60, funktion: txt(o.funktion), besetzt: false, bestaetigt: false, durchgefuehrt: null, ln: false, fahrer: false });
     }

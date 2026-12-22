@@ -523,11 +523,30 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect((pz.match(/createPortal\(/g) || []).length, "Plaetze.jsx : un seul appel").toBe(1);
       expect(pz, "Plaetze.jsx : le portail vise la fiche de la ville, seulement si un lieu est choisi").toContain('{ficheDiv && wahl ? createPortal(<Platz name="fiche" k={k} teile={teile} />, ficheDiv) : null}');
       expect(pz, "Plaetze.jsx : jamais le corps").not.toMatch(/document\.body/);
-      expect(pz, "Plaetze.jsx : et il dit pourquoi").toContain("dans la fiche à droite, au-dessus de son contenu (qui reste)");
+      expect(pz, "Plaetze.jsx : et il dit pourquoi").toContain("dans la fiche à droite, en tête de « Was ist das? » (son contenu reste)");
+    }
+    //  22.12.2026 · COMPTE4 PLANSPIEL K12 (9064f6dd153, clé planspiel:ville_modi_1222, AUS : teil.js n'est pas chargé ; fiche
+    //  docs/schalter/planspiel-ville-modi-1222.md). `ville-modi/stadt.jsx` : le bandeau des modes va dans l'en-tête de la ville et la
+    //  phrase « Simulation » au-dessus d'elle ; les deux places sont des <div> de la ville (hors React), dans le flux. Pas un voile, PAS le corps.
+    {
+      const vm = readFileSync(join(RACINE, "modules", "planspiel1215", "host", "plan1222", "ville-modi", "stadt.jsx"), "utf8");
+      expect((vm.match(/createPortal\(/g) || []).length, "ville-modi : deux appels").toBe(2);
+      expect(vm, "ville-modi : le bandeau, dans l'en-tête").toContain("createPortal(<Leiste modus={z.modus} setzen={T.modus} />, KOPF)");
+      expect(vm, "ville-modi : la phrase Simulation, à sa place").toContain("{SIMULATION_SATZ}</p> : null, SIM)}");
+      expect(vm, "ville-modi : jamais le corps").not.toMatch(/document\.body/);
+    }
+    //  22.12.2026 · COMPTE4 PLANSPIEL K5 (1f49918b4a2, clé planspiel:ville_passation_1222, AUS : non chargé ; fiche
+    //  docs/schalter/planspiel-ville-passation-1222.md). `ville-passation/teil.js` : la passation se lit sous la barre « Zurück » du
+    //  bâtiment ; cette barre est dessinée hors de ce morceau, il y entre par un <div> posé derrière elle, retiré au départ. PAS le corps.
+    {
+      const vp = readFileSync(join(RACINE, "modules", "planspiel1215", "host", "plan1222", "ville-passation", "teil.js"), "utf8");
+      expect((vp.match(/createPortal\(/g) || []).length, "ville-passation : un seul appel").toBe(1);
+      expect(vp, "ville-passation : sans la place, le bloc reste au pied").toContain("platz ? createPortal(inhalt, platz) : inhalt");
+      expect(vp, "ville-passation : jamais le corps").not.toMatch(/document\.body/);
     }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/Hinweis.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
-        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/assistentOben1220.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/planspiel1215/host/plan1222/bild/Plaetze.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/v2/ansicht/quellenUnten1221.jsx", "modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/assistentOben1220.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/planspiel1215/host/plan1222/bild/Plaetze.jsx", "modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx", "modules/planspiel1215/host/plan1222/ville-passation/teil.js", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/v2/ansicht/quellenUnten1221.jsx", "modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);

@@ -34,6 +34,9 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   // + 22.12 (C2-PLAN-1222 MOTOR, ee88d163ef3, clé planspiel:plan_konzept_1222 AUS : non chargé) : la ville lit la file des ordres par la
   //   porte existante (AUFTRAG_PORTEN.lesen, seulement si ausfuehrerAn()) — lecture seule, gardée ci-dessous
   "src/modules/planspiel1215/host/plan1222/motor/lesen.js",
+  // + 22.12 (COMPTE4 K7, 7c9420284d9, clé planspiel:ville_autopilot_1222 AUS : non chargé) : les traces de l'autopilote lisent la table générée
+  //   ABLAUF_DOMAENE (domaenen.gen.js) pour donner le domaine d'un ordre — fonction pure, aucun exécuteur, aucune écriture, gardée ci-dessous
+  "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js",
   "src/modules/planspiel1215/lesen/zentrale.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
 
 describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
@@ -85,6 +88,11 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
     expect([...t.matchAll(/AUFTRAG_PORTEN\.(\w+)/g)].map((m) => m[1])).toEqual(["lesen"]);
     expect(t).toContain("ausfuehrerAn() ? AUFTRAG_PORTEN.lesen({}) : null");
     expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN\[/);
+  });
+  it("plan1222/ville-autopilot/spuren.js ne prend que la table ABLAUF_DOMAENE : aucun exécuteur, aucune lecture, aucune écriture", () => {
+    const t = fs.readFileSync(path.join(RACINE, "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js"), "utf8").replace(/\/\/.*$/gm, "");
+    expect(t.match(/^import .*vernetzung.*$/gm)).toEqual(['import { ABLAUF_DOMAENE } from "../../../../../lib/vernetzung/domaenen.gen.js";']);
+    expect(t).not.toMatch(/AUFTRAG_PORTEN|stufeHandeln|auftragAusfuehren|neinSagen|supabase|\.rpc\(|fetch\(|import\(/);
   });
   it("domaenen.gen.js est à jour (généré par script)", () => {
     expect(() => execFileSync("node", ["scripts/vernetzung/domaenen-bauen.mjs", "--check"], { cwd: RACINE, encoding: "utf8" })).not.toThrow();

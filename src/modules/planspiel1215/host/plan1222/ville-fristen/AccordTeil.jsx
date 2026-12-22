@@ -6,7 +6,7 @@ import { stilSetzen } from "./stil.js";
 
 function Andere({ s, porten, laeuft, ersetzen }) {
   const [l, setL] = useState(undefined);
-  const suchen = () => { setL("laeuft"); alternativen(s, porten).then((x) => setL(x), (e) => { console.warn("[ville-fristen] Alternative:", e && e.message); setL(null); }); };
+  const suchen = () => { setL("laeuft"); alternativen(s, porten).then(setL, (e) => { console.warn("[ville-fristen] Alternative:", e && e.message); setL(null); }); };
   if (l === undefined) return <Gesten><Knopf gesperrt={laeuft ? "Läuft gerade" : ""} onClick={suchen}>Andere Lösung suchen</Knopf></Gesten>;
   return <div role="status" className="vf-andere">{l === "laeuft" ? <p>Wird gesucht …</p> : l === null ? <p>Andere Lösungen: nicht gelesen.</p> : !l.length ? <p>Gerade gibt es keine andere Lösung.</p>
     : <><p>Stattdessen möglich. Reserviert ist noch nichts:</p><Gesten>{l.map((o) => <Knopf key={o.name + o.neben} gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => ersetzen(s.id, o.werte)}>{o.name}{o.neben ? ` · ${o.neben}` : ""}</Knopf>)}</Gesten></>}</div>;

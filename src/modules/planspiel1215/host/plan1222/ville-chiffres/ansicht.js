@@ -113,7 +113,7 @@ export function bedingungBlock(M, key) {
     + schichtListe(l, (x) => { const mit = x.ursachen.filter((y) => y.key !== key); return schichtZeile(x.s, mit.length ? `auch: ${mit.map((y) => y.ursache).join(", ")}` : "nur diese Bedingung", `<em>${esc(std(x.s.stunden * 60))}</em>`); }));
 }
 
-export const STIL = `.vc-fuss{margin:1rem 0;padding:.25rem 1rem 1rem;border:1px solid var(--linie);border-radius:1rem}.vc .vc-k{border-top:1px solid var(--linie)}.vc .vc-k>summary{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;cursor:pointer;list-style:none;font-size:.9375rem;font-weight:650}
+export const STIL = `.vc-fuss{margin:1rem 0;padding:.25rem 1rem 1rem;border:1px solid var(--linie);border-radius:1rem}.vc .vc-k{border-top:1px solid var(--linie)}.vc .vc-k>summary{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;cursor:pointer;list-style:none;font-size:var(--fs-lg,.9375rem);font-weight:650}
 .vc .vc-k>summary::-webkit-details-marker{display:none}.vc .vc-k>summary::after{content:"";flex:none;width:.4375rem;height:.4375rem;margin:0 .25rem;border-right:.125rem solid currentColor;border-bottom:.125rem solid currentColor;transform:rotate(45deg)}
 .vc .vc-k[open]>summary::after{transform:rotate(-135deg)}.vc .vc-k>summary>span{flex:1;min-width:0}.vc .vc-k>summary:focus-visible{outline:.125rem solid var(--akzent);outline-offset:.125rem}
 .vc .vc-i{padding:0 0 .75rem}.vc button.pl-z{text-align:left;cursor:pointer}.vc .pl-bau-n{min-width:0;overflow-wrap:anywhere}.vc .pl-bau-n small{display:block;color:var(--tx-muted)}.vc .pl-z>em:not(.vc-st),.vc summary>em:not(.vc-st){font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}

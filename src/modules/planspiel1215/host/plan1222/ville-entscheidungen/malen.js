@@ -16,17 +16,17 @@ export const satz = (t, klasse = "pl-satz") => `<p class="${klasse}">${esc(t)}</
 
 export const STIL = `
 .k10 details{margin:0 0 .5rem}.k10 summary{cursor:pointer;min-height:2.75rem;display:flex;align-items:center;gap:.5rem;justify-content:space-between}
-.k10 summary{list-style:none}.k10 summary::-webkit-details-marker{display:none}.k10 details{overflow-x:clip}.k10 summary::after{content:"›";flex:none;width:1.25rem;height:1.25rem;line-height:1.25rem;text-align:center;font-size:1.25rem;color:var(--tx-muted);transform:rotate(90deg)}.k10 details[open]>summary::after{transform:rotate(-90deg)}.k10 summary>.pl-bau-n{flex:1}
+.k10 summary{list-style:none}.k10 summary::-webkit-details-marker{display:none}.k10 details{overflow-x:clip}.k10 summary::after{content:"›";flex:none;width:1.25rem;height:1.25rem;line-height:1.25rem;text-align:center;font-size:var(--fs-2xl,1.25rem);color:var(--tx-muted);transform:rotate(90deg)}.k10 details[open]>summary::after{transform:rotate(-90deg)}.k10 summary>.pl-bau-n{flex:1}
 .k10 .pl-eng-st.rot{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 .k10 .k10-innen{padding:0 0 .25rem .75rem;border-left:1px solid var(--linie)}
 .k10 .k10-reihe{display:flex;flex-wrap:wrap;gap:.5rem;margin:.375rem 0 .75rem}
-.k10 .k10-k{min-height:2.75rem;padding:.375rem .875rem;border:1px solid var(--linie);border-radius:.75rem;background:transparent;color:var(--tinte);font:inherit;font-size:.875rem;text-align:left;cursor:pointer}
-.k10 .k10-k small{display:block;color:var(--tx-muted);font-size:.75rem}
+.k10 .k10-k{min-height:2.75rem;padding:.375rem .875rem;border:1px solid var(--linie);border-radius:.75rem;background:transparent;color:var(--tinte);font:inherit;font-size:var(--fs-md,.875rem);text-align:left;cursor:pointer}
+.k10 .k10-k small{display:block;color:var(--tx-muted);font-size:var(--fs-xs,.75rem)}
 .k10 .k10-k[aria-pressed=true]{border-color:var(--akzent);font-weight:700}
 .k10 .k10-k:focus-visible{outline:.125rem solid var(--akzent);outline-offset:.125rem}
 .k10 .k10-zahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.5rem;margin:.5rem 0}
-.k10 .k10-zahl span{display:block;padding:.5rem .625rem;border:1px solid var(--linie);border-radius:.75rem;font-size:.8125rem;color:var(--tx-muted)}
-.k10 .k10-zahl b{display:block;font-size:1.25rem;color:var(--tinte)}
+.k10 .k10-zahl span{display:block;padding:.5rem .625rem;border:1px solid var(--linie);border-radius:.75rem;font-size:var(--fs-sm,.8125rem);color:var(--tx-muted)}
+.k10 .k10-zahl b{display:block;font-size:var(--fs-2xl,1.25rem);color:var(--tinte)}
 .k10 .k10-schritt{display:flex;align-items:center;gap:.5rem}.k10 .k10-schritt .k10-k{min-width:2.75rem;text-align:center}.k10 .k10-schritt output{min-width:1.5rem;text-align:center;font-weight:700}
 .k10 .pl-eng-st{text-align:left}
 .k10 small{overflow-wrap:anywhere}`;

@@ -9,8 +9,8 @@ import { ALTBAU_CSS } from "./altbau.css.js";
 
 export const PLAN_1222_SCHALTER = "planspiel:plan_konzept_1222";
 export const STIL_ID = "ps1215-plan1222-design";
-// La ville pose « .ps1215 button{…} » (un cran au-dessus d'une classe) : nos boutons y perdaient bord et marge. La classe doublée passe devant, sans !important.
-const VOR_DER_STADT = (css) => css.replace(/\.psd-(knopf|zeile)(?![\w-])/g, ".psd-$1.psd-$1");
+// La ville pose « .ps1215 button{…} » (un cran au-dessus d'une classe) : nos boutons y perdaient bord et marge. La classe doublée passe devant, sans !important ; déjà doublée dans bauteile.css.js, elle le reste (pas quatre fois : les règles propres d'une vue, .p22b, doivent encore passer).
+const VOR_DER_STADT = (css) => css.replace(/\.psd-(knopf|zeile)(?![\w-])(?:\.psd-\1(?![\w-]))?/g, ".psd-$1.psd-$1");
 export const PLAN_DESIGN_CSS = JETONS_CSS + VOR_DER_STADT(BAUTEILE_CSS) + ALTBAU_CSS;
 
 export function plan1222An(an = schalterAn) {

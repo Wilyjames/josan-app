@@ -9,9 +9,9 @@ import { heuteSpielen, quellenLesen, schichtenWahl, vorschlag } from "./wennEins
 
 const CSS = `
 .we.we .wt{display:grid;gap:.625rem;padding:.75rem;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche-hoch)}
-.we.we .wt-uhr{font-size:1.25rem;font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--tinte)}
-.we.we .wt b{font-size:.875rem;overflow-wrap:anywhere}.we.we .wt dl{display:grid;gap:.375rem;margin:.375rem 0 0}
-.we.we .wt dl div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.5rem;font-size:.8125rem;line-height:1.4}
+.we.we .wt-uhr{font-size:var(--fs-2xl,1.25rem);font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--tinte)}
+.we.we .wt b{font-size:var(--fs-md,.875rem);overflow-wrap:anywhere}.we.we .wt dl{display:grid;gap:.375rem;margin:.375rem 0 0}
+.we.we .wt dl div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.5rem;font-size:var(--fs-sm,.8125rem);line-height:1.4}
 .we.we .wt dt{font-weight:700}.we.we .wt dd{margin:0;overflow-wrap:anywhere}
 .we.we .wt-fuss .we-k{flex:1;text-align:center}
 `;

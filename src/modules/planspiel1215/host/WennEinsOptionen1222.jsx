@@ -15,22 +15,22 @@ const CSS = `
 .we.we .wo-o{display:grid;align-content:start;gap:.5rem;min-width:0;padding:.625rem;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche);text-align:left}
 .we.we .wo-o:hover{border-color:var(--akzent)}
 .we.we .wo-o[aria-pressed="true"]{border-color:var(--akzent);background:var(--akzent-weich)}
-.we.we .wo-o>b{font-size:.875rem;line-height:1.25;overflow-wrap:anywhere;hyphens:auto}
-.we.we .wo-o>b i{display:block;margin-bottom:.125rem;font-style:normal;font-size:.75rem;font-weight:600;color:var(--tx-muted)}
-.we.we .wo-w{display:grid;gap:.0625rem;font-size:.75rem;line-height:1.3;color:var(--tx-muted)}
-.we.we .wo-w strong{font-size:.9375rem;color:var(--tinte);font-variant-numeric:tabular-nums}
+.we.we .wo-o>b{font-size:var(--fs-md,.875rem);line-height:1.25;overflow-wrap:anywhere;hyphens:auto}
+.we.we .wo-o>b i{display:block;margin-bottom:.125rem;font-style:normal;font-size:var(--fs-xs,.75rem);font-weight:600;color:var(--tx-muted)}
+.we.we .wo-w{display:grid;gap:.0625rem;font-size:var(--fs-xs,.75rem);line-height:1.3;color:var(--tx-muted)}
+.we.we .wo-w strong{font-size:var(--fs-lg,.9375rem);color:var(--tinte);font-variant-numeric:tabular-nums}
 .we.we .wo-w[data-schlecht] strong{color:var(--st-gefahr)}.we.we .wo-w[data-gut] strong{color:var(--st-ok)}
-.we.we .wo-g{width:100%;border-collapse:collapse;font-size:.8125rem;line-height:1.35}
+.we.we .wo-g{width:100%;border-collapse:collapse;font-size:var(--fs-sm,.8125rem);line-height:1.35}
 .we.we .wo-g th,.we.we .wo-g td{padding:.4375rem .375rem;border-top:1px solid var(--linie);text-align:left;vertical-align:top;font-weight:400}
 .we.we .wo-g tr>*:first-child{padding-left:0}.we.we .wo-g tr>*:last-child{padding-right:0}
-.we.we .wo-g th b{display:block;font-weight:700}.we.we .wo-g th span{color:var(--tx-muted);font-size:.75rem}
+.we.we .wo-g th b{display:block;font-weight:700}.we.we .wo-g th span{color:var(--tx-muted);font-size:var(--fs-xs,.75rem)}
 .we.we .wo-g td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.we.we .wo-g td[colspan]{white-space:normal;color:var(--tx-muted)}
 .we.we .wo-g td[data-z="mehr"]{color:var(--st-gefahr);font-weight:700}.we.we .wo-g td[data-z="weniger"]{color:var(--st-ok);font-weight:700}
-.we.we .wo-g thead th{border-top:0;font-size:.75rem;color:var(--tx-muted)}.we.we .wo-g thead th:not(:first-child){text-align:right}
-.we.we .wo-wer{display:grid;gap:.25rem;margin:0}.we.we .wo-wer div{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:.5rem;font-size:.8125rem;line-height:1.4}
+.we.we .wo-g thead th{border-top:0;font-size:var(--fs-xs,.75rem);color:var(--tx-muted)}.we.we .wo-g thead th:not(:first-child){text-align:right}
+.we.we .wo-wer{display:grid;gap:.25rem;margin:0}.we.we .wo-wer div{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:.5rem;font-size:var(--fs-sm,.8125rem);line-height:1.4}
 .we.we .wo-wer dt{color:var(--tx-muted)}.we.we .wo-wer dd{margin:0;overflow-wrap:anywhere}
 .we.we .wo-stadt{display:grid;gap:.5rem;padding:.75rem;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche-hoch)}
-.we.we .wo-stadt small{font-size:.75rem;color:var(--tx-muted)}.we.we .wo-stadt b{font-size:.875rem}
+.we.we .wo-stadt small{font-size:var(--fs-xs,.75rem);color:var(--tx-muted)}.we.we .wo-stadt b{font-size:var(--fs-md,.875rem)}
 .we.we .wo-stadt .we-reihe .we-k{flex:1;text-align:center}
 `;
 const Std = ({ min, text, schlecht, gut }) => <span className="wo-w" {...(schlecht ? { "data-schlecht": "" } : gut ? { "data-gut": "" } : {})}><strong>{typeof min === "number" ? stundenText(min) : min}</strong>{text}</span>;
