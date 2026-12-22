@@ -12,9 +12,10 @@ export function planKonzeptAn(an = schalterAn) {
 }
 
 /** Branche les morceaux dans la ville ; rend toujours le même objet `app`. Une erreur de chargement laisse la ville d'hier. */
-export function planAnlegen(app, { an = planKonzeptAn, laden = () => import("./stadt.js") } = {}) {
+export function planAnlegen(app, { an = planKonzeptAn, laden = () => import("./stadt.js"), einstellen = () => import("../einstellen/einfach1222/montage.js") } = {}) {
   if (!app || !an()) return app;
   app.plan1222 = true;   // la ville garde alors les mots du Chef (Regelkreis, Soll, Engpass) : docs/planspiel-1215/plan/p1b-app.js
+  einstellen().then((m) => m.einfachAnlegen(app)).catch((e) => { console.error(e); });   // la page « Einstellen » et les réglages sur place (einstellen/einfach1222)
   laden().then((m) => m.planMontieren(app)).catch((e) => { console.error(e); });
   return app;
 }

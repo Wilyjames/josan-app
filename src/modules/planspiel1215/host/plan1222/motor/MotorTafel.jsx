@@ -11,6 +11,7 @@ import { mehrzahl, uhrDe, datumDe } from "./_form.js";
 import { autonomieFiltern } from "./autonomie.js";
 import { VERBINDUNG_WORT } from "./organe.js";
 import { MOTOR_CSS } from "./stil.js";
+import { stadtGehen } from "./stadt.js";
 
 const NG = "nicht gelesen";
 const std = (n, geschaetzt) => (n == null ? null : `${String(n).replace(".", ",")} Std.${geschaetzt ? " (geschätzt)" : ""}`);
@@ -52,22 +53,55 @@ function Durchgang({ l, start = "getan" }) {
   </Teil>;
 }
 
-const stoerungZeile = (x) => <li key={x.id} data-ton={x.da ? x.schwere : "voraus"}><b>{x.titel}</b><span className="pm-neben">{x.wann ? `${tt(x.wann)}${x.fristText ? `, ${x.fristText}` : ""}` : x.seitText}</span>
-    <span className="pm-unter">{[x.platz ? x.platz.name : tt("ohne Platz auf der Kette"), std(x.stunden, x.geschaetzt), x.verantwortlich.length ? x.verantwortlich.join(", ") : null, `${tt("Quelle")}: ${tt(x.quelle)}`].filter(Boolean).join(" · ")}</span></li>;
+/** Une perturbation, entière : quoi, depuis quand, pourquoi, qui s'en charge, où la régler. */
+const stoerungZeile = (x) => <li key={x.id} data-id={x.id} data-ton={x.da ? x.schwere : "voraus"}><b>{x.titel}</b><span className="pm-neben">{x.wann ? `${tt(x.wann)}${x.fristText && !x.wann.includes(x.fristText) ? `, ${x.fristText}` : ""}` : x.seitText}</span>
+    {x.schritt || x.ursache ? <span className="pm-unter">{x.schritt || `${tt(x.tun ? "Zu tun" : "Warum")}: ${x.ursache}`}</span> : null}
+    <span className="pm-unter">{[`${tt("Zuständig")}: ${x.verantwortlich.length ? x.verantwortlich.join(", ") : tt("niemand eingetragen")}`, std(x.stunden, x.geschaetzt), x.platz ? x.platz.name : tt("ohne Platz auf der Kette"), `${tt("Quelle")}: ${tt(x.quelle)}${x.wann && x.seit ? `, ${x.seitText}` : ""}`].filter(Boolean).join(" · ")}</span>
+    {x.schirm ? <a className="pm-tun" href={linkAdresse(x.schirm.pfad)} data-geste="motor-stoerung-oeffnen">{tt("Öffnen")}: {tt(x.schirm.name)}</a> : null}</li>;
+
+const PLATZ_WORT = { laedt: "wird gelesen …", ungelesen: NG, teil: "nicht alles gelesen", still: "keine Meldung", ruhig: "ruhig" };
+const fehltSatz = (p) => (p && p.fehlt.length ? `${tt("Nicht gelesen")}: ${p.fehlt.map((x) => tt(x)).join(", ")}.` : null);
+/** « Keine Störung » seulement si la place a été lue en entier. */
+const leerWort = (p, ganz) => ((p ? p.zustand === "ruhig" || !p.fehlt.length : ganz) ? "Keine Störung gemeldet." : "Keine Störung gemeldet. Es wurde aber nicht alles gelesen.");
 
 function Stoerungen({ s }) {
   const [platz, setPlatz] = useState(null);
   const waehlen = (id) => setPlatz(platz === id ? null : id);
   const passt = (x) => (platz == null || (platz === "ohne" ? !x.platz : !!x.platz && x.platz.id === platz));
+  const hier = s.plaetze.find((p) => p.id === platz) || null, ganz = !!s.unvollstaendig && !s.unvollstaendig.length;
   const feld = (p) => <li key={p.id}><button type="button" className="pm-platz" data-ton={p.zustand} aria-pressed={platz === p.id} data-platz={p.id} data-geste="motor-platz" onClick={() => waehlen(p.id)}>
-    <b>{tt(p.name)}</b><span>{p.zustand === "ungelesen" ? tt(NG) : p.zustand === "ruhig" ? tt("ruhig") : [p.da ? `${p.da} ${tt("da")}` : null, p.voraus ? `${p.voraus} ${tt("in Sicht")}` : null].filter(Boolean).join(" · ")}</span>
+    <b>{tt(p.name)}</b><span>{PLATZ_WORT[p.zustand] ? tt(PLATZ_WORT[p.zustand]) : [p.da ? `${p.da} ${tt("da")}` : null, p.laeuft ? `${p.laeuft} ${tt("in Bearbeitung")}` : null, p.voraus ? `${p.voraus} ${tt("in Sicht")}` : null].filter(Boolean).join(" · ")}</span>
     {p.stunden != null ? <span className="pm-std">{std(p.stunden, p.geschaetzt)}</span> : null}</button></li>;
   return <Teil id="stoerungen" titel="Störungen und Vorausschau" satz={s.satz}>
+    {s.unvollstaendig && s.unvollstaendig.length ? <p className="pm-hinweis">{tt("Nicht alles gelesen bei")}: {s.unvollstaendig.map((n) => tt(n)).join(", ")}.</p> : null}
     <h5>{tt("Weg der Stunde")}</h5><ol className="pm-kette">{s.plaetze.filter((p) => p.art === "glied").map(feld)}</ol>
     <h5>{tt("Bedingungen")}</h5><ul className="pm-kette">{s.plaetze.filter((p) => p.art === "bedingung").map(feld)}</ul>
     {s.ohnePlatz ? <button type="button" className="pm-mehr" aria-pressed={platz === "ohne"} data-geste="motor-platz-ohne" onClick={() => waehlen("ohne")}>{mehrzahl(s.ohnePlatz, "Befund", "Befunde")} {tt("ohne Platz auf der Kette")}</button> : null}
-    <div className="pm-zwei"><div><h5>{tt("Jetzt da")}</h5><Liste key={`d${platz}`} name="da" zeilen={s.da && s.da.filter(passt)} leer="Keine Störung." zeile={stoerungZeile} /></div>
-      <div><h5>{tt("In Sicht")}</h5><Liste key={`v${platz}`} name="voraus" zeilen={s.voraus && s.voraus.filter(passt)} leer="Nichts in Sicht." zeile={stoerungZeile} /></div></div>
+    {hier ? <p className="pm-hinweis">{tt(hier.name)}. {fehltSatz(hier)}</p> : null}
+    <div className="pm-zwei"><div><h5>{tt("Jetzt da")}</h5><Liste key={`d${platz}`} name="da" zeilen={s.da && s.da.filter(passt)} leer={leerWort(hier, ganz)} zeile={stoerungZeile} /></div>
+      <div><h5>{tt("In Bearbeitung")}</h5><Liste key={`l${platz}`} name="laeuft" zeilen={s.laeuft && s.laeuft.filter(passt)} leer="Kein offener Ablauf dazu." zeile={stoerungZeile} />
+        <h5>{tt("In Sicht")}</h5><Liste key={`v${platz}`} name="voraus" zeilen={s.voraus && s.voraus.filter(passt)} leer="Nichts in Sicht." zeile={stoerungZeile} /></div></div>
+  </Teil>;
+}
+
+function Motoren({ m }) {
+  const [fehlt, setFehlt] = useState(null);
+  return <Teil id="motoren" titel="Die neun Motoren" satz={m.satz}><ul className="pm-motoren">{m.zeilen.map((z) => <li key={z.id} data-motor={z.id} data-zustand={z.zustand}><b>{tt(z.name)}</b><span className="pm-stand">{tt(z.wort)}</span>
+    <span className="pm-unter">{tt(z.macht)}{z.gerade ? ` ${tt(z.gerade)}` : ""}</span>
+    {z.ziel ? z.ziel.schirm ? <a className="pm-tun" href={linkAdresse(`/${z.ziel.schirm}`)} data-geste="motor-oeffnen">{tt(z.knopf)}</a> : <button type="button" className="pm-tun" data-geste="motor-oeffnen" onClick={() => setFehlt(stadtGehen(z.ziel) ? null : z.id)}>{tt(z.knopf)}</button> : null}
+    {fehlt === z.id ? <span className="pm-hinweis" role="status">{tt("Dieser Teil ist noch nicht geladen. Bitte gleich noch einmal versuchen.")}</span> : null}</li>)}</ul></Teil>;
+}
+function Autopilot({ a, darf }) {
+  return <Teil id="autopilot" titel="Was der Zwilling selbst macht" satz={a.satz}>
+    <h5>{tt("Was er gemacht hat und warum")}</h5>
+    <Liste name="taten" zeilen={a.taten} leer="In den letzten 28 Tagen nichts." zeile={(t) => <li key={t.id} data-ergebnis={t.ergebnis}><b>{t.titel}</b><span className="pm-neben">{t.zeitText}</span><span className="pm-unter">{tt("Warum")}: {tt(t.warum)}</span><span className="pm-unter">{tt("Ergebnis")}: {tt(t.ergebnisText)}</span></li>} />
+    {a.wochen && a.taten.length ? <><h5>{tt("Woche für Woche")}</h5><ul className="pm-liste">{a.wochen.map((w) => <li key={w.id}><b>{w.text}</b><span className="pm-neben">{mehrzahl(w.anzahl, "Schritt", "Schritte")}{w.fehler ? `, ${w.fehler} ${tt("nicht gelungen")}` : ""}</span></li>)}</ul></> : null}
+    <h5>{tt("Was er mehr machen könnte")}</h5>
+    <Liste name="mehr-selbst" zeilen={a.vorschlaege} leer="Zurzeit schlägt er nichts vor. Dafür braucht er mehr Ausführungen ohne Korrektur." zeile={(v) => <li key={v.id}><b>{v.titel}</b><span className="pm-unter">{tt("Heute")}: {tt(v.heute)}. {tt("Möglich")}: {tt(v.dann)}.</span><span className="pm-unter">{tt(v.beleg)}</span></li>} />
+    {a.vorschlaege && a.vorschlaege.length && darf ? <Link zu="/zwilling_regler">{tt("Entscheiden, was er darf")}</Link> : null}
+    <h5>{tt("Was er in jedem Bereich darf")}</h5>
+    {a.bereiche ? <ul className="pm-liste">{a.bereiche.map((b) => <li key={b.id} data-bereich={b.id}><b>{tt(b.name)}</b><span className="pm-neben">{tt(b.wort)}</span>{b.fest ? <span className="pm-unter">{tt("Geld bleibt, wie du es eingestellt hast. Der Zwilling schlägt hier nichts vor.")}</span> : <button type="button" className="pm-mehr" data-geste="motor-bereich" onClick={() => stadtGehen({ fiche: b.id, reiter: "stellen" })}>{tt("Ändern")}<span className="pm-nur-hoeren"> {tt(b.name)}</span></button>}</li>)}
+      <li><b>{tt("Lohn")}</b><span className="pm-neben">{tt("macht immer ein Mensch")}</span></li></ul> : <p className="pm-leer">{tt(NG)}</p>}
   </Teil>;
 }
 
@@ -76,11 +110,11 @@ function Stufen({ a }) {
   if (!a.gelesen) return <Teil id="stufen" titel="Wie selbstständig ist der Zwilling?" satz={a.satz} />;
   return <Teil id="stufen" titel="Wie selbstständig ist der Zwilling?" satz={a.satz}>
     <div className="pm-stufen" role="group" aria-label={tt("Nach Stufe filtern")}>{a.jeStufe.map((s) => <button key={s.n} type="button" aria-pressed={stufe === s.n} title={tt(s.rolle)} data-stufe={s.n} data-geste="motor-stufe" onClick={() => setStufe(stufe === s.n ? null : s.n)}><i>{s.n}</i><b>{tt(s.name)}</b><span>{s.anzahl}</span></button>)}</div>
-    <p className="pm-unter">{stufe ? `${tt(a.jeStufe[stufe - 1].rolle)} ` : ""}{a.summe ? `${tt("In 28 Tagen")}: ${mehrzahl(a.summe.ausgefuehrt, "Ausführung", "Ausführungen")}, ${mehrzahl(a.summe.korrigiert, "Korrektur", "Korrekturen")} ${tt("durch Menschen")}, ${mehrzahl(a.summe.fehler, "Fehler", "Fehler")}.` : `${tt("Verlauf")}: ${tt(NG)}.`}{a.reif ? ` ${mehrzahl(a.reif, "Aktion könnte", "Aktionen könnten")} ${tt("eine Stufe höher.")}` : ""}</p>
+    <p className="pm-unter">{stufe ? `${tt(a.jeStufe[stufe - 1].rolle)} ` : ""}{a.summe ? `${tt("In 28 Tagen")}: ${mehrzahl(a.summe.ausgefuehrt, "Ausführung", "Ausführungen")}, ${mehrzahl(a.summe.korrigiert, "Korrektur", "Korrekturen")} ${tt("durch Menschen")}, ${mehrzahl(a.summe.fehler, "Fehler", "Fehler")}.` : `${tt("Verlauf")}: ${tt(NG)}.`}{a.reif ? ` ${mehrzahl(a.reif, "Aktion könnte", "Aktionen könnten")} ${tt("mehr selbst machen.")}` : ""}</p>
     <label className="pm-suche"><span>{tt("Aktion suchen")}</span><input type="search" value={suche} onChange={(e) => setSuche(e.target.value)} /></label>
-    <Liste key={`${stufe}|${suche}`} name="stufen" zeige={6} zeilen={autonomieFiltern(a.zeilen, { stufe, suche })} leer="Keine Aktion passt dazu." zeile={(z) => <li key={z.id} data-urteil={z.urteil.art}><b>{tt(z.titel)}</b><span className="pm-neben">{z.stufe ? `${tt("Stufe")} ${z.stufe}` : tt(NG)}</span>
+    <Liste key={`${stufe}|${suche}`} name="stufen" zeige={6} zeilen={autonomieFiltern(a.zeilen, { stufe, suche })} leer="Keine Aktion passt dazu." zeile={(z) => <li key={z.id} data-urteil={z.urteil.art}><b>{tt(z.titel)}</b><span className="pm-neben">{z.stufe ? `${tt(a.jeStufe[z.stufe - 1].name)} (${tt("Stufe")} ${z.stufe})` : tt(NG)}</span>
       <span className="pm-unter">{tt(z.urteil.text)}{z.verlauf && z.verlauf.gesamt ? ` ${z.verlauf.ausgefuehrt} ${tt("ausgeführt")} · ${z.verlauf.korrigiert} ${tt("korrigiert")} · ${z.verlauf.fehler} ${tt("Fehler")}` : ""}{z.ort ? ` · ${z.ort}` : ""}</span></li>} />
-    {a.darf ? <Link zu="/zwilling_regler">{tt("Stufen einstellen")}</Link> : null}
+    {a.darf ? <Link zu="/zwilling_regler">{tt("Einstellen, was der Zwilling darf")}</Link> : null}
   </Teil>;
 }
 
@@ -117,10 +151,12 @@ function Anschluesse({ a }) {
   </Teil>;
 }
 
-/** Ce qui touche une gare ou une condition : maintenant, puis en vue. */
+/** Ce qui touche une gare ou une condition : maintenant, en travail, puis en vue. */
 function Platz({ s, id }) {
-  const hier = (l) => l && l.filter((x) => x.platz && x.platz.id === id);
-  return <Teil id="platz" titel="Störungen und Vorausschau"><h5>{tt("Jetzt da")}</h5><Liste name="platz-da" zeilen={hier(s.da)} leer="Keine Störung." zeile={stoerungZeile} />
+  const hier = (l) => l && l.filter((x) => x.platz && x.platz.id === id), p = s.plaetze.find((x) => x.id === id) || null;
+  return <Teil id="platz" titel="Störungen und Vorausschau" satz={p && p.zustand === "laedt" ? "Wird gelesen …" : null}>{fehltSatz(p) ? <p className="pm-hinweis">{fehltSatz(p)}</p> : null}
+    <h5>{tt("Jetzt da")}</h5><Liste name="platz-da" zeilen={hier(s.da)} leer={leerWort(p, false)} zeile={stoerungZeile} />
+    {hier(s.laeuft) && hier(s.laeuft).length ? <><h5>{tt("In Bearbeitung")}</h5><Liste name="platz-laeuft" zeilen={hier(s.laeuft)} leer="" zeile={stoerungZeile} /></> : null}
     <h5>{tt("In Sicht")}</h5><Liste name="platz-voraus" zeilen={hier(s.voraus)} leer="Nichts in Sicht." zeile={stoerungZeile} /></Teil>;
 }
 const Sicht = ({ s }) => <Teil id="sicht" titel="Was in Sicht ist"><Liste name="sicht" zeige={8} zeilen={s.voraus} leer="Nichts in Sicht." zeile={stoerungZeile} /></Teil>;
@@ -129,7 +165,7 @@ const Sicht = ({ s }) => <Teil id="sicht" titel="Was in Sicht ist"><Liste name="
 export function MotorTeile({ modell: m, ort, teile, onNeu = null }) {
   const organ = m.organe.organe.find((x) => x.element === ort) || null;
   const B = {
-    alarm: () => <AlarmKanal a={m.alarm} />, durchgang: () => <Durchgang l={m.lauf} />, vorschlaege: () => <Durchgang l={m.lauf} start="vor" />, stoerungen: () => <Stoerungen s={m.stoerungen} />,
+    alarm: () => <AlarmKanal a={m.alarm} />, motoren: () => <Motoren m={m.motoren} />, autopilot: () => <Autopilot a={m.autopilot} darf={m.autonomie.darf === true} />, durchgang: () => <Durchgang l={m.lauf} />, vorschlaege: () => <Durchgang l={m.lauf} start="vor" />, stoerungen: () => <Stoerungen s={m.stoerungen} />,
     stufen: () => <Stufen a={m.autonomie} />, organe: () => <Organe o={m.organe} assistenten={m.assistenten} />, organ: () => (organ ? <Organ o={organ} assistenten={m.assistenten} /> : null),
     anschluesse: () => <Anschluesse a={m.anschluesse} />, platz: () => <Platz s={m.stoerungen} id={ort} />, sicht: () => <Sicht s={m.stoerungen} />,
   };

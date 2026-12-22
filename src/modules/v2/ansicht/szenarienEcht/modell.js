@@ -22,6 +22,7 @@ import { lauf, echteVerdikte, segmentText } from "../../anschluss/echt.js";
 import { entfernen } from "../../resilienz/fragilitaet.js"; import { werMitVorbehalt, ersatzEchtAn } from "../../resilienz/ersatzEcht.js";   // ERSATZ-ECHT : sans `vorbehalt` (clé AUS), le nom seul, comme hier
 import { berlinTeile, berlinMinuten, istIsoTag } from "../../kern/zeit.js";
 import { FUNKTIONS_KATALOG } from "../../../../lib/funktionen.js";
+import { personenEindeutig, vielleichtDa, nurImPlan, NICHT_EINDEUTIG } from "../../anschluss/personEindeutig1222.js";   // ERSATZ-ECHT : une case sans maId = la même personne que son id
 import { ausfallFensterAn } from "./schalter.js"; import { namenTafel, namenFuer, EINE_PERSON } from "../../anschluss/namenSicht.js";   // la règle des noms : bureau = le vrai nom, MA = « Du » pour lui seul, sinon « eine Person » ; jamais l'id
 
 export const BAND = "Simulation · keine Änderungen am Einsatzplan";
@@ -52,9 +53,10 @@ export function funktionText(code) {
 /** La semaine réelle : → { gelesen:false } si l'app n'a pas déposé son plan, sinon { gelesen:true, von, bis, l }. */
 export function wocheLesen(stand, { heute = "", profil = null, selbst = null } = {}) {
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return { gelesen: false };
-  const l = lauf(stand, { heute });
+  const p = ersatzEchtAn() ? personenEindeutig(stand) : null;
+  const l = lauf(p ? p.stand : stand, { heute });
   if (!l || !l.gelesen || !l.a || !l.a.eingabe) return { gelesen: false };
-  return { gelesen: true, von: l.von, bis: l.bis, l, tafel: namenTafel(stand), profil, selbst, heute };
+  return { gelesen: true, von: l.von, bis: l.bis, l, tafel: namenTafel(stand), profil, selbst, heute, ...(p ? { mehrdeutig: p.mehrdeutig } : {}) };
 }
 
 /** Les sources que la lecture n'a pas pu lire (« Schulungen », …) : dites, jamais remplies. */
@@ -122,6 +124,7 @@ export function ausfall(w, schluessel, { rechnen = entfernen, fenster = ausfallF
   const bedarfe = ab == null ? e.bedarfe : liste(e.bedarfe).filter((b) => !(b && b.segment && b.segment.bis <= ab));
   const bedarf = new Map(liste(bedarfe).map((b) => [b.engagementId, b]));
   const m = anzeigeVon(w);
+  if (w.mehrdeutig && w.mehrdeutig.has(schluessel)) return { zeilen: [], name: nameVon(m, schluessel), nichtGelesen: nichtGelesen(w), keinePlanung: false, fehler: NICHT_EINDEUTIG };
   let r;
   try {
     //  fix:szenarien_ausfall_fenster_1222 AN (22.12.2026, capture Chromium de la ville) : la lecture garde les affectations de la
@@ -129,7 +132,7 @@ export function ausfall(w, schluessel, { rechnen = entfernen, fenster = ausfallF
     //  ungültig ») → « kann nicht rechnen » pour TOUTES les personnes. AN : seules les affectations d'un engagement lu partent au
     //  moteur — le résultat ne montrait déjà que celles-là (filtre `bedarf.has` plus bas). AUS : à l'octet d'hier.
     const zut = fenster() ? liste(e.zuteilungen).filter((x) => x && bedarf.has(x.engagementId)) : e.zuteilungen;
-    r = rechnen({ bedarfe, ressourcen: e.ressourcen, quellen: e.quellen }, { zuteilungen: zut, ...(echt ? { belegt: liste(e.zuteilungen).filter((x) => x && !bedarf.has(x.engagementId)) } : {}) }, { ohne: [schluessel] });
+    r = rechnen({ bedarfe, ressourcen: echt ? [...liste(e.ressourcen), ...nurImPlan(e.zuteilungen, e.ressourcen)] : e.ressourcen, quellen: e.quellen }, { zuteilungen: zut, ...(echt ? { belegt: [...liste(e.zuteilungen).filter((x) => x && !bedarf.has(x.engagementId)), ...vielleichtDa(e.zuteilungen, w.mehrdeutig)] } : {}) }, { ohne: [schluessel] });
   } catch {
     //  Le moteur refuse de rendre un repli quand le plan réel contient déjà une double affectation (constat du banc :
     //  « Doppelbelegung im Ergebnis ») : on le DIT, avec les personnes concernées ; rien n'est calculé à sa place.

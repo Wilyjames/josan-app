@@ -36,8 +36,7 @@ ${PL} .pl-seit-platz *{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .ps1215 .p22-pfad{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:.75rem 0;font-size:.9375rem}
 .ps1215 .p22-pfad button{min-height:2.75rem;padding:.375rem 1rem;border-radius:.75rem;border:1px solid #2E4A60;background:#101F2B;color:#F2F7FA;font:inherit;font-weight:700}
 .ps1215 .p22-pfad button:focus-visible{outline:.125rem solid #9FEAFF;outline-offset:.125rem}
-${PL} .pl-seite:has(.p22-fiche:not(:empty)){overflow:auto;overscroll-behavior:contain}
-${PL} .p22-fiche{flex:none;padding:1rem 1rem 0}
+${PL} .p22-fiche{margin:0 0 1rem;padding:0 0 1rem;border-bottom:1px solid #22394B}
 @media (max-width:47.5rem){
 ${TOR} .ps1215-platz>.ps1215{grid-row:3}
 ${TOR} .ps1215-platz>:not(.ps1215):has(.ps-liste-tor:not([data-blick=liste])){display:contents}

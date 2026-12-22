@@ -10,16 +10,29 @@ import { MotorKopf } from "./MotorKopf.jsx";
 import { ALARM_PROFIL } from "./alarm.js";
 import { MOTOR_SPEICHER } from "./speicher.js";
 
-let OFFEN = null;   // { el, wurzel, uhr }
-const zu = () => { if (!OFFEN) return; const o = OFFEN; OFFEN = null; clearInterval(o.uhr); o.wurzel.unmount(); o.el.remove(); };
+//  VOLLBILD : la ville seule est alors affichée (requestFullscreen) ; le bloc entre dans la ville, en tête, et en ressort avec elle. Un
+//  intérieur ouvert commence sous lui (--pm-voll-h) : l'alarme n'est jamais couverte.
+/** Met le bloc à sa place : dans la ville en plein écran, sinon au-dessus d'elle. */
+export function kopfOrdnen(el, platz, stadt) {
+  const voll = !!stadt && stadt.classList.contains("pl-voll"), ziel = voll ? stadt : platz;
+  if (el.parentNode !== ziel) ziel.insertBefore(el, ziel.firstChild);
+  el.toggleAttribute("data-alarm-voll", voll);
+  if (stadt) { const h = voll ? el.offsetHeight : 0; if (h) stadt.style.setProperty("--pm-voll-h", `${h / 16}rem`); else stadt.style.removeProperty("--pm-voll-h"); }
+  return voll;
+}
+let OFFEN = null;   // { el, wurzel, uhr, platz, stadt, wache, mass }
+const zu = () => { if (!OFFEN) return; const o = OFFEN; OFFEN = null; clearInterval(o.uhr); if (o.wache) o.wache.disconnect(); if (o.mass) o.mass.disconnect(); if (o.stadt) o.stadt.style.removeProperty("--pm-voll-h"); o.wurzel.unmount(); o.el.remove(); };
 /** Pose (ou garde) le bloc au-dessus de la ville ouverte. → true s'il est posé. */
 export function alarmKopf(app, profil, { dok = document, wurzelBauen = createRoot, speicher = MOTOR_SPEICHER } = {}) {
   const platz = dok.querySelector(".ps1215-platz");
   if (profil !== ALARM_PROFIL || !platz) { zu(); return false; }
-  if (OFFEN && OFFEN.el.parentNode !== platz) zu();
+  const stadt = dok.querySelector(".ps1215 .pl.pl-in-app") || null;
+  if (OFFEN && (!OFFEN.el.isConnected || OFFEN.platz !== platz || OFFEN.stadt !== stadt)) zu();
   if (!OFFEN) {
     const el = dok.createElement("div"); platz.insertBefore(el, platz.firstChild);
-    OFFEN = { el, wurzel: wurzelBauen(el), uhr: setInterval(() => { if (!el.isConnected) zu(); }, 5000) };
+    const ordnen = () => kopfOrdnen(el, platz, stadt), da = typeof MutationObserver === "function" && !!stadt, wache = da ? new MutationObserver(ordnen) : null, mass = da && typeof ResizeObserver === "function" ? new ResizeObserver(ordnen) : null;
+    if (wache) wache.observe(stadt, { attributes: true, attributeFilter: ["class"] }); if (mass) mass.observe(el);
+    OFFEN = { el, platz, stadt, wache, mass, wurzel: wurzelBauen(el), uhr: setInterval(() => { if (!el.isConnected) zu(); }, 5000) };
   }
   OFFEN.wurzel.render(createElement(MotorKopf, { app, profil, speicher }));
   return true;
