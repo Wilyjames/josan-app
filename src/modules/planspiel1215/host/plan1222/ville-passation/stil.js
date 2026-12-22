@@ -46,7 +46,7 @@ export const STIL = `
 .ps1215 .vp-zeile{display:flex;justify-content:space-between;gap:.75rem}
 .ps1215 .vp-etage{display:grid;gap:.75rem}
 .ps1215 .vp-lift{display:flex;flex-wrap:wrap;gap:.5rem}
-.ps1215 .vp .vp-lift>button[aria-selected=true]{background:#1F3E51;border-color:#9FEAFF;font-weight:700}
+.ps1215 .vp .vp-lift>button:is([aria-selected=true],[aria-pressed=true]){background:#1F3E51;border-color:#9FEAFF;font-weight:700}
 .ps1215 .vp .vp-lift>button[data-eng]{border-color:#FFD08A}
 .ps1215 .vp-dossier{display:grid;gap:.75rem;container-type:inline-size}
 .ps1215 .vp-tueren{display:flex;gap:.5rem;overflow-x:auto;padding:.125rem .125rem .5rem;scroll-snap-type:x proximity}

@@ -3,7 +3,7 @@
 //  seulement (tor.js). Trois choses, ajoutées à la ville actuelle : le lien de passation entre deux bâtiments, la passation en tête de
 //  la fiche du profil, et la relecture quand la ville relit. Rien n'est retiré, aucune porte d'écriture neuve.
 // ============================================================
-import { createElement, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { createElement, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { heuteIso } from "../../../../../lib/dates.js";
@@ -15,6 +15,7 @@ import { malen, stellen, wegMalen } from "./stadt.js";
 import PassationFiche from "./Fiche.jsx";
 import Stockwerke from "./Stockwerke.jsx";
 import { dossiersFuer, nachweisTafel } from "./dossiers.js";
+import { fachLesen } from "./fach.js";
 import { schrankenFuer } from "./schranken.js";
 import { LESER } from "../../quellen.js";
 import { STIL } from "./stil.js";
@@ -38,7 +39,8 @@ export function PassationInnen({ profil, ich }) {
     return () => { b.disconnect(); el.remove(); };
   }, [anker]);
   const w = useMemo(() => werkstatt(q, profil), [q, profil]);
-  const inhalt = createElement(Stockwerke, { key: profil, m, w, profil, ich, name, springen: hinein, zeigen: wegZeigen, geaendert: dossiersNeu, notizAn: tagesberichtUebergabeAn(), notizNeu: spaeter });
+  const fachLaden = useCallback(() => fachLesen(profil, { ich, heute: heuteIso(), q: Z.app && Z.app._q }), [profil, ich]);
+  const inhalt = createElement(Stockwerke, { fachLaden, key: profil, m, w, profil, ich, name, springen: hinein, zeigen: wegZeigen, geaendert: dossiersNeu, notizAn: tagesberichtUebergabeAn(), notizNeu: spaeter });
   return createElement("div", { className: "vp-innen", ref: setAnker }, platz ? createPortal(inhalt, platz) : inhalt);
 }
 /** Les étages d'un bâtiment, sur ce que la ville a déjà lu : dossiers, barrières, preuves. */
