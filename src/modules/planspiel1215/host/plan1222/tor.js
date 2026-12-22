@@ -12,8 +12,9 @@ export function planKonzeptAn(an = schalterAn) {
 }
 
 /** Pose la scène sur la ville ; rend toujours le même objet `app`. Une erreur de chargement laisse la ville d'hier. */
-export function planAnlegen(app, { an = planKonzeptAn, laden = () => import("./bild/host.jsx") } = {}) {
+export function planAnlegen(app, { an = planKonzeptAn, laden = () => import("./bild/host.jsx"), einstellen = () => import("../einstellen/einfach1222/montage.js") } = {}) {
   if (!app || !an()) return app;
+  einstellen().then((m) => m.einfachAnlegen(app)).catch((e) => { console.error(e); });   // la page « Einstellen » et les réglages sur place (einstellen/einfach1222)
   laden().then((m) => m.planMontieren(app)).catch((e) => { console.error(e); });
   return app;
 }
