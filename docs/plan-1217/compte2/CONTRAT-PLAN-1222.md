@@ -38,3 +38,18 @@ Paquets petits et souvent. Tests Planspiel verts UTC et Berlin, `--pruefen` à 0
 `plan1222/stunde/_vertrag.js` (forme, listes, `messung()`, `addition()`, `standPruefen()`) et `_probe.js` (`probeStand()`, données inventées, tous les cas). `abstandStunden` : + = mauvais partout. Ce qui s'additionne entre niveaux est `verlustStunden`, pas `abstandStunden`. Restes dans `summe.*.rest` avec leurs raisons. Aucun nom de personne dans l'état. L'état réel (`stand.js`) suit, même forme.
 ## Socle : POUSSÉ (08:46Z) — c2/plan-bild-1222 @ 5f7a33220cf
 Fusionner cette branche, puis remplir SEULEMENT `host/plan1222/<morceau>/teil.js` : tous les morceaux sont déjà inscrits dans register.js, personne n'y ajoute de ligne. Contrat complet en tête de register.js.
+## Exigences ajoutées (08:49Z, trous trouvés par PLAN-ABNAHME) — à faire, chacune a un seul responsable
+| N° | Exigence | Responsable | Avec |
+|---|---|---|---|
+| T1 | Un clic sur une Schicht allume ensemble maillons, profils, Abläufe, conditions (§2) | PLAN-DINGE (calcul des liens) | PLAN-BILD allume ; chacun fournit ses identifiants |
+| T2 | Jouer toute ligne du catalogue comme geste (§6) | SIM-KERN | WENN-EINS (écran) ; une ligne sans effet calculable le dit |
+| T3 | Jouer un réglage et voir son effet : Soll, Frist à 3 portées, distribution, Vertretung, niveau (§6) | SIM-KERN | WENN-EINS |
+| T4 | Le schéma change dès qu'un fait arrive (§13.6) | PLAN-STUNDE (état, pouls existant) | PLAN-BILD (scène) |
+| T5 | Unternehmen → Abteilung → Funktion → Ablauf → Schritt, additions exactes (§4, §13.2) | PLAN-PROFILE | PLAN-STUNDE étend l'état |
+| T6 | Prognose gegen Ist sur la vraie semaine | KONZEPT-OPTIMUM (retiré à SIM-KERN) | lecteurs Prognose existants |
+| T7 | Effet réel de chaque geste retenu (§7 n° 11) | UEBERNEHMEN | |
+| T8 | Journal des décisions lisible dans la ville (§11) | UEBERNEHMEN | |
+| T9 | « Frage an Josan » sur l'état présent ; exercice sur la copie de la minute (§7 n° 12) | KONZEPT-ABDECKUNG | assistant existant ; SIM-KERN pour l'exercice |
+| T10 | Planungsassistent, LN-Prüfscore, Lohn-Prüfassistent visibles (§8 ; pour le Lohn : seulement le type d'anomalie et le rôle) | PLAN-MOTOR | |
+| T11 | Lien de chaque module de l'app vers son lieu dans le Planspiel (§9) | PLAN-PROFILE | |
+Tableau de recette : ABNAHME-PLAN-1222.md. Banc commun pour captures et vrais clics : c2/plan-abnahme-1222 @ 73307d69a2c, scripts/planspiel-abnahme-1222/bank.mjs.
