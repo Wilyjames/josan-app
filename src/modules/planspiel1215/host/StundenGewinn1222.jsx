@@ -75,14 +75,14 @@ export function GewinnRechner({ s }) {
       <div className="sg-wahl" role="group" aria-label="Kann das Team stundenweise arbeiten?">{ARTEN.map((a) => <button type="button" key={String(a.id)} aria-pressed={teilbar === a.id} data-teilbar={String(a.id)} onClick={() => setTeilbar(a.id)}><b>{a.titel}</b><span>{a.text}</span></button>)}</div>
       <div aria-live="polite" data-gewinn-ergebnis="">
         <h3 data-gewinn-bedroht={r.bedroht}>{`${stundenText(r.bedroht)} von ${stundenText(r.gesamt)} sind bedroht`}</h3>
-        <p>{`${s.plaetze === 1 ? "1 Platz" : `${s.plaetze} Plätze`} zu je ${stundenText(lang)}. Stunden, in denen beides fehlt, zählen nur einmal.`}{r.blockiert > r.bedroht ? ` Weil das Team nur die ganze Schicht arbeiten kann, fallen alle ${stundenText(r.gesamt)} aus.` : ""}</p>
+        <p>{`${s.plaetze === 1 ? "1 Platz" : `${s.plaetze} Plätze`} zu je ${stundenText(lang)}. Stunden, in denen beides fehlt, zählen nur einmal. Gezählt wird von Beginn bis Ende, mit Pause.`}{r.blockiert > r.bedroht ? ` Weil das Team nur die ganze Schicht arbeiten kann, fallen alle ${stundenText(r.gesamt)} aus.` : ""}</p>
         <h3>So viele Stunden kommen zurück</h3>
         <div className="sg-erg">
           {r.einzeln.map((x) => <div key={x.id} data-ton={x.gewinn ? "gut" : "null"} data-gewinn={x.id}><b>{stundenText(x.gewinn)}</b>{x.titel}</div>)}
           <div data-ton={r.beide ? "gut" : "null"} data-gewinn="beide"><b>{stundenText(r.beide)}</b>Beides gelöst</div>
         </div>
         <p>{r.satz}</p>
-        {s.schonOffen ? <p data-gewinn-schon="">{`Achtung: In dieser Schicht sind heute schon ${stundenText(s.schonOffen)} offen, zum Beispiel weil ein Platz nicht besetzt ist. Das muss zusätzlich gelöst werden.`}</p> : null}
+        {s.schonOffen ? <p data-gewinn-schon="">{"Achtung: In dieser Schicht fehlt heute schon etwas, zum Beispiel ist ein Platz nicht besetzt. Das muss zusätzlich gelöst werden."}</p> : null}
       </div>
     </>
   );

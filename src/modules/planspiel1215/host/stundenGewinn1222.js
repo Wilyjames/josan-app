@@ -9,6 +9,7 @@ import { zweiProbleme } from "../../v2/ansicht/exposition/zweiProbleme1222.js";
 import { berlinTeile, stundenText } from "../../v2/kern/zeit.js";
 import { uhrText } from "./wennEinsModell1222.js";
 import { rechnen } from "./plan1222/simkern/index.js";
+import { plaetzeVon } from "./plan1222/simkern/lage.js";
 
 export const STUNDE = 60;
 export const PROBLEME = Object.freeze([
@@ -17,7 +18,8 @@ export const PROBLEME = Object.freeze([
 export const problemName = (id) => (PROBLEME.find((p) => p.id === id) || { name: "" }).name;
 export const uhr = (minute) => berlinTeile(minute).uhr;
 
-/** Les Schichten à venir de la semaine lue : { id, name, wann, segment, plaetze, schonOffen }. `schonOffen` : minutes qui manquent déjà aujourd'hui. */
+/** Les Schichten à venir de la semaine lue : { id, name, wann, segment, plaetze, schonOffen }. `schonOffen` : quelque chose y manque déjà aujourd'hui (SIM-KERN).
+ *  Ici on compte la présence, du début à la fin (« 22–2 Uhr ») ; SIM-KERN compte sans la pause : ses minutes ne se mélangent pas aux nôtres. */
 export function gewinnSchichten(b) {
   if (!b || !b.gelesen) return { grund: (b && b.verweigert) || "Wochenplan: nicht gelesen.", schichten: [] };
   let r; try { r = rechnen({ stand: b.stand, heute: b.heute, jetzt: b.ab }, [], { bis: b.bis }); } catch { r = null; }
@@ -25,8 +27,9 @@ export function gewinnSchichten(b) {
   const w = new Map(r.woche.map((x) => [x.schichtId, x])), schichten = [];
   for (const x of b.gezeigt) {
     const y = w.get(x.engagementId), dauer = x.segment.bis - x.segment.von;
-    if (!y || !(y.minuten > 0) || dauer < 2 * STUNDE) continue;
-    schichten.push({ id: x.engagementId, name: String(x.baustelle || "").trim(), wann: `${uhrText(x.segment.von).replace(/ Uhr$/, "")}–${uhr(x.segment.bis)} Uhr`, segment: { von: x.segment.von, bis: x.segment.bis }, plaetze: Math.round(y.minuten / dauer), schonOffen: y.minutenOffen });
+    const plaetze = plaetzeVon(x);
+    if (!y || !plaetze || dauer < 2 * STUNDE) continue;
+    schichten.push({ id: x.engagementId, name: String(x.baustelle || "").trim(), wann: `${uhrText(x.segment.von).replace(/ Uhr$/, "")}–${uhr(x.segment.bis)} Uhr`, segment: { von: x.segment.von, bis: x.segment.bis }, plaetze, schonOffen: y.minutenOffen > 0 });
   }
   schichten.sort((a, c) => a.segment.von - c.segment.von);
   return { grund: schichten.length ? null : "In dieser Woche liegt ab jetzt keine Schicht mehr.", schichten };

@@ -11,6 +11,9 @@
 import { schalterAn } from "../../../lib/schalterKarte.js";
 
 export const WENN_EINS_SCHALTER = "planspiel:wenn_eins_1222";
+/** P2 : l'ergebnis, les options et la propagation dans la ville (fiche docs/schalter/planspiel-wenn-eins-optionen-1222.md). */
+export const WENN_EINS_OPTIONEN = "planspiel:wenn_eins_optionen_1222";
+export const optionenAn = (an = schalterAn) => { try { return an(WENN_EINS_OPTIONEN) === true; } catch { return false; } };
 /** `an` : la porte des bancs (sinon la carte des clés). Toute erreur : AUS. */
 export const wennEinsAn = (an = schalterAn) => { try { return an(WENN_EINS_SCHALTER) === true; } catch { return false; } };
 
@@ -37,7 +40,7 @@ export function gruppenWort(zeilen) {
   return da.some((x) => x.nachher === "nicht_moeglich") ? ["Probe: weiter nicht möglich", "rot"] : WORT.ersatz;
 }
 
-const PROFIL_JE_ART = Object.freeze({ person: ["prof.teamleiter"], fahrzeug: ["prof.fuhrpark"], bett: ["prof.unterkunft"], nachweis: ["prof.verwaltung"], auftrag: ["prof.projektmanager"], baustelle: ["prof.projektmanager"], frist: [] });
+export const PROFIL_JE_ART = Object.freeze({ person: ["prof.teamleiter"], fahrzeug: ["prof.fuhrpark"], bett: ["prof.unterkunft"], nachweis: ["prof.verwaltung"], auftrag: ["prof.projektmanager"], baustelle: ["prof.projektmanager"], frist: [] });
 
 /** Les étiquettes de la ville pour un résultat (pur) : Einsatzleitung, les profils que chaque événement concerne, les Projekte der Woche. */
 export function stadtMarkenEins(r, projekte = null) {

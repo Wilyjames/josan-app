@@ -48,7 +48,7 @@ describe("les quatre pannes", () => {
     expect([geste(r, "fahrzeug").ton, geste(r, "fahrt").ton, geste(r, "bett").ton]).toEqual(["rot", "rot", "offen"]);
     expect([r.gesendet, r.reserviert]).toEqual([0, 0]);
     expect(r.schritte[2].text).toContain("2 von 4 Schritten");
-    expect(r.folge.stunden).toBe(960); expect(r.folge.text).toContain("16");
+    expect(r.folge.stunden).toBe(900); expect(r.folge.text).toContain("15 Std.");   // 2 personnes × 7,5 Std. : SIM-KERN compte sans la pause
   });
   it("R16 : deux responsables → une réservation, le second apprend pourquoi, une autre voiture est calculée", async () => {
     const r = await spiel("zwei");

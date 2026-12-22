@@ -30,7 +30,7 @@ export const QUELLE_NAME = Object.freeze({
   autonomie: "Stufe je Signal", meinZwilling: "Mein Zwilling", dossiers: "Laufende Dossiers", modelle: "Modelle der Abläufe",
   eskalation: "Eskalation", draehte: "Verbindungen", netzVerlauf: "Verlauf der Vernetzung", verteilung: "Verteilung der Aufgaben",
   ereignisStarts: "Automatisch gestartete Abläufe", katalog: "Katalog der Signale", verteilungLesung: "Verteilung je Profil",
-  autopilotStufen: "Stufen des Autopiloten", baustellenNamen: "Baustellen der Stammdaten", innenStamm: "Mitarbeiter der Stammdaten",
+  autopilotStufen: "Stufen des Autopiloten", baustellenNamen: "Baustellen der Stammdaten", innenStamm: "Mitarbeiter der Stammdaten", einstellenStamm: "Namen der Funktionen",
 });
 /** Les parties du Leitstand que la ville montre. `profile` : le profil qui les lit (leitstandLesen) ; `key` : leur clé du magasin. */
 const LEITUNG = ["chefin", "master"];

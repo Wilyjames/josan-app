@@ -56,8 +56,9 @@ describe("R45", () => {
   });
   it("ce qui manque déjà est dit ; sans droit rien ; l'état n'est pas touché", () => {
     const vorher = JSON.stringify(stand), weeks = JSON.parse(JSON.stringify(stand.weeks)); weeks[0].blocks[0].soll.push({ funktion: "BUEP", anzahl: 1 });
-    expect(nacht().schonOffen).toBe(0);
-    expect(gewinnSchichten(basis(alles, { ...stand, weeks })).schichten.find((s) => s.id === NORD_DI).schonOffen).toBeGreaterThan(0);
+    expect(nacht().schonOffen).toBe(false);
+    expect(gewinnSchichten(basis(alles, { ...stand, weeks })).schichten.find((s) => s.id === NORD_DI).schonOffen).toBe(true);
+    const viele = JSON.parse(JSON.stringify(stand.weeks)); viele[0].blocks[0].soll = [{ funktion: "SIPO", anzahl: 9 }, { funktion: "SAKRA", anzahl: 2 }]; expect(gewinnSchichten(basis(alles, { ...stand, weeks: viele })).schichten.find((s) => s.id === NORD_DI).plaetze).toBe(11);   // la pause ne retire jamais une place
     expect(gewinnSchichten(basis({ darf: {} })).schichten).toEqual([]); expect(gewinnSchichten(basis(alles, null)).grund).toMatch(/nicht gelesen/);
     expect(JSON.stringify(stand)).toBe(vorher);
   });

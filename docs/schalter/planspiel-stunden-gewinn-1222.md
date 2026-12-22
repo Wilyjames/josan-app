@@ -18,7 +18,7 @@ En bas des lieux « Simulation » et « Umsetzung » : on prend une vraie Schich
 Calculs existants : `plan1222/simkern` pour les places et les trous d'aujourd'hui, `v2/ansicht/exposition/zweiProbleme1222.js` (le calcul de la V2) pour les heures.
 
 ## Limites
-Un exercice : ni le plan ni la règle de l'équipe ne sont changés. Les heures se déplacent par pas d'une heure.
+Les heures vont du début à la fin de la Schicht, pause comprise. Un exercice : ni le plan ni la règle de l'équipe ne sont changés. Les heures se déplacent par pas d'une heure.
 
 ## Standardwerte
 Aucune valeur à régler. Départ : première moitié de la Schicht, puis les trois derniers quarts ; équipe indivisible.
