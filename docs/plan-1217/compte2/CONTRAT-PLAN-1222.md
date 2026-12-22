@@ -36,3 +36,5 @@ Base reprise/c2-hotfix-h90-1221 (5f2a75edf24). Allemand simple à l'écran ; pas
 Paquets petits et souvent. Tests Planspiel verts UTC et Berlin, `--pruefen` à 0, captures 390 et 1440 (données inventées) dans `compte2/captures-plan-1222/`, lot_fini.py depuis le clone du bus, PRÊT dans compte2/PRETS.md. Aucun avis à attendre entre les étapes ; sous-agents permis. Seul COORD2 déploie.
 ## État commun : POUSSÉ (08:44Z) — c2/plan-stunde-1222 @ 02b0ceb1868
 `plan1222/stunde/_vertrag.js` (forme, listes, `messung()`, `addition()`, `standPruefen()`) et `_probe.js` (`probeStand()`, données inventées, tous les cas). `abstandStunden` : + = mauvais partout. Ce qui s'additionne entre niveaux est `verlustStunden`, pas `abstandStunden`. Restes dans `summe.*.rest` avec leurs raisons. Aucun nom de personne dans l'état. L'état réel (`stand.js`) suit, même forme.
+## Socle : POUSSÉ (08:46Z) — c2/plan-bild-1222 @ 5f7a33220cf
+Fusionner cette branche, puis remplir SEULEMENT `host/plan1222/<morceau>/teil.js` : tous les morceaux sont déjà inscrits dans register.js, personne n'y ajoute de ligne. Contrat complet en tête de register.js.
