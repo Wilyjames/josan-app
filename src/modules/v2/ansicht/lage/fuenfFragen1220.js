@@ -25,12 +25,12 @@ const LAGE = "Lage";
  * @param o.gelesen     la Lage est-elle lue (Wochenplan « gelesen » ou copie) ?
  * @returns la liste ORDONNÉE de fuenfFragen (1 → 5)
  */
-export function lageFuenfFragen({ kopf = null, liste = null, glieder = [], hindernis = null, gelesen = false } = {}) {
+export function lageFuenfFragen({ kopf = null, liste = null, glieder = [], hindernis = null, gelesen = false, art = null } = {}) {   // C2 22.12 : `art` = auftragArt1222.js#artZeile (clé planspiel:konzept_auftrag_daten_1222) ; absent → le texte d'hier
   const a = {};
   if (gelesen && liste) {
     const g2 = (Array.isArray(glieder) ? glieder : []).find((g) => g && g.nr === 2);
     const geplant = g2 && g2.gemessen ? txt(g2.wert) : "nicht gemessen";
-    a.zusichern = { text: `Geplant: ${geplant} · ${liste.gesamt} ${liste.gesamt === 1 ? "Einsatz" : "Einsätze"} · Art des Auftrags (fest, Rahmen, angefragt, Hypothese) nicht gelesen`, quelle: LAGE };
+    a.zusichern = { text: `Geplant: ${geplant} · ${liste.gesamt} ${liste.gesamt === 1 ? "Einsatz" : "Einsätze"} · ${typeof art === "string" && art ? art : "Art des Auftrags (fest, Rahmen, angefragt, Hypothese) nicht gelesen"}`, quelle: LAGE };
     const teile = (Array.isArray(liste.gruppen) ? liste.gruppen : []).map((g) => `${g.gemessen === false ? "nicht gemessen" : g.eintraege.length} ${txt(g.text)}`);
     if (teile.length) a.zusammen = { text: teile.join(" · "), quelle: LAGE };
     a.hindernis = hindernis

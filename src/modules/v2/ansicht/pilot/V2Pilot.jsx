@@ -22,7 +22,7 @@ import { v2VergleichAn } from "../../vergleich/schalter.js";
 import { pilotDaten, PILOT_RECHT } from "./pilotDaten.js";
 import { useAppStand } from "../../anschluss/QuellenBand.jsx";
 import { appHatRecht as hatRecht } from "../../kern/appTor.js";   /* A61 : par la porte (rechte.js tire la paie) */
-import { PilotBrancheTor } from "../pilotbranche/PilotBranche.jsx";   /* C2-PILOT-BRANCHE (F36) : concept:v2_pilot_1218 ; AUS : null */
+import { PilotBrancheTor } from "../pilotbranche/PilotBranche.jsx"; import { losStandDazu } from "./losStand1222.jsx";   /* C2-PILOT-BRANCHE (F36) : concept:v2_pilot_1218 ; AUS : null */
 
 export const PILOT_SICHT = Object.freeze(["chefin", "master"]);
 /** C2-MAQUETTE (lot 29) : au téléphone, les deux tableaux deviennent des cartes empilées (maquette : jamais de tableau à
@@ -164,7 +164,7 @@ function V2PilotEcht(p) {
         ))}
       </div>
       <ProfilPilotTor karte={m.karte} {...(daten ? { vergleich: daten.vergleich, v2: daten.v2 } : {})} />
-      <PilotBrancheTor karte={m.karte} heute={tag} ich={ich} />
+      <PilotBrancheTor karte={m.karte} heute={tag} ich={ich} />{losStandDazu()}{/* C2 22.12 : Stand der Lose, planspiel:konzept_auftrag_daten_1222 (AUS : null) */}
     </section>
   );
 }
