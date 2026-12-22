@@ -221,3 +221,14 @@ Sixième groupe, 22.12.2026, 14:40 à 14:50. **Version E** = c4/banc-h94-rapide-
 - **TÜV expiré** : « So kann nichts übernommen werden … TÜV abgelaufen » dès la vérification, le « Ja » n'agit pas. **Juste.**
 - **Registre des LN illisible** : les trois enseignes disent « Nachweis nicht gelesen », sans vert. **Juste.** Si le texte du registre est abîmé, l'app garde le dernier état connu, sans le dire dans l'enseigne.
 - **Retour de Material** : « Rückgabe freigeben oder ablehnen » et « Rückgabe buchen » ouvrent l'aperçu général de Material-QR, sans l'objet et pas à « Prüfen & Entscheiden ». La page dit « Keine Rückgabe überfällig » en vert, et plus bas « 1 überfällig ». Le retour lui-même n'a pas été joué.
+
+---
+**EN PAUSE le 22.12.2026 vers 14:50, sur l'ordre d'arrêt transmis par COORD4.** Septième groupe inachevé. **Version F** = c4/banc-h94-rapide-1222 @ 296eff15e14ef55e65d96353635a9527b1f0c04c, réunie dans ma copie d'essai (non poussée) avec c4/ville-uploads-1222 @ 6695f8f04f4. Geschäftsführung, 1440, base inventée.
+
+## E28 · AU-4.2e, AU-4.2h · Ce qui a été vu avant l'arrêt
+- **Véhicule au TÜV expiré**, « Fahrzeug frei machen » → « Erledigt » ; base relue : plus personne attribué. Rendre libre reste possible. **Juste.**
+- **Stock de Material** : après une sortie de la dernière Handlampe, la fiche dit encore « 1 im Lager, 0 ausgegeben ». Après l'avis du serveur (simulé) et une réouverture : « 0 im Lager, 1 ausgegeben ». Sans l'avis, réouverture seule : fiche non lue, à refaire.
+- **Tankbeleg, pour K4** : aucun geste sur place trouvé dans Kraftstoff, pièces « Tankbeleg fehlt » (Arvid Brachfeld) et « Tankbeleg zu prüfen ». Dans la seconde, « Tankbeleg prüfen », « teilweise annehmen » et « ablehnen » sont proposés comme des liens vers une autre page ; non touchés.
+
+## Reste à faire à la reprise
+« Auf der Karte zeigen », remplacement et véhicule à 390 ; stock après réouverture seule ; retour et réservation de Material ; contrôle du Tankbeleg au bureau ; suite du Nachtrag ; accès aux 84 signaux ; doublon LN sur la base commune ; « Ich bin vor Ort » ; les cinq questions, la fiche mobile et Kommunikation/Anträge à rejuger quand leurs corrections arrivent.
