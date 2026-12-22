@@ -1,6 +1,6 @@
 # PROMPT DE REPRISE — compte 2 (COORD2 et toutes ses fenêtres)
 
-Assemblé le 22.12.2026 03:55Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
+Assemblé le 22.12.2026 04:19Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
 
 **À coller tel quel dans une nouvelle session pour reprendre.** Tu es le nouveau COORD2. Lis ce document en entier, puis :
 1. clone le dépôt et prends le bus (reprise/plan-1217) ;
@@ -15,7 +15,7 @@ Assemblé le 22.12.2026 03:55Z. Bus : branche reprise/plan-1217 du dépôt Wilyj
 <!-- source : docs/plan-1217/compte2/etat/00-COORD2.md -->
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 03:55Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 04:19Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -118,6 +118,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 
 - 03:55Z NICHT-GELESEN : état poussé (P3 a51a4f75b0 en local). Bancs h87 en cours.
 
+- 04:19Z h87 EN PROD n°188 88d03b4bd2 (index-DXoGf8aK, clé fix:v2_tafel_bestaetigung_lage_1221 AN). h88 en bancs ($S/wt-h88, banc88.sh, 1318 fichiers) = h87 + GARDES-4 q1 bb3c634488 + q2 6b431d1bc2 + VITESSE P4 186839d377 avec VITE_PERF_CSS_KRITISCH_1221=an dans build-schalter.json. KONZEPT rouges-h85-1222 640981b161 = seulement LIENS → couverte par h87, pas posée.
+
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
 2. T7 « Baustelle fällt weg » → C2-KONZEPT (session_013TyqLE93iATeduKDoPb35D).
@@ -166,7 +168,7 @@ Prompt de reprise : 6 tâches programmées (:05 :15 :25 :35 :45 :55) = toutes le
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — relevé fait sur la vraie app (banc PGlite), écriture du paquet 1 — 22.12.2026
+en cours — P1 Kraftstoff : code + fiche + générés faits, bancs purs/Chromium verts (18/18), bancs voisins (419 fichiers) UTC puis Berlin en cours — 22.12.2026 ~05:10Z
 
 ## 3. PASSÉ
 - Lu EXIGENCES-CHEF-1221.md, 00-COORD2.md, CSS-PAGES-V2-1221.md, REMISE-CSS-V2.md (modèle : src/modules/v2/ansicht/seiten1221.js).
@@ -182,25 +184,43 @@ en cours — relevé fait sur la vraie app (banc PGlite), écriture du paquet 1 
   L'app MA (Tank, Unterkunft MA) a son propre design premium : hors paquet, signalé.
 
 ## 4. EN CE MOMENT
-- Relevé des fichiers (bureau : views fuel / material / unterkunft ; téléphone : maB3 TankMa, MaterialMa, Unterkunft MA).
-- Worktree : /home/user/josan-app (branche reprise/c2-hotfix-h86-1221, propre). Rien de non commité.
+- Worktree /home/user/josan-app, branche locale c2/css-ressourcen-p1-1222 (depuis a638160e5ba), NON commitée :
+  src/lib/ressourcenCss1222.jsx (nouveau : PAKETE, regelnFuer, ressourcenStil), src/modules/gemeinsam/ZentraleBand.jsx
+  (2 lignes complétées : import + `{konto ? null : ressourcenStil(view)}` avant .zentrale-kopf),
+  src/lib/__tests__/ressourcen-css-1222.test.jsx, scripts/c2-css-ressourcen/releve.mjs.
+- Captures AN/AUS (Chromium vraie app, build $S/dist-p) en arrière-plan → $S/p1-an, $S/p1-aus.
+- Relevé écrit sur le bus : docs/plan-1217/compte2/CSS-RESSOURCEN-1222.md.
+- Décision : au bureau, la borne des listes longues est GARDÉE (décision du propriétaire 25.10, styles.js ANKER-D2-LANGE-LISTEN) ;
+  au téléphone (< 40rem) un seul défilement.
+- Fiche docs/schalter/css-v2-kraftstoff-1222.md écrite ; fichenIndex régénéré ; --pruefen 0 / 0.
+- Bancs voisins : liste $S/voisins.txt (tests qui citent ZentraleBand, docs/schalter, fichenIndex, schalterManifest + gemeinsam),
+  sorties $S/v-p1-UTC.json / v-p1-Europe_Berlin.json.
+- Choix du montage : la bande de la Zentrale (présente sur chaque onglet des 3 modules), pas le fil d'Ariane (absent
+  d'Unterkunft quand il n'a qu'un élément).
 
 ## 5. PROCHAINES ÉTAPES
-1. Relevé écrit (fichiers, style actuel, écarts V2) : docs/plan-1217/compte2/CSS-RESSOURCEN-1222.md.
-2. Paquet 1 (Kraftstoff), paquet 2 (Unterkunft), paquet 3 (Material).
+1. P1 : captures, banc Chromium, fiche docs/schalter/css-v2-kraftstoff-1222.md, fichenIndex, bancs voisins UTC/Berlin,
+   commit, push, lot_fini, PRÊT, message COORD2.
+2. P2 Unterkunft (css:v2_unterkunft_1222, racine .uk-bereich ; + .uke-liste second défilement, .uke-kopf gris, .kp-h, .num 900).
+3. P3 Material (css:v2_material_1222, racine .mat-mod ; + .table-scroll second défilement, .okrow/.warnrow, h4 800).
 
 ## 6. RESTE
-Tout (relevé, P1, P2, P3).
+P1 (fin), P2, P3, relevé écrit docs/plan-1217/compte2/CSS-RESSOURCEN-1222.md.
+Signalé (texte, pas CSS) : titres en majuscules dans le source (« ANFRAGEN — FREIGABE », « MATERIAL-POSTFACH »…),
+dates « Mo 21.12.26 » (année sur 2 chiffres) dans Material, emoji dans les onglets intérieurs.
 
 ## 7. COMMENT REPRENDRE
-- `git fetch origin reprise/c2-hotfix-h86-1221 reprise/plan-1217` ; bus dans `$S/bus`.
-- Branches c2/css-ressourcen-pN-1222 (aucune encore).
+- `git fetch origin c2/css-ressourcen-p1-1222` (si poussée) sinon repartir de a638160e5ba.
+- Build factice : `F=https://bank.supabase.co; env $(env|grep -oE '^VITE_SUPABASE_[A-Z_]+'|sed "s#\$#=$F#") VITE_SUPABASE_URL=$F VITE_SUPABASE_KEY=$F npx vite build --outDir $S/dist-p`
+- Relevé : `node scripts/c2-css-ressourcen/releve.mjs --reiter --dist $S/dist-p --cles $S/cles-an.txt [--an css:v2_kraftstoff_1222] --seiten fuel,material,unterkunft --rollen chefin --breiten 390,1280 --tz Europe/Berlin --aus <dir> --json <f>`
+  ($S/cles-an.txt = CLES-PROD-1330 « an » ∪ fiches « Empfehlung: an »).
+- Banc pur : `TZ=UTC npx vitest run src/lib/__tests__/ressourcen-css-1222.test.jsx`.
 
 
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-GARDES-RETRAIT-4.md -->
-# État C2-GARDES-RETRAIT-4 — 22.12.2026 03:38Z
+# État C2-GARDES-RETRAIT-4 — 22.12.2026 04:03Z
 
 ## Mission reçue
 Remise compte2/REMISE-GARDES-2.md, suite : points 1, 3, 4, 7 ; point 8 suite (niveau4, selbst, pupitre Planspiel) ;
@@ -226,12 +246,16 @@ Voisins : arbre union h80+p1…p6 contre h80, 13 387 tests UTC et Berlin : 0 éc
 ## EN COURS (vague 2, base h86 a638160e5b — p1…p8 en prod, n°187)
 Ordre COORD2 03:18Z : (1) ~300 bancs à filtre PAIE_NAME, (2) instantanés de paie fichenIndex/schalterManifest, (3) points 2 et 5, (4) pglite-ausschluss.
 FAIT : q1 c2/gardes-retrait4-q1-1222 @bb3c634488 CONTROLE-OK (186 bancs gardeFsStreng → node:fs).
-EN COURS : (1) suite — 147 bancs à filtre propre (_ohnePaie.js x28, PAIE_NAME local, istPaie, pathspecs) ; 57 scripts/sources
-(dont src/lib/schichtKern.js et planspiel innen/* : code d'app → clé AUS). Worktrees scratchpad q1, b86 (base h86).
+FAIT : q2 c2/gardes-retrait4-q2-1222 @6b431d1bc2 CONTROLE-OK (famille _ohnePaie.js, 19 bancs).
+EN COURS (04:15Z) : q3 c2/gardes-retrait4-q3-1222 — 55 bancs à filtre local PAIE_NAME/istPaie/pathspecs neutralisés,
+contre-épreuves de paie retirées ; course base/branche UTC+Berlin en cours. 8 bancs mixtes remis à la main ensuite.
+PRÉPARÉ : q4 c2/gardes-retrait4-q4-1222 — point (2) : instantanés GESPERRT de fichenIndex et schalterManifest supprimés,
+2 renouveleurs scripts/c2-paie/*-sperre-erneuern.mjs supprimés, bancGarde SKRIPTE_VERBOTEN vidé. Mesuré sur a638160e5b :
+en lisant toute la paie, fichenIndex.json ET schalterManifest.json sortent IDENTIQUES à l'octet (rien ne change dans l'app ;
+les « ~120 entrées » d'avant étaient une erreur de mesure). Les deux --pruefen passent. Course de voisins à suivre.
 
 ## RESTE (dans l'ordre)
-Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; instantanés de paie de fichenIndex/schalterManifest
-(lire la paie change ~120 entrées de fichenIndex.json, livré dans l'app → relevé avant/après) ; pglite-ausschluss
+Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; pglite-ausschluss
 (1 693 bancs hors suite) ; points 2 et 5 de GARDES-2.
 
 ## Décisions et pièges
@@ -245,40 +269,38 @@ Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; instantanés 
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-KONZEPT.md -->
-# ÉTAT — C2-PLANSPIEL-KONZEPT-ABDECKUNG (C2-KONZEPT) · 22.12.2026 03:26 UTC
+# ÉTAT — C2-KONZEPT · 22.12.2026 04:05 UTC
 
-## Mission reçue
-1. Carte de couverture du concept par le Planspiel (FAITE : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md).
-2. Boucher les trous : simulations « Wenn? » (P1), Machbarkeit par Baustelle (P2), puis T7, T5… Chaque paquet derrière une clé AUS + fiche.
-3. Ordre du Chef : tous les rouges corrigés (jamais en affaiblissant un banc).
+## 1. Identité / mission
+Fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG (compte 2). Mission : (1) carte de couverture du concept par le Planspiel ; (2) boucher les trous
+(simulations « Wenn? », Machbarkeit par Baustelle, puis T7, T5), chaque paquet derrière une clé AUS + fiche ; (3) ordre du Chef : tous les rouges corrigés.
 
-## FAIT
-- P1 wenn_simulation : c2/planspiel-wenn-simulation-1221 @ dfc86192c1, clé planspiel:wenn_simulation_1221 — EN PROD (h75+).
-- P2 Machbarkeit : c2/planspiel-machbarkeit-1221-h79 @ 60ef9d4807, clé planspiel:machbarkeit_1221 — EN PROD h81, clé AN.
-- Rouges h79 : c2/rouges-h79-tous-1222 @ aa5a2d59f4 — EN PROD h85 (59a908adc3), n301 pris en --ours par COORD2.
-- Rouges h81 : c2/rouges-h81-1222 @ 3776b81df3 — REMPLACÉE par c2/rouges-h85-1222 (le reste est déjà en h85).
+## 2. Statut + heure
+EN COURS (rouges h85 : voisins LIENS, Berlin) — 04:05 UTC.
 
-## EN COURS
-- c2/rouges-h85-1222 @ 640981b161 (base h85 59a908adc3, worktree scratchpad/rgh) : SEUL manque après la pose de aa5a2d59f4 = registre LIENS LAUF 4 regénéré (liens ⑦ rouge sur h85 propre, 111/111 sur la branche en UTC). Comparaison des 61 bancs lecteurs de LIENS (prod h85 vs branche, UTC+Berlin) en cours : scratchpad/lv.sh → lv.log. Puis lot_fini, PRÊT, message COORD2.
-- Capture Chromium P1/P2 : script prêt (src/modules/planspiel1215/__tests__/flux2-1221/p1p2-cap.mjs dans rgh, non commité), à lancer après les bancs (build dist adresses factices requis).
+## 3. Passé (fait)
+- Carte : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md (rendue).
+- P1 wenn_simulation (dfc86192c1, clé planspiel:wenn_simulation_1221) : EN PROD.
+- P2 Machbarkeit (60ef9d4807, clé planspiel:machbarkeit_1221) : EN PROD h81, clé AN.
+- Rouges h79 (aa5a2d59f4) : EN PROD h85 (59a908adc3). c2/rouges-h81-1222 et c2/rouges-h79-tous-1222 : REMPLACÉES, ne pas poser.
+- c2/rouges-h85-1222 @ 640981b161 : registre LIENS LAUF 4 regénéré (liens ⑦ rouge sur h85 propre ; 111/111 branche UTC+Berlin).
 
-## RESTE (ordre de COORD2)
-1. Capture Chromium de la ville avec P1/P2 AN (non prouvé aujourd'hui).
-2. T7 « Baustelle fällt weg » (simulation, clé AUS + fiche).
-3. T5 brouillons Einstellen → Wenn? (avec C2-PLANSPIEL-EINGESTELLT-2).
+## 4. En ce moment
+Voisins LIENS : UTC prod h85 1 rouge (liens ⑦) → branche 0. Berlin en cours (lv.log).
 
-## Décisions et pourquoi
-- Hook P1/P2 par accesseurs non énumérables posés dans host/spaet.js (le banc des flux épingle ses lignes).
-- Machbarkeit seulement depuis host/ par import() (elle tire supabase ; lesen/ et gesten/ restent purs).
-- n301 / ablaeufe laissés à C2-ROUGES-URGENT ; post-pose → ROUGES-SUITE ; gardes → GARDES-RETRAIT-4.
+## 5. Prochaines étapes
+1. Fin de la comparaison des 61 bancs lecteurs de LIENS (h85 vs branche, UTC+Berlin) → lot_fini → PRÊT compte2/PRETS.md → message COORD2.
+2. Capture Chromium de la ville P1/P2 AN : script prêt src/modules/planspiel1215/__tests__/flux2-1221/p1p2-cap.mjs (worktree rgh, non commité) ;
+   build dist adresses factices puis node … --dist dist --cles <CLES-AN-PROD.txt> --an --aus <dir>.
 
-## Pièges connus
-- sicht-1218 et n447 rougissent sous charge parallèle (fichier temporaire partagé) : relancer seuls.
-- Bancs lourds : un seul vitest à la fois (mémoire/disque). Scripts : scratchpad/voisins.sh, d2.sh (paie UTC), d2b.sh (paie Berlin).
-- LIENS-LAUF-4.json / LIENS-PLAN.json : regénérer (node scripts/v10/lauf4/liens.mjs [--plan]) sur chaque nouvelle base.
+## 6. Reste
+T7 « Baustelle fällt weg » (simulation, clé AUS + fiche) ; T5 brouillons Einstellen → Wenn? (avec C2-PLANSPIEL-EINGESTELLT-2).
+Rouges restants de prod : à C2-ROUGES-URGENT (n301, ablaeufe), ROUGES-SUITE (post-pose), GARDES-RETRAIT-4 (gardes), p7 — ne pas doubler.
 
-## Comment reprendre
-Lire compte2/REMISE-KONZEPT-ABDECKUNG.md puis ce fichier ; base = dernière prod (PROD-SHA du bus).
+## 7. Comment reprendre
+Lire compte2/REMISE-KONZEPT-ABDECKUNG.md puis ce fichier. Base = dernière prod (PROD-SHA du bus). Worktrees scratchpad : rgh (branche), prodh (prod propre).
+Pièges : un seul vitest lourd à la fois (mémoire) ; sicht-1218/n447 rougissent sous charge (relancer seuls) ; LIENS à regénérer sur chaque base
+(node scripts/v10/lauf4/liens.mjs puis --plan) ; Machbarkeit seulement depuis host/ par import() (lesen/ et gesten/ restent purs).
 
 
 ---
@@ -295,7 +317,7 @@ donnée existe ; « nicht gelesen » reste quand la lecture échoue vraiment (ja
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK).
-- **P3 EN COURS** c2/nicht-gelesen-p3-1221 @ a51a4f75b0 (local, pas encore poussé), clé fix:v2_vertretung_nicht_erlaubt_1221.
+- **P3 EN COURS** c2/nicht-gelesen-p3-1221 @ 82e1cc1b6d (local), clé fix:v2_vertretung_nicht_erlaubt_1221.
 
 ## 3. Passé
 - Banc de l'app montée : scripts/c2-nicht-gelesen/{bank,weltKomplett,tabelle}.mjs + ursachen.json (dans P2).
@@ -306,14 +328,13 @@ donnée existe ; « nicht gelesen » reste quand la lecture échoue vraiment (ja
   quellenZeit / QuellenBand / EchtAnsicht (« Büro: … nicht erlaubt ») / compte du bandeau quellenUnten. Banc 19/19 UTC+Berlin.
 
 ## 4. En ce moment
-Voisins P3 (tagesbericht, v2/anschluss, v2/ansicht, lib, architektur, v2/__tests__, zeit ; UTC puis Berlin) + build dist-p3.
-UTC : tagesbericht vert (ziele-porte chromium = flake), anschluss = seulement selbst-lesen-ecran (rouge base). ansicht : la garde
-dossier-warum-1219 ④ exige d'inscrire mes compléments d'EchtAnsicht.jsx dans la liste fermée _echtKomplemente.js : je corrige
-(la ligne 78 d'EchtAnsicht porte déjà d'autres compléments ; inscrire le mien sans casser leur calcul).
+Voisins P3 @ 82e1cc1b6d. UTC FINIS : seuls rouges = h81 (selbst-lesen-ecran ; ziele-porte chromium : erreur de build, rouge aussi
+sur h81) ou charge (app-kopplung, ma-optionen ④, recettes chromium : verts seuls / en Berlin). Berlin : tagesbericht, anschluss,
+ansicht faits (même liste ; ansicht + wochenplan-v2-unten-1220-browser, mesure sous charge) ; lib, architektur, __tests__, zeit
+en cours, puis build dist-p3 et app montée.
 
 ## 5. Prochaines étapes
-1. Finir la liste fermée (dossier-warum ④ + dossier-warum-aus), relancer ansicht ; recettes chromium c2-recette-an/pose-n et
-   ma-optionen ④ : vérifier sur la base (flakes de charge ?).
+1. Recettes chromium c2-recette-an/pose-n : vérifier sur h81 (flakes de charge ?) ; relancer ansicht avec 82e1cc1b6d.
 2. Voisins Berlin. 3. App montée EL + Verwaltung, 390/1280, UTC/Berlin, AUS vs AN (attendu : « nicht erlaubt », 0 nouvelle).
 4. Générés --pruefen 0, push, lot_fini → CONTROLE-OK, ligne PRÊT, message @parent.
 
@@ -332,29 +353,40 @@ générés : messung-schalter-manifest, zwilling-fichen-index, c2-montages-fremd
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-PS-KONZEPT-ENTSCHEIDUNG-2.md -->
-# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 03:55Z
+# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 04:16Z
 
-## Mission reçue
-Remise compte2/REMISE-PS-KONZEPT-ENTSCHEIDUNG.md : P3 = ch. 15 (apprentissage), puis P4 = ch. 13 (temps et qualité), paquets
-séparés, clé AUS + fiche (Empfehlung: an) chacun. Ordre du Chef en cours de route : « Tous les rouges doivent être corrigés ».
-Base donnée h80 ; la prod a bougé (h82 puis h85) : les deux branches sont reposées sur h82 et la prod h85 y est FUSIONNÉE (pas de rebase).
+## 1 · Identité et mission
+Fenêtre fille de COORD2 (compte 2). Remise compte2/REMISE-PS-KONZEPT-ENTSCHEIDUNG.md : P3 = concept ch. 15 (apprentissage,
+clé planspiel:konzept_lernen_1221), P4 = ch. 13 (temps et qualité, clé planspiel:konzept_zeit_1221), paquets séparés, clés AUS,
+fiches docs/schalter (Empfehlung: an). Ordre du Chef en cours de route : « Tous les rouges doivent être corrigés ».
 
-## FAIT (poussé, pas encore de ligne PRÊT : bancs finaux en cours)
+## 2 · Statut et heure
+EN COURS (pas encore de PRÊT) — 22.12.2026 04:16Z.
+
+## 3 · Passé (fait, poussé)
 | branche | tête | contenu |
 |---|---|---|
-| c2/ps-konzept-lernen-p3-h82-1221 | c61b11bcab | P3, clé planspiel:konzept_lernen_1221 : 6 niveaux de preuve, semaines alignées par Bahnhof (Gedächtnis V2 wochen.js), fiche de leçon 15.2, « Warum? » 15.3 sur Einsatzzusage et Bahnhof, boutons vers Gedächtnis / Stimme. + rouges : referenzen20, nachweis-1219, team-unterkunft-1219, pilot-1218, selbst-lesen-ecran-1219, sperre-1218 et registre-1217 (délai 60 s). + fusion h85. |
-| c2/ps-konzept-zeit-p4-1221 | 6586330d53 (local, poussé à 99c4c55d07) | P4, clé planspiel:konzept_zeit_1221, EMPILÉ sur P3 : date de référence + 6 horizons, Einsatzzusagen qui suivent le Zeitregler, 4 dates, fiabilité des sources (quelleBewerten), prévision contre 3 Ist + référence Vorwoche (fehlerMasse), semaine suivante. |
-Bancs unitaires UTC + Berlin verts. App montée (sur h82) : P3 et P4 verts en AN (5 sessions), AUS = prod OUI (0 écart / 1 280).
-Branches h80 abandonnées : c2/ps-konzept-lernen-p3-1221 (non poussée).
+| c2/ps-konzept-lernen-p3-h82-1221 | 1ea05a4603 | P3 : 6 niveaux de preuve, semaines alignées par Bahnhof (Gedächtnis V2 wochen.js), fiche de leçon 15.2, « Warum? » 15.3 (Einsatzzusage, Bahnhof), boutons vers Gedächtnis / Stimme. Rouges corrigés : referenzen20, nachweis-1219, team-unterkunft-1219, selbst-lesen-ecran-1219, sperre-1218 et registre-1217 (délai 60 s), heute-zuerst-host-1219-chromium (?worker&url), wochenplan-v2-unten-1220-browser (lecture avant calcul), 4 bancs copies d'avant hors de src/ (_basisDatei.js : ENOENT de c2-cles-2bis). Prod h86 a638160e5b FUSIONNÉE (pas de rebase). |
+| c2/ps-konzept-zeit-p4-1221 | 6a7a423fc5 | P4, EMPILÉ sur P3 : date de référence + 6 horizons, Einsatzzusagen qui suivent le Zeitregler, 4 dates (nuit, changement d'heure), fiabilité des sources (quelleBewerten), prévision contre 3 Ist + référence Vorwoche (fehlerMasse), semaine suivante (naechsteWoche). P3 + h86 fusionnés. |
+Unitaires UTC + Berlin verts. App montée (prod h82) : P3 et P4 verts en AN (5 sessions, 0 écriture), AUS = prod OUI (0/1 280).
+Base h80 abandonnée (h80 et h82 entraient en conflit sur la ligne unique de spaet.js).
 
-## EN COURS
-Suites voisines planspiel1215 + v2 sur la tête P3 (UTC fait : 11 165 verts ; Berlin en cours). Rouges restants à corriger :
-wochenplan-v2-unten-1220-browser (« hinweise » encore « nicht berechnet » à la lecture) et heute-zuerst-host-1219-chromium
-(le harnais rolldown ne charge pas pdf.worker.min.mjs?worker&url).
+## 4 · En ce moment
+Suites finales sur la tête P3 1ea05a4603 : UTC fini, 0 rouge (11 123 verts) ; passage Berlin en cours.
 
-## RESTE (dans l'ordre)
-1. Corriger ces 2 rouges ; push P3 ; banc app montée contre la prod h86 ; lot_fini → CONTROLE-OK ; ligne PRÊT ; message COORD2.
-2. Fusionner P3 dans P4 ; même rendu pour P4.
+## 5 · Prochaines étapes
+1. Suites finies sans rouge → builds prod h86, P3, P4 ; banc echt.mjs (scripts/planspiel-konzept-1221, --pruefung pruefung-lernen.mjs / pruefung-zeit.mjs, --dazu planspiel:konzept_engagement_1221[,planspiel:v2_gedaechtnis_ort_1221 | ,planspiel:zeit_1218]).
+2. lot_fini.py P3 → CONTROLE-OK, ligne PRÊT, message COORD2. 3. Suites sur la tête P4, lot_fini P4, PRÊT, message.
+
+## 6 · Reste
+Rien d'autre que les étapes ci-dessus. Remarque pour la pose : P4 contient P3 ; poser P3 puis P4 (ou P4 seul).
+Non fait (aucun rouge observé) : kr3-quellen-zeit-voll-1219 et kr3-quellen-lesung-1219 modifient un vrai fichier de src/ le temps d'une contre-épreuve.
+
+## 7 · Comment reprendre
+git fetch origin c2/ps-konzept-lernen-p3-h82-1221 c2/ps-konzept-zeit-p4-1221 ; bancs : TZ=UTC et TZ=Europe/Berlin npx vitest run src/modules/planspiel1215 src/modules/v2 ;
+unitaires du paquet : lesen/__tests__/lernen1221.test.js, zeit1221.test.js, host/__tests__/lernen1221-host.test.js, zeitKonzept1221-host.test.js ;
+app montée : node scripts/planspiel-konzept-1221/echt.mjs --cles CLES-AN-PROD.txt --schalter <clé> --pruefung <pruefung> --dist <dir> --neu-bauen --basis-dist <build prod> --bruit ;
+puis python3 -I docs/plan-1217/controle/lot_fini.py <branche> <sha11> COORD2 C2 depuis un checkout du bus.
 
 
 ---
@@ -368,7 +400,7 @@ wochenplan-v2-unten-1220-browser (« hinweise » encore « nicht berechnet » à
 - Base : prod h86 a638160e5b (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — 22.12.2026 03:54Z UTC — branche c2/planspiel-versuche-wenn-1222 @ 5b6c88d6905 poussée ; suite planspiel1215 UTC puis Berlin en cours
+en cours — 22.12.2026 04:08Z UTC — tête 8e71608d5a6 poussée ; planspiel1215 2276/2276 UTC+Berlin ; app montée AUS/AN VERT ×4 ; voisins en cours
 
 ## 3. PASSÉ
 - Lu les 4 documents ; carte du code faite : lesenWasWaere accepte déjà quellen.versuche ; appDaten.jsx:60 ne les passe jamais ; le tiroir Einstellen = composant React host/einstellen/Einstellen.jsx, Probe = probeMachen (steuerung.js).
@@ -378,19 +410,21 @@ en cours — 22.12.2026 03:54Z UTC — branche c2/planspiel-versuche-wenn-1222 @
 - 1re suite UTC : 3 rouges, tous des bancs de source qui épinglent steuerung.js à l'octet (einstellen-lesbar-1219 ⑥, probe-fest-1219 ④, netzverlauf-ehrlich-1219 ⑤). Corrigé (5b6c88d6905) : l'écoute est désormais deux FRAGMENTS ajoutés en fin de ligne (` import { versuchMelden } …`, ` versuchMelden(zeile, r, e);` après le catch), et ces 3 bancs les retirent comme ceux des lots lesbar/ehrlich (aucun banc affaibli : mêmes comptes de lignes, même comparaison à l'octet). Einstellen + T5 : 69/69.
 - Commits : 4167d925fd4 (paquet), 5b6c88d6905 (fragments).
 - Scène/capture prêtes : scripts/planspiel-versuche-wenn-1222/szene/versuche.{html,jsx} (copie scène Pilot L11, monde inventé, matrix lnb→projektmanager) + versuche-cap.mjs (AUS puis AN : Einstellen › Vertretung › Probe › Wenn?, captures dans docs/plan-1217/compte2/captures-versuche-wenn-1222/). PAS ENCORE LANCÉE.
+- Suite planspiel1215 (sur 5b6c88d6905) : 2276/2276 UTC ET Berlin.
+- App montée (vite local, toute requête hors 127.0.0.1 coupée, adresses factices, monde inventé) : scripts/planspiel-versuche-wenn-1222/versuche-cap.mjs, UTC/Berlin × 390/1280 : VERT ×4. AUS : aucun bloc, aucune étiquette, Probe sans « Gemerkt ». AN : 1 brouillon dans « Wenn? » (Projektmanager → Qualitätsmanagement, calcul O4), étiquette ville « Probe: durchgespielt · Vertretung » sur LN-Management ; 0 erreur page, 0 défilement horizontal. Captures : docs/plan-1217/compte2/captures-versuche-wenn-1222/ (6 jpg + 4 json). Correctifs trouvés au montage : caméra approchée (PL.karte.zeigen, comme P1 — de loin la ville efface les lignes), titres sans doublon. Commit 8e71608d5a6.
 - Générés : fichenIndex.json, schalterManifest.json (--pruefen 0) ; katalog1217 inchangé.
 
 ## 4. EN CE MOMENT
-Tâche de fond : `TZ=UTC` puis `TZ=Europe/Berlin npx vitest run src/modules/planspiel1215` → scratchpad/ps-utc.log, ps-ber.log. Worktree /home/user/josan-app propre (tout commité).
+scratchpad/voisins.sh en tâche de fond : 424 bancs voisins (scratchpad/voisins.txt : hors module lisant planspiel1215, gardes docs/schalter / manifest / fichenIndex, zeit) sur la branche et sur h86 (worktree scratchpad/h86), UTC+Berlin ; résultat scratchpad/voisins.out (« nouveaux » = rouges de la branche absents de h86). Worktree principal propre.
 
 ## 5. PROCHAINES ÉTAPES
-1. lire ps-utc.log/ps-ber.log ; 2. capture `node scripts/planspiel-versuche-wenn-1222/versuche-cap.mjs --tz=UTC` et `--tz=Europe/Berlin` (+ `--breite=1280`), commiter les captures ; 3. voisins (src/modules/zwillingRegler, src/modules/v2/ansicht/szenarienEcht, scripts gardes) UTC+Berlin vs h86 ; 4. lot_fini.py, PRETS.md, message COORD2.
+1. lire voisins.out, corriger tout rouge nouveau ; 2. `python3 docs/plan-1217/controle/lot_fini.py c2/planspiel-versuche-wenn-1222 <sha11> C2-PS-KONZEPT-T5 C2` ; 3. ligne PRETS.md ; 4. message COORD2.
 
 ## 6. RESTE
-Suite complète verte UTC+Berlin, voisins, app montée AN/AUS + captures, livraison PRÊT.
+Voisins, lot_fini, PRETS, message COORD2.
 
 ## 7. COMMENT REPRENDRE
-- `git fetch origin c2/planspiel-versuche-wenn-1222 && git checkout c2/planspiel-versuche-wenn-1222` (poussée, tête 5b6c88d6905).
+- `git fetch origin c2/planspiel-versuche-wenn-1222 && git checkout c2/planspiel-versuche-wenn-1222` (poussée, tête 8e71608d5a6).
 - Pièges : steuerung.js et appDaten.jsx sont épinglés à l'octet (ne faire que des fragments ajoutés, et les ajouter aux listes des bancs) ; spaet.js = 7 lignes (flux-lesen ⑤) ; pas de jsdom dans le dépôt (banc T5 = faux DOM) ; un seul vitest lourd à la fois.
 - Conception : host/einstellen/versuchMelden1222.js (registre sans import, no-op sans abonné), appelé à la fin de probeMachen (host/einstellen/steuerung.js) ; host/versucheWenn1222.js : clé, `versucheAnlegen(app)` pose `app.versucheWenn` (non énumérable), garde les brouillons (Probe réussie), relit `lesenWasWaere` avec `versuche`, enveloppe `app.wennSim.montieren` pour monter le bloc « Deine Proben aus Einstellen » au-dessus de la simulation, et marque la ville par `PL.karte.probeZeilen`. spaet.js ligne 6 : `machbarkeitAnlegen(versucheAnlegen(wennSimAnlegen(app0)))`, 7 lignes (banc flux-lesen ⑤).
 - Bancs : `npx vitest run src/modules/planspiel1215` ; générés : `node scripts/planspiel-1215/app-bauen.mjs src/modules/planspiel1215/host/planspiel.gen.js`, `node scripts/planspiel-1218/katalog1217-bauen.mjs`.
@@ -456,58 +490,65 @@ en retard sur d1-teile et schutz-regler-bauen envoyés à COORD2.
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-VITESSE.md -->
-# État C2-VITESSE — 22.12.2026 03:10Z UTC
+# État C2-VITESSE — 22.12.2026 04:11Z UTC
 
-## Mission reçue
-Ordre du Chef via COORD2 : « la rapidité du serveur et de l'application ». D'abord mesurer, ensuite corriger, toujours avec des chiffres avant/après.
-1. Serveur : les RPC lentes en prod (selbststaendigkeit 1390 ms, netz_eskalation 1011, autonomie_einheitlich 556, netz_automatik 371,
-   regler_lesen 329) → migration idempotente + inverse, prouvée en PGlite (même octet, temps).
-2. App : démarrage et Lage (390/1280) → correctifs sous clé perf:…_1221 AUS + fiche.
-3. Relevé docs/plan-1217/compte2/VITESSE-1221.md.
-Suite de COORD2 (h84) : ① SQL ohne_deckel dans supabase/migrations + banc ; ② netz_eskalation/automatik (cache du juge par pas) ; ③ démarrage de l'app.
+## 1. Identité / mission
+C2-VITESSE, fenêtre fille de COORD2 (compte 2, dépôt Wilyjames/josan-app). Ordre du Chef : la rapidité du serveur et de l'app.
+On mesure d'abord, puis on corrige, toujours avec des chiffres avant/après. Chaque correctif est sous une clé AUS (AUS = identique à l'octet).
+Côté app, le Chef veut la Lage en moins de 3 s au téléphone. Ordre COORD2 (02:48Z) : ③ CSS-en-JS (P4), puis ② écrans d'App en faul() (P5), puis ① catalogue V2 (P6).
 
-## FAIT
-- **P1** c2/vitesse-p1-1221 @ 7b2c4adecf, CONTROLE-OK, PRÊT (01:50Z) : clé serveur **perf:zwilling_satz_1221** (AUS, Empfehlung an),
-  migration 20261222100000_perf_zwilling_satz_1221.sql + inverse. Banc : selbststaendigkeit 538→85 ms, einheitlich 326→109 ms, même octet.
-  Posé dans h84 par COORD2, avec sa correction v_od (bf11e21aad).
-- **P2** c2/vitesse-p2-1221 @ 41f04aad5d (base h84), CONTROLE-OK, PRÊT (02:30Z) : 20261221950000_autonomie_ohne_deckel_1221.sql
-  (= besoins/20261221090000 ; renommages gardés par to_regprocedure, rejouable sur la prod) + inverse gardé ; ETAT-CIBLE (prod an) ;
-  banc 10 cartes dont ohne_deckel AN, pose ×2 / inverse ×2 ; rechte-matrix-1215 recalé (rouge de h84 : +6 lignes dans 20261222100000).
-- **P3** c2/vitesse-p3-1221 @ 4421d5acb9 (empilé sur P2), CONTROLE-OK, PRÊT (03:40Z) : clé serveur **perf:netz_wort_memo_1221**
-  (AUS, Empfehlung an), migration 20261222110000 + inverse ; netz_eskalation_lesen 716→270 ms (banc), même verdict à l'octet.
-- (A) démarrage mesuré au téléphone simulé : Lage 6,0–6,5 s après le clic ; découpage du build = −0,36 Mo seulement → rien livré ;
-  leviers chiffrés dans VITESSE-1221.md §5.
-- Relevé VITESSE-1221.md §0–§6 (bus et branches). Outils : scripts/c2-vitesse/{zeit,teile,gross,app,abhaengig}.mjs.
+## 2. Statut + heure
+04:11Z UTC — P4 livré : PRÊT 04:05Z, correctif « AUS = même code, entrée fichenIndex » à 186839d377, CONTROLE-OK. **P5 en mesure.**
 
-## EN COURS (03:10Z)
-Ordre COORD2 (02:48Z), après mes mesures : **③ d'abord (P4), puis ②, puis ①**. Chaque paquet a sa clé de build AUS et une
-mesure avant/après, à froid et avec cache.
-- Mesures : à froid (CPU×4, 9000 kbit) Lage 5,5–6,8 s, limitée par le RÉSEAU (≈ 5,9 Mo gzip avant la Lage). Précharger les
-  morceaux tardifs dès le clic est PIRE (7–8 s). Avec cache (CPU×4, réseau rapide) : 3,3–4,3 s.
-- **P4 `perf:css_kritisch_1221`** (build `VITE_PERF_CSS_KRITISCH_1221`, AUS), branche `c2/vitesse-p4-1221` (base h85), pas encore commise.
-  La Lage n'emploie que ≈ 1 100 des 21 700 règles de la feuille de l'app (2,44 Mo). Sous AN, le premier écran a la feuille
-  critique (≈ 120 Ko, liste générée depuis la couverture Chromium : 16 rôles × 390/820/1280). La feuille entière (morceau à
-  part, import()) la remplace dans le MÊME <style> après le premier écran, à la première touche, ou au plus tard après 2,5 s.
-  Essai : Lage avec cache 3,5 → 3,05 s (médianes). AUS : dist identique à h85, octet pour octet (diff -rq). Banc vitest 15/15.
-- Reste pour P4 : couverture 820, preuve navigateur (styles calculés feuille critique = entière, tous rôles et largeurs),
-  mesure avant/après (froid et cache, 390/1280, 3 passages), fiche, voisins, lot_fini, PRÊT.
+## 3. Passé (fait)
+- P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
+- P2 : SQL ohne_deckel dans supabase/migrations, avec son inverse. PRÊT 02:30Z.
+- P3 `perf:netz_wort_memo_1221` : netz_eskalation_lesen 716 → 270 ms. PRÊT 03:40Z, entre dans h86.
+- Mesures app (390, Chefin, Berlin) :
+  - à froid (CPU×4, 9000 kbit, 60 ms) : Lage 5,5–6,8 s, limitée par le réseau (≈ 5,9 Mo gzip de JS avant la Lage) ;
+  - précharger les morceaux tardifs dès le clic est PIRE (7–8 s) ;
+  - avec cache (CPU×4, réseau rapide) : 3,3–4,3 s.
+- **P4 `perf:css_kritisch_1221`** (clé de build `VITE_PERF_CSS_KRITISCH_1221`, AUS), branche `c2/vitesse-p4-1221` @ 5ea12c502c (base h85), poussée :
+  - Le premier écran reçoit une feuille critique de 1 315 règles (≈ 180 Ko de texte), au lieu de la feuille entière (21 700 règles, 2,44 Mo, qui devient un morceau à part, chargé par import()).
+  - La feuille entière la remplace ensuite dans le même <style> : à l'écran + creux, à la première touche, ou au plus tard après 2,5 s.
+  - AUS : dist identique à h85 (diff -rq).
+  - Preuve navigateur : styles calculés feuille critique = feuille entière, 0 différence sur **45/45 écrans** (15 rôles Büro × 390/820/1280).
+  - Banc vitest 18/18 UTC+Berlin. Voisins 32 fichiers UTC+Berlin verts, sauf verw-c-sondes.rouge (rouge aussi sur h85 : il exige SONDES_DIST).
+  - Garde fermeture vite.config (R9) verte.
+  - Essai : Lage avec cache 3,5 → 3,05 s (médianes).
 
-## RESTE (dans l'ordre)
-1. P4 (③) à finir. 2. P5 (②) : écrans importés statiquement par App.jsx → faul(), et ce qui peut sortir du chemin avant la Lage
-   (Planspiel, écrans lourds). 3. P6 (①) : catalogue V2 (157 Ko gz). 4. netz_automatik_heute, zwilling_regler_lesen : non traités.
+## 4. En ce moment
+**P5 `perf:app_faul_1221`** (clé de build `VITE_PERF_APP_FAUL_1221`, AUS), branche locale `c2/vitesse-p5-1221`, empilée sur P4.
+- Le plugin réécrit, au build seulement, trois imports d'App.jsx en faul() : GlobalSearch, Stammdaten et UnbestaetigtBoard (chacun rendu seulement sur sa vue).
+- Leurs fichiers sont ajoutés au préchargement au repos (faulVorladen).
+- Gain sur la coque : −0,19 Mo brut, −67 Ko gz (petit, comme prévu).
+- Mesure P4-AN contre P4+P5-AN en cours (m5-*.log dans le scratchpad).
+- Test vitest et fiche écrits, pas encore lancés ni commis.
 
-## Décisions et pourquoi
-- Correctifs serveur sous clé read_from (convention du dépôt) : clé AUS = corps d'hier à l'octet.
-- Pas de cache du verdict entier du juge netz : sa fermeture lit profiles, role_permissions, rechte_je_konto, Vertretungen,
-  auth.uid() et now(). Une péremption pourrait laisser passer un garde-fou de paie.
-- Pas de correctif app livré : aucun candidat sous clé ne montre de gain chiffré.
+## 5. Prochaines étapes
+1. **P5 (②)** — en cours (voir §4) ; : sous une clé de build, un plugin réécrit des imports statiques d'App.jsx en faul(). Candidats sûrs : GlobalSearch (159 Ko, seulement si sucheOpen) et Stammdaten (151 Ko, seulement view==="stamm") ; ensuite MsgsView, TutorialHost, UnbestaetigtBoard, maDesign2/Plan.
+   Écartés :
+   - ZwillingModulBand et GfAbteilungLeiste : rendus sur la Lage ;
+   - MaHeuteTor : méthode statique utilisée.
+   Gain attendu faible : la coque d'App est surtout faite de repositories et de logique.
+2. P6 (①) : catalogue V2, 157 Ko gzip.
+
+## 6. Reste
+- P5, P6.
+- netz_automatik_heute et zwilling_regler_lesen : non traités.
+- À froid sur 9 Mbit, < 3 s n'est pas atteignable avec ces leviers seuls.
+
+## 7. Comment reprendre
+- Branche P4 : `git fetch origin c2/vitesse-p4-1221`. Builds de banc : `scratchpad/bauen.sh <outDir> [VITE_…=an]` (double bank.supabase.co, aucun hôte réel).
+- Mesure : `node scripts/c2-vitesse/app.mjs --dist <dist> --cles <clés prod> --breiten 390 --tz Europe/Berlin --drossel 4,9000,60 --laeufe 3`.
+- Liste critique : `node scripts/c2-vitesse/css-kritisch.mjs --pruefen` (0 = à jour). Si la feuille a changé : `--erneuern`.
+- Preuve : `app.mjs --css-pruefen scripts/lib/css-kritisch-1221.gen.json`. Couverture : `app.mjs --css-nutzung <dossier>/c.json`.
 
 ## Pièges connus
-- Banc app.mjs : un pgrep -f qui cherche un motif de sa propre ligne de commande s'attend lui-même : lancer directement.
-- Les comptes Mitarbeiter n'emploient pas la feuille de l'app (MaSchlank a la sienne) : couverture vide, ignorée.
-- Banc app : il faut un build pour le double, avec VITE_SUPABASE_URL_STAGING=https://bank.supabase.co (le dist de session-start vise 127.0.0.1:9 → « Verbindung fehlt »).
-- La plupart des bancs PGlite sont exclus de la suite (scripts/pglite-ausschluss-1219.json) : « No test files found » = exclu, pas rouge.
-  La liste --pruefen est déjà en DÉRIVE sur la base (pas de notre fait).
-- serverRechte.json (rechte-matrix-1215) cite fichier:ligne de la DERNIÈRE définition : il faut le recaler à toute redéfinition ou tout décalage de lignes.
-- Monde de banc : scripts/c2-vitesse/gross.mjs (taille réaliste) ; clés de prod = CLES-PROD-1330.tsv « an » ∪ CLES-AN-PROD.txt.
+- Un pgrep -f dont le motif figure dans sa propre ligne de commande s'attend lui-même.
+- Les comptes Mitarbeiter n'emploient pas la feuille de l'app (MaSchlank a la sienne).
+- La couverture Chromium (ruleUsage) oublie des règles : on prend aussi les règles qui touchent un élément (querySelector dans la page).
+- La fermeture de vite.config.js interdit import() calculé et process.env pris comme valeur (garde R9).
+- La ligne `plugins:` de vite.config.js est figée (l1b-faul-vorladen) : brancher sur PLAN.plugin.
+- serverRechte.json cite fichier:ligne de la dernière définition. La plupart des bancs PGlite sont exclus : « No test files found » = exclu.
 
