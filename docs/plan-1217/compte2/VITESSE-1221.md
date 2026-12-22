@@ -1,0 +1,113 @@
+# VITESSE-1221 — rapidité du serveur et de l'application (C2-VITESSE, 22.12.2026)
+
+Demande du Chef : « la rapidité du serveur et de l'application. Mesurer d'abord, puis corriger ce qui est lent. Ne rien
+promettre sans chiffre avant/après. » Base : `reprise/c2-hotfix-h81-1221` (prochaine prod). Rien n'a touché la vraie base :
+toutes les mesures sont faites dans le monde de banc PGlite (données INVENTÉES), l'app sur un build factice local.
+
+## 0. Méthode (rejouable)
+
+* **Monde** : `scripts/r33/boot-bank/welt.mjs` (toutes les migrations, seed, 16 comptes de banc, 25 semaines de plan,
+  8,3 Mo d'app_state), **grossi** par `scripts/c2-vitesse/gross.mjs` à une taille réaliste : les 53 Abläufe / 252 pas de la
+  fixture du dépôt `ablaeufe-prod-20261207-nach-v1.json` (forme de la prod, aucun nom de personne), 84 chaînes d'escalade,
+  80 versions, 3 000 actions du moteur, 800 Vorgänge, 252 Vorschläge, 600 lignes de Verlauf du Regler, 120 scénarios,
+  40 réglages de Selbstständigkeit, 177 Stufen posées, 53 Stufen du Netz. Catalogue du Zwilling : 1 535 lignes (765 « aktion »).
+* **Clés** : `read_from` = monde + les 1 505 clés AN de la prod (`controle/CLES-PROD-1330.tsv` « an » ∪ `CLES-AN-PROD.txt`).
+* **Serveur** : `node scripts/c2-vitesse/zeit.mjs --cles <liste> --gross 1 [--sql <migration> --nach-an <clé>]` — compte
+  Chefin, N appels (le 1er écarté), médiane/min/max, sha256 de la sortie (horodatages masqués) avant / migration posée clé
+  AUS / clé AN. Morceaux : `scripts/c2-vitesse/teile.mjs --q "<sql>"`.
+* **App** : `node scripts/c2-vitesse/app.mjs --dist <build factice> --cles <liste>` — Chromium, double PostgREST
+  (`scripts/r33/boot-bank/pgrest.mjs`), connexion Chefin sur `/lage`, 390 et 1280, Europe/Berlin. Build factice :
+  `VITE_SUPABASE_URL_STAGING=https://bank.supabase.co`, toutes les autres adresses `http://127.0.0.1:9`, 172 fichiers JS,
+  0 hôte réel.
+* PGlite est un Postgres WASM mono-fil : ses temps ne sont PAS ceux de la prod. Le rapport prod / banc observé est ≈ 1,7–2,6
+  (prod 1 390 ms ↔ banc 538 ms ; 1 011 ↔ 561 ; 556 ↔ 326 ; 371 ↔ 161 ; 329 ↔ 137). Les gains sont donnés en banc, avant/après
+  sur le même monde ; la prod est « nicht gemessen » tant que COORD2 n'a pas posé.
+
+## 1. Serveur — les 5 RPC lentes
+
+| RPC | prod 21.12 | banc AVANT (médiane) | cause trouvée | suite |
+|---|---|---|---|---|
+| `zwilling_selbststaendigkeit_lesen` | ≈ 1 390 ms | 463–538 ms | 3 × 765 appels ligne par ligne : `zwilling_selbst_bereich(id)` (comptes par Bereich), puis dans `zwilling_selbst_vorschau()` encore `zwilling_selbst_bereich` + `zwilling_autonomie_grenze` — fonctions SECURITY DEFINER + search_path, jamais « inlinées », replanifiées à chaque appel (≈ 0,26 ms l'appel au banc) | **P1, corrigé** |
+| `netz_eskalation_lesen` | ≈ 1 011 ms | 490–590 ms | `netz_reglage_schutz(ablauf, nr)` sur chacun des 252 pas (≈ 2,2 ms l'un) : le juge des garde-fous (paie, argent, client, mots repliés, liste blanche) — `netz_motor_schutz` (0,4 ms), 4 × `netz_echt_alles_lohnwort` + jusqu'à 4 × `netz_schutz_wortliste` (expressions régulières), bloc EXCEPTION (sous-transaction) par pas | non corrigé (voir §1.2) |
+| `zwilling_autonomie_einheitlich` | ≈ 556 ms | 296–339 ms | branche `einheitlich_ensemble_1217` (AN en prod) : `zwilling_netz_stufe(id)` (plpgsql : to_regclass + lecture de clé + requête) sur les 1 535 lignes ≈ 230 ms | **P1, corrigé** |
+| `netz_automatik_heute` | ≈ 371 ms | 155–167 ms | `netz_autopilot_heute` : `netz_motor_stufe('weitergeben', a.id…)` sur chaque Ablauf (53 × 1,3 ms = 68 ms) + `netz_autopilot_projekte` (16 ms) + les Vorschläge ouverts | non corrigé (voir §1.2) |
+| `zwilling_regler_lesen` | ≈ 329 ms | 121–137 ms | la matrice : `zwilling_autonomie_stufen()` (70 ms, dont `zwilling_stufe5_schwelle` par ligne ≈ 29 ms) + `zwilling_zeile_profile` par ligne (20 ms) | non corrigé : gain attendu ≈ 30 % seulement |
+
+Les index sont bons (EXPLAIN : `zwilling_anker_katalog_idx`, `netz_motor_stufen_pkey` utilisés, 2–3 tampons par appel) :
+aucune de ces lenteurs n'est un index manquant ; toutes sont des **boucles de fonctions par ligne** (N+1 dans la base).
+
+### 1.1 P1 — `perf:zwilling_satz_1221` (clé serveur AUS, fiche `docs/schalter/perf-zwilling-satz-1221.md`)
+
+Migration `supabase/migrations/20261222100000_perf_zwilling_satz_1221.sql` (écrite seulement) + inverse
+`supabase/rollback/20261222100000_perf_zwilling_satz_1221_inverse.sql`. `zwilling_katalog_satz_1221()` rend, pour tout le
+catalogue en UNE requête, exactement `zwilling_selbst_bereich(id)`, `zwilling_autonomie_grenze(id)` et
+`zwilling_netz_stufe(id)` (mêmes expressions, réglages lus une fois : fonctions STABLE ou à cache par instruction). Clé AUS =
+corps d'hier, recopiés à l'octet.
+
+| RPC (banc, Chefin, médiane de 5) | AVANT | migration posée, clé AUS | clé AN | sortie |
+|---|---|---|---|---|
+| `zwilling_selbststaendigkeit_lesen` | 538 ms | 537 ms | **85 ms (−84 %)** | même sha256 (da9d3fd2…) |
+| `zwilling_autonomie_einheitlich` | 326 ms | 332 ms | **109 ms (−67 %)** | même sha256 (a5823abd…) |
+
+Banc `src/__tests__/c2-vitesse-1221/zwilling-satz-1221-pglite.test.js` : 8 cartes de clés (prod, sans autopilote, sans
+Stufe 5, Schutz-Regler AN avec un réglage non standard, eigene + Stopp-Deckel, sans ensemble, sans regler_schnell, tout AN) :
+sortie AN = AUS à l'octet, `zwilling_katalog_satz_1221()` = les trois fonctions ligne par ligne (0 écart sur 1 535 lignes) ;
+AN plus rapide (UTC : 463 → 82 ms et 335 → 121 ms ; Berlin : 525 → 81 ms et 339 → 110 ms) ; l'inverse rend les corps
+d'hier au caractère et retire les 3 fonctions neuves. 3/3 UTC et Europe/Berlin.
+Attendu en prod (même rapport) : selbststaendigkeit ≈ 1 390 → ≈ 220 ms, autonomie_einheitlich ≈ 556 → ≈ 190 ms —
+**nicht gemessen**, à mesurer par COORD2 après pose (`read_from["perf:zwilling_satz_1221"] = "an"`).
+Où l'app le sent : ouverture du Planspiel (`planspiel1215/host/quellen.js` lit `selbst`), écran Selbstständigkeit
+(ReglerSeite), Leitstand (`zwillingRegler/leitstand/laden.js` lit `autonomieEinheitlich`), Assistent.
+
+### 1.2 Non corrigé, avec la raison
+
+* `netz_eskalation_lesen` et `netz_automatik_heute` : le temps est dans les juges `netz_reglage_schutz` /
+  `netz_motor_stufe` (une centaine de lignes chacun, garde-fous paie / argent / client / « neu », clés M9, T0, T14, AUTO-1214).
+  Une version ensembliste fidèle demande de réécrire ces juges ; le risque (un garde-fou de paie qui laisserait passer) est
+  sans commune mesure avec le gain. Piste sûre pour un lot suivant : un **cache du juge par pas** (table
+  `netz_schutz_cache(ablauf, nr, empreinte)` où l'empreinte = md5 du texte du pas + version des classes + valeurs de
+  `netz_motor_werte()` + clés lues), relu par `netz_eskalation_lesen` ; à prouver à l'octet sur les bancs
+  `netz-reglage-schutz-*-1204` avant toute pose. Non fait ici.
+* `zwilling_regler_lesen` : déjà ensembliste (20261214120800) ; il reste ≈ 50 ms de 137 à gagner au banc (Stufe 5 et
+  profils par ligne). Gain trop petit pour toucher `zwilling_autonomie_stufen()`, lue par tout le Zwilling.
+
+## 2. App — démarrage et écran Lage (AVANT, build de la base)
+
+Chefin, Europe/Berlin, clés de prod AN, monde grossi, temps relatifs au clic « Anmelden » (machine du banc, sans bridage réseau ni CPU) :
+
+| | 1280 | 390 |
+|---|---|---|
+| JS chargé AVANT la connexion (formulaire) | 10 fichiers, **16,05 Mo** bruts (**4,47 Mo gzip**) : geteilt 9,65 Mo, stil 2,25, App 2,09, vendor 0,98 | 11 fichiers, 16,06 Mo |
+| JS chargé après le clic, jusqu'à la Lage | 12 fichiers, 6,36 Mo (1,49 Mo gzip) — dont geteilt-spaet 3,69 Mo et geteilt-mz 1,89 Mo | 11 fichiers, 6,35 Mo |
+| JS chargé jusqu'au repos | 16 fichiers, 10,13 Mo (2,24 Mo gzip) — + planspiel.gen 3,31 Mo et spaet (préchargement `perf:planspiel_vorladen`, au repos) | 15, 10,13 Mo |
+| Lage dessinée (`lage.schirm`) | 1 289 ms | 1 201 ms |
+| Calme (dernier appel) | 2 494 ms | 2 174 ms |
+| Appels au serveur après le clic | **114** (36 avant la Lage) | 73 (45 avant la Lage) |
+| Appels en double (même adresse + corps) | **10** : eventlog_stand ×4, plan_wochen_lesen (4 semaines) ×2, plan_wochen (en-têtes) ×2, notifv2 ×2, fristen_wirksam ×2, vorrat_ruhe ×2, fakten_lesen ×2 | 6 |
+| dont EN MÊME TEMPS (vol commun possible) | 2 : plan_wochen_lesen et tagesbericht_vorrat_ruhe | 2 |
+| Cascade (appels qui attendent la fin d'un autre) | profondeur 10 | 7 |
+| Temps serveur cumulé | 1 059 ms (plan_wochen_lesen 261 ms en 4 appels) | 827 ms |
+| Erreurs de page | 0 | 0 |
+
+**Les 5 RPC lentes ne sont PAS appelées au démarrage de la Lage** (Chefin) : elles le sont à l'ouverture du Planspiel,
+de la Selbstständigkeit, du Leitstand et du Netz-Cockpit. Le gain de P1 se voit donc là, pas au premier écran.
+
+Ce qui pèse au démarrage :
+1. **Le volume de JS** : 16 Mo bruts avant même la connexion (l'app entière est préchargée pendant le formulaire, voulu par
+   R3.5 28.10 pour le menu), puis 5,6 Mo de `geteilt-spaet` + `geteilt-mz` tirés par les blocs V2/Zwilling de la Lage (sur la machine du banc,
+   aucun appel ne part entre 603 et 769 ms pendant leur arrivée ; sur un téléphone le calcul est plusieurs fois plus long). C'est le découpage du build
+   (`scripts/lib/chunk-plan.mjs`, groupes « geteilt ») : il **ne peut pas être mis derrière une clé** (le build est le même
+   pour tous). À traiter par un lot de découpage dédié, avec son banc de morceaux (k4-chunk-plan, r35-chunk-gruppen).
+2. **Les doublons** : 10 appels sur 114, mais 2 seulement partent en même temps ; les autres sont des relectures à quelques
+   centaines de ms (eventlog_stand ×4 entre 2,0 et 2,5 s, après la Lage). Un regroupement « en vol » sous clé ne gagnerait
+   que 2 appels (≈ 20 ms serveur au banc) : **pas de correctif livré**, faute de gain mesurable (même verdict que
+   `v2_lage_schnell3_1220`, écarté le 20.12).
+
+Pas de correctif app livré dans ce lot : aucun candidat commutable n'a montré de gain chiffré. La mesure est rejouable
+(`scripts/c2-vitesse/app.mjs`) pour le futur lot de découpage.
+
+## 3. Paquets
+
+| Paquet | Branche | Contenu | Gain mesuré (banc) |
+|---|---|---|---|
+| P1 | `c2/vitesse-p1-1221` | `perf:zwilling_satz_1221` (serveur) + outils de mesure + ce relevé | selbststaendigkeit −84 %, autonomie_einheitlich −67 %, même sortie à l'octet |
