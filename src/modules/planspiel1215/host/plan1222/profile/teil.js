@@ -3,7 +3,7 @@ import { PROFILE, haeltVon } from "./daten.js";
 import { modellFuer } from "./quellen1222.js";
 import { spielStand } from "./spiel.js";
 
-const ZUSTAND = { gruen: "gut", orange: "achtung", rot: "rot", nicht_gelesen: null };
+const ZUSTAND = { gruen: "gut", teils: null, orange: "achtung", rot: "rot", nicht_gelesen: null };
 /** Les 15 points « prof.<key> », leurs liens vers ce qu'ils tiennent, et le passage des lignes d'un absent. PUR (lit k). */
 export function modell(k) {
   const s = spielStand(), m = modellFuer(k, s.spiel, s.funktionen), an = (p) => `prof.${p}`;
@@ -18,4 +18,4 @@ export function modell(k) {
 }
 /** Pose le plan B dans les panneaux de la ville (« Mein Platz », fiches prof.*, fn.*, mod.*, kat.*) ; appelé à chaque lecture. */
 export const montieren = (app) => import("./stadt.jsx").then((m) => m.stadtMontieren(app)).catch((e) => { console.error(e); });
-export default { id: "profile", modell, montieren };
+export default { id: "profile", modell, stadt: montieren };

@@ -21,7 +21,7 @@ import { ansichtFuer } from "../innenAnsichten.js";
 import { wocheKw51 } from "../../lesen/innen/__tests__/_domaenen-hilfe.js";
 
 const SCHALTER = "fix:planspiel_innen_bau_material_1220";
-const basisAn = (k) => !String(k).startsWith("concept:") && k !== "planspiel:innen_projekte_1218" && k !== "fix:planspiel_innen_meldungen_1220" && k !== "fix:planspiel_innen_grund_1222" && k !== "fix:planspiel_belege_heute_1222";   // fusion prod e01dc77734 + P-INNEN-MELDUNGEN : la capture « vorher » date d'avant cette clé, elle reste hors de la carte
+const basisAn = (k) => !String(k).startsWith("concept:") && k !== "planspiel:innen_projekte_1218" && k !== "fix:planspiel_innen_meldungen_1220" && k !== "fix:planspiel_innen_grund_1222" && k !== "fix:planspiel_belege_heute_1222" && k !== "planspiel:innen_modell_1222";   // fusion prod e01dc77734 + P-INNEN-MELDUNGEN : la capture « vorher » date d'avant cette clé, elle reste hors de la carte
 const AUS = (k) => k !== SCHALTER && basisAn(k);
 const AN = (k) => basisAn(k);
 const HEUTE = "2026-12-16";

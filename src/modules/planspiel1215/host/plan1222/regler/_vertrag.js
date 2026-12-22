@@ -13,10 +13,16 @@
 //  ÉCRIRE   reglerUebernehmen(regler, wert, { quellen, profil, rechte?, grund?, porten? }) → Promise<{ ok, text, beleg? }>
 //           reglerZurueck(beleg, { quellen, profil, rechte?, porten? })                    → Promise<{ ok, text }>
 //             Seulement par les fonctions existantes de l'app (leurs droits, leur Verlauf). Refus : ok false, le texte de l'app.
+//  CLIENT   kundenListe(quellen) → [{ kunde, baustellen: [name] }] | null (pas lu) ; reglerFuerKunde(katalog, regler, kunde) → Gruppe | null
+//           kundeUebernehmen(gruppe, wert, opt) → { ok, text, belege[], quellen } ; kundeZurueck(belege, opt) → { ok, text, belege (restants) }
+//             Une Frist « für alle Baustellen von … » = la même Frist posée sur chaque Baustelle connue du client. Une nouvelle n'est pas comprise : dit.
+//  VERLAUF  reglerVerlauf({ quellen, katalog, hoechstens? }) → [{ am, wer (profil), id, name, vorherText, nachherText, wirkung: { satz } | null, beleg | null, zurueckWarum }]
+//             le plus récent d'abord. wirkung : la part mesurée avant et après (jamais « grâce à ») ; pas encore mesurable : null.
+//             Pas lus par l'app : Träger et limites du Netz (elles n'y figurent pas).
 //  BUTS     zieleListe({ stand, quellen }) → Ziel[] ; wegeZumZiel(zielId, { katalog, quellen, stand, porten? }) → Promise<Wege>
 //
 //  Regler = {
-//    id            "soll.gesamt" · "soll.glied.<2-5|7>" · "soll.profil.<profil>.<ziel>" · "frist.<art>.<element>[@projekt:<name>|@profil:<p>]" ·
+//    id            "soll.gesamt" · "soll.glied.<2-5|7>" · "soll.bedingung.<key>" · "soll.profil.<profil>.<ziel>" · "frist.<art>.<element>[@projekt:<name>|@profil:<p>]" ·
 //                  "vertretung.<profil>" · "traeger.<profil>" · "verteilung.<katalogId>" · "selbst.global" · "selbst.bereich.<b>" ·
 //                  "autonomie.<katalogId>" · "ablauf.<id>" · "schwelle.<katalogId>" · "netz.<feld>"
 //    art           une clé de ARTEN ; gruppe : une clé de GRUPPEN (les quatre choix du concept V2 §10.6)

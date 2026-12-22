@@ -2,6 +2,7 @@
 // Données inventées ; aucune base, aucun réseau.
 import { afterEach, describe, expect, it } from "vitest";
 import { INNEN_GRUND_SCHALTER, INNEN_QUELLEN, OHNE_QUELLE, _innenGrundBanc, innenBereiche, innenGrundDazu, innenHalten, keyMotiv, leerKurz } from "../grund.js";
+import { liveSatz } from "../live.js";
 import { QUELLE_WORT } from "../../../../lesen/innen/quelleWort.js";
 import { leerText } from "../../../../lesen/innen/ansicht/univers/universModell.js";
 
@@ -99,5 +100,22 @@ describe("fix:planspiel_innen_grund_1222", () => {
     const satz = { id: "kw", text: "Keine Kalenderwoche: das heutige Datum fehlt." };
     expect(innenGrundDazu("baustelle", { nichtGelesen: [satz] }, {}, { an: AN }).nichtGelesen[0]).toBe(satz);
     const v = { verweigert: true }; expect(innenGrundDazu("baustelle", v, {}, { an: AN })).toBe(v);
+  });
+  it("Zwilling : l'état live déjà lu par la ville est dit ; sans droit ou sans lecture, jamais un 0", async () => {
+    banc();
+    const netzVerlauf = { vorschlaege: [{ ablauf_id: "x", erstellt_am: "2026-12-10T08:00:00Z" }, { ablauf_id: "lohn_x", erstellt_am: "2026-12-20T08:00:00Z" }],
+      vorgaenge: [{ stand: "offen", eroeffnet_am: "2026-12-09T08:00:00Z" }], aktionen: [{ simuliert: true, erledigt_am: "2026-12-21T08:00:00Z" }] };
+    const m = { nichtGelesen: [{ id: "live", text: "Live-Zustand: nicht gelesen." }] };
+    const q = await innenHalten("zwilling", async () => ({ netzVerlauf }), o());
+    const r = innenGrundDazu("zwilling", m, q, { an: AN });
+    expect(r.nichtGelesen).toEqual([]);
+    expect(r.quellenTexte).toEqual(["Live-Zustand des ganzen Netzes, letzte 28 Tage: 1 Vorschlag, 1 Vorgang (davon 1 offen). Zuletzt am 10.12.2026."]);
+    expect(liveSatz({ vorschlaege: [], vorgaenge: [], aktionen: [] })).toBe("Live-Zustand des ganzen Netzes, letzte 28 Tage: nichts gelaufen.");
+    expect(liveSatz({ vorgaenge: [] })).toMatch(/Vorschläge und Aktionen: nicht gelesen\.$/);
+    expect(liveSatz({ fehler: "x" })).toBeNull(); expect(liveSatz(null)).toBeNull();
+    const v = await innenHalten("zwilling", async () => ({ netzVerlauf }), o({ profil: "verwaltung" }));
+    expect("netzVerlauf" in v).toBe(false);
+    expect(innenGrundDazu("zwilling", m, v, { an: AN }).nichtGelesen[0].text).toBe("Live-Zustand: kein Recht für dein Profil.");
+    expect(innenGrundDazu("zwilling", m, {}, { an: AN }).nichtGelesen[0].text).toMatch(/^Live-Zustand: nicht gelesen\./);
   });
 });

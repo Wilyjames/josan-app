@@ -8,6 +8,8 @@ import { traegerLesen, nurHauptprofilAn } from "../../../../zwillingRegler/traeg
 import { sollZielePorten } from "../../../../zwillingRegler/eineSeite/sollZiele.js";
 import { stufe5Porten, stufe5An } from "../../../../zwillingRegler/stufe5/stand.js";
 import { fristenKatalog, BEDINGUNG_FRISTEN } from "../../../../zwillingRegler/leitstand/fristenWirken.js";
+import { bedingungSollAn } from "../../../gesten/soll.js";
+import { dossierLesen } from "../../../../zwillingRegler/conceptReste/reglerReste.js";
 import { pultLesen } from "../../pupitre/pupitreDaten.js";
 
 const LEITUNG = ["chefin", "master"];
@@ -27,6 +29,7 @@ export const REGLER_LESER = Object.freeze({
   profilziel: () => sollZielePorten().profilLesen(),
   stufe5: nurLeitung(() => (stufe5An() ? stufe5Porten().lesen() : null)),
   pult: nurLeitung(({ profil }) => pultLesen({ profil })),
+  dossier: nurLeitung(() => dossierLesen()),   // les 120 dernières décisions (Ziele, Fristen, Selbstständigkeit)
 });
 const NAMEN = Object.keys(REGLER_LESER);
 
@@ -44,6 +47,7 @@ export async function reglerLesen({ profil = null, heute = "", quellen = {}, les
   zuLesen.forEach((n, i) => { aus[n] = werte[i]; });
   aus.bekannt = bekannteFristen();
   aus.stufe5An = stufe5An();
+  aus.bedingungSollAn = bedingungSollAn();
   return aus;
 }
 

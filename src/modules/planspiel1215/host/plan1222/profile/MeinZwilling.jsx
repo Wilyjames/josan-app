@@ -1,52 +1,78 @@
 // ============================================================
-//  PLANSPIEL · PLAN 1222 · profile/MeinZwilling.jsx — dans « Mein Platz » et dans la fiche du bâtiment d'un profil : « Mein Zwilling » = le Planspiel filtré sur un
-//  profil. L'état, trois actions au plus par heures débloquées, les objectifs, les leviers, la charge, les modules. Rien n'est écrit.
+//  PLANSPIEL · PLAN 1222 · profile/MeinZwilling.jsx — le jumeau d'UN profil, dans « Mein Platz » et dans la fiche de son bâtiment :
+//  sa boucle dessinée, ses trois mesures au plus avec « Übernehmen », ce qui la frappe, ce qu'elle attend des autres, ses objectifs.
+//  Leviers, charge et modules restent derrière « Mehr ». Une cause de lecture manquante est dite une fois, pas à chaque ligne.
 // ============================================================
+import { lazy, Suspense } from "react";
 import { Teil, Liste, Zeile, Werte, Knopf, Gesten, Zustand, Leer } from "../design/Bauteile.jsx";
-import { zuSchirm } from "../../../../suche/ziel.js";
-import { NICHT_GELESEN, nameVon, stdText, zahlText } from "./daten.js";
-import { fensterVon } from "./quellen1222.js";
+import { NICHT_GELESEN, nameVon, zahlText } from "./daten.js";
+import { fensterVon, istLeitung } from "./quellen1222.js";
 import { useModell, farbeVon, zeilenText, planBZeigen } from "./ansicht.js";
+import KreisBild from "./KreisBild.jsx";
+import Massnahmen from "./Massnahmen.jsx";
 import PlanBStil from "./PlanBStil.jsx";
 
-const Z_FARBE = { erreicht: "ok", abweichung: "spaet", nicht_gemessen: "ungelesen", nicht_messbar: "ungelesen" };
+const HandGesten = lazy(() => import("../hand/HandGesten.jsx"));
+const Z_FARBE = { erreicht: "ok", abweichung: "spaet" };
+const ungelesen = (z) => z.stand === "nicht_gemessen" || z.stand === "nicht_messbar";
 const zeile = (id) => planBZeigen({ reiter: "zeilen", zeile: id });
+
+function Ziele({ ziele, eigen }) {
+  const offen = ziele.filter(ungelesen), gruende = [...new Set(offen.map((z) => z.grund).filter(Boolean))];
+  const satz = !eigen ? "Gemessen werden sie nur beim Profil selbst." : gruende.length ? `Grund: ${gruende.join("; ")}` : offen.some((z) => z.stand === "nicht_gemessen") ? "Die Liste der Fälle ist nicht ganz gelesen, oder die App hat dafür keine Quelle." : "Die App hat dafür noch keine Quelle.";
+  return <Teil titel="Ziele"><Liste name="Ziele">{ziele.map((y) => <Zeile key={y.id} zustand={ungelesen(y) ? "ungelesen" : Z_FARBE[y.stand]} name={y.text} neben={ungelesen(y) ? null : y.standText} />)}</Liste>
+    {offen.length ? <p className="psd-quelle">{offen.length === ziele.length ? "Kein Ziel ist gemessen." : `${offen.length} von ${ziele.length} Zielen ${offen.length === 1 ? "ist" : "sind"} nicht gemessen.`} {satz}</p> : null}</Teil>;
+}
+const namen = (l) => l.map((x) => x.text || x.label).join(" · ");
+function Stoerungen({ l, eigen }) {
+  const jetzt = l.filter((x) => x.anzahl > 0), ruhig = namen(l.filter((x) => x.anzahl === 0)), ohne = namen(l.filter((x) => x.stand === "ohne_messung")), ungel = namen(l.filter((x) => x.stand === "nicht_gelesen"));
+  return <Teil titel="Was dazwischenkommt">{jetzt.length ? <Liste name="Störungen">{jetzt.map((x) => <Zeile key={x.text} data-stoerung={x.stand} zustand={x.zustand} name={x.text} neben={`${zahlText(x.anzahl)} ${x.anzahl === 1 ? "Fall" : "Fälle"} jetzt`} />)}</Liste> : null}
+    {ungel ? <p className="psd-satz">{ungel}</p> : null}
+    {ungel ? <p className="psd-quelle">{eigen ? "Die Liste der Fälle ist nicht gelesen." : "Ob es gerade trifft, sieht nur das Profil selbst."}</p> : null}
+    {ruhig ? <p className="psd-quelle">Gerade kein Fall: {ruhig}</p> : null}
+    {ohne ? <p className="psd-quelle">Zählt die App noch nicht: {ohne}</p> : null}</Teil>;
+}
+function Braucht({ l, k }) {
+  const da = l.filter((x) => x.zustand === "spaet" || x.zustand === "blockiert"), gut = l.filter((x) => x.zustand === "ok"), still = l.filter((x) => x.zustand === "neutral"), weg = l.filter((x) => x.zustand === "ungelesen");
+  return <Teil titel={k.profilHier === "chefin" ? "Wo es abweicht" : "Was es von anderen braucht"}>
+    {!l.length ? <p className="psd-satz">{k.profilHier === "chefin" ? "Kein Regelkreis weicht ab." : "Dieser Regelkreis hängt von keinem anderen ab."}</p> : null}
+    {da.length ? <Liste name="Bedingungen">{da.map((x) => <Zeile key={x.id} data-braucht={x.id} zustand={x.zustand} name={x.label} neben={x.name && x.name !== x.label ? `${x.text} · ${x.name}` : x.text} onClick={x.profil ? () => k.zoomen("profil", x.profil) : undefined} />)}</Liste> : null}
+    {gut.length ? <p className="psd-quelle">Kein Problem: {gut.map((x) => x.label).join(" · ")}</p> : null}
+    {still.length ? <p className="psd-quelle">Kein Fall in deiner Liste: {still.map((x) => x.label).join(" · ")}</p> : null}
+    {weg.length ? <p className="psd-quelle">Nicht gelesen: {weg.map((x) => x.label).join(" · ")}</p> : null}</Teil>;
+}
 
 export default function MeinZwilling({ k }) {
   const { m } = useModell(k), z = m.mein;
   if (!z) return <section className="p22b"><PlanBStil /><Leer titel="Kein Profil des Büros."><p>Wähle ein Profil in der Organisation.</p></Leer></section>;
-  const x = z.kreis, l = z.last, eigen = z.profil === k.profil, offen = z.aktionen == null ? [] : z.erledigt.offen, darf = fensterVon(k.profil);
-  // d'abord ce qu'il faut faire ; un profil dont on ne voit pas la liste commence par son état
-  const jetzt = (
-        <Teil titel={z.erledigt.wahr ? "Alles erledigt" : "Jetzt zuerst"}>
-          {z.aktionen == null ? <Leer titel="Aufgaben nicht gelesen."><p>{eigen ? "Der Zwilling hat deine Liste noch nicht geladen." : "Die Aufgaben sieht nur das Profil selbst."}</p></Leer>
-            : z.aktionen.length ? <Liste name="Höchstens drei Aktionen">{z.aktionen.map((a) => <Zeile key={a.id} data-aktion="" name={a.text} neben={`${a.stundenText}${a.geschaetzt ? " (geschätzt)" : ""}`} onClick={a.ziel && darf.has(a.ziel) ? () => zuSchirm(a.ziel, a.anker || "") : undefined} />)}</Liste>
-              : z.erledigt.wahr ? <p className="psd-satz">Alle Ziele sind gemessen und erreicht. Kein Fall ist offen.</p> : null}
-          {offen.length ? <Liste name="Noch offen">{offen.map((t) => <Zeile key={t} name={t} zustand={/nicht (gelesen|gemessen)/.test(t) ? "ungelesen" : "spaet"} />)}</Liste> : null}
-        </Teil>
-  );
+  const x = z.kreis, r = z.regelkreis, l = z.last, eigen = z.profil === k.profil, mass = z.massnahmen;
   return (
     <section className="p22b" data-mein-zwilling={z.profil} data-eingebettet={k.eingebettet ? "" : undefined} aria-label={`Zwilling ${z.name}`}>
       <PlanBStil />
-      <h2 className="p22b-kopf">{eigen ? "Mein Zwilling" : k.eingebettet ? "Sein Regelkreis" : z.name}</h2>
-      <p className="p22b-unter"><Zustand zustand={farbeVon(x.zustand)} wort={x.zustandText} /> {eigen ? `${z.name} · ` : ""}{x.haeltText}</p>
+      <h2 className="p22b-kopf">{eigen ? "Mein Regelkreis" : k.eingebettet ? "Sein Regelkreis" : z.name}</h2>
+      <p className="p22b-unter"><Zustand zustand={farbeVon(x.zustand)} wort={x.zustandText} />{eigen ? ` ${z.name}` : ` ${x.haeltText}`}</p>
+      <KreisBild r={r} name={z.name} />
+      {x.rolle ? <p className="psd-quelle">{x.rolle}</p> : null}
       <div className="p22b-mein">
-        {z.aktionen == null ? null : jetzt}
-        <Teil titel="Stand">
-          <Werte paare={[["Soll", x.soll.wert == null ? (x.ist.nichtGelesen ? null : x.soll.text) : `${x.soll.text}${x.soll.herkunft ? ` · ${x.soll.herkunft}` : ""}`], ["Ist", x.ist.nichtGelesen ? null : `${x.ist.text}${x.ist.geschaetzt ? " (geschätzt)" : ""}${x.ist.quelle ? ` · ${x.ist.quelle}` : ""}`],
-            ...(x.unterwegs ? [["Unterwegs", stdText(x.unterwegs)]] : []), ["Abstand", x.abstand == null ? (x.ist.nichtGelesen ? null : "ohne Soll nicht messbar") : x.abstandText], ["Verloren", x.verlust == null ? null : `${x.verlustText}${x.verlust > 0 ? ` · ${x.gewicht.text}` : ""}`]]} />
-          {x.ist.nichtGelesen ? <p className="psd-quelle">Es fehlt: {x.ist.nichtGelesen}</p> : null}
-          <p className="psd-quelle">Gemessen in:</p>
-          <Gesten>{x.module.map((y) => <Knopf key={y.id} data-modul-link={y.id} onClick={() => planBZeigen({ reiter: "module", modul: y.id })}>{y.label}</Knopf>)}</Gesten>
+        <Teil titel={z.erledigt.wahr ? "Alles erledigt" : "Der Zwilling schlägt vor"}>
+          {mass == null ? <p className="psd-satz">{eigen ? "Der Zwilling hat deine Liste noch nicht geladen." : `Was ansteht, sieht und entscheidet ${z.name} selbst.`}</p>
+            : mass.length ? <Massnahmen liste={mass} darf={fensterVon(k.profil)} />
+              : <p className="psd-satz">{z.erledigt.wahr ? "Alle Ziele sind gemessen und erreicht. Kein Fall ist offen." : "Kein Fall ist in deiner Liste."}</p>}
         </Teil>
-        {z.aktionen == null ? jetzt : null}
-        <Teil titel="Ziele"><Liste name="Ziele">{x.ziele.map((y) => <Zeile key={y.id} zustand={Z_FARBE[y.stand]} name={y.text} neben={`${y.standText}${y.stand !== "erreicht" && y.grund ? ` · ${y.grund}` : ""}`} />)}</Liste></Teil>
-        <Teil titel="Hebel"><Liste name="Hebel">{x.hebel.map((y) => <Zeile key={y.text} name={y.text} neben={y.zeile ? (y.stufe.stufe == null ? `Selbstständigkeit ${NICHT_GELESEN}` : y.stufe.text) : "ohne eigene Zeile im Katalog"} onClick={y.zeile && y.imKatalog ? () => zeile(y.zeile) : undefined} />)}</Liste></Teil>
+        <Ziele ziele={x.ziele} eigen={eigen} />
+        <Stoerungen l={r.stoerungen} eigen={eigen} />
+        <Braucht l={r.braucht} k={{ ...k, profilHier: z.profil }} />
+      </div>
+      {r.totzeit ? <p className="psd-quelle">{r.totzeit}</p> : null}
+      <details><summary>Mehr: Hebel, Last, Fenster</summary>
+        <Teil titel="Hebel"><Liste name="Hebel">{x.hebel.map((y) => <Zeile key={y.text} name={y.text} neben={y.zeile ? (y.stufe.stufe == null ? istLeitung(k.profil) ? `Selbstständigkeit ${NICHT_GELESEN}` : "Selbstständigkeit: das sieht nur die Leitung" : y.stufe.text) : "ohne eigene Zeile im Katalog"} onClick={y.zeile && y.imKatalog ? () => zeile(y.zeile) : undefined} />)}</Liste></Teil>
         <Teil titel="Last">
           <Werte paare={[["Bekommt heute", l ? zeilenText(l.heute) : null], ["Übernimmt", !l ? null : z.uebernimmt.length ? z.uebernimmt.map((u) => `${zeilenText(u.zeilen)} von ${u.name}`).join(", ") : "nichts"], ["Fehlt", !l || l.stand === "unbekannt" ? null : l.stand === "da" ? "nein" : l.an ? `ja, ${nameVon(l.an)} vertritt` : "ja, ohne Vertretung"]]} />
           <Gesten><Knopf onClick={() => planBZeigen({ reiter: "zeilen", nurProfil: z.profil, nurModul: null, suche: "", zeile: null, mehr: 1 })}>{l ? `${zahlText(l.eigen + l.alle)} Zeilen ansehen` : "Zeilen ansehen"}</Knopf><Knopf onClick={() => planBZeigen({ reiter: "last" })}>Abwesenheit spielen</Knopf></Gesten>
+          {istLeitung(k.profil) && !m.spielt ? <Suspense fallback={null}><HandGesten objekt={{ typ: "profil", id: z.profil, name: z.name }} /></Suspense> : null}
         </Teil>
-      </div>
+        <Teil titel="Gemessen in"><Gesten>{x.module.map((y) => <Knopf key={y.id} data-modul-link={y.id} onClick={() => planBZeigen({ reiter: "module", modul: y.id })}>{y.label}</Knopf>)}</Gesten></Teil>
+      </details>
     </section>
   );
 }

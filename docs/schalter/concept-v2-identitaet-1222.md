@@ -1,7 +1,7 @@
 # concept:v2_identitaet_1222 — Wochenplan: eine Kopie nennt ihr Original, eine unklare Projekt-Zuordnung bleibt « nicht zugeordnet » (Konzept §5.4)
 
 **Clé** : `read_from["concept:v2_identitaet_1222"] = "an"` — **livrée AUS** (absente). Client seulement, aucune migration.
-Lue par `src/lib/tagMarken.js` (`identitaetAn`) ; règle pure `src/modules/projekte/identitaet1222.js` ; affichage `src/modules/projekte/components/Identitaet1222.jsx`.
+Lue par `src/lib/tagMarken.js` (`identitaetAn`) ; règle pure `src/modules/projekte/identitaet1222.js` ; affichage `HerkunftKopie.jsx`, `ProjektUnklar.jsx`, `NichtZugeordnet.jsx` (`src/modules/projekte/components/`).
 
 **Profil** : Einsatzleitung, Disposition und Projektmanagement im Wochenplan. Die möglichen Projekte sieht nur, wer das Recht `projekte` hat.
 
