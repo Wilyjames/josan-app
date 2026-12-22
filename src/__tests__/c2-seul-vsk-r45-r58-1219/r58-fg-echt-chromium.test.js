@@ -111,7 +111,10 @@ describe("I167d · R58 à l'écran (FgEcht, Chromium, 390)", () => {
     expect(paket.bouchons.length).toBeGreaterThan(0);   // rechte.js → lib/lohnKontoProfile.js, etc. : remplacés avant lecture
     for (const b of paket.bouchons) expect(PAIE_NAME.test(b), b).toBe(true);
     // tout module du paquet dont le nom parle de paie (même « Lohn… », que PAIE_NAME rate) est un bouchon, jamais lu
-    expect(paket.geladen.filter((n) => /lohn/i.test(n) && !paket.bouchons.includes(n))).toEqual([]);
+    // 22.12 (C2) : la liste FERMÉE des 2 faux positifs de /lohn/i (« digitalOhneDokument », « signalOhneAblauf » : pas de la paie),
+    //  par chemin exact — la même que c2-vsk-1219/ohne-paie-1219.test.js (AUSNAHMEN) ; tout autre nom en « lohn » reste rouge.
+    const OHNE_PAIE_AUSNAHMEN = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
+    expect(paket.geladen.filter((n) => /lohn/i.test(n) && !paket.bouchons.includes(n) && !OHNE_PAIE_AUSNAHMEN.has(String(n).replace(/\\/g, "/").replace(/^.*?(src\/)/, "$1")))).toEqual([]);
     const r = await zeigen(AN, "chefin");
     expect(r.porte).toEqual({ faul: "function", leer: [] });
     expect(r.text.trim().length).toBeGreaterThan(0);

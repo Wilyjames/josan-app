@@ -187,7 +187,7 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
       for (const id of e.liens) if (!erste.liens.some((l) => l.id === id && l.ecrivain.porte === p)) fehler.push(`${p} : lien ${id} absent`);
     }
     expect(fehler).toEqual([]);
-  });
+  }, 120000);   // ROUGES 22.12 (C2) : balayen() parcourt tout l'arbre — 18,7 s mesurées sur la prod pour 20 s de limite (rouge sous charge) ; délai explicite, rien d'autre ne change
 
   it("⑤ la matrice compte exactement les liens, module écrivain par module lecteur", () => {
     const m = {};
