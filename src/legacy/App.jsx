@@ -93,7 +93,7 @@ import { kollisionsMeldung, schreibFehlerSatz, haltZeile, schluesselText, zeitTe
 // 28.09.2026 · UPDATE 14, n°461 — les deux clefs qui ne portent aucune saisie.
 import { istProjektion, projektionAufFrisch } from "../lib/projektionen.js";
 // 05.09.2026 · S10 — la file d'écriture qui se vide avant que la page ne meure.
-import { planHinweiseFuerMeldung, titelKonflikt } from "../lib/wochenplanGleichzeitig.js"; import { schreibFile } from "../lib/schreibfile.js"; import { eingabeBeginnt } from "../modules/pwa/neue-version.js"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from "../lib/planAntwortUebernehmen.js";
+import { planHinweiseFuerMeldung, titelKonflikt } from "../lib/wochenplanGleichzeitig.js"; import { schreibFile } from "../lib/schreibfile.js"; import { eingabeBeginnt } from "../modules/pwa/neue-version.js"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen, wocheNachgezogen } from "../lib/planAntwortUebernehmen.js";
 import { letzteSchreibfolge } from "../lib/letzteSchreibfolge.js";
 import { distanceKm, naehe, adresseAusPunkt } from "../lib/geo.js"; import { baustellenOrt } from "../lib/baustellenOrt.js"; import { kurzLinkPunkt } from "../lib/kartenlink.js";   // HOTFIX-FLOTTE 11.11 : Adresse der Baustelle = Treffpunkt (ligne remplacée)
 import { demoData } from "../lib/demoData.js"; import { fehlerInSicht } from "../lib/fehlerInSicht.js"; import MaC2Antrag from "../modules/ma-einreichen/MaC2Antrag.jsx"; import { MQ_EINR } from "../modules/ma-einreichen/mq.js"; import { C2_ANTRAG_TYPEN } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import { teamServer } from "../modules/chat/teamRechte.js"; import { EINGANG_ART } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import MaC2SucheTor from "../modules/ma-suche/MaC2SucheTor.jsx"; import { teamAbteilungZiel } from "../modules/maTeamB1/teamZiel.js"; import { vorschussHeuteSchonText } from "../modules/antraege/timeline.js"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
@@ -374,7 +374,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
 import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js"; import { MaLnZeile, MaTreffpunkt, MaErinnerungen, MaFreieTage, MaIcon } from "../modules/ma/maPlanSchirm.jsx"; import { cbarKlasse, ohneEmoji } from "../modules/ma/maPlanLogik.js"; import { lnZiel } from "../modules/ma/lnZiel.js";   import { MaWocheKalender } from "../modules/ma/maWocheKalender.jsx"; import { wochenBlickTage, naechsteAktion, startZeit } from "../modules/ma/maPlanLogik.js"; import { MQ2 } from "../modules/maDesign2/mq.js"; import { Stunden } from "../modules/maDesign2/stunden/Stunden.jsx"; import { Plan } from "../modules/maDesign2/plan/Plan.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms · 03.11. : MA-Woche (Kalender + nächste Aktion)
-import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx"; import LadeWache from "../components/LadeWache.jsx"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>;   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
+import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen, planBasis } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx"; import LadeWache from "../components/LadeWache.jsx"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>;   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
 import { maPasst } from "../lib/maSuche.js"; // 25.10 (Proprietaire) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
@@ -2408,7 +2408,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
 
   const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();const ix=wochenIndex(weeks,i);
     if(!weeks[ix]){toast(tt("Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen."),"err");return d;}const w=wocheAendern(weeks[ix],mut);{const ks=kontingentWocheSperre({alt:weeks[ix],neu:w,sd:d.stammdaten,tt});if(ks){toast(ks,"err");return d;}}weeks[ix]=w;saveWeekDebounced(w);planWirkungMerken({i,alt:d.weeks[ix],neu:w,zurueck:updateWeek});   /* HF 22.11 (5, clé planung:vertrag_kontingent_monat_1122, AUS : "") : ce que la porte d écriture refuserait ne change plus l écran — sinon tout geste suivant de la semaine était refusé aussi et disparaissait au rechargement */
-    return{...d,weeks};});},[toast]);
+    return{...d,weeks};});},[toast]);const wocheNachziehen=useCallback((tag,gesendet,antwort)=>setData(d=>wocheNachgezogen(d,tag,gesendet,planBasis(tag)||antwort,saveT.current)),[]);   /* AU-8.2 (22.12) : une porte hors de la file (Ersatzkette) a écrit la semaine ; ce qu un collègue y avait déjà changé vient à l écran, sinon l enregistrement suivant le défaisait. Pas un geste : ni bandeau, ni jugement du contrat */
   // n°370 — l'écran garde l'objet COMPLET (les 109 lecteurs de `sd.loehne`
   // ne changent pas) ; c'est la porte du magasin qui sépare les deux clés.
   // Un échec de la clé de paie remonte ici : le blob n'est alors pas écrit
@@ -3059,7 +3059,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // W5 (30.09.2026, clause 241 ②) — les conflits de fusion naissent dans la
     // FILE d'écriture, qui vit ici ; ils se décident dans le Wochenplan, qui
     // vit plus bas. L'état traverse donc, comme tous les autres.
-    planKonflikte,setPlanKonflikte,
+    planKonflikte,setPlanKonflikte,wocheNachziehen,
     durchfuehrung,conf2,
     // I1 (update 16) — LA CARTE DES BEFUNDS ET SON SIDECAR. `befund` porte le
     // décompte du Lohn-Manager ; `zeitbefunde` reste à côté pour les écrans
@@ -6933,7 +6933,7 @@ const VU_KANDIDATEN=10;
 export { ISTZEIT_PFLICHT_AB }; export { MA, Stammdaten }; export { Empty, MaBestZaehler, WeekPicker, Zeiterfassung, maSichtbareKarten }; export { rechteGesten, BaustellenAdressenPanel, BueroPersonal, FunktionsListe, I, KundenStammdaten, LohnSaetze, Sec, StammTextFeld, ZertPflege, austrittGesperrteMelden, austrittMonatGesperrt, austrittMonatsKarte, demoAdmin, kvFarbe, meldeZugangEntzug }; /* eslint-disable-line react-refresh/only-export-components -- T36 : lues par modules/stammdaten/StammdatenSchirm.jsx */   // r35 : les deux écrans se rendent dans les bancs (viewAsMa = MA-Sitzung, Q4 Import) — déclarations intactes (^function …, bancs de source)
 function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,mutiereStammdaten,setIst,setAnwesen,setPsaq,setQualis,setMsgs,setWaState,waState,
   // W5 (30.09.2026, clause 241 ②) — ce que la fusion n'a pas tranché.
-  planKonflikte,setPlanKonflikte,oeffneZiel=null,
+  planKonflikte,setPlanKonflikte,wocheNachziehen=null,oeffneZiel=null,
   // I1 (update 16) — la carte des Befunds, avec le décompte du Lohn-Manager.
   // `null` quand l'hôte ne la passe pas : `karteOder` en fabrique alors une
   // sur le seul magasin qu'on a, et `magazine` le DIT — ce n'est pas un repli
@@ -12229,7 +12229,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         <div className="modal modal-weit" {...dialogA11y(tt("Ersatzkette"))}><div className="modal-b">
           <ErsatzKetteHost kontext={kontext} woche={week} maIdVon={(n)=>{const sd=data.stammdaten,a=maByName(sd,n),z=maByName({mitarbeiter:[...((sd&&sd.mitarbeiter)||[])].reverse()},n);return a&&a===z?a.id:null;}} befund={befundFor(ersatzKette.bi,ersatzKette.d,b.addr,pd.funktion)} zwilling={{weeks:data&&data.weeks,sd:data&&data.stammdaten,verf,antraege,qualis}/* SMART CH9 (12.11.) : le remplaçant simulé avant le oui, AUS smart.zwilling_woche */} verfuegbarGelesen={verf!=null} meldung={(n)=>{const sd=data.stammdaten,a=maByName(sd,n),z=maByName({mitarbeiter:[...((sd&&sd.mitarbeiter)||[])].reverse()},n),id=a&&a===z?a.id:null;return (id&&verf&&verf[id]&&verf[id][isoDay(dd)])||null;}}/* AUD-D06-G2-006 : la Machbarkeit du Planungsassistent (déclarations state:verf), plus « nicht bewertet » par défaut */
             drole={drole} darfEingeplant={darfEingeplant} toast={toast}
-            onWoche={(wo,z)=>updateWeek(weekTag,(w)=>{if(z&&typeof z.uebernehmen==="function")z.uebernehmen(w);})}/* M3 audit-fix 08.12 (6) : SEULE la case {block,tag,pi} du geste (ErsatzKetteHost → planErsatz.ersatzZelleUebernehmen), jamais tous les blocs */
+            onWoche={(wo,z)=>updateWeek(weekTag,(w)=>{if(z&&typeof z.uebernehmen==="function")z.uebernehmen(w);})} onNachziehen={(gesendet,wo)=>{if(wocheNachziehen)wocheNachziehen(weekTag,gesendet,wo);}}/* M3 audit-fix 08.12 (6) : SEULE la case {block,tag,pi} du geste (ErsatzKetteHost → planErsatz.ersatzZelleUebernehmen), jamais tous les blocs */
             onSchliessen={()=>setErsatzKette(null)}/>
         </div></div></div>);})()}
     {zDetail&&(()=>{const b=week.blocks[zDetail.bi];const D=b&&b.days&&b.days[zDetail.d];
