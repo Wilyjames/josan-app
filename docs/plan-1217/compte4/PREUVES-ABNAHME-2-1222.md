@@ -12,7 +12,7 @@ Avant le correctif de vitesse (3e3bbdee1ca), la page se figeait 4,7 s, 4,4 s pui
 |---|---|---|
 | « Wenn? » | barre du bas | simulation, 3 possibilités en 5 s |
 | « Störungen » | bâtiment › « Und wenn? » | **même simulation, Gesa toujours là** |
-| « Der Zwilling » | bâtiment | l'essai propre du Zwilling (« Ziel suchen ») ; « Und wenn? » y est présent, non cliqué |
+| « Der Zwilling » | bâtiment | bâtiment › « Und wenn? » : **même simulation**, Joris Fernbach toujours là (second essai). « Ziel suchen » reste un calcul à part |
 | « Probe » | bâtiment | **autre simulateur**, Gesa inconnue |
 | un objet | chantier Testdorf BÜ, puis Beispielhausen Bf › « Und wenn? » | même simulation, mais **sans le chantier** |
 
@@ -30,7 +30,7 @@ Avant le correctif de vitesse (3e3bbdee1ca), la page se figeait 4,7 s, 4,4 s pui
 - **Départ** : base d'essai entière relue (609 tables, nombre de lignes et empreinte du contenu). **Clics** : absence + véhicule, choix d'une option, « In der Stadt zeigen », chantier retiré, nouvelle commande, « Alles zurücksetzen », fermer.
 - **Attendu** : 0 table changée. **Obtenu** : **0 table changée** pendant, **0** en quittant. Les 26 appels non GET sont des lectures (`…_lesen…`, `…_waechter_tage`, `tagesbericht_team`, `verlauf_seite_brut`, liste des comptes).
 - À la première simulation après l'ouverture, deux tables avaient bougé (`zwilling_fakten`, `zwilling_melde_puls`) : appel automatique `zwilling_fakten_melden`, source « kompass », de l'app elle-même ; il ne revient pas au second essai.
-- **Exercice fictif séparé** : le bloc « Übungswelt · Personen und Baustellen erfunden » est écrit à part ; « Vorführen » : non fait.
+- **Exercice fictif séparé** : le bloc « Übungswelt · Personen und Baustellen erfunden » est écrit à part ; « Vorführen » joue Alex, Museum, Brücke, Tunnel (inventés), 0 table changée. Joué jusqu'au premier pas.
 - **Verdict : vu en partie**, l'absence d'écriture à 1440. Non faits : 390 ; automates et envois autrement que par la base.
 
 ## AU-6.12 · Les événements (1440)
@@ -66,7 +66,7 @@ Base d'essai modifiée pour le cas, puis remise : attestation BÜP expirée pour
 - **Clics** : « 05:40 » › Musterstadt Gbf, 23.12. › Enno Sandmark › Durchspielen › 6 × Weiter › « Damit weiterrechnen » › « Übernehmen ». Pas de « Ja ».
 - **Obtenu** : le chemin est bien un seul parcours, jusqu'à la liste des 4 pas (personne, lit, envoi du plan, tâche au Fuhrpark), retour possible ou non écrit pour chacun. Durée au banc : 28 s jusqu'à la comparaison, 31 s jusqu'à la liste ; durée d'une vraie personne : non mesurée.
 - **Mais** la réponse change en route : Ida promise à 05:52, puis Falk seul, juste après sa nuit (voir défauts). Une décision justifiée n'est pas possible ainsi.
-- **Verdict AU-7.6 : pas encore. AU-1.4 : pas encore.** « Ja » et relecture de la base : non faits.
+- **Verdict AU-7.6 : pas encore. AU-1.4 : pas encore.** « Ja » et relecture de la base : voir la fiche suivante sur AU-7.6.
 
 ## AU-2.6 · Deux semaines, deux réponses (1440)
 - **Clics** : Gesa absente, KW 52 puis KW 53. **Compté à la main** depuis la semaine inventée : KW 52 dès mardi 13:00 = 285 Std. à faire, 45 impossibles ; KW 53 = 450 et 37,5.
@@ -92,7 +92,7 @@ Base d'essai modifiée pour le cas, puis remise : attestation BÜP expirée pour
 ## AU-7.4 et AU-6.21 · Optimisation (1440)
 - **Zwilling** : trois options, « Was das woanders auslöst », ce qui reste à la main. Pas de liste des options écartées, rien ne dit qu'aucun autre chantier n'est dégradé, pas de limite de recherche.
 - **« Wenn? »** : la règle de classement et la limite sont écrites. Mais une commande faisable est dite impossible, et un non vérifié passe avant le seul qualifié (voir défauts).
-- **« Suche beenden »** : non fait, la recherche finit avant le clic.
+- **« Suche beenden »** : non fait. Une fois la recherche finit avant le clic ; l'essai avec navigateur ralenti n'est pas probant.
 - **Verdict : pas encore**, les deux lignes.
 
 ## AU-6.13 · Gestes et effets (1440)
@@ -131,4 +131,4 @@ Base d'essai modifiée pour le cas, puis remise : attestation BÜP expirée pour
 
 ## 390 · ce qui a été joué
 - « Wenn? » : absence, absence + véhicule, semaine suivante ; rien ne déborde, boutons d'au moins 44 px dans ce panneau. L'empilement du résultat après une relecture existe aussi. Écriture : seules deux tables de fond (`zwilling_fakten`, `zwilling_melde_puls`) bougent.
-- « Und wenn? » depuis Störungen, Probe, Zwilling et un chantier : non prouvé, mes touches n'ont pas abouti (page occupée ou bouton couvert) ; à rejouer.
+- « Und wenn? » depuis Störungen, Probe, Zwilling et un chantier : **non fait**. Deux essais, mes touches n'ont pas abouti (page occupée, étiquette couverte ou bouton hors d'atteinte) ; cause non cherchée.
