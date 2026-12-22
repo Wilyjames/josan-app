@@ -90,12 +90,14 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
   }, [lauf]);   // eslint-disable-line react-hooks/exhaustive-deps
   const weitersuchen = () => { stopp.current = false; setStoppt(false); setX(null); setLauf(lauf + 1); };
   const begrenzen = (g) => { setzeMerk(merk, { grenzen: g, optionWahl: null }); setGrenzen0(g); setWahl0(null); setStoppt(false); setX(null); setLauf(lauf + 1); };
+  const [preise, setPreise0] = useState((W && merk.preise) || (W && W.OHNE_PREISE) || null), setPreise = (p) => { setzeMerk(merk, { preise: p }); setPreise0(p); };   // P11 : les prix que la personne suppose, jamais enregistrés
   const L = x ? x.optionen.map((o, i) => ({ ...o, buchstabe: O.BUCHSTABEN[i] })) : [];
   const o = L.find((y) => y.id === wahl) || L.find((y) => y.empfohlen) || L[0] || null, R = o ? o.r : r;
   const verloren = O.neuUnmoeglich(r).length > 0, zeilen = alle ? R.zeilen : R.zeilen.slice(0, ZEILEN_MAX);
   const oid = o ? o.id : "";
   const danach = useMemo(() => stadtMarkenEins(R, projekte()), [R]);   // eslint-disable-line react-hooks/exhaustive-deps
   const schritte = useMemo(() => O.stadtSchritte(b, r, namen, L.length > 1 ? o : null, projekte()), [R, oid, L.length]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const geld = useMemo(() => (W && W.kostenAlle && L.length ? W.kostenAlle(b, L, preise) : null), [x, preise]);   // eslint-disable-line react-hooks/exhaustive-deps
   const wer = O.betroffene(b, R), frist = O.ersteFrist(R), v = r.vorher, n = R.nachher;
   return (
     <section className="we-gruppe" aria-label="Ergebnis" data-we-ergebnis="" data-wo="">
@@ -105,7 +107,7 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
       {!x ? <p role="status">{stoppt ? "Suche wird beendet …" : "Möglichkeiten werden durchgerechnet …"}</p> : null}
       {!x && Hand ? <button type="button" className="we-k" data-wo-stopp="" disabled={stoppt} onClick={() => { stopp.current = true; setStoppt(true); }}>Suche beenden</button> : null}
       {x && x.fehler ? <p role="status">Weitere Möglichkeiten: nicht gerechnet.</p> : null}
-      {W && x && !x.fehler ? <><div className="wv" role="group" aria-label="Möglichkeiten">{L.map((y) => <W.Variante key={y.id} o={y} an={y.id === oid} waehlen={() => setWahl(y.id)} />)}</div><W.Rat x={x} L={L} /><W.WarumNicht x={x} /><W.Grenzen x={x} g={grenzen} setzen={begrenzen} o={o} name={name} /></> : null}
+      {W && x && !x.fehler ? <><div className="wv" role="group" aria-label="Möglichkeiten">{L.map((y) => <W.Variante key={y.id} o={y} an={y.id === oid} waehlen={() => setWahl(y.id)} kosten={geld ? geld.K.get(y.id) : null} />)}</div><W.Rat x={x} L={L} /><W.WarumNicht x={x} /><W.Grenzen x={x} g={grenzen} setzen={begrenzen} o={o} name={name} />{geld ? <W.Kosten b={b} L={L} preise={preise} setzen={setPreise} x={geld} wahl={oid} /> : null}</> : null}
       {!W && L.length > 1 ? <div className="wo-tafel" role="group" aria-label="Möglichkeiten" style={{ "--wo-n": L.length }}>{L.map((y) => <Karte key={y.id} o={y} an={y.id === oid} waehlen={() => setWahl(y.id)} />)}</div> : null}
       {!W && L.length > 1 && o ? <p data-wo-satz=""><b>{`${o.buchstabe}: ${o.name}.`}</b>{` ${o.satz}`}</p> : null}
       {!W && L.length > 1 ? <p className="we-grund">Empfohlen ist, was die wenigsten Stunden ungedeckt lässt. Bei gleichen Stunden wird nichts abgesagt. Dann zählt, was ohne Hilfe von außen geht, dann, was die wenigsten Personen ändert. Abgesagte Stunden und Verstärkung ohne Zusage zählen als ungedeckt.</p> : null}

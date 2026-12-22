@@ -8,7 +8,7 @@
 //  Non lu → « nicht gelesen ». Sans droit → « keine Berechtigung ». Les noms passent par `nameVon`, un chantier caché n'est jamais nommé.
 // ============================================================
 import { rechnen } from "./plan1222/simkern/index.js";
-import { eingangAusApp } from "./plan1222/simkern/eingang.js";
+import { eingangAusApp, lnAusApp } from "./plan1222/simkern/eingang.js";
 import { nachOption } from "./plan1222/simkern/szenarien.js";
 import { gleicherTag, NG, nameVon, tagText } from "./wennEinsModell1222.js";
 import { berlinTeile, stundenText } from "../../v2/kern/zeit.js";
@@ -91,7 +91,7 @@ const marken = (r) => { const karte = {}; for (const m of liste(r && r.marken)) 
 export function heuteSpielen(b, { schichtId, personId }, Q, { jetzt }) {
   const S = schichtenWahl(b), s0 = S.find((x) => x.id === schichtId), wer = s0 && s0.team.find((x) => x.id === personId);
   if (!wer) return { fehler: "Diese Schicht ist nicht mehr zu rechnen. Bitte eine andere wählen." };
-  const s = { ...s0, bis: b.gezeigt.find((x) => x.engagementId === s0.id).segment.bis }, eing = eingangAusApp({ stand: b.stand, jetzt: jetzt * 60000, fahrten: b.leser.darf.fuhrpark ? Q.fahrten : null });
+  const s = { ...s0, bis: b.gezeigt.find((x) => x.engagementId === s0.id).segment.bis }, eing = eingangAusApp({ stand: b.stand, jetzt: jetzt * 60000, fahrten: b.leser.darf.fuhrpark ? Q.fahrten : null, ln: lnAusApp(Q.lnState) });
   const krank = [{ art: "krank", personId, von: s.tag, bis: s.tag }], r = rechnen(eing, krank);
   if (!r.gelesen) return { fehler: r.grund };
   const z = r.schichten.find((x) => x.schichtId === s.id), offen = z ? Math.max(0, z.minutenOffen) : 0, P = r.profile.filter((p) => p.key !== "sakra").map((p) => p.label);
@@ -113,8 +113,10 @@ export function heuteSpielen(b, { schichtId, personId }, Q, { jetzt }) {
   schritte.push({ uhr: "05:44", titel: "Nach dem Ja", text: `${mz(A.o.schritte.length, "Änderung", "Änderungen")} gehören zusammen:`.replace("1 Änderung gehören zusammen:", "Eine Änderung reicht:"), zeilen: [...A.o.schritte.map((x) => `${x.personId ? `${nameVon(b, x.personId)}: ` : ""}${rein(b, x.text)}`), ...(noch.length ? [`Noch zu bestätigen: ${noch.map((t) => rein(b, t)).join(" · ")}`] : [])], marken: { karte: { ...m.karte, [EL]: ["Probe: entschieden", "ok"] }, orte: m.orte } });
   const n = nachOption(eing, krank, r, A.o), jetztS = n.ergebnis.gelesen ? n.ergebnis.lage.danach : null;
   werte.gruen = n.gruen;
+  //  « Übernehmen » d'ici passe par plan.besetzen : l'absence n'a pas à être enregistrée d'abord ; le reste de la main est dit, même quand c'est vert
+  const hand = liste(A.o.handarbeit).map((x) => rein(b, x.text)).filter((t) => !t.startsWith("Zuerst die Abwesenheit eintragen")).map((t) => (n.gruen ? `Von Hand: ${t}` : t));
   schritte.push({ uhr: "05:52", titel: n.gruen ? "Der Ersatz steht im Plan" : "Noch nicht alles gedeckt", text: !jetztS ? "Der neue Plan konnte nicht gerechnet werden." : n.gruen ? "Der Plan wurde mit dem Ersatz neu gerechnet: es ist nicht mehr offen als vor der Meldung." : `Offen bleiben ${txt(jetztS.stunden.offen).replace(/\.$/, "")}. Diese Schritte macht die App nicht selbst:`,
-    zeilen: n.gruen ? ["Voraussetzung: die Person sagt zu."] : A.o.handarbeit.map((x) => rein(b, x.text)), marken: { karte: { [EL]: n.gruen ? ["Probe: gedeckt", "ok"] : ["Probe: noch offen", "gold"] }, orte: [EL] } });
+    zeilen: [...(n.gruen ? ["Voraussetzung: die Person sagt zu."] : []), ...hand], marken: { karte: { [EL]: n.gruen ? ["Probe: gedeckt", "ok"] : ["Probe: noch offen", "gold"] }, orte: [EL] } });
   return { schritte, werte, wege: setzen };
 }
 

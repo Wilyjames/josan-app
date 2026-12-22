@@ -198,7 +198,7 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
   const setFrage = (f) => { merk.frage = f; setFrage0(f); };
   const setE = (neu) => { merk.ereignisse = neu; setE0(neu); };
   useEffect(() => (hoeren ? hoeren(() => { setFrage0(merk.frage || null); setE0(merk.ereignisse || []); setHand0(merk.hand || null); }) : undefined), []);   // eslint-disable-line react-hooks/exhaustive-deps -- P9 : une autre entrée de la ville a ajouté un événement
-  const schluss = () => { merken(merk, { ereignisse: [], frage: null, hand: null, grenzen: null, start: null, optionen: null, ergebnis: null }); setE0([]); setFrage0(null); setHand0(null); setFertig(null); if (beenden) beenden(); };
+  const schluss = () => { merken(merk, { ereignisse: [], frage: null, hand: null, grenzen: null, preise: null, start: null, optionen: null, ergebnis: null }); setE0([]); setFrage0(null); setHand0(null); setFertig(null); if (beenden) beenden(); };
   useEffect(() => {
     const nr = ++lauf.current;
     if (!rechnet) return;

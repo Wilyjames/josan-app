@@ -61,7 +61,7 @@ const hdLaden = () => (hdP || (hdP = import("./WennEinsHand1222.jsx")));
 let htP = null;   // WENN-EINS P6 (planspiel:plan_konzept_1222 ; AUS : jamais chargé) : 05:40 → 05:52 sur l'état présent
 const htLaden = () => (htP || (htP = import("./WennEinsHeute1222.jsx")));
 let ssP = null;   // WENN-EINS P9 (planspiel:plan_konzept_1222 ; AUS : jamais chargé) : une seule session, la même depuis chaque lieu
-const ssLaden = () => (ssP || (ssP = Promise.all([import("./plan1222/wenn/Kopf.jsx"), import("./plan1222/wenn/sitzung.js"), import("./plan1222/hand/porten.js"), import("./plan1222/wenn/frisch.js"), import("./wennEinsVarianten1222.js"), import("./WennEinsVarianten1222.jsx")]).then(([K, S, P, F, V, T]) => ({ Sitzung: { Varianten: { ...V, ...T }, Kopf: K.Kopf, halten: S.halten, frisch: () => F.frischHolen({ sofort: true }) }, halten: F.frischHalten, wer: () => { try { return P.echtePorten().wer().name; } catch { return ""; } } }))));
+const ssLaden = () => (ssP || (ssP = Promise.all([import("./plan1222/wenn/Kopf.jsx"), import("./plan1222/wenn/sitzung.js"), import("./plan1222/hand/porten.js"), import("./plan1222/wenn/frisch.js"), import("./wennEinsVarianten1222.js"), import("./WennEinsVarianten1222.jsx"), import("./wennEinsKosten1222.js"), import("./WennEinsKosten1222.jsx")]).then(([K, S, P, F, V, T, G, B]) => ({ Sitzung: { Varianten: { ...V, ...T, ...G, ...B }, Kopf: K.Kopf, halten: S.halten, frisch: () => F.frischHolen({ sofort: true }) }, halten: F.frischHalten, wer: () => { try { return P.echtePorten().wer().name; } catch { return ""; } } }))));
 const moLaden = () => (moP || (moP = import("./WennEinsMontag1222.jsx")));
 
 /** Pose sur PL_APP l'accesseur NON énumérable `wennSim` (Object.keys inchangé), clé AN seulement. AUS : rien. */

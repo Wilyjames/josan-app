@@ -29,7 +29,7 @@ export function Lage({ x, was }) {
     {R.schichten ? <span data-wv-sicher="">Jetzt schon gesichert: 0 Std. Gezählt wird erst, wenn die Zusagen da sind.</span> : null}
   </div>;
 }
-export function Variante({ o, an, waehlen }) {
+export function Variante({ o, an, waehlen, kosten = null }) {
   const u = o.u, offen = u.oeffnet.map((y) => `${y.text} (${minus(stundenText(y.minuten))}.)`);
   return <button type="button" className="wv-o" data-wo-option={o.id} aria-pressed={an} onClick={waehlen}>
     <span className="wv-k"><b>{`${o.buchstabe} · ${o.name}`}{o.empfohlen ? <i> · empfohlen</i> : o.abgeraten ? <i> · abgeraten</i> : null}</b>{o.id === "absagen" ? <strong>0 Std. gerettet</strong> : <strong {...(u.gewinn ? { "data-gut": "" } : {})}>{u.gewinn ? `bis zu ${stundenText(u.gewinn)}` : "0 Std."}</strong>}</span>
@@ -39,7 +39,7 @@ export function Variante({ o, an, waehlen }) {
       <Zeile was="Fehlt noch" text={u.fehlt.join(", ")} schlecht />
       <Zeile was="Öffnet dort" text={offen.join("; ")} schlecht />
       <Zeile was="Bleibt offen" text={o.id !== "absagen" && u.rest && !offen.length ? stundenText(u.rest) : ""} schlecht />
-      <Zeile was="Kosten" text={o.id === "absagen" ? "" : "noch nicht gerechnet"} />
+      <Zeile was="Kosten" text={kosten ? (o.id === "absagen" && !kosten.posten.length ? "" : kosten.satz) : o.id === "absagen" ? "" : "noch nicht gerechnet"} schlecht={!!(kosten && kosten.ueberGrenzeCt)} />
     </dl>
     {o.abgeraten ? <span data-wv-abgeraten="">{o.abgeraten}</span> : null}
   </button>;

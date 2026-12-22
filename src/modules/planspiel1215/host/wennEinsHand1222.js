@@ -134,17 +134,25 @@ export function aktionenVon(b, r, { kennt = handKennt } = {}) {
   }
   if (!aktionen.length && !arbeit.size) return { ...leer, grund: "Diese Möglichkeit braucht keinen Schritt in der App." };
   const direkt = aktionen.length;
-  for (const weekTag of wochen) tun({ art: ART.planSenden, objekt: { typ: "woche", id: weekTag }, werte: { weekTag }, basis: {} });
+  //  audit §8 : une semaine où ce choix laisse une Schicht impossible n'est pas envoyée comme un plan définitif ; l'envoi devient un point de la tâche
+  const hier = new Set(fertig.map((p) => String(p.a.objekt.id))), gehalten = [];
+  for (const weekTag of [...wochen]) {
+    const zu = r.zeilen.filter((z) => z.id.startsWith(`${weekTag}|`) && z.nachher === "nicht_moeglich" && (z.vorher !== "nicht_moeglich" || hier.has(z.id)));
+    if (!zu.length) continue;
+    wochen.delete(weekTag); gehalten.push({ weekTag, wo: zu.map((z) => `„${z.wo}“ ${z.wann}`) });
+    nochTun("einsatzleiter", `Plan ${weekTag.replace("-", "/")} erst senden, wenn geklärt ist: ${zu.map((z) => `„${z.wo}“ ${z.wann}${z.fehlt.length ? ` (es fehlt ${z.fehlt.join(", ")})` : ""}`).join("; ")}`);
+  }
   //  le reste : une tâche par profil, à faire avant la première Schicht touchée (ou la Frist supposée)
   const anfang = Math.min(...r.zeilen.map((z) => (z.entscheidung && !z.entscheidung.vorbei ? z.entscheidung.bis : z.von))), frist = Number.isFinite(anfang) && anfang > b.ab ? isoMin(anfang) : "";
   for (const [rolle, zeilen] of arbeit) {
     const titel = `${{ einsatzleiter: "Plan anpassen", fuhrpark: "Fahrzeug klären", unterkunft: "Bett klären" }[rolle]} ab ${tagText(berlinTeile(r.zeilen[0].von).tag)} (${zeilen.length} ${zeilen.length === 1 ? "Punkt" : "Punkte"})`;
     tun({ art: ART.aufgabe, objekt: { typ: "aufgabe", id: rolle }, werte: { besitzerRolle: rolle, titel, beschreibung: `Aus der Simulation im Planspiel, Stand ${uhrText(b.ab)}.\n${zeilen.map((t) => `- ${t}`).join("\n")}`, prioritaet: "wichtig", ...(frist ? { deadline: frist } : {}) }, basis: {} });
   }
+  for (const weekTag of wochen) tun({ art: ART.planSenden, objekt: { typ: "woche", id: weekTag }, werte: { weekTag }, basis: {} });   // en dernier : l'équipe n'apprend le plan qu'une fois le reste remis
   //  le lit : sur quel état la simulation l'a compté (la main le compare à celui de maintenant)
   for (const x of aktionen) if (x.art === ART.belegen) { const u = liste(b.stand.unterkuenfte).find((y) => y && y.id === x.werte.unterkunftId), d = (v) => txt(v).slice(0, 10); if (u) x.basis = { haus: txt(u.name), belegt: liste(u.belegungen).filter((y) => deckt(y, d(x.werte.von), d(x.werte.bis))).length }; }
   aktionen.forEach((a, i) => { a.id = `w${i + 1}`; });
-  return { aktionen, grund: null, direkt, aufgaben: arbeit.size, stunden: minuten ? Math.round(minuten / 6) / 10 : null };
+  return { aktionen, grund: null, direkt, aufgaben: arbeit.size, stunden: minuten ? Math.round(minuten / 6) / 10 : null, gehalten };
 }
 /** « für „Süd“ » : la Schicht où un renfort supposé est posé. */
 function verstaerkungOrt(r, id) { for (const [eid, x] of r.roh.je) if (x.ersatz.includes(id)) { const z = r.zeilen.find((y) => y.id === eid); return z ? ` für „${z.wo}“ ${z.wann}` : ""; } return ""; }

@@ -179,3 +179,6 @@ Dazu (P10, Audit AU-6.15, 8.0) : die Entscheidungskarte. Zuerst « Ohne Eingriff
 (Ersatz, Tausch, Verstärkung, Absagen) mit möglichem Gewinn, Bedingung, was fehlt, was dort aufgeht, Kosten (« noch nicht gerechnet », solange der Preis fehlt). « Warum nicht anders? » nennt den Grund
 für jeden fehlenden Weg ; « Keine geprüfte Lösung » ist eine Antwort. Grenzen (niemand wechselt, niemand von außen, ohne diese Person, diese Person festhalten) rechnen sofort neu.
 Bei gleich vielen Stunden wird Absagen nie empfohlen. Code : `host/wennEinsVarianten1222.js`, `host/WennEinsVarianten1222.jsx`.
+Dazu (P11, Rezepte R07, R12, R13, R19, R60, Audit AU-6.7, § 8) : « Was kostet es? » unter den Wegen. Die Preise tippt die Person ein (Annahme, nichts wird gespeichert), die Mengen kommen aus der Rechnung
+(Nächte ohne Bett, Stunden von außen). Ein leerer Preis zählt nie als 0. « Ein Preis hat sich geändert » vergleicht mit vorher, mit der Grenze und mit dem Ausstieg. Bleibt eine Schicht nach der Wahl
+nicht möglich, wird der Plan dieser Woche nicht gesendet ; das Senden steht dann als Punkt in der Aufgabe. Um 05:52 steht auch bei Grün, was von Hand bleibt. Code : `host/wennEinsKosten1222.js`, `host/WennEinsKosten1222.jsx`.
