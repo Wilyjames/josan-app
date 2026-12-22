@@ -3795,6 +3795,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "perf:netz_automatik_heute_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-netz-automatik-heute-1222.md",
+   "migration": "20261222121000_perf_netz_automatik_heute_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P1) : garde lue par 20261222121000_perf_netz_automatik_heute_1222.sql (perf_netz_automatik_heute_1222_an) ; netz_automatik_heute lit netz_autopilot_heute_1222 (même corps + offset 0 : netz_motor_stufe une fois par ligne). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
    "cle": "perf:zwilling_satz_1221",
    "prod": null,
    "staging": null,

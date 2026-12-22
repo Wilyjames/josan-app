@@ -10,11 +10,14 @@ export async function weltGross(db, f = 1) {
   const fun = [...new Set(A.flatMap((a) => (a.schritte || []).map((s) => s.funktion_id).filter(Boolean)))];
   for (const [i, id] of fun.entries()) await q("funktionen", "insert into public.tagesbericht_funktionen (id, name, position) values ($1, $2, $3) on conflict do nothing", [id, "Funktion " + id, i]);
   for (const a of A) await q("ablaeufe", "insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ($1, $2, 1, $3::jsonb) on conflict do nothing", [a.id, a.name, JSON.stringify(a.schritte || [])]);
-  const st = A.flatMap((a) => (a.schritte || []).map((s) => [a.id, s.nr]));
+  const stAlt = A.flatMap((a) => (a.schritte || []).map((s) => [a.id, s.nr]));
   // Eskalation : une chaîne pour 1 pas sur 3, 50 × f versions
-  for (const [k, [aid, nr]] of st.entries()) if (k % 3 === 0) await q("ketten", "insert into public.netz_eskalation_ketten (ablauf_id, nr, kette, version) values ($1, $2, $3::jsonb, $4) on conflict do nothing", [aid, nr, JSON.stringify(["erinnerung", "leitung"]), k + 1]);
-  for (let v = 1; v <= 80 * f; v++) { const [aid, nr] = st[v % st.length]; await q("versionen", "insert into public.netz_eskalation_versionen (version, art, ablauf_id, nr, alt, neu, quelle, grund, geaendert_am, ergebnis) values ($1, 'anwenden', $2, $3, '[]', '[\"leitung\"]', 'hand', 'Bank', now() - make_interval(hours => $1::int), '{}'::jsonb) on conflict do nothing", [v, aid, nr]); }
-  // Motor : actions, vorgänge, vorschläge sur 60 jours
+  for (const [k, [aid, nr]] of stAlt.entries()) if (k % 3 === 0) await q("ketten", "insert into public.netz_eskalation_ketten (ablauf_id, nr, kette, version) values ($1, $2, $3::jsonb, $4) on conflict do nothing", [aid, nr, JSON.stringify(["erinnerung", "leitung"]), k + 1]);
+  for (let v = 1; v <= 80 * f; v++) { const [aid, nr] = stAlt[v % stAlt.length]; await q("versionen", "insert into public.netz_eskalation_versionen (version, art, ablauf_id, nr, alt, neu, quelle, grund, geaendert_am, ergebnis) values ($1, 'anwenden', $2, $3, '[]', '[\"leitung\"]', 'hand', 'Bank', now() - make_interval(hours => $1::int), '{}'::jsonb) on conflict do nothing", [v, aid, nr]); }
+  // Motor : actions, vorgänge, vorschläge sur 60 jours. Depuis h85 (hotfix:alt_weg_1217 AN), le trigger trg_alt_ablauf_weg
+  // écarte en silence les lignes des anciens Abläufe : les lignes du moteur prennent alors les pas de jumeau_katalog_1216.
+  const jk = await db.query("select ablauf_id, nr from public.jumeau_katalog_1216 order by ablauf_id, nr").then((r) => r.rows.map((z) => [z.ablauf_id, z.nr]), () => []);
+  const st = jk.length ? jk : stAlt;
   for (let i = 0; i < 3000 * f; i++) { const [aid, nr] = st[i % st.length]; await q("aktionen", `insert into public.netz_motor_aktionen (schluessel, aktion, ablauf_id, nr, anlass, stufe, simuliert, zustand, erledigt_am, erledigt_von, erstellt_am)
     values ($1, $2, $3, $4, 'bank', 2, $5, $6, now() - ($7 || ' minutes')::interval, $8, now() - ($7 || ' minutes')::interval)`, ["bank-" + i, i % 4 ? "erinnern" : "starten", aid, nr, i % 7 === 0, i % 7 === 0 ? "simuliert" : i % 5 ? "ausgefuehrt" : "wartet", i * 29, i % 2 ? "motor" : null]); }
   for (let i = 0; i < 800 * f; i++) { const [aid, nr] = st[i % st.length]; await q("vorgaenge", "insert into public.netz_motor_vorgaenge (ablauf_id, nr, anlass, herkunft, stand, eroeffnet_am, geschlossen_am) values ($1, $2, $6, $3, $4, now() - ($5 || ' hours')::interval, case when $4 = 'offen' then null else now() end)", [aid, nr, i % 3 ? "motor" : "dossier", i % 4 ? "geschlossen" : "offen", i, "bank" + i]); }
