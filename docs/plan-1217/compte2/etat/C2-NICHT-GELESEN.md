@@ -1,14 +1,33 @@
 # État C2-NICHT-GELESEN — 22.12.2026 (mis à jour toutes les 10 min)
 
 ## 1. Identité
-Fenêtre C2-NICHT-GELESEN, fille de COORD2 (compte 2, Wilyjames/josan-app). Mission du Chef : plus aucun « nicht gelesen » là où la
-donnée existe ; « nicht gelesen » reste quand la lecture échoue vraiment (jamais de faux 0). Base h81 = reprise/c2-hotfix-h81-1221
-(36289ec230). Paquets empilés : P1 → P2 → P3. Commits COMPTE2. Rien posé.
+Fenêtre **C2-NICHT-GELESEN**, session session_013TyqLHghoDCWxv8BZbuY5p, fille de COORD2 (session_013TyqLHrk3FbtwnUwvU93ET),
+compte 2, dépôt Wilyjames/josan-app. Base de travail : reprise/c2-hotfix-h81-1221 = 36289ec230 ; paquets empilés P1 → P2 → P3.
+Mission reçue (texte complet) :
+> DEMANDE DU CHEF : il ne doit plus rester de « nicht gelesen » là où la donnée existe.
+> 1. RECENSEMENT : monte l'app en local (build factice, monde PGlite inventé et complet, toutes les clés de prod AN : la liste est
+> dans app_config.read_from via les fichiers docs/schalter et le manifeste). Pour chaque profil (GF, Einsatzleitung, Verwaltung,
+> Mitarbeiter), à 390 et 1280, parcours chaque page et chaque tiroir du Planspiel, et relève chaque « nicht gelesen » / « wird
+> gelesen … » qui reste affiché. Pour chacun, note la cause : lecteur absent, RPC refusée (droit), clé éteinte, masque, course.
+> Écris le tableau dans docs/plan-1217/compte2/NICHT-GELESEN-1221.md (bus) et envoie le résumé à @parent dès qu'il est fait.
+> 2. CORRECTION : corrige ensuite par petits paquets, la cause la plus fréquente d'abord, chacun sous une clé fix:…_1221 AUS +
+> fiche (Empfehlung: an). « nicht gelesen » doit rester affiché quand la lecture échoue vraiment : jamais de faux 0.
+> RÈGLES : aucun test n'écrit dans la vraie base Supabase. Jamais de vrai nom ni de montant réel. Pas de <select>, pas de px sauf
+> 1px, dates TT.MM.JJJJ. Pas de git add -A, stash, --no-verify, force-push, PR, rebase. Commits : git -c user.name=COMPTE2 -c
+> user.email=compte2@bus commit. Tu ne poses rien (si une migration est nécessaire : fichier + inverse + preuve PGlite dans
+> compte2/besoins/).
+> RENDU par paquet : branche c2/nicht-gelesen-pN-1221 ; voisins sans nouvel échec en UTC et en Berlin ; générés --pruefen 0 ;
+> `python3 docs/plan-1217/controle/lot_fini.py <branche> <sha11> COORD2 C2` → CONTROLE-OK ; ligne PRÊT dans
+> docs/plan-1217/compte2/PRETS.md ; send_message à @parent.
+Ordre complémentaire COORD2 (03:32Z, « concept complet ») : après P3, TOUTE la liste sans s'arrêter, un paquet par cause :
+textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkosten, ZeitBand, Audit-Probe, horizon) ; migrations
+n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
+**22.12.2026 05:10Z — P3 PRÊT ; P4 (textes figés) pas commencé.**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
-- **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK).
+- **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
 - **P3 PRÊT** c2/nicht-gelesen-p3-1221 @ 82e1cc1b6d, clé fix:v2_vertretung_nicht_erlaubt_1221 (CONTROLE-OK, poussée).
 
 ## 3. Passé
