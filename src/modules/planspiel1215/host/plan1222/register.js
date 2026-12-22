@@ -34,8 +34,9 @@ import hand from "./hand/teil.js";
 import design from "./design/teil.js";
 import wenn from "./wenn/teil.js";
 import fragen from "./fragen/teil.js";
+import villeChiffres from "./ville-chiffres/teil.js";   // compte 4, K9 (clé planspiel:ville_chiffres_1222)
 
-export const TEILE = Object.freeze([stunde, dinge, ablaeufe, motor, profile, simkern, hand, design, wenn, fragen].filter(Boolean));
+export const TEILE = Object.freeze([stunde, dinge, ablaeufe, motor, profile, simkern, hand, design, wenn, fragen, villeChiffres].filter(Boolean));
 
 /** Les composants inscrits pour une place, dans l'ordre du registre. */
 export const teileFuer = (platz, teile = TEILE) => teile.filter((t) => t.plaetze && t.plaetze[platz]).map((t) => ({ id: t.id, Teil: t.plaetze[platz] }));

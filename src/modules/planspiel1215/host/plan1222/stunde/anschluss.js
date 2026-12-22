@@ -13,6 +13,7 @@ import { ansichtenVon } from "../../../../../lib/roles.js";
 import { aufschubFuer } from "../../../../../lib/kompass.js";
 import { aufschuebeLesen } from "../../../../../lib/smart/aufschub.js";
 import { zustandStand, zustandNurServer, zustandAbonnieren } from "../../../../zwillingZustand/zustand.js";
+import { bestaetigungsTorLesen } from "../../../../../lib/woche.js";
 import { neuMalen } from "../../neuMalen.js";
 import { standBauen } from "./stand.js";
 import { zieleAnhaengen } from "./ziele.js";
@@ -43,8 +44,11 @@ const abdruck = (l) => (Array.isArray(l) ? l.map((f) => [f.id, f.regel, f.anzahl
 /** Prévenir la scène (bild/host.jsx écoute l'écriture de app.lesen) et repeindre la ville. */
 function allesMalen(app) { const l = app.lesen; if (l !== undefined) app.lesen = l; neuMalen(); }
 
+/** Les réponses que lit weekEinsaetze (porte de confirmation) : elles changent sans que le plan soit relu (maladie rapprochée, réponse reçue). */
+const antworten = () => { try { const t = bestaetigungsTorLesen(); return t ? t.conf2 || t : null; } catch { return null; } };
+
 /** Pose app.stunde. `bauen`, `malen`, `jetzt`, `an`, `lebt` : les portes des bancs. */
-export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen = allesMalen, jetzt = () => new Date(), versand = typeof document === "undefined" ? null : versandLesen,
+export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen = allesMalen, jetzt = () => new Date(), tor = antworten, versand = typeof document === "undefined" ? null : versandLesen,
   lebt = () => typeof document === "undefined" || !!document.querySelector(".ps1215") } = {}) {
   if (!app || !planKonzeptAn(an)) return app;
   if (app._stunde) return app;   // déjà posé (la ville relit)
@@ -59,11 +63,11 @@ export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen 
   const holen = () => {
     const q = app._q || null, daten = q ? q.leitstand || null : null, heute = app._heute || "";
     const zeitraum = app.zeit && app.zeit.jetzt === false ? app.zeit.wert || null : null;   // le Zeitregler de la ville : la même semaine
-    const f = file(), a = abdruck(f.faelle), j = jetzt();
+    const f = file(), a = abdruck(f.faelle), j = jetzt(), t = tor();
     if (daten && versand && Z.versandFuer !== daten) versandHolen(daten);
-    if (Z.wert && !Z.alt && Z.daten === daten && Z.file === a && Z.heute === heute && Z.zeitraum === zeitraum && j.getTime() - Z.t < ALTER_MS) return Z.wert;
+    if (Z.wert && !Z.alt && Z.daten === daten && Z.file === a && Z.heute === heute && Z.tor === t && Z.zeitraum === zeitraum && j.getTime() - Z.t < ALTER_MS) return Z.wert;
     let w; try { w = bauen({ daten, faelle: f.faelle, faelleAm: f.am, heute, jetzt: j, zeitraum, ...(Z.versand || {}) }); zieleAnhaengen(w, { profil: app._profil, daten, faelle: f.faelle, heute, jetzt: j }); } catch (e) { console.error(e); w = bauen({ daten: null }); }
-    Object.assign(Z, { alt: false, wert: w, daten, file: a, heute, zeitraum, t: j.getTime() });
+    Object.assign(Z, { alt: false, wert: w, daten, tor: t, file: a, heute, zeitraum, t: j.getTime() });
     return w;
   };
   Object.defineProperty(app, "stunde", { configurable: true, enumerable: true, get: holen });

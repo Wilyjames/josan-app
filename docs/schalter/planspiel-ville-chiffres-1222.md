@@ -1,0 +1,23 @@
+# planspiel:ville_chiffres_1222 — Planspiel : la vérité des chiffres dans la ville (compte 4, paquet K9)
+
+**Clé** : `read_from["planspiel:ville_chiffres_1222"] = "an"` — **livrée AUS** (absente). Côté client seulement : aucune migration, aucune lecture neuve, aucune écriture.
+**Retour / Rückweg** : clé absente ou ≠ « an » → `plan1222/ville-chiffres/teil.js` ne charge rien, aucun bloc, aucun pied, aucun style : la ville d'hier.
+**Dépend de** : `planspiel:plan_konzept_1222` « an » (l'état commun `app.stunde`). Sans elle, cette clé n'a aucun effet. « Wahrheit der Zahlen » n'est aligné que si `planspiel:konzept_engagement_1221` est « an » (il l'est en prod).
+**Nom** : trait bas, comme les autres clés ; le trait d'union n'est pas reconnu par `scripts/messung-schalter-manifest.mjs`. Le dossier reste `ville-chiffres/`.
+
+**Pourquoi** : concept V2 (`docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md`) 5.2, 5.3, 6.2 à 6.7, 13.3.
+
+## Ce que fait la clé AN
+- **Überblick**, en tête, quatre réponses repliées : « Bedrohte Stunden, jede einmal » (heures à venir menacées, chacune une fois ; ce que chaque cause pèse, ce que rend sa seule levée, ce que rendent toutes ; les mêmes Schichten pour tous les bureaux ; le rapprochement avec le Leitstand), « Was zuerst? » (la règle qui a décidé l'ordre est écrite), « Wartet oder zu spät? », « Woher die Zahlen kommen ».
+- **Les 7 gares** (intérieur et fiche) : « Wie sicher ist die Zahl? » (nature, fraîcheur, sources, conclusion permise) et, pour les gares 2 à 5, « Wartet oder zu spät? ».
+- **Les 8 conditions** (intérieur et fiche) : leurs heures menacées, et celles qu'un autre bureau retient aussi.
+- « Wahrheit der Zahlen » prend les mêmes échéances : un seul chiffre « überfällig » par gare.
+
+**Échéances** : gares 2 et 3 : début de la Schicht ; gare 4 : fin + 24 h, gare 5 : fin + 72 h (les délais du Leitstand, `conceptReste/totzeit.js`). LN refusé : « Korrektur nötig ». Source non lue : « zu prüfen », jamais rouge.
+**Calculs réutilisés** : `v2/dossier/segmente.js`, `v2/zeit/zahlen.js` (`fristStand`, `reihenfolge`), `v2/zeit/zeitachse.js` (`quelleBewerten`), `v2/zeit/audit13.js`, `v2/modell/achsen62.js` ; les Schichten et les heures viennent de `plan1222/stunde`.
+**Limites** : une cause touche la Schicht entière, aucune source ne donne une heure de blocage plus fine ; la semaine lue seulement.
+
+**Bancs** : `plan1222/ville-chiffres/__tests__/`, en `TZ=UTC` et `TZ=Europe/Berlin` ; app montée : `scripts/planspiel-plan-1222-ville-chiffres.mjs`.
+**Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+
+Empfehlung: an

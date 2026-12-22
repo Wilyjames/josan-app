@@ -1,0 +1,2385 @@
+{
+ "chefin": {
+  "orte": {
+   "bau.5a769fb7": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "bau.d1edd05a": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Baustellen",
+     "Beispielhausen Bf",
+     "Schicht · #.# · Kasten # · #–— · besetzt",
+     "Quartier öffnen: Schicht · #",
+     "Ablauf: Baustellenkasten ausstatten · # laufend",
+     "Ablauf: Schicht-Detail und Nachweis vorbereiten · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "prof.chefin": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "org.sinne": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Sinne",
+     "Einstellen",
+     "Dossier",
+     "Nicht optimiert · in Betrieb",
+     "Kette veraltet · in Betrieb",
+     "Probleme · in Betrieb",
+     "LN-Prüfscore · in Betrieb",
+     "Plausibilität · in Betrieb",
+     "Veille · in Betrieb",
+     "LN Postfach-Radar · in Betrieb",
+     "Doppelbeleg · in Betrieb",
+     "Josan warnt vor · in Betrieb",
+     "Nachbestell-Radar / Vorschläge des Radars / Wächter / Lagerwarnung · i",
+     "Kraftstoff-Zwilling · in Betrieb",
+     "Messung des Netzes · in Betrieb",
+     "Quartier öffnen: Auswertungen · #",
+     "Auswertungen: # weitere im Bild zeigen",
+     "Sinne · in Betrieb",
+     "Quartier öffnen: Quartier · #",
+     "Anforderung überfällig · in Betrieb",
+     "Tankbeleg fehlt · in Betrieb",
+     "Kritischer Bericht · in Betrieb",
+     "Aufgabe blockiert · in Betrieb",
+     "Bestand unter Mindestmenge — nachbestellen · in Betrieb",
+     "Aufgabe überfällig · in Betrieb",
+     "Auffälligkeit in den Dokumenten des Datencenters · in Betrieb",
+     "Quartier öffnen: Sig · #",
+     "Sig: # weitere im Bild zeigen",
+     "Von allein erkannt: Urlaubsantrag · in Betrieb",
+     "Von allein erkannt: Meldung „Urlaub storniert“ · in Betrieb",
+     "Von allein erkannt: Krankmeldung · in Betrieb",
+     "Von allein erkannt: Handlungskette Aufnahme · in Betrieb",
+     "Von allein erkannt: Antrag auf Vorschuss · in Betrieb",
+     "Von allein erkannt: Handlungskette „Erneuerung Nachweis“ · in Betrieb",
+     "Von allein erkannt: Gespräch oder sonstiger Antrag · in Betrieb",
+     "Von allein erkannt: Signal „Schichttausch wartet auf Entscheidung“ · i",
+     "Quartier öffnen: Start · #",
+     "Weichen bei Ausschreibung & QM · in Betrieb",
+     "Weichen bei Fuhrpark-Übergabe · in Betrieb",
+     "Weichen bei Bilanz & Eingang · in Betrieb",
+     "Weichen bei Projekt, Altlasten, Steuer · in Betrieb",
+     "Weichen bei Lager & Fuhrpark · in Betrieb",
+     "Weichen bei Buchhaltung · in Betrieb",
+     "Weichen bei QM · in Betrieb",
+     "Weichen bei LN-Ausgang · in Betrieb",
+     "Weichen bei Einsatzleitung · in Betrieb",
+     "Weichen bei Rechnung & Unterkunft · in Betrieb",
+     "Weichen bei Materiallogistik · in Betrieb",
+     "Weichen bei Rechnungswesen · in Betrieb",
+     "Quartier öffnen: Weiche · #",
+     "Weiche: # weitere im Bild zeigen",
+     "an das Bahnhof gehängt, das er löst · = … · in Betrieb",
+     "bleibt ein NAME, nie geroutet · geplant",
+     "Regel je Bahnhof: Bedingungsregeln lösen Bahnhof … · in Betrieb",
+     "„Lohn Prüfung“ (geschützt): Typ + Rolle, … · geplant",
+     "Annehmen der GF → bestehender Start → … · in Betrieb",
+     "katalogWirkung: ein Bedingungs-Profil … · in Betrieb",
+     "„Kraftstoff Plausibilität“ → File · NICHT … · in Betrieb",
+     "fliegende Karte ‚Wartet auf dich‘ → … · in Betrieb",
+     "verschiedene Stunden (einmal gezählt) · in Betrieb",
+     "„Fahrgemeinschaft Problem“ (Personen × … · in Betrieb",
+     "„LN Prüfscore“ → File (LN-Management, Qualitätsmanagement), nicht in …",
+     "„Unterkunft nicht gebucht“ (× geschätzt) → … · in Betrieb",
+     "Quartier öffnen: Wechselwirkungen · #",
+     "Wechselwirkungen: # weitere im Bild zeigen"
+    ]
+   },
+   "prof.statistiker": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "prof.unterkunft": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "prof.fahrgemeinschaft": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Fahrgemeinschaft",
+     "Einstellen",
+     "Fahrgemeinschaft · durchgefuehrt",
+     "Fahrgemeinschaft · bestätigt",
+     "Quartier öffnen: Fahrgemeinschaft · #"
+    ]
+   },
+   "prof.fuhrpark": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Fuhrpark",
+     "Einstellen",
+     "Neuer Auftrag: vom Angebot bis zum Baustellenstart (Ergänzung zur Kett",
+     "Panne, Schaden oder Unfall mit einem Fahrzeug · Fahrzeugausfall in der",
+     "Panne, Schaden oder Unfall mit einem Fahrzeug · Panne oder Schaden auf",
+     "Quartier öffnen: Vorgänge dieser Woche · #",
+     "XX-UE # · verfügbar",
+     "XX-UE # · in der Werkstatt",
+     "Panne · gemeldet",
+     "Fahrzeug-Zuordnung · ohne Ende",
+     "Quartier öffnen: Fuhrpark · #"
+    ]
+   },
+   "bed.material": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Material",
+     "Einstellen",
+     "Absperrgitter (Übung) · vorrätig",
+     "Absperrbake (Übung) · unter Mindestbestand",
+     "Warnleuchte (Übung) · vorrätig",
+     "ATWS Zollner TD · vorrätig",
+     "ATWS SE · vorrätig",
+     "Rottenwarngerät (Übung) · vorrätig",
+     "Box · vorrätig",
+     "ATWS SE TD · vorrätig",
+     "Handlampe (Übung) · unter Mindestbestand",
+     "Computer / Laptop · vorrätig",
+     "ATWS Zollner · vorrätig",
+     "Drucker · vorrätig",
+     "Quartier öffnen: Artikel · #",
+     "Artikel: # weitere im Bild zeigen",
+     "Ausgabe · Übergabe offen",
+     "Quartier öffnen: Ausgabe · #",
+     "Rückgabe · wird geprüft",
+     "Quartier öffnen: Rückgabe · #",
+     "Ablauf: Artikel anlegen, kennzeichnen und zuordnen · # laufend",
+     "Ablauf: Übergabe beantworten (MA) · # laufend",
+     "Ablauf: Rückgabe prüfen (Lager) · # laufend",
+     "Ablauf: Material-Übergabe am Einsatzort bestätigen · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "bed.kraftstoff": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "prof.mitarbeiter": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen"
+    ]
+   },
+   "g5": {
+    "titel": [
+     "Tafel V# dieses Bahnhofs · Bahnhof # · Nachgewiesen",
+     "Was hier zu sehen ist",
+     "Alle acht Kennzahlen mit Zähler und Nenner",
+     "Zwei Kennzahlen abgleichen",
+     "Belege und Nachweis",
+     "Beleg · Stand",
+     "Machbarkeitsnachweis"
+    ],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Tagesberichte und LN",
+     "Einstellen",
+     "LN Musterstadt Gbf · noch kein LN",
+     "LN Beispielhausen Bf · noch kein LN",
+     "LN Probeheim Strecke · noch kein LN",
+     "Quartier öffnen: Leistungsnachweise · #",
+     "Leistungsnachweise: # weitere im Bild zeigen",
+     "Tagesbericht · # Tag(e) offen",
+     "Quartier öffnen: Tagesberichte · #",
+     "Ablauf: Tagesbericht schreiben (mit Vorschlag, Zielbezug, Wochenvorrat",
+     "Ablauf: Fehlenden Tagesbericht von Hand anmahnen (QM) · # laufend",
+     "Ablauf: Leistungsnachweis einreichen (Mitarbeiter/Sakra) · # laufend",
+     "Ablauf: Fehlende LN bei Sakras anmahnen · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "bs.C": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "netz": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen"
+    ]
+   },
+   "ort.umsetzung": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Umsetzung und Schalter",
+     "Einstellen",
+     "Dossier",
+     "Audit A (Kap. #–# + Auftrag) · in Betrieb",
+     "Audit B (Kap. #–#) · in Betrieb",
+     "Quartier öffnen: Auditmappe · #",
+     "Basis: Ablauf-Modelle · in Betrieb",
+     "Basis: Handlungsketten · in Betrieb",
+     "Basis: smarte Bausteine · in Betrieb",
+     "Basis: Ziel je LV-Hülle (Offenbach) · in Betrieb",
+     "Basis: Echte Dauer je Schritt · in Betrieb",
+     "Basis: Rejeu der letzten Wochen · in Betrieb",
+     "Quartier öffnen: Basis · #",
+     "Boulevard der Phasen · in Betrieb",
+     "Quartier öffnen: Boulevard · #",
+     "Grenze: Abweichungen in Stunden übersetzen · in Betrieb",
+     "Grenze: Optimieren · geplant",
+     "Grenze: Querwirkungen zwischen Bahnhöfen · geplant",
+     "Grenze: Vorhersage · geplant",
+     "Auffälliges erkennen · in Betrieb",
+     "Quartier öffnen: Grenze · #",
+     "Korrektur · in Betrieb",
+     "Quartier öffnen: Korr · #",
+     "Korr: # weitere im Bild zeigen",
+     "#. · Audits A und B · in Betrieb",
+     "#. · Netz-Konzept V# · in Betrieb",
+     "#. · Konzept Zwilling + Auftrag Z# · in Betrieb",
+     "#. · Lose T/G/S/P · in Betrieb",
+     "#. · Netz Etappen #–# · in Betrieb",
+     "#. · Korrekturen · in Betrieb",
+     "#. · Konzept-Reste, Autopilot · in Betrieb",
+     "#. · Netz im Echtbetrieb · in Betrieb",
+     "#–#. · Mein Zwilling, Profile · in Betrieb",
+     "#. · Planspiel · in Betrieb",
+     "#. · Lernen, Rejeu, Messung · in Betrieb",
+     "#. · Q# · Regelschleife · in Betrieb",
+     "Quartier öffnen: Phase · #",
+     "Phase: # weitere im Bild zeigen",
+     "Umsetzung und Schalter · in Betrieb",
+     "Quartier öffnen: Quartier · #",
+     "Schalter mit Fiche und Rückweg · in Betrieb",
+     "Schalter ohne Fiche · in Betrieb",
+     "Schalter ohne Rückweg · in Betrieb",
+     "Quartier öffnen: Schalter · #",
+     "Umsetzungsschritt: Katalog als einzige Verteiltabelle · in Betrieb",
+     "Umsetzungsschritt: Zwilling in jedem Modul · in Betrieb",
+     "Umsetzungsschritt: Ein Zustand für alle Module · in Betrieb",
+     "Weg der Umsetzungsschritte · in Betrieb",
+     "Umsetzungsschritt: Vorschau, Schätzer, Auffälliges · in Betrieb",
+     "Umsetzungsschritt: Die Kette der Stunde gemessen · in Betrieb",
+     "Umsetzungsschritt: Regler, Fristen, ein Simulator, eine Autonomie · in",
+     "Umsetzungsschritt: Profile als Bahnhöfe und Bedingungen · in Betrieb",
+     "Umsetzungsschritt: Alte Karten und Verteiler entfernt · in Betrieb",
+     "Quartier öffnen: Schritt · #"
+    ]
+   },
+   "bau.7700699a": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "bau.9a948bea": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "org.voraus": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Vorausschau",
+     "Einstellen",
+     "Dossier",
+     "Josan Vorausblick · in Betrieb",
+     "Projekte-Zwilling · in Betrieb",
+     "Verbrauchsschätzung / Wochenprognose / Server-Alarm · in Betrieb",
+     "Bilanz Plan · in Betrieb",
+     "Wirtschaftlichkeit gemessen und vorhergesagt · in Betrieb",
+     "Material-Zwilling · in Betrieb",
+     "Messung + Schätzung + Schätzer · in Betrieb",
+     "Vorschau · in Betrieb",
+     "Nachtrag-Tracker / NT-Vorschlag / Nachtrag-Kandidaten · in Betrieb",
+     "Vorausblick · in Betrieb",
+     "Quartier öffnen: Auswertungen · #",
+     "Vorausschau · in Betrieb",
+     "Quartier öffnen: Quartier · #",
+     "MA-Nachweise: vor Ablauf gewarnt + … · in Betrieb",
+     "Quartier öffnen: Wechselwirkungen · #",
+     "KW · Vorausblick · in Betrieb",
+     "Quartier öffnen: Zeit · #"
+    ]
+   },
+   "org.haende": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "prof.qm": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "bed.gleis": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Wochenplan",
+     "Einstellen",
+     "Musterstadt Gbf · besetzt",
+     "Modellingen Hbf · besetzt",
+     "Beispielhausen Bf · besetzt",
+     "Übungstal Tunnel · besetzt",
+     "Probeheim Strecke · besetzt",
+     "Testdorf BÜ · besetzt",
+     "Quartier öffnen: Kasten · #",
+     "Quartier öffnen: Schicht · #",
+     "Schicht: # weitere im Bild zeigen",
+     "Abwesend am #.# · Abwesend",
+     "Quartier öffnen: Sperre · #",
+     "Sperre: # weitere im Bild zeigen",
+     "KW # · alle Schichten besetzt",
+     "Quartier öffnen: Woche · #",
+     "Ablauf: Schicht-Status setzen / stornieren · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "prof.master": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "prof.kraftstoff": {
+    "titel": [
+     "Kraftstoff in dieser Woche",
+     "Zusammenarbeit laut Ablauf"
+    ],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Kraftstoff",
+     "Einstellen",
+     "Tankanfrage · offen, wartet auf Entscheidung",
+     "Tankanfrage · genehmigt, abgeschlossen",
+     "Tankanfrage · genehmigt",
+     "Quartier öffnen: Tankanfragen · #",
+     "Tankbeleg · fehlt",
+     "Tankbeleg · geprüft",
+     "Quartier öffnen: Tankbelege · #",
+     "XX-UE # · verfügbar",
+     "XX-UE # · in der Werkstatt",
+     "XX-UE # · verfügbar, TÜV abgelaufen",
+     "Quartier öffnen: Fahrzeuge · #"
+    ]
+   },
+   "g2": {
+    "titel": [
+     "Tafel V# dieses Bahnhofs · Bahnhof # · Geplant",
+     "Was hier zu sehen ist",
+     "Alle acht Kennzahlen mit Zähler und Nenner",
+     "Zwei Kennzahlen abgleichen",
+     "Belege und Nachweis",
+     "Beleg · Stand",
+     "Machbarkeitsnachweis"
+    ],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Wochenplan",
+     "Einstellen",
+     "Musterstadt Gbf · besetzt",
+     "Modellingen Hbf · besetzt",
+     "Beispielhausen Bf · besetzt",
+     "Übungstal Tunnel · besetzt",
+     "Probeheim Strecke · besetzt",
+     "Testdorf BÜ · besetzt",
+     "Quartier öffnen: Kasten · #",
+     "Quartier öffnen: Schicht · #",
+     "Schicht: # weitere im Bild zeigen",
+     "Abwesend am #.# · Abwesend",
+     "Quartier öffnen: Sperre · #",
+     "Sperre: # weitere im Bild zeigen",
+     "KW # · alle Schichten besetzt",
+     "Quartier öffnen: Woche · #",
+     "Ablauf: Schicht-Status setzen / stornieren · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "prof.lohn": {
+    "titel": [
+     "Lohnbuchhaltung"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×",
+     "Was ist das?",
+     "Was passiert hier?",
+     "Einstellen",
+     "Was wäre, wenn?"
+    ]
+   },
+   "prof.teamleiter": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Teamleiter",
+     "Einstellen",
+     "Musterstadt Gbf · besetzt",
+     "Modellingen Hbf · besetzt",
+     "Beispielhausen Bf · besetzt",
+     "Übungstal Tunnel · besetzt",
+     "Probeheim Strecke · besetzt",
+     "Testdorf BÜ · besetzt",
+     "Quartier öffnen: Wochenplan · #",
+     "TÜV wird fällig · offen",
+     "TÜV wird fällig · eingeschaltet",
+     "Quartier öffnen: Signale · #"
+    ]
+   },
+   "prof.einsatzleiter": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen"
+    ]
+   },
+   "bs.B": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "kat": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Katalog",
+     "Einstellen",
+     "Dossier",
+     "Bereich Planung · in Betrieb",
+     "Bereich Ressourcen · in Betrieb",
+     "Bereich Abläufe & Koordination · in Betrieb",
+     "Bereich Zwilling · in Betrieb",
+     "Bereich Verwaltung & Konformität · in Betrieb",
+     "Bereich LN & Projekte · in Betrieb",
+     "Bereich Kommunikation & Smart · in Betrieb",
+     "Bereich Geld · in Betrieb",
+     "Bereich Leitung · in Betrieb",
+     "Quartier öffnen: Ber · #",
+     "Katalog · Aktion · in Betrieb",
+     "Katalog · Bereich Geld · in Betrieb",
+     "Katalog · Entscheidung · in Betrieb",
+     "Katalog · Bereich Ressourcen · in Betrieb",
+     "Katalog · Bereich Konformität · in Betrieb",
+     "Katalog · Meldung · in Betrieb",
+     "Katalog · Bereich Terrain · in Betrieb",
+     "Katalog · Bereich Leistung · in Betrieb",
+     "Katalog · Bereich Abläufe · in Betrieb",
+     "Katalog · Bereich Zentral · in Betrieb",
+     "Katalog · Bereich Planung · in Betrieb",
+     "Quartier öffnen: Kat · #",
+     "Katalog · in Betrieb",
+     "Quartier öffnen: Quartier · #",
+     "Karte an das Profil (v-Profile) · … · in Betrieb",
+     "Fakt → Titular-Profil(e), Vertretung, nur … · in Betrieb",
+     "profile[] je Berechnung · in Betrieb",
+     "Ein einziger Verteilmotor (statt vier) · geplant",
+     "geht an die vom Fakt betroffene Person · in Betrieb",
+     "verteilungNeuLesen sofort, sonst Min. · in Betrieb",
+     "Quartier öffnen: Wechselwirkungen · #"
+    ]
+   },
+   "bau.6332a131": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "org.gedaechtnis": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "org.sim": {
+    "titel": [
+     "Was wäre, wenn? · vorher ausprobieren",
+     "Szenarien und Krise",
+     "Zwilling-Steuerung",
+     "Digitaler Zwilling: vier Ansichten und Organisation",
+     "Dienste in den nächsten # Std.",
+     "Einzelne Ausfallpunkte",
+     "Optionen, die bald verfallen",
+     "Seit deinem letzten Besuch"
+    ],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen",
+     "Szenarien und Krise",
+     "Vergleich, Strategie und Abwägung",
+     "Grenzen des Abbilds: Katalog und Selbstständigkeit",
+     "Alle Objekte des Orts „Probe“",
+     "Ziele",
+     "Bahnhöfe",
+     "Fristen",
+     "Szenarien",
+     "Vergleich",
+     "Selbstständigkeit",
+     "Übersicht",
+     "Dossier",
+     "Schwellen",
+     "Planspiel",
+     "Unternehmen",
+     "Karte und Abhängigkeiten",
+     "Organisation"
+    ]
+   },
+   "org.stimme": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "prof.material": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "g1": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Projekte und Aufträge",
+     "Einstellen",
+     "Projekt Übung Eins · aktiv",
+     "Projekt Übung Zwei · aktiv",
+     "Projekt Übung Drei · aktiv",
+     "Quartier öffnen: Projekt · #"
+    ]
+   },
+   "bed.person_regel": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "ort.kanal": {
+    "titel": [
+     "Tausch und Erinnerungen",
+     "Tausch · vier Stände",
+     "Erinnerungen nach einer Antwort"
+    ],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Signale",
+     "Einstellen",
+     "TÜV wird fällig · offen",
+     "Quartier öffnen: Meldung · #",
+     "TÜV wird fällig · eingeschaltet",
+     "Quartier öffnen: Signalart · #",
+     "Ablauf: Fahrzeug anlegen und zuordnen · # laufend",
+     "Quartier öffnen: Abläufe laufen · #",
+     "Signal: TÜV wird fällig · #",
+     "Quartier öffnen: Signale · #"
+    ]
+   },
+   "g6": {
+    "titel": [
+     "Tafel V# dieses Bahnhofs · Bahnhof # · Freigegeben"
+    ],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Finanzen",
+     "Einstellen",
+     "Rechnung UE-# · überfällig",
+     "Rechnung UE-# · offen",
+     "Quartier öffnen: Rechnung · #",
+     "Ablauf: Zahlungseingang einer Rechnung erfassen · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "bed.fahrt": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Fahrgemeinschaft",
+     "Einstellen",
+     "Fahrgemeinschaft · durchgefuehrt",
+     "Fahrgemeinschaft · bestätigt",
+     "Quartier öffnen: Fahrgemeinschaft · #",
+     "Fahrgemeinschaft: # weitere im Bild zeigen",
+     "Fahrzeug-Problem · offen",
+     "Quartier öffnen: Problem · #",
+     "Vorschlag Fahrgemeinschaft · Vorschlag",
+     "Quartier öffnen: Vorschlag · #",
+     "Ablauf: Fahrgemeinschafts-Vorschlag entscheiden · # laufend",
+     "Ablauf: Vorschlag erstellen und entscheiden · # laufend",
+     "Ablauf: Problem gemeldet → geklärt → wieder offen · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "prof.sakra": {
+    "titel": [
+     "Sakra"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×",
+     "Was ist das?",
+     "Was passiert hier?",
+     "Einstellen",
+     "Was wäre, wenn?"
+    ]
+   },
+   "prof.lnb": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen"
+    ]
+   },
+   "g4": {
+    "titel": [
+     "Tafel V# dieses Bahnhofs · Bahnhof # · Durchgeführt",
+     "Was hier zu sehen ist",
+     "Alle acht Kennzahlen mit Zähler und Nenner",
+     "Zwei Kennzahlen abgleichen",
+     "Belege und Nachweis",
+     "Beleg · Stand",
+     "Machbarkeitsnachweis"
+    ],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Tagesberichte und LN",
+     "Einstellen",
+     "LN Musterstadt Gbf · noch kein LN",
+     "LN Beispielhausen Bf · noch kein LN",
+     "LN Probeheim Strecke · noch kein LN",
+     "Quartier öffnen: Leistungsnachweise · #",
+     "Leistungsnachweise: # weitere im Bild zeigen",
+     "Tagesbericht · # Tag(e) offen",
+     "Quartier öffnen: Tagesberichte · #",
+     "Ablauf: Tagesbericht schreiben (mit Vorschlag, Zielbezug, Wochenvorrat",
+     "Ablauf: Fehlenden Tagesbericht von Hand anmahnen (QM) · # laufend",
+     "Ablauf: Leistungsnachweis einreichen (Mitarbeiter/Sakra) · # laufend",
+     "Ablauf: Fehlende LN bei Sakras anmahnen · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "ort.fenster": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen"
+    ]
+   },
+   "bau.7d502ae3": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "org.vorschlag": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Vorschläge",
+     "Einstellen",
+     "Dossier",
+     "Was der Fuhrpark unnötig kostet · in Betrieb",
+     "Erneuerung · in Betrieb",
+     "Fuhrpark-Zwilling · in Betrieb",
+     "LN-Abruf-Vorschlag · in Betrieb",
+     "Zuordnung-Vorwahl / Start-Vorschlag / OCR · in Betrieb",
+     "Vorschläge · in Betrieb",
+     "Wochenvorrat · in Betrieb",
+     "LN-Optimierung · in Betrieb",
+     "Josan im Tagesbericht · in Betrieb",
+     "Auslöser-Vorschläge · in Betrieb",
+     "Rechnung-Abgleich · in Betrieb",
+     "Vorschläge des Netzes · in Betrieb",
+     "Quartier öffnen: Auswertungen · #",
+     "Auswertungen: # weitere im Bild zeigen",
+     "Ausnahmen · Abfahrtstafel · in Betrieb",
+     "Option · Schicht umplanen · in Betrieb",
+     "Ausnahme · Problem mit einer Schicht · in Betrieb",
+     "Option · Schicht verschieben · in Betrieb",
+     "Ausnahme · Material nicht bereit · in Betrieb",
+     "Option · Jetzt lösen · in Betrieb",
+     "Ausnahme · Leistungsnachweis fehlt · in Betrieb",
+     "Option · Ersatz vorschlagen · in Betrieb",
+     "Option · Bereitstellung klären · in Betrieb",
+     "Option · LN vorbereiten · in Betrieb",
+     "Quartier öffnen: Aus · #",
+     "Aus: # weitere im Bild zeigen",
+     "Quartier öffnen: Quartier · #",
+     "Notation (Zahlen) → File (EL) · in Betrieb",
+     "„Besetzung Abweichung“ → File (Rollen × … · in Betrieb",
+     "„Planung Funktion offen“ / … · in Betrieb",
+     "Quartier öffnen: Wechselwirkungen · #"
+    ]
+   },
+   "zw.tuerme": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "prof.projektmanager": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "prof.verwaltung": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Verwaltung",
+     "Einstellen",
+     "Krankmeldung oder Absage: Ersatz und Folgen (Ergänzung zur Kette) · Na",
+     "Material- und PSA-Bestellung · Lagerbestand verfolgen: Material bestel",
+     "Ablauf eines Nachweises: Erneuerung · Betroffene Schichten bis zur Ern",
+     "Quartier öffnen: Vorgänge dieser Woche · #",
+     "Erste Hilfe (Übung) · abgelaufen",
+     "SiPo-Schein (Übung) · abgelaufen",
+     "Quartier öffnen: Verwaltung und Dokumente · #",
+     "Schichttausch · beantragt",
+     "Quartier öffnen: Anträge · #"
+    ]
+   },
+   "g7": {
+    "titel": [
+     "Tafel V# dieses Bahnhofs · Bahnhof # · Bilanz",
+     "Was hier zu sehen ist",
+     "Zwei Kennzahlen abgleichen",
+     "Belege und Nachweis"
+    ],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Finanzen",
+     "Einstellen",
+     "Rechnung UE-# · überfällig",
+     "Rechnung UE-# · offen",
+     "Quartier öffnen: Rechnung · #",
+     "Ablauf: Zahlungseingang einer Rechnung erfassen · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "bed.unterkunft": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Unterkunft",
+     "Einstellen",
+     "Belegung · belegt",
+     "Belegung · belegt, Auszug in dieser Woche",
+     "Quartier öffnen: Belegung · #",
+     "Haus Übungsblick · nicht gelesen",
+     "Pension Probe · nicht gelesen",
+     "Wohnung Modell · nicht gelesen",
+     "Quartier öffnen: Unterkunft · #",
+     "Ablauf: Einquartieren → Periode → Noch aktuell → Auszug · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "bed.einweisung": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "QM",
+     "Einstellen",
+     "Nichtkonformität · Herkunft nicht gelesen · erfasst",
+     "Quartier öffnen: Nichtkonformität · #",
+     "Ablauf: Kontrolle erfassen: Mängel → Nichtkonformitäten, Audit-Probe ·",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "bed.fahrzeug": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Fuhrpark",
+     "Einstellen",
+     "XX-UE # · verfügbar",
+     "XX-UE # · in der Werkstatt",
+     "Quartier öffnen: Fahrzeuge · #",
+     "Panne · gemeldet",
+     "Quartier öffnen: Panne · #",
+     "Fahrzeug-Zuordnung · ohne Ende",
+     "Quartier öffnen: Zuordnung · #",
+     "Ablauf: Fahrzeug anlegen und zuordnen · # laufend",
+     "Ablauf: Panne / Schaden bearbeiten, Lohnabzug vorschlagen · # laufend",
+     "Quartier öffnen: Abläufe laufen · #",
+     "Signal: TÜV · #",
+     "Quartier öffnen: Signale · #"
+    ]
+   },
+   "bed.system": {
+    "titel": [
+     "System",
+     "AUS DER APP GELESEN"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×",
+     "Was ist das?",
+     "Was passiert hier?",
+     "Einstellen",
+     "Was wäre, wenn?"
+    ]
+   },
+   "g3": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "bs.A": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "rk.stoerung": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "ort.zeit": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen"
+    ]
+   }
+  },
+  "reiter": {
+   "ueberblick": {
+    "titel": [
+     "Überblick",
+     "SIGNALE AN DICH",
+     "DER KREISLAUF",
+     "WIE SELBSTSTÄNDIG",
+     "FRISTEN",
+     "ESKALATION",
+     "DRÄHTE",
+     "REGELN",
+     "EINSATZZUSAGEN · KW # · #",
+     "DIE # BAHNHÖFE · WAHRHEIT DER ZAHLEN",
+     "ENTSCHEIDEN UND AUSFÜHREN · #",
+     "SO LÄUFT EINE ENTSCHEIDUNG",
+     "WIE SELBSTSTÄNDIG JOSAN HIER IST",
+     "LERNEN UND GEDÄCHTNIS",
+     "WAS JOSAN WEISS: SECHS BEWEISSTUFEN",
+     "LEKTIONEN · #",
+     "VORSCHLÄGE NEU PRÜFEN · #",
+     "FRAGE, ÜBUNG, ANWENDUNG",
+     "ZEIT UND QUALITÄT DER DATEN",
+     "SECHS HORIZONTE",
+     "WIE VERLÄSSLICH JEDE HERKUNFT IST",
+     "VORHERSAGE GEGEN IST",
+     "DIE NÄCHSTE WOCHE"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×",
+     "Dossier öffnen: entscheiden und ausführen Fall, Möglichkeiten, Vorprüf",
+     "In der App: Entscheidungen Die offenen Entscheidungen der App",
+     "Gedächtnis öffnen Bilanz des Abends, Beweisstufen, Lektionen",
+     "Josan-Assistent fragen Frage, Übung oder Anwendung: dieselben Rechte w",
+     "Ort „Zeit“ öffnen Zeitachse, Horizonte, Lesungen der App"
+    ]
+   },
+   "laeuft": {
+    "titel": [
+     "Was läuft?",
+     "GESCHICHTEN, DIE ZU DIR FÜHREN",
+     "LÄUFT GERADE",
+     "ZUSEHEN"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×"
+    ]
+   },
+   "baustellen": {
+    "titel": [
+     "Baustellen",
+     "MIT SCHICHTEN · #",
+     "OHNE SCHICHT IN DIESER KW · #"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×",
+     "‹",
+     "›",
+     "Beispielhausen Bf # Schichten · # Std. · Mo Di Mi Do Fr · # Mitarbeite",
+     "Musterstadt Gbf # Schichten · # Std. · Mo Di Mi Do Fr · # Mitarbeiter ",
+     "Probeheim Strecke # Schichten · # Std. · Mo Di Mi Do · # Mitarbeiter ·",
+     "Testdorf BÜ # Schichten · # Std. · Di Mi Do Fr · # Mitarbeiter · Proje",
+     "Modellingen Hbf # Schichten · # Std. · Mo Di · # Mitarbeiter · Projekt",
+     "Übungstal Tunnel # Schichten · # Std. · Sa So · # Mitarbeiter · Projek"
+    ]
+   },
+   "platz": {
+    "titel": [
+     "Mein Platz",
+     "Deine offenen Schritte · aus der App #"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×"
+    ]
+   },
+   "wenn": {
+    "titel": [
+     "Was wäre, wenn?"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×",
+     "Jemand fällt aus auswählen",
+     "Ein Fahrzeug fällt weg auswählen"
+    ]
+   },
+   "stellen": {
+    "titel": [
+     "Einstellen",
+     "ALLE ## EINSTELLUNGEN, NACH ORT"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×",
+     "i",
+     "−",
+     "+",
+     "Das Ziel je Bahnhof die Bahn entlang",
+     "Ich informiere",
+     "Ich schlage vor",
+     "Ich mache es nach deinem Ja",
+     "Ich mache es selbst, du kanns…",
+     "Ich passe auch meine Schwelle…",
+     "Netz der Abläufe # Einstellungen · Standard",
+     "Einsatzleitung # Einstellungen · # Manuell · # Automatisch · # Standar",
+     "LN-Management # Einstellungen · # Manuell · # Standard",
+     "Verwaltung # Einstellungen · Standard",
+     "Administrator # Einstellungen · # Manuell · # Standard",
+     "Regler # Einstellungen · Standard",
+     "Geschäftsführung # Einstellungen · # Manuell · # Standard",
+     "Fuhrpark # Einstellungen · Standard",
+     "Materialwirtschaft # Einstellungen · Standard",
+     "QM # Einstellungen · Standard",
+     "Geplant # Einstellungen · # Automatisch · # Standard",
+     "Bestätigt # Einstellungen · # Manuell · # Standard",
+     "Sinne # Einstellungen · Standard",
+     "Fenster der App # Einstellungen · Standard",
+     "Projektmanager # Einstellungen · # Automatisch · # Standard",
+     "Hände # Einstellungen · Standard",
+     "Durchgeführt # Einstellungen · # Manuell · # Standard",
+     "Stimme # Einstellungen · Standard",
+     "Probe # Einstellungen · Standard",
+     "Unterkunft · Profil # Einstellungen · Standard",
+     "Kraftstoff · Profil # Einstellungen · Standard",
+     "Fahrgemeinschaft # Einstellungen · Standard",
+     "Teamleiter # Einstellungen · Standard",
+     "Nachgewiesen # Einstellungen · # Manuell · # Standard",
+     "Statistiker # Einstellungen · Standard",
+     "Bilanz # Einstellungen · # Automatisch · # Standard",
+     "Freigegeben # Einstellungen · Standard",
+     "Beauftragt # Einstellungen · Standard",
+     "Der Mitarbeiter # Einstellungen · Standard",
+     "Vorschläge # Einstellungen · nicht gelesen",
+     "Zeit # Einstellungen · Standard",
+     "Katalog # Einstellungen · Standard",
+     "Person in Regel # Einstellungen · Standard",
+     "Person eingewiesen # Einstellungen · Standard",
+     "Fahrzeug und Fahrer # Einstellungen · Standard",
+     "Fahrt # Einstellungen · Standard",
+     "Unterkunft · Bedingung # Einstellungen · Standard",
+     "Material # Einstellungen · Standard",
+     "Kraftstoff · Bedingung # Einstellungen · Standard",
+     "System # Einstellungen · Standard",
+     "SAKRA der Schicht # Einstellungen · Standard",
+     "Von dir eingestellt noch nichts"
+    ]
+   }
+  },
+  "leiste": [
+   "‹",
+   "›",
+   "Quartiere",
+   "Alles finden",
+   "−",
+   "+",
+   "Ganze Stadt",
+   "Vollbild",
+   "Seit deinem letzten Blick Verlauf nicht ",
+   "Überblick",
+   "Was läuft?",
+   "Baustellen",
+   "Mein Platz",
+   "Was wäre, wenn?",
+   "Einstellen"
+  ],
+  "sichtbar": [
+   "bau.5a769fb7",
+   "bau.7700699a",
+   "bau.6332a131",
+   "bau.7d502ae3",
+   "bau.d1edd05a",
+   "bau.9a948bea",
+   "org.gedaechtnis",
+   "org.vorschlag",
+   "prof.chefin",
+   "org.voraus",
+   "org.sim",
+   "zw.tuerme",
+   "org.sinne",
+   "org.haende",
+   "org.stimme",
+   "prof.projektmanager",
+   "prof.statistiker",
+   "prof.qm",
+   "prof.material",
+   "prof.verwaltung",
+   "prof.unterkunft",
+   "bed.gleis",
+   "g1",
+   "g7",
+   "prof.fahrgemeinschaft",
+   "prof.master",
+   "bed.person_regel",
+   "bed.unterkunft",
+   "prof.fuhrpark",
+   "prof.kraftstoff",
+   "ort.kanal",
+   "bed.einweisung",
+   "bed.material",
+   "g2",
+   "g6",
+   "bed.fahrzeug",
+   "bed.kraftstoff",
+   "prof.lohn",
+   "bed.fahrt",
+   "bed.system",
+   "prof.mitarbeiter",
+   "prof.teamleiter",
+   "prof.sakra",
+   "g3",
+   "g5",
+   "prof.einsatzleiter",
+   "prof.lnb",
+   "g4",
+   "rk.stoerung",
+   "netz",
+   "kat",
+   "ort.fenster",
+   "ort.zeit",
+   "ort.umsetzung",
+   "bs.B"
+  ]
+ },
+ "einsatzleiter": {
+  "orte": {
+   "bau.5a769fb7": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "bau.7d502ae3": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "org.gedaechtnis": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Gedächtnis",
+     "Einstellen",
+     "Dossier",
+     "Lernen · in Betrieb",
+     "Planungsstil · in Betrieb",
+     "Gedächtnis · in Betrieb",
+     "Bilanz · in Betrieb",
+     "Auftragsbuch Server / Später · in Betrieb",
+     "Tagesbericht Lernen · in Betrieb",
+     "Wörterbuch der Maison · in Betrieb",
+     "Später / Nicht so · in Betrieb",
+     "Das Netz lernt · in Betrieb",
+     "Entscheidungscenter · in Betrieb",
+     "Dossier · in Betrieb",
+     "Erfahrung Unterkunft · in Betrieb",
+     "Quartier öffnen: Auswertungen · #",
+     "Auswertungen: # weitere im Bild zeigen",
+     "Quartier öffnen: Quartier · #",
+     "„Statistik Maßnahme“ → File · in Betrieb",
+     "Lehre geschlossen → kehrt zurück, wenn … · in Betrieb",
+     "Erfahrung → Machbarkeit, Ketten · geplant",
+     "Quartier öffnen: Wechselwirkungen · #",
+     "Geisterzug · KW · in Betrieb",
+     "KW · nachgespielt · in Betrieb",
+     "Quartier öffnen: Zeit · #"
+    ]
+   },
+   "org.voraus": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "org.sinne": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Sinne",
+     "Einstellen",
+     "Dossier",
+     "Nicht optimiert · in Betrieb",
+     "Kette veraltet · in Betrieb",
+     "Probleme · in Betrieb",
+     "LN-Prüfscore · in Betrieb",
+     "Plausibilität · in Betrieb",
+     "Veille · in Betrieb",
+     "LN Postfach-Radar · in Betrieb",
+     "Doppelbeleg · in Betrieb",
+     "Josan warnt vor · in Betrieb",
+     "Nachbestell-Radar / Vorschläge des Radars / Wächter / Lagerwarnung · i",
+     "Kraftstoff-Zwilling · in Betrieb",
+     "Messung des Netzes · in Betrieb",
+     "Quartier öffnen: Auswertungen · #",
+     "Auswertungen: # weitere im Bild zeigen",
+     "Sinne · in Betrieb",
+     "Quartier öffnen: Quartier · #",
+     "Anforderung überfällig · in Betrieb",
+     "Tankbeleg fehlt · in Betrieb",
+     "Kritischer Bericht · in Betrieb",
+     "Aufgabe blockiert · in Betrieb",
+     "Bestand unter Mindestmenge — nachbestellen · in Betrieb",
+     "Aufgabe überfällig · in Betrieb",
+     "Auffälligkeit in den Dokumenten des Datencenters · in Betrieb",
+     "Quartier öffnen: Sig · #",
+     "Sig: # weitere im Bild zeigen",
+     "Von allein erkannt: Urlaubsantrag · in Betrieb",
+     "Von allein erkannt: Meldung „Urlaub storniert“ · in Betrieb",
+     "Von allein erkannt: Krankmeldung · in Betrieb",
+     "Von allein erkannt: Handlungskette Aufnahme · in Betrieb",
+     "Von allein erkannt: Antrag auf Vorschuss · in Betrieb",
+     "Von allein erkannt: Handlungskette „Erneuerung Nachweis“ · in Betrieb",
+     "Von allein erkannt: Gespräch oder sonstiger Antrag · in Betrieb",
+     "Von allein erkannt: Signal „Schichttausch wartet auf Entscheidung“ · i",
+     "Quartier öffnen: Start · #",
+     "Weichen bei Ausschreibung & QM · in Betrieb",
+     "Weichen bei Fuhrpark-Übergabe · in Betrieb",
+     "Weichen bei Bilanz & Eingang · in Betrieb",
+     "Weichen bei Projekt, Altlasten, Steuer · in Betrieb",
+     "Weichen bei Lager & Fuhrpark · in Betrieb",
+     "Weichen bei Buchhaltung · in Betrieb",
+     "Weichen bei QM · in Betrieb",
+     "Weichen bei LN-Ausgang · in Betrieb",
+     "Weichen bei Einsatzleitung · in Betrieb",
+     "Weichen bei Rechnung & Unterkunft · in Betrieb",
+     "Weichen bei Materiallogistik · in Betrieb",
+     "Weichen bei Rechnungswesen · in Betrieb",
+     "Quartier öffnen: Weiche · #",
+     "Weiche: # weitere im Bild zeigen",
+     "an das Bahnhof gehängt, das er löst · = … · in Betrieb",
+     "bleibt ein NAME, nie geroutet · geplant",
+     "Regel je Bahnhof: Bedingungsregeln lösen Bahnhof … · in Betrieb",
+     "„Lohn Prüfung“ (geschützt): Typ + Rolle, … · geplant",
+     "Annehmen der GF → bestehender Start → … · in Betrieb",
+     "katalogWirkung: ein Bedingungs-Profil … · in Betrieb",
+     "„Kraftstoff Plausibilität“ → File · NICHT … · in Betrieb",
+     "fliegende Karte ‚Wartet auf dich‘ → … · in Betrieb",
+     "verschiedene Stunden (einmal gezählt) · in Betrieb",
+     "„Fahrgemeinschaft Problem“ (Personen × … · in Betrieb",
+     "„LN Prüfscore“ → File (LN-Management, Qualitätsmanagement), nicht in …",
+     "„Unterkunft nicht gebucht“ (× geschätzt) → … · in Betrieb",
+     "Quartier öffnen: Wechselwirkungen · #",
+     "Wechselwirkungen: # weitere im Bild zeigen"
+    ]
+   },
+   "prof.projektmanager": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Projektmanager",
+     "Einstellen"
+    ]
+   },
+   "prof.material": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Materialwirtschaft",
+     "Einstellen"
+    ]
+   },
+   "bed.gleis": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Wochenplan",
+     "Einstellen",
+     "Musterstadt Gbf · besetzt",
+     "Modellingen Hbf · besetzt",
+     "Beispielhausen Bf · besetzt",
+     "Übungstal Tunnel · besetzt",
+     "Probeheim Strecke · besetzt",
+     "Testdorf BÜ · besetzt",
+     "Quartier öffnen: Kasten · #",
+     "Quartier öffnen: Schicht · #",
+     "Schicht: # weitere im Bild zeigen",
+     "Abwesend am #.# · Abwesend",
+     "Quartier öffnen: Sperre · #",
+     "Sperre: # weitere im Bild zeigen",
+     "KW # · alle Schichten besetzt",
+     "Quartier öffnen: Woche · #",
+     "Ablauf: Schicht-Status setzen / stornieren · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "prof.fahrgemeinschaft": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Fahrgemeinschaft",
+     "Einstellen"
+    ]
+   },
+   "bed.unterkunft": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Unterkunft",
+     "Einstellen",
+     "Belegung · belegt",
+     "Belegung · belegt, Auszug in dieser Woche",
+     "Quartier öffnen: Belegung · #",
+     "Haus Übungsblick · nicht gelesen",
+     "Pension Probe · nicht gelesen",
+     "Wohnung Modell · nicht gelesen",
+     "Quartier öffnen: Unterkunft · #",
+     "Ablauf: Einquartieren → Periode → Noch aktuell → Auszug · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "ort.kanal": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "g2": {
+    "titel": [
+     "Tafel V# dieses Bahnhofs · Bahnhof # · Geplant",
+     "Was hier zu sehen ist",
+     "Alle acht Kennzahlen mit Zähler und Nenner",
+     "Zwei Kennzahlen abgleichen",
+     "Belege und Nachweis",
+     "Beleg · Stand",
+     "Machbarkeitsnachweis"
+    ],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Wochenplan",
+     "Einstellen",
+     "Musterstadt Gbf · besetzt",
+     "Modellingen Hbf · besetzt",
+     "Beispielhausen Bf · besetzt",
+     "Übungstal Tunnel · besetzt",
+     "Probeheim Strecke · besetzt",
+     "Testdorf BÜ · besetzt",
+     "Quartier öffnen: Kasten · #",
+     "Quartier öffnen: Schicht · #",
+     "Schicht: # weitere im Bild zeigen",
+     "Abwesend am #.# · Abwesend",
+     "Quartier öffnen: Sperre · #",
+     "Sperre: # weitere im Bild zeigen",
+     "KW # · alle Schichten besetzt",
+     "Quartier öffnen: Woche · #",
+     "Ablauf: Schicht-Status setzen / stornieren · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "bed.kraftstoff": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Kraftstoff",
+     "Einstellen"
+    ]
+   },
+   "bed.system": {
+    "titel": [
+     "System",
+     "AUS DER APP GELESEN"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×",
+     "Was ist das?",
+     "Was passiert hier?",
+     "Einstellen",
+     "Was wäre, wenn?"
+    ]
+   },
+   "prof.sakra": {
+    "titel": [
+     "Sakra"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×",
+     "Was ist das?",
+     "Was passiert hier?",
+     "Einstellen",
+     "Was wäre, wenn?"
+    ]
+   },
+   "prof.einsatzleiter": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen"
+    ]
+   },
+   "bs.C": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "rk.stoerung": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen"
+    ]
+   },
+   "ort.fenster": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen"
+    ]
+   },
+   "bau.7700699a": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "bau.d1edd05a": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Baustellen",
+     "Beispielhausen Bf",
+     "Schicht · #.# · Kasten # · #–— · besetzt",
+     "Quartier öffnen: Schicht · #",
+     "Ablauf: Baustellenkasten ausstatten · # laufend",
+     "Ablauf: Schicht-Detail und Nachweis vorbereiten · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "org.vorschlag": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Vorschläge",
+     "Einstellen",
+     "Dossier",
+     "Was der Fuhrpark unnötig kostet · in Betrieb",
+     "Erneuerung · in Betrieb",
+     "Fuhrpark-Zwilling · in Betrieb",
+     "LN-Abruf-Vorschlag · in Betrieb",
+     "Zuordnung-Vorwahl / Start-Vorschlag / OCR · in Betrieb",
+     "Vorschläge · in Betrieb",
+     "Wochenvorrat · in Betrieb",
+     "LN-Optimierung · in Betrieb",
+     "Josan im Tagesbericht · in Betrieb",
+     "Auslöser-Vorschläge · in Betrieb",
+     "Rechnung-Abgleich · in Betrieb",
+     "Vorschläge des Netzes · in Betrieb",
+     "Quartier öffnen: Auswertungen · #",
+     "Auswertungen: # weitere im Bild zeigen",
+     "Ausnahmen · Abfahrtstafel · in Betrieb",
+     "Option · Schicht umplanen · in Betrieb",
+     "Ausnahme · Problem mit einer Schicht · in Betrieb",
+     "Option · Schicht verschieben · in Betrieb",
+     "Ausnahme · Material nicht bereit · in Betrieb",
+     "Option · Jetzt lösen · in Betrieb",
+     "Ausnahme · Leistungsnachweis fehlt · in Betrieb",
+     "Option · Ersatz vorschlagen · in Betrieb",
+     "Option · Bereitstellung klären · in Betrieb",
+     "Option · LN vorbereiten · in Betrieb",
+     "Quartier öffnen: Aus · #",
+     "Aus: # weitere im Bild zeigen",
+     "Quartier öffnen: Quartier · #",
+     "Notation (Zahlen) → File (EL) · in Betrieb",
+     "„Besetzung Abweichung“ → File (Rollen × … · in Betrieb",
+     "„Planung Funktion offen“ / … · in Betrieb",
+     "Quartier öffnen: Wechselwirkungen · #"
+    ]
+   },
+   "org.sim": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Probe",
+     "Einstellen",
+     "Dossier",
+     "Szenarien A–D · in Betrieb",
+     "Szenario Kraftstoffpreis €/l · in Betrieb",
+     "Josan Szenario · in Betrieb",
+     "Entlastung Einsatzleitung / Mein Teil des Netzes · in Betrieb",
+     "Tutorial · in Betrieb",
+     "Fachfragen · in Betrieb",
+     "Impakt / Konsequenzen / Wirkung vorab · in Betrieb",
+     "Einstellung testen · in Betrieb",
+     "Ersatz vorbereiten / Ersatz-Simulation / Ersatz abgelehnt · in Betrieb",
+     "Ersatz vorschlagen / Was wäre wenn / Vergleich / Fairness · in Betrieb",
+     "Was wäre, wenn? · in Betrieb",
+     "Diese Woche prüfen · in Betrieb",
+     "Quartier öffnen: Auswertungen · #",
+     "Auswertungen: # weitere im Bild zeigen",
+     "Probe · in Betrieb",
+     "Quartier öffnen: Quartier · #",
+     "Ein Simulator für alle Ereignisse · in Betrieb",
+     "Quartier öffnen: Sim · #",
+     "Und wenn? · Was wäre wenn? · Wochenplan · in Betrieb",
+     "Und wenn? · Einstellung testen · Wochen nachgespielt · in Betrieb",
+     "Und wenn? · Vergleich · Zwilling-Steuerung · in Betrieb",
+     "Ein Simulator · Anschluss # · in Betrieb",
+     "Und wenn? · Was wäre, wenn? · Netz · in Betrieb",
+     "Und wenn? · Ersatz-Simulation · Kette Abwesenheit · in Betrieb",
+     "Und wenn? · in Betrieb",
+     "Und wenn? · Szenarien A–D · Fahrgemeinschaft · in Betrieb",
+     "Geste „Und wenn?“ · in Betrieb",
+     "Quartier öffnen: Uw · #"
+    ]
+   },
+   "org.haende": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Hände",
+     "Einstellen",
+     "Dossier",
+     "Autopilot · Geld · in Betrieb",
+     "Autopilot · Planung · in Betrieb",
+     "Autopilot · Kommunikation · in Betrieb",
+     "Autopilot · Ressourcen · in Betrieb",
+     "Autopilot · LN · geplant",
+     "Autopilot · Terrain · in Betrieb",
+     "Autopilot · Netz (Abläufe) · in Betrieb",
+     "Autopilot · Verwaltung · in Betrieb",
+     "Quartier öffnen: Ap · #",
+     "Aufträge · in Betrieb",
+     "Verfügbarkeit fragen · in Betrieb",
+     "Plan schreiben · in Betrieb",
+     "LN Vorbereitung · in Betrieb",
+     "Ketten · in Betrieb",
+     "Dauerauftrag · in Betrieb",
+     "LN-Versand · in Betrieb",
+     "Ketten Neuer Auftrag / Baustellenende / Aufnahme / Audit-Probe · in Be",
+     "Relais / Staffelstab · in Betrieb",
+     "Vertretung / Übergabe · in Betrieb",
+     "Lexoffice-Versand + Geld-Autopilot · in Betrieb",
+     "Stufen #–# · in Betrieb",
+     "Quartier öffnen: Auswertungen · #",
+     "Auswertungen: # weitere im Bild zeigen",
+     "Selbstständigkeit Stufe # · Informieren · in Betrieb",
+     "Selbstständigkeit Stufe # · Lernt selbst · in Betrieb",
+     "Selbstständigkeit Stufe # · Vorschlagen · in Betrieb",
+     "Verlauf für eine höhere Stufe · in Betrieb",
+     "Selbstständigkeit Stufe # · Nach Ja ausführen · in Betrieb",
+     "Selbstständigkeit Stufe # · Selbst in Grenzen · in Betrieb",
+     "Quartier öffnen: Auto · #",
+     "Eskalationstreppe · in Betrieb",
+     "Tag danach · Geschäftsführung · in Betrieb",
+     "Tag danach · Erinnerung · in Betrieb",
+     "Tag danach · Vertretung · in Betrieb",
+     "Tag danach · Leitung · in Betrieb",
+     "Quartier öffnen: Esk · #",
+     "Hände · Hebel · in Betrieb",
+     "Hand · Wache notieren („sag mir, wenn …“) · in Betrieb",
+     "Hand · Fahrzeug einem Mitarbeiter zuordnen / entziehen (sofort) · in B",
+     "Hand · Aufgabe zuweisen (Abteilung, Titel, Priorität, Frist) · in Betr",
+     "Hand · Im Plan schreiben (Person in freie Zeile der Schicht) · in Betr",
+     "Hand · Ersatz suchen (Ersatz-Kette öffnen) · in Betrieb",
+     "Hand · Antrag vorbereiten: Urlaub / Krankmeldung / Material — abgeschi",
+     "Hand · Erinnern / Nachricht senden · in Betrieb",
+     "Hand · Nach der Verfügbarkeit fragen — „Ja, fragen“ · in Betrieb",
+     "Hand · Tankbeleg einreichen · in Betrieb",
+     "Hand · Auftrag: „Ja, ausführen“ / „Nein“ · in Betrieb",
+     "Hand · Unterkunft entscheiden (vorbereiten) · in Betrieb",
+     "Quartier öffnen: Hand · #",
+     "Hand: # weitere im Bild zeigen",
+     "Die Abweichung steigt hoch · in Betrieb",
+     "Abwesenheit · Ersatz · Schritt · in Betrieb",
+     "Kette · Abwesenheit · Ersatz · in Betrieb",
+     "Kette · Audit-Probe · in Betrieb",
+     "Audit-Probe · Schritt · in Betrieb",
+     "Quartier öffnen: Kette · #",
+     "Kette: # weitere im Bild zeigen",
+     "Hände · in Betrieb",
+     "Quartier öffnen: Quartier · #",
+     "Schutz: Die Lohnberechnung wird nie geändert · in Betrieb",
+     "Schutz: Jede Aktion über die bestehenden Rechte und mit Spur · in Betr",
+     "Schutz: Nur was die App hat, wird gemessen · in Betrieb",
+     "Schutz: Jeder Schalter mit Fiche und Rückweg · in Betrieb",
+     "Quartier öffnen: Schutz · #",
+     "Kettenschritt → Kompass · in Betrieb",
+     "„Konto einladen“ löscht „Konto fehlt“ · … · in Betrieb",
+     "Aufgabe → „Unterkunft geprüft“ · in Betrieb",
+     "Aufgabe aus einer Abweichung → zur … · in Betrieb",
+     "Neu + Art → Starter Server · in Betrieb",
+     "Etappe #: EL sichert die Schichten · in Betrieb",
+     ":LN-Ausgang(WT) · in Betrieb",
+     "Stufe # Geschäftsführung (WT) · in Betrieb",
+     "Baustelle → Bahnhof # · „Posten eröffnen“ → … · in Betrieb",
+     "Relais (Staffelstab) · in Betrieb",
+     "Eskalation → Geschäftsführung · in Betrieb",
+     "Historie hebt die Stufe · in Betrieb",
+     "Quartier öffnen: Wechselwirkungen · #",
+     "Wechselwirkungen: # weitere im Bild zeigen"
+    ]
+   },
+   "prof.statistiker": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "prof.verwaltung": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "g1": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Beauftragt",
+     "Einstellen"
+    ]
+   },
+   "prof.master": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Administrator",
+     "Einstellen"
+    ]
+   },
+   "prof.fuhrpark": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Fuhrpark",
+     "Einstellen"
+    ]
+   },
+   "bed.einweisung": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Person eingewiesen",
+     "Einstellen"
+    ]
+   },
+   "g6": {
+    "titel": [
+     "Tafel V# dieses Bahnhofs · Bahnhof # · Freigegeben"
+    ],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Finanzen",
+     "Einstellen",
+     "Rechnung UE-# · überfällig",
+     "Rechnung UE-# · offen",
+     "Quartier öffnen: Rechnung · #",
+     "Ablauf: Zahlungseingang einer Rechnung erfassen · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "prof.lohn": {
+    "titel": [
+     "Lohnbuchhaltung"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×",
+     "Was ist das?",
+     "Was passiert hier?",
+     "Einstellen",
+     "Was wäre, wenn?"
+    ]
+   },
+   "prof.mitarbeiter": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen"
+    ]
+   },
+   "g3": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "prof.lnb": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen"
+    ]
+   },
+   "bs.B": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Vorschläge",
+     "Signale",
+     "Einstellen"
+    ]
+   },
+   "netz": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen"
+    ]
+   },
+   "ort.zeit": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen"
+    ]
+   },
+   "bau.6332a131": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "bau.9a948bea": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "prof.chefin": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Geschäftsführung",
+     "Einstellen"
+    ]
+   },
+   "zw.tuerme": {
+    "titel": [
+     "Vom Ziel her rechnen · Widerstandskraft",
+     "# · Ziel suchen (vom Ergebnis her)",
+     "# · Reihenfolge beim Abwägen",
+     "# · Wie zerbrechlich ist die Woche?",
+     "# · Was bald abläuft",
+     "# · Strategie in # oder # Tagen (Geschäftsführung)"
+    ],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Regler",
+     "Einstellen",
+     "Dossier",
+     "Anschluss # · Ein Zustand · in Betrieb",
+     "Anschluss # · Eine Hand · in Betrieb",
+     "Anschluss # · Alle Sinne schreiben hinein · in Betrieb",
+     "Anschluss # · Ein Gedächtnis · in Betrieb",
+     "Anschluss # · Eine Reihung · in Betrieb",
+     "Anschluss # · Eine Stimme · in Betrieb",
+     "Anschluss # · Ein Simulator · in Betrieb",
+     "Quartier öffnen: Anschlüsse · #",
+     "Zuständig · in Betrieb",
+     "Ziel aus LV-Gruppen · in Betrieb",
+     "Kette → Kompass · in Betrieb",
+     "Brücke der Assistenten · in Betrieb",
+     "Dimensionen SMART · in Betrieb",
+     "Signal-Register / Verdrahtung / Katalog-Fusion · in Betrieb",
+     "Eine Verteilung · in Betrieb",
+     "Gemeinsamer Zustand · in Betrieb",
+     "Signal-Regler / Kanal / Schwelle / Eskalation / Funktion / Schritt-Ste",
+     "Kette der Stunde · in Betrieb",
+     "Modul-Verhalten · in Betrieb",
+     "Leitstand · in Betrieb",
+     "Quartier öffnen: Auswertungen · #",
+     "Auswertungen: # weitere im Bild zeigen",
+     "Fähigkeit · Sehen · in Betrieb",
+     "Fähigkeit · Verstehen · in Betrieb",
+     "Fähigkeit · Nachvollziehen · in Betrieb",
+     "Fähigkeit · Empfehlen · in Betrieb",
+     "Fähigkeit · Ablauf prüfen · in Betrieb",
+     "Fähigkeit · Lernen · in Betrieb",
+     "Fähigkeit · Simulieren · in Betrieb",
+     "Fähigkeit · Vorhersagen · in Betrieb",
+     "Fähigkeit · Antworten & Üben · in Betrieb",
+     "Fähigkeit · Optimieren · in Betrieb",
+     "Fähigkeit · Auffälliges erkennen · in Betrieb",
+     "Fähigkeit · Handeln · in Betrieb",
+     "Quartier öffnen: Fähigkeiten · #",
+     "Drei Reichweiten der Fristen · in Betrieb",
+     "Vorwarnung · Nachweis · in Betrieb",
+     "Erinnerungen · in Betrieb",
+     "Frist eines Ablaufschritts · in Betrieb",
+     "Vorwarnung · TÜV und Führerschein · in Betrieb",
+     "Quartier öffnen: Fristen · #",
+     "Zettel am LN-Postamt · in Betrieb",
+     "Quartier öffnen: Nachweise · #",
+     "Kachel · Sonderfälle mit Handlungsbedarf · in Betrieb",
+     "Kachel · Heute selbst erledigt · in Betrieb",
+     "Kachel · Was die Arbeit blockiert · in Betrieb",
+     "Kachel · Hier hängt es gerade · in Betrieb",
+     "Kachel · Stunden zu prüfen · in Betrieb",
+     "Quartier öffnen: Kacheln · #",
+     "Querwirkung einer Aktion · geplant",
+     "Querwirkung zwischen Bahnhöfen · in Betrieb",
+     "Quartier öffnen: Querwirkungen · #",
+     "Einstellung auf einer Seite · in Betrieb",
+     "Quartier öffnen: Einstellungen · #",
+     "Regler · in Betrieb",
+     "Quartier öffnen: Quartier · #",
+     "Regler › Selbstständigkeit · in Betrieb",
+     "Regler › Schwellen · in Betrieb",
+     "Regler › Einstellen · in Betrieb",
+     "Regler › Verlauf · in Betrieb",
+     "Regler › Szenarien · in Betrieb",
+     "Regler › Fristen · in Betrieb",
+     "Regler › Ziele · in Betrieb",
+     "Regler › Übersicht · in Betrieb",
+     "Regler › Bahnhöfe · in Betrieb",
+     "Regler › Vergleich · in Betrieb",
+     "Quartier öffnen: Regler · #",
+     "Der Ring des Zwillings · in Betrieb",
+     "Station Σ · Abweichung · in Betrieb",
+     "Station Schätzer · in Betrieb",
+     "Station Ziel · in Betrieb",
+     "Station Ist · in Betrieb",
+     "Station Hebel · in Betrieb",
+     "Station Regler · in Betrieb",
+     "Station Unternehmen · in Betrieb",
+     "Quartier öffnen: Ring des Zwillings · #",
+     "Alarm → GF · in Betrieb",
+     "Vergleich · in Betrieb",
+     "Schätzer · in Betrieb",
+     "Vorsteuerung · in Betrieb",
+     "Hebel · in Betrieb",
+     "Ziel · in Betrieb",
+     "Fünfte Schleife · in Betrieb",
+     "Quartier öffnen: Regelkreis · #",
+     "Ziel-Rang · Leitung · in Betrieb",
+     "Ziel-Rang · Historie · in Betrieb",
+     "Ziel-Rang · Vertrag · in Betrieb",
+     "Ziel-Rang · Startwert · in Betrieb",
+     "Ziel-Rang · Fristen · in Betrieb",
+     "Ziel-Rang · Gesamt-Ziel · in Betrieb",
+     "Quartier öffnen: Ziele · #",
+     "GF: Alarm direkt · Fuhrpark+Verwaltung: … · in Betrieb",
+     "≤ Einstellungen je Profil · in Betrieb",
+     "schließt sich mit der Herkunft oder wenn … · in Betrieb",
+     "Dauerauftrag bereitet vor · in Betrieb",
+     "Fakten dieses Browsers (≤, wenn … · in Betrieb",
+     "geht NIE hinein (Filter ‚nicht gezählt‘) · in Betrieb",
+     "Zuständig → wer erhält · in Betrieb",
+     "„LV-Budget fast ausgeschöpft — Nachtrag prüfen“ → Bahnhof # + Rang-Ach",
+     "Vorschläge des Netzes → Geschäftsführung · in Betrieb",
+     "Vorsteuerung → Ersatz · in Betrieb",
+     "LV-Wächter → „LV-Budget fast ausgeschöpft — Nachtrag prüfen“ → (L#) … ",
+     "Quartier öffnen: Wechselwirkungen · #",
+     "Vier Geschwindigkeiten · Organisationsachse · in Betrieb",
+     "Ziel-Kaskade · Projekt → Profil · in Betrieb",
+     "Monat → fünfte Schleife · in Betrieb",
+     "Schicht · Stunde · in Betrieb",
+     "Ziel-Kaskade · Profil → Schicht · in Betrieb",
+     "Querwirkung auf die anderen Bahnhöfe · geplant",
+     "Unternehmen · Monat · in Betrieb",
+     "Profil · Tag · in Betrieb",
+     "Ziel-Kaskade · Unternehmen → Projekt · in Betrieb",
+     "Zoom Profil · Tag · in Betrieb",
+     "Projekt · Woche · in Betrieb",
+     "Zoom Projekt · Woche · in Betrieb",
+     "Quartier öffnen: Zeit · #",
+     "Zeit: # weitere im Bild zeigen",
+     "Kompass · in Betrieb",
+     "Netz · in Betrieb",
+     "Quartier öffnen: Zwilling · #",
+     "Ziel suchen",
+     "Einzelpunkte suchen",
+     "Fristen lesen",
+     "# Tage rechnen"
+    ]
+   },
+   "org.stimme": {
+    "titel": [
+     "Josan-Assistent fragen",
+     "Beispiele, eines je Fragetyp"
+    ],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Kommunikation",
+     "Einstellen",
+     "Josan-Assistent ↓",
+     "Baustelle annehmen?",
+     "Bestätigungen sinken",
+     "Entscheidungen bis …",
+     "Fahrer fällt aus",
+     "Anschaffung",
+     "Nach der Entscheidung",
+     "Personal einstellen?",
+     "Aktion (nur geprüft)",
+     "Fragen"
+    ]
+   },
+   "prof.qm": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "QM",
+     "Einstellen"
+    ]
+   },
+   "prof.unterkunft": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Unterkunft",
+     "Einstellen"
+    ]
+   },
+   "g7": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "bed.person_regel": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "prof.kraftstoff": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Kraftstoff",
+     "Einstellen"
+    ]
+   },
+   "bed.material": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "bed.fahrzeug": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt"
+    ]
+   },
+   "bed.fahrt": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Fahrgemeinschaft",
+     "Einstellen",
+     "Fahrgemeinschaft · durchgefuehrt",
+     "Fahrgemeinschaft · bestätigt",
+     "Quartier öffnen: Fahrgemeinschaft · #",
+     "Fahrgemeinschaft: # weitere im Bild zeigen",
+     "Fahrzeug-Problem · offen",
+     "Quartier öffnen: Problem · #",
+     "Vorschlag Fahrgemeinschaft · Vorschlag",
+     "Quartier öffnen: Vorschlag · #",
+     "Ablauf: Fahrgemeinschafts-Vorschlag entscheiden · # laufend",
+     "Ablauf: Vorschlag erstellen und entscheiden · # laufend",
+     "Ablauf: Problem gemeldet → geklärt → wieder offen · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "prof.teamleiter": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen"
+    ]
+   },
+   "g5": {
+    "titel": [
+     "Tafel V# dieses Bahnhofs · Bahnhof # · Nachgewiesen",
+     "Was hier zu sehen ist",
+     "Alle acht Kennzahlen mit Zähler und Nenner",
+     "Zwei Kennzahlen abgleichen",
+     "Belege und Nachweis",
+     "Beleg · Stand",
+     "Machbarkeitsnachweis"
+    ],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Nachgewiesen",
+     "Einstellen"
+    ]
+   },
+   "bs.A": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Baustellen",
+     "Beispielhausen Bf · besetzt",
+     "Testdorf BÜ · besetzt",
+     "Modellingen Hbf · besetzt",
+     "Übungstal Tunnel · besetzt",
+     "Musterstadt Gbf · besetzt",
+     "Probeheim Strecke · besetzt",
+     "Quartier öffnen: Baustelle · #",
+     "Ablauf: Baustellenkasten ausstatten · # laufend",
+     "Quartier öffnen: Abläufe laufen · #"
+    ]
+   },
+   "g4": {
+    "titel": [
+     "Tafel V# dieses Bahnhofs · Bahnhof # · Durchgeführt",
+     "Was hier zu sehen ist",
+     "Alle acht Kennzahlen mit Zähler und Nenner",
+     "Zwei Kennzahlen abgleichen",
+     "Belege und Nachweis",
+     "Beleg · Stand",
+     "Machbarkeitsnachweis"
+    ],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Durchgeführt",
+     "Einstellen"
+    ]
+   },
+   "kat": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Einstellen"
+    ]
+   },
+   "ort.umsetzung": {
+    "titel": [],
+    "knoepfe": [
+     "← Zurück",
+     "Stadt",
+     "Umsetzung und Schalter",
+     "Einstellen",
+     "Dossier",
+     "Audit A (Kap. #–# + Auftrag) · in Betrieb",
+     "Audit B (Kap. #–#) · in Betrieb",
+     "Quartier öffnen: Auditmappe · #",
+     "Basis: Ablauf-Modelle · in Betrieb",
+     "Basis: Handlungsketten · in Betrieb",
+     "Basis: smarte Bausteine · in Betrieb",
+     "Basis: Ziel je LV-Hülle (Offenbach) · in Betrieb",
+     "Basis: Echte Dauer je Schritt · in Betrieb",
+     "Basis: Rejeu der letzten Wochen · in Betrieb",
+     "Quartier öffnen: Basis · #",
+     "Boulevard der Phasen · in Betrieb",
+     "Quartier öffnen: Boulevard · #",
+     "Grenze: Abweichungen in Stunden übersetzen · in Betrieb",
+     "Grenze: Optimieren · geplant",
+     "Grenze: Querwirkungen zwischen Bahnhöfen · geplant",
+     "Grenze: Vorhersage · geplant",
+     "Auffälliges erkennen · in Betrieb",
+     "Quartier öffnen: Grenze · #",
+     "Korrektur · in Betrieb",
+     "Quartier öffnen: Korr · #",
+     "Korr: # weitere im Bild zeigen",
+     "#. · Audits A und B · in Betrieb",
+     "#. · Netz-Konzept V# · in Betrieb",
+     "#. · Konzept Zwilling + Auftrag Z# · in Betrieb",
+     "#. · Lose T/G/S/P · in Betrieb",
+     "#. · Netz Etappen #–# · in Betrieb",
+     "#. · Korrekturen · in Betrieb",
+     "#. · Konzept-Reste, Autopilot · in Betrieb",
+     "#. · Netz im Echtbetrieb · in Betrieb",
+     "#–#. · Mein Zwilling, Profile · in Betrieb",
+     "#. · Planspiel · in Betrieb",
+     "#. · Lernen, Rejeu, Messung · in Betrieb",
+     "#. · Q# · Regelschleife · in Betrieb",
+     "Quartier öffnen: Phase · #",
+     "Phase: # weitere im Bild zeigen",
+     "Umsetzung und Schalter · in Betrieb",
+     "Quartier öffnen: Quartier · #",
+     "Schalter mit Fiche und Rückweg · in Betrieb",
+     "Schalter ohne Fiche · in Betrieb",
+     "Schalter ohne Rückweg · in Betrieb",
+     "Quartier öffnen: Schalter · #",
+     "Umsetzungsschritt: Katalog als einzige Verteiltabelle · in Betrieb",
+     "Umsetzungsschritt: Zwilling in jedem Modul · in Betrieb",
+     "Umsetzungsschritt: Ein Zustand für alle Module · in Betrieb",
+     "Weg der Umsetzungsschritte · in Betrieb",
+     "Umsetzungsschritt: Vorschau, Schätzer, Auffälliges · in Betrieb",
+     "Umsetzungsschritt: Die Kette der Stunde gemessen · in Betrieb",
+     "Umsetzungsschritt: Regler, Fristen, ein Simulator, eine Autonomie · in",
+     "Umsetzungsschritt: Profile als Bahnhöfe und Bedingungen · in Betrieb",
+     "Umsetzungsschritt: Alte Karten und Verteiler entfernt · in Betrieb",
+     "Quartier öffnen: Schritt · #"
+    ]
+   }
+  },
+  "reiter": {
+   "ueberblick": {
+    "titel": [
+     "Überblick",
+     "SIGNALE AN DICH",
+     "DER KREISLAUF",
+     "WIE SELBSTSTÄNDIG",
+     "FRISTEN",
+     "ESKALATION",
+     "DRÄHTE",
+     "REGELN",
+     "EINSATZZUSAGEN · KW # · #",
+     "DIE # BAHNHÖFE · WAHRHEIT DER ZAHLEN",
+     "ENTSCHEIDEN UND AUSFÜHREN · #",
+     "SO LÄUFT EINE ENTSCHEIDUNG",
+     "WIE SELBSTSTÄNDIG JOSAN HIER IST",
+     "LERNEN UND GEDÄCHTNIS",
+     "WAS JOSAN WEISS: SECHS BEWEISSTUFEN",
+     "LEKTIONEN · #",
+     "VORSCHLÄGE NEU PRÜFEN · #",
+     "FRAGE, ÜBUNG, ANWENDUNG",
+     "ZEIT UND QUALITÄT DER DATEN",
+     "SECHS HORIZONTE",
+     "WIE VERLÄSSLICH JEDE HERKUNFT IST",
+     "VORHERSAGE GEGEN IST",
+     "DIE NÄCHSTE WOCHE"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×",
+     "Dossier öffnen: entscheiden und ausführen Fall, Möglichkeiten, Vorprüf",
+     "In der App: Entscheidungen Die offenen Entscheidungen der App",
+     "Gedächtnis öffnen Bilanz des Abends, Beweisstufen, Lektionen",
+     "Josan-Assistent fragen Frage, Übung oder Anwendung: dieselben Rechte w",
+     "Ort „Zeit“ öffnen Zeitachse, Horizonte, Lesungen der App"
+    ]
+   },
+   "laeuft": {
+    "titel": [
+     "Was läuft?",
+     "GESCHICHTEN, DIE ZU DIR FÜHREN",
+     "LÄUFT GERADE",
+     "ZUSEHEN"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×"
+    ]
+   },
+   "baustellen": {
+    "titel": [
+     "Baustellen",
+     "MIT SCHICHTEN · #",
+     "OHNE SCHICHT IN DIESER KW · #"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×",
+     "‹",
+     "›",
+     "Beispielhausen Bf # Schichten · # Std. · Mo Di Mi Do Fr · # Mitarbeite",
+     "Musterstadt Gbf # Schichten · # Std. · Mo Di Mi Do Fr · # Mitarbeiter ",
+     "Probeheim Strecke # Schichten · # Std. · Mo Di Mi Do · # Mitarbeiter ·",
+     "Testdorf BÜ # Schichten · # Std. · Di Mi Do Fr · # Mitarbeiter · Proje",
+     "Modellingen Hbf # Schichten · # Std. · Mo Di · # Mitarbeiter · Projekt",
+     "Übungstal Tunnel # Schichten · # Std. · Sa So · # Mitarbeiter · Projek"
+    ]
+   },
+   "platz": {
+    "titel": [
+     "Mein Platz",
+     "Deine offenen Schritte · aus der App #"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×",
+     "Betroffene Schichten bis zur Erneuerung absichern Ablauf eines Nachwei"
+    ]
+   },
+   "wenn": {
+    "titel": [
+     "Was wäre, wenn?"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×",
+     "Jemand fällt aus auswählen",
+     "Ein Fahrzeug fällt weg auswählen"
+    ]
+   },
+   "stellen": {
+    "titel": [
+     "Einstellen",
+     "ALLE ## EINSTELLUNGEN, NACH ORT"
+    ],
+    "knoepfe": [
+     "Karte kleiner oder größer",
+     "×",
+     "i",
+     "Das Ziel je Bahnhof die Bahn entlang",
+     "Netz der Abläufe # Einstellungen · Standard",
+     "Einsatzleitung # Einstellungen · # Manuell · # Automatisch · # Standar",
+     "LN-Management # Einstellungen · # Manuell · # Standard",
+     "Verwaltung # Einstellungen · Standard",
+     "Administrator # Einstellungen · # Manuell · # Standard",
+     "Regler # Einstellungen · Standard",
+     "Geschäftsführung # Einstellungen · # Manuell · # Standard",
+     "Fuhrpark # Einstellungen · Standard",
+     "Materialwirtschaft # Einstellungen · Standard",
+     "QM # Einstellungen · Standard",
+     "Geplant # Einstellungen · # Automatisch · # Standard",
+     "Bestätigt # Einstellungen · # Manuell · # Standard",
+     "Sinne # Einstellungen · Standard",
+     "Fenster der App # Einstellungen · Standard",
+     "Projektmanager # Einstellungen · # Automatisch · # Standard",
+     "Hände # Einstellungen · Standard",
+     "Durchgeführt # Einstellungen · # Manuell · # Standard",
+     "Stimme # Einstellungen · Standard",
+     "Probe # Einstellungen · Standard",
+     "Unterkunft · Profil # Einstellungen · Standard",
+     "Kraftstoff · Profil # Einstellungen · Standard",
+     "Fahrgemeinschaft # Einstellungen · Standard",
+     "Teamleiter # Einstellungen · Standard",
+     "Nachgewiesen # Einstellungen · # Manuell · # Standard",
+     "Statistiker # Einstellungen · Standard",
+     "Bilanz # Einstellungen · # Automatisch · # Standard",
+     "Freigegeben # Einstellungen · Standard",
+     "Beauftragt # Einstellungen · Standard",
+     "Der Mitarbeiter # Einstellungen · Standard",
+     "Vorschläge # Einstellungen · nicht gelesen",
+     "Zeit # Einstellungen · Standard",
+     "Katalog # Einstellungen · Standard",
+     "Person in Regel # Einstellungen · Standard",
+     "Person eingewiesen # Einstellungen · Standard",
+     "Fahrzeug und Fahrer # Einstellungen · Standard",
+     "Fahrt # Einstellungen · Standard",
+     "Unterkunft · Bedingung # Einstellungen · Standard",
+     "Material # Einstellungen · Standard",
+     "Kraftstoff · Bedingung # Einstellungen · Standard",
+     "System # Einstellungen · Standard",
+     "SAKRA der Schicht # Einstellungen · Standard"
+    ]
+   }
+  },
+  "leiste": [
+   "‹",
+   "›",
+   "Quartiere",
+   "Alles finden",
+   "−",
+   "+",
+   "Ganze Stadt",
+   "Vollbild",
+   "Seit deinem letzten Blick Verlauf nicht ",
+   "Überblick",
+   "Was läuft?",
+   "Baustellen",
+   "Mein Platz",
+   "Was wäre, wenn?",
+   "Einstellen"
+  ],
+  "sichtbar": [
+   "bau.5a769fb7",
+   "bau.7700699a",
+   "bau.6332a131",
+   "bau.7d502ae3",
+   "bau.d1edd05a",
+   "bau.9a948bea",
+   "org.gedaechtnis",
+   "org.vorschlag",
+   "prof.chefin",
+   "org.voraus",
+   "org.sim",
+   "zw.tuerme",
+   "org.sinne",
+   "org.haende",
+   "org.stimme",
+   "prof.projektmanager",
+   "prof.statistiker",
+   "prof.qm",
+   "prof.material",
+   "prof.verwaltung",
+   "prof.unterkunft",
+   "bed.gleis",
+   "g1",
+   "g7",
+   "prof.fahrgemeinschaft",
+   "prof.master",
+   "bed.person_regel",
+   "bed.unterkunft",
+   "prof.fuhrpark",
+   "prof.kraftstoff",
+   "ort.kanal",
+   "bed.einweisung",
+   "bed.material",
+   "g2",
+   "g6",
+   "bed.fahrzeug",
+   "bed.kraftstoff",
+   "prof.lohn",
+   "bed.fahrt",
+   "bed.system",
+   "prof.mitarbeiter",
+   "prof.teamleiter",
+   "prof.sakra",
+   "g3",
+   "g5",
+   "prof.einsatzleiter",
+   "prof.lnb",
+   "g4",
+   "rk.stoerung",
+   "netz",
+   "kat",
+   "ort.fenster",
+   "ort.zeit",
+   "ort.umsetzung",
+   "bs.B"
+  ]
+ }
+}
