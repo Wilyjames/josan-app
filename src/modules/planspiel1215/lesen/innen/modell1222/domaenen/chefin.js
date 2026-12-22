@@ -7,9 +7,17 @@ import { modell as qm } from "./qm.js";
 import { modell as signale } from "./signale.js";
 import { nachtragObjekt } from "./projektmanager.js";
 
+/** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
-  { id: "entscheidung", name: "Entscheidung" }, { id: "geld", name: "Geld" }, { id: "qualitaet", name: "Qualität" }, { id: "signal", name: "Signale" },
+  { id: "signal", name: "Signale", raum: { name: "Vorzimmer", moebel: "pult" } },
+  { id: "geld", name: "Geld", raum: { name: "Finanzraum", moebel: "tresor" } },
+  { id: "qualitaet", name: "Qualität", raum: { name: "Qualitätsraum", moebel: "tafel" } },
+  { id: "entscheidung", name: "Entscheidung", raum: { name: "Chefbüro", moebel: "schreibtisch" } },
 ]);
+/** Le bâtiment suivant. */
+export const AUSGANG = Object.freeze({ name: "Einsatzleitung", domaene: "profil/einsatzleiter" });
+/** La pièce des contenus d'aujourd'hui (Abläufe, gestes, signaux, objets d'avant) : la première règle qui convient, sinon la dernière. */
+export const INHALT_ORT = Object.freeze([[/rechnung|zahlung|defizit|finanz|kosten|erl[öo]s|nachtrag|rentab|statistik/i, "geld"], [/qualit|abweichung|nichtkonform|audit|einweis|schulung|unfall|\bqm\b|^qm/i, "qualitaet"], [/signal|meldung|nachricht|austausch|schirm/i, "signal"], [/./, "entscheidung"]]);
 export function modell(ein = {}) {
   const k = kontext(ein), an = (m, stufe, nimm) => ({ objekte: m.objekte.filter(nimm).map((o) => ({ ...o, stufe })), nichtGelesen: m.nichtGelesen });
   const N = k.lies("nachtraege");
@@ -21,5 +29,5 @@ export function modell(ein = {}) {
   ];
   const nachtraege = liste(N).filter((n) => txt(n.id) && n.status === "eingereicht").map((n) => ({ ...nachtragObjekt(k, n), stufe: "entscheidung" }));
   for (const t of teile) for (const w of t.nichtGelesen) k.fehlt(w);
-  return modellBauen(k, { frage: "Was wartet auf meine Entscheidung?", art: "zustand", stufen: STUFEN, objekte: [...nachtraege, ...teile.flatMap((t) => t.objekte)] });
+  return modellBauen(k, { frage: "Was wartet auf meine Entscheidung?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte: [...nachtraege, ...teile.flatMap((t) => t.objekte)] });
 }

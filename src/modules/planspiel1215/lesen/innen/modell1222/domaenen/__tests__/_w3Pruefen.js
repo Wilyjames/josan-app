@@ -18,19 +18,23 @@ export const ein = (gelesen, mehr = {}) => ({ gelesen: { ...basis, ...gelesen },
 
 const ARTEN = ["person", "schicht", "baustelle", "fahrzeug", "bett", "material", "beleg", "dokument", "antrag", "nachricht", "rechnung", "signal", "pruefung", "projekt"];
 const ZUSTAND = ["ok", "offen", "blockiert", "ohne"];
-const FELDER = ["id", "art", "name", "stufe", "zustand", "grund", "verantwortlich", "frist", "stunden", "links", "bedingungen", "fuenf", "gesten"];
+const FELDER = ["id", "art", "name", "stufe", "zustand", "grund", "verantwortlich", "frist", "stunden", "links", "bedingungen", "fuenf", "gesten", "tuer"];
+const MOEBEL = ["schalter", "schreibtisch", "besprechung", "tafel", "regal", "tresor", "postfach", "pult"];
 /** Un mot technique, un code brut ou une valeur JavaScript dans un texte montré. */
 const TECHNIK = /undefined|\bnull\b|NaN|\[object|_|\bKat\b|\bKi\b|Verteilung|state:|\bid\b|Spiegel|true|false|\d{4}-\d{2}-\d{2}/;
 
 export function vertrag(m) {
-  expect(Object.keys(m).sort()).toEqual(["achse", "frage", "nichtGelesen", "objekte"]);
+  expect(Object.keys(m).sort()).toEqual(["achse", "ausgang", "frage", "inhalte", "nichtGelesen", "objekte"]);
   expect(m.frage).toMatch(/\?$/);
-  expect(["zeit", "ort", "fluss", "zustand"]).toContain(m.achse.art);
+  expect(m.achse.art).toBe("fluss");
+  for (const s of m.achse.stufen) { expect(s.raum.name).toBeTruthy(); expect(MOEBEL).toContain(s.raum.moebel); }
+  expect(new Set(m.achse.stufen.map((s) => s.raum.name)).size).toBe(m.achse.stufen.length);
+  expect(m.ausgang.name).toBeTruthy(); expect(m.ausgang.domaene).toMatch(/^[a-z]+(\/[a-z]+)?$/);
   const stufen = m.achse.stufen.map((s) => s.id);
   expect(new Set(stufen).size).toBe(stufen.length);
   const ids = m.objekte.map((o) => o.id);
   expect(new Set(ids).size, `ids en double : ${ids}`).toBe(ids.length);
-  const texte = [m.frage, ...m.achse.stufen.map((s) => s.name), ...m.nichtGelesen];
+  const texte = [m.frage, ...m.achse.stufen.flatMap((s) => [s.name, s.raum.name]), ...m.nichtGelesen];
   for (const o of m.objekte) {
     expect(Object.keys(o), o.id).toEqual(FELDER);
     expect(ARTEN, o.id).toContain(o.art);
@@ -45,6 +49,8 @@ export function vertrag(m) {
     for (const g of o.gesten) { expect(Object.keys(g)).toEqual(["id", "name", "ziel"]); expect(g.ziel, o.id).toMatch(/^\/\?ort=/); texte.push(g.name); }
     expect(new Set(o.gesten.map((g) => g.id)).size).toBe(o.gesten.length);
     if (o.gesten.length) expect(o.fuenf.geste).toBe(o.gesten[0].name);
+    // bloqué = une porte, avec la raison ; sinon aucune porte fermée
+    if (o.zustand === "blockiert") { expect(o.tuer.grund, o.id).toBe(o.grund); expect(o.tuer.nach === null || stufen.indexOf(o.tuer.nach) === stufen.indexOf(o.stufe) + 1).toBe(true); texte.push(o.tuer.name); } else expect(o.tuer).toBe(null);
     for (const l of o.links) expect(l).toMatch(/^[a-z]+:.+/);
     texte.push(o.name, o.grund, o.verantwortlich, ...Object.values(o.fuenf));
   }

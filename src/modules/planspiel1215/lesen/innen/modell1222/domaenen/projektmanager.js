@@ -3,9 +3,18 @@
 // Sources de l'hôte : projekte [{ id, titel, kunde, baustellen, von, bis, budget: { gesamt, verbraucht, quote, stufe, stunden } }], nachtraege [{ id, projektId, projekt, betreff, betrag, status, ts }].
 import { txt, liste, istObj, isoTag, deDatum, euro, tageBis, tageWort, kontext, objekt, bedingung, modellBauen } from "./_w3.js";
 
+/** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
-  { id: "ueber", name: "Über dem Vertrag" }, { id: "warnung", name: "Fast aufgebraucht" }, { id: "nachtrag", name: "Nachtrag läuft" }, { id: "unklar", name: "Nicht messbar" }, { id: "vertrag", name: "Im Vertrag" },
+  { id: "unklar", name: "Nicht messbar", raum: { name: "Vertragsaufnahme", moebel: "schalter" } },
+  { id: "vertrag", name: "Im Vertrag", raum: { name: "Projektbüro", moebel: "schreibtisch" } },
+  { id: "warnung", name: "Fast aufgebraucht", raum: { name: "Kostenraum", moebel: "tafel" } },
+  { id: "ueber", name: "Über dem Vertrag", raum: { name: "Klärung", moebel: "besprechung" } },
+  { id: "nachtrag", name: "Nachtrag läuft", raum: { name: "Nachtragsbüro", moebel: "postfach" } },
 ]);
+/** Le bâtiment suivant. */
+export const AUSGANG = Object.freeze({ name: "Finanzen", domaene: "finanzen" });
+/** La pièce des contenus d'aujourd'hui (Abläufe, gestes, signaux, objets d'avant) : la première règle qui convient, sinon la dernière. */
+export const INHALT_ORT = Object.freeze([[/nachtrag|mehrleist|rechnung/i, "nachtrag"], [/[üu]berschr|eskal|entscheid/i, "ueber"], [/alarm|warn|leistungsverz|\blv\b|budget|kosten/i, "warnung"], [/aufsetz|anleg|neu|ausschreib|angebot|katalog|einricht/i, "unklar"], [/./, "vertrag"]]);
 const N_WORT = Object.freeze({ erfasst: "Erfasst, noch nicht geprüft", pruefung: "In Prüfung, noch nicht eingereicht", eingereicht: "Eingereicht, Entscheidung fehlt", genehmigt: "Genehmigt, noch nicht abgerechnet", abgelehnt: "Abgelehnt" });
 
 export function nachtragObjekt(k, n) {
@@ -37,5 +46,5 @@ function projekt(k, p, eigene) {
 export function modell(ein = {}) {
   const k = kontext(ein), P = k.lies("projekte"), N = k.lies("nachtraege"), offen = liste(N).filter((n) => txt(n.id) && N_WORT[txt(n.status)]);
   const objekte = [...liste(P).filter((p) => txt(p.id)).map((p) => projekt(k, p, offen.filter((n) => txt(n.projektId) === txt(p.id)))), ...offen.map((n) => nachtragObjekt(k, n))];
-  return modellBauen(k, { frage: "Bleibt jedes Projekt im Vertrag?", art: "zustand", stufen: STUFEN, objekte });
+  return modellBauen(k, { frage: "Bleibt jedes Projekt im Vertrag?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

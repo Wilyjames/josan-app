@@ -5,10 +5,18 @@ import { txt, liste, istObj, isoTag, deDatum, tageBis, fristWort, kontext, objek
 
 const PAIE = /vorschuss|gehalt|lohn|abschlag|abzug|zahlung|auszahl|verdienst|pr[äa]mie|zulage|spesen/i;
 const ABWESEND = /abwesen|krank|urlaub|\bau\b|arbeitsunf/i;
+/** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
-  { id: "gestellt", name: "Gestellt" }, { id: "kollege", name: "Beim Kollegen" }, { id: "pruefung", name: "In Prüfung" },
-  { id: "eintragen", name: "Genehmigt, noch nicht im Plan" }, { id: "erledigt", name: "Beantwortet" },
+  { id: "gestellt", name: "Gestellt", raum: { name: "Annahme", moebel: "schalter" } },
+  { id: "kollege", name: "Beim Kollegen", raum: { name: "Besprechungsraum", moebel: "besprechung" } },
+  { id: "pruefung", name: "In Prüfung", raum: { name: "Prüfbüro", moebel: "schreibtisch" } },
+  { id: "eintragen", name: "Genehmigt, noch nicht im Plan", raum: { name: "Planungsraum", moebel: "tafel" } },
+  { id: "erledigt", name: "Beantwortet", raum: { name: "Archiv", moebel: "regal" } },
 ]);
+/** Le bâtiment suivant. */
+export const AUSGANG = Object.freeze({ name: "Wochenplan", domaene: "wochenplan" });
+/** La pièce des contenus d'aujourd'hui (Abläufe, gestes, signaux, objets d'avant) : la première règle qui convient, sinon la dernière. */
+export const INHALT_ORT = Object.freeze([[/kolleg|tausch.*(antwort|zusag|anfrag)|gespr[äa]ch/i, "kollege"], [/plan|eintrag|ersatz|umsetz/i, "eintragen"], [/entscheid|pr[üu]f|genehmig|ablehn|r[üu]ckfrage|bearbeit|offen|mahn/i, "pruefung"], [/entschieden|abgelehnt|genehmigt|umgesetzt|erledigt|archiv/i, "erledigt"], [/./, "gestellt"]]);
 const STUFE = Object.freeze({ beantragt: "gestellt", eingereicht: "gestellt", kollege: "kollege", pruefung: "pruefung", in_pruefung: "pruefung",
   rueckfrage: "pruefung", genehmigt: "eintragen", umgesetzt: "erledigt", abgezogen: "erledigt", abgelehnt: "erledigt", entfallen: "erledigt" });
 const STATUS_WORT = Object.freeze({ beantragt: "Gestellt", eingereicht: "Gestellt", kollege: "Wartet auf den Kollegen", pruefung: "In Prüfung", in_pruefung: "In Prüfung",
@@ -111,5 +119,5 @@ export function modell(ein = {}) {
     ...liste(A).filter((a) => txt(a.id) && !PAIE.test(txt(a.typ)) && !ABWESEND.test(txt(a.typ)) && k.sieht(a.mitarbeiterId)).map((a) => antragObjekt(k, a)),
     ...liste(W).filter((a) => txt(a.id) && k.sieht(a.mitarbeiterId)).map((a) => abwesenheitObjekt(k, a)),
   ].filter(Boolean);
-  return modellBauen(k, { frage: "Wer wartet auf eine Antwort?", art: "fluss", stufen: STUFEN, objekte });
+  return modellBauen(k, { frage: "Wer wartet auf eine Antwort?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

@@ -93,7 +93,7 @@ describe("les lectures W3", () => {
     expect(k.objekte.map((o) => [o.name, o.stufe])).toEqual([["Frage von Bernd Beispiel", "frage"]]);
     expect(JSON.stringify(k)).not.toMatch(/GEHEIM|@/);
     const a = vertrag(administrator(await lies("master", "master")));
-    expect(a.objekte.map((o) => o.stufe)).toEqual(["ohne_akte", "ohne_zugang", "ohne_zugang", "signal"]);
+    expect(a.objekte.map((o) => o.stufe)).toEqual(["signal", "ohne_zugang", "ohne_zugang", "ohne_akte"]);
     expect(JSON.stringify(a)).not.toMatch(/@|geheim/);
     const L = leser(), c = vertrag(chefin(await lies("chefin", "chefin", L)));
     expect(c.objekte.map((o) => o.stufe)).toEqual(expect.arrayContaining(["entscheidung", "geld", "qualitaet", "signal"]));

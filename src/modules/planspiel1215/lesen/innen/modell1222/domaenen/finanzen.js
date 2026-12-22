@@ -4,10 +4,19 @@
 // La paie n'est jamais nommée : un coût qui manque s'appelle « Kosten unvollständig ».
 import { txt, liste, isoTag, deDatum, euro, tageBis, tageWort, kontext, objekt, bedingung, modellBauen } from "./_w3.js";
 
+/** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
-  { id: "defizit", name: "Baustelle im Minus" }, { id: "ohne_rechnung", name: "Rechnung fehlt" }, { id: "ueberfaellig", name: "Zahlung überfällig" },
-  { id: "offen", name: "Zahlung erwartet" }, { id: "bezahlt", name: "Bezahlt" }, { id: "abgeschlossen", name: "Ohne Zahlung abgeschlossen" },
+  { id: "ohne_rechnung", name: "Rechnung fehlt", raum: { name: "Rechnungsbüro", moebel: "schreibtisch" } },
+  { id: "offen", name: "Zahlung erwartet", raum: { name: "Posteingang", moebel: "postfach" } },
+  { id: "ueberfaellig", name: "Zahlung überfällig", raum: { name: "Mahnbüro", moebel: "schalter" } },
+  { id: "bezahlt", name: "Bezahlt", raum: { name: "Kasse", moebel: "tresor" } },
+  { id: "abgeschlossen", name: "Ohne Zahlung abgeschlossen", raum: { name: "Archiv", moebel: "regal" } },
+  { id: "defizit", name: "Baustelle im Minus", raum: { name: "Auswertung", moebel: "tafel" } },
 ]);
+/** Le bâtiment suivant. */
+export const AUSGANG = Object.freeze({ name: "Statistik und Rechnung", domaene: "profil/statistiker" });
+/** La pièce des contenus d'aujourd'hui (Abläufe, gestes, signaux, objets d'avant) : la première règle qui convient, sinon la dernière. */
+export const INHALT_ORT = Object.freeze([[/zahlungseingang/i, "offen"], [/[üu]berf[äa]llig|mahn/i, "ueberfaellig"], [/bezahlt/i, "bezahlt"], [/storn|gutschrift/i, "abgeschlossen"], [/erl[öo]s|statistik|zeitraum|defizit/i, "defizit"], [/./, "ohne_rechnung"]]);
 
 const istStorno = (r) => /^storn/i.test(txt(r.status));
 const istGutschrift = (r) => /gutschr|avoir|gut\.?\s|storno-?gut/i.test(txt(r.status)) || Number(r.netto) < 0 || Number(r.eingNetto) < 0 || Number(r.brutto) < 0;
@@ -66,5 +75,5 @@ export function modell(ein = {}) {
     ...rechnungen.map((r) => ({ r, o: rechnungObjekt(k, r) })).filter(({ r, o }) => o.zustand !== "ok" || inWoche(r)).map(({ o }) => o),
     ...liste(E).filter((e) => txt(e.baustelle)).map((e) => ergebnisObjekt(k, e)),
   ].filter(Boolean);
-  return modellBauen(k, { frage: "Welches Geld fehlt noch, und wo verlieren wir?", art: "fluss", stufen: STUFEN, objekte });
+  return modellBauen(k, { frage: "Welches Geld fehlt noch, und wo verlieren wir?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

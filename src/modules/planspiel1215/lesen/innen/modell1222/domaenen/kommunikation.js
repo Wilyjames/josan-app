@@ -3,9 +3,17 @@
 // Source `post` (hôte) : [{ id, art, kollege, ts, dringend, vonMir, gelesen, frage: { offen, wer }, aufgabe: { titel, faellig, erledigt, erledigtAm, wer } }].
 import { txt, liste, isoTag, istObj, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen } from "./_w3.js";
 
+/** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
-  { id: "ungelesen", name: "Ungelesen" }, { id: "frage", name: "Antwort fehlt" }, { id: "aufgabe", name: "Aufgabe offen" }, { id: "erledigt", name: "Erledigt" },
+  { id: "ungelesen", name: "Ungelesen", raum: { name: "Posteingang", moebel: "postfach" } },
+  { id: "frage", name: "Antwort fehlt", raum: { name: "Antwortbüro", moebel: "schreibtisch" } },
+  { id: "aufgabe", name: "Aufgabe offen", raum: { name: "Arbeitsraum", moebel: "tafel" } },
+  { id: "erledigt", name: "Erledigt", raum: { name: "Ablage", moebel: "regal" } },
 ]);
+/** Le bâtiment suivant. */
+export const AUSGANG = Object.freeze({ name: "Signale", domaene: "signale" });
+/** La pièce des contenus d'aujourd'hui (Abläufe, gestes, signaux, objets d'avant) : la première règle qui convient, sinon la dernière. */
+export const INHALT_ORT = Object.freeze([[/aufgabe|erledig|problem/i, "aufgabe"], [/frage|antwort|umfrage|abstimm|senden|schreib|anfrag/i, "frage"], [/archiv|anheft|l[öo]sch|stumm|keine offene/i, "erledigt"], [/./, "ungelesen"]]);
 const ART_WORT = Object.freeze({ nachricht: "Nachricht", frage: "Frage", aufgabe: "Aufgabe", empfehlung: "Empfehlung", erinnerung: "Erinnerung" });
 
 function nachricht(k, m) {
@@ -37,5 +45,5 @@ export function modell(ein = {}) {
   const k = kontext(ein), P = k.lies("post");
   const objekte = liste(P).filter((m) => txt(m.id)).map((m) => ({ m, o: nachricht(k, m) }))
     .filter(({ m, o }) => o.zustand !== "ok" || (k.woche && isoTag(m.ts) >= k.woche.von && isoTag(m.ts) <= k.woche.bis)).map(({ o }) => o);
-  return modellBauen(k, { frage: "Welche Nachricht wartet auf mich?", art: "zustand", stufen: STUFEN, objekte });
+  return modellBauen(k, { frage: "Welche Nachricht wartet auf mich?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

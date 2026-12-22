@@ -3,10 +3,19 @@
 // Sources : verwaltung { typen, dokumente } (sans Personalakte, sans type médical), personen [{ id, name, eintritt, austritt }] (dates seules).
 import { txt, liste, isoTag, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen, schichtenVon, stundenSumme } from "./_w3.js";
 
+/** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
-  { id: "abgelaufen", name: "Abgelaufen" }, { id: "woche", name: "Läuft diese Woche ab" }, { id: "bald", name: "In den nächsten 30 Tagen" },
-  { id: "ungeprueft", name: "Noch nicht geprüft" }, { id: "gueltig", name: "Gültig" },
+  { id: "empfang", name: "Eintritt und Austritt", raum: { name: "Empfang", moebel: "schalter" } },
+  { id: "ungeprueft", name: "Noch nicht geprüft", raum: { name: "Prüfbüro", moebel: "schreibtisch" } },
+  { id: "gueltig", name: "Gültig", raum: { name: "Archiv", moebel: "regal" } },
+  { id: "bald", name: "Läuft in den nächsten 30 Tagen ab", raum: { name: "Fristenraum", moebel: "tafel" } },
+  { id: "woche", name: "Läuft diese Woche ab", raum: { name: "Erneuerung", moebel: "postfach" } },
+  { id: "abgelaufen", name: "Abgelaufen", raum: { name: "Klärung", moebel: "besprechung" } },
 ]);
+/** Le bâtiment suivant. */
+export const AUSGANG = Object.freeze({ name: "Wochenplan", domaene: "wochenplan" });
+/** La pièce des contenus d'aujourd'hui (Abläufe, gestes, signaux, objets d'avant) : la première règle qui convient, sinon la dernière. */
+export const INHALT_ORT = Object.freeze([[/eintritt|austritt|einstell|einlad|konto|zugang|stammdat|unvollst/i, "empfang"], [/abgelaufen|blockiert/i, "abgelaufen"], [/ablauf|l[äa]uft|frist|unterweis|f[äa]llig|mahn/i, "bald"], [/pr[üu]f|eingereicht|auff[äa]llig|unklar/i, "ungeprueft"], [/./, "gueltig"]]);
 const GESPERRT = /medizin|gesundheit|krank|arzt|befund|\bau\b|attest|impf|lohn|gehalt|vorschuss|pf[äa]nd|steuer|sozialvers|bank/i;
 const WARN_TAGE = 30;
 
@@ -43,7 +52,7 @@ function person(k, p, feld, wort) {
   const S = schichtenVon(k, p.id), nach = feld === "austritt" && S ? S.filter((s) => s.datum > t) : [], vor = feld === "eintritt" && S ? S.filter((s) => s.datum < t) : [];
   const falsch = [...nach, ...vor], n = falsch.length;
   return objekt({
-    id: `${feld}:${txt(p.id)}`, art: "person", name: `${wort} – ${k.wer(p.id, p.name) || "Mitarbeiter"}`, stufe: "woche", zustand: n ? "blockiert" : S ? "ok" : "ohne",
+    id: `${feld}:${txt(p.id)}`, art: "person", name: `${wort} – ${k.wer(p.id, p.name) || "Mitarbeiter"}`, stufe: "empfang", zustand: n ? "blockiert" : S ? "ok" : "ohne",
     grund: [`${wort} am ${deDatum(t)}`, n > 0 && `${n === 1 ? "1 Schicht" : `${n} Schichten`} außerhalb der Beschäftigung geplant`], verantwortlich: "Verwaltung", frist: t,
     stunden: n ? stundenSumme(falsch.map((s) => s.stunden)) : null, links: [`mitarbeiter:${txt(p.id)}`, ...falsch.map((s) => s.baustelle && `baustelle:${s.baustelle}`)],
     bedingungen: [bedingung("plan", "Keine Schicht außerhalb der Beschäftigung", S ? (n ? "blockiert" : true) : null)],
@@ -67,5 +76,5 @@ export function modell(ein = {}) {
   }
   const objekte = [...letzte.values()].map((d) => dokument(k, d, typen.get(txt(d.typId))));
   for (const p of liste(P)) if (txt(p.id) && k.buero) objekte.push(person(k, p, "eintritt", "Eintritt"), person(k, p, "austritt", "Austritt"));
-  return modellBauen(k, { frage: "Sind die Nachweise für die Woche gültig?", art: "zeit", stufen: STUFEN, objekte: objekte.filter(Boolean) });
+  return modellBauen(k, { frage: "Sind die Nachweise für die Woche gültig?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte: objekte.filter(Boolean) });
 }

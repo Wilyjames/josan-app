@@ -129,7 +129,7 @@ export function objekt(o) {
     links: [...new Set(liste(o.links).filter(Boolean))], bedingungen,
     fuenf: { geplant: zeile(f.geplant), getan: zeile(f.getan), beweise: zeile(f.beweise),
       fehlt: fehlt || (o.zustand === "ok" ? "Nichts" : null), geste: gesten.length ? gesten[0].name : o.zustand === "ok" ? "Keine" : null },
-    gesten,
+    gesten, tuer: null,
   };
 }
 /** Une condition. `v` : true = remplie, false = manque, "blockiert", null = non lue. */
@@ -137,15 +137,62 @@ export const bedingung = (id, name, v) => ({ id, name, zustand: v === true ? "ok
 
 const RANG = Object.freeze({ blockiert: 0, offen: 1, ohne: 2, ok: 3 });
 const fristIso = (o) => (o.frist ? o.frist.split(".").reverse().join("-") : "9999");
-/** Le modèle rendu : objets rangés par étape, puis urgence, puis échéance (stable). */
-export function modellBauen(k, { frage, art, stufen, objekte }) {
+/** Un objet bloqué est arrêté devant la porte de la pièce suivante, avec la raison ; dans la dernière pièce, devant la sortie. */
+function mitTuer(o, stufen, ausgang) {
+  if (o.zustand !== "blockiert") return { ...o, tuer: null };
+  const n = stufen[stufen.findIndex((s) => s.id === o.stufe) + 1] || null;
+  return { ...o, tuer: { nach: n ? n.id : null, name: n ? `Tür zu ${n.raum.name}` : `Ausgang zu ${ausgang.name}`, grund: o.grund } };
+}
+
+/** Les objets du lecteur d'aujourd'hui qui portent un autre id ici. */
+const HIER = [[/^nk:/, "abweichung:"], [/^meldung:/, "signal:"]];
+const hierId = (id) => HIER.reduce((s, [re, neu]) => s.replace(re, neu), id);
+const wertText = (v) => (typeof v === "number" ? v : null);
+
+/** Tous les contenus du modèle d'aujourd'hui (`alt`), à plat : ses objets, Abläufe, signaux, gestes ; un profil a ses propres formes. */
+export function altInhalte(alt) {
+  if (!istObj(alt) || alt.verweigert === true) return [];
+  const aus = [], g = (l) => liste(l).filter(istObj), dazu = (id, art, name, mehr = {}) => { if (txt(name)) aus.push({ id, art, name: txt(name), stand: null, anzahl: null, links: [], ziel: null, ...mehr }); };
+  const link = (v) => (/^\//.test(txt(v)) ? txt(v) : null);
+  const obj = (o, vor = "") => dazu(`${vor}${txt(o.id)}`, "objekt", o.titel, { stand: txt(o.zustandText) || null });
+  const abl = (a, stand = null) => dazu(`ablauf:${txt(a.ablaufId || a.id || a.ketteId)}`, "ablauf", a.name || a.ablauf, { anzahl: wertText(a.laufend), stand });
+  if (Array.isArray(alt.objekte)) {
+    g(alt.objekte).forEach((o) => obj(o));
+    for (const l of g(alt.links)) { const o = aus.find((x) => x.id === txt(l.von)); if (o) o.links.push(txt(l.nach)); }
+    g(alt.ablaeufe).forEach((a) => abl(a));
+  } else if (istObj(alt.objekte)) {
+    const O = alt.objekte, A = istObj(alt.ablaeufe) ? alt.ablaeufe : {};
+    g(O.arbeit).forEach((a, i) => dazu(`arbeit:${txt(a.ketteId) || i}:${i}`, "arbeit", a.ablauf || a.schritt, { stand: txt(a.schritt) || null }));
+    g(O.austausch).forEach((a) => dazu(`austausch:${txt(a.mit)}`, "austausch", a.name, { anzahl: [a.gibt, a.bekommt, a.meldet].reduce((s, n) => s + (Number(n) || 0), 0), links: [`profil:${txt(a.mit)}`] }));
+    liste(O.schirme).map(txt).filter(Boolean).forEach((v) => dazu(`schirm:${v}`, "schirm", schirmWort(v), { ziel: ziel(v) }));
+    if (txt(O.lohn)) dazu("hinweis:geschuetzt", "hinweis", O.lohn);
+    for (const [gruppe, wort] of [["eigen", "Eigener Ablauf"], ["beteiligt", "Beteiligt"], ["laufend", "Läuft"], ["kommend", "Kommt"], ["erledigt", "Erledigt"]]) g(A[gruppe]).forEach((a, i) => dazu(`${gruppe}:${txt(a.id || a.ketteId || a.ablaufId)}:${i}`, "ablauf", a.name, { stand: [wort, txt(a.schritt)].filter(Boolean).join(" · "), anzahl: liste(a.meineSchritte).length || null }));
+    if (istObj(alt.bild1221)) g(alt.bild1221.objekte).forEach((o) => obj({ ...o, id: txt(o.id).split("|").pop() }));
+  }
+  g(alt.signale).forEach((s, i) => dazu(`signalart:${txt(s.code || s.id) || i}`, "signal", s.titel || s.name, { anzahl: wertText(s.anzahl) }));
+  g(alt.gesten).forEach((x, i) => dazu(`geste:${txt(x.gesteId || x.id)}:${txt(x.ablauf) || i}`, "geste", x.titel, { ziel: link(x.link) }));
+  const vu = new Set();
+  return aus.filter((x) => !vu.has(x.id) && vu.add(x.id));
+}
+const SCHIRM_WORT = Object.freeze({ plan: "Wochenplan", quartal: "Wochen-Übersicht", bilanz: "Wochenbilanz", monat: "Monat", ln: "Leistungsnachweise", antr: "Anträge", stamm: "Stammdaten", msgs: "Mitteilungen", fuel: "Kraftstoff", lage: "Lage", rentab: "Rentabilität", defizit: "Defizit", finanzen: "Finanzen",
+  statzuord: "Kosten-Zuordnung", statkosten: "Kosten", projekte: "Projekte", dokumente: "Dokumente", schulungen: "Schulungen", abweichungen: "Abweichungen", abwesenheiten: "Abwesenheiten", material: "Material", unterkunft: "Unterkunft", fahrgemeinschaft: "Fahrgemeinschaft", postfach: "Baustellen-Postfach",
+  datencenter: "Datencenter", dokumentation: "Dokumentation", assistent: "Assistent", konto: "Konto", todos: "Aufgaben", showroom: "Team", entscheidungen: "Entscheidungen" });
+const schirmWort = (v) => SCHIRM_WORT[v] || (/^[a-z]+$/.test(v) ? `Bildschirm ${v[0].toUpperCase()}${v.slice(1)}` : "Bildschirm");
+
+/** Chaque contenu d'aujourd'hui, une fois : soit il EST un objet du modèle, soit il va dans la pièce que sa règle nomme. Rien n'est perdu. */
+export function inhalteVerteilen(alt, objekte, orte) {
+  const da = new Set(objekte.flatMap((o) => [o.id, ...liste(o.auch)])), alle = altInhalte(alt), rest = alle.filter((x) => !da.has(hierId(x.id)));
+  const wo = (x) => { const s = `${x.name} ${x.id} ${x.stand || ""}`; return orte.find(([re]) => re.test(s))[1]; };
+  return { vorher: alle.length, alsObjekt: alle.length - rest.length, inhalte: rest.map((x) => ({ id: x.id, art: x.art, name: x.name, stufe: wo(x), stand: x.stand, anzahl: x.anzahl, links: x.links, ziel: x.ziel })) };
+}
+
+/** Le bâtiment rendu : les pièces dans l'ordre du travail, chaque objet dans UNE pièce (puis urgence, puis échéance ; stable), la sortie. */
+export function modellBauen(k, { frage, stufen, ausgang, orte, objekte }) {
   const pos = new Map(stufen.map((s, i) => [s.id, i]));
-  return {
-    frage, achse: { art, stufen },
-    objekte: liste(objekte).filter((o) => o && pos.has(o.stufe)).sort((a, b) => pos.get(a.stufe) - pos.get(b.stufe) || RANG[a.zustand] - RANG[b.zustand]
-      || fristIso(a).localeCompare(fristIso(b)) || a.id.localeCompare(b.id)),
-    nichtGelesen: k.nichtGelesen(),
-  };
+  const O = liste(objekte).filter((o) => o && pos.has(o.stufe)).sort((a, b) => pos.get(a.stufe) - pos.get(b.stufe) || RANG[a.zustand] - RANG[b.zustand]
+    || fristIso(a).localeCompare(fristIso(b)) || a.id.localeCompare(b.id));
+  const { inhalte } = inhalteVerteilen(k.q.alt, O, orte);
+  return { frage, achse: { art: "fluss", stufen }, objekte: O.map(({ auch, ...o }) => { void auch; return mitTuer(o, stufen, ausgang); }), ausgang, inhalte, nichtGelesen: k.nichtGelesen() };
 }
 /** Les Schichten d'une personne dans la semaine montrée : [{ …schicht, stunden }] ; null si le plan n'est pas lu. */
 export function schichtenVon(k, maId, { ab = null } = {}) {

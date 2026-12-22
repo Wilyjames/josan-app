@@ -16,7 +16,7 @@ describe("Signale : was braucht heute eine Hand?", () => {
       M("1", "abwesenheit_konflikt", "2026-12-20T08:00:00Z"), M("2", "tausch_offen", "2026-12-15T08:00:00Z", { ziel: { view: "antr", maId: "m1" }, titel: "GEHEIM" }), M("3", "tausch_offen", "2026-12-16T08:00:00Z", { ziel: { view: "antr", maId: "m1" } }),
       M("4", "ist_abweichung", "2026-12-21T08:00:00Z", { ziel: { view: "plan", baustelleKey: "b1" }, gelesen_am: "x" }), M("5", "ln_fehlt", "2026-12-22T08:00:00Z", { an: "dispo:lnb" }), M("6", "fz_panne", "2026-12-01T08:00:00Z", { bestaetigt_am: "x" }),
       M("7", "lohn_fertig", "2026-12-01T08:00:00Z"), M("8", "gibt_es_nicht", "2026-12-01T08:00:00Z")] })));
-    expect(m.objekte.map((o) => o.id)).toEqual(["signal:2", "signal:4", ...m.objekte.slice(2).map((o) => o.id)]);
+    expect(m.objekte.map((o) => o.id)).toEqual(["signal:abwesenheit", "signal:5", "signal:4", "signal:2"]);
     expect(von(m, "signal:2")).toMatchObject({ name: "Schichttausch offen – Anna Muster", stufe: "ueberfaellig", zustand: "blockiert", verantwortlich: "Einsatzleitung", frist: "16.12.2026", links: ["mitarbeiter:m1"] });
     expect(von(m, "signal:2").grund).toBe("Seit 6 Tagen überfällig · 2 Meldungen dazu");
     expect(gesten(von(m, "signal:2"))).toEqual(["Antrag öffnen"]);

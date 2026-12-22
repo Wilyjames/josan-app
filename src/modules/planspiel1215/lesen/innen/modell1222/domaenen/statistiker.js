@@ -4,9 +4,18 @@
 import { txt, liste, isoTag, deDatum, euro, fristWort, kontext, objekt, bedingung, modellBauen } from "./_w3.js";
 import { ergebnisObjekt } from "./finanzen.js";
 
+/** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
-  { id: "zuordnen", name: "Kosten ohne Baustelle" }, { id: "ohne_rechnung", name: "Rechnung fehlt" }, { id: "defizit", name: "Im Minus" }, { id: "befund", name: "Befund offen" }, { id: "vollstaendig", name: "Vollständig" },
+  { id: "zuordnen", name: "Kosten ohne Baustelle", raum: { name: "Sortierraum", moebel: "postfach" } },
+  { id: "ohne_rechnung", name: "Rechnung fehlt", raum: { name: "Rechnungsbüro", moebel: "schreibtisch" } },
+  { id: "defizit", name: "Im Minus", raum: { name: "Auswertung", moebel: "tafel" } },
+  { id: "befund", name: "Befund offen", raum: { name: "Klärung", moebel: "besprechung" } },
+  { id: "vollstaendig", name: "Vollständig", raum: { name: "Archiv", moebel: "regal" } },
 ]);
+/** Le bâtiment suivant. */
+export const AUSGANG = Object.freeze({ name: "Geschäftsführung", domaene: "profil/chefin" });
+/** La pièce des contenus d'aujourd'hui (Abläufe, gestes, signaux, objets d'avant) : la première règle qui convient, sinon la dernière. */
+export const INHALT_ORT = Object.freeze([[/zuordn|kosten|beleg/i, "zuordnen"], [/rechnung|erl[öo]s|abrechn|\bln\b|leistungsnachweis|zahlung/i, "ohne_rechnung"], [/defizit|rentab|marge/i, "defizit"], [/befund|entscheid|pr[üu]f|signal|unvollst/i, "befund"], [/./, "vollstaendig"]]);
 const PAIE = /lohn|gehalt|vorschuss|abzug|sozialvers/i;
 
 const kosten = (k, p) => objekt({
@@ -35,5 +44,5 @@ export function modell(ein = {}) {
     }),
     ...liste(B).filter((b) => txt(b.id) && (b.status === "offen" || b.status === "in_arbeit")).map((b) => befund(k, b)),
   ].filter(Boolean);
-  return modellBauen(k, { frage: "Stimmen die Zahlen jeder Baustelle?", art: "fluss", stufen: STUFEN, objekte });
+  return modellBauen(k, { frage: "Stimmen die Zahlen jeder Baustelle?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

@@ -8,7 +8,7 @@ describe("Verwaltung : sind die Nachweise für die Woche gültig?", () => {
   it("sources absentes", () => leer(modell, ["Dokumente der Mitarbeiter", "Eintritt und Austritt", "Wochenplan"]));
   it("le temps qui reste, et les heures planifiées qu'il touche", () => {
     const m = vertrag(modell(ein({ personen: [], verwaltung: { typen, dokumente: [D("d1", "m1", "t1", "2026-12-15"), D("d2", "m1", "t2", "2026-12-23"), D("d3", "m2", "t1", "2027-01-10"), D("d4", "m3", "t1", null, null), D("d5", "m3", "t2", "2028-01-01"), D("d6", "m1", "t3", "2026-01-01"), D("d0", "m1", "t1", "2025-01-01")] } })));
-    expect(m.objekte.map((o) => [o.id, o.stufe])).toEqual([["dokument:d1", "abgelaufen"], ["dokument:d2", "woche"], ["dokument:d3", "bald"], ["dokument:d4", "ungeprueft"], ["dokument:d5", "gueltig"]]);
+    expect(m.objekte.map((o) => [o.id, o.stufe])).toEqual([["dokument:d4", "ungeprueft"], ["dokument:d5", "gueltig"], ["dokument:d3", "bald"], ["dokument:d2", "woche"], ["dokument:d1", "abgelaufen"]]);
     const d1 = von(m, "dokument:d1");
     // abgelaufen am 15.12 : les Schichten à venir de la semaine (23. et 24.), 16 heures ; la première est l'échéance réelle
     expect(d1).toMatchObject({ zustand: "blockiert", stunden: 16, frist: "23.12.2026", grund: "Abgelaufen, seit 7 Tagen vorbei · 2 Schichten betroffen" });

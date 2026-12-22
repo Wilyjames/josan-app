@@ -5,10 +5,19 @@
 // schulungen, unfaelle (jour et Baustelle seuls), auditmappen.
 import { txt, liste, isoTag, deDatum, tageBis, tageWort, fristWort, kontext, objekt, bedingung, modellBauen, schichtenVon, stundenSumme, stundenZwischen, ziel } from "./_w3.js";
 
+/** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
-  { id: "vorher", name: "Vor dem Einsatz" }, { id: "festgestellt", name: "Festgestellt" }, { id: "bewertet", name: "Bewertet, Maßnahme fehlt" },
-  { id: "massnahme", name: "Maßnahme läuft" }, { id: "wirksamkeit", name: "Wirkung prüfen" }, { id: "geschlossen", name: "Geschlossen" },
+  { id: "vorher", name: "Vor dem Einsatz", raum: { name: "Einweisungsraum", moebel: "tafel" } },
+  { id: "festgestellt", name: "Festgestellt", raum: { name: "Annahme", moebel: "schalter" } },
+  { id: "bewertet", name: "Bewertet, Maßnahme fehlt", raum: { name: "Bewertungsbüro", moebel: "schreibtisch" } },
+  { id: "massnahme", name: "Maßnahme läuft", raum: { name: "Werkraum", moebel: "besprechung" } },
+  { id: "wirksamkeit", name: "Wirkung prüfen", raum: { name: "Prüfraum", moebel: "pult" } },
+  { id: "geschlossen", name: "Geschlossen", raum: { name: "Archiv", moebel: "regal" } },
 ]);
+/** Le bâtiment suivant. */
+export const AUSGANG = Object.freeze({ name: "Berichte", domaene: "berichte" });
+/** La pièce des contenus d'aujourd'hui (Abläufe, gestes, signaux, objets d'avant) : la première règle qui convient, sinon la dernière. */
+export const INHALT_ORT = Object.freeze([[/einweis|schulung|unterweis|audit|sicherungsplan|jahres/i, "vorher"], [/wirksam|kontroll|checkliste|korrektur_gemeldet|korrektur gemeldet/i, "wirksamkeit"], [/abschluss|abgeschlossen|geschlossen|schlie[ßs]/i, "geschlossen"], [/ma[ßs]nahme|massnahme|korrektur|frist/i, "massnahme"], [/bewert|ursache/i, "bewertet"], [/./, "festgestellt"]]);
 const NK_STUFE = Object.freeze({ erfasst: "festgestellt", bewertet: "bewertet", massnahmen: "massnahme", korrektur_gemeldet: "wirksamkeit",
   wirksamkeit_fehlgeschlagen: "massnahme", wirksamkeit_geprueft: "wirksamkeit", geschlossen: "geschlossen" });
 const FEHLT_WORT = Object.freeze({ bewertung: "Bewertung", sofortmassnahme: "Sofortmaßnahme", ursache: "Ursache", ursache_unvollstaendig: "Ursache vollständig (fünfmal gefragt)",
@@ -101,5 +110,5 @@ export function modell(ein = {}) {
     ...liste(E).filter((e) => txt(e.id)).map((e) => einweisung(k, e)), ...[...letzte.values()].map((s) => schulung(k, s)),
     ...liste(U).filter((u) => txt(u.id) && (u.status !== "abgeschlossen" || inWoche(u.datum))).map((u) => unfall(k, u)), ...liste(A).filter((m) => txt(m.id)).map((m) => mappe(k, m)),
   ].filter(Boolean);
-  return modellBauen(k, { frage: "Wird richtig gearbeitet, und ist jede Abweichung behoben?", art: "fluss", stufen: STUFEN, objekte });
+  return modellBauen(k, { frage: "Wird richtig gearbeitet, und ist jede Abweichung behoben?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }
