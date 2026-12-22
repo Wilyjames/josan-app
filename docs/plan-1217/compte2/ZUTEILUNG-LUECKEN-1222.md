@@ -1,4 +1,9 @@
 # Qui comble quel manque du Planspiel (COORD2, 22.12.2026 ~09:40Z)
+
+> **Stand 10:45Z.** LUECKEN-B n'a jamais démarré (plus de machine libre) : archivée. Ses lignes G.12, G.16, 11.1, 14.4, 14.6, 14.7 sont chez le compte 4 (K5).
+> Défauts de la recette des 60 cas : D1, D2, D4, D6 → PLAN-REGLER ; D5, D7 → VITESSE-SERVEUR ; D3, D8–D10, D12–D17, R25 → PLANSPIEL-KONZEPT-ABDECKUNG ; D11, R53 → PLAN-QUELLEN ; R30, plan.besetzen → UEBERNEHMEN ; R02, R07, R12, R13, R19, R36, R60, 05:40 → PS-WENN-EINS ; R15–R18, R45, R54, R58 → KONZEPT-RESTE.
+> Points rouges d'ABNAHME sur h94 : deux chiffres pour la même semaine → QUELLEN + STUNDE ; TÜV du Fuhrpark, ville d'abord → PROFILE ; pièces du Zwilling → MOTOR + INNEN-W3 ; mots techniques → EINSTELLEN ; deux totaux → DINGE ; iPhone ancien → INTERIEURS-3 ; entrée des moteurs dans « Wenn? » → OPTIMUM. K1–K12 → compte 4.
+> Base commune : `reprise/c2-hotfix-h94-1222`, tête du moment.
 Ordre du Chef : toutes les fenêtres sont orientées vers les manques du Planspiel ; aucune ne travaille dans le vide. Les numéros sont ceux d'ABNAHME-PLAN-1222.md. Un travail qui ne ferme aucune ligne : arrête-le et prends la ligne suivante de ta case.
 
 | Fenêtre | Manques à fermer DANS la ville | Fini quand |
