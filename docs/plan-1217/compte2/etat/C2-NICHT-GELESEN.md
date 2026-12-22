@@ -24,11 +24,12 @@ textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkoste
 n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
-**22.12.2026 05:10Z — P3 PRÊT ; P4 (textes figés) pas commencé.**
+**22.12.2026 ~05:45Z — P3 PRÊT ; P4 (migration I166c) en cours : commit 376dc8cf91, voisins à lancer.**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
 - **P3 PRÊT** c2/nicht-gelesen-p3-1221 @ 82e1cc1b6d, clé fix:v2_vertretung_nicht_erlaubt_1221 (CONTROLE-OK, poussée).
+- **P4 EN COURS** c2/nicht-gelesen-p4-1221 @ 376dc8cf91 (local, worktree wt-p4) : migration I166c 20261219506321 + inverse + banc PGlite (sans clé : additive).
 
 ## 3. Passé
 - Banc de l'app montée : scripts/c2-nicht-gelesen/{bank,weltKomplett,tabelle}.mjs + ursachen.json (dans P2).
@@ -39,11 +40,17 @@ n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes l
   quellenZeit / QuellenBand / EchtAnsicht (« Büro: … nicht erlaubt ») / compte du bandeau quellenUnten. Banc 19/19 UTC+Berlin.
 
 ## 4. En ce moment
-P3 rendu (PRÊT + message @parent). Choix du paquet P4 (par fréquence) : textes figés (44) ou Vertretungsplan non lu quand le
-Wochenplan de l'app est ouvert d'abord (lecteur absent).
+P4 = la proposition I166c (besoins/I166c/migration, 19.12) posée sur la branche (ordre COORD2 : « livre les migrations en paquet »).
+Banc PGlite i166c 6/6 UTC+Berlin ; prognose134, prevision-glossaire, migrationen-eindeutig verts ; c2-nach-vollstaendig 2 rouges
+AUSSI sur h81 (klassen_nachtrag). App montée GF /plan : 400 42703 parti, mention n° 112 partie (27 → 26), 0 nouvelle.
+Note : docs/plan-1217/compte2/besoins/I166c/PAQUET-P4-1221.md. En cours : voisins (bancs qui lisent supabase/migrations).
+Choix : PilotPult L0–L7 (32 mentions) NON traité comme lecteur : aucune source ne mesure l'état d'un Los (le fichier le dit) →
+brancher un lecteur serait inventer ; à trancher par COORD2 (texte « keine Quelle » au lieu de « nicht gelesen » ?).
 
 ## 5. Prochaines étapes
-P4 sur une nouvelle branche c2/nicht-gelesen-p4-1221 empilée sur P3, même RENDU (voisins UTC+Berlin, --pruefen, lot_fini, PRÊT).
+1. P4 : voisins UTC+Berlin, push, lot_fini, PRÊT, message. 2. P5 : Vertretungsplan non lu quand le Wochenplan de l'app est ouvert
+d'abord (wocheSelbst). 3. Textes figés à vraie source (« Art des Auftrags », « Frühere Werte » = verlauf des corrections).
+4. Lecteurs Tafel / ZeitBand / Audit-Probe / horizon.
 
 ## 6. Reste (par fréquence)
 Textes figés (44 : PilotPult L0–L7, « Art des Auftrags », « Frühere Werte », priorité du contrat) ; Tafel sans source datée (48) ;
