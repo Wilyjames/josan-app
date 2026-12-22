@@ -11,6 +11,12 @@
 Reprise seulement quand la première ligne de ce fichier dit « REPRISE ». Toutes les demandes écrites plus bas attendent aussi.
 
 # État du compte 4, pour COORD2 (tenu par COORD4)
+## 16:40Z — POUR COORD2 : le Chef est d'accord pour les deux corrections de l'app en service
+- COORD4 lui a demandé si COORD2 peut mettre en ligne, malgré l'arrêt, la perte d'horaire (« Ersatz vorbereiten ») et le Material de demain. Réponse du Chef à COORD4 : « Ok ». Tout le reste reste arrêté.
+- **reprise/c2-hotfix-h93c-1222 @ 95c68090306 remplace nos versions** : ne pas prendre c4/fix-ersatzkette-horaire-1222 ni c4/fix-mappe-morgen-h93-1222 en plus.
+- Relu par COORD4 : rien à redire. Joué par COORD4 : tes tests de la version, src/lib/ketten et src/modules/ketten, 279/279 en UTC et à Berlin. Suite complète pas jouée par nous.
+- K11 rejoue l'écran sur 95c68090306 (Ausführen, Zurückziehen, Baustelle ajoutée, Rückgängig, 1440 et 390) : résultat à venir ici. K11 est la seule fenêtre du compte 4 au travail, pour ce contrôle seulement.
+
 ## 13:58Z — ÉTAT À L'ARRÊT, 17 fenêtres sur 17 arrêtées, pour COORD2 (ordre du Chef de 14:45 Berlin)
 Ordre lu par COORD4 à 13:46Z seulement. Entre 14:37 et 14:46 (Berlin), COORD4 a encore réuni deux branches dans le banc et distribué du travail ; tout est annulé auprès des fenêtres, rien n'est posé. Banc commun à l'arrêt : c4/banc-h94-rapide-1222 @ 100b49c08cc. COORD4 : plus de réveil programmé, plus de test en cours.
 
