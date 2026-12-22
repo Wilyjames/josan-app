@@ -82,20 +82,49 @@ export function besteK(einheiten, o) {
     knotenVorher += x.knoten;
     return x.vollstaendig && x.loesungen.length ? x.loesungen[0].v : grenzeE[i];
   });
-  // les lits qui manquent de toute façon : par nuit et lieu, dès que toutes ses Schichten sont encore à décider
+  const rest = Array(E.length + 1).fill(NULL_V);
+  for (let i = E.length - 1; i >= 0; i -= 1) rest[i] = plus(rest[i + 1], exakt[i]);
+  // les lits qui manquent de toute façon, par nuit et lieu : ceux déjà demandés par les Schichten décidées, plus ceux que les autres
+  // demanderont quelle que soit la personne ; tenus à jour à chaque étape
   const lits = new Map();
   if (o.bettKap) E.forEach((e, ei) => {
     const kap = o.bettKap(e);
-    if (!kap) return;
-    const muss = e.posten.filter((p) => p.kandidaten.length && p.partner == null && p.kandidaten.every((c) => c.bett === "braucht")).length;
-    const l = lits.get(kap.gruppe) || { ab: ei, muss: 0, frei: kap.frei, schon: 0 };
-    l.muss += muss; l.schon += exakt[ei][V.BETT_SUCHEN]; lits.set(kap.gruppe, l);
+    if (!kap || exakt[ei][V.VERLOREN] >= e.minuten) return;       // perdue de toute façon : elle ne demande aucun lit
+    const l = lits.get(kap.gruppe) || { frei: kap.frei, einheiten: [] };
+    l.einheiten.push({ ei, id: e.id, schon: exakt[ei][V.BETT_SUCHEN], plaetze: e.posten.filter((p) => p.kandidaten.length && p.partner == null).map((p) => new Set(p.kandidaten.filter((c) => c.bett !== "braucht").map((c) => c.id))) });
+    lits.set(kap.gruppe, l);
   });
-  const rest = Array(E.length + 1).fill(NULL_V);
-  for (let i = E.length - 1; i >= 0; i -= 1) {
-    rest[i] = plus(rest[i + 1], exakt[i]);
-    for (const l of lits.values()) { const n = l.muss - l.frei - l.schon; if (l.ab === i && n > 0) { const v = [...rest[i]]; v[V.BETT_SUCHEN] += n; v[V.BETT_FREI] -= n; rest[i] = v; } }
-  }
+  /** Combien de lits devront être cherchés en plus de ce que `rest` compte déjà, à partir de la Schicht `ab` (décidées : avant `ab`, ou commencée). */
+  const bettenFehlen = (ab, angefangeneDazu) => {
+    let n = 0;
+    for (const l of lits.values()) {
+      let brauchen = 0, schon = 0;
+      const offen = [];
+      for (const x of l.einheiten) {
+        if (x.ei < ab || (angefangeneDazu && x.ei === ab)) { const cs = wahl.get(x.id); if (cs && !cs.some((c) => c.leer)) for (const c of cs) if (c.bett === "braucht" && !c.zweit) brauchen += 1; continue; }
+        schon += x.schon; offen.push(...x.plaetze.map((mit) => ({ e: E[x.ei], mit })));
+      }
+      // une personne qui a déjà son lit n'en épargne que pour les Schichten qu'elle peut vraiment prendre
+      const ohne = offen.filter((p) => !p.mit.size).length, kann = new Map();
+      for (const p of offen) for (const id of p.mit) if (!(je.get(id) || []).some((y) => o.konflikt(id, y, p.e))) kann.set(id, [...(kann.get(id) || []), p.e]);
+      let gespart = 0;
+      for (const [id, es] of kann) gespart += hoechstens(id, es);
+      brauchen += ohne + Math.max(0, offen.length - ohne - gespart);
+      n += Math.max(0, brauchen - l.frei - schon);
+    }
+    return n;
+  };
+  /** Combien de ces Schichten une seule personne peut tenir au plus : l'une après l'autre, la première finie d'abord. */
+  const zahlGemerkt = new Map();
+  const hoechstens = (id, es) => {
+    const key = `${id}|${es.map((e) => e.id).join()}`; let n = zahlGemerkt.get(key);
+    if (n == null) {
+      n = 0; let letzte = null;
+      for (const e of [...new Set(es)].sort((x, y) => x.segment.bis - y.segment.bis)) if (!letzte || !o.konflikt(id, letzte, e)) { n += 1; letzte = e; }
+      zahlGemerkt.set(key, n);
+    }
+    return n;
+  };
 
   const wahl = new Map(E.filter((e) => !e.posten.length).map((e) => [e.id, []]));   // einheitId → [kandidat | LEER]
   const je = new Map();                   // personId → [einheit]
@@ -248,6 +277,7 @@ export function besteK(einheiten, o) {
       const { ei, pi } = ebenen[i];
       let u = pi === 0 ? plus(summe, rest[ei]) : plus(plus(summe, angefangen(ebenen[i].e, wahl.get(ebenen[i].e.id))), rest[ei + 1]);
       if (vergleich(u, w) >= 0) return true;
+      if (lits.size) { const n = bettenFehlen(ei, pi !== 0); if (n) { u = [...u]; u[V.BETT_SUCHEN] += n; u[V.BETT_FREI] -= n; if (vergleich(u, w) >= 0) return true; } }
       if (pi === 0 && zugleich.length) {
         const x = knappheit(ei);
         if (x > 0) { u = [...u]; u[V.VERLOREN] += x; for (let j = V.UMPLAN; j < u.length; j += 1) u[j] = -Infinity; if (vergleich(u, w) >= 0) return true; }

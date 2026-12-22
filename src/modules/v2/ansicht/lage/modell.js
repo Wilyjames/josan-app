@@ -83,9 +83,8 @@ export function kette7(kette, verdikte = []) {
   return GLIEDER.map((g) => {
     if (g.nr === 6 && !lageFreigabeAn()) return { nr: 6, label: g.label, wert: "nicht gelesen", zusatz: "kein Lohn im Zwilling", gemessen: false };   // fix:v2_lage_freigabe_1221 AN : le maillon 6 de l'hôte, comme les autres
     const x = finde(g.nr);
-    const gem = !!(x && x.gemessen === true && Number.isFinite(Number(x.wirksam)));
+    const gem = !!(x && x.gemessen === true && Number.isFinite(Number(x.wirksam))); const off = gem && einFensterAn() && Number(x.offen) > 0 ? Math.min(Number(x.offen), Number(x.wirksam)) : 0;   // PLAN 1222 : prouvé d'abord, l'ouvert à part (« 45 Std. (30 Std. offen) »), comme le Leitstand et la ville
     const zus = g.nr === 2 && verdikte.length ? (planPostenAn() ? planZusatz(verdikte) : `${postenOffenText(offen, `Posten offen: ${offen}`)} · Teams vollständig: ${voll} von ${verdikte.length}`) : "";
-    const off = gem && einFensterAn() && Number(x.offen) > 0 ? Math.min(Number(x.offen), Number(x.wirksam)) : 0;   // PLAN 1222 : prouvé d'abord, l'ouvert à part (« 45 Std. (30 Std. offen) »), comme le Leitstand et la ville
     return { nr: g.nr, label: g.label, wert: gem ? `${de(Number(x.wirksam) - off)} Std.${off ? ` (${de(off)} Std. offen)` : ""}` : "nicht gemessen", zusatz: zus, gemessen: gem, geschaetzt: !!(x && x.geschaetzt) };
   });
 }

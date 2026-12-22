@@ -7,7 +7,8 @@ import { neuMalen } from "../../neuMalen.js";
 import { quellenHaltenAn, haltenLesen, nachreichenSetzen, quellenStand } from "./halten.js";
 
 /** La porte RPC de l'hôte ; clé AN, les Stufen de l'Autopilot sont tenues comme les autres sources. */
-export const tor = (name, args) => (name === "autopilot_stufen_lesen" && quellenHaltenAn() ? haltenLesen("autopilotStufen", () => torDirekt(name, args)) : torDirekt(name, args));
+export { torDirekt };   // la lecture seule, partie d'avance (perf:planspiel_schnell_1222, host/appDaten.jsx) : la tenue reste autour, à sa place
+export const tor = (name, args, lesen = torDirekt) => (name === "autopilot_stufen_lesen" && quellenHaltenAn() ? haltenLesen("autopilotStufen", () => lesen(name, args)) : lesen(name, args));
 
 const STAMM = "app:stammdaten";
 const leerOderFehler = () => { try { return leseFehlerFuer(STAMM) ? null : { zustand: "leer", grund: null, nochmal: false }; } catch { return null; } };

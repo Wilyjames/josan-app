@@ -73,7 +73,7 @@ describe("die Ansichten", () => {
     const h = html(Fahrplan, kon(await appNeu(), { wahl: "abl.abwesenheit_ersatz" }));
     expect(h.match(/class="pab-wahl"/g)).toHaveLength(53); expect(h).not.toContain("<select");
     expect(text(h)).toMatch(/1 Werktag, gemessen 3 Werktage/); expect(text(h)).toMatch(/Am Ende meldet er/);
-    expect(html(Fahrplan, kon({ _q: null }, { schmal: true, stand: null }))).toContain("Anderen Ablauf wählen");
+    expect(html(Fahrplan, kon({ _q: null }, { schmal: true, stand: null, wahl: "abl.nachtrag" }))).toContain("Anderen Ablauf wählen"); expect(text(html(Fahrplan, kon({ _q: null }, { stand: null })))).toMatch(/700 Abläufe 53 Vorlagen 10 Ketten/);
   });
   it("Fiche: kein orange oder roter Punkt ohne Knopf", async () => {
     const app = await appNeu(), k = kon(app);

@@ -11,6 +11,7 @@ import { dranLesen } from "../../ablaeufe.js";
 import { kwGrenzen, inKw } from "../kw.js";
 import { katalogFuer, profilName } from "../profil/kern.js";
 import { lesenInnenZwilling, FAMILIEN } from "../zwilling.js";
+import { zwillingMotor } from "./zwillingMotor.js";
 
 const tagDe = (d) => (isoTag(d) ? isoTag(d).split("-").reverse().join(".") : null);
 const nurListe = (v) => (Array.isArray(v) ? v : null);
@@ -68,7 +69,7 @@ const WERKSTATT = [["zeit", "Zeit", "tafel"], ["katalog", "Katalog", "fach"], ["
 const familieVon = (alt, ziel) => (alt && FAMILIEN[alt.familie] ? alt.familie : FAMILIEN[ziel] ? ziel : null);
 
 /** Le Zwilling (ou sa Werkstatt, selon la maison touchée dans la ville). `signale` = le modèle des signaux de la personne connectée. */
-export function zwillingWeg({ alt, quellen, heute, kw, rechte, profil, ziel = null, signale = null }) {
+export function zwillingWeg({ alt, quellen, heute, kw, rechte, profil, ziel = null, signale = null, motor = null }) {
   if (!istObj(alt) || alt.verweigert) return null;
   const q = istObj(quellen) ? quellen : {}, fam = familieVon(alt, ziel), werk = WERKSTATT.some(([k]) => k === fam), plan = werk ? WERKSTATT : KREIS, da = new Set(plan.map(([k]) => k)), katalog = new Map();
   const d = q.dossiers, ketten = bueroSicht(profil) && istObj(d) && !istFehler(d) ? nurListe(d.ketten) : null, tag = isoTag(heute), g = kwGrenzen(kw);
@@ -84,7 +85,9 @@ export function zwillingWeg({ alt, quellen, heute, kw, rechte, profil, ziel = nu
   legen(werk ? "netz" : "haende", [...jeSchritt.values()].map(({ e, profile }) => ablaufObjekt(q, e, werk ? "netz" : "haende", "dran", { profile, rechte, katalog })));
   legen("vorausschau", liste(D && D.bald).map((e) => ablaufObjekt(q, e, "vorausschau", "bald", { profile: [e.profil].filter(Boolean), rechte, katalog, je: "bald:" })));
   legen("gedaechtnis", fertig.map((e) => ablaufObjekt(q, e, "gedaechtnis", "fertig", { rechte, katalog, je: "fertig:" })));
-  const gelesen = { sinne: signale && !signale.nichtGelesen.length ? "kein Signal offen" : null, haende: D ? "kein Schritt wartet" : null, netz: D ? "kein Ablauf läuft" : null, vorausschau: D ? "nichts kommt nach" : null, gedaechtnis: D && g ? "noch nichts erledigt" : null };
+  const mo = zwillingMotor(motor, werk, da);
+  for (const x of mo.objekte) legen(x.stufe, [x]);
+  const gelesen = { ...mo.leer, sinne: signale && !signale.nichtGelesen.length ? "kein Signal offen" : null, haende: D ? "kein Schritt wartet" : null, netz: D ? "kein Ablauf läuft" : null, vorausschau: D ? "nichts kommt nach" : null, gedaechtnis: D && g ? "noch nichts erledigt" : null };
   const inhalte = [], text = {};
   for (const [k] of plan) {
     const Z = lesenInnenZwilling(q, { profil, heute, rechte, ziel: k }), kopf = `element:${FAMILIEN[k]}`;
@@ -93,6 +96,6 @@ export function zwillingWeg({ alt, quellen, heute, kw, rechte, profil, ziel = nu
   const stufen = plan.map(([id, name, moebel]) => ({ id, name, moebel, text: text[id] === "nicht gelesen" ? null : text[id], leer: gelesen[id] || "Stand nicht gelesen", inhalte: inhalte.filter((x) => x.stufe === id) }));
   const objekte = einmal(o);
   return { titel: werk ? "Werkstatt des Zwillings" : "Der Zwilling", start: fam, frage: werk ? "Womit arbeitet der Zwilling?" : "Was regelt der Zwilling gerade?", antwort: objekte.length ? undefined : !D ? "Laufende Abläufe sind nicht gelesen" : werk || !gelesen.sinne ? "Gerade läuft kein Ablauf" : "Gerade läuft kein Ablauf, kein Signal ist offen", achse: { art: "fluss", stufen }, objekte, inhalte,
-    nichtGelesen: [...(D ? [] : ["Laufende Abläufe"]), ...(werk ? [] : signale ? signale.nichtGelesen : ["Signale"])],
+    nichtGelesen: [...new Set([...(D ? [] : ["Laufende Abläufe"]), ...(werk ? [] : signale ? signale.nichtGelesen : ["Signale"]), ...mo.nichtGelesen])],
     eingang: werk ? null : { domaene: "signale", name: "Signale" }, ausgang: werk ? { domaene: "zwilling", name: "Der Zwilling" } : { domaene: "profil/einsatzleiter", name: "Einsatzleitung" } };
 }

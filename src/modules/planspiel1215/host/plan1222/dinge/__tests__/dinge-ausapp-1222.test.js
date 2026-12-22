@@ -7,6 +7,7 @@ import { wocheMessenVoll } from "../../../../../zwillingRegler/leitstand/kette.j
 import { weltAusApp } from "../ausApp.js";
 import { dingeLaden } from "../laden.js";
 import { graphBauen } from "../graph.js";
+import { artenLeiste, artListe } from "../karte.js";
 import { schichtZoom } from "../schicht.js";
 import { projektZoom } from "../projekt.js";
 import { geteiltSicht } from "../abhaengigkeiten.js";
@@ -60,6 +61,18 @@ describe("weltAusApp", () => {
     const s = voll(), id = "KW51-2026_0_0_0", stand = { fenster: { montag: MO }, projekte: [{ id: "P7", name: "Musterprojekt Nord", glieder: [] }], schichten: [{ id, projekt: "P7", stunden: 6, stufen: { 1: "ja", 2: "ja", 3: "nein", 4: null, 5: null, 6: null, 7: null }, bedingungen: { fahrt: "blockiert", kraftstoff: "frei" } }] };
     const x = bauen(s, datenVon(s), { stand, lauf: null }).schichten.find((y) => y.id === "KW51-2026|0|0");
     expect(x.einsaetze.find((e) => e.id === id)).toMatchObject({ stunden: 6, stufen: { 3: "nein" } }); expect(x.bedingungen.fahrt.zustand).toBe("rot"); expect(x.projekt).toBe("P7"); expect(x.posten).toHaveLength(2);
+  });
+  it("qui a confirmé n'a plus à déclarer sa disponibilité ; sans confirmation, la question reste", () => {
+    const s = voll({ verf: {} }), w = bauen(s), x = w.schichten.find((y) => y.id === "KW51-2026|3|3"); expect(x.einsaetze.every((e) => e.stufen[3] === "ja")).toBe(true); expect(x.bedingungen.person_regel.text).not.toMatch(/Verfügbarkeit/);
+    const offen = { fenster: { montag: MO, bis: MO, text: "bis heute" }, projekte: [], schichten: x.einsaetze.map((e) => ({ id: e.id, projekt: null, stunden: e.stunden, stufen: { ...e.stufen, 3: "offen" }, bedingungen: {} })) }, w2 = bauen(s, datenVon(s), { stand: offen });
+    expect(w2.schichten.find((y) => y.id === x.id).bedingungen.person_regel.text).toMatch(/Verfügbarkeit nicht gemeldet/); expect(w2).toMatchObject({ istBis: MO, istText: "bis heute" });
+  });
+  it("un profil sans droit sur les projets : « nicht für dein Profil », aucune Baustelle comptée comme projet ; lecture tombée : « nicht gelesen »", () => {
+    const s = voll(), d = datenVon(s, { projekte: [], lvMeldungen: null }), stand = { fenster: { montag: MO }, schichten: [], projekte: [{ id: "baustelle:Nord", name: "Nord", glieder: [] }] };
+    const an = (profil) => { const g = graphBauen(weltAusApp({ daten: d, lauf: lauf(s, { heute: H }), app: s, stand }, { heute: H, montag: MO, profil })); return { g, l: Object.fromEntries(artenLeiste(g).map((x) => [x.art, x])) }; };
+    const f = an("fuhrpark"); expect(f.l.projekt).toMatchObject({ ohneRecht: true, gelesen: false, zahl: null }); expect(f.l.lv.ohneRecht).toBe(true); expect(artListe(f.g, "projekt").gesamt).toBe(0); expect(projektZoom(f.g, "projekt:baustelle:Nord").lv.text).toBe("Projekt und LV: nicht für dein Profil");
+    expect(an("chefin").l.projekt).toMatchObject({ ohneRecht: false, gelesen: false, zahl: null });
+    expect(artenLeiste(graphBauen(bauen())).find((x) => x.art === "projekt")).toMatchObject({ gelesen: true, zahl: 1 });
   });
   it("aucun identifiant technique ni motif d'absence dans les textes ; hors bureau : « eine Person »", () => {
     const s = voll(), g = graphBauen(bauen(s)), t = JSON.stringify([...g.dinge.values()].flatMap((d) => [d.name, ...d.gruende.map((x) => x.text)]).concat([...g.dinge.keys()].filter((i) => i.startsWith("schicht:")).flatMap((i) => schichtZoom(g, i).bedingungen.map((b) => b.text))));
