@@ -15,7 +15,7 @@ for (const breite of [390, 1440]) {
     soll("Woche: oben = app.stunde", zahlen(kopf), [st.zahl, st.std]);
     for (const [nr, verl, offen] of st.g.filter((x) => x[0] >= 2 && x[0] <= 5)) {
       await p.evaluate((n) => window.PL_SEITE.oeffne(`g${n}`, "was"), nr); await p.waitForSelector('[data-p22-dinge="ort"] .psd-satz', { timeout: 90000 }); await p.waitForTimeout(700); const t = await text('[data-p22-dinge="ort"]'); was[`g${nr} Text`] = t.slice(0, 230);
-      soll(`g${nr} gelesen`, !/nicht gelesen/.test(t), offen != null); if (offen != null) { soll(`g${nr} verloren`, h(t, "verloren"), verl); soll(`g${nr} offen`, h(t, "offen"), offen); } if (nr === 3) { await p.locator('[data-p22-dinge="ort"]').scrollIntoViewIfNeeded(); await bild("gare"); }
+      soll(`g${nr} gelesen`, !/nicht gelesen/.test(t), offen != null); if (offen != null) { soll(`g${nr} verloren`, h(t, nr === 3 ? "noch nicht bestätigt" : "verloren"), verl); soll(`g${nr} offen`, h(t, "offen"), offen); } if (nr === 3) { await p.locator('[data-p22-dinge="ort"]').scrollIntoViewIfNeeded(); await bild("gare"); }
     }
     for (const b of await p.evaluate(() => window.PL.bauHaeuser().filter((x) => x.art === "mit").map((x) => x.id))) {
       await p.evaluate((id) => window.PL_SEITE.oeffne(id, "was"), b); await p.waitForSelector('[data-p22-dinge="baustelle"] .pdg-kachel', { timeout: 90000 }); await p.waitForTimeout(400);
