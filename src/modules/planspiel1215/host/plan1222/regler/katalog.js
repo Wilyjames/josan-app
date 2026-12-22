@@ -61,7 +61,7 @@ function sollRegler(k) {
     empfohlen: zeilen && !g ? { wert: R1(start * 100), text: prozentText(start), warum: "Das ist der Startwert. Danach leitet der Zwilling die Ziele jeder Stufe selbst ab." } : null,
     zurueck: g || !zeilen ? JA_ZURUECK : { moeglich: false, text: "Das erste Gesamtziel lässt sich ändern, aber nicht löschen." },
     wirktAuf: ["g2", "g3", "g4", "g5", "g7"], orte: ["soll", "prof.chefin"] }));
-  const voll = zeilen ? sollJeGliederVoll(zeilen, anteileAusHistorie(s.historie), gem ? { gemessen: gem } : {}) : {};
+  const voll = zeilen ? sollJeGliederVoll(zeilen, anteileAusHistorie(s.historie), { ...(s.optionen || {}), ...(gem ? { gemessen: gem } : {}) }) : {};
   for (const nr of [2, 3, 4, 5, 7]) {
     const v = voll[nr], n = GLIED[nr], gemessen = gem ? gem.has(nr) : null, prof = { 2: "einsatzleiter", 3: "einsatzleiter", 4: "einsatzleiter", 5: "lnb", 7: "projektmanager" }[nr];
     let e = null;
