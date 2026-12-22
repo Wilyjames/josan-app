@@ -1,4 +1,4 @@
-# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 06:28Z
+# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 06:37Z
 
 ## 1 · Identité et mission
 Fenêtre fille de COORD2 (compte 2, session parent session_013TyqLHrk3FbtwnUwvU93ET ; moi session_013TyqLJmFR5evGV5Q3RPQxj).
@@ -13,7 +13,7 @@ Aucune donnée réelle inventée : une valeur vide reste « nicht hinterlegt ».
 Base de travail : h88 dbfa2a166c2, branche c2/ps-konzept-daten-1222 (worktree scratchpad/dwt).
 
 ## 2 · Statut et heure
-EN COURS mission 2 (stockage écrit et prouvé) — 22.12.2026 06:28Z.
+EN COURS mission 2 (code écrit, suites en cours) — 22.12.2026 06:37Z.
 
 ## 3 · Passé
 | branche | tête | état |
@@ -29,19 +29,25 @@ Mission 2 — décisions (concept V2) :
   (projekt_kv_id = id de state:projekte, auftragsart, vertragsprioritaet 1..99 ; RLS projekte.select / projekte.write, classe betrieb),
   table v2_los_stand (L0..L7 ; RLS direction chefin/master, classe system), RPC konzept_auftrag_je_baustelle() (lit state:projekte
   `baustellen`, la copie relationnelle projekte n'est plus tenue), clé serveur planspiel:konzept_auftrag_daten_1222 (AUS = rien).
-- Preuve PGlite src/__tests__/c2-konzept-daten-1222/auftrag-daten-1222-pglite.test.js : 7/7 vert (non commité à 07:28Z).
+- Preuve PGlite src/__tests__/c2-konzept-daten-1222/auftrag-daten-1222-pglite.test.js : 7/7 vert.
+- Saisie : Projekte › détail › « AUFTRAG — ART UND VERTRAGSPRIORITÄT » (projekte/components/ProjektAuftrag.jsx, auftragDaten1222.js ;
+  greffe ProjekteBereich l.913, même ligne) ; Zwilling › Pilot › « Stand der Lose L0–L7 » (v2/ansicht/pilot/losStand1222.jsx ; greffe V2Pilot).
+- Lecture : Lage Fünf Fragen Q1 (v2/ansicht/lage/auftragArt1222.js + FuenfFragen.jsx), fiche Planspiel Vertragspriorität
+  (planspiel1215/host/vertragPrioritaet1222.js + ficheVertrag1221.js), PilotPult (host/pupitre/losStandLesen1222.js).
+- Fiche docs/schalter/planspiel-konzept-auftrag-daten-1222.md (Empfehlung: an). Banc écrans ecrans-1222.test.jsx 13/13.
+- Commits poussés sur origin c2/ps-konzept-daten-1222 : 6385bab06e5 (stockage), 81ea203cfed (écrans), 0248a165a00 (générés).
 
 ## 4 · En ce moment
-Worktree scratchpad/dwt (branche c2/ps-konzept-daten-1222, base h88) : migration + inverse + preuve PGlite (7/7) non commités ; ensuite saisie et lecture.
+Suite complète vitest TZ=UTC lancée dans scratchpad/dwt (sortie scratchpad/d-voll-UTC.txt) sur la tête 0248a165a00.
 
 ## 5 · Prochaines étapes
-1. Commit migration + preuve. 2. Saisie : Projekte (ProjekteBereich l.913, panneau ProjektAuftrag.jsx, écrit projekt_auftrag) ;
-   Los : écran Pilot de la Zwilling-Steuerung (V2Pilot.jsx), direction seulement. 3. Lecture : Lage fuenfFragen1220.js (Q1),
-   Planspiel ficheVertrag1221.js (Vertragspriorität), PilotPult.jsx (Stand: … / nicht hinterlegt). 4. Fiche docs/schalter.
+1. Suite complète UTC (en cours) puis Berlin ; corriger tout rouge. 2. Banc app montée (echt.mjs) avec une pruefung neuve
+   (pruefung-daten.mjs) : clé AN + concept:v2_fuenf_fragen_1220, planspiel:fiche_vertrag_1221, planspiel:v2_pilot_pult_1221 ;
+   AUS = prod. 3. lot_fini, PRÊT, message COORD2.
 3. Bancs UTC+Berlin, app montée, lot_fini, PRÊT, message COORD2.
 
 ## 6 · Reste
-Tout le paquet mission 2.
+Suites UTC/Berlin, banc app montée, lot_fini, PRÊT. Non fait (hors mission) : le moteur V2 ne lit pas encore ces valeurs pour protéger un engagement (modellLesung.auftraege reste null).
 
 ## 7 · Comment reprendre
 git worktree add <dir> c2/ps-konzept-daten-1222 (si poussée) sinon partir de h88 dbfa2a166c2 ; relevé : docs/plan-1217/compte2/NICHT-GELESEN-1221.md lignes 46, 75, 85-92, et lage/fuenfFragen1220.js:33, host/pupitre/PilotPult.jsx:72, host/ficheVertrag1221.js:25.
