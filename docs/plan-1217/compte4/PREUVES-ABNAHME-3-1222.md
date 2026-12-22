@@ -86,3 +86,54 @@ Deuxième groupe, même version, mêmes clés, rôle Geschäftsführung, 1440, e
 - **Bon** : 22 bâtiments vus dessinés avec pièces numérotées, couloir, portes, vraies personnes et vrais objets (inventés). Une pièce vide dit le plus souvent pourquoi (« Keine Zusage fehlt. »), mais Projektmanager, Finanzen, QM et Signale disent seulement « gerade leer ». Beaucoup d'objets : « + 10 weitere », puis « Raum ganz öffnen » les montre tous, la fiche garde « Raum wieder schließen » ; essayé avec 28 trajets et 13 objets de la Besetzung.
 - **Pas bon** : dans une maison avec « Dossiers », une liste sans style précède le dessin.
 - **Verdict** : AU-4.1 vu en partie, AU-4.5 vu en partie (1440).
+
+---
+Troisième groupe, 22.12.2026, 13:00 à 14:05, semaine inventée KW 52. Deux versions, notées à chaque essai :
+- **A** = ddbaae2b81f (h94 50f7da4be46 + dc9ba795ab5) ;
+- **B** = a4053eda10b45af1bf87b50bcbdeca6b9a2e5c50 (c4/banc-h94-rapide-1222, base commune des testeurs, avec les corrections de mes premiers défauts).
+Mêmes clés (CLES-CONTROLE-H94). Les animations CSS sont coupées dans mes sessions, pour pouvoir cliquer.
+
+## E13 · AU-4.2a, AU-4.3, AU-2.4 · Les gestes dans la fiche (version B, Geschäftsführung, 1440)
+- **Clics** : ville → Einsatzleitung → Schicht Beispielhausen Bf, 24.12.2026 → place « Dario Beispiel, 200 HELFER » → « Ersatz einsetzen » → Kira Vorlage → « Weiter zur Prüfung » → « Ja, diesen Schritt übernehmen ».
+- **Bon** : tout se fait dans la fiche, au bon jour. La vérification dit qui remplace qui, le jour, les personnes touchées et « Rückgängig möglich, solange niemand die Schicht danach ändert ». Base relue : plan écrit, Kira y est ; la place dit « Kira Vorlage ». « Rückgängig » est offert (pas essayé).
+- **Pas bon** : 1) dans la même fiche, à côté de « Erledigt. », le haut dit encore « Dario Beispiel ist abwesend » et « Was ist geplant? » cite encore Dario. L'enseigne reste rouge même en rouvrant le bâtiment. Elle devient juste (« Fahrzeug ohne TÜV ») seulement après l'avis du serveur, simulé par moi, et une réouverture. 2) Le passage a duré plus de 9 secondes sur « läuft … » (banc). 3) Deux gestes presque pareils, l'un sous l'autre : « Ersatz einsetzen » (sur place) et « Ersatz einteilen » (autre page).
+- **Lit occupé** (Wohnung Modell · Bett 2, 5 nuits sur 7) : nouveau geste « Belegung ändern », formulaire dans la fiche (« Ab », « Bett »). Il ne rappelle ni la personne ni la fin du séjour, et n'a pas de « Bis ». Pas enregistré.
+- **Corrections revues à l'écran** : bloc « Dossiers » mis en forme ; LN acceptés dits « erledigt » dans Einsatzleitung ; « Auf der Karte zeigen » ramène à la ville avec la chaîne, et la ville répond.
+- **Reste** : à l'ouverture, à 1440, les « Dossiers » remplissent l'écran ; le bâtiment du métier est plus bas.
+- **Vitesse** : Fuhrpark 2,3 s, Unterkunft 1,4 s, Einsatzleitung 8 s, Berichte 9 s (A : souvent 20 à 30 s).
+
+## E14 · AU-4.3 · Une fiche, cinq réponses, six interactions
+- **Fiches d'objets** (version A, 25 bâtiments, 1440 et 390, ouvertes par vrais clics) : les cinq questions sont là pour Schicht, Bett, Fahrzeug, Dokument, LN, Projekt, Rechnung, Tankanfrage, Abweichung, Material, Fahrt, Signal. Sans les cinq : Belege du petit bâtiment, un projet de Finanzen, un groupe de Störungen, le stock de véhicules de Kraftstoff. Les réponses « nicht gelesen » restent nombreuses chez Der Zwilling, Hände, Vorschlag et Sinne.
+- **Responsable, délai, heures, conditions, chemin, renvois** : vus sur la Schicht (version B).
+- **Interactions** (version B) : « Warum? », « Und wenn? », « Faden », « Auf der Karte zeigen » existent dans chaque bâtiment essayé (Einsatzleitung, Fuhrpark, Unterkunft, Kraftstoff ; Berichte sans la carte dans mon essai), mais **pour le bâtiment, pas pour l'objet** touché. « Warum? » répète souvent la ligne du haut ; à l'Unterkunft : « Die Ursache ist nicht gelesen ». « Und wenn? » quitte le bâtiment et ouvre le même « Was wäre, wenn? » général partout, sans l'objet.
+- **Pas vu** : tri par heures, aperçu d'impact et Verlauf dans la fiche d'un objet.
+- **Contradiction** : Unterkunft, à droite « Was fehlt? nichts offen », dans le bâtiment « Aufenthalt zu bestätigen » et un dossier « Bett fehlt Probeheim · hier dran ».
+- **Verdict** : vu en partie.
+
+## E15 · AU-4.4, AU-4.1, AU-4.5 · Au téléphone, 390 (Geschäftsführung)
+- **Bon** (B) : par « Alles finden » → « Innen ansehen », Einsatzleitung, Mitarbeiter, Sakra, Verwaltung, Fahrgemeinschaft et Unterkunft s'ouvrent dessinés. Vus sur A : Teamleiter, Projektmanager, QM, Fuhrpark, Kraftstoff, Material, LN-Management, Wochenplan, Berichte, Finanzen, Geschäftsführung, Statistiker, Signale, Regler, Administrator, Baustelle, Sinne ; Kommunikation avec ses seuls Belege. Page jamais plus large que l'écran.
+- **Fiche d'une Schicht bloquée** (B) : lieu, jour, cause, « Zuständig Einsatzleitung », « Frist in 2 Tagen (24.12.2026, 07:00 Uhr) », « 7,5 Std. hängen daran ». Mais quatre gestes de même rang, dont le premier est à environ 650 points sous le titre, et trois autres boutons de places avant lui ; pas UNE action.
+- **Schicht non pourvue par la ville** (A) : Testdorf BÜ, 25.12.2026 : « blockiert », « es fehlt: 100 SI », 15 Std. ; ni délai ni responsable en tête, pas d'action principale.
+- **Pas bon** : le bandeau « Geht die ganze Woche auf? » et « Fünf Fragen » couvrent la moitié basse du téléphone, même dans un bâtiment ; la fiche n'a que 190 points visibles. Dans la vue d'ouverture (B), Einsatzleitung, Sakra, Projektmanager, Statistiker et les gares 1 et 7 ne se touchent pas (sous d'autres étiquettes ou hors de la carte).
+- **Référence manquante** : la phrase « Schicht im Wochenplan prüfen » n'est pas dans le code du Planspiel ; aucun cas joué.
+- **Lit occupé à 390** (B) : même fiche et mêmes gestes qu'à 1440.
+- **Verdict** : AU-4.4 pas encore.
+
+## E16 · AU-4.6, AU-4.2c, AU-4.2i · Un LN du téléphone au bureau, avec refus et correction
+- **Version A.** Rôles : Mitarbeiter (Sakra) à 390, Geschäftsführung à 1440. **Départ** : j'ai retiré de la base inventée le LN de Musterstadt Gbf du 21.12.2026.
+1. **Dépôt** : téléphone « LN: fehlt · hochladen » → fichier → « LN hochgeladen — Danke! ». Base : `hochgeladen`. Bureau : « zu prüfen » dans LN-Management.
+2. **Refus** : « Leistungsnachweis prüfen » ouvre la bonne semaine ; accepter et refuser restent fermés tant que le fichier n'est pas ouvert. « Ablehnen » avec motif → base `abgelehnt`. Téléphone : « LN: abgelehnt: Unleserlich / schlechte Qualität » avec « hochladen ». Bâtiment rouvert : pièce « Korrektur », « abgelehnt ».
+3. **Preuve corrigée** : second fichier → base `hochgeladen`, le nombre de refus est gardé ; bureau « zu prüfen ».
+4. **Accord** : base `geprueft` ; téléphone « LN: ✓ geprüft » ; bâtiment « Archiv, angenommen ».
+5. **Doublon** : deux téléphones du même compte ouverts, deux envois. Le premier est gardé, le second lit « Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert ». Une seule entrée.
+- **Pas bon** : au retour direct, et même ouvert quand l'avis du serveur arrive, le bâtiment dit encore « zu prüfen » après le refus ; juste après réouverture. À l'étape 3, le petit bâtiment des Belege dit encore « Abgelehnt · Musterstadt Gbf » à côté de « zu prüfen » (K4 annonce une correction : c4/ville-uploads-1222 @ 83503db1e59, pas dans mes versions).
+- **Non fait** : le mot « zugeordnet » suivi pour ce LN, le contrôle du LN au bureau à 390, le même parcours sur B.
+- **App du Mitarbeiter** (B, 390) : « Heute » montre la Schicht, le temps restant et un geste principal, « Ich bin vor Ort » ; dessous, « Alles bereit für Mi 23.12. », « Als Nächstes: Nichts zu tun ». L'ancien écart « 0 bei dir / 3 offen » n'est pas réapparu pour cette personne. Les bâtiments Mitarbeiter (8 pièces) et Sakra (6 pièces) sont dessinés à 1440 (A) et 390 (B). « Ich bin vor Ort » n'a pas été touché.
+- **Verdicts** : AU-4.6 vu en partie ; AU-4.2c vu en partie.
+
+## E17 · AU-2.4 · Troisième rôle
+- Einsatzleiter (A, 1440), Unterkunft : « Kein Recht auf dieses Innere. » : fermé, mais sans dire qui y a droit. Rôle Unterkunft : mêmes gestes que la Geschäftsführung. Mitarbeiter (B) : pas de Planspiel, donc aucun lit à toucher.
+
+## V2 · AU-11.3 · La ville au repos, version B
+- Toujours 99 à 100 % de travail, dont 67 à 95 % en calcul des styles, à 1440 et 390, sans rien toucher, **même animations CSS coupées** (le 9 % de V1 ne se retrouve pas). App du Mitarbeiter : 1 %.
+- Environ 9 images par seconde ; à chaque image, l'app déplace les points `circle.licht` et les objets `g.fx-ding`, aussi quand un bâtiment couvre la ville. Les cacher ne suffit pas, et couper une à une 14 des 18 feuilles du Planspiel non plus : la cause exacte n'est pas trouvée.
