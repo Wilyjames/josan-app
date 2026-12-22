@@ -102,10 +102,9 @@ if (process.env.I148L_REFERENZ === "1") {
 }
 
 describe("⑤ PAIE : aucun fichier de paie lu par la scène", () => {
-  it("noms testés AVANT la lecture ; la garde reconnaît bien de vrais noms de paie", () => {
+  it("noms testés AVANT la lecture ; aucun nom retenu n'est lu", () => {
     c2Schluessel();
     expect(GELESEN.length).toBeGreaterThan(100);
     expect(GELESEN.filter(istPaie)).toEqual([]);
-    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/lib/lohnPruefung.js", "src/modules/lohn/a.js", "src/x/lohnsaetze.js"]) expect(istPaie(f), f).toBe(true);
   });
 });

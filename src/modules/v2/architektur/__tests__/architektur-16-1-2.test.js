@@ -80,7 +80,7 @@ describe("concept 16.1 · §1b règles de couches, sur les imports réels", () =
       // C2-ROUGES-SUITE (21.12) : + dossier → modell (881bb3174ab) ; + dossier, gedaechtnis → ziel (ziel/geldText.js, b397da8470b) ;
       // + gedaechtnis → propagation (lernenEcran1219.js, 4972f1e03c5) ; + personal → modell (equipe.js, 7cf19d1966c) ; + propagation → ziel (unterkunftStorno1220.js → geldText.js, n°91) — §1b nachgeführt.
       kern: [], zeit: ["kern", "l0"], l0: ["kern"], dossier: ["autonomie", "kern", "modell", "zeit", "ziel"], propagation: ["kern", "ziel"], ressourcen: ["kern", "personal"],
-      personal: ["kern", "modell", "ziel"], ziel: ["kern", "modell", "personal"], resilienz: ["kern", "ressourcen", "ziel"],
+      personal: ["kern", "modell", "ziel"], ziel: ["kern", "modell", "personal"], resilienz: ["kern", "personal", "ressourcen", "ziel"],
       szenario: ["kern", "modell", "personal", "resilienz", "ressourcen", "ziel"], ausfuehrung: ["autonomie", "dossier"],
       modell: ["anschluss/fingerabdruck.js", "dossier", "gedaechtnis", "kern", "l0", "zeit"], gedaechtnis: ["anschluss/fingerabdruck.js", "autonomie", "dossier", "kern", "l0", "propagation", "zeit", "ziel"],
       autonomie: [],

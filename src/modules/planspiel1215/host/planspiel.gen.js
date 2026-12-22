@@ -84,6 +84,7 @@ window.PlanspielAdapter = (() => {
   const ALT = () => { const s = window.PL_APP && window.PL_APP.ohneAlt; return s && typeof s.has === "function" ? s : null; };
   const istAlt = (s, id) => s.has(String(id == null ? "" : id).replace(/^(abl|kette)\./, "").split("#")[0]);
   const ohneAlt = (liste, idVon) => { const s = ALT(); return s && Array.isArray(liste) ? liste.filter((x) => !istAlt(s, idVon(x))) : liste; };
+  const mitSpiel = (l) => { const S = window.PL_APP && typeof window.PL_APP.spielAblaeufe === "function" ? window.PL_APP.spielAblaeufe() : null; return Array.isArray(S) && S.length ? [...(l || []), ...S] : l; };   // T5 TROUS 22.12
   const ratOhneAlt = (r) => { const s = ALT(); if (!s || !r || !r.tabelle) return r; return { ...r, tabelle: Object.fromEntries(Object.entries(r.tabelle).map(([g, ids]) => [g, (ids || []).filter((a) => !istAlt(s, a))])) }; };
 
   // — Korrekturen : état des 15 corrections, tel que REPRISE-COORDINATION-1215 §5 le donne (base reprise/train-1215).
@@ -153,7 +154,7 @@ window.PlanspielAdapter = (() => {
     zaehler: () => (OHNE() ? null : L().zaehler),
     profile: () => L().profile,
     funktionen: () => L().funktionen,
-    ablaeufe: () => ohneAlt(L().ablaeufe, (a) => a && a.id),
+    ablaeufe: () => ohneAlt(mitSpiel(L().ablaeufe), (a) => a && !a.katalog1217 && a.id),   // T5 TROUS 22.12 (planspiel:t5_ablaeufe_spiel_1222 ; AUS : spielAblaeufe absent, mitSpiel rend la liste d'hier) : le catalogue 1217 pour le lecteur d'histoires (ses alias v1 ne sont pas retirés)
     signale: () => L().signale,
     starter: () => ohneAlt(L().starter, (x) => x && x.ablauf),
     module: () => L().module,
@@ -14746,10 +14747,11 @@ window.PL = (() => {
       bahnhoefe: [...new Set([...A.kette().glieder.filter((g) => g.profil === p).map((g) => g.nr), ...(st ? [...(st.glieder || []), ...(st.glied ? [st.glied] : [])].map(gliedNr).filter(Boolean) : [])])].sort((x, y) => x - y), funktionen: fn, schritte, ablaeufe: [...new Set(schritte.map((s) => s.ablauf))], signale, bedingungen: bed, vertretung: VERTRETUNG[p] || null };
   }
   // où passe un Ablauf : la suite des profils (une fonction sans Abteilung = pas de lieu)
-  function ablaufWeg(a) { return a.schritte.map((s) => { const p = s.p !== undefined ? s.p : abtVon(s.f), ps = s.ps || (p ? [p] : []); return { nr: s.nr, f: s.f, p, ps, teile: s.teile || null, titel: s.titel || null, offen: s.offen || null, ort: p && ORT.has(`prof.${p}`) ? `prof.${p}` : null, frist: s.frist, lohn: p === "lohn" }; }); }
-  const ablaufName = (id) => { const r = roh(`abl.${id}`); return r && r.name ? klarRoh(r.name) : menschlich(id); };
+  function ablaufWeg(a) { return a.schritte.map((s) => { const p = s.p !== undefined ? s.p : abtVon(s.f), ps = s.ps || (p ? [p] : []); return { nr: s.nr, f: s.f, p, ps, teile: s.teile || null, titel: s.titel || null, offen: s.offen || null, ort: s.ort !== undefined ? s.ort : p && ORT.has(`prof.${p}`) ? `prof.${p}` : null, frist: s.frist, lohn: p === "lohn" }; }); }   // T5 TROUS 22.12 : un lieu explicite (pas fait par l'app) ; les Modelle v1 n'en ont pas
+  const spielAbl = (id) => { try { return window.PL_APP && typeof window.PL_APP.spielAblauf === "function" ? window.PL_APP.spielAblauf(id) : null; } catch (e) { return null; } };   // T5 TROUS 22.12 (planspiel:t5_ablaeufe_spiel_1222 ; AUS : null)
+  const ablaufName = (id) => { const r = roh(`abl.${id}`); if (r && r.name) return klarRoh(r.name); const k = spielAbl(id); return k && k.name ? k.name : menschlich(id); };
   const ablaufKurz = (id) => ablaufName(id).replace(/ \((?:Ergänzung zur Kette|Ergänzung)\)$/, "");
-  const ablaufTexte = (id) => klarRoh(fakt(roh(`abl.${id}`), "Schritte") || "").split(" · ").map((x) => x.trim().replace(/^\d+\.\s*/, ""));
+  const ablaufTexte = (id) => { const t = fakt(roh(`abl.${id}`), "Schritte"); const k = t ? null : spielAbl(id); return k ? k.texte : klarRoh(t || "").split(" · ").map((x) => x.trim().replace(/^\d+\.\s*/, "")); };
   const funktionName = (id) => { const r = roh(`fn.${id}`); return r && r.name ? r.name.replace(/^Funktion\s+/, "") : menschlich(id); };
   const signalName = (typ) => (GEN.namen && GEN.namen.signale && GEN.namen.signale[typ]) || WORT.get(typ) || menschlich(typ);
   // le dictionnaire : chaque code → le nom que l'app lui donne (rien n'est inventé ; sans nom dans l'app, le code est écrit en mots)
@@ -15239,7 +15241,7 @@ window.PL_KORREKTUR = (() => {
       // dans l'app : la valeur RÉELLE de la Zwilling-Steuerung (window.PL_APP.werte, lue au serveur) remplace celle du code
       { const LV = window.PL_APP && window.PL_APP.werte; if (LV && Object.prototype.hasOwnProperty.call(LV, e.k) && LV[e.k] != null) { e.s = LV[e.k]; e.live = true; const H = LV.herkunft; if (H && typeof H === "object" && typeof H[e.k] === "string") e.herkunft = H[e.k]; }   /* C2-PS-EING 1b (planspiel:eingestellt_1221) : Standard / Automatisch / Manuell ; AUS : LV.herkunft absent */ else if (window.PL_APP && LV && LV.herkunft && roh.s != null) { e.s = roh.s; e.live = true; e.herkunft = "Standard"; }   /* 1b-2 (clé AN) : lu mais jamais réglé → la valeur du code (relevé stell-bauen), origine « Standard » ; lecture ratée : « nicht gelesen » */ else if (window.PL_APP) { e.s = null; e.live = false; } }   // dans l'app : une valeur non lue = « nicht gelesen », jamais la valeur de la maquette
       const kn = /^korr\.(\d+)$/.exec(e.k); if (kn && KORR_PROD[kn[1]]) { e.art = "sperre"; e.prog = true; e.s = true; e.reg = [`Geliefert und in der Produktion eingeschaltet (${KORR_PROD[kn[1]]}).`]; }
-      const pk = PROD_SCHLUESSEL[e.k]; if (pk) { const z = (PL.schluessel(pk) || [])[0]; e.s = z && z.z ? z.z === "an" || z.z === "ein" : null; e.prod = pk; }
+      const pk = PROD_SCHLUESSEL[e.k]; if (pk && !(e.live && window.PL_APP && window.PL_APP.spielAblaeufe)) {   /* T5 TROUS 22.12 (planspiel:t5_ablaeufe_spiel_1222) : la valeur lue de l'app gagne sur le relevé figé des clés ; AUS : le relevé, comme hier */ const z = (PL.schluessel(pk) || [])[0]; e.s = z && z.z ? z.z === "an" || z.z === "ein" : null; e.prod = pk; }
       return e; });
     NACH_ORT = new Map(); NACH_K = new Map(); STELL.forEach((e) => { NACH_K.set(e.k, e); e.orte.forEach((o) => { if (!NACH_ORT.has(o)) NACH_ORT.set(o, []); NACH_ORT.get(o).push(e); }); });
     return STELL;
@@ -16812,7 +16814,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
   const info = (id) => PL.info(id), nm = (id) => PL.name(id);
   const da = (l) => [...new Set((l || []).filter((x) => x && PL.gibt(x)))];
   const ablauf = (aid) => A.ablaeufe().find((x) => x.id === aid) || null;
-  const lohnAblauf = (a) => /lohn/.test(a.id) || a.schritte.every((s) => PL.abtVon(s.f) === "lohn");
+  const lohnAblauf = (a) => a.lohn === true || /lohn/.test(a.id) || a.schritte.every((s) => PL.abtVon(s.f) === "lohn");   // T5 TROUS 22.12 : a.lohn posé par le catalogue 1217 (bereich lohn) ; les Modelle v1 ne le portent pas
   const sig = (a, b, o) => { const x = K.ortVon(a), y = K.ortVon(b || "zw.tuerme"); if (x && y && x !== y) K.fxSignal(a, b || "zw.tuerme", o); };
   const liste = (l, max) => `${l.slice(0, max).join(" · ")}${l.length > max ? ` und ${l.length - max} weitere` : ""}`;
 
@@ -16868,14 +16870,14 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
     const name = PL.ablaufName(aid), texte = PL.ablaufTexte(aid), weg = PL.ablaufWeg(a), aus = ausloeser(), out = []; let vor = null;
     if (lohnAblauf(a)) return [{ titel: name, text: "Dieser Ablauf gehört zur Lohnbuchhaltung. Er bleibt außen: sichtbar, aber nie gespielt.", licht: ["prof.lohn"], grau: true, nur: nurIdx, fx: () => {} }];
     weg.forEach((s, n) => {
-      const roh = texte[n] || "", m = /^(.*?)\s*\((\d+) WT\):\s*(.*)$/.exec(roh), was = (m ? m[3] : roh).replace(/\.$/, ""), fname = PL.funktionName(s.f), fr = `${s.frist} ${s.frist === 1 ? "Werktag" : "Werktage"}`;
+      const roh = texte[n] || "", m = /^(.*?)\s*\((\d+) WT\):\s*(.*)$/.exec(roh), was = (m ? m[3] : roh).replace(/\.$/, ""), fname = s.f == null && s.titel ? s.titel : PL.funktionName(s.f), fr = s.frist == null ? "nicht gelesen" : `${s.frist} ${s.frist === 1 ? "Werktag" : "Werktage"}`;   /* T5 TROUS 22.12 : le catalogue 1217 ne donne ni Funktion ni Frist (les Modelle v1 les donnent toujours) */
       const meldet = aus.filter((d) => d.wirkung === "meldet" && d.nach === aid && d.nr === s.nr && !(d.schutz || []).includes("paie")), startet = aus.filter((d) => d.quelle === "schritt" && d.typ === `${aid}#${s.nr}` && d.wirkung === "startet" && ablauf(d.nach));
       const zus = `${meldet.length ? ` Erledigt erkennt die App selbst: ${meldet.map((d) => `„${faktName(d)}“`).join(", ")}.` : ""}${startet.length ? ` Dieser Schritt kann auch starten: ${startet.map((d) => `„${PL.ablaufName(d.nach)}“${d.wenn ? ` (wenn: ${wennKlar(d.wenn)})` : ""}`).join(", ")}.` : ""}`;
       if (s.lohn) { out.push({ titel: `Schritt ${s.nr} · Lohnbuchhaltung`, text: "Dieser Schritt gehört zur Lohnbuchhaltung. Lohn bleibt außen: nur sichtbar, nie gespielt.", licht: ["prof.lohn"], grau: true, nur: nurIdx, fx: () => {} }); return; }
       if (!s.ort) { out.push({ titel: `Schritt ${s.nr} · ${fname}`, text: `${was || fname}. Diese Funktion gehört noch zu keinem Profil: das Dossier hat hier keinen Halt.`, licht: vor ? [vor] : ["netz"], gestrichelt: true, nur: nurIdx, fx: () => {} }); return; }
       const von = vor; vor = s.ort;
       const ziele = startet.map((d) => { const w = PL.ablaufWeg(ablauf(d.nach)).find((x) => x.ort); return w ? w.ort : null; }).filter(Boolean);
-      out.push({ titel: `Schritt ${s.nr} · ${pn(s.p)}`, text: `${was || fname}. Frist: ${fr}.${zus}`, licht: [s.ort, ...ziele], ziel: s.ort, nur: nurIdx,
+      out.push({ titel: `Schritt ${s.nr} · ${s.p ? pn(s.p) : "Der Zwilling (App)"}`, text: `${was || fname}. Frist: ${fr}.${zus}`, licht: [s.ort, ...ziele], ziel: s.ort, nur: nurIdx,
         folge: startet.map((d) => ({ spiel: `abl:${d.nach}`, name: PL.ablaufName(d.nach) })), fx: () => { K.fxZug(von, s.ort); K.fxFrist(s.ort, `Frist · ${fr}`); ziele.forEach((z, i) => sig(s.ort, z, { spaeter: 0.5 + i * 0.3 })); } });
     });
     const fw = aus.filter((d) => d.quelle === "ende" && d.typ === aid && d.wirkung === "startet" && ablauf(d.nach) && !(d.schutz || []).includes("paie")), r = M.erkennen({ quelle: "ende", typ: aid }), ids = new Set(((r && r.vorschlaege) || []).map((v) => v.draht)), folg = r ? fw.filter((d) => ids.has(d.id)) : fw;

@@ -50,7 +50,7 @@ describe("V8 · ① le socle généré", () => {
       expect(reicht(b, a), `boucle ${a}→${b}`).toBe(false);
       expect(ENDE_V8[a] ?? ENDE[a]).toBe(BY.get(a).schritte[BY.get(a).schritte.length - 1].geste);
     }
-    expect(Object.keys(KETTENENDE).length).toBe(134);
+    expect(Object.keys(KETTENENDE).length).toBe(139); // C2-ROUGES p14 (22.12.2026) : D1 réassemblé (488 gestes) — 134 + 5 fins de chaîne (les 5 Abläufe nouveaux, sans suite)
     for (const [a, d] of Object.entries(KETTENENDE)) {
       expect(LUECKEN.some((e) => e.art.startsWith("E4") && e.ablauf === a && e.domaene === d), a).toBe(true);
       expect((BY.get(a).weiter || []).filter((w) => BY.has(w) && w !== a)).toEqual([]);

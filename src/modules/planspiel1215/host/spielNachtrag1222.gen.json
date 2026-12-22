@@ -1,0 +1,902 @@
+{
+ "_quelle": "GÉNÉRÉ par scripts/planspiel-t5-trous-1222/nachtrag-bauen.mjs (KATALOG.json alt[], daten.json listen.ablaeufe, fiche.gen.json) — ne pas modifier à la main.",
+ "zahl": 13,
+ "ausgenommen": {},
+ "fehlt": {
+  "inventur": "kein Modell v1 in daten.json"
+ },
+ "ablaeufe": [
+  {
+   "id": "T5N.altfall_klaerung",
+   "ersetzt": "altfall_klaerung",
+   "name": "Altfall: Klärung eines offenen Altfalls",
+   "satz": "Kein Auslöser startet ihn: nur von Hand.",
+   "grund": "aucun geste métier : modèle du Netz seulement (ancre anker.js:69, départ à la main QE9 zwillingVerteilungNetz.js:26, proposition F24 drahtVorschlaege.js:267, étiquettes katalog.js:197, semis SQL).",
+   "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
+   "schritte": [
+    {
+     "nr": 1,
+     "f": "projekt_altlasten_steuer",
+     "p": "projektmanager",
+     "ps": [
+      "projektmanager"
+     ],
+     "titel": "Altfälle-Liste führen und nachverfolgen: Altfall aufnehmen, Unterlagen sammeln und Ursache klären",
+     "frist": 5,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 2,
+     "f": "projekt_altlasten_steuer",
+     "p": "projektmanager",
+     "ps": [
+      "projektmanager"
+     ],
+     "titel": "Erarbeitung und Umsetzung von Lösungsmaßnahmen: Lösung der Geschäftsführung zur Entscheidung vorlegen",
+     "frist": 5,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 3,
+     "f": "projekt_altlasten_steuer",
+     "p": "projektmanager",
+     "ps": [
+      "projektmanager"
+     ],
+     "titel": "Erarbeitung und Umsetzung von Lösungsmaßnahmen: beschlossene Maßnahme umsetzen und Altfall abschließen",
+     "frist": 10,
+     "teile": null,
+     "geste": "nicht gelesen"
+    }
+   ]
+  },
+  {
+   "id": "T5N.auslagen",
+   "ersetzt": "auslagen",
+   "name": "Auslagenerstattung eines Mitarbeiters",
+   "satz": "In der App gibt es keine Antragsart „Auslagen“: der Auslöser S11 hat keinen Sender, der Ablauf startet nur von Hand. Auslagen werden heute außerhalb der App erfasst.",
+   "grund": "aucun code de l'app ne porte une Auslage/Erstattung de Mitarbeiter : git grep -i \"auslage|erstatt|spesen\" sur src/ (hors paie) ne trouve aucun Antrag ni écran ; les Anträge connus sont vorschuss, tausch, urlaub (src/modules/antraege/aktionen.js:33)",
+   "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
+   "schritte": [
+    {
+     "nr": 1,
+     "f": "verwaltung",
+     "p": "verwaltung",
+     "ps": [
+      "verwaltung"
+     ],
+     "titel": "Antrag und Beleg des Mitarbeiters aufnehmen",
+     "frist": 1,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 2,
+     "f": "einsatzleitung",
+     "p": "einsatzleiter",
+     "ps": [
+      "einsatzleiter"
+     ],
+     "titel": "Auslage dem Einsatz zuordnen und bestätigen",
+     "frist": 2,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 3,
+     "f": "personal_lohn",
+     "p": "lohn",
+     "ps": [
+      "lohn"
+     ],
+     "titel": "Auslagenerstattung prüfen und mit der Lohnabrechnung erstatten",
+     "frist": 3,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 4,
+     "f": "bilanz_eingang",
+     "p": "verwaltung",
+     "ps": [
+      "verwaltung"
+     ],
+     "titel": "Beleg in Lexoffice zuordnen",
+     "frist": 2,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 5,
+     "f": "buchhaltung",
+     "p": "master",
+     "ps": [
+      "master"
+     ],
+     "titel": "Zahlung erfassen",
+     "frist": 2,
+     "teile": null,
+     "geste": "nicht gelesen"
+    }
+   ]
+  },
+  {
+   "id": "T5N.ausschreibung_angebot",
+   "ersetzt": "ausschreibung_angebot",
+   "name": "Ausschreibung: von der Bekanntmachung bis zur Angebotsabgabe",
+   "satz": "Kein Auslöser startet ihn: nur von Hand.",
+   "grund": "aucun geste métier : ni écran ni écriture d'Ausschreibung ; il ne vit que comme modèle du Netz (ancre src/modules/zwillingRegler/anker.js:73, départ à la main QE7 src/modules/tagesbericht/zwillingVerteilungNetz.js:24, EXTRA_ABLAEUFE zwillingLernenKomplett.js:42, semis et Schutz SQL, étiquettes kata…",
+   "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
+   "schritte": [
+    {
+     "nr": 1,
+     "f": "ausschreibung_qm",
+     "p": "projektmanager",
+     "ps": [
+      "projektmanager"
+     ],
+     "titel": "Vergabeportale und Ausschreibungen sichten: Vergabeunterlagen anfordern, Fristen erfassen, Teilnahme vorschlagen",
+     "frist": 2,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 2,
+     "f": "rechnungswesen",
+     "p": "projektmanager",
+     "ps": [
+      "projektmanager",
+      "einsatzleiter",
+      "fuhrpark"
+     ],
+     "titel": "Machbarkeit neuer Aufträge prüfen (Personal, Fahrzeuge, Zeitraum der Ausschreibung)",
+     "frist": 3,
+     "teile": [
+      {
+       "p": "projektmanager",
+       "titel": "Machbarkeit: Zeitraum und Kalkulation",
+       "frist": 3
+      },
+      {
+       "p": "einsatzleiter",
+       "titel": "Machbarkeit: Personal",
+       "frist": 3
+      },
+      {
+       "p": "fuhrpark",
+       "titel": "Machbarkeit: Fahrzeuge",
+       "frist": 3
+      }
+     ],
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 3,
+     "f": "sicherung",
+     "p": "einsatzleiter",
+     "ps": [
+      "einsatzleiter"
+     ],
+     "titel": "Sicherungspläne erstellen: Sicherungskonzept für das Angebot skizzieren",
+     "frist": 3,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 4,
+     "f": "rechnungswesen",
+     "p": "projektmanager",
+     "ps": [
+      "projektmanager"
+     ],
+     "titel": "Angebot erstellen: Leistungsverzeichnis kalkulieren und Preise festlegen",
+     "frist": 3,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 5,
+     "f": "ausschreibung_qm",
+     "p": "qm",
+     "ps": [
+      "qm"
+     ],
+     "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Nachweise beifügen, zur Freigabe vorlegen",
+     "frist": 2,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 6,
+     "f": "ausschreibung_qm",
+     "p": "projektmanager",
+     "ps": [
+      "projektmanager"
+     ],
+     "titel": "Angebotsunterlagen zusammenstellen und Abgabefristen überwachen: Angebot nach Freigabe der GF fristgerecht abgeben",
+     "frist": 1,
+     "teile": null,
+     "geste": "nicht gelesen"
+    }
+   ]
+  },
+  {
+   "id": "T5N.eingangsrechnung",
+   "ersetzt": "eingangsrechnung",
+   "name": "Eingangsrechnung bis Zahlung",
+   "satz": null,
+   "grund": "aucun geste : répartition V2 seulement",
+   "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
+   "schritte": [
+    {
+     "nr": 1,
+     "f": "bilanz_eingang",
+     "p": "verwaltung",
+     "ps": [
+      "verwaltung"
+     ],
+     "titel": "Rechnungsprüfung, Eingangsrechnung in Lexoffice zuordnen und Partner pflegen",
+     "frist": 2,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 2,
+     "f": "steuer",
+     "p": "verwaltung",
+     "ps": [
+      "verwaltung"
+     ],
+     "titel": "Rechnungsprüfung und Angaben in der Eingangsrechnungs-Übersicht",
+     "frist": 2,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 3,
+     "f": "buchhaltung",
+     "p": "master",
+     "ps": [
+      "master"
+     ],
+     "titel": "Zahlung in der Eingangs- und Ausgangsrechnungs-Tabelle erfassen",
+     "frist": 2,
+     "teile": null,
+     "geste": "nicht gelesen"
+    }
+   ]
+  },
+  {
+   "id": "T5N.jahresabschluss",
+   "ersetzt": "jahresabschluss",
+   "name": "Jahresabschluss und Bilanz",
+   "satz": null,
+   "grund": "aucun geste : thème de démonstration (tagesbericht/demo.js:103) et répartition V2/V3",
+   "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
+   "schritte": [
+    {
+     "nr": 1,
+     "f": "material_logistik",
+     "p": "material",
+     "ps": [
+      "material"
+     ],
+     "titel": "Inventur: Lagerbestand erfassen",
+     "frist": 5,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 2,
+     "f": "lager_fuhrpark",
+     "p": "fuhrpark",
+     "ps": [
+      "fuhrpark"
+     ],
+     "titel": "Inventur: Fahrzeuge und Anlagen erfassen",
+     "frist": 5,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 3,
+     "f": "bilanz_eingang",
+     "p": "verwaltung",
+     "ps": [
+      "verwaltung"
+     ],
+     "titel": "Bilanz – Vorbereitung: Inventarliste und Unterlagen",
+     "frist": 10,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 4,
+     "f": "buchhaltung",
+     "p": "master",
+     "ps": [
+      "master"
+     ],
+     "titel": "Konten abstimmen und offene Posten klären (Steuerberater)",
+     "frist": 10,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 5,
+     "f": "steuer",
+     "p": "verwaltung",
+     "ps": [
+      "verwaltung"
+     ],
+     "titel": "Bilanz vorbereiten und mit dem Steuerberater abgeben (Jahresabschluss)",
+     "frist": 15,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 6,
+     "f": "projekt_altlasten_steuer",
+     "p": "projektmanager",
+     "ps": [
+      "projektmanager"
+     ],
+     "titel": "Koordination der Umsatzsteuer, Körperschaftsteuer und Gewerbesteuer: Jahreserklärungen mit dem Steuerberater abstimmen",
+     "frist": 10,
+     "teile": null,
+     "geste": "nicht gelesen"
+    }
+   ]
+  },
+  {
+   "id": "T5N.projekt_wochenstatus",
+   "ersetzt": "projekt_wochenstatus",
+   "name": "Großprojekt: Wochenstand und Steuerung",
+   "satz": null,
+   "grund": "aucun geste métier : modèle du Netz seulement (ancre anker.js:99, propositions S99/F23 drahtVorschlaege.js:264-266, étiquettes katalog.js:198, semis SQL) ; le Soll/Ist projet vit dans projekte.ablauf.lvVerbrauchAlarm.",
+   "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
+   "schritte": [
+    {
+     "nr": 1,
+     "f": "projekt_altlasten_steuer",
+     "p": "projektmanager",
+     "ps": [
+      "projektmanager",
+      "einsatzleiter"
+     ],
+     "titel": "Koordination und Überwachung der Projektabwicklung: Wochenstand erheben (Termine, Mengen, offene Punkte)",
+     "frist": 2,
+     "teile": [
+      {
+       "p": "projektmanager",
+       "titel": "Wochenstand erheben",
+       "frist": 2
+      },
+      {
+       "p": "einsatzleiter",
+       "titel": "Termine und Mengen der Baustelle liefern",
+       "frist": 2
+      }
+     ],
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 2,
+     "f": "rechnungswesen",
+     "p": "projektmanager",
+     "ps": [
+      "projektmanager"
+     ],
+     "titel": "Projekt-Budget und Soll/Ist pflegen: Stand des Projekts liefern",
+     "frist": 2,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 3,
+     "f": "projekt_altlasten_steuer",
+     "p": "projektmanager",
+     "ps": [
+      "projektmanager"
+     ],
+     "titel": "Projekt-Statusbericht an die Geschäftsführung: Risiken und mögliche Nachträge benennen",
+     "frist": 1,
+     "teile": null,
+     "geste": "nicht gelesen"
+    }
+   ]
+  },
+  {
+   "id": "T5N.prozess_verbesserung",
+   "ersetzt": "prozess_verbesserung",
+   "name": "Prozess verbessern (App, Tabellen, Vorlagen)",
+   "satz": null,
+   "grund": "aucun geste : cible F24 de drahtVorschlaege.js et répartition V2 seulement",
+   "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
+   "schritte": [
+    {
+     "nr": 1,
+     "f": "qm",
+     "p": "qm",
+     "ps": [
+      "qm"
+     ],
+     "titel": "Prozessautomatisierung: Verbesserung beschreiben",
+     "frist": 3,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 2,
+     "f": "buchhaltung",
+     "p": "master",
+     "ps": [
+      "master"
+     ],
+     "titel": "Optimierung der App und der Excel-Tabellen umsetzen (Verwaltungs-Cockpit)",
+     "frist": 5,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 3,
+     "f": "qm",
+     "p": "qm",
+     "ps": [
+      "qm"
+     ],
+     "titel": "QM-Freigabe der Vorlagen, neuen Ablauf einführen und alle Beteiligten schulen",
+     "frist": 3,
+     "teile": null,
+     "geste": "nicht gelesen"
+    }
+   ]
+  },
+  {
+   "id": "T5N.qm_jahresbewertung",
+   "ersetzt": "qm_jahresbewertung",
+   "name": "QM-Jahresbewertung: Kennzahlen, Qualitätsziele und Maßnahmen",
+   "satz": null,
+   "grund": "aucun geste : proposition E2 (drahtVorschlaege.js) et répartition V2 seulement",
+   "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
+   "schritte": [
+    {
+     "nr": 1,
+     "f": "ausschreibung_qm",
+     "p": "qm",
+     "ps": [
+      "qm"
+     ],
+     "titel": "Jährliche QM-Bewertung (Management-Review): Kennzahlen sammeln (Nichtkonformitäten, Audits, Reklamationen)",
+     "frist": 10,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 2,
+     "f": "qm",
+     "p": "qm",
+     "ps": [
+      "qm"
+     ],
+     "titel": "Nichtkonformitäten bewerten und Maßnahmen verfolgen: Jahresauswertung und offene Maßnahmen liefern",
+     "frist": 5,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 3,
+     "f": "ausschreibung_qm",
+     "p": "qm",
+     "ps": [
+      "qm"
+     ],
+     "titel": "Umsetzung von Qualitätsverbesserungsmaßnahmen: Ziele und Maßnahmen der Geschäftsführung vorschlagen",
+     "frist": 5,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 4,
+     "f": "qm",
+     "p": "qm",
+     "ps": [
+      "qm"
+     ],
+     "titel": "QM-Freigabe der Vorlagen: beschlossene Änderungen freigeben und Beteiligte informieren",
+     "frist": 3,
+     "teile": null,
+     "geste": "nicht gelesen"
+    }
+   ]
+  },
+  {
+   "id": "T5N.rechnung_verfolgung",
+   "ersetzt": "rechnung_verfolgung",
+   "name": "Offene Ausgangsrechnung: Verfolgung und Mahnung",
+   "satz": null,
+   "grund": "aucun geste : aucune relance d'Ausgangsrechnung dans l'app (EXTRA_ABLAEUFE, répartition V2/V3)",
+   "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
+   "schritte": [
+    {
+     "nr": 1,
+     "f": "buchhaltung",
+     "p": "master",
+     "ps": [
+      "master"
+     ],
+     "titel": "Verfolgung Ausgangsrechnungen: offene Posten feststellen",
+     "frist": 1,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 2,
+     "f": "rechnungswesen",
+     "p": "projektmanager",
+     "ps": [
+      "projektmanager"
+     ],
+     "titel": "Ansprechpartner: Kunden wegen der offenen Rechnung kontaktieren",
+     "frist": 2,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 3,
+     "f": "ln_ausgang",
+     "p": "lnb",
+     "ps": [
+      "lnb",
+      "einsatzleiter"
+     ],
+     "titel": "Brücke Einsatzleitung–Rechnungswesen: fehlende LN oder Unterschrift nachreichen",
+     "frist": 2,
+     "teile": [
+      {
+       "p": "lnb",
+       "titel": "Fehlende LN nachreichen",
+       "frist": 2
+      },
+      {
+       "p": "einsatzleiter",
+       "titel": "Fehlende Unterschrift der Baustelle einholen",
+       "frist": 2
+      }
+     ],
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 4,
+     "f": "buchhaltung",
+     "p": "master",
+     "ps": [
+      "master"
+     ],
+     "titel": "Zahlung erfassen oder Mahnung vorbereiten und berichten",
+     "frist": 5,
+     "teile": null,
+     "geste": "nicht gelesen"
+    }
+   ]
+  },
+  {
+   "id": "T5N.steuer_finanzamt",
+   "ersetzt": "steuer_finanzamt",
+   "name": "Schreiben oder Bescheid des Finanzamts: Prüfung bis Erledigung",
+   "satz": "Kein Auslöser startet ihn: nur von Hand.",
+   "grund": "aucun geste : répartition V2/V3 seulement",
+   "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
+   "schritte": [
+    {
+     "nr": 1,
+     "f": "projekt_altlasten_steuer",
+     "p": "projektmanager",
+     "ps": [
+      "projektmanager"
+     ],
+     "titel": "Steuerbescheide prüfen und Einspruchsfristen überwachen: Schreiben des Finanzamts aufnehmen, Frist erfassen",
+     "frist": 1,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 2,
+     "f": "buchhaltung",
+     "p": "master",
+     "ps": [
+      "master"
+     ],
+     "titel": "Steuerberater — allgemeine Fragen: Buchungsunterlagen zum Bescheid bereitstellen",
+     "frist": 3,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 3,
+     "f": "projekt_altlasten_steuer",
+     "p": "projektmanager",
+     "ps": [
+      "projektmanager"
+     ],
+     "titel": "Steuerangelegenheiten – Kommunikation mit Finanzamt und Steuerberater: Bescheid prüfen, Vorschlag an die GF",
+     "frist": 5,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 4,
+     "f": "projekt_altlasten_steuer",
+     "p": "projektmanager",
+     "ps": [
+      "projektmanager"
+     ],
+     "titel": "Steuerbescheide prüfen und Einspruchsfristen überwachen: Entscheidung umsetzen (Einspruch oder Zahlung)",
+     "frist": 3,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 5,
+     "f": "buchhaltung",
+     "p": "master",
+     "ps": [
+      "master"
+     ],
+     "titel": "Kontoführung: Steuerzahlung erfassen und abgleichen",
+     "frist": 2,
+     "teile": null,
+     "geste": "nicht gelesen"
+    }
+   ]
+  },
+  {
+   "id": "T5N.storno_ausgangsrechnung",
+   "ersetzt": "storno_ausgangsrechnung",
+   "name": "Storno einer Ausgangsrechnung",
+   "satz": null,
+   "grund": "aucun geste : répartition V2 seulement",
+   "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
+   "schritte": [
+    {
+     "nr": 1,
+     "f": "rechnungswesen",
+     "p": "projektmanager",
+     "ps": [
+      "projektmanager"
+     ],
+     "titel": "Storno prüfen und erstellen",
+     "frist": 1,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 2,
+     "f": "rechnung_unterkunft",
+     "p": "lnb",
+     "ps": [
+      "lnb"
+     ],
+     "titel": "Bearbeitung Storno in der Ausgangsrechnungs-Tabelle",
+     "frist": 1,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 3,
+     "f": "ln_ausgang",
+     "p": "lnb",
+     "ps": [
+      "lnb",
+      "einsatzleiter"
+     ],
+     "titel": "LN und Einsatztabelle anpassen",
+     "frist": 1,
+     "teile": [
+      {
+       "p": "lnb",
+       "titel": "LN anpassen",
+       "frist": 1
+      },
+      {
+       "p": "einsatzleiter",
+       "titel": "Einsatztabelle anpassen",
+       "frist": 1
+      }
+     ],
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 4,
+     "f": "rechnung_unterkunft",
+     "p": "lnb",
+     "ps": [
+      "lnb",
+      "projektmanager"
+     ],
+     "titel": "Korrigierte Rechnung vorbereiten, schreiben und in der Ausgangsrechnungs-Tabelle eintragen",
+     "frist": 2,
+     "teile": [
+      {
+       "p": "lnb",
+       "titel": "Rechnung vorbereiten: LN und Ausgangsrechnungs-Tabelle",
+       "frist": 2
+      },
+      {
+       "p": "projektmanager",
+       "titel": "Rechnung schreiben und prüfen",
+       "frist": 2
+      }
+     ],
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 5,
+     "f": "buchhaltung",
+     "p": "master",
+     "ps": [
+      "master"
+     ],
+     "titel": "Storno in Lexoffice zuordnen",
+     "frist": 2,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 6,
+     "f": "steuer",
+     "p": "verwaltung",
+     "ps": [
+      "verwaltung"
+     ],
+     "titel": "Steuerberater informieren",
+     "frist": 3,
+     "teile": null,
+     "geste": "nicht gelesen"
+    }
+   ]
+  },
+  {
+   "id": "T5N.strafzettel",
+   "ersetzt": "strafzettel",
+   "name": "Strafzettel bearbeiten",
+   "satz": null,
+   "grund": "aucun geste : le mot n'est qu'un terme d'une liste de mots « Geld » (tagesbericht/rejeuReglage.js:30), et des fichiers de répartition V2/V3",
+   "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
+   "schritte": [
+    {
+     "nr": 1,
+     "f": "verwaltung",
+     "p": "verwaltung",
+     "ps": [
+      "verwaltung"
+     ],
+     "titel": "Strafzettelbrief scannen und erfassen",
+     "frist": 1,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 2,
+     "f": "fuhrpark_uebergabe",
+     "p": "fuhrpark",
+     "ps": [
+      "fuhrpark"
+     ],
+     "titel": "Fahrer zur Tatzeit aus Zuordnung und Protokollen ermitteln",
+     "frist": 2,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 3,
+     "f": "einsatzleitung",
+     "p": "einsatzleiter",
+     "ps": [
+      "einsatzleiter"
+     ],
+     "titel": "Fahrer am Tattag in der Einsatztabelle bestätigen",
+     "frist": 1,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 4,
+     "f": "verwaltung",
+     "p": "verwaltung",
+     "ps": [
+      "verwaltung"
+     ],
+     "titel": "Anhörungsbogen beantworten",
+     "frist": 3,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 5,
+     "f": "personal_lohn",
+     "p": "lohn",
+     "ps": [
+      "lohn"
+     ],
+     "titel": "Lohnabzüge prüfen: Bußgeld erstatten oder abziehen",
+     "frist": 3,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 6,
+     "f": "buchhaltung",
+     "p": "master",
+     "ps": [
+      "master"
+     ],
+     "titel": "Zahlung erfassen",
+     "frist": 2,
+     "teile": null,
+     "geste": "nicht gelesen"
+    }
+   ]
+  },
+  {
+   "id": "T5N.ust_bwa",
+   "ersetzt": "ust_bwa",
+   "name": "Monatliche Umsatzsteuer und BWA",
+   "satz": null,
+   "grund": "aucun geste : répartition V2/V3 seulement",
+   "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
+   "schritte": [
+    {
+     "nr": 1,
+     "f": "tank_ln",
+     "p": "kraftstoff",
+     "ps": [
+      "kraftstoff"
+     ],
+     "titel": "Tankbelege des Monats für Lexoffice bereitstellen",
+     "frist": 2,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 2,
+     "f": "bilanz_eingang",
+     "p": "verwaltung",
+     "ps": [
+      "verwaltung"
+     ],
+     "titel": "Eingangsrechnungen des Monats vollständig zuordnen und Umsatzsteuer-Voranmeldung vorprüfen",
+     "frist": 3,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 3,
+     "f": "buchhaltung",
+     "p": "master",
+     "ps": [
+      "master"
+     ],
+     "titel": "Ausgangsrechnungen des Monats in Lexoffice zuordnen",
+     "frist": 3,
+     "teile": null,
+     "geste": "nicht gelesen"
+    },
+    {
+     "nr": 4,
+     "f": "steuer",
+     "p": "verwaltung",
+     "ps": [
+      "verwaltung"
+     ],
+     "titel": "Prüfung der Umsatzsteuer-Voranmeldung und BWA anfordern",
+     "frist": 3,
+     "teile": null,
+     "geste": "nicht gelesen"
+    }
+   ]
+  }
+ ]
+}
