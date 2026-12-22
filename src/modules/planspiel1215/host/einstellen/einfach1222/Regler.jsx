@@ -70,7 +70,7 @@ export function Wirkung({ w, quelle = true }) {
   if (!w) return <p className="e22-wirkung" role="status">Wirkung wird gerechnet …</p>;
   return (
     <div className="e22-wirkung" data-e22-berechenbar={w.berechenbar ? "" : undefined} role="status">
-      <p>{w.satz}{!w.berechenbar && w.grund ? <span>: {w.grund}</span> : null}</p>
+      {(w.proben || []).some((p) => p.text === w.satz) ? null : <p>{w.satz}{!w.berechenbar && w.grund ? <span>: {w.grund}</span> : null}</p>}
       {(w.proben || []).length ? <dl className="e22-proben">{w.proben.map((p) => <div key={p.zeit} data-e22-probe={p.zeit} data-e22-gemessen={p.gemessen ? "" : undefined}><dt>{p.name}</dt><dd>{p.text}</dd></div>)}</dl> : null}
       {(w.saetze || []).filter((t) => t !== w.satz).slice(0, 4).map((t, i) => <p key={`s${i}`} className="e22-neben">{t}</p>)}
       {(w.andere || []).slice(0, 2).map((a, i) => <p key={i} className="e22-neben">Auch betroffen: {a.text}</p>)}

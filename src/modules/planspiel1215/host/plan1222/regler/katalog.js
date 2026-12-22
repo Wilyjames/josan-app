@@ -134,8 +134,8 @@ const ortVon = (p, ref) => (p === "projekt" ? `proj.${ref}` : p === "kunde" ? `k
 /** Le client d'une Baustelle dans les semaines lues ; null : pas lu, sans client, ou clé fix:frist_kunde_1222 AUS. */
 function kundeVonBaustelle(k, name) {
   if (!fristKundeAn()) return null;
-  if (!k.kunden) k.kunden = new Map((kundenListe(k.q) || []).flatMap((x) => x.baustellen.map((b) => [b, x.kunde])));
-  return k.kunden.get(name) || null;
+  if (!k.kunden) k.kunden = new Map((kundenListe(k.q) || []).flatMap((x) => x.baustellen.map((b) => [b.toLowerCase(), x.kunde])));
+  return k.kunden.get(txt(name).toLowerCase()) || null;
 }
 /** La ligne exacte d'une portée ; null : rien n'est réglé là. */
 const fristZeile = (k, art, element, portee, ref) => liste(k.q.regler && k.q.regler.fristen)

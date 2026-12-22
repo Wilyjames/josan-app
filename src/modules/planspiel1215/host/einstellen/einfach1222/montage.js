@@ -27,7 +27,7 @@ export function lageVon(app) {
 export const einfachGelesen = (app) => { const l = app && app._e22; if (l) l.gelesen(); };
 
 /** L'élément de la fiche ouverte (id du socle : g3, prof.qm, bed.fahrzeug…). */
-const offenerOrt = () => { try { const s = window.PL_SEITE && window.PL_SEITE.stand(); return (s && s.karte) || null; } catch { return null; } };
+const offenerOrt = () => { try { const s = window.PL_SEITE && window.PL_SEITE.stand(), z = s && !s.karte && s.zeile != null ? window.PL.kat()[s.zeile] : null; return (s && s.karte) || (z && z.id ? `kat.${z.id}` : null); } catch { return null; } };   // une ligne du catalogue : « kat.<id> » (distribution, autonomie)
 
 /**
  * La page dans la question « Einstellen », et les réglages du lieu dans l'onglet « Einstellen » d'une fiche. `seite` : le tiroir.

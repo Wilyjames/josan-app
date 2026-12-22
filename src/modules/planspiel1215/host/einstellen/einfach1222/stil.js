@@ -89,16 +89,16 @@ export const E22_CSS = `
 .e22-grund input{min-height:var(--psd-ziel);padding:0 var(--psd-a3);border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);background:var(--psd-grund);color:var(--psd-tinte);font:inherit;font-size:1rem}
 .e22-verlauf>li{display:grid;gap:var(--psd-a1);justify-items:start;padding:var(--psd-a4) 0}
 .e22-verlauf b,.e22-gemessen{color:var(--psd-tinte)}
-.e22-proben{display:grid;gap:var(--psd-a2);margin:var(--psd-a2) 0;padding:var(--psd-a3);border-radius:var(--psd-r-knopf);background:var(--psd-hoch)}
+.e22 .e22-proben{display:grid;gap:var(--psd-a2);margin:var(--psd-a2) 0;padding:var(--psd-a3);border-radius:var(--psd-r-knopf);background:var(--psd-hoch)}
 .e22-proben dt{color:var(--psd-leise);font-size:var(--psd-t-neben);font-weight:600}
-.e22-proben dd{margin:0;color:var(--psd-tinte)}
+.e22 .e22-proben dd{margin:0;color:var(--psd-tinte)}
 .e22-proben>div:not([data-e22-gemessen]) dd{color:var(--psd-leise)}
 .e22-weite{display:flex;flex-wrap:wrap;gap:var(--psd-a2)}
 .e22 .e22-weite button{appearance:none;min-height:var(--psd-ziel);padding:var(--psd-a2) var(--psd-a3);border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);background:var(--psd-grund);color:var(--psd-text);font:inherit;font-size:var(--psd-t-neben);text-align:start;overflow-wrap:anywhere;cursor:pointer}
 .e22 .e22-weite button[aria-pressed="true"]{border-color:var(--psd-wahl);background:var(--psd-wahlfl);color:var(--psd-tinte);font-weight:600}
-.e22-woher{margin-top:0;border-top:0}
+.e22-alle.e22-woher{margin-top:0;border-top:0}
 .e22-regeln{display:grid;gap:var(--psd-a1);font-size:var(--psd-t-neben)}
-.e22-regeln>li{position:relative;padding-inline-start:1.25rem}
+.e22 .e22-regeln>li{position:relative;padding-inline-start:1.25rem}
 .e22-regeln>li::before{content:"–";position:absolute;inset-inline-start:0;color:var(--psd-leise)}
 .e22-regeln>li[data-e22-ok="ja"]::before{content:"✓"}
 .e22-verlauf .psd-knopf{margin-top:var(--psd-a2)}
