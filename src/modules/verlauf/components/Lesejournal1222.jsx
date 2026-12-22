@@ -13,7 +13,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { journalLesen, aufbewahrungSetzen, zeileLesen, personenKarte, dauerWort, ZEITRAEUME, DAUERN } from "../lesejournalZeilen1222.js";
 
 // `start` : vorbelegt (Bank ohne DOM)
-export default function Lesejournal1222({ supabase = appKlient, nav = null, mitarbeiter = null, toast = () => {}, darf = hatRecht("sonder.vollzugriff", (verlaufAkteur() || {}).drole || ""), start = null }) {
+export default function Lesejournal1222({ supabase = appKlient, nav = null, mitarbeiter = null, toast = () => {}, darf = hatRecht("sonder.vollzugriff", (verlaufAkteur() || {}).drole || ""), start = null, wort = (s) => s }) {
   const [tage, setTage] = useState(7);
   const [konto, setKonto] = useState("");
   const [konten, setKonten] = useState([]);   // les comptes déjà vus dans le journal : le filtre n'en invente aucun
@@ -54,7 +54,7 @@ export default function Lesejournal1222({ supabase = appKlient, nav = null, mita
           </JosanWahl>
           <JosanWahl className="inp" aria-label={tt("Konto")} value={konto} onChange={(ev) => setKonto(ev.target.value)}>
             <option value="">{tt("Alle Konten")}</option>
-            {konten.map(([id, w]) => <option key={id} value={id}>{w}</option>)}
+            {konten.map(([id, w]) => <option key={id} value={id}>{wort(w)}</option>)}
           </JosanWahl>
         </div>
         {fehler ? <div className="hint" role="alert">{`${tt("Lesejournal: nicht gelesen.")} ${tt(fehler)}`}</div> : !stand ? <div className="muted">{tt("Lädt …")}</div> : <>
@@ -62,7 +62,7 @@ export default function Lesejournal1222({ supabase = appKlient, nav = null, mita
           {stand.zeilen.length > 0 && <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
             <thead><tr><th>{tt("Zeitpunkt")}</th><th>{tt("Konto")}</th><th>{tt("Geöffnet")}</th></tr></thead>
             <tbody>{stand.zeilen.map((roh, i) => { const z = zeileLesen(roh, { nav, personen }); return (
-              <tr key={i}><td data-lbl={tt("Zeitpunkt")}>{z.zeit}</td><td data-lbl={tt("Konto")} style={{ overflowWrap: "anywhere" }}>{z.wer}</td><td data-lbl={tt("Geöffnet")} style={{ overflowWrap: "anywhere" }}>{tt(z.was)}</td></tr>); })}</tbody>
+              <tr key={i}><td data-lbl={tt("Zeitpunkt")}>{z.zeit}</td><td data-lbl={tt("Konto")} style={{ overflowWrap: "anywhere" }}>{wort(z.wer)}</td><td data-lbl={tt("Geöffnet")} style={{ overflowWrap: "anywhere" }}>{tt(z.was)}</td></tr>); })}</tbody>
           </table></div>}
           {stand.mehr && <div className="muted">{tt("Gezeigt werden die neuesten 200 Einträge. Wähle ein Konto oder einen kürzeren Zeitraum.")}</div>}
           <label className="lbl" style={{ margin: 0 }}>{tt("Aufbewahrung")}{" "}

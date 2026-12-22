@@ -10,7 +10,7 @@ import { verlaufAkteur } from "../../../../../lib/akteurKarte.js";
 import { hatRecht } from "../../../../../lib/rechte.js";
 import { rechteKatalog } from "../../../../../lib/rechteKatalog.js";
 import Lesejournal1222 from "../../../../verlauf/components/Lesejournal1222.jsx";
-import { ORT_CSS } from "./ortCss.js";
+import { ORT_CSS, adresseHalten } from "./ortCss.js";
 
 const navAusKatalog = () => { try { return [["", rechteKatalog().filter((k) => k.art === "ansicht").map((k) => [k.recht.slice(8), String(k.label).replace(/^Menü: /, "")])]]; } catch { return null; } };
 
@@ -24,7 +24,7 @@ export function JournalOrt({ supabase = undefined, darf = hatRecht("sonder.vollz
       <h2>Wer hat was geöffnet</h2>
       {darf ? <>
         {meldung ? <p role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
-        <Lesejournal1222 supabase={supabase === undefined ? appSupabase() : supabase} nav={nav} mitarbeiter={ma} darf start={start} toast={(text, art) => setMeldung({ text, fehler: art === "err" })} />
+        <Lesejournal1222 supabase={supabase === undefined ? appSupabase() : supabase} nav={nav} mitarbeiter={ma} darf start={start} wort={adresseHalten} toast={(text, art) => setMeldung({ text, fehler: art === "err" })} />
       </> : <p>Das Lesejournal liest die Geschäftsführung und der Administrator.</p>}
     </section>
   );

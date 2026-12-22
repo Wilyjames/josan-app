@@ -25,7 +25,7 @@ describe("journal des lectures dans la ville", () => {
     const h = html({ darf: true }); expect(h).toContain("Personalakte: Erika Muster"); expect(h).toContain("22.12.2026, 10:17"); expect(h).toContain("Nie löschen"); expect(h).not.toMatch(/Ansicht [a-z]/); expect(h).not.toMatch(/<select/);
   });
   it("sans le droit : une phrase, aucun compte", () => {
-    akteurLeserSetzen(() => ({ name: "Bank", drole: "verwaltung" })); expect(html()).not.toContain("bank.test"); expect(html()).toContain("Geschäftsführung");
-    akteurLeserSetzen(() => ({ name: "Bank", drole: "chefin" })); expect(html()).toContain("leitung@bank.test");
+    akteurLeserSetzen(() => ({ name: "Bank", drole: "verwaltung" })); expect(html()).not.toContain("leitung@"); expect(html()).toContain("Geschäftsführung");
+    akteurLeserSetzen(() => ({ name: "Bank", drole: "chefin" })); expect(html()).toContain("leitung@bank.\u2060test");
   });
 });
