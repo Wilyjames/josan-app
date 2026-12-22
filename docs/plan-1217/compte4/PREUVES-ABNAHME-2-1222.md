@@ -138,3 +138,9 @@ Base d'essai modifiée pour le cas, puis remise : attestation BÜP expirée pour
 - « Alles zurücksetzen » après deux relectures, 1440 et 390 : 0 bloc, Gesa décochée. À noter : mon clic n'a abouti qu'après 10 s (1440) et 12 s (390), contre 1,5 s sans relecture (390) ; cause non cherchée.
 - **Falk (AU-7.6)**, 1440 : Enno absent → Falk seul proposé → trois « Trotzdem zustimmen », « Plan senden » écarté, « Liste geprüft », « Ja, diese 5 Schritte übernehmen » → refus « ist an diesem Tag schon eingeplant », le reste « nicht gemacht ». Semaine relue en base : inchangée. Capture (bas de la liste, « nicht gemacht ») : captures/abnahme-2/falk-refuse-1440.jpg. **AU-7.6 reste « pas encore ».**
 - Non rejoués sur cette base : les autres lignes ; les verdicts e787c523db4 restent ceux de leur version.
+
+## AU-7.6 rejoué sur a4053eda10b45af1bf87b50bcbdeca6b9a2e5c50 (c4/banc-h94-rapide-1222, 22.12., 13:53–13:59, Chefin, 1440)
+- **Par 05:40** : Ida Fantasius annoncée à 05:43, toujours « empfohlen » après « Damit weiterrechnen », trois pas « bereit ». « Plan senden » écarté, puis « Ja » : semaine relue en base, une seule case changée (Ida pour Enno, 23.12.). « Alles rückgängig » : l'attribution est rendue, seule reste la trace « qui, quand ». **Vu.** Capture : captures/abnahme-2/ida-uebernommen-1440.jpg
+- **Enno choisi directement** (absent toute la semaine) : Falk proposé seul, « Ja » accepté, une heure de repos écrite dans le plan. **Pas encore, bloquant.** Captures : captures/abnahme-2/senden-nur-nachweis-1440.jpg, captures/abnahme-2/senden-ohne-ruhezeit-1440.jpg. Envoi annulé au dernier bouton.
+- La liste dit encore « Die Probe sagt nicht, auf welchem Stand sie beruht » pour Ida et Falk, pas pour Hanno.
+- **Verdict AU-7.6 : vu en partie.** 390 : non fait sur cette base.
