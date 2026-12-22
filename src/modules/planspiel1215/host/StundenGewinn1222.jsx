@@ -63,7 +63,7 @@ export function GewinnRechner({ s }) {
       <div className="sg-zwei">{luecken.map((l, i) => (
         <div className="sg-luecke" key={l.id} data-luecke={l.id}>
           <b>{i ? "Zweites Problem" : "Erstes Problem"}</b>
-          <div className="sg-reihe" role="group" aria-label={i ? "Zweites Problem" : "Erstes Problem"}>{PROBLEME.map((p) => <button type="button" key={p.id} aria-pressed={l.problem === p.id} disabled={luecken.some((x) => x.id !== l.id && x.problem === p.id)} data-problem={`${l.id}-${p.id}`} onClick={() => setzen(l.id)({ ...l, problem: p.id })}>{p.name}</button>)}</div>
+          <div className="sg-reihe" role="group" aria-label={i ? "Zweites Problem" : "Erstes Problem"}>{PROBLEME.map((p) => <button type="button" key={p.id} aria-pressed={l.problem === p.id} disabled={luecken.some((x) => x.id !== l.id && x.problem === p.id)} title={luecken.some((x) => x.id !== l.id && x.problem === p.id) ? "Dieses Problem ist schon gewählt." : undefined} data-problem={`${l.id}-${p.id}`} onClick={() => setzen(l.id)({ ...l, problem: p.id })}>{p.name}</button>)}</div>
           <Schritt s={s} l={l} ende="von" setzen={setzen(l.id)} />
           <Schritt s={s} l={l} ende="bis" setzen={setzen(l.id)} />
         </div>))}</div>

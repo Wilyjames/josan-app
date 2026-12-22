@@ -74,7 +74,7 @@ function Stadt({ schritte, markieren, danach, leise = false }) {
     <div className="wo-stadt" data-wo-stadt={i + 1}>
       <small>{`Schritt ${i + 1} von ${schritte.length}`}</small>
       <div role="status"><b>{s.titel}</b><p>{s.text}</p></div>
-      <div className="we-reihe"><button type="button" className="we-k" disabled={i === 0} onClick={() => setI(i - 1)}>Zurück</button><button type="button" className="we-k" data-wo-weiter="" onClick={() => setI(ende ? -1 : i + 1)}>{ende ? "Fertig" : "Weiter"}</button></div>
+      <div className="we-reihe"><button type="button" className="we-k" disabled={i === 0} title={i === 0 ? "Das ist der erste Schritt." : undefined} onClick={() => setI(i - 1)}>Zurück</button><button type="button" className="we-k" data-wo-weiter="" onClick={() => setI(ende ? -1 : i + 1)}>{ende ? "Fertig" : "Weiter"}</button></div>
     </div>
   );
 }
@@ -112,7 +112,7 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
       <h4>{L.length > 1 ? "Deine Möglichkeiten" : "Was sich ändert"}</h4>
       {x && weg ? <p role="status" data-wo-weg=""><b>{weg}</b>{L.length === 1 ? <> <button type="button" className="we-k" onClick={() => setWahl(L[0])}>{`Weiter mit: ${L[0].wer || L[0].name}`}</button></> : null}</p> : null}
       {!x ? <p role="status">{stoppt ? "Suche wird beendet …" : "Möglichkeiten werden durchgerechnet …"}</p> : null}
-      {!x && Hand ? <button type="button" className="we-k" data-wo-stopp="" disabled={stoppt} onClick={() => { stopp.current = true; setStoppt(true); }}>Suche beenden</button> : null}
+      {!x && Hand ? <button type="button" className="we-k" data-wo-stopp="" disabled={stoppt} title={stoppt ? "Die Suche wird gerade beendet." : undefined} onClick={() => { stopp.current = true; setStoppt(true); }}>Suche beenden</button> : null}
       {x && x.fehler ? <p role="status">Weitere Möglichkeiten: nicht gerechnet.</p> : null}
       {L.length > 1 ? <div className="wo-tafel" role="group" aria-label="Möglichkeiten" style={{ "--wo-n": L.length }}>{L.map((y) => <Karte key={y.id} o={y} an={!weg && y.id === oid} waehlen={() => setWahl(y)} {...(W ? { kosten: <geld.M.KostenZeile k={W.kosten.get(y.id)} /> } : {})} />)}</div> : null}
       {L.length > 1 && o ? <p data-wo-satz=""><b>{`${o.buchstabe}: ${o.name}.`}</b>{` ${o.satz}`}</p> : null}

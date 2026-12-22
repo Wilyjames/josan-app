@@ -12,7 +12,7 @@ export function Treppe({ m }) {
   const auf = (n) => { setOffen(offen === n ? null : n); setText(""); setBis(SEITE); };
   return <section className="va-treppe" aria-label={tt("Die Stufen")}>
     {kopf}<p className="va-leise">{tt("Je höher die Stufe, desto mehr macht er selbst. Tippe auf eine Stufe und sieh ihre Aktionen mit Verlauf.")}</p>
-    <div className="vt-stufen">{m.stufen.map((x) => <button key={x.n} type="button" data-stufe={x.n} aria-expanded={offen === x.n} disabled={!x.zahl} onClick={() => auf(x.n)}>
+    <div className="vt-stufen">{m.stufen.map((x) => <button key={x.n} type="button" data-stufe={x.n} aria-expanded={offen === x.n} disabled={!x.zahl} title={x.zahl ? undefined : tt("Auf dieser Stufe steht keine Aktion.")} onClick={() => auf(x.n)}>
       <b>{`${tt("Stufe")} ${x.n}`}</b><span>{tt(x.wort)}</span><strong>{mehrzahl(x.zahl, "Aktion", "Aktionen")}</strong>{x.zahl ? <span>{`${x.gemessen} mit Verlauf`}</span> : null}
       {x.hoch ? <em>{`${x.hoch} höher möglich`}</em> : null}{x.runter ? <em data-runter="">{`${x.runter} tiefer ratsam`}</em> : null}</button>)}</div>
     {s ? <div className="vt-liste" data-offen={s.n}>

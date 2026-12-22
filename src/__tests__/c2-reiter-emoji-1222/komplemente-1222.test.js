@@ -11,7 +11,6 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { vorParcours } from "../c2-parcours-1222/_komplemente.js";
 import { REITER_HOTE, reiterHost, ohneReiterEmoji, zeileOhneReiterEmoji, reiterKomplementListe, HAND_APP, ohneHand } from "./_komplemente.js";
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../..");

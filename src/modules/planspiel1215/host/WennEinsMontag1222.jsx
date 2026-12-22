@@ -31,7 +31,7 @@ function Montag({ rechnen, markieren, leise }) {
         {x && x.fehler ? <p role="status">Die Übung konnte nicht gerechnet werden.</p> : null}
         <button type="button" className={leise ? "we-leise" : "we-haupt"} data-wm-start="" disabled={laeuft} onClick={start}>{laeuft ? "Wird gerechnet …" : "Vorführen"}</button></>
         : <><div role="status"><div className="wm-uhr">{s.uhr}</div><b>{s.titel}</b><p>{s.text}</p>{s.zeilen.map((z) => <p key={z} className="we-grund">{z}</p>)}</div>
-          <div className="we-reihe"><button type="button" className="we-k" disabled={i === 0} onClick={() => setI(i - 1)}>Zurück</button><button type="button" className="we-k" data-wm-weiter="" onClick={() => setI(i === x.schritte.length - 1 ? -1 : i + 1)}>{i === x.schritte.length - 1 ? "Fertig" : "Weiter"}</button></div></>}
+          <div className="we-reihe"><button type="button" className="we-k" disabled={i === 0} title={i === 0 ? "Das ist der erste Schritt." : undefined} onClick={() => setI(i - 1)}>Zurück</button><button type="button" className="we-k" data-wm-weiter="" onClick={() => setI(i === x.schritte.length - 1 ? -1 : i + 1)}>{i === x.schritte.length - 1 ? "Fertig" : "Weiter"}</button></div></>}
     </div>
   );
 }
