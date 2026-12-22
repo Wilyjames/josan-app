@@ -54,6 +54,17 @@ export const PAKETE = Object.freeze([
       `${W} .uke-param-name{font-size:var(--fs-md);font-weight:700}`,
       `${W} .uk-karte{border-radius:1.125rem}`,   // carte d'une maison : garde son bord gauche de couleur (styles.js), rayon V2
     ] }),
+  // Material : la racine du module (.mat-mod) et celle des onglets QR (« QR-Verfolgung & Verlauf », « Material-QR » :
+  // .mat-verf, hors .mat-mod) ; modulPremium.js y pose déjà 18 px aux cartes mais un titre de 12 px espacé .12em.
+  Object.freeze({ schluessel: "css:v2_material_1222", view: "material", modul: "Material", klasse: "mat-mod",
+    wurzel: ":is(.mat-mod,.mat-verf)", spalte: Object.freeze([""]),
+    karten: Object.freeze(["section.sec", "section.lnp-gruppe"]),
+    innen: Object.freeze([".hint", ".empty", ".kpis", ".kpi", ".kf-lt-betraege", ".okrow", ".warnrow"]),
+    // titres « Lager & Bestand » : chiffres de tête en 700 (pas 800), sous-titre de section au texte de carte
+    zusatz: (W) => [
+      `${W} .tnum{font-weight:700}`,
+      `${W} .sec-sub{font-size:var(--fs-sm);line-height:1.45}`,
+    ] }),
 ]);
 
 /** La racine doublée (0,2,0) : passe devant `.shell .sec`, `.sec{…}` et les retouches d'origine des modules. */
@@ -83,7 +94,8 @@ export function regelnFuer(p) {
     `${sp}{gap:.75rem}`,
     `${p.spalte.map((x) => `${inW(x)}>:is(${p.karten.join(",")}):last-child`).join(",")}{margin-bottom:.75rem}`,   // la bande suivante (Zwilling, Josan) ne colle pas
     // onglets intérieurs
-    `${W} .seg2{border-radius:62.5rem}`,
+    // (conteneur au rayon de carte, pas en pastille : une barre qui passe à la ligne devenait un ovale — relevé P3, Material)
+    `${W} .seg2{border-radius:1.125rem}`,
     `${W} .seg2>button{border-radius:62.5rem}`,
     // téléphone : un seul défilement vertical (au bureau, les listes longues gardent leur borne : décision du 25.10,
     // styles.js « ANKER-D2-LANGE-LISTEN », une page de 62 écrans sinon)

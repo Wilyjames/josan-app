@@ -19,7 +19,7 @@ Verbrauch & Bericht, Einstellungen, Auswertung). Kein neues Recht, kein Text, ke
 | Kartentitel 14 px mit Sperrung (`.sec-t`), h4 13 px | Titel `var(--fs-lg)` 700, h4 `var(--fs-md)` 700 |
 | Hinweise / Leer-Kästen mit 10–16 px Radius, Schrift 12–13 px | Radius `.875rem` (= `.v2e-block`), Schrift `var(--fs-sm)` |
 | Abstände zwischen Karten 12 / 16 / 30 px | ein Abstand `.75rem` ; die Bande danach (Zwilling, Josan) klebt nicht |
-| Innere Reiterleiste (Postfach · Ausgabe · Anfragen) eckig | Pillen wie die V2-Wahl |
+| Innere Reiterleiste (Postfach · Ausgabe · Anfragen) eckig | Leiste mit Kartenradius `1.125rem` (auch zweizeilig sauber), Knöpfe als Pillen wie die V2-Wahl (ab P3) |
 | Telefon : begrenzte Listen öffnen einen zweiten Bildlauf | unter `40rem` : ein einziger Bildlauf (Tabellen behalten den waagrechten) ; am Bureau bleibt die Grenze der langen Listen (Entscheidung 25.10, styles.js ANKER-D2-LANGE-LISTEN) |
 | Zahlen proportional | Ziffern tabellarisch |
 

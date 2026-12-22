@@ -19,7 +19,7 @@ Baustellen & Adressen, Verträge & Zahlungen). Kein neues Recht, kein Text, kein
 | Titel in 5 Größen : 10 px Versalien (« Erfahrung »), 14 px gesperrt (`.sec-t`), 15 px 900 (« prüfen »), 16 px 800 (Parameter) | Titel `var(--fs-lg)` 700, h4 und Parameter `var(--fs-md)` 700, Überzeile `var(--fs-xs)` wie V2, Fakten 700 |
 | Hinweise, Leer-Kästen, Erfahrung, Gruppen der neuen Anfragen, KPI : 10–16 px Radius | Radius `.875rem` (= `.v2e-block`), Schrift `var(--fs-sm)` |
 | Abstände zwischen Karten 12 / 16 px | ein Abstand `.75rem` ; die Bande danach (Zwilling, Josan) klebt nicht |
-| Innere Reiterleiste (Entscheidung · Übersicht · Unterkünfte …) eckig | Pillen wie die V2-Wahl |
+| Innere Reiterleiste (Entscheidung · Übersicht · Unterkünfte …) eckig | Leiste mit Kartenradius `1.125rem` (auch zweizeilig sauber), Knöpfe als Pillen wie die V2-Wahl (ab P3) |
 | Telefon : die Liste der Fälle (Entscheidung) öffnet einen zweiten Bildlauf (506 / 1 023 px) | unter `40rem` : ein einziger Bildlauf (Tabellen behalten den waagrechten) ; am Bureau bleibt die Grenze der langen Listen (Entscheidung 25.10, styles.js ANKER-D2-LANGE-LISTEN) |
 | Zahlen proportional | Ziffern tabellarisch |
 
