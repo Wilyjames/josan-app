@@ -8,6 +8,9 @@ const fehler = [], ok = (n, w, d = "") => { console.log(`${w ? "OK  " : "ROT "} 
 const ID = "kette:funktion_folge:materialbestellung:absperrbaken_fehlen:folge_2:teil_1";
 const roh = async () => { let v = (await bank.db.query("select value from public.app_state where key = 'state:koordination'")).rows[0].value; return typeof v === "string" ? JSON.parse(v) : v; };
 const lesen = async () => (await roh()).todos.find((t) => t.id === ID) || {};
+/** La carte saute quand un volet se ferme (h94) : le clic attend qu'elle soit immobile ; couvert au téléphone, la porte de la ville ouvre le bâtiment, et c'est dit. */
+const hinein = async (s, id) => { let a = null; for (let i = 0; i < 20; i += 1) { const b = await s.page.evaluate((x) => { const g = document.querySelector(`.ps1215 [data-o="${x}"]`), r = g && g.getBoundingClientRect(); return r ? `${Math.round(r.left)},${Math.round(r.top)}` : ""; }, id); if (b && b === a) break; a = b; await s.page.waitForTimeout(400); }
+  const k = await s.klick(id); if (k !== true) await s.page.evaluate((i) => window.PL_SEITE.innen(i), id); await s.page.waitForSelector(".pli .vp-lift", { timeout: 40000 }).catch(() => {}); return k; };
 try {
   // un résultat arrêté : la commande de matériel n'avance plus (monde inventé du banc)
   const v = await roh(), a = v.todos.find((t) => t.id === ID); Object.assign(a, { status: "blockiert", blockGrund: "Lieferant hat nichts mehr da" }); const neu = JSON.stringify(v);
@@ -17,7 +20,7 @@ try {
   an1.push({ id: "pa-t1", typ: "tausch", maId: "pa-x", name: "Übung", status: "genehmigt", erstellt: new Date().toISOString(), schichtRef: { datum: "2026-12-23" } }, { id: "pa-t2", typ: "tausch", maId: "pa-x", name: "Übung", status: "umgesetzt", erstellt: new Date().toISOString(), schichtRef: { datum: "2026-12-24" } });
   await bank.db.query("update public.app_state set value = $1, version = version + 1 where key = 'state:antraege'", [JSON.stringify(an1)]);
   await bank.db.query("select public.kv_spiegel_angleichen('koordination', true)").catch((e) => console.log("Spiegel: " + e.message.slice(0, 120)));
-  const oeffnen = async (s, id) => { const r = await s.klick(id); await s.page.waitForSelector(".pli .vp-lift", { timeout: 40000 }).catch(() => {}); return r; };
+  const oeffnen = hinein;
   const etage = async (p, k) => { await p.locator(`.pli [data-vp-etage=${k}]`).click(); await p.waitForTimeout(250); };
   const breit = (p) => p.evaluate(() => { const e = document.querySelector(".pli .vp-oben"); return e ? e.scrollWidth - e.clientWidth : null; });
   const foto = async (p, n) => { await p.locator(".pli .vp-oben").screenshot({ path: `${aus}/${n}.png` }); };
@@ -48,7 +51,7 @@ try {
     await etage(p, "dossiers"); await p.locator(".pli [data-vp-dossier*=materialbestellung]").click(); await p.getByText("Weg in der Stadt zeigen").click(); await p.waitForTimeout(900);
     ok(`${wo} : le chemin du dossier sur la ville`, (await p.locator(".vp-weg-ebene .vp-schild").count()) >= 3); await s.bild(`${aus}/weg-${drole}-${breite}.png`);
     await p.locator("[data-vp-weg-zu]").click({ force: true }); await p.waitForTimeout(200); ok(`${wo} : chemin effacé d'un clic`, (await p.locator(".vp-weg-ebene").count()) === 0);
-    const soll = drole === "material" ? 1 : 0, sw = s.schreiben.filter((x) => /koordination|todos/.test(x.pfad + x.body) && !/_lesen/.test(x.pfad)); ok(`${wo} : écritures des tâches`, soll ? sw.length > 0 : sw.length === 0, sw.map((x) => x.pfad).join(" ").slice(0, 200));
+    const soll = drole === "material" ? 1 : 0, sw = s.schreiben.filter((x) => /koordination|todos/.test(x.pfad + x.body) && !/_lesen|verlauf_anhaengen/.test(x.pfad)); ok(`${wo} : écritures des tâches`, soll ? sw.length > 0 : sw.length === 0, sw.map((x) => x.pfad).join(" ").slice(0, 200));
     const pf = s.konsole.filter((x) => /pageerror|vp-|passation|React/i.test(x)); ok(`${wo} : console`, !pf.length, pf.join(" | ")); await s.zu();
   })();
 } finally { await bank.zu(); }

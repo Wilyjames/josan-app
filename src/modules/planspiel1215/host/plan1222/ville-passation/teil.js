@@ -33,6 +33,7 @@ const abonnieren = (f) => { HOERER.add(f); return () => HOERER.delete(f); };
 /** La passation dans l'intérieur d'un profil (pied1221/villePassation.js) : le même modèle que la carte, au même instant. */
 export function PassationInnen({ profil, ich }) {
   const m = useSyncExternalStore(abonnieren, () => Z.modell), q = useSyncExternalStore(abonnieren, () => (Z.app ? Z.app._q || null : null)), [anker, setAnker] = useState(null), [platz, setPlatz] = useState(null);
+  useEffect(() => { auffrischen(3000); if (!WACHE && Z.app) schauen(2000); }, [profil]);
   // la passation se lit en premier : sous la barre « Zurück », avant la scène du bâtiment. La vue est redessinée à chaque relecture :
   // l'observateur remet la place derrière la barre ; sans barre, le bloc reste au pied (le registre des pieds).
   useEffect(() => {
@@ -102,32 +103,43 @@ function rechnen() {
   Z.modell = passationenBauen({ heute: heuteIso(), profil: Z.app.profil, ...ausStadt(Z.app._q), ...Z.eigen });
   stadtMalen(); ficheMalen(); HOERER.forEach((f) => f());
 }
-/** Relit les sources du paquet, puis recalcule ; une lecture plus vieille ne remplace jamais une plus neuve. */
+/** Relit les sources du paquet, puis recalcule ; une lecture plus vieille ne remplace jamais une plus neuve. Qui remplace qui (« Mein Zwilling »)
+ *  est relu avec : le titulaire peut être revenu dans une autre session. Une lecture tombée garde la dernière valeur. */
 export async function neuLesen(t) {
-  const lauf = ++Z.lauf, app = Z.app, r = await passationLesen({ profil: app.profil }, t);
+  Z.gelesen = Date.now();
+  const lauf = ++Z.lauf, app = Z.app, [r, mz] = await Promise.all([passationLesen({ profil: app.profil }, t), Z.eigen ? Promise.resolve(LESER.meinZwilling({ profil: app.profil, heute: heuteIso() })).catch(() => null) : null]);
   if (lauf !== Z.lauf || app !== Z.app) return;
+  if (mz && !mz.fehler && app._q && JSON.stringify(mz) !== JSON.stringify(app._q.meinZwilling)) app._q = { ...app._q, meinZwilling: mz };
   Z.eigen = r; rechnen();
 }
+/** Un autre poste a pu écrire (note, « gelesen », retour) : relu à l'ouverture d'un bâtiment, puis toutes les 30 secondes tant que la ville est à l'écran. */
+export const FRISCH_MS = 30000;
+const auffrischen = (alt) => { if (Z.app && Z.eigen && !document.hidden && Date.now() - (Z.gelesen || 0) >= alt) neuLesen(Z.t).catch(() => {}); };
 let UHR = null;
 const spaeter = () => { clearTimeout(UHR); UHR = setTimeout(() => { neuLesen().catch(() => {}); }, 1200); };
 
 const stadtDa = () => !!document.querySelector(".ps1215 .pl.pl-in-app");
 function stellenAuf(app, t) {
-  Z.app = app; Z.q = app._q;
+  Z.app = app; Z.q = app._q; Z.t = t;
   if (!document.getElementById("ps1222-ville-passation")) { const s = document.createElement("style"); s.id = "ps1222-ville-passation"; s.textContent = STIL; document.head.appendChild(s); }
   if (window.PL && window.PL.auf && Z.bus !== window.PL) { Z.bus = window.PL; window.PL.auf("blatt", (id) => { Z.wahl = id || null; if (Z.app) ficheMalen(); }); }
   rechnen();   // ce qui est déjà lu d'abord
   neuLesen(t).catch(() => {});
 }
 let WACHE = null;
+/** Le regard régulier : la ville a relu → recalculer ; trop vieux → relire. S'arrête sans la ville ; un bâtiment ouvert le remet en marche. */
+function schauen(blick) {
+  if (!stadtDa()) { WACHE = null; return; }
+  const app = Z.app; if (app && app._q && app._q !== Z.q) { Z.q = app._q; try { rechnen(); } catch (e) { console.error(e); } }
+  auffrischen(FRISCH_MS); WACHE = setTimeout(() => schauen(blick), blick);
+}
 /** L'entrée commune (compte4/tor.js), rappelée AVANT chaque lecture de la ville : une seule attente à la fois. Le paquet se pose quand la
  *  ville est là et que sa lecture est arrivée ; ensuite il recalcule dès que la ville a relu, et s'arrête quand elle n'est plus là. */
 export function montieren(app, t, { ruhe = 250, blick = 2000, versuche = 480, nachOhneNeu = 40 } = {}) {
   if (!app || typeof document === "undefined") return false;
   clearTimeout(WACHE); const vorher = app._q; let n = 0;
-  const schauen = () => { if (!stadtDa()) { WACHE = null; return; } if (app._q && app._q !== Z.q) { Z.q = app._q; try { rechnen(); } catch (e) { console.error(e); } } WACHE = setTimeout(schauen, blick); };
   const warten = () => {
-    if (stadtDa() && app._q && (app._q !== vorher || n >= nachOhneNeu)) { stellenAuf(app, t); WACHE = setTimeout(schauen, blick); return; }
+    if (stadtDa() && app._q && (app._q !== vorher || n >= nachOhneNeu)) { stellenAuf(app, t); WACHE = setTimeout(() => schauen(blick), blick); return; }
     n += 1; WACHE = n < versuche ? setTimeout(warten, ruhe) : null;
   };
   warten(); return true;
