@@ -57,7 +57,7 @@ function knopfSetzen(fenster) {
   const d = fenster.document; weg();
   const k = d.createElement("div"); k.id = KNOPF_ID; k.setAttribute("role", "navigation"); k.setAttribute("aria-label", "Zurück in die Stadt");
   const st = d.createElement("style"); st.textContent = KNOPF_CSS;
-  const b = d.createElement("button"); b.type = "button"; b.textContent = `← Zurück zur ${WEG.titel}`;
+  const b = d.createElement("button"); b.type = "button"; b.textContent = /^Einsatzleitung/.test(WEG.titel) ? `← Zurück zur ${WEG.titel}` : `← Zurück: ${WEG.titel}`;   // le bâtiment d'où l'on vient (W1)
   b.addEventListener("click", () => { if (WEG) gehe(WEG.pfad, fenster); });
   const x = d.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Hier bleiben");
   x.addEventListener("click", () => { WEG = null; weg(); if (AB) AB(); });

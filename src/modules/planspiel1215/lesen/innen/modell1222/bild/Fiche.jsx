@@ -30,7 +30,7 @@ function Ersatz({ F, je, suchen, onWahl, onZiel }) {
   const [stand, setStand] = useState(null), E = F.ersatz;   // null | "sucht" | { posten } | "ng"
   const los = () => { setStand("sucht"); Promise.resolve().then(() => suchen(F)).then((r) => setStand(r && r.posten.some((p) => p.gelesen) ? r : "ng"), () => setStand("ng")); };
   const auf = stand !== null, hin = (p) => (je.has(p.id) ? onWahl(p.id) : onZiel(p.id)), kann = (p) => je.has(p.id) || typeof onZiel === "function";
-  const rest = F.bedingungen.filter((b) => (b.zustand === "blockiert" || b.zustand === "offen") && b.id !== "ersatz");
+  const rest = F.bedingungen.filter((b) => (b.zustand === "blockiert" || b.zustand === "offen") && !["ersatz", "besetzt", "anwesend", "doppelt"].includes(b.id));   // ce que le remplaçant règle n'est plus ouvert après lui (W1)
   if (!auf) return <button type="button" className="el-geste" data-ersatz={E.noetig ? "noetig" : ""} data-neben={E.noetig ? undefined : ""} onClick={() => (suchen ? los() : setStand("ng"))}>Ersatz suchen</button>;
   return <section className="el-ersatz" aria-live="polite"><h4>Wer kann einspringen?</h4>
     {stand === "sucht" ? <p>Wird gesucht …</p> : stand === "ng" ? (E.frei ? <><Leute hin={hin} kann={kann} titel={E.frei.length ? `Laut Plan frei: ${E.frei.length.toLocaleString("de-DE")}` : ""} l={E.frei} />{!E.frei.length && <p>Laut Plan ist an diesem Tag niemand frei.</p>}<p className="el-wer">Papiere und Ruhezeit prüft der Wochenplan beim Einteilen.</p></> : <p>Die möglichen Personen sind hier nicht gelesen. Der Wochenplan zeigt sie beim Einteilen.</p>)
