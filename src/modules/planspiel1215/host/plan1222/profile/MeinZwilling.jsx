@@ -26,7 +26,7 @@ function Ziele({ ziele, eigen }) {
 const namen = (l) => l.map((x) => x.text || x.label).join(" · ");
 function Stoerungen({ l, eigen }) {
   const jetzt = l.filter((x) => x.anzahl > 0), ruhig = namen(l.filter((x) => x.stand === "ruhig")), ohne = namen(l.filter((x) => x.stand === "ohne_messung")), still = namen(l.filter((x) => x.stand === "still")), ungel = namen(l.filter((x) => x.stand === "nicht_gelesen"));
-  return <Teil titel="Was dazwischenkommt">{jetzt.length ? <Liste name="Störungen">{jetzt.map((x) => <Zeile key={x.text} data-stoerung={x.stand} zustand={x.zustand} name={x.text} neben={`${zahlText(x.anzahl)} ${x.anzahl === 1 ? "Fall" : "Fälle"} jetzt`} />)}</Liste> : null}
+  return <Teil titel="Was dazwischenkommt">{jetzt.length ? <Liste name="Störungen">{jetzt.map((x) => <Zeile key={x.text} data-stoerung={x.stand} zustand={x.zustand} name={x.text} neben={`${zahlText(x.anzahl)} ${x.anzahl === 1 ? "Fall" : "Fälle"} jetzt${x.teile ? ` (${x.teile})` : ""}`} />)}</Liste> : null}
     {ungel ? <p className="psd-satz">{ungel}</p> : null}
     {ungel ? <p className="psd-quelle">{eigen ? "Die Liste der Fälle ist nicht gelesen." : "Ob es gerade trifft, sieht nur das Profil selbst."}</p> : null}
     {ruhig ? <p className="psd-quelle">Gerade kein Fall: {ruhig}</p> : null}

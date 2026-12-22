@@ -13,7 +13,7 @@ import { schalterLeserSetzen } from "../../../../../../lib/schalterKarte.js";
 import { neuMalen } from "../../../neuMalen.js";
 import { zelleAus } from "../quellen1222.js";
 import { ruhig } from "./_schirm.js";
-import { schirmeHolen } from "../schirme.js";
+import { schirmeHolen, geteiltAus } from "../schirme.js";
 import { stadtMit } from "../stadtChip.js";
 
 const modell = (profil, { stand = probeStand(), aktionen, faelle, ziele, schirme = ruhig() } = {}) => profileModell({ stand, profil, heute: "2026-12-22", quellen: { schirme, regelkreise: PROFIL_REGELKREISE, hebel: HEBEL,
@@ -154,5 +154,16 @@ describe("nie grün, wenn ein Gegenstand des eigenen Bereichs etwas aufhält", (
     const gelesen = [], app = { _innenQ: {}, innen: { lesen: async ({ domaene }) => { gelesen.push(domaene); if (domaene === "material") throw new Error("nein"); return { modell: { objekte: [] } }; } } }, fertig = vi.fn();
     expect(await schirmeHolen(app, { zuerst: ["fuhrpark"], fertig })).toBe(true); expect(gelesen[0]).toBe("fuhrpark"); expect(new Set(gelesen).size).toBe(gelesen.length); expect(app._p22Schirme.je.material).toBeNull(); expect(fertig).toHaveBeenCalledTimes(2);
     expect(await schirmeHolen(app, { fertig })).toBe(false); app._innenQ = {}; expect(await schirmeHolen(app, { fertig })).toBe(true); expect(await schirmeHolen({}, {})).toBe(false);
+  });
+  it("zu wenige Betten (Was hängt woran?) steht bei der Unterkunft, mit Stunden und etwas zu tun; vorbei oder ohne Konflikt: nichts; nie ein Personenname", () => {
+    const graph = (tag, mehr = []) => ({ welt: { gelesen: { plan: true, unterkuenfte: true }, unterkuenfte: [{ id: "u1", plaetze: 2 }] }, dinge: new Map([["schicht:s", { roh: { datum: tag } }]]), geteilt: [{ ding: "unterkunft:u1", art: "unterkunft", konflikt: true, name: "Pension Probe", text: "Pension Probe: Di 22.12.2026 3 Personen für 2 Plätze.", schichten: ["schicht:s"], std: 90 }, ...mehr] });
+    const m = mein("unterkunft", { stand: ohne(), aktionen: [], faelle: [], ziele: erreicht("unterkunft"), schirme: { ...ruhig(), geteilt: geteiltAus(graph("2026-12-22"), "2026-12-22") } });
+    expect(m.kreis).toMatchObject({ zustand: "orange", ist: { text: "1 Fall" } }); expect(m.regelkreis.schritte[1].neben).toBe("Zu wenige Betten: Pension Probe"); expect(m.massnahmen[0]).toMatchObject({ text: "Betten neu verteilen", stundenText: "betrifft 90 Std.", ziel: "unterkunft" }); expect(m.massnahmen[0].wo).toContain("3 Personen für 2 Plätze");
+    const alt = mein("unterkunft", { stand: ohne(), aktionen: [], faelle: [], ziele: erreicht("unterkunft"), schirme: { ...ruhig(), geteilt: geteiltAus(graph("2026-12-21"), "2026-12-22") } }); expect(alt.kreis.zustand).toBe("teils"); expect(alt.kreis.luecke).toBeNull();
+    expect(JSON.stringify(geteiltAus(graph("2026-12-22", [{ ding: "person:p", art: "person", konflikt: true, name: "Person A", text: "Person A …", schichten: ["schicht:s"], std: 8 }]), "2026-12-22"))).not.toContain("Person A");
+  });
+  it("ein verfehltes Ziel ohne Fall in der Liste hat trotzdem eine Maßnahme; mehrere Regeln sagen, welche wie oft zählt", () => {
+    const m = mein("fahrgemeinschaft", { aktionen: [], faelle: [], ziele: [{ id: "fahrt_person", text: "Jede geplante Person mit bestätigter Fahrt", stand: "abweichung", spaet: 13 }] }); expect(m.massnahmen[0]).toMatchObject({ fall: "Ziel verfehlt: Jede geplante Person mit bestätigter Fahrt", anzahlText: "13 Fälle", ziel: "fahrgemeinschaft" }); expect(m.regelkreis.satz).not.toContain("kein Fall in deiner Liste");
+    const e = mein("einsatzleiter", { aktionen: [], faelle: [fall("ausfall", { anzahl: 5 }), fall("abwesenheit_offen")] }).regelkreis.stoerungen.find((x) => x.anzahl === 6); expect(e.teile).toMatch(/: 5 · .+: 1|: 1 · .+: 5/);
   });
 });

@@ -47,7 +47,7 @@ function zielPruefen(z, regeln, { schirm, stand }) {
   if (z.stand === "nicht_messbar" || !regeln.length) return z;
   if (!schirm) return z.stand === "erreicht" && regeln.some((r) => SCHIRM_REGEL[r]) ? { ...z, stand: "still", standText: STAND_WORT.still } : z;
   const n = regeln.reduce((s, r) => s + schirm.jeRegel(r).filter((b) => b.schwere === "rot" || !b.frist).length, 0);
-  if (n && z.stand !== "abweichung") return { ...z, stand: "abweichung", standText: `${zahlText(n)} ${n === 1 ? "Fall" : "Fälle"}`, grund: null };
+  if (n && z.stand !== "abweichung") return { ...z, stand: "abweichung", anzahl: n, standText: `${zahlText(n)} ${n === 1 ? "Fall" : "Fälle"}`, grund: null };
   return z.stand === "erreicht" && !regeln.every((r) => schirm.belegt(r, stand)) ? { ...z, stand: "still", standText: STAND_WORT.still } : z;
 }
 function zieleVon(definition, gemessen) {
@@ -58,7 +58,7 @@ function zieleVon(definition, gemessen) {
     const g = m.get(z.id), stand = g && STAND_WORT[g.stand] ? g.stand : "nicht_gemessen";
     const n = g && istZahl(g.spaet) ? g.spaet : g && istZahl(g.faelle) ? g.faelle : null;
     return { id: z.id, text: txt(z.text), stand, standText: stand === "abweichung" && n != null ? `${zahlText(n)} ${n === 1 ? "Fall" : "Fälle"}` : STAND_WORT[stand],
-      stunden: g && istZahl(g.stunden) ? g.stunden : null, geschaetzt: !!g && (g.stundenArt === "geschaetzt" || g.geschaetzt === true), grund: (g && g.grund) || null };
+      anzahl: stand === "abweichung" ? n : null, stunden: g && istZahl(g.stunden) ? g.stunden : null, geschaetzt: !!g && (g.stundenArt === "geschaetzt" || g.geschaetzt === true), grund: (g && g.grund) || null };
   });
 }
 
@@ -107,7 +107,7 @@ export function profilKreise({ stand = null, ziele = {}, regelkreise = {}, hebel
       profil: p, name: nameVon(p), rolle: txt(regelkreise[p] && regelkreise[p].rolle) || null, haelt, haeltText: haelt.length ? haelt.map((h) => h.label).join(" · ") : OHNE_GLIED[p],
       soll: { wert: gelesen && istZahl(m.soll) ? m.soll : null, text: !gelesen ? NICHT_GELESEN : m.soll == null ? "nicht festgelegt" : inEinheit(m.soll, einheit), herkunft: (m && m.sollHerkunft && m.sollHerkunft.text) || null }, einheit,
       ist: { wert: gelesen ? m.ist : null, text: gelesen ? inEinheit(m.ist, einheit) : NICHT_GELESEN, quelle: (m && m.istQuelle) || null, zeit: (m && m.istZeit) || null, geschaetzt: !!(m && m.geschaetzt), nichtGelesen: gelesen ? null : (m && m.nichtGelesen) || "Stand dieses Profils" },
-      abstand, abstandText: abstand == null ? NICHT_GELESEN : abstand > 0 ? `${inEinheit(abstand, einheit)} ${einheit === "h" && haelt.some((h) => h.art === "glied") ? "fehlen" : "über dem Soll"}` : istZahl(m.soll) && einheit === "h" && m.ist < m.soll && !nurFaelle ? `${stdText(R1(m.soll - m.ist))} noch unterwegs` : "im Soll",
+      abstand, abstandText: abstand == null ? NICHT_GELESEN : abstand > 0 ? `${inEinheit(abstand, einheit)} ${einheit === "h" && (haelt.some((h) => h.art === "glied") || (istZahl(m.soll) && m.ist < m.soll)) ? "fehlen" : "über dem Soll"}` : istZahl(m.soll) && einheit === "h" && m.ist < m.soll && !nurFaelle ? `${stdText(R1(m.soll - m.ist))} noch unterwegs` : "im Soll",
       befunde, luecke, weichen: null,
       gemessenBei: g && (e.glieder.length !== 1) ? g.label : null,   // un profil de plusieurs maillons (ou la Leitung) : lequel ces heures mesurent
       unterwegs: g && istZahl(g.offenStunden) && g.offenStunden > 0 ? g.offenStunden : null,

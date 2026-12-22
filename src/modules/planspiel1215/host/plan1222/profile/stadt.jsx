@@ -58,10 +58,12 @@ function setzen(stadt) {
   ort.addEventListener("scroll", () => { if (ZULETZT && ort.isConnected) ZULETZT.oben = ort.scrollTop; }, { passive: true });
   zeichnen();
 }
+/** Ceux dont le domaine peut être demandé à deux endroits à la fois (lits, véhicules, matériel, personnes), et la Leitung. */
+const MIT_GRAPH = ["unterkunft", "fuhrpark", "material", "einsatzleiter", "chefin", "teamleiter"];
 /** Les écrans de ce profil : dès que la ville les a lus, et à chaque relecture (la peinture suivante le voit) ; sinon rien. */
 function schirmeNachladen(app) {
   if (!app.innen || !app._innenQ || !app._profil || app._p22SchirmeQ === app._innenQ) return;
-  schirmeHolen(app, { zuerst: domaenenVon(app._profil), schichtenAus: schichtenAusWochen, fertig: () => { if (APP === app) { zeichnen(); neuMalen(); } } }).catch((e) => { console.error(e); });
+  schirmeHolen(app, { zuerst: domaenenVon(app._profil), schichtenAus: schichtenAusWochen, graph: MIT_GRAPH.includes(app._profil) ? () => import("../dinge/laden.js").then((m) => m.dingeLaden({ app, stand: standSammeln(app), profil: app._profil })) : null, fertig: () => { if (APP === app) { zeichnen(); neuMalen(); } } }).catch((e) => { console.error(e); });
 }
 /** app.planStadt() (bild/) + l'étiquette de la personne et les ponts prouvés ; recalculé seulement quand l'un des deux a changé. */
 export function chipsAnlegen(app) {

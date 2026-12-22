@@ -19,16 +19,32 @@ const NK = /^nk_/;
 const KETTE_REGEL = f({ schicht_unbestaetigt: 3, ln_fehlt: 5 });
 export const ortVon = (h) => (h.art === "glied" ? `g${h.nr}` : `bed.${h.key}`);
 
+const GETEILT = f({ unterkunft: ["bed.unterkunft", "Zu wenige Betten", "unterkunft"], fahrzeug: ["bed.fahrzeug", "Fahrzeug doppelt verplant", "fzliste"], material: ["bed.material", "Zu wenig Bestand", "material"], person: ["g2", "Person doppelt eingeteilt", "plan"] });
+/**
+ * Ce que deux chantiers se disputent (dinge/geteilt.js, « Was hängt woran? ») → des constats de la même forme, seulement s'il reste une Schicht
+ * aujourd'hui ou après. Le nom d'une personne n'y entre pas. null : le graphe n'est pas lu.
+ */
+export function geteiltAus(graph, heute) {
+  if (!graph || !Array.isArray(graph.geteilt)) return null;
+  const datum = (id) => { const d = graph.dinge.get(id); return txt(d && d.roh && d.roh.datum); };
+  const g = (graph.welt && graph.welt.gelesen) || {};
+  return { betten: g.unterkuenfte === true && g.plan !== false && liste(graph.welt.unterkuenfte).every((u) => u.plaetze != null),
+    liste: graph.geteilt.filter((k) => k.konflikt && GETEILT[k.art]).map((k) => ({ k, tage: k.schichten.map(datum).filter((t) => t >= heute).sort() })).filter((x) => x.tage.length)
+      .map(({ k, tage }) => ({ id: `geteilt:${k.ding}`, platz: GETEILT[k.art][0], titel: `${GETEILT[k.art][1]}${k.art === "person" ? "" : `: ${k.name}`}`, text: k.art === "person" ? null : k.text, schwere: "rot", frist: tage[0], seit: null, regel: null, wer: null, ziel: GETEILT[k.art][2], stunden: k.std })) };
+}
+
 /**
  * je : { [domaine]: modèle de l'écran | null (refusé) } ; un domaine absent = en cours de lecture.
  * → { zeit, quelle(platz) → { zustand: "voll"|"teil"|"nicht"|"laedt", fehlt, name } | null (aucun écran ne voit cette place),
  *     faellig(profil), alle(profil), anPlatz(platz), jeRegel(regel), belegt(regel, stand) }
  */
-export function schirmStand({ je = null, schichten = null, zeit = null } = {}, heute = "") {
+export function schirmStand({ je = null, schichten = null, zeit = null, geteilt = null } = {}, heute = "") {
   const B = befundeAus(je, { heute: heute || "0000-01-01", schichten });
   const faelligIst = (b) => b.schwere === "rot" || (b.schwere === "orange" && (!b.frist || b.frist <= heute));
-  const l = heute ? B.liste.filter((b) => b.schwere !== "info") : [];
-  const quelle = (platz) => { const q = PLATZ_QUELLE[platz]; if (!q) return null; if (!je || !(q[0] in je)) return { zustand: je ? "laedt" : "nicht", fehlt: [q[1]], name: q[1] }; return { ...B.quellen[platz], name: q[1] }; };
+  const l = heute ? [...B.liste.filter((b) => b.schwere !== "info"), ...(geteilt ? geteilt.liste : [])] : [];
+  const quelle = (platz) => { const q = PLATZ_QUELLE[platz]; if (!q) return null; if (!je || !(q[0] in je)) return { zustand: je ? "laedt" : "nicht", fehlt: [q[1]], name: q[1] }; 
+    const x = B.quellen[platz], fehlt = platz === "bed.unterkunft" && geteilt && geteilt.betten ? x.fehlt.filter((t) => t !== "fehlende Betten") : x.fehlt;   // les lits sont comptés par le graphe
+    return { ...x, fehlt, zustand: x.zustand === "teil" && !fehlt.length ? "voll" : x.zustand, name: q[1] }; };
   const alle = (profil) => { const orte = haeltVon(profil).map(ortVon); return l.filter((b) => (b.wer ? b.wer === profil : orte.includes(b.platz))); };
   // au Wochenplan, une Schicht ou un Posten sans personne n'a pas de règle : c'est « 0 unbesetzte Schichten »
   const jeRegel = (regel) => l.filter((b) => b.regel === regel || (regel === "schicht_problem" && b.platz === "g2" && !b.regel));
@@ -42,7 +58,8 @@ export function schirmStand({ je = null, schichten = null, zeit = null } = {}, h
 }
 /** « Fuhrpark: nicht gelesen » en un mot : pourquoi cette place n'est pas prouvée ; null = lue en entier. */
 export const grundVon = (q) => (!q || q.zustand === "voll" ? null : q.zustand === "laedt" ? `${q.name} wird gerade gelesen` : q.fehlt.join(", ") || q.name);
-export const kopfVon = (b) => txt(b.titel).split(": ")[0];
+/** « TÜV abgelaufen: XX-UE 101 » → le fait ; « Fahrgemeinschaft: Fahrzeug-Problem » → le problème (le premier mot n'est que le domaine). */
+export const kopfVon = (b) => { const t = txt(b.titel).split(": "); return t[0] === "Fahrgemeinschaft" && t[1] ? t.slice(1).join(": ") : t[0]; };
 export const objektName = (b) => txt(b.titel).split(": ").slice(1).join(": ") || null;
 
 /** La file d'un profil complétée par ses écrans : pour une même règle, le plus complet des deux, jamais les deux. null (file pas lue) reste null. */
@@ -58,7 +75,7 @@ export function faelleMit(faelle, schirm, profil) {
  * Lit les écrans que la ville sait déjà lire, un par un, celui du profil d'abord ; relu quand la ville a relu ses sources (app._innenQ).
  * Pose app._p22Schirme (un nouvel objet à chaque pas : le modèle se recalcule) et appelle `fertig` à chaque pas utile.
  */
-export async function schirmeHolen(app, { zuerst = [], schichtenAus = null, fertig = () => {}, jetzt = () => new Date() } = {}) {
+export async function schirmeHolen(app, { zuerst = [], schichtenAus = null, graph = null, fertig = () => {}, jetzt = () => new Date() } = {}) {
   const L = app && app.innen && typeof app.innen.lesen === "function" ? app.innen.lesen : null, q = app && app._innenQ;
   if (!L || !q || app._p22SchirmeQ === q) return false;
   app._p22SchirmeQ = q;
@@ -69,7 +86,9 @@ export async function schirmeHolen(app, { zuerst = [], schichtenAus = null, fert
     if (app._p22SchirmeQ !== q) return false;   // la ville a relu entre-temps
     if (!alt && zuerst.length === 1 && domaene === zuerst[0]) { app._p22Schirme = { je: { ...je }, schichten, zeit }; fertig(); }   // la première fois, le sien tout de suite ; ensuite l'ancien reste jusqu'au bout
   }
-  app._p22Schirme = { je, schichten, zeit }; fertig(); return true;
+  app._p22Schirme = { je, schichten, zeit, geteilt: alt ? alt.geteilt : null }; fertig();
+  if (graph) { const g = await Promise.resolve().then(graph).then((x) => geteiltAus(x, app._heute || ""), () => null); if (app._p22SchirmeQ !== q) return false; app._p22Schirme = { je, schichten, zeit, geteilt: g }; fertig(); }   // le graphe commun, déjà gardé par dinge/ : en dernier, rien n'attend
+  return true;
 }
 /** Pour le modèle : les écrans lus ; pas encore = « wird gerade gelesen » ; la ville ne sait pas les lire = null. */
 const LAEDT = f({ je: f({}) });

@@ -8,6 +8,8 @@
 import { regelVon } from "../../../../../lib/entscheidungen.js";
 import { wahreOption } from "../../../../../lib/kohaerenz1216.js";
 import { OPTION_ZEILE, zielHebel } from "../../../../zwillingRegler/q1Konzept/aktoren.js";
+import { PROFIL_REGELKREISE } from "../../../../zwillingRegler/etape4/profilRegelkreis.js";
+import { kopfVon, objektName } from "./schirme.js";
 import { NICHT_GELESEN, GLIEDER, BEDINGUNGEN, nameVon, istZahl, stdText, zahlText, liste, txt, datumText } from "./daten.js";
 
 const f = Object.freeze;
@@ -57,7 +59,9 @@ function stoerungenVon(profil, faelle, schirm, stand) {
     const treffer = faelle.filter((x) => s.regeln.includes(x.regel));
     if (!treffer.some((x) => !x.nichtGemessen) && treffer.length) return { text: s.text, anzahl: null, zustand: "ungelesen", stand: "nicht_gelesen" };
     const n = treffer.filter((x) => !x.nichtGemessen).reduce((a, x) => a + anzahlVon(x), 0);
-    return { text: s.text, anzahl: n, zustand: n ? "spaet" : "neutral", stand: n ? "trifft" : schirm && s.regeln.every((r) => schirm.belegt(r, stand)) ? "ruhig" : "still" };
+    // une perturbation vue par plusieurs règles : laquelle compte combien (60 = 56 + 4), comme les Maßnahmen dessous
+    const je = s.regeln.map((r) => ({ regel: r, n: treffer.filter((x) => x.regel === r && !x.nichtGemessen).reduce((a, x) => a + anzahlVon(x), 0) })).filter((x) => x.n > 0);
+    return { text: s.text, teile: je.length > 1 ? je.map((x) => `${regelText(x.regel)}: ${zahlText(x.n)}`).join(" · ") : null, anzahl: n, zustand: n ? "spaet" : "neutral", stand: n ? "trifft" : schirm && s.regeln.every((r) => schirm.belegt(r, stand)) ? "ruhig" : "still" };
   }).sort((a, b) => (b.anzahl || 0) - (a.anzahl || 0));
 }
 function brauchtVon(profil, stand, kreise) {
@@ -128,8 +132,9 @@ export function schichtenZu(regel, stand) {
   const passt = AUS_STAND[regel];
   return passt ? liste(stand && stand.schichten).filter((s) => s.stufen && passt(s)).sort((a, b) => txt(a.datum).localeCompare(txt(b.datum))).map((s) => ({ id: `${regel}.${s.id}`, regel, sid: String(s.id), baustelle: s.baustelle, tag: s.datum, anzahl: 1 })) : [];
 }
-/** À qui appartient une règle : les profils qu'elle frappe (STOERUNGEN) ; ce qu'un autre décide n'est pas proposé ici. La Leitung voit tout. */
+/** À qui appartient une règle : les profils dont elle mesure un objectif ou qu'elle frappe (STOERUNGEN) ; ce qu'un autre décide n'est pas proposé ici. La Leitung voit tout. */
 const GEHOERT = new Map(); for (const [p, l] of Object.entries(STOERUNGEN)) for (const s of l) for (const r of s.regeln) GEHOERT.set(r, [...(GEHOERT.get(r) || []), p]);
+for (const [p, d] of Object.entries(PROFIL_REGELKREISE)) for (const z of d.ziele) for (const r of z.regeln) if (!(GEHOERT.get(r) || []).includes(p)) GEHOERT.set(r, [...(GEHOERT.get(r) || []), p]);
 const LEITUNG = ["chefin", "teamleiter"];
 export const fremd = (profil, regel, eigen = null) => !LEITUNG.includes(profil) && !(eigen && eigen.has(regel)) && GEHOERT.has(regel) && !GEHOERT.get(regel).includes(profil);
 const eigeneRegeln = (profil, definition) => new Set([...liste(definition && definition.ziele).flatMap((z) => z.regeln || []), ...(STOERUNGEN[profil] || []).flatMap((x) => x.regeln)]);
@@ -170,6 +175,27 @@ export function massnahmenVon({ profil, aktionen, faelle = null, stand = null, d
       stundenText: stunden == null ? null : `betrifft ${ganz ? "" : "mindestens "}${stdText(stunden)}`,
       grund: stunden != null ? null : genannt.length > 0 && genannt.every((x) => !x.sid) ? "Der Fall nennt keine Schicht, darum keine Stunden." : "Für diesen Fall sind keine Stunden gelesen.", faelle: faelle1 };
   }).filter(Boolean).sort((x, y) => y.eigen - x.eigen || (y.stunden == null ? -1 : y.stunden) - (x.stunden == null ? -1 : x.stunden) || x.i - y.i).slice(0, 3);
+}
+
+const TUN_PLATZ = f({ "bed.unterkunft": "Betten neu verteilen", "bed.fahrzeug": "Fahrzeug klären", "bed.material": "Material beschaffen", "bed.fahrt": "Fahrt klären", "bed.person_regel": "Nachweis klären", "bed.einweisung": "Einweisung klären", "bed.kraftstoff": "Fall klären", g2: "Person einteilen" });
+/**
+ * Une Abweichung n'est jamais laissée sans rien à faire : un constat des écrans que nulle règle ne porte, puis un objectif manqué dont le cas
+ * n'est pas dans la liste, deviennent une mesure (la fenêtre où cela se règle, ou une tâche). Trois au plus, en tout.
+ */
+export function ergaenzen(l, { befunde = [], ziele = [], definition = null, hebel = [], fenster = null, profil = "" }) {
+  if (!Array.isArray(l)) return l;
+  const da = new Set(l.map((x) => x.regel)), gruppen = new Map();
+  for (const b of befunde) if (!(b.regel && (da.has(b.regel) || benannt(b.regel)))) { const k = `${b.platz}|${kopfVon(b).replace(/^\d+ /, "")}`; gruppen.set(k, [...(gruppen.get(k) || []), b]); }
+  const neu = [...gruppen].map(([k, bs]) => { const h = bs.every((b) => istZahl(b.stunden)) ? Math.round(bs.reduce((s, b) => s + b.stunden, 0) * 10) / 10 : null, name = (b) => objektName(b) || txt(b.titel);
+    return { id: `ort.${k}`, regel: `ort.${k}`, eigen: true, direkt: false, text: TUN_PLATZ[bs[0].platz] || "Fall klären", zeile: null, fall: kopfVon(bs[0]), anzahl: bs.length, anzahlText: faelleText(bs.length), wo: bs[0].text || `${bs.slice(0, 2).map((b) => [name(b), b.frist ? datumText(b.frist) : null].filter(Boolean).join(", ")).join("; ")}${bs.length > 2 ? ` und ${bs.length - 2} weitere` : ""}`,
+      stunden: h, geschaetzt: false, stundenText: h == null ? null : `betrifft ${stdText(h)}`, grund: h == null ? "Für diesen Fall sind keine Stunden gelesen." : null, ziel: bs[0].ziel, faelle: bs.map((b) => ({ id: b.id, text: name(b), tag: b.frist, objekt: { typ: "signal", id: b.id, name: b.titel }, geste: null })) }; });
+  const regelnVon = new Map(liste(definition && definition.ziele).map((z) => [z.id, z.regeln || []])), orte = new Set(befunde.map((b) => b.regel).filter(Boolean));
+  const offen = ziele.filter((z) => z.stand === "abweichung" && !(regelnVon.get(z.id) || []).some((r) => da.has(r) || orte.has(r) || (r === "schicht_problem" && neu.some((x) => x.regel.startsWith("ort.g2")))));
+  const ausZiel = offen.map((z) => { const h = zielHebel(profil, z.id, { profilHebel: hebel, regeln: regelnVon.get(z.id) || [] }), n = z.anzahl || 1;
+    return { id: `ziel.${z.id}`, regel: `ziel.${z.id}`, eigen: true, direkt: false, text: h.length === 1 ? h[0].text : "Fälle dieses Ziels klären", zeile: h.length === 1 ? h[0].katalog : null, fall: `Ziel verfehlt: ${z.text}`, anzahl: n, anzahlText: faelleText(n), wo: null, stunden: z.stunden, geschaetzt: z.geschaetzt === true,
+      stundenText: istZahl(z.stunden) && z.stunden > 0 ? `betrifft ${stdText(z.stunden)}` : null, grund: null, ziel: fenster, faelle: [{ id: `ziel.${z.id}`, text: z.text, tag: null, objekt: { typ: "signal", id: `ziel.${z.id}`, name: z.text }, geste: null }] }; });
+  const eigene = l.filter((x) => x.eigen), rest = l.filter((x) => !x.eigen);
+  return [...neu.filter((x) => x.stunden != null), ...eigene, ...neu.filter((x) => x.stunden == null), ...ausZiel, ...rest].slice(0, 3);
 }
 
 /**
