@@ -61,6 +61,6 @@ describe("le magasin et la clé", () => {
   });
   it("AUS : tout passe par la clé commune, éteinte sans carte", () => {
     expect(einStandAn(() => false)).toBe(false); expect(einStandAn(() => { throw new Error("x"); })).toBe(false);
-    const h = fs.readFileSync("src/modules/ma-design/MaHeute.jsx", "utf8"); expect(h).toContain("const einAn = einStandAn() && !nurLesen"); expect(h).toContain("{einAn ? <BeiDirLeser");
+    const h = fs.readFileSync("src/modules/ma-design/MaHeute.jsx", "utf8"); expect(h).toContain("const einAn = einStandAn() && !!q && !q.nurLesen"); expect(h).toContain("{einAn ? <BeiDirLeser");
   });
 });

@@ -463,11 +463,7 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const aushaengeListe = V.aushaenge || aushaengeOffen;
   const zuKarte = !!(zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(zurUnterschrift.liste) && zurUnterschrift.liste.length);
   const aushangKarte = Array.isArray(aushaengeListe) && aushaengeListe.length > 0;
-  const nurLesen = !!(q && q.nurLesen);
-  // PLAN 22.12 (AU-4.2c, planspiel:plan_konzept_1222) : « bei dir » se calcule UNE fois, pour Heute et pour « Mein digitaler Zwilling » ; AUS : null.
-  const einAn = einStandAn() && !nurLesen && !!q;
-  const ein = useEinStand({ an: einAn, aufgaben: alle, gelesen, person: meId, zeit, tueren: { chat: q && q.onTab ? () => q.onTab("chat") : null, profil: (q && q.onProfil) || null } });
-  const liste = ein ? ein.zeilen : s0 || !Array.isArray(alle) ? alle : alle.filter((z) => !(z && ((z.id === "unterschreiben" && zuKarte) || (z.id === "unterweisung" && aushangKarte))));
+  const einAn = einStandAn() && !!q && !q.nurLesen; const ein = useEinStand({ an: einAn, aufgaben: alle, gelesen, person: meId, zeit, tueren: { chat: q && q.onTab ? () => q.onTab("chat") : null, profil: (q && q.onProfil) || null } }); const liste = ein ? ein.zeilen : s0 || !Array.isArray(alle) ? alle : alle.filter((z) => !(z && ((z.id === "unterschreiben" && zuKarte) || (z.id === "unterweisung" && aushangKarte))));   // PLAN 22.12 (AU-4.2c, planspiel:plan_konzept_1222) : « bei dir » compté UNE fois, pour Heute et « Mein digitaler Zwilling » ; AUS : null, la liste d'hier
   const fgQ = RQ.useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
   const fgS = s0 ? fgDerSchicht(fgQ.data, { maId: meId, name, datum: isoDay(s0.dd instanceof Date && !isNaN(s0.dd) ? s0.dd : zeit), baustelle: s0.baustelle }) : null;
   const fgText = V.fgText || (fgS ? (fgS.abgesagt && !fgS.binFahrer ? `${tt("Fahrgemeinschaft")}: ${tt("abgesagt")}` : fgS.binFahrer ? tt("Fahrgemeinschaft: du fährst") : `${tt("Fahrgemeinschaft")}: ${(fgS.fg.fahrer && fgS.fg.fahrer.name) || "—"} ${tt("fährt")}`) : "");
@@ -482,6 +478,7 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
   const schichtChatUngelesen = schichtFaden ? Number(fadenUngelesen[schichtFaden.id]) || 0 : (q && q.teamUngelesen) || 0;
   const zuZeigen = () => { try { const el = document.querySelector('[data-anker="sakra-mappe-zur-unterschrift"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* rien */ } };
   const titel = s0 ? (ph.phase === "vor" ? "Vor deiner Schicht" : "Noch offen") : "Für dich";
+  const nurLesen = !!(q && q.nurLesen);
 
   // HOTFIX 5 (13.12, ma:zwilling_einfach_1213) : « Dein Stand » collé sous l'en-tête — la seule chose à faire maintenant
   // (la première ligne de la liste la plus pressante) ; l'en-tête montre déjà la Schicht et la liste dit déjà « Nichts
@@ -537,10 +534,9 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
       {abwBlatt}{einAn ? <BeiDirLeser daten={daten} meId={meId} name={name} /> : null}
     </div>);
 }
-import { einStandAn } from "../zwillingMa/beiDir1222.js"; import { useEinStand, BeiDirLeser, offenWort } from "../zwillingMa/EinStand1222.jsx";   // PLAN 22.12 (AU-4.2c)
 // M9 C24-2 (30.11.2026) : la carte du Gesprächstermin (abwesenheit), import STATIQUE — aucun chunk neuf ; AUS = null.
 import GespraechTerminHeuteKarte from "../abwesenheit/components/GespraechTerminHeuteKarte.jsx";
 // HOTFIX 5 (13.12.2026) : « Dein Stand » (ma:zwilling_einfach_1213), import STATIQUE ; AUS = null.
 import { DeinStandKette, maEinfachAn } from "../maHeute/components/DeinStand.jsx"; import { v2TerrainHeld } from "../v2/ansicht/terrain/V2TerrainMa.jsx"; import { useBestaetigung as useBestaetigungA59 } from "../bestaetigung/hooks.js"; import { alleSchichtenVon as alleSchichtenVonA59, selbstAntwortErlaubt as selbstAntwortErlaubtA59 } from "../bestaetigung/logic.js"; const MA_BESTAETIGUNG = Object.freeze({ useBestaetigung: useBestaetigungA59, alleSchichtenVon: alleSchichtenVonA59, selbstAntwortErlaubt: selbstAntwortErlaubtA59 });   /* A59 (19.12) : la porte de la confirmation passée à V2 (V2 n'importe plus bestaetigung/logic|hooks) */   // V2-TERRAIN (18.12) : import STATIQUE, aucun chunk neuf ; AUS : rien rendu, rien lu
 // K2 (05.12.2026) : Mein digitaler Zwilling app MA (zwilling:mein_zwilling_ma_1205), import STATIQUE — aucun chunk neuf ; AUS = null.
-import MeinZwillingPlatz from "../maHeute/components/MeinZwillingPlatz.jsx";
+import MeinZwillingPlatz from "../maHeute/components/MeinZwillingPlatz.jsx"; import { einStandAn } from "../zwillingMa/beiDir1222.js"; import { useEinStand, BeiDirLeser, offenWort } from "../zwillingMa/EinStand1222.jsx";   // PLAN 22.12 (AU-4.2c)
