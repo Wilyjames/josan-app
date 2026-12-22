@@ -24,11 +24,12 @@ textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkoste
 n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
-**22.12.2026 ~06:30Z — P4 PRÊT (migration I166c, à poser par COORD2) ; P5 (ZeitBand « Fakten ») à examiner.**
+**22.12.2026 ~06:50Z — P4 PRÊT (migration I166c à poser) ; P5 en cours : commit 6006e36c92, voisins + build dist-p5 en cours.**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
 - **P3 PRÊT** c2/nicht-gelesen-p3-1221 @ 82e1cc1b6d, clé fix:v2_vertretung_nicht_erlaubt_1221 (CONTROLE-OK, poussée).
+- **P5 EN COURS** c2/nicht-gelesen-p5-1221 @ 6006e36c92 (local, wt-p5), clé fix:v2_zeit_fakten_echt_1221 : « Fakten: nicht gelesen » (écran Zeit, copie vide) → renvoi au bloc réel Vier Daten ; dépend de concept:v2_vier_daten_basis_1220 AN.
 - **P4 PRÊT** c2/nicht-gelesen-p4-1221 @ 376dc8cf91 (CONTROLE-OK, poussée) : migration I166c 20261219506321 + inverse + banc PGlite (sans clé : additive) — MIGRATION À POSER.
 
 ## 3. Passé
@@ -40,12 +41,9 @@ n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes l
   quellenZeit / QuellenBand / EchtAnsicht (« Büro: … nicht erlaubt ») / compte du bandeau quellenUnten. Banc 19/19 UTC+Berlin.
 
 ## 4. En ce moment
-P4 = la proposition I166c (besoins/I166c/migration, 19.12) posée sur la branche (ordre COORD2 : « livre les migrations en paquet »).
-Banc PGlite i166c 6/6 UTC+Berlin ; prognose134, prevision-glossaire, migrationen-eindeutig verts ; c2-nach-vollstaendig 2 rouges
-AUSSI sur h81 (klassen_nachtrag). App montée GF /plan : 400 42703 parti, mention n° 112 partie (27 → 26), 0 nouvelle.
-Note : docs/plan-1217/compte2/besoins/I166c/PAQUET-P4-1221.md. En cours : voisins (bancs qui lisent supabase/migrations).
-Choix : PilotPult L0–L7 (32 mentions) NON traité comme lecteur : aucune source ne mesure l'état d'un Los (le fichier le dit) →
-brancher un lecteur serait inventer ; à trancher par COORD2 (texte « keine Quelle » au lieu de « nicht gelesen » ?).
+P5 : banc zeit-fakten-echt-1221 + bancs zeit/zeitluecken1220/maquette/texte 185/185 UTC+Berlin. En cours (ng/p5-voisins.sh) :
+voisins v2/ansicht, v2/zeit, architektur, v2/__tests__ (UTC puis Berlin), puis build dist-p5. Ensuite app montée GF/EL/Verwaltung
+/plan avec --an fix:v2_zeit_fakten_echt_1221,concept:v2_vier_daten_basis_1220 (AUS vs AN).
 
 ## 5. Prochaines étapes
 1. (P4 fait.)
