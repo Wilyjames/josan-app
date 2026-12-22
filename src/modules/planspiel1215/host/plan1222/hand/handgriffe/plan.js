@@ -19,7 +19,7 @@ export async function wocheStellen(p, tag) {
   for (let i = 0; i < 20; i += 1) { await p.warten(150); if (da()) return da(); }
   throw new HandNein("Die App konnte nicht prüfen, ob der Ersatz eingeplant werden darf. Nichts wurde geändert.");
 }
-const abwesendGemeldet = (liste, name, tag) => liste.some((a) => a && gleich(a.name, name) && !a.deletedAt && !["abgelehnt", "storniert"].includes(txt(a.status))
+export const abwesendGemeldet = (liste, name, tag) => liste.some((a) => a && gleich(a.name, name) && !a.deletedAt && !["abgelehnt", "storniert"].includes(txt(a.status))
   && (!tag || (txt(a.von) && txt(a.von) <= tag && tag <= (txt(a.bis) || txt(a.von)))));
 
 export const ersatz = {

@@ -7,7 +7,7 @@
 //  n'en trouve jamais ; il contredirait ce résultat.
 //  Le choix et le dernier résultat vivent dans `merk` (l'hôte) : la ville repeint le tiroir toutes les 60 s sans rien perdre.
 // ============================================================
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { appStand, appStandAbonnieren, appStandVersion } from "../../v2/anschluss/appStand.js";
 import { rechteAbonnieren, rechteStand } from "../../../lib/rechteSpeicher.js";
@@ -16,6 +16,10 @@ import { gesamtImHintergrund, laufWorkerAn } from "../../v2/anschluss/laufHinter
 import { gesamtPruefen } from "../../v2/szenario/gesamt.js";
 import * as M from "./wennEinsModell1222.js";
 import { stadtMarkenEins } from "./wennEins1222.js";
+import { handAn } from "./plan1222/hand/fenster.js";
+const WennUebernehmen = lazy(() => import("./plan1222/hand/WennUebernehmen.jsx"));   // clé planspiel:plan_konzept_1222 AUS : jamais chargé
+/** « Übernehmen » : la possibilité choisie devient les vrais gestes de l'app (plan1222/hand). */
+export const Uebernehmen = (p) => (handAn() ? <Suspense fallback={null}><WennUebernehmen {...p} /></Suspense> : null);
 
 const NG = M.NG, SUCHE_AB = 8, ZEILEN_MAX = 12, POSTEN_MAX = 9;
 const heuteBerlin = () => { try { return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date()); } catch { return ""; } };
@@ -146,6 +150,7 @@ function Ergebnis({ r, namen, rechnet }) {
         <div><small>nicht möglich, vorher</small><b>{schichten(v.nichtMoeglich)}</b><small>{v.stundenNichtMoeglich}</small></div><i aria-hidden="true">→</i>
         <div {...(d > 0 ? { "data-schlechter": "" } : d < 0 ? { "data-besser": "" } : {})}><small>nicht möglich, nachher</small><b>{schichten(n.nichtMoeglich)}</b><small>{n.stundenNichtMoeglich}</small></div>
       </div>
+      <Uebernehmen key={[...namen.keys()].join()} r={r} titel={[...namen.values()].join(" + ")} />
       {r.zeilen.length ? <ul className="we-erg">{z.map((x) => <Zeile key={x.id} z={x} namen={namen} />)}</ul> : <p data-we-gleich="">Keine Schicht dieser Woche wird dadurch anders.</p>}
       {r.zeilen.length > z.length ? <button type="button" className="we-leise" onClick={() => setAlle(true)}>{`Alle ${r.zeilen.length} zeigen`}</button> : null}
       {r.zeilen.length && r.unveraendert ? <p className="we-grund">{`${schichten(r.unveraendert)} ${r.unveraendert === 1 ? "bleibt" : "bleiben"} gleich.`}</p> : null}
@@ -207,7 +212,7 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
         <div className="we-kopf"><h4>Deine Ereignisse</h4><button type="button" className="we-leise" onClick={() => setE([])}>Alles zurücksetzen</button></div>
         <ul className="we-ev">{E.map((e) => <li key={e.id}><span>{namen.get(e.id)}</span><button type="button" aria-label={`Entfernen: ${namen.get(e.id)}`} onClick={() => setE(M.umschalten(E, e))}>×</button></li>)}</ul>
       </div> : null}
-      {!E.length ? null : Zusatz && aktuell && !r.fehler ? <Zusatz key={sig} b={b} ereignisse={E} r={r} namen={namen} rechnen={rechnen} merk={merk} schluessel={sig} markieren={markieren} projekte={projekte} Zeile={Zeile} /> : <Ergebnis r={r} namen={namen} rechnet={rechnet} />}
+      {!E.length ? null : Zusatz && aktuell && !r.fehler ? <Zusatz key={sig} b={b} ereignisse={E} r={r} namen={namen} rechnen={rechnen} merk={merk} schluessel={sig} markieren={markieren} projekte={projekte} Zeile={Zeile} Tat={Uebernehmen} /> : <Ergebnis r={r} namen={namen} rechnet={rechnet} />}
     </div>
   );
 }

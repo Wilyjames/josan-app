@@ -74,7 +74,7 @@ function Stadt({ schritte, markieren, danach }) {
 }
 
 /** `start` : les bancs passent des possibilités déjà calculées. */
-export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, schluessel, markieren = () => {}, projekte = () => null, Zeile, start = null }) {
+export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, schluessel, markieren = () => {}, projekte = () => null, Zeile, Tat = () => null, start = null }) {
   const da = merk.optionen && merk.optionen.b === b && merk.optionen.s === schluessel ? merk.optionen.x : start;
   const [x, setX] = useState(da), [wahl, setWahl0] = useState((merk.optionen && merk.optionen.s === schluessel && merk.optionWahl) || null), [alle, setAlle] = useState(false);
   const setWahl = (id) => { merk.optionWahl = id; setWahl0(id); };
@@ -108,6 +108,7 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
         <div {...(n.minutenNichtMoeglich > v.minutenNichtMoeglich ? { "data-schlechter": "" } : n.minutenNichtMoeglich < v.minutenNichtMoeglich ? { "data-besser": "" } : {})}><small>{L.length > 1 ? `nachher, mit ${o.buchstabe}` : "nicht möglich, nachher"}</small><b>{`${n.nichtMoeglich} ${n.nichtMoeglich === 1 ? "Schicht" : "Schichten"}`}</b><small>{n.stundenNichtMoeglich}</small></div>
       </div>
       {frist ? <p>{`Erste Entscheidung bis ${frist}.`}</p> : null}
+      {x ? <Tat key={oid} r={R} titel={`${[...namen.values()].join(" + ")}${o && L.length > 1 ? `: ${o.name}` : ""}`} /> : null}
       <Stadt key={`${oid}${L.length}`} schritte={schritte} markieren={markieren} danach={danach} />
       <h4>Stunden je Bereich</h4>
       <Glieder g={O.glieder(b, R)} />
