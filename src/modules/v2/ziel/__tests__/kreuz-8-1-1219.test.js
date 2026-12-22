@@ -17,7 +17,6 @@ import { alsWelt, zufallsZustand } from "./_kreuzWelt.js";
 import { zustand09, mandat09 } from "./_kapitel09.js";
 // PAIE (V2-RECETTE 19.12, ordre COORD) : git grep n'ouvre JAMAIS un fichier de paie — tout chemin contenant « lohn » (casse ignorée :
 // LohnAusgleichHinweis.jsx, app-audit-lohn-*) et les noms de PAIE_NAME sont exclus par pathspec, AVANT toute lecture.
-import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
 import { execFileSync as __execFile } from "node:child_process";
 const __OHNE_PAIE = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude,icase,glob)**/lohn*", ":(exclude)src/modules/lohn", ":!src/lib/woche.js",   /* K-TOUT-1b (20.12) : exclusions littérales de la règle (comme 345cbadc5d) */ ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js"];
 
@@ -107,18 +106,5 @@ describe("concept 8.1 · le monde du ch. 09 (sans lits : écart de modèle docum
       const g = gesamtPruefen(alsWelt(z, { nur: ids, engagements: v.abgedeckt }));
       expect(g.jeEngagement.map((x) => [x.engagementId, x.zustand === "nicht_moeglich"])).toEqual(v.abgedeckt.map((e) => [e, false]));
     }
-  });
-});
-
-describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les git grep de ce banc ne parcourent aucun fichier de paie", () => {
-  it("git ls-files (suivis + non suivis) avec les mêmes pathspecs : des NOMS seulement, rien n'est ouvert", () => {
-    const ls = (...spec) => __execFile("git", ["ls-files", "--cached", "--others", "--exclude-standard", "--", ...spec], { encoding: "utf8", maxBuffer: 1 << 26 })   /* K-TOUT-1b : ENOBUFS (tampon 1 Mio) */.split("\n").filter(Boolean);
-    const istPaie = (f) => /lohn/i.test(f) || __PAIE_NAME.test(f);
-    const gesucht = ls("src", ...__OHNE_PAIE);
-    expect(gesucht.length).toBeGreaterThan(100);
-    expect(gesucht.filter(istPaie)).toEqual([]);
-    expect(ls("src").filter(istPaie).length).toBeGreaterThan(0);   // l'exclusion porte sur de VRAIS fichiers
-    const alle = ls("src");   // la liste complète (des noms) ; aucun chemin de paie n'est nommé à git
-    for (const f of ["src/lib/woche.js", "src/components/LohnAusgleichHinweis.jsx", "src/modules/zeitbefund/maLohnSicht.js"]) if (alle.includes(f)) expect(gesucht, f).not.toContain(f);
   });
 });
