@@ -89,6 +89,11 @@ export function basisLesen(stand, { heute = "", jetzt = null, profil = null, sel
   const unklar = vielleichtDa(liste(l.a.eingabe.zuteilungen), eindeutig.mehrdeutig);
   if (unklar.length) Object.assign(l, { g: null, welt: { ...l.welt, personal: { ...l.welt.personal, ressourcen: l.welt.personal.ressourcen.map((r) => { const s = unklar.filter((x) => x.ressourceId === r.id).map((x) => x.segment);
     return s.length ? { ...r, eigenschaften: { ...r.eigenschaften, sperren: [...liste(r.eigenschaften.sperren), ...s] } } : r; }) } } });
+  //  AU-7.6 : une Schicht planifiée compte pour le repos, même si la personne n'y est plus apte (motor.js `planZaehlt`). Le « vorher » déjà
+  //  calculé reste bon quand le moteur y a gardé tout le plan ; sinon il est recalculé avec la même règle.
+  const da0 = l.g && new Set(liste(l.g.personal.zuteilungen).map((z) => `${z.ressourceId}§${z.engagementId}`)), e0 = new Set(liste(l.welt.engagements).map((e) => e.engagementId)), plan0 = liste(l.welt.personal.zuteilungen).filter((z) => e0.has(z.engagementId));
+  if (!da0 || plan0.some((z) => !da0.has(`${z.ressourceId}§${z.engagementId}`))) l.g = null;
+  l.welt = { ...l.welt, personal: { ...l.welt.personal, regeln: { ...l.welt.personal.regeln, planZaehlt: true } } };
   const ab = jetztAb || berlinMinuten(w.von, "00:00");
   const b = { gelesen: true, unklar: unklar.length > 0, teilbar, netto, stand, wochen, heute, von: w.von, bis: w.bis, l, ab, profil, selbst, leser, sichtbar: ortSichtbar(leser), tafel: namenTafel(stand) };
   b.bedarfe = liste(l.a.eingabe.bedarfe).filter((x) => { const t = berlinTeile(x.segment.von).tag; return t >= b.von && t <= b.bis; });
@@ -224,6 +229,7 @@ export function kopieMit(b, ereignisse, eingriff = null) {
   const welt = variante(quelle.welt, { ohneEngagements: [...weg], plusEngagements: neu.filter((n) => !weg.has(n.engagementId)), plusRessourcen: liste(X.verstaerkung), aendern(w) {
     // une affectation d'un engagement retiré ou d'une personne absente (à partir de maintenant) n'existe plus sur la copie
     w.personal.zuteilungen = liste(w.personal.zuteilungen).filter((z) => !weg.has(z.engagementId) && !loesen.has(`${z.ressourceId}§${z.engagementId}`) && !(personen.has(z.ressourceId) && fehltAb(b, E, z.ressourceId, z.segment.von)));
+    w.personal.regeln = { ...w.personal.regeln, planZaehlt: true };   // aussi quand la semaine est relue (Nachweis)
     for (const s of setzen) { const x = liste(w.engagements).find((y) => y.engagementId === s.eid); if (x) w.personal.zuteilungen.push({ ressourceId: s.rid, engagementId: s.eid, segment: { ...x.segment }, rolle: s.rolle }); }
     for (const r of w.personal.ressourcen) if (personen.has(r.id)) r.eigenschaften.sperren = [...liste(r.eigenschaften.sperren), ...abwesendVon(b, E, r.id)];
     for (const o of liste(X.ohne)) for (const r of w.personal.ressourcen) if (r.id === o.rid) r.eigenschaften.nein = [...liste(r.eigenschaften.nein), { von: o.von, bis: o.von + 1 }];   // « ohne diese Person » : jugé au début de la Schicht
