@@ -32,7 +32,7 @@ export function verlustEinheitenAus(verdikte, befund) {
 
 /** La Tafel recalculée avec la ligne « Verlust » (les options de la porte V2Tafel), ou null. PUR. */
 export function verlustTafelBild(quelle) {
-  if (!quelle || quelle.kopie || !Array.isArray(quelle.verlustEinheiten)) return null;
+  if (!quelle || quelle.kopie || !(Array.isArray(quelle.verlustEinheiten) || Array.isArray(quelle.leistungen))) return null;   // P9 : `leistungen` (ligne « Nachweis »)
   const { tafelOptionen, ...q } = quelle;
   return tafelBild(q, tafelOptionen && typeof tafelOptionen === "object" ? tafelOptionen : {});
 }

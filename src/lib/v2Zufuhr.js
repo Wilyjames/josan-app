@@ -189,3 +189,49 @@ export function v2DurchfuehrungLaden({ weeks = null, lesen = null, frisch = null
     })
     .catch(() => null);
 }
+
+/** C2-NICHT-GELESEN P9 (22.12.2026, compte 2) — fix:v2_tafel_nachweis_1221 (clé lue par la V2, pas ici) : LE LEISTUNGSNACHWEIS DE CHAQUE
+ *  SCHICHT dont l'échéance tombe dans [von, bis] (la semaine de la Lage). Échéance = jour de la Schicht + Frist ; la Frist se règle là
+ *  où se règlent les autres (Einstellen › Fristen : sorte « relance », élément « ln_nachweis », Tage), Standard 7 (COORD2, 22.12 08:47Z).
+ *  Une Schicht porte un LN si une fonction Sakra/BÜP y est affectée (ln/logic.js `traegtLn`). Accepté : sa pièce, une pièce voisine dont
+ *  la période la couvre, ou la période acceptée par la Disposition (« box ») ; la date la plus ancienne fait foi. Accepté sans date
+ *  connue (Haken im Plan) → `ohneDatum`, jamais « en retard ». Lecture pure ; une seule source non lue → null (« nicht gelesen »).
+ *  @returns Promise<null | { weeks, ln: { "<weekTag>|<block>|<tag>": { am: minutes|null, ohneDatum } }, frist: { tage, gesetzt, gelesen } }> */
+export function v2LnNachweisLaden({ von = "", bis = "", lesen = null, frisch = null, plan = null, fristen = null } = {}) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(von) || !/^\d{4}-\d{2}-\d{2}$/.test(bis)) return Promise.resolve(null);
+  return Promise.all([plan || import("../data/repositories/planung.js"), import("./ladeplan.js"), import("./dates.js"), import("./storage.js"), import("../modules/ln/logic.js"), import("../modules/zwillingRegler/leitstand/fristenWirken.js")])
+    .then(async ([pl, lp, da, st, ln, fw]) => {
+      let f = fristen || (fw.fristenStand() ? fw.fristenStand() : null);
+      if (!f) { try { const { supabase } = await import("../supabase.js"); const r = await supabase.rpc("zwilling_fristen_wirksam", {}); f = !r.error && r.data && Array.isArray(r.data.fristen) ? r.data.fristen : null; } catch { f = null; } }
+      const g = f ? fw.fristGefunden("relance", "ln_nachweis", {}, f) : null;
+      const ok = !!g && g.einheit === "tage" && Number(g.wert) > 0;
+      const frist = { tage: ok ? Number(g.wert) : fw.LN_NACHWEIS_TAGE, gesetzt: ok, gelesen: !!f };
+      const LN = await (lesen || st.sGet)("state:ln", {});
+      if (!(frisch || st.frischGelesen)("state:ln") || !LN || typeof LN !== "object" || Array.isArray(LN)) return null;
+      const idx = await pl.planungRepository.listWeeks();
+      if (!Array.isArray(idx)) return null;
+      const a = da.berlinTagPlus(von, -Math.ceil(frist.tage) - 1), z = bis;
+      const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const tags = [...new Set(idx)].filter((t) => { const e = t && lp.tagEnde(t); if (!e) return false; const so = iso(e); return so >= a && da.berlinTagPlus(so, -6) <= z; });
+      const weeks = tags.length ? await pl.wochenLesen(tags, { basis: false, werfen: true }) : [];
+      if (weeks.some((w) => !w)) return null;                            // une semaine de l'index non rendue : le compte serait faux
+      const ms = (x) => { const t = Date.parse(x || ""); return Number.isFinite(t) ? Math.floor(t / 60000) : null; };
+      const am = (rec) => (ln.lnRecAkzeptiert(rec) && ln.lnRecMitInhalt(rec) ? ms(rec.pruefTs || (rec.st !== "geprueft" ? rec.ts : "")) ?? -1 : null);   // −1 : accepté, date inconnue
+      const out = {};
+      for (const w of weeks) (Array.isArray(w.blocks) ? w.blocks : []).forEach((b, bi) => {
+        const box = LN[`${w.tag}|${bi}|box`];
+        for (let d = 0; d < 7; d += 1) {
+          if (!(b.pers || []).some((p) => { const c = p && p.perDay && p.perDay[d]; return c && c.gemeldet && ln.traegtLn(c.funktion); })) continue;
+          const tag = da.berlinTagPlus(iso(lp.tagEnde(w.tag)), d - 6);
+          const daten = [am(LN[`${w.tag}|${bi}|${d}`])];
+          for (const [k, r] of Object.entries(LN)) if (k.startsWith(`${w.tag}|${bi}|`) && /\|[0-6]$/.test(k) && r && r.zeitraum && String(r.zeitraum.von) <= tag && tag <= String(r.zeitraum.bis)) daten.push(am(r));
+          if (box && box.bestaetigt && (!Array.isArray(box.tage) || box.tage.includes(d))) daten.push(ms(box.ts) ?? -1);
+          const haken = /^x$/i.test(String((b.days && b.days[d] && b.days[d].ln) || "").trim());
+          const mit = daten.filter((x) => x != null && x >= 0);
+          out[`${w.tag}|${bi}|${d}`] = { am: mit.length ? Math.min(...mit) : null, ohneDatum: !mit.length && (haken || daten.includes(-1)) };
+        }
+      });
+      return { weeks, ln: out, frist };
+    })
+    .catch(() => null);
+}
