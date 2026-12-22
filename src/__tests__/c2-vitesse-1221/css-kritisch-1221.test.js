@@ -144,12 +144,12 @@ describe("⑤ la redirection (resolveId)", () => {
 // ---- ⑥ la variante du hook, dans un document minimal (pas de jsdom dans le dépôt) ----------------------------------
 function fauxDocument() {
   const els = new Map(); const head = { kinder: [], appendChild(e) { this.kinder.push(e); if (e.id) els.set(e.id, e); return e; } };
-  let schirm = false;
+  let schirm = false, wahl = false;
   return {
-    head, setSchirm(v) { schirm = v; },
+    head, setSchirm(v) { schirm = v; }, setWahl(v) { wahl = v; },
     createElement: () => { const e = { _id: "", textContent: "" }; Object.defineProperty(e, "id", { get() { return e._id; }, set(v) { e._id = v; els.set(v, e); } }); return e; },
     getElementById: (id) => els.get(id) || null,
-    querySelector: (s) => (s === '[data-anker$=".schirm"]' && schirm ? {} : null),
+    querySelector: (s) => (s === '[data-anker$=".schirm"]' && schirm ? {} : s === ".pw-root" && wahl ? {} : null),
   };
 }
 function fauxFenster() {
@@ -218,6 +218,24 @@ describe("⑥ la variante useAppStilKritisch1221", () => {
     expect(text()).toBe(K);
     expect(await H.vollEinsetzen(async () => "VOLL4{}")).toBe(true);
     expect(text()).toBe("VOLL4{}");
+  });
+  it("HOTFIX 22.12 · « Profil wählen » compte comme un écran : la feuille entière vient au creux, sans attendre la borne ni un doigt", async () => {
+    H.appStilEinsetzen(); H._zuruecksetzen1221();
+    const laden = vi.fn(async () => "VOLL5{}");
+    H.vollPlanen({ laden, fenster: fen, doc, grenze: 60000 });
+    await vi.advanceTimersByTimeAsync(500); expect(laden).not.toHaveBeenCalled();
+    doc.setWahl(true);
+    await vi.advanceTimersByTimeAsync(800); await Promise.resolve(); await Promise.resolve();
+    expect(laden).toHaveBeenCalledTimes(1); expect(text()).toBe("VOLL5{}");
+  });
+  it("HOTFIX 22.12 · le téléchargement échoue deux fois : redemandé tout seul, l'écran ne reste jamais sur la feuille critique", async () => {
+    H.appStilEinsetzen(); H._zuruecksetzen1221();
+    let n = 0; const laden = vi.fn(async () => { n += 1; if (n < 3) throw new Error("hors ligne"); return "VOLL6{}"; });
+    H.vollPlanen({ laden, fenster: fen, doc, grenze: 100 });
+    await vi.advanceTimersByTimeAsync(200); expect(laden).toHaveBeenCalledTimes(1); expect(text()).toBe(K);
+    await vi.advanceTimersByTimeAsync(H.WIEDER_MS + 50); expect(laden).toHaveBeenCalledTimes(2); expect(text()).toBe(K);
+    await vi.advanceTimersByTimeAsync(H.WIEDER_MS + 50); expect(laden).toHaveBeenCalledTimes(3); expect(text()).toBe("VOLL6{}");
+    await vi.advanceTimersByTimeAsync(5 * H.WIEDER_MS); expect(laden).toHaveBeenCalledTimes(3);
   });
   it("hors navigateur (pas de document) : rien n'est posé, rien n'est planifié", async () => {
     vi.unstubAllGlobals(); vi.stubGlobal("document", undefined);
