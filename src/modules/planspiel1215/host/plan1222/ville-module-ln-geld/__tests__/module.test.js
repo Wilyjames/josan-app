@@ -61,7 +61,7 @@ it("kurze Wörter: eine unvollständige Messung bleibt gesagt", () => {
 describe("nicht messbar ist nie frei", () => {
   it("Kraftstoff ohne messbare Anfrage und Lohn ohne AU-Zahl: kein grünes Haus, kein „alles frei“", () => {
     for (const b of [ungemessen({ titel: "Abweichung nicht gemessen", zeilen: [] }), lohnBefund({ monat: "2026-11", istOffen: 0, auFehlt: null, unbestaetigt: 0 })]) {
-      const s = modulSicht({ id: "x", name: "X" }, { stand: "gelesen", befund: b }); expect(s.ton).toBe("info"); expect(hausZeile([s])).toBe(null);
+      const s = modulSicht({ id: "x", name: "X" }, { stand: "gelesen", befund: b }); expect(s.ton).toBe("info"); expect(hausZeile([s]).text).toBe("nicht alles geprüft");
     }
     const ok = modulSicht({ id: "y", name: "Y" }, { stand: "gelesen", befund: { titel: "gut", zeilen: [] } }); expect(hausZeile([ok]).text).toBe("alles frei");
   });
