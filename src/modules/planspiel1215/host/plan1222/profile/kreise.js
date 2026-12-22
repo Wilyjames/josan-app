@@ -39,7 +39,7 @@ const gelesenM = (m) => !!m && !m.nichtGelesen && istZahl(m.ist);
 const inEinheit = (x, einheit) => (!istZahl(x) ? NICHT_GELESEN : !einheit || einheit === "h" ? stdText(x) : `${zahlText(x)} ${einheit === "Fälle" && x === 1 ? "Fall" : einheit}`);
 
 const STAND_WORT = f({ erreicht: "erreicht", abweichung: "Abweichung", nicht_gemessen: NICHT_GELESEN, nicht_messbar: "keine Quelle" });
-export const ZUSTAND_WORT = f({ gruen: "im Ziel", orange: "Abweichung", rot: "bremst das Ganze", nicht_gelesen: NICHT_GELESEN });
+export const ZUSTAND_WORT = f({ gruen: "im Ziel", teils: "nicht ganz gemessen", orange: "Abweichung", rot: "bremst das Ganze", nicht_gelesen: NICHT_GELESEN });
 
 function zieleVon(definition, gemessen) {
   const m = new Map(liste(gemessen && gemessen.ziele).map((z) => [z.id, z]));
@@ -64,17 +64,21 @@ export function profilKreise({ stand = null, ziele = {}, regelkreise = {}, hebel
     const eigene = einheit !== "h", roh1 = gelesen ? (eigene ? m.abstand : m.abstandStunden) : null, abstand = istZahl(roh1) ? roh1 : null;
     const v0 = verlustVon(stand, p), verlust = v0 === 0 && !gelesen ? null : v0;   // 0 sans mesure lue = « nicht gelesen », jamais un faux 0
     const anteil = e && istZahl(e.gewicht) && !(e.gewicht === 0 && !gelesen) ? e.gewicht : null;
-    const g = gelesen && e ? liste(stand.glieder).find((x) => liste1(e.glieder).includes(x.nr) && x.messung && x.messung.ist === m.ist && x.messung.soll === m.soll) : null;
+    const g = gelesen && e ? liste(stand.glieder).find((x) => (liste1(e.glieder).includes(x.nr) || (!liste1(e.glieder).length && !e.bedingung)) && x.messung && x.messung.ist === m.ist && x.messung.soll === m.soll) : null;
     const zl = zieleVon(regelkreise[p], ziele[p] || (e && liste(e.ziele).length ? e : null));
     const abw = zl.some((z) => z.stand === "abweichung"), bremst = !!engpass && haelt.some((h) => h.key === engpass);
     const zieleOk = zl.length > 0 && zl.every((z) => z.stand === "erreicht");
     const schlecht = abw || (abstand != null && abstand > 0);
-    const zustand = schlecht ? (bremst ? "rot" : "orange") : abstand != null || (zieleOk && !haelt.length) ? "gruen" : "nicht_gelesen";
+    // 0 Fälle dans la liste de celui qui regarde ne prouve rien pour une condition : « im Ziel » seulement si ses objectifs sont tous mesurés et atteints
+    const nurFaelle = haelt.length > 0 && haelt.every((h) => h.art === "bedingung"), zieleDa = !!ziele[p] || !!(e && liste(e.ziele).length);
+    const halb = abstand != null && !zieleOk && (nurFaelle || zieleDa);
+    const zustand = schlecht ? (bremst ? "rot" : "orange") : halb ? "teils" : abstand != null || (zieleOk && !haelt.length) ? "gruen" : "nicht_gelesen";
     return {
       profil: p, name: nameVon(p), rolle: txt(regelkreise[p] && regelkreise[p].rolle) || null, haelt, haeltText: haelt.length ? haelt.map((h) => h.label).join(" · ") : OHNE_GLIED[p],
       soll: { wert: gelesen && istZahl(m.soll) ? m.soll : null, text: !gelesen ? NICHT_GELESEN : m.soll == null ? "nicht festgelegt" : inEinheit(m.soll, einheit), herkunft: (m && m.sollHerkunft && m.sollHerkunft.text) || null }, einheit,
       ist: { wert: gelesen ? m.ist : null, text: gelesen ? inEinheit(m.ist, einheit) : NICHT_GELESEN, quelle: (m && m.istQuelle) || null, zeit: (m && m.istZeit) || null, geschaetzt: !!(m && m.geschaetzt), nichtGelesen: gelesen ? null : (m && m.nichtGelesen) || "Stand dieses Profils" },
       abstand, abstandText: abstand == null ? NICHT_GELESEN : abstand > 0 ? `${inEinheit(abstand, einheit)} ${einheit === "h" && haelt.some((h) => h.art === "glied") ? "fehlen" : "über dem Soll"}` : "im Soll",
+      gemessenBei: g && (e.glieder.length !== 1) ? g.label : null,   // un profil de plusieurs maillons (ou la Leitung) : lequel ces heures mesurent
       unterwegs: g && istZahl(g.offenStunden) && g.offenStunden > 0 ? g.offenStunden : null,
       zieleText: zl.length ? `${zl.filter((z) => z.stand === "erreicht").length} von ${zl.length} Zielen erreicht` : null,
       faelle: e && istZahl(e.faelle) ? e.faelle : null, totzeit: (e && e.totzeit) || null, verlust, verlustText: verlust == null ? NICHT_GELESEN : verlust > 0 ? `${stdText(verlust)} verloren` : "keine Stunde verloren",
