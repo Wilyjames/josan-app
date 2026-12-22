@@ -10,7 +10,7 @@ const texte = (c) => [c.name, ...c.zeilen.map((z) => z[0])].join(" | ");
 describe("la ville dit l'état commun", () => {
   it("gares : Ist, Soll et perte ; une seule Engpass ; les pertes font la Abweichung", () => {
     const s = mitZwilling(), M = stadtModell(s);
-    expect(texte(M.chips.g3)).toMatch(/^Bestätigt \| 61,8 von 90,9 Std\. \| −24 Std\. · hier hakt es$/);
+    expect(texte(M.chips.g3)).toMatch(/^Bestätigt \| 61,8 von 90,9 Std\. \| −24 Std\. · hier hakt es \| bis heute$/);
     expect(Object.values(M.chips).filter((c) => c.art === "eng")).toHaveLength(1); expect(M.kette.engpass).toBe(3);
     expect(M.kette.glieder.reduce((a, g) => a + g.verlust, 0)).toBeCloseTo(s.summe.verlust, 5);
     expect(texte(M.chips.g7)).toBe("Bilanz | Ist nicht gelesen"); expect(M.kette.glieder[6]).toMatchObject({ gemessen: false, ist: null });

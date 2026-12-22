@@ -273,6 +273,8 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     // démonté après le geste qui ferme (jamais pendant le rendu de la couche elle-même)
     if (s) Promise.resolve().then(() => { try { s.wurzel.unmount(); } catch { /* déjà démontée */ } });
   };
+  // KARTE ANTWORTET 22.12 (planspiel:karte_fuenf_fragen_1222 ; AUS ou lieu sans réponse : null, la couche d'hier) : les cinq questions du lieu, à droite
+  const fragenSeite = (id) => { try { const F = typeof window !== "undefined" && window.PL ? window.PL.fragen : null; return F && F.hat(id) ? (platz) => F.innen(platz, id) : null; } catch { return null; } };
   const oeffnen = (el, id, { zu = null, einstellen = null, kw = null, titel = null, viertel = null } = {}) => {
     const w = was(id);
     if (!el || !w || w.art !== "innen") return false;
@@ -283,7 +285,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     // ABLÄUFE 1218 : lecture seule (la ville n'a pas de fiche « ablauf.* » à régler) ; aucun quartier dans le fil — un Ablauf n'en a
     // pas, et PL.heim d'un id inconnu de la ville rend son repli (« Regler »), qui serait inventé : le fil est « Stadt › <Ablauf> »
     const ablauf = w.ref && typeof w.ref === "object" && w.ref.domaene === "ablauf";
-    app._innenSchicht = { wurzel, props: { start: w.ref, startTitel: zentrale ? "Autopilot" : txt(titel) || null, viertel: zentrale || ablauf ? null : txt(viertel) || null, thema: "dunkel", stand: 0,
+    app._innenSchicht = { wurzel, props: { elementId: txt(id), start: w.ref, startTitel: zentrale ? "Autopilot" : txt(titel) || null, viertel: zentrale || ablauf ? null : txt(viertel) || null, thema: "dunkel", stand: 0, seite: fragenSeite(id),
       zu: () => { schliessen(); if (zu) zu(); }, einstellen: einstellen && !ablauf ? () => { schliessen(); einstellen(); } : null } };
     malen();
     const f = piedFuer(id, an ? { an } : {}); if (f) fussLaden(app._innenSchicht, f);   // PLANSPIEL 1221 (clés AUS : rien)

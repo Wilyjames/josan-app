@@ -8,9 +8,36 @@
 //   · inhalte = les Abläufe, les signaux et les gestes de l'intérieur d'aujourd'hui, chacun dans la pièce de son étape.
 //  Un plan : { raeume: [{ id, name, moebel, wort, leer, quellen }], tuer, zurueck, eingang, ausgang, ablauf, signal } ; `quellen` = les mots de
 //  `nichtGelesen` qui rendent la pièce aveugle ; `ablauf` et `signal` = [[motif, pièce]…], le dernier motif prend tout.
-//  Meubles dessinés : schalter, schreibtisch, besprechung, tafel, regal, tresor, postfach, pult, bett, parkplatz.
+//  Pour le dessin du socle (_vertrag.js, bild/) : stufen[].moebel et text, objekt.kurz (la deuxième ligne de l'étiquette : la première
+//  condition qui arrête), objekt.fragen (les cinq questions, plus les nuits, les places, la semaine et ce qui est posé chez l'objet), antwort.
+//  Meubles nommés : schalter, schreibtisch, besprechung, tafel, regal, tresor, postfach, pult, bett, parkplatz.
 // ============================================================
 import { txt, liste, istObj } from "./_hilfeW2.js";
+import { istStueck } from "./_belegeW2.js";
+
+/** Le meuble nommé → celui que le socle sait dessiner. */
+const FORM = Object.freeze({ schalter: "schalter", schreibtisch: "buero", besprechung: "buero", tafel: "tafel", regal: "regal", tresor: "akten", postfach: "akten", pult: "telefon", bett: "betten", parkplatz: "hof" });
+const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+const HOECHSTENS = 12;   // au-delà, le nombre ; la liste entière reste sous « Alle bisherigen Angaben »
+const tagDe = (t) => `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(0, 4)}`;
+const mitNamen = (l) => (l.length ? `: ${l.join(", ")}` : "");
+const PLATZ = Object.freeze({ fahrer: "Fahrer", leer: "Fahrer fehlt", zugesagt: "zugesagt", wartet: "Mitfahrer", frei: "frei", zuviel: "zu viel" });
+/** Les questions de la fiche : les cinq du contrat, puis ce que seul cet objet sait dire. */
+function fragenVon(o, id) {
+  const f = o.fuenf, gruppe = id.startsWith("bestand:"), aus = gruppe ? [] : [["Was ist geplant?", f.geplant], ["Was ist erledigt?", f.getan], ["Welche Nachweise gibt es?", f.beweise], ["Was fehlt?", f.fehlt]].map(([frage, a]) => ({ frage, antwort: [a || "nicht gelesen"] }));
+  if (o.naechte) aus.push({ frage: "Welche Nächte?", antwort: o.naechte.map((n) => `${tagDe(n.tag)}: ${n.zustand === "zu" ? "nicht nutzbar" : n.zustand === "doppelt" ? "doppelt belegt" : n.zustand}${mitNamen(n.namen)}`) });
+  if (o.plaetze) aus.push({ frage: "Wer sitzt wo?", antwort: o.plaetze.map((p, i) => `Platz ${i + 1}: ${PLATZ[p.zustand]}${mitNamen(p.name ? [p.name] : [])}`) });
+  if (o.woche && o.woche.some((w) => w.zustand)) aus.push({ frage: "Wer fährt an welchem Tag?", antwort: o.woche.map((w) => `${tagDe(w.tag)}: ${w.name || w.zustand || "nicht gelesen"}`) });
+  const T = liste(o.teile);
+  if (T.length) aus.push({ frage: gruppe ? "Was steht hier?" : "Was liegt dabei?", antwort: [...T.slice(0, HOECHSTENS).map((t) => [t.name, t.grund, t.stand].filter(Boolean).join(" · ")), ...(T.length > HOECHSTENS ? [`und ${T.length - HOECHSTENS} weitere`] : [])] });
+  return aus;
+}
+const kurzVon = (o, plan) => (o.zustand === "blockiert" || o.zustand === "offen" ? (o.zustand === "offen" && (plan.kurz || {})[o.stufe]) || (o.bedingungen.find((b) => b.zustand === o.zustand) || {}).name || null : null);
+function antwortVon(objekte, nichtGelesen) {
+  const n = (z) => objekte.filter((o) => o.zustand === z).length, b = n("blockiert"), f = n("offen"), offen = f ? `${f} ${f === 1 ? "Sache ist" : "Sachen sind"} noch offen` : "";
+  if (!objekte.length) return nichtGelesen.length ? "Hier ist noch nicht alles gelesen" : "Hier wartet nichts";
+  return b ? `An ${b} ${b === 1 ? "Stelle" : "Stellen"} geht es nicht weiter${offen && `, ${offen}`}` : offen || "Alles läuft";
+}
 
 const zahlOderNull = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const link = (v) => (/^\//.test(txt(v)) ? txt(v) : null);
@@ -37,7 +64,7 @@ export function gebaeude(M, { plan, alt = null, nur = null }) {
   const danach = (id) => { const z = (plan.tuer || {})[id]; return da.has(z) ? z : (T[T.findIndex((r) => r.id === id) + 1] || {}).id || null; };
   const stufen = T.map((r) => {
     const fehlt = r.quellen.filter((q) => blind.has(q));
-    return { id: r.id, name: r.name, raum: { name: r.name, moebel: r.moebel, wort: r.wort }, leer: besetzt.has(r.id) ? null : fehlt.length ? `${fehlt.join(", ")}: nicht gelesen.` : r.leer };
+    return { id: r.id, name: r.name, moebel: FORM[r.moebel], text: r.text || null, raum: { name: r.name, moebel: r.moebel, wort: r.wort }, leer: besetzt.has(r.id) ? null : fehlt.length ? `${fehlt.join(", ")}: nicht gelesen.` : r.leer };
   });
   const gaenge = [
     ...T.slice(1).map((r, i) => ({ von: T[i].id, nach: r.id, art: "weiter" })),
@@ -46,9 +73,10 @@ export function gebaeude(M, { plan, alt = null, nur = null }) {
   ];
   const objekte = M.objekte.map((o) => {
     const nach = o.zustand === "blockiert" ? danach(o.stufe) : null;
-    return { ...o, tuer: o.zustand !== "blockiert" ? null : { nach, name: nach ? `Tür zu ${name.get(nach)}` : `Ausgang zu ${plan.ausgang.name}`, grund: o.grund, wer: o.verantwortlich } };
+    const kurz = o.kurz || kurzVon(o, plan);
+    return { ...o, kurz: plan.mitTag && o.tag ? `${TAGE[new Date(`${o.tag}T00:00:00Z`).getUTCDay()]} · ${kurz || o.grund}` : kurz, fragen: fragenVon(o, o.id), tuer: o.zustand !== "blockiert" ? null : { nach, name: nach ? `Tür zu ${name.get(nach)}` : `Ausgang zu ${plan.ausgang.name}`, grund: o.grund, wer: o.verantwortlich } };
   });
-  return { ...M, achse: { art: "fluss", stufen, gaenge }, objekte, eingang: { ...plan.eingang }, ausgang: { ...plan.ausgang }, inhalte: heutigeInhalte(alt, plan, da) };
+  return { ...M, antwort: antwortVon(M.objekte.filter((o) => !istStueck(o)), M.nichtGelesen), achse: { art: "fluss", stufen, gaenge }, objekte, eingang: { ...plan.eingang }, ausgang: { ...plan.ausgang }, inhalte: heutigeInhalte(alt, plan, da) };
 }
-/** Une pièce : son id, son nom, son meuble (forme dessinée et mot), ce qu'elle dit vide, les sources qui la remplissent. */
-export const raum = (id, name, moebel, wort, leer, ...quellen) => Object.freeze({ id, name, moebel, wort, leer, quellen: Object.freeze(quellen) });
+/** Une pièce : son id, son nom, son meuble (forme et mot), ce qui s'y fait, ce qu'elle dit vide, les sources qui la remplissent. */
+export const raum = (id, name, moebel, wort, text, leer, ...quellen) => Object.freeze({ id, name, moebel, wort, text, leer, quellen: Object.freeze(quellen) });

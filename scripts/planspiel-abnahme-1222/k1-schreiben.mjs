@@ -1,0 +1,8 @@
+// K1 (compte 4) : essai dans la ville montée, monde inventé. A besoin de bank.mjs et woche.mjs de la branche c2/plan-abnahme-1222 (même dossier).
+import { bankStarten } from "./bank.mjs";
+const bank = await bankStarten({ karte: process.env.KARTE, an: (process.env.AN || "").split(",").filter(Boolean) });
+const q = async () => { const r = await bank.db.query("select key, md5(value::text) h, length(value::text) n from app_state where key ~ 'ist|anwesen|durchf|week|conf'"); return Object.fromEntries(r.rows.map((x) => [x.key, x.h + ":" + x.n])); };
+const c2 = async () => { const v = (await bank.db.query("select value from app_state where key='state:conf2'")).rows[0].value; return typeof v === "string" ? JSON.parse(v) : v; }; const v1 = await c2(); const a = await q(); const s = await bank.sitzung({ drole: "chefin" }); await s.page.waitForTimeout(9000); const b = await q();
+console.log("geändert:", Object.keys(b).filter((k) => a[k] !== b[k]).map((k) => `${k} ${a[k]} → ${b[k]}`).join("\n"));
+const v2 = await c2(); for (const k of new Set([...Object.keys(v1), ...Object.keys(v2)])) if (JSON.stringify(v1[k]) !== JSON.stringify(v2[k])) console.log("CONF2", k, "\n vorher", JSON.stringify(v1[k])?.slice(0, 900), "\n nachher", JSON.stringify(v2[k])?.slice(0, 900)); for (const x of s.schreiben.filter((x) => /conf2|dario/i.test(x.body)).slice(0, 4)) console.log("SCHREIBT", x.methode, x.pfad, x.body.slice(0, 200)); const z = {}; for (const x of s.schreiben.filter((x) => /app_state/.test(x.pfad))) { const k = x.body.match(/"key":"([^"]+)"/)?.[1] || x.body.slice(0, 80); z[k] = (z[k] || 0) + 1; } console.log(JSON.stringify(z));
+await s.zu(); await bank.zu();

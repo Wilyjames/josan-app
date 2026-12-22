@@ -19,10 +19,10 @@ describe("lundi, 05:00 : le Sipo de 06:00 est malade", () => {
   const r = heuteRot(w, { ...opt, stoerung });
   it("un seul point : la Schicht A, rouge à 06:00, agir avant 05:35 (25 minutes de route)", () => {
     expect(r.punkte.map((p) => p.id)).toEqual(["SCHICHT|A"]);
-    expect(r.punkte[0]).toMatchObject({ rotUm: min(MO, "06:00"), rotText: "06:00 Uhr", schonRot: false, handelnBis: min(MO, "05:35"), handelnText: "bis 05:35 Uhr", minuten: 960, personIds: ["frei"] });
+    expect(r.punkte[0]).toMatchObject({ rotUm: min(MO, "06:00"), rotText: "06:00 Uhr", schonRot: false, handelnBis: min(MO, "05:35"), handelnText: "bis 05:35 Uhr", minuten: 900, personIds: ["frei"] });
     expect(r.punkte[0].geste).toMatchObject({ code: "KOMBINATION", option: 1, rolle: "einsatzleiter" });
-    expect(r.punkte[0].text).toBe("Es fehlt: SI. Ohne Handeln gehen ab 06:00 Uhr 16 Std. verloren.");
-    expect(r).toMatchObject({ gruen: 1, summe: { punkte: 1, schonRot: 0, minuten: 960, rettbar: 960 }, nichtGelesen: [] });
+    expect(r.punkte[0].text).toBe("Es fehlt: SI. Ohne Handeln gehen ab 06:00 Uhr 15 Std. verloren.");
+    expect(r).toMatchObject({ gruen: 1, summe: { punkte: 1, schonRot: 0, minuten: 900, rettbar: 900 }, nichtGelesen: [] });
   });
   it("le geste fait : plus rien de rouge", () => {
     const danach = heuteRot(optionAnwenden(w, stoerung, r.plan.optionen[0]), opt);
@@ -39,12 +39,12 @@ describe("lundi, 05:00 : le Sipo de 06:00 est malade", () => {
   it("personne dans la maison : le dit, et demande une décision", () => {
     const x = heuteRot(w, { ...opt, stoerung: { ohnePersonen: ["krank", "frei", "morgen", "spaet"] } });
     expect(P(x, "SCHICHT").map((p) => p.geste.code)).toEqual(["OHNE_LOESUNG", "OHNE_LOESUNG"]);
-    expect(x.summe.minuten).toBe(960 + 480);
+    expect(x.summe.minuten).toBe(900 + 450);
   });
   it("une réponse « nein » ce matin vaut une absence ; une réponse qui manque se rappelle", () => {
     const x = heuteRot(w, { ...opt, bestaetigungen: [{ engagementId: "A", personId: "krank", stand: "nein" }, { engagementId: "B", personId: "spaet", stand: "offen", bis: min(MO, "10:00") }] });
     expect(x.punkte.map((p) => [p.id, p.rotText])).toEqual([["SCHICHT|A", "06:00 Uhr"], ["BESTAETIGUNG|B", "10:00 Uhr"]]);
-    expect(x.summe.minuten).toBe(960 + 480);
+    expect(x.summe.minuten).toBe(900 + 450);
   });
 });
 
@@ -52,7 +52,7 @@ describe("les autres rouges du jour", () => {
   it("TÜV du véhicule de l'équipe : la Schicht tombe, un autre véhicule la sauve", () => {
     const F = schicht("F", MO, "06:00", "14:00", { SI: 1 }, { fahrzeug: {} });
     const x = heuteRot(welt([F], [person("s", ["SI"], { fuehrerschein: "gueltig" })], { F: [["s", "SI"]] }, { fahrzeug: { fahrzeuge: [auto("V1", { sperre: "TÜV abgelaufen" }), auto("V2")], belegt: [zugeordnet("V1", "s")], quellen: {} } }), opt);
-    expect(x.punkte[0]).toMatchObject({ id: "SCHICHT|F", minuten: 480, gruende: [{ code: "FAHRZEUG_OFFEN" }], geste: { text: "freies Fahrzeug zuordnen" } });
+    expect(x.punkte[0]).toMatchObject({ id: "SCHICHT|F", minuten: 450, gruende: [{ code: "FAHRZEUG_OFFEN" }], geste: { text: "freies Fahrzeug zuordnen" } });
   });
   it("cette nuit, une personne sans lit : rouge à 18:00", () => {
     const H = schicht("H", MO, "06:00", "14:00", { SI: 2 }, { bett: { naechte: [MO] } });
@@ -64,7 +64,7 @@ describe("les autres rouges du jour", () => {
   it("un Nachweis finit aujourd'hui à 12:00 : point seulement s'il sert encore après", () => {
     const N = schicht("N", MO, "06:00", "14:00", { SI: 1 }), D = schicht("D", "2026-12-22", "14:00", "22:00", { SI: 1 });
     const wer = person("s", ["SI"]); wer.eigenschaften.funktionen.SI = f(MO, "12:00");
-    expect(P(heuteRot(welt([D], [wer], { D: [["s", "SI"]] }), opt), "NACHWEIS")[0]).toMatchObject({ rotText: "12:00 Uhr", engagementIds: ["D"], minuten: 480 });
+    expect(P(heuteRot(welt([D], [wer], { D: [["s", "SI"]] }), opt), "NACHWEIS")[0]).toMatchObject({ rotText: "12:00 Uhr", engagementIds: ["D"], minuten: 450 });
     expect(P(heuteRot(welt([D], [wer], {}), opt), "NACHWEIS")).toEqual([]);
     expect(P(heuteRot(welt([N], [wer], { N: [["s", "SI"]] }), opt), "SCHICHT")).toHaveLength(1);   // le titre ne couvre pas toute la Schicht
   });

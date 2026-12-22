@@ -49,16 +49,17 @@ describe("personnel (R01–R04, R11, R37–R41, R50)", () => {
     expect(v2(ruheMitte()).find((x) => x[0] === "Süd")).toEqual(["Süd", "nicht_moeglich", 1]);
   });
   const nachNacht = () => mitNamen(stand({ weeks: [woche("KW51", [kasten("A", [[6, "22:00-06:00"]], [["SIPO", P(1)]])]), woche("KW52", [])], personen: [1], verf: verfuegbar("KW52", { 1: [0, 1, 2, 3, 4, 5, 6] }), qualis: [quali(1, "SIPO")] }));
-  // teamEcran1219/modell.js : aucun contrôle de repos
-  defekt("R04 · carte « Neue Baustelle » : après une nuit dimanche 22–6, lundi n'est pas « frei »", () => karte(nachNacht(), { auswahl: ["e01"] }).zeitraum.tage[0].gemeinsam, { ist: true, soll: false });
+  // D4, corrigé sous fix:neue_baustelle_ruhe_1222 (livrée AUS)
+  const montagNachNacht = () => karte(nachNacht(), { auswahl: ["e01"] }).zeitraum.tage[0].gemeinsam;
+  it("R04 · carte « Neue Baustelle » : après une nuit dimanche 22–6, lundi n'est pas « frei » ; clé AUS : hier", () => { expect(montagNachNacht()).toBe(true); prodAn({ "fix:neue_baustelle_ruhe_1222": "an" }); expect(montagNachNacht()).toBe(false); });
 
   const homonym = () => {
     const s = wo([kasten("A", NACHT, [["SIPO", ["Alex Muster", "e01"]]]), kasten("B", NACHT, [["SIPO", null]])], [1, 2], { 1: [0], 2: [0] }, [quali(1, "SIPO"), quali(2, "SIPO")]);
     s.sd.mitarbeiter = [{ id: "e01", name: "Alex Muster", kuerzel: "AM1" }, { id: "e02", name: "Alex Muster", kuerzel: "AM2" }]; return s;
   };
   it("R11 : la V2 sépare deux homonymes par l'identifiant", () => { expect(fehltV2(homonym())).toBe(0); });
-  // lib/zwilling/machbarkeit.js planIndex + pruefen : clé = namensSchluessel(ma.name)
-  defekt("R11 · Wochenplan : l'homonyme libre et qualifié couvre le poste", () => v1(homonym()).fehlen, { ist: 1, soll: 0 });
+  // D6, corrigé sous fix:homonyme_1222 (livrée AUS)
+  it("R11 · Wochenplan : l'homonyme libre et qualifié couvre le poste ; clé AUS : hier", () => { expect(v1(homonym()).fehlen).toBe(1); prodAn({ "fix:homonyme_1222": "an" }); expect(v1(homonym()).fehlen).toBe(0); });
 
   const xy = (y) => wo([kasten("A", NACHT, [["SIPO", null]]), kasten("B", NACHT, [["SAKRA", null]])], y ? [1, 2] : [1], y ? { 1: [0], 2: [0] } : { 1: [0] }, [quali(1, "SIPO"), quali(1, "SAKRA"), ...(y ? [quali(2, "SIPO")] : [])]);
   it("R37 : X seul, qualifié SI et SA → 1 poste manque", () => { expect(v1(xy(false)).fehlen).toBe(1); expect(fehltV2(xy(false))).toBe(1); });
@@ -76,9 +77,16 @@ describe("personnel (R01–R04, R11, R37–R41, R50)", () => {
     }
   });
   const getrennt = () => wo([], [1, 2], { 1: [0], 2: [1] }, [quali(1, "SIPO"), quali(2, "SIPO")]);
-  // teamEcran1219/modell.js (`basis`) : stand.verf et stand.qualis jamais lus
-  defekt("R40 · carte « Neue Baustelle » : X « ja » lundi seul, Y mardi seul → 0 h prête, aucun jour commun", () => { const z = karte(getrennt(), { auswahl: ["e01", "e02"] }).zeitraum; return [z.stundenBereit, z.stundenGefragt, z.tage.filter((t) => t.gemeinsam).length]; }, { ist: [16, 16, 7], soll: [0, 16, 0] });
-  defekt("R41 · carte « Neue Baustelle » : X et Y libres lundi, projet limité au mardi → sans solution", () => karte(wo([], [1, 2], { 1: [0], 2: [0] }, [quali(1, "SIPO"), quali(2, "SIPO")]), { auswahl: ["e01", "e02"], festTag: "2026-12-15" }).zeitraum.stundenBereit, { ist: 16, soll: 0 });
+  // D2, corrigé sous fix:neue_baustelle_verfuegbarkeit_1222 (livrée AUS)
+  const VERF_AN = { "fix:neue_baustelle_verfuegbarkeit_1222": "an" };
+  it("R40 · carte « Neue Baustelle » : X « ja » lundi seul, Y mardi seul → 0 h prête, aucun jour commun ; clé AUS : hier", () => {
+    const z40 = () => { const z = karte(getrennt(), { auswahl: ["e01", "e02"] }).zeitraum; return [z.stundenBereit, z.stundenGefragt, z.tage.filter((t) => t.gemeinsam).length]; };
+    expect(z40()).toEqual([16, 16, 7]); prodAn(VERF_AN); expect(z40()).toEqual([0, 16, 0]);
+  });
+  it("R41 · carte « Neue Baustelle » : X et Y libres lundi, projet limité au mardi → sans solution ; clé AUS : hier", () => {
+    const h41 = (festTag) => karte(wo([], [1, 2], { 1: [0], 2: [0] }, [quali(1, "SIPO"), quali(2, "SIPO")]), { auswahl: ["e01", "e02"], festTag }).zeitraum.stundenBereit;
+    expect(h41("2026-12-15")).toBe(16); prodAn(VERF_AN); expect([h41("2026-12-15"), h41("2026-12-14")]).toEqual([0, 16]);
+  });
   it("R40 / R41 : les mêmes indisponibilités saisies comme absences acceptées sont, elles, respectées ; le plan ne change pas", () => {
     const s = wo([], [1, 2], {}, [], { antraege: [abwesend(1, "2026-12-15", "2026-12-20"), { ...abwesend(2, "2026-12-14"), id: "x" }, abwesend(2, "2026-12-16", "2026-12-20")] });
     const vor = JSON.stringify(s); const z = karte(s, { auswahl: ["e01", "e02"] }).zeitraum;
@@ -106,8 +114,10 @@ describe("temps, argent, moyens (R05, R07–R09, R22, R23, R42, R43, R48, R49)",
   const auftrag = (bis) => machbarkeit({ auftrag: { baustelle: "A", von: "2027-01-04", bis, uhrzeit: "22:00-06:00", funktionen: [{ code: "100", anzahl: 1 }], wirtschaft: { entfernungKm: 100, preisProNachtEuro: 50, kostenOhneMobilitaetEuro: 0 } },
     weeks: [], sd: { mitarbeiter: [] }, verf: {}, antraege: [], dokumente: null, unterkuenfte: { entscheidungen: [], regeln: {} } });
   it("R07 : témoin, 60 nuits à 50 € → 60 nuits comptées", () => { expect(auftrag("2027-03-04").wirtschaft.naechteJeKopf).toBe(60); });
-  // unterkunft/entscheidung.js:1159-1164 `tageZwischen` coupe à 62 jours, sans le dire ; appelée par machbarkeit.js:812
-  defekt("R07 · 90 nuits à 50 € → 4 500 €, ou une limite dite", () => { const r = auftrag("2027-04-03"); const z = r.wirtschaft.spalten.unterkunft.zeilen.map((x) => x.formel).filter(Boolean).join(" "); return [r.wirtschaft.naechteJeKopf, /62 × 50,00/.test(z), r.stand.grenzen.some((g) => /62|gekürzt|begrenzt/.test(JSON.stringify(g)))]; }, { ist: [62, true, false], soll: [90, false, false] });
+  // D1, corrigé sous fix:naechte_voll_1222 (livrée AUS) : la borne muette de 62 jours d'unterkunft/entscheidung.js
+  const r07 = () => { const r = auftrag("2027-04-03"); const z = r.wirtschaft.spalten.unterkunft.zeilen.map((x) => x.formel).filter(Boolean).join(" "); return [r.wirtschaft.naechteJeKopf, r.wirtschaft.spalten.unterkunft.zeilen.find((x) => x.feld === "uebernachtung").posten.wert, /62 × 50,00/.test(z)]; };
+  it("R07 · 90 nuits à 50 € → 4 500 €, clé AN", () => { prodAn({ "fix:naechte_voll_1222": "an" }); expect(r07()).toEqual([90, 4500, false]); });
+  it("R07 · clé AUS : hier, 62 nuits et 3 100 €", () => { expect(r07()).toEqual([62, 3100, true]); });
 
   const FZ = (zu, extra) => ({ fuhrpark: { fahrzeuge: [{ id: "F1", kennzeichen: "XX-1", status: "verfuegbar", sitze: 5, ...extra }], zuordnungen: zu } });
   const Z = (id, ma, von = H, bis = von) => ({ id, fahrzeugId: "F1", mitarbeiterId: ma, von, bis });

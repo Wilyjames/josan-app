@@ -51,9 +51,10 @@ export function stundenAmOrt(ort, bezug) {
   return { wert: R2(l.reduce((a, s) => a + s.stunden, 0)), schichten: l.map((s) => s.id), ueber: bezug.ueber, name: bezug.name };
 }
 
-/** L'union des Schichten de plusieurs dossiers → { wert (null si aucun dossier n'a d'heures), schichten, ohne (dossiers sans heures) }. */
+/** L'union des Schichten de plusieurs dossiers → { wert (null si aucun dossier n'a d'heures), schichten, ohne (dossiers sans heures), gruende (pourquoi) }. */
 export function stundenSumme(dossiers, stand) {
   const mit = dossiers.filter((d) => d.stunden.wert != null), ids = new Set(mit.flatMap((d) => d.stunden.schichten));
   const l = liste(stand && stand.schichten).filter((s) => ids.has(s.id));
-  return { wert: mit.length ? R2(l.reduce((a, s) => a + s.stunden, 0)) : null, schichten: [...ids], ohne: dossiers.length - mit.length };
+  return { wert: mit.length ? R2(l.reduce((a, s) => a + s.stunden, 0)) : null, schichten: [...ids], ohne: dossiers.length - mit.length,
+    gruende: [...new Set(dossiers.filter((d) => d.stunden.wert == null && d.stunden.grund).map((d) => d.stunden.grund.replace(/: Stunden nicht zuordenbar$/, "")))] };
 }

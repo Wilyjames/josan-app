@@ -10,6 +10,7 @@
 //  (undefined) : clé AUS = aucun calcul de plus, app identique à l'octet.
 // ============================================================
 import { leitstandRechnen } from "./modell.js"; import { startZeitraum } from "../../../lib/einFenster1222.js";   // PLAN 1222 ; AUS : "woche"
+import { einsatzWeltStand } from "../../../lib/einsatzWelt.js";
 import { v2SichtbarFuerIch, V2_ECRAN_LAGE } from "../../v2/ansicht/schalter.js";
 
 let letzte = null;
@@ -17,10 +18,10 @@ let letzte = null;
 /** Le résultat de la semaine pour la Lage V2 ; undefined si la Lage n'est pas visible (rien n'est calculé). */
 export function lageErgebnis(daten, faelle, heute) {
   if (!v2SichtbarFuerIch(V2_ECRAN_LAGE)) return undefined;
-  if (letzte && letzte.daten === daten && letzte.faelle === faelle && letzte.heute === heute) return letzte.r;
+  if (letzte && letzte.daten === daten && letzte.faelle === faelle && letzte.heute === heute && letzte.welt === einsatzWeltStand()) return letzte.r;
   let r;
   try { r = leitstandRechnen(daten, faelle || [], heute, startZeitraum(heute)); } catch { r = null; }
-  letzte = { daten, faelle, heute, r };
+  letzte = { daten, faelle, heute, r, welt: einsatzWeltStand() };   // les confirmations arrivées depuis : recalculer (jamais 100 % d'avant)
   return r;
 }
 

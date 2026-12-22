@@ -27,7 +27,7 @@ class Halt extends Component {
   render() { return this.state.weg ? null : this.props.children; }
 }
 /** Plusieurs pieds en un seul : chacun garde ses props, son import et son `dazu`. */
-function zusammen(treffer) {
+export function piedsZusammen(treffer) {
   const dazu = (app) => ({ dazuJe: treffer.map(({ pied }) => { try { return (typeof pied.dazu === "function" && pied.dazu(app)) || {}; } catch { return {}; } }) });
   const laden = () => Promise.all(treffer.map(({ pied }) => Promise.resolve().then(() => pied.laden()).catch(() => null))).then((teile) => function Pieds({ dazuJe = [], onZiel = null }) {
     return teile.map((T, i) => (typeof T === "function" ? createElement(Halt, { key: i }, createElement(T, { ...treffer[i].props, ...(dazuJe[i] || {}), onZiel })) : null));
@@ -46,7 +46,7 @@ export function piedFuer(id, { an = null, pieds = PIEDS } = {}) {
   }
   for (const t of treffer) { let o; try { o = typeof t.pied.oben === "function" && t.pied.oben(id) === true; } catch { o = false; } if (o) t.oben = true; }   // K7 : au-dessus de l'intérieur ; sans `oben`, exactement comme avant
   if (treffer.length < 2) return treffer[0] || null;
-  const z = zusammen(treffer.sort((a, b) => (a.pied.rang || 0) - (b.pied.rang || 0)));
+  const z = piedsZusammen(treffer.sort((a, b) => (a.pied.rang || 0) - (b.pied.rang || 0)));
   return treffer.some((t) => t.oben) ? { ...z, oben: true } : z;
 }
 

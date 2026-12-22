@@ -34,6 +34,10 @@
 //   · geschaetzt      : true = valeur de l'observateur (la mesure arrive tard) ; elle n'entre jamais dans le goulot ;
 //   · abstandStunden  : SIGNÉ, + = mauvais, partout : maillon = Soll − Ist, les heures offen comblant jusqu'au Soll (0) ; condition (heures bloquées, « weniger ist
 //                       besser ») = Ist − Soll. null si l'écart ne se traduit pas en heures (alors `abstand`, dans l'unité propre).
+//  glied.nichtErfasstStunden (facultatif) : le magasin est LU, mais aucune heure n'est encore jugée (LN en route) : « noch nicht erfasst · N Std. warten », jamais « nicht gelesen » ni un Ist.
+//  stand.wirdGelesen : les entrées encore en route (["Wochenplan", "Bestätigungen", "Offene Fälle"]) ; sans plan ou sans confirmations, AUCUN chiffre. L'état est une fonction
+//    pure de ses entrées : même entrées, même état, quel que soit l'ordre d'arrivée (reihenfolge-1222.test.js).
+//  Condition sans cas : 0 seulement si toutes ses règles ont été mesurées ; sinon ist null et nichtGelesen dit quelles règles manquent.
 //  totzeit (temps mort) = { medianStunden, p90Stunden, wartend, aeltesteStunden, beobachter, text, weitere[] } | null = nicht gemessen ; glied.totzeitFehlt dit alors pourquoi (la donnée qui manque)
 //  « verlustStunden » est autre chose : les heures perdues À ce maillon. C'est elle qui s'additionne d'un niveau à l'autre
 //  (Σ des 7 maillons = Lücke de l'entreprise = Beauftragt − bout de la chaîne).
@@ -159,6 +163,18 @@ export function standPruefen(s) {
   gleich("profile", s.profile, [...PROFILE]);
   for (const [n, l] of [["glieder", s.glieder], ["bedingungen", s.bedingungen], ["profile", s.profile]]) for (const x of l) f.push(...messungFehler(x.messung, `${n}.${x.key}`));
   for (const p of s.projekte) for (const g of p.glieder) f.push(...messungFehler(g.messung, `projekt ${p.id}.${g.key}`));
+  // une heure ne renaît pas en route : ce qui passe un maillon (Ist + offen) ne dépasse jamais ce qui a passé le précédent ; prouvé ≤ durchgeführt
+  const fluss = (glieder, wo) => {
+    let v = null;
+    for (const g of glieder) {
+      const i = zahl(g.messung.ist); if (i == null || g.messung.geschaetzt || g.messung.einheit !== "h") continue;
+      const da = i + (zahl(g.offenStunden) || 0);
+      if (v && da > v.da + 0.15) f.push(`${wo}„${g.label}“ ${R1(da)} Std. ist mehr als „${v.label}“ ${R1(v.da)} Std.`);
+      else if (v && g.nr === 5 && v.nr === 4 && i > v.ist + 0.15) f.push(`${wo}„${g.label}“ ${R1(i)} Std. ist mehr als „${v.label}“ ${R1(v.ist)} Std.`);
+      v = { nr: g.nr, label: g.label, da, ist: i };
+    }
+  };
+  fluss(s.glieder, ""); for (const p of s.projekte) fluss(p.glieder, `Projekt ${p.id}: `);
   if (s.engpass && s.glieder.filter((g) => g.engpass).map((g) => g.nr).join() !== String(s.engpass.nr)) f.push("engpass: Glied nicht markiert");
   // l'addition
   const S = s.summe;
