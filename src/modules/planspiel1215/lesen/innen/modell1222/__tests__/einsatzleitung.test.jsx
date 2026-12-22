@@ -9,16 +9,15 @@ import { innenLesen, innenQuellen } from "../../../../host/innen.js";
 import { ansichtFuer } from "../../../../host/innenAnsichten.js";
 import { beiRueckkehr, KNOPF_ID, ortGemerkt, ortMerken, rueckkehrFertig, rueckwegDa, rueckwegLeeren, rueckwegOffen, schirmOeffnen } from "../../../../host/rueckweg1222.js";
 import { NG, ficheVon, fristText, objektVon, verbunden } from "../einsatzWoche.js";
-import Huelle from "../../../../host/Modell1222Ansicht.jsx";
 import Ansicht from "../bild/Ansicht.jsx";
 import { BAU_CSS } from "../bild/stil.js";
-import { grundriss, HOECHSTENS, PAS, U } from "../bild/geometrie.js";
+import { grundriss, HOECHSTENS, PAS, U, OFFEN_HOECHSTENS } from "../bild/geometrie.js";
 import { raeumeVon, vertragFehler } from "../_vertrag.js";
 import { einsatzleitungModell, STUFEN, stufeVon } from "../einsatzleitung.js";
 import { domaeneLaden, NACHBARN, nachbarn } from "../register.js";
 import { basis, HEUTE, KW, modell } from "./_szene.js";
 
-const html = (M) => renderToStaticMarkup(<Ansicht innen={{ modell1222: einsatzleitungModell(M), ort1222: { schluessel: "profil:einsatzleiter", titel: "Einsatzleitung", ...nachbarn("profil", "einsatzleiter") } }} pfad={[{ titel: "Stadt", ziel: "stadt" }, { titel: "Einsatzleitung" }, { titel: "Einsatzleitung" }]} onZiel={() => {}} onZurueck={() => {}} />);
+const html = (M) => renderToStaticMarkup(<Ansicht innen={{ modell1222: { ...einsatzleitungModell(M), ort: { schluessel: "profil:einsatzleiter", titel: "Einsatzleitung", ...nachbarn("profil", "einsatzleiter") } } }} pfad={[{ titel: "Stadt", ziel: "stadt" }, { titel: "Einsatzleitung" }, { titel: "Einsatzleitung" }]} onZiel={() => {}} onZurueck={() => {}} />);
 const wort = (h) => h.replace(/<style[^]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\u00AD/g, "").replace(/\s+/g, " ");
 const S = (M, id) => objektVon(M, id);
 const arten = (o) => o.befunde.map((b) => b.art);
@@ -127,7 +126,7 @@ describe("le contrat et le plan du bâtiment", () => {
   it("les places : deux étiquettes voisines ont toujours leur largeur ou leur hauteur, quel que soit le nombre", () => {
     for (const n of [1, 2, 3, 4, 9, 40]) {
       const r = { id: "a", objekte: Array.from({ length: n }, (_, i) => ({ id: `${i}`, zustand: "ok" })) }, P = grundriss([r], "a"), l = P.raeume[0].sichtbar.map((s) => P.pt(s.x, s.y));
-      expect(l).toHaveLength(n); l.forEach((a, i) => l.slice(i + 1).forEach((b) => expect(Math.abs(a[0] - b[0]) >= 2 * PAS * U - 1 || Math.abs(a[1] - b[1]) >= PAS * U - 1).toBe(true)));
+      expect(l).toHaveLength(n <= OFFEN_HOECHSTENS ? n : OFFEN_HOECHSTENS - 1); l.forEach((a, i) => l.slice(i + 1).forEach((b) => expect(Math.abs(a[0] - b[0]) >= 2 * PAS * U - 1 || Math.abs(a[1] - b[1]) >= PAS * U - 1).toBe(true)));
     }
   });
   it("le contrat refuse ce qui ne se dessine pas", () => {
@@ -169,14 +168,25 @@ describe("le chemin innenLesen et la clé", () => {
   const lesen = (cles, o = {}) => { const an = (k) => cles.includes(k); return innenLesen({ domaene: "profil", ziel: "einsatzleiter" }, { profil: "einsatzleiter", heute: HEUTE, quellen: basis(), an, ...o }); };
   it("AN : la vue modèle ; AUS : la même réponse qu'hier, sans rien de nouveau", async () => {
     const r = await lesen([...BASIS_AN, INNEN_MODELL_SCHALTER]);
-    expect(r).toMatchObject({ art: "innen", domaene: "modell1222" }); expect(r.modell.modell1222.objekte.filter((o) => o.art === "schicht").length).toBe(14);
-    expect(await ansichtFuer("modell1222")).toBe(Huelle);
+    expect(r).toMatchObject({ art: "innen", domaene: "profil" }); expect(r.modell.modell1222.objekte.filter((o) => o.art === "schicht").length).toBe(14);
+    expect(r.modell.modell1222.ort).toMatchObject({ schluessel: "profil:einsatzleiter", titel: "Einsatzleitung" });
     const aus = await lesen(BASIS_AN); expect(aus.domaene).toBe("profil"); expect(JSON.stringify(aus)).not.toContain("1222");
     for (const k of Object.keys(aus.modell)) expect(JSON.stringify(r.modell[k]), k).toBe(JSON.stringify(aus.modell[k]));   // le modèle d'hier est gardé entier, sous « Alle bisherigen Angaben »
   });
-  it("un autre profil visité : sa vue d'hier, à l'identique", async () => {
+  it("la vue : AUS celle d'hier elle-même ; AN le bâtiment, et la vue d'hier pour un lieu sans bâtiment", async () => {
+    const G = await ansichtFuer("profil"); const r = await lesen([...BASIS_AN, INNEN_MODELL_SCHALTER]), aus = await lesen(BASIS_AN), p = (m) => ({ innen: m, pfad: [{ titel: "Stadt", ziel: "stadt" }, { titel: "x", ziel: "x" }], onZiel() {}, onZurueck() {} });
+    schalterLeserSetzen(() => ({ [INNEN_MODELL_SCHALTER]: "an" }));
+    try {
+      const A = await ansichtFuer("profil"); expect(A).not.toBe(G); expect(await ansichtFuer("profil")).toBe(A);
+      expect(renderToStaticMarkup(<A {...p(r.modell)} />)).toContain("data-einsatzmodell"); expect(renderToStaticMarkup(<A {...p(aus.modell)} />)).toBe(renderToStaticMarkup(<G {...p(aus.modell)} />));
+      schalterLeserSetzen(null); const Z = await ansichtFuer("ablauf"); schalterLeserSetzen(() => ({ [INNEN_MODELL_SCHALTER]: "an" })); expect(await ansichtFuer("ablauf")).toBe(Z);
+    } finally { schalterLeserSetzen(null); }
+  });
+  it("un autre profil visité : le bâtiment de son métier, sinon celui de ses Abläufe ; le modèle d'hier reste entier", async () => {
     const f = (cles) => innenLesen({ domaene: "profil", ziel: "fuhrpark" }, { profil: "chefin", heute: HEUTE, quellen: basis(), an: (k) => cles.includes(k) });
-    expect(JSON.stringify(await f([...BASIS_AN, INNEN_MODELL_SCHALTER]))).toBe(JSON.stringify(await f(BASIS_AN)));
+    const aus = await f(BASIS_AN), eigen = await f([...BASIS_AN, INNEN_MODELL_SCHALTER]), beruf = await f([...BASIS_AN, INNEN_MODELL_SCHALTER, "planspiel:innen_fuhrpark_1218", "planspiel:innen_motor_1218"]), ohne = (r) => { const { modell1222, ...modell } = r.modell; return [modell1222, JSON.stringify({ ...r, modell })]; };
+    for (const r of [eigen, beruf]) expect(ohne(r)[1]).toBe(JSON.stringify(aus));
+    expect(ohne(eigen)[0].achse.stufen.map((s) => s.id)).toEqual(["signal", "kommt", "dran", "fertig"]); expect(ohne(beruf)[0].achse.stufen.map((s) => s.id)).toContain("werkstatt"); expect(ohne(beruf)[0].ort.schluessel).toBe("profil:fuhrpark");
   });
   it("innenQuellen : l'état des LN n'est ajouté que clé AN", () => {
     const q = { karte: {}, schalter: {}, leitstand: { weeks: [], lnState: { a: { st: "akzeptiert" } } } };
@@ -184,7 +194,7 @@ describe("le chemin innenLesen et la clé", () => {
     expect(innenQuellen(q, { an: (k) => k === INNEN_MODELL_SCHALTER }).lnState).toEqual(q.leitstand.lnState);
   });
   it("aucune écriture dans les fichiers du lot", () => {
-    for (const p of ["host/innenModell1222.js", "host/Modell1222Ansicht.jsx", "host/innenModellEinsatz1222.js", "host/rueckweg1222.js", ...["_vertrag.js", "register.js", "einsatzWoche.js", "einsatzleitung.js", "bild/Ansicht.jsx", "bild/Fiche.jsx", "bild/Gebaeude.jsx", "bild/figuren.jsx", "bild/geometrie.js"].map((x) => `lesen/innen/modell1222/${x}`)]) {
+    for (const p of ["host/innenModell1222.js", "host/Modell1222Ansicht.jsx", "host/innenModellEinsatz1222.js", "host/rueckweg1222.js", ...["_vertrag.js", "register.js", "einsatzWoche.js", "einsatzleitung.js", "uebernehmen.js", "ablaufWege.js", "bild/Ansicht.jsx", "bild/Fiche.jsx", "bild/Gebaeude.jsx", "bild/figuren.jsx", "bild/geometrie.js"].map((x) => `lesen/innen/modell1222/${x}`)]) {
       const t = readFileSync(new URL(`../../../../${p}`, import.meta.url), "utf8");
       expect(t, p).not.toMatch(/supabase|\.rpc\(|\.(insert|update|upsert)\(|localStorage|sessionStorage|setInterval|fetch\(/);
     }
