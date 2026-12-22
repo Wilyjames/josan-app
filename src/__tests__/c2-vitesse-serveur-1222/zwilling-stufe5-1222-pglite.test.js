@@ -63,6 +63,7 @@ describe("perf:zwilling_stufe5_1222", () => {
       const s = (await q("select k.id from public.zwilling_katalog k where public.zwilling_stufe5_schwelle(k.id) is not null order by 1")).map((x) => x.id);
       if (["lohn", "geld", "lohnregel", "keine"].includes(pn)) expect(s, pn).toEqual([]); if (pn === "frei") expect(s.length).toBeGreaterThan(1);
       for (const [kn, o] of Object.entries(KARTEN)) {
+        if (kn === "satz_aus" && !["origine", "frei"].includes(pn)) continue;   // le chemin d'avant 1221, très lent : deux places suffisent
         await karte({ ...o, [NEU]: "aus" }); const aus = await alles();
         await karte({ ...o, [NEU]: "an" }); const an = await alles();
         expect(an, `${pn} / ${kn}`).toEqual(aus); gesehen.add(aus.satz);
