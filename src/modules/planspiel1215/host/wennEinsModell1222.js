@@ -277,7 +277,10 @@ function auswerten(b, E, k, g, planWeg) {
     const nach = verdikt(nachL, x); if (!nach) continue;
     let nachher = nach.zustand;
     const vorher = new Set(istNeu ? [] : team(vorL.g, id).map((z) => z.ressourceId)), dazu = [...new Set(team(g, id).filter((z) => !z.fest).map((z) => z.ressourceId))];
-    const weg = planWeg.get(id) || [], ersatzIds = dazu.filter((r) => !vorher.has(r)), fehlt = mangel(nachL, x), da = new Set(team(g, id).map((z) => z.ressourceId)), wechselt = k.loesen.filter((y) => y.eid === id && !da.has(y.rid)).map((y) => y.rid), offenerPosten = dazu.length > 0 || fehlt.length > 0;
+    //  Une personne DÉJÀ absente dans l'app : la lecture lui a déjà trouvé quelqu'un, avant même la Probe. Il compte comme son Ersatz (sinon « Fehlt » sans personne).
+    const wegIds = planWeg.get(id) || [], rolleSchonWeg = new Set(liste(vorL.a.eingabe.zuteilungen).filter((z) => z.engagementId === id && wegIds.includes(z.ressourceId) && !vorher.has(z.ressourceId)).map((z) => String(z.rolle)));
+    const schonErsetzt = (r) => rolleSchonWeg.size > 0 && team(g, id).some((z) => z.ressourceId === r && !z.fest && rolleSchonWeg.has(String(z.rolle)));
+    const weg = wegIds, ersatzIds = dazu.filter((r) => !vorher.has(r) || schonErsetzt(r)), fehlt = mangel(nachL, x), da = new Set(team(g, id).map((z) => z.ressourceId)), wechselt = k.loesen.filter((y) => y.eid === id && !da.has(y.rid)).map((y) => y.rid), offenerPosten = dazu.length > 0 || fehlt.length > 0;
     const vw = istNeu ? null : wagen(vorL.g, id), nw = wagen(g, id), wagenNeu = !istNeu && vw !== nw && jeArt("fahrzeug").some((e) => e.ref === vw);
     let entscheidung = null;
     if (frist && (offenerPosten || wagenNeu)) {
