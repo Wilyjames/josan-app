@@ -8,6 +8,8 @@ import { traegerLesen, nurHauptprofilAn } from "../../../../zwillingRegler/traeg
 import { sollZielePorten } from "../../../../zwillingRegler/eineSeite/sollZiele.js";
 import { stufe5Porten, stufe5An } from "../../../../zwillingRegler/stufe5/stand.js";
 import { fristenKatalog, BEDINGUNG_FRISTEN } from "../../../../zwillingRegler/leitstand/fristenWirken.js";
+import { schalterAn } from "../../../../../lib/schalterKarte.js";
+import { dossierLesen } from "../../../../zwillingRegler/conceptReste/reglerReste.js";
 import { pultLesen } from "../../pupitre/pupitreDaten.js";
 
 const LEITUNG = ["chefin", "master"];
@@ -27,8 +29,12 @@ export const REGLER_LESER = Object.freeze({
   profilziel: () => sollZielePorten().profilLesen(),
   stufe5: nurLeitung(() => (stufe5An() ? stufe5Porten().lesen() : null)),
   pult: nurLeitung(({ profil }) => pultLesen({ profil })),
+  dossier: nurLeitung(() => dossierLesen()),   // les 120 dernières décisions (Ziele, Fristen, Selbstständigkeit)
 });
 const NAMEN = Object.keys(REGLER_LESER);
+/** La clé du Soll d'une Bedingung (migration 20261222171000) ; AUS : le serveur refuse, l'écran le dit d'avance. */
+export const BEDINGUNG_SOLL_SCHALTER = "fix:soll_bedingung_1222";
+export const bedingungSollAn = () => { try { return schalterAn(BEDINGUNG_SOLL_SCHALTER) === true; } catch { return false; } };
 
 /** Les Fristen que l'app connaît (valeur de départ, unité), sous ses propres clés. */
 export const bekannteFristen = () => [...fristenKatalog(), ...BEDINGUNG_FRISTEN].filter((f) => !f.element.includes("<"));
@@ -44,6 +50,7 @@ export async function reglerLesen({ profil = null, heute = "", quellen = {}, les
   zuLesen.forEach((n, i) => { aus[n] = werte[i]; });
   aus.bekannt = bekannteFristen();
   aus.stufe5An = stufe5An();
+  aus.bedingungSollAn = bedingungSollAn();
   return aus;
 }
 

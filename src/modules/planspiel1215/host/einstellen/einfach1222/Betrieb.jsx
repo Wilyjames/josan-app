@@ -57,8 +57,7 @@ const wannText = (iso) => { const d = new Date(iso || NaN); return Number.isNaN(
 
 function Gewirkt({ lage }) {
   const Z = useLage(lage), l = lage.porten.verlauf() || [], luecke = lage.porten.verlaufLuecke ? lage.porten.verlaufLuecke() : "";
-  if (!l.length && luecke) return <Leer titel={luecke} />;
-  if (!l.length) return <Leer titel="Noch nichts geändert."><p>Nach deiner ersten Änderung siehst du hier, was sie bewirkt hat, und kannst sie rückgängig machen.</p></Leer>;
+  if (!l.length) return <Leer titel={/nicht gelesen/.test(luecke) ? luecke : "Noch nichts geändert."}><p>Nach deiner ersten Änderung siehst du hier, was sie bewirkt hat, und kannst sie rückgängig machen.</p></Leer>;
   return (
     <>
       <h3>Hat es gewirkt?</h3>
