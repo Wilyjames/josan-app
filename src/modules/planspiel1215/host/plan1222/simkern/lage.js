@@ -8,10 +8,13 @@
 // ============================================================
 import { gesamtPruefen } from "../../../../v2/szenario/gesamt.js";
 import { stundenText, ueberlappt } from "../../../../v2/kern/zeit.js";
+import { arbzgArbeitsMinuten } from "../../../../../lib/pauseRegel.js";
 import { GLIED_VON } from "./_vertrag.js";
 import { liste } from "./lesen.js";
 import { funktionName } from "./ereignisse.js";
 
+/** Les minutes de travail d'une place : sans la Pause, comme la chaîne de la semaine (8 Std. de Schicht = 7,5 Std.). */
+export const nettoMinuten = (segment) => arbzgArbeitsMinuten(segment.bis - segment.von);
 const ohneSuche = (domaene, x, f) => f(domaene === "personal" ? { ...x, grenzeKnoten: 0, schnell: true } : x);
 export const plaetzeVon = (e) => liste(e.posten).reduce((n, p) => n + Math.max(0, Math.trunc(Number(p && p.anzahl)) || 0), 0);
 const NACHWEIS_NEIN = new Set(["FUNKTION_FEHLT", "SCHEIN_ABGELAUFEN", "DOSSIER_GESPERRT"]);
@@ -35,7 +38,7 @@ export function schichtenLesen(welt, { geplant = new Map() } = {}) {
   const e0 = new Map(liste(welt.engagements).map((e) => [e.engagementId, e]));
   const out = new Map();
   for (const j of r.jeEngagement) {
-    const e = e0.get(j.engagementId), dauer = e.segment.bis - e.segment.von, minuten = plaetzeVon(e) * dauer;
+    const e = e0.get(j.engagementId), dauer = nettoMinuten(e.segment), minuten = plaetzeVon(e) * dauer;
     const posten = j.domaene.personal ? j.domaene.personal.detail.teams.flatMap((t) => t.posten) : [];
     const leer = posten.filter((p) => !p.ressourceId);
     const gruende = [], glieder = [];

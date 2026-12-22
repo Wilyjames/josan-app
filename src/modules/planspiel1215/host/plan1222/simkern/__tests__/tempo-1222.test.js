@@ -2,6 +2,7 @@
 import { it, expect, beforeAll, afterAll } from "vitest";
 import { _readFromFuerBank } from "../../../../../../data/backendFlag.js";
 import { rechnen } from "../index.js";
+import { firmaRechnen } from "../firma.js";
 import { kasten, KARTE, TAG, MO, FR } from "./_woche.js";
 beforeAll(() => _readFromFuerBank(KARTE)); afterAll(() => _readFromFuerBank({}));
 export function grosserStand(n = 110) {
@@ -15,9 +16,21 @@ it("3 malades + un Auftrag sur 110 × 56 : complet, sous 5 s ; une seule absence
   const stand = grosserStand(), messen = (e) => { const t = performance.now(), r = rechnen({ stand, heute: MO }, e); return { r, ms: performance.now() - t }; };
   messen([]);
   const a = messen([{ art: "krank", personId: "m000", von: MO }]), b = messen([...["m000", "m005", "m010"].map((personId) => ({ art: "krank", personId, von: MO })), { art: "auftrag_neu", baustelle: "Neu", tage: [FR], von: "06:00", bis: "14:00", posten: [{ funktion: "SIPO", anzahl: 2 }] }]);
-  expect([a.r.lage.vorher.schichten, a.r.summe.minuten]).toEqual([56, 5 * 3 * 480]);
-  expect(b.r.summe.minuten).toBe(3 * 5 * 3 * 480 + 2 * 480);
+  expect([a.r.lage.vorher.schichten, a.r.summe.minuten]).toEqual([56, 5 * 3 * 450]);
+  expect(b.r.summe.minuten).toBe(3 * 5 * 3 * 450 + 2 * 450);
   expect(b.r.optionen[0].minutenOffen).toBe(0);
   if (process.env.SIMKERN_MASS) process.stderr.write(`TEMPO eine ${Math.round(a.ms)} ms, vier ${Math.round(b.ms)} ms\n`);
   expect(a.ms).toBeLessThan(2500); expect(b.ms).toBeLessThan(5000);
+}, 30000);
+it("l'entreprise entière avec 20 places vides sur 110 × 56 : une réponse, sous 8 s", () => {
+  const stand = grosserStand(); let leer = 0;
+  // Bau 0 à 3 : la SAKRA n'est inscrite aucun des 5 jours → 20 Schichten de 3 personnes ouvertes
+  for (const b of stand.weeks[0].blocks.slice(0, 4)) { b.pers[2] = { perDay: b.pers[2].perDay.map((z) => (z.funktion ? (leer += 1, { funktion: z.funktion }) : z)) }; }
+  const t = performance.now(), f = firmaRechnen({ stand, heute: MO }), ms = performance.now() - t;
+  expect([leer, f.heute.minutenOffen]).toEqual([20, 20 * 3 * 450]);
+  expect(f.danach.minutenOffen + f.plan.minutenGerettet).toBe(20 * 3 * 450);
+  expect(f.engpaesse.reduce((n, x) => n + x.minuten, 0)).toBe(f.danach.minutenOffen);
+  expect(["ja_mit_plan", "nein", "unklar"]).toContain(f.antwort);
+  if (process.env.SIMKERN_MASS) process.stderr.write(`TEMPO Firma ${Math.round(ms)} ms, ${f.antwort}, ${f.danach.minutenOffen} offen, ${f.satz}\n`);
+  expect(ms).toBeLessThan(8000);
 }, 30000);

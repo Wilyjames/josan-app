@@ -49,11 +49,16 @@ const LOHN = new Set(["lohn_ist_abweichung", "lohn_abrechnung_ungesehen", "monat
 /** Le texte de l'app pour ce signal. */
 export const signalTitel = (code) => { try { const r = regelVon(code); return (r && (r.text || r.titel)) || "Offener Fall"; } catch { return "Offener Fall"; } };
 
+/** Un cas qui ne retire rien à une Schicht : dit, jamais chiffré. */
+export const ohneRechnung = (profil, titel, lohn = false) => ({ ohneRechnung: true, profil, titel, satz: lohn ? `${titel}. Der Lohn wird hier nie gerechnet.` : profil ? `${titel}. Das kostet keine Schicht, es wartet auf eine Person im Büro.` : `${titel}. Das kostet keine Schicht.` });
+/** Une ligne de table → l'événement qu'elle devient. */
+export const zeileAlsEreignis = (e, [profil, art, glied, bedingung], titel) => ({ ereignis: { ...ohneFelder(e, ["art", "code"]), art, signal: e.code, signalTitel: titel, ...(glied ? { glied } : {}), ...(bedingung ? { bedingung } : {}), profil } });
+
 /** → null (code inconnu) | { ohneRechnung, titel, satz, profil } | { ereignis } */
 export function signalAlsEreignis(e) {
   const z = Object.prototype.hasOwnProperty.call(SIGNALE, String(e && e.code)) ? SIGNALE[e.code] : null;
   if (!z) return null;
-  const [profil, art, glied, bedingung] = z, titel = signalTitel(e.code);
-  if (!art) return { ohneRechnung: true, profil, titel, satz: LOHN.has(e.code) ? `${titel}. Der Lohn wird hier nie gerechnet.` : `${titel}. Das kostet keine Schicht, es wartet auf eine Person im Büro.` };
-  return { ereignis: { ...ohneFelder(e, ["art", "code"]), art, signal: e.code, signalTitel: titel, ...(glied ? { glied } : {}), ...(bedingung ? { bedingung } : {}), profil } };
+  const [profil, art] = z, titel = signalTitel(e.code);
+  if (!art) return ohneRechnung(profil, titel, LOHN.has(e.code));
+  return zeileAlsEreignis(e, z, titel);
 }
