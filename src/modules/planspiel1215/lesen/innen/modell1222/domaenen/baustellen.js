@@ -35,7 +35,7 @@ export function baustelleObjekt(K, name, bauId, schichten, stufe = null) {
     grund: !lebt.length ? "Alle Schichten dieser Woche sind abgesagt." : erste && zustand !== "ok" ? `${datum(erste[0].datum)}: ${erste[1].grund}` : null,
     verantwortlich: erste && zustand !== "ok" ? erste[1].verantwortlich : null, frist: erste && zustand !== "ok" ? erste[1].frist : null, stunden,
     links: nurEchte([bauId && `baustelle:${bauId}`, ...schichten.map((s) => s.id)]), bedingungen, gesten,
-    fuenf: { geplant: `${zahlWort(lebt.length, "Schicht", "Schichten")} ${leute ? `mit ${zahlWort(leute, "Person", "Personen")}` : "ohne eingeteilte Person"}${stunden != null ? `, ${std(stunden)} ohne Pausenabzug` : ""}.`,
+    fuenf: { geplant: `${zahlWort(lebt.length, "Schicht", "Schichten")} ${leute ? `mit ${zahlWort(leute, "Person", "Personen")}` : "ohne eingeteilte Person"}${stunden != null ? `, ${std(stunden)} ohne die Pause` : ""}.`,
       getan: lebt.length === 1 ? (vorbei ? "Die Schicht ist vorbei." : "Die Schicht kommt noch.") : `${vorbei} von ${lebt.length} Schichten sind vorbei.`,
       beweise: !faellig.length ? "Noch kein Leistungsnachweis fällig." : faellig.every((s) => !s.ln.st) ? `Leistungsnachweise: ${NG}.` : `Leistungsnachweise: ${belegt} von ${faellig.length} angenommen.`,
       fehlt: betroffen.length ? `${zahlWort(betroffen.length, "Schicht", "Schichten")} mit einem offenen Punkt${inGefahr != null ? `, ${std(inGefahr)} betroffen` : ""}.` : zustand === "ohne" && lebt.length ? "Eine Lesung fehlt." : "Nichts.",
@@ -49,12 +49,12 @@ export function modell(opt = {}) {
   const S = K.g ? schichtenLesen(K) : null;
   const nichtGelesen = nichtGelesenVon(K.q, QUELLEN);
   if (!K.g) nichtGelesen.push({ id: "kw", name: "Kalenderwoche" });
-  if (!S) return modellBauen({ frage: FRAGE, ...bau, nichtGelesen, leer: `Wochenplan: ${NG}.` });
+  if (!S) return modellBauen({ frage: FRAGE, ...bau, kw: K.g ? K.g.kw : null, nichtGelesen, leer: `Wochenplan: ${NG}.` });
   const je = new Map();
   for (const s of S) { const k = s.bauId || `n:${s.baustelle.toLowerCase()}`; if (!je.has(k)) je.set(k, [s.baustelle, s.bauId, []]); je.get(k)[2].push(s); }
   const objekte = [...je.values()].map(([n, id, l]) => baustelleObjekt(K, n, id, l)).sort(nachDringlichkeit);
   const nein = objekte.filter((o) => o.zustand === "blockiert"), offen = objekte.filter((o) => o.zustand === "offen").length;
-  return modellBauen({ frage: FRAGE, ...bau, objekte, nichtGelesen,
+  return modellBauen({ frage: FRAGE, ...bau, kw: K.g ? K.g.kw : null, objekte, nichtGelesen,
     antwort: !objekte.length ? null : nein.length ? `${nein.slice(0, 3).map((o) => o.name).join(", ")}${nein.length > 3 ? ` und ${nein.length - 3} weitere` : ""}.` : offen ? `Keine ist blockiert, ${offen} ${offen === 1 ? "hat" : "haben"} noch offene Punkte.` : objekte.some((o) => o.zustand === "ohne") ? "Nicht sicher: es fehlt eine Lesung." : "Keine: alle stehen.",
     leer: objekte.length ? null : `In der ${K.kwText} hat keine Baustelle eine Schicht.` });
 }

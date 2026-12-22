@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 import { MODULE, MODULE_PLANUNG, MODULE_TERRAIN, TECHNISCH, darf } from "../module.js";
-import { portenBauen, NichtGelesen, teilen } from "../quellen.js";
+import { portenBauen, NichtGelesen, teilen, torAbwarten } from "../quellen.js";
 import { vereinen, heuteBefund, abwesenheitVorschau, zeitMeldungBefund } from "../befunde.js";
 import { HEUTE, JETZT, bankPorten, welt } from "./_welt.js";
 
@@ -72,5 +72,25 @@ describe("K1 · règles pures", () => {
   it("Vorschau : une absence refusée ne compte pas ; Zeitmeldung ancienne en rouge", () => {
     expect(abwesenheitVorschau({ heute: HEUTE, antraege: [{ typ: "urlaub", status: "abgelehnt", maId: "a", von: HEUTE }] }).ruhig).toBe(true);
     expect(zeitMeldungBefund({ heute: HEUTE, antraege: [{ id: "1", typ: "reklamation", status: "offen", name: "A", von: "2026-12-10" }] }).zeilen[0].ton).toBe("rot");
+  });
+});
+
+describe("vu dans la ville", () => {
+  it("la porte de confirmation : attendue, jamais posée ; absente → faux (le Wochenplan dit « nicht gelesen »)", async () => {
+    let tor = null; setTimeout(() => { tor = {}; }, 20);
+    expect(await torAbwarten({ lesen: () => tor, schritt: 5 })).toBe(true);
+    expect(await torAbwarten({ lesen: () => null, ms: 20, schritt: 5 })).toBe(false);
+    expect(readFileSync(path.resolve(hier, "quellen.js"), "utf8")).not.toMatch(/setBestaetigungsTor/);
+  });
+  it("chaque lieu nommé a un intérieur (sinon la rue ne s'ouvrirait jamais)", async () => {
+    const Z = (await import("../../../../lesen/innen/zuordnung.gen.json")).default.elemente;
+    for (const m of MODULE) for (const o of [m.haus, ...m.orte]) expect([o, !!Z[o] && !Z[o].keinInneres], m.id).toEqual([o, true]);
+  });
+  it("Kraftstoff : une demande déposée sans plan attend devant la barrière, sans montant", async () => {
+    const m = MODULE.find((x) => x.id === "ma_kraftstoff");
+    const K = await import("../../../../../zwillingRegler/verhalten/kraftstoffZwilling.js");
+    const anfragen = [{ id: "a1", status: "eingereicht", name: "Muster Eins" }, { id: "a2", status: "abgeschlossen", name: "Muster Zwei" }, { id: "a3", status: "eingereicht", geloescht: true }];
+    const b = m.befund({ d: { anfragen, wochen: [], schwelleProzent: 10 }, _b: K.kraftstoffBefund, _g: K.anfrageGegenPlan });
+    expect(b.zeilen.map((z) => [z.key, z.ton])).toEqual([["a1", "orange"]]); expect(b.ruhig).toBe(false); expect(JSON.stringify(b.zeilen)).not.toMatch(/€/);
   });
 });

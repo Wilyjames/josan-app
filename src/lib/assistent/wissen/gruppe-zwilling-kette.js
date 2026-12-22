@@ -23,7 +23,7 @@
 import { ABSICHT, antwort as antwortRoh, nichtGemessen, quelleVon, zahlWort, woerter, domainScore } from "./vertrag.js";
 import { schalterAn } from "../../schalterKarte.js";
 import { DROLE_LABEL, ansichtenVon } from "../../roles.js";
-import { berlinTag, dayDate, isoDay } from "../../dates.js";
+import { berlinTag, dayDate, isoDay } from "../../dates.js"; import { einFensterAn, wochenEinFenster } from "../../einFenster1222.js";
 import { entscheidungenFuer } from "../../entscheidungen.js";
 import { kompassFuerProfil } from "../../kompass.js";
 import { istGeschuetzt } from "./gruppe-zwilling.js";
@@ -67,6 +67,7 @@ const SCHUTZ_TEXT = "Ein geschützter Punkt (Lohn oder Abwesenheit): Einzelheite
 //  ① LA MESURE DE LA CHAÎNE — la même fenêtre et le même Soll que l'écran « Kette der Stunde ».
 // ------------------------------------------------------------
 function wochenFenster(weeks, heute) {
+  if (einFensterAn()) return wochenEinFenster(liste(weeks), heute);   // PLAN 1222 (fix:ein_fenster_1222) : la fenêtre de tous les écrans
   const mo = montagVon(heute);
   const vor = new Date(`${mo}T12:00:00Z`); vor.setUTCDate(vor.getUTCDate() - 7);
   const von = vor.toISOString().slice(0, 10);
@@ -178,7 +179,7 @@ export function leseEngpass(p, welt) {
   const T = "Engpass der Kette";
   const k = ketteMessen(welt, T);
   if (!k.gelesen) return k.antwort;
-  if (k.basis == null) return antwort(`${T}: in dieser und der letzten Woche ist noch keine Stunde fällig.`, [], { ziel: KETTE_ZIEL, grenze: stand(k, welt) });
+  if (k.basis == null) return antwort(`${T}: ${einFensterAn() ? "im gezählten Zeitraum" : "in dieser und der letzten Woche"} ist noch keine Stunde fällig.`, [], { ziel: KETTE_ZIEL, grenze: stand(k, welt) });
   const eng = k.kette.engpass ? k.glieder[k.kette.engpass - 1] : null;
   if (!eng) return antwort(`${T}: kein Glied verliert Stunden (${std(k.basis)} beauftragt, diese und letzte Woche).`, k.glieder.filter((g) => !g.gemessen).map(gliedZeile), { ziel: KETTE_ZIEL, grenze: [sollQuelle(k), stand(k, welt)].filter(Boolean).join(" ") });
   if (p.ueberblick) return antwort(`Engpass: ${eng.label} (${std(eng.verlust)} verloren)`, [gliedZeile(eng)], { ziel: KETTE_ZIEL });
@@ -200,7 +201,7 @@ export function leseGlieder(p, welt) {
   const T = "Soll und Ist der Kette";
   const k = ketteMessen(welt, T);
   if (!k.gelesen) return k.antwort;
-  if (k.basis == null) return antwort(`${T}: in dieser und der letzten Woche ist noch keine Stunde fällig.`, [], { ziel: KETTE_ZIEL, grenze: stand(k, welt) });
+  if (k.basis == null) return antwort(`${T}: ${einFensterAn() ? "im gezählten Zeitraum" : "in dieser und der letzten Woche"} ist noch keine Stunde fällig.`, [], { ziel: KETTE_ZIEL, grenze: stand(k, welt) });
   const rot = k.glieder.filter((g) => g.rot);
   if (p.ueberblick) return antwort(rot.length ? `Kette: ${zahlWort(rot.length, "Glied unter Soll", "Glieder unter Soll")}` : "Kette: alle gemessenen Glieder im Soll", rot.slice(0, 3).map(gliedZeile), { ziel: KETTE_ZIEL });
   const g = gliedErkennen(p.text);

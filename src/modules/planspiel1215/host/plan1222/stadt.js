@@ -8,8 +8,12 @@ import { TEILE } from "./register.js";
 import { designSetzen } from "./design/index.js";
 import { planMontieren as bildMontieren } from "./bild/host.js";   // les heures sur les gares, les ponts et l'anneau
 
-export function planMontieren(app, teile = TEILE, bild = bildMontieren) {
+/** `app.planTeile` : les morceaux d'essai d'un banc. */
+export function planMontieren(app, teile = (app && app.planTeile) || TEILE, bild = bildMontieren) {
   try { designSetzen(); } catch (e) { console.error(e); }
   try { bild(app); } catch (e) { console.error(e); }
-  for (const t of teile) { const f = t.stadt || t.montieren; if (typeof f !== "function") continue; try { Promise.resolve(f(app)).catch((e) => { console.error(e); }); } catch (e) { console.error(e); } }
+  for (const t of teile) {
+    const f = t.stadt || t.montieren; if (typeof f !== "function") continue;
+    try { Promise.resolve(f(app)).catch((e) => { console.error(e); }); } catch (e) { console.error(e); }
+  }
 }

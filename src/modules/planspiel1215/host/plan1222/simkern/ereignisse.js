@@ -91,7 +91,7 @@ export function fakten(stand, ereignisse, { sonntag }) {
       if (Array.isArray(s.maDokumente)) setze("maDokumente", s.maDokumente.map((d) => (d && String(d.mitarbeiterId) === wer && (!fn || voraussetzungsFunktionen(typ.get(d.typId)).includes(fn)) ? { ...d, ablaufAm: kuerzen(d.ablaufAm) } : d)));
     }
     if (e.art === EREIGNIS.fuehrerscheinAb && s.fuehrerscheine && s.fuehrerscheine[e.personId]) {
-      setze("fuehrerscheine", { ...s.fuehrerscheine, [e.personId]: { ...s.fuehrerscheine[e.personId], gueltigBis: plusTage(e.ab, -1) } });
+      setze("fuehrerscheine", { ...s.fuehrerscheine, [e.personId]: { ...s.fuehrerscheine[e.personId], nummer: s.fuehrerscheine[e.personId].nummer || "gespielt", gueltigBis: plusTage(e.ab, -1) } });
     }
     if (e.art === EREIGNIS.auftragNeu) setze("weeks", neuerKasten(s.weeks, e));
   }

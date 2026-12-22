@@ -37,6 +37,9 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
   Frist, motif de blocage nommé), son retard en heures à son Glied ou sa Bedingung, la comparaison au modèle, les 10 Ketten et les
   liens startet / meldet / ergänzt. Où : en tête de l'onglet « Läuft » (l'existant reste dessous), dans l'intérieur
   d'un Ablauf, et sur les pastilles de la ville (couleur et motif ; un clic ouvre le Vorgang). Deux lectures de plus, en lecture seule : `netz_messung` (Leitung) et `state:ketten`. Rien n'est écrit.
+  Les 700 Abläufe d'aujourd'hui (705 avec `fix:planspiel_katalog_d1_1222` ; `lesen/ablaeufeKatalog1217.gen.json`) par Bereich, avec recherche ; les 53 restent comme Vorlagen.
+  « Was daraus folgt » : un dossier par incident (`v2/propagation`, le calcul de l'app, rien de recalculé ici), les profils touchés, les
+  heures de chaque Schicht une seule fois, et les traits sur la carte vers chaque bâtiment touché. `app.folgen` (réel ou simulé), s'il est posé, passe avant.
 
 ## Empfehlung
 
@@ -56,11 +59,18 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
 
 Branché par `host/pied1221/motorOrt.js` (registre `host/innenPied1221.js`, qui accepte désormais plusieurs pieds pour un lieu).
 - « Regler » (la tour) : canal d'alarme (Arbeitsunfall, Sicherheitsrisiko ; Geschäftsführung seule), dernier et prochain passage, Einspruch,
-  garde-fous, 7 organes, niveaux 1 à 5 avec 28 jours d'historique, 7 raccordements.
+  garde-fous, 7 organes, niveaux 1 à 5 avec 28 jours d'historique, 7 raccordements ; les neuf moteurs (nom simple, état lu, bouton vers leur
+  lieu actuel) ; l'Autopilot : fait, pourquoi, résultat, semaine par semaine, ce qu'il pourrait faire de plus (proposition ; Geld et Lohn jamais).
 - Sinne, Vorausschau, Vorschläge, Probe, Hände, Stimme, Gedächtnis : ce que l'organe fait maintenant, ses assistants, ses briques.
 - « Störungen » : canal d'alarme, perturbations et anticipation sur les 7 gares et les 8 conditions. Chaque gare et condition : les siennes.
+  « Ruhig » seulement si la file ET l'écran du lieu ont été lus en entier ; sinon ce qui manque est nommé.
 
 L'alarme (Geschäftsführung) apparaît aussi au-dessus de la ville dès l'ouverture (`motor/kopf.js`, appelé par le pied, `stadtOffen`) ; sans alarme, rien.
+Elle reste visible en Vollbild (elle entre dans la ville, qui lui laisse sa hauteur) et quand un intérieur est ouvert ; elle ne couvre rien.
+Les neuf moteurs de la tour disent chacun un nombre ou la raison de son absence. « Vom Ziel her », « Geht das überhaupt? », « Der beste Plan » et
+« Was hält die Woche aus? » sont calculés à l'ouverture de la tour (`motor/werte.js`), avec les modèles existants de la ville, sur une copie du
+Wochenplan déjà chargé : aucune requête, aucune écriture, aucun nom, aucun montant ; clé du moteur éteinte = rien n'est calculé.
+Les pièces du Zwilling : `motor/zimmer.js` (vrais objets ou raison exacte), lues par `zwillingZimmerLesen`.
 
 Lectures existantes seulement (`netz_leitung_lesen`, `netz_zwilling_verlauf`, `zwilling_autonomie_lesen`, `zwilling_auftraege_lesen`,
 `zwilling_fakten_lesen`, Verlauf) ; aucune écriture, aucune migration. Non lu = « nicht gelesen ». Le prochain passage est estimé (Takt 15 Min.).
@@ -102,14 +112,18 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
   liens startet / meldet / ergänzt. Deux lectures de plus, en lecture seule : `netz_messung` (Leitung) et `state:ketten`. Rien n'est écrit.
 - `profile/` (C2-PLAN-PROFILE) : DANS les panneaux de la ville d'aujourd'hui (« Mein Platz », fiches prof.*, fn.*, mod.*, kat.*), rien n'y est retiré :
   un Regelkreis dessiné pour chacun des 15 profils (Soll, Abweichung, Maßnahme, Ist, Störung ; ce qu'il attend des autres ; trois mesures au plus,
-  « Übernehmen » par `hand/`), ouvert sur « Mein Platz » du profil connecté à la première ouverture ; la ville garde les mots Regelkreis, Soll et Engpass ; les 17 Funktionen du Netz, les 73 modules, les 1535 lignes
+  « Übernehmen » par `hand/`), montré en court (Soll, Ist, ce qui bloque) sur l'étiquette du bâtiment de la personne : à l'arrivée la ville est entière, aucun panneau ouvert ;
+  un profil n'est jamais « im Ziel » si un écran de son domaine montre un cas, ou n'a pas été lu (`schirme.js`, lectures déjà faites par la ville) ; la ville garde les mots Regelkreis, Soll et Engpass ; les 17 Funktionen du Netz, les 73 modules, les 1535 lignes
   du catalogue, la charge de chaque profil, les anciens chemins de distribution. Rien n'est écrit ici : seule `hand/` écrit, après un Ja ; une absence jouée reste une copie.
   En plus des lectures de la ville, à l'ouverture de l'onglet « Funktionen » et pour la Leitung seulement : `tagesbericht_vertretungsplan`,
   `tagesbericht_stamm_lesen`, `tagesbericht_konten_namen` (lectures existantes ; noms seulement avec le droit de la ville).
+  « Im Planspiel zeigen » sous la bande Zwilling de chaque écran (`etape5/ZwillingModulBand.jsx`, `PlanspielTor.jsx`) ouvre le bâtiment de ce module ;
+  une relecture ne referme plus la fiche ouverte (`neuMalen.js`). AUS : ni lien, ni changement.
 - `simkern/` (C2-SIM-KERN) : le moteur unique de simulation, PUR, sans écran. Il calcule sur une copie de la semaine déjà chargée ; il ne lit
   rien de plus et n'écrit rien. L'appelle : « Wenn? » (`rechnen`), la Geschäftsführung (`kriseRechnen`), l'entreprise entière (`firmaRechnen`).
 - `hand/` (C2-UEBERNEHMEN) : « Übernehmen », la seule main qui écrit. Elle appelle les gestes existants de l'app (droits, règles et
   Verlauf de la personne connectée), après une liste et un Ja. AUS : `handFensterMelden` ne garde rien, aucun module n'est chargé.
+
 
 ## Empfehlung
 
@@ -142,3 +156,18 @@ AN : die Frage « Einstellen » zeigt zuerst « Was willst du verbessern? », «
 der Reiter « Einstellen » einer Fiche zeigt zuerst höchstens drei Regler dieses Ortes. Die bisherigen Einstellungen bleiben darunter, eingeklappt.
 Werte, Rechte und Speichern kommen aus plan1222/regler (nur die vorhandenen Funktionen der App). Vier Lesungen mehr, erst wenn jemand Einstellen öffnet. Was noch nicht gerechnet wird, heißt « Wirkung nicht berechenbar ». AUS : nichts geladen, nichts gesetzt.
 Code : `host/einstellen/einfach1222/`, Anschluss in `host/plan1222/tor.js`. Lohn ist nur sichtbar.
+
+## « Wenn? » : Übernehmen und Regler (c2/planspiel-wenn-eins-p3-1222)
+Wirkt nur, wenn auch `planspiel:wenn_eins_1222` AN ist (je Möglichkeit: dazu `planspiel:wenn_eins_optionen_1222`).
+AN : unter jedem Ergebnis steht « Übernehmen ». Die Karte zeigt die Schritte, das Ja und Rückgängig (alles aus `hand/`). Direkt gehen : Ersatz bei eingetragener
+Abwesenheit, Fahrzeug an eine Person mit gültigem Führerschein, freies Bett, Plan senden. Alles andere geht als Aufgabe an Einsatzleitung, Fuhrpark oder Unterkunft ;
+Namen stehen nur in der Aufgabe der Einsatzleitung. Ein Tausch ohne eingetragene Abwesenheit wird direkt möglich, sobald `hand/` die Aktion `plan.besetzen` kennt.
+Darunter stehen die Regler des betroffenen Ortes (höchstens zwei Orte). AUS : `WennEinsHand1222.jsx` wird nie geladen, « Wenn? » bleibt wie vorher.
+Code : `host/wennEinsHand1222.js`, `host/WennEinsHand1222.jsx`, Anschluss in `host/wennSimulation1221.js`.
+Dazu (Empfang R02, R45) : im neuen Auftrag Baustelle und mehrere Tage ; « Fehlt jemand im Team » : ganzes Team fällt aus oder die anderen arbeiten weiter.
+Dazu (P6) : « 05:40 bis 05:52 » mit dem gelesenen Plan. Man wählt eine Schicht und eine Person ; SIM-KERN rechnet, gezeigt werden Schicht, Leistungsnachweis, Fahrt und Bett,
+die Wege, der Plan danach. Gelesen werden zusätzlich nur `state:ln` (falls die Stadt es noch nicht hat) und die beiden Fahrgemeinschafts-Listen, erst beim Klick auf « Durchspielen ».
+« Damit weiterrechnen » setzt den Ausfall dieses einen Tages als Ereignis ; Vergleich und Übernehmen laufen wie sonst. Alle Stunden in « Wenn? » zählen dann ohne Pause.
+Code : `host/wennEinsHeute1222.js`, `host/WennEinsHeute1222.jsx`.
+Dazu (P7, Empfang R36) : « Suche beenden » während Möglichkeiten gerechnet werden. Das bisher Gerechnete bleibt und wird so genannt ; « Weitersuchen » rechnet neu.
+
