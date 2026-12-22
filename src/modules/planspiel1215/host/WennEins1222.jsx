@@ -164,6 +164,7 @@ function basisVon(merk, st, tag, profil, jetzt, leser) {
   merk.basis = { k, b, am: new Date().toISOString() };
   return b;
 }
+const merken = (merk, x) => { Object.assign(merk, x); };
 const minuteJetzt = () => Math.floor(Date.now() / 60000);
 const schluessel = (E) => E.map((e) => e.id).join("§");
 
@@ -180,8 +181,8 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
   const [fertig, setFertig] = useState(merk.ergebnis || null), lauf = useRef(0);
   const aktuell = !!fertig && fertig.b === b && fertig.s === sig, rechnet = E.length > 0 && !aktuell;
   const r = E.length && fertig && fertig.b === b ? fertig.r : null;
-  const [hand, setHand0] = useState(merk.hand || null), setHand = (h) => { merk.hand = h; setHand0(h); };   // P3 : « Übernehmen » ouvert (la carte reste, même si l'app change dessous)
-  const neuRechnen = () => { merk.basis = null; merk.ergebnis = null; merk.optionen = null; setFertig(null); setHand(null); };
+  const [hand, setHand0] = useState(merk.hand || null), setHand = (h) => { merken(merk, { hand: h }); setHand0(h); };   // P3 : « Übernehmen » ouvert (la carte reste, même si l'app change dessous)
+  const neuRechnen = () => { merken(merk, { basis: null, ergebnis: null, optionen: null }); setFertig(null); setHand(null); };
   const setFrage = (f) => { merk.frage = f; setFrage0(f); };
   const setE = (neu) => { merk.ereignisse = neu; setE0(neu); };
   useEffect(() => {
