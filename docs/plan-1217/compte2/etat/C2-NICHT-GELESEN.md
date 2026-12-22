@@ -86,3 +86,13 @@ Build : VITE_SUPABASE_URL_STAGING=https://bank.supabase.co, PRODUKTION/URL=http:
 Banc : `node scripts/c2-nicht-gelesen/bank.mjs --dist ng/dist-p3 --cles ng/cles.txt --karte ng/CLES-PROD-1330.tsv --rollen einsatzleiter,verwaltung --seiten plan,mein_zwilling --ohne-planspiel [--an fix:v2_vertretung_nicht_erlaubt_1221]`.
 Gardes épinglées : lignes complétées seulement (QuellenBand l.39 et l.86, v2Zufuhr corps, EchtAnsicht liste _echtKomplemente.js) ;
 générés : messung-schalter-manifest, zwilling-fichen-index, c2-montages-fremd (--pruefen).
+
+## EN PAUSE (ordre du chef relayé par COORD2) — rien ne repart avant « REPRISE »
+
+- Branche : `c2/nicht-gelesen-p12-1222` @ `fe999817da7`, poussée, rien de non enregistré.
+- Les sept tests host rouges : déjà couverts par C4-PLAN-SOFORT p3 `23ffe0308b9` (essayé en UTC et Berlin : 140 verts, 1 rouge, alte-iphones-1222, laissé à K9).
+- Reste 1 : accorder P12 avec p3 (conflits dans `bild/Fiche.jsx` et `domaenen/_raeume.js` ; garder le mot de p3 « noch nicht gesendet »).
+- Reste 2 : diagnostic des trois « nicht gelesen » de la vraie base, NON terminé, rien corrigé :
+  - Unterkünfte et Durchführung chez l'Einsatzleitung : lues au banc (droits par défaut). Le droit par défaut n'est donc pas en cause ; restent les droits réels du compte ou la source. Non vérifié sur la vraie base.
+  - Durchführung, défaut probable vu dans le code : `host/innenModellEinsatz1222.js#einsaetzeAus` déduit « lu » d'une Schicht qui porte un constat ; une semaine lue sans constat peut donc dire « nicht gelesen ». À prouver par un test.
+  - Konten dans Master : le bâtiment appelle bien la fonction `admin-accounts`. Le banc n'a pas cette fonction (404), il ne peut pas trancher. Sur la vraie base : appel refusé ou en échec, à lire dans la réponse.
