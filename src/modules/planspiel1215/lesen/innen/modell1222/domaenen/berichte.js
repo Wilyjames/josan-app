@@ -21,9 +21,9 @@ function alteKiste(K, l) {
   const zu = (id, name, bereich) => geste(K, id, name, { view: "ln", montag: s0.montag, bereich });
   const gesten = nurEchte([je("fehlt").length ? zu("ln_anfordern", "Leistungsnachweis anfordern", "ln_anforderung") : null, ab ? zu("ln_nachfassen", "Korrektur nachfassen", "ln_anforderung") : null, je("eingereicht").length ? zu("ln_pruefen", "Leistungsnachweis prüfen", "ln") : null, je("abgeleitet").length ? zu("ln_unterschrift", "Unterschrift einholen", "ln_anforderung") : null]);
   const text = zahlen.map(([st, n]) => `${zahlWort(n, "Tag", "Tage")} ${LN_TEXT[st]}`).join(", ");
-  return { id: `ln-woche:${s0.montag}:${s0.bi}:${s0.bauId || s0.baustelle}`, art: "beleg", name: `Leistungsnachweise ${s0.baustelle}, ${kw}`, stufe: "frueher", zustand: ab ? "blockiert" : "offen", grund: `${text}.`, verantwortlich: wer, frist: null, stunden,
+  return { id: `ln-woche:${s0.montag}:${s0.bi}:${s0.bauId || s0.baustelle}`, art: "beleg", name: `${s0.baustelle}: Leistungsnachweise, ${kw}`, stufe: "frueher", zustand: ab ? "blockiert" : "offen", grund: `${text}.`, verantwortlich: wer, frist: null, stunden,
     links: nurEchte([s0.bauId && `baustelle:${s0.bauId}`]), bedingungen: l.map((s) => ({ id: s.id, name: `${datum(s.datum)}: ${LN_TEXT[s.ln.st]}`, zustand: s.ln.st === "abgelehnt" ? "blockiert" : "offen" })), gesten,
-    fuenf: { geplant: `Nachweise für ${zahlWort(l.length, "Tag", "Tage")} der ${kw}${stunden != null ? `, ${std(stunden)} ohne Pausenabzug` : ""}.`, getan: `${text}.`, beweise: je("eingereicht").length ? "Eingereichte Dateien liegen vor." : "Kein gültiger Nachweis.", fehlt: nurPruefen ? "Die Prüfung." : "Gültige Nachweise.", geste: gesteSatz(gesten) } };
+    fuenf: { geplant: `Nachweise für ${zahlWort(l.length, "Tag", "Tage")} der ${kw}${stunden != null ? `, ${std(stunden)} ohne die Pause` : ""}.`, getan: `${text}.`, beweise: je("eingereicht").length ? "Eingereichte Dateien liegen vor." : "Kein gültiger Nachweis.", fehlt: nurPruefen ? "Die Prüfung." : "Gültige Nachweise.", geste: gesteSatz(gesten) } };
 }
 
 function tagesberichte(K, nameVon) {

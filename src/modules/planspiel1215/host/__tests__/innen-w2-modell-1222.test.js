@@ -2,6 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { innenLesen, INNEN_SCHALTER } from "../innen.js";
 import { innenW2Modell1222, W2_MODELLE } from "../innenW2Modell1222.js";
+import { neuVon, signalVon } from "../../../signale1216/signalPlan.js";
 import { INNEN_MODELL_SCHALTER } from "../../../../lib/planspielInnenModell1222.js";
 
 const quellen = { mitarbeiter: [{ id: "m1", name: "Anna Muster" }], baustellen: [{ id: "bs1", name: "BS Nord" }], schichten: [],
@@ -14,7 +15,10 @@ describe("innenW2Modell1222", () => {
     const aus = await innenLesen({ domaene: d }, mit(false)), an = await innenLesen({ domaene: d }, mit(true));
     expect(aus.art).toBe("innen"); expect(aus.modell).not.toHaveProperty("modell1222");
     const { modell1222, ...rest } = an.modell; expect(JSON.stringify({ ...an, modell: rest })).toBe(JSON.stringify(aus));
-    expect(modell1222).toMatchObject({ domaene: d, achse: { art: "fluss" } }); expect(modell1222.inhalte.length).toBe(aus.modell.ablaeufe.length + aus.modell.signale.length + aus.modell.gesten.length);
+    expect(modell1222).toMatchObject({ domaene: d, achse: { art: "fluss" } }); const da = (art) => new Set(modell1222.inhalte.filter((x) => x.art === art).map((x) => x.name)), alt = aus.modell;   // tout ce qui y était y est encore ; les contenus d'aujourd'hui (heute.js) s'y ajoutent
+    expect(alt.ablaeufe.map((x) => x.name || x.titel).filter((n) => !da("ablauf").has(n))).toEqual([]); expect(alt.gesten.map((x) => x.name || x.titel).filter((n) => !da("geste").has(n))).toEqual([]);
+    const heute = (x) => (signalVon(x.code) || neuVon(`regel:${x.code}`) || neuVon(`glocke:${x.code}`) || {}).name;
+    expect(alt.signale.filter((x) => !da("signal").has(x.name || x.titel) && !da("signal").has(heute(x))).map((x) => x.code)).toEqual([]);
   });
   it("AUS, autre lieu, refus, sources qui jettent : le modèle reçu lui-même", async () => {
     const m = { a: 1 }, o = { an: () => true, rechte: ["fuel"], profil: "chefin", heute: "2026-12-22" };

@@ -19,7 +19,7 @@ function sakraObjekt(K, s, p, stufe) {
   const gesten = nurEchte([...u.gesten.filter((g) => g.id !== "oeffnen"), geste(K, "sakra_kanal", "Sakra im Kanal anschreiben", { view: "wa", montag: s.montag, bereich: "sakra" })]);
   return { id: `sakra:${s.montag}:${s.bi}-${s.d}-${p.pi}`, art: "person", name: `${p.anzeige}, ${s.baustelle}, ${datum(s.datum)}`, stufe, zustand, grund: w ? `${w.name}.` : null, verantwortlich: w ? "Einsatzleitung" : null, frist: w ? datum(s.datum) : null, stunden: u.stunden,
     links: nurEchte([s.id, p.maId && K.sieht(p.maId) && `mitarbeiter:${p.maId}`, s.bauId && `baustelle:${s.bauId}`]), bedingungen: B, gesten,
-    fuenf: { geplant: `Führt am ${datum(s.datum)} ${zahlWort(u.koepfe, "Person", "Personen")} auf ${s.baustelle}${u.stunden != null ? `, ${std(u.stunden)} ohne Pausenabzug` : ""}.`, getan: `${zahlWort(s.personen.length, "Person", "Personen")} eingeteilt.`,
+    fuenf: { geplant: `Führt am ${datum(s.datum)} ${zahlWort(u.koepfe, "Person", "Personen")} auf ${s.baustelle}${u.stunden != null ? `, ${std(u.stunden)} ohne die Pause` : ""}.`, getan: `${zahlWort(s.personen.length, "Person", "Personen")} eingeteilt.`,
       beweise: `Eigene Bestätigung: ${p.bestaetigt == null ? NG : p.bestaetigt === "bestaetigt" ? "ja" : p.bestaetigt === "abgelehnt" ? "abgelehnt" : "noch nicht"}.`, fehlt: B.filter((b) => b.zustand !== "ok").map((b) => b.name).join(" · ") || "Nichts. Nach der Schicht folgt der Leistungsnachweis.", geste: gesteSatz(gesten) } };
 }
 

@@ -14,7 +14,7 @@
 //  Une Schicht = un jour d'un Kasten du Wochenplan. La personne = la règle de l'app (lib/schichtKern.js#effektiveZelle).
 //  Les règles reprises telles quelles : couverture d'un LN par sa période (ln/logic.js#deckenderLn), responsable du LN
 //  (sakrasDesTeams : les Sakras et BÜP, sinon toute l'équipe), Sollbesetzung (lib/sollBesetzung.js#sollAbgleich).
-//  Les heures sont celles du plan, de « von » à « bis », SANS retirer la pause : elles le disent.
+//  Les heures sont celles du plan, de « von » à « bis », la pause RETIRÉE (lib/pauseRegel.js, la règle de la ville) : « ohne die Pause ».
 // ============================================================
 import { txt, liste, istObj, isoTag, namenRegel, nurSelbst, baustellenIndex } from "../../_innen.js";
 import { kwGrenzen, kwVon, inKw } from "../../kw.js";
@@ -24,6 +24,7 @@ import { adresseBauen, linkAdresse } from "../../../../../../lib/navigation/adre
 import { sollAbgleich, sollNormalisieren } from "../../../../../../lib/sollBesetzung.js";
 import { funktionsCode } from "../../../../../../lib/funktionen.js";
 import { isX, splitUhrzeit } from "../../../../../../lib/format.js";
+import { arbzgArbeitsMinuten } from "../../../../../../lib/pauseRegel.js";
 import { gebaeude, haltepunkt, raumNach } from "./_raeume.js";
 
 export const NG = "nicht gelesen";
@@ -60,6 +61,8 @@ export function dauer(von, bis) {
   if (a == null || b == null || a === b) return null;
   return rund((b > a ? b - a : b + 1440 - a) / 60);
 }
+/** Les heures travaillées : la durée moins la pause, comme la ville les compte ; null si la durée manque. */
+export const netto = (h) => (h == null ? null : rund(arbzgArbeitsMinuten(h * 60) / 60));
 const CODE_SAKRA = new Set(["150", "175"]), CODE_BUEP = new Set(["325", "350"]);
 const code = (f) => { try { return funktionsCode(f); } catch { return null; } };
 export const istSakraFunktion = (f) => CODE_SAKRA.has(code(f));
@@ -147,7 +150,7 @@ export function schichtenLesen(K, passt = (w) => !!K.g && w.kw === K.g.kw) {
         const day = istObj(liste(b.days)[d]) ? b.days[d] : {};
         const [von, bis] = splitUhrzeit(day.uhrzeit || "");
         const s = { id: `schicht:${g.von}:${bi}-${d}`, montag: g.von, kw: g.kw, bi, d, datum: g.tage[d], baustelle: name, bauId: K.bauId(name),
-          von: von || (/^\d{1,2}:\d{2}/.exec(txt(day.uhrzeit)) || [null])[0], bis: bis || null, je: dauer(von, bis), anr: txt(day.anr), pnr: txt(day.pnr),
+          von: von || (/^\d{1,2}:\d{2}/.exec(txt(day.uhrzeit)) || [null])[0], bis: bis || null, lang: dauer(von, bis), je: netto(dauer(von, bis)), anr: txt(day.anr), pnr: txt(day.pnr),
           storniert: storniert(day), ausfall: ausfall(day), problem: /^problem$/i.test(txt(day.status)), planLn: isX(day.ln), spur: { F: "Früh", T: "Tag", S: "Spät", N: "Nacht" }[txt(b.spur).toUpperCase()] || null };
         s.vorbei = !!K.heute && s.datum < K.heute;
         const personen = [];
@@ -182,7 +185,7 @@ export function schichtenLesen(K, passt = (w) => !!K.g && w.kw === K.g.kw) {
   for (const l of jeTag.values()) for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) {
     const [a, pa] = l[i], [b, pb] = l[j];
     if (a === b) continue;
-    const [av, bv] = [minuten(a.von), minuten(b.von)], [ad, bd] = [a.je, b.je];
+    const [av, bv] = [minuten(a.von), minuten(b.von)], [ad, bd] = [a.lang, b.lang];
     if (av == null || bv == null || ad == null || bd == null) continue;
     if (av < bv + bd * 60 && bv < av + ad * 60) { pa.doppelt = b.baustelle; pb.doppelt = a.baustelle; }
   }
@@ -246,7 +249,7 @@ export function schichtUrteil(K, s) {
     zustand, grund, verantwortlich: tot || !schlimm ? null : schlimm.wer, bedingungen: B.map((b) => ({ id: b.id, name: b.name, zustand: b.zustand })), stunden, gesten, koepfe,
     frist: tot || !schlimm || s.vorbei ? null : datum(s.datum),
     fuenf: {
-      geplant: tot ? "Die Schicht war geplant und findet nicht statt." : `${datum(s.datum)}, ${s.von || "Uhrzeit fehlt"}${s.bis ? `–${s.bis}` : ""}, ${koepfe ? zahlWort(koepfe, "Person", "Personen") : `Zahl der Personen nicht eingetragen${s.je != null ? `, ${std(s.je)} je Person` : ""}`}${stunden != null ? `, ${std(stunden)} ohne Pausenabzug` : ""}.`,
+      geplant: tot ? "Die Schicht war geplant und findet nicht statt." : `${datum(s.datum)}, ${s.von || "Uhrzeit fehlt"}${s.bis ? `–${s.bis}` : ""}, ${koepfe ? zahlWort(koepfe, "Person", "Personen") : `Zahl der Personen nicht eingetragen${s.je != null ? `, ${std(s.je)} je Person` : ""}`}${stunden != null ? `, ${std(stunden)} ohne die Pause` : ""}.`,
       getan: P.length ? `${zahlWort(P.length, "Person", "Personen")} eingeteilt: ${namenListe(P)}. Bestätigt: ${K.bestaetigungen ? `${ja} von ${P.length}` : NG}.` : "Niemand ist eingeteilt.",
       beweise: s.vorbei ? `Durchführung: ${K.durchfuehrung ? `${P.filter((p) => p.durch === "durchgefuehrt").length} von ${P.length} festgestellt` : NG}. Leistungsnachweis: ${s.ln.st ? LN_TEXT[s.ln.st] : NG}.`
         : `Bestätigungen in der App: ${K.bestaetigungen ? ja : NG}. Der Leistungsnachweis kommt nach der Schicht.`,
@@ -375,7 +378,7 @@ export function personUrteil(K, x, { bett = undefined } = {}) {
   return { zustand, grund: schlimm && n ? `${schlimm.name}.` : null, verantwortlich: schlimm && n ? (schlimm.id === "nachweis" ? x.anzeige : "Einsatzleitung") : null,
     frist: n && zustand !== "ok" && erste ? datum((problem ? problem[0] : erste).datum) : null, stunden, bedingungen: B, gesten,
     fuenf: {
-      geplant: n ? `${zahlWort(n, "Schicht", "Schichten")} auf ${[...new Set(E.map(([s]) => s.baustelle))].join(", ")}${stunden != null ? `, ${std(stunden)} ohne Pausenabzug` : ""}.` : "Diese Woche ist nichts geplant.",
+      geplant: n ? `${zahlWort(n, "Schicht", "Schichten")} auf ${[...new Set(E.map(([s]) => s.baustelle))].join(", ")}${stunden != null ? `, ${std(stunden)} ohne die Pause` : ""}.` : "Diese Woche ist nichts geplant.",
       getan: n ? `Vorbei: ${n - offen.length} von ${n}. Festgestellt: ${K.durchfuehrung ? E.filter(([, p]) => p.durch === "durchgefuehrt").length : NG}.` : "Nichts.",
       beweise: n ? `Bestätigungen: ${K.bestaetigungen ? `${E.filter(([, p]) => p.bestaetigt === "bestaetigt").length} von ${n}` : NG}.` : "Keine nötig.",
       fehlt: (echte.length ? echte : ohne).map((b) => b.name).join(" · ") || "Nichts.",
@@ -395,7 +398,7 @@ export function lnObjekt(K, s, stufe) {
     { id: "eingereicht", name: `Eingereicht: ${!st ? NG : st === "fehlt" ? "nein" : st === "abgeleitet" ? "aus dem Plan erstellt" : s.ln.gedeckt ? "ja, mit einem Nachweis für mehrere Tage" : `ja${s.ln.am ? `, am ${datum(s.ln.am)}` : ""}`}`, zustand: !st ? "ohne" : st === "fehlt" ? "offen" : "ok" },
     { id: "geprueft", name: `Geprüft: ${!st ? NG : zustand === "ok" ? LN_TEXT[st] : st === "abgelehnt" ? "abgelehnt" : "noch nicht"}`, zustand: !st ? "ohne" : zustand === "ok" ? "ok" : st === "abgelehnt" ? "blockiert" : "offen" },
   ];
-  return { id: `ln:${s.montag}:${s.bi}-${s.d}`, art: "beleg", name: `Leistungsnachweis ${s.baustelle}, ${datum(s.datum)}`, stufe, zustand,
+  return { id: `ln:${s.montag}:${s.bi}-${s.d}`, art: "beleg", name: `${s.baustelle}: Leistungsnachweis, ${datum(s.datum)}`, stufe, zustand,
     grund: warte ? (s.storniert || s.ausfall ? "Nicht nötig: die Schicht fand nicht statt." : !s.personen.length ? (s.vorbei ? "Nicht nötig: niemand war eingeteilt." : "Noch niemand eingeteilt.") : "Erst nach der Schicht fällig.") : !st ? `Leistungsnachweis: ${NG}.` : st === "abgelehnt" ? (s.ln.motiv ? `Abgelehnt: ${s.ln.motiv}` : "Abgelehnt, ohne Begründung.") : zustand === "ok" ? null : `Leistungsnachweis ${LN_TEXT[st]}.`,
     verantwortlich: zustand === "ok" || warte ? null : wer, frist: null, stunden: stunden || null, links: nurEchte([s.id, s.bauId && `baustelle:${s.bauId}`]), bedingungen: warte ? [{ id: "faellig", name: s.vorbei || s.storniert || s.ausfall ? "Kein Nachweis nötig" : `Fällig nach dem ${datum(s.datum)}`, zustand: "ohne" }] : B, gesten,
     fuenf: { geplant: `Ein Nachweis für ${stunden != null ? std(stunden) : "die Schicht"} am ${datum(s.datum)}${wer && st !== "eingereicht" ? `, von: ${wer}` : ""}.`,

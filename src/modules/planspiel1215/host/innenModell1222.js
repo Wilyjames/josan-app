@@ -19,8 +19,17 @@ export const PROFIL_ORT = Object.freeze({ fuhrpark: "fuhrpark", unterkunft: "unt
 async function signaleLesen(quellen, opt) {
   try { const { rechte, profil, heute, kw, an, selbst } = opt; return signaleModell({ gelesen: await innenW3Quellen1222("signale", quellen, { rechte, profil, heute, kw, an, leser: opt.leser || null }), heute, kw, rechte, profil, selbst }); } catch { return null; }
 }
+/** Le moteur, par les lectures que la ville fait déjà sous ses lieux (./plan1222/motor) ; illisible : null, les pièces le disent. `opt.motor` : la porte des bancs. */
+async function motorLesenFuer(quellen, opt) {
+  try {
+    if (opt.motor) return await opt.motor();
+    const [L, Mo] = await Promise.all([import("./plan1222/motor/lesen.js"), import("./plan1222/motor/modell.js")]), d = quellen && quellen.dossiers;
+    const q = await L.motorLesen({ profil: opt.profil, schon: { dossiers: d && d.ketten ? d.ketten : null } });
+    return Mo.motorModell(q, { jetzt: Date.now(), profil: opt.profil, namen: opt.rechte.includes("plan") });
+  } catch { return null; }
+}
 async function eigenes(e, modell, quellen, opt) {
-  if (e.domaene === "zwilling") return zwillingWeg({ alt: modell, quellen, heute: opt.heute, kw: opt.kw || (modell.stand && modell.stand.kw), rechte: opt.rechte, profil: opt.profil, ziel: e.ziel, signale: await signaleLesen(quellen, opt) });
+  if (e.domaene === "zwilling") { const [signale, motor] = await Promise.all([signaleLesen(quellen, opt), motorLesenFuer(quellen, opt)]); return zwillingWeg({ alt: modell, quellen, heute: opt.heute, kw: opt.kw || (modell.stand && modell.stand.kw), rechte: opt.rechte, profil: opt.profil, ziel: e.ziel, signale, motor }); }
   if (e.domaene !== "profil") return null;
   if (e.ziel === "einsatzleiter") { const M = opt.rechte.includes("plan") ? einsatzleitungModell(await einsatzModellLesen(quellen, opt)) : null; if (M) return { ...M, titel: "Einsatzleitung" }; }
   const ort = PROFIL_ORT[e.ziel];

@@ -35,7 +35,7 @@ export function baustelleObjekt(K, name, bauId, schichten, stufe = null) {
     grund: !lebt.length ? "Alle Schichten dieser Woche sind abgesagt." : erste && zustand !== "ok" ? `${datum(erste[0].datum)}: ${erste[1].grund}` : null,
     verantwortlich: erste && zustand !== "ok" ? erste[1].verantwortlich : null, frist: erste && zustand !== "ok" ? erste[1].frist : null, stunden,
     links: nurEchte([bauId && `baustelle:${bauId}`, ...schichten.map((s) => s.id)]), bedingungen, gesten,
-    fuenf: { geplant: `${zahlWort(lebt.length, "Schicht", "Schichten")} ${leute ? `mit ${zahlWort(leute, "Person", "Personen")}` : "ohne eingeteilte Person"}${stunden != null ? `, ${std(stunden)} ohne Pausenabzug` : ""}.`,
+    fuenf: { geplant: `${zahlWort(lebt.length, "Schicht", "Schichten")} ${leute ? `mit ${zahlWort(leute, "Person", "Personen")}` : "ohne eingeteilte Person"}${stunden != null ? `, ${std(stunden)} ohne die Pause` : ""}.`,
       getan: lebt.length === 1 ? (vorbei ? "Die Schicht ist vorbei." : "Die Schicht kommt noch.") : `${vorbei} von ${lebt.length} Schichten sind vorbei.`,
       beweise: !faellig.length ? "Noch kein Leistungsnachweis fällig." : faellig.every((s) => !s.ln.st) ? `Leistungsnachweise: ${NG}.` : `Leistungsnachweise: ${belegt} von ${faellig.length} angenommen.`,
       fehlt: betroffen.length ? `${zahlWort(betroffen.length, "Schicht", "Schichten")} mit einem offenen Punkt${inGefahr != null ? `, ${std(inGefahr)} betroffen` : ""}.` : zustand === "ohne" && lebt.length ? "Eine Lesung fehlt." : "Nichts.",

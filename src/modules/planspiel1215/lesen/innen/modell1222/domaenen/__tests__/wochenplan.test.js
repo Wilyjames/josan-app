@@ -41,7 +41,7 @@ describe("Wochenplan : « Steht die Woche? »", () => {
   it("Sollbesetzung : ce qui manque est nommé et compté en heures", () => {
     const weeks = structuredClone(GELESEN.weeks); weeks[1].blocks[3].soll = [{ funktion: "150 SA", anzahl: 1 }, { funktion: "100 SI", anzahl: 2 }];
     const o = obj(modell(opt({ gelesen: { ...GELESEN, weeks } })), "schicht:2026-12-14:3-5");
-    expect(o.zustand).toBe("blockiert"); expect(o.grund).toMatch(/es fehlt 2 × 100 SI/); expect(o.stunden).toBe(25.5); expect(gesten(o)).toEqual(["besetzen"]);
+    expect(o.zustand).toBe("blockiert"); expect(o.grund).toMatch(/es fehlt 2 × 100 SI/); expect(o.stunden).toBe(24); expect(gesten(o)).toEqual(["besetzen"]);
   });
   it("une lecture tombée n'est jamais « ok »", () => {
     ohneQuelle(modell, ["bestaetigungen", "sperren", "durchfuehrung", "lnStaende", "lnDigital", "mitarbeiter"]);
