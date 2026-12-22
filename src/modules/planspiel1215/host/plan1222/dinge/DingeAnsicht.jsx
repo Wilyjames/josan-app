@@ -11,7 +11,7 @@ import { useEffect, useMemo, useState } from "react";
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
 import { appStandAbonnieren } from "../../../../v2/anschluss/appStand.js";
 import { Zeichen, Zustand, Knopf, Gesten, Liste, Zeile, Teil, Leer, Fehler, Laden } from "../design/Bauteile.jsx";
-import { ART, GLIEDER, BEDINGUNGEN, ZUSTAND, PSD, NG, std, menge, anzahl } from "./_form.js";
+import { ART, GLIEDER, BEDINGUNGEN, ZUSTAND, PSD, NG, NICHT_DEIN, std, menge, anzahl } from "./_form.js";
 import { anleuchten, dingId } from "./graph.js";
 import { kartenModell, artenLeiste, artListe, lichtMenge, lichtAmOrt } from "./karte.js";
 import { projektZoom } from "./projekt.js";
@@ -116,7 +116,7 @@ function Arten({ graph, licht, an, setAn }) {
     <ul className="pdg-arten" aria-label="Die Dinge der Woche">
       {l.map((a) => (
         <li key={a.art} data-leer={a.gelesen ? undefined : ""}><button type="button" aria-pressed={an === a.art} onClick={() => setAn(an === a.art ? null : a.art)}>
-          <Form art={a.art} /><b>{a.gelesen ? a.zahl : NG}</b>{a.gelesen && a.zahl ? <Zeichen zustand={PSD[a.zustand]} /> : <span />}
+          <Form art={a.art} /><b>{a.gelesen ? a.zahl : a.ohneRecht ? NICHT_DEIN : NG}</b>{a.gelesen && a.zahl ? <Zeichen zustand={PSD[a.zustand]} /> : <span />}
           <small>{a.label}{a.zaehler.rot ? `, ${a.zaehler.rot} blockiert` : a.zaehler.offen ? `, ${a.zaehler.offen} offen` : ""}</small></button></li>))}
     </ul>
   );
@@ -181,7 +181,7 @@ function ProjektInnen({ graph, k }) {
   return <>
     {zurueck}
     <header className="pdg-kopf"><h2>{p.titel}</h2><Zustand zustand={PSD[p.zustand]} wort={ZUSTAND[p.zustand].wort} />
-      <p>{[p.kw, m.summe.text, p.huelle ? `Hülle der Woche ${std(p.huelle.stunden)}` : p.ohneProjekt ? null : `Hülle der Woche: ${NG}`].filter(Boolean).join(" · ")}</p></header>
+      <p>{[p.kw, m.summe.text, p.huelle ? `Hülle der Woche ${std(p.huelle.stunden)}` : p.ohneProjekt || p.ohneRecht ? null : `Hülle der Woche: ${NG}`].filter(Boolean).join(" · ")}</p></header>
     <p className="pdg-antwort">{p.engpass ? `${p.engpass.text}.` : p.kette.some((g) => g.gelesen) ? rot.length ? `Noch ist keine Stunde verloren. Blockiert: ${anzahl(rot.length, "Schicht", "Schichten")}, ${std(rot.reduce((n, s) => n + (s.stunden || 0), 0))}` : "Hier geht diese Woche keine Stunde verloren." : `Kette der Stunde: ${NG}`}</p>
     <Teil titel={`Die Stunde dieses Projekts${p.zeitraum ? `, ${p.zeitraum}` : ""}`}><Kette kette={p.kette} />
       {p.huelle ? <Wert>Ganze Woche: {std(p.stunden)} im Plan, {std(p.huelle.stunden)} in der Hülle ({p.huelle.quelle}). {p.huelle.abstand >= 0 ? `Frei in der Hülle: ${std(p.huelle.abstand)}` : `Über der Hülle: ${std(-p.huelle.abstand)}`}</Wert> : null}</Teil>

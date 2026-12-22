@@ -26,4 +26,12 @@ for (const breite of [390, 1440]) {
   } catch (e) { falsch.push(`${breite} Abbruch: ${String(e).slice(0, 300)}`); await bild("abbruch").catch(() => {}); }
   erg.push(was);
 }
+for (const drole of ["fuhrpark", "einsatzleiter"]) {   // sans droit sur les projets : dit, jamais compté
+  const s = await bank.sitzung({ drole, breite: 390 }), p = s.page;
+  try {
+    if (s.griff) throw new Error(s.griff);
+    await p.waitForFunction(() => window.PL && window.PL.p22Dinge, null, { timeout: 30000 }); await p.evaluate(() => window.PL_SEITE.frage("baustellen", true)); await p.waitForSelector("[data-p22-dinge] .pdg-arten", { timeout: 30000 }); await p.waitForTimeout(1200);
+    const t = (await p.locator("[data-p22-dinge] .pdg-arten li").first().innerText()).replace(/\s+/g, " "); erg.push({ drole, projekte: t }); if (!/nicht für dein Profil/.test(t)) falsch.push(`${drole}: ${t}`); await s.bild(path.join(aus, `dinge-zahlen-${drole}-390.png`));
+  } catch (e) { falsch.push(`${drole} Abbruch: ${String(e).slice(0, 300)}`); }
+}
 await bank.zu(); console.log("ERGEBNIS", JSON.stringify(erg, null, 1)); console.log(falsch.length ? `FALSCH\n${falsch.join("\n")}` : "ALLE ZAHLEN GLEICH"); process.exit(falsch.length ? 1 : 0);

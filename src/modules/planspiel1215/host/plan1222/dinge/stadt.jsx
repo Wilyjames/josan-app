@@ -110,6 +110,7 @@ export function dingeInDieStadt(app, { fenster = typeof window !== "undefined" ?
     const r = frage0(f); if (f !== "baustellen" || !Array.isArray(r)) return r;
     bald(); return [r[0], r[1], platz("woche") + einWort(r[2])];
   };
+  laden().catch(() => {});   // calculé dès que la ville est là : le premier « Baustellen » n'attend plus
   PL.p22Dinge = { app: (a) => { APP = a; }, zustand, licht, graph: () => graph };
   return true;
 }

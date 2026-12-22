@@ -46,7 +46,7 @@ function BauInnen({ graph, k, stadt, bau }) {
   const m = kartenModell(graph, { baustellen: namen, licht, maxKacheln: 60 });
   const projekte = [...new Set(namen.flatMap((n) => nachbarnVon(graph, did("baustelle", n), "projekt")))].filter((x) => x.startsWith("projekt:")).map((x) => graph.dinge.get(x));
   return <><p className="psd-satz">{graph.welt.kw} · {m.summe.text}</p><Gitter graph={graph} k={k} modell={m} onMehr={() => {}} /><Legende amProjekt />
-    {projekte.length ? <Liste name="Projekt">{projekte.map((p) => <Zeile key={p.id} name={p.name} neben={p.roh.ohneProjekt ? "Kein Projekt zugeordnet: Kette dieser Baustelle" : "Ganzes Projekt: Kette, LV, Nachtrag"} wert={std(p.stunden)} zustand={PSD[p.zustand]} onClick={() => k.zoomen("projekt", p.id)} />)}</Liste> : null}</>;
+    {projekte.length ? <Liste name={projekte.every((p) => p.roh.nurOrt) ? "Baustelle" : "Projekt"}>{projekte.map((p) => <Zeile key={p.id} name={p.name} neben={p.roh.ohneRecht ? "Kette dieser Baustelle" : p.roh.ohneProjekt ? "Kein Projekt zugeordnet: Kette dieser Baustelle" : "Ganzes Projekt: Kette, LV, Nachtrag"} wert={std(p.stunden)} zustand={PSD[p.zustand]} onClick={() => k.zoomen("projekt", p.id)} />)}</Liste> : null}</>;
 }
 export function StadtBaustelle({ stadt, id }) {
   const k0 = useK(stadt), k = { ...k0, zoom: { stufe: "unternehmen", id: null }, zoomen: (stufe, x) => stadt.woche({ zoom: { stufe, id: x }, wahl: x }), sichtSetzen: (sicht) => stadt.woche({ sicht }) };
