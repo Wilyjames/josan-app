@@ -3,7 +3,7 @@
 Base : le catalogue unique `KATALOG.json` (B3 : 700 Abläufe) et les dissections D1–D5 + D-LOHN.
 La répartition élément par élément est **générée** par `vernetzung-bauen.mjs` :
 - `VERNETZUNG-ZUORDNUNG.json` : chaque Regler ohne Wirkung, chaque Schutz, chaque trou et chaque ancien Ablauf, avec son motif et son lot ;
-- `VERNETZUNG-LOSE.md` : la table chiffrée des 53 lots.
+- `VERNETZUNG-LOSE.md` : la table chiffrée des 58 lots (dont 5 lots « Nachtrag D1 22.12.2026 » : D1 réassemblé, découpage posé gelé dans `VERNETZUNG-LOTS-GEPINNT-1222.json`).
 
 Banc : `tests/ablaeufe-1216/vernetzung-banc.test.mjs`.
 
@@ -11,19 +11,19 @@ Banc : `tests/ablaeufe-1216/vernetzung-banc.test.mjs`.
 
 | | Nombre |
 |---|---:|
-| Regler ohne Wirkung à brancher | 2 245 |
+| Regler ohne Wirkung à brancher | 2 251 |
 | … relevés par les dissections (D4 1 558 · D5 84 · D2 43 · LOHN 27) | 1 712 |
-| … implicites (pas de D1 et D3, sans champs d'autonomie) | 533 |
+| … implicites (pas de D1 et D3, sans champs d'autonomie) | 539 |
 | Schutz à transformer en Regler (D2 137 · D5 122 · LOHN 69 · D4 60) | 388 |
 | … plafonds de niveau, défaut = valeur d'aujourd'hui (0 : 101 · 1 : 84 · 2 : 14 · 3 : 39 · 4 : 8 · 5 : 1) | 247 |
 | … limites techniques (rétention, taille, délai), affichées comme Regler « Grenze » | 141 |
-| Trous (763 trous du catalogue + 21 événements sans ligne qui les détecte) | 784 |
+| Trous (768 trous du catalogue + 21 événements sans ligne qui les détecte) | 789 |
 | … E1 : le signal de fin devient un événement | 356 |
 | … E2 : tic serveur | 125 |
 | … E3 : cloche ou signal manquant | 157 |
-| … E4 : fin de chaîne à confirmer | 146 |
+| … E4 : fin de chaîne à confirmer | 151 |
 | Anciens Abläufe à effacer complètement | 14 |
-| Lots | 53 |
+| Lots | 58 |
 
 ## Règles communes à tous les lots
 

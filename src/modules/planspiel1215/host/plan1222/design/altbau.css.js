@@ -336,6 +336,7 @@ ${R} .pu-reiter button[aria-selected=true]{background:var(--psd-wahlfl);border-c
 ${R} .pu-fiche{padding:var(--psd-a4);background:var(--psd-flaeche);border:1px solid var(--psd-rand);border-radius:var(--psd-r-blatt)}
 ${R} .pu-fiche h3{font-size:var(--psd-t-blatt);color:var(--psd-tinte)}
 ${R} .pi-karte{padding:var(--psd-a3) 0;background:none;border:0;border-top:1px solid var(--psd-linie);border-radius:0}
+${R} .pi-rahmen>.pi-karten{padding-inline:var(--psd-a4);column-gap:var(--psd-a5)}
 ${R} :is(.pi-kopf,details.pi-teil){padding-inline:var(--psd-a4);background:none;border:0;border-bottom:1px solid var(--psd-linie);border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 ${R} .pi-zahl{padding:0 var(--psd-a4) 0 0;background:none;border:0}
 ${R} .pi-art{text-transform:none;letter-spacing:0;font-size:var(--psd-t-neben)}

@@ -7,7 +7,7 @@
 //  Ce banc tient : ① la lecture (« 7,5 » → 7.5, « 380,50 » → 380.5,
 //  « 1.234,56 » → 1234.56) et ses refus motivés ; ② l'affichage
 //  « 1.234,56 » ; ③ le rendu du champ (texte, clavier décimal) ; ④ AUCUN
-//  champ décimal ou monétaire de l'app (hors legacy/App.jsx, lot Lohn) n'est
+//  champ décimal ou monétaire de l'app (hors legacy/App.jsx ; paie comprise depuis le 22.12) n'est
 //  encore un `<input type="number">`.
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -95,18 +95,16 @@ describe("③ le champ", () => {
 //  fractionnaire, ou dont l'étiquette proche parle d'€ / l/100 / km / %.
 // ------------------------------------------------------------
 const RACINE = join(__dirname, "..", "..");
-const STRIKT_ECARTES = new Set();
 function fichiers(d, out = []) {
   for (const n of readdirSync(d)) {
     const p = join(d, n);
     if (n === "__tests__" || n === "node_modules") continue;
-    if (/lohn/i.test(p.slice(RACINE.length))) { STRIKT_ECARTES.add(p.slice(RACINE.length).replace(/\\/g, "/").replace(/^\//, "")); continue; }   // STRICT (ordre n°18) : /lohn/i sur le chemin entier, écarté AVANT lecture
     if (statSync(p).isDirectory()) fichiers(p, out);
     else if (/\.jsx?$/.test(n)) out.push(p);
   }
   return out;
 }
-const HORS_PERIMETRE = [/legacy[\\/]App\.jsx$/, /modules[\\/]lohn[\\/]/, /components[\\/]TarifFeld\.jsx$/];
+const HORS_PERIMETRE = [/legacy[\\/]App\.jsx$/, /components[\\/]TarifFeld\.jsx$/];
 // T36 → FAUTE design-stamm-5 (12.11.2026, M2.smart-f4) : la dispense héritée d'App.jsx (3 champs Kraftstoff de
 // StammdatenSchirm.jsx en <input type="number">) est LEVÉE — les trois passent par `ZahlFeld`, le fichier est jugé comme les autres.
 
@@ -126,16 +124,6 @@ describe("④ plus aucun champ décimal en <input type=\"number\">", () => {
     expect(fautifs).toEqual([]);
   });
 
-  it("règle stricte : hors paie nommée, seuls ces fichiers sont écartés par /lohn/i — un nouveau venu doit être nommé ici", () => {
-    fichiers(RACINE);
-    const PAIE_NOMMEE = /(^|\/)lohn|AbwesenheitenView|vertretungQuelle|maLohnSicht|lohnPruefung|LohnAusgleichHinweis|LohnkostenAblage/i;
-    const nurStrikt = [...STRIKT_ECARTES].filter((x) => /\.jsx?$/.test(x) && !PAIE_NOMMEE.test(x)).sort();
-    expect(nurStrikt).toEqual([
-      "modules/ln/digitalOhneDokument.js",                    // « digita·lOhne » : faux positif de /lohn/i, non lu
-      "modules/planspiel1215/lesen/innen/signalOhneAblauf.js", // « signa·lOhne » : idem
-      "modules/stammdaten/austrittLohnGlocke.js",              // « …Lohn… » : écarté par la règle stricte, non lu
-    ]);
-  });
 
   it("Fuhrpark : les huit champs de l'audit passent par ZahlFeld", () => {
     const s = readFileSync(join(RACINE, "modules/fuhrpark/components/FuhrparkBereich.jsx"), "utf8");

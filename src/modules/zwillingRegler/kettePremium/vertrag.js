@@ -18,7 +18,7 @@ import { dayDate, isoDay } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { sollLvGruppen, fnLabel } from "../../projekte/sollLvGruppen1212.js";
 import { trackerParameter } from "../../projekte/trackerEinstellungen.js";
-import { gehoertZuProjekt, fnCode } from "../../projekte/logic.js";
+import { fnCode } from "../../projekte/logic.js"; import { projektFuer } from "../../projekte/identitaet1222.js";
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -90,6 +90,7 @@ export function vertragFenster(weeks = [], projekte = null, { von = null, bis = 
     kandidaten.push({ p, anteil, posten: posten.map((x) => ({ ...x, sollGesamt: x.soll, soll: x.soll * anteil, plan: 0 })), plan: 0, ohneSoll: 0, jeBst: {} });
   }
   if (!kandidaten.length) return { projekte: [] };
+  const mitSoll = kandidaten.map((x) => x.p), aktiv = projekte.filter((p) => p && !p.geloescht && !p.archiviert);
   for (const week of weeks || []) {
     if (!week || !Array.isArray(week.blocks)) continue;
     for (const e of weekEinsaetze(week)) {
@@ -98,7 +99,7 @@ export function vertragFenster(weeks = [], projekte = null, { von = null, bis = 
       if (!iso || iso < von || iso > bis) continue;
       const stunden = (Number(e.net) || 0) / 60;
       if (stunden <= 0 || istKeinName(e.name)) continue;   // les mêmes Schichten que le maillon 1 mesuré (ketteWahrMessen)
-      const k = kandidaten.find((x) => gehoertZuProjekt(x.p, e));
+      const p = projektFuer(mitSoll, e, aktiv); const k = p && kandidaten.find((x) => x.p === p);
       if (!k) continue;
       const bst = txt(e.baustelle) || "—";
       k.plan += stunden;

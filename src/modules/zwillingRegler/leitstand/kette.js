@@ -23,7 +23,7 @@ import { dayDate, isoDay } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { sollLvGruppen } from "../../projekte/sollLvGruppen1212.js";
 import { trackerParameter } from "../../projekte/trackerEinstellungen.js";
-import { gehoertZuProjekt } from "../../projekte/logic.js";
+import { projektFuer, projektUnklar } from "../../projekte/identitaet1222.js";
 import { GLIEDER, BEDINGUNGEN, STARTWERTE, ketteSumme, sollAbleiten, historienSoll, sollJeGlied } from "../stundenKette.js";
 import { schichtWeg, freigabeStufe } from "../kettePremium/wahrheit.js";
 import { bedingungSollKarte, eineSeiteSollAn } from "../eineSeite/sollZieleRein.js";   // HF1 ligne 13
@@ -114,8 +114,8 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
     if (!iso || (!vorschau && bis && iso > bis)) continue;
     const stunden = (Number(e.net) || 0) / 60;
     if (stunden <= 0 || istKeinName(e.name)) continue;
-    const p = proj.find((x) => { try { return gehoertZuProjekt(x, e); } catch { return false; } }) || null;
-    const schluessel = p ? txt(p.titel) || txt(p.id) : (txt(e.baustelle) || "—");
+    const p = projektFuer(proj, e);
+    const schluessel = p ? txt(p.titel) || txt(p.id) : (projektUnklar(proj, e) ? "nicht zugeordnet · " : "") + (txt(e.baustelle) || "—");   // V2 §5.4 : deux projets la réclament → à aucun
     const geplant = geplanteSchicht(e);
     const bestaetigt = geplant && !e.unbestaetigt;
     const durch = bestaetigt && e.durchgefuehrt === true;
