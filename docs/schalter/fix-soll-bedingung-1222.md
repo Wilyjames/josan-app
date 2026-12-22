@@ -14,6 +14,7 @@ la file des cas. Le concept (§4) veut un Ziel réglable pour chaque boucle.
 ## Ce que fait la clé AN
 Le Ziel d'une Bedingung est accepté si la file des cas a été relue par le Büro dans les 35 derniers jours ; sinon refusé comme avant.
 L'écran Regler existant et la ville du Planspiel (« Einstellen », Regelkreis) l'ouvrent aussi. Chaque geste s'écrit dans `zwilling_soll_verlauf`.
+L'écran Regler existant en profite aussi. Chaque geste s'écrit dans `zwilling_soll_verlauf`.
 
 ## Rückweg
 **Rückweg** : clé à « aus » ou absente → refus d'hier. Un Ziel déjà posé reste, « zuruecksetzen » reste permis.
