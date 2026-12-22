@@ -72,7 +72,7 @@ export function kartelesen(datei) {
   return aus;
 }
 
-export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !dist, neueWelt = false } = {}) {
+export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !dist, neueWelt = false, nachSchreiben = null, weltFertig = null, weltDatei = null } = {}) {
   if (!karte) throw new Error("karte : le fichier des clés de la prod manque (docs/plan-1217/controle/CLES-PROD-….tsv du bus)");
   const DIST = bauen ? appBauen({ dist }) : path.resolve(dist);
   const server = http.createServer((req, res) => {
@@ -82,7 +82,8 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const APP = `http://bank.staging.localhost:${server.address().port}`;
-  const db = await weltHolen({ neu: neueWelt });
+  const db = weltDatei ? new PGlite({ extensions: { pgcrypto }, loadDataDir: new Blob([fs.readFileSync(weltDatei)]) }) : await weltHolen({ neu: neueWelt });   // weltDatei : un point de reprise (dumpDataDir)
+  if (weltFertig && !weltDatei) await weltFertig(db);   // un banc ajuste son monde après la semaine commune
   const erwartet = ((await db.query("select value from public.app_config where key = 'abnahme_erwartet'")).rows[0] || {}).value || null;   // ce que woche.mjs a posé : l'écran doit dire la même chose
   const welt0 = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0].value;
   const kartePosen = async (mehr = an, weg = ohne) => {
@@ -94,17 +95,19 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
   const browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 
   /** Une session : connexion réelle, puis Mein Zwilling › Planspiel, ville prête. `ort` : une autre adresse de l'app. */
-  async function sitzung({ drole = "chefin", breite = 1440, hoehe, dunkel = false, planspiel = true, uhr = null, skala = 1, ruhig: ruheMs = 600, stoerung = null } = {}) {
-    const konto = KONTEN.find((k) => k.drole === drole); if (!konto) throw new Error("aucun compte pour " + drole);
+  async function sitzung({ drole = "chefin", kontoId = null, breite = 1440, hoehe, dunkel = false, planspiel = true, uhr = null, skala = 1, ruhig: ruheMs = 600, stoerung = null } = {}) {
+    const konto = KONTEN.find((k) => (kontoId ? k.id === kontoId : k.drole === drole)); if (!konto) throw new Error("aucun compte pour " + drole);
     const rest = new PgRest(db, nutzer), mobil = breite <= 414;
     const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe || (mobil ? 844 : 900) }, serviceWorkers: "block", timezoneId: "Europe/Berlin", locale: "de-DE", hasTouch: mobil, isMobile: mobil, deviceScaleFactor: skala, colorScheme: dunkel ? "dark" : "light" });
     const page = await ctx.newPage();
     if (uhr) await page.clock.install({ time: uhr });
-    const s = { page, ctx, konsole: [], http4: [], schreiben: [], rufe: [], fremd: [], zeiten: {}, stoerung };
+    const s = { drole, konto, rest, page, ctx, konsole: [], http4: [], schreiben: [], rufe: [], fremd: [], zeiten: {}, stoerung };
     let offen = 0, letzte = performance.now();
+    s.kanaele = [];   // les canaux ouverts : [{ topic, jr, arr, ws, binds }] — socle.mjs y pousse les changements de la base (temps réel)
     await ctx.routeWebSocket(/.*/, (ws) => ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
       const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
       const antwort = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
+      if (event === "phx_join") s.kanaele.push({ topic, jr, arr, ws, binds: ((payload && payload.config && payload.config.postgres_changes) || []).map((c, i) => ({ ...c, id: i + 1 })) });
       if (event === "phx_join") antwort({ postgres_changes: ((payload && payload.config && payload.config.postgres_changes) || []).map((c, i) => ({ ...c, id: i + 1 })) });
       else if (["heartbeat", "access_token", "phx_leave"].includes(event)) antwort({}); }));
     await ctx.route("**/*", async (route) => { const r = route.request(), url = r.url();
@@ -113,6 +116,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
       const pfad = new URL(url).pathname; offen++; letzte = performance.now(); const t = performance.now(); let a;
       // stoerung(chemin, méthode) → vrai : cette requête tombe en 503 (panne inventée ; s.stoerung se change en route)
       if (s.stoerung && s.stoerung(pfad, r.method())) a = { status: 503, body: '{"message":"Störung (Bank)"}' }; else try { a = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
+      if (nachSchreiben && !["GET", "HEAD"].includes(r.method()) && !/\/auth\//.test(pfad)) await nachSchreiben(s, pfad).catch((e) => log("nachSchreiben " + e.message));
       s.rufe.push([r.method(), pfad, Math.round(performance.now() - t)]);
       if (!["GET", "HEAD"].includes(r.method()) && !/\/rpc\/([a-z0-9_]*_lesen|zwilling_verteilung_stempel)$|\/auth\//.test(pfad)) s.schreiben.push({ wann: Date.now(), methode: r.method(), pfad, body: String(r.postData() || "").slice(0, 400) });
       offen--; letzte = performance.now(); if (a.status >= 400) s.http4.push(`${a.status} ${r.method()} ${pfad} ${String(a.body || "").slice(0, 160)}`);
@@ -137,7 +141,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
     s.zu = () => ctx.close();
     const t0 = performance.now(), mark = (n) => { s.zeiten[n] = Math.round(performance.now() - t0); };
     await page.goto(APP + "/", { waitUntil: "domcontentloaded" }); await page.waitForSelector("input[type=email]", { timeout: 90000 }); mark("anmeldung");
-    if (drole !== "mitarbeiter") { await page.getByText("Disposition", { exact: true }).first().click().catch(() => {}); await page.waitForTimeout(200); }
+    if (konto.role !== "mitarbeiter") { await page.getByText("Disposition", { exact: true }).first().click().catch(() => {}); await page.waitForTimeout(200); }
     await page.fill("input[type=email]", konto.email); await page.fill("input[type=password]", PASSWORT);
     await page.evaluate(() => document.querySelector("form button[type=submit]").click());
     await page.waitForSelector("nav", { timeout: 90000 }).catch(() => {}); await s.ruhig(15000); mark("app");
