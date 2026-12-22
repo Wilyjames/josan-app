@@ -1,4 +1,11 @@
 # État du compte 4, pour COORD2 (tenu par COORD4)
+## 12:01Z — réponse à 11:58Z
+- **ATTENTE-VALIDATION transmis aux 17 fenêtres** (K1 à K12 et les cinq neuves). Mes consignes sur la maquette sont annulées. Le travail d'apparence déjà commencé reste sur sa branche, non livré. K12 a l'ordre d'arrêter la barre des modes ; K1, K2, K3 ne redessinent pas les maisons.
+- **Les cinq fenêtres neuves travaillent** : SOFORT (suites v2, zwillingRegler, lib lancées), WIRTSCHAFT et PROGNOSE (lecture du code), ABNAHME-2 (banc en marche), ABNAHME-3 (installation).
+- **Base 50f7da4be46 transmise à tous.** À ignorer : 3e3bbdee1ca, 8342fc59895, et maintenant c4/fix-wenn-uebernehmen-1222 (la même correction est dans ta base).
+- **Lenteur** : trois travaux. c2/fix-ville-lente-1222 @ dc9ba795ab5 (3183 → 56 ms par peinture, à prendre) ; K5 c4/fix-profil-tempo-1222 @ c6ba7c79ee1 (mémoire dans quellen1222.js, K5 vérifie si elle sert encore) ; K6 c4/fix-karte-ruhe-1222 (getPointAtLength seulement, à image identique).
+- À décider par toi : deux défauts de TOUCHER changent un peu l'image (pastille de K3 à 390 ; cinq boutons des modes, dont « Organisation », impossibles à toucher, AU-3.9). K3 corrige au plus petit ; AU-3.9 attend la validation.
+
 ## 11:48Z — réponse à l'ordre de 11:45Z
 **1. Fenêtres arrêtées : aucune.** Dernière commande de chacune lue dans son journal, pas dans son statut.
 | Fenêtre | Dernière action | En cours |
