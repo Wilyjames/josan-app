@@ -19,7 +19,7 @@
 // ============================================================
 import { normalisieren } from "../lesehilfe.js";
 import { ansichtenVon, DROLE_LABEL } from "../../roles.js";
-import { berlinTag, dayDate, isoDay } from "../../dates.js"; import { einFensterAn, wochenEinFenster } from "../../einFenster1222.js";
+import { berlinTag, dayDate, isoDay } from "../../dates.js"; import { einFensterAn, wochenEinFenster } from "../../einFenster1222.js"; import { ketteLage, zeitWort } from "./ketteGemeinsam1222.js";
 import { GLIEDER, BEDINGUNGEN, ketteSumme, wochenMessen } from "../../../modules/zwillingRegler/stundenKette.js";
 import { montagVon } from "../../../modules/zwillingRegler/stundenKetteLaden.js";
 import { vollHandelnAn, darfAuftrag } from "./vollHandeln.js";
@@ -105,7 +105,8 @@ function fenster(weeks, heute) {
 function kette(welt) {
   const weeks = welt && welt.data && Array.isArray(welt.data.weeks) ? welt.data.weeks : null;
   if (!weeks) return null;
-  const heute = heuteVon(welt);
+  const heute = heuteVon(welt), gem = ketteLage(welt.wissen ? welt.wissen.zwillingSoll : null);
+  if (gem) return gem.fehlt ? null : gem.kette;   // PLAN 1222 : la chaîne du Leitstand
   const m = wochenMessen(fenster(weeks, heute), { lnState: welt.lnState && typeof welt.lnState === "object" ? welt.lnState : null, bis: heute });
   return ketteSumme(m.jeProjekt);
 }
@@ -145,7 +146,7 @@ export function profilSzenario(profil, welt) {
   zeilen.push({ text: "Gemeinsamer Simulator (Katalog und Vertretungen): wird gerechnet …", ziel: { view: "lage" }, rechnet: true });
   const kopf = !k ? `Ausfall ${L}: die Kette der Stunde ist auf diesem Gerät nicht gelesen.`
     : glieder.length
-      ? `Ausfall ${L}: ${std(summe)} der Kette der Stunde (diese und letzte Woche) laufen über die Glieder ${glieder.map((g) => g.label).join(", ")}${vt ? `; die Vertretung ${label(vt)} übernimmt` : "; ohne Vertretung stehen sie"}.`
+      ? `Ausfall ${L}: ${std(summe)} der Kette der Stunde (${zeitWort(heuteVon(welt))}) laufen über die Glieder ${glieder.map((g) => g.label).join(", ")}${vt ? `; die Vertretung ${label(vt)} übernimmt` : "; ohne Vertretung stehen sie"}.`
       : `Ausfall ${L}: ${L} hält kein Glied der Kette der Stunde${bed.length ? `, aber ${bed.length === 1 ? "eine Bedingung" : `${bed.length} Bedingungen`}` : ""}; der Simulator zeigt, welche Punkte des Katalogs liegen bleiben.`;
   return {
     art: "wissen", domain: SZENARIO_DOMAIN, titel: "Kette der Stunde", quelle: "Kette der Stunde · zwilling_szenario_vorschau", gemessen: true,

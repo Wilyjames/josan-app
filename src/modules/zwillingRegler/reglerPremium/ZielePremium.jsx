@@ -11,7 +11,7 @@
 import { useEffect, useMemo, useState } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js"; import { rahmenText } from "../../../lib/lesbarZahlen1215.js";
 import { tt } from "../../../i18n.js";
 import { stundenKetteAn } from "../stundenKette.js";
-import { useStundenKetteDaten, sollSetzen as echtesSollSetzen } from "../stundenKetteLaden.js";
+import { useStundenKetteDaten, sollSetzen as echtesSollSetzen } from "../stundenKetteLaden.js"; import { useLeitstandDaten } from "../leitstand/laden.js"; import { leitstandAn } from "../leitstand/schalter.js"; import { einFensterAn } from "../../../lib/einFenster1222.js"; import { sollGemeinsam } from "../quelle/sollGemeinsam1222.js";
 import { sollJeGlieder } from "../components/StundenKette.jsx";
 import { ketteBerechnen, standText, vorwocheText } from "../kettePremium/wahrheit.js";
 import { PremiumStil, Held, Teil, Balken, Marke, Trend, Aufklapper, Leer } from "../premium/leitstandBausteine.jsx";
@@ -25,6 +25,7 @@ import KettenZielBand from "./KettenZielBand.jsx";
 import ZielDetailPremium from "./ZielDetailPremium.jsx";
 
 const berlinHeute = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+const NICHTS_LESEN = async () => null;   // clé AUS ou banc : aucune lecture de plus
 const DETAILS_MAX = 12;   // les objectifs actifs dont on lit la tendance et le levier (les pires d'abord)
 
 /** Le cadre commun : la racine `.zp` du kit D1 (langage partagé avec HF4 et D1), puis `.zpl` (pièces du Leitstand/Regler). */
@@ -58,8 +59,11 @@ export default function ZielePremium({ daten, P, melden, neu, zielStart = null, 
   const [details, setDetails] = useState(detailsStart || {});
   const heute = (kette && kette.heute) || berlinHeute();
   const an = stundenKetteAn();
-  const { daten: kd, neu: kNeu } = useStundenKetteDaten(heute, kette && kette.lesen ? { lesen: kette.lesen } : {});
-  const km = useMemo(() => (an && kd ? ketteZiele(ketteBerechnen(kd, [], heute), sollJeGlieder(kd.soll ? kd.soll.soll : [])) : null), [an, kd, heute]);
+  const { daten: kd, neu: kdNeu } = useStundenKetteDaten(heute, kette && kette.lesen ? { lesen: kette.lesen } : {});
+  const gemeinsam = einFensterAn() && leitstandAn() && (!kette || !kette.lesen || !!kette.leitstand);   // PLAN 1222 : le Soll du Leitstand (la lecture de « Glieder », partagée)
+  const { daten: ls, neu: lsNeu } = useLeitstandDaten(heute, gemeinsam ? { profil: "regler", ...(kette && kette.leitstand ? { lesen: kette.leitstand } : {}) } : { lesen: NICHTS_LESEN });
+  const kNeu = gemeinsam ? () => { kdNeu(); lsNeu(); } : kdNeu;
+  const km = useMemo(() => (an && kd ? ketteZiele(ketteBerechnen(kd, [], heute), (gemeinsam ? sollGemeinsam(ls, heute) : null) || sollJeGlieder(kd.soll ? kd.soll.soll : [])) : null), [an, kd, heute, gemeinsam, ls]);
   const vorwoche = useMemo(() => (an && kd ? vorwocheText(kd, heute) : null), [an, kd, heute]);   // PLAN 1222 (§ 13.5, fix:ein_fenster_1222) ; AUS : null
   const ziele = useMemo(() => daten.ziele || [], [daten]);
   useEffect(() => {
