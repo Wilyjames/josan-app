@@ -1,6 +1,7 @@
 // PLANSPIEL 1222 · bild/ — le montage de la scène dans la ville (une seule racine React, gardée d'une lecture à l'autre).
 import { createRoot } from "react-dom/client";
 import Szene from "./Szene.jsx";
+import "../register.js";   // le registre pose aussi la feuille commune (design/teil.js)
 
 const HOERER = new Set();
 export const beiLesung = (f) => { HOERER.add(f); return () => HOERER.delete(f); };
