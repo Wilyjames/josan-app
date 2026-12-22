@@ -47,6 +47,9 @@
   } else window.addEventListener("resize", messen);
   pl.addEventListener("transitionend", (e) => { if (e.target && e.target.matches && e.target.matches(DECKEN.join(","))) decken(); });
   // PLAN 1222 (p3-karte.js, clé AN seulement) : le journal et la semaine grandissent après leur lecture — suivis eux aussi
-  PL.designPlan = () => { if (ro) pl.querySelectorAll(".pl-seit-platz,.pl-zeit").forEach((n) => ro.observe(n)); messen(); };
+  PL.designPlan = () => {
+    const folgen = () => { if (ro) pl.querySelectorAll(".pl-seit-platz,.pl-seit-platz>*,.pl-zeit").forEach((n) => ro.observe(n)); messen(); }, k = pl.querySelector(".pl-seit-platz");
+    folgen(); if (k && typeof MutationObserver === "function") new MutationObserver(folgen).observe(k, { childList: true });
+  };
   PL.designMessen = messen; PL.designDecken = decken;
 })();

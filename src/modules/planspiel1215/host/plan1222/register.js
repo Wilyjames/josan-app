@@ -12,9 +12,10 @@
 //                        "soll" "summe" "regler" "stell" "stoerung" "voraus" "beobachter"
 //                        zustand : "gut" | "achtung" | "rot" | "offen" | null (nicht gelesen) ; ziel : id ouvert au clic
 //              linien : [{ von, nach, text, art, gestrichelt }]             von / nach : les mêmes ids que `an`
+//    stadt:  (app) => { … }              se brancher soi-même dans un panneau de la ville ; appelé à chaque lecture (idempotent)
 //    plaetze: { <place>: ComposantReact }  reçoit { k } ; React.lazy permis (Suspense et garde d'erreur posés par bild/Plaetze.jsx).
 //              La ville d'aujourd'hui reste ; chaque place est un panneau qui existe déjà, ou le bas de page :
-//              fiche        en tête de la fiche à droite, le contenu d'hier reste dessous (k.wahl = le bâtiment ouvert)
+//              fiche        en tête de « Was ist das? », le contenu d'hier reste dessous (k.wahl = le bâtiment ouvert)
 //              kopf, unter_kette   sous la ville, tant qu'aucun projet, profil ou Schicht n'est choisi (kopf : toujours)
 //              projekt · profil · schicht   sous la ville, après k.zoomen("projekt", id) ; la ville allume les liens
 //              abhaengigkeiten     sous la ville, derrière le bouton « Abhängigkeiten zeigen »

@@ -40,7 +40,7 @@ describe("la ville d'aujourd'hui, lisible", () => {
     expect(A.je["org.haende"]).toMatch(/4 Maßnahmen/); expect(A.je["org.vorschlag"]).toMatch(/7/); expect(A.je["org.sinne"]).toMatch(/Ergebnis/);
     expect(Object.keys(A.je).filter((x) => /^bed\./.test(x) && x !== "bed.gleis")).toHaveLength(8); expect(Object.keys(A.je).filter((x) => /^g\d$/.test(x))).toHaveLength(7);
     await p.evaluate(() => window.PL_SEITE.oeffne("g3")); await p.waitForTimeout(900);
-    expect(await p.textContent(".pl-seite")).toMatch(/Punkt g3[\s\S]*61,8 Std\./); expect((await chips(p)).f).toEqual([]);
+    expect(await p.textContent(".pl-seite")).toMatch(/Bestätigt[\s\S]*Was ist das\?[\s\S]*Punkt g3[\s\S]*61,8 Std\./); expect((await chips(p)).f).toEqual([]);
     await p.evaluate(() => window.PL.blatt.schliessen()); await p.click('[data-probe="schicht"]'); await p.waitForTimeout(400);
     const L = await p.evaluate(() => ({ an: [...document.querySelectorAll("#pl-buehne .orte .o:not(.aus)")].map((n) => n.dataset.o), bz: document.querySelectorAll(".bezuege .bz").length }));
     expect(L.an).toEqual(expect.arrayContaining(["g1", "g4", "bed.fahrzeug", "prof.fuhrpark", "prof.lnb"])); expect(L.an).not.toContain("bed.material"); expect(L.bz).toBeGreaterThan(4);
