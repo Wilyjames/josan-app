@@ -110,7 +110,7 @@ async function fall(drole, breite, tz) {
     while (performance.now() < ende) { if (!imFlug && performance.now() - letzte > stille) return; await warten(50); } };
   await page.goto(APP + SEITEN[0], { waitUntil: "domcontentloaded" });
   await page.waitForSelector("input[type=email]", { timeout: 120000 });
-  await page.getByText("Disposition", { exact: true }).first().click().catch(() => {});
+  await page.getByText(drole === "mitarbeiter" ? "Mitarbeiter" : "Disposition", { exact: true }).first().click().catch(() => {});   // l'app MA se connecte par l'onglet « Mitarbeiter »
   await page.fill("input[type=email]", konto.email);
   await page.fill("input[type=password]", PASSWORT);
   await page.evaluate(() => document.querySelector("form button[type=submit]").click());
@@ -126,6 +126,8 @@ async function fall(drole, breite, tz) {
     await ruhe(1200); await page.evaluate(`(${SCR})().scrollTop = 0`); await warten(300);
     const m = await page.evaluate(MESSEN);
     m.fehler = fehler.splice(0);
+    if (arg("probe")) m.probe = await page.evaluate((sels) => sels.split("|").map((sel) => [...document.querySelectorAll(sel)].slice(0, 4).map((e) => { const c = getComputedStyle(e); const b = e.getBoundingClientRect();
+      return { sel, cls: String(e.className).slice(0, 60), x: Math.round(b.left), w: Math.round(b.width), pad: c.padding, mar: c.margin, fs: c.fontSize, fw: c.fontWeight, tt: c.textTransform, ls: c.letterSpacing, r: c.borderRadius, t: e.textContent.trim().slice(0, 30) }; })), arg("probe"));   // --probe "sel1|sel2" : style calculé des 4 premiers
     out[seite] = m;
     if (AUS) {
       fs.mkdirSync(AUS, { recursive: true });
