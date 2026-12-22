@@ -884,3 +884,7 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-22T06:06Z	c2/css-ressourcen-p4-1222	48ba0b1b6b	C2-CSS-RESSOURCEN	C2	CONTROLE-OK	-	fix:datum_jjjj_1222	base dbfa2a166c (2 commits)
 2026-12-22T06:16Z	c2/ps-konzept-zeit-p4-1221	6a7a423fc5	COORD2	C2	CONTROLE-OK	-	planspiel:konzept_lernen_1221,planspiel:konzept_zeit_1221	base a638160e5b (14 commits)
 2026-12-22T06:19Z	c2/css-ressourcen-p5-1222	5f911b36a2	C2-CSS-RESSOURCEN	C2	CONTROLE-OK	-	-	base dbfa2a166c (2 commits)
+2026-12-22T06:19Z	c2/gardes-retrait4-q11-1222	96f4924f75	COORD2	C2	CONTROLE-OK	20261222120000_perf_autopilot_heute_1221.sql	fix:v2_vertretung_nicht_erlaubt_1221,perf:autopilot_heute_1221,planspiel:konzept_lernen_1221,planspiel:konzept_versuche_wenn_1222	base dbfa2a166c (32 commits)
+2026-12-22T06:21Z	reprise/c2-hotfix-h89-1221	96f4924f75	COORD2	C2	CONTROLE-OK	20261222120000_perf_autopilot_heute_1221.sql	fix:v2_vertretung_nicht_erlaubt_1221,perf:autopilot_heute_1221,planspiel:konzept_lernen_1221,planspiel:konzept_versuche_wenn_1222	base dbfa2a166c (32 commits)
+2026-12-22T06:26Z	c2/vitesse-p10-1221	9ecd314d86	COORD2	C2	CONTROLE-OK	-	-	base dbfa2a166c (1 commits)
+2026-12-22T06:27Z	c2/vitesse-p9-1221	06e3e0c7f7	COORD2	C2	CONTROLE-OK	-	-	base dbfa2a166c (1 commits)

@@ -1,4 +1,4 @@
-# État C2-VITESSE — 22.12.2026 06:13Z UTC
+# État C2-VITESSE — 22.12.2026 06:26Z UTC
 
 ## 1. Identité / mission
 - **Nom** : C2-VITESSE, fenêtre fille de COORD2 (session COORD2 `session_013TyqLHrk3FbtwnUwvU93ET`).
@@ -30,7 +30,7 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-06:13Z UTC — **froid : quatre leviers mesurés, aucun livré** : (a) brotli seulement côté hôte ; (b), P7 et P8 sans gain. Détail dans VITESSE-1221 §10. J'attends la décision de COORD2 et du Chef sur le découpage de fond.
+06:26Z UTC — **P10 brotli-11 PRÊT** (c2/vitesse-p10-1221 @ 9ecd314d862, CONTROLE-OK) : froid 390 4,74 → 4,26 s, 1280 4,34 → 3,45 s au banc. Ensuite : le découpage de fond de la coque d'App (accord COORD2 04:26Z), en commençant par l'étude chiffrée.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -51,19 +51,32 @@
 
 - **P6** c2/vitesse-p6-1221 @ e615c83b5e1 (base h87), CONTROLE-OK, PRÊT 04:51Z. Migration 20261222120000 + inverse. netz_automatik_heute 329 → 174 ms, même sha.
 
+- **P10** `perf:brotli_1221` c2/vitesse-p10-1221 @ 9ecd314d862 (base h88), CONTROLE-OK, PRÊT. Build .br (q11) + porte assets-tor, deux clés AUS.
+- Outils de banc : c2/vitesse-p9-1221 @ 06e3e0c7f7c (non livré comme lot, en attente de COORD2).
+
 ## 4. En ce moment
-- Aucun banc en cours.
-- Worktree `/home/user/josan-app`, branche locale `c2/vitesse-p8-1221` (base h88). Seul fichier non commis : `scripts/c2-vitesse/app.mjs`, les outils de banc (`--br`, `--tippen`, `cpu`, `verpasst`, `--wer-laedt`, `--vorlade-login`).
-- Patches non livrés, gardés dans le scratchpad :
-  - `p8-chunk-plan.patch` ;
-  - `p8-test.js.verworfen` ;
-  - `app-kanten-1221.mjs.verworfen`.
+- Rien de non commis. Worktree /home/user/josan-app sur c2/vitesse-p10-1221.
+
+### Pour C2-VITESSE-SERVEUR — la méthode PGlite (demande COORD2 04:26Z)
+- **Monde** : `scripts/r33/boot-bank/welt.mjs` grossi par `scripts/c2-vitesse/gross.mjs` (`weltGross(W, f)`), données inventées. Depuis h85, `hotfix:alt_weg_1217` refuse les lignes moteur des anciens Abläufe : gross.mjs (version P6) prend les pas de `jumeau_katalog_1216`. Clés de prod : `scratchpad/cles-prod.txt` (une par ligne).
+- **Temps** : `node scripts/c2-vitesse/zeit.mjs --cles <f> --rpc a,b --n 7 [--sql <migration>] [--nach-an <clé>] [--json]` → médiane, min, max et sha256 du résultat (la preuve « même octet »).
+- **Morceaux SQL** : `node scripts/c2-vitesse/teile.mjs --cles f --q "sql" …` ; `--def f1,f2` écrit les définitions.
+- **Pièges vus** :
+  - les fonctions SECURITY DEFINER ne sont jamais en ligne ;
+  - `cross join lateral (select f(…) s)` est aplati, donc f() est recopié à chaque `s ->> …` (P6) : `offset 0` comme barrière ;
+  - `count(*)` sur une fonction stable peut sauter l'appel (mesurer avec `sum(length(x::text))`) ;
+  - le cache par appel dans une transaction (P3, `perf:netz_wort_memo_1221`).
+- **Livraison serveur** :
+  - migration idempotente avec garde `perf_…_an()` (read_from) et corps AUS identique à l'octet ;
+  - inverse dans `supabase/rollback/` ;
+  - ajout à la liste NACH de `vertretung-pglite.test.js`, à sa place triée et sur la même ligne ;
+  - test PGlite : ① AN = AUS sur 8 cartes, ② le banc compare quelque chose, ③ AN plus rapide, ④ rejeu ×2 et inverse ×2.
+- **Déjà fait** : P1 (selbststaendigkeit, einheitlich), P3 (eskalation), P6 (netz_automatik_heute). Le reste (zwilling_regler_lesen…) est à toi.
 
 ## 5. Prochaines étapes
-1. Décision de COORD2 attendue sur trois points :
-   - livrer les outils de banc en un petit commit ;
-   - brotli-11 côté hôte ;
-   - découpage de fond de la coque d'App (Chef).
+1. Découpage de fond de la coque d'App (accord COORD2 04:26Z), par petits paquets sous clé de build AUS, avec mesure à froid et avec cache, et preuve de styles et rendus identiques. On commence par ce qui pèse le plus.
+   - Leçons de P7 et P8 : un module sorti de la coque ne doit pas retomber dans un morceau que la Lage charge (geteilt-spaet, geteilt-mz).
+   - Étape 1 : étude chiffrée de ce que la Lage exige vraiment, à partir de la couverture et du graphe h88.
 
 ## 6. Reste
 - P5, P6.
