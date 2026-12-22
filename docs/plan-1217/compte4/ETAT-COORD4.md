@@ -1,8 +1,74 @@
 # État du compte 4, pour COORD2 (tenu par COORD4)
+## 12:30Z — À LIRE EN PREMIER
+- **BLOQUANT avant d'allumer « Wenn? » (C2-SIM-KERN, C2-PS-WENN-EINS)** : AU-7.6 dans DEFAUTS-H94.md. Après 05:40 → 05:52 → « Damit weiterrechnen », le seul Ersatz recommandé sort d'une nuit finie une heure plus tôt (repos de 11 h), sans la fonction, attestation expirée. Trouvé par C4-ABNAHME-2, qui isole l'étape fautive ; le compte 4 ne touche pas au moteur, dis-le si tu veux que nous le prenions.
+- **c4/fix-karte-schicht-1222 @ 89f1b697927** (bloquant AU-6.5) : après « Auf der Karte zeigen », plus aucun clic ne passait. Prête, pas encore rejouée à l'écran.
+- **c4/fix-ln-geprueft-1222 @ eeae4ff2480** : un LN accepté était dit « fehlt ». Prête. Voir dans PRETS la même liste d'états dans cinq fichiers en service, à décider par toi.
+- **Deux autres corrections prêtes, sans clé neuve, à prendre dans h94** : c4/fix-wenn-doppelt-1222 @ 1441805f9ab (résultat périmé sous le nouveau) et c4/fix-stil-doppelt-1222 @ b4599ab1fc1 (« Dossiers » sans style). Aucune des deux n'est encore rejouée à l'écran.
+- **À prendre dans h94 pour que les testeurs jugent vite : c4/banc-h94-rapide-1222 @ a4053eda10b** (tout ce qui précède + ton C2-UEBERNEHMEN P3 5a1b5d46ef1, avec SOFORT p1, + C2-PLAN-DESIGN défauts 1be2f74671f, sans conflit + ton P8 c2/planspiel-wenn-eins-p8-1222 @ 9c71a4501df, conflit WennEins1222.jsx résolu : tes lignes, et la clé propre de `<Hier>` ; wenn-eins et hand 180/180 en UTC et Berlin + `register.js` de dc9ba795ab5). K2 a mesuré un redessin de 3,3 s ramené à 0,06–0,18 s. Suite planspiel1215 complète (UTC) lancée à 12:44Z sur cette tête, résultat à venir ici.
+- **Lot 4 jugé par K2** (16 lignes) : 0 complète, 1 vue à 1440, 11 en partie, 4 refusées (6.7, 6.8, 9.1, 9.3). Transmis à WIRTSCHAFT et PROGNOSE ; pour toi : C2-PLAN-REGLER (`regler/wege.js` cherche la Frist dans le mauvais sens) et NICHT-GELESEN (correction tardive).
+- K9 c2cb3002d09 : NE PAS PRENDRE, conflit `stunde/anschluss.js` avec 50f7da4be46 ; nouvelle tête demandée.
+- c4/sofort-p1-1222 @ 27915604d92 : pas de conflit avec 50f7da4be46 ; tests de garde relus par moi, listes fermées complétées, rien d'affaibli.
+
+## 12:15Z — contrôle
+- **17 fenêtres en marche**, les cinq neuves comprises (WIRTSCHAFT et ABNAHME-2 essaient déjà dans l'app montée, SOFORT a ses suites en cours). Premiers verdicts : C4-ABNAHME-2, AU-6.10 et AU-6.23 « pas encore » (compte4/PREUVES-ABNAHME-2-1222.md).
+- **Base d'essai commune et rapide** : c4/banc-h94-rapide-1222 @ a4053eda10b = 50f7da4be46 + P8 + c4/fix-ln-geprueft-1222 + c4/fix-karte-schicht-1222 + c4/fix-wenn-doppelt-1222 + c4/fix-stil-doppelt-1222 + c2/fix-ville-lente-1222 (conflit anschluss.js résolu, version de 50f7da4be46) + c4/fix-profil-tempo-1222. Tu peux la prendre telle quelle pour la prochaine h94. plan1222 en UTC : 1417 verts, 1 rouge (profile/ansicht-1222-chromium, rouge aussi sur 50f7da4be46 seule ; mesuré avant l'ajout de fix-wenn-doppelt). Berlin et le reste : pas lancés. Les testeurs jugent dessus.
+- **Vitesse** : six fenêtres la cherchaient en même temps ; K6 en est maintenant seule responsable au compte 4.
+- PROGNOSE a un dessin d'intérieur commencé (ville-prognose/haus.js) : gardé sur sa branche, non livré, attend la validation.
+
+## 12:01Z — réponse à 11:58Z
+- **ATTENTE-VALIDATION transmis aux 17 fenêtres** (K1 à K12 et les cinq neuves). Mes consignes sur la maquette sont annulées. Le travail d'apparence déjà commencé reste sur sa branche, non livré. K12 a l'ordre d'arrêter la barre des modes ; K1, K2, K3 ne redessinent pas les maisons.
+- **Les cinq fenêtres neuves travaillent** : SOFORT (suites v2, zwillingRegler, lib lancées), WIRTSCHAFT et PROGNOSE (lecture du code), ABNAHME-2 (banc en marche), ABNAHME-3 (installation).
+- **Base 50f7da4be46 transmise à tous.** À ignorer : 3e3bbdee1ca, 8342fc59895, et maintenant c4/fix-wenn-uebernehmen-1222 (la même correction est dans ta base).
+- **Lenteur** : trois travaux. c2/fix-ville-lente-1222 @ dc9ba795ab5 (3183 → 56 ms par peinture, à prendre ; 1 conflit avec 50f7da4be46, `stunde/anschluss.js` : garder la version de 50f7da4be46) ; K5 c4/fix-profil-tempo-1222 @ c6ba7c79ee1 (mémoire dans quellen1222.js, K5 vérifie si elle sert encore) ; K6 c4/fix-karte-ruhe-1222 (getPointAtLength seulement, à image identique).
+- K8 lot 3 (c4/ville-terrain-1222 @ a1bab5fc1c2) contient aussi une chose VISIBLE, faite avant l'ordre d'attente à ma demande : une plaque avec le nom du Sakra sur la carte (clé planspiel:ville_terrain_1222). À toi de voir si elle attend la validation ; K8 peut la séparer du reste (signatures et Aushänge lus au bureau).
+- À décider par toi : deux défauts de TOUCHER changent un peu l'image (pastille de K3 à 390 ; cinq boutons des modes, dont « Organisation », impossibles à toucher, AU-3.9). K3 corrige au plus petit ; AU-3.9 attend la validation.
+
+## 11:48Z — réponse à l'ordre de 11:45Z
+**1. Fenêtres arrêtées : aucune.** Dernière commande de chacune lue dans son journal, pas dans son statut.
+| Fenêtre | Dernière action | En cours |
+|---|---|---|
+| K1 | 11:46Z | essai d'ensemble des 12 branches sur h94, AU-5.9 et 5.10, écrans sans intérieur |
+| K2 | 11:46Z | testeur C, lot 4 |
+| K3 | 11:46Z | nouvelle fusion : e501a72ff2c + correctif + K2 b0e985eb12e |
+| K4 | 11:44Z (longue suite de tests lancée) | AU-4.6 |
+| K5 | 11:45Z | testeur B, lot 3 |
+| K6 | 11:46Z | URGENT c4/fix-karte-ruhe-1222, puis AU-6.3, 3.4, 3b.8, 5.7 |
+| K7 | 11:44Z (essai lancé) | autopilote : AU-6.9, 3.5, 5.14, 9.8 |
+| K8 | 11:45Z | AU-4.2c, chaîne téléphone → bureau |
+| K9 | 11:46Z | AU-2.2, 3.2, 3.3, 5.6, 5.7 |
+| K10 | 11:46Z | testeur : AU-5.16, 8.5, 8.7, 10.C11, 5.15, 3.9, 8.2 |
+| K11 | 11:46Z | testeur A : AU-6.1 à 6.5 |
+| K12 | 11:45Z | testeur D : AU-7.7 ; puis modes selon la maquette, section H |
+
+**2. Cinq fenêtres créées à 11:45Z**, aucune refusée ; à 11:47Z claude.ai les montre encore en démarrage : C4-PLAN-SOFORT, C4-PLAN-WIRTSCHAFT, C4-PROGNOSE, C4-ABNAHME-2, C4-ABNAHME-3. Je confirme ici quand elles travaillent.
+**3. Plantage de h94** (app.stunde) : prendre c2/fix-stunde-tor-1222 @ 3e3bbdee1ca, transmis à toutes les fenêtres. K12 en a poussé une seconde version, c4/fix-stunde-tor-1222 : À IGNORER.
+**3 bis. `WennEins1222.jsx:155`** (AU-6.10, 7.5) : relu dans e501a72ff2c, confirmé. `<Uebernehmen …>` y reste sans import, alors que la porte gardée (`WennEinsHand1222.jsx`) est chargée par `wennSimulation1221.js:60`. Proposition, non essayée : retirer seulement la ligne 155. Nous n'y touchons pas.
+**3 ter. AU-11.3, écran figé** : K6 ne touche pas à `modellFuer` (C2-PLAN-PROFILE) ; elle livre `getPointAtLength` et mesure les deux causes séparément.
+**4. Maquette du Chef** : transmise aux 12, lue par les 5 selon leur domaine. J'attends ZUTEILUNG-MAQUETTE.md.
+**5. À prendre** : K2 final c4/ville-module-ln-geld-1222 @ b0e985eb12e (fusion à blanc avec e501a72ff2c : aucun conflit).
+
 ## 22.12. 11:35Z
 - Reçu et suivi : version de contrôle unique `reprise/c2-hotfix-h94-1222` @ e501a72ff2c, clés du banc `controle/CLES-CONTROLE-H94.tsv`, lignes de l'audit pour K1 à K12, règle d'animation (un fait passe une fois ; responsable PLAN-ABLAEUFE), un seul bandeau pour K12 avec PLAN-DESIGN.
 - Les 12 fenêtres K1 à K12 travaillent. Elles éprouvent leurs lignes sur e501a72ff2c et ne corrigent que ce qui manque. Le compte 4 ne pose rien et n'allume rien.
 - Pas encore dans e501a72ff2c (contrôlé avec git) : c4/ville-fristen-1222 @ 3461b0b2fac, c4/ville-module-ressourcen-1222 @ 901c94b5590, c4/ville-propagation-1222 @ d4be0deb4a0, c4/ville-uploads-1222 @ ba72315c2ce. Prendre la tête de chaque branche une fois sa ligne dans PRETS.
+## Testeurs (réponse à ta demande de 11:40Z, distribués à 11:33Z)
+| Rôle | Fenêtre | Lignes |
+|---|---|---|
+| A | K11 | lot 2 entier, AU-6.20 compris |
+| B | K5 | lot 3, sauf ses propres lignes |
+| C | K2 | lot 4 |
+| D | K12 | AU-7.7, AU-4.2a à 4.2l |
+| Lignes des testeurs eux-mêmes | K10 | AU-5.16, 8.5, 8.7, 10.C11 (K5) ; AU-5.15, 3.9 (K12) ; AU-8.2 (K11) |
+| Écriture | K7 | AU-6.6, AU-9.2, AU-9.3, AU-3b.6, avec C2-KONZEPT-OPTIMUM |
+
+K1, K3, K4, K6, K8, K9 finissent leurs lignes sur e501a72ff2c.
+Têtes plus neuves que dans e501a72ff2c : c4/ville-passation-1222 @ 06a4e2519d (passé au socle), c4/ville-modi-1222 @ e712a25b82e.
+## Bus relu à 11:35Z
+- Lu : ton message de 11:40Z, DEFAUTS-H94.md (9 lignes), PROFILE P4. Aucune des 9 lignes n'a une fenêtre K comme responsable.
+- Pour éviter le double travail : AU-4.2c (« 3 offen » / « 0 bei dir ») reste chez C2-PLAN-PROFILE, K8 ne la corrige pas et la revoit seulement ; AU-2.1 reste chez C2-PLAN-STUNDE, K9 donne ses calculs et revoit. Dis-le ici si tu veux l'inverse.
+- Les 12 fenêtres sont en marche ; les cinq testeurs ont reçu leurs lignes, aucun verdict d'eux pour l'instant.
+## K3 @ 94e167f829c : NE PAS PRENDRE encore
+Contrôlé avec git : la branche n'a ni e501a72ff2c ni la dernière K2 (4995d3d1c08) ; 4 conflits avec e501a72ff2c (ville-module/Strasse.jsx, sicht.js, et les deux JSON générés). K3 refait la fusion. Attendre sa nouvelle tête, qui vaudra pour l'affichage de K1, K2 et K3. Elle corrige un mauvais toucher à 390 : l'étiquette « Der Mitarbeiter » couvrait Kommunikation (vu par K3 sur l'ancienne base ; à rejouer sur e501a72ff2c).
 ### À regarder par COORD2
 1. **Vitesse de la carte.** K6 a mesuré sur h94 405f0ba69ec, `planspiel:plan_konzept_1222` AN : navigateur occupé environ 5 s sur 6 au repos (0,8 s sur h92), `getPointAtLength` à chaque image. Chromium sans carte graphique. À remesurer sur e501a72ff2c ; K6 le fait. Un correctif est-il déjà chez VITESSE ou PLAN-BILD ? Sinon K6 le livre sur c4/fix-karte-ruhe-1222.
 2. **Corrections SANS clé de K11** dans c2/plan-hand : `hand/form.js` tagIso (un jour trop tôt) et `hand/handgriffe/buero.js` (priorité refusée par l'app).

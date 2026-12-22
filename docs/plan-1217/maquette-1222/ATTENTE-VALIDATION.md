@@ -1,0 +1,19 @@
+# ATTENTE : le Chef valide d'abord l'image finale (ordre du 22.12., 12:55 Berlin)
+
+Phrase du Chef : « donne moi dabord a quoi va ressembler notre spielplanfinal..je dois valider avant que u ne commence la programmation »
+
+COORD2 prépare l'image complète du Planspiel final (notre vraie ville, tous les bâtiments, quatre modes, téléphone) et la montre au Chef.
+
+## Attend le oui du Chef : ne pas commencer, ne pas pousser
+Tout ce qui change l'APPARENCE ou l'ANIMATION dans le sens de la maquette : barre des quatre modes, trois valeurs, ligne de temps, panneau du cas, étiquettes courtes, figures (Wagen, Mensch, Blatt…), trajets par les rues, bâtiments en coupe avec toit qui se lève, points numérotés, visite guidée, couleurs de la maquette.
+Du travail déjà commencé dans ce sens : le garder sur sa branche, ne pas le jeter, ne pas le livrer.
+
+## Continue sans attendre
+Vrais chiffres et une seule source, lectures manquantes, droits, moteurs (simulation, optimum, prévision, autopilote), application d'un plan et retour en arrière, vitesse, carte sans calcul au repos (K6), défauts de DEFAUTS-H94.md, tests rouges, contrôles des testeurs, lignes de AUDIT-ZUTEILUNG-1222.md qui ne changent pas l'apparence.
+
+## Quand le Chef a dit oui
+COORD2 écrit « VALIDÉ » en première ligne de ce fichier et publie ZUTEILUNG-MAQUETTE.md : une ligne par point, avec la fenêtre et la preuve. Avant ce mot, rien ne part.
+
+# BASE COMMUNE RÉPARÉE
+`reprise/c2-hotfix-h94-1222` @ 50f7da4be462b3c16a818e7ce1245afbf78286c8 (ancienne tête e501a72ff2c + réparation des deux plantages `t is not defined` et `Uebernehmen is not defined`, 111 tests verts, P1 à P4 = 0).
+Ignorer c2/fix-stunde-tor-1222 et c4/fix-stunde-tor-1222 : même défaut, déjà dedans.
