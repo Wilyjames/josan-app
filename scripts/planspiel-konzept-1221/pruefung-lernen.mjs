@@ -1,6 +1,9 @@
 // PLANSPIEL · KONZEPT P3 (planspiel:konzept_lernen_1221) — ce que la ville montre et ouvre dans l'app montée (banc echt.mjs).
+// Le panneau « Überblick » ouvert ici est refermé à la fin : sinon la relecture de 60 s de l'app le réaffiche pendant le relevé
+// des fiches (texteLesen d'echt.mjs) et deux fiches au hasard lisent « Überblick » (écart AUS ≠ prod sans cause).
+const zu = (page) => page.evaluate(() => { const f = document.querySelector(".pl-fragen:not([hidden])"); if (f && window.PL_SEITE) window.PL_SEITE.frage("ueberblick"); });
 export async function pruefen(page, { an }) {
-  return page.evaluate(async (an) => {
+  const r = await page.evaluate(async (an) => {
     const ruhe = () => new Promise((res) => requestAnimationFrame(() => setTimeout(res, 0)));
     const seite = () => [...document.querySelectorAll(".pl-seite:not([hidden]), .pl-fragen:not([hidden]), .pl-blatt:not([hidden])")].map((e) => e.textContent || "").join(" · ");
     const A = window.PL_APP || {}, Z = [], hat = "lernen" in A;
@@ -24,4 +27,6 @@ export async function pruefen(page, { an }) {
     Z.push(`dates TT.MM.JJJJ=${okD} · Gedächtnis : ${ort}`);
     return { ok: !enum_ && !!M && okU && okG && okD && /^Inneres: .*(Gedächtnis|Zwilling|nicht gelesen|Ergebnis)|^Blatt: .*Gedächtnis/.test(ort), zeilen: Z };
   }, an);
+  await zu(page); await page.waitForTimeout(300);
+  return r;
 }
