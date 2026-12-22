@@ -4,14 +4,32 @@
 **Clés** : docs/plan-1217/controle/CLES-CONTROLE-H94.tsv, tous les paquets AN. **Monde** : inventé, KW 52. **Vrais clics** (1440) et vrais touchers (390) dans l'app montée.
 **Pas essayé** : un vrai téléphone, un ordinateur avec carte graphique, la tête K3 3f403826bbe (arrivée après). Les durées ci-dessous viennent d'un conteneur sans carte graphique : elles servent à comparer, pas à promettre.
 
-## 1. Résultat
+## 0. Le plus récent, 13:35Z : la nouvelle base
+
+**Version** : c4/banc-h94-rapide-1222 @ 0c412184d6d (repos de 11 h, carte au repos) avec c4/ville-module-planung-1222 @ 98d20067087. **Seulement K1, K2, K3 et ce que la base contient**, pas les autres têtes. **Clés** : CLES-CONTROLE-H94, plus `perf:planspiel_karte_ruhe_1222` AN. Rôle : Geschäftsführung.
+
+| Point | 1440 | 390 |
+|---|---|---|
+| « Jemand fällt aus », Joris Fernbach, « Übernehmen », les 5 étapes | « Alles erledigt » | « Alles erledigt » |
+| Plan relu dans la base | 23.12. et 24.12. Jaro Erfunden, 25.12. Kira Vorlage | pareil |
+| « Rückgängig » touché quatre fois (tâche, puis les trois personnes) | les quatre repris, plan relu comme avant | pareil |
+| Ville occupée au repos, sur 10 s | 51 % | 20 % |
+| Ouvrir Einsatzleitung, puis Geschäftsführung | 2,1 s et 3,4 s | pas mesuré |
+| Erreur de page | aucune | aucune |
+
+- **Petit défaut (C2-UEBERNEHMEN)** : après les quatre « Rückgängig », la phrase dit « 1 zurück, 1 bleibt ». Quatre sont revenus. Elle ne compte que le dernier clic.
+- **Les rues dans les écrans** (1440) : 17 écrans de Planung et Terrain ouverts par la porte de la ville (`PL_SEITE.innen`), chacun montre ses rues. `mod.kosten` et `mod.lohn` restent sans intérieur, comme voulu. Pas prouvé par un vrai clic sur la maison de l'écran. Depuis « Alles finden », la fiche d'un écran n'a pas de bouton pour entrer dans son bâtiment.
+
+La suite décrit l'essai précédent, avec les douze paquets.
+
+## 1. Résultat, les douze paquets ensemble
 
 | Point | Rôle, largeur | Obtenu |
 |---|---|---|
 | Überblick avec tous les paquets | Geschäftsführung 1440 et 390, Einsatzleitung 1440 | Tous les blocs sont là, rien ne dépasse, aucune erreur de page. L'ordre des deux premiers blocs change (défaut A) |
 | « Was wäre, wenn? » : « Jemand fällt aus », Joris Fernbach | les mêmes | Résultat affiché, options A et B. **« Übernehmen » : une seule fois** |
 | De bout en bout : « Übernehmen », « Ja, diese 5 Schritte übernehmen », puis les deux questions de l'app | Geschäftsführung 1440 | **« Alles erledigt: 5 Schritte »**, « Gesendet an 4 von 4 ». Relu dans la base : 23.12. Jaro Erfunden, 24.12. Ida Fantasius, 25.12. Jaro Erfunden, chacun sous « abgerechnet als » ; Joris Fernbach reste sous « gemeldet » ; le 22.12., déjà fait, n'a pas bougé |
-| Le même, au doigt | Geschäftsführung 390 | Les quatre premières étapes sont faites, plan relu juste ; la cinquième (tâche au Fuhrpark) tournait encore à la fin de l'essai. « Rückgängig » : pas essayé |
+| Le même, au doigt | Geschäftsführung 390 | Les quatre premières étapes sont faites, plan relu juste ; la cinquième (tâche au Fuhrpark) tournait encore à la fin de l'essai. Refait en entier depuis, voir 0 |
 | 19 lieux ouverts l'un après l'autre | Geschäftsführung 1440 | Tous s'ouvrent, sections empilées dans l'ordre, aucune erreur de page |
 | 9 lieux | Geschäftsführung 390 | 7 ouverts. g3 et bed.person_regel n'ont pas été ouverts par le banc : il visait le sol, caché par un voisin ; au milieu de l'étiquette, c'est bien le lieu lui-même qui répond |
 | 4 lieux | Einsatzleitung 1440 | Tous ouverts, aucune erreur de page |
