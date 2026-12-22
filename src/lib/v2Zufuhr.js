@@ -153,3 +153,39 @@ export function v2HorizontLaden({ tage = 91, heute = null, plan = null } = {}) {
     })
     .catch(() => null);
 }
+
+/** C2-NICHT-GELESEN P8b (22.12.2026, compte 2) — fix:v2_tafel_verlust_quelle_1221 (clé lue par la V2, pas ici) : LE CONSTAT DE LA
+ *  DURCHFÜHRUNG (`state:durchfuehrung`, saisi et daté par le bureau), par Schicht d'un jour, en RÉSULTAT PUR et sans nom ni motif.
+ *  Une Schicht d'équipe n'est « endgueltig_nicht_erbracht » que si le constat « nicht durchgeführt » est posé pour CHAQUE personne
+ *  affectée (une personne malade remplacée ou un collègue présent : la prestation a eu lieu) ; un seul « durchgeführt » → « erbracht » ;
+ *  constats partiels → « offen » ; aucun → aucune entrée. Lecture non fraîche ou refusée → null (« nicht gelesen »). Rien n'est écrit.
+ *  @returns Promise<null | { "<weekTag>|<block>|<tag>": [{ am: minutes, zustand }] }> */
+export function v2DurchfuehrungLaden({ weeks = null, lesen = null, frisch = null } = {}) {
+  if (!Array.isArray(weeks) || !weeks.length) return Promise.resolve(null);
+  return Promise.all([import("../modules/durchfuehrung/logic.js"), import("./storage.js")])
+    .then(async ([df, st]) => {
+      const roh = await (lesen || st.sGet)(df.DURCH_KEY, {});
+      if (!(frisch || st.frischGelesen)(df.DURCH_KEY) || !roh || typeof roh !== "object" || Array.isArray(roh)) return null;
+      const out = {};
+      for (const w of weeks) {
+        (w && w.tag && Array.isArray(w.blocks) ? w.blocks : []).forEach((b, bi) => {
+          for (let d = 0; d < 7; d += 1) {
+            const st1 = [];
+            (Array.isArray(b && b.pers) ? b.pers : []).forEach((p, pi) => {
+              const name = p && p.perDay && p.perDay[d] && p.perDay[d].gemeldet;
+              if (!name) return;
+              const e = roh[df.dwKey(w.tag, name)];
+              st1.push((e && e.schichten && e.schichten[`b${bi}:t${d}:p${pi}`]) || null);
+            });
+            const da = st1.filter((x) => x && x.st && x.st !== "offen");
+            const am = Math.floor(Math.max(...da.map((x) => (typeof x.ts === "number" ? x.ts : Date.parse(x.ts || "")))) / 60000);
+            if (!da.length || !Number.isFinite(am)) continue;
+            const zustand = da.some((x) => x.st === "durchgefuehrt") ? "erbracht" : da.length === st1.length && da.every((x) => x.st === "nicht_durchgefuehrt") ? "endgueltig_nicht_erbracht" : "offen";
+            out[`${w.tag}|${bi}|${d}`] = [{ am, zustand }];
+          }
+        });
+      }
+      return out;
+    })
+    .catch(() => null);
+}
