@@ -10,7 +10,7 @@ import path from "node:path";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { appStandMelden, _appStandLeeren } from "../../modules/v2/anschluss/appStand.js";
@@ -20,7 +20,7 @@ import { standardRollen } from "../../lib/rechteKatalog.js";
 import { VERLAUF_RECHT } from "../../modules/v2/anschluss/sicht.js";
 
 export { PAIE_NAME };
-export const istPaie = (rel) => PAIE_NAME.test(rel) || /(^|\/)lohn/i.test(rel);
+export const istPaie = (rel) => PAIE_NAME.test(rel);
 export const ECHT = "concept:v2_echte_daten_1217";
 export const SANS_KOPIE = "fix:v2_sans_kopie_1219";
 

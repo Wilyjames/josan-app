@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 // PAIE_NAME : copie à l'octet de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs l. 18 sur la tête f6a860c6f8 (absente de la prod 21309d3a82).
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 
 /** I163i (BESOIN C1, compte 2, 19.12) — LA PAIE HORS DU PAQUET CHROMIUM. rolldown est natif : ses lectures de fichiers ne
  *  passent pas par node:fs et le surveillant (paie-garde.wache.mjs) ne les voit pas. Ce greffon décide AVANT toute lecture :

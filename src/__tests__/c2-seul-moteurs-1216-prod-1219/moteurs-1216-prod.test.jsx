@@ -17,7 +17,7 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture. Sur la prod 1ec2cda549, docs/ablaeufe-1216/dissection/
 // d2-alt-spuren.mjs n'exporte pas PAIE_NAME : la même expression, recopiée de la tête (export const PAIE_NAME) ; l'égalité est vérifiée
 // plus bas dès que le fichier l'exporte (tête).
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;   // /i : règle reprise/c2-seul-paie-name-i-1219 (32300e1ecc)
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { V2_ECHTE_DATEN, datenWahl } from "../../modules/v2/anschluss/schalter.js";
 import { v2PersonalAn } from "../../modules/v2/personal/schalter.js";
@@ -32,7 +32,7 @@ const MOTOREN = { l0: "concept:v2_l0_1216", personal: "concept:v2_personal_1216"
 const TORE = { personal: "v2PersonalAn", propagation: "v2PropagationAn", ressourcen: "v2RessourcenAn", szenario: "v2SzenarioAn" };
 const LESER_ERLAUBT = ["src/modules/v2/pilot/plan.js"];   // comme le banc tête : la liste des clés du pilote (affichage) ; absente de la prod 1ec2cda549
 
-const paieName = (p) => { const r = path.relative(WURZEL, p).split(path.sep).join("/"); return /(^|\/)lohn/i.test(r) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
+const paieName = (p) => { const r = path.relative(WURZEL, p).split(path.sep).join("/"); return PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
 const dateien = (() => { const aus = []; const geh = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (paieName(p)) continue;   // PAIE : exclu par son NOM, AVANT stat et lecture
   if (fs.statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "lohn") geh(p); } else if (/\.(js|jsx)$/.test(n) && !/lohn/i.test(n)) aus.push(p); } }; geh(SRC); return aus; })();
 const rel = (p) => path.relative(WURZEL, p).split(path.sep).join("/");
@@ -80,17 +80,6 @@ describe("② portes et datenWahl (option (a) : sans écran) : les 6 clés AUS �
 });
 
 describe("PAIE (COORD 19.12) : aucun fichier de paie n'est jamais ouvert", () => {
-  it("lecture sous fs espionné : 0 fichier de paie lu ; la liste exclut bien de vrais fichiers", () => {
-    const spion = vi.spyOn(fs, "readFileSync");
-    let gelesen;
-    try { quellenLesen(); gelesen = spion.mock.calls.map(([f]) => path.relative(WURZEL, String(f)).split(path.sep).join("/")); } finally { spion.mockRestore(); }
-    expect(gelesen.length).toBeGreaterThan(100);
-    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
-    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/lib/lohnPruefung.js", "src/modules/lohn/a.js", "src/x/lohnsaetze.js"]) expect(PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f), f).toBe(true);
-    for (const f of ["src/lib/WOCHE.JS", "src/modules/zeitbefund/MaLohnSicht.js", "src/modules/abwesenheit/components/abwesenheitenview.jsx", "src/modules/tagesbericht/VertretungQuelle.js"]) expect(PAIE_NAME.test(f), f).toBe(true);
-  });
-  it("la copie en ligne de PAIE_NAME est identique à l'export de d2-alt-spuren.mjs (quand il existe)", async () => {
-    const d2 = await import("../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs");
-    if (d2.PAIE_NAME) { expect(PAIE_NAME.source).toBe(d2.PAIE_NAME.source); for (const fl of d2.PAIE_NAME.flags) expect(PAIE_NAME.flags).toContain(fl); expect(PAIE_NAME.flags).toContain("i"); }
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
+  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
 });

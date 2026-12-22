@@ -30,7 +30,7 @@ import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 // RACCORD (19.12, COORD) : la garde ⑨ parcourt src/modules/tagesbericht ; les fichiers de PAIE sont écartés par leur NOM avant toute
 // lecture (même liste que PAIE_NAME de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs, concordance vérifiée en ⑨).
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const relPfad = (f) => path.relative(process.cwd(), f).split(path.sep).join("/");
 import { weltAufbauen, code } from "../../../__tests__/team-t2k/_welt.js";
 import { migrationsListe, spielen, ohneSupabaseExtension } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";

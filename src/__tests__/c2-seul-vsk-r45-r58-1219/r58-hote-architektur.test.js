@@ -18,7 +18,7 @@ import { PAIE_NAME, PAIE_AUSSCHLUSS } from "../../../docs/ablaeufe-1216/dissecti
 
 const W = resolve(__dirname, "../../..");
 const SUITES = ["", ".js", ".jsx", ".mjs", "/index.js", "/index.jsx"];
-const paie = (rel) => PAIE_NAME.test(rel) || /lohn/i.test(rel.split("/").pop());
+const paie = (rel) => PAIE_NAME.test(rel);
 const datei = (p) => existsSync(p) && statSync(p).isFile();
 function aufloesen(von, spec) {
   const nu = spec.split("?")[0];

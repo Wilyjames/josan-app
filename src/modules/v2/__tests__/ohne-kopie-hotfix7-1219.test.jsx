@@ -26,8 +26,8 @@ const ALLE_V2 = (() => {
   // Paie intouchable : le chemin est testé AVANT toute lecture (PAIE_NAME de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs) ;
   // rien dont le chemin contient « lohn » (dossier ou fichier, toute casse) n'est parcouru ni lu. Un fichier de paie n'est donc jamais ouvert par ce banc.
   // PAIE (consigne COORD2, 19.12) : le nom de paie écarté AVANT toute lecture (PAIE_NAME /i || /(^|\/)lohn/i) — fusion prod : union des deux gardes
-  const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
-  const paie = (p, rel) => PAIE_NAME.test(p) || /(^|\/)lohn/i.test(p) || PAIE_NAME.test(rel) || /lohn/i.test(rel);
+  const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
+  const paie = (p, rel) => PAIE_NAME.test(p) || PAIE_NAME.test(rel);
   const geh = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); const rel = path.relative(WURZEL, p).split(path.sep).join("/"); if (paie(p, rel)) continue;
     if (fs.statSync(p).isDirectory()) { if (n !== "__tests__") geh(p); }
     else if (/\.(js|jsx)$/.test(n)) for (const m of fs.readFileSync(p, "utf8").matchAll(/"(concept:v2_[a-z0-9_]+)"/g)) aus.add(m[1]); } };

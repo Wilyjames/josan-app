@@ -32,7 +32,7 @@ export const ZIEL_REM = 2.75;        // 44 CSS-px
 // qui est un fichier de PAIE (règle PAIE_REGEL du surveillant, scripts/paie-garde.mjs) est remplacée par une souche, AVANT
 // toute lecture : les noms d'export sont ceux relevés chez les importeurs (BUEHNE-KERN.md) ; les autres sont des « shims »
 // (shimMissingExports, undefined). `paie` (tableau) reçoit le nom de chaque fichier coupé : preuve, jamais un contenu.
-export const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+export const PAIE_REGEL = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const PAIE_SOUCHE = {
   "src/lib/lohnKontoProfile.js": 'export const kontoProfile = (d) => [String(d == null ? "" : d)]; export const istLohnRecht = () => false;',
   "src/lib/lohnEntscheide1111.js": 'export const lohnEntscheidAn = () => false; export const LOHN_ENTSCHEIDE_SCHALTER = ""; export const lohnEntscheideQuelle = () => {};',

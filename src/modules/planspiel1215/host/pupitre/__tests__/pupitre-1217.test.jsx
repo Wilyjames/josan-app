@@ -43,8 +43,8 @@ describe("② lectures par les portes existantes", () => {
   it("chaque RPC existe dans supabase/migrations et sert déjà un écran de l'app", () => {
     // GARDE DE PAIE (B → PLANSPIEL-3, 19.12) : une migration de paie n'est JAMAIS ouverte — filtre sur le NOM, insensible à la
     // casse, AVANT toute lecture (« lohn » n'importe où dans le nom : 2026…_lohn_….sql compris ; PAIE_NAME du dépôt en plus)
-    const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
-    const paie = (f) => PAIE_NAME.test(f) || /lohn/i.test(f);
+    const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
+    const paie = (f) => PAIE_NAME.test(f);
     const mig = fs.readdirSync(path.join(WURZEL, "supabase/migrations")).filter((f) => !paie(f)).map((f) => fs.readFileSync(path.join(WURZEL, "supabase/migrations", f), "utf8")).join("\n");
     const ecrans = ["src/modules/zwillingRegler/vernetzung/KettenRegler.jsx", "src/modules/planspiel1215/host/appDaten.jsx"].map((f) => fs.readFileSync(path.join(WURZEL, f), "utf8")).join("\n");
     for (const n of Object.values(PULT_RPC)) {

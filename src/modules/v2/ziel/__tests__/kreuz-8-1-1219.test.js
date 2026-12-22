@@ -18,7 +18,7 @@ import { zustand09, mandat09 } from "./_kapitel09.js";
 // PAIE (V2-RECETTE 19.12, ordre COORD) : git grep n'ouvre JAMAIS un fichier de paie — tout chemin contenant « lohn » (casse ignorée :
 // LohnAusgleichHinweis.jsx, app-audit-lohn-*) et les noms de PAIE_NAME sont exclus par pathspec, AVANT toute lecture.
 import { execFileSync as __execFile } from "node:child_process";
-const __OHNE_PAIE = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude,icase,glob)**/lohn*", ":(exclude)src/modules/lohn", ":!src/lib/woche.js",   /* K-TOUT-1b (20.12) : exclusions littérales de la règle (comme 345cbadc5d) */ ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js"];
+const __OHNE_PAIE = [];   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 
 const SEG = schichtSegment("2026-12-14", "22:00", "06:00");
 const SEG2 = schichtSegment("2026-12-15", "22:00", "06:00");

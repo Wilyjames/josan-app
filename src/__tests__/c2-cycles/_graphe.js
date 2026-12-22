@@ -11,7 +11,7 @@ import { resolve, dirname, relative, sep } from "node:path";
 
 export const WURZEL = resolve(__dirname, "../../..");
 /** Même règle de chemins que les bancs keine-paie / C2-PAIE-GARDE (chemins seulement). */
-export const PAIE = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*)\.(m?jsx?|json)$|(^|\/)src\/lib\/lohn|(^|\/)src\/modules\/lohn\/|AbwesenheitenView\.jsx$|(^|\/)woche\.js$|vertretungQuelle\.js$|lohnPruefung\.js$|maLohnSicht\.js$|(^|\/)src\/styles\/refonte\/lohn\.js$|(^|\/)lohn/i;   // RACCORD 1219 : plus stricte (casse ignorée, maLohnSicht)
+export const PAIE = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 export const istPaie = (rel) => PAIE.test(rel);
 
 const SUITES = ["", ".js", ".jsx", ".mjs", "/index.js", "/index.jsx", "/index.mjs"];

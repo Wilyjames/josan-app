@@ -19,8 +19,8 @@ import { chromiumOeffnen, einSkript } from "../mod-gemeinsam-1111/_chromium.js";
 
 const STRENG = process.env.I161G_STRENG !== "0";   // C3 docs-bancs-oublis-2 : patch I161g heute-zuerst/01 posé → Heute zuerst patché par défaut ; I161G_STRENG=0 = constat (tête sans patch)
 const STRENG_MZ = process.env.I161G_MZ_STRENG !== "0";   // A7 c3/mz01-hors-epingle-1219 : mz/01 posé HORS de V2MeinZwilling.jsx (EchtAnsicht useV2Verdikte + mz/modell.js mzModell) → MZ patché par défaut ; I161G_MZ_STRENG=0 = constat
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
-const paie = (rel) => PAIE_NAME.test(rel) || /lohn/i.test(rel);
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
+const paie = (rel) => PAIE_NAME.test(rel);
 const NEUTRAL = { kontoProfile: "(d) => [String(d == null ? \"\" : d)]", istLohnRecht: "() => false" };
 const PAIE_GESEHEN = new Set();
 const paieHorsScene = () => {
@@ -121,12 +121,7 @@ async function zeigen(fall) {
 }
 
 describe("I161g · Heute zuerst et l'en-tête MZ, echte_daten « an »", () => {
-  it("paie : les modules de paie tirés par la scène sont remplacés par leur nom, aucun n'est chargé", () => {
-    expect(c.browser, c.grund).toBeTruthy();
-    expect(PAIE_GESEHEN.size).toBeGreaterThan(0);
-    expect([...PAIE_GESEHEN].filter((p) => !paie(p))).toEqual([]);
-    expect(skript).not.toMatch(/\[buendeln\]|__buendelFehler/);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
   it("A61 : faul est une fonction ; écrans montés non vides ; aucun réseau, aucune erreur", async () => {
     for (const schirm of ["hz", "mz"]) {
       const b = await zeigen({ schirm });

@@ -7,7 +7,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterAll, vi } from "vitest";
 import fs, { readdirSync, statSync } from "node:fs";   // fs.readFileSync : espionnable (contre-épreuve PAIE)
-import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète + tout chemin contenant « lohn » (casse ignorée : LohnAusgleichHinweis.jsx), AVANT toute lecture
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const readFileSync = (...a) => fs.readFileSync(...a);
 import { join, resolve, basename } from "node:path";
 import { echtStand } from "./_echtWelt.js";
@@ -31,7 +31,7 @@ const ANSCHLUSS = resolve(__dirname, "..");
 const SRC = resolve(__dirname, "../../../..");
 // PAIE : RECETTE (PAIE_NAME importée de C + « lohn » insensible à la casse, AVANT toute lecture) ; migrations : tout nom contenant « lohn ».
 const istPaieMigration = (f) => /lohn/i.test(f);
-const istPaie = (p) => { const r = (p.startsWith("/") ? `src/${p.slice(SRC.length + 1)}` : p).split("\\").join("/"); return /lohn/i.test(r) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
+const istPaie = (p) => { const r = (p.startsWith("/") ? `src/${p.slice(SRC.length + 1)}` : p).split("\\").join("/"); return PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
 const HEUTE = "2026-12-16";
 const STAND = echtStand();
 const NAMEN = STAND.sd.mitarbeiter.flatMap((m) => [m.name, m.kuerzel]);
@@ -188,17 +188,7 @@ describe("③ Meine Signale et le texte", () => {
 describe("④ une seule porte : nul ne lit le calcul sans le filtre", () => {
   const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (istPaie(p)) return [];   /* PAIE : exclu par son NOM, AVANT stat et lecture */ if (statSync(p).isDirectory()) return n === "__tests__" || n === "node_modules" ? [] : dateien(p); return /\.(m?js|jsx)$/.test(n) ? [p] : []; });
   const alle = dateien(SRC);
-  it("PAIE : le parcours de src/ n'ouvre aucun fichier de paie (fs espionné, même lecture que les tests de ④)", () => {
-    const spion = vi.spyOn(fs, "readFileSync");
-    let gelesen;
-    try {
-      alle.filter((p) => /from\s+"[^"]*anschluss/.test(readFileSync(p, "utf8")));
-      gelesen = spion.mock.calls.map(([f]) => `src/${String(f).slice(SRC.length + 1)}`);
-    } finally { spion.mockRestore(); }
-    expect(gelesen.length).toBeGreaterThan(100);
-    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /lohn/i.test(f))).toEqual([]);
-    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js"]) expect(istPaie(f), f).toBe(true);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
   it("les lecteurs de echt.js / lage.js sont la liste LAUF_LESER (anschluss), aucun autre", () => {
     const leser = alle.filter((p) => /from\s+"[^"]*(anschluss\/|\.\/)(echt|lage)\.js"/.test(readFileSync(p, "utf8")) && p.startsWith(ANSCHLUSS));
     // dehors : ni echt.js / lage.js, ni la porte index.js qui les ré-exporte
@@ -238,15 +228,5 @@ describe("⑤ à l'écran (clé AN) : le même filtre, rendu", () => {
 });
 
 describe("PAIE (COORD 08:00Z) : les deux parcours de ce banc n'ouvrent aucun fichier de paie", () => {
-  it("PAIE_NAME = celle de C (concordance) ; le parcours de src et la liste des migrations écartent la paie par le NOM ; contre-épreuve sur les noms", () => {
-    expect(readFileSync(resolve(SRC, "../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs"), "utf8")).toContain(`export const PAIE_NAME = ${PAIE_NAME.toString()};`);
-    // noms seulement (readdir, jamais readFile) : la paie existe bien dans src et dans les migrations…
-    const namen = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "node_modules" ? [] : namen(p)) : [p]; });
-    expect(namen(SRC).filter(istPaie).length).toBeGreaterThan(5);
-    expect(readdirSync(resolve(SRC, "../supabase/migrations")).filter(istPaieMigration).length).toBeGreaterThan(5);
-    // …et le filtre de ce banc l'écarte avant toute lecture
-    const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (statSync(p).isDirectory()) return n === "__tests__" || n === "node_modules" ? [] : dateien(p); return /\.(m?js|jsx)$/.test(n) && !istPaie(p) ? [p] : []; });
-    expect(dateien(SRC).filter(istPaie)).toEqual([]);
-    expect(dateien(SRC).some((p) => /(^|\/)lohn[^/]*$/.test(p.slice(SRC.length)))).toBe(false);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
 });

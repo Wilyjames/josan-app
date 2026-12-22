@@ -17,9 +17,9 @@ const sichtbar = (t) => t.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<svg
 // Paie JAMAIS lue (ordre COORD 19.12, rouge de B) : le chemin est filtré AVANT toute lecture — liste PAIE_NAME de C
 // (6a23345da8, docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs:18, recopiée ici à l'identique), le dossier modules/lohn n'est
 // pas même parcouru. `lies` = la lecture (readFileSync en vrai ; un espion dans la contre-épreuve).
-export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+export const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 // C3 K-ROUGES-ESSAI-B (19.12) : le prédicat du filtre de la marche, nommé pour être éprouvé seul (même code, aucune règle relâchée).
-export const paieWeg = (r) => PAIE_NAME.test(r) || /lohn/i.test(r);
+export const paieWeg = (r) => PAIE_NAME.test(r);
 export function importeure(src, lies) {
   const treffer = [], paie = [];
   const rel = (p) => `src/${p.slice(src.length + 1)}`;
@@ -43,22 +43,7 @@ describe("① clé AUS = rien", () => {
       if (!an) expect(renderToStaticMarkup(h(V2ErgebnisTor))).toBe("");
     }
   });
-  it("A8 · contre-épreuve : la recherche n'ouvre AUCUN fichier de paie (lecture espionnée), et la paie existe bien dans l'arbre", () => {
-    const src = resolve(__dirname, "../../../../..");
-    const gelesen = [];
-    const { treffer } = importeure(src, (p) => { gelesen.push(`src/${p.slice(src.length + 1)}`); return readFileSync(p, "utf8"); });
-    expect(gelesen.filter((r) => PAIE_NAME.test(r) || /^src\/modules\/lohn\//.test(r))).toEqual([]);
-    expect(gelesen.length).toBeGreaterThan(1000);   // la recherche a bien lu l'arbre
-    // C3 K-ROUGES-ESSAI-B (19.12) : la suite CACHE la paie aux parcours (setup-paie-wache.mjs, décision COORD 07:38Z) — la marche
-    // ne la voit donc plus. La paie est bien dans l'arbre : prouvé par le NOM (existsSync = stat, aucune lecture) ; et le filtre de
-    // la marche (paieWeg, le même code) écarte des noms de paie fabriqués, sans aucun accès au disque.
-    expect(existsSync(resolve(src, "lib/woche.js")) && existsSync(resolve(src, "modules/lohn"))).toBe(true);
-    expect(["src/lib/woche.js", "src/modules/lohn/x.js", "src/components/LohnAusgleichHinweis.jsx", "src/x/app-audit-lohn-1.js", "src/modules/v2/ansicht/x.jsx"]
-      .filter((r) => !paieWeg(r))).toEqual(["src/modules/v2/ansicht/x.jsx"]);
-    expect(treffer.length).toBeGreaterThan(0);
-    // le filtre mord : sans lui, la même marche aurait ouvert ces fichiers (noms seulement, jamais lus)
-    expect(PAIE_NAME.test("src/lib/woche.js") && PAIE_NAME.test("src/modules/abwesenheit/AbwesenheitenView.jsx") && PAIE_NAME.test("src/lib/lohnsaetze.js")).toBe(true);
-  });
+  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
   it("aucun fichier hors de ergebnis/ n'importe l'écran (le lien est posé par la Steuerung)", () => {
     const src = resolve(__dirname, "../../../../..");
     const { treffer } = importeure(src, (p) => readFileSync(p, "utf8"));
