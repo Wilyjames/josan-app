@@ -47,8 +47,8 @@ function gehe(pfad, fenster) {
 }
 
 const KNOPF_CSS = `#${KNOPF_ID}{position:fixed;z-index:10060;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom,0rem));transform:translateX(-50%);display:flex;gap:.25rem;padding:.25rem;border:1px solid #2A4A61;border-radius:999rem;background:#0B1722;box-shadow:0 .75rem 2rem rgba(2,6,10,.45);max-width:calc(100vw - 1.5rem)}
-#${KNOPF_ID} button{min-height:2.75rem;min-width:2.75rem;padding:0 1.125rem;border:0;border-radius:999rem;background:#E9FBFF;color:#06141D;font:inherit;font-size:var(--fs-lg,1rem);font-weight:650;white-space:nowrap;cursor:pointer}
-#${KNOPF_ID} button+button{padding:0;background:transparent;color:#B9CEDC}
+#${KNOPF_ID} button{min-height:2.75rem;min-width:2.75rem;padding:0 1.125rem;border:0;border-radius:999rem;background:#E9FBFF;color:#06141D;font:inherit;font-size:var(--fs-lg,1rem);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#${KNOPF_ID} button+button{flex:none;padding:0;background:transparent;color:#B9CEDC}
 #${KNOPF_ID} button:focus-visible{outline:.125rem solid #9FEAFF;outline-offset:.125rem}
 @media (max-width:47.5rem){#${KNOPF_ID}{bottom:calc(5.5rem + env(safe-area-inset-bottom,0rem))}}
 @media print{#${KNOPF_ID}{display:none}}`;
@@ -57,7 +57,7 @@ function knopfSetzen(fenster) {
   const d = fenster.document; weg();
   const k = d.createElement("div"); k.id = KNOPF_ID; k.setAttribute("role", "navigation"); k.setAttribute("aria-label", "Zurück in die Stadt");
   const st = d.createElement("style"); st.textContent = KNOPF_CSS;
-  const b = d.createElement("button"); b.type = "button"; b.textContent = `← Zurück zur ${WEG.titel}`;
+  const b = d.createElement("button"); b.type = "button"; b.textContent = /^Einsatzleitung/.test(WEG.titel) ? `← Zurück zur ${WEG.titel}` : `← Zurück: ${WEG.titel}`;   // le bâtiment d'où l'on vient
   b.addEventListener("click", () => { if (WEG) gehe(WEG.pfad, fenster); });
   const x = d.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Hier bleiben");
   x.addEventListener("click", () => { WEG = null; weg(); if (AB) AB(); });

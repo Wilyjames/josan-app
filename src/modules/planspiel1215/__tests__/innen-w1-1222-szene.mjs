@@ -32,7 +32,7 @@ const eins = async (ort, w) => {
   punkt(`${wo} kein Überlauf der Seite`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector(".pli-rumpf").scrollWidth <= document.querySelector(".pli-rumpf").clientWidth));
   const st = await p.evaluate(() => { const l = [...document.querySelectorAll(".gb-schild,.gb-raum,.gb-tor")].map((e) => [e.textContent.slice(0, 24), e.getBoundingClientRect()]), aus = []; l.forEach(([a, x], i) => l.slice(i + 1).forEach(([b, y]) => { const w = Math.min(x.right, y.right) - Math.max(x.left, y.left), h = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top); if (w > 2 && h > 2) aus.push(`${a} x ${b} ${Math.round(w)}/${Math.round(h)}`); })); return aus; });
   punkt(`${wo} kein Schild verdeckt ein anderes`, !st.length, st.join(" | ")); await bild("haus");
-  const id = await p.evaluate(() => (document.querySelector('.gb-schild[data-z="blockiert"]') || document.querySelector(".gb-schild[data-z]")).dataset.oid);
+  const id = await p.evaluate(() => { const l = [...document.querySelectorAll(".gb-schild[data-z]")].filter((e) => e.getBoundingClientRect().width > 0 && getComputedStyle(e).visibility !== "hidden"); return (l.find((e) => e.dataset.z === "blockiert") || l[0]).dataset.oid; });
   await p.focus(`.gb-schild[data-oid="${id}"]`); await p.keyboard.press("Enter"); await p.waitForTimeout(500);
   punkt(`${wo} die Karte öffnet sich mit Grund`, await p.evaluate((i) => { const f = document.querySelector("[data-el-fiche]"); return !!f && f.dataset.elFiche === i && f.querySelectorAll(".el-frage").length >= 4; }, id), id); await bild("karte");
   punkt(`${wo} keine Fehler`, !fehler.length, fehler.join(" | ")); await p.close();

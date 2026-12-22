@@ -127,7 +127,10 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
     const h = huelle.current, brett = h && h.querySelector(".gb-plan"); if (!brett || !weite) return;
     const B = brett.getBoundingClientRect(), kasten = (e) => { const b = e.getBoundingClientRect(); return { l: b.left - B.left, r: b.right - B.left, o: b.top - B.top, u: b.bottom - B.top }; };
     const ort2 = (x, y, z = 0) => { const [a, b] = plan.pt(x, y, z); return [a * faktor + rx, b * faktor + ry]; };
-    for (const e of h.querySelectorAll(".gb-tor")) { e.style.marginLeft = ""; const b = kasten(e); e.style.marginLeft = b.l < 4 ? `${(4 - b.l).toFixed(1)}px` : b.r > voll.b - 4 ? `${(voll.b - 4 - b.r).toFixed(1)}px` : ""; }   // les deux portes restent dans le cadre
+    for (const e of h.querySelectorAll(".gb-tor")) { e.style.marginLeft = ""; e.style.marginTop = ""; const b = kasten(e); e.style.marginLeft = b.l < 4 ? `${(4 - b.l).toFixed(1)}px` : b.r > voll.b - 4 ? `${(voll.b - 4 - b.r).toFixed(1)}px` : ""; }   // les deux portes restent dans le cadre
+    // une porte ne passe pas sous le numéro d'une pièce : elle s'écarte du plus court chemin, 1 rem au plus
+    const nummern = [...h.querySelectorAll(".gb-raum")].map(kasten);
+    for (const e of h.querySelectorAll(".gb-tor")) { const b = kasten(e), n = nummern.find((x) => b.l < x.r && b.r > x.l && b.o < x.u && b.u > x.o); if (!n) continue; const runter = n.u - b.o + 2, hoch = n.o - b.u - 2, ab = runter < -hoch ? runter : hoch; if (Math.abs(ab) <= 16) e.style.marginTop = `${ab.toFixed(1)}px`; }
     const namen = [...h.querySelectorAll(".gb-raum,.gb-tor")].map(kasten), fest = [...namen], liste = [];   // bâtiment tout petit : un signe replié ne couvre jamais une porte ni un numéro (l'objet dessous reste à toucher)
     for (const r of plan.raeume) {
       fest.push(...raumKaesten(r, ort2, faktor));
@@ -147,6 +150,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
   const raumOeffnen = (id) => { setBeruehrt(true); setOffen(id); sprung.current = false; setWahl(id); };
   const waehle = (id) => { const o = orte.get(id); if (o && o.id.startsWith("gruppe:")) setOffen(je.get(id).stufe); setBeruehrt(true); sprung.current = true; setWahl(id); };
   const schliessen = () => { const alt = wahl; setWahl(null); const p = orte.get(alt), e = finde(p ? p.id : alt); if (e) e.focus({ preventScroll: true }); };
+  const hinaus = (pfad) => schirmOeffnen(pfad, M.ort && M.ort.titel ? { titel: M.ort.titel } : {});
   const vorher = () => ortMerken({ kw: schluessel, id: wahl, raum: offen });
   const zoom = (f) => { const R = rahmen.current, neu = Math.min(K_MAX, Math.max(K_MIN, f)); const mx = R ? (R.scrollLeft + R.clientWidth / 2 - rx) / faktor : 0, my = R ? (R.scrollTop + R.clientHeight / 2 - ry) / faktor : 0; setK(neu); if (R) requestAnimationFrame(() => { R.scrollLeft = mx * neu - R.clientWidth / 2; R.scrollTop = my * neu + RAND_OBEN - R.clientHeight / 2; }); };
   const abstand = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
@@ -187,7 +191,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
               {halte.length > 0 && <button type="button" className="gb-halt" onClick={() => waehle(halte[(hier + 1) % halte.length].id)}>{hier < 0 ? "Zum ersten Halt" : halte.length > 1 ? `Nächster Halt (${hier + 1} von ${halte.length})` : "Der einzige Halt"}</button>}
               <span className="gb-zoom" role="group" aria-label="Größe"><button type="button" aria-label="Kleiner" onClick={() => zoom(faktor / 1.25)}>−</button><button type="button" aria-pressed={Math.abs(faktor - ganz) < 0.005} onClick={() => { setK(ganz); requestAnimationFrame(() => { if (rahmen.current) { rahmen.current.scrollLeft = 0; rahmen.current.scrollTop = 0; } }); }}>Ganz</button><button type="button" aria-label="Größer" onClick={() => zoom(faktor * 1.25)}>+</button></span>
             </div></header>
-          {M.verweigert || M.leer && M.leer.gesten || !raeume.length ? <div className="el-leer">{M.leer && M.leer.gesten ? <Fiche.Gesten gesten={M.leer.gesten} vorher={vorher} oeffnen={schirmOeffnen} /> : <p>{typeof M.leer === "string" ? M.leer : "Diesen Ort darf dein Profil nicht öffnen."}</p>}</div>
+          {M.verweigert || M.leer && M.leer.gesten || !raeume.length ? <div className="el-leer">{M.leer && M.leer.gesten ? <Fiche.Gesten gesten={M.leer.gesten} vorher={vorher} oeffnen={hinaus} /> : <p>{typeof M.leer === "string" ? M.leer : "Diesen Ort darf dein Profil nicht öffnen."}</p>}</div>
             : <div className="gb-platz" data-fiche={F ? "" : undefined}>
               <div className="gb-rahmen" ref={rahmen} tabIndex={-1} {...ziehen}>
                 <div className="gb-plan" style={{ width: `${voll.b}px`, height: `${voll.h}px`, "--gb-kopf": `${(KOPF * faktor).toFixed(1)}px` }}>
@@ -203,7 +207,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
                   {ort.nach && <Tor n={ort.nach} aus style={setz(plan.X + 2.7, PFAD_Y, 0)} hin={hin}><small>Ausgang, weiter zu</small>{ort.nach.titel}</Tor>}
                 </div>
               </div>
-              {F && <Fiche F={F} je={je} wahlRaum={F.raum && raeume.find((r) => r.id === F.id).objekte.length > 4 ? { offen: offen === F.id, um: () => setOffen(offen === F.id ? null : F.id) } : null} onWahl={waehle} onZiel={onZiel} zu={schliessen} vorher={vorher} oeffnen={schirmOeffnen} kopfRef={fkopf} zusatz={typeof ficheZusatz === "function" ? ficheZusatz(F) : null} />}
+              {F && <Fiche F={F} je={je} wahlRaum={F.raum && raeume.find((r) => r.id === F.id).objekte.length > 4 ? { offen: offen === F.id, um: () => setOffen(offen === F.id ? null : F.id) } : null} onWahl={waehle} onZiel={onZiel} zu={schliessen} vorher={vorher} oeffnen={hinaus} kopfRef={fkopf} zusatz={typeof ficheZusatz === "function" ? ficheZusatz(F) : null} />}
             </div>}
           {!M.verweigert && raeume.length > 0 && faktor < 0.5 && <div className="gb-namen" role="group" aria-label="Räume">{raeume.map((r) => <button key={r.id} type="button" data-z={r.zu ? "blockiert" : undefined} aria-pressed={wahl === r.id} onClick={() => waehle(r.id)}><i aria-hidden="true">{r.nr}</i>{r.name}</button>)}</div>}
           <div className="el-fuss">
