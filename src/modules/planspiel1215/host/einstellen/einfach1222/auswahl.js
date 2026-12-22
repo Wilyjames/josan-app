@@ -1,4 +1,6 @@
 // EINSTELLEN EINFACH 1222 — choisir et ordonner (pur).
+/** Les réglages d'un lieu : le choix du catalogue s'il en a un (rang, conseil, « kat. », « proj. »), sinon le nôtre. */
+export const ortWahl = (porten, ort, hoechstens = 3) => (porten.fuer ? porten.fuer(ort, hoechstens) : fuerOrt(porten.katalog(), ort, hoechstens));
 /** Les réglages d'un lieu : ceux qu'on peut toucher d'abord, puis le rang du catalogue. */
 export function fuerOrt(katalog, ort, hoechstens = 3) {
   const l = ((katalog && katalog.regler) || []).filter((r) => (r.orte || []).includes(ort))

@@ -7,7 +7,8 @@
 //           reglerKatalog({ quellen, profil, rechte?, stand? }) → { regler: Regler[], nichtGelesen: [{ quelle, text }] }      PUR
 //  CHOISIR  reglerFuer(katalog, ort, { hoechstens: 3 })         → { zuerst: Regler[≤3], mehr: Regler[] }                      PUR
 //             ort = les ids du socle : "g1".."g7" · "bed.<key>" · "prof.<key>" · "soll" · "regler" · "proj.<name>" · "abl.<modell>" · "kat.<id>"
-//           reglerNach(katalog, id) → Regler | null
+//           reglerNach(katalog, id) → Regler | null ; reglerSuchen(katalog, wort) → Regler[]
+//           reglerNurFuer(katalog, regler, { projekt } | { profil }) → la même Frist « nur hier anders » | null
 //  EFFET    reglerWirkung(regler, wert, { quellen, stand, porten? }) → Promise<Wirkung>   (n'écrit RIEN)
 //  ÉCRIRE   reglerUebernehmen(regler, wert, { quellen, profil, rechte?, grund?, porten? }) → Promise<{ ok, text, beleg? }>
 //           reglerZurueck(beleg, { quellen, profil, rechte?, porten? })                    → Promise<{ ok, text }>
@@ -17,10 +18,10 @@
 //  Regler = {
 //    id            "soll.gesamt" · "soll.glied.<2-5|7>" · "soll.profil.<profil>.<ziel>" · "frist.<art>.<element>[@projekt:<name>|@profil:<p>]" ·
 //                  "vertretung.<profil>" · "traeger.<profil>" · "verteilung.<katalogId>" · "selbst.global" · "selbst.bereich.<b>" ·
-//                  "autonomie.<katalogId>" · "ablauf.<modell>" · "netz.<feld>"
+//                  "autonomie.<katalogId>" · "ablauf.<id>" · "schwelle.<katalogId>" · "netz.<feld>"
 //    art           une clé de ARTEN ; gruppe : une clé de GRUPPEN (les quatre choix du concept V2 §10.6)
 //    name, satz    allemand simple : le nom, et une phrase « à quoi ça sert »
-//    form          "zahl" | "wahl" | "stufe" | "personen" (plusieurs) | "profile" (plusieurs)
+//    form          "zahl" | "wahl" | "stufe" | "personen" (plusieurs ids) | "profile" (plusieurs) | "spanne" ({ min, max })
 //    heute         { wert, text, herkunft: { key, text }, seit: ISO | null } ; pas lu : wert null + nichtGelesen: "<source>"
 //    empfohlen     { wert, text, warum } | null   (null : pas de conseil honnête ; jamais un conseil inventé)
 //    grenzen       { min, max, schritt, einheit, einheitText, optionen: [{ wert, text, gesperrt? }] | null }
@@ -56,7 +57,7 @@ export const GRUPPEN = Object.freeze({
 /** Les sortes de réglages → leur groupe. */
 export const ARTEN = Object.freeze({
   soll: "ziele", profilziel: "ziele", frist: "regeln", vertretung: "leute", traeger: "leute", verteilung: "leute",
-  selbst: "kontrolle", autonomie: "kontrolle", ablauf: "kontrolle", netz: "regeln",
+  selbst: "kontrolle", autonomie: "kontrolle", ablauf: "kontrolle", schwelle: "kontrolle", netz: "regeln",
 });
 
 /** D'où vient la valeur en vigueur (concept §4, « chaque Soll affiche son origine »). */
@@ -96,7 +97,7 @@ export const TEXT = Object.freeze({
   lexoffice: "An Lexoffice sendet immer ein Mensch.",
 });
 
-const FORMEN = ["zahl", "wahl", "stufe", "personen", "profile"];
+const FORMEN = ["zahl", "wahl", "stufe", "personen", "profile", "spanne"];
 /** Le contrôleur : [] = conforme (chaque fenêtre peut vérifier sa donnée d'essai). */
 export function reglerPruefen(r) {
   if (!r || typeof r !== "object") return ["kein Regler"];

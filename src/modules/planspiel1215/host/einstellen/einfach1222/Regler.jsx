@@ -18,6 +18,20 @@ function Zahl({ r, wert, waehlen, laeuft }) {
   );
 }
 
+/** « von … bis … » : deux nombres, le premier toujours plus petit. */
+function Spanne({ r, wert, waehlen, laeuft }) {
+  const g = r.grenzen, w = wert && wert.min != null ? wert : null, st = g.schritt || 1;
+  if (!w) return <Knopf gesperrt={laeuft ? "Wird gespeichert" : ""} onClick={() => waehlen({ min: g.min, max: g.max })}>Grenzen setzen</Knopf>;
+  const teil = (k, name, unten, oben) => (
+    <div className="e22-zahl" role="group" aria-label={`${r.name}: ${name}`}>
+      <button type="button" className="e22-pm" aria-label={`${name} weniger`} disabled={laeuft || w[k] - st < unten} onClick={() => waehlen({ ...w, [k]: w[k] - st })}>−</button>
+      <output className="e22-wert" aria-live="polite">{name} {w[k]} {g.einheitText}</output>
+      <button type="button" className="e22-pm" aria-label={`${name} mehr`} disabled={laeuft || w[k] + st > oben} onClick={() => waehlen({ ...w, [k]: w[k] + st })}>+</button>
+    </div>
+  );
+  return <>{teil("min", "von", g.min, w.max - st)}{teil("max", "bis", w.min + st, g.max)}</>;
+}
+
 /** Un choix : fermé, il montre la valeur ; ouvert, des phrases à cocher (au plus 5, le reste derrière « Alle zeigen »). */
 function Wahl({ r, wert, waehlen, laeuft }) {
   const [offen, setOffen] = useState(false), [alle, setAlle] = useState(false), name = useId();
@@ -54,7 +68,7 @@ function Mehrere({ r, wert, waehlen, laeuft }) {
 export function Wirkung({ w, quelle = true }) {
   if (!w) return <p className="e22-wirkung" role="status">Wirkung wird gerechnet …</p>;
   return (
-    <div className="e22-wirkung" data-berechenbar={w.berechenbar ? "" : undefined} role="status">
+    <div className="e22-wirkung" data-e22-berechenbar={w.berechenbar ? "" : undefined} role="status">
       <p>{w.satz}{!w.berechenbar && w.grund ? <span>: {w.grund}</span> : null}</p>
       {(w.andere || []).slice(0, 2).map((a, i) => <p key={i} className="e22-neben">Auch betroffen: {a.text}</p>)}
       {quelle && w.stunden && w.stunden.quelle ? <p className="e22-neben">{w.stunden.art === "gemessen" ? "Gemessen" : "Geschätzt"} · {w.stunden.quelle}</p> : null}
@@ -67,15 +81,15 @@ export function ReglerZeile({ lage, regler: r, knapp = false }) {
   const Z = useLage(lage), neu = Object.prototype.hasOwnProperty.call(Z.entwurf, r.id), wert = neu ? Z.entwurf[r.id] : r.heute.wert;
   const waehlen = (v) => lage.waehlen(r, v), grundId = useId();
   const zu = r.fest ? r.fest.satz : r.darf.ja ? "" : r.darf.warum;
-  const Form = r.form === "zahl" ? Zahl : r.form === "personen" || r.form === "profile" ? Mehrere : Wahl;
+  const Form = r.form === "zahl" ? Zahl : r.form === "spanne" ? Spanne : r.form === "personen" || r.form === "profile" ? Mehrere : Wahl;
   return (
-    <li className="e22-regler" data-regler={r.id} data-neu={neu ? "" : undefined}>
+    <li className="e22-regler" data-e22-regler={r.id} data-e22-neu={neu ? "" : undefined}>
       {knapp ? null : <h4>{r.name}</h4>}
       <p className="e22-satz">{r.satz}</p>
       {zu ? <p className="e22-fest"><b>{r.heute.text}</b><span>{zu}</span></p> : <Form r={r} wert={wert} waehlen={waehlen} laeuft={Z.laeuft} />}
       {knapp ? null : neu ? <p className="e22-neben">Heute: {r.heute.text}. <button type="button" className="e22-link" disabled={Z.laeuft} onClick={() => lage.verwerfen([r.id])}>So lassen</button></p>
         : !zu && r.empfohlen && !gleich(r.empfohlen.wert, r.heute.wert) ? (
-          <div className="e22-vorschlag"><p><b>Der Zwilling schlägt vor: {r.empfohlen.text}.</b> {r.empfohlen.warum}</p><Knopf data-vorschlag onClick={() => waehlen(r.empfohlen.wert)}>Vorschlag nehmen</Knopf></div>
+          <div className="e22-vorschlag"><p><b>Der Zwilling schlägt vor: {r.empfohlen.text}.</b> {r.empfohlen.warum}</p><Knopf data-e22-vorschlag onClick={() => waehlen(r.empfohlen.wert)}>Vorschlag nehmen</Knopf></div>
         ) : null}
       {neu && !knapp ? <Wirkung w={Z.wirkung[r.id]} /> : null}
       {neu && r.grundNoetig ? <label className="e22-grund" htmlFor={grundId}>Grund<input id={grundId} type="text" autoComplete="off" maxLength={GRUND_MAX} value={Z.grund[r.id] ?? r.grundVorschlag ?? ""} onChange={(e) => lage.grundSetzen(r.id, e.target.value)} /></label> : null}
@@ -90,18 +104,18 @@ export function Leiste({ lage, zusammen = null }) {
   if (ids.length) {
     const eins = ids.length === 1 ? lage.nach(ids[0]) : null;
     return (
-      <div className="e22-leiste" data-leiste="neu">
+      <div className="e22-leiste" data-e22-leiste="neu">
         <p>{eins ? <><b>{eins.name}</b><br />{eins.heute.text} → {wertText(eins, Z.entwurf[eins.id])}</> : <b>{ids.length} Änderungen</b>}{zusammen ? <><br />{zusammen}</> : null}</p>
-        <div><Knopf art="haupt" data-uebernehmen gesperrt={Z.laeuft ? "Wird gespeichert" : ""} onClick={() => lage.uebernehmen(ids)}>{Z.laeuft ? "Wird gespeichert …" : "Übernehmen"}</Knopf><Knopf art="still" gesperrt={Z.laeuft ? "Wird gespeichert" : ""} onClick={() => lage.verwerfen()}>Verwerfen</Knopf></div>
+        <div><Knopf art="haupt" data-e22-uebernehmen gesperrt={Z.laeuft ? "Wird gespeichert" : ""} onClick={() => lage.uebernehmen(ids)}>{Z.laeuft ? "Wird gespeichert …" : "Übernehmen"}</Knopf><Knopf art="still" gesperrt={Z.laeuft ? "Wird gespeichert" : ""} onClick={() => lage.verwerfen()}>Verwerfen</Knopf></div>
       </div>
     );
   }
   if (Z.letzte) {
     const geht = Z.letzte.filter((x) => x.beleg && (!x.zurueck || x.zurueck.moeglich));
     return (
-      <div className="e22-leiste" data-leiste="fertig" role="status">
+      <div className="e22-leiste" data-e22-leiste="fertig" role="status">
         <div className="e22-getan"><Zustand zustand="ok" wort={Z.letzte.length === 1 ? "Übernommen" : `${Z.letzte.length} Änderungen übernommen`} />{Z.letzte.length === 1 ? <p>{Z.letzte[0].name}: {Z.letzte[0].vorher} → {Z.letzte[0].nachher}</p> : null}{Z.meldung ? <p className="e22-fehler">{Z.meldung.text}</p> : null}</div>
-        {geht.length ? <Knopf data-zurueck gesperrt={Z.laeuft ? "Wird zurückgenommen" : ""} onClick={() => lage.zurueck(geht)}>Rückgängig</Knopf> : null}
+        {geht.length ? <Knopf data-e22-zurueck gesperrt={Z.laeuft ? "Wird zurückgenommen" : ""} onClick={() => lage.zurueck(geht)}>Rückgängig</Knopf> : null}
       </div>
     );
   }

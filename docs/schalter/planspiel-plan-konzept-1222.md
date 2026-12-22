@@ -39,5 +39,5 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
 ## Einstellen (c2/plan-einstellen-1222)
 AN : die Frage « Einstellen » zeigt zuerst « Was willst du verbessern? », « Wer vertritt wen », « Was der Zwilling darf », « Hat es gewirkt » ;
 der Reiter « Einstellen » einer Fiche zeigt zuerst höchstens drei Regler dieses Ortes. Die bisherigen Einstellungen bleiben darunter, eingeklappt.
-Ohne angeschlossenen Katalog (`app.reglerPorten`, plan1222/regler) bleibt der bisherige Schirm. AUS : nichts geladen, nichts gesetzt.
+Werte, Rechte und Speichern kommen aus plan1222/regler (nur die vorhandenen Funktionen der App). Vier Lesungen mehr, erst wenn jemand Einstellen öffnet. Was noch nicht gerechnet wird, heißt « Wirkung nicht berechenbar ». AUS : nichts geladen, nichts gesetzt.
 Code : `host/einstellen/einfach1222/`, Anschluss in `host/plan1222/tor.js`. Lohn ist nur sichtbar.

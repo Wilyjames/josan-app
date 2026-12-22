@@ -33,21 +33,23 @@ export const E22_CSS = `
 .e22 em{font-style:normal;font-variant-numeric:tabular-nums}
 .e22-ziele em{color:var(--psd-leise);font-size:var(--psd-t-neben);white-space:nowrap}
 .e22-ziele em b{color:var(--psd-stunde);font-size:var(--psd-t-titel);font-weight:700}
-.e22 .e22-ziele button[data-erst]{font-size:var(--psd-t-titel);font-weight:700}
-.e22-ziele button[data-erst] em b{font-size:var(--psd-t-zahl);letter-spacing:-.02em}
+.e22 .e22-ziele button[data-e22-erst]{font-size:var(--psd-t-titel);font-weight:700}
+.e22-ziele button[data-e22-erst] em b{font-size:var(--psd-t-zahl);letter-spacing:-.02em}
 .e22-profile b{display:block;font-weight:600}
 .e22-profile small{display:block;font-size:var(--psd-t-neben);color:var(--psd-leise)}
 .e22-profile em{color:var(--psd-text);font-size:var(--psd-t-neben);text-align:end}
-.e22-profile em[data-neu]{color:var(--psd-wahl);font-weight:600}
-.e22-profile>li[data-auf]{padding-bottom:var(--psd-a4)}
-.e22-profile>li[data-auf]>.e22,.e22-profile>li[data-auf]>.e22-reglerliste{padding-inline-start:var(--psd-a4);box-shadow:inset .125rem 0 0 var(--psd-wahl)}
+.e22-profile em[data-e22-neu]{color:var(--psd-wahl);font-weight:600}
+.e22-profile>li[data-e22-auf]{padding-bottom:var(--psd-a4)}
+.e22-profile>li[data-e22-auf]>.e22,.e22-profile>li[data-e22-auf]>.e22-reglerliste{padding-inline-start:var(--psd-a4);box-shadow:inset .125rem 0 0 var(--psd-wahl)}
 
 /* un but ouvert */
 .e22-inhalt:has(>.e22-ziel){padding-top:var(--psd-a2)}
 .e22-lage{display:flex;gap:var(--psd-a6)}
+.e22-lage+.e22-zwischen{margin-block-start:var(--psd-a5)}
 .e22-lage dt{font-size:var(--psd-t-neben);color:var(--psd-leise)}
 .e22-lage dd{font-size:var(--psd-t-zahl);font-weight:700;letter-spacing:-.02em;color:var(--psd-tinte);font-variant-numeric:tabular-nums}
-.e22-lage div+div dd{color:var(--psd-stunde)}
+.e22-lage dd[data-e22-leer]{font-size:var(--psd-t-text,1rem);font-weight:500;letter-spacing:0;color:var(--psd-leise)}
+.e22-lage div+div dd:not([data-e22-leer]){color:var(--psd-stunde)}
 .e22-balken{position:relative;height:.625rem;margin:var(--psd-a3) 0 2rem;border-radius:var(--psd-r-klein);background:var(--psd-druck)}
 .e22-balken>i,.e22-balken>u{position:absolute;inset-block:0}
 .e22-balken>i{left:0;border-radius:var(--psd-r-klein) 0 0 var(--psd-r-klein);background:var(--psd-stunde)}
@@ -58,11 +60,11 @@ export const E22_CSS = `
 .e22-weg>label b{display:block;color:var(--psd-tinte);font-weight:600}
 .e22-weg>label em{color:var(--psd-stunde);font-weight:700;white-space:nowrap}
 .e22-weg>:not(label){margin-inline-start:2.25rem}
-.e22-weg[data-fertig]{display:grid;gap:var(--psd-a1)}
-.e22-weg[data-fertig]>*{margin-inline-start:0}
-.e22-weg[data-fertig] b{color:var(--psd-tinte)}
+.e22-weg[data-e22-fertig]{display:grid;gap:var(--psd-a1)}
+.e22-weg[data-e22-fertig]>*{margin-inline-start:0}
+.e22-weg[data-e22-fertig] b{color:var(--psd-tinte)}
 .e22-vonzu{color:var(--psd-text);font-variant-numeric:tabular-nums}
-.e22-weg[data-an] .e22-vonzu{color:var(--psd-wahl);font-weight:600}
+.e22-weg[data-e22-an] .e22-vonzu{color:var(--psd-wahl);font-weight:600}
 .e22 :is(input[type=checkbox],input[type=radio]){appearance:auto;flex:none;width:1.375rem;height:1.375rem;margin:.0625rem 0 0;align-self:start;accent-color:var(--psd-wahl)}
 
 /* un réglage */
@@ -74,7 +76,7 @@ export const E22_CSS = `
 .e22-wert{text-align:center;color:var(--psd-tinte);font-size:var(--psd-t-titel);font-weight:700;font-variant-numeric:tabular-nums}
 .e22 .e22-wahl{appearance:none;display:flex;justify-content:space-between;align-items:center;gap:var(--psd-a3);width:100%;min-height:3rem;padding:var(--psd-a2) var(--psd-a3);border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);background:none;color:var(--psd-tinte);font-size:var(--psd-t-text);font-weight:600;text-align:start;cursor:pointer}
 .e22-wahl b{color:var(--psd-wahl);font-size:var(--psd-t-neben)}
-.e22-regler[data-neu] :is(.e22-zahl,.e22-wahl){border-color:var(--psd-wahl);background:var(--psd-wahlfl)}
+.e22-regler[data-e22-neu] :is(.e22-zahl,.e22-wahl){border-color:var(--psd-wahl);background:var(--psd-wahlfl)}
 .e22-liste{border:0;min-width:0}
 .e22-option{display:flex;gap:var(--psd-a3);align-items:flex-start;min-height:var(--psd-ziel);padding:var(--psd-a2) 0;color:var(--psd-tinte);cursor:pointer}
 .e22-option small{color:var(--psd-leise);font-size:var(--psd-t-neben)}
@@ -83,7 +85,7 @@ export const E22_CSS = `
 .e22-vorschlag{display:grid;gap:var(--psd-a2);justify-items:start;padding:var(--psd-a3);border-radius:var(--psd-r-knopf);background:var(--psd-hoch)}
 .e22-vorschlag b{color:var(--psd-tinte)}
 .e22-wirkung{color:var(--psd-text)}
-.e22-wirkung[data-berechenbar]>p:first-child{color:var(--psd-tinte)}
+.e22-wirkung[data-e22-berechenbar]>p:first-child{color:var(--psd-tinte)}
 .e22-grund{display:grid;gap:var(--psd-a1);font-size:var(--psd-t-neben)}
 .e22-grund input{min-height:var(--psd-ziel);padding:0 var(--psd-a3);border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);background:var(--psd-grund);color:var(--psd-tinte);font:inherit;font-size:1rem}
 .e22-verlauf>li{display:grid;gap:var(--psd-a1);justify-items:start;padding:var(--psd-a4) 0}

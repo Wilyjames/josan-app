@@ -12,7 +12,10 @@ import { lageBauen } from "./lage.js";
 import { stilSetzen } from "./stil.js";
 import { Betrieb } from "./Betrieb.jsx";
 import { OrtRegler } from "./Ort.jsx";
-import { fuerOrt } from "./auswahl.js";
+import { ortWahl } from "./auswahl.js";
+import { portenBauen } from "./anschluss.js";
+import { stundeAnlegen } from "../../plan1222/stunde/anschluss.js";
+import * as REGLER from "../../plan1222/regler/index.js";
 
 /** La réserve commune de la ville ; null tant que le catalogue n'est pas branché (alors : l'écran d'avant, seul). */
 export function lageVon(app) {
@@ -43,19 +46,36 @@ export function platzHalten(app, dok = typeof document !== "undefined" ? documen
     const f = seite.querySelector('.pl-frage[data-f="stellen"] .pl-blatt-i');
     if (f && !f.querySelector(".e22-platz")) { const p = platz("frage"); p.w.render(createElement(Betrieb, { lage })); f.replaceChildren(p.k, falten("Alle Einstellungen, nach Ort", [...f.childNodes])); }
     const o5 = seite.querySelector(".pl-blatt .pl-o5"), ort = o5 && offenerOrt();
-    if (o5 && ort && !o5.closest(".pl-blatt-i").querySelector(".e22-platz") && fuerOrt(lage.katalog(), ort).zuerst.length) {
+    if (o5 && lage.porten.oeffnen) lage.porten.oeffnen();   // ce que la ville ne lit pas ; à l'arrivée, legen repasse
+    if (o5 && ort && !o5.closest(".pl-blatt-i").querySelector(".e22-platz") && ortWahl(lage.porten, ort).zuerst.length) {
       const p = platz("blatt"); p.w.render(createElement(OrtRegler, { key: ort, lage, ort, titel: "" }));
       const d = falten("Alle Einstellungen an diesem Ort", []); o5.replaceWith(p.k, d); d.append(o5);
     }
   };
+  Object.defineProperty(app, "_e22Legen", { value: legen, configurable: true, writable: true });
   seite._e22 = new MutationObserver(legen);
   seite._e22.observe(seite, { childList: true, subtree: true });
   legen();
 }
 
+/** Le catalogue réel et l'état commun de l'heure, branchés sur la ville. */
+export function katalogAnlegen(app, R = REGLER) {
+  stundeAnlegen(app);
+  app.reglerPorten = portenBauen(app, R, { neuLaden: (q) => neuLaden(app, q), geaendert: () => { einfachGelesen(app); if (app._e22Legen) app._e22Legen(); } });
+  return app;
+}
+
+/** La ville reprend des lectures déjà faites (aucune de plus) ; un « Ja » d'ailleurs relit toujours tout (`voll`). */
+async function neuLaden(app, q) {
+  const S = await import("../../spaet.js"), { neuMalen } = await import("../../neuMalen.js");
+  await S.appDatenLaden(app, app._profil, Object.assign(async () => ({ ...q, _teil: new Set() }), { voll: S.quellenLesen }));
+  neuMalen();
+}
+
 /** La porte (plan1222/tor.js, clé AN) : après chaque lecture (l'hôte réécrit app.einstellen), la page se pose et se relit. */
 export function einfachAnlegen(app) {
   if (!app || app._e22Hoert) return app;
+  if (!app.reglerPorten) katalogAnlegen(app);   // un banc pose le sien avant
   let wert = app.einstellen;
   const danach = () => { platzHalten(app); einfachGelesen(app); };
   Object.defineProperty(app, "_e22Hoert", { value: true, configurable: true });

@@ -2,35 +2,35 @@
 //  EINSTELLEN EINFACH 1222 — LA PAGE DE L'ENTREPRISE (P1, P2, P4) : Ziele · Wer vertritt wen · Was der Zwilling darf · Hat es gewirkt.
 //  Une phrase par profil ; ouvrir un profil montre ses trois réglages (le même bloc que sur sa fiche).
 // ============================================================
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
 import { Knopf, Reiter, Leer, Zustand } from "../../plan1222/design/Bauteile.jsx";
 import { ReglerZeile, Leiste } from "./Regler.jsx";
 import { useLage } from "./useLage.js";
 import { OrtRegler } from "./Ort.jsx";
 import { Ziele, Ziel } from "./Verbessern.jsx";
-import { wertText } from "./lage.js";
+import { niemand, wertText } from "./lage.js";
 
 const REITER = [{ id: "ziele", name: "Ziele" }, { id: "leute", name: "Wer vertritt wen" }, { id: "darf", name: "Was der Zwilling darf" }, { id: "wirkt", name: "Hat es gewirkt" }];
 
 function Leute({ lage }) {
   const Z = useLage(lage), [offen, setOffen] = useState(null);
   const l = lage.katalog().regler.filter((r) => r.art === "vertretung");
-  const vor = l.filter((r) => r.darf.ja && !r.fest && r.empfohlen && !r.heute.wert && !r.heute.nichtGelesen && !Object.prototype.hasOwnProperty.call(Z.entwurf, r.id));
+  const vor = l.filter((r) => r.darf.ja && !r.fest && r.empfohlen && niemand(r.heute.wert) && !r.heute.nichtGelesen && !Object.prototype.hasOwnProperty.call(Z.entwurf, r.id));
   if (!l.length) return <Leer titel="Die Vertretungen sind noch nicht gelesen." />;
   return (
     <>
       <h3>Wer springt ein, wenn jemand fehlt?</h3>
-      {vor.length ? <div className="e22-vorschlag"><p><b>{vor.length === 1 ? "Ein Profil hat" : `${vor.length} Profile haben`} noch keine Vertretung.</b> Der Zwilling schlägt für {vor.length === 1 ? "das Profil" : "jedes"} jemanden vor.</p><Knopf data-alle-vorschlaege onClick={() => vor.forEach((r) => lage.waehlen(r, r.empfohlen.wert))}>{vor.length === 1 ? "Vorschlag nehmen" : `Alle ${vor.length} Vorschläge nehmen`}</Knopf></div> : null}
+      {vor.length ? <div className="e22-vorschlag"><p><b>{vor.length === 1 ? "Ein Profil hat" : `${vor.length} Profile haben`} noch keine Vertretung.</b> Der Zwilling schlägt für {vor.length === 1 ? "das Profil" : "jedes"} jemanden vor.</p><Knopf data-e22-alle-vorschlaege onClick={() => vor.forEach((r) => lage.waehlen(r, r.empfohlen.wert))}>{vor.length === 1 ? "Vorschlag nehmen" : `Alle ${vor.length} Vorschläge nehmen`}</Knopf></div> : null}
       <ul className="e22-profile">{l.map((r) => {
         const p = r.id.slice("vertretung.".length), neu = Object.prototype.hasOwnProperty.call(Z.entwurf, r.id), wert = neu ? Z.entwurf[r.id] : r.heute.wert, auf = offen === p, t = lage.nach(`traeger.${p}`);
         return (
-          <li key={r.id} data-auf={auf ? "" : undefined}>
-            <button type="button" data-profil={p} aria-expanded={auf} onClick={() => setOffen(auf ? null : p)}>
+          <li key={r.id} data-e22-auf={auf ? "" : undefined}>
+            <button type="button" data-e22-profil={p} aria-expanded={auf} onClick={() => setOffen(auf ? null : p)}>
               <span><b>{DROLE_LABEL[p] || r.name}</b>{t && !t.heute.nichtGelesen ? <small>{t.heute.text}</small> : null}</span>
-              <em data-neu={neu ? "" : undefined}>{r.heute.nichtGelesen && !neu ? "nicht gelesen" : wert ? wertText(r, wert) : <Zustand zustand="spaet" wort="niemand" />}</em>
+              <em data-e22-neu={neu ? "" : undefined}>{r.heute.nichtGelesen && !neu ? "nicht gelesen" : !niemand(wert) ? wertText(r, wert) : r.fest ? "niemand" : <Zustand zustand="spaet" wort="niemand" />}</em>
             </button>
-            {auf ? <OrtRegler lage={lage} ort={`prof.${p}`} titel="" leiste={false} leer={<ul className="e22-reglerliste"><ReglerZeile lage={lage} regler={r} /></ul>} /> : null}
+            {auf ? <OrtRegler lage={lage} ort={`prof.${p}`} erst={r.id} titel="" leiste={false} leer={<ul className="e22-reglerliste"><ReglerZeile lage={lage} regler={r} /></ul>} /> : null}
           </li>
         );
       })}</ul>
@@ -52,8 +52,12 @@ function Darf({ lage }) {
   );
 }
 
+const WANN = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+const wannText = (iso) => { const d = new Date(iso || NaN); return Number.isNaN(d.getTime()) ? "Zeit nicht gelesen" : WANN.format(d); };
+
 function Gewirkt({ lage }) {
-  const Z = useLage(lage), l = lage.porten.verlauf() || [];
+  const Z = useLage(lage), l = lage.porten.verlauf() || [], luecke = lage.porten.verlaufLuecke ? lage.porten.verlaufLuecke() : "";
+  if (!l.length && luecke) return <Leer titel={luecke} />;
   if (!l.length) return <Leer titel="Noch nichts geändert."><p>Nach deiner ersten Änderung siehst du hier, was sie bewirkt hat, und kannst sie rückgängig machen.</p></Leer>;
   return (
     <>
@@ -61,17 +65,19 @@ function Gewirkt({ lage }) {
       <ul className="e22-verlauf">{l.map((x, i) => (
         <li key={`${x.am}-${i}`}>
           <p><b>{x.name}</b><br />{x.vorherText} → {x.nachherText}</p>
-          <p className="e22-neben">{x.wannText} · {x.wer}</p>
+          <p className="e22-neben">{x.wannText || wannText(x.am)} · {x.wer}</p>
           <p className="e22-gemessen">{x.wirkung ? x.wirkung.satz : "Noch keine volle Woche gemessen."}</p>
-          {x.beleg ? <Knopf data-verlauf-zurueck={i} gesperrt={Z.laeuft ? "Wird gespeichert" : ""} onClick={() => lage.zurueck([x])}>Rückgängig</Knopf> : x.zurueckWarum ? <p className="e22-neben">{x.zurueckWarum}</p> : null}
+          {x.beleg ? <Knopf data-e22-verlauf-zurueck={i} gesperrt={Z.laeuft ? "Wird gespeichert" : ""} onClick={() => lage.zurueck([x])}>Rückgängig</Knopf> : x.zurueckWarum ? <p className="e22-neben">{x.zurueckWarum}</p> : null}
         </li>
       ))}</ul>
+      {luecke ? <p className="e22-neben">{luecke}</p> : null}
     </>
   );
 }
 
 export function Betrieb({ lage }) {
   const [an, setAn] = useState("ziele"), [ziel, setZiel] = useState(null), [zusammen, setZusammen] = useState(null);
+  useEffect(() => { lage.porten.oeffnen?.(); }, [lage]);
   return (
     <section className="e22 e22-betrieb" aria-label="Einstellen">
       <Reiter name="Einstellen" liste={REITER} an={an} onWahl={(x) => { setAn(x); setZiel(null); }} />
