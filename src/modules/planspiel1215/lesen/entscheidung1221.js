@@ -34,7 +34,7 @@ const HEBEL = Object.freeze({
     { id: "tausch", was: "Tausch mit einer anderen Schicht vorschlagen", ansicht: "plan", ansichtWort: "Wochenplan", geste: "tausch_umsetzen", domaene: "plan", wer: "Einsatzleitung" },
   ],
   "Bestätigungen": [{ id: "nachfassen", was: "Fehlende Bestätigungen nachfassen", ansicht: "unbest", ansichtWort: "Nicht bestätigt", geste: "aufgabe", domaene: "plan", wer: "Einsatzleitung" }],
-  "Fahrer und Fahrzeug": [{ id: "fahrzeug", was: "Fahrzeug und Plätze prüfen", ansicht: "fuhrpark", ansichtWort: "Fuhrpark", geste: "res-fz-bedarf-glocke", domaene: "res", wer: "Fuhrpark" }],
+  "Fahrer und Fahrzeug": [{ id: "fahrzeug", was: "Fahrzeug und Plätze prüfen", ansicht: "fzzuord", ansichtWort: "Fuhrpark", geste: "res-fz-bedarf-glocke", domaene: "res", wer: "Fuhrpark" }],
   Material: [{ id: "material", was: "Material für den Dienst prüfen", ansicht: "material", ansichtWort: "Material", geste: "aufgabe", domaene: "res", wer: "Material" }],
   Unterkunft: [{ id: "unterkunft", was: "Unterkunft für die Nacht prüfen", ansicht: "unterkunft", ansichtWort: "Unterkunft", geste: "res-uk-familien", domaene: "res", wer: "Unterkunft" }],
   "Durchführung": [{ id: "durchfuehrung", was: "Durchführung feststellen", ansicht: "durchfuehrung", ansichtWort: "Durchführung", geste: "aufgabe", domaene: "plan", wer: "Einsatzleitung" }],

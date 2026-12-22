@@ -9,17 +9,22 @@
 // ============================================================
 import { warumAn } from "./schalter.js";
 import { fallLink, fallLinkLesen } from "./modell.js";
+import { linkAdresse } from "../../../../lib/navigation/adresse.js";
 
 export const FALL_PARAM = "v2fall";
 const fensterStd = () => (typeof window !== "undefined" ? window : null);
 
-/** L'adresse complète du cas (même page, paramètre v2fall). */
+/**
+ * L'adresse complète du cas (même page, paramètre v2fall). Ouverte à froid, une page autre que l'accueil n'existe que par
+ * la marque `?ort=` de la coque (lib/navigation/adresse.js#linkAdresse) : `/plan?v2fall=…` retombait sur l'accueil.
+ */
 export function fallUrl(v, fenster = fensterStd()) {
   const l = fallLink(v);
   if (!l) return "";
   const loc = fenster && fenster.location;
-  const basis = loc ? `${loc.origin || ""}${loc.pathname || "/"}` : "";
-  return `${basis}?${FALL_PARAM}=${encodeURIComponent(l)}`;
+  const pfad = (loc && loc.pathname) || "/", fall = `${FALL_PARAM}=${encodeURIComponent(l)}`;
+  if (!loc) return `?${fall}`;
+  return pfad === "/" ? `${loc.origin || ""}/?${fall}` : `${loc.origin || ""}${linkAdresse(pfad)}&${fall}`;
 }
 
 /** Le lien porté par une chaîne de requête (« ?a=1&v2fall=… ») → l'objet lu, ou null. Pur. */

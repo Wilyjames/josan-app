@@ -16,6 +16,7 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { V2_WARUM } from "../schalter.js";
 import { fallLink } from "../modell.js";
+import { adresseLesen, ortAusAdresse } from "../../../../../lib/navigation/adresse.js";
 import { FALL_PARAM, fallUrl, fallAusSuche, fallAusAdresse, fallStart, fallAdresseVergessen } from "../adresse.js";
 import { referenzVerdikte } from "../../tranche172.js";
 import { V2_ECRAN_LAGE, V2_ECRAN_WOCHENPLAN } from "../../schalter.js";
@@ -49,6 +50,14 @@ describe("① l'adresse ?v2fall=", () => {
     expect(fallAusSuche("?a=1")).toBe(null);
     expect(fallAusSuche("?v2fall=kaputt")).toBe(null);
     expect(fallAusSuche(null)).toBe(null);
+  });
+  it("h94 : copié depuis un autre écran, le lien s'ouvre à froid (la coque lit l'écran dans ?ort=, le cas reste lisible)", () => {
+    const w = fenster(); w.location.pathname = "/mein_zwilling";
+    const u = new URL(fallUrl(B, w));
+    expect(u.pathname).toBe("/");
+    expect(ortAusAdresse({ pathname: u.pathname, search: u.search })).toEqual(adresseLesen("/mein_zwilling"));
+    expect(adresseLesen("/mein_zwilling").view).toBe("mein_zwilling");
+    expect(fallAusSuche(u.search).id).toBe(B.id);
   });
   it("clé AUS : l'adresse n'est pas lue ; AN : l'id visé, la ligne de départ", () => {
     const w = fenster(`?${FALL_PARAM}=${encodeURIComponent(fallLink(B))}`);
