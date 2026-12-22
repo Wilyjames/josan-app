@@ -1,11 +1,11 @@
-# ÉTAT — C2-KONZEPT · 22.12.2026 06:21 UTC
+# ÉTAT — C2-KONZEPT · 22.12.2026 06:30 UTC
 
 ## 1. Identité / mission
 Fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG (compte 2). Mission : (1) carte de couverture du concept par le Planspiel ; (2) boucher les trous
 (simulations « Wenn? », Machbarkeit par Baustelle, puis T7, T5), chaque paquet derrière une clé AUS + fiche ; (3) ordre du Chef : tous les rouges corrigés.
 
 ## 2. Statut + heure
-EN COURS — T7 : bancs voisins — 06:21 UTC.
+EN COURS — T7 : bancs voisins — 06:30 UTC.
 
 ## 3. Passé (fait)
 - Carte : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md (rendue).
