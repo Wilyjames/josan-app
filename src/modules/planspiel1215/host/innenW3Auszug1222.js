@@ -130,6 +130,15 @@ export function postAuszug(roh, ich, jetzt, H) {
   });
 }
 
+/** Les messages non lus des Mitarbeiter au bureau : de qui, sur quoi, depuis quand. Jamais le texte. */
+export function teamPostAuszug(roh, { themen, thema, wort, alt }) {
+  if (!Array.isArray(roh)) return null;
+  return liste(roh).filter((m) => txt(m.id) && m.from === "ma" && !m.rd && themen.includes(thema(m)) && !alt(m.ts)).map((m) => ({ id: txt(m.id), maId: txt(m.maId) || null, name: txt(m.name) || null, thema: wort[thema(m)] || null, ts: tag(m.ts) }));
+}
+/** Les fils d'Abteilung qui ont du non lu (règle de la pastille « Postfach » : pas archivé). Jamais le texte. */
+export const abteilungPostAuszug = (faeden) => (Array.isArray(faeden)
+  ? liste(faeden).filter((f) => txt(f.konvId) && !f.archiviert && Number(f.ungelesen) > 0).map((f) => ({ id: txt(f.konvId), maId: txt(f.maId) || null, name: txt(f.wer) || null, abteilung: txt(f.abteilung) || null, anzahl: Number(f.ungelesen), ts: tag(f.letzteTs) })) : null);
+
 /** Stammdaten → les dates d'entrée et de sortie, rien d'autre. */
 export const personenAuszug = (sd) => (istObj(sd) && Array.isArray(sd.mitarbeiter)
   ? liste(sd.mitarbeiter).filter((m) => txt(m.id) && (tag(m.eintritt) || tag(m.austritt))).map((m) => ({ id: txt(m.id), name: txt(m.name) || null, eintritt: tag(m.eintritt), austritt: tag(m.austritt) })) : null);

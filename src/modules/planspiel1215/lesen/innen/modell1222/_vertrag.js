@@ -45,7 +45,7 @@ const RANG = { blockiert: 0, offen: 1, ohne: 2, ok: 3 };
 const tag = (f) => (typeof f === "string" && /^\d{2}\.\d{2}\.\d{4}/.test(f) ? f.slice(6, 10) + f.slice(3, 5) + f.slice(0, 2) : "9");
 export const nichtGelesenText = (m) => (m.nichtGelesen || []).map((x) => (typeof x === "string" ? x : x && x.name)).filter(Boolean);
 /** Pourquoi une pièce est vide (audit du Chef, 22.12) : l'étape est faite, rien n'y est attendu, ou sa source n'est pas lue. */
-export const LEER_WORT = Object.freeze({ erledigt: "erledigt", nichts: "nichts erwartet", quelle: "Quelle fehlt" });
+export const LEER_WORT = Object.freeze({ erledigt: "erledigt", nichts: "nichts erwartet", quelle: "nicht gelesen" });   // pas « Quelle » : la ville réécrit ce mot partout (host/planspiel.gen.js)
 /** `spaeter` = des objets se tiennent dans une pièce suivante. « erledigt » seulement si la pièce le dit, ou si le travail est passé plus loin. */
 export function leerArt(s, spaeter) {
   if (s.leerArt) return s.leerArt;
@@ -78,6 +78,6 @@ export const inhaltText = (r) => (r.objekte.length ? Object.entries(r.je).map(([
 /** La raison entière d'une pièce vide, pour sa fiche. */
 export function leerText(r) {
   const w = LEER_WORT[r.leerArt], t = [r.leerSatz, r.leer].find((x) => x && !/^(gerade leer|nicht gelesen|leer, nicht alles gelesen)$/.test(x));
-  const quelle = r.leerArt === "quelle" && r.ng.length ? `nicht gelesen: ${r.ng.slice(0, 3).join(", ")}${r.ng.length > 3 ? ` und ${r.ng.length - 3} weitere` : ""}` : null;
+  const quelle = r.leerArt === "quelle" && r.ng.length ? `${r.ng.slice(0, 3).join(", ")}${r.ng.length > 3 ? ` und ${r.ng.length - 3} weitere` : ""}` : null;
   return [`${w[0].toUpperCase()}${w.slice(1)}`, quelle || t || (r.leerArt === "erledigt" ? "hier ist alles durch" : "hier steht gerade nichts an")].join(": ");
 }

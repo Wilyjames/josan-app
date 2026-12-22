@@ -64,7 +64,7 @@ export function ziel(view, mehr = {}) {
 export const WORT = Object.freeze({
   antraege: "Anträge", abwesenheiten: "Abwesenheiten", schichten: "Wochenplan", mitarbeiter: "Mitarbeiter", baustellen: "Baustellen",
   rechnreg: "Rechnungsausgang", ergebnisse: "Kosten und Ergebnis der Baustellen", wirtschaft: "Projekte mit Vertrag und Ergebnis", belege: "Eingegangene Dateien", kostenOffen: "Kosten ohne Zuordnung", befunde: "Befunde",
-  post: "Nachrichten", verwaltung: "Dokumente der Mitarbeiter", personen: "Eintritt und Austritt", schulungen: "Schulungen",
+  post: "Nachrichten", teamPost: "Nachrichten der Mitarbeiter", abteilungPost: "Postfach der Abteilungen", verwaltung: "Dokumente der Mitarbeiter", personen: "Eintritt und Austritt", schulungen: "Schulungen",
   abweichungen: "Abweichungen", einweisungen: "Einweisungen", auditmappen: "Audit-Mappen", unfaelle: "Unfälle",
   meldungen: "Signale", konten: "Konten", projekte: "Projekte", nachtraege: "Nachträge",
 });

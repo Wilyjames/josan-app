@@ -17,7 +17,7 @@
 - À l'ouverture, le haut du bâtiment (Zurück, titre, Einstellen) est à l'écran.
 - Téléphone : on arrive sur le bâtiment entier, les pièces numérotées et nommées dessous ; ce qu'on touche s'ouvre à une taille lisible, on glisse, on zoome (boutons ou deux doigts).
 - Heures : celles du plan, la pause retirée (`lib/pauseRegel.js`), comme la ville ; elles comptaient la pause avant le 22.12, 12:00.
-- Pièce vide : « erledigt » (l'étape est faite), « nichts erwartet » ou « Quelle fehlt » (la fiche nomme les sources non lues). La fiche d'une pièce arrêtée liste chaque arrêt, sa cause et le rôle qui l'ouvre.
+- Pièce vide : « erledigt » (l'étape est faite), « nichts erwartet » ou « nicht gelesen » (la fiche nomme les sources non lues). La fiche d'une pièce arrêtée liste chaque arrêt, sa cause et le rôle qui l'ouvre.
 - « Ersatz suchen » depuis une Schicht à venir (`host/innenErsatz1222.js`) : les candidats du moteur du personnel que la ville utilise déjà ; s'il ne répond pas, les personnes libres d'après le plan, dit comme tel ; puis les réponses reçues et ce qui reste ouvert. Rien n'est écrit : l'affectation se fait dans le Wochenplan.
 - Teamleiter avec le droit du Wochenplan : le chemin de la Schicht, précédé d'une pièce avec ses Aufgaben et Abläufe.
 - Rien n'est retiré : « Alle bisherigen Angaben zu diesem Ort » ouvre la vue d'hier du même lieu, complète ; « Einstellen » reste en haut.
@@ -31,6 +31,8 @@
 
 **Contenus d'aujourd'hui** (`modell1222/heute.js`) : les 117 signaux de `signalPlan.js` et tous les Abläufe du Katalog 1217 ont leur lieu et leur pièce, dans la fiche de la pièce ; ceux du Mitarbeiter, du serveur (« macht der Server von allein ») et de l'Einsatzleitung n'en avaient pas. Un signal d'avant prend son nom du jour et garde son compte. Les 72 Abläufe de la Lohnabrechnung restent dehors : elle n'a pas de bâtiment dans la ville.
 **Rien d'inventé, rien d'écrit** : une source absente = « nicht gelesen » ; aucune écriture ; aucun motif d'absence, aucun montant.
+**Kommunikation compte comme le menu** : en plus des fils de la personne, les messages non lus des Mitarbeiter (sujets du profil) et le Postfach de ses Abteilungen ; de qui, sur quoi, depuis quand, jamais le texte. Lecture seule : la lecture des Abteilungen part sans profil, elle ne peut donc pas réparer l'index du chat.
+**La vue d'hier reste ouverte** quand la ville relit ses données (`host/Modell1222Ansicht.jsx`) ; fermer le lieu ramène au bâtiment.
 **Limites dites** : Le Wochenplan s'ouvre sur la semaine et la ligne de la Baustelle ; les autres écrans n'ont pas d'adresse par objet et s'ouvrent sur leur liste.
 
 **Fichiers** : `src/lib/planspielInnenModell1222.js` ; `lesen/innen/modell1222/` (`_vertrag.js`, `register.js`, `einsatzWoche.js`, `einsatzleitung.js`, `ablaufWege.js`, `uebernehmen.js`, `heute.js`, `domaenen/_stuecke1222.js`, `schilder.js` (bild/), `domaenen/`, `bild/`) ; `host/innenModell1222.js`, `host/Modell1222Ansicht.jsx`, `host/innenModellEinsatz1222.js`, `host/rueckweg1222.js`, `host/innenW1Modell1222.js`, `host/innenW1Lesen1222.js`, `host/innenW2Modell1222.js`, `host/innenModellW2Lesen1222.js`, `host/innenW3Modell1222.js`, `host/innenW3Lesen1222.js`, `host/innenW3Auszug1222.js`, `host/innenW3Belege1222.js` ; retouches : `host/innen.js`, `host/innenAnsichten.js`, `host/design.js`, `univers/UniversAnsicht.jsx` (export de la barre).

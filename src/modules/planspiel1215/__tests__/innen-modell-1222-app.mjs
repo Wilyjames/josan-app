@@ -18,6 +18,7 @@ const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ?
 const FAKE = "https://bank.supabase.co", HOST = "bank.staging.localhost", ORT = arg("ort", "gewicht.einsatzleiter");
 const DIST = path.resolve(arg("dist", "dist")), BILDER = arg("bilder", null) ? path.resolve(arg("bilder")) : null;
 const BREITEN = String(arg("breiten", "390,1440")).split(",").map(Number);
+const NUR = arg("orte", null);   // --orte fuhrpark,baustelle : seulement ces lieux, sans l'aller et retour
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
 const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".wasm": "application/wasm" };
 const server = http.createServer((req, res) => {
@@ -79,13 +80,20 @@ async function lauf(breite, an, rundgang = null) {
     await page.evaluate(() => { if (!location.pathname.startsWith("/mein_zwilling")) { history.pushState({ josanOrt: "/mein_zwilling" }, "", "/mein_zwilling"); dispatchEvent(new PopStateEvent("popstate", { state: { josanOrt: "/mein_zwilling" } })); } });
     await page.waitForSelector('[data-geste="planspiel-reiter-planspiel"]', { timeout: 60000 }); await page.click('[data-geste="planspiel-reiter-planspiel"]');
     await page.waitForSelector(".ps1215 .pl-svg", { timeout: 60000 }); await ruhe();
+    // les intérieurs arrivent en différé (fichier à part) : attendre que la ville sache ouvrir, puis seulement toucher
+    const bereit = (o) => page.waitForFunction((x) => window.PL_SEITE && window.PL_SEITE.innen && window.PL_APP && window.PL_APP.innen && window.PL_APP.innen.was(x), o, { timeout: 45000 }).then(() => true, () => false);
+    await bereit(rundgang ? rundgang[0][0] : ORT);
     if (rundgang) {   // chaque lieu de la ville, l'un après l'autre : son bâtiment, sans erreur, la vue d'hier au bout du bouton
       for (const [o, name] of rundgang) {
         fehler.length = 0; const da = await page.evaluate((x) => !!(window.PL_SEITE && window.PL_SEITE.innen && window.PL_SEITE.innen(x)), o);
         if (da) await page.waitForFunction(() => document.querySelector(".gb-raum") || document.querySelector(".pl-innen .pi-innen:not([data-einsatzmodell])"), null, { timeout: 30000 }).catch(() => {}); await ruhe(700, 15000);
-        const r = await page.evaluate(() => ({ blind: [...document.querySelectorAll(".gb-raum")].filter((e) => /Quelle fehlt/.test(e.textContent)).map((e) => e.querySelector("b").textContent), raeume: document.querySelectorAll(".gb-raum").length, dinge: document.querySelectorAll(".gb-schild").length, satz: (document.querySelector(".el-kopf h2") || {}).textContent || null, breit: document.documentElement.scrollWidth <= innerWidth, ng: ([...document.querySelectorAll(".el-fuss p")].map((e) => e.textContent).find((t) => /Nicht gelesen/.test(t)) || "").slice(0, 90) }));
-        await bild(`ort-${name}`); let hier = false; if (r.raeume) { await page.click(".gb-gestern"); hier = await page.waitForFunction(() => !document.querySelector(".el") && document.querySelector(".pi-innen"), null, { timeout: 8000 }).then(() => true, () => false); }
-        punkt(`${wo} ${name}: ${r.raeume} Räume, ${r.dinge} Schilder, Ansicht von gestern erreichbar`, da && r.raeume > 1 && r.breit && hier && !fehler.length, [r.satz, r.blind.length ? `Quelle fehlt: ${r.blind.join(", ")}` : "", r.ng, da ? "" : "öffnet nicht", hier ? "" : "gestern fehlt", ...fehler].filter(Boolean).join(" · "));
+        // le bâtiment du lieu seulement : celui des Belege (ville_uploads, section .vu) peut se tenir dessous et a les mêmes classes
+        const r = await page.evaluate(() => { const q = (x) => [...document.querySelectorAll(x)].filter((e) => !e.closest(".vu")), R = q(".gb-raum"), h = q(".el-kopf h2")[0];
+          return { zeilen: R.map((e) => `${e.querySelector("b").textContent} = ${e.querySelector("span").textContent}`), blind: R.filter((e) => /nicht gelesen/.test(e.textContent)).map((e) => e.querySelector("b").textContent), raeume: R.length, dinge: q(".gb-schild").length, satz: h ? h.textContent : null, breit: document.documentElement.scrollWidth <= innerWidth, ng: (q(".el-fuss p").map((e) => e.textContent).find((t) => /Nicht gelesen/.test(t)) || "").slice(0, 90) }; });
+        if (NUR) console.error(`     ${r.zeilen.join(" | ")}`);
+        await bild(`ort-${name}`); let hier = false; if (r.raeume) { await page.click('.gb-gestern:text("Alle bisherigen Angaben")'); hier = await page.waitForFunction(() => ![...document.querySelectorAll(".el")].some((e) => !e.closest(".vu")) && document.querySelector(".pi-innen"), null, { timeout: 8000 }).then(() => true, () => false); if (hier) { await page.evaluate(() => window.PL_APP.innen.neu()); await warten(1500); await ruhe(500, 8000); hier = await page.evaluate(() => ![...document.querySelectorAll(".el")].some((e) => !e.closest(".vu")) && !!document.querySelector(".pi-innen")); }   // des données fraîches ne referment pas ce que la personne a ouvert
+          if (!hier) await bild(`gestern-${name}`); }
+        punkt(`${wo} ${name}: ${r.raeume} Räume, ${r.dinge} Schilder, Ansicht von gestern erreichbar`, da && r.raeume > 1 && r.breit && hier && !fehler.length, [r.satz, r.blind.length ? `Zimmer nicht gelesen: ${r.blind.join(", ")}` : "", r.ng, da ? "" : "öffnet nicht", hier ? "" : "gestern fehlt", ...fehler].filter(Boolean).join(" · "));
         await page.evaluate(() => { const S = window.PL_SEITE; if (S && S.innenZu) S.innenZu(); });
       }
       return;
@@ -114,9 +122,10 @@ async function lauf(breite, an, rundgang = null) {
     punkt(`${wo} kein Seitenfehler`, !fehler.length, fehler.join(" | ")); punkte.push({ name: `${wo} Anfragen ausser GET (zur Durchsicht)`, ok: true, was: [...new Set(schreibt)].join(" | ").slice(0, 1500) });
   } catch (e) { punkt(`${wo} Ablauf`, false, String(e && e.message)); await bild("rot"); } finally { await ctx.close(); }
 }
-await stellen(true); await Promise.all(BREITEN.map((b) => lauf(b, true)));
-if (!process.argv.includes("--ohne-rundgang")) await lauf(1440, true, RUNDGANG);
-await stellen(false); await lauf(BREITEN[BREITEN.length - 1], false);
+
+await stellen(true); if (!NUR) await Promise.all(BREITEN.map((b) => lauf(b, true)));
+if (!process.argv.includes("--ohne-rundgang")) await lauf(1440, true, NUR ? RUNDGANG.filter(([, n]) => NUR.split(",").includes(n)) : RUNDGANG);
+if (!NUR) { await stellen(false); await lauf(BREITEN[BREITEN.length - 1], false); }
 await browser.close(); server.close();
 console.log("ERGEBNIS " + JSON.stringify(punkte));
 process.exit(punkte.every((p) => p.ok) ? 0 : 1);

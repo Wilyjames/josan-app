@@ -4,7 +4,7 @@ import { vertrag, von, gesten, leer, ein } from "./_w3Pruefen.js";
 
 const N = (id, mehr = {}) => ({ id, art: "nachricht", kollege: "Bernd Beispiel", ts: "2026-12-21T08:00:00Z", dringend: false, vonMir: false, gelesen: true, frage: null, aufgabe: null, ...mehr });
 describe("Kommunikation : welche Nachricht wartet auf mich?", () => {
-  it("source absente", () => leer(modell, ["Nachrichten", "Erinnerungen", "Eingegangene Dateien"]));
+  it("source absente", () => leer(modell, ["Nachrichten", "Nachrichten der Mitarbeiter", "Postfach der Abteilungen", "Erinnerungen", "Eingegangene Dateien"]));
   it("ce que chaque Nachricht demande encore", () => {
     const m = vertrag(modell(ein({ post: [N("1", { gelesen: false }), N("2", { gelesen: false, dringend: true }), N("3", { art: "frage", frage: { offen: true } }), N("4", { art: "aufgabe", aufgabe: { titel: "Schlüssel abholen", faellig: "2026-12-20", erledigt: false } }),
       N("5", { art: "frage", vonMir: true, frage: { offen: true } }), N("6"), N("7", { ts: "2026-11-01T08:00:00Z" })] })));
@@ -24,6 +24,12 @@ describe("Kommunikation : welche Nachricht wartet auf mich?", () => {
     expect(von(m, "anforderung:1").grund).toBe("Die zuständige Person ist nicht da, darum liegt die Erinnerung bei dir · seit 1 Tag");
     expect(von(m, "anforderung:2").name).toBe("Offene Anforderung"); expect(gesten(von(m, "anforderung:2"))).toEqual(["Anforderung öffnen"]);
     expect(JSON.stringify(m)).not.toContain("GEHEIM"); expect(m.nichtGelesen).not.toContain("Erinnerungen");
+  });
+  it("ce que les Mitarbeiter ont écrit au bureau et que personne n'a lu : de qui, sur quoi, depuis quand, et la porte vers l'écran", () => {
+    const m = vertrag(modell(ein({ post: [], meldungen: [], belege: [], teamPost: [{ id: "1", maId: "m1", name: null, thema: "Material", ts: "2026-12-20" }], abteilungPost: [{ id: "f1", maId: "m2", name: "x", abteilung: "Fuhrpark", anzahl: 3, ts: "2026-12-22" }] })));
+    expect(von(m, "teampost:1")).toMatchObject({ name: "Nachricht von Anna Muster", stufe: "ungelesen", zustand: "offen", grund: "Noch nicht gelesen · seit 2 Tagen · Thema Material", verantwortlich: "Du", links: ["mitarbeiter:m1"] });
+    expect(von(m, "postfach:f1")).toMatchObject({ name: "3 Nachrichten von Bernd Beispiel", grund: "Noch nicht gelesen · Abteilung Fuhrpark" });
+    expect(gesten(von(m, "teampost:1"))).toEqual(["Nachricht lesen"]); expect(m.nichtGelesen.join()).not.toMatch(/Mitarbeiter|Postfach/);
   });
   it("un texte de Nachricht passé par erreur ne sort jamais", () => {
     expect(JSON.stringify(modell(ein({ post: [N("1", { text: "GEHEIM", gelesen: false })] })))).not.toContain("GEHEIM");

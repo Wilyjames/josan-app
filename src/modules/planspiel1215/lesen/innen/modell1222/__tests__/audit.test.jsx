@@ -13,7 +13,7 @@ afterEach(() => { vi.unstubAllGlobals(); });
 describe("AU-4.1", () => {
   it.each(Object.keys(ORTE))("%s : chaque pièce vide dit l'une des trois raisons ; chaque porte fermée, sa cause et son rôle", (d) => {
     for (const r of raeumeVon(zumZeichnen(ORTE[d]()))) {
-      if (!r.objekte.length) { expect(Object.keys(LEER_WORT)).toContain(r.leerArt); expect(zeileText(r)).toContain(LEER_WORT[r.leerArt]); expect(leerText(r)).toMatch(/^(Erledigt|Nichts erwartet|Quelle fehlt): \S/); } else expect(r.leerArt).toBeUndefined();
+      if (!r.objekte.length) { expect(Object.keys(LEER_WORT)).toContain(r.leerArt); expect(zeileText(r)).toContain(LEER_WORT[r.leerArt]); expect(leerText(r)).toMatch(/^(Erledigt|Nichts erwartet|Nicht gelesen): \S/); } else expect(r.leerArt).toBeUndefined();
       expect(!!r.halt).toBe(r.zu); if (r.zu) { expect(r.halt.grund, r.name).toBeTruthy(); for (const o of r.halt.objekte) expect(rolleVon(o), `${d} ${o.id}`).toBeTruthy(); }
     }
   }, 60000);

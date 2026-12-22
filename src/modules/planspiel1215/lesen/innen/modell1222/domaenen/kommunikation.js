@@ -2,6 +2,7 @@
 // Placement : ce que la Nachricht demande encore — lire, répondre, faire. Seulement les fils de la personne connectée ; jamais le texte.
 // Source `post` (hôte) : [{ id, art, kollege, ts, dringend, vonMir, gelesen, frage: { offen, wer }, aufgabe: { titel, faellig, erledigt, erledigtAm, wer } }].
 // Source `meldungen` (hôte, la Glocke de la personne connectée) : seulement ses Anforderungen ouvertes, celles qu'un rappel lui a transmises comprises.
+// Sources `teamPost` et `abteilungPost` (hôte) : ce que les Mitarbeiter ont écrit au bureau et que personne n'a lu — le nombre du menu « Kommunikation ».
 import { txt, liste, isoTag, istObj, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen, quelle } from "./_w3.js";
 import { belegObjekte } from "./_belege.js";
 
@@ -57,12 +58,26 @@ function anforderung(k, m) {
   });
 }
 
+/** Ce qu'un Mitarbeiter a écrit au bureau et qui n'est pas lu ; `fil` = un fil d'Abteilung, avec son nombre de messages non lus. */
+function vomTeam(k, m, fil) {
+  const wer = k.wer(m.maId, m.name) || "Mitarbeiter", seit = tageBis(m.ts, k.tag), n = fil ? m.anzahl : 1, wort = n === 1 ? "Nachricht" : "Nachrichten";
+  return objekt({
+    id: `${fil ? "postfach" : "teampost"}:${txt(m.id)}`, art: "nachricht", name: `${n === 1 ? "" : `${n.toLocaleString("de-DE")} `}${wort} von ${wer}`, stufe: "ungelesen", zustand: "offen",
+    grund: ["Noch nicht gelesen", seit > 0 && `seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}`, fil ? m.abteilung && `Abteilung ${m.abteilung}` : m.thema && `Thema ${m.thema}`],
+    verantwortlich: "Du", links: [m.maId && `mitarbeiter:${txt(m.maId)}`], bedingungen: [bedingung("gelesen", "Gelesen", false)],
+    fuenf: { geplant: "Jede Nachricht eines Mitarbeiters wird gelesen", getan: deDatum(m.ts) ? `Gesendet am ${deDatum(m.ts)}` : null, beweise: "Noch nicht gelesen", fehlt: "Lesen" },
+    gesten: [k.geste("lesen", n === 1 ? "Nachricht lesen" : "Nachrichten lesen", "msgs")],
+  });
+}
+
 export function modell(ein = {}) {
   const k = kontext(ein), P = k.lies("post"), G = quelle(k.q, "meldungen");
   if (!G) k.fehlt("Erinnerungen");
   const objekte = liste(P).filter((m) => txt(m.id)).map((m) => ({ m, o: nachricht(k, m) }))
     .filter(({ m, o }) => o.zustand !== "ok" || (k.woche && isoTag(m.ts) >= k.woche.von && isoTag(m.ts) <= k.woche.bis)).map(({ o }) => o);
   for (const m of liste(G)) if (txt(m.typ) === "team_anforderung" && txt(m.id) && !m.bestaetigt_am) objekte.push(anforderung(k, m));
+  for (const m of liste(k.lies("teamPost"))) if (txt(m.id)) objekte.push(vomTeam(k, m, false));
+  for (const m of liste(k.lies("abteilungPost"))) if (txt(m.id)) objekte.push(vomTeam(k, m, true));
   objekte.push(...belegObjekte(k, { neu: "ungelesen", pruefung: "aufgabe", fertig: "erledigt" }));
   return modellBauen(k, { frage: "Welche Nachricht wartet auf mich?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

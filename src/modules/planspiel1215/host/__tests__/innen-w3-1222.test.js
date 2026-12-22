@@ -49,11 +49,29 @@ const leser = (mehr = {}) => ({
   rechnreg: vi.fn(async () => ({ stand: "", rows: [] })),
   tauschDaten: async (a) => { const T = await import("../../../antraege/tauschPruefung1213.js"); return { schicht: T.tauschSchichtLesen(week, a.schichtRef, a), stammdaten: SD, maFunktionen: null, qualis: [] }; },
   post: async () => ({ ich: { id: "u1", email: "ich@example.test" }, roh: [{ id: "x1", from: "bernd.beispiel@example.test", fromName: "Bernd Beispiel", to: ["ich@example.test"], art: "frage", antworten: ["Ja", "Nein"], text: "GEHEIM", ts: "2026-12-22T07:00:00Z", readBy: [] }, { id: "x2", from: "a@example.test", to: ["b@example.test"], text: "GEHEIM fremd", ts: "2026-12-22T07:00:00Z" }] }),
+  abteilungPost: vi.fn(async () => [{ konvId: "k1", wer: "Anna Muster", maId: "m1", abteilung: "Fuhrpark", ungelesen: 2, letzteTs: "2026-12-21T08:00:00Z", letzterText: "GEHEIM" }, { konvId: "k2", wer: "Anna Muster", ungelesen: 0 }, { konvId: "k3", wer: "Anna Muster", ungelesen: 1, archiviert: true }]),
   konten: async () => [{ id: "u1", role: "mitarbeiter", aktiv: true, email: "geheim@example.test", mitarbeiter_id: null, confirmed: true }],
   meldungen: vi.fn(async () => [{ id: "s1", typ: "fz_panne", an: "dispo:fuhrpark", created_at: "2026-12-21T08:00:00Z" }]), ...mehr,
 });
 const lies = (d, profil = "chefin", L = leser()) => innenW3Quellen1222(d, quellen, { rechte: ansichtenVon(profil), profil, heute: "2026-12-22", kw: "2026-W52", an: AN, leser: L, jetzt: Date.parse("2026-12-22T10:00:00Z") })
   .then((gelesen) => ({ gelesen, heute: "2026-12-22", kw: "2026-W52", rechte: ansichtenVon(profil), profil }));
+
+describe("les messages des Mitarbeiter au bureau, comptés comme le menu", () => {
+  const M = (id, mehr = {}) => ({ id, from: "ma", maId: "m1", name: "Anna Muster", topic: "material", text: "GEHEIM", ts: "2026-12-21T08:00:00Z", rd: false, ...mehr });
+  const msgs = [M("1"), M("2", { rd: true }), M("3", { from: "dispo" }), M("4", { ts: "2026-10-01T08:00:00Z" }), M("5", { topic: "lohn" }), M("6", { topic: undefined })];
+  const L = (v = msgs) => leser({ schluessel: vi.fn(async (k, leer) => (k === "state:msgs" ? v : KEYS[k] ?? leer)) });
+  it("non lus, des sujets du profil, depuis le jour de référence ; jamais le texte", async () => {
+    const g = (await lies("kommunikation", "chefin", L())).gelesen;
+    expect(g.teamPost.map((m) => m.id)).toEqual(["1", "5", "6"]); expect(g.abteilungPost).toEqual([{ id: "k1", maId: "m1", name: "Anna Muster", abteilung: "Fuhrpark", anzahl: 2, ts: "2026-12-21T08:00:00Z" }]);
+    expect(JSON.stringify([g.teamPost, g.abteilungPost])).not.toContain("GEHEIM");
+    expect((await lies("kommunikation", "einsatzleiter", L())).gelesen.teamPost.map((m) => m.id)).toEqual(["6"]);   // ni le fil de paie, ni le Material
+  });
+  it("lecture tombée : « nicht gelesen », jamais 0 ; la lecture des Abteilungen part sans profil, elle ne peut donc rien réparer", async () => {
+    const e = await lies("kommunikation", "chefin", L(null)); expect(e.gelesen.teamPost).toBeUndefined(); expect(kommunikation(e).nichtGelesen).toContain("Nachrichten der Mitarbeiter");
+    const { readFileSync } = await import("node:fs"), t = readFileSync(new URL("../innenW3Lesen1222.js", import.meta.url), "utf8");
+    expect(t).toMatch(/abteilungPosteingang\(\{ abteilungIds: ids, michId/); expect(t).not.toMatch(/abteilungPosteingang\(\{[^}]*drole/);
+  });
+});
 
 describe("l'accroche dans l'hôte (innenLesen)", () => {
   const innen = (ref, anFn) => innenLesen(ref, { profil: "chefin", heute: "2026-12-22", kw: "2026-W52", quellen, an: anFn, jeLaden: async (d, q) => q });
@@ -126,7 +144,7 @@ describe("les lectures W3", () => {
     expect(von(v, "dokument:d1")).toMatchObject({ zustand: "blockiert", stunden: 16 });
     expect(von(v, "austritt:m2").zustand).toBe("ok");
     const k = vertrag(kommunikation(await lies("kommunikation")));
-    expect(k.objekte.map((o) => [o.name, o.stufe])).toEqual([["Frage von Bernd Beispiel", "frage"]]);
+    expect(k.objekte.map((o) => [o.name, o.stufe])).toEqual([["2 Nachrichten von Anna Muster", "ungelesen"], ["Frage von Bernd Beispiel", "frage"]]);
     expect(JSON.stringify(k)).not.toMatch(/GEHEIM|@/);
     const a = vertrag(administrator(await lies("master", "master")));
     expect(a.objekte.map((o) => o.stufe)).toEqual(["signal", "ohne_zugang", "ohne_zugang", "ohne_akte"]);

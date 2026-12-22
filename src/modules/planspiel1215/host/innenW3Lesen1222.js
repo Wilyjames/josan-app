@@ -20,13 +20,13 @@ export function innenModell1222An(an = schalterAn) { try { return an(INNEN_MODEL
 
 /** Ce que lit chaque lieu ; un profil lit la réunion de ses domaines. */
 const DOM = {
-  antraege: ["antraege", "abwesenheiten", "belege"], finanzen: ["rechnreg", "ergebnisse", "wirtschaft", "belege"], kommunikation: ["post", "belege", "meldungen"], verwaltung: ["verwaltung", "personen", "belege"],
+  antraege: ["antraege", "abwesenheiten", "belege"], finanzen: ["rechnreg", "ergebnisse", "wirtschaft", "belege"], kommunikation: ["post", "teamPost", "abteilungPost", "belege", "meldungen"], verwaltung: ["verwaltung", "personen", "belege"],
   qm: ["abweichungen", "einweisungen", "schulungen", "unfaelle", "auditmappen", "belege"], signale: ["meldungen"],
   statistiker: ["kostenOffen", "ergebnisse", "befunde"], projektmanager: ["projekte", "nachtraege"], administrator: ["konten", "meldungen"],
 };
 export const W3_QUELLEN = Object.freeze({ ...DOM, master: DOM.administrator, chefin: [...DOM.antraege, ...DOM.finanzen, ...DOM.qm, ...DOM.signale, "nachtraege"].filter((n) => n !== "belege") });   // le Chefbüro décide ; les pièces sont dans leurs bâtiments
 /** L'écran qui ouvre chaque source (un seul suffit) ; null = la lecture juge elle-même. */
-export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab", "bilanz", "monat", "quartal"], ergebnisse: ["rentab", "defizit"], wirtschaft: ["projekte"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null,
+export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab", "bilanz", "monat", "quartal"], ergebnisse: ["rentab", "defizit"], wirtschaft: ["projekte"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null, teamPost: ["msgs"], abteilungPost: ["msgs"],
   verwaltung: ["dokumente"], personen: ["stamm", "dokumente"], abweichungen: ["abweichungen", "qmcockpit"], einweisungen: ["plan"], schulungen: ["schulungen"], unfaelle: null, auditmappen: ["auditmappe"], konten: ["stamm"], projekte: ["projekte"], nachtraege: ["projekte"], meldungen: null });
 /** Les droits d'écrire que les gestes demandent. */
 export const W3_BEREICHE = Object.freeze(["antraege", "abwesenheit", "nichtkonformitaet", "nichtkonformitaet_massnahme", "nichtkonformitaet_abschluss", "audit_mappe", "kosten", "ln", "nachtrag", "nachtrag_entscheiden", "projekte", "verwaltung", "plan", "nachrichten", "dateien"]);
@@ -65,6 +65,15 @@ export const W3_LESER = Object.freeze({
   rechnreg: () => import("./innenFinanzenLesen1220.js").then((m) => m.JE_FINANZEN_1220.rechnreg()),
   tauschDaten: (antrag) => import("../../antraege/tauschPruefungLesen1213.js").then((m) => m.tauschPruefungDaten(antrag)),
   async post() { const m = await import("./kommunikationQuelle.js"); if (!(await m.darfLesen())) return null; const ich = await m.sitzungsIch(); return ich ? { roh: await m.rohLesen(), ich } : null; },
+  // le Postfach des Abteilungen que ce profil reçoit : par les Abteilungen seules, SANS le profil. Avec le profil, cette lecture répare au passage
+  // l'index du chat (chat/repository.js, n°442) : la ville n'écrit jamais.
+  async abteilungPost(profil) {
+    const [R, B, G, K, Z] = await Promise.all([import("../../chat/repository.js"), import("../../chat/abteilungLesen.js"), import("../../chat/logic.js"), import("./kommunikationQuelle.js"), import("../../../lib/leseFehler.js")]);
+    const ids = B.chatAbteilungenLesen(profil).map((a) => a.id).filter((id) => !B.nurGelesenVon(profil, id)); if (!ids.length) return [];
+    const ich = await K.sitzungsIch(); if (!ich) return null;
+    const l = await R.chatRepository.abteilungPosteingang({ abteilungIds: ids, michId: (G.dispoIch(ich.email) || {}).id || ich.id });
+    return Z.leseFehlerFuer(["state:chatindex", "app:stammdaten"]) ? null : l;
+  },
   async konten() { const { supabase } = await import("../../../supabase.js"), { data, error } = await supabase.functions.invoke("admin-accounts", { body: { action: "list" } }); return error || !data || !Array.isArray(data.profiles) ? null : data.profiles; },
   belege: (nur) => import("./innenW3Belege1222.js").then((m) => m.belegeLesen(nur)),
   meldungen: (profil) => import("./innenMeldungen1220.js").then((m) => m.innenMeldungenLesen(m.sitzungsWer(profil))),
@@ -115,6 +124,12 @@ const LADEN = {
     const [H, R] = await Promise.all([import("../../dispoteam/logic.js"), import("../../../lib/roles.js")]);
     return A.postAuszug(p.roh, p.ich, c.jetzt, { ...H, nameAusEmail: R.nameAusEmail });
   },
+  // les messages non lus des Mitarbeiter, comptés comme le menu (legacy/App.jsx `unread`) : les sujets du profil, depuis le jour de référence
+  async teamPost(c) {
+    const [R, S] = await Promise.all([import("../../../lib/roles.js"), import("../../notifications/stichtag.js")]);
+    return A.teamPostAuszug(await c.L.schluessel("state:msgs", []), { themen: R.themenVon(c.profil), thema: R.msgTopic, wort: R.TOPICS, alt: S.vorStichtag });
+  },
+  abteilungPost: async (c) => A.abteilungPostAuszug(await c.L.abteilungPost(c.profil)),
   verwaltung: async (c) => { const v = await c.verwaltung(); return v ? { typen: v.typen, dokumente: v.dokumente } : null; },
   schulungen: async (c) => { const v = await c.verwaltung(); return v && Array.isArray(v.schulungen) ? v.schulungen : null; },
   personen: async (c) => A.personenAuszug(await c.stammdaten()),
