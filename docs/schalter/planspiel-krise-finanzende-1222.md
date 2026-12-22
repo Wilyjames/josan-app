@@ -20,7 +20,7 @@ encaissement » ; « Les 480 € constituent une prévision révisée jusqu'au r
 ## Ce que fait la clé AN
 
 Planspiel › « Störungen » › « Krise durchspielen » : une partie **« 9 · Bis zum Ergebnis: Rechnung, Storno, Zahlung »**. Le geste
-« Von allein abspielen (bis Stufe 4) » joue, pas à pas, l'Ablauf de la fin financière pour les Baustellen de la crise :
+« Von allein abspielen » joue, pas à pas, l'Ablauf de la fin financière pour les Baustellen de la crise :
 
 1. **Rechnung der Baustelle zuordnen** — catalogue `D2.ln.rechnungBestaetigen` / `ln.rechnungBestaetigenMitPlan` : plafond 4 →
    joué « Allein mit Einspruch » (Josan macht es selbst, du kannst widersprechen) ;
@@ -31,6 +31,9 @@ Planspiel › « Störungen » › « Krise durchspielen » : une partie **« 9 
    ist, ist ein Fakt des Kontos: nur wer es sieht, trägt es ein: höchstens Stufe 1 » ;
 5. **Ergebnis** — bezahlt / offen / überfällig / storniert ; tant que tout n'est pas bezahlt ou storniert : « bleibt das Ergebnis
    eine Prognose ».
+
+À l'écran, aucun numéro de niveau ni raison technique : « Josan macht es selbst, du kannst widersprechen. » / « Josan meldet es; ein Mensch
+trägt es ein. », puis la raison en mots simples ; la date de lecture en TT.MM.JJJJ, heure de Berlin.
 
 Pour chaque pas : demandé Stufe 4, joué `min(4, plafond)` — plafonds et raisons **lus** dans `lesen/pupitre.gen.json` (aucun
 niveau inventé). Les Rechnungen : le Rechnungsausgang déjà lu par le Planspiel (`state:rechnreg`,

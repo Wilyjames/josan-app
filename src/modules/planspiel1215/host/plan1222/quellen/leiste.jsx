@@ -15,10 +15,10 @@ export function QuellenLeiste({ app, offenStart = false, jetzt = () => new Date(
   const s = quellenSumme(liste), t = jetzt();
   const neu = () => { if (laeuft || !app || typeof app.quellenNeuLesen !== "function") return; setLaeuft(true); Promise.resolve().then(() => app.quellenNeuLesen()).then(() => setLaeuft(false), () => setLaeuft(false)); };
   return (
-    <section className="pq1222" data-anker="planspiel-quellen-1222" data-heil={s.heil ? "ja" : "nein"} aria-label="Quellen">
+    <section className="pq1222" data-anker="planspiel-quellen-1222" data-heil={s.heil ? "ja" : "nein"} aria-label="Daten der Stadt">
       <style>{LEISTE_CSS}</style>
       <div className="pq1222-kopf">
-        <button type="button" className="pq1222-auf" data-geste="planspiel-quellen-auf" aria-expanded={offen} onClick={() => setOffen(!offen)}><b>Quellen</b>: <span role="status">{s.text}</span> <i aria-hidden="true">{offen ? "▴" : "▾"}</i></button>
+        <button type="button" className="pq1222-auf" data-geste="planspiel-quellen-auf" aria-expanded={offen} onClick={() => setOffen(!offen)}><b>Daten</b>: <span role="status">{s.text}</span> <i aria-hidden="true">{offen ? "▴" : "▾"}</i></button>
         <button type="button" data-geste="planspiel-quellen-neu" disabled={laeuft} onClick={neu}>{laeuft ? "wird gelesen …" : "Neu lesen"}</button>
       </div>
       {offen ? <ul>{[...liste].sort((a, b) => RANG[a.zustand] - RANG[b.zustand] || a.name.localeCompare(b.name, "de")).map((x) => { const z = quelleZeile(x, t); return (
