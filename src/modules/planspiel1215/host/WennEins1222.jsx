@@ -16,6 +16,8 @@ import { gesamtImHintergrund, laufWorkerAn } from "../../v2/anschluss/laufHinter
 import { gesamtPruefen } from "../../v2/szenario/gesamt.js";
 import * as M from "./wennEinsModell1222.js";
 import { stadtMarkenEins } from "./wennEins1222.js"; import AuftragNachweis from "./plan1222/projekt/AuftragNachweis.jsx";   // C2-KONZEPT-RECHTE P3 (planspiel:wenn_neues_projekt_1222 ; AUS : null)
+import { Hier } from "./einstellen/einfach1222/Hier.jsx";   // PLAN 1222 (clé AUS : rien n'est dessiné ni chargé)
+import { orteWenn } from "./einstellen/einfach1222/orte.js";
 
 const NG = M.NG, SUCHE_AB = 8, ZEILEN_MAX = 12, POSTEN_MAX = 9;
 const heuteBerlin = () => { try { return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date()); } catch { return ""; } };
@@ -209,6 +211,7 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
       </div> : null}
       {!E.length ? null : Zusatz && aktuell && !r.fehler ? <Zusatz key={sig} b={b} ereignisse={E} r={r} namen={namen} rechnen={rechnen} merk={merk} schluessel={sig} markieren={markieren} projekte={projekte} Zeile={Zeile} /> : <Ergebnis r={r} namen={namen} rechnet={rechnet} />}
       {r && aktuell ? <AuftragNachweis b={b} E={E} r={r} merk={merk} rechnen={rechnen} /> : null}
+      {aktuell && r && !r.fehler ? <Hier key={sig} alle orte={orteWenn(E)} titel="Für den Alltag einstellen. Das gilt wirklich." /> : null}
     </div>
   );
 }
