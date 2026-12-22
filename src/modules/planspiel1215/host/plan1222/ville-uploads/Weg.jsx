@@ -77,6 +77,7 @@ export function WegBild({ modell: M, name }) {
       </div>
       <div className="el-fuss">
         {M.nichtGelesen.length > 0 && <p>{`Nicht gelesen: ${M.nichtGelesen.join(", ")}.`}</p>}
+        {M.nichtFrei.length > 0 && <p>{`Nicht freigegeben für dein Profil: ${M.nichtFrei.join(", ")}.`}</p>}
         {M.ohneZahl.length > 0 && <details className="gb-mehr"><summary>{`Hier nicht gezählt (${M.ohneZahl.length})`}</summary><ul className="gb-inhalte">{M.ohneZahl.map((x) => <li key={x.name}><b>{x.name}</b><span>{x.grund}</span></li>)}</ul></details>}
       </div>
       <span className="el-sr">{`Gebäude der Belege: ${name}`}</span>

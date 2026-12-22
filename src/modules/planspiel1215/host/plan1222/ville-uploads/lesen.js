@@ -45,6 +45,10 @@ export const QUELLEN = Object.freeze({
   },
 });
 
+/** Le droit manque (réponse 42501 du serveur, ou la garde de l'app devant lui) : ce n'est pas une panne, l'écran dit « nicht freigegeben » (AU-5.7). */
+const VERBOTEN = Object.freeze({ verboten: true });
+export const istVerboten = (e) => !!e && (e.code === "42501" || e.code === "FREIGABE" || /nicht freigegeben|keine berechtigung/i.test(String(e.message || "")));
+
 const FRIST = 12000, FRISCH = 60000;
 let GELESEN = new Map();
 /** Oublier le tampon : tout, ou seulement ces sources. */
@@ -55,7 +59,7 @@ export function quelleVon(key) { const k = String(key || "").replace(/^state:/, 
 function einmal(name, opt, leser, uhr) {
   const k = `${name}|${opt.profil}|${opt.heute}`, da = GELESEN.get(k);
   if (da && uhr() - da.um < FRISCH) return da.p;
-  let t; const p = Promise.race([Promise.resolve().then(() => leser[name](opt)), new Promise((r) => { t = setTimeout(() => r(null), FRIST); })]).then((v) => v ?? null, () => null)
+  let t; const p = Promise.race([Promise.resolve().then(() => leser[name](opt)), new Promise((r) => { t = setTimeout(() => r(null), FRIST); })]).then((v) => v ?? null, (e) => (istVerboten(e) ? VERBOTEN : null))
     .then((v) => { clearTimeout(t); if (v == null && GELESEN.get(k) && GELESEN.get(k).p === p) GELESEN.delete(k); return v; });
   GELESEN.set(k, { um: uhr(), p });
   return p;
@@ -70,18 +74,19 @@ export async function belegeHausLesen(ort, { profil = null, heute = null, bauste
   const darf = (w) => LESER[w.id] && LESER[w.id].sicht.some((v) => rechte.includes(v)), brauche = H.wege.filter((w) => w.bleibt && darf(w));
   const namen = [...new Set(brauche.flatMap((w) => LESER[w.id].quellen))], q = Object.fromEntries(await Promise.all(namen.map(async (n) => [n, await einmal(n, { profil, heute }, leser, uhr)])));
   q.weeks = weeks;   // le Wochenplan que la ville a déjà lu : la Baustelle d'un Leistungsnachweis ou d'une photo y est
-  const gelesen = {}, keinRecht = [], ohneListe = [];
+  const gelesen = {}, keinRecht = [], ohneListe = [], nichtFrei = [];
   for (const w of H.wege) {
     if (!w.bleibt) continue;
     if (!LESER[w.id]) { ohneListe.push({ name: w.name, grund: OHNE_LISTE[w.id] || "die App führt darüber keine Liste" }); continue; }
     if (!darf(w)) { keinRecht.push(w.name); continue; }
+    if (LESER[w.id].quellen.some((n) => q[n] === VERBOTEN)) { nichtFrei.push(w.name); continue; }
     let l = null; if (LESER[w.id].quellen.every((n) => q[n] != null)) { try { l = LESER[w.id].stuecke(q); } catch { l = null; } }
     // une maison ne montre que ses pièces ; celles dont la Baustelle n'est pas lue sont dites, jamais attribuées ni tues
     if (l && baustelle) { const ohne = l.filter((s) => !s.bau).length; if (ohne) ohneListe.push({ name: w.name, grund: `bei ${ohne.toLocaleString("de-DE")} ist die Baustelle hier nicht gelesen` }); if (ohne && ohne === l.length) continue; l = l.filter((s) => gleich(s.bau, baustelle)); }
     gelesen[w.id] = l;
   }
   const geste = (w) => { const v = LESER[w.id] && LESER[w.id].sicht.find((x) => rechte.includes(x)), z = v ? ziel(v) : null; return z ? { id: "pruefen", name: w.prueft.length ? "Belege prüfen" : "Im Bildschirm ansehen", ziel: z } : null; };
-  return belegeModell({ wege: H.wege, gelesen, heute, geste, titel: H.name, keinRecht, ohneListe });
+  return belegeModell({ wege: H.wege, gelesen, heute, geste, titel: H.name, keinRecht, ohneListe, nichtFrei });
 }
 
 /**
@@ -94,8 +99,9 @@ export async function belegeFuerEinsatz({ profil = null, heute = null, weeks = n
   const alle = haus("alle").wege.filter((w) => w.stufen === "eza" && LESER[w.id]), wege = alle.filter((w) => LESER[w.id].sicht.some((v) => rechte.includes(v)));
   const namen = [...new Set(wege.flatMap((w) => LESER[w.id].quellen))], q = Object.fromEntries(await Promise.all(namen.map(async (n) => [n, await einmal(n, { profil, heute }, leser, uhr)])));
   q.weeks = weeks;
-  const zeilen = [], nichtGelesen = []; let ohneEinsatz = 0;
+  const zeilen = [], nichtGelesen = [], verboten = []; let ohneEinsatz = 0;
   for (const w of wege) {
+    if (LESER[w.id].quellen.some((n) => q[n] === VERBOTEN)) { verboten.push(w.name); continue; }
     let l = null; if (LESER[w.id].quellen.every((n) => q[n] != null)) { try { l = LESER[w.id].stuecke(q); } catch { l = null; } }
     if (!l) { nichtGelesen.push(w.name); continue; }
     for (const s of l) {
@@ -105,7 +111,7 @@ export async function belegeFuerEinsatz({ profil = null, heute = null, weeks = n
         zuordnung: s.zugeordnet === false ? null : { engagementId: s.bau, bestaetigt: true }, pruefung: s.angenommen === true ? true : s.geprueft ?? null, annahme: s.angenommen === true ? true : null } });
     }
   }
-  if (nichtGelesen.length === wege.length) return null;
+  if (nichtGelesen.length + verboten.length === wege.length) return null;
   zeilen.sort((a, b) => a.rang - b.rang || (a.rang === 2 ? b.am.localeCompare(a.am) : a.am.localeCompare(b.am)));
-  return { belege: zeilen.map((z) => z.b), nichtGelesen, keinRecht: alle.filter((w) => !wege.includes(w)).map((w) => w.name), ohneEinsatz };
+  return { belege: zeilen.map((z) => z.b), nichtGelesen, keinRecht: [...alle.filter((w) => !wege.includes(w)).map((w) => w.name), ...verboten], ohneEinsatz };
 }
