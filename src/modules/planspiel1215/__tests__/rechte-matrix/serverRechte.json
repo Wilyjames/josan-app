@@ -68,8 +68,8 @@
     },
     {
       "id": "selbst", "name": "Wie selbstständig", "recht": "selbstDarf", "clientProfile": ["chefin"],
-      "lesen": { "funktion": "zwilling_selbststaendigkeit_lesen", "datei": "20261222100000_perf_zwilling_satz_1221.sql", "zeile": 132, "text": "create or replace function public.zwilling_selbststaendigkeit_lesen()",
-                 "garde": { "zeile": 179, "text": "'darf', public.zwilling_selbst_darf(ich));   -- 650000 D1" }, "feld": "darf" },
+      "lesen": { "funktion": "zwilling_selbststaendigkeit_lesen", "datei": "20261222100000_perf_zwilling_satz_1221.sql", "zeile": 138, "text": "create or replace function public.zwilling_selbststaendigkeit_lesen()",
+                 "garde": { "zeile": 185, "text": "'darf', public.zwilling_selbst_darf(ich));   -- 650000 D1" }, "feld": "darf" },
       "rpc": [
         { "funktion": "zwilling_selbststaendigkeit_setzen", "datei": "20261219650000_selbst_recht_1219.sql", "zeile": 91,
           "text": "create or replace function public.zwilling_selbststaendigkeit_setzen(",
