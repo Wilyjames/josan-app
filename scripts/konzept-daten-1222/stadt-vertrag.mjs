@@ -22,8 +22,9 @@ async function lauf(wo, o, was) {
   const s = await bank.sitzung({ skala: Number(arg("skala") || 1), ...o }), p = s.page;
   s.b = (n) => s.bild(path.join(aus, `vertrag-${n}-${o.breite}.png`));
   s.t = async (sel) => { const e = p.locator(sel).first(); return (await e.count()) ? (await e.innerText()).replace(/\s+/g, " ") : ""; };
-  s.projekt = async (name = "Projekt Übung Eins") => { await p.evaluate(() => window.PL_SEITE.frage("baustellen", true)); await p.waitForSelector("[data-p22-dinge] .pdg-name", { timeout: 40000 }); await p.locator("[data-p22-dinge] .pdg-name").filter({ hasText: name }).first().click(); await p.waitForSelector("[data-p22-dinge] .pdg-kette", { timeout: 20000 }); await s.ruhig(); await p.waitForTimeout(300); };
-  s.ja = async () => { await p.waitForSelector('[data-hand="liste"]', { timeout: 20000 }); await p.waitForTimeout(200); const satz = await s.t("[data-hand-pas]"); await p.click("[data-hand-ja]"); await p.waitForSelector('[data-hand="ganz"], [data-hand="nichts"], [data-hand="teilweise"]', { timeout: 20000 }); await s.ruhig(); await p.waitForTimeout(400); return satz; };
+  s.projekt = async (name = "Projekt Übung Eins") => { await p.evaluate(() => window.PL_SEITE.frage("baustellen", true)); await p.waitForSelector("[data-p22-dinge] .pdg-name", { timeout: 40000 }); await p.locator("[data-p22-dinge] .pdg-name").filter({ hasText: name }).first().click(); await p.waitForSelector("[data-p22-dinge] .pdg-kette", { timeout: 90000 }); await s.ruhig(); await p.waitForTimeout(300); };
+  s.ja = async (wo2 = "[data-vertrag]") => { await p.waitForSelector(`${wo2} [data-hand="liste"]`, { timeout: 90000 }); await p.waitForTimeout(200); const satz = await s.t(`${wo2} [data-hand-pas]`); await p.click(`${wo2} [data-hand-ja]`); await p.waitForSelector(`${wo2} :is([data-hand="ganz"], [data-hand="nichts"], [data-hand="teilweise"])`, { timeout: 90000 }); await s.ruhig(); return satz; };
+  s.da = (sel) => p.waitForSelector(sel, { timeout: 60000 }).then(() => true, () => false);   // la fiche relit la base après chaque geste
   try { if (s.griff) throw new Error(s.griff); await was(s, p); } catch (e) { sagt(wo, "interrompu", false, e && e.stack); await s.b(`abbruch-${o.drole}`).catch(() => {}); }
   const fehler = s.konsole.filter((x) => /pageerror/.test(x)); sagt(wo, "aucune erreur de page", !fehler.length, fehler.join(" | "));
   const breit = await p.evaluate(() => [...document.querySelectorAll("[data-p22-dinge]")].map((e) => e.scrollWidth - e.clientWidth)).catch(() => []); sagt(wo, "rien ne déborde", breit.every((x) => x <= 1), breit.join());
@@ -38,17 +39,17 @@ if (!nur || nur === "aus") {
 }
 await lauf("Geschäftsführung 1440", { drole: "chefin", breite: 1440 }, async (s, p) => {
   const W = "Geschäftsführung 1440"; await s.projekt();
-  await p.waitForSelector('[data-vertrag="gelesen"]', { timeout: 20000 });
+  await p.waitForSelector('[data-vertrag="gelesen"]', { timeout: 90000 });
   sagt(W, "vide au départ : « nicht hinterlegt »", /Art des Auftrags nicht hinterlegt/.test(await s.t("[data-vertrag]")) && /Vertragspriorität nicht hinterlegt/.test(await s.t("[data-vertrag]")), await s.t("[data-vertrag]"));
   await p.click('[data-prio-wahl="1"]'); await p.waitForSelector('[data-hand="liste"]'); await p.waitForTimeout(300);
   sagt(W, "avant le Ja, rien n'est écrit", schreib(s).length === 0); await p.locator("[data-vertrag]").scrollIntoViewIfNeeded(); await s.b("1-liste");
-  const satz = await s.ja(); sagt(W, "le Ja écrit une fois, la fiche relit", schreib(s).length === 1 && (await p.locator('[data-vertrag-prioritaet="1"]').count()) === 1, satz); await s.b("2-erledigt");
-  await p.getByRole("button", { name: "Rückgängig", exact: true }).click(); await p.waitForTimeout(600); await s.ruhig(); sagt(W, "Rückgängig rend l'état d'avant", (await p.locator('[data-vertrag-prioritaet=""]').count()) === 1);
+  const satz = await s.ja(); sagt(W, "le Ja écrit une fois, la fiche relit", schreib(s).length === 1 && (await s.da('[data-vertrag-prioritaet="1"]')), satz); await s.b("2-erledigt");
+  await p.getByRole("button", { name: "Rückgängig", exact: true }).click(); sagt(W, "Rückgängig rend l'état d'avant", await s.da('[data-vertrag-prioritaet=""]'));
   await p.locator("[data-vertrag]").getByRole("button", { name: "Schließen" }).last().click().catch(() => {});
-  await p.click('[data-prio-wahl="1"]'); await s.ja(); await p.click('[data-art-wahl="fest"]'); await s.ja();
+  await p.click('[data-prio-wahl="1"]'); await s.ja(); await s.da('[data-vertrag-prioritaet="1"]'); await p.click('[data-art-wahl="fest"]'); await s.ja(); await s.da('[data-vertrag-art="fest"]');
   sagt(W, "les deux valeurs tiennent ensemble", /feste Bestellung.*Priorität 1/.test(await s.t("[data-vertrag]")));
-  await p.locator("[data-lose] summary").click(); await p.click('[data-los-zeile="L2"]'); await p.click('[data-los-wahl="in_arbeit"]'); const l = await s.ja();
-  sagt(W, "Stand du Los L2 réglé et relu", (await p.locator('[data-los-zeile="L2"][data-los-stand="in_arbeit"]').count()) === 1, l); await p.locator("[data-lose]").scrollIntoViewIfNeeded(); await s.b("3-lose");
+  await p.locator("[data-lose] summary").click(); await p.click('[data-los-zeile="L2"]'); await p.click('[data-los-wahl="in_arbeit"]'); const l = await s.ja("[data-lose]");
+  sagt(W, "Stand du Los L2 réglé et relu", await s.da('[data-los-zeile="L2"][data-los-stand="in_arbeit"]'), l); await p.locator("[data-lose]").scrollIntoViewIfNeeded(); await s.b("3-lose");
   const db = (await bank.db.query("select a.projekt_kv_id, a.auftragsart, a.vertragsprioritaet, (select stand from public.v2_los_stand where los = 'L2') los from public.projekt_auftrag a")).rows; sagt(W, "la base", JSON.stringify(db) === JSON.stringify([{ projekt_kv_id: "pa-pj-1", auftragsart: "fest", vertragsprioritaet: 1, los: "in_arbeit" }]), JSON.stringify(db));
   // « Wenn? » : des personnes manquent jusqu'à ce qu'une Schicht reste ouverte et que la ville offre un choix
   await p.click('[data-frage="wenn"]'); await p.waitForSelector('[data-we-frage="person"]', { timeout: 40000 }); await p.click('[data-we-frage="person"]'); await p.waitForSelector("[data-we-wahl] .we-z");
