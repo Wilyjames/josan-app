@@ -73,7 +73,12 @@ if (!nur || nur === "klein") {
 async function auftrag(breite) {
   const W = `Neuer Auftrag ${breite}`;
   await lauf(W, { drole: "chefin", breite }, async (s, p) => {
-    const nah = () => s.rufe.filter(([m, q]) => m !== "GET" && m !== "HEAD" && m !== "OPTIONS" && !/\/rpc\/|\/auth\//.test(q)), vorher = nah().length;
+    // l'app écrit d'elle-même ses propres traces (lecture des comptes, présence, réglages d'écran) : chaque écriture pendant l'exercice est nommée
+    // écriture = toute requête hors GET sur une table, ou une porte /rpc/ dont le nom écrit ; le pouls du Kompass (l'app l'envoie toute seule, exercice ou non) est nommé à part
+    const POULS = /\/rpc\/(zwilling_fakten_melden|zwilling_messung_[a-z_]+)$/, SCHREIBT = /\/rpc\/[a-z0-9_]*(setzen|schreiben|speichern|anhaengen|anlegen|aendern|loeschen|entfernen|senden|buchen|melden|merken|uebernehmen|entscheiden|erledigen|zuordnen|belegen|freigeben|stornieren)/;
+    const LESEN = (x) => POULS.test(x.pfad) || (/admin-accounts/.test(x.pfad) && /"action":"list"/.test(x.body)) || (/\/rpc\//.test(x.pfad) && !SCHREIBT.test(x.pfad));
+    await p.waitForTimeout(30000); await s.ruhig(20000);   // les automates de l'app au démarrage (ex. Mahnung d'un Tankbeleg) finissent d'abord
+    const nah = () => s.schreiben.filter((x) => !LESEN(x)), vorher = nah().length;
     await p.evaluate(() => window.PL_SEITE.frage("ueberblick", true)); const auf = (k) => p.evaluate((x) => { const d = document.querySelector(`[data-k10-auf="${x}"]`); if (d && !d.open) d.open = true; }, k);
     await p.waitForSelector('[data-k10-auf="e:auftrag"]'); await auf("e:auftrag"); await p.waitForSelector('[data-k10-tat="a:rechnen"]');
     const mehr = p.locator('[data-k10-tat^="a:mehr:"]').first(); for (let i = 0; i < 4; i += 1) await mehr.click();   // plus de monde que l'entreprise n'en a de libre ce jour-là
@@ -81,9 +86,9 @@ async function auftrag(breite) {
     await p.waitForSelector('[data-k10-weg="b"]', { timeout: 240000 }); const a = await s.t('[data-k10-weg="a"]'), b = await s.t('[data-k10-weg="b"]');
     sagt(W, `le ${wann} : A garde l'équipe, B garde la date`, /Team behalten/.test(a) && /Termin behalten/.test(b)); sagt(W, "A", /Kleinste Änderung/.test(a), a); sagt(W, "B : première contrainte et plus petit changement", /Kleinste Änderung/.test(b), b);
     sagt(W, "Art et Priorität dites, rien d'enregistré", /Art: angefragt\. Priorität 2.*nichts wird gespeichert/.test(await s.t("[data-k10]")));
-    await p.evaluate(() => document.querySelector('[data-k10-weg="a"]').scrollIntoView({ block: "start" })); await p.waitForTimeout(300); await s.b("5-zwei-wege");
+    await p.evaluate(() => document.querySelector('[data-k10-weg="a"]').scrollIntoView({ block: "start" })); await p.waitForTimeout(300); await s.b("5-zwei-wege"); await p.locator('[data-k10-weg="a"]').first().screenshot({ path: path.join(aus, `weg-a-${breite}.png`) }).catch(() => {}); await p.locator('[data-k10-weg="b"]').first().screenshot({ path: path.join(aus, `weg-b-${breite}.png`) }).catch(() => {});
     const breit = await p.evaluate(() => [...document.querySelectorAll("[data-k10]")].map((e) => e.scrollWidth - e.clientWidth)); sagt(W, "le bloc ne déborde pas", breit.every((x) => x <= 1), breit.join());
-    sagt(W, "aucune écriture pendant l'exercice", nah().length === vorher, nah().slice(vorher).map((x) => x.slice(0, 2).join(" ")).join(", "));
+    const neu = nah().slice(vorher); sagt(W, "aucune écriture pendant l'exercice", !neu.length, neu.map((x) => `${x.methode} ${x.pfad} ${x.body.slice(0, 160)}`).join(" | "));
   });
 }
 // AU-6.8 : la même possibilité refusée deux fois avec un motif ; la troisième fois, dans une session neuve, la ville le dit avec la situation d'alors
