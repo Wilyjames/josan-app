@@ -235,7 +235,8 @@ function VierZahlen({ graph, schichten }) {
 
 function Ersatz({ e, k, auf = false }) {
   const ort = useRef(null);
-  useEffect(() => { const x = ort.current; if (!auf || !x) return; if (x.tagName === "DETAILS") x.open = true; x.scrollIntoView({ block: "start" }); const h = x.querySelector("button, summary"); if (h) h.focus({ preventScroll: true }); }, [auf]);
+  useEffect(() => { const x = ort.current; if (!auf || !x) return; if (x.tagName === "DETAILS") x.open = true; const rolle = x.closest(".pl-blatt-i"); if (rolle) rolle.scrollTop += x.getBoundingClientRect().top - rolle.getBoundingClientRect().top; else x.scrollIntoView({ block: "nearest" });   // seulement le panneau, jamais la page
+    const h = x.querySelector("button, summary"); if (h) h.focus({ preventScroll: true }); }, [auf]);
   // le geste est figé au moment du choix : après le Ja le poste porte déjà la nouvelle personne, le résultat et « Rückgängig » restent à l'écran
   const [geste, setGeste] = useState(null), wer = geste && geste.wer, aktionen = geste && geste.aktionen;
   const tippen = (p) => { const a = e.hand && ersatzAktion(e.hand, p); if (!a) { k.waehlen(`person:${p.person}`); return; } setGeste(wer && wer.person === p.person ? null : { wer: p, aktionen: [a] }); };   // sans case dans le plan : la personne se montre seulement

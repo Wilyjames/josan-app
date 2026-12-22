@@ -50,7 +50,8 @@ export function motorStand(daten, montag, abgelegt = appStand() || appStandSelbs
 
 const MERK = new WeakMap();   // une lecture du Leitstand → { schluessel, p } : le même graphe pour tous les panneaux
 let OHNE = null;
-export const WARTEN_MS = 800;
+export const WARTEN_MS = 800, WARTEN_NEU_MS = 12000;   // la première carte paraît vite ; une carte complète n'est remplacée que par une carte complète
+let GANZ = null;   // « montag|profil » de la dernière carte complète
 const TEIL_WORT = { lauf: "Bedarf und Ersatz", nachtraege: "Nachträge", vorgaenge: "Abläufe", zusagen: "Antworten" }, HOERER = new Set();
 /** Réveillé quand un morceau lent est arrivé après coup ; → fonction pour se retirer. */
 export function dingeSpaeter(f) { HOERER.add(f); return () => HOERER.delete(f); }
@@ -76,11 +77,12 @@ export function dingeLaden({ app = {}, stand: stand0 = null, profil = null, mont
     const da = {}, bauen = () => graphBauen({ ...weltAusApp({ daten, lauf: da.lauf ?? null, app: s || abgelegt, stand, nachtraege: da.nachtraege ?? null, vorgaenge: da.vorgaenge ?? null, zusagen: da.zusagen ?? null }, { jetzt, heute, montag, profil }), unterwegs: Object.keys(teile).filter((k) => teile[k] && !(k in da)).map((k) => TEIL_WORT[k]) });
     const lauft = Object.entries(teile).filter(([, f]) => f).map(([k, f]) => sicher(f).then((v) => { da[k] = v; })), alle = Promise.all(lauft);
     // un morceau lent ne retient pas la carte : elle paraît sans lui (« nicht gelesen ») et se complète quand il arrive
-    let uhr; const warten = new Promise((ok) => { uhr = setTimeout(ok, porten.warten ?? WARTEN_MS, "spaet"); });
+    let uhr; const warten = new Promise((ok) => { uhr = setTimeout(ok, porten.warten ?? (GANZ === `${montag}|${profil}` ? WARTEN_NEU_MS : WARTEN_MS), "spaet"); });
     const wie = await Promise.race([alle, warten]); clearTimeout(uhr);
+    if (wie !== "spaet") GANZ = s ? `${montag}|${profil}` : GANZ;
     if (wie === "spaet") {
       const fehlt = Object.keys(teile).filter((k) => teile[k] && !(k in da)), namen = Object.keys(teile).filter((k) => teile[k]);
-      const nachtragen = () => { if ((daten ? MERK.get(daten) : OHNE) !== eintrag) return; const g = bauen(); eintrag.p = Promise.resolve(g); for (const f of [...HOERER]) { try { f(g); } catch (e) { console.error(e); } } };
+      const nachtragen = () => { if ((daten ? MERK.get(daten) : OHNE) !== eintrag) return; const g = bauen(); if (!g.welt.unterwegs.length) GANZ = `${montag}|${profil}`; eintrag.p = Promise.resolve(g); for (const f of [...HOERER]) { try { f(g); } catch (e) { console.error(e); } } };
       for (const k of fehlt) lauft[namen.indexOf(k)].then(nachtragen).catch((e) => { console.error(e); });
     }
     return bauen();
