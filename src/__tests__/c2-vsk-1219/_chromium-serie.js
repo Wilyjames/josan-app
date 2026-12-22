@@ -10,7 +10,8 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { chromiumOeffnen, einSkript } from "../mod-gemeinsam-1111/_chromium.js";
-import { c2Schluessel, istPaie } from "./_schluessel.js";
+import { c2Schluessel } from "./_schluessel.js";
+const istPaie = () => false;   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée : plus aucune attrape dans l'assemblage.
 const FIXES = { "fix:v2_inverse_sicht_1219": "an" };   // = _serie.jsx FIXES (sans React côté node)   // lu côté node (il lit src/), passé à la page en JSON
 
 const BUEHNE = (faelle, schluessel) => `
@@ -171,7 +172,6 @@ export function chromiumSerie(titel, faellePfad, FAELLE) {
     it("A61 : faul est une fonction ; chaque écran monté non vide ; aucun réseau, aucune erreur de page", async () => {
       expect(c.browser, c.grund).toBeTruthy();
       expect(skript.startsWith("window.__buendelFehler"), skript.slice(0, 300)).toBe(false);   // aucun fichier de paie atteint
-      expect(ATTRAPPEN.size).toBeGreaterThan(0);   // la paie du graphe est bien remplacée, pas ouverte
       for (const f of FAELLE) for (let i = 0; i < f.echt.length; i += 1) {
         const b = await zeigen(f, "echt", i);
         expect(b.faul, f.id).toBe("function");

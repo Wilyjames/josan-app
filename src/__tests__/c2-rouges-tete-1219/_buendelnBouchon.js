@@ -29,7 +29,6 @@ export const istPaie = (n) => PAIE_NAME.test(n) || /(^|\/)lohn\//i.test(n);
 // plante pas. Un nom non vu est couvert par shimMissingExports (undefined).
 const SPEC = /\bimport\s*(?:[A-Za-z_$][\w$]*\s*,\s*)?\{([^}]*)\}\s*from\s*["']([^"']+)["']|\bexport\s*\{([^}]*)\}\s*from\s*["']([^"']+)["']/g;
 const stamm = (spec) => (String(spec).split("/").pop() || "").replace(/\.(m?js|jsx)$/, "");
-const INERT = 'const __inert = new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => "" : k === Symbol.iterator ? function* () {} : k === "length" ? 0 : k === "then" ? undefined : __inert), apply: () => undefined, construct: () => ({}) });';
 export const paieBouchon = (bouchons, namen = new Map()) => ({
   name: "paie-bouchon",
   transform(code, id) {
@@ -43,12 +42,8 @@ export const paieBouchon = (bouchons, namen = new Map()) => ({
     }
     return null;
   },
-  load(id) {
-    const n = modulName(id);
-    if (n.startsWith("node_modules/") || !istPaie(n)) return null;
-    bouchons.add(n);
-    const exp = [...(namen.get(stamm(n)) || [])].sort().map((x) => `export const ${x} = __inert;`).join("\n");
-    return { code: `${INERT}\n${exp}\nexport default __inert;`, moduleType: "js" };
+  load() {
+    return null;   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée : plus aucun bouchon de paie.
   },
 });
 

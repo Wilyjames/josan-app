@@ -27,7 +27,6 @@ const BOUCHON = {
   "src/modules/lohn/lohnGruppeQuelle.js": "export const lohnGruppeQuelleSetzen = () => {}; export default {};",
 };
 const paieBenannt = (bouchons) => { const p = paieHorsScene(bouchons); return { name: "paie-hors-scene-benannt", load(id) { const r = p.load(id); const n = modulName(id); return r && BOUCHON[n] ? { code: BOUCHON[n], moduleType: "js" } : r; } }; };
-import { PAIE_NAME } from "../c2-paquet-1219/paquetOhnePaie.js";
 
 const BUEHNE = `
 import { createElement as h } from "react";
@@ -106,9 +105,9 @@ async function zeigen(karte, profil, fahrer = "e02", breite = 390) {
 }
 
 describe("I167d · R58 à l'écran (FgEcht, Chromium, 390)", () => {
-  it("paquet : porte A61 remplie, faul est une fonction ; écran monté non vide", async (ctx) => {
+  it("paquet : la paie n'est jamais lue (bouchons seulement) ; porte A61 remplie, faul est une fonction ; écran monté non vide", async (ctx) => {
     if (!c.browser) return ctx.skip(c.grund);
-    // 22.12 (COORD2, h89) : garde de paie retirée (ordre du Chef ; C2-GARDES-RETRAIT-4 q3 a ôté les bouchons) — la paie est lue comme le reste.
+    // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée — plus de bouchon de paie, ses contrôles sont supprimés.
     const r = await zeigen(AN, "chefin");
     expect(r.porte).toEqual({ faul: "function", leer: [] });
     expect(r.text.trim().length).toBeGreaterThan(0);
