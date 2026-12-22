@@ -34,9 +34,16 @@ for (const [id, st, a, k, f] of [[kat[0], 2, 14, 1, 0], [kat[1], 4, 12, 1, 2], [
 const paie = (await q("select public.netz_zwilling_verlauf_roh(28, null) r"))[0].r.paie; soll("aucune trace inventée n'est prise pour de la paie", paie.aktionen === 0, paie);
 const stufe = async () => (await q("select stufe from public.zwilling_autonomie where katalog_id = $1", [kat[0]]))[0].stufe;
 
-async function oeffnen(s, id) { await s.page.evaluate((x) => { const el = document.querySelector(`.ps1215 [data-o="${CSS.escape(x)}"]`); if (el) el.scrollIntoView({ block: "center" }); }, id); return s.klick(id); }
+async function oeffnen(s, id) { if (s.page.viewportSize().width > 414) await s.page.evaluate((x) => { const el = document.querySelector(`.ps1215 [data-o="${CSS.escape(x)}"]`); if (el) el.scrollIntoView({ block: "center" }); }, id); return s.klick(id); }
 async function hinein(s, id) {   // clic dans la ville ; le lieu peut être replié dans un quartier : alors par la même porte que le clic (PL.waehle / PL_SEITE.innen)
-  const r = await oeffnen(s, id); await s.page.waitForTimeout(600);
+  let r = null;
+  // la ville se redessine quand ses données arrivent : le clic peut tomber sur la maison voisine. On regarde QUEL lieu s'est ouvert, on ressort, on recommence (dit dans le résultat)
+  for (let i = 1; i <= 4; i += 1) {
+    r = await oeffnen(s, id); if (r !== true) break;
+    if (!(await s.page.waitForSelector(".pli", { timeout: 8000 }).then(() => true, () => false))) break;
+    const auf = await s.page.evaluate(() => { const x = window.PL_APP && window.PL_APP._innenSchicht; return x ? x.props.start : null; }); if (auf === id) return i === 1 ? "clic" : `clic (essai ${i})`;
+    await s.page.locator(".pli button").first().click(); await s.page.waitForTimeout(400);
+  }
   if (!(await s.page.$(".pli"))) { const wie = await s.page.evaluate((x) => { const S = window.PL_SEITE, P = window.PL; if (S && typeof S.innen === "function") { S.innen(x); return "PL_SEITE.innen"; } if (P && typeof P.waehle === "function") { P.waehle(x); return "PL.waehle"; } return "aucune porte"; }, id); await s.page.waitForTimeout(600); return `${r} → ${wie}`; }
   return "clic";
 }
@@ -65,6 +72,7 @@ try {
   }
   for (const breite of [1440, 390]) {   // la rue : un vrai clic dans la ville, puis dans la maison
     const s = await bank.sitzung({ drole: "chefin", breite, skala: breite === 390 ? 2 : 1 }), p = s.page, wie = await hinein(s, "org.haende"); const da = await p.waitForSelector('[data-haus="ap.netz"]', { timeout: 20000 }).then(() => true, () => false); await s.ruhig(8000);
+    soll(`${breite} : les Hände s'ouvrent par un vrai ${breite === 390 ? "toucher" : "clic"} sur la carte`, /^clic/.test(wie), wie);
     soll(`${breite} : la rue des huit maisons`, da && (await p.locator("[data-haus]").count()) === 8, wie); if (!da) { await s.zu(); continue; }
     await p.locator(".va-strasse").scrollIntoViewIfNeeded(); if (AUS) await s.bild(`${AUS}/app-strasse-${breite}.png`); soll(`${breite} : la maison Netz dit ses traces`, /4 ausgeführt/.test(await p.textContent('[data-haus="ap.netz"]')), await p.textContent('[data-haus="ap.netz"]'));
     await p.click('[data-haus="ap.netz"]'); await p.waitForTimeout(500); soll(`${breite} : un clic entre chez l'autopilote du Netz`, (await p.textContent(".va h3")) === "Autopilot Netz" && /4 Aktionen/.test(await p.textContent(".va h2")), await p.textContent(".va h3")); if (AUS) await s.bild(`${AUS}/app-strasse-netz-${breite}.png`);

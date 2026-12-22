@@ -7,11 +7,12 @@ import { mehrzahl } from "../motor/_form.js";
 export const ARTEN = Object.freeze([{ k: "getan", name: "ausgeführt" }, { k: "korrigiert", name: "von Menschen korrigiert" }, { k: "fehler", name: "nicht gelungen" }]);
 export const tagText = (t) => `${t.text}: ${ARTEN.map((a) => `${t[a.k]} ${a.name}`).join(", ")}`;
 
-export function TageBild({ tage, tag, onTag }) {
+export function TageBild({ tage, teil = false, tag, onTag }) {
   const [zeig, setZeig] = useState(null), roll = useRef(null);
   useEffect(() => { const r = roll.current; if (r) r.scrollLeft = r.scrollWidth; }, []);
   if (!tage) return <p className="va-leise">{`${tt("Die letzten 28 Tage")}: ${tt("nicht gelesen")}.`}</p>;
   const summe = (t) => t.getan + t.korrigiert + t.fehler, max = Math.max(1, ...tage.map(summe)), s = ARTEN.map((a) => tage.reduce((n, t) => n + t[a.k], 0));
+  if (teil && !tage.some(summe)) return <p className="va-leise">{`${tt("Die letzten 28 Tage")}: ${tt("nicht gelesen")}.`}</p>;
   const da = tage.find((t) => t.tag === (zeig || tag));
   return (
     <figure className="va-tage">
@@ -22,6 +23,7 @@ export function TageBild({ tage, tag, onTag }) {
           <span className="va-stapel" aria-hidden="true">{[...ARTEN].reverse().map((a) => (t[a.k] ? <i key={a.k} data-art={a.k} style={{ height: `${(t[a.k] / max) * 100}%` }} /> : null))}</span>
           <small aria-hidden="true">{t.tag.slice(8)}</small></button>)}
       </div></div>
+      {teil ? <p className="va-leise">{tt("Nur zum Teil gelesen: Es können mehr Aktionen sein.")}</p> : null}
       <p className="va-tag" role="status">{da ? tagText(da) : `${tt("Höchster Tag")}: ${mehrzahl(max === 1 && !tage.some(summe) ? 0 : max, "Aktion", "Aktionen")}. ${tt("Tippe auf einen Tag.")}`}{tag ? <button type="button" className="va-alle" onClick={() => onTag(null)}>{tt("Alle 28 Tage")}</button> : null}</p>
       <details className="va-tabelle"><summary>{tt("Als Tabelle")}</summary><table><thead><tr><th>{tt("Tag")}</th>{ARTEN.map((a) => <th key={a.k}>{tt(a.name)}</th>)}</tr></thead>
         <tbody>{tage.filter(summe).reverse().map((t) => <tr key={t.tag}><td>{t.text}</td>{ARTEN.map((a) => <td key={a.k}>{t[a.k]}</td>)}</tr>)}</tbody></table></details>

@@ -65,7 +65,7 @@ export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = n
         <div aria-live="polite">{meldung ? <p className="va-meldung" data-fehler={meldung.fehler ? "" : undefined}><span>{meldung.text}</span>
           {meldung.zurueck ? <button type="button" className="va-knopf" data-geste="autopilot-zurueck" disabled={laeuft} onClick={() => stelle({ ...meldung.zurueck, grund: "Rückgängig", zurueck: true })}>{tt("Rückgängig")}</button> : null}</p> : null}</div>
         {strasse ? <Strasse m={strasse} onHaus={gehe} /> : null}
-        <TageBild key={ort.ort} tage={m.tage} tag={tag} onTag={setTag} />
+        <TageBild key={ort.ort} tage={m.tage} teil={m.teil} tag={tag} onTag={setTag} />
         <Ansicht1222 key={`a:${ort.ort}`} innen={innen} leiste={false} ficheZusatz={ficheZusatz} onZiel={onZiel} thema="dunkel" />
         {treppe ? <Treppe key={`t:${ort.ort}`} m={treppe} /> : null}
       </>}
