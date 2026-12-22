@@ -5,7 +5,7 @@
 //  Un id que l'app ne connaît pas (Kennzeichen au lieu d'un véhicule, demande sans son numéro) → [] : aucun bouton qui échouerait.
 // ============================================================
 import { txt, tagIso } from "./form.js";
-import { zeilenVon } from "./ausWenn.js";
+import { zeilenVon } from "./zeilen.js";
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 /** « 2026-W52 » → le lundi (JJJJ-MM-TT) ; "" : pas une semaine. */

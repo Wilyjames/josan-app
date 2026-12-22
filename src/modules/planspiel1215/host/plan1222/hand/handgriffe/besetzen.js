@@ -49,7 +49,8 @@ export const besetzen = {
     const [m, woche] = await Promise.all([p.plan(), p.woche(w.weekTag)]);
     if (!woche) return null;
     const l = m.lage(woche, ort(w));
-    return l ? { person: l.abwesender, funktion: l.funktion, datum: tagIso(woche.monday, w.tag), baustelle: titelVon(woche, w), ...(await schonNein(w, l, p, woche)) } : { person: "", funktion: "", datum: "", baustelle: "" };
+    // `abwesender` : le même nom que « Ersatz einsetzen » (la base de « Wenn? », wennEinsHand1222.js) ; `person` : l'ancien nom
+    return l ? { person: l.abwesender, abwesender: l.abwesender, funktion: l.funktion, datum: tagIso(woche.monday, w.tag), baustelle: titelVon(woche, w), ...(await schonNein(w, l, p, woche)) } : { person: "", abwesender: "", funktion: "", datum: "", baustelle: "" };
   },
   pruefen(w, l, p) {
     if (!l.datum) return { schirm: "Diese Zeile gibt es im Wochenplan nicht. Neue Zeilen legst du dort an." };

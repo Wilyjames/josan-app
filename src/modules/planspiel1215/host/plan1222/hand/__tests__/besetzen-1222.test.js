@@ -47,6 +47,10 @@ describe("Person einplanen", () => {
     expect(erg.schritte[0].stand).toBe("nicht_bestaetigt"); expect(erg.stand).toBe("teilweise"); expect(erg.satz).toContain("Bitte prüfen");
     const y = welt({}, { abwesender: "" }), frei = ohneStatt(); y.welt.stumm = true; expect((await los(y, frei)).erg.schritte[0].stand).toBe("nicht_bestaetigt");
   });
+  it("la base de « Wenn? » (abwesender) : même personne → bereit ; une autre → geändert", async () => {
+    const x = welt(), a = { id: "1", art: "plan.besetzen", werte: statt }, st = async (basis) => (await handPlan([{ ...a, basis }], { porten: x.p, simuliertAm: "2026-12-22T07:00:00Z" })).schritte[0].stand;
+    expect(await st({ abwesender: "Anton Beispiel" })).toBe("bereit"); expect(await st({ person: "Anton Beispiel" })).toBe("bereit"); expect(await st({ abwesender: "Wer Anders" })).toBe("veraltet");
+  });
   it("déjà prise ce jour-là : dit dès la liste ; pas si une étape d'avant la libère", async () => {
     const x = welt(); x.welt.schonDa = true; const a = { id: "1", art: "plan.besetzen", werte: { weekTag: "KW52", block: 0, tag: 1, pi: 0, name: "Berta Muster", maId: "m2", statt: "Anton Beispiel" } };
     const allein = await handPlan([a], { porten: x.p }); expect(allein.schritte[0].stand).not.toBe("bereit"); expect(JSON.stringify(allein.schritte[0])).toContain("schon eingeplant");
