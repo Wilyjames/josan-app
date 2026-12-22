@@ -10,7 +10,7 @@
 // ============================================================
 import { durchsuchen } from "../../../../v2/ziel/loeser.js";
 
-export const V = Object.freeze({ GESCH: 0, VERLOREN: 1, UMPLAN: 2, BEDINGT: 3, BETT_SUCHEN: 4, BETT_FREI: 5, FZ: 6, WEG_UNGELESEN: 7, WEG: 8 });
+export const V = Object.freeze({ GESCH: 0, VERLOREN: 1, BEDINGT: 2, UMPLAN: 3, BETT_SUCHEN: 4, BETT_FREI: 5, FZ: 6, WEG_UNGELESEN: 7, WEG: 8 });
 export const NULL_V = Object.freeze(Array(9).fill(0));
 export const plus = (a, b) => a.map((x, i) => x + b[i]);
 /** < 0 : a est meilleur. */
@@ -28,6 +28,7 @@ const LEER = Object.freeze({ leer: true });
  * @param o.woche    (personId, einheiten[]) → bool             la limite de la semaine tient-elle encore ?
  * @param o.betten   (Map einheitId → nombre de lits à prendre) → { suchen, frei, unsicher: Set(einheitId) }
  * @param o.bettKap  (einheit) → { gruppe, frei } | null         capacité de sa nuit et de son lieu (borne)
+ * @param o.bettenMax (nombre | null)                           au plus tant de lits à chercher
  * @param o.fahrzeuge (Map einheit → [personId], Set einheitId déjà à confirmer) → { je: Map einheitId → wahl | null } ; null = aucun véhicule → Schicht perdue
  * @param o.fahrzeugMoeglich (einheit, [personId]) → bool        sans les autres Schichten
  * @param o.fahrzeugMin (einheit, [personId] | null) → { wechsel 0|1, sicher }   le moins cher SANS les autres Schichten (null : toute équipe)
@@ -222,6 +223,7 @@ export function besteK(einheiten, o) {
       fertig.set(e.id, cs);
     }
     const b = brauchtBett.size && o.betten ? o.betten(brauchtBett) : { suchen: 0, je: new Map() };
+    if (o.bettenMax != null && b.suchen > o.bettenMax) return;          // le plafond de l'appelant : cette combinaison coûte trop de lits
     if (b.suchen) { v = [...v]; v[V.BETT_SUCHEN] += b.suchen; v[V.BETT_FREI] -= b.suchen; }
     // deux options sont différentes si elles n'emploient pas les mêmes personnes (sans poste ouvert : pas le même véhicule)
     const sig = ebenen.length ? E.map((e) => { const cs = fertig.get(e.id); return cs ? e.posten.map((p, i) => `${p.funktion}:${cs[i].id}`).sort().join("+") : "-"; }).join("|") : "";
@@ -280,7 +282,7 @@ export function besteK(einheiten, o) {
       if (lits.size) { const n = bettenFehlen(ei, pi !== 0); if (n) { u = [...u]; u[V.BETT_SUCHEN] += n; u[V.BETT_FREI] -= n; if (vergleich(u, w) >= 0) return true; } }
       if (pi === 0 && zugleich.length) {
         const x = knappheit(ei);
-        if (x > 0) { u = [...u]; u[V.VERLOREN] += x; for (let j = V.UMPLAN; j < u.length; j += 1) u[j] = -Infinity; if (vergleich(u, w) >= 0) return true; }
+        if (x > 0) { u = [...u]; u[V.VERLOREN] += x; for (let j = V.VERLOREN + 1; j < u.length; j += 1) u[j] = -Infinity; if (vergleich(u, w) >= 0) return true; }
       }
       return false;
     },

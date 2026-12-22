@@ -34,6 +34,7 @@
 //          huellen = null,           { [baustelle]: { restMinuten, quelle } } : le reste de l'enveloppe LV
 //          regeln = {},              { wocheMaxMinuten = 3600, pendelnMaxMinuten = 180 }  (repos : welt.personal.regeln)
 //          nebenwirkungen = true,   false : sans chercher ce que l’option coûte ailleurs (rapide ; schwach.js)
+//          bettenMax = null,        au plus tant de lits à chercher, tout compris (un plafond ; null : aucun)
 //          grenzeKnoten = 50000 }   au-delà : suche.vollstaendig = false, jamais une fausse certitude
 //
 //  → { schreibt: false, kopie: true,
@@ -46,17 +47,19 @@
 //                   besetzung: [{ platz, funktion, personId, neu, sicher, gruende: [{ code, text }],
 //                                 fahrt:      { art: "teamfahrzeug"|"fahrgemeinschaft"|"eigene_anreise"|"nicht_gelesen", minuten, km, ankunft, gruppeId, text },
 //                                 unterkunft: { art: "belegt"|"frei"|"suchen"|"nicht_noetig"|"nicht_gelesen", hausId, naechte, text } }],
-//                   fahrzeug: { fahrzeugId, fahrerId, art: "bleibt"|"uebergabe"|"neu"|"nicht_gelesen", sicher, text } | null }],
+//                   fahrzeug: { fahrzeugId, fahrerId, art: "bleibt"|"uebergabe"|"neu"|"nicht_gelesen", sicher, text } | null,
+//                   umgeplant (une Schicht non confirmée réarrangée), verlaesst: [personId] (qui la quitte) }],
 //          nebenwirkungen: [{ art, text, minuten?, engagementIds, personIds }],
 //          warum: [{ code, text }] }],
 //      kandidaten: [{ engagementId, platz, funktion, personId, stand: "gewaehlt"|"moeglich"|"ausgeschlossen", optionen: [rang],
 //                     gruende: [{ code, text }] }],                             TOUS les candidats, avec leur raison
 //      fahrzeuge:  [{ engagementId, fahrzeugId, stand, optionen, gruende }],
 //      offen:      [{ engagementId, baustelle, minuten, gruende }],             ce qu'aucune option ne sauve, et pourquoi
-//      nichtGelesen: [source], suche: { vollstaendig, knoten } }
+//      nichtGelesen: [source], suche: { vollstaendig, knoten, grenze } }   vollstaendig false : « beste geprüfte Möglichkeit », avec la limite
 //  `kosten` (par option) : le vecteur des critères, dans l'ordre de KRITERIEN. La comparaison avec une recherche exhaustive est au banc.
-//  Ordre des options, critère après critère (KRITERIEN) : heures protégées perdues, heures perdues, Schichten réarrangées,
-//  heures encore à confirmer, lits à chercher, lits libres à réserver, véhicules à remettre, trajets non lus, minutes de trajet.
+//  Ordre des options, critère après critère (KRITERIEN ; audit du Chef 22.12, §6 point 6 : obligations, minutes nettes, risque restant, puis le
+//  reste) : heures protégées perdues, heures perdues, heures encore à confirmer, Schichten réarrangées,
+//  lits à chercher, lits libres à réserver, véhicules à remettre, trajets non lus, minutes de trajet.
 //  Les textes ne portent JAMAIS un nom ni un id : la personne est dans `personId`, l'écran applique sa règle des noms.
 //  Les minutes sont partout SANS la Pause (lib/pauseRegel.js), comme SIMKERN et la chaîne de la semaine.
 //  Pour jouer une option dans la copie : `optionAnwenden(welt, stoerung, option)` → un nouveau `welt` pour gesamtPruefen.
@@ -76,8 +79,8 @@ export const OPTIMUM_VERTRAG = 1;
 export const KRITERIEN = Object.freeze([
   { key: "geschuetztVerloren", text: "verlorene Stunden auf geschützten Schichten" },
   { key: "verloren", text: "verlorene Stunden" },
-  { key: "umplanungen", text: "umgeplante Einteilungen" },
   { key: "bedingt", text: "Stunden, die noch zu bestätigen sind" },
+  { key: "umplanungen", text: "umgeplante Einteilungen" },
   { key: "bettSuchen", text: "Nächte ohne Bett" },
   { key: "bettFrei", text: "Betten, die zu belegen sind" },
   { key: "fahrzeugWechsel", text: "Fahrzeuge, die zu übergeben sind" },

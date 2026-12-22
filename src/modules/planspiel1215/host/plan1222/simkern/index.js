@@ -162,7 +162,7 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
     woche: nach.map(wocheZeile), ohneOption: optionen.length ? null : ohneOption(K, summe, schichten, weg),
     alarm: unfall ? { text: "Arbeitsunfall: die Geschäftsführung wird sofort informiert.", profil: "chefin" } : null,
     marken: markenBauen(kette, bedingungen, profile), summe: { minuten: summe, stunden: Math.round((summe / 60) * 100) / 100, text: vorzeichen(summe) },
-    nichtGelesen: [...new Set([...(alt.mehrdeutig.size ? [`${alt.mehrdeutig.size} ${alt.mehrdeutig.size === 1 ? "Name im Wochenplan ist" : "Namen im Wochenplan sind"} nicht eindeutig`] : []), ...alt.nichtGelesen, ...K.nichtGelesen])].sort(), suche: { vollstaendig: K.suche.vollstaendig, knoten: K.suche.knoten },
+    nichtGelesen: [...new Set([...(alt.mehrdeutig.size ? [`${alt.mehrdeutig.size} ${alt.mehrdeutig.size === 1 ? "Name im Wochenplan ist" : "Namen im Wochenplan sind"} nicht eindeutig`] : []), ...alt.nichtGelesen, ...K.nichtGelesen])].sort(), suche: { vollstaendig: K.suche.vollstaendig, knoten: K.suche.knoten, grenze: K.suche.grenze },
   };
 }
 

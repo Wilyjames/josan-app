@@ -42,10 +42,10 @@ describe("P3, M.1, M.5 sur la même semaine", () => {
   });
   it("les buts : la semaine d'abord, puis la Baustelle qui ne tient pas ; le chemin est rendu", () => {
     const e = E(krank), z = zieleVon(e);
-    expect(z.ziele.map((x) => [x.id, x.minutenOffen])).toEqual([["woche", 900], ["bau:Süd", 900]]);
-    expect(umkehrenFuer(e, z.ziele[1])).toMatchObject({ gelesen: true, erreichbar: "mit_uns", fehlt: [] });
+    expect(z.ziele.map((x) => [x.id, x.minutenOffen])).toEqual([["woche", 900], ["naechte", 0], ["bau:Süd", 900]]);
+    expect(umkehrenFuer(e, z.ziele[2])).toMatchObject({ gelesen: true, erreichbar: "mit_uns", fehlt: [] });
     // la même main que la proposition : mêmes gestes pour le même trou ; un but qui tient n'offre rien
-    const hand = umkehrenFuer(e, z.ziele[1]).uebernehmen;
+    const hand = umkehrenFuer(e, z.ziele[2]).uebernehmen;
     expect(hand.aktionen).toEqual(vorschlagen(e).optionen[0].aktionen); expect(hand.minuten).toBe(900);
     expect(umkehrenFuer(E(), { id: "woche", engagementIds: [SUED] }).uebernehmen).toBe(null);
   });

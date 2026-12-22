@@ -57,7 +57,7 @@
 //    marken         [{ an, zustand, text }]                                 pour la carte : an = ids du socle (« g3 », « bed.fahrzeug », « prof.lnb »)
 //    summe          { minuten, stunden (nombre), text }                     l'écart total de l'événement
 //    nichtGelesen   [texte]                                                 sources non lues qui limitent CE calcul
-//    suche          { vollstaendig, knoten }                                false = « Suche unterbrochen », jamais « unmöglich »
+//    suche          { vollstaendig, knoten, grenze }                                false = « Suche unterbrochen », jamais « unmöglich »
 //  }
 //  Personnes : AUCUN nom dans un texte ; `personId` seulement, l'écran applique sa règle des noms. (Les aktionen portent le nom que la main exige.)
 //  Lohn : visible comme profil touché, jamais un calcul ni un montant.

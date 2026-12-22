@@ -179,12 +179,20 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
 
   // ---- ③ Schichten non confirmées, seulement si l'une de leurs personnes peut aider ------------
   const urteil0 = personalUrteil(nach, umfang);
-  const offeneFn = new Set([...urteil0.values()].flat().filter((x) => !x.personId).map((x) => x.funktion));
   const moeglichIds = new Set();
   const fnVon = new Map(liste(p1.ressourcen).map((r) => [r.id, r]));
-  const beweglich = [...new Set(liste(opt.beweglich).map(String))].map((id) => eVon.get(id)).filter((e) => e && !ursachen.has(e.engagementId) && !vorbei(e))
-    .filter((e) => ids(planNach, e.engagementId).some((pid) => { const q = fnVon.get(pid) && fnVon.get(pid).eigenschaften && fnVon.get(pid).eigenschaften.funktionen; return !q || [...offeneFn].some((f) => q[f]); })
-      && umfang.some((u) => stoeren(u.segment, e.segment, ruhe)));
+  const kannSein = [...new Set(liste(opt.beweglich).map(String))].map((id) => eVon.get(id)).filter((e) => e && !ursachen.has(e.engagementId) && !vorbei(e));
+  // de proche en proche : une Schicht peut prêter quelqu'un à une autre, qui prête à son tour (chaîne d'échanges)
+  const beweglich = [], ziele = umfang.map((e) => ({ e, fn: new Set((urteil0.get(e.engagementId) || []).filter((x) => !x.personId).map((x) => x.funktion)) }));
+  for (let neu = true; neu;) {
+    neu = false;
+    for (const e of kannSein) {
+      if (beweglich.includes(e) || !ids(planNach, e.engagementId).some((pid) => { const q = fnVon.get(pid) && fnVon.get(pid).eigenschaften && fnVon.get(pid).eigenschaften.funktionen;
+        return ziele.some((z) => z.e !== e && (!q || [...z.fn].some((f) => q[f])) && stoeren(z.e.segment, e.segment, ruhe)); })) continue;
+      beweglich.push(e); ziele.push({ e, fn: new Set(liste(e.posten).map((x) => x.funktion)) }); neu = true;
+    }
+  }
+  beweglich.sort((a, b) => a.segment.von - b.segment.von || cmp(a.engagementId, b.engagementId));
   // les équipes mobiles quittent leur Schicht dans la copie : leurs membres redeviennent candidats, d'abord pour leur propre place
   const frei = new Set(beweglich.map((e) => e.engagementId));
   const kopie = frei.size ? { ...nach, personal: { ...p1, zuteilungen: liste(p1.zuteilungen).filter((z) => !frei.has(z.engagementId)) } } : nach;
@@ -448,7 +456,9 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
     if (a.fzBedarf && b.fzBedarf && fzGelesen && ueberlappt(a.segment, b.segment)) return true;
     return brauchtBett[i] && brauchtBett[j] && bettenGelesen && naechteVon(a.e).some((n) => naechteVon(b.e).includes(n));
   };
+  const bettenMax = Number.isInteger(opt.bettenMax) && opt.bettenMax >= 0 && bettenGelesen ? opt.bettenMax : null;   // un plafond vaut pour tout ensemble : un seul groupe
   const gruppe = [], gesehen = new Set();
+  if (bettenMax != null && zellen.length) { gruppe.push([...zellen]); zellen.forEach((_, i) => gesehen.add(i)); }
   zellen.forEach((_, s) => {
     if (gesehen.has(s)) return;
     const g = [s]; gesehen.add(s);
@@ -480,7 +490,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
     let gesamt = [{ v: verlorenFest, sig: "", wahl: new Map(), fahrzeuge: new Map(), betten: new Map() }], knoten = 0, vollstaendig = true;
     for (const g of gruppe) {
       const r = besteK(g, {
-        anzahl, grenze,
+        anzahl, grenze, bettenMax,
         konflikt: (id, a, b) => stoeren(a.segment, b.segment, ruhe),
         woche: (id, es) => !engePersonen.has(id) || wocheOk(id, es.map((z) => z.e)),
         gleichzeitig: gleichzeitigVon(ruhe),
@@ -544,7 +554,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
     optionen, kandidaten: kandidatenAus, fahrzeuge: fahrzeugeErklaeren(optionen, kontext, fahrzeugeFuer, teamGanz),
     offen: gefordert.filter((u) => !gerettet.has(u.id)).map((u) => ({ engagementId: u.id, baustelle: u.e.baustelle || "", minuten: ungetan(u),
       gruende: offenGruende.get(u.id) || [u.fzBedarf && fzGelesen && !u.offen.length ? { code: "KEIN_FAHRZEUG", text: TEXT.KEIN_FAHRZEUG } : { code: "KNAPP", text: u.fzBedarf ? `${TEXT.KNAPP}, oder: ${TEXT.KEIN_FAHRZEUG}` : TEXT.KNAPP }] })),
-    nichtGelesen, suche: { vollstaendig: r.vollstaendig, knoten: r.knoten, gruppen: gruppe.length },
+    nichtGelesen, suche: { vollstaendig: r.vollstaendig, knoten: r.knoten, grenze, gruppen: gruppe.length },
   };
 }
 
@@ -597,6 +607,7 @@ function optionBauen(l, rang, K) {
     const spaet = Math.max(0, ...neu.map(({ c }) => c.spaet || 0)), uhrSpaet = Math.max(0, ...neu.map(({ c }) => c.uhrSpaet || 0));
     const proPlatz = u.e.teilbar === true ? netto(u.segment) * neu.length : K.ungetan(u) ? u.minuten : 0;
     wahl.push({ engagementId: u.id, baustelle: u.e.baustelle || "", segment: { ...u.segment }, zustand: "bereit", geschuetzt: u.gesch, umgeplant: u.muss,
+      ...(u.muss ? { verlaesst: [...new Set(liste(K.welt.personal && K.welt.personal.zuteilungen).filter((z) => z && z.engagementId === u.id && !faelltAus(K.S.personen, z.ressourceId, u.segment)).map((z) => z.ressourceId))].filter((id) => !besetzung.some((b) => b.personId === id)) } : {}),
       beginn: u.segment.von + uhrSpaet, minutenEntsperrt: u.muss ? 0 : Math.max(0, proPlatz - spaet * (u.e.teilbar === true ? neu.length : u.plaetze)), besetzung,
       fahrzeug: !u.fzBedarf ? null : fz && fz.f ? { fahrzeugId: fz.f.id, fahrerId: fz.fahrerId, art: fz.art, sicher: fz.sicher, text: `${fz.art === "uebergabe" && K.ohneFahrer.has(u.id) ? FZ_UEBERGABE_SCHEIN : FZ_ART[fz.art]}${fz.sicher ? "" : `, noch zu bestätigen: ${[...fz.gruende.map((g) => g.text), ...(fz.fahrerId ? [] : [FZ_TEXT.FAHRER_UNSICHER])].join("; ") || "Angaben fehlen"}`}` }
         : { fahrzeugId: null, fahrerId: null, art: "nicht_gelesen", sicher: false, text: FZ_ART.nicht_gelesen },

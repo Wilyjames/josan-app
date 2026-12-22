@@ -14,6 +14,8 @@ import { heuteRot } from "./heute.js";
 import { besteKombination } from "./kombination.js";
 import { wasMuessteSein } from "./umkehren.js";
 import { schwachstellenLauf } from "./schwach.js";
+import { wochenStatusOhnePaie } from "../../../../../lib/schichtKern.js";
+import { wocheEntpacken } from "../../../../v2/ziel/lesen/wocheEntpacken.js";
 import { liste, txt } from "./weltStoerung.js";
 
 /** La semaine de `heute` : { gelesen, grund } | { gelesen, welt, opt (heure, trajets, permis), bis, namen }. */
@@ -37,16 +39,40 @@ export function schonAusgefallen(welt, jetzt) {
   return [...aus.values()].map((e, i) => ({ ...e, id: `da${i + 1}` }));
 }
 
+/**
+ * Quelles équipes peuvent encore bouger : les Schichten à venir où PERSONNE n'a confirmé (statut de l'app, lib/schichtKern.js).
+ * `zusagen` : { conf, conf2 } tels que l'app les lit ; null = pas lus → aucune Schicht ne bouge, et c'est dit.
+ * → { gelesen, beweglich: [engagementId], bestaetigt: [engagementId] }
+ */
+export function zusagenLesen(eingang, w, zusagen) {
+  if (!w.gelesen || !zusagen || !zusagen.conf2 || typeof zusagen.conf2 !== "object") return { gelesen: false, beweglich: [], bestaetigt: [] };
+  const je = new Map();
+  for (const roh of liste(eingang.stand.weeks)) {
+    if (!roh || !w.welt.engagements.some((e) => String(e.engagementId).startsWith(`${roh.tag}|`))) continue;
+    for (const [id, s] of wochenStatusOhnePaie(wocheEntpacken(roh), zusagen.conf || {}, zusagen.conf2)) { const t = String(id).slice(String(roh.tag).length + 1).split("_"), k = `${roh.tag}|${t[0]}|${t[1]}`; je.set(k, [...(je.get(k) || []), s && s.st]); }
+  }
+  const besetzt = new Set(liste(w.welt.personal.zuteilungen).map((z) => z.engagementId)), beweglich = [], bestaetigt = [];
+  for (const e of w.welt.engagements) {
+    if (e.segment.von <= w.jetzt || !besetzt.has(e.engagementId)) continue;
+    const l = je.get(e.engagementId) || [];
+    (l.length && l.every((x) => x === "offen") ? beweglich : bestaetigt).push(e.engagementId);   // un refus, un statut illisible : on n'y touche pas
+  }
+  return { gelesen: true, beweglich, bestaetigt };
+}
+/** La limite de la recherche, en mots (audit §6, point 6) ; "" si toutes les combinaisons sont examinées. */
+export const grenzeText = (s) => (!s || s.vollstaendig ? "" : `Das ist die beste geprüfte Möglichkeit. Nach ${zahlText(s.knoten)} geprüften Schritten war die Grenze erreicht; es kann noch eine bessere geben.`);
+const zahlText = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+$)/g, ".");
+
 /** M.4 : → l'ERGEBNIS de SIMKERN (umfang « alle »), plus `ueberblick` en mots. */
-export function vorschlagen(eingang) {
+export function vorschlagen(eingang, { zusagen = null, grenzeKnoten = undefined } = {}) {
   const w = wocheHolen(eingang);
   if (!w.gelesen) return { gelesen: false, grund: w.grund, optionen: [] };
-  const r = rechnen(eingang, schonAusgefallen(w.welt, w.jetzt), { umfang: "alle" });
+  const Z = zusagenLesen(eingang, w, zusagen), r = rechnen(eingang, schonAusgefallen(w.welt, w.jetzt), { umfang: "alle", beweglich: Z.beweglich, grenzeKnoten });
   if (!r.gelesen) return r;
   const o = r.optionen[0], offen = r.lage.danach.minutenOffen;
   // les heures sont dites une fois, par SIMKERN (le même compte que la semaine) : des raisons d’OPTIMUM on garde la comparaison
   const optionen = r.optionen.map((x) => ({ ...x, warum: x.warum.filter((t) => !/^(davon )?[\d.,]+ Std\./.test(t)) }));
-  return { ...r, optionen, ueberblick: !offen ? "Diese Woche ist jede Stunde besetzt. Nichts zu tun." : o ? `${stundenText(offen)} sind offen. Der beste Weg rettet ${o.stunden.gerettet}, ${o.minutenOffen ? `${o.stunden.offen} bleiben offen` : "nichts bleibt offen"}.`
+  return { ...r, nichtGelesen: Z.gelesen ? r.nichtGelesen : [...new Set([...r.nichtGelesen, "Bestätigungen"])].sort(), optionen, grenze: grenzeText(r.suche), ueberblick: !offen ? "Diese Woche ist jede Stunde besetzt. Nichts zu tun." : o ? `${stundenText(offen)} sind offen. Der beste Weg rettet ${o.stunden.gerettet}, ${o.minutenOffen ? `${o.stunden.offen} bleiben offen` : "nichts bleibt offen"}.`
     : `${stundenText(offen)} sind offen. ${r.ohneOption ? r.ohneOption.text : "Bisher keine Lösung."}` };
 }
 
@@ -55,6 +81,17 @@ export function heuteLesen(eingang, mehr = {}) {
   return w.gelesen ? { gelesen: true, grund: null, ...heuteRot(w.welt, { ...w.opt, funktionText: funktionName, ...mehr }) } : { gelesen: false, grund: w.grund, punkte: [] };
 }
 
+/** Les trois prochaines nuits de la semaine : une Schicht est de nuit si elle passe minuit (heure de Berlin) ; null si aucune. */
+function drei(kommend) {
+  const nacht = kommend.filter((e) => tagVon(e.segment.von) !== tagVon(e.segment.bis - 1)), tage = [...new Set(nacht.map((e) => tagVon(e.segment.von)))].sort().slice(0, 3);
+  return tage.length ? { id: "naechte", titel: tage.length === 1 ? "die nächste Nacht hält" : `die nächsten ${tage.length === 2 ? "zwei" : "drei"} Nächte halten`, engagementIds: nacht.filter((e) => tage.includes(tagVon(e.segment.von))).map((e) => e.engagementId) } : null;
+}
+/** Qui conduit pour ce but (un véhicule lui est attribué pendant l'une de ses Schichten) : [personId], pour « et sans ce Fahrer ? ». */
+export function fahrerVon(eingang, ziel) {
+  const w = wocheHolen(eingang); if (!w.gelesen) return [];
+  const ids = new Set(ziel.engagementIds), z = liste(w.welt.personal.zuteilungen).filter((x) => ids.has(x.engagementId) && x.segment && x.segment.bis > w.jetzt);
+  return [...new Set(liste(w.welt.fahrzeug && w.welt.fahrzeug.belegt).filter((b) => b && b.personId && z.some((x) => x.ressourceId === b.personId && ueberlappt(x.segment, b.segment))).map((b) => b.personId))].sort();
+}
 /** M.1 : les buts proposés : toute la semaine, puis chaque Baustelle qui ne tient pas. */
 export function zieleVon(eingang) {
   const w = wocheHolen(eingang);
@@ -64,18 +101,21 @@ export function zieleVon(eingang) {
   const K = besteKombination(w.welt, {}, { ...w.opt, umfang: kommend.map((e) => e.engagementId), anzahl: 1, nebenwirkungen: false }), je = new Map();
   for (const b of K.betroffen) je.set(txt(b.baustelle), [...(je.get(txt(b.baustelle)) || []), b]);
   const alleVon = (n) => kommend.filter((e) => txt(e.baustelle) === n).map((e) => e.engagementId);
+  const naechte = drei(kommend);
   return { gelesen: true, grund: null, ziele: [{ id: "woche", titel: "die ganze Woche hält", engagementIds: kommend.map((e) => e.engagementId), minutenOffen: K.betroffen.reduce((n, b) => n + b.minuten, 0) },
+    ...(naechte ? [{ ...naechte, minutenOffen: K.betroffen.filter((b) => naechte.engagementIds.includes(b.engagementId)).reduce((n, b) => n + b.minuten, 0) }] : []),
     ...[...je].map(([n, l]) => ({ id: `bau:${n}`, titel: `„${n || "Baustelle ohne Namen"}“ hält`, engagementIds: alleVon(n), minutenOffen: l.reduce((s, b) => s + b.minuten, 0) })).sort((a, b) => b.minutenOffen - a.minutenOffen)] };
 }
 /** … et ce que la main peut exécuter tout de suite pour ce but : `uebernehmen` { titel, aktionen, handarbeit, minuten } | null. */
-export function umkehrenFuer(eingang, ziel) {
+export function umkehrenFuer(eingang, ziel, { zusagen = null, personenMax = null, bettenMax = null, ohne = null } = {}) {
   const w = wocheHolen(eingang);
   if (!w.gelesen) return { gelesen: false, grund: w.grund };
-  const r = wasMuessteSein(w.welt, {}, { ...w.opt, funktionText: funktionName, ziel: ziel.engagementIds });
-  return { gelesen: true, grund: null, ...r, uebernehmen: handFuer(r.option, w, eingang, new Set(ziel.engagementIds)) };
+  const Z = zusagenLesen(eingang, w, zusagen), r = wasMuessteSein(w.welt, ohne ? { ohnePersonen: [{ id: ohne, von: w.jetzt, bis: w.bis }] } : {}, { ...w.opt, beweglich: Z.beweglich, bestaetigt: Z.bestaetigt, personenMax, bettenMax, funktionText: funktionName, ziel: ziel.engagementIds });
+  return { gelesen: true, grund: null, ...r, grenze: grenzeText(r.suche), zusagenGelesen: Z.gelesen, probe: !!ohne,
+    uebernehmen: ohne ? null : handFuer(r.option, w, eingang, new Set(ziel.engagementIds)) };   // une absence supposée ne s'exécute pas
 }
 function handFuer(option, w, eingang, will) {
-  const wahl = option ? option.wahl.filter((x) => will.has(x.engagementId) && x.zustand !== "nicht_moeglich") : [];
+  const wahl = option ? option.wahl.filter((x) => (will.has(x.engagementId) || x.umgeplant) && x.zustand !== "nicht_moeglich") : [];
   if (!wahl.length) return null;
   const aus = schonAusgefallen(w.welt, w.jetzt), weg = new Set(aus.map((x) => `${x.schichtId}|${x.personId}`)), o = { ...option, wahl };
   const verloren = liste(w.welt.personal.zuteilungen).filter((z) => weg.has(`${z.engagementId}|${z.ressourceId}`));
@@ -87,6 +127,12 @@ function handFuer(option, w, eingang, will) {
 export function schwachLauf(eingang) {
   const w = wocheHolen(eingang);
   return w.gelesen && w.jetzt < w.bis ? { lauf: schwachstellenLauf(w.welt, { ...w.opt, bis: w.bis }), welt: w.welt, grund: null } : { lauf: null, welt: null, grund: w.grund || "Die Woche ist zu Ende." };
+}
+/** Un remplaçant en mots : son nom, sa fonction, la fin de son Nachweis ; une date absente se dit. */
+export function ersatzText(x, welt, personName) {
+  const n = punktName(x, welt, personName); if (x.art !== "person") return n;
+  const t = x.gueltigBis == null ? "" : tagVon(x.gueltigBis - 1);
+  return `${n} (${funktionName(x.funktion)}, ${!t ? "Nachweis noch zu prüfen" : t > "2099" ? "Nachweis ohne Ablaufdatum" : `Nachweis gültig bis ${t.split("-").reverse().join(".")}`})`;
 }
 /** Le nom d'un point : véhicule et maison par l'app ; la personne par la règle des noms de l'écran (`personName`). */
 export function punktName(p, welt, personName = () => "") {

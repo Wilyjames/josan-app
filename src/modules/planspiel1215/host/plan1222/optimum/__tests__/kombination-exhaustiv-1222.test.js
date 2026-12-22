@@ -65,11 +65,13 @@ function szenePlus(samen) {
 }
 
 /** L'exhaustif : toutes les équipes × tous les véhicules ; les coûts comptés ici, la faisabilité dite par le juge commun. */
-function allesProbieren({ w, krank, wege, jetzt, ohneSchein = [] }) {
+function allesProbieren({ w, krank, wege, jetzt, ohneSchein = [], beweglich = [] }) {
   const weg = new Set(krank), zut = w.personal.zuteilungen, los = geloest({ w, krank, ohneSchein });
   const istLos = (id, eid) => los.some((l) => l.id === id && l.e.engagementId === eid);
-  const E = w.engagements.filter((e) => zut.some((z) => z.engagementId === e.engagementId && (weg.has(z.ressourceId) || istLos(z.ressourceId, z.engagementId))));
-  const bleibt = zut.filter((z) => !weg.has(z.ressourceId) && !istLos(z.ressourceId, z.engagementId));
+  const mobil = new Set(beweglich);                                          // non confirmées : l'équipe peut changer, jamais rester incomplète
+  const war = (id, eid) => mobil.has(eid) && zut.some((z) => z.engagementId === eid && z.ressourceId === id);   // déjà dans cette équipe
+  const E = w.engagements.filter((e) => mobil.has(e.engagementId) || zut.some((z) => z.engagementId === e.engagementId && (weg.has(z.ressourceId) || istLos(z.ressourceId, z.engagementId))));
+  const bleibt = zut.filter((z) => !mobil.has(z.engagementId) && !weg.has(z.ressourceId) && !istLos(z.ressourceId, z.engagementId));
   const leute = w.personal.ressourcen.filter((r) => !weg.has(r.id));
   const fs = new Map(w.personal.ressourcen.map((r) => [r.id, ohneSchein.includes(r.id) ? "ungueltig" : r.eigenschaften.fuehrerschein || "unbekannt"]));
   const W = new Map(wege.map((x) => [`${x.personId}|${x.baustelle}`, x.minuten]));
@@ -77,7 +79,7 @@ function allesProbieren({ w, krank, wege, jetzt, ohneSchein = [] }) {
   const teams = (e) => {                                                     // toutes les équipes de remplacement (ensembles par fonction)
     let l = [[]];
     for (const f of platz(e)) l = l.flatMap((t) => leute.filter((r) => r.eigenschaften.funktionen[f] && !t.some((x) => x.id === r.id) && !(t.length && t[t.length - 1].f === f && t[t.length - 1].id > r.id)).map((r) => [...t, { id: r.id, f }]));
-    return [...l, null];
+    return mobil.has(e.engagementId) ? l : [...l, null];
   };
   const fzWeg = (z, e) => z.personId && (weg.has(z.personId) || los.some((l) => l.id === z.personId && l.e.segment.von <= e.segment.von && e.segment.bis <= l.e.segment.bis));
   const F = w.fahrzeug ? w.fahrzeug.fahrzeuge : [];
@@ -98,10 +100,10 @@ function allesProbieren({ w, krank, wege, jetzt, ohneSchein = [] }) {
     const je = an.map((e) => {
       const t = wahl[E.indexOf(e)], n = e.posten.reduce((s, p) => s + p.anzahl, 0), d = e.segment.bis - e.segment.von;
       const team = [...t.map((x) => x.id), ...bleibt.filter((z) => z.engagementId === e.engagementId).map((z) => z.ressourceId)];
-      const spaet = Math.max(0, ...t.map((x) => (jetzt == null || istLos(x.id, e.engagementId) ? 0 : jetzt + (W.get(`${x.id}|${e.baustelle}`) || 0) - e.segment.von)));
+      const spaet = Math.max(0, ...t.map((x) => (jetzt == null || istLos(x.id, e.engagementId) || war(x.id, e.engagementId) ? 0 : jetzt + (W.get(`${x.id}|${e.baustelle}`) || 0) - e.segment.von)));
       let offen = g.personal.verdikte.find((v) => v.engagementId === e.engagementId).zustand !== "bereit", brauchen = 0;
       for (const x of t) {
-        if (istLos(x.id, e.engagementId)) continue;                          // le conducteur sans permis est déjà sur place
+        if (istLos(x.id, e.engagementId) || war(x.id, e.engagementId)) continue;   // le conducteur sans permis est déjà sur place
         const m = W.get(`${x.id}|${e.baustelle}`), noetig = m > 180 || (e.bett && m == null);
         if (!noetig) continue;
         if (!w.betten) { offen = true; continue; }
@@ -110,7 +112,7 @@ function allesProbieren({ w, krank, wege, jetzt, ohneSchein = [] }) {
         offen = true; brauchen += 1;
       }
       if (e.bett && !w.betten) offen = true;
-      return { e, t, team, n, d, spaet, lohn: arbeitsMinuten(d), weg: verlust(d, spaet), offen, brauchen, nacht: e.bett ? e.bett.naechte[0] : tagVon(e.segment.von) };
+      return { e, t, team, n, d, spaet, lohn: arbeitsMinuten(d), weg: verlust(d, spaet), wieVorher: t.every((x) => war(x.id, e.engagementId)), offen, brauchen, nacht: e.bett ? e.bett.naechte[0] : tagVon(e.segment.von) };
     });
     if (je.some((x) => x.spaet >= x.d)) return;
     // les lits : par maison et par nuit
@@ -146,20 +148,21 @@ function allesProbieren({ w, krank, wege, jetzt, ohneSchein = [] }) {
       for (const x of je) {
         const f = mitFz.includes(x) ? fz[mitFz.indexOf(x)] : null;
         v[1] += x.weg * x.n; if (x.e.geschuetzt) v[0] += x.weg * x.n;
-        if (x.offen || (f && f.offen)) v[3] += (x.lohn - x.weg) * x.n;
+        if ((x.offen || (f && f.offen)) && !x.wieVorher) v[2] += (x.lohn - x.weg) * x.n;
         if (f) v[6] += f.wechsel;
-        for (const y of x.t) { if (istLos(y.id, x.e.engagementId)) continue; const m = W.get(`${y.id}|${x.e.baustelle}`); if (m == null) v[7] += 1; else v[8] += m; }
+        for (const y of x.t) { if (istLos(y.id, x.e.engagementId) || war(y.id, x.e.engagementId)) continue; if (mobil.has(x.e.engagementId)) v[3] += 1; const m = W.get(`${y.id}|${x.e.baustelle}`); if (m == null) v[7] += 1; else v[8] += m; }
       }
       v[4] = suchen; v[5] = frei;
       const sig = E.map((e, i) => (wahl[i] ? wahl[i].map((x) => `${x.f}:${x.id}`).sort().join("+") : "-")).join("|");
       if (!ergebnisse.has(sig) || lex(v, ergebnisse.get(sig)) < 0) ergebnisse.set(sig, v);
     }
   };
-  const lauf = (i, wahl) => { if (i === E.length) { if (wahl.some(Boolean)) bewerten(wahl); return; } for (const t of teams(E[i])) lauf(i + 1, [...wahl, t]); };
+  const lauf = (i, wahl) => { if (i === E.length) { if (wahl.some((t, i) => t && !mobil.has(E[i].engagementId))) bewerten(wahl); return; } for (const t of teams(E[i])) lauf(i + 1, [...wahl, t]); };
   lauf(0, []);
   return [...ergebnisse.values()].sort(lex);
 }
 
+let gedeckelt = 0;
 const einer = (samen, bauen = szene) => {
   const s = bauen(samen), stoerung = { ohnePersonen: s.krank, ohneFuehrerschein: s.ohneSchein || [] }, los = geloest(s);
   if (!s.krank.length && !los.length) return null;
@@ -176,10 +179,48 @@ const einer = (samen, bauen = szene) => {
     const nach = optionAnwenden(s.w, stoerung, o).personal.zuteilungen;
     for (const z of s.w.personal.zuteilungen) if (!s.krank.includes(z.ressourceId) && !los.some((l) => l.id === z.ressourceId && l.e.engagementId === z.engagementId)) expect(nach.some((y) => y.ressourceId === z.ressourceId && y.engagementId === z.engagementId && y.rolle === z.rolle), `Szene ${samen}`).toBe(true);
   }
+  // un plafond de lits : les meilleures parmi les seules combinaisons qui le respectent
+  if (s.w.betten && soll.length > 1 && soll[0][4] > 0) {
+    const max = soll[0][4] - 1, eng = besteKombination(s.w, stoerung, { wege: s.wege, jetzt: s.jetzt, bettenMax: max });
+    expect(eng.optionen.map((o) => Object.values(o.kosten)), `Szene ${samen}, höchstens ${max} Betten`).toEqual(soll.filter((v) => v[4] <= max).slice(0, 3));
+    gedeckelt += 1;
+  }
   return { los: los.length, optionen: r.optionen.length, moeglich: soll.length, verloren: r.optionen[0] ? r.optionen[0].kosten.verloren : null };
 };
 
+/** Une petite semaine tendue : deux ou trois Schichten qui se touchent, des équipes qui savent plusieurs fonctions, peu de personnes
+ *  libres et presque toutes d'une seule fonction. Les Schichten non touchées sont, le plus souvent, non confirmées. */
+function szeneTausch(samen) {
+  const z = zufall(samen + 55555), w = (n) => Math.floor(z() * n), ja = (p) => z() < p, F = ["SI", "SA", "HIB"], ZEIT = [["06:00", "14:00"], ["08:00", "18:00"], ["07:00", "13:00"]];
+  const schichten = [], personen = [], plan = {}, krank = [], beweglich = [], n = 2 + w(2);
+  for (let i = 0; i < n; i += 1) {
+    const id = `S${i}`, [von, bis] = ZEIT[w(3)], f = ja(0.35) ? [F[w(3)], F[w(3)]] : [F[w(3)]], posten = {};
+    for (const x of f) posten[x] = (posten[x] || 0) + 1;
+    schichten.push(schicht(id, ja(0.85) ? MO : plusTage(MO, 1), von, bis, posten, { baustelle: `Bau ${w(2)}`, ...(ja(0.2) ? { geschuetzt: true } : {}) }));
+    plan[id] = f.map((x, k) => { const pid = `alt${i}${k}`; personen.push(person(pid, [...new Set([x, ...(ja(0.7) ? [F[w(3)]] : [])])], { fuehrerschein: "gueltig" })); return [pid, x]; });
+    if (i === 0 || ja(0.3)) krank.push(plan[id][w(f.length)][0]); else if (ja(0.85)) beweglich.push(id);
+  }
+  for (let i = 0; i < 1 + w(3); i += 1) personen.push(person(`neu${i}`, [F[w(3)]], ja(0.25) ? { unsicher: [{ von: 0, bis: 9e12 }] } : {}));
+  const wege = personen.flatMap((p) => [0, 1].filter(() => ja(0.85)).map((b) => ({ personId: p.id, baustelle: `Bau ${b}`, minuten: 5 * w(18) })));
+  return { w: welt(schichten, personen, plan), krank, beweglich, wege, jetzt: ja(0.3) ? min(MO, "05:30") : null };
+}
+const einTausch = (samen) => {
+  const s = szeneTausch(samen);
+  if (!s.krank.length || !s.beweglich.length) return null;
+  const soll = allesProbieren(s), ohne = allesProbieren({ ...s, beweglich: [] });
+  const r = besteKombination(s.w, { ohnePersonen: s.krank }, { wege: s.wege, jetzt: s.jetzt, beweglich: s.beweglich });
+  expect(r.suche.vollstaendig, `Tausch ${samen}`).toBe(true);
+  expect(r.optionen[0] ? Object.values(r.optionen[0].kosten) : null, `Tausch ${samen}`).toEqual(soll[0] || null);
+  for (const o of r.optionen) for (const x of o.wahl) expect(x.zustand, `Tausch ${samen}`).not.toBe("nicht_moeglich");
+  return { besser: !!soll[0] && (!ohne[0] || soll[0][1] < ohne[0][1]) };
+};
+
 describe("le moteur = la recherche exhaustive", () => {
+  it("les échanges : une Schicht non confirmée prête quelqu'un et reste complète ; l'échange sauve des heures quand il le peut", () => {
+    let n = 0, besser = 0;
+    for (let i = 1; i <= (Number(process.env.OPTIMUM_SZENEN) || 75) * 20; i += 1) { const x = einTausch(i + (Number(process.env.OPTIMUM_AB) || 0)); if (!x) continue; n += 1; if (x.besser) besser += 1; }
+    expect(n).toBeGreaterThan(40); expect(besser).toBeGreaterThan(10);
+  }, 600000);
   for (let b = 0; b < 4; b += 1) it(`semaines ${b * 75 + 1} à ${b * 75 + 75}`, () => {
     let n = 0, mitWahl = 0, knapp = 0;
     for (let i = b * 75 + 1; i <= b * 75 + 75; i += 1) { const x = einer(i); if (!x) continue; n += 1; if (x.moeglich > 1) mitWahl += 1; if (x.verloren > 0) knapp += 1; }
@@ -188,6 +229,6 @@ describe("le moteur = la recherche exhaustive", () => {
   it("75 semaines avec des permis perdus et des lits rendus", () => {
     let n = 0, mitSchein = 0;
     for (let i = 1; i <= (Number(process.env.OPTIMUM_SZENEN) || 75); i += 1) { const x = einer(i + (Number(process.env.OPTIMUM_AB) || 0), szenePlus); if (!x) continue; n += 1; if (x.los) mitSchein += 1; }
-    expect(n).toBeGreaterThan(40); expect(mitSchein).toBeGreaterThan(10);
+    expect(n).toBeGreaterThan(40); expect(mitSchein).toBeGreaterThan(10); expect(gedeckelt).toBeGreaterThan(5);
   }, 600000);
 });

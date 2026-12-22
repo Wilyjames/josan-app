@@ -31,7 +31,10 @@ export function optionLesen(o, { stand, namen, verloren, abwesend }) {
   const name = (id) => namen.get(String(id)) || (String(id).startsWith("name:") ? String(id).slice(5) : "");
   const tun = (a) => aktionen.push({ id: `a${aktionen.length + 1}`, ...a });
   const selbst = (text, profil) => { if (!handarbeit.some((x) => x.text === text)) handarbeit.push({ text, profil }); };
-  for (const x of o.wahl.filter((y) => y.zustand !== "nicht_moeglich")) {
+  // un échange : qui quitte une Schicht non confirmée pour une autre. La Schicht quittée d'abord, sinon la personne serait deux fois au plan ;
+  // la main ne connaît pas encore ce geste double, alors un humain le fait, dans cet ordre.
+  const gueltig = o.wahl.filter((y) => y.zustand !== "nicht_moeglich"), wechselt = new Set(gueltig.flatMap((y) => liste(y.verlaesst).map(String)));
+  for (const x of [...gueltig.filter((y) => y.umgeplant), ...gueltig.filter((y) => !y.umgeplant)]) {
     const wo = `„${x.baustelle}“, ${segmentWort(x.segment)}`;
     const offen = verloren.filter((z) => z.engagementId === x.engagementId);
     const gesehen = new Set();
@@ -42,6 +45,7 @@ export function optionLesen(o, { stand, namen, verloren, abwesend }) {
       gesehen.add(b.personId);
       schritte.push({ schichtId: x.engagementId, personId: b.personId, text: `${funktionName(b.funktion)} auf ${wo}`, zuBestaetigen: offenB });
       const z = alt ? zelleFinden(stand, x.engagementId, alt.ressourceId, b.funktion) : null;
+      if (x.umgeplant || wechselt.has(String(b.personId))) { selbst(`Im Wochenplan tauschen: ${funktionName(b.funktion)} auf ${wo}${x.umgeplant ? " (noch nicht bestätigt)" : ""}.`, "einsatzleiter"); continue; }
       if (String(b.personId).startsWith("spiel:")) selbst("Die neue Person zuerst anlegen: Vertrag, Akte, Unterweisung.", "verwaltung");
       else if (z && name(b.personId) && z.name && !abwesend.has(String(alt.ressourceId))) {
         // la main n'accepte un Ersatz que pour une absence ; ici la personne est là, mais elle ne peut plus tenir cette place
