@@ -22,7 +22,8 @@ export function modell(opt = {}) {
     const o = schichtObjekt(K, s);
     if (!s.vorbei && o.zustand === "blockiert" && alle && K.sperren) {
       const belegt = new Set(S.filter((x) => x.datum === s.datum && !x.storniert && !x.ausfall).flatMap((x) => x.personen.map((p) => p.maId)));
-      const frei = alle.filter((id) => !belegt.has(id) && !K.sperren.has(`${id}|${s.datum}`)).length;
+      const wer = alle.filter((id) => !belegt.has(id) && !K.sperren.has(`${id}|${s.datum}`)), frei = wer.length;
+      if (o.ersatz) o.ersatz.frei = wer.map((id) => ({ id: `mitarbeiter:${id}`, name: K.anzeige(id), text: "an diesem Tag ohne Schicht" })).sort((a, b) => a.name.localeCompare(b.name, "de"));
       o.bedingungen = [...o.bedingungen, { id: "ersatz", name: frei ? `Ersatz: ${zahlWort(frei, "Person", "Personen")} an diesem Tag frei (Nachweise hier nicht geprüft)` : "Ersatz: an diesem Tag ist niemand frei", zustand: frei ? "ok" : "blockiert" }];
     }
     return o;

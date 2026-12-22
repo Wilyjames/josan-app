@@ -28,8 +28,9 @@ export const BAU_CSS = `
 .el .el-gesten{display:grid;gap:.5rem;margin-top:.75rem}
 .el .el-geste{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:2.75rem;padding:.375rem 1rem;border-radius:.75rem;background:var(--ps-hell,#E9FBFF);color:var(--ps-hell-tx,#06141D)!important;font-weight:700;text-decoration:none}
 .el .el-geste:hover{background:#fff}
-.el .el-geste+.el-geste,.el .el-geste[data-neben]{background:transparent;color:var(--tinte,#F2F7FA)!important;border:1px solid var(--el-rand);font-weight:600}
-button.el-geste{width:100%;cursor:pointer}
+.el .el-geste+.el-geste,.el button.el-geste[data-neben],.el .el-geste[data-neben]{background:transparent;color:var(--tinte,#F2F7FA)!important;border:1px solid var(--el-rand);font-weight:600}
+.el button.el-geste{width:100%;cursor:pointer;border:1px solid transparent;text-align:left}
+.el .el-gesten:empty{display:none}
 .el .el-wer{color:var(--el-tx)}
 .el .el-frage{margin-top:.625rem}
 .el .el-frage dt{color:var(--el-leise)}.el .el-frage dd{margin:0}
@@ -104,8 +105,23 @@ button.el-geste{width:100%;cursor:pointer}
 .el .gb-weglein li::after{content:"";position:absolute;left:0;top:.1875rem;width:.9375rem;height:.9375rem;border-radius:50%;background:var(--ps-nacht,#08121B);border:.1875rem solid var(--el-leise)}
 .el .gb-weglein li[data-z=ja]::after{background:var(--el-ok);border-color:var(--el-ok)}.el .gb-weglein li[data-z=offen]::after{border-color:var(--el-warn)}.el .gb-weglein li[data-z=nein]::after{background:var(--el-rot);border-color:var(--el-rot)}.el .gb-weglein li[data-z=ng]::after{border-style:dotted}
 .el .gb-weglein b{font-weight:650}.el .gb-weglein span{display:block;color:var(--el-tx);font-size:var(--fs-sm,.8125rem)}
+.el .gb-mehr{margin-top:.75rem}
+.el .el-ersatz{margin-top:.75rem;padding:.75rem;border:1px solid var(--el-cy);border-radius:.75rem}.el .el-ersatz h4:first-child{margin-top:0}.el .el-ersatz h5{margin:.625rem 0 .25rem;font-size:var(--fs-sm,.8125rem);font-weight:650;color:var(--el-leise)}
+.el .el-ersatz>*+div{margin-top:.5rem}.el .el-ersatz>.el-wer{margin-top:.5rem}
+.el .el-wahl{display:grid;gap:.25rem}.el .el-wahl :is(button,p){display:grid;width:100%;min-height:2.75rem;align-content:center;padding:.25rem .75rem;border:1px solid var(--el-rand);border-radius:.625rem;background:var(--ps-nacht2,#0B1722);text-align:left}.el .el-wahl button{cursor:pointer}.el .el-wahl button:hover{border-color:var(--el-cy)}
+.el .el-wahl b{font-weight:650}.el .el-wahl span{color:var(--el-tx);font-size:var(--fs-sm,.8125rem)}
+.el .el-geste[data-ersatz=noetig]{margin-top:.75rem}.el .el-geste[data-ersatz=noetig]~.el-gesten .el-geste{background:transparent;color:var(--tinte,#F2F7FA)!important;border:1px solid var(--el-rand);font-weight:600}
+.el .el-hin{min-height:2.75rem;padding:0;border:0;background:transparent;color:var(--el-cy);font-weight:650;cursor:pointer;text-decoration:underline;text-underline-offset:.1875rem}
+.el .el-wo{font-size:var(--fs-sm,.8125rem)}
+.el .el-kurz{margin-top:.375rem;color:var(--el-tx)}.el .el-kurz[data-schwere=blockiert]{color:#FFB0A8}.el .el-kurz[data-schwere=offen]{color:var(--el-warn)}
+.el .el-klapp{width:100%;min-height:2.75rem;margin-top:.25rem;border:0;background:transparent;color:var(--el-cy);font-weight:650;cursor:pointer}
+.el .gb-tuer{border-style:solid}.el .gb-tuer b{font-weight:650}
+.el .gb-raum[data-leer]{border-style:dashed}.el .gb-raum[data-leer=erledigt] span{color:var(--el-ok)}.el .gb-raum[data-leer=quelle] span{color:var(--el-warn)}
+.el[data-hochkant] .gb-raum{transform:none;width:auto;max-width:66%;white-space:normal;grid-template-columns:auto minmax(0,1fr);justify-items:start;padding:.1875rem .5rem .1875rem .25rem}.el[data-hochkant] .gb-raum b{overflow-wrap:anywhere;min-width:0;width:100%}.el[data-hochkant] .gb-raum span{display:block}.el[data-hochkant]:not([data-winzig]) .gb-raum i{grid-row:span 2}.el[data-hochkant] .gb-schild{max-width:9.5rem}
+.el[data-hochkant][data-winzig] .gb-raum{padding:0}.el[data-hochkant][data-winzig] .gb-raum span{display:none}
+.el[data-klein]:not([data-winzig],[data-hochkant]) .gb-raum[data-leer]{grid-template-columns:auto auto auto}.el[data-klein]:not([data-winzig],[data-hochkant]) .gb-raum[data-leer] span{display:block;font-size:0}.el[data-klein]:not([data-winzig],[data-hochkant]) .gb-raum[data-leer] span::after{content:attr(data-wort);font-size:var(--fs-xs,.75rem)}
 @container el (min-width:62rem){.el .gb-platz[data-fiche]{grid-template-columns:minmax(0,1fr) 22rem}.el .el-fiche{max-height:calc(100vh - 6rem);max-height:calc(100dvh - 6rem);overflow:auto;position:sticky;top:0}}
-@container el (max-width:47.99rem){.el .el-kopf h2{font-size:var(--fs-xl,1.25rem)}.el .gb-rahmen{height:min(34rem,72vh)}.el .gb-platz[data-fiche] .gb-rahmen{height:min(20rem,42vh)}}
+@container el (max-width:47.99rem){.el .el-kopf h2{font-size:var(--fs-xl,1.25rem)}.el .gb-rahmen{height:min(38rem,72vh)}.el .gb-platz[data-fiche]{gap:.5rem}.el .gb-platz[data-fiche] .gb-rahmen{height:min(26rem,46vh)}.el .el-fiche{padding:.75rem}}
 @media (prefers-reduced-motion:no-preference){
 .el .gb-dach{animation:gb-dach .9s cubic-bezier(.22,.8,.3,1)}
 .el .gb-weg{animation:gb-weg 3.2s linear infinite}

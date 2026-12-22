@@ -14,6 +14,28 @@ const MERK = { kw: null, id: null, raum: null, zurueck: false };
 /** L'endroit de l'intérieur : le lieu et sa semaine (`kw`), l'objet choisi, la pièce ouverte. */
 export function ortMerken(o) { Object.assign(MERK, o); }
 export function ortGemerkt(kw) { return MERK.kw && MERK.kw === kw ? { ...MERK } : null; }
+/** L'objet choisi dans la ville quand le toit s'ouvre : posé ici (objektVormerken), sinon celui que la ville éclaire en ce moment
+ *  (host/plan1222/dinge/stadt.jsx#zustand, lu tel quel). « schicht:<KW|Kasten|Tag> », « person:<id> »… Repris une fois par bâtiment. */
+let VORGEMERKT = null; const GENOMMEN = new Map();
+export function objektVormerken(id) { VORGEMERKT = typeof id === "string" && id ? id : null; GENOMMEN.clear(); }
+function stadtWahl() { if (VORGEMERKT) return VORGEMERKT; try { const z = window.PL.p22Dinge.zustand; return typeof z.wahl === "string" ? z.wahl : null; } catch { return null; } }
+/** Les noms possibles d'un objet de la ville dans un bâtiment. */
+export function idPasst(stadt, id) {
+  if (stadt === id) return true;
+  const i = stadt.indexOf(":"), art = stadt.slice(0, i), rest = stadt.slice(i + 1);
+  if (art === "schicht") { const t = rest.split("|"); return t.length === 3 && id.startsWith("schicht:") && id.split(":").pop() === `${t[1]}-${t[2]}`; }
+  return ({ person: ["mitarbeiter", "person"], unterkunft: ["unterkunft", "haus"] }[art] || [art]).some((a) => id === `${a}:${rest}`);
+}
+/** → l'id de l'objet dans ce bâtiment, ou null (lecture seule) ; `M` = le modèle dessiné. Une personne sans place à elle mène à la Schicht où
+ *  elle attend une réponse. Au retour d'un écran, l'endroit d'où l'on vient l'emporte. */
+export function vorgemerktFuer(M) {
+  const v = stadtWahl(); if (!v || MERK.zurueck || GENOMMEN.get(M.ort && M.ort.schluessel) === v) return null;
+  const o = M.objekte.find((x) => idPasst(v, x.id)); if (!o) return null; if (o.stufe) return o.id;
+  const rang = (z) => (z === "blockiert" ? 0 : z === "offen" ? 1 : 2), t = M.objekte.filter((x) => x.stufe && x.links.includes(o.id)).sort((a, b) => rang(a.zustand) - rang(b.zustand))[0];
+  return t ? t.id : o.id;
+}
+/** Repris : un second montage de la vue ne ramène plus la personne en arrière. */
+export function vorgemerktGenommen(M) { const v = stadtWahl(); if (v && M.ort) GENOMMEN.set(M.ort.schluessel, v); }
 export const rueckwegOffen = () => !!WEG;
 
 const weg = () => { try { const k = document.getElementById(KNOPF_ID); if (k) k.remove(); } catch { /* sans page */ } };
@@ -24,7 +46,7 @@ export function rueckwegDa() { if (!WEG) return false; WEG = null; MERK.zurueck 
 export function beiRueckkehr(f) { HOERER.add(f); if (MERK.zurueck) f(); return () => { HOERER.delete(f); }; }
 export function rueckkehrFertig() { MERK.zurueck = false; }
 /** Pour les bancs. */
-export function rueckwegLeeren() { WEG = null; if (AB) AB(); Object.assign(MERK, { kw: null, id: null, raum: null, zurueck: false }); weg(); }
+export function rueckwegLeeren() { WEG = null; VORGEMERKT = null; GENOMMEN.clear(); if (AB) AB(); Object.assign(MERK, { kw: null, id: null, raum: null, zurueck: false }); weg(); }
 
 /** De retour à l'adresse de la ville (bouton ou Retour du navigateur) : l'écran « Mein Zwilling » s'ouvre sur son premier onglet ; on rouvre
  *  l'onglet « Planspiel » par son propre bouton (PlanspielTor.jsx n'est pas touché), puis la vue rend l'endroit. 15 s au plus. */

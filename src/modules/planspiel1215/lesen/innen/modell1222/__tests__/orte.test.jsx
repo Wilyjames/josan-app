@@ -45,7 +45,7 @@ describe("Teamleiter, Zwilling, Werkstatt : les Abläufe lus", () => {
 describe("les cas limites", () => {
   it("une pièce de quarante objets, ouverte : au plus vingt-quatre places, le reste nommé", () => {
     const S = ORTE.wochenplan(), o = S.objekte[0], R = raeumeVon(zumZeichnen({ ...S, objekte: Array.from({ length: 40 }, (_, i) => ({ ...o, id: `x:${i}` })) })), r = R.find((x) => x.id === o.stufe);
-    const p = grundriss(R, r.id).raeume.find((x) => x.id === r.id); expect(p.sichtbar.length + p.gruppe.objekte.length).toBe(r.objekte.length); expect(p.sichtbar.length).toBe(OFFEN_HOECHSTENS - 1);
+    const p = grundriss(R, r.id).raeume.find((x) => x.id === r.id); expect(p.sichtbar.length + p.gruppen.reduce((n, g) => n + g.objekte.length, 0)).toBe(r.objekte.length); expect(p.sichtbar.length).toBe(OFFEN_HOECHSTENS - 1);
   });
   it.each([["Bestätigt: 1 von 2, 1 nach einer Änderung neu zu bestätigen.", "Bestätigt: 1 von 2"], ["Besetzt: niemand eingeteilt.", "niemand eingeteilt"], ["17.12.2026: Verfügbar: Cem Celik abwesend.", "Do · Cem Celik abwesend"], ["Leistung erbracht, noch keine Rechnung", "noch keine Rechnung"],
     ["1.190,00 € offen, 21 Tage überfällig", "21 Tage überfällig"], ["Genehmigt, aber der Plan zeigt noch die alte Einteilung", "Genehmigt, aber der Plan zeigt noch die alte Einteilung"], ["Ob sie selbst anreisen, ist nicht eingetragen.", "Ob sie selbst anreisen, ist nicht eingetragen"], ["Der TÜV endet in 14 Tagen, am 05.01.2027.", "TÜV endet in 14 Tagen"]])("l'étiquette garde le sens de la raison : %s", (g, k) => expect(knapp(g)).toBe(k));
