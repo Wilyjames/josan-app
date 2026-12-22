@@ -29,9 +29,9 @@ function Eintrag({ n, b, E, gegeben, merken, rechnen, geben, projekt }) {
       {n.risiko ? <p>{`Zuerst klären: ${n.risiko.wo}, ${n.risiko.wann}.`}</p> : null}
       <p className="we-grund">{`Geprüft: ${n.stand}.${n.zusammen ? " Zusammen mit deinen anderen Ereignissen gerechnet." : ""}${n.nichtGelesen.length ? ` Nicht gelesen: ${n.nichtGelesen.join(", ")}.` : ""}`}</p>
       <div className="we-reihe">
-        <button type="button" className="we-k" data-geste="nachweis-geben" disabled={!!laeuft} onClick={abgeben}>{laeuft === "geben" ? "Wird gesendet …" : neu ? "Neuen Stand an die Disposition geben" : "An die Disposition geben"}</button>
-        <button type="button" className="we-k" data-geste="nachweis-tage" disabled={!!laeuft} onClick={pruefen}>{laeuft === "tage" ? "Wird gerechnet …" : "Andere Tage prüfen"}</button>
-        <button type="button" className="we-k" data-geste="nachweis-projekt" onClick={() => setMeldung(projekt(probeAusAuftrag(n.e)).grund)}>Als neues Projekt vorbereiten</button>
+        <button type="button" className="we-k" data-nachweis-knopf="nachweis-geben" disabled={!!laeuft} onClick={abgeben}>{laeuft === "geben" ? "Wird gesendet …" : neu ? "Neuen Stand an die Disposition geben" : "An die Disposition geben"}</button>
+        <button type="button" className="we-k" data-nachweis-knopf="nachweis-tage" disabled={!!laeuft} onClick={pruefen}>{laeuft === "tage" ? "Wird gerechnet …" : "Andere Tage prüfen"}</button>
+        <button type="button" className="we-k" data-nachweis-knopf="nachweis-projekt" onClick={() => setMeldung(projekt(probeAusAuftrag(n.e)).grund)}>Als neues Projekt vorbereiten</button>
       </div>
       {neu ? <p role="status" data-nachweis-alt="">{`Seit der Abgabe (${alt.stand}) hat sich etwas geändert: Der abgegebene Stand gilt nicht mehr.`}</p>
         : alt ? <p role="status" data-nachweis-gegeben="">{`Abgegeben an die Einsatzleitung, Stand ${alt.stand}.`}</p>

@@ -63,7 +63,8 @@ describe("④ l'écran", () => {
   const html = (p) => renderToStaticMarkup(<AuftragNachweis b={b} E={E} r={r} rechnen={rechnen} jetztMs={MS} an={() => true} {...p} />);
   it("AUS : rien", () => { expect(html({ an: () => false })).toBe(""); expect(html({ an: undefined })).toBe(""); });
   it("AN : les trois gestes, aucun <select>, aucune date ISO", () => {
-    const h = html(); for (const g of ["nachweis-geben", "nachweis-tage", "nachweis-projekt"]) expect(h).toContain(`data-geste="${g}"`);
+    const h = html(); for (const g of ["nachweis-geben", "nachweis-tage", "nachweis-projekt"]) expect(h).toContain(`data-nachweis-knopf="${g}"`);
+    expect(h).not.toContain("data-geste"); // la ville capte [data-geste] dans son tiroir
     expect(h).toContain("Zuerst klären"); expect(h).not.toMatch(/<select/); expect(h.replace(/data-nachweis="[^"]*"/g, "")).not.toMatch(/\d{4}-\d{2}-\d{2}/);
   });
   it("remis puis changé : à revoir", () => {
