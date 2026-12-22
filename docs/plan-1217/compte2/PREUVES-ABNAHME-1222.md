@@ -253,3 +253,16 @@ Même version (50f7da4be46 + `register.js` de dc9ba795ab5), mêmes clés, mêmes
 | collègue : 10:00–18:00, puis « Alles rückgängig » | Ersatz et lit retirés, 10:00 gardé | pas joué | Ersatz et lit retirés, 10:00 gardé |
 
 - **Pas joué** : 390 ; « Person einplanen » dans l'app montée (test seulement) ; deux vrais navigateurs avec le vrai temps réel.
+
+## AU-4.2c, G.7 (première partie), AU-5.15, AU-11.3 · Corrections de PLAN-PROFILE (22.12 13:20Z)
+
+- **Version** c2/plan-profile-defauts2-1222 @ecc2398a841 (base h94 50f7da4be46, pas encore fusionnée). **Clés** CLES-CONTROLE-H94.tsv, semaine inventée KW 52.
+
+| Contrôle | Rôle, largeur, clics | Attendu | Obtenu |
+|---|---|---|---|
+| Même nombre | Mitarbeiter, 390, « Heute », « Alles ansehen » | même nombre, une seule prochaine action | 3 offen des deux côtés, « Als Nächstes: Präsenz deines Teams melden » |
+| Faire l'action | « Jetzt erledigen », deux fois « anwesend », fermer, « Heute », « Alles ansehen » | les deux nombres baissent, l'action suivante vient | 2 et 2, « PSA & Kleidung bestätigen » |
+| Pas de faux vert | Einsatzleitung, 1440, « Mein Platz », base neuve | jamais « erreicht » avec des Schichten non confirmées | « 10 Schichten nicht bestätigt » |
+| Gel | Geschäftsführung, 1440, 40 s sans toucher, sans profileur | aucun blocage de plus de 1 s | pire 1,4 s, quatre de plus d'une seconde ; 72 de plus de 0,2 s, surtout les lumières |
+
+**Verdict** : les trois premiers sont bons sur cette branche ; « vu » dès qu'ils passent sur h94. Le gel est réglé, l'exigence de 1 s pas tout à fait. Pas essayé : 1440 côté Mitarbeiter, un employé qui n'est pas Sakra.
