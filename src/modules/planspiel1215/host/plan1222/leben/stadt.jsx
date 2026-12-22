@@ -1,7 +1,7 @@
 // ============================================================
 //  PLANSPIEL · PLAN 1222 · LEBEN — LE LIEN AVEC LA VILLE : pose app.planLeben (la ville devient calme, p3-karte.js), nourrit la mémoire à
 //  chaque lecture, montre une fois ce qui est nouveau, avec le signe d'hier (PL.karte.fakt). Clé planspiel:plan_konzept_1222 AN
-//  seulement. Rien n'est écrit. La ligne du mode et les nouveaux signes : branche c2/plan-leben-bild-1222, après « VALIDÉ » du Chef.
+//  seulement. Rien n'est écrit. La ligne du mode et les nouveaux signes : commit f878a37a2d4, après « VALIDÉ » du Chef.
 // ============================================================
 import { ablaeufeAus } from "../ablaeufe/daten.js";
 import { kontextJetzt } from "../ablaeufe/stadt.jsx";
