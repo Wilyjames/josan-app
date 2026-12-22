@@ -30,7 +30,9 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-07:17Z UTC — **P0 partage des lectures VALIDÉ par COORD2 (07:08Z), en cours.** Module `src/lib/lesungTeilen1222.js` écrit et branché dans `src/supabase.js` (clé VITE_PERF_LESUNG_TEILEN_1222 AUS ; App.jsx intact), sur la branche locale `c2/vitesse-lage-zuerst-p1-1222` (base h89 96f4924f755), pas encore commité. Ensuite : tests, banc AUS/AN, voisins, fiche, PRÊT.
+07:30Z UTC — **P0 partage des lectures : code, 30 tests verts (UTC et Berlin), preuve AUS/AN faite.** Mesure du temps (téléphone, à froid et avec cache, 5 passages) en cours.
+- Preuve (réseau rapide, 3 passages, 390 et 1280) : mêmes 172–173 clés lues ; mêmes autres appels (0 écart) ; mêmes ancres et même arbre DOM ; texte identique sauf un identifiant tiré par le monde de banc. Relectures 44 → 36.
+- Limite : les autres relectures arrivent 1,3 à 6 s après la 1re, et une RPC non `_lesen` (par exemple `zwilling_fristen_wirksam`, déclarée `stable`) efface le partage entre-temps.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
