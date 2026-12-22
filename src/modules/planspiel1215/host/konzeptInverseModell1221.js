@@ -52,7 +52,7 @@ export function zielSuchen(stand, { heute, mitStoerung = true, rolle = null, zie
     ],
     stoerungMoeglich: !!n.stoerung, mitStoerung: mitStoerung && !!n.stoerung,
     varianten: liste(z.varianten).map((v, i) => ({ platz: v.platz || i + 1, key: v.key, titel: v.titel, zustand: ZUSTAND_WORT[v.zustand] || NICHT_GELESEN,
-      stunden: txt(v.stunden) || NICHT_GELESEN, kosten: kostenText(v.kosten), haelt: z.vorschlagAktiv ? v.widersteht === true : null })),
+      stunden: txt(v.stunden) || NICHT_GELESEN, kosten: kostenText(v.kosten), haelt: z.vorschlagAktiv ? v.widersteht === true : null, ...(v.zuteilungen ? { zuteilungen: v.zuteilungen } : {}) })),
     satz: ohneNullEuro(z.satz), hinweise: liste(z.hinweise).map(ohneNullEuro).filter(Boolean),
     nichtGelesen: [...liste(z.quellenFehlen), ...liste(z.wochen && z.wochen.fehlt).map((d) => `Woche ab ${datumText(d)}`)],
   };

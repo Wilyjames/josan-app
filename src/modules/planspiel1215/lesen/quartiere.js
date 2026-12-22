@@ -21,7 +21,7 @@
 // ============================================================
 import { NICHT_GELESEN, LEITUNG, txt, liste, istObj, darfInnen, namenRegel, baustellenIndex, nachId, nachLink, isoTag } from "./innen/_innen.js";
 import { kwVon } from "./innen/kw.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : LEITUNG.includes) */
-import { berlinTeile } from "../../v2/kern/zeit.js";
+import { berlinTeile } from "../../v2/kern/zeit.js"; import { grundWort } from "../../v2/anschluss/grundWort1222.js";
 
 export const DOMAENE = "quartiere";
 export const QUARTIERE_ECHT_SCHALTER = "planspiel:quartiere_echt_1218";
@@ -92,7 +92,7 @@ function woche(L, ctx) {
     // l'état de chaque domaine pour cette Schicht : jugé (verdict) ou « nicht geprüft (raison du relais) »
     const dom = (k) => {
       const d = v && v.domaene && v.domaene[k];
-      if (k !== "personal" && !(p[k] && p[k].geprueft)) return `nicht geprüft (${(p[k] && p[k].grund) || NICHT_GELESEN})`;
+      if (k !== "personal" && !(p[k] && p[k].geprueft)) return `nicht geprüft (${(p[k] && grundWort(p[k].grund)) || NICHT_GELESEN})`;
       return d ? verdikt(d.zustand) : NICHT_GELESEN;
     };
     const soll = liste(e.posten).reduce((s, x) => s + (Number.isFinite(x.anzahl) ? x.anzahl : 0), 0);   // garde:null-ok somme des postes écrits

@@ -20,7 +20,7 @@
 // ============================================================
 import { gesamtPruefen } from "../szenario/gesamt.js";
 import { bueroPruefen } from "../ressourcen/buero.js";
-import { hausAktiv } from "../ressourcen/betten.js";
+import { hausAktiv } from "../ressourcen/betten.js"; import { grundWort } from "./grundWort1222.js";   // audit 1222 §6.7 : « zu prüfen » (AUS : le même texte)
 import { berlinTeile, plusTage, istIsoTag } from "../kern/zeit.js"; import { schlechtester } from "../kern/verdikt.js";
 import { ungeleseneDomaenen, weltOhneIds, artikelErsatz } from "./domaenenAlle1219.js"; import { weltMitRueckkehr } from "./rueckkehrEcht1220.js";   // K-R5 (concept:v2_domaenen_alle_1219, AUS : rien de changé)
 import { wocheEntpacken } from "../ziel/lesen/wocheEntpacken.js"; import { fahrerAusApp } from "../ressourcen/lesen/fahrzeugeLesen.js"; import { verwaistePruefung } from "./fahrerEcht1219.js";   // I160e R09 (fix:v2_fahrer_echt_1219, option `fahrerEcht` posée par echt.js ; AUS : rien appelé)
@@ -133,7 +133,7 @@ export function bueroVerdikte(stand, von, bis) {
 /** « Geprüft: … · nicht geprüft: … (Grund) » pour une Schicht. */
 export function pruefText(p) {
   const ja = ["Personal", ...SCHICHT_DOMAENEN.filter((d) => p && p[d] && p[d].geprueft).map((d) => DOMAENE_NAME[d])];
-  const nein = SCHICHT_DOMAENEN.filter((d) => !(p && p[d] && p[d].geprueft)).map((d) => `${DOMAENE_NAME[d]} (${(p && p[d] && p[d].grund) || "nicht gelesen"})`);
+  const nein = SCHICHT_DOMAENEN.filter((d) => !(p && p[d] && p[d].geprueft)).map((d) => `${DOMAENE_NAME[d]} (${(p && p[d] && grundWort(p[d].grund)) || "nicht gelesen"})`);
   return `Geprüft: ${ja.join(", ")}${nein.length ? ` · nicht geprüft: ${nein.join(", ")}` : ""}.`;
 }
 

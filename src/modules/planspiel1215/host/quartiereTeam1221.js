@@ -17,7 +17,7 @@
 //  PUR : aucune lecture réseau, aucune écriture ; ce qui n'est pas lu → « nicht gelesen », jamais 0. JAMAIS de nom de personne.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { berlinTeile } from "../../../lib/dates.js";
+import { berlinTeile } from "../../../lib/dates.js"; import { grundWort } from "../../v2/anschluss/grundWort1222.js";
 import { planspielPraeferenzenAn, praeferenzenModell } from "./praeferenzen1221.js";   // L14 P-V2-PRAEFERENZEN 1221 (clé planspiel:v2_praeferenzen_1221 AUS : rien)
 
 export const QUARTIERE_TEAM_SCHALTER = "planspiel:v2_quartiere_team_1221";
@@ -135,7 +135,7 @@ export function ressourcenModell(lauf, { rechte = null } = {}) {
     const v = je.get(e.engagementId) || null, p = pruef[e.engagementId] || {}, titel = schichtText(e.segment, e.baustelle);
     const felder = RESSOURCEN.map((R) => {
       if (!frei[R.k]) return { k: R.k, wort: R.wort, text: "nicht freigegeben" };
-      if (!(p[R.k] && p[R.k].geprueft)) return { k: R.k, wort: R.wort, text: `nicht geprüft (${txt(p[R.k] && p[R.k].grund) || NG})` };
+      if (!(p[R.k] && p[R.k].geprueft)) return { k: R.k, wort: R.wort, text: `nicht geprüft (${txt(p[R.k] && grundWort(p[R.k].grund)) || NG})` };
       const d = v && v.domaene ? v.domaene[R.k] : null;
       if (!d) return { k: R.k, wort: R.wort, text: NG };
       for (const gr of liste(d.gruende)) if (DOPPELT[gr.code]) doppelt.push({ schicht: titel, wort: R.wort, text: DOPPELT[gr.code] });

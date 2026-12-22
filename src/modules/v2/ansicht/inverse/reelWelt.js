@@ -17,7 +17,7 @@ import { strategieVergleich } from "../../ziel/strategie.js";
 import { betraegeFuer, BETRAEGE_STANDARD } from "../../ziel/rahmen.js"; import { betraegeDarf } from "./reelSchalter.js";   // fix:rollen_recht_1219 : porte des montants (AUS : BETRAEGE_STANDARD)
 import { rangReihenfolge } from "../../ziel/abwaegungRang.js";
 import { kriseReserveAn, echteQuellen } from "./kriseReserve1222.js";   // fix:krise_reserve_echt_1222 (AUS : null, le calcul d'hier)
-import { plusTage, berlinTeile } from "../../kern/index.js"; import { zielSatzAn, satzAusPlan } from "./satz1222.js";   // fix:zielsuche_satz_1222
+import { endpruefungAn } from "../../anschluss/endpruefung1222.js"; import { plusTage, berlinTeile } from "../../kern/index.js"; import { zielSatzAn, satzAusPlan } from "./satz1222.js";   // fix:zielsuche_satz_1222
 
 /** Délais par défaut des options GF : ceux de l'écran Strategie (strategieWelt.js STANDARD_OPTIONEN, fiche
  *  concept-v2-inverse-1219.md) — affichés comme hypothèses, modifiables par boutons. Location et réorganisation : les
@@ -59,7 +59,8 @@ export function wochenGelesen(weeks, heute, tage) {
 }
 
 const varianteZeile = (v) => (v ? { key: v.key, titel: v.titel, stunden: v.volumen.text, zustand: v.zustand,
-  kosten: v.kosten && v.kosten.text, mehr: v.mehrGegenReferenz && v.mehrGegenReferenz.text, widersteht: liste(v.widersteht).length > 0 } : null);
+  kosten: v.kosten && v.kosten.text, mehr: v.mehrGegenReferenz && v.mehrGegenReferenz.text, widersteht: liste(v.widersteht).length > 0,
+  ...(endpruefungAn() ? { zuteilungen: liste(v.zuteilungen) } : {}) } : null);   // AU-6.23 : pour la vérification finale commune (AUS : la ligne d'hier)
 
 /**
  * Le jumeau inversé sur la semaine réelle, avec la nuit la plus tendue proposée.

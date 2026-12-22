@@ -121,6 +121,11 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
   une relecture ne referme plus la fiche ouverte (`neuMalen.js`). AUS : ni lien, ni changement.
 - `simkern/` (C2-SIM-KERN) : le moteur unique de simulation, PUR, sans écran. Il calcule sur une copie de la semaine déjà chargée ; il ne lit
   rien de plus et n'écrit rien. L'appelle : « Wenn? » (`rechnen`), la Geschäftsführung (`kriseRechnen`), l'entreprise entière (`firmaRechnen`).
+  `simkern/pruefen.js` (AU-6.23) : la vérification finale commune. « Ziel suchen » (V2 et Planspiel) et les variantes A/B d'un neuer
+  Auftrag montrent sous chaque plan « Prüfung über die ganze Firma : keine Lösung / Angabe fehlt / Suche abgebrochen / möglich unter Vorbehalt /
+  möglich » et, au clic, la raison par Schicht. Elle compte ensemble personnes, repos et véhicules de toute l'entreprise. Un besoin que
+  personne n'a saisi se dit « zu prüfen » (aussi dans les Verdikte V2, `v2/anschluss/grundWort1222.js` : le mot, jamais l'état). AUS : rien
+  n'est chargé, textes d'hier au caractère près.
 - `hand/` (C2-UEBERNEHMEN) : « Übernehmen », la seule main qui écrit. Elle appelle les gestes existants de l'app (droits, règles et
   Verlauf de la personne connectée), après une liste et un Ja. AUS : `handFensterMelden` ne garde rien, aucun module n'est chargé.
 

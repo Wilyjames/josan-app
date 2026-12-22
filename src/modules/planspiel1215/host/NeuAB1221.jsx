@@ -5,12 +5,13 @@
 //  La carte d'origine n'est pas montée : son moteur pose un prix de nuit « simuliert » (55 €, D3) ; ici AUCUN montant —
 //  tout texte avec un montant devient « Preis je Nacht: nicht festgelegt ». Rien n'est écrit ; le Wochenplan ne change pas.
 // ============================================================
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react"; import { endpruefungAn } from "../../v2/anschluss/endpruefung1222.js";   // AU-6.23
 import { appStand } from "../../v2/anschluss/appStand.js";
 import { aktuellerLeser } from "../../v2/anschluss/sicht.js";
 import { teamEcranModell, MAX_TAGE_NOETIG } from "../../v2/ansicht/teamEcran1219/modell.js";
 import { kartenLeser, ohneBetrag } from "./konzeptNeuAB1221.js"; import NeuesProjektKnopf from "./plan1222/projekt/NeuesProjektKnopf.jsx";   // C2-KONZEPT-RECHTE P3 (planspiel:wenn_neues_projekt_1222 ; AUS : null)
 
+const NeuPruefzeile = lazy(() => import("./plan1222/simkern/Pruefzeile.jsx").then((m) => ({ default: m.NeuPruefzeile })));
 const NG = "nicht gelesen";
 export function Variante({ name, stand, L, an }) {
   const [auswahl, setAuswahl] = useState([]);
@@ -44,7 +45,7 @@ export function Variante({ name, stand, L, an }) {
         <span data-naechte="">Nächte: {m.naechte.length ? m.naechte.map((n) => `${n.tag} ${n.nachgewiesen == null ? NG : n.nachgewiesen} / ${n.soll}`).join(" · ") : "keine"}</span>
       </>}
       {ohneBetrag(m.texte).map((t) => <span key={t}>{t}</span>)}
-      <NeuesProjektKnopf modell={m} name={name} />
+      {endpruefungAn() ? <Suspense fallback={null}><NeuPruefzeile modell={m} name={name} stand={stand} /></Suspense> : null}<NeuesProjektKnopf modell={m} name={name} />
     </div>
   );
 }

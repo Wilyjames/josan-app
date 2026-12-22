@@ -12,7 +12,7 @@ import { RICHTER_OHNE_LOHN, hfAbdeckungAn, serverSperreAn, sperrSchalterStand } 
 import { mitDatenstand, zustandZeile, fehlendeQuellen } from "./datenFehlen.js";
 import { koennenTeilen } from "../personal/fragen.js"; import { funktionsLabel, FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";   /* R2 (19.12) : écriture officielle des fonctions */
 import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/zeit.js";
-import { grundOhneId } from "./dossierOhneId1220.js";   // fix:v2_dossier_ohne_id_1220 (AUS : le texte du moteur, même chaîne)
+import { grundOhneId } from "./dossierOhneId1220.js"; import { grundWort } from "./grundWort1222.js";   // fix:v2_dossier_ohne_id_1220 (AUS : le texte du moteur, même chaîne)
 import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
 import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
 import { gesamtPruefen } from "../szenario/gesamt.js"; import { neuBewertungMerken, neuberechnenEinrichten, V2_NEUBERECHNEN } from "../zeit/neuBewertung168.js"; import * as NEUBERECHNEN_MOTOR from "./neuberechnen.js"; import { schalterAn as schalterAn168 } from "../../../lib/schalterKarte.js"; neuberechnenEinrichten({ an: () => schalterAn168(V2_NEUBERECHNEN) === true, motor: NEUBERECHNEN_MOTOR });   // RACCORD C1 n° 19 (concept:v2_neuberechnen_1219 ; AUS : rien gardé, sortie de `lauf` identique)
@@ -164,7 +164,7 @@ export function nichtGeprueftText(l) {
   for (const d of SCHICHT_DOMAENEN) {
     const ja = ids.filter((id) => l.pruef[id] && l.pruef[id][d] && l.pruef[id][d].geprueft).length;
     if (ja === ids.length) continue;
-    const gruende = [...new Set(ids.map((id) => l.pruef[id] && l.pruef[id][d] && !l.pruef[id][d].geprueft ? l.pruef[id][d].grund : null).filter(Boolean))];
+    const gruende = [...new Set(ids.map((id) => l.pruef[id] && l.pruef[id][d] && !l.pruef[id][d].geprueft ? grundWort(l.pruef[id][d].grund) : null).filter(Boolean))];
     teile.push(ja === 0 && gruende.length && gruende.every((g) => / nicht gelesen$/.test(g)) ? `${DOMAENE_NAME[d]}: nicht geprüft (${gruende.join("; ")})` : `${DOMAENE_NAME[d]}: ${ja} von ${ids.length} Schichten geprüft (${gruende.join("; ")})`);   // R2 R-2 (19.12, COORD) : rien de lu → « nicht geprüft (… nicht gelesen) », jamais « 0 von n » (le vrai 0, jugé, reste)
   }
   if (!l.buero || !l.buero.gelesen) teile.push(`${DOMAENE_NAME.buero}: nicht geprüft (${l.buero ? l.buero.grund : "Vertretungsplan nicht gelesen"})`);

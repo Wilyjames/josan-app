@@ -22,7 +22,7 @@ const TITEL = Object.freeze({
   ausfall: "Person nicht einsetzbar", stunden_offen: "Schicht hängt",
   unfall: "Arbeitsunfall", panne: "Panne am Fahrzeug", unterkunft_weg: "Unterkunft fällt weg", material_fehlt: "Material fehlt",
 });
-const datum = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}`;
+export const datum = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}`;
 const spanne = (von, bis) => (von === bis ? `am ${datum(von)}` : `vom ${datum(von)} bis ${datum(bis)}`);
 const uhrOk = (u) => /^([01]?\d|2[0-3]):[0-5]\d$/.test(txt(u)) || txt(u) === "24:00";
 // « SIPO », « 100 », « 100 SI » : le même code que la lecture de l’app

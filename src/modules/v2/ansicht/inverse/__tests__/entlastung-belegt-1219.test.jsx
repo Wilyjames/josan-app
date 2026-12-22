@@ -46,6 +46,9 @@ const KOMPLEMENTE = Object.freeze({
     [" title={knopfGrundRest(r.anzahl <= 1, \"Mindestens eine\")}", ""],
     // fix:krise_reserve_echt_1222 (22.12, clé AUS : z.grundlage absent, le même texte) : la phrase, nommée
     ["{tt(z.grundlage || GRUNDLAGE)}", "{tt(GRUNDLAGE)}"],
+    // AU-6.23 (22.12, planspiel:plan_konzept_1222 AUS : v.zuteilungen absent, rien de rendu) : la vérification finale commune, nommée
+    ['import { Suspense, useMemo, useState } from "react"; import { Pruefzeile, vorschlagAus } from "../../anschluss/endpruefung1222.js";   // AU-6.23', 'import { useMemo, useState } from "react";'],
+    ["{v.zuteilungen ? <Suspense fallback={null}><Pruefzeile stand={stand} vorschlag={{ besetzung: vorschlagAus(v) }} /></Suspense> : null}", ""],
   ]),
   "src/modules/v2/ziel/strategie.js": Object.freeze([
     ["export function einheiten(o, bis) {", "function einheiten(o, bis) {"],

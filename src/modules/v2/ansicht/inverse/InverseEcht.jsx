@@ -8,7 +8,7 @@
 //  · Plan non chargé : « nicht gelesen » ; la Strategie GF retombe alors sur l'Übung existante (StrategieGF).
 //  Aucune liste déroulante, aucun nom, aucune ville, aucun montant de paie.
 // ============================================================
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react"; import { Pruefzeile, vorschlagAus } from "../../anschluss/endpruefung1222.js";   // AU-6.23
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx"; import { ohneKopieAn } from "../ohnekopie/schalter.js"; import { NichtGelesen } from "../ohnekopie/NichtGelesen.jsx";   /* C2-SANS-KOPIE (I159) : fix:v2_sans_kopie_1219 + echte_daten AN → l'Übung GF devient « nicht gelesen » ; AUS : à l'octet */
 import { useAppStand } from "../../anschluss/QuellenBand.jsx";
@@ -108,7 +108,7 @@ export function InverseEcht({ gf = false, uebung = null, stand: standVon = undef
           <div key={v.key} className="v2e-vgl-zeile" data-variante={v.key}>
             <span><b>{v.platz ? `${v.platz}. ${tt(v.titel)}` : tt(v.titel)}</b> · {tt(ZUSTAND[v.zustand] || v.zustand)}</span>
             <span>{v.stunden} {tt("möglich, wenn bestätigt")} · {tt("Kosten")}: <span data-kosten="">{tt(v.kosten || "nicht gemessen")}</span></span>
-            {z.vorschlagAktiv ? <span className="v2e-leise">{v.widersteht ? tt("hält die vorgeschlagene Störung") : tt("hält die vorgeschlagene Störung nicht")}</span> : null}
+            {z.vorschlagAktiv ? <span className="v2e-leise">{v.widersteht ? tt("hält die vorgeschlagene Störung") : tt("hält die vorgeschlagene Störung nicht")}</span> : null}{v.zuteilungen ? <Suspense fallback={null}><Pruefzeile stand={stand} vorschlag={{ besetzung: vorschlagAus(v) }} /></Suspense> : null}
           </div>
         ))}
         {z.hinweise.map((h) => <p key={h} className="v2e-leise">{tt(h)}</p>)}

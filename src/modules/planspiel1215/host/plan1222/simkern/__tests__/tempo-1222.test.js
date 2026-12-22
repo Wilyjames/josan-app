@@ -34,3 +34,11 @@ it("l'entreprise entière avec 20 places vides sur 110 × 56 : une réponse, sou
   if (process.env.SIMKERN_MASS) process.stderr.write(`TEMPO Firma ${Math.round(ms)} ms, ${f.antwort}, ${f.danach.minutenOffen} offen, ${f.satz}\n`);
   expect(ms).toBeLessThan(8000);
 }, 30000);
+
+it("la vérification finale avec trois renforts supposés sur 110 × 56 : sous 5 s", async () => {
+  const { endpruefung } = await import("../pruefen.js"), s = grosserStand(), w = s.weeks[0], t0 = performance.now();
+  const leer = structuredClone(s); leer.weeks[0].blocks.slice(0, 3).forEach((b) => b.pers[0].perDay.forEach((z) => { if (z.maId) { delete z.maId; delete z.gemeldet; } }));
+  const besetzung = leer.weeks[0].blocks.slice(0, 3).map((b, i) => { const d = b.days.findIndex((x) => x && x.uhrzeit); return { schichtId: `${w.tag}|${i}|${d}`, personId: `extern:${i}`, funktion: b.pers[0].perDay[d].funktion }; });
+  const r = endpruefung({ stand: leer, heute: MO, jetzt: null }, { besetzung }), ms = performance.now() - t0;
+  expect(r.je.length).toBe(3); expect(ms).toBeLessThan(5000); console.info(`endpruefung ${Math.round(ms)} ms`);
+});

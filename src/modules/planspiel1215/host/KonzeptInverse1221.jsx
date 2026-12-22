@@ -13,7 +13,7 @@ import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { zielSuchen, fragilitaet, fristen, strategie, REIHENFOLGE, BAND, NICHT_GELESEN } from "./konzeptInverseModell1221.js";
 import { stadtHalten, stadtLeeren, stadtMarke, stadtZeigen } from "./krisenStadt1221.js";
 import { INVERSE_ORT } from "./konzeptInverse1221.js";
-import { planKonzeptAn } from "./plan1222/tor.js";
+import { planKonzeptAn } from "./plan1222/tor.js"; import { Pruefzeile, vorschlagAus } from "../../v2/anschluss/endpruefung1222.js";   // AU-6.23 : la vérification finale commune
 
 const Zwilling = lazy(() => import("./plan1222/optimum/Zwilling.jsx"));   // PLAN 22.12 (clé planspiel:plan_konzept_1222 ; AUS : jamais chargé)
 
@@ -86,7 +86,7 @@ export function KonzeptInverse({ stand: standVon = undefined, heute: heuteVon = 
         <ol data-reihenfolge="">{REIHENFOLGE.map((t) => <li key={t}>{t}</li>)}</ol>
         {ziel && ziel.gelesen ? (ziel.varianten.length ? (
           <ul data-varianten="">{ziel.varianten.map((v) => (
-            <li key={v.key} data-variante={v.key}><b>{v.platz}. {v.titel}</b> · {v.zustand} · {v.stunden} möglich, wenn bestätigt · Kosten: {v.kosten}{v.haelt == null ? "" : v.haelt ? " · hält die Absage aus" : " · hält die Absage nicht aus"}</li>
+            <li key={v.key} data-variante={v.key}><b>{v.platz}. {v.titel}</b> · {v.zustand} · {v.stunden} möglich, wenn bestätigt · Kosten: {v.kosten}{v.haelt == null ? "" : v.haelt ? " · hält die Absage aus" : " · hält die Absage nicht aus"}{v.zuteilungen ? <Suspense fallback={null}><Pruefzeile vorschlag={{ besetzung: vorschlagAus(v) }} /></Suspense> : null}</li>
           ))}</ul>) : <p data-nicht-gelesen="">{NICHT_GELESEN}: keine Schicht in dieser Woche</p>) : <p>Erst oben „Ziel suchen“: dann stehen die Pläne hier in dieser Reihenfolge.</p>}
         {ziel && ziel.gelesen ? ziel.hinweise.map((h) => <p key={h}>{h}</p>) : null}
         {ziel && ziel.gelesen ? <p data-nicht-gelesen="">{NICHT_GELESEN}: {ziel.nichtGelesen.length ? ziel.nichtGelesen.join(", ") : "—"}</p> : null}
