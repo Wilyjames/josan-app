@@ -49,8 +49,9 @@ describe("personnel (R01–R04, R11, R37–R41, R50)", () => {
     expect(v2(ruheMitte()).find((x) => x[0] === "Süd")).toEqual(["Süd", "nicht_moeglich", 1]);
   });
   const nachNacht = () => mitNamen(stand({ weeks: [woche("KW51", [kasten("A", [[6, "22:00-06:00"]], [["SIPO", P(1)]])]), woche("KW52", [])], personen: [1], verf: verfuegbar("KW52", { 1: [0, 1, 2, 3, 4, 5, 6] }), qualis: [quali(1, "SIPO")] }));
-  // teamEcran1219/modell.js : aucun contrôle de repos
-  defekt("R04 · carte « Neue Baustelle » : après une nuit dimanche 22–6, lundi n'est pas « frei »", () => karte(nachNacht(), { auswahl: ["e01"] }).zeitraum.tage[0].gemeinsam, { ist: true, soll: false });
+  // D4, corrigé sous fix:neue_baustelle_ruhe_1222 (livrée AUS)
+  const montagNachNacht = () => karte(nachNacht(), { auswahl: ["e01"] }).zeitraum.tage[0].gemeinsam;
+  it("R04 · carte « Neue Baustelle » : après une nuit dimanche 22–6, lundi n'est pas « frei » ; clé AUS : hier", () => { expect(montagNachNacht()).toBe(true); prodAn({ "fix:neue_baustelle_ruhe_1222": "an" }); expect(montagNachNacht()).toBe(false); });
 
   const homonym = () => {
     const s = wo([kasten("A", NACHT, [["SIPO", ["Alex Muster", "e01"]]]), kasten("B", NACHT, [["SIPO", null]])], [1, 2], { 1: [0], 2: [0] }, [quali(1, "SIPO"), quali(2, "SIPO")]);
@@ -76,9 +77,16 @@ describe("personnel (R01–R04, R11, R37–R41, R50)", () => {
     }
   });
   const getrennt = () => wo([], [1, 2], { 1: [0], 2: [1] }, [quali(1, "SIPO"), quali(2, "SIPO")]);
-  // teamEcran1219/modell.js (`basis`) : stand.verf et stand.qualis jamais lus
-  defekt("R40 · carte « Neue Baustelle » : X « ja » lundi seul, Y mardi seul → 0 h prête, aucun jour commun", () => { const z = karte(getrennt(), { auswahl: ["e01", "e02"] }).zeitraum; return [z.stundenBereit, z.stundenGefragt, z.tage.filter((t) => t.gemeinsam).length]; }, { ist: [16, 16, 7], soll: [0, 16, 0] });
-  defekt("R41 · carte « Neue Baustelle » : X et Y libres lundi, projet limité au mardi → sans solution", () => karte(wo([], [1, 2], { 1: [0], 2: [0] }, [quali(1, "SIPO"), quali(2, "SIPO")]), { auswahl: ["e01", "e02"], festTag: "2026-12-15" }).zeitraum.stundenBereit, { ist: 16, soll: 0 });
+  // D2, corrigé sous fix:neue_baustelle_verfuegbarkeit_1222 (livrée AUS)
+  const VERF_AN = { "fix:neue_baustelle_verfuegbarkeit_1222": "an" };
+  it("R40 · carte « Neue Baustelle » : X « ja » lundi seul, Y mardi seul → 0 h prête, aucun jour commun ; clé AUS : hier", () => {
+    const z40 = () => { const z = karte(getrennt(), { auswahl: ["e01", "e02"] }).zeitraum; return [z.stundenBereit, z.stundenGefragt, z.tage.filter((t) => t.gemeinsam).length]; };
+    expect(z40()).toEqual([16, 16, 7]); prodAn(VERF_AN); expect(z40()).toEqual([0, 16, 0]);
+  });
+  it("R41 · carte « Neue Baustelle » : X et Y libres lundi, projet limité au mardi → sans solution ; clé AUS : hier", () => {
+    const h41 = (festTag) => karte(wo([], [1, 2], { 1: [0], 2: [0] }, [quali(1, "SIPO"), quali(2, "SIPO")]), { auswahl: ["e01", "e02"], festTag }).zeitraum.stundenBereit;
+    expect(h41("2026-12-15")).toBe(16); prodAn(VERF_AN); expect([h41("2026-12-15"), h41("2026-12-14")]).toEqual([0, 16]);
+  });
   it("R40 / R41 : les mêmes indisponibilités saisies comme absences acceptées sont, elles, respectées ; le plan ne change pas", () => {
     const s = wo([], [1, 2], {}, [], { antraege: [abwesend(1, "2026-12-15", "2026-12-20"), { ...abwesend(2, "2026-12-14"), id: "x" }, abwesend(2, "2026-12-16", "2026-12-20")] });
     const vor = JSON.stringify(s); const z = karte(s, { auswahl: ["e01", "e02"] }).zeitraum;
