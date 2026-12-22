@@ -4,6 +4,8 @@ import { handStilSetzen } from "../hand/stil.js";
 
 export const STIL_ID = "ps1215-ville-fristen";
 export const FRISTEN_CSS = `
+/* notre place est remise après chaque nouveau dessin du panneau : sans cela, le navigateur « compense » et le panneau file vers le bas */
+.ps1215 .pl-blatt-i{overflow-anchor:none}
 .vf{margin:0 0 var(--psd-a4);font-family:var(--jf);color:var(--psd-text);font-size:var(--psd-t-text);line-height:1.5}
 .vf-kopf{display:flex;flex-wrap:wrap;gap:var(--psd-a1) var(--psd-a3);align-items:baseline;justify-content:space-between;margin:0 0 var(--psd-a2)}
 .vf-kopf h3{margin:0;font-size:var(--psd-t-titel);line-height:1.3;font-weight:700;color:var(--psd-tinte)}

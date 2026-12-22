@@ -13,6 +13,8 @@ export function echtePorten() {
     wer() { const a = verlaufAkteur() || {}; return { name: akteurPerson(a.name) || a.name || DROLE_LABEL[a.drole] || "", drole: a.drole || "", maId: a.maId || null }; },
     rechte: schreibRechteAktuell,
     darf: (bereich, drole) => darfSchreiben(bereich, drole, schreibRechteAktuell()) === true,
+    // VILLE-FRISTEN 22.12 (AU-8.2, appelée clé AN seulement) : les droits relus au serveur au moment de l'accord ; sans réponse en 5 s, ceux de l'app restent et le serveur juge l'écriture
+    rechteNeu: async () => (await import("../ville-fristen/rechte.js")).rechteNeuLesen(),
     bereichName: (b) => (SCHREIB_BEREICHE[b] || {}).label || b,
     profilName: (p) => DROLE_LABEL[p] || p,
     wartet: wartetInSchlange,
@@ -21,6 +23,7 @@ export function echtePorten() {
     verlauf: logEreignis,
     neuLesen: async (qk) => { const { queryClient } = await import("../../../../../data/queryClient.js"); await Promise.all(qk.map((queryKey) => queryClient.invalidateQueries({ queryKey }))); },
     woche: async (tag) => (await import("../../../../../data/repositories/planung.js")).planungRepository.readWeek(tag, { basis: false }),
+    tippt: async (tag) => (await import("../../../../pwa/neue-version.js")).eingabeLaeuftFuer("plan:schreiben:" + tag),   // VILLE-FRISTEN 22.12, appelée clé AN seulement : cette semaine attend encore son enregistrement
     plan: async () => { const [m, k, c, x] = await Promise.all([import("../../../../../lib/ketten/planErsatz.js"), import("../../../../../lib/ketten/repository.js"), import("../../../../../lib/schichtKern.js"), import("../../../../../lib/ketten/kontext.js")]);
       return { lage: m.planLage, einsetzen: m.ersatzEinsetzen, zurueck: m.ersatzZurueck, zelle: (w, o) => { const z = m.zelleVon(w, o) || {}; return String((z.abgerechnet ? z.abMaId : z.maId) || ""); }, uebernehmen: m.ersatzZelleUebernehmen, kontext: x.ersatzKontext, ketten: k.kettenRepository, einsaetze: c.weekEinsaetzeOhnePaie }; },
     einplanen: () => import("./planPorten.js"),

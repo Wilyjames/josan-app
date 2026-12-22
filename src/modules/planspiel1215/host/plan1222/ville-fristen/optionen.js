@@ -159,5 +159,5 @@ export function optionenAus(stand) {
   const zeilen = alle.filter((z) => z.zustand === "dringend" || z.zustand === "offen").sort(nach);
   const g = s.gelesen || {};
   return { gelesen: g.plan === true, zeilen, abgelaufen: alle.filter((z) => z.zustand === "abgelaufen").sort((a, b) => -nach(a, b)), ohneUhrzeit: alle.filter((z) => z.zustand === "zu_pruefen").sort((a, b) => (a.iso < b.iso ? -1 : 1)),
-    nichtGelesen: QUELLEN.filter(([k]) => g[k] !== true).map(([, w]) => w), naechste: zeilen[0] || null };
+    nichtGelesen: QUELLEN.filter(([k]) => g[k] !== true && !liste(s.verborgen).includes(k)).map(([, w]) => w), verborgen: QUELLEN.filter(([k]) => liste(s.verborgen).includes(k)).map(([, w]) => w), naechste: zeilen[0] || null };
 }

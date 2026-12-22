@@ -4,6 +4,7 @@
 // ============================================================
 import { useState, useSyncExternalStore } from "react";
 import { Knopf, Gesten, Werte, Laden, Fehler, Zeichen } from "../design/Bauteile.jsx";
+import { wegFuer } from "./rechte.js";
 import HandGesten from "../hand/HandGesten.jsx";
 import HandUebernehmen from "../hand/HandUebernehmen.jsx";
 import { BescheidTeil, NeuesTeil, UeberfluessigTeil } from "./BescheidTeil.jsx";
@@ -28,6 +29,7 @@ function Annahmen({ bestand, werte }) {
 const nameVon = (o) => [o.person || (o.typ === "schicht" ? "Freier Posten" : o.name), ""].filter(Boolean).join("");
 function Taten({ z, stadt }) {
   const [geste, setGeste] = useState(null), fertig = () => stadt.bestand.lesen();
+  const weg = wegFuer(z, stadt.profil()), [nein, setNein] = useState(false);
   const frei = z.art === "ersatz" && z.objekte.some((o) => !o.person);
   if (geste) return <HandUebernehmen eingebettet titel={geste.name} aktionen={[{ id: "frist", ...geste.aktion }]} onFertig={fertig} onZu={() => setGeste(null)} />;
   return (
@@ -35,7 +37,8 @@ function Taten({ z, stadt }) {
       {(z.gesten || []).length ? <Gesten>{z.gesten.map((g) => <Knopf key={g.name} art="haupt" onClick={() => setGeste(g)}>{g.name}</Knopf>)}</Gesten> : null}
       {z.objekte.filter((o) => o.typ !== "schicht" || o.person).map((o, i) => <div key={`${o.id}|${i}`} className="vf-objekt">{stadt.namen() ? <strong>{nameVon(o)}</strong> : null}<HandGesten objekt={o} an={ja} onFertig={fertig} /></div>)}
       {frei ? <p className="vf-leise">Einen freien Posten besetzt du im Wochenplan.</p> : null}
-      <Gesten>{z.ansicht ? <Knopf onClick={() => stadt.ziel(z.ansicht)}>{z.ansichtWort} öffnen</Knopf> : null}{z.baustelle && stadt.hausVon(z.baustelle) && !stadt.amHaus ? <Knopf onClick={() => stadt.zeigen(z.baustelle)}>Baustelle zeigen</Knopf> : null}</Gesten>
+      <Gesten>{weg ? <Knopf onClick={() => { if (stadt.ziel(weg.ziel) === false) setNein(true); }}>{weg.wort} öffnen</Knopf> : null}{z.baustelle && stadt.hausVon(z.baustelle) && !stadt.amHaus ? <Knopf onClick={() => stadt.zeigen(z.baustelle)}>Baustelle zeigen</Knopf> : null}</Gesten>
+      {nein ? <p className="vf-leise" role="status">Dieser Schirm ist für dein Profil nicht offen.</p> : null}
     </>
   );
 }
@@ -90,7 +93,8 @@ export function OptionenAnsicht({ stadt, nur = null }) {
       {ohne.length ? <details className="vf-mehr"><summary>Ohne Uhrzeit im Plan · {ohne.length}</summary><ul className="vf-liste">{ohne.map(reihe)}</ul></details> : null}
       {nur == null ? <Annahmen bestand={stadt.bestand} werte={w.annahmen} /> : null}
       {o.nichtGelesen.length ? <p className="vf-leise">Nicht gelesen: {o.nichtGelesen.join(", ")}. Was dort abläuft, fehlt in dieser Liste.</p> : null}
-      <p className="vf-leise">Aus Wochenplan, Fahrten, Unterkunft, Nachweisen und Fuhrpark der App{Number.isInteger(s.gelesenAm) ? `, gelesen ${wannText(s.gelesenAm, s.jetzt)}` : ""}.{w.annahmen.vorbereitungMin ? ` Vorbereitung ${dauerText(w.annahmen.vorbereitungMin)} ist eine Annahme.` : ""}</p>
+      {o.verborgen.length ? <p className="vf-leise">Dein Profil sieht diese Bereiche nicht: {o.verborgen.join(", ")}. Was dort abläuft, steht nicht in dieser Liste.</p> : null}
+      <p className="vf-leise">Aus {o.verborgen.length ? "den Bereichen" : "Wochenplan, Fahrten, Unterkunft, Nachweisen und Fuhrpark"} der App{Number.isInteger(s.gelesenAm) ? `, gelesen ${wannText(s.gelesenAm, s.jetzt)}` : ""}.{w.annahmen.vorbereitungMin ? ` Vorbereitung ${dauerText(w.annahmen.vorbereitungMin)} ist eine Annahme.` : ""}</p>
     </section>
   );
 }

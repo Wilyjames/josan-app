@@ -12,10 +12,11 @@ function Andere({ s, porten, laeuft, ersetzen }) {
     : <><p>Stattdessen möglich. Reserviert ist noch nichts:</p><Gesten>{l.map((o) => <Knopf key={o.name + o.neben} gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => ersetzen(s.id, o.werte)}>{o.name}{o.neben ? ` · ${o.neben}` : ""}</Knopf>)}</Gesten></>}</div>;
 }
 
-export default function AccordTeil({ s, accord, vorher, laeuft, porten }) {
+export default function AccordTeil({ s, weg = false, accord, vorher, laeuft, porten }) {
   useEffect(() => { stilSetzen(); }, []);
+  if (weg) return null;   // laissé de côté : aucun Ja ne vaut pour ce pas
   const ae = s.aenderungen || [], ja = accord.ja.includes(s.id), wartet = vorher && accord.wartet.get(s.id), neu = s.accord === "neu";
-  const pris = vorher && hatAlternative(s.art) && !(s.lage && s.lage.zweites) && (s.stand === "gesperrt" || (neu && ae.some((x) => x.zeile === "bestand")));
+  const pris = vorher && hatAlternative(s.art) && !(s.lage && (s.lage.zweites || s.lage.schein)) && (s.stand === "gesperrt" || (neu && ae.some((x) => x.zeile === "bestand")));
   if (!ae.length && !wartet && !pris && !(vorher && accord.runde && s.stand === "bereit" && !neu)) return null;
   return (
     <div className="vf-accord" data-vf-accord={neu ? "neu" : "gilt"}>

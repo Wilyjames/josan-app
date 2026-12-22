@@ -8,7 +8,7 @@ import { handgriff } from "./katalog.js";
 import { echtePorten } from "./porten.js";
 import { txt, isoVon, HandNein } from "./form.js";
 import { messungJetzt } from "./tagebuch.js";
-import { villeFristenAn } from "../ville-fristen/schalter.js"; import { aenderungenVon, accordVon, wasGeht, lageErgaenzen } from "../ville-fristen/accord.js";   // VILLE-FRISTEN 22.12 (planspiel:ville_fristen_1222 ; AUS : la relecture d'avant, à l'identique) — §14.3, §16.8
+import { villeFristenAn } from "../ville-fristen/schalter.js"; import { aenderungenVon, accordVon, wasGeht, lageErgaenzen } from "../ville-fristen/accord.js"; import { planFrisch } from "../ville-fristen/planFrisch.js";   // VILLE-FRISTEN 22.12 (planspiel:ville_fristen_1222 ; AUS : la relecture d'avant, à l'identique) — §14.3, §16.8
 
 export { handAn, handFensterMelden } from "./fenster.js";
 export { ART, STAND, WERTE, PLAN_KONZEPT_SCHALTER } from "./_vertrag.js";
@@ -90,11 +90,13 @@ function ergebnisVon(plan, schritte) {
  * AN (§14.3) : tout est relu, droits compris. Rien n'a changé (ou un simple libellé) → null, on exécute. Sinon un NOUVEAU plan, à montrer :
  * les pas touchés portent leurs écarts et attendent un nouveau Ja ; les autres gardent le leur. Rien n'est parti.
  */
+const RECHT_WEG = [{ feld: "recht", name: "Dein Recht", alt: "erlaubt", neu: "nicht mehr erlaubt", zeile: "recht" }];   // sans droit, l'état n'est pas lu : on dit le droit, pas des valeurs « leer »
 async function neuVorlegen(plan, dran, porten) {
+  if (typeof porten.rechteNeu === "function") { try { await porten.rechteNeu(); } catch (e) { console.warn("[hand] Rechte", e && e.message); } }
   const frisch = await Promise.all(dran.map((s, i) => pasBauen({ ...s.aktion, basis: undefined }, i, { ...porten, davor: dran.slice(0, i).map((x) => x.aktion) })));
   let anders = false; const neu = new Map();
   dran.forEach((s, i) => {
-    const f = frisch[i], ae = aenderungenVon(s.art, s.lage, f.lage), accord = accordVon(ae), weg = f.stand !== STAND.bereit;
+    const f = frisch[i], ae = f.stand === STAND.ohneRecht ? RECHT_WEG : f.lage ? aenderungenVon(s.art, s.lage, f.lage) : [], accord = accordVon(ae), weg = f.stand !== STAND.bereit;
     if (weg || accord === "neu") anders = true;
     neu.set(s.id, { ...f, id: s.id, ruf: s.ruf, aktion: s.aktion, aenderungen: ae, accord: weg ? "neu" : accord });
   });
@@ -134,6 +136,7 @@ export async function handAusfuehren(plan, { ja = false, ohne: ohne0 = [], zuges
       if (!lage || (abweichung(erwartet.get(s.id), lage).length && !(accord && s.accord === "gilt"))) throw Object.assign(new HandNein("Der Stand hat sich gerade geändert."), { stand: STAND.veraltet });
       const u = urteilen(h, w, lage, p);
       if (u.stand !== STAND.bereit) throw Object.assign(new HandNein(u.grund), { stand: u.stand });
+      if (accord) await planFrisch(s.art, w, p);
       const r = (await h.tun(w, lage, p)) || {};
       const wartet = !!(r.schluessel && p.wartet(r.schluessel));
       s.stand = wartet ? STAND.wartet : r.teil ? STAND.teil : STAND.erledigt;
@@ -159,14 +162,14 @@ async function spur(p, aktion, plan, erg) {
 
 export const kannZurueck = (s) => !!(s && s.stand === STAND.erledigt && s.zurueck && s.zurueck.moeglich && s.ergebnis && s.ergebnis.merk);
 /** Défait les pas réversibles, le dernier d'abord ; s'arrête au premier refus. `nur` : les ids choisis (absent : tous). */
-export async function handZurueck(ergebnis, { nur = null, onSchritt = null, porten = echtePorten() } = {}) {
+export async function handZurueck(ergebnis, { nur = null, onSchritt = null, porten = echtePorten(), accord = villeFristenAn() } = {}) {
   const aus = ergebnis.schritte.map((s) => ({ ...s })), wahl = nur ? new Set(nur) : null;
   const dran = aus.filter((s) => kannZurueck(s) && (!wahl || wahl.has(s.id))).reverse();
   let ok = 0, schlecht = 0;
   for (const s of dran) {
     if (schlecht) break;
     const h = handgriff(s.art);
-    try { await h.rueck(s.aktion.werte, s.ergebnis.merk, mitHilfe(porten, s.ruf)); s.stand = STAND.zurueck; s.grund = "Zurückgenommen."; ok += 1; try { await porten.neuLesen(h.neu || []); } catch { /* l'écran relira */ } }
+    try { if (accord) await planFrisch(s.art, s.aktion.werte, porten); await h.rueck(s.aktion.werte, s.ergebnis.merk, mitHilfe(porten, s.ruf)); s.stand = STAND.zurueck; s.grund = "Zurückgenommen."; ok += 1; try { await porten.neuLesen(h.neu || []); } catch { /* l'écran relira */ } }
     catch (e) { schlecht += 1; s.grund = `Rückgängig ging nicht: ${fehlerText(e)}`; }
     if (onSchritt) onSchritt({ ...s });
   }
