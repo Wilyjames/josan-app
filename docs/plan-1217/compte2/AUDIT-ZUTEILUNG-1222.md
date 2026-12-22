@@ -102,7 +102,7 @@ Responsable d'un lot : il veille à ce que ses lignes soient fermées. Lot 0 : P
 | AU-5.13 | Pour chaque Ablauf : dossier sur son étape, titulaire, suppléant, porteur effectif, délai déclaré et observé, condition de sortie ; « startet », « informiert », « ergänzt » ; étape sautée, retard, blocage humain, attente | 1 | PLAN-ABLAEUFE | h94 | trois dossiers | pas encore |
 | AU-5.14 | Quatre vues : « Läuft gerade », « Wartet auf dich », « Probleme », « Der Zwilling macht gerade » ; attente de preuve = destinataire et prochaine relance | 1 | PLAN-ABLAEUFE, K7 | h94 en partie | les quatre vues | pas encore |
 | AU-5.15 | Une place par rôle : direction, Einsatzleitung, projet, terrain ; les autres : trois priorités au plus, le reste dans « Mehr » ; tri urgence, gain net, échéance ; jamais « Alles erledigt » pendant un chargement | 1 | PLAN-PROFILE, K12 | h94 | 15 profils, ouverture lente | pas encore |
-| AU-5.16 | Suppléance complète, de l'absence au retour ; travail réaffecté avec les droits, confirmations suivies, résumé ; urgence critique droit à la direction | 3 | K5 | h94 | le cycle entier | pas encore |
+| AU-5.16 | Suppléance complète, de l'absence au retour ; travail réaffecté avec les droits, confirmations suivies, résumé ; urgence critique droit à la direction | 3 | K5 | h94 | le cycle entier | pas encore (K10, 1440 @e2b479551c4 : pièce vide, suppléante refusée, écran périmé) |
 
 ## §6 · La simulation et les neuf capacités
 | N° | Ce que l'audit demande | Lot | Fenêtre | État | Preuve (épreuve de l'audit) | Verdict ABNAHME |
@@ -153,7 +153,7 @@ Responsable d'un lot : il veille à ce que ses lignes soient fermées. Lot 0 : P
 | AU-8.4 | Exécuter dans l'ordre ; pas d'envoi « endgültig » si une condition bloquante reste ; demande de confirmation ≠ plan confirmé | 3 | UEBERNEHMEN | à éprouver | envoi avec tâche ouverte | pas encore · le plan part avec un pas ouvert (@2d23b56d891) |
 | AU-8.5 | Reprendre : double clic, coupure, nouvel essai sans doublon ; étapes faites, fautive, suspendues ; reprendre le reste seulement | 3 | UEBERNEHMEN, K5 | h94 en partie | échec provoqué à l'étape 2 | pas encore (K10, 1440 @e2b479551c4 : jamais de doublon, 3 défauts) |
 | AU-8.6 | « Rückgängig » : ce qui est encore réversible ; notification reçue = correctif ; respecter les changements d'après | 3 | UEBERNEHMEN | h94 en partie | annuler après un autre changement | pas encore · un pas annulé, base relue ; aucun correctif proposé après envoi (@2d23b56d891) |
-| AU-8.7 | Mesurer dans le même dossier : gain simulé, tâche transmise, acceptée, couverture vérifiée, travail constaté, preuve acceptée, effet en euros | 3 | UEBERNEHMEN, K5 | h94 en partie | les sept états | pas encore |
+| AU-8.7 | Mesurer dans le même dossier : gain simulé, tâche transmise, acceptée, couverture vérifiée, travail constaté, preuve acceptée, effet en euros | 3 | UEBERNEHMEN, K5 | h94 en partie | les sept états | pas encore (K10, 1440 @e2b479551c4 : pas dans un même dossier, deux états absents) |
 | AU-8.8 | Droits : simulation sans écriture, paie ni lue ni changée par le jeu, parcours sensibles limités, rien vers Lexoffice ; aussi liens profonds, historique, réponses de Josan, exports, vues partagées | 3 | KONZEPT-RECHTE | h94 en partie | matrice essayée | pas encore |
 | AU-8.9 | Grand écran : masquer site, noms, motifs ; consultations tracées ; la conséquence sans le motif | 3 | KONZEPT-RECHTE | en cours (P2 journal) | vue partagée | pas encore |
 
@@ -184,7 +184,7 @@ Responsable d'un lot : il veille à ce que ses lignes soient fermées. Lot 0 : P
 | AU-10.C8 | LN refusé puis bonne pièce jointe deux fois → une correction, même dossier | 5 | LUECKEN-A | neuf | id. | pas encore |
 | AU-10.C9 | Droit perdu avant l'accord → refus propre, rien écrit | 5 | LUECKEN-A | neuf | id. | pas encore |
 | AU-10.C10 | Source indisponible puis correction tardive → état incomplet daté, deux versions | 5 | NICHT-GELESEN | neuf | id. | pas encore |
-| AU-10.C11 | Titulaire parti, suppléant, retour → un seul changement de porteur | 5 | K5 | neuf | id. | pas encore |
+| AU-10.C11 | Titulaire parti, suppléant, retour → un seul changement de porteur | 5 | K5 | neuf | id. | pas encore (K10, 1440 @e2b479551c4 : un seul changement, visible après rechargement) |
 | AU-10.C12 | Rejouer R04 et R07 avec leurs données anonymes | 5 | PLAN-REGLER | h94 (corrigés) | id. | pas encore |
 
 ## §11 · Téléphone, vitesse, preuves

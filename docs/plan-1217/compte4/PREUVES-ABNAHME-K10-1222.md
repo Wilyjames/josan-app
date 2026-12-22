@@ -34,3 +34,41 @@ Auteurs des lots : K5, K11, K12. K10 ne juge aucun de ses lots. Même forme que 
 - Petit défaut : avec 3 étapes d'accord sur 15, la carte écrit « 11 Schritte werden gerade gemacht ». Trois étapes ont pris 26,6 s.
 - **Non joué** : 390.
 - **Verdict : pas encore** (pas de doublon dans tous les essais ; double clic et reprise en défaut).
+
+## AU-5.16 et AU-10.C11 · De l'absence au retour (chefin, Materialwirtschaft, Fuhrpark, 1440)
+
+**Départ** : le Fuhrpark est absent du 21. au 24.12., suppléance : Materialwirtschaft. Chaque profil dans sa propre session.
+
+| Étape | Clics | Obtenu | Relecture |
+|---|---|---|---|
+| Ouvrir la passation | bâtiment Fuhrpark › « Übergabe » | **pas bon** : la pièce est vide et les onglets sont collés (« ÜbergabeDossiers 3Was Josan darf… »). Deux paquets posent le même style | |
+| *Suite jouée avec le style de K5 ajouté à la main dans la page, pour juger le reste* | | | |
+| Le titulaire écrit sa note | Fuhrpark : texte › « Speichern » | **bon** : « 1 Notiz geschrieben », tout de suite | 1 note |
+| La suppléance la voit | Materialwirtschaft, bâtiment déjà ouvert | **pas bon** : « Noch keine Notiz geschrieben » 20 s plus tard. Visible après avoir quitté et rouvert | |
+| Lire et reprendre | « Gelesen und übernommen » | **bon** : « Die Vertretung hat die Notiz gelesen » | 1 reçu |
+| Travailler à la place du titulaire | « Dossiers » › étape Fuhrpark bloquée | **pas bon** : « Weitermachen kann nur das verantwortliche Profil ». La suppléante du moment est refusée | rien d'écrit |
+| Note de retour | texte › « Speichern » | **bon** | 1 note |
+| « Mein Platz » de la suppléante | bouton « Mein Platz » | **pas bon** : « Rückgabe heute um 24 Uhr · 0 offen gehen mit », alors que la passation dit « bis 24.12.2026 · 1 Dossier offen » | |
+| Retour du titulaire | fin de l'absence avancée au 21.12. ; quitter la ville et y revenir | **pas bon** : toujours « Läuft », « noch nicht gelesen », et dessous la note de retour déjà là. Faux tant que la page n'est pas rechargée | |
+| Même retour, page rechargée | | **bon** : « Zurück », « Wieder da ab 22.12.2026 », résumé ; la suppléante n'a plus la passation ; la chefin lit pareil | aucune tâche n'a changé de porteur |
+
+- Causes lues : style, `ville-propagation/stadt.js:175` et `ville-passation/teil.js:97` prennent le même identifiant `vp1222-stil` ; `ville-propagation/stil.js:36` cache `.vp-karte`. Refus, `ville-passation/wieder.js:17` attend `abwesend === true`, que le serveur ne donne qu'à la direction (`null` pour les autres).
+- **Non joué** : urgence critique droit à la direction, 390, urgence pendant l'absence de la suppléante.
+- **Verdict AU-5.16 : pas encore.**
+- **Verdict AU-10.C11 : pas encore** : le porteur ne change qu'une fois (bon), mais l'écran ne le montre qu'après rechargement et sans style.
+
+## AU-8.7 · Les sept états dans le même dossier (chefin, 1440)
+
+**Départ** : après trois reprises réelles depuis « Wenn? ».
+
+| État demandé | Où je l'ai vu | Obtenu |
+|---|---|---|
+| gain simulé | bâtiment Gedächtnis › « Was wurde hier entschieden? » | « Erwartet waren 97,5 Std. weniger », écrit **trois fois** pour une seule simulation, même quand 1 étape sur 10 est faite |
+| tâche transmise, acceptée | bâtiment du profil › « Getan oder geschafft » | Angefragt, Angekommen, Antwort da, Geprüft : bon, une marche n'est jamais sautée |
+| couverture vérifiée | même endroit, LN-Management | « Abgedeckt: nicht gelesen » (dit honnêtement) |
+| travail constaté | pas trouvé | absent |
+| preuve acceptée | LN-Management, « Freigegeben 31 » | par feuille, pas lié à la décision |
+| effet en euros | pas trouvé | absent ; seul l'effet en heures est lu |
+
+- Trois endroits différents, aucun dossier ne porte les sept. L'auteur est écrit « p-rolle-chefin@ » : un compte, pas un nom.
+- **Verdict : pas encore.** 390 non joué.
