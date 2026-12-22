@@ -42,7 +42,7 @@ export function ausVorgaengen(sp, punkte, { jetzt, lesung = { dossiers: true, ke
           const l = sp.letzt.get(e.id); if (l && l.nr === p.schritt.nr && jetzt - l.fakt.gesehen < NACHLESEN_MS) { Object.assign(l.fakt, { zustand: p.zustand, grund: grund(l.fakt.form, p, v, l.grund), text: l.fakt.form === "weiter" ? `${p.name}: weiter an ${p.traeger.name}` : l.fakt.form === "start" ? `${p.name}: gestartet, jetzt bei ${p.traeger.name}` : l.fakt.text }); sp.ergaenzt = true; continue; }
         }
         const form = { neu: "start", weiter: "weiter", frei: "frei", fertig: "ende" }[e.art] || (p.motive[0].key === "wartet_fakt" || p.motive[0].key === "verspaetet" ? "uhr" : "schranke");
-        const neuF = fakt(sp, { form, vorgang: e.id, name: e.name, von: v ? haus(v) : null, nach: p ? haus(p) : null, zustand: p ? p.zustand : "gruen", kritisch: !!(p || v).alarm, zeit: null, jetzt,
+        const neuF = fakt(sp, { form, vorgang: e.id, name: e.name, schritt: p ? p.schritt.nr : null, von: v ? haus(v) : null, nach: p ? haus(p) : null, zustand: p ? p.zustand : "gruen", kritisch: !!(p || v).alarm, zeit: null, jetzt,
           text: e.text, grund: grund(form, p, v), bereich: "ablauf" });
         aus.push(neuF); if (p && (form === "start" || form === "weiter")) sp.letzt.set(e.id, { fakt: neuF, nr: p.schritt.nr, grund: neuF.grund }); else sp.letzt.delete(e.id);
       }
@@ -106,9 +106,10 @@ export function buendeln(fakten) {
 }
 const GRUPPE = { start: "Ablauf gestartet", weiter: "Schritt weitergegeben", schranke: "Ablauf angehalten", uhr: "Ablauf in Verzug", frei: "Ablauf geht weiter", ende: "Ablauf beendet", korrektur: "Frist geändert" };
 
-/** Le repère fixe d'un Vorgang sur la carte : { art: "schranke" | "uhr", text } ou null (il avance). Le délai est toujours écrit. */
-export function marke(p) {
-  if (!p || p.zustand === "gruen") return null;
-  const k = p.motive[0].key, r = p.frist.rest, spaet = r != null && r < 0;
-  return { art: k === "wartet_fakt" || k === "verspaetet" ? "uhr" : "schranke", text: spaet ? `${-r} ${r === -1 ? "Tag" : "Tage"} zu spät` : p.frist.tag ? `bis ${datumText(p.frist.tag).slice(0, 6)}` : "ohne Frist", satz: `${p.motive[0].titel}: ${p.motive[0].text}` };
+const FARBE = { gruen: "ok", orange: "zb", rot: "eng" };
+/** Un paquet dans la forme que la ville sait déjà dessiner (PL.karte.fakt) : d'où, vers où, une étiquette courte avec l'heure. `ort` = PL.flussOrt. */
+export function signal(f, ort = null) {
+  const o = (b) => (b && ort ? ort(b) : null), von = o(f.von), nach = f.form === "ende" ? "org.gedaechtnis" : o(f.nach) || von || "netz";   // personne ne porte l'étape : le réseau, comme les petits trains
+  const kern = f.anzahl > 1 || !f.vorgang ? f.text : `${f.name} · ${f.form === "ende" ? "beendet" : f.form === "korrektur" ? "Frist geändert" : f.form === "schranke" || f.form === "uhr" ? (f.form === "uhr" ? "in Verzug" : "angehalten") : f.form === "frei" ? "geht weiter" : `Schritt ${f.schritt}`}`;
+  return { leben: true, id: f.id, vonOrt: von || (f.form === "start" ? "org.haende" : nach), nachOrt: nach, z: { zustand: FARBE[f.zustand] || "ok" }, text: `${kern} · ${f.wann}` };
 }

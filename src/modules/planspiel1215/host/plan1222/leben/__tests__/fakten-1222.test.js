@@ -2,7 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { ablaeufeLesen } from "../../ablaeufe/index.js";
 import { PROBE_HEUTE, probeDossiers, probeKetten, probeMessung, probeStandKlein, probeVerlauf } from "../../ablaeufe/_probe.js";
-import { ausJournal, buendeln, marke, speicherNeu } from "../fakten.js";
+import { ausJournal, buendeln, signal, speicherNeu } from "../fakten.js";
 import { ANSAGE_MS, gedaechtnisNeu, nachgeholtText } from "../gedaechtnis.js";
 
 const T = Date.parse("2026-12-22T10:00:00Z"), LESUNG = { dossiers: true, ketten: true };
@@ -47,9 +47,11 @@ describe("LEBEN · ce qui est nouveau", () => {
     const b = lesen(g, A.map((x) => (x.id === p.id ? { ...x, frist: { ...x.frist, tag: "2026-12-30" } } : x)));
     expect(b).toHaveLength(1); expect(b[0].form).toBe("korrektur"); expect(b[0].grund).toMatch(/^Vorher \d\d\.\d\d\.\d{4}, jetzt 30\.12\.2026\.$/);
   });
-  it("arrêt et attente ont un repère fixe avec délai, un Vorgang qui avance n'en a pas", () => {
-    for (const p of A) { const m = marke(p); if (p.zustand === "gruen") expect(m).toBeNull(); else { expect(["schranke", "uhr"]).toContain(m.art); expect(m.text).toMatch(/zu spät$|^bis \d\d\.\d\d\.$|^ohne Frist$/); expect(m.satz).toBeTruthy(); } }
-    expect(new Set(A.map((p) => (marke(p) || {}).art))).toEqual(new Set([undefined, "schranke", "uhr"]));
+  it("le signe sur la carte : court, daté, vers le bon lieu ; un groupe dit son nombre", () => {
+    const g = gedaechtnisNeu(); lesen(g, ohne(eins.id)); const [b] = lesen(g, A), s = signal(b, (x) => `prof.${x}`);
+    expect(s.text).toBe(`${eins.name} · Schritt ${eins.schritt.nr} · erkannt um 11:00 Uhr`); expect(s.nachOrt).toBe(b.nach ? `prof.${b.nach}` : "netz"); expect(s.vonOrt).toBe("org.haende"); expect(s.leben).toBe(true);
+    const [n] = lesen(g, [...A, ...klon(12)]); expect(signal(n).text).toBe("12 × Ablauf gestartet · erkannt um 11:00 Uhr");
+    const [e] = lesen(g, A.filter((p) => p.id !== eins.id).concat(klon(12))); expect(signal(e, (x) => `prof.${x}`).nachOrt).toBe("org.gedaechtnis");
   });
   it("le Lohn ne passe jamais sur la carte", () => {
     const g = gedaechtnisNeu(); lesen(g, A); expect(lesen(g, [...A, { ...eins, id: "geheim", lohn: true }])).toEqual([]);

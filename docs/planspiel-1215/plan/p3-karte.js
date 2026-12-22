@@ -772,7 +772,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (!gZuege) return; gZuege.textContent = ""; const je = {};
     (liste || []).forEach((d) => { const o = ORT[ortVon(d.ort) || "netz"]; if (!o) return; const n = (je[o.id] = (je[o.id] || 0) + 1) - 1, x = f1(o.x + o.aa + 20 + n * 30), y = f1(o.y + 8 + n * 15), f = d.zustand === "eng" || /blockiert/.test(d.text || "") ? ROT : d.zustand === "zb" || /versp/.test(d.text || "") ? GELB : MINT;
       const g = el("g", { class: "o zug-o", tabindex: 0, role: "button", "aria-label": `Dossier: ${d.name} · ${d.text || ""}` }, gZuege); g.dataset.o = d.id; el("title", {}, g).textContent = `${d.name} · ${d.text || ""}`;
-      g.innerHTML = `<ellipse cx="${x + 2}" cy="${y + 3}" rx="17" ry="8" fill="#02080D" fill-opacity=".5"/>${PL.appLeben && PL.appLeben() ? `<ellipse class="zug-puls" cx="${x}" cy="${y - 4}" rx="20" ry="10" fill="none" stroke="${f}" stroke-width="2"/>` : ""}${quader(x, y, 0.5, 0.2, 7.5, { saat: n + 3, an: 1, l: "#DCE7EE", r: "#9FB6C6", t: f, licht: "#0A1B27", licht2: "#0A1B27" })}<rect class="treffer" x="${x - 20}" y="${y - 18}" width="40" height="32"/>`; { const Z = LEBEN(); if (Z && Z.zug) Z.zug(g, d, x, y); } });
+      g.innerHTML = `<ellipse cx="${x + 2}" cy="${y + 3}" rx="17" ry="8" fill="#02080D" fill-opacity=".5"/>${PL.appLeben && PL.appLeben() ? `<ellipse class="zug-puls" cx="${x}" cy="${y - 4}" rx="20" ry="10" fill="none" stroke="${f}" stroke-width="2"/>` : ""}${quader(x, y, 0.5, 0.2, 7.5, { saat: n + 3, an: 1, l: "#DCE7EE", r: "#9FB6C6", t: f, licht: "#0A1B27", licht2: "#0A1B27" })}<rect class="treffer" x="${x - 20}" y="${y - 18}" width="40" height="32"/>`; });
   }
 
   // ---------- les signes en mouvement (la grammaire) ----------
@@ -1057,19 +1057,20 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     flussPruefT += dt; if (flussPruefT >= 2) { flussPruefT = 0; const F = PL.appFluss ? PL.appFluss() : null; if (F !== flussVon) { flussVon = F; flussI = 0; flussUhr = 0; flussRunde = -1; if (F) flussBauen(F); else if (gFluss) gFluss.textContent = ""; } }
     const F = flussVon; if (!F) { if (flussLeg) { flussLeg.remove(); flussLeg = null; } return; }
     flussLegT += dt; if (flussLegT >= 1) { flussLegT = 0; flussLegende(F); }
-    if (LEBEN()) return;   // PLAN 1222 : dans « Jetzt », l'histoire ne se rejoue pas toute seule (mode « Verlauf »)
+    if (LEBEN() || (window.PL_APP && "tempo" in window.PL_APP)) return;   // PLAN 1222 (« tempo » : la relecture commandée de ROUGES-SUITE a sa propre horloge) : dans « Jetzt », l'histoire ne se rejoue pas toute seule (mode « Verlauf »)
     const N = F.betrieb ? sinnN(F.betrieb) : F.netz; if (!N || !N.ereignisse.length) return;
     flussUhr += dt; const L = flussLaenge(N), runde = Math.floor(flussUhr / L); if (runde !== flussRunde) { flussRunde = runde; flussI = 0; }
     const tv = N.von + ((flussUhr % L) / L) * (N.bis - N.von); let n = 0;
     while (flussI < N.ereignisse.length && N.ereignisse[flussI].t <= tv) { const e = N.ereignisse[flussI++]; if (n++ < 3) flussPastille(e); }   // plus de 3 dans la même image : comptées, pas dessinées
   }
+  const ebeneUnten = () => { let g = welt.querySelector(":scope > .fx-unten"); if (!g) { g = el("g", { class: "fx fx-unten" }, null); welt.insertBefore(g, gChip); } return g; };   // PLAN 1222 : un mouvement passe SOUS les noms
   // FIDÉLITÉ 16.12 : un fait observé (p1b-app.js PL.appFakten) → une pastille glisse UNE fois du profil d'avant au profil qui a
   // le pas, et l'heure reste affichée quelques secondes. Rien d'autre ne bouge.
   function fakt(f) {
-    if (LEBEN()) return;   // PLAN 1222 : host/plan1222/leben/ montre le fait
-    const nach = f.nach ? `prof.${f.nach}` : "org.gedaechtnis", von = f.von ? `prof.${f.von}` : "org.haende", p = wo(von), q = wo(nach); if (!q) return;
+    const Z = LEBEN(); if (Z && !f.leben) return;   // PLAN 1222 : les faits viennent de host/plan1222/leben/ (une fois, regroupés), dans le dessin d'hier
+    const nach = f.nachOrt || (f.nach ? `prof.${f.nach}` : "org.gedaechtnis"), von = f.vonOrt || (f.von ? `prof.${f.von}` : "org.haende"), p = wo(von), q = wo(nach); if (!q) return;
     const farbe = ZUSTAND_FARBE()[(f.z && f.z.zustand) || "ok"] || MINT, weg = p && p !== q ? gleisWeg(von, nach) || bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 2 }, 60) : null;
-    if (weg) lauf(weg, (g) => { el("circle", { r: 16, class: "fx-hof" }, g); el("circle", { r: 7.5, fill: farbe, stroke: "#06141D", "stroke-width": 2 }, g); }, { cls: "sp-gleis", dauer: 2.4 });
+    if (weg && !(Z && PL.ruhig())) lauf(weg, (g) => { el("circle", { r: 16, class: "fx-hof" }, g); el("circle", { r: 7.5, fill: farbe, stroke: "#06141D", "stroke-width": 2 }, g); }, { cls: "sp-gleis", dauer: 2.4, ebene: Z ? ebeneUnten() : null });
     const s = String(f.text || ""), w = breite(s, 13) + 20, g = el("g", { class: "fx-frist fakt" }, gFx); el("rect", { x: q.x + q.w / 2 - 6, y: q.y - q.h / 2 - 30, width: w, height: 22, rx: 11 }, g); tx(g, q.x + q.w / 2 + 4, q.y - q.h / 2 - 14.5, s, "t-zst", 13);
     setTimeout(() => { g.style.transition = "opacity .8s"; g.style.opacity = 0; setTimeout(() => g.remove(), 900); }, 9000);   // l'heure reste lisible 9 s, sans image calculée
   }
@@ -1111,7 +1112,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
       const dx = (x1 - x0) / cam.k, dy = (y1 - y0) / cam.k; cam = { x: cam.x + dx, y: cam.y + dy, k: cam.k }; if (ziel) { ziel.von = { x: ziel.von.x + dx, y: ziel.von.y + dy, k: ziel.von.k }; ziel.nach = grenzen(ziel.nach); } setzen(); if (PLAN_AN && !ziel) entzerren(); },
     fokus, waehlen, zustand, marke, karteProbe, probeZeilen, bezuege, zuege, fakt, wecken: () => wecken(), gewaehlt: () => gewaehlt,
     decken: (l) => { const neu = Array.isArray(l) ? l : []; const anders = PLAN_AN && JSON.stringify(neu) !== JSON.stringify(DECKEN); DECKEN = neu; if (anders) entzerren(); /* tout de suite : un panneau qui grandit ne couvre jamais une étiquette, même une image */ deckenPruefen(); },   // DESIGN PREMIUM 1218 (p9-design.js)
-    flussPruefen: () => { if (!host || !host.isConnected) return; flussPruefT = 2; flussLegT = 1; flussTakt(0); }, bogen, ebeneUnten: () => { let g = welt.querySelector(":scope > .fx-unten"); if (!g) { g = el("g", { class: "fx fx-unten" }, null); welt.insertBefore(g, gChip); } return g; },
+    flussPruefen: () => { if (!host || !host.isConnected) return; flussPruefT = 2; flussLegT = 1; flussTakt(0); }, bogen, ebeneUnten,
     fxLeeren, fxSignal, fxKarte, fxHand, fxBlitz, fxZug, fxAlarm, fxFrist, gleisWeg, lauf, zugBau, ebeneFx: () => gFx, pause: (p) => { pausiert = !!p; wecken(); }, wecken,
     haus: (id) => HAUS.get(id) || null, hausName, zeileVon, viertel: (ort) => VIERTEL.get(ort) || { n: 0, fehlt: 0 }, haeuser: () => ZELLEN, frei: () => FREI, freiJe: () => FREI_Z,
     hausZeile: (n) => ZHAUS.get(n) || null,
