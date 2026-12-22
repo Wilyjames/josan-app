@@ -18,6 +18,9 @@ const am = new Date(Date.now() - 75 * 864e5).toISOString();
 await q("insert into public.zwilling_soll (ziel, wert, einheit, art, geaendert_am) values ('glied:5', 0.9, 'anteil', 'ersetzt', $1) on conflict (ziel) do update set wert = 0.9, einheit = 'anteil', aktiv = true, geaendert_am = $1", [am]).catch((e) => console.log("SOLL", e.message));
 console.log("Spalten soll_verlauf", (await q("select column_name c from information_schema.columns where table_name = 'zwilling_soll_verlauf' order by ordinal_position")).map((x) => x.c).join(), "| kette", spalten.join());
 await q("insert into public.zwilling_soll_verlauf (ziel, vorher, nachher, von_profil, am) values ('glied:5', null, $1::jsonb, 'chefin', $2)", [JSON.stringify({ geste: "ersetzen", wert: 0.9 }), am]).catch((e) => console.log("VERLAUF", e.message));
+await q("insert into public.zwilling_frist (art, element, portee, portee_ref, wert, einheit) values ('objektiv', 'plan_bestaetigt', 'firma', '', 3, 'tage')").catch((e) => console.log("FRIST", e.message));
+console.log("Spalten frist-journal", (await q("select table_name t, string_agg(column_name, ',' order by ordinal_position) c from information_schema.columns where table_schema = 'public' and column_name = 'ziel' and table_name like 'zwilling%verlauf%' group by 1").catch(() => [])).map((x) => x.t).join());
+await q("insert into public.zwilling_regler_verlauf (art, ziel, vorher, nachher, von_profil, am) values ('frist', 'objektiv:plan_bestaetigt@firma', $1::jsonb, $2::jsonb, 'chefin', $3)", [JSON.stringify({ wert: 2, einheit: "tage" }), JSON.stringify({ wert: 3, einheit: "tage" }), am]).catch((e) => console.log("FRIST-VERLAUF", e.message));
 const fristen = async () => JSON.stringify(await q("select element, portee, portee_ref, wert::float w, aktiv from public.zwilling_frist where element = 'ln_3t' order by portee, portee_ref"));
 
 for (const breite of breiten.split(",").map(Number)) {
@@ -38,7 +41,7 @@ for (const breite of breiten.split(",").map(Number)) {
     const R = (id) => p.locator(`[data-e22-regler="${id}"]`).first();
     const probieren = async (ort, id, tun) => {
       await oeffne(ort); const r = R(id); if (!(await r.count())) return sag("FEHLT", ort, id, eins(await s.text(".e22-ort")).slice(0, 300));
-      await tun(r); await s.ruhig(8000); await p.waitForTimeout(300); sag(`PROBE ${id}:`, eins(await r.innerText()).slice(0, 900)); await r.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); await p.waitForTimeout(300); await s.bild(`${n}-probe-${id.replace(/[^a-z0-9]+/gi, "-")}.jpg`);
+      await tun(r); await s.ruhig(8000); await p.waitForFunction((i) => { const e = document.querySelector(`[data-e22-regler="${i}"]`); return e && !/wird gerechnet/.test(e.textContent); }, id, { timeout: 45000 }).catch(() => {}); await p.waitForTimeout(300); sag(`PROBE ${id}:`, eins(await r.innerText()).slice(0, 900)); await r.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); await p.waitForTimeout(300); await s.bild(`${n}-probe-${id.replace(/[^a-z0-9]+/gi, "-")}.jpg`);
       const v = p.getByText("Verwerfen", { exact: true }); if (await v.count()) await k(v.first());
     };
     const mehr = (r) => k(r.getByRole("button", { name: "mehr", exact: true })), wenig = (r) => k(r.getByRole("button", { name: "weniger", exact: true }));
@@ -47,6 +50,9 @@ for (const breite of breiten.split(",").map(Number)) {
     // AU-6.14, AU-9.5 : six réglages
     await probieren("g5", "soll.glied.5", wenig);
     await probieren("g5", "frist.objektiv.ln_3t", wenig);
+    // AU-9.5 : aucun cas inventé pour celle-ci ; l'app n'écrit qu'un fait groupé, le rejeu lit les Schichten et leurs réponses
+    sag("Fakten schicht_unbestaetigt:", JSON.stringify(await q("select id, frist, daten->'stunden' std from public.zwilling_fakten where regel = 'schicht_unbestaetigt'")));
+    await probieren("g3", "frist.objektiv.plan_bestaetigt", mehr);
     await probieren("prof.lnb", "vertretung.lnb", async (r) => { const v = r.locator("[data-e22-vorschlag]"); if (await v.count()) return k(v); await k(r.locator(".e22-wahl")); await k(r.locator(".e22-option input:not(:checked)").first()); });
     await probieren("prof.lnb", "traeger.lnb", async (r) => { const o = r.locator(".e22-option"); sag("Personen:", await o.count()); if (await o.count()) await k(o.first()); });
     const kat = "kat.e1653ac7cc";
@@ -67,7 +73,7 @@ for (const breite of breiten.split(",").map(Number)) {
     } else sag("FEHLT Baustelle", eins(await s.text(".pli")).slice(0, 900));
     // AU-1.6 : la promesse face au résultat, la correction
     await p.evaluate(() => { try { window.PL_SEITE.innenZu(); } catch { /* rien d'ouvert */ } }); await p.waitForTimeout(600); await k(p.locator(".pl-fragen button", { hasText: "Einstellen" }).first()); await p.waitForTimeout(500); await s.ruhig(8000); await k(p.getByRole("tab", { name: "Hat es gewirkt" })); await p.waitForTimeout(400);
-    sag("GEWIRKT:", eins(await s.text(".e22-verlauf")).slice(0, 1200)); const ko = p.locator("[data-e22-korrektur] button").first(); if (await ko.count()) { await k(ko); await s.ruhig(6000); sag("KORREKTUR:", eins(await s.text(".e22-leiste"))); } await s.bild(`${n}-gewirkt.jpg`);
+    sag("GEWIRKT:", eins(await s.text(".e22-verlauf")).slice(0, 2200)); const ko = p.locator("[data-e22-korrektur] button").first(); if (await ko.count()) { await k(ko); await s.ruhig(6000); sag("KORREKTUR:", eins(await s.text(".e22-leiste"))); } await s.bild(`${n}-gewirkt.jpg`);
   } catch (e) { sag("FEHLER", String(e.message).slice(0, 700)); await s.bild(`${n}-fehler.jpg`).catch(() => {}); }
   finally { const b = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth).catch(() => null);  sag("Konsole", s.konsole.slice(0, 6), "4xx", [...new Set(s.http4)].slice(0, 8), "fremd", s.fremd.length, "Überlauf", b); await s.zu(); }
 }

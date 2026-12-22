@@ -39,8 +39,9 @@ function ziel(r, wert, w, { quellen }) {
 /** Un rejeu → la phrase : cas en retard signalés, alertes en plus ou en moins, minutes concernées. */
 export function fristSatz(a) {
   const v = a.vorher, n = a.nachher, d = n.spaet - v.spaet, min = a.stundenVorher != null && a.stundenNachher != null ? Math.round((a.stundenNachher - a.stundenVorher) * 60) : null;
-  const meld = d === 0 ? "Keine Meldung mehr oder weniger." : `${Math.abs(d)} ${Math.abs(d) === 1 ? "Meldung" : "Meldungen"} ${d > 0 ? "mehr" : "weniger"}.`;
-  return ja(`${n.spaet} von ${n.anzahl} ${n.anzahl === 1 ? "Fall" : "Fällen"} zu spät gemeldet, heute sind es ${v.spaet}. ${meld} ${min == null ? "Die Minuten dazu sind nicht gemessen." : `Betroffen: ${String(Math.abs(min)).replace(/\B(?=(\d{3})+$)/g, ".")} Minuten${a.geschaetzt ? ", zum Teil geschätzt" : ""}.`}`,
+  const wort = a.wort || ["Fall", "Fälle", "Fällen", "zu spät gemeldet"];
+  const meld = d === 0 ? (a.wort ? "Das ändert hier nichts." : "Keine Meldung mehr oder weniger.") : a.wort ? `Als verspätet gemeldet: ${Math.abs(d)} ${d > 0 ? "mehr" : "weniger"}.` : `${Math.abs(d)} ${Math.abs(d) === 1 ? "Meldung" : "Meldungen"} ${d > 0 ? "mehr" : "weniger"}.`;
+  return ja(`${n.spaet} von ${n.anzahl} ${n.anzahl === 1 ? wort[0] : wort[2]} ${wort[3]}, heute sind es ${v.spaet}. ${meld} ${min == null ? "Die Minuten dazu sind nicht gemessen." : `Betroffen: ${String(Math.abs(min)).replace(/\B(?=(\d{3})+$)/g, ".")} Minuten${a.geschaetzt ? ", zum Teil geschätzt" : ""}.`}`,
     { meldungen: d, minuten: min });
 }
 const ausWirkung = (w) => (w.berechenbar && w.faelle ? fristSatz({ ...w.faelle, stundenVorher: w.stunden ? w.stunden.vorher : null, stundenNachher: w.stunden ? w.stunden.nachher : null, geschaetzt: !!(w.stunden && w.stunden.art === "geschaetzt") }) : nicht(w.grund || ""));

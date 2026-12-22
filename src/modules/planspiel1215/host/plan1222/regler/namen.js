@@ -4,10 +4,10 @@
 const f = (name, satz, o = {}) => Object.freeze({ name, satz, profil: null, glieder: [], wirkt: [], bed: [], projekt: false, max: null, ...o });
 
 export const FRIST = Object.freeze({
-  "vorwarnung:abfahrt": f("Wann eine offene Schicht dringend wird", "So viele Stunden vor Beginn rückt eine offene Schicht nach oben.", { profil: "einsatzleiter", glieder: [2], wirkt: [2, 3], bed: ["person_regel", "einweisung", "fahrzeug", "fahrt", "unterkunft", "material"], projekt: true, max: 336 }),
+  "vorwarnung:abfahrt": f("Wann eine offene Schicht dringend wird", "So viele Stunden vor Beginn rückt eine offene Schicht nach oben.", { profil: "einsatzleiter", glieder: [2], wirkt: [2, 3], bed: ["person_regel", "einweisung", "fahrzeug", "fahrt", "unterkunft", "material"], projekt: true, max: 336, davor: true }),
   "objektiv:entscheidung_2t": f("Zeit für eine Entscheidung", "So lange darf eine Entscheidung der Geschäftsführung offen bleiben.", { profil: "chefin", projekt: true, max: 20 }),
   "objektiv:blockiert_2t": f("Zeit für eine blockierte Aufgabe", "So lange darf eine Aufgabe blockiert sein, bevor sie als Abweichung zählt.", { profil: "teamleiter", projekt: true, max: 14 }),
-  "objektiv:plan_bestaetigt": f("Wann die Schichten bestätigt sein sollen", "So viele Tage vor Wochenbeginn soll jede Schicht bestätigt sein.", { profil: "einsatzleiter", glieder: [2, 3], wirkt: [2, 3, 4], projekt: true, max: 14 }),
+  "objektiv:plan_bestaetigt": f("Wann die Schichten bestätigt sein sollen", "So viele Tage vor Wochenbeginn soll jede Schicht bestätigt sein.", { profil: "einsatzleiter", glieder: [2, 3], wirkt: [2, 3, 4], projekt: true, max: 14, misst: 3, davor: true }),   // davor : compté avant l'échéance ; misst : le maillon où l'effet se voit (« Hat es gewirkt »)
   "objektiv:abwesenheit_tag": f("Zeit, eine Abwesenheit einzuordnen", "So schnell soll klar sein, warum jemand fehlt.", { profil: "einsatzleiter", glieder: [3, 4], wirkt: [2, 3, 4], projekt: true, max: 14 }),
   "objektiv:vorschuss_2t": f("Zeit für einen Vorschuss", "So lange darf ein Vorschuss-Antrag offen bleiben.", { profil: "lohn", max: 20 }),
   "objektiv:ln_3t": f("Wann der Leistungsnachweis raus sein soll", "So viele Werktage nach der Woche soll der Nachweis verschickt sein.", { profil: "lnb", glieder: [5, 7], wirkt: [5, 7], projekt: true, max: 20 }),

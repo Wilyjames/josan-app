@@ -14,6 +14,7 @@ import { wertPruefen } from "./schreiben.js";
 import { messung } from "../stunde/_vertrag.js";
 import { probenBauen, KEINE_ANTWORT } from "./proben.js";
 import { kundenListe } from "./kundenListe.js";
+import { schichtRejeu, SCHICHT_FRISTEN } from "./schichtRejeu.js";
 import * as netz from "../../../gesten/netzSteuerung.js";
 import { sollQuellen } from "../../gestenBruecke.js";
 import { sollJeGliederVoll, anteileAusHistorie } from "../../../../zwillingRegler/leitstand/kette.js";
@@ -25,12 +26,14 @@ import { globalSetzen, leererEntwurf } from "../../../../tagesbericht/netzSteuer
 import { werteVon } from "../../../../../lib/zwilling/reglerSimulation.js";
 
 export const TAGE = 28;
+const BERLIN = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" });
 /** Les lectures de calcul ; les bancs en remplacent autant qu'ils veulent (`porten`). */
 export const WIRKUNG_PORTEN = Object.freeze({
   fristWirkung: ({ element, wert, baustelle = null, tage = TAGE }) => tor("zwilling_frist_wirkung", { p_element: element, p_wert: wert, p_tage: tage, p_baustelle: baustelle }),
   rejeu: (element, wert) => leitstandPorten().hebelRejeu(element, wert, TAGE),
   ziel: (modell) => reglerPorten().ziel(modell),
   faelle: () => tor("zwilling_faelle_vier_wochen", {}),
+  antworten: async () => { const { sGet } = await import("../../../../../lib/storage.js"); return sGet("state:conf2", null); },   // la lecture du tableau des confirmations
 });
 
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -99,7 +102,15 @@ async function kundenRejeu(P, f, w, quellen, o) {
   const summe = (s) => { const l = alle.map((a) => a[s]), n = (feld) => l.reduce((x, y) => x + (y[feld] || 0), 0), h = l.map((y) => (y.spaet === 0 ? 0 : zahl(y.stunden))); return { anzahl: n("anzahl"), spaet: n("spaet"), stunden: h.some((x) => x == null) ? null : R1(h.reduce((x, y) => x + y, 0)), ohne_stunden: n("ohne_stunden"), geschaetzt: n("geschaetzt") }; };
   return { heute: summe("heute"), simuliert: summe("simuliert") };
 }
-async function frist(r, wert, { quellen, P, tage = null }) {
+/** Les Schichten réelles d'abord (AU-9.5) : l'app n'écrit qu'un fait groupé par sujet, sans Frist ni heures. null : pas lisible ou rien là. */
+async function echteSchichten(P, f, w, hier, quellen, heute, tage) {
+  if (!SCHICHT_FRISTEN.includes(f.element) || !quellen.leitstand) return null;
+  const k = f.portee === "kunde" ? (kundenListe(quellen) || []).find((x) => x.kunde === f.ref) : null; if (f.portee === "kunde" && !k) return null;
+  const conf2 = f.element === "plan_bestaetigt" ? await Promise.resolve().then(() => P.antworten()).catch(() => null) : null;
+  const a = schichtRejeu({ element: f.element, hier: Number(hier), wert: w, tage: tage || TAGE, orte: k ? k.baustellen : f.portee === "projekt" ? [f.ref] : null, leitstand: quellen.leitstand, conf2, heute });
+  return a && a.heute.anzahl > 0 ? a : null;
+}
+async function frist(r, wert, { quellen, P, heute = "", tage = null }) {
   const f = r.frist, w = wert && typeof wert === "object" ? wert.wert : Number(wert), n = fristName(f.art, f.element), modell = /^([a-z0-9_]{2,40})#([1-8])$/.exec(f.element);
   const andere = n ? kreuz(n.glieder, n.wirkt, quellen) : [];
   if (f.portee === "profil") return nichts("Für ein einzelnes Profil lässt sich das nicht nachrechnen.");
@@ -115,6 +126,8 @@ async function frist(r, wert, { quellen, P, tage = null }) {
   if (f.art !== "objektiv" || !EINSTELLUNG_ELEMENTE.includes(f.element)) return nichts(n && (n.glieder.length || n.bed.length) ? "Der Zwilling hat dafür noch keine Messung aus den letzten vier Wochen." : "Diese Frist hängt an keiner Stunde der Kette.");
   const ort = f.portee === "projekt" ? f.ref : null;
   const o = tage ? { tage } : {};
+  const echt = await echteSchichten(P, f, w, r.heute.wert, quellen, heute, tage);
+  if (echt) return ausRejeu(echt, w, f.einheit, andere, f.element === "ln_3t" ? "Nachweise der letzten vier Wochen" : "Antworten auf die Schichten der letzten vier Wochen");
   let a = f.portee === "kunde" ? await kundenRejeu(P, f, w, quellen, o) : await P.fristWirkung({ element: f.element, wert: w, baustelle: ort, ...o });
   if ((!a || a.fehler) && !ort && !tage && f.portee !== "kunde") a = await P.rejeu(f.element, w);   // sans la lecture des heures : les cas seuls
   if (!a || a.fehler || a.gemessen === false) return nichts("Die letzten vier Wochen sind gerade nicht lesbar.");
@@ -122,17 +135,20 @@ async function frist(r, wert, { quellen, P, tage = null }) {
   return ausRejeu(a, w, f.einheit, andere, "Fälle der letzten vier Wochen");
 }
 const mitDauer = (n, e) => dauerText(n, e).replace(/(Werktag|Tag)e$/, "$1en");   // « mit 2 Werktagen »
+const WORT = { fall: ["Fall", "Fälle", "Fällen"], schicht: ["Schicht", "Schichten", "Schichten", "zu spät beantwortet"], nachweis: ["Nachweis", "Nachweise", "Nachweisen", "zu spät da"] };
 function ausRejeu(a, w, einheit, andere, quelle) {
   const v = a.heute, n = a.simuliert, d = n.spaet - v.spaet, hv = v.spaet === 0 ? 0 : zahl(v.stunden), hn = n.spaet === 0 ? 0 : zahl(n.stunden), mitH = "stunden" in v && hv != null && hn != null;
   const dh = mitH ? R1(hn - hv) : null, ohne = Math.max(v.ohne_stunden || 0, n.ohne_stunden || 0), gesch = (v.geschaetzt || 0) + (n.geschaetzt || 0) > 0;
-  const saetze = [`Mit ${mitDauer(w, einheit)} wären in den letzten vier Wochen ${n.spaet} von ${n.anzahl} ${n.anzahl === 1 ? "Fall" : "Fällen"} zu spät gewesen. Heute zählen ${v.spaet}.`];
+  const wort = WORT[a.wort] || WORT.fall, faelle = (z) => `${z} ${z === 1 ? wort[0] : wort[1]}`;
+  const saetze = [`Mit ${mitDauer(w, einheit)} wären in den letzten vier Wochen ${n.spaet} von ${n.anzahl} ${n.anzahl === 1 ? wort[0] : wort[2]} zu spät gewesen. Heute zählen ${v.spaet}.`];
+  if (a.ohne_zeit) saetze.push(`${faelle(a.ohne_zeit)} ohne gespeicherte Uhrzeit ${a.ohne_zeit === 1 ? "ist" : "sind"} nicht mitgerechnet.`);
   if (mitH && dh !== 0) saetze.push(dh > 0 ? "Diese Stunden sind damit nicht gerettet. Du erfährst nur früher davon." : "Diese Stunden fallen dann später auf.");
   if (mitH && ohne) saetze.push(`${faelle(ohne)} ohne Stundenangabe ${ohne === 1 ? "ist" : "sind"} nicht mitgerechnet.`);
   if (!mitH) saetze.push("Wirkung in Stunden: nicht berechenbar.");
   if (d !== 0 || dh) saetze.push(KEINE_ANTWORT);
   const satz = d === 0 && !dh ? "In den letzten vier Wochen hätte das nichts geändert."
     : dh ? `${gesch ? "Etwa " : ""}${std(dh)} wären ${dh > 0 ? "früher" : "später"} aufgefallen.` : `${faelle(Math.abs(d))} ${Math.abs(d) === 1 ? "wäre" : "wären"} ${d > 0 ? "früher" : "später"} aufgefallen.`;
-  return gut({ satz, saetze, andere, faelle: { vorher: { anzahl: v.anzahl, spaet: v.spaet }, nachher: { anzahl: n.anzahl, spaet: n.spaet }, tage: TAGE, quelle },
+  return gut({ satz, saetze, andere, faelle: { vorher: { anzahl: v.anzahl, spaet: v.spaet }, nachher: { anzahl: n.anzahl, spaet: n.spaet }, tage: TAGE, quelle, ...(a.wort ? { wort: WORT[a.wort] } : {}) },
     stunden: mitH ? { vorher: hv, nachher: hn, differenz: dh, einheit: "h", art: gesch ? "geschaetzt" : "gemessen", sinn: "frueher_bemerkt", quelle } : null });
 }
 
@@ -173,13 +189,13 @@ const JE = { soll, profilziel, frist, vertretung, selbst, autonomie, netz: netzW
 const OHNE = { traeger: "Wer eine Aufgabe bekommt, ändert keine gemessene Stunde.", verteilung: "Wer eine Aufgabe bekommt, ändert keine gemessene Stunde.", ablauf: "Für einen einzelnen Ablauf gibt es noch keine Nachrechnung.", schwelle: "Diese Schwelle passt der Zwilling erst nach neuen Fällen an." };
 
 /** L'effet de `wert` sur ce réglage. Ne lève jamais ; ce qui ne se calcule pas : berechenbar false, sans aucun chiffre. */
-export async function reglerWirkung(regler, wert, { quellen = {}, stand = null, porten = {}, jetzt = () => new Date() } = {}) {
+export async function reglerWirkung(regler, wert, { quellen = {}, stand = null, porten = {}, jetzt = () => new Date(), heute = "" } = {}) {
   const am = jetzt().toISOString();
   if (!regler) return { ...nichts("Diese Einstellung gibt es nicht."), gerechnetAm: am };
   if (regler.fest) return { ...nichts(regler.fest.satz), gerechnetAm: am };
   const falsch = wertPruefen(regler, wert);
   if (falsch) return { ...nichts(falsch), gerechnetAm: am };
-  const ctx = { quellen, stand, P: { ...WIRKUNG_PORTEN, ...porten }, profilName }, gilt = `Nur ausprobiert. Es gilt weiter: ${regler.heute.text}.`;
+  const ctx = { quellen, stand, heute: heute || BERLIN.format(jetzt()), P: { ...WIRKUNG_PORTEN, ...porten }, profilName }, gilt = `Nur ausprobiert. Es gilt weiter: ${regler.heute.text}.`;
   // `proben` : maintenant et sur quatre semaines, à la demande de l'écran seulement (reglerProben) ; le chemin inverse n'en a pas besoin
   try { return { ...(JE[regler.art] ? await JE[regler.art](regler, wert, ctx) : nichts(OHNE[regler.art] || "Dafür gibt es noch keine Nachrechnung.")), gilt, gerechnetAm: am }; }
   catch (e) { console.error(e); return { ...nichts("Die Nachrechnung hat nicht geklappt."), gerechnetAm: am }; }
@@ -188,7 +204,7 @@ export async function reglerWirkung(regler, wert, { quellen = {}, stand = null, 
 export async function reglerProben(regler, wert, o = {}) {
   const w = await reglerWirkung(regler, wert, o);
   if (!regler || regler.fest || wertPruefen(regler, wert)) return w;
-  const ctx = { quellen: o.quellen || {}, stand: o.stand || null, P: { ...WIRKUNG_PORTEN, ...(o.porten || {}) }, profilName };
+  const ctx = { quellen: o.quellen || {}, stand: o.stand || null, heute: o.heute || BERLIN.format((o.jetzt || (() => new Date()))()), P: { ...WIRKUNG_PORTEN, ...(o.porten || {}) }, profilName };
   if (regler.art === "frist") ctx.kurz = () => frist(regler, wert, { ...ctx, tage: 7 });
   // les proben disent déjà les cas en retard : la phrase longue du rejeu ne se répète pas
   const saetze = regler.art === "frist" ? w.saetze.filter((t) => !t.startsWith("Mit ")) : w.saetze;

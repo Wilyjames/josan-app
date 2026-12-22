@@ -6,7 +6,7 @@
 //  wirkung : la part mesurée la semaine d'avant et la dernière semaine close. Deux mesures côte à côte, sans dire « grâce à ».
 // ============================================================
 import { STUFEN_TEXT } from "./_vertrag.js";
-import { dauerText, prozentText, GLIED } from "./namen.js";
+import { dauerText, prozentText, fristName, GLIED } from "./namen.js";
 import { profilName, reglerNach } from "./katalog.js";
 import { sollQuellen } from "../../gestenBruecke.js";
 import { anteileAusHistorie, sollBewertung } from "../../../../zwillingRegler/leitstand/kette.js";
@@ -52,7 +52,7 @@ function lesen(e, katalog) {
 const plus = (iso, n) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 /** La part du maillon la semaine d'avant la décision et la dernière semaine close (au moins une semaine pleine après elle). */
 function gemessen(r, am, quellen, x = {}, gilt = false) {
-  const nr = r && r.art !== "schwelle" ? Number((/^g([2-57])$/.exec(r.wirktAuf[0] || "") || [])[1]) : NaN, tag = Date.parse(am);
+  const nr = r && r.art !== "schwelle" ? Number((r.art === "frist" && (fristName(r.frist.art, r.frist.element) || {}).misst) || (/^g([2-57])$/.exec(r.wirktAuf[0] || "") || [])[1]) : NaN, tag = Date.parse(am);
   if (!nr || !Number.isFinite(tag)) return null;
   const berlin = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date(tag)), wt = (new Date(`${berlin}T12:00:00Z`).getUTCDay() + 6) % 7, montag = plus(berlin, -wt);
   const alleZeilen = sollQuellen(quellen), s = alleZeilen.historie, h = (m, g) => { const z = s.find((x) => x && x.montag === m && Number(x.glied) === g); return z && z.stunden != null ? Number(z.stunden) : null; };
@@ -76,12 +76,12 @@ function vergleich({ r, x, gilt, vorher, nach, alle }) {
     if (!gilt || neu == null || R1(neu * 100) === R1(x.nachher)) return aus;
     return { ...aus, korrektur: { id: r.id, wert: R1(neu * 100), text: prozentText(neu), warum: neu < soll ? "Vier Wochen lang nicht erreicht. Dieser Wert wurde schon gehalten." : "Vier Wochen in Folge gehalten. Das Ziel darf etwas steigen." } };
   }
-  const v = x.vorher, kuerzer = r.art === "frist" && v && v.einheit === r.frist.einheit && x.nachher < v.wert;
-  if (!kuerzer) return {};
+  const v = x.vorher, davor = r.art === "frist" && (fristName(r.frist.art, r.frist.element) || {}).davor;   // « so viele Tage VOR … » : plus de jours = plus strict
+  if (!(r.art === "frist" && v && v.einheit === r.frist.einheit && (davor ? x.nachher > v.wert : x.nachher < v.wert))) return {};
   const mittel = l4.reduce((a, c) => a + c, 0) / l4.length, besser = mittel > vorher + 0.005;
-  const aus = { versprechen: besser ? "Die Frist ist kürzer, und es kommt mehr an als vorher." : "Die Frist ist kürzer, aber es kommt nicht mehr an als vorher." };
+  const aus = { versprechen: besser ? `Die Frist ist ${davor ? "strenger" : "kürzer"}, und es kommt mehr an als vorher.` : `Die Frist ist ${davor ? "strenger" : "kürzer"}, aber es kommt nicht mehr an als vorher.` };
   if (besser) return aus;
-  return !genug ? { ...aus, korrekturWarum: warten } : gilt ? { ...aus, korrektur: { id: r.id, wert: v.wert, text: dauerText(v.wert, v.einheit), warum: "Vier Wochen lang hat die kürzere Frist nichts gebracht, nur mehr Meldungen." } } : aus;
+  return !genug ? { ...aus, korrekturWarum: warten } : gilt ? { ...aus, korrektur: { id: r.id, wert: v.wert, text: dauerText(v.wert, v.einheit), warum: `Vier Wochen lang hat die ${davor ? "strengere" : "kürzere"} Frist nichts gebracht, nur mehr Meldungen.` } } : aus;
 }
 
 /** Les décisions déjà prises, la plus récente d'abord. Journaux pas lus : katalog.nichtGelesen le dit (« dossier »). */
