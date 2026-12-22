@@ -64,6 +64,7 @@ Les 30 RPC existent toutes et `authenticated` peut les exécuter : **aucune RPC 
 | dépôts de fichiers décrits nulle part dans la ville | 53 chemins du jour, du téléphone au bureau, contrôle automatique | `fix:planspiel_belege_heute_1222` |
 
 Rien n'est gardé sans compte connu, ni quand le serveur répond « rien » sans motif : le droit a pu être retiré.
+L'état live du Zwilling est dit dans son bâtiment avec ce que la ville a déjà lu (28 jours, tout le réseau, Leitung seulement) : c2/plan-innen-live-1222 @3bb1b44178, même clé.
 Aucun droit n'est élargi. La lenteur du serveur est chez C2-VITESSE-SERVEUR (P4 à P7).
 
 ## 4. Ce qui n'existe vraiment pas dans l'app
@@ -71,7 +72,6 @@ Aucun droit n'est élargi. La lenteur du serveur est chez C2-VITESSE-SERVEUR (P4
 | Donnée | Ce que l'écran dit | Ce qui la réparerait |
 |---|---|---|
 | Einweisungen | « noch nicht in der App. Dafür gibt es noch keine eigene Liste. » | une liste propre (personne, date, Baustelle, valable jusqu'au). INNEN-W3 les déduit du Wochenplan sous `planspiel:innen_modell_1222` : utile, mais pas une preuve signée |
-| Live-Zustand du Zwilling dans son bâtiment | « Der Live-Zustand steht nur in der Zwilling-Steuerung. » | lire netz_zwilling_verlauf à l'ouverture du lieu ; à faire quand elle passera sous 2 s |
 | Tankkarten | « in der App nicht als eigene Liste geführt » | une liste des cartes par véhicule |
 | Belege rattachés à un engagement (`concept:v2_beleg_stand_1220`) | « Belege: nicht gelesen » | aucun lecteur ne dépose `belege` dans l'état ; il faut un lecteur qui réunisse state:fuelreq et state:ln avec leur Schicht |
 | Erinnerungen retirées | « Welche Erinnerungen zurückgezogen wurden: nicht gelesen » | SQL écrit au compte 3 (`v2_erinnerungen_zurueckgezogen`), pas encore dans les migrations |
@@ -89,7 +89,9 @@ Source unique : `src/modules/planspiel1215/host/plan1222/belege/wege.js` (53 che
 
 ## 6. Même valeur partout (§13.5)
 
-Encore **rouge** au dernier contrôle d'ABNAHME (h90) : « Beauftragt », même semaine = 82,5 Std. au Planspiel, 180 Std. à la Tagesübersicht, 532,5 Std. à la Zwilling-Steuerung (qui ajoute la semaine passée). C2-PLAN-STUNDE a l'état commun ; pas revérifié ici.
+- Planspiel et Lage : **même calcul, même valeur** pour la même semaine (banc `plan1222/innen/__tests__/gleicher-wert.test.js`, données inventées, UTC et Berlin).
+- Zwilling-Steuerung : semaine passée **plus** semaine en cours. Ce n'est pas une erreur de calcul, l'écran écrit « KW 51–52 ». Un même mot pour deux périodes reste trompeur : au Chef ou à C2-PLAN-STUNDE de choisir une seule période.
+- Tagesübersicht (180 Std. au contrôle h90) : autre grandeur. Elle affiche « Netto-h Woche (zählend) », le plan de la semaine entière, jours à venir compris ; Lage et Planspiel comptent jusqu'à aujourd'hui. Lu dans le code, pas refait en chiffres.
 
 ## 7. Non vérifié
 

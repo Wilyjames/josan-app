@@ -2,3 +2,4 @@
 
 | Heure | Lot | Branche @ sha | Clé | Ce qui se voit | Tests | Captures |
 |---|---|---|---|---|---|---|
+| 22.12 10:15Z | SOCLE : branchement commun de K1 à K12 | c4/socle-1222 @ 29d66d986 (base h92 d08c175f8, 1 commit) | aucune clé propre ; chaque paquet a la sienne | rien à voir seul | 5 tests neufs verts. Dossier planspiel1215 en UTC et Berlin : 13 fichiers rouges, les mêmes que sur la base. Build passé. xlsx 0.18.5 local (cdn.sheetjs.com refusé). App montée : pas essayée | aucune. COORD2 : spaet.js ligne 6 est aussi modifiée par c2/plan-stadt-optimiert-1222, garder les deux imports |

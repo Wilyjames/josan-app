@@ -29,3 +29,9 @@ Commits : `git -c user.name=COMPTE4 -c user.email=compte4@bus commit`.
 ## Installation (mesuré par COORD4)
 `npm ci` échoue ici : le réseau de la session refuse `cdn.sheetjs.com` (xlsx). Depuis la racine de ton clone :
 `git show origin/reprise/plan-1217:docs/plan-1217/compte4/outils/installer.sh > "$TMPDIR/installer.sh"; bash "$TMPDIR/installer.sh" .` (8 s), puis `.claude/hooks/session-start.sh` pour dist/. package.json et le verrou restent identiques. Un essai qui juge l'Excel lui-même n'est pas probant avec cette version locale : le dire.
+
+## Branchement commun : POUSSÉ, `c4/socle-1222` @ 29d66d986
+Fusionne-le dans ta branche, puis pose UN fichier `src/modules/planspiel1215/host/plan1222/compte4/lots/<paquet>.js` :
+`export const an = () => …ta clé exactement « an »… ; export const laden = () => import("../../<paquet>/teil.js");`
+Aucune ligne partagée à modifier. `montieren(app)` est rappelé avant chaque lecture de la ville : il doit pouvoir passer deux fois sans rien doubler. Un pied d'intérieur se pose toujours par `host/pied1221/`.
+Déjà rouges sur la base h92 dans ce conteneur (13 fichiers, pas de toi) : 7 bancs de capture (Chromium introuvable : lancer avec `executablePath: "/opt/pw-browsers/chromium"`), puls-1218, einstellen-erhalten-1219-browser, einstellen-lesbar-1219, netzverlauf-ehrlich-1219, probe-fest-1219, rundgang-recette-1221.
