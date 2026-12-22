@@ -1,4 +1,4 @@
-# État C2-ROUGES-SUITE (session_013TyqLHG8gS4WDiDkgEMNe3) — 22.12.2026 04:19Z
+# État C2-ROUGES-SUITE (session_013TyqLHG8gS4WDiDkgEMNe3) — 22.12.2026 04:36Z
 
 ## Mission reçue
 De COORD2 : mesurer toute la suite vitest (UTC puis Europe/Berlin), écrire `controle/ROUGES-SUITE-1221.tsv`, puis corriger les
@@ -26,7 +26,10 @@ modification visible derrière une clé fix AUS avec sa fiche, jamais `.skip`/`.
 
 ## EN COURS
 - Mesure Berlin h80 : 14/16 morceaux (UTC 16/16 : 40 fichiers / 76 tests rouges sur 95 138).
-- p13 (ordre COORD2) sur h87 88d03b4bd2 : D1.json en retard sur d1-teile (d1-zusammenfuehren) et schutz-regler-bauen --check.
+- p13 (ordre COORD2) sur h87 88d03b4bd2, worktree w10, branche c2/rouges-suite-p13-1221 (non poussée) :
+  schutz-regler-bauen --check vert (le générateur garde le beleg d'une ligne déjà posée : migration 20261217120200 inchangée à l'octet) ;
+  d5-abdeckung (d5bis/reancrer-1222b.py : selbst.js / SelbstWahl.jsx de GARDES-4 p6) ; d2-alt-zuordnung, KATALOG, VERNETZUNG refaits
+  (nouvelle migration VITESSE 20261222110000). Voisins en cours. D1 : réassembler = catalogue 700 → 705 Abläufe (VISIBLE) → question à COORD2, non fait.
 - Mesure h80 (042658976e8) dans /home/user/josan-app (détachée) : `run.sh UTC h80u 16` FINI (40 fichiers / 76 tests rouges sur 95 138) ;
   `run.sh Europe/Berlin h80b 16` en cours (relancer la même commande si elle s'arrête : elle saute les morceaux faits).
   Résultats : scratchpad/mes/h80{u,b}-N.json.
@@ -53,4 +56,4 @@ en retard sur d1-teile et schutz-regler-bauen envoyés à COORD2.
 - Ne jamais `git stash` dans un worktree pendant qu'un banc y tourne.
 
 ## Heure
-Dernière mise à jour : 22.12.2026 04:19Z (toutes les 10 min, et à chaque PRÊT).
+Dernière mise à jour : 22.12.2026 04:36Z (toutes les 10 min, et à chaque PRÊT).

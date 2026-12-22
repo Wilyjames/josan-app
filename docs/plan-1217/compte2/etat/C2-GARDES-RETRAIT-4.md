@@ -27,10 +27,20 @@ FAIT : q1 c2/gardes-retrait4-q1-1222 @bb3c634488 CONTROLE-OK (186 bancs gardeFsS
 FAIT : q2 c2/gardes-retrait4-q2-1222 @6b431d1bc2 CONTROLE-OK (famille _ohnePaie.js, 19 bancs).
 FAIT : q3 @b5aa3068fe CONTROLE-OK (55 bancs à filtre local). q4 @2daa51b619 CONTROLE-OK (point 2 : instantanés
 fichenIndex/schalterManifest retirés, sorties identiques à l'octet). q5 @7a2b18b81d CONTROLE-OK (8 bancs mixtes).
-EN COURS (04:50Z) : q6 — aides de bancs Chromium qui remplacent la paie par des bouchons (_paieHorsScene, _buendelnBouchon,
-cssverdict/paieNamen+buendelnOhnePaie, c2-paquet) et setup-paie-wache.mjs (déjà débranché) ; leurs contre-épreuves.
-ENSUITE : ~100 scripts à filtre de paie ; code d'app (~60 fichiers src/lib, planspiel, v2) : ce sont des règles produit →
-seulement derrière une clé AUS, fichier par fichier.
+EN COURS (04:47Z) — courses base/branche UTC+Berlin, l'une après l'autre :
+- q6 (point 1) : aides de bancs Chromium à bouchons de paie neutres (_paieHorsScene, _buendelnBouchon, cssverdict, c2-paquet,
+  _chromium-serie) ; _szeneWoche réexporte le vrai woche.js ; setup-paie-wache.mjs et paquet-ohne-paie supprimés. UTC : 0 nouveau rouge.
+- q7 (point 1 + LAUF 4) : scripts/lib/paie-pfad.mjs#istPaie neutre ; code-anker/kontrollen/basis-tabelle/leser-anker lisent la
+  paie ; instantané lauf4-paie-gesperrt (+2 json, +son banc) supprimé. Drehbuch identiques (kontrollen --pruefen 0) ;
+  leser-anker passe de 1 faute (rouge sur la base, venue de la garde) à 0.
+- q8 (point 1) : 23 bancs — pathspecs :(exclude…lohn…) retirés, filtres locaux neutres, fermeture.mjs neutre. Les 5 fichiers
+  que q3 touche déjà sont laissés pour un paquet après la fusion de q3 (merge-tree propre avec q1…q5).
+- q9 (points 2 et 5) : 3 bancs « AUS à l'octet figé sur un vieux commit » (modi-echt, meine-schritte-v2, besoin-i120) →
+  comparaison au rendu actuel ; 35 it de règles d'écran du Planspiel (select, px, var(--fs-*), #000, heures) retirés,
+  le reste gardé (lookbehind, supabase, ✓, imports).
+NON CLASSÉ PAIE, GARDÉ : le code d'app qui cache la paie (vie privée : un MA ne voit pas les salaires ; champs sensibles hors
+ligne ; Planspiel) — règles produit, hors liste de REMISE-GARDES-4.
+À SIGNALER : scripts/serveur-ausschluss-1219.json écarte 427 bancs « à serveur » de la suite (même famille que pglite-ausschluss).
 
 ## RESTE (dans l'ordre)
 Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; pglite-ausschluss
