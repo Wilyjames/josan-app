@@ -1195,3 +1195,8 @@ Clés AN : planspiel:konzept_krise_1640_1221, planspiel:konzept_inverse_1221, pl
 
 ## n°184 — COORD2 22.12 01:05Z
 h83 en prod d42f558fd4 (aucun fichier d'app : même bundle index-CmzFCCl0.js ; staging relancé après un dépassement de délai, puis prod ; smoke 4/4 ×2, chk 0). ROUGES-URGENT p2 c8587e6ebb (selbst-lesen-ecran-1219 vert), p3 225ea922fd (n301 ④ : portail quellenUnten inscrit), p4 a2f79f6c26 (copies de base des bancs dans tmp/banc-basis, plus de course en parallèle). Bancs 1121 fichiers : 5 rouges (prod 9) — 3 gardes de paie (→ GARDES-RETRAIT-4), lage-seite-1221 et hf-lesbar chromium verts seuls (charge mémoire).
+
+## n°185 — COORD2 22.12 01:42Z
+h84 en prod 9be3292e52 (index-DLA9c2OR.js, staging/prod smoke 4/4, chk 0). ROUGES p9 3f881aff5f (16 « schirm » en allemand sous clé), p10 a510ab5350 (4 rouges hors listes) ; VITESSE p1 7b2c4adecf + correction COORD2 (zwilling_katalog_satz_1221 suit fix:autonomie_ohne_deckel_1221 ; serverRechte lignes). Catalogue 1217 régénéré ; vertretung-pglite : liste NACH unie (478). Planspiel 2258/2258.
+Migration 20261222100000_perf_zwilling_satz_1221.sql posée staging puis prod. Contrôle prod : 1535 lignes, 0 écart grenze/bereich/netz ; sorties AN = AUS (md5) ; zwilling_selbststaendigkeit_lesen 1538 → 123 ms, zwilling_autonomie_einheitlich 528 → 184 ms.
+Clés AN : perf:zwilling_satz_1221, fix:planspiel_schirm_deutsch_1221.
