@@ -177,3 +177,12 @@ AN, Geschäftsführung et Administrator seulement : un rang au-dessus de la vill
 indicateurs : Rückstand, Blockade, Dringend, Automatik. Un clic ouvre le détail dans le panneau « Überblick », la ville reste. Aucun calcul neuf :
 état commun (`stunde/`), `ville-chiffres/`, `ville-propagation/stand.js` (lecture seule ; clé `planspiel:ville_propagation_1222` AUS → « nicht gelesen »),
 `ville-autopilot/`. Rien n'est écrit sans « Übernehmen » puis un Ja. AUS : le rang n'existe pas. Code : `host/plan1222/profile/kopf*.js(x)`.
+
+## App des Mitarbeiters : « Bei dir » (C2-PLAN-PROFILE, audit AU-4.2c)
+
+Défaut : « Heute » disait « 3 offen », la feuille « Mein digitaler Zwilling » disait « 0 bei dir », le chemin dans la ville « Nichts zu tun ».
+AN : une seule liste (`src/modules/zwillingMa/beiDir1222.js`), faite des tâches de Heute, de ce que sa chaîne attend de lui et des
+maillons de sa Schicht à régler. Un sujet compte une fois. La première ligne est la prochaine action, la même au-dessus du chemin, dans
+la feuille et dans « Noch offen ». Source en panne : « mind. 3 offen » et son nom ; pas lue : « nicht gelesen », jamais 0. Les cloches non
+lues ne sont pas une tâche. Lectures : les dépôts que la feuille lisait déjà (mêmes clés de cache) ; aucune écriture.
+AUS : aucun magasin, aucune lecture de plus, l'app d'hier.

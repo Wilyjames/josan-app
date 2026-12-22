@@ -42,6 +42,14 @@ const uhrzeit = (d) => (d instanceof Date ? d.toLocaleTimeString("de-DE", { hour
 // eslint-disable-next-line react-refresh/only-export-components
 export const offenWort = (r) => `${r.nichtGelesen.length ? `${tt("mind.")} ` : ""}${r.anzahl} ${tt("offen")}`;
 
+/** La feuille qui se ferme rend son entrée d'historique (maB3/rueckTaste.js : history.back au tour suivant) ; une feuille ouverte avant ce
+ *  retour serait refermée par lui. On agit donc après le retour, ou après 400 ms s'il ne vient pas. */
+// eslint-disable-next-line react-refresh/only-export-components
+export function nachRueck(tun, win = window) {
+  let t = null; const los = () => { win.removeEventListener("popstate", los); clearTimeout(t); setTimeout(tun, 0); };
+  win.addEventListener("popstate", los); t = setTimeout(los, 400);
+}
+
 /** Le haut de la feuille : le nombre de Heute, la seule prochaine action, puis les autres lignes. */
 export function EinStandKopf({ meId, onZu = null }) {
   const { stand, person, aktiv, zeit } = useBeiDirStand();
@@ -53,7 +61,7 @@ export function EinStandKopf({ meId, onZu = null }) {
       <p className="zwma-leise">{tt(r && aktiv ? "Deine Aufgaben werden gerade gelesen." : "Deine Aufgaben liest die Seite „Heute“.")}</p>
       <button type="button" className="zwma-geste" onClick={zuHeute}>{tt("„Heute“ öffnen")} →</button>
     </section>);
-  const n = r.naechste, tun = (z) => () => { if (!aktiv || !z.tuer) { zuHeute(); return; } if (onZu) onZu(); setTimeout(z.tuer, 60); };   // la feuille se ferme d'abord : plusieurs portes défilent dans Heute
+  const n = r.naechste, tun = (z) => () => { if (!aktiv || !z.tuer) { zuHeute(); return; } if (onZu) onZu(); nachRueck(z.tuer); };
   return (
     <section className="zwma-karte" data-anker="ein-stand" data-bereit="ja" data-anzahl={r.anzahl} aria-label={tt("Bei dir")}>
       <h3>{tt("Bei dir")}<span className={`zwma-zahl ${r.anzahl ? "zwma-ton-orange" : "zwma-ton-gruen"}`} data-anker="ein-stand.zahl">{offenWort(r)}</span></h3>

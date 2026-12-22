@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beiDirRechnen, standSetzen, standLeeren, standRuht, teilSetzen, beiDirStand, einStandAn, themaFaden } from "../beiDir1222.js";
-import { EinStandKopf, offenWort } from "../EinStand1222.jsx";
+import { EinStandKopf, offenWort, nachRueck } from "../EinStand1222.jsx";
 
 const A = [{ id: "praesenz-1", g: 0, verb: "Präsenz deines Teams melden" }, { id: "psa-1", g: 1, verb: "PSA & Kleidung bestätigen" }, { id: "verfuegbarkeit", g: 2, verb: "Verfügbarkeit pflegen" }];
 const F = (id, x = {}) => ({ id, am: "ma", titel: id, detail: "", zustand: "offen", ...x });
@@ -46,6 +46,13 @@ describe("ce qui n'est pas lu se dit", () => {
     expect(renderToStaticMarkup(<EinStandKopf meId="ma-1" />)).toMatch(/soweit gelesen.*Anträge/);
   });
   it("jamais la liste d'un autre compte", () => { standSetzen("ma-1", beiDirRechnen({ aufgaben: A })); expect(renderToStaticMarkup(<EinStandKopf meId="ma-2" />)).not.toContain("3 offen"); });
+});
+describe("agir depuis la feuille", () => {
+  it("la porte s'ouvre après le retour d'historique, une seule fois ; sans retour, après 400 ms", () => {
+    vi.useFakeTimers(); const w = new EventTarget(), a = vi.fn(); nachRueck(a, w); vi.advanceTimersByTime(50); expect(a).not.toHaveBeenCalled();
+    w.dispatchEvent(new Event("popstate")); vi.advanceTimersByTime(1); expect(a).toHaveBeenCalledTimes(1); vi.advanceTimersByTime(900); expect(a).toHaveBeenCalledTimes(1);
+    const b = vi.fn(); nachRueck(b, w); vi.advanceTimersByTime(401); expect(b).toHaveBeenCalledTimes(1); vi.useRealTimers();
+  });
 });
 describe("le magasin et la clé", () => {
   it("même contenu : personne n'est réveillé ; Heute quittée : le stand reste, marqué au repos", () => {
