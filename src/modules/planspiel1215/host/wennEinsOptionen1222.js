@@ -38,6 +38,17 @@ export function kennzahlen(b, r) {
 }
 const fingerabdruck = (r) => JSON.stringify([...r.roh.je].map(([id, x]) => [id, [...x.ersatz].sort(), [...x.wechselt].sort()]).sort()) + r.zeilen.map((z) => `${z.id}${z.nachher}`).sort().join();
 
+/** Ce qu'une possibilité fait vraiment : qui vient, qui change de Schicht, ce qui est annulé. Deux calculs du même choix ont le même contenu, la lettre et l'id ne le disent pas. */
+export const inhaltVon = (o) => JSON.stringify([[...o.r.roh.je].map(([id, x]) => [id, [...x.ersatz].sort(), [...x.wechselt].sort()]).filter(([, e, w]) => e.length || w.length).sort(), o.r.zeilen.filter((z) => z.abgesagt).map((z) => z.id).sort()]);
+/** AU-6.10 : le choix d'avant, dans une nouvelle liste. → { id } (le même contenu y est encore), { weg: texte } (il n'y est plus), null (aucun choix pour ces événements). */
+export function wahlWieder(alt, ereignisse, optionen) {
+  if (!alt || alt.ev !== ereignisseKey(ereignisse) || !optionen.length) return null;
+  const da = optionen.find((o) => inhaltVon(o) === alt.inhalt);
+  return da ? { id: da.id } : { weg: `Die App hat neue Daten. Deine Wahl „${alt.name}“ gibt es so nicht mehr. Bitte neu wählen.` };
+}
+export const ereignisseKey = (E) => JSON.stringify(liste(E).map((e) => ({ ...e, id: undefined })));
+export const wahlMerken = (o, ereignisse) => ({ ev: ereignisseKey(ereignisse), inhalt: inhaltVon(o), name: `${o.buchstabe ? `${o.buchstabe}: ` : ""}${o.name}${o.wer ? `, ${o.wer}` : ""}` });
+
 /** Les postes vides des Schichten perdues : [{ eid, funktion, anzahl, segment, ort }] (moteur : `luecken`, domaine personnel). */
 export function leerePosten(r) {
   const weg = new Map(neuUnmoeglich(r).map((z) => [z.id, z]));

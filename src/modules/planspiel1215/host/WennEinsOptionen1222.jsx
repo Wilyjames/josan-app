@@ -84,11 +84,13 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
   const da = merk.optionen && merk.optionen.b === b && merk.optionen.s === schluessel ? merk.optionen.x : start;
   const [x, setX] = useState(da), [wahl, setWahl0] = useState((merk.optionen && merk.optionen.s === schluessel && merk.optionWahl) || null), [alle, setAlle] = useState(false);
   const [lauf, setLauf] = useState(0), stopp = useRef(false), [stoppt, setStoppt] = useState(false);   // P7 (R36) : « Suche beenden »
-  const setWahl = (id) => { merk.optionWahl = id; setWahl0(id); };
+  //  AU-6.10 : la ville relit l'app pendant le jeu ; le choix suit la PERSONNE regardée, jamais la seule lettre. `weg` : il n'existe plus, « Übernehmen » attend un nouveau choix.
+  const [weg, setWeg0] = useState((merk.optionen && merk.optionen.s === schluessel && merk.wahlWeg) || ""), setWeg = (t) => { merk.wahlWeg = t; setWeg0(t); };
+  const setWahl = (y) => { merk.optionWahl = y.id; setWahl0(y.id); setWeg(""); merk.wahlInhalt = O.wahlMerken(y, ereignisse); };
   useEffect(() => {
     if (x) return undefined;
     let lebt = true; const bis = Date.now() + ZEIT_MS;
-    O.optionenRechnen(b, ereignisse, r, { rechnen, weiter: () => lebt && !stopp.current && Date.now() < bis }).then((y0) => { if (!lebt) return; const y = stopp.current && y0.abgebrochen ? { ...y0, vonHand: true } : y0; merk.optionen = { b, s: schluessel, x: y }; merk.optionWahl = null; setX(y); }, () => { if (lebt) setX({ optionen: [], fehler: true }); });
+    O.optionenRechnen(b, ereignisse, r, { rechnen, weiter: () => lebt && !stopp.current && Date.now() < bis }).then((y0) => { if (!lebt) return; const y = stopp.current && y0.abgebrochen ? { ...y0, vonHand: true } : y0; merk.optionen = { b, s: schluessel, x: y }; const w = O.wahlWieder(merk.wahlInhalt, ereignisse, y.optionen); merk.optionWahl = w && w.id ? w.id : null; setWahl0(merk.optionWahl); setWeg((w && w.weg) || ""); setX(y); }, () => { if (lebt) setX({ optionen: [], fehler: true }); });
     return () => { lebt = false; };
   }, [lauf]);   // eslint-disable-line react-hooks/exhaustive-deps
   const weitersuchen = () => { stopp.current = false; setStoppt(false); setX(null); setLauf(lauf + 1); };
@@ -106,10 +108,11 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
     <section className="we-gruppe" aria-label="Ergebnis" data-we-ergebnis="" data-wo="">
       <style>{CSS}</style>
       <h4>{L.length > 1 ? "Deine Möglichkeiten" : "Was sich ändert"}</h4>
+      {x && weg ? <p role="status" data-wo-weg=""><b>{weg}</b>{L.length === 1 ? <> <button type="button" className="we-k" onClick={() => setWahl(L[0])}>{`Weiter mit: ${L[0].wer || L[0].name}`}</button></> : null}</p> : null}
       {!x ? <p role="status">{stoppt ? "Suche wird beendet …" : "Möglichkeiten werden durchgerechnet …"}</p> : null}
       {!x && Hand ? <button type="button" className="we-k" data-wo-stopp="" disabled={stoppt} onClick={() => { stopp.current = true; setStoppt(true); }}>Suche beenden</button> : null}
       {x && x.fehler ? <p role="status">Weitere Möglichkeiten: nicht gerechnet.</p> : null}
-      {L.length > 1 ? <div className="wo-tafel" role="group" aria-label="Möglichkeiten" style={{ "--wo-n": L.length }}>{L.map((y) => <Karte key={y.id} o={y} an={y.id === oid} waehlen={() => setWahl(y.id)} {...(W ? { kosten: <geld.M.KostenZeile k={W.kosten.get(y.id)} /> } : {})} />)}</div> : null}
+      {L.length > 1 ? <div className="wo-tafel" role="group" aria-label="Möglichkeiten" style={{ "--wo-n": L.length }}>{L.map((y) => <Karte key={y.id} o={y} an={!weg && y.id === oid} waehlen={() => setWahl(y)} {...(W ? { kosten: <geld.M.KostenZeile k={W.kosten.get(y.id)} /> } : {})} />)}</div> : null}
       {L.length > 1 && o ? <p data-wo-satz=""><b>{`${o.buchstabe}: ${o.name}.`}</b>{` ${o.satz}`}</p> : null}
       {L.length > 1 ? <p className="we-grund">Empfohlen ist, was die wenigsten Stunden ungedeckt lässt. Bei gleichen Stunden wird nichts abgesagt. Dann zählt, was ohne Hilfe von außen geht, {W ? "dann, was weniger mehr kostet, " : ""}dann, was die wenigsten Personen ändert. Abgesagte Stunden und Verstärkung ohne Zusage zählen als ungedeckt.</p> : null}
       {W && W.grund ? <p data-wk-grund="">{W.grund}</p> : null}
@@ -124,7 +127,7 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
         <div {...(n.minutenNichtMoeglich > v.minutenNichtMoeglich ? { "data-schlechter": "" } : n.minutenNichtMoeglich < v.minutenNichtMoeglich ? { "data-besser": "" } : {})}><small>{L.length > 1 ? `nachher, mit ${o.buchstabe}` : "nicht möglich, nachher"}</small><b>{`${n.nichtMoeglich} ${n.nichtMoeglich === 1 ? "Schicht" : "Schichten"}`}</b><small>{n.stundenNichtMoeglich}</small></div>
       </div>
       {frist ? <p>{`Erste Entscheidung bis ${frist}.`}</p> : null}
-      {Hand && x ? <Hand.Angebot key={oid} b={b} r={R} name={L.length > 1 && o ? `${o.buchstabe}: ${o.name}` : ""} am={am} starten={starten} /> : null}
+      {Hand && x && !weg ? <Hand.Angebot key={oid} b={b} r={R} name={L.length > 1 && o ? `${o.buchstabe}: ${o.name}` : ""} am={am} starten={starten} /> : null}
       <Stadt key={`${oid}${L.length}`} schritte={schritte} markieren={markieren} danach={danach} {...(Hand ? { leise: true } : {})} />
       <h4>Stunden je Bereich</h4>
       <Glieder g={O.glieder(b, R)} />
