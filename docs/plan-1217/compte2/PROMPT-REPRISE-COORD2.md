@@ -144,6 +144,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 
 - 06:37Z h89 EN PROD n°190 96f4924f75 (index-BMFFDGHy ; 6 clés AN ; migration 20261222120000 prod md5 AUS=AN). h90 en bancs ($S/wt-h90, banc90.sh, 1395 fichiers) = h89 + GARDES q6-q10 + CSS P3 P4 P5 + NICHT-GELESEN P4 (migration 20261219506321) + T5-mission2 456bfa0c1d (contient fix KONZEPT 86877845bb) + VITESSE-SERVEUR P2+P3 (122000, 123000) + ENTSCHEIDUNG-2 P4 6a7a423fc5 + ROUGES p13 69ab2b97ac. spaet.js : versuche + ausfall + lernen + zeit. 3 migrations posées en STAGING (md5 AUS=AN), 2 clés perf AN en staging. À allumer à la pose : perf:zwilling_regler_lesen_1222, perf:plan_wochen_lesen_1222, css:v2_material_1222, fix:datum_jjjj_1222, css:v2_titel_normal_1222, planspiel:konzept_versuche_ausfall_1222, fix:szenarien_ausfall_fenster_1222, planspiel:konzept_zeit_1221.
 
+- 06:37Z Pour h91 : VITESSE P9 06e3e0c7f7c (outils banc) + P10 9ecd314d862 brotli-11 (package.json + wrangler ; staging d'abord : curl vendor-Dbd1nKM8.js = 310 072 o br), GARDES q12 9c97721598, NICHT-GELESEN P5 6006e36c92 (fix:v2_zeit_fakten_echt_1221 + allumer concept:v2_vier_daten_basis_1220). VITESSE : étude coque faite (ETUDE-COQUE-1221.md) ; prototype de mesure option A « Lage d'abord » accordé (sans toucher l'app). Bancs h90 en cours.
+
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
 2. T7 « Baustelle fällt weg » → C2-KONZEPT (session_013TyqLE93iATeduKDoPb35D).
@@ -366,12 +368,12 @@ textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkoste
 n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
-**22.12.2026 ~07:40Z — P4 PRÊT (migration I166c à poser) ; P5 (6006e36c92) : voisins UTC+Berlin verts (recettes chromium : charge en UTC, vertes en Berlin), build dist-p5 OK ; app montée en cours (ng/p5-app.sh).**
+**22.12.2026 ~08:05Z — P5 PRÊT ; prochain : « Liste: nicht gelesen » (écran Zeit) puis lecteurs Tafel / Audit-Probe / horizon.**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
 - **P3 PRÊT** c2/nicht-gelesen-p3-1221 @ 82e1cc1b6d, clé fix:v2_vertretung_nicht_erlaubt_1221 (CONTROLE-OK, poussée).
-- **P5 EN COURS** c2/nicht-gelesen-p5-1221 @ 6006e36c92 (local, wt-p5), clé fix:v2_zeit_fakten_echt_1221 : « Fakten: nicht gelesen » (écran Zeit, copie vide) → renvoi au bloc réel Vier Daten ; dépend de concept:v2_vier_daten_basis_1220 AN.
+- **P5 PRÊT** c2/nicht-gelesen-p5-1221 @ 6006e36c92 (CONTROLE-OK, poussée), clé fix:v2_zeit_fakten_echt_1221 : « Fakten: nicht gelesen » (écran Zeit, copie vide) → renvoi au bloc réel Vier Daten ; dépend de concept:v2_vier_daten_basis_1220 AN.
 - **P4 PRÊT** c2/nicht-gelesen-p4-1221 @ 376dc8cf91 (CONTROLE-OK, poussée) : migration I166c 20261219506321 + inverse + banc PGlite (sans clé : additive) — MIGRATION À POSER.
 
 ## 3. Passé
@@ -383,9 +385,7 @@ n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes l
   quellenZeit / QuellenBand / EchtAnsicht (« Büro: … nicht erlaubt ») / compte du bandeau quellenUnten. Banc 19/19 UTC+Berlin.
 
 ## 4. En ce moment
-P5 : banc zeit-fakten-echt-1221 + bancs zeit/zeitluecken1220/maquette/texte 185/185 UTC+Berlin. En cours (ng/p5-voisins.sh) :
-voisins v2/ansicht, v2/zeit, architektur, v2/__tests__ (UTC puis Berlin), puis build dist-p5. Ensuite app montée GF/EL/Verwaltung
-/plan avec --an fix:v2_zeit_fakten_echt_1221,concept:v2_vier_daten_basis_1220 (AUS vs AN).
+P5 rendu (PRÊT + message). Examen de « Liste: nicht gelesen » (écran Zeit, schnittModell = copie seulement).
 
 ## 5. Prochaines étapes
 1. (P4 fait.)
