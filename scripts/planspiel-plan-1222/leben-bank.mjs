@@ -12,13 +12,20 @@ export const PRUEFUNG = [];
 /** Ce qui bouge dans la ville : chaque signe et chaque étiquette datée posés, et le temps de calcul. Installé une fois par page. */
 const spaeher = () => {
   const W = window; if (W.__leben) return;
-  const L = (W.__leben = { ding: [], text: [], fern: 0, laenge: 0 });
-  new MutationObserver((l) => { for (const m of l) for (const n of m.addedNodes) if (n.classList) {
-    if (["fx-ding", "fx-hand"].some((k) => n.classList.contains(k))) L.ding.push({ unten: !!n.closest(".fx-unten") }); } else if (n.nodeName === "#text" && n.parentNode && n.parentNode.closest && n.parentNode.closest(".fakt")) L.text.push(n.data); }).observe(document.querySelector(".ps1215 .pl-svg"), { childList: true, subtree: true });
+  const L = (W.__leben = { ding: [], text: [], schild: [], fern: 0, laenge: 0 });
+  const schild = (t, g) => {
+    if (g.lastChild !== t.parentNode) { L.text.push(t.data); return; }
+    L.text[L.text.length - 1] += ` · ${t.data}`;
+    requestAnimationFrame(() => { const r = g.getBoundingClientRect(), b = document.querySelector(".ps1215 .pl-svg").getBoundingClientRect(); if (r.width) L.schild.push({ drin: r.left >= b.left - 1 && r.right <= b.right + 1, hoch: Math.round(t.parentNode.getBoundingClientRect().height) }); });
+  };
+  new MutationObserver((l) => { for (const m of l) for (const n of m.addedNodes) {
+    if (n.classList && ["fx-ding", "fx-hand"].some((k) => n.classList.contains(k))) L.ding.push({ unten: !!n.closest(".fx-unten") });
+    const g = n.nodeName === "#text" && n.parentNode && n.parentNode.closest && n.parentNode.closest(".fakt"); if (g) schild(n, g);
+  } }).observe(document.querySelector(".ps1215 .pl-svg"), { childList: true, subtree: true });
   new PerformanceObserver((l) => { for (const e of l.getEntries()) L.laenge += e.duration; }).observe({ entryTypes: ["longtask"] });
   const alt = SVGPathElement.prototype.getPointAtLength; SVGPathElement.prototype.getPointAtLength = function (x) { L.fern += 1; return alt.call(this, x); };
 };
-const stand = () => { const L = window.__leben; return { signes: L.ding.length, unten: L.ding.every((x) => x.unten), textes: [...L.text], fern: L.fern, lang: Math.round(L.laenge) }; };
+const stand = () => { const L = window.__leben; return { signes: L.ding.length, unten: L.ding.every((x) => x.unten), textes: [...L.text], schild: L.schild.slice(-1)[0] || null, fern: L.fern, lang: Math.round(L.laenge) }; };
 const laeuft = () => document.getAnimations().filter((a) => a.playState === "running" && a.effect.target && a.effect.target.closest && a.effect.target.closest(".ps1215 .pl-svg") && a.effect.getComputedTiming().iterations === Infinity).map((a) => a.effect.target.getAttribute("class") || a.effect.target.tagName);
 const kamera = () => { const c = window.PL.karte.kamera(); return [c.x, c.y, c.k].map((v) => v.toFixed(3)).join("|"); };
 
@@ -50,7 +57,7 @@ export async function pruefen(bank, breite) {
   const sag = (nr, erwartet, erhalten, gut) => { const z = { nr, breite, erwartet, erhalten, gut: !!gut }; PRUEFUNG.push(z); console.log(`${gut ? "GRÜN" : "ROT "} ${nr} ${breite} · ${erwartet} · ${JSON.stringify(erhalten)}`); };
   const bild = async (s, name) => { if (BILDER) await s.bild(path.join(BILDER, `leben-${name}-${breite}.png`)); };
   /** Ce qui est arrivé pendant `f`. */
-  const waehrend = async (s, f) => { const a = await s.page.evaluate(stand), k = await s.page.evaluate(kamera); await f(); const b = await s.page.evaluate(stand); return { signes: b.signes - a.signes, unten: b.unten, textes: b.textes.slice(a.textes.length), fern: b.fern - a.fern, lang: b.lang - a.lang, cadrage: k === (await s.page.evaluate(kamera)) }; };
+  const waehrend = async (s, f) => { const a = await s.page.evaluate(stand), k = await s.page.evaluate(kamera); await f(); const b = await s.page.evaluate(stand); return { signes: b.signes - a.signes, unten: b.unten, textes: b.textes.slice(a.textes.length), ...(b.textes.length > a.textes.length ? { schild: b.schild } : {}), fern: b.fern - a.fern, lang: b.lang - a.lang, cadrage: k === (await s.page.evaluate(kamera)) }; };
 
   if (["A1", "A2", "A4", "A6", "A8"].some(an)) {
     const s = await auf(), p = s.page;
@@ -61,7 +68,7 @@ export async function pruefen(bank, breite) {
       }
       if (an("A2")) {
         const r = await waehrend(s, async () => { await w.neu(1); await wecken(s); await bild(s, "neu"); await wecken(s); await wecken(s); await p.waitForTimeout(2500); });
-        sag("A2", "le même fait relu trois fois : un signe, une étiquette avec son heure, sous les noms", r, r.signes <= r.textes.length && r.unten && r.textes.filter((t) => /^Material/.test(t) && /erkannt um \d\d:\d\d Uhr$/.test(t)).length === 1);   // le journal de l'app peut dire autre chose au même moment
+        sag("A2", "le même fait relu trois fois : un signe, une étiquette avec son heure, sous les noms", r, r.signes <= r.textes.length && r.unten && r.textes.filter((t) => /^Material/.test(t) && /erkannt um \d\d:\d\d Uhr$/.test(t)).length === 1 && r.schild.drin && r.schild.hoch >= 11);   // le journal de l'app peut dire autre chose au même moment
       }
       for (const [i, n] of (an("A4") ? [[0, 10], [1, 100]] : [])) {
         const r = await waehrend(s, async () => { await w.neu(n, 10 + i * 200); await wecken(s); await bild(s, `viele${n}`); await p.waitForTimeout(3000); });

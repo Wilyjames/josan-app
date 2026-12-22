@@ -117,5 +117,5 @@ const FARBE = { gruen: "ok", orange: "zb", rot: "eng" };
 export function signal(f, ort = null) {
   const o = (b) => (b && ort ? ort(b) : null), von = o(f.von), nach = f.form === "ende" ? "org.gedaechtnis" : o(f.nach) || von || "netz";   // personne ne porte l'étape : le réseau, comme les petits trains
   const kern = f.anzahl > 1 || !f.vorgang ? f.text : `${f.name} · ${f.form === "ende" ? "beendet" : f.form === "korrektur" ? "Frist geändert" : f.form === "schranke" || f.form === "uhr" ? (f.form === "uhr" ? "in Verzug" : "angehalten") : f.form === "frei" ? "geht weiter" : `Schritt ${f.schritt}`}`;
-  return { leben: true, id: f.id, vonOrt: von || (f.form === "start" ? "org.haende" : nach), nachOrt: nach, z: { zustand: FARBE[f.zustand] || "ok" }, text: `${kern} · ${f.wann}` };
+  return { leben: true, id: f.id, vonOrt: von || (f.form === "start" ? "org.haende" : nach), nachOrt: nach, z: { zustand: FARBE[f.zustand] || "ok" }, text: kern, wann: f.wann };
 }

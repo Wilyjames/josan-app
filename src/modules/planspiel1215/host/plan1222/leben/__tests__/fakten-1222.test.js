@@ -59,8 +59,8 @@ describe("LEBEN · ce qui est nouveau", () => {
   });
   it("le signe sur la carte : court, daté, vers le bon lieu ; un groupe dit son nombre", () => {
     const g = gedaechtnisNeu(); lesen(g, ohne(eins.id)); const [b] = lesen(g, A), s = signal(b, (x) => `prof.${x}`);
-    expect(s.text).toBe(`${eins.name} · Schritt ${eins.schritt.nr} · erkannt um 11:00 Uhr`); expect(s.nachOrt).toBe(b.nach ? `prof.${b.nach}` : "netz"); expect(s.vonOrt).toBe("org.haende"); expect(s.leben).toBe(true);
-    const [n] = lesen(g, [...A, ...klon(12)]); expect(signal(n).text).toBe("12 × Ablauf gestartet · erkannt um 11:00 Uhr");
+    expect(s.text).toBe(`${eins.name} · Schritt ${eins.schritt.nr}`); expect(s.wann).toBe("erkannt um 11:00 Uhr"); expect(s.nachOrt).toBe(b.nach ? `prof.${b.nach}` : "netz"); expect(s.vonOrt).toBe("org.haende"); expect(s.leben).toBe(true);
+    const [n] = lesen(g, [...A, ...klon(12)]); expect(signal(n).text).toBe("12 × Ablauf gestartet");
     const [e] = endet(g, A.filter((p) => p.id !== eins.id).concat(klon(12))); expect(signal(e, (x) => `prof.${x}`).nachOrt).toBe("org.gedaechtnis");
   });
   it("le Lohn ne passe jamais sur la carte", () => {
