@@ -7,7 +7,7 @@
 //  + clé AUS = app identique (relais), gardes (mz/** et épinglés intouchés, textes, fiche).
 //  Données INVENTÉES (copie 17.2 de V2-MZ, Ziele et étapes fictifs). À lancer seul, --maxWorkers=1, TZ=UTC puis Europe/Berlin.
 // ============================================================
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach, vi } from "vitest";

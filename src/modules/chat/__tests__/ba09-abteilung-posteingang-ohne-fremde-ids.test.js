@@ -3,7 +3,7 @@
 // Ce banc garde que ce chemin ne sert à AUCUN écran : chaque appel de production passe par le profil (chatAbteilungenFuer).
 // La séparation au serveur est la porte C15 E19 (20261031160500, interrupteur e19, AUS ; banc c15-e19-chat-abteilungen-pglite).
 import { describe, it, expect } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import { readFileSync, readdirSync, statSync } from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import { join } from "node:path";
 
 const SRC = new URL("../../../", import.meta.url).pathname;

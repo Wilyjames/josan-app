@@ -12,7 +12,7 @@
 //     Bereich die Gruppe baustellen_adresse nicht mehr (AUS : wie vorher).
 //  Alles ERFUNDEN.
 // ============================================================
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import path from "node:path";
 import { describe, it, expect, beforeAll } from "vitest";
 import { weltAufbauen, als, code, KONTEN } from "../team-t2k/_welt.js";

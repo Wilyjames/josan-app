@@ -27,7 +27,7 @@
 //  attraper la ligne fautive d'origine, sinon il ne prouve rien.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import { readdirSync, readFileSync } from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import { fileURLToPath } from "node:url";
 
 const PROBEN = fileURLToPath(new URL("../../scripts/v10/schirm/proben/", import.meta.url));

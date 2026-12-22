@@ -13,7 +13,7 @@
 //    casse  — casse : dit comment, et qui le reprend.
 //  Fonctionnel : b6bis-wa-leser-pglite.test.js (lecteurs JS et SQL nourris d'une carte avec clés « # »).
 // ============================================================
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import path from "node:path";
 import { istPaie } from "../../../scripts/paie-garde.mjs";
 import process from "node:process";

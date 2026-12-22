@@ -12,7 +12,7 @@
 //   ⑤ Übernehmen v3 après v1 ; idempotence ; ⑥ inverses refusées ; ⑦ Zurücknehmen v3 → état v1 à l'octet, puis v1 → départ ;
 //      les inverses rendent les corps de la base
 // ============================================================
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
