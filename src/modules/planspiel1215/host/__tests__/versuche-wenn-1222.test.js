@@ -162,7 +162,7 @@ describe("⑥ la source", () => {
     }
     const sp = lies("src/modules/planspiel1215/host/spaet.js");
     expect(sp.trimEnd().split("\n")).toHaveLength(7);
-    expect(sp).toContain("const app = machbarkeitAnlegen(versucheAnlegen(wennSimAnlegen(app0)));");
+    expect(sp).toMatch(/const app = machbarkeitAnlegen\((?:ausfallAnlegen\()?versucheAnlegen\(wennSimAnlegen\(app0\)\)\)?\);/);   // AUSFALL-PROBEN 22.12 peut envelopper
     const st = lies("src/modules/planspiel1215/host/einstellen/steuerung.js");
     expect(st.match(/versuchMelden\(/g)).toHaveLength(1); expect(st).toContain("} versuchMelden(zeile, r, e);\n  return { ...r, geschrieben: false");
   });

@@ -19,7 +19,15 @@ export const WO = "Wochenplan › Diese Woche prüfen";
 const TAG = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const ttmmjjjj = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "");
-const isoVon = (d) => { if (!d) return ""; if (typeof d === "string") return d.slice(0, 10); try { const x = new Date(d); return Number.isNaN(x.getTime()) ? "" : `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; } catch { return ""; } };
+//  22.12.2026 (capture Chromium, app montée) : l'app range `monday` en `m.toISOString()` — le lundi 00:00 À BERLIN, donc
+//  « 2026-12-20T23:00:00.000Z ». Couper la chaîne donnait le DIMANCHE : aucune semaine ne collait (« diese KW ist in der App
+//  nicht geladen »). Le jour se lit au calendrier de Berlin ; seule une date nue « JJJJ-MM-TT » est prise telle quelle.
+const BERLIN = (() => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }); } catch { return null; } })();
+const isoVon = (d) => {
+  if (!d) return "";
+  if (typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  try { const x = new Date(d); if (Number.isNaN(x.getTime()) || !BERLIN) return ""; const t = {}; for (const p of BERLIN.formatToParts(x)) t[p.type] = p.value; return `${t.year}-${t.month}-${t.day}`; } catch { return ""; }
+};
 
 /** La semaine de l'app dont le lundi est `montag` (ISO), ou null. */
 export function wocheVon(weeks, montag) {

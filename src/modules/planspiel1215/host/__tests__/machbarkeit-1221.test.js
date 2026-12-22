@@ -28,7 +28,9 @@ function weltMitOffenen() {   // la même semaine que le banc de « Diese Woche 
   bd.pers[1].perDay[0] = { funktion: "100 SI" };
   return w;
 }
-const isoMontag = (d) => (typeof d === "string" ? d.slice(0, 10) : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`);
+//  22.12.2026 : le lundi AU CALENDRIER DE BERLIN (ce que la ville passe). Avant : la chaîne coupée, la même erreur que le code —
+//  sous TZ=Europe/Berlin le banc demandait le dimanche, et le code le trouvait : l'erreur se cachait derrière elle-même.
+const isoMontag = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(d));
 const K = (w) => ({ pruefen: wochePruefen, stand: ZEILEN_STAND, texte: MACHBARKEIT_TEXT, appStand: () => ({ weeks: w.weeks, sd: w.sd, verf: w.verf, antraege: w.antraege, qualis: null }) });
 const warte = () => new Promise((r) => setTimeout(r, 0));
 
@@ -88,6 +90,18 @@ describe("② ③ AN : le calcul de « Diese Woche prüfen », par Baustelle", (
     const app = {}; machbarkeitAnlegen(app, { an: () => true, laden: () => Promise.resolve(K(w)), jetzt: () => w.jetzt }); await warte();
     app.machbarkeit.fuer(montag, "x");
     expect(JSON.stringify(w.weeks)).toBe(avant);
+  });
+  //  22.12.2026 · capture Chromium de l'app montée : « diese KW ist in der App nicht geladen » sur une semaine CHARGÉE. L'app range
+  //  `monday: m.toISOString()` (legacy/App.jsx : lundi 00:00 à Berlin) — la chaîne commence par le DIMANCHE en UTC.
+  it("le lundi tel que l'app le range (toISOString du lundi 00:00 à Berlin), hiver et été, quel que soit le fuseau du banc", () => {
+    const hiver = { monday: "2026-12-20T23:00:00.000Z" }, ete = { monday: "2026-06-21T22:00:00.000Z" }, nu = { monday: "2026-12-28" };
+    const W = [hiver, ete, nu];
+    expect(wocheVon(W, "2026-12-21")).toBe(hiver);
+    expect(wocheVon(W, "2026-06-22")).toBe(ete);
+    expect(wocheVon(W, "2026-12-28")).toBe(nu);
+    expect(wocheVon(W, "2026-12-20")).toBe(null);   // jamais le dimanche
+    expect(wocheVon([{ monday: new Date("2026-12-20T23:00:00.000Z") }], "2026-12-21")).not.toBe(null);
+    expect(wocheVon([{ monday: "pas une date" }], "2026-12-21")).toBe(null);
   });
 });
 
