@@ -52,7 +52,7 @@ const OHNE_K = /^(kvs:|lies_zeile\.|schreib_zeile\.|eigen_zeile\.|eigen_lesen|ei
 const BASIS = { ...welt0, ...Object.fromEntries(Object.entries(PROD).filter(([k, v]) => (v === "an" || v === "ein") && !OHNE_K.test(k))) };
 delete BASIS[SCHALTER];
 log(`carte : ${Object.keys(BASIS).length} clés (prod AN : ${Object.values(PROD).filter((v) => v === "an" || v === "ein").length})`);
-async function karte(an) { const k = { ...BASIS, ...(an ? { [SCHALTER]: "an" } : {}) }; await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(k)]); }
+async function karte(an) { const k = { ...BASIS, ...(an ? { [SCHALTER]: "an", ...(flag("josan") ? { "planspiel:karte_josan_frage_1222": "an" } : {}) } : {}) }; await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(k)]); }
 
 async function sitzung(drole, breite, an) {
   const konto = KONTEN.find((k) => k.drole === drole); if (!konto) throw new Error("aucun compte pour " + drole);
@@ -112,6 +112,16 @@ async function sitzung(drole, breite, an) {
       O.schreibenStadt = schreiben.slice(vor).filter((x) => !/\/rpc\//.test(x)); const vorher = await page.evaluate(() => location.pathname); await klick('.kf [data-kf="weg"]'); await ruhig();
       O.weg = await page.evaluate(() => ({ pfad: location.pathname, titel: (document.querySelector("h1,h2") || {}).textContent || "" })); await bild("ziel");
       await page.goBack().catch(() => {}); await page.waitForTimeout(3500); await ruhig(); O.zurueck = { ...(await page.evaluate((v) => ({ gleicherPfad: location.pathname === v, stadt: !!document.querySelector(".ps1215 .pl") }), vorher)), ...(await lies().catch((e) => ({ fehler: String(e) }))) }; await bild("zurueck");
+      if (flag("josan")) {   // T9 (planspiel:karte_josan_frage_1222) : la question de la Schicht, l'assistant réel, sa réponse, le Retour
+        const vorJ = schreiben.length; O.josan = await page.evaluate(() => [...document.querySelectorAll('.kf [data-kf="josan"]')].map((b) => b.textContent)); await klick('.kf [data-kf="josan"]'); await ruhig();
+        const FELD = ".ja-frage input[type=text], .ja-frage textarea, [data-anker=\"assistent.tor\"] textarea, [data-anker=\"assistent.tor\"] input[type=text], [data-anker=\"assistent.tor\"] input:not([type])";
+        await page.waitForSelector('[data-anker="assistent.tor"]', { timeout: 20000 }).catch(() => {});
+        O.josanFeld = await page.evaluate((q) => ({ pfad: location.pathname, werte: [...document.querySelectorAll(q)].map((e) => e.value) }), FELD); await bild("josan-feld");
+        const feld = await page.$$(FELD); for (const f of feld) if (await f.evaluate((e) => !!e.value)) { await f.press("Enter"); break; }
+        await page.waitForTimeout(2500); await ruhig(); O.josanAntwort = await page.evaluate((q) => { const t = document.querySelector('[data-anker="assistent.tor"]').innerText.replace(/\s+/g, " "); const i = t.lastIndexOf(q); return t.slice(Math.max(0, i), i + 500); }, (O.josan || [""])[0]); await bild("josan-antwort");
+        O.josanSchreiben = schreiben.slice(vorJ).filter((x) => !/\/rpc\//.test(x));
+        await page.goBack().catch(() => {}); await page.waitForTimeout(3500); await ruhig(); O.josanZurueck = await lies().catch((e) => ({ fehler: String(e) }));
+      }
     }
     return { griff: "ok", O, konsole, http4, schreiben: schreiben.slice(vor) };
   } finally { await browser.close(); }
