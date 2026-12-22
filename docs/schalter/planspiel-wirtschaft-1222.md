@@ -35,6 +35,15 @@ Avec `planspiel:wenn_eins_optionen_1222` AN aussi. Code : `host/plan1222/wirtsch
 - **Limites, dites à l'écran** : Arbeitskosten non comprises (la paie n'est pas lue), trajets sans Fahrgemeinschaft, ce que l'absence économise n'est pas déduit. L'app n'a aucun prix pour la Verstärkung, l'Ersatzfahrzeug et le Material.
 - Clé AUS ou sans droit aux montants : ni chargé, ni lu ; l'ordre des possibilités est celui d'hier.
 
+## Der Weg des Geldes (compte 4, 22.12.2026, AU-4.2k)
+
+Sous l'intérieur de **Finanzen** et de **Statistik und Rechnung** : un bâtiment dessiné de six pièces, Vertrag, Geplant, Gebunden, Erbracht, Abweichung, Bilanz (`host/pied1221/wirtschaftGeldweg.js`, `host/plan1222/wirtschaft/Geldweg.jsx`). Chaque projet se tient une fois dans chaque pièce, avec son montant ou le nom de ce qui manque ; un clic ouvre sa fiche avec les six étapes.
+
+- **Gebunden** (`gebunden.js`) : loyers jusqu'à la fin du contrat et matériel loué jusqu'au jour de retour prévu, avec les collecteurs de la Statistik, seulement après ce que « Kosten & Erlöse » compte déjà. Contrat sans fin ou location sans retour : nommés. Tankgeld accordé : déjà dans les coûts, pas compté deux fois. Nachunternehmer et commandes ouvertes : l'app ne les enregistre pas, l'écran le dit.
+- **Erbracht** dit si la prestation est nachgewiesen (LN et facture) ou seulement au Wochenplan.
+- **Abweichung** : jusqu'à aujourd'hui, puis avec ce qui est gebunden. Des coûts incomplets déjà au-dessus du Budget : « ab … zu viel ».
+- Le mot « Defizit » vient seulement du verdict de l'app. Sans le droit aux montants : une phrase, rien n'est lu.
+
 ## Empfehlung
 
 **Empfehlung: an** — lecture seule, mêmes montants que la Statistik, visible seulement avec le droit aux montants.
@@ -42,4 +51,4 @@ Avec `planspiel:wenn_eins_optionen_1222` AN aussi. Code : `host/plan1222/wirtsch
 ## Bancs
 
 `src/modules/planspiel1215/host/__tests__/wirtschaft-1222.test.jsx` (UTC et Europe/Berlin).
-`src/modules/planspiel1215/host/plan1222/wirtschaft/__tests__/mehrkosten-1222.test.jsx` (UTC et Europe/Berlin).
+`src/modules/planspiel1215/host/plan1222/wirtschaft/__tests__/` : `mehrkosten-1222.test.jsx`, `geldweg-1222.test.jsx` (UTC et Europe/Berlin).
