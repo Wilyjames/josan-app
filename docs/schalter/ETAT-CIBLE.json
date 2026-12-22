@@ -3874,6 +3874,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "perf:zwilling_stufe5_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-zwilling-stufe5-1222.md",
+   "migration": "20261222125400_perf_zwilling_stufe5_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P8) : garde lue par 20261222125400_perf_zwilling_stufe5_1222.sql (perf_zwilling_stufe5_1222_an) ; zwilling_katalog_satz_1221 et zwilling_autonomie_stufen jugent « Stufe 5 » en semi-jointure. null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
    "cle": "zwilling:einheitlich_ensemble_1217",
    "prod": null,
    "staging": null,
