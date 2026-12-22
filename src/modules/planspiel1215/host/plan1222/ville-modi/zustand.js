@@ -4,7 +4,7 @@
 //  l'état dans l'onglet du navigateur (sessionStorage, par profil) ; au retour il est repris UNE fois. Aucune donnée métier :
 //  seulement le mode (ou « Mein Platz »), les filtres et l'identifiant choisi, revérifié contre la lecture du moment.
 // ============================================================
-export const LEER = Object.freeze({ modus: null, frage: null, horizont: "t7", stufe: null, auswahl: null, bau: null, tag: null, funktion: null, liste: false, oben: 0 });
+export const LEER = Object.freeze({ modus: null, frage: null, horizont: "t7", stufe: null, auswahl: null, bau: null, tag: null, funktion: null, liste: false, hinweis: null, fall: null, oben: 0 });
 const FELDER = Object.keys(LEER);
 const schluessel = (profil) => `planspiel:ville_modi_1222:${profil || "ohne"}`;
 const lager = () => { try { return window.sessionStorage; } catch { return null; } };
@@ -18,7 +18,7 @@ export function obenSetzen(oben) { Z = Object.freeze({ ...Z, oben }); }
 /** Un autre mode garde l'horizon, jamais la sélection ni la position d'un autre écran. */
 export const modusSetzen = (modus) => setzen({ ...LEER, horizont: Z.horizont, modus });
 
-export function merken(profil, ablage = lager()) { try { ablage.setItem(schluessel(profil), JSON.stringify(Z)); return true; } catch { return false; } }
+export function merken(profil, ablage = lager()) { try { ablage.setItem(schluessel(profil), JSON.stringify({ ...Z, hinweis: null })); return true; } catch { return false; } }
 export function zurueckholen(profil, ablage = lager()) {
   try {
     const k = schluessel(profil), t = ablage.getItem(k); if (!t) return null; ablage.removeItem(k);

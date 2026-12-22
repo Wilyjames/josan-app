@@ -26,6 +26,7 @@ button.vm-zeile{cursor:pointer}button.vm-zeile:hover b{color:var(--akzent-tx)}
 .ps1215 .vm-simband{position:absolute;left:0;right:0;top:0;z-index:10;display:none;padding:.375rem;text-align:center;background:var(--flaeche)}
 .ps1215 .pl[data-innen][data-vm=szenarien]>.vm-simband{display:block}
 .ps1215 .pl.pl-in-app[data-vm=szenarien]>.pl-innen{top:3.25rem}.ps1215 .pl[data-vm]{scroll-margin-top:5rem}
+.ps1215 .vm summary{min-height:2.75rem;display:flex;align-items:center;cursor:pointer;color:var(--akzent-tx);font-size:.8125rem;font-weight:700}.ps1215 .vm details p,.ps1215 .vm details li{font-size:.8125rem;margin:0 0 .375rem}.ps1215 .vm details ul{margin:0;padding-left:1.125rem}
 .ps1215 .vm button:focus-visible,.ps1215 .vm-modi button:focus-visible{outline:.125rem solid var(--akzent);outline-offset:.125rem}
 .ps1215 .vm-haus rect{stroke-width:1.5}.ps1215 .vm-haus text{font-size:.8125rem;font-weight:800;text-anchor:middle;fill:#08131C}
 .ps1215 .vm-haus.rot rect{fill:#FF7A6E;stroke:#08131C}.ps1215 .vm-haus.gold rect{fill:#FFD166;stroke:#08131C}.ps1215 .vm-haus.ok rect{fill:#4FE0B0;stroke:#08131C}
