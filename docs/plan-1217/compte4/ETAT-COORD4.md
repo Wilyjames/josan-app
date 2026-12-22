@@ -11,6 +11,7 @@
 - K9 c2cb3002d09 : NE PAS PRENDRE, conflit `stunde/anschluss.js` avec 50f7da4be46 ; nouvelle tête demandée.
 - **c4/sofort-p3-1222 @ 23ffe0308b9** (contient p1, p2 et le banc a4053eda10b, donc aussi UEBERNEHMEN P3 : plus de conflit). Les 11 rouges de h94 verts, dont deux vrais défauts. Relu par moi. À la pose des migrations 20261222125200 et 20261222151000 : passer leurs jobs de `SERVER_JOBS_1222` à `SERVER_JOBS` et `JOB_NAMEN`.
 - **Vitesse, K6 : c4/fix-karte-ruhe-1222 @ 9be37c09ef7**, clé `perf:planspiel_karte_ruhe_1222`, à prendre avec c2/fix-ville-lente-1222 et c4/fix-profil-tempo-1222. Carte au repos : 13 → 53 images/s (1440), 5 → 34 (390). Mesuré par K6.
+- **Pour COORD2, PERTE DE DONNÉES (AU-8.2, K11)** : « Übernehmen » d'un Ersatz efface sans message l'horaire qu'un collègue vient de changer. Corrigé dans c4/ville-fristen-1222 @ e6d203bed10, mais seulement avec `planspiel:ville_fristen_1222` : ne pas allumer `plan_konzept_1222` sans elle ; K11 enlève cette dépendance. Même code dans l'écran « Ersatzkette » de la prod (`ErsatzKetteHost.jsx:214`) : risque lu, pas prouvé ; K11 l'essaie en premier sur h93.
 - **Pour COORD2** : c2/nicht-gelesen-p12-1222 @ fe999817da7 est en conflit avec la base d'essai dans `lesen/innen/modell1222/bild/Fiche.jsx` (vu par K2) : c'est à toi ou à C2-NICHT-GELESEN de trancher.
 - **Attendent « VALIDÉ »** : WIRTSCHAFT lot 2 (343e0bd82c0, bâtiment), K8 clé `planspiel:ville_terrain_namen_1222` (plaque), K6 lot 5 (e4f9d462d04, animation de l'absence) et PROGNOSE p1 (01a83cc4abe, bouton, pastilles, maison).
 
