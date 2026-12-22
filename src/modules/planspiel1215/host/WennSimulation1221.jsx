@@ -63,7 +63,7 @@ function Ergebnis({ art, r }) {
         <div key={i} className="pl-z pl-wenn-z" data-zustand={x.zustand}>
           <span>{`${x.wo} · ${x.wann}`}</span>
           {art === "person"
-            ? <p className="pl-wenn-w">{`${x.zustandText} · betroffene Stunden: ${x.stunden == null ? NG : x.stunden} · ${x.ersatz || `es fehlt: ${x.fehlt || NG}`}${x.umbau ? ` · ${x.umbau}` : ""}`}</p>
+            ? <p className="pl-wenn-w">{`${x.zustandText} · betroffene Stunden: ${x.stunden == null ? NG : x.stunden} · ${x.ersatz || `es fehlt: ${x.fehlt || NG}`}${x.umbau ? ` · ${x.umbau}` : ""}${x.fahrt ? ` · ${x.fahrt}` : ""}`}</p>
             : <p className="pl-wenn-w" aria-label={`vorher ${x.vorher}, nachher ${x.nachher}`}><s>{x.vorher}</s><i aria-hidden="true">→</i><b>{x.nachher}</b></p>}
         </div>
       ))}

@@ -17,7 +17,7 @@ import { strategieVergleich } from "../../ziel/strategie.js";
 import { betraegeFuer, BETRAEGE_STANDARD } from "../../ziel/rahmen.js"; import { betraegeDarf } from "./reelSchalter.js";   // fix:rollen_recht_1219 : porte des montants (AUS : BETRAEGE_STANDARD)
 import { rangReihenfolge } from "../../ziel/abwaegungRang.js";
 import { kriseReserveAn, echteQuellen } from "./kriseReserve1222.js";   // fix:krise_reserve_echt_1222 (AUS : null, le calcul d'hier)
-import { plusTage, berlinTeile } from "../../kern/index.js";
+import { plusTage, berlinTeile } from "../../kern/index.js"; import { zielSatzAn, satzAusPlan } from "./satz1222.js";   // fix:zielsuche_satz_1222
 
 /** Délais par défaut des options GF : ceux de l'écran Strategie (strategieWelt.js STANDARD_OPTIONEN, fiche
  *  concept-v2-inverse-1219.md) — affichés comme hypothèses, modifiables par boutons. Location et réorganisation : les
@@ -91,7 +91,7 @@ export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, rang 
       : [e.referenz, e.sparsam, e.robust].map(varianteZeile).filter(Boolean),
     offenePosten: e ? liste(e.offenePosten).length : 0,
     hinweise: e ? liste(e.hinweise) : [],
-    satz: e ? e.satz : "nicht gelesen: keine Schicht in dieser Woche",
+    satz: e ? (zielSatzAn() ? satzAusPlan(e, rz.zustand.engagements) : e.satz) : "nicht gelesen: keine Schicht in dieser Woche",
     betraegeVerborgen: !!(e && e.betraegeVerborgen),
   });
 }

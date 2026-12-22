@@ -22,7 +22,7 @@ import { lauf, echteVerdikte, segmentText } from "../../anschluss/echt.js";
 import { entfernen } from "../../resilienz/fragilitaet.js"; import { werMitVorbehalt, ersatzEchtAn } from "../../resilienz/ersatzEcht.js";   // ERSATZ-ECHT : sans `vorbehalt` (clé AUS), le nom seul, comme hier
 import { berlinTeile } from "../../kern/zeit.js";
 import { FUNKTIONS_KATALOG } from "../../../../lib/funktionen.js";
-import { ausfallFensterAn } from "./schalter.js"; import { namenTafel, namenFuer, EINE_PERSON } from "../../anschluss/namenSicht.js";   // la règle des noms : bureau = le vrai nom, MA = « Du » pour lui seul, sinon « eine Person » ; jamais l'id
+import { ausfallFensterAn, ausfallFahrtAn } from "./schalter.js"; import { fahrtQuellen, fahrtFolge } from "./fahrt1222.js"; import { namenTafel, namenFuer, EINE_PERSON } from "../../anschluss/namenSicht.js";   // la règle des noms : bureau = le vrai nom, MA = « Du » pour lui seul, sinon « eine Person » ; jamais l'id
 
 export const BAND = "Simulation · keine Änderungen am Einsatzplan";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -54,7 +54,7 @@ export function wocheLesen(stand, { heute = "", profil = null, selbst = null } =
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return { gelesen: false };
   const l = lauf(stand, { heute });
   if (!l || !l.gelesen || !l.a || !l.a.eingabe) return { gelesen: false };
-  return { gelesen: true, von: l.von, bis: l.bis, l, tafel: namenTafel(stand), profil, selbst };
+  return { gelesen: true, von: l.von, bis: l.bis, l, tafel: namenTafel(stand), profil, selbst, ...(ausfallFahrtAn() ? { fahrt: fahrtQuellen(stand) } : {}) };   // fix:szenarien_ausfall_fahrt_1222 (AUS : aucun champ)
 }
 
 /** Les sources que la lecture n'a pas pu lire (« Schulungen », …) : dites, jamais remplies. */
@@ -142,6 +142,7 @@ export function ausfall(w, schluessel, { rechnen = entfernen, fenster = ausfallF
       ersatz: b.ersatz ? (neu.length ? `Ersatz möglich: ${neu.join(", ")}` : "Ersatz möglich, ohne neue Person") : null,
       umbau: b.ersatz && liste(b.ersatz.umbau).length ? "Dafür müssten andere Schichten umgeplant werden." : null,
       fehlt: b.ersatz ? "" : fehltText(liste(b.offen).flatMap((o) => liste(o.fehlend))),
+      ...(w.fahrt ? { fahrt: fahrtFolge(w.fahrt, { person: schluessel, engagementId: b.engagementId, zuteilungen: e.zuteilungen, tag: berlinTeile(s.segment.von).tag, name: (id) => nameVon(m, id) }) } : {}),
     };
   });
   //  c3/fragilitaet-doppel-1219 (clé fix:fragilitaet_doppel_1219) : le moteur calcule malgré une double affectation déjà
