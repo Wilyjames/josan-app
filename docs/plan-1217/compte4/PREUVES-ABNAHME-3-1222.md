@@ -206,3 +206,18 @@ Même version, même banc, un essai avec et un sans la clé, 4 secondes au repos
 - **Véhicule** XX-UE 105 : de Sverre Morgental à Enno Sandmark avec motif → écrit, l'ancienne attribution est fermée à la minute. « Rückgängig » → revenu à Sverre, avec le passage gardé dans l'historique.
 - **Tankbeleg** : téléphone (compte relié à Arvid Brachfeld) → « Tankbeleg fehlt » → photo, km, montant inventé de 1,00 € → « Beleg erhalten ». Bureau rouvert : pièce « Tankbeleg zu prüfen ». Contrôle au bureau non fait.
 - **Grand groupe** : Der Zwilling → « Störungen », 84 signaux → « Raum ganz öffnen » : 40 enseignes visibles, aucune ne se chevauche, « Raum wieder schließen » ramène. **Pas bon** : la plupart portent le même texte, « Pflicht nicht gedeckt vor dem Einsatz, heute », sans personne ni lieu. Si les 84 sont tous atteignables n'est pas vérifié.
+
+---
+Sixième groupe, 22.12.2026, 14:40 à 14:50. **Version E** = c4/banc-h94-rapide-1222 @ 4e45fdcb39f11cad80e50b8a8fca37315c96e986, fusionnée dans ma copie d'essai avec c4/ville-uploads-1222 @ 6695f8f04f4 (sans conflit, copie non poussée). Mêmes clés que D ; `planspiel:ville_uploads_1222` est allumée. Base inventée neuve.
+
+## E26 · AU-4.6 · Les pièces du LN avec c4/ville-uploads-1222 (bureau 1440, contrôle à 390, téléphone 390)
+- Refus (la note au Sakra est obligatoire, l'app attend) → Belege : « Prüfung », « Abgelehnt · Musterstadt Gbf · heute ».
+- Correction envoyée → Belege : « Zuordnung », **« Neu nach Ablehnung · Musterstadt Gbf · heute »**, à part des huit autres ; LN-Management « zu prüfen ». Les deux bâtiments sont d'accord.
+- Accord → « Archiv », « angenommen » ; « Ablage » passe de 517 à 518.
+- **Bon** : la promesse de K4 est tenue. « Zugeordnet » est maintenant suivi. Le nombre de refus n'a pas été vu sur l'enseigne (la base le garde : 1) ; pas cherché ailleurs.
+- **Pas bon** : la fiche d'un LN déjà envoyé offre encore « LN anfordern » ; « Abbrechen » est aussi recouvert dans « Nachweis ablehnen? » à 390.
+
+## E27 · Corrections de COORD4 revues, et Material
+- **TÜV expiré** : « So kann nichts übernommen werden … TÜV abgelaufen » dès la vérification, le « Ja » n'agit pas. **Juste.**
+- **Registre des LN illisible** : les trois enseignes disent « Nachweis nicht gelesen », sans vert. **Juste.** Si le texte du registre est abîmé, l'app garde le dernier état connu, sans le dire dans l'enseigne.
+- **Retour de Material** : « Rückgabe freigeben oder ablehnen » et « Rückgabe buchen » ouvrent l'aperçu général de Material-QR, sans l'objet et pas à « Prüfen & Entscheiden ». La page dit « Keine Rückgabe überfällig » en vert, et plus bas « 1 überfällig ». Le retour lui-même n'a pas été joué.
