@@ -140,7 +140,7 @@ Responsable d'un lot : il veille à ce que ses lignes soient fermées. Lot 0 : P
 | AU-7.4 | Optimisation : exclusions, aucun autre chantier dégradé, limite dite | 2 | KONZEPT-OPTIMUM | h94 | les trois | pas encore : ni exclusions ni limite au Zwilling · C4-ABNAHME-2 @e787c523db4 (50f7da4be46 + vitesse) |
 | AU-7.5 | « Wenn? » → « Übernehmen » : droits et effets après relecture de la base d'essai, aussi si le geste est délégué | 3 | UEBERNEHMEN, PS-WENN-EINS | en cours | base d'essai relue, pas un faux service | pas encore · chemin complet joué, base relue (@2d23b56d891) ; cinq défauts autour |
 | AU-7.6 | Questions combinées et lundi : le chemin partagé avec « Übernehmen » | 2 | PS-WENN-EINS | en cours (P6) | un seul parcours | pas encore : remplaçant une heure après sa nuit · C4-ABNAHME-2 @e787c523db4 (50f7da4be46 + vitesse) |
-| AU-7.7 | Moteur, réglages, présentation : chaque rôle sur l'app assemblée | 5 | PLAN-ABNAHME | en cours | 15 rôles | pas encore · les 15 profils du bureau s'ouvrent sans erreur de page (@4bfcb923f78), leurs gestes restent à essayer |
+| AU-7.7 | Moteur, réglages, présentation : chaque rôle sur l'app assemblée | 5 | PLAN-ABNAHME | en cours | 15 rôles | pas encore · Material : l'app se recharge en parcourant la ville, droit refusé pris pour une panne (@2d23b56d891) |
 | AU-7.8 | Réunir d'abord sur une version, joindre les clés et les sources, puis rejouer les parcours complets | 5 | COORD2 | en cours (h94) | SHA et liste des clés | pas encore |
 
 ## §8 · Appliquer et prouver
