@@ -7,9 +7,9 @@
 // ============================================================
 import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
 import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
-import { stammQualitaetAn } from "../../stammqualitaet/schalter.js";
+import { stammQualitaetAn } from "../../stammqualitaet/schalter.js"; import { nichtZugeordnetAn } from "../../stammqualitaet/nichtZugeordnet1222.js";
 
-const Bildschirm = faul(() => import("./V2StammQualitaet.jsx").then((m) => ({ default: m.V2StammQualitaet })), { still: true });
+const Bildschirm = faul(() => import("./V2StammQualitaet.jsx").then((m) => ({ default: m.V2StammQualitaet })), { still: true }); const NichtZugeordnet = faul(() => import("./V2NichtZugeordnet1222.jsx").then((m) => ({ default: m.V2NichtZugeordnet1222 })), { still: true });
 
 /** Un profil du bureau parmi ceux du compte (`droles`, à défaut `drole`) ; aucun acteur → faux. `ich` : banc. */
 export function istBueroKonto(ich) {
@@ -22,7 +22,7 @@ export function istBueroKonto(ich) {
 }
 
 /** Clé AUS : l'élément de l'hôte tel quel. AN : l'élément, puis la liste « vom Büro zu erfassen » en dessous. */
-export function stammDazu(el, { onGehZu = null } = {}) {
-  if (!stammQualitaetAn()) return el;
+export function stammDazu(el, { onGehZu = null } = {}) { if (nichtZugeordnetAn() && istBueroKonto()) return <>{stammNur(el, { onGehZu })}<NichtZugeordnet onGehZu={onGehZu} /></>; return stammNur(el, { onGehZu }); }   // concept:v2_nicht_zugeordnet_1222 (concept 5.4) : la carte tout en bas ; AUS : l'élément d'hier LUI-MÊME
+function stammNur(el, { onGehZu = null } = {}) { if (!stammQualitaetAn()) return el;
   return <>{el}<Bildschirm buero={istBueroKonto()} onGehZu={onGehZu} /></>;
 }

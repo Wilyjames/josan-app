@@ -3844,6 +3844,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "perf:netz_schutz_wort_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-netz-schutz-wort-1222.md",
+   "migration": "20261222125200_perf_netz_schutz_wort_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P6) : garde lue par 20261222125200_perf_netz_schutz_wort_1222.sql (perf_netz_schutz_wort_1222_an) ; netz_motor_schutz appelle schutz_urteil_kern_1222 (mots purs lus dans netz_wort_memo_1221, verdict recalculé). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
    "cle": "perf:zwilling_satz_1221",
    "prod": null,
    "staging": null,
