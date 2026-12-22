@@ -497,7 +497,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (lg === "u") { const f = o.art === "bahnhof" ? 14 : o.aa / 2; return { lg, ax: o.x, ay: o.y + f + spalt, sx: o.x, sy: o.y + f }; }
     const y = o.y - Math.min(o.hh, 70) * 0.55, v = lg === "l" ? -1 : 1, q = o.art === "bahnhof" ? 40 : o.aa; return { lg, ax: o.x + v * (q + spalt), ay: y, sx: o.x + v * q * 0.7, sy: y };
   }
-  const planRang = (id) => { const o = ORT[id], I = CHIP.get(id).I || {}; if (gewaehlt === id) return 0; if (I.art === "eng") return 1; if (ZWANG.has(id) || PZEILE.has(id)) return 2; if (o.art === "turm") return 3; if (o.art === "bahnhof") return 4; if (I.art === "rot") return 5; if (I.art === "wert" || (o.art === "bedingung" && id !== "bed.gleis")) return 6; if (id === "prof.mitarbeiter") return 7; return 8 + (RANG[o.art] || 7); };
+  const planRang = (id) => { const o = ORT[id], I = CHIP.get(id).I || {}; if (gewaehlt === id) return 0; if (I.art === "eng" || I.mein) return 1; if (ZWANG.has(id) || PZEILE.has(id)) return 2; if (o.art === "turm") return 3; if (o.art === "bahnhof") return 4; if (I.art === "rot") return 5; if (I.art === "wert" || (o.art === "bedingung" && id !== "bed.gleis")) return 6; if (id === "prof.mitarbeiter") return 7; return 8 + (RANG[o.art] || 7); };
   function planStellen() {
     entzerrNoetig = false; stellNoetig = false; stellK = cam.k; stellZeit = performance.now(); if (!SCHIRM || !host) return;
     const [sx0, sy0, k] = SCHIRM, f = frei(), wx = (x) => (x - sx0) / k, wy = (y) => (y - sy0) / k;

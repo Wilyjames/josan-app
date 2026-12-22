@@ -74,7 +74,7 @@ export function empfaenger(zeile, stand = null) {
 
 /** Les ancres d'une ligne : ce que son module fait avancer, puis ce que ses autres destinataires tiennent. */
 const EREIGNIS = f([   // concept ch. 13 : un geste de ce type touche aussi ces maillons et conditions
-  { wort: /krank/i, name: "Krankmeldung", trifft: ["geplant", "freigegeben", "fahrt", "unterkunft", "nachgewiesen"] },
+  { wort: /krank/i, name: "Jemand fällt aus", trifft: ["geplant", "freigegeben", "fahrt", "unterkunft", "nachgewiesen"] },
   { wort: /ersatz|ersetzen/i, name: "Ersatz", trifft: ["geplant", "unterkunft", "fahrt", "bilanz"] },
   { wort: /plan (senden|ändern)|umplanen|verschieben/i, name: "Planänderung", trifft: ["geplant", "unterkunft", "material", "fahrt", "fahrzeug", "bilanz"] },
   { wort: /baustellenende|baustelle (beenden|abschließen)/i, name: "Baustellenende", trifft: ["material", "unterkunft", "nachgewiesen", "beauftragt"] },
