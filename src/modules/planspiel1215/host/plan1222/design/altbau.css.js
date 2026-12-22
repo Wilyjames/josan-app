@@ -493,8 +493,8 @@ ${R} .pi-art{text-transform:none;letter-spacing:0;font-size:var(--psd-t-neben)}
 ${R} .pi-link{border-radius:var(--psd-r-knopf);font-size:var(--psd-t-neben)}
 /* le bâtiment dessiné : d'abord lui, bord à bord ; ce qui l'accompagne suit dessous, avec une marge */
 ${R} .pi-innen[data-einsatzmodell] .pi-rahmen>.vp-oben{order:1}
-${R} .pi-innen .el>.el-kopf{flex-wrap:nowrap;align-items:center;gap:var(--psd-a3);margin:0;padding:var(--psd-a3) var(--psd-a4)}
-${R} .pi-innen .el>.el-kopf>div:first-child{flex:1 1 0;min-width:0}
+${R} .pi-innen .el>.el-kopf{flex-wrap:wrap;align-items:center;gap:var(--psd-a3);margin:0;padding:var(--psd-a3) var(--psd-a4)}
+${R} .pi-innen .el>.el-kopf>div:first-child{flex:1 1 10.5rem;min-width:0}
 ${R} .pi-innen .el>.el-kopf p{font-size:var(--psd-t-neben);color:var(--psd-leise)}
 ${R} .pi-innen .el>.el-kopf h2{font-size:var(--psd-t-titel);line-height:1.25}
 ${R} .el .gb-werkzeug{flex:none}
@@ -508,6 +508,8 @@ ${R} .pi-innen .el>:is(.gb-namen,.el-fuss){margin-inline:var(--psd-a4)}
 ${R} .pli-seite{background:var(--psd-flaeche);border-color:var(--psd-linie)}
 @media (min-width:47.5625rem){${R} .pli-seite{padding-bottom:5rem}}
 ${R} .pli-rumpf :is(.vp-oben,.vp-innen,.vm-fuss){padding-inline:var(--psd-a4)}
+/* très étroit : le nom du lieu est déjà dans la ligne du haut, les boutons prennent la place */
+@container (max-width:22rem){${ZL} .pi-leiste .pi-pfad{position:absolute;width:1px;height:1px;min-width:0;overflow:hidden;clip-path:inset(50%)}${ZL} .pi-leiste .pi-aktionen{margin-left:auto}}
 /* au téléphone, la barre du bas laisse sa place au bouton de l'assistant */
 @media (max-width:47.5rem){${R} .pli-seite .kf{padding-right:4.75rem}}
 ${R} .pli-quellen .v2e-chip{padding:0;border:0;background:none;font-size:var(--psd-t-neben);color:var(--psd-leise)}`;
