@@ -77,12 +77,12 @@ const fristVon = (e) => (!e ? "keine offene Frist" : e.vorbei ? `überfällig se
 /** Ce que dit un groupe de Schichten : prévu, fait, preuves, manque, causes, délai, heures. */
 function ausSchichten(engs) {
   const L = nachStunden(engs), P = L.flatMap((e) => liste(e.posten)), offen = L.filter((e) => imSpiel(e).direkt > 0);
-  const getan = P.filter((p) => p.durchgefuehrt === true).length, ln = P.filter((p) => p.ln === true).length;
+  const getan = P.filter((p) => p.durchgefuehrt === true).length, alt = L.filter((e) => e.vorbei).flatMap((e) => liste(e.posten)), ln = alt.filter((p) => p.ln === true).length;   // la case « LN » du Wochenplan : une coche, jamais une preuve pour un service à venir
   const std0 = summe(L, (e) => imSpiel(e).direkt), erste = [...offen].sort((a, b) => (a.iso < b.iso ? -1 : 1))[0] || null, U = ursachenAus(L);
   return { L, offen, U, std0, frist: fristVon(erste),
     geplant: `${mehr(L.length, "Schicht", "Schichten")} · ${mehr(P.length, "Funktion", "Funktionen")} · ${std(summe(L, (e) => e.teamStd))}`,
     getan: getan ? `${getan} von ${mehr(P.length, "Funktion", "Funktionen")} durchgeführt` : L.some((e) => e.vorbei) ? "Durchführung: noch kein Befund" : "Durchführung: noch nicht fällig",
-    beweis: ln ? `${ln} von ${mehr(P.length, "Funktion", "Funktionen")} mit Leistungsnachweis` : L.some((e) => e.vorbei) ? `Leistungsnachweis: ${NG}` : "Leistungsnachweis: noch nicht fällig",
+    beweis: ln ? `Haken „LN“ im Wochenplan: ${ln} von ${mehr(alt.length, "vergangenen Funktion", "vergangenen Funktionen")}` : L.some((e) => e.vorbei) ? `Leistungsnachweis: ${NG}` : "Leistungsnachweis: noch nicht fällig",
     fehlt: U.length ? U.map((u) => `${u.wort}: ${std(u.stunden)}`).join(" · ") : "Im Wochenplan fehlt nichts." };
 }
 const wirkungVon = (L) => { const o = L.filter((e) => imSpiel(e).direkt > 0); if (!o.length) return "Keine Stunde ist bedroht."; return `${std(summe(o, (e) => imSpiel(e).nachEiner))} zurück, wenn je Schicht nur eine Ursache gelöst wird · ${std(summe(o, (e) => imSpiel(e).nachAllen))}, wenn alle gelöst sind.`; };

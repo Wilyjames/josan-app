@@ -36,6 +36,7 @@ jours à venir compris. Les 7 maillons : ceux du Leitstand, qui ne mesure que le
 - Bestätigungen, Durchführung et LN s'ouvrent sur la semaine, pas sur la ligne ; les écrans sans semaine s'ouvrent simplement.
 - Les organes du Zwilling n'ont pas de mesure propre : ils disent « nicht gelesen ».
 - Toutes les heures sont nettes (sans la pause), comme dans le Leitstand.
+- « Beweise » d'une Schicht : la case « LN » du Wochenplan, jours passés seulement ; le document lui-même se contrôle dans l'écran LN.
 - Lohn : statut seulement, aucun geste. Aucun nom de personne, aucun montant. **Rien n'est écrit.**
 
 **Empfehlung: an**

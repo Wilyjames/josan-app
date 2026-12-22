@@ -38,7 +38,8 @@ describe("les cinq questions, partout", () => {
     const r = karteFragen(NORD, q);
     expect(antw(r)[0]).toBe("2 Schichten · 3 Funktionen · 24 Std.");
     expect(antw(r)[1]).toBe("1 von 3 Funktionen durchgeführt");
-    expect(antw(r)[2]).toBe("1 von 3 Funktionen mit Leistungsnachweis");
+    expect(antw(r)[2]).toBe("Haken „LN“ im Wochenplan: 1 von 1 vergangenen Funktion");
+    const morgen = E.engagements.find((x) => x.baustelle === "Probe Süd"); expect(antw(schichtFragen({ ...morgen, posten: morgen.posten.map((p) => ({ ...p, ln: true })) }))[2]).toBe("Leistungsnachweis: noch nicht fällig");   // une coche d'avance n'est pas une preuve
     expect(antw(r)[3]).toContain("Funktion nicht besetzt: 8 Std.");
     expect(r).toMatchObject({ zustaendig: "Einsatzleitung", frist: "vor Beginn am 17.12.2026", stunden: "16 Std." });
     expect(r.schichten.map((s) => s.iso)).toEqual(["2026-12-17", "2026-12-15"]);   // les heures en jeu d'abord
