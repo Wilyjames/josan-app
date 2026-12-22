@@ -20,14 +20,16 @@ donnée existe ; « nicht gelesen » reste quand la lecture échoue vraiment (ja
   quellenZeit / QuellenBand / EchtAnsicht (« Büro: … nicht erlaubt ») / compte du bandeau quellenUnten. Banc 19/19 UTC+Berlin.
 
 ## 4. En ce moment
-Voisins P3 @ 82e1cc1b6d. UTC FINIS : seuls rouges = h81 (selbst-lesen-ecran ; ziele-porte chromium : erreur de build, rouge aussi
-sur h81) ou charge (app-kopplung, ma-optionen ④, recettes chromium : verts seuls / en Berlin). Berlin : tagesbericht, anschluss,
-ansicht faits (même liste ; ansicht + wochenplan-v2-unten-1220-browser, mesure sous charge) ; lib, architektur, __tests__, zeit
-en cours, puis build dist-p3 et app montée.
+Voisins P3 @ 82e1cc1b6d FINIS, UTC et Berlin : 0 rouge nouveau (rouges h81 : selbst-lesen-ecran, ziele-porte chromium ; charge,
+verts seuls : app-kopplung, ma-optionen ④, recettes chromium, wochenplan-v2-unten browser, jumeau-fonctions). Build dist-p3 OK.
+App montée, Verwaltung 1280 UTC (todos→lage→assistent→mein_zwilling, refus 403 réel) : AUS « 3 Quellen nicht gelesen · … 1 nicht
+gelesen · 2 nicht erlaubt » (6 mentions) ; AN « Quellen: 12 gelesen · 0 nicht gelesen · 3 nicht erlaubt » (3). Matrice complète
+(EL + Verwaltung × 390/1280 × UTC/Berlin × AUS/AN) en cours.
+Constat : si le Wochenplan de l'app est ouvert avant, la V2 ne lit pas le Vertretungsplan (wocheSelbst : seulement à côté de SA
+semaine) → « nicht gelesen » vrai (lecteur absent), hors P3 → à mettre dans un paquet suivant.
 
 ## 5. Prochaines étapes
-1. Recettes chromium c2-recette-an/pose-n : vérifier sur h81 (flakes de charge ?) ; relancer ansicht avec 82e1cc1b6d.
-2. Voisins Berlin. 3. App montée EL + Verwaltung, 390/1280, UTC/Berlin, AUS vs AN (attendu : « nicht erlaubt », 0 nouvelle).
+1. 2. 3. App montée EL + Verwaltung, 390/1280, UTC/Berlin, AUS vs AN (attendu : « nicht erlaubt », 0 nouvelle).
 4. Générés --pruefen 0, push, lot_fini → CONTROLE-OK, ligne PRÊT, message @parent.
 
 ## 6. Reste (par fréquence)
