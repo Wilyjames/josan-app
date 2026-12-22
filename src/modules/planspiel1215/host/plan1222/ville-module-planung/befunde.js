@@ -130,10 +130,10 @@ export function einreichungenBefund({ antraege = [], sonstige = [], schichten = 
     zeilen.push({ key: `ein|${id}`, tag: WORT[a.typ] || "Antrag", klein: tage == null ? "Eingang nicht gemessen" : tage === 0 ? "heute eingegangen" : `seit ${n1(tage, "Tag", "Tagen")}`, wer: txt(a.name) || "Person",
       was: von ? `${kurz(von)}${bis !== von ? `–${kurz(bis)}` : ""}` : "", grund: `Liegt bei: ${profile(entscheidet) || "kein Profil eingestellt"}`,
       warum: [s.length ? `Betrifft ${n1(s.length, "Schicht", "Schichten")} im Plan — ${stundenText(s).text.replace(/\.$/, "")}.` : von ? "Im Plan ist keine Schicht betroffen." : "Ohne Zeitraum: keine Schicht zugeordnet.", "Der Mitarbeiter sieht nach dem Senden denselben Stand."],
-      ton: nah ? "rot" : s.length ? "orange" : "info" });
+      ton: nah ? "rot" : "orange", mitSchicht: !!s.length });
   }
   zeilen.sort((a, b) => RANG[a.ton] - RANG[b.ton]);
-  const rot = zeilen.filter((z) => z.ton === "rot").length, mit = zeilen.filter((z) => z.ton !== "info").length;
+  const rot = zeilen.filter((z) => z.ton === "rot").length, mit = zeilen.filter((z) => z.mitSchicht).length;
   return { titel: zeilen.length ? `${n1(zeilen.length, "Einreichung wartet", "Einreichungen warten")}${rot ? `, ${rot} davon vor einer Schicht in den nächsten 2 Tagen` : ""}` : "Alle Einreichungen sind entschieden", ruhig: !zeilen.length, ruhigText: "Alle Einreichungen sind entschieden",
     sub: "Zu jeder Einreichung: wer sie bearbeitet, seit wann sie wartet und welche Schichten sie berührt.",
     zahlen: [{ n: zeilen.length, text: "warten", ton: zeilen.length ? "orange" : "ok" }, { n: mit, text: "mit Schicht im Plan", ton: mit ? "orange" : "ok" }], zeilen };
