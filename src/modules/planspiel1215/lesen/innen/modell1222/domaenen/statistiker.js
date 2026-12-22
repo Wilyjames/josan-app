@@ -1,0 +1,39 @@
+// C2-PS-INNEN-W3 · 22.12.2026 — STATISTIK UND RECHNUNG : « Stimmen die Zahlen jeder Baustelle? » (CONTRAT-INNEN-1222). PUR.
+// Placement : le chemin d'un chiffre — un coût sans Baustelle, une prestation sans facture, un résultat négatif, un Befund ouvert, puis complet.
+// Sources de l'hôte : kostenOffen [{ id, bezeichnung, betrag, datum, vorschlag }], ergebnisse, befunde [{ id, titel, baustelle, wer, frist, status, ursache, nachweis }].
+import { txt, liste, isoTag, deDatum, euro, fristWort, kontext, objekt, bedingung, modellBauen } from "./_w3.js";
+import { ergebnisObjekt } from "./finanzen.js";
+
+export const STUFEN = Object.freeze([
+  { id: "zuordnen", name: "Kosten ohne Baustelle" }, { id: "ohne_rechnung", name: "Rechnung fehlt" }, { id: "defizit", name: "Im Minus" }, { id: "befund", name: "Befund offen" }, { id: "vollstaendig", name: "Vollständig" },
+]);
+const PAIE = /lohn|gehalt|vorschuss|abzug|sozialvers/i;
+
+const kosten = (k, p) => objekt({
+  id: `kosten:${txt(p.id)}`, art: "beleg", name: txt(p.bezeichnung) || "Kosten", stufe: "zuordnen", zustand: "offen", grund: [`${euro(p.betrag) || "Betrag fehlt"} ohne Baustelle`, txt(p.vorschlag) && `Vorschlag: ${txt(p.vorschlag)}`],
+  verantwortlich: "Statistik und Rechnung", links: [txt(p.vorschlag) && k.bau(p.vorschlag)], bedingungen: [bedingung("betrag", "Betrag bekannt", !!euro(p.betrag)), bedingung("baustelle", "Baustelle zugeordnet", false)],
+  fuenf: { getan: deDatum(p.datum) ? `Entstanden am ${deDatum(p.datum)}` : null, beweise: euro(p.betrag), fehlt: "Zuordnung zu einer Baustelle" },
+  gesten: [txt(p.vorschlag) && k.geste("uebernehmen", "Vorschlag übernehmen", "statzuord", { bereich: "kosten" }), k.geste("zuordnen", "Manuell zuordnen", "statzuord", { bereich: "kosten" })],
+});
+function befund(k, b) {
+  const f = isoTag(b.frist) || null, spaet = f && k.tag && f < k.tag;
+  return objekt({
+    id: `befund:${txt(b.id)}`, art: "pruefung", name: ["Befund", txt(b.titel) || txt(b.baustelle)].filter(Boolean).join(" – "), stufe: "befund", zustand: spaet ? "blockiert" : "offen",
+    grund: [b.status === "in_arbeit" ? "In Arbeit" : "Noch nicht begonnen", f ? `Frist ${fristWort(k.tag, f) || deDatum(f)}` : "keine Frist gesetzt"], verantwortlich: txt(b.wer) || null, frist: f, links: [txt(b.baustelle) && k.bau(b.baustelle)],
+    bedingungen: [bedingung("wer", "Verantwortliche Person benannt", !!txt(b.wer)), bedingung("frist", "Frist gesetzt", spaet ? "blockiert" : !!f), bedingung("ursache", "Ursache benannt", b.ursache == null ? null : !!b.ursache), bedingung("nachweis", "Nachweis vorhanden", b.nachweis == null ? null : !!b.nachweis)],
+    fuenf: { geplant: f ? `Erledigen bis ${deDatum(f)}` : null, getan: b.status === "in_arbeit" ? "In Arbeit genommen" : null, beweise: b.nachweis ? "Nachweis hinterlegt" : null }, gesten: [k.geste("befund", "Befund bearbeiten", "rentab", { bereich: "kosten" })],
+  });
+}
+export function modell(ein = {}) {
+  const k = kontext(ein), K = k.lies("kostenOffen"), E = k.lies("ergebnisse"), B = k.lies("befunde");
+  const objekte = [
+    ...liste(K).filter((p) => txt(p.id) && !PAIE.test(txt(p.bezeichnung))).map((p) => kosten(k, p)),
+    ...liste(E).filter((e) => txt(e.baustelle)).map((e) => {
+      const o = ergebnisObjekt(k, e);
+      // une Baustelle aux coûts incomplets n'est pas « complète » : elle attend aussi une main
+      return o || (e.urteil === "kein_defizit" || e.kostenFehlen ? ergebnisObjekt(k, e, { stufe: e.kostenFehlen ? "ohne_rechnung" : "vollstaendig" }) : null);
+    }),
+    ...liste(B).filter((b) => txt(b.id) && (b.status === "offen" || b.status === "in_arbeit")).map((b) => befund(k, b)),
+  ].filter(Boolean);
+  return modellBauen(k, { frage: "Stimmen die Zahlen jeder Baustelle?", art: "fluss", stufen: STUFEN, objekte });
+}
