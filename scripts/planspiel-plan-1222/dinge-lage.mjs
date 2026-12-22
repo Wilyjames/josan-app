@@ -7,7 +7,7 @@ const [karte, aus] = process.argv.slice(2); fs.mkdirSync(aus, { recursive: true 
 const bank = await bankStarten({ karte: path.resolve(karte), an: ["planspiel:plan_konzept_1222"], dist: arg("dist") }), erg = [];
 for (const breite of [390, 1440]) await (async () => {
   const s = await bank.sitzung({ drole: "chefin", breite, skala: Number(arg("skala") || 1) }), p = s.page, was = {};
-  const bild = (n) => s.bild(path.join(aus, `dinge-lage-${n}-${breite}.png`)), eins = (t) => t.replace(/\s+/g, " ").trim();
+  const bild = (n) => p.screenshot({ path: path.join(aus, `dinge-lage-${n}-${breite}.png`), timeout: 150000 }).catch(() => { (was.ohneBild ||= []).push(n); }), eins = (t) => t.replace(/\s+/g, " ").trim();
   const stand = () => p.evaluate(() => { const z = window.PL.p22Dinge.zustand, c = window.PL.karte.kamera(), q = window.PL_SEITE.stand(); return { zoom: z.zoom, wahl: z.wahl, frage: q.frage, karte: q.karte, kamera: [c.x, c.y, c.k].map((x) => Math.round(x * 10) / 10), haeuser: document.querySelectorAll(".pdg-haus").length }; });
   const fiche = () => p.locator(".pdg-lage").first().innerText().then(eins);
   try {

@@ -115,7 +115,7 @@ export function dingeInDieStadt(app, { fenster = typeof window !== "undefined" ?
     const art = /^bau\./.test(id) ? "baustelle" : /^(g[1-7]|bed\.\w+|prof\.\w+)$/.test(id) && id !== "prof.lohn" && id !== "bed.gleis" ? "ort" : null;
     if (!art) return b;
     if (art === "baustelle") zustand.wahl = null;
-    bald(); return anhaengen(art === "baustelle" ? einWortFiche(b) : b, platz(art, id));
+    bald(); return anhaengen(art === "baustelle" ? einWortFiche(b) : b, platz(art, id), /^g[2-5]$/.test(id));   // le chiffre touché d'une gare : ses Schichten d'abord
   };
   PL.app.frage = (f) => {
     const r = frage0(f); if (f !== "baustellen" || !Array.isArray(r)) return r;

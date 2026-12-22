@@ -6,7 +6,7 @@ const [karte, aus] = process.argv.slice(2), S = "planspiel:plan_konzept_1222"; f
 const bank = await bankStarten({ karte: path.resolve(karte), an: [S], dist: arg("dist") }), erg = [];
 for (const breite of [390, 1440]) await (async () => {
   const s = await bank.sitzung({ drole: "chefin", breite, skala: Number(arg("skala") || 1) }), p = s.page, was = {};
-  const bild = (n) => s.bild(path.join(aus, `dinge-stadt-${n}-${breite}.png`)), P = "[data-p22-dinge]";
+  const bild = (n) => p.screenshot({ path: path.join(aus, `dinge-stadt-${n}-${breite}.png`), timeout: 150000 }).catch(() => { (was.ohneBild ||= []).push(n); }), P = "[data-p22-dinge]";
   const licht = () => p.evaluate(() => ({ traits: document.querySelectorAll(".pdg-bezug .pdg-l").length, rot: document.querySelectorAll('.pdg-bezug .pdg-l[data-z="rot"]').length, haeuser: document.querySelectorAll(".pdg-haus").length }));
   try {
     if (s.griff) throw new Error(s.griff);

@@ -55,7 +55,7 @@ export function StadtBaustelle({ stadt, id }) {
 }
 
 function OrtInnen({ graph, k, ort }) {
-  const [max, setMax] = useState(6), l = useMemo(() => dingeAmOrt(graph, ort), [graph, ort]);
+  const [max, setMax] = useState(/^g[2-5]$/.test(ort) ? 3 : 6), l = useMemo(() => dingeAmOrt(graph, ort), [graph, ort]);
   if (!l || graph.welt.gelesen.plan === false) return <p className="psd-satz">Wochenplan: {NG}.</p>;
   const gl = /^g([2-5])$/.exec(ort), z = gl ? zahlAmGlied(graph, Number(gl[1])) : null, teil = (x, wort) => (x.n ? `${anzahl(x.n, "Einsatz", "Einsätze")} (${std(x.stunden)}) ${wort}` : null);
   const satz = z && !z.gelesen ? [`Stunden an diesem Bahnhof ${NG}. Der Stand je Schicht`, null] : z ? [[teil(z.verloren, gl[1] === "3" ? "noch nicht bestätigt" : "verloren"), teil(z.offen, "offen")].filter(Boolean).join(", ") || (gl[1] === "3" ? "alles bestätigt" : "nichts verloren, nichts offen"), teil(z.danach, "hängen noch")] : null;
