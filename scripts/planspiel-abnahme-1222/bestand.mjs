@@ -9,6 +9,8 @@ import fs from "node:fs";
 import { bankStarten } from "./bank.mjs";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i > 0 ? process.argv[i + 1] : d; };
 const PROFILE = String(arg("profil", "chefin")).split(",");
+/** Même libellé, sans tenir compte des majuscules : un style « uppercase » retiré n'est pas un titre disparu. */
+const hat = (l, k) => { const g = String(k).toLowerCase(); return l.some((x) => String(x).toLowerCase() === g); };
 const GEGEN = arg("gegen") ? JSON.parse(fs.readFileSync(arg("gegen"), "utf8")) : null;
 const bank = await bankStarten({ karte: arg("karte"), an: String(arg("an", "")).split(",").filter(Boolean), dist: arg("dist"), bauen: !arg("dist") });
 const LESEN = () => { const rein = (t) => (t || "").replace(/\d{1,2}[:.]\d{2}|\d[\d.,/]*/g, "#").replace(/\s+/g, " ").trim().slice(0, 70);
@@ -19,7 +21,7 @@ let verpasst = 0;   // après 5 attentes vaines, on n'attend plus 8 s mais 1,5 s
 async function ruhigLesen(p, soll, max = 5000) {
   const t0 = Date.now(); let alt = "", seit = Date.now(), x = null;
   for (;;) { x = await p.evaluate(LESEN); const j = JSON.stringify(x); if (j !== alt) { alt = j; seit = Date.now(); }
-    const voll = !soll || ["titel", "knoepfe"].every((f) => soll[f].every((k) => x[f].includes(k))); const still = Date.now() - seit > 600;
+    const voll = !soll || ["titel", "knoepfe"].every((f) => soll[f].every((k) => hat(x[f], k))); const still = Date.now() - seit > 600;
     const spaet = Date.now() - t0 > (verpasst > 5 ? 1500 : 8000); if (soll && !voll && spaet) verpasst++;
     if (soll ? voll || spaet : (still && (x.titel.length || x.knoepfe.length)) || Date.now() - t0 > max) return x; await p.waitForTimeout(120); }
 }
@@ -47,6 +49,6 @@ for (const [d, a] of Object.entries(stand)) console.log(`${d}: ${Object.keys(a.o
 if (GEGEN) { const alt = GEGEN; const sag = (x) => { fehlt++; console.log("FEHLT " + x); };
   for (const [d, a] of Object.entries(alt)) { const n = stand[d]; if (!n) continue; for (const k of a.leiste) if (!n.leiste.includes(k)) sag(`${d} Leiste: ${k}`);
     for (const k of a.sichtbar || []) if (!n.sichtbar.includes(k)) sag(`${d} nicht mehr sichtbar: ${k}`);
-    for (const art of ["reiter", "orte"]) for (const [id, b] of Object.entries(a[art])) { if (!n[art][id]) { if (b) sag(`${d} ${art}: ${id}`); continue; } for (const f of ["titel", "knoepfe"]) for (const k of (b ? b[f] : [])) if (!n[art][id][f].includes(k)) sag(`${d} ${id} ${f}: ${k}`); } }
+    for (const art of ["reiter", "orte"]) for (const [id, b] of Object.entries(a[art])) { if (!n[art][id]) { if (b) sag(`${d} ${art}: ${id}`); continue; } for (const f of ["titel", "knoepfe"]) for (const k of (b ? b[f] : [])) if (!hat(n[art][id][f], k)) sag(`${d} ${id} ${f}: ${k}`); } }
   console.log(fehlt ? `${fehlt} fehlen` : "nichts fehlt"); }
 process.exit(fehlt ? 1 : 0);
