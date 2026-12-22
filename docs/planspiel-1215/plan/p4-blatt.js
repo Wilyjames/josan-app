@@ -99,7 +99,8 @@
       T.push(bewohnerFaecher(id, ["Assistenten"]));
     } else if (o) T.push(bewohnerFaecher(id));
     // les liens de l'élément : tout ce qui lui est relié, par famille
-    const rel = PL.bezug(id), GR = {}; rel.forEach((x) => { const ix = PL.info(x); if (!ix) return; (GR[ix.gruppe] = GR[ix.gruppe] || []).push(x); });
+    const rel = PL.inv && PL.inv.an() ? [...new Set([...PL.bezug(id), ...PL.inv.rueck(id)])] : PL.bezug(id), GR = {};   // planspiel:inventar_1222 : les deux sens
+     rel.forEach((x) => { const ix = PL.info(x); if (!ix) return; (GR[ix.gruppe] = GR[ix.gruppe] || []).push(x); });
     const gr = Object.entries(GR).sort((a, b) => b[1].length - a[1].length);
     if (gr.length) T.push(`<h4 class="pl-h4">Verbunden mit</h4>`, gr.map(([g, l]) => fach(`bz:${g}`, grp(g), l.length, liste(l, 60), !o && gr.length <= 3)).join(""));
     return T.join("") || `<p class="pl-hinweis">Für dieses Element ist nichts weiter hinterlegt.</p>`;
@@ -274,6 +275,7 @@
     const sz = PL.Z.SZENARIEN.filter((s) => (s.schritte || []).some((x) => [...(x.licht || []), ...(x.effekte || []).flatMap((f) => (f ? [f.von, f.nach] : []))].some((y) => y === id || (o && y && PL.gibt(y) && PL.heim(y) === id && /^(g\d|bed\.|prof\.|bs\.)/.test(y)))));
     if (sz.length) T.push(fach("w2", "Szenarien, die hier vorbeikommen", sz.length, `<div class="pl-liste">${sz.map((s) => `<button class="pl-z" data-spiel="sz:${esc(s.id)}"><span>${esc(PL.klar(s.titel))}</span><em>${s.schritte.length} Schritte</em></button>`).join("")}</div>`, !trifft.length));
     const u = PL.geste("undWenn", id); if (u && u.text) T.push(fach("w3", "Und wenn?", null, `<p class="pl-satz klein">${esc(PL.klar(u.text))}</p>${u.simulator && PL.info(u.simulator) ? `<div class="pl-liste">${zeile(u.simulator, "der Simulator")}</div>` : ""}<p class="pl-hinweis">Eine Probe schreibt nichts in den Betrieb.</p>`, !trifft.length && !sz.length));
+    if (!T.length && PL.inv && PL.inv.an()) return PL.inv.wennNicht(id, ort);   // planspiel:inventar_1222 : la raison et le geste possible
     return T.join("") || `<p class="pl-hinweis">Für dieses Element ist kein „Was wäre, wenn?“ hinterlegt.</p>${ort !== id ? knopf(`Bei „${esc(PL.name(ort))}“ nachsehen`, { geh: ort, reiter: "wenn" }, "leise") : ""}`;
   }
 

@@ -41,6 +41,7 @@ if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 //   planspiel:soll_gesten_1217, zwilling:q6_konzept_1213
 const PROD_KARTE = { "planspiel:autopilot_netz_1217": "an", "planspiel:soll_gesten_1217": "an", "zwilling:q6_konzept_1213": "an" };
 const karte = q.get("an") === "1" ? { "concept:planspiel_1215": "an", ...(q.get("prod") === "1" ? PROD_KARTE : {}), ...(q.get("pult") === "1" ? { "planspiel:pupitre_1217": "an" } : {}), ...(q.get("live") === "1" ? { "planspiel:jumeau_live_1218": "an" } : {}), ...(q.get("bau") === "1" ? { "planspiel:baustellen_1218": "an" } : {}), ...(q.get("design") === "1" ? { "planspiel:design_premium_1218": "an" } : {}), ...(q.get("innen") === "1" ? INNEN_KARTE : {}), ...(q.get("montage") === "1" ? MONTAGE_KARTE : {}), ...(q.get("zeit") === "1" ? ZEIT_KARTE : {}), ...(SEIT ? SEIT_KARTE : {}) } : {};
+for (const k of (q.get("schalter") || "").split(",").filter(Boolean)) if (q.get("an") === "1") karte[k] = "an";   // C2-KONZEPT 1222 : des clés de plus, nommées dans l'adresse
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 const Gestern = () => <section className="tb-modul tb-mz" data-anker="mein-zwilling"><h2>Mein digitaler Zwilling</h2><p className="tb-hinweis">Was heute über deine Funktionen bei dir liegt.</p></section>;
