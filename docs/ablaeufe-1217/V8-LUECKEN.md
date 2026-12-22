@@ -2,8 +2,8 @@
 
 GÉNÉRÉ par `scripts/vernetzung/luecken-bauen.mjs` depuis `VERNETZUNG-ZUORDNUNG.json` (« luecken », hors paie V11) et `KATALOG.json`. Ne pas éditer à la main.
 
-- Trous hors paie : 681.
-- **Socle (données)** : 18 suites de plus (E1 avec cible, sous la clé du domaine) ; 134 fins de chaîne confirmées (E4).
+- Trous hors paie : 686.
+- **Socle (données)** : 18 suites de plus (E1 avec cible, sous la clé du domaine) ; 139 fins de chaîne confirmées (E4).
 - **Écartés** (E1 avec cible) : 18, raison dite plus bas.
 - **Restent** (code, trou par trou, un lot par domaine) : 503 — E1 sans cible 255, E2 112, E3 136.
 
@@ -22,14 +22,17 @@ GÉNÉRÉ par `scripts/vernetzung/luecken-bauen.mjs` depuis `VERNETZUNG-ZUORDNUN
 | V8.plan.1 | 40 | 0 | 34 | 6 |
 | V8.plan.2 | 48 | 3 | 22 | 20 |
 | V8.plan.3 | 2 | 0 | 0 | 2 |
+| V8.plan.4 | 3 | 0 | 3 | 0 |
 | V8.projekte.1 | 76 | 0 | 3 | 73 |
 | V8.projekte.2 | 3 | 0 | 0 | 3 |
+| V8.projekte.3 | 1 | 0 | 1 | 0 |
 | V8.res | 40 | 2 | 21 | 15 |
 | V8.terrain.1 | 44 | 0 | 16 | 28 |
 | V8.terrain.2 | 5 | 0 | 2 | 3 |
 | V8.verw.1 | 54 | 0 | 0 | 54 |
 | V8.verw.2 | 63 | 0 | 3 | 60 |
 | V8.verw.3 | 8 | 0 | 5 | 3 |
+| V8.verw.4 | 1 | 0 | 1 | 0 |
 
 ## Suites ajoutées (E1 avec cible)
 

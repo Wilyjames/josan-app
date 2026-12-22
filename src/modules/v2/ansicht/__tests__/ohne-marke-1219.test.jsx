@@ -189,7 +189,7 @@ describe("③ contre-épreuves", () => {
 //    (positif de 1er niveau, règle n°50), puis le contenu des fichiers de code est lu ; la liste de ceux qui parlent de la clé doit être
 //    EXACTEMENT {Teile.jsx, ohneMarke1219.js} + les bancs de ce lot (+ le banc ⑤ de K-CSS, qui vérifie l'ordre). Un fichier de plus → ROUGE.
 const WURZEL = path.resolve(__dirname, "../../../../..");
-const PFADSPEC = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/maLohnSicht.js", ":(exclude,glob)**/lohnPruefung.js"];   // pathspec de contenu (n°50)
+const PFADSPEC = [];   // pathspec de contenu (n°50)
 const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const SCHLUESSEL = /ohneMarke1219|ohne_marke_1219|ohneMarkeAn|V2_OHNE_MARKE|OHNE_REGELN|OHNE_CSS|ohneDazu\(\)/;
 const ERLAUBT_BASIS = ["src/modules/v2/ansicht/Teile.jsx", "src/modules/v2/ansicht/ohneMarke1219.js", "src/modules/v2/ansicht/__tests__/ohne-marke-1219.test.jsx", "src/modules/v2/ansicht/__tests__/ohne-marke-portee-1219-chromium.test.js"];
