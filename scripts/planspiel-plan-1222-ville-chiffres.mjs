@@ -8,7 +8,7 @@ const erg = await Promise.all([390, 1440].map(async (breite) => {
   const s = await bank.sitzung({ drole: "chefin", breite, skala: 2 }), p = s.page, was = { breite, text: {}, klicks: {} };
   const bild = (n) => s.bild(path.join(aus, `${n}-${breite}.png`)), text = async (sel = ".vc") => (await p.locator(sel).allInnerTexts()).join(" | ").replace(/\s+/g, " ").slice(0, 2600);
   const auf = async (k) => { const x = p.locator(`.vc details[data-vc-k="${k}"]>summary`).first(); if (!(await x.count())) return "fehlt"; await x.scrollIntoViewIfNeeded(); await x.click(); await p.waitForTimeout(250); return p.locator(`.vc details[data-vc-k="${k}"]`).first().evaluate((e) => e.open); };
-  const zurueck = async () => { for (let k = 0; k < 4 && await p.locator(".pl-innen .pli-kopf button").count(); k++) { await p.locator(".pl-innen .pli-kopf button").first().click(); await p.waitForTimeout(250); } for (let k = 0; k < 2; k++) { await p.keyboard.press("Escape"); await p.waitForTimeout(150); } };
+  const zurueck = async () => { for (let k = 0; k < 8; k++) { const zu = p.locator(".pl-innen .pli-kopf button").first(); if (await zu.count()) await zu.click({ timeout: 2000 }).catch(() => {}); else if (await p.locator(".pl-blatt .vc").count() === 0 && k > 1) break; else await p.keyboard.press("Escape"); await p.waitForTimeout(250); } };
   try {
     if (s.griff) throw new Error(s.griff);
     if (AUS) { was.nichts = await p.evaluate(() => !window.PL.p22Chiffren && !document.querySelector(".vc,style[data-vc]")); return was; }
@@ -18,7 +18,7 @@ const erg = await Promise.all([390, 1440].map(async (breite) => {
     for (const k of ["ub.distinkt", "ub.zuerst", "ub.frist", "ub.quellen"]) { was.klicks[k] = await auf(k); await p.locator(`.vc details[data-vc-k="${k}"]`).first().evaluate((e) => e.scrollIntoView({ block: "start" })); await p.waitForTimeout(200); await bild(k.replace("ub.", "ueberblick-")); was.text[k] = await text(`.vc details[data-vc-k="${k}"]`); await auf(k); }
     for (const id of ["g3", "g4", "g5", "bed.fahrzeug", "bed.unterkunft"]) {   // un vrai clic sur le lieu ouvre son intérieur ; la fiche ensuite
       await zurueck();
-      was.klicks[id] = await s.klick(id); const v = p.locator(".pl-innen .vc");
+      was.klicks[id] = await s.klick(id); const v = p.locator(".pl-innen .vc"); if (was.klicks[id] !== true) { was.text[id] = "nicht versucht: verdeckt"; await bild(`verdeckt-${id.replace(".", "-")}`); continue; }
       if (await v.waitFor({ timeout: 6000 }).then(() => true, () => false)) { await v.evaluate((e) => e.scrollIntoView({ block: "start" })); await p.waitForTimeout(250); await bild(`innen-${id.replace(".", "-")}`); was.text[id] = await text(".pl-innen .vc"); } else { was.text[id] = `kein Block im Inneren: ${(await text(".pl-innen, .pl-blatt")).slice(0, 160)}`; await bild(`fehlt-${id.replace(".", "-")}`); }
       if (id === "g3") { await zurueck(); await p.evaluate((x) => window.PL_SEITE.oeffne(x, "was"), id); await p.waitForTimeout(400); const f = p.locator(".pl-blatt .vc"); await f.evaluate((e) => e.scrollIntoView({ block: "start" })); await bild("fiche-g3"); was.fiche = await text(".pl-blatt .vc"); was.wahrheit = (await p.locator(".pl-blatt .pl-eng").first().innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 600); }
     }
