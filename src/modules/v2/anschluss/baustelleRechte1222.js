@@ -11,7 +11,7 @@ import { schalterAn } from "../../../lib/schalterKarte.js";
 import { fnv64 } from "../kern/verdikt.js";
 
 export const V2_BAUSTELLE_RECHTE = "concept:v2_baustelle_rechte_1222";
-export const MERK_KEY = "josan:v2_baustelle_sicht_1222";
+export const MERK_KEY = "josan:v2:baustelle-sicht-1222";
 export const baustelleRechteAn = () => { try { return schalterAn(V2_BAUSTELLE_RECHTE) === true; } catch { return false; } };
 
 const speicherDesGeraets = () => { try { return globalThis.localStorage || null; } catch { return null; } };
