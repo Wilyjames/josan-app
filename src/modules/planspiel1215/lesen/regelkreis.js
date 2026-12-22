@@ -104,9 +104,10 @@ const darfProfil = (profil) => REGELN_PROFILE.includes(txt(profil));
 // ------------------------------------------------------------
 /** La garde du serveur pour un Soll (clé zwilling:q1_konzept_1213) : null = permis ; sinon le texte du serveur. Une
  *  Bedingung est TOUJOURS refusée sous la clé ; « zurücksetzen » reste toujours permis (ce n'est pas un Soll). */
-export function sollGarde(ziel, { q1An, zeilen, heute }) {
+export function sollGarde(ziel, { q1An, zeilen, heute, bedingungAn = false }) {
   if (!q1An) return { frei: true, grund: null };
   const z = txt(ziel);
+  if (/^bedingung:/.test(z) && bedingungAn) return { frei: true, grund: null };   // fix:soll_bedingung_1222 : le serveur juge la fraîcheur de la file
   if (/^bedingung:/.test(z)) return { frei: false, grund: "Diese Bedingung wird nicht gemessen" };
   if (!Array.isArray(zeilen)) return { frei: null, grund: NICHT_GEMESSEN };
   const montag = montagVon(heute);
@@ -137,6 +138,7 @@ function regelkreisTeil(q, ctx, out) {
   const sollGelesen = istObj(q.soll) && Array.isArray(q.soll.soll);
   const rows = new Map((sollGelesen ? liste(q.soll.soll) : []).map((r) => [txt(r.ziel), r]));
   const q1An = an(q.schalter, Q1_SCHALTER);
+  const bedingungAn = an(q.schalter, "fix:soll_bedingung_1222") || an(q.karte, "fix:soll_bedingung_1222");
   const darfServer = sollGelesen ? q.soll.darf_regeln === true : null;
   const darf = ctx.darfProfil && darfServer === true;
   const zeilen = Array.isArray(q.ketteWoche) ? q.ketteWoche : null;
@@ -180,14 +182,14 @@ function regelkreisTeil(q, ctx, out) {
   const bed = liste(q.bedingungen);
   const bedListe = bed.length ? bed.map((b) => ({ key: txt(b.key), label: txt(b.label) || txt(b.key) })) : [...rows.keys()].filter((z) => z.startsWith("bedingung:")).map((z) => ({ key: z.slice(10), label: z.slice(10) }));
   for (const b of bedListe) {
-    const garde = sollGarde(`bedingung:${b.key}`, { q1An, zeilen, heute: ctx.heute });
+    const garde = sollGarde(`bedingung:${b.key}`, { q1An, zeilen, heute: ctx.heute, bedingungAn });
     const row = rows.get(`bedingung:${b.key}`);
     out.eintraege.push({ id: `rk.soll.bedingung.${b.key}`, bereich: "regelkreis", titel: `Bedingung „${b.label}“`, wert: (sollGelesen && sollWert(row)) || NICHT_GEMESSEN,
       gemessen: false, quelle: quelleSoll, darfEinstellen: darf && garde.frei === true, gesperrt: garde.frei === false,
       text: garde.frei === false ? `Für die Bedingung „${b.label}“ setzt die App kein Ziel: der Server lehnt es ab („${garde.grund}“). Erlaubt ist nur „Zurück zum Startwert“.`
         : `Bedingung „${b.label}“: ihr Ziel wird in ihrer eigenen Einheit gezählt, nicht in Std.` });
   }
-  if (q1An && bedListe.length) out.nichtGemessen.push({ id: "rk.soll.bedingungen", text: `Ziele der Bedingungen: ${NICHT_GEMESSEN}`, grund: "der Server misst keine Bedingung (zwilling_soll_setzen)" });
+  if (q1An && !bedingungAn && bedListe.length) out.nichtGemessen.push({ id: "rk.soll.bedingungen", text: `Ziele der Bedingungen: ${NICHT_GEMESSEN}`, grund: "der Server misst keine Bedingung (zwilling_soll_setzen)" });
   // Σ, Ist, Engpass : tels que la Kette les donne (ketteSumme), jamais recalculés
   if (!kette) {
     out.nichtGemessen.push({ id: "rk.sigma", text: `Lücke der Kette: ${NICHT_GEMESSEN}`, grund: "ketteSumme nicht geliefert" });

@@ -14911,6 +14911,8 @@ window.PL_KORREKTUR = (() => {
     [/Gesamt-Soll/g, "Gesamt-Ziel"], [/\bSoll-Ist\b/g, "Ziel und Ist"], [/\bSoll(?:s|es)?\b/g, "Ziel"], [/\bGliedern\b/g, "Bahnhöfen"], [/\bGlieder\b/g, "Bahnhöfe"], [/\bGlieds\b/g, "Bahnhofs"], [/\bGlied\b/g, "Bahnhof"],
     [/\bRegelkreise[sn]?\b/g, "Kreisläufe"], [/\bRegelkreis(?:es)?\b/g, "Kreislauf"], [/\bEngpässe\b/g, "knappsten Stellen"], [/\bEngpass(?:es)?\b/g, "knappste Stelle"], [/\bLücken\b/g, "offene Stellen"], [/\bLücke\b/g, "offene Stelle"],
     [/\bTotzeit(?:en)?\b/g, "Wartezeit"], [/\bQuellen\b/g, "Herkünfte"], [/\bQuelle\b/g, "Herkunft"], [/\bMedian\b/g, "Mittelwert"], [/\bBeobachter\b/g, "Zuschauer"]];
+  // PLAN 22.12 (planspiel:plan_konzept_1222, posé par l'hôte : PL_APP.plan1222) : le Chef dit « Regelkreis », « Soll », « Engpass » — ces mots restent ; AUS : traduits comme hier
+  const CHEF_WORT = VOKAB.map(([re]) => /Regelkreis|Soll|Engp/.test(re.source)), chefWorte = () => { const A = APP(); return !!A && A.plan1222 === true; };
   const CODE_RE = /\b[a-z]{3,}(?:\.[a-z0-9_]+)+(?::[\w#.*]+)?|\b[a-z]+[A-Z][A-Za-z0-9]*\b|[a-zäöü][a-zäöü0-9]*(?:_[a-zäöü0-9]+)+|\b[A-Z]{2,}(?:_[A-Z0-9]+)+\b|\b[a-z]{3,}:[a-z][a-z_0-9#.*]+|\b[\w./-]+\.(?:jsx?|mjs|sql|json)\b/g;
   // KORREKTUR 16.12 (audit 4 §3.1) : les notes du chantier — chapitres de l'étude, numéros d'inventaire et de registre, « RPC »,
   // « Konzept », « programmiert », ancres de code (« x#y ») — ne se lisent jamais : retirées, ou dites avec les mots de la ville.
@@ -14929,7 +14931,7 @@ window.PL_KORREKTUR = (() => {
   }
   const wortSauber = (t) => {
     if (typeof t !== "string" || !t.trim()) return t;
-    const v = VOKAB.reduce((x, [re, w]) => x.replace(re, w), t);
+    const chef = chefWorte(), v = VOKAB.reduce((x, [re, w], i) => (chef && CHEF_WORT[i] ? x : x.replace(re, w)), t);
     let s = ENTWICKLUNG.reduce((x, [re, w]) => x.replace(re, w), v);
     if (s !== v) { const vor = /^\s*/.exec(v)[0], nach = /\s*$/.exec(v)[0]; s = s.replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").replace(/\s+([.,;:])/g, "$1").replace(/^[\s·,;:→›]+|[\s·,;→›]+$/g, ""); s = /[A-Za-zÄÖÜäöüß]{2}/.test(s) ? vor + s + nach : v.trim() ? NG : v; }
     if (CODE_RE.test(s)) { CODE_RE.lastIndex = 0; s = s.replace(CODE_RE, "").replace(/\(\s*\)/g, "").replace(/(\s*[·,;→›]\s*)+(?=[·,;→›]|$)/g, "").replace(/^\s*[·,;→›]\s*/, "").replace(/\s{2,}/g, " "); s = s.trim(); if (!/[A-Za-zÄÖÜäöüß]{2}/.test(s)) s = NG; }
@@ -15011,6 +15013,8 @@ window.PL_KORREKTUR = (() => {
     }
     I.zeilen = (I.zeilen || []).filter((z) => !/\d/.test(String(z && z[0]))).map((z) => [ohneVerboten(worte(String(z[0]))), z[1]]).filter((z) => z[0] !== NG);
     if (I.name) I.name = worte(I.name);
+    // PLANSPIEL 1222 (host/plan1222/ville-module) : ce que Josan a trouvé dans les modules de ce bâtiment ; clés AUS : A.villeModul absent → rien
+    if (I.name && typeof A.villeModul === "function") { const v = A.villeModul(id); if (v) I.zeilen.push([v.text, v.klasse]); }
     if (I.marke && I.marke.t && /\d/.test(I.marke.t) && !(o && o.art === "bahnhof")) I.marke = { b: "punkt" };
   }
 
@@ -15245,6 +15249,7 @@ window.PL_KORREKTUR = (() => {
     "autopilot.domaene.geld": "autopilot:geld_1214", "autopilot.domaene.res": "autopilot:res_1214", "autopilot.domaene.verw": "autopilot:verw_1214", "autopilot.domaene.komm": "autopilot:komm_1214" };
   // deux choses ne se règlent ni ne se jouent jamais sur le dessin : la paie, et la faisabilité d'un Auftrag
   const BED_SOLL_SATZ = "Für eine Bedingung setzt die App kein Ziel: der Server lehnt es ab („Diese Bedingung wird nicht gemessen“). Erlaubt ist nur „Zurück zum Startwert“.";
+  const bedAn = () => ((PL.schluessel("fix:soll_bedingung_1222") || [])[0] || {}).z === "an";   // C2-PLAN-REGLER 22.12. : AN, le serveur accepte le Ziel d'une Bedingung (migration 20261222171000)
   const KORR_PROD = { 7: "hotfix:abdeckung_nenner_1215", 8: "hotfix:lesbar_1215", 10: "hotfix:hebel_beleg_1215", 13: "hotfix:pruefen_statt_verlust_1215", 14: "hotfix:periode_jeton_1215", 15: "hotfix:ruhe_wochengrenze_1215" };
   const LOHN_SATZ = "Lohn bleibt außen: hier wird nichts eingestellt und nichts durchgespielt.", MACHBAR_SATZ = "Die Machbarkeit prüft und entscheidet ein Mensch in der App. Hier wird sie nicht durchgespielt.";
   const optSperre = (x) => { if (!x) return ""; const w = String(x.w == null ? "" : x.w), n = String(x.n == null ? "" : x.n);
@@ -15262,7 +15267,7 @@ window.PL_KORREKTUR = (() => {
       // jamais de faisabilité jouée ici : ces réglages restent visibles, mais fermés (un humain décide dans l'app)
       if (/machbar/i.test(`${e.k} ${e.n}`) && e.art !== "sperre") { e.zu = true; e.reg = [MACHBAR_SATZ, ...(e.reg || [])]; }
       // la production d'aujourd'hui (68cdb3a561, carte du 15.12.) : ce que le relevé disait autrement
-      if (/^soll\.bedingung\.(?!zurueck)/.test(e.k) && e.art !== "sperre") { e.zu = true; e.reg = [BED_SOLL_SATZ, ...(e.reg || [])]; e.quelleApp = "supabase/migrations/20261213740200_zwilling_q1_soll_garde.sql:38"; }
+      if (/^soll\.bedingung\.(?!zurueck)/.test(e.k) && e.art !== "sperre" && (e.art === "geste" || !bedAn())) { e.zu = true; e.reg = [bedAn() ? "Den Wert übernimmst du direkt in der Zeile." : BED_SOLL_SATZ, ...(e.reg || [])]; e.quelleApp = "supabase/migrations/20261213740200_zwilling_q1_soll_garde.sql:38"; }
       // dans l'app : la valeur RÉELLE de la Zwilling-Steuerung (window.PL_APP.werte, lue au serveur) remplace celle du code
       { const LV = window.PL_APP && window.PL_APP.werte; if (LV && Object.prototype.hasOwnProperty.call(LV, e.k) && LV[e.k] != null) { e.s = LV[e.k]; e.live = true; const H = LV.herkunft; if (H && typeof H === "object" && typeof H[e.k] === "string") e.herkunft = H[e.k]; }   /* C2-PS-EING 1b (planspiel:eingestellt_1221) : Standard / Automatisch / Manuell ; AUS : LV.herkunft absent */ else if (window.PL_APP && LV && LV.herkunft && roh.s != null) { e.s = roh.s; e.live = true; e.herkunft = "Standard"; }   /* 1b-2 (clé AN) : lu mais jamais réglé → la valeur du code (relevé stell-bauen), origine « Standard » ; lecture ratée : « nicht gelesen » */ else if (window.PL_APP) { e.s = null; e.live = false; } }   // dans l'app : une valeur non lue = « nicht gelesen », jamais la valeur de la maquette
       const kn = /^korr\.(\d+)$/.exec(e.k); if (kn && KORR_PROD[kn[1]]) { e.art = "sperre"; e.prog = true; e.s = true; e.reg = [`Geliefert und in der Produktion eingeschaltet (${KORR_PROD[kn[1]]}).`]; }
@@ -16581,6 +16586,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   const PL = window.PL, A = PL.A, M = PL.motor, K = PL.karte, esc = PL.esc;
   let wurzel = null, ID = null, ZEILE = null, REITER = "was", OFFEN = new Set(), PROBE = null, SUCHE = "", GEMERKT = null;
   const ic = (n, g) => K.bild(n, g || 18);
+  const EINFACH = () => !!(window.PL_APP && window.PL_APP.einfach);   // PLAN 1222 (planspiel:plan_konzept_1222) : aucun texte de technique à l'écran ; AUS : absent, les textes d'hier
   const WER = { zwilling: ["hand", "Hier handelt der Zwilling"], mensch: ["person", "Hier handelst du"], beide: ["hand", "Der Zwilling schlägt vor, du entscheidest"] };
   const Z_KLASSE = { ok: "gut", zb: "wartet", eng: "hakt", nm: "grau", blau: "stoer" };
   const pille = (t, k) => `<span class="pl-pille ${k || ""}">${esc(t)}</span>`;
@@ -16606,7 +16612,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const gebaut = i.programmiert === false ? ["Noch nicht gebaut (im Konzept vorgesehen)", "grau"] : i.programmiert === "teil" ? ["Teilweise gebaut", "wartet"] : ["Gebaut und in der App", "gut"];
     const sch = PL.schluessel(i.schluessel) || [], alle = (i.fakten || []).filter((x) => !/Fenster|^Organ$/.test(x[0])), f = alle.slice(0, OFFEN.has("fakten") ? 40 : 6);
     const sw = sch.length ? [...new Set(sch.map((x) => PL.schluesselWort(x.z)))] : [];
-    teile.push(dl([["Stand", gebaut[0]], ...(sch.length ? [["Schalter", `hinter ${sch.length === 1 ? "einem Schalter" : `${sch.length} Schaltern`} der App · in der Produktion ${sw.length === 1 ? sw[0] : "teils an, teils aus"}`]] : []), ...f]));
+    teile.push(dl([["Stand", gebaut[0]], ...(sch.length && !EINFACH() ? [["Schalter", `hinter ${sch.length === 1 ? "einem Schalter" : `${sch.length} Schaltern`} der App · in der Produktion ${sw.length === 1 ? sw[0] : "teils an, teils aus"}`]] : []), ...f]));
     if (alle.length > 6 && !OFFEN.has("fakten")) teile.push(knopf("Mehr zeigen", { fach: "fakten" }, "leise"));
     const tech = [...sch.map((x) => [`Schalter ${x.k}`, `${PL.schluesselWort(x.z)}${x.z ? ` · Produktion, ${PL.schluesselStand}` : ""}`]), ...(i.technik || [])];
     if (tech.length) teile.push(technik(tech));
@@ -16775,13 +16781,13 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     else if (s.art === "schalter") c = `<button class="pl-schalter${v === true ? " an" : ""}${offen ? " probe" : ""}" data-schalt="${esc(s.k)}" role="switch" aria-checked="${v === true}" aria-label="${esc(s.n)}"><i></i><span>${esc(v == null ? "nicht gelesen" : v === true ? "an" : "aus")}</span></button>`;
     else if (s.art === "stufe" || s.art === "wahl") { const opt = s.opt.filter((x) => x.w !== ""); c = `<div class="pl-wahl${opt.length > 5 ? " viele" : ""}" role="radiogroup" aria-label="${esc(s.n)}">${opt.map((x) => { const zu = M.optSperre(x); return zu ? `<button role="radio" aria-checked="false" aria-disabled="true" class="zu" disabled title="${esc(zu)}">${ic("schloss", 13)} ${esc(PL.kurz(PL.klar(x.n), 28))}</button>` : `<button role="radio" aria-checked="${String(x.w) === String(v)}" class="${String(x.w) === String(v) ? (offen ? "an probe" : "an") : ""}" data-wahl="${esc(s.k)}" data-w="${esc(x.w)}">${esc(PL.kurz(PL.klar(x.n), 30))}</button>`; }).join("")}</div>`; }
     else if (s.art === "geste") c = `<button class="pl-kn geste" data-geste="${esc(s.k)}">${ic("hand", 15)} Ausführen (Übung)</button>`;
-    const hin = [E && !sperre && !lesen ? (art === "geste" ? "„Ja“ speichert in der App, mit ihren Rechten und ihrem Verlauf" : "hier nur zum Ausprobieren · eingestellt wird in der App") : "", s.prod ? `Stand Produktion ${PL.schluesselStand}${ist == null ? ": nicht gelesen" : ""}` : "", np ? "noch nicht gebaut" : "", schalterWort(s), !sperre && (s.fn || []).includes("personal_lohn") ? "Schritte der Lohnbuchhaltung bleiben immer bei dir" : "", sperre ? PL.kurz(PL.klar(s.reg[0] || ""), 130) : ""].filter(Boolean).join(" · ");
+    const hin = [E && !sperre && !lesen ? (art === "geste" ? "„Ja“ speichert in der App, mit ihren Rechten und ihrem Verlauf" : "hier nur zum Ausprobieren · eingestellt wird in der App") : "", s.prod ? (EINFACH() ? (ist == null ? "nicht gelesen" : "") : `Stand Produktion ${PL.schluesselStand}${ist == null ? ": nicht gelesen" : ""}`) : "", np ? "noch nicht gebaut" : "", schalterWort(s), !sperre && (s.fn || []).includes("personal_lohn") ? "Schritte der Lohnbuchhaltung bleiben immer bei dir" : "", sperre ? PL.kurz(PL.klar(s.reg[0] || ""), 130) : ""].filter(Boolean).join(" · ");
     return `<div class="pl-st${s.live ? " pl-echt" : ""}${sperre ? " fest" : ""}${lesen ? " lesen" : ""}${np ? " leer" : ""}${M.hat(s) ? " geaendert" : ""}" data-st="${esc(s.k)}"><div class="pl-st-k"><b>${esc(PL.klar(s.n))}</b>${M.hat(s) ? `<em class="neu">von dir eingestellt</em>` : s.herkunft ? `<em class="pl-herkunft">${esc(s.herkunft)}</em>` : ""}<button class="pl-info" data-stinfo="${esc(s.k)}" aria-label="Erklärung">i</button></div>${c}${hin ? `<p class="pl-st-h">${esc(hin)}</p>` : ""}${OFFEN.has(`si:${s.k}`) ? stInfo(s) : ""}${offen ? probeBlock(s) : ""}</div>`;
   }
   // « derrière une clé » : dit simplement (allumée, éteinte, non lue en production) ; les noms des clés sont dans le « i »
-  const schalterWort = (s) => { const l = s.sch ? PL.schluessel(s.sch) || [] : []; if (!l.length) return ""; const w = [...new Set(l.map((x) => PL.schluesselWort(x.z)))]; return `hinter ${l.length === 1 ? "einem Schalter" : `${l.length} Schaltern`} der App · in der Produktion ${w.length === 1 ? w[0] : "teils an, teils aus"}`; };
+  const schalterWort = (s) => { if (EINFACH()) return ""; const l = s.sch ? PL.schluessel(s.sch) || [] : []; if (!l.length) return ""; const w = [...new Set(l.map((x) => PL.schluesselWort(x.z)))]; return `hinter ${l.length === 1 ? "einem Schalter" : `${l.length} Schaltern`} der App · in der Produktion ${w.length === 1 ? w[0] : "teils an, teils aus"}`; };
   const stInfo = (s) => { const sch = s.sch ? PL.schluessel(s.sch) || [] : [];
-    return `<div class="pl-st-i">${s.reg.slice(0, 5).map((r) => `<p>${esc(PL.klar(r))}</p>`).join("")}${dl([["Wer darf", s.wer.length ? s.wer.map(PL.pname).join(", ") : "nach den Rechten der App"], ["In der App", PL.klar(s.fen)], ["Wirkt auf", s.wg.length ? s.wg.map((n) => `Bahnhof ${n}`).join(", ") : ""]])}${sch.length || s.code ? `<div class="pl-tech"><p class="pl-hinweis">Für die Technik:</p>${dl([...sch.map((x) => [`Schalter ${x.k}`, `${PL.schluesselWort(x.z)}${x.z ? ` · Produktion, ${PL.schluesselStand}` : ""}`]), ["Name im Code", s.k]])}</div>` : ""}</div>`; };
+    return `<div class="pl-st-i">${s.reg.slice(0, 5).map((r) => `<p>${esc(PL.klar(r))}</p>`).join("")}${dl([["Wer darf", s.wer.length ? s.wer.map(PL.pname).join(", ") : "nach den Rechten der App"], ["In der App", PL.klar(s.fen)], ["Wirkt auf", s.wg.length ? s.wg.map((n) => `Bahnhof ${n}`).join(", ") : ""]])}${(sch.length || s.code) && !EINFACH() ? `<div class="pl-tech"><p class="pl-hinweis">Für die Technik:</p>${dl([...sch.map((x) => [`Schalter ${x.k}`, `${PL.schluesselWort(x.z)}${x.z ? ` · Produktion, ${PL.schluesselStand}` : ""}`]), ["Name im Code", s.k]])}</div>` : ""}</div>`; };
   // l'essai : avant → après, le refus du moteur s'il y en a un, l'effet calculé par le vrai moteur
   function probeBlock(s) {
     const v = PROBE.v, nein = M.pruefen(s, v), vor = M.wert(s), T = [`<div class="pl-probe"><p class="pl-probe-k">Probe · nichts wird gespeichert</p><p class="pl-vn"><span>${esc(M.text(s, vor))}</span><i>→</i><b>${esc(M.text(s, v))}</b></p>`];
