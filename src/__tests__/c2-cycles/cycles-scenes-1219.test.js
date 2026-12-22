@@ -107,7 +107,9 @@ describe("C2-GARDE-CYCLES · ② graphe statique : cycles, portes, appels au cha
 const PORTES = {
   "src/data/backendFlag.js|src/lib/frische.js|src/lib/storage.js": 3,
   "src/lib/planungsAssistent.js|src/modules/einsatzsteuerung/logic.js": 2,
-  "src/lib/vernetzung/*": 2,
+  // 3e porte (h80, 8da3dd2eca3 « Planspiel eingestellt paquet 4 », clé planspiel:ablaeufe_takt_1221 AUS) : leserRpc.js → laufTakt1221.js
+  // ⇢ lauf.js / ausfuehren.js, par import() DYNAMIQUE dans LADEN(), appelé seulement clé AN — jamais au chargement ; « laden » reste [].
+  "src/lib/vernetzung/*": 3,
   "src/modules/abwesenheit/components/GespraechTermin2Dialog.jsx|src/modules/abwesenheit/components/GespraechTerminDialog.jsx|src/modules/abwesenheit/gespraechTermin.js|src/modules/abwesenheit/gespraechTerminFrage.js": 1,
   "src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/verwaltung/logic.js": 3,
   "src/modules/dispoteam/logic.js|src/modules/dispoteam/modern.js": 2,

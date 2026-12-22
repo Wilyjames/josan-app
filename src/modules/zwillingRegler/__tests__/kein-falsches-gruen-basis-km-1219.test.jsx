@@ -17,6 +17,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { basisNullStand, montageImFenster, BASIS_NULL_TEXT } from "../../../lib/basisNull1219.js";
+import { basisOrdner } from "../../../__tests__/_basisDatei.js";   // C2-ROUGES-URGENT (21.12) : les copies d'avant hors de src/ (course ENOENT des parcours de src/)
 
 const G1 = { wert: null };
 vi.mock("../kettePremium/wahrheit.js", async (importOriginal) => {
@@ -90,8 +91,8 @@ describe("② KetteResteKarte", () => {
     expect(rahmen(await karte(await neu(), WOCHEN))).toMatch(/113,5/);
   });
   it("AUS → le rendu de la prod à l'octet (0, > 0, semaine manquante)", async () => {
-    const tmp = path.join(WURZEL, KARTE.replace(/\.jsx$/, ".prod-banc.tmp.jsx"));
-    fs.writeFileSync(tmp, prod(KARTE));
+    const B = basisOrdner(WURZEL);
+    const tmp = B.datei(KARTE.replace(/\.jsx$/, ".prod-banc.tmp.jsx"), prod(KARTE));
     try {
       const Alt = (await import(/* @vite-ignore */ tmp)).default;
       const Neu = await neu();
@@ -104,7 +105,7 @@ describe("② KetteResteKarte", () => {
         if (/Basis 0/.test(rahmen(a) || "")) gesehen += 1;
       }
       expect(gesehen).toBe(2);   // contre-épreuve : la prod montre bien « Basis 0 … » dans les deux cas à 0
-    } finally { fs.rmSync(tmp, { force: true }); }
+    } finally { B.weg(); }
   });
 });
 

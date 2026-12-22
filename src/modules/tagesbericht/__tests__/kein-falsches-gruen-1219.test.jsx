@@ -24,6 +24,7 @@ import { keinFalschesGruenAn, KEIN_FALSCHES_GRUEN_SCHALTER } from "../../../lib/
 import { zieleLage, kalenderLage, berichteLage } from "../digzwLage.js";
 import { LernVorschlaegeAnsicht } from "../components/LernVorschlaege.jsx";
 import { NeuInTeam } from "../../maHeute/components/HeuteKarten.jsx";
+import { basisOrdner } from "../../../__tests__/_basisDatei.js";   // C2-ROUGES-URGENT (21.12) : les copies d'avant hors de src/ (course ENOENT des parcours de src/)
 
 const WURZEL = path.resolve(__dirname, "../../../..");
 const PROD = "1ec2cda549";
@@ -102,8 +103,8 @@ describe("④ Mitteilungen · source non lue", () => {
 
 describe("⑤ clé AUS : digzwLage.js = la prod 1ec2cda549 sur les mêmes entrées", () => {
   it("zieleLage, kalenderLage, berichteLage", async () => {
-    const tmp = path.join(WURZEL, "src/modules/tagesbericht/.digzwLage-prod-1219.tmp.js");
-    fs.writeFileSync(tmp, execFileSync("git", ["show", `${PROD}:src/modules/tagesbericht/digzwLage.js`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
+    const B = basisOrdner(WURZEL);
+    const tmp = B.datei("src/modules/tagesbericht/.digzwLage-prod-1219.tmp.js", execFileSync("git", ["show", `${PROD}:src/modules/tagesbericht/digzwLage.js`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
     try {
       const alt = await import(/* @vite-ignore */ tmp);
       const faelle = [
@@ -116,7 +117,7 @@ describe("⑤ clé AUS : digzwLage.js = la prod 1ec2cda549 sur les mêmes entré
         auf(w);
         for (const [fn, args] of faelle) expect(ohneFn(await import("../digzwLage.js").then((m) => m[fn](...args))), `${String(w)} · ${fn}`).toEqual(ohneFn(alt[fn](...args)));
       }
-    } finally { fs.rmSync(tmp, { force: true }); }
+    } finally { B.weg(); }
   });
   it("chaque ligne complétée des écrans garde l'expression d'hier quand la clé est AUS", () => {
     karte({});

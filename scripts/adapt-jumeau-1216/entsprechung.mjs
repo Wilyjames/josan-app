@@ -25,6 +25,35 @@ const RAUS = JSON.parse(fs.readFileSync(path.join(WURZEL, "scripts/adapt-jumeau-
 const ANNEXE = fs.readFileSync(path.join(WURZEL, "docs/ablaeufe-1216/ANNEXE-A-GESTES.md"), "utf8");
 const ZIEL = path.join(WURZEL, "src/lib/zwilling/entsprechung1216.gen.json");
 
+// Deutsch für die Begründungen (Sprachregel 18.12 : jeder Text eines erreichbaren JSON ist Deutsch). raus-e75ece0a05.json
+// bleibt der unveränderte Auszug ; die Übersetzung geschieht hier. Ein Code / Zusatz ohne Eintrag bleibt wie er ist
+// (francais-sichtbar meldet ihn dann).
+const GRUENDE_DE = {
+  LEX: "Buchung in Lexoffice: geschieht in Lexoffice, nicht in der App (nur Tankbelege haben eine Brücke, und die bleibt manuell).",
+  ZAHL: "Zahlung / Kontoführung: kein Bildschirm und kein Handgriff in der App (modules/konto schreibt nichts).",
+  RE: "Ausgangsrechnung schreiben, Tabelle, Storno: nicht in der App (ln/rechnungRepository.js gleicht nur Rechnung↔LN ab).",
+  STB: "Steuerberater, Finanzamt, Bilanz: außerhalb der App.",
+  KUNDE: "Kundenkontakt (Anruf, Post): kein Kundenkanal in der App.",
+  ORT: "Handgriff vor Ort (Unfallort, Sicherung): die App sieht ihn nicht und ermöglicht ihn nicht.",
+  PAPIER: "Papierpost (Anhörungsbogen): kein Objekt in der App.",
+  EXTERN: "Externes Portal ohne Anbindung (Vergabeportale, Abgabe des Angebots).",
+  PHANTOM: "Kein Bildschirm und kein Handgriff hinter diesem Schritt (Inventar der Handgriffe, Tabelle C).",
+  DUP: "Doppelt: derselbe Handgriff ist schon ein Schritt eines anderen Ablaufs.",
+  APP: "App und Tabellen verbessern: Arbeit außerhalb der App.",
+};
+const ZUSATZ_DE = {
+  "le Zwilling la démarre": "der Zwilling startet sie",
+  "pas d'objet Auslage rattaché à un Einsatz": "kein Objekt Auslage, das an einem Einsatz hängt",
+  "pas d'objet Eingangsrechnung": "kein Objekt Eingangsrechnung",
+  "pas d'objet Tankfreigabe permanente Fahrer↔Fahrzeug": "kein Objekt dauerhafte Tankfreigabe Fahrer↔Fahrzeug",
+  "pas d'objet Tankkarte ; la Freigabe se fait par Anfrage": "kein Objekt Tankkarte; die Freigabe läuft über eine Anfrage",
+  "pas de liste Altfälle ; remplacé par fall_dossier (smart/dossierRepository.js)": "keine Liste Altfälle; ersetzt durch fall_dossier (smart/dossierRepository.js)",
+  "remplacé par fall_dossier#2": "ersetzt durch fall_dossier#2",
+  "remplacé par fall_dossier#3": "ersetzt durch fall_dossier#3",
+  "seulement un écran générique, aucun geste": "nur ein allgemeiner Bildschirm, kein Handgriff",
+};
+const zusatzDe = (z) => ZUSATZ_DE[z] || z.replace(/\(([^)]*)\)/g, (m, inner) => (ZUSATZ_DE[inner] ? `(${ZUSATZ_DE[inner]})` : m));
+
 const HORS_APP = new Set(["LEX", "ZAHL", "RE", "STB", "KUNDE", "ORT", "PAPIER", "EXTERN", "APP"]);
 const txt = (v) => (v == null ? "" : String(v).trim());
 
@@ -96,8 +125,8 @@ for (const s of alt) {
   const basis = { alt: s.key, altAblauf: altNamen.get(s.ablauf) || s.ablauf, titel: s.titel, profile: s.profile };
   if (r) {
     const [code, grund] = r;
-    if (code === "DUP") zeilen.push({ ...basis, status: "fondu", art: "doublon", grund: `${RAUS.gruende.DUP}${grund ? ` ${grund}` : ""}`, nach: (grund || "").replace(/^=\s*/, "").split(" ")[0] || null });
-    else zeilen.push({ ...basis, status: "retire", art: HORS_APP.has(code) ? "hors_app" : "fantome", code, grund: `${RAUS.gruende[code] || code}${grund ? ` (${grund})` : ""}` });
+    if (code === "DUP") zeilen.push({ ...basis, status: "fondu", art: "doublon", grund: `${GRUENDE_DE.DUP}${grund ? ` ${zusatzDe(grund)}` : ""}`, nach: (grund || "").replace(/^=\s*/, "").split(" ")[0] || null });
+    else zeilen.push({ ...basis, status: "retire", art: HORS_APP.has(code) ? "hors_app" : "fantome", code, grund: `${GRUENDE_DE[code] || RAUS.gruende[code] || code}${grund ? ` (${zusatzDe(grund)})` : ""}` });
     continue;
   }
   if (s.lohn || (s.profile.length && s.profile.every((p) => p === "lohn"))) { zeilen.push({ ...basis, status: "lohn", grund: "Lohn: nur der Titel, nie gespielt (beide Kataloge)." }); continue; }

@@ -9,6 +9,10 @@
 //   ④ le lecteur : « an » strict, jamais par négation ; kopieWort rend la même valeur hors AN.
 //  La porte V2 (kern/appTor.js) reçoit un équivalent de hatRecht/meineProfile sur la table STANDARD (rechteKatalog), sans
 //  importer lib/rechte.js (qui tire la paie). Ce banc n'ouvre ni n'importe aucun fichier de paie.
+//  Référence régénérée sur h79 (44d024c73d) par I148I_REFERENZ=1, V2Pilot sans kopieWort en modif. temporaire non commitée
+//  (méthode d082c9ad329) : 10 empreintes (chefin, master × 5 variantes AUS) = dérive VOULUE de pilot/plan.js par 09d22a750c3
+//  (C2-PS-KONZEPT-KRISE P1 : nouvelle ligne SCHLUESSEL planspiel:konzept_krise_1221, listée dans le plan du Pilot) ; vérifié :
+//  plan.js d'avant 09d22a750c3 → 100/100 sur l'ancienne référence.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";

@@ -15,6 +15,15 @@
 // ============================================================
 import { NICHT_GELESEN, txt, liste, istObj, isoTag, nichtGelesenEintrag } from "./_innen.js";
 import { kwVon, kwPlus, kwGrenzen, inKw, ueberlapptKw } from "./kw.js";
+import { schalterAn } from "../../../../lib/schalterKarte.js";
+
+// C2-NICHT-GELESEN P1 (22.12.2026, clé fix:planspiel_innen_kw_1221, livrée AUS) : la ville passe le LUNDI de sa semaine
+// (« 2026-12-21 », innenMotor.jsx `oeffnen`/`kwSetzen`, zeitHost.jsx) là où ce contrat attend « AAAA-Wnn ». kwGrenzen accepte la
+// date, mais la fenêtre gardait la chaîne brute : « 2026-12-21 » < « 2026-W52 » (comparaison de chaînes) → la semaine COURANTE
+// était lue « vergangen » (tout ce qui n'existe qu'au présent → « nicht gelesen ») et l'en-tête de chaque tiroir affichait
+// « KW nicht gelesen ». AN : la fenêtre prend la KW de la date (kwGrenzen(kw).kw). AUS : la chaîne reçue, comme hier.
+export const INNEN_KW_SCHALTER = "fix:planspiel_innen_kw_1221";
+export const innenKwAn = () => { try { return schalterAn(INNEN_KW_SCHALTER) === true; } catch { return false; } };
 
 const BERLIN = (() => {
   try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }); } catch { return null; }
@@ -39,7 +48,8 @@ export function kwFenster(kw, heute) {
   if (kw === undefined || kw === null) return null;
   const tag = isoTag(heute) || null;
   const kwHeute = (tag && kwVon(tag)) || null;
-  const k = (typeof kw === "string" && kwGrenzen(kw) && kw) || kwHeute;
+  const g0 = typeof kw === "string" ? kwGrenzen(kw) : null;
+  const k = (g0 && (innenKwAn() ? g0.kw : kw)) || kwHeute;   // C2-NICHT-GELESEN P1 : AN → toujours « AAAA-Wnn » ; AUS → la chaîne reçue
   if (!k) return null;
   const zeit = !kwHeute ? NICHT_GELESEN : k === kwHeute ? "aktuell" : k < kwHeute ? "vergangen" : "kuenftig";
   return { kw: k, vor: kwPlus(k, -1), nach: kwPlus(k, 1), heute: kwHeute || NICHT_GELESEN, zeit, g: kwGrenzen(k) };

@@ -24,13 +24,15 @@ import { PROJEKT_DOKU_QK } from "../projektDokuRepository.js";
 import { PROJEKT_DOKU_SCHALTER } from "../projektDoku1214.js";
 import LvLosePanel from "../components/LvLosePanel.jsx";
 import ProjektDokumentation from "../components/ProjektDokumentation.jsx";
+import { basisOrdner } from "../../../__tests__/_basisDatei.js";   // C2-ROUGES-URGENT (21.12) : les copies d'avant hors de src/ (course ENOENT des parcours de src/)
 
 const WURZEL = path.resolve(__dirname, "../../../..");
 const PROD = "42dc6dfa54";
 const KLAR = "fix:projekte_kein_falsches_gruen_1219";
 const LV = "src/modules/projekte/components/LvLosePanel.jsx";
 const DOKU = "src/modules/projekte/components/ProjektDokumentation.jsx";
-const tmp = (d) => path.join(WURZEL, path.dirname(d), "." + path.basename(d, ".jsx") + "-prod-1219.tmp.jsx");
+const B = basisOrdner(WURZEL);
+const tmp = (d) => path.join(path.dirname(d), "." + path.basename(d, ".jsx") + "-prod-1219.tmp.jsx");
 const ausProd = (d) => execFileSync("git", ["show", `${PROD}:${d}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8");
 const AUS_WERTE = [undefined, "aus", "AN", "true", ""];
 const karte = (w) => _readFromFuerBank({ [PROJEKT_DOKU_SCHALTER]: "an", ...(w === undefined ? {} : { [KLAR]: w }) });
@@ -50,9 +52,9 @@ const dokuLesen = () => { queryClient.setQueryData([...PROJEKT_DOKU_QK, DPJ.id],
 
 let alt = {};
 beforeAll(async () => {
-  for (const d of [LV, DOKU]) { fs.writeFileSync(tmp(d), ausProd(d)); alt[d] = (await import(/* @vite-ignore */ tmp(d))).default; }
+  for (const d of [LV, DOKU]) alt[d] = (await import(/* @vite-ignore */ B.datei(tmp(d), ausProd(d)))).default;
 });
-afterAll(() => { for (const d of [LV, DOKU]) fs.rmSync(tmp(d), { force: true }); _readFromFuerBank(null); });
+afterAll(() => { B.weg(); _readFromFuerBank(null); });
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); queryClient.clear(); });
 afterEach(() => _readFromFuerBank(null));
 
