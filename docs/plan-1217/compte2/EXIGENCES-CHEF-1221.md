@@ -1,5 +1,15 @@
 # Exigences du Chef pour le Planspiel (21.12.2026), mot pour mot — référence pour toutes les fenêtres du compte 2
 
+> # STAND VON HEUTE, règle du Chef 22.12 ~09:25Z — « Ce ne sont plus les mêmes signaux, Abläufe, uploads. Prends le dernier update, aussi pour l'intérieur. »
+> Mesuré sur la prod h90 (COORD2, 09:26Z) :
+> - **Signaux : 117 aujourd'hui** (`src/modules/signale1216/signalPlan.js`, tous actifs en prod, `concept:signale_v2_1216` an), plus **46** : la carte dessinée garde les 46 anciens codes (`docs/planspiel-1215/stadt/signale-app.json`, figé au 16.12). Les intérieurs et la liste des signaux lisent déjà les 117.
+> - **Abläufe : 700 aujourd'hui** (`ablaeufeKatalog1217.gen.json`), plus 53 : `daten.json` garde les 53 anciens modèles.
+> - Figés au 16.12 aussi : `daten.json` (72 modules, 15 profils, 17 fonctions, 10 chaînes), `stadt.json`, `mitarbeiter-app.json`, `namen.gen.json`, `motor-echt.gen.js`.
+> - Partout où ce contrat, la recette ou un concept dit « 46 signaux » ou « 53 Abläufe », lire **117** et **700**.
+> Uploads, documents, Belege, Fotos : prendre les chemins d'aujourd'hui (états erhalten / zugeordnet / geprüft / angenommen, `concept:v2_beleg_stand_1220`), jamais ceux des concepts.
+> Propriétaire de la mise à jour : **C2-PLAN-QUELLEN** (listes générées depuis le code du jour, script avec `--pruefen` qui rougit si la ville est en retard sur l'app). Les autres fenêtres lisent sa source, ne recopient aucune liste.
+
+
 > # RÈGLE DU CHEF, 22.12 ~09:20Z — « Les apps ont évolué. Ce ne sont plus les mêmes apps. Fais attention. »
 > 1. Les concepts disent CE QU'IL FAUT. Leurs chemins de fichiers, chiffres, noms d'écrans et « déjà programmé » datent du 13 au 18.12 : jamais une preuve de l'état actuel.
 > 2. L'état actuel = le code de la prod d'aujourd'hui (voir docs/plan-1217/PROD-SHA) + la carte des clés de la prod + l'app montée. Avant d'écrire une ligne : chercher si l'app sait déjà le faire, sous son nom d'aujourd'hui, et réutiliser.
