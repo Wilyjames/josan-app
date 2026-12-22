@@ -8,6 +8,7 @@
 //   ① vorabStarten : ces lectures partent AVEC la première vague ; appDatenLaden les reprend à leur place (vorabNehmen) ;
 //   ② teilen : une même lecture EN VOL est attendue par les deux demandeurs (chacun sa copie) ; finie, elle n'est plus partagée ;
 //   ③ la ville (p3-karte.js) lit les tailles et les positions AVANT d'écrire (takt, neuZeichnen, kreisBauen ; window.PL_SCHNELL_1222) ;
+//   ⑤ le Steuerpult reçoit la lecture partagée après la ville (nachStadt) ;
 //   ④ les modules du Leitstand sont prêts avant le clic : ses lectures partent avant le dessin, plus après (moduleVorwaermen).
 //  Les mêmes fonctions, les mêmes droits, les mêmes arguments. Une erreur n'est jamais partagée ni gardée : le demandeur relit.
 //  AUS (défaut) : vorabStarten → null, vorabNehmen et teilen appellent fn() : l'ordre d'hier.
@@ -71,6 +72,16 @@ export function teilen(nom, wer, fn) {
   const weg = () => { if (imFlug.get(nom) === neu) imFlug.delete(nom); };
   p.then(weg, weg);
   return p;
+}
+/** ⑤ (C2-VITESSE-SERVEUR) Le Steuerpult, long à dessiner (≈ 0,4 s), reçoit la lecture partagée APRÈS la ville : arrivées ensemble, il
+ *  passait devant et la ville attendait. Ville déjà lue, pas de ville, ou clé AUS : tout de suite. Au plus NACH_STADT_MS. */
+export const NACH_STADT_MS = 2000;
+export async function nachStadt(p, { app = () => window.PL_APP, warten = (ms) => new Promise((ok) => setTimeout(ok, ms)), jetzt = () => Date.now() } = {}) {
+  const w = await p;
+  if (!schnellAn()) return w;
+  const liest = () => { try { const a = app(); return !!a && !a.lesen; } catch { return false; } };
+  for (const t = jetzt(); liest() && jetzt() - t < NACH_STADT_MS;) await warten(50);
+  return w;
 }
 /** Le compte de la session (window.storage.kontoId, src/supabase.js) : une lecture en vol ne sert jamais un autre compte. */
 export const werLiest = () => { try { return window.storage.kontoId() || null; } catch { return null; } };
