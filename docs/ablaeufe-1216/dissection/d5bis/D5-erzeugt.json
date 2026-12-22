@@ -1826,8 +1826,8 @@
    "notiz": "src/modules/autopilotPlanung/tauschAuto.js:21 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
    "aktiv": false,
    "wo": [
-    "src/modules/autopilotPlanung/tauschAuto.js:40",
-    "src/modules/autopilotPlanung/tauschAuto.js:50"
+    "src/modules/autopilotPlanung/tauschAuto.js:44",
+    "src/modules/autopilotPlanung/tauschAuto.js:54"
    ]
   },
   {
@@ -4419,14 +4419,17 @@
   },
   {
    "titel": "Planspiel : moteur d'exercice local (planspiel.gen.js MOTOR, localStorage)",
-   "grund": "Übung dans le navigateur : n'écrit rien dans l'app (le vrai geste passe par planspiel1215.einstellen_ja)",
+   "grund": "Übung dans le navigateur : n'écrit rien dans l'app (le vrai geste passe par planspiel1215.einstellen_ja) ; 22.12 (C2-ROUGES p11) : + 3 préférences d'affichage locales (FL_SPEICHER filtre du flux, BLICK_SPEICHER durée du regard, BE_SPEICHER choix des métiers), localStorage seul",
    "wo": [
     "src/modules/planspiel1215/host/planspiel.gen.js:4013",
-    "src/modules/planspiel1215/host/planspiel.gen.js:15191",
-    "src/modules/planspiel1215/host/planspiel.gen.js:15269",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16511",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16516",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16984"
+    "src/modules/planspiel1215/host/planspiel.gen.js:15202",
+    "src/modules/planspiel1215/host/planspiel.gen.js:15280",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16177",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16249",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16309",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16773",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16778",
+    "src/modules/planspiel1215/host/planspiel.gen.js:17246"
    ]
   },
   {

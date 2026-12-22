@@ -20666,7 +20666,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "Autopilot-Stufe Domaene plan (autopilot_stufen_lesen) >= 4",
    "brancher": "TAUSCH_AUTO_FREIGEGEBEN = false (tauschAuto.js:21) verhindert die Selbst-Ausfuehrung; Konstante als Regler 'Tausch automatisch' (Default aus) fuehren.",
-   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:59",
+   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:63",
    "domaene": "plan",
    "lot": "V6.plan.6",
    "gruppe": "autopilotPlanung"
@@ -37620,7 +37620,7 @@
   {
    "ablauf": "D5.antraege.tauschPruefen",
    "nr": 1,
-   "text": "D5.autopilotPlanung.tauschImPlanEintragen — Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:30); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposit…",
+   "text": "D5.autopilotPlanung.tauschImPlanEintragen — Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:34); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposit…",
    "art": "E1 Endsignal als Ereignis",
    "ziel": "D5.autopilotPlanung.tauschImPlanEintragen",
    "domaene": "plan",

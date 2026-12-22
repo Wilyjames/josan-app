@@ -18541,7 +18541,7 @@
    "weiter": [],
    "suite_hors": [],
    "trous": [
-    "D5.autopilotPlanung.tauschImPlanEintragen — Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:30); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposition geben."
+    "D5.autopilotPlanung.tauschImPlanEintragen — Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:34); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposition geben."
    ],
    "niveau": {
     "regler": "keiner",
@@ -18680,20 +18680,20 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Ein Antrag typ tausch wechselt auf status genehmigt (Entscheidung der Disposition bleibt menschlich)",
-    "beleg": "src/modules/autopilotPlanung/tauschAuto.js:30"
+    "beleg": "src/modules/autopilotPlanung/tauschAuto.js:34"
    },
    "schritte": [
     {
      "geste": "planung.tauschUmsetzen",
      "profil": "jedes",
      "ecran": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:99",
-     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:50"
+     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:54"
     },
     {
      "geste": "autopilot.planungMelden",
      "profil": "jedes",
      "ecran": "src/modules/autopilotPlanung/AutopilotPlanKarte.jsx:46",
-     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:41"
+     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:45"
     }
    ],
    "endSignal": {
