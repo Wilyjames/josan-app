@@ -1,6 +1,6 @@
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 02:45Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 03:20Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -77,7 +77,8 @@ Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/
 | h83 | 184 | d42f558fd4 | CmzFCCl0 (même) | ROUGES-URGENT p2-p4 (bancs seuls) | — |
 | h84 | 185 | 9be3292e52 | DLA9c2OR | VITESSE p1 + **SQL perf_zwilling_satz** (selbststaendigkeit 1538 → 123 ms, einheitlich 528 → 184 ms, md5 identique), ROUGES p9 (schirm allemand) p10 | perf:zwilling_satz_1221, fix:planspiel_schirm_deutsch_1221 |
 
-| h85 | 186 | **59a908adc3 = PROD ACTUELLE** | **CevkasEM** | NICHT-GELESEN p1 (KW juste : GF Planspiel 83 → 21 « nicht gelesen »), KONZEPT rouges-h79-tous (liens, r58, ohne-paie, team-unterkunft, schrift), VITESSE p2 = **SQL ohne_deckel versionnée** 20261221950000 (rejouée staging et prod, md5 identique), pilot-kopie-wort référence régénérée | fix:planspiel_innen_kw_1221 |
+| h85 | 186 | 59a908adc3 | CevkasEM | NICHT-GELESEN p1 (KW juste : GF Planspiel 83 → 21 « nicht gelesen »), KONZEPT rouges-h79-tous (liens, r58, ohne-paie, team-unterkunft, schrift), VITESSE p2 = **SQL ohne_deckel versionnée** 20261221950000 (rejouée staging et prod, md5 identique), pilot-kopie-wort référence régénérée | fix:planspiel_innen_kw_1221 |
+| h86 | 187 | **a638160e5b = PROD ACTUELLE** | **aXpm6oQt** | GARDES-4 p1-p8 (dernières gardes de paie), VITESSE P3 (migration 20261222110000 staging puis prod ; netz_eskalation_lesen md5 AUS=AN au 1er et 2e appel, ~700 → ~200 ms). Correction COORD2 : netz_wort_memo_1221 classe system dans sa migration + inverse. Bancs 3 rouges (prod 8), 0 nouveau | perf:netz_wort_memo_1221 |
 SQL de données posée à la main : `supabase/nur-produktion/20261221_draehte_ja_23.sql` (23 Drähte « ja »). ohne_deckel est maintenant versionnée (20261221950000, h85).
 
 ## 6. Ce qui est EN COURS (fenêtres actives) — leur état détaillé est dans `compte2/etat/<NOM>.md`
@@ -92,8 +93,9 @@ SQL de données posée à la main : `supabase/nur-produktion/20261221_draehte_ja
 
 Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posés), PS-KONZEPT-ENTSCHEIDUNG (P1-P2 posés), FLUX-SINN, NEU-UNTEN, SQL-EING, EINGESTELLT-2, GARDES-RETRAIT-2 et -3, et les fenêtres de l'après-midi.
 
-## 6b. CE QUE JE FAIS EN CE MOMENT (02:45Z)
-Pose **h86** = base h85 59a908adc3 + GARDES-4 p1-p8 + VITESSE P3. Worktrees `$S/wt-h86` (tête 497d838ee8b) et `$S/wt-p86`. Fusion : LIENS-LAUF-4/LIENS-PLAN pris ours puis `liens.mjs` et `--plan` relancés (0) ; fichenIndex ours puis régénéré ; Planspiel 2264/2264. Bancs `$S/banc86.sh` en cours (liste `$S/h86T.txt`, 1126 fichiers). Migration 20261222110000 déjà en staging (clé AN en staging). Reste : bancs → push reprise/c2-hotfix-h86-1221 → lot_fini → build factice → pose staging → smoke → pose prod → migration prod (comparer md5 1er/2e appel avec `$S/ncmp.sql`) → allumer perf:netz_wort_memo_1221 → chk → inscrire n°187.
+## 6b. CE QUE JE FAIS EN CE MOMENT (03:20Z)
+Pose **h87** = base h86 a638160e5b + NICHT-GELESEN P2 bc9f9a37ce (clé fix:v2_tafel_bestaetigung_lage_1221) + ROUGES p11 b35ede5170 + KONZEPT c2/rouges-h81-1222 3776b81df3 (remplace aa5a2d59f4 déjà en h85 ; pilot-kopie-wort json pris ours = référence h85, à régénérer si rouge). Worktree `$S/wt-h87`. Fusions faites ; _montagesFremd.js re-git rm (démonté par GARDES-4 p3) ; générés régénérés ; liens.mjs + --plan et tests Planspiel en cours (tâche de fond). Ensuite : liste `$S/h87T.txt`, `banc87.sh`, push reprise/c2-hotfix-h87-1221, lot_fini, build factice, poses, allumer fix:v2_tafel_bestaetigung_lage_1221, n°188.
+Ordres donnés 03:18Z : GARDES-4 → reste de REMISE-GARDES-4 (PAIE_NAME, instantanés, points 2 et 5, pglite-ausschluss). VITESSE → ③ CSS-en-JS (P4), puis ② App.jsx, puis ① (son ordre, mesures à l'appui : à froid sur 9 Mbit < 3 s pas atteignable par ces seuls leviers ; avec cache oui). ENTSCHEIDUNG-2 et NICHT-GELESEN : 2e rappel pour leur fichier d'état.
 
 ## 7. Ce qui RESTE (dans l'ordre)
 1. Poser chaque PRÊT dès qu'il arrive (h85…). Vérifie `compte2/PRETS.md` et `PRETS.md`.
