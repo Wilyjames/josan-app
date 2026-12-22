@@ -11,10 +11,20 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — relevé — 22.12.2026 (début)
+en cours — relevé fait sur la vraie app (banc PGlite), écriture du paquet 1 — 22.12.2026
 
 ## 3. PASSÉ
 - Lu EXIGENCES-CHEF-1221.md, 00-COORD2.md, CSS-PAGES-V2-1221.md, REMISE-CSS-V2.md (modèle : src/modules/v2/ansicht/seiten1221.js).
+
+- Build factice $S/dist-prod (FAKE https://bank.supabase.co) de la prod h86 ; liste des clés AN $S/cles-an.txt (CLES-PROD-1330 « an »
+  ∪ fiches « Empfehlung: an », 1669 clés).
+- Relevé Chromium vraie app (outil scripts/c2-css-ressourcen/releve.mjs, dérivé de scripts/c2-neu-unten/bank.mjs ; non commité) :
+  racines `.rf-kraft[data-anker=fuel]`, `.uk-bereich`, `.mat-mod[data-anker=material]`. Écarts V2 : cartes `.sec` (20px, en-tête
+  `.sec-h` séparé), `.lnp-gruppe` (rayon 10px, bord gauche 3px), barres internes `.seg2` (rayon 10px, emoji), boîtes `.hint`/`.empty`
+  pointillées de rayons divers, titres en majuscules (TEXTE source : « ANFRAGEN — FREIGABE », non corrigeable en CSS), écarts
+  12/14px, Unterkunft : liste `.uke-liste` avec 2e défilement (540/853), en-tête `.uke-kopf` sur fond gris, chiffres 900.
+- Décision : « écrans » et « onglets » = les modules de bureau Kraftstoff, Unterkunft, Material et leurs onglets (barre sombre).
+  L'app MA (Tank, Unterkunft MA) a son propre design premium : hors paquet, signalé.
 
 ## 4. EN CE MOMENT
 - Relevé des fichiers (bureau : views fuel / material / unterkunft ; téléphone : maB3 TankMa, MaterialMa, Unterkunft MA).
