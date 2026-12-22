@@ -839,3 +839,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-22T01:09Z	reprise/c2-hotfix-h84-1221	bf11e21aad	COORD2	C2	CONTROLE-OK	20261222100000_perf_zwilling_satz_1221.sql	fix:planspiel_schirm_deutsch_1221,perf:zwilling_satz_1221	base d42f558fd4 (10 commits)
 2026-12-22T01:37Z	reprise/c2-hotfix-h84-1221	9be3292e52	COORD2	C2	CONTROLE-OK	20261222100000_perf_zwilling_satz_1221.sql	fix:planspiel_schirm_deutsch_1221,perf:zwilling_satz_1221	base d42f558fd4 (11 commits)
 2026-12-22T01:33Z	c2/vitesse-p2-1221	41f04aad5d	COORD2	C2	CONTROLE-OK	20261221950000_autonomie_ohne_deckel_1221.sql,20261222100000_perf_zwilling_satz_1221.sql	fix:planspiel_schirm_deutsch_1221,perf:zwilling_satz_1221	base d42f558fd4 (11 commits)
+2026-12-22T01:48Z	reprise/c2-hotfix-h85-1221	1e74d1ba1c	COORD2	C2	CONTROLE-OK	20261221950000_autonomie_ohne_deckel_1221.sql	fix:planspiel_innen_kw_1221	base 9be3292e52 (12 commits)
+2026-12-22T02:26Z	reprise/c2-hotfix-h85-1221	59a908adc3	COORD2	C2	CONTROLE-OK	20261221950000_autonomie_ohne_deckel_1221.sql	fix:planspiel_innen_kw_1221	base 9be3292e52 (13 commits)
