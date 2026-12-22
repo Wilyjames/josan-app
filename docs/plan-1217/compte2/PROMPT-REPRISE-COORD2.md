@@ -1,6 +1,6 @@
 # PROMPT DE REPRISE — compte 2 (COORD2 et toutes ses fenêtres)
 
-Assemblé le 22.12.2026 04:45Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
+Assemblé le 22.12.2026 04:55Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
 
 **À coller tel quel dans une nouvelle session pour reprendre.** Tu es le nouveau COORD2. Lis ce document en entier, puis :
 1. clone le dépôt et prends le bus (reprise/plan-1217) ;
@@ -15,7 +15,7 @@ Assemblé le 22.12.2026 04:45Z. Bus : branche reprise/plan-1217 du dépôt Wilyj
 <!-- source : docs/plan-1217/compte2/etat/00-COORD2.md -->
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 04:45Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 04:55Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -126,6 +126,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 
 - 04:45Z ROUGES p13 (schutz-regler via générateur, d5-abdeckung, d2, KATALOG, VERNETZUNG) en voisins ; D1 = choix (A) p14 avec clé fix AUS, allumée à la pose. KONZEPT : « Fahrzeug fällt weg » n'est pas un défaut (monde de test sans Fuhrpark). Bancs h88 en cours.
 
+- 04:55Z PRÊT pour h89 aussi : T5 8e71608d5a (planspiel:konzept_versuche_wenn_1222), VITESSE P6 e615c83b5e1 (perf:autopilot_heute_1221, migration 20261222120000), CSS P2 a84df995959 (P3 Material à venir, contient P1+P2). T5 suite : brouillons → Ausfall (c2/planspiel-versuche-ausfall-1222). Bancs h88 en cours.
+
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
 2. T7 « Baustelle fällt weg » → C2-KONZEPT (session_013TyqLE93iATeduKDoPb35D).
@@ -174,7 +176,7 @@ Prompt de reprise : 6 tâches programmées (:05 :15 :25 :35 :45 :55) = toutes le
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — P1 PRÊT (CONTROLE-OK, message COORD2 envoyé) ; P2 poussée (@a84df995959), voisins en cours ; P3 Material codée, captures en cours — 22.12.2026 ~05:55Z
+en cours — P1 PRÊT ; P2 @a84df995959 voisins UTC 0 rouge nouveau, Berlin en cours ; P3 poussée @8ccb144d8e7, voisins à lancer — 22.12.2026 ~06:35Z
 
 ## 3. PASSÉ
 - Lu EXIGENCES-CHEF-1221.md, 00-COORD2.md, CSS-PAGES-V2-1221.md, REMISE-CSS-V2.md (modèle : src/modules/v2/ansicht/seiten1221.js).
@@ -193,8 +195,9 @@ en cours — P1 PRÊT (CONTROLE-OK, message COORD2 envoyé) ; P2 poussée (@a84d
 - P1 FINI : c2/css-ressourcen-p1-1222 @8e7f3cf9618, CONTROLE-OK, ligne PRÊT compte2/PRETS.md, COORD2 prévenu.
   Voisins P1 : UTC 5828/0 ; Berlin 5827/1 (entwurf-1219, vert seul sur branche et h86 : charge).
 - P2 : c2/css-ressourcen-p2-1222 @a84df995959 (poussée, empilée sur P1), worktree $S/wt-p2. Captures AN/AUS faites ($S/c-an,
-  $S/c-aus : 390 uke-liste 506/1023 → 0 second défilement ; 0 erreur). Voisins en cours ($S/v-p2-*.json). Reste : lot_fini, PRÊT, message.
-- P3 : worktree $S/wt-p3, branche locale c2/css-ressourcen-p3-1222 (depuis P2), NON commitée : paquet material (racine
+  $S/c-aus : 390 uke-liste 506/1023 → 0 second défilement ; 0 erreur). Voisins UTC : 5835/2 rouges, relancés seuls : ma-heute-josan vert, perf-lauf-worker-1218 rouge AUSSI sur h86 (délai 20 s, préexistant) → 0 nouveau. Berlin en cours. Reste : lot_fini, PRÊT, message.
+- P3 : c2/css-ressourcen-p3-1222 @8ccb144d8e7 POUSSÉE (worktree $S/wt-p3). Captures AN 3 modules ($S/m-an, build dist-p3) : 36 cas, 0 erreur ;
+  correctif commun : .seg2 au rayon 1.125rem (pastille → ovale sur 2 lignes). Ancien contenu : paquet material (racine
   :is(.mat-mod,.mat-verf)), fiche docs/schalter/css-v2-material-1222.md, fichenIndex, banc Chromium (classe de racine `klasse`,
   contre-épreuve « au moins un rayon d'origine »). Bancs purs 36/36. Build $S/dist-p3 (0 hôte réel). Captures en cours ($S/m-an, $S/m-aus).
 
@@ -249,10 +252,20 @@ FAIT : q1 c2/gardes-retrait4-q1-1222 @bb3c634488 CONTROLE-OK (186 bancs gardeFsS
 FAIT : q2 c2/gardes-retrait4-q2-1222 @6b431d1bc2 CONTROLE-OK (famille _ohnePaie.js, 19 bancs).
 FAIT : q3 @b5aa3068fe CONTROLE-OK (55 bancs à filtre local). q4 @2daa51b619 CONTROLE-OK (point 2 : instantanés
 fichenIndex/schalterManifest retirés, sorties identiques à l'octet). q5 @7a2b18b81d CONTROLE-OK (8 bancs mixtes).
-EN COURS (04:50Z) : q6 — aides de bancs Chromium qui remplacent la paie par des bouchons (_paieHorsScene, _buendelnBouchon,
-cssverdict/paieNamen+buendelnOhnePaie, c2-paquet) et setup-paie-wache.mjs (déjà débranché) ; leurs contre-épreuves.
-ENSUITE : ~100 scripts à filtre de paie ; code d'app (~60 fichiers src/lib, planspiel, v2) : ce sont des règles produit →
-seulement derrière une clé AUS, fichier par fichier.
+EN COURS (04:47Z) — courses base/branche UTC+Berlin, l'une après l'autre :
+- q6 (point 1) : aides de bancs Chromium à bouchons de paie neutres (_paieHorsScene, _buendelnBouchon, cssverdict, c2-paquet,
+  _chromium-serie) ; _szeneWoche réexporte le vrai woche.js ; setup-paie-wache.mjs et paquet-ohne-paie supprimés. UTC : 0 nouveau rouge.
+- q7 (point 1 + LAUF 4) : scripts/lib/paie-pfad.mjs#istPaie neutre ; code-anker/kontrollen/basis-tabelle/leser-anker lisent la
+  paie ; instantané lauf4-paie-gesperrt (+2 json, +son banc) supprimé. Drehbuch identiques (kontrollen --pruefen 0) ;
+  leser-anker passe de 1 faute (rouge sur la base, venue de la garde) à 0.
+- q8 (point 1) : 23 bancs — pathspecs :(exclude…lohn…) retirés, filtres locaux neutres, fermeture.mjs neutre. Les 5 fichiers
+  que q3 touche déjà sont laissés pour un paquet après la fusion de q3 (merge-tree propre avec q1…q5).
+- q9 (points 2 et 5) : 3 bancs « AUS à l'octet figé sur un vieux commit » (modi-echt, meine-schritte-v2, besoin-i120) →
+  comparaison au rendu actuel ; 35 it de règles d'écran du Planspiel (select, px, var(--fs-*), #000, heures) retirés,
+  le reste gardé (lookbehind, supabase, ✓, imports).
+NON CLASSÉ PAIE, GARDÉ : le code d'app qui cache la paie (vie privée : un MA ne voit pas les salaires ; champs sensibles hors
+ligne ; Planspiel) — règles produit, hors liste de REMISE-GARDES-4.
+À SIGNALER : scripts/serveur-ausschluss-1219.json écarte 427 bancs « à serveur » de la suite (même famille que pglite-ausschluss).
 
 ## RESTE (dans l'ordre)
 Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; pglite-ausschluss
@@ -355,7 +368,7 @@ générés : messung-schalter-manifest, zwilling-fichen-index, c2-montages-fremd
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-PS-KONZEPT-ENTSCHEIDUNG-2.md -->
-# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 04:43Z
+# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 04:50Z
 
 ## 1 · Identité et mission
 Fenêtre fille de COORD2 (compte 2). Remise compte2/REMISE-PS-KONZEPT-ENTSCHEIDUNG.md : P3 = concept ch. 15 (apprentissage,
@@ -363,7 +376,7 @@ clé planspiel:konzept_lernen_1221), P4 = ch. 13 (temps et qualité, clé plansp
 fiches docs/schalter (Empfehlung: an). Ordre du Chef en cours de route : « Tous les rouges doivent être corrigés ».
 
 ## 2 · Statut et heure
-EN COURS (pas encore de PRÊT) — 22.12.2026 04:43Z.
+EN COURS (pas encore de PRÊT) — 22.12.2026 04:50Z.
 
 ## 3 · Passé (fait, poussé)
 | branche | tête | contenu |
@@ -374,7 +387,7 @@ Unitaires UTC + Berlin verts. App montée (prod h82) : P3 et P4 verts en AN (5 s
 Base h80 abandonnée (h80 et h82 entraient en conflit sur la ligne unique de spaet.js).
 
 ## 4 · En ce moment
-Suites P3 : 0 rouge UTC + Berlin. Banc app montée P3 contre la prod h86 en cours (build prod h86 VERT ; P3 AUS VERT ; sessions AN en cours). Ensuite banc P4 et suites P4.
+Banc app montée P3 en cours (chefin 1280 AUS/AN ok, chefin 390 AN ok, 0 écriture) ; ensuite banc P4 puis suites UTC+Berlin sur la pointe P4 ; puis lot_fini P3 et P4.
 
 ## 5 · Prochaines étapes
 1. Suites finies sans rouge → builds prod h86, P3, P4 ; banc echt.mjs (scripts/planspiel-konzept-1221, --pruefung pruefung-lernen.mjs / pruefung-zeit.mjs, --dazu planspiel:konzept_engagement_1221[,planspiel:v2_gedaechtnis_ort_1221 | ,planspiel:zeit_1218]).
@@ -400,9 +413,11 @@ puis python3 -I docs/plan-1217/controle/lot_fini.py <branche> <sha11> COORD2 C2 
 - Nom : C2-PS-KONZEPT-T5, fille de COORD2 (session_013TyqLHrk3FbtwnUwvU93ET). Ma session : session_013TyqLFqSMU5tqpZSYxjHB2.
 - Mission (COORD2, texte complet résumé fidèlement) : trou T5 de compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md — les brouillons (versuche) du tiroir « Einstellen » ne passent jamais à « Wenn? ». Les faire passer au lecteur wasWaere et à la simulation planspiel:wenn_simulation_1221 (en prod, AN) ; résultat dans le tiroir ET sur la ville. Paquet derrière `planspiel:konzept_versuche_wenn_1222` AUS, fiche docs/schalter/planspiel-konzept-versuche-wenn-1222.md avec « Empfehlung: an ». Accesseurs non énumérables dans host/spaet.js (ligne 6, ordre existant gardé). Aucune écriture. AUS identique à l'octet. T7 (wennSimulation1221.js) = C2-KONZEPT : coordination par send_message. Pas de <select>, pas de px sauf 1px, dates TT.MM.JJJJ, « nicht gelesen ». Branche c2/planspiel-versuche-wenn-1222 ; jamais add -A/stash/--no-verify/force-push/PR ; commits -c user.name=COMPTE2 -c user.email=compte2@bus. Régénérer planspiel.gen.js, katalog1217, zwilling-fichen-index, messung-schalter-manifest (--pruefen 0). Bancs : vitest planspiel1215 vert, voisins UTC+Berlin sans rouge nouveau, app montée AN/AUS, capture Chromium de la ville AN. Livraison : lot_fini.py → CONTROLE-OK, ligne PRETS.md, message COORD2.
 - Base : prod h86 a638160e5b (reprise/c2-hotfix-h86-1221).
+- MISSION 2 (COORD2, 22.12 ~04:48Z, texte) : « T5 8e71608d5a entre dans h89 et je l'allume. Prochaine mission, pour lever ta limite : la simulation P1 (Ausfall) doit prendre en entrée les brouillons d'Einstellen. Exemple : si je règle un niveau d'autonomie, une règle de remplacement ou une Frist, alors « Jemand fällt aus » calcule avec ce réglage, et montre AVANT/APRÈS. Mêmes règles qu'avant : clé AUS, aucune écriture, preuves. Attention : KONZEPT corrige justement le calcul de P1 (c2/planspiel-wenn-mb-fix-1222 @ 86877845bb, segment ungültig, clé fix:szenarien_ausfall_fenster_1222). Fusionne-la d'abord dans ta base et coordonne-toi avec elle. État toutes les 10 min. »
+- Base mission 2 : c2/planspiel-versuche-ausfall-1222 = T5 8e71608d5a + merge c2/planspiel-wenn-mb-fix-1222 86877845bb (f7fde009e47).
 
 ## 2. STATUT
-en cours — 22.12.2026 04:44Z UTC — tête 8e71608d5a6 poussée ; planspiel1215 2276/2276 UTC+Berlin ; app montée AUS/AN VERT ×4 ; voisins en cours
+en cours — 22.12.2026 04:54Z UTC — T5 PRÊT (8e71608d5a, entre dans h89) ; MISSION 2 codée, c2/planspiel-versuche-ausfall-1222 @ d0fd4457997 poussée, banc 21/21 UTC+Berlin, suite complète en cours
 
 ## 3. PASSÉ
 - Lu les 4 documents ; carte du code faite : lesenWasWaere accepte déjà quellen.versuche ; appDaten.jsx:60 ne les passe jamais ; le tiroir Einstellen = composant React host/einstellen/Einstellen.jsx, Probe = probeMachen (steuerung.js).
@@ -414,19 +429,24 @@ en cours — 22.12.2026 04:44Z UTC — tête 8e71608d5a6 poussée ; planspiel121
 - Scène/capture prêtes : scripts/planspiel-versuche-wenn-1222/szene/versuche.{html,jsx} (copie scène Pilot L11, monde inventé, matrix lnb→projektmanager) + versuche-cap.mjs (AUS puis AN : Einstellen › Vertretung › Probe › Wenn?, captures dans docs/plan-1217/compte2/captures-versuche-wenn-1222/). PAS ENCORE LANCÉE.
 - Suite planspiel1215 (sur 5b6c88d6905) : 2276/2276 UTC ET Berlin.
 - App montée (vite local, toute requête hors 127.0.0.1 coupée, adresses factices, monde inventé) : scripts/planspiel-versuche-wenn-1222/versuche-cap.mjs, UTC/Berlin × 390/1280 : VERT ×4. AUS : aucun bloc, aucune étiquette, Probe sans « Gemerkt ». AN : 1 brouillon dans « Wenn? » (Projektmanager → Qualitätsmanagement, calcul O4), étiquette ville « Probe: durchgespielt · Vertretung » sur LN-Management ; 0 erreur page, 0 défilement horizontal. Captures : docs/plan-1217/compte2/captures-versuche-wenn-1222/ (6 jpg + 4 json). Correctifs trouvés au montage : caméra approchée (PL.karte.zeigen, comme P1 — de loin la ville efface les lignes), titres sans doublon. Commit 8e71608d5a6.
+- Voisins (424 fichiers, 5 989 tests) branche UTC+Berlin : 0 rouge ; h86 UTC : 1 rouge de base (diagnose/praefixliste-faellt-nicht-hinter-dem-code-zurueck), absent de la branche → 0 nouveau.
+- lot_fini.py → CONTROLE-OK 8e71608d5a (3 commits). Ligne PRETS.md écrite.
 - Générés : fichenIndex.json, schalterManifest.json (--pruefen 0) ; katalog1217 inchangé.
 
+- MISSION 2 : constat vérifié dans le code — le moteur de « Jemand fällt aus » (v2/resilienz/fragilitaet.js#entfernen) n'a AUCUN réglage d'Einstellen en entrée (besoins, ressources, plan, ohne, geschuetzt) : Schichten et Ersatz identiques avec ou sans brouillon → DIT dans le bloc, pas inventé. AVANT → APRÈS sur la SUITE de l'Ausfall, par le calcul O4 : Selbstständigkeit globale/Planung (« Was der Zwilling bei den M Schichten ohne Ersatz tut »), Vertretung de einsatzleiter/teamleiter (profils marqués par P1 : « Wer die Meldung bekommt »), Frist abwesenheit_tag / plan_bestaetigt ; le reste « Wirkt nicht auf diesen Ausfall ». COORD2 et C2-KONZEPT prévenus (plan envoyé, pas de réponse encore). Aucun fichier de KONZEPT/P1 modifié.
+  Fichiers : host/versucheAusfall1222.js (clé planspiel:konzept_versuche_ausfall_1222, pur + montage SOUS le conteneur P1, suit wennSim.merk par clic), host/versucheAusfallRechnen1222.js (import() : appStand + modell wocheLesen/ausfall, = P1), spaet.js l.6 `machbarkeitAnlegen(ausfallAnlegen(versucheAnlegen(wennSimAnlegen(app0))))`, fiche docs/schalter/planspiel-konzept-versuche-ausfall-1222.md, banc host/__tests__/versuche-ausfall-1222.test.js 21/21 (avec T5) UTC+Berlin.
+
 ## 4. EN CE MOMENT
-scratchpad/voisins.sh en tâche de fond : 424 bancs voisins (scratchpad/voisins.txt : hors module lisant planspiel1215, gardes docs/schalter / manifest / fichenIndex, zeit) sur la branche et sur h86 (worktree scratchpad/h86), UTC+Berlin ; résultat scratchpad/voisins.out (« nouveaux » = rouges de la branche absents de h86). Worktree principal propre.
+Tâche de fond : planspiel1215 + c2-szenarien-ausfall-fenster-1222, UTC puis Berlin → scratchpad/m2-UTC.log, m2-Berlin.log. Worktree principal propre, branche c2/planspiel-versuche-ausfall-1222.
 
 ## 5. PROCHAINES ÉTAPES
-1. lire voisins.out, corriger tout rouge nouveau ; 2. `python3 docs/plan-1217/controle/lot_fini.py c2/planspiel-versuche-wenn-1222 <sha11> C2-PS-KONZEPT-T5 C2` ; 3. ligne PRETS.md ; 4. message COORD2.
+1. résultat suite ; 2. capture Chromium : versuche-cap.mjs adapté (Probe Selbst/Vertretung einsatzleiter → Wenn? → « Jemand fällt aus » → une personne ; avec fix:szenarien_ausfall_fenster_1222 AN) ; 3. voisins (scratchpad/voisins.sh, base = T5 8e71608d5a + fix KONZEPT) ; 4. lot_fini c2/planspiel-versuche-ausfall-1222, PRETS, message COORD2.
 
 ## 6. RESTE
-Voisins, lot_fini, PRETS, message COORD2.
+Mission 2 : suite complète, capture Chromium, voisins, livraison. Réponse de COORD2 sur le choix des liens (si autre lien voulu : à refaire).
 
 ## 7. COMMENT REPRENDRE
-- `git fetch origin c2/planspiel-versuche-wenn-1222 && git checkout c2/planspiel-versuche-wenn-1222` (poussée, tête 8e71608d5a6).
+- `git fetch origin c2/planspiel-versuche-wenn-1222 && git checkout c2/planspiel-versuche-wenn-1222` (T5, tête 8e71608d5a6) ; mission 2 : `git checkout c2/planspiel-versuche-ausfall-1222` (tête d0fd4457997).
 - Pièges : steuerung.js et appDaten.jsx sont épinglés à l'octet (ne faire que des fragments ajoutés, et les ajouter aux listes des bancs) ; spaet.js = 7 lignes (flux-lesen ⑤) ; pas de jsdom dans le dépôt (banc T5 = faux DOM) ; un seul vitest lourd à la fois.
 - Conception : host/einstellen/versuchMelden1222.js (registre sans import, no-op sans abonné), appelé à la fin de probeMachen (host/einstellen/steuerung.js) ; host/versucheWenn1222.js : clé, `versucheAnlegen(app)` pose `app.versucheWenn` (non énumérable), garde les brouillons (Probe réussie), relit `lesenWasWaere` avec `versuche`, enveloppe `app.wennSim.montieren` pour monter le bloc « Deine Proben aus Einstellen » au-dessus de la simulation, et marque la ville par `PL.karte.probeZeilen`. spaet.js ligne 6 : `machbarkeitAnlegen(versucheAnlegen(wennSimAnlegen(app0)))`, 7 lignes (banc flux-lesen ⑤).
 - Bancs : `npx vitest run src/modules/planspiel1215` ; générés : `node scripts/planspiel-1215/app-bauen.mjs src/modules/planspiel1215/host/planspiel.gen.js`, `node scripts/planspiel-1218/katalog1217-bauen.mjs`.
@@ -533,7 +553,7 @@ Dernière mise à jour : 22.12.2026 04:36Z (toutes les 10 min, et à chaque PRÊ
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-VITESSE.md -->
-# État C2-VITESSE — 22.12.2026 04:38Z UTC
+# État C2-VITESSE — 22.12.2026 04:51Z UTC
 
 ## 1. Identité / mission
 - **Nom** : C2-VITESSE, fenêtre fille de COORD2 (session COORD2 `session_013TyqLHrk3FbtwnUwvU93ET`).
@@ -565,7 +585,7 @@ Dernière mise à jour : 22.12.2026 04:36Z (toutes les 10 min, et à chaque PRÊ
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-04:38Z UTC — **en cours : P6 serveur `perf:autopilot_heute_1221`** (netz_automatik_heute 329 → 174 ms au banc, même octet). Banc PGlite en cours.
+04:51Z UTC — **P6 livré** (`perf:autopilot_heute_1221`, netz_automatik_heute 329 → 174 ms au banc, même octet, CONTROLE-OK e615c83b5e1). Prochain : zwilling_regler_lesen.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -584,20 +604,16 @@ Dernière mise à jour : 22.12.2026 04:36Z (toutes les 10 min, et à chaque PRÊ
   - Garde fermeture vite.config (R9) verte.
   - Essai : Lage avec cache 3,5 → 3,05 s (médianes).
 
+- **P6** c2/vitesse-p6-1221 @ e615c83b5e1 (base h87), CONTROLE-OK, PRÊT 04:51Z. Migration 20261222120000 + inverse. netz_automatik_heute 329 → 174 ms, même sha.
+
 ## 4. En ce moment
-- **P6**, branche locale `c2/vitesse-p6-1221` (base h87 88d03b4bd2), worktree `/home/user/josan-app`, **NON COMMIS** :
-  - Migration `supabase/migrations/20261222120000_perf_autopilot_heute_1221.sql` et son inverse `supabase/rollback/…_inverse.sql`.
-    - Cause : `netz_autopilot_heute` appelle `netz_motor_stufe` dans un `cross join lateral (select … s)` que Postgres aplatit, si bien que l'appel est recopié 4 à 5 fois par ligne.
-    - Correctif : `offset 0` aux deux endroits, sous la clé (branche AN) ; AUS = le corps de 20261215121500 à l'octet.
-  - Test `src/__tests__/c2-vitesse-1221/autopilot-heute-1221-pglite.test.js` en cours (UTC, journal `p6-utc.log` dans le scratchpad).
-  - Fiche `docs/schalter/perf-autopilot-heute-1221.md`, entrée ETAT-CIBLE, ligne NACH de vertretung-pglite, fichenIndex et schalterManifest régénérés.
-  - `gross.mjs` corrigé pour h85+ : les lignes du moteur prennent les pas de jumeau_katalog_1216.
-- Coque d'App : analyse envoyée à COORD2 vers 04:30Z ; décision du Chef attendue.
+- Rien de non commis dans /home/user/josan-app (branche c2/vitesse-p6-1221 poussée, ls-remote = local).
+- Je commence l'analyse de `zwilling_regler_lesen` (dernière définition dans 20261217200000_fix_profile_sicht.sql) au banc PGlite.
+- Coque d'App : décision du Chef attendue (analyse envoyée vers 04:30Z).
 
 ## 5. Prochaines étapes
-1. P6 : test vert en UTC et en Berlin, voisins (bancs netz_automatik / autopilot), générés --pruefen, commit, push, lot_fini, PRÊT, message.
-2. zwilling_regler_lesen (≈ 329 ms en prod, 104 ms au banc) : même méthode.
-3. Coque d'App : selon la décision du Chef.
+1. zwilling_regler_lesen : profil au banc (zeit.mjs --sql), trouver la sous-requête chère, correctif sous clé `perf:…_1221`, même octet.
+2. Coque d'App : selon la décision du Chef.
 
 ## 6. Reste
 - P5, P6.

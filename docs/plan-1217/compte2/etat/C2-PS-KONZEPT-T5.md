@@ -4,9 +4,11 @@
 - Nom : C2-PS-KONZEPT-T5, fille de COORD2 (session_013TyqLHrk3FbtwnUwvU93ET). Ma session : session_013TyqLFqSMU5tqpZSYxjHB2.
 - Mission (COORD2, texte complet résumé fidèlement) : trou T5 de compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md — les brouillons (versuche) du tiroir « Einstellen » ne passent jamais à « Wenn? ». Les faire passer au lecteur wasWaere et à la simulation planspiel:wenn_simulation_1221 (en prod, AN) ; résultat dans le tiroir ET sur la ville. Paquet derrière `planspiel:konzept_versuche_wenn_1222` AUS, fiche docs/schalter/planspiel-konzept-versuche-wenn-1222.md avec « Empfehlung: an ». Accesseurs non énumérables dans host/spaet.js (ligne 6, ordre existant gardé). Aucune écriture. AUS identique à l'octet. T7 (wennSimulation1221.js) = C2-KONZEPT : coordination par send_message. Pas de <select>, pas de px sauf 1px, dates TT.MM.JJJJ, « nicht gelesen ». Branche c2/planspiel-versuche-wenn-1222 ; jamais add -A/stash/--no-verify/force-push/PR ; commits -c user.name=COMPTE2 -c user.email=compte2@bus. Régénérer planspiel.gen.js, katalog1217, zwilling-fichen-index, messung-schalter-manifest (--pruefen 0). Bancs : vitest planspiel1215 vert, voisins UTC+Berlin sans rouge nouveau, app montée AN/AUS, capture Chromium de la ville AN. Livraison : lot_fini.py → CONTROLE-OK, ligne PRETS.md, message COORD2.
 - Base : prod h86 a638160e5b (reprise/c2-hotfix-h86-1221).
+- MISSION 2 (COORD2, 22.12 ~04:48Z, texte) : « T5 8e71608d5a entre dans h89 et je l'allume. Prochaine mission, pour lever ta limite : la simulation P1 (Ausfall) doit prendre en entrée les brouillons d'Einstellen. Exemple : si je règle un niveau d'autonomie, une règle de remplacement ou une Frist, alors « Jemand fällt aus » calcule avec ce réglage, et montre AVANT/APRÈS. Mêmes règles qu'avant : clé AUS, aucune écriture, preuves. Attention : KONZEPT corrige justement le calcul de P1 (c2/planspiel-wenn-mb-fix-1222 @ 86877845bb, segment ungültig, clé fix:szenarien_ausfall_fenster_1222). Fusionne-la d'abord dans ta base et coordonne-toi avec elle. État toutes les 10 min. »
+- Base mission 2 : c2/planspiel-versuche-ausfall-1222 = T5 8e71608d5a + merge c2/planspiel-wenn-mb-fix-1222 86877845bb (f7fde009e47).
 
 ## 2. STATUT
-PRÊT — 22.12.2026 04:53Z UTC — c2/planspiel-versuche-wenn-1222 @ 8e71608d5a (CONTROLE-OK, ligne PRETS.md, COORD2 prévenu)
+en cours — 22.12.2026 04:54Z UTC — T5 PRÊT (8e71608d5a, entre dans h89) ; MISSION 2 codée, c2/planspiel-versuche-ausfall-1222 @ d0fd4457997 poussée, banc 21/21 UTC+Berlin, suite complète en cours
 
 ## 3. PASSÉ
 - Lu les 4 documents ; carte du code faite : lesenWasWaere accepte déjà quellen.versuche ; appDaten.jsx:60 ne les passe jamais ; le tiroir Einstellen = composant React host/einstellen/Einstellen.jsx, Probe = probeMachen (steuerung.js).
@@ -22,17 +24,20 @@ PRÊT — 22.12.2026 04:53Z UTC — c2/planspiel-versuche-wenn-1222 @ 8e71608d5a
 - lot_fini.py → CONTROLE-OK 8e71608d5a (3 commits). Ligne PRETS.md écrite.
 - Générés : fichenIndex.json, schalterManifest.json (--pruefen 0) ; katalog1217 inchangé.
 
+- MISSION 2 : constat vérifié dans le code — le moteur de « Jemand fällt aus » (v2/resilienz/fragilitaet.js#entfernen) n'a AUCUN réglage d'Einstellen en entrée (besoins, ressources, plan, ohne, geschuetzt) : Schichten et Ersatz identiques avec ou sans brouillon → DIT dans le bloc, pas inventé. AVANT → APRÈS sur la SUITE de l'Ausfall, par le calcul O4 : Selbstständigkeit globale/Planung (« Was der Zwilling bei den M Schichten ohne Ersatz tut »), Vertretung de einsatzleiter/teamleiter (profils marqués par P1 : « Wer die Meldung bekommt »), Frist abwesenheit_tag / plan_bestaetigt ; le reste « Wirkt nicht auf diesen Ausfall ». COORD2 et C2-KONZEPT prévenus (plan envoyé, pas de réponse encore). Aucun fichier de KONZEPT/P1 modifié.
+  Fichiers : host/versucheAusfall1222.js (clé planspiel:konzept_versuche_ausfall_1222, pur + montage SOUS le conteneur P1, suit wennSim.merk par clic), host/versucheAusfallRechnen1222.js (import() : appStand + modell wocheLesen/ausfall, = P1), spaet.js l.6 `machbarkeitAnlegen(ausfallAnlegen(versucheAnlegen(wennSimAnlegen(app0))))`, fiche docs/schalter/planspiel-konzept-versuche-ausfall-1222.md, banc host/__tests__/versuche-ausfall-1222.test.js 21/21 (avec T5) UTC+Berlin.
+
 ## 4. EN CE MOMENT
-Rien ne tourne (hors la boucle qui pousse cet état). Worktree principal propre. Attente de COORD2 (pose / suite).
+Tâche de fond : planspiel1215 + c2-szenarien-ausfall-fenster-1222, UTC puis Berlin → scratchpad/m2-UTC.log, m2-Berlin.log. Worktree principal propre, branche c2/planspiel-versuche-ausfall-1222.
 
 ## 5. PROCHAINES ÉTAPES
-Attendre COORD2 : si une nouvelle base sort avant la pose, fusionner la prod sur la branche, régénérer (app-bauen, katalog1217, fichen-index, schalter-manifest --pruefen 0), relancer planspiel1215 + voisins, relancer lot_fini avec le nouveau sha.
+1. résultat suite ; 2. capture Chromium : versuche-cap.mjs adapté (Probe Selbst/Vertretung einsatzleiter → Wenn? → « Jemand fällt aus » → une personne ; avec fix:szenarien_ausfall_fenster_1222 AN) ; 3. voisins (scratchpad/voisins.sh, base = T5 8e71608d5a + fix KONZEPT) ; 4. lot_fini c2/planspiel-versuche-ausfall-1222, PRETS, message COORD2.
 
 ## 6. RESTE
-Rien pour T5. Option non demandée : faire entrer un brouillon de Vertretung dans la simulation P1 (« Jemand fällt aus »), si COORD2 le veut — demanderait de toucher wennSimulation1221.js (C2-KONZEPT, T7).
+Mission 2 : suite complète, capture Chromium, voisins, livraison. Réponse de COORD2 sur le choix des liens (si autre lien voulu : à refaire).
 
 ## 7. COMMENT REPRENDRE
-- `git fetch origin c2/planspiel-versuche-wenn-1222 && git checkout c2/planspiel-versuche-wenn-1222` (poussée, tête 8e71608d5a6).
+- `git fetch origin c2/planspiel-versuche-wenn-1222 && git checkout c2/planspiel-versuche-wenn-1222` (T5, tête 8e71608d5a6) ; mission 2 : `git checkout c2/planspiel-versuche-ausfall-1222` (tête d0fd4457997).
 - Pièges : steuerung.js et appDaten.jsx sont épinglés à l'octet (ne faire que des fragments ajoutés, et les ajouter aux listes des bancs) ; spaet.js = 7 lignes (flux-lesen ⑤) ; pas de jsdom dans le dépôt (banc T5 = faux DOM) ; un seul vitest lourd à la fois.
 - Conception : host/einstellen/versuchMelden1222.js (registre sans import, no-op sans abonné), appelé à la fin de probeMachen (host/einstellen/steuerung.js) ; host/versucheWenn1222.js : clé, `versucheAnlegen(app)` pose `app.versucheWenn` (non énumérable), garde les brouillons (Probe réussie), relit `lesenWasWaere` avec `versuche`, enveloppe `app.wennSim.montieren` pour monter le bloc « Deine Proben aus Einstellen » au-dessus de la simulation, et marque la ville par `PL.karte.probeZeilen`. spaet.js ligne 6 : `machbarkeitAnlegen(versucheAnlegen(wennSimAnlegen(app0)))`, 7 lignes (banc flux-lesen ⑤).
 - Bancs : `npx vitest run src/modules/planspiel1215` ; générés : `node scripts/planspiel-1215/app-bauen.mjs src/modules/planspiel1215/host/planspiel.gen.js`, `node scripts/planspiel-1218/katalog1217-bauen.mjs`.
