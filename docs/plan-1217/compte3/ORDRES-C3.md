@@ -1178,3 +1178,25 @@ Clé AN : planspiel:konzept_engagement_1221.
 h79 en prod 44d024c73d (index-7vpqFkba.js, staging/prod smoke 4/4, chk 0). FLUX-SINN 09436a3ba3 (« Was gerade im Betrieb läuft » lu dans event_log), NEU-UNTEN point 1 ea8c2bea5d (Lage téléphone : Kette der Stunde d'abord), ROUGES p1 7be99f948f (84 rouges corrigés ; bank-wache-revue reste supprimé, P5), SQL-EING P1 78cfa51944 + P2 921d8fb402. spaet.js : flussAnlegen de SINN + enveloppe engagement. Diagnose : préfixes « planspiel. » et « josan:v2: » admis ; gardes d'ordre des migrations proposées (pilot-passage ⑥, sicht-baustelle ⑤) retirées. Bancs 1059 fichiers : 7 rouges (prod 12), nouveaux corrigés sauf compteur pilot-1218 connu.
 SQL prod (staging d'abord) : 20261221900000_planspiel_eingestellt_real.sql (greffe eing:1) ; nur-produktion/20261221_draehte_ja_23.sql → 23 Drähte « ja ».
 Clés AN : planspiel:eingestellt_real_1221 (Frist 2, global 4 vérifiés), fix:planspiel_flux_sinn_1221, css:v2_lage_ordre_mobil_1221.
+
+## n°181 — COORD2 21.12 23:15Z
+h80 en prod 042658976e (index-Dk15b4IJ.js, staging/prod smoke 4/4, chk 0). NEU-UNTEN point 2 9b512c2f2d (tout ce qu'une clé ajoute passe en bas de chaque page), PSE P2 cf91a03953 (« Entscheiden und ausführen » sous chaque Einsatzzusage), ROUGES p2 bf576d8be3, p3 207482e1c1, p7 870c342466, p8 ac1b725d85. spaet.js : engagementAnlegen = entscheidungAnlegen(engagement0(app)) par-dessus SINN. Bancs 1097 fichiers : 7 rouges (prod 26) ; seul écart = fn-assistent (course de fichier temporaire, vert seul) + compteur pilot-1218 connu.
+Migration 20261221090000_klassen_nachtrag_1219.sql posée staging puis prod (2 tables classées « betrieb »).
+Clés AN : css:neu_unten_1221, planspiel:konzept_entscheidung_1221.
+
+## n°182 — COORD2 21.12 23:47Z
+h81 en prod 36289ec230 (index-V9OtYQCk.js, staging/prod smoke 4/4, chk 0). Machbarkeit P2 60ef9d4807 (onglet Baustellen + fiche, calcul de wochePruefen), Seit-Blick echt d93ac386a0. spaet.js : machbarkeitAnlegen(wennSimAnlegen(app0)). Bancs 1099 fichiers : 6 rouges (prod 7), seule ligne nouvelle = compteur pilot-1218 connu.
+Clés AN : planspiel:machbarkeit_1221, fix:planspiel_seit_blick_echt_1221.
+Fenêtres ouvertes : C2-ROUGES-URGENT, C2-VITESSE, C2-NICHT-GELESEN, C2-GARDES-RETRAIT-4, C2-PS-KONZEPT-ENTSCHEIDUNG-2 ; ordre permanent rouges dans EXIGENCES-CHEF-1221.md.
+
+## n°183 — COORD2 22.12 00:25Z
+h82 en prod e11eeda2b2 (index-CmzFCCl0.js, staging/prod smoke 4/4, chk 0). KRISE P2b 4e7ea572e9 (choisir un plan, écran de 16:40, chronique, dossier réel), P3b 473b3566f6 (jumeau inversé, ch. 8), P4b 8d380074fd (nouveau chantier, variantes A/B, aucun montant) ; ROUGES p6 3eeeb70e54 (contient p5) ; URGENT p1 58a886139b (catalogue des Abläufe, ablaeufe-v2-1216 vert). aus-octet-global reste supprimé (GARDES). Planspiel 2253/2253 vert. Bancs 1112 fichiers : 7 rouges (prod 15) ; nouveaux = pruefen et seiten-1221-chromium, verts seuls (charge mémoire), + compteur pilot-1218.
+Clés AN : planspiel:konzept_krise_1640_1221, planspiel:konzept_inverse_1221, planspiel:konzept_neu_ab_1221.
+
+## n°184 — COORD2 22.12 01:05Z
+h83 en prod d42f558fd4 (aucun fichier d'app : même bundle index-CmzFCCl0.js ; staging relancé après un dépassement de délai, puis prod ; smoke 4/4 ×2, chk 0). ROUGES-URGENT p2 c8587e6ebb (selbst-lesen-ecran-1219 vert), p3 225ea922fd (n301 ④ : portail quellenUnten inscrit), p4 a2f79f6c26 (copies de base des bancs dans tmp/banc-basis, plus de course en parallèle). Bancs 1121 fichiers : 5 rouges (prod 9) — 3 gardes de paie (→ GARDES-RETRAIT-4), lage-seite-1221 et hf-lesbar chromium verts seuls (charge mémoire).
+
+## n°185 — COORD2 22.12 01:42Z
+h84 en prod 9be3292e52 (index-DLA9c2OR.js, staging/prod smoke 4/4, chk 0). ROUGES p9 3f881aff5f (16 « schirm » en allemand sous clé), p10 a510ab5350 (4 rouges hors listes) ; VITESSE p1 7b2c4adecf + correction COORD2 (zwilling_katalog_satz_1221 suit fix:autonomie_ohne_deckel_1221 ; serverRechte lignes). Catalogue 1217 régénéré ; vertretung-pglite : liste NACH unie (478). Planspiel 2258/2258.
+Migration 20261222100000_perf_zwilling_satz_1221.sql posée staging puis prod. Contrôle prod : 1535 lignes, 0 écart grenze/bereich/netz ; sorties AN = AUS (md5) ; zwilling_selbststaendigkeit_lesen 1538 → 123 ms, zwilling_autonomie_einheitlich 528 → 184 ms.
+Clés AN : perf:zwilling_satz_1221, fix:planspiel_schirm_deutsch_1221.

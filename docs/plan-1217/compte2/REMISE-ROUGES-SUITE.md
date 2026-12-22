@@ -13,7 +13,7 @@
 | p7 | c2/rouges-suite-p7-1221 @870c342466 | vraies fautes de code (UniversBild, sammler, passage1220, unterkunftStorno, ARCHITEKTUR §1b) |
 | p8 | c2/rouges-suite-p8-1221 @ac1b725d85 | rundgang.gen.json en allemand (FAELLE_DE), écran inchangé |
 
-## PAS ENCORE POUSSÉS (worktrees du scratchpad, à reprendre)
+## p5 et p6 : POUSSÉS ET PRÊTS (22.12) — p5 034b160114, p6 3eeeb70e54 (contient p5)
 - **p5** `c2/rouges-suite-p5-1221` (local, tête 7a57c2ce0a) : catalogues Abläufe (passage1220 hors Ablauf), vernetzung + echtzeit-karte lisent la paie
   (I154j défait, src/lib/echtzeitKarte.js refait), i157d, t4, c2-fichen, allumer, post-pose et zahlen-1215 sans bouchon, tutorial (mémo),
   urgence-2210 (délai 60 s), r2-kreuz (+clé mz_rechte), aus-octet-global (base = prod du bus), fn-assistent. Contrôle des voisins (518) en cours.
@@ -27,3 +27,14 @@
 - Rouges Berlin seulement (à revérifier) : sicht-ma-hors-v2.chromium, lauf4/waechter-bank-parameter-an-toren, qcm-los-r2/c8-kaskade-im-gate-sweep, v2/anschluss/registre-1217.
 - gate-sweep.mjs : démontage couplé au relevé LAUF 4 (liens.test l.165 istPaie) → GARDES-RETRAIT-2.
 - Famille garde (≈15 bancs) : NON touchée, à GARDES-RETRAIT-2 (liste envoyée).
+
+## 22.12 ~00:20Z — suite (fenêtre suivante)
+- COORD2 (22:39Z) : p1 EN PROD (h79) ; p2, p3 (+migration), p7, p8 en pose h80.
+- À FAIRE (décision COORD2) : traduire les 16 textes « schirm » français d'ablaeufeKatalog1217.gen.json sous une clé fix AUS + fiche
+  docs/schalter (COORD2 l'allumera). Piste : katalog1217-bauen.mjs ajoute un champ allemand (table FR→DE dans le script) ; le lecteur
+  (src/modules/planspiel1215/lesen/katalog1217.js / ablaeufe.js, qui alimente planspiel.gen.js) prend le champ allemand si la clé est AN ;
+  le détecteur francais-sichtbar lit le JSON entier → mettre l'allemand dans `schirm` et l'ancien texte dans `schirmAlt` seulement si la
+  clé AUS doit rendre l'octet d'hier (à vérifier avec le banc AUS = octet du lecteur). Base : prod h79.
+- Recoupements avec GARDES-RETRAIT-2 (sa session est inactive) : bank-wache-revue-1219 (p1, en prod) est SUPPRIMÉ par gardes-retrait-p5 → la
+  suppression l'emporte ; interaktion.invalidation-clefs (p2) et factice-erreichbar (p3) : même correction des deux côtés → garder la sienne.
+- gate-sweep.mjs → C2-GARDES-RETRAIT-3.

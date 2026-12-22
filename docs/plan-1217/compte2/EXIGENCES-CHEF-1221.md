@@ -14,3 +14,6 @@ Répartition (COORD2) : C2-PLANSPIEL-KONZEPT-ABDECKUNG (Wenn? qui simule, Machba
 
 ## 21.12 20:06Z — RÈGLE PERMANENTE DU CHEF : ce qu'ajoutent les clés va EN BAS DE PAGE
 « Toutes les informations données par toutes les clés allumées doivent être en bas de page, pour que ça n'encombre pas ce qui était déjà là. » Sur TOUTES les pages : le contenu d'origine reste en haut ; tout bloc ajouté par une clé va en fin de page. Toute nouvelle fenêtre et tout nouveau lot respecte cette règle. La Lage commence par la Kette der Stunde, AUSSI sur téléphone. (Lot : C2-NEU-UNTEN, clé css:neu_unten_1221.)
+
+## ORDRE PERMANENT (21.12, 23:20Z) — rouges
+« Tous les rouges qui sont trouvés doivent être urgemment corrigés. » Chaque rouge trouvé (banc de pose, relevé complet, voisins) est corrigé sans attendre, jamais en affaiblissant un test. Fenêtres : C2-ROUGES-URGENT (rouges des bancs de pose), C2-ROUGES-SUITE (relevé complet + reste), C2-GARDES-RETRAIT-4 (gardes de paie).
