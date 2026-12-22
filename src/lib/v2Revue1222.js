@@ -26,7 +26,19 @@ let cache = {}, bis = 0;
 const an = (k) => { const n = Date.now(); if (!(n < bis)) { cache = {}; bis = n + 1000; } if (!(k in cache)) { try { cache[k] = schalterAn(k) === true; } catch { cache[k] = false; } } return cache[k]; };
 export function _v2RevueZuruecksetzen() { bis = 0; }
 
-export const v2RevueCss = () => (an(V2_LESBAR) ? LESBAR_REGELN.join("\n") : "");
+//  R2 css:v2_ueberschriften_1222 (majuscules) : les sur-titres des pages V2 (bureau, hors Planspiel) écrits comme ils sont, plus de
+//  text-transform: uppercase. Relevé vraie app 390/1440 (Lage, Wochenplan, Zwilling-Steuerung, Mein Zwilling, Datencenter).
+export const V2_UEBERSCHRIFTEN = "css:v2_ueberschriften_1222";
+export const UEBERSCHRIFTEN_SEL = Object.freeze([".v2e-ueber", ".zpl-auge", ".zls-fp-auge", ".zcp-trend>span", ".zp-marke", ".zq7-ueber", ".zp-erst small",
+  ".jd-dim", ".jd-kopf", ".jd-kopf b", ".lage-dossier-wort", ".geld-banner.reihe>b", ".apk-marke", ".wm-today", ".wm-span", ".wm-slot-t", ".zsw-marke",
+  ".zr-ue-kopf span", ".v2l-gruppe h4", ".v2l-zahl", ".v2e th", ".v2e h4", ".v2mz-titel", ".zvh-ueber", ".zvh-avs-ueber", ".lage-h"]);
+// « html:root body » : passe devant les règles d'origine (dont .tb-modul[data-design] … th) sans !important ; Planspiel exclu.
+export const UEBERSCHRIFTEN_REGELN = Object.freeze([
+  `html:root body :is(${UEBERSCHRIFTEN_SEL.join(",")}):not([data-anker="planspiel-1215"] *){text-transform:none;letter-spacing:normal}`,
+  "html:root body .zrg-panel:has(.zpl) .zrg-kopf h2::before{text-transform:none;letter-spacing:normal}",
+]);
+
+export const v2RevueCss = () => [...(an(V2_LESBAR) ? LESBAR_REGELN : []), ...(an(V2_UEBERSCHRIFTEN) ? UEBERSCHRIFTEN_REGELN : [])].join("\n");
 
 /** Pose (ou retire) la feuille dans <head>. Sans clé : aucun nœud. */
 export function v2RevueMelden(doc = typeof document !== "undefined" ? document : null) {

@@ -8,10 +8,11 @@ import { describe, it, expect, afterEach } from "vitest";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { schalterLeserSetzen } from "../schalterKarte.js";
-import { V2_LESBAR, LESBAR_REGELN, v2RevueCss, v2RevueMelden, _v2RevueZuruecksetzen } from "../v2Revue1222.js";
+import { V2_LESBAR, LESBAR_REGELN, V2_UEBERSCHRIFTEN, UEBERSCHRIFTEN_REGELN, v2RevueCss, v2RevueMelden, _v2RevueZuruecksetzen } from "../v2Revue1222.js";
+import { TITEL_V2, TITEL_V2_MA, TITEL_V2_REVUE, normalTitel, _titelRevueZuruecksetzen } from "../titelV2_1222.js";
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../..");
-const setzen = (k) => { schalterLeserSetzen(() => k); _v2RevueZuruecksetzen(); };
+const setzen = (k) => { schalterLeserSetzen(() => k); _v2RevueZuruecksetzen(); _titelRevueZuruecksetzen(); };
 afterEach(() => setzen({}));
 const falsch = () => {
   const kinder = [];
@@ -47,6 +48,23 @@ describe("② AN", () => {
   });
   it("jetons et rem seulement ; aucun !important ; px hors 1px absents (hors requêtes de conteneur en rem)", () => {
     for (const r of LESBAR_REGELN) { expect(r).not.toMatch(/!important/); expect(r).not.toMatch(/(?<![\d.])(?!1px)\d+px/); expect(r).not.toMatch(/#[0-9a-f]{3,8}\b/i); }
+  });
+});
+
+describe("④ css:v2_ueberschriften_1222", () => {
+  it("chaque clé ne pose que ses règles ; les deux ensemble, dans l'ordre", () => {
+    setzen({ [V2_UEBERSCHRIFTEN]: "an" }); expect(v2RevueCss()).toBe(UEBERSCHRIFTEN_REGELN.join("\n"));
+    setzen({ [V2_LESBAR]: "an" }); expect(v2RevueCss()).toBe(LESBAR_REGELN.join("\n"));
+    setzen({ [V2_LESBAR]: "an", [V2_UEBERSCHRIFTEN]: "an" }); expect(v2RevueCss()).toBe([...LESBAR_REGELN, ...UEBERSCHRIFTEN_REGELN].join("\n"));
+  });
+  it("casse et interlettrage seulement ; Planspiel exclu ; aucun !important, aucun px", () => {
+    for (const r of UEBERSCHRIFTEN_REGELN) { expect(r.endsWith("{text-transform:none;letter-spacing:normal}")).toBe(true); expect(r).not.toMatch(/!important|\d+px/); expect(r.startsWith("html:root body ")).toBe(true); }
+    expect(UEBERSCHRIFTEN_REGELN[0]).toContain(':not([data-anker="planspiel-1215"] *)');
+  });
+  it("« PRÜFUNG » : AUS tel quel, AN « Prüfung » ; table disjointe des deux autres", () => {
+    setzen({}); expect(normalTitel("PRÜFUNG")).toBe("PRÜFUNG");
+    setzen({ [V2_UEBERSCHRIFTEN]: "an" }); expect(normalTitel("PRÜFUNG")).toBe("Prüfung");
+    for (const [k, v] of TITEL_V2_REVUE) { expect(v.toUpperCase()).toBe(k); expect(TITEL_V2.has(k) || TITEL_V2_MA.has(k)).toBe(false); }
   });
 });
 
