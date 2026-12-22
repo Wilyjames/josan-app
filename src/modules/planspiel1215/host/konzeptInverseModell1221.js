@@ -15,6 +15,7 @@
 import { zielEcht, strategieReal, datumText } from "../../v2/ansicht/inverse/reelWelt.js";
 import { wocheLesen, personenDerWoche, mitJahr, doppelt } from "../../v2/ansicht/szenarienEcht/modell.js";
 import { einzelpunkte } from "../../v2/resilienz/fragilitaet.js";
+import { werteEchtAn } from "../lesen/werteEcht1222.js";
 
 export const NICHT_GELESEN = "nicht gelesen";
 export const BAND = "Nur durchgespielt: nichts wird geändert, gebucht oder gesendet.";
@@ -58,7 +59,7 @@ export function zielSuchen(stand, { heute, mitStoerung = true, rolle = null, zie
 }
 
 /** 8.3 : les points uniques de rupture de la semaine lue. → { gelesen:false, grund } | { gelesen, zeilen[], geprueft, baustellen[] } */
-export function fragilitaet(stand, { heute, profil = null, selbst = null, rechnen = einzelpunkte, woche = wocheLesen } = {}) {
+export function fragilitaet(stand, { heute, profil = null, selbst = null, rechnen = einzelpunkte, woche = wocheLesen, echt = werteEchtAn } = {}) {
   let w;
   try { w = woche(stand, { heute, profil, selbst }); } catch { w = null; }
   if (!w || !w.gelesen) return { gelesen: false, grund: `${NICHT_GELESEN}: der Wochenplan ist nicht geladen.` };
@@ -66,8 +67,11 @@ export function fragilitaet(stand, { heute, profil = null, selbst = null, rechne
   const personen = personenDerWoche(w).slice(0, MAX_PERSONEN);
   if (!personen.length) return { gelesen: true, zeilen: [], geprueft: 0, baustellen: [], text: "Niemand ist diese Woche eingeteilt: nichts zu prüfen." };
   const bedarf = new Map(liste(e.bedarfe).map((b) => [b.engagementId, b]));
+  //  fix:planspiel_werte_echt_1222 AN (recette 60, D10) : les affectations de la semaine d'avant, lues sans leur besoin, ne partent plus
+  //  comme Schichten au moteur (il levait) ; elles restent « occupées » (repos), comme dans « Jemand fällt aus ». AUS : l'appel d'hier.
+  const plan = echt() ? { zuteilungen: liste(e.zuteilungen).filter((x) => x && bedarf.has(x.engagementId)), belegt: liste(e.zuteilungen).filter((x) => x && !bedarf.has(x.engagementId)) } : { zuteilungen: e.zuteilungen };
   let r;
-  try { r = rechnen({ bedarfe: e.bedarfe, ressourcen: e.ressourcen, quellen: e.quellen }, { zuteilungen: e.zuteilungen }, { kritisch: personen.map((p) => p.schluessel) }); }
+  try { r = rechnen({ bedarfe: e.bedarfe, ressourcen: e.ressourcen, quellen: e.quellen }, plan, { kritisch: personen.map((p) => p.schluessel) }); }
   catch {   // le moteur refuse un plan qui porte déjà une double affectation : on le DIT, avec les personnes (règle des noms), rien n'est calculé à sa place
     let d; try { d = doppelt(w); } catch { d = []; }
     return { gelesen: true, zeilen: [], geprueft: personen.length, baustellen: [], doppelt: d,
