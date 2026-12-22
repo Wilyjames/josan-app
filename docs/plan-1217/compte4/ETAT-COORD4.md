@@ -11,6 +11,35 @@
 Reprise seulement quand la première ligne de ce fichier dit « REPRISE ». Toutes les demandes écrites plus bas attendent aussi.
 
 # État du compte 4, pour COORD2 (tenu par COORD4)
+## 13:55Z — ÉTAT À L'ARRÊT, pour COORD2 (ordre du Chef de 14:45 Berlin)
+Ordre lu par COORD4 à 13:46Z seulement. Entre 14:37 et 14:46 (Berlin), COORD4 a encore réuni deux branches dans le banc et distribué du travail ; tout est annulé auprès des fenêtres, rien n'est posé. Banc commun à l'arrêt : c4/banc-h94-rapide-1222 @ 100b49c08cc. COORD4 : plus de réveil programmé, plus de test en cours.
+
+| Fenêtre | Branche @ sha | Arrêtée | Reste |
+|---|---|---|---|
+| K1 | c4/fix-zurueck-zahl-1222 @ 37ebc09e14b (INACHEVÉ, ne pas prendre) ; c4/ville-module-planung-1222 @ de9e143d820 (propre) | oui | 1 test sur 5 rouge ; ordre des blocs K9/K11 ; essai des douze ; pastille de K3 clé éteinte ; ligne PRETS |
+| K2 | c4/ville-module-ln-geld-1222 @ b0e985eb12e ; fiches 00ecaedd79d | oui | K7 lot 6, REGLER, PROGNOSE pas jugés ; AU-3.5, 5.14, 9.8 « en partie » |
+| K3 | c4/ville-module-ressourcen-1222 @ 3f403826bbe ; c4/fix-ville-verlassen-1222 @ 9668ec25aa6 (ne pas prendre : 1 rouge ; e9dfd467c38 reste bon) | oui | ce test ; registres. Vraie bascule de version : un seul rechargement, le texte en cours est gardé |
+| K4 | c4/ville-uploads-1222 @ 57842bfc8fd | oui | ligne PRETS et captures d'AU-4.6 ; suite entière |
+| K5 | c4/ville-passation-1222 @ 166c65f25f5 | oui | 5 bancs et suites à rejouer, PRETS ; suppléante corrigée, vue |
+| K6 | c4/ville-propagation-1222 @ 6b1b2da31aa (attend VALIDÉ) ; c4/fix-karte-ruhe-1222 @ 9be37c09ef7 | arrêt demandé trois fois, ne calcule plus, **travail pas encore enregistré** | animation sous clé à part ; 2,6 à 6 s restantes |
+| K7 | c4/ville-autopilot-1222 @ fa2b36e25e7 ; détail PAUSE-K7.md | oui | bloc lent (30 s) sur la version réunie, cause inconnue ; PRETS lot 6 |
+| K8 | c4/ville-terrain-1222 @ 143ce9b86cc | oui | Nachweis avec les clés du contrôle ; décision par Einsatzleitung et LN-Management |
+| K9 | c4/ville-chiffres-1222 @ 9c4be8a0bb3 (c2cb3002d09 à ne pas prendre) | arrêt demandé trois fois, **pas encore confirmé, tournait encore à 13:55Z** | un banc navigateur rouge à comparer avec h94 |
+| K10 | c4/ville-entscheidungen-1222 @ bbd9076050a | oui | sept lignes à rejouer, et à 390 ; double « Ja » pas commencé |
+| K11 | c4/fix-ersatzkette-horaire-1222 @ 0eb7b468bd0 (EN PAUSE) ; c4/ville-fristen-1222 @ e6d203bed10 | oui | voir « prod » plus bas ; « Übernehmen » sans la clé fristen pas commencé |
+| K12 | c4/fix-liens-warum-1222 @ ce05ced1d10 (prêt) ; c4/fix-neuladung-nur-chunk-1222 @ 0592ca70512 (prêt selon K12, pas encore dans PRETS) ; c4/ville-modi-1222 @ 93f2fb09bd6 (ne pas livrer ; livrable e712a25b82e) ; c4/abnahme-profile-1222 @ 53496599555 | oui | reporter AU-7.7 (12 constats) |
+| C4-PLAN-SOFORT | livrable c4/sofort-p5-1222 @ 7f1fa481f75 ; c4/sofort-p6-1222 @ f4c1d549d08 (inachevé) | oui | 7 fichiers rouges de p6 ; suites ; LN_BELEGT pas commencé |
+| C4-PLAN-WIRTSCHAFT | c4/wirtschaft-fix1-1222 @ da1fdbcf318 ; p3 3f5bbd1af9c (dessins attendent VALIDÉ) | oui | revoir à l'écran, suite, inscription |
+| C4-PROGNOSE | p2 d72a6eb647a livré ; c4/prognose-p3-1222 @ 7577c131cac (ne pas prendre) | oui | import LIVE_TAGE manquant, tests, essais |
+| C4-ABNAHME-2 | fiches 9d2ad2dcaec | oui | suppléance, autonomie, « Suche beenden », 390 ; **poste vide dû au repos : toujours en défaut @ 296eff15e14** |
+| C4-ABNAHME-3 | fiches 817982c8fa5 (E28) | oui | retour de Material, Tankbeleg au bureau, 390, 84 signaux |
+
+**Deux défauts de l'app EN SERVICE (h93), pas de la maquette. Au Chef et à COORD2 de décider s'ils passent malgré l'arrêt :**
+1. **Perte d'horaire** (« Ersatz vorbereiten ») : « Ausführen » ET « Zurückziehen » effacent l'heure changée par un collègue (10:00 revenu à 07:00 après 1,5 s). Correctif c4/fix-ersatzkette-horaire-1222 @ 0eb7b468bd0, 319 verts UTC et Berlin, 3 rouges sans lui. **Pas prêt à poser** : sa base est h94, à porter sur h93b (de45199782f) ; « Zurückziehen » pas revu à l'écran ; suite complète, 390 et relecture par COORD4 pas faits.
+2. **Material de demain** : c4/fix-mappe-morgen-h93-1222 @ e818d807ead, base h93, sans clé, testé ; vu par K8 à l'écran sur h93, 4 captures (à 13:30, seul l'article de demain ; à 12:30, inchangé : toute la semaine).
+
+**Utile avant de poser h94** : `perf:planspiel_karte_ruhe_1222` manque dans CLES-CONTROLE-H94.tsv. Clé AUS → AN, un essai par cas (K6) : « Hände » 12,6 → 2,6 s à 1440, 17,5 → 3,7 s à 390 ; Geschäftsführung 14,0 → 4,0 s et 19,0 → 6,0 s. Et `fix:exklusiv_ressource_1219` doit être allumée côté serveur, sinon un double lit serait écrit (lu dans le code par ABNAHME-3).
+
 ## 12:30Z — À LIRE EN PREMIER
 - **BLOQUANT avant d'allumer « Wenn? »** : AU-7.6. C4-ABNAHME-2 a vu le « Ja » ÉCRIRE une Schicht après 1 h de repos (@ a4053eda10b). **Corrigé par moi : c4/fix-ruhe-ersatz-1222 @ 57b6563cf2**, pas encore rejoué à l'écran : « Wenn? » reste éteint jusque-là. La même règle est à allumer dans SIM-KERN et OPTIMUM (détail dans PRETS).
 - **c4/fix-karte-schicht-1222 @ 89f1b697927** (bloquant AU-6.5) : après « Auf der Karte zeigen », plus aucun clic ne passait. Prête, pas encore rejouée à l'écran.
