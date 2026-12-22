@@ -39,7 +39,15 @@ ${PL} .pl-spiel{position:sticky!important;bottom:.75rem!important;grid-column:1/
 ${PL}:has(.pl-innen:not([hidden])){height:calc(100dvh - 2.5rem)}
 ${PL}:has(.pl-innen:not([hidden])) .p22-platz{display:none}
 .ps1215 .p22-fiche-platz:empty{display:none}
-.ps1215 .p22-fiche-platz{flex:none;max-height:45%;overflow:auto;padding:.75rem 1rem 0}
+.ps1215 .p22-fiche-platz{flex:none;padding:1rem 1rem .5rem}
+${PL} .pl-seite:has(.p22-fiche){display:block;overflow:auto;overscroll-behavior:contain}
+${PL} .pl-seite:has(.p22-fiche) :is(.pl-blatt,.pl-blatt-i){display:block;height:auto!important;max-height:none!important;overflow:visible!important}
+${PL} .pl-seite:has(.p22-fiche) .pl-blatt>.pl-blatt-k{display:none!important}
+.ps1215 .p22-fh{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}.ps1215 .p22-fh h2{display:flex;align-items:center;gap:.5rem;margin:0;font-size:1.25rem;line-height:1.25;font-weight:700}
+.ps1215 .p22-zu{flex:none;width:2.75rem;height:2.75rem;text-align:center!important;font-size:1.25rem!important;border-radius:.75rem;background:#13283A!important}
+.ps1215 .p22-mess{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.625rem 1rem}.ps1215 .p22-mess>div{display:flex;flex-direction:column}.ps1215 .p22-mess dt{color:var(--t2)}.ps1215 .p22-mess dd{font-size:1.125rem;font-weight:700}.ps1215 .p22 .rot{color:#FF9187}
+.ps1215 .p22-ewert b{font-size:1.125rem;margin-right:.375rem}
+.ps1215 .p22-urs li,.ps1215 .p22-urs button{display:flex;align-items:center;justify-content:space-between;gap:.75rem}.ps1215 .p22-urs li{border-bottom:1px solid var(--l);min-height:2.75rem}.ps1215 .p22-urs button{width:100%;min-height:2.75rem}.ps1215 .p22-urs button:hover span{color:var(--c)}.ps1215 .p22-urs small{display:block}
 
 .ps1215 .p22{container-type:inline-size;--g:#3DDC97;--a:#FFB547;--r:#FF6B5E;--c:#9FEAFF;--b:#7CC0FF;--gold:#FFD27A;--t:#F2F7FA;--t2:#B9CEDC;--t3:#8FA6B8;--l:#1D3549;--f:#0D1C28;
 display:flex;flex-direction:column;gap:.75rem;color:var(--t);font-family:var(--jf,inherit);font-size:.875rem;line-height:1.35;font-variant-numeric:tabular-nums}
@@ -136,7 +144,7 @@ display:flex;flex-direction:column;gap:.75rem;color:var(--t);font-family:var(--j
 .ps1215 .p22-bez li{display:flex;flex-wrap:wrap;gap:.25rem .625rem;padding:.5rem 0;border-bottom:1px solid var(--l)}.ps1215 .p22-bez span{color:var(--t2)}.ps1215 .p22-ziele li{padding:.375rem 0}
 .ps1215 .p22-fk{display:flex;flex-wrap:wrap;gap:.5rem}.ps1215 .p22-tu{min-height:2.75rem;padding:0 .875rem!important;border-radius:.75rem;background:#13283A!important;border:1px solid #25435A!important;font-weight:600}.ps1215 .p22-tu.haupt{background:#E9FBFF!important;color:#06141D!important}
 
-@container (max-width:70rem){.ps1215 .p22-karte:not(.schmal){padding-inline:.625rem;font-size:.8125rem}.ps1215 .p22-karte:not(.schmal) .p22-kreis ol{column-gap:1.125rem}.ps1215 .p22-karte:not(.schmal) .p22-g .p22-kn{margin:0;padding-inline:.375rem!important}.ps1215 .p22-karte:not(.schmal) .p22-kn>span{gap:.25rem}
+@container (max-width:70rem){.ps1215 .p22-karte:not(.schmal) .p22-kette .p22-ebene small{display:none}.ps1215 .p22-karte:not(.schmal){padding-inline:.625rem;font-size:.8125rem}.ps1215 .p22-karte:not(.schmal) .p22-kreis ol{column-gap:1.125rem}.ps1215 .p22-karte:not(.schmal) .p22-g .p22-kn{margin:0;padding-inline:.375rem!important}.ps1215 .p22-karte:not(.schmal) .p22-kn>span{gap:.25rem}
 .ps1215 .p22-karte:not(.schmal) .p22-e .p22-kn{padding:.375rem .5rem!important}.ps1215 .p22-karte:not(.schmal) .p22-e .p22-kn b{font-size:.9375rem}.ps1215 .p22-karte:not(.schmal) .p22-g .p22-kn b{font-size:1.125rem}.ps1215 .p22-karte:not(.schmal) .p22-prof{padding:0 .3125rem!important;font-size:.75rem!important}.ps1215 .p22-karte:not(.schmal) .p22-b .p22-kn{padding:.375rem!important}}
 
 /* schmal : la Kette der Stunde d'abord, en hauteur ; l'artère descend à gauche */

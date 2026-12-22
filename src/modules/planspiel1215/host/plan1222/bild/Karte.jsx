@@ -41,7 +41,7 @@ function Punkte({ punkte, k }) {
 }
 
 export default function Karte({ k, modell, zusatz, stand, kacheln = null }) {
-  const ref = useRef(null), { glieder, bedingungen, kreis } = modell, schmal = k.schmal;
+  const ref = useRef(null), { glieder, bedingungen, kreis } = modell, schmal = k.schmal, lies = (t) => (k.liest && t === NICHT ? "wird gelesen" : t);
   const orte = useOrte(ref, `${schmal}|${modell.P ? modell.P.id : ""}|${glieder.length}|${zusatz.punkte.length}`);
   const an = (id) => zusatz.punkte.filter((p) => p.an === id);
   const linien = k.linien, rel = useMemo(() => new Set(linien.flatMap((l) => [l.von, l.nach])), [linien]);
@@ -53,7 +53,7 @@ export default function Karte({ k, modell, zusatz, stand, kacheln = null }) {
       <h3 className="p22-ebene">Regelkreis<small>vergleicht, entscheidet, handelt</small></h3>
       <ol>{kreis.map((e) => <li key={e.id} className={`p22-e e-${e.id}${e.dazu ? " dazu" : ""}`}>
         <button type="button" data-ort={e.id} className={`p22-kn ${klasse(e.id, e.zustand)}`} aria-pressed={k.wahl === e.id} onClick={() => k.waehlen(e.id, e.ziel)}>
-          <span>{e.name}</span><b className={e.wert === NICHT ? "nix" : ""}>{e.wert}</b><small>{e.text}</small></button>
+          <span>{e.name}</span><b className={e.wert === NICHT ? "nix" : ""}>{lies(e.wert)}</b><small>{e.text}</small></button>
         {e.profile.length ? <Profile liste={e.profile} stand={stand} k={k} ort={e.id} /> : <span />}<Punkte punkte={an(e.id)} k={k} /></li>)}</ol>
     </section>
     <section className="p22-kette" aria-label="Die Kette der Stunde">
@@ -63,7 +63,7 @@ export default function Karte({ k, modell, zusatz, stand, kacheln = null }) {
         <button type="button" data-ort={g.id} className={`p22-kn ${klasse(g.id, g.zustand)}`} aria-pressed={k.wahl === g.id} onClick={() => k.waehlen(g.id)}
           aria-label={`${g.nr}. ${g.label}: ${wert(g.messung.ist, g.messung.einheit)}${g.messung.geschaetzt ? " (geschätzt)" : ""}${g.messung.soll != null ? `, Soll ${wert(g.messung.soll, g.messung.einheit)}` : ""}${g.verlustStunden ? `, ${std(g.verlustStunden)} gehen hier verloren` : ""}, ${zustandWort(g.zustand)}${g.engpass ? ", Engpass" : ""}`}>
           {g.engpass ? <em className="p22-eng">Engpass</em> : null}
-          <span><i>{g.nr}</i>{g.label}</span><b className={g.messung.ist == null ? "nix" : ""}>{wert(g.messung.ist, g.messung.einheit)}</b>
+          <span><i>{g.nr}</i>{g.label}</span><b className={g.messung.ist == null ? "nix" : ""}>{lies(wert(g.messung.ist, g.messung.einheit))}</b>
           <small>{g.messung.soll == null ? (g.nr === 1 ? "Start der Kette" : "ohne Soll") : `Soll ${wert(g.messung.soll, g.messung.einheit)}`}{g.messung.geschaetzt ? " · geschätzt" : ""}</small>
           <small className="p22-quelle" title={g.messung.istQuelle || undefined}>{g.messung.ist == null ? g.messung.nichtGelesen : `${g.messung.istQuelle}${uhr(g.messung.istZeit) ? ` · ${uhr(g.messung.istZeit)}` : ""}`}</small></button>
         <span className="p22-bahn" data-ort={`bahn${g.nr}`} aria-hidden="true" />
@@ -76,7 +76,7 @@ export default function Karte({ k, modell, zusatz, stand, kacheln = null }) {
       <ul>{bedingungen.map((b) => <li key={b.id} className="p22-b">
         <button type="button" data-ort={b.id} className={`p22-kn ${klasse(b.id, b.zustand)}`} aria-pressed={k.wahl === b.id} onClick={() => k.waehlen(b.id)}>
           <span><Lampe z={b.zustand} />{b.label}</span>
-          <b className={b.zustand == null ? "nix" : ""}>{b.zustand == null ? NICHT : b.stunden != null ? (b.stunden > 0 ? `${std(b.stunden)} blockiert` : "frei") : b.faelle != null ? (b.faelle ? `${b.faelle} ${b.faelle === 1 ? "Fall" : "Fälle"} offen` : "frei") : zustandWort(b.zustand)}</b></button>
+          <b className={b.zustand == null ? "nix" : ""}>{b.zustand == null ? lies(NICHT) : b.stunden != null ? (b.stunden > 0 ? `${std(b.stunden)} blockiert` : "frei") : b.faelle != null ? (b.faelle ? `${b.faelle} ${b.faelle === 1 ? "Fall" : "Fälle"} offen` : "frei") : zustandWort(b.zustand)}</b></button>
         <Profile liste={b.profile} stand={stand} k={k} ort={b.id} /><Punkte punkte={an(b.id)} k={k} /></li>)}</ul>
     </section>
   </div>;
@@ -90,7 +90,7 @@ function Zeichnung({ orte, modell, schmal, linien }) {
   const A = arterie({ zellen, fluss: modell.glieder.map((x) => x.fluss), q0, dicke, hoch: schmal, ende: q0 + quer * (schmal ? 0.95 : 0.98) });
   const oben = (id) => ({ x: orte[id].x + orte[id].w / 2, y: orte[id].y }), unten = (id) => ({ x: orte[id].x + orte[id].w / 2, y: orte[id].y + orte[id].h });
   const links = (id) => ({ x: orte[id].x, y: orte[id].y + orte[id].h / 2 }), rechts = (id) => ({ x: orte[id].x + orte[id].w, y: orte[id].y + orte[id].h / 2 });
-  const ebene = (id) => (/^bed\./.test(id) ? 2 : /^g\d$/.test(id) ? 1 : 0), fuss = (id) => (/^g\d$/.test(id) && A.voll ? { x: orte[id].x + orte[id].w / 2, y: A.rand[+id[1] - 1] + 4 } : unten(id));   // un maillon finit au bord de la voie
+  const ebene = (id) => (/^bed\./.test(id) ? 2 : /^g\d$/.test(id) ? 1 : 0), fuss = (id) => (/^g\d$/.test(id) && A.rand.length ? { x: orte[id].x + orte[id].w / 2, y: A.rand[+id[1] - 1] + 4 } : unten(id));   // un maillon finit au bord de la voie
   const W = [];   // la boucle et les conduites, en largeur seulement (au téléphone : l'ordre de lecture et les relations au toucher)
   if (!schmal) {
     const q = (v, n, art) => W.push({ key: `${v}-${n}`, art, d: `M${rechts(v).x + 2} ${rechts(v).y}L${links(n).x - 7} ${links(n).y}` });
@@ -105,7 +105,7 @@ function Zeichnung({ orte, modell, schmal, linien }) {
     const yb = Math.min(...modell.bedingungen.map((b) => orte[b.id].y)) - 20;
     modell.bedingungen.forEach((b) => { const p = oben(b.id); W.push({ key: b.id, art: `rohr z-${b.zustand || "nix"}`, d: `M${p.x} ${p.y - 1}L${p.x} ${yb}` }); });
     const xs = modell.bedingungen.map((b) => oben(b.id).x); W.push({ key: "barre", art: "rohr", d: `M${Math.min(...xs)} ${yb}L${Math.max(...xs)} ${yb}` });
-    [2, 3, 4].forEach((n) => { const b = orte[`bahn${n}`], li = b.x + b.w - 9; W.push({ key: `steig${n}`, art: "rohr steig", d: `M${li} ${yb}L${li} ${A.voll ? A.rand[n - 1] + 1 : b.y + b.h}` }); });
+    [2, 3, 4].forEach((n) => { const b = orte[`bahn${n}`], li = b.x + b.w - 9; W.push({ key: `steig${n}`, art: "rohr steig", d: `M${li} ${yb}L${li} ${A.rand[n - 1] + 1}` }); });
   }
   return <svg className="p22-svg" width={g.w} height={g.h} viewBox={`0 0 ${g.w} ${g.h}`} aria-hidden="true" focusable="false">
     <defs>

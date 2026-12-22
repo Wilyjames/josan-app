@@ -4,6 +4,7 @@
 // ============================================================
 import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Fiche from "./Fiche.jsx";
 import { modelleSammeln, standSammeln, teileFuer } from "../register.js";
 import { beiLesung } from "./lesung.js";
 import { szeneModell, zwillingAus, verbunden, STUFEN, PROFIL_NAME, KREIS } from "./modell.js";
@@ -41,16 +42,16 @@ export default function Szene({ app, fichePlatz = null }) {
     if (s.zwilling) return s; let z; try { z = zwillingAus(app.fluss); } catch { z = null; }
     return z ? { ...s, zwilling: z } : s;
   }, [app, rev]);   // eslint-disable-line react-hooks/exhaustive-deps -- rev : une nouvelle lecture
-  const zoom = pfad[pfad.length - 1], projekt = (pfad.find((p) => p.stufe === "projekt") || {}).id || null;
+  const liest = !stand && !app.lesen, zoom = pfad[pfad.length - 1], projekt = (pfad.find((p) => p.stufe === "projekt") || {}).id || null;
   const modell = useMemo(() => szeneModell(stand, { projekt: zoom.stufe === "projekt" ? zoom.id : null }), [stand, zoom]);
 
   const k = useMemo(() => {
     const oeffnen = (id, reiter) => { const S = seite(); if (S && S.oeffne) S.oeffne(id, reiter); };
     const zoomen = (stufe, id = null) => { setWahl(null); setPfad((alt) => { const i = STUFEN.indexOf(stufe), rest = alt.filter((p) => STUFEN.indexOf(p.stufe) < i); return stufe === "unternehmen" ? [{ stufe, id: null }] : [...rest, { stufe, id }]; }); };
-    return { app, profil: app.profil, stand, gelesen: !!stand, zoom, projekt, wahl, sicht, schmal, oeffnen, zoomen, sichtSetzen: setSicht,
+    return { app, profil: app.profil, stand, gelesen: !!stand, liest, zoom, projekt, wahl, sicht, schmal, oeffnen, zoomen, sichtSetzen: setSicht,
       waehlen: (id, ziel) => { const kreis = KREIS.find((x) => x.id === id); setWahl((alt) => (alt === id ? null : id)); if (id && id !== wahl) oeffnen(ziel || (kreis && kreis.ziel) || id); },
       innen: (id) => { const S = seite(); return !!(S && S.innen && S.innen(id)); }, frage: (n) => { const S = seite(); if (S && S.frage) S.frage(n, true); }, neu: () => setRev((x) => x + 1) };
-  }, [app, stand, zoom, projekt, wahl, sicht, schmal]);
+  }, [app, stand, liest, zoom, projekt, wahl, sicht, schmal]);
   const zusatz = useMemo(() => modelleSammeln(k), [k]);
   const linien = useMemo(() => { const L = [...verbunden(modell, wahl), ...zusatz.linien.filter((l) => !wahl || l.von === wahl || l.nach === wahl)]; return L.map((l) => ({ ...l, von: ortVon(l.von, modell), nach: ortVon(l.nach, modell) })).filter((l) => l.von !== l.nach); }, [modell, wahl, zusatz]);
   const K = { ...k, linien };
@@ -58,11 +59,16 @@ export default function Szene({ app, fichePlatz = null }) {
   const nameVon = (p) => (p.stufe === "projekt" ? ((stand && stand.projekte) || []).find((x) => x.id === p.id)?.name || "Projekt" : p.stufe === "profil" ? PROFIL_NAME[p.id] || "Profil"
     : p.stufe === "schicht" ? (((stand && stand.schichten) || []).find((x) => x.id === p.id) || {}).baustelle || "Schicht" : "Unternehmen");
   const aufZurueck = (e) => { if (e.key !== "Escape") return; if (wahl) { e.stopPropagation(); setWahl(null); } else if (pfad.length > 1) { e.stopPropagation(); setPfad(pfad.slice(0, -1)); } };
-  useEffect(() => { if (pfad.length > 1 && kopfRef.current) kopfRef.current.focus({ preventScroll: true }); }, [pfad]);
+  useEffect(() => { if (pfad.length > 1 && kopfRef.current) { kopfRef.current.focus({ preventScroll: true }); if (ref.current.getBoundingClientRect().top < 0) ref.current.scrollIntoView({ block: "start" }); } }, [pfad]);
+  // la fiche de la ville fermée par son propre bouton : le point n'est plus choisi
+  const gehoert = useRef(false);
+  useEffect(() => { const PL = window.PL; if (gehoert.current || !PL || !PL.auf) return; gehoert.current = true; PL.auf("blatt", (id, zeile) => { if (!id && zeile == null) setWahl(null); }); }, [rev]);
+  // un point choisi pendant que la ville démarrait : sa fiche s'ouvre dès qu'elle est là
+  useEffect(() => { if (fichePlatz && wahl) k.oeffnen((KREIS.find((x) => x.id === wahl) || {}).ziel || wahl); }, [fichePlatz]);   // eslint-disable-line react-hooks/exhaustive-deps -- à l'arrivée de la ville seulement
 
   const gross = zoom.stufe === "unternehmen" || zoom.stufe === "projekt";
   const kacheln = <ul className="p22-kacheln" aria-label="Lage auf einen Blick">{modell.kacheln.map((c) => <li key={c.id}>
-      {c.ziel ? <button type="button" className={`p22-kachel z-${c.zustand || "nix"}`} onClick={() => k.waehlen(c.ziel)}><KachelInhalt c={c} /></button> : <div className={`p22-kachel z-${c.zustand || "nix"}`}><KachelInhalt c={c} /></div>}</li>)}</ul>;   // au téléphone : après la chaîne (la Lage commence par la Kette der Stunde)
+      {c.ziel ? <button type="button" className={`p22-kachel z-${c.zustand || "nix"}`} onClick={() => k.waehlen(c.ziel)}><KachelInhalt c={c} liest={liest} /></button> : <div className={`p22-kachel z-${c.zustand || "nix"}`}><KachelInhalt c={c} liest={liest} /></div>}</li>)}</ul>;   // au téléphone : après la chaîne (la Lage commence par la Kette der Stunde)
   return <section ref={ref} className={`p22${schmal ? " schmal" : ""}`} data-plan1222-szene={zoom.stufe} aria-label="Der Betrieb als Regelkreis" onKeyDown={aufZurueck}>
     <div className="p22-leiste">
       <nav aria-label="Ebene"><ol className="p22-pfad">{pfad.map((p, i) => { const letzter = i === pfad.length - 1; return <li key={p.stufe}>
@@ -77,16 +83,9 @@ export default function Szene({ app, fichePlatz = null }) {
     {zoom.stufe === "profil" ? <Platz name="profil" k={K} sonst={<ProfilEbene k={K} stand={stand} />} /> : null}
     {zoom.stufe === "schicht" ? <Platz name="schicht" k={K} sonst={<SchichtEbene k={K} stand={stand} />} /> : null}
     <Platz name="unten" k={K} />
-    {fichePlatz && wahl ? createPortal(<div className="p22 p22-fiche"><FicheKopf k={K} /><Platz name="fiche" k={K} /></div>, fichePlatz) : null}
+    {fichePlatz && wahl ? createPortal(<div className="p22 p22-fiche"><Fiche k={K} modell={modell} schliessen={() => { setWahl(null); try { window.PL.blatt.schliessen(); } catch { /* ville pas prête */ } }}><Platz name="fiche" k={K} /></Fiche></div>, fichePlatz) : null}
   </section>;
 }
-const KachelInhalt = ({ c }) => <><span><Lampe z={c.zustand} />{c.titel}</span><b className={/nicht gelesen/.test(c.wert) ? "nix" : ""}>{c.wert}</b><small>{c.text}</small></>;
+const KachelInhalt = ({ c, liest }) => <><span><Lampe z={c.zustand} />{c.titel}</span><b className={/nicht gelesen/.test(c.wert) ? "nix" : ""}>{liest ? "wird gelesen" : c.wert}</b><small>{liest ? "Einen Moment …" : c.text}</small></>;
 /** Un profil n'a pas d'encadré à lui sur la carte : ses lignes partent de son maillon, de sa condition ou de son élément. */
 function ortVon(id, modell) { if (!/^prof\./.test(id || "")) return id; const p = id.slice(5); return (modell.glieder.find((g) => g.profile.includes(p)) || modell.bedingungen.find((b) => b.profile.includes(p)) || modell.kreis.find((e) => e.profile.includes(p)) || { id }).id; }
-
-function FicheKopf({ k }) {
-  const p = /^prof\./.test(k.wahl) ? k.wahl.slice(5) : null, kannInnen = !!(k.app.innen && typeof k.app.innen.was === "function" && (() => { try { const w = k.app.innen.was(k.wahl); return w && w.art === "innen"; } catch { return false; } })());
-  if (!p && !kannInnen) return null;
-  return <div className="p22-fk">{p && PROFIL_NAME[p] && ((k.stand && k.stand.profile) || []).some((x) => x.key === p) ? <button type="button" className="p22-tu haupt" onClick={() => k.zoomen("profil", p)}>Regelkreis {PROFIL_NAME[p]}</button> : null}
-    {kannInnen ? <button type="button" className="p22-tu" onClick={() => k.innen(k.wahl)}>Hineingehen</button> : null}</div>;
-}

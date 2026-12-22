@@ -4,6 +4,7 @@ const R = (x) => Math.round(x * 10) / 10;
 export function arterie({ zellen, fluss, q0, dicke, hoch = false, ende }) {
   const voll = fluss.reduce((m, f) => Math.max(m, f.lebt || 0, f.vorher || 0), 0) || null;
   const P = (a, q) => (hoch ? `${R(q)} ${R(a)}` : `${R(a)} ${R(q)}`), d = (h) => (h && voll ? (h / voll) * dicke : 0);
+  if (!voll && zellen.length === fluss.length) { const a = zellen[0].a0, c = zellen[zellen.length - 1].a1, u = q0 + dicke * 0.6; return { voll: null, baender: [{ nr: 0, art: "ungelesen", d: `M${P(a, q0)}L${P(c, q0)}L${P(c, u)}L${P(a, u)}Z` }], verluste: [], soll: [], rand: fluss.map(() => u) }; }   // rien de lu : le lit vide
   if (!voll || zellen.length !== fluss.length) return { voll: null, baender: [], verluste: [], soll: [], rand: [] };
   const ueb = zellen.map((z) => Math.min(z.a1 - z.a0, 120) * 0.22);
   // une bande continue entre deux épaisseurs, maillon par maillon ; on coupe où la lecture s'arrête (pas lu = contour seul)

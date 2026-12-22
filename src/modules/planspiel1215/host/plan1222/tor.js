@@ -17,3 +17,14 @@ export function planAnlegen(app, { an = planKonzeptAn, laden = () => import("./b
   laden().then((m) => m.planMontieren(app)).catch((e) => { console.error(e); });
   return app;
 }
+
+/**
+ * La première image AVANT la ville (≈ 4 Mo à démarrer) : la scène est peinte tout de suite dans un cadre provisoire devant `halter`,
+ * puis `planMontieren` la déplace dans la ville quand elle a démarré. Rend null (AUS, ou ville déjà là) ou une promesse qui se
+ * résout quand la scène est peinte — au plus tard après `hoechstens` ms : la ville n'attend jamais davantage.
+ */
+export function planVorab(halter, app, { an = planKonzeptAn, laden = () => import("./bild/host.jsx"), hoechstens = 1500 } = {}) {
+  if (!halter || !app || !an() || halter.querySelector(".pl")) return null;
+  const peint = laden().then((m) => m.planVorabMontieren(halter, app)).catch((e) => { console.error(e); });
+  return Promise.race([peint, new Promise((ok) => { setTimeout(ok, hoechstens); })]);
+}
