@@ -13,9 +13,9 @@ import { appStandAbonnieren } from "../../../../v2/anschluss/appStand.js";
 import { markenAbonnieren, markenTorDa } from "../../../../v2/anschluss/marken.js";
 import { aktuellerLeser, leserAus, darfGeld } from "../../../../v2/anschluss/sicht.js";
 import { zustandAbonnieren } from "../../../../zwillingZustand/zustand.js";
-import { folgenLesen, frischLesen, nichtGelesen, standJetzt, kettenLesen, PLAN_SCHLUESSEL, TEIL_SCHLUESSEL, KETTEN_SCHLUESSEL } from "./lesen.js";
+import { bueroFaktenLesen, folgenLesen, frischLesen, nichtGelesen, standJetzt, kettenLesen, PLAN_SCHLUESSEL, TEIL_SCHLUESSEL, KETTEN_SCHLUESSEL } from "./lesen.js";
 import { KETTEN, kettenBilden, kettenLinien, kettenPassiert } from "./ketten.js";
-import { vorgaengeBilden, vorgangVon, linien, linienWeg, orteVon, geradePassiert, geradeErledigt, offenJeOrt, brueckenZeilen } from "./modell.js";
+import { SEHEN_ALLES, vorgaengeBilden, vorgangVon, linien, linienWeg, orteVon, geradePassiert, geradeErledigt, offenJeOrt, brueckenZeilen } from "./modell.js";
 import { WEGE } from "./orte.js";
 import { Laeuft, ImHaus, Eben } from "./ansicht.jsx";
 import { STIL } from "./stil.js";
@@ -95,11 +95,11 @@ function kettenBald(ms = KLINGEL_MS) { if (Z.kettenLiest) { Z.kettenNochmal = tr
 export async function rechnen({ lesen = folgenLesen } = {}) {
   if (!Z.app) return; if (Z.laeuft) { Z.nochmal = true; return; }
   const M = Z; M.laeuft = true;
-  let roh = null; try { roh = await lesen(); } catch (e) { console.error(e); }
+  let roh = null; const buero = M.buero || null; try { roh = await lesen({ buero }); } catch (e) { console.error(e); }
   if (Z !== M) return;
   M.laeuft = false;
   const L = leser(), alt = M.stand, neu = vorgaengeBilden(roh, { profil: M.app._profil || (L && L.profil), L, geld: darfGeld(L), hatOrt, markenGelesen: markenTorDa() });
-  const quelle = (fakten, fehlt) => `${!!fakten}|${(fehlt || []).join()}`, gleich = quelle(M.fakten, M.fehlt) === quelle(roh && roh.faktenGelesen, roh && roh.fehlt);   // une source lue pour la première fois n'est pas un fait qui arrive
+  const quelle = (fakten, fehlt, b) => `${!!fakten}|${!!b}|${(fehlt || []).join()}`, gleich = quelle(M.fakten, M.fehlt, M.bueroDa) === quelle(roh && roh.faktenGelesen, roh && roh.fehlt, buero); if (roh) M.bueroDa = !!buero;   // une source lue pour la première fois n'est pas un fait qui arrive
   if (neu || !alt) { M.stand = neu; M.fakten = !!(roh && roh.faktenGelesen); M.fehlt = (roh && roh.fehlt) || []; }   // une relecture manquée garde le dernier état lu
   if (neu && alt) { if (M.wahl && !/^(weg|kw|kl):/.test(M.wahl) && !vorgangVon(neu, M.wahl)) { M.wahl = null; karteFrei(); } if (gleich) passiert(geradePassiert(alt, neu), geradeErledigt(alt, neu)); }
   const offen = offenJeOrt(M.stand), K = (plan() || {}).karte; if (JSON.stringify(offen) !== JSON.stringify(M.offen || {})) { M.offen = offen; if (K && K.neuZeichnen) { K.neuZeichnen(); leuchten(); } }   // les étiquettes des ponts
@@ -115,6 +115,11 @@ export function klingel(schluessel) {
 function frischWennSichtbar() {
   const M = Z, was = M.frisch; if (!was || document.hidden || M.liest) return; M.frisch = null; M.liest = true; M.frischAm = Date.now();
   frischLesen(was).catch((e) => { console.error(e); return false; }).then((ok) => { M.liest = false; if (Z !== M) return; if (ok || M.stand === undefined) bald(0); });
+}
+/** Les profils qui voient tout : les faits de tout le bureau, relus quand la file du Zwilling bouge (signal du serveur). */
+function bueroNeu() {
+  const M = Z, L = leser(); if (!M.app || M.bueroLiest || !SEHEN_ALLES.has(M.app._profil || (L && L.profil))) return; M.bueroLiest = true;
+  bueroFaktenLesen().then((b) => { M.bueroLiest = false; if (Z === M && b && JSON.stringify(b) !== JSON.stringify(M.buero)) { M.buero = b; bald(0); } });
 }
 function bald(ms = 300) { clearTimeout(Z.t.bald); Z.t.bald = setTimeout(() => rechnen(), ms); }
 
@@ -169,11 +174,11 @@ function anbinden(M, versuch = 0) {
   if (!PL || !PL.app || !PL.karte || !wurzel || !wurzel.querySelector(".pl-frage") || !M.app._q) { if (versuch < 480) M.t.warten = setTimeout(() => anbinden(M, versuch + 1), 250); return; }
   if (!document.getElementById("vp1222-stil")) { const s = document.createElement("style"); s.id = "vp1222-stil"; s.textContent = STIL; document.head.appendChild(s); }
   huellen(PL); hoeren(wurzel); M.frischAm = Date.now();
-  M.ab.push(appStandAbonnieren(() => bald()), markenAbonnieren(() => bald()), zustandAbonnieren(() => bald()));
+  M.ab.push(appStandAbonnieren(() => bald()), markenAbonnieren(() => bald()), zustandAbonnieren(() => { bald(); bueroNeu(); }));
   try { const ab = window.storage && window.storage.subscribe && window.storage.subscribe((c) => klingel(c && c.key)); if (typeof ab === "function") M.ab.push(ab); } catch { /* sans canal : le filet */ }
   M.t.schauen = setInterval(() => { if (!document.querySelector(".ps1215")) { abbauen(); return; } if (!M.frisch && Date.now() - M.frischAm > FILET_MS) { M.frisch = { plan: true, teile: true }; kettenBald(); } if (M.frisch) frischWennSichtbar(); }, SCHAUEN_MS);
   const s = seite(); if (s && s.frage) window.PL_SEITE.frage(s.frage, true);   // un panneau déjà ouvert reçoit son emplacement
-  kettenBald(0); const da = standJetzt(); if (da) rechnen();
+  kettenBald(0); bueroNeu(); const da = standJetzt(); if (da) rechnen();
   if (!da || nichtGelesen(da).length) { M.frisch = { plan: !da, teile: true }; frischWennSichtbar(); }   // rien de déposé, ou une part manque : l'app la lit elle-même
 }
 

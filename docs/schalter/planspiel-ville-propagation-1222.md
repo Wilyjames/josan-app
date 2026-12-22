@@ -24,6 +24,8 @@ Traits : jaune = le profil qui handelt ; bleu = informé ; bleu pâle = a quelqu
 ## Limites dites
 - Seule la semaine en cours est calculée (celle du moteur). Aucun motif d'absence, aucun nom de personne. Le Lohn n'est jamais tracé.
 - « Prüft mit » : le moteur dit QUOI contrôler (`pruefen`) ; le profil est celui du module concerné (`orte.js`, table `PRUEFEN`).
+- Faits du serveur : chaque métier voit ceux qui lui sont adressés ; Geschäftsführung, Administrator und Teamleitung ceux de tout le bureau (lecture existante `zwilling_buero_offen_lesen`, sans paie, clé `concept:v2_zwilling_echt_1218`). « Aufnahme » est adressée par le serveur au Lohn et au Material seulement : le bureau la voit comme chaîne (« Neue Person kommt »).
+- Krankmeldung et Arbeitsunfall : le serveur ne les recopie pas (décision du 13.12, santé). Une absence se voit seulement comme « Schicht ohne Besetzung », sans motif ; un Arbeitsunfall ne se voit pas ici.
 - Chaînes : la réponse d'un remplaçant est relue par la porte de l'app pour 12 dossiers au plus ; non lue, elle est dite « Antwort nicht gelesen ». Aucun nom de personne : l'identifiant de l'app, qui peut en porter un, devient une empreinte.
 - Une source pas lue (Fahrzeuge, Material, Unterkünfte, Vertretungsplan) est nommée ; lue pour la première fois, elle n'est pas annoncée comme un fait qui arrive.
 - Sans canal temps réel : relecture toutes les 5 minutes.

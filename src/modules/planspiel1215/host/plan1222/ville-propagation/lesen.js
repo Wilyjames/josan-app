@@ -18,6 +18,7 @@ import { dossiersBilden } from "../../../../v2/propagation/dossier.js";
 import { signaleBilden } from "../../../../v2/propagation/benachrichtigung.js";
 import { markenStand } from "../../../../v2/anschluss/marken.js";
 import { getanAusMarken } from "../../../../v2/anschluss/l1.js";
+import { schalterAn } from "../../../../../lib/schalterKarte.js";
 import { tagVon } from "../../../../v2/kern/zeit.js";
 import { KETTE_ORT, kurzId, laufend } from "./ketten.js";
 
@@ -70,8 +71,22 @@ export function ausfallEreignisse({ bedarfe = [], sperre = {}, woche = null, jet
 }
 const leuteJeSchicht = (zuteilungen = []) => { const aus = {}; for (const z of zuteilungen) if (z && z.engagementId && z.ressourceId) (aus[z.engagementId] = aus[z.engagementId] || []).push(z.ressourceId); return aus; };
 
+/** Les faits ouverts de tout le bureau, pour les profils qui voient tous les incidents : la lecture qui existe déjà au serveur
+ *  (zwilling_buero_offen_lesen, 20261218510000 : bureau seulement, sans paie). La file du Zwilling, elle, ne sert à chacun que les
+ *  faits qui lui sont adressés. Seuls les événements en sont repris ; leur id dit l'art et l'objet. Refus ou panne → null. */
+const EREIGNIS_ID = /^ereignis:([a-z0-9_]+):([a-z0-9_]+):(.+)$/;
+export const BUERO_SCHALTER = "concept:v2_zwilling_echt_1218";
+const bueroRpc = async () => { const { supabase } = await import("../../../../../supabase.js"); const { data, error } = await supabase.rpc("zwilling_buero_offen_lesen", {}); if (error) throw error; return data; };
+export async function bueroFaktenLesen({ rpc = bueroRpc, an = () => schalterAn(BUERO_SCHALTER) } = {}) {
+  if (an() !== true) return null;
+  let d; try { d = await rpc(); } catch { return null; }
+  if (!d || !Array.isArray(d.offen)) return null;
+  return d.offen.map((z) => [z, EREIGNIS_ID.exec(String((z && z.id) || ""))]).filter(([, m]) => m).map(([z, m]) => ({ id: z.id, quelle: "ereignis", herkunft: m[1], objekt_art: m[2], objekt_ref: m[3], frist: z.frist || null, offen: true }));
+}
+const zusammen = (a, b) => (!Array.isArray(a) ? (Array.isArray(b) ? b : null) : !Array.isArray(b) ? a : [...a, ...b.filter((x) => !a.some((y) => y && y.id === x.id))]);
+
 /** → null (pas lu) | l'entrée de modell.js#vorgaengeBilden. `teile` : les portes des bancs. */
-export async function folgenLesen({ jetzt = Math.floor(Date.now() / 60000), stand = standJetzt(), fakten = v2FaktenLesen(), lauf = laufImHintergrund } = {}) {
+export async function folgenLesen({ jetzt = Math.floor(Date.now() / 60000), stand = standJetzt(), buero = null, fakten = zusammen(v2FaktenLesen(), buero), lauf = laufImHintergrund } = {}) {
   if (!stand) return null;
   const heute = tagVon(jetzt), l = await lauf(stand, { heute });
   if (!l || !l.gelesen) return null;
@@ -80,7 +95,7 @@ export async function folgenLesen({ jetzt = Math.floor(Date.now() / 60000), stan
   const E = l.a.eingabe, sperre = sperreJeSchicht(E), da = new Set(r.dossiers.map((d) => d.id));
   const mehr = dossiersBilden({ ereignisse: ausfallEreignisse({ bedarfe: E.bedarfe, sperre, woche: l.woche, jetzt }), zuteilungen: E.zuteilungen, segmenteJeEngagement: Object.fromEntries(E.bedarfe.map((b) => [b.engagementId, [{ ...b.segment }]])) }).dossiers.filter((d) => !da.has(d.id));
   const verdikt = Object.fromEntries((l.r.verdikte || []).map((v) => [v.engagementId, v.zustand]));
-  return { dossiers: [...r.dossiers, ...mehr], signale: [...r.signale, ...signaleBilden(mehr, { jetzt, marken: marken || {} })], abschluss: r.abschluss || null, woche: l.woche, jetzt, sperre, leute: leuteJeSchicht(E.zuteilungen), verdikt, faktenGelesen: Array.isArray(fakten), fehlt: nichtGelesen(stand),
+  return { dossiers: [...r.dossiers, ...mehr], signale: [...r.signale, ...signaleBilden(mehr, { jetzt, marken: marken || {} })], abschluss: r.abschluss || null, woche: l.woche, jetzt, sperre, leute: leuteJeSchicht(E.zuteilungen), verdikt, faktenGelesen: Array.isArray(fakten), eigene: new Set((v2FaktenLesen() || []).map((f) => f && f.id)), fehlt: nichtGelesen(stand),
     schichten: Object.fromEntries(E.bedarfe.map((b) => [b.engagementId, { baustelle: String(b.baustelle || "").trim() || "—", von: b.segment.von, bis: b.segment.bis }])) };
 }
 

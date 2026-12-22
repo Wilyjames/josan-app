@@ -13,7 +13,7 @@ import * as lot from "../../compte4/lots/ville-propagation.js";
 import { compte4Anlegen, LOTS } from "../../compte4/tor.js";
 import { WEGE, ORT_VON, PRUEFEN, PROFIL_NAME } from "../orte.js";
 import { vorgaengeBilden, linien, linienWeg, geradePassiert, geradeErledigt, offenJeOrt, brueckenZeilen, vorgangVon, direkteSchichten, wannText } from "../modell.js";
-import { folgenLesen, frischLesen, nichtGelesen, standJetzt, ausfallEreignisse, _lesenLeeren, PLAN_SCHLUESSEL, TEIL_SCHLUESSEL } from "../lesen.js";
+import { bueroFaktenLesen, folgenLesen, frischLesen, nichtGelesen, standJetzt, ausfallEreignisse, _lesenLeeren, PLAN_SCHLUESSEL, TEIL_SCHLUESSEL } from "../lesen.js";
 
 afterEach(() => { schalterLeserSetzen(null); _appStandLeeren(); _lesenLeeren(); _laufLeeren(); });
 
@@ -43,6 +43,10 @@ describe("la clé", () => {
 });
 
 describe("réunir et régler", () => {
+  it("un fait que le serveur adresse au lecteur se voit, même hors de ses domaines ; sans adresse : non", () => {
+    const d = { dossiers: [{ id: "dossier:person:x", quelle: "person:x", ursachen: [{ ereignis: "ereignis:aufnahme:person:x", typ: "aufnahme" }], engagements: [], pfade: [], reagieren: ["material", "verwaltung"], frist: null }], signale: [], schichten: {}, woche: null, jetzt: JETZT }, L = { ...ALLES, darf: { material: true } };
+    expect(bilden(d, { profil: "material", L }).vorgaenge).toEqual([]); expect(bilden({ ...d, eigene: new Set(["ereignis:aufnahme:person:x"]) }, { profil: "material", L }).vorgaenge.map((v) => v.titel)).toEqual(["Aufnahme"]);
+  });
   it("même équipe, même chantier : le conducteur ou le matériel qui manque plusieurs jours = un seul dossier ; un autre chantier reste à part", () => {
     for (const typ of ["fahrer_fehlt", "material_fehlt"]) { const v = bilden(roh([ev(typ, "a1"), ev(typ, "a2"), ev(typ, "a3"), ev(typ, "c1")])).vorgaenge; expect(v.map((x) => x.offen).sort(), typ).toEqual([1, 3]); }
   });
@@ -192,6 +196,13 @@ describe("la lecture : l'état de l'app, la chaîne de « Meine Signale »", () 
     const plan = { tage: [] };
     expect(await frischLesen({ plan: false, teile: true, laden: async () => ({ v2ZusatzLaden: async () => null, v2VertretungLaden: async () => plan }) })).toBe(true);
     expect(standJetzt().vertretungsplan).toBe(plan); expect(nichtGelesen(standJetzt())).not.toContain("Vertretungsplan"); expect(nichtGelesen(null)).toEqual([]);
+  });
+  it("les faits de tout le bureau : seulement les événements, joints aux siens sans doublon ; refus : null", async () => {
+    const offen = [{ id: "ereignis:neuer_auftrag:projekt:abc", titel: "x", frist: "2026-12-20" }, { id: "kompass:etwas", titel: "Geheim" }];
+    const b = await bueroFaktenLesen({ an: () => true, rpc: async () => ({ offen }) });
+    expect(b).toEqual([{ id: "ereignis:neuer_auftrag:projekt:abc", quelle: "ereignis", herkunft: "neuer_auftrag", objekt_art: "projekt", objekt_ref: "abc", frist: "2026-12-20", offen: true }]);
+    expect(await bueroFaktenLesen({ an: () => true, rpc: async () => { throw new Error("42501"); } })).toBe(null); expect(await bueroFaktenLesen({ an: () => false, rpc: async () => ({ offen }) })).toBe(null);
+    an(); appStandMelden(echtStand()); expect(bilden(await folgenLesen({ jetzt: JETZT, buero: b })).jeTyp.anfrage).toBe(1); expect(bilden(await folgenLesen({ jetzt: JETZT, buero: b, fakten: b })).jeTyp.anfrage).toBe(1);
   });
   it("seules les clés qui changent un verdict sonnent ; jamais la paie", () => {
     for (const k of ["plan:week:21.12-27.12.26", "app:stammdaten", "state:antraege", "state:verf", "state:qualis"]) expect(PLAN_SCHLUESSEL.test(k), k).toBe(true);

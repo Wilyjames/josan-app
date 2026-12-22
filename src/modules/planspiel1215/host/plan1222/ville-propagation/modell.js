@@ -17,7 +17,7 @@ import { FAKT_ART } from "../../../../v2/propagation/dossierSichten1220.js";
 import { berlinTeile } from "../../../../v2/kern/zeit.js";
 import { ORT_VON, PROFIL_NAME, betroffene, pruefenText } from "./orte.js";
 
-const SEHEN_ALLES = new Set(["chefin", "master", "teamleiter"]);
+export const SEHEN_ALLES = new Set(["chefin", "master", "teamleiter"]);
 const F = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 const zwei = (n) => String(n).padStart(2, "0");
 const tagText = (iso) => { const [y, m, d] = String(iso).split("-"); return `${d}.${m}.${y}`; };
@@ -40,7 +40,9 @@ function treffer(d) {
 
 const domaene = (d) => { const art = String(d.quelle || "").split(":")[0]; return art === "person" ? "verwaltung" : (FAKT_ART[art] || [null, "plan"])[1]; };
 /** Ce lecteur peut-il savoir que ce fait existe ? Les droits du Verlauf, par domaine (anschluss/sicht.js) ; l'argent : darfGeld. */
-export const darfSehen = (d, L, geldAn) => !!(L && L.gelesen && L.darf && L.darf[domaene(d)] === true && (!d.geld || geldAn));
+export const darfSehen = (d, L, geldAn, eigene = null) => !!(L && L.gelesen && L.darf && (L.darf[domaene(d)] === true || anMich(d, eigene)) && (!d.geld || geldAn));
+/** Le serveur a adressé ce fait à ce lecteur lui-même (sa file du Zwilling) : il le lit déjà là-bas. Toutes les causes doivent l'être. */
+const anMich = (d, eigene) => !!eigene && (d.ursachen || []).length > 0 && d.ursachen.every((u) => eigene.has(u.ereignis));
 
 const JE_TRUPP = ["unterkunft_weg", "fahrer_fehlt"];
 /** Union-find sur les Schichten touchées et sur les personnes (`sperre`, `leute` : { schichtId: [ressourceId] }, jamais montrés). */
@@ -68,7 +70,7 @@ function gruppen(dossiers, { sperre = {}, leute = {}, schichten = {} }) {
 export function vorgaengeBilden(roh, { profil = null, L = null, geld = false, hatOrt = () => true, markenGelesen = false } = {}) {
   if (!roh || !Array.isArray(roh.dossiers) || !L || !L.gelesen) return null;
   const S = roh.schichten || {}, inWoche = (id) => !!S[id] && (!roh.woche || roh.woche.has(id));
-  const sichtbar = roh.dossiers.filter((d) => d && d.id && (d.ursachen || []).some((u) => ereignisDef(u.typ)) && darfSehen(d, L, geld));
+  const sichtbar = roh.dossiers.filter((d) => d && d.id && (d.ursachen || []).some((u) => ereignisDef(u.typ)) && darfSehen(d, L, geld, roh.eigene));
   const sig = new Map((roh.signale || []).map((s) => [`${s.dossierId}|${s.an && s.an.profil}`, s]));
   const aus = [];
   for (const g of gruppen(sichtbar, roh)) {
