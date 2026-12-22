@@ -917,3 +917,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-22T08:50Z	c2/konzept-reste-p6b-1222	052ca90d2f	C2-KONZEPT-RESTE	2	CONTROLE-OK	-	concept:v2_nachtabfahrt_echt_1222,fix:v2_material_doppelabzug_1222	base 5f2a75edf2 (2 commits)
 2026-12-22T09:02Z	c2/konzept-reste-p6d-1222	399857a0c3	C2-KONZEPT-RESTE	2	CONTROLE-OK	20261222140000_v2_erinnerung_antwort_1222.sql	concept:v2_erinnerung_antwort_1222,concept:v2_nachtabfahrt_echt_1222,fix:v2_material_doppelabzug_1222	base 5f2a75edf2 (3 commits)
 2026-12-22T09:04Z	c2/plan-quellen-p1-1222	2e51c1eb80	COORD2	C2	CONTROLE-OK	-	fix:planspiel_quellen_halten_1222	base 5f2a75edf2 (1 commits)
+2026-12-22T09:09Z	c2/fix-ersatz-echt-1222	c627a0afd7	C2-SIM-KERN	2	CONTROLE-OK	-	fix:ersatz_echte_personen_1222	base 5f2a75edf2 (1 commits)
+2026-12-22T09:09Z	c2/fix-ersatz-echt-t7-1222	c8da08e247	C2-SIM-KERN	2	CONTROLE-OK	-	fix:ersatz_echte_personen_1222,planspiel:baustelle_weg_1222	base 5f2a75edf2 (4 commits)
