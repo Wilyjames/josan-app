@@ -14,7 +14,10 @@ export function planBZeigen(neu) {
   spielSetzen(neu);
   if (typeof document === "undefined") return;
   const hin = () => { const el = document.querySelector("[data-plan1222-profile]");
-    if (el) el.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: no-preference)").matches ? "smooth" : "auto" }); return !!el; };
+    const halter = el && el.closest(".pl-blatt-i"), behavior = matchMedia("(prefers-reduced-motion: no-preference)").matches ? "smooth" : "auto";
+    if (halter) halter.scrollTo({ top: halter.scrollTop + el.getBoundingClientRect().top - halter.getBoundingClientRect().top, behavior });   // seul le panneau bouge, jamais la page de l'app
+    else if (el) el.scrollIntoView({ block: "start", behavior });
+    return !!el; };
   if (hin() || !window.PL_SEITE) return;
   window.PL_SEITE.frage("platz", true); setTimeout(hin, 60);
 }
