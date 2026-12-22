@@ -3795,6 +3795,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "perf:autopilot_heute_1221",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-autopilot-heute-1221.md",
+   "migration": "20261222120000_perf_autopilot_heute_1221.sql",
+   "bemerkung": "22.12 (C2-VITESSE P6) : garde lue par 20261222120000_perf_autopilot_heute_1221.sql (perf_autopilot_heute_1221_an) ; netz_autopilot_heute calcule chaque netz_motor_stufe une fois par ligne (offset 0 dans ses deux sous-requêtes latérales) ; même résultat à l'octet. Rückweg : clé aus, ou inverse supabase/rollback/20261222120000_perf_autopilot_heute_1221_inverse.sql."
+  },
+  {
+   "quelle": "read_from",
    "cle": "perf:zwilling_satz_1221",
    "prod": null,
    "staging": null,
