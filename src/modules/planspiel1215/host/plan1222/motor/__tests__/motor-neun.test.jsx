@@ -42,7 +42,7 @@ describe("les cinq phrases de la ville", () => {
 
 describe("les neuf moteurs", () => {
   it("neuf, un nom simple chacun, un état et un bouton ; un lieu demandé existe dans la ville", () => {
-    const z = M({ karte: KEYS }).motoren.zeilen; expect(z).toHaveLength(9); expect(z.every((x) => x.ziel && x.knopf && x.wort)).toBe(true); expect(MOTOR_ORTE["zw.tuerme"].slice(0, 2)).toEqual(["alarm", "motoren"]);
+    const z = M({ karte: KEYS }).motoren.zeilen; expect(z).toHaveLength(9); expect(z.every((x) => x.ziel && x.knopf && x.wort)).toBe(true); expect(MOTOR_ORTE["zw.tuerme"].slice(0, 3)).toEqual(["alarm", "kreis", "motoren"]);
     for (const m of MOTOREN) { expect(m.name).not.toMatch(/Simulation|Propagation|Resilienz|Optimierung|Autopilot/); if (m.ziel.geh) expect(FICHE.elemente[m.ziel.geh], m.ziel.geh).toBeTruthy(); }
     expect(z.filter((x) => x.zustand === "laeuft").map((x) => x.id)).toEqual(["kommt", "gelernt", "selbst"]);
   });

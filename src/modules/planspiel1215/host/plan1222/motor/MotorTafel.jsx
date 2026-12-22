@@ -9,7 +9,7 @@ import { tt } from "../../../../../i18n.js";
 import { linkAdresse } from "../../../../../lib/navigation/adresse.js";
 import { mehrzahl, uhrDe, datumDe } from "./_form.js";
 import { autonomieFiltern } from "./autonomie.js";
-import { VERBINDUNG_WORT } from "./organe.js";
+import { VERBINDUNG_WORT, WEG_WORT } from "./organe.js";
 import { MOTOR_CSS } from "./stil.js";
 import { stadtGehen } from "./stadt.js";
 
@@ -91,6 +91,21 @@ function Motoren({ m }) {
     {z.ziel ? z.ziel.schirm ? <a className="pm-tun" href={linkAdresse(`/${z.ziel.schirm}`)} data-geste="motor-oeffnen">{tt(z.knopf)}</a> : <button type="button" className="pm-tun" data-geste="motor-oeffnen" onClick={() => setFehlt(stadtGehen(z.ziel) ? null : z.id)}>{tt(z.knopf)}</button> : null}
     {fehlt === z.id ? <span className="pm-hinweis" role="status">{tt("Dieser Teil ist noch nicht geladen. Bitte gleich noch einmal versuchen.")}</span> : null}</li>)}</ul>{m.quelle ? <p className="pm-unter" data-motor-quelle="">{tt(m.quelle)}</p> : null}</Teil>;
 }
+/** L'écart suivi jusqu'à la mesure : un maillon ouvert à la fois, celui qui freine d'abord. */
+function Kreis({ k }) {
+  const [wahl, setWahl] = useState(null);
+  if (!k.zeilen) return <Teil id="kreis" titel="Vom Ziel zum Ergebnis" satz={k.satz} />;
+  const z = k.zeilen.find((x) => x.id === wahl) || k.zeilen.find((x) => x.eng) || k.zeilen.find((x) => x.unter) || k.zeilen[0];
+  return <Teil id="kreis" titel="Vom Ziel zum Ergebnis" satz={k.satz}>
+    <ol className="pm-kette">{k.zeilen.map((x) => <li key={x.id}><button type="button" className="pm-platz" data-ton={x.ton === "abweichung" ? "orange" : x.ton === "gut" ? "ruhig" : "ungelesen"} aria-pressed={z.id === x.id} data-kreis-wahl={x.id} data-geste="motor-kreis" onClick={() => setWahl(x.id)}><b>{tt(x.name)}</b><span>{tt(x.kurz)}</span></button></li>)}</ol>
+    <h5>{tt(z.name)}</h5>
+    <ol className="pm-kreis" data-kreis={z.id}>{z.schritte.map((s) => <li key={s.id} data-schritt={s.id} data-linie={s.linie}><b>{tt(s.name)}</b><span>{tt(s.text)}</span>{s.quelle ? <span className="pm-unter">{tt(s.quelle)}</span> : null}
+      {s.schirm ? <a className="pm-tun" href={linkAdresse(s.schirm.pfad)} data-geste="motor-kreis-oeffnen">{tt("Öffnen")}: {tt(s.schirm.name)}</a> : null}</li>)}</ol>
+    <p data-anpassen={z.anpassen.art}><b>{tt("Darf sich das Ziel anpassen?")}</b> {tt(z.anpassen.text)}</p>
+    {z.anpassen.art === "vorschlag" && z.anpassen.darf ? <button type="button" className="pm-tun" data-geste="motor-kreis-ziel" onClick={() => stadtGehen({ fiche: z.id, reiter: "stellen" })}>{tt("Ziel ansehen und entscheiden")}</button> : null}
+    <p className="pm-legende" aria-label={tt("Legende")}>{k.linien.map((l) => <span key={l.id} data-linie={l.id}>{tt(l.text)}</span>)}</p>
+  </Teil>;
+}
 function Autopilot({ a, darf }) {
   return <Teil id="autopilot" titel="Was der Zwilling selbst macht" satz={a.satz}>
     <h5>{tt("Was er gemacht hat und warum")}</h5>
@@ -121,6 +136,7 @@ function Stufen({ a }) {
 /** Un organe de l'intérieur : ce qu'il fait, ses assistants, ses briques. */
 function OrganInnen({ o, assistenten }) {
   return <><p className="pm-satz">{tt(o.macht)}</p>
+      <ol className="pm-kreis"><li data-linie={o.weg === "aktiv" ? "voll" : "gepunktet"}><b>{tt("Bekommt")}</b><span>{tt(o.ein)}.</span></li><li data-linie={o.weg === "aktiv" ? "voll" : "gepunktet"}><b>{tt("Gibt weiter")}</b><span>{tt(o.aus)}.</span><span className="pm-unter">{tt("Weg")}: {tt(o.wegText)}</span></li></ol>
       {assistenten.some((a) => a.organ === o.id) ? <><h5>{tt("Assistenten")}</h5><ul className="pm-liste">{assistenten.filter((a) => a.organ === o.id).map((a) => <Assistent key={a.id} a={a} />)}</ul></> : null}
       <details className="pm-bau"><summary>{tt("Bausteine")} ({o.zahl == null ? tt(NG) : `${o.verbunden} ${tt("von")} ${o.zahl} ${tt("verbunden")}`})</summary><Liste key={o.id} name="bausteine" zeige={6} zeilen={o.bausteine} leer="Keine Bausteine." zeile={(b) => <li key={b.id}><b>{b.link ? <Link zu={b.link}>{tt(b.name)}</Link> : tt(b.name)}</b><span className="pm-neben">{tt(b.verbindung ? VERBINDUNG_WORT[b.verbindung] : NG)}</span>
         <span className="pm-unter">{[b.fenster, b.an === false ? tt("ausgeschaltet") : null, b.lohn ? tt("bleibt im Lohnbereich") : null].filter(Boolean).join(" · ")}</span></li>} /></details></>;
@@ -132,8 +148,9 @@ function Organe({ o, assistenten }) {
   const [offen, setOffen] = useState(null);
   const wahl = o.organe.find((x) => x.id === offen) || null;
   return <Teil id="organe" titel="Die 7 Organe" satz="Was jedes Organ gerade tut und woraus es besteht.">
-    <ul className="pm-organe">{o.organe.map((x) => <li key={x.id}><button type="button" aria-expanded={offen === x.id} data-aktiv={x.gerade.aktiv === true ? "" : undefined} data-organ={x.id} data-geste="motor-organ" onClick={() => setOffen(offen === x.id ? null : x.id)}>
-      <b>{tt(x.name)}</b><span>{tt(x.gerade.text)}</span><small>{x.zahl == null ? tt(NG) : `${x.verbunden} ${tt("von")} ${x.zahl} ${tt("Bausteinen verbunden")}`}</small></button></li>)}</ul>
+    <ul className="pm-organe">{o.organe.map((x) => <li key={x.id}><button type="button" aria-expanded={offen === x.id} data-aktiv={x.gerade.aktiv === true ? "" : undefined} data-weg={x.weg} data-organ={x.id} data-geste="motor-organ" onClick={() => setOffen(offen === x.id ? null : x.id)}>
+      <b>{tt(x.name)}</b><span>{tt(x.gerade.text)}</span><small>{x.zahl == null ? tt(NG) : `${x.verbunden} ${tt("von")} ${x.zahl} ${tt("Bausteinen verbunden")} · ${tt(x.wegText)}`}</small></button></li>)}</ul>
+    <p className="pm-legende" aria-label={tt("Legende")}><span data-linie="voll">{tt(WEG_WORT.aktiv)}</span><span data-linie="gepunktet">{tt(WEG_WORT.unvollstaendig)}</span></p>
     {wahl ? <div className="pm-innen" data-organ-offen={wahl.id}><OrganInnen o={wahl} assistenten={assistenten} /></div> : null}
     <h5>{tt("Assistenten, die gerade etwas melden")}</h5>
     <Liste name="assistenten" zeige={6} zeilen={assistenten.every((a) => a.meldet == null) ? null : assistenten.filter((a) => a.meldet)} leer="Gerade meldet kein Assistent etwas für dein Profil." zeile={(a) => <Assistent key={a.id} a={a} mitOrgan />} />
@@ -152,12 +169,14 @@ function Anschluesse({ a }) {
 }
 
 /** Ce qui touche une gare ou une condition : maintenant, en travail, puis en vue. */
-function Platz({ s, id }) {
+function Platz({ s, id, assistenten }) {
+  const helfer = assistenten.filter((a) => a.platz && a.platz.id === id);
   const hier = (l) => l && l.filter((x) => x.platz && x.platz.id === id), p = s.plaetze.find((x) => x.id === id) || null;
   return <Teil id="platz" titel="Störungen und Vorausschau" satz={p && p.zustand === "laedt" ? "Wird gelesen …" : null}>{fehltSatz(p) ? <p className="pm-hinweis">{fehltSatz(p)}</p> : null}
     <h5>{tt("Jetzt da")}</h5><Liste name="platz-da" zeilen={hier(s.da)} leer={leerWort(p, false)} zeile={stoerungZeile} />
     {hier(s.laeuft) && hier(s.laeuft).length ? <><h5>{tt("In Bearbeitung")}</h5><Liste name="platz-laeuft" zeilen={hier(s.laeuft)} leer="" zeile={stoerungZeile} /></> : null}
-    <h5>{tt("In Sicht")}</h5><Liste name="platz-voraus" zeilen={hier(s.voraus)} leer="Nichts in Sicht." zeile={stoerungZeile} /></Teil>;
+    <h5>{tt("In Sicht")}</h5><Liste name="platz-voraus" zeilen={hier(s.voraus)} leer="Nichts in Sicht." zeile={stoerungZeile} />
+    {helfer.length ? <><h5>{tt("Assistenten, die hier helfen")}</h5><ul className="pm-liste">{helfer.map((a) => <Assistent key={a.id} a={a} />)}</ul></> : null}</Teil>;
 }
 const Sicht = ({ s }) => <Teil id="sicht" titel="Was in Sicht ist"><Liste name="sicht" zeige={8} zeilen={s.voraus} leer="Nichts in Sicht." zeile={stoerungZeile} /></Teil>;
 
@@ -165,9 +184,9 @@ const Sicht = ({ s }) => <Teil id="sicht" titel="Was in Sicht ist"><Liste name="
 export function MotorTeile({ modell: m, ort, teile, onNeu = null }) {
   const organ = m.organe.organe.find((x) => x.element === ort) || null;
   const B = {
-    alarm: () => <AlarmKanal a={m.alarm} />, motoren: () => <Motoren m={m.motoren} />, autopilot: () => <Autopilot a={m.autopilot} darf={m.autonomie.darf === true} />, durchgang: () => <Durchgang l={m.lauf} />, vorschlaege: () => <Durchgang l={m.lauf} start="vor" />, stoerungen: () => <Stoerungen s={m.stoerungen} />,
+    alarm: () => <AlarmKanal a={m.alarm} />, kreis: () => <Kreis k={m.kreis} />, motoren: () => <Motoren m={m.motoren} />, autopilot: () => <Autopilot a={m.autopilot} darf={m.autonomie.darf === true} />, durchgang: () => <Durchgang l={m.lauf} />, vorschlaege: () => <Durchgang l={m.lauf} start="vor" />, stoerungen: () => <Stoerungen s={m.stoerungen} />,
     stufen: () => <Stufen a={m.autonomie} />, organe: () => <Organe o={m.organe} assistenten={m.assistenten} />, organ: () => (organ ? <Organ o={organ} assistenten={m.assistenten} /> : null),
-    anschluesse: () => <Anschluesse a={m.anschluesse} />, platz: () => <Platz s={m.stoerungen} id={ort} />, sicht: () => <Sicht s={m.stoerungen} />,
+    anschluesse: () => <Anschluesse a={m.anschluesse} />, platz: () => <Platz s={m.stoerungen} id={ort} assistenten={m.assistenten} />, sicht: () => <Sicht s={m.stoerungen} />,
   };
   return <div className="ps-motor" data-anker="planspiel.motor-1222" data-ort={ort}><style>{MOTOR_CSS}</style>
     {teile.includes("alarm") ? B.alarm() : null}

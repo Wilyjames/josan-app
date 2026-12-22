@@ -12,6 +12,7 @@ import { anschluesseModell } from "./anschluesse.js";
 import { alarmModell } from "./alarm.js";
 import { autopilotModell } from "./autopilot.js";
 import { motorenModell } from "./motoren.js";
+import { kreisModell } from "./kreis.js";
 
 export function motorModell(quellen = {}, { jetzt, profil = "", namen = false } = {}) {
   const q = obj(quellen) ? quellen : {};
@@ -20,12 +21,13 @@ export function motorModell(quellen = {}, { jetzt, profil = "", namen = false } 
   const autonomie = autonomieModell(q.autonomie);
   const stoerungen = stoerungenModell(q.stand, { jetzt, namen, profilNamen: q.profilNamen, innen: q.innen, laedt: q.schirmeLaden === true, schichten: q.schichten, ansichten: q.ansichten, dossiers: q.dossiers });
   const organe = organeModell({ elemente: q.elemente, karte: q.karte, stand: q.stand, lauf, autonomie, stoerungen });
-  const assistenten = assistentenModell(q.stand, { profilNamen: q.profilNamen });
+  const assistenten = assistentenModell(q.stand, { profilNamen: q.profilNamen, ansichten: q.ansichten });
   const anschluesse = anschluesseModell({ elemente: q.elemente, karte: q.karte });
   const autopilot = autopilotModell(q, { jetzt, autonomie });
   const motoren = motorenModell({ karte: q.karte, stoerungen, autonomie, autopilot, folgen: q.folgen, ansichten: q.ansichten, werte: q.werte }, { profil });
+  const kreis = kreisModell({ stunde: q.stunde, stoerungen, ziele: q.ziele }, { jetzt });
   const ng = new Map([alarm, lauf, autonomie, stoerungen, organe, anschluesse, autopilot].flatMap((t) => t.nichtGelesen).map((x) => [x.id, x]));
-  return { jetzt, alarm, lauf, autonomie, stoerungen, organe, assistenten, anschluesse, autopilot, motoren, nichtGelesen: [...ng.values()] };
+  return { jetzt, alarm, lauf, autonomie, stoerungen, organe, assistenten, anschluesse, autopilot, motoren, kreis, nichtGelesen: [...ng.values()] };
 }
 
 const ZUSTAND = Object.freeze({ rot: "rot", orange: "achtung", voraus: "offen" });   // ruhig, still, teil, ungelesen : aucun point

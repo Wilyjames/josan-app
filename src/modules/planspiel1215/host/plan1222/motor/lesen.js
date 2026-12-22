@@ -22,6 +22,7 @@ import FICHE from "../../../lesen/fiche.gen.json";
 import { ALARM_PROFIL } from "./alarm.js";
 import { BEFUND_DOMAENEN } from "./befunde.js";
 import { motorModell } from "./modell.js";
+import { stundeAbonnieren } from "../stunde/anschluss.js";
 import { zwillingZimmer } from "./zimmer.js";
 import { schichtenAusWochen } from "../../../../v2/personal/lesen/wocheLesen.js";
 
@@ -66,6 +67,13 @@ export async function schirmeLesen(app) {
 }
 /** La phrase des moteurs qui calculent sur demande (werte.js), chargée seulement quand la tour est ouverte. */
 export const motorWerteLesen = (app, o) => import("./werte.js").then((m) => m.werteLesen(app, o));
+/** Les objectifs des maillons avec leur recommandation (morceau regler/) : ce que la ville a déjà lu est repris, le Soll seul est lu s'il manque. */
+export async function zieleLesen(app, { profil = "" } = {}) {
+  const R = await import("../regler/index.js"), s = (app && app._q) || {}, q = await R.reglerLesen({ profil, heute: (app && app._heute) || "", quellen: { soll: s.soll, leitstand: s.leitstand }, nur: ["soll", "leitstand"].filter((n) => s[n] == null) });
+  return R.reglerKatalog({ quellen: q, profil }).regler.filter((r) => r.id.startsWith("soll.glied."));
+}
+/** L'état des heures a changé → f(). Rend l'arrêt. */
+export const stundeHoeren = (app, f) => stundeAbonnieren(app, f);
 /** Les pièces du Zwilling (zimmer.js) d'un coup : ce que la ville a déjà lu est repris, le reste vient des mêmes portes. Une chute = null. */
 export async function zwillingZimmerLesen({ app = null, profil = "", jetzt = Date.now() } = {}) {
   const leitung = rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG);

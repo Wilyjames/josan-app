@@ -42,6 +42,11 @@ export const MOTOR_CSS = `
 .ps-motor .pm-organe{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.5rem}
 .ps-motor .pm-organe button{width:100%;height:100%;display:grid;align-content:start;gap:.25rem}.ps-motor .pm-organe button[data-aktiv]{border-color:#59D6A2}
 .ps-motor .pm-organe small{font-size:inherit;opacity:.8}
+.ps-motor .pm-organe button[data-weg]{border-left-width:.25rem}.ps-motor .pm-organe button[data-weg="aktiv"]{border-left-color:#59D6A2}.ps-motor .pm-organe button:is([data-weg="unvollstaendig"],[data-weg="ungelesen"]){border-left-style:dotted;border-left-color:#FFB454}
+.ps-motor .pm-kreis li{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.125rem .75rem;padding:.5rem 0 .5rem .75rem;border-left:.25rem solid #7CC0FF;overflow-wrap:anywhere}.ps-motor .pm-kreis :is(.pm-unter,.pm-tun){grid-column:2}
+.ps-motor .pm-kreis li[data-linie="gestrichelt"]{border-left-style:dashed}.ps-motor .pm-kreis li[data-linie="gepunktet"]{border-left-style:dotted;border-left-color:#8FA6B8}
+.ps-motor .pm-legende{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin:.5rem 0;color:var(--tx-body,#B9CEDC)}.ps-motor .pm-legende span{padding-left:.5rem;border-left:.25rem solid #7CC0FF}.ps-motor .pm-legende [data-linie="gestrichelt"]{border-left-style:dashed}.ps-motor .pm-legende [data-linie="gepunktet"]{border-left-style:dotted;border-left-color:#8FA6B8}
+.ps-motor [data-motor-teil="kreis"] p[data-anpassen]{margin:.75rem 0 .5rem}
 .ps-motor .pm-innen{margin:.75rem 0 0;padding:.75rem;background:#08121B;border-radius:.5rem}
 .ps-motor .pm-anschluesse li{border-top:1px solid #1C3345}.ps-motor .pm-anschluesse li:first-child{border-top:0}
 .ps-motor .pm-anschluesse summary{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;gap:.25rem .75rem;align-items:center;min-height:2.75rem;cursor:pointer;list-style:none}
@@ -60,5 +65,5 @@ div.ps1215-tor.ps1215-tor[data-pm-kopf][data-pm-kopf]{position:relative;padding-
 .ps1215-tor .ps1215 .pl.pl-in-app.pl-voll[data-pm-kopf]{border-top:var(--pm-kopf-h) solid #050D14;box-sizing:border-box;overflow:visible}
 .ps-motor .pm-alarm-kopf{display:flex;flex-wrap:wrap;gap:.25rem .75rem}
 @container (max-width:34rem){.ps-motor .pm-liste li{grid-template-columns:minmax(0,1fr)}.ps-motor .pm-neben{text-align:left}}
-@container (min-width:60rem){.ps-motor :is(.pm-organe,ul.pm-kette){grid-template-columns:repeat(4,minmax(0,1fr))}.ps-motor .pm-gitter{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-motor [data-motor-teil="stoerungen"]{grid-column:1/-1;grid-row:1}.ps-motor :is([data-motor-teil="organ"],[data-motor-teil="anschluesse"],.pm-teil:only-child,[data-motor-teil="durchgang"]:last-child,[data-motor-teil="sicht"]){grid-column:1/-1}.ps-motor .pm-zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.5rem}.ps-motor :is([data-motor-teil="organe"],[data-motor-teil="motoren"]){grid-column:1/-1}.ps-motor [data-motor-teil="anschluesse"]{grid-column:1/-1}}
+@container (min-width:60rem){.ps-motor :is(.pm-organe,ul.pm-kette){grid-template-columns:repeat(4,minmax(0,1fr))}.ps-motor .pm-gitter{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-motor [data-motor-teil="stoerungen"]{grid-column:1/-1;grid-row:1}.ps-motor :is([data-motor-teil="organ"],[data-motor-teil="anschluesse"],.pm-teil:only-child,[data-motor-teil="durchgang"]:last-child,[data-motor-teil="sicht"]){grid-column:1/-1}.ps-motor .pm-zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.5rem}.ps-motor :is([data-motor-teil="organe"],[data-motor-teil="motoren"],[data-motor-teil="kreis"]){grid-column:1/-1}.ps-motor [data-motor-teil="anschluesse"]{grid-column:1/-1}}
 `;

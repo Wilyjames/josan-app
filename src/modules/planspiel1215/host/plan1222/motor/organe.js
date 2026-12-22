@@ -9,13 +9,13 @@ import { txt, obj, arr, zeitMs, zeitDe, mehrzahl, platz } from "./_form.js";
 import { stundenEinmal } from "./stoerungen.js";
 
 export const ORGANE = Object.freeze([
-  { id: "sinne", element: "org.sinne", name: "Sinne", macht: "Messen, was wirklich passiert, und melden Abweichungen." },
-  { id: "vorausschau", element: "org.voraus", name: "Vorausschau", macht: "Zeigt, was in den nächsten Tagen kippt." },
-  { id: "vorschlaege", element: "org.vorschlag", name: "Vorschläge", macht: "Rechnen Möglichkeiten aus und ordnen sie nach Wirkung." },
-  { id: "simulation", element: "org.sim", name: "Probe", macht: "Spielt eine Möglichkeit auf einer Kopie durch, bevor jemand handelt." },
-  { id: "haende", element: "org.haende", name: "Hände", macht: "Führen aus, mit Spur und Rückweg." },
-  { id: "gedaechtnis", element: "org.gedaechtnis", name: "Gedächtnis", macht: "Bewahrt, was entschieden und gelernt wurde." },
-  { id: "stimme", element: "org.stimme", name: "Stimme", macht: "Zeigt den Stand und spricht mit jedem Profil." },
+  { id: "sinne", element: "org.sinne", name: "Sinne", macht: "Messen, was wirklich passiert, und melden Abweichungen.", ein: "Plan, Bestätigungen, Durchführung, Nachweise, Lager und Fahrzeuge", aus: "Messwerte und Abweichungen, für Vorausschau und Vorschläge" },
+  { id: "vorausschau", element: "org.voraus", name: "Vorausschau", macht: "Zeigt, was in den nächsten Tagen kippt.", ein: "Messwerte, Fristen und der Plan der nächsten Tage", aus: "Warnungen, bevor etwas kippt, für Vorschläge und Stimme" },
+  { id: "vorschlaege", element: "org.vorschlag", name: "Vorschläge", macht: "Rechnen Möglichkeiten aus und ordnen sie nach Wirkung.", ein: "Abweichungen, Warnungen und eure Regeln", aus: "Mögliche Schritte mit Wirkung, für Probe und den Menschen" },
+  { id: "simulation", element: "org.sim", name: "Probe", macht: "Spielt eine Möglichkeit auf einer Kopie durch, bevor jemand handelt.", ein: "Ein Vorschlag und eine Kopie der Woche", aus: "Die erwarteten Folgen, für die Entscheidung" },
+  { id: "haende", element: "org.haende", name: "Hände", macht: "Führen aus, mit Spur und Rückweg.", ein: "Ein freigegebener Schritt", aus: "Der ausgeführte Schritt mit Spur, für Gedächtnis und Stimme" },
+  { id: "gedaechtnis", element: "org.gedaechtnis", name: "Gedächtnis", macht: "Bewahrt, was entschieden und gelernt wurde.", ein: "Entscheidungen, Ausführungen und Korrekturen", aus: "Erfahrung, für Vorschläge und die Selbstständigkeit" },
+  { id: "stimme", element: "org.stimme", name: "Stimme", macht: "Zeigt den Stand und spricht mit jedem Profil.", ein: "Warnungen, Vorschläge und Ergebnisse", aus: "Meldungen an die zuständigen Profile" },
 ]);
 
 /** La clé d'une brique dans la carte lue : true (toutes « an »), false (une est écrite « aus »), null (aucune clé nommée, absente ou
@@ -47,6 +47,8 @@ export function bausteine(elemente, karte = null) {
   }).sort((x, y) => x.name.localeCompare(y.name, "de"));
 }
 
+/** La légende des organes : trait plein = tout est relié et allumé ; pointillé = il manque une pièce. */
+export const WEG_WORT = Object.freeze({ aktiv: "aktiv", unvollstaendig: "Anschluss unvollständig", ungelesen: "nicht gelesen" });
 const NG = Object.freeze({ text: "Gerade: nicht gelesen.", aktiv: null });
 function geradeVon(id, { lauf, autonomie, stoerungen, fakten }) {
   if (id === "sinne") {
@@ -70,7 +72,8 @@ export function organeModell({ elemente, karte, stand, lauf, autonomie, stoerung
     organe: ORGANE.map((o) => {
       const mein = b ? b.filter((x) => x.organ === o.id) : null;
       const n = (v) => (mein ? mein.filter((x) => x.verbindung === v).length : null);
-      return { id: o.id, element: o.element, name: o.name, macht: o.macht, gerade: geradeVon(o.id, kontext), bausteine: mein, zahl: mein ? mein.length : null, verbunden: n("verbunden"), teilweise: n("teilweise"), allein: n("allein"), ausserhalb: n("ausserhalb") };
+      const pflicht = mein ? mein.filter((x) => x.verbindung !== "ausserhalb") : null, aktiv = pflicht && pflicht.length ? pflicht.every((x) => x.verbindung === "verbunden" && x.an !== false) : null;   // « bewusst außerhalb » ne manque pas
+      return { id: o.id, element: o.element, name: o.name, macht: o.macht, ein: o.ein, aus: o.aus, weg: aktiv == null ? "ungelesen" : aktiv ? "aktiv" : "unvollstaendig", wegText: WEG_WORT[aktiv == null ? "ungelesen" : aktiv ? "aktiv" : "unvollstaendig"], gerade: geradeVon(o.id, kontext), bausteine: mein, zahl: mein ? mein.length : null, verbunden: n("verbunden"), teilweise: n("teilweise"), allein: n("allein"), ausserhalb: n("ausserhalb") };
     }) };
 }
 
@@ -89,10 +92,11 @@ export const ASSISTENTEN = Object.freeze([
   { id: "statistik", name: "Entscheidungscenter", organ: "gedaechtnis", wirkt: ["glied", 7], macht: "Hält beschlossene Maßnahmen und ihre Fristen fest.", herkunft: ["statistik_entscheidungen"], wo: "/finanzen" },
   { id: "josan", name: "Josan", organ: "stimme", wirkt: null, macht: "Beantwortet Fragen und führt Aufträge nach deinem Ja aus.", stumm: "Josan antwortet, wenn du fragst. Dazu liest das Planspiel nichts mit.", wo: "/assistent" },
 ]);
-export function assistentenModell(stand, { profilNamen = null } = {}) {
+export function assistentenModell(stand, { profilNamen = null, ansichten = null } = {}) {
+  const darf = (wo) => wo && (!Array.isArray(ansichten) || ansichten.includes(wo.slice(1)));   // un écran que le profil n'ouvre pas : aucun lien
   const fakten = obj(stand) ? arr(stand.fakten) : null;
   return ASSISTENTEN.map((a) => {
-    const kopf = { id: a.id, name: a.name, organ: a.organ, organName: ORGANE.find((o) => o.id === a.organ).name, platz: a.wirkt ? platz(...a.wirkt) : null, macht: a.macht, link: a.wo };
+    const kopf = { id: a.id, name: a.name, organ: a.organ, organName: ORGANE.find((o) => o.id === a.organ).name, platz: a.wirkt ? platz(...a.wirkt) : null, macht: a.macht, link: darf(a.wo) ? a.wo : null };
     if (a.stumm) return { ...kopf, meldet: null, stunden: null, geschaetzt: false, gerade: a.stumm, arten: null };
     if (!fakten) return { ...kopf, meldet: null, stunden: null, geschaetzt: false, gerade: "Gerade: nicht gelesen.", arten: null };
     const f = fakten.filter((x) => obj(x) && x.offen !== false && (a.herkunft ? a.herkunft.includes(txt(x.herkunft)) : a.regel.test(txt(x.regel))));
