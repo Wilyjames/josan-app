@@ -10,6 +10,7 @@
 //  Ce fichier n'importe RIEN de la V2 : le composant (WennSimulation1221.jsx, hôte inscrit) est chargé par import() à l'ouverture.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
+import { wennEinsAn, listeOhneLeeres } from "./wennEins1222.js";   // WENN-EINS P1 (planspiel:wenn_eins_1222 ; AUS : la Probe d'hier)
 
 export const WENN_SIM_SCHALTER = "planspiel:wenn_simulation_1221";
 /** `an` : la porte des bancs (sinon la carte des clés). Toute erreur : AUS. */
@@ -42,11 +43,14 @@ export function stadtMarken(r, art, projekte = null) {
 
 let modulP = null;
 const modulLaden = () => (modulP || (modulP = import("./WennSimulation1221.jsx")));
+let einsP = null;
+const einsLaden = () => (einsP || (einsP = import("./WennEins1222.jsx")));
 
 /** Pose sur PL_APP l'accesseur NON énumérable `wennSim` (Object.keys inchangé), clé AN seulement. AUS : rien. */
-export function wennSimAnlegen(app, { an = wennSimAn } = {}) {
+export function wennSimAnlegen(app, { an = wennSimAn, einsAn = wennEinsAn } = {}) {
   if (!app || typeof app !== "object" || Object.getOwnPropertyDescriptor(app, "wennSim")) return app;
-  if (!an()) return app;
+  const eins = einsAn();   // WENN-EINS : l'entrée unique vaut aussi sans l'ancienne Probe
+  if (!eins && !an()) return app;
   const merk = { art: null, wahl: null };   // le choix survit aux relectures de la ville (le tiroir est repeint)
   let wurzel = null, ort = null;
   const markieren = (m) => {
@@ -64,9 +68,10 @@ export function wennSimAnlegen(app, { an = wennSimAn } = {}) {
       if (wurzel) { try { wurzel.unmount(); } catch { /* déjà parti */ } wurzel = null; ort = null; }
       if (!el) { markieren(null); return; }
       ort = el;
-      modulLaden().then((M) => { if (ort !== el) return; wurzel = M.montieren(el, { heute: app._heute || undefined, profil: app._profil || null, merk, markieren, projekte }); }, () => { /* module tombé : rien */ });
+      (eins ? einsLaden : modulLaden)().then((M) => { if (ort !== el) return; wurzel = M.montieren(el, { heute: app._heute || undefined, profil: app._profil || null, merk, markieren, projekte }); }, () => { /* module tombé : rien */ });
     },
   };
+  if (eins) wennSim.liste = listeOhneLeeres;   // la ville (p1b-app.js) ne montre plus les entrées sans effet ; AUS : absent
   Object.defineProperty(app, "wennSim", { enumerable: false, configurable: true, value: wennSim });
   return app;
 }

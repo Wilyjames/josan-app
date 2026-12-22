@@ -40,6 +40,10 @@ const imWorker = (welt) => new Promise((ja, nein) => {
   try { w.postMessage({ nr: n, welt, karte: { ...readFromKarte() } }); } catch (f) { offen.delete(n); nein(f); }
 });
 
+/** C2-PS-WENN-EINS (22.12.2026, planspiel:wenn_eins_1222) : `gesamtPruefen(welt)` d'une COPIE dans le même Worker (sinon dans la
+ *  page) ; le résultat n'entre dans AUCUN cache (`laufAbschliessen` n'est pas appelé : une Probe n'est pas un état lu). */
+export const gesamtImHintergrund = (welt) => imWorker(welt).catch(() => gesamtPruefen(welt));
+
 const laufend = new Map();
 /** Le même résultat que `lauf(stand, { heute })`, sans tenir l'écran : → Promise<l>. Deux demandes du même état : une seule. */
 export function laufImHintergrund(stand, { heute = "" } = {}) {
