@@ -84,3 +84,42 @@ Détail du coût et du risque de l'option A :
 2. Si le Chef veut nettement moins (≈ 1,5 s), **seule l'option A** le donne. Je propose de la valider d'abord par un **prototype de mesure** de 1 à 2 jours, rangé hors de l'app derrière une clé de build AUS : une Lage rendue avec des props factices, sans App, au même banc. Ce prototype donne le plafond réel du gain avant d'écrire le vrai hôte. Si le plafond mesuré est inférieur à 0,8 s, on s'arrête là.
 3. B1 n'est utile que comme **suite** de l'option A, ou si l'on accepte des gains à peine mesurables.
 4. B2 n'est pas recommandé : le risque sur les données métier est élevé pour un gain plus faible que A.
+
+## 5. Prototype de mesure de l'option A — le plafond mesuré (22.12, accord COORD2 06:37Z)
+
+**Ce qu'est le prototype.**
+- Branche `c2/vitesse-proto-lage-1221` @ d5db87a5fd8, base h88, **jamais livrée**.
+- Clé de build `VITE_PROTO_LAGE_OHNE_APP_1221` : AUS par défaut, et AUS ne branche aucun plugin.
+- Quand elle est AN, les import() d'App par AuthGate, main.jsx et MaSchlank visent un hôte minimal qui ne rend que la Lage :
+  - la feuille AppStil ;
+  - `lage` calculée par le vrai `lageFuer` avec des sources **vides** ;
+  - aucune autre prop.
+- App reste au graphe par un import() jamais appelé, pour que les gardes de build soient contentes, mais il sort de la Hülle : `geteilt` passe de 9,87 à 8,53 Mo bruts. La coque statique de la Lage, à elle seule, vit dans geteilt.
+
+**Banc.** Même banc P9, compte Chefin, Europe/Berlin, AUS (h88) et prototype alternés, 5 passages, aucun passage raté. Médianes :
+
+| Scénario | AUS (h88) | Prototype « Lage seule » | Écart |
+|---|---|---|---|
+| Froid avec 3 s de frappe, 390 | 3,37 s (script 1,71 s) | **0,42 s** (script 0,16 s) | −2,9 s |
+| Froid avec 3 s de frappe, 1280 | 3,32 s | **0,79 s** | −2,5 s |
+| Froid avec clic immédiat, 390 | 5,42 s | **3,57 s** | −1,85 s |
+| Réseau rapide avec frappe, 390 | 2,72 s | **0,57 s** | −2,15 s |
+
+La base AUS est plus lente que ce matin (2,5–2,8 s alors), parce que la machine est plus chargée. Les deux colonnes ont été mesurées dans la même série.
+
+**Ce que le plafond ne contient pas.** Le vrai hôte devra encore payer :
+- le chargement des données qui servent aux props : weeks/plan_wochen, unbestätigt, ln, antraege, ungelesen, droits ;
+- le code qui les calcule : dispoHeute, vorwarnZeilen, dispoErledigen, les sources de lageFuer ;
+- la coque visible : nav, JosanBand, ZentraleBand, DispoTeamLeiste, ZwillingModulBand ;
+- des listes remplies.
+
+Côté coût, une seule chose est déjà là : les hooks de la Lage elle-même (radar, relais, vorwarnung, fristen, ablauf_kontrolle) appellent leurs RPC.
+
+Le gain réel sera donc plus petit que le plafond. Même si ce reste coûtait 1 s, le gain dépasserait encore 1,5 s en froid avec frappe. **Le plafond dépasse donc largement le seuil de 0,8 s.**
+
+**Si l'on écrit le vrai hôte**, la suite proposée, avec l'accord de COORD2 :
+- une clé de build AUS ;
+- la Lage et sa coque rendues avec les **vraies** props, calculées par les mêmes fonctions qu'App, à partir des mêmes lectures ;
+- App chargé ensuite, qui prend la main sans remontage visible ;
+- la preuve que le DOM et les styles calculés de la Lage sont identiques à AUS, pour les 15 rôles Büro × 390, 820 et 1280, et que les appels RPC sont les mêmes ;
+- une mesure à froid et avec cache.

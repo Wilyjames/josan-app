@@ -1,4 +1,4 @@
-# État C2-VITESSE — 22.12.2026 06:42Z UTC
+# État C2-VITESSE — 22.12.2026 06:59Z UTC
 
 ## 1. Identité / mission
 - **Nom** : C2-VITESSE, fenêtre fille de COORD2 (session COORD2 `session_013TyqLHrk3FbtwnUwvU93ET`).
@@ -30,7 +30,7 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-06:42Z UTC — **prototype de mesure « Lage d'abord »** (accord COORD2 06:37Z : mesure seulement) : 1er essai, Lage 0,64 s après le clic, contre ≈ 2,5 s pour AUS (props factices, sans coque autour). Série AUS/proto de 5 passages en cours.
+06:59Z UTC — **prototype « Lage d'abord » mesuré** : plafond, froid avec frappe, 390 3,37 → 0,42 s, 1280 3,32 → 0,79 s ; clic immédiat 5,42 → 3,57 s. Résultat dans ETUDE-COQUE §5. J'attends l'accord de COORD2 pour écrire le vrai hôte.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -57,18 +57,8 @@
 - **P9** (outils de banc) c2/vitesse-p9-1221 @ 06e3e0c7f7c, CONTROLE-OK, PRÊT 06:27Z. **Étude** ETUDE-COQUE-1221.md (bus a7258f91a5).
 
 ## 4. En ce moment
-- Worktree `/home/user/josan-app`, branche locale `c2/vitesse-proto-lage-1221` (base h88). Non commis :
-  - `scripts/lib/proto-lage-1221.mjs` : clé de build `VITE_PROTO_LAGE_OHNE_APP_1221`, AUS. Quand elle est AN, les import() d'App par AuthGate, main.jsx et MaSchlank visent un hôte minimal qui ne rend que la Lage (lageFuer réel, sources vides). App reste au graphe par un import() jamais appelé, mais sort de la Hülle.
-  - la ligne PLAN.plugin dans vite.config.js ;
-  - `scripts/c2-vitesse/app-p9-tmp.mjs` : copie temporaire du banc P9, **à supprimer, jamais à commettre**.
-- Banc `scratchpad/messen-proto.sh` en cours (journaux `mp-*.log`, fin signalée par `mp-fertig`) : dist-h88 contre dist-proto, 5 passages. Scénarios :
-  - froid avec frappe, à 390 et 1280 ;
-  - froid avec clic immédiat, à 390 ;
-  - réseau rapide, à 390.
-- Ce que le plafond ne contient pas :
-  - les données d'App qui servent aux props (weeks, ub, ln, antraege), ni le code qui les calcule ;
-  - la coque autour (nav, bandes) ;
-  - des listes remplies.
+- Rien de non commis. Le prototype est sur `c2/vitesse-proto-lage-1221` @ d5db87a5fd8 (base h88, clé AUS, jamais livré).
+- J'attends la décision de COORD2 sur le vrai hôte « Lage d'abord ».
 
 ## 5. Prochaines étapes
 1. Découpage de fond de la coque d'App (accord COORD2 04:26Z), par petits paquets sous clé de build AUS, avec mesure à froid et avec cache, et preuve de styles et rendus identiques. On commence par ce qui pèse le plus.
