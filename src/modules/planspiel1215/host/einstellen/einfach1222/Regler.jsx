@@ -6,6 +6,9 @@ import { useId, useState } from "react";
 import { Knopf, Zustand } from "../../plan1222/design/Bauteile.jsx";
 import { gleich, schritt, wertText, GRUND_MAX } from "./lage.js";
 import { useLage } from "./useLage.js";
+import { stufenBeispiel } from "./stufen.js";
+import { herkunftText } from "./herkunft.js";
+import { NurFuer } from "./NurFuer.jsx";
 
 function Zahl({ r, wert, waehlen, laeuft }) {
   const g = r.grenzen, runter = typeof wert === "number" && g.min != null && wert <= g.min, hoch = typeof wert === "number" && g.max != null && wert >= g.max;
@@ -33,7 +36,7 @@ function Spanne({ r, wert, waehlen, laeuft }) {
 }
 
 /** Un choix : fermé, il montre la valeur ; ouvert, des phrases à cocher (au plus 5, le reste derrière « Alle zeigen »). */
-function Wahl({ r, wert, waehlen, laeuft }) {
+function Wahl({ r, wert, waehlen, laeuft, einspruch = null }) {
   const [offen, setOffen] = useState(false), [alle, setAlle] = useState(false), name = useId();
   const frei = (r.grenzen.optionen || []).filter((o) => !o.gesperrt);
   if (!offen) return <button type="button" className="e22-wahl" aria-expanded="false" disabled={laeuft} onClick={() => setOffen(true)}><span>{wertText(r, wert)}</span><b>ändern</b></button>;
@@ -45,7 +48,7 @@ function Wahl({ r, wert, waehlen, laeuft }) {
       {kurz.map((o) => (
         <label key={JSON.stringify(o.wert)} className="e22-option">
           <input type="radio" name={name} checked={gleich(o.wert, wert)} onChange={() => { waehlen(o.wert); setOffen(false); }} />
-          <span>{o.text}{r.empfohlen && gleich(o.wert, r.empfohlen.wert) ? <small> · Vorschlag des Zwillings</small> : null}</span>
+          <span>{o.text}{r.empfohlen && gleich(o.wert, r.empfohlen.wert) ? <small> · Vorschlag des Zwillings</small> : null}{r.form === "stufe" && typeof o.wert === "number" ? <small className="e22-beispiel">{stufenBeispiel(o.wert, einspruch)}</small> : null}</span>
         </label>
       ))}
       {kurz.length < frei.length ? <Knopf art="still" onClick={() => setAlle(true)}>Alle {frei.length} zeigen</Knopf> : null}
@@ -88,13 +91,15 @@ export function ReglerZeile({ lage, regler: r, knapp = false }) {
     <li className="e22-regler" data-e22-regler={r.id} data-e22-neu={neu ? "" : undefined}>
       {knapp ? null : <h4>{r.name}</h4>}
       <p className="e22-satz">{r.satz}</p>
-      {zu ? <p className="e22-fest"><b>{r.heute.text}</b><span>{zu}</span></p> : <Form r={r} wert={wert} waehlen={waehlen} laeuft={Z.laeuft} />}
+      {zu ? <p className="e22-fest"><b>{r.heute.text}</b><span>{zu}</span></p> : <Form r={r} wert={wert} waehlen={waehlen} laeuft={Z.laeuft} einspruch={r.form === "stufe" ? lage.nach("netz.einspruch_stunden")?.heute.wert ?? null : undefined} />}
+      {herkunftText(r) ? <p className="e22-neben" data-e22-herkunft="">{herkunftText(r)}</p> : null}
       {knapp ? null : neu ? <p className="e22-neben">Heute: {r.heute.text}. <button type="button" className="e22-link" disabled={Z.laeuft} onClick={() => lage.verwerfen([r.id])}>So lassen</button></p>
         : !zu && r.empfohlen && !gleich(r.empfohlen.wert, r.heute.wert) ? (
           <div className="e22-vorschlag"><p><b>Der Zwilling schlägt vor: {r.empfohlen.text}.</b> {r.empfohlen.warum}</p><Knopf data-e22-vorschlag onClick={() => waehlen(r.empfohlen.wert)}>Vorschlag nehmen</Knopf></div>
         ) : null}
       {neu && !knapp ? <Wirkung w={Z.wirkung[r.id]} /> : null}
       {neu && r.grundNoetig ? <label className="e22-grund" htmlFor={grundId}>Grund<input id={grundId} type="text" autoComplete="off" maxLength={GRUND_MAX} value={Z.grund[r.id] ?? r.grundVorschlag ?? ""} onChange={(e) => lage.grundSetzen(r.id, e.target.value)} /></label> : null}
+      {knapp && r.frist?.portee !== "firma" ? null : <NurFuer lage={lage} regler={r} Zeile={ReglerZeile} />}
       {Z.fehler[r.id] ? <p className="e22-fehler" role="alert">{Z.fehler[r.id]}</p> : null}
     </li>
   );

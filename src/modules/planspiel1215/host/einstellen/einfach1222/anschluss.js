@@ -5,6 +5,9 @@
 //  Ce que le catalogue ne sait pas calculer, il le dit (« Wirkung nicht berechenbar ») ; l'écran n'ajoute aucun chiffre.
 //  L'historique vient des journaux de l'app (reglerVerlauf) ; pas lus : les gestes de cette visite, et la lacune est dite.
 // ============================================================
+import { zieleWahr } from "./auswahl.js";
+import { dingeJetzt } from "../../plan1222/dinge/halten.js";
+import { autonomieModell } from "../../plan1222/motor/autonomie.js";
 
 export const EXTRA_MS = 5 * 60 * 1000;
 const EXTRA = ["traeger", "profilziel", "stufe5", "pult", "dossier"];
@@ -32,6 +35,11 @@ export function portenBauen(app, R, { neuLaden = null, geaendert = () => {}, jet
     wirkung: (regler, wert) => R.reglerWirkung(regler, wert, basis()),
     nach: (id) => (app._q ? R.reglerNach(katalog(), id) : null),
     fuer: (ort, hoechstens) => (app._q ? R.reglerFuer(katalog(), ort, { hoechstens }) : { zuerst: [], mehr: [] }),
+    /** La même Frist ailleurs : une Baustelle, un profil, ou toutes les Baustellen d'un client (lues dans les semaines). */
+    nurFuer: (regler, wo) => (app._q ? R.reglerNurFuer(katalog(), regler, wo) : null),
+    kunden: () => (app._q ? R.kundenListe(quellen()) : null),
+    baustellen() { const k = app._q ? R.kundenListe(quellen()) : null, s = (app.stunde && app.stunde.projekte) || []; return k || s.length ? [...new Set([...(k || []).flatMap((x) => x.baustellen), ...s.map((p) => p.name)].filter(Boolean))].sort((a, b) => a.localeCompare(b, "de")) : null; },
+    fuerKunde: (regler, kunde) => (app._q ? R.reglerFuerKunde(katalog(), regler, kunde) : null),
     /** La personne ouvre un réglage : lire ce que la ville ne lit pas ; au plus une fois par 5 minutes. */
     oeffnen() {
       if (laedt || !app._q || (extraAm && jetzt() - extraAm < EXTRA_MS)) return laedt || Promise.resolve();
@@ -51,7 +59,9 @@ export function portenBauen(app, R, { neuLaden = null, geaendert = () => {}, jet
       if (r && r.ok) { journale.add("dossier").add("katalog"); eigene = eigene.filter((x) => x.beleg !== beleg); }
       return r;
     },
-    ziele: () => (app.stunde ? R.zieleListe({ stand: app.stunde }) : []),
+    ziele: () => (app.stunde ? zieleWahr(R.zieleListe({ stand: app.stunde }), { profil: kontext().profil, geteilt: (dingeJetzt(app) || {}).geteilt }) : []),
+    /** Ce que l'Autopilot a fait en 28 jours : exécuté, corrigé, erreurs ; null = pas lu. */
+    rueckblick: () => (app._q && app._q.autonomie ? autonomieModell(app._q.autonomie).summe : null),
     wege: (zielId) => R.wegeZumZiel(zielId, { ...basis(), katalog: katalog() }),
     /** Les décisions déjà prises ; si leur journal n'est pas lu, au moins celles de cette visite. */
     verlauf() {

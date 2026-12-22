@@ -15,19 +15,23 @@ const S = []; for (let n = 0; n < 3; n++) { const s = await bank.sitzung({ drole
 const p = S[0], minuten = (t) => `${Math.round((Date.now() - t) / 6000) / 10} min`, t0 = Date.now(); let listeOffen = false;
 const ids = await p.evaluate(() => window.PL.ids()), innen = await p.evaluate(() => window.PL.ids().filter((id) => { try { const w = window.PL_APP.innen.was(id); return w && w.art === "innen"; } catch { return false; } }));
 console.log("Elemente", ids.length, "Innere", innen.length);
-async function fichen() {
+async function fichen(p, ids) {
   for (let i = 0; i < ids.length; i += 40) await p.evaluate((teil) => { for (const id of teil) for (const r of ["was", "passiert", "stellen", "wenn"]) { try { window.PL_SEITE.oeffne(id, r); const b = document.querySelector(".pl-seite"); for (let n = 0; n < 12; n++) { const x = b.querySelector('.pl-blatt [data-fach][aria-expanded="false"]'); if (!x) break; x.click(); } if (r === "stellen") for (const q of [...b.querySelectorAll("[data-stinfo]")].slice(0, 6)) { const y = b.querySelector(`[data-stinfo="${CSS.escape(q.dataset.stinfo)}"]`); if (y) y.click(); } window.__SAMMLE(b.querySelector(".pl-blatt"), `${id}/${r}`); window.__N.fichen = (window.__N.fichen || 0) + 1; } catch (e) { window.__N.fehler = `${id}/${r} ${e}`; } } }, ids.slice(i, i + 40));
+  console.log("Fichen", ids.length, "fertig", minuten(t0));
+}
+async function rest() {
   for (const f of ["ueberblick", "laeuft", "platz", "wenn", "stellen"]) { await p.evaluate((x) => { try { window.PL_SEITE.frage(x); } catch { /* andere Namen */ } }, f); await p.waitForTimeout(400); await p.evaluate((x) => window.__SAMMLE(document.querySelector(".pl-seite"), `frage/${x}`), f); }
   await p.evaluate(() => window.__SAMMLE(document.querySelector(".ps1215"), "karte"));
   const L = p.getByRole("button", { name: "Liste", exact: true }).first(); if (await L.count()) { await L.click({ timeout: 5000, force: true }).catch((e) => console.log("Liste nicht offen", e.message.slice(0, 80))); listeOffen = await p.waitForFunction(() => { const t = document.querySelector('.ps-liste-tor[data-blick="liste"]'); return !!t && !t.querySelector(".ps-liste-laedt") && t.textContent.length > 500; }, null, { timeout: 30000 }).then(() => true, () => false); for (let n = 0; n < 4; n++) { await p.evaluate(() => { for (const b of [...document.querySelectorAll('.ps-liste [aria-expanded="false"], .ps1215l [aria-expanded="false"], details:not([open]) > summary')].slice(0, 400)) b.click(); }); await p.waitForTimeout(300); } await p.evaluate(() => window.__SAMMLE(document.querySelector("main") || document.body, "liste")); }
-  console.log("Fichen, Fragen, Liste fertig", minuten(t0), "Liste offen:", listeOffen);
+  console.log("Fragen, Karte, Liste fertig", minuten(t0), "Liste offen:", listeOffen);
 }
 async function innere(p, teil) {
   let auf = 0;
   for (const id of teil) { if (await p.evaluate((x) => { try { return window.PL_SEITE.innen(x); } catch { return false; } }, id)) { auf++; await p.waitForTimeout(220); await p.evaluate((x) => { const e = document.querySelector(".pli"); if (e) { for (const b of [...e.querySelectorAll('[aria-expanded="false"]')].slice(0, 8)) if (!b.closest("a")) b.click(); } window.__SAMMLE(e, `innen/${x}`); window.PL_APP.innen.schliessen && document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); }, id); } }
   console.log("Innere", auf, "von", teil.length, minuten(t0)); return auf;
 }
-const [, a, b] = await Promise.all([fichen(), innere(S[1], innen.filter((_, n) => n % 2 === 0)), innere(S[2], innen.filter((_, n) => n % 2 === 1))]);
+const drittel = (l, n) => l.filter((_, i) => i % 3 === n);
+const auf = (await Promise.all(S.map(async (q, n) => { await fichen(q, drittel(ids, n)); return innere(q, drittel(innen, n)); }))).reduce((x, y) => x + y, 0); await S[0].reload(); await S[0].waitForFunction(() => !!(window.PL && window.PL_SEITE), null, { timeout: 60000 }).catch(() => {}); await S[0].evaluate(vorbereiten).catch(() => {}); await rest();
 const F = new Map(); let N = null; for (const q of S) { const [n, l] = await q.evaluate(() => [window.__N, [...window.__F]]); if (q === p) N = n; for (const [t, wo] of l) F.set(t, [...(F.get(t) || []), ...wo]); }
 const L = [...F].sort((x, y) => y[1].length - x[1].length), ganz = N.fichen === ids.length * 4 && a + b === innen.length && listeOffen;
 console.log(JSON.stringify(N), "Fichen×Reiter", ids.length * 4, "vollständig:", ganz, "Fundstellen:", L.length); for (const [t, wo] of L.slice(0, 90)) console.log(`${wo.length}× ${t}   @ ${[...new Set(wo)].slice(0, 4).join(", ")}`);

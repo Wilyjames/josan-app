@@ -59,6 +59,18 @@ expect(lage.porten.verlauf().slice(0, 2).map((x) => [x.name, x.nachherText, !!x.
     for (const o of ["g2", "g3", "g5", "prof.lnb", "bed.person_regel", "abl.ersatz", "kat.z1", "proj.Baustelle B"]) { const x = ortWahl(porten, o); expect(x.zuerst.length, o).toBeGreaterThan(0); expect(x.zuerst.length).toBeLessThanOrEqual(3); }
     for (const r of ortWahl(porten, "prof.lohn").zuerst) expect(r.darf.ja).toBe(false);
   });
+  it("la même Frist pour un client : une ligne par Baustelle, un seul « Übernehmen », tout revient ; le Betrieb ne bouge pas", async () => {
+    const { w, app, porten, lage } = await bauen();
+    const tag = (baustelle, kunde) => ({ titles: [baustelle], days: [{ baustelle, kunde, uhrzeit: "06:00-14:30" }], pers: [{ perDay: [{ gemeldet: "Probe" }] }] });
+    app._q = { ...app._q, leitstand: { ...app._q.leitstand, weeks: [{ tag: "KW51", monday: "2026-12-14", blocks: [tag("Baustelle A", "Kunde X"), tag("Baustelle B", "Kunde X"), tag("Baustelle C", "Kunde Y")] }] } };
+    const f = lage.nach("frist.objektiv.ln_3t"), kunden = porten.kunden(); expect(kunden.length).toBeGreaterThan(0);
+    const g = porten.fuerKunde(f, kunden[0].kunde); expect(g.regler.length).toBe(kunden[0].baustellen.length); expect(porten.baustellen()).toEqual(expect.arrayContaining(kunden[0].baustellen));
+    for (const r of g.regler) lage.waehlen(r, 4); expect(w.rufe).toEqual([]);
+    const x = await lage.uebernehmen(); expect(x.fehler).toEqual({}); expect(x.getan).toHaveLength(g.regler.length); expect(w.rufe.every(([n, o]) => n === "frist" && o.portee === "projekt")).toBe(true);
+    expect(lage.nach(f.id).heute.wert).toBe(5); expect(lage.nach(g.regler[0].id).heute.wert).toBe(4);
+    expect(await lage.zurueck(lage.stand().letzte)).toBe(true); expect(lage.nach(g.regler[0].id).heute.wert).toBe(5);
+    expect(porten.nurFuer(f, { profil: "lnb" }).id).toBe("frist.objektiv.ln_3t@profil:lnb");
+  });
   it("nos attributs portent notre préfixe : la ville écoute data-zurueck, data-auf… sur tout son tiroir", () => {
     const dir = new URL("../", import.meta.url);
     for (const f of readdirSync(dir).filter((x) => x.endsWith(".jsx"))) for (const a of readFileSync(new URL(f, dir), "utf8").match(/\bdata-[a-z0-9-]+/g) || []) expect(a, f).toMatch(/^data-e22-/);

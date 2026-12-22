@@ -27,7 +27,8 @@ export function lageVon(app) {
 export const einfachGelesen = (app) => { const l = app && app._e22; if (l) l.gelesen(); };
 
 /** L'élément de la fiche ouverte (id du socle : g3, prof.qm, bed.fahrzeug…). */
-const offenerOrt = () => { try { const s = window.PL_SEITE && window.PL_SEITE.stand(); return (s && s.karte) || null; } catch { return null; } };
+const REGLER_ORT = { "org.haende": "regler", "org.regler": "regler", "zw.tuerme": "regler" };   // là où l'on règle ce que le Zwilling fait seul
+const offenerOrt = () => { try { const s = window.PL_SEITE && window.PL_SEITE.stand(), k = (s && s.karte) || null; return REGLER_ORT[k] || k; } catch { return null; } };
 
 /**
  * La page dans la question « Einstellen », et les réglages du lieu dans l'onglet « Einstellen » d'une fiche. `seite` : le tiroir.
@@ -38,7 +39,8 @@ export function platzHalten(app, dok = typeof document !== "undefined" ? documen
   const seite = dok && dok.querySelector(".ps1215 .pl-seite");
   if (!seite || !lageVon(app) || seite._e22) return;
   const teile = { frage: null, blatt: null };
-  const falten = (titel, knoten) => { const d = dok.createElement("details"), s = dok.createElement("summary"); d.className = "e22-alle"; s.textContent = titel; d.append(s, ...knoten); return d; };
+  const auf = new Set();   // la ville refait ce repli à chaque redessin : ouvert, il le reste
+  const falten = (titel, knoten, k = titel) => { const d = dok.createElement("details"), s = dok.createElement("summary"); d.className = "e22-alle"; s.textContent = titel; d.open = auf.has(k); s.addEventListener("click", () => { if (d.open) auf.delete(k); else auf.add(k); }); d.append(s, ...knoten); return d; };
   const platz = (art) => { if (!teile[art]) { const k = dok.createElement("div"); k.className = "e22-platz"; teile[art] = { k, w: createRoot(k) }; } return teile[art]; };
   const legen = () => {
     if (app.zeit && app.zeit.jetzt === false) return;   // hors « Jetzt » : la ville reste en lecture seule
@@ -49,7 +51,7 @@ export function platzHalten(app, dok = typeof document !== "undefined" ? documen
     if (o5 && lage.porten.oeffnen) lage.porten.oeffnen();   // ce que la ville ne lit pas ; à l'arrivée, legen repasse
     if (o5 && ort && !o5.closest(".pl-blatt-i").querySelector(".e22-platz") && ortWahl(lage.porten, ort).zuerst.length) {
       const p = platz("blatt"); p.w.render(createElement(OrtRegler, { key: ort, lage, ort, titel: "" }));
-      const d = falten("Alle Einstellungen an diesem Ort", []); o5.replaceWith(p.k, d); d.append(o5);
+      const d = falten("Alle Einstellungen an diesem Ort", [], `ort|${ort}`); o5.replaceWith(p.k, d); d.append(o5);
     }
   };
   Object.defineProperty(app, "_e22Legen", { value: legen, configurable: true, writable: true });

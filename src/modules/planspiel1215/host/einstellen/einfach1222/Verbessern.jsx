@@ -2,9 +2,10 @@
 import { useEffect, useState } from "react";
 import { Knopf, Laden, Leer, Fehler, Zustand } from "../../plan1222/design/Bauteile.jsx";
 import { Wirkung, ReglerZeile } from "./Regler.jsx";
+import { herkunftText } from "./herkunft.js";
 import { useLage } from "./useLage.js";
 import { gleich, stundenText, wertText } from "./lage.js";
-import { zieleOrdnen, zusammenSatz } from "./auswahl.js";
+import { wegeVorn, zieleOrdnen, zielStand, zusammenSatz } from "./auswahl.js";
 
 function Weg({ lage, weg, still }) {
   const Z = useLage(lage), r = lage.nach(weg.regler.id) || weg.regler, an = Object.prototype.hasOwnProperty.call(Z.entwurf, r.id), [offen, setOffen] = useState(false);
@@ -15,6 +16,7 @@ function Weg({ lage, weg, still }) {
   return (
     <li className="e22-weg" data-e22-weg={r.id} data-e22-an={an ? "" : undefined}>
       {rat || an ? <label><input type="checkbox" checked={an} disabled={!!zu || Z.laeuft} onChange={() => (an ? lage.verwerfen([r.id]) : lage.waehlen(r, weg.wert, weg.wirkung))} />{kopf}</label> : <p className="e22-ohne">{kopf}</p>}
+      {offen || !herkunftText(r) ? null : <p className="e22-neben" data-e22-herkunft="">{herkunftText(r)}</p>}
       {zu ? <p className="e22-neben">{zu}</p> : an || (rat && !still) ? <Wirkung w={w} quelle={false} /> : !rat && weg.hinweis ? <p className="e22-neben">{weg.hinweis}</p> : null}
       {!zu ? <button type="button" className="e22-link" aria-expanded={offen} onClick={() => setOffen(!offen)}>{offen ? "Schließen" : rat ? "Anderen Wert wählen" : "Wert wählen"}</button> : null}
       {offen ? <ul className="e22-reglerliste"><ReglerZeile lage={lage} regler={r} knapp /></ul> : null}
@@ -36,7 +38,8 @@ export function Ziel({ lage, ziel, onZurueck, zusammenSetzen }) {
   const gut = !!(wege && !wege.fehler), satz = gut ? zusammenSatz(wege, Z.entwurf, gleich, stundenText) : null;
   useEffect(() => { zusammenSetzen(satz); return () => zusammenSetzen(null); }, [satz, zusammenSetzen]);
   // trois chemins d'abord (ceux qui ont une valeur conseillée), le reste derrière « Mehr »
-  const vorn = gut ? wege.wege.filter((w) => w.wert != null).slice(0, 3) : [], zeigen = !gut ? [] : alle ? wege.wege : vorn.length ? vorn : wege.wege.slice(0, 3);
+  const vorn = gut ? wege.wege.filter((w) => w.wert != null) : [], zeigen = !gut ? [] : alle ? wege.wege : wegeVorn(wege.wege, lage.porten.fuer ? lage.porten.fuer(ziel.ort, 6).zuerst : []);
+  const stand = zielStand(ziel);
   const mitRat = zeigen.filter((w) => w.wert != null && w.wirkung), stumm = mitRat.length > 1 && mitRat.every((w) => !w.wirkung.berechenbar && w.wirkung.grund === mitRat[0].wirkung.grund);   // la même phrase partout : dite une fois
   const s = lage.porten.stand() || {}, m = (/^ziel\.g(\d)$/.exec(ziel.id) && (s.glieder || []).find((g) => `g${g.nr}` === ziel.ort)?.messung) || null, offen = m && m.soll != null && m.ist != null && m.abstandStunden != null ? Math.max(0, m.soll - m.ist - m.abstandStunden) : 0;
   const max = m && m.soll ? Math.max(m.soll, m.ist || 0) : 0, best = gut && wege.beste && wege.beste.stunden != null ? wege.beste : null;
@@ -45,9 +48,11 @@ export function Ziel({ lage, ziel, onZurueck, zusammenSetzen }) {
       <button type="button" className="e22-link" onClick={onZurueck}>← Alle Ziele</button>
       <h3>{ziel.satz}</h3>
       <dl className="e22-lage">
-        <div><dt>{ziel.abstandStunden != null && ziel.abstandStunden <= 0 ? "Diese Woche" : "Diese Woche fehlen"}</dt><dd data-e22-leer={ziel.abstandStunden == null ? "" : undefined}>{ziel.abstandStunden == null ? "nicht gelesen" : ziel.abstandStunden <= 0 ? "erreicht" : stundenText(ziel.abstandStunden)}</dd></div>
+        <div><dt>{stand.art === "fehlt" ? "Diese Woche fehlen" : "Diese Woche"}</dt><dd data-e22-leer={stand.art === "fehlt" || stand.art === "erreicht" ? undefined : ""}>{stand.art === "fehlt" ? stundenText(ziel.abstandStunden) : stand.wort}</dd></div>
         <div><dt>In vier Wochen früher bemerkt</dt><dd data-e22-leer={best ? undefined : ""}>{best ? `${best.mindestens ? "mind. " : ""}${stundenText(best.stunden)}` : wege ? "nicht berechenbar" : "…"}</dd></div>
       </dl>
+      {stand.grund ? <p className="e22-satz" data-e22-grund="">{stand.grund}{stand.art === "nicht" ? " Einstellen kannst du trotzdem." : ""}</p> : null}
+      {ziel.profilText ? <p className="e22-neben">Zuständig: {ziel.profilText}</p> : null}
       {max && m.ist != null ? (
         <div className="e22-balken" role="img" aria-label={`${stundenText(m.ist)} von ${stundenText(m.soll)}`}>
           <i style={{ width: `${(m.ist / max) * 100}%` }} />
@@ -72,9 +77,9 @@ export function Ziele({ lage, onWahl }) {
   return (
     <>
       <h3>Was willst du verbessern?</h3>
-      <ul className="e22-ziele">{l.map((z, i) => (
-        <li key={z.id}><button type="button" data-e22-ziel={z.id} data-e22-erst={i === 0 && z.abstandStunden > 0 ? "" : undefined} onClick={() => onWahl(z)}><span>{z.satz}</span><em data-e22-leer={z.abstandStunden == null ? "" : undefined}>{z.abstandStunden == null ? "nicht gelesen" : z.abstandStunden > 0 ? <><b>{stundenText(z.abstandStunden)}</b> fehlen</> : "erreicht"}</em></button></li>
-      ))}</ul>
+      <ul className="e22-ziele">{l.map((z, i) => { const s = zielStand(z); return (
+        <li key={z.id}><button type="button" data-e22-ziel={z.id} data-e22-erst={i === 0 && z.abstandStunden > 0 ? "" : undefined} onClick={() => onWahl(z)}><span>{z.satz}{s.grund ? <small>{s.grund}</small> : null}</span><em data-e22-stand={s.art} data-e22-leer={s.art === "nicht" ? "" : undefined}>{s.art === "fehlt" ? <><b>{stundenText(z.abstandStunden)}</b> fehlen</> : s.wort}</em></button></li>
+      ); })}</ul>
     </>
   );
 }

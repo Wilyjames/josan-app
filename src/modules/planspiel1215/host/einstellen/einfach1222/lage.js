@@ -32,6 +32,11 @@ export function wertText(regler, wert) {
   if (regler.heute && gleich(wert, regler.heute.wert)) return regler.heute.text;
   if (regler.empfohlen && gleich(wert, regler.empfohlen.wert)) return regler.empfohlen.text;
   const g = regler.grenzen || {};
+  if (regler.art === "traeger" && Array.isArray(wert)) {   // vide = la règle de l'app reprend la main ; choisir la personne déjà en place change quand même quelque chose
+    if (!wert.length) return "automatisch, nach dem Hauptprofil";
+    const n = wert.map((w) => (g.optionen || []).find((o) => gleich(o.wert, w))?.text).filter(Boolean).join(", ") || "Unbekanntes Konto";
+    return regler.heute && n === regler.heute.text ? `${n}, fest gewählt` : n;
+  }
   if (g.optionen) { const o = g.optionen.find((x) => gleich(x.wert, wert)); if (o) return o.text; }
   const e = g.einheitText || g.einheit || "";
   if (Array.isArray(wert)) return wert.map((w) => (g.optionen || []).find((o) => gleich(o.wert, w))?.text).filter(Boolean).join(", ") || "niemand";

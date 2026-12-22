@@ -32,6 +32,9 @@ export const E22_CSS = `
 .e22-ziele>li+li,.e22-profile>li+li,.e22-wege>li+li,.e22-verlauf>li+li,.e22-reglerliste>li+li{border-top:1px solid var(--psd-linie)}
 .e22 :is(.e22-ziele,.e22-profile)>li>button{font-family:inherit;appearance:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--psd-a3);width:100%;min-height:3.5rem;padding:var(--psd-a3) 0;border:0;background:none;color:var(--psd-tinte);font-size:var(--psd-t-text);line-height:1.35;text-align:start;cursor:pointer}
 .e22 em{font-style:normal;font-variant-numeric:tabular-nums}
+.e22-ziele small{display:block;font-size:var(--psd-t-neben);color:var(--psd-leise);font-weight:400}
+.e22-ziele em[data-e22-stand="knapp"]{color:var(--psd-blockiert);font-weight:600}
+.e22-option .e22-beispiel{display:block}
 .e22-ziele em{color:var(--psd-leise);font-size:var(--psd-t-neben);white-space:nowrap}
 .e22-ziele em b{color:var(--psd-stunde);font-size:var(--psd-t-titel);font-weight:700}
 .e22 .e22-ziele button[data-e22-erst]{font-size:var(--psd-t-titel);font-weight:700}
@@ -82,6 +85,10 @@ export const E22_CSS = `
 .e22-option small{color:var(--psd-leise);font-size:var(--psd-t-neben)}
 .e22-fest b{display:block;color:var(--psd-tinte)}
 .e22-fest span{font-size:var(--psd-t-neben);color:var(--psd-leise)}
+.e22-nurfuer{display:grid;gap:var(--psd-a2);padding-inline-start:var(--psd-a4);box-shadow:inset .125rem 0 0 var(--psd-wahl)}
+.e22-reihe{display:flex;flex-wrap:wrap;gap:var(--psd-a2)}
+.e22.e22 .psd-knopf[aria-pressed="true"]{border-color:var(--psd-wahl);background:var(--psd-wahlfl)}
+.e22-namen{display:grid;gap:var(--psd-a2)}
 .e22-vorschlag{display:grid;gap:var(--psd-a2);justify-items:start;padding:var(--psd-a3);border-radius:var(--psd-r-knopf);background:var(--psd-hoch)}
 .e22-vorschlag b{color:var(--psd-tinte)}
 .e22-wirkung{color:var(--psd-text)}

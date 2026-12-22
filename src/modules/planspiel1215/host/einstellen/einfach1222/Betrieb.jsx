@@ -10,6 +10,7 @@ import { useLage } from "./useLage.js";
 import { OrtRegler } from "./Ort.jsx";
 import { Ziele, Ziel } from "./Verbessern.jsx";
 import { niemand, wertText } from "./lage.js";
+import { rueckblick } from "./stufen.js";
 
 const REITER = [{ id: "ziele", name: "Ziele" }, { id: "leute", name: "Wer vertritt wen" }, { id: "darf", name: "Was der Zwilling darf" }, { id: "wirkt", name: "Hat es gewirkt" }];
 
@@ -47,7 +48,9 @@ function Darf({ lage }) {
       <h3>Was darf der Zwilling allein?</h3>
       {ganz ? <ul className="e22-reglerliste"><ReglerZeile lage={lage} regler={ganz} /></ul> : null}
       {rest.length ? <><Knopf art="still" aria-expanded={mehr} onClick={() => setMehr(!mehr)}>{mehr ? "Bereiche schließen" : "Für einen Bereich anders"}</Knopf>{mehr ? <ul className="e22-reglerliste">{rest.map((r) => <ReglerZeile key={r.id} lage={lage} regler={r} />)}</ul> : null}</> : null}
-      <p className="e22-neben">Beim Lohn entscheidet und stellt immer ein Mensch ein.</p>
+      {rueckblick(lage.porten.rueckblick?.()) ? <p className="e22-satz" data-e22-rueckblick="">{rueckblick(lage.porten.rueckblick())}</p> : null}
+      <p className="e22-neben">Mehr Freiheit bekommt er nur, wenn du sie ihm hier gibst. Anhalten kannst du ihn jederzeit im Steuerpult.</p>
+      <p className="e22-neben">An Lexoffice sendet immer ein Mensch. Beim Lohn entscheidet und stellt immer ein Mensch ein.</p>
     </>
   );
 }
