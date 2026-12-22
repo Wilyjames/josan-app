@@ -170,5 +170,12 @@ die Wege, der Plan danach. Gelesen werden zusätzlich nur `state:ln` (falls die 
 « Damit weiterrechnen » setzt den Ausfall dieses einen Tages als Ereignis ; Vergleich und Übernehmen laufen wie sonst. Alle Stunden in « Wenn? » zählen dann ohne Pause.
 P8 : die um 05:43 vorgeschlagene Person ist dieselbe, die « Übernehmen » einplant (vorher zwei Rechnungen, zwei Namen) ; fehlt noch Fahrzeug, Bett oder Material, steht das schon um 05:52 da. Nach « Rückgängig » sagt die Karte, wenn der Plan schon gesendet war und noch einmal raus muss. In der App gespielt (erfundene Basis) : `scripts/planspiel-wenn-eins-1222/app-lauf.mjs`.
 Code : `host/wennEinsHeute1222.js`, `host/WennEinsHeute1222.jsx`.
+Dazu (P9, Audit AU-6.10, 6.11) : EINE Simulation. « Wenn? », « Störungen », « Der Zwilling », « Probe », « Und wenn? » und jede Schicht, Person, Fahrzeug, Unterkunft und
+Baustelle der Woche öffnen dieselbe ; ein weiteres Ding kommt als Ereignis dazu. Oben stehen Stand (Tag, Uhrzeit), Rechnung Nr., Person, Unterschied zum echten Plan. Ab dem ersten Ereignis
+bleibt der Stand gleich ; ändert sich der echte Plan, steht es da, gerechnet wird erst auf Wunsch. Beenden führt zurück an den Ort. Der Plan wird beim Öffnen und nach « Übernehmen » neu
+gelesen (nur lesen, `v2/anschluss/wocheSelbst1221.js#wocheFrisch`). Krise, Ziel und R3 bleiben darunter. Code : `host/plan1222/wenn/`, `host/pied1221/wennSitzung.js`.
 Dazu (P7, Empfang R36) : « Suche beenden » während Möglichkeiten gerechnet werden. Das bisher Gerechnete bleibt und wird so genannt ; « Weitersuchen » rechnet neu.
-
+Dazu (P10, Audit AU-6.15, 8.0) : die Entscheidungskarte. Zuerst « Ohne Eingriff » (was wegfällt, bis wann entscheiden, jetzt gesichert : 0 Std.), dann bis zu vier verschiedene Wege
+(Ersatz, Tausch, Verstärkung, Absagen) mit möglichem Gewinn, Bedingung, was fehlt, was dort aufgeht, Kosten (« noch nicht gerechnet », solange der Preis fehlt). « Warum nicht anders? » nennt den Grund
+für jeden fehlenden Weg ; « Keine geprüfte Lösung » ist eine Antwort. Grenzen (niemand wechselt, niemand von außen, ohne diese Person, diese Person festhalten) rechnen sofort neu.
+Bei gleich vielen Stunden wird Absagen nie empfohlen. Code : `host/wennEinsVarianten1222.js`, `host/WennEinsVarianten1222.jsx`.

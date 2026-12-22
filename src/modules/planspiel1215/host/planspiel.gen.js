@@ -18518,6 +18518,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     if (art === "faden") { FADEN = !FADEN; neu(); return; }
     if (art === "schicht") { SCHICHT = w && w !== SCHICHT ? w : null; neu(); const k = SCHICHT ? (I ? I.el : wurzel.querySelector(".pl-blatt-i")) : null; if (k) k.scrollTop = 0; return; }
     if (art === "innen") { if (window.PL_SEITE) window.PL_SEITE.innen(id); return; }
+    if (art === "wenn" && window.PL_APP && window.PL_APP.wennSim && window.PL_APP.wennSim.oeffnen) { window.PL_APP.wennSim.oeffnen(id, { immer: true }); return; }   // WENN-EINS P9 : la simulation commune, avec ce lieu comme départ et comme retour
     if (art === "wenn") { if (I) window.PL_SEITE.innenZu(); else PL.blatt.schliessen(); PL.ruf("frage", "wenn"); return; }
     if (art === "weg" || art === "josan") { const a = antwort(id), x = a && (a.s || a.r), merk = { s: SCHICHT, w: WARUM, f: FADEN }; if (!x || (art === "weg" && !x.weg)) return;
       const geh = (o) => (art === "josan" ? T().josan.oeffnen(w, o) : T().weg(x.weg, o));

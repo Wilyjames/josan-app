@@ -32,10 +32,10 @@ export function Angebot({ b, r, name = "", am, starten }) {
   );
 }
 
-export function Blatt({ hand, zu, neu, porten = null }) {
+export function Blatt({ hand, zu, neu, fertig = null, porten = null }) {
   //  la main ne montre que le titre d'une tâche : son contenu se lit ici, avant le Ja
   const inhalt = hand.aktionen.filter((a) => a.werte && a.werte.beschreibung);
   return <div className="wh-hand" data-wh-hand=""><style>{CSS}</style>
-    <HandUebernehmen titel={hand.titel} aktionen={hand.aktionen} simuliertAm={hand.am} erwartetStunden={hand.stunden} onNeuRechnen={neu} onZu={zu} {...(porten ? { porten } : {})} />
+    <HandUebernehmen titel={hand.titel} aktionen={hand.aktionen} simuliertAm={hand.am} erwartetStunden={hand.stunden} onNeuRechnen={neu} onZu={zu} onFertig={fertig} {...(porten ? { porten } : {})} />
     {inhalt.map((a) => <section key={a.id} className="wh" data-wh-inhalt={a.werte.besitzerRolle}><b>{`Das steht in der Aufgabe: ${a.werte.titel}`}</b><ul>{a.werte.beschreibung.split("\n").filter((t) => t.startsWith("- ")).map((t) => <li key={t}>{t.slice(2)}</li>)}</ul></section>)}</div>;
 }

@@ -171,27 +171,34 @@ function basisVon(merk, st, tag, profil, jetzt, leser, netto) {
   return b;
 }
 const merken = (merk, x) => { Object.assign(merk, x); };
+/** Ce que la simulation change, dit en une phrase (P9). */
+const unterschied = (r) => { const n = r.zeilen.length, d = r.nachher.minutenNichtMoeglich - r.vorher.minutenNichtMoeglich;
+  return !n ? "Unterschied zum echten Plan: keiner." : `Unterschied zum echten Plan, ohne Eingriff: ${schichten(n)} anders, ${d > 0 ? `${stundenText(d)} mehr nicht möglich` : d < 0 ? `${stundenText(-d)} weniger nicht möglich` : "gleich viele Stunden nicht möglich"}.`; };
 const minuteJetzt = () => Math.floor(Date.now() / 60000);
 const schluessel = (E) => E.map((e) => `${e.id}${e.tag && e.art === "person" ? `@${e.tag}${(e.wege || []).map((w) => `>${w.eid}>${w.rid}`).join("")}` : ""}`).join("§");
 
-export function WennEins({ stand = undefined, heute = undefined, jetzt = undefined, profil = null, merk = {}, markieren = () => {}, projekte = () => null, rechnen = imHintergrund, leser = undefined, Zusatz = null, Unten = null, Hand = null, Heute = null, ln = undefined, mehr = false }) {
+export function WennEins({ stand = undefined, heute = undefined, jetzt = undefined, profil = null, merk = {}, markieren = () => {}, projekte = () => null, rechnen = imHintergrund, leser = undefined, Zusatz = null, Unten = null, Hand = null, Heute = null, ln = undefined, mehr = false, Sitzung = null, wer = () => "", beenden = null, hoeren = null }) {
   useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
   useSyncExternalStore(rechteAbonnieren, rechteStand, rechteStand);   // les droits arrivent parfois après l'ouverture
-  const st = stand === undefined ? appStand() : stand, tag = heute || heuteBerlin();
-  const uhr = jetzt === undefined ? minuteJetzt() : jetzt;
+  const live = stand === undefined ? appStand() : stand, tag = heute || heuteBerlin();
+  const [E0, setE0] = useState(merk.ereignisse || []);
+  const halt = Sitzung ? Sitzung.halten(merk, E0, live, jetzt === undefined ? minuteJetzt() : jetzt, new Date().toISOString()) : null;   // P9 : dès le premier événement, le départ est gelé
+  const st = halt ? halt.st : live, uhr = halt ? halt.uhr : jetzt === undefined ? minuteJetzt() : jetzt;
   const [, setMontag0] = useState(merk.montag || null), setMontag = (m) => { merk.montag = m; setMontag0(m); };
   const [teilbar, setTeilbar0] = useState(!!merk.teilbar), setTeilbar = (t) => { merken(merk, { teilbar: t }); setTeilbar0(t); };   // P5 (R45) : une hypothèse de l'utilisateur
   const b = basisVon(merk, st, tag, profil, uhr, leser === undefined ? aktuellerLeser() : leser, mehr);
-  const [frage, setFrage0] = useState(merk.frage || null), [E0, setE0] = useState(merk.ereignisse || []);
+  const [frage, setFrage0] = useState(merk.frage || null);
   const E = useMemo(() => (b.gelesen ? M.nochGueltig(b, E0) : []), [b, E0]);
   const sig = schluessel(E);
   const [fertig, setFertig] = useState(merk.ergebnis || null), lauf = useRef(0);
   const aktuell = !!fertig && fertig.b === b && fertig.s === sig, rechnet = E.length > 0 && !aktuell;
   const r = E.length && fertig && fertig.b === b ? fertig.r : null;
   const [hand, setHand0] = useState(merk.hand || null), setHand = (h) => { merken(merk, { hand: h }); setHand0(h); };   // P3 : « Übernehmen » ouvert (la carte reste, même si l'app change dessous)
-  const neuRechnen = () => { merken(merk, { basis: null, ergebnis: null, optionen: null }); setFertig(null); setHand(null); };
+  const neuRechnen = () => { const nr = merk.start ? merk.start.nr + 1 : 1; merken(merk, { basis: null, ergebnis: null, optionen: null, start: null }); if (Sitzung) { const S = Sitzung.halten(merk, E0, live, jetzt === undefined ? minuteJetzt() : jetzt, new Date().toISOString()); if (S) S.nr = nr; } setFertig(null); setHand(null); };
   const setFrage = (f) => { merk.frage = f; setFrage0(f); };
   const setE = (neu) => { merk.ereignisse = neu; setE0(neu); };
+  useEffect(() => (hoeren ? hoeren(() => { setFrage0(merk.frage || null); setE0(merk.ereignisse || []); setHand0(merk.hand || null); }) : undefined), []);   // eslint-disable-line react-hooks/exhaustive-deps -- P9 : une autre entrée de la ville a ajouté un événement
+  const schluss = () => { merken(merk, { ereignisse: [], frage: null, hand: null, grenzen: null, start: null, optionen: null, ergebnis: null }); setE0([]); setFrage0(null); setHand0(null); setFertig(null); if (beenden) beenden(); };
   useEffect(() => {
     const nr = ++lauf.current;
     if (!rechnet) return;
@@ -200,14 +207,17 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
   const marken = useMemo(() => stadtMarkenEins(aktuell ? r : null, projekte()), [r, aktuell]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!(Zusatz && aktuell && r && !r.fehler)) markieren(marken); }, [marken]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { lauf.current += 1; markieren(null); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
-  if (Hand && hand) return <div className="we" data-wenn-eins="" data-gelesen={b.gelesen ? "1" : "0"}><style>{CSS}</style><Hand.Blatt hand={hand} zu={() => setHand(null)} neu={neuRechnen} /></div>;
+  if (Hand && hand) return <div className="we" data-wenn-eins="" data-gelesen={b.gelesen ? "1" : "0"}><style>{CSS}</style><Hand.Blatt hand={hand} zu={() => setHand(null)} neu={neuRechnen} {...(Sitzung && Sitzung.frisch ? { fertig: Sitzung.frisch } : {})} /></div>;
   if (!b.gelesen) return <div className="we" data-wenn-eins="" data-gelesen="0"><style>{CSS}</style><h3>Durchspielen</h3><p data-we-zu="">{b.verweigert ? b.verweigert : `Wochenplan: ${NG}. Ohne gelesenen Plan wird nichts durchgespielt.`}</p></div>;
   const F = M.FRAGEN.find((f) => f.id === frage) || null, namen = new Map(E.map((e) => [e.id, M.ereignisText(b, e)]));
   return (
     <div className="we" data-wenn-eins="" data-gelesen="1">
       <style>{CSS}</style>
+      {Sitzung ? <Sitzung.Kopf start={halt} titel={E.map((e) => namen.get(e.id)).join(" · ")} wer={wer()} unterschied={!E.length ? "" : !aktuell ? "Unterschied zum echten Plan: wird gerechnet." : r.fehler ? r.fehler : unterschied(r)} b={b} live={live} weg={E0.length - E.length}
+        lesen={(neu, u) => M.basisLesen(neu, { heute: tag, jetzt: u, profil, montag: merk.montag || null, leser: leser === undefined ? aktuellerLeser() : leser, teilbar: !!merk.teilbar, netto: mehr })} zurueck={merk.zurueck ? merk.zurueck.name : null} beenden={schluss} neu={neuRechnen} spielt={!hand} /> : null}
       <div className="we-gruppe"><h3>Was passiert?</h3>
-        <p>{`Woche ${M.tagText(b.von)} – ${M.tagText(b.bis)}, ${b.ab > M.tagAnfang(b.von) ? `gerechnet ab ${M.uhrText(b.ab)}` : "von Anfang an"}. Du kannst mehrere Ereignisse zusammen durchspielen. Im Einsatzplan wird nichts geändert.`}</p>
+        {Sitzung ? null : <p>{`Woche ${M.tagText(b.von)} – ${M.tagText(b.bis)}, ${b.ab > M.tagAnfang(b.von) ? `gerechnet ab ${M.uhrText(b.ab)}` : "von Anfang an"}. Du kannst mehrere Ereignisse zusammen durchspielen. Im Einsatzplan wird nichts geändert.`}</p>}
+        {Sitzung ? <p>{`Woche ${M.tagText(b.von)} – ${M.tagText(b.bis)}, ${b.ab > M.tagAnfang(b.von) ? `gerechnet ab ${M.uhrText(b.ab)}` : "von Anfang an"}. Mehrere Ereignisse zusammen sind möglich. Geändert wird nur mit deinem Ja.`}</p> : null}
         {b.wochen.length > 1 ? <div className="we-reihe" role="group" aria-label="Woche">{b.wochen.map((w) => <button key={w.montag} type="button" className="we-k" aria-pressed={w.montag === b.von} onClick={() => setMontag(w.montag)}>{w.name}</button>)}</div> : null}
         {mehr ? <div className="we-gruppe" role="group" aria-label="Fehlt jemand im Team" data-we-teilbar=""><p>Fehlt jemand im Team:</p><div className="we-reihe"><button type="button" className="we-k" aria-pressed={!teilbar} onClick={() => setTeilbar(false)}>Das ganze Team fällt aus</button><button type="button" className="we-k" aria-pressed={teilbar} onClick={() => setTeilbar(true)}>Die anderen arbeiten weiter</button></div></div> : null}</div>
       <div className="we-fragen" role="group" aria-label="Was wäre, wenn">
@@ -219,11 +229,11 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
         <div className="we-kopf"><h4>Deine Ereignisse</h4><button type="button" className="we-leise" onClick={() => setE([])}>Alles zurücksetzen</button></div>
         <ul className="we-ev">{E.map((e) => <li key={e.id}><span>{namen.get(e.id)}</span><button type="button" aria-label={`Entfernen: ${namen.get(e.id)}`} onClick={() => setE(M.umschalten(E, e))}>×</button></li>)}</ul>
       </div> : null}
-      {!E.length ? null : Zusatz && aktuell && !r.fehler ? <Zusatz key={sig} b={b} ereignisse={E} r={r} namen={namen} rechnen={rechnen} merk={merk} schluessel={sig} markieren={markieren} projekte={projekte} Zeile={Zeile} {...(Hand ? { Hand, am: merk.basis.am, starten: setHand } : {})} /> : <Ergebnis r={r} namen={namen} rechnet={rechnet} />}
+      {!E.length ? null : Zusatz && aktuell && !r.fehler ? <Zusatz key={sig} b={b} ereignisse={E} r={r} namen={namen} rechnen={rechnen} merk={merk} schluessel={sig} markieren={markieren} projekte={projekte} Zeile={Zeile} {...(Hand ? { Hand, am: merk.basis.am, starten: setHand } : {})} {...(Sitzung && Sitzung.Varianten ? { Varianten: Sitzung.Varianten, was: E.map((e) => namen.get(e.id)).join(" · "), name: (id) => M.nameVon(b, id) } : {})} /> : <Ergebnis r={r} namen={namen} rechnet={rechnet} />}
       {r && aktuell ? <AuftragNachweis b={b} E={E} r={r} merk={merk} rechnen={rechnen} /> : null}
       {Hand && !Zusatz && E.length && aktuell && !r.fehler ? <Hand.Angebot b={b} r={r} am={merk.basis.am} starten={setHand} /> : null}
       {aktuell && r && !r.fehler ? <Hier key={sig} alle orte={orteWenn(E)} titel="Für den Alltag einstellen. Das gilt wirklich." /> : null}
-      {Heute && !E.length ? <Heute b={b} jetzt={uhr} ln={ln} rechnen={rechnen} markieren={markieren} weiter={(id, t, wege) => { setFrage(null); setE([M.ereignis("person", id, { tag: t, ...(wege && wege.length ? { wege } : {}) })]); }} /> : null}
+      {Heute && !E.length ? <Heute key={merk.schicht || ""} schicht={merk.schicht || null} b={b} jetzt={uhr} ln={ln} rechnen={rechnen} markieren={markieren} weiter={(id, t, wege) => { setFrage(null); setE([M.ereignis("person", id, { tag: t, ...(wege && wege.length ? { wege } : {}) })]); }} /> : null}
       {Unten ? <Unten vorfuehren={!E.length} rechnen={rechnen} markieren={markieren} {...(Heute && !E.length ? { leise: true, ohne: ["Leistungsnachweis"] } : {})} /> : null}
     </div>
   );

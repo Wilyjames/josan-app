@@ -75,5 +75,30 @@ export function wocheSelbstAnstossen({ an = wocheSelbstAn, darf = darfPlan, jetz
     return laeuft;
   } catch { return false; }
 }
+const gleichWie = (alt, neu) => (alt === neu || JSON.stringify(alt) === JSON.stringify(neu) ? alt : neu);
+let frischLaeuft = null, frischNoch = false;
+/**
+ * planspiel:plan_konzept_1222 (« Wenn? », C2-PS-WENN-EINS P9) — le plan RELU MAINTENANT : le relais du Wochenplan ne dépose que tant que cet
+ * écran est ouvert ; dans la ville il gardait l'état d'avant un changement. Mêmes lectures pures que ci-dessus. Les semaines relues
+ * remplacent celles du même tag, les autres restent ; rien de neuf → mêmes références, personne n'est réveillé ; échec → rien ne bouge.
+ * → true si l'état a changé. Un appel pendant une lecture en demande une de plus (le changement peut être arrivé après elle).
+ */
+export function wocheFrisch({ an = v2EchteDatenAn, darf = darfPlan, laden = appTorTeil("v2Zufuhr") } = {}) {
+  if (frischLaeuft) { frischNoch = true; return frischLaeuft; }
+  const einmal = async () => {
+    if (!an() || !darf() || typeof laden !== "function") return false;
+    const m = await laden(), p = m && typeof m.v2WocheLaden === "function" ? await m.v2WocheLaden() : null, s = appStand();
+    if (!p || !Array.isArray(p.weeks)) return false;
+    const meins = !s || s.weeks === MEINE, neu = new Map(p.weeks.map((w) => [w.tag, w])), alt = s && Array.isArray(s.weeks) ? s.weeks : [], da = new Set(alt.map((w) => w && w.tag));
+    let weeks = [...alt.map((w) => (w && neu.has(w.tag) ? gleichWie(w, neu.get(w.tag)) : w)), ...p.weeks.filter((w) => !da.has(w.tag))];
+    if (weeks.length === alt.length && weeks.every((w, i) => w === alt[i])) weeks = alt; else weeks.sort((a, b) => String(a && a.monday).localeCompare(String(b && b.monday)));
+    const teil = (k) => (p[k] == null ? (s ? s[k] : null) : s ? gleichWie(s[k], p[k]) : p[k]), week = s && s.week ? weeks.find((w) => w && w.tag === s.week.tag) || s.week : p.week;
+    const ok = appStandMelden({ weeks, sd: teil("sd"), verf: teil("verf"), antraege: teil("antraege"), qualis: teil("qualis"), week }, { an: () => true });
+    if (ok && meins) MEINE = weeks;
+    return ok;
+  };
+  frischLaeuft = einmal().catch(() => false).then((ok) => { frischLaeuft = null; if (!frischNoch) return ok; frischNoch = false; return wocheFrisch({ an, darf, laden }).then((x) => x || ok); });
+  return frischLaeuft;
+}
 /** Bancs seulement. */
 export function _wocheSelbstLeeren() { zuletzt = -Infinity; laeuft = null; MEINE = null; }

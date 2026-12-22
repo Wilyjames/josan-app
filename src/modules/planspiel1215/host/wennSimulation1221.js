@@ -60,6 +60,8 @@ let hdP = null;   // WENN-EINS P3 (planspiel:plan_konzept_1222 ; AUS : jamais ch
 const hdLaden = () => (hdP || (hdP = import("./WennEinsHand1222.jsx")));
 let htP = null;   // WENN-EINS P6 (planspiel:plan_konzept_1222 ; AUS : jamais chargé) : 05:40 → 05:52 sur l'état présent
 const htLaden = () => (htP || (htP = import("./WennEinsHeute1222.jsx")));
+let ssP = null;   // WENN-EINS P9 (planspiel:plan_konzept_1222 ; AUS : jamais chargé) : une seule session, la même depuis chaque lieu
+const ssLaden = () => (ssP || (ssP = Promise.all([import("./plan1222/wenn/Kopf.jsx"), import("./plan1222/wenn/sitzung.js"), import("./plan1222/hand/porten.js"), import("./plan1222/wenn/frisch.js"), import("./wennEinsVarianten1222.js"), import("./WennEinsVarianten1222.jsx")]).then(([K, S, P, F, V, T]) => ({ Sitzung: { Varianten: { ...V, ...T }, Kopf: K.Kopf, halten: S.halten, frisch: () => F.frischHolen({ sofort: true }) }, halten: F.frischHalten, wer: () => { try { return P.echtePorten().wer().name; } catch { return ""; } } }))));
 const moLaden = () => (moP || (moP = import("./WennEinsMontag1222.jsx")));
 
 /** Pose sur PL_APP l'accesseur NON énumérable `wennSim` (Object.keys inchangé), clé AN seulement. AUS : rien. */
@@ -90,11 +92,27 @@ export function wennSimAnlegen(app, { an = wennSimAn, einsAn = wennEinsAn, optAn
     if (neu) {
       knoten = document.createElement("div"); gilt = jetzt; const k = knoten;
       k.addEventListener("focusin", (e) => { fokus = e.target; }); k.addEventListener("focusout", () => { if (k.isConnected) fokus = null; });
-      einsLaden().then(async (M) => { const Z = optAn() ? await optLaden().then((O) => O.WennEinsOptionen, () => null) : null, U = moAn() ? await moLaden().then((O) => O.WennEinsMontag, () => null) : null, W = hdAn() ? await hdLaden().then((O) => ({ Angebot: O.Angebot, Blatt: O.Blatt }), () => null) : null, T = hdAn() ? await htLaden().then((O) => O.WennEinsHeute, () => null) : null; if (k !== knoten || wurzel) return; wurzel = M.montieren(k, { heute: app._heute || undefined, profil: app._profil || null, merk, markieren, projekte, ...(Z ? { Zusatz: Z } : {}), ...(U ? { Unten: U } : {}), ...(W ? { Hand: W } : {}), ...(T ? { Heute: T, ln: () => (app._q && app._q.leitstand ? app._q.leitstand.lnState : null) } : {}), ...(hdAn() ? { mehr: true } : {}) }); }, () => { /* module tombé : rien */ });
+      einsLaden().then(async (M) => { const Z = optAn() ? await optLaden().then((O) => O.WennEinsOptionen, () => null) : null, U = moAn() ? await moLaden().then((O) => O.WennEinsMontag, () => null) : null, W = hdAn() ? await hdLaden().then((O) => ({ Angebot: O.Angebot, Blatt: O.Blatt }), () => null) : null, T = hdAn() ? await htLaden().then((O) => O.WennEinsHeute, () => null) : null, G = hdAn() ? await ssLaden().catch(() => null) : null; if (k !== knoten || wurzel) return; wurzel = M.montieren(k, { heute: app._heute || undefined, profil: app._profil || null, merk, markieren, projekte, ...(Z ? { Zusatz: Z } : {}), ...(U ? { Unten: U } : {}), ...(W ? { Hand: W } : {}), ...(T ? { Heute: T, ln: () => (app._q && app._q.leitstand ? app._q.leitstand.lnState : null) } : {}), ...(hdAn() ? { mehr: true } : {}), ...(G ? { Sitzung: G.Sitzung, wer: G.wer, beenden: zurueck, hoeren: (f) => { neuP9 = f; const ab = G.halten(app); return () => { ab(); if (neuP9 === f) neuP9 = null; }; } } : {}) }); }, () => { /* module tombé : rien */ });
     }
     const war = fokus; el.appendChild(knoten);
     if (rolle) { if (!neu) rolle.scrollTop = gerollt; rolle.addEventListener("scroll", () => { if (rolle.isConnected) gerollt = rolle.scrollTop; }, { passive: true }); }
     if (!neu && war && war.isConnected && document.activeElement !== war) war.focus({ preventScroll: true });
+  };
+  // P9 : la même simulation depuis chaque lieu. Le lieu d'où l'on vient est gardé ; « beenden » y ramène. Une session en cours continue, l'événement s'ajoute.
+  let neuP9 = null;
+  const zurueck = () => {
+    const z = merk.zurueck, S = typeof window !== "undefined" ? window.PL_SEITE : null; merk.zurueck = null; merk.schicht = null; if (!z || !S) return;
+    try { if (z.innen && S.innen(z.innen)) { S.frage(null); S.innen(z.innen); return; } if (z.frage && z.frage !== "wenn") { S.frage(z.frage, true); return; } if (z.karte) S.oeffne(z.karte); } catch { /* ville pas prête */ }
+  };
+  const oeffnen = async (id, { immer = false } = {}) => {
+    const [{ startFuer, dazu }, M] = await Promise.all([import("./plan1222/wenn/sitzung.js"), import("./wennEinsModell1222.js")]), Z = startFuer(id) || (immer ? { frage: null } : null), S = window.PL_SEITE; if (!Z || !S) return false;
+    const st = S.stand() || {}, innen = app._innenSchicht && document.querySelector(".ps1215 .pl-innen") ? app._innenSchicht.props.elementId || null : null, ort = innen || st.karte || null;
+    if (st.frage !== "wenn" || ort) { const PL = window.PL; let name; try { name = ort ? PL.name(ort) : ({ baustellen: "Baustellen", platz: "Mein Platz", ueberblick: "Überblick", laeuft: "Läuft", stellen: "Einstellen" })[st.frage] || ""; } catch { name = ""; } merk.zurueck = name ? { innen, karte: innen ? null : st.karte || null, frage: st.frage || null, name: `„${name}“` } : null; }
+    merk.frage = Z.frage || merk.frage || null; merk.schicht = Z.schicht || null; merk.hand = null;
+    if (Z.ereignis) merk.ereignisse = dazu(merk.ereignisse, M.ereignis(Z.ereignis.art, Z.ereignis.ref));
+    if (innen) { if (typeof S.innenZu === "function") S.innenZu(); if (app.innen && typeof app.innen.schliessen === "function") app.innen.schliessen(); }
+    S.frage("wenn", true); if (neuP9) neuP9();
+    return true;
   };
   const wennSim = {
     merk,
@@ -107,6 +125,7 @@ export function wennSimAnlegen(app, { an = wennSimAn, einsAn = wennEinsAn, optAn
       modulLaden().then((M) => { if (ort !== el) return; wurzel = M.montieren(el, { heute: app._heute || undefined, profil: app._profil || null, merk, markieren, projekte }); }, () => { /* module tombé : rien */ });
     },
   };
+  if (eins && hdAn()) wennSim.oeffnen = oeffnen;
   if (eins) wennSim.liste = listeOhneLeeres;   // la ville (p1b-app.js) ne montre plus les entrées sans effet ; AUS : absent
   Object.defineProperty(app, "wennSim", { enumerable: false, configurable: true, value: wennSim });
   return app;

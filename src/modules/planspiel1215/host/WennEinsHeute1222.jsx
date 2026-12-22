@@ -17,9 +17,10 @@ const CSS = `
 `;
 const MEHR = 4;
 
-export function WennEinsHeute({ b, jetzt, ln = () => null, lesen = quellenLesen, rechnen = null, markieren = () => {}, weiter }) {
+export function WennEinsHeute({ b, jetzt, ln = () => null, lesen = quellenLesen, rechnen = null, schicht: gewuenscht = null, markieren = () => {}, weiter }) {
   const S = useMemo(() => schichtenWahl(b), [b]);
-  const [wahl, setWahl0] = useState(null), [alle, setAlle] = useState(false), [lauf, setLauf] = useState(null), [i, setI] = useState(-1), [laeuft, setLaeuft] = useState(false);
+  const da = gewuenscht ? S.find((x) => x.id === gewuenscht) : null;   // P9 : ouvert depuis cette Schicht
+  const [wahl, setWahl0] = useState(da ? { schichtId: da.id, personId: da.team[0].id } : null), [alle, setAlle] = useState(false), [lauf, setLauf] = useState(null), [i, setI] = useState(-1), [laeuft, setLaeuft] = useState(false);
   const v = wahl && S.some((s) => s.id === wahl.schichtId && s.team.some((p) => p.id === wahl.personId)) ? wahl : vorschlag(S), gilt = lauf && lauf.b === b ? lauf.x : null;
   const s = gilt && gilt.schritte && i >= 0 ? gilt.schritte[i] : null, schicht = v ? S.find((x) => x.id === v.schichtId) : null;
   const setWahl = (w) => { setWahl0(w); setLauf(null); setI(-1); };

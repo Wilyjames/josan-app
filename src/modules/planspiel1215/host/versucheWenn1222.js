@@ -144,9 +144,9 @@ export function versucheAnlegen(app, { an = versucheAn, jetzt = () => Date.now()
   };
   const eigen = (el) => {
     if (!el) { if (box) { box.remove(); box = null; } markieren(null); return; }
-    const vor = el.previousElementSibling;
+    const nach = app.plan1222 === true, vor = nach ? el.nextElementSibling : el.previousElementSibling;   // PLAN 1222 : ce qu'ajoute une clé va en bas, la simulation d'abord
     if (vor && vor.hasAttribute && vor.hasAttribute("data-versuche-box")) box = vor;
-    else { box = el.ownerDocument.createElement("div"); box.setAttribute("data-versuche-box", "1"); box.addEventListener("click", klick); el.parentNode.insertBefore(box, el); }
+    else { box = el.ownerDocument.createElement("div"); box.setAttribute("data-versuche-box", "1"); box.addEventListener("click", klick); el.parentNode.insertBefore(box, nach ? el.nextSibling : el); }
     malen();
   };
   const versucheWenn = {

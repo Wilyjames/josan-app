@@ -20,6 +20,7 @@ import { abhaengigkeitenVon, geteiltSicht, zeitleiste } from "./abhaengigkeiten.
 import { dingeLaden } from "./laden.js";
 import { dingeJetzt, dingeMerken } from "./halten.js";
 import { dingeStilSetzen } from "./dinge.css.js";
+import { WennTuer } from "../wenn/Tuer.jsx";   // C2-PS-WENN-EINS P9 : la simulation commune, depuis chaque objet
 
 /** Le graphe de la semaine : relu quand le plan, l'état commun ou l'état déposé change ; l'ancien reste visible pendant la lecture. */
 function useGraph(k, laden = dingeLaden) {
@@ -219,6 +220,7 @@ function SchichtInnen({ graph, k }) {
   return <>
     <Weg k={k} teile={[["Unternehmen", "unternehmen", null], ...(s.projekt ? [[s.projekt.name, "projekt", s.projekt.id]] : []), [`Schicht ${s.wann}`]]} />
     <header className="pdg-kopf"><h2>{s.titel}</h2><Zustand zustand={PSD[s.zustand]} wort={ZUSTAND[s.zustand].wort} /><p>{s.wann} · {s.zeit === NG ? `Zeit: ${NG}` : s.zeit} · {std(s.stunden)}</p></header>
+    <Gesten><WennTuer app={k.app} id={s.id || id} wort /></Gesten>
     <Liste name="Kurz">
       <Zeile name={s.gedeckt.text} zustand={PSD[s.gedeckt.zustand]} />
       <Zeile name={s.bestaetigt.text} zustand={PSD[s.bestaetigt.zustand]} />
@@ -287,7 +289,8 @@ export function LichtInnen({ graph, k }) {
     <Teil titel="Zuständig"><ul className="pdg-licht">{a.profile.map((p) => <li key={p.key} data-wie={p.wie}>{profilName(p.key)}</li>)}</ul></Teil>
     <Teil titel="Abläufe">{a.ablaeufe.text ? <p className="psd-satz">{a.ablaeufe.text}</p> : <Liste name="Laufende Abläufe">{a.ablaeufe.laufend.slice(0, 8).map((v) => <Zeile key={v.id} name={v.titel} zustand={PSD[v.zustand]} />)}</Liste>}</Teil>
     <Gesten>{ziel && !(k.zoom && k.zoom.stufe === ziel[0] && k.zoom.id === ziel[1]) ? <Knopf art="haupt" onClick={() => k.zoomen(ziel[0], ziel[1])}>{ziel[2]}</Knopf> : null}
-      {k.sicht !== "abhaengigkeiten" ? <Knopf onClick={() => k.sichtSetzen("abhaengigkeiten")}>Was hängt daran?</Knopf> : null}</Gesten>
+      {k.sicht !== "abhaengigkeiten" ? <Knopf onClick={() => k.sichtSetzen("abhaengigkeiten")}>Was hängt daran?</Knopf> : null}
+      <WennTuer app={k.app} id={k.wahl} wort /></Gesten>
   </>;
 }
 /** Un point qui n'est pas un objet (un maillon, un profil) : rien à dire ici, sa fiche est à une autre fenêtre. */

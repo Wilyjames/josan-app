@@ -20,6 +20,7 @@ import { dauerVon, nameVon, uhrText, tagText, FIKTIV } from "./wennEinsModell122
 import { kennzahlen, leerePosten } from "./wennEinsOptionen1222.js";
 
 export const BESETZEN = "plan.besetzen";
+const deckt = (b, von, bis) => !(b.bis && von && b.bis < von) && !(bis && b.von && b.von > bis);   // la règle de hand/handgriffe/wege.js
 export const handKennt = (art) => Object.prototype.hasOwnProperty.call(WERTE, art);
 const liste = (x) => (Array.isArray(x) ? x : []);
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -140,6 +141,8 @@ export function aktionenVon(b, r, { kennt = handKennt } = {}) {
     const titel = `${{ einsatzleiter: "Plan anpassen", fuhrpark: "Fahrzeug klären", unterkunft: "Bett klären" }[rolle]} ab ${tagText(berlinTeile(r.zeilen[0].von).tag)} (${zeilen.length} ${zeilen.length === 1 ? "Punkt" : "Punkte"})`;
     tun({ art: ART.aufgabe, objekt: { typ: "aufgabe", id: rolle }, werte: { besitzerRolle: rolle, titel, beschreibung: `Aus der Simulation im Planspiel, Stand ${uhrText(b.ab)}.\n${zeilen.map((t) => `- ${t}`).join("\n")}`, prioritaet: "wichtig", ...(frist ? { deadline: frist } : {}) }, basis: {} });
   }
+  //  le lit : sur quel état la simulation l'a compté (la main le compare à celui de maintenant)
+  for (const x of aktionen) if (x.art === ART.belegen) { const u = liste(b.stand.unterkuenfte).find((y) => y && y.id === x.werte.unterkunftId), d = (v) => txt(v).slice(0, 10); if (u) x.basis = { haus: txt(u.name), belegt: liste(u.belegungen).filter((y) => deckt(y, d(x.werte.von), d(x.werte.bis))).length }; }
   aktionen.forEach((a, i) => { a.id = `w${i + 1}`; });
   return { aktionen, grund: null, direkt, aufgaben: arbeit.size, stunden: minuten ? Math.round(minuten / 6) / 10 : null };
 }
