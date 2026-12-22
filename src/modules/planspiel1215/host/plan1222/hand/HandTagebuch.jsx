@@ -18,9 +18,9 @@ export default function HandTagebuch({ k = null, lesen = tagebuchLesen, offen = 
   const laden = useCallback(async () => { try { const l = await lesen(); setRoh(Array.isArray(l) ? l : null); } catch (e) { console.warn("[hand] Tagebuch", e && e.message); setRoh(null); } }, [lesen]);
   useEffect(() => { if (!auf) return undefined; laden(); const f = () => { laden(); }; HOERER.add(f); return () => { HOERER.delete(f); }; }, [auf, laden]);
   const zeilen = useMemo(() => tagebuchAus(roh, stand ? undefined : messungJetzt()), [roh, stand]);
-  if (!auf) return <div data-hand-tagebuch="zu"><Gesten><Knopf aria-expanded="false" onClick={() => setAuf(true)}>Was wurde hier entschieden?</Knopf></Gesten></div>;
+  if (!auf) return <div className="hd-tagebuch" data-hand-tagebuch="zu"><Gesten><Knopf aria-expanded="false" onClick={() => setAuf(true)}>Was wurde hier entschieden?</Knopf></Gesten></div>;
   return (
-    <section data-hand-tagebuch="auf" aria-label="Entscheidungen">
+    <section className="hd-tagebuch" data-hand-tagebuch="auf" aria-label="Entscheidungen">
       <Teil titel="Entscheidungen im Planspiel">
         {roh === undefined ? <Laden>Das Tagebuch wird gelesen …</Laden> : roh === null ? <Fehler titel="Das Tagebuch ist nicht gelesen."><Gesten><Knopf onClick={() => { setRoh(undefined); laden(); }}>Neu lesen</Knopf></Gesten></Fehler>
           : !zeilen.length ? <Leer titel="Noch nichts übernommen.">Hier steht später, was, wann und von wem übernommen wurde, und was es gebracht hat.</Leer>

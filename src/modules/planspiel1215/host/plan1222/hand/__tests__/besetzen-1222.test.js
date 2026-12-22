@@ -90,7 +90,7 @@ describe("Gedächtnis", () => {
   const L = [e("a", "2026-12-21T08:00:00Z", 40), e("b", "2026-12-21T12:00:00Z", 30), { id: "r", ref: "b", ts: "2026-12-21T13:00:00Z", aktion: "szenario_zurueckgenommen", nachher: "zurueck", details: {} }];
   it("derselbe Fall : wie oft, wann, ob es half, was zurückgenommen wurde", () => {
     const x = lehreAus(L, ["plan.ersatz"], null);
-    expect(x).toMatchObject({ anzahl: 2, zurueck: 1, besser: 1, gemessen: 1 }); expect(x.satz).toBe("So wurde schon 2-mal entschieden, zuletzt am 21.12.2026. 1 von 2 wurden wieder zurückgenommen. Danach waren es 1 von 1 Mal weniger verlorene Stunden.");
+    expect(x).toMatchObject({ anzahl: 2, zurueck: 1, besser: 1, gemessen: 1 }); expect(x.satz).toBe("So wurde schon 2-mal entschieden, zuletzt am 21.12.2026. 1 von 2 wurden wieder zurückgenommen. Danach gingen weniger Stunden verloren.");
     expect(lehreAus(L, ["antrag.entscheiden"], null)).toBeNull(); expect(lehreAus(null, ["plan.ersatz"], null)).toBeNull();
   });
   it("eine vergangene Woche behält ihre Wirkung ; ohne spätere Messung heißt es nicht gemessen", () => {

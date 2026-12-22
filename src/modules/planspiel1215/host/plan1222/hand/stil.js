@@ -8,6 +8,8 @@ export const HAND_CSS = `
 .hd-pas p{margin:var(--psd-a1,.25rem) 0 0;overflow-wrap:anywhere}
 .hd-pas .psd-gesten{margin-top:var(--psd-a2,.5rem)}
 .hd-pas-kopf{display:flex;flex-wrap:wrap;gap:var(--psd-a2,.5rem);justify-content:space-between;align-items:baseline}
+.hd-tagebuch{padding:var(--psd-a4,1rem);min-width:0}
+.hd-tagebuch .hd-pas p{font-size:var(--psd-t-neben,.875rem)}
 .hd-neben,.hd-leise{color:var(--psd-leise,inherit);font-size:var(--psd-t-neben,.875rem)}
 .hd-grund{font-size:var(--psd-t-neben,.875rem)}
 .hd-schirm{display:inline-flex;flex-wrap:wrap;gap:var(--psd-a2,.5rem);align-items:center}
