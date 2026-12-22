@@ -30,7 +30,6 @@ export const NICHT_GELADEN = "nicht gelesen: der Wochenplan ist in dieser Sitzun
 export const GRUNDLAGE = "Reserve = Personen, die die Funktion im geladenen Plan schon tragen und die der Personal-Richter für diese Nacht zulässt (Qualifikationsregister nicht gelesen).";
 /** Clé AN : la réserve vient du registre et des absences. */
 export const GRUNDLAGE_ECHT = "Reserve = Personen, die in dieser Nacht frei sind, nicht abwesend, und die Funktion laut Qualifikationsregister oder geladenem Plan tragen.";
-export const grundlageText = () => (kriseReserveAn() ? GRUNDLAGE_ECHT : GRUNDLAGE);
 
 const liste = (v) => (Array.isArray(v) ? v : []);
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -82,7 +81,7 @@ export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, rang 
   const roh = rz.zustand.engagements.length ? sucheMitPraeferenzen(suche, mandat, rz.zustand, { analyse: false }, praeferenzenFuer({ leser: praeferenzenRpcLesen })) : null;
   const e = roh ? betraegeFuer(roh, { rolle, betraegeSehen: mandat.empfaenger.betraegeSehen, darf: betraegeDarf }) : null;
   return Object.freeze({
-    gelesen: true, schreibt: false, kopie: true,
+    gelesen: true, schreibt: false, kopie: true, ...(kriseReserveAn() ? { grundlage: GRUNDLAGE_ECHT } : {}),
     wochen: wochenGelesen(stand.weeks, heute, TAGE_STANDARD),
     stand: rz.stand,
     quellenFehlen: Object.entries(rz.zustand.quellen || {}).filter(([, v]) => v !== "gelesen").map(([k]) => k).sort(),

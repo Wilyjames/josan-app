@@ -3,7 +3,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import fs from "node:fs";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { kasten, woche, P, verfuegbar, quali, stand } from "../../../../../__tests__/c2-echt-r-serie-1219/_welt.js";
-import { zielEcht, strategieReal, grundlageText, GRUNDLAGE, GRUNDLAGE_ECHT } from "../reelWelt.js";
+import { zielEcht, strategieReal, GRUNDLAGE_ECHT } from "../reelWelt.js";
 import { KRISE_RESERVE_SCHALTER, kriseReserveAn, echteQuellen } from "../kriseReserve1222.js";
 import { kriseDurchspielen } from "../../../../planspiel1215/host/konzeptKriseModell1221.js";
 
@@ -58,9 +58,9 @@ describe("clé AN : la réserve vient des vraies sources", () => {
 describe("clé AUS : le calcul d'hier", () => {
   it("absente, « aus » ou en erreur : AUS ; la malade compte encore, le registre n'est pas lu", () => {
     expect(KRISE_RESERVE_SCHALTER).toBe("fix:krise_reserve_echt_1222"); expect(kriseReserveAn(() => { throw new Error("x"); })).toBe(false); expect(kriseReserveAn(() => "an")).toBe(false);
-    karte(false); expect(echteQuellen(tenue([]))).toBe(null); expect(grundlageText()).toBe(GRUNDLAGE);
+    karte(false); expect(echteQuellen(tenue([]))).toBe(null); expect("grundlage" in zielEcht(tenue([]), { heute: H })).toBe(false);
     expect(reserve(tenue([quali(2, "SIPO")], { antraege: [krank] }))).toEqual({ 100: 1 }); expect(reserve(zweiPosten([1, 2], [quali(1, "SIPO"), quali(2, "SAKRA")]))).toEqual({ 100: 0, 150: 0 });
-    karte(true); expect(grundlageText()).toBe(GRUNDLAGE_ECHT);
+    karte(true); expect(zielEcht(tenue([]), { heute: H }).grundlage).toBe(GRUNDLAGE_ECHT);
   });
   it("aucune paie, aucune écriture", () => { expect(fs.readFileSync(new URL("../kriseReserve1222.js", import.meta.url), "utf8")).not.toMatch(/lohn\/|supabase|\.rpc\(|localStorage/); });
 });
