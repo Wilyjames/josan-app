@@ -1,5 +1,5 @@
 // PLAN 1222 · HAND — après un geste (ou son retour), la ville relit TOUT DE SUITE, par la relecture qui suit déjà un « Ja » dans
-//  « Einstellen » (appDaten.jsx, nachher). Sans cela, l'objet touché disait encore l'état d'avant jusqu'au battement des 60 s.
+//  « Einstellen » (tout, par la porte de l'hôte). Sans cela, l'objet touché disait encore l'état d'avant jusqu'au battement des 60 s.
 //  Un Schritt ou une Aufgabe ne changent que les Vorgänge : la lecture ciblée de l'app (pulsRelesen) suffit, au lieu d'une soixantaine.
 //  Une seule inscription par ville ; plusieurs gestes de suite → une seule relecture. Clé AUS : aucun geste, donc rien.
 import { beiTagebuch } from "./tagebuchNeu.js";
@@ -7,7 +7,12 @@ import { ART } from "./_vertrag.js";
 
 const NUR_VORGAENGE = new Set([ART.weitergeben, ART.aufgabe]), KLINGEL = ["state:ketten", "state:koordination"].map((schluessel) => ({ quelle: "app_state", schluessel }));
 const JE_APP = new WeakMap();
-export function stadtNeuAnlegen(app, nachher, { warten = 300, da = () => typeof document === "undefined" || !!document.querySelector(".ps1215") } = {}) {
+/** Tout relire, comme `voll` d'einstellen/einfach1222/montage.js : mêmes lectures, puis la ville se repeint. */
+async function allesNeu(app) {
+  const S = await import("../../spaet.js"), { neuMalen } = await import("../../neuMalen.js");
+  await S.appDatenLaden(app, app._profil, S.quellenLesen); neuMalen();
+}
+export function stadtNeuAnlegen(app, nachher = () => allesNeu(app), { warten = 300, da = () => typeof document === "undefined" || !!document.querySelector(".ps1215") } = {}) {
   let z = JE_APP.get(app);
   if (!z) {
     z = { nachher, uhr: null, ab: null, voll: false };
