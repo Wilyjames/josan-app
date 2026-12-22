@@ -161,7 +161,7 @@ async function fall(drole, breite, tz) {
       o[id] = await page.evaluate(() => { const w = document.querySelector(".pli"); if (!w) return "pas ouvert"; w.querySelectorAll("details.pu-quellen").forEach((d) => { d.open = true; });
         return { leer: [...new Set([...w.querySelectorAll(".pu-leer")].map((x) => x.textContent))], haeuser: w.querySelectorAll(".pu-breit [role=button]").length, hinweise: [...w.querySelectorAll("details.pu-quellen")].map((d) => [d.querySelector("summary").textContent, ...[...d.querySelectorAll("li")].map((l) => l.textContent)]), ng: (w.innerText.match(/[^\n]*nicht gelesen[^\n]*/g) || []).slice(0, 12), bereiche: (w.innerText.match(/Aus den Bereichen:[^\n]*/) || [""])[0], breit: w.scrollWidth - w.clientWidth }; }); if (typeof o[id] === "object") o[id].ms = ms;
       await bild(`innen-${titel}-${id.replace(/\W/g, "-")}`);
-      const d = await page.$(".pli details.pu-quellen"); if (d) { await d.scrollIntoViewIfNeeded().catch(() => {}); await bild(`innen-${titel}-${id.replace(/\W/g, "-")}-quellen`); }
+      const d = (await page.$$(".pli details.pu-quellen li")).pop(); if (d) { await d.scrollIntoViewIfNeeded().catch(() => {}); await bild(`innen-${titel}-${id.replace(/\W/g, "-")}-quellen`); }
       for (let i = 0; i < 4 && (await page.$(".pli[role=dialog]")); i++) { await page.evaluate(() => { const d = document.querySelector(".pli[role=dialog]"); if (d) d.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); }); await warten(300); }
     } return o; };
     aus.innen = await lies("gut");

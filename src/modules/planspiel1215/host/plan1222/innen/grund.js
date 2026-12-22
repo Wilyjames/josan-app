@@ -103,10 +103,12 @@ export async function innenHalten(domaene, kette, { basis = {}, rechte = null, p
     const k = `${domaene}.${n}`;
     if (!darf(n)) { GUT.delete(k); grund[n] = { zustand: "kein_recht", grund: "recht", gelesenAm: null }; continue; }
     const f = gefallen(P, plan[n].key);
-    if (q[n] != null && !f) { am[n] = am[n] || P.jetzt(); GUT.set(k, { wert: q[n], am: am[n] }); continue; }
+    if (q[n] != null && !f) { am[n] = am[n] || P.jetzt(); if (konto) GUT.set(k, { wert: q[n], am: am[n] }); continue; }
     const m = q0 === zuLangsam ? { zustand: "nicht_gelesen", grund: "langsam" } : f ? keyMotiv(f) : { zustand: "nicht_gelesen", grund: plan[n].server ? "antwort" : "fehler" };
-    const alt = m.zustand === "kein_recht" ? null : GUT.get(k);
-    if (m.zustand === "kein_recht") GUT.delete(k);
+    // un vide sans motif d'un serveur qui décide du droit peut être un droit RETIRÉ : rien n'est gardé ; sans compte connu non plus
+    const vielleichtRecht = m.zustand === "kein_recht" || m.grund === "antwort";
+    if (vielleichtRecht) GUT.delete(k);
+    const alt = konto && !vielleichtRecht ? GUT.get(k) : null;
     if (alt) { q[n] = alt.wert; am[n] = alt.am; grund[n] = { zustand: "gehalten", grund: m.grund, gelesenAm: alt.am }; }
     else { delete q[n]; delete am[n]; grund[n] = { zustand: m.zustand, grund: m.grund, gelesenAm: null }; }
   }

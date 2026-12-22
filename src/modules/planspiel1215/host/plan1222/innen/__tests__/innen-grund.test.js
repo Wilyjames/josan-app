@@ -40,6 +40,16 @@ describe("fix:planspiel_innen_grund_1222", () => {
     const p = await innenHalten("unterkunft", async () => ({ unterkuenfte: [] }), o({ profil: "verwaltung" }));
     expect("unterkuenfte" in p).toBe(false);
   });
+  it("sans compte connu, ou quand le serveur répond « rien » sans motif (droit peut-être retiré) : rien n'est gardé", async () => {
+    banc({ konto: () => null });
+    await innenHalten("unterkunft", async () => ({ unterkuenfte: [{ id: "u1" }] }), o());
+    fehler["state:unterkunft"] = { status: 503 };
+    expect("unterkuenfte" in await innenHalten("unterkunft", async () => ({ unterkuenfte: [] }), o())).toBe(false);
+    banc();
+    await innenHalten("kommunikation", async () => ({ nachrichten: [{ id: "n1" }], faeden: [] }), o());
+    const q = await innenHalten("kommunikation", async () => ({}), o());
+    expect("nachrichten" in q).toBe(false); expect(q.quellenGrund.nachrichten).toEqual({ zustand: "nicht_gelesen", grund: "antwort", gelesenAm: null });
+  });
   it("refus : « kein Recht », valeur gardée oubliée, aucun nouvel essai", async () => {
     banc(); let n = 0;
     await innenHalten("unterkunft", async () => ({ unterkuenfte: [{ id: "u1" }] }), o());
