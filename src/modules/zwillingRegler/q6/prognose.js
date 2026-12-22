@@ -5,7 +5,7 @@
 //  de la semaine prochaine (plan et confirmations : rien n'est encore fait). Aucun chiffre inventé :
 //  sans plan pour la semaine prochaine, la prévision dit qu'elle ne sait pas.
 // ============================================================
-import { leitstandRechnen, heldSatz } from "../leitstandPremium/modell.js";
+import { leitstandRechnen, heldSatz } from "../leitstandPremium/modell.js"; import { einFensterAn, wochenTage } from "../../../lib/einFenster1222.js";
 
 /**
  * @returns null (plan non lu) | { fakt: exception|null, prognose: null | { basis, luecke, eng:{label,verlust}|null,
@@ -25,6 +25,7 @@ export function faktenPrognose(daten, faelle = [], heute, woche = null) {   // h
     fakt,
     prognose: {
       basis: h.basis,
+      ...(einFensterAn() ? { zeitraum: wochenTage(naechste.fenster.montag) } : {}),   // PLAN 1222 : la semaine de ce chiffre, écrite à côté (ce n'est PAS la semaine en cours)
       luecke: h.luecke,
       eng: h.eng ? { label: h.eng.label, verlust: h.eng.verlust } : null,
       gleich: g && g.stunden != null && g.stunden > 0 ? { stunden: g.stunden, stundenArt: g.stundenArt } : null,

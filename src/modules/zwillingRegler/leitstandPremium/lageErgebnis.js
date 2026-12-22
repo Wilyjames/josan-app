@@ -9,8 +9,7 @@
 //  Lage invisible pour ce compte (même porte que V2LageKopf : v2SichtbarFuerIch(V2_ECRAN_LAGE)) → rien n'est calculé
 //  (undefined) : clé AUS = aucun calcul de plus, app identique à l'octet.
 // ============================================================
-import { leitstandRechnen } from "./modell.js"; import { startZeitraum } from "../../../lib/einFenster1222.js";   // PLAN 1222 ; AUS : "woche"
-import { einsatzWeltStand } from "../../../lib/einsatzWelt.js";
+import { leitstandRechnen, startZeitraum, einsatzWeltStand } from "./modell.js";   // PLAN 1222 (startZeitraum ; AUS : "woche")
 import { v2SichtbarFuerIch, V2_ECRAN_LAGE } from "../../v2/ansicht/schalter.js";
 
 let letzte = null;

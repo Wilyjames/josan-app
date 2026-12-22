@@ -3,8 +3,7 @@
 //  ketteVoll, bedingungenMessen, sollJeGliederVoll, ausnahmen, profilSollAusGesamt, zustandKacheln — ici réunis en une
 //  fonction, plus la phrase du héros et l'âge de chaque exception (jamais inventé : sans date, rien).
 // ============================================================
-import { einFensterAn } from "../../../lib/einFenster1222.js";   // PLAN 1222 : les conditions restent comptées sur la même fenêtre qu'hier
-import { dayDate, isoDay } from "../../../lib/dates.js";
+import { dayDate, isoDay } from "../../../lib/dates.js"; import { einFensterAn } from "../../../lib/einFenster1222.js"; export { startZeitraum } from "../../../lib/einFenster1222.js"; export { einsatzWeltStand } from "../../../lib/einsatzWelt.js";   // PLAN 1222 : les conditions restent comptées sur la même fenêtre qu'hier ; les deux exports servent lageErgebnis.js
 import { bedingungenMessen, bedingungsEinsaetze } from "../stundenKette.js";
 import { wahrheitAn } from "../kettePremium/wahrheit.js"; import { zahlenAn } from "../../../lib/hotfixZahlen1215.js";   /* Z 15.12 hotfix:zahlen_1215 */
 import { katalogProfileFuerRegel } from "../stand.js";
