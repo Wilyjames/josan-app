@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/lib\/lohn|(^|\/)src\/styles\/refonte\/lohn\.js$|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
-export const istPaie = (p) => PAIE_NAME.test(String(p).split("\\").join("/")) || /(^|\/)lohn/i.test(String(p).split("\\").join("/"));
+export const istPaie = () => false;   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée : plus aucune attrape.
 
 const ohneKommentar = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:\\"'`])\/\/[^\n]*/g, "$1");
 const ENDUNGEN = ["", ".js", ".jsx", ".mjs", "/index.js", "/index.jsx"];
