@@ -16,7 +16,7 @@
 //  Aucune donnée n'est calculée ici, aucune minuterie, rien n'est écrit. Une relecture de l'app (sonnettes E2) relit le niveau
 //  affiché (`stand`). Clé planspiel:innen_ansicht_1218 (AUS : jamais montée). Pas de <select>, pas de px sauf 1px.
 // ============================================================
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { cloneElement, isValidElement, useCallback, useEffect, useRef, useState } from "react";
 
 export const SCHICHT_CSS = `
 .ps1215 .pli{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--ps-nacht,#08121B);color:var(--tinte,#F2F7FA);font-family:var(--jf);border-radius:inherit;overflow:hidden}
@@ -87,7 +87,7 @@ export function pfadAus(stapel, { viertel = null, titel = null } = {}) {
  * La couche. `lesen(ref)` → host/innen.js#innenLesen (par le pont) ; `ansichtLaden(domaene)` → le composant de la vue ;
  * `zu()` rend la ville ; `einstellen()` (facultatif) ouvre la fiche d'hier sur « Einstellen » ; `viertel` : le nom du quartier.
  */
-export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null, standZusatz = null, kopfZeile = null, fokusHalten = false, fuss = null }) {
+export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null, standZusatz = null, kopfZeile = null, fokusHalten = false, fuss = null, fussOben = null }) {
   const [stapel, setStapel] = useState(() => [{ ref: start, titel: txt(startTitel) || null }]);
   const [anzeige, setAnzeige] = useState(null);   // { ebene, ergebnis, Ansicht }
   const [alleJe, setAlleJe] = useState({});   // par niveau : les listes que l'utilisateur a dépliées en entier (« Alle n zeigen »)
@@ -153,25 +153,32 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
 
   const e = da ? da.ergebnis : null;
   const titel = stapel[oben].titel || titelVon(e) || "Inneres";
+  const obenAuf = !!(oben === 0 && da && fussOben);
   const pfad = pfadAus(stapel, { viertel, titel });
 
   // sans vue montée : un cadre minimal (Zurück + le même fil) et l'état dit tel quel
+  // K7 1222 : au-dessus d'un pied posé en haut, « Zurück » quitte le lieu d'un seul clic (la sélection de la vue d'hier est plus bas)
+  const kopfMit = (weg) => (
+    <nav className="pli-kopf" aria-label="Pfad">
+      <button type="button" className="pli-kn" onClick={weg}><span aria-hidden="true">←</span> Zurück</button>
+      <ol className="pli-pfad">
+        {pfad.map((p, i) => (
+          <li key={`${i}${p.titel}`}>{i === pfad.length - 1
+            ? <span aria-current="page">{p.titel}</span>
+            : p.ziel ? <button type="button" onClick={() => onZiel(p.ziel)}>{p.titel}</button> : <span>{p.titel}</span>}</li>
+        ))}
+      </ol>
+    </nav>
+  );
   const eigen = (text) => (
     <>
-      <nav className="pli-kopf" aria-label="Pfad">
-        <button type="button" className="pli-kn" onClick={zurueck}><span aria-hidden="true">←</span> Zurück</button>
-        <ol className="pli-pfad">
-          {pfad.map((p, i) => (
-            <li key={`${i}${p.titel}`}>{i === pfad.length - 1
-              ? <span aria-current="page">{p.titel}</span>
-              : p.ziel ? <button type="button" onClick={() => onZiel(p.ziel)}>{p.titel}</button> : <span>{p.titel}</span>}</li>
-          ))}
-        </ol>
-      </nav>
+      {obenAuf ? null : kopfMit(zurueck)}
       <p className="pli-stand" role="status">{text}</p>
     </>
   );
 
+  // K7 1222 : un pied peut ouvrir un lieu de la ville (même chemin que l'intérieur)
+  const mitZiel = (f) => (isValidElement(f) && typeof f.type !== "string" ? cloneElement(f, { onZiel }) : f);
   let rumpf;
   if (!da) rumpf = eigen(TEXT.laden);
   else if (da.Ansicht && e && (e.art === "innen" || e.art === "verweigert")) {
@@ -192,7 +199,7 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
     <div ref={wurzelRef} className="pli" role="dialog" aria-modal="true" aria-label={`Inneres: ${titel}`} data-thema={thema} data-ebene={oben} onKeyDown={taste}>
       <style>{SCHICHT_CSS}</style>
       {kopfZeile != null && kopfZeile !== false ? kopfZeile : null}{/* ZEIT 1218 : la semaine choisie, toujours visible (CV:937) ; sans bouton : le focus reste sur « Zurück » */}
-      <div className="pli-rumpf">{rumpf}{oben === 0 && da && fuss ? fuss : null}</div>{/* L2 P-V2-TAFEL-BAHNHOF 1221 : le pied du premier niveau (clé planspiel:v2_tafel_bahnhof_1221 AUS : fuss absent → rien) */}
+      <div className="pli-rumpf">{obenAuf ? <>{kopfMit(() => { if (zu) zu(); })}{mitZiel(fussOben)}</> : null}{rumpf}{oben === 0 && da && fuss ? mitZiel(fuss) : null}</div>{/* L2 P-V2-TAFEL-BAHNHOF 1221 : le pied du premier niveau (clé planspiel:v2_tafel_bahnhof_1221 AUS : fuss absent → rien) */}
     </div>
   );
 }

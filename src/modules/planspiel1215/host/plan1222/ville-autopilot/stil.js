@@ -1,0 +1,35 @@
+//  PLANSPIEL 1222 · K7 — le style de l'en-tête et des 28 jours, sur les jetons de la ville. Portée .va ; le bâtiment garde sa feuille (.el).
+//  Rem seulement (1px pour les traits), aucune animation.
+export const AUTOPILOT_CSS = `
+.va{color:var(--tinte,#F2F7FA);font-size:var(--fs-md,.875rem);line-height:1.45;min-width:0;margin:0 0 1.5rem;padding:1rem;container-type:inline-size}
+.va :is(h3,p,dl,dd,figure){margin:0;padding:0}
+.va>h3{font-size:var(--fs-xl,1.25rem);margin:0 0 .75rem}
+.va .va-lauf{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between;padding:.75rem 1rem;background:#0E1E2A;border:1px solid #1C3345;border-radius:.75rem}
+.va .va-lauf[data-ueberfaellig]{border-color:var(--st-warn,#FFB547)}
+.va .va-lauf dl{display:flex;flex-wrap:wrap;gap:.5rem 2rem;min-width:0}
+.va .va-lauf dt,.va .va-leise,.va .va-tag,.va figcaption span{color:var(--tx-body,#B9CEDC)}
+.va .va-lauf dd{font-weight:650;font-variant-numeric:tabular-nums}
+.va button{font:inherit;color:inherit;cursor:pointer}
+.va :is(button,summary):focus-visible{outline:.1875rem solid var(--ps-cyan,#9FEAFF);outline-offset:.125rem}
+.va :is(.va-knopf,.va-alle){min-height:2.75rem;padding:.375rem 1rem;border:1px solid #3A5A72;border-radius:.75rem;background:#13283A}
+.va .va-meldung{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;margin-top:.75rem;padding:.5rem 1rem;border:1px solid var(--st-ok,#3DDC97);border-radius:.75rem;background:#0C2019}
+.va .va-meldung[data-fehler]{border-color:var(--st-gefahr,#FF6B5E);background:#2A1216}
+.va .va-tage{margin:.75rem 0 1rem;padding:.75rem 1rem;background:#0E1E2A;border:1px solid #1C3345;border-radius:.75rem;min-width:0}
+.va figcaption{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.5rem}
+.va figcaption i{display:inline-block;width:.625rem;height:.625rem;border-radius:.125rem;margin-right:.375rem}
+.va i[data-art=getan]{background:#3987E5}.va i[data-art=korrigiert]{background:#C98500}.va i[data-art=fehler]{background:#D03B3B}
+.va .va-roll{overflow-x:auto}
+.va .va-saeulen{display:grid;grid-template-columns:repeat(28,minmax(1.75rem,1fr));min-width:100%}
+.va .va-saeulen button{display:grid;grid-template-rows:4.5rem auto;justify-items:center;gap:.25rem;padding:.25rem 0;border:0;border-radius:.375rem;background:none}
+.va .va-saeulen button:hover{background:#152C3D}
+.va .va-saeulen button[aria-pressed=true]{background:var(--ps-hell,#E9FBFF);color:var(--ps-hell-tx,#06141D)}
+.va .va-stapel{display:flex;flex-direction:column;justify-content:flex-end;gap:.125rem;width:.875rem;height:100%;border-bottom:1px solid #3A5A72}
+.va .va-stapel i{display:block;min-height:.1875rem}.va .va-stapel i:first-child{border-radius:.25rem .25rem 0 0}
+.va .va-saeulen small{font-size:var(--fs-xs,.75rem);font-variant-numeric:tabular-nums}
+.va .va-tag{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;min-height:2.75rem}
+.va .va-tabelle summary{min-height:2.75rem;display:flex;align-items:center;cursor:pointer;color:#9AD0FF;text-decoration:underline;text-underline-offset:.2em}
+.va table{border-collapse:collapse;width:100%}.va :is(th,td){text-align:right;padding:.375rem .5rem;border-top:1px solid #1C3345;font-variant-numeric:tabular-nums}.va :is(th,td):first-child{text-align:left}
+.va .pi-innen{min-height:0}
+.va button.el-geste:not([data-neben]){border:0;width:100%;text-align:left}.va button.el-geste:disabled{opacity:.6;cursor:progress}
+@container (max-width:34rem){.va .va-lauf dl{display:grid;gap:.375rem;width:100%}.va .va-lauf dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .75rem}.va .va-lauf .va-knopf{width:100%}}
+`;

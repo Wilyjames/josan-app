@@ -25,6 +25,7 @@ export function motorSpeicher({ laden = () => import("./lesen.js"), uhr = Date.n
   const neu = () => lesen(true);
   return {
     stand: () => modell, neu,
+    quellen: () => q,   // K7 : les lectures brutes, pour le bâtiment de l'autopilote (une seule lecture pour les deux)
     abonnieren: (f) => { hoerer.add(f); return () => hoerer.delete(f); },
     /** Une place se monte ; rend l'arrêt. Un autre profil : tout est relu. */
     halten({ profil = "", namen = false, app = null } = {}) {

@@ -10,7 +10,7 @@ import { MOTOR_SPEICHER } from "./speicher.js";
 import { MOTOR_CSS } from "./stil.js";
 
 /** Le bureau qui voit les noms du Wochenplan les voit ici aussi (même droit, « ansicht.plan »). */
-const namenDarf = (profil) => { try { return hatRecht("ansicht.plan", profil) === true; } catch { return false; } };
+export const namenDarf = (profil) => { try { return hatRecht("ansicht.plan", profil) === true; } catch { return false; } };
 export function MotorOrt({ ort, teile, app = null, profil = "", speicher = MOTOR_SPEICHER }) {
   useEffect(() => speicher.halten({ profil, namen: namenDarf(profil), app }), [speicher, profil, app]);
   const m = useSyncExternalStore(speicher.abonnieren, speicher.stand, speicher.stand);
