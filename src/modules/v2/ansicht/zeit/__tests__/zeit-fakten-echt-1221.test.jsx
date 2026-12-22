@@ -57,14 +57,17 @@ describe("② ZeitAnsicht", () => {
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 describe("③ hôte V2ZeitBand.jsx : lignes changées en place", () => {
-  it("même nombre de lignes que h81, ≤ 4 lignes changées, toutes de ce lot", () => {
+  it("même nombre de lignes que h81, 4 lignes de ce lot, 3 de P6", () => {
     const p = "src/modules/v2/ansicht/zeit/V2ZeitBand.jsx";
     let alt;
     try { alt = execFileSync("git", ["show", `36289ec2303:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8").split("\n"); } catch { return; }
     const neu = fs.readFileSync(path.join(WURZEL, p), "utf8").split("\n");
     expect(neu.length).toBe(alt.length);
     const anders = neu.map((l, i) => (l === alt[i] ? null : i)).filter((i) => i != null);
-    expect(anders.length).toBe(4);
-    for (const i of anders) expect(neu[i]).toMatch(/faktenEcht|FAKTEN_ECHT/);
+    const p5 = anders.filter((i) => /faktenEcht|FAKTEN_ECHT/.test(neu[i]));
+    expect(p5.length).toBe(4);
+    const p6 = anders.filter((i) => !p5.includes(i));   // P6 (fix:v2_zeit_liste_versand_1221) : 3 lignes, nommées ; toute autre → rouge
+    expect(p6.length).toBe(3);
+    for (const i of p6) expect(neu[i]).toMatch(/echt = null|echtSchnitt|useListeVersand/);
   });
 });

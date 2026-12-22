@@ -14,6 +14,8 @@ import { innenW3Quellen1222 } from "./innenW3Lesen1222.js";
 import { INNEN_MODELL_SCHALTER } from "../../../lib/planspielInnenModell1222.js";
 import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";
 import { PLANSPIEL_LEITUNG } from "./schalter.js";
+import { planStandQuellen, planStandAn } from "./planStand1222.js";   // C2-NICHT-GELESEN P11 (fix:planspiel_plan_stand_1222, AUS : rien lu, le modèle tel quel)
+import { planStandDazu } from "../lesen/innen/modell1222/domaenen/_planStand1222.js";
 
 /** Le métier d'un profil est un lieu de la ville : son profil ouvre ce bâtiment-là. */
 export const PROFIL_ORT = Object.freeze({ fuhrpark: "fuhrpark", unterkunft: "unterkunft", fahrgemeinschaft: "fahrgemeinschaft", kraftstoff: "kraftstoff", material: "material", qm: "qm", verwaltung: "verwaltung", lnb: "berichte", mitarbeiter: "mitarbeiter" });
@@ -36,7 +38,10 @@ async function motorLesenFuer(opt) {
 async function eigenes(e, modell, quellen, opt) {
   if (e.domaene === "zwilling") { const [signale, motor] = await Promise.all([signaleLesen(quellen, opt), motorLesenFuer(opt)]); return zwillingWeg({ alt: modell, quellen, heute: opt.heute, kw: opt.kw || (modell.stand && modell.stand.kw), rechte: opt.rechte, profil: opt.profil, ziel: e.ziel, signale, motor }); }
   if (e.domaene !== "profil") return null;
-  if (e.ziel === "einsatzleiter") { const M = opt.rechte.includes("plan") ? einsatzleitungModell(await einsatzModellLesen(quellen, opt)) : null; if (M) return { ...M, titel: "Einsatzleitung" }; }
+  if (e.ziel === "einsatzleiter" && opt.rechte.includes("plan")) {
+    const [W, q] = await Promise.all([einsatzModellLesen(quellen, opt), planStandAn(opt.an) ? planStandQuellen("wochenplan", quellen, { rechte: opt.rechte, an: opt.an, ...(opt.planLesen ? { lesen: opt.planLesen } : {}) }) : null]);
+    const M = einsatzleitungModell(W); if (M) return { ...(q ? planStandDazu(M, W, q) : M), titel: "Einsatzleitung" };
+  }
   const ort = PROFIL_ORT[e.ziel];
   if (ort && typeof opt.lesen === "function") {   // le même chemin, avec les droits de celui qui regarde
     const r = await opt.lesen({ domaene: ort, ziel: ort === "mitarbeiter" && opt.profil === "mitarbeiter" ? opt.selbst : null }).catch(() => null), M = r && r.modell && r.modell.modell1222;
