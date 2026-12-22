@@ -28,6 +28,7 @@
 import stunde from "./stunde/teil.js";
 import dinge from "./dinge/teil.js";
 import ablaeufe from "./ablaeufe/teil.js";
+import leben from "./leben/teil.js";
 import motor from "./motor/teil.js";
 import profile from "./profile/teil.js";
 import simkern from "./simkern/teil.js";
@@ -36,7 +37,7 @@ import design from "./design/teil.js";
 import wenn from "./wenn/teil.js";
 import fragen from "./fragen/teil.js";
 
-export const TEILE = Object.freeze([stunde, dinge, ablaeufe, motor, profile, simkern, hand, design, wenn, fragen].filter(Boolean));
+export const TEILE = Object.freeze([stunde, dinge, ablaeufe, leben, motor, profile, simkern, hand, design, wenn, fragen].filter(Boolean));
 
 /** Les composants inscrits pour une place, dans l'ordre du registre. */
 export const teileFuer = (platz, teile = TEILE) => teile.filter((t) => t.plaetze && t.plaetze[platz]).map((t) => ({ id: t.id, Teil: t.plaetze[platz] }));

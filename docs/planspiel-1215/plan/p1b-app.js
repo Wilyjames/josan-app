@@ -241,6 +241,9 @@
   // PLAN 1222 (planspiel:plan_konzept_1222) : l'hôte pose PL_APP.planStadt (clé AN seulement) = la ville vue par l'état commun :
   //  { kette, bed, chips }. AUS, hors app ou en erreur : null, la ville d'hier.
   PL.planStadt = () => { const A = APP(); if (!A || typeof A.planStadt !== "function") return null; try { return A.planStadt() || null; } catch { return null; } };
+  // PLAN 1222 · LEBEN (audit du Chef §3 bis, même clé) : l'hôte pose PL_APP.planLeben ; la ville est calme, un fait nouveau passe UNE
+  //  fois, dessiné par host/plan1222/leben/. AUS, hors app : null, les mouvements d'hier.
+  PL.planLeben = () => { const A = APP(); return (A && A.planLeben) || null; };
   PL.appKette = () => {
     const A = APP(); if (!A) return null;
     { const P = PL.planStadt(); if (P && P.kette) return P.kette; }

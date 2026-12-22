@@ -15132,6 +15132,9 @@ window.PL_KORREKTUR = (() => {
   // PLAN 1222 (planspiel:plan_konzept_1222) : l'hôte pose PL_APP.planStadt (clé AN seulement) = la ville vue par l'état commun :
   //  { kette, bed, chips }. AUS, hors app ou en erreur : null, la ville d'hier.
   PL.planStadt = () => { const A = APP(); if (!A || typeof A.planStadt !== "function") return null; try { return A.planStadt() || null; } catch { return null; } };
+  // PLAN 1222 · LEBEN (audit du Chef §3 bis, même clé) : l'hôte pose PL_APP.planLeben ; la ville est calme, un fait nouveau passe UNE
+  //  fois, dessiné par host/plan1222/leben/. AUS, hors app : null, les mouvements d'hier.
+  PL.planLeben = () => { const A = APP(); return (A && A.planLeben) || null; };
   PL.appKette = () => {
     const A = APP(); if (!A) return null;
     { const P = PL.planStadt(); if (P && P.kette) return P.kette; }
@@ -16179,19 +16182,19 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
       if (!ok) { z.g.style.display = "none"; return; } belegt.push(ok[2]); z.g.style.display = ""; z.g.setAttribute("transform", `translate(${f1(ok[0])} ${f1(ok[1])}) scale(${SKAL.toFixed(3)})`); });
   }
   // les dossiers en route : un petit train posé devant le bâtiment où le dossier attend
-  let gZuege = null;
+  let gZuege = null; const LEBEN = () => (PL.planLeben ? PL.planLeben() : null);   // PLAN 1222 · LEBEN ; AUS : null
   function zuege(liste) {
     if (!gZuege) return; gZuege.textContent = ""; const je = {};
     (liste || []).forEach((d) => { const o = ORT[ortVon(d.ort) || "netz"]; if (!o) return; const n = (je[o.id] = (je[o.id] || 0) + 1) - 1, x = f1(o.x + o.aa + 20 + n * 30), y = f1(o.y + 8 + n * 15), f = d.zustand === "eng" || /blockiert/.test(d.text || "") ? ROT : d.zustand === "zb" || /versp/.test(d.text || "") ? GELB : MINT; // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
       const g = el("g", { class: "o zug-o", tabindex: 0, role: "button", "aria-label": `Dossier: ${d.name} · ${d.text || ""}` }, gZuege); g.dataset.o = d.id; el("title", {}, g).textContent = `${d.name} · ${d.text || ""}`;
-      g.innerHTML = `<ellipse cx="${x + 2}" cy="${y + 3}" rx="17" ry="8" fill="#02080D" fill-opacity=".5"/>${PL.appLeben && PL.appLeben() ? `<ellipse class="zug-puls" cx="${x}" cy="${y - 4}" rx="20" ry="10" fill="none" stroke="${f}" stroke-width="2"/>` : ""}${quader(x, y, 0.5, 0.2, 7.5, { saat: n + 3, an: 1, l: "#DCE7EE", r: "#9FB6C6", t: f, licht: "#0A1B27", licht2: "#0A1B27" })}<rect class="treffer" x="${x - 20}" y="${y - 18}" width="40" height="32"/>`; });
+      g.innerHTML = `<ellipse cx="${x + 2}" cy="${y + 3}" rx="17" ry="8" fill="#02080D" fill-opacity=".5"/>${PL.appLeben && PL.appLeben() ? `<ellipse class="zug-puls" cx="${x}" cy="${y - 4}" rx="20" ry="10" fill="none" stroke="${f}" stroke-width="2"/>` : ""}${quader(x, y, 0.5, 0.2, 7.5, { saat: n + 3, an: 1, l: "#DCE7EE", r: "#9FB6C6", t: f, licht: "#0A1B27", licht2: "#0A1B27" })}<rect class="treffer" x="${x - 20}" y="${y - 18}" width="40" height="32"/>`; { const Z = LEBEN(); if (Z && Z.zug) Z.zug(g, d, x, y); } });
   }
 
   // ---------- les signes en mouvement (la grammaire) ----------
   let FX = [];
   const fxDazu = (f) => { FX.push(f); wecken(); };
   const fxLeeren = () => { FX = []; gFx.textContent = ""; };
-  function lauf(d, bau, o) { const p = el("path", { d, class: `fx-spur ${(o && o.cls) || ""}`, fill: "none" }, gFx), L = p.getTotalLength(), g = el("g", { class: "fx-ding" }, gFx); bau(g); const dauer = (o && o.dauer) || 1.5; let t = -((o && o.spaeter) || 0); // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
+  function lauf(d, bau, o) { const p = el("path", { d, class: `fx-spur ${(o && o.cls) || ""}`, fill: "none" }, (o && o.ebene) || gFx), L = p.getTotalLength(), g = el("g", { class: "fx-ding" }, (o && o.ebene) || gFx); bau(g); const dauer = (o && o.dauer) || 1.5; let t = -((o && o.spaeter) || 0); // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
     const stell = (q) => { const c = p.getPointAtLength(L * q); g.setAttribute("transform", `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`); };
     if (PL.ruhig()) { stell(1); return; } stell(0); g.style.opacity = 0;
     fxDazu((dt) => { t += dt; if (t < 0) return true; const q = Math.min(1, t / dauer), e = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2; g.style.opacity = 1; stell(e); if (q >= 1) { if (o && o.bleibt) return false; g.style.opacity = Math.max(0, 1 - (t - dauer) * 1.6); if (t > dauer + 0.7) { g.remove(); p.remove(); return false; } } return true; }); }
@@ -16231,6 +16234,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   //  état ; l'autopilot allumé (lu) : la main dorée agit sur les Hände toutes les 7 s. Rien d'inventé : liste non lue → rien.
   let lebenT = 0, lebenI = 0, handT = 0;
   function lebenTakt(dt) {
+    if (LEBEN()) return;   // PLAN 1222 : un dossier relu ne recircule plus, la main ne se relance plus
     const L = PL.appLeben ? PL.appLeben() : null; if (!L) return;
     lebenT += dt; handT += dt;
     if (L.zuege.length && lebenT >= Math.max(1.1, 3.2 / Math.min(4, L.zuege.length))) { lebenT = 0; const d = L.zuege[lebenI++ % L.zuege.length], f = ZUSTAND_FARBE()[d.zustand] || MINT, von = `prof.${d.von}`, nach = d.nach ? `prof.${d.nach}` : "org.gedaechtnis";
@@ -16468,6 +16472,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     flussPruefT += dt; if (flussPruefT >= 2) { flussPruefT = 0; const F = PL.appFluss ? PL.appFluss() : null; if (F !== flussVon) { flussVon = F; flussI = 0; flussUhr = 0; flussRunde = -1; if (F) flussBauen(F); else if (gFluss) gFluss.textContent = ""; } }
     const F = flussVon; if (!F) { if (flussLeg) { flussLeg.remove(); flussLeg = null; } return; }
     flussLegT += dt; if (flussLegT >= 1) { flussLegT = 0; flussLegende(F); }
+    if (LEBEN()) return;   // PLAN 1222 : dans « Jetzt », l'histoire ne se rejoue pas toute seule (mode « Verlauf »)
     const N = F.betrieb ? sinnN(F.betrieb) : F.netz; if (!N || !N.ereignisse.length) return;
     flussUhr += dt; const L = flussLaenge(N), runde = Math.floor(flussUhr / L); if (runde !== flussRunde) { flussRunde = runde; flussI = 0; }
     const tv = N.von + ((flussUhr % L) / L) * (N.bis - N.von); let n = 0;
@@ -16476,6 +16481,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   // FIDÉLITÉ 16.12 : un fait observé (p1b-app.js PL.appFakten) → une pastille glisse UNE fois du profil d'avant au profil qui a
   // le pas, et l'heure reste affichée quelques secondes. Rien d'autre ne bouge.
   function fakt(f) {
+    if (LEBEN()) return;   // PLAN 1222 : host/plan1222/leben/ montre le fait
     const nach = f.nach ? `prof.${f.nach}` : "org.gedaechtnis", von = f.von ? `prof.${f.von}` : "org.haende", p = wo(von), q = wo(nach); if (!q) return;
     const farbe = ZUSTAND_FARBE()[(f.z && f.z.zustand) || "ok"] || MINT, weg = p && p !== q ? gleisWeg(von, nach) || bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 2 }, 60) : null;
     if (weg) lauf(weg, (g) => { el("circle", { r: 16, class: "fx-hof" }, g); el("circle", { r: 7.5, fill: farbe, stroke: "#06141D", "stroke-width": 2 }, g); }, { cls: "sp-gleis", dauer: 2.4 });
@@ -16493,7 +16499,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (schmutz) { leinwand(false); schmutz = false; } else if (scharfNoetig) { ruhe += dt; if (ruhe > 0.18) leinwand(true); }
     FX = FX.filter((f) => { try { return f(dt) !== false; } catch (er) { return false; } });
     ruf("takt", dt);
-    const dekor = !PL.ruhig() && !pausiert && wach < stillNach() && !!cache; still(!dekor);   // perf:planspiel_ouverture_1219 : AN, le décor (longueurs des voies) attend l'image ; AUS : l'image est déjà là
+    const dekor = !PL.ruhig() && !pausiert && wach < stillNach() && !!cache && !LEBEN(); still(!dekor);   // perf:planspiel_ouverture_1219 : AN, le décor (longueurs des voies) attend l'image ; AUS : l'image est déjà là
     if (dekor) { wach += dt; zeit += dt; dekorDt += dt; lebenTakt(dt); }
     if (dekor) flussTakt(dt);   // FLUX 21.12 : les flux réels, seulement quand la ville vit
     if (dekor && dekorDt >= 0.05) { const dt = dekorDt; dekorDt = 0;   // le décor : 20 images par seconde suffisent (moitié moins de peinture)
@@ -16520,6 +16526,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
       const dx = (x1 - x0) / cam.k, dy = (y1 - y0) / cam.k; cam = { x: cam.x + dx, y: cam.y + dy, k: cam.k }; if (ziel) { ziel.von = { x: ziel.von.x + dx, y: ziel.von.y + dy, k: ziel.von.k }; ziel.nach = grenzen(ziel.nach); } setzen(); if (PLAN_AN && !ziel) entzerren(); },
     fokus, waehlen, zustand, marke, karteProbe, probeZeilen, bezuege, zuege, fakt, wecken: () => wecken(), gewaehlt: () => gewaehlt,
     decken: (l) => { const neu = Array.isArray(l) ? l : []; const anders = PLAN_AN && JSON.stringify(neu) !== JSON.stringify(DECKEN); DECKEN = neu; if (anders) entzerren(); /* tout de suite : un panneau qui grandit ne couvre jamais une étiquette, même une image */ deckenPruefen(); },   // DESIGN PREMIUM 1218 (p9-design.js)
+    flussPruefen: () => { if (!host || !host.isConnected) return; flussPruefT = 2; flussLegT = 1; flussTakt(0); }, bogen, ebeneUnten: () => { let g = welt.querySelector(":scope > .fx-unten"); if (!g) { g = el("g", { class: "fx fx-unten" }, null); welt.insertBefore(g, gChip); } return g; },
     fxLeeren, fxSignal, fxKarte, fxHand, fxBlitz, fxZug, fxAlarm, fxFrist, gleisWeg, lauf, zugBau, ebeneFx: () => gFx, pause: (p) => { pausiert = !!p; wecken(); }, wecken,
     haus: (id) => HAUS.get(id) || null, hausName, zeileVon, viertel: (ort) => VIERTEL.get(ort) || { n: 0, fehlt: 0 }, haeuser: () => ZELLEN, frei: () => FREI, freiJe: () => FREI_Z,
     hausZeile: (n) => ZHAUS.get(n) || null,
