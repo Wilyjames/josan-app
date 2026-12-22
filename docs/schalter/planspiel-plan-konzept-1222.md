@@ -25,8 +25,9 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
   Frist, motif de blocage nommé), son retard en heures à son Glied ou sa Bedingung, la comparaison au modèle, les 10 Ketten et les
   liens startet / meldet / ergänzt. Deux lectures de plus, en lecture seule : `netz_messung` (Leitung) et `state:ketten`. Rien n'est écrit.
 - `profile/` (C2-PLAN-PROFILE) : DANS les panneaux de la ville d'aujourd'hui (« Mein Platz », fiches prof.*, fn.*, mod.*, kat.*), rien n'y est retiré :
-  les 15 boucles de profil, « Mein Zwilling », les 17 Funktionen du Netz, les 73 modules, les 1535 lignes
-  du catalogue, la charge de chaque profil, les anciens chemins de distribution. LECTURE SEULE : une absence jouée reste une copie.
+  un Regelkreis dessiné pour chacun des 15 profils (Soll, Abweichung, Maßnahme, Ist, Störung ; ce qu'il attend des autres ; trois mesures au plus,
+  « Übernehmen » par `hand/`), ouvert sur « Mein Platz » du profil connecté à la première ouverture ; la ville garde les mots Regelkreis, Soll et Engpass ; les 17 Funktionen du Netz, les 73 modules, les 1535 lignes
+  du catalogue, la charge de chaque profil, les anciens chemins de distribution. Rien n'est écrit ici : seule `hand/` écrit, après un Ja ; une absence jouée reste une copie.
   En plus des lectures de la ville, à l'ouverture de l'onglet « Funktionen » et pour la Leitung seulement : `tagesbericht_vertretungsplan`,
   `tagesbericht_stamm_lesen`, `tagesbericht_konten_namen` (lectures existantes ; noms seulement avec le droit de la ville).
 - `hand/` (C2-UEBERNEHMEN) : « Übernehmen », la seule main qui écrit. Elle appelle les gestes existants de l'app (droits, règles et
