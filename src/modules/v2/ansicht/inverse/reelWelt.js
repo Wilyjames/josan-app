@@ -16,6 +16,7 @@ import { sucheFuer } from "../haus/hausSchalter.js"; import { sucheMitPraeferenz
 import { strategieVergleich } from "../../ziel/strategie.js";
 import { betraegeFuer, BETRAEGE_STANDARD } from "../../ziel/rahmen.js"; import { betraegeDarf } from "./reelSchalter.js";   // fix:rollen_recht_1219 : porte des montants (AUS : BETRAEGE_STANDARD)
 import { rangReihenfolge } from "../../ziel/abwaegungRang.js";
+import { kriseReserveAn, echteQuellen } from "./kriseReserve1222.js";   // fix:krise_reserve_echt_1222 (AUS : null, le calcul d'hier)
 import { plusTage, berlinTeile } from "../../kern/index.js";
 
 /** Délais par défaut des options GF : ceux de l'écran Strategie (strategieWelt.js STANDARD_OPTIONEN, fiche
@@ -27,6 +28,9 @@ export const ECHT_OPTIONEN = Object.freeze([
 ]);
 export const NICHT_GELADEN = "nicht gelesen: der Wochenplan ist in dieser Sitzung nicht geladen. Öffne den Wochenplan, dann kommt diese Ansicht von selbst.";
 export const GRUNDLAGE = "Reserve = Personen, die die Funktion im geladenen Plan schon tragen und die der Personal-Richter für diese Nacht zulässt (Qualifikationsregister nicht gelesen).";
+/** Clé AN : la réserve vient du registre et des absences. */
+export const GRUNDLAGE_ECHT = "Reserve = Personen, die in dieser Nacht frei sind, nicht abwesend, und die Funktion laut Qualifikationsregister oder geladenem Plan tragen.";
+export const grundlageText = () => (kriseReserveAn() ? GRUNDLAGE_ECHT : GRUNDLAGE);
 
 const liste = (v) => (Array.isArray(v) ? v : []);
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -71,8 +75,8 @@ const varianteZeile = (v) => (v ? { key: v.key, titel: v.titel, stunden: v.volum
 export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, rang = false, suche = sucheFuer() } = {}) {
   if (!geladen(stand)) return Object.freeze({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const bis = plusTage(heute, TAGE_STANDARD);
-  const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis });
-  const nacht = angespanntesteNacht(rz.zustand, { von: heute, tage: TAGE_STANDARD });
+  const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis, echt: echteQuellen(stand) });
+  const nacht = angespanntesteNacht(rz.zustand, { von: heute, tage: TAGE_STANDARD, einmal: kriseReserveAn() });
   const mandat = { ...rz.mandat, robustheit: mitStoerung && nacht.stoerung ? [nacht.stoerung] : [],
     empfaenger: { ...rz.mandat.empfaenger, betraegeSehen: [...BETRAEGE_STANDARD] } };
   const roh = rz.zustand.engagements.length ? sucheMitPraeferenzen(suche, mandat, rz.zustand, { analyse: false }, praeferenzenFuer({ leser: praeferenzenRpcLesen })) : null;
@@ -101,7 +105,7 @@ export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, rang 
 export function strategieReal(stand, { heute, horizontTage = 30, optionen = ECHT_OPTIONEN, funktion = null, rolle = null, suche = sucheFuer() } = {}) {
   if (!geladen(stand)) return Object.freeze({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const bis = plusTage(heute, horizontTage);
-  const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis, mitRichter: false });
+  const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis, mitRichter: false, echt: echteQuellen(stand) });
   const funktionen = [...new Set(rz.zustand.engagements.flatMap((e) => e.posten.map((p) => txt(p.funktion))))].filter(Boolean).sort();
   const f = txt(funktion) || funktionen[0] || "";
   const opt = liste(optionen).map((o) => ({ id: o.id, art: o.art, funktion: f, anzahl: o.anzahl, verfuegbarAb: plusTage(heute, o.ab), annahmen: o.annahme ? [o.annahme] : [] }));
