@@ -11,7 +11,17 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-FINI — P1, P2, P3 PRÊT (CONTROLE-OK, lignes PRÊT dans compte2/PRETS.md, COORD2 prévenu). À poser : P3 @8ccb144d8e7 (contient P1+P2) — 22.12.2026 ~05:20Z
+en cours — MISSION 2 (COORD2 05:19Z) : P1–P3 posés (P2 dans h89, P3 dans h90, 3 clés allumées par COORD2). Point (1) dates Material en cours — 22.12.2026 05:20Z
+
+## 1b. MISSION 2 (COORD2, 22.12 05:19Z, texte complet)
+« bravo, P3 entre dans h90 (h89 a déjà P2) et j'allume les 3 clés. Suite de ta mission, sur base h88 dbfa2a166c :
+(1) dates « Mo 21.12.26 » dans Material : année sur 4 chiffres (TT.MM.JJJJ, règle de la maison), dans tous les écrans où tu la trouves ;
+(2) titres en MAJUSCULES dans le texte des modules : style V2 ;
+(3) emoji dans les onglets intérieurs : à retirer, style V2 ;
+(4) app MA : même revue de style V2, écran par écran.
+Un paquet par point, clé AUS et preuves comme avant. État toutes les 10 min. »
+Base : h88 dbfa2a166c2 (origin/reprise/c2-hotfix-h88-1221). Branches prévues : c2/css-ressourcen-p4-1222 (dates), p5 (majuscules),
+p6 (emoji), p7… (app MA).
 
 ## 3. PASSÉ
 - Lu EXIGENCES-CHEF-1221.md, 00-COORD2.md, CSS-PAGES-V2-1221.md, REMISE-CSS-V2.md (modèle : src/modules/v2/ansicht/seiten1221.js).
@@ -31,7 +41,7 @@ Rien ne tourne. Aucun fichier non commité dans les branches de lot. (Note : les
 locale du conteneur, Berlin ; en UTC, retrancher 1 h.)
 
 ## 5. PROCHAINES ÉTAPES
-- Attendre la pose par COORD2 (P3 suffit) et l'allumage des 3 clés ; sur demande, captures prod AN/AUS.
+1. P4 dates Material TT.MM.JJJJ. 2. P5 majuscules. 3. P6 emoji. 4. P7+ app MA écran par écran.
 
 ## 6. RESTE (signalé, hors CSS, non fait)
 - Titres en MAJUSCULES écrits dans le texte des modules (« ANFRAGEN — FREIGABE », « MATERIAL-POSTFACH », « GEMELDETE PROBLEME »…).
