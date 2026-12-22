@@ -27,6 +27,7 @@ const LOHN_RE = /lohn|paie|vorschuss/i;
 const LEITUNG = ["chefin", "master"];
 const R1 = (x) => Math.round(x * 10) / 10;
 const txt = (v) => (v == null ? "" : String(v).replace(/\s+/g, " ").trim());
+const ohneCode = (v) => txt(v).replace(/ ?\([a-z0-9]+(_[a-z0-9]+)+\)/g, "");   // « LN fehlt (ln_fehlt) » → « LN fehlt »
 const liste = (x) => (Array.isArray(x) ? x : []);
 const her = (key, text = HERKUNFT_TEXT[key]) => ({ key, text });
 const gelesen = (wert, text, herkunft, seit = null) => ({ wert, text, herkunft, seit });
@@ -258,7 +259,7 @@ function verteilungRegler(k, id) {
   if (!z) return null;
   const v = liste(z.v), rat = liste(z.vorschlag), gleich = v.length === rat.length && v.every((p) => rat.includes(p)), nurGf = z.herkunft === "inhaberin";
   const namen = (x) => x.map(profilName).join(", ") || "niemand";
-  return bauen({ id: `verteilung.${id}`, art: "verteilung", name: `Wer bekommt „${txt(z.e)}“?`, satz: "Diese Profile sehen die Aufgabe und können sie erledigen.", form: "profile", rang: 6,
+  return bauen({ id: `verteilung.${id}`, art: "verteilung", name: `Wer bekommt „${ohneCode(z.e)}“?`, satz: "Diese Profile sehen die Aufgabe und können sie erledigen.", form: "profile", rang: 6,
     grenzen: { min: 1, max: null, schritt: null, einheit: null, einheitText: "", optionen: Object.keys(PROFIL_REGELKREISE).map((p) => ({ wert: p, text: profilName(p) })) },
     darf: darfVon(k, "verteilungRegeln", nurGf), heute: gelesen(v, namen(v), her(z.herkunft === "inhaberin" || z.herkunft === "administrator" ? "leitung" : "start"), z.geaendert_am || null),
     empfohlen: !gleich && rat.length && !nurGf ? { wert: rat, text: namen(rat), warum: "So schlägt es das Konzept vor." } : null, wirktAuf: v.map((p) => `prof.${p}`), orte: [`kat.${id}`], ...(lohnZeile(z) ? { fest: { satz: TEXT.lohn } } : {}) });
@@ -267,7 +268,7 @@ function autonomieRegler(k, id) {
   const l = k.q.autonomie, z = l && liste(l.zeilen).find((x) => x && x.id === id);
   if (!z) return null;
   const max = Math.min(4, Number.isInteger(z.grenze) ? z.grenze : 4), erlaubt = z.verlauf && Number.isInteger(z.verlauf.erlaubt) ? z.verlauf.erlaubt : 2, rat = Math.min(max, erlaubt);
-  return bauen({ id: `autonomie.${id}`, art: "autonomie", name: `„${txt(z.e)}“: wie viel allein?`, satz: "Wie weit geht der Zwilling bei dieser einen Sache ohne dich?", form: "stufe", rang: 7,
+  return bauen({ id: `autonomie.${id}`, art: "autonomie", name: `„${ohneCode(z.e)}“: wie viel allein?`, satz: "Wie weit geht der Zwilling bei dieser einen Sache ohne dich?", form: "stufe", rang: 7,
     grenzen: { min: 1, max, schritt: 1, einheit: null, einheitText: "", optionen: stufenOptionen(max) }, darf: darfVon(k, "autonomieDarf", true),
     heute: Number.isInteger(z.stufe) ? gelesen(z.stufe, STUFEN_TEXT[z.stufe], her(z.gesetzt ? "leitung" : "bereich")) : nicht("Selbstständigkeit"),
     empfohlen: Number.isInteger(z.stufe) && z.stufe < rat ? { wert: rat, text: STUFEN_TEXT[rat], warum: rat > 2 ? `In vier Wochen ${z.verlauf.ausgefuehrt} Mal gelaufen, ${z.verlauf.korrigiert} Mal korrigiert.` : "Vorschlagen kostet nichts: du entscheidest weiter selbst." } : null,
