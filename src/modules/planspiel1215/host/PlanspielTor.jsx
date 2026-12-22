@@ -15,7 +15,7 @@ import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, pupitreAn } from "./
 // comprise). Un seul import() par session ; une erreur de chargement laisse une phrase, jamais une page blanche.
 let GEN = null;
 const genLaden = () => (GEN = GEN || import("./planspiel.gen.js").catch((e) => { GEN = null; throw e; }));
-import { planZielDa } from "./plan1222/profile/planZiel.js"; import { heuteLaden } from "./plan1222/heute/platz.js"; import { neuMalen } from "./neuMalen.js"; import { V2StadtTor } from "../../v2/ansicht/stadt/stadtHost.jsx";   /* V2 (concept:v2_ecran_stadt_1217 ; AUS : rien, rien chargé) */
+import { neuMalen } from "./neuMalen.js"; import { planZielDa } from "./plan1222/profile/planZiel.js"; import { heuteLaden } from "./plan1222/heute/platz.js"; import { V2StadtTor } from "../../v2/ansicht/stadt/stadtHost.jsx";   /* V2 (concept:v2_ecran_stadt_1217 ; AUS : rien, rien chargé) */
 // PUPITRE 1217 · purge des Modelle v1 (K8, « les anciens Abläufe complètement effacés ») : la liste générée
 // (src/lib/altWeg1217.gen.json, déjà dans l'app par netzVorschlaege.js) posée sur app.ohneAlt SEULEMENT clé pupitre AN ;
 // la ville (adapter.js) filtre alors ablaeufe, starter, rattachement, registre et moteur. Clé AUS : rien n'est chargé ni posé.

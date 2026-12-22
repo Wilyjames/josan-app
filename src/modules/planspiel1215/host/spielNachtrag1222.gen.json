@@ -11,7 +11,6 @@
    "ersetzt": "altfall_klaerung",
    "name": "Altfall: Klärung eines offenen Altfalls",
    "satz": "Kein Auslöser startet ihn: nur von Hand.",
-   "grund": "aucun geste métier : modèle du Netz seulement (ancre anker.js:69, départ à la main QE9 zwillingVerteilungNetz.js:26, proposition F24 drahtVorschlaege.js:267, étiquettes katalog.js:197, semis SQL).",
    "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
    "schritte": [
     {
@@ -57,7 +56,6 @@
    "ersetzt": "auslagen",
    "name": "Auslagenerstattung eines Mitarbeiters",
    "satz": "In der App gibt es keine Antragsart „Auslagen“: der Auslöser S11 hat keinen Sender, der Ablauf startet nur von Hand. Auslagen werden heute außerhalb der App erfasst.",
-   "grund": "aucun code de l'app ne porte une Auslage/Erstattung de Mitarbeiter : git grep -i \"auslage|erstatt|spesen\" sur src/ (hors paie) ne trouve aucun Antrag ni écran ; les Anträge connus sont vorschuss, tausch, urlaub (src/modules/antraege/aktionen.js:33)",
    "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
    "schritte": [
     {
@@ -127,7 +125,6 @@
    "ersetzt": "ausschreibung_angebot",
    "name": "Ausschreibung: von der Bekanntmachung bis zur Angebotsabgabe",
    "satz": "Kein Auslöser startet ihn: nur von Hand.",
-   "grund": "aucun geste métier : ni écran ni écriture d'Ausschreibung ; il ne vit que comme modèle du Netz (ancre src/modules/zwillingRegler/anker.js:73, départ à la main QE7 src/modules/tagesbericht/zwillingVerteilungNetz.js:24, EXTRA_ABLAEUFE zwillingLernenKomplett.js:42, semis et Schutz SQL, étiquettes kata…",
    "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
    "schritte": [
     {
@@ -227,7 +224,6 @@
    "ersetzt": "eingangsrechnung",
    "name": "Eingangsrechnung bis Zahlung",
    "satz": null,
-   "grund": "aucun geste : répartition V2 seulement",
    "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
    "schritte": [
     {
@@ -273,7 +269,6 @@
    "ersetzt": "jahresabschluss",
    "name": "Jahresabschluss und Bilanz",
    "satz": null,
-   "grund": "aucun geste : thème de démonstration (tagesbericht/demo.js:103) et répartition V2/V3",
    "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
    "schritte": [
     {
@@ -355,7 +350,6 @@
    "ersetzt": "projekt_wochenstatus",
    "name": "Großprojekt: Wochenstand und Steuerung",
    "satz": null,
-   "grund": "aucun geste métier : modèle du Netz seulement (ancre anker.js:99, propositions S99/F23 drahtVorschlaege.js:264-266, étiquettes katalog.js:198, semis SQL) ; le Soll/Ist projet vit dans projekte.ablauf.lvVerbrauchAlarm.",
    "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
    "schritte": [
     {
@@ -413,7 +407,6 @@
    "ersetzt": "prozess_verbesserung",
    "name": "Prozess verbessern (App, Tabellen, Vorlagen)",
    "satz": null,
-   "grund": "aucun geste : cible F24 de drahtVorschlaege.js et répartition V2 seulement",
    "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
    "schritte": [
     {
@@ -459,7 +452,6 @@
    "ersetzt": "qm_jahresbewertung",
    "name": "QM-Jahresbewertung: Kennzahlen, Qualitätsziele und Maßnahmen",
    "satz": null,
-   "grund": "aucun geste : proposition E2 (drahtVorschlaege.js) et répartition V2 seulement",
    "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
    "schritte": [
     {
@@ -517,7 +509,6 @@
    "ersetzt": "rechnung_verfolgung",
    "name": "Offene Ausgangsrechnung: Verfolgung und Mahnung",
    "satz": null,
-   "grund": "aucun geste : aucune relance d'Ausgangsrechnung dans l'app (EXTRA_ABLAEUFE, répartition V2/V3)",
    "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
    "schritte": [
     {
@@ -587,7 +578,6 @@
    "ersetzt": "steuer_finanzamt",
    "name": "Schreiben oder Bescheid des Finanzamts: Prüfung bis Erledigung",
    "satz": "Kein Auslöser startet ihn: nur von Hand.",
-   "grund": "aucun geste : répartition V2/V3 seulement",
    "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
    "schritte": [
     {
@@ -657,7 +647,6 @@
    "ersetzt": "storno_ausgangsrechnung",
    "name": "Storno einer Ausgangsrechnung",
    "satz": null,
-   "grund": "aucun geste : répartition V2 seulement",
    "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
    "schritte": [
     {
@@ -763,7 +752,6 @@
    "ersetzt": "strafzettel",
    "name": "Strafzettel bearbeiten",
    "satz": null,
-   "grund": "aucun geste : le mot n'est qu'un terme d'une liste de mots « Geld » (tagesbericht/rejeuReglage.js:30), et des fichiers de répartition V2/V3",
    "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
    "schritte": [
     {
@@ -845,7 +833,6 @@
    "ersetzt": "ust_bwa",
    "name": "Monatliche Umsatzsteuer und BWA",
    "satz": null,
-   "grund": "aucun geste : répartition V2/V3 seulement",
    "quelle": "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
    "schritte": [
     {

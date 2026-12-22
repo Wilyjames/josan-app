@@ -3,18 +3,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { Knopf, Gesten } from "../design/Bauteile.jsx";
 import HandGesten from "./HandGesten.jsx";
-import { tagebuchNeu } from "./HandTagebuch.jsx";
+import { tagebuchNeu } from "./tagebuchNeu.js";
 import { innenObjekte } from "./ausInnen.js";
 import { handFuer } from "./gesten.js";
 import { handAn, handFenster } from "./fenster.js";
 import { handStilSetzen } from "./stil.js";
 
 export default function HandInnen({ F, kw = "", an = handAn, fenster = handFenster, porten = null }) {
-  const [wahl, setWahl] = useState(null), [n, setN] = useState(0);
+  const [platz, setPlatz] = useState(null), wahl = platz && platz.id === F.id ? platz.wahl : null, setWahl = (w) => setPlatz({ id: F.id, wahl: w }), [n, setN] = useState(0);
   const f = an() ? fenster() : null;
   const orte = useMemo(() => (f ? innenObjekte(F, { kw, fenster: f }).filter((o) => handFuer(o.objekt).length) : []), [F, kw, f, n]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { handStilSetzen(); }, []);
-  useEffect(() => { setWahl(null); }, [F.id]);
   if (!orte.length) return null;
   const fertig = () => { tagebuchNeu(); setN((x) => x + 1); };
   const einer = orte.length === 1 && !orte[0].name, o = einer ? orte[0] : orte.find((x) => x.schluessel === wahl) || null;

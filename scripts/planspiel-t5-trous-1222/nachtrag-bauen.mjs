@@ -5,7 +5,8 @@
 //  (alt[].durch vide ou absent de lesen/ablaeufeKatalog1217.gen.json), moins ceux confiés à une autre fenêtre (AUSGENOMMEN).
 //  Quoi (lu, jamais écrit à la main) : les pas du Modell v1 tels que la ville les a lus en prod (docs/planspiel-1215/daten.json,
 //  listen.ablaeufe : f, p, ps, titel, frist en Werktage, teile) ; le nom et la phrase de la fiche (src/modules/planspiel1215/lesen/
-//  fiche.gen.json, abl.<id>) ; la raison du catalogue (« aucun geste dans l'app »). Aucun geste de l'app n'est inventé : chaque pas
+//  fiche.gen.json, abl.<id>) ; la raison du catalogue reste
+//  dans KATALOG.json alt[].quellen[].grund (texte interne en français, que l'app ne lit pas : elle n'entre pas dans son catalogue). Aucun geste de l'app n'est inventé : chaque pas
 //  porte geste « nicht gelesen ».
 //  Usage : node scripts/planspiel-t5-trous-1222/nachtrag-bauen.mjs [--pruefen] → src/modules/planspiel1215/host/spielNachtrag1222.gen.json
 // ============================================================
@@ -28,10 +29,9 @@ for (const id of ohne) {
   if (AUSGENOMMEN[id]) continue;
   const v = V1.find((a) => a.id === id);
   if (!v || !(v.schritte || []).length) { fehlt[id] = v ? "Modell v1 ohne Schritte" : "kein Modell v1 in daten.json"; continue; }
-  const f = fiche(id), alt = (K.alt || []).find((x) => x.id === id);
+  const f = fiche(id);
   ablaeufe.push({
     id: `T5N.${id}`, ersetzt: id, name: (f && f.name) || null, satz: (f && f.satz) || null,
-    grund: ((alt && alt.quellen) || []).map((q) => q.grund).filter(Boolean)[0] || null,
     quelle: "docs/planspiel-1215/daten.json listen.ablaeufe (Modell v1, gelesen)",
     schritte: v.schritte.map((s) => ({ nr: s.nr, f: s.f ?? null, p: s.p ?? null, ps: Array.isArray(s.ps) ? s.ps : (s.p ? [s.p] : []), titel: s.titel ?? null, frist: Number.isFinite(s.frist) ? s.frist : null, teile: s.teile ?? null, geste: "nicht gelesen" })),
   });

@@ -39,7 +39,7 @@ async function schonNein(w, l, p, woche) {
   const e = await p.einplanen(), f = p.fenster() || {};
   if (e.schonDa(woche, ort(w), w.name)) return { nein: `${w.name} ist an diesem Tag schon eingeplant.` };
   if ((p.davor || []).length || !f.stammdaten) return null;
-  let nein = ""; try { nein = e.stundenNein({ week: woche, ...ort(w), name: w.name, stammdaten: f.stammdaten, drole: p.wer().drole, wochen: f.weeks, feld: l.abwesender ? "abgerechnet" : "gemeldet" }); } catch { nein = ""; }   // jugé encore au moment d'écrire
+  let nein; try { nein = e.stundenNein({ week: woche, ...ort(w), name: w.name, stammdaten: f.stammdaten, drole: p.wer().drole, wochen: f.weeks, feld: l.abwesender ? "abgerechnet" : "gemeldet" }); } catch { nein = ""; }   // jugé encore au moment d'écrire
   return nein ? { nein } : null;
 }
 
