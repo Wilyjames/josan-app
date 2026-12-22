@@ -16,14 +16,16 @@ import ALLE from "../../planspiel-carte-1221/szene/alle-planspiel-cles.json";
 
 import { appStandMelden, appStandTeilMelden } from "/src/modules/v2/anschluss/appStand.js";
 import { weltStand } from "/src/modules/planspiel1215/host/__tests__/_wennEinsWelt.js";
+import { setVerlaufAkteur } from "/src/lib/verlauf.js";
 import { akteurLeserSetzen } from "/src/lib/akteurKarte.js";
 import { setRechteZeilen, rechteAbonnieren, rechteGeladen } from "/src/lib/rechteSpeicher.js";
 import { standardZeilen } from "/src/modules/v2/anschluss/__tests__/_rechte.js";
 const q = new URLSearchParams(location.search);
 const WELT = weltStand();
+const ZEILEN = () => [...standardZeilen(), ...["koordination", "plan", "fuhrpark", "unterkunft"].map((b) => ({ rolle: "geschaeftsfuehrung", permission: `schreiben.${b}` }))];   // P3 : le droit d'écrire (mode démo : aucune base)
 // les droits standard ; le serveur coupé de la scène efface la table : elle est reposée tant que la scène vit
-{ const p = q.get("p") || "chefin"; akteurLeserSetzen(() => ({ name: "", rolle: p, drole: p })); setRechteZeilen(standardZeilen());
-  let setzt = false; rechteAbonnieren(() => { if (setzt || rechteGeladen()) return; setzt = true; setTimeout(() => { setRechteZeilen(standardZeilen()); setzt = false; }, 0); }); }
+{ const p = q.get("p") || "chefin"; setVerlaufAkteur({ name: "Person A", drole: p }); akteurLeserSetzen(() => ({ name: "", rolle: p, drole: p })); setRechteZeilen(ZEILEN());
+  let setzt = false; rechteAbonnieren(() => { if (setzt || rechteGeladen()) return; setzt = true; setTimeout(() => { setRechteZeilen(ZEILEN()); setzt = false; }, 0); }); }
 appStandMelden(WELT, { an: () => true }); appStandTeilMelden({ fuhrpark: WELT.fuhrpark, unterkuenfte: WELT.unterkuenfte }, { an: () => true });
 setDemo(true);
 const karte = { ...IST.cles };

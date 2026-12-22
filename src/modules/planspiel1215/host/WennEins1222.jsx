@@ -16,6 +16,7 @@ import { gesamtImHintergrund, laufWorkerAn } from "../../v2/anschluss/laufHinter
 import { gesamtPruefen } from "../../v2/szenario/gesamt.js";
 import * as M from "./wennEinsModell1222.js";
 import { stadtMarkenEins } from "./wennEins1222.js";
+import { stundenText } from "../../v2/kern/zeit.js";
 
 const NG = M.NG, SUCHE_AB = 8, ZEILEN_MAX = 12, POSTEN_MAX = 9;
 const heuteBerlin = () => { try { return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date()); } catch { return ""; } };
@@ -91,18 +92,20 @@ function Wahl({ b, frage, ereignisse, schalten }) {
   );
 }
 
-function Auftrag({ b, schalten }) {
+function Auftrag({ b, schalten, mehr = false }) {
   const v = useMemo(() => M.auftragVorgaben(b), [b]);
-  const [tag, setTag] = useState(null), [uhr, setUhr] = useState("nacht"), [n, setN] = useState({}), [fz, setFz] = useState(false);
+  const [tage, setTage] = useState([]), [ort, setOrt] = useState(null), tag = tage[0] || null, setTag = (t) => setTage(!t ? [] : !mehr ? [t] : tage.includes(t) ? tage.filter((x) => x !== t) : [...tage, t].sort()), [uhr, setUhr] = useState("nacht"), [n, setN] = useState({}), [fz, setFz] = useState(false);
   const zeit = M.UHRZEITEN.find((u) => u.id === uhr), posten = v.funktionen.filter((f) => n[f.id] > 0).map((f) => ({ funktion: f.id, anzahl: n[f.id] }));
   if (!v.tage.length) return <p>In dieser Woche ist kein Tag mehr offen.</p>;
   if (!v.funktionen.length) return <p>{`Funktionen dieser Woche: ${NG}.`}</p>;
-  const a = tag ? { tag, uhr: { von: zeit.von, bis: zeit.bis }, posten, fahrzeug: fz } : null, zuSpaet = a && !M.auftragMoeglich(b, a), fahrzeugGelesen = !v.fahrzeugZu;
+  const orte = mehr ? M.auswahl(b, "baustelle").eintraege : [];
+  const a = tag ? { tag, ...(mehr ? { tage, ...(ort ? { ort } : {}) } : {}), uhr: { von: zeit.von, bis: zeit.bis }, posten, fahrzeug: fz } : null, zuSpaet = a && !M.auftragMoeglich(b, a), fahrzeugGelesen = !v.fahrzeugZu;
   const setze = (id, d) => setN((x) => ({ ...x, [id]: Math.max(0, Math.min(POSTEN_MAX, (x[id] || 0) + d)) }));
-  const fertig = () => { schalten(M.ereignis("auftrag", `${tag}|${uhr}|${posten.map((p) => `${p.anzahl}x${p.funktion}`).join("+")}|${fz ? 1 : 0}`, a)); setTag(null); setN({}); setFz(false); };
+  const fertig = () => { schalten(M.ereignis("auftrag", `${mehr ? `${ort || ""}|${tage.join("+")}` : tag}|${uhr}|${posten.map((p) => `${p.anzahl}x${p.funktion}`).join("+")}|${fz ? 1 : 0}`, a)); setTag(null); setOrt(null); setN({}); setFz(false); };
   return (
     <>
-      <div className="we-gruppe" role="group" aria-label="Tag"><p>Tag</p><div className="we-reihe">{v.tage.map((t) => <button key={t.id} type="button" className="we-k" aria-pressed={tag === t.id} onClick={() => setTag(t.id)}>{t.name}</button>)}</div></div>
+      {orte.length ? <div className="we-gruppe" role="group" aria-label="Baustelle" data-we-ort=""><p>Baustelle</p><div className="we-reihe"><button type="button" className="we-k" aria-pressed={!ort} onClick={() => setOrt(null)}>Neue Baustelle</button>{orte.map((o) => <button key={o.id} type="button" className="we-k" aria-pressed={ort === o.name} onClick={() => setOrt(o.name)}>{o.name}</button>)}</div></div> : null}
+      <div className="we-gruppe" role="group" aria-label="Tag"><p>{mehr ? "Tage (mehrere möglich)" : "Tag"}</p><div className="we-reihe">{v.tage.map((t) => <button key={t.id} type="button" className="we-k" aria-pressed={tage.includes(t.id)} onClick={() => setTag(t.id)}>{t.name}</button>)}</div></div>
       <div className="we-gruppe" role="group" aria-label="Uhrzeit"><p>Uhrzeit</p><div className="we-reihe">{M.UHRZEITEN.map((u) => <button key={u.id} type="button" className="we-k" aria-pressed={uhr === u.id} onClick={() => setUhr(u.id)}>{u.text}</button>)}</div></div>
       <div className="we-gruppe" role="group" aria-label="Posten"><p>Posten (Funktionen dieser Woche)</p>
         {v.funktionen.map((f) => <div key={f.id} className="we-posten"><span>{f.name}</span><button type="button" className="we-k" aria-label={`${f.name}: einer weniger`} disabled={!n[f.id]} onClick={() => setze(f.id, -1)}>−</button><b>{n[f.id] || 0}</b><button type="button" className="we-k" aria-label={`${f.name}: einer mehr`} onClick={() => setze(f.id, 1)}>+</button></div>)}</div>
@@ -114,20 +117,22 @@ function Auftrag({ b, schalten }) {
 }
 
 const schichten = (n) => `${n} ${n === 1 ? "Schicht" : "Schichten"}`;
-function Zeile({ z, namen }) {
+export function Zeile({ z, namen }) {
   const ur = z.ursachen.map((id) => namen.get(id)).filter(Boolean);
   return (
     <li data-we-zeile="" data-vorher={z.vorher || ""} data-nachher={z.nachher}>
       <b>{`${z.wo} · ${z.wann}`}</b>
-      <div className="we-stand" aria-label={`vorher ${M.zustandText(z.vorher)}, nachher ${M.zustandText(z.nachher)}`}><s>{M.zustandText(z.vorher)}</s><span aria-hidden="true">→</span><span className="we-pille" data-z={z.nachher}>{M.zustandText(z.nachher)}</span></div>
+      <div className="we-stand" aria-label={`vorher ${M.zustandText(z.vorher)}, nachher ${z.teil ? "teilweise möglich" : M.zustandText(z.nachher)}`}><s>{M.zustandText(z.vorher)}</s><span aria-hidden="true">→</span><span className="we-pille" data-z={z.teil ? "zu_bestaetigen" : z.nachher}>{z.teil ? "teilweise möglich" : M.zustandText(z.nachher)}</span></div>
       {z.weg.length ? <p>{`Fehlt: ${z.weg.join(", ")}`}</p> : null}
+      {z.wechselt && z.wechselt.length ? <p>{`Wechselt woandershin: ${z.wechselt.join(", ")}`}</p> : null}
       {z.ersatz.length ? <p>{`${z.vorher === "neu" ? "Möglich mit" : "Ersatz möglich"}: ${z.ersatz.join(", ")}`}</p> : null}
       {z.vorbehalt.length ? <p className="we-grund">{`Noch zu prüfen – ${z.vorbehalt.join(" · ")}`}</p> : null}
       {z.fahrzeug ? <p>{`Anderes Fahrzeug: ${z.fahrzeug}`}</p> : null}
       {z.fehlt.length ? <p>{`Nicht gedeckt: ${z.fehlt.join(", ")}`}</p> : null}
+      {z.teil ? <p>{`Die anderen arbeiten weiter: ${stundenText(z.teil.offen)} von ${stundenText(z.teil.ganz)} fallen weg.`}</p> : null}
       {z.frei.length ? <p>{`Wird frei: ${z.frei.join(", ")}`}</p> : null}
       {z.entscheidung ? <p>{z.entscheidung.vorbei ? `Frist vorbei: Entscheidung war bis ${z.entscheidung.text} nötig.` : `Entscheidung bis ${z.entscheidung.text}.`}</p> : null}
-      <p className="we-grund">{ur.length ? `Wegen: ${ur.join(" · ")}` : "Folge der anderen Änderungen (die Lösung teilt dieselben Leute und Mittel)."}</p>
+      <p className="we-grund">{z.abgesagt ? "In dieser Möglichkeit abgesagt." : z.wechselt && z.wechselt.length ? "Folge des Tauschs." : ur.length ? `Wegen: ${ur.join(" · ")}` : "Folge der anderen Änderungen (die Lösung teilt dieselben Leute und Mittel)."}</p>
     </li>
   );
 }
@@ -157,21 +162,23 @@ function Ergebnis({ r, namen, rechnet }) {
 const imHintergrund = (welt) => (laufWorkerAn() ? gesamtImHintergrund(welt) : new Promise((ok) => setTimeout(ok, 0)).then(() => gesamtPruefen(welt)));
 /** La base, gardée tant que l'état de l'app, le jour et le quart d'heure sont les mêmes. */
 function basisVon(merk, st, tag, profil, jetzt, leser) {
-  const k = [st, tag, profil, Math.floor(jetzt / 15), merk.montag || null, leser], alt = merk.basis;
+  const k = [st, tag, profil, Math.floor(jetzt / 15), merk.montag || null, leser, !!merk.teilbar], alt = merk.basis;
   if (alt && alt.k.every((x, i) => x === k[i])) return alt.b;
-  const b = M.basisLesen(st, { heute: tag, jetzt, profil, montag: merk.montag || null, leser });
-  merk.basis = { k, b };
+  const b = M.basisLesen(st, { heute: tag, jetzt, profil, montag: merk.montag || null, leser, teilbar: !!merk.teilbar });
+  merk.basis = { k, b, am: new Date().toISOString() };
   return b;
 }
+const merken = (merk, x) => { Object.assign(merk, x); };
 const minuteJetzt = () => Math.floor(Date.now() / 60000);
 const schluessel = (E) => E.map((e) => e.id).join("§");
 
-export function WennEins({ stand = undefined, heute = undefined, jetzt = undefined, profil = null, merk = {}, markieren = () => {}, projekte = () => null, rechnen = imHintergrund, leser = undefined }) {
+export function WennEins({ stand = undefined, heute = undefined, jetzt = undefined, profil = null, merk = {}, markieren = () => {}, projekte = () => null, rechnen = imHintergrund, leser = undefined, Zusatz = null, Unten = null, Hand = null, mehr = false }) {
   useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
   useSyncExternalStore(rechteAbonnieren, rechteStand, rechteStand);   // les droits arrivent parfois après l'ouverture
   const st = stand === undefined ? appStand() : stand, tag = heute || heuteBerlin();
   const uhr = jetzt === undefined ? minuteJetzt() : jetzt;
   const [, setMontag0] = useState(merk.montag || null), setMontag = (m) => { merk.montag = m; setMontag0(m); };
+  const [teilbar, setTeilbar0] = useState(!!merk.teilbar), setTeilbar = (t) => { merken(merk, { teilbar: t }); setTeilbar0(t); };   // P5 (R45) : une hypothèse de l'utilisateur
   const b = basisVon(merk, st, tag, profil, uhr, leser === undefined ? aktuellerLeser() : leser);
   const [frage, setFrage0] = useState(merk.frage || null), [E0, setE0] = useState(merk.ereignisse || []);
   const E = useMemo(() => (b.gelesen ? M.nochGueltig(b, E0) : []), [b, E0]);
@@ -179,6 +186,8 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
   const [fertig, setFertig] = useState(merk.ergebnis || null), lauf = useRef(0);
   const aktuell = !!fertig && fertig.b === b && fertig.s === sig, rechnet = E.length > 0 && !aktuell;
   const r = E.length && fertig && fertig.b === b ? fertig.r : null;
+  const [hand, setHand0] = useState(merk.hand || null), setHand = (h) => { merken(merk, { hand: h }); setHand0(h); };   // P3 : « Übernehmen » ouvert (la carte reste, même si l'app change dessous)
+  const neuRechnen = () => { merken(merk, { basis: null, ergebnis: null, optionen: null }); setFertig(null); setHand(null); };
   const setFrage = (f) => { merk.frage = f; setFrage0(f); };
   const setE = (neu) => { merk.ereignisse = neu; setE0(neu); };
   useEffect(() => {
@@ -187,8 +196,9 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
     M.durchspielenAsync(b, E, rechnen).then((x) => { if (nr !== lauf.current) return; merk.ergebnis = { b, s: sig, r: x }; setFertig(merk.ergebnis); });
   }, [b, sig, rechnet]);   // eslint-disable-line react-hooks/exhaustive-deps
   const marken = useMemo(() => stadtMarkenEins(aktuell ? r : null, projekte()), [r, aktuell]);   // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { markieren(marken); }, [marken]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!(Zusatz && aktuell && r && !r.fehler)) markieren(marken); }, [marken]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { lauf.current += 1; markieren(null); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  if (Hand && hand) return <div className="we" data-wenn-eins="" data-gelesen={b.gelesen ? "1" : "0"}><style>{CSS}</style><Hand.Blatt hand={hand} zu={() => setHand(null)} neu={neuRechnen} /></div>;
   if (!b.gelesen) return <div className="we" data-wenn-eins="" data-gelesen="0"><style>{CSS}</style><h3>Durchspielen</h3><p data-we-zu="">{b.verweigert ? b.verweigert : `Wochenplan: ${NG}. Ohne gelesenen Plan wird nichts durchgespielt.`}</p></div>;
   const F = M.FRAGEN.find((f) => f.id === frage) || null, namen = new Map(E.map((e) => [e.id, M.ereignisText(b, e)]));
   return (
@@ -196,17 +206,20 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
       <style>{CSS}</style>
       <div className="we-gruppe"><h3>Was passiert?</h3>
         <p>{`Woche ${M.tagText(b.von)} – ${M.tagText(b.bis)}, ${b.ab > M.tagAnfang(b.von) ? `gerechnet ab ${M.uhrText(b.ab)}` : "von Anfang an"}. Du kannst mehrere Ereignisse zusammen durchspielen. Im Einsatzplan wird nichts geändert.`}</p>
-        {b.wochen.length > 1 ? <div className="we-reihe" role="group" aria-label="Woche">{b.wochen.map((w) => <button key={w.montag} type="button" className="we-k" aria-pressed={w.montag === b.von} onClick={() => setMontag(w.montag)}>{w.name}</button>)}</div> : null}</div>
+        {b.wochen.length > 1 ? <div className="we-reihe" role="group" aria-label="Woche">{b.wochen.map((w) => <button key={w.montag} type="button" className="we-k" aria-pressed={w.montag === b.von} onClick={() => setMontag(w.montag)}>{w.name}</button>)}</div> : null}
+        {mehr ? <div className="we-gruppe" role="group" aria-label="Fehlt jemand im Team" data-we-teilbar=""><p>Fehlt jemand im Team:</p><div className="we-reihe"><button type="button" className="we-k" aria-pressed={!teilbar} onClick={() => setTeilbar(false)}>Das ganze Team fällt aus</button><button type="button" className="we-k" aria-pressed={teilbar} onClick={() => setTeilbar(true)}>Die anderen arbeiten weiter</button></div></div> : null}</div>
       <div className="we-fragen" role="group" aria-label="Was wäre, wenn">
         {M.FRAGEN.map((f) => { const n = E.filter((e) => e.art === f.id).length;
           return <button key={f.id} type="button" className="we-frage" data-we-frage={f.id} aria-pressed={frage === f.id} onClick={() => setFrage(frage === f.id ? null : f.id)}><b>{f.frage}</b><span>{f.kurz}</span>{n ? <i aria-label={`${n} gewählt`}>{n}</i> : null}</button>; })}
       </div>
-      {F ? <div className="we-wahl" data-we-wahl={F.id}><h4>{F.wahl}</h4>{F.id === "auftrag" ? <Auftrag key={schluessel(E)} b={b} schalten={(e) => setE(M.umschalten(E, e))} /> : <Wahl key={F.id} b={b} frage={F} ereignisse={E} schalten={(e) => setE(M.umschalten(E, e))} />}</div> : null}
+      {F ? <div className="we-wahl" data-we-wahl={F.id}><h4>{F.wahl}</h4>{F.id === "auftrag" ? <Auftrag key={schluessel(E)} b={b} mehr={mehr} schalten={(e) => setE(M.umschalten(E, e))} /> : <Wahl key={F.id} b={b} frage={F} ereignisse={E} schalten={(e) => setE(M.umschalten(E, e))} />}</div> : null}
       {E.length ? <div className="we-gruppe" data-we-ereignisse="">
         <div className="we-kopf"><h4>Deine Ereignisse</h4><button type="button" className="we-leise" onClick={() => setE([])}>Alles zurücksetzen</button></div>
         <ul className="we-ev">{E.map((e) => <li key={e.id}><span>{namen.get(e.id)}</span><button type="button" aria-label={`Entfernen: ${namen.get(e.id)}`} onClick={() => setE(M.umschalten(E, e))}>×</button></li>)}</ul>
       </div> : null}
-      {E.length ? <Ergebnis r={r} namen={namen} rechnet={rechnet} /> : null}
+      {!E.length ? null : Zusatz && aktuell && !r.fehler ? <Zusatz key={sig} b={b} ereignisse={E} r={r} namen={namen} rechnen={rechnen} merk={merk} schluessel={sig} markieren={markieren} projekte={projekte} Zeile={Zeile} {...(Hand ? { Hand, am: merk.basis.am, starten: setHand } : {})} /> : <Ergebnis r={r} namen={namen} rechnet={rechnet} />}
+      {Hand && !Zusatz && E.length && aktuell && !r.fehler ? <><Hand.Angebot b={b} r={r} am={merk.basis.am} starten={setHand} /><Hand.Regler ereignisse={E} r={r} /></> : null}
+      {Unten ? <Unten vorfuehren={!E.length} rechnen={rechnen} markieren={markieren} /> : null}
     </div>
   );
 }

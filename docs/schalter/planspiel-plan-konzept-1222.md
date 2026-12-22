@@ -92,12 +92,6 @@ La carte de la ville est remplacée par la scène du concept ; les fiches, les q
 - en tête 4 tuiles ; bascule Netz / Abhängigkeiten ; zoom Unternehmen → Projekt → Profil → Schicht.
 Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit « nicht gelesen », jamais 0. Rien n'est écrit.
 
-## Morceaux
-- `design/` (C2-PLAN-DESIGN) : jetons, composants communs, reprise de la feuille. FORME SEULEMENT : aucune donnée, aucune lecture,
-  aucune écriture. AN : une feuille `<style id="ps1215-plan1222-design">` posée en dernier dans `<head>` ; AUS : elle n'existe pas.
-- `hand/` (C2-UEBERNEHMEN) : « Übernehmen », la seule main qui écrit. Elle appelle les gestes existants de l'app (droits, règles et
-  Verlauf de la personne connectée), après une liste et un Ja. AUS : `handFensterMelden` ne garde rien, aucun module n'est chargé.
-
 ## Empfehlung
 
 **Empfehlung: an** — quand les morceaux de la refonte sont fusionnés (recette C2-PLAN-ABNAHME).
@@ -111,3 +105,20 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
   En plus des lectures de la ville, à l'ouverture de l'onglet « Funktionen » et pour la Leitung seulement : `tagesbericht_vertretungsplan`,
   `tagesbericht_stamm_lesen`, `tagesbericht_konten_namen` (lectures existantes ; noms seulement avec le droit de la ville).
 
+## Morceau `hand/`
+- `hand/` (C2-UEBERNEHMEN) : « Übernehmen », la seule main qui écrit. Elle appelle les gestes existants de l'app (droits, règles et
+  Verlauf de la personne connectée), après une liste et un Ja. AUS : `handFensterMelden` ne garde rien, aucun module n'est chargé.
+
+## Einstellen (c2/plan-einstellen-1222)
+AN : die Frage « Einstellen » zeigt zuerst « Was willst du verbessern? », « Wer vertritt wen », « Was der Zwilling darf », « Hat es gewirkt » ;
+der Reiter « Einstellen » einer Fiche zeigt zuerst höchstens drei Regler dieses Ortes. Die bisherigen Einstellungen bleiben darunter, eingeklappt.
+Werte, Rechte und Speichern kommen aus plan1222/regler (nur die vorhandenen Funktionen der App). Vier Lesungen mehr, erst wenn jemand Einstellen öffnet. Was noch nicht gerechnet wird, heißt « Wirkung nicht berechenbar ». AUS : nichts geladen, nichts gesetzt.
+Code : `host/einstellen/einfach1222/`, Anschluss in `host/plan1222/tor.js`. Lohn ist nur sichtbar.
+
+## « Wenn? » : Übernehmen und Regler (c2/planspiel-wenn-eins-p3-1222)
+Wirkt nur, wenn auch `planspiel:wenn_eins_1222` AN ist (je Möglichkeit: dazu `planspiel:wenn_eins_optionen_1222`).
+AN : unter jedem Ergebnis steht « Übernehmen ». Die Karte zeigt die Schritte, das Ja und Rückgängig (alles aus `hand/`). Direkt gehen : Ersatz bei eingetragener
+Abwesenheit, Fahrzeug an eine Person mit gültigem Führerschein, freies Bett, Plan senden. Alles andere geht als Aufgabe an Einsatzleitung, Fuhrpark oder Unterkunft ;
+Namen stehen nur in der Aufgabe der Einsatzleitung. Ein Tausch ohne eingetragene Abwesenheit wird direkt möglich, sobald `hand/` die Aktion `plan.besetzen` kennt.
+Darunter stehen die Regler des betroffenen Ortes (höchstens zwei Orte). AUS : `WennEinsHand1222.jsx` wird nie geladen, « Wenn? » bleibt wie vorher.
+Code : `host/wennEinsHand1222.js`, `host/WennEinsHand1222.jsx`, Anschluss in `host/wennSimulation1221.js`.
