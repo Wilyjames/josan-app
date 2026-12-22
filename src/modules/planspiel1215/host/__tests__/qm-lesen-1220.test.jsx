@@ -14,7 +14,7 @@ import { innenQuellenJe } from "../innenQuellenJe.js";
 import { verwaltungAuszug } from "../verwaltungLesen1220.js";
 import { QM_LESEN_SCHALTER, auditmappenAuszug, unfaelleAuszug, jeQmBauen, JE_QM_1220 } from "../qmLesen1220.js";
 
-const nurAus = (k) => k !== QM_LESEN_SCHALTER;
+const nurAus = (k) => k !== QM_LESEN_SCHALTER && k !== "fix:planspiel_innen_grund_1222" && k !== "fix:planspiel_belege_heute_1222";   // le GOLD est d'avant ces deux clés (22.12.)
 const alleAn = () => true;
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex") + " len=" + s.length;
 // les empreintes de l'état d'AVANT (prod 437ee538df), mêmes entrées, TZ=UTC et TZ=Europe/Berlin (les 3 profils donnent le même rendu)

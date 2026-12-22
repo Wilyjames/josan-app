@@ -38,7 +38,8 @@ const InnenAnsicht = (await import("../../lesen/innen/ansicht/InnenAnsicht.jsx")
 const { JE_DOMAENE } = await import("../innenQuellenJe.js");
 
 const SCHALTER = "fix:planspiel_innen_antraege_lesen_1220";
-const aus = (k) => k !== SCHALTER;
+const SPAETER = "planspiel:innen_modell_1222";   // clé née le 22.12, qui lit ces sources par elle-même : hors de « toutes les autres clés comme avant »
+const aus = (k) => k !== SCHALTER && k !== SPAETER;
 const an = () => true;
 const QUELLEN = () => ({ karte: {}, mitarbeiter: [{ id: "m1", name: "Person A (erfunden)" }, { id: "m2", name: "Person B (erfunden)" }] });
 const REF = { domaene: "antraege" };
@@ -75,13 +76,13 @@ describe("① clé AUS : octet", () => {
   // avant). Aucune capture figée, aucun fichier lu, aucun processus fils.
   const PROFILE = ["chefin", "einsatzleiter", "mitarbeiter"];
   const LESER_AUS = {
-    "absente": (k) => (k === SCHALTER ? undefined : true),
-    "aus": (k) => (k === SCHALTER ? "aus" : true),
-    "AUS": (k) => (k === SCHALTER ? "AUS" : true),
-    "« »": (k) => (k === SCHALTER ? "" : true),
-    "lecteur qui lève": (k) => { if (k === SCHALTER) throw new Error("x (erfunden)"); return true; },
-    "illisible {}": (k) => (k === SCHALTER ? { an: true } : true),
-    "illisible \"true\"": (k) => (k === SCHALTER ? "true" : true),
+    "absente": (k) => (k === SCHALTER ? undefined : k !== SPAETER),
+    "aus": (k) => (k === SCHALTER ? "aus" : k !== SPAETER),
+    "AUS": (k) => (k === SCHALTER ? "AUS" : k !== SPAETER),
+    "« »": (k) => (k === SCHALTER ? "" : k !== SPAETER),
+    "lecteur qui lève": (k) => { if (k === SCHALTER) throw new Error("x (erfunden)"); return k !== SPAETER; },
+    "illisible {}": (k) => (k === SCHALTER ? { an: true } : k !== SPAETER),
+    "illisible \"true\"": (k) => (k === SCHALTER ? "true" : k !== SPAETER),
     "false": aus,
   };
   const rendu = async (lesenAn) => {

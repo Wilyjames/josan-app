@@ -18,6 +18,7 @@
 //    · `kopiertVon` (concept §5.7) : la case dupliquée qui n'a pas encore été
 //      adaptée, le jour source en index 0..6, ou `"<tag de semaine>:<index>"`
 //      quand la source est dans une autre semaine.
+//    · `ursprung` (V2 §5.4, 22.12) : le `sid` de la Schicht dont celle-ci est la copie. Il RESTE quand la case est adaptée.
 //
 //  STOCKAGE. Un seul champ `marken`, posé seulement quand il reste quelque
 //  chose après normalisation : un jour sans marque garde exactement le volume
@@ -39,6 +40,7 @@ export function markenNormalisieren(roh) {
   const kv = roh.kopiertVon;
   if (Number.isInteger(kv) && kv >= 0 && kv <= 6) m.kopiertVon = kv;
   else if (typeof kv === "string" && /^[^:]{1,40}:[0-6]$/.test(kv.trim())) m.kopiertVon = kv.trim(); if (typeof roh.ursprungSid === "string" && /^s[01]-[a-z0-9-]{1,60}$/.test(roh.ursprungSid)) m.ursprungSid = roh.ursprungSid;   // fix:plan_kopie_ursprung_1222 (concept 5.4) : le sid de la Schicht d'origine d'une copie de Kasten ou de semaine
+  if (typeof roh.ursprung === "string" && /^s[01]-[0-9a-z-]{1,60}$/.test(roh.ursprung)) m.ursprung = roh.ursprung;
   return Object.keys(m).length ? m : null;
 }
 
@@ -146,4 +148,18 @@ export function tagNurMitPersonen(b, d) {
 /** AFFICHAGE : ce jour est-il une Schicht à montrer ? `tagGeplant` sous AUS. */
 export function tagSichtbar(b, d) {
   return tagGeplant((b && b.days && b.days[d]) || null) || tagNurMitPersonen(b, d);
+}
+
+// V2 · §5.4 (22.12.2026, fiche docs/schalter/concept-v2-identitaet-1222.md) — UNE COPIE CONNAÎT SON ORIGINE.
+export const IDENTITAET_SCHALTER = "concept:v2_identitaet_1222";
+export function identitaetAn() {
+  try { return schalterAn(IDENTITAET_SCHALTER) === true; } catch { return false; }
+}
+/** Le jour copié `D` est la copie de la Schicht `sid`. AUS : rien n'est posé ; une origine déjà là, qui ne serait plus la
+ *  bonne, part. Rend un jour neuf si quelque chose change, sinon le même. */
+export function mitUrsprung(D, sid) {
+  if (!D) return D;
+  const soll = identitaetAn() && sid && tagGeplant(D) ? String(sid) : null;
+  if (!soll && !(D.marken && D.marken.ursprung)) return D;
+  return markeSetzen({ ...D }, "ursprung", soll);
 }
