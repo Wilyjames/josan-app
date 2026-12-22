@@ -7,7 +7,7 @@ import { zeilen } from "../wege.js";
 import { montieren } from "../teil.js";
 import { LOTS } from "../../compte4/tor.js";
 import * as lot from "../../compte4/lots/ville-terrain.js";
-import { VILLE_TERRAIN_SCHALTER, villeTerrainAn } from "../schalter.js";
+import { VILLE_TERRAIN_SCHALTER, villeTerrainAn, VILLE_TERRAIN_NAMEN_SCHALTER, villeTerrainNamenAn } from "../schalter.js";
 
 const SCHICHT = { datum: "2026-12-23", von: "07:00", ort: "Musterstadt", duFaehrst: false, mit: "Kollege A" };
 const GUT = { schicht: SCHICHT, fahrt: null, fahrzeug: null, fuehrerschein: undefined, unterkunft: { name: "Haus 1", bis: "2026-12-24" }, material: [{ name: "Leuchte", menge: 2 }], dokumente: { ablauf: [], unterschreiben: 0, aushaenge: 0 }, heute: "2026-12-22" };
@@ -17,6 +17,7 @@ describe("la clé", () => {
   it("AUS par défaut ; seul « an » allume ; AUS : app rendu tel quel, rien de chargé ; le socle du compte 4 connaît le paquet", async () => {
     expect(VILLE_TERRAIN_SCHALTER).toBe("planspiel:ville_terrain_1222");
     expect(villeTerrainAn(() => false)).toBe(false); expect(villeTerrainAn(() => { throw new Error("x"); })).toBe(false);
+    expect(VILLE_TERRAIN_NAMEN_SCHALTER).toBe("planspiel:ville_terrain_namen_1222"); expect(villeTerrainNamenAn(() => false)).toBe(false); expect(villeTerrainNamenAn((x) => x === "planspiel:ville_terrain_1222")).toBe(false);
     let geladen = 0; const app = {}, laden = async () => { geladen += 1; return { stadtMontieren: () => {} }; };
     expect(montieren(app, { an: () => false, laden })).toBe(app); await new Promise((r) => setTimeout(r)); expect(geladen).toBe(0);
     expect(montieren(app, { an: () => true, laden })).toBe(app); await new Promise((r) => setTimeout(r)); expect(geladen).toBe(1);

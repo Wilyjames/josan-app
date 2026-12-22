@@ -44,11 +44,16 @@ export const naechsteSchicht = ({ eins, person, q, k, jetzt, tag = "" }) => { co
 /** Du téléphone au bureau : où en est la Schicht d'avant (Anwesenheit, puis Leistungsnachweis). [] : aucune. Des mots, jamais une raison ni un montant. */
 const LN_WORT = { angefordert: "Nachweis fehlt noch", abgelehnt: "Nachweis abgelehnt", eingereicht: "Nachweis im Büro, wird geprüft", akzeptiert: "Nachweis angenommen", abgeleitet: "Nachweis angenommen", unterschrieben: "Nachweis unterschrieben" };
 const istGemeldet = (q, x) => { if (!q.anwesen || typeof q.anwesen !== "object") return undefined; const a = q.anwesen[x.id]; return !!(a && txt(typeof a === "object" ? a.st : a)); };
-export function letzteSchicht({ eins, person, q, k, jetzt, ohne = null }) {
+/** « Ich bin vor Ort » de cette personne pour cette Schicht (Anträge › Check-in, antraege/logic.js#checkinRef). undefined : pas lu. */
+const ankunft = (q, x, person) => (!Array.isArray(q.checkins) ? undefined : q.checkins.find((c) => c && txt(c.zuweisungRef) === `${x.weekTag}:${x.block}:${x.tag}:${txt(person.maId) || txt(x.maId)}`) || null);
+const uhrBerlin = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }); };
+export function letzteSchicht({ eins, person, q, k, jetzt }) {
   if (!eins || !Array.isArray(q.antraege)) return [];
-  const t = jetzt.getTime(), x = eins.filter((e) => istDiese(e, person) && e.startMs <= t && (!ohne || e.id !== ohne.id) && daAm(person, q.antraege, e.datum, k)).pop(); if (!x) return [];
-  const da = istGemeldet(q, x), vorbei = x.endeMs <= t, l = vorbei ? lnStatus(q.ln, x, k, jetzt) : null;
-  return [[vorbei ? "Letzte Schicht" : "Schicht jetzt", [tagKurz(x.datum), ortVon(x), vorbei ? "" : "läuft", da === undefined ? "Anwesenheit nicht gelesen" : da ? "Anwesenheit gemeldet" : "Anwesenheit noch nicht gemeldet",
+  const t = jetzt.getTime(), heute = k.isoDay(jetzt), x = eins.filter((e) => istDiese(e, person) && (e.startMs <= t || (e.datum === heute && !!ankunft(q, e, person))) && daAm(person, q.antraege, e.datum, k)).pop(); if (!x) return [];
+  const da = istGemeldet(q, x), vorbei = x.endeMs <= t, laeuft = !vorbei && x.startMs <= t, l = vorbei ? lnStatus(q.ln, x, k, jetzt) : null, an = ankunft(q, x, person), amTag = x.datum === heute;
+  return [[vorbei ? "Letzte Schicht" : laeuft ? "Schicht jetzt" : "Schicht heute", [tagKurz(x.datum), ortVon(x), laeuft ? "läuft" : "",
+    an ? `vor Ort seit ${uhrBerlin(an.am)}` : !amTag ? "" : an === undefined ? "Ankunft nicht gelesen" : "noch nicht vor Ort gemeldet",
+    !laeuft && !vorbei ? "" : da === undefined ? "Anwesenheit nicht gelesen" : da ? "Anwesenheit gemeldet" : "Anwesenheit noch nicht gemeldet",
     !vorbei || l === null ? "" : l === undefined ? "Nachweis nicht gelesen" : LN_WORT[l.status] || "Nachweis nicht gelesen"].filter(Boolean).join(" · ")]];
 }
 /** Ses pièces qui expirent avant une de ses Schichten, 30 jours (la Vorschau du Mitarbeiter, comme sur son téléphone) ; une source manque et rien trouvé → undefined. */
@@ -86,7 +91,7 @@ export function wegMitarbeiter({ person, q, k, jetzt, alle = undefined }) {
   const fehlt = [[ablauf, "Nachweise"], [unterschreiben, "Unterschriften"], [aushaenge, "Aushänge"]].filter(([x]) => x === undefined).map(([, w]) => w);
   if (fehlt.length && fehlt.length < 3) for (const g of kette.glieder) if (g.id === "dokumente" && g.stand === "ungemessen") g.wert = `${fehlt.join(", ")} nicht gelesen, sonst nichts offen`;
   const w = mitarbeiterWeg({ kette, ...schichtLage({ person, q, k, jetzt, e, team }) });
-  return { ...w, felder: [...w.felder, ...letzteSchicht({ eins, person, q, k, jetzt, ohne: e })], hinweis: ohneZugangSatz(q) };
+  return { ...w, felder: [...w.felder, ...letzteSchicht({ eins, person, q, k, jetzt })], hinweis: ohneZugangSatz(q) };
 }
 /** Ce que la Schicht `e` porte en plus de la chaîne : sa confirmation (la règle de la vue réelle, V2 terrain) et les mots du §10.5. */
 export function schichtLage({ person, q, k, jetzt, e, team = [], lokal = false, ich = false }) {
@@ -163,7 +168,7 @@ export function meineWege({ q, k, person, kette, jetzt, lokal = false }) {
   const eins = einsaetzeAus(q.weeks, k), e = eins && kette && kette.tag ? naechsteSchicht({ eins, person, q, k, jetzt, tag: kette.tag }) : null;
   // la Schicht de la chaîne et celle-ci sont la même ; sinon (règle d'absence différente) on ne lui prête pas une confirmation
   const lage = e ? schichtLage({ person, q, k, jetzt, e, team: teamVon(eins, e), lokal, ich: true }) : {};
-  const w = mitarbeiterWeg({ kette, ...lage }), ich = w && { ...w, felder: [...w.felder, ...letzteSchicht({ eins, person, q, k, jetzt, ohne: e })] }, sakra = eins && sakraEinsaetze(eins, person).length ? wegSakra({ person, q, k, jetzt, alle: eins }) : null;
+  const w = mitarbeiterWeg({ kette, ...lage }), ich = w && { ...w, felder: [...w.felder, ...letzteSchicht({ eins, person, q, k, jetzt })] }, sakra = eins && sakraEinsaetze(eins, person).length ? wegSakra({ person, q, k, jetzt, alle: eins }) : null;
   return { ich, sakra, ziel: lage.meldung ? lage.meldung.ziel : null, erste: ich && ich.naechste ? "ich" : sakra && sakra.naechste ? "sakra" : null };
 }
 /** AU-4.2c — UNE seule prochaine action sur tout l'écran « Heute » : la liste « Noch offen » de l'app et le chemin disent la même chose. PUR.

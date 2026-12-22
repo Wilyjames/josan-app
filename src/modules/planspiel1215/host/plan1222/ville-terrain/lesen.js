@@ -56,6 +56,7 @@ export const LESUNGEN = Object.freeze({
   unterkuenfte: ["unterkunft", () => import("../../../../unterkunft/repository.js").then((m) => m.unterkunftRepository.liste())],
   ln: ["ln", kv("state:ln")],
   anwesen: ["plan", kv("state:anwesen")],
+  checkins: ["antr", () => import("../../../../antraege/repository.js").then(async (m) => { const r = await m.sonstigeAntraegeRepository.uebersicht(); return gelesen(m.SONSTIGE_KEY, r && r.checkins); })],
   aushaenge: ["plan", aushaengeLesen],
   unterschriften: ["ln", unterschriftenLesen],
 });

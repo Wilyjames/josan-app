@@ -9,6 +9,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../../../i18n.js";
 import { ausstehendeSchreibungen, sGet } from "../../../../../lib/storage.js";
 import { bestaetigungRepository } from "../../../../bestaetigung/repository.js";
+import { sonstigeAntraegeRepository } from "../../../../antraege/repository.js";
 import { lnRepository } from "../../../../ln/repository.js";
 import { antwortWartet } from "../../../../v2/ansicht/terrain/maEcht.js";
 import { rechnerLaden } from "./lesen.js";
@@ -41,12 +42,13 @@ function Inhalt({ q, name, zeit, kette, tueren, gestern, liste, offen = null }) 
   // Au retour sur Heute, un Nachweis envoyé depuis le Plan doit déjà être parti — la même règle que la Unterweisung (aufgabenQuellen.js, n°39).
   const qc = useQueryClient(); useEffect(() => { qc.invalidateQueries({ queryKey: ["ln", "state"] }, { cancelRefetch: false }); }, [qc]);
   const anQ = useQuery({ queryKey: ["zwilling-ma", "antraege"], queryFn: () => sGet("state:antraege", []) });
+  const ciQ = useQuery({ queryKey: ["sonstige_antraege", "uebersicht"], queryFn: () => sonstigeAntraegeRepository.uebersicht() });   // la lecture de « Ich bin vor Ort », même clé, même cache
   const person = useMemo(() => ({ name, maId: (q && q.me && q.me.id) || "" }), [name, q && q.me && q.me.id]);   // eslint-disable-line react-hooks/exhaustive-deps
   const roh = useMemo(() => {
     if (!k || !weeks || !anQ.isSuccess) return null;
     const bst = b0.isSuccess && (!w1 || b1.isSuccess) ? { conf: { ...b0.data.conf, ...((b1.data || {}).conf || {}) }, conf2: { ...b0.data.conf2, ...((b1.data || {}).conf2 || {}) } } : undefined;
-    return meineWege({ k, person, kette, jetzt: zeit, lokal: wartetHier(), q: { weeks, antraege: Array.isArray(anQ.data) ? anQ.data : [], bst, ln: lnQ.isSuccess ? lnQ.data || {} : undefined, anwesen: q.anwesen || undefined } });
-  }, [k, weeks, person, kette, zeit, b0.data, b0.status, b1.data, b1.status, lnQ.data, lnQ.status, anQ.data, anQ.status, w1, q]);   // eslint-disable-line react-hooks/exhaustive-deps
+    return meineWege({ k, person, kette, jetzt: zeit, lokal: wartetHier(), q: { weeks, antraege: Array.isArray(anQ.data) ? anQ.data : [], bst, ln: lnQ.isSuccess ? lnQ.data || {} : undefined, anwesen: q.anwesen || undefined, checkins: ciQ.isSuccess && ciQ.data ? ciQ.data.checkins || [] : undefined } });
+  }, [k, weeks, person, kette, zeit, b0.data, b0.status, b1.data, b1.status, lnQ.data, lnQ.status, anQ.data, anQ.status, ciQ.data, ciQ.status, w1, q]);   // eslint-disable-line react-hooks/exhaustive-deps
   const wege = useMemo(() => mitOffen(roh, offen), [roh, offen && offen.liste, offen && offen.gelesen]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!wege || !wege.ich) return gestern;
   const knopf = (w) => { const x = tuerFuer(w, { q, tueren, ziel: wege.ziel }); return x ? <button type="button" className="vt-knopf" data-haupt="" data-geste="mein-weg.naechste" onClick={x[1]}>{tt(x[0])}</button> : null; };

@@ -6,3 +6,9 @@ export const VILLE_TERRAIN_SCHALTER = "planspiel:ville_terrain_1222";
 export function villeTerrainAn(an = schalterAn) {
   try { return an(VILLE_TERRAIN_SCHALTER) === true; } catch { return false; }
 }
+
+// Les plaques « Sakra » / « Mitarbeiter » sur la carte ont leur propre clé : elles changent l'image, le Chef décide. Fiche : docs/schalter/planspiel-ville-terrain-namen-1222.md.
+export const VILLE_TERRAIN_NAMEN_SCHALTER = "planspiel:ville_terrain_namen_1222";
+export function villeTerrainNamenAn(an = schalterAn) {
+  try { return an(VILLE_TERRAIN_NAMEN_SCHALTER) === true; } catch { return false; }
+}

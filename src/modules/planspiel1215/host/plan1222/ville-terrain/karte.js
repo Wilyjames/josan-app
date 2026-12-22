@@ -2,6 +2,7 @@
 //  PLANSPIEL 1222 · ville-terrain (K8) — SUR LA CARTE : l'étiquette de chacun des deux nœuds dit combien et la prochaine chose à faire ;
 //  le chemin de la personne choisie est tracé de lieu en lieu dans la ville d'aujourd'hui. Rien n'est retiré ni déplacé.
 // ============================================================
+import { villeTerrainNamenAn } from "./schalter.js";
 import { KNOTEN } from "./wege.js";
 import { FARBE } from "./stil.js";
 
@@ -92,7 +93,7 @@ function ebene(K, svg, wurzel) {
   if (!GN || GN.parentNode !== svg) { GN = el("g", { class: "vt-namen", "aria-hidden": "true" }); svg.appendChild(GN);
     // toucher la plaque ouvre SON nœud, jamais la maison dessinée derrière : même porte que la touche Entrée de la ville
     GN.addEventListener("pointerdown", (e) => e.stopPropagation()); GN.addEventListener("click", (e) => { const o = e.target.closest(".vt-name"); if (o) o.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); }); }   // au-dessus : leur zone de toucher ne se cache pas sous celle d'une voisine
-  G.textContent = ""; GN.textContent = ""; const w = LETZT.wege && LETZT.wege[LETZT.rolle || "mitarbeiter"]; if (w) weg(K, w, skala(wurzel)); namen(K, svg, wurzel);
+  G.textContent = ""; GN.textContent = ""; const w = LETZT.wege && LETZT.wege[LETZT.rolle || "mitarbeiter"]; if (w) weg(K, w, skala(wurzel)); if (villeTerrainNamenAn()) namen(K, svg, wurzel);
 }
 /** Montre tout le chemin d'une personne : seuls ses lieux restent allumés, la caméra les cadre. */
 export function wegZeigen(w) {
