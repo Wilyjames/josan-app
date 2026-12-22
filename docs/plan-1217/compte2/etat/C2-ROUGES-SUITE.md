@@ -17,7 +17,7 @@
 - Base de travail actuelle : prod h87 88d03b4bd2.
 
 ## 2. STATUT
-05:14Z — p13 PRÊT (69ab2b97ac, CONTROLE-OK) ; mesure h80 FINIE et envoyée ; p14 (D1 sous clé AUS) EN COURS de démarrage.
+05:14Z — p13 PRÊT ; p14 EN COURS (D1 sous clé fix:planspiel_katalog_d1_1222 AUS) dans w10, rien de commité encore.
 
 ## 3. PASSÉ
 | paquet | sha | base | contenu | état |
@@ -48,8 +48,15 @@ Décisions et raisons :
   en Berlin sur h87 : charge, rien à corriger.
 
 ## 4. EN CE MOMENT
-- Aucune commande ne tourne. Worktree /tmp/claude-0/s/685139568424/scratchpad/w10 sur c2/rouges-suite-p13-1221 (propre, poussé).
-- Bus : /tmp/claude-0/s/685139568424/scratchpad/bus (détaché sur origin/reprise/plan-1217).
+- Worktree /tmp/claude-0/s/685139568424/scratchpad/w10, branche c2/rouges-suite-p14-1221 (= p13 69ab2b97ac + travail NON commité) :
+  D1.json/D1.md réassemblés (d1-zusammenfuehren + d1-md : 488 gestes) ; cascade refaite (KATALOG, VERNETZUNG, V8-LUECKEN,
+  ablaeufeKatalog1217.gen.json 705, pupitre.gen.json, src/lib/vernetzung/{domaenen,ereignisse,luecken,pont}.gen.js, et 3
+  migrations posées 20261217120300/120600/120700 — à sortir dans un paquet p14-sql à part) ;
+  NOUVEAU lesen/katalogD1Schalter1222.js (clé, katalog1217Roh(), pupitreGen()) ; copies gelées
+  lesen/ablaeufeKatalog1217.gestern-1222.json (sha256 ebaaa352…) et lesen/pupitre.gestern-1222.json (sha256 4b2692b5…) = h87 à l'octet ;
+  lecteurs branchés : lesen/katalog1217.js, host/fluss1221.js, lesen/innen/ablauf.js, host/pupitre/{pupitreDaten,motor}.js,
+  zwillingRegler/vernetzung/ketteEinzeln.js. Reste : fiche, banc AN/AUS, voisins.
+- Question ouverte à COORD2 (05:20Z) : les 4 modules vernetzung *.gen.js suivent D1 sans clé (proposé) ; p14-sql à part.
 
 ## 5. PROCHAINES ÉTAPES
 1. p14 sur h87 + p13 : branche c2/rouges-suite-p14-1221.
