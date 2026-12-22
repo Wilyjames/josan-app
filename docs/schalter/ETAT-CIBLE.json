@@ -3805,6 +3805,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "perf:plan_wochen_lesen_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-plan-wochen-lesen-1222.md",
+   "migration": "20261222123000_perf_plan_wochen_lesen_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P3) : garde lue par 20261222123000_perf_plan_wochen_lesen_1222.sql (perf_plan_wochen_lesen_1222_an) ; plan_wochen_lesen lit plan_wochen_lesen_1222 (même corps, CTE agg « materialized » : les blocs agrégés une fois, pas une fois par semaine). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
    "cle": "perf:zwilling_satz_1221",
    "prod": null,
    "staging": null,
