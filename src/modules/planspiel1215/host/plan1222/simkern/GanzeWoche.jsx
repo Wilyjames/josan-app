@@ -1,5 +1,5 @@
 // ============================================================
-//  PLANSPIEL · PLAN 1222 · SIMKERN — « Geht die ganze Woche auf? » et « Heute noch rot », sous la ville (place unter_kette).
+//  PLANSPIEL · PLAN 1222 · SIMKERN — « Geht die ganze Woche auf? » et « Heute noch rot », « Auffällig », sous la ville (place unter_kette).
 //  Affiche wochenbild.js ; calcule après le rendu, une fois par lecture de l'app, puis chaque quart d'heure. N'écrit rien.
 // ============================================================
 import { useEffect, useState } from "react";
@@ -8,6 +8,7 @@ import { appStandAbonnieren, appStandVersion } from "../../../../v2/anschluss/ap
 import { aktuellerLeser } from "../../../../v2/anschluss/sicht.js";
 import { eingangAusApp } from "./eingang.js";
 import { wochenbildRechnen } from "./wochenbild.js";
+import { belegeLeser } from "./auffaellig.js";
 
 const KURZ = 4;
 const NEBEN = { display: "flex", flexWrap: "wrap", gap: "0.75rem 2.5rem" };
@@ -40,16 +41,28 @@ export function HeuteTeil({ h }) {
   </Teil>;
 }
 
-export default function GanzeWoche({ eingang = eingangAusApp, leser = aktuellerLeser }) {
+const datum = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}`;
+export function AuffaelligTeil({ a }) {
+  if (a === undefined) return <Teil titel="Auffällig"><Laden>Wird gelesen …</Laden></Teil>;
+  if (!a.gelesen) return <Teil titel="Auffällig"><p>{a.grund}</p></Teil>;
+  return <Teil titel="Auffällig">
+    {a.punkte.length ? <Mehr name="Tankbelege zum Prüfen" zeilen={a.punkte} malen={(p) => <Zeile key={p.id} zustand="spaet" name={p.wer ? `${p.titel} (${p.wer})` : p.titel} neben={p.text} />} />
+      : <p>{a.geprueft ? "Bei den geprüften Tankbelegen ist nichts auffällig." : "In den gelesenen Wochen gibt es keinen Tankbeleg, der sich prüfen lässt."}</p>}
+    <p className="psd-quelle">{a.geprueft === 1 ? "1 Tankbeleg" : `${a.geprueft} Tankbelege`} seit {datum(a.seit)} mit dem Wochenplan verglichen{a.ungeprueft.length ? `. Nicht vergleichbar: ${a.ungeprueft.join(", ")}` : ""}. Ist-Zeiten werden hier nicht geprüft.</p>
+  </Teil>;
+}
+
+export default function GanzeWoche({ eingang = eingangAusApp, leser = aktuellerLeser, belege = belegeLeser }) {
   const [version, setVersion] = useState(appStandVersion), [viertel, setViertel] = useState(0), [bild, setBild] = useState(null), [fehler, setFehler] = useState(false);
   useEffect(() => appStandAbonnieren(() => setVersion(appStandVersion())), []);
   useEffect(() => { const t = setInterval(() => setViertel((x) => x + 1), 900000); return () => clearInterval(t); }, []);
   useEffect(() => {
     let lebt = true;
-    wochenbildRechnen(eingang(), { leser: leser(), lebt: () => lebt, fertig: (b) => { if (lebt) { setFehler(false); setBild(b); } } }).catch((e) => { console.error(e); if (lebt) setFehler(true); });
+    const L = leser();
+    wochenbildRechnen(eingang(), { leser: L, belege: belege(L), lebt: () => lebt, fertig: (b) => { if (lebt) { setFehler(false); setBild(b); } } }).catch((e) => { console.error(e); if (lebt) setFehler(true); });
     return () => { lebt = false; };
-  }, [version, viertel, eingang, leser]);
+  }, [version, viertel, eingang, leser, belege]);
   if (fehler) return <Leer titel="Geht die ganze Woche auf?"><p>Das lässt sich gerade nicht rechnen.</p></Leer>;
   if (!bild) return <Teil titel="Geht die ganze Woche auf?"><Laden>Wird gerechnet …</Laden></Teil>;
-  return <div data-simkern="woche"><WocheTeil w={bild.woche} />{bild.woche.gelesen ? <HeuteTeil h={bild.heute} /> : null}</div>;
+  return <div data-simkern="woche"><WocheTeil w={bild.woche} />{bild.woche.gelesen ? <HeuteTeil h={bild.heute} /> : null}{"auffaellig" in bild ? <AuffaelligTeil a={bild.auffaellig} /> : null}</div>;
 }
