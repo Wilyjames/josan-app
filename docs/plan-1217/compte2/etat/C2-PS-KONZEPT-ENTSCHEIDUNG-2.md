@@ -1,4 +1,4 @@
-# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 06:02Z
+# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 06:12Z
 
 ## 1 · Identité et mission
 Fenêtre fille de COORD2 (compte 2). Remise compte2/REMISE-PS-KONZEPT-ENTSCHEIDUNG.md : P3 = concept ch. 15 (apprentissage,
@@ -6,7 +6,7 @@ clé planspiel:konzept_lernen_1221), P4 = ch. 13 (temps et qualité, clé plansp
 fiches docs/schalter (Empfehlung: an). Ordre du Chef en cours de route : « Tous les rouges doivent être corrigés ».
 
 ## 2 · Statut et heure
-P3 PRÊT (1ea05a46039 CONTROLE-OK) ; P4 EN COURS — 22.12.2026 06:02Z.
+P3 PRÊT (1ea05a46039 CONTROLE-OK) ; P4 EN COURS — 22.12.2026 06:12Z.
 
 ## 3 · Passé (fait, poussé)
 | branche | tête | contenu |
