@@ -29,10 +29,10 @@ const MIG3 = fs.readFileSync(path.join(R, "supabase/migrations/20261217202200_au
 const INV3 = fs.readFileSync(path.join(R, "supabase/rollback/20261217202200_auto_max_nachzug_inverse.sql"), "utf8");
 const GEN = JSON.parse(fs.readFileSync(path.join(R, "src", "lib", "vernetzung", "autoMax.202000.json"), "utf8")).ablaeufe;   // le gel de 202000
 const NEU = JSON.parse(fs.readFileSync(path.join(R, "src", "lib", "vernetzung", "autoMax.202200.json"), "utf8")).ablaeufe;   // le gel de 202200 (posée ; LOT projekte-deckel)
-const HEUTE = JSON.parse(fs.readFileSync(path.join(R, "src", "lib", "vernetzung", "autoMax.gen.json"), "utf8")).ablaeufe;   // le code d'aujourd'hui
 const MIG4 = fs.readFileSync(path.join(R, "supabase/migrations/20261218600000_projekte_deckel.sql"), "utf8");
 const INV4 = fs.readFileSync(path.join(R, "supabase/rollback/20261218600000_projekte_deckel_inverse.sql"), "utf8");
-const DELTA4 = Object.entries(HEUTE).filter(([id, a]) => !a.paie && NEU[id] && NEU[id].deckel !== a.deckel);
+// le gel de 600000, lu dans la migration elle-même : le code d'aujourd'hui (HEUTE) a changé depuis (plafonds retirés, lots postérieurs)
+const DELTA4 = [...new Map([...MIG4.matchAll(/\('([\w.]+)',\s*(\d),\s*'(\w+)'\)/g)].map((m) => [m[1], { deckel: Number(m[2]), domaene: m[3], paie: false }])).entries()];
 const DELTA = Object.entries(NEU).filter(([id, a]) => !a.paie && (!GEN[id] || GEN[id].deckel !== a.deckel));
 const J = (x) => JSON.stringify(x);
 let W;

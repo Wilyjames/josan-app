@@ -20,6 +20,7 @@ import { modulWeg } from "../modulWeg.js";
 import { fallOrt, tagText, TAG_PARAM } from "../fallOrt.js";
 import FallNacht, { fallNachtBild } from "../../../../unterkunft/components/FallNacht.jsx";
 import FallEinheiten, { fallEinheitenBild } from "../../../../material/components/FallEinheiten.jsx";
+import { ohneReiterEmoji, reiterKomplementListe } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -148,7 +149,7 @@ describe("④ gardes", () => {
       ["src/modules/material/components/MaterialModulKopf.jsx", [[' import FallEinheiten from "./FallEinheiten.jsx";   // audit 10.4 E-7 : concept:v2_audit_10_4_1219 (AUS : rien)', ""], ['<FallEinheiten weeks={weeks} mat={mat} zuSeg={setSeg} />', ""]]],
     ];
     for (const [p, weg] of H) {
-      const neu = lies(p), b = amBasis(p);
+      const neu = ohneReiterEmoji(lies(p), p), b = amBasis(p);   // css:v2_reiter_ohne_emoji_1222 : ses compléments nommés d'abord retirés
       expect(neu.split("\n").length, p).toBe(b.split("\n").length);
       expect(weg.reduce((s, [x, y]) => s.replace(x, y), neu) === b ? "" : `${p} diffère au-delà du complément`).toBe("");
     }

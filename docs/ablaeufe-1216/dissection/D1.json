@@ -1,14 +1,14 @@
 {
  "meta": {
   "dissection": "D1",
-  "stand": "2026-12-16",
+  "stand": "2026-12-22",
   "perimetre": "src/legacy/App.jsx, src/lib/befehle.js, src/lib/befehle.metier.js, modules einsatzsteuerung, wochenplan, dispoteam, koordination, bestaetigung, durchfuehrung, abwesenheit (sans AbwesenheitenView.jsx), ma*, ma-*, maTeam*",
   "regle_profil": "profil = le profil métier le plus spécifique de la liste standard du droit (roles.js / garde locale / droit serveur) ; master et chefin en peutAussi sauf s'ils sont seuls (→ chefin).",
   "regle_ablauf": "un Ablauf ne contient que les pas d'UN profil ; quand le profil change, l'Ablauf suivant est cité dans weiter.",
   "inventaire": "docs/ablaeufe-1216/dissection/d1-inventar.mjs (banc tests/ablaeufe-1216/d1-dissection.test.js)",
   "paie": "hors dissection (lohn*, AbwesenheitenView.jsx non lus) ; ABL garde les titres existants",
   "decompte_profils": {
-   "einsatzleiter": 209,
+   "einsatzleiter": 212,
    "verwaltung": 24,
    "teamleiter": 42,
    "chefin": 36,
@@ -16,17 +16,17 @@
    "material": 14,
    "lnb": 11,
    "statistiker": 3,
-   "master": 2,
-   "mitarbeiter": 129,
+   "master": 3,
+   "mitarbeiter": 131,
    "fahrgemeinschaft": 2,
    "unterkunft": 1,
    "projektmanager": 1,
    "fuhrpark": 1,
    "lohn": 1
   },
-  "n_gestes": 482,
-  "n_ablaeufe": 185,
-  "n_techniques": 118
+  "n_gestes": 488,
+  "n_ablaeufe": 190,
+  "n_techniques": 131
  },
  "gestes": [
   {
@@ -13508,7 +13508,8 @@
    "bouton": "✓✓ Ganze Woche bestätigen",
    "declencheur": "clic",
    "suivants": [
-    "bestaetigung.schichtBeantworten"
+    "bestaetigung.schichtBeantworten",
+    "bestaetigung.wochenprojektionNachWoche"
    ],
    "profil": "mitarbeiter",
    "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht) + src/modules/bestaetigung/repository.js:420 (antwortRechtFehler) + src/modules/bestaetigung/befehle.js:250 (rechte OHNE) + supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql",
@@ -17177,7 +17178,9 @@
    "appels": [
     "src/modules/maB3/TankNachtraeglich.jsx:169",
     "src/modules/maB3/TankNachtraeglich.jsx:170",
-    "src/modules/kraftstoff/maNachtraeglich.js:87"
+    "src/modules/kraftstoff/maNachtraeglich.js:87",
+    "src/modules/maB3/TankNachtraeglich.jsx:52",
+    "src/modules/maB3/TankNachtraeglich.jsx:53"
    ],
    "ecrit": [
     {
@@ -17612,7 +17615,8 @@
     "src/modules/maDesign2/plan/planGesten.js:90",
     "src/modules/maDesign2/plan/planGesten.js:92",
     "src/modules/maDesign2/plan/planGesten.js:97",
-    "src/modules/maDesign2/plan/Plan.jsx:675"
+    "src/modules/maDesign2/plan/Plan.jsx:675",
+    "src/modules/maDesign2/plan/planGesten.js:99"
    ],
    "ecrit": [
     {
@@ -18484,6 +18488,121 @@
    "teil": "mab"
   },
   {
+   "id": "app.demoLadenModule",
+   "titre_de": "Demo laden — Module säen",
+   "appels": [
+    "src/legacy/App.jsx:3001"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "seedeDemoSakraKanal/seedeDemoChat/seedeDemoAnschlaege/seedeDemoDateien/seedeDemoVerwaltung/seedeDemoStatistik/seedeDemoLohn/seedeDemoMaterial/seedeDemoKoordination/seedeDemoNotation/seedeDemoSonstigeAntraege/seedeDemoDiagnose/seedeDemoUnterkunft/seedeDemoFahrgemeinschaft/seedeDemoBuero/seedeDemoLnKlaerung/seedeDemoNotifications/seedeDemoOktober (l.3001-3019, 3022) — écrivent dans le magasin RÉEL du mandant (chat, anschlaege, dateien, verwaltung, notifications…)"
+    }
+   ],
+   "ecran": "Login / écran « Noch keine Daten » — useDemo (App.jsx:2974)",
+   "bouton": "OK, Demo laden",
+   "declencheur": "geste:app.demo.laden",
+   "suivants": [],
+   "profil": "master",
+   "droit": "src/legacy/App.jsx:3393 (bouton Login, garde côté appelant) ; aucune garde dans useDemo",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot app1) — écriture absente de la première dissection",
+   "teil": "lecture"
+  },
+  {
+   "id": "stammdaten.wochenkontingentSetzen",
+   "titre_de": "Wochenkontingent ohne Vertrag erfassen",
+   "appels": [
+    "src/legacy/App.jsx:6019"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:stammdaten (mitarbeiter[].planKontingentH via props.mutiereStammdaten, repli inline props.setStammdaten(mu(data.stammdaten)))"
+    }
+   ],
+   "ecran": "Stammdaten › « Wochenkontingent ohne Vertrag » (WochenkontingentListe) et « Planung nach Vertrag » (PlanungNachVertrag/WochenKontingentFeld)",
+   "bouton": null,
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/stammdaten/WochenkontingentListe.jsx:25 (stammGruppeDarf('mitarbeiter') + darfSchreiben('plan')) ; src/modules/stammdaten/PlanungNachVertrag.jsx:43 (istAdmin | KONTINGENT_FREIGABE_RECHT)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot app2) — écriture absente de la première dissection",
+   "teil": "lecture"
+  },
+  {
+   "id": "bestaetigung.wochenprojektionSetzen",
+   "titre_de": "Wochen-Projektion (v1) nach Antwort setzen oder entfernen",
+   "appels": [
+    "src/modules/bestaetigung/hooks.js:117"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:conf (projection v1 via onLegacy → setConf de l'hôte)"
+    }
+   ],
+   "ecran": "Plan du Mitarbeiter (carte Schicht)",
+   "bouton": "Bestätigen",
+   "declencheur": "geste:bestaetigung.schichtBestaetigen",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/modules/bestaetigung/befehle.js:160 (propre Schicht)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot bestdurch1) — écriture absente de la première dissection",
+   "teil": "lecture"
+  },
+  {
+   "id": "bestaetigung.wochenprojektionNachWoche",
+   "titre_de": "Wochen-Projektion (v1) nach Ganze Woche bestätigen",
+   "appels": [
+    "src/modules/bestaetigung/hooks.js:153"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:conf (projection v1 via onLegacy après Ganze Woche)"
+    }
+   ],
+   "ecran": "Plan du Mitarbeiter",
+   "bouton": "Ganze Woche bestätigen",
+   "declencheur": "geste:bestaetigung.wocheBestaetigen",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/modules/bestaetigung/befehle.js:250 (OHNE — propre semaine)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot bestdurch1) — écriture absente de la première dissection",
+   "teil": "lecture"
+  },
+  {
+   "id": "bestaetigung.erinnerungMitteilungenAblegen",
+   "titre_de": "Erinnerungs-Mitteilungen ablegen (Glocke-Variante)",
+   "appels": [
+    "src/modules/bestaetigung/erinnernGlocke.js:37"
+   ],
+   "ecrit": [
+    {
+     "art": "setter persistant setMsgs (Mitteilungen de relance, liste fraîche)",
+     "cible": "setter persistant setMsgs (Mitteilungen de relance, liste fraîche)"
+    }
+   ],
+   "ecran": "Bestätigungen (board Unbestätigt)",
+   "bouton": "Alle erinnern",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:114 (domaine bestaetigung)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot bestdurch1) — écriture absente de la première dissection",
+   "teil": "lecture"
+  },
+  {
    "id": "durchfuehrung.fahrerAusfallKaskade",
    "titre_de": "Fahrer der Fahrgemeinschaft als ausgefallen markieren (Folge eines negativen Befunds)",
    "appels": [
@@ -18527,6 +18646,29 @@
    "peutAussi": [],
    "signaux": [],
    "doutes": "trouvé à la relecture intégrale (lot bestdurch3) — écriture absente de la première dissection",
+   "teil": "lecture"
+  },
+  {
+   "id": "projekte.planLvGlockeSenden",
+   "titre_de": "Geplante Stunden gegen Rest-LV an den Projektmanager melden",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.sendeAlle (planGesendetMelden → planLvMelden, src/modules/zwillingRegler/q5t7/planLv.js:119, sous zwilling:q5_t7_1213)"
+    }
+   ],
+   "ecran": "Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan senden »",
+   "bouton": "Plan an alle senden",
+   "declencheur": "evenement:plan_gesendet",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:45 (plan, darfSchreiben) ; src/lib/roles.js:1847",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot einsatz1) — écriture absente de la première dissection",
    "teil": "lecture"
   },
   {
@@ -21894,6 +22036,11 @@
      "profil": "mitarbeiter",
      "ecran": "GanzeWocheLeiste",
      "frist": "nur noch nicht beendete Schichten (rueckwirkendeFaellige, src/modules/bestaetigung/logic.js:142)"
+    },
+    {
+     "geste": "bestaetigung.wochenprojektionNachWoche",
+     "profil": "mitarbeiter",
+     "ecran": "Plan du Mitarbeiter"
     }
    ],
    "weiter": [
@@ -23087,6 +23234,58 @@
    "teil": "mab"
   },
   {
+   "id": "D1.app.demoLadenModule",
+   "titre_de": "Demo laden — Module säen",
+   "schritte": [
+    {
+     "geste": "app.demoLadenModule",
+     "profil": "master",
+     "ecran": "Login / écran « Noch keine Daten » — useDemo (App.jsx:2974)"
+    }
+   ],
+   "weiter": [],
+   "teil": "lecture"
+  },
+  {
+   "id": "D1.stammdaten.wochenkontingentSetzen",
+   "titre_de": "Wochenkontingent ohne Vertrag erfassen",
+   "schritte": [
+    {
+     "geste": "stammdaten.wochenkontingentSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "Stammdaten › « Wochenkontingent ohne Vertrag » (WochenkontingentListe) et « Planung nach Vertrag » (PlanungNachVertrag/WochenKontingentFeld)"
+    }
+   ],
+   "weiter": [],
+   "teil": "lecture"
+  },
+  {
+   "id": "D1.bestaetigung.wochenprojektionSetzen",
+   "titre_de": "Wochen-Projektion (v1) nach Antwort setzen oder entfernen",
+   "schritte": [
+    {
+     "geste": "bestaetigung.wochenprojektionSetzen",
+     "profil": "mitarbeiter",
+     "ecran": "Plan du Mitarbeiter (carte Schicht)"
+    }
+   ],
+   "weiter": [],
+   "teil": "lecture"
+  },
+  {
+   "id": "D1.bestaetigung.erinnerungMitteilungenAblegen",
+   "titre_de": "Erinnerungs-Mitteilungen ablegen (Glocke-Variante)",
+   "schritte": [
+    {
+     "geste": "bestaetigung.erinnerungMitteilungenAblegen",
+     "profil": "einsatzleiter",
+     "ecran": "Bestätigungen (board Unbestätigt)"
+    }
+   ],
+   "weiter": [],
+   "teil": "lecture"
+  },
+  {
    "id": "D1.durchfuehrung.fahrerAusfallKaskade",
    "titre_de": "Fahrer der Fahrgemeinschaft als ausgefallen markieren (Folge eines negativen Befunds)",
    "schritte": [
@@ -23094,6 +23293,19 @@
      "geste": "durchfuehrung.fahrerAusfallKaskade",
      "profil": "einsatzleiter",
      "ecran": "DurchfuehrungBoard / PraesenzKontrolle (cascade du constat négatif, via setzen l.438)"
+    }
+   ],
+   "weiter": [],
+   "teil": "lecture"
+  },
+  {
+   "id": "D1.projekte.planLvGlockeSenden",
+   "titre_de": "Geplante Stunden gegen Rest-LV an den Projektmanager melden",
+   "schritte": [
+    {
+     "geste": "projekte.planLvGlockeSenden",
+     "profil": "einsatzleiter",
+     "ecran": "Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan senden »"
     }
    ],
    "weiter": [],
@@ -24088,6 +24300,94 @@
    "teil": "mab"
   },
   {
+   "id": "ma-profil.anzeige",
+   "appels": [
+    "src/modules/ma-profil/ProfilMaquette.jsx:649"
+   ],
+   "raison": "Anzeige: dunkles Thema (relecture intégrale, lot abwma2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "app.kontoOhneAkteMelden",
+   "appels": [
+    "src/modules/ma-profil/ProfilMaquette.jsx:231"
+   ],
+   "raison": "Konto ohne Mitarbeiterakte melden (relecture intégrale, lot abwma2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "app.demoBootSaatModule",
+   "appels": [
+    "src/legacy/App.jsx:1466"
+   ],
+   "raison": "Demo-Start — Module säen (relecture intégrale, lot app1)",
+   "teil": "lecture"
+  },
+  {
+   "id": "material.rueckgabeFaelligMelden",
+   "appels": [
+    "src/legacy/App.jsx:5554"
+   ],
+   "raison": "Rückgabe fällig melden (Material-Wächter) (relecture intégrale, lot app2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "fuhrpark.tuevFaelligMelden",
+   "appels": [
+    "src/legacy/App.jsx:5557"
+   ],
+   "raison": "TÜV-Fälligkeit melden (2 Monate / 1 Monat / 1 Woche) (relecture intégrale, lot app2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "kraftstoff.tankbelegMahnen",
+   "appels": [
+    "src/legacy/App.jsx:5564"
+   ],
+   "raison": "Fehlenden Tankbeleg anmahnen (3/7/14 Tage) (relecture intégrale, lot app2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "verwaltung.urlaubUebertragVerfallBuchen",
+   "appels": [
+    "src/legacy/App.jsx:5568"
+   ],
+   "raison": "Verfall des Urlaubsübertrags buchen (relecture intégrale, lot app2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "unterkunft.pruefungKandidatenMelden",
+   "appels": [
+    "src/legacy/App.jsx:5571"
+   ],
+   "raison": "Unterkunft-Prüfung: Kandidaten melden (relecture intégrale, lot app2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "bestaetigung.rejeuSaisieRetirer",
+   "appels": [
+    "src/modules/bestaetigung/conf2RejeuTor.js:124"
+   ],
+   "raison": "Offline-Antwort aus der Warteschlange nehmen (Plan geändert) (relecture intégrale, lot bestdurch1)",
+   "teil": "lecture"
+  },
+  {
+   "id": "bestaetigung.rejeuAbgelehntMelden",
+   "appels": [
+    "src/modules/bestaetigung/conf2RejeuTor.js:132"
+   ],
+   "raison": "Deine Antwort von unterwegs wurde nicht übernommen (relecture intégrale, lot bestdurch1)",
+   "teil": "lecture"
+  },
+  {
+   "id": "bestaetigung.gehalteneGlockeErledigen",
+   "appels": [
+    "src/modules/bestaetigung/gehalteneGlocke.js:82"
+   ],
+   "raison": "Glocke „bitte bestätigen“ für gehaltene Antwort erledigen (relecture intégrale, lot bestdurch1)",
+   "teil": "lecture"
+  },
+  {
    "id": "dispoteam.schreibtMelden",
    "appels": [
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:511"
@@ -24109,6 +24409,14 @@
     "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:195"
    ],
    "raison": "Befunde des Planungs-Assistenten an den Zwilling melden (relecture intégrale, lot einsatz1)",
+   "teil": "lecture"
+  },
+  {
+   "id": "zwilling.planAenderungMelden",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153"
+   ],
+   "raison": "Planänderung nach dem Senden an den Zwilling melden (relecture intégrale, lot einsatz1)",
    "teil": "lecture"
   },
   {
@@ -24213,6 +24521,14 @@
     "src/modules/koordination/components/KoordinationWaechter.jsx:136"
    ],
    "raison": "repository:todoRepository.aufgabeErinnerungenSenden → kv:state:aufgabenerinnerung + glocke_senden (rappel heute fällig / überfällig) + Verlauf (relecture intégrale, lot koordination1)",
+   "teil": "lecture"
+  },
+  {
+   "id": "maB3.rueckfallFehlerMelden",
+   "appels": [
+    "src/modules/maB3/Rueckfall.jsx:8"
+   ],
+   "raison": "Darstellungsfehler protokollieren (relecture intégrale, lot mab1)",
    "teil": "lecture"
   },
   {
@@ -26023,7 +26339,7 @@
   "[mab] Plusieurs boutons/écritures sont dans des modules hors part (KraftstoffAnfrage, TransaktionsChat, Teilbelege, ChatSprache, Reaktionen, zeitMeldung) : appels cités côté part + porte du repository, libellés parfois null.",
   "[mab] Quittances de lecture (fil, Dispo rm:true, cloches, canal Sakra) rangées en techniques ; la Lesebestätigung du Schwarzes Brett et l'Unterweisung (signature) sont des gestes métier.",
   "[mab] MaterialMa ouvre l'ancien écran MaterialMaBereich (scan, Rückgabe) et MaterialScan : leurs écritures appartiennent au module material (hors part), non recensées ici.",
-  "[coordinatrice] Relecture intégrale : 16 lots ; 11 gestes et 17 techniques ajoutés pour des écritures que la première dissection n'avait pas citées (teil « lecture »).",
+  "[coordinatrice] Relecture intégrale : 22 lots ; 17 gestes et 30 techniques ajoutés pour des écritures que la première dissection n'avait pas citées (teil « lecture »).",
   "[coordinatrice] Les parts koordination et abwma ont contrôlé leurs fichiers de pure logique (logic.js, sichten.js, regeln, deckung…) par grep d'écriture et non ligne à ligne : aucune écriture n'y a été trouvée, mais la lecture intégrale reste à faire si ABL l'exige.",
   "[coordinatrice] Doublons d'écran assumés : les écritures du Plan MA existent sous ma.* (MaPlan.jsx, ancien écran) et maDesign2.* (Plan palette, écran rendu sous MQ2) — même écriture, deux écrans ; le check-in existe sous maHeute.* et maTeamB1.*.",
   "[coordinatrice] Les setters persistants de App.jsx (setConf, setMsgs, updateWeek, setStammdaten…) sont rangés en techniques « app.mechanik.* » par la part app1 ; les gestes métier qui les appellent (dans les autres parts) citent les mêmes lignes.",
@@ -26049,6 +26365,18 @@
   {
    "lot": "abwma2",
    "text": "src/modules/ma-einreichen/ma-c2-verdrahtung.js:107 — betragText : « 1.200 » donne 1200 mais « 1.20 » donne 1.20 et « 12.345 » donne 12345 : le point est lu tantôt comme séparateur de milliers tantôt comme décimal selon le nombre de chiffres (montant de Vorschuss ambigu)."
+  },
+  {
+   "lot": "abwma2",
+   "text": "src/modules/ma-profil/ProfilMaquette.jsx:346 — le changement de mot de passe exige toujours 10 caractères alors qu'App.jsx (PASSWORT_MIN, auth:passwort_zehn) accepte 6 quand l'interrupteur est éteint : règle divergente entre deux écrans ; et la garde ne teste que viewAs, pas nurLesen."
+  },
+  {
+   "lot": "abwma2",
+   "text": "src/modules/ma-profil/ProfilMaquette.jsx:231 — kontoOhneAkteMelden (effet de bord : pushFehler/persist) est appelé pendant le rendu, pas dans un effet."
+  },
+  {
+   "lot": "abwma2",
+   "text": "src/modules/ma-profil/ProfilMaquette.jsx:421 — l'identité Fahrgemeinschaft retombe sur la comparaison du nom (clean(nm)) et fgMeldQ/fgMelden signalent sous le nom : deux homonymes voient et déclenchent les gestes l'un de l'autre."
   },
   {
    "lot": "abwma3",
@@ -26097,6 +26425,58 @@
   {
    "lot": "app1",
    "text": "src/legacy/App.jsx:2173 — mutiereAnwesen, branche sSeriell : en cas d'échec, setAnwesenS(sGet(...)||{}) sans la garde frischGelesen (ajoutée aux l.2155/2159 par l'audit-fix 08.12) — une relecture tombée efface toute la présence affichée."
+  },
+  {
+   "lot": "app1",
+   "text": "src/legacy/App.jsx:2627 — leerStarten appelle persistAll(nd) sans `nur` : planungRepository.writeIndex([semaine courante]) sans vereinigen remplace plan:index entier. Offert par « Direkt in der App starten » (l.3090) quand aucune semaine n'est chargée — y compris si listWeeks a échoué au boot (l.1502) : risque d'écraser l'index du plan réel avec une seule semaine."
+  },
+  {
+   "lot": "app1",
+   "text": "src/legacy/App.jsx:2614 — addWeek lance persistAll (écriture réseau) et setWi à l'intérieur du updater de setData ; un updater rejoué (StrictMode, rendu concurrent) double l'écriture et le toast d'échec."
+  },
+  {
+   "lot": "app1",
+   "text": "src/legacy/App.jsx:2920 — dispoSchreiben : interrupteur app:fix_tranche1_1208 AUS (défaut), persistAll(nd) complet réécrit TOUTES les semaines et app:stammdaten/state:lohnsaetze à partir de l'état de l'écran, alors que l'import Dispo ne doit jamais toucher au personnel ; une modification de Stammdaten/semaines faite sur un autre poste peut être écrasée (ou collision CAS sur des pièces sans rapport)."
+  },
+  {
+   "lot": "app2",
+   "text": "src/legacy/App.jsx:4124 — setView(\"showroom\") et setAnfrAuf(n=>n+1) appelés PENDANT le rendu de Dispo (setState en phase de rendu) : rendu supplémentaire à chaque cible msgs, compteur anfrAuf incrémenté hors effet."
+  },
+  {
+   "lot": "app2",
+   "text": "src/legacy/App.jsx:5810 — MitteilungenZentrale (et TeamChat l.6136) montés avec nurLesen={false} en dur : aucune garde d'écriture pour le Team (« aucun domaine chat dans SCHREIB_BEREICHE »), tout profil ayant la vue showroom écrit."
+  },
+  {
+   "lot": "app2",
+   "text": "src/legacy/App.jsx:6269 — le Cockpit compte « Offene Anträge » sur status===\"eingereicht\" seul, alors que la pastille du menu (l.4334) compte abwesenheitUnentschieden (Rückfrage/in Prüfung) : deux chiffres pour un même fait."
+  },
+  {
+   "lot": "app2",
+   "text": "src/legacy/App.jsx:6018 — ProjektierungBereich reçoit props.updateWeek sans garde darfSchreiben locale, contrairement à FinanzenView (l.5894) qui ne le passe que si plan|ln est permis."
+  },
+  {
+   "lot": "app2",
+   "text": "src/legacy/App.jsx:5568 — UebertragVerfallWaechter (écriture uebertragVerfallBuchen) et MaterialWaechter/FuhrparkWaechter (l.5554/5557) montés pour tout profil Dispo, sans aktiv/drole : seul le serveur ou la porte interne filtre."
+  },
+  {
+   "lot": "app2",
+   "text": "src/legacy/App.jsx:6076 — TeamleiterBereich et StellungnahmeBereich (l.6130) reçoivent akteur={drole} : le rôle signe au lieu de la personne (règle n°159 appliquée ailleurs via akteurPerson)."
+  },
+  {
+   "lot": "app2",
+   "text": "src/legacy/App.jsx:6438 — la question « Ist-Zeiten bestätigen? » calcule netMinutes(r.von,r.bis) sans date alors que l'affichage l.6429 passe la date du jour : écart possible sur nuit/changement d'heure entre ce qu'on lit et ce qu'on confirme."
+  },
+  {
+   "lot": "app2",
+   "text": "src/legacy/App.jsx:3387 — repli « PIN falsch. » (et placeholder l.3383) hors tt() ; l.3375 le bouton « Anmelden » du Login annonce « Name oder PIN falsch. » alors que la porte PIN est éteinte (onMA rend toujours false)."
+  },
+  {
+   "lot": "app2",
+   "text": "src/legacy/App.jsx:3829 — abmeldenGefragt recopie mot pour mot la question de WarteschlangeFuss.abmelden (l.3911) : deux textes à maintenir."
+  },
+  {
+   "lot": "app2",
+   "text": "src/legacy/App.jsx:4333 — topics : un profil inconnu reçoit Object.keys(TOPICS), donc les six sujets dont lohn (défaut avoué dans le commentaire, non corrigé)."
   },
   {
    "lot": "app5",
@@ -26191,6 +26571,46 @@
    "text": "src/legacy/App.jsx:18165 — ShowroomView.togglePin (composant non monté) : setShowroom reçoit un tableau calculé sur showroom capturé, pas une forme fonctionnelle comme les autres setters du même écran."
   },
   {
+   "lot": "bestdurch1",
+   "text": "docs/ablaeufe-1216/dissection/D1.json — cite src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:216 alors que le fichier n'a que 103 lignes (référence morte ; l'écriture réelle est l.63)."
+  },
+  {
+   "lot": "bestdurch1",
+   "text": "src/modules/bestaetigung/befehle.js:250 — wocheBestaetigen.rechte = OHNE : aucune vérification que `name` est la personne de la session (contrairement à schichtBestaetigen l.160) ; la seule garde est celle du dépôt/serveur."
+  },
+  {
+   "lot": "bestdurch1",
+   "text": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:503 — verwerfen appelé directement sur rueckRepository, hors commande : pas de rechte.fehler côté befehl ni journal de refus D6 (idem erinnern l.686 et fallErledigt l.886/903) ; seule protection : `darf` à l'écran et la garde du dépôt."
+  },
+  {
+   "lot": "bestdurch1",
+   "text": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:886 — fallErledigt d'un Fall de la semaine n'invalide pas la query ['planungsfaelle','alle'] (l.905 le fait) : sous la clé planungsfaelle_alle, la liste des autres semaines reste périmée."
+  },
+  {
+   "lot": "bestdurch1",
+   "text": "src/modules/bestaetigung/conf2RejeuTor.js:132 — en échec du rejeu, la réponse hors ligne n'est signalée au MA que si a.maId existe ; sinon console.warn seul : la réponse est perdue sans que personne le sache (la saisie en file a déjà été retirée l.124)."
+  },
+  {
+   "lot": "bestdurch1",
+   "text": "src/modules/bestaetigung/maeClient.js:12 — maeClientAn rend schalterAn(MAE_CLIENT) sans `=== true`, à la différence de tous les autres interrupteurs du module."
+  },
+  {
+   "lot": "bestdurch1",
+   "text": "src/modules/bestaetigung/hooks.js:143 — sous mae:client AUS, Ganze Woche écrit sous le nom de session `name`, pas celui de la cellule : cellule au nom divergent → clé conf2 différente de celle lue par Dispo/Lohn."
+  },
+  {
+   "lot": "bestdurch1",
+   "text": "src/modules/bestaetigung/logic.js:456 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste."
+  },
+  {
+   "lot": "bestdurch1",
+   "text": "src/modules/bestaetigung/befehle.js:203 — le refus nach_versand ne s'applique qu'au statut « bestaetigt » ; abgelehnt/pendeln passent la porte client et seront refusés au serveur (asymétrie)."
+  },
+  {
+   "lot": "bestdurch1",
+   "text": "src/modules/bestaetigung/logic.js:197 et src/modules/bestaetigung/components/BestaetigungsStand.jsx:20 — commentaires citant des numéros de ligne périmés d'UnbestaetigtBoard (737, 752)."
+  },
+  {
    "lot": "bestdurch3",
    "text": "src/modules/durchfuehrung/repository.js:352 — schichtDatum est passé BRUT (non tagIso) à krankAusDurchfuehrung/krankAusDurchfuehrungZuruecknehmen et dans l'id/texte de la cloche Verwaltung ; si l'appelant passe un objet Date (cas que tagIso l.129 existe pour couvrir), l'id devient « Mon Aug 03 2026 … » et la Krankmeldung est cherchée sur un jour illisible. Même défaut, moindre, dans le ref du Verlauf l.344."
   },
@@ -26241,6 +26661,46 @@
   {
    "lot": "dispoteam1",
    "text": "src/modules/dispoteam/gruppeSpeicher.js:35 — gruppeLeeren (l. 22) ne neutralise pas la lecture déjà lancée : à son retour, setzen(r) réinstalle la groupe du compte précédent après déconnexion/changement de compte (aucun jeton de génération)."
+  },
+  {
+   "lot": "dispoteam1",
+   "text": "src/modules/dispoteam/komm/KommRubriken.jsx:199 — la ligne de profil des Einstellungen affiche en dur « Verfügbar », même quand l'utilisateur a posé un statut (incohérent avec ProfilPanel/Info)."
+  },
+  {
+   "lot": "dispoteam1",
+   "text": "src/modules/dispoteam/komm/AnfragenTeam.jsx:41 — ARTEN[z.art].einzeln sans garde : une ligne de useAnfragen avec un art inconnu fait planter toute la rubrique Anfragen (idem l. 58, 61)."
+  },
+  {
+   "lot": "dispoteam2",
+   "text": "src/modules/dispoteam/komm/KommTeam.jsx:937 — weiterSenden passe alleKanalText(t) (null au-delà de 2000 signes) et l.938 gruppenText(t) (« » au-delà de la borne) sans contrôle : le transfert d'un texte long échoue au serveur et n'est compté que comme « Nicht an alle Chats weitergeleitet (n/m) », sans raison."
+  },
+  {
+   "lot": "dispoteam2",
+   "text": "src/modules/dispoteam/komm/KommTeam.jsx:1249 — weiterZiele n'exclut « Alle Mitarbeiter » pour le compte de test (alleTk) que sous fixGros3An ; sous AUS le compte de test peut cocher Alle, le serveur refuse (42501) et l'échec est muet (contrairement à la saisie, verrouillée l.718)."
+  },
+  {
+   "lot": "dispoteam2",
+   "text": "src/modules/dispoteam/komm/b4Termine.js:21 — sous tagesbericht:dialog, les Termine du fil à deux sont lus deux fois (b4TermineLesen via dmFaden et KommTeam.jsx:666 via tFaden) ; le résultat fusionné dans `termine` n'est rendu que dans la branche Ganzes Team, où dmFaden est toujours null : lecture RPC inutile."
+  },
+  {
+   "lot": "dispoteam2",
+   "text": "src/modules/dispoteam/komm/kommRubriken.js:167 — fristTag compte le jour sur l'heure de l'appareil alors que faelligAus (kommAnsicht.js:316) fixe l'échéance sur le jour de Berlin : un poste hors fuseau de Berlin peut afficher « Heute »/« Morgen » décalés ; idem erinnerungAb (kommAnsicht.js:355) qui compare l'heure de Berlin en fuseau local."
+  },
+  {
+   "lot": "dispoteam2",
+   "text": "src/modules/dispoteam/komm/markiert.js:19 — le rpc ne recopie pas error.code (les autres modules du dossier le font) ; MarkierenEintrag.jsx:21 affiche alors le message brut du serveur à l'utilisateur."
+  },
+  {
+   "lot": "dispoteam2",
+   "text": "src/modules/dispoteam/komm/KommTeam.jsx:1254 — après profilSetzen, gruppeLaden est appelé avec (meinIch, dispoProfiles) alors que les autres relectures (l.771, 841, 882…) l'appellent sans argument : chemins de relecture incohérents pour le même groupe."
+  },
+  {
+   "lot": "dispoteam2",
+   "text": "src/modules/dispoteam/komm/WeiterleitenDialog.jsx:16 — si onSenden lève, aucune erreur n'est montrée et la fenêtre reste ouverte sans message ; en cas de succès setLaeuft est appelé après onZu (composant démonté)."
+  },
+  {
+   "lot": "dispoteam2",
+   "text": "src/modules/dispoteam/komm/PostfachAktionen.jsx:43 — korrSenden appelle neuAm(zeileVon(korr.ref), …) sans vérifier que la ligne existe encore (protocole relu après un autre geste) : erreur technique possible au lieu d'un message clair (doute)."
   },
   {
    "lot": "dispoteam3",
@@ -26419,6 +26879,66 @@
    "text": "src/modules/koordination/components/EntscheidungsSicht.jsx:49 — sévérité info libellée NICHT_GEMESSEN (idem Entscheidungsfeld.jsx:74) : un fait mesuré de sévérité info porte la pastille « nicht gemessen » (doute : peut-être voulu)."
   },
   {
+   "lot": "koordination2",
+   "text": "src/modules/koordination/components/TeamleiterBereich.jsx:1037 — tuiles KPI d AlleAufgaben (TAA_KPIS l. 513-518) : « offen » compte les 5 statuts ouverts mais filtre status === offen, « erledigt » compte erledigt+geprüft mais filtre erledigt, « kritisch » compte les ouvertes mais filtre toutes les kritisch — la tuile ne filtre pas ce qu elle compte."
+  },
+  {
+   "lot": "koordination2",
+   "text": "src/modules/koordination/components/TeamleiterBereich.jsx:831 — gestes de Prüfung (« Abschließen (geprüft) », « Unzureichend », « Wieder öffnen », et l. 839) rendus sans darfAufgabePruefen, alors que ZielBlock (l. 1245) consulte darfZielPruefen : l écran offre des boutons que la porte refuse (règle A1)."
+  },
+  {
+   "lot": "koordination2",
+   "text": "src/modules/koordination/logic.js:2160 — darfAufgabeMelden rend true pour TOUT rôle quand la tâche n a pas de besitzerRolle (besitzerId seul) : n importe quel profil peut déclarer erledigt une tâche confiée à une personne."
+  },
+  {
+   "lot": "koordination2",
+   "text": "src/modules/koordination/components/TeamleiterBereich.jsx:885 — le champ « 📎 Anhang » d une tâche existante n est pas vidé après échec (correctif S142-6 appliqué au seul formulaire l. 609) : re-choisir le même fichier ne déclenche rien."
+  },
+  {
+   "lot": "koordination2",
+   "text": "src/modules/koordination/components/TeamleiterBereich.jsx:1548 — akzeptieren appelle todoOrganisationAkzeptieren({ id }) sans wer ni rolle : la porte ne peut pas juger qui accepte une organisation."
+  },
+  {
+   "lot": "koordination2",
+   "text": "src/modules/koordination/components/TeamleiterBereich.jsx:335 — bouton « Archivieren » rendu sans darfBerichtArchivieren et portant data-anker koordination.koordination.bericht-status-setzen (ancre d un autre geste) ; « Wiederherstellen » l. 367 sans ancre."
+  },
+  {
+   "lot": "koordination2",
+   "text": "src/modules/koordination/components/TeamleiterBereich.jsx:246 — archivieren/wiederherstellen (l. 246, 260) passent rolle: akteur alors que les autres portes de BerichteBlock passent rolle: drole."
+  },
+  {
+   "lot": "koordination2",
+   "text": "src/modules/koordination/components/TeamleiterBereich.jsx:1396 — l option « — ohne Abteilung — » permet encore de poser un Ziel sans destinataire (rolle null, aucune cloche), le défaut que le HOTFIX Nr. 3 voulait fermer."
+  },
+  {
+   "lot": "koordination2",
+   "text": "src/modules/koordination/components/TeamleiterBereich.jsx:1791 — useKoordination sans schreibRechte : la lecture filtrée par berichte_lesen ignore les surcharges de droits de la GF sur cet écran."
+  },
+  {
+   "lot": "koordination2",
+   "text": "src/modules/koordination/kachelKennzahlen.js:83 — berichtKachelWelt : avec lt={} / vw={} (non lus) kraftstoff et verwaltung rendent des 0 « mesurés » (contraire de K23.16) ; l. 97 lohn.mitarbeiter fait ma.length || undefined, un vrai 0 devient « non mesuré »."
+  },
+  {
+   "lot": "koordination2",
+   "text": "src/modules/koordination/logic.js:1702 — abteilungsKacheln : seule la tuile Einsatzleitung honore nichtGemessen ; Kraftstoff, Fuhrpark, Verwaltung, LN, Material affichent un 0 vert pour un chiffre non lu."
+  },
+  {
+   "lot": "koordination2",
+   "text": "src/modules/koordination/logic.js:397 — isoTag lit le jour LOCAL de l appareil alors que fristVorbei/istUeberfaellig lisent le jour de Berlin : meinArbeitstag peut classer « heute » une tâche que le même écran dit überfällig hors fuseau Berlin."
+  },
+  {
+   "lot": "koordination2",
+   "text": "src/modules/koordination/gfKontrolle.js:206 — gfMenuGruppe/gfNav/gfReiterAktiv (l. 199, 206, 214) testent le NOM de rôle « chefin » en dur, alors que gfAbteilungSteuerung.js:40 passe par le droit sonder.gf_abteilung_steuerung (Rechte-Regel ③)."
+  },
+  {
+   "lot": "koordination2",
+   "text": "src/modules/koordination/quelleLabel.js:30 — quellenRohText rend le préfixe « Unvollständig gezählt — mindestens eine Quelle schweigt: » même pour une liste vide, quand quellenSchweigenText rend \"\"."
+  },
+  {
+   "lot": "koordination2",
+   "text": "src/modules/koordination/kostenAbteilung.js:106 — periodenKey/periodenLabel de kraftstoff appelés avec l art « tag » : si kraftstoff ne connaît pas « tag », kraftstoffKosten d un jour ne trouve jamais sa ligne et rend 0 au lieu de « nicht gemessen » (doute, non vérifié hors lot)."
+  },
+  {
    "lot": "koordination3",
    "text": "src/modules/koordination/repository.js:288 — todoSpeichern accepte un changement de statut (ex. geprueft, erledigt) sans passer par aufgabeStatusFehler : seul istEndzustand est vérifié ; la garde de rôle et la règle « l exécutant ne s auto-valide pas » de todoStatus se contournent par la porte d édition."
   },
@@ -26459,6 +26979,70 @@
    "text": "src/modules/koordination/schirmRegeln.js:48 — aufgabeUnterKreuz calcule la coche voulue depuis l instantané de l écran (!u.erledigt) : deux onglets périmés en sens inverse s annulent encore, contrairement au commentaire l. 46."
   },
   {
+   "lot": "mab1",
+   "text": "src/modules/maDesign2/plan/Plan.jsx:721 — « entfernen » du LN reste offert quand le mois est clôturé (lnZu affiché l.719) ; planGesten.js:128-133 supprime quand même la ligne et le fichier et ne fait que journaliser (ln_entfernt nachAbschluss) : pas de garde de Monatsabschluss côté MA."
+  },
+  {
+   "lot": "mab1",
+   "text": "src/modules/maDesign2/plan/planGesten.js:93 — dd = new Date(week.monday) contourne revDate/DATUM_STRENG (Plan.jsx utilise dayDate/revDate) : avec un monday au format allemand, startIso de ma_status_melden devient invalide ou faux."
+  },
+  {
+   "lot": "mab1",
+   "text": "src/modules/maB3/TankNachtraeglich.jsx:53 — D1 (maB3.tankNotfallEinreichen) cite l.169/170 et les gestes Korrigieren/Zurückziehen/Beleg verloren une l.217 inexistante (fichier de 174 lignes) : citations périmées, l'écriture réelle du Notfall (l.52/53) n'est citée nulle part."
+  },
+  {
+   "lot": "mab1",
+   "text": "src/modules/maDesign2/plan/Plan.jsx:606 — « Anrufen » du Sakra construit tel:+<tel> brut, sans normTel (contrairement à l.777) : numéro déjà préfixé « + » ou « 0… » → lien faux."
+  },
+  {
+   "lot": "mab1",
+   "text": "src/modules/maB3/meinNetto.js:14 — la pastille compte meinMaterial(inventar, bw, maName) sans maId alors que l'écran (MaterialMa.jsx:51) utilise meinMaterialOhneUnterwegs(…, maName, maId) : homonymes / renommage → pastille ≠ écran."
+  },
+  {
+   "lot": "mab1",
+   "text": "src/modules/maB3/TankMa.jsx:296 — sans la clé tank_ma_premium_1214, un solde POSITIF affiche « Kein offener Betrag. » (faux, reconnu par tankPremium1214.jsx:28)."
+  },
+  {
+   "lot": "mab1",
+   "text": "src/modules/maB3/materialUebergabe.js:19 — message « über 0 und unter min(menge, draussen) » alors que teilOk accepte n = draussen quand draussen < menge."
+  },
+  {
+   "lot": "mab1",
+   "text": "src/modules/maDesign2/seedPalette.stunden.js:116 — le monde palette sème des LN st 'digital' alors que le LN digital n'existe plus côté MA (lnDigitalAn.js:14)."
+  },
+  {
+   "lot": "mab2",
+   "text": "src/modules/maTeamB1/TeamMaB1.jsx:133 — oeffneDirekt pose archiviert: !!(aktiv && aktiv.archiviert) : le fil privé hérite du drapeau d'archivage du fil précédemment ouvert, et non de sa propre Schicht/conversation ; un privé ouvert depuis le Plan (aktiv null) n'est jamais jugé archivé."
+  },
+  {
+   "lot": "mab2",
+   "text": "src/modules/maHeute/logic.js:220 — fgDerSchicht compare les noms sans exclure le nom blanc (fgOffen l.166 le fait, rev-maheute 2) : un name composé d'espaces matche un fahrer/mitfahrer sans nom, la carte Fahrgemeinschaft de la Schicht peut s'afficher pour une autre voiture."
+  },
+  {
+   "lot": "mab2",
+   "text": "src/modules/maDesign2/stunden/Stunden.jsx:294 — la tuile Stundenkonto prend la classe verte « g » dès que saldo >= 0, même quand Anträge/Büro n'ont pas été lus (« Nicht gelesen ») : couleur trompeuse alors que le chiffre est masqué."
+  },
+  {
+   "lot": "mab2",
+   "text": "src/modules/maDesign2/stunden/Stunden.jsx:164 — l'effet qui lit state:antraege et state:buero dépend de vwMa.urlaubKonto : relectures inutiles à chaque changement du compte, et aucune relecture après un nouvel Antrag (seul meineN relit, pour MeineMeldungen)."
+  },
+  {
+   "lot": "mab2",
+   "text": "src/modules/maDesign2/stunden/Stunden.jsx:232 — commentaires VW-18 qui renvoient à l.226/l.225 alors que le code est en l.230/l.229 (références périmées)."
+  },
+  {
+   "lot": "mab2",
+   "text": "src/modules/maHeute/components/AutopilotTerrainKarte.jsx:28 — le bouton « Nicht ausführen » n'a aucune garde nurLesen/viewAs dans le composant : en vue empruntée il reste offert si l'hôte monte la carte (le serveur juge auth.uid())."
+  },
+  {
+   "lot": "mab2",
+   "text": "src/modules/maTeamB1/TeamChats.jsx:30 — libellés en dur hors tt (« Wähle einen Chat », « Chat Disposition », « Ich bin da », « Einschalten », « Archiviert »…), idem NeuNachrichtBlatt.jsx:24 et TeamKopf.jsx:34 : non traduits pour les MA non germanophones."
+  },
+  {
+   "lot": "mab2",
+   "text": "src/modules/maTeamB1/__vorschau__/VTeamMaB1.jsx:6 — un nom de personne en clair comme valeur par défaut d'aperçu (au lieu d'un pseudonyme MA-n) et prop onMitteilungen obsolète (TeamMaB1 ne la lit plus)."
+  },
+  {
    "lot": "mab3",
    "text": "src/modules/maTeamB1/useTeamMaChats.js:82 — le verrou de « Ich bin da » est l'état React `busy` (pas une ref) : deux touchers avant le rendu suivant passent tous deux la garde et lancent deux checkinAusfuehren (les autres envois du module utilisent des refs : sendeSperre.js, useTeamFuerDich laufend)."
   },
@@ -26477,6 +27061,10 @@
   {
    "lot": "mab3",
    "text": "src/modules/maTeamB1/dispoFaden.js:74 — dispoSenden n'attrape pas une exception de nachher() (try/finally seul) : l'appelant reçoit un rejet alors que le message est déjà accepté par setMsgs."
+  },
+  {
+   "lot": "nachlesen1221",
+   "text": "src/modules/maHeute/nurIch1219.js:49 ficheDesEinsatzes : la branche d'avant (AUS, ou AN sans id de case) lit e.maId sans garde ; avec e null elle lève TypeError (les appelants actuels passent un Einsatz)."
   }
  ],
  "lecture": {
