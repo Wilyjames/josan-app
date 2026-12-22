@@ -54,7 +54,7 @@ beforeAll(async () => {
     PI: await import("../../modules/zwillingRegler/q2rest/prognoseIst.js"),
     PIK: (await import("../../modules/zwillingRegler/q2rest/PrognoseIstKarte.jsx")).default,
   };
-});
+}, 120000);   // 22.12 : douze modules lourds à charger, plus de 20 s quand la suite entière tourne ; le délai, pas la mesure
 afterAll(() => { vi.useRealTimers(); });
 
 // ---------------------------------------------------------------- les mondes inventés

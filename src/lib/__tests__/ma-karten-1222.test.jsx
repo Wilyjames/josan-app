@@ -9,13 +9,16 @@
 //    ajoutée ni retirée (contre h88) ; legacy/App.jsx intouché (épinglé par une dizaine de gardes).
 //  La vraie app : scripts/c2-css-ressourcen/releve.mjs --rollen mitarbeiter --probe (bord gauche du titre = bord du contenu).
 // ============================================================
+import { vorParcours } from "../../__tests__/c2-parcours-1222/_komplemente.js";   // concept:v2_parcours_1222 : ses compléments nommés
+import { ohneLesejournal } from "../../__tests__/c2-konzept-rechte-1222/_komplementeLesejournal.js";
+import { ohneHand } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // les compléments nommés d'App.jsx (onglets sans emoji, « Übernehmen »)
 import { describe, it, expect, afterEach } from "vitest";
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../schalterKarte.js";
 import { MA_KARTEN, maKartenStil, maKartenCss, MA_KARTEN_REGELN } from "../maKarten1222.jsx";
-import { LESEJOURNAL_APP } from "../../__tests__/c2-konzept-rechte-1222/_komplementeLesejournal.js";
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../..");
 let karte = {};
@@ -58,10 +61,9 @@ describe("④ montage", () => {
     const git = (args) => execFileSync("git", args, { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
     try { git(["cat-file", "-e", "dbfa2a166c2^{commit}"]); } catch { return; }   // clone sans h88
     // C2-CSS-RESSOURCEN P6c (css:v2_reiter_ohne_emoji_1222) a complété 6 lignes d'App.jsx : aucune autre
-    // … et C2-KONZEPT-RECHTE P2 (concept:v2_lesejournal_1222) quatre, par ses compléments nommés : sans eux, la ligne est celle de h88 (emoji compris)
-    const roh = git(["diff", "-U0", "dbfa2a166c2", "--", "src/legacy/App.jsx"]).split("\n"), h88 = new Set(roh.filter((z) => z.startsWith("-") && !z.startsWith("---")).map((z) => z.slice(1)));
-    const journal = (z) => { const o = LESEJOURNAL_APP.reduce((t, k) => t.replace(k, ""), z.slice(1)); return o !== z.slice(1) && h88.has(o); };
-    const app = roh.filter((z) => z.startsWith("+") && !z.startsWith("+++") && !journal(z));
+    // les compléments nommés des autres lots (Lesejournal, Parcours, « Übernehmen ») sont retirés d'abord, chacun par sa liste fermée
+    const A = "src/legacy/App.jsx", alt = git(["show", `dbfa2a166c2:${A}`]).split("\n"), jetzt = ohneLesejournal(ohneHand(vorParcours(A, readFileSync(join(WURZEL, A), "utf8")), A), A).split("\n");
+    expect(jetzt.length).toBe(alt.length); const app = jetzt.filter((z, i) => z !== alt[i]);
     expect(app.every((z) => /reiterEmoji/.test(z)) && app.length <= 6).toBe(true);
     const num = git(["diff", "--numstat", "dbfa2a166c2", "--", "src/modules/ma-design/MaKopfTor.jsx"]).trim();
     expect(num).not.toBe("");
