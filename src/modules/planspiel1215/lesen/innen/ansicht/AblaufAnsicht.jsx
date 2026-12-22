@@ -7,10 +7,12 @@
 //  Aucun hook, aucun état, aucune écriture : l'hôte (PLANSPIEL, host/**) tient le curseur et lit la clé.
 //  PROPS : innen, onKw(kw), onAblauf(id), + celles d'InnenAnsicht (pfad, onZiel, onZurueck, thema, nacht, aktionen, anker, filter).
 // ============================================================
+import { faul } from "../../../../../components/FaulerBildschirm.jsx"; import { planKonzeptAn } from "../../../host/plan1222/tor.js";   /* PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : à l'octet) */
 import InnenAnsicht, { kwText } from "./InnenAnsicht.jsx";
 import { form1220 } from "./innenForm1220.js";   import { knopfGrund } from "../../../../../lib/fixKnopfGrund1220.js";   /* fix:knopf_grund_1220 (AUS : à l'octet) */
 
 export { ABLAUF_INNEN_SCHALTER } from "../ablauf.js";
+const ImHaus = faul(() => import("../../../host/plan1222/ablaeufe/ansicht/ImHaus.jsx"), { still: true });   // la porte commune : un morceau introuvable ne fait pas tomber l'écran
 
 function Woche({ woche, onKw }) {
   if (!woche || typeof woche.kw !== "string") return null;
@@ -56,7 +58,7 @@ export default function AblaufAnsicht({ innen, onKw, onAblauf, ...rest }) {
   const band = !I.verweigert && !I.paie;
   return (
     <InnenAnsicht {...rest} innen={I}
-      vorObjekten={band ? <Woche woche={I.woche} onKw={onKw} /> : null}
+      vorObjekten={band ? (planKonzeptAn() ? <><Woche woche={I.woche} onKw={onKw} /><ImHaus ablaufId={I.ablaufId} /></> : <Woche woche={I.woche} onKw={onKw} />) : null}
       nachObjekten={band ? <Weiter innen={I} onAblauf={onAblauf} /> : null} />
   );
 }

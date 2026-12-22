@@ -13,6 +13,7 @@
 //   ⑥ source : appDaten.jsx et steuerung.js gardent leur nombre de lignes, lignes complétées seulement ;
 //   ⑦ gardes et fiche.
 // ============================================================
+import { ohneSchnell1222 } from "../../__tests__/_komplemente-schnell-1222.js";   // C2-VITESSE perf:planspiel_schnell_1222 : liste fermée
 import { describe, it, expect, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -55,13 +56,20 @@ const FRAGMENTE = [' import { ficheSaeubernPlanen } from "./saeubernSpaet1219.js
   ' import { lesbarAn, lesbarStammLesen, lesbarElement, lesbarWert } from "./einstellen/lesbar1219.js";', " get einstellenStamm() { return (app._q || q).einstellenStamm || null; },",
   "const lw = lesbarWert(k, (app._q || q).einstellenStamm); if (lw !== undefined) return lw; ", " import { lesbarProbe } from \"./lesbar1219.js\";",
   "const l = lesbarProbe(zeile, wert, porten && porten.einstellenStamm); if (l) return l; "];
-const T5 = [' import { versuchMelden } from "./versuchMelden1222.js";', " versuchMelden(zeile, r, e);"];   // T5 22.12 (planspiel:konzept_versuche_wenn_1222) : fragments d'un lot voisin, retirés à l'octet
-// C2-PLAN-QUELLEN 1222 (fix:planspiel_quellen_halten_1222) : quatre fragments d'appDaten.jsx, chacun ramené à sa forme d'avant
+const T5 = [' import { versuchMelden } from "./versuchMelden1222.js";', " versuchMelden(zeile, r, e);",
+  ' import { bedingungZiel } from "../../gesten/soll.js";', ' if (bedingungZiel(k)) return { id: "soll", eingabe: { ziel: bedingungZiel(k), geste: "ersetzen", wert: zahl(wert) } };',   // C2-PLAN-REGLER 22.12 (fix:soll_bedingung_1222)
+  ' if (/^bedingung:/.test(String(eingabe.ziel || "")) && typeof vorher === "number" && vorher > 0) return { ziel: eingabe.ziel, geste: "ersetzen", wert: vorher };'];   // T5 22.12 (planspiel:konzept_versuche_wenn_1222) : fragments d'un lot voisin, retirés à l'octet
+// C2-PLAN-QUELLEN 1222 (fix:planspiel_quellen_halten_1222) : les fragments d'appDaten.jsx, chacun ramené à sa forme d'avant
 const QUELLEN_1222 = Object.freeze([
+  ["import { neuMalen } from \"./neuMalen.js\"; import { quellenNachSicht, namenNachSicht, innenStammNachSicht } from \"./baustelleSicht1222.js\";   /* C2-KONZEPT-RECHTE P1 (§16.5) */", "import { neuMalen } from \"./neuMalen.js\";"],   // C2-KONZEPT-RECHTE P1
+  ["const q = quellenNachSicht(quellen || {});   /* concept:v2_baustelle_rechte_1222 (AUS, ou compte sans restriction : le même objet) */", "const q = quellen || {};"],   // C2-KONZEPT-RECHTE P1
+  ["q.baustellenNamen = namenNachSicht(await stammHalten(\"baustellenNamen\", baustellenNamenLesen));", "q.baustellenNamen = await stammHalten(\"baustellenNamen\", baustellenNamenLesen);"],   // C2-KONZEPT-RECHTE P1
+  ["q.innenStamm = innenStammNachSicht(await stammHalten(\"innenStamm\", innenStammdatenLesen));", "q.innenStamm = await stammHalten(\"innenStamm\", innenStammdatenLesen);"],   // C2-KONZEPT-RECHTE P1
   ["import { tor, quellenHaltenAnlegen, stammHalten } from \"./plan1222/quellen/anlegen.js\";", "import { tor } from \"../../zwillingRegler/leitstand/laden.js\";"],
   [" quellenHaltenAnlegen(app, { profil, laden, nachladen: appDatenLaden });", ""],
   ["await stammHalten(\"baustellenNamen\", baustellenNamenLesen);", "await baustellenNamenLesen();"],
   ["await stammHalten(\"innenStamm\", innenStammdatenLesen);", "await innenStammdatenLesen();"],
+  [" import { heuteBereit } from \"./plan1222/heute/platz.js\"; import { heuteBauen } from \"./plan1222/heute/einbauen.js\"; heuteBereit(heuteBauen);   /* PLAN 1222 : seulement déposé ; calculé clé fix:planspiel_stand_heute_1222 AN */", ""],   // fix:planspiel_stand_heute_1222
 ]);
 const ohneT5 = (l) => QUELLEN_1222.reduce((x, [a, b]) => x.split(a).join(b), T5.reduce((x, f) => x.split(f).join(""), l));
 const ohneLesbar = (l) => { let x = l; for (const f of FRAGMENTE) x = x.split(f).join("");
@@ -152,7 +160,7 @@ describe("fix:planspiel_einstellen_lesbar_1219", () => {
 
   it("⑥ source : nombre de lignes gardé, lignes complétées seulement", () => {
     for (const [datei, n] of [["src/modules/planspiel1215/host/appDaten.jsx", 7], ["src/modules/planspiel1215/host/einstellen/steuerung.js", 2]]) {
-      const neu = fs.readFileSync(path.join(WURZEL, datei), "utf8").split("\n").map(ohneT5);
+      const roh = fs.readFileSync(path.join(WURZEL, datei), "utf8"); const neu = (datei.endsWith("appDaten.jsx") ? ohneSchnell1222(roh) : roh).split("\n").map(ohneT5);
       // fusion prod → essai (SELBST 19.12) : dans l'essai, appDaten.jsx porte d'autres lots (O5 erhalten, Ablauf, E3…) → base = l'essai adef2cda20 (sans lesbar) ; 5 lignes lesbar + 2 saeubern (fusion n°3)
       const basis = datei.endsWith("appDaten.jsx") && neu.some((l) => l.includes("o5Gemerkt")) ? "adef2cda20" : BASIS;
       const alt = execFileSync("git", ["show", `${basis}:${datei}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");

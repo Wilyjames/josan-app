@@ -10,7 +10,7 @@ import { tt } from "../../i18n.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { useAbweichungenWelt } from "../audit/hooks.js";
 import { darfKennzahlenSchirm, kennzahlenSeite, nkFuerKennzahlen } from "./logik.js";
-import { kennzahlenSchirmAn } from "./schalter.js"; import { chiffresC1217An, deZahl } from "../../lib/hotfixChiffresC1217.js";
+import { quellenAn, KennzahlenMitQuellen } from "./quellen1221.jsx"; import { kennzahlenSchirmAn } from "./schalter.js"; import { chiffresC1217An, deZahl } from "../../lib/hotfixChiffresC1217.js";
 
 const zahl = (v) => (v === null || v === undefined ? "—" : chiffresC1217An() && typeof v === "number" && Number.isFinite(v) ? deZahl(v, 2) : String(v));   // C8 17.12 C8 (hotfix:chiffres_c_1217) : « 2,5 Tage » ; AUS : String(v)
 const EINHEIT = { tage: "Tage", anzahl: "" };
@@ -27,9 +27,9 @@ export function KennzahlenAnsicht({ seite }) {
             <div className="kpi-row"><div className="kv">{k.nichtGemessen ? "—" : zahl(k.wert)}{!k.nichtGemessen && EINHEIT[k.einheit] ? ` ${tt(EINHEIT[k.einheit])}` : ""}</div></div>
             <div className="kl">{tt(k.bezeichnung)}</div>
             <span className="kpi-sub">{k.nichtGemessen
-              ? tt("Nicht gemessen — Quelle nicht gelesen")
+              ? tt(k.ohneQuelle || "Nicht gemessen — Quelle nicht gelesen")
               : k.einheit === "anzahl"
-                ? `${tt("Grundgesamtheit")}: ${zahl(k.gesamt)}`
+                ? `${tt("Grundgesamtheit")}: ${zahl(k.gesamt)}${k.zusatz ? ` · ${tt(k.zusatz)}` : ""}`
                 : `${tt("Median")} · ${tt("Mittel")} ${zahl(k.mittel)} · ${tt("Schlechtester")} ${zahl(k.schlechtester)} · ${zahl(k.gemessen)}/${zahl(k.gesamt)}`}</span>
           </div>
         ))}
@@ -69,5 +69,5 @@ function KennzahlenInnen({ schreibrechte }) {
  *  que GF/Admin : null, aucune lecture montée. */
 export default function KennzahlenSchirm({ drole, schreibrechte = null, an }) {
   if (!darfKennzahlenSchirm(drole) || !kennzahlenSchirmAn({ an })) return null;
-  return <KennzahlenInnen schreibrechte={schreibrechte} />;
+  return quellenAn() ? <KennzahlenMitQuellen drole={drole} schreibrechte={schreibrechte} Ansicht={KennzahlenAnsicht} /> : <KennzahlenInnen schreibrechte={schreibrechte} />;   // C2-NICHT-GELESEN P8a (AUS : l'écran d'hier)
 }

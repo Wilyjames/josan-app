@@ -98,7 +98,13 @@ describe("④ le texte et le montage", () => {
   // AVANT planspielStarten ; son import complète la ligne de l'import du pouls. Toujours aucune ligne ajoutée.
   it("PlanspielTor.jsx : aucune ligne ajoutée ; l'import et le démarrage du pouls + la marque keine_fakezahlen complètent trois lignes existantes", () => {
     const p = "src/modules/planspiel1215/host/PlanspielTor.jsx";
-    const jetzt = lies(p).split("\n"), vorher = basis(p).split("\n");
+    // C2-PLAN-QUELLEN 22.12. (fix:planspiel_stand_heute_1222) : trois fragments nommés, chacun trouvé une seule fois et ramené à sa forme d'avant
+    const HEUTE = [['import { heuteLaden } from "./plan1222/heute/platz.js"; ', ""], ["altLaden(altAn), heuteLaden(datenLaden)]).then(([gen, alt, heute]) => {", "altLaden(altAn)]).then(([gen, alt]) => {"],
+      [" if (heute && !app.heute) app.heute = heute;   // PLAN 1222 (fix:planspiel_stand_heute_1222 ; AUS : null, rien)", ""],
+      // C2-PLAN-PROFILE 22.12. (planspiel:plan_konzept_1222) : « Im Planspiel zeigen » d'un écran ouvre l'onglet ; AUS : planZielDa() est faux, « zwilling »
+      ['import { planZielDa } from "./plan1222/profile/planZiel.js"; ', ""], ['useState(() => (planZielDa() ? "planspiel" : "zwilling"));   // PLAN 22.12 : « Im Planspiel zeigen » d\'un écran ; AUS : toujours « zwilling »', 'useState("zwilling");']];
+    const ohneHeute = HEUTE.reduce((t, [n, v]) => { expect(t.split(n).length - 1, n).toBe(1); return t.replace(n, () => v); }, lies(p));
+    const jetzt = ohneHeute.split("\n"), vorher = basis(p).split("\n");
     expect(jetzt.length).toBe(vorher.length);
     const anders = jetzt.map((z, i) => [z, vorher[i]]).filter(([z, v]) => z !== v);
     expect(anders).toHaveLength(3);

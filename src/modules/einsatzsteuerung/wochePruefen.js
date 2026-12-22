@@ -25,7 +25,7 @@ import { zeileUnvollstaendig } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { funktionsCode } from "../../lib/funktionen.js";
-import { ZWILLING_WOCHE_SCHALTER, zwillingWocheAn } from "./zwillingWocheSchalter.js"; import { paarAn, wocheGemeinsam } from "../../lib/zwilling/paar1215.js";
+import { ZWILLING_WOCHE_SCHALTER, zwillingWocheAn } from "./zwillingWocheSchalter.js"; import { paarAn, wocheGemeinsam } from "../../lib/zwilling/paar1215.js"; import { homonymeAn, personenRegister, ZUORDNUNG_UNKLAR } from "../../lib/zwilling/homonyme1222.js";
 
 /** L'interrupteur : read_from["smart.zwilling_woche"] = "an" (zwillingWocheSchalter.js). */
 export { ZWILLING_WOCHE_SCHALTER, zwillingWocheAn };
@@ -38,7 +38,7 @@ export function simulationsKontext(kontext, woche) {
   const d = Number(k.tag);
   const datum = String(k.datum || "").slice(0, 10) || (woche ? isoDay(dayDate(woche.monday, d)) : "");
   return {
-    datum, funktion: k.funktion, baustelle: k.baustelle, ersatz: k.ersatz,
+    datum, funktion: k.funktion, baustelle: k.baustelle, ersatz: k.ersatz, ...(txt(k.ersatzMaId) ? { ersatzMaId: txt(k.ersatzMaId) } : {}),
     uhrzeit: (b && b.days && b.days[d] && b.days[d].uhrzeit) || "",
   };
 }
@@ -149,6 +149,19 @@ export function wochePruefen(q = {}) {
   };
 }
 
+/** fix:homonyme_1222 : le verdict de la personne désignée par son id. Sans id, le nom ne vaut que si UNE personne le porte ;
+ *  sinon rien n'est jugé à sa place : « à confirmer ». */
+function ersatzNachId(n, mitarbeiter, name, maId, vorbehalt) {
+  const rahmen = (konflikte, unsicher) => ({ gelesen: true, konflikte, unsicher, anzahl: konflikte.length, vorbehalt, schreibt: false });
+  const w = personenRegister(mitarbeiter).vonSchicht({ maId, name });
+  if (w.unklar) return rahmen([], [ZUORDNUNG_UNKLAR]);
+  const id = w.schluessel[0];
+  if (!id) return rahmen([{ grund: WOCHE_PRUEFEN_TEXT.PERSON_UNBEKANNT }], []);
+  const ist = (x) => (x.maId ? x.maId === id : gleicherName(x.name, name));
+  return rahmen(n.ausgeschlossen.filter(ist).map((x) => ({ grund: x.grund, ...(x.einsaetze ? { einsaetze: x.einsaetze.length } : null) })),
+    n.unsicher.filter(ist).map((x) => x.grund));
+}
+
 /**
  *  LA CHAÎNE DE REMPLACEMENT SIMULÉE AVANT SON OUI.
  *  @param q { weeks, sd, verf, antraege, dokumente, jetzt,
@@ -173,6 +186,7 @@ export function ersatzSimulieren(q = {}) {
   const n = z && (z.naechte || [])[0];
   if (!n) return leer;
   const vorbehalt = z.vorbehalt || [];
+  if (homonymeAn()) return ersatzNachId(n, o.sd.mitarbeiter, ersatz, txt(k.ersatzMaId), vorbehalt);
   const aus = n.ausgeschlossen.filter((x) => gleicherName(x.name, ersatz));
   const uns = n.unsicher.filter((x) => gleicherName(x.name, ersatz));
   const frei = n.mobilisierbar.some((x) => gleicherName(x, ersatz))

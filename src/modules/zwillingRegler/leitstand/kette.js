@@ -23,7 +23,7 @@ import { dayDate, isoDay } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { sollLvGruppen } from "../../projekte/sollLvGruppen1212.js";
 import { trackerParameter } from "../../projekte/trackerEinstellungen.js";
-import { gehoertZuProjekt } from "../../projekte/logic.js";
+import { projektFuer, projektUnklar } from "../../projekte/identitaet1222.js";
 import { GLIEDER, BEDINGUNGEN, STARTWERTE, ketteSumme, sollAbleiten, historienSoll, sollJeGlied } from "../stundenKette.js";
 import { schichtWeg, freigabeStufe } from "../kettePremium/wahrheit.js";
 import { bedingungSollKarte, eineSeiteSollAn } from "../eineSeite/sollZieleRein.js";   // HF1 ligne 13
@@ -41,7 +41,7 @@ const werktag = (iso) => { const w = new Date(`${iso}T12:00:00Z`).getUTCDay(); r
 
 /** Les projets actifs (ni supprimés, ni archivés). */
 export { aktiveProjekte, bilanzStunden } from "./lvAbrufe.js";   // MESURE · ligne 32 : sortis (aucun cycle d'import)
-import { aktiveProjekte, bilanzStunden } from "./lvAbrufe.js"; import { fensterSollAn, fensterTage, sollImFenster } from "../../../lib/hotfixFensterSoll1216.js"; import { bedingungVorlauf } from "./fristenWirken.js";   // FIX-CHIFFRES 16.12 G9
+import { aktiveProjekte, bilanzStunden } from "./lvAbrufe.js"; import { offenPruefer } from "../../../lib/einFenster1222.js"; import { fensterSollAn, fensterTage, sollImFenster } from "../../../lib/hotfixFensterSoll1216.js"; import { bedingungVorlauf } from "./fristenWirken.js";   // FIX-CHIFFRES 16.12 G9
 
 // ------------------------------------------------------------
 //  ① LE SOLL DU PROJET : l'enveloppe commandée, sinon rien (l'appelant garde le plan).
@@ -105,17 +105,17 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
   const wq = !vorschau && wahr && typeof wahr === "object" ? { durch: wahr.durch || null, ist: wahr.ist || null, anwesen: wahr.anwesen || null, ln: lnGelesen ? lnState : null } : null;
   let abgeschlossen = 0;   // ligne 31 : heures freigegeben d'un mois clos (sous `wahr`, clôture lue)
   const beurteilt = { 4: 0, 5: 0, 6: 0 };   // heures jugées (ja ou nein) par maillon — sous `wahr`
-  const alle = weekEinsaetze(week);
+  const alle = weekEinsaetze(week); const nochOffen = vorschau ? null : offenPruefer(bis);   // PLAN 1222 (fix:ein_fenster_1222) : une Schicht pas encore finie ne compte pas ; AUS : null
   for (const e of alle) if (e && (e.durchgefuehrt === true || e.konstatOffen === true)) durchGelesen = true;
   const montag = (() => { const d = dayDate(week.monday, 0); return d ? isoDay(d) : null; })();
   for (const e of alle) {
     const d = dayDate(week.monday, e.tag);
     const iso = d ? isoDay(d) : null;
-    if (!iso || (!vorschau && bis && iso > bis)) continue;
+    if (!iso || (!vorschau && bis && iso > bis) || (nochOffen && nochOffen(iso, e.von, e.bis))) continue;
     const stunden = (Number(e.net) || 0) / 60;
     if (stunden <= 0 || istKeinName(e.name)) continue;
-    const p = proj.find((x) => { try { return gehoertZuProjekt(x, e); } catch { return false; } }) || null;
-    const schluessel = p ? txt(p.titel) || txt(p.id) : (txt(e.baustelle) || "—");
+    const p = projektFuer(proj, e);
+    const schluessel = p ? txt(p.titel) || txt(p.id) : (projektUnklar(proj, e) ? "nicht zugeordnet · " : "") + (txt(e.baustelle) || "—");   // V2 §5.4 : deux projets la réclament → à aucun
     const geplant = geplanteSchicht(e);
     const bestaetigt = geplant && !e.unbestaetigt;
     const durch = bestaetigt && e.durchgefuehrt === true;
