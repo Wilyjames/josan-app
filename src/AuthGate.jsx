@@ -106,7 +106,7 @@ let maVorgeladen = false;
 let appBereit = false;
 const maVorladen = () => { if (maVorgeladen) return; maVorgeladen = true; import("./ma/MaSchlank.jsx").catch(() => {}); App.vorladen().then(() => { appBereit = true; }, () => {}); };
 /** Nach dem Profil : die Rolle merken ; bei AN den richtigen Einstieg vorladen. */
-const maSchlankNachProfil = (role) => { letzteRolleMerken(role); if (MA_SCHLANK_AN) (maSchlankFuer(role) ? maVorladen : appVorladen)(); };
+const maSchlankNachProfil = (role) => { letzteRolleMerken(role); if (MA_SCHLANK_AN) (maSchlankFuer(role) ? maVorladen : appVorladen)(); }; const LAGE_ZUERST_1222 = import.meta.env.VITE_PERF_LAGE_ZUERST_1222 === "an"; const lageZuerstNachProfil1222 = (role, konto) => { if (!LAGE_ZUERST_1222 || (MA_SCHLANK_AN && maSchlankFuer(role))) return; import("./lib/lageZuerst1222/ersteWelle.js").then((m) => m.ersteWelleStarten({ konto })).catch(() => {}); };   // C2-VITESSE P1a perf:lage_zuerst_1222 (AUS : rien) : la 1re vague d'App part dès le profil Büro, App la reprend
 
 // 26.10.2026 — la maison ne parle plus qu'allemand : plus de choix de langue ici
 // (ni `langueInitiale`, ni sélecteur). La clé d'appareil `LOGIN_SPRACHE_KEY` reste
@@ -617,7 +617,7 @@ export default function AuthGate() {
         if (istSitzungTot(error, status)) { sitzungTotGesehen = true; sitzungTotMelden(); return; }   // K4-MA-SPINNER : KEIN fertig() — endet die Sitzung nicht (schon gemeldet, Refresh « gelungen » und wieder 401, Refresh hängt), spricht der Veilleur
         const erg = profilLadeErgebnis({ error, data });
         if (erg.zustand === "ok") maStartVorladen(data && data.role); if (erg.zustand === "ok") rechteWecken();   // r3638 TEMPO Folge 3) : die schlafende MA-Rechte-Lesung (20-M7) startet mit den Daten, nicht nach ihnen   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
-        if (erg.zustand === "ok") maSchlankNachProfil(data && data.role); if (erg.zustand === "ok") faulVorladen();   // LENTEUR B-1 : les 14 écrans faul au repos (hors ligne)   // R3.5.5 EXT-27 : Schalter ma_schlank   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
+        if (erg.zustand === "ok") lageZuerstNachProfil1222(data && data.role, session.user.id); if (erg.zustand === "ok") maSchlankNachProfil(data && data.role); if (erg.zustand === "ok") faulVorladen();   // LENTEUR B-1 : les 14 écrans faul au repos (hors ligne)   // R3.5.5 EXT-27 : Schalter ma_schlank   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
         if (erg.zustand !== "ok") {
           fertig();
           // S57 — SIX HEURES SOUS TERRE NE DOIVENT PAS TE METTRE DEHORS. Si
