@@ -44,7 +44,7 @@ export function regelStandVon(alle, gemessen = gemesseneRegeln()) {
 }
 
 /** La porte de confirmation est-elle là ? Elle n'est PAS dans q.leitstand : lib/woche.js la garde, l'app la pose après le plan. */
-const torDa = () => { try { return bestaetigungsTorLesen() != null; } catch { return false; } };
+const torLesen = () => { try { const t = bestaetigungsTorLesen(); return t ? t.conf2 || t : null; } catch { return null; } };   // les réponses elles-mêmes : une autre liste = d'autres heures
 /** L'app ne l'a pas encore posée : le chemin de l'app (lecture seule), une fois. */
 const torHolen = async (weekTag) => { const { v2BestaetigungLaden } = await import("../../../../../lib/v2Zufuhr.js"); return v2BestaetigungLaden(weekTag); };
 
@@ -60,7 +60,7 @@ const abdruck = (l) => (Array.isArray(l) ? l.map((f) => [f.id, f.regel, f.anzahl
 function allesMalen(app) { const l = app.lesen; if (l !== undefined) app.lesen = l; neuMalen(); }
 
 /** Pose app.stunde. `bauen`, `malen`, `jetzt`, `an`, `lebt` : les portes des bancs. */
-export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen = allesMalen, jetzt = () => new Date(), versand = typeof document === "undefined" ? null : versandLesen, tor = torDa, torLaden = typeof document === "undefined" ? null : torHolen, welt = einsatzWeltStand,
+export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen = allesMalen, jetzt = () => new Date(), versand = typeof document === "undefined" ? null : versandLesen, tor = torLesen, torLaden = typeof document === "undefined" ? null : torHolen, welt = einsatzWeltStand,
   spaeter = (f, ms) => { const t = setTimeout(f, ms); return () => clearTimeout(t); },
   lebt = () => typeof document === "undefined" || !!document.querySelector(".ps1215") } = {}) {
   if (!app || !planKonzeptAn(an)) return app;
@@ -77,7 +77,7 @@ export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen 
     const q = app._q || null, daten = q ? q.leitstand || null : null, heute = app._heute || "";
     const zeitraum = app.zeit && app.zeit.jetzt === false ? app.zeit.wert || null : null;   // le Zeitregler de la ville : la même semaine
     // ce qui manque encore : jamais un chiffre calculé sans son entrée
-    const da = tor(), jt = jetzt().getTime(); if (Z.seit == null) Z.seit = jt;
+    const t = tor(), da = !!t, jt = jetzt().getTime(); if (Z.seit == null) Z.seit = jt;
     const f = file(), fehlt = [...(q ? [] : ["Wochenplan"]), ...(da ? [] : ["Bestätigungen"]), ...(f.faelle ? [] : ["Offene Fälle"])];
     if (!fehlt.length) Z.seit = jt;   // une entrée perdue plus tard a de nouveau son délai
     const wirdGelesen = jt - Z.seit < WARTEN_MS ? fehlt : [];
@@ -85,11 +85,11 @@ export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen 
     if (!da && torLaden && daten && !Z.torGeholt) { Z.torGeholt = true; const w = (daten.weeks || []).find((x) => x && x.tag); Promise.resolve(torLaden(w ? w.tag : null)).then(() => { if (app._stunde === Z && Z.wert && Z.melden()) malen(app); }, () => {}); }
     const a = `${abdruck(f.faelle)}\n${JSON.stringify([f.regelStand || null, da, wirdGelesen, welt()])}`, j = jetzt();
     if (daten && versand && Z.versandFuer !== daten) versandHolen(daten);
-    if (Z.wert && !Z.alt && Z.daten === daten && Z.file === a && Z.heute === heute && Z.zeitraum === zeitraum && j.getTime() - Z.t < ALTER_MS) return Z.wert;
+    if (Z.wert && !Z.alt && Z.daten === daten && Z.file === a && Z.heute === heute && Z.tor === t && Z.zeitraum === zeitraum && j.getTime() - Z.t < ALTER_MS) return Z.wert;
     let w; try { w = bauen({ daten, faelle: f.faelle, faelleAm: f.am, regelStand: f.regelStand, bestaetigungen: da, wirdGelesen, heute, jetzt: j, zeitraum, ...(Z.versand || {}) }); zieleAnhaengen(w, { profil: app._profil, daten, faelle: f.faelle, heute, jetzt: j }); } catch (e) { console.error(e); w = bauen({ daten: null }); }
     // les réponses ont changé entre deux lectures du plan : la carte déjà peinte montrerait l'ancien nombre à côté du nouveau
     if (Z.wert && Z.daten === daten && Z.tor !== t && !Z.torMalt) { Z.torMalt = true; Promise.resolve().then(() => { Z.torMalt = false; if (app._stunde !== Z) return; for (const h of [...Z.hoerer]) { try { h(Z.wert); } catch (e) { console.error(e); } } malen(app); }); }
-    Object.assign(Z, { alt: false, wert: w, daten, file: a, heute, zeitraum, t: j.getTime() });
+    Object.assign(Z, { alt: false, wert: w, daten, tor: t, file: a, heute, zeitraum, t: j.getTime() });
     return w;
   };
   Object.defineProperty(app, "stunde", { configurable: true, enumerable: true, get: holen });
