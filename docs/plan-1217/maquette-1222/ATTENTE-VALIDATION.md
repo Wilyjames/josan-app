@@ -25,3 +25,10 @@ COORD2 écrit « VALIDÉ » en première ligne de ce fichier et publie ZUTEILUNG
 # BASE COMMUNE RÉPARÉE
 `reprise/c2-hotfix-h94-1222` @ 50f7da4be462b3c16a818e7ce1245afbf78286c8 (ancienne tête e501a72ff2c + réparation des deux plantages `t is not defined` et `Uebernehmen is not defined`, 111 tests verts, P1 à P4 = 0).
 Ignorer c2/fix-stunde-tor-1222 et c4/fix-stunde-tor-1222 : même défaut, déjà dedans.
+
+## Ordres du Chef du 23.12. vers 00:35 (Berlin), reçus par COORD2
+
+1. « rien ne doit etre anonymiser ds le planspiel » : le Planspiel reste en vraies données. Le chantier « version publique aux horaires fictifs » est abandonné et ne doit pas être relancé. L'exemplaire anonymisé ne sert plus que de copie à part (et de données pour le staging).
+2. « ce que tu change tu mets directement cette version en production » puis « la derniere version ci va directement en prod » : dès que les corrections de la deuxième revue sont fusionnées et que la réception est verte, COORD2 pose cette version en production, sans nouveau tour de validation par fichier. COORD2 seul déploie.
+3. Comment elle entre dans l'app (hotfix h95, branche `reprise/c2-hotfix-h95-planspiel-fassung-1223`, en préparation) : le programme de la maquette en fichiers statiques sous `/planspiel-fassung/` (aucune donnée dedans, contrôlé contre la liste des mots réels), les données dans une table protégée par RLS lue avec la session (direction seulement pour commencer), une route de chargement dans l'app, une clé `planspiel:fassung_1223`. Les données restent une copie datée (pas encore le direct) : la page le dit.
+4. L'ARRÊT des fenêtres du Planspiel reste en vigueur : personne ne reprend le développement du Planspiel dans l'app sans un nouvel ordre. Le mot « VALIDÉ » n'est toujours pas prononcé.
