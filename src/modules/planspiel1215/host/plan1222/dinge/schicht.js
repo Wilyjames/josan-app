@@ -5,6 +5,7 @@
 //  ailleurs à la même heure n'est jamais « sofort »).
 // ============================================================
 import { GLIEDER, BEDINGUNGEN, ZUSTAND, ART, NG, txt, liste, zahl, cmp, did, artVon, minuten, std, datum, wochentag, zustandGueltig, schlechtester, anzahl } from "./_form.js";
+import { handPosten } from "./handObjekt.js";
 import { nachbarnVon, bedingungVon, personName, schichtMinuten } from "./graph.js";
 
 const schneidet = (a, b) => zahl(a.von) != null && zahl(a.bis) != null && zahl(b.von) != null && zahl(b.bis) != null && a.von < b.bis && b.von < a.bis;
@@ -15,9 +16,9 @@ export function belegtBei(graph, person, s) {
 }
 
 function ersatzFuer(graph, s, posten, k) {
-  const kopf = { nr: k, funktion: txt(posten.funktion) || "Funktion", offen: !posten.person, jetzt: posten.person ? personName(graph, posten.person) : null };
+  const kopf = { hand: handPosten(graph, did("schicht", s.id), posten), nr: k, funktion: txt(posten.funktion) || "Funktion", offen: !posten.person, jetzt: posten.person ? personName(graph, posten.person) : null, fehlt: !posten.person && posten.fehlt ? personName(graph, posten.fehlt) : null };
   if (!Array.isArray(posten.kandidaten)) return { ...kopf, gelesen: false, sofort: [], klaeren: [], anderswo: 0, text: `Ersatz: ${NG}` };
-  const schon = new Set(liste(s.posten).map((p) => p.person).filter(Boolean));
+  const schon = new Set(liste(s.posten).flatMap((p) => [p.person, p.fehlt]).filter(Boolean));
   const sofort = [], klaeren = []; let anderswo = 0;
   for (const c of posten.kandidaten) {
     if (schon.has(c.person)) continue;
@@ -26,7 +27,7 @@ function ersatzFuer(graph, s, posten, k) {
     const z = { person: c.person, name: personName(graph, c.person), gruende: liste(c.gruende).map(txt).filter(Boolean) };
     if (c.art === "sofort") sofort.push(z); else klaeren.push(z);
   }
-  const ordnen = (l) => l.sort((a, b) => a.name.localeCompare(b.name, "de") || cmp(a.person, b.person));
+  const ordnen = (l) => l.sort((a, b) => a.gruende.length - b.gruende.length || a.name.localeCompare(b.name, "de") || cmp(a.person, b.person));
   ordnen(sofort); ordnen(klaeren);
   const text = sofort.length ? `Sofort möglich: ${anzahl(sofort.length, "Person", "Personen")}` : klaeren.length ? `Möglich nach Klärung: ${anzahl(klaeren.length, "Person", "Personen")}` : anderswo ? `Niemand frei: ${anzahl(anderswo, "Person ist", "Personen sind")} zur selben Zeit eingeteilt` : "Niemand passt zu dieser Funktion und Zeit";
   return { ...kopf, gelesen: true, sofort, klaeren, anderswo, text };
