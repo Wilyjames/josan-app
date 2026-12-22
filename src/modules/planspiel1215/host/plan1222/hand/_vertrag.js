@@ -13,7 +13,7 @@
 //    import HandUebernehmen from "../hand/HandUebernehmen.jsx";      // la carte complète : liste → Ja → résultat → Rückgängig
 //    import HandGesten from "../hand/HandGesten.jsx";                // les gestes d'un objet (fiche de la carte, intérieurs)
 //
-//    <HandUebernehmen aktionen={[AKTION…]} titel? simuliertAm={ISO} onNeuRechnen={() => …} onFertig={(ERGEBNIS) => …} onZu? />
+//    <HandUebernehmen aktionen={[AKTION…]} titel? simuliertAm={ISO} erwartetStunden?={heures gagnées selon la simulation} onNeuRechnen={() => …} onFertig={(ERGEBNIS) => …} onZu? />
 //    <HandGesten objekt={{ typ, id, name?, …champs connus }} onFertig? />
 //
 //    await handPlan(aktionen, { simuliertAm })  → PLAN     (lit seulement ; n'écrit rien)
@@ -23,6 +23,7 @@
 //    PLAN     = { id, simuliertAm, gelesenAm, schritte: [PAS], bereit, offen, veraltet, darfStarten }
 //    PAS      = { id, art, aktion, titel, satz, betroffen: [texte], zurueck: { moeglich, satz }, stand, grund, lage, schirm }
 //    ERGEBNIS = { id, planId, stand: "ganz"|"teilweise"|"nichts"|"zurueck", satz, schritte: [{ …PAS, stand, grund, ergebnis }] }
+//  La fiche de la scène (place « fiche ») montre déjà HandGesten pour k.wahlObjekt ({ typ, id, … }) ou k.wahl (« fahrzeug:<id> », « prof.<key> »).
 //  Aucun import ici : ce fichier est pur.
 // ============================================================
 
@@ -46,3 +47,25 @@ export const STAND = Object.freeze({
   nichtGelesen: "nicht_gelesen", gesperrt: "gesperrt", unbekannt: "unbekannt",
   laeuft: "laeuft", erledigt: "erledigt", wartet: "wartet", fehler: "fehler", ausgelassen: "ausgelassen", zurueck: "zurueckgenommen",
 });
+
+/** Les champs de `werte` par action (« ? » : facultatif). weekTag = « KW52 » ; block, tag (0–6) et pi = la case du Wochenplan. */
+export const WERTE = Object.freeze({
+  "plan.ersatz": "weekTag block tag pi abwesender ersatz ersatzMaId?",
+  "plan.senden": "weekTag",
+  "schicht.bestaetigen": "weekTag block tag pi name grund quelle",
+  "fahrzeug.zuordnen": "fahrzeugId mitarbeiterId? mitarbeiterName? grund?",
+  "fahrt.mitfahren": "fahrtId maId name", "fahrt.aussteigen": "fahrtId maId name", "fahrt.fahrer": "fahrtId fahrerId fahrerName grund",
+  "unterkunft.belegen": "unterkunftId maId name von bis? bett?",
+  "unterkunft.aendern": "unterkunftId belegungId von? bis? bett?",
+  "unterkunft.ausziehen": "unterkunftId belegungId bis",
+  "nachtrag.erfassen": "projektId betreff begruendung typ? menge? einheit? betrag? nrKunde?",
+  "nachtrag.status": "nachtragId status notiz? rechnungNr?",
+  "antrag.entscheiden": "antragId status notiz?",
+  "ln.anfordern": "weekTag block",
+  "material.ausgeben": "artikelId menge baustelle empfaenger empfaengerId",
+  "aufgabe.zuweisen": "besitzerRolle titel beschreibung? prioritaet? deadline?",
+  "regler.vertretung": "profil vertretung?", "regler.soll": "key wert", "regler.frist": "key wert", "regler.selbst": "key wert",
+  "regler.autonomie": "key wert", "regler.netz": "",
+  "rechnung.lexoffice": "rechnungId?",
+});
+export const pflichtVon = (art) => String(WERTE[art] || "").split(" ").filter((x) => x && !x.endsWith("?"));
