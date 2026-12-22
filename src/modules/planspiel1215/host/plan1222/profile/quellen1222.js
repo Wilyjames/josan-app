@@ -19,6 +19,7 @@ import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE } from "../../schalter.js";
 import { PROFILE, liste } from "./daten.js";
 import { standProfil } from "./kreise.js";
 import { profileModell } from "./modell.js";
+import { schirmeVon } from "./schirme.js";
 
 const sicher = (f, sonst = null) => { try { const r = f(); return r === undefined ? sonst : r; } catch { return sonst; } };
 export const istLeitung = (profil) => sicher(() => rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) === true, false);
@@ -62,7 +63,7 @@ export function quellenAus(app, { stand = null, karte = null } = {}) {
   const ziele = {}, arbeit = {};
   for (const p of PROFILE) { const a = arbeitVon(stand, p); if (a) { ziele[p] = a.ziele; arbeit[p] = a.arbeit; } }
   return { katalog: kat ? kat.zeilen : null, vertretungen: kat && liste(kat.vertretungen).length ? kat.vertretungen : (q.regler && q.regler.matrix) || null, autonomie: q.autonomie || null,
-    karte: karte || q.karte || sicher(readFromKarte), regelkreise: PROFIL_REGELKREISE, hebel: HEBEL, ziele, arbeit,
+    karte: karte || q.karte || sicher(readFromKarte), regelkreise: PROFIL_REGELKREISE, hebel: HEBEL, ziele, arbeit, schirme: schirmeVon(app),
     faelle: app && app._profil ? { [app._profil]: fileVon(app) } : {}, zelle: zelleAus(q.leitstand && q.leitstand.weeks), person: personAus, zielFuer: (regel, p) => regel === "ausfall" ? "plan" : sicher(() => zielFuer(regel, p)) };
 }
 
@@ -71,7 +72,7 @@ let merk = null;
 /** Le modèle complet pour le k du socle. `spiel` : { abwesend:[profils] }. */
 export function modellFuer(k, spiel = null, funktionen = null) {
   const app = k && k.app, q = app && app._q, stand = (k && k.stand) || null, profil = (k && k.zoom && k.zoom.stufe === "profil" && k.zoom.id) || (k && k.profil) || null;
-  const schluessel = [q, stand, spiel, funktionen, profil];
+  const schluessel = [q, schirmeVon(app), stand, spiel, funktionen, profil];
   if (merk && merk.s.length === schluessel.length && merk.s.every((x, i) => x === schluessel[i])) return merk.m;
   const quellen = { ...quellenAus(app, { stand }), ...(funktionen || {}), darfPlan: istLeitung(k && k.profil), namenErlaubt: darfNamen(k && k.profil) };
   const m = profileModell({ stand, quellen, profil, heute: (app && app._heute) || "", spiel });

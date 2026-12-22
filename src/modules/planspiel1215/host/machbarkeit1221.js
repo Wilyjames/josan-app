@@ -14,6 +14,21 @@ export const MACHBARKEIT_SCHALTER = "planspiel:machbarkeit_1221";
 /** `an` : la porte des bancs (sinon la carte des clés). Toute erreur : AUS. */
 export const machbarkeitAn = (an = schalterAn) => { try { return an(MACHBARKEIT_SCHALTER) === true; } catch { return false; } };
 
+/** Recette des 60 cas (22.12), D8 et D13 : fix:planspiel_machbarkeit_echt_1222, livrée AUS. AN : tout le dossier que l'app a déjà lu
+ *  (Mitarbeiter-Dokumente, Dokumenttypen, Schulungen, Qualifikationen) va au calcul — hier, seules les Qualifikationen partaient et
+ *  tout poste couvrable restait « nicht beurteilbar » ; et le nombre de postes qui manquent (`fehlen`) est dit, plus seulement les lignes. */
+export const MACHBARKEIT_ECHT_SCHALTER = "fix:planspiel_machbarkeit_echt_1222";
+export const machbarkeitEchtAn = (an = schalterAn) => { try { return an(MACHBARKEIT_ECHT_SCHALTER) === true; } catch { return false; } };
+const TEILE = ["maDokumente", "dokumentTypen", "schulungen", "qualis"];
+const feld = (v) => (Array.isArray(v) ? v : null);
+/** Le dossier de l'état ; une part non lue = null (le calcul la dit « nicht gelesen »). Rien lu du tout : null. */
+export const dokumenteAus = (st) => (TEILE.some((k) => feld(st && st[k])) ? Object.fromEntries(TEILE.map((k) => [k, feld(st[k])])) : null);
+/** Les postes qui manquent sur ces lignes : somme des `fehlt` des Lücken ; un nombre inconnu → null, jamais 0. */
+const fehlenVon = (zeilen, stand) => { const L = zeilen.filter((x) => x.status === stand.LUECKE).map((x) => x.fehlt); return L.every((n) => Number.isFinite(n)) ? L.reduce((a, b) => a + b, 0) : null; };
+/** Les lignes que le calcul n'a pas pu juger : jamais « alle deckbar » tant qu'il en reste. */
+const unklarVon = (zeilen, stand) => zeilen.filter((x) => x.status === stand.NICHT_BEURTEILBAR).length;
+const zaehlen = (zeilen, stand) => ({ fehlen: fehlenVon(zeilen, stand), unklar: unklarVon(zeilen, stand) });
+
 export const NG = "nicht gelesen";
 export const WO = "Wochenplan › Diese Woche prüfen";
 const TAG = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -37,7 +52,7 @@ export function wocheVon(weeks, montag) {
 
 /** Le résultat de wochePruefen réduit à UNE Baustelle (pur). `texte` : MACHBARKEIT_TEXT / ZEILEN_STAND de l'app.
  *  → { gelesen:false } | { gelesen:true, zeilen:[{ wann, funktion, benoetigt, offen, status, text, mobilisierbar, zuBestaetigen }], luecken, offen } */
-export function fuerBaustelle(ergebnis, name, { stand = {}, texte = {} } = {}) {
+export function fuerBaustelle(ergebnis, name, { stand = {}, texte = {}, echt = false } = {}) {
   if (!ergebnis || !ergebnis.gelesen || !Array.isArray(ergebnis.zeilen)) return { gelesen: false };
   const n = txt(name);
   const z = ergebnis.zeilen.filter((x) => txt(x.baustelle) === n).map((x) => ({
@@ -46,21 +61,21 @@ export function fuerBaustelle(ergebnis, name, { stand = {}, texte = {} } = {}) {
     text: x.status === stand.GEDECKT ? texte.GEDECKT : x.status === stand.ZU_BESTAETIGEN ? texte.ZU_BESTAETIGEN : x.status === stand.LUECKE ? texte.LUECKE : texte.NICHT_BEURTEILBAR || NG,
     mobilisierbar: x.mobilisierbar, zuBestaetigen: x.zuBestaetigen,
   })).sort((a, b) => (a.wann < b.wann ? -1 : a.wann > b.wann ? 1 : 0));
-  return { gelesen: true, zeilen: z, offen: z.every((x) => Number.isFinite(x.offen)) ? z.reduce((s, x) => s + x.offen, 0) : null, luecken: z.filter((x) => x.status === stand.LUECKE).length };   /* un nombre manque : offen = null (« nicht gelesen »), jamais 0 */
+  return { gelesen: true, ...(echt ? zaehlen(ergebnis.zeilen.filter((x) => txt(x.baustelle) === n), stand) : {}), zeilen: z, offen: z.every((x) => Number.isFinite(x.offen)) ? z.reduce((s, x) => s + x.offen, 0) : null, luecken: z.filter((x) => x.status === stand.LUECKE).length };   /* un nombre manque : offen = null (« nicht gelesen »), jamais 0 */
 }
 
 /** Le résumé de la KW (pur) : → { gelesen:false } | { gelesen:true, posten, luecken, baustellenMitLuecke } */
-export function kwKurz(ergebnis, stand = {}) {
+export function kwKurz(ergebnis, stand = {}, echt = false) {
   if (!ergebnis || !ergebnis.gelesen || !Array.isArray(ergebnis.zeilen)) return { gelesen: false };
   const mit = new Set(ergebnis.zeilen.filter((x) => x.status === stand.LUECKE).map((x) => txt(x.baustelle)));
-  return { gelesen: true, posten: ergebnis.posten, luecken: ergebnis.luecken, baustellenMitLuecke: mit.size };
+  return { gelesen: true, posten: ergebnis.posten, luecken: ergebnis.luecken, baustellenMitLuecke: mit.size, ...(echt ? { ...zaehlen(ergebnis.zeilen, stand), ...(Number.isFinite(ergebnis.fehlen) ? { fehlen: ergebnis.fehlen } : {}) } : {}) };
 }
 
 const MODULE = () => Promise.all([import("../../einsatzsteuerung/wochePruefen.js"), import("../../../lib/zwilling/machbarkeit.js"), import("../../v2/anschluss/appStand.js")])
   .then(([W, M, A]) => ({ pruefen: W.wochePruefen, stand: M.ZEILEN_STAND, texte: M.MACHBARKEIT_TEXT, appStand: A.appStand }));
 
 /** Pose sur PL_APP l'accesseur NON énumérable `machbarkeit` (clé AN seulement ; AUS : rien). `laden` : bancs. */
-export function machbarkeitAnlegen(app, { an = machbarkeitAn, laden = MODULE, jetzt = () => new Date() } = {}) {
+export function machbarkeitAnlegen(app, { an = machbarkeitAn, laden = MODULE, jetzt = () => new Date(), echtAn = machbarkeitEchtAn } = {}) {
   if (!app || typeof app !== "object" || Object.getOwnPropertyDescriptor(app, "machbarkeit")) return app;
   if (!an()) return app;
   let K = null, fehler = false;
@@ -73,11 +88,11 @@ export function machbarkeitAnlegen(app, { an = machbarkeitAn, laden = MODULE, je
     if (!st || !Array.isArray(st.weeks)) return { stand: "ng" };
     const week = wocheVon(st.weeks, montag);
     if (!week) return { stand: "keineWoche" };
-    const c = cache.get(montag);
-    if (c && c.week === week && c.sd === st.sd) return { stand: "ok", ergebnis: c.ergebnis };
+    const c = cache.get(montag), echt = echtAn(), quellen = echt ? [st.verf, st.antraege, ...TEILE.map((k) => st[k])] : [];   // AN : une source arrivée après la première lecture refait le calcul
+    if (c && c.week === week && c.sd === st.sd && c.quellen.length === quellen.length && c.quellen.every((x, i) => x === quellen[i])) return { stand: "ok", ergebnis: c.ergebnis };
     let ergebnis;
-    try { ergebnis = K.pruefen({ week, weeks: st.weeks, sd: st.sd, verf: st.verf, antraege: st.antraege, dokumente: st.qualis ? { qualis: st.qualis } : null, jetzt: jetzt() }); } catch { return { stand: "fehler" }; }
-    cache.set(montag, { week, sd: st.sd, ergebnis });
+    try { ergebnis = K.pruefen({ week, weeks: st.weeks, sd: st.sd, verf: st.verf, antraege: st.antraege, dokumente: echt ? dokumenteAus(st) : st.qualis ? { qualis: st.qualis } : null, jetzt: jetzt() }); } catch { return { stand: "fehler" }; }
+    cache.set(montag, { week, sd: st.sd, quellen, ergebnis });
     return { stand: "ok", ergebnis };
   };
   const machbarkeit = {
@@ -85,7 +100,7 @@ export function machbarkeitAnlegen(app, { an = machbarkeitAn, laden = MODULE, je
     fuer(montag, name = null) {
       const r = rechnen(montag);
       if (r.stand !== "ok") return { stand: r.stand };
-      return { stand: "ok", kurz: kwKurz(r.ergebnis, K.stand), baustelle: name == null ? null : fuerBaustelle(r.ergebnis, name, { stand: K.stand, texte: K.texte }) };
+      return { stand: "ok", kurz: kwKurz(r.ergebnis, K.stand, echtAn()), baustelle: name == null ? null : fuerBaustelle(r.ergebnis, name, { stand: K.stand, texte: K.texte, echt: echtAn() }) };
     },
     wo: WO,
   };

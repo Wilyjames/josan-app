@@ -1,7 +1,8 @@
 // C2-PS-INNEN-W3 · 22.12.2026 — KOMMUNIKATION : « Welche Nachricht wartet auf mich? » (CONTRAT-INNEN-1222). PUR.
 // Placement : ce que la Nachricht demande encore — lire, répondre, faire. Seulement les fils de la personne connectée ; jamais le texte.
 // Source `post` (hôte) : [{ id, art, kollege, ts, dringend, vonMir, gelesen, frage: { offen, wer }, aufgabe: { titel, faellig, erledigt, erledigtAm, wer } }].
-import { txt, liste, isoTag, istObj, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen } from "./_w3.js";
+// Source `meldungen` (hôte, la Glocke de la personne connectée) : seulement ses Anforderungen ouvertes, celles qu'un rappel lui a transmises comprises.
+import { txt, liste, isoTag, istObj, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen, quelle } from "./_w3.js";
 import { belegObjekte } from "./_belege.js";
 
 /** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
@@ -33,7 +34,7 @@ function nachricht(k, m) {
       : [m.dringend === true && "Dringend", spaet ? `Frist ${fristWort(k.tag, frist)}` : aufgabeOffen ? "Aufgabe noch nicht erledigt" : frageOffen ? `${amZug === "Du" ? "Deine Antwort" : `Antwort von ${wer}`} fehlt` : "Noch nicht gelesen",
         seit > 0 && `seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}`],
     verantwortlich: stufe === "erledigt" ? null : (aufgabeOffen && txt(a.wer)) || amZug, frist: stufe === "erledigt" ? null : frist,
-    bedingungen: [bedingung("gelesen", "Gelesen", m.vonMir === true ? null : m.gelesen === true), f && bedingung("antwort", "Beantwortet", !frageOffen), a && bedingung("erledigt", "Aufgabe erledigt", spaet ? "blockiert" : !aufgabeOffen)]
+    bedingungen: [m.anhang === true && bedingung("anhang", "Anhang erhalten", true), bedingung("gelesen", "Gelesen", m.vonMir === true ? null : m.gelesen === true), f && bedingung("antwort", "Beantwortet", !frageOffen), a && bedingung("erledigt", "Aufgabe erledigt", spaet ? "blockiert" : !aufgabeOffen)]
       .filter((b) => b && !(b.id === "gelesen" && m.vonMir === true)),
     fuenf: { geplant: [wort, frist && `bis ${deDatum(frist)}`], getan: deDatum(m.ts) ? `Gesendet am ${deDatum(m.ts)}` : null,
       beweise: a && a.erledigt === true ? (deDatum(a.erledigtAm) ? `Erledigt am ${deDatum(a.erledigtAm)}` : "Als erledigt gemeldet") : f && f.offen === false ? "Antwort liegt vor" : m.anhang === true ? "Datei angehängt" : null },
@@ -42,10 +43,26 @@ function nachricht(k, m) {
   });
 }
 
+/** Concept 4.1 : un rappel transmis à qui remplace commence ainsi (migration 20261222160000) ; seul ce début est jugé, le texte ne sort pas. */
+const VERTRITT = /^In Vertretung · /;
+/** Une Anforderung qui attend, chez la bonne personne. Réglée ou retirée, sa Glocke n'est plus dans la liste. */
+function anforderung(k, m) {
+  const vertritt = VERTRITT.test(txt(m.text)), seit = tageBis(m.created_at, k.tag);
+  return objekt({
+    id: `anforderung:${txt(m.id)}`, art: "nachricht", name: vertritt ? "Anforderung in Vertretung" : "Offene Anforderung", stufe: "frage", zustand: "offen",
+    grund: [vertritt ? "Die zuständige Person ist nicht da, darum liegt die Erinnerung bei dir" : "Wartet noch auf eine Antwort", seit > 0 && `seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}`],
+    verantwortlich: "Du", bedingungen: [vertritt && bedingung("empfaenger", "Bei der Vertretung angekommen", true), bedingung("gelesen", "Gelesen", !!m.gelesen_am), bedingung("antwort", "Beantwortet", false)],
+    fuenf: { geplant: "Jede Anforderung bekommt eine Antwort", getan: deDatum(m.created_at) ? `Erinnert am ${deDatum(m.created_at)}` : null, beweise: "Noch keine Antwort", fehlt: "Die Antwort" },
+    gesten: [k.geste("anforderung", "Anforderung öffnen", "showroom", { bereich: "nachrichten" })],
+  });
+}
+
 export function modell(ein = {}) {
-  const k = kontext(ein), P = k.lies("post");
+  const k = kontext(ein), P = k.lies("post"), G = quelle(k.q, "meldungen");
+  if (!G) k.fehlt("Erinnerungen");
   const objekte = liste(P).filter((m) => txt(m.id)).map((m) => ({ m, o: nachricht(k, m) }))
     .filter(({ m, o }) => o.zustand !== "ok" || (k.woche && isoTag(m.ts) >= k.woche.von && isoTag(m.ts) <= k.woche.bis)).map(({ o }) => o);
+  for (const m of liste(G)) if (txt(m.typ) === "team_anforderung" && txt(m.id) && !m.bestaetigt_am) objekte.push(anforderung(k, m));
   objekte.push(...belegObjekte(k, { neu: "ungelesen", pruefung: "aufgabe", fertig: "erledigt" }));
   return modellBauen(k, { frage: "Welche Nachricht wartet auf mich?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

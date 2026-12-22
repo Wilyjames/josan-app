@@ -50,6 +50,18 @@ export function projektVorlageSetzen(r) {
   return setzen(PROJEKT_KEY, { ...z, personen: Number(r.personen) || 0, tage: Number(r.tage) || 0, stundenJeTag: Number(r.stunden_je_tag) || 0,
     schichten: Number(r.schichten) || 0, funktion: r.funktion ? String(r.funktion).slice(0, 40) : "" });
 }
+/** La même Vorlage depuis une probe du Planspiel (planspiel:wenn_neues_projekt_1222) : la vraie date, ou aucune si elle se négocie.
+ *  `null` retire une Vorlage notée. → notée ? */
+export function projektVorlageAusProbe(p) {
+  if (!q6An()) return false;
+  if (!p) { nehmen(PROJEKT_KEY); return false; }
+  const ganz = (v, max) => Math.max(0, Math.min(max, Math.trunc(Number(v) || 0)));
+  const tage = ganz(p.tage, 366), personen = ganz(p.personen, 999), von = ISO.test(p.von) && !Number.isNaN(Date.parse(`${p.von}T00:00:00Z`)) ? p.von : "";
+  if (!tage || !personen) return false;
+  let bis = "";
+  if (von) { const b = new Date(`${von}T00:00:00Z`); b.setUTCDate(b.getUTCDate() + tage - 1); bis = iso(b); }
+  return setzen(PROJEKT_KEY, { von, bis, personen, tage, stundenJeTag: Number(p.stundenJeTag) || 0, schichten: personen * tage, funktion: "" });
+}
 /** Lue une fois, à l'ouverture de Projekte ; AUS ou illisible : null. */
 export function projektVorlageNehmen() {
   if (!q6An()) return null;

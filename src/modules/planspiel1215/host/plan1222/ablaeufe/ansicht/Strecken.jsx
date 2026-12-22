@@ -11,7 +11,7 @@ export default function Strecken({ k }) {
   const mit = m.orte.filter((o) => o.laeuft).sort((a, b) => RANG[a.zustand] - RANG[b.zustand]), ohne = m.orte.filter((o) => !o.laeuft), v = m.vergleich.engpass, neu = new Set(bewegt.filter((e) => e.art === "neu").map((e) => e.id));
   return (
     <section className="pab-strecken">
-      <header><h2>Abläufe unterwegs</h2><p>{m.stunden.verzug == null ? "Stunden im Verzug: nicht zuordenbar." : m.stunden.verzug ? `${stundenText(m.stunden.verzug)} hängen an stockenden Abläufen.` : "Keine Stunde hängt an einem stockenden Ablauf."}{v ? ` ${v.satz.replace(/\.$/, "")}.` : ""}</p></header>
+      <header><h2>Abläufe unterwegs</h2><p>{m.stunden.verzug == null ? `Wie viele Stunden daran hängen, ist nicht bekannt.${m.stunden.gruende.length ? ` Grund: ${m.stunden.gruende.join("; ")}.` : ""}` : m.stunden.verzug ? `${stundenText(m.stunden.verzug)} hängen an stockenden Abläufen.` : "Keine Stunde hängt an einem stockenden Ablauf."}{v ? ` ${v.satz.replace(/\.$/, "")}.` : ""}</p></header>
       <p className="pab-meldung" role="status">{bewegt.map((e) => e.text).join(" · ")}</p>
       {mit.length ? mit.map((o) => (
         <div key={o.key} className="pab-ort" data-zustand={o.zustand}>
