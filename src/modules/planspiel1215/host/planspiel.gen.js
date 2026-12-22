@@ -15218,6 +15218,7 @@ window.PL_KORREKTUR = (() => {
     "autopilot.domaene.geld": "autopilot:geld_1214", "autopilot.domaene.res": "autopilot:res_1214", "autopilot.domaene.verw": "autopilot:verw_1214", "autopilot.domaene.komm": "autopilot:komm_1214" };
   // deux choses ne se règlent ni ne se jouent jamais sur le dessin : la paie, et la faisabilité d'un Auftrag
   const BED_SOLL_SATZ = "Für eine Bedingung setzt die App kein Ziel: der Server lehnt es ab („Diese Bedingung wird nicht gemessen“). Erlaubt ist nur „Zurück zum Startwert“.";
+  const bedAn = () => ((PL.schluessel("fix:soll_bedingung_1222") || [])[0] || {}).z === "an";   // C2-PLAN-REGLER 22.12. : AN, le serveur accepte le Ziel d'une Bedingung (migration 20261222171000)
   const KORR_PROD = { 7: "hotfix:abdeckung_nenner_1215", 8: "hotfix:lesbar_1215", 10: "hotfix:hebel_beleg_1215", 13: "hotfix:pruefen_statt_verlust_1215", 14: "hotfix:periode_jeton_1215", 15: "hotfix:ruhe_wochengrenze_1215" };
   const LOHN_SATZ = "Lohn bleibt außen: hier wird nichts eingestellt und nichts durchgespielt.", MACHBAR_SATZ = "Die Machbarkeit prüft und entscheidet ein Mensch in der App. Hier wird sie nicht durchgespielt.";
   const optSperre = (x) => { if (!x) return ""; const w = String(x.w == null ? "" : x.w), n = String(x.n == null ? "" : x.n);
@@ -15235,7 +15236,7 @@ window.PL_KORREKTUR = (() => {
       // jamais de faisabilité jouée ici : ces réglages restent visibles, mais fermés (un humain décide dans l'app)
       if (/machbar/i.test(`${e.k} ${e.n}`) && e.art !== "sperre") { e.zu = true; e.reg = [MACHBAR_SATZ, ...(e.reg || [])]; }
       // la production d'aujourd'hui (68cdb3a561, carte du 15.12.) : ce que le relevé disait autrement
-      if (/^soll\.bedingung\.(?!zurueck)/.test(e.k) && e.art !== "sperre") { e.zu = true; e.reg = [BED_SOLL_SATZ, ...(e.reg || [])]; e.quelleApp = "supabase/migrations/20261213740200_zwilling_q1_soll_garde.sql:38"; }
+      if (/^soll\.bedingung\.(?!zurueck)/.test(e.k) && e.art !== "sperre" && (e.art === "geste" || !bedAn())) { e.zu = true; e.reg = [bedAn() ? "Den Wert übernimmst du direkt in der Zeile." : BED_SOLL_SATZ, ...(e.reg || [])]; e.quelleApp = "supabase/migrations/20261213740200_zwilling_q1_soll_garde.sql:38"; }
       // dans l'app : la valeur RÉELLE de la Zwilling-Steuerung (window.PL_APP.werte, lue au serveur) remplace celle du code
       { const LV = window.PL_APP && window.PL_APP.werte; if (LV && Object.prototype.hasOwnProperty.call(LV, e.k) && LV[e.k] != null) { e.s = LV[e.k]; e.live = true; const H = LV.herkunft; if (H && typeof H === "object" && typeof H[e.k] === "string") e.herkunft = H[e.k]; }   /* C2-PS-EING 1b (planspiel:eingestellt_1221) : Standard / Automatisch / Manuell ; AUS : LV.herkunft absent */ else if (window.PL_APP && LV && LV.herkunft && roh.s != null) { e.s = roh.s; e.live = true; e.herkunft = "Standard"; }   /* 1b-2 (clé AN) : lu mais jamais réglé → la valeur du code (relevé stell-bauen), origine « Standard » ; lecture ratée : « nicht gelesen » */ else if (window.PL_APP) { e.s = null; e.live = false; } }   // dans l'app : une valeur non lue = « nicht gelesen », jamais la valeur de la maquette
       const kn = /^korr\.(\d+)$/.exec(e.k); if (kn && KORR_PROD[kn[1]]) { e.art = "sperre"; e.prog = true; e.s = true; e.reg = [`Geliefert und in der Produktion eingeschaltet (${KORR_PROD[kn[1]]}).`]; }
