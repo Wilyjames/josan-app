@@ -13,7 +13,7 @@ import teil from "../teil.js";
 import * as V from "../DingeAnsicht.jsx";
 
 function zeigen(Vue, k = {}, welt = probeWelt()) {
-  const app = {}; if (welt) dingeMerken(app, graphBauen(welt));
+  const app = { _q: {} }; if (welt) dingeMerken(app, graphBauen(welt));
   const html = renderToStaticMarkup(<Vue k={{ app, profil: "chefin", stand: null, zoom: { stufe: "unternehmen", id: null }, wahl: null, sicht: "netz", ...k }} />);
   return { html, text: html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "), zahl: (re) => (html.match(re) || []).length };
 }

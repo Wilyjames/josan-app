@@ -5,7 +5,7 @@ import fs from "node:fs"; import path from "node:path"; import { bankStarten } f
 const arg = (n) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : undefined; };
 const [karte, aus] = process.argv.slice(2); fs.mkdirSync(aus, { recursive: true });
 const bank = await bankStarten({ karte: path.resolve(karte), an: ["planspiel:plan_konzept_1222"], dist: arg("dist") }), erg = [];
-await Promise.all([390, 1440].map(async (breite) => {
+for (const breite of [390, 1440]) await (async () => {
   const s = await bank.sitzung({ drole: "chefin", breite, skala: Number(arg("skala") || 1) }), p = s.page, was = {};
   const bild = (n) => s.bild(path.join(aus, `dinge-lage-${n}-${breite}.png`)), eins = (t) => t.replace(/\s+/g, " ").trim();
   const stand = () => p.evaluate(() => { const z = window.PL.p22Dinge.zustand, c = window.PL.karte.kamera(), q = window.PL_SEITE.stand(); return { zoom: z.zoom, wahl: z.wahl, frage: q.frage, karte: q.karte, kamera: [c.x, c.y, c.k].map((x) => Math.round(x * 10) / 10), haeuser: document.querySelectorAll(".pdg-haus").length }; });
@@ -32,6 +32,6 @@ await Promise.all([390, 1440].map(async (breite) => {
     }
   } catch (e) { was.abbruch = String(e).slice(0, 500); await bild("abbruch").catch(() => {}); }
   erg.push({ breite, ...was });
-}));
+})();
 fs.writeFileSync(path.join(aus, "dinge-lage.json"), JSON.stringify(erg, null, 1)); console.log(JSON.stringify(erg, null, 1));
 await bank.zu(); process.exit(erg.some((e) => e.abbruch) ? 1 : 0);
