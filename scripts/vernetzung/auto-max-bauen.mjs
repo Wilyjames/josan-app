@@ -34,6 +34,8 @@ const MIG4 = "supabase/migrations/20261218600000_projekte_deckel.sql";
 const GEL3 = "src/lib/vernetzung/autoMax.600000.json";
 const MIG5 = "supabase/migrations/20261222124100_auto_max_d1_nachtrag_1222.sql";
 const INV5 = "supabase/rollback/20261222124100_auto_max_d1_nachtrag_1222_inverse.sql";
+const MIG6 = "supabase/migrations/20261222124200_auto_max_p6_nachzug_1222.sql";
+const INV6 = "supabase/rollback/20261222124200_auto_max_p6_nachzug_1222_inverse.sql";
 const INV4 = "supabase/rollback/20261218600000_projekte_deckel_inverse.sql";
 const CHECK = process.argv.includes("--check");
 const sq = (v) => (v == null ? "null" : `'${String(v).replace(/'/g, "''")}'`);
@@ -590,11 +592,117 @@ begin
   delete from public.tabellen_klassen where tabelle = 'zwilling_auto_max_d1_vorher';
 end $kl$;
 ` : null;
+// ---- C2-ROUGES-SUITE p14 · 124200 (accord COORD2 22.12 : la base suit P6) : les Abläufe du gel 600000 dont le code a changé le plafond, hors paie --
+const neu6 = Object.entries(heute.ablaeufe).filter(([id, a]) => !a.paie && gel600.ablaeufe[id] && !gel600.ablaeufe[id].paie && gel600.ablaeufe[id].deckel !== a.deckel);
+const paie6 = Object.entries(heute.ablaeufe).filter(([id, a]) => gel600.ablaeufe[id] && a.paie !== gel600.ablaeufe[id].paie);
+if (paie6.length) { console.error("Ablauf passé en paie (ou sorti) depuis 600000 (décision à la coordination) : " + paie6.map(([id]) => id).join(", ")); process.exit(1); }
+const vals6 = `(values\n${neu6.map(([id, a]) => `    (${sq(id)}, ${a.deckel}, ${sq(a.domaene)})`).join(",\n")}\n  ) v(id, deckel, domaene) join public.zwilling_ablauf_kette k on k.ablauf_id = v.id and not k.paie`;
+const liste6 = neu6.map(([id, a]) => `--    ${id} (${a.domaene}) : ${gel600.ablaeufe[id].deckel} → ${a.deckel}`).join("\n");
+const mig6 = neu6.length ? `-- ============================================================
+--  C2-ROUGES-SUITE p14-sql (22.12.2026, accord COORD2) — AUTO-MAX : la base suit P6 (h77 9aa9461332, « plafonds retirés », ordre du Chef), sous la clé
+--  read_from['vernetzung:auto_max_1217'] (comme 202200). FICHIER GÉNÉRÉ par scripts/vernetzung/auto-max-bauen.mjs (--check).
+--  À appliquer APRÈS 20261222124100 (ordre de pose : 124000, 124100, 124200) et 20261218600000 (posée).
+--  ${neu6.length} Abläufe hors paie dont le plafond du code a changé depuis le gel 600000 (gel → code) :
+${liste6}
+--  Clé AUS au passage, ou 202000 absente : AUCUNE donnée écrite. Clé AN : ① sauvegarde (premier passage seulement) des lignes
+--  zwilling_ablauf_deckel et zwilling_ablauf_stufe de ces Abläufe dans public.zwilling_auto_max_p6_vorher ; ② zwilling_ablauf_deckel
+--  = le plafond du code ; ③ niveau réglé = plafond seulement si le plafond est ≥ 2 (ligne « eigen ») — un plafond 1 ne pose aucun niveau.
+--  Rejouable : sauvegarde « do nothing », écritures en upsert. Aucune fonction, aucune paie.
+--  Inverse exact : ${INV6} (à jouer AVANT l'inverse de 20261222124100).
+-- ============================================================
+
+create table if not exists public.zwilling_auto_max_p6_vorher (
+  art          text not null check (art in ('deckel', 'stufe')),
+  id           text not null,
+  vorher       jsonb,
+  gesichert_am timestamptz not null default now(),
+  primary key (art, id)
+);
+comment on table public.zwilling_auto_max_p6_vorher is 'C2-ROUGES p14 (22.12.2026) : AUTO-MAX P6 (Grenzen des Codes) — die Zeile davor (null = keine), für die genaue Umkehr.';
+alter table public.zwilling_auto_max_p6_vorher enable row level security;
+revoke all on table public.zwilling_auto_max_p6_vorher from public, anon, authenticated;
+
+do $kl$
+begin
+  if to_regclass('public.tabellen_klassen') is null then return; end if;
+  insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung)
+  select t, k, b, null, 0 from (values
+    ('zwilling_auto_max_p6_vorher', 'system', 'AUTO-MAX P6 (22.12) : Zeilen vor dem ersten Lauf, für die genaue Umkehr.')
+  ) v(t, k, b)
+  on conflict (tabelle) do nothing;
+end $kl$;
+
+do $p6$
+begin
+  if to_regclass('public.zwilling_ablauf_deckel') is null or to_regprocedure('public.vernetzung_auto_max_an()') is null then
+    raise notice 'AUTO-MAX P6 : 20261217202000 absente — aucune donnée écrite';
+    return;
+  end if;
+  if not public.vernetzung_auto_max_an() then
+    raise notice 'AUTO-MAX P6 : clé vernetzung:auto_max_1217 AUS — aucune donnée écrite';
+    return;
+  end if;
+  insert into public.zwilling_auto_max_p6_vorher (art, id, vorher)
+  select 'deckel', v.id, (select to_jsonb(d) from public.zwilling_ablauf_deckel d where d.ablauf_id = v.id)
+    from ${vals6}
+  on conflict (art, id) do nothing;
+  insert into public.zwilling_auto_max_p6_vorher (art, id, vorher)
+  select 'stufe', v.id, (select to_jsonb(s) from public.zwilling_ablauf_stufe s where s.ablauf_id = v.id)
+    from ${vals6}
+  on conflict (art, id) do nothing;
+  insert into public.zwilling_ablauf_deckel (ablauf_id, deckel, domaene)
+  select v.id, v.deckel, v.domaene
+    from ${vals6}
+  on conflict (ablauf_id) do update set deckel = excluded.deckel, domaene = excluded.domaene;
+  update public.zwilling_ablauf_stufe s set stufe = d.deckel
+    from public.zwilling_ablauf_deckel d, public.zwilling_auto_max_p6_vorher n
+   where d.ablauf_id = s.ablauf_id and n.art = 'stufe' and n.id = s.ablauf_id and s.stufe > d.deckel;
+  insert into public.zwilling_ablauf_stufe (ablauf_id, stufe, quelle, gesetzt_von, gesetzt_am, grund)
+  select d.ablauf_id, d.deckel, 'eigen', null, now(), ${sq(GRUND)}
+    from public.zwilling_ablauf_deckel d join public.zwilling_auto_max_p6_vorher n on n.art = 'stufe' and n.id = d.ablauf_id
+   where d.deckel >= 2
+  on conflict (ablauf_id) do update set stufe = excluded.stufe, quelle = 'eigen', gesetzt_von = null, gesetzt_am = excluded.gesetzt_am, grund = excluded.grund
+    where public.zwilling_ablauf_stufe.stufe is distinct from excluded.stufe or public.zwilling_ablauf_stufe.quelle <> 'eigen';
+end $p6$;
+` : null;
+const inv6 = neu6.length ? `-- ============================================================
+--  INVERSE de 20261222124200_auto_max_p6_nachzug_1222 (C2-ROUGES-SUITE p14-sql). FICHIER GÉNÉRÉ par scripts/vernetzung/auto-max-bauen.mjs.
+--  Remet EXACTEMENT, pour ces Abläufe, les lignes zwilling_ablauf_deckel PUIS zwilling_ablauf_stufe d'avant le premier passage
+--  (absente → retirée ; présente → réécrite telle quelle), puis retire la table de sauvegarde. À jouer AVANT l'inverse de 20261222124100.
+-- ============================================================
+do $$
+begin
+  if to_regclass('public.zwilling_auto_max_p6_vorher') is null then return; end if;
+  if to_regclass('public.zwilling_ablauf_deckel') is not null then
+    delete from public.zwilling_ablauf_deckel d using public.zwilling_auto_max_p6_vorher v
+     where v.art = 'deckel' and v.id = d.ablauf_id and v.vorher is null;
+    insert into public.zwilling_ablauf_deckel (ablauf_id, deckel, domaene)
+    select r.ablauf_id, r.deckel, r.domaene
+      from public.zwilling_auto_max_p6_vorher v, jsonb_populate_record(null::public.zwilling_ablauf_deckel, v.vorher) r
+     where v.art = 'deckel' and v.vorher is not null
+    on conflict (ablauf_id) do update set deckel = excluded.deckel, domaene = excluded.domaene;
+  end if;
+  delete from public.zwilling_ablauf_stufe s using public.zwilling_auto_max_p6_vorher v
+   where v.art = 'stufe' and v.id = s.ablauf_id and v.vorher is null;
+  insert into public.zwilling_ablauf_stufe (ablauf_id, stufe, quelle, gesetzt_von, gesetzt_am, grund)
+  select r.ablauf_id, r.stufe, r.quelle, r.gesetzt_von, r.gesetzt_am, r.grund
+    from public.zwilling_auto_max_p6_vorher v, jsonb_populate_record(null::public.zwilling_ablauf_stufe, v.vorher) r
+   where v.art = 'stufe' and v.vorher is not null
+  on conflict (ablauf_id) do update set stufe = excluded.stufe, quelle = excluded.quelle, gesetzt_von = excluded.gesetzt_von,
+    gesetzt_am = excluded.gesetzt_am, grund = excluded.grund;
+end $$;
+drop table if exists public.zwilling_auto_max_p6_vorher;
+do $kl$
+begin
+  if to_regclass('public.tabellen_klassen') is null then return; end if;
+  delete from public.tabellen_klassen where tabelle = 'zwilling_auto_max_p6_vorher';
+end $kl$;
+` : null;
 const nachGel = Object.entries(heute.ablaeufe).filter(([id, a]) => gel600.ablaeufe[id] && (gel600.ablaeufe[id].deckel !== a.deckel || gel600.ablaeufe[id].paie !== a.paie));
-if (nachGel.length && !CHECK) console.log(`info : ${nachGel.length} Abläufe ont changé de plafond dans le code depuis le gel 600000 (aucun delta écrit ici, décision de la coordination) : ${nachGel.map(([id, a]) => `${id} ${gel600.ablaeufe[id].deckel}→${a.deckel}`).join(", ")}`);
+if (nachGel.length && !CHECK) console.log(`info : ${nachGel.length} Abläufe ont changé de plafond dans le code depuis le gel 600000 (delta 124200, accord COORD2) : ${nachGel.map(([id, a]) => `${id} ${gel600.ablaeufe[id].deckel}→${a.deckel}`).join(", ")}`);
 
 let drift = false;
-for (const [f, t] of [[MIG, mig], [INV, inv], [MIG2, mig2], [INV2, inv2], [MIG3, mig3], [INV3, inv3], [MIG4, mig4], [INV4, inv4], ...(mig5 ? [[MIG5, mig5], [INV5, inv5]] : [])]) {
+for (const [f, t] of [[MIG, mig], [INV, inv], [MIG2, mig2], [INV2, inv2], [MIG3, mig3], [INV3, inv3], [MIG4, mig4], [INV4, inv4], ...(mig5 ? [[MIG5, mig5], [INV5, inv5]] : []), ...(mig6 ? [[MIG6, mig6], [INV6, inv6]] : [])]) {
   const p = path.join(RACINE, f);
   if (CHECK) { if (!fs.existsSync(p) || fs.readFileSync(p, "utf8") !== t) { console.error("dérive : " + f); drift = true; } }
   else fs.writeFileSync(p, t);
