@@ -1,6 +1,6 @@
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 04:35Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 04:45Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -108,6 +108,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 - 04:25Z PRÊT GARDES-4 q3 c2/gardes-retrait4-q3-1222 b5aa3068fe (55 bancs, tests seuls) → h89. Bancs h88 en cours.
 
 - 04:35Z PRÊT pour h89 : GARDES-4 q3 b5aa3068fe, q4 2daa51b619, q5 7a2b18b81d ; CSS-RESSOURCEN P1 8e7f3cf9618 (css:v2_kraftstoff_1222). À venir : KONZEPT c2/planspiel-wenn-mb-fix-1222 (P2 Machbarkeit et P1 Ausfall CASSÉS en vraie app : date lundi, segment ungültig ; clé fix:szenarien_ausfall_fenster_1222), T5, CSS P2. Nouvelle fenêtre C2-VITESSE-SERVEUR session_013TyqLE8hs8rtzXQrP8u9Q3 (RPC lentes) ; VITESSE = démarrage à froid (compression, ordre, découpage). Bancs h88 en cours.
+
+- 04:45Z ROUGES p13 (schutz-regler via générateur, d5-abdeckung, d2, KATALOG, VERNETZUNG) en voisins ; D1 = choix (A) p14 avec clé fix AUS, allumée à la pose. KONZEPT : « Fahrzeug fällt weg » n'est pas un défaut (monde de test sans Fuhrpark). Bancs h88 en cours.
 
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
