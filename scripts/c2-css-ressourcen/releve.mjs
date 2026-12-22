@@ -128,6 +128,13 @@ async function fall(drole, breite, tz) {
     m.fehler = fehler.splice(0);
     if (arg("probe")) m.probe = await page.evaluate((sels) => sels.split("|").map((sel) => [...document.querySelectorAll(sel)].slice(0, 4).map((e) => { const c = getComputedStyle(e); const b = e.getBoundingClientRect();
       return { sel, cls: String(e.className).slice(0, 60), x: Math.round(b.left), w: Math.round(b.width), pad: c.padding, mar: c.margin, fs: c.fontSize, fw: c.fontWeight, tt: c.textTransform, ls: c.letterSpacing, r: c.borderRadius, t: e.textContent.trim().slice(0, 30) }; })), arg("probe"));   // --probe "sel1|sel2" : style calculé des 4 premiers
+    // --gross : chaque texte rendu en MAJUSCULES — par le CSS (text-transform: uppercase, art « css ») ou écrit ainsi (art « text »)
+    if (process.argv.includes("--gross")) m.gross = await page.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => {
+      const t = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim();
+      if (!e.getClientRects().length || t.length < 2) return false;
+      e.dataset.c2Art = getComputedStyle(e).textTransform === "uppercase" && /[a-zäöüß]/.test(t) ? "css" : (/[A-ZÄÖÜ]{3}/.test(t) && !/[a-zäöüß]/.test(t) ? "text" : "");
+      return !!e.dataset.c2Art; }).slice(0, 80).map((e) => ({ art: e.dataset.c2Art, tag: e.tagName.toLowerCase(), cls: String(e.className).slice(0, 50),
+      anker: (e.closest("[data-anker]") || {}).getAttribute?.("data-anker") || "", t: [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim().slice(0, 40) })));
     out[seite] = m;
     if (AUS) {
       fs.mkdirSync(AUS, { recursive: true });

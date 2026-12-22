@@ -13,7 +13,7 @@ import { nichtStoerenLesen } from "../notifications/nichtStoeren.js";
 import { tt } from "../../i18n.js";
 import { kopfDatum, heuteSchichten, heuteHauptSchicht, schichtPhase } from "../maHeute/logic.js";
 import { kopfGruss, initialen, kopfTitel, kopfOhneKw, nichtStoerenAbfrage, grussVorname } from "./kopfLogik.js"; import { grussAn } from "../../lib/hotfixGutenTag1215.js"; import { EntlastenMaGruss } from "../../components/EntlastenFalte.jsx";   // AUDIT2-1113 : jamais un identifiant dans le salut
-import { KopfSlotPlatz } from "./MaKopfSlot.jsx";
+import { KopfSlotPlatz } from "./MaKopfSlot.jsx"; import { titelMaCss } from "../../lib/titelV2_1222.js";   // css:v2_titel_normal_ma_1222 (AUS : "")
 import { kopfAlt } from "./heuteSchalter.js"; import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)
 import { josanUeberKnopf } from "./josanOeffnen.js";
 import { glockePalette, nichtStoerenPaletteLeser, paletteWeltMarkieren } from "./paletteKopf.js";
@@ -136,7 +136,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
         {titel ? <b data-anker="ma-kopf-titel">{tt(titel)}</b>
           : <b data-anker="ma-gruss">{tt(kopfGruss(jetzt, phase))}{grussVorname(name) ? `, ${grussVorname(name)}` : ""}</b>}
       </span>
-      <KopfSlotPlatz />
+      <KopfSlotPlatz />{titelMaCss() ? <style data-titel-ma-1222="">{titelMaCss()}</style> : null}
       {!saatBereit ? null : glocke}
       <button type="button" className="mx-avb no-print" data-anker="ma-kopf-menu" aria-haspopup="dialog" aria-expanded={menu}
         title={menuWort} aria-label={menuWort} onClick={() => setMenu(true)}><span className="mx-av">{initialen(name)}</span></button>
