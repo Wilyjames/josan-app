@@ -46,7 +46,7 @@ export default function Wirkung({ laden, schichten, zelleIn = null, heute, hand 
         {c.rest ? <div className="vp-wieder" data-vp-rest=""><h5>Nur zum Teil gemacht</h5>
           <p><b>Fertig, bleibt so:</b> {c.rest.fertig.join(", ") || "nichts"}.</p>{c.rest.fehler.length ? <p data-eng=""><b>Hier hielt es an:</b> {c.rest.fehler.join(", ")}.</p> : null}{c.rest.still.length ? <p><b>Steht still:</b> {c.rest.still.join(", ")}.</p> : null}
           <p className="vp-leise">Mach nur den Rest. Vor jedem Schritt wird neu gelesen. Was schon fertig ist, wird nicht noch einmal gemacht.</p></div> : null}
-        {hand && c.objekt && (c.rest || !c.objekt.besetzt) ? <Suspense fallback={null}><Gesten objekt={c.objekt} onFertig={() => setTimeout(async () => { if (nachher) await nachher(); setRunde((n) => n + 1); }, 1200)} /></Suspense> : null}
+        {hand && c.objekt && (c.rest || !c.objekt.besetzt) ? <Suspense fallback={null}><Gesten objekt={c.objekt} onFertig={() => setTimeout(() => { setRunde((n) => n + 1); if (nachher) nachher(); }, 1200)} /></Suspense> : null}
       </aside>
     </div>{ohne}
   </div>;
