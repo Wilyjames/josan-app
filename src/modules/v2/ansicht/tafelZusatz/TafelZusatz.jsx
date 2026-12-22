@@ -21,7 +21,7 @@ import { gewinnMarginalAn, gewinnTafel } from "./gewinnTafel.js";
 import { heuteIso } from "../../anschluss/QuellenBand.jsx";
 import { messwertArtAn, artTafel } from "./artTafel.js";
 import { useLageFuerTafel } from "../tafelBestaetigung1221/relais.js";   // C2-NICHT-GELESEN P2 (fix:v2_tafel_bestaetigung_lage_1221 AUS : null)
-import { bestaetigungTafelBild } from "../tafelBestaetigung1221/bestaetigungLage1221.js";
+import { bestaetigungTafelBild } from "../tafelBestaetigung1221/bestaetigungLage1221.js"; import { useVerlustQuelle, verlustTafelBild } from "../tafelVerlust1221/verlustQuelle1221.js"; import { useNachweisQuelle } from "../tafelNachweis1221/nachweisQuelle1221.js";   // C2-NICHT-GELESEN P8b (fix:v2_tafel_verlust_quelle_1221 AUS : la même source)
 
 /** Le hook de l'hôte : les champs ajoutés à `bild`, ou null si aucune clé n'est AN. */
 export function useTafelZusatz({ quelle, stand, an, leser }) {
@@ -34,7 +34,7 @@ export function useTafelZusatz({ quelle, stand, an, leser }) {
   const gewinn = useMemo(() => (gewinnAn && darfPlan && an ? gewinnTafel(stand, { heute: heuteIso() }) : null), [gewinnAn, darfPlan, an, stand]);
   const art = messwertArtAn() && !!quelle && !quelle.kopie;
   const lageP2 = useLageFuerTafel();   // C2-NICHT-GELESEN P2 : « Bestätigung des Plans » lue sur les Schichten de la Lage (AUS : null)
-  const bestaetigung = useMemo(() => bestaetigungTafelBild(quelle, lageP2), [quelle, lageP2]);   // recalculée dès que la Lage change
+  const quelleV = useNachweisQuelle(useVerlustQuelle(quelle, darfPlan, stand), darfPlan); const bestaetigung = useMemo(() => bestaetigungTafelBild(quelleV, lageP2) || verlustTafelBild(quelleV), [quelleV, lageP2]);   // recalculée dès que la Lage change
   const rest = distinkt || rahmen || gewinn || art ? { ...(distinkt ? { distinkt } : {}), ...(rahmen ? { rahmen } : {}), ...(gewinn ? { gewinn } : {}), ...(art ? { artAn: true } : {}) } : null;
   return bestaetigung ? { ...bestaetigung, ...(rest || {}) } : rest;
 }

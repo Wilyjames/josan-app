@@ -1,18 +1,26 @@
 // PLAN 1222 · HAND — petites formes communes (pur). « nicht gelesen » se dit, jamais un faux 0 ; dates TT.MM.JJJJ.
+import { tagVon } from "../../../../v2/kern/zeit.js";
+import { dayDate, isoDay } from "../../../../../lib/dates.js";
+
 export const txt = (v) => String(v == null ? "" : v).trim();
 export const gleich = (a, b) => txt(a).toLowerCase() === txt(b).toLowerCase();
 export const datum = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(txt(iso)); return m ? `${m[3]}.${m[2]}.${m[1]}` : txt(iso) || "offen"; };
+/** Le nom d'une semaine à l'écran : « 21.12-27.12.26 » (week.tag) → « Woche 21.12. bis 27.12.2026 » ; une autre forme reste telle quelle. */
+export const wocheText = (t) => { const m = /^(\d{1,2}\.\d{1,2})\.?-(\d{1,2}\.\d{1,2})\.(\d{2})(\d{2})?$/.exec(txt(t).replace(/\s/g, "")); return m ? `Woche ${m[1]}. bis ${m[2]}.${m[4] ? m[3] + m[4] : `20${m[3]}`}` : txt(t) || "nicht gelesen"; };
 export const TAGE = Object.freeze(["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]);
 export const isoVon = (d) => (d instanceof Date && !Number.isNaN(d.getTime()) ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` : txt(d).slice(0, 10));
-/** Le jour d'une semaine : `monday` = "TT.MM.JJJJ" ou "JJJJ-MM-TT". */
+/** Le jour d'une semaine : `monday` = "TT.MM.JJJJ", "JJJJ-MM-TT" ou l'instant que l'app garde (« 2026-12-20T23:00:00.000Z » = lundi 21 à Berlin). */
 export function tagIso(monday, tag) {
-  const t = txt(monday), m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(t), j = /^(\d{4})-(\d{2})-(\d{2})/.exec(t), n = Number(tag);
+  if (monday instanceof Date) { const x = dayDate(monday, Number(tag)); return x ? isoDay(x) : ""; }   // le plan ouvert tient son lundi en Date : le calcul de l'app
+  const roh = txt(monday), t = /^\d{4}-\d{2}-\d{2}T/.test(roh) && !Number.isNaN(Date.parse(roh)) ? tagVon(Math.floor(Date.parse(roh) / 60000)) : roh, m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(t), j = /^(\d{4})-(\d{2})-(\d{2})/.exec(t), n = Number(tag);
   if ((!m && !j) || !Number.isInteger(n)) return "";
   const d = m ? new Date(Date.UTC(+m[3], +m[2] - 1, +m[1] + n)) : new Date(Date.UTC(+j[1], +j[2] - 1, +j[3] + n));
   return d.toISOString().slice(0, 10);
 }
 /** Un refus de l'app, en clair : la phrase arrive telle quelle à l'écran. */
 export class HandNein extends Error { constructor(text) { super(text || "Die App hat das abgelehnt."); this.name = "HandNein"; } }
+/** Abgeschickt, aber ohne Antwort : ni « erledigt » ni « nichts geändert ». */
+export class HandUnklar extends HandNein { constructor(text) { super(text || "Der Server hat das Speichern nicht bestätigt. Bitte den Plan neu laden und prüfen."); this.stand = "nicht_bestaetigt"; } }
 export const neinWenn = (r) => { if (r && r.refus) throw new HandNein(r.refus.text); return r; };
 export const RUECK_GRUND = "Im Planspiel zurückgenommen";
 
