@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-MISSION 2 LIVRÉE — PRÊTS : P4b @65889f6fc74 (dates), P5 @5f911b36a20 (majuscules), P6c @e01a8cefd0c (emoji), P7b @e6142b04ce9 (app MA). Ne pas prendre P4 (→P4b), P6/P6b (→P6c), P7 (→P7b). En attente d'ordres de COORD2 — 22.12.2026 07:47Z (UTC vrai)
+MISSION 2 LIVRÉE — PRÊTS : P4b @65889f6fc74 (dates), P5 @5f911b36a20 (majuscules), P6c @e01a8cefd0c (emoji), P7b @e6142b04ce9 (app MA). Ne pas prendre P4 (→P4b), P6/P6b (→P6c), P7 (→P7b). En attente d'ordres de COORD2 — 22.12.2026 07:48Z (UTC vrai)
 
 ## 1b. MISSION 2 (COORD2, 22.12 05:19Z, texte complet)
 « bravo, P3 entre dans h90 (h89 a déjà P2) et j'allume les 3 clés. Suite de ta mission, sur base h88 dbfa2a166c :
