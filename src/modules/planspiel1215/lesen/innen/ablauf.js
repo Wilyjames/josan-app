@@ -16,7 +16,7 @@
 // ============================================================
 import { katalog1217Angereichert, id1217 } from "../katalog1217.js";
 import { pupitreLesen, DOMAENE_NAME, STUFE_NAME } from "../pupitre.js";
-import PUPITRE from "../pupitre.gen.json";
+import { pupitreGen } from "../katalogD1Schalter1222.js";   // fix:planspiel_katalog_d1_1222 (AUS) : le pupitre d'hier, à l'octet ; AN : D1 réassemblé
 import { NICHT_GELESEN, LEITUNG, BUERO, txt, liste, istObj, isoTag, namenRegel, nichtGelesenEintrag, nachLink, gestenBauen, gestenNullAn, ausloeserText, ablaufOhnePfadAn, ablaufTitelVon } from "./_innen.js";
 import { kwVon, kwPlus } from "./kw.js";
 
@@ -108,7 +108,7 @@ export function lesenInnenAblauf(quellen = {}, { profil = null, heute = null, re
   }
 
   // Stufen, Obergrenzen, signal, comptes d'ordres : LE relevé du Steuerpult (pupitreLesen), jamais recalculé ici
-  const p = pupitreLesen({ gen: q.pupitreGen || PUPITRE, karte: q.karte || null, ablaufStufen: q.ablaufStufen || null,
+  const p = pupitreLesen({ gen: q.pupitreGen || pupitreGen(), karte: q.karte || null, ablaufStufen: q.ablaufStufen || null,
     autopilot: q.autopilotStufen || null, auftraege: q.auftraege || null, netzVerlauf: q.netzVerlauf || null, namen: istObj(q.profilNamen) ? q.profilNamen : {} });
   const pa = p.domaenen.flatMap((d) => d.ablaeufe).find((x) => x.id === id) || null;
   const stufenGelesen = !!(pa && pa.stufe != null);

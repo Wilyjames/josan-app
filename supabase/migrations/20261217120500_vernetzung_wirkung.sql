@@ -3,7 +3,7 @@
 --  scripts/vernetzung/wirkung-bauen.mjs (--check).
 --  Clés : read_from['vernetzung:wirkung_<domaine>_1217'] = 'an' (une par domaine : verw, plan, terrain, ln, projekte, res, komm, netz, geld, notation), avec la maîtresse
 --  concept:vernetzung_1217 et vernetzung:ausfuehrer_1217. La paie n'a pas de clé ici (V11).
---  ① public.zwilling_ablauf_domaene : 700 Abläufe du catalogue unique et leur domaine (= src/lib/vernetzung/domaenen.gen.js).
+--  ① public.zwilling_ablauf_domaene : 705 Abläufe du catalogue unique et leur domaine (= src/lib/vernetzung/domaenen.gen.js).
 --  ② public.vernetzung_wirkung_an(p_domaene) → boolean.
 --  ③ public.zwilling_auftrag_anlegen redéfinie (corps de 20261217120400) : un ordre pour un Ablauf du catalogue exige la clé
 --     de son domaine (55000 sinon) ; le niveau revérifié inclut le niveau du domaine (vernetzung_stufe, p_domaene).
@@ -38,6 +38,7 @@ insert into public.zwilling_ablauf_domaene (ablauf_id, domaene) values
   ('D1.app.baustelleLoeschen', 'plan'),
   ('D1.app.baustellenAdressen', 'plan'),
   ('D1.app.bestaetigungRuecknahme', 'plan'),
+  ('D1.app.demoLadenModule', 'plan'),
   ('D1.app.einsatzplanungEntfernen', 'plan'),
   ('D1.app.erloesZuordnen', 'plan'),
   ('D1.app.ersatzKette', 'plan'),
@@ -110,12 +111,14 @@ insert into public.zwilling_ablauf_domaene (ablauf_id, domaene) values
   ('D1.bestaetigung.abwesenheitKonflikt', 'plan'),
   ('D1.bestaetigung.einsatzleitungNimmtAuf', 'plan'),
   ('D1.bestaetigung.erinnern', 'plan'),
+  ('D1.bestaetigung.erinnerungMitteilungenAblegen', 'plan'),
   ('D1.bestaetigung.istzeitNachholen', 'lohn'),
   ('D1.bestaetigung.maAntwortet', 'plan'),
   ('D1.bestaetigung.planUmbau', 'plan'),
   ('D1.bestaetigung.umbenennen', 'plan'),
   ('D1.bestaetigung.wocheBestaetigen', 'plan'),
   ('D1.bestaetigung.wocheZuruecknehmen', 'plan'),
+  ('D1.bestaetigung.wochenprojektionSetzen', 'plan'),
   ('D1.dispoteam.alleMitarbeiter', 'komm'),
   ('D1.dispoteam.anfragen', 'komm'),
   ('D1.dispoteam.anheften', 'komm'),
@@ -190,6 +193,8 @@ insert into public.zwilling_ablauf_domaene (ablauf_id, domaene) values
   ('D1.maTeamB2.gruppe', 'terrain'),
   ('D1.maTeamB2.sakraKanal', 'terrain'),
   ('D1.maTeamB2.schwarzesBrett', 'terrain'),
+  ('D1.projekte.planLvGlockeSenden', 'projekte'),
+  ('D1.stammdaten.wochenkontingentSetzen', 'verw'),
   ('D2.anschlaege.aushangVeroeffentlichen', 'projekte'),
   ('D2.anschlaege.erinnern', 'projekte'),
   ('D2.anschlaege.lesebestaetigung', 'projekte'),

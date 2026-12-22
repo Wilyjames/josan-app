@@ -274,10 +274,11 @@ window.PL = (() => {
       bahnhoefe: [...new Set([...A.kette().glieder.filter((g) => g.profil === p).map((g) => g.nr), ...(st ? [...(st.glieder || []), ...(st.glied ? [st.glied] : [])].map(gliedNr).filter(Boolean) : [])])].sort((x, y) => x - y), funktionen: fn, schritte, ablaeufe: [...new Set(schritte.map((s) => s.ablauf))], signale, bedingungen: bed, vertretung: VERTRETUNG[p] || null };
   }
   // où passe un Ablauf : la suite des profils (une fonction sans Abteilung = pas de lieu)
-  function ablaufWeg(a) { return a.schritte.map((s) => { const p = s.p !== undefined ? s.p : abtVon(s.f), ps = s.ps || (p ? [p] : []); return { nr: s.nr, f: s.f, p, ps, teile: s.teile || null, titel: s.titel || null, offen: s.offen || null, ort: p && ORT.has(`prof.${p}`) ? `prof.${p}` : null, frist: s.frist, lohn: p === "lohn" }; }); }
-  const ablaufName = (id) => { const r = roh(`abl.${id}`); return r && r.name ? klarRoh(r.name) : menschlich(id); };
+  function ablaufWeg(a) { return a.schritte.map((s) => { const p = s.p !== undefined ? s.p : abtVon(s.f), ps = s.ps || (p ? [p] : []); return { nr: s.nr, f: s.f, p, ps, teile: s.teile || null, titel: s.titel || null, offen: s.offen || null, ort: s.ort !== undefined ? s.ort : p && ORT.has(`prof.${p}`) ? `prof.${p}` : null, frist: s.frist, lohn: p === "lohn" }; }); }   // T5 TROUS 22.12 : un lieu explicite (pas fait par l'app) ; les Modelle v1 n'en ont pas
+  const spielAbl = (id) => { try { return window.PL_APP && typeof window.PL_APP.spielAblauf === "function" ? window.PL_APP.spielAblauf(id) : null; } catch (e) { return null; } };   // T5 TROUS 22.12 (planspiel:t5_ablaeufe_spiel_1222 ; AUS : null)
+  const ablaufName = (id) => { const r = roh(`abl.${id}`); if (r && r.name) return klarRoh(r.name); const k = spielAbl(id); return k && k.name ? k.name : menschlich(id); };
   const ablaufKurz = (id) => ablaufName(id).replace(/ \((?:Ergänzung zur Kette|Ergänzung)\)$/, "");
-  const ablaufTexte = (id) => klarRoh(fakt(roh(`abl.${id}`), "Schritte") || "").split(" · ").map((x) => x.trim().replace(/^\d+\.\s*/, ""));
+  const ablaufTexte = (id) => { const t = fakt(roh(`abl.${id}`), "Schritte"); const k = t ? null : spielAbl(id); return k ? k.texte : klarRoh(t || "").split(" · ").map((x) => x.trim().replace(/^\d+\.\s*/, "")); };
   const funktionName = (id) => { const r = roh(`fn.${id}`); return r && r.name ? r.name.replace(/^Funktion\s+/, "") : menschlich(id); };
   const signalName = (typ) => (GEN.namen && GEN.namen.signale && GEN.namen.signale[typ]) || WORT.get(typ) || menschlich(typ);
   // le dictionnaire : chaque code → le nom que l'app lui donne (rien n'est inventé ; sans nom dans l'app, le code est écrit en mots)

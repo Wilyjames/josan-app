@@ -71,7 +71,7 @@ async function sitzung(drole, breite, an) {
   await ctx.route("**/*", async (route) => { const r = route.request(); const url = r.url();
     if (url.startsWith(APP)) return route.continue(); if (!url.startsWith(FAKE)) return route.abort();
     offen++; letzte = performance.now(); let a;
-    if (r.method() !== "GET" && r.method() !== "HEAD" && !/\/rpc\/([a-z0-9_]*_lesen|zwilling_verteilung_stempel)$/.test(new URL(url).pathname)) schreiben.push(`${r.method()} ${new URL(url).pathname}${/app_state/.test(url) ? ` ${(String(r.postData()).match(/"key":"([^"]+)"/) || [])[1] || new URL(url).searchParams.get("key") || ""}` : ""}`);   // un RPC « …_lesen » est une lecture ; le tampon de la Verteilung (zwillingRegler/laden.js, toutes les 30 s, toute l'app) aussi
+    if (r.method() !== "GET" && r.method() !== "HEAD" && !/\/rpc\/([a-z0-9_]*_lesen|zwilling_verteilung_stempel)$/.test(new URL(url).pathname) && !(/\/functions\/v1\/admin-accounts$/.test(new URL(url).pathname) && /^\{"action":"list"\}$/.test(String(r.postData())))) schreiben.push(`${r.method()} ${new URL(url).pathname}${/app_state/.test(url) ? ` ${(String(r.postData()).match(/"key":"([^"]+)"/) || [])[1] || new URL(url).searchParams.get("key") || ""}` : ""}`);   // un RPC « …_lesen » est une lecture ; le tampon de la Verteilung (zwillingRegler/laden.js, toutes les 30 s, toute l'app) aussi
     try { a = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
     offen--; letzte = performance.now(); if (a.status >= 400) http4.push(`${a.status} ${r.method()} ${new URL(url).pathname}`);
     return route.fulfill({ status: a.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(a.headers || {}) }, body: a.body }); });
@@ -99,14 +99,14 @@ async function sitzung(drole, breite, an) {
       licht: document.querySelectorAll(".ps1215 svg .o:not(.aus)").length, zustaende: [...document.querySelectorAll(".ps1215 svg text")].map((t) => t.textContent).filter((t) => /^(geprüft|offen|unbekannt|hier beginnt es|hier wirkt es|gibt es weiter)$/.test(t)), pfeile: document.querySelectorAll(".ps1215 svg .bz").length, stand: window.PL.fragen.stand() }; });
     const bild = async (n) => { if (AUS) { fs.mkdirSync(AUS, { recursive: true }); await page.screenshot({ path: path.join(AUS, `${breite}-${n}.png`) }); } };
     const klick = async (sel) => { const k = await page.$(sel); if (!k) return false; await k.evaluate((e) => e.click()); await page.waitForTimeout(2600); return true; };
-    const O = {}, zu = async () => { await page.evaluate(() => window.PL.blatt.schliessen()); await page.waitForTimeout(300); };
+    const O = {}, zu = async () => { await page.evaluate(() => { window.PL_SEITE.innenZu(); window.PL.blatt.schliessen(); }); await page.waitForTimeout(300); };
     await page.waitForFunction(() => { try { return !!window.PL_KARTE_FRAGEN.engagement(window.PL_APP); } catch { return false; } }, null, { timeout: 15000 }).catch(() => {});
     if (!an) { await tippe("g3"); O.g3 = await lies(); await bild("aus-g3"); return { griff: "ok", O, konsole, http4, schreiben }; }
-    const vor = schreiben.length;
-    for (const o of ["g3", "bed.fahrzeug", "prof.einsatzleiter", "org.sinne"]) { O[`tap ${o}`] = await tippe(o); O[o] = await lies(); await bild(o.replace(".", "-")); await zu(); }
+    const vor = schreiben.length, auf = async () => { if (await page.$('.pli-seite [data-kf="klappe"][aria-expanded="false"]')) { await bild("innen-zugeklappt"); await klick('.pli-seite [data-kf="klappe"]'); } };
+    for (const o of ["g3", "bed.fahrzeug", "prof.einsatzleiter", "org.sinne"]) { O[`tap ${o}`] = await tippe(o); await auf(); O[o] = await lies(); await bild(o.replace(".", "-")); await zu(); }
     const bau = await page.evaluate(() => { const E = window.PL_KARTE_FRAGEN.engagement(window.PL_APP), L = window.PL.bauHaeuser ? window.PL.bauHaeuser() : []; const e = E && [...E.engagements].sort((a, b) => b.bedroht.direkt - a.bedroht.direkt)[0]; const b = L.find((x) => e && x.name === e.baustelle) || L[0]; return b ? b.id : null; });
     if (bau) {
-      await page.evaluate((b) => window.PL_SEITE.oeffne(b, "was"), bau); await page.waitForTimeout(2600); O.bau = await lies(); await bild("baustelle");
+      await page.evaluate((b) => window.PL_SEITE.innen(b), bau); await page.waitForTimeout(2600); await auf(); O.bau = await lies(); await bild("baustelle");
       O.schichtDa = await klick('.kf [data-kf="schicht"]'); O.schicht = await lies(); await bild("schicht");
       await klick('.kf [data-kf="warum"]'); O.warum = await lies(); await bild("warum");
       O.schreibenStadt = schreiben.slice(vor).filter((x) => !/\/rpc\//.test(x)); const vorher = await page.evaluate(() => location.pathname); await klick('.kf [data-kf="weg"]'); await ruhig();
@@ -123,6 +123,7 @@ async function sitzung(drole, breite, an) {
         await page.goBack().catch(() => {}); await page.waitForTimeout(3500); await ruhig(); O.josanZurueck = await lies().catch((e) => ({ fehler: String(e) }));
       }
     }
+    if (bau) { O.karteKlick = await klick('.kf [data-kf="karte"]'); O.karte = await lies(); await bild("auf-der-karte"); }
     return { griff: "ok", O, konsole, http4, schreiben: schreiben.slice(vor) };
   } finally { await browser.close(); }
 }
@@ -133,7 +134,7 @@ for (const an of [false, true]) {
   await karte(an);
   const R = await Promise.all((an ? BREITEN : BREITEN.slice(0, 1)).map((b) => sitzung(arg("rolle", "chefin"), b, an).then((r) => [b, r], (e) => [b, { griff: "erreur : " + String(e).slice(0, 300) }])));
   for (const [b, r] of R) {
-    const O = r.O || {}, gut = r.griff === "ok" && !((O.schreibenStadt) || []).some((x) => !/kern:|praesenz|presence|online/.test(x)) && (an ? ["g3", "bed.fahrzeug", "prof.einsatzleiter", "bau"].every((k) => O[k] && O[k].fragen === 5 && !O[k].innen) && O.warum && O.warum.pfeile > 0 && O.zurueck && O.zurueck.gleicherPfad && O.zurueck.id === O.bau.id && O.zurueck.stand.schicht === O.schicht.stand.schicht : !O.g3.text);
+    const O = r.O || {}, gut = r.griff === "ok" && !((O.schreibenStadt) || []).some((x) => !/kern:|praesenz|presence|online/.test(x)) && (an ? ["g3", "bed.fahrzeug", "prof.einsatzleiter", "bau"].every((k) => O[k] && O[k].fragen === 5) && ["g3", "prof.einsatzleiter", "bau", "warum", "zurueck"].every((k) => O[k] && O[k].innen) && O.karte && !O.karte.innen && O.karte.fragen === 5 && O.karte.pfeile > 0 && O.zurueck && O.zurueck.gleicherPfad && O.zurueck.id === O.bau.id && O.zurueck.stand.schicht === O.schicht.stand.schicht : !O.g3.text);
     if (!gut) rot += 1;
     log(`${b} · ${an ? "AN" : "AUS"} : ${gut ? "VERT" : "ROUGE"} · ${r.griff} · écritures hors rpc ${JSON.stringify([...new Set((r.schreiben || []).filter((x) => !/\/rpc\//.test(x)))])} · console ${JSON.stringify(r.konsole)}`); log(JSON.stringify(O, null, 1));
   }

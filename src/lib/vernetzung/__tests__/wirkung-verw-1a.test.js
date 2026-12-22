@@ -69,11 +69,12 @@ describe("V6.verw.1a · ① clés AUS", () => {
 });
 
 describe("V6.verw.1a · ② gestes et plafonds", () => {
-  it("11 gestes (11 pas de la dissection), 8 déclencheurs, chargés seulement sous la clé (+ 8 et 5 de V6.verw.1b, 4 et 3 de V6.verw.1c, 25 et 6 de V6.verw.1d, 6 et 2 de V6.verw.1e, 9 et 3 de V6.verw.2a, 29 et 3 de V6.verw.2b–2c)", async () => {
+  it("11 gestes (11 pas de la dissection), 8 déclencheurs, chargés seulement sous la clé (+ 8 et 5 de V6.verw.1b, 4 et 3 de V6.verw.1c, 25 et 6 de V6.verw.1d, 6 et 2 de V6.verw.1e, 9 et 3 de V6.verw.2a, 29 et 3 de V6.verw.2b–2c, + 1 de V6.verw.4 Nachtrag D1)", async () => {
     karte(ALLE);
     expect(await wirkungLaden()).toEqual(["verw"]);
     expect(VERW_GESTEN.length).toBe(11); expect(VERW_AUSLOESER.length).toBe(8);
-    expect(gestenAlle().length).toBe(180); expect(ausloeserAlle().length).toBe(37);
+    expect(gestenAlle().length).toBe(181); // C2-ROUGES p14 (22.12.2026) : D1 réassemblé (488 gestes) — 180 → 181 (st.d1.wochenkontingentSetzen, plafond 1)
+    expect(ausloeserAlle().length).toBe(37);
     expect(new Set(VERW_GESTEN.map((g) => g.ablauf)).size).toBe(6);
     for (const a of ausloeserAlle()) { expect(a.domaene).toBe("verw"); expect(gesteVon(a.geste)).toBeTruthy(); }
   });

@@ -369,9 +369,8 @@
     PL.innenStart = (domaene, auswahl) => (domaene === "quartiere" ? quartiereAuf(auswahl) : domaene === "zentrale" ? quartiereAuf(null, "zentrale") : false);
     const neuZeichnenSeite = K.neuZeichnen;   // les lectures arrivent après la ville : le bouton suit chaque repeinture
     if (typeof neuZeichnenSeite === "function") K.neuZeichnen = (...x) => { const r = neuZeichnenSeite(...x); try { quartiereKnopf(); } catch (e) { /* ville pas prête */ } return r; };
-    const aufKarte = (id) => !!(PL.fragen && PL.fragen.hat(id));   // KARTE ANTWORTET 22.12 (planspiel:karte_fuenf_fragen_1222) : la fiche et la carte d'abord, l'intérieur par « Innen ansehen » (AUS : faux)
-    K.an("klick", (id, e) => { if (!aufKarte(id) && innenAuf(id)) return; oeffne(id, null, { vonKarte: true }); if (e && e.type === "keydown") requestAnimationFrame(() => { const z = seite.hidden ? null : seite.querySelector(".pl-blatt .pl-zu"); if (z) z.focus(); }); });   // O12 : au clavier, la fiche ouverte reçoit le focus (sinon 59 bâtiments avant elle)
-    K.an("haus", (z) => { if (z.id && !aufKarte(z.id) && innenAuf(z.id)) return; if (z.id) oeffne(z.id, null, { vonKarte: true }); else oeffneZeile(z.zeile, true); });
+    K.an("klick", (id, e) => { if (innenAuf(id)) return; oeffne(id, null, { vonKarte: true }); if (e && e.type === "keydown") requestAnimationFrame(() => { const z = seite.hidden ? null : seite.querySelector(".pl-blatt .pl-zu"); if (z) z.focus(); }); });   // O12 : au clavier, la fiche ouverte reçoit le focus (sinon 59 bâtiments avant elle)
+    K.an("haus", (z) => { if (z.id && innenAuf(z.id)) return; if (z.id) oeffne(z.id, null, { vonKarte: true }); else oeffneZeile(z.zeile, true); });
     K.an("hinein", (id) => { innenAuf(id); });   // INTÉRIEURS 1218 : zoomer au-delà du maximum sur un élément ouvre son univers (AUS : rien)
     K.an("leer", () => { if (S.aktiv()) return; if (offenKarte()) B.schliessen(); });
     document.addEventListener("keydown", (e) => {
@@ -386,7 +385,7 @@
     // ---------- départ ----------
     kopfMalen(); fragenMalen(); markenSetzen(); seiteZeigen(true);
     if (!merkLesen().start) { startEl.hidden = false; startEl.innerHTML = `<button class="pl-zu" data-zu="1" aria-label="Schließen">×</button><span class="pl-start-k"><i>${K.bild("stadt", 14)}</i>Planspiel · So geht's</span><b>Dein Betrieb als Stadt</b><p>Tippe ein Gebäude an: die Stadt zeigt seine Verbindungen, und daneben steht, was dort passiert und was du einstellen kannst.</p><div><button class="pl-kn haupt" data-spiel="tour">${K.bild("spiel", 15)} Rundgang</button><button class="pl-kn" data-spiel="kreis">${K.bild("regler", 15)} Der Regelkreis</button></div>`; }
-    window.PL_SEITE = { frage, oeffne, oeffneZeile, innen: (id) => innenAuf(id), bezuegeVon, dauerStart, fragenMalen, einsatz: () => einsatz(), ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
+    window.PL_SEITE = { frage, oeffne, oeffneZeile, innen: (id) => innenAuf(id), innenZu: () => innenZu(null), bezuegeVon, dauerStart, fragenMalen, einsatz: () => einsatz(), ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
     window.PL_BEREIT = true;
   } catch (e) { console.error(e); app.textContent = `Fehler: ${e.message}`; }
 })();

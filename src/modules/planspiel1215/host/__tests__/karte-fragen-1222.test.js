@@ -3,6 +3,9 @@
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
 import fs from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { InnenSchicht } from "../innenSchicht.jsx";
 import { lesenEngagement1221 } from "../../lesen/engagement1221.js";
 import { karteFragen, schichtFragen, ablaeufeBei, montagVon, std, ursachenKette, FRAGEN, NG } from "../../lesen/karteFragen1222.js";
 import { karteEngagement, engagementVon, karteFragenAn, karteFragenPosen, karteWeg, KARTE_FRAGEN_SCHALTER } from "../karteFragen1222.js";
@@ -132,5 +135,18 @@ describe("la porte et le chemin", () => {
     const lies = (p) => fs.readFileSync(new URL(p, import.meta.url), "utf8");
     expect(lies("../planspiel.gen.js")).toMatch(/PL_KARTE_FRAGEN/); expect(lies("../spaet.js").replace(/ \/\/.*$/gm, "")).toMatch(/import "\.\/karteFragen1222\.js";/);   // du code, pas un commentaire
     for (const p of ["../karteFragen1222.js", "../../lesen/karteFragen1222.js", "../../../../../docs/planspiel-1215/plan/p9-fragen.js"]) expect(lies(p)).not.toMatch(/supabase|\.rpc\(|upsert|localStorage|sessionStorage|<select/);
+  });
+});
+
+describe("dans le bâtiment : la fiche est à droite, l'entrée reste celle d'hier", () => {
+  const html = (p) => renderToStaticMarkup(createElement(InnenSchicht, { start: "g3", lesen: async () => null, ansichtLaden: async () => null, ...p })).replace(/<style>.*?<\/style>/s, "");
+  it("sans fiche (clé AUS) : la couche d'hier, aucune place ; avec : le bâtiment d'abord, la fiche ensuite", () => {
+    expect(html({})).not.toMatch(/pli-mitte|pli-seite/); expect(html({ seite: null })).toBe(html({}));
+    const m = html({ seite: () => {} }); expect(m).toMatch(/<div class="pli-mitte"><div class="pli-rumpf">.*<\/div><aside class="pli-seite" aria-label="Fünf Fragen"><\/aside><\/div>/s);
+    expect(m.replace('<div class="pli-mitte">', "").replace('<aside class="pli-seite" aria-label="Fünf Fragen"></aside></div>', "")).toBe(html({}));
+  });
+  it("toucher un lieu entre toujours dans son intérieur : p6-seite ne détourne aucun clic", () => {
+    const p6 = fs.readFileSync(new URL("../../../../../docs/planspiel-1215/plan/p6-seite.js", import.meta.url), "utf8");
+    expect(p6).toContain('K.an("klick", (id, e) => { if (innenAuf(id)) return;'); expect(p6).not.toMatch(/aufKarte|PL\.fragen\.hat/);
   });
 });

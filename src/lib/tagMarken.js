@@ -38,7 +38,7 @@ export function markenNormalisieren(roh) {
   if (oui(roh.ohneFahrzeug)) m.ohneFahrzeug = true;
   const kv = roh.kopiertVon;
   if (Number.isInteger(kv) && kv >= 0 && kv <= 6) m.kopiertVon = kv;
-  else if (typeof kv === "string" && /^[^:]{1,40}:[0-6]$/.test(kv.trim())) m.kopiertVon = kv.trim();
+  else if (typeof kv === "string" && /^[^:]{1,40}:[0-6]$/.test(kv.trim())) m.kopiertVon = kv.trim(); if (typeof roh.ursprungSid === "string" && /^s[01]-[a-z0-9-]{1,60}$/.test(roh.ursprungSid)) m.ursprungSid = roh.ursprungSid;   // fix:plan_kopie_ursprung_1222 (concept 5.4) : le sid de la Schicht d'origine d'une copie de Kasten ou de semaine
   return Object.keys(m).length ? m : null;
 }
 

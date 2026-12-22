@@ -4,11 +4,11 @@
 `src/modules/planspiel1215/host/karteFragen1222.js` (`karteFragenAn`), par la porte `window.PL_KARTE_FRAGEN` que lit la ville
 (`docs/planspiel-1215/plan/p9-fragen.js`, dans `host/planspiel.gen.js`).
 
-**Base** : prod h90 5f2a75edf24.
+**Base** : h92 d08c175f8e6.
 
 **Retour / Rückweg** : « aus » ou absente → la ville d'hier : un clic sur un lieu ouvre son intérieur ou sa fiche d'hier, aucun
 style posé, aucune navigation. Retrait complet : supprimer `plan/p9-fragen.js`, `host/karteFragen1222.js`,
-`lesen/karteFragen1222.js`, le banc, cette fiche, l'import ajouté à la ligne 7 de `host/spaet.js` et `aufKarte` dans `plan/p6-seite.js`,
+`lesen/karteFragen1222.js`, le banc, cette fiche, l'import ajouté à la ligne 7 de `host/spaet.js` , `innenZu` de `PL_SEITE` dans `plan/p6-seite.js`, `seite` dans `host/innenSchicht.jsx` et `fragenSeite` dans `host/innenMotor.jsx`,
 puis régénérer `host/planspiel.gen.js`.
 
 **Sources** : le Leitstand et le Wochenplan déjà lus par la ville, aucune lecture neuve. Les Schichten : toute la semaine en cours,
@@ -19,15 +19,16 @@ jours à venir compris. Les 7 maillons : ceux du Leitstand, qui ne mesure que le
 
 ## Ce que fait la clé AN
 
-1. **Toucher un lieu** (Bahnhof, Bedingung, bâtiment, Baustelle) ouvre sa fiche à côté de la carte. En tête, cinq réponses —
+1. **Toucher un lieu** (Bahnhof, Bedingung, bâtiment, Baustelle) **entre dans son bâtiment**, comme avant (décision COORD2 du 22.12, précision du
+   Chef de 09:08Z) ; sa fiche est à droite, dans le bâtiment (téléphone : en bas, repliée, elle s'ouvre d'un geste). Cinq réponses —
    « Was ist geplant? », « Was ist getan? », « Welche Beweise gibt es? », « Was fehlt? », « Was bringt es weiter? » — puis
-   Ursache, Zuständig, Frist, Stunden im Spiel. L'intérieur reste à un geste : « Innen ansehen ».
-2. **La carte** allume ensemble le lieu, ses maillons, ses profils et ses conditions ; l'état des conditions arrive une par une
+   Ursache, Zuständig, Frist, Stunden im Spiel. Un lieu sans intérieur : la même fiche, sur la carte.
+2. « **Auf der Karte zeigen** » ramène à la ville, sur la même fiche : la carte allume ensemble le lieu, ses maillons, ses profils et ses conditions ; l'état des conditions arrive une par une
    (d'un coup si l'appareil demande moins de mouvement). Toucher une **Schicht** de la liste allume les siens.
 3. **Les 6 gestes** : l'état du Zwilling et les Abläufe en route ; la Wirkung (heures rendues) ; les Schichten rangées par heures
    en jeu ; « Warum? » (la chaîne des causes, tracée sur la carte et écrite) ; « Und wenn? » (ouvre l'onglet existant) ; « Faden ».
 4. **Le geste principal** ouvre le vrai écran par l'adresse de la maison, réglé sur la semaine et, pour une Schicht, sur son
-   Kasten. Le Retour du navigateur rouvre le Planspiel sur la même fiche, avec la même Schicht choisie.
+   Kasten. Le Retour du navigateur rouvre le Planspiel dans le même bâtiment, sur la même fiche, avec la même Schicht choisie.
 
 ## Limites dites à l'écran ou ici
 

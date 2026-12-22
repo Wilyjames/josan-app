@@ -27,7 +27,7 @@
 //  statistique, Teamleiter, Projektmanager n'y sont pas). La liste vit dans
 //  `logic.js#CHAT_ABTEILUNGEN`, une seule autorité pour les deux bouts.
 // ============================================================
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect } from "react"; import { jahrStelle } from "../../../lib/dates.js";   // fix:datum_jjjj_1222 (AUS : « 2-digit », hier)
 import { tt, activeLocale } from "../../../i18n.js";
 import { useAbteilungPosteingang } from "../hooks.js"; import { auditQuellen, leerText, dossierAudit3An, NICHT_GELESEN } from "../../../lib/dossierAudit3_1219.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { useQueryClient } from "@tanstack/react-query";   // fix:dossier_audit_3_1219
 import { chatRepository } from "../repository.js";
@@ -43,7 +43,7 @@ function fmtWann(ts) {
   const gleicherTag = d.toDateString() === heute.toDateString();
   return gleicherTag
     ? d.toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" })
-    : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" });
+    : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: jahrStelle() });
 }
 
 export default function DispoPosteingang({ data = null, drole = null, michId = null, michName = "", schreibRechte = null, toast = null, nurLesen = false, onFaden = null }) {

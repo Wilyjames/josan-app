@@ -32,6 +32,13 @@ export function stadtMarken(r, art, projekte = null) {
   if (art === "person") karte["prof.teamleiter"] = alle;
   if (art === "fahrzeug") karte["prof.fuhrpark"] = alle;
   const P = liste(projekte);
+  if (art === "baustelle") {   // T7 planspiel:baustelle_weg_1222 : la Baustelle qui tombe, et l'effet ailleurs — en mots
+    karte["prof.einsatzleiter"] = z.length ? ["Probe: Lücken werden deckbar", "ok"] : liste(r.nochOffen).length ? ["Probe: Lücken bleiben offen", "rot"] : ["Probe: Leute werden frei", "gold"];
+    ["A", "B", "C"].forEach((b, i) => { const p = P[i]; if (!p || !p.name) return;
+      if (p.name === r.name) karte[`bs.${b}`] = ["Probe: Baustelle fällt weg", "rot"];
+      else if (z.some((x) => x.wo === p.name)) karte[`bs.${b}`] = ["Probe: wird deckbar", "ok"]; });
+    return { karte, orte: Object.keys(karte) };
+  }
   ["A", "B", "C"].forEach((b, i) => {
     const p = P[i]; if (!p || !p.name) return;
     const hier = z.filter((x) => x.wo === p.name);

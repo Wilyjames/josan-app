@@ -4,7 +4,8 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
-import K from "../../ablaeufeKatalog1217.gen.json";
+import { katalog1217Roh as d1Katalog } from "../../katalogD1Schalter1222.js";
+const K = d1Katalog();   // fix:planspiel_katalog_d1_1222 (C2-ROUGES p14) : le catalogue que la ville lit — clé absente = celui de la prod, à l'octet
 import K1216 from "../../ablaeufeV2_1216.gen.json";
 import { lesenInnenAblauf, ablaufInnen, ablaufInnenId, darfAblauf, ABLAUF_INNEN_SCHALTER, TRAEGER_TEXT } from "../ablauf.js";
 import { quellen, HEUTE, PLAN, ABW } from "../ansicht/__tests__/_zentrale-demo.js";
