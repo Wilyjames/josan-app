@@ -46,6 +46,18 @@ describe("l'état réel est conforme au contrat", () => {
       for (const n of ["projekte", "schichten", "organisation"]) expect(s.summe[n].gruende.map((g) => g.text)).not.toContain("nicht zuordenbar");
     });
   }
+  it("la plage de jours est écrite, et c'est celle du Leitstand", async () => {
+    const M = await lade(PROD), bau = (heute, zeitraum) => M.standBauen({ daten: daten(), faelle: FAELLE, heute, jetzt: JETZT, zeitraum }).fenster;
+    expect(bau(HEUTE)).toMatchObject({ bis: "2026-12-10", text: "bis gestern" });
+    expect(bau("2026-12-07")).toMatchObject({ montag: "2026-11-30", text: "ganze Woche" });   // le lundi, le Leitstand ouvre la semaine passée
+    expect(bau("2026-12-07", "woche").text).toBe("noch kein Tag abgeschlossen");
+    expect(bau(HEUTE, "vorwoche").text).toBe("ganze Woche");
+    expect(bau(HEUTE, "naechste").text).toBe("ganze Woche, Vorschau");
+    const A = await lade(ALT);
+    expect(A.standBauen({ daten: daten(), faelle: FAELLE, heute: HEUTE, jetzt: JETZT }).fenster).toMatchObject({ bis: HEUTE, text: "bis heute" });
+    expect(M.fensterText({ montag: "2026-12-07", bis: "2026-12-09" }, HEUTE)).toBe("bis 09.12.2026");
+    expect(M.fensterText(null)).toBe(null);
+  });
   it("rien de lu : tout est « nicht gelesen », aucun zéro", async () => {
     const M = await lade(PROD); const s = M.standBauen({ daten: null });
     expect(M.standPruefen(s)).toEqual([]);
