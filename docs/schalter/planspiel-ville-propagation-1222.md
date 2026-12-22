@@ -15,11 +15,13 @@
 - **« Was läuft? »** : les incidents ouverts, en tête (tout le contenu d'avant reste dessous). Toucher un incident allume ses traits et ouvre son dossier : qui est touché, les Schichten, si un Ersatz est possible, ce qui est à contrôler, quand c'est fini.
 - **Tous les chemins** : les 17 événements du code, chacun montrable sur la carte même sans cas ouvert.
 - **Ce qui se règle** : « Erledigt: … » quand la cause a disparu de la lecture ; si d'autres causes du même dossier restent, elles sont nommées (« noch offen: … »).
-- **Les ponts** : l'étiquette d'une condition dit « 2 Vorfälle offen » au lieu de « in Ordnung » quand un incident y est ouvert.
+- **Les ponts** : l'étiquette d'une condition dit « 2 Vorfälle offen » au lieu de « in Ordnung » ou « frei » quand un incident y est ouvert.
 - **Les 10 chaînes de l'app** (`src/lib/ketten`, ligne 5.6) : leur trajet numéroté d'un porteur au suivant ; celles qui courent, avec l'étape en attente et qui elle attend ; quand une étape est faite, le trait part vers le suivant (« Kette geht weiter »). Les suites à fonctions (`funktion_folge`) restent à leur place dans « Was läuft? ».
 - **La fiche d'un bâtiment** touché montre ce qui y arrive en ce moment.
 
 Traits : jaune = le profil qui handelt ; bleu = informé ; bleu pâle = a quelque chose à contrôler dans son module ; rouge = une autre cause du même dossier.
+
+- **La ville reprend son dessin** : les traits de « Mein Platz », d'une question ou d'une fiche reviennent quand le fait n'est plus montré.
 
 ## Limites dites
 - Seule la semaine en cours est calculée (celle du moteur). Aucun motif d'absence, aucun nom de personne. Le Lohn n'est jamais tracé.
