@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — P4 dates TT.MM.JJJJ : code + banc (12/12 UTC et Berlin) faits, fiche et preuves en cours — 22.12.2026 ~05:45Z
+en cours — P4 commitée et poussée (c2/css-ressourcen-p4-1222 @8397b6daec8) ; build, captures AN/AUS et voisins (431 fichiers) en cours ; P5 (majuscules) relevée — 22.12.2026 ~06:15Z
 
 ## 1b. MISSION 2 (COORD2, 22.12 05:19Z, texte complet)
 « bravo, P3 entre dans h90 (h89 a déjà P2) et j'allume les 3 clés. Suite de ta mission, sur base h88 dbfa2a166c :
@@ -37,14 +37,16 @@ p6 (emoji), p7… (app MA).
   L'app MA (Tank, Unterkunft MA) a son propre design premium : hors paquet, signalé.
 
 ## 4. EN CE MOMENT
-- P4 : worktree /home/user/josan-app, branche locale c2/css-ressourcen-p4-1222 (depuis h88 dbfa2a166c2), NON commitée.
-  Clé fix:datum_jjjj_1222 (AUS) dans src/lib/dates.js : dateLabel() et la fin de weekLabel() en TT.MM.JJJJ quand AN ; export
-  jahrStelle() ("numeric"/"2-digit") utilisé par DokumentFiche, DatencenterView (×2), DokumentWaehler, DispoPosteingang.
-  weekTagFor() (clé de semaine STOCKÉE) inchangé. Banc src/lib/__tests__/datum-jjjj-1222.test.js 12/12.
-  Source des dates « Mo 21.12.26 » de Material : legacy/App.jsx dayLabels() → dateLabel() (lib/dates.js), donc partout dans l'app.
+- P4 : c2/css-ressourcen-p4-1222 @8397b6daec8 (poussée, base h88). Clé fix:datum_jjjj_1222 : dateLabel() en TT.MM.JJJJ ;
+  jahrStelle() dans Datencenter (3) et Dispo-Posteingang. EXCEPTION mesurée : weekLabel (sélecteur de semaine) inchangé, car
+  coupé à 390 (« 27.12.20… ») avec l'année longue. Arrière-plan : build $S/dist-p4, captures $S/d-an / $S/d-aus (material, fuel,
+  unterkunft, plan, datencenter ; 390/1280), puis voisins $S/voisins-p4.txt (431 fichiers) → $S/v-p4-*.json.
+- P5 relevé : titres en MAJUSCULES des 3 modules (≈ 55 chaînes, presque toutes via tt() ou ttSatz() ; LeitstandBelege PHASEN_UI
+  et LeitstandZuordnung Section() passent aussi par tt()). Plan : table explicite MAJUSCULES → casse normale, appliquée dans
+  tt()/ttSatz() (src/i18n.js) derrière une clé AUS ; EXCLURE « LÖSCHEN », « ZURÜCKSETZEN » (mots à recopier pour confirmer).
 
 ## 5. PROCHAINES ÉTAPES
-1. P4 dates Material TT.MM.JJJJ. 2. P5 majuscules. 3. P6 emoji. 4. P7+ app MA écran par écran.
+1. P4 : voisins → lot_fini → PRÊT → message. 2. P5 majuscules (branche p5 depuis h88). 3. P6 emoji. 4. P7+ app MA écran par écran.
 
 ## 6. RESTE (signalé, hors CSS, non fait)
 - Titres en MAJUSCULES écrits dans le texte des modules (« ANFRAGEN — FREIGABE », « MATERIAL-POSTFACH », « GEMELDETE PROBLEME »…).
