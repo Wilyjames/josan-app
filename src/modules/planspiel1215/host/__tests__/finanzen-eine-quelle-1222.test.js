@@ -34,7 +34,8 @@ describe("Finanzen : une seule source", () => {
   it("la somme du module dit ce qu'elle ne compte pas ; une perte n'est pas un « Gewinn »", () => {
     const b = { titel: "x", zahlen: [{ n: "−9 €", text: "Gewinn gemessen", ton: "rot" }, { n: 1, text: "Prognose im Minus" }] }, z = (baustelle, mehr) => ({ baustelle, erloes: 5, ...mehr });
     const w = (zeilen) => ergebnisWort(b, { zeilen, heute: "2026-12-22" }).zahlen;
-    expect(w([z("A"), z("B", { lohnkostenFehlen: true }), z("C", { erloes: 0 }), z("—")])).toEqual([{ n: "−9 €", text: "Ergebnis 2026, nur 1 von 3 Baustellen vollständig", ton: "rot" }, b.zahlen[1]]);
-    expect(w([z("A")])[0].text).toBe("Ergebnis 2026"); expect(w([z("C", { erloes: 0 })])[0]).toMatchObject({ n: "–", text: "Ergebnis 2026: nicht berechenbar" });
+    expect(w([z("A"), z("B", { lohnkostenFehlen: true }), z("C", { erloes: 0 }), z("—")])).toEqual([{ n: "−9 €", text: "Ergebnis (1 von 3)", ton: "rot" }, b.zahlen[1]]);
+    expect(ergebnisWort(b, { zeilen: [z("A"), z("C", { erloes: 0 })], heute: "2026-12-22" }).sub).toContain("nur 1 von 2 Baustellen gezählt");
+    expect(w([z("A")])[0].text).toBe("Ergebnis 2026"); expect(w([z("C", { erloes: 0 })])[0]).toMatchObject({ n: "–", text: "Ergebnis unbekannt" });
   });
 });

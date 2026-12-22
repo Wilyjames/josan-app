@@ -150,10 +150,12 @@ async function ergebnisLesen({ basis, heute }) {
   return lauf;
 }
 const einsaetzeVon = (geld) => ((geld && geld.all) || []).map((e) => ({ baustelle: e.baustelle, datum: e.date instanceof Date ? isoDay(e.date) : String(e.date || "").slice(0, 10), zaehlt: !(e.wirk && e.wirk.zaehlt === false) }));
-/** Une somme qui ne compte pas toutes les Baustellen le dit, et une perte ne s'appelle pas « Gewinn ». */
+/** Une somme qui ne compte pas toutes les Baustellen le dit, et une perte ne s'appelle pas « Gewinn ». Le mot est court (la façade coupe), la phrase est dans `sub`. */
 export function ergebnisWort(b, { zeilen = [], heute = "" } = {}) {
-  const da = zeilen.filter((z) => z && z.baustelle && z.baustelle !== "—"), n = da.filter((z) => !z.lohnkostenFehlen && +z.erloes > 0).length, teil = n < da.length ? `, nur ${n} von ${da.length} Baustellen vollständig` : "";
-  return { ...b, zahlen: (b.zahlen || []).map((z) => (z.text !== "Gewinn gemessen" ? z : n ? { ...z, text: `Ergebnis ${heute.slice(0, 4)}${teil}` } : { n: "–", text: `Ergebnis ${heute.slice(0, 4)}: nicht berechenbar`, ton: "info" })) };
+  const da = zeilen.filter((z) => z && z.baustelle && z.baustelle !== "—"), n = da.filter((z) => !z.lohnkostenFehlen && +z.erloes > 0).length, m = da.length, jahr = heute.slice(0, 4);
+  if (!(b.zahlen || []).some((z) => z.text === "Gewinn gemessen")) return b;
+  const satz = !n ? `Ergebnis ${jahr}: nicht berechenbar.` : n < m ? `Ergebnis ${jahr}: nur ${n} von ${m} Baustellen gezählt, bei den anderen fehlen Rechnung oder Kosten.` : `Ergebnis ${jahr}: alle Baustellen gezählt.`;
+  return { ...b, sub: [satz, b.sub].filter(Boolean).join(" "), zahlen: b.zahlen.map((z) => (z.text !== "Gewinn gemessen" ? z : n ? { ...z, text: n < m ? `Ergebnis (${n} von ${m})` : `Ergebnis ${jahr}` } : { n: "–", text: "Ergebnis unbekannt", ton: "info" })) };
 }
 const statistik = (art) => async (k) => {
   const r = await ergebnisLesen(k);
