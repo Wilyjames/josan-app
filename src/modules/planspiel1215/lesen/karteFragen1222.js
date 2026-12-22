@@ -7,6 +7,8 @@
 //  (lesen/engagement1221.js), le compte ouvert d'une Bedingung (miroir A5), les Abläufe en route (« Was läuft? »).
 //  Ce qui n'est pas lu dit « nicht gelesen » ; jamais un 0 à la place, jamais un nom de personne, jamais un montant.
 // ============================================================
+import { URSACHE_WORT } from "./engagement1221.js";
+
 export const NG = "nicht gelesen";
 export const FRAGEN = Object.freeze(["Was ist geplant?", "Was ist getan?", "Welche Beweise gibt es?", "Was fehlt?", "Was bringt es weiter?"]);
 
@@ -36,14 +38,24 @@ const TON = Object.freeze({ "geprüft": "ok", offen: "rot", unbekannt: "kommt" }
 /** La cause d'une perte → le maillon où elle naît et le profil qui la lève. */
 const URSACHE = Object.freeze({ unbesetzt: { glied: 2, profil: "einsatzleiter", wer: "Einsatzleitung" }, unbestaetigt: { glied: 3, profil: "einsatzleiter", wer: "Einsatzleitung" }, nicht_durchgefuehrt: { glied: 4, profil: "einsatzleiter", wer: "Einsatzleitung" } });
 
+/**
+ * Les heures en jeu d'une Schicht, NETTES (la pause n'est pas comptée), comme la Schicht et le Leitstand les comptent : chaque
+ * poste menacé une fois ; par cause, les postes de cette cause. L'équipe compte entière : une seule cause levée rend tout.
+ */
+export function imSpiel(e) {
+  const P = liste(e && e.posten), std1 = (L) => R1(L.reduce((s, p) => s + (zahl(p.stunden) || 0), 0));
+  const je = { unbesetzt: P.filter((p) => !p.besetzt), unbestaetigt: P.filter((p) => p.besetzt && !p.bestaetigt), nicht_durchgefuehrt: P.filter((p) => p.durchgefuehrt === false) };
+  const ursachen = Object.entries(je).filter(([, L]) => L.length).map(([art, L]) => ({ art, wort: URSACHE_WORT[art], stunden: std1(L) }));
+  return { direkt: std1(P.filter((p) => !p.besetzt || !p.bestaetigt || p.durchgefuehrt === false)), ursachen, nachEiner: ursachen.length === 1 ? std1(P) : 0, nachAllen: ursachen.length ? std1(P) : 0 };
+}
 /** Les Schichten (Einsatzzusagen), la plus grande perte d'heures d'abord ; à égalité, la plus proche. */
-export const nachStunden = (engs) => [...liste(engs)].sort((a, b) => (b.bedroht.direkt - a.bedroht.direkt) || (a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : 0));
+export const nachStunden = (engs) => liste(engs).map((e) => ({ ...e, spiel: imSpiel(e) })).sort((a, b) => (b.spiel.direkt - a.spiel.direkt) || (a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : 0));
 const summe = (L, f) => R1(L.reduce((s, x) => s + (zahl(f(x)) || 0), 0));
 
 /** Les causes de plusieurs Schichten, additionnées et rangées par heures : [{ art, wort, stunden, schichten, glied, wer, profil }]. */
 export function ursachenAus(engs) {
   const m = new Map();
-  for (const e of liste(engs)) for (const u of liste(e.bedroht && e.bedroht.ursachen)) {
+  for (const e of liste(engs)) for (const u of imSpiel(e).ursachen) {
     const x = m.get(u.art) || { art: u.art, wort: u.wort, stunden: 0, schichten: 0, ...(URSACHE[u.art] || { glied: null, profil: null, wer: null }) };
     x.stunden = R1(x.stunden + (zahl(u.stunden) || 0)); x.schichten += 1; m.set(u.art, x);
   }
@@ -64,16 +76,16 @@ const fristVon = (e) => (!e ? "keine offene Frist" : e.vorbei ? `überfällig se
 
 /** Ce que dit un groupe de Schichten : prévu, fait, preuves, manque, causes, délai, heures. */
 function ausSchichten(engs) {
-  const L = nachStunden(engs), P = L.flatMap((e) => liste(e.posten)), offen = L.filter((e) => e.bedroht.direkt > 0);
+  const L = nachStunden(engs), P = L.flatMap((e) => liste(e.posten)), offen = L.filter((e) => imSpiel(e).direkt > 0);
   const getan = P.filter((p) => p.durchgefuehrt === true).length, ln = P.filter((p) => p.ln === true).length;
-  const std0 = summe(L, (e) => e.bedroht.direkt), erste = [...offen].sort((a, b) => (a.iso < b.iso ? -1 : 1))[0] || null, U = ursachenAus(L);
+  const std0 = summe(L, (e) => imSpiel(e).direkt), erste = [...offen].sort((a, b) => (a.iso < b.iso ? -1 : 1))[0] || null, U = ursachenAus(L);
   return { L, offen, U, std0, frist: fristVon(erste),
     geplant: `${mehr(L.length, "Schicht", "Schichten")} · ${mehr(P.length, "Funktion", "Funktionen")} · ${std(summe(L, (e) => e.teamStd))}`,
     getan: getan ? `${getan} von ${mehr(P.length, "Funktion", "Funktionen")} durchgeführt` : L.some((e) => e.vorbei) ? "Durchführung: noch kein Befund" : "Durchführung: noch nicht fällig",
     beweis: ln ? `${ln} von ${mehr(P.length, "Funktion", "Funktionen")} mit Leistungsnachweis` : L.some((e) => e.vorbei) ? `Leistungsnachweis: ${NG}` : "Leistungsnachweis: noch nicht fällig",
     fehlt: U.length ? U.map((u) => `${u.wort}: ${std(u.stunden)}`).join(" · ") : "Im Wochenplan fehlt nichts." };
 }
-const wirkungVon = (L) => { const o = L.filter((e) => e.bedroht.direkt > 0); if (!o.length) return "Keine Stunde ist bedroht."; return `${std(summe(o, (e) => e.bedroht.nachEiner))} zurück, wenn je Schicht nur eine Ursache gelöst wird · ${std(summe(o, (e) => e.bedroht.nachAllen))}, wenn alle gelöst sind.`; };
+const wirkungVon = (L) => { const o = L.filter((e) => imSpiel(e).direkt > 0); if (!o.length) return "Keine Stunde ist bedroht."; return `${std(summe(o, (e) => imSpiel(e).nachEiner))} zurück, wenn je Schicht nur eine Ursache gelöst wird · ${std(summe(o, (e) => imSpiel(e).nachAllen))}, wenn alle gelöst sind.`; };
 const kasten = (e) => (e && e.block != null && Number.isInteger(Number(e.block)) ? { art: "kasten", bi: Number(e.block) } : null);
 const planWeg = (e) => ({ view: "plan", text: "Diese Schicht im Wochenplan öffnen", montag: montagVon(e.iso), objekt: kasten(e) });
 const antworten = (a) => FRAGEN.map((frage, i) => ({ frage, antwort: a[i] || NG }));
@@ -97,7 +109,7 @@ function bahnhof(ort, q) {
     ursache: NG, zustaendig: "Lohnbüro (nur Status)", frist: g && g.frist ? `fällig ab ${g.frist}` : "keine offene Frist", stunden: g && g.wert != null ? std(g.ueberfaellig) : NG, wirkung: "Lohn wird hier nie durchgespielt.", bedingungen: [], kette: [], pfeile: [], schichten: [], weg: null };
   if (!g || g.wert == null) return leerAntwort(ort, g && g.wer, g && g.satz, ort.nr);
   const alle = liste(q.engagement.ketteEngagements || q.engagement.engagements), art = { 2: ["unbesetzt"], 3: ["unbesetzt", "unbestaetigt"], 4: ["nicht_durchgefuehrt"] }[ort.nr] || [];
-  const hier = alle.filter((e) => liste(e.bedroht.ursachen).some((u) => art.includes(u.art))), U = ursachenAus(hier).filter((u) => art.includes(u.art)), top = U[0] || null;
+  const hier = alle.filter((e) => imSpiel(e).ursachen.some((u) => art.includes(u.art))), U = ursachenAus(hier).filter((u) => art.includes(u.art)), top = U[0] || null;
   const spiel = R1((zahl(g.ueberfaellig) || 0) + (zahl(g.offen) || 0)), kette = top ? ursachenKette(top, ort.nr) : ort.nr > 1 && spiel > 0 ? [`g${ort.nr - 1 === 6 ? 5 : ort.nr - 1}`, `g${ort.nr}`] : [];
   const e0 = ECRAN_GLIED[ort.nr], S = nachStunden(hier), basis = g.nenner != null && ort.nr > 1 ? `${std(g.nenner)} sollen hier ankommen` : `${std(g.wert)} im Plan`;
   const weg = ort.nr === 2 && S[0] ? { ...planWeg(S[0]), text: "Dringendste Schicht im Wochenplan öffnen" } : e0 ? { view: e0[0], text: e0[1], montag: alle[0] ? montagVon(alle[0].iso) : null, objekt: null } : null;

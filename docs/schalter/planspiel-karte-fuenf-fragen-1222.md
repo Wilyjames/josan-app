@@ -35,7 +35,7 @@ jours à venir compris. Les 7 maillons : ceux du Leitstand, qui ne mesure que le
 - Un Ablauf en route n'est pas rattaché à une Schicht dans les données : la fiche montre ceux des profils allumés.
 - Bestätigungen, Durchführung et LN s'ouvrent sur la semaine, pas sur la ligne ; les écrans sans semaine s'ouvrent simplement.
 - Les organes du Zwilling n'ont pas de mesure propre : ils disent « nicht gelesen ».
-- Les heures d'une cause sont celles de la plage du poste (pause comprise) ; celles des maillons viennent du Leitstand (nettes) : 8 et 7,5 peuvent se côtoyer.
+- Toutes les heures sont nettes (sans la pause), comme dans le Leitstand.
 - Lohn : statut seulement, aucun geste. Aucun nom de personne, aucun montant. **Rien n'est écrit.**
 
 **Empfehlung: an**

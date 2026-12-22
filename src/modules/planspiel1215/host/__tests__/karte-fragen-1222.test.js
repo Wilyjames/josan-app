@@ -89,7 +89,7 @@ describe("toute la semaine en cours, pas seulement les jours clos", () => {
     const r = karteEngagement(D, HEUTE, o({ montag: "2026-12-14", bis: "2026-12-15" }));
     expect(r.engagements.map((x) => x.iso)).toEqual(["2026-12-14", "2026-12-18"]); expect(r.ketteEngagements.map((x) => x.iso)).toEqual(["2026-12-14"]);
     expect(r).toMatchObject({ kw: "KW 51", kettenKw: "KW 51" }); expect(JSON.stringify(r)).not.toMatch(/Muster/);
-    expect(karteFragen(NORD, { engagement: r })).toMatchObject({ frist: "vor Beginn am 18.12.2026", ursache: "nicht bestätigt (8 Std.)" });
+    expect(karteFragen(NORD, { engagement: r })).toMatchObject({ frist: "vor Beginn am 18.12.2026", ursache: "nicht bestätigt (7,5 Std.)", stunden: "7,5 Std.", wirkung: "7,5 Std. zurück, wenn je Schicht nur eine Ursache gelöst wird · 7,5 Std., wenn alle gelöst sind." });   // net : les mêmes heures partout
   });
   it("le lundi, le Leitstand montre la semaine close : la carte montre la semaine qui commence", () => {
     const r = karteEngagement(D, "2026-12-14", o({ montag: "2026-12-07", bis: "2026-12-13" }));
