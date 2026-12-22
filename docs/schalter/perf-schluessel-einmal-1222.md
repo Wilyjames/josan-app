@@ -26,6 +26,10 @@ Mesure (PGlite, monde inventé, clés de prod et P6–P8 AN, Chefin, 16 paires a
 | `netz_eskalation_lesen` | 208 → 152 ms | 180 → 143 ms |
 | `netz_zwilling_verlauf(28)` | 1007 → 905 ms | 768 → 643 ms |
 
+**À la forme de la prod** (relevé COORD2, 22.12 : journal presque vide, 53 Abläufe, 17 fonctions, `read_from` 29,7 Ko), P6 à P9 ensemble,
+tout AUS → tout AN, Berlin, médianes de 7 : `netz_zwilling_verlauf(28)` **1 574 → 415 ms** ; `netz_eskalation_lesen` 220 → 147 ms ;
+`zwilling_selbststaendigkeit_lesen` 89 → 36 ms ; `zwilling_autonomie_einheitlich` 138 → 60 ms. Mêmes sorties.
+
 En prod : nicht gemessen.
 
 Allumer : `read_from["perf:schluessel_einmal_1222"] = "an"` (après la migration). Retour : « aus » (effet immédiat) ; inverse SQL
