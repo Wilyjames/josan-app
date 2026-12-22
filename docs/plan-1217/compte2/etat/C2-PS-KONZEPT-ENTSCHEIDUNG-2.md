@@ -1,4 +1,4 @@
-# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 04:16Z
+# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 04:25Z
 
 ## 1 · Identité et mission
 Fenêtre fille de COORD2 (compte 2). Remise compte2/REMISE-PS-KONZEPT-ENTSCHEIDUNG.md : P3 = concept ch. 15 (apprentissage,
@@ -6,7 +6,7 @@ clé planspiel:konzept_lernen_1221), P4 = ch. 13 (temps et qualité, clé plansp
 fiches docs/schalter (Empfehlung: an). Ordre du Chef en cours de route : « Tous les rouges doivent être corrigés ».
 
 ## 2 · Statut et heure
-EN COURS (pas encore de PRÊT) — 22.12.2026 04:16Z.
+EN COURS (pas encore de PRÊT) — 22.12.2026 04:25Z.
 
 ## 3 · Passé (fait, poussé)
 | branche | tête | contenu |
@@ -17,7 +17,7 @@ Unitaires UTC + Berlin verts. App montée (prod h82) : P3 et P4 verts en AN (5 s
 Base h80 abandonnée (h80 et h82 entraient en conflit sur la ligne unique de spaet.js).
 
 ## 4 · En ce moment
-Suites finales sur la tête P3 1ea05a4603 : UTC fini, 0 rouge (11 123 verts) ; passage Berlin en cours.
+Suites finales sur la tête P3 1ea05a4603 : UTC 0 rouge ; Berlin en cours, aucun rouge pour l'instant.
 
 ## 5 · Prochaines étapes
 1. Suites finies sans rouge → builds prod h86, P3, P4 ; banc echt.mjs (scripts/planspiel-konzept-1221, --pruefung pruefung-lernen.mjs / pruefung-zeit.mjs, --dazu planspiel:konzept_engagement_1221[,planspiel:v2_gedaechtnis_ort_1221 | ,planspiel:zeit_1218]).
