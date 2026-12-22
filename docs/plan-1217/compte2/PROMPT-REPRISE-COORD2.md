@@ -1,6 +1,6 @@
 # PROMPT DE REPRISE — compte 2 (COORD2 et toutes ses fenêtres)
 
-Assemblé le 22.12.2026 06:15Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
+Assemblé le 22.12.2026 06:37Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
 
 **À coller tel quel dans une nouvelle session pour reprendre.** Tu es le nouveau COORD2. Lis ce document en entier, puis :
 1. clone le dépôt et prends le bus (reprise/plan-1217) ;
@@ -15,7 +15,7 @@ Assemblé le 22.12.2026 06:15Z. Bus : branche reprise/plan-1217 du dépôt Wilyj
 <!-- source : docs/plan-1217/compte2/etat/00-COORD2.md -->
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 06:15Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 06:37Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -142,6 +142,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 
 - 06:15Z VITESSE : froid avec 3 s de frappe = Lage 2,5–2,8 s (< 3 s) ; clic immédiat 5,1 s (réseau). P7 faul et P8 chunk-plan mesurés sans gain, non livrés. Accordé : outils de banc (petit lot), paquet brotli-11 (staging d'abord), étude chiffrée du découpage de fond avant code.
 
+- 06:37Z h89 EN PROD n°190 96f4924f75 (index-BMFFDGHy ; 6 clés AN ; migration 20261222120000 prod md5 AUS=AN). h90 en bancs ($S/wt-h90, banc90.sh, 1395 fichiers) = h89 + GARDES q6-q10 + CSS P3 P4 P5 + NICHT-GELESEN P4 (migration 20261219506321) + T5-mission2 456bfa0c1d (contient fix KONZEPT 86877845bb) + VITESSE-SERVEUR P2+P3 (122000, 123000) + ENTSCHEIDUNG-2 P4 6a7a423fc5 + ROUGES p13 69ab2b97ac. spaet.js : versuche + ausfall + lernen + zeit. 3 migrations posées en STAGING (md5 AUS=AN), 2 clés perf AN en staging. À allumer à la pose : perf:zwilling_regler_lesen_1222, perf:plan_wochen_lesen_1222, css:v2_material_1222, fix:datum_jjjj_1222, css:v2_titel_normal_1222, planspiel:konzept_versuche_ausfall_1222, fix:szenarien_ausfall_fenster_1222, planspiel:konzept_zeit_1221.
+
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
 2. T7 « Baustelle fällt weg » → C2-KONZEPT (session_013TyqLE93iATeduKDoPb35D).
@@ -190,7 +192,7 @@ Prompt de reprise : 6 tâches programmées (:05 :15 :25 :35 :45 :55) = toutes le
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — P4 PRÊT @48ba0b1b6b3 (CONTROLE-OK, message envoyé) ; P5 @5f911b36a20 / P6 @207bd4e4836 : voisins en cours (chain56) ; P7 app MA : code + banc 9/9 + sonde AN faits, à committer — 22.12.2026 06:09Z (UTC vrai)
+en cours — P4 PRÊT @48ba0b1b6b3, P5 PRÊT @5f911b36a20. P4b (ordre COORD2 06:14Z : année longue aussi dans Datencenter et Posteingang, gardes dossier_audit_3 complétées) c2/css-ressourcen-p4b-1222 @65889f6fc74 poussée, gardes 27/27 + banc 15/15 UTC+Berlin, voisins à faire. P6 @207bd4e4836 et P7 @21baa21e289 : voisins relancés (chain56 coupé par la limite 30 min) via $S/chain76.sh (P7 puis P6, UTC+Berlin) — 22.12.2026 06:30Z (UTC vrai)
 
 ## 1b. MISSION 2 (COORD2, 22.12 05:19Z, texte complet)
 « bravo, P3 entre dans h90 (h89 a déjà P2) et j'allume les 3 clés. Suite de ta mission, sur base h88 dbfa2a166c :
@@ -220,12 +222,12 @@ p6 (emoji), p7… (app MA).
 - P5 c2/css-ressourcen-p5-1222 @5f911b36a20 (css:v2_titel_normal_1222, 65 titres) et P6 c2/css-ressourcen-p6-1222 @207bd4e4836
   (css:v2_reiter_ohne_emoji_1222, 27 onglets) : poussées, captures faites ($S/t5, $S/t6, $S/t0) ; voisins en arrière-plan
   ($S/chain56.sh → $S/v-p5-*.json, $S/v-p6-*.json).
-- P7 (worktree $S/wt-p7, base h88, NON commité) : clé css:v2_ma_karten_1222, src/lib/maKarten1222.jsx (titres de carte .mx-sec-h
+- P7 (worktree $S/wt-p7, base h88, poussée @db58f4d4fda) : clé css:v2_ma_karten_1222, src/lib/maKarten1222.jsx (titres de carte .mx-sec-h
   alignés sur le contenu, Team « Abteilungen » au bord de carte, salut sans césure auto), montage dans App.jsx div.maapp ;
   banc 9/9 ; sonde AN 8 écrans MA 390 : 0 erreur, 0 défilement horizontal.
 
 ## 5. PROCHAINES ÉTAPES
-1. Commit + push P7 ; voisins P7. 2. P5/P6 : lire voisins → lot_fini → PRÊT → message. 3. P7 : lot_fini → PRÊT → message.
+1. P4b : voisins (Datencenter, Posteingang, dossier-audit) → captures Datencenter AN/AUS → lot_fini → PRÊT → message. 2. P7 puis P6 : lire $S/v-p7-*.json, $S/v-p6-*.json → lot_fini → PRÊT → message.
 
 ## 6. RESTE (signalé, hors CSS, non fait)
 - Titres en MAJUSCULES écrits dans le texte des modules (« ANFRAGEN — FREIGABE », « MATERIAL-POSTFACH », « GEMELDETE PROBLEME »…).
@@ -277,11 +279,12 @@ _kasten-ohne-paie/garde-statique. Base : h80 reprise/c2-hotfix-h80-1221 04265897
 Les 8 se fusionnent sans conflit deux à deux et sur la prod h84 (9be3292e52). Aucune migration, aucune clé neuve.
 Voisins : arbre union h80+p1…p6 contre h80, 13 387 tests UTC et Berlin : 0 échec nouveau.
 
-## EN COURS (06:11Z) — base des nouveaux paquets : h88 dbfa2a166c.
+## EN COURS (06:32Z) — base des nouveaux paquets : h89 2140e85e0c.
+FAIT : q11 @96f4924f75 CONTROLE-OK sur h89 (cycles-scenes-1219, le rouge qui bloquait h89 ; pas de risque d'ordre d'init).
 FAIT vague 2 : q1…q5 (prod/h89), q6 @c719537d5d, q7 @db76f3c2d7, q8 @4bcf1013fa, q9 @486786db18 (points 2 et 5),
 q10 @37c0553b04 (banc vite-config-fermeture) — tous CONTROLE-OK, fusions deux à deux sans conflit (merge-tree).
-- (4) pglite-ausschluss + serveur-ausschluss : 2 057 bancs hors suite, lots de 150 sur h86 sans les deux exclusions : 1/14 faits en UTC
-  (148/150 fichiers verts jusqu'ici ; puis Berlin) ; ne rentreront que les verts, les rouges resteront nommés.
+- (4) pglite-ausschluss + serveur-ausschluss : 2 057 bancs hors suite, lots de 150 sur h86 sans les deux exclusions : 2/14 faits en UTC
+  (290/300 fichiers verts jusqu'ici ; puis Berlin) ; ne rentreront que les verts, les rouges resteront nommés.
 - Après fusion de q3 (h89) : 7 fichiers (post-pose, bancGarde, k436, rollen-recht, ohne-marke, schalter-reinheit, sicht-1218).
 GARDÉ (règles produit) : code d'app qui cache la paie ; hint-orange et aud-d10 (constats sur la paie elle-même).
 
@@ -300,14 +303,14 @@ Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; pglite-aussch
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-KONZEPT.md -->
-# ÉTAT — C2-KONZEPT · 22.12.2026 06:11 UTC
+# ÉTAT — C2-KONZEPT · 22.12.2026 06:30 UTC
 
 ## 1. Identité / mission
 Fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG (compte 2). Mission : (1) carte de couverture du concept par le Planspiel ; (2) boucher les trous
 (simulations « Wenn? », Machbarkeit par Baustelle, puis T7, T5), chaque paquet derrière une clé AUS + fiche ; (3) ordre du Chef : tous les rouges corrigés.
 
 ## 2. Statut + heure
-EN COURS — T7 : bancs voisins — 06:11 UTC.
+EN COURS — T7 : bancs voisins — 06:30 UTC.
 
 ## 3. Passé (fait)
 - Carte : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md (rendue).
@@ -317,7 +320,7 @@ EN COURS — T7 : bancs voisins — 06:11 UTC.
 - c2/rouges-h85-1222 @ 640981b161 : registre LIENS LAUF 4 regénéré (liens ⑦ rouge sur h85 propre ; 111/111 branche UTC+Berlin).
 
 ## 4. En ce moment
-Voisins T7 (h88 vs c2/planspiel-baustelle-weg-1222) : — en cours (scratchpad/fx.sh → t7v.log).
+Voisins T7 (h88 vs c2/planspiel-baustelle-weg-1222) : 5531 0 prodh UTC — en cours (scratchpad/fx.sh → t7v.log).
 
 ## 5. Prochaines étapes
 1. Fin de la comparaison des 61 bancs lecteurs de LIENS (h85 vs branche, UTC+Berlin) → lot_fini → PRÊT compte2/PRETS.md → message COORD2.
@@ -363,7 +366,7 @@ textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkoste
 n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
-**22.12.2026 ~07:25Z — P4 PRÊT (migration I166c à poser) ; P5 en cours (6006e36c92) : voisins UTC faits (seules les 2 recettes chromium, charge), Berlin en cours, puis build dist-p5.**
+**22.12.2026 ~07:40Z — P4 PRÊT (migration I166c à poser) ; P5 (6006e36c92) : voisins UTC+Berlin verts (recettes chromium : charge en UTC, vertes en Berlin), build dist-p5 OK ; app montée en cours (ng/p5-app.sh).**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
@@ -412,40 +415,54 @@ générés : messung-schalter-manifest, zwilling-fichen-index, c2-montages-fremd
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-PS-KONZEPT-ENTSCHEIDUNG-2.md -->
-# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 06:12Z
+# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 06:28Z
 
 ## 1 · Identité et mission
-Fenêtre fille de COORD2 (compte 2). Remise compte2/REMISE-PS-KONZEPT-ENTSCHEIDUNG.md : P3 = concept ch. 15 (apprentissage,
-clé planspiel:konzept_lernen_1221), P4 = ch. 13 (temps et qualité, clé planspiel:konzept_zeit_1221), paquets séparés, clés AUS,
-fiches docs/schalter (Empfehlung: an). Ordre du Chef en cours de route : « Tous les rouges doivent être corrigés ».
+Fenêtre fille de COORD2 (compte 2, session parent session_013TyqLHrk3FbtwnUwvU93ET ; moi session_013TyqLJmFR5evGV5Q3RPQxj).
+Mission 1 (finie) : P3 concept ch. 15 (clé planspiel:konzept_lernen_1221), P4 ch. 13 (clé planspiel:konzept_zeit_1221).
+Mission 2 (reçue 06:16Z, texte de COORD2) : « trois données que le concept demande n'existent nulle part en base (relevé de
+C2-NICHT-GELESEN, compte2/NICHT-GELESEN-1221.md) : « Stand » d'un Los (PilotPult L0 à L7) ; « Art des Auftrags » ;
+« Vertragspriorität » du contrat client. Pour chacune, trouve dans le concept (V1/V2) ce qu'elle doit être, puis crée : le
+stockage (migration + inverse, ligne tabellen_klassen, RLS sur le modèle des tables voisines, preuve PGlite) ; la saisie là où
+le concept la place, et la lecture là où l'écran dit aujourd'hui « keine Quelle » / « nicht gelesen ». Le tout sous une clé AUS.
+Aucune donnée réelle inventée : une valeur vide reste « nicht hinterlegt ». Base : h88 dbfa2a166c. Migrations après
+20261222124100. État toutes les 10 min. »
+Base de travail : h88 dbfa2a166c2, branche c2/ps-konzept-daten-1222 (worktree scratchpad/dwt).
 
 ## 2 · Statut et heure
-P3 PRÊT (1ea05a46039 CONTROLE-OK) ; P4 EN COURS — 22.12.2026 06:12Z.
+EN COURS mission 2 (stockage écrit et prouvé) — 22.12.2026 06:28Z.
 
-## 3 · Passé (fait, poussé)
-| branche | tête | contenu |
+## 3 · Passé
+| branche | tête | état |
 |---|---|---|
-| c2/ps-konzept-lernen-p3-h82-1221 | 1ea05a4603 | P3 : 6 niveaux de preuve, semaines alignées par Bahnhof (Gedächtnis V2 wochen.js), fiche de leçon 15.2, « Warum? » 15.3 (Einsatzzusage, Bahnhof), boutons vers Gedächtnis / Stimme. Rouges corrigés : referenzen20, nachweis-1219, team-unterkunft-1219, selbst-lesen-ecran-1219, sperre-1218 et registre-1217 (délai 60 s), heute-zuerst-host-1219-chromium (?worker&url), wochenplan-v2-unten-1220-browser (lecture avant calcul), 4 bancs copies d'avant hors de src/ (_basisDatei.js : ENOENT de c2-cles-2bis). Prod h86 a638160e5b FUSIONNÉE (pas de rebase). |
-| c2/ps-konzept-zeit-p4-1221 | 6a7a423fc5 | P4, EMPILÉ sur P3 : date de référence + 6 horizons, Einsatzzusagen qui suivent le Zeitregler, 4 dates (nuit, changement d'heure), fiabilité des sources (quelleBewerten), prévision contre 3 Ist + référence Vorwoche (fehlerMasse), semaine suivante (naechsteWoche). P3 + h86 fusionnés. |
-Unitaires UTC + Berlin verts. App montée (prod h82) : P3 et P4 verts en AN (5 sessions, 0 écriture), AUS = prod OUI (0/1 280).
-Base h80 abandonnée (h80 et h82 entraient en conflit sur la ligne unique de spaet.js).
+| c2/ps-konzept-lernen-p3-h82-1221 | 1ea05a46039 | PRÊT 05:08Z, CONTROLE-OK, base h86 (P3) |
+| c2/ps-konzept-zeit-p4-1221 | 6a7a423fc5c | PRÊT 06:18Z, CONTROLE-OK, base h86, empilée sur P3 (P4) ; COORD2 : entre dans h90 |
+Note COORD2 06:13Z : nachweis-1219.test.js de P3 (export OHNE_DECKEL_SCHLUESSEL) est rouge face à ROUGES p11 ; h89 a pris la version prod. Ne pas remettre cette ligne.
+Mission 2 — décisions (concept V2) :
+- Art des Auftrags = ch. 2 question 1 « commande ferme, enveloppe contractuelle, besoin demandé, hypothèse commerciale » → fest / rahmen / angefragt / hypothese (texte déjà à l'écran : lage/fuenfFragen1220.js).
+- Vertragspriorität = 5.1 « Engagement : priorité » et 9 « priorité contractuelle » du besoin.
+- Stand d'un Los = 17.1 (livrable / validation avant d'élargir) + 17.4 (la direction arbitre) : offen | in_arbeit | geliefert | geprueft.
+- Stockage : migration 20261222130000_konzept_auftrag_daten_1222.sql (+ supabase/rollback/…_inverse.sql) : table projekt_auftrag
+  (projekt_kv_id = id de state:projekte, auftragsart, vertragsprioritaet 1..99 ; RLS projekte.select / projekte.write, classe betrieb),
+  table v2_los_stand (L0..L7 ; RLS direction chefin/master, classe system), RPC konzept_auftrag_je_baustelle() (lit state:projekte
+  `baustellen`, la copie relationnelle projekte n'est plus tenue), clé serveur planspiel:konzept_auftrag_daten_1222 (AUS = rien).
+- Preuve PGlite src/__tests__/c2-konzept-daten-1222/auftrag-daten-1222-pglite.test.js : 7/7 vert (non commité à 07:28Z).
 
 ## 4 · En ce moment
-Pointe P4 6a7a423fc5 : suite UTC 11136 ✓ / 0 échec. Suite Berlin en cours ; ensuite lot_fini P4 + PRÊT.
+Worktree scratchpad/dwt (branche c2/ps-konzept-daten-1222, base h88) : migration + inverse + preuve PGlite (7/7) non commités ; ensuite saisie et lecture.
 
 ## 5 · Prochaines étapes
-1. Suites finies sans rouge → builds prod h86, P3, P4 ; banc echt.mjs (scripts/planspiel-konzept-1221, --pruefung pruefung-lernen.mjs / pruefung-zeit.mjs, --dazu planspiel:konzept_engagement_1221[,planspiel:v2_gedaechtnis_ort_1221 | ,planspiel:zeit_1218]).
-2. lot_fini.py P3 → CONTROLE-OK, ligne PRÊT, message COORD2. 3. Suites sur la tête P4, lot_fini P4, PRÊT, message.
+1. Commit migration + preuve. 2. Saisie : Projekte (ProjekteBereich l.913, panneau ProjektAuftrag.jsx, écrit projekt_auftrag) ;
+   Los : écran Pilot de la Zwilling-Steuerung (V2Pilot.jsx), direction seulement. 3. Lecture : Lage fuenfFragen1220.js (Q1),
+   Planspiel ficheVertrag1221.js (Vertragspriorität), PilotPult.jsx (Stand: … / nicht hinterlegt). 4. Fiche docs/schalter.
+3. Bancs UTC+Berlin, app montée, lot_fini, PRÊT, message COORD2.
 
 ## 6 · Reste
-Rien d'autre que les étapes ci-dessus. Remarque pour la pose : P4 contient P3 ; poser P3 puis P4 (ou P4 seul).
-Non fait (aucun rouge observé) : kr3-quellen-zeit-voll-1219 et kr3-quellen-lesung-1219 modifient un vrai fichier de src/ le temps d'une contre-épreuve.
+Tout le paquet mission 2.
 
 ## 7 · Comment reprendre
-git fetch origin c2/ps-konzept-lernen-p3-h82-1221 c2/ps-konzept-zeit-p4-1221 ; bancs : TZ=UTC et TZ=Europe/Berlin npx vitest run src/modules/planspiel1215 src/modules/v2 ;
-unitaires du paquet : lesen/__tests__/lernen1221.test.js, zeit1221.test.js, host/__tests__/lernen1221-host.test.js, zeitKonzept1221-host.test.js ;
-app montée : node scripts/planspiel-konzept-1221/echt.mjs --cles CLES-AN-PROD.txt --schalter <clé> --pruefung <pruefung> --dist <dir> --neu-bauen --basis-dist <build prod> --bruit ;
-puis python3 -I docs/plan-1217/controle/lot_fini.py <branche> <sha11> COORD2 C2 depuis un checkout du bus.
+git worktree add <dir> c2/ps-konzept-daten-1222 (si poussée) sinon partir de h88 dbfa2a166c2 ; relevé : docs/plan-1217/compte2/NICHT-GELESEN-1221.md lignes 46, 75, 85-92, et lage/fuenfFragen1220.js:33, host/pupitre/PilotPult.jsx:72, host/ficheVertrag1221.js:25.
+Pièges : spaet.js n'a qu'une ligne commune ; pas de <select> ; dates TT.MM.JJJJ ; les tests n'écrivent jamais dans la vraie base.
 
 
 ---
@@ -461,7 +478,7 @@ puis python3 -I docs/plan-1217/controle/lot_fini.py <branche> <sha11> COORD2 C2 
 - Base mission 2 : c2/planspiel-versuche-ausfall-1222 = T5 8e71608d5a + merge c2/planspiel-wenn-mb-fix-1222 86877845bb (f7fde009e47).
 
 ## 2. STATUT
-PRÊT — 22.12.2026 06:14Z UTC — mission 2 : c2/planspiel-versuche-ausfall-1222 @ 456bfa0c1d (CONTROLE-OK, PRETS, COORD2 prévenu) ; T5 8e71608d5a PRÊT (h89)
+PRÊT — 22.12.2026 06:26Z UTC — mission 2 : c2/planspiel-versuche-ausfall-1222 @ 456bfa0c1d (CONTROLE-OK, PRETS, COORD2 prévenu) ; T5 8e71608d5a PRÊT (h89)
 
 ## 3. PASSÉ
 - Lu les 4 documents ; carte du code faite : lesenWasWaere accepte déjà quellen.versuche ; appDaten.jsx:60 ne les passe jamais ; le tiroir Einstellen = composant React host/einstellen/Einstellen.jsx, Probe = probeMachen (steuerung.js).
@@ -504,7 +521,7 @@ Rien pour les missions 1 et 2. Possible ensuite : capture avec le script officie
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-ROUGES-SUITE.md -->
-# État C2-ROUGES-SUITE — 22.12.2026 06:15Z
+# État C2-ROUGES-SUITE — 22.12.2026 06:35Z
 
 ## 1. Identité
 - Nom : C2-ROUGES-SUITE (compte 2). Session : session_013TyqLHG8gS4WDiDkgEMNe3. Coordinateur : COORD2 (session_013TyqLHrk3FbtwnUwvU93ET).
@@ -564,7 +581,7 @@ Décisions et raisons :
 - p14-sql préparé dans scratchpad/p14sql (delta 20261222120000 + inverse + P14-SQL-VERGLEICH.md ; probe PGlite OK).
 - Prochaine étape après COORD2 : relevé complet h88 dbfa2a166c (worktree scratchpad/wh88 prêt, run2.sh).
 
-- Battement 06:15Z : mesures finies — voisins p14 : aucune encore ; relevé h88 : 0/32 tranches.
+- Battement 06:35Z : mesures finies — voisins p14 : v14-w10-UTC v14-wb13-UTC  ; relevé h88 : 0/32 tranches.
 
 ## 5. PROCHAINES ÉTAPES
 1. Fin des voisins (scratchpad/v14.sh → mes/v14-{wb13,w10}-{UTC,Berlin}.json) ; comparer ; commit p14 (sans les 4 migrations posées).
@@ -648,7 +665,7 @@ Décisions et raisons :
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-VITESSE.md -->
-# État C2-VITESSE — 22.12.2026 06:13Z UTC
+# État C2-VITESSE — 22.12.2026 06:26Z UTC
 
 ## 1. Identité / mission
 - **Nom** : C2-VITESSE, fenêtre fille de COORD2 (session COORD2 `session_013TyqLHrk3FbtwnUwvU93ET`).
@@ -680,7 +697,7 @@ Décisions et raisons :
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-06:13Z UTC — **froid : quatre leviers mesurés, aucun livré** : (a) brotli seulement côté hôte ; (b), P7 et P8 sans gain. Détail dans VITESSE-1221 §10. J'attends la décision de COORD2 et du Chef sur le découpage de fond.
+06:26Z UTC — **P10 brotli-11 PRÊT** (c2/vitesse-p10-1221 @ 9ecd314d862, CONTROLE-OK) : froid 390 4,74 → 4,26 s, 1280 4,34 → 3,45 s au banc. Ensuite : le découpage de fond de la coque d'App (accord COORD2 04:26Z), en commençant par l'étude chiffrée.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -701,19 +718,32 @@ Décisions et raisons :
 
 - **P6** c2/vitesse-p6-1221 @ e615c83b5e1 (base h87), CONTROLE-OK, PRÊT 04:51Z. Migration 20261222120000 + inverse. netz_automatik_heute 329 → 174 ms, même sha.
 
+- **P10** `perf:brotli_1221` c2/vitesse-p10-1221 @ 9ecd314d862 (base h88), CONTROLE-OK, PRÊT. Build .br (q11) + porte assets-tor, deux clés AUS.
+- Outils de banc : c2/vitesse-p9-1221 @ 06e3e0c7f7c (non livré comme lot, en attente de COORD2).
+
 ## 4. En ce moment
-- Aucun banc en cours.
-- Worktree `/home/user/josan-app`, branche locale `c2/vitesse-p8-1221` (base h88). Seul fichier non commis : `scripts/c2-vitesse/app.mjs`, les outils de banc (`--br`, `--tippen`, `cpu`, `verpasst`, `--wer-laedt`, `--vorlade-login`).
-- Patches non livrés, gardés dans le scratchpad :
-  - `p8-chunk-plan.patch` ;
-  - `p8-test.js.verworfen` ;
-  - `app-kanten-1221.mjs.verworfen`.
+- Rien de non commis. Worktree /home/user/josan-app sur c2/vitesse-p10-1221.
+
+### Pour C2-VITESSE-SERVEUR — la méthode PGlite (demande COORD2 04:26Z)
+- **Monde** : `scripts/r33/boot-bank/welt.mjs` grossi par `scripts/c2-vitesse/gross.mjs` (`weltGross(W, f)`), données inventées. Depuis h85, `hotfix:alt_weg_1217` refuse les lignes moteur des anciens Abläufe : gross.mjs (version P6) prend les pas de `jumeau_katalog_1216`. Clés de prod : `scratchpad/cles-prod.txt` (une par ligne).
+- **Temps** : `node scripts/c2-vitesse/zeit.mjs --cles <f> --rpc a,b --n 7 [--sql <migration>] [--nach-an <clé>] [--json]` → médiane, min, max et sha256 du résultat (la preuve « même octet »).
+- **Morceaux SQL** : `node scripts/c2-vitesse/teile.mjs --cles f --q "sql" …` ; `--def f1,f2` écrit les définitions.
+- **Pièges vus** :
+  - les fonctions SECURITY DEFINER ne sont jamais en ligne ;
+  - `cross join lateral (select f(…) s)` est aplati, donc f() est recopié à chaque `s ->> …` (P6) : `offset 0` comme barrière ;
+  - `count(*)` sur une fonction stable peut sauter l'appel (mesurer avec `sum(length(x::text))`) ;
+  - le cache par appel dans une transaction (P3, `perf:netz_wort_memo_1221`).
+- **Livraison serveur** :
+  - migration idempotente avec garde `perf_…_an()` (read_from) et corps AUS identique à l'octet ;
+  - inverse dans `supabase/rollback/` ;
+  - ajout à la liste NACH de `vertretung-pglite.test.js`, à sa place triée et sur la même ligne ;
+  - test PGlite : ① AN = AUS sur 8 cartes, ② le banc compare quelque chose, ③ AN plus rapide, ④ rejeu ×2 et inverse ×2.
+- **Déjà fait** : P1 (selbststaendigkeit, einheitlich), P3 (eskalation), P6 (netz_automatik_heute). Le reste (zwilling_regler_lesen…) est à toi.
 
 ## 5. Prochaines étapes
-1. Décision de COORD2 attendue sur trois points :
-   - livrer les outils de banc en un petit commit ;
-   - brotli-11 côté hôte ;
-   - découpage de fond de la coque d'App (Chef).
+1. Découpage de fond de la coque d'App (accord COORD2 04:26Z), par petits paquets sous clé de build AUS, avec mesure à froid et avec cache, et preuve de styles et rendus identiques. On commence par ce qui pèse le plus.
+   - Leçons de P7 et P8 : un module sorti de la coque ne doit pas retomber dans un morceau que la Lage charge (geteilt-spaet, geteilt-mz).
+   - Étape 1 : étude chiffrée de ce que la Lage exige vraiment, à partir de la couverture et du graphe h88.
 
 ## 6. Reste
 - P5, P6.
