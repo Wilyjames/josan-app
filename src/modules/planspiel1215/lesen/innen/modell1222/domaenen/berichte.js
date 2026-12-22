@@ -12,6 +12,12 @@ export const QUELLEN_TB = Object.freeze(["tbStand"]);
 const LN_RAEUME = ["kommt", "frueher", "offen", "pruefung", "korrektur", "fertig"], TB_RAEUME = ["tagesberichte", "fertig"], FOLGE = ["kommt", "frueher", "tagesberichte", "offen", "pruefung", "korrektur", "fertig"];
 const STUFE = { fehlt: "offen", abgeleitet: "offen", eingereicht: "pruefung", abgelehnt: "korrektur", akzeptiert: "fertig", unterschrieben: "fertig" };
 
+/** Les preuves encore ouvertes des semaines passées, par Baustelle et semaine. `S` = les Schichten de toutes les semaines lues. */
+export function alteKisten(K, S) {
+  const kisten = new Map();
+  for (const s of S) if (s.montag < K.g.von && lnFaellig(s) && /^(fehlt|abgelehnt|abgeleitet|eingereicht)$/.test(s.ln.st || "")) { const k = `${s.montag}|${s.bi}|${s.baustelle}`; if (!kisten.has(k)) kisten.set(k, []); kisten.get(k).push(s); }
+  return { objekte: [...kisten.values()].map((l) => alteKiste(K, l)), tage: [...kisten.values()].reduce((n, l) => n + l.length, 0) };
+}
 /** Les preuves ouvertes d'une Baustelle dans UNE semaine passée, réunies. */
 function alteKiste(K, l) {
   const s0 = l[0], je = (st) => l.filter((s) => s.ln.st === st), zahlen = ["fehlt", "abgelehnt", "abgeleitet", "eingereicht"].map((st) => [st, je(st).length]).filter(([, n]) => n);
@@ -20,10 +26,11 @@ function alteKiste(K, l) {
   const wer = nurPruefen ? "LN-Management" : lnVerantwortlich(l.find((s) => s.ln.st !== "eingereicht") || s0);
   const zu = (id, name, bereich) => geste(K, id, name, { view: "ln", montag: s0.montag, bereich });
   const gesten = nurEchte([je("fehlt").length ? zu("ln_anfordern", "Leistungsnachweis anfordern", "ln_anforderung") : null, ab ? zu("ln_nachfassen", "Korrektur nachfassen", "ln_anforderung") : null, je("eingereicht").length ? zu("ln_pruefen", "Leistungsnachweis prüfen", "ln") : null, je("abgeleitet").length ? zu("ln_unterschrift", "Unterschrift einholen", "ln_anforderung") : null]);
+  const motive = [...new Set(l.map((s) => txt(s.ln.motiv)).filter(Boolean))];
   const text = zahlen.map(([st, n]) => `${zahlWort(n, "Tag", "Tage")} ${LN_TEXT[st]}`).join(", ");
-  return { id: `ln-woche:${s0.montag}:${s0.bi}:${s0.bauId || s0.baustelle}`, art: "beleg", name: s0.baustelle, titel: `Leistungsnachweise ${s0.baustelle}, ${kw}`, kurz: `Nachweise ${kw} · ${zahlWort(l.length, "Tag", "Tage")}`, stufe: "frueher", zustand: ab ? "blockiert" : "offen", grund: `${text}.`, verantwortlich: wer, frist: null, stunden,
-    links: nurEchte([s0.bauId && `baustelle:${s0.bauId}`]), bedingungen: l.map((s) => ({ id: s.id, name: `${datum(s.datum)}: ${LN_TEXT[s.ln.st]}`, zustand: s.ln.st === "abgelehnt" ? "blockiert" : "offen" })), gesten,
-    fuenf: { geplant: `Nachweise für ${zahlWort(l.length, "Tag", "Tage")} der ${kw}${stunden != null ? `, ${std(stunden)} ohne die Pause` : ""}.`, getan: `${text}.`, beweise: je("eingereicht").length ? "Eingereichte Dateien liegen vor." : "Kein gültiger Nachweis.", fehlt: nurPruefen ? "Die Prüfung." : "Gültige Nachweise.", geste: gesteSatz(gesten) } };
+  return { id: `ln-woche:${s0.montag}:${s0.bi}:${s0.bauId || s0.baustelle}`, art: "beleg", name: s0.baustelle, titel: `Leistungsnachweise ${s0.baustelle}, ${kw}`, kurz: `Nachweise ${kw} · ${zahlWort(l.length, "Tag", "Tage")}`, stufe: ab ? "korrektur" : "frueher", zustand: ab ? "blockiert" : "offen", grund: `${text}${motive.length ? `: ${motive.join(", ")}` : ""}.`, verantwortlich: wer, frist: null, stunden,
+    links: nurEchte([s0.bauId && `baustelle:${s0.bauId}`]), bedingungen: l.map((s) => ({ id: s.id, name: `${datum(s.datum)}: ${LN_TEXT[s.ln.st]}${s.ln.motiv ? `, Grund: ${s.ln.motiv}` : ""}`, zustand: s.ln.st === "abgelehnt" ? "blockiert" : "offen" })), gesten,
+    fuenf: { geplant: `Nachweise für ${zahlWort(l.length, "Tag", "Tage")} der ${kw}${stunden != null ? `, ${std(stunden)} ohne die Pause` : ""}.`, getan: `${text}.`, beweise: je("eingereicht").length ? "Eingereichte Dateien liegen vor." : "Kein gültiger Nachweis.", fehlt: nurPruefen ? "Die Prüfung." : ab ? `Erwartet: ein korrigierter Nachweis${motive.length ? `. Grund der Ablehnung: ${motive.join(", ")}` : ". Der Grund wurde nicht eingetragen"}.` : "Gültige Nachweise.", geste: gesteSatz(gesten) } };
 }
 
 function tagesberichte(K, nameVon) {
@@ -55,9 +62,7 @@ export function modell(opt = {}) {
     }
     // les autres Schichten de la semaine : leur Nachweis n'est pas encore dû, ou il n'en faut pas ; on le dit, on ne le compte pas
     for (const s of S) if (s.kw === K.g.kw && !lnFaellig(s)) objekte.push(lnObjekt(K, s, s.vorbei || s.storniert || s.ausfall ? "fertig" : "kommt"));
-    const kisten = new Map();
-    for (const s of S) if (s.montag < K.g.von && lnFaellig(s) && /^(fehlt|abgelehnt|abgeleitet|eingereicht)$/.test(s.ln.st || "")) { const k = `${s.montag}|${s.bi}|${s.baustelle}`; if (!kisten.has(k)) kisten.set(k, []); kisten.get(k).push(s); }
-    for (const l of kisten.values()) { objekte.push(alteKiste(K, l)); alt += l.length; }
+    const frueher = alteKisten(K, S); objekte.push(...frueher.objekte); alt = frueher.tage;
     objekte.sort((a, b) => FOLGE.indexOf(a.stufe) - FOLGE.indexOf(b.stufe) || nachDringlichkeit(a, b));
   }
   let tb = [];

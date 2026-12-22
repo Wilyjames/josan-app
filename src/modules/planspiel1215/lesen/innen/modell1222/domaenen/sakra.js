@@ -3,6 +3,7 @@
 // avançant : une Schicht sans Sakra, puis la personne, puis le Leistungsnachweis.
 import { kontext, schichtenLesen, schichtObjekt, schichtUrteil, lnObjekt, lnFaellig, nichtGelesenVon, modellBauen, verweigertModell, geste, gesteSatz, nurEchte, zahlWort, datum, std, NG, nachDringlichkeit, tagKurz } from "./_w1.js";
 import { RAEUME } from "./_raeume.js";
+import { alteKisten } from "./berichte.js";
 
 export const DOMAENE = "sakra";
 export const FRAGE = "Hat jede Schicht einen Sakra, und kommt der Nachweis?";
@@ -45,10 +46,12 @@ export function modell(opt = {}) {
     o.fuenf = { ...o.fuenf, fehlt: `Sakra: nicht eingeteilt${o.fuenf.fehlt && !/^Nichts/.test(o.fuenf.fehlt) ? ` · ${o.fuenf.fehlt}` : ""}`, geste: gesteSatz(o.gesten) };
     objekte.push(o);
   }
+  const offen0 = objekte.filter((o) => o.stufe === "nachweis"), frueher = alteKisten(K, schichtenLesen(K, () => true));   // les preuves des semaines passées attendent aussi : même compte que « Berichte »
+  objekte.push(...frueher.objekte.map((o) => ({ ...o, stufe: o.verantwortlich === "LN-Management" ? "pruefung" : "nachweis" })));
   objekte.sort((a, b) => FOLGE.indexOf(a.stufe) - FOLGE.indexOf(b.stufe) || nachDringlichkeit(a, b));
-  const ohne = objekte.filter((o) => o.stufe === "ohne_sakra").length, offen = objekte.filter((o) => o.stufe === "nachweis"), ungelesen = offen.filter((o) => o.zustand === "ohne").length, n = offen.length - ungelesen;
+  const ohne = objekte.filter((o) => o.stufe === "ohne_sakra").length, offen = offen0, ungelesen = offen.filter((o) => o.zustand === "ohne").length, n = offen.length - ungelesen;
   return modellBauen({ frage: FRAGE, ...bau, kw: K.g ? K.g.kw : null, objekte, nichtGelesen,
-    antwort: !lebt.length ? null : `${ohne ? `${zahlWort(ohne, "kommende Schicht", "kommende Schichten")} ohne Sakra` : "Jede kommende Schicht hat einen Sakra"}, ${n ? `${zahlWort(n, "Nachweis", "Nachweise")} offen` : ungelesen ? `Nachweise: ${NG}` : "kein Nachweis offen"}.`,
+    antwort: !lebt.length ? null : `${ohne ? `${zahlWort(ohne, "kommende Schicht", "kommende Schichten")} ohne Sakra` : "Jede kommende Schicht hat einen Sakra"}, ${n ? `${zahlWort(n, "Nachweis", "Nachweise")} offen` : ungelesen ? `Nachweise: ${NG}` : "kein Nachweis dieser Woche offen"}${frueher.tage ? `, ${zahlWort(frueher.tage, "Tag", "Tage")} aus früheren Wochen` : ""}.`,
     leer: lebt.length ? null : `Keine Schicht in der ${K.kwText}.` });
 }
 export default modell;

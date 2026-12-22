@@ -7,7 +7,7 @@
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { innenModellAn, innenW1Quellen } from "./innenW1Lesen1222.js";
 import { planStandQuellen } from "./planStand1222.js";   // C2-NICHT-GELESEN P11 (fix:planspiel_plan_stand_1222, AUS : le même objet)
-import { darfInnen, verweigert } from "../lesen/innen/_innen.js";
+import { darfInnen, standBauen, verweigert } from "../lesen/innen/_innen.js";
 
 export const SAKRA_DOMAENE = "sakra", SAKRA_ELEMENT = "prof.sakra";
 export const W1_MODELLE = Object.freeze({
@@ -33,6 +33,6 @@ export async function innenW1Modell1222(e, modell, quellen, { rechte = null, pro
     if (M.verweigert) return modell;
     if (ort !== SAKRA_DOMAENE) return { ...modell, modell1222: M };
     const objekte = M.objekte.map((o) => ({ id: o.id, art: o.art, titel: o.name, zustand: o.zustand, zustandText: o.grund || ZU[o.zustand], stand: "nicht gelesen", werte: {}, innen: null }));
-    return { ...modell, objekte, nichtGelesen: M.nichtGelesen.map((n) => ({ id: n, text: `${n}: nicht gelesen.` })), modell1222: M };
+    return { ...modell, stand: { ...standBauen(gelesen, ["weeks", "mitarbeiter", "baustellen"], heute), kw: M.kw }, objekte, nichtGelesen: M.nichtGelesen.map((n) => ({ id: n, text: `${n}: nicht gelesen.` })), modell1222: M };
   } catch { return modell; }
 }

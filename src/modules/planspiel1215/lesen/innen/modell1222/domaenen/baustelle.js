@@ -1,16 +1,31 @@
 // C2-PS-INNEN-W1 · 22.12.2026 — DOMAINE « Baustelle » (UNE Baustelle, `ziel` = son id ; contrat CONTRAT-INNEN-1222). Pur, voir _w1.js.
 // Le bâtiment de la Baustelle : Bedarf → Besetzung → Bestätigung → Vorbereitung (matériel, lits, véhicules) → Bereit → Einsatz →
 // Nachweis (preuves, Tagesberichte) → Ablage. Les Schichten et l'équipe se tiennent là où leur travail s'arrête. Sans `ziel` : le tri des Baustellen (baustellen.js).
-import { kontext, schichtenLesen, schichtObjekt, personenAus, personUrteil, lnObjekt, lnFaellig, nichtGelesenVon, istGelesen, modellBauen, verweigertModell, geste, gesteSatz, nurEchte, zahlWort, datum, isoTag, istObj, txt, inKw, namenListe, NG, personRaum, heutiges, vorgangObjekt } from "./_w1.js";
+import { kontext, schichtenLesen, schichtObjekt, personenAus, personUrteil, lnObjekt, lnFaellig, nichtGelesenVon, istGelesen, modellBauen, verweigertModell, geste, gesteSatz, nurEchte, zahlWort, datum, isoTag, istObj, txt, inKw, namenListe, NG, personRaum, heutiges, vorgangObjekt, summe, rund, std } from "./_w1.js";
 import { raumFuerAblauf, raumFuerSignal } from "./_raeume.js";
 import { lesenInnenBaustelle } from "../../baustelle.js";
 import { modell as alleBaustellen } from "./baustellen.js";
 import { ueberlapptKw } from "../../kw.js";
+import { lvBedingungen, postenBedingung, festgestelltBedingung } from "./_auftrag1222.js";
+import { gehoertZu } from "./projekte.js";
 import { STUECK_QUELLEN, stueckObjekte } from "./_stuecke1222.js";
 
 export const DOMAENE = "baustelle";
 export const FRAGE = "Kann diese Baustelle jeden Tag wie geplant arbeiten?";
 export const QUELLEN = Object.freeze(["weeks", "sperren", "bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "baustellen", "mitarbeiter", "fahrzeuge", "unterkunft", "tagesberichte", ...STUECK_QUELLEN]);
+
+/** L'Auftrag de cette Baustelle, là où elle commence : contrat, LV, places à pourvoir, heures constatées. */
+function auftragObjekte(K, S) {
+  const lebt = S.filter((s) => !s.storniert && !s.ausfall);
+  return K.q.auftraege.filter((a) => istObj(a) && lebt.some((s) => gehoertZu(a, s))).map((a) => {
+    const meine = lebt.filter((s) => gehoertZu(a, s)), h = summe(meine.map((s) => (s.je == null ? null : s.je * s.personen.length)));
+    const B = [{ id: "nummer", name: a.pnr ? `Projekt-Nr. ${a.pnr}` : a.anrs.length ? `A-Nummer ${a.anrs.join(", ")}` : "Über den Namen der Baustelle zugeordnet", zustand: "ok" }, { id: "vertrag", name: a.stunden > 0 ? `Stunden im Vertrag: ${std(a.stunden)}` : "Stunden im Vertrag: nicht eingetragen", zustand: a.stunden > 0 ? "ok" : "offen" },
+      ...lvBedingungen(a), { id: "plan", name: `Diese Woche geplant: ${zahlWort(meine.length, "Schicht", "Schichten")}${h ? `, ${std(rund(h))}` : ""}`, zustand: "ok" }, ...postenBedingung(meine), ...festgestelltBedingung(K, meine).B];
+    const w = ["blockiert", "offen"].map((z) => B.find((b) => b.zustand === z)).find(Boolean), gesten = nurEchte([geste(K, "projekt", "Projekt ansehen", { view: "projekte" })]);
+    return { id: `projekt:${a.id}`, art: "projekt", name: a.titel || a.pnr || "Auftrag", titel: `Auftrag ${a.titel || a.pnr || ""}`.trim(), stufe: "bedarf", zustand: w ? (w.zustand === "blockiert" ? "offen" : w.zustand) : "ok", grund: w ? `${w.name}.` : null, verantwortlich: w ? (/^(posten|gearbeitet)$/.test(w.id) ? "Einsatzleitung" : "Projektmanager") : null, frist: null, stunden: h ? rund(h) : null, links: meine.map((s) => s.id), bedingungen: B, gesten,
+      fuenf: { geplant: `${zahlWort(meine.length, "Schicht", "Schichten")} diese Woche für diesen Auftrag.`, getan: `${meine.filter((s) => s.vorbei).length} davon vorbei.`, beweise: a.von && a.bis ? `Vertrag vom ${datum(a.von)} bis ${datum(a.bis)}.` : "Zeitraum des Vertrags: nicht eingetragen.", fehlt: B.filter((b) => /^(blockiert|offen)$/.test(b.zustand)).map((b) => b.name).join(" · ") || "Nichts.", geste: gesteSatz(gesten) } };
+  });
+}
 
 export function modell(opt = {}) {
   if (!txt(opt.ziel)) return alleBaustellen(opt);
@@ -75,6 +90,7 @@ export function modell(opt = {}) {
       bedingungen: [{ id: "eingetragen", name: `Eingetragen: ${da} von ${l.length}`, zustand: fehlt ? "offen" : "ok" }], gesten,
       fuenf: { geplant: `${zahlWort(l.length, "Bericht", "Berichte")}.`, getan: `${da} eingetragen.`, beweise: "Die Berichte in der App.", fehlt: fehlt ? `${fehlt} ${vorbei ? "überfällig" : "offen"}.` : "Nichts.", geste: gesteSatz(gesten) } });
   }
+  if (K.sichten.includes("projekte")) { if (!istGelesen(K.q, "auftraege")) nichtGelesen.push({ id: "auftraege", name: "Aufträge und LV" }); else objekte.push(...auftragObjekte(K, S)); }
   const kaesten = new Set(schichtenLesen(K, () => true).filter((s) => s.bauId === ziel).map((s) => `${s.montag}|${s.bi}`));   // toutes les semaines lues
   objekte.push(...stueckObjekte(K, S, (montag, bi) => kaesten.has(`${montag}|${bi}`)));
   // les Abläufe en cours et les signaux de cette Baustelle : ce que l'intérieur d'aujourd'hui en dit déjà (motifs retirés)

@@ -276,7 +276,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
   };
   // KARTE ANTWORTET 22.12 (planspiel:karte_fuenf_fragen_1222 ; AUS ou lieu sans réponse : null, la couche d'hier) : les cinq questions du lieu, à droite
   const fragenSeite = (id) => { try { const F = typeof window !== "undefined" && window.PL ? window.PL.fragen : null; return F && F.hat(id) ? (platz) => F.innen(platz, id) : null; } catch { return null; } };
-  const oeffnen = (el, id, { zu = null, einstellen = null, kw = null, titel = null, viertel = null } = {}) => {
+  const oeffnen = (el, id, { zu = null, einstellen = null, fiche = null, kw = null, titel = null, viertel = null } = {}) => {
     const w = was(id);
     if (!el || !w || w.art !== "innen") return false;
     schliessen();
@@ -287,7 +287,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     // pas, et PL.heim d'un id inconnu de la ville rend son repli (« Regler »), qui serait inventé : le fil est « Stadt › <Ablauf> »
     const ablauf = w.ref && typeof w.ref === "object" && w.ref.domaene === "ablauf";
     app._innenSchicht = { wurzel, props: { elementId: txt(id), start: w.ref, startTitel: zentrale ? "Autopilot" : txt(titel) || null, viertel: zentrale || ablauf ? null : txt(viertel) || null, thema: "dunkel", stand: 0, seite: fragenSeite(id),
-      zu: () => { schliessen(); if (zu) zu(); }, einstellen: einstellen && !ablauf ? () => { schliessen(); einstellen(); } : null } };
+      zu: () => { schliessen(); if (zu) zu(); }, einstellen: einstellen && !ablauf ? () => { schliessen(); einstellen(); } : null, ...(fiche && !ablauf ? { fiche: (r) => { schliessen(); fiche(r); } } : {}) } };   // fiche : C2-PS-INNEN-W1 1222
     malen();
     const f = piedFuer(id, an ? { an } : {}); if (f) fussLaden(app._innenSchicht, f);   // PLANSPIEL 1221 (clés AUS : rien)
     return true;

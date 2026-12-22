@@ -23,7 +23,7 @@ export { INNEN_MODELL_SCHALTER, innenModellAn };
 
 const SCHICHT = ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren"];
 /** Ce que chaque domaine reçoit en plus. */
-export const W1_QUELLEN = Object.freeze({ baustelle: [...SCHICHT, "fotos", "rechnungsdateien", "unterschriftsdokumente"], baustellen: SCHICHT, wochenplan: SCHICHT, mitarbeiter: SCHICHT, sakra: SCHICHT, projekte: SCHICHT, berichte: ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "kontoMa"] });
+export const W1_QUELLEN = Object.freeze({ baustelle: [...SCHICHT, "auftraege", "fotos", "rechnungsdateien", "unterschriftsdokumente"], baustellen: SCHICHT, wochenplan: SCHICHT, mitarbeiter: SCHICHT, sakra: SCHICHT, projekte: [...SCHICHT, "auftraege"], berichte: ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "kontoMa"] });
 /** Les droits d'écrire que les gestes des domaines demandent. */
 export const BEREICHE = Object.freeze(["plan", "bestaetigung", "durchfuehrung", "ln", "ln_anforderung", "material", "unterkunft", "fahrgemeinschaft", "antraege", "kraftstoff", "sakra", "projekte", "nachtrag", "nachtrag_entscheiden", "dateien"]);
 
@@ -92,7 +92,7 @@ const kv = (key, leer) => import("../../../lib/storage.js").then((m) => m.sGetSt
 /** Les pièces déposées d'une Baustelle : la lecture du Datencenter (innenW3Belege1222.js), une seule fois pour les trois sortes. Sans l'écran Datencenter,
  *  ou une sorte que ce profil n'y voit pas : null → « nicht gelesen ». Le titre d'une photo est un nom de fichier : jamais repris. */
 const STUECK = { fotos: "foto", rechnungsdateien: "rechnung", unterschriftsdokumente: "ausgangsdokument" }, einmal = new WeakMap();
-const stuecke = (name) => async (b, rechte, profil, laden = null) => {
+const stuecke = (name) => async (b, rechte, profil, _zeit, laden = null) => {
   if (!rechte.includes("datencenter")) return null;
   if (!einmal.has(b)) einmal.set(b, (async () => (laden || (await import("./innenW3Belege1222.js")).belegeLaden)(Object.values(STUECK), { profil, weeks: b.weeks }))());
   const r = await einmal.get(b);
@@ -115,6 +115,7 @@ export const W1_LESEN = Object.freeze({
     const dok = await Q.queryClient.fetchQuery({ ...L.dokumenteListeAbfrage(), staleTime: 60000 });   // le même cache que l'écran LN
     return lnDigitalFlach(b.weeks, dok, { index: A.abgeleiteteLnIndex, zustand: A.abgeleiteterLn });
   },
+  auftraege: async (b, rechte) => (rechte.includes("projekte") ? (await import("./innenW1Rechnen1222.js")).auftraegeLesen(b) : null),
   fotos: stuecke("fotos"), rechnungsdateien: stuecke("rechnungsdateien"), unterschriftsdokumente: stuecke("unterschriftsdokumente"),
   sperren: async (b) => sperrenNurLesen(() => import("../../../lib/storage.js").then((m) => m.sGetStand(SPERREN_KEY, null)), { weeks: b.weeks, mitarbeiter: b.mitarbeiter }),
   kontoMa: async (b, rechte) => {

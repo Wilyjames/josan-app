@@ -37,7 +37,7 @@ export const RAEUME = Object.freeze({
     R("tagesberichte", "Tagesberichte", "Schreibpult", "Kein Tagesbericht ist offen.", ["tbStand"]),
     R("offen", "Nachweis einholen", "Posteingang", "Kein Nachweis ist einzuholen.", ["weeks", "lnStaende", "lnDigital"]),
     R("pruefung", "LN-Management", "Prüftisch", "Kein Nachweis wartet auf die Prüfung.", ["weeks", "lnStaende"]),
-    R("korrektur", "Korrektur", "Rückgabefach", "Kein Nachweis ist zurückgegeben.", ["weeks", "lnStaende"]),
+    R("korrektur", "Korrektur", "Rückgabefach", "Kein Nachweis ist zurückgegeben, auch nicht aus früheren Wochen.", ["weeks", "lnStaende"]),
     R("fertig", "Archiv", "Aktenschrank", "Diese Woche ist noch nichts vollständig abgeschlossen.", ["weeks"]),
   ]),
   mitarbeiter: Object.freeze([
@@ -107,7 +107,7 @@ const ZURUECK = Object.freeze({
 
 /** La porte suivante quand ce n'est pas la pièce d'à côté : un Nachweis à venir va à « Nachweis einholen », un Tagesbericht droit au Archiv… */
 const TUER_NACH = Object.freeze({
-  berichte: { kommt: "offen", frueher: "fertig", tagesberichte: "fertig", pruefung: "fertig", korrektur: "pruefung" }, projekte: { aufsetzen: "laeuft", ruht: "laeuft", laeuft: "fertig", nt_abrechnen: "fertig" }, mitarbeiter: { abwesend: "besetzung" },
+  berichte: { kommt: "offen", frueher: "pruefung", tagesberichte: "fertig", pruefung: "fertig", korrektur: "pruefung" }, projekte: { aufsetzen: "laeuft", ruht: "laeuft", laeuft: "fertig", nt_abrechnen: "fertig" }, mitarbeiter: { abwesend: "besetzung" },
 });
 
 /** Le mot du meuble → sa forme dessinée (_vertrag.js#MOEBEL du socle). */

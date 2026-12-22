@@ -99,7 +99,7 @@ export function pfadAus(stapel, { viertel = null, titel = null } = {}) {
  * La couche. `lesen(ref)` → host/innen.js#innenLesen (par le pont) ; `ansichtLaden(domaene)` → le composant de la vue ;
  * `zu()` rend la ville ; `einstellen()` (facultatif) ouvre la fiche d'hier sur « Einstellen » ; `viertel` : le nom du quartier.
  */
-export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null, standZusatz = null, kopfZeile = null, fokusHalten = false, fuss = null, fussOben = null, elementId = null, planAn = undefined, seite = null }) {
+export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null, fiche = null, standZusatz = null, kopfZeile = null, fokusHalten = false, fuss = null, fussOben = null, elementId = null, planAn = undefined, seite = null }) {
   const [stapel, setStapel] = useState(() => [{ ref: start, titel: txt(startTitel) || null }]);
   const [anzeige, setAnzeige] = useState(null);   // { ebene, ergebnis, Ansicht }
   const [alleJe, setAlleJe] = useState({});   // par niveau : les listes que l'utilisateur a dépliées en entier (« Alle n zeigen »)
@@ -211,7 +211,7 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
     ) : null;
     rumpf = (<>{regler}
       <AnsichtGrenze key={ebene} stand={stand} ersatz={eigen(TEXT.ansicht)}>
-        <Ansicht innen={e.modell} pfad={pfad} onZiel={onZiel} onZurueck={zurueck} nacht thema={thema} aktionen={aktionen}
+        <Ansicht innen={e.modell} pfad={pfad} onZiel={onZiel} onZurueck={zurueck} nacht thema={thema} aktionen={aktionen} onFiche={oben === 0 && fiche ? fiche : null}
           anker={e.anker || null} filter={e.filter || null} hinweis={e.hinweis || null} alle={alle} onAlle={onAlle}
           auswahl={auswahl} onAuswahl={onAuswahl} standZusatz={typeof standZusatz === "function" ? standZusatz(e.modell) : null} standZusatzFuer={typeof standZusatz === "function" ? standZusatz : null} />
       </AnsichtGrenze></>

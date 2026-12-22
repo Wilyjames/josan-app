@@ -64,6 +64,7 @@ export const BAU_CSS = `
 .el .gb-dach{opacity:0;pointer-events:none}
 .el .gb-schild{position:absolute;transform:translate(-50%,calc(-100% - 2.5rem));display:grid;grid-template-columns:minmax(0,1fr);width:max-content;max-width:12.5rem;padding:.1875rem .4375rem .25rem;border:1px solid var(--el-rand);border-radius:.5rem;background:rgba(8,18,27,.9);text-align:left;cursor:pointer;line-height:1.2}
 .el .gb-schild::after,.el .gb-raum::after,.el .gb-tor::after{content:"";position:absolute;inset:-.25rem 0;min-height:2.75rem}
+.el .gb-schild:not([data-kurz],[data-eng]){z-index:1}
 .el .gb-schild i{font-style:normal;font-weight:800;margin-right:.3125rem;color:var(--el-leise)}
 .el .gb-schild b{font-weight:700;font-size:var(--fs-sm,.8125rem);overflow-wrap:anywhere}
 .el .gb-schild span{color:var(--el-tx);font-size:var(--fs-xs,.75rem);overflow-wrap:anywhere}
@@ -96,6 +97,8 @@ export const BAU_CSS = `
 .el[data-winzig] .gb-schild:is([data-kurz],[data-eng]):not(:hover,:focus-visible){width:.75rem;height:.75rem}.el[data-winzig] .gb-schild:is([data-kurz],[data-eng]):not(:hover,:focus-visible) i{font-size:.5625rem}
 .el[data-winzig] .gb-raum[data-hoch]{margin-top:-1.75rem}.el[data-winzig] .gb-tor:not([data-aus]){transform:translate(-72%,calc(-100% - .25rem))}
 .el[data-winzig] :is(.gb-gruppe[data-eng],.gb-schild[data-kurz][data-z=ok]):not(:focus-visible){display:none}
+/* C2-PS-INNEN-W1 : au doigt, le survol simulé dépliait le signe juste avant le clic ; il sautait et le doigt touchait la porte dessous */
+@media (hover:none){.el .gb-schild:is([data-kurz],[data-eng]):not(:focus-visible){padding:0;transform:translate(-50%,calc(-100% - var(--gb-kopf,2.5rem)));width:1.25rem;height:1.25rem;border-radius:50%;place-items:center;overflow:visible}.el .gb-schild:is([data-kurz],[data-eng]):not(:focus-visible) b{display:none}.el .gb-schild:is([data-kurz],[data-eng]):not(:focus-visible) span{font-size:0}.el .gb-schild:is([data-kurz],[data-eng]):not(:focus-visible) i{margin:0;font-size:var(--fs-xs,.75rem);line-height:1}.el[data-winzig] .gb-schild:is([data-kurz],[data-eng]):not(:focus-visible){width:.75rem;height:.75rem}.el[data-winzig] .gb-schild:is([data-kurz],[data-eng]):not(:focus-visible) i{font-size:.5625rem}}
 .el .gb-mehr{margin-top:.75rem}.el .gb-mehr summary{min-height:2.75rem;display:flex;align-items:center;font-weight:700;cursor:pointer}.el .gb-mehr summary::before{content:"+";width:1.25rem;color:var(--el-leise)}.el .gb-mehr[open] summary::before{content:"−"}.el .gb-mehr summary:focus-visible{outline:.1875rem solid var(--el-cy)}
 .el .gb-inhalte li{padding:.3125rem 0;border-top:1px solid var(--ps-rand,#1D3549)}.el .gb-inhalte b{font-weight:600}.el .gb-inhalte li>span{display:block;color:var(--el-tx);font-size:var(--fs-sm,.8125rem)}
 .el .gb-inhalte a{display:flex;align-items:center;justify-content:space-between;min-height:2.75rem;font-weight:600;text-decoration:none;color:var(--tinte,#F2F7FA)}
