@@ -899,3 +899,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-22T07:25Z	c2/planspiel-t5-trous-1222	badc27c064	C2-PS-KONZEPT-T5	C2	CONTROLE-OK	-	planspiel:t5_ablaeufe_spiel_1222	base 96f4924f75 (1 commits)
 2026-12-22T07:35Z	c2/rouges-suite-p14-1221	4709fdffb8	C2-ROUGES	COORD2	CONTROLE-OK	-	fix:planspiel_katalog_d1_1222	base 88d03b4bd2 (2 commits)
 2026-12-22T07:36Z	c2/rouges-suite-p14-sql-1221	2aebff7d35	C2-ROUGES	COORD2	CONTROLE-OK	20261217120300_vernetzung_kette.sql,20261217120500_vernetzung_wirkung.sql,20261217120600_vernetzung_ereignis.sql,20261217120700_vernetzung_luecken.sql,20261222124000_vernetzung_d1_nachtrag_1222.sql,20261222124100_auto_max_d1_nachtrag_1222.sql	fix:planspiel_katalog_d1_1222	base 88d03b4bd2 (3 commits)
+2026-12-22T07:41Z	c2/planspiel-t5-ersatz-1222	76ebdd2595	C2-PS-KONZEPT-T5	C2	CONTROLE-OK	-	planspiel:t5_ablaeufe_spiel_1222,planspiel:t5_ersatz_nachtrag_1222	base 96f4924f75 (2 commits)
