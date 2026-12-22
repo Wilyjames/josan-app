@@ -1,7 +1,7 @@
 // C2-PS-INNEN-W1 · 22.12.2026 — DOMAINE « Sakra » (le Sakra sur place, konzept §2 plan B et §10 ; contrat CONTRAT-INNEN-1222). Pur, voir _w1.js.
 // Le fil d'une Schicht vu par son Sakra : désigné → prêt → sur place → preuve rendue → preuve acceptée. L'objet change de forme en
 // avançant : une Schicht sans Sakra, puis la personne, puis le Leistungsnachweis.
-import { kontext, schichtenLesen, schichtObjekt, schichtUrteil, lnObjekt, lnFaellig, nichtGelesenVon, modellBauen, verweigertModell, geste, gesteSatz, nurEchte, zahlWort, datum, std, NG, nachDringlichkeit } from "./_w1.js";
+import { kontext, schichtenLesen, schichtObjekt, schichtUrteil, lnObjekt, lnFaellig, nichtGelesenVon, modellBauen, verweigertModell, geste, gesteSatz, nurEchte, zahlWort, datum, std, NG, nachDringlichkeit, tagKurz } from "./_w1.js";
 import { RAEUME } from "./_raeume.js";
 
 export const DOMAENE = "sakra";
@@ -17,7 +17,7 @@ function sakraObjekt(K, s, p, stufe) {
   const B = [{ id: "sakra", name: `Als ${p.funktion || "Sakra"} eingeteilt`, zustand: "ok" }, ...eigen, { id: "team", name: team.length ? `Team und Schicht: ${team.map((b) => b.name).join(", ")}` : "Team und Schicht: vollständig", zustand: team.length ? ["blockiert", "offen", "ohne"].find((z) => team.some((b) => b.zustand === z)) : "ok" }];
   const w = ["blockiert", "offen", "ohne"].map((z) => B.find((b) => b.zustand === z)).find(Boolean), zustand = w ? w.zustand : "ok";
   const gesten = nurEchte([...u.gesten.filter((g) => g.id !== "oeffnen"), geste(K, "sakra_kanal", "Sakra im Kanal anschreiben", { view: "wa", montag: s.montag, bereich: "sakra" })]);
-  return { id: `sakra:${s.montag}:${s.bi}-${s.d}-${p.pi}`, art: "person", name: `${p.anzeige}, ${s.baustelle}, ${datum(s.datum)}`, stufe, zustand, grund: w ? `${w.name}.` : null, verantwortlich: w ? "Einsatzleitung" : null, frist: w ? datum(s.datum) : null, stunden: u.stunden,
+  return { id: `sakra:${s.montag}:${s.bi}-${s.d}-${p.pi}`, art: "person", name: p.anzeige, titel: `${p.anzeige}, ${s.baustelle}, ${datum(s.datum)}`, kurz: `${tagKurz(s)} · ${team.length || w ? "noch offen" : s.baustelle}`, stufe, zustand, grund: w ? `${w.name}.` : null, verantwortlich: w ? "Einsatzleitung" : null, frist: w ? datum(s.datum) : null, stunden: u.stunden,
     links: nurEchte([s.id, p.maId && K.sieht(p.maId) && `mitarbeiter:${p.maId}`, s.bauId && `baustelle:${s.bauId}`]), bedingungen: B, gesten,
     fuenf: { geplant: `Führt am ${datum(s.datum)} ${zahlWort(u.koepfe, "Person", "Personen")} auf ${s.baustelle}${u.stunden != null ? `, ${std(u.stunden)} ohne Pausenabzug` : ""}.`, getan: `${zahlWort(s.personen.length, "Person", "Personen")} eingeteilt.`,
       beweise: `Eigene Bestätigung: ${p.bestaetigt == null ? NG : p.bestaetigt === "bestaetigt" ? "ja" : p.bestaetigt === "abgelehnt" ? "abgelehnt" : "noch nicht"}.`, fehlt: B.filter((b) => b.zustand !== "ok").map((b) => b.name).join(" · ") || "Nichts. Nach der Schicht folgt der Leistungsnachweis.", geste: gesteSatz(gesten) } };
@@ -29,7 +29,7 @@ export function modell(opt = {}) {
   const bau = { plan: "sakra" }, nichtGelesen = nichtGelesenVon(K.q, QUELLEN);
   if (!K.g) nichtGelesen.push({ id: "kw", name: "Kalenderwoche" });
   const S = K.g ? schichtenLesen(K) : null;
-  if (!S) return modellBauen({ frage: FRAGE, ...bau, nichtGelesen, leer: `Wochenplan: ${NG}.` });
+  if (!S) return modellBauen({ frage: FRAGE, ...bau, kw: K.g ? K.g.kw : null, nichtGelesen, leer: `Wochenplan: ${NG}.` });
   const lebt = S.filter((s) => !s.storniert && !s.ausfall), objekte = [];
   for (const s of lebt) {
     const sakras = s.personen.filter((p) => p.sakra && (!p.maId || K.sieht(p.maId)));
@@ -47,7 +47,7 @@ export function modell(opt = {}) {
   }
   objekte.sort((a, b) => FOLGE.indexOf(a.stufe) - FOLGE.indexOf(b.stufe) || nachDringlichkeit(a, b));
   const ohne = objekte.filter((o) => o.stufe === "ohne_sakra").length, offen = objekte.filter((o) => o.stufe === "nachweis"), ungelesen = offen.filter((o) => o.zustand === "ohne").length, n = offen.length - ungelesen;
-  return modellBauen({ frage: FRAGE, ...bau, objekte, nichtGelesen,
+  return modellBauen({ frage: FRAGE, ...bau, kw: K.g ? K.g.kw : null, objekte, nichtGelesen,
     antwort: !lebt.length ? null : `${ohne ? `${zahlWort(ohne, "kommende Schicht", "kommende Schichten")} ohne Sakra` : "Jede kommende Schicht hat einen Sakra"}, ${n ? `${zahlWort(n, "Nachweis", "Nachweise")} offen` : ungelesen ? `Nachweise: ${NG}` : "kein Nachweis offen"}.`,
     leer: lebt.length ? null : `Keine Schicht in der ${K.kwText}.` });
 }

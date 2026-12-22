@@ -26,8 +26,8 @@ describe("Berichte et LN-Management : chaque heure est-elle prouvée ?", () => {
     ohneQuelle(modell, ["lnStaende", "lnDigital", "tbStand", "bestaetigungen"]);
   });
   it("Tagesberichte : le nom par le compte relié, sinon « Konto n » ; aucun rang", () => {
-    expect(obj(M, "tagesbericht:k1")).toMatchObject({ name: "Tagesberichte Dora Demo", zustand: "offen", grund: "Offen am 15.12.2026." }); expect(gesten(obj(M, "tagesbericht:k1"))).toEqual(["erinnern"]);
-    expect(obj(M, "tagesbericht:k2")).toMatchObject({ name: "Tagesberichte Konto 2", zustand: "ok", gesten: [] });
+    expect(obj(M, "tagesbericht:k1")).toMatchObject({ titel: "Tagesberichte Dora Demo", zustand: "offen", grund: "Offen am 15.12.2026." }); expect(gesten(obj(M, "tagesbericht:k1"))).toEqual(["erinnern"]);
+    expect(obj(M, "tagesbericht:k2")).toMatchObject({ titel: "Tagesberichte Konto 2", zustand: "ok", gesten: [] });
   });
   it("chaque partie selon son écran", () => {
     expect(modell(opt({ rechte: ["ln"] })).objekte.every((o) => o.art === "beleg")).toBe(true); expect(modell(opt({ rechte: ["berichte"] })).objekte.every((o) => o.art === "dokument")).toBe(true);

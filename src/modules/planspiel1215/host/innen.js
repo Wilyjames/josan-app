@@ -15,6 +15,7 @@
 //     Stammdaten ; jamais de paie, de motif d'absence, ni de ville pour un Mitarbeiter.
 //  Rien ici n'écrit, ne lit le serveur ni ne démarre de minuterie — sauf, clé planspiel:innen_quellen_1218 AN, les lectures d'écran de innenQuellenJe.js à l'ouverture d'un intérieur.
 // ============================================================
+import { innenModellAn, INNEN_MODELL_DOMAENE } from "../../../lib/planspielInnenModell1222.js";   // C2-PS-INTERIEURS-3 1222
 import { bildQuellenAn, PROFIL_DOMAENEN, profilBild1221 } from "../../../lib/fixPlanspielInnenBild1221.js";   // C2-INNEN2 1221
 import ZUORDNUNG from "../lesen/innen/zuordnung.gen.json";
 import { schalterAn } from "../../../lib/schalterKarte.js"; import { innenKwAn } from "../lesen/innen/_kw.js"; import { kwGrenzen, kwVon } from "../lesen/innen/kw.js";   // C2-NICHT-GELESEN P1 (fix:planspiel_innen_kw_1221 AUS : rien)
@@ -27,7 +28,7 @@ import { baustellenNamenAus } from "../lesen/baustellen.js";
 import { schichtenAusWeeks } from "../lesen/innen/_schichten.js";   import { innenSperren1220, sperrenModell1220 } from "./innenSperrenLesen1220.js";   import { innenBauMaterial1220 } from "./innenBauMaterial1220.js";   // L4 1220 (fix:planspiel_innen_sperren_1220, AUS : rien n'est lu, modèle tel quel) ; L5 1220 (fix:planspiel_innen_bau_material_1220, AUS : rien d'ajouté)
 import { baustellenIndex } from "../lesen/innen/_innen.js";   import { innenQuellenJe, innenStempel } from "./innenQuellenJe.js";   import { innenListenQuellen } from "./innenListen1220.js";   import { innenListenBaustelle } from "./innenListenBaustelle1220.js";   // PS-C6 lot B 1220 (fix:planspiel_innen_listen_quellen_1220, AUS : le même objet)   // QUELLEN 19.12 (planspiel:innen_quellen_1218, AUS : le même objet)
 import { innenSignaleQuellen, innenSignaleSektion } from "./innenSignale1220.js";   import { innenMeldungenDazu } from "./innenMeldungen1220.js";   // P-INNEN-MELDUNGEN 1220 (fix:planspiel_innen_meldungen_1220, AUS : le même objet, rien n'est lu)   // P-INNEN-SIGNALE 1220 (fix:planspiel_innen_signale_1220, AUS : le même objet)
-import { innenW1Modell1222, SAKRA_DOMAENE, SAKRA_ELEMENT, sakraInnen } from "./innenW1Modell1222.js"; import { innenModellAn } from "./innenW1Lesen1222.js";   // C2-PS-INNEN-W1 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel)
+import { bauOrt1222, innenW1Modell1222, SAKRA_DOMAENE, SAKRA_ELEMENT, sakraInnen } from "./innenW1Modell1222.js";   // C2-PS-INNEN-W1 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel)
 import { innenW3Modell1222 } from "./innenW3Modell1222.js";   // C2-PS-INNEN-W3 1222
 import { innenReal1220 } from "./innenReal1220.js";   // K-INNEN-REAL 1220 (fix:innen_real_1220, AUS : le modèle tel quel)
 import { aktiveProjekte } from "../../zwillingRegler/leitstand/lvAbrufe.js";   // les projets actifs : la même lecture que les maisons (baustellenQuelle.js)
@@ -186,6 +187,7 @@ export function innenQuellen(q = {}, { stammdatenMitarbeiter = null, baustellenN
   if (x.dossiers && !x.dossiers.fehler) out.dossiers = x.dossiers;
   out.profilNamen = istObj(x.profilNamen) ? x.profilNamen : DROLE_LABEL;
   if (x.leitstand && Array.isArray(x.leitstand.weeks)) out.weeks = x.leitstand.weeks;
+  if (innenModellAn(an) && x.leitstand && istObj(x.leitstand.lnState)) out.lnState = x.leitstand.lnState;   // C2-PS-INTERIEURS-3 1222 : l'état des LN déjà lu par le Leitstand (AUS : champ absent)
   if (Array.isArray(stammdatenMitarbeiter)) out.mitarbeiter = stammdatenMitarbeiter;
   const bs = innenBaustellen({ carnet: Array.isArray(baustellenNamen) ? baustellenNamen : null, weeks: out.weeks || null,
     projekte: x.leitstand && Array.isArray(x.leitstand.projekte) ? x.leitstand.projekte : null });   // bau.1c36798f : la Baustelle d'un projet seulement
@@ -259,5 +261,13 @@ export async function innenLesen(ref, { profil = null, heute = null, q = null, k
   }
   // C2-PS-INNEN-W3 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel, rien lu) : le bâtiment du lieu, champ `modell1222`
   modell = await innenW3Modell1222(e, modell, quellen || innenQuellen(q || {}), { rechte, profil, heute, kw, selbst: opt.selbst, an });
+  // C2-PS-INTERIEURS-3 1222 (planspiel:innen_modell_1222, AUS : rien chargé) : le bâtiment dessiné, EN PLUS du modèle d'hier (que la vue garde
+  // sous « Alle bisherigen Angaben ») ; pas de bâtiment pour ce lieu ou lecture illisible → l'intérieur d'hier
+  if (modell.verweigert !== true && innenModellAn(an)) {
+    let m; try { m = await (await import("./innenModell1222.js")).modell1222Lesen(e, quellen || innenQuellen(q || {}, { an }), { profil, heute, kw, rechte, an, ...(jeLaden === innenQuellenJe ? {} : { jeLaden }) }); } catch { m = null; }
+    if (m) return { art: "innen", domaene: INNEN_MODELL_DOMAENE, anker: e.anker, filter: e.filter, ziel: e.ziel, hinweis: e.hinweis, modell: { ...modell, ...m } };
+    // C2-PS-INNEN-W1 1222 : un lieu dont le modèle est déjà posé (W1, W3) → le même dessin, la vue d'hier dessous
+    if (istObj(modell.modell1222)) return { art: "innen", domaene: INNEN_MODELL_DOMAENE, anker: e.anker, filter: e.filter, ziel: e.ziel, hinweis: e.hinweis, modell: { ...modell, ort1222: bauOrt1222(e, modell), gestern1222: e.domaene } };
+  }
   return { art: modell.verweigert === true ? "verweigert" : "innen", domaene: e.domaene, anker: e.anker, filter: e.filter, ziel: e.ziel, hinweis: e.hinweis, modell };
 }

@@ -21,17 +21,17 @@ export function modell(opt = {}) {
   if (!K.g) nichtGelesen.push({ id: "kw", name: "Kalenderwoche" });
   const stamm = (Array.isArray(K.q.baustellen) ? K.q.baustellen : []).find((b) => istObj(b) && txt(b.id) === ziel);
   const name = (stamm && txt(stamm.name)) || "Baustelle";
-  if (!alle) return modellBauen({ frage: FRAGE, ...bau, nichtGelesen, titel: name, leer: `Wochenplan: ${NG}.` });
+  if (!alle) return modellBauen({ frage: FRAGE, ...bau, kw: K.g ? K.g.kw : null, nichtGelesen, titel: name, leer: `Wochenplan: ${NG}.` });
   const adresse = alt && istObj(alt.objekte) && !/^nicht gelesen/i.test(txt(alt.objekte.adresse)) ? txt(alt.objekte.adresse) || null : null;
   const S = alle.filter((s) => s.bauId === ziel), am = (iso) => (K.g.tage.indexOf(isoTag(iso)));
   const objekte = [];
   for (const s of S) {
-    objekte.push(schichtObjekt(K, s, { name: `Schicht ${datum(s.datum)}${s.von ? `, ${s.von}${s.bis ? `–${s.bis}` : ""}` : ""}${s.spur ? `, ${s.spur}` : ""}` }));
+    objekte.push(schichtObjekt(K, s, { name: `Schicht ${datum(s.datum)}` }));
     if (lnFaellig(s)) objekte.push(lnObjekt(K, s, /^(akzeptiert|unterschrieben)$/.test(s.ln.st || "") ? "ablage" : "nachweis"));
     if (!s.storniert && !s.ausfall) s.material.forEach((m, i) => {
       const gesten = m.offen ? nurEchte([geste(K, "material", "Material klären", { view: "material", montag: s.montag, bereich: "material" })]) : [];
       const menge = [m.menge, m.einheit].filter(Boolean).join(" ");
-      objekte.push({ id: `material:${s.bi}-${s.d}-${i}`, art: "material", name: menge ? `${m.name}, ${menge}` : m.name, stufe: "vorbereitung", zustand: m.offen ? "offen" : "ok", grund: m.offen ? `Stand: ${m.status}.` : null,
+      objekte.push({ id: `material:${s.bi}-${s.d}-${i}`, art: "material", name: m.name, titel: menge ? `${m.name}, ${menge}` : m.name, kurz: `${menge || "Menge fehlt"} · ${m.offen ? "offen" : "ok"}`, stufe: "vorbereitung", zustand: m.offen ? "offen" : "ok", grund: m.offen ? `Stand: ${m.status}.` : null,
         verantwortlich: m.offen ? "Material" : null, frist: m.offen && !s.vorbei ? datum(s.datum) : null, stunden: null, links: [s.id],
         bedingungen: [{ id: "geplant", name: "Im Wochenplan eingetragen", zustand: "ok" }, { id: "stand", name: `Stand: ${m.status || "nicht eingetragen"}`, zustand: m.offen ? "offen" : m.status ? "ok" : "ohne" }], gesten,
         fuenf: { geplant: `${menge || "Menge nicht eingetragen"} für den ${datum(s.datum)}.`, getan: m.status ? `Stand im Plan: ${m.status}.` : "Kein Stand eingetragen.", beweise: m.status ? "Der Stand im Wochenplan." : "Keine.", fehlt: m.offen ? `Klärung: ${m.status}.` : m.status ? "Nichts." : "Der Stand.", geste: gesteSatz(gesten) } });
@@ -49,7 +49,7 @@ export function modell(opt = {}) {
     const tage = S.filter((s) => s.personen.some((p) => p.maId && p.maId === txt(u.ma)) && !s.storniert && !s.ausfall), ohne = tage.filter((s) => s.datum < isoTag(u.von) || (isoTag(u.bis) && s.datum > isoTag(u.bis)));
     const gesten = nurEchte([ohne.length ? geste(K, "bett", "Unterkunft verlängern", { view: "unterkunft", bereich: "unterkunft" }) : geste(K, "bett_ansehen", "Unterkunft ansehen", { view: "unterkunft" })]);
     const wer = K.anzeige(txt(u.ma)), zeit = `${datum(u.von)} bis ${datum(u.bis) || "offen"}`;
-    objekte.push({ id: `bett:${txt(u.ma) || i}:${isoTag(u.von)}`, art: "bett", name: `Bett für ${wer}`, stufe: "vorbereitung", zustand: ohne.length ? "offen" : "ok", grund: ohne.length ? `Kein Bett am ${ohne.map((s) => datum(s.datum)).join(", ")}.` : null,
+    objekte.push({ id: `bett:${txt(u.ma) || i}:${isoTag(u.von)}`, art: "bett", bild: { plaetze: 1, belegt: 1 }, name: `Bett ${wer}`, titel: `Bett für ${wer}`, stufe: "vorbereitung", zustand: ohne.length ? "offen" : "ok", grund: ohne.length ? `Kein Bett am ${ohne.map((s) => datum(s.datum)).join(", ")}.` : null,
       verantwortlich: ohne.length ? "Unterkunft" : null, frist: ohne.length ? datum(ohne[0].datum) : null, stunden: null, links: nurEchte([txt(u.ma) && `mitarbeiter:${txt(u.ma)}`, ...tage.map((s) => s.id)]),
       bedingungen: [{ id: "zeitraum", name: `Belegt: ${zeit}`, zustand: "ok" }, { id: "deckt", name: ohne.length ? "Deckt nicht alle Schichten" : tage.length ? "Deckt alle Schichten" : "Keine Schicht in dieser Woche", zustand: ohne.length ? "offen" : tage.length ? "ok" : "ohne" }], gesten,
       fuenf: { geplant: `Bett ${zeit}.`, getan: "Die Belegung ist eingetragen.", beweise: "Eintrag in der Unterkunft.", fehlt: ohne.length ? `Bett am ${ohne.map((s) => datum(s.datum)).join(", ")}.` : "Nichts.", geste: gesteSatz(gesten) } });
@@ -69,7 +69,7 @@ export function modell(opt = {}) {
     const da = l.filter(Boolean).length,   // le statut d'un jour peut nommer une absence : on ne montre que « eingetragen » ou non
       fehlt = l.length - da, vorbei = K.heute && K.g.tage[d] < K.heute;
     const gesten = nurEchte([geste(K, "berichte", fehlt ? "An den Tagesbericht erinnern" : "Tagesberichte ansehen", { view: "berichte" })]);
-    objekte.push({ id: `tagesbericht:${K.g.tage[d]}`, art: "dokument", name: `Tagesberichte ${datum(K.g.tage[d])}`, stufe: fehlt ? "nachweis" : "ablage", zustand: fehlt ? "offen" : "ok", grund: fehlt ? `${zahlWort(fehlt, "Bericht ist", "Berichte sind")} noch leer.` : null,
+    objekte.push({ id: `tagesbericht:${K.g.tage[d]}`, art: "dokument", name: `Bericht ${datum(K.g.tage[d])}`, titel: `Tagesberichte ${datum(K.g.tage[d])}`, kurz: `${da} von ${l.length} da`, stufe: fehlt ? "nachweis" : "ablage", zustand: fehlt ? "offen" : "ok", grund: fehlt ? `${zahlWort(fehlt, "Bericht ist", "Berichte sind")} noch leer.` : null,
       verantwortlich: fehlt ? "die eingeteilten Personen" : null, frist: null, stunden: null, links: S.filter((s) => s.d === d).map((s) => s.id),
       bedingungen: [{ id: "eingetragen", name: `Eingetragen: ${da} von ${l.length}`, zustand: fehlt ? "offen" : "ok" }], gesten,
       fuenf: { geplant: `${zahlWort(l.length, "Bericht", "Berichte")}.`, getan: `${da} eingetragen.`, beweise: "Die Berichte in der App.", fehlt: fehlt ? `${fehlt} ${vorbei ? "überfällig" : "offen"}.` : "Nichts.", geste: gesteSatz(gesten) } });
@@ -79,7 +79,7 @@ export function modell(opt = {}) {
   for (const [i, g] of (alt && Array.isArray(alt.signale) ? alt.signale : []).entries()) if (istObj(g) && txt(g.name)) objekte.push({ id: `signal:${i}:${txt(g.id)}`, art: "signal", name: txt(g.name), stufe: raumFuerSignal("baustelle", g.id), zustand: "offen", grund: `Meldung${g.datum ? ` vom ${datum(g.datum)}` : ""}: ${txt(g.name)}.`, verantwortlich: "Einsatzleitung", frist: null, stunden: null, links: g.datum ? S.filter((s) => s.datum === isoTag(g.datum)).map((s) => s.id) : [],
     bedingungen: [{ id: "gemeldet", name: "Gemeldet, noch offen", zustand: "offen" }], gesten: [], fuenf: { geplant: "Eine Meldung der App.", getan: "Die Meldung liegt vor.", beweise: g.datum ? `Meldung vom ${datum(g.datum)}.` : "Die Meldung in der App.", fehlt: "Die Klärung.", geste: "Nichts zu tun." } });
   const schichten = objekte.filter((o) => o.art === "schicht" && !(o.grund || "").match(/^(Storniert|Ausfall)/)), nein = schichten.filter((o) => o.zustand === "blockiert"), offen = schichten.filter((o) => o.zustand === "offen");
-  return modellBauen({ frage: FRAGE, titel: name, adresse, ...bau, objekte, nichtGelesen,
+  return modellBauen({ frage: FRAGE, titel: name, adresse, ...bau, kw: K.g ? K.g.kw : null, objekte, nichtGelesen,
     antwort: !schichten.length ? null : nein.length ? `Nein: ${nein[0].grund}` : offen.length ? `Noch nicht sicher: ${offen[0].grund}` : schichten.some((o) => o.zustand === "ohne") ? "Nicht sicher: es fehlt eine Lesung." : `Ja, mit ${namenListe(leute)}.`,
     leer: S.length ? null : `Keine Schicht in der ${K.kwText}.` });
 }

@@ -10,7 +10,7 @@ describe("UNE Baustelle, jour par jour", () => {
     expect(M.antwort).toMatch(/^Nein: Doppelt eingeteilt: Bert Beispiel/);
   });
   it("le matériel non livré bloque sa ligne, pas les autres", () => {
-    expect(obj(M, "material:0-3-0")).toMatchObject({ zustand: "offen", name: "Warnleuchte, 12 Stück", grund: "Stand: nicht geliefert.", verantwortlich: "Material", frist: "17.12.2026" }); expect(gesten(obj(M, "material:0-3-0"))).toEqual(["material"]);
+    expect(obj(M, "material:0-3-0")).toMatchObject({ zustand: "offen", titel: "Warnleuchte, 12 Stück", grund: "Stand: nicht geliefert.", verantwortlich: "Material", frist: "17.12.2026" }); expect(gesten(obj(M, "material:0-3-0"))).toEqual(["material"]);
     expect(gesten(obj(M, "material:0-2-0"))).toEqual([]);
   });
   it("le lit s'arrête avant la dernière Schicht : on le dit, et la geste est de prolonger", () => {

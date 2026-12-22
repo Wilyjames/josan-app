@@ -12,14 +12,14 @@
 //  Une lecture tombée, refusée ou illisible → la source n'est pas posée → le modèle dit « nicht gelesen ».
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
+import { INNEN_MODELL_SCHALTER, innenModellAn } from "../../../lib/planspielInnenModell1222.js";
 import { namensSchluessel } from "../../../lib/format.js";
 import { isoTag } from "../lesen/innen/_innen.js";
 import { kwGrenzen } from "../lesen/innen/kw.js";
 import { sperrenNurLesen, SPERREN_KEY } from "./innenSperrenLesen1220.js";
 import { kontoZuMa } from "./innenQuellen1220.js";
 
-export const INNEN_MODELL_SCHALTER = "planspiel:innen_modell_1222";   // littérale : scripts/messung-schalter-manifest.mjs la lit
-export const innenModellAn = (an = schalterAn) => { try { return an(INNEN_MODELL_SCHALTER) === true; } catch { return false; } };
+export { INNEN_MODELL_SCHALTER, innenModellAn };
 
 const SCHICHT = ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren"];
 /** Ce que chaque domaine reçoit en plus. */
