@@ -14,12 +14,31 @@ export const PIEDS = Object.freeze(Object.keys(MODULE).sort().map((k) => MODULE[
   .filter((m) => m && typeof m.passt === "function" && typeof m.an === "function" && typeof m.laden === "function"));
 
 /** Le pied d'un élément de la ville : { pied, props } si un pied lui va ET que sa clé est AN ; sinon null. */
-export function piedFuer(id, { an = null, pieds = PIEDS } = {}) {
+function erster(id, an, pieds) {
   for (const p of pieds) {
-    let props = null; try { props = p.passt(id); } catch { props = null; }
+    let props; try { props = p.passt(id); } catch { props = null; }
     if (!props || typeof props !== "object") continue;
-    let ok = false; try { ok = (an ? p.an(an) : p.an()) === true; } catch { ok = false; }
+    let ok; try { ok = (an ? p.an(an) : p.an()) === true; } catch { ok = false; }
     if (ok) return { pied: p, props };
   }
   return null;
 }
+
+/**
+ * PLANSPIEL 1222 (ville-module) : un pied qui exporte `stapel = true` se pose SOUS le pied du lieu au lieu de le prendre.
+ * Aucun pied `stapel` pour ce lieu → le premier pied seul, l'appel d'hier.
+ */
+export function piedFuer(id, { an = null, pieds = PIEDS } = {}) {
+  const haupt = erster(id, an, pieds.filter((p) => p.stapel !== true));
+  const dazu = pieds.filter((p) => p.stapel === true).map((p) => erster(id, an, [p])).filter(Boolean);
+  if (!dazu.length) return haupt;
+  const alle = haupt ? [haupt, ...dazu] : dazu;
+  if (alle.length === 1) return alle[0];
+  return { props: {}, pied: {
+    laden: () => Promise.all([import("react"), ...alle.map((f) => Promise.resolve().then(() => f.pied.laden()).catch(() => null))]).then(([R, ...teile]) => function PiedStapel({ app }) {
+      return teile.map((T, i) => (typeof T === "function" ? R.createElement(T, { key: i, ...alle[i].props, ...dazuVon(alle[i].pied, app) }) : null));
+    }),
+    dazu: (app) => ({ app }),
+  } };
+}
+const dazuVon = (p, app) => { try { return typeof p.dazu === "function" ? p.dazu(app) || {} : {}; } catch { return {}; } };
