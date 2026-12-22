@@ -33,16 +33,17 @@ export function vorabStarten(lesungen) {
   return aus;
 }
 /** La lecture `nom` partie d'avance (une seule fois), sinon fn(). Tombée : fn(), relue pour soi. */
-export async function vorabNehmen(vorab, nom, fn) {
+export async function vorabNehmen(vorab, nom, fn, gut = null) {
   const p = vorab ? vorab.get(nom) : null;
   if (!p) return fn();
   vorab.delete(nom);
-  try { return await p; } catch { return fn(); }
+  let w; try { w = await p; } catch { return fn(); }
+  return gut && !gut(w) ? fn() : w;   // `gut` : la réponse d'avance ne vaut pas (droit pas encore connu au clic) → relue à sa place d'hier
 }
-/** Pour leitstandLesen (`vorziehen`) : { nehmen(nom, fn) }. AUS : null. */
+/** Pour leitstandLesen (`vorziehen`) : { nehmen(nom, fn, gut) }. AUS : null. */
 export function leitstandVorziehen(lesungen) {
   const v = vorabStarten(lesungen);
-  return v ? { nehmen: (nom, fn) => vorabNehmen(v, nom, fn) } : null;
+  return v ? { nehmen: (nom, fn, gut) => vorabNehmen(v, nom, fn, gut) } : null;
 }
 let MODULE = null;
 /** Les modules que leitstandLesen charge par import() avant de lire : prêts d'avance (le morceau de la ville est préchargé au repos).

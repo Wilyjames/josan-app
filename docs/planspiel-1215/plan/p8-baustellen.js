@@ -225,7 +225,7 @@
   // ---------- la légende : deux signes de plus (clé AN) ----------
   function legende() {
     if (!an() || !wurzel || !wurzel.querySelector) return;
-    const ul = wurzel.querySelector(".pl-zeichen ul"); if (!ul || ul.querySelector(".pl-bau-leg")) return;
+    const ul = wurzel.querySelector(typeof window.PL_SCHNELL_1222 === "function" && window.PL_SCHNELL_1222() === true ? ".pl-zeichen>ul" : ".pl-zeichen ul") /* perf:planspiel_schnell_1222 : la liste des signes elle-même ; « la première » (AUS) peut être celle des Flüsse, la légende manquait ou se doublait selon le moment */; if (!ul || ul.querySelector(".pl-bau-leg")) return;
     ul.insertAdjacentHTML("beforeend", `<li class="pl-bau-leg"><i class="z-bau-mit"></i><span><b>Oranges Haus im Baustellen-Viertel</b> · eine Baustelle mit Schichten in der gewählten KW (✓ alle bestätigt, ! nicht alle)</span></li><li class="pl-bau-leg"><i class="z-bau-ohne"></i><span><b>Dunkles Haus im Baustellen-Viertel</b> · eine bekannte Baustelle ohne Schicht in dieser KW</span></li>`);
   }
   // les données arrivent après la ville (appDatenLaden → neuMalen → K.neuZeichnen) : on suit chaque repeinture
