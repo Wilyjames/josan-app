@@ -5,7 +5,7 @@
 //  Dépend de T5 (planspiel:konzept_versuche_wenn_1222 : PL_APP.versucheWenn, les brouillons et leur lecture O4) et de P1
 //  (planspiel:wenn_simulation_1221 : PL_APP.wennSim, le choix gardé `merk`).
 //
-//  CE QUE DIT LE CODE (vérifié) : le moteur de « Jemand fällt aus » (v2/resilienz/fragilitaet.js#entfernen) ne prend en entrée
+//  CE QUE DIT LE CODE (vérifié) : le moteur de « Jemand fällt aus » (fragilitaet.js#entfernen, lot Résilience de la V2) ne prend en entrée
 //  que les besoins, les ressources, le plan, la personne retirée et les protégés. AUCUN réglage d'« Einstellen » n'y entre :
 //  les Schichten touchées et le Ersatz sont les mêmes avec ou sans brouillon — c'est DIT, jamais maquillé.
 //  Ce que chaque brouillon change VRAIMENT dans la suite de l'Ausfall, AVANT → APRÈS, par le calcul de l'app (lecteur O4,
