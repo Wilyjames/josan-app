@@ -44,7 +44,7 @@ const gestesDeRecours = () => TAGE.flatMap((t) => gestenDesTages(t).filter((g) =
 /** Les fichiers de recours sur le disque, leur source brute. */
 const RECOURS = [...new Set(Object.values(FREI_REZEPTE).map((r) => r.rezept))];
 // n°66 (C3 NP-1220) : une recette dont le NOM est de la paie n'est jamais ouverte (exclue par le nom, AVANT la lecture ; 1 recette, comptée).
-const PAIE_NOM = /lohn|AbwesenheitenView|vertretungQuelle|(^|\/)woche\.js$|maLohnSicht|lohnPruefung/i;
+const PAIE_NOM = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée
 const ohnePaie = (liste) => liste.filter((r) => !PAIE_NOM.test(r));
 const sourceDe = (rezept) => {
   if (PAIE_NOM.test(rezept)) return null;   // jamais lue

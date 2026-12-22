@@ -102,7 +102,7 @@ describe("R58 · covoiturage du lendemain, conducteur changé — lecteur réel 
   });
   it("app identique à l'octet : un seul fichier de src (hors bancs) importe fgEcht.js — l'hôte nommé du patch I167c/03 (AUS : fgEchtLesen rend { aus: true }, FgEcht rend null)", () => {
     let out = "";
-    try { out = execFileSync("git", ["grep", "-lE", "from ['\"][./]*.*fahrgemeinschaft/fgEcht", "--", "src", ...PAIE_AUSSCHLUSS, ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":!src/lib/woche.js", ":(exclude,glob)**/__tests__/**"], { cwd: W }).toString(); } catch (e) { if (e.status !== 1) throw e; }
+    try { out = execFileSync("git", ["grep", "-lE", "from ['\"][./]*.*fahrgemeinschaft/fgEcht", "--", "src", ...PAIE_AUSSCHLUSS, ":(exclude,glob)**/__tests__/**"], { cwd: W }).toString(); } catch (e) { if (e.status !== 1) throw e; }
     expect(out.trim()).toBe("src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx");   // B pose n (19.12) : hôte posé par besoins/I167c/r58-fg/03 (I167d/I167e)
   });
 });

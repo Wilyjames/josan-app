@@ -247,9 +247,8 @@ describe("Q10 ② — boutons à icône seule : un nom accessible (cliquet)", ()
     const neu = Object.entries(jetzt).filter(([f, n]) => n > (BEKANNT[f] || 0)).map(([f, n]) => `${f} : ${n} (relevé : ${BEKANNT[f] || 0})`);
     expect(neu, "bouton(s) à icône seule SANS nom accessible (aria-label ou title)").toEqual([]);
     // R1a 20.12 (ordre n°66) : la paie est exclue PAR LE NOM (/lohn/i), jamais lue : son relevé figé n'est pas comparé, mais il est COMPTÉ (1 fichier).
-    const paieBekannt = Object.keys(BEKANNT).filter((f) => /lohn/i.test(f));
-    expect(paieBekannt, "paie exclue par le nom : le relevé figé en porte exactement 1").toHaveLength(1);
-    const besser = Object.entries(BEKANNT).filter(([f]) => !/lohn/i.test(f)).filter(([f, n]) => (jetzt[f] || 0) < n).map(([f, n]) => `${f} : ${jetzt[f] || 0} (relevé : ${n})`);
+    // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée : le relevé de paie est comparé comme les autres.
+    const besser = Object.entries(BEKANNT).filter(([f, n]) => (jetzt[f] || 0) < n).map(([f, n]) => `${f} : ${jetzt[f] || 0} (relevé : ${n})`);
     expect(besser,"réparé : baisser le relevé dans q10-sombre-a11y-1213.bekannt.json").toEqual([]);
   });
 });

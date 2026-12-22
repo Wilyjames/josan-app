@@ -390,8 +390,8 @@ describe("R33 — module V2 désactivé : parcours historique préservé", () =>
     expect(JSON.stringify(l.g)).not.toMatch(/"(A|B|V1|P1)"/);
   });
   it("GRANT/REVOKE : la table des droits du Verlauf (lue par sicht.js) est REVOKE ALL puis GRANT SELECT authenticated ; aucune migration ne la referme", () => {
-    const dir = join(WURZEL, "supabase/migrations"); const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;   // paie : nom testé AVANT lecture (PAIE_NAME + /lohn/i)
-    const treffer = readdirSync(dir).filter((f) => f.endsWith(".sql") && !PAIE_NAME.test(`supabase/migrations/${f}`) && !/lohn/i.test(f)).flatMap((f) => readFileSync(join(dir, f), "utf8").split("\n")
+    const dir = join(WURZEL, "supabase/migrations"); const PAIE_NAME = /(?!)/;   /* 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée */   // paie : nom testé AVANT lecture (PAIE_NAME + /lohn/i)
+    const treffer = readdirSync(dir).filter((f) => f.endsWith(".sql") && !PAIE_NAME.test(`supabase/migrations/${f}`)).flatMap((f) => readFileSync(join(dir, f), "utf8").split("\n")
       .filter((z) => /^\s*(revoke|grant)\b/i.test(z) && /verlauf_domaene_recht|role_permissions/.test(z)).map((z) => `${f}: ${z.trim()}`));
     expect(treffer).toEqual([
       "20261029180400_r35_verlauf_je_domaene.sql: revoke all on table public.verlauf_domaene_recht from public, anon, authenticated;",

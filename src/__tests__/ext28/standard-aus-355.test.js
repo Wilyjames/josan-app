@@ -149,7 +149,7 @@ describe("S1 · sans dateien_file / dateien_foto, l'enveloppe S1 = l'enveloppe 3
     expect(jetzt).toBe(vorher);
     // `modi` n'est lu par personne hors bancs : l'ajout au status ne change rien à l'application.
     let aus = "";
-    try { aus = execFileSync("git", ["grep", "-l", "dateienStatus", "--", "src", ":!src/__tests__", ":!src/lib/dateienSpeicher.js", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":!src/lib/woche.js"], { encoding: "utf8" }); }   // K-TOUT-4a (20.12) : exclusions littérales de la règle de paie (comme 345cbadc5d)
+    try { aus = execFileSync("git", ["grep", "-l", "dateienStatus", "--", "src", ":!src/__tests__", ":!src/lib/dateienSpeicher.js"], { encoding: "utf8" }); }   // K-TOUT-4a (20.12) : exclusions littérales de la règle de paie (comme 345cbadc5d)
     catch (e) { if (e.status !== 1) throw e; }      // git grep : 1 = aucun résultat
     const treffer = aus.split("\n").filter(Boolean);
     expect(treffer).toEqual([]);

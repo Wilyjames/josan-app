@@ -8,7 +8,7 @@
 import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète + tout chemin contenant « lohn » (casse ignorée : LohnAusgleichHinweis.jsx), AVANT toute lecture
+// 22.12 (C2-GARDES-RETRAIT-4) : import PAIE_NAME (d2-alt-spuren) retiré avec la garde de paie.
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
@@ -23,7 +23,7 @@ import { tauschStand } from "../../ausfuehrung/wirkung.js";
 import { belegStand, BELEG_STUFEN } from "../../dossier/belegStand.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
-const istPaie = (p) => { const r = (p.startsWith("/") ? path.relative(WURZEL, p) : p).split(path.sep).join("/"); return /lohn/i.test(r) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
+const istPaie = () => false;   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
 
@@ -112,13 +112,11 @@ describe("③ concept 4.2 N28 · la pièce : reçue, association confirmée, con
 describe("clé AUS · aucun fichier de l'app n'importe les deux moteurs ; les index aktiviert ne les réexportent pas", () => {
   it("imports", () => {
     const treffer = [];
-    const lauf = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (istPaie(p)) continue;   /* PAIE : exclu par son NOM, AVANT stat et lecture */ if (fs.statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") lauf(p); } else if (/\.(js|jsx|mjs)$/.test(n) && !/(tauschVerlauf|belegStand)\.js$/.test(n) && /(tauschVerlauf|belegStand)(\.js)?["']/.test(fs.readFileSync(p, "utf8"))) treffer.push(p); } };
-    const spion = vi.spyOn(fs, "readFileSync");   // PAIE : contre-épreuve — le parcours n'ouvre AUCUN fichier de paie
+    const lauf = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (istPaie(p)) continue; if (fs.statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") lauf(p); } else if (/\.(js|jsx|mjs)$/.test(n) && !/(tauschVerlauf|belegStand)\.js$/.test(n) && /(tauschVerlauf|belegStand)(\.js)?["']/.test(fs.readFileSync(p, "utf8"))) treffer.push(p); } };
+    const spion = vi.spyOn(fs, "readFileSync");
     let gelesen;
     try { lauf(path.join(WURZEL, "src")); gelesen = spion.mock.calls.map(([f]) => path.relative(WURZEL, String(f)).split(path.sep).join("/")); } finally { spion.mockRestore(); }
     expect(gelesen.length).toBeGreaterThan(100);
-    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /lohn/i.test(f))).toEqual([]);
-    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js"]) expect(istPaie(f), f).toBe(true);
     // LISTE EXACTE des importeurs (train 6) : chacun derrière sa propre clé AUS, prouvée à l'octet par son banc
     expect(treffer.map((p) => path.relative(WURZEL, p).split(path.sep).join("/")).sort()).toEqual([
       "src/modules/v2/ansicht/ressourcen/belegSicht.js",   // fe353da0980 : concept:v2_beleg_stand_1220 (AUS = octet), concept l.270
