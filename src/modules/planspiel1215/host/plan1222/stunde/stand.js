@@ -20,7 +20,7 @@ import { schichtWeg } from "../../../../zwillingRegler/kettePremium/wahrheit.js"
 import { planSchichten } from "../../../../zwillingRegler/conceptReste/plan.js";
 import { totzeitMessen } from "../../../../zwillingRegler/conceptReste/totzeit.js";
 import { beobachterSchaetzen } from "../../../../zwillingRegler/q6/beobachter.js";
-import { VERTRAG, GLIEDER, BEDINGUNGEN, PROFILE, messung, herkunft, addition, minuten, stundenAus } from "./_vertrag.js";
+import { VERTRAG, GLIEDER, BEDINGUNGEN, PROFILE, messung, herkunft, addition, minuten, stundenAus, fensterText } from "./_vertrag.js";
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const fin = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
@@ -39,6 +39,14 @@ export function verteilen(gesamt, teile) {
   return aus.map((x) => x / 10);
 }
 
+/** Des minutes entières réparties selon des parts : la somme des morceaux EST le total. */
+export function minutenTeilen(min, anteile) {
+  const s = anteile.reduce((a, x) => a + x, 0); if (!(s > 0)) return anteile.map((_, i) => (i ? 0 : min));
+  const roh = anteile.map((x) => (min * x) / s), aus = roh.map((x) => Math.floor(x + 1e-9)); let rest = min - aus.reduce((a, x) => a + x, 0);
+  for (const { i } of roh.map((x, i) => ({ i, r: x - aus[i] })).sort((a, b) => b.r - a.r || a.i - b.i)) { if (rest <= 0) break; aus[i] += 1; rest -= 1; }
+  return aus;
+}
+
 function totzeitVon(schleifen, nr) {
   const l = schleifen.filter((t) => t.glied === nr && (t.gemessen || t.wartend));
   if (!l.length) return null;
@@ -52,11 +60,11 @@ export function leererStand({ gelesenAm = null, quelle = "Wochenplan" } = {}) {
   const leer = { stunden: null, rest: null, gruende: [] };
   return {
     vertrag: VERTRAG, gelesenAm, kw: null, fenster: null,
-    glieder: GLIEDER.map((g) => ({ ...g, messung: m(), verlustStunden: null, offenStunden: null, engpass: false, totzeit: null })),
+    glieder: GLIEDER.map((g) => ({ ...g, messung: m(), verlustStunden: null, offenStunden: null, engpass: false, nochNichtFaellig: false, totzeit: null })),
     bedingungen: BEDINGUNGEN.map((b) => ({ ...b, messung: m(), faelle: null, totzeit: null })),
     profile: PROFILE.map((key) => ({ key, label: DROLE_LABEL[key] || key, ...halt(key), messung: m(), faelle: null, gewicht: null, ziele: [], totzeit: null })),
     projekte: [], schichten: [], engpass: null,
-    summe: { stunden: null, verlust: null, offen: null, projekte: leer, schichten: leer, organisation: { je: [], ...leer }, stimmt: null },
+    summe: { stunden: null, verlust: null, offen: null, projekte: leer, schichten: leer, organisation: { je: [], ohneSchicht: [], ...leer }, stimmt: null },
     nichtGelesen: [{ quelle, text: `${quelle} nicht gelesen` }],
   };
 }
@@ -105,7 +113,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
     const ausBeobachter = z.ist == null && schaetzung;   // aucune mesure du Leitstand : l'observateur, dit « geschätzt » ; il n'entre ni dans la perte ni dans le goulot
     if (z.gemessen) vorher = g.wirksam;
     if (z.ist == null) fehlt(QUELLE_FEHLT[g.nr], `„${g.label}“ ${schaetzung ? "nur geschätzt" : "nicht gelesen"}`);
-    return { nr: g.nr, key: g.key, label: g.label, profil: g.profil, engpass: k.engpass === g.nr, totzeit: totzeitVon(schleifen, g.nr),
+    return { nr: g.nr, key: g.key, label: g.label, profil: g.profil, engpass: k.engpass === g.nr, nochNichtFaellig: g.nr > 1 && basis > 0 && sollStunden(g.nr) === 0, totzeit: totzeitVon(schleifen, g.nr),
       verlustStunden: g.gemessen ? g.verlust : 0, offenStunden: z.gemessen ? offen : null, ...(schaetzung ? { schaetzung } : {}),
       messung: messung({ soll: sollStunden(g.nr), sollHerkunft: sollHerkunft(g.nr), offen,
         ist: ausBeobachter ? schaetzung.ist : z.ist, istQuelle: ausBeobachter ? "Beobachter" : g.quelle || QUELLE_FEHLT[g.nr], istZeit: (ausBeobachter ? null : g.stand) || zeit,
@@ -172,7 +180,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
     const p = jeName.get(x.projekt), name = String(x.e.name || "").trim(), id = String(x.e.id || "");
     return { id: id && !(name && id.includes(name)) ? id : `${x.e.weekTag}_${x.e.block}_${x.e.tag}_${x.e.pi}`, datum: x.iso, baustelle: x.baustelle, projekt: p ? p.id : idVon(x.projekt), stunden: stundenAus(minuten(x.stunden)),
       faellig: gezaehlt && !fenster.vorschau, gezaehlt, zeit: { von: x.e.von || null, bis: x.e.bis || null }, funktion: x.e.funktion || null, besetzt: x.geplant && !!name,
-      stufen, verlorenAn, offenAn, bedingungen: Object.fromEntries(jeBed.map((b) => [b.key, !b.gelesen ? null : b.f.some((f) => faktTrifft(f, x)) ? "blockiert" : "frei"])) };
+      stufen, verlorenAn, offenAn, verlustAn: [], bedingungen: Object.fromEntries(jeBed.map((b) => [b.key, !b.gelesen ? null : b.f.some((f) => faktTrifft(f, x)) ? "blockiert" : "frei"])) };
   };
   const schichten = r.einsaetze.map((x) => schichtAus(x, true));
   if (!fenster.vorschau && tagHeute) for (const x of ketteVoll(wochen, { lnState: daten.lnState, projekte: daten.projekte, stand: daten.stand, vorschau: true }).einsaetze) if (x.iso > tagHeute) schichten.push(schichtAus(x, false));
@@ -205,26 +213,33 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
     if (Math.abs(d) > tol) gruendeProjekt.push({ text: `„${g.label}“: nicht in jedem Projekt gemessen`, stunden: stundenAus(d) });
   }
   // l'organisation : la perte va à la cause (les cas, comme le détail du Leitstand : verlusteJeGlied), sinon au profil qui tient le maillon
+  // chaque Schicht perdue est rangée une fois, à la minute (`verlustAn`) : l'arbre de l'organisation (organisation.js) en descend
+  const einsatz = new Map(r.einsaetze.map((x, i) => [schichten[i].id, x]));
+  for (const s of verloren) {
+    const v = verlusteJeGlied(s.verlorenAn, [einsatz.get(s.id)], fl || [], gemessen), l = v && v.jeProfil.length ? v.jeProfil : [{ profil: GLIEDER[s.verlorenAn - 1].profil, stunden: 1 }];
+    const m = minutenTeilen(minuten(s.stunden), l.map((x) => x.stunden));
+    s.verlustAn = l.map((x, i) => ({ profil: x.profil, stunden: stundenAus(m[i]) })).filter((x) => x.stunden);
+  }
   const je = new Map(); const dazu = (p, h) => { if (h) je.set(p, stundenAus(minuten(je.get(p) || 0) + minuten(h))); };
-  let tolOrg = 0;
+  let tolOrg = 0; const ohneSchicht = [];
   for (const g of glieder) {
     if (!g.verlustStunden) continue;
-    const v = verlusteJeGlied(g.nr, r.einsaetze, fl || [], gemessen);
-    const l = v ? v.jeProfil : [];
-    l.forEach((x) => dazu(x.profil, x.stunden));
-    const d = minuten(g.verlustStunden) - l.reduce((s, x) => s + minuten(x.stunden), 0), t = 3 * (l.length + k.projekte.length);
-    if (Math.abs(d) > t) dazu(g.profil, stundenAus(d)); else tolOrg += t;   // une perte sans Schicht (contrat, Bilanz, Lohn) reste à celui qui tient le maillon
+    const l = verloren.filter((s) => s.verlorenAn === g.nr);
+    l.forEach((s) => s.verlustAn.forEach((x) => dazu(x.profil, x.stunden)));
+    const d = minuten(g.verlustStunden) - l.reduce((s, x) => s + minuten(x.stunden), 0), t = 3 * Math.max(1, k.projekte.filter((p) => p.glieder[g.nr - 1].verlust > 0).length);
+    if (Math.abs(d) > t) { dazu(g.profil, stundenAus(d)); ohneSchicht.push({ profil: g.profil, text: `„${g.label}“: nicht je Schicht gemessen`, stunden: stundenAus(d) }); } else tolOrg += t;   // une perte sans Schicht (contrat, Bilanz, Lohn) reste à celui qui tient le maillon
   }
   const orgJe = [...je].map(([profil, stunden]) => ({ profil, stunden })).sort((a, b) => b.stunden - a.stunden || a.profil.localeCompare(b.profil));
   const S = {
     stunden: basis, verlust, offen: [...glieder].reverse().find((g) => g.offenStunden != null)?.offenStunden ?? null,
     projekte: addition(verlust, projekte.map((p) => p.verlustStunden), gruendeProjekt, tol),
     schichten: addition(verlust, verloren.map((s) => s.stunden), gruendeSchicht((nr) => glieder[nr - 1].verlustStunden, verloren, tol), tol),
-    organisation: { je: orgJe, ...addition(verlust, orgJe.map((x) => x.stunden), [], tolOrg) },
+    organisation: { je: orgJe, ohneSchicht, ...addition(verlust, orgJe.map((x) => x.stunden), [], tolOrg) },
   };
   S.stimmt = ["projekte", "schichten", "organisation"].every((n) => !S[n].gruende.some((g) => g.text === "nicht zuordenbar"));
 
   // ── le goulot du moment, et pourquoi ──
+  const ursacheProfil = (regel, halter) => { const f = fl.find((x) => x && x.regel === regel && x.verantwortlich), b = BEDINGUNGEN.find((x) => regeln(x).includes(regel)); return f ? f.verantwortlich : b ? b.profil : halter; };   // la même attribution que verlustAn (verlusteJeGlied)
   let engpass = null;
   if (k.engpass) {
     const g = GLIEDER[k.engpass - 1];
@@ -235,7 +250,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
       stunden: e ? e.stunden : nachSoll ? k.engpassLuecke : k.glieder[g.nr - 1].verlust,
       satz: nachSoll ? `„${g.label}“ liegt am weitesten unter seinem Ziel.` : `„${g.label}“ verliert die meisten Stunden.`,
       wege: glieder.filter((x) => x.nr <= g.nr && x.verlustStunden > 0).map((x) => ({ nr: x.nr, label: x.label, stunden: x.verlustStunden })),
-      ursachen: v ? v.jeRegel.map((x) => { const rg = x.regel === "ohne_fall" ? null : regelVon(x.regel); return { regel: x.regel, text: x.regel === "ohne_fall" ? "Kein Fall in der Liste" : (rg && rg.text) || "Offener Fall", profil: (rg && rg.besitzer) || g.profil, stunden: x.stunden }; }) : null };
+      ursachen: v ? v.jeRegel.map((x) => { const rg = x.regel === "ohne_fall" ? null : regelVon(x.regel); return { regel: x.regel, text: x.regel === "ohne_fall" ? "Kein Fall in der Liste" : (rg && rg.text) || "Offener Fall", profil: ursacheProfil(x.regel, g.profil), stunden: x.stunden }; }) : null };
   }
 
   // ── les 15 profils : leur dernier maillon ou leur condition (jamais une somme de maillons), leur poids du Leitstand ──
@@ -250,5 +265,5 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
     return { key, label: DROLE_LABEL[key] || key, ...h, messung: m, faelle: faelleZahl, gewicht: fl ? (gw ? gw.gewicht : 0) : null, verlustStunden: fl ? je.get(key) || 0 : null, ziele: [], totzeit: tz };
   });
   if (!fl) fehlt(FAELLE, "Offene Fälle nicht gelesen");
-  return { vertrag: VERTRAG, gelesenAm: zeit, kw: `KW ${w.kw}`, fenster: { montag: fenster.montag, bis: fenster.bis, vorschau: !!fenster.vorschau }, glieder, bedingungen, profile, projekte, schichten, engpass, summe: S, nichtGelesen };
+  return { vertrag: VERTRAG, gelesenAm: zeit, kw: `KW ${w.kw}`, fenster: { montag: fenster.montag, bis: fenster.bis, vorschau: !!fenster.vorschau, text: fensterText(fenster, heute) }, glieder, bedingungen, profile, projekte, schichten, engpass, summe: S, nichtGelesen };
 }

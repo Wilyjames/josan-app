@@ -46,6 +46,18 @@ describe("l'état réel est conforme au contrat", () => {
       for (const n of ["projekte", "schichten", "organisation"]) expect(s.summe[n].gruende.map((g) => g.text)).not.toContain("nicht zuordenbar");
     });
   }
+  it("la plage de jours est écrite, et c'est celle du Leitstand", async () => {
+    const M = await lade(PROD), bau = (heute, zeitraum) => M.standBauen({ daten: daten(), faelle: FAELLE, heute, jetzt: JETZT, zeitraum }).fenster;
+    expect(bau(HEUTE)).toMatchObject({ bis: "2026-12-10", text: "bis gestern" });
+    expect(bau("2026-12-07")).toMatchObject({ montag: "2026-11-30", text: "ganze Woche" });   // le lundi, le Leitstand ouvre la semaine passée
+    expect(bau("2026-12-07", "woche").text).toBe("noch kein Tag abgeschlossen");
+    expect(bau(HEUTE, "vorwoche").text).toBe("ganze Woche");
+    expect(bau(HEUTE, "naechste").text).toBe("ganze Woche, Vorschau");
+    const A = await lade(ALT);
+    expect(A.standBauen({ daten: daten(), faelle: FAELLE, heute: HEUTE, jetzt: JETZT }).fenster).toMatchObject({ bis: HEUTE, text: "bis heute" });
+    expect(M.fensterText({ montag: "2026-12-07", bis: "2026-12-09" }, HEUTE)).toBe("bis 09.12.2026");
+    expect(M.fensterText(null)).toBe(null);
+  });
   it("rien de lu : tout est « nicht gelesen », aucun zéro", async () => {
     const M = await lade(PROD); const s = M.standBauen({ daten: null });
     expect(M.standPruefen(s)).toEqual([]);
@@ -74,6 +86,18 @@ describe("l'addition exacte", () => {
     expect(summe(s.summe.organisation.je.map((x) => x.stunden)) + min(s.summe.organisation.rest)).toBe(v);
     for (const g of s.glieder) if (g.messung.soll != null && g.nr !== 6) expect(summe(s.projekte.map((p) => p.glieder[g.nr - 1].messung.soll))).toBe(min(g.messung.soll));
     for (const p of s.projekte) expect(summe(s.schichten.filter((x) => x.gezaehlt && x.verlorenAn && x.projekt === p.id).map((x) => x.stunden)) + summe(p.rest.map((x) => x.stunden))).toBe(min(p.verlustStunden));
+  });
+  it("chaque Schicht perdue a sa cause (verlustAn, à la minute), et l'arbre de l'organisation est exact sur l'état réel", async () => {
+    for (const karte of [PROD, ALT]) {
+      const M = await lade(karte); const { organisationBaum, baumPruefen } = await import("../organisation.js"); const s = M.standBauen({ daten: daten(), faelle: FAELLE, heute: HEUTE, jetzt: JETZT });
+      for (const x of s.schichten) expect(summe(x.verlustAn.map((v) => v.stunden))).toBe(x.gezaehlt && x.verlorenAn ? min(x.stunden) : 0);
+      const b = organisationBaum(s, { vorgaenge: [] }); expect(baumPruefen(b)).toEqual([]); expect(b.stunden).toBe(s.summe.verlust);
+    }
+    const M = await lade(PROD); const s = M.standBauen({ daten: daten(), faelle: FAELLE, heute: HEUTE, jetzt: JETZT });
+    const { leitstandRechnen } = await import("../../../../../zwillingRegler/leitstandPremium/modell.js"); const { verlusteJeGlied } = await import("../../../../../zwillingRegler/leitstand/kette.js");
+    const r = leitstandRechnen(daten(), FAELLE, HEUTE, "woche"), je = {};   // le détail « Verlust je Profil » du Leitstand
+    for (const g of r.kette.glieder) for (const x of (verlusteJeGlied(g.nr, r.einsaetze, FAELLE, r.gemessen) || { jeProfil: [] }).jeProfil) je[x.profil] = (je[x.profil] || 0) + x.stunden;
+    expect(Object.fromEntries(s.summe.organisation.je.map((x) => [x.profil, x.stunden]))).toEqual(je);
   });
   it("un reste non attribuable est montré, avec son nom (enveloppe du contrat : clés d'hier)", async () => {
     const M = await lade(ALT); const s = M.standBauen({ daten: daten(), faelle: FAELLE, heute: HEUTE, jetzt: JETZT });
@@ -127,6 +151,24 @@ describe("la même valeur partout", () => {
   });
 });
 
+describe("les objectifs = « Mein Zwilling › Mein Regelkreis »", () => {
+  it("même stand, mêmes cas, mêmes heures que profilZieleVoll ; aucun nom ; calculés seulement à la lecture", async () => {
+    const M = await lade(PROD); const d = daten(); const { zieleDesProfils, zieleAnhaengen } = await import("../ziele.js");
+    const { profilZieleVoll } = await import("../../../../../zwillingRegler/leitstand/ziele.js"); const { ketteVoll } = await import("../../../../../zwillingRegler/leitstand/kette.js");
+    for (const profil of ["einsatzleiter", "unterkunft", "chefin", "lnb"]) {
+      const v = ketteVoll(d.weeks, { lnState: d.lnState, istState: d.istState, projekte: d.projekte, stand: d.stand, vorschau: false, wahr: d.wahr });
+      const soll = profilZieleVoll(profil, { gelesen: true, aufgaben: FAELLE, stumm: [] }, { heute: HEUTE, jetzt: JETZT.toISOString(), fristen: d.fristen, quellen: d.quellen, einsaetze: v.einsaetze });
+      const r = zieleDesProfils({ profil, daten: d, faelle: FAELLE, heute: HEUTE, jetzt: JETZT });
+      expect(r.ziele.map((z) => [z.id, z.stand, z.faelle, z.stunden])).toEqual(soll.ziele.map((z) => [z.id, z.stand, z.faelle ?? null, z.stunden ?? null]));
+      expect(JSON.stringify(r)).not.toContain("Mitarbeiter ");
+      expect(zieleDesProfils({ profil, daten: d, faelle: null, heute: HEUTE, jetzt: JETZT }).ziele.some((z) => z.stand === "erreicht")).toBe(false);
+    }
+    const s = M.standBauen({ daten: d, faelle: FAELLE, heute: HEUTE, jetzt: JETZT }); const rechnen = vi.fn(() => ({ ziele: [{ id: "a" }], aktionen: [], alleWahr: false }));
+    zieleAnhaengen(s, { profil: "qm" }, rechnen); expect(rechnen).not.toHaveBeenCalled();
+    const q = s.profile.find((p) => p.key === "qm"); expect(q.ziele).toEqual([{ id: "a" }]); void q.ziele; expect(rechnen).toHaveBeenCalledTimes(1);
+    expect(s.profile.find((p) => p.key === "lnb").ziele).toEqual([]);
+  });
+});
 describe("le goulot expliqué, l'origine, les garde-fous", () => {
   it("chaque Soll dit son rang ; la Leitung passe devant", async () => {
     const M = await lade(PROD);
@@ -138,6 +180,10 @@ describe("le goulot expliqué, l'origine, les garde-fous", () => {
     const M = await lade(PROD); const s = M.standBauen({ daten: daten(), faelle: FAELLE, heute: HEUTE, jetzt: JETZT });
     expect(s.engpass.wege.length).toBeGreaterThan(0); expect(Array.isArray(s.engpass.ursachen)).toBe(true);
     expect(s.glieder.filter((g) => g.engpass)).toHaveLength(1);
+    const an = {}; for (const x of s.schichten.filter((x) => x.gezaehlt && x.verlorenAn === s.engpass.nr)) for (const v of x.verlustAn) an[v.profil] = (an[v.profil] || 0) + v.stunden;
+    const aus = {}; for (const u of s.engpass.ursachen) aus[u.profil] = (aus[u.profil] || 0) + u.stunden;
+    expect(aus).toEqual(an);   // la cause et la Schicht nomment le même profil
+    expect(s.glieder.filter((g) => g.nochNichtFaellig).every((g) => g.messung.soll === 0)).toBe(true); expect(s.glieder[4].nochNichtFaellig).toBe(true);
     expect(JSON.stringify(s)).not.toContain("Mitarbeiter ");
   });
   it("Lohn : jamais un chiffre par projet ni par Schicht", async () => {
