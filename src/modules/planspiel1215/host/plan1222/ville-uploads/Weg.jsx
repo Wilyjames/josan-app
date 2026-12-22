@@ -39,7 +39,7 @@ export function WegBild({ modell: M, name }) {
   const [wahl, setWahl] = useState(null), [offen, setOffen] = useState(null), [k, setK] = useState(null), [weite, setWeite] = useState(0);
   const rahmen = useRef(null), kopf = useRef(null), sprung = useRef(false), huelle = useRef(null);
   const plan = useMemo(() => grundriss(raeume, offen), [raeume, offen]);
-  const faktor = k || (weite ? Math.min(1.15, Math.max(weite < 768 ? 0.82 : 0.6, weite / plan.breite)) : 1);
+  const faktor = k || (weite ? Math.min(1.15, Math.max(0.82, weite / plan.breite)) : 1);
   const F = useMemo(() => { const r = raeume.find((x) => x.id === wahl); return r ? raumFiche(r, raeume.length) : je.get(wahl) || null; }, [wahl, raeume, je]);
   const orte = useMemo(() => { const m = new Map(); for (const r of plan.raeume) { for (const s of r.sichtbar) m.set(s.o.id, s); if (r.gruppe) for (const o of r.gruppe.objekte) m.set(o.id, r.gruppe); } return m; }, [plan]);
   const verbunden = useMemo(() => { const s = new Set(), o = je.get(wahl), r = raeume.find((x) => x.id === wahl); if (r) { s.add(r.id); s.add(`gruppe:${r.id}`); r.objekte.forEach((x) => s.add(x.id)); } if (o) { s.add(o.id); s.add(o.stufe); if (orte.get(o.id) && orte.get(o.id).objekte) s.add(`gruppe:${o.stufe}`); } return s; }, [wahl, je, raeume, orte]);

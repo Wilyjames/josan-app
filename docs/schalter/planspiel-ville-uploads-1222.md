@@ -11,6 +11,9 @@ Eingang (erhalten) → Zuordnung (zugeordnet) → Prüfung (geprüft) → Ablage
 - Toucher un objet : sa fiche (son chemin depuis le téléphone, ce qui manque, qui prüft, depuis quand) et le bouton vers le vrai écran.
 - Les étapes viennent du moteur de l'app (`v2/dossier/belegStand.js`) ; une étape que l'app n'a pas pour ce chemin est dite, jamais sautée.
 - Source pas lue : « nicht gelesen ». Chemin que l'app ne sait pas compter : dit en toutes lettres. Jamais un faux 0.
+- Lot 2 · du téléphone au bureau : un bâtiment ouvert relit la source touchée dès que l'app sonne (canal déjà existant, au plus toutes les 2 s) et dit « Gerade angekommen: … ». Canal coupé : une relecture par minute. LN per E-Mail, Bautagebuch et Verbandbuch : à la prochaine ouverture ou relecture de la ville.
+- Lot 2 · Einsatzleitung : son bureau montre les Belege des Anträge et de la Kommunikation (ces deux domaines n'ont pas de maison à eux dans la ville).
+- Lot 2 · « Beleg · Stand » (`concept:v2_beleg_stand_1220`, Dossier et gares) reçoit les vraies pièces qui ont les quatre étapes (LN, Rückgabe, Material, Nachtrag), douze au plus, ce qui attend d'abord ; le reste est compté, le non lu est nommé.
 
 **Jamais montré** : nom d'une personne, nom de fichier, montant, motif d'une absence, paie. Aucun fichier n'est ouvert, rien n'est écrit.
 
