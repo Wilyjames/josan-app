@@ -42,7 +42,7 @@ export function wirkung(e, jetzt = MESSUNG) {
   if (!x) return { art: "gleich", satz: `Verlorene Stunden: unverändert ${std(jetzt.verlust)}.${vor}` };
   return { art: x > 0 ? "besser" : "schlechter", satz: `Verlorene Stunden: ${std(m.verlust)} → ${std(jetzt.verlust)}, also ${std(Math.abs(x))} ${x > 0 ? "weniger" : "mehr"}. Auch anderes kann seitdem gewirkt haben.${vor}` };
 }
-const GEMACHT = new Set(["erledigt", "zum_teil", "wartet"]);
+const GEMACHT = new Set(["erledigt", "zum_teil", "wartet", "nicht_bestaetigt"]);
 const TITEL = Object.fromEntries(HANDGRIFFE.map((h) => [h.art, h.titel]));
 const AUSGANG = { ganz: ["ok", "übernommen"], teilweise: ["spaet", "nur teilweise"], nichts: ["blockiert", "nichts geändert"], zurueck: ["neutral", "zurückgenommen"] };
 /** Pur : les lignes du Verlauf → le journal, le plus récent d'abord. `null` (pas lu) reste null. */

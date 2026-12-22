@@ -65,7 +65,7 @@ const zaehlen = (plan) => {
 /** Lit seulement. `simuliertAm` : l'heure de la probe (absente : geste direct, rien à comparer). */
 export async function handPlan(aktionen = [], { simuliertAm = null, titel = "", erwartetStunden = null, porten = echtePorten() } = {}) {
   const liste = Array.isArray(aktionen) ? aktionen.filter(Boolean) : [];
-  const schritte = await Promise.all(liste.map((a, i) => pasBauen(a, i, porten)));
+  const schritte = await Promise.all(liste.map((a, i) => pasBauen(a, i, { ...porten, davor: liste.slice(0, i) })));
   const plan = { id: kennung("plan"), titel: txt(titel), erwartetStunden, simuliertAm, gelesenAm: porten.jetzt().toISOString(), schritte };
   plan.basisFehlt = !!simuliertAm && schritte.some((s) => s.basisFehlt && s.stand === STAND.bereit);
   return zaehlen(plan);
@@ -73,12 +73,15 @@ export async function handPlan(aktionen = [], { simuliertAm = null, titel = "", 
 
 const VERBRAUCHT = new Set();
 const n1 = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
+/** Le réseau est tombé en route : personne ne sait si c'est écrit. */
+const ohneAntwort = (e) => !!e && (e.frist === true || Number(e.status) === 408 || /failed to fetch|networkerror|load failed|timeout/i.test(txt(e.message)));
 function ergebnisVon(plan, schritte) {
-  const da = schritte.filter((s) => s.stand === STAND.erledigt).length, warten = schritte.filter((s) => s.stand === STAND.wartet).length, teil = schritte.filter((s) => s.stand === STAND.teil).length, alle = schritte.length;
+  const da = schritte.filter((s) => s.stand === STAND.erledigt).length, warten = schritte.filter((s) => s.stand === STAND.wartet).length, teil = schritte.filter((s) => s.stand === STAND.teil).length, unklar = schritte.filter((s) => s.stand === STAND.unklar).length, alle = schritte.length;
   const mit = { titel: plan.titel || "", simuliertAm: plan.simuliertAm || null };
-  const stand = da === alle && alle ? "ganz" : da || warten || teil ? "teilweise" : "nichts";
-  const satz = stand === "ganz" ? (alle === 1 ? "Erledigt." : `Alles erledigt: ${alle} Schritte.`)
-    : stand === "teilweise" ? `Nur teilweise übernommen: ${da} von ${alle} erledigt${warten ? `, ${n1(warten, "wartet auf Netz", "warten auf Netz")}` : ""}${teil ? `, ${teil} nur zum Teil` : ""}${alle - da - warten - teil ? `, ${alle - da - warten - teil} offen` : ""}.` : "Nichts wurde geändert.";
+  const stand = da === alle && alle ? "ganz" : da || warten || teil || unklar ? "teilweise" : "nichts";
+  const satz = unklar && !da && !warten && !teil ? `Nicht bestätigt: ${n1(unklar, "Schritt ist abgeschickt, aber der Server hat nicht geantwortet", "Schritte sind abgeschickt, aber der Server hat nicht geantwortet")}. Bitte prüfen.`
+    : stand === "ganz" ? (alle === 1 ? "Erledigt." : `Alles erledigt: ${alle} Schritte.`)
+    : stand === "teilweise" ? `Nur teilweise übernommen: ${da} von ${alle} erledigt${warten ? `, ${n1(warten, "wartet auf Netz", "warten auf Netz")}` : ""}${teil ? `, ${teil} nur zum Teil` : ""}${unklar ? `, ${unklar} nicht bestätigt` : ""}${alle - da - warten - teil - unklar ? `, ${alle - da - warten - teil - unklar} offen` : ""}.` : "Nichts wurde geändert.";
   return { id: kennung("erg"), planId: plan.id, ...mit, stand, satz, schritte };
 }
 
@@ -117,7 +120,7 @@ export async function handAusfuehren(plan, { ja = false, ohne = [], onSchritt = 
       if (s.zurueck.moeglich && !s.ergebnis.merk) s.zurueck = { moeglich: false, satz: "Rückgängig geht hier nicht: die App hat keinen Bezug zurückgegeben." };
       try { await p.neuLesen(h.neu || []); } catch { /* l'écran relira de lui-même */ }
       for (const x of dran.slice(dran.indexOf(s) + 1)) erwartet.set(x.id, await lesenSicher(handgriff(x.art), x.aktion.werte, hilfe(x)));   // nos propres gestes ne rendent pas la suite « veraltet »
-    } catch (e) { s.stand = e.stand || STAND.fehler; s.grund = fehlerText(e); halt = "Nicht begonnen, weil ein Schritt davor nicht ging."; }
+    } catch (e) { s.stand = e.stand || (ohneAntwort(e) ? STAND.unklar : STAND.fehler); s.grund = s.stand === STAND.unklar && !e.stand ? "Keine Antwort vom Server. Vielleicht ist es gespeichert: bitte prüfen, bevor du es noch einmal machst." : fehlerText(e); halt = "Nicht begonnen, weil ein Schritt davor nicht ging."; }
     melden(s);
   }
   const erg = ergebnisVon(plan, aus);

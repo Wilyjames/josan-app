@@ -22,6 +22,14 @@ describe("Person einplanen", () => {
     expect(x.namen()).toEqual(["updateWeek", "nichtMehrDabei"]); expect(x.ruf.some(([n, a]) => n === "verlauf" && a.aktion === "schicht_zugewiesen" && a.vorher === "Anton Beispiel" && a.nachher === "Berta Muster")).toBe(true);
     expect((await handZurueck(erg, { porten: x.p })).stand).toBe("zurueck"); expect(x.welt.zelle.abwesender).toBe("Anton Beispiel");
   });
+  it("zurück, wenn die alte Person inzwischen woanders steht : nein, kein doppelter Einsatz", async () => {
+    const x = welt(), { erg } = await los(x, statt); x.welt.schonDa = true;
+    const z = await handZurueck(erg, { porten: x.p }); expect(z.schritte[0].grund).toContain("zuerst den späteren Schritt"); expect(x.welt.zelle.abwesender).toBe("Berta Muster");
+  });
+  it("Plan senden nach dem Einplanen : bereit, auch wenn jetzt noch niemand wartet ; allein : nein", async () => {
+    const x = welt({ gesendet: true }), s = { art: "plan.senden", werte: { weekTag: "KW52" } }, stand = async (l) => (await handPlan(l, { porten: x.p })).schritte.at(-1);
+    expect(await stand([{ art: "plan.besetzen", werte: statt }, s])).toMatchObject({ stand: "bereit", satz: expect.stringContaining("Danach geht der neue Plan") }); expect((await stand([s])).stand).toBe("gesperrt");
+  });
   it("freie Zelle : die Tür der App schreibt, und ihr Gegenstück nimmt zurück", async () => {
     const x = welt({}, { abwesender: "" }), { statt: _, ...frei } = statt, { erg } = await los(x, frei);
     expect(erg.stand).toBe("ganz"); expect(x.namen()).toEqual(["planSchreiben"]);
@@ -31,6 +39,11 @@ describe("Person einplanen", () => {
   it("der Server lehnt ab : nicht « erledigt », und der alte Name steht wieder da", async () => {
     const x = welt({ serverNein: true }), { erg } = await los(x, statt);
     expect(erg.stand).toBe("nichts"); expect(erg.schritte[0].grund).toContain("nichts wurde gespeichert"); expect(x.welt.zelle.abwesender).toBe("Anton Beispiel");
+  });
+  it("keine Antwort : weder « erledigt » noch « nichts geändert »", async () => {
+    const x = welt({ stumm: true }), { erg } = await los(x, statt);
+    expect(erg.schritte[0].stand).toBe("nicht_bestaetigt"); expect(erg.stand).toBe("teilweise"); expect(erg.satz).toContain("Bitte prüfen");
+    const y = welt({}, { abwesender: "" }), { statt: _, ...frei } = statt; y.welt.stumm = true; expect((await los(y, frei)).erg.schritte[0].stand).toBe("nicht_bestaetigt");
   });
   it.each([["schonDa", true, "schon eingeplant"], ["stundenNein", "Zu wenig Ruhezeit.", "Ruhezeit"], ["monatZu", true, "abgeschlossen"]])("%s : nein, nichts geschrieben", async (k, v, satz) => {
     const x = welt({ [k]: v }), { erg } = await los(x, statt);

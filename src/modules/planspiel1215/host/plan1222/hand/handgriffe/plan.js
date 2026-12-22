@@ -81,11 +81,11 @@ export const planSenden = {
     return { offen: s.zuSenden.length, namen: [...s.zuSenden].sort().join(", ") };
   },
   pruefen(w, l, p) {
-    if (!l.offen) return "Alle Eingeplanten haben den aktuellen Plan schon.";
+    if (!l.offen && !(p.davor || []).some((a) => (a.art === ART.ersatz || a.art === ART.besetzen) && (a.werte || {}).weekTag === w.weekTag)) return "Alle Eingeplanten haben den aktuellen Plan schon.";
     const f = p.fenster();
     return typeof f.setMsgs === "function" && typeof f.setWaState === "function" ? "" : { schirm: "Das Senden geht nur im Wochenplan." };
   },
-  satz: (w, l) => `Der Plan für die ${wocheText(w.weekTag)} geht an ${l ? l.offen : "nicht gelesen"} ${l && l.offen === 1 ? "Person" : "Personen"}. Die App fragt vor dem Senden noch einmal.`,
+  satz: (w, l) => (l && !l.offen ? `Danach geht der neue Plan für die ${wocheText(w.weekTag)} an alle, bei denen sich etwas ändert. Die App fragt vor dem Senden noch einmal.` : `Der Plan für die ${wocheText(w.weekTag)} geht an ${l ? l.offen : "nicht gelesen"} ${l && l.offen === 1 ? "Person" : "Personen"}. Die App fragt vor dem Senden noch einmal.`),
   betroffen: (w, l) => (l && l.namen ? l.namen.split(", ") : []),
   zurueck: { moeglich: false, satz: "Nicht rückgängig: eine gesendete Nachricht bleibt gesendet." },
   async tun(w, l, p) {

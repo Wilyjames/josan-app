@@ -45,7 +45,7 @@ export const ART = Object.freeze({
 export const STAND = Object.freeze({
   bereit: "bereit", veraltet: "veraltet", ohneRecht: "ohne_recht", fehlt: "angabe_fehlt", schirm: "nur_bildschirm",
   nichtGelesen: "nicht_gelesen", gesperrt: "gesperrt", unbekannt: "unbekannt",
-  laeuft: "laeuft", erledigt: "erledigt", teil: "zum_teil", wartet: "wartet", fehler: "fehler", ausgelassen: "ausgelassen", zurueck: "zurueckgenommen",
+  laeuft: "laeuft", erledigt: "erledigt", teil: "zum_teil", wartet: "wartet", unklar: "nicht_bestaetigt", fehler: "fehler", ausgelassen: "ausgelassen", zurueck: "zurueckgenommen",
 });
 
 /** Les champs de `werte` par action (« ? » : facultatif). weekTag = week.tag (« 21.12-27.12.26 ») ; block, tag (0–6) et pi = la case du Wochenplan. */

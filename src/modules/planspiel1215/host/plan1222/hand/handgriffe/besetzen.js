@@ -6,7 +6,7 @@
 //  La personne reçoit la Schicht avec « Plan senden » (règle de l'app) ; qui avait déjà zugesagt apprend tout de suite qu'il n'y va plus.
 // ============================================================
 import { ART } from "../_vertrag.js";
-import { txt, gleich, datum, wocheText, TAGE, tagIso, HandNein, neinWenn, eingeplantUrteil } from "../form.js";
+import { txt, gleich, datum, wocheText, TAGE, tagIso, HandNein, HandUnklar, neinWenn, eingeplantUrteil } from "../form.js";
 import { wocheStellen } from "./plan.js";
 
 const ort = (w) => ({ block: Number(w.block), tag: Number(w.tag), pi: Number(w.pi) });
@@ -67,9 +67,11 @@ export const besetzen = {
     if (nein) throw new HandNein(nein);
     if (!l.person) {
       const best = e.bestaetigung(f.wocheFertig), seit = best.marke();
-      const r = await e.schreiben({ weeks: () => [nurDieseZeile(woche, O)], stammdaten: () => f.stammdaten, darf: f.darf, updateWeek: (i, mut) => f.updateWeek(w.weekTag, mut), bestaetigung: best })({ was: "plane", person: w.name, ort: l.baustelle, zeit: { iso: l.datum }, funktion: l.funktion, von: wer.name });
+      let r;
+      try { r = await e.schreiben({ weeks: () => [nurDieseZeile(woche, O)], stammdaten: () => f.stammdaten, darf: f.darf, updateWeek: (i, mut) => f.updateWeek(w.weekTag, mut), bestaetigung: best })({ was: "plane", person: w.name, ort: l.baustelle, zeit: { iso: l.datum }, funktion: l.funktion, von: wer.name }); }
+      catch (x) { if (["nicht_bestaetigt", "wartet_auf_verbindung"].includes(x && x.code)) throw new HandUnklar(x.message); throw x; }
       const b = await best.warten(w.weekTag, seit);
-      if (!b || b.ok !== true) throw new HandNein(txt(b && b.refus && b.refus.text) || "Der Server hat das Speichern nicht bestätigt. Bitte den Plan prüfen.");
+      if (!b || b.ok !== true) throw b && b.hart ? new HandNein(b.refus.text) : new HandUnklar(txt(b && b.refus && b.refus.text));
       await warteAufName(p, m, w, w.name);
       return { merk: { tuer: r }, hinweis: `${w.name} bekommt die Schicht mit « Plan senden ».` };
     }
@@ -79,7 +81,7 @@ export const besetzen = {
     const fehler = await schreiben(p, w, e, (x) => { const r = m.einsetzen(x, { ...O, abwesender: w.statt, ersatz: w.name, ersatzMaId: id }); if (r.refus) return false; vorher = r.vorher; nachher = r.nachher; return m.uebernehmen(x, r.woche, O, r.nachher); });
     if (fehler) {
       if (fehler.hart) f.updateWeek(w.weekTag, (x) => { const r = m.zurueck(x, { ...O, vorher, nachher }); if (!r.refus) m.uebernehmen(x, r.woche, O, r.nachher); });
-      throw new HandNein(fehler.text);
+      throw fehler.hart ? new HandNein(fehler.text) : new HandUnklar(fehler.text);
     }
     await warteAufName(p, m, w, w.name);
     const spur = { woche: w.weekTag, block: O.block, tag: O.tag, baustelle: l.baustelle || "—", funktion: l.funktion || null };
@@ -94,10 +96,11 @@ export const besetzen = {
     if (merk.tuer) { neinWenn(await e.zurueck({ weeks: () => p.fenster().weeks, updateWeek: (i, mut) => f.updateWeek(w.weekTag, mut), bestaetigung: e.bestaetigung(f.wocheFertig) })({ von: wer.name, ergebnis: merk.tuer })); return; }
     const woche = appWoche(p, w.weekTag), tag = woche ? tagIso(woche.monday, w.tag) : "";
     if (tag && await e.monatZu(tag)) throw new HandNein("Der Monat ist abgeschlossen: keine Änderung mehr möglich.");
+    if (woche && e.schonDa(woche, O, w.statt)) throw new HandNein(`${w.statt} ist an diesem Tag inzwischen woanders eingeplant. Bitte zuerst den späteren Schritt zurücknehmen.`);
     const fehler = await schreiben(p, w, e, (x) => { const r = m.zurueck(x, { ...O, vorher: merk.vorher, nachher: merk.nachher }); return r.refus ? false : m.uebernehmen(x, r.woche, O, r.nachher); });
     if (fehler) {
       if (fehler.hart) f.updateWeek(w.weekTag, (x) => { const r = m.zurueck(x, { ...O, vorher: merk.nachher, nachher: merk.vorher }); if (!r.refus) m.uebernehmen(x, r.woche, O, r.nachher); });
-      throw new HandNein(fehler.text);
+      throw fehler.hart ? new HandNein(fehler.text) : new HandUnklar(fehler.text);
     }
     await p.verlauf({ domaene: "plan", aktion: "schicht_zugewiesen", ref: w.weekTag, vorher: w.name, nachher: w.statt, details: { woche: w.weekTag, block: O.block, tag: O.tag, rueckgaengig: true, ueber: "planspiel" } }).catch(() => {});
   },

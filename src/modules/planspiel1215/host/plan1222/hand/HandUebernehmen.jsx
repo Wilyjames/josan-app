@@ -13,7 +13,7 @@ import { tagebuchNeu } from "./HandTagebuch.jsx";
 const S = STAND;
 export const STAND_WORT = Object.freeze({ [S.bereit]: ["neutral", "bereit"], [S.veraltet]: ["spaet", "hat sich geändert"], [S.ohneRecht]: ["blockiert", "kein Recht"], [S.fehlt]: ["spaet", "Angabe fehlt"],
   [S.schirm]: ["spaet", "nur im Schirm"], [S.nichtGelesen]: ["ungelesen", "nicht gelesen"], [S.gesperrt]: ["blockiert", "geht so nicht"], [S.unbekannt]: ["ungelesen", "unbekannt"], [S.laeuft]: ["neutral", "läuft …"],
-  [S.erledigt]: ["ok", "erledigt"], [S.teil]: ["spaet", "nur zum Teil"], [S.wartet]: ["spaet", "wartet auf Netz"], [S.fehler]: ["blockiert", "nicht gegangen"], [S.ausgelassen]: ["neutral", "nicht gemacht"], [S.zurueck]: ["neutral", "zurückgenommen"] });
+  [S.erledigt]: ["ok", "erledigt"], [S.teil]: ["spaet", "nur zum Teil"], [S.wartet]: ["spaet", "wartet auf Netz"], [S.unklar]: ["spaet", "nicht bestätigt"], [S.fehler]: ["blockiert", "nicht gegangen"], [S.ausgelassen]: ["neutral", "nicht gemacht"], [S.zurueck]: ["neutral", "zurückgenommen"] });
 const uhr = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? "nicht gelesen" : `${d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" })}, ${d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}`; };
 
 function Schirm({ schirm, porten }) {
@@ -25,7 +25,7 @@ function Schirm({ schirm, porten }) {
 
 function Pas({ s, weg, onWeg, onZurueck, porten, vorher, laeuft }) {
   const [zu, wort] = weg ? ["neutral", "weggelassen"] : STAND_WORT[s.stand] || ["ungelesen", s.stand];
-  const offenerSchirm = [S.schirm, S.gesperrt, S.ohneRecht, S.fehler].includes(s.stand);
+  const offenerSchirm = [S.schirm, S.gesperrt, S.ohneRecht, S.fehler, S.unklar].includes(s.stand);
   return (
     <li className="hd-pas" data-hand-pas={s.art} data-stand={s.stand}>
       <div className="hd-pas-kopf"><strong>{s.titel}</strong><Zustand zustand={zu} wort={wort} /></div>
@@ -66,7 +66,7 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
   const zurueck = (nur) => tun(async () => { const e = await handZurueck(erg, { nur, porten, onSchritt: setzePas(setErg) }); if (lebt.current) setErg(e); tagebuchNeu(); if (onFertig) onFertig(e); });
 
   const da = erg || plan, nimmt = plan && !erg ? plan.schritte.filter((s) => s.stand === S.bereit && !weg.includes(s.id)).length : 0;
-  const offen = erg ? erg.schritte.filter((s) => ![S.erledigt, S.wartet, S.teil, S.zurueck].includes(s.stand)) : [];
+  const offen = erg ? erg.schritte.filter((s) => ![S.erledigt, S.wartet, S.teil, S.unklar, S.zurueck].includes(s.stand)) : [];
   const nochZurueck = erg ? erg.schritte.filter(kannZurueck).length : 0;
   const jetzt = laeuft && plan ? plan.schritte.filter((s) => ![S.schirm, S.gesperrt, S.ohneRecht, S.fehlt, S.nichtGelesen, S.unbekannt].includes(s.stand) && !weg.includes(s.id)).length : 0;
   const jaZu = laeuft ? "Läuft gerade" : plan && plan.veraltet ? "Erst neu rechnen" : !nimmt ? "Kein Schritt ist bereit" : "";

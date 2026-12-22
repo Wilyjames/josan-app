@@ -12,6 +12,8 @@ export const isoVon = (d) => (d instanceof Date && !Number.isNaN(d.getTime()) ? 
 export const tagIso = (monday, tag) => { const d = dayDate(monday, Number(tag)); return d ? isoDay(d) : ""; };
 /** Un refus de l'app, en clair : la phrase arrive telle quelle à l'écran. */
 export class HandNein extends Error { constructor(text) { super(text || "Die App hat das abgelehnt."); this.name = "HandNein"; } }
+/** Abgeschickt, aber ohne Antwort : ni « erledigt » ni « nichts geändert ». */
+export class HandUnklar extends HandNein { constructor(text) { super(text || "Der Server hat das Speichern nicht bestätigt. Bitte den Plan neu laden und prüfen."); this.stand = "nicht_bestaetigt"; } }
 export const neinWenn = (r) => { if (r && r.refus) throw new HandNein(r.refus.text); return r; };
 export const RUECK_GRUND = "Im Planspiel zurückgenommen";
 

@@ -21,7 +21,7 @@ describe("Übernehmen aus « Wenn? »", () => {
   it("Britta fällt aus → Carla in GENAU Brittas Zelle, danach der Plan ; jede Aktion ist vollständig", async () => {
     const { r, tat } = await spiel([M.ereignis("person", P.SA2)]), { aktionen, handarbeit } = tat(r);
     expect(kurz(aktionen)).toEqual([["plan.besetzen", 1, 1, 1, "Carla SA-3", "SA2"], ["plan.senden", undefined, undefined, undefined, undefined, undefined]]);
-    expect(aktionen[0].werte).toMatchObject({ weekTag: "KW51-2026", maId: P.SA3 }); expect(aktionen[0].basis).toEqual({ person: "SA2" }); expect(handarbeit).toEqual(["Fehlt weiter für Süd, Di 15.12.2026, 22–6 Uhr: 1 × Bett."]);   // Brittas Bett ist bis 18.12. belegt
+    expect(aktionen[0].werte).toMatchObject({ weekTag: "KW51-2026", maId: P.SA3 }); expect(aktionen[0].basis).toEqual({ person: "SA2" }); expect(handarbeit).toEqual(["Fehlt weiter auf Süd: 1 × Bett (Di 15.12.2026)."]);   // Brittas Bett ist bis 18.12. belegt
     for (const a of aktionen) for (const f of pflichtVon(a.art)) expect(a.werte[f], `${a.art}.${f}`).not.toBeUndefined();
   });
   it("die Abwesenheit ist gemeldet → die Ersatz-Kette der App", async () => {
@@ -33,6 +33,14 @@ describe("Übernehmen aus « Wenn? »", () => {
     const { von, tat } = await spiel([M.ereignis("person", P.SI1)], s), { aktionen, handarbeit } = tat(von("tausch"));
     expect(kurz(aktionen).slice(0, 2)).toEqual([["plan.besetzen", 1, 1, 1, "Carla SA-3", "SA2"], ["plan.besetzen", 0, 1, 0, "Britta SA-2", "SI1"]]);
     expect(handarbeit.some((t) => /Bett/.test(t))).toBe(true);
+  });
+  it("jemand wechselt im Team die Funktion : seine alte Zelle zuerst, dann die neue ; sonst von Hand", () => {
+    const c = (g, id, f) => ({ perDay: [{ gemeldet: g, maId: id, funktion: f }] }), wochen = [{ tag: "W", monday: "2026-12-14", blocks: [{ titles: ["Nord"], days: [{ uhrzeit: "08:00-16:00" }], pers: [c("Arvid", "a", "300"), c("Falk", "f", "100")] }, { titles: ["Süd"], days: [{}], pers: [c("Kurt", "k", "150")] }] }];
+    const R = (...z) => ({ zeilen: [{ id: "W|0|0", wo: "Nord", wann: "Mo", nachher: "zu_bestaetigen" }], roh: { je: new Map([["W|0|0", { segment: { von: 29693000, bis: 29693480 }, ersatz: ["x"], wechselt: [] }]]), g: { personal: { zuteilungen: z.map(([ressourceId, rolle]) => ({ engagementId: "W|0|0", ressourceId, rolle })) } } } });
+    const namen = (id) => ({ a: "Arvid", f: "Falk", i: "Ida", k: "Kurt" })[id];
+    expect(kurz(wennAktionen({ r: R(["f", "300"], ["i", "100"]), wochen, namen }).aktionen).slice(0, 2)).toEqual([["plan.besetzen", 0, 0, 1, "Ida", "Falk"], ["plan.besetzen", 0, 0, 0, "Falk", "Arvid"]]);
+    expect(wennAktionen({ r: R(["f", "300"]), wochen, namen })).toEqual({ aktionen: [], handarbeit: ["Falk im Wochenplan umsetzen: Nord, Mo."] });
+    expect(wennAktionen({ r: R(["k", "300"], ["f", "100"]), wochen, namen }).handarbeit).toEqual(["Kurt im Wochenplan umsetzen: Nord, Mo."]);
   });
   it("Verstärkung, Absage, neuer Auftrag : keine erfundene Tat, sondern « von Hand »", async () => {
     const { von, tat } = await spiel([M.ereignis("person", P.SI1)]); const v = tat(von("verstaerkung")); expect(v.aktionen).toEqual([]); expect(v.handarbeit.join()).toContain("Verstärkung von außen suchen");
