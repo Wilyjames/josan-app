@@ -66,6 +66,10 @@ describe("les lectures", () => {
     const l = leser(); l.leitung = vi.fn(async () => { throw new Error("x"); }); l.stand = vi.fn(async () => ({ fehler: true })); const v = { aktionen: [] };
     const r = await motorLesen({ profil: "chefin", leser: l, leitung: true, schon: { netzVerlauf: v } }); expect(r.leitung).toBe(null); expect(r.stand).toBe(null); expect(r.netzVerlauf).toBe(v); expect(l.netzVerlauf).not.toHaveBeenCalled();
   });
+  it("vide sans la table du journal : pas lu, jamais « Kein Alarm »", () => {
+    expect(unfaelleAus([], { sicher: false })).toBe(null); expect(unfaelleAus([])).toEqual([]);
+    expect(motorModell({ ...probe(), stand: { fakten: [] }, unfaelle: null }, { jetzt: JETZT, profil: "chefin" }).alarm).toMatchObject({ zustand: "ungelesen", satz: "Alarmkanal nicht vollständig gelesen: Arbeitsunfälle." });
+  });
   it("accidents : id, heure, Baustelle seulement ; lecture incomplète et vide = null", () => {
     const e = { id: "e", aktion: "arbeitsunfall_gemeldet", ts: "2026-12-22T08:00:00Z", akteur: "GEHEIM", ref: { arbeitsunfallId: "u1" } }; const r = unfaelleAus([e, e]); expect(r).toHaveLength(1); expect(JSON.stringify(r)).not.toMatch(/GEHEIM/); expect(unfaelleAus(Object.assign([], { unvollstaendig: true }))).toBe(null);
   });

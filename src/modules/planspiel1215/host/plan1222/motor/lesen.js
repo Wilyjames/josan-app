@@ -11,6 +11,7 @@ import { ausfuehrerAn } from "../../../../../lib/vernetzung/leser.js";
 import { zustandStand, zustandAn, zustandAbonnieren } from "../../../../zwillingZustand/zustand.js";
 import { zustandLesen } from "../../../../zwillingZustand/laden.js";
 import { verlaufListeGezielt } from "../../../../../lib/verlauf.js";
+import { verlaufModus } from "../../../../../lib/verlaufTabelle.js";
 import { verlaufGanzAus } from "../../../../../lib/verlaufGanzAus.js";
 import { UNFALL_AKTION, unfallBaustelle } from "../../../../zwillingRegler/verhalten/alarmZwilling.js";
 import { readFromKarte } from "../../../../../lib/schalterKarte.js";
@@ -20,9 +21,10 @@ import { PLANSPIEL_LEITUNG } from "../../schalter.js";
 import FICHE from "../../../lesen/fiche.gen.json";
 import { ALARM_PROFIL } from "./alarm.js";
 
-/** Les accidents du Verlauf : seulement l'id, l'heure et la Baustelle. Lecture incomplète et vide → null. */
-export function unfaelleAus(liste) {
-  if (!Array.isArray(liste) || (liste.unvollstaendig === true && !liste.length)) return null;
+/** Les accidents du Verlauf : seulement l'id, l'heure et la Baustelle. Vide n'est une preuve que si la table a été lue en
+ *  entier (`sicher`) ; sinon null : le canal d'alarme ne dit jamais « ruhig » sans le savoir. */
+export function unfaelleAus(liste, { sicher: ganz = true } = {}) {
+  if (!Array.isArray(liste) || ((liste.unvollstaendig === true || !ganz) && !liste.length)) return null;
   const m = new Map();
   for (const e of liste) { if (!e || e.aktion !== UNFALL_AKTION) continue; const id = String((e.ref && e.ref.arbeitsunfallId) || e.id || e.ts); if (!m.has(id)) m.set(id, { id, ts: e.ts, baustelle: unfallBaustelle(e) || null }); }
   return [...m.values()];
@@ -33,7 +35,7 @@ export const MOTOR_LESER = Object.freeze({
   autonomie: () => reglerPorten().autonomieLesen(),
   auftraege: () => (ausfuehrerAn() ? AUFTRAG_PORTEN.lesen({}) : null),
   stand: async () => (zustandAn() ? zustandStand() || zustandLesen() : null),
-  unfaelle: async () => (verlaufGanzAus() ? null : unfaelleAus(await verlaufListeGezielt({ aktionen: [UNFALL_AKTION] }))),   // Verlauf éteint : pas lu, jamais « ruhig »
+  unfaelle: async () => (verlaufGanzAus() ? null : unfaelleAus(await verlaufListeGezielt({ aktionen: [UNFALL_AKTION] }), { sicher: verlaufModus() === "tables" })),   // Verlauf éteint : pas lu, jamais « ruhig »
   karte: () => readFromKarte(),
 });
 const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null || r.fehler ? null : r), () => null);
