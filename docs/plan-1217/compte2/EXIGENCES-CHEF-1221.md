@@ -17,3 +17,8 @@ Répartition (COORD2) : C2-PLANSPIEL-KONZEPT-ABDECKUNG (Wenn? qui simule, Machba
 
 ## ORDRE PERMANENT (21.12, 23:20Z) — rouges
 « Tous les rouges qui sont trouvés doivent être urgemment corrigés. » Chaque rouge trouvé (banc de pose, relevé complet, voisins) est corrigé sans attendre, jamais en affaiblissant un test. Fenêtres : C2-ROUGES-URGENT (rouges des bancs de pose), C2-ROUGES-SUITE (relevé complet + reste), C2-GARDES-RETRAIT-4 (gardes de paie).
+
+## Ordres du Chef — 22.12.2026, vers 08:00Z
+- Le prompt de passation n'est plus mis à jour (les 6 passages programmés sont désactivés).
+- Modèle des fenêtres : travail dense = Opus 5.6 (`claude-opus-5-6`) ; travail plus simple = Sonnet 5.6 (`claude-sonnet-5-6`). Le Chef a écrit « Opus 1.6 » : compris comme 5.6, d'après son message précédent.
+- Répartition COORD2 : Opus 5.6 = VITESSE, VITESSE-SERVEUR, ROUGES-SUITE, KONZEPT, ENTSCHEIDUNG-2, NICHT-GELESEN. Sonnet 5.6 = CSS-RESSOURCEN, GARDES-RETRAIT-4, PS-KONZEPT-T5.
