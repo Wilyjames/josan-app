@@ -30,9 +30,7 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-07:30Z UTC — **P0 partage des lectures : code, 30 tests verts (UTC et Berlin), preuve AUS/AN faite.** Mesure du temps (téléphone, à froid et avec cache, 5 passages) en cours.
-- Preuve (réseau rapide, 3 passages, 390 et 1280) : mêmes 172–173 clés lues ; mêmes autres appels (0 écart) ; mêmes ancres et même arbre DOM ; texte identique sauf un identifiant tiré par le monde de banc. Relectures 44 → 36.
-- Limite : les autres relectures arrivent 1,3 à 6 s après la 1re, et une RPC non `_lesen` (par exemple `zwilling_fristen_wirksam`, déclarée `stable`) efface le partage entre-temps.
+07:37Z UTC — **P0 mesuré : aucun gain.** Pas de PRÊT. Branche `c2/vitesse-p0-lesung-teilen-1222` @ d10ff118c06, poussée pour mémoire. Message envoyé à COORD2 avec les chiffres et la recommandation : abandonner P0, passer à P1. **J'attends la décision de COORD2 sur P1** (chargeur d'App.jsx figé par ~10 gardes). Les voisins de P0 tournent pour mémoire.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -61,13 +59,10 @@
 - **Prototype « Lage d'abord »** c2/vitesse-proto-lage-1221 @ d5db87a5fd8 (jamais livré). Plafond, froid avec frappe : 390 3,37 → 0,42 s ; 1280 3,32 → 0,79 s ; clic immédiat 5,42 → 3,57 s ; réseau rapide 2,72 → 0,57 s (ETUDE-COQUE §5).
 
 ## 4. En ce moment
-P0 `perf:lesung_teilen_1222`. Règles écrites dans l'en-tête du module :
-- fenêtre de 15 s au démarrage (rouverte seulement quand un compte arrive) ;
-- âge maximal de 2 s, ou lecture encore en vol ;
-- le partage est effacé par : `set`, `sitzungBeenden`, `functions.invoke`, tout `rest.fetch` en écriture, le temps réel app_state et tout événement d'authentification ;
-- la clé de partage est compte|rôle ;
-- les erreurs et les abandons (signal) ne sont jamais partagés ;
-- une lecture fraîche (`get(k, true)`) n'est jamais servie depuis le partage.
+J'attends COORD2 sur P1. Détail de P0 : VITESSE-1221.md §11. Outils dans le scratchpad :
+- `p0-vergleich.py` (lectures, appels, temps, AUS contre AN) ;
+- `p0-dom.py` (comparaison DOM) ;
+- `app-p9-dom.mjs` (banc P9 avec `--dom`).
 
 ## 5. Prochaines étapes
 1. Conception P1, P2, P3 envoyée à COORD2 avant tout code.
