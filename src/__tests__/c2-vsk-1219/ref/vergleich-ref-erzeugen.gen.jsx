@@ -6,7 +6,6 @@
 //    node --import ./scripts/bank-wache.mjs node_modules/.bin/vitest run --config src/__tests__/c2-vsk-1219/ref/erzeugen.config.mjs
 //  REF_HTML_DIR=<dossier> écrit aussi les 32 HTML (relecture du diff, hors dépôt). Aucun fichier de paie.
 // ============================================================
-import "../_ohnePaie.js";   // EN PREMIER : la paie ni lue ni chargée
 import { it, expect, vi } from "vitest";
 import { createHash } from "node:crypto";
 import fs from "node:fs";

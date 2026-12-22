@@ -18,7 +18,6 @@
 //    npx vitest run src/__tests__/c2-prod-r0-1219/prod-r0-1219.test.js --maxWorkers=1
 //  PROD_R0_SONDE=<fichier> écrit le relevé complet (texte de chaque rendu + écarts).
 // ============================================================
-import "./_ohnePaie.js"; import "./_ohnePaieCss.js";   // I150p : sous paie-garde.wache.mjs, aucun fichier de paie ouvert (attrappes, voir ces deux fichiers)
 import fs from "node:fs";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";

@@ -1,4 +1,3 @@
-import "../c2-ohne-paie-1219/_ohnePaie.js";   // I150q : EN PREMIER — la paie du graphe d'import devient des attrappes (jamais ouverte) ; banc prouvé sous paie-garde.wache.mjs
 // ============================================================
 //  C2-ECHT-R-SERIE (I161, compte 2, 19.12.2026) — RÈGLE C1 : une exigence n'est « getestet » que si un banc vert joue les
 //  VRAIES données. Pour chaque exigence classée VERT-SUR-KOPIE par le bilan (BILAN-GETESTET.md) et rejouable sur la chaîne
