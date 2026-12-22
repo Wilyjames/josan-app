@@ -111,7 +111,7 @@ async function lauf(breite, an, rundgang = null) {
       if ((await lage()).gewaehlt !== id) await page.click(`.gb-schild[data-oid="${id}"]`);
       await warten(500); await bild("app-schicht"); punkt(`${wo} ${weg}: die Schicht bleibt neben ihrer Fiche sichtbar`, (await lage()).sichtbar);
       const g = await page.$(".el-fiche a.el-geste"); if (!g) { punkt(`${wo} ${weg}: die Schicht hat ein Tun`, false); return; }
-      const ziel = await g.getAttribute("href"), text = await g.textContent(); await g.click(); await ruhe(); await warten(800);
+      const ziel = await g.getAttribute("href"), text = await g.textContent(); await page.locator(".el-fiche a.el-geste").first().click(); await ruhe(); await warten(800);
       const dort = await lage(); punkt(`${wo} ${weg}: „${text}“ öffnet den echten Bildschirm`, dort.pfad !== "/mein_zwilling" && dort.knopf, `${ziel} → ${dort.pfad}`); await bild("app-ziel");
       await zurueck(); await page.waitForSelector(".el-kopf h2", { timeout: 30000 }).catch(() => {}); await ruhe(); await warten(500);
       const da = await lage(); punkt(`${wo} ${weg}: zurück an derselben Schicht`, da.pfad.startsWith("/mein_zwilling") && da.gewaehlt === id && da.fiche === id && !da.knopf && da.sichtbar && da.fokus === id, JSON.stringify(da)); await bild(`app-zurueck-${weg}`);
