@@ -330,3 +330,28 @@ Interrupteur de BUILD `VITE_PERF_APP_FAUL_1221`, AUS par défaut. Fiche `docs/sc
 - Le clic immédiat (≈ 5 s) est limité par le réseau : seul le brotli-11 côté hôte y fait quelque chose de mesuré.
 - Le reste est du CPU : compiler et évaluer ≈ 20 Mo de JS de la coque d'App (847 modules exécutés avant la Lage, 1 531 jamais appelés, 9,8 Mo).
 - Un gain sûr au-delà demande un découpage de fond : une Lage qui se rend sans la coque d'App, ou geteilt (9,8 Mo) coupé selon l'usage réel. C'est la décision du Chef.
+
+## 11. P0 « partage des lectures » (22.12, validé COORD2 07:08Z) : mesuré, aucun gain, pas livré
+- Branche `c2/vitesse-p0-lesung-teilen-1222` @ d10ff118c06, base h89. Clé `VITE_PERF_LESUNG_TEILEN_1222` AUS. App.jsx intact.
+  Module `src/lib/lesungTeilen1222.js`, branché sur la dernière ligne de `src/supabase.js`. 30 tests.
+  Fiche `perf-lesung-teilen-1222.md` (Empfehlung: aus).
+- Preuve AUS/AN (réseau rapide, UTC, 390 et 1280, 3 passages) :
+  - mêmes clés ;
+  - mêmes autres appels ;
+  - mêmes ancres et même arbre DOM ;
+  - même texte, sauf l'identifiant du monde de banc.
+- Temps (Chefin, 390, Berlin, médiane de 5, AUS → AN) :
+
+  | | AUS | AN |
+  |---|---|---|
+  | Lage, à froid | 5,30 s | 5,73 s |
+  | Lage, avec cache | 3,54 s | 3,23 s |
+  | calme, à froid | 9,59 s | 10,10 s |
+  | calme, avec cache | 8,19 s | 7,71 s |
+
+  Lectures jusqu'à la Lage : 121 → 121. Lectures au calme : 216 → 208. Les écarts vont dans les deux sens : rien de mesurable.
+- Pourquoi : les relectures restantes arrivent 1,3 à 6 s après la 1re. Entre-temps, une RPC qui n'est pas nommée `_lesen`
+  (souvent déclarée `stable`) efface le partage. Plafond même avec une liste « stable » : environ 20 relectures sur 44, toutes après la Lage.
+  Le démarrage attend le CPU, pas les lectures.
+- Piège noté : lire la clé par `import.meta.env[NOM]` fait entrer tout l'objet env dans le paquet. Il faut écrire la clé en
+  toutes lettres (`import.meta.env.VITE_…`). Le test du module le garde.

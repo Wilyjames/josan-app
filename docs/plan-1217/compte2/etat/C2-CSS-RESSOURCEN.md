@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — PRÊTS : P4b @65889f6fc74 (remplace P4), P5 @5f911b36a20. P7 REMPLACÉE par c2/css-ressourcen-p7b-1222 @e6142b04ce9 (montage dans MaKopfTor, App.jsx jamais touché : l'histoire de P7 touchait App.jsx épinglé) ; voisins P7b en cours ($S/voisins-p7b.txt, 581 fichiers). P6 BLOQUÉ : App.jsx, KraftstoffLeitstand, UnterkunftBereich épinglés par ~12 gardes d'autres lots → question posée à COORD2 (a: compléter ces gardes / b: 1 onglet seul) ; brouillon $S/wt-p6b (branche c2/css-ressourcen-p6b-1222, non commitée) — 22.12.2026 07:01Z (UTC vrai)
+en cours — PRÊTS : P4b @65889f6fc74, P5 @5f911b36a20, P7b @e6142b04ce9. P6c c2/css-ressourcen-p6c-1222 @f625c9433b4 (remplace P6/P6b ; 2 commits depuis h88) : 30 gardes 597/597 UTC+Berlin ; captures AN/AUS fuel/unterkunft/material 390/1280 OK (dist-p6c) ; voisins 374 fichiers en cours ($S/v-p6c-*.json) — 22.12.2026 07:37Z (UTC vrai)
 
 ## 1b. MISSION 2 (COORD2, 22.12 05:19Z, texte complet)
 « bravo, P3 entre dans h90 (h89 a déjà P2) et j'allume les 3 clés. Suite de ta mission, sur base h88 dbfa2a166c :
@@ -46,7 +46,7 @@ p6 (emoji), p7… (app MA).
   banc 9/9 ; sonde AN 8 écrans MA 390 : 0 erreur, 0 défilement horizontal.
 
 ## 5. PROCHAINES ÉTAPES
-1. P7b : voisins → captures AN (8 écrans MA) → lot_fini → PRÊT → message. 2. P6 : attendre la réponse de COORD2 (a/b), puis P6b.
+1. P6c : voisins → lot_fini f625c9433b4 → PRÊT → message. 2. Puis rendre compte à COORD2 : mission 2 complète (P4b, P5, P6c, P7b) ; signalés : titres MAJUSCULES de l'app MA (Profil), badge « EINGEREICHT », « DATENCENTER (3) ».
 
 ## 6. RESTE (signalé, hors CSS, non fait)
 - Titres en MAJUSCULES écrits dans le texte des modules (« ANFRAGEN — FREIGABE », « MATERIAL-POSTFACH », « GEMELDETE PROBLEME »…).

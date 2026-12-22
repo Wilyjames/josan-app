@@ -4,7 +4,7 @@
 Fenêtre C2-PS-KONZEPT-T5 (session_013TyqLFqSMU5tqpZSYxjHB2), fille de COORD2. Mission 3 (22.12, 06:47Z) : vérifier que chaque chapitre du concept a au moins un Ablauf jouable de bout en bout (auto jusqu'au niveau 4) ; liste des trous ici ; corriger sur c2/planspiel-t5-trous-1222 (base h89 96f4924f755) ; clé planspiel:t5_ablaeufe_spiel_1222 (AUS par défaut).
 
 ## 2. Statut et heure UTC
-PRÊT — 22.12.2026 07:25Z. c2/planspiel-t5-trous-1222 @ badc27c064, CONTROLE-OK, ligne PRETS écrite, message COORD2 envoyé.
+Mission 3 PRÊTE (badc27c064, CONTROLE-OK, part dans h91). MISSION 4 DÉMARRÉE 22.12.2026 07:28Z : les 13 Modelle v1 sans remplaçant → Ablauf remplaçant au catalogue 1217 (sources lues ou « nicht gelesen »), branche empilée sur badc27c064. Fin financière ch. 09 = KONZEPT (partage en cours).
 
 ## 3. Passé
 - Mission 1 (T5, versuche Wenn) PRÊTE @ 8e71608d5a — dans h89. Mission 2 (Ausfall + brouillons) PRÊTE @ 456bfa0c1d — dans h90.
@@ -20,10 +20,10 @@ PRÊT — 22.12.2026 07:25Z. c2/planspiel-t5-trous-1222 @ badc27c064, CONTROLE-O
 7. 26 Abläufe ont des pas « jedes » (pas de bâtiment) — affichés sans bâtiment, pas d'invention.
 
 ## 4. En ce moment
-Attente de COORD2 (fusion ; conflit attendu spaet.js l.6 avec h90).
+22.12 ~07:45Z : branche c2/planspiel-t5-ersatz-1222 (sur badc27c064), clé planspiel:t5_ersatz_nachtrag_1222 (AUS) : host/spielNachtrag1222.js + .gen.json (11 Abläufe T5N.<id> = pas v1 lus de daten.json, nom de fiche.gen.json, geste « nicht gelesen » ; rechnung_verfolgung + storno_ausgangsrechnung exclus → C2-KONZEPT ; inventur : pas de Modell v1, listé « fehlt »). Banc spiel-nachtrag-1222 vert UTC+Berlin. Relevé Chromium en cours.
 
 ## 5. Prochaines étapes
-Aucune, sauf demande de COORD2.
+Branche c2/planspiel-t5-ersatz-1222 sur badc27c064 ; Abläufe remplaçants ; relevé kapitel-pruefen (les 19 faits au bout) ; bancs ; PRÊT.
 
 ## 6. Reste
 Trou 5 (contenu catalogue) et règle Ja (6) : décisions hors de ce lot.
