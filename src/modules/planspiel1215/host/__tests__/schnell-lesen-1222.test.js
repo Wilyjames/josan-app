@@ -45,7 +45,7 @@ describe("appDatenLaden", () => {
     const karte = { ...KARTE, "fix:planspiel_quellen_halten_1222": "an" }; const st = () => quellenStand().map((x) => [x.quelle, x.zustand]).sort();
     _haltenBanc({}); const aus = await lauf(false, { karte }); expect(quellenHaltenAn()).toBe(true); const s0 = st();
     _haltenBanc({}); const an = await lauf(true, { karte });
-    expect(st()).toEqual(s0); expect(s0.map((x) => x[0])).toEqual(["autopilotStufen", "baustellenNamen", "innenStamm"]);
+    expect(st()).toEqual(s0); expect(s0.map((x) => x[0])).toEqual(["autopilotStufen", "baustellenNamen", "einstellenStamm", "innenStamm"]);
     expect([...an.spur].sort()).toEqual([...aus.spur].sort()); expect(DATEN(an.q)).toEqual(DATEN(aus.q));
   });
 });
