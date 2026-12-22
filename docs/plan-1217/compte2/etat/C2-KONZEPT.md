@@ -1,11 +1,11 @@
-# ÉTAT — C2-KONZEPT · 22.12.2026 04:05 UTC
+# ÉTAT — C2-KONZEPT · 22.12.2026 04:22 UTC
 
 ## 1. Identité / mission
 Fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG (compte 2). Mission : (1) carte de couverture du concept par le Planspiel ; (2) boucher les trous
 (simulations « Wenn? », Machbarkeit par Baustelle, puis T7, T5), chaque paquet derrière une clé AUS + fiche ; (3) ordre du Chef : tous les rouges corrigés.
 
 ## 2. Statut + heure
-EN COURS (rouges h85 : voisins LIENS, Berlin) — 04:05 UTC.
+EN COURS (fix Machbarkeit montag + capture Chromium) — 04:22 UTC.
 
 ## 3. Passé (fait)
 - Carte : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md (rendue).
@@ -15,7 +15,7 @@ EN COURS (rouges h85 : voisins LIENS, Berlin) — 04:05 UTC.
 - c2/rouges-h85-1222 @ 640981b161 : registre LIENS LAUF 4 regénéré (liens ⑦ rouge sur h85 propre ; 111/111 branche UTC+Berlin).
 
 ## 4. En ce moment
-Voisins LIENS : UTC prod h85 1 rouge (liens ⑦) → branche 0. Berlin en cours (lv.log).
+Capture Chromium P1/P2 AN : la Machbarkeit disait « KW nicht geladen » (bug P2 : monday toISOString coupé → dimanche). Fix sur c2/fix-machbarkeit-montag-1222 (base h85), banc 8/8 UTC/Berlin/NY. La simulation Wenn? dit « kann nicht rechnen » : diagnostic en cours (capture de toutes les personnes).
 
 ## 5. Prochaines étapes
 1. Fin de la comparaison des 61 bancs lecteurs de LIENS (h85 vs branche, UTC+Berlin) → lot_fini → PRÊT compte2/PRETS.md → message COORD2.
