@@ -98,6 +98,11 @@ describe("la main (hand/)", () => {
     const a = ersatzAktion(e.hand, e.sofort[0]); expect(a).toMatchObject({ art: "plan.ersatz", werte: { abwesender: "Person 1", ersatz: "Person 5", ersatzMaId: "m5", pi: 0 } });
     for (const f of pflichtVon(a.art)) expect(a.werte[f]).toBeDefined(); expect(handFuer(e.hand).map((x) => x.art)).toContain("plan.ersatz");
   });
+  it("un poste vide dont on sait qui est encore inscrit : on remplace cette personne ; un poste vraiment vide : aucun geste", () => {
+    const w = welt(); w.schichten[1].posten[0] = { ...w.schichten[1].posten[0], person: null, fehlt: "m1" };
+    const g = graphBauen(w), e = schichtZoom(g, "schicht:s2").ersatz.find((x) => x.fehlt); expect(e).toMatchObject({ offen: true, fehlt: "Person 1", hand: { person: "Person 1", pi: 0 } });
+    expect([...e.sofort, ...e.klaeren].map((x) => x.person)).not.toContain("m1"); expect(schichtZoom(g, "schicht:s4").ersatz.filter((x) => x.offen).every((x) => x.hand === null)).toBe(true);
+  });
   it("jamais un geste deviné : sans case, sans nom lisible, sans vrai id, sans projet", () => {
     const g = graphBauen(probeWelt()); expect(handPosten(g, "schicht:s4", { person: null })).toBe(null); expect(handPosten(g, "schicht:s2", { person: "m1" })).toBe(null);
     const w = welt(); w.personen.forEach((p) => { p.name = null; }); expect(handPosten(graphBauen(w), "schicht:s2", { person: "m1" })).toBe(null); expect(handObjekt(graphBauen(w), "person:m1")).toBe(null);

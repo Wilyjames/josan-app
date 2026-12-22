@@ -10,10 +10,10 @@ const nameOk = (n) => txt(n) && txt(n) !== EINE_PERSON && txt(n) !== "Du";
 const echt = (id) => txt(id) && !txt(id).startsWith("name:");
 const zelleOk = (z) => !!z && !!z.weekTag && [z.block, z.tag, z.pi].every((x) => x !== undefined && x !== null && x !== "");
 
-/** La personne d'un poste, à SA case du plan → objet « schicht » de la main. */
+/** La personne d'un poste (ou celle qui y est encore inscrite et qui manque), à SA case du plan → objet « schicht » de la main. */
 export function handPosten(graph, schichtId, posten) {
-  const d = graph.dinge.get(schichtId); if (!d || !posten || !posten.person) return null;
-  const e = liste(d.roh.einsaetze).find((x) => x.person === posten.person && zelleOk(x.zelle)), p = graph.dinge.get(`person:${posten.person}`);
+  const d = graph.dinge.get(schichtId); const wer = posten && (posten.person || posten.fehlt); if (!d || !wer) return null;
+  const e = liste(d.roh.einsaetze).find((x) => x.person === wer && zelleOk(x.zelle)), p = graph.dinge.get(`person:${wer}`);
   if (!e || !p || !nameOk(p.name)) return null;
   return { typ: "schicht", id: e.id, ...e.zelle, person: p.name, status: e.stufen && e.stufen[3] === "ja" ? "bestaetigt" : "offen" };
 }

@@ -210,12 +210,13 @@ function Ersatz({ e, k }) {
   const [wer, setWer] = useState(null), aktion = wer && e.hand ? ersatzAktion(e.hand, wer) : null;   // un poste vide n'a pas de geste dans l'app : la personne se montre seulement
   const tippen = (p) => (e.hand && ersatzAktion(e.hand, p) ? setWer(wer && wer.person === p.person ? null : p) : k.waehlen(`person:${p.person}`));
   const titel = e.offen ? `${e.funktion}: unbesetzt` : `${e.funktion}: ${e.jetzt}`;
-  const inhalt = <><p className="psd-satz">{e.text}</p>
+  const inhalt = <>{e.fehlt ? <p className="psd-satz">{e.fehlt} steht im Plan, zählt hier aber nicht.</p> : null}<p className="psd-satz">{e.text}</p>
     {e.sofort.length ? <Liste name={`Sofort möglich für ${e.funktion}`}>{e.sofort.slice(0, 8).map((p) => <Zeile key={p.person} name={p.name} neben="in Regel und frei" zustand="ok" gewaehlt={!!wer && wer.person === p.person} onClick={() => tippen(p)} />)}</Liste> : null}
     {e.sofort.length > 8 ? <Wert>{anzahl(e.sofort.length - 8, "weitere Person", "weitere Personen")} sofort möglich</Wert> : null}
-    {e.klaeren.length ? <details><summary>Nach Klärung: {anzahl(e.klaeren.length, "Person", "Personen")}</summary><Liste name={`Nach Klärung für ${e.funktion}`}>{e.klaeren.slice(0, 12).map((p) => <Zeile key={p.person} name={p.name} neben={p.gruende.join(", ") || "bitte klären"} zustand="spaet" gewaehlt={!!wer && wer.person === p.person} onClick={() => tippen(p)} />)}</Liste></details> : null}
+    {e.klaeren.length ? <details><summary>Nach Klärung: {anzahl(e.klaeren.length, "Person", "Personen")}</summary><Liste name={`Nach Klärung für ${e.funktion}`}>{e.klaeren.slice(0, 12).map((p) => <Zeile key={p.person} name={p.name} neben={p.gruende.join(", ") || "bitte klären"} zustand="spaet" gewaehlt={!!wer && wer.person === p.person} onClick={() => tippen(p)} />)}</Liste>{e.klaeren.length > 12 ? <Wert>{anzahl(e.klaeren.length - 12, "weitere Person", "weitere Personen")} nach Klärung möglich</Wert> : null}</details> : null}
+    {aktion && wer.gruende.length ? <p className="psd-satz" role="status">Vorher klären mit {wer.name}: {wer.gruende.join(", ")}</p> : null}
     {aktion ? <Suspense fallback={<Laden />}><HandUebernehmen eingebettet titel={`${wer.name} springt ein`} aktionen={[aktion]} onZu={() => setWer(null)} /></Suspense> : e.hand ? <Suspense fallback={null}><HandGesten objekt={e.hand} /></Suspense> : null}</>;
-  return e.offen ? <Teil titel={titel}>{inhalt}</Teil> : <details><summary>{titel}, Ersatz zeigen</summary>{inhalt}</details>;
+  return e.offen ? <Teil titel={titel}>{inhalt}</Teil> : <details className="pdg-ersatz"><summary>{titel}, Ersatz zeigen</summary>{inhalt}</details>;
 }
 
 function SchichtInnen({ graph, k }) {
