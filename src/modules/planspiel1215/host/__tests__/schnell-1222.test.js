@@ -6,7 +6,7 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { ohneSchnell1222 } from "./_komplemente-schnell-1222.js";
-import { PLANSPIEL_SCHNELL_SCHALTER, schnellSetzen, schnellAn, vorabStarten, vorabNehmen, leitstandVorziehen, teilen } from "../schnell1222.js";
+import { PLANSPIEL_SCHNELL_SCHALTER, schnellSetzen, schnellAn, vorabStarten, vorabNehmen, leitstandVorziehen, moduleVorwaermen, teilen } from "../schnell1222.js";
 
 const ruhe = () => new Promise((ok) => setTimeout(ok, 0));
 const spaeter = () => { let ok, nein; const p = new Promise((a, b) => { ok = a; nein = b; }); return { p, ok, nein }; };
@@ -47,6 +47,7 @@ describe("perf:planspiel_schnell_1222", () => {
     expect(await vorabNehmen(v, "a", async () => "neu")).toBe("neu");
     await expect(vorabNehmen(v, "b", async () => { throw new Error("immer noch"); })).rejects.toThrow("immer noch");
     const c2 = vi.fn(); expect(await vorabNehmen(v, "c", c2)).toEqual({ fehler: true }); expect(c2).not.toHaveBeenCalled();
+    const w = vorabStarten({ e: async () => ({ nichtFreigegeben: true }), g: async () => 5 }), gut = (r) => !(r && r.nichtFreigegeben); expect(await vorabNehmen(w, "e", async () => "relu", gut)).toBe("relu"); expect(await vorabNehmen(w, "g", c2, gut)).toBe(5); expect(c2).not.toHaveBeenCalled();
   });
 
   it("AN : une lecture en vol sert deux demandeurs du même compte, chacun sa copie ; finie, elle est relue", async () => {
@@ -64,6 +65,16 @@ describe("perf:planspiel_schnell_1222", () => {
     expect(await teilen("w", "k2", g)).toBe("k2"); expect(g).toHaveBeenCalledTimes(1); s.ok("k1"); expect(await a).toBe("k1");
     const t = spaeter(); const c = teilen("z", "k1", () => t.p); const h = vi.fn(async () => "relu"); const d = teilen("z", "k1", h);
     t.nein(new Error("weg")); await expect(c).rejects.toThrow("weg"); expect(await d).toBe("relu");
+  });
+});
+
+describe("moduleVorwaermen", () => {
+  it("AUS : rien n'est chargé ; AN : tout ensemble, puis rendu sans attendre ; un module tombé : l'ordre d'hier", async () => {
+    const f = vi.fn(async () => ({ m: 1 }));
+    schnellSetzen(false); expect(await moduleVorwaermen({ a: f })).toBeNull(); expect(f).not.toHaveBeenCalled(); expect(leitstandVorziehen.module()).toBeNull();
+    schnellSetzen(true); expect(await moduleVorwaermen({ a: f, b: f })).toEqual({ a: { m: 1 }, b: { m: 1 } }); expect(leitstandVorziehen.module()).toEqual({ a: { m: 1 }, b: { m: 1 } });
+    schnellSetzen(false); expect(leitstandVorziehen.module()).toBeNull();
+    schnellSetzen(true); await moduleVorwaermen({ a: f, b: async () => { throw new Error("weg"); } }); expect(leitstandVorziehen.module()).toBeNull();
   });
 });
 
@@ -96,6 +107,28 @@ describe("takt() de la ville : lire tout, puis écrire", () => {
     expect(aus).toEqual(ohne); expect(an.werte).toEqual(aus.werte);
     expect(aus.spur.join(" ")).toBe("L0 S0 S0 L1 S1 S1 L2 S2 S2 L7 Sk");
     expect(an.spur.join(" ")).toBe("L0 L1 L2 L7 Sk S0 S0 S1 S1 S2 S2");
+  });
+  const zeile = (q, a, e) => { const i = q.indexOf(a), j = q.indexOf(e, i); expect(i).toBeGreaterThan(0); expect(j).toBeGreaterThan(i); return q.slice(i, j); };
+  const kreis = (an) => {
+    const spur = [], gKreis = { k: ["alt"], set textContent(_) { this.k = []; }, appendChild(n) { this.k.push(n); n.drin = true; } };
+    const el = (tag, at, parent) => { const n = { tag, at: { ...at }, k: [], drin: false, setAttribute(k, v) { this.at[k] = v; }, appendChild(x) { this.k.push(x); }, getTotalLength() { spur.push(this.drin ? "posé" : "libre"); return 500; }, getPointAtLength(l) { spur.push(this.drin ? "posé" : "libre"); return { x: l + 1.26, y: 7 }; } }; if (parent) parent.appendChild(n); return n; };
+    const r = new Function("gKreis", "el", "d", "appK", "schnell1222", `let kreisP, kreisL, kreisG;${zeile(lies("docs/planspiel-1215/plan/p3-karte.js"), '    gKreis.textContent = "";', "   // VIVANT 21.12 (Chef) : la lumière fait le tour")}; return kreisL;`)(gKreis, el, "M0 0L9 9", () => true, () => an);
+    const flach = (n) => [n.tag, n.at, n.k.map(flach)]; return { spur, r, baum: gKreis.k.map(flach) };
+  };
+  it("kreisBauen : même cercle, même départ ; AN mesure AVANT de poser (la page n'est pas recalculée)", () => {
+    const aus = kreis(false), an = kreis(true); expect(an.baum).toEqual(aus.baum); expect(an.r).toBe(aus.r); expect(aus.baum).toHaveLength(2); expect(aus.baum[1][1].transform).toBe("translate(1.3 7.0)");
+    expect(aus.spur).toEqual(["posé", "posé"]); expect(an.spur).toEqual(["libre", "libre"]);
+  });
+  it("neuZeichnen : AN lit la taille de la scène une fois et la rend à la fin, même après une erreur ; AUS relit à chaque fois", () => {
+    const q = lies("docs/planspiel-1215/plan/p3-karte.js"), huelle = zeile(q, "  function neuZeichnen() {", "   // perf:planspiel_schnell_1222 : une lecture au début"), frei = zeile(q, "  const frei = () => {", "\n");
+    const lauf2 = (an, wirft) => { let n = 0; const host = { getBoundingClientRect: () => { n += 1; return { width: 800, height: 600 }; } };
+      const w = new Function("host", "schnell1222", "wirft", `let RECHTECK_1222 = null; const messCtx = {}, svg = {}, planBreite = () => 0, einsatz = { l: 0, r: 0, o: 0, u: 0 }, aus = [];${frei}; const neuZeichnen0 = () => { aus.push(frei(), frei()); if (wirft) throw new Error("x"); };${huelle}; try { neuZeichnen(); } catch (e) { aus.push(e.message); } return [aus, RECHTECK_1222];`)(host, () => an, wirft); return { n, aus: w[0], rest: w[1] }; };
+    const aus = lauf2(false), an = lauf2(true); expect(an.aus).toEqual(aus.aus); expect(aus.n).toBe(2); expect(an.n).toBe(1); expect(an.rest).toBeNull();
+    const f = lauf2(true, true); expect(f.aus.at(-1)).toBe("x"); expect(f.rest).toBeNull();
+  });
+  it("planspiel.gen.js porte les mêmes lignes que sa source (kreisBauen, neuZeichnen, frei)", () => {
+    const a = lies("docs/planspiel-1215/plan/p3-karte.js"), b = lies("src/modules/planspiel1215/host/planspiel.gen.js");
+    for (const m of ["const vor1222 = schnell1222();", "function neuZeichnen() { if (!schnell1222()", "RECHTECK_1222 || host.getBoundingClientRect()", "const schnell1222 = () =>"]) { const z = a.split("\n").filter((l) => l.includes(m)); expect(z, m).toHaveLength(1); expect(b.split("\n").filter((l) => l === z[0]), m).toHaveLength(1); }
   });
   it("planspiel.gen.js porte la même ligne que sa source", () => { expect(block(lies("src/modules/planspiel1215/host/planspiel.gen.js"))).toBe(block(lies("docs/planspiel-1215/plan/p3-karte.js"))); });
 });
