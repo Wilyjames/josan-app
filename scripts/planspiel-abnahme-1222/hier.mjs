@@ -2,7 +2,8 @@
 // un intérieur, un Ablauf, un résultat « Wenn? ». Un réglage est touché, « Übernehmen » apparaît, rien n'est écrit, puis « Verwerfen ».
 // node scripts/planspiel-abnahme-1222/hier.mjs <CLES-PROD….tsv> <dossier captures>      rc 1 si un lieu manque
 import { bankStarten } from "./bank.mjs";
-const [karte, aus] = process.argv.slice(2), bank = await bankStarten({ karte, an: ["plan_konzept", "wenn_eins", "innen_modell", "baustelle_weg", "krise_finanzende", "reste_orte", "t5_ablaeufe_spiel", "t5_ersatz_nachtrag"].map((k) => `planspiel:${k}_1222`) /* toutes les clés du 22.12. que h94 apporte */ }); let schlecht = 0;
+import { SCHLUESSEL_1222 } from "./schluessel.mjs";
+const [karte, aus] = process.argv.slice(2), bank = await bankStarten({ karte, an: SCHLUESSEL_1222 }); let schlecht = 0;
 for (const breite of [1440, 390]) {
   const s = await bank.sitzung({ drole: "chefin", breite }), p = s.page, sag = (...x) => console.log(breite, ...x);
   if (s.griff) { sag("GRIFF", s.griff); schlecht++; continue; }

@@ -2,7 +2,8 @@
 // ses quatre onglets, tout déplié ; chaque intérieur ; les questions ; la Liste. N'écrit rien, ne clique aucun geste.
 // node scripts/planspiel-abnahme-1222/worte.mjs <CLES-PROD….tsv> [profil]      rc 1 si un mot reste, 3 si le relevé n'est pas complet
 import { bankStarten } from "./bank.mjs";
-const [karte, drole = "chefin"] = process.argv.slice(2), bank = await bankStarten({ karte, an: ["plan_konzept", "wenn_eins", "innen_modell", "baustelle_weg", "krise_finanzende", "reste_orte", "t5_ablaeufe_spiel", "t5_ersatz_nachtrag"].map((k) => `planspiel:${k}_1222`) /* toutes les clés du 22.12. que h94 apporte */ });
+import { SCHLUESSEL_1222 } from "./schluessel.mjs";
+const [karte, drole = "chefin"] = process.argv.slice(2), bank = await bankStarten({ karte, an: SCHLUESSEL_1222 });
 const vorbereiten = () => {
   window.__RE = /Schaltern? der App|in der Produktion|Stand Produktion|\bin Prod\b|[Hh]inter (?:einem|\d+) Schaltern?|[Hh]inter (?:einem )?Schlüssel/;
   window.__F = new Map(); window.__N = { teile: 0 };
