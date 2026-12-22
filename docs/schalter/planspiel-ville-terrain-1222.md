@@ -1,0 +1,27 @@
+# planspiel:ville_terrain_1222 — Planspiel : l'employé et le Sakra sur place, leur chaîne et une seule prochaine action (compte 4, K8, 22.12.2026)
+
+**Clé** : `read_from["planspiel:ville_terrain_1222"] = "an"` — **livrée AUS** (absente). Lue par le client seulement : `src/modules/planspiel1215/host/plan1222/ville-terrain/schalter.js`.
+**Retour** : « aus » ou absente → la ville, ses intérieurs et l'app Mitarbeiter d'hier ; aucun morceau chargé, aucune lecture de plus. Aucune donnée écrite.
+
+**Pourquoi** : concept V1 ch. 6 « Terrain » (« l'employé voit sa propre chaîne… Une seule prochaine action »), V2 §10.5, Planspiel §2 plan B (l'employé et le Sakra sur place sont des nœuds). Lignes G.7, 2B.2.
+
+**Profil** : les 15 profils du bureau dans le Planspiel ; le nom d'une personne seulement avec le droit `ansicht.plan`, chaque source seulement si le profil a son écran. Le Mitarbeiter dans son app : ses propres données.
+
+## Ce que fait la clé AN
+
+- **Carte** : un drapeau sous « Mitarbeiter » et sous « Sakra vor Ort » (combien aujourd'hui, la prochaine chose à faire, sans nom). Une personne choisie : son chemin numéroté, tracé de lieu en lieu dans la ville.
+- **Fiche et intérieur** des deux nœuds : le chemin dessiné de la personne (Schicht, Fahrt, Unterkunft, Material, Dokumente, Arbeit ; pour le Sakra : Team, Arbeit, Leistungsnachweis, Prüfung), une seule prochaine action, puis Treffpunkt, Mitbringen, Ansprechpartner, Änderungen. « In der Stadt zeigen » mène à la carte. L'intérieur garde dessous la section « Terrain und Telefon ».
+- **App Mitarbeiter › Heute › « Mein digitaler Zwilling »** : le même chemin, dessiné, de ses propres données ; un Sakra voit aussi le sien.
+- Une source non lue se dit « nicht gelesen ».
+
+## Empfehlung
+
+**Empfehlung: an** — avec `concept:planspiel_1215`. Les confirmations viennent de la même lecture que `fix:planspiel_l9b_status_1221`.
+
+## Rückweg
+
+Clé à « aus » : effet immédiat. Retrait complet : le dossier `plan1222/ville-terrain/`, `host/pied1221/ortVorOrt1222.js`, le fichier `plan1222/compte4/lots/ville-terrain.js`, la ligne de `maHeute/components/DeinStand.jsx`, cette fiche.
+
+## Standardwerte
+
+Aucun seuil, aucune durée.
