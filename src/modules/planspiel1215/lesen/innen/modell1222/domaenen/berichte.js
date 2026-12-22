@@ -2,13 +2,14 @@
 // Le trajet d'une heure travaillée vers sa preuve : pas rendue → chez le LN-Management → renvoyée → acceptée. Une preuve en retard des
 // semaines passées reste sur le trajet (« Frühere Wochen »), une ligne par Baustelle et semaine, comme la Baustellenbox de l'écran LN.
 // Les Tagesberichte du bureau ont leur propre place ; ni leur contenu ni l'adresse d'une personne ne sort.
-import { kontext, schichtenLesen, lnObjekt, lnFaellig, lnVerantwortlich, nichtGelesenVon, modellBauen, verweigertModell, geste, gesteSatz, nurEchte, summe, rund, std, zahlWort, datum, isoTag, inKw, istObj, txt, liste, NG, nachDringlichkeit, LN_TEXT } from "./_w1.js";
+import { kontext, schichtenLesen, lnObjekt, lnFaellig, lnVerantwortlich, nichtGelesenVon, modellBauen, verweigertModell, geste, gesteSatz, nurEchte, summe, rund, std, zahlWort, datum, isoTag, inKw, istObj, txt, liste, NG, nachDringlichkeit, LN_TEXT, heutiges } from "./_w1.js";
+import { lesenInnenBerichte } from "../../berichte.js";
 
 export const DOMAENE = "berichte";
 export const FRAGE = "Ist jede gearbeitete Stunde belegt?";
 export const QUELLEN_LN = Object.freeze(["weeks", "lnStaende", "lnDigital", "bestaetigungen", "durchfuehrung", "baustellen", "mitarbeiter"]);
 export const QUELLEN_TB = Object.freeze(["tbStand"]);
-export const STUFEN_LN = Object.freeze([{ id: "frueher", name: "Frühere Wochen, noch offen" }, { id: "offen", name: "Nachweis fehlt" }, { id: "pruefung", name: "Beim LN-Management" }, { id: "korrektur", name: "Zurück zur Korrektur" }, { id: "fertig", name: "Angenommen" }]);
+const LN_RAEUME = ["kommt", "frueher", "offen", "pruefung", "korrektur", "fertig"], TB_RAEUME = ["tagesberichte", "fertig"], FOLGE = ["kommt", "frueher", "tagesberichte", "offen", "pruefung", "korrektur", "fertig"];
 const STUFE = { fehlt: "offen", abgeleitet: "offen", eingereicht: "pruefung", abgelehnt: "korrektur", akzeptiert: "fertig", unterschrieben: "fertig" };
 
 /** Les preuves ouvertes d'une Baustelle dans UNE semaine passée, réunies. */
@@ -32,7 +33,7 @@ function tagesberichte(K, nameVon) {
     const zustand = n || frueher ? "offen" : "ok", name = nameVon(txt(p.profil_id)) || `Konto ${i + 1}`;
     const gesten = nurEchte([zustand === "offen" ? geste(K, "erinnern", "An den Tagesbericht erinnern", { view: "berichte" }) : null]);
     const zahl = ist != null && soll != null ? `${ist} von ${soll} Tagen eingetragen` : `Zahl der Tage: ${NG}`;
-    return { id: `tagesbericht:${txt(p.profil_id)}`, art: "dokument", name: `Tagesberichte ${name}`, stufe: "tagesberichte", zustand, grund: n ? `Offen am ${offen.map(datum).join(", ")}.` : frueher ? `${zahlWort(frueher, "Tag", "Tage")} aus früheren Wochen offen.` : null, verantwortlich: zustand === "offen" ? name : null, frist: null, stunden: null, links: [],
+    return { id: `tagesbericht:${txt(p.profil_id)}`, art: "dokument", name: `Tagesberichte ${name}`, stufe: zustand === "ok" ? "fertig" : "tagesberichte", zustand, grund: n ? `Offen am ${offen.map(datum).join(", ")}.` : frueher ? `${zahlWort(frueher, "Tag", "Tage")} aus früheren Wochen offen.` : null, verantwortlich: zustand === "offen" ? name : null, frist: null, stunden: null, links: [],
       bedingungen: [{ id: "woche", name: n ? `Diese Woche: ${zahlWort(n, "Tag", "Tage")} offen` : "Diese Woche: vollständig", zustand: n ? "offen" : "ok" }, { id: "frueher", name: frueher ? `Frühere Wochen: ${zahlWort(frueher, "Tag", "Tage")} offen` : "Frühere Wochen: nichts offen", zustand: frueher ? "offen" : "ok" }], gesten,
       fuenf: { geplant: soll != null ? `${zahlWort(soll, "Bericht", "Berichte")} in den letzten Wochen.` : `Soll: ${NG}.`, getan: `${zahl}.`, beweise: isoTag(p.letzter_tag) ? `Letzter Bericht vom ${datum(p.letzter_tag)}.` : "Noch kein Bericht.", fehlt: n || frueher ? `${zahlWort(n + frueher, "Tag", "Tage")}.` : "Nichts.", geste: gesteSatz(gesten) } };
   }).sort((a, b) => a.name.localeCompare(b.name, "de", { numeric: true }));   // l'alphabet, jamais un classement par retard
@@ -41,22 +42,23 @@ function tagesberichte(K, nameVon) {
 export function modell(opt = {}) {
   const K = kontext(opt), lnRecht = K.sichten.includes("ln"), tbRecht = K.sichten.includes("berichte");
   if (!lnRecht && !tbRecht) return verweigertModell(FRAGE);
-  const stufen = [...(lnRecht ? STUFEN_LN : []), ...(tbRecht ? [{ id: "tagesberichte", name: "Tagesberichte des Büros" }] : [])];
+  const nur = [...(lnRecht ? LN_RAEUME : []), ...(tbRecht ? TB_RAEUME : [])];
   const nichtGelesen = nichtGelesenVon(K.q, [...(lnRecht ? QUELLEN_LN : []), ...(tbRecht ? QUELLEN_TB : [])]);
   if (!K.g) nichtGelesen.push({ id: "kw", name: "Kalenderwoche" });
-  const achse = { art: "fluss", stufen }, objekte = [];
+  const bau = { plan: "berichte", nur, alt: heutiges(lesenInnenBerichte, opt) }, objekte = [];
   const S = lnRecht && K.g ? schichtenLesen(K, () => true) : null;
   let woche = [], alt = 0;
   if (S) {
     woche = S.filter((s) => s.kw === K.g.kw && lnFaellig(s));
     for (const s of woche) {
-      if (!s.ln.st && !stufen.some((x) => x.id === "unbekannt")) stufen.splice(1, 0, { id: "unbekannt", name: "Nachweis nicht gelesen" });
-      objekte.push(lnObjekt(K, s, s.ln.st ? STUFE[s.ln.st] : "unbekannt"));
+      objekte.push(lnObjekt(K, s, s.ln.st ? STUFE[s.ln.st] : "offen"));
     }
+    // les autres Schichten de la semaine : leur Nachweis n'est pas encore dû, ou il n'en faut pas ; on le dit, on ne le compte pas
+    for (const s of S) if (s.kw === K.g.kw && !lnFaellig(s)) objekte.push(lnObjekt(K, s, s.vorbei || s.storniert || s.ausfall ? "fertig" : "kommt"));
     const kisten = new Map();
     for (const s of S) if (s.montag < K.g.von && lnFaellig(s) && /^(fehlt|abgelehnt|abgeleitet|eingereicht)$/.test(s.ln.st || "")) { const k = `${s.montag}|${s.bi}|${s.baustelle}`; if (!kisten.has(k)) kisten.set(k, []); kisten.get(k).push(s); }
     for (const l of kisten.values()) { objekte.push(alteKiste(K, l)); alt += l.length; }
-    objekte.sort((a, b) => stufen.findIndex((x) => x.id === a.stufe) - stufen.findIndex((x) => x.id === b.stufe) || nachDringlichkeit(a, b));
+    objekte.sort((a, b) => FOLGE.indexOf(a.stufe) - FOLGE.indexOf(b.stufe) || nachDringlichkeit(a, b));
   }
   let tb = [];
   if (tbRecht && K.g && istObj(K.q.tbStand) && Array.isArray(K.q.tbStand.personen)) {
@@ -69,7 +71,7 @@ export function modell(opt = {}) {
   if (S && woche.length) saetze.push(blind === woche.length ? `Leistungsnachweise: ${NG}` : `${gut} von ${woche.length} Schichten dieser Woche belegt${fehlend ? `, ${std(fehlend)} noch ohne gültigen Nachweis` : ""}`);
   if (alt) saetze.push(`${zahlWort(alt, "Tag", "Tage")} aus früheren Wochen offen`);
   if (tb.length) saetze.push(`Tagesberichte: ${tb.filter((o) => o.zustand === "ok").length} von ${tb.length} Personen vollständig`);
-  return modellBauen({ frage: FRAGE, achse, objekte, nichtGelesen, antwort: saetze.length ? `${saetze.join(". ")}.` : null,
+  return modellBauen({ frage: FRAGE, ...bau, objekte, nichtGelesen, antwort: saetze.length ? `${saetze.join(". ")}.` : null,
     leer: objekte.length ? null : lnRecht && !S ? `Wochenplan: ${NG}.` : tbRecht && !lnRecht && !K.q.tbStand ? `Tagesberichte: ${NG}.` : `In der ${K.kwText} ist noch kein Nachweis fällig.` });
 }
 export default modell;

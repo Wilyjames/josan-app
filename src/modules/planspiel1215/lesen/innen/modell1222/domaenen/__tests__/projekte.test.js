@@ -4,7 +4,7 @@ import { opt, ohne, vertragPruefen, obj, bed, gesten, ohneQuelle, GELESEN } from
 const M = modell(opt());
 describe("Projekte : ce qui court, et le travail sans Auftrag", () => {
   it("chaque projet à son étape ; jamais un montant", () => {
-    vertragPruefen(M); expect(obj(M, "projekt:p1").stufe).toBe("laeuft"); expect(obj(M, "projekt:p3").stufe).toBe("aufsetzen"); expect(M.objekte.some((o) => o.id === "projekt:p4")).toBe(false);
+    vertragPruefen(M); expect(obj(M, "projekt:p1").stufe).toBe("laeuft"); expect(obj(M, "projekt:p3").stufe).toBe("aufsetzen"); expect(obj(M, "projekt:p4")).toMatchObject({ stufe: "fertig", zustand: "ok" });
   });
   it("plus d'heures que le contrat, sans Nachtrag : bloqué, et la geste est d'en saisir un", () => {
     const o = obj(M, "projekt:p1"); expect(bed(o, "verbrauch")).toMatchObject({ zustand: "blockiert", name: "Geplant in den geladenen Wochen: 102 Std., das sind 62 Std. mehr als im Vertrag" }); expect(o).toMatchObject({ zustand: "blockiert", verantwortlich: "Projektmanager", stunden: 68 }); expect(gesten(o)[0]).toBe("nachtrag");

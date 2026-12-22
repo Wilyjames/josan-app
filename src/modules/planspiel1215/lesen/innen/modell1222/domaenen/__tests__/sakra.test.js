@@ -5,7 +5,7 @@ const M = modell(opt());
 describe("Sakra : de la désignation à la preuve acceptée", () => {
   it("l'objet change de forme en avançant", () => {
     vertragPruefen(M);
-    expect(obj(M, `sakra:${MO}:0-2-0`)).toMatchObject({ art: "person", stufe: "heute", name: "Anna Muster, Gleis Nord", zustand: "offen" }); expect(obj(M, `sakra:${MO}:3-5-0`)).toMatchObject({ stufe: "bereit", zustand: "ok" });
+    expect(obj(M, `sakra:${MO}:0-2-0`)).toMatchObject({ art: "person", stufe: "heute", name: "Anna Muster, Gleis Nord, 16.12.2026", zustand: "offen" }); expect(obj(M, `sakra:${MO}:3-5-0`)).toMatchObject({ stufe: "bereit", zustand: "ok" });
     expect(obj(M, `ln:${MO}:0-0`).stufe).toBe("pruefung"); expect(obj(M, `ln:${MO}:0-1`).stufe).toBe("nachweis");
     expect(M.antwort).toBe("2 kommende Schichten ohne Sakra, 1 Nachweis offen.");
   });

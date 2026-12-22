@@ -5,8 +5,9 @@ const M = modell(opt()), S = (bi, d) => obj(M, `schicht:2026-12-14:${bi}-${d}`);
 
 describe("Wochenplan : « Steht die Woche? »", () => {
   it("tient le contrat, chaque Schicht à son jour", () => {
-    vertragPruefen(M); expect(M.objekte).toHaveLength(8);
-    expect(S(0, 2).stufe).toBe("tag-2"); expect(M.achse.stufen[2].name).toBe("Mittwoch 16.12.2026");
+    vertragPruefen(M); expect(M.objekte).toHaveLength(10);   // 8 Schichten, 2 absences approuvées
+   
+    expect(S(0, 2)).toMatchObject({ stufe: "bestaetigung", name: "Gleis Nord, 16.12.2026, 07:00–15:30" }); expect(M.achse.stufen[2].name).toBe("Bestätigung");
     expect(M.antwort).toMatch(/^Nein: \d+ Schichten können/);
   });
   it("une Schicht vide : bloquée, sa cause, son responsable, son délai, ses heures, les personnes libres, et la geste pour la remplir", () => {

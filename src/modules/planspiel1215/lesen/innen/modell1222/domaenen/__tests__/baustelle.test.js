@@ -18,7 +18,7 @@ describe("UNE Baustelle, jour par jour", () => {
   });
   it("Tagesberichte : comptés, jamais le statut du jour", () => { const d = obj(M, "tagesbericht:2026-12-14"); expect(bed(d, "eingetragen").name).toBe("Eingetragen: 1 von 2"); expect(d.zustand).toBe("offen"); });
   it("sans ziel : le tri des Baustellen ; sans Schicht : la phrase vraie", () => {
-    expect(modell(opt()).achse.art).toBe("zustand"); expect(modell(opt({ ziel: "nord", kw: "2027-W05" })).leer).toBe("Keine Schicht in der KW 5.");
+    expect(modell(opt()).ausgang.domaene).toBe("berichte"); expect(modell(opt({ ziel: "nord", kw: "2027-W05" })).leer).toBe("Keine Schicht in der KW 5.");
   });
   it("lectures tombées : lit et véhicule non lus ne deviennent pas « rien »", () => {
     ohneQuelle(modell, ["unterkunft", "fahrzeuge", "tagesberichte", "bestaetigungen"], { ziel: "nord" });

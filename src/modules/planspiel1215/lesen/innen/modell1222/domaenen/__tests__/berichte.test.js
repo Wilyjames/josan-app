@@ -8,7 +8,7 @@ describe("Berichte et LN-Management : chaque heure est-elle prouvée ?", () => {
     expect(obj(M, `ln:${MO}:0-0`)).toMatchObject({ stufe: "pruefung", verantwortlich: "LN-Management", stunden: 17 }); expect(gesten(obj(M, `ln:${MO}:0-0`))).toEqual(["ln_pruefen"]);
     expect(obj(M, `ln:${MO}:0-1`)).toMatchObject({ stufe: "offen", verantwortlich: "Anna Muster", grund: "Leistungsnachweis fehlt." }); expect(gesten(obj(M, `ln:${MO}:0-1`))).toEqual(["ln_anfordern"]);
     const alt = obj(M, "ln-woche:2026-12-07:0:nord"); expect(alt).toMatchObject({ stufe: "frueher", zustand: "blockiert", stunden: 34 }); expect(alt.grund).toBe("1 Tag fehlt, 1 Tag abgelehnt."); expect(gesten(alt)).toEqual(["ln_anfordern", "ln_nachfassen"]);
-    expect(t).not.toMatch(/2 Tag /); expect(M.objekte.some((o) => o.id === `ln:${MO}:0-2`)).toBe(false);   // la Schicht d'aujourd'hui n'est pas encore due
+    expect(t).not.toMatch(/2 Tag /); expect(obj(M, `ln:${MO}:0-2`)).toMatchObject({ stufe: "kommt", zustand: "ohne", gesten: [] });   // la Schicht d'aujourd'hui n'est pas encore due
   });
   it("un refus dit la raison du LN-Management", () => {
     const lnStaende = [{ montag: MO, bi: 0, d: 0, st: "abgelehnt", motiv: "Unterschrift unleserlich" }], o = obj(modell(opt({ gelesen: { ...GELESEN, lnStaende } })), `ln:${MO}:0-0`);
@@ -22,7 +22,7 @@ describe("Berichte et LN-Management : chaque heure est-elle prouvée ?", () => {
     const weeks = structuredClone(GELESEN.weeks); weeks[1].blocks[0].days[1].ln = "X"; expect(obj(modell(opt({ gelesen: { ...GELESEN, weeks } })), `ln:${MO}:0-1`).stufe).toBe("fertig");
   });
   it("registre ou signatures non lus : jamais « fehlt », une place à part", () => {
-    for (const q of ["lnStaende", "lnDigital"]) { const o = obj(modell(opt({ gelesen: ohne(q) })), `ln:${MO}:0-1`); expect(o).toMatchObject({ zustand: "ohne", stufe: "unbekannt", gesten: [] }); }
+    for (const q of ["lnStaende", "lnDigital"]) { const o = obj(modell(opt({ gelesen: ohne(q) })), `ln:${MO}:0-1`); expect(o).toMatchObject({ zustand: "ohne", stufe: "offen", grund: "Leistungsnachweis: nicht gelesen.", gesten: [] }); }
     ohneQuelle(modell, ["lnStaende", "lnDigital", "tbStand", "bestaetigungen"]);
   });
   it("Tagesberichte : le nom par le compte relié, sinon « Konto n » ; aucun rang", () => {

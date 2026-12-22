@@ -4,7 +4,7 @@ import { opt, vertragPruefen, obj, bed, gesten, ohneQuelle } from "./_welt.js";
 const M = modell(opt());
 describe("Baustellen : laquelle ne peut pas travailler ?", () => {
   it("rangées par état, la pire d'abord ; la réponse les nomme", () => {
-    vertragPruefen(M); expect(M.objekte.map((o) => o.stufe)).toEqual(["blockiert", "blockiert", "offen", "ok"].slice(0, 0).concat(M.objekte.map((o) => o.zustand)));
+    vertragPruefen(M); expect(M.objekte.map((o) => o.stufe)).toEqual(["besetzung", "besetzung", "besetzung", "bereit"]);
     expect(M.objekte).toHaveLength(4); expect(M.objekte.at(-1).id).toBe("baustelle:ost"); expect(M.antwort).toMatch(/Weiche West/);
   });
   it("une Baustelle dit quel jour et pourquoi, avec le délai et la geste", () => {
