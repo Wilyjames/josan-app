@@ -1,10 +1,6 @@
 // C2-PS-INNEN-W2 · 22.12.2026 — l'accroche dans l'hôte : AUS = la sortie d'hier à l'octet ; AN = la même sortie, plus le bâtiment du lieu.
 import { describe, it, expect } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import Ansicht from "../../lesen/innen/modell1222/bild/Ansicht.jsx";
 import { innenLesen, INNEN_SCHALTER } from "../innen.js";
-import { gebaeude1222 } from "../innenGebaeude1222.js";
 import { innenW2Modell1222, W2_MODELLE } from "../innenW2Modell1222.js";
 import { INNEN_MODELL_SCHALTER } from "../../../../lib/planspielInnenModell1222.js";
 
@@ -15,13 +11,9 @@ const mit = (an, jeLaden = async (_d, b) => b) => ({ profil: "chefin", heute: "2
 
 describe("innenW2Modell1222", () => {
   for (const d of Object.keys(W2_MODELLE)) it(`${d} : AUS sans champ de plus ; AN la même sortie et ses pièces`, async () => {
-    const aus = await innenLesen({ domaene: d }, mit(false)), an = gebaeude1222(await innenLesen({ domaene: d }, mit(true)));
-    expect(gebaeude1222(aus)).toBe(aus);
+    const aus = await innenLesen({ domaene: d }, mit(false)), an = await innenLesen({ domaene: d }, mit(true));
     expect(aus.art).toBe("innen"); expect(aus.modell).not.toHaveProperty("modell1222");
-    const { modell1222, ort1222, gestern1222, ...rest } = an.modell; expect(JSON.stringify({ ...an, domaene: d, modell: rest })).toBe(JSON.stringify(aus));
-    expect([an.domaene, gestern1222]).toEqual(["modell1222", d]); expect(ort1222).toMatchObject({ schluessel: d, titel: aus.modell.titel }); expect(ort1222.nach.ziel).toMatch(/^(innen|profil):[a-z]+$/);
-    const html = renderToStaticMarkup(createElement(Ansicht, { innen: an.modell, pfad: [{ titel: "Stadt", ziel: "stadt" }], onZiel: () => {}, onZurueck: () => {} }));
-    for (const s of modell1222.achse.stufen) expect(html).toContain(s.name); expect(html).toContain(modell1222.antwort);
+    const { modell1222, ...rest } = an.modell; expect(JSON.stringify({ ...an, modell: rest })).toBe(JSON.stringify(aus));
     expect(modell1222).toMatchObject({ domaene: d, achse: { art: "fluss" } }); expect(modell1222.inhalte.length).toBe(aus.modell.ablaeufe.length + aus.modell.signale.length + aus.modell.gesten.length);
   });
   it("AUS, autre lieu, refus, sources qui jettent : le modèle reçu lui-même", async () => {

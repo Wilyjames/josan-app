@@ -49,12 +49,17 @@ export function Haus({ x = 0, s = 1, betten = null, belegt = 0, rot = false }) {
   );
 }
 
+/** Une rangée de cases au-dessous de l'objet : une par place ou par jour, pleine = prise, vide = libre, rouge = de trop. */
+const VOLL = new Set(["belegt", "vergeben", "fahrer", "zugesagt", "wartet"]);
+const Punkte = ({ werte }) => <g>{werte.slice(0, 9).map((w, i) => <rect key={i} x={(i - Math.min(9, werte.length) / 2) * 7.5 + 1} y="8" width="5.5" height="5.5" rx="1" fill={w === "zuviel" ? C.rot : VOLL.has(w) ? C.gold : "#0B1722"} stroke={w === "wartet" ? "#FFB547" : "#C9D8E2"} strokeWidth=".8" fillOpacity={w === "wartet" ? 0.35 : 1} />)}</g>;
+
 const ZETTEL = { beleg: "#FFE3AE", dokument: "#DCE7EE", antrag: "#BFE3F5", rechnung: "#C9F0DF", pruefung: "#E3D6FF", projekt: "#FFD9A0" };
 /** Un objet du contrat, debout au point (0, 0) du sol : sa forme dit ce qu'il est ; son état est dit par le cercle et l'étiquette. */
 export function Figur({ o }) {
   const b = o.bild || {}, rot = o.zustand === "blockiert";
   if (o.art === "person") return <Mensch art={b.art || (rot ? "weg" : "da")} />;
-  if (o.art === "fahrzeug") return <Wagen x={-23} s={1.5} rot={rot} />;
+  if (o.art === "fahrzeug") return <g><Wagen x={-23} s={1.5} rot={rot} />{(b.sitze || b.tage) && <Punkte werte={b.sitze || b.tage} />}</g>;
+  if (o.art === "bett" && b.naechte) return <g><path d="M-26 -3L2 11V5L-26 -9z" fill="#46637A" /><path d="M2 11L26 -1V-7L2 5z" fill="#33526B" /><path d="M-26 -9L-2 -21L26 -7L2 5z" fill="#DCE7EE" /><path d="M-23 -10L-10 -16.5L-3 -13L-16 -6.500z" fill="#fff" /><path d="M-26 -9V-20L-2 -32V-21z" fill="#8A6A4C" /><Punkte werte={b.naechte.map((x) => (x ? "belegt" : "frei"))} /></g>;
   if (o.art === "bett") return <Haus x={-14} s={1.15} betten={b.plaetze == null ? null : b.plaetze} belegt={b.belegt || 0} rot={rot} />;
   if (o.art === "schicht" || o.art === "baustelle") {
     const l = (b.leute || []).slice(0, 4);

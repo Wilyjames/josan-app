@@ -8,6 +8,7 @@ const Y0 = 2.5;                 // la première rangée, devant les meubles du m
 export const TIEFE = Y0 + 3 * PAS + 1.4;
 export const PFAD_Y = Y0 + 1.5 * PAS;   // le chemin, entre les rangées 1 et 2
 export const GANG = 1.5, WAND = 3.1, TRENN = 0.62, SOCKEL = 1.7;
+export const OFFEN_HOECHSTENS = 24;   // places d'une pièce ouverte ; le reste est dans sa fiche
 export const HOECHSTENS = 4;    // places d'une pièce fermée ; au-delà, un groupe avec son nombre (la pièce s'ouvre)
 
 /** Combien de colonnes de places pour n objets (2 par colonne, au moins 1). */
@@ -18,8 +19,8 @@ const platz = (x0, i, j) => ({ x: x0 + 1.7 + i * PAS, y: Y0 + j * PAS });
 export function grundriss(raeume, offen = null) {
   let x = 0;
   const L = raeume.map((r, k) => {
-    const alles = r.id === offen || r.objekte.length <= HOECHSTENS;
-    const da = alles ? r.objekte : r.objekte.slice(0, HOECHSTENS - 1), rest = alles ? [] : r.objekte.slice(HOECHSTENS - 1);
+    const max = r.id === offen ? OFFEN_HOECHSTENS : HOECHSTENS, alles = r.objekte.length <= max;
+    const da = alles ? r.objekte : r.objekte.slice(0, max - 1), rest = alles ? [] : r.objekte.slice(max - 1);
     const n = da.length + (rest.length ? 1 : 0), c = spalten(n);
     const plaetze = [];
     for (let i = 0; i < c; i += 1) for (const j of i % 2 ? [1, 3] : [2, 0]) plaetze.push({ i, ...platz(x, i, j) });
@@ -32,7 +33,7 @@ export function grundriss(raeume, offen = null) {
   });
   const X = x, links = TIEFE * U + 46, oben = WAND * U + 74;
   const pt = (px, py, pz = 0) => [links + (px - py) * U, oben + (px + py) * (U / 2) - pz * U];
-  return { raeume: L, X, breite: links + X * U + 150, hoehe: oben + (X + TIEFE) * (U / 2) + SOCKEL * U + 26, pt };
+  return { raeume: L, X, breite: Math.max(links + X * U + 150, ...L.map((r) => pt(r.x0, 0)[0] + 70 + 9.5 * Math.max((r.name || "").length, 0.8 * ((r.schritt || "").length + 13)))), hoehe: oben + (X + TIEFE) * (U / 2) + SOCKEL * U + 26, pt };
 }
 const f = (n) => (Math.round(n * 10) / 10).toString();
 /** Un polygone : [[x, y, z], …] → « M…z ». */
