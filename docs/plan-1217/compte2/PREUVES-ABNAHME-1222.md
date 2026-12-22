@@ -305,3 +305,23 @@ Geschäftsführung, « Hände » ouvert au toucher. Quatre échecs de suite inve
 - Sans aucun geste, l'app déconnecte après 25 minutes (règle existante) : l'âge, dit après une heure, n'est donc vu que par quelqu'un qui reste actif. L'essai touche l'écran à chaque pas.
 - Écarté comme faute du banc : à 1440, l'horloge posée après l'ouverture laissait l'avertissement d'âge après « Neu lesen ». Avec l'horloge posée dès l'ouverture (390), il part.
 - Quatre échecs de suite n'arrêtent rien d'eux-mêmes : l'arrêt est à la main. K7 annonce la suspension dans son lot 6 (8b65d6ddc72), **pas joué**.
+
+### AU-6.5, suite · « Auf der Karte zeigen » après la correction (K11)
+**Version** 50f7da4be46 + banc a4053eda10b (c4/fix-karte-schicht-1222 inclus). Mêmes clés et même rôle, mouvement réduit.
+
+| Départ du geste | 1440 | 390 |
+|---|---|---|
+| « Der Zwilling » › « Schwachstellen suchen » | menu du bas, Échap, zoom et ouverture d'un lieu répondent ; trois marques, encore là après | menu du bas, Échap et lieu répondent ; trois marques, encore là après |
+| « Wie zerbrechlich ist die Woche? » | menu, Échap et lieu répondent ; marque « Ziel · Probe » sur la tour | menu, Échap et lieu répondent ; marque pas vérifiée |
+| « Störungen » › « Krise durchspielen » | menu, Échap et lieu répondent ; « Krise · nur Probe » | menu, Échap et lieu répondent ; « Krise · nur Probe » |
+
+- **Verdict du blocage : corrigé.** Les marques restent trop petites pour être lues : 6 à 7 px à 1440, 3 à 4 px à 390.
+- **Pas joué** : le zoom à deux doigts à 390 (aucun bouton « + » à cette largeur) ; le zoom après les deux derniers départs n'a été mesuré que comme clic accepté.
+
+### AU-6.3, suite · Avec le lot 5 de K6 (K11)
+**Version** : fusion d'essai locale de banc a4053eda10b et de c4/ville-propagation-1222 @ e4f9d462d04, pas poussée. Conflit dans `ville-propagation/stil.js` : version du lot 5 gardée, classe `.vp-karte` renommée `.vpr-karte`. Conflits dans les deux registres générés : version du banc gardée. **1440**.
+- Absence d'Arvid : après 1,6 s, « Kommt dazu: Schicht ohne Besetzung · 24 Std. gefährdet ». Toujours 5 Vorfälle et 96 Std. en tout. Chaque Schicht dit ses raisons (« Erst wenn alle gelöst sind, steht die Schicht ») et porte « Ersatz prüfen ».
+- Remplaçante inscrite (écrit en base) : après 6 s, « Erledigt: Schicht ohne Besetzung · noch offen: Unterkunft fehlt · Material fehlt · weiter 24 Std. gefährdet ».
+- **Trajet sans conducteur : absent des causes.** « Fahrgemeinschaft » est seulement « informiert » et nommée dans « Zu prüfen ».
+- **Nachweis 100 SI périmé : absent des causes**, avant, pendant et après.
+- **Pas joué** : « Ersatz prüfen » jusqu'au bout ; 390.
