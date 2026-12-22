@@ -169,10 +169,12 @@ describe("④ gardes", () => {
     for (const f of dateien.filter((x) => x !== NEU)) {
       const d = essaiDiff(WURZEL, f);
       expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
-      // 22.12 : PlanspielTor.jsx et ZwillingModulBand.jsx portent des compléments nommés de plusieurs lignes (clés AUS) : le fichier SANS eux est le point de départ à l'octet.
-      if (d.trim() && /\/(PlanspielTor|ZwillingModulBand)\.jsx$/.test(f)) {
+      // 22.12 : App.jsx, PlanspielTor.jsx et ZwillingModulBand.jsx portent les compléments nommés de plusieurs lots (clés AUS) : SANS eux, le fichier est le point de départ à l'octet.
+      if (d.trim() && /\/(legacy\/App|PlanspielTor|ZwillingModulBand)\.jsx$/.test(f)) {
         const mb = execFileSync("git", ["merge-base", "HEAD", ESSAI_REF], { cwd: WURZEL, encoding: "utf8" }).trim();
-        expect(vorParcours(f, lies(f)) === execFileSync("git", ["show", `${mb}:${f}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 }), f).toBe(true); continue;
+        // aujourd'hui : chaque complément exactement une fois (vorParcours lève sinon) ; le point de départ avance et peut déjà en porter une partie
+        const start = PARCOURS_KOMPLEMENTE[f].reduce((x, [neu, alt]) => x.replace(neu, () => alt), execFileSync("git", ["show", `${mb}:${f}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 }));
+        expect(ohneReiterEmoji(vorParcours(f, lies(f)), f) === ohneReiterEmoji(start, f), f).toBe(true); continue;
       }
       expect(diffFremd(d, [...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
     }
