@@ -6,6 +6,8 @@
 import { einsatzleitungModell } from "../lesen/innen/modell1222/einsatzleitung.js";
 import { profilWeg, zwillingWeg } from "../lesen/innen/modell1222/ablaufWege.js";
 import { modell as signaleModell } from "../lesen/innen/modell1222/domaenen/signale.js";
+import { heuteErgaenzen } from "../lesen/innen/modell1222/heute.js";
+import { liste } from "../lesen/innen/_innen.js";
 import { ortVon } from "../lesen/innen/modell1222/uebernehmen.js";
 import { einsatzModellLesen } from "./innenModellEinsatz1222.js";
 import { innenW3Quellen1222 } from "./innenW3Lesen1222.js";
@@ -30,7 +32,8 @@ async function eigenes(e, modell, quellen, opt) {
 }
 
 export async function modell1222Fertig(e, modell, quellen, opt) {
-  const M = modell.modell1222 || await eigenes(e, modell, quellen, opt);
-  if (!M || M.verweigert) return modell;
+  const roh = modell.modell1222 || await eigenes(e, modell, quellen, opt);
+  if (!roh || roh.verweigert) return modell;
+  const M = heuteErgaenzen(roh, e.domaene === "profil" ? (PROFIL_ORT[e.ziel] && e.ziel !== "einsatzleiter" ? PROFIL_ORT[e.ziel] : `profil:${e.ziel}`) : e.domaene === "zwilling" && !liste(roh.achse && roh.achse.stufen).some((x) => x.id === "sinne") ? "werkstatt" : e.domaene);
   return { ...modell, modell1222: { ...M, kw: M.kw || (modell.stand && modell.stand.kw) || opt.kw || null, ort: ortVon(e, M, modell.titel, opt.offen) } };
 }
