@@ -51,11 +51,13 @@ const KNOPF_CSS = `#${KNOPF_ID}{position:fixed;z-index:10060;left:50%;bottom:cal
 #${KNOPF_ID} button+button{padding:0;background:transparent;color:#B9CEDC}
 #${KNOPF_ID} button:focus-visible{outline:.125rem solid #9FEAFF;outline-offset:.125rem}
 @media (max-width:47.5rem){#${KNOPF_ID}{bottom:calc(5.5rem + env(safe-area-inset-bottom,0rem))}}
+#${KNOPF_ID}[data-oben]{bottom:auto;top:calc(4.25rem + env(safe-area-inset-top,0rem))}
 @media print{#${KNOPF_ID}{display:none}}`;
 
 function knopfSetzen(fenster) {
   const d = fenster.document; weg();
   const k = d.createElement("div"); k.id = KNOPF_ID; k.setAttribute("role", "navigation"); k.setAttribute("aria-label", "Zurück in die Stadt");
+  if (/^\/assistent/.test(fenster.location.pathname)) k.setAttribute("data-oben", "");   // l'assistant a son champ en bas : le bouton ne le couvre pas
   const st = d.createElement("style"); st.textContent = KNOPF_CSS;
   const b = d.createElement("button"); b.type = "button"; b.textContent = `← Zurück zur ${WEG.titel}`;
   b.addEventListener("click", () => { if (WEG) gehe(WEG.pfad, fenster); });

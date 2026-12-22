@@ -19,6 +19,7 @@ import { stadtMarkenEins } from "./wennEins1222.js"; import AuftragNachweis from
 import { Hier } from "./einstellen/einfach1222/Hier.jsx";   // PLAN 1222 (clé AUS : rien n'est dessiné ni chargé)
 import { orteWenn } from "./einstellen/einfach1222/orte.js";
 import { stundenText } from "../../v2/kern/zeit.js";
+import { wunschEinloesen } from "./ficheSechs1222.js";
 
 const NG = M.NG, SUCHE_AB = 8, ZEILEN_MAX = 12, POSTEN_MAX = 9;
 const heuteBerlin = () => { try { return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date()); } catch { return ""; } };
@@ -182,6 +183,7 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
   const [, setMontag0] = useState(merk.montag || null), setMontag = (m) => { merk.montag = m; setMontag0(m); };
   const [teilbar, setTeilbar0] = useState(!!merk.teilbar), setTeilbar = (t) => { merken(merk, { teilbar: t }); setTeilbar0(t); };   // P5 (R45) : une hypothèse de l'utilisateur
   const b = basisVon(merk, st, tag, profil, uhr, leser === undefined ? aktuellerLeser() : leser, mehr);
+  if (merk.wunsch) wunschEinloesen(merk, b, M);   // ouvert depuis la fiche d'un objet (planspiel:fiche_sechs_gesten_1222) : l'événement déjà choisi
   const [frage, setFrage0] = useState(merk.frage || null), [E0, setE0] = useState(merk.ereignisse || []);
   const E = useMemo(() => (b.gelesen ? M.nochGueltig(b, E0) : []), [b, E0]);
   const sig = schluessel(E);
@@ -191,7 +193,7 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
   const [hand, setHand0] = useState(merk.hand || null), setHand = (h) => { merken(merk, { hand: h }); setHand0(h); };   // P3 : « Übernehmen » ouvert (la carte reste, même si l'app change dessous)
   const neuRechnen = () => { merken(merk, { basis: null, ergebnis: null, optionen: null }); setFertig(null); setHand(null); };
   const setFrage = (f) => { merk.frage = f; setFrage0(f); };
-  const setE = (neu) => { merk.ereignisse = neu; setE0(neu); };
+  const setE = (neu) => { merk.hinweis = null; merk.ereignisse = neu; setE0(neu); };
   useEffect(() => {
     const nr = ++lauf.current;
     if (!rechnet) return;
@@ -210,6 +212,7 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
         <p>{`Woche ${M.tagText(b.von)} – ${M.tagText(b.bis)}, ${b.ab > M.tagAnfang(b.von) ? `gerechnet ab ${M.uhrText(b.ab)}` : "von Anfang an"}. Du kannst mehrere Ereignisse zusammen durchspielen. Im Einsatzplan wird nichts geändert.`}</p>
         {b.wochen.length > 1 ? <div className="we-reihe" role="group" aria-label="Woche">{b.wochen.map((w) => <button key={w.montag} type="button" className="we-k" aria-pressed={w.montag === b.von} onClick={() => setMontag(w.montag)}>{w.name}</button>)}</div> : null}
         {mehr ? <div className="we-gruppe" role="group" aria-label="Fehlt jemand im Team" data-we-teilbar=""><p>Fehlt jemand im Team:</p><div className="we-reihe"><button type="button" className="we-k" aria-pressed={!teilbar} onClick={() => setTeilbar(false)}>Das ganze Team fällt aus</button><button type="button" className="we-k" aria-pressed={teilbar} onClick={() => setTeilbar(true)}>Die anderen arbeiten weiter</button></div></div> : null}</div>
+      {merk.hinweis ? <p role="status" data-we-hinweis="">{merk.hinweis}</p> : null}
       <div className="we-fragen" role="group" aria-label="Was wäre, wenn">
         {M.FRAGEN.map((f) => { const n = E.filter((e) => e.art === f.id).length;
           return <button key={f.id} type="button" className="we-frage" data-we-frage={f.id} aria-pressed={frage === f.id} onClick={() => setFrage(frage === f.id ? null : f.id)}><b>{f.frage}</b><span>{f.kurz}</span>{n ? <i aria-label={`${n} gewählt`}>{n}</i> : null}</button>; })}

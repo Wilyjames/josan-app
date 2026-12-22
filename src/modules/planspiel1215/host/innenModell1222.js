@@ -21,6 +21,7 @@ import { quellenStandDazu, herkunftAn } from "./herkunft1222.js";   // P12 (fix:
 import { kontoAktuell } from "../../../lib/storage.js";
 import { quelleWort } from "../lesen/innen/quelleWort.js";
 import { planStandDazu } from "../lesen/innen/modell1222/domaenen/_planStand1222.js";
+import { sechsFuer } from "./ficheSechs1222.js";
 
 /** Le métier d'un profil est un lieu de la ville : son profil ouvre ce bâtiment-là. */
 export const PROFIL_ORT = Object.freeze({ fuhrpark: "fuhrpark", unterkunft: "unterkunft", fahrgemeinschaft: "fahrgemeinschaft", kraftstoff: "kraftstoff", material: "material", qm: "qm", verwaltung: "verwaltung", lnb: "berichte", mitarbeiter: "mitarbeiter" });
@@ -68,5 +69,6 @@ export async function modell1222Fertig(e, modell, quellen, opt) {
   const roh = modell.modell1222 || await eigenes(e, modell, quellen, opt);
   if (!roh || roh.verweigert) return modell;
   const M = fensterDazu(heuteErgaenzen(roh, e.domaene === "profil" ? (PROFIL_ORT[e.ziel] && e.ziel !== "einsatzleiter" ? PROFIL_ORT[e.ziel] : `profil:${e.ziel}`) : e.domaene === "zwilling" && !liste(roh.achse && roh.achse.stufen).some((x) => x.id === "sinne") ? "werkstatt" : e.domaene), e, opt.rechte);
-  return { ...modell, modell1222: { ...herkunftMit(e, M, modell, opt), kw: M.kw || (modell.stand && modell.stand.kw) || opt.kw || null, ort: ortVon(e, M, modell.titel, opt.offen) } };
+  const sechs = sechsFuer(opt.rechte, opt.an);   // les six gestes de la fiche (planspiel:fiche_sechs_gesten_1222) ; AUS : aucun champ
+  return { ...modell, modell1222: { ...herkunftMit(e, M, modell, opt), ...(sechs ? { sechs } : {}), kw: M.kw || (modell.stand && modell.stand.kw) || opt.kw || null, ort: ortVon(e, M, modell.titel, opt.offen) } };
 }
