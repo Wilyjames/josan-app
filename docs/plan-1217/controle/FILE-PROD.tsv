@@ -911,3 +911,6 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-22T08:33Z	c2/css-ressourcen-p8-1222	a9c0c70b5c	C2-CSS-RESSOURCEN	C2	CONTROLE-OK	-	-	base 5f2a75edf2 (2 commits)
 2026-12-22T08:41Z	c2/css-rouge-tafel-1222	61b194d00d	C2-CSS-RESSOURCEN	C2	CONTROLE-OK	-	-	base 5f2a75edf2 (1 commits)
 2026-12-22T08:40Z	c2/nicht-gelesen-p6b-1221	75958fdd9b	COORD2	C2	CONTROLE-OK	20261222130100_vier_daten_basis_1220.sql	fix:keine_quelle_1221,fix:v2_zeit_fakten_echt_1221	base 376dc8cf91 (4 commits)
+2026-12-22T08:49Z	c2/konzept-reste-p6a-1222	740896c7ee	C2-KONZEPT-RESTE	2	CONTROLE-OK	-	fix:v2_material_doppelabzug_1222	base 5f2a75edf2 (1 commits)
+2026-12-22T08:49Z	c2/konzept-reste-p6b-1222	052ca90d2f	C2-KONZEPT-RESTE	2	CONTROLE-OK	-	concept:v2_nachtabfahrt_echt_1222,fix:v2_material_doppelabzug_1222	base 5f2a75edf2 (2 commits)
+2026-12-22T08:49Z	c2/konzept-reste-p6a-1222	740896c7ee	C2-KONZEPT-RESTE	2	CONTROLE-OK	-	fix:v2_material_doppelabzug_1222	base 5f2a75edf2 (1 commits)
