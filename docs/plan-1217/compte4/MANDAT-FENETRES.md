@@ -71,3 +71,8 @@ Lis `docs/plan-1217/compte2/AUDIT-CHEF-1222.md` (le texte du Chef) et `AUDIT-ZUT
 | K11 | AU-8.2 |
 | K12 | AU-3.9, AU-5.15 |
 Façon de faire (audit §7) : fusionne la dernière `reprise/c2-hotfix-h94-1222`, éprouve d'abord tes lignes dessus avec les clés de la ville AN, à 1440 et 390 ; ce qui marche : écris la preuve ; ce qui manque : corrige ce manque. La ligne PRETS nomme les points AU et la preuve (version, clés, rôle, largeur, état de départ, clics, attendu, obtenu, relecture après). Seul ABNAHME met « fait ».
+
+## Bancs navigateur de vitest : ils marchent (mesuré par COORD4, 166/166 sur la base du socle)
+Le Playwright du dépôt cherche la version 1248, le conteneur a la 1243. Dans ton conteneur seulement, rien dans le dépôt :
+`D=/opt/pw-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64; mkdir -p $D; ln -sfn /opt/pw-browsers/chromium_headless_shell $D/chrome-headless-shell`
+« Chromium absent » n'est donc plus une raison de laisser un banc non joué ; les 7 bancs de capture ne comptent plus parmi les rouges de base.
