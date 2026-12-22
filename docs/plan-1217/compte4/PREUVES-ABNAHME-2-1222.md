@@ -132,3 +132,9 @@ Base d'essai modifiée pour le cas, puis remise : attestation BÜP expirée pour
 ## 390 · ce qui a été joué
 - « Wenn? » : absence, absence + véhicule, semaine suivante ; rien ne déborde, boutons d'au moins 44 px dans ce panneau. L'empilement du résultat après une relecture existe aussi. Écriture : seules deux tables de fond (`zwilling_fakten`, `zwilling_melde_puls`) bougent.
 - « Und wenn? » depuis Störungen, Probe, Zwilling et un chantier : **non fait**. Deux essais, mes touches n'ont pas abouti (page occupée, étiquette couverte ou bouton hors d'atteinte) ; cause non cherchée.
+
+## Rejoué sur 151c5d06466c575427887c3dcc7f0b2c541b1cc0 (c4/banc-h94-rapide-1222, 22.12., 13:38–13:50)
+- **Résultat empilé (AU-6.10)** : Gesa, cinq relectures. Blocs visibles, « Übernehmen » visibles : 1 et 1 à chaque arrêt, ou 0 pendant un recalcul ; jamais 2. 1440 et 390. Aucune erreur de page. **Corrigé.**
+- « Alles zurücksetzen » après deux relectures, 1440 et 390 : 0 bloc, Gesa décochée. À noter : mon clic n'a abouti qu'après 10 s (1440) et 12 s (390), contre 1,5 s sans relecture (390) ; cause non cherchée.
+- **Falk (AU-7.6)**, 1440 : Enno absent → Falk seul proposé → trois « Trotzdem zustimmen », « Plan senden » écarté, « Liste geprüft », « Ja, diese 5 Schritte übernehmen » → refus « ist an diesem Tag schon eingeplant », le reste « nicht gemacht ». Semaine relue en base : inchangée. Capture (bas de la liste, « nicht gemacht ») : captures/abnahme-2/falk-refuse-1440.jpg. **AU-7.6 reste « pas encore ».**
+- Non rejoués sur cette base : les autres lignes ; les verdicts e787c523db4 restent ceux de leur version.
