@@ -18,6 +18,7 @@
 // ============================================================
 import { laufVorbereiten, anzeigeEcht, wocheWaehlen, montagVon } from "../../v2/anschluss/echt.js";
 import { gesamtPruefen, variante } from "../../v2/szenario/gesamt.js";
+import { personenEindeutig, vielleichtDa } from "../../v2/anschluss/personEindeutig1222.js";
 import { v2Werkzeuge } from "../../v2/anschluss/werkzeugTor.js";
 import { fahrerAusApp } from "../../v2/ressourcen/lesen/fahrzeugeLesen.js";
 import { hausAktiv } from "../../v2/ressourcen/betten.js";
@@ -72,6 +73,8 @@ const teilbarMachen = (l) => ({ welt: { ...l.welt, engagements: l.welt.engagemen
 export function basisLesen(stand, { heute = "", jetzt = null, profil = null, selbst = null, montag = null, leser = null, teilbar = false, netto = false } = {}) {
   if (!(leser && leser.darf && leser.darf.plan)) return { gelesen: false, verweigert: verweigertText(leser) };
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return { gelesen: false };
+  //  Une case sans id = la personne des Stammdaten qui porte ce nom (sinon elle serait proposée comme son propre Ersatz).
+  const eindeutig = personenEindeutig(stand); stand = eindeutig.stand;
   //  La semaine : celle qu'on a choisie, sinon celle que l'app montre ; si elle est finie, la première où il reste des Schichten.
   const jetztAb = Number.isFinite(jetzt) ? jetzt : istIsoTag(heute) ? berlinMinuten(heute, "00:00") : 0, wochen = wochenWahl(stand, { ab: jetztAb });
   const gezeigt = (() => { try { return wocheWaehlen(stand, heute).von; } catch { return ""; } })(), da = (t) => wochen.some((x) => x.montag === t);
@@ -82,8 +85,12 @@ export function basisLesen(stand, { heute = "", jetzt = null, profil = null, sel
   if (!w || !w.a || !w.a.eingabe || !w.von) return { gelesen: false };
   const l = { a: w.a, von: w.von, bis: w.bis, gelesen: true, pruef: w.pruef, welt: w.welt, v1: null, g: v.hit ? v.hit.wert.g : null };
   if (teilbar) Object.assign(l, teilbarMachen(l), { g: null });   // P5 (R45) : une AUTRE hypothèse, donc un autre « vorher » ; jamais le résultat déjà calculé
+  //  Un nom porté par deux personnes : on ne sait pas qui travaille là ; aucune des deux n'est proposée à ce moment.
+  const unklar = vielleichtDa(liste(l.a.eingabe.zuteilungen), eindeutig.mehrdeutig);
+  if (unklar.length) Object.assign(l, { g: null, welt: { ...l.welt, personal: { ...l.welt.personal, ressourcen: l.welt.personal.ressourcen.map((r) => { const s = unklar.filter((x) => x.ressourceId === r.id).map((x) => x.segment);
+    return s.length ? { ...r, eigenschaften: { ...r.eigenschaften, sperren: [...liste(r.eigenschaften.sperren), ...s] } } : r; }) } } });
   const ab = jetztAb || berlinMinuten(w.von, "00:00");
-  const b = { gelesen: true, teilbar, netto, stand, wochen, heute, von: w.von, bis: w.bis, l, ab, profil, selbst, leser, sichtbar: ortSichtbar(leser), tafel: namenTafel(stand) };
+  const b = { gelesen: true, unklar: unklar.length > 0, teilbar, netto, stand, wochen, heute, von: w.von, bis: w.bis, l, ab, profil, selbst, leser, sichtbar: ortSichtbar(leser), tafel: namenTafel(stand) };
   b.bedarfe = liste(l.a.eingabe.bedarfe).filter((x) => { const t = berlinTeile(x.segment.von).tag; return t >= b.von && t <= b.bis; });
   b.offeneBedarfe = b.bedarfe.filter((x) => x.segment.von >= ab);
   b.gezeigt = b.offeneBedarfe.filter((x) => b.sichtbar(x.baustelle));   // ce que ce lecteur peut choisir et lire ; le calcul prend tout
@@ -341,6 +348,7 @@ function auswerten(b, E, k, g, planWeg) {
   const hinweise = [];
   if (!g.personal.suche.vollstaendig || !b.l.g.personal.suche.vollstaendig) hinweise.push("Die Suche wurde wegen der Größe abgebrochen: es kann noch bessere Lösungen geben.");
   if (verdeckt) hinweise.push("Baustellen ohne Berechtigung werden mitgerechnet, aber nicht gezeigt.");
+  if (b.unklar) hinweise.push("Ein Name aus dem Plan steht mehrmals in den Stammdaten. Bitte im Wochenplan die richtige Person wählen. So lange wird für diese Zeit keine von beiden vorgeschlagen.");
   const d = doppelt(w).map((t) => textFuer(t, b.leser)).filter(Boolean); if (d.length) hinweise.push(`Im Plan ist jemand doppelt eingeteilt: ${d.join("; ")}. Nur eine Einteilung zählt.`);
   const erg = { ereignisse: E, zeilen, unveraendert: alle.length - zeilen.length, vorher: summe("vorher"), nachher: summe("nachher"), nichtGelesen: nichtGelesen(w), hinweise, schreibt: false, kopie: true };
   Object.defineProperty(erg, "roh", { enumerable: false, value: roh });   // pour les options (P2) : ids et résultat du moteur, jamais à l'écran

@@ -87,6 +87,21 @@ describe("l'absence d'un seul jour", () => {
   });
 });
 
+describe("une case du plan sans id", () => {
+  const ohneId = (st, k) => { for (const bl of st.weeks[0].blocks) for (const p of bl.pers) for (const z of p.perDay) if (z.maId === P[k]) { delete z.maId; z.gemeldet = st.sd.mitarbeiter.find((m) => m.id === P[k]).name; } return st; };
+  const lies = (st) => M.basisLesen(st, { heute: TAG, profil: "chefin", leser: LESER });
+  it("Detlef sans id : une seule personne, jamais son propre Ersatz", () => {
+    const b = lies(ohneId(weltStand(), "SI3")), r = M.durchspielen(b, [M.ereignis("person", P.SI3)]);
+    expect(M.auswahl(b, "person").eintraege.filter((x) => x.name === "Detlef SI-3")).toHaveLength(1);
+    expect(r.zeilen.map((z) => z.wo)).toContain("West"); expect(r.zeilen.flatMap((z) => z.ersatz)).not.toContain("Detlef SI-3");
+  });
+  it("un nom en double : dit, et aucune des deux personnes proposée à ce moment", () => {
+    const st = ohneId(weltStand(), "SA3"); st.sd.mitarbeiter.push({ id: "p99", name: "Carla SA-3", kuerzel: "K2", gesperrteFunktionen: ["100"] }); st.verf.p99 = st.verf.p13;
+    const r = M.durchspielen(lies(st), [M.ereignis("person", P.SI3)]);
+    expect(r.hinweise.join(" ")).toMatch(/steht mehrmals in den Stammdaten/); expect(r.zeilen.flatMap((z) => z.ersatz)).not.toContain("Carla SA-3");
+  });
+});
+
 describe("les heures sans la Pause (netto)", () => {
   it("Bernd fällt aus : 2 × 7,5 = 15 Std. ; sans la clé 16 Std., comme avant", () => {
     const r = (netto) => M.durchspielen(M.basisLesen(weltStand(), { heute: TAG, profil: "chefin", leser: LESER, netto }), [M.ereignis("person", P.SI1)]);
