@@ -2,7 +2,7 @@
  "diag": {
   "url": "?p=chefin&alle=1&stufe=4&an=planspiel:t5_ablaeufe_spiel_1222,planspiel:t5_ersatz_nachtrag_1222,zwilling:autopilot_1214",
   "spiel": "function",
-  "anzahl": 702,
+  "anzahl": 706,
   "eigen": [
    "profil",
    "leitung",
@@ -35,13 +35,13 @@
    "_innenQ",
    "_innenMinute",
    "innen",
+   "_liste",
    "_jetzt",
    "zeitSetzen",
    "zeitMontag",
    "zeit",
    "_zeitWurzel",
-   "_zeitPlatz",
-   "_liste"
+   "_zeitPlatz"
   ],
   "meisterWerte": true,
   "meisterEins": {
@@ -63,7 +63,7 @@
   "stufe": 4,
   "art": "allein"
  },
- "zahl": 1003,
+ "zahl": 1007,
  "R": [
   {
    "k": "abl:D1.abwesenheit.auMahnung",
@@ -11267,6 +11267,24 @@
    ]
   },
   {
+   "k": "abl:T5N.rechnung_verfolgung",
+   "art": "abl",
+   "name": "Offene Ausgangsrechnung: Verfolgung und Mahnung",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Offene Ausgangsrechnung: Verfolgung und Mahnung",
+    "Schritt 1 · Administrator",
+    "Schritt 2 · Projektmanager",
+    "Schritt 3 · LN-Management",
+    "Schritt 4 · Administrator",
+    "Ende des Ablaufs"
+   ]
+  },
+  {
    "k": "abl:T5N.steuer_finanzamt",
    "art": "abl",
    "name": "Schreiben oder Bescheid des Finanzamts: Prüfung bis Erledigung",
@@ -11282,6 +11300,26 @@
     "Schritt 3 · Projektmanager",
     "Schritt 4 · Projektmanager",
     "Schritt 5 · Administrator",
+    "Ende des Ablaufs"
+   ]
+  },
+  {
+   "k": "abl:T5N.storno_ausgangsrechnung",
+   "art": "abl",
+   "name": "Storno einer Ausgangsrechnung",
+   "n": 8,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Storno einer Ausgangsrechnung",
+    "Schritt 1 · Projektmanager",
+    "Schritt 2 · LN-Management",
+    "Schritt 3 · LN-Management",
+    "Schritt 4 · LN-Management",
+    "Schritt 5 · Administrator",
+    "Schritt 6 · Verwaltung",
     "Ende des Ablaufs"
    ]
   },
@@ -11469,6 +11507,24 @@
    ]
   },
   {
+   "k": "abl:rechnung_verfolgung",
+   "art": "abl",
+   "name": "Offene Ausgangsrechnung: Verfolgung und Mahnung (ersetzt „rechnung verfolgung“)",
+   "n": 6,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Offene Ausgangsrechnung: Verfolgung und Mahnung (ersetzt „rechnung verfolgung“)",
+    "Schritt 1 · Administrator",
+    "Schritt 2 · Projektmanager",
+    "Schritt 3 · LN-Management",
+    "Schritt 4 · Administrator",
+    "Ende des Ablaufs"
+   ]
+  },
+  {
    "k": "abl:steuer_finanzamt",
    "art": "abl",
    "name": "Schreiben oder Bescheid des Finanzamts: Prüfung bis Erledigung (ersetzt „steuer finanzamt“)",
@@ -11484,6 +11540,26 @@
     "Schritt 3 · Projektmanager",
     "Schritt 4 · Projektmanager",
     "Schritt 5 · Administrator",
+    "Ende des Ablaufs"
+   ]
+  },
+  {
+   "k": "abl:storno_ausgangsrechnung",
+   "art": "abl",
+   "name": "Storno einer Ausgangsrechnung (ersetzt „storno ausgangsrechnung“)",
+   "n": 8,
+   "grau": 0,
+   "ohneHalt": 0,
+   "wartet": [],
+   "allein": 0,
+   "titel": [
+    "Storno einer Ausgangsrechnung (ersetzt „storno ausgangsrechnung“)",
+    "Schritt 1 · Projektmanager",
+    "Schritt 2 · LN-Management",
+    "Schritt 3 · LN-Management",
+    "Schritt 4 · LN-Management",
+    "Schritt 5 · Administrator",
+    "Schritt 6 · Verwaltung",
     "Ende des Ablaufs"
    ]
   },
@@ -12429,28 +12505,46 @@
    "k": "dr:S43",
    "art": "dr",
    "name": "Zahlungsziel seit 1 bis 60 Tagen überschritten, weder bezahlt noch storniert",
-   "n": 2,
+   "n": 9,
    "grau": 0,
    "ohneHalt": 0,
    "wartet": [],
-   "allein": 0,
+   "allein": 1,
    "titel": [
     "Zahlungsziel seit 1 bis 60 Tagen überschritten, weder bezahlt noch storniert",
-    "Der Zwilling erkennt es"
+    "Der Zwilling erkennt es",
+    "Ablauf starten: Offene Ausgangsrechnung: Verfolgung und Mahnung (ersetzt „rechnu",
+    "Schritt 1 · Administrator",
+    "Schritt 2 · Projektmanager",
+    "Schritt 3 · LN-Management",
+    "Schritt 4 · Administrator",
+    "Ende des Ablaufs",
+    "Ohne Start"
    ]
   },
   {
    "k": "dr:S44",
    "art": "dr",
    "name": "Rechnung im Register storniert, Rechnungsdatum der letzten 60 Tage",
-   "n": 2,
+   "n": 11,
    "grau": 0,
    "ohneHalt": 0,
-   "wartet": [],
+   "wartet": [
+    "schutz"
+   ],
    "allein": 0,
    "titel": [
     "Rechnung im Register storniert, Rechnungsdatum der letzten 60 Tage",
-    "Der Zwilling erkennt es"
+    "Der Zwilling erkennt es",
+    "Ablauf starten: Storno einer Ausgangsrechnung (ersetzt „storno ausgangsrechnung“",
+    "Schritt 1 · Projektmanager",
+    "Schritt 2 · LN-Management",
+    "Schritt 3 · LN-Management",
+    "Schritt 4 · LN-Management",
+    "Schritt 5 · Administrator",
+    "Schritt 6 · Verwaltung",
+    "Ende des Ablaufs",
+    "Ohne Start"
    ]
   },
   {
@@ -13580,14 +13674,21 @@
    "k": "dr:U14",
    "art": "dr",
    "name": "Schritt 5 von „Mehrleistung auf der Baustelle melden (ersetzt „nachtrag“)“",
-   "n": 2,
+   "n": 9,
    "grau": 0,
    "ohneHalt": 0,
    "wartet": [],
-   "allein": 0,
+   "allein": 1,
    "titel": [
     "Schritt 5 von „Mehrleistung auf der Baustelle melden (ersetzt „nachtrag“)“",
-    "Der Zwilling erkennt es"
+    "Der Zwilling erkennt es",
+    "Ablauf starten: Offene Ausgangsrechnung: Verfolgung und Mahnung (ersetzt „rechnu",
+    "Schritt 1 · Administrator",
+    "Schritt 2 · Projektmanager",
+    "Schritt 3 · LN-Management",
+    "Schritt 4 · Administrator",
+    "Ende des Ablaufs",
+    "Ohne Start"
    ]
   },
   {
@@ -13801,20 +13902,27 @@
    "k": "dr:F08",
    "art": "dr",
    "name": "Ende von „Leistungsnachweis im Büro freigeben, korrigieren und ablegen (ersetzt „einsatz zur rechnun",
-   "n": 2,
+   "n": 9,
    "grau": 0,
    "ohneHalt": 0,
    "wartet": [],
-   "allein": 0,
+   "allein": 1,
    "titel": [
     "Ende von „Leistungsnachweis im Büro freigeben, korrigieren und ablegen (ersetzt ",
-    "Der Zwilling erkennt es"
+    "Der Zwilling erkennt es",
+    "Ablauf starten: Offene Ausgangsrechnung: Verfolgung und Mahnung (ersetzt „rechnu",
+    "Schritt 1 · Administrator",
+    "Schritt 2 · Projektmanager",
+    "Schritt 3 · LN-Management",
+    "Schritt 4 · Administrator",
+    "Ende des Ablaufs",
+    "Ohne Start"
    ]
   },
   {
    "k": "dr:F09",
    "art": "dr",
-   "name": "Ende von „Storno Ausgangsrechnung“",
+   "name": "Ende von „Storno einer Ausgangsrechnung (ersetzt „storno ausgangsrechnung“)“",
    "n": 8,
    "grau": 0,
    "ohneHalt": 0,
@@ -13823,7 +13931,7 @@
    ],
    "allein": 0,
    "titel": [
-    "Ende von „Storno Ausgangsrechnung“",
+    "Ende von „Storno einer Ausgangsrechnung (ersetzt „storno ausgangsrechnung“)“",
     "Der Zwilling erkennt es",
     "Ablauf starten: Leistungsnachweis im Büro freigeben, korrigieren und ablegen (er",
     "Schritt 1 · LN-Management",
@@ -14752,14 +14860,15 @@
    "k": "dr:B08",
    "art": "dr",
    "name": "Rechnung im Register bezahlt, nur wenn die Verfolgung dieser Rechnung läuft",
-   "n": 2,
+   "n": 3,
    "grau": 0,
    "ohneHalt": 0,
    "wartet": [],
    "allein": 0,
    "titel": [
     "Rechnung im Register bezahlt, nur wenn die Verfolgung dieser Rechnung läuft",
-    "Der Zwilling erkennt es"
+    "Der Zwilling erkennt es",
+    "Der Ablauf endet"
    ]
   },
   {
