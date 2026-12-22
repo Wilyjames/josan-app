@@ -12,6 +12,7 @@ import { BAU_CSS } from "../../../lesen/innen/modell1222/bild/stil.js";
 import { WegBild } from "../ville-uploads/Weg.jsx";
 import { betraegeSicht } from "../../wirtschaftGeld1222.js";
 import { geldwegModell } from "./geldweg.js";
+import { Wirkung } from "./Wirkung.jsx";
 
 const CSS = `
 .wg{margin:1rem 0 0;padding:1rem;border:1px solid var(--ps-rand,#1D3549);border-radius:1rem;background:var(--ps-kn,#13283A);color:var(--tinte,#F2F7FA)}
@@ -43,6 +44,7 @@ export default function Geldweg({ ort, profil = null, heute = null, lesen = lese
         {satz ? <p role="status">{satz}</p> : null}
         {darf && s.stand === "fehler" ? <button type="button" className="wg-neu" onClick={() => { setS({ stand: "laedt" }); setRunde(runde + 1); }}>Neu lesen</button> : null}</div>
       {darf && M ? <WegBild modell={M} name={NAMEN[ort] || ""} art="Projekte" tor={["Beginnt mit", "dem Vertrag"]} /> : null}
+      {darf && s.d && s.d.wirkung ? <Wirkung tabelle={s.d.wirkung} /> : null}
     </section>
   );
 }

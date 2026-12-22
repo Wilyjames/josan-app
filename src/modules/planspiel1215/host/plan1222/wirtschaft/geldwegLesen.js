@@ -4,15 +4,18 @@
 import { schluesselLesen, oder } from "../../../../statistik/baustellenKosten1222.js";
 import { UNTERKUNFT_KEY, UNTERKUNFT_VERTRAG_KEY, UNTERKUNFT_ZAHLUNG_KEY, UNTERKUNFT_ZUORDNUNG_KEY } from "../../../../unterkunft/repository.js";
 import { materialRepository } from "../../../../material/repository.js";
-import { wirtschaftGemerkt } from "../../wirtschaftLesen1222.js";
+import { wirtschaftGemerkt, TUEREN as WIRT_TUEREN } from "../../wirtschaftLesen1222.js";
 import { gebundenLesen } from "./gebunden.js";
+import { wirkungTabelle } from "./wirkung.js";
 
-export const TUEREN = Object.freeze({ kv: schluesselLesen, wirtschaft: wirtschaftGemerkt, material: () => materialRepository.uebersicht() });
+const BEFUND_KEY = "state:statistik_befunde";   // statistik/befunde.js#BEFUND_KEY, sans charger sa porte d'écriture
 
-/** → { bild, regeln, gebunden } ; la Wirtschaft tombée rejette (l'écran propose de relire), un contrat non lu est nommé. */
+export const TUEREN = Object.freeze({ kv: schluesselLesen, wirtschaft: wirtschaftGemerkt, material: () => materialRepository.uebersicht(), entscheidungen: WIRT_TUEREN.entscheidungen });
+
+/** → { bild, regeln, gebunden, wirkung } ; la Wirtschaft tombée rejette (l'écran propose de relire), un contrat non lu est nommé. */
 export async function geldwegLesen({ heute, neu = false } = {}, { tueren = TUEREN } = {}) {
   const T = tueren, kv = (k) => oder(() => T.kv(k, {}));
-  const [w, unterkunft, zuordnungen, vertraege, zahlungen, material] = await Promise.all([T.wirtschaft({ heute, neu }), kv(UNTERKUNFT_KEY), kv(UNTERKUNFT_ZUORDNUNG_KEY), kv(UNTERKUNFT_VERTRAG_KEY), kv(UNTERKUNFT_ZAHLUNG_KEY), oder(T.material)]);
+  const [w, unterkunft, zuordnungen, vertraege, zahlungen, material, befunde, entscheidungen] = await Promise.all([T.wirtschaft({ heute, neu }), kv(UNTERKUNFT_KEY), kv(UNTERKUNFT_ZUORDNUNG_KEY), kv(UNTERKUNFT_VERTRAG_KEY), kv(UNTERKUNFT_ZAHLUNG_KEY), oder(T.material), kv(BEFUND_KEY), oder(T.entscheidungen)]);
   let gebunden = null; try { gebunden = gebundenLesen({ heute, unterkunft, zuordnungen, vertraege, zahlungen, material }); } catch (e) { console.error(e); }
-  return { bild: w.bild, regeln: w.regeln, gebunden };
+  return { bild: w.bild, regeln: w.regeln, gebunden, wirkung: wirkungTabelle({ befunde: befunde ? befunde.befunde || [] : null, entscheidungen }) };
 }
