@@ -26,9 +26,10 @@
 //          beweglich = [],           engagementIds NON confirmés dont l'équipe peut être réarrangée. Tout le reste ne bouge JAMAIS.
 //          wege = null,              [{ personId, baustelle, minuten, km?, quelle }] | (personId, engagement) => Weg | null
 //          gruppen = [],             Fahrgemeinschaften : [{ id, fahrzeugId, fahrerId, mitfahrerIds, segment, engagementIds, plaetze? }]
+//          fuehrerscheine = null,   (personId) => "gueltig"|"ungueltig"|"unbekannt", ou { [personId]: … } (sinon : ce que `welt` en dit)
 //          huellen = null,           { [baustelle]: { restMinuten, quelle } } : le reste de l'enveloppe LV
 //          regeln = {},              { wocheMaxMinuten = 3600, pendelnMaxMinuten = 180 }  (repos : welt.personal.regeln)
-//          grenzeKnoten = 200000 }   au-delà : suche.vollstaendig = false, jamais une fausse certitude
+//          grenzeKnoten = 50000 }   au-delà : suche.vollstaendig = false, jamais une fausse certitude
 //
 //  → { schreibt: false, kopie: true,
 //      vorher:    { minutenGefordert, minutenVerloren, engagementIds },      si l'on ne fait rien
@@ -48,6 +49,7 @@
 //      fahrzeuge:  [{ engagementId, fahrzeugId, stand, optionen, gruende }],
 //      offen:      [{ engagementId, baustelle, minuten, gruende }],             ce qu'aucune option ne sauve, et pourquoi
 //      nichtGelesen: [source], suche: { vollstaendig, knoten } }
+//  `kosten` (par option) : le vecteur des critères, dans l'ordre de KRITERIEN. La comparaison avec une recherche exhaustive est au banc.
 //  Ordre des options, critère après critère (KRITERIEN) : heures protégées perdues, heures perdues, Schichten réarrangées,
 //  heures encore à confirmer, lits à chercher, lits libres à réserver, véhicules à remettre, trajets non lus, minutes de trajet.
 //  Les textes ne portent JAMAIS un nom ni un id : la personne est dans `personId`, l'écran applique sa règle des noms.
