@@ -9,7 +9,7 @@ import { rechteDienst } from "../../../lib/dienste.js";
 import { NACHTRAG_TRACKER_SCHALTER, facetteSetzen, facettenOptionen } from "../einsatzProjekt.js";
 import { useWochenplanProjekte } from "../wochenplanProjekte.js";
 import { identitaetAn } from "../identitaet1222.js";
-import { NichtZugeordnet } from "./Identitaet1222.jsx";
+import NichtZugeordnet from "./NichtZugeordnet.jsx";
 
 export default function ProjektFacette(props) {
   if (!schalterAn(NACHTRAG_TRACKER_SCHALTER)) return null;

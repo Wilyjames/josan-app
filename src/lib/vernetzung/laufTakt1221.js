@@ -6,6 +6,8 @@
 //  Mein Zwilling : wirkungLaden → vernetzungLauf → faelligeAusfuehren. Chaque geste garde son niveau, ses plafonds et
 //  ses protections (stufeHandeln). Navigateur seulement ; onglet caché : rien. Clé AUS : rien n'est chargé ni appelé.
 // ============================================================
+import { taktDarf } from "./bueroTor1222.js";   // fix:auftrag_nur_buero_1222 (AUS : toujours true)
+
 export const TAKT_SCHALTER = "planspiel:ablaeufe_takt_1221";
 export const TAKT_MS = 5 * 60 * 1000;
 
@@ -20,7 +22,7 @@ export function taktFaellig(karte, jetzt, letzter = zuletzt) {
 
 /** Appelé à chaque carte. `laden` / `umgebung` : bancs. → la promesse du passage, ou null. */
 export function laufTaktKarte(karte, { laden = LADEN, umgebung = typeof window !== "undefined" ? window : null, jetzt = Date.now() } = {}) {
-  if (!umgebung || laeuft || !taktFaellig(karte, jetzt)) return null;
+  if (!umgebung || laeuft || !taktFaellig(karte, jetzt) || !taktDarf()) return null;
   try { if (umgebung.document && umgebung.document.hidden) return null; } catch { /* sans document : on passe */ }
   zuletzt = jetzt;
   laeuft = (async () => {
