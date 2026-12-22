@@ -78,6 +78,7 @@ export function einfachAnlegen(app) {
   if (!app.reglerPorten) katalogAnlegen(app);   // un banc pose le sien avant
   let wert = app.einstellen;
   const danach = () => { platzHalten(app); einfachGelesen(app); };
+  Object.defineProperty(app, "einfach", { value: true, configurable: true });   // la ville (plan/p4-blatt.js) tait alors ses textes de technique
   Object.defineProperty(app, "_e22Hoert", { value: true, configurable: true });
   Object.defineProperty(app, "einstellen", { configurable: true, enumerable: true, get: () => wert, set: (v) => { wert = v; queueMicrotask(danach); } });
   if (wert) danach();
