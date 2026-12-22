@@ -21,6 +21,10 @@ Fermer le panneau, poser une autre question ou toucher le mode une seconde fois 
 - **Karte und Abhängigkeiten (10.3)** : liens entre les Baustellen et les bâtiments qui tiennent leurs conditions ; filtres ; points de départ et trajets ; liste.
 - **Szenarien (10.3)** : la question métier d'abord ; bandeau permanent « Simulation · keine Änderungen am Einsatzplan », aussi dans le bâtiment ouvert.
 - **Organisation (10.3)** : lieux et écrans du travail, et ce que chaque profil tient.
+- **Mein Platz (10.4)** : en tête du panneau existant, le rôle du jour, l'objectif du jour, la suppléance (durée, périmètre, retour), trois actions au plus
+  (seule une alerte obligatoire urgente passe outre ; le reste dans « Alle anzeigen »), « Im Blick behalten » ; un zéro dit son périmètre, une lecture incomplète dit
+  « Noch nicht vollständig geprüft ». Une action choisie montre son chemin sur la carte ; son verbe ouvre l'écran existant avec le cas. Pas pour le profil Lohn.
+- **Droits** : un geste n'est offert que si le profil ouvre déjà l'écran (`ansichtenVon`, lib/roles.js).
 - **10.1** : chaque mode a sa porte vers le grand écran existant ; au retour, mode, filtres et position de lecture reviennent.
 - **10.7** : période non lue → « nicht gelesen », jamais la valeur d'une autre période.
 
@@ -29,7 +33,9 @@ Fermer le panneau, poser une autre question ou toucher le mode une seconde fois 
 Einsatzzusagen : `lesen/engagement1221.js` sur les semaines déjà lues par la ville. Ausfallpunkte, Fahrten, Fristen :
 `src/modules/v2/ansicht/zwilling/reel.js`, avec son filtre de droits ; une seule lecture serveur, `zwilling_buero_offen_lesen`, celle de
 l'écran Zwilling, au premier « Unternehmen » ou « Karte ». Dans le navigateur : l'empreinte « letzter Besuch » (localStorage) et l'état du
-retour (sessionStorage). Aucun montant, aucune paie.
+retour (sessionStorage). « Mein Platz » : la part de la personne déjà lue par la ville, les règles de
+`v2/ansicht/mz/modell.js` et `v2/audit104/erster.js`, et les objectifs du jour par la porte de l'écran d'aujourd'hui (`tagesbericht/zieleQuelle.js`).
+Aucun montant, aucune paie.
 
 **Dépend de** : `planspiel:baustellen_1218` (les maisons marquées), `planspiel:konzept_engagement_1221` et `planspiel:konzept_zeit_1221`
 (chaîne et état des sources) ; sans elles, ces lignes disent « nicht gelesen ».

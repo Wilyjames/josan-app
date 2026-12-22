@@ -41,7 +41,7 @@ const STUFE_VON = { verhindert: "blockiert", wackelt: "fragil", bereit: "bereit"
 export const KNOTEN = Object.freeze({
   Funktionen: { ort: "prof.einsatzleiter", profil: "einsatzleiter", ansicht: "plan", verb: "Funktion besetzen" },
   "Bestätigungen": { ort: "g3", profil: "einsatzleiter", ansicht: "unbest", verb: "Bestätigung nachfassen" },
-  "Fahrer und Fahrzeug": { ort: "prof.fuhrpark", profil: "fuhrpark", ansicht: "fuhrpark", verb: "Fahrzeug prüfen" },
+  "Fahrer und Fahrzeug": { ort: "prof.fuhrpark", profil: "fuhrpark", ansicht: "fzzuord", verb: "Fahrzeug prüfen" },
   Material: { ort: "prof.material", profil: "material", ansicht: "material", verb: "Material bereitstellen" },
   Unterkunft: { ort: "prof.unterkunft", profil: "unterkunft", ansicht: "unterkunft", verb: "Bett prüfen" },
   "Durchführung": { ort: "g4", profil: "einsatzleiter", ansicht: "durchfuehrung", verb: "Durchführung feststellen" },

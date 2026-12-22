@@ -2,9 +2,9 @@
 //  PLANSPIEL 1222 · K12 ville-modi · zustand.js — le mode choisi, ses filtres et la position de lecture.
 //  10.1 : « le retour restitue la vue, les filtres et la position de lecture ». Quitter la ville par une porte des modes garde
 //  l'état dans l'onglet du navigateur (sessionStorage, par profil) ; au retour il est repris UNE fois. Aucune donnée métier :
-//  seulement le mode, les filtres et l'identifiant choisi, revérifié contre la lecture du moment.
+//  seulement le mode (ou « Mein Platz »), les filtres et l'identifiant choisi, revérifié contre la lecture du moment.
 // ============================================================
-export const LEER = Object.freeze({ modus: null, horizont: "t7", stufe: null, auswahl: null, bau: null, tag: null, funktion: null, liste: false, oben: 0 });
+export const LEER = Object.freeze({ modus: null, frage: null, horizont: "t7", stufe: null, auswahl: null, bau: null, tag: null, funktion: null, liste: false, oben: 0 });
 const FELDER = Object.keys(LEER);
 const schluessel = (profil) => `planspiel:ville_modi_1222:${profil || "ohne"}`;
 const lager = () => { try { return window.sessionStorage; } catch { return null; } };
@@ -22,6 +22,6 @@ export function merken(profil, ablage = lager()) { try { ablage.setItem(schluess
 export function zurueckholen(profil, ablage = lager()) {
   try {
     const k = schluessel(profil), t = ablage.getItem(k); if (!t) return null; ablage.removeItem(k);
-    const o = JSON.parse(t); return o && o.modus ? Object.fromEntries(FELDER.map((f) => [f, o[f] === undefined ? LEER[f] : o[f]])) : null;
+    const o = JSON.parse(t); return o && (o.modus || o.frage === "platz") ? Object.fromEntries(FELDER.map((f) => [f, o[f] === undefined ? LEER[f] : o[f]])) : null;
   } catch { return null; }
 }

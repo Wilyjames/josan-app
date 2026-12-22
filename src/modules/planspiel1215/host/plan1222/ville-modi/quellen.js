@@ -6,6 +6,7 @@
 //  Zwilling, par la porte du Leitstand. Aucune écriture, aucun montant, aucune paie.
 // ============================================================
 import { dayDate, isoDay } from "../../../../../lib/dates.js";
+import { ansichtenVon, ALLE_PROFILE } from "../../../../../lib/roles.js";
 import { ketteAus } from "../../quellenLeser.js";
 import { engagementQuellen } from "../../engagement1221.js";
 import { engagementsAus } from "../../../lesen/engagement1221.js";
@@ -36,6 +37,11 @@ export function bauIds(baustellen) {
   const out = {};
   for (const w of (baustellen && baustellen.wochen) || []) for (const b of [...(w.mit || []), ...(w.ohne || [])]) if (b && b.name && b.id) out[b.name] = b.id;
   return out;
+}
+
+/** Ce profil ouvre-t-il cet écran ? Un écran hors des listes de rôles (posé par sa propre clé) : la coque en juge. */
+export function darfAnsicht(profil, ansicht) {
+  try { return ansichtenVon(profil).includes(ansicht) || !ALLE_PROFILE.some((p) => ansichtenVon(p).includes(ansicht)); } catch { return false; }
 }
 
 let MERK = null;

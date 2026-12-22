@@ -10,11 +10,13 @@
 import { createRoot } from "react-dom/client";
 import { createPortal, flushSync } from "react-dom";
 import { zuSchirm } from "../../../../suche/ziel.js";
-import { standAus, zwillingLesen } from "./quellen.js";
+import { standAus, zwillingLesen, darfAnsicht } from "./quellen.js";
 import { lageBild, marken, orteLast, lastText, abhaengigkeiten, imHorizont, abdruck, zaehlen, istModus, FRAGEN, KNOTEN, SIMULATION_SATZ, STUFEN } from "./modell.js";
 import { zustand, setzen, obenSetzen, modusSetzen, abonnieren, merken, zurueckholen } from "./zustand.js";
 import { stilSetzen } from "./stil.js";
 import Modi, { Leiste } from "./Modi.jsx";
+import Platz from "./Platz.jsx";
+import { meinLesen, platzBild } from "./mein.js";
 
 export const frageVon = (modus) => (modus === "szenarien" ? "wenn" : modus ? "ueberblick" : null);
 const VORHER = { profil: null, wert: undefined };
@@ -26,7 +28,7 @@ function besuch(profil, dienste) {
   Object.assign(VORHER, { profil, wert: v }); return v;
 }
 
-let APP = null, STADT = null, WURZEL = null, HAUS = null, KOPF = null, SIM = null, WACHE = null, BAU = null, EXTRA = null, S = null, GEMALT = false, RAF = 0, GEPLANT = false;
+let APP = null, STADT = null, WURZEL = null, HAUS = null, KOPF = null, SIM = null, WACHE = null, BAU = null, EXTRA = null, S = null, GEMALT = false, RAF = 0, GEPLANT = false, MEIN = null;
 const seite = () => window.PL_SEITE;
 const stand = () => { try { return seite().stand(); } catch { return null; } };
 
@@ -34,14 +36,21 @@ const T = {
   wahl: (w) => { const oben = HAUS && HAUS.parentElement; setzen(w); if (oben && ("auswahl" in w) && w.auswahl) requestAnimationFrame(() => { const f = HAUS.querySelector("[data-vm-fall]"); if (f) f.scrollIntoView({ block: "nearest" }); }); },
   modus: (m) => { modusSetzen(m); const P = seite(); if (P) P.frage(m ? frageVon(m) : null, true); planen(); },
   oeffne: (id) => seite().oeffne(id),
+  darf: (v) => darfAnsicht(APP._profil, v),
   // un bâtiment s'ouvre en haut de la ville : sur téléphone, on y remonte (sinon son titre et le bandeau Simulation restent hors de l'écran)
   innen: (id) => { if (!seite().innen(id)) { seite().oeffne(id); return; } const pl = STADT.querySelector(".pl"); if (pl.getBoundingClientRect().top < 0) pl.scrollIntoView({ block: "start" }); },
   ansicht: (v) => { obenMerken(); merken(APP._profil); zuSchirm(v, null, { aktuelleView: "mein_zwilling" }); },
-  neu: () => { EXTRA = null; const f = APP.quellenNeuLesen || APP._relesen; if (typeof f === "function") Promise.resolve(f.call(APP)).then(planen, planen); },
+  // 10.4 · « Mein Platz » : une action choisie se voit dans la ville ; son verbe ouvre l'écran existant avec le cas (mz/modulWeg.js)
+  platz: (a) => { setzen({ auswahl: a ? a.key : null }); if (!a) seite().frage("platz", true); },
+  tun: (a) => { setzen({ frage: "platz" }); obenMerken(); merken(APP._profil); if (!a.fall) { T.meinZwilling(); return; }
+    import("../../../../v2/ansicht/mz/modulWeg.js").then((M) => { if (!M.modulWeg(a.fall)) { const m = M.VERB_MODUL[a.verb]; if (m) zuSchirm(m.view, null, { aktuelleView: "mein_zwilling" }); } }); },
+  zurLage: (id) => { T.modus("lage"); setzen({ auswahl: id }); },
+  meinZwilling: () => { const k = document.querySelector('[data-geste="planspiel-reiter-zwilling"]'); if (k) k.click(); },
+  neu: () => { EXTRA = null; MEIN = null; const f = APP.quellenNeuLesen || APP._relesen; if (typeof f === "function") Promise.resolve(f.call(APP)).then(planen, planen); },
   weg: (f) => { if (f.weg.innen) T.innen(f.weg.innen); else if (f.weg.ansicht) T.ansicht(f.weg.ansicht); else if (f.weg.frage === frageVon("szenarien")) { const n = HAUS.nextElementSibling; if (n) n.scrollIntoView({ block: "start", behavior: "smooth" }); } else seite().frage(f.weg.frage, true); },
 };
 
-const obenMerken = () => { const o = HAUS && HAUS.parentElement; if (o && zustand().modus) obenSetzen(o.scrollTop); };
+const obenMerken = () => { const o = HAUS && HAUS.parentElement; if (o && (zustand().modus || zustand().frage)) obenSetzen(o.scrollTop); };
 
 function lesen() {
   S = standAus(APP); const b = lageBild(S, {});
@@ -51,19 +60,27 @@ function lesen() {
     const e = (EXTRA = { q: APP._q, k, wert: EXTRA ? EXTRA.wert : null });
     zwillingLesen(S).then((w) => { e.wert = w; }, (f) => { console.error(f); e.wert = {}; }).then(planen);
   }
+  const daten = APP._q ? APP._q.meinZwilling : null;
+  if (amPlatz() && S.heute && (!MEIN || MEIN.q !== APP._q)) {
+    const e = (MEIN = { q: APP._q, wert: MEIN && MEIN.profil === APP._profil ? MEIN.wert : null, profil: APP._profil });
+    meinLesen({ profil: APP._profil, heute: S.heute, jetzt: S.jetzt, daten }).then((w) => { e.wert = w; }, (f) => { console.error(f); }).then(planen);
+  }
 }
+/** « Mein Platz » ouvert, sans mode ni fiche par-dessus. Lohn n'a pas de poste ici. */
+function amPlatz() { const st = stand(); return !zustand().modus && !!st && st.frage === "platz" && !st.karte && st.zeile == null && !st.spielt && APP._profil !== "lohn"; }
+const platzJetzt = () => (MEIN && MEIN.wert ? platzBild({ ...MEIN.wert, dienste: lageBild(S, {}).alle || [], profil: APP._profil }) : null);
 
 function zeichnen() {
   if (!WURZEL || !STADT || !STADT.isConnected) return;
   const z = zustand(), pl = STADT.querySelector(".pl"); if (pl) { if (z.modus) pl.setAttribute("data-vm", z.modus); else pl.removeAttribute("data-vm"); }
-  WURZEL.render(<>{createPortal(<Leiste modus={z.modus} setzen={T.modus} />, KOPF)}{createPortal(z.modus === "szenarien" ? <p className="vm-sim" role="note">{SIMULATION_SATZ}</p> : null, SIM)}{z.modus && S ? <Modi s={S} z={z} x={EXTRA && EXTRA.wert} t={T} /> : null}</>);
+  WURZEL.render(<>{createPortal(<Leiste modus={z.modus} setzen={T.modus} />, KOPF)}{createPortal(z.modus === "szenarien" ? <p className="vm-sim" role="note">{SIMULATION_SATZ}</p> : null, SIM)}{z.modus && S ? <Modi s={S} z={z} x={EXTRA && EXTRA.wert} t={T} /> : amPlatz() && S ? <Platz b={platzJetzt()} z={z} t={T} /> : null}</>);
 }
 
 /** Le conteneur du mode en tête du panneau ; un autre panneau choisi par la personne termine le mode. */
 function einsetzen() {
   const z = zustand(), st = stand(); if (!st) return false;
-  if (!z.modus) { if (HAUS.isConnected) HAUS.remove(); return false; }
-  if (st.frage !== frageVon(z.modus)) { if (HAUS.isConnected) HAUS.remove(); if (!st.spielt) { modusSetzen(null); } return false; }
+  if (!z.modus && !amPlatz()) { if (HAUS.isConnected) HAUS.remove(); return false; }
+  if (z.modus && st.frage !== frageVon(z.modus)) { if (HAUS.isConnected) HAUS.remove(); if (!st.spielt) { modusSetzen(null); } return false; }
   if (st.karte || st.zeile != null || st.spielt) return false;
   const ort = STADT.querySelector(".pl-seite .pl-frage .pl-blatt-i"); if (!ort) return false;
   if (HAUS.parentElement !== ort || ort.firstChild !== HAUS) {
@@ -105,8 +122,19 @@ let KAMERA = "";
 const ZEILE = { rot: "z-rot", gold: "z-gelb", ok: "z-wert" };
 const TONWORT = { rot: "offen", gold: "zu prüfen", ok: "geprüft" };
 const ORTTON = { offen: "rot", pruefen: "gold", ok: "ok" };
+/** « Mein Platz » : la ville montre déjà le profil et ses liens ; s'ajoutent les Baustellen de mes actions, et le chemin de l'action choisie. */
+function platzMalen(K) {
+  const b = platzJetzt(), z = zustand(); if (!b) return;
+  const alle = [...b.oben, ...b.rest], a = alle.find((x) => x.key === z.auswahl) || null, je = {}; (a ? [a] : alle).forEach((x) => { if (x.bau) je[x.bau] = (je[x.bau] || 0) + 1; });
+  if (Object.keys(ZAHL).length) { ZAHL = {}; K.neuZeichnen(); }
+  haeuserMalen(Object.fromEntries(Object.entries(je).map(([o, n]) => [o, { stufe: "fragil", anzahl: n, text: n === 1 ? "1 Aufgabe für dich" : `${n} Aufgaben für dich` }])), a ? a.bau : null); GEMALT = true;
+  const wo = `platz|${a ? a.key : ""}`; if (!a || wo === KAMERA) { KAMERA = wo; return; } KAMERA = wo;
+  const orte = [a.ort, ...(a.bau ? ["bs.B"] : [])]; K.fokus(orte); K.bezuege(a.bau ? [{ von: a.ort, nach: "bs.B", art: "fehlt", text: "" }] : null);
+  setTimeout(() => { if (KAMERA === wo) K.zeigen(orte, { kMax: 0.95, rand: 190 }); }, 180);
+}
 function karteMalen(aktiv) {
   const K = window.PL && window.PL.karte; if (!K) return;
+  if (aktiv && !zustand().modus) { platzMalen(K); return; }
   if (!aktiv) { if (GEMALT) { GEMALT = false; ZAHL = {}; KAMERA = ""; haeuserMalen(null); const st = stand(); if (st && !st.karte && st.zeile == null && !st.spielt && st.frage === "ueberblick") { K.zustand({}); K.fokus(null); K.bezuege(null); } K.neuZeichnen(); } return; }
   const z = zustand(), b = lageBild(S, z), jetzt = S.bezug.jetzt, woche = b.gelesen ? (jetzt ? imHorizont(b.alle, "t7", S.jetzt) : b.alle) : [];
   let sicht = z.modus === "lage" ? b.dienste : z.modus === "unternehmen" && b.gelesen && jetzt ? imHorizont(b.alle, "h24", S.jetzt) : woche, Z = {}, F = null, L = null, wahl = null;
@@ -147,7 +175,7 @@ export function stadtMontieren(app, dok = document, versuch = 0) {
     WACHE = new MutationObserver((l) => { if (l.some((m) => !HAUS.contains(m.target))) planen(); }); WACHE.observe(blatt, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
     const alt = zurueckholen(app._profil);
     modusSetzen(null);
-    if (alt && istModus(alt.modus)) { setzen(alt); seite().frage(frageVon(alt.modus), true); }
+    if (alt && istModus(alt.modus)) { setzen(alt); seite().frage(frageVon(alt.modus), true); } else if (alt) { setzen(alt); seite().frage("platz", true); }
   }
   planen(); return stadt;
 }

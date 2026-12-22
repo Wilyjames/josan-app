@@ -38,7 +38,7 @@ function Fall({ d, t }) {
     <p>{d.rest.text}{d.wer ? ` · zuständig: ${d.wer}` : ""}{d.relais ? ` · Vertretung (Vorschlag): ${d.relais}` : ""}</p>
     {d.bedingungen.length ? <div>{d.bedingungen.map((b) => <button key={b.knoten} type="button" className="vm-zeile" onClick={() => t.oeffne(b.ort)}><span><b>{b.knoten}</b><small>{b.text}{b.wer ? ` · ${b.wer}` : ""}</small></span><span className={`vm-marke ${b.zustand === "offen" ? "rot" : ""}`}>{b.zustand}</span></button>)}</div> : null}
     <div className="vm-reihe">
-      {d.gesten.map((g, i) => <Wahl key={g.ansicht} haupt={i === 0 && g.offen} data-vm-ansicht={g.ansicht} onClick={() => t.ansicht(g.ansicht)}>{g.verb}</Wahl>)}
+      {d.gesten.filter((g) => t.darf(g.ansicht)).map((g, i) => <Wahl key={g.ansicht} haupt={i === 0 && g.offen} data-vm-ansicht={g.ansicht} onClick={() => t.ansicht(g.ansicht)}>{g.verb}</Wahl>)}
       {d.stufe !== "bereit" && !d.vorbei ? <Wahl data-vm-varianten="" onClick={() => t.modus("szenarien")}>Möglichkeiten durchspielen</Wahl> : null}
       {d.bau ? <Wahl onClick={() => t.innen(d.bau)}>Baustelle öffnen</Wahl> : null}
       <Wahl onClick={() => t.wahl({ auswahl: null })}>Schließen</Wahl>
@@ -64,7 +64,7 @@ function Lage({ s, z, t }) {
   </>;
 }
 
-const NichtGelesen = ({ grund, t }) => <div className="vm-kopf" data-vm-nicht-gelesen=""><b>{NICHT_GELESEN}</b><p>{grund}</p><div className="vm-reihe"><Wahl onClick={t.neu}>Neu lesen</Wahl><Wahl onClick={() => t.ansicht("plan")}>Wochenplan öffnen</Wahl></div></div>;
+const NichtGelesen = ({ grund, t }) => <div className="vm-kopf" data-vm-nicht-gelesen=""><b>{NICHT_GELESEN}</b><p>{grund}</p><div className="vm-reihe"><Wahl onClick={t.neu}>Neu lesen</Wahl>{t.darf("plan") ? <Wahl onClick={() => t.ansicht("plan")}>Wochenplan öffnen</Wahl> : null}</div></div>;
 const Warte = () => <p className="vm-leise" role="status">wird gelesen …</p>;
 
 function Unternehmen({ s, z, x, t }) {
@@ -75,7 +75,7 @@ function Unternehmen({ s, z, x, t }) {
     {b.gewaehlt ? <Fall d={b.gewaehlt} t={t} /> : null}
     <section data-vm-dienste=""><h4>{s.bezug.jetzt ? "Dienste in den nächsten 24 Std." : `Dienste · ${s.bezug.text}`} · {b.gesamt}</h4><Dienste liste={b.dienste} mehr={z.liste} t={t} leer="Kein Dienst im Plan in diesem Zeitraum." /></section>
     <section data-vm-einzelpunkte=""><h4>Einzelne Ausfallpunkte</h4>
-      {!x ? <Warte /> : !u || !u.gelesen ? <><p className="vm-leise">{u ? u.grund : `${NICHT_GELESEN}.`}</p><Wahl onClick={() => t.ansicht("plan")}>Wochenplan öffnen</Wahl></> : u.verweigert ? <p className="vm-leise">{u.text}</p>
+      {!x ? <Warte /> : !u || !u.gelesen ? <><p className="vm-leise">{u ? u.grund : `${NICHT_GELESEN}.`}</p>{t.darf("plan") ? <Wahl onClick={() => t.ansicht("plan")}>Wochenplan öffnen</Wahl> : null}</> : u.verweigert ? <p className="vm-leise">{u.text}</p>
         : <>{u.einzelpunkte.length ? u.einzelpunkte.map((p) => <button key={`${p.art}.${p.id}`} type="button" className="vm-zeile" onClick={() => t.oeffne(p.art === "Fahrzeug" ? "prof.fuhrpark" : "prof.einsatzleiter")}><span><b>{p.name !== p.id ? p.name : p.art === "Fahrzeug" ? "Ein Fahrzeug (Kennzeichen nicht gelesen)" : "Eine Person (Name nicht gelesen)"}</b><small>{p.art} · fällt das weg, trifft es {p.faellt.join(", ")}</small></span></button>) : <p>Kein Dienst hängt an nur einer Person oder einem Fahrzeug.</p>}
           {u.fahrzeugeGeprueft ? null : <p className="vm-leise">Fahrzeuge: nicht gelesen oder nicht freigegeben, darum nicht geprüft.</p>}</>}</section>
     <section data-vm-fristen=""><h4>Optionen, die bald verfallen</h4>
@@ -120,7 +120,7 @@ function Szenarien({ t }) {
 function Organisation({ s, z, t }) {
   const b = lageBild(s, {}), l = organisationBild(b.gelesen && s.bezug.jetzt ? imHorizont(b.alle, "t7", s.jetzt) : b.alle || [], s.profile, s);
   return <>
-    <div className="vm-reihe">{ORGANISATION.map((o) => <Wahl key={o.id} data-vm-org={o.id} onClick={() => (o.ort ? t.oeffne(o.ort) : t.ansicht(o.ansicht))}>{o.wort}</Wahl>)}</div>
+    <div className="vm-reihe">{ORGANISATION.filter((o) => !o.ansicht || t.darf(o.ansicht)).map((o) => <Wahl key={o.id} data-vm-org={o.id} onClick={() => (o.ort ? t.oeffne(o.ort) : t.ansicht(o.ansicht))}>{o.wort}</Wahl>)}</div>
     <section data-vm-profile=""><h4>Wer hält was · nächste 7 Tage</h4>{b.gelesen ? null : <p className="vm-leise">{b.grund}</p>}
       {(z.liste ? l : l.slice(0, 6)).map((p) => <button key={p.profil} type="button" className="vm-zeile" data-vm-profil={p.profil} onClick={() => t.oeffne(`prof.${p.profil}`)}><span><b>{p.name}</b><small>{p.vertretung ? `Vertretung (Vorschlag): ${p.vertretung}` : "keine Vertretung vorgeschlagen"}</small></span>
         {!b.gelesen ? <span className="vm-marke">{NICHT_GELESEN}</span> : !p.traegt ? <span className="vm-marke">trägt keinen Dienst direkt</span> : p.offen ? <span className="vm-marke rot">{anzahlText(p.offen, "Dienst wartet", "Dienste warten")}</span> : p.pruefen ? <span className="vm-marke gold">{p.pruefen} zu prüfen</span> : <span className="vm-marke ok">nichts offen</span>}</button>)}
@@ -133,5 +133,5 @@ export default function Modi({ s, z, x, t }) {
   const tuer = TUEREN.find((y) => y.modus === m.id);
   return <section className="vm" data-vm={m.id} aria-label={m.titel}><div><h3>{m.titel}</h3><p className="vm-leise">{m.satz}</p></div>
     {m.id === "lage" ? <Lage {...P} /> : m.id === "unternehmen" ? <Unternehmen {...P} /> : m.id === "karte" ? <Karte {...P} /> : m.id === "szenarien" ? <Szenarien {...P} /> : <Organisation {...P} />}
-    {tuer ? <Wahl data-vm-tuer={tuer.ansicht} onClick={() => t.ansicht(tuer.ansicht)}>Ganzer Bildschirm: {tuer.wort}</Wahl> : null}</section>;
+    {tuer && t.darf(tuer.ansicht) ? <Wahl data-vm-tuer={tuer.ansicht} onClick={() => t.ansicht(tuer.ansicht)}>Ganzer Bildschirm: {tuer.wort}</Wahl> : null}</section>;
 }
