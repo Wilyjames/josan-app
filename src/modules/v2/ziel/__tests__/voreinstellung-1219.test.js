@@ -9,29 +9,20 @@ import { VOREINSTELLUNG, standardStoerungen, mandatVoreinstellen, mandatLesenEin
 import { mandatLesen } from "../mandat.js";
 import { zielSuche } from "../varianten.js";
 import { zustand09, mandat09 } from "./_kapitel09.js";
-import { readdirSync as __readdir } from "node:fs";   // PAIE (V2-RECETTE 19.12, ordre COORD) : chaque parcours de ce banc passe par __ohnePaie
-import __fsStandard from "node:fs";   // I170e : espionné par la contre-épreuve PAIE (0 lecture)
-import { join as __join, relative as __relativ } from "node:path";
-import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
-const __paieWurzel = new URL("../../../../../", import.meta.url).pathname;
-// un fichier de paie (PAIE_NAME, plus tout chemin contenant « lohn », casse ignorée : LohnAusgleichHinweis.jsx, app-audit-lohn-*) est
-// retiré de la liste par son NOM, AVANT stat et lecture : aucun parcours de ce banc ne peut l'ouvrir.
-const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return /lohn/i.test(r) || __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
-const __ohnePaie = (d, o) => __readdir(d, o).filter((e) => !__istPaie(__join(d instanceof URL ? d.pathname : String(d), typeof e === "string" ? e : e.name)));
-const readdirSync = __ohnePaie;
+import { readdirSync } from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4, point 9) : plus de filtre local de paie
 
 const SRC = resolve(__dirname, "../../../..");
-const zeile = (p, n) => readFileSync(join(SRC, p), "utf8").split("\n")[n - 1];
+const lies = (p) => readFileSync(join(SRC, p), "utf8");   // 22.12 (C2-GARDES-RETRAIT-4, point 4) : motif dans le fichier, plus de numéro de ligne
 const ohne = (m) => { const x = { ...m }; delete x.robustheit; delete x.empfaenger; return x; };
 
 describe("concept 8.1 · 8.5 — sources des valeurs par défaut (ziel)", () => {
   it("Entscheider = Geschäftsführung (realZustand.js:86)", () => {
-    expect(zeile("modules/v2/ziel/lesen/realZustand.js", 86)).toMatch(/entscheider: "Geschäftsführung"/);
+    expect(lies("modules/v2/ziel/lesen/realZustand.js")).toMatch(/entscheider: "Geschäftsführung"/);
     expect(VOREINSTELLUNG.entscheider.wert).toBe("Geschäftsführung");
     expect(VOREINSTELLUNG.betraegeSehen.wert).toEqual(["Geschäftsführung"]);
   });
   it("Beispiel-Störung « eine Verstärkung sagt ab » (mandat.js:56)", () => {
-    expect(zeile("modules/v2/ziel/mandat.js", 56)).toMatch(/eine Verstärkung sagt ab/);
+    expect(lies("modules/v2/ziel/mandat.js")).toMatch(/eine Verstärkung sagt ab/);
   });
   it("Kostengrenze bleibt manuell (null, Freigabe)", () => {
     expect(VOREINSTELLUNG.kostenObergrenze.wert).toBeNull();
@@ -94,22 +85,5 @@ describe("Schlüssel AUS — App identisch", () => {
       return /ziel\/voreinstellung(\.js)?["']/.test(t) || (p.startsWith(hier + "/") && /\.\/voreinstellung(\.js)?["']/.test(t));
     });
     expect(treffer).toEqual([]);
-  });
-});
-
-describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voient aucun fichier de paie", () => {
-  it("le filtre retire, AVANT toute lecture, les fichiers de paie présents (des NOMS seulement, rien n'est ouvert)", () => {
-    const vus = ["src/components", "src/lib", "src/__tests__"].flatMap((d) => __ohnePaie(__join(__paieWurzel, d)).map((n) => `${d}/${n}`));
-    expect(vus.filter((f) => __istPaie(f))).toEqual([]);
-    // I170e (COORD2 10:41Z) : la PREUVE devient prouvable sous le surveillant (qui cache les vrais noms de paie) — des NOMS
-    // fabriqués passés au même prédicat que __ohnePaie (__istPaie), AVANT toute lecture : fs espionné, 0 appel. La garde reste.
-    { const __spione = ["readFileSync", "openSync", "statSync", "readdirSync"].map((m) => vi.spyOn(__fsStandard, m));
-      try {
-        const __namen = ["LohnX.jsx", "lohnY.js", "AbwesenheitenView.jsx", "Normal.jsx"];
-        expect(__namen.filter((n) => !__istPaie(__join(__paieWurzel, "src/components", n)))).toEqual(["Normal.jsx"]);
-        expect(__spione.map((s) => s.mock.calls.length)).toEqual([0, 0, 0, 0]);
-      } finally { __spione.forEach((s) => s.mockRestore()); } }
-    expect(vus.length).toBeGreaterThan(50);
-    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js", "src/lib/lohn.js"]) expect(__istPaie(f), f).toBe(true);
   });
 });

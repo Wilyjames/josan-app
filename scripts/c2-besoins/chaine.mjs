@@ -48,8 +48,7 @@ export const BRANCHES = [["reprise/c2-seul-a54-appelants-1219", ["a54-01", "a54-
   ["reprise/c2-seul-regles-ecran-1219b", []], ["reprise/c2-seul-i161b-1219d", ["i161b-01", "i150e-02d", "i163b-02"]]];   // I130f : branches rebasées sur 7f29601cca ; n1s-02 et i163b-01 DÉJÀ DEDANS (SELBST ; C1 ea2ea6ad5d)
 
 const GENERES = { "src/modules/zwillingRegler/leitstand/fichenIndex.json": "scripts/zwilling-fichen-index.mjs",
-  "src/modules/zwillingRegler/messung/schalterManifest.json": "scripts/messung-schalter-manifest.mjs",
-  "src/modules/v2/ansicht/__tests__/_montagesFremd.js": "scripts/c2-montages-fremd.mjs" };   // I148c ; mf-01 (I130d)
+  "src/modules/zwillingRegler/messung/schalterManifest.json": "scripts/messung-schalter-manifest.mjs" };   // 22.12 : _montagesFremd.js retiré (C2-GARDES-RETRAIT-4, point 3)
 // Conflits de fusion tranchés par lecture : le côté de la chaîne (« ours ») porte DÉJÀ ce que la branche ajoute.
 const OURS = { "reprise/c2-int-fristen-fragil-1219b": ["src/modules/tagesbericht/__tests__/vertretung-pglite.test.js"] };   // 610000 déjà dans la tête (3ecfe388fe, I143) ; la chaîne y ajoute 506300/506301 (rn-02c)
 const g = (args, o = {}) => spawnSync("git", ["-C", WT, ...args], { encoding: "utf8", maxBuffer: 1 << 28, ...o });
@@ -99,6 +98,6 @@ for (const [b, ids] of BRANCHES) {
 for (const s of Object.values(GENERES)) spawnSync("node", [s], { cwd: WT, encoding: "utf8" });
 const gen = g(["status", "--porcelain"]).stdout.trim();
 if (gen) { g(["add", "-u"]); commit("chaîne I130d : générés régénérés par leurs scripts"); }
-lignes.push(["fin", "générés (fichenIndex, schalterManifest, _montagesFremd)", gen ? `régénérés : ${gen.split("\n").length} fichier(s)` : "0 diff"]);
+lignes.push(["fin", "générés (fichenIndex, schalterManifest)", gen ? `régénérés : ${gen.split("\n").length} fichier(s)` : "0 diff"]);
 console.log(`| arbre | étape | résultat |\n|---|---|---|\n${lignes.map((l) => `| ${l.join(" | ")} |`).join("\n")}`);
 console.log(`\narbre 1 @ ${arbre1} ; arbre 2 @ ${g(["rev-parse", "--short=10", "HEAD"]).stdout.trim()} ; tête ${TETE}`);

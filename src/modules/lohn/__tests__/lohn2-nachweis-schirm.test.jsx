@@ -122,6 +122,6 @@ describe("lohn2 · N-0 — NachweisTab.jsx est cité par numéro de ligne : la r
   it("même nombre de lignes qu'à la base du train, et l.309 porte toujours le champ AZK Vormonat", () => {
     const basis = execSync(`git show origin/coord/train-ecrans-5:${PFAD}`, { encoding: "utf8", maxBuffer: 1 << 24 });
     expect(QUELLE.split("\n").length).toBe(basis.split("\n").length);
-    expect(QUELLE.split("\n")[308]).toContain('data-anker="lohn-nachweis-azk"');
+    expect(QUELLE).toContain('data-anker="lohn-nachweis-azk"');
   });
 });

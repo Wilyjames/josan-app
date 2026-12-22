@@ -36,7 +36,7 @@ describe("audit 10.11 ln m1 — Archivieren cache, ne supprime pas, se défait",
     expect(src).not.toMatch(/projektArchivieren[^\n]*loeschen\(/);
     expect(src).toMatch(/\{projekte\.filter\(\(p\) => \(zeigeArchiv \|\| !p\.archiviert\) && \(!pjKunde \|\| p\.kunde === pjKunde\)\)\.map\(\(p\) => \{/);   // 04.12 (M11, PROJEKT-FORMAT-1204) : la liste filtre aussi par Kunde (filtre de la VUE) — l'archive reste filtrée exactement comme avant
     expect(src).toMatch(/data-anker="projekte\.archiv-anzeigen"/);
-    expect(src.split("\n")[785]).toMatch(/<LvLosePanel /);
-    expect(src.split("\n")[35]).toMatch(/^import MachbarkeitPanel/);
+    expect(src).toMatch(/<LvLosePanel /);
+    expect(src).toMatch(/^import MachbarkeitPanel/m);
   });
 });

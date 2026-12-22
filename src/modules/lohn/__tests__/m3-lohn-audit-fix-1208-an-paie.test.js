@@ -51,6 +51,9 @@ describe("(1) la clé n'atteint aucun module du calcul de paie", () => {
       // pontKarteGekommen, seulement dans le navigateur et seulement clé vernetzung:pont_1218 AN ; pont.js charge ensuite les dépôts
       // (PONT_LADER, import() eux aussi). Aucun calcul ne la suit : verlauf.js n'importe statiquement que l'oreille (pontGemeldet).
       if (datei.endsWith(`${path.sep}lib${path.sep}vernetzung${path.sep}pontHoerer.js`) && sp === "./pont.js" && m[3]) continue;
+      // 22.12 (C2-GARDES-RETRAIT-4) : UNE arête nommée de plus, la Zufuhr V2 (A61, 85e604e10d1) — import() de lib/v2Zufuhr.js déposé
+      // PARESSEUX dans kern/appTor.js par supabase.js (appTorSetzen) ; seul un écran V2 l'appelle, jamais un calcul de paie.
+      if (datei.endsWith(`${path.sep}src${path.sep}supabase.js`) && sp === "./lib/v2Zufuhr.js" && m[3]) continue;
       const r = path.resolve(path.dirname(datei), sp);
       const ziel = [r, r + ".js", r + ".jsx", r + "/index.js"].find((c) => existsSync(c) && statSync(c).isFile());
       if (ziel) aus.push(ziel);

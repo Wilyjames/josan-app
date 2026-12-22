@@ -5,6 +5,7 @@
 //    qui est déjà parti (R33) reste ;
 // ③ inventaire : chaque chemin d'écriture de src/modules/v2 figure dans AUSFUEHRUNGS_WEGE (balayage, paie jamais lue) ;
 // ④ migration écrite (inverse, liste NACH), fiche, règles de code. Données INVENTÉES. TZ=UTC et TZ=Europe/Berlin, sous surveillant.
+import { basisOrdner } from "../../../../__tests__/_basisDatei.js";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -33,15 +34,16 @@ const vorher = (text) => {
   return t;
 };
 const QUELLE = "src/modules/v2/ausfuehrung/ausfuehren.js";
+const BASIS = basisOrdner();
 const KOPIE = path.join(WURZEL, "src/modules/v2/ausfuehrung/_basis_r6_banc_tmp.js");
 const PAIE = /(^|\/)lohn/i;
 let basis;
 
 beforeAll(async () => {
-  fs.writeFileSync(KOPIE, vorher(lies(QUELLE)));
-  basis = (await import(/* @vite-ignore */ KOPIE)).ausfuehren;
+  const __p = BASIS.datei(path.relative(WURZEL, KOPIE), vorher(lies(QUELLE)));   // C2 22.12 : copie hors de src/ (outil commun _basisDatei.js)
+  basis = (await import(/* @vite-ignore */ __p)).ausfuehren;
 });
-afterAll(() => { try { fs.unlinkSync(KOPIE); } catch { /* déjà retiré */ } });
+afterAll(() => BASIS.weg());
 
 const op = (d, s) => d.operationen.find((o) => o.schritt === s);
 const deps = (d, tuer, karte) => ({ lage: { ...LAGE, karte }, haende: { "res-fz-bedarf-zuordnen": tuer.hand, "res-uk-nachfassen": tuer.hand },

@@ -8,7 +8,7 @@
 //    · readFileSync / readFile / openSync / createReadStream LÈVENT sur un chemin de paie demandé en dur (jamais une lecture
 //      silencieuse) ;
 //    · le reste passe tel quel.
-//  Contrôle : scripts/paie-garde.wache.mjs (node --import) lève sur toute lecture de paie, quel que soit le module.
+//  22.12 (C2-GARDES-RETRAIT-4) : le surveillant (paie-garde.wache.mjs, bank-wache.mjs) est supprimé ; les noms restent exportés.
 // ============================================================
 import path from "node:path";
 import fsRoh from "node:fs";
@@ -136,12 +136,7 @@ function _gardeFsAlt(fs) {
 
 /** Importe un module de l'app (ex. src/lib/roles.js) SANS charger la paie : les hooks (paie-garde.hooks.mjs) remplacent tout module
  *  de paie qu'il importe par un bouchon aux noms déclarés par l'importeur ; une fonction de paie appelée lève. */
-let hooksPoses = false;
-export async function importOhnePaie(url) { return import(url); }
-async function _importOhnePaieAlt(url) {
-  if (!hooksPoses) { const { register } = await import("node:module"); register("./paie-garde.hooks.mjs", import.meta.url); hooksPoses = true; }
-  return import(url);
-}
+export async function importOhnePaie(url) { return import(url); }   // 22.12 (C2-GARDES-RETRAIT-4) : paie-garde.hooks.mjs supprimé, import direct
 
 // ---------- migrations de paie (décision COORD 19.12 07:14Z) ----------
 // Une migration (ou son inverse) dont le NOM contient « lohn » est une migration de paie. Son TEXTE n'est jamais lu, affiché ni
