@@ -77,24 +77,25 @@ export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen 
     const q = app._q || null, daten = q ? q.leitstand || null : null, heute = app._heute || "";
     const zeitraum = app.zeit && app.zeit.jetzt === false ? app.zeit.wert || null : null;   // le Zeitregler de la ville : la même semaine
     // ce qui manque encore : jamais un chiffre calculé sans son entrée
-    const da = tor(), ws = welt(), jt = jetzt().getTime(); if (Z.seit == null) Z.seit = jt;
+    const da = tor(), jt = jetzt().getTime(); if (Z.seit == null) Z.seit = jt;
     const f = file(), fehlt = [...(q ? [] : ["Wochenplan"]), ...(da ? [] : ["Bestätigungen"]), ...(f.faelle ? [] : ["Offene Fälle"])];
     if (!fehlt.length) Z.seit = jt;   // une entrée perdue plus tard a de nouveau son délai
     const wirdGelesen = jt - Z.seit < WARTEN_MS ? fehlt : [];
     if (wirdGelesen.length && !Z.uhr) Z.uhr = spaeter(() => { Z.uhr = null; if (app._stunde === Z && Z.wert && Z.melden()) malen(app); }, WARTEN_MS - (jt - Z.seit) + 50);
     if (!da && torLaden && daten && !Z.torGeholt) { Z.torGeholt = true; const w = (daten.weeks || []).find((x) => x && x.tag); Promise.resolve(torLaden(w ? w.tag : null)).then(() => { if (app._stunde === Z && Z.wert && Z.melden()) malen(app); }, () => {}); }
-    const a = `${abdruck(f.faelle)}\n${JSON.stringify([f.regelStand || null, da, wirdGelesen, ws])}`, j = jetzt();
+    const a = `${abdruck(f.faelle)}\n${JSON.stringify([f.regelStand || null, da, wirdGelesen, welt()])}`, j = jetzt();
     if (daten && versand && Z.versandFuer !== daten) versandHolen(daten);
     if (Z.wert && !Z.alt && Z.daten === daten && Z.file === a && Z.heute === heute && Z.zeitraum === zeitraum && j.getTime() - Z.t < ALTER_MS) return Z.wert;
     let w; try { w = bauen({ daten, faelle: f.faelle, faelleAm: f.am, regelStand: f.regelStand, bestaetigungen: da, wirdGelesen, heute, jetzt: j, zeitraum, ...(Z.versand || {}) }); zieleAnhaengen(w, { profil: app._profil, daten, faelle: f.faelle, heute, jetzt: j }); } catch (e) { console.error(e); w = bauen({ daten: null }); }
     // les réponses ont changé entre deux lectures du plan : la carte déjà peinte montrerait l'ancien nombre à côté du nouveau
-    if (Z.wert && Z.daten === daten && (Z.tor !== da || Z.weltStand !== ws) && !Z.torMalt) { Z.torMalt = true; Promise.resolve().then(() => { Z.torMalt = false; if (app._stunde !== Z) return; for (const h of [...Z.hoerer]) { try { h(Z.wert); } catch (e) { console.error(e); } } malen(app); }); }
-    Object.assign(Z, { alt: false, wert: w, daten, tor: da, weltStand: ws, file: a, heute, zeitraum, t: j.getTime() });
+    const bild = JSON.stringify([da, welt()]);
+    if (Z.wert && Z.daten === daten && Z.torBild !== bild && !Z.meldet && !Z.torMalt) { Z.torMalt = true; Promise.resolve().then(() => { Z.torMalt = false; if (app._stunde !== Z) return; for (const h of [...Z.hoerer]) { try { h(Z.wert); } catch (e) { console.error(e); } } malen(app); }); }
+    Object.assign(Z, { alt: false, wert: w, daten, torBild: bild, file: a, heute, zeitraum, t: j.getTime() });
     return w;
   };
   Object.defineProperty(app, "stunde", { configurable: true, enumerable: true, get: holen });
   Z.melden = () => {
-    const vorher = Z.wert, w = holen();
+    const vorher = Z.wert; let w; Z.meldet = true; try { w = holen(); } finally { Z.meldet = false; }
     if (w === vorher) return false;
     for (const f of [...Z.hoerer]) { try { f(w); } catch (e) { console.error(e); } }
     return true;
