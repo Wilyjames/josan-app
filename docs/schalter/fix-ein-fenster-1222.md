@@ -24,7 +24,7 @@ La même semaine donnait trois « Beauftragt » : 82,5 Std. au Planspiel (jusqu'
 | Leitstand, Lage | `leitstand/ausnahmen.js`, `leitstand/kette.js`, `leitstandPremium/lageErgebnis.js`, `v2/ansicht/lagekopf/modell.js` |
 | Planspiel (état commun) | `planspiel1215/host/plan1222/stunde/stand.js` (ville : par le Leitstand) |
 | Zwilling-Steuerung | `kettePremium/wahrheit.js`, `conceptReste/KetteReste.jsx`, `etape7/KettenZiele.jsx` |
-| Tagesübersicht | `verhalten/AppZwilling.jsx`, `verhalten/leitungZwilling.js` |
+| Tagesübersicht | `verhalten/LeitungZwilling.jsx`, `verhalten/leitungZwilling.js` |
 | Mein Zwilling (objectifs) | `leitstand/ProfilZieleVoll.jsx` |
 | Josan (réponses) | `lib/assistent/wissen/gruppe-zwilling.js`, `gruppe-zwilling-kette.js`, `szenario.js` |
 
