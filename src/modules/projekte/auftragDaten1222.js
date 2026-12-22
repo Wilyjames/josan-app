@@ -20,7 +20,7 @@ export function auftragDatenAn(an = schalterAn) {
 
 /** Les quatre natures du concept, dans son ordre, avec les mots de v2/modell/auftrag.js (AUFTRAGSART_TEXT). */
 export const AUFTRAGSARTEN = Object.freeze([
-  Object.freeze({ key: "fest", text: "feste Bestellung", hilfe: "Vom Kunden fest bestellt: wird geschützt." }),
+  Object.freeze({ key: "fest", text: "feste Bestellung", hilfe: "Vom Kunden fest bestellt." }),
   Object.freeze({ key: "rahmen", text: "Vertragsrahmen", hilfe: "Im Vertrag vorgesehen, aber noch nicht abgerufen." }),
   Object.freeze({ key: "angefragt", text: "angefragt", hilfe: "Vom Kunden angefragt, noch nicht bestellt." }),
   Object.freeze({ key: "hypothese", text: "Hypothese", hilfe: "Kaufmännische Annahme, noch keine Anfrage." }),

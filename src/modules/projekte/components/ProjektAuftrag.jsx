@@ -47,7 +47,7 @@ export default function ProjektAuftrag({ projekt, darf = false, lesen = auftragL
           : !stand.ok ? <p className="pa2-hinweis" data-auftrag-stand="nicht-gelesen">{tt("Art des Auftrags und Vertragspriorität: nicht gelesen")}</p>
           : (
             <>
-              <p className="pa2-hinweis">{tt("Was der Kunde zugesagt hat: so unterscheidet der Zwilling, was geschützt wird und was noch zu prüfen ist.")}</p>
+              <p className="pa2-hinweis">{tt("Was der Kunde bestellt hat und wie wichtig der Vertrag ist. Die Lage zeigt die Art je Einsatz; ohne Eintrag: nicht hinterlegt.")}</p>
               <div style={{ margin: ".6rem 0 .35rem" }}><span className="lbl">{tt("Art des Auftrags")}</span> <b data-auftrag-art={w.art || ""}>{tt(w.artText)}</b></div>
               {darf && (
                 <div className="no-print" role="group" aria-label={tt("Art des Auftrags")} style={{ display: "flex", flexWrap: "wrap", gap: ".4rem" }}>
