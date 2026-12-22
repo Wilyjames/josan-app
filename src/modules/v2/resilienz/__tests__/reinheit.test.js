@@ -40,7 +40,11 @@ describe("clé AUS = app identique", () => {
       }
     };
     lauf(src);
-    expect(treffer).toEqual([]);
+    // 22.12 (réunion de h94) : LISTE EXACTE — trois fichiers de la ville lisent le dernier moment utile (letzterMoment.js, pur), clés AUS (non chargés) :
+    // ville-entscheidungen (planspiel:ville_entscheidungen_1222), ville-fristen (planspiel:ville_fristen_1222)
+    const VILLE = ["ville-entscheidungen/auftrag.js", "ville-entscheidungen/lage.js", "ville-fristen/optionen.js"].map((n) => join(src, "modules/planspiel1215/host/plan1222", n));
+    expect(treffer.sort()).toEqual(VILLE);
+    for (const f of VILLE) expect([...readFileSync(f, "utf8").matchAll(/from\s*["'][^"']*v2\/resilienz\/([^"']+)["']/g)].map((m) => m[1]), f).toEqual(["letzterMoment.js"]);
   });
   it("aucun .jsx dans le lot (aucune UI)", () => {
     const alle = [];

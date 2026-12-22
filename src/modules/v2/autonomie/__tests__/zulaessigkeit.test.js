@@ -188,7 +188,10 @@ describe("R33 · module désactivé / clés indisponibles : aucun nouveau geste,
     // importe le lot n'est pas un écran (ex. src/__tests__/c2-vsk-reste-1219/r59-stufen-echt-1219.test.jsx, I163g).
     const istBanc = (f) => /(^|\/)__tests__\//.test(f) || /\.test\.[jm]?jsx?$/.test(f);
     const importeure = alle(SRC).filter((f) => !f.startsWith(V2) && /v2\/autonomie/.test(readFileSync(f, "utf8")));
-    expect(importeure.filter((f) => !istBanc(f))).toEqual([]);
+    // 22.12 (K7, planspiel:ville_autopilot_1222, AUS : non chargé) : deux fichiers de la ville lisent la seule table BEREICH (constante) — LISTE EXACTE
+    const VILLE = ["schalter.js", "spuren.js"].map((n) => resolve(SRC, "modules/planspiel1215/host/plan1222/ville-autopilot", n));
+    expect(importeure.filter((f) => !istBanc(f)).sort()).toEqual(VILLE);
+    for (const f of VILLE) expect([...readFileSync(f, "utf8").matchAll(/^import .*v2\/autonomie.*$/gm)].map((m) => m[0]), f).toEqual(['import { BEREICH } from "../../../../v2/autonomie/zulaessigkeit.js";']);
     // contre-épreuve : le parcours voit bien les importeurs (le banc r59 en est un), et le tri ne retire QUE des bancs
     expect(importeure.some((f) => f.endsWith("src/__tests__/c2-vsk-reste-1219/r59-stufen-echt-1219.test.jsx"))).toBe(true);
     expect(["src/lib/x.js", "src/modules/v2/ansicht/X.jsx"].filter(istBanc)).toEqual([]);

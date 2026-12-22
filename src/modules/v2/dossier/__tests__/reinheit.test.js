@@ -29,6 +29,14 @@ describe("Pureté des moteurs (CONTRAT §1)", () => {
       return statSync(p).isDirectory() ? alle(p) : /\.(jsx?|mjs)$/.test(n) ? [p] : [];
     });
     const treffer = alle(SRC).filter((p) => /v2\/dossier/.test(readFileSync(p, "utf8")));
-    expect(treffer).toEqual([]);
+    // 22.12 (réunion de h94) : LISTE EXACTE des lecteurs du Planspiel, chacun derrière sa clé AUS (non chargé), avec les seuls noms importés
+    const LESER = {
+      "modules/planspiel1215/host/plan1222/ville-chiffres/distinkt.js": ["expositionZusammenfassung"],   // K9, planspiel:ville_chiffres_1222
+      "modules/planspiel1215/host/plan1222/ville-chiffres/warum.js": ["beziehung"],
+      "modules/planspiel1215/host/plan1222/ville-passation/lesen.js": ["dossierLesen"],   // K5, planspiel:ville_passation_1222 : une lecture
+      "modules/planspiel1215/lesen/innen/modell1222/domaenen/_belegeW2.js": ["belegStand"],   // INNEN-W2, planspiel:innen_modell_1222
+    };
+    const namen = (p) => [...readFileSync(p, "utf8").matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*v2\/dossier\/[^"']*["']/g)].flatMap((m) => m[1].split(",").map((x) => x.trim()));
+    expect(Object.fromEntries(treffer.map((p) => [p.slice(SRC.length), namen(p)]))).toEqual(LESER);
   });
 });

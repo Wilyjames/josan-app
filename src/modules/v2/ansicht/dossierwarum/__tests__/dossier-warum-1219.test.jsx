@@ -9,6 +9,7 @@
 //    pas de <select> ; aucune paie importée par le lot.
 // ============================================================
 import fs from "node:fs";
+import { ohneBandPlan, HAND_APP } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";
 import { PARCOURS_KOMPLEMENTE } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -162,18 +163,27 @@ describe("④ gardes", () => {
     expect(dateien.some((f) => f.endsWith("/App.jsx")) && dateien.includes("src/styles.js")).toBe(true);   // App.jsx (src/legacy/) et styles.js bien couverts
     // 22.12 (C2-PLAN-QUELLEN heute, 77c49ca8f81, fix:planspiel_stand_heute_1222 ; AUS : heuteLaden rend null, rien n'est posé) : LISTE FERMÉE
     // des compléments de PlanspielTor.jsx — 3 lignes complétées, 0 ajoutée ; tout autre écart reste rouge.
-    const TOR_HEUTE = [['import { heuteLaden } from "./plan1222/heute/platz.js"; ', ""], [", heuteLaden(datenLaden)]).then(([gen, alt, heute]) => {", "]).then(([gen, alt]) => {"],
+    const TOR_HEUTE = [[", heuteLaden(datenLaden)]).then(([gen, alt, heute]) => {", "]).then(([gen, alt]) => {"],
+      ['import { neuMalen } from "./neuMalen.js"; import { planZielDa } from "./plan1222/profile/planZiel.js"; import { heuteLaden } from "./plan1222/heute/platz.js"; ', 'import { heuteLaden } from "./plan1222/heute/platz.js"; import { neuMalen } from "./neuMalen.js"; '],   // PLAN T11 « Im Planspiel zeigen » (planspiel:plan_konzept_1222 ; AUS : planZielDa faux)
+      ["useState(() => (planZielDa() ? \"planspiel\" : \"zwilling\"));   // PLAN 22.12 : « Im Planspiel zeigen » d'un écran ; AUS : toujours « zwilling »", 'useState("zwilling");'],
       [" if (heute && !app.heute) app.heute = heute;   // PLAN 1222 (fix:planspiel_stand_heute_1222 ; AUS : null, rien)", ""]];
     // 22.12 (C2-PLAN-1222) : plan1222/profile/MeinZwilling.jsx est un fichier NEUF qui porte par hasard un nom épinglé. Il n'existe pas au point
     // de départ (vérifié ici) : il n'a pas de « code d'avant » à garder. Le vrai MeinZwilling.jsx reste épinglé.
     const NEU = "src/modules/planspiel1215/host/plan1222/profile/MeinZwilling.jsx";
-    const start = execFileSync("git", ["merge-base", "HEAD", ESSAI_REF], { cwd: WURZEL, encoding: "utf8" }).trim();
+    // (réunion de h94) l'essai a avancé jusqu'à h93, qui le porte déjà : « neuf » se prouve au commit qui l'a créé, pas au point de départ
+    const geburt = execFileSync("git", ["log", "--diff-filter=A", "--format=%H", "--", NEU], { cwd: WURZEL, encoding: "utf8" }).trim().split("\n").pop();
+    const start = execFileSync("git", ["rev-parse", `${geburt}^`], { cwd: WURZEL, encoding: "utf8" }).trim();
     expect(execFileSync("git", ["ls-tree", "--name-only", start, "--", NEU], { cwd: WURZEL, encoding: "utf8" }).trim()).toBe("");
     expect(dateien.filter((f) => f !== NEU && f.endsWith("/MeinZwilling.jsx")).length).toBeGreaterThanOrEqual(1);
-    for (const f of dateien.filter((x) => x !== NEU)) {
+    // ZwillingModulBand.jsx (PLAN T11, « Im Planspiel zeigen », planspiel:plan_konzept_1222 AUS) porte un bloc de plusieurs lignes : comparé EN ENTIER,
+    // aujourd'hui sans les compléments nommés (BAND_PLAN, mot pour mot) = le fichier du point de départ commun, à l'octet
+    const BAND = "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", gemeinsam = execFileSync("git", ["merge-base", "HEAD", ESSAI_REF], { cwd: WURZEL, encoding: "utf8" }).trim();
+    expect(dateien).toContain(BAND);
+    expect(ohneBandPlan(lies(BAND), BAND) === ohneBandPlan(execFileSync("git", ["show", `${gemeinsam}:${BAND}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 }), BAND)).toBe(true);
+    for (const f of dateien.filter((x) => x !== NEU && x !== BAND)) {
       const d = essaiDiff(WURZEL, f);
       expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
-      expect(diffFremd(d, f === "src/modules/planspiel1215/host/PlanspielTor.jsx" ? TOR_HEUTE : [...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
+      expect(diffFremd(d, f === "src/modules/planspiel1215/host/PlanspielTor.jsx" ? TOR_HEUTE : [...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || []), ...(f === "src/legacy/App.jsx" ? [[HAND_APP.imp, ""], [`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`, "<MeinZwilling/>"]] : [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
     }
     expect(diffFremd("+// neu\n", [])).toEqual(["+ // neu"]);   // contre-épreuve : la moindre ligne rend ROUGE
   });

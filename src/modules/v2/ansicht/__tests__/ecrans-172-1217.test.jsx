@@ -11,7 +11,7 @@
 // ============================================================
 import { ohneReiterEmoji } from "../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // les compléments nommés d'App.jsx
 import fs from "node:fs";
-import { vorParcours } from "../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
+import { vorParcours } from "../../../../__tests__/c2-parcours-1222/_komplemente.js"; import { ohneReiterEmoji } from "../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach, vi } from "vitest";

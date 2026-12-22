@@ -15,6 +15,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { schalterLeserSetzen } from "../schalterKarte.js";
 import { tt, ttSatz } from "../../i18n.js";
+import { vorParcours } from "../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses compléments nommés
 import { ohneReiterEmoji } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";
 import { TITEL_V2, TITEL_NORMAL, TITEL_V2_MA, TITEL_NORMAL_MA, normalTitel, titelMaCss, _titelNormalZuruecksetzen, _titelNormalMaZuruecksetzen } from "../titelV2_1222.js";
 
