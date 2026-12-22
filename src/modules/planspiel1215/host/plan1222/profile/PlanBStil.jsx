@@ -22,6 +22,7 @@ const CSS = `
 .p22b .psd-zeile:not(:has(>.psd-zeichen)){grid-template-columns:minmax(0,1fr) auto}
 .p22b .psd-zeile:not(:has(>.psd-zeichen))>.psd-zeile-text{grid-column:1}
 .p22b .psd-zeile:not(:has(>.psd-zeichen))>.psd-zeile-wert{grid-column:2;text-align:end}
+@container (max-width:30rem){.p22b button.psd-zeile[data-modul-zeile]>.psd-zeile-wert{white-space:normal;max-width:9rem;overflow-wrap:break-word}}
 .p22b .p22b-last .psd-zeile{grid-template-columns:minmax(0,1fr) 3.5rem}
 .p22b-last .psd-zeile:disabled{cursor:default;opacity:1}
 .p22b-balken{display:flex;height:.375rem;margin-top:var(--psd-a1);border-radius:var(--psd-r-klein);background:var(--psd-druck);overflow:hidden}
