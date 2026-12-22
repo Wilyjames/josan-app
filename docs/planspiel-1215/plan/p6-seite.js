@@ -369,8 +369,9 @@
     PL.innenStart = (domaene, auswahl) => (domaene === "quartiere" ? quartiereAuf(auswahl) : domaene === "zentrale" ? quartiereAuf(null, "zentrale") : false);
     const neuZeichnenSeite = K.neuZeichnen;   // les lectures arrivent après la ville : le bouton suit chaque repeinture
     if (typeof neuZeichnenSeite === "function") K.neuZeichnen = (...x) => { const r = neuZeichnenSeite(...x); try { quartiereKnopf(); } catch (e) { /* ville pas prête */ } return r; };
-    K.an("klick", (id, e) => { if (innenAuf(id)) return; oeffne(id, null, { vonKarte: true }); if (e && e.type === "keydown") requestAnimationFrame(() => { const z = seite.hidden ? null : seite.querySelector(".pl-blatt .pl-zu"); if (z) z.focus(); }); });   // O12 : au clavier, la fiche ouverte reçoit le focus (sinon 59 bâtiments avant elle)
-    K.an("haus", (z) => { if (z.id && innenAuf(z.id)) return; if (z.id) oeffne(z.id, null, { vonKarte: true }); else oeffneZeile(z.zeile, true); });
+    const aufKarte = (id) => !!(PL.fragen && PL.fragen.hat(id));   // KARTE ANTWORTET 22.12 (planspiel:karte_fuenf_fragen_1222) : la fiche et la carte d'abord, l'intérieur par « Innen ansehen » (AUS : faux)
+    K.an("klick", (id, e) => { if (!aufKarte(id) && innenAuf(id)) return; oeffne(id, null, { vonKarte: true }); if (e && e.type === "keydown") requestAnimationFrame(() => { const z = seite.hidden ? null : seite.querySelector(".pl-blatt .pl-zu"); if (z) z.focus(); }); });   // O12 : au clavier, la fiche ouverte reçoit le focus (sinon 59 bâtiments avant elle)
+    K.an("haus", (z) => { if (z.id && !aufKarte(z.id) && innenAuf(z.id)) return; if (z.id) oeffne(z.id, null, { vonKarte: true }); else oeffneZeile(z.zeile, true); });
     K.an("hinein", (id) => { innenAuf(id); });   // INTÉRIEURS 1218 : zoomer au-delà du maximum sur un élément ouvre son univers (AUS : rien)
     K.an("leer", () => { if (S.aktiv()) return; if (offenKarte()) B.schliessen(); });
     document.addEventListener("keydown", (e) => {
