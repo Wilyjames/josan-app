@@ -11,8 +11,9 @@ import { setGlobalDemo, istGlobalDemo, sGet, sGetViele, DEMO } from "../storage.
 import { stammdatenLesen } from "../lohnsaetze.js";
 import { LOHN_KONFIG_KEY, LOHN_KONDITIONEN_KEY } from "../../modules/lohn/repository.js";
 import { mitLokalerAnzeige } from "../ui-schrift.js";
+import { akteurErwarten } from "../verlauf.js";
 import { supabase } from "../../supabase.js";
-import { welleOeffnen, welleAblegen, welleGesetzt, welleVerwerfen, lageZuerstAn } from "./uebergabe.js";
+import { welleOeffnen, welleAblegen, welleGesetzt, welleVerwerfen, lageZuerstAn, _welleJetzt } from "./uebergabe.js";
 
 let gestartet = null;
 
@@ -20,13 +21,16 @@ let gestartet = null;
 export function ersteWelleStarten({ konto, an = lageZuerstAn() } = {}) {
   if (!an || DEMO || !konto) return null;
   if (gestartet === konto) return null;
-  if (!welleOeffnen(konto, { an })) return null;   // App a déjà commencé à lire : rien en double
+  const meine = welleOeffnen(konto, { an });
+  if (!meine) return null;   // App a déjà commencé à lire : rien en double
   gestartet = konto;
+  akteurErwarten();   // comme App.jsx, AVANT toute lecture (W3f) : sans elle, les fiches partiraient sans rôle → 403
   // App.jsx : planungBackendBereit().catch(()=>null);const idxVorab=flaggeUndIndex({flagge:globalDemoStatus,setzen:…,index:()=>planungRepository.listWeeks(),weltJetzt:istGlobalDemo});
   welleAblegen("bereit", planungBackendBereit());
   const idx = welleAblegen("idx", flaggeUndIndex({ flagge: globalDemoStatus, setzen: (an2) => { setGlobalDemo(an2); welleGesetzt("idx", an2); }, index: () => planungRepository.listWeeks(), weltJetzt: istGlobalDemo }));
   // App.jsx : const fenster=wochenFenster(idx||[]);const vorab=bootVorab({sd,mig,lohn,ui,zust}); … wochenLesen(fenster.sofort)
   idx.then((liste) => {
+    if (_welleJetzt() !== meine) return;   // déconnexion entre-temps : une vague morte ne lit plus rien
     const fenster = wochenFenster(liste || []);
     const vorab = bootVorab({
       sd: () => stammdatenLesen(),
