@@ -8,10 +8,10 @@ import { DROLE_LABEL } from "../../lib/roles.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import { baustellenRechteLesen, baustellenRechteSetzen, baustellenNamenLaden, namenZusammen, standSatz } from "./baustellenJeKonto.js";
 
-const kontoLabel = (k) => `${k.email || k.id}${k.drole ? " · " + (DROLE_LABEL[k.drole] || k.drole) : ""}${k.aktiv === false ? " (deaktiviert)" : ""}`;
+const kontoLabel = (k, wort) => `${wort(k.email || k.id)}${k.drole ? " · " + (DROLE_LABEL[k.drole] || k.drole) : ""}${k.aktiv === false ? " (deaktiviert)" : ""}`;
 
 // `start` : vorbelegt (Bank ohne DOM) { konten, rechte, namen, wahl, ich }
-export default function BaustellenJeKonto({ supabase, toast = () => {}, tt = (s) => s, darf = true, start = null, namenLaden = baustellenNamenLaden }) {
+export default function BaustellenJeKonto({ supabase, toast = () => {}, tt = (s) => s, darf = true, start = null, namenLaden = baustellenNamenLaden, wort = (s) => s }) {
   const [konten, setKonten] = useState(start ? start.konten : null);
   const [rechte, setRechte] = useState(start ? start.rechte : null);
   const [namen, setNamen] = useState(start ? start.namen : undefined);   // undefined = lädt ; null = nicht gelesen
@@ -61,7 +61,7 @@ export default function BaustellenJeKonto({ supabase, toast = () => {}, tt = (s)
     imFlug.current = true; setLaeuft(true);
     try {
       await baustellenRechteSetzen(supabase, person.id, liste);
-      toast(`${person.email || person.id}: ${tt(standSatz(liste))}`);
+      toast(`${wort(person.email || person.id)}: ${tt(standSatz(liste))}`);
       setEntwurf(null);
       await rechteLesen();
     } catch (e) { toast(tt((e && e.message) || "Nicht gespeichert."), "err"); }
@@ -75,12 +75,12 @@ export default function BaustellenJeKonto({ supabase, toast = () => {}, tt = (s)
       <div className="sec-sub">{tt("Jede Person sieht alle Baustellen, bis hier etwas anderes gespeichert wird. Eine verborgene Baustelle erscheint nur als „nicht verfügbar“. Das gilt für die Lage, den Digitalen Zwilling, das Planspiel und die Antworten von Josan. Wochenplan und Tagesplan bleiben, wie sie sind, auch die Kachel „Heute im Einsatz“.")}</div>
       {fehler && <div className="hint" role="alert" data-anker="rechte.baustellen.fehler">{tt(fehler)}</div>}
       {rechte && <div className="muted" data-anker="rechte.baustellen.uebersicht">{eingeschraenkt.length
-        ? `${tt("Eingeschränkt")}: ${eingeschraenkt.map((k) => `${k.email || k.id} (${rechte.jeKonto.get(String(k.id)).length})`).join(", ")}`
+        ? `${tt("Eingeschränkt")}: ${eingeschraenkt.map((k) => `${wort(k.email || k.id)} (${rechte.jeKonto.get(String(k.id)).length})`).join(", ")}`
         : tt("Zurzeit ist niemand eingeschränkt.")}</div>}
       <label className="lbl" style={{ margin: 0 }}>{tt("Person")}{" "}
         <JosanWahl className="inp" data-anker="rechte.baustellen.person" value={wahl} onChange={(ev) => waehlen(ev.target.value)}>
           <option value="">{konten === null ? tt("Lädt …") : tt("— Person wählen —")}</option>
-          {(konten || []).map((k) => <option key={k.id} value={k.id}>{kontoLabel(k)}</option>)}
+          {(konten || []).map((k) => <option key={k.id} value={k.id}>{kontoLabel(k, wort)}</option>)}
         </JosanWahl></label>
       {person && rechte && <div role="status" data-anker="rechte.baustellen.stand"><b>{tt(standSatz(leitung ? null : gespeichert))}</b>{entwurf ? ` ${tt("Änderung noch nicht gespeichert.")}` : ""}</div>}
       {person && leitung && <div className="hint" role="note" data-anker="rechte.baustellen.leitung">{tt("Dieses Konto gehört zur Leitung und sieht immer alle Baustellen.")}</div>}
