@@ -78,7 +78,7 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   // qui n'est que dans le plan garde sa place ; il n'est proposé nulle part ailleurs
   if (alt.fremd.length) stoerungK = { ...stoerungK, ohnePersonen: [...stoerungK.ohnePersonen, ...alt.fremd.flatMap((id) => ohneEigene(id, { von: 0, bis: 9e12 }, A.welt.personal.zuteilungen))] };
   const K = besteKombination(A.welt, stoerungK, { jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null, anzahl: opt.anzahl || 3, umfang: opt.umfang === "alle" ? "alle" : neuOffen, beweglich: opt.beweglich || [],
-    wege: E.wege || null, gruppen: E.gruppen || [], huellen: E.huellen || null, fuehrerscheine: scheinVon(stand1, berlinMinuten(alt.bis, "23:59")), ...(opt.grenzeKnoten ? { grenzeKnoten: opt.grenzeKnoten } : {}) });
+    wege: E.wege || null, gruppen: liste(E.gruppen).map((g) => ({ ...g, mitfahrerIds: liste(g.mitfahrerIds).filter((id) => !verloren.some((z) => String(z.ressourceId) === String(id) && liste(g.engagementIds).includes(z.engagementId))) })), huellen: E.huellen || null, fuehrerscheine: scheinVon(stand1, berlinMinuten(alt.bis, "23:59")), ...(opt.grenzeKnoten ? { grenzeKnoten: opt.grenzeKnoten } : {}) });
   /** Les coupures que le juge ne voit pas seul. `gerettet` : les Schichten qu'une option a réglées. */
   const zuschnitt = (S, { gerettet = new Set(), nachgearbeitet = false } = {}) => {
     for (const b of K.betroffen) {
@@ -121,7 +121,7 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   const lageDanach = lageVon(nach);
 
   // ---- ⑤ les options, rejouées ----------------------------------------------------------------------------------
-  const kontext = { stand: stand0, namen: alt.namen, verloren, abwesend: new Set(wirksam.filter((e) => [EREIGNIS.krank, EREIGNIS.unfall, EREIGNIS.ausfall].includes(e.art)).map((e) => String(gut.find((x) => x.id === e.id).personId))) };
+  const kontext = { stand: stand0, namen: alt.namen, verloren, gruppen: E.gruppen, ln: E.ln, abwesend: new Set(wirksam.filter((e) => [EREIGNIS.krank, EREIGNIS.unfall, EREIGNIS.ausfall].includes(e.art)).map((e) => String(gut.find((x) => x.id === e.id).personId))) };
   const nachB = A.haengt.length ? nacharbeit(A.haengt, { stand: E.stand }) : null;
   const optionBauen = (o, rang) => {
     const welt = o ? fahrerSetzen(optionAnwenden(A.welt, stoerungK, o, { fuehrerschein: scheinVon(stand1, berlinMinuten(alt.bis, "23:59")) }), stand1) : weltDanach;
@@ -138,15 +138,15 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
     return { id: `option-${rang}`, rang, titel: o ? [optionTitel(o), nachB ? "Nacharbeiten" : ""].filter(Boolean).join(", ") : "Nacharbeiten",
       satz: gerettet > 0 ? `${stundenText(gerettet)} gerettet, davon ${stundenText(sicher)} sicher und ${stundenText(gerettet - sicher)} noch zu bestätigen.` : "Rettet keine Stunde.",
       minutenGerettet: gerettet, minutenSicher: sicher, minutenOffen: lage.minutenOffen, woche: danach.map(wocheZeile), stunden: { gerettet: stundenText(gerettet), sicher: stundenText(sicher), offen: stundenText(lage.minutenOffen) }, lage,
-      effekte: effekteNetto(t.effekte, o, nach, danach, E.huellen), schritte: t.schritte, aktionen: t.aktionen.map((a, i) => ({ ...a, id: `a${i + 1}` })), handarbeit: t.handarbeit, _o: o, warum: o ? [] : ["Ohne diese Nacharbeit bleiben die Stunden offen."] };
+      effekte: effekteNetto(t.effekte, o, nach, danach, E.huellen), schritte: t.schritte, aktionen: t.aktionen.map((a, i) => ({ ...a, id: `a${i + 1}` })), handarbeit: t.handarbeit, mengen: { bettNaechte: bettNaechte(o), bis: alt.bis }, _o: o, _k: [...new Set([...danach.filter((s) => wahl.has(s.id)).flatMap((s) => s.klaeren || []), ...t.schritte.flatMap((x) => x.zuBestaetigen)].filter(Boolean))], warum: o ? [] : ["Ohne diese Nacharbeit bleiben die Stunden offen."] };
   };
   const roh = K.optionen.length ? K.optionen.map((o, i) => optionBauen(o, i + 1)) : nachB ? [optionBauen(null, 1)] : [];
   const optionen = roh.filter((o) => o.minutenGerettet > 0).map((o, i) => ({ ...o, rang: i + 1, id: `option-${i + 1}` }));
     // le pourquoi : les heures d'ici (sans Pause), puis le critère qui a séparé deux options quand ce n'est pas une affaire d'heures
   optionen.forEach((o, i) => {
-    const x = o._o, b = optionen[i === 0 ? 1 : 0]; delete o._o; if (!x) return;
+    const x = o._o, b = optionen[i === 0 ? 1 : 0], k = o._k; delete o._o; delete o._k; if (!x) return;
     o.warum = [`${stundenText(o.minutenGerettet)} werden frei${o.minutenOffen ? `; ${stundenText(o.minutenOffen)} bleiben offen` : ""}.`];
-    if (o.minutenGerettet > o.minutenSicher) o.warum.push(`Davon ${stundenText(o.minutenGerettet - o.minutenSicher)} erst nach Bestätigung.`);
+    if (o.minutenGerettet > o.minutenSicher) o.warum.push(`Davon ${stundenText(o.minutenGerettet - o.minutenSicher)} erst nach Bestätigung${k.length ? `: ${k.slice(0, 3).join("; ")}` : ""}.`);
     if (!b) return;
     const wer = i === 0 ? "Option 2" : "Option 1", m = o.minutenGerettet - b.minutenGerettet, s = o.minutenSicher - b.minutenSicher;
     if (m) o.warum.push(`Gegen ${wer}: ${stundenText(Math.abs(m))} ${m > 0 ? "mehr" : "weniger"} gerettet.`);
@@ -166,6 +166,8 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   };
 }
 
+/** Les nuits pour lesquelles un lit est à trouver : une personne et une nuit ne comptent qu'une fois, même pour deux Schichten. */
+const bettNaechte = (o) => new Set((o ? o.wahl : []).filter((x) => x.zustand !== "nicht_moeglich").flatMap((x) => x.besetzung.filter((b) => !b.zweitfunktion && b.unterkunft && b.unterkunft.art === "suchen").flatMap((b) => liste(b.unterkunft.naechte).map((n) => `${b.personId}|${n}`)))).size;
 /** Les effets qui portent des heures, recomptés sans la Pause (OPTIMUM compte la durée de la Schicht). */
 function effekteNetto(effekte, o, nach, danach, huellen) {
   if (!o) return effekte;
@@ -198,6 +200,7 @@ function ohneOption(K, summe, schichten, weg) {
   return { text: K.suche.vollstaendig ? "Mit den heutigen Personen und Fahrzeugen ist keine Schicht zu retten." : "Suche unterbrochen: bisher keine Lösung gefunden.", gruende };
 }
 
+export { optionKosten, naechteKosten, kostenVon, mehrkosten, neuEntscheiden, centAus, euro } from "./kosten.js";
 /** Plusieurs résultats côte à côte : l'état après l'événement, et la meilleure option de chacun. */
 export const vergleichen = (ergebnisse) => liste(ergebnisse).map((r, index) => {
   const b = r && r.optionen && r.optionen[0];

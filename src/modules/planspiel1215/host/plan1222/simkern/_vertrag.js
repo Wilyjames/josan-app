@@ -14,6 +14,9 @@
 //    wege     [{ personId, baustelle, minuten, km?, quelle }] lus par l'appelant ; absents = « nicht gelesen », jamais 0.
 //    gruppen  Fahrgemeinschaften, huellen = { [baustelle]: { restMinuten, quelle } } : voir optimum/_vertrag.js.
 //    ln       [{ id, baustelle, schichtIds: [engagementId], stand }] les Leistungsnachweise lus ; null = nicht gelesen.
+//             lnAusApp(lnState) (eingang.js) les rend depuis state:ln. Déposé pour l'équipe d'avant : l'option le dit dans `handarbeit`.
+//    Une option emmène aussi le trajet : gruppen[].gemeinschaftId (posé par eingang.js) décide du geste (fahrt.fahrer, ou aussteigen / mitfahren).
+//             L'écran montre `handarbeit` AUSSI quand tout est vert (nachOption → vonHand) : la main ne fait pas tout.
 //
 //    katalog  lesen/ablaeufeKatalog1217.gen.json tel que l'app l'a chargé : les ~700 Abläufe deviennent jouables. Absent : les 53 seulement.
 //    HEURES : partout SANS la Pause (lib/pauseRegel.js), comme la chaîne de la semaine : une Schicht de 8 Std. = 7,5 Std. par personne.
@@ -49,7 +52,7 @@
 //                   { id, rang, titel, satz, minutenGerettet, minutenSicher, minutenOffen, stunden { gerettet, sicher, offen } (textes),
 //                     lage: LAGE (REJOUÉE dans gesamtPruefen), effekte: [{ art, text, minuten|null, profil }],
 //                     schritte: [{ schichtId, text, personId?, fahrzeugId?, hausId?, zuBestaetigen: [texte] }],
-//                     aktionen: [AKTION], handarbeit: [{ text, profil }], warum: [texte] }
+//                     aktionen: [AKTION], handarbeit: [{ text, profil }], warum: [texte], mengen: { bettNaechte, bis } }
 //                   AKTION = exactement celle de hand/_vertrag.js { id, art, objekt, werte, basis } : ce qui est joué EST ce qui s'exécute.
 //                   handarbeit : ce que l'app ne sait pas exécuter ; dit, jamais caché. Une Schicht confirmée ne bouge jamais, sauf opt.beweglich.
 //    ohneOption     { text, gruende: [texte] } | null                       quand rien ne sauve, et pourquoi
@@ -60,6 +63,8 @@
 //    suche          { vollstaendig, knoten }                                false = « Suche unterbrochen », jamais « unmöglich »
 //  }
 //  Personnes : AUCUN nom dans un texte ; `personId` seulement, l'écran applique sa règle des noms. (Les aktionen portent le nom que la main exige.)
+//  PRIX (kosten.js) : optionKosten(option, { bettJeNacht?, weitere?: [{ text, betrag }], grenze? }) → { posten, summeCt, vollstaendig, offen, ueberGrenzeCt, satz } ; mehrkosten(a, b), neuEntscheiden.
+//             L'écran demande les prix à la personne (« Bett je Nacht », lignes libres, « Meine Grenze ») et dit « deine Annahme ». Absent = « mindestens », jamais 0.
 //  Lohn : visible comme profil touché, jamais un calcul ni un montant.
 //  DROITS : ce moteur calcule sur tout ce que `stand` contient et ne filtre RIEN. L'écran applique le filtre de la V2 (anschluss/sicht.js :
 //  sans droit « plan » rien n'est calculé, une Baustelle ou une source cachée n'est pas montrée), comme Lage et Wochenplan.
