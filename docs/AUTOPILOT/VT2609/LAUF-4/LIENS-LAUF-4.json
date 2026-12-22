@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-12-21T23:53:19.326Z",
+  "erzeugtAm": "2026-12-22T01:29:37.679Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -60057,7 +60057,7 @@
     {"modul":"planspiel1215","fonction":"lesbarStammLesen","datei":"src/modules/planspiel1215/host/einstellen/lesbar1219.js","zeile":53,"profile":[],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository"]},
     {"modul":"planspiel1215","fonction":"JE_BAU_TB_1220","datei":"src/modules/planspiel1215/host/innenBauLesen1220.js","zeile":111,"profile":[],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository"],"als":"T.tagesberichtRepository.team"},
     {"modul":"planspiel1215","fonction":"jeBau1220","datei":"src/modules/planspiel1215/host/innenBauLesen1220.js","zeile":136,"profile":[],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository","src/modules/planspiel1215/host/innenBauLesen1220.js#JE_BAU_TB_1220"]},
-    {"modul":"planspiel1215","ecran":"MONTAGE_LESER","datei":"src/modules/planspiel1215/host/innenMotor.jsx","zeile":41,"profile":[],"weg":"aufruf","via":["src/modules/tagesbericht/netzVorschlaege.js#steuerungRepository","src/modules/planspiel1215/host/pupitre/pupitreDaten.js#PULT_LESER","src/modules/planspiel1215/host/pupitre/pupitreDaten.js#pultRohLesen"]},
+    {"modul":"planspiel1215","ecran":"MONTAGE_LESER","datei":"src/modules/planspiel1215/host/innenMotor.jsx","zeile":42,"profile":[],"weg":"aufruf","via":["src/modules/tagesbericht/netzVorschlaege.js#steuerungRepository","src/modules/planspiel1215/host/pupitre/pupitreDaten.js#PULT_LESER","src/modules/planspiel1215/host/pupitre/pupitreDaten.js#pultRohLesen"]},
     {"modul":"planspiel1215","fonction":"JE_QUELLEN_1220","datei":"src/modules/planspiel1215/host/innenQuellen1220.js","zeile":192,"profile":[],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository"],"als":"m.tagesberichtRepository.standLesen"},
     {"modul":"planspiel1215","fonction":"JE_LIEN_MA_1220","datei":"src/modules/planspiel1215/host/innenQuellen1220.js","zeile":258,"profile":[],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository"],"als":"T.tagesberichtRepository.team"},
     {"modul":"planspiel1215","fonction":"jeQuellen1220","datei":"src/modules/planspiel1215/host/innenQuellen1220.js","zeile":279,"profile":[],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository","src/modules/planspiel1215/host/innenQuellen1220.js#JE_QUELLEN_1220"]},
@@ -63418,7 +63418,7 @@
     {"modul":"planspiel1215","fonction":"quellenLesen","datei":"src/modules/planspiel1215/host/quellen.js","zeile":46,"profile":[],"weg":"aufruf","via":["src/modules/tagesbericht/ablaufRepository.js#ablaufRepository","src/modules/planspiel1215/host/quellen.js#LESER"]},
     {"modul":"planspiel1215","fonction":"quellenVorziehen","datei":"src/modules/planspiel1215/host/quellen.js","zeile":65,"profile":[],"weg":"aufruf","via":["src/modules/tagesbericht/ablaufRepository.js#ablaufRepository","src/modules/planspiel1215/host/quellen.js#LESER","src/modules/planspiel1215/host/quellen.js#quellenLesen"]},
     {"modul":"planspiel1215","fonction":"quellenFuer","datei":"src/modules/planspiel1215/host/quellenLeser.js","zeile":184,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn","src/modules/zwillingRegler/etape4/profilRegelkreis.js#regelkreisAn"]},
-    {"modul":"planspiel1215","ecran":"FIL_PORTEN","datei":"src/modules/planspiel1215/host/seitHost.jsx","zeile":37,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#readFromKarte","src/lib/verlaufGanzAus.js#verlaufGanzAus"]},
+    {"modul":"planspiel1215","ecran":"FIL_PORTEN","datei":"src/modules/planspiel1215/host/seitHost.jsx","zeile":47,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#readFromKarte","src/lib/verlaufGanzAus.js#verlaufGanzAus"]},
     {"modul":"planspiel1215","fonction":"werteAus","datei":"src/modules/planspiel1215/host/werte.js","zeile":22,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn"]},
     {"modul":"planspiel1215","fonction":"werteLesen","datei":"src/modules/planspiel1215/host/werte.js","zeile":75,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn","src/modules/planspiel1215/host/werte.js#werteAus"]},
     {"modul":"planspiel1215","fonction":"zeitAn","datei":"src/modules/planspiel1215/host/zeit.js","zeile":26,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn","src/modules/zwillingRegler/q6/schalter.js#q6An"]},
