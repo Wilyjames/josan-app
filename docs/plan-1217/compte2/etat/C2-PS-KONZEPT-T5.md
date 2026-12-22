@@ -20,7 +20,7 @@ Mission 3 PRÊTE (badc27c064, CONTROLE-OK, part dans h91). MISSION 4 DÉMARRÉE 
 7. 26 Abläufe ont des pas « jedes » (pas de bâtiment) — affichés sans bâtiment, pas d'invention.
 
 ## 4. En ce moment
-Partage des 13 Modelle avec KONZEPT ; lecture de la source du catalogue 1217 (katalog1217-bauen.mjs, docs/ablaeufe-1217).
+22.12 ~07:45Z : branche c2/planspiel-t5-ersatz-1222 (sur badc27c064), clé planspiel:t5_ersatz_nachtrag_1222 (AUS) : host/spielNachtrag1222.js + .gen.json (11 Abläufe T5N.<id> = pas v1 lus de daten.json, nom de fiche.gen.json, geste « nicht gelesen » ; rechnung_verfolgung + storno_ausgangsrechnung exclus → C2-KONZEPT ; inventur : pas de Modell v1, listé « fehlt »). Banc spiel-nachtrag-1222 vert UTC+Berlin. Relevé Chromium en cours.
 
 ## 5. Prochaines étapes
 Branche c2/planspiel-t5-ersatz-1222 sur badc27c064 ; Abläufe remplaçants ; relevé kapitel-pruefen (les 19 faits au bout) ; bancs ; PRÊT.
