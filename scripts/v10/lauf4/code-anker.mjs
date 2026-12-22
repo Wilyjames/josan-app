@@ -29,8 +29,7 @@
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { RACINE } from "./geste-schema.mjs";
-import { istPaie } from "../../lib/paie-pfad.mjs";   // I154l : la paie est sautée AVANT lecture
-const { anker: PAIE_ANKER, fuellen: PAIE_FUELLEN } = JSON.parse(readFileSync(join(RACINE, "scripts", "c2-gate-sweep", "code-anker.paie-gesperrt.json"), "utf8"));
+// 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée : tout src est lu, plus d'instantané code-anker.paie-gesperrt.json.
 
 const RE = /data-(?:anker|testid)="([^"]+)"/g;
 // 13.10.2026 — TROIS FAÇONS DE POSER UNE ANCRE, ET LE RELEVÉ N'EN VOYAIT QU'UNE.
@@ -311,7 +310,6 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
   const sammle = (d) => {
     for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       const p = join(d, e.name);
-      if (istPaie(p) || /lohn/i.test(String(p).split("\\").join("/"))) continue;   /* C3 K-BANCS-ATTRAPE 19.12 : + « lohn » n’importe où (refus A3) */   // I154l
       if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) sammle(p); continue; }
       if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
       const text = readFileSync(p, "utf8");
@@ -358,7 +356,6 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
   const gehe = (d) => {
     for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       const p = join(d, e.name);
-      if (istPaie(p) || /lohn/i.test(String(p).split("\\").join("/"))) continue;   /* C3 K-BANCS-ATTRAPE 19.12 : + « lohn » n’importe où (refus A3) */   // I154l
       if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) gehe(p); continue; }
       if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
       const text = readFileSync(p, "utf8");
@@ -449,10 +446,6 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
     }
   };
   if (existsSync(wurzel)) gehe(wurzel);
-  // I154l : les ancres posées dans un fichier de PAIE ne sont plus relevées (saut avant lecture) ; leur lieu vient
-  // de l'instantané figé (scripts/c2-gate-sweep/code-anker.paie-gesperrt.json, tiré des drehbuch versionnés).
-  if (wurzel === join(RACINE, "src")) for (const [name, ort] of Object.entries(PAIE_ANKER)) { treffer.set(name, ort); herkunft.set(name, "attribut"); }
-  if (wurzel === join(RACINE, "src")) for (const [name, ort] of Object.entries(PAIE_FUELLEN)) if (!treffer.has(name)) { treffer.set(name, ort); herkunft.set(name, "attribut"); }
   if (wurzel === join(RACINE, "src")) { RELEVE = treffer; HERKUNFT = herkunft; }
   return treffer;
 }
@@ -483,7 +476,6 @@ function imQuelltext(pruefer, wurzel = join(RACINE, "src")) {
     for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       if (treffer) return;
       const p = join(d, e.name);
-      if (istPaie(p) || /lohn/i.test(String(p).split("\\").join("/"))) continue;   /* C3 K-BANCS-ATTRAPE 19.12 : + « lohn » n’importe où (refus A3) */   // I154l
       if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) gehe(p); continue; }
       if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
       const zeilen = readFileSync(p, "utf8").split("\n");
@@ -556,7 +548,6 @@ export function ankerPruefen(name, { code = null, register = null } = {}) {
     const genannt = [...n.matchAll(/\[data-anker="([^"]+)"\]/g)].map((m) => m[1]);
     const litteral = (k, wort) => {
       const datei = String(C.get(k) || "").split(":")[0];
-      if (istPaie(datei) || /lohn/i.test(datei.split("\\").join("/"))) return false;   // I154l + C3 : « lohn » n'importe où, AVANT toute lecture
       try { return new RegExp(`["'\`]${wort}["'\`]`).test(readFileSync(join(RACINE, datei), "utf8")); } catch { return false; }
     };
     const praefix = (x) => [...C.keys()].find((k) => k.endsWith("-") && x.startsWith(k) && /^[a-z0-9]+$/.test(x.slice(k.length)) && litteral(k, x.slice(k.length)));

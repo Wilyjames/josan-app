@@ -5,7 +5,7 @@
 export const PAIE_PFAD_ENG = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)src\/lib\/woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$|(^|\/)docs\/schalter\/lohn-[^/]*$/i;
 // C2 1219e (ordre COORD2 14:22Z) : règle LARGE — « lohn » n'importe où dans le chemin (scripts/paie-garde.mjs#istPaie, faux positifs
 // « …lOhne… » par chemins exacts) et toute migration *lohn* (istPaieMigration), en plus de la liste étroite ci-dessus.
-import { istPaie as istPaieBreit, istPaieMigration } from "../paie-garde.mjs";
-export const istPaie = (p) => { const n = String(p).split("\\").join("/"); return PAIE_PFAD_ENG.test(n) || istPaieBreit(n) || istPaieMigration(n); };
+// 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée — plus aucun chemin n'est sauté.
+export const istPaie = () => false;
 /** Même forme qu'une RegExp pour ses usagers (`.test`) : noms-ersetzen.mjs l'emploie dans IMMER_AUSSER. */
 export const PAIE_PFAD = Object.freeze({ test: istPaie, source: PAIE_PFAD_ENG.source, flags: PAIE_PFAD_ENG.flags });
