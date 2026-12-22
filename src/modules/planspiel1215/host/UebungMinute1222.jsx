@@ -10,10 +10,10 @@ import { ANTWORTEN, aufgabenAus, auswerten } from "../lesen/uebung1222.js";
 
 const uhrText = (d) => { try { return new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(d).replace(",", ", um").concat(" Uhr"); } catch { return ""; } };
 
-export function UebungMinute({ woche, personen, ausfall, merk = {}, jetzt = () => new Date() }) {
+export function UebungMinute({ woche, personen, ausfall, heute = "", merk = {}, jetzt = () => new Date() }) {
   const [u, setU0] = useState(merk.uebung || null);   // { zeit, aufgaben, grund, nr, antworten, geloest }
   const setU = (x) => { merk.uebung = x; setU0(x); };
-  const starten = () => { const w = woche; setU({ zeit: uhrText(jetzt()), ...aufgabenAus(personen(w), (k) => ausfall(w, k)), nr: 0, antworten: {}, geloest: false }); };
+  const starten = () => { const w = woche; setU({ zeit: uhrText(jetzt()), ...aufgabenAus(personen(w), (k) => ausfall(w, k), { heute }), nr: 0, antworten: {}, geloest: false }); };
   if (!u) return (
     <div data-planspiel-uebung="">
       <h4 className="pl-h4">Übung</h4>

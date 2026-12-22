@@ -107,7 +107,7 @@ export function WennSimulation({ stand = undefined, heute = undefined, profil = 
         <Ergebnis art={art} r={r} />
         {r && !r.fehler && Array.isArray(r.nichtGelesen) && r.nichtGelesen.length ? <p className="pl-hinweis" data-wenn-quellen="">{`Nicht gelesen: ${r.nichtGelesen.join(", ")}`}</p> : null}
         {marken ? <p className="pl-hinweis" data-wenn-stadt="">In der Stadt markiert: Einsatzleitung{art === "person" ? ", Teamleitung" : art === "baustelle" ? "" : ", Fuhrpark"}{marken.orte.some((o) => o.startsWith("bs.")) ? ", die betroffenen Projekte der Woche" : ""}.</p> : null}
-        {uebung() ? <UebungMinute woche={w} personen={personenDerWoche} ausfall={ausfall} merk={merk} /> : null}
+        {uebung() ? <UebungMinute woche={w} personen={personenDerWoche} ausfall={ausfall} heute={tag} merk={merk} /> : null}
       </> : null}
     </div>
   );

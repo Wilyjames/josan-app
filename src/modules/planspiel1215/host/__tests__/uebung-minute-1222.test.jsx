@@ -35,6 +35,10 @@ describe("les cas et la réponse", () => {
     const r = aufgabenAus(P, (k) => ({ k1: { zeilen: [Z()] }, k2: { zeilen: [JA, OFFEN], nichtGelesen: ["schulungen"] }, k3: { zeilen: [], fehler: "doppelt" } }[k]));
     expect(r.aufgaben.map((a) => [a.name, a.stunden])).toEqual([["Person B", 16], ["Person A", 8]]); expect(r.grund).toBe(null);
   });
+  it("un jour passé n'est pas posé ; aujourd'hui, oui", () => {
+    const f = (k) => ({ zeilen: k === "k1" ? [Z({ wann: "Mo 21.12.2026, 7–15 Uhr" })] : [Z({ wann: "Mo 21.12.2026, 7–15 Uhr" }), Z({ wann: "Di 22.12.2026, 20–4:30 Uhr" })] });
+    const r = aufgabenAus(P.slice(0, 2), f, { heute: "2026-12-22" }); expect(r.aufgaben.map((a) => [a.name, a.zeilen.length, a.stunden])).toEqual([["Person B", 1, 8]]);
+  });
   it("aucun cas : la raison est dite", () => {
     expect(aufgabenAus([], () => null).grund).toBe("In dieser Woche ist niemand eingeplant."); expect(aufgabenAus(P, () => ({ zeilen: [] })).grund).toMatch(/Kein Ausfall/);
     expect(aufgabenAus(P, () => ({ zeilen: [], fehler: "Im Plan ist jemand doppelt eingeteilt." })).grund).toMatch(/doppelt/); expect(aufgabenAus(P, () => { throw new Error("x"); }).aufgaben).toEqual([]);

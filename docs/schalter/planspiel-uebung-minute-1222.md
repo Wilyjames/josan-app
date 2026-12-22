@@ -13,7 +13,7 @@
 ## Ce que fait la clé AN
 - « Übung starten » fige la semaine lue à cette minute, avec son heure. Une relecture de l'app ne change plus le cas.
 - Josan pose un vrai cas : une personne de la semaine tombe. Pour chaque Schicht touchée, trois réponses : Ersatz bereit, noch zu
-  bestätigen, niemand passt. Les cas qui touchent le plus d'heures viennent d'abord.
+  bestätigen, niemand passt. Un jour déjà passé n'est pas posé. Les cas qui touchent le plus d'heures viennent d'abord.
 - « Mit Josan vergleichen » montre la réponse calculée par l'app, la personne trouvée ou ce qui manque, et le nombre de réponses justes.
 - Le calcul est celui de « Jemand fällt aus ». Un cas que le moteur ne sait pas calculer n'est pas posé, et l'écran dit pourquoi.
 - Rien n'est écrit, rien n'est envoyé, aucune note n'est gardée : « Übung beenden » efface la copie et les réponses.
