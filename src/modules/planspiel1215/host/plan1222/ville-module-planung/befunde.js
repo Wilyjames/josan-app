@@ -185,3 +185,18 @@ export function anforderungenBefund({ lesung = null } = {}) {
     zeilen: l.map((z) => ({ key: `anf|${z.id}`, tag: z.titel, klein: z.etikett, wer: `${z.stand} erledigt`, was: z.quelle, grund: z.offen === 1 ? "eine Antwort fehlt" : `${z.offen} Antworten fehlen`,
       warum: [z.empfaenger.filter((e) => e.status !== "erledigt").slice(0, 6).map((e) => e.name).filter(Boolean).join(", "), z.erinnert ? `${z.erinnert}-mal erinnert.` : "Noch nicht erinnert."].filter(Boolean), ton: z.status === "ueberfaellig" ? "rot" : "orange" })).sort((a, b) => RANG[a.ton] - RANG[b.ton]) };
 }
+
+/** NEUE BAUSTELLE — qui pourrait tenir un nouveau chantier sans rien défaire : le pré-plan existant (vorplanNeueBaustelle), semaine par semaine. */
+export function neueBaustelleBefund({ vorplan = null } = {}) {
+  if (!vorplan) return null;
+  const zeilen = vorplan.wochen.map((w) => {
+    const je = new Map(); for (const p of w.freiImmer) je.set(p.funktion || "ohne Funktion", (je.get(p.funktion || "ohne Funktion") || 0) + 1);
+    const n = w.freiImmer.length;
+    return { key: `nb|${w.von}`, tag: `KW ${w.kw}`, klein: `${kurz(w.von)}–${kurz(w.bis)}`, wer: n ? `${n1(n, "Person", "Personen")} frei` : "Niemand frei", was: "Montag bis Freitag",
+      grund: n ? `Vorschlag für eine neue Baustelle: ${[...je].map(([f, x]) => `${x}× ${f}`).join(", ")}` : "Eine neue Baustelle braucht hier zusätzliche Personen",
+      warum: [n ? `Frei: ${w.freiImmer.slice(0, 6).map((p) => p.name).join(", ")}${n > 6 ? ` (+${n - 6})` : ""}.` : "", "Abwesenheit, Nachweise und Ruhezeit prüft die Einplanung."].filter(Boolean), ton: "info" };
+  });
+  const min = zeilen.length ? Math.min(...vorplan.wochen.map((w) => w.freiImmer.length)) : 0;
+  return { titel: min ? `Für eine neue Baustelle ${min === 1 ? "ist" : "sind"} jede Woche mindestens ${n1(min, "Person", "Personen")} frei` : "Eine neue Baustelle ist nicht in jeder Woche mit freien Personen besetzbar", ruhig: true, ruhigText: min ? `Neue Baustelle: mindestens ${n1(min, "Person", "Personen")} jede Woche frei` : "Neue Baustelle: nicht in jeder Woche jemand frei",
+    sub: "Aus dem Plan der nächsten vier Wochen, ohne eine Schicht zu verschieben.", zahlen: [{ n: min, text: "frei in jeder Woche", ton: "info" }], zeilen };
+}

@@ -10,7 +10,7 @@ import { ansichtenVon, themenVon, ROLE_TOPICS, TOPICS, msgTopic } from "../../..
 import { berlinTag, dayDate, isoDay, revDate } from "../../../../../lib/dates.js";
 import { weekEinsaetze } from "../../../../../lib/woche.js";
 import { porten as standardPorten, NichtGelesen } from "./quellen.js";
-import { planFlach, vereinen, abwesenheitVorschau, zeitMeldungBefund, einreichungenBefund, heuteBefund, behinderungBefund, anforderungenBefund, n1 } from "./befunde.js";
+import { planFlach, vereinen, abwesenheitVorschau, zeitMeldungBefund, einreichungenBefund, heuteBefund, behinderungBefund, anforderungenBefund, neueBaustelleBefund, n1 } from "./befunde.js";
 
 const f = Object.freeze;
 const arr = (v) => (Array.isArray(v) ? v : []);
@@ -91,7 +91,7 @@ const datumKurz = (t) => { const d = t instanceof Date ? isoDay(t) : String(t ||
 // ---------------------------------------------------------------- les modules
 const PLANUNG = [
   { id: "einsatzsteuerung", name: "Einsatzsteuerung und Wochenplan", ordner: ["einsatzsteuerung", "wochenplan", "autopilotPlanung"], haus: "prof.einsatzleiter", orte: ["prof.einsatzleiter", "g2"], ansicht: "plan", ansichten: ["plan"],
-    tut: "Rechnet die Abdeckung der nächsten Wochen, sucht Ersatz für jeden Ausfall und prüft, ob die nächste Woche rechtzeitig fertig wird.",
+    tut: "Rechnet die Abdeckung der nächsten Wochen, sucht Ersatz für jeden Ausfall, prüft, ob die nächste Woche rechtzeitig fertig wird, und nennt freie Personen für eine neue Baustelle.",
     wege: [{ was: "Zeigt die Wirkung einer Änderung, bevor du sie speicherst", ansicht: "plan" }],
     lesen: (k) => { const p = P(k), heute = k.heute, jetzt = jetztVon(k); return alle(
       teil("Ersatz", () => ersatz(p, heute)),
@@ -106,6 +106,7 @@ const PLANUNG = [
         return planAblaufBefund({ weeks: b.weeks, heute, jetzt: jetzt.getTime(), statusMap: b.status, waState: b.wa, fristen: fristenStand() });
       }),
       teil("Gewohnheit", async () => { const weeks = await p.wochen(heute); const { planAuffaelligBefund } = await import("../../../../zwillingRegler/verhalten/planZwilling.js"); return planAuffaelligBefund({ weeks, week: naechsteWoche(weeks, heute) }); }),
+      teil("Neue Baustelle", async () => { const weeks = await p.wochen(heute); const w = naechsteWoche(weeks, heute); const { vorplanNeueBaustelle } = await import("../../../../zwillingRegler/conceptReste/vorplan.js"); return neueBaustelleBefund({ vorplan: w ? vorplanNeueBaustelle(weeks, { ab: montagIso(w) }) : null }); }),
     ); } },
   { id: "bestaetigung", name: "Bestätigung", ordner: ["bestaetigung"], haus: "prof.einsatzleiter", orte: ["prof.einsatzleiter", "g3"], ansicht: "unbest", ansichten: ["unbest", "bestaetigungen"],
     tut: "Stellt Bestätigungen mit Risiko nach vorn, nennt die Schichten, die bis Montag nicht halten, und den richtigen Zeitpunkt für die Erinnerung.",
