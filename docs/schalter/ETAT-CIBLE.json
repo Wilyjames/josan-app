@@ -3815,6 +3815,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "perf:zwilling_autonomie_lesen_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-zwilling-autonomie-lesen-1222.md",
+   "migration": "20261222124000_perf_zwilling_autonomie_lesen_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P4) : garde lue par 20261222124000_perf_zwilling_autonomie_lesen_1222.sql (perf_zwilling_autonomie_lesen_1222_an) ; zwilling_autonomie_lesen lit zwilling_autonomie_lesen_1222 (niveaux par zwilling_autonomie_stufen_1222 de P2). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
    "cle": "perf:zwilling_satz_1221",
    "prod": null,
    "staging": null,

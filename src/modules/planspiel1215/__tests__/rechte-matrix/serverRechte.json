@@ -121,8 +121,8 @@
     },
     {
       "id": "autonomie", "name": "Wie selbstständig bei diesem Signal", "recht": "autonomieDarf", "clientProfile": ["chefin"],
-      "lesen": { "funktion": "zwilling_autonomie_lesen", "datei": "20261214120800_regler_schnell.sql", "zeile": 104, "text": "create or replace function public.zwilling_autonomie_lesen()",
-                 "garde": { "zeile": 116, "text": "'darf_autonomie', coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false));" }, "feld": "darf_autonomie" },
+      "lesen": { "funktion": "zwilling_autonomie_lesen", "datei": "20261222124000_perf_zwilling_autonomie_lesen_1222.sql", "zeile": 43, "text": "create or replace function public.zwilling_autonomie_lesen()",
+                 "garde": { "zeile": 56, "text": "'darf_autonomie', coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false));" }, "feld": "darf_autonomie" },
       "rpc": [
         { "funktion": "zwilling_autonomie_setzen", "datei": "20261214120200_autopilot_autonomie.sql", "zeile": 139,
           "text": "create or replace function public.zwilling_autonomie_setzen(",
