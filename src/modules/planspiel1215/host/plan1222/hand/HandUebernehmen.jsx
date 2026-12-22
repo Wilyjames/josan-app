@@ -7,6 +7,7 @@ import { Blatt, Teil, Knopf, Gesten, Zustand, Laden, Fehler } from "../design/Ba
 import { handPlan, handAusfuehren, handZurueck, kannZurueck, STAND } from "./index.js";
 import { echtePorten } from "./porten.js";
 import { handStilSetzen } from "./stil.js";
+import { villeFristenAn } from "../ville-fristen/schalter.js"; import { wasGeht, accordSatz } from "../ville-fristen/accord.js"; import AccordTeil from "../ville-fristen/AccordTeil.jsx";   // VILLE-FRISTEN 22.12 (planspiel:ville_fristen_1222 ; AUS : la carte d'avant)
 
 const S = STAND;
 export const STAND_WORT = Object.freeze({ [S.bereit]: ["neutral", "bereit"], [S.veraltet]: ["spaet", "hat sich geändert"], [S.ohneRecht]: ["blockiert", "kein Recht"], [S.fehlt]: ["spaet", "Angabe fehlt"],
@@ -21,8 +22,8 @@ function Schirm({ schirm, porten }) {
   return <span className="hd-schirm"><Knopf onClick={auf}>Schirm « {schirm.name} » öffnen</Knopf>{nein ? <span role="status">Dieser Schirm ist für dein Profil nicht offen.</span> : null}</span>;
 }
 
-function Pas({ s, weg, onWeg, onZurueck, porten, vorher, laeuft }) {
-  const [zu, wort] = weg ? ["neutral", "weggelassen"] : STAND_WORT[s.stand] || ["ungelesen", s.stand];
+function Pas({ s, weg, onWeg, onZurueck, porten, vorher, laeuft, accord }) {
+  const [zu, wort] = weg ? ["neutral", "weggelassen"] : accord && vorher && s.stand === S.bereit && s.accord === "neu" && !accord.ja.includes(s.id) ? ["spaet", "braucht neues Ja"] : STAND_WORT[s.stand] || ["ungelesen", s.stand];
   const offenerSchirm = [S.schirm, S.gesperrt, S.ohneRecht, S.fehler].includes(s.stand);
   return (
     <li className="hd-pas" data-hand-pas={s.art} data-stand={s.stand}>
@@ -30,6 +31,7 @@ function Pas({ s, weg, onWeg, onZurueck, porten, vorher, laeuft }) {
       {s.satz && s.satz !== s.titel ? <p>{s.satz}</p> : null}
       {s.betroffen.length ? <p className="hd-neben">Betroffen: {s.betroffen.join(", ")}</p> : null}
       {s.grund ? <p className="hd-grund">{s.grund}</p> : null}
+      {accord ? <AccordTeil s={s} accord={accord} vorher={vorher} laeuft={laeuft} porten={porten} /> : null}
       {(vorher && s.stand === S.bereit) || kannZurueck(s) || (s.stand === S.erledigt && !kannZurueck(s)) ? <p className="hd-neben">{s.zurueck.satz}</p> : null}
       {(vorher && s.stand === S.bereit && onWeg) || (!vorher && kannZurueck(s)) || offenerSchirm ? <Gesten>
         {vorher && s.stand === S.bereit && onWeg ? <Knopf aria-pressed={weg} gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => onWeg(s.id)}>{weg ? "Doch mitnehmen" : "Weglassen"}</Knopf> : null}
@@ -41,35 +43,39 @@ function Pas({ s, weg, onWeg, onZurueck, porten, vorher, laeuft }) {
 }
 
 /** props : signature dans _vertrag.js ; `porten` et `eingebettet` : bancs et HandGesten. */
-export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simuliertAm = null, erwartetStunden = null, onNeuRechnen = null, onFertig = null, onZu = null, porten: gegeben = null, eingebettet = false }) {
+export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simuliertAm = null, erwartetStunden = null, onNeuRechnen = null, onFertig = null, onZu = null, porten: gegeben = null, eingebettet = false, accordAn = villeFristenAn() }) {
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
   const [liste, setListe] = useState(aktionen), [seit, setSeit] = useState(simuliertAm);
-  const [plan, setPlan] = useState(null), [erg, setErg] = useState(null), [weg, setWeg] = useState([]), [laeuft, setLaeuft] = useState(false), [fehler, setFehler] = useState(""), [gesehen, setGesehen] = useState(false);
+  const [plan, setPlan] = useState(null), [erg, setErg] = useState(null), [weg, setWeg] = useState([]), [laeuft, setLaeuft] = useState(false), [fehler, setFehler] = useState(""), [gesehen, setGesehen] = useState(false), [zugestimmt, setZugestimmt] = useState([]);
   const lauf = useRef(0), lebt = useRef(true), sperre = useRef(false);
   useEffect(() => { handStilSetzen(); lebt.current = true; return () => { lebt.current = false; }; }, []);
   const lesen = useCallback(async (akt, wann) => {
     const nr = (lauf.current += 1);
-    setPlan(null); setErg(null); setFehler(""); setWeg([]); setGesehen(false);
-    try { const p = await handPlan(akt, { simuliertAm: wann, titel, erwartetStunden, porten }); if (lebt.current && nr === lauf.current) setPlan(p); }
+    setPlan(null); setErg(null); setFehler(""); setWeg([]); setGesehen(false); setZugestimmt([]);
+    try { const p = await handPlan(akt, { simuliertAm: wann, titel, erwartetStunden, porten, accord: accordAn }); if (lebt.current && nr === lauf.current) setPlan(p); }
     catch (e) { console.warn("[hand]", e); if (lebt.current && nr === lauf.current) setFehler("Die Liste konnte nicht gelesen werden."); }
-  }, [porten, titel, erwartetStunden]);
+  }, [porten, titel, erwartetStunden, accordAn]);
   const sig = JSON.stringify(aktionen || []);
   useEffect(() => { setListe(aktionen); setSeit(simuliertAm); lesen(aktionen, simuliertAm); }, [sig, simuliertAm, lesen]);   // eslint-disable-line react-hooks/exhaustive-deps
   const neuLesen = (akt = liste) => { const ohneBasis = akt.map((a) => ({ ...a, basis: undefined })); setListe(ohneBasis); setSeit(null); return lesen(ohneBasis, null); };
   const tun = async (f) => { if (sperre.current) return; sperre.current = true; setLaeuft(true); try { await f(); } catch (e) { console.warn("[hand]", e); if (lebt.current) setFehler("Das hat nicht geklappt. Bitte den Stand neu lesen."); } finally { sperre.current = false; if (lebt.current) setLaeuft(false); } };
   const setzePas = (setter) => (s) => { if (lebt.current) setter((x) => (x ? { ...x, schritte: x.schritte.map((y) => (y.id === s.id ? s : y)) } : x)); };
-  const ja = () => tun(async () => { const e = await handAusfuehren(plan, { ja: true, ohne: weg, porten, onSchritt: setzePas(setPlan) }); if (lebt.current) setErg(e); if (onFertig) onFertig(e); });
+  const ja = () => tun(async () => { const e = await handAusfuehren(plan, { ja: true, ohne: weg, zugestimmt, porten, accord: accordAn, onSchritt: setzePas(setPlan) }); if (e.neuerPlan) { if (lebt.current) { setPlan(e.neuerPlan); setZugestimmt([]); setGesehen(true); } return; } if (lebt.current) setErg(e); if (onFertig) onFertig(e); });
   const zurueck = (nur) => tun(async () => { const e = await handZurueck(erg, { nur, porten, onSchritt: setzePas(setErg) }); if (lebt.current) setErg(e); if (onFertig) onFertig(e); });
 
-  const da = erg || plan, nimmt = plan && !erg ? plan.schritte.filter((s) => s.stand === S.bereit && !weg.includes(s.id)).length : 0;
+  const da = erg || plan, geht = accordAn && plan && !erg ? wasGeht(plan.schritte, { ohne: weg, zugestimmt }) : null, nimmt = geht ? geht.ids.size : plan && !erg ? plan.schritte.filter((s) => s.stand === S.bereit && !weg.includes(s.id)).length : 0;
   const offen = erg ? erg.schritte.filter((s) => ![S.erledigt, S.wartet, S.zurueck].includes(s.stand)) : [];
   const nochZurueck = erg ? erg.schritte.filter(kannZurueck).length : 0;
-  const jaZu = laeuft ? "Läuft gerade" : plan && plan.veraltet ? "Erst neu rechnen" : !nimmt ? "Kein Schritt ist bereit" : "";
-  const kopf = erg ? erg.satz : plan ? (plan.veraltet ? "Der Stand hat sich geändert. So wird nichts übernommen." : `${nimmt} von ${plan.schritte.length} ${plan.schritte.length === 1 ? "Schritt" : "Schritten"} ${nimmt === 1 ? "wird" : "werden"} jetzt wirklich gemacht.`) : "";
+  const jaZu = laeuft ? "Läuft gerade" : plan && plan.veraltet ? "Erst neu rechnen" : !nimmt ? (accordAn && plan && plan.schritte.some((x) => x.stand === S.bereit && x.accord === "neu") ? "Erst dem geänderten Schritt zustimmen" : "Kein Schritt ist bereit") : "";
+  const neuSatz = accordAn && plan && !erg ? accordSatz(plan.schritte, zugestimmt) : "";
+  const accord = accordAn ? { ja: zugestimmt, runde: (plan && plan.runde) || 0, wartet: geht ? geht.wartet : new Map(), stimmen: (id) => setZugestimmt((z) => (z.includes(id) ? z.filter((x) => x !== id) : [...z, id])),
+    ersetzen: (id, werte) => { const akt = plan.schritte.map((x) => (x.id === id ? { ...x.aktion, werte, basis: undefined } : { ...x.aktion, basis: x.lage })); setListe(akt); lesen(akt, seit); } } : null;
+  const kopf = erg ? erg.satz : neuSatz ? `${neuSatz} Noch ist nichts passiert.` : plan ? (plan.veraltet ? "Der Stand hat sich geändert. So wird nichts übernommen." : `${nimmt} von ${plan.schritte.length} ${plan.schritte.length === 1 ? "Schritt" : "Schritten"} ${nimmt === 1 ? "wird" : "werden"} jetzt wirklich gemacht.`) : "";
   const fuss = da ? <Gesten>
     {!erg && plan.veraltet ? <Knopf art="haupt" onClick={() => (onNeuRechnen ? onNeuRechnen() : neuLesen())}>{onNeuRechnen ? "Neu rechnen" : "Mit dem Stand von jetzt prüfen"}</Knopf>
       : !erg && plan.basisFehlt && !gesehen ? <Knopf art="haupt" onClick={() => setGesehen(true)}>Liste geprüft</Knopf>
-        : !erg ? <Knopf art="haupt" gesperrt={jaZu} onClick={ja} data-hand-ja="">{laeuft ? "Läuft …" : `Ja, ${nimmt === 1 ? "diesen Schritt" : `diese ${nimmt} Schritte`} übernehmen`}</Knopf> : null}
+        : !erg ? <Knopf art="haupt" gesperrt={jaZu} onClick={ja} data-hand-ja="">{laeuft ? "Läuft …" : neuSatz && !nimmt ? "Ja, übernehmen" : `Ja, ${nimmt === 1 ? "diesen Schritt" : `diese ${nimmt} Schritte`} übernehmen`}</Knopf> : null}
+    {!erg && neuSatz && onNeuRechnen ? <Knopf gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => onNeuRechnen()}>Probe neu rechnen</Knopf> : null}
     {erg && nochZurueck > 1 ? <Knopf gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => zurueck(null)}>Alles rückgängig</Knopf> : null}
     {erg && offen.length && erg.stand !== "zurueck" ? <Knopf gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => neuLesen(offen.map((s) => s.aktion))}>Offene Schritte neu prüfen</Knopf> : null}
     {onZu ? <Knopf onClick={onZu}>{erg ? "Schließen" : "Abbrechen"}</Knopf> : null}
@@ -80,7 +86,7 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
         <p className="hd-satz" role="status" aria-live="polite">{kopf}</p>
         {fehler ? <Fehler titel={fehler}><Gesten><Knopf onClick={() => neuLesen()}>Neu lesen</Knopf></Gesten></Fehler> : !da ? <Laden>Der Stand wird gelesen …</Laden> : null}
         {plan && !erg && plan.basisFehlt ? <p className="hd-grund">Die Probe sagt nicht, auf welchem Stand sie beruht. Die Liste unten ist eben neu gelesen: bitte prüfen.</p> : null}
-        {da ? <Teil><ol className="hd-liste">{da.schritte.map((s) => <Pas key={s.id} s={s} vorher={!erg} laeuft={laeuft} weg={!erg && weg.includes(s.id)} porten={porten} onZurueck={zurueck}
+        {da ? <Teil><ol className="hd-liste">{da.schritte.map((s) => <Pas key={s.id} s={s} vorher={!erg} laeuft={laeuft} weg={!erg && weg.includes(s.id)} porten={porten} accord={accord} onZurueck={zurueck}
           onWeg={da.schritte.length > 1 ? (id) => setWeg((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id])) : null} />)}</ol></Teil> : null}
       </div>
     </Blatt>
