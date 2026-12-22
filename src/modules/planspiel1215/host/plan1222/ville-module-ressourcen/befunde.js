@@ -56,15 +56,15 @@ export function assistentBefund(wartend, alle) {
 
 /** Les leçons gardées qui valent pour les chantiers de cette semaine et de la suivante (lektionenFuerLage). */
 export function erfahrungBefund(lektionen, gesamt) {
-  const z = l(lektionen).map((x) => ({ key: `${x.bereich}|${x.id}`, tag: "", klein: "Lehre", wer: x.baustelle || "Baustelle", was: x.text, grund: x.stand === "treffen" ? "Gilt für diese Baustelle: jetzt daran denken" : `Passt vielleicht: ${x.fehlt.length ? `${x.fehlt.join(", ")} unbekannt` : "nicht sicher"}`, warum: x.kunde ? [`Kunde: ${x.kunde}`] : [], ton: x.stand === "treffen" ? "orange" : "info" }));
-  const gilt = z.filter((x) => x.ton === "orange").length;
+  const z = l(lektionen).map((x) => ({ key: `${x.bereich}|${x.id}`, tag: "", klein: "Lehre", wer: x.baustelle || "Baustelle", was: x.text, grund: x.stand === "treffen" ? "Gilt für diese Baustelle: jetzt daran denken" : `Passt vielleicht: ${x.fehlt.length ? `${x.fehlt.join(", ")} unbekannt` : "nicht sicher"}`, warum: x.kunde ? [`Kunde: ${x.kunde}`] : [], ton: x.stand === "treffen" ? "ok" : "info" }));   // un rappel n'arrête rien : il passe, il est dit
+  const gilt = z.filter((x) => x.ton === "ok").length;
   return { titel: gilt ? n1(gilt, "Lehre gilt für die Baustellen dieser und der nächsten Woche", "Lehren gelten für die Baustellen dieser und der nächsten Woche") : "Keine Lehre betrifft die Baustellen dieser und der nächsten Woche",
-    sub: "", ruhig: !gilt, ruhigText: gesamt ? "Keine Lehre betrifft die Baustellen dieser und der nächsten Woche" : "Noch keine Lehre festgehalten", zeilen: z, zahlen: [{ n: gesamt, text: "Lehren im Gedächtnis", ton: "ok" }, { n: gilt, text: "gelten jetzt", ton: gilt ? "orange" : "ok" }] };
+    sub: "", ruhig: !gilt, ruhigText: gesamt ? "Keine Lehre betrifft die Baustellen dieser und der nächsten Woche" : "Noch keine Lehre festgehalten", zeilen: z, zahlen: [{ n: gesamt, text: "Lehren im Gedächtnis", ton: "ok" }, { n: gilt, text: "gelten jetzt", ton: gilt ? "info" : "ok" }] };
 }
 
 /** Diagnose : les contrôles que la ville n'a pas les données pour faire ne sont pas une panne ; ils se font dans l'écran. */
 export function nurHierGeprueft(b, ungeprueft = []) {
-  const u = new Set(ungeprueft), zeilen = l(b.zeilen).map((z) => (String(z.key).startsWith("n|") && u.has(String(z.key).slice(2)) ? { ...z, klein: "", grund: "Wird nur im Modul Diagnose geprüft", ton: "info" } : z));
+  const u = new Set(ungeprueft), zeilen = l(b.zeilen).map((z) => (String(z.key).startsWith("n|") && u.has(String(z.key).slice(2)) ? { ...z, tag: "", klein: "", grund: "Wird nur im Modul Diagnose geprüft", ton: "info" } : z));
   const offen = zeilen.filter((z) => z.ton !== "info").length;
   return { ...b, zeilen, titel: offen ? b.titel : "Kein Fehler in 24 Stunden auf diesem Gerät", ruhig: !offen, ruhigText: "Kein Fehler in 24 Stunden auf diesem Gerät", zahlen: l(b.zahlen).map((z) => (z.text === "Kontrollen gemessen" ? { ...z, text: "Kontrollen hier gemessen", ton: "ok" } : z)) };
 }

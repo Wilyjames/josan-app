@@ -30,7 +30,7 @@ const Strecke = ({ d }) => (<g fill="none" strokeLinejoin="round"><path d={d} st
 const Wort = ({ x, y, k = "vm-w", children, farbe = null, anker = "middle" }) => <text className={k} x={x} y={y} textAnchor={anker} style={farbe ? { fill: farbe } : undefined}>{children}</text>;
 
 /** Sous « Geprüft » : plusieurs règles réunies (befund.pruefungen), ou les sources lues — une petite maison chacune. */
-const stationen = (s) => (s.pruefungen.length ? s.pruefungen.map((p) => ({ wort: p.ergebnis ? `${p.name}: ${p.ergebnis}` : p.name, farbe: TON_FARBE[TON[p.ton]] || FARBE.STAHL }))
+const stationen = (s) => (s.pruefungen.length ? s.pruefungen.map((p) => ({ wort: !p.ergebnis ? p.name : p.ergebnis.length > 14 ? `${p.name}: ${p.ergebnis}` : `${p.ergebnis} · ${p.name}`, farbe: TON_FARBE[TON[p.ton]] || FARBE.STAHL }))
   : s.gelesen.map((q) => ({ wort: q.ok === false ? `${q.wort}: nicht gelesen` : q.wort, farbe: q.ok === null ? FARBE.STAHL : q.ok ? FARBE.MINT : FARBE.GELB })));
 
 /** La barrière : fermée (des cas attendent), ouverte (rien trouvé), éteinte (pas lue). */
@@ -123,14 +123,14 @@ function Szene({ s, breit, seite, onWahl }) {
   );
 }
 
-function Fall({ f, name, oeffnen, zu }) {
+function Fall({ f, name, oeffnen, zu, platz, weiter }) {
   return (
     <div className="vm-fall" role="status" style={{ "--vm-ton": TON_FARBE[TON[f.ton]] }}>
       <b>{f.titel}</b>
       {f.wann ? <p>{f.wann}</p> : null}
       {f.grund ? <p className="vm-satz">{f.haelt && !/^Wartet/.test(f.grund) ? "Wartet, weil: " : ""}{f.grund}</p> : null}
       {f.warum.map((w, i) => <p key={i}>{w}</p>)}
-      {oeffnen ? <button type="button" className="vm-knopf" onClick={oeffnen} aria-label={`Modul ${name} öffnen`}>Modul öffnen</button> : null}<button type="button" className="vm-knopf" onClick={zu}>Schließen</button>
+      {oeffnen ? <button type="button" className="vm-knopf" onClick={oeffnen} aria-label={`Modul ${name} öffnen`}>Modul öffnen</button> : null}{weiter ? <button type="button" className="vm-knopf" onClick={weiter}>{`Nächster (${platz})`}</button> : null}<button type="button" className="vm-knopf" onClick={zu}>Schließen</button>
     </div>
   );
 }
@@ -139,7 +139,7 @@ export function ModulStrasse({ s, schirm = zuSchirm, wahl0 = null, seite0 = 1 })
   const [wahl, setWahl] = useState(wahl0), [seite, setSeite] = useState(seite0);
   const auf = s.ansicht && s.stand !== "kein_recht" ? () => schirm(s.ansicht, "") : null;
   const beruehrt = (w) => { if (w.art === "schirm") { if (auf) auf(); } else if (w.art === "gruppe") setSeite((n) => n + 1); else setWahl(w.item.key); };
-  const f = wahl ? [...s.vorSchranke, ...s.durch].find((x) => x.key === wahl) : null;
+  const alle = [...s.vorSchranke, ...s.durch], i = wahl ? alle.findIndex((x) => x.key === wahl) : -1, f = i >= 0 ? alle[i] : null;
   return (
     <section data-modul={s.id} data-stand={s.stand} data-wartet={s.wartet == null ? "" : s.wartet}>
       <h3>{s.name}</h3>
@@ -147,7 +147,7 @@ export function ModulStrasse({ s, schirm = zuSchirm, wahl0 = null, seite0 = 1 })
       <p className="vm-satz">{s.titel}</p>
       <div className="pu-bild"><Szene s={s} breit seite={seite} onWahl={beruehrt} /><Szene s={s} breit={false} seite={seite} onWahl={beruehrt} /></div>
       {s.wege.map((w) => <p key={w.was}>{w.was}</p>)}
-      {f ? <Fall f={f} name={s.name} oeffnen={auf} zu={() => setWahl(null)} /> : null}
+      {f ? <Fall f={f} name={s.name} oeffnen={auf} zu={() => setWahl(null)} platz={`${i + 1} von ${alle.length}`} weiter={alle.length > 1 ? () => setWahl(alle[(i + 1) % alle.length].key) : null} /> : null}
     </section>
   );
 }
