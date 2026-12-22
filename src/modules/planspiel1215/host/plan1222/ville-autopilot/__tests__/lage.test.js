@@ -35,7 +35,7 @@ describe("AU-3.5 · quatre nombres", () => {
     const q = probe(), z = zahlenAus(q, { jetzt: JETZT }), alle = M(q, { ort: autopilotOrt("org.haende") }).S.spuren.filter((s) => s.art !== "hinfaellig"); expect(alle.every(artVon)).toBe(true);
     expect(z.zahlen.map((x) => x.k)).toEqual(ZAHLEN.map((x) => x.k)); expect(z.zahlen.reduce((n, x) => n + x.anzahl, 0)).toBe(alle.length); expect(JSON.stringify(z)).not.toMatch(/GEHEIM|Lohnprüfung/); expect(z.ausnahmen.join(" ")).toMatch(/zum Lohn sind nicht dabei/);
   });
-  it("non lu : null ; lu en partie et rien trouvé : null aussi", () => { expect(zahlenAus({}, { jetzt: JETZT }).zahlen.every((x) => x.anzahl === null)).toBe(true); const t = zahlenAus({ ...probe(), netzVerlauf: null }, { jetzt: JETZT, bereich: "ablaeufe" }); expect(t.teil).toBe(true); expect(t.zahlen.every((x) => x.anzahl === null)).toBe(true); });
+  it("non lu : null ; lu en partie et rien trouvé : null aussi", () => { expect(zahlenAus({}, { jetzt: JETZT }).zahlen.every((x) => x.anzahl === null)).toBe(true); const t = zahlenAus({ ...probe(), netzVerlauf: null, leitung: null }, { jetzt: JETZT, bereich: "ablaeufe" }); expect(t.teil).toBe(true); expect(t.zahlen.every((x) => x.anzahl === null)).toBe(true); });
 });
 describe("AU-5.14 · la preuve et la relance", () => {
   const V = probe().netzVerlauf, v = { id: "neu", ablauf_id: "ln_anforderung", nr: 2, frist: "2026-12-23" }, e = (o) => ({ aktion: "erinnern", vorgang_id: "neu", palier: 1, zustand: "ausgefuehrt", ...o }), R = (x, w = V, o = {}) => naechsteErinnerung({ ...v, ...x }, w, { heute: "2026-12-22", ...o }).text;

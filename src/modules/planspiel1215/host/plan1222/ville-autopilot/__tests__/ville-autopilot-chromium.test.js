@@ -19,7 +19,7 @@ beforeAll(async () => {
   const b = await rolldown({ input: "k7-entree", logLevel: "silent", transform: { define: { "process.env.NODE_ENV": '"production"', "import.meta.env": "({})", "import.meta.glob": "(() => ({}))" } }, plugins: [{ name: "banc",
     async resolveId(id, von) { if (id === "k7-entree") return "\0entree.js"; if (von === "\0entree.js" && !id.startsWith("/")) return { id: resolve(NM, id === "react" ? "react/index.js" : `${id}.js`) }; if (!von || !/^[./]/.test(id)) return null;
       const r = id.startsWith("/") ? id : resolve(von.replace(/\/[^/]*$/, ""), id), k = Object.keys(STUB).find((x) => r.endsWith(x)); return k ? `\0stub:${k}` : null; },
-    load: (id) => (id === "\0entree.js" ? entree : id.startsWith("\0stub:") ? { code: STUB[id.slice(6)], moduleType: "js" } : null) }] });
+    load: (id) => (id === "\0entree.js" ? entree : /\.css(\?|$)/.test(id) ? { code: "export default \"\";", moduleType: "js" } : id.startsWith("\0stub:") ? { code: STUB[id.slice(6)], moduleType: "js" } : null) }] });
   code = (await b.generate({ format: "iife", codeSplitting: false })).output[0].code; await b.close();
   browser = await chromium.launch();
 }, 120000);
@@ -46,8 +46,8 @@ describe("K7 · l'autopilote dans Chromium", () => {
     expect(await p.textContent(".el-fiche")).toMatch(/Was hat er getan\?.*2-mal ausgeführt.*Warum\?.*noch offen, Frist 21\.12\.2026.*Netz-Stufe 3.*Mit welchem Ergebnis\?.*0 von 2 mit Nachweis/); await bild(p, `netz-fiche-${b}`);
     await auf("stufe:k_hoch"); expect(await p.textContent(".el-fiche")).toMatch(/Übernehmen: Stufe 3.*Künftig: Er macht es nach deinem Ja/); expect(await p.evaluate(() => window.gesetzt.length)).toBe(0); await bild(p, `netz-stufe-${b}`);
     await p.click('[data-geste="autopilot-stufe"]'); await p.waitForSelector(".va-meldung"); expect(await p.textContent(".va-meldung")).toMatch(/Leistungsnachweis anfordern: Stufe 2 → 3 gespeichert/); await bild(p, `netz-uebernommen-${b}`);
-    await p.click('[data-geste="autopilot-zurueck"]'); await p.waitForFunction(() => /Stufe 3 → 2 gespeichert/.test(document.querySelector(".va-meldung")?.textContent || ""));
-    expect(await p.evaluate(() => window.gesetzt)).toEqual([[{ id: "k_hoch", stufe: 3, grund: "Verlauf: 14 ausgeführt, 1 korrigiert, 0 Fehler in 28 Tagen" }, { profil: "chefin", darf: true }], [{ id: "k_hoch", stufe: 2, grund: "Rückgängig" }, { profil: "chefin", darf: true }]]); expect(await p.evaluate(() => window.lese)).toBe(3);
+    await p.click('[data-geste="autopilot-zurueck"]'); await p.waitForFunction(() => /folgt wieder dem Bereich/.test(document.querySelector(".va-meldung")?.textContent || ""));
+    expect(await p.evaluate(() => window.gesetzt)).toEqual([[{ id: "k_hoch", stufe: 3, grund: "Verlauf: 14 ausgeführt, 1 korrigiert, 0 Fehler in 28 Tagen" }, { profil: "chefin", darf: true }], [{ id: "k_hoch", stufe: null, grund: "Rückgängig" }, { profil: "chefin", darf: true }]]); expect(await p.evaluate(() => window.lese)).toBe(3);
     expect(fehler).toEqual([]); await p.close();
   }, 60000);
   it("sans le droit : pas de bouton ; un refus du serveur se dit ; la sortie mène au Gedächtnis", async () => {

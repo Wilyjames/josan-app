@@ -10,6 +10,7 @@
 import { MIN, TAG, STUNDE, NICHT_GELESEN, txt, obj, arr, ganz, zeitMs, zeitDe, uhrDe, dauerDe, mehrzahl, schutzWort, AKTION_WORT, PALIER_WORT,
   ablaufName, schrittName, istLohnAblauf, istAbwesenheit } from "./_form.js";
 import { STUFEN_WORT } from "./autonomie.js";
+import { ABLAUF_DOMAENE } from "../../../../../lib/vernetzung/domaenen.gen.js";
 
 export const TAKT_MIN = 15;              // le serveur passe tous les quarts d'heure (pg_cron « */15 »)
 export const UEBERFAELLIG_MIN = 60;      // au-delà : on ne promet plus de prochain passage
@@ -17,6 +18,18 @@ export const GEBREMST_TAGE = 7;
 const SCHONUNG = "Schritt einer Abwesenheit";
 
 const naechsteViertelstunde = (ms) => Math.floor(ms / (TAKT_MIN * MIN)) * TAKT_MIN * MIN + TAKT_MIN * MIN;
+
+const domaene = (k) => (Object.prototype.hasOwnProperty.call(ABLAUF_DOMAENE, txt(k)) ? ABLAUF_DOMAENE[txt(k)] : null);
+/** La paie, partout la même règle : comptée, jamais nommée. Netz : aussi le garde-fou « paie » du serveur (ses noms peuvent être chiffrés). */
+export const istLohnAuftrag = (a) => istLohnAblauf(a.ablauf) || domaene(a.ablauf) === "lohn" || domaene(a.geste) === "lohn";
+export const istLohnNetz = (a) => istLohnAblauf(a.ablauf_id) || a.schutz === "paie";
+/** LA source de ce qui attend encore au Netz (Ja ou Einspruch), pour tous les bâtiments : la Leitung lue, sinon son Verlauf. null = non lu. */
+export function offeneNetz(q = {}) {
+  const L = obj(q.leitung) && !q.leitung.fehler ? arr(q.leitung.offen) : null, V = obj(q.netzVerlauf) && !q.netzVerlauf.fehler ? arr(q.netzVerlauf.aktionen) : null, l = L || V;
+  if (!l) return null;
+  const offen = l.filter((a) => obj(a) && a.simuliert !== true && (a.zustand === "vorgeschlagen" || a.zustand === "wartet"));
+  return { liste: offen.filter((a) => !istLohnNetz(a)), lohn: offen.filter(istLohnNetz).length, ausLeitung: !!L };
+}
 
 export function netzTitel(a, q) {
   const wohin = a.aktion === "erinnern" && PALIER_WORT[a.palier] ? ` (${PALIER_WORT[a.palier]})` : "";
@@ -63,8 +76,8 @@ export function laufModell(q = {}, { jetzt } = {}) {
 
   // les ordres du Zwilling, sans la paie (elle reste manuelle : comptée, jamais nommée)
   const auftraege = A ? A.filter((a) => obj(a) && txt(a.id)) : [];
-  const lohn = auftraege.filter((a) => istLohnAblauf(a.ablauf)).length;
-  const mein = auftraege.filter((a) => !istLohnAblauf(a.ablauf));
+  const lohn = auftraege.filter(istLohnAuftrag).length;
+  const mein = auftraege.filter((a) => !istLohnAuftrag(a));
   const ausAuftrag = (a, zeit, mehr = {}) => zeile({ id: `auftrag:${a.id}`, von: "zwilling", titel: auftragTitel(a, q), ablauf: a.ablauf, stufe: a.stufe, zeit, mehr });
   const ausNetz = (a, zeit, mehr = {}) => zeile({ id: `netz:${a.ref || a.id}`, von: "netz", titel: netzTitel(a, q), ablauf: a.ablauf_id, stufe: a.stufe, zeit, mehr });
   const neu = (a, b) => (b.zeit ?? 0) - (a.zeit ?? 0) || a.id.localeCompare(b.id);   // garde:null-ok tri seulement
@@ -75,11 +88,10 @@ export function laufModell(q = {}, { jetzt } = {}) {
   for (const a of mein) { const z = zeitMs(a.ausgefuehrt_am); if (a.status === "ausgefuehrt" && z != null && z <= jetzt && jetzt - z <= TAG) getan.push(ausAuftrag(a, z, { imLauf: false })); }
 
   // propose, attend un Ja, attend la fin du délai d'Einspruch : les gestes ouverts du Netz (Leitung lue, sinon son Verlauf)
-  const offenNetz = L && arr(L.offen) ? L.offen : (V || []).filter((a) => !a.simuliert && (a.zustand === "vorgeschlagen" || a.zustand === "wartet"));
+  const offenNetz = (offeneNetz(q) || { liste: [] }).liste;
   const schlaegtVor = [], einspruch = [];
   const frist = (z) => ({ bis: z, bisText: z == null ? NICHT_GELESEN : zeitDe(z), rest: z == null ? null : z > jetzt ? dauerDe(z - jetzt) : null, abgelaufen: z == null ? null : z <= jetzt });
   for (const a of offenNetz) {
-    if (!obj(a)) continue;
     if (a.zustand === "vorgeschlagen") schlaegtVor.push(ausNetz(a, zeitMs(a.erstellt_am), { braucht: "dein Ja", schutz: txt(a.schutz) ? schutzWort(a.schutz) : null }));
     if (a.zustand === "wartet") einspruch.push(ausNetz(a, zeitMs(a.erstellt_am), frist(zeitMs(a.faellig_ab))));
   }
