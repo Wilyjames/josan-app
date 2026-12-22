@@ -24,13 +24,13 @@ textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkoste
 n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
-**22.12.2026 08:00Z — P6a PRÊT (fb55e87388) ; P6b 36957259e0 : voisins migrations en cours ; P6 « Liste » en écriture (wt-p6, NON commité).**
+**22.12.2026 08:08Z — P6a PRÊT ; P6b 75958fdd9b : voisins UTC verts (hors rouges h81), Berlin en cours ; P6 : banc 11/11, fiche écrite, app montée à faire.**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
 - **P3 PRÊT** c2/nicht-gelesen-p3-1221 @ 82e1cc1b6d, clé fix:v2_vertretung_nicht_erlaubt_1221 (CONTROLE-OK, poussée).
 - **P6a PRÊT** c2/nicht-gelesen-p6a-1221 @ fb55e87388 (CONTROLE-OK, poussée), clé fix:keine_quelle_1221 : « keine Quelle » pour Stand L0–L7, Art des Auftrags, Vertragspriorität ; banc 9/9.
-- **P6b EN COURS** c2/nicht-gelesen-p6b-1221 @ 36957259e0 (wt-p6b, sur P6a) : migration 20261222130100_vier_daten_basis_1220 + inverse + PGlite 8/8 ; fiche vier_daten → an.
+- **P6b EN COURS** c2/nicht-gelesen-p6b-1221 @ 75958fdd9b (wt-p6b, sur P6a) : migration 20261222130100_vier_daten_basis_1220 + inverse + PGlite 8/8 ; fiche vier_daten → an.
 - **P5 PRÊT** c2/nicht-gelesen-p5-1221 @ 6006e36c92 (CONTROLE-OK, poussée ; dans h91), clé fix:v2_zeit_fakten_echt_1221 : « Fakten: nicht gelesen » (écran Zeit, copie vide) → renvoi au bloc réel Vier Daten ; dépend de concept:v2_vier_daten_basis_1220 AN.
 - **P4 EN PROD** (h90, n°191) c2/nicht-gelesen-p4-1221 @ 376dc8cf91 (CONTROLE-OK, poussée) : migration I166c 20261219506321 + inverse + banc PGlite (sans clé : additive) — MIGRATION À POSER.
 
@@ -44,7 +44,7 @@ n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes l
 
 ## 4. En ce moment
 - P6b : ng/p6b-voisins.sh wt-p6b (UTC puis Berlin). Ensuite push, lot_fini, PRÊT.
-- P6, worktree wt-p6, branche c2/nicht-gelesen-p6-1221 (sur P6b 36957259e0), PAS ENCORE COMMITÉ, clé fix:v2_zeit_liste_versand_1221 :
+- P6, worktree wt-p6, branche c2/nicht-gelesen-p6-1221 (sur P6b 75958fdd9b), PAS ENCORE COMMITÉ, clé fix:v2_zeit_liste_versand_1221 :
   src/lib/v2Zufuhr.js (+ v2PlanVersandLaden : state:wa + nichtGesendeteSchichten), src/modules/v2/ansicht/zeit/listeVersand1221.js
   (nouveau), V2ZeitBand.jsx (schnittModell, sm). Écran Zeit, « Liste » en vue jetzt/Vorausschau ; Rückblick reste « nicht gelesen ».
   Reste : banc, fiche, générés, app montée avec un state:wa inventé, voisins.
