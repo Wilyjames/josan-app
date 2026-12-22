@@ -7,8 +7,8 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 06:46Z UTC — P2/P3 en staging (entrent avec h90). dokumente_koepfe : mesuré et audité, PROPOSITION P4 envoyée à COORD2 ;
-  j'attends ses tailles de champs en prod (requête en lecture seule) et son accord avant de coder.
+- 06:47Z UTC — P4 (têtes allégées) NON LIVRÉ : en prod 328 têtes ≈ 0,73 Mo, dont zuErgaenzen 67 % (LU par l'écran) ;
+  champs jamais lus ≈ 81 Ko (11 %), rien de mesurable au téléphone. Relevé des 123 RPC sans argument en cours.
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
@@ -31,19 +31,18 @@
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- En attente de COORD2. Audit fait : têtes passées par normDokument (objekt.js:595-691) ; jamais lus sur une tête :
-  modellVersion, vorlageVersion, folgeVon, lnSchicht, sammelverantwortlicher, verteilt, umlauf, verlauf, et 7 sous-champs
-  de signature (maId, konto, von, ereignisId, empfangAm, inhaltEmpreinte, modus) ; tout champ inconnu est jeté côté client.
-  Proposé : P4 perf:koepfe_schlank_1222 (AUS), une liste blanche des champs lus, côté serveur et côté client.
+- Relevé des 123 RPC sans argument (Chefin, Berlin, clés de prod + perf déjà en prod), monde grossi.
+  1er passage (sans zwilling_satz / netz_wort_memo) : > 150 ms hors déjà traitées : netz_schutz_liste 184,
+  dokumente_offene_pflicht_zaehlen 174 (faux documents du banc ?), zwilling_autonomie_lesen 156, zwilling_eine_hand_lesen 156.
 
 ## 5. Prochaines étapes
-1. Avec les tailles de prod et l'accord de COORD2 : P4 (migration 20261222124000, clé AUS, banc « même écran à l'octet »).
-2. Si le gain est sous ≈ 20 % : rien.
+1. Confirmer la liste (2e passage), envoyer la proposition à COORD2, puis un paquet par RPC (clé perf:<nom>_1222 AUS).
 
 ## 6. Reste
-- P4 dokumente_koepfe_stand_seit (à mesurer, puis à proposer).
+- Les RPC > 150 ms du relevé (à confirmer).
 
 ## 7. Comment reprendre
+- Relevé : `TZ=Europe/Berlin node <scratchpad>/alle.mjs cles.txt` (depuis un arbre h88+ ; 123 RPC sans argument, Chefin, médiane de 3).
 - `git fetch origin c2/vitesse-serveur-p2-1222 c2/vitesse-serveur-p3-1222` (base h88 ; P3 empilée sur P2)
 - Bancs : `TZ=UTC npx vitest run src/__tests__/c2-vitesse-serveur-1222/<fichier> --maxWorkers=1` (puis TZ=Europe/Berlin)
 - Clés prod : `awk -F'\t' '$2=="an"{print $1}' docs/plan-1217/controle/CLES-PROD-1330.tsv > cles.txt` (bus)
