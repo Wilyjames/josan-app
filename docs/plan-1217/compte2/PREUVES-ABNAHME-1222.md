@@ -64,3 +64,70 @@ Un verdict « vu » ne se donne que sur la version de contrôle réunie. Les fic
 ## AU-2.1 · Rejoué avec les clés de contrôle (22.12 11:55Z)
 
 e501a72ff2c, une ligne fautive retirée dans ma copie. Tagesübersicht : « 7,5 Std. fehlen, Engpass: Bestätigt, 82,5 Std. beauftragt (21.12.–22.12.) ». Lage : 75 von 82,5. Zwilling-Steuerung : 82,5 beauftragt, 7,5 verloren, Engpass « Bestätigt ». **Les trois disent la même chose.** À confirmer une fois sur la tête corrigée, puis « vu ». La semaine entière (300 contre 360, 450 contre 435) reste ouverte, prise par PLAN-STUNDE.
+
+
+# Lot 4 · Prévision, économie, mémoire, autopilote, réglages (testeur C, compte 4, 22.12 12:15 à 12:35Z)
+
+**Commun à toutes les fiches du lot 4**
+- **Version** : reprise/c2-hotfix-h94-1222 @50f7da4be46, plus une seule correction prise en local, c2/fix-ville-lente-1222 @dc9ba795ab5 (`plan1222/register.js`). Sans elle la ville ne répond pas : un redessin dure 3,3 s. Avec elle, 0,06 à 0,18 s, mesuré cinq fois.
+- **Clés** : CLES-CONTROLE-H94.tsv, 2004 clés. **Rôle** : Geschäftsführung, sauf mention. **Semaine** inventée KW 52. Animations réduites, une seule page ouverte, base d'essai.
+- **Cas ajoutés à la main dans la base d'essai** : dix confirmations closes autour de leur Frist, neuf semaines d'heures de plus, une correction tardive (450 → 420), un fait avec ses quatre dates, 25 ordres de l'autopilote (14 exécutés, 3 repris, 4 en erreur, 4 refusés avec motif), une série de mesures (4 exécutés, 3 corrigés, 8 erreurs).
+- « en partie » : ce qui est écrit marche, il manque une partie de la demande. Images : `captures-plan-1222/abnahme/lot4/`.
+
+## AU-9.4 et AU-9.5 · « Ich will die Bestätigungen früher » (1440 et 390)
+- **Clics** : « Einstellen », « Mehr Schichten rechtzeitig bestätigt », « Mehr (163) », « Wert wählen », « + », « Übernehmen » : **six**. Autre porte vue à 1440 : la gare « Bestätigt », « Einstellen » ; là, le bon réglage est dans les trois premiers.
+- **Attendu** : le réglage, son origine, le délai, le responsable ; avant l'accord, quatre semaines rejouées, sans promesse sur les gens.
+- **Obtenu** : 2 → 3 Tage : « 15 Std. wären früher aufgefallen. Mit 3 Tage wären in den letzten vier Wochen 4 von 7 Fälle zu spät gewesen. Heute zählen 2. Diese Stunden sind damit nicht gerettet. » 2 → 1 Tag : 7,5 Std. plus tard, 1 cas sur 7. Compté à la main sur les dix cas (trois sortent des 28 jours) : juste. Ni l'origine ni le responsable ne sont dits.
+- **Relecture** : `zwilling_frist` = 3, actif ; page rechargée : 3 Tage ; « Hat es gewirkt » montre l'heure et l'auteur ; « Rückgängig » : inactif, « Es gilt wieder der Wert von vorher ». Pareil à 390, rien ne déborde.
+- **Limite** : la seule ligne `schicht_unbestaetigt` écrite par l'app n'a ni Frist ni heures. Sans mes cas, l'écran dit « keinen solchen Fall ».
+
+## AU-6.14 · Six réglages essayés sans accord (1440)
+| Réglage | Effet montré sur le présent | Sur quatre semaines |
+|---|---|---|
+| Objectif 98 → 97 % | oui : 80,9 → 80 Std., il manque 5 au lieu de 5,9 | non |
+| Frist 2 → 3 Tage | non | oui |
+| Suppléance → niemand | oui : 340 sortes de tâches sans personne | non |
+| Autonomie du Betrieb → informiert | oui : 0 von 765, 713 de moins | non |
+| Titulaire | non : « ändert keine gemessene Stunde » ; une seule personne au choix dans mes données | non |
+| Distribution | pas trouvée dans le panneau « Einstellen » ; dans le code, son effet est toujours « nicht berechenbar » | non |
+
+**Relecture** : dix tables de réglages comparées avant et après, identiques.
+
+## AU-9.6, 9.7, 9.8 · Portées, objectif automatique, niveaux
+- **Ouvert à 1440** : gare « Bestätigt » (8 réglages), gare « Nachgewiesen », profil Einsatzleitung (17), suppléances (15 profils), 10 domaines, page « Alle Einstellungen » (1.168).
+- **Portée client** : écrite dans `plan1222/regler/kunde.js`, mais aucun écran ne l'appelle.
+- **Objectif automatique** : gare 5, « Diese Stufe wurde in den letzten 5 Wochen nicht gemessen. Ohne Messung gibt es kein Ziel. » **Pas joué** : le délai entre geste et mesure, les relances répétées, l'adaptation après quatre semaines.
+- **Niveaux** : « Er informiert dich », « Er schlägt vor », « Er fragt dich und macht es nach deinem Ja », « Er macht es, du kannst widersprechen », « Er macht es und passt auch seine Schwellen an ». Monter est une décision.
+- **Rôle Einsatzleitung, 1440** : les réglages se lisent, « Das stellen nur die Geschäftsführung und der Administrator ein. »
+
+## AU-6.9 · L'autopilote (1440 ; lu aussi à 390)
+- **Clics** : Autopilot Planung, « Plan senden », « Übernehmen: Stufe 3 », « Rückgängig ». Le bâtiment a été ouvert par le code : il n'a pas de marque à toucher sur la carte de départ.
+- **Obtenu** : « Der Verlauf trägt Stufe 4 nicht: 4 ausgeführt, 3 korrigiert, 8 Fehler in 28 Tagen. Künftig: Er macht es nach deinem Ja. » **Relecture** : 3, puis 4.
+- **Manque** : après huit erreurs, il continue au niveau 4 ; il conseille, il ne se suspend pas. Le moteur est en « Testmodus » et n'a jamais tourné dans le banc : sa propre suspension n'a pas pu être vue. Dernier passage « noch keiner », prochain « nicht gelesen ». **Pas joué** : la donnée qui vieillit.
+
+## AU-6.8 · La mémoire (1440)
+Quatre refus de la même proposition, avec motif. Autopilot Verwaltung : « 4-mal · Ein Mensch hat Nein gesagt ». Gedächtnis : « 0 Entscheidungen gelesen », « Noch keine Lehre festgehalten ». Ni le motif ni la leçon. Les refus ont été posés à la main en base, pas par le geste.
+
+## AU-1.6 · Le résultat contre la promesse (1440)
+Date des réglages reculée de 22 jours. « Hat es gewirkt » : « Stunden geplant: 100 % in der Woche davor, 100 % in der Woche ab 14.12.2026 » pour la Frist des confirmations. La mesure n'est pas celle du réglage, la promesse (15 Std.) n'est pas rappelée, aucune correction n'est proposée.
+
+## AU-6.6 et AU-9.3 · La prévision (1440 et 390)
+- Gares « Bestätigt » (deux largeurs) et « Nachgewiesen » (1440) : « Woche ab 14.12.2026: 420,5 Std. vorhergesagt, 442,5 eingetroffen, 22 mehr ». Semaine suivante 425,3 (344,5 à 506, 9 rejeux, 26,2 d'écart moyen), 4 semaines 1701, 13 semaines 5528,3, « noch nie prüfbar ». 420,5 recalculé à la main : juste.
+- **Défaut** : la valeur du 30.11 n'a été écrite que le 22.12 et sert pourtant à prévoir le 14.12. Sans les deux valeurs venues après, le calcul donne 415,8.
+- AU-9.3 : cherché dans Zeit, les gares, Finanzen et Vorausschau, et dans le code. Aucun tableau de l'erreur par chantier et motif, ni alertes sans suite, ni risques manqués.
+
+## AU-9.1 et AU-9.2 · Le temps (1440 ; premiers blocs relus à 390)
+- Bâtiment « Zeit » : Rückblick 7 Tage, Jetzt, 24 Std., 7, 30 et 90 Tage s'ouvrent, chacun avec sa date et sa précision.
+- La table garde 450 → 420 (19.12, avec motif) puis 420 → 450 (22.12, l'app elle-même). L'écran dit « Bestätigt · Woche ab 07.12.2026: damals nicht gelesen » et « Frühere Werte vor einer Korrektur: nicht gelesen ».
+- Quatre dates : « 0 von 96 Fakten mit allen vier Daten ». Le fait clos qui les a toutes n'est pas dans la liste.
+
+## AU-3b.6 · Les risques à leur date (1440 ; contenu relu à 390)
+Vorausschau : « 22 Befunde kommen auf euch zu, der nächste morgen ». Exemple : « 1 Posten ohne Person: Testdorf BÜ, in 3 Tagen, 25.12.2026, Zuständig: Einsatzleitung, Herkunft: Wochenplan ». Il manque le mode « Vorschau » du bandeau, l'incertitude et le choix de l'horizon. À 390, le bâtiment a été ouvert par le code.
+
+## AU-6.7 · L'économie (1440)
+- « Wenn? », une personne malade, « Damit weiterrechnen » : Ersatz contre Absagen, en heures seulement. « Nicht berechnet: Fahrgemeinschaft, Leistungsnachweis, Rechnung und Lohn. » Aucun trajet, lit ou coût ne départage les options.
+- Finanzen, même page : « Defizit: 0 bestätigt, Ergebnis nicht berechenbar », puis « Defizit bestätigt: −2.307,68 € », puis « −39.306 € Gewinn gemessen » (montants inventés).
+- Einsatzleitung : « Beträge nur für die im Auftrag genannten Personen sichtbar. » Ni gratuit ni optimal. Conforme.
+
+## AU-9.9 · Les sept organes (1440)
+Sinne (17 von 36 verbunden), Vorausschau (8 von 11), Vorschläge (9 von 28), Probe (8 von 18), Hände (13 von 23), Gedächtnis (4 von 14), Stimme (11 von 34). Chacun dit ce qu'il fait maintenant et montre ses liaisons, « verbunden » ou « teilweise verbunden ». Les assistants y sont, avec leur gare.
