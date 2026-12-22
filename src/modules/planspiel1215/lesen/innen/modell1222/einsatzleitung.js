@@ -18,7 +18,7 @@ export const STUFEN = Object.freeze([
 ]);
 const STUFE_DES_PUNKTS = { luecke: "bedarf", unbesetzt: "bedarf", unterbesetzt: "besetzung", abwesend: "besetzung", problem: "besetzung", unbestaetigt: "bestaetigung", tuev: "bereitstellung", werkstatt: "bereitstellung", fahrt: "bereitstellung", durchfuehrung: "durchfuehrung", ln: "nachweis" };
 /** L'étiquette dit la raison en deux mots ; la phrase entière est dans la fiche. */
-const KURZ = { abwesend: "Person abwesend", tuev: "Fahrzeug ohne TÜV", werkstatt: "Fahrzeug steht", durchfuehrung: "nicht eingetragen", ln: "Nachweis offen", fahrt: "Fahrt offen" };
+const KURZ = { abwesend: "Person abwesend", tuev: "Fahrzeug ohne TÜV", werkstatt: "Fahrzeug steht", durchfuehrung: "nicht eingetragen", ln: "Nachweis offen", fahrt: "Fahrt offen", projekt: "Projekt unklar" };
 const REIHE = STUFEN.map((s) => s.id);
 
 /** La pièce d'une Schicht : la première étape qui l'arrête ; rien ne l'arrête → elle travaille, puis sort. */

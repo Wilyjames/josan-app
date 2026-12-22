@@ -6,7 +6,6 @@
 import { laufVorbereiten, montagVon } from "../../../../v2/anschluss/echt.js";
 import { personenEindeutig, nurImPlan } from "../../../../v2/anschluss/personEindeutig1222.js";
 import { v2Werkzeuge } from "../../../../v2/anschluss/werkzeugTor.js";
-import { fahrerAusApp } from "../../../../v2/ressourcen/lesen/fahrzeugeLesen.js";
 import { tagVon, plusTage, istIsoTag, berlinMinuten } from "../../../../v2/kern/zeit.js";
 
 export const liste = (x) => (Array.isArray(x) ? x : []);
@@ -72,18 +71,26 @@ export function weltLesen(stand, montage) {
     nichtGelesen: Object.entries(welt.personal.quellen || {}).filter(([, q]) => q !== "gelesen").map(([q]) => q) };
 }
 
+/** Le permis à `bis`, dit par l'outil du Fuhrpark. La règle de la maison (fuhrpark/logic.js, n° 332) : périmé est un fait → « ungueltig » ;
+ *  pas saisi, ou sans numéro, est une lacune → « unbekannt », à confirmer. Une donnée absente ne coupe jamais une Schicht. */
+function scheinStand(akten, id, bis) {
+  const f = v2Werkzeuge().fuehrerscheinStatus, akte = akten && akten[id];
+  if (!akte || typeof f !== "function") return "unbekannt";
+  const s = f(akte, new Date(bis * 60000));
+  return s && s.fahrbereit ? "gueltig" : s && s.status === "abgelaufen" ? "ungueltig" : "unbekannt";
+}
 const teamJe = (welt) => { const m = new Map(); for (const z of liste(welt.personal && welt.personal.zuteilungen)) { if (!m.has(z.engagementId)) m.set(z.engagementId, new Set()); m.get(z.engagementId).add(z.ressourceId); } return m; };
 /** Le conducteur est toujours pris dans l'équipe du moment, avec son permis lu à la fin de la Schicht (non lu : « unbekannt »). */
 export function fahrerSetzen(welt, stand) {
   if (!welt || !liste(welt.engagements).some((e) => e.fahrzeug)) return welt;
-  const team = teamJe(welt), W = v2Werkzeuge();
+  const team = teamJe(welt);
   const akten = stand && stand.fuehrerscheine && typeof stand.fuehrerscheine === "object" ? stand.fuehrerscheine : null;
   return { ...welt, engagements: welt.engagements.map((e) => (!e.fahrzeug ? e
-    : { ...e, fahrzeug: { ...e.fahrzeug, fahrer: fahrerAusApp({ personIds: [...(team.get(e.engagementId) || [])], fuehrerscheine: akten, bis: e.segment.bis }, W) } })) };
+    : { ...e, fahrzeug: { ...e.fahrzeug, fahrer: [...(team.get(e.engagementId) || [])].map((personId) => ({ personId, fuehrerschein: scheinStand(akten, personId, e.segment.bis) })) } })) };
 }
 /** Le permis d'une personne pour la recherche : tel qu'il vaut à `bis`. */
 export const scheinVon = (stand, bis) => {
   const akten = stand && stand.fuehrerscheine && typeof stand.fuehrerscheine === "object" ? stand.fuehrerscheine : null;
-  return (id) => fahrerAusApp({ personIds: [id], fuehrerscheine: akten, bis }, v2Werkzeuge())[0].fuehrerschein;
+  return (id) => scheinStand(akten, id, bis);
 };
 export { istIsoTag, plusTage, tagVon };

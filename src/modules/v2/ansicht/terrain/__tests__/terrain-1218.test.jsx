@@ -9,6 +9,7 @@
 //  Données INVENTÉES (Baustelle A, B), aucune personne réelle.
 // ============================================================
 import fs from "node:fs";
+import { vorParcours } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach, vi } from "vitest";
@@ -246,7 +247,7 @@ describe("⑤ gardes", () => {
   it("hôtes : une ligne existante complétée, aucune ligne ajoutée", () => {
     for (const p of ["src/modules/ma-design/MaHeute.jsx", "src/modules/v2/ansicht/V2LageKopf.jsx", "src/modules/v2/ansicht/planHost.jsx"]) expect(WC(lies(p)), p).toBe(WC(basis(p)));
     expect(ohneErgaenzungen(lies("src/modules/zwillingRegler/leitstand/Leitstand.jsx")), "Leitstand.jsx à l'octet (banc V2-RACCORD)").toBe(basis("src/modules/zwillingRegler/leitstand/Leitstand.jsx"));
-    for (const p of ["src/legacy/App.jsx", "src/components/AssistentFrage.jsx"]) { try { expect(ohneReiterEmoji(lies(p), p), p).toBe(basisVon(p)); } catch (e) { if (!/ENOENT|exists on disk/.test(String(e))) throw e; } }
+    for (const p of ["src/legacy/App.jsx", "src/components/AssistentFrage.jsx"]) { try { expect(ohneReiterEmoji(vorParcours(p, lies(p)), p), p).toBe(basisVon(p)); } catch (e) { if (!/ENOENT|exists on disk/.test(String(e))) throw e; } }
   });
   it("App.jsx : depuis la base, seul R7-FIX 7c9d345f77 (3 lignes existantes complétées, AUS = inchangé) ; aucune ligne ajoutée", () => {
     const vorher = basis("src/legacy/App.jsx"); const r7 = APP_R7("src/legacy/App.jsx");

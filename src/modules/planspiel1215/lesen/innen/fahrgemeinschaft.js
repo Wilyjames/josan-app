@@ -16,7 +16,7 @@
 //   · signale     = la file des signaux : [{ code|regel|typ, objektId? }].
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, innenSchluessel,
+  NICHT_GELESEN, leerWort, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
 import { kwGrenzen, kwVon, inKw, standKw } from "./kw.js";
@@ -44,6 +44,7 @@ export function lesenInnenFahrgemeinschaft(quellen = {}, { profil = null, heute 
   void namen;   // la règle des noms est namenRegel
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
+  const leer = leerWort(q);
   const tag = isoTag(heute) || null;
   // la KW du curseur de la ville (opt.kw, « 2026-W51 ») ; sans elle, celle du jour
   const g = kw || tag ? kwGrenzen(kw || kwVon(tag)) : null;
@@ -72,7 +73,7 @@ export function lesenInnenFahrgemeinschaft(quellen = {}, { profil = null, heute 
     objekte.push({ id, art, titel: art === "vorschlag" ? "Vorschlag Fahrgemeinschaft" : "Fahrgemeinschaft",
       zustand: stat(f.status || (art === "vorschlag" ? "Vorschlag" : "")), zustandText: stat(f.status || (art === "vorschlag" ? "Vorschlag" : "")),
       stand: NICHT_GELESEN,
-      werte: { tag: isoTag(f.datum), mitfahrer: mit.length, plaetze: typeof f.plaetze === "number" && f.plaetze > 0 ? f.plaetze : NICHT_GELESEN },
+      werte: { tag: isoTag(f.datum), mitfahrer: mit.length, plaetze: leer(typeof f.plaetze === "number" && f.plaetze > 0 ? f.plaetze : "", f, "plaetze") },
       innen: null });
     const bs = txt(f.baustelle), bid = bs && bauId ? bauId(bs) : null;
     if (bid) links.push({ von: id, nach: `baustelle:${bid}`, art: "fahrt_zu" });

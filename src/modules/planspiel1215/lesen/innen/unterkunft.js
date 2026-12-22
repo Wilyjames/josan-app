@@ -14,7 +14,7 @@
 //  Une Belegung : période (von, bis) + « belegt » ; jamais un lieu.
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, innenSchluessel,
+  NICHT_GELESEN, leerWort, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
 import { kwGrenzen, kwVon, ueberlapptKw, standKw } from "./kw.js";
@@ -50,6 +50,7 @@ export function lesenInnenUnterkunft(quellen = {}, { profil = null, heute = null
   void namen;   // la règle des noms est namenRegel
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
+  const leer = leerWort(q);
   const tag = isoTag(heute) || null;
   // la KW du curseur de la ville (opt.kw, « 2026-W51 ») ; sans elle, celle du jour
   const g = kw || tag ? kwGrenzen(kw || kwVon(tag)) : null;
@@ -71,15 +72,15 @@ export function lesenInnenUnterkunft(quellen = {}, { profil = null, heute = null
     const hid = `haus:${txt(u.id)}`;
     const imKw = g ? liste(u.belegungen).filter((b) => istObj(b) && ueberlapptKw(isoTag(b.von), isoTag(b.bis) || null, g)) : [];
     const plaetze = typeof u.plaetze === "number" && Number.isFinite(u.plaetze) && u.plaetze > 0 ? u.plaetze : NICHT_GELESEN;
-    objekte.push({ id: hid, art: "haus", titel: txt(u.name) || "Unterkunft", zustand: txt(u.status) || NICHT_GELESEN, zustandText: txt(u.status) || NICHT_GELESEN,
-      stand: NICHT_GELESEN, werte: { plaetze, belegtInKw: g && team ? imKw.length : NICHT_GELESEN }, innen: null });
+    objekte.push({ id: hid, art: "haus", titel: txt(u.name) || "Unterkunft", zustand: txt(u.status) || NICHT_GELESEN, zustandText: txt(u.status) || leer("", u, "status"),
+      stand: NICHT_GELESEN, werte: { plaetze: leer(plaetze, u, "plaetze"), belegtInKw: g && team ? imKw.length : NICHT_GELESEN }, innen: null });
     const bs = txt(u.baustelle);
     if (bs) { const id = bauId ? bauId(bs) : null; if (id) links.push({ von: hid, nach: `baustelle:${id}`, art: "fuer_baustelle" }); }
     for (const b of imKw) {
       if (!txt(b.id) || !sicht(b.maId)) continue;
       const bid = `belegung:${txt(b.id)}`, z = belegungZustand(b, g);
       objekte.push({ id: bid, art: "belegung", titel: "Belegung", zustand: z, zustandText: ZUSTAND_TEXT[z],
-        stand: NICHT_GELESEN, werte: { von: isoTag(b.von) || NICHT_GELESEN, bis: isoTag(b.bis) || "offen", belegt: true }, innen: null });
+        stand: NICHT_GELESEN, werte: { von: leer(isoTag(b.von), b, "von"), bis: isoTag(b.bis) || "offen", belegt: true }, innen: null });
       links.push({ von: bid, nach: hid, art: "in_haus" });
       if (txt(b.maId)) { links.push({ von: bid, nach: `mitarbeiter:${txt(b.maId)}`, art: "fuer" }); N.add(txt(b.maId), txt(b.name)); }
       if (z === "laeuft" || z === "endet") belegungIds.push(bid);
