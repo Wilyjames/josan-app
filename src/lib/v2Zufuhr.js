@@ -132,3 +132,24 @@ export function v2PlanVersandLaden({ weeks = null, sd = null, lesen = null, fris
     })
     .catch(() => null);
 }
+
+/** C2-NICHT-GELESEN P7 (22.12.2026, compte 2) — fix:v2_lage_horizont_1221 (clé lue par la V2, pas ici) : LES SEMAINES DU PLAN jusqu'à
+ *  90 jours, par le même chemin que v2WocheLaden (index du plan, puis planung.wochenLesen en LECTURE PURE, `basis: false`). Rien n'est
+ *  écrit ni déposé : résultat pur. Une semaine de l'index que le serveur n'a pas rendue est NOMMÉE (`ungelesen`, son lundi) : les
+ *  horizons qu'elle touche restent « nicht gelesen ». Index illisible ou erreur → null.
+ *  @returns Promise<null | { weeks: [], ungelesen: ["AAAA-MM-JJ"] }> */
+export function v2HorizontLaden({ tage = 91, heute = null, plan = null } = {}) {
+  return Promise.all([plan || import("../data/repositories/planung.js"), import("./ladeplan.js"), import("./dates.js")])
+    .then(async ([pl, lp, da]) => {
+      const idx = await pl.planungRepository.listWeeks();
+      if (!Array.isArray(idx)) return null;
+      const h = heute || da.today0();
+      const von = new Date(h.getFullYear(), h.getMonth(), h.getDate()).getTime();
+      const bis = new Date(h.getFullYear(), h.getMonth(), h.getDate() + tage + 6).getTime();   // la semaine finit ≤ 6 jours après son dernier jour utile
+      const tags = [...new Set(idx)].filter((t) => { const e = t && lp.tagEnde(t); return e && e.getTime() >= von && e.getTime() <= bis; });
+      const roh = tags.length ? await pl.wochenLesen(tags, { basis: false, werfen: true }) : [];
+      const montag = (t) => { const e = lp.tagEnde(t); const d = new Date(e.getFullYear(), e.getMonth(), e.getDate() - 6); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+      return { weeks: roh.filter(Boolean), ungelesen: tags.filter((t, i) => !roh[i]).map(montag) };
+    })
+    .catch(() => null);
+}
