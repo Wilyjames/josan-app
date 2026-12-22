@@ -1,6 +1,6 @@
 // ============================================================
 //  PLANSPIEL 1222 · ville-passation (K5) — le montage : montieren(app). Chargé à la demande, clé planspiel:ville_passation_1222 AN
-//  seulement (tor.js). Trois choses, ajoutées à la ville actuelle : le lien de passation entre deux bâtiments, la passation en tête de
+//  seulement (compte4/lots/ville-passation.js). Trois choses, ajoutées à la ville actuelle : le lien de passation entre deux bâtiments, la passation en tête de
 //  la fiche du profil, et la relecture quand la ville relit. Rien n'est retiré, aucune porte d'écriture neuve.
 // ============================================================
 import { createElement, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
@@ -22,7 +22,7 @@ import { STIL } from "./stil.js";
 
 export const name = (p) => DROLE_LABEL[p] || "ein Profil";
 const RANG = { laeuft: 0, zurueck: 1, geplant: 2 };
-const Z = { app: null, eigen: null, modell: null, wahl: null, wurzel: null, platz: null, welt: null, blick: null, weg: null, lauf: 0, bus: null };
+const Z = { app: null, eigen: null, modell: null, wahl: null, wurzel: null, platz: null, welt: null, blick: null, weg: null, q: null, lauf: 0, bus: null };
 
 const HOERER = new Set();
 const abonnieren = (f) => { HOERER.add(f); return () => HOERER.delete(f); };
@@ -90,12 +90,24 @@ export async function neuLesen(t) {
 let UHR = null;
 const spaeter = () => { clearTimeout(UHR); UHR = setTimeout(() => { neuLesen().catch(() => {}); }, 1200); };
 
-/** Pose le paquet sur la ville prête ; rappelé à chaque lecture de l'hôte. `t` : les portes (bancs). */
-export function montieren(app, t) {
-  if (!app || !document.querySelector(".ps1215 .pl.pl-in-app")) return false;
-  Z.app = app;
+const stadtDa = () => !!document.querySelector(".ps1215 .pl.pl-in-app");
+function stellenAuf(app, t) {
+  Z.app = app; Z.q = app._q;
   if (!document.getElementById("vp1222-stil")) { const s = document.createElement("style"); s.id = "vp1222-stil"; s.textContent = STIL; document.head.appendChild(s); }
   if (window.PL && window.PL.auf && Z.bus !== window.PL) { Z.bus = window.PL; window.PL.auf("blatt", (id) => { Z.wahl = id || null; if (Z.app) ficheMalen(); }); }
   rechnen();   // ce qui est déjà lu d'abord
-  return neuLesen(t).then(() => true, () => false);
+  neuLesen(t).catch(() => {});
+}
+let WACHE = null;
+/** L'entrée commune (compte4/tor.js), rappelée AVANT chaque lecture de la ville : une seule attente à la fois. Le paquet se pose quand la
+ *  ville est là et que sa lecture est arrivée ; ensuite il recalcule dès que la ville a relu, et s'arrête quand elle n'est plus là. */
+export function montieren(app, t, { ruhe = 250, blick = 2000, versuche = 480, nachOhneNeu = 40 } = {}) {
+  if (!app || typeof document === "undefined") return false;
+  clearTimeout(WACHE); const vorher = app._q; let n = 0;
+  const schauen = () => { if (!stadtDa()) { WACHE = null; return; } if (app._q && app._q !== Z.q) { Z.q = app._q; try { rechnen(); } catch (e) { console.error(e); } } WACHE = setTimeout(schauen, blick); };
+  const warten = () => {
+    if (stadtDa() && app._q && (app._q !== vorher || n >= nachOhneNeu)) { stellenAuf(app, t); WACHE = setTimeout(schauen, blick); return; }
+    n += 1; WACHE = n < versuche ? setTimeout(warten, ruhe) : null;
+  };
+  warten(); return true;
 }
