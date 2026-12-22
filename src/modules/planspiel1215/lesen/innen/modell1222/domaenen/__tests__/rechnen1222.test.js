@@ -36,7 +36,7 @@ describe("absence et refus", () => {
     for (const o of M.objekte.filter((x) => x.art === "schicht" && /Abwesend/.test(x.grund || ""))) expect(bed(o, "bestaetigt").name).not.toMatch(/nicht gelesen/);
   });
   it("un refus dit la correction attendue ; la porte mène au contrôle, pas au Archiv ; le Sakra voit le même arriéré", () => {
-    const o = berichte(opt()).objekte.find((x) => x.stufe === "frueher"); expect(o.fuenf.fehlt).toBe("Erwartet: ein korrigierter Nachweis. Grund der Ablehnung: Unterschrift unleserlich."); expect(o.tuer.name).toBe("Tür zu LN-Management");
+    const o = berichte(opt()).objekte.find((x) => x.stufe === "korrektur" && /^ln-woche:/.test(x.id)); expect(o.fuenf.fehlt).toBe("Erwartet: ein korrigierter Nachweis. Grund der Ablehnung: Unterschrift unleserlich."); expect(o.tuer.name).toBe("Tür zu LN-Management");
     const s = sakra(opt()).objekte.find((x) => x.id === o.id); expect(s).toMatchObject({ stufe: "nachweis", grund: o.grund });
   });
 });

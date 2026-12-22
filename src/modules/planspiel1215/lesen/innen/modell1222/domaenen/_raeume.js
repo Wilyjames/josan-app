@@ -37,7 +37,7 @@ export const RAEUME = Object.freeze({
     R("tagesberichte", "Tagesberichte", "Schreibpult", "Kein Tagesbericht ist offen.", ["tbStand"]),
     R("offen", "Nachweis einholen", "Posteingang", "Kein Nachweis ist einzuholen.", ["weeks", "lnStaende", "lnDigital"]),
     R("pruefung", "LN-Management", "Prüftisch", "Kein Nachweis wartet auf die Prüfung.", ["weeks", "lnStaende"]),
-    R("korrektur", "Korrektur", "Rückgabefach", "Kein Nachweis ist zurückgegeben.", ["weeks", "lnStaende"]),
+    R("korrektur", "Korrektur", "Rückgabefach", "Kein Nachweis ist zurückgegeben, auch nicht aus früheren Wochen.", ["weeks", "lnStaende"]),
     R("fertig", "Archiv", "Aktenschrank", "Diese Woche ist noch nichts vollständig abgeschlossen.", ["weeks"]),
   ]),
   mitarbeiter: Object.freeze([
