@@ -3,7 +3,8 @@
 //  handPlan lit et dit ; handAusfuehren relit, exécute dans l'ordre, s'arrête au premier refus et dit ce qui est fait ;
 //  handZurueck défait, le dernier d'abord. Aucune écriture directe : chaque pas est un geste existant de l'app (katalog.js).
 // ============================================================
-import { STAND, pflichtVon } from "./_vertrag.js";
+import { ART, STAND, pflichtVon } from "./_vertrag.js";
+import { villePrognoseAn } from "../ville-prognose/schalter.js";
 import { handgriff } from "./katalog.js";
 import { echtePorten } from "./porten.js";
 import { txt, isoVon, HandNein } from "./form.js";
@@ -150,10 +151,13 @@ export async function handAusfuehren(plan, { ja = false, ohne: ohne0 = [], zuges
   return erg;
 }
 
+/** C4-PROGNOSE (clé planspiel:ville_prognose_1222) : la case du plan touchée (« weekTag|block|tag|pi »), jamais une personne : après la Schicht,
+ *  le résultat se compare ainsi à la promesse (ville-prognose/promise.js). Clé AUS : la ligne du Verlauf reste celle d'hier. */
+export function postenVon(s) { const w = (s && s.aktion && s.aktion.werte) || {}; return [ART.ersatz, ART.besetzen, ART.bestaetigen].includes(s && s.art) && txt(w.weekTag) && [w.block, w.tag, w.pi].every((x) => Number.isInteger(Number(x)) && x !== "" && x != null) ? [w.weekTag, w.block, w.tag, w.pi].join("|") : null; }
 /** Une ligne au Verlauf par « Übernehmen » (chaque geste de l'app a déjà la sienne) : ni nom de personne touchée, ni montant. */
 async function spur(p, aktion, plan, erg) {
   const wer = p.wer();
-  try { await p.verlauf({ domaene: "system", aktion, akteur: wer.name, rolle: p.profilName(wer.drole), ref: plan.planId || plan.id, vorher: null, nachher: erg.stand, details: { simuliertAm: plan.simuliertAm || null, ...(plan.titel ? { titel: plan.titel.slice(0, 120) } : null), ...(Number.isFinite(plan.erwartetStunden) ? { erwartetStunden: plan.erwartetStunden } : null), ...(plan.messung ? { messung: plan.messung } : null), schritte: erg.schritte.map((s) => ({ art: s.art, stand: s.stand })) } }); }
+  try { await p.verlauf({ domaene: "system", aktion, akteur: wer.name, rolle: p.profilName(wer.drole), ref: plan.planId || plan.id, vorher: null, nachher: erg.stand, details: { simuliertAm: plan.simuliertAm || null, ...(plan.titel ? { titel: plan.titel.slice(0, 120) } : null), ...(Number.isFinite(plan.erwartetStunden) ? { erwartetStunden: plan.erwartetStunden } : null), ...(plan.messung ? { messung: plan.messung } : null), schritte: erg.schritte.map((s) => ({ art: s.art, stand: s.stand, ...(villePrognoseAn() && postenVon(s) ? { posten: postenVon(s) } : null) })) } }); }
   catch (e) { console.warn("[hand] Verlauf", e && e.message); }
 }
 

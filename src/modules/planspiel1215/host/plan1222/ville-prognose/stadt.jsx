@@ -27,7 +27,7 @@ export function inDieStadt(app, { fenster = window, speicher = PROGNOSE } = {}) 
     auf() { modus = modusStarten("vorschau", { beenden: () => { modus = null; karte(); bild(); platz(); } }); speicher.oeffnen(app); karte(); bild(); platz(); fokus("vorschau-aus"); },
     zu() { if (modus) modus.beenden(); fokus("vorschau-an"); },
     waehlen: (k) => speicher.waehlen(k), neu: () => speicher.neu(),
-    haus: () => { speicher.rueck({ ansicht: "kommt" }); fenster.PL_SEITE.innen(PROGNOSE_ORT); }, war: () => { speicher.rueck({ ansicht: "war" }); fenster.PL_SEITE.innen(PROGNOSE_ORT); }, dienst: (ort) => fenster.PL_SEITE.oeffne(ort),
+    haus: () => { speicher.rueck({ ansicht: "kommt" }); fenster.PL_SEITE.innen(PROGNOSE_ORT); }, bedarf: () => { speicher.rueck({ ansicht: "bedarf" }); fenster.PL_SEITE.innen(PROGNOSE_ORT); }, war: () => { speicher.rueck({ ansicht: "war" }); fenster.PL_SEITE.innen(PROGNOSE_ORT); }, dienst: (ort) => fenster.PL_SEITE.oeffne(ort),
   };
   const ab = speicher.abonnieren(() => { karte(); bild(); platz(); });
   // la carte redessinée (caméra, lecture) : nos traits et nos pastilles reviennent à leur place

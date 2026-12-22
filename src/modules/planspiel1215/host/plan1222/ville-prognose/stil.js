@@ -36,6 +36,8 @@ export const PROGNOSE_CSS = `
 .vpg-strecke[data-gross] button{font-size:var(--fs-sm,.8125rem);padding:.375rem .125rem .5rem}
 .vpg-strecke[data-gross] svg{height:4rem}.vpg-strecke[data-gross] button{white-space:normal}
 .vpg-strecke small{font-size:var(--fs-xs,.75rem);font-weight:500;color:#FFCF80;overflow-wrap:anywhere}
+.vpg-mehr{display:flex;flex-wrap:wrap;gap:0 1rem}.ps1215 .vpg-leiste .vpg-text{font-size:var(--fs-sm,.8125rem)}
+.vpg-lehre{margin-top:1rem;padding:.75rem;border:1px solid var(--ps-rand,#223749);border-radius:.75rem}.vpg-lehre h4{margin:0 0 .25rem;font-size:var(--fs-lg,1rem)}
 .vpg-legende{display:flex;flex-wrap:wrap;gap:.25rem .5rem;align-items:center;color:#A0B6C8;font-size:var(--fs-sm,.8125rem)}
 .vpg-legende i{width:.875rem;height:.875rem;border-radius:.125rem;box-sizing:border-box}
 .vpg-legende i[data-art=erwartet]{background:#FFCF8038;border:1px dashed #FFCF80}.vpg-legende i[data-art=offen]{background:#FF8974;margin-left:.5rem}.vpg-legende i[data-art=ist]{background:#DCE9F2;margin-left:.5rem}

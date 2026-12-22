@@ -27,6 +27,15 @@ export async function vergangenheitSetzen(db, { jetzt = Date.now() } = {}) {
   for (const id of Object.keys(anwesen || {})) delete anwesen[id];   // la présence du banc confirmerait même les Schichten perdues
   for (const [k, r] of Object.entries(ln || {})) { const [tag, b, d] = k.split("|"), t = beginn.get(`${tag}|${b}|${d}`); if (t == null) continue; r.ts = new Date(t + 20 * H).toISOString(); const p = t + (hash(k) < 0.12 ? 9 : 2) * 24 * H; if (r.geprueftAm) { if (p < jetzt) r.geprueftAm = new Date(p).toISOString(); else { delete r.geprueftAm; r.st = "hochgeladen"; } } zahl.ln += 1; }
   await Promise.all([w("state:conf2", conf2), w("state:wa", wa), w("state:durchfuehrung", durch), w("state:ln", ln), w("state:anwesen", anwesen), w("state:ist", {})]);
+  // des décisions inventées, prises deux jours avant (journal de l'app) : des Schichten qui ont eu lieu, une qui a été refusée, une à venir
+  const ab = jetzt - 26 * 86400000, alle = [...beginn].filter(([, t]) => t > ab).sort((x, y) => x[1] - y[1]), je = new Map();
+  for (const [wk, x] of Object.entries(conf2 || {})) for (const [s, r] of Object.entries(x.schichten || {})) { const [, b, d, pi] = /^b(\d+):t(\d+):p(\d+)$/.exec(s) || [], k = `${wk.slice(0, wk.indexOf("_"))}|${b}|${d}`; if (!je.has(k)) je.set(k, []); je.get(k).push({ pi, nein: r.st === "abgelehnt" }); }
+  const vorbei = alle.filter(([k, t]) => t < jetzt - 86400000 && je.has(k)), mitNein = vorbei.filter(([k]) => je.get(k).some((x) => x.nein)).slice(0, 4), ohne = vorbei.filter(([k]) => !je.get(k).some((x) => x.nein)).slice(-4), kommt = [...je.keys()].map((k) => { const [tag, , d] = k.split("|"); return [k, montag.has(tag) ? montag.get(tag) + Number(d) * 86400000 : 0]; }).filter(([, t]) => t > jetzt + 36 * H).slice(0, 1);
+  let nr = 0; const zeile = async (k, t, stunden, mitPosten = true) => { nr += 1; await db.query("insert into public.event_log (typ, quelle_key, domaene, aktion, akteur_name, rolle, ref_text, nachher, payload, am) values ('szenario_uebernommen', 'verlauf', 'system', 'szenario_uebernommen', 'Erfundene Leitung', 'Geschäftsführung', $1, 'ganz', $2, $3)",
+    [`plan-erfunden-${nr}`, JSON.stringify({ id: `ev-erfunden-${nr}`, details: { titel: "Ausfall ersetzen (erfunden)", ...(stunden == null ? {} : { erwartetStunden: stunden }), schritte: [{ art: "plan.besetzen", stand: "erledigt", ...(mitPosten ? { posten: `${k}|${je.get(k)[0].pi}` } : {}) }] } }), new Date(Math.min(jetzt - H, t - 48 * H)).toISOString()]); };
+  for (const [k, t] of [...mitNein, ...ohne, ...kommt]) await zeile(k, t, 15);
+  if (ohne[0]) await zeile(...ohne[0], 7.5, false);
+  zahl.entscheidungen = nr;
   const zeilen = (await db.query("select montag::text as montag, max(stunden) as basis from public.zwilling_kette_woche group by montag order by montag")).rows;
   for (const z of zeilen) { let h = Number(z.basis) || 450; for (let g = 1; g <= 7; g += 1) { if (g > 1) h = Math.max(0, h - Math.round(20 * hash(z.montag + g)) / 1); await db.query("update public.zwilling_kette_woche set stunden = $3 where montag = $1 and glied = $2", [z.montag, g, h]); } }
   return { ...zahl, wochen: zeilen.length };

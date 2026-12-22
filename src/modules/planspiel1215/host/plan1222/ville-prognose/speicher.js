@@ -8,11 +8,12 @@ import { schichtenLesen } from "./fakten.js";
 import { prognoseTafel } from "./modell.js";
 import { bilanz, geschlosseneWochen, gueteLauf } from "./rueckblick.js";
 import { prognoseLesen } from "./lesen.js";
+import { versprechenAus } from "./promise.js";
 import { aktuellerLeser, verweigertText } from "../../../../v2/anschluss/sicht.js";
 
-const LEER = Object.freeze({ zustand: "leer", horizont: "woche", ansicht: "kommt", rueckWoche: "alle", rueckNach: "baustelle", tafel: null, bilanz: null, guete: null, grund: null, veraltet: false });
-export function prognoseSpeicher({ lesen = prognoseLesen, leser = aktuellerLeser, uhr = Date.now, warten = (f) => setTimeout(f, 0) } = {}) {
-  let S = LEER, app = null, q = null, lauf = 0; const hoerer = new Set();
+const LEER = Object.freeze({ zustand: "leer", horizont: "woche", ansicht: "kommt", rueckWoche: "alle", rueckNach: "baustelle", tafel: null, bilanz: null, guete: null, versprechen: undefined, grund: null, veraltet: false });
+export function prognoseSpeicher({ lesen = prognoseLesen, leser = aktuellerLeser, journal = () => import("../hand/tagebuchLesen.js").then((m) => m.tagebuchLesen()), uhr = Date.now, warten = (f) => setTimeout(f, 0) } = {}) {
+  let S = LEER, app = null, q = null, lauf = 0, fakten = null, liest = false; const hoerer = new Set();
   const setze = (teil) => { S = Object.freeze({ ...S, ...teil }); for (const f of [...hoerer]) { try { f(S); } catch (e) { console.error(e); } } };
   async function neu() {
     const meine = (lauf += 1), L0 = leser(); q = app && app._q ? app._q.leitstand || null : null;
@@ -25,8 +26,8 @@ export function prognoseSpeicher({ lesen = prognoseLesen, leser = aktuellerLeser
     warten(() => {
       if (meine !== lauf) return;
       try {
-        const L = schichtenLesen(r), dazu = { T, historie: r.historie, weeks: r.weeks, projekte: r.projekte };
-        setze({ zustand: "da", tafel: prognoseTafel(L, dazu), guete: null, bilanz: null });
+        const L = fakten = schichtenLesen(r), dazu = { T, historie: r.historie, weeks: r.weeks, projekte: r.projekte };
+        setze({ zustand: "da", tafel: prognoseTafel(L, dazu), guete: null, bilanz: null, versprechen: undefined });
         const G = gueteLauf(L, T);
         const schritt = () => { if (meine !== lauf) return; let x; const ab = uhr(); try { do x = G.next(); while (!x.done && uhr() - ab < 24); } catch (e) { console.error(e); return; }
           if (!x.done) { warten(schritt); return; }
@@ -41,6 +42,12 @@ export function prognoseSpeicher({ lesen = prognoseLesen, leser = aktuellerLeser
     /** La ville donne sa lecture ; une prévision déjà montrée n'est pas remplacée, elle est dite ancienne. */
     app(a) { app = a; const l = a && a._q ? a._q.leitstand || null : null; if (S.zustand === "da" && l && l !== q && !S.veraltet) setze({ veraltet: true }); else if (S.zustand === "ungelesen" && l && l !== q) neu(); },
     oeffnen(a) { if (a) app = a; if (S.zustand === "leer" || S.zustand === "verweigert" || S.zustand === "fehler" || S.zustand === "ungelesen" || S.veraltet) neu(); },
+    /** AU-1.6 : le journal des décisions, lu seulement quand la personne ouvre cette vue. undefined = pas encore lu, null = nicht gelesen. */
+    async versprechen() {
+      if (liest || !fakten || S.versprechen !== undefined) return; liest = true; const L = fakten; let v = null;
+      try { v = versprechenAus(await journal(), L, Math.floor(uhr() / 60000)); } catch (e) { console.error(e); }
+      liest = false; if (L === fakten) setze({ versprechen: v });
+    },
     /** La maison : « kommt » (la prévision) ou « war » (prévu contre arrivé), la semaine rejouée et le classement. */
     rueck(teil) { setze(teil); },
     waehlen(horizont) { if (horizont !== S.horizont) setze({ horizont }); },

@@ -4,6 +4,9 @@ import { horizonteAb, prognoseFenster, prognoseTafel, verlustZeilen, vergleichBa
 import { bilanz, geschlosseneWochen, gueteLauf, wocheNachspielen } from "../rueckblick.js";
 import { hausModell } from "../haus.js";
 import { kartenPlan } from "../karte.js";
+import { versprechenAus, versprechenModell } from "../promise.js";
+import { bedarfAus, bedarfKurz, bedarfModell } from "../bedarf.js";
+import { postenVon } from "../../hand/index.js";
 import { rueckModell } from "../rueckhaus.js";
 import { VILLE_PROGNOSE_SCHALTER, villePrognoseAn } from "../schalter.js";
 import * as los from "../../compte4/lots/ville-prognose.js";
@@ -144,6 +147,35 @@ describe("prévu contre arrivé (AU-9.3)", () => {
   it("une semaine choisie ne montre qu'elle ; constat, cause et euro restent séparés", () => {
     const b = B(), w = b.wochen[2], r = rueckModell(b, { woche: w.montag }); expect(r.summe).toMatchObject({ prognose: w.prognose, ist: w.ist, faelle: w.faelle });
     const v = r.modell.objekte.find((o) => o.art === "pruefung"); expect(v.fragen.at(-1).antwort.join(" ")).toMatch(/Ursache nicht.*Euro/); expect(JSON.stringify(r.modell)).not.toMatch(/€|Lohn|noch offen/); expect(Object.keys(r.modell.worte).sort()).toEqual(["blockiert", "offen", "ohne", "ok"]);
+  });
+});
+describe("versprochen und gehalten (AU-1.6)", () => {
+  const T = M("2026-12-22", "05:40"), welt2 = () => ({ schichten: [["A|0|0|0", {}], ["A|0|0|1", {}], ["A|0|1|0", { nein: 300, gemacht: null, lnTage: null }], ["A|0|1|1", {}], ["A|0|2|0", { ja: null, gemacht: null, lnTage: null }]].map(([id, o], i) => ({ ...S(i < 4 ? "2026-12-14" : "2026-12-23", i, { ja: 5000, ...o }), id })), gelesen: GELESEN });
+  const e = (id, posten, stunden, mehr = {}) => ({ id, ref: id, ts: "2026-12-11T08:00:00Z", aktion: "szenario_uebernommen", nachher: "ganz", details: { titel: "Ausfall", ...(stunden == null ? null : { erwartetStunden: stunden }), schritte: [{ art: "plan.besetzen", stand: "erledigt", ...(posten ? { posten } : null) }] }, ...mehr });
+  it("jugée seulement après la Schicht, sur la Schicht touchée ; calculé de tête", () => {
+    const v = versprechenAus([e("a", "A|0|0|1", 15), e("b", "A|0|1|0", 15), e("c", "A|0|1|0", 7.5), e("d", "A|0|2|0", 7.5), e("f", null, 7.5), e("g", "A|0|0|0", null)], welt2(), T), u = Object.fromEntries(v.faelle.map((f) => [f.id, f]));
+    expect(Object.fromEntries(Object.entries(u).map(([k, f]) => [k, f.urteil]))).toEqual({ a: "gehalten", b: "teilweise", c: "nicht", d: "offen", f: "ohne", g: "ohne" });
+    expect(u.b).toMatchObject({ versprochen: 900, verloren: 450, geliefert: 450 }); expect(u.c.geliefert).toBe(0); expect(u.d.verloren).toBe(0); expect(u.d.geliefert).toBe(null);
+    const m = versprechenModell(v); expect(vertragFehler(m)).toEqual([]); expect(m.antwort).toBe("1 von 3 Versprechen gehalten"); expect(JSON.stringify(m)).not.toMatch(/€/);
+  });
+  it("zurückgenommen zählt nicht ; journal pas lu → null ; la règle n'est proposée qu'à partir de 5 cas", () => {
+    expect(versprechenAus(null, welt2(), T)).toBe(null);
+    const weg = versprechenAus([e("a", "A|0|0|0", 15), { ...e("z", null, null), ref: "a", aktion: "szenario_zurueckgenommen", nachher: "zurueck" }], welt2(), T); expect(weg).toMatchObject({ faelle: [], zurueck: 1 });
+    const n = (k) => versprechenAus(Array.from({ length: k }, (_, i) => e(`x${i}`, "A|0|1|0", 15)), welt2(), T).lehren[0];
+    expect(n(4)).toMatchObject({ anteil: 50, vorschlag: "Für eine Regel zu wenig: nötig sind 5 Fälle." }); expect(n(5).vorschlag).toMatch(/nur mit 50 von 100 .* Ändern muss das ein Mensch/);
+  });
+  it("la main note la case du plan, jamais une personne", () => {
+    expect(postenVon({ art: "plan.besetzen", aktion: { werte: { weekTag: "21.12-27.12.26", block: 0, tag: 2, pi: 1, name: "Erfunden" } } })).toBe("21.12-27.12.26|0|2|1");
+    expect(postenVon({ art: "ln.anfordern", aktion: { werte: { weekTag: "x", block: 0 } } })).toBe(null); expect(postenVon({ art: "plan.besetzen", aktion: { werte: {} } })).toBe(null);
+  });
+});
+describe("was gebraucht wird (H4)", () => {
+  it("chaque chose apparaît à partir de l'horizon qui contient sa date ; la date reste un fait", () => {
+    const x = (id, tage, extra = {}) => ({ id, titel: `Sache ${id}`, da: tage == null || tage <= 0, tage, fristText: tage == null ? null : plusTage("2026-12-22", tage), wann: tage == null ? null : `in ${tage} Tagen`, platz: { id: "bedingung:unterkunft", key: "unterkunft" }, verantwortlich: ["Unterkunft"], quelle: "Kompass", stunden: null, schirm: null, ...extra });
+    const st = { gelesen: true, da: [x("a", null)], voraus: [x("b", 3), x("c", 40)], plaetze: [] }, H = horizonteAb(JETZT, "2027-01-03"), n = Object.fromEntries(H.map((h) => [h.key, bedarfAus(st, h, "2026-12-22").je.reduce((a, r) => a + r.liste.length, 0)]));
+    expect(n).toEqual({ stunde: 1, heute: 1, woche: 2, wochen: 2, monat: 2, "30t": 2, "90t": 3 });
+    const m = bedarfModell(bedarfAus(st, H[2], "2026-12-22"), H[2]); expect(vertragFehler(m)).toEqual([]); expect(m.start).toBe("unterkunft"); expect(JSON.stringify(m)).toMatch(/gelesen, nicht geschätzt/); expect(bedarfKurz(bedarfAus(st, H[2], "2026-12-22"))).toEqual({ zahl: 2, text: "Unterkunft 2" });
+    expect(bedarfAus(null, H[0], "2026-12-22")).toMatchObject({ gelesen: false });
   });
 });
 describe("la clé", () => {
