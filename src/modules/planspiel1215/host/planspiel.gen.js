@@ -15884,6 +15884,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const box = (c, q) => ({ l: c.ax + q.x * SKAL, r: c.ax + (q.x + q.w) * SKAL, o: c.ay + q.y * SKAL, u: c.ay + (q.y + q.h) * SKAL }), art = (c) => M_ART[c.modul.klasse] || M_ART["z-leer"];
     CHIP.forEach((c, id) => { const o = ORT[id], t = o.art === "turm" ? 34 : 0; voll.push({ l: o.x - o.aa * 0.9, r: o.x + o.aa * 0.9, o: o.y - o.hh - t, u: o.y + o.aa * 0.45 }); if (!zu(id, c)) { voll.push(box(c, { x: c.x0, y: c.y0, w: c.w, h: c.h })); if (c.pille) voll.push(box(c, c.pille)); } });
     for (const n of BAU_NAMEN) if (n.b) voll.push(n.b);
+    BAU_HAUS.forEach((id) => { const q = HAUS.get(id); if (q) voll.push({ l: q.x - 22, r: q.x + 22, o: q.y - q.h - 22, u: q.y + 10 }); });
     const L = [...CHIP].filter(([id, c]) => c.modul && !zu(id, c)).sort((p, q) => art(p[1])[1] - art(q[1])[1] || rangVon(p[0]) - rangVon(q[0]) || ORT[p[0]].y - ORT[q[0]].y);
     for (const [id, c] of L) {
       const h = 24, A = 4, x1 = c.x0 + c.w, y1 = c.y0 + c.h, my = c.y0 + (c.h - h) / 2; let s, w, Q;
