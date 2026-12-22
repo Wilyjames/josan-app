@@ -43,17 +43,18 @@ function katalogBauen() {
   ];
   return l;
 }
-// l'effet inventé : heures par semaine et phrase, pour quelques valeurs
+// l'effet inventé, dit comme le vrai (regler/wirkung.js) : des heures en retard remarquées plus tôt sur quatre semaines, jamais « gagnées »
 const EFFEKT = {
-  "frist.relance.bestaetigung:1": (w) => ({ 1: [12, "12 Std. mehr pro Woche rechtzeitig bestätigt. In den letzten 4 Wochen kamen 9 von 31 Antworten zu spät, dann wären es 3."], 2: [7, "7 Std. mehr pro Woche rechtzeitig bestätigt."] }[w]),
-  "frist.objektiv.plan_bestaetigt": (w) => ({ 2: [6, "6 Std. mehr pro Woche rechtzeitig bestätigt. Die Einsatzleitung muss dafür schon am Freitag fertig sein."] }[w]),
-  "selbst.bereich.planung": (w) => (w === 4 ? [5, "5 Std. mehr pro Woche: Erinnerungen gehen sofort raus, auch wenn niemand im Büro ist."] : null),
-  "frist.objektiv.ln_3t": (w) => (w === 3 ? [9, "9 Std. pro Woche früher nachgewiesen."] : null),
-  "frist.vorwarnung.nachweis": (w) => (w >= 45 ? [8, "8 Std. pro Woche fallen nicht mehr aus, weil ein Nachweis fehlt."] : null),
+  "frist.relance.bestaetigung:1": { 1: [12, 9, "1 Tag"], 2: [7, 6, "2 Tagen"] },
+  "frist.objektiv.plan_bestaetigt": { 2: [6, 5, "2 Tagen"] },
+  "frist.objektiv.ln_3t": { 3: [9, 7, "3 Werktagen"] },
+  "frist.vorwarnung.nachweis": { 45: [8, 4, "45 Tagen"] },
 };
+const QUELLE = "Fälle der letzten vier Wochen";
 function wirkungVon(r, wert) {
-  const e = EFFEKT[r.id] && EFFEKT[r.id](wert);
-  if (e) return { berechenbar: true, satz: e[1], saetze: [e[1]], faelle: null, stunden: { vorher: 0, nachher: e[0], differenz: e[0], einheit: "h", art: "geschaetzt", quelle: "die letzten 4 Wochen noch einmal durchgerechnet" }, andere: [], gerechnetAm: "2026-12-22T05:40:00.000Z" };
+  const e = EFFEKT[r.id] && EFFEKT[r.id][wert];
+  if (e) return { berechenbar: true, satz: `${e[0]} Std. wären früher aufgefallen.`, saetze: [`Mit ${e[2]} wären in den letzten vier Wochen ${e[1]} von 31 Fällen zu spät gewesen. Heute zählen 3.`, "Diese Stunden sind damit nicht gerettet. Du erfährst nur früher davon."],
+    faelle: { vorher: { anzahl: 31, spaet: 3 }, nachher: { anzahl: 31, spaet: e[1] }, tage: 28, quelle: QUELLE }, stunden: { vorher: 4, nachher: 4 + e[0], differenz: e[0], einheit: "h", art: "gemessen", sinn: "frueher_bemerkt", quelle: QUELLE }, andere: [], gerechnetAm: "2026-12-22T05:40:00.000Z" };
   if (r.art === "vertretung") return { berechenbar: true, satz: wert ? `Fehlt das Profil, gehen seine Aufgaben an: ${wertText(r, wert)}.` : "Fehlt das Profil, bleiben seine Aufgaben liegen.", saetze: [], faelle: null, stunden: null, andere: [], gerechnetAm: "2026-12-22T05:40:00.000Z" };
   return { berechenbar: false, satz: TEXT.nichtBerechenbar, grund: "dafür fehlen Daten aus den letzten 4 Wochen", saetze: [], faelle: null, stunden: null, andere: [], gerechnetAm: "2026-12-22T05:40:00.000Z" };
 }
@@ -63,8 +64,8 @@ export function probePorten({ verzug = 0, nein = {} } = {}) {
   let k = { regler: katalogBauen(), nichtGelesen: [] };
   const rufe = [], hoerer = [], warte = () => new Promise((ok) => setTimeout(ok, verzug));
   let verlauf = [
-    { am: "2026-12-07T08:12:00.000Z", wannText: "07.12.2026, 09:12", wer: "Geschäftsführung", name: "Zurückgekommene Nachweise prüfen", vorherText: "4 Werktage", nachherText: "2 Werktage", wirkung: { satz: "Seitdem kommen pro Woche 6 Std. mehr nachgewiesen an: 88 % statt 82 %." }, beleg: { id: "frist.objektiv.ruecklauf_2t", vorher: 4 } },
-    { am: "2026-12-01T07:30:00.000Z", wannText: "01.12.2026, 08:30", wer: "Administrator", name: "Zweite Erinnerung an die Schicht", vorherText: "3 Tage", nachherText: "5 Tage", wirkung: { satz: "Keine Besserung: Es sind 2 Std. pro Woche weniger rechtzeitig bestätigt." }, beleg: { id: "frist.relance.bestaetigung:2", vorher: 3 } },
+    { am: "2026-12-07T08:12:00.000Z", wannText: "07.12.2026, 09:12", wer: "Geschäftsführung", name: "Zurückgekommene Nachweise prüfen", vorherText: "4 Werktage", nachherText: "2 Werktage", wirkung: { satz: "Vorher waren 82 % der Stunden nachgewiesen, seitdem 88 %." }, beleg: { id: "frist.objektiv.ruecklauf_2t", vorher: 4 } },
+    { am: "2026-12-01T07:30:00.000Z", wannText: "01.12.2026, 08:30", wer: "Administrator", name: "Zweite Erinnerung an die Schicht", vorherText: "3 Tage", nachherText: "5 Tage", wirkung: { satz: "Keine Besserung: Vorher waren 71 % der Schichten rechtzeitig bestätigt, seitdem 69 %." }, beleg: { id: "frist.relance.bestaetigung:2", vorher: 3 } },
   ];
   const stellen = (id, wert) => { k = { ...k, regler: k.regler.map((r) => (r.id !== id ? r : { ...r, heute: heute(wert, wert == null ? (r.art === "vertretung" ? "niemand" : "Wie im ganzen Betrieb") : wertText({ grenzen: r.grenzen }, wert)) })) }; };
   return {
@@ -74,7 +75,7 @@ export function probePorten({ verzug = 0, nein = {} } = {}) {
       await warte(); const ort = id.slice(5), z = ZIELE.find((x) => x[0] === id);
       const wege = k.regler.filter((r) => r.orte.includes(ort) && r.empfohlen && !gleich(r.empfohlen.wert, r.heute.wert)).map((r) => { const wirkung = wirkungVon(r, r.empfohlen.wert); return { regler: r, wert: r.empfohlen.wert, wirkung, stunden: wirkung.stunden ? wirkung.stunden.differenz : null }; }).sort((a, b) => (b.stunden ?? -1) - (a.stunden ?? -1));
       const mit = wege.filter((w) => w.stunden != null);
-      return { ziel: { id, ort, satz: z[2], abstandStunden: z[3] }, wege, beste: mit.length ? { schritte: mit.map((w) => ({ reglerId: w.regler.id, wert: w.wert })), stunden: id === "ziel.g3" ? 18 : mit[0].stunden, satz: "" } : null };
+      return { ziel: { id, ort, satz: z[2], abstandStunden: z[3] }, wege, beste: mit.length ? { schritte: mit.map((w) => ({ reglerId: w.regler.id, wert: w.wert })), stunden: mit[0].stunden, mindestens: mit.length > 1, satz: "" } : null };
     },
     async uebernehmen(r, wert) { rufe.push(["uebernehmen", r.id, wert]); await warte(); if (nein[r.id]) return { ok: false, text: nein[r.id] }; const vorher = r.heute.wert, beleg = { id: r.id, vorher }; verlauf = [{ am: "2026-12-22T09:20:00.000Z", wannText: "22.12.2026, 10:20", wer: "Geschäftsführung", name: r.name, vorherText: r.heute.text, nachherText: wertText(r, wert), wirkung: null, beleg }, ...verlauf]; stellen(r.id, wert); return { ok: true, text: TEXT.gespeichert, beleg }; },
     async zurueck(b) { rufe.push(["zurueck", b.id, b.vorher]); await warte(); stellen(b.id, b.vorher); verlauf = verlauf.filter((x) => x.beleg !== b); return { ok: true, text: TEXT.zurueck }; },

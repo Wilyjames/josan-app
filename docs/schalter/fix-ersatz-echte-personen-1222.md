@@ -23,6 +23,14 @@ libres et qualifiés ; toutes les personnes étaient des « Einzelpunkte ».
 - Celui qui tenait deux fonctions : une personne qui sait les deux, sinon deux personnes.
 - Les nuits d'une semaine voisine comptent pour le repos.
 
+- Suite du 22.12 (essai d'ABNAHME) : une Schicht finie n'est plus à remplacer ; « Ersatz möglich: X statt Y (100 SI) », et un autre
+  trou de la même Schicht est dit à part ; qui garde son poste n'est jamais proposé pour un autre poste de la même Schicht ; les
+  heures sont celles de la chaîne (Pause déduite, `src/lib/pauseRegel.js` : 8 h = 7,5).
+
+- Suite du 22.12 (faute trouvée par C2-KONZEPT dans l'app montée, « Arvid fällt aus → Ersatz möglich: Arvid ») : une case du
+  Wochenplan sans id est la même personne que dans les Stammdaten (`src/modules/v2/anschluss/personEindeutig1222.js`). Un nom porté
+  par deux personnes n'est pas deviné : l'écran le dit et ne propose personne. Qui n'est que dans le plan (Fremdfirma) tient sa place.
+
 **Écrans touchés** : Zwilling-Steuerung › Szenarien › « Jemand fällt aus » ; Planspiel › « Was wäre, wenn? » (« Jemand fällt aus »,
 avec tes Proben) ; Planspiel › Konzept › Einzelpunkte (8.3) ; « Eine Baustelle fällt weg » (`planspiel:baustelle_weg_1222`).
 
@@ -42,4 +50,4 @@ avec tes Proben) ; Planspiel › Konzept › Einzelpunkte (8.3) ; « Eine Bauste
 
 ## Bancs
 
-`src/__tests__/c2-ersatz-echt-1222/ersatz-echt-1222.test.js` (21, UTC et Europe/Berlin) : semaine construite à la main, réponses connues.
+`src/__tests__/c2-ersatz-echt-1222/ersatz-echt-1222.test.js` (21, UTC et Europe/Berlin) : semaine construite à la main, réponses connues ; `src/__tests__/c2-ersatz-worte-1222/ersatz-worte-1222.test.js` (4) ; `src/__tests__/c2-person-eindeutig-1222/person-eindeutig-1222.test.js` (13).

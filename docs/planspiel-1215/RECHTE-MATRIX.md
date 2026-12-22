@@ -12,7 +12,7 @@ la Geschäftsführung seule. Lohn (et Machbarkeit, Lexoffice) : toujours gris, j
 | Geste | Recht (client) | Fonction serveur | Garde | Profils serveur |
 |---|---|---|---|---|
 | Ziel der Stunden (`soll`) | `sollRegeln` | `zwilling_leitstand_soll_setzen` — 20261213140000_zwilling_leitstand_voll.sql:138 | `zwilling_darf_regeln` — 20261213140000_zwilling_leitstand_voll.sql:146 | Geschäftsführung, Administrator |
-| Ziel der Stunden (`soll`) | `sollRegeln` | `zwilling_soll_setzen` (intern) — 20261213740200_zwilling_q1_soll_garde.sql:18 | `zwilling_darf_regeln` — 20261213740200_zwilling_q1_soll_garde.sql:27 | Geschäftsführung, Administrator |
+| Ziel der Stunden (`soll`) | `sollRegeln` | `zwilling_soll_setzen` (intern) — 20261222171000_plan_regler_bedingung_soll_1222.sql:10 | `zwilling_darf_regeln` — 20261222171000_plan_regler_bedingung_soll_1222.sql:19 | Geschäftsführung, Administrator |
 | Wie selbstständig (`selbst`) | `selbstDarf` | `zwilling_selbststaendigkeit_setzen` — 20261221950000_autonomie_ohne_deckel_1221.sql:60 | `zwilling_selbst_darf` — 20261221950000_autonomie_ohne_deckel_1221.sql:69 | Geschäftsführung |
 | Fristen (`fristen`) | `reglerRegeln` | `zwilling_frist_setzen` — 20261213090000_zwilling_regler.sql:370 | `zwilling_regler_leitung` — 20261213090000_zwilling_regler.sql:379 | Geschäftsführung, Administrator |
 | Vertretung (`vertretung`) | `reglerRegeln` | `zwilling_vertretung_setzen` — 20261213600100_n1_netz_eingaben_klar.sql:139 | `zwilling_darf_regeln` — 20261213600100_n1_netz_eingaben_klar.sql:147 | Geschäftsführung, Administrator |

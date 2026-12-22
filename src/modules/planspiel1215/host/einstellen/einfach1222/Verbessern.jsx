@@ -4,28 +4,26 @@ import { Knopf, Laden, Leer, Fehler, Zustand } from "../../plan1222/design/Baute
 import { Wirkung, ReglerZeile } from "./Regler.jsx";
 import { useLage } from "./useLage.js";
 import { gleich, stundenText, wertText } from "./lage.js";
-import { zieleOrdnen, zusammenStunden } from "./auswahl.js";
+import { zieleOrdnen, zusammenSatz } from "./auswahl.js";
 
 function Weg({ lage, weg, still }) {
   const Z = useLage(lage), r = lage.nach(weg.regler.id) || weg.regler, an = Object.prototype.hasOwnProperty.call(Z.entwurf, r.id), [offen, setOffen] = useState(false);
-  const zu = r.fest ? r.fest.satz : r.darf.ja ? "" : r.darf.warum;
-  if (!an && gleich(r.heute.wert, weg.wert)) return <li className="e22-weg" data-e22-weg={r.id} data-e22-fertig=""><Zustand zustand="ok" wort="eingestellt" /><p><b>{r.name}</b>: {r.heute.text}</p></li>;
+  const zu = r.fest ? r.fest.satz : r.darf.ja ? "" : r.darf.warum, rat = weg.wert != null;
+  if (rat && !an && gleich(r.heute.wert, weg.wert)) return <li className="e22-weg" data-e22-weg={r.id} data-e22-fertig=""><Zustand zustand="ok" wort="eingestellt" /><p><b>{r.name}</b>: {r.heute.text}</p></li>;
+  const kopf = <span><b>{r.name}</b><span className="e22-vonzu">{r.heute.text}{an || rat ? ` → ${wertText(r, an ? Z.entwurf[r.id] : weg.wert)}` : ""}</span></span>;
+  const w = an && !gleich(Z.entwurf[r.id], weg.wert) ? Z.wirkung[r.id] : rat ? weg.wirkung : null;
   return (
     <li className="e22-weg" data-e22-weg={r.id} data-e22-an={an ? "" : undefined}>
-      <label>
-        <input type="checkbox" checked={an} disabled={!!zu || Z.laeuft} onChange={() => (an ? lage.verwerfen([r.id]) : lage.waehlen(r, weg.wert, weg.wirkung))} />
-        <span><b>{r.name}</b><span className="e22-vonzu">{r.heute.text} → {wertText(r, an ? Z.entwurf[r.id] : weg.wert)}</span></span>
-        {weg.stunden != null ? <em>+ {stundenText(weg.stunden)}</em> : null}
-      </label>
-      {zu ? <p className="e22-neben">{zu}</p> : still ? null : <Wirkung w={an && !gleich(Z.entwurf[r.id], weg.wert) ? Z.wirkung[r.id] : weg.wirkung} quelle={false} />}
-      {!zu ? <button type="button" className="e22-link" aria-expanded={offen} onClick={() => setOffen(!offen)}>{offen ? "Schließen" : "Anderen Wert wählen"}</button> : null}
+      {rat || an ? <label><input type="checkbox" checked={an} disabled={!!zu || Z.laeuft} onChange={() => (an ? lage.verwerfen([r.id]) : lage.waehlen(r, weg.wert, weg.wirkung))} />{kopf}</label> : <p className="e22-ohne">{kopf}</p>}
+      {zu ? <p className="e22-neben">{zu}</p> : an || (rat && !still) ? <Wirkung w={w} quelle={false} /> : !rat && weg.hinweis ? <p className="e22-neben">{weg.hinweis}</p> : null}
+      {!zu ? <button type="button" className="e22-link" aria-expanded={offen} onClick={() => setOffen(!offen)}>{offen ? "Schließen" : rat ? "Anderen Wert wählen" : "Wert wählen"}</button> : null}
       {offen ? <ul className="e22-reglerliste"><ReglerZeile lage={lage} regler={r} knapp /></ul> : null}
     </li>
   );
 }
 
 export function Ziel({ lage, ziel, onZurueck, zusammenSetzen }) {
-  const Z = useLage(lage), [wege, setWege] = useState(null), [nr, setNr] = useState(0);
+  const Z = useLage(lage), [wege, setWege] = useState(null), [nr, setNr] = useState(0), [alle, setAlle] = useState(false);
   useEffect(() => {
     let lebt = true;
     lage.porten.wege(ziel.id).then((w) => {
@@ -35,29 +33,34 @@ export function Ziel({ lage, ziel, onZurueck, zusammenSetzen }) {
     }, () => { if (lebt) setWege({ fehler: true }); });
     return () => { lebt = false; };
   }, [lage, ziel.id, nr]);
-  const h = wege && !wege.fehler ? zusammenStunden(wege, Z.entwurf, gleich) : null, satz = h ? `${h.genau ? "Bringt" : "Bringt mindestens"} ${stundenText(h.stunden)} pro Woche` : null;
+  const gut = !!(wege && !wege.fehler), satz = gut ? zusammenSatz(wege, Z.entwurf, gleich, stundenText) : null;
   useEffect(() => { zusammenSetzen(satz); return () => zusammenSetzen(null); }, [satz, zusammenSetzen]);
-  const stumm = !!(wege && !wege.fehler && wege.wege.length > 1 && wege.wege.every((w) => w.wirkung && !w.wirkung.berechenbar && w.wirkung.grund === wege.wege[0].wirkung.grund));   // la même phrase partout : dite une fois
-  const quelle = wege && !wege.fehler ? (wege.wege.find((w) => w.wirkung && w.wirkung.stunden && w.wirkung.stunden.quelle) || { wirkung: {} }).wirkung.stunden : null;
+  // trois chemins d'abord (ceux qui ont une valeur conseillée), le reste derrière « Mehr »
+  const vorn = gut ? wege.wege.filter((w) => w.wert != null).slice(0, 3) : [], zeigen = !gut ? [] : alle ? wege.wege : vorn.length ? vorn : wege.wege.slice(0, 3);
+  const mitRat = zeigen.filter((w) => w.wert != null && w.wirkung), stumm = mitRat.length > 1 && mitRat.every((w) => !w.wirkung.berechenbar && w.wirkung.grund === mitRat[0].wirkung.grund);   // la même phrase partout : dite une fois
   const s = lage.porten.stand() || {}, m = (/^ziel\.g(\d)$/.exec(ziel.id) && (s.glieder || []).find((g) => `g${g.nr}` === ziel.ort)?.messung) || null, offen = m && m.soll != null && m.ist != null && m.abstandStunden != null ? Math.max(0, m.soll - m.ist - m.abstandStunden) : 0;
-  const max = m && m.soll ? Math.max(m.soll, m.ist || 0) : 0, best = wege && wege.beste && wege.beste.stunden != null ? wege.beste.stunden : null;
+  const max = m && m.soll ? Math.max(m.soll, m.ist || 0) : 0, best = gut && wege.beste && wege.beste.stunden != null ? wege.beste : null;
   return (
     <div className="e22-ziel">
       <button type="button" className="e22-link" onClick={onZurueck}>← Alle Ziele</button>
       <h3>{ziel.satz}</h3>
       <dl className="e22-lage">
-        <div><dt>Heute fehlen</dt><dd data-e22-leer={ziel.abstandStunden == null ? "" : undefined}>{stundenText(ziel.abstandStunden) || "nicht gelesen"}</dd></div>
-        <div><dt>Erreichbar</dt><dd data-e22-leer={best == null ? "" : undefined}>{best != null ? `+ ${stundenText(best)}` : wege ? "nicht berechenbar" : "…"}</dd></div>
+        <div><dt>{ziel.abstandStunden != null && ziel.abstandStunden <= 0 ? "Diese Woche" : "Diese Woche fehlen"}</dt><dd data-e22-leer={ziel.abstandStunden == null ? "" : undefined}>{ziel.abstandStunden == null ? "nicht gelesen" : ziel.abstandStunden <= 0 ? "erreicht" : stundenText(ziel.abstandStunden)}</dd></div>
+        <div><dt>In vier Wochen früher bemerkt</dt><dd data-e22-leer={best ? undefined : ""}>{best ? `${best.mindestens ? "mind. " : ""}${stundenText(best.stunden)}` : wege ? "nicht berechenbar" : "…"}</dd></div>
       </dl>
       {max && m.ist != null ? (
-        <div className="e22-balken" role="img" aria-label={`${stundenText(m.ist)} von ${stundenText(m.soll)}${best != null ? `, erreichbar ${stundenText(Math.min(m.soll, m.ist + best))}` : ""}`}>
-          <i style={{ width: `${(m.ist / max) * 100}%` }} />{best != null ? <u style={{ left: `${(m.ist / max) * 100}%`, width: `${(Math.min(best, max - m.ist) / max) * 100}%` }} /> : null}
+        <div className="e22-balken" role="img" aria-label={`${stundenText(m.ist)} von ${stundenText(m.soll)}`}>
+          <i style={{ width: `${(m.ist / max) * 100}%` }} />
           <p><span>{stundenText(m.ist)} geschafft{offen >= 0.1 ? `, ${stundenText(offen)} unterwegs` : ""}</span><span>Ziel {stundenText(m.soll)}</span></p>
         </div>
       ) : null}
       {!wege ? <Laden>Der Zwilling rechnet die Wege durch …</Laden> : wege.fehler ? <Fehler titel="Die Wege konnten nicht gerechnet werden."><Knopf onClick={() => { setWege(null); setNr(nr + 1); }}>Noch einmal</Knopf></Fehler>
-        : wege.wege.length ? <><h4 className="e22-zwischen">{wege.beste ? "Das hilft. Der Vorschlag ist schon angekreuzt." : "Das schlägt der Zwilling vor. Kreuze an, was gelten soll."}</h4>{stumm ? <Wirkung w={wege.wege[0].wirkung} /> : null}<ul className="e22-wege">{wege.wege.map((w) => <Weg key={w.regler.id} lage={lage} weg={w} still={stumm} />)}</ul>{quelle ? <p className="e22-neben">{quelle.art === "gemessen" ? "Gemessen" : "Geschätzt"}: {quelle.quelle}. Die Wirkungen überschneiden sich, zusammen ist es weniger als die Summe.</p> : null}</>
-          : <Leer titel="Für dieses Ziel gibt es gerade nichts einzustellen."><p>Die Ursache liegt nicht an einer Frist oder einer Vertretung.</p></Leer>}
+        : zeigen.length ? <>
+          <h4 className="e22-zwischen">{wege.beste ? "Damit merkst du es früher. Der Vorschlag ist schon angekreuzt." : vorn.length ? "Das schlägt der Zwilling vor. Kreuze an, was gelten soll." : "Hier hat der Zwilling keinen Vorschlag. Du kannst selbst wählen."}</h4>
+          {stumm ? <Wirkung w={mitRat[0].wirkung} /> : null}
+          <ul className="e22-wege">{zeigen.map((w) => <Weg key={w.regler.id} lage={lage} weg={w} still={stumm} />)}</ul>
+          {wege.wege.length > zeigen.length || alle ? <Knopf art="still" aria-expanded={alle} onClick={() => setAlle(!alle)}>{alle ? "Weniger zeigen" : `Mehr (${wege.wege.length - zeigen.length})`}</Knopf> : null}
+        </> : <Leer titel="Für dieses Ziel gibt es gerade nichts einzustellen."><p>Die Ursache liegt nicht an einer Frist oder einer Vertretung.</p></Leer>}
     </div>
   );
 }

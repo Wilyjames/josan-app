@@ -7,6 +7,7 @@
 //   · laden()    → Promise du composant (import à la demande : clé AUS, jamais chargé) ;
 //   · dazu(app)  → (facultatif) des props relues à chaque rendu (une source déjà lue par le Planspiel).
 //  Toutes les clés AUS : piedFuer rend null, rien n'est chargé, la couche ne reçoit aucun pied → Planspiel à l'octet.
+//   · stadtOffen(app, profil) → (facultatif) appelé quand la ville a lu ses données, clé AN seulement (22.12).
 //  Plusieurs pieds AN pour le même lieu (22.12) : tous sont posés, l'un sous l'autre (`rang`, facultatif, puis le nom du fichier) ;
 //  un pied qui ne se charge pas ou qui casse laisse les autres. Un seul : exactement comme avant.
 //  PUR : aucune lecture, aucune écriture.
@@ -44,4 +45,9 @@ export function piedFuer(id, { an = null, pieds = PIEDS } = {}) {
   }
   if (treffer.length < 2) return treffer[0] || null;
   return zusammen(treffer.sort((a, b) => (a.pied.rang || 0) - (b.pied.rang || 0)));
+}
+
+/** La ville a lu ses données : prévient les pieds AN qui le demandent (`stadtOffen`). Une erreur n'arrête pas les autres. */
+export function piedsStadtOffen(app, profil, { an = null, pieds = PIEDS } = {}) {
+  for (const p of pieds) { try { if (typeof p.stadtOffen === "function" && (an ? p.an(an) : p.an()) === true) p.stadtOffen(app, profil); } catch (e) { console.error(e); } }
 }

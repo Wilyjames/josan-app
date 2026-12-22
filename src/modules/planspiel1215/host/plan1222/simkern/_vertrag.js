@@ -7,7 +7,7 @@
 //    const ergebnis = rechnen(eingang, ereignisse, opt);        PUR et SYNCHRONE : ni réseau, ni horloge, ni écriture.
 //    import { eingangAusApp } from "../simkern/eingang.js";     la seule lecture : l'état DÉJÀ chargé par l'app, copié.
 //
-//  EINGANG = { stand, heute, jetzt?, wege?, gruppen?, huellen?, unterkunftBedarf?, ln? }
+//  EINGANG = { stand, heute, jetzt?, wege?, gruppen?, huellen?, unterkunftBedarf?, ln?, katalog? }
 //    stand    l'état de l'app de cette minute (forme anschluss/appStand.js : weeks, sd, verf, antraege, qualis, maDokumente,
 //             dokumentTypen, schulungen, fuhrpark, fuehrerscheine, unterkuenfte, material, …). Jamais modifié.
 //    heute    « AAAA-MM-JJ » ; jetzt : minute epoch (absent : 00:00 de `heute`). Une Schicht déjà finie n'est pas recalculée.
@@ -15,13 +15,17 @@
 //    gruppen  Fahrgemeinschaften, huellen = { [baustelle]: { restMinuten, quelle } } : voir optimum/_vertrag.js.
 //    ln       [{ id, baustelle, schichtIds: [engagementId], stand }] les Leistungsnachweise lus ; null = nicht gelesen.
 //
+//    katalog  lesen/ablaeufeKatalog1217.gen.json tel que l'app l'a chargé : les ~700 Abläufe deviennent jouables. Absent : les 53 seulement.
+//    HEURES : partout SANS la Pause (lib/pauseRegel.js), comme la chaîne de la semaine : une Schicht de 8 Std. = 7,5 Std. par personne.
+//
 //  EREIGNISSE = [EREIGNIS…]  UNE LISTE = UNE COMBINAISON : tout est posé ensemble sur la même copie, puis calculé une fois.
 //    EREIGNIS = { art, id?, …felder }    `art` : une clé de EREIGNIS (ci-dessous), champs : FELDER[art] (« ? » : facultatif).
 //    Dates « AAAA-MM-JJ » inclusives, heures « HH:MM ». personId, fahrzeugId, hausId, schichtId : les ids de l'app
 //    (schichtId = engagementId = « weekTag|block|tag »). Un champ obligatoire manque ou l'objet n'existe pas : l'événement est
 //    rendu dans `abgelehnt` avec sa raison en mots ; les autres sont calculés.
-//    { art: "signal", code, …felder } : un des 46 signaux (signale.js) ; il est traduit en événement, ou dit « ohne Rechnung ».
-//    { art: "ablauf", ablaufId, ablaufName?, …felder } : un des 53 Abläufe reste bloqué (ablaeufe.js), même traduction.
+//    { art: "signal", code, …felder } : un des 46 signaux (signale.js) ou des 117 (signale117.js) ; il est traduit en événement, ou dit « ohne Rechnung ».
+//    { art: "ablauf", ablaufId, ablaufName?, …felder } : un Ablauf reste bloqué (ablaeufe.js), même traduction ; + schichtIds : les Schichten qui y pendent.
+//    Quoi proposer à l'écran : signalVerzeichnis() et ablaufVerzeichnis(katalog) disent pour chaque ligne les champs à choisir, ou « ohne ».
 //    Un réglage (Soll, Frist, Verteilung, Vertretung, Autonomie) est ASYNCHRONE : reglerRechnen (regler.js). Les 16 Szenarien : szenarien.js.
 //
 //  opt = { anzahl = 3, beweglich = [], umfang = "betroffen", grenzeKnoten? }     (sens : optimum/_vertrag.js)
@@ -40,7 +44,7 @@
 //    profile[]      { key, label, rolle: "verursacht"|"betroffen", grund, minuten|null, ziel }  la propagation, la ligne la plus lourde d'abord ; seulement les profils touchés
 //    schichten[]    { schichtId, baustelle, segment { von, bis }, wann (texte), minuten, vorher, danach ("gedeckt"|"zu_bestaetigen"|"offen"|"faellt_weg"),
 //                     glied (1..7 | null), gruende: [{ code, text, bedingung|null, }], personen: [personId], verloren: [personId] }      les Schichten changées
-//    woche[]        TOUTES les Schichten de la fenêtre après l'événement { schichtId, baustelle, segment, minuten, minutenOffen, zustand } ; option.woche : après l'option
+//    woche[]        TOUTES les Schichten de la fenêtre après l'événement { schichtId, baustelle, segment, minuten, minutenOffen, zustand, gruende } ; option.woche : après l'option
 //    optionen[]     au plus `anzahl`, la meilleure d'abord :
 //                   { id, rang, titel, satz, minutenGerettet, minutenSicher, minutenOffen, stunden { gerettet, sicher, offen } (textes),
 //                     lage: LAGE (REJOUÉE dans gesamtPruefen), effekte: [{ art, text, minuten|null, profil }],
@@ -60,6 +64,7 @@
 //  DROITS : ce moteur calcule sur tout ce que `stand` contient et ne filtre RIEN. L'écran applique le filtre de la V2 (anschluss/sicht.js :
 //  sans droit « plan » rien n'est calculé, une Baustelle ou une source cachée n'est pas montrée), comme Lage et Wochenplan.
 //
+//  L'entreprise entière : firmaRechnen(eingang) (firma.js). Une crise réelle : kriseRechnen(eingang, ereignisse), kriseVerfolgen (krise.js).
 //  Comparer deux scénarios : rechnen(…) deux fois, puis vergleichen([ergebnisA, ergebnisB]) → [{ index, minutenOffen, minutenGerettet, … }].
 //  Prognose gegen Ist : prognoseMerken(ergebnis) → objet à garder ; prognosePruefen(prognose, standSpaeter, { jetzt?, ist? }) (prognose.js) → { zeilen, treffer, abweichungMinuten }.
 // ============================================================

@@ -55,11 +55,18 @@ const pult = (id) => (Object.prototype.hasOwnProperty.call(PULT.ablaeufe, id) ? 
 /** Le nom d'un Ablauf : le modèle lu, le catalogue de l'app, le relevé ; sinon dit « ohne Namen ». */
 export function ablaufName(id, { modelle = null, elemente = null } = {}) {
   const k = txt(id); if (!k) return null;
-  const m = (arr(modelle) || []).find((x) => obj(x) && x.id === k); if (m && txt(m.name)) return txt(m.name);
-  const p = pult(k); if (p) return p.t;
+  const m = (arr(modelle) || []).find((x) => obj(x) && x.id === k); if (m && txt(m.name)) return titelRein(m.name);
+  const p = pult(k); if (p) return titelRein(p.t);
   const e = obj(elemente) ? elemente[`abl.${k}`] : null; if (e && txt(e.name)) return txt(e.name);
   return "Ablauf ohne lesbaren Namen";
 }
 export const istLohnAblauf = (id) => { const p = pult(txt(id)); return !!(p && p.p === 1) || /(^|[._])lohn/i.test(txt(id)); };
 export const istAbwesenheit = (...t) => /abwesen|krank|urlaub|arbeitsunf/i.test(t.map(txt).join(" "));
-export function schrittName(ablauf, schritt) { const p = pult(txt(ablauf)); const s = p && p.s.find((x) => x[0] === txt(schritt)); return s ? s[1] : null; }
+export function schrittName(ablauf, schritt) { const p = pult(txt(ablauf)); const s = p && p.s.find((x) => x[0] === txt(schritt)); return s ? titelRein(s[1]) || null : null; }
+/** Un titre du catalogue, lisible : ni « <Name> », ni parenthèse technique à la fin, ni choix séparés par « / ». */
+export function titelRein(v) {
+  let s = txt(v).replace(/\s*\([^()]*\)\s*$/, "");
+  s = s.replace(/^<[^>]+>:\s*(.+)$/, (_, r) => `Rückmeldung eines Mitarbeiters: ${r}`).replace(/<[^>]+>/g, "Mitarbeiter");
+  s = s.replace(/: ([^:]+ \/ [^:]+)$/, (_, r) => { const t = r.split(" / "); return `: ${t.slice(0, -1).join(", ")} oder ${t[t.length - 1]}`; });
+  return s.replace(/\s+/g, " ").trim();
+}

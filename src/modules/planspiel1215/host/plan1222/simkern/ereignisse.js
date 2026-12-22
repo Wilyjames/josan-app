@@ -13,7 +13,7 @@ import { qualifikationAm } from "../../../../v2/anschluss/juges/richter.js";
 import { voraussetzungsFunktionen } from "../../../../v2/anschluss/juges/dokumente.js";
 import { EREIGNIS, pflichtFelder } from "./_vertrag.js";
 import { liste, txt, gleich, montagDes, plusTage, istIsoTag, tagVon } from "./lesen.js";
-import { signalAlsEreignis } from "./signale.js";
+import { signalAlsEreignis } from "./signale117.js";
 import { ablaufAlsEreignis } from "./ablaeufe.js";
 
 const TITEL = Object.freeze({
@@ -33,17 +33,17 @@ const postenText = (p) => p.map((x) => `${x.anzahl} × ${funktionName(x.funktion
 const FELD_NAME = { personId: "die Person", fahrzeugId: "das Fahrzeug", hausId: "die Unterkunft", schichtId: "die Schicht", baustelle: "die Baustelle", von: "der Beginn", bis: "das Ende", ab: "das Datum", tage: "die Tage", posten: "die Funktionen", funktionen: "die Funktionen", name: "der Name", code: "das Signal", reglerId: "die Einstellung", wert: "der Wert" };
 
 /** Les signaux deviennent des événements ; les champs manquants et les dates impossibles sont refusés, avec leur raison. */
-export function ereignissePruefen(ereignisse, { heute }) {
+export function ereignissePruefen(ereignisse, { heute, katalog = null }) {
   const gut = [], abgelehnt = [];
   liste(ereignisse).forEach((roh, i) => {
     const id = txt(roh && roh.id) || `e${i + 1}`;
     let e = roh && typeof roh === "object" ? { ...roh, id } : { id, art: "" };
     const nein = (grund) => abgelehnt.push({ id, art: txt(e.art), grund });
     if (e.art === EREIGNIS.signal || e.art === EREIGNIS.ablauf) {
-      const sig = e.art === EREIGNIS.signal, s = sig ? signalAlsEreignis(e) : ablaufAlsEreignis(e);
+      const sig = e.art === EREIGNIS.signal, s = sig ? signalAlsEreignis(e) : ablaufAlsEreignis(e, katalog);
       if (!s) { nein(sig ? "Dieses Signal kennt die App nicht." : "Diesen Ablauf kennt die App nicht."); return; }
       if (s.ohneRechnung) { gut.push({ ...e, titel: s.titel, satz: s.satz, ohneRechnung: true, profil: s.profil }); return; }
-      e = { ...s.ereignis, id, ...(sig ? { signal: e.code } : {}) };
+      e = { ...s.ereignis, id, ...(sig ? { signal: e.code } : { ablauf: e.ablaufId }) };
     }
     if (e.art === EREIGNIS.regler) { nein("Einstellungen rechnet « reglerRechnen »."); return; }
     if (!TITEL[e.art]) { nein("Diese Störung kennt die Simulation nicht."); return; }

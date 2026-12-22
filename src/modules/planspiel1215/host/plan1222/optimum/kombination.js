@@ -44,6 +44,7 @@ const TEXT = {
   FAHRZEUG_WEG: "Das zugeordnete Fahrzeug fällt aus",
   FAHRER_WEG: "Der Fahrer der Fahrgemeinschaft fällt aus",
   BETT_WEG: "Die Unterkunft des Teams fällt weg",
+  FAHRZEUG_OFFEN: "Kein nutzbares Fahrzeug oder kein zulässiger Fahrer im Team",
   SCHON_OFFEN: "Ein Posten war schon offen",
   WOCHE: "käme über 60 Std. in dieser Woche",
   FEST: "bleibt bei der eigenen Schicht (eingeteilt)",
@@ -119,6 +120,13 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   const planVor = teamVon(p0.zuteilungen), planNach = teamVon(p1.zuteilungen);
   const ids = (m, id) => [...new Set((m.get(id) || []).map((z) => z.ressourceId))];
 
+  const fahrzeugHaelt = (e) => {
+    const team = ids(planNach, e.engagementId), belegt = liste(nach.fahrzeug.belegt);
+    return fahrerStand(team.map((personId) => ({ personId, fuehrerschein: schein(personId) }))).stand !== "fehlt"
+      && nach.fahrzeug.fahrzeuge.some((f) => f && belegt.some((z) => z && z.ressourceId === f.id && z.personId && team.includes(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, e.segment))
+        && fahrzeugEignung(f, { engagementId: e.engagementId, baustelle: e.baustelle, segment: e.segment, personen: plaetzeVon(e), personIds: team }, { belegt }).ok);
+  };
+
   // ---- ② les Schichten touchées --------------------------------------------------------------
   const ursachen = new Map();
   const ursache = (id, code) => { if (!eVon.has(id)) return; const l = ursachen.get(id) || []; if (!l.includes(code)) l.push(code); ursachen.set(id, l); };
@@ -139,6 +147,8 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   if (opt.umfang === "alle" || Array.isArray(opt.umfang)) {
     const pruefen = opt.umfang === "alle" ? alle : gewuenscht.map((id) => eVon.get(id));
     for (const [id, l] of personalUrteil(nach, pruefen.filter((e) => !ursachen.has(e.engagementId)))) if (l.some((x) => !x.personId)) ursache(id, "SCHON_OFFEN");
+    // le véhicule attribué ne sert plus (TÜV, atelier) ou personne de l'équipe ne peut conduire : la Schicht ne tient pas non plus
+    if (nach.fahrzeug && Array.isArray(nach.fahrzeug.fahrzeuge)) for (const e of pruefen) if (e.fahrzeug && !ursachen.has(e.engagementId) && !fahrzeugHaelt(e)) ursache(e.engagementId, "FAHRZEUG_OFFEN");
   }
   const umfang = [...ursachen.keys()].map((id) => eVon.get(id)).sort((a, b) => a.segment.von - b.segment.von || cmp(a.engagementId, b.engagementId));
   const vorbei = (e) => jetzt != null && e.segment.bis <= jetzt;

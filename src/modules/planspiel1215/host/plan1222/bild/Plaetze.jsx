@@ -1,6 +1,6 @@
 // ============================================================
 //  PLANSPIEL 1222 · bild/ — LES MORCEAUX DU REGISTRE DANS LES PANNEAUX D'AUJOURD'HUI. Aucune page à part :
-//   · fiche                     dans la fiche à droite, au-dessus de son contenu (qui reste) ;
+//   · fiche                     dans la fiche à droite, en tête de « Was ist das? » (son contenu reste) ;
 //   · kopf, unter_kette, projekt, profil, schicht, abhaengigkeiten, unten   sous la ville, en bas de page.
 //  Un choix allume la ville : maillons, conditions et profils liés (T1). Une lecture nouvelle redonne tout (T4).
 // ============================================================
