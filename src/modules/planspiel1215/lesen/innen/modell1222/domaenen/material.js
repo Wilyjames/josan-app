@@ -207,6 +207,30 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     geplant: "Diese Woche nicht im Wochenplan.", getan: "Bestand geführt.", beweise: "Der Bestand im Lager.", fehlt: "Nichts." }), enthaelt: ruhig.map((a) => `artikel:${txt(a.id)}`),
     teile: ruhig.map((a) => ({ id: `artikel:${txt(a.id)}`, name: nameVon(a.id), grund: menge(a.bestand) == null ? "Bestand nicht eingetragen" : `Bestand ${viel(menge(a.bestand), a.id)}`, stand: null, links: [] })) });
 
+  // 2b · une pièce à numéro d'inventaire sortie deux fois (concept 7.8) : elle n'existe qu'une fois, et manque deux fois au Lager
+  if (P.team && BW) {
+    const je = new Map();
+    for (const b of BW) {
+      if (b.einheitNr == null || !txt(b.artikelId) || b.storniert || b.fehlgeschlagen) continue;
+      const k = `${txt(b.artikelId)}#${txt(b.einheitNr)}`, e = je.get(k) || { id: txt(b.artikelId), nr: txt(b.einheitNr), raus: [], weg: 0 };
+      if (b.typ === "ausgabe") e.raus.push(b); else if (ABGANG.has(b.typ)) e.weg += 1; else continue;
+      je.set(k, e);
+    }
+    for (const [k, e] of je) {
+      const offen = e.raus.length - e.weg;
+      if (offen < 2) continue;
+      const letzte = [...e.raus].sort((x, y) => txt(y.ts || y.createdAt).localeCompare(txt(x.ts || x.createdAt))).slice(0, offen);
+      const orte = letzte.map((b) => `${txt(b.baustelle) || "ohne Baustelle"} (${datumDe(b.ts || b.createdAt) || "Datum nicht eingetragen"})`), nm = nameVon(e.id);
+      objekte.push(objekt({
+        id: `stueckdoppelt:${k}`, art: "material", name: `${nm} Nr. ${e.nr} · ${zahlDe(offen)}-mal ausgegeben`, stufe: "unterwegs", zustand: "blockiert",
+        grund: `Das Stück gibt es einmal, gebucht ist es ${zahlDe(offen)}-mal: ${reihe(orte)}. Im Lager fehlt es dadurch ${zahlDe(offen)}-mal.`, verantwortlich: "Material",
+        links: [`artikel:${e.id}`, ...new Set(letzte.map((b) => bauLink(b.baustelle)))], bedingungen: [bed("einmal", "Mehrfach ausgegeben", "blockiert")],
+        geplant: "Ein Stück mit Inventar-Nummer ist an einem Ort.", getan: `${mehr(e.raus.length, "Ausgabe", "Ausgaben")}, ${mehr(e.weg, "Rückgabe oder Verlust", "Rückgaben oder Verluste")} gebucht.`, beweise: "Die Buchungen zu dieser Nummer.",
+        fehlt: "Die Klärung, wo das Stück ist, und die Stornierung der falschen Ausgabe.", gesten: geste(G.storno, G.zurueck),
+      }));
+    }
+  }
+
   // 3 · les remises : en attente d'une réponse, refusées ou à moitié prises
   for (const b of liste(BW)) {
     if (!txt(b.id) || b.typ !== "ausgabe" || b.storniert || !(P.team || P.sicht(b.empfaengerId))) continue;

@@ -127,3 +127,32 @@ describe("Unterkunft — les nuits et les lits", () => {
     expect(JSON.stringify(r)).not.toMatch(/Bert|Cora|Dirk|Ella/);
   });
 });
+
+describe("Unterkunft — le même lit jamais retiré deux fois (concept 7.8, C2-LUECKEN-A)", () => {
+  const lage = (belegungen, dazu = []) => modell({ gelesen: { ...Q, unterkuenfte: [{ ...U1, plaetze: 2, belegungen }, ...dazu] }, ...O });
+  const b = (id, maId, bett, x = {}) => ({ id, maId, bett, von: "2026-12-21", bis: "2026-12-27", ...x });
+  it("la même personne inscrite deux fois dans le même lit : un lit pris, pas « doppelt »", () => {
+    const m = lage([b("b1", "m1", "B1"), b("b2", "m1", "B1")]);
+    expect(finde(m, "bett:u1:B1").zustand).toBe("ok"); expect(finde(m, "bett:u1:B1").naechte[0].zustand).toBe("belegt");
+    expect(finde(m, "haus:u1").grund).toBe("Höchstens 1 von 2 Plätzen belegt."); expect(finde(m, "zweibetten:m1")).toBeUndefined(); haeltVertrag(m);
+  });
+  it("un séjour annulé ne tient aucun lit", () => {
+    const m = lage([b("b1", "m1", "B1", { status: "storniert" })]);
+    expect(finde(m, "bett:u1:B1").naechte[0].zustand).toBe("frei"); haeltVertrag(m);
+  });
+  it("la même personne dans deux maisons : bloquée, les deux lits nommés, aucun déclaré libre", () => {
+    const m = lage([b("b1", "m1", "B1")], [{ id: "u2", name: "Haus Linde", plaetze: 1, status: "Aktiv", belegungen: [b("b9", "m1", "B1", { von: "2026-12-24" })] }]);
+    const o = finde(m, "zweibetten:m1");
+    expect(o).toMatchObject({ zustand: "blockiert", stufe: "zuweisen", frist: "24.12.2026", links: ["bett:u1:B1", "bett:u2:B1", "mitarbeiter:m1"] });
+    expect(o.grund).toBe("Anna Muster steht für 4 Nächte ab 24.12.2026 gleichzeitig in Haus Eiche · B1 und Haus Linde · B1. Welches Bett gilt, ist zu klären.");
+    expect(finde(m, "bett:u2:B1").naechte[3].zustand).toBe("belegt"); haeltVertrag(m);
+  });
+  it("plus de têtes que de places : la maison ne se dit plus « in Ordnung »", () => {
+    const m = lage([b("b1", "m1", "B1"), b("b2", "m2", "B2"), b("b3", "m3", "")]);
+    expect(finde(m, "haus:u1")).toMatchObject({ zustand: "blockiert", grund: "Höchstens 3 von 2 Plätzen belegt." }); expect(finde(m, "ueberbelegt:u1").zustand).toBe("blockiert"); haeltVertrag(m);
+  });
+  it("un Mitarbeiter ne voit rien d'autrui", () => {
+    const m = modell({ gelesen: { ...Q, unterkuenfte: [{ ...U1, belegungen: [b("b1", "m1", "B1"), b("b2", "m1", "B2")] }] }, ...O, profil: "mitarbeiter", selbst: "m2" });
+    expect(finde(m, "zweibetten:m1")).toBeUndefined();
+  });
+});

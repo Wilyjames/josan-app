@@ -33,6 +33,14 @@
 **Captures** (données inventées) : `docs/captures/interieurs-1222/`.
 **Valeurs par défaut posées** : aucune.
 
+**Ce que fait la partie C2-LUECKEN-A** (concept 4.1, 5.4, 7.8, dans les mêmes bâtiments) :
+- Unterkunft : une personne inscrite deux fois la même nuit dans la même maison ne prend qu'un lit ; inscrite dans deux lits différents, elle est bloquée devant « Bett zuweisen » avec les deux lits et la première nuit ; un séjour annulé ne tient aucun lit ; une maison trop pleine ne se dit plus « in Ordnung ».
+- Material : une pièce à numéro d'inventaire sortie plusieurs fois sans retour est bloquée, avec les lieux et les dates.
+- Fiche de la Schicht (Einsatzleitung) : une copie dit de quelle Schicht elle vient ; deux projets possibles se disent, leurs noms seulement pour qui ouvre l'écran Projekte. Sous `concept:v2_identitaet_1222` AN ; AUS : la fiche d'avant.
+- Kommunikation : les Anforderungen ouvertes de la personne connectée, et celles reçues en remplacement (`concept:v2_erinnerung_empfaenger_1222`) ; jamais leur texte.
+
+**Fichiers C2-LUECKEN-A** : `host/innenSchichtIdentitaet1222.js`. **Bancs** : `host/__tests__/schicht-identitaet-1222.test.js`, `domaenen/__tests__/{unterkunft,material,kommunikation}.test.js`.
+
 ## Pose — Empfehlung
 
 **Empfehlung: aus** jusqu'à l'accord du Chef sur l'image complète, puis an.
