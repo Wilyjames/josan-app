@@ -24,7 +24,7 @@ textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkoste
 n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
-**22.12.2026 08:46Z — P6b PRÊT ; P6 772a1c2f62e (app montée −1 partout) et P7 3681cb89291 : app + voisins en cours ; P8a 5b26004e165 commité (212/212), app montée à faire ; 3 questions de règle posées à COORD2.**
+**22.12.2026 08:59Z — P6b PRÊT ; P6 772a1c2f62e et P7 aa232923db0 : app montée verte (0 nouveau, 0 erreur), voisins en cours sur P7 (contient P6) ; P8 8bb84101b7b (P8a + P8b) : bancs verts, app montée en cours.**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
@@ -45,9 +45,9 @@ n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes l
 ## 4. En ce moment
 - Tâche de fond : ng/p7-app.sh, puis ng/p7-voisins.sh wt-p7 p7, puis ng/p7-voisins.sh wt-p6 p6 (sorties ng/p7-voisins-*.txt, ng/p6-voisins-*.txt).
 - P6, wt-p6, c2/nicht-gelesen-p6-1221 @ 772a1c2f62e, clé fix:v2_zeit_liste_versand_1221. Reste : voisins, push, lot_fini, PRÊT, message.
-- P7, wt-p7, c2/nicht-gelesen-p7-1221 @ 3681cb89291 (sur P6), clé fix:v2_lage_horizont_1221. Même reste.
-- P8a, wt-p8, c2/nicht-gelesen-p8-1221 @ 5b26004e165 (sur P7), clé fix:audit_kennzahlen_quellen_1221 : « in Verzug » (Maßnahmen, règle QM) et
-  « Vorschläge » (vertagt, abgelehnt). Build ng/dist-p8 fait. Reste : app montée /auditmappe, voisins, RENDU.
+- P7, wt-p7, c2/nicht-gelesen-p7-1221 @ aa232923db0 (sur P6), clé fix:v2_lage_horizont_1221. Même reste.
+- P8, wt-p8, c2/nicht-gelesen-p8-1221 @ 8bb84101b7b (sur P7) : P8a fix:audit_kennzahlen_quellen_1221 (« in Verzug », « Vorschläge ») et P8b
+  fix:v2_tafel_verlust_quelle_1221 (Verlust ← state:durchfuehrung). Reste : app montée /lage /gfcockpit /auditmappe, voisins, RENDU.
 - Questions posées à COORD2 (P8) : LN accepté = geprueft_am ? échéance du LN (aucune dans l'app) ? « keine Quelle » pour Risiken, Pakete, Ergebnisse ?
 - Ensuite : Tafel Verlust et Reserve (sources à vérifier) ; Mehrkosten : aucune variante chiffrée trouvée.
 
