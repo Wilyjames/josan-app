@@ -1,4 +1,4 @@
-# Recette du Planspiel (C2-PLAN-ABNAHME) — état 22.12.2026 09:18Z
+# Recette du Planspiel (C2-PLAN-ABNAHME) — état 22.12. 10:12Z
 
 Référence : `docs/planspiel-1215/konzept/1-KONZEPT.md` §2 à §13 et INVENTAIRE-PLANSPIEL-1222.md (1 à 17).
 Chaque exigence se vérifie dans le Planspiel ACTUEL amélioré : la refonte est annulée (règle du Chef, 09:02Z).
@@ -226,7 +226,3 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 | I.15d | Prévoir, détecter, optimiser | C2-KONZEPT-OPTIMUM | en route | = 7.4, 7.5, 7.8 |
 | I.16 | Points incertains 3.3, 3.4, 4.1, 5.4, 7.8, 15.2 | C2-KONZEPT-RESTE | en route | 15.2 vu marcher @ 052ca90d2f9 (la leçon lit les trajets), sans taux mesuré ; 7.8 pas essayé à l'écran ; les autres en route |
 | I.17 | Onglet qui recouvre la barre ; noms hors écran sur téléphone | C2-PLAN-BILD, C2-PLAN-DESIGN | en route | h90, vu à 1440 : le bouton « Mein Zwilling / Planspiel » recouvre la barre et coupe l'heure du stand ; « Seit deinem letzten Blick » recouvre la ville. À 390 : 6 noms hors écran, 18 recouvrements ; un intérieur s'ouvre avec son titre 216 px au-dessus de l'écran |
-
-## Suite
-
-G.1–G.17, M.1–M.9, H.1–H.5 : ABNAHME-V1-V2-1222.md (31 lignes, à compter dans le total).
