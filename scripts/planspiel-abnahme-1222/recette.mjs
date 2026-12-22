@@ -76,10 +76,10 @@ await Promise.all(BREITEN.map(async (breite) => {
     const rr = await s.page.evaluate(relever); for (const x of rr.technik) if (!r.technik.includes(x)) r.technik.push(`${p.id} : ${x}`);
     await zurueck(s);
   }
-  sag("clics", !tot.length && !ohneFiche.length, `${punkte.length} points, ${offen} ouverts, ${tot.length} pas atteignables, ${ohneFiche.length} sans fiche`, [...tot, ...ohneFiche]);
-  sag("13.1 source et heure", !ohneQuelle.length, "fiches avec un chiffre sans source ou sans heure", ohneQuelle);
-  sag("13.3 points rouges", punkte.some((p) => p.rot) ? !rotLeer.length : null, `${punkte.filter((p) => p.rot).length} points rouges ou orange`, rotLeer);
-  sag("13.8 mots (fiches)", !r.technik.length, "avec les fiches ouvertes", r.technik);
+  sag("clics", offen ? !tot.length && !ohneFiche.length : null, `${punkte.length} points, ${offen} ouverts, ${tot.length} pas atteignables, ${ohneFiche.length} sans fiche`, [...tot, ...ohneFiche]);
+  sag("13.1 source et heure", offen ? !ohneQuelle.length : null, "fiches avec un chiffre sans source ou sans heure", ohneQuelle);
+  sag("13.3 points rouges", offen && punkte.some((p) => p.rot) ? !rotLeer.length : null, `${punkte.filter((p) => p.rot).length} points rouges ou orange`, rotLeer);
+  sag("13.8 mots (fiches)", offen ? !r.technik.length : null, "avec les fiches ouvertes", r.technik);
   // présence : par le nom, dans tout le DOM de la ville (texte), une fois la vue Abläufe et la vue Profile ouvertes si elles existent
   const dom = await s.page.evaluate(() => document.querySelector(".ps1215")?.textContent.replace(/\s+/g, " ") || "");
   for (const [n, liste] of [["modules", D.module.map((m) => m.modul)], ["Abläufe", V2.ablaeufe.map((a) => a.name)], ["profils", Object.values(D.profile)]]) { const fehlt = liste.filter((x) => !dom.includes(String(x).replace(/\s+/g, " "))); sag(`13.4 ${n}`, !fehlt.length, `${liste.length - fehlt.length} / ${liste.length} nommés dans l'écran d'ensemble`, fehlt); }

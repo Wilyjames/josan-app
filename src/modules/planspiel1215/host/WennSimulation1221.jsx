@@ -11,6 +11,7 @@ import { appStand, appStandAbonnieren, appStandVersion } from "../../v2/anschlus
 import { wocheLesen, personenDerWoche, ausfall, fahrzeugeLesen, fahrzeugWeg } from "../../v2/ansicht/szenarienEcht/modell.js";
 import { stadtMarken, PROBE_SATZ } from "./wennSimulation1221.js";
 import { baustelleWegAn, baustellenDerWoche, baustelleWeg } from "./baustelleWeg1222.js";   // T7 planspiel:baustelle_weg_1222 (AUS : la troisième question n'existe pas)
+import { uebungAn } from "./uebungMinute1222.js"; import { UebungMinute } from "./UebungMinute1222.jsx";   // planspiel:uebung_minute_1222 (AUS : aucun bloc)
 
 const FRAGEN = [["person", "Jemand fällt aus"], ["fahrzeug", "Ein Fahrzeug fällt weg"]];
 const NG = "nicht gelesen";
@@ -63,7 +64,7 @@ function Ergebnis({ art, r }) {
         <div key={i} className="pl-z pl-wenn-z" data-zustand={x.zustand}>
           <span>{`${x.wo} · ${x.wann}`}</span>
           {art === "person"
-            ? <p className="pl-wenn-w">{`${x.zustandText} · betroffene Stunden: ${x.stunden == null ? NG : x.stunden} · ${x.ersatz || `es fehlt: ${x.fehlt || NG}`}${x.umbau ? ` · ${x.umbau}` : ""}`}</p>
+            ? <p className="pl-wenn-w">{`${x.zustandText} · betroffene Stunden: ${x.stunden == null ? NG : x.stunden} · ${x.ersatz || `es fehlt: ${x.fehlt || NG}`}${x.umbau ? ` · ${x.umbau}` : ""}${x.fahrt ? ` · ${x.fahrt}` : ""}`}</p>
             : <p className="pl-wenn-w" aria-label={`vorher ${x.vorher}, nachher ${x.nachher}`}><s>{x.vorher}</s><i aria-hidden="true">→</i><b>{x.nachher}</b></p>}
         </div>
       ))}
@@ -72,7 +73,7 @@ function Ergebnis({ art, r }) {
 }
 
 /** `stand`/`heute` : bancs ; sinon l'état déposé par l'app et le jour de Berlin. `merk` : le choix gardé par l'hôte (relectures). */
-export function WennSimulation({ stand = undefined, heute = undefined, profil = null, merk = { art: null, wahl: null }, markieren = () => {}, projekte = () => null, baustelleAn = baustelleWegAn }) {
+export function WennSimulation({ stand = undefined, heute = undefined, profil = null, merk = { art: null, wahl: null }, markieren = () => {}, projekte = () => null, baustelleAn = baustelleWegAn, uebung = uebungAn }) {
   const fragen = baustelleAn() ? [...FRAGEN, ["baustelle", "Eine Baustelle fällt weg"]] : FRAGEN;   // T7 (AUS : les deux questions d'hier)
   useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
   const st = stand === undefined ? appStand() : stand;
@@ -106,6 +107,7 @@ export function WennSimulation({ stand = undefined, heute = undefined, profil = 
         <Ergebnis art={art} r={r} />
         {r && !r.fehler && Array.isArray(r.nichtGelesen) && r.nichtGelesen.length ? <p className="pl-hinweis" data-wenn-quellen="">{`Nicht gelesen: ${r.nichtGelesen.join(", ")}`}</p> : null}
         {marken ? <p className="pl-hinweis" data-wenn-stadt="">In der Stadt markiert: Einsatzleitung{art === "person" ? ", Teamleitung" : art === "baustelle" ? "" : ", Fuhrpark"}{marken.orte.some((o) => o.startsWith("bs.")) ? ", die betroffenen Projekte der Woche" : ""}.</p> : null}
+        {uebung() ? <UebungMinute woche={w} personen={personenDerWoche} ausfall={ausfall} heute={tag} merk={merk} /> : null}
       </> : null}
     </div>
   );

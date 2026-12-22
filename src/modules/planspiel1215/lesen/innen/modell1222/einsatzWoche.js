@@ -151,6 +151,7 @@ export function einsatzModell(q0 = {}, { profil = null, heute: h0 = null, kw = n
       const ein = istObj(day.z) && istObj(day.z.einweisung) ? day.z.einweisung : null;
       s.einweisung = ein && (ein.pflicht === true || txt(ein.status)) ? txt(ein.status) || "fehlt" : null;
       s.material = MAT ? MAT.filter((x) => isoTag(x.datum) === datum && Number(x.kasten) === bi) : null;
+      s.identitaet = (istObj(q.identitaet) && q.identitaet[`${bi}-${d}`]) || null;   // concept 5.4 : une copie dit son origine, deux projets possibles se disent
       s.tank = TA ? TA.filter((x) => isoTag(x.datum) === datum && leute.some((l) => l.maId && l.maId === txt(x.ma))) : null;
       for (const l of leute) {
         const p = personen.get(l.id); if (!storniert) p.schichten.push(id);
@@ -207,6 +208,8 @@ export function einsatzModell(q0 = {}, { profil = null, heute: h0 = null, kw = n
       befund(s, "ln", s.ln === "abgelehnt" ? "blockiert" : "offen", t, u, "lnb", s.datum, null, std(s, n), [geste(k, "ln", schirm("ln"), "lnb")]);
     }
     if (s.einweisung && !EINGEWIESEN.has(s.einweisung) && !s.vergangen) befund(s, "einweisung", "offen", "Einweisung noch nicht erledigt", `Für diese Schicht ist eine Einweisung vorgeschrieben: ${EINWEISUNG_TEXT[s.einweisung] || "ihr Stand fehlt"}.`, "qm", s.datum, s.von, std(s, n), [kasten("Einweisung im Plan eintragen")]);
+    const zwei = s.identitaet && s.identitaet.projekte;
+    if (zwei) befund(s, "projekt", "offen", `Projekt unklar, ${zwei.anzahl} kommen in Frage`, `${zwei.namen.length ? `${zwei.namen.join(" und ")} passen` : "Mehrere Projekte passen"} zu dieser Schicht. Bis das geklärt ist, zählen ihre Stunden für keines davon.`, "einsatzleiter", s.datum, null, std(s, n), [kasten("Projekt-Nr. in der Schicht eintragen")]);
     if (s.fahrt.some((f) => f.offen) && !s.vergangen) befund(s, "fahrt", "offen", "Fahrgemeinschaft nicht entschieden", "Ein Vorschlag liegt vor und ist noch offen.", "fahrgemeinschaft", s.datum, s.von, null, [geste("Vorschlag entscheiden", "fahrgemeinschaft", schirm("fahrgemeinschaft"), "fahrgemeinschaft")]);
   }
   const erste = (ids) => ids.map((x) => S.get(x)).filter((s) => s && !s.vergangen).sort((a, b) => a.datum.localeCompare(b.datum))[0] || null;
@@ -371,6 +374,7 @@ export function verbunden(M, id) {
  * La fiche d'un objet : les cinq questions (konzept §3), les faits à régler, les gestes de son état, ses maillons et conditions.
  * → { art, titel, unter, zustand, zustandText, fragen: [{ frage, antwort: [..] }], befunde, gesten, kette, bedingungen, links, innen }
  */
+const herkunftText = (h) => (h.art === "gefunden" ? `Kopie der Schicht vom ${h.datum || "unbekannten Tag"}${h.baustelle ? `, ${h.baustelle}` : ""}` : h.art === "nicht_gelesen" ? "Kopie, die Vorlage ist nicht gelesen" : "Kopie, die Vorlage steht nicht in den geladenen Wochen");
 export function ficheVon(M, id) {
   const o = objektVon(M, id); if (!o) return null;
   const S = new Map(M.schichten.map((s) => [s.id, s])), tag = (i) => M.tage[i];
@@ -382,6 +386,7 @@ export function ficheVon(M, id) {
     unter = `${tag(o.tag).lang}, ${tag(o.tag).datumText}${o.spur ? ` · ${o.spur}schicht` : ""}`;
     ({ zustand, zustandText, kette, bedingungen } = o);
     geplant = [o.von ? `${o.von}${o.bis ? `–${o.bis}` : ""} Uhr` : "Uhrzeit nicht eingetragen", o.leute.length ? o.leute.map((l) => objektVon(M, l.id).titel).join(", ") : "niemand eingeteilt", ...(o.soll ? [`verlangt: ${zahlWort(o.soll, "Person", "Personen")}`] : []), `Arbeitszeit: ${o.netto == null ? "nicht berechenbar, die Uhrzeit fehlt" : `${stundenText(o.netto)} je Person, zusammen ${stundenText(r1(o.netto * o.leute.length))}`}`];
+    if (o.identitaet && o.identitaet.herkunft) geplant.push(herkunftText(o.identitaet.herkunft));
     getan = o.storniert ? [o.zustandText] : o.kette.filter((k) => [3, 4].includes(k.nr)).map((k) => `${k.titel}: ${k.text}`);
     beweis = [`Leistungsnachweis: ${o.ln === NG ? NG : o.ln ? LN_TEXT[o.ln] || o.ln : o.vergangen ? "keiner" : "steht noch aus"}`];
     links = [...o.leute.map((l) => l.id), ...o.fahrzeuge, ...o.haeuser].map(L);

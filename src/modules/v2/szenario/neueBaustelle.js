@@ -44,9 +44,10 @@ function aufenthalt(start, tage, uhr) {
  * @param {object} welt      le monde de `gesamtPruefen` (sans le nouveau chantier)
  * @param {object} vorlage   { engagementId, baustelle, posten, fahrzeug?, bett?: { naechteNach?: 0|1 }, material?, tage?: n, uhr?: { von, bis } }
  * @param {Array}  termine   Segment[] : un départ par colonne
+ * @param {object} o.basis   `gesamtPruefen(welt)` déjà fait par l'appelant (K10, 22.12 : un départ à la fois sans refaire la base) ; absent : calculé ici
  */
-export function neueBaustellePruefen(welt, vorlage, termine = []) {
-  const basis = gesamtPruefen(welt);
+export function neueBaustellePruefen(welt, vorlage, termine = [], { basis: schonDa = null } = {}) {
+  const basis = schonDa || gesamtPruefen(welt);
   const vorher = new Map(basis.jeEngagement.map((x) => [x.engagementId, x]));
   const tage = Math.max(1, Math.trunc(Number(vorlage.tage) || 1));
   const spalten = liste(termine).map((start) => {

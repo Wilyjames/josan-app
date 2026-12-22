@@ -10,7 +10,7 @@
 import { zrHotfix } from "../../../lib/hotfixAnzeige1214.js"; import { tt } from "../../../i18n.js";   // HOTFIX 14.12 ③
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SOLL_QUELLEN, sollJeGlied, frische, frischeText } from "../stundenKette.js";
-import { REGEL_ANKER } from "../anker.js"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js";
+import { REGEL_ANKER } from "../anker.js"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js"; import GliedHerkunft from "../leitstand/GliedHerkunft.jsx"; import { parcoursAn } from "../../../lib/parcours1222.js";   // V2 §4.2 [T11] concept:v2_parcours_1222 (AUS : rien)
 import { verlusteJeGlied, gliedAnzeige } from "../leitstand/kette.js";
 import { wahrheitAn } from "../kettePremium/wahrheit.js";
 import { ZEITRAEUME } from "../leitstand/ausnahmen.js"; import WocheNachspielen from "../q2/WocheNachspielen.jsx"; import { freiZeitraum } from "../q2/wocheNachspielen.js"; import { q2An } from "../q2/schalter.js"; import { hauptursache, hauptursacheText } from "../q2/hauptursache.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js";   // Z1 Q2 ligne 80 (AUS : rien) · Z1 Q2 ligne 63 (AUS : rien)
@@ -99,7 +99,7 @@ export default function LeitstandPremium({ s }) {
         {r.bilanz ? <BilanzSchluss bilanz={r.bilanz} /> : null}{/* Q1 #33 (zwilling:q1_konzept_1213) — AUS : rien */}{r.bilanz ? <RegelSchleife kette={kette} aus={aus} onGehZu={onGehZu} jetzt={jetzt} /> : null}{/* Q1 #3 : la boucle agit jusqu'à écart 0 — AUS : rien */}
         <ZpKette label={tt("Die sieben Glieder")} glieder={glieder}
           legende={engpass ? `${tt("Engpass")}: ${engpass.nr}. ${tt(engpass.label)} · − ${fmt(kette.engpassLuecke != null ? kette.engpassLuecke : engpass.verlust)}${kette.engpassLuecke != null ? ` ${tt("unter Soll")}` : ""}` : tt("engpassLuecke" in kette ? "Kein Glied liegt unter seinem Soll." : "Kein Glied verliert Stunden.")} />
-        {sel ? (
+        {parcoursAn() ? <GliedHerkunft offen={offen} setOffen={setOffen} zeitraum={zeitraum} setZeitraum={setZeitraum} glieder={kette.glieder} zeitraumName={(k) => (ZEITRAEUME.find((x) => x.key === k) || freiZeitraum(k, heute) || { label: "anderer Zeitraum" }).label} /> : null}{sel ? (
           <div className="zp-detail" data-anker="zwilling.leitstand.detail" data-glied={sel.key}>
             <h3>{sel.nr}. {tt(sel.label)} · {tt(sel.modul)} · {tt(profilName(sel.profil))}</h3>
             {sel.gemessen

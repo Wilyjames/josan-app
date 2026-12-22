@@ -91,3 +91,19 @@ describe("Material — l'endroit où il est, l'endroit où il manque", () => {
     const ich = m(x, {}, { profil: "mitarbeiter", selbst: "m1" }); expect(ich.objekte.map((o) => o.id)).toEqual(["uebergabe:u", "bestand:artikel"]);
   });
 });
+
+describe("Material — une pièce à numéro jamais retirée deux fois (concept 7.8, C2-LUECKEN-A)", () => {
+  const nr = (id, typ, bs, ts, x = {}) => bw(id, "a1", typ, 1, { einheitNr: 7, baustelle: bs, ts: `${ts}T08:00:00Z`, empfangBestaetigt: true, ...x });
+  it("sortie sur deux Baustellen : une seule pièce bloquée, les deux lieux et leurs dates", () => {
+    const o = finde(m({ bewegungen: [nr("1", "ausgabe", "BS Nord", "2026-12-20"), nr("2", "ausgabe", "BS Süd", "2026-12-21")] }), "stueckdoppelt:a1#7");
+    expect(o).toMatchObject({ zustand: "blockiert", stufe: "unterwegs", links: ["artikel:a1", "baustelle:bs2", "baustelle:bs1"] });
+    expect(o.grund).toBe("Das Stück gibt es einmal, gebucht ist es 2-mal: BS Süd (21.12.2026) und BS Nord (20.12.2026). Im Lager fehlt es dadurch 2-mal.");
+    expect(gesten(o)[0]).toBe("material.ausgabeStornieren");
+  });
+  it("rendue puis ressortie, annulée, non arrivée, ou deux numéros : rien", () => {
+    for (const bews of [[nr("1", "ausgabe", "BS Nord", "2026-12-18"), nr("2", "rueckgabe", "BS Nord", "2026-12-19"), nr("3", "ausgabe", "BS Süd", "2026-12-20")],
+      [nr("1", "ausgabe", "BS Nord", "2026-12-18", { storniert: true }), nr("2", "ausgabe", "BS Süd", "2026-12-20")], [nr("1", "ausgabe", "BS Nord", "2026-12-18", { fehlgeschlagen: true }), nr("2", "ausgabe", "BS Süd", "2026-12-20")],
+      [nr("1", "ausgabe", "BS Nord", "2026-12-18"), nr("2", "ausgabe", "BS Süd", "2026-12-20", { einheitNr: 8 })], [bw("1", "a1", "ausgabe", 1), bw("2", "a1", "ausgabe", 1)]])
+      expect(m({ bewegungen: bews }).objekte.filter((o) => o.id.startsWith("stueckdoppelt:"))).toEqual([]);
+  });
+});

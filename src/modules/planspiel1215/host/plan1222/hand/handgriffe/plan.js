@@ -3,15 +3,15 @@
 //  Un geste = { art, titel, bereich, lesen, pruefen, satz, betroffen, zurueck, tun, rueck, ziel } ; voir ../katalog.js.
 // ============================================================
 import { ART } from "../_vertrag.js";
-import { txt, gleich, datum, TAGE, tagIso, HandNein, neinWenn, RUECK_GRUND, eingeplantUrteil } from "../form.js";
+import { txt, gleich, datum, wocheText, TAGE, tagIso, HandNein, neinWenn, RUECK_GRUND, eingeplantUrteil } from "../form.js";
 
 const ort = (w) => ({ block: Number(w.block), tag: Number(w.tag), pi: Number(w.pi) });
 const wocheApp = (p, tag) => ((p.fenster() || {}).weeks || []).find((x) => x && x.tag === tag) || null;
-const wannText = (w, l) => `${TAGE[Number(w.tag)] || "Tag"}, ${l && l.datum ? datum(l.datum) : txt(w.weekTag)}`;
+const wannText = (w, l) => `${TAGE[Number(w.tag)] || "Tag"}, ${l && l.datum ? datum(l.datum) : wocheText(w.weekTag)}`;
 const planZiel = (w) => ({ view: "plan", weekTag: w.weekTag, bi: w.block == null ? undefined : Number(w.block) });
 
 /** Le jugement « darf eingeplant werden » de l'app vaut pour la semaine affichée : la semaine du geste est affichée d'abord. */
-async function wocheStellen(p, tag) {
+export async function wocheStellen(p, tag) {
   const da = () => { const f = p.fenster(); return f && f.week && f.week.tag === tag && typeof f.darf === "function" ? f : null; };
   if (da()) return da();
   const f = p.fenster();
@@ -19,7 +19,7 @@ async function wocheStellen(p, tag) {
   for (let i = 0; i < 20; i += 1) { await p.warten(150); if (da()) return da(); }
   throw new HandNein("Die App konnte nicht prüfen, ob der Ersatz eingeplant werden darf. Nichts wurde geändert.");
 }
-const abwesendGemeldet = (liste, name, tag) => liste.some((a) => a && gleich(a.name, name) && !a.deletedAt && !["abgelehnt", "storniert"].includes(txt(a.status))
+export const abwesendGemeldet = (liste, name, tag) => liste.some((a) => a && gleich(a.name, name) && !a.deletedAt && !["abgelehnt", "storniert"].includes(txt(a.status))
   && (!tag || (txt(a.von) && txt(a.von) <= tag && tag <= (txt(a.bis) || txt(a.von)))));
 
 export const ersatz = {
@@ -81,11 +81,11 @@ export const planSenden = {
     return { offen: s.zuSenden.length, namen: [...s.zuSenden].sort().join(", ") };
   },
   pruefen(w, l, p) {
-    if (!l.offen) return "Alle Eingeplanten haben den aktuellen Plan schon.";
+    if (!l.offen && !(p.davor || []).some((a) => (a.art === ART.ersatz || a.art === ART.besetzen) && (a.werte || {}).weekTag === w.weekTag)) return "Alle Eingeplanten haben den aktuellen Plan schon.";
     const f = p.fenster();
     return typeof f.setMsgs === "function" && typeof f.setWaState === "function" ? "" : { schirm: "Das Senden geht nur im Wochenplan." };
   },
-  satz: (w, l) => `Der Plan ${w.weekTag} geht an ${l ? l.offen : "nicht gelesen"} ${l && l.offen === 1 ? "Person" : "Personen"}. Die App fragt vor dem Senden noch einmal.`,
+  satz: (w, l) => (l && !l.offen ? `Danach geht der neue Plan für die ${wocheText(w.weekTag)} an alle, bei denen sich etwas ändert. Die App fragt vor dem Senden noch einmal.` : `Der Plan für die ${wocheText(w.weekTag)} geht an ${l ? l.offen : "nicht gelesen"} ${l && l.offen === 1 ? "Person" : "Personen"}. Die App fragt vor dem Senden noch einmal.`),
   betroffen: (w, l) => (l && l.namen ? l.namen.split(", ") : []),
   zurueck: { moeglich: false, satz: "Nicht rückgängig: eine gesendete Nachricht bleibt gesendet." },
   async tun(w, l, p) {
@@ -98,7 +98,10 @@ export const planSenden = {
       setMsgs: f.setMsgs, setWaState: f.setWaState, toast, nurNeue: true, waState: f.waState });
     if (ok !== true) throw new HandNein(letzte || "Der Plan wurde nicht gesendet.");
     s.melden(woche, lage);
-    return {};
+    // la garde de l'app (Nachweis, absence, refus) peut avoir écarté quelqu'un : qui n'a rien reçu est nommé, jamais « erledigt » pour tous
+    for (let i = 0; i < 20 && p.fenster().waState === f.waState; i += 1) await p.warten(150);
+    const da = new Set(s.lage({ week: wocheApp(p, w.weekTag) || woche, waState: p.fenster().waState, stammdaten: f.stammdaten }).zuSenden), ohne = lage.zuSenden.filter((n) => da.has(n));
+    return ohne.length ? { teil: true, hinweis: `Gesendet an ${lage.zuSenden.length - ohne.length} von ${lage.zuSenden.length}. Nicht gesendet an: ${ohne.join(", ")}.` } : { hinweis: `Gesendet an ${lage.zuSenden.length} von ${lage.zuSenden.length}.` };
   },
   ziel: (w) => ({ view: "plan", weekTag: w.weekTag }), zielName: "Wochenplan",
 };
