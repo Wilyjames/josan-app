@@ -210,3 +210,33 @@ Même version (50f7da4be46 + `register.js` de dc9ba795ab5), mêmes clés, mêmes
 
 **Pas prouvé** : la donnée qui vieillit (AU-6.9). J'ai reculé les faits de neuf jours, mais l'app les relit et les rafraîchit elle-même ; aucun ordre n'attendait dans cette base. Il faut un banc dont la lecture s'arrête vraiment.
 **Retiré** : le défaut « Vorausschau ouvre le Fuhrpark à 390 » ne se reproduit pas.
+
+
+# Lot 4, suite 2 · Rejoué au toucher sur la base commune (testeur C, compte 4, 22.12 12:56 à 13:12Z)
+
+**Version** : c4/banc-h94-rapide-1222 @38a12c17804 (h94 50f7da4be46, vitesse, C4-WIRTSCHAFT lot 1). **Clés** CLES-CONTROLE-H94. Geschäftsführung, **390 seulement**. Tout est ouvert par des touchers : marque de la carte, recherche, boutons.
+
+**À corriger dans la fiche précédente** : les gares et profils d'AU-9.6 et 9.7, et plusieurs organes d'AU-9.9, y avaient été ouverts par le code sans que ce soit dit. Ils sont rejoués ici au toucher.
+
+| Point | Touchers | Obtenu |
+|---|---|---|
+| AU-9.6 | Einsatzleitung, « Bestätigt », « Nachgewiesen », puis « Einstellen » dans le bâtiment | mêmes réglages : 17, 8, et la gare 5 lisible |
+| AU-9.7 | « Bestätigt », « Einstellen », « Vorschlag nehmen », « Übernehmen » | 90 → 92 en base, puis aussitôt « schlägt vor: 94 % ». **Défaut toujours là.** « Rückgängig » : 0,90 |
+| AU-9.9 | Sinne, Probe, Stimme ; Vorausschau, Vorschläge, Hände, Gedächtnis déjà touchés (base précédente) | les sept s'ouvrent avec leurs raccordements |
+| Finanzen | « Alles finden », « Statistik (finanzen) », le cube doré | s'ouvre ; « 0 bestätigt » et trois « Defizit bestätigt » toujours sur la même page |
+
+## AU-6.7 · Ce que coûte une solution
+« Wenn? », Joris Fernbach malade, « Damit weiterrechnen ». Distances inventées. Litre à 2,00 €, 8 l/100 km.
+
+| Cas | A · Ida | B · Sverre | Conseillé |
+|---|---|---|---|
+| 180 km contre 30 km, mêmes heures | 60,48 € | 10,08 € | B, « weil die Mehrkosten am niedrigsten sind » |
+| 180 km contre 420 km avec une nuit, prix masqué | 60,48 € | « ab 141,12 €, unvollständig, es fehlt: Preis der Unterkunft (1 Nacht) » | A |
+| le même, 70 € la nuit saisis à l'écran | 60,48 € | 211,12 €, « mit deiner Annahme » | A |
+
+60,48, 10,08 et 141,12 recalculés à la main (aller-retour × 8 l × 2 € × 1,05) : justes. Sans distance connue : « unbekannt », pas 0 €. L'histoire de 05:43 et l'écran suivant proposent maintenant la même personne. **Pas joué** : 1440 sur cette version, LV et Budget remplis.
+
+## AU-6.9 · Ce qui vieillit
+- Dernier passage reculé de trois jours en base : « Letzter Durchgang 19.12.2026, 14:02 Uhr », « Nächster Durchgang: überfällig », « Seit 3 Tagen kein Durchgang ». Conforme.
+- Ordre dont l'opposition a fini il y a huit jours : « Frist vorbei », « Noch nichts ausgeführt », un lien pour décider. Le compteur du bas dit pourtant « 1 in der Einspruchsfrist ».
+- Reste : la suspension par le moteur lui-même, qui ne tourne pas dans le banc.
