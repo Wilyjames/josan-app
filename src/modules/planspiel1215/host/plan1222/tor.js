@@ -1,7 +1,8 @@
 // ============================================================
-//  PLANSPIEL 1222 — la porte de la refonte (clé commune planspiel:plan_konzept_1222, livrée AUS).
+//  PLANSPIEL 1222 — la porte du plan (clé commune planspiel:plan_konzept_1222, livrée AUS).
 //  AUS (absente ou ≠ "an") : planAnlegen rend `app` tel quel, rien n'est chargé, la ville d'hier à l'octet.
-//  AN : la ville reste ; stadt.js (import()) branche chaque morceau dans ses panneaux, fiches et pastilles. Branchement unique : host/spaet.js. Fiche : docs/schalter/planspiel-plan-konzept-1222.md.
+//  AN : la MÊME ville, lisible : l'état commun (stunde/) est posé sur ses gares, ses ponts et son anneau (bild/). Rien n'est
+//  retiré ni remplacé. Branchement unique : host/spaet.js. Fiche : docs/schalter/planspiel-plan-konzept-1222.md.
 // ============================================================
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 
