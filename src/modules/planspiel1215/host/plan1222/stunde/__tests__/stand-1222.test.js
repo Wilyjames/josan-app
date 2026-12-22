@@ -46,6 +46,18 @@ describe("l'état réel est conforme au contrat", () => {
       for (const n of ["projekte", "schichten", "organisation"]) expect(s.summe[n].gruende.map((g) => g.text)).not.toContain("nicht zuordenbar");
     });
   }
+  it("la plage de jours est écrite, et c'est celle du Leitstand", async () => {
+    const M = await lade(PROD), bau = (heute, zeitraum) => M.standBauen({ daten: daten(), faelle: FAELLE, heute, jetzt: JETZT, zeitraum }).fenster;
+    expect(bau(HEUTE)).toMatchObject({ bis: "2026-12-10", text: "bis gestern" });
+    expect(bau("2026-12-07")).toMatchObject({ montag: "2026-11-30", text: "ganze Woche" });   // le lundi, le Leitstand ouvre la semaine passée
+    expect(bau("2026-12-07", "woche").text).toBe("noch kein Tag abgeschlossen");
+    expect(bau(HEUTE, "vorwoche").text).toBe("ganze Woche");
+    expect(bau(HEUTE, "naechste").text).toBe("ganze Woche, Vorschau");
+    const A = await lade(ALT);
+    expect(A.standBauen({ daten: daten(), faelle: FAELLE, heute: HEUTE, jetzt: JETZT }).fenster).toMatchObject({ bis: HEUTE, text: "bis heute" });
+    expect(M.fensterText({ montag: "2026-12-07", bis: "2026-12-09" }, HEUTE)).toBe("bis 09.12.2026");
+    expect(M.fensterText(null)).toBe(null);
+  });
   it("rien de lu : tout est « nicht gelesen », aucun zéro", async () => {
     const M = await lade(PROD); const s = M.standBauen({ daten: null });
     expect(M.standPruefen(s)).toEqual([]);
@@ -168,6 +180,10 @@ describe("le goulot expliqué, l'origine, les garde-fous", () => {
     const M = await lade(PROD); const s = M.standBauen({ daten: daten(), faelle: FAELLE, heute: HEUTE, jetzt: JETZT });
     expect(s.engpass.wege.length).toBeGreaterThan(0); expect(Array.isArray(s.engpass.ursachen)).toBe(true);
     expect(s.glieder.filter((g) => g.engpass)).toHaveLength(1);
+    const an = {}; for (const x of s.schichten.filter((x) => x.gezaehlt && x.verlorenAn === s.engpass.nr)) for (const v of x.verlustAn) an[v.profil] = (an[v.profil] || 0) + v.stunden;
+    const aus = {}; for (const u of s.engpass.ursachen) aus[u.profil] = (aus[u.profil] || 0) + u.stunden;
+    expect(aus).toEqual(an);   // la cause et la Schicht nomment le même profil
+    expect(s.glieder.filter((g) => g.nochNichtFaellig).every((g) => g.messung.soll === 0)).toBe(true); expect(s.glieder[4].nochNichtFaellig).toBe(true);
     expect(JSON.stringify(s)).not.toContain("Mitarbeiter ");
   });
   it("Lohn : jamais un chiffre par projet ni par Schicht", async () => {

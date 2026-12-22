@@ -35,7 +35,7 @@ export function probeStand() {
       const offen = sum(l.filter((x) => x.stufen[g.nr] === "offen"));
       const ist = sum(l.filter((x) => x.stufen[g.nr] === "ja"));
       const s = ANTEIL[g.nr];
-      return { nr: g.nr, key: g.key, label: g.label, profil: g.profil, verlustStunden: verlust, offenStunden: g.nr === 7 ? 0 : offen, engpass: false,
+      return { nr: g.nr, key: g.key, label: g.label, profil: g.profil, verlustStunden: verlust, offenStunden: g.nr === 7 ? 0 : offen, engpass: false, nochNichtFaellig: false,
         totzeit: g.nr === 4 ? { medianStunden: 14, p90Stunden: 30, wartend: 3, aeltesteStunden: 20, beobachter: false, weitere: [], text: "Schicht → Durchführung festgestellt" } : g.nr === 5 ? { medianStunden: 52, p90Stunden: 96, wartend: 2, aeltesteStunden: 40, beobachter: true, weitere: [], text: "Schicht → Leistungsnachweis eingegangen" } : null,
         messung: g.nr === 7 ? messung({ soll: R1(basis * s[0]), sollHerkunft: herkunft(s[1]), nichtGelesen: QUELLE[7] })
           : messung({ soll: s ? R1(basis * s[0]) : null, sollHerkunft: s ? herkunft(s[1], { stand: "2026-12-14T08:00:00.000Z", erreichbar: 0.96 }) : null, ist, offen, istQuelle: QUELLE[g.nr], istZeit: PROBE_ZEIT, geschaetzt: g.nr === 5 }) };
@@ -64,7 +64,7 @@ export function probeStand() {
     return { key, label: LABEL[key], glieder: g, bedingung: b ? b.key : null, messung: m, faelle: b ? bedingungen.find((x) => x.key === b.key).faelle : null, gewicht: h ? Math.round((h.stunden / verlust) * 1000) / 1000 : 0, ziele: [], totzeit: letzte ? letzte.totzeit : null };
   });
   return {
-    vertrag: VERTRAG, gelesenAm: PROBE_ZEIT, kw: "KW 52", fenster: { montag: "2026-12-21", bis: "2026-12-22", vorschau: false },
+    vertrag: VERTRAG, gelesenAm: PROBE_ZEIT, kw: "KW 52", fenster: { montag: "2026-12-21", bis: "2026-12-22", vorschau: false, text: "bis heute" },
     glieder, bedingungen, profile, projekte, schichten,
     engpass: { nr: 3, key: "bestaetigt", label: "Bestätigt", profil: "einsatzleiter", regel: "unter_soll", stunden: glieder[2].messung.abstandStunden, satz: "„Bestätigt“ am weitesten unter seinem Soll (Std.)",
       wege: [{ nr: 2, label: "Geplant", stunden: 8 }, { nr: 3, label: "Bestätigt", stunden: 24 }],
