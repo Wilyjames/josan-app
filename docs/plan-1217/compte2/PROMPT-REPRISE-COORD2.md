@@ -1,6 +1,6 @@
 # PROMPT DE REPRISE — compte 2 (COORD2 et toutes ses fenêtres)
 
-Assemblé le 22.12.2026 07:15Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
+Assemblé le 22.12.2026 07:25Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
 
 **À coller tel quel dans une nouvelle session pour reprendre.** Tu es le nouveau COORD2. Lis ce document en entier, puis :
 1. clone le dépôt et prends le bus (reprise/plan-1217) ;
@@ -15,7 +15,7 @@ Assemblé le 22.12.2026 07:15Z. Bus : branche reprise/plan-1217 du dépôt Wilyj
 <!-- source : docs/plan-1217/compte2/etat/00-COORD2.md -->
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 07:15Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 07:25Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -154,6 +154,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 
 - 07:15Z 07:16Z — h90 : bancs en cours. T7 KONZEPT PRÊT fe49c9b926 → h91 (clés planspiel:baustelle_weg_1222, fix:szenarien_ausfall_fenster_1222). KONZEPT : nouvelle mission ch. 09 fin financière (planspiel:krise_finanzende_1222). VITESSE P0 = partage des lectures au démarrage (VITE_PERF_LESUNG_TEILEN_1222, App.jsx intact) validé.
 
+- 07:25Z 07:26Z — h90 : bancs en cours. VITESSE-SERVEUR P4 PRÊT 60cf984aa6 (autonomie_lesen 111→61 ms) mais migration 124000 en conflit : renumérotation 125000 demandée ; P5 eine_hand (125100) à venir ; netz_schutz_liste (125200) accepté.
+
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
 2. T7 « Baustelle fällt weg » → C2-KONZEPT (session_013TyqLE93iATeduKDoPb35D).
@@ -282,7 +284,7 @@ Bancs : src/lib/__tests__/ressourcen-css-1222.test.jsx, ressourcen-css-1222-chro
 - Base de travail : h89 reprise/c2-hotfix-h89-1221 @ 96f4924f75.
 
 ## 2. STATUT
-EN COURS (07:12Z) — q13 PRÊT ; (4) pglite/serveur-ausschluss : lots de bancs en cours.
+EN COURS (07:22Z) — q13 PRÊT ; (4) pglite/serveur-ausschluss : lots de bancs en cours.
 
 ## 3. PASSÉ
 ### Vague 1 (tout CONTROLE-OK, lignes PRÊT dans compte2/PRETS.md)
@@ -358,7 +360,7 @@ Décisions :
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-KONZEPT.md -->
-# ÉTAT — C2-KONZEPT · 22.12.2026 07:09 UTC
+# ÉTAT — C2-KONZEPT · 22.12.2026 07:25 UTC
 
 ## 1. Identité / mission
 Fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG (compte 2), session session_013TyqLE93iATeduKDoPb35D. Mission : (1) carte de couverture du
@@ -369,7 +371,7 @@ niveau 4, clé planspiel:krise_finanzende_1222 (AUS), aucune écriture, rien d'i
 base h89 96f4924f755 ; voisins UTC+Berlin ; PRÊT. Coordination avec T5 (session_013TyqLFqSMU5tqpZSYxjHB2).
 
 ## 2. Statut + heure
-EN COURS — Krise-Finanzende ch. 09 (exploration) — 07:09 UTC.
+EN COURS — Krise-Finanzende ch. 09 (exploration) — 07:25 UTC.
 
 ## 3. Passé (fait)
 - Carte : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md (rendue).
@@ -382,7 +384,7 @@ EN COURS — Krise-Finanzende ch. 09 (exploration) — 07:09 UTC.
 - Liste des clés T3/T6/T8 à allumer : écrite dans compte2/PRETS.md (07:10Z).
 
 ## 4. En ce moment
-Exploration (agent) : concept ch. 09 fin financière, modèle des Abläufe du Planspiel (niveau 4 automatique), lecteurs de Rechnung sans supabase. Worktree scratchpad/kf (c2/planspiel-krise-finanzende-1222 @ h89 96f4924f75), rien de modifié.
+Exploration en cours (agent) ; worktree scratchpad/kf sur h89, rien de modifié.
 
 ## 5. Prochaines étapes
 1. Krise-Finanzende (ch. 09) : exploration (concept, modèle des Abläufe, lecteurs de Rechnung) → Ablauf + clé + fiche + banc → générés → voisins UTC+Berlin → lot_fini → PRÊT.
@@ -428,7 +430,7 @@ textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkoste
 n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
-**22.12.2026 ~07:20Z (horloge machine) — P1–P5 PRÊTS ; P6a fb55e87388 : voisins UTC en cours (planspiel1215 = seuls ablaeufe-v2 ①②, rouges h81) ; P6b 36957259e0 commité.**
+**22.12.2026 ~07:40Z (horloge machine) — P1–P5 PRÊTS ; P6a fb55e87388 : voisins UTC verts (sauf ablaeufe-v2 ①②, rouges h81), Berlin en cours ; P6b 36957259e0 commité.**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
@@ -587,7 +589,7 @@ node scripts/planspiel-t5-trous-1222/kapitel-pruefen.mjs /tmp/r.json
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-ROUGES-SUITE.md -->
-# État C2-ROUGES-SUITE — 22.12.2026 07:05Z
+# État C2-ROUGES-SUITE — 22.12.2026 07:15Z
 
 ## 1. Identité
 - Nom : C2-ROUGES-SUITE (compte 2). Session : session_013TyqLHG8gS4WDiDkgEMNe3. Coordinateur : COORD2 (session_013TyqLHrk3FbtwnUwvU93ET).
@@ -647,7 +649,7 @@ Décisions et raisons :
 - p14-sql préparé dans scratchpad/p14sql (delta 20261222120000 + inverse + P14-SQL-VERGLEICH.md ; probe PGlite OK).
 - Prochaine étape après COORD2 : relevé complet h88 dbfa2a166c (worktree scratchpad/wh88 prêt, run2.sh).
 
-- Battement 07:05Z : mesures finies — voisins p14 : v14-w10-UTC v14-wb13-Berlin v14-wb13-UTC  ; relevé h88 : 0/32 tranches.
+- Battement 07:15Z : mesures finies — voisins p14 : v14-w10-Berlin v14-w10-UTC v14-wb13-Berlin v14-wb13-UTC  ; relevé h88 : 0/32 tranches.
 
 ## 5. PROCHAINES ÉTAPES
 1. Fin des voisins (scratchpad/v14.sh → mes/v14-{wb13,w10}-{UTC,Berlin}.json) ; comparer ; commit p14 (sans les 4 migrations posées).
@@ -688,8 +690,7 @@ Décisions et raisons :
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 07:14Z UTC — P4 commis (60cf984aa6), voisins UTC finis à 0 rouge, Berlin en cours. P5 commis
-  (c2/vitesse-serveur-p5-1222 @ 788df9275b, empilée sur P4) : UTC 80 → 39 ms, Berlin 87 → 41 ms ; voisins P5 après ceux de P4.
+- 07:20Z UTC — **P4 PRÊT** (CONTROLE-OK, 60cf984aa6). P5 commis (788df9275b, empilée sur P4) : voisins en cours (UTC puis Berlin).
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
