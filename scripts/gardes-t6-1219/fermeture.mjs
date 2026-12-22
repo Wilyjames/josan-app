@@ -14,10 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parse } from "@babel/parser";
 
-// Nom de paie : « lohn » n'importe où dans le chemin ENTIER (toute casse), plus les fichiers de paie sans « lohn » dans le nom.
-// Volontairement SANS exception (plus strict que la wache : aucun des 2 chemins d'exception n'a à entrer dans une config).
-const PAIE_OHNE_LOHN = /(^|\/)(AbwesenheitenView\.jsx|vertretungQuelle\.js|woche\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
-export const istPaieName = (p) => { const n = String(p).split("\\").join("/"); return /lohn/i.test(n) || PAIE_OHNE_LOHN.test(n); };
+export const istPaieName = () => false;   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée — plus aucun chemin écarté par son nom.
 
 export const ENDUNGEN = [".mjs", ".js", ".mts", ".ts", ".jsx", ".tsx", ".cjs", ".json"];
 
