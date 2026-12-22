@@ -1,5 +1,11 @@
 # Exigences du Chef pour le Planspiel (21.12.2026), mot pour mot — référence pour toutes les fenêtres du compte 2
 
+> # INTRANSIGEANT, Chef 22.12 ~09:30Z — « Le Planspiel doit avoir les fonctionnalités de la version 1 ET de la version 2. Le jumeau actuel est le regroupement des deux. Mais il y a les choses qui ont été mises à jour. »
+> 1. TOUTES les fonctionnalités de V1 et TOUTES celles de V2 sont dans la ville. Aucune n'est écartée parce qu'elle est « ancienne » ou « ailleurs dans l'app ».
+> 2. Les CONTENUS sont ceux d'aujourd'hui (117 signaux, 700 Abläufe, uploads et écrans actuels). Fonction du concept + contenu du jour.
+> 3. Une fonctionnalité compte comme faite seulement vue marcher dans la ville par ABNAHME.
+
+
 > # STAND VON HEUTE, règle du Chef 22.12 ~09:25Z — « Ce ne sont plus les mêmes signaux, Abläufe, uploads. Prends le dernier update, aussi pour l'intérieur. »
 > Mesuré sur la prod h90 (COORD2, 09:26Z) :
 > - **Signaux : 117 aujourd'hui** (`src/modules/signale1216/signalPlan.js`, tous actifs en prod, `concept:signale_v2_1216` an), plus **46** : la carte dessinée garde les 46 anciens codes (`docs/planspiel-1215/stadt/signale-app.json`, figé au 16.12). Les intérieurs et la liste des signaux lisent déjà les 117.
