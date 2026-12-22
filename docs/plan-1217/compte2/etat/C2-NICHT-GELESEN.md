@@ -24,7 +24,7 @@ textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkoste
 n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
-**22.12.2026 ~08:35Z (horloge machine) — P6a PRÊT (fb55e87388) ; P6b 36957259e0 : voisins migrations en cours ; puis P6 Plan senden.**
+**22.12.2026 08:00Z — P6a PRÊT (fb55e87388) ; P6b 36957259e0 : voisins migrations en cours ; P6 « Liste » en écriture (wt-p6, NON commité).**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
@@ -43,8 +43,11 @@ n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes l
   quellenZeit / QuellenBand / EchtAnsicht (« Büro: … nicht erlaubt ») / compte du bandeau quellenUnten. Banc 19/19 UTC+Berlin.
 
 ## 4. En ce moment
-Voisins P6b (ng/p6b-voisins.sh wt-p6b : bancs qui lisent supabase/migrations + PGlite vier_daten, UTC puis Berlin) en cours.
-Ensuite lot_fini P6b, PRÊT, puis P6 (lecteur Plan senden : state:wa par v2Zufuhr ; wKey sans paie ; règle validée COORD2).
+- P6b : ng/p6b-voisins.sh wt-p6b (UTC puis Berlin). Ensuite push, lot_fini, PRÊT.
+- P6, worktree wt-p6, branche c2/nicht-gelesen-p6-1221 (sur P6b 36957259e0), PAS ENCORE COMMITÉ, clé fix:v2_zeit_liste_versand_1221 :
+  src/lib/v2Zufuhr.js (+ v2PlanVersandLaden : state:wa + nichtGesendeteSchichten), src/modules/v2/ansicht/zeit/listeVersand1221.js
+  (nouveau), V2ZeitBand.jsx (schnittModell, sm). Écran Zeit, « Liste » en vue jetzt/Vorausschau ; Rückblick reste « nicht gelesen ».
+  Reste : banc, fiche, générés, app montée avec un state:wa inventé, voisins.
 
 ## 5bis. File validée par COORD2 (dans l'ordre)
 1. P6a : PilotPult L0–L7 « Stand », « Art des Auftrags », « Vertragspriorität » → « keine Quelle » (clé fix:…_1221 AUS) + note au
