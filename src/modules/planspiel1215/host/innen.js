@@ -28,6 +28,7 @@ import { schichtenAusWeeks } from "../lesen/innen/_schichten.js";   import { inn
 import { baustellenIndex } from "../lesen/innen/_innen.js";   import { innenQuellenJe, innenStempel } from "./innenQuellenJe.js";   import { innenListenQuellen } from "./innenListen1220.js";   import { innenListenBaustelle } from "./innenListenBaustelle1220.js";   // PS-C6 lot B 1220 (fix:planspiel_innen_listen_quellen_1220, AUS : le même objet)   // QUELLEN 19.12 (planspiel:innen_quellen_1218, AUS : le même objet)
 import { innenSignaleQuellen, innenSignaleSektion } from "./innenSignale1220.js";   import { innenMeldungenDazu } from "./innenMeldungen1220.js";   // P-INNEN-MELDUNGEN 1220 (fix:planspiel_innen_meldungen_1220, AUS : le même objet, rien n'est lu)   // P-INNEN-SIGNALE 1220 (fix:planspiel_innen_signale_1220, AUS : le même objet)
 import { innenW1Modell1222, SAKRA_DOMAENE, SAKRA_ELEMENT, sakraInnen } from "./innenW1Modell1222.js"; import { innenModellAn } from "./innenW1Lesen1222.js";   // C2-PS-INNEN-W1 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel)
+import { innenW3Modell1222 } from "./innenW3Modell1222.js";   // C2-PS-INNEN-W3 1222
 import { innenReal1220 } from "./innenReal1220.js";   // K-INNEN-REAL 1220 (fix:innen_real_1220, AUS : le modèle tel quel)
 import { aktiveProjekte } from "../../zwillingRegler/leitstand/lvAbrufe.js";   // les projets actifs : la même lecture que les maisons (baustellenQuelle.js)
 
@@ -256,5 +257,7 @@ export async function innenLesen(ref, { profil = null, heute = null, q = null, k
     }
     modell = { ...modell, bild1221: profilBild1221(teile) };
   }
+  // C2-PS-INNEN-W3 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel, rien lu) : le bâtiment du lieu, champ `modell1222`
+  modell = await innenW3Modell1222(e, modell, quellen || innenQuellen(q || {}), { rechte, profil, heute, kw, selbst: opt.selbst, an });
   return { art: modell.verweigert === true ? "verweigert" : "innen", domaene: e.domaene, anker: e.anker, filter: e.filter, ziel: e.ziel, hinweis: e.hinweis, modell };
 }
