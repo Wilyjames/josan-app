@@ -24,12 +24,12 @@ textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkoste
 n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
-**22.12.2026 ~06:05Z — P3 PRÊT ; P4 (migration I166c) en cours : commit 376dc8cf91, voisins (204 bancs qui lisent supabase/migrations) en cours.**
+**22.12.2026 ~06:30Z — P4 PRÊT (migration I166c, à poser par COORD2) ; P5 (ZeitBand « Fakten ») à examiner.**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
 - **P3 PRÊT** c2/nicht-gelesen-p3-1221 @ 82e1cc1b6d, clé fix:v2_vertretung_nicht_erlaubt_1221 (CONTROLE-OK, poussée).
-- **P4 EN COURS** c2/nicht-gelesen-p4-1221 @ 376dc8cf91 (local, worktree wt-p4) : migration I166c 20261219506321 + inverse + banc PGlite (sans clé : additive).
+- **P4 PRÊT** c2/nicht-gelesen-p4-1221 @ 376dc8cf91 (CONTROLE-OK, poussée) : migration I166c 20261219506321 + inverse + banc PGlite (sans clé : additive) — MIGRATION À POSER.
 
 ## 3. Passé
 - Banc de l'app montée : scripts/c2-nicht-gelesen/{bank,weltKomplett,tabelle}.mjs + ursachen.json (dans P2).
@@ -48,7 +48,7 @@ Choix : PilotPult L0–L7 (32 mentions) NON traité comme lecteur : aucune sourc
 brancher un lecteur serait inventer ; à trancher par COORD2 (texte « keine Quelle » au lieu de « nicht gelesen » ?).
 
 ## 5. Prochaines étapes
-1. P4 : voisins UTC+Berlin (script ng/p4-voisins.sh, liste ng/p4-liste.txt), push, lot_fini, PRÊT, message.
+1. (P4 fait.)
 2. P5 « Fakten: nicht gelesen » (ZeitBand, 12 mentions) : le vrai lecteur existe (zeitluecken1220/vierDaten.js, clé
    concept:v2_vier_daten_basis_1220, fiche « aus tant que la migration n'est pas posée » ; le code marche sans : dates « nicht
    hinterlegt »). Paquet : clé fix:…_1221 qui, quand le bloc réel est monté, retire la ligne vide de la copie ; recommander à
