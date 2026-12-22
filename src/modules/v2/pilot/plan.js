@@ -117,6 +117,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_signale_alle_1218", phase: "vorbereitung", sieht: Object.freeze(PROFILE.filter((p) => p !== "lohn")), was: "Alle Signale in „Meine Signale“" },
   { key: "concept:v2_terrain_l1_1218", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Erledigt, wenn · Schon getan" },
   { key: "concept:v2_signale_buendeln_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Meine Signale: Hinweise gebündelt (eine Zeile)" },
+  { key: "concept:v2_erinnerung_empfaenger_1222", phase: "vorbereitung", sieht: Object.freeze([]), was: "Server: jede Erinnerung beim richtigen Empfänger (Schicht geändert, Sakra gewechselt, Vertretung)" },   // C2-LUECKEN-A 22.12 (concept 4.1)
   { key: "concept:v2_lv_ursache_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "projektmanager"]), was: "Entscheidungen: LV-Alarme einer Ursache (ein Los) als ein Fall, mit Reichweite auf das Projekt" },   // C3 20.12 (lot 20, concept 4.2 [T12])
   { key: "concept:v2_dossier_vier_sichten_1220", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Akte gemeinsamen Ursprungs, jeder Fakt mit seinem Stand, jedes Profil sieht seinen Teil" },   // lot c3 20.12 (12.2 l. 906)
   { key: "concept:v2_verdikt_rolle_1220", phase: "vorbereitung", sieht: PLAN, was: "Lage: derselbe Fall, je Rolle im erlaubten Detail" },   // lot c3 20.12 (17.1 L3, l. 1304)
