@@ -14,7 +14,7 @@
 //   4. AUS : aucun observateur créé, aucun attribut, aucun écouteur. AN : un seul observateur ; ses propres écritures
 //      sont retirées de la file (takeRecords) — elles ne le réveillent jamais.
 // ============================================================
-import { hfTexteAn, istPaieView, texteNeu, menuWort } from "../../lib/hotfixTexte1214.js";
+import { hfTexteAn, istPaieView, texteNeu, menuWort } from "../../lib/hotfixTexte1214.js"; import { v2RevueMelden } from "../../lib/v2Revue1222.js";
 import "./hfTexte1214.css";
 
 const ATTR = "data-hf-texte-1214";
@@ -119,7 +119,7 @@ function stoppen() {
  * un useEffect y casserait. AUS : `stoppen()` sans observateur ne fait rien — aucun effet, aucun état.
  * AN : l'observateur démarre une fois (idempotent) ; en sortant d'une vue de paie, un passage complet après le rendu.
  */
-export function hfTexteMelden(view) {
+export function hfTexteMelden(view) { v2RevueMelden();   // css:v2_lesbar_1222 (AUS : aucun nœud)
   if (!hfTexteAn()) { stoppen(); return; }
   if (typeof document === "undefined" || !document.body) return;
   // Un passage complet seulement en SORTANT d'une vue de paie (les nœuds restés en place y avaient été sautés) ;

@@ -110,6 +110,8 @@ export function vierDaten(e, { gelesenAm = null } = {}) {
 // ------------------------------------------------------------
 //  3 · LA FIABILITÉ DES SOURCES (13.3)
 // ------------------------------------------------------------
+const ZEIT_DE = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const zeitDe = (iso) => { const d = new Date(iso || NaN); return Number.isNaN(d.getTime()) ? null : `${ZEIT_DE.format(d)} Uhr`; };   // R23 1222 : l'heure de CETTE source
 /**
  * lesungen : [{ name, titel, gelesen, vollstaendig, zeilen, erlaubt, kritisch, stand }] ; bewerten = zeitachse#quelleBewerten.
  * → { eintraege: [{ name, titel, zustand, schluss, verhalten, stand, kritisch }], gesamt: { frisch, text } }
@@ -117,11 +119,11 @@ export function vierDaten(e, { gelesenAm = null } = {}) {
 export function quellenAus(lesungen, { bewerten = null, gelesenAm = null } = {}) {
   const L = liste(lesungen);
   const eintraege = L.map((q) => {
-    let b = null; try { b = typeof bewerten === "function" ? bewerten(q, 0) : null; } catch { b = null; }
+    let b = null; try { b = typeof bewerten === "function" ? bewerten(q, Number.isInteger(q.jetzt) ? q.jetzt : 0) : null; } catch { b = null; }
     const zustand = b ? b.zustand : q.erlaubt === false ? "nicht erlaubt" : q.gelesen ? "gelesen" : "nicht gelesen";
     const geschuetzt = zustand === "nicht erlaubt";
     return { name: txt(q.name), titel: txt(q.titel) || txt(q.name), zustand, schluss: b ? b.schluss : NICHT_GELESEN, verhalten: b ? b.verhalten : "",
-      stand: geschuetzt ? null : q.gelesen ? gelesenAm || NICHT_GELESEN : NICHT_GELESEN, umfang: geschuetzt ? null : txt(q.umfang) || null, kritisch: q.kritisch === true };
+      stand: geschuetzt ? null : q.gelesen ? ("standAm" in q ? zeitDe(q.standAm) : gelesenAm) || NICHT_GELESEN : NICHT_GELESEN, umfang: geschuetzt ? null : txt(q.umfang) || null, kritisch: q.kritisch === true };
   });
   const schlecht = eintraege.filter((x) => x.kritisch && x.zustand !== "gelesen");
   return { eintraege, gesamt: !eintraege.length ? { frisch: false, text: `Quellen: ${NICHT_GELESEN}` }

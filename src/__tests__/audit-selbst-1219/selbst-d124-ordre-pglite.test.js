@@ -29,11 +29,11 @@ beforeAll(async () => {
 afterAll(async () => { if (S) await S.db.close(); });
 
 describe("① l'ordre", () => {
-  it("510000 … 640000 (kein_40001) puis 650000, 660000, 670000 — et rien après dans la pose", () => {
+  it("510000 … 640000 (kein_40001) puis, aussitôt, 650000, 660000, 670000", () => {
     const l = migrationsListe().filter((f) => f >= "20261219510000");
     const i = l.indexOf("20261219640000_v2_kein_40001.sql");
     expect(i).toBeGreaterThanOrEqual(0);
-    expect(l.slice(i + 1)).toEqual(D124);
+    expect(l.slice(i + 1, i + 1 + D124.length)).toEqual(D124);   // les lots posés ensuite ne comptent pas
   });
 });
 
