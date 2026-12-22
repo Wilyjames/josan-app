@@ -9,6 +9,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 vi.mock("../../supabase.js", () => ({ supabase: null }));   // aucun client : le banc ne touche aucune base
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+import { akteurLeserSetzen } from "../../lib/akteurKarte.js";
 import { adresseBauen, empreinte } from "../../lib/navigation/adresse.js";
 import { LESEJOURNAL, eintragAus, lesejournalMelden, lesejournalSenden, lesejournalStand, _lesejournalLeeren, DOPPELT_MS, MAX_WARTEND } from "../../lib/lesejournal1222.js";
 import { zeileLesen, personenKarte, journalLesen, dauerWort } from "../../modules/verlauf/lesejournalZeilen1222.js";
@@ -82,6 +83,10 @@ const start = (o = {}) => ({ zeilen: [{ konto: "k1", am: "2026-12-22T07:05:00Z",
 const html = (p) => renderToStaticMarkup(createElement(Lesejournal1222, { supabase: null, nav: NAV, mitarbeiter: [{ id: "m1", name: "Erika Muster" }], darf: true, start: start(), ...p }));
 
 describe("④ l'écran", () => {
+  it("le vrai droit suit le profil actif : Leitung oui ; les autres et sans profil : rien", () => {
+    try { for (const [drole, ja] of [["master", true], ["chefin", true], ["einsatzleiter", false], ["mitarbeiter", false], [null, false]]) { akteurLeserSetzen(() => (drole ? { name: "Bank", drole } : null)); expect(html({ darf: undefined }) !== "", String(drole)).toBe(ja); } }
+    finally { akteurLeserSetzen(null); }
+  });
   it("qui, quoi, quand — date longue, heure de Berlin ; départ : rien n'est effacé ; pas de <select>", () => {
     const h = html();
     expect(h).toContain("22.12.2026, 08:05"); expect(h).toContain("leitung@bank.test"); expect(h).toContain("Personalakte: Erika Muster"); expect(h).toContain("Lohnabrechnung");

@@ -6,13 +6,14 @@ import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { supabase as appKlient } from "../../../supabase.js";
 import { hatRecht } from "../../../lib/rechte.js";
+import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { frage } from "../../../lib/frage.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { journalLesen, aufbewahrungSetzen, zeileLesen, personenKarte, dauerWort, ZEITRAEUME, DAUERN } from "../lesejournalZeilen1222.js";
 
 // `start` : vorbelegt (Bank ohne DOM)
-export default function Lesejournal1222({ supabase = appKlient, nav = null, mitarbeiter = null, toast = () => {}, darf = hatRecht("sonder.vollzugriff"), start = null }) {
+export default function Lesejournal1222({ supabase = appKlient, nav = null, mitarbeiter = null, toast = () => {}, darf = hatRecht("sonder.vollzugriff", (verlaufAkteur() || {}).drole || ""), start = null }) {
   const [tage, setTage] = useState(7);
   const [konto, setKonto] = useState("");
   const [konten, setKonten] = useState([]);   // les comptes déjà vus dans le journal : le filtre n'en invente aucun
