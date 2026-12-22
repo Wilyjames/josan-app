@@ -13,6 +13,7 @@
 //  AUS (défaut) : vorabStarten → null, vorabNehmen et teilen appellent fn() : l'ordre d'hier.
 // ============================================================
 import { perfSchalterAn } from "../../../lib/imLeerlauf.js";
+import "./karteRuhe1222.js";   // la carte au repos : sa propre clé, perf:planspiel_karte_ruhe_1222
 
 export const PLANSPIEL_SCHNELL_SCHALTER = "perf:planspiel_schnell_1222";
 let forciert = null;
