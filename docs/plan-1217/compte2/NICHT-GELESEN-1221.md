@@ -43,7 +43,7 @@ Demande du Chef : « il ne doit plus rester de « nicht gelesen » là où la do
 | Légitime : aucune lecture à cette date | 84 | Wochenplan, historique « damals nicht gelesen · heute … » | rien (vrai) |
 | Lecteur absent : pas de source datée | 48 | Tafel 6.4 : Nachweis, Verlust, Reserve, Mehrkosten (Lage, GF-Cockpit) | à construire (aucune donnée datée) |
 | RPC refusée (droit) / masque | 48 | Einsatzleitung, Verwaltung : sources V2 — Vertretungsplan (403 `tagesbericht_vertretungsplan`), Mitarbeiter-Dokumente | paquet suivant : dire « nicht erlaubt » au lieu de « nicht gelesen » |
-| Lecteur absent : texte figé | 44 | PilotPult L0–L7 « Stand: nicht gelesen », « Art des Auftrags … », « Frühere Werte … », Vertragspriorität | paquets suivants (un lecteur par texte) |
+| Lecteur absent : texte figé — **données que le concept demande et qui n'existent pas encore** (« Stand des Loses », « Art des Auftrags », « Vertragspriorität » ; note COORD2 22.12 pour le Chef ; P6a : « keine Quelle ») | 44 | PilotPult L0–L7 « Stand: nicht gelesen », « Art des Auftrags … », « Frühere Werte … », Vertragspriorität | paquets suivants (un lecteur par texte) |
 | Lecteur absent : Tafel « Bestätigung des Plans » | 24 | Lage, GF-Cockpit | **corrigé P2** `fix:v2_tafel_bestaetigung_lage_1221` |
 | Lecteur absent : copie seulement | 24 | Wochenplan, bande V2 Zeit : « Fakten » / « Liste » | à construire |
 | Lecteur absent : Kennzahlen (Audit-Probe) | 24 | GF `/auditmappe` | à construire |
@@ -67,6 +67,7 @@ P1 rend une KW vraie (la semaine regardée), P2 rend la quote que la Lage lit d�
 | P3 | `c2/nicht-gelesen-p3-1221` @ 82e1cc1b6d (sur P2, CONTROLE-OK) | `fix:v2_vertretung_nicht_erlaubt_1221` | EL + Verwaltung, 390/1280 × UTC/Berlin, refus 403 réel : AUS = avant ; AN EL 13→10 / 11→8, Verwaltung 14→7 (« nicht erlaubt » au lieu de « nicht gelesen ») ; 0 mention nouvelle |
 | P4 | `c2/nicht-gelesen-p4-1221` @ 376dc8cf91 (sur P3, CONTROLE-OK) | migration 20261219506321 (I166c, à poser par COORD2) | GF /plan : 400 42703 parti, « n3_prognose_ist … nicht gelesen » partie (27 → 26) ; 0 mention nouvelle |
 | P5 | `c2/nicht-gelesen-p5-1221` @ 6006e36c92 (sur P4, CONTROLE-OK) | `fix:v2_zeit_fakten_echt_1221` (+ `concept:v2_vier_daten_basis_1220`) | /plan GF/EL/Verwaltung × 390/1280 × UTC/Berlin : « Fakten: nicht gelesen » parti (−1 partout) ; 0 mention nouvelle |
+| P6a | `c2/nicht-gelesen-p6a-1221` @ fb55e87388 (sur P5, CONTROLE-OK) | `fix:keine_quelle_1221` | Stand L0–L7, Art des Auftrags, Vertragspriorität : « keine Quelle » au lieu de « nicht gelesen » (aucune source n'existe) |
 
 ## Suite proposée (par fréquence, hors légitime)
 
