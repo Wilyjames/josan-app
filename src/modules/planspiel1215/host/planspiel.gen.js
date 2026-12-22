@@ -15947,7 +15947,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
       s += `<path d="M${f1(x + dx * 13)} ${f1(y + dy * 13)}L${f1(x - dx * 10 - dy * 10)} ${f1(y - dy * 10 + dx * 10)}L${f1(x - dx * 10 + dy * 10)} ${f1(y - dy * 10 - dx * 10)}z" fill="#E9FBFF" stroke="#06141D" stroke-width="2"/>`; });
     gPlan.innerHTML = s;
   }
-  const planSkal = () => Math.min(4.4, 0.94 / cam.k);
+  const planSkal = () => Math.min(9, 0.94 / cam.k);   // au téléphone, la ville entière : les étiquettes gardent leur taille, les moins importantes ne montrent que leur signe
   function planMalen() {   // appelé par neuZeichnen : le premier état lu allume les étiquettes du plan ; les ponts suivent les heures bloquées
     if (!PLAN()) return;
     if (!PLAN_AN) { PLAN_AN = true; svg.classList.add("plan1222"); KNAPP.clear(); WEG.clear(); CHIP.forEach((c) => { c.g.classList.remove("pl-unter"); c.stiel.classList.remove("pl-unter"); }); planRing(); CHIP.forEach((c) => gChip.insertBefore(c.stiel, gChip.firstChild)); /* les tiges sous les étiquettes, jamais devant un texte */ if (flussLeg && flussLeg.parentElement === host) { flussLeg.remove(); flussLeg = null; } /* la légende des Flüsse dans le tiroir « Zeichen », hors de la carte */ SKAL = planSkal(); requestAnimationFrame(() => { if (PL.designPlan) PL.designPlan(); }); }
