@@ -17,8 +17,8 @@ règles existaient dans l'app (`zwillingRegler/verhalten/`), pas dans la ville.
 
 1. **Sur la carte**, une pastille s'accroche à l'étiquette du bâtiment : « 5 Fälle warten » (rouge ou jaune) « alles frei » (vert) ou
    « nicht alles geprüft » (une règle ou une source manque). Rien n'est
-   écrit tant que rien n'est lu. Aucune étiquette ne bouge : la pastille prend une place libre (ni étiquette, ni bâtiment, ni nom dessous) ; s'il n'y en a pas,
-   elle attend qu'on approche. La rue, elle, est toujours dans le bâtiment.
+   écrit tant que rien n'est lu. Aucune étiquette ne bouge : la pastille prend une place libre (ni étiquette, ni bâtiment, ni nom dessous) ; s'il n'y en a pas
+   pour la phrase, le nombre seul ; sinon elle attend qu'on approche. La rue, elle, est toujours dans le bâtiment.
 2. **Dans le bâtiment**, sous l'intérieur d'hier, la section « Was Josan hier tut » : une rue dessinée par module — le module, ce que
    Josan a lu, ce qu'il a vérifié et quand, les cas arrêtés devant la barrière, la porte du module. Toucher un cas ouvre sa fiche seule
    (qui, quoi, « Wartet, weil … »). Plus de huit cas : un groupe avec son nombre, qu'on ouvre par pas.
