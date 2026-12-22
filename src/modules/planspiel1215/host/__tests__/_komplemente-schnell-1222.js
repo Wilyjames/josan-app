@@ -5,7 +5,7 @@ export const SCHNELL_1222 = Object.freeze([
   [' import { schnellAn, vorabStarten, vorabNehmen } from "./schnell1222.js"; import { readFromKarte } from "../../../lib/schalterKarte.js";', ""],
   [' const vorab = schnellAn() && !(laden && (laden.voll || laden.filPorten)) ? vorabStarten(vorabLesungen(app, profil)) : null;', ""],
   ['tor("autopilot_stufen_lesen", {}, (n, a) => vorabNehmen(vorab, "autopilot", () => torDirekt(n, a)))', 'tor("autopilot_stufen_lesen", {})'],
-  ['await vorabNehmen(vorab, "einstellenStamm", lesbarStammLesen)', "await lesbarStammLesen()"],
+  ['() => vorabNehmen(vorab, "einstellenStamm", lesbarStammLesen)', "lesbarStammLesen"],
   ['await vorabNehmen(vorab, "fil", () => seitLesen(app, profil))', "await seitLesen(app, profil)"],
   ['() => vorabNehmen(vorab, "baustellenNamen", baustellenNamenLesen)', "baustellenNamenLesen"],
   ['() => vorabNehmen(vorab, "innenStamm", innenStammdatenLesen)', "innenStammdatenLesen"],
