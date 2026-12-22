@@ -68,11 +68,11 @@ export function stadtAnpassen(win = typeof window !== "undefined" ? window : nul
   const messen = () => {
     if (!pl.isConnected || pl.classList.contains("pl-voll")) return;
     let roll = 0; for (let x = pl.parentElement; x; x = x.parentElement) roll += x.scrollTop || 0;   // la position dans la page, pas dans la vue
-    const nav = kasten(dok.querySelector("nav.tabbar")), fenster = win.innerHeight;
-    const h = hoeheRem({ fenster, oben: pl.getBoundingClientRect().top + roll, unten: nav && nav.top > fenster / 2 ? fenster - nav.top : 0, rem: parseFloat(win.getComputedStyle(dok.documentElement).fontSize) || 16 });
+    const nav = kasten(dok.querySelector("nav.mobbar")), fenster = win.innerHeight;
+    const h = hoeheRem({ fenster, oben: pl.getBoundingClientRect().top + roll, unten: nav && nav.top > fenster / 2 ? fenster - nav.top : 0, luft: nav ? 0 : 16, rem: parseFloat(win.getComputedStyle(dok.documentElement).fontSize) || 16 });
     if (h && `${h}` !== vorher) { vorher = `${h}`; pl.style.setProperty("--psd-stadt-h", `${h}rem`); if (win.PL_SEITE && win.PL_SEITE.einsatz) win.PL_SEITE.einsatz(); }
     if (PL.designMessen) PL.designMessen();
   };
   messen(); win.addEventListener("resize", messen);
-  if (typeof win.ResizeObserver === "function") { const ro = new win.ResizeObserver(() => messen()); for (const el of [pl.parentElement, dok.querySelector(".ps-liste-tor"), q(".pl-seit-platz")].filter(Boolean)) ro.observe(el); }
+  if (typeof win.ResizeObserver === "function") { const ro = new win.ResizeObserver(() => messen()); for (const el of [pl.parentElement, pl.closest(".ps1215-tor"), dok.querySelector(".ps-liste-tor"), q(".pl-seit-platz")].filter(Boolean)) ro.observe(el); }
 }
