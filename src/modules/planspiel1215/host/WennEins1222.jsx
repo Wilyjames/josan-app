@@ -108,7 +108,7 @@ function Auftrag({ b, schalten }) {
         {v.funktionen.map((f) => <div key={f.id} className="we-posten"><span>{f.name}</span><button type="button" className="we-k" aria-label={`${f.name}: einer weniger`} disabled={!n[f.id]} onClick={() => setze(f.id, -1)}>−</button><b>{n[f.id] || 0}</b><button type="button" className="we-k" aria-label={`${f.name}: einer mehr`} onClick={() => setze(f.id, 1)}>+</button></div>)}</div>
       {fahrzeugGelesen ? <button type="button" className="we-z" aria-pressed={fz} onClick={() => setFz(!fz)}><span>Das Team braucht ein Fahrzeug</span></button> : <p>{`${v.fahrzeugZu} Der Auftrag wird ohne Fahrzeug gerechnet.`}</p>}
       {zuSpaet ? <p>Diese Uhrzeit ist an dem Tag schon vorbei.</p> : null}
-      <button type="button" className="we-haupt" disabled={!a || !posten.length || zuSpaet} onClick={fertig}>Auftrag dazunehmen</button>
+      <button type="button" className="we-haupt" disabled={!a || !posten.length || zuSpaet} title={!a ? "Wähle zuerst einen Tag." : !posten.length ? "Trage mindestens einen Posten ein." : zuSpaet ? "Diese Uhrzeit ist an dem Tag schon vorbei." : ""} onClick={fertig}>Auftrag dazunehmen</button>
     </>
   );
 }

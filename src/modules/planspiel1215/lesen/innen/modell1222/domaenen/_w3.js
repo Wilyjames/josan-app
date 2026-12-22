@@ -7,6 +7,7 @@
 import { txt, liste, istObj, istFehler, isoTag, bueroSicht, baustellenIndex } from "../../_innen.js";
 import { kwGrenzen, kwVon } from "../../kw.js";
 import { adresseBauen, linkAdresse } from "../../../../../../lib/navigation/adresse.js";
+import { euro as euroText } from "../../../../../../lib/format.js";
 
 export { txt, liste, istObj, isoTag, kwGrenzen };
 
@@ -50,8 +51,7 @@ export function stundenSumme(xs) {
 /** Un montant du registre, écrit comme l'écran ; null si illisible. */
 export function euro(v) {
   if (v == null || txt(v) === "" || !Number.isFinite(Number(v))) return null;
-  const [g, c] = Math.abs(Number(v)).toFixed(2).split(".");
-  return `${Number(v) < 0 ? "−" : ""}${g.replace(/\B(?=(\d{3})+(?!\d))/g, ".")},${c} €`;
+  return euroText(Number(v)).replace(/^-/, "−");   // l'écrivain unique des montants (lib/format.js) ; le signe reste typographique
 }
 
 /** L'adresse d'un écran de l'app (« /?ort=… »). */
