@@ -9,7 +9,7 @@
 //  Lage invisible pour ce compte (même porte que V2LageKopf : v2SichtbarFuerIch(V2_ECRAN_LAGE)) → rien n'est calculé
 //  (undefined) : clé AUS = aucun calcul de plus, app identique à l'octet.
 // ============================================================
-import { leitstandRechnen } from "./modell.js";
+import { leitstandRechnen } from "./modell.js"; import { startZeitraum } from "../../../lib/einFenster1222.js";   // PLAN 1222 ; AUS : "woche"
 import { v2SichtbarFuerIch, V2_ECRAN_LAGE } from "../../v2/ansicht/schalter.js";
 
 let letzte = null;
@@ -19,7 +19,7 @@ export function lageErgebnis(daten, faelle, heute) {
   if (!v2SichtbarFuerIch(V2_ECRAN_LAGE)) return undefined;
   if (letzte && letzte.daten === daten && letzte.faelle === faelle && letzte.heute === heute) return letzte.r;
   let r;
-  try { r = leitstandRechnen(daten, faelle || [], heute, "woche"); } catch { r = null; }
+  try { r = leitstandRechnen(daten, faelle || [], heute, startZeitraum(heute)); } catch { r = null; }
   letzte = { daten, faelle, heute, r };
   return r;
 }

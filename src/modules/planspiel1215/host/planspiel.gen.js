@@ -15140,6 +15140,9 @@ window.PL_KORREKTUR = (() => {
       return { nr: n, gemessen: ist != null, ist, verlust: x && typeof x.verlust === "number" ? x.verlust : 0 }; });
     return { engpass: eng && eng.gemessen && Number.isFinite(eng.nr) ? eng.nr : null, glieder };
   };
+  // PLAN 1222 (planspiel:plan_konzept_1222) : l'état commun (host/plan1222/stunde, app.stunde) — la plage de jours, le Ziel en heures avec
+  //  son origine, « noch nicht fällig », le temps mort. Clé AUS : app.stunde n'existe pas → null, la ville d'hier à l'octet.
+  PL.appStunde = () => { try { const A = APP(), s = A && A.stunde; return s && Array.isArray(s.glieder) && s.fenster ? s : null; } catch (e) { return null; } };
   // HOTFIX 16.12 (Chefin : « pourquoi est-elle figée ? ») : la vie de la ville = ce que l'app a lu. Les dossiers EN ROUTE (lecteur
   // « Was läuft? », ablaufRepository.liste) : une pastille par Ablauf actif devant le profil qui a le pas, couleur par état
   // (läuft · wartet · überfällig), et qui roule vers le profil du pas suivant. Lohn : jamais. Liste non lue → aucune pastille
@@ -15808,7 +15811,6 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const o = ORT[id], i = PL.info(id) || { name: id }, fern = LOD === "0", weit = LOD !== "a" && !fern, zwN = ZWANG.has(id), zw = gewaehlt === id || PZEILE.has(id), Z = []; let marke = { b: "person" }, name = i.name, farbe = o.farbe;
     if (o.art === "bahnhof") { const n = o.n, k = PROBE || (PL.kette ? PL.kette() : null), G = k ? k.glieder[n - 1] : null, g = A.glied(n); marke = { t: String(n) }; name = g.label; farbe = o.zf;
       Z.push([g.gemessen ? `${PL.std(g.stunden)}${o.eng ? " · hier hakt es" : ""}` : "nicht gemessen", o.eng ? "z-rot" : g.gemessen ? "z-wert" : "z-leer"]);
-      if (o.eng) { const gw = A.goldwert ? A.goldwert("Z-MON-04") : null; Z.push([`fehlt noch: ${gw ? gw.ziel : A.kette().luecke == null ? "nicht gelesen" : `${PL.zahl(A.kette().luecke)} Std.`}`, "z-rot"]); }
       if ((weit || PROBE || zw) && G && G.zielAnteil != null) Z.push([`Ziel ${PL.zahl(Math.round(G.zielAnteil * 1000) / 10)} %${G.zielStd != null ? ` · ${PL.std(G.zielStd)}` : ""}${PROBE && G.gemessen && G.unterZiel != null ? (G.unterZiel > 0 ? ` · ${PL.zahl(G.unterZiel)} Std. darunter` : " · im Ziel") : ""}`, PROBE ? "z-probe" : "z-leise"]);
       if (n === 6 && weit) Z.push(["Lohn bleibt außen", "z-leer"]); }
     else if (o.art === "profil") { if (o.lohn) { marke = { b: "schloss" }; Z.push(["bleibt außen · ohne Link", "z-leer"]); } else if ((weit || zw) && i.kurz) Z.push([i.kurz, "z-leise"]); }
@@ -16618,12 +16620,25 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (tech.length) teile.push(technik(tech));
     return teile.join("");
   }
+  // PLAN 1222 (planspiel:plan_konzept_1222) : les quatre mêmes mots, lus dans l'état commun — jours comptés, origine du Ziel, temps mort
+  const dauer = (h) => (h == null ? null : h >= 48 ? `${PL.zahl(Math.round(h / 2.4) / 10)} Tage` : PL.std(h));
+  function kreisStunde(S, n, eng, hal) {
+    const x = S.glieder[n - 1], m = x.messung, tage = S.fenster.text || "", uhr = m.istZeit ? new Date(m.istZeit) : null, stand = uhr && !isNaN(uhr) ? `Stand ${uhr.toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" })}` : "";
+    const ziel = n === 1 && m.soll == null ? ["kein Ziel", "Anfang der Kette"] : x.nochNichtFaellig ? ["noch nicht fällig", ""] : m.soll != null ? [PL.std(m.soll), (m.sollHerkunft && m.sollHerkunft.text) || ""] : ["nicht gelesen", ""];
+    const abst = m.ist == null ? ["nicht gemessen", ""] : x.nochNichtFaellig ? ["noch nicht fällig", ""] : m.abstandStunden == null ? ["kein Vergleich", ""] : m.abstandStunden > 0 ? [`${PL.zahl(m.abstandStunden)} Std. unter dem Ziel`, "hakt"] : ["im Ziel", "gut"];
+    const t = x.totzeit, warte = t && t.wartend ? `${t.wartend} ${t.wartend === 1 ? "wartet" : "warten"} noch${t.aeltesteStunden != null ? `, am längsten ${dauer(t.aeltesteStunden)}` : ""}` : "";
+    const tot = t ? [t.text, t.medianStunden != null ? `im Mittel ${dauer(t.medianStunden)}` : "noch kein Fall gemessen", warte].filter(Boolean).join(" · ") : x.totzeitFehlt;
+    return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(ziel[0])}</b><em>${esc(ziel[1])}</em></div><div><span>Gemessen</span><b class="${m.ist != null ? "" : "grau"}">${esc(m.ist != null ? PL.std(m.ist) : "nicht gemessen")}</b><em>${esc(m.ist != null ? [m.geschaetzt ? "geschätzt" : "", tage, stand].filter(Boolean).join(" · ") : "keine falsche 0")}</em></div><div><span>Abstand</span><b class="${abst[1]}">${esc(abst[0])}</b><em>${n === eng ? "hier hakt es am stärksten" : ""}</em></div><div><span>Wer handelt</span><b>${esc(hal(n))}</b><em>${n === 6 ? "Lohn bleibt außen" : "hält diesen Bahnhof"}</em></div></div>`
+      + (tot ? `<p class="pl-hinweis" data-totzeit="${n}">Zeit bis zur Messung: ${esc(tot)}</p>` : "");
+  }
   // la boucle sur l'objet : Ziel · Gemessen · Abstand · Wer handelt (les mêmes quatre mots partout)
   function kreisBlock(n) {
     const k = M.ketteJetzt(), eng = k.engpass, hal = (nr) => { const g = nr == null ? null : A.glied(nr); return g ? PL.pname(g.profil) : "nicht gelesen"; };   // HOTFIX 19.12. : goulot non lu → « nicht gelesen »
     if (n == null) { const e = k.glieder[eng - 1], gw = A.goldwert ? A.goldwert("Z-MON-04") : null;
       return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(A.stadt().konzept.sollSatz ? "Jede beauftragte Stunde kommt an" : "")}</b><em>${e && e.zielAnteil != null ? `${PL.zahl(Math.round(e.zielAnteil * 1000) / 10)} % bei „${esc(e.label)}“` : ""}</em></div><div><span>Gemessen</span><b>${esc(PL.std(k.glieder[0].ist))} beauftragt</b><em>${esc(PL.std(e ? e.ist : null))} bei „${esc(e ? e.label : "")}“</em></div><div><span>Abstand</span><b class="hakt">${esc(gw ? gw.ziel : k.luecke == null ? "nicht gelesen" : `${PL.zahl(k.luecke)} Std.`)}</b><em>${eng == null ? "Engpass: nicht gelesen" : `hier hakt es: Bahnhof ${eng}`}</em></div><div><span>Wer handelt</span><b>${esc(hal(eng))}</b><em>der Zwilling schlägt vor</em></div></div>`; }
     const g = k.glieder[n - 1], a = A.glied(n);
+    const S = PL.appStunde && !PROBE ? PL.appStunde() : null;
+    if (S) return kreisStunde(S, n, eng, hal);   // PLAN 1222 : l'état commun ; clé AUS : null
     const ziel = g.zielAnteil != null ? `${PL.zahl(Math.round(g.zielAnteil * 1000) / 10)} %` : "nicht gelesen", zielStd = g.zielStd != null ? PL.std(g.zielStd) : k.echt ? "" : "wird in der App gerechnet";
     const abst = !g.gemessen ? ["nicht gemessen", ""] : g.unterZiel == null ? ["nicht gelesen", ""] : g.unterZiel > 0 ? [`${PL.zahl(g.unterZiel)} Std. unter dem Ziel`, "hakt"] : ["im Ziel", "gut"];
     return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(ziel)}</b><em>${esc([zielStd, g.quelle].filter(Boolean).join(" · "))}</em></div><div><span>Gemessen</span><b class="${g.gemessen ? "" : "grau"}">${esc(g.gemessen ? PL.std(g.ist) : "nicht gemessen")}</b><em>${esc(g.gemessen ? (A.welt() ? `Stand ${A.welt().stand}` : "aus dem Leitstand gelesen") : "keine falsche 0")}</em></div><div><span>Abstand</span><b class="${abst[1]}">${esc(abst[0])}</b><em>${n === eng ? "hier hakt es am stärksten" : ""}</em></div><div><span>Wer handelt</span><b>${esc(hal(n))}</b><em>${n === 6 ? "Lohn bleibt außen" : "hält diesen Bahnhof"}</em></div></div>`;
@@ -18173,10 +18188,13 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
   if (!PL || !PL.app) return;
   const esc = PL.esc;
   const da = () => { const a = window.PL_APP; return !!a && typeof a === "object" && "engagement" in a; };
-  const E = () => { if (!da()) return undefined; let v = null; try { v = window.PL_APP.engagement; } catch (e) { v = null; } return v && typeof v === "object" ? v : null; };
+  // PLAN 1222 : un maillon lu mais sans aucune heure jugée n'est pas « gezählt » : ses heures attendent encore (clé AUS : la même lecture qu'hier)
+  const nurErfasst = (e) => { const S = PL.appStunde ? PL.appStunde() : null; if (!S || !e || !Array.isArray(e.glieder)) return e; return { ...e, glieder: e.glieder.map((g) => { const h = (S.glieder[g.nr - 1] || {}).nichtErfasstStunden; return h > 0 ? { ...g, wert: null, zaehler: null, anteil: null, ueberfaellig: 0, art: "nichterfasst", farbe: "gelb", satz: `${g.name}: noch nicht erfasst · ${std(h)} warten.` } : g; }) }; };
+  const E = () => { if (!da()) return undefined; let v = null; try { v = window.PL_APP.engagement; } catch (e) { v = null; } return v && typeof v === "object" ? nurErfasst(v) : null; };
   const NG = "nicht gelesen";
   const std = (x) => `${PL.zahl(x)} Std.`;
-  const ART = { gemessen: "gemessen", gezaehlt: "aus den Schichten gezählt", wartet: "noch nicht fällig", unbekannt: "unbekannt", ohne: "ohne Gegenstand" };
+  const ART = { gemessen: "gemessen", gezaehlt: "aus den Schichten gezählt", wartet: "noch nicht fällig", unbekannt: "unbekannt", ohne: "ohne Gegenstand", nichterfasst: "noch nicht erfasst" };
+  const leerWort = (g) => (g.art === "ohne" || g.art === "nichterfasst" ? ART[g.art] : "unbekannt");
   const FARBE = { gruen: "ok", gelb: "offen", rot: "rot", grau: "ruhig" };
   const FARBE_WORT = { gruen: "gehalten", gelb: "wartet", rot: "überfällig", grau: "zu prüfen" };
   const ZUSTAND = { "geprüft": ["ok", "✓"], offen: ["rot", "!"], unbekannt: ["ruhig", "?"] };
@@ -18203,16 +18221,25 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     return `<div class="pl-eng-stand" role="group" aria-label="Arbeitsstand">${a.alle.map((x) => `<span class="${x.aktiv ? "an" : ""}"${x.aktiv ? ' aria-current="true"' : ""}>${esc(x.wort)}</span>`).join("")}</div><p class="pl-hinweis">${esc(a.satz)}</p>`;
   }
   function gliedZeile(g) {
-    const wert = g.wert == null ? (g.art === "ohne" ? "ohne Gegenstand" : "unbekannt") : std(g.wert);
+    const wert = g.wert == null ? leerWort(g) : std(g.wert);
     return `<div class="pl-z"><span class="pl-bau-n"><b>${esc(`${g.nr} · ${g.name}`)}</b><small>${esc(g.satz)}</small></span>${marke(FARBE[g.farbe] || "ruhig", g.farbe === "rot" ? "!" : g.farbe === "gruen" ? "✓" : g.farbe === "gelb" ? "…" : "?", wert)}</div>`;
   }
   function gliedBlock(e, n) {
     if (!e) return `<div class="pl-echt pl-eng"><h4 class="pl-h4">Wahrheit der Zahlen</h4><p class="pl-satz">Wochenplan: ${NG}.</p></div>`;
     const g = (e.glieder || []).find((x) => x.nr === n); if (!g) return "";
-    const z = [["Frage", g.frage], ["Wert", g.wert == null ? (g.art === "ohne" ? "ohne Gegenstand" : "unbekannt") : std(g.wert)],
+    const z = [["Frage", g.frage], ["Wert", g.wert == null ? leerWort(g) : std(g.wert)],
       ["Zähler ÷ Nenner", g.wert != null && g.nenner != null && n > 1 ? `${std(g.zaehler)} ÷ ${std(g.nenner)}${g.anteil != null ? ` = ${PL.zahl(g.anteil)} %` : ""}` : n === 1 ? "Basis der Kette" : "unbekannt"],
       ["Art", ART[g.art] || g.art], ["Frist", g.ueberfaellig ? `${std(g.ueberfaellig)} überfällig` : g.frist ? `fällig ab ${g.frist}` : "keine offene Frist"],
       ["Farbe", FARBE_WORT[g.farbe] || g.farbe], ["Quelle", g.quelle || NG], ["Zuständig", g.wer]];
+    // PLAN 1222 : l'état commun — jours comptés, Ziel en heures et son origine, temps mort ; clé AUS : rien de plus
+    const S = PL.appStunde ? PL.appStunde() : null, x = S && S.glieder[n - 1];
+    if (x) {
+      const m = x.messung, t = x.totzeit, dauer = (h) => (h >= 48 ? `${PL.zahl(Math.round(h / 2.4) / 10)} Tage` : std(h));
+      if (S.fenster.text) z.splice(2, 0, ["Gezählt", S.fenster.text]);
+      z.push(["Ziel", x.nochNichtFaellig ? "noch nicht fällig" : m.soll != null ? `${std(m.soll)}${m.sollHerkunft ? ` · ${m.sollHerkunft.text}` : ""}` : x.sollWoche != null ? `${std(x.sollWoche)} für die ganze Woche · Aus dem Vertrag` : n === 1 ? "Anfang der Kette" : NG]);
+      if (m.abstandStunden != null && !x.nochNichtFaellig) z.push(["Abstand", m.abstandStunden > 0 ? `${std(m.abstandStunden)} unter dem Ziel` : "im Ziel"]);
+      if (n > 1) z.push(["Zeit bis zur Messung", t ? [t.text, t.medianStunden != null ? `im Mittel ${dauer(t.medianStunden)}` : "noch kein Fall gemessen", t.wartend ? `${t.wartend} ${t.wartend === 1 ? "wartet" : "warten"} noch${t.aeltesteStunden != null ? `, am längsten ${dauer(t.aeltesteStunden)}` : ""}` : ""].filter(Boolean).join(" · ") : x.totzeitFehlt || NG]);
+    }
     return `<div class="pl-echt pl-eng"><h4 class="pl-h4">Wahrheit der Zahlen${e.kw ? ` · ${esc(e.kw)}` : ""}</h4>${dl(z)}<p class="pl-hinweis">${esc(g.satz)}</p>${standLeiste(e)}</div>`;
   }
   function warumListe(eng) {
@@ -18245,7 +18272,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
   // ---------- les enveloppes (clé AUS : la fonction d'hier) ----------
   const kette0 = PL.appKette;
   if (kette0) PL.appKette = () => {
-    const k = kette0(); const e = E(); if (!k || !e) return k;
+    const k = kette0(); const e = E(); if (!k || !e || (PL.planStadt && PL.planStadt())) return k;
     return { ...k, glieder: k.glieder.map((g) => {
       const m = (e.glieder || []).find((x) => x.nr === g.nr); if (!m || m.wert == null || g.gemessen) return g;
       const warte = m.farbe === "rot" ? m.ueberfaellig : m.farbe === "gelb" ? m.offen || 0.1 : 0;
@@ -18256,8 +18283,9 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
   PL.app.chip = (id, o, I) => {
     chip0(id, o, I);
     const m = /^g(\d)$/.exec(id), e = E(); if (!m || !e || !I || !I.name) return;
+    { const Q = PL.planStadt ? PL.planStadt() : null; if (Q && Q.chips[id]) return; }   // PLAN 1222 : l'étiquette vient de l'état commun (bild/stadt.js), une seule vérité
     const g = (e.glieder || []).find((x) => x.nr === +m[1]); if (!g) return;
-    I.zeilen = [[g.wert == null ? (g.art === "ohne" ? "ohne Gegenstand" : "unbekannt") : `Ist ${std(g.wert)}`, ""], [ART[g.art] || g.art, ""],
+    I.zeilen = [[g.wert == null ? leerWort(g) : `Ist ${std(g.wert)}`, ""], [ART[g.art] || g.art, ""],
       ...(g.ueberfaellig ? [[`${std(g.ueberfaellig)} überfällig`, ""]] : g.frist ? [[`fällig ab ${g.frist}`, ""]] : [])];
   };
   const blatt0 = PL.app.blatt;
