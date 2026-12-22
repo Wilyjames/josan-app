@@ -189,7 +189,7 @@ function useAushaengeOffen(leser) {
     return { ...o, autor: a.von ? autorAnzeige(a.von, a.vonRolle) : "", gueltigBis: a.gueltigBis ? berlinDatum(a.gueltigBis) : "" }; }) : roh;
 }
 
-export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", leerText = "Alles erledigt", bereit = true, quelle = null }) {   // T28 : `quelle`, les clés lues — tombée, « Nichts offen » devient l'état d'erreur (ui:fehlerzustand)
+export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", leerText = "Alles erledigt", bereit = true, quelle = null, zahlWort = null }) {   // T28 : `quelle`, les clés lues — tombée, « Nichts offen » devient l'état d'erreur (ui:fehlerzustand)
   // C 11:06Z : tant qu'une source n'est pas lue, aucun compte (« 4 offen · 0/4 » était faux sous charge) : un squelette.
   if (!bereit) return (
     <section className="mx-card" data-anker="start.ma.heute" aria-busy="true">
@@ -199,7 +199,7 @@ export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", 
   const r = aufgabenRing(liste.length, erledigt);
   return (
     <section className="mx-card" data-anker="start.ma.heute">
-      <div className="mx-sec-h"><h3>{tt(titel)}</h3><small>{liste.length ? `${liste.length} ${tt("offen")}` : tt("alles erledigt")}</small>
+      <div className="mx-sec-h"><h3>{tt(titel)}</h3><small>{zahlWort || (liste.length ? `${liste.length} ${tt("offen")}` : tt("alles erledigt"))}</small>
         <Ring {...r} /></div>
       {liste.length ? aufgabenGruppieren(liste).map((G) => (
         <div key={G.g} data-anker="heute.gruppe" data-gruppe={G.g}>
@@ -463,7 +463,11 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const aushaengeListe = V.aushaenge || aushaengeOffen;
   const zuKarte = !!(zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(zurUnterschrift.liste) && zurUnterschrift.liste.length);
   const aushangKarte = Array.isArray(aushaengeListe) && aushaengeListe.length > 0;
-  const liste = s0 || !Array.isArray(alle) ? alle : alle.filter((z) => !(z && ((z.id === "unterschreiben" && zuKarte) || (z.id === "unterweisung" && aushangKarte))));
+  const nurLesen = !!(q && q.nurLesen);
+  // PLAN 22.12 (AU-4.2c, planspiel:plan_konzept_1222) : « bei dir » se calcule UNE fois, pour Heute et pour « Mein digitaler Zwilling » ; AUS : null.
+  const einAn = einStandAn() && !nurLesen && !!q;
+  const ein = useEinStand({ an: einAn, aufgaben: alle, gelesen, person: meId, zeit, tueren: { chat: q && q.onTab ? () => q.onTab("chat") : null, profil: (q && q.onProfil) || null } });
+  const liste = ein ? ein.zeilen : s0 || !Array.isArray(alle) ? alle : alle.filter((z) => !(z && ((z.id === "unterschreiben" && zuKarte) || (z.id === "unterweisung" && aushangKarte))));
   const fgQ = RQ.useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
   const fgS = s0 ? fgDerSchicht(fgQ.data, { maId: meId, name, datum: isoDay(s0.dd instanceof Date && !isNaN(s0.dd) ? s0.dd : zeit), baustelle: s0.baustelle }) : null;
   const fgText = V.fgText || (fgS ? (fgS.abgesagt && !fgS.binFahrer ? `${tt("Fahrgemeinschaft")}: ${tt("abgesagt")}` : fgS.binFahrer ? tt("Fahrgemeinschaft: du fährst") : `${tt("Fahrgemeinschaft")}: ${(fgS.fg.fahrer && fgS.fg.fahrer.name) || "—"} ${tt("fährt")}`) : "");
@@ -478,7 +482,6 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
   const schichtChatUngelesen = schichtFaden ? Number(fadenUngelesen[schichtFaden.id]) || 0 : (q && q.teamUngelesen) || 0;
   const zuZeigen = () => { try { const el = document.querySelector('[data-anker="sakra-mappe-zur-unterschrift"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* rien */ } };
   const titel = s0 ? (ph.phase === "vor" ? "Vor deiner Schicht" : "Noch offen") : "Für dich";
-  const nurLesen = !!(q && q.nurLesen);
 
   // HOTFIX 5 (13.12, ma:zwilling_einfach_1213) : « Dein Stand » collé sous l'en-tête — la seule chose à faire maintenant
   // (la première ligne de la liste la plus pressante) ; l'en-tête montre déjà la Schicht et la liste dit déjà « Nichts
@@ -486,7 +489,7 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
   // Arbitrage Z1 (13.12, revue d'intégration) : cette ligne est AUSSI dans « Für dich » juste dessous — doublon. On garde la
   // plus complète, la ligne de la liste (son bouton, sa Frist, ses compteurs) : « Als Nächstes » ne montre plus que le maillon de SA chaîne.
   const jetztZeile = null;
-  const stand = maEinfachAn() && !nurLesen ? <DeinStandKette q={q} name={name} zeit={zeit} lage={lage} zurUnterschrift={zurUnterschrift} aushaenge={aushaengeListe} fgListe={fgQ.isSuccess ? fgQ.data || [] : undefined} jetzt={jetztZeile} nurLesen={nurLesen} /> : null;   // HF5 bis (13.12) : sa chaîne (concept ch. 6) + la seule prochaine action
+  const stand = maEinfachAn() && !nurLesen ? <DeinStandKette q={q} name={name} zeit={zeit} lage={lage} zurUnterschrift={zurUnterschrift} aushaenge={aushaengeListe} fgListe={fgQ.isSuccess ? fgQ.data || [] : undefined} jetzt={jetztZeile} nurLesen={nurLesen} ein={ein} /> : null;   // HF5 bis (13.12) : sa chaîne (concept ch. 6) + la seule prochaine action
   const heldKern = s0
     ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null} zuWartet={zuWartetN}
       onUnterschrift={zuZeigen} onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null} fgText={fgText} anr={ms && ms.einsatz ? ms.einsatz.anr : ""} />
@@ -496,8 +499,8 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
   const aushaenge = aushaengeListe ? <AushaengeKarte offen={aushaengeListe} onLesen={onAushaenge} /> : null;
   // Für dich / Vor deiner Schicht ne compte qu'une fois TOUT lu : les sources de la liste (gelesen) et la liste des
   // Aushänge, qui retire la ligne « Unterweisung » (null tant qu'elle n'est pas lue).
-  const bereit = !!gelesen && (!leser || !!V.aushaenge || aushaengeOffen !== null);
-  const aufgaben = <><AufgabenKarte liste={liste} erledigt={erledigt} titel={titel} bereit={bereit} quelle={HEUTE_QUELLEN}   // M9 C24-2 (hier : un fragment — la liste, puis la carte du Gesprächstermin, aux deux mises en page ; AUS = null, rendu inchangé)
+  const bereit = (!ein || ein.bereit) && !!gelesen && (!leser || !!V.aushaenge || aushaengeOffen !== null);
+  const aufgaben = <><AufgabenKarte liste={liste} erledigt={erledigt} titel={titel} bereit={bereit} quelle={HEUTE_QUELLEN} zahlWort={ein && ein.nichtGelesen.length ? offenWort(ein) : null}   // M9 C24-2 (hier : un fragment — la liste, puis la carte du Gesprächstermin, aux deux mises en page ; AUS = null, rendu inchangé)
     leerText="Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." /><GespraechTerminHeuteKarte nurLesen={nurLesen} jetzt={zeit} /></>;
   const zu = <><ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} nurLesen={nurLesen} /><MeinZwillingPlatz nurLesen={nurLesen} /></>;   // K2 05.12 : Mein digitaler Zwilling (clé zwilling:mein_zwilling_ma_1205) après « Zur Unterschrift », aux deux mises en page (AUS : null, rendu inchangé)
   const alles = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} nurLesen={nurLesen} /> : null;
@@ -531,9 +534,10 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
         {/* « Deine Lage » : carte repliée au bureau seulement ; au téléphone, ligne du menu de l'en-tête (DÉCISION A 03:25Z, porte Heute 390). */}
         <div className="mx-col">{zu}{alles}{weitere}{woche}{neu}{lageKarte}</div>
       </>) : (<>{held}{unterwegs}{alles}{weitere}{woche}{aushaenge}{aufgaben}{zu}{leise}{josan}</>)}   {/* HOTFIX 11.11 (propriétaire) : au téléphone, « Alles zur Schicht » puis « Diese Woche » viennent 2e et 3e, avant « noch offen » et la suite ; « unterwegs » (seulement en route) reste collé à held, « weitere » (autres Schichten du jour, seulement s il y en a) reste collé à « alles » */}
-      {abwBlatt}
+      {abwBlatt}{einAn ? <BeiDirLeser daten={daten} meId={meId} name={name} /> : null}
     </div>);
 }
+import { einStandAn } from "../zwillingMa/beiDir1222.js"; import { useEinStand, BeiDirLeser, offenWort } from "../zwillingMa/EinStand1222.jsx";   // PLAN 22.12 (AU-4.2c)
 // M9 C24-2 (30.11.2026) : la carte du Gesprächstermin (abwesenheit), import STATIQUE — aucun chunk neuf ; AUS = null.
 import GespraechTerminHeuteKarte from "../abwesenheit/components/GespraechTerminHeuteKarte.jsx";
 // HOTFIX 5 (13.12.2026) : « Dein Stand » (ma:zwilling_einfach_1213), import STATIQUE ; AUS = null.

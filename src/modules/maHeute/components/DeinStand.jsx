@@ -20,7 +20,7 @@
 //   · Aucun montant, aucune Krankmeldung détaillée : la ligne vient de la liste de Heute, qui n'en porte pas.
 //  AUS : rien (Heute d'aujourd'hui au caractère près).
 // ============================================================
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react"; import { teilSetzen } from "../../zwillingMa/beiDir1222.js";
 import { useQuery } from "@tanstack/react-query";
 import { villeTerrainAn } from "../../planspiel1215/host/plan1222/ville-terrain/schalter.js";
 import { tt } from "../../../i18n.js";
@@ -158,9 +158,9 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
 const ZP_STAND = { ok: "ok", info: "info", offen: "offen", warn: "warn", gefahr: "gefahr", ungemessen: "ungemessen" };
 
 /** La carte, pure : la chaîne calculée + la prochaine action (même forme que `jetzt` de DeinStandKarte). */
-export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}, nurLesen = false, weg = null }) {
+export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}, nurLesen = false, weg = null, ein = null }) {
   if (nurLesen || !kette) return null;
-  const jetzt = naechsterSchritt(kette, fuerDich, tueren);   // Z1 13.12 : le maillon le plus grave passe avant la tâche de « Für dich »
+  const jetzt = ein ? ein.naechste : naechsterSchritt(kette, fuerDich, tueren);   // Z1 13.12 : le maillon le plus grave passe avant la tâche de « Für dich »
   const erst = jetzt && jetzt.verb ? (
     <ZpErst anker="dein-stand.jetzt" ueber="Als Nächstes" titel={`${jetzt.zahl ? `${jetzt.zahl} ` : ""}${tt(jetzt.verb)}`} grund={ohneBetrag(jetzt.sub)}
       knopf={typeof jetzt.tuer === "function" ? <ZpAktion onClick={jetzt.tuer} data-geste="dein-stand.jetzt">{tt(jetzt.knopf || "Öffnen")}</ZpAktion> : null} />) : null;
@@ -221,11 +221,14 @@ function MeinZwillingSichtbar({ kette, erst, weg = null }) {
 }
 
 /** Le montage dans Heute (clé allumée seulement). */
-export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe, jetzt, nurLesen }) {
+export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe, jetzt, nurLesen, ein = null }) {
   const d = useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe });
   const tueren = { chat: q && q.onTab ? () => q.onTab("chat") : null, profil: (q && q.onProfil) || null };   // les portes de l'app (aufgabenQuellen : Team = onTab("chat"), Profil = onProfil(anker))
-  const kette = maKette(d), weg = villeTerrainAn() && !nurLesen ? (gestern, liste) => <Suspense fallback={gestern}><MeinWeg q={q} name={name} zeit={zeit} kette={kette} tueren={tueren} gestern={gestern} liste={liste} /></Suspense> : null;
-  return <DeinStandKetteKarte kette={kette} jetzt={jetzt} tueren={tueren} nurLesen={nurLesen} weg={weg} />;
+  // PLAN 22.12 (AU-4.2c) : `ein`, la liste commune ; sa première ligne est la prochaine action, la même partout. AUS : null, celle d'hier.
+  const glieder = ein ? maKette(d).glieder.filter((g) => g.aktion) : null;
+  useEffect(() => { if (glieder) teilSetzen("glieder", glieder); });
+  const kette = maKette(d), weg = villeTerrainAn() && !nurLesen ? (gestern, liste) => <Suspense fallback={gestern}><MeinWeg q={q} name={name} zeit={zeit} kette={kette} tueren={tueren} gestern={gestern} liste={liste} ein={ein} /></Suspense> : null;
+  return <DeinStandKetteKarte kette={kette} jetzt={jetzt} tueren={tueren} nurLesen={nurLesen} weg={weg} ein={ein} />;
 }
 export { NICHT_BEKANNT };
 

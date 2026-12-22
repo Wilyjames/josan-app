@@ -14,6 +14,7 @@ import { antwortWartet } from "../../../../v2/ansicht/terrain/maEcht.js";
 import { rechnerLaden } from "./lesen.js";
 import { meineWege } from "./eingabe.js";
 import { WegKarte } from "./Weg.jsx";
+import { teilSetzen } from "../../../../zwillingMa/beiDir1222.js";
 
 class Sicher extends Component {
   constructor(p) { super(p); this.state = { aus: false }; }
@@ -30,7 +31,7 @@ function tuerFuer(w, { q, tueren, ziel }) {
   if (n.halt === "schicht" && n.verb !== "Auf Senden warten" && !n.warten) return ziel && q.onSchicht ? ["Schicht öffnen", () => q.onSchicht(ziel)] : q.onTab ? ["Plan öffnen", () => q.onTab("plan")] : null;
   return null;   // à signer, à lire : la ligne avec son bouton est juste dessous, sur Heute
 }
-function Inhalt({ q, name, zeit, kette, tueren, gestern, liste }) {
+function Inhalt({ q, name, zeit, kette, tueren, gestern, liste, ein = null }) {
   const [k, setK] = useState(null), weeks = q && q.data && Array.isArray(q.data.weeks) ? q.data.weeks : null;
   useEffect(() => { let lebt = true; rechnerLaden().then((x) => { if (lebt) setK(x); }, () => {}); return () => { lebt = false; }; }, []);
   const [w0, w1] = useMemo(() => (k && weeks ? k.wochenUmHeute(weeks, zeit) : LEER), [k, weeks, zeit]);
@@ -44,7 +45,17 @@ function Inhalt({ q, name, zeit, kette, tueren, gestern, liste }) {
     const bst = b0.isSuccess && (!w1 || b1.isSuccess) ? { conf: { ...b0.data.conf, ...((b1.data || {}).conf || {}) }, conf2: { ...b0.data.conf2, ...((b1.data || {}).conf2 || {}) } } : undefined;
     return meineWege({ k, person, kette, jetzt: zeit, lokal: wartetHier(), q: { weeks, antraege: Array.isArray(anQ.data) ? anQ.data : [], bst, ln: lnQ.isSuccess ? lnQ.data || {} : undefined, anwesen: q.anwesen || undefined } });
   }, [k, weeks, person, kette, zeit, b0.data, b0.status, b1.data, b1.status, lnQ.data, lnQ.status, anQ.data, anQ.status, w1, q]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // PLAN 22.12 (AU-4.2c) : ce que le chemin attend et que Heute ne porte pas rejoint la liste commune ; la prochaine action vient d'elle.
+  const eigen = wege && wege.erste ? wege[wege.erste] : null;
+  useEffect(() => { if (!ein || !wege) return; const x = eigen && tuerFuer(eigen, { q, tueren, ziel: wege.ziel }), n = eigen && eigen.naechste; teilSetzen("weg", n && n.quelle !== "kette" ? { verb: n.verb, sub: n.sub || "", halt: n.halt || null, tuer: x ? x[1] : null } : null); });
   if (!wege || !wege.ich) return gestern;
+  if (ein) { const n = ein.naechste, w = !ein.bereit ? { ...wege.ich, naechste: null, bereit: false } : n ? { ...wege.ich, bereit: false, titel: wege.ich.bereit && kette.tag ? `Stand für ${kette.tag}` : wege.ich.titel, naechste: { verb: `${n.zahl ? `${n.zahl} ` : ""}${tt(n.verb)}`, sub: n.sub || "", halt: n.halt } } : wege.ich;
+    return (
+      <div data-anker="mein-weg" data-ein-stand={ein.anzahl} style={{ display: "grid", gap: "var(--sp-3, .75rem)" }}>
+        <WegKarte weg={w} kopf={tt("Du")} t={tt} mitNaechster={ein.bereit} knopf={n && n.tuer ? <button type="button" className="vt-knopf" data-haupt="" data-geste="mein-weg.naechste" onClick={n.tuer}>{tt(n.knopf || "Jetzt erledigen")}</button> : null} />
+        {wege.sakra ? <WegKarte weg={wege.sakra} kopf={tt("Du")} t={tt} mitNaechster={false} /> : null}
+        <details data-anker="mein-weg.text"><summary style={{ minHeight: "2.75rem", display: "flex", alignItems: "center", cursor: "pointer", fontWeight: 700 }}>{tt("Als Text")}</summary>{liste}</details>
+      </div>); }
   const knopf = (w) => { const x = tuerFuer(w, { q, tueren, ziel: wege.ziel }); return x ? <button type="button" className="vt-knopf" data-haupt="" data-geste="mein-weg.naechste" onClick={x[1]}>{tt(x[0])}</button> : null; };
   return (
     <div data-anker="mein-weg" style={{ display: "grid", gap: "var(--sp-3, .75rem)" }}>
