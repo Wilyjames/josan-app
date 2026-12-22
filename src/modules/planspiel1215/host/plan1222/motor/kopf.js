@@ -10,18 +10,22 @@ import { MotorKopf } from "./MotorKopf.jsx";
 import { ALARM_PROFIL } from "./alarm.js";
 import { MOTOR_SPEICHER } from "./speicher.js";
 
-//  VOLLBILD : la ville seule est alors affichée (requestFullscreen) ; le bloc entre dans la ville, en tête, et en ressort avec elle. Un
-//  intérieur ouvert commence sous lui (--pm-voll-h) : l'alarme n'est jamais couverte.
-/** Met le bloc à sa place : dans la ville en plein écran, sinon au-dessus d'elle. */
-export function kopfOrdnen(el, platz, stadt) {
-  const voll = !!stadt && stadt.classList.contains("pl-voll"), ziel = voll ? stadt : platz;
+//  Trois places, une seule règle : rien ne couvre l'alarme, elle ne couvre rien (la place est faite par --pm-kopf-h, stil.js) :
+//   · « oben »  la ville réordonnée en grille (plan1222/bild, .ps1215-platz en display:contents) : la porte lui laisse sa hauteur ;
+//   · « voll »  la ville seule en plein écran (requestFullscreen ne montre qu'elle) : le bloc entre dans la ville, au-dessus de tout ;
+//   · sinon     au-dessus de la ville, dans le flux, comme à la première version.
+/** Met le bloc à sa place et dit laquelle. */
+export function kopfOrdnen(el, platz, stadt, { stil = (e) => getComputedStyle(e) } = {}) {
+  const voll = !!stadt && stadt.classList.contains("pl-voll"), oben = !voll && stil(platz).display === "contents", tor = platz.closest(".ps1215-tor"), ziel = voll ? stadt : platz;
   if (el.parentNode !== ziel) ziel.insertBefore(el, ziel.firstChild);
-  el.toggleAttribute("data-alarm-voll", voll);
-  if (stadt) { const h = voll ? el.offsetHeight : 0; if (h) stadt.style.setProperty("--pm-voll-h", `${h / 16}rem`); else stadt.style.removeProperty("--pm-voll-h"); }
-  return voll;
+  el.toggleAttribute("data-alarm-voll", voll); el.toggleAttribute("data-alarm-oben", oben);
+  const h = el.offsetHeight, setzen = (e, an) => { if (!e) return; if (an && h) e.style.setProperty("--pm-kopf-h", `${h / 16}rem`); else e.style.removeProperty("--pm-kopf-h"); e.toggleAttribute("data-pm-kopf", an && h > 0); };
+  setzen(stadt, voll); setzen(tor, oben);
+  return voll ? "voll" : oben ? "oben" : "fluss";
 }
+const raeumen = (o) => { for (const e of [o.stadt, o.platz.closest(".ps1215-tor")]) if (e) { e.style.removeProperty("--pm-kopf-h"); e.removeAttribute("data-pm-kopf"); } };
 let OFFEN = null;   // { el, wurzel, uhr, platz, stadt, wache, mass }
-const zu = () => { if (!OFFEN) return; const o = OFFEN; OFFEN = null; clearInterval(o.uhr); if (o.wache) o.wache.disconnect(); if (o.mass) o.mass.disconnect(); if (o.stadt) o.stadt.style.removeProperty("--pm-voll-h"); o.wurzel.unmount(); o.el.remove(); };
+const zu = () => { if (!OFFEN) return; const o = OFFEN; OFFEN = null; clearInterval(o.uhr); if (o.wache) o.wache.disconnect(); if (o.mass) o.mass.disconnect(); raeumen(o); o.wurzel.unmount(); o.el.remove(); };
 /** Pose (ou garde) le bloc au-dessus de la ville ouverte. → true s'il est posé. */
 export function alarmKopf(app, profil, { dok = document, wurzelBauen = createRoot, speicher = MOTOR_SPEICHER } = {}) {
   const platz = dok.querySelector(".ps1215-platz");

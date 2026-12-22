@@ -64,6 +64,8 @@ export async function schirmeLesen(app) {
   const w = app._q && app._q.leitstand && app._q.leitstand.weeks;
   try { return { innen, schichten: Array.isArray(w) ? schichtenAusWochen(w) : null }; } catch { return { innen, schichten: null }; }
 }
+/** La phrase des moteurs qui calculent sur demande (werte.js), chargée seulement quand la tour est ouverte. */
+export const motorWerteLesen = (app, o) => import("./werte.js").then((m) => m.werteLesen(app, o));
 /** Les pièces du Zwilling (zimmer.js) d'un coup : ce que la ville a déjà lu est repris, le reste vient des mêmes portes. Une chute = null. */
 export async function zwillingZimmerLesen({ app = null, profil = "", jetzt = Date.now() } = {}) {
   const leitung = rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG);

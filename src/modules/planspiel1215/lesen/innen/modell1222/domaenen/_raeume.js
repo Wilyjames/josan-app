@@ -113,7 +113,7 @@ const TUER_NACH = Object.freeze({
 /** Le mot du meuble → sa forme dessinée (_vertrag.js#MOEBEL du socle). */
 export const FORM = Object.freeze({ Auftragstafel: "tafel", Wochentafel: "tafel", Telefontisch: "telefon", Materialregal: "regal", Schlüsselbrett: "hof", Einsatztafel: "gleis", Prüftisch: "buero", Aktenschrank: "akten", Wartebank: "bank", Rückstandsregal: "regal", Schreibpult: "buero", Posteingang: "schalter", Rückgabefach: "schalter", Garderobe: "bank", Abgabefach: "schalter", Postfach: "schalter", "Schlafplatz und Fahrtafel": "betten", Zeichentisch: "buero", Projektregal: "regal", Projekttafel: "tafel", Schreibtisch: "buero", Besprechungstisch: "buero", Rechnungstisch: "buero", Ausrüstungsschrank: "regal" });
 
-const RAUM_VON = { uhrzeit: "bedarf", eingeteilt: "besetzung", besetzt: "besetzung", anwesend: "besetzung", doppelt: "besetzung", ersatz: "besetzung", bestaetigt: "bestaetigung", einweisung: "vorbereitung", material: "vorbereitung", problem: "vorbereitung", fahrt: "vorbereitung", durchgefuehrt: "einsatz", nachweis: "nachweis" };
+const RAUM_VON = { uhrzeit: "bedarf", eingeteilt: "besetzung", besetzt: "besetzung", anwesend: "besetzung", doppelt: "besetzung", ersatz: "besetzung", plan: "bestaetigung", bestaetigt: "bestaetigung", einweisung: "vorbereitung", material: "vorbereitung", problem: "vorbereitung", fahrt: "vorbereitung", durchgefuehrt: "einsatz", nachweis: "nachweis" };
 const SPAET = new Set(["durchgefuehrt", "nachweis"]);
 /** La condition qui arrête : la plus grave ; après la Schicht, ce qui vient après elle (Durchführung, Nachweis) passe d'abord. */
 export function haltepunkt(B, vorbei = false) {

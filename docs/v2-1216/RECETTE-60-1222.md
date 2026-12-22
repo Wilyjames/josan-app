@@ -83,11 +83,11 @@
 
 | N° | Cas | Constat | Où |
 |---|---|---|---|
-| D1 | R07 | 90 nuits demandées, 62 comptées, sans le dire : 3 100 € au lieu de 4 500 €. | src/modules/unterkunft/entscheidung.js:1159-1164 (`tageZwischen`, arrêt à 62), appelée par src/lib/zwilling/machbarkeit.js:812 |
-| D2 | R40, R41 | Carte « Neue Baustelle » (app et ville) : les disponibilités déclarées ne sont pas lues. X libre lundi, Y mardi → « ganzes Team frei » les 7 jours, 16 Std. prêtes sur 16 au lieu de 0. Les absences acceptées, elles, sont lues. | src/modules/v2/ansicht/teamEcran1219/modell.js:78 (`basis` sans `stand.verf` ni `stand.qualis`) |
+| D1 | R07 | 90 nuits demandées, 62 comptées, sans le dire : 3 100 € au lieu de 4 500 €. Corrigé sous `fix:naechte_voll_1222` (livrée AUS) ; le verdict R07 reste celui de la carte de prod tant que la clé est éteinte. | src/modules/unterkunft/entscheidung.js:1159-1164 (`tageZwischen`, arrêt à 62), appelée par src/lib/zwilling/machbarkeit.js:812 |
+| D2 | R40, R41 | Carte « Neue Baustelle » (app et ville) : les disponibilités déclarées ne sont pas lues. X libre lundi, Y mardi → « ganzes Team frei » les 7 jours, 16 Std. prêtes sur 16 au lieu de 0. Les absences acceptées, elles, sont lues. Corrigé sous `fix:neue_baustelle_verfuegbarkeit_1222` (livrée AUS). | src/modules/v2/ansicht/teamEcran1219/modell.js:78 (`basis` sans `stand.verf` ni `stand.qualis`) |
 | D3 | R01 (ville) | « Krise durchspielen » compte une personne malade comme réserve et bâtit dessus un plan de 16 Std. | src/modules/v2/ansicht/inverse/reelWelt.js:74 (`realZustand` sans `antraege`) |
-| D4 | R04 | Carte « Neue Baustelle » : aucun contrôle de repos. Après une nuit dimanche 22–6, lundi est « frei ». | src/modules/v2/ansicht/teamEcran1219/modell.js:78 |
-| D6 | R11 | Deux homonymes : le second, libre et qualifié, est dit « anderweitig eingeplant » → faux manque dans le Wochenplan et la Machbarkeit. La V2 les sépare. | src/lib/zwilling/machbarkeit.js:441 (clé = nom) et `planIndex` |
+| D4 | R04 | Carte « Neue Baustelle » : aucun contrôle de repos. Après une nuit dimanche 22–6, lundi est « frei ». Corrigé sous `fix:neue_baustelle_ruhe_1222` (livrée AUS). | src/modules/v2/ansicht/teamEcran1219/modell.js:78 |
+| D6 | R11 | Deux homonymes : le second, libre et qualifié, est dit « anderweitig eingeplant » → faux manque dans le Wochenplan et la Machbarkeit. La V2 les sépare. Corrigé sous `fix:homonyme_1222` (livrée AUS). | src/lib/zwilling/machbarkeit.js:441 (clé = nom) et `planIndex` |
 
 ### Moyens : réponse incomplète ou trop prudente
 

@@ -5,6 +5,7 @@ import { useAblaeufe, PSD, stundenText } from "./haken.js";
 import { gesteFuer, schirmOeffnen } from "../gesten.js";
 import { tageText } from "../worte.js";
 import { Trajekt } from "./Fahrplan.jsx";
+import { Hier } from "../../../einstellen/einfach1222/Hier.jsx";
 
 const WORT = { gruen: "Läuft", orange: "In Verzug", rot: "Blockiert" };
 
@@ -38,6 +39,7 @@ export default function Fiche({ k }) {
         </ul> : <p className="psd-satz">Bis hier wie vorgesehen.</p>}
       </Teil>
       {g ? <Gesten><Knopf art={p.zustand === "gruen" ? "neben" : "haupt"} onClick={() => schirmOeffnen(g.schirm)}>{g.text}</Knopf></Gesten> : null}
+      {p.modell.ablauf ? <Hier key={p.modell.ablauf} orte={[`abl.${p.modell.ablauf}`]} titel="Für alle Vorgänge dieser Art einstellen" /> : null}
     </div>
   );
 }

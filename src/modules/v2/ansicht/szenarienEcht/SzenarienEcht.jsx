@@ -72,6 +72,7 @@ function Ausfall({ w, start = null, startInfo = false }) {
                 <div className="v2e-leise">{`${tt("Betroffene Stunden")}: ${z.stunden}`}</div>
                 {z.ersatz ? <div>{tt(z.ersatz)}</div> : <div>{`${tt("Es fehlt")}: ${z.fehlt || tt("nicht gelesen")}`}</div>}
                 {z.umbau ? <div className="v2e-leise">{tt(z.umbau)}</div> : null}
+                {z.fahrt ? <div className="v2e-leise" data-fahrt="">{tt(z.fahrt)}</div> : null}
               </li>
             ))}
           </ul>

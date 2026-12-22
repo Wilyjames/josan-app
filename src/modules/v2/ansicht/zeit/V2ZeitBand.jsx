@@ -25,7 +25,7 @@ import { MS_JE_MINUTE } from "../../kern/zeit.js";
 import { NICHT_GEMESSEN, NICHT_GELESEN } from "../../l0/messung.js";
 import { zeitGenauAn, bezugsLeiste, planStaende, vierDaten, prognoseGerecht } from "../../zeit/genau.js";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
-import { zeitAudit13An, zeitSchnitt, fehlerJeHorizont } from "../../zeit/audit13.js"; import { faktenEchtAn, FAKTEN_ECHT_TEXT } from "./faktenEcht1221.js";   // fix:v2_zeit_fakten_echt_1221 (AUS : rien)
+import { zeitAudit13An, zeitSchnitt, fehlerJeHorizont } from "../../zeit/audit13.js"; import { faktenEchtAn, FAKTEN_ECHT_TEXT } from "./faktenEcht1221.js"; import { useListeVersand, echtSchnitt } from "./listeVersand1221.js";   // fix:v2_zeit_fakten_echt_1221 (AUS : rien) ; fix:v2_zeit_liste_versand_1221 (AUS : rien lu)
 import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";   import { varianteDazu } from "../zeitluecken1220/dazu.js";   // varianteDazu : lot 5 n°105 (concept:v2_variante_neu_1220, AUS : null)
 import { kopieFakten, kopiePrognose, kopieSchnitt, kopieFehlerFaelle, ZEIT_KOPIE_JETZT } from "./kopie.js"; import { prognoseEchtDazu } from "../prognose134/dazu.js";   // V2-RACCORD I166b : §13.4 réel (concept:v2_prognose_echt_1219 AUS : null)
 import { wissenAmDazu, folgewocheDazu, gesamtFrischDazu, naechste24Dazu, planStaendeDazu, horizont90Dazu, vierDatenDazu } from "../zeitluecken1220/dazu.js";   import { zeilenText } from "../texte1220.js";   // fix:v2_texte_1220 (AUS : la phrase d'hier)
@@ -72,8 +72,8 @@ const CSS_SCHNITT = `
 `;
 
 /** C2-SEUL-ZEITBAND · 13.1 + 13.4 (pur) : la liste à la Bezugszeit et l'erreur par horizon ; données réelles → rien d'inventé. */
-export function schnittModell({ jetzt, bezug, kopie = true }) {
-  if (!kopie) return { liste: null, fehler: fehlerJeHorizont([]) };
+export function schnittModell({ jetzt, bezug, kopie = true, echt = null }) {
+  if (!kopie) return (echt ? echtSchnitt(echt, bezug, jetzt, { zeitSchnitt, fehlerJeHorizont }) : null) || { liste: null, fehler: fehlerJeHorizont([]) };
   const zeilen = kopieSchnitt(), titel = new Map(zeilen.map((e) => [e.id, e.titel]));
   const s = zeitSchnitt(zeilen, bezug, jetzt);
   return {
@@ -98,7 +98,7 @@ export function zeitModell({ jetzt, sicht = "jetzt", kopie = true } = {}) {
 export function ZeitAnsicht({ jetzt, kopie = true, startSicht = "jetzt", schnitt = false, faktenEcht = false }) {
   const [sicht, setSicht] = useState(startSicht);
   const m = useMemo(() => zeitModell({ jetzt, sicht, kopie }), [jetzt, sicht, kopie]);
-  const sm = useMemo(() => (schnitt ? schnittModell({ jetzt, bezug: jetzt + (SICHTEN.find((x) => x.key === m.sicht) || SICHTEN[1]).d, kopie }) : null), [schnitt, jetzt, m.sicht, kopie]);
+  const versand = useListeVersand(schnitt && !kopie); const sm = useMemo(() => (schnitt ? schnittModell({ jetzt, bezug: jetzt + (SICHTEN.find((x) => x.key === m.sicht) || SICHTEN[1]).d, kopie, echt: versand }) : null), [schnitt, jetzt, m.sicht, kopie, versand]);
   const l = m.leiste;
   return (
     <section className="v2e v2z" aria-label={tt("Bezugszeit")} data-anker="v2.zeit" data-sicht={m.sicht}>

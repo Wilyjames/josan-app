@@ -89,9 +89,11 @@ export async function optionenRechnen(b, ereignisse, r0, { rechnen, weiter = () 
     if (best) dazu("tausch", "Tausch", `${nameVon(b, best.x.rid)} wechselt die Schicht.`, best.r);
     // ② ce qu'il faudrait de l'extérieur
     const leer = leerePosten(r0);
+    if (!weiter()) abgebrochen = true;
     if (leer.length && weiter()) { const r = await spiel({ verstaerkung: verstaerkungFuer(leer) }); if (r && !r.fehler && kennzahlen(b, r).nichtMoeglich < out[0].k.nichtMoeglich) dazu("verstaerkung", "Verstärkung", `Von außen gebraucht: ${zaehlen(leer)}. Die Zusage fehlt noch.`, r); }
     // ③ renoncer : le nouvel Auftrag d'abord (rien n'est encore promis), sinon les Schichten qui ne tiennent pas
-    if (weiter()) {
+    if (!weiter()) abgebrochen = true;
+    else {
       const neu = r0.roh.k.neu.map((n) => n.engagementId), nurNeu = neu.length > 0;
       const r = await spiel({ absagen: nurNeu ? neu : verloren.map((z) => z.id) });
       const weg = r && !r.fehler ? kennzahlen(b, r).abgesagt : 0, verlust = weg ? ` Verloren gehen ${stundenText(weg)}.` : "";   // une annulation est une perte, dite comme telle

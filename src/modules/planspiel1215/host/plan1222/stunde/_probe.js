@@ -36,7 +36,7 @@ export function probeStand() {
       const ist = sum(l.filter((x) => x.stufen[g.nr] === "ja"));
       const s = ANTEIL[g.nr];
       return { nr: g.nr, key: g.key, label: g.label, profil: g.profil, verlustStunden: verlust, offenStunden: g.nr === 7 ? 0 : offen, engpass: false, nochNichtFaellig: false,
-        totzeit: g.nr === 4 ? { medianStunden: 14, p90Stunden: 30, wartend: 3, aeltesteStunden: 20, beobachter: false, weitere: [], text: "Schicht → Durchführung festgestellt" } : g.nr === 5 ? { medianStunden: 52, p90Stunden: 96, wartend: 2, aeltesteStunden: 40, beobachter: true, weitere: [], text: "Schicht → Leistungsnachweis eingegangen" } : null,
+        totzeitFehlt: [2, 6, 7].includes(g.nr) ? "Die App speichert den Zeitpunkt nicht." : g.nr === 3 ? "Noch kein Fall gemessen." : null, totzeit: g.nr === 4 ? { medianStunden: 14, p90Stunden: 30, wartend: 3, aeltesteStunden: 20, beobachter: false, weitere: [], text: "Schicht → Durchführung festgestellt" } : g.nr === 5 ? { medianStunden: 52, p90Stunden: 96, wartend: 2, aeltesteStunden: 40, beobachter: true, weitere: [], text: "Schicht → Leistungsnachweis eingegangen" } : null,
         messung: g.nr === 7 ? messung({ soll: R1(basis * s[0]), sollHerkunft: herkunft(s[1]), nichtGelesen: QUELLE[7] })
           : messung({ soll: s ? R1(basis * s[0]) : null, sollHerkunft: s ? herkunft(s[1], { stand: "2026-12-14T08:00:00.000Z", erreichbar: 0.96 }) : null, ist, offen, istQuelle: QUELLE[g.nr], istZeit: PROBE_ZEIT, geschaetzt: g.nr === 5 }) };
     });

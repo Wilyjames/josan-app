@@ -41,6 +41,16 @@ async function lauf(breite, id, an) {
       for (let i = 1; i <= 7; i += 1) { await da(); await bild(`16-heute-${i}`); const w = page.locator("[data-wt-weiter]"); if (!(await w.count())) break; await w.click(); }
       if (ARG.nur === "heute") { await page.click("[data-wt-uebernehmen]"); await page.waitForSelector("[data-we-ergebnis]", { timeout: 120000 }); await page.waitForTimeout(2500); await page.locator("[data-we-ergebnis]").scrollIntoViewIfNeeded(); await bild("17-weiter");
         TEXT[`${id}-${breite}`] = { fehler, breiter: await page.evaluate(() => [...document.querySelectorAll(".pl-frage *")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === "visible" && e.clientWidth > 0).length) }; await ctx.close(); return; }
+      if (ARG.nur === "stopp") {   // P7 (R36) : la recherche arrêtée à la main, puis reprise (processeur ralenti : la recherche dure)
+        const cdp = await ctx.newCDPSession(page); await page.click('[data-we-frage="person"]'); await page.click('[data-we-wahl] .we-z:has-text("SI-1")');
+        await page.waitForSelector("[data-we-ergebnis]", { timeout: 60000 }); await page.waitForTimeout(1500);
+        await page.evaluate(() => { const m = new MutationObserver(() => { const k = document.querySelector("[data-wo-stopp]"); if (k) { m.disconnect(); setTimeout(() => k.click(), 0); } }); m.observe(document.body, { childList: true, subtree: true }); });
+        await cdp.send("Emulation.setCPUThrottlingRate", { rate: 10 }); await page.click('[data-we-wahl] .we-z:has-text("SA-2")');
+        await page.waitForSelector("[data-wo-weitersuchen]", { timeout: 60000 }); await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+        await page.locator("[data-we-ergebnis]").scrollIntoViewIfNeeded(); await page.evaluate(() => document.querySelector("[data-we-ergebnis]").scrollIntoView({ block: "start" })); await page.waitForTimeout(500); await bild("18-beendet");
+        const vor = await page.locator(".wo-tafel > *").count(); await page.click("[data-wo-weitersuchen]"); await page.waitForFunction(() => !document.querySelector("[data-wo-weitersuchen], [data-wo-stopp]"), null, { timeout: 60000 }); await page.waitForTimeout(500); await bild("19-weitergesucht");
+        TEXT[`${id}-${breite}`] = { fehler, vor, nach: await page.locator(".wo-tafel > *").count() }; await ctx.close(); return;
+      }
       while (await page.locator(".wt-fuss .we-k").count()) await page.locator(".wt-fuss .we-k").first().click();
     }
     if (KEY.includes("wenn_eins_montag")) {   // P4 : le lundi, avant tout événement réel ; puis la liste de ce qui n'est pas calculé

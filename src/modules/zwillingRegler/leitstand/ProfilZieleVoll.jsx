@@ -7,6 +7,7 @@
 //   · trois actions au plus, triées par heures ; les leviers du ch. 11 avec leur ligne du catalogue.
 //  « Alles erledigt » seulement si chaque objectif est mesuré et atteint.
 // ============================================================
+import { einFenster, startZeitraum } from "../../../lib/einFenster1222.js";   // PLAN 1222 (fix:ein_fenster_1222)
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -190,12 +191,12 @@ export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = 
     if (!an) return null;
     const weeks = daten && Array.isArray(daten.weeks) ? daten.weeks : [];
     const v = ketteVoll(weeks, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], stand: daten && daten.stand, vorschau: false, wahr: (daten && daten.wahr) || null });
-    const mo = heute ? montagVon(heute) : "";
+    const ef = einFenster(heute), mo = ef ? ef.montag : heute ? montagVon(heute) : "";
     const diese = weeks.filter((w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m && isoDay(m) === mo; });
-    const kw = ketteVoll(diese, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], bis: heute || null, stand: daten && daten.stand, wahr: (daten && daten.wahr) || null, historie: daten && daten.historie });   // MESURE · ligne 53 : historie
+    const kw = ketteVoll(diese, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], bis: ef ? ef.bis : heute || null, stand: daten && daten.stand, wahr: (daten && daten.wahr) || null, historie: daten && daten.historie });   // MESURE · ligne 53 : historie
     const soll = sollJeGliederVoll(daten && daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten && daten.historie ? daten.historie.zeilen : []), { gemessen: kw.gemessen, ...q1SollOptionen(daten, heute, v.einsaetze) });   // Q1 #55/195 : rangs 2 et 3 (clé AUS : {})
     const eigene = [...profilBedingungen(kompass && kompass.gelesen ? kompass.aufgaben : [], daten, heute, kw.einsaetze), ...(q1KonzeptAn() ? [organisationBedingung(kompass && kompass.gelesen ? kompass.aufgaben : [], kw.einsaetze)] : [])].filter((b) => b.profil === drole);   // Q1 #5 : le Teamleiter
-    const eq = eineQuelleAn() && daten ? wocheQuelle(daten, kompass && kompass.gelesen ? kompass.aufgaben : [], heute, "woche") : null; const gewicht = daten ? (eq ? (eq.gewichte[drole] || null) : (profilSollAusGesamt(kw.kette, soll, eigene)[drole] || null)) : null;   /* FIX-CHIFFRES 16.12 G4 (hotfix:eine_quelle_1216) : le poids du Leitstand (même fenêtre, même Soll) ; AUS : le calcul d'hier */
+    const eq = eineQuelleAn() && daten ? wocheQuelle(daten, kompass && kompass.gelesen ? kompass.aufgaben : [], heute, startZeitraum(heute)) : null; const gewicht = daten ? (eq ? (eq.gewichte[drole] || null) : (profilSollAusGesamt(kw.kette, soll, eigene)[drole] || null)) : null;   /* FIX-CHIFFRES 16.12 G4 (hotfix:eine_quelle_1216) : le poids du Leitstand (même fenêtre, même Soll) ; AUS : le calcul d'hier */
     const stand = verteilungStand();
     const gibt = (regel) => !stand || katalogProfileFuerRegel(regel, stand) == null || katalogGibt(drole, regel, stand);
     return profilZieleVoll(drole, kompass, { heute, jetzt: new Date().toISOString(), fristen: daten ? daten.fristen : null, quellen: daten ? daten.quellen : {}, ...(messungAn() && daten && daten.messung ? { messung: daten.messung } : {}), einsaetze: v.einsaetze, katalogGibt: gibt, gewicht, gesamt: regelkreisLesen, engpass: eq ? (eq.engpass ? eq.engpass.nr : null) : q1KonzeptAn() ? engpassNachSoll(kw.kette, soll).engpass : (kw.kette && kw.kette.engpass ? kw.kette.engpass : null) });   // Q1 #47 : lu sous zwilling:q1_konzept_1213 seulement — le goulot du Soll (décision Z1)

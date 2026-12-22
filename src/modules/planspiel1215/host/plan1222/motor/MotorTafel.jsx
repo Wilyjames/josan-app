@@ -89,7 +89,7 @@ function Motoren({ m }) {
   return <Teil id="motoren" titel="Die neun Motoren" satz={m.satz}><ul className="pm-motoren">{m.zeilen.map((z) => <li key={z.id} data-motor={z.id} data-zustand={z.zustand}><b>{tt(z.name)}</b><span className="pm-stand">{tt(z.wort)}</span>
     <span className="pm-unter">{tt(z.macht)}{z.gerade ? ` ${tt(z.gerade)}` : ""}</span>
     {z.ziel ? z.ziel.schirm ? <a className="pm-tun" href={linkAdresse(`/${z.ziel.schirm}`)} data-geste="motor-oeffnen">{tt(z.knopf)}</a> : <button type="button" className="pm-tun" data-geste="motor-oeffnen" onClick={() => setFehlt(stadtGehen(z.ziel) ? null : z.id)}>{tt(z.knopf)}</button> : null}
-    {fehlt === z.id ? <span className="pm-hinweis" role="status">{tt("Dieser Teil ist noch nicht geladen. Bitte gleich noch einmal versuchen.")}</span> : null}</li>)}</ul></Teil>;
+    {fehlt === z.id ? <span className="pm-hinweis" role="status">{tt("Dieser Teil ist noch nicht geladen. Bitte gleich noch einmal versuchen.")}</span> : null}</li>)}</ul>{m.quelle ? <p className="pm-unter" data-motor-quelle="">{tt(m.quelle)}</p> : null}</Teil>;
 }
 function Autopilot({ a, darf }) {
   return <Teil id="autopilot" titel="Was der Zwilling selbst macht" satz={a.satz}>

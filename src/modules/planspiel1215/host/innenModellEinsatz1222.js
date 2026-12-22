@@ -78,6 +78,6 @@ export async function einsatzModellLesen(basis, { profil = null, heute = null, k
   let mat; try { mat = materialAusWeeks(q.weeks, { baustellen: q.baustellen }); } catch { mat = null; }
   const identitaet = await schichtIdentitaet(woche, { weeks: q.weeks, projekte: q.projekteZeichen, rechte });
   const U = istObj(fu.uebersicht) ? fu.uebersicht : null;
-  return einsatzModell({ weeks: q.weeks, mitarbeiter: q.mitarbeiter, baustellen: q.baustellen, lnState: q.lnState, ...(E || {}), identitaet, diagnose: diagnoseZahl(q.diagnose), sperren: sp && sp.sperren, fahrzeuge: U && U.fahrzeuge, zuordnungen: U && U.zuordnungen,
+  return einsatzModell({ weeks: q.weeks, mitarbeiter: q.mitarbeiter, baustellen: q.baustellen, lnState: q.lnState, ...(E || {}), diagnose: diagnoseZahl(q.diagnose), identitaet, sperren: sp && sp.sperren, fahrzeuge: U && U.fahrzeuge, zuordnungen: U && U.zuordnungen,
     fahrgemeinschaften: fg.fahrgemeinschaften, vorschlaege: fg.vorschlaege, unterkuenfte: un.unterkuenfte, tankanfragen: tankanfragenFlach(kr.leitstand), material: mat && mat.material }, { profil, heute, kw, rechte });
 }
