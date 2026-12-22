@@ -23,7 +23,7 @@ import { schalterAn } from "../../../../lib/schalterKarte.js";
 // était lue « vergangen » (tout ce qui n'existe qu'au présent → « nicht gelesen ») et l'en-tête de chaque tiroir affichait
 // « KW nicht gelesen ». AN : la fenêtre prend la KW de la date (kwGrenzen(kw).kw). AUS : la chaîne reçue, comme hier.
 export const INNEN_KW_SCHALTER = "fix:planspiel_innen_kw_1221";
-const innenKwAn = () => { try { return schalterAn(INNEN_KW_SCHALTER) === true; } catch { return false; } };
+export const innenKwAn = () => { try { return schalterAn(INNEN_KW_SCHALTER) === true; } catch { return false; } };
 
 const BERLIN = (() => {
   try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }); } catch { return null; }

@@ -48,3 +48,24 @@ describe("fix:planspiel_innen_kw_1221 — la semaine d'un tiroir", () => {
     for (const an of [false, true]) { karte(an); expect(mitKw(AUS_LESER, { heute: HEUTE }, REGEL)).toBe(AUS_LESER); }
   });
 });
+
+describe("fix:planspiel_innen_kw_1221 — tiroir refusé (« Kein Recht auf dieses Innere »)", () => {
+  const lesen = async (an) => {
+    karte(an);
+    const { innenLesen, INNEN_SCHALTER } = await import("../../../host/innen.js");
+    const module = { profil: async () => ({ PROFIL_INNEN: { chefin: () => ({ verweigert: true, text: "Kein Recht auf dieses Innere." }) } }) };
+    return innenLesen({ domaene: "profil", ziel: "chefin" }, { profil: "einsatzleiter", heute: HEUTE, kw: "2026-12-21", an: (k) => k === INNEN_SCHALTER.profil, module, jeLaden: async (d, q) => q });
+  };
+  it("AUS : pas de stand → l'en-tête dit « nicht gelesen » (le défaut relevé)", async () => {
+    const r = await lesen(false);
+    expect(r.art).toBe("verweigert");
+    expect(r.modell.stand).toBeUndefined();
+    expect(kwText(r.modell.stand && r.modell.stand.kw)).toBe("nicht gelesen");
+  });
+  it("AN : la KW de la semaine regardée, et rien d'autre (aucun contenu)", async () => {
+    const r = await lesen(true);
+    expect(r.art).toBe("verweigert");
+    expect(r.modell).toEqual({ verweigert: true, text: "Kein Recht auf dieses Innere.", stand: { kw: "2026-W52" } });
+    expect(kwText(r.modell.stand.kw)).not.toMatch(/nicht gelesen/);
+  });
+});
