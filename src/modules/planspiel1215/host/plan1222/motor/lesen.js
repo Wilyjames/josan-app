@@ -16,10 +16,12 @@ import { verlaufGanzAus } from "../../../../../lib/verlaufGanzAus.js";
 import { UNFALL_AKTION, unfallBaustelle } from "../../../../zwillingRegler/verhalten/alarmZwilling.js";
 import { readFromKarte } from "../../../../../lib/schalterKarte.js";
 import { rechtOderListe1219 } from "../../../../../lib/rollenRecht1219.js";
-import { DROLE_LABEL } from "../../../../../lib/roles.js";
+import { DROLE_LABEL, ansichtenVon } from "../../../../../lib/roles.js";
 import { PLANSPIEL_LEITUNG } from "../../schalter.js";
 import FICHE from "../../../lesen/fiche.gen.json";
 import { ALARM_PROFIL } from "./alarm.js";
+import { BEFUND_DOMAENEN } from "./befunde.js";
+import { schichtenAusWochen } from "../../../../v2/personal/lesen/wocheLesen.js";
 
 /** Les accidents du Verlauf : seulement l'id, l'heure et la Baustelle. Vide n'est une preuve que si la table a été lue en
  *  entier (`sicher`) ; sinon null : le canal d'alarme ne dit jamais « ruhig » sans le savoir. */
@@ -50,7 +52,15 @@ export async function motorLesen({ profil = "", schon = null, leser = MOTOR_LESE
     profil === ALARM_PROFIL ? sicher(leser.unfaelle) : null,
     s.karte || sicher(leser.karte),
   ]);
-  return { leitung: L, netzVerlauf: V, autonomie: S, auftraege: Array.isArray(A) ? A : null, stand, unfaelle, karte, modelle: Array.isArray(s.modelle) ? s.modelle : null, profilNamen: DROLE_LABEL, elemente: FICHE.elemente };
+  return { leitung: L, netzVerlauf: V, autonomie: S, auftraege: Array.isArray(A) ? A : null, stand, unfaelle, karte, modelle: Array.isArray(s.modelle) ? s.modelle : null, profilNamen: DROLE_LABEL, ansichten: ansichtenVon(profil), elemente: FICHE.elemente, dossiers: s.dossiers && !s.dossiers.fehler && Array.isArray(s.dossiers.ketten) ? s.dossiers.ketten : null };
+}
+/** Ce que les écrans montrent : les intérieurs que la ville sait déjà lire, l'un après l'autre (aucune requête neuve). Un refus = null. */
+export async function schirmeLesen(app) {
+  const L = app && app.innen && typeof app.innen.lesen === "function" ? app.innen.lesen : null, innen = {};
+  if (!L) return { innen: null, schichten: null };
+  for (const domaene of BEFUND_DOMAENEN) { try { const r = await L({ domaene, ziel: null }); innen[domaene] = (r && r.modell) || null; } catch { innen[domaene] = null; } }
+  const w = app._q && app._q.leitstand && app._q.leitstand.weeks;
+  try { return { innen, schichten: Array.isArray(w) ? schichtenAusWochen(w) : null }; } catch { return { innen, schichten: null }; }
 }
 /** La file a changé (un fait réel est arrivé) → f(stand). Rend l'arrêt. */
 export function motorHoeren(f, { abonnieren = zustandAbonnieren, stand = zustandStand } = {}) { return abonnieren(() => { const s = stand(); if (s) f(s); }); }

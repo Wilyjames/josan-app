@@ -20,16 +20,16 @@ export function innenModell1222An(an = schalterAn) { try { return an(INNEN_MODEL
 
 /** Ce que lit chaque lieu ; un profil lit la réunion de ses domaines. */
 const DOM = {
-  antraege: ["antraege", "abwesenheiten"], finanzen: ["rechnreg", "ergebnisse"], kommunikation: ["post"], verwaltung: ["verwaltung", "personen"],
-  qm: ["abweichungen", "einweisungen", "schulungen", "unfaelle", "auditmappen"], signale: ["meldungen"],
+  antraege: ["antraege", "abwesenheiten", "belege"], finanzen: ["rechnreg", "ergebnisse", "belege"], kommunikation: ["post", "belege"], verwaltung: ["verwaltung", "personen", "belege"],
+  qm: ["abweichungen", "einweisungen", "schulungen", "unfaelle", "auditmappen", "belege"], signale: ["meldungen"],
   statistiker: ["kostenOffen", "ergebnisse", "befunde"], projektmanager: ["projekte", "nachtraege"], administrator: ["konten", "meldungen"],
 };
-export const W3_QUELLEN = Object.freeze({ ...DOM, master: DOM.administrator, chefin: [...DOM.antraege, ...DOM.finanzen, ...DOM.qm, ...DOM.signale, "nachtraege"] });
+export const W3_QUELLEN = Object.freeze({ ...DOM, master: DOM.administrator, chefin: [...DOM.antraege, ...DOM.finanzen, ...DOM.qm, ...DOM.signale, "nachtraege"].filter((n) => n !== "belege") });   // le Chefbüro décide ; les pièces sont dans leurs bâtiments
 /** L'écran qui ouvre chaque source (un seul suffit) ; null = la lecture juge elle-même. */
-export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab", "bilanz", "monat", "quartal"], ergebnisse: ["rentab", "defizit"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null,
+export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab", "bilanz", "monat", "quartal"], ergebnisse: ["rentab", "defizit"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null,
   verwaltung: ["dokumente"], personen: ["stamm", "dokumente"], abweichungen: ["abweichungen", "qmcockpit"], einweisungen: ["plan"], schulungen: ["schulungen"], unfaelle: null, auditmappen: ["auditmappe"], konten: ["stamm"], projekte: ["projekte"], nachtraege: ["projekte"], meldungen: null });
 /** Les droits d'écrire que les gestes demandent. */
-export const W3_BEREICHE = Object.freeze(["antraege", "abwesenheit", "nichtkonformitaet", "nichtkonformitaet_massnahme", "nichtkonformitaet_abschluss", "audit_mappe", "kosten", "ln", "nachtrag", "nachtrag_entscheiden", "projekte", "verwaltung", "plan", "nachrichten"]);
+export const W3_BEREICHE = Object.freeze(["antraege", "abwesenheit", "nichtkonformitaet", "nichtkonformitaet_massnahme", "nichtkonformitaet_abschluss", "audit_mappe", "kosten", "ln", "nachtrag", "nachtrag_entscheiden", "projekte", "verwaltung", "plan", "nachrichten", "dateien"]);
 
 /** Une clé lue pour de vrai : la valeur (`leer` si elle n'existe pas encore), ou null si la lecture n'a pas abouti (jamais le repli). */
 async function schluessel(k, leer = null) {
@@ -65,6 +65,7 @@ export const W3_LESER = Object.freeze({
   tauschDaten: (antrag) => import("../../antraege/tauschPruefungLesen1213.js").then((m) => m.tauschPruefungDaten(antrag)),
   async post() { const m = await import("./kommunikationQuelle.js"); if (!(await m.darfLesen())) return null; const ich = await m.sitzungsIch(); return ich ? { roh: await m.rohLesen(), ich } : null; },
   async konten() { const { supabase } = await import("../../../supabase.js"), { data, error } = await supabase.functions.invoke("admin-accounts", { body: { action: "list" } }); return error || !data || !Array.isArray(data.profiles) ? null : data.profiles; },
+  belege: (nur) => import("./innenW3Belege1222.js").then((m) => m.belegeLesen(nur)),
   meldungen: (profil) => import("./innenMeldungen1220.js").then((m) => m.innenMeldungenLesen(m.sitzungsWer(profil))),
 });
 
@@ -129,6 +130,11 @@ const LADEN = {
     })) : null;
   },
   nachtraege: async (c) => { const w = await c.projekte(); return w ? A.nachtraegeAuszug(w.nachtraege, A.projekteAuszug(w.projekte, () => null)) : null; },
+  // H.4 : les pièces reçues, par la lecture du Datencenter ; seulement les catégories du bâtiment ouvert
+  async belege(c) {
+    const B = await import("./innenW3Belege1222.js"), p = await c.plan().catch(() => null);
+    return B.BELEG_ORT[c.domaene] ? B.belegeLaden(B.BELEG_ORT[c.domaene], { lesen: c.L.belege, profil: c.profil, weeks: c.quellen.weeks, idVonName: p ? p.idVonName : undefined }) : null;
+  },
   meldungen: (c) => (Array.isArray(c.quellen.meldungen) ? c.quellen.meldungen : c.L.meldungen(c.profil)),
 };
 
@@ -153,7 +159,7 @@ export async function innenW3Quellen1222(domaene, quellen, { rechte = null, prof
   const L = { ...W3_LESER, ...(leser || {}) }, merk = new Map();
   const einmal = (name, f) => () => { if (!merk.has(name)) merk.set(name, Promise.resolve().then(f)); return merk.get(name); };
   const spanne = tag ? monatVon(tag) : null;
-  const c = { quellen, rechte, profil, tag: h || tag, jetzt, L, plan: einmal("plan", () => planAus(quellen)), statistik: einmal("statistik", () => (spanne ? L.statistik(spanne) : null)), projekte: einmal("projekte", () => (spanne ? L.projekte(spanne) : null)),
+  const c = { domaene, quellen, rechte, profil, tag: h || tag, jetzt, L, plan: einmal("plan", () => planAus(quellen)), statistik: einmal("statistik", () => (spanne ? L.statistik(spanne) : null)), projekte: einmal("projekte", () => (spanne ? L.projekte(spanne) : null)),
     verwaltung: einmal("verwaltung", () => L.verwaltung()), stammdaten: einmal("stammdaten", () => L.schluessel("app:stammdaten")) };
   const namen = [...new Set(W3_QUELLEN[domaene])], neu = {};
   const werte = await Promise.all(namen.map((n) => {

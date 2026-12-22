@@ -33,18 +33,19 @@ const cles = fs.readFileSync(path.resolve(arg("cles")), "utf8").split("\n").map(
 const FICHEN = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../../../docs/schalter");
 for (const f of fs.readdirSync(FICHEN)) { if (!/-12(1[7-9]|2[01])\.md$/.test(f)) continue; const t = fs.readFileSync(path.join(FICHEN, f), "utf8"), m = /^#\s+`?([a-z0-9_.]+:[a-z0-9_.]+|[a-z0-9_]+\.[a-z0-9_.]+)`?/m.exec(t);
   if (m && /Empfehlung[^\n]{0,8}\**\s*:?\s*\**\s*an\b|## (Pose — )?Empfehlung\s*\n+\s*\**\s*an\b/i.test(t)) cles.push(m[1]); }
-// et les intérieurs AN en prod (host/__tests__/_angezeigtSzene1221.jsx#PROD_AN)
-for (const d of ["ansicht", "antraege", "baustelle", "berichte", "fahrgemeinschaft", "finanzen", "fuhrpark", "kommunikation", "kraftstoff", "material", "mitarbeiter", "profile", "qm", "quellen", "signale", "unterkunft", "verwaltung", "wochenplan", "zwilling"]) cles.push(`planspiel:innen_${d}_1218`);
+// et les intérieurs AN en prod (host/__tests__/_angezeigtSzene1221.jsx#PROD_AN), plus Projekte (AUS là-bas : son bâtiment attend cette clé)
+for (const d of ["ansicht", "antraege", "baustelle", "berichte", "fahrgemeinschaft", "finanzen", "fuhrpark", "kommunikation", "kraftstoff", "material", "mitarbeiter", "profile", "projekte", "qm", "quellen", "signale", "unterkunft", "verwaltung", "wochenplan", "zwilling"]) cles.push(`planspiel:innen_${d}_1218`);
 const rf = ((await db.query("select value from public.app_config where key = 'read_from'")).rows[0] || {}).value || {};
 const stellen = async (an) => { const neu = { ...rf }; for (const k of cles) neu[k] = "an"; if (an) neu[INNEN_MODELL_SCHALTER] = "an"; else delete neu[INNEN_MODELL_SCHALTER];
   await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify(neu)]); };
 
 const nutzer = new Map(KONTEN.map((k) => [k.email, k])), konto = KONTEN.find((k) => k.drole === "einsatzleiter");
 const browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+const RUNDGANG = [["abl.auslagen", "antraege"], ["abl.baustellenende", "baustelle"], ["abl.ln_anforderung", "berichte"], ["abl.fahrgemeinschaft_ausfall", "fahrgemeinschaft"], ["abl.einsatz_zur_rechnung", "finanzen"], ["abl.fahrzeug", "fuhrpark"], ["ap.komm", "kommunikation"], ["abl.tank_beleg_fehlt", "kraftstoff"], ["abl.material_qr", "material"], ["ma.band", "mitarbeiter"], ["abl.ausschreibung_angebot", "projekte"], ["abl.arbeitsunfall", "qm"], ["as.K1", "signale"], ["abl.unterkunft", "unterkunft"], ["abl.altfall_klaerung", "verwaltung"], ["abl.abwesenheit_ersatz", "wochenplan"], ["prof.sakra", "sakra"], ["prof.chefin", "profil-chefin"], ["prof.teamleiter", "profil-teamleiter"], ["prof.statistiker", "profil-statistiker"], ["prof.projektmanager", "profil-projektmanager"], ["prof.master", "profil-master"], ["prof.fuhrpark", "profil-fuhrpark"], ["prof.lnb", "profil-lnb"], ["org.sinne", "zwilling"], ["netz", "werkstatt"]];   // [élément de la ville, nom]
 const punkte = []; const punkt = (name, ok, was = "") => { punkte.push({ name, ok: !!ok, was: String(was).slice(0, 200) }); console.error(`${ok ? "ok  " : "ROT "} ${name} ${was}`); };
 
-async function lauf(breite, an) {
-  const rest = new PgRest(db, nutzer), tel = breite < 600, wo = `${breite} ${an ? "AN" : "AUS"} ·`;
+async function lauf(breite, an, rundgang = null) {
+  const rest = new PgRest(db, nutzer), tel = breite < 600, wo = `${breite} ${rundgang ? "RUNDGANG" : an ? "AN" : "AUS"} ·`;
   const ctx = await browser.newContext({ viewport: { width: breite, height: tel ? 844 : 900 }, serviceWorkers: "block", deviceScaleFactor: 2, isMobile: tel, hasTouch: tel, timezoneId: "Europe/Berlin", locale: "de-DE" });
   const page = await ctx.newPage(); const fehler = [], schreibt = []; let imFlug = 0, letzte = performance.now(), wacht = false;
   page.on("pageerror", (e) => fehler.push(String(e && e.message).slice(0, 160)));
@@ -71,13 +72,24 @@ async function lauf(breite, an) {
     await page.goto(APP + "mein_zwilling", { waitUntil: "domcontentloaded" });
     await page.waitForSelector("input[type=email]", { timeout: 60000 });
     await page.getByText("Disposition", { exact: true }).first().click().catch(() => {});
-    await page.fill("input[type=email]", konto.email); await page.fill("input[type=password]", PASSWORT);
+    await page.fill("input[type=email]", (rundgang ? KONTEN.find((k) => k.drole === "chefin") : konto).email); await page.fill("input[type=password]", PASSWORT);
     await page.evaluate(() => document.querySelector("form button[type=submit]").click());
     await page.waitForFunction(() => !document.querySelector("input[type=email]") && !document.querySelector(".boot"), null, { timeout: 60000 });
     await ruhe();
     await page.evaluate(() => { if (!location.pathname.startsWith("/mein_zwilling")) { history.pushState({ josanOrt: "/mein_zwilling" }, "", "/mein_zwilling"); dispatchEvent(new PopStateEvent("popstate", { state: { josanOrt: "/mein_zwilling" } })); } });
     await page.waitForSelector('[data-geste="planspiel-reiter-planspiel"]', { timeout: 60000 }); await page.click('[data-geste="planspiel-reiter-planspiel"]');
     await page.waitForSelector(".ps1215 .pl-svg", { timeout: 60000 }); await ruhe();
+    if (rundgang) {   // chaque lieu de la ville, l'un après l'autre : son bâtiment, sans erreur, la vue d'hier au bout du bouton
+      for (const [o, name] of rundgang) {
+        fehler.length = 0; const da = await page.evaluate((x) => !!(window.PL_SEITE && window.PL_SEITE.innen && window.PL_SEITE.innen(x)), o);
+        if (da) await page.waitForFunction(() => document.querySelector(".gb-raum") || document.querySelector(".pl-innen .pi-innen:not([data-einsatzmodell])"), null, { timeout: 30000 }).catch(() => {}); await ruhe(700, 15000);
+        const r = await page.evaluate(() => ({ raeume: document.querySelectorAll(".gb-raum").length, dinge: document.querySelectorAll(".gb-schild").length, satz: (document.querySelector(".el-kopf h2") || {}).textContent || null, breit: document.documentElement.scrollWidth <= innerWidth, ng: ([...document.querySelectorAll(".el-fuss p")].map((e) => e.textContent).find((t) => /Nicht gelesen/.test(t)) || "").slice(0, 90) }));
+        await bild(`ort-${name}`); let hier = false; if (r.raeume) { await page.click(".gb-gestern"); hier = await page.waitForFunction(() => !document.querySelector(".el") && document.querySelector(".pi-innen"), null, { timeout: 8000 }).then(() => true, () => false); }
+        punkt(`${wo} ${name}: ${r.raeume} Räume, ${r.dinge} Schilder, Ansicht von gestern erreichbar`, da && r.raeume > 1 && r.breit && hier && !fehler.length, [r.satz, r.ng, da ? "" : "öffnet nicht", hier ? "" : "gestern fehlt", ...fehler].filter(Boolean).join(" · "));
+        await page.evaluate(() => { const S = window.PL_SEITE; if (S && S.innenZu) S.innenZu(); });
+      }
+      return;
+    }
     const auf = await page.evaluate((o) => !!(window.PL_SEITE && window.PL_SEITE.innen && window.PL_SEITE.innen(o)), ORT); punkt(`${wo} die Stadt öffnet ${ORT}`, auf, auf ? "" : await page.evaluate((o) => { const I = window.PL_APP && window.PL_APP.innen; return JSON.stringify({ motor: !!I, was: I ? I.was(o) : null, seite: !!window.PL_SEITE }); }, ORT)); if (!auf) { await bild("rot"); return; }
     if (!an) { await page.waitForSelector(".pl-innen .pi-innen", { timeout: 30000 }); await ruhe(); punkt(`${wo} der Innenraum von gestern`, await page.evaluate(() => !document.querySelector(".el") && !document.querySelector("#ps-rueckweg-1222"))); await bild("aus"); return; }
     await page.waitForSelector(".el-kopf h2", { timeout: 30000 }); await ruhe();
@@ -97,6 +109,7 @@ async function lauf(breite, an) {
   } catch (e) { punkt(`${wo} Ablauf`, false, String(e && e.message)); await bild("rot"); } finally { await ctx.close(); }
 }
 await stellen(true); await Promise.all(BREITEN.map((b) => lauf(b, true)));
+if (!process.argv.includes("--ohne-rundgang")) await lauf(1440, true, RUNDGANG);
 await stellen(false); await lauf(BREITEN[BREITEN.length - 1], false);
 await browser.close(); server.close();
 console.log("ERGEBNIS " + JSON.stringify(punkte));

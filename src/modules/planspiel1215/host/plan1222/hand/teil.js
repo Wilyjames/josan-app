@@ -1,2 +1,4 @@
-// PLANSPIEL 1222 · hand/ — à remplir par C2-UEBERNEHMEN (contrat : ../register.js). null = rien à l’écran.
-export default null;
+// PLANSPIEL 1222 · hand/ (C2-UEBERNEHMEN) — « Übernehmen » : les gestes de l'objet choisi (fiche) et le journal des décisions (unten).
+import { lazy } from "react";
+
+export default { id: "hand", plaetze: { fiche: lazy(() => import("./HandFiche.jsx")), unten: lazy(() => import("./HandTagebuch.jsx")) } };

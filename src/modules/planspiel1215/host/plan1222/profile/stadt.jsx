@@ -35,6 +35,7 @@ const zeichnen = () => {
 };
 function setzen(stadt) {
   const S = window.PL_SEITE; if (!S) return;
+  try { empfangen(APP, stadt); } catch (e) { console.error(e); }
   let st; try { st = S.stand(); } catch { return; }
   const blatt = stadt.querySelector(".pl-seite .pl-blatt"), an = blatt && blatt.querySelector('.pl-reiter [aria-selected="true"]');
   const zeile = st.zeile != null && window.PL && window.PL.kat ? window.PL.kat()[st.zeile] : null;
@@ -51,8 +52,17 @@ function setzen(stadt) {
   ort.addEventListener("scroll", () => { if (ZULETZT && ort.isConnected) ZULETZT.oben = ort.scrollTop; }, { passive: true });
   zeichnen();
 }
+/** À la première ouverture, chacun arrive chez lui : « Mein Platz » du profil de la connexion. Jamais par-dessus un choix déjà fait, ni une vue qui a son propre départ. */
+let EMPFANGEN = null;
+export function empfangen(app, stadt, S = window.PL_SEITE) {
+  if (EMPFANGEN === stadt || !S || !app || !app._profil) return false;   // la ville ou la connexion n'est pas encore là : au prochain passage
+  EMPFANGEN = stadt;
+  if (app.blick || !PROFILE.includes(app._profil)) return false;
+  const st = S.stand(); if (st.frage || st.karte || st.zeile != null || st.ich !== app._profil) return false;
+  S.frage("platz", true); return true;
+}
 /** Appelé à chaque lecture de la ville ; idempotent. */
-export function stadtMontieren(app, dok = document) {
+export function stadtMontieren(app, dok = document, versuch = 0) {
   APP = app; designSetzen();
   const stadt = dok.querySelector(".ps1215"); if (!stadt) return null;
   if (!AB) AB = zustandAbonnieren(() => queueMicrotask(zeichnen));
@@ -64,5 +74,6 @@ export function stadtMontieren(app, dok = document) {
     const s = stadt.querySelector(".pl-seite"); if (s) WACHE.auf = s; mo.observe(s || stadt, { childList: true, subtree: true });
   }
   setzen(stadt); zeichnen();
+  if (EMPFANGEN !== stadt && versuch < 120) setTimeout(() => { if (APP === app && stadt.isConnected) stadtMontieren(app, dok, versuch + 1); }, 500);   // la ville ou la connexion arrive encore : on l'attend, au plus une minute
   return stadt;
 }
