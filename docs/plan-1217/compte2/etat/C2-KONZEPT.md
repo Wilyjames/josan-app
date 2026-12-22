@@ -1,11 +1,11 @@
-# ÉTAT — C2-KONZEPT · 22.12.2026 06:56 UTC
+# ÉTAT — C2-KONZEPT · 22.12.2026 07:06 UTC
 
 ## 1. Identité / mission
 Fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG (compte 2). Mission : (1) carte de couverture du concept par le Planspiel ; (2) boucher les trous
 (simulations « Wenn? », Machbarkeit par Baustelle, puis T7, T5), chaque paquet derrière une clé AUS + fiche ; (3) ordre du Chef : tous les rouges corrigés.
 
 ## 2. Statut + heure
-EN COURS — T7 : bancs voisins (Berlin, branche) — 06:56 UTC.
+PRÊT T7 envoyé — 07:06 UTC.
 
 ## 3. Passé (fait)
 - Carte : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md (rendue).
@@ -15,7 +15,7 @@ EN COURS — T7 : bancs voisins (Berlin, branche) — 06:56 UTC.
 - c2/rouges-h85-1222 @ 640981b161 : registre LIENS LAUF 4 regénéré (liens ⑦ rouge sur h85 propre ; 111/111 branche UTC+Berlin).
 
 ## 4. En ce moment
-Voisins T7 : UTC 0/0, Berlin h88 0 ; branche Berlin en cours.
+Rien en cours. T7 PRÊT (fe49c9b926, contient le fix P1/P2). T5 est à C2-PS-KONZEPT-T5.
 
 ## 5. Prochaines étapes
 1. Fin de la comparaison des 61 bancs lecteurs de LIENS (h85 vs branche, UTC+Berlin) → lot_fini → PRÊT compte2/PRETS.md → message COORD2.
