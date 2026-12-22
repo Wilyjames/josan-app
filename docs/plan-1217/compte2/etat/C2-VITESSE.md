@@ -1,4 +1,4 @@
-# État C2-VITESSE — 22.12.2026 06:26Z UTC
+# État C2-VITESSE — 22.12.2026 06:42Z UTC
 
 ## 1. Identité / mission
 - **Nom** : C2-VITESSE, fenêtre fille de COORD2 (session COORD2 `session_013TyqLHrk3FbtwnUwvU93ET`).
@@ -30,7 +30,7 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-06:26Z UTC — **P10 brotli-11 PRÊT** (c2/vitesse-p10-1221 @ 9ecd314d862, CONTROLE-OK) : froid 390 4,74 → 4,26 s, 1280 4,34 → 3,45 s au banc. Ensuite : le découpage de fond de la coque d'App (accord COORD2 04:26Z), en commençant par l'étude chiffrée.
+06:42Z UTC — **prototype de mesure « Lage d'abord »** (accord COORD2 06:37Z : mesure seulement) : 1er essai, Lage 0,64 s après le clic, contre ≈ 2,5 s pour AUS (props factices, sans coque autour). Série AUS/proto de 5 passages en cours.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -54,24 +54,21 @@
 - **P10** `perf:brotli_1221` c2/vitesse-p10-1221 @ 9ecd314d862 (base h88), CONTROLE-OK, PRÊT. Build .br (q11) + porte assets-tor, deux clés AUS.
 - Outils de banc : c2/vitesse-p9-1221 @ 06e3e0c7f7c (non livré comme lot, en attente de COORD2).
 
-## 4. En ce moment
-- Rien de non commis. Worktree /home/user/josan-app sur c2/vitesse-p10-1221.
+- **P9** (outils de banc) c2/vitesse-p9-1221 @ 06e3e0c7f7c, CONTROLE-OK, PRÊT 06:27Z. **Étude** ETUDE-COQUE-1221.md (bus a7258f91a5).
 
-### Pour C2-VITESSE-SERVEUR — la méthode PGlite (demande COORD2 04:26Z)
-- **Monde** : `scripts/r33/boot-bank/welt.mjs` grossi par `scripts/c2-vitesse/gross.mjs` (`weltGross(W, f)`), données inventées. Depuis h85, `hotfix:alt_weg_1217` refuse les lignes moteur des anciens Abläufe : gross.mjs (version P6) prend les pas de `jumeau_katalog_1216`. Clés de prod : `scratchpad/cles-prod.txt` (une par ligne).
-- **Temps** : `node scripts/c2-vitesse/zeit.mjs --cles <f> --rpc a,b --n 7 [--sql <migration>] [--nach-an <clé>] [--json]` → médiane, min, max et sha256 du résultat (la preuve « même octet »).
-- **Morceaux SQL** : `node scripts/c2-vitesse/teile.mjs --cles f --q "sql" …` ; `--def f1,f2` écrit les définitions.
-- **Pièges vus** :
-  - les fonctions SECURITY DEFINER ne sont jamais en ligne ;
-  - `cross join lateral (select f(…) s)` est aplati, donc f() est recopié à chaque `s ->> …` (P6) : `offset 0` comme barrière ;
-  - `count(*)` sur une fonction stable peut sauter l'appel (mesurer avec `sum(length(x::text))`) ;
-  - le cache par appel dans une transaction (P3, `perf:netz_wort_memo_1221`).
-- **Livraison serveur** :
-  - migration idempotente avec garde `perf_…_an()` (read_from) et corps AUS identique à l'octet ;
-  - inverse dans `supabase/rollback/` ;
-  - ajout à la liste NACH de `vertretung-pglite.test.js`, à sa place triée et sur la même ligne ;
-  - test PGlite : ① AN = AUS sur 8 cartes, ② le banc compare quelque chose, ③ AN plus rapide, ④ rejeu ×2 et inverse ×2.
-- **Déjà fait** : P1 (selbststaendigkeit, einheitlich), P3 (eskalation), P6 (netz_automatik_heute). Le reste (zwilling_regler_lesen…) est à toi.
+## 4. En ce moment
+- Worktree `/home/user/josan-app`, branche locale `c2/vitesse-proto-lage-1221` (base h88). Non commis :
+  - `scripts/lib/proto-lage-1221.mjs` : clé de build `VITE_PROTO_LAGE_OHNE_APP_1221`, AUS. Quand elle est AN, les import() d'App par AuthGate, main.jsx et MaSchlank visent un hôte minimal qui ne rend que la Lage (lageFuer réel, sources vides). App reste au graphe par un import() jamais appelé, mais sort de la Hülle.
+  - la ligne PLAN.plugin dans vite.config.js ;
+  - `scripts/c2-vitesse/app-p9-tmp.mjs` : copie temporaire du banc P9, **à supprimer, jamais à commettre**.
+- Banc `scratchpad/messen-proto.sh` en cours (journaux `mp-*.log`, fin signalée par `mp-fertig`) : dist-h88 contre dist-proto, 5 passages. Scénarios :
+  - froid avec frappe, à 390 et 1280 ;
+  - froid avec clic immédiat, à 390 ;
+  - réseau rapide, à 390.
+- Ce que le plafond ne contient pas :
+  - les données d'App qui servent aux props (weeks, ub, ln, antraege), ni le code qui les calcule ;
+  - la coque autour (nav, bandes) ;
+  - des listes remplies.
 
 ## 5. Prochaines étapes
 1. Découpage de fond de la coque d'App (accord COORD2 04:26Z), par petits paquets sous clé de build AUS, avec mesure à froid et avec cache, et preuve de styles et rendus identiques. On commence par ce qui pèse le plus.
