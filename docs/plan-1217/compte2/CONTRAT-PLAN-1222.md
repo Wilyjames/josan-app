@@ -1,5 +1,14 @@
 # Refonte complète du Planspiel — contrat commun (COORD2, 22.12.2026)
 
+> # PRÉCISION DU CHEF, 22.12 ~09:08Z — PRIME SUR TOUT, y compris les règles 09:05Z ci-dessous
+> « Les intérieurs doivent être des dessins comme dans le Planspiel : l'intérieur d'un bâtiment normal, avec les vraies données. »
+> 1. On entre dans le bâtiment touché : le toit s'ouvre, on voit **l'intérieur d'un vrai bâtiment**, dessiné dans la même vue en perspective, les mêmes couleurs et les mêmes traits que la ville (réutiliser les fonctions de dessin de `docs/planspiel-1215/stadt/`).
+> 2. Des **pièces** avec sol, murs, portes, meubles du métier (bureau, tableau de la semaine, guichet, places de parking, lits, rayons), reliées par des **couloirs : c'est le chemin** du travail, de l'entrée à la sortie. Une pièce = une étape du travail.
+> 3. Les **vraies données sont dans les pièces** : une personne, une Schicht, un véhicule, un lit, un dossier = un objet dessiné, dans la pièce de son étape. Bloqué = devant une porte fermée, avec la raison. Beaucoup d'objets = un groupe avec son nombre. Pièce vide = vide et dit pourquoi ; non lu = « nicht gelesen », jamais inventé. Aucun meuble ne porte un faux chiffre.
+> 4. Toucher une pièce ou un objet : sa fiche à droite, avec geste, réglage et Verlauf comme aujourd'hui. La sortie mène au bâtiment suivant de la ville. Téléphone : même bâtiment, on glisse et on zoome.
+> 5. Les modèles `modell1222/domaenen/*` restent : `achse.stufen` = les pièces dans l'ordre, `objekte` = ce qui est dans les pièces, `links` = couloirs et portes. Seul le DESSIN du socle change (INTERIEURS-3).
+
+
 > # RÈGLES DU CHEF, 22.12 ~09:05Z — PRIMENT SUR TOUT CE DOCUMENT
 > « Les intérieurs doivent être des chemins. Les intérieurs ne doivent pas être des listes. Je t'ai demandé de compléter le Planspiel pour que ça soit parfait, adapté au concept. Je ne t'ai pas demandé de changer quelque chose. » « Je t'ai demandé de partir de ce qui a déjà été fait, afin que tout le concept y entre. » « L'image que tu dois m'envoyer doit être complète. Tous les manquements du concept doivent être réglés dans la prochaine image. »
 > 1. **UN INTÉRIEUR = UN CHEMIN.** On entre dans un bâtiment et on reste dans la ville : même dessin (voie, gares, portes, traits), une voie du début à la fin du travail de ce lieu (ex. Einsatzleitung : Bedarf → Besetzung → Bestätigung → Durchführung → Nachweis). Les vrais objets sont SUR la voie, à la gare où ils en sont. Un objet bloqué est arrêté devant la porte qui le bloque, avec la raison et le responsable. Les dépendances et les renvois en arrière sont des voies de liaison ; la sortie mène au bâtiment suivant de la ville.
