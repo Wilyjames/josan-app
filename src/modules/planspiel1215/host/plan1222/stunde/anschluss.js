@@ -1,0 +1,80 @@
+// ============================================================
+//  PLANSPIEL · PLAN 1222 · STUNDE — LE BRANCHEMENT : app.stunde (l'état commun) et sa mise à jour quand un fait arrive.
+//  Clé planspiel:plan_konzept_1222 ; AUS : stundeAnlegen rend `app` tel quel, rien n'est posé ni écouté.
+//  AUCUNE lecture de plus : app._q.leitstand (déjà lu par la ville, relu par les sonnettes de host/puls.js) et la file des cas
+//  du serveur déjà tenue par l'app (zwillingZustand : zwilling_fakten_lesen, au signal du serveur puis toutes les 2 minutes).
+//   · app.stunde                 l'état du moment (calculé une fois par lecture, le même objet tant que rien n'a changé) ;
+//   · stundeAbonnieren(app, f)   f(stand) à chaque CHANGEMENT (cas nouveau ou clos, plan relu) ; rend la fonction d'arrêt ;
+//   · app.faelleLesen()          porte facultative : l'hôte qui tient la file du Kompass la donne telle quelle (array | null).
+//  Limite dite : la file du serveur garde un cas que la personne a mis de côté (« vertagt ») dans son Kompass ; le Leitstand,
+//  lui, l'enlève. Avec app.faelleLesen (la file du Kompass) les deux sont identiques.
+// ============================================================
+import { schalterAn } from "../../../../../lib/schalterKarte.js";
+import { ansichtenVon } from "../../../../../lib/roles.js";
+import { zustandStand, zustandNurServer, zustandAbonnieren } from "../../../../zwillingZustand/zustand.js";
+import { neuMalen } from "../../neuMalen.js";
+import { standBauen } from "./stand.js";
+import { zieleAnhaengen } from "./ziele.js";
+import { planKonzeptAn } from "../tor.js";
+
+/** L'âge des mesures en attente avance avec l'heure : l'état est refait au plus tard après ce délai, même sans fait nouveau. */
+export const ALTER_MS = 10 * 60 * 1000;
+
+/** La file que voit ce profil → { faelle, am } ; faelle null = pas lue (jamais « aucun cas »). */
+export function faelleDesProfils(profil, stand = zustandStand()) {
+  let faelle;
+  try { faelle = zustandNurServer(profil, new Set(ansichtenVon(profil)), stand); } catch { faelle = null; }
+  return { faelle, am: faelle && stand ? stand.gelesenAm || null : null };
+}
+const abdruck = (l) => (Array.isArray(l) ? l.map((f) => [f.id, f.regel, f.anzahl, f.sid, f.tag, f.baustelle, f.nichtGemessen ? 1 : 0].join("|")).sort().join("\n") : "nicht gelesen");
+
+/** Prévenir la scène (bild/host.jsx écoute l'écriture de app.lesen) et repeindre la ville. */
+function allesMalen(app) { const l = app.lesen; if (l !== undefined) app.lesen = l; neuMalen(); }
+
+/** Pose app.stunde. `bauen`, `malen`, `jetzt`, `an`, `lebt` : les portes des bancs. */
+export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen = allesMalen, jetzt = () => new Date(),
+  lebt = () => typeof document === "undefined" || !!document.querySelector(".ps1215") } = {}) {
+  if (!app || !planKonzeptAn(an)) return app;
+  if (app._stunde) return app;   // déjà posé (la ville relit)
+  const Z = { wert: null, daten: undefined, file: null, heute: null, zeitraum: null, t: 0, hoerer: new Set(), ab: null };
+  app._stunde = Z;
+  const file = () => { if (typeof app.faelleLesen === "function") { let l; try { l = app.faelleLesen(); } catch { l = null; } return { faelle: Array.isArray(l) ? l : null, am: null }; } return faelleDesProfils(app._profil); };
+  const holen = () => {
+    const q = app._q || null, daten = q ? q.leitstand || null : null, heute = app._heute || "";
+    const zeitraum = app.zeit && app.zeit.jetzt === false ? app.zeit.wert || null : null;   // le Zeitregler de la ville : la même semaine
+    const f = file(), a = abdruck(f.faelle), j = jetzt();
+    if (Z.wert && Z.daten === daten && Z.file === a && Z.heute === heute && Z.zeitraum === zeitraum && j.getTime() - Z.t < ALTER_MS) return Z.wert;
+    let w; try { w = bauen({ daten, faelle: f.faelle, faelleAm: f.am, heute, jetzt: j, zeitraum }); zieleAnhaengen(w, { profil: app._profil, daten, faelle: f.faelle, heute, jetzt: j }); } catch (e) { console.error(e); w = bauen({ daten: null }); }
+    Object.assign(Z, { wert: w, daten, file: a, heute, zeitraum, t: j.getTime() });
+    return w;
+  };
+  Object.defineProperty(app, "stunde", { configurable: true, enumerable: true, get: holen });
+  Z.melden = () => {
+    const vorher = Z.wert, w = holen();
+    if (w === vorher) return false;
+    for (const f of [...Z.hoerer]) { try { f(w); } catch (e) { console.error(e); } }
+    return true;
+  };
+  // ① un cas arrive ou se ferme : la file du serveur vient d'être relue
+  Z.ab = zustandAbonnieren(() => { if (!lebt()) { stundeAbbauen(app); return; } if (Z.wert && Z.melden()) malen(app); });
+  // ② le plan, un LN, une Durchführung : la ville pose de nouvelles lectures sur app._q (sonnettes, relecture, « Ja ») — appDaten écrit app.lesen
+  //    AVANT app._q : sans ce second signal, la scène garderait les heures de la lecture d'avant
+  let q = app._q; let geplant = false;
+  Object.defineProperty(app, "_q", { configurable: true, enumerable: true, get: () => q, set: (neu) => {
+    const anders = (neu && neu.leitstand) !== (q && q.leitstand); q = neu;
+    if (anders && Z.wert && !geplant) { geplant = true; Promise.resolve().then(() => { geplant = false; if (app._stunde === Z && Z.melden()) malen(app); }); }
+  } });
+  return app;
+}
+/** Écouter les changements ; rend la fonction d'arrêt. Clé AUS : rien à écouter. */
+export function stundeAbonnieren(app, f) {
+  const Z = app && app._stunde; if (!Z || typeof f !== "function") return () => {};
+  Z.hoerer.add(f); return () => Z.hoerer.delete(f);
+}
+/** Tout défaire (la ville est quittée) : app._q redevient un champ ordinaire. */
+export function stundeAbbauen(app) {
+  const Z = app && app._stunde; if (!Z) return;
+  if (Z.ab) Z.ab(); Z.hoerer.clear();
+  Object.defineProperty(app, "_q", { configurable: true, enumerable: true, writable: true, value: app._q });
+  delete app.stunde; delete app._stunde;
+}

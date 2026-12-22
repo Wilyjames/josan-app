@@ -24,9 +24,9 @@ const sum = (l, f = (x) => x.stunden) => l.reduce((s, x) => s + f(x), 0);
 /** Un état neuf à chaque appel (le modifier dans un banc ne touche personne). */
 export function probeStand() {
   const schichten = ROH.map(([id, projekt, datum, stunden, verlorenAn, offenAn, bed]) => ({
-    id, datum, baustelle: `Musterbaustelle ${projekt.slice(1)}`, projekt, stunden, besetzt: verlorenAn !== 2,
+    id, datum, baustelle: `Musterbaustelle ${projekt.slice(1)}`, projekt, stunden, faellig: true, gezaehlt: true, zeit: { von: "06:00", bis: "14:30" }, funktion: "Sipo", besetzt: verlorenAn !== 2,
     stufen: Object.fromEntries(GLIEDER.map((g) => [g.nr, verlorenAn != null && g.nr >= verlorenAn ? (g.nr === verlorenAn ? "nein" : null) : offenAn != null && g.nr >= offenAn ? "offen" : "ja"])),
-    verlorenAn, offenAn, bedingungen: Object.fromEntries(BEDINGUNGEN.map((b) => [b.key, b.key === bed ? "blockiert" : b.key === "system" ? null : "frei"])),
+    verlorenAn, offenAn, verlustAn: [], bedingungen: Object.fromEntries(BEDINGUNGEN.map((b) => [b.key, b.key === bed ? "blockiert" : b.key === "system" ? null : "frei"])),
   }));
   const kette = (l) => {
     const basis = sum(l);
@@ -35,8 +35,8 @@ export function probeStand() {
       const offen = sum(l.filter((x) => x.stufen[g.nr] === "offen"));
       const ist = sum(l.filter((x) => x.stufen[g.nr] === "ja"));
       const s = ANTEIL[g.nr];
-      return { nr: g.nr, key: g.key, label: g.label, profil: g.profil, verlustStunden: verlust, offenStunden: g.nr === 7 ? 0 : offen, engpass: false,
-        totzeit: g.nr === 4 ? { medianStunden: 14, p90Stunden: 30, wartend: 3, text: "Schicht → Durchführung festgestellt" } : g.nr === 5 ? { medianStunden: 52, p90Stunden: 96, wartend: 2, text: "Schicht → Leistungsnachweis eingegangen" } : null,
+      return { nr: g.nr, key: g.key, label: g.label, profil: g.profil, verlustStunden: verlust, offenStunden: g.nr === 7 ? 0 : offen, engpass: false, nochNichtFaellig: false,
+        totzeit: g.nr === 4 ? { medianStunden: 14, p90Stunden: 30, wartend: 3, aeltesteStunden: 20, beobachter: false, weitere: [], text: "Schicht → Durchführung festgestellt" } : g.nr === 5 ? { medianStunden: 52, p90Stunden: 96, wartend: 2, aeltesteStunden: 40, beobachter: true, weitere: [], text: "Schicht → Leistungsnachweis eingegangen" } : null,
         messung: g.nr === 7 ? messung({ soll: R1(basis * s[0]), sollHerkunft: herkunft(s[1]), nichtGelesen: QUELLE[7] })
           : messung({ soll: s ? R1(basis * s[0]) : null, sollHerkunft: s ? herkunft(s[1], { stand: "2026-12-14T08:00:00.000Z", erreichbar: 0.96 }) : null, ist, offen, istQuelle: QUELLE[g.nr], istZeit: PROBE_ZEIT, geschaetzt: g.nr === 5 }) };
     });
@@ -48,6 +48,7 @@ export function probeStand() {
   const verlust = sum(glieder, (g) => g.verlustStunden);
   const verloren = schichten.filter((x) => x.verlorenAn != null);
   const profilVon = (x) => { const b = BEDINGUNGEN.find((z) => x.bedingungen[z.key] === "blockiert"); return b ? b.profil : GLIEDER[x.verlorenAn - 1].profil; };
+  for (const x of verloren) x.verlustAn = [{ profil: profilVon(x), stunden: x.stunden }];
   const je = PROFILE.map((profil) => ({ profil, stunden: sum(verloren.filter((x) => profilVon(x) === profil)) })).filter((x) => x.stunden);
   const bedingungen = BEDINGUNGEN.map((b) => {
     const l = schichten.filter((x) => x.bedingungen[b.key] === "blockiert");
@@ -66,9 +67,10 @@ export function probeStand() {
     vertrag: VERTRAG, gelesenAm: PROBE_ZEIT, kw: "KW 52", fenster: { montag: "2026-12-21", bis: "2026-12-22", vorschau: false },
     glieder, bedingungen, profile, projekte, schichten,
     engpass: { nr: 3, key: "bestaetigt", label: "Bestätigt", profil: "einsatzleiter", regel: "unter_soll", stunden: glieder[2].messung.abstandStunden, satz: "„Bestätigt“ am weitesten unter seinem Soll (Std.)",
-      ursachen: [{ text: "Person in Regel", profil: "verwaltung", stunden: 8 }, { text: "Material", profil: "material", stunden: 8 }, { text: "Kein Fall in der Liste", profil: "einsatzleiter", stunden: 8 }] },
+      wege: [{ nr: 2, label: "Geplant", stunden: 8 }, { nr: 3, label: "Bestätigt", stunden: 24 }],
+      ursachen: [{ regel: "nachweis_laeuft_ab", text: "Nachweis läuft vor einer geplanten Schicht ab", profil: "verwaltung", stunden: 8 }, { regel: "material_nicht_bereit", text: "Material nicht bereit", profil: "material", stunden: 8 }, { regel: "ohne_fall", text: "Kein Fall in der Liste", profil: "einsatzleiter", stunden: 8 }] },
     summe: { stunden: sum(schichten), verlust, offen: sum(schichten.filter((x) => x.offenAn != null)), projekte: addition(verlust, projekte.map((p) => p.verlustStunden)), schichten: addition(verlust, verloren.map((x) => x.stunden)),
-      organisation: { je, ...addition(verlust, je.map((x) => x.stunden)) }, stimmt: true },
+      organisation: { je, ohneSchicht: [], ...addition(verlust, je.map((x) => x.stunden)) }, stimmt: true },
     nichtGelesen: [{ quelle: "LV-Tracker", text: "Bilanz nicht gelesen" }, { quelle: "Konten der App", text: "System nicht gelesen" }],
   };
 }
