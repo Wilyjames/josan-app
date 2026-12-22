@@ -11,6 +11,7 @@ import { lesenInnenQm } from "../../../qm.js";
 import { lesenInnenSignale } from "../../../signale.js";
 import { PROFIL_INNEN } from "../../../profil/index.js";
 import { profilBild1221, PROFIL_DOMAENEN } from "../../../../../../../lib/fixPlanspielInnenBild1221.js";
+import { SIGNALE as PLAN } from "../../../../../../signale1216/signalPlan.js";
 import * as antraege from "../antraege.js";
 import * as finanzen from "../finanzen.js";
 import * as kommunikation from "../kommunikation.js";
@@ -57,6 +58,11 @@ describe("aucun contenu d'aujourd'hui n'est perdu", () => {
     for (const x of m.inhalte) { expect(stufen, x.id).toContain(x.stufe); expect(x.name).toBeTruthy(); }
     expect(N).toBeGreaterThan(0);
     process.stdout.write(`INHALTE ${d}: vorher ${N}, wiedergefunden ${v.alsObjekt + v.inhalte.length} · je Raum ${stufen.map((s) => m.inhalte.filter((x) => x.stufe === s).length).join("/")}\n`);
+  });
+  it("Signale : les 117 signaux d'aujourd'hui sont tous dans une pièce", () => {
+    const m = signale.modell(ein({ ...Q, alt: altDom("signale") })), t = m.inhalte.filter((x) => x.id.startsWith("signaltyp:"));
+    expect(PLAN).toHaveLength(117);
+    expect(t.map((x) => x.id).sort()).toEqual(PLAN.map((s) => `signaltyp:${s.typ}`).sort());
   });
   it("les objets d'aujourd'hui repris comme objets ne reviennent pas en double", () => {
     const m = signale.modell(ein({ ...Q, alt: altDom("signale") }));
