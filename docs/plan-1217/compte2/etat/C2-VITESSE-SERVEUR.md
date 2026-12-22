@@ -7,8 +7,9 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 07:55Z UTC — P4 et P5 RENUMÉROTÉS (ordre COORD2) et re-PRÊTS : P4 @ eb44155cd9 (20261222125000), P5 @ 21ee2cd1e8 (20261222125100).
-  Ensuite : netz_schutz_liste (accord COORD2, migration 20261222125200).
+- 07:57Z UTC — P2–P5 PRÊTS (P4 @ eb44155cd9 / 125000, P5 @ 21ee2cd1e8 / 125100). netz_schutz_liste : rien à gagner sans
+  toucher au juge de paie schutz_urteil_kern_1214 ; proposition (mémoire de sa partie « mots », comme P3) envoyée à COORD2,
+  j'attends oui ou non. Rien codé.
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
@@ -31,14 +32,15 @@
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- netz_schutz_liste : cause et paquet P6 (perf:netz_schutz_liste_1222, migration 20261222125200).
+- En attente de COORD2. netz_schutz_liste mesurée : 251 ms, dont ≈ 240 dans netz_motor_schutz × 312 éléments (7 libres) ;
+  le noyau schutz_urteil_kern_1214 (≈ 0,75 ms) appelle lohnwort / wortliste / norm, les fonctions pures de P3.
 
 ## 5. Prochaines étapes
-1. P6 netz_schutz_liste : mesure, migration + inverse, banc AN = AUS, voisins, PRÊT.
-2. dokumente_offene_pflicht_zaehlen : vérifier si elle est lente hors faux documents (Stand frais) ; sinon rien.
+1. Si COORD2 dit oui : P6 perf:netz_schutz_kern_wort_1222 (20261222125200), banc « même verdict » sur 312 éléments, 252 pas, pièges, revue M3.
+2. Sinon : mission close (plus de RPC lente hors juge de paie).
 
 ## 6. Reste
-- P6 netz_schutz_liste ; dokumente_offene_pflicht_zaehlen à vérifier.
+- La décision de COORD2 sur le juge de paie.
 
 ## 7. Comment reprendre
 - Relevé : `TZ=Europe/Berlin node <scratchpad>/alle.mjs cles.txt` (depuis un arbre h88+ ; 123 RPC sans argument, Chefin, médiane de 3).
