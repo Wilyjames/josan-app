@@ -8,6 +8,8 @@ C2-VITESSE-SERVEUR (compte 2), 22.12.2026. Clé serveur `read_from["perf:zwillin
 `public.perf_zwilling_eine_hand_lesen_1222_an()`. Seul « an » allume ; toute autre valeur = AUS. Migration
 `supabase/migrations/20261222125100_perf_zwilling_eine_hand_lesen_1222.sql`, **écrite seulement** (COORD2 la pose en staging,
 compare les md5, puis la prod). Elle lit `zwilling_katalog_satz_1221()` (20261222100000, déjà en prod).
+Ordre de pose de la pile C2-VITESSE-SERVEUR : 20261222122000 (P2) → 20261222123000 (P3) → 20261222125000 (P4) → 20261222125100 (P5) ;
+20261222124000–124200 appartiennent à ROUGES p14-sql.
 Lohn/Projekte : manuell, auf Wunsch des Chefs — la clé ne change AUCUN niveau ni plafond (paie, Projekte, Stopp-Deckel, ohne_deckel).
 
 ## Le défaut (performance seulement)
