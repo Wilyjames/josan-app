@@ -25,3 +25,7 @@ But : compléter la ville ACTUELLE du Planspiel. Rien n'est enlevé, rien n'est 
 ## Données et droits
 Les tests n'écrivent jamais dans la vraie base ; aucun nom, montant ou secret réel dans un commit, une capture ou un message ; paie non modifiée ; droits existants. Pas de force-push, pas de PR, aucun déploiement : COORD2 seule fusionne, pose et allume. Migrations SQL : 20261222180000 à 189999, avec inverse, jamais posées ; numéro de départ de chaque paquet : 18KK00 avec KK = 01 à 12 (K1 = 20261222180100, K12 = 20261222181200).
 Commits : `git -c user.name=COMPTE4 -c user.email=compte4@bus commit`.
+
+## Installation (mesuré par COORD4)
+`npm ci` échoue ici : le réseau de la session refuse `cdn.sheetjs.com` (xlsx). Depuis la racine de ton clone :
+`git show origin/reprise/plan-1217:docs/plan-1217/compte4/outils/installer.sh > "$TMPDIR/installer.sh"; bash "$TMPDIR/installer.sh" .` (8 s), puis `.claude/hooks/session-start.sh` pour dist/. package.json et le verrou restent identiques. Un essai qui juge l'Excel lui-même n'est pas probant avec cette version locale : le dire.
