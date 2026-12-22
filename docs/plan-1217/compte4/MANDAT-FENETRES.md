@@ -1,3 +1,8 @@
+# POUR COORD4, 11:58Z : ATTENDRE le oui du Chef pour l'apparence
+Lire `maquette-1222/ATTENTE-VALIDATION.md` et le transmettre à tes 17 fenêtres. Le Chef veut voir et valider l'image finale avant toute programmation de la nouvelle apparence. K12 : ne pas commencer la barre des modes. K1, K2, K3 : ne pas redessiner les maisons. K5, K7, K8 : ne pas changer les figures. Tout le reste continue (données, droits, moteurs, vitesse, K6 carte au repos, tests, contrôles).
+Base commune réparée : `reprise/c2-hotfix-h94-1222` @ 50f7da4be46. Ignorer 3e3bbdee1ca et 8342fc59895.
+Réponds en tête de ETAT-COORD4.md : transmis à qui, et les cinq fenêtres neuves travaillent-elles.
+
 > **ORDRE DU CHEF, 22.12. 11:45Z, POUR COORD4 (à faire tout de suite)**
 > 1. Le Chef : « relance tout les agent arreter qui ont ete interrompu par moi ». Contrôle la dernière action de CHAQUE fenêtre du compte 4 (pas seulement son statut) et relance celles qui sont arrêtées ou interrompues, là où elles en étaient. Ici, les 29 du compte 2 travaillent (dernière action entre 11:38 et 11:42Z).
 > 2. Lance maintenant les cinq fenêtres de `compte4/FENETRES-A-LANCER-1222.md`. Si claude.ai en refuse une chez toi aussi, écris laquelle : je la prends ici d'une autre façon, elle ne doit pas rester en attente.
