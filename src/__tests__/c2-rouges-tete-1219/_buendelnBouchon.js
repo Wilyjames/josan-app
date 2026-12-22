@@ -11,6 +11,7 @@ import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { einSkript } from "../mod-gemeinsam-1111/_chromium.js";
+const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 
 /** Nom d'un module relatif au dépôt (« / »), sans \0 ni ?query. */
 export function modulName(id) {
@@ -20,7 +21,7 @@ export function modulName(id) {
   return s;
 }
 /** Un nom de paie : PAIE_NAME, ou « lohn » dans le nom de fichier (toute casse). */
-export const istPaie = () => false;   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée : plus aucun bouchon.
+export const istPaie = (n) => PAIE_NAME.test(n) || /(^|\/)lohn\//i.test(n);
 
 // Les noms qu'un module NON paie importe d'un module de paie (lus dans le code de l'IMPORTEUR, jamais dans la paie) :
 // `import { a, b as c } from "…/lohnX.js"` → lohnX : {a, b}. Le bouchon les exporte comme valeurs inertes (appelables,
@@ -28,7 +29,6 @@ export const istPaie = () => false;   // 22.12 (C2-GARDES-RETRAIT-4) : garde de 
 // plante pas. Un nom non vu est couvert par shimMissingExports (undefined).
 const SPEC = /\bimport\s*(?:[A-Za-z_$][\w$]*\s*,\s*)?\{([^}]*)\}\s*from\s*["']([^"']+)["']|\bexport\s*\{([^}]*)\}\s*from\s*["']([^"']+)["']/g;
 const stamm = (spec) => (String(spec).split("/").pop() || "").replace(/\.(m?js|jsx)$/, "");
-const INERT = 'const __inert = new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => "" : k === Symbol.iterator ? function* () {} : k === "length" ? 0 : k === "then" ? undefined : __inert), apply: () => undefined, construct: () => ({}) });';
 export const paieBouchon = (bouchons, namen = new Map()) => ({
   name: "paie-bouchon",
   transform(code, id) {
@@ -42,12 +42,8 @@ export const paieBouchon = (bouchons, namen = new Map()) => ({
     }
     return null;
   },
-  load(id) {
-    const n = modulName(id);
-    if (n.startsWith("node_modules/") || !istPaie(n)) return null;
-    bouchons.add(n);
-    const exp = [...(namen.get(stamm(n)) || [])].sort().map((x) => `export const ${x} = __inert;`).join("\n");
-    return { code: `${INERT}\n${exp}\nexport default __inert;`, moduleType: "js" };
+  load() {
+    return null;   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée : plus aucun bouchon de paie.
   },
 });
 
