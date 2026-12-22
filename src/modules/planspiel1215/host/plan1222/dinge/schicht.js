@@ -2,7 +2,7 @@
 //  PLANSPIEL · PLAN 1222 · DINGE — ZOOM « SCHICHT » (concept §4) : couverte ? confirmée ? ses conditions une par une, et qui peut
 //  remplacer TOUT DE SUITE. PUR : tout vient du graphe (graph.js). Rien n'est décidé ici : les candidats sont ceux que le moteur du
 //  personnel a déjà jugés ; seule leur disponibilité est revérifiée contre le plan réel de la semaine (une personne inscrite
-//  ailleurs à la même heure n'est jamais « sofort »).
+//  ailleurs le même jour n'est jamais « sofort »).
 // ============================================================
 import { GLIEDER, BEDINGUNGEN, ZUSTAND, ART, NG, txt, liste, zahl, cmp, did, artVon, minuten, std, datum, wochentag, zustandGueltig, schlechtester, anzahl } from "./_form.js";
 import { handPosten } from "./handObjekt.js";
@@ -34,6 +34,14 @@ export function belegtBei(graph, person, s) {
   return nachbarnVon(graph, did("person", person), "eingeteilt").map((id) => graph.dinge.get(id).roh).filter((x) => x.id !== s.id && schneidet(x, s));
 }
 
+const TAGE_VON = new WeakMap();   // une fois par graphe : jour + personne → les Schichten où elle est inscrite (aussi celles qu'elle a refusées)
+/** La règle du Wochenplan (`schonEingeplantAmTag`) : une personne, une Schicht par jour ; plus la Schicht de la veille qui déborde. */
+export function schonAmTag(graph, person, s) {
+  let m = TAGE_VON.get(graph);
+  if (!m) { m = new Map(); for (const d of graph.dinge.values()) if (d.art === "schicht") for (const p of liste(d.roh.posten)) { const wer = p.person || p.fehlt; if (wer) { const k = `${d.roh.datum}|${wer}`; if (!m.has(k)) m.set(k, new Set()); m.get(k).add(d.roh.id); } } TAGE_VON.set(graph, m); }
+  return [...(m.get(`${s.datum}|${person}`) || [])].some((id) => id !== s.id) || belegtBei(graph, person, s).length > 0;
+}
+
 function ersatzFuer(graph, s, posten, k, frei = !posten.person) {
   const fehlt = posten.fehlt || (frei ? posten.person : null);
   const kopf = { hand: handPosten(graph, did("schicht", s.id), posten), nr: k, funktion: txt(posten.funktion) || "Funktion", offen: frei, jetzt: posten.person && !frei ? personName(graph, posten.person) : null, fehlt: fehlt ? personName(graph, fehlt) : null };
@@ -42,14 +50,13 @@ function ersatzFuer(graph, s, posten, k, frei = !posten.person) {
   const sofort = [], klaeren = []; let anderswo = 0;
   for (const c of posten.kandidaten) {
     if (schon.has(c.person)) continue;
-    const bei = belegtBei(graph, c.person, s);
-    if (bei.length || c.art === "anderswo") { anderswo += 1; continue; }
+    if (schonAmTag(graph, c.person, s) || c.art === "anderswo") { anderswo += 1; continue; }
     const z = { person: c.person, name: personName(graph, c.person), gruende: liste(c.gruende).map(txt).filter(Boolean) };
     if (c.art === "sofort") sofort.push(z); else klaeren.push(z);
   }
   const ordnen = (l) => l.sort((a, b) => a.gruende.length - b.gruende.length || a.name.localeCompare(b.name, "de") || cmp(a.person, b.person));
   ordnen(sofort); ordnen(klaeren);
-  const text = sofort.length ? `Sofort möglich: ${anzahl(sofort.length, "Person", "Personen")}` : klaeren.length ? `Möglich nach Klärung: ${anzahl(klaeren.length, "Person", "Personen")}` : anderswo ? `Niemand frei: ${anzahl(anderswo, "Person ist", "Personen sind")} zur selben Zeit eingeteilt` : "Niemand passt zu dieser Funktion und Zeit";
+  const text = sofort.length ? `Sofort möglich: ${anzahl(sofort.length, "Person", "Personen")}` : klaeren.length ? `Möglich nach Klärung: ${anzahl(klaeren.length, "Person", "Personen")}` : anderswo ? `Niemand frei: ${anzahl(anderswo, "Person ist", "Personen sind")} an diesem Tag schon eingeteilt` : "Niemand passt zu dieser Funktion und Zeit";
   return { ...kopf, gelesen: true, sofort, klaeren, anderswo, text };
 }
 

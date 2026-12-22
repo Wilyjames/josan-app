@@ -60,6 +60,14 @@ describe("zoom Schicht", () => {
     // m5 est libre ; m6 demande une clarification ; m3 est inscrit ailleurs à la même heure → jamais « sofort »
     expect(z.ersatz[0]).toMatchObject({ sofort: [{ name: "Person 5" }], klaeren: [{ name: "Person 6", gruende: ["Verfügbarkeit nicht gemeldet"] }], anderswo: 1 });
   });
+  it("une Schicht par personne et par jour, comme le Wochenplan : inscrit le même jour à une autre heure → pas proposé, même s'il a refusé là-bas", () => {
+    for (const feld of ["person", "fehlt"]) {
+      const g = graph((w) => { const s = schichtIn(w, "s2"); w.schichten.push({ ...s, id: "sx", von: s.bis, bis: s.bis + 60, posten: [{ funktion: "150 SA", person: null, [feld]: "m5", kandidaten: null }], einsaetze: [] }); });
+      expect(schichtZoom(g, "schicht:s2").ersatz[0], feld).toMatchObject({ sofort: [], anderswo: 2 });
+    }
+    const morgen = graph((w) => { const s = schichtIn(w, "s2"); w.schichten.push({ ...s, id: "sx", datum: "2031-01-01", von: s.bis, bis: s.bis + 60, posten: [{ funktion: "150 SA", person: "m5", kandidaten: null }], einsaetze: [] }); });
+    expect(schichtZoom(morgen, "schicht:s2").ersatz[0].sofort).toHaveLength(1);
+  });
   it("un poste vide passe devant, est rouge et nommé", () => {
     const z = schichtZoom(graph(), "schicht:s4");
     expect(z.zustand).toBe("rot"); expect(z.gedeckt.offen).toEqual(["150 SA"]); expect(z.ersatz[0]).toMatchObject({ funktion: "150 SA", offen: true, sofort: [{ name: "Person 2" }] });
