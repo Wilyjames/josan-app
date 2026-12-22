@@ -36,12 +36,14 @@ const wann = (min) => { if (!Number.isInteger(min)) return null; const t = berli
  * @param roh  { dossiers, baustelle, minutenJe?: { [engagementId]: minutes }, simuliert? } (v2Signale ou dossiersBilden) ; null = pas lu
  * @param o    { profil, mitBaustelle, hatOrt }
  * → null | { gruppen: [{ typ, titel, ort, anzahl, schichten, stunden, profile[], pruefen[], abschluss, simuliert, dossiers[] }], schichten }
- *   Heures : la durée de chaque Schicht touchée, une seule fois (minutenJe) ; une durée inconnue → null, pas de somme fausse. Sans minutenJe, le moteur
+ *   minutenJe = la durée de chaque Schicht de la fenêtre lue. La propagation suit une personne à travers TOUTES ses semaines, même passées :
+ *   seules les Schichten de cette fenêtre comptent, chacune une seule fois ; un jour de Büro n'est pas une Schicht. Sans minutenJe, le moteur
  *   ne donne que le temps d'horloge du dossier (créneaux réunis) : repris seulement pour une Schicht unique, sinon null.
  */
 export function folgenAus(roh, { profil = null, mitBaustelle = false, hatOrt = () => true } = {}) {
   if (!roh || !Array.isArray(roh.dossiers)) return null;
-  const summe = (ids) => { let n = 0; for (const id of new Set(ids)) { const m = (roh.minutenJe || {})[id]; if (!(m > 0)) return null; n += m; } return n ? n / 60 : null; };
+  const dauer = roh.minutenJe ? new Map(Object.entries(roh.minutenJe).filter((x) => x[1] > 0)) : null;
+  const summe = (ids) => { const l = [...new Set(ids)]; return l.length ? l.reduce((n, id) => n + dauer.get(id), 0) / 60 : null; };
   const je = new Map(), alle = LEITUNG.has(profil), namen = roh.baustelle || {};
   for (const d of roh.dossiers) {
     const def = d && d.ursachen && d.ursachen[0] ? ereignisDef(d.ursachen[0].typ) : null;
@@ -50,13 +52,13 @@ export function folgenAus(roh, { profil = null, mitBaustelle = false, hatOrt = (
     if (!alle && !wer.includes(profil)) continue;   // chacun voit ce qui lui est adressé ; la Leitung voit tout
     if (!je.has(def.id)) je.set(def.id, { typ: def.id, titel: def.titel, ort: hatOrt(ORT_VON[def.id]) ? ORT_VON[def.id] : "zw.tuerme", pruefen: def.pruefen.map((x) => PRUEFEN_TEXT[x]).filter(Boolean), abschluss: def.abschluss, simuliert: roh.simuliert === true, prof: new Set(), dossiers: [] });
     const g = je.get(def.id); wer.forEach((p) => g.prof.add(p));
-    const stellen = mitBaustelle ? [...new Set((d.engagements || []).map((e) => namen[e] && namen[e].baustelle).filter((x) => x && x !== "—"))] : [];
-    const e = d.engagements || [], std = roh.minutenJe ? summe(e) : e.length === 1 && d.minuten > 0 ? d.minuten / 60 : null;
-    g.dossiers.push({ id: d.id, name: stellen.length ? stellen.slice(0, 2).join(", ") + (stellen.length > 2 ? ` und ${stellen.length - 2} weitere` : "") : def.titel, engagements: d.engagements || [], stunden: std, stundenText: stundenText(std), frist: Number.isInteger(d.frist) ? d.frist : null, fristText: wann(d.frist) });
+    const e = (d.engagements || []).filter((x) => !dauer || dauer.has(x)), std = dauer ? summe(e) : e.length === 1 && d.minuten > 0 ? d.minuten / 60 : null;
+    const stellen = mitBaustelle ? [...new Set(e.map((x) => namen[x] && namen[x].baustelle).filter((x) => x && x !== "—"))] : [];
+    g.dossiers.push({ id: d.id, name: stellen.length ? stellen.slice(0, 2).join(", ") + (stellen.length > 2 ? ` und ${stellen.length - 2} weitere` : "") : def.titel, engagements: e, stunden: std, stundenText: stundenText(std), frist: Number.isInteger(d.frist) ? d.frist : null, fristText: wann(d.frist) });
   }
   const gruppen = [...je.values()].map(({ prof, ...g }) => {
     const e = g.dossiers.flatMap((d) => d.engagements), einmal = new Set(e).size === e.length, mit = g.dossiers.filter((d) => d.stunden != null);
-    const stunden = roh.minutenJe ? summe(e) : mit.length === g.dossiers.length && einmal ? mit.reduce((n, d) => n + d.stunden, 0) : null;
+    const stunden = dauer ? summe(e) : mit.length === g.dossiers.length && einmal ? mit.reduce((n, d) => n + d.stunden, 0) : null;
     return { ...g, anzahl: g.dossiers.length, schichten: new Set(e).size, stunden, stundenText: stundenText(stunden),
       profile: [...prof].map((p) => ({ id: p, name: TRAEGER_TEXT[p] || p, ort: hatOrt(`prof.${p}`) ? `prof.${p}` : null })),
       dossiers: g.dossiers.sort((a, b) => (a.frist ?? Infinity) - (b.frist ?? Infinity) || (b.stunden || 0) - (a.stunden || 0) || a.id.localeCompare(b.id)) };

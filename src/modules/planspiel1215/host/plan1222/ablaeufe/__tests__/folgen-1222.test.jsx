@@ -1,7 +1,7 @@
 // PLAN 1222 · ABLÄUFE — banc du catalogue d'aujourd'hui et de la propagation. DONNÉES INVENTÉES ; aucune base, aucun réseau.
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import K1217 from "../../../../lesen/ablaeufeKatalog1217.gen.json";
+import { katalog1217Angereichert } from "../../../../lesen/katalog1217.js";
 import { EREIGNISSE } from "../../../../../v2/propagation/ereignisse.js";
 import { dossiersBilden } from "../../../../../v2/propagation/dossier.js";
 import { BEREICHE, heuteVon, katalogHeute, suchen } from "../katalog700.js";
@@ -25,7 +25,7 @@ const mit = (extra) => ({ ...roh(), minutenJe: { e1: 480, e2: 240, e3: 480 }, ba
 describe("die Abläufe von heute", () => {
   it("alle aus dem Katalog, jeder in genau einem Bereich; Lohn nur mit Namen", () => {
     const K = katalogHeute();
-    expect(K.ablaeufe).toHaveLength(K1217.ablaeufe.length);
+    expect(K.ablaeufe).toHaveLength(katalog1217Angereichert().ablaeufe.length); expect(K.ablaeufe.length).toBeGreaterThanOrEqual(700);
     expect(K.bereiche.map((b) => b.id)).toEqual([...BEREICHE]); expect(K.bereiche.reduce((n, b) => n + b.ablaeufe.length, 0)).toBe(K.ablaeufe.length);
     for (const a of K.ablaeufe) { expect(a.name).toBeTruthy(); expect(a.bereichName).toBeTruthy(); if (a.lohn) expect(a.schritte).toEqual([]); for (const s of a.schritte) { expect(s.funktion).not.toBe("lohn"); expect(s.funktionName).toBeTruthy(); } for (const x of a.folgt) expect(K.je.has(x), x).toBe(true); }
   });
@@ -52,7 +52,9 @@ describe("was daraus folgt", () => {
     expect(f.gruppen.flatMap((x) => x.profile.map((y) => y.id))).not.toContain("lohn");
     const doppelt = mit(); doppelt.dossiers.push({ ...doppelt.dossiers[0], id: "x2" }); expect(folgenAus(doppelt, { profil: "chefin" }).gruppen.find((x) => x.typ === "nicht_verfuegbar").stunden).toBe(12);
     const einzeln = (minutenJe) => folgenAus(mit({ minutenJe }), { profil: "chefin" }).gruppen.map((x) => [x.typ, x.stunden]).sort();   // zwei Schichten zur selben Zeit: ohne ihre Dauer keine Zahl
-    expect(einzeln(undefined)).toEqual([["nicht_verfuegbar", 12], ["panne", null], ["rechnung", null]]); expect(einzeln({ e1: 480, e2: 240 })).toEqual([["nicht_verfuegbar", 12], ["panne", null], ["rechnung", null]]);
+    expect(einzeln(undefined)).toEqual([["nicht_verfuegbar", 12], ["panne", null], ["rechnung", null]]); expect(einzeln({ e1: 480, e2: 240 })).toEqual([["nicht_verfuegbar", 12], ["panne", 8], ["rechnung", null]]);   // e3 liegt nicht in der gelesenen Woche
+    expect(folgenAus(mit({ minutenJe: { e1: 480, e2: 240 } }), { profil: "chefin" }).gruppen.find((x) => x.typ === "panne").schichten).toBe(1);
+    expect(einzeln({ e2: 240 }).find((x) => x[0] === "nicht_verfuegbar")[1]).toBe(4);   // e1 liegt nicht in der gelesenen Woche: zählt nicht
   });
   it("jeder sieht nur, was ihm gilt; Geld nur die Leitung; ohne Recht keine Baustelle", () => {
     expect(folgenAus(mit(), { profil: "fuhrpark" }).gruppen.map((g) => g.typ)).toEqual(["panne"]);

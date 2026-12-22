@@ -23,7 +23,7 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
   Frist, motif de blocage nommé), son retard en heures à son Glied ou sa Bedingung, la comparaison au modèle, les 10 Ketten et les
   liens startet / meldet / ergänzt. Où : en tête de l'onglet « Läuft » (l'existant reste dessous), dans l'intérieur
   d'un Ablauf, et sur les pastilles de la ville (couleur et motif ; un clic ouvre le Vorgang). Deux lectures de plus, en lecture seule : `netz_messung` (Leitung) et `state:ketten`. Rien n'est écrit.
-  Les 700 Abläufe d'aujourd'hui (`lesen/ablaeufeKatalog1217.gen.json`) par Bereich, avec recherche ; les 53 restent comme Vorlagen.
+  Les 700 Abläufe d'aujourd'hui (705 avec `fix:planspiel_katalog_d1_1222` ; `lesen/ablaeufeKatalog1217.gen.json`) par Bereich, avec recherche ; les 53 restent comme Vorlagen.
   « Was daraus folgt » : un dossier par incident (`v2/propagation`, le calcul de l'app, rien de recalculé ici), les profils touchés, les
   heures de chaque Schicht une seule fois, et les traits sur la carte vers chaque bâtiment touché. `app.folgen` (réel ou simulé), s'il est posé, passe avant.
 

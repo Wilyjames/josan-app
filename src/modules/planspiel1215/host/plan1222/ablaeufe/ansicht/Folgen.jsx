@@ -24,7 +24,7 @@ export function FolgeWeg({ k, typ }) {
   return <div className="pab-fiche">
     <h3>{g.titel}{g.simuliert ? " (Probe)" : ""}</h3>
     <ol className="pab-weg">
-      <li data-art="quelle"><b>{g.anzahl === 1 ? "1 Fall" : `${g.anzahl} Fälle`}{g.schichten ? `, ${schichten(g.schichten)}` : ""}</b>{g.stundenText ? <span>{g.stundenText} im Spiel</span> : g.schichten ? <span>Stunden: nicht eindeutig zuordenbar</span> : null}
+      <li data-art="quelle"><b>{g.anzahl === 1 ? "1 Fall" : `${g.anzahl} Fälle`}{g.schichten ? `, ${schichten(g.schichten)}` : ""}</b>{g.stundenText ? <span>{g.stundenText} Schichtzeit im Spiel, jede Schicht einmal gezählt</span> : g.schichten ? <span>Stunden: nicht eindeutig zuordenbar</span> : null}
         <ul>{g.dossiers.slice(0, 6).map((d) => <li key={d.id}>{d.name}{d.stundenText ? `, ${d.stundenText}` : ""}{d.fristText ? <small> bis {d.fristText}</small> : null}</li>)}{mehr > 0 ? <li>und {mehr} weitere</li> : null}</ul></li>
       {g.profile.map((p) => <li key={p.id} data-art="ziel"><b>{p.name}</b><span>muss reagieren</span></li>)}
       <li data-art="ende"><b>Fertig, wenn</b><span>{g.abschluss}</span></li>
