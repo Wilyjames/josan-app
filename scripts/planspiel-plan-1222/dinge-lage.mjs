@@ -18,7 +18,9 @@ for (const breite of [390, 1440]) await (async () => {
     await p.evaluate(() => window.PL.karte.waehlen("g3")); await p.evaluate(() => window.PL_SEITE.oeffne("g3", "was"));
     const O = '[data-p22-dinge="ort"]'; await p.waitForSelector(`${O} .psd-zeile, ${O} li`, { timeout: 60000 }); await p.waitForTimeout(900);
     was.gare = eins(await p.locator(O).innerText()).slice(0, 420); was.vorher = await stand(); await p.locator(O).scrollIntoViewIfNeeded(); await bild("bahnhof");
-    await p.locator(`${O} li button`).first().click(); await p.waitForSelector(".pdg-lage", { timeout: 60000 }); await p.waitForTimeout(900);
+    was.ersteZeile = eins(await p.locator(`${O} li button`).first().innerText());
+    for (let i = 0; i < 4 && !(await p.locator(`${O} li button`, { hasText: "Frist überschritten" }).count()); i += 1) { await p.locator(`${O} button`, { hasText: /weitere Schicht/ }).first().click(); await p.waitForTimeout(400); }
+    await p.locator(`${O} li button`, { hasText: "Frist überschritten" }).first().click(); await p.waitForSelector(".pdg-lage", { timeout: 60000 }); await p.waitForTimeout(900);
     was.spaet = await fiche(); was.licht = await stand(); await bild("spaet");
     await p.locator(".pdg-lage .psd-knopf").first().click(); await p.waitForTimeout(700); was.offeneDetails = await p.locator("details.pdg-ersatz[open]").count(); await bild("antwort");
     await p.getByRole("button", { name: "Zurück", exact: true }).first().click(); await p.waitForTimeout(1200); was.nachher = await stand(); was.gleich = JSON.stringify(was.vorher) === JSON.stringify(was.nachher);
@@ -28,7 +30,7 @@ for (const breite of [390, 1440]) await (async () => {
       await p.evaluate(() => window.PL_SEITE.frage("baustellen", true)); await p.evaluate((id) => { Object.assign(window.PL.p22Dinge.zustand, { zoom: { stufe: "schicht", id }, wahl: id, sicht: "netz" }); window.PL_SEITE.frage("baustellen", true); window.PL.p22Dinge.licht(id); }, leer);
       await p.waitForTimeout(1200); was.leer = await fiche(); was.knoepfe = await p.locator(".pdg-lage .psd-knopf").count(); await bild("leer");
       was.bedingungen = eins(await p.locator('ul[aria-label="Bedingungen"], [aria-label="Bedingungen"]').first().innerText());
-      await p.locator(".pdg-lage .psd-knopf").first().click(); await p.waitForTimeout(700); await bild("ersatz");
+      was.knopf = eins(await p.locator(".pdg-lage .psd-knopf").first().innerText()); await p.locator(".pdg-lage .psd-knopf").first().click(); await p.waitForTimeout(900); await bild("ersatz"); was.nachKnopf = { stadt: await p.locator(".ps1215").count(), ersatz: await p.locator(".pdg-spalten li button").count() };
     }
   } catch (e) { was.abbruch = String(e).slice(0, 500); await bild("abbruch").catch(() => {}); }
   erg.push({ breite, ...was });

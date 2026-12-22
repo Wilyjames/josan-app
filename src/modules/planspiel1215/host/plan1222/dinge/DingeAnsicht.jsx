@@ -221,8 +221,7 @@ function useAppZiel() {
 function Lage({ s, zeigen }) {
   const [nein, auf] = useAppZiel(), l = s.lage; if (!l || l.ruhig) return null;
   return <section className="pdg-lage" data-art={l.art} aria-label="Was jetzt zählt">
-    <p className="pdg-lage-zeile"><Zeichen zustand={l.leer ? "blockiert" : "spaet"} />{l.zeile}</p>
-    <p className="pdg-antwort">{l.saetze.join(" ")}</p>
+    {l.leer ? <p className="pdg-antwort">{l.saetze.join(" ")}</p> : <><p className="pdg-lage-zeile"><Zeichen zustand="spaet" />{l.zeile}</p><p className="psd-satz">{l.saetze.slice(1).join(" ")}</p></>}
     <Gesten><Knopf art="haupt" onClick={() => (l.aktion.art === "wochenplan" ? auf({ view: "plan", weekTag: s.weekTag }) : zeigen(l.aktion.nr))}>{l.aktion.text}</Knopf></Gesten>
     {l.aktion.danach ? <Wert>{l.aktion.danach}</Wert> : null}{nein ? <p className="psd-satz" role="status">Der Wochenplan lässt sich von hier nicht öffnen. Bitte über das Menü öffnen.</p> : null}
   </section>;
@@ -257,9 +256,9 @@ function SchichtInnen({ graph, k }) {
   const dinge = s.dinge.flatMap((d) => d.eintraege.map((e) => ({ ...e, label: d.label })));
   const doppelt = s.gruende.filter((g) => g.code === "geteilt");
   return <>
+    <Lage s={s} zeigen={zeigen} />
     <Weg k={k} teile={[["Unternehmen", "unternehmen", null], ...(s.projekt ? [[s.projekt.name, "projekt", s.projekt.id]] : []), [`Schicht ${s.wann}`]]} />
     <header className="pdg-kopf"><h2>{s.titel}</h2><Zustand zustand={PSD[s.zustand]} wort={ZUSTAND[s.zustand].wort} /><p>{s.wann} · {s.zeit === NG ? `Zeit: ${NG}` : s.zeit} · {std(s.stunden)}</p></header>
-    <Lage s={s} zeigen={zeigen} />
     <Liste name="Kurz">
       <Zeile name={s.gedeckt.text} zustand={PSD[s.gedeckt.zustand]} />
       <Zeile name={s.bestaetigt.text} zustand={PSD[s.bestaetigt.zustand]} />
