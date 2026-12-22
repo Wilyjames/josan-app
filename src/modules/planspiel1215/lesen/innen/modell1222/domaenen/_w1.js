@@ -24,12 +24,13 @@ import { adresseBauen, linkAdresse } from "../../../../../../lib/navigation/adre
 import { sollAbgleich, sollNormalisieren } from "../../../../../../lib/sollBesetzung.js";
 import { funktionsCode } from "../../../../../../lib/funktionen.js";
 import { isX, splitUhrzeit } from "../../../../../../lib/format.js";
-import { gebaeude, haltepunkt, raumNach } from "./_raeume.js";
+import { gebaeude, haltepunkt, kurzVon, raumNach, wegVon } from "./_raeume.js";
 
 export const NG = "nicht gelesen";
 export const TAGE = Object.freeze(["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]);
 export const WORT = Object.freeze({ bestaetigungen: "Bestätigungen", lnStaende: "Leistungsnachweise", lnDigital: "Unterschriften in der App",
-  durchfuehrung: "Durchführung", sperren: "Abwesenheiten", kw: "Kalenderwoche", tbStand: "Stand der Tagesberichte" });
+  durchfuehrung: "Durchführung", sperren: "Abwesenheiten", kw: "Kalenderwoche", tbStand: "Stand der Tagesberichte",
+  fotos: "Fotos der Baustelle", rechnungsdateien: "Rechnungsdateien", unterschriftsdokumente: "Dokumente zur Unterschrift" });
 export const quelleName = (n) => WORT[n] || quelleWort(n);
 /** nichtGelesen : le mot simple de chaque source absente (jamais une clé de code). */
 export const nichtGelesenVon = (gelesen, namen) => namen.filter((n) => !istGelesen(gelesen, n)).map((n) => ({ id: n, name: quelleName(n) }));
@@ -212,7 +213,7 @@ export function schichtUrteil(K, s) {
     dazu("uhrzeit", s.je != null ? `Uhrzeit: ${s.von}–${s.bis}` : s.von ? `Uhrzeit: ab ${s.von}, das Ende fehlt` : "Uhrzeit: fehlt", s.je != null ? "ok" : "offen", "Einsatzleitung");
     if (P.length) {
       const weg = P.filter((p) => p.abwesend === true), unklar = P.filter((p) => p.abwesend === null);
-      dazu("anwesend", weg.length ? `Verfügbar: ${namenListe(weg)} abwesend` : unklar.length ? `Verfügbar: ${NG}` : "Verfügbar: alle", weg.length ? sperrt : unklar.length ? "ohne" : "ok", "Einsatzleitung");
+      dazu("anwesend", weg.length ? `Abwesend: ${namenListe(weg)}` : unklar.length ? `Verfügbar: ${NG}` : "Verfügbar: alle", weg.length ? sperrt : unklar.length ? "ohne" : "ok", "Einsatzleitung");
       const dop = P.filter((p) => p.doppelt);
       if (dop.length) dazu("doppelt", `Doppelt eingeteilt: ${namenListe(dop)}, gleichzeitig auf ${[...new Set(dop.map((p) => p.doppelt))].join(", ")}`, sperrt, "Einsatzleitung");
       const nein = P.filter((p) => p.bestaetigt === "abgelehnt"), neu = P.filter((p) => p.bestaetigt === "geaendert"), ja = P.filter((p) => p.bestaetigt === "bestaetigt"), best0 = P.filter((p) => p.bestaetigt == null);
@@ -287,6 +288,10 @@ export function lnGesten(K, s) {
   return [];
 }
 
+/** « Mi » pour l'étiquette ; la date entière est dans la fiche. */
+export const tagKurz = (s) => TAGE[s.d].slice(0, 2);
+const LN_KURZ = { akzeptiert: "angenommen", unterschrieben: "unterschrieben", abgeleitet: "zu signieren", eingereicht: "zu prüfen", abgelehnt: "abgelehnt", fehlt: "fehlt" };
+const nachts = (s) => { const v = minuten(s.von), b = minuten(s.bis); return v != null && (v >= 18 * 60 || (b != null && b < v)); };
 /** La pièce où une Schicht se tient (_raeume.js) : là où son travail s'arrête. */
 export const schichtRaum = (K, s, B) => raumNach(B, { tot: s.storniert || s.ausfall, vorbei: s.vorbei, heute: s.datum === K.heute });
 /** La pièce d'une personne qui a des Schichten : son arrêt (le lit ne l'arrête pas), sinon l'état de ses jours. */
@@ -301,7 +306,10 @@ export function schichtObjekt(K, s, { stufe = null, name = null } = {}) {
   const links = [];
   if (s.bauId) links.push(`baustelle:${s.bauId}`);
   for (const p of s.personen) if (p.maId && K.sieht(p.maId)) links.push(`mitarbeiter:${p.maId}`);
-  return { id: s.id, art: "schicht", name: name || `${s.baustelle}, ${datum(s.datum)}${s.von ? `, ${s.von}${s.bis ? `–${s.bis}` : ""}` : ""}${s.spur ? `, ${s.spur}` : ""}`, stufe: stufe || schichtRaum(K, s, u.bedingungen), ...u, links };
+  const zeit = `${s.von || "Uhrzeit fehlt"}${s.bis ? `–${s.bis}` : ""}`, tot = s.storniert || s.ausfall;
+  const leer = s.sollFehlt.reduce((n, f) => n + f.fehlt, 0) || (s.personen.length ? 0 : 1);
+  return { id: s.id, art: "schicht", name: name || s.baustelle, stufe: stufe || schichtRaum(K, s, u.bedingungen), ...u, links, unter: `${datum(s.datum)}, ${zeit}${s.spur ? `, ${s.spur}` : ""}`, kurz: `${tagKurz(s)} · ${tot ? (s.storniert ? "storniert" : "Ausfall") : kurzVon(u.bedingungen, u.zustand, { vorbei: s.vorbei, sonst: s.von || "Zeit fehlt" })}`,
+    bild: { nacht: nachts(s), steht: tot, leute: [...s.personen.map((p) => (p.abwesend || p.doppelt || p.bestaetigt === "abgelehnt" ? "weg" : p.bestaetigt === "bestaetigt" ? "da" : "offen")), ...Array.from({ length: Math.min(4, leer) }, () => "leer")] }, weg: wegVon(u.bedingungen, { tot }) };
 }
 
 export const RANG = Object.freeze({ blockiert: 0, offen: 1, ohne: 2, ok: 3 });
@@ -313,7 +321,8 @@ export const TAG_STUFEN = (g) => TAGE.map((t, d) => ({ id: `tag-${d}`, name: g ?
 /** La sortie du contrat ; `leer` = la phrase d'un lieu sans objet. */
 export const modellBauen = ({ frage, achse = null, objekte = [], nichtGelesen = [], plan = null, alt = null, nur = null, ...rest }) => {
   const M = { frage, achse, objekte, nichtGelesen: [...new Set(nichtGelesen.map((n) => n.name))], ...rest };
-  return plan ? gebaeude(M, { plan, alt, nur, fehlt: new Set(nichtGelesen.map((n) => n.id)), wort: quelleName }) : M;
+  if (!plan) return M;
+  return gebaeude(M, { plan, alt, nur, fehlt: new Set(nichtGelesen.map((n) => n.id)), wort: quelleName });
 };   // des mots simples (contrat)
 /** L'intérieur d'aujourd'hui (lesen/innen/<domaine>.js) : `alt` de l'hôte, sinon le même lecteur pur sur les mêmes sources. */
 export const heutiges = (lesen, opt) => { if (opt.alt !== undefined) return opt.alt; if (istObj(opt.gelesen) && istObj(opt.gelesen.alt)) return opt.gelesen.alt; try { return lesen(istObj(opt.gelesen) ? opt.gelesen : {}, { profil: opt.profil, heute: opt.heute, kw: opt.kw, rechte: opt.rechte, selbst: opt.selbst, ziel: opt.ziel, ma: txt(opt.ma) || txt(opt.ziel) || null }); } catch { return null; } };
@@ -347,7 +356,7 @@ export function personUrteil(K, x, { bett = undefined } = {}) {
   dazu("eingeteilt", `Eingeteilt: ${zahlWort(n, "Schicht", "Schichten")}`, n ? "ok" : "ohne");
   if (n) {
     const weg = E.filter(([, p]) => p.abwesend === true), wegNoch = weg.filter(([s]) => !s.vorbei), unklar = E.some(([, p]) => p.abwesend === null);
-    dazu("anwesend", weg.length ? `Verfügbar: abwesend am ${tage(weg)}` : unklar ? `Verfügbar: ${NG}` : "Verfügbar: an allen Tagen", wegNoch.length ? "blockiert" : weg.length ? "offen" : unklar ? "ohne" : "ok");
+    dazu("anwesend", weg.length ? `Abwesend am ${tage(weg)}` : unklar ? `Verfügbar: ${NG}` : "Verfügbar: an allen Tagen", wegNoch.length ? "blockiert" : weg.length ? "offen" : unklar ? "ohne" : "ok");
     const ja = E.filter(([, p]) => p.bestaetigt === "bestaetigt").length, nein = E.filter(([, p]) => p.bestaetigt === "abgelehnt"), leer = E.filter(([, p]) => p.bestaetigt == null).length;
     dazu("bestaetigt", nein.length ? `Bestätigt: abgelehnt am ${tage(nein)}` : leer === n ? `Bestätigt: ${NG}` : `Bestätigt: ${ja} von ${n}`,
       nein.some(([s]) => !s.vorbei) ? "blockiert" : nein.length || ja + leer < n ? "offen" : leer ? "ohne" : "ok");
@@ -393,9 +402,11 @@ export function lnObjekt(K, s, stufe) {
     { id: "gearbeitet", name: K.durchfuehrung ? `Gearbeitet: ${s.personen.filter((p) => p.durch === "durchgefuehrt").length} von ${s.personen.length} festgestellt` : `Gearbeitet: ${NG}`, zustand: !K.durchfuehrung ? "ohne" : s.personen.every((p) => p.durch !== "offen") ? "ok" : "offen" },
     { id: "bestaetigt", name: !K.bestaetigungen ? `Schicht bestätigt: ${NG}` : unbest ? `Schicht bestätigt: ${unbest} noch offen` : "Schicht bestätigt: ja", zustand: !K.bestaetigungen ? "ohne" : unbest ? "offen" : "ok" },
     { id: "eingereicht", name: `Eingereicht: ${!st ? NG : st === "fehlt" ? "nein" : st === "abgeleitet" ? "aus dem Plan erstellt" : s.ln.gedeckt ? "ja, mit einem Nachweis für mehrere Tage" : `ja${s.ln.am ? `, am ${datum(s.ln.am)}` : ""}`}`, zustand: !st ? "ohne" : st === "fehlt" ? "offen" : "ok" },
-    { id: "geprueft", name: `Geprüft: ${!st ? NG : zustand === "ok" ? LN_TEXT[st] : st === "abgelehnt" ? "abgelehnt" : "noch nicht"}`, zustand: !st ? "ohne" : zustand === "ok" ? "ok" : st === "abgelehnt" ? "blockiert" : "offen" },
+    ...(st && st !== "fehlt" ? [{ id: "zugeordnet", name: `Zugeordnet: Schicht vom ${datum(s.datum)}`, zustand: "ok" }] : []),
+    { id: "geprueft", name: `Geprüft: ${!st ? NG : zustand === "ok" ? "ja" : st === "abgelehnt" ? "abgelehnt" : "noch nicht"}`, zustand: !st ? "ohne" : zustand === "ok" ? "ok" : st === "abgelehnt" ? "blockiert" : "offen" },
+    ...(zustand === "ok" ? [{ id: "angenommen", name: `Angenommen: ${LN_TEXT[st]}`, zustand: "ok" }] : []),
   ];
-  return { id: `ln:${s.montag}:${s.bi}-${s.d}`, art: "beleg", name: `Leistungsnachweis ${s.baustelle}, ${datum(s.datum)}`, stufe, zustand,
+  return { id: `ln:${s.montag}:${s.bi}-${s.d}`, art: "beleg", name: `Nachweis ${datum(s.datum)}`, titel: `Leistungsnachweis ${s.baustelle}, ${datum(s.datum)}`, kurz: `${s.baustelle} · ${warte ? (s.vorbei || s.storniert || s.ausfall ? "nicht nötig" : "kommt noch") : !st ? NG : LN_KURZ[st]}`, stufe, zustand,
     grund: warte ? (s.storniert || s.ausfall ? "Nicht nötig: die Schicht fand nicht statt." : !s.personen.length ? (s.vorbei ? "Nicht nötig: niemand war eingeteilt." : "Noch niemand eingeteilt.") : "Erst nach der Schicht fällig.") : !st ? `Leistungsnachweis: ${NG}.` : st === "abgelehnt" ? (s.ln.motiv ? `Abgelehnt: ${s.ln.motiv}` : "Abgelehnt, ohne Begründung.") : zustand === "ok" ? null : `Leistungsnachweis ${LN_TEXT[st]}.`,
     verantwortlich: zustand === "ok" || warte ? null : wer, frist: null, stunden: stunden || null, links: nurEchte([s.id, s.bauId && `baustelle:${s.bauId}`]), bedingungen: warte ? [{ id: "faellig", name: s.vorbei || s.storniert || s.ausfall ? "Kein Nachweis nötig" : `Fällig nach dem ${datum(s.datum)}`, zustand: "ohne" }] : B, gesten,
     fuenf: { geplant: `Ein Nachweis für ${stunden != null ? std(stunden) : "die Schicht"} am ${datum(s.datum)}${wer && st !== "eingereicht" ? `, von: ${wer}` : ""}.`,

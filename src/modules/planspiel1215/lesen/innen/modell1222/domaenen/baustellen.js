@@ -49,12 +49,12 @@ export function modell(opt = {}) {
   const S = K.g ? schichtenLesen(K) : null;
   const nichtGelesen = nichtGelesenVon(K.q, QUELLEN);
   if (!K.g) nichtGelesen.push({ id: "kw", name: "Kalenderwoche" });
-  if (!S) return modellBauen({ frage: FRAGE, ...bau, nichtGelesen, leer: `Wochenplan: ${NG}.` });
+  if (!S) return modellBauen({ frage: FRAGE, ...bau, kw: K.g ? K.g.kw : null, nichtGelesen, leer: `Wochenplan: ${NG}.` });
   const je = new Map();
   for (const s of S) { const k = s.bauId || `n:${s.baustelle.toLowerCase()}`; if (!je.has(k)) je.set(k, [s.baustelle, s.bauId, []]); je.get(k)[2].push(s); }
   const objekte = [...je.values()].map(([n, id, l]) => baustelleObjekt(K, n, id, l)).sort(nachDringlichkeit);
   const nein = objekte.filter((o) => o.zustand === "blockiert"), offen = objekte.filter((o) => o.zustand === "offen").length;
-  return modellBauen({ frage: FRAGE, ...bau, objekte, nichtGelesen,
+  return modellBauen({ frage: FRAGE, ...bau, kw: K.g ? K.g.kw : null, objekte, nichtGelesen,
     antwort: !objekte.length ? null : nein.length ? `${nein.slice(0, 3).map((o) => o.name).join(", ")}${nein.length > 3 ? ` und ${nein.length - 3} weitere` : ""}.` : offen ? `Keine ist blockiert, ${offen} ${offen === 1 ? "hat" : "haben"} noch offene Punkte.` : objekte.some((o) => o.zustand === "ohne") ? "Nicht sicher: es fehlt eine Lesung." : "Keine: alle stehen.",
     leer: objekte.length ? null : `In der ${K.kwText} hat keine Baustelle eine Schicht.` });
 }

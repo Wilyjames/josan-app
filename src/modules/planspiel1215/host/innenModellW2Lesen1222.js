@@ -10,13 +10,9 @@
 //  LECTURE SEULE : aucune écriture, aucune minuterie. Le besoin en matériel vient des semaines que l'hôte a déjà.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
+import { innenModellAn } from "../../../lib/planspielInnenModell1222.js";
 import { darfInnen } from "../lesen/innen/_innen.js";
 import { materialAusWeeks } from "./innenBauMaterial1220.js";
-
-export const INNEN_MODELL_SCHALTER = "planspiel:innen_modell_1222";
-export function innenModellAn(an = schalterAn) {
-  try { return an(INNEN_MODELL_SCHALTER) === true; } catch { return false; }
-}
 
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 const nur = (felder) => (o) => Object.fromEntries(felder.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
