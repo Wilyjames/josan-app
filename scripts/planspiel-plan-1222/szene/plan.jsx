@@ -26,6 +26,10 @@ schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 import { probeStand } from "/src/modules/planspiel1215/host/plan1222/stunde/_probe.js";
 const PROFIL = q.get("p") || "chefin", LEITUNG = PROFIL === "chefin" || PROFIL === "master";
 window.PL_APP = { profil: PROFIL, leitung: LEITUNG, ...(q.get("stand") === "leer" ? {} : { planStand: { ...probeStand(), zwilling: { selbst: 4, vorschlaege: 7, text: "Aktionen in den letzten 7 Tagen" } } }) };
+// ?teile=1 : un morceau d'essai dans chaque place (fiche, bas de page, Schicht)
+if (q.get("teile") === "1") window.PL_APP.planTeile = [{ id: "probe", modell: () => ({ linien: [{ von: "prof.lnb", nach: "g5", text: "Probe" }] }), plaetze: {
+  fiche: ({ k }) => <p data-probe="fiche">Punkt {k.wahl}</p>, unter_kette: ({ k }) => <button type="button" data-probe="schicht" onClick={() => k.zoomen("schicht", "s03")}>Schicht · {k.stand && k.stand.kw}</button>,
+  schicht: ({ k }) => <p data-probe="offen">{k.zoom.id}</p>, unten: () => <p>Tagebuch</p> } }];
 appTorSetzen({ meineProfile: () => [PROFIL], hatRecht: (name) => name === "sonder.vollzugriff" && LEITUNG });
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 const Gestern = () => <section className="tb-modul tb-mz" data-anker="mein-zwilling"><h2>Mein digitaler Zwilling</h2><p className="tb-hinweis">Was heute über deine Funktionen bei dir liegt.</p></section>;
