@@ -241,8 +241,8 @@ export function einsatzModell(q0 = {}, { profil = null, heute: h0 = null, kw = n
 
   // ---------- maillons et conditions de chaque Schicht ----------
   for (const s of schichten) {
-    s.zustand = s.storniert ? "storniert" : s.befunde.some((f) => f.schwere === "blockiert") ? "blockiert" : s.befunde.length ? "offen" : s.leute.length ? "bereit" : "offen";
-    s.zustandText = s.storniert ? (/ausfall/i.test(s.status) ? "Ausfall" : "storniert") : s.zustand === "blockiert" || s.zustand === "offen" ? (s.befunde.find((f) => f.schwere === "blockiert") || s.befunde[0]).titel : s.vergangen ? "erledigt" : "bereit";
+    s.zustand = s.storniert ? "storniert" : s.befunde.some((f) => f.schwere === "blockiert") ? "blockiert" : s.befunde.length ? "offen" : !s.leute.length ? "offen" : s.vergangen && s.ln === NG ? "ng" : "bereit";   // AU-4.2a : Nachweise nicht gelesen → weder « erledigt » noch grün
+    s.zustandText = s.storniert ? (/ausfall/i.test(s.status) ? "Ausfall" : "storniert") : s.zustand === "blockiert" || s.zustand === "offen" ? (s.befunde.find((f) => f.schwere === "blockiert") || s.befunde[0]).titel : s.zustand === "ng" ? `Leistungsnachweis: ${NG}` : s.vergangen ? "erledigt" : "bereit";
     s.kette = ketteVon(s); s.bedingungen = bedingungenVon(s);
   }
   // « Freigegeben » : la règle de la Kette der Stunde (freigabeStufe) : après le Nachweis, le statut seul ; « Bilanz » : l'heure appelée au contrat

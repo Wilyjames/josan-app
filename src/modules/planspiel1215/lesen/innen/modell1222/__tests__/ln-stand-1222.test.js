@@ -20,4 +20,11 @@ describe("lnStand", () => {
     for (const st of LN_AKZEPTIERT_ST) expect(await M(st, "hochgeladen")).toBe(soll);
     expect(await M("angefordert", "eingereicht")).not.toBe(soll);   // la scène distingue bien les états
   });
+  it("AU-4.2a : registre des LN illisible → aucune Schicht passée « erledigt » ni verte ; lu, elles le restent", async () => {
+    const vorbei = async (lnState) => { const q = S.basis(); q.lnState = lnState(q.lnState); return (await S.modell({ basisWert: q })).schichten.filter((s) => s.vergangen && s.leute.length && !s.storniert && !s.befunde.length); };
+    const alle = (st) => (alt) => ({ ...alt, ...Object.fromEntries(Array.from({ length: 7 }, (_, b) => Array.from({ length: 7 }, (_x, t) => [`KW51|${b}|${t}`, { st }])).flat()) });
+    const gut = await vorbei(alle("geprueft")), ng = await vorbei(() => null);
+    expect(gut.length).toBeGreaterThan(0); expect(gut.every((s) => s.zustand === "bereit" && s.zustandText === "erledigt")).toBe(true);
+    expect(ng.length).toBeGreaterThan(0); expect(ng.every((s) => s.zustand === "ng" && s.zustandText === "Leistungsnachweis: nicht gelesen")).toBe(true);
+  });
 });
