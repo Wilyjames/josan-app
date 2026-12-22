@@ -8,7 +8,8 @@
 //  DONNÉES INVENTÉES, aucun nom.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import GEN from "../pupitre.gen.json";
+import { pupitreGen as d1Pupitre } from "../katalogD1Schalter1222.js";
+const GEN = d1Pupitre();   // fix:planspiel_katalog_d1_1222 (C2-ROUGES p14) : le Steuerpult que la ville lit — clé absente = celui de la prod, à l'octet
 import { lesenPupitre, pupitreLesen, schluesselAus, auftraegeJeAblauf, maximumPlan, reglerDeckel, DOMAENEN, laeuftText, schrittAus } from "../pupitre.js";
 
 const AN = (extra = {}) => ({ "concept:vernetzung_1217": "an", "vernetzung:ausfuehrer_1217": "an", "vernetzung:ereignis_1217": "an", "vernetzung:kette_1217": "an",

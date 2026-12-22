@@ -187,9 +187,15 @@ describe("⑤ la migration écrite (texte ; PGlite : banc -pglite, NON PROUVÉ s
     expect(korpus(INV)).toBe(korpus(ALT));
     for (const s of ["drop trigger if exists zwilling_fakt_vier_daten_1220", "drop column if exists wirkung_am", "drop column if exists gemeldet_am"]) expect(INV).toContain(s);
   });
-  it("aucun fichier du lot dans supabase/", () => {
-    const mig = fs.readdirSync(path.join(process.cwd(), "supabase/migrations"));
-    expect(mig.some((f) => /vier_daten/.test(f))).toBe(false);
+  // 22.12.2026 (C2-NICHT-GELESEN P6b, ordre COORD2 06:38Z) : prouvée sous PGlite (src/__tests__/c2-nicht-gelesen-p6b-1221), la migration est
+  // entrée dans supabase/. La garde « aucun fichier » devient plus stricte : UN seul fichier, le SQL écrit ici, à « or replace » près.
+  it("supabase/ : un seul fichier du lot, identique au SQL écrit (et son inverse)", () => {
+    const S = (d) => path.join(process.cwd(), "supabase", d);
+    const lire = (d, f) => fs.readFileSync(path.join(S(d), f), "utf8");
+    const nur = (sql) => ohneKommentar(sql).split("\n").map((l) => l.replace(/\s+--.*$/, "").trim()).filter(Boolean).join("\n").replace("create or replace trigger", "create trigger");
+    expect(fs.readdirSync(S("migrations")).filter((f) => /zwilling.*vier_daten|\d_vier_daten/.test(f))).toEqual(["20261222130100_vier_daten_basis_1220.sql"]);
+    expect(nur(lire("migrations", "20261222130100_vier_daten_basis_1220.sql"))).toBe(nur(ALLER));
+    expect(nur(lire("rollback", "20261222130100_vier_daten_basis_1220_inverse.sql"))).toBe(nur(INV));
   });
 });
 

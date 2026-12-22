@@ -24,7 +24,7 @@ const MOEBEL = ["schalter", "schreibtisch", "besprechung", "tafel", "regal", "tr
 const TECHNIK = /undefined|\bnull\b|NaN|\[object|_|\bKat\b|\bKi\b|Verteilung|state:|\bid\b|Spiegel|true|false|\d{4}-\d{2}-\d{2}/;
 
 export function vertrag(m) {
-  expect(Object.keys(m).sort()).toEqual(["achse", "ausgang", "frage", "inhalte", "nichtGelesen", "objekte"]);
+  expect(Object.keys(m).filter((x) => x !== "kw" && x !== "ort").sort()).toEqual(["achse", "ausgang", "frage", "inhalte", "nichtGelesen", "objekte"]);   // `kw` et `ort` : posés par l'hôte (innenModell1222.js)
   expect(m.frage).toMatch(/\?$/);
   expect(m.achse.art).toBe("fluss");
   for (const s of m.achse.stufen) { expect(s.raum.name).toBeTruthy(); expect(MOEBEL).toContain(s.raum.moebel); }

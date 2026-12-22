@@ -73,6 +73,7 @@ const ZEILEN = [
   ["app.baustelleLoeschen", "app.baustellenZeileLoeschen", "Baustelle oder Zeile löschen", FENSTER],
   ["app.baustellenAdressen", "app.baustellenAdresseSetzen", "Baustellen-Adresse pflegen", "Eine Adresse kennt nur ein Mensch"],
   ["app.bestaetigungRuecknahme", "app.waBestaetigungZuruecknehmen", "Bestätigung zurücknehmen", "Eine Bestätigung nimmt nur ein Mensch zurück"],
+  ["app.demoLadenModule", "app.demoLadenModule", "Demo laden — Module säen", FENSTER],   // C2-ROUGES p14 (22.12.2026) : pas trouvé à la relecture intégrale de D1 (488 gestes), plafond 1
   ["app.einsatzplanungEntfernen", "app.einsatzplanungEntfernen", "Gesamte Einsatzplanung entfernen", "Entfernt die ganze Planung: nur von Hand"],
   ["app.erloesZuordnen", "app.rechnungsNrAmKastenSetzen", "Rechnungsnummer am Kasten setzen", GELD],
   ["app.erloesZuordnen", "app.rechnungsVorschlagUebernehmen", "Rechnungsvorschlag übernehmen", GELD],
@@ -234,11 +235,14 @@ const ZEILEN = [
   ["bestaetigung.einsatzleitungNimmtAuf", "bestaetigung.rueckmeldungValidieren", "Rückmeldung validieren", "Eine Antwort per WhatsApp oder Telefon nimmt nur ein Mensch auf"],
   ["bestaetigung.einsatzleitungNimmtAuf", "bestaetigung.rueckmeldungZuruecknehmen", "Rückmeldung zurücknehmen", "Eine Antwort per WhatsApp oder Telefon nimmt nur ein Mensch auf"],
   ["bestaetigung.erinnern", "bestaetigung.alleErinnern", "Unbestätigte erinnern", "Die Erinnerung geht über WhatsApp und die Mitteilungen der Ansicht: nur von Hand"],
+  ["bestaetigung.erinnerungMitteilungenAblegen", "bestaetigung.erinnerungMitteilungenAblegen", "Erinnerungs-Mitteilungen ablegen (Glocke)", SELBST],   // C2-ROUGES p14 (22.12.2026) : pas trouvé à la relecture intégrale de D1 (488 gestes), plafond 1
   ["bestaetigung.maAntwortet", "bestaetigung.schichtBeantworten", "Schicht beantworten", MA],
   ["bestaetigung.planUmbau", "bestaetigung.bloeckeVerschieben", "Bestätigungen dem Umbau folgen lassen", SELBST],
   ["bestaetigung.umbenennen", "bestaetigung.namenUmhaengen", "Bestätigungen beim Umbenennen mitnehmen", SELBST],
   ["bestaetigung.wocheBestaetigen", "bestaetigung.wocheBestaetigen", "Ganze Woche bestätigen", MA],
+  ["bestaetigung.wocheBestaetigen", "bestaetigung.wochenprojektionNachWoche", "Wochen-Projektion nach „Ganze Woche bestätigen“ setzen", SELBST],   // C2-ROUGES p14 (22.12.2026) : pas trouvé à la relecture intégrale de D1 (488 gestes), plafond 1
   ["bestaetigung.wocheZuruecknehmen", "bestaetigung.wocheZuruecknehmen", "Wochenbestätigung zurücknehmen", "Eine Bestätigung nimmt nur ein Mensch zurück"],
+  ["bestaetigung.wochenprojektionSetzen", "bestaetigung.wochenprojektionSetzen", "Wochen-Projektion nach der Antwort setzen oder entfernen", SELBST],   // C2-ROUGES p14 (22.12.2026) : pas trouvé à la relecture intégrale de D1 (488 gestes), plafond 1
   ["durchfuehrung.fahrerAusfallKaskade", "durchfuehrung.fahrerAusfallKaskade", "Fahrer der Fahrgemeinschaft als ausgefallen markieren", SELBST],
   ["durchfuehrung.feststellen", "durchfuehrung.durchgefuehrtFesthalten", "Durchführung festhalten", LOHN],
   ["durchfuehrung.feststellen", "durchfuehrung.feststellungZuruecknehmen", "Feststellung zurücknehmen", LOHN],

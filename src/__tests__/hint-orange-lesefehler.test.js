@@ -5,8 +5,7 @@
 //  (ni styles.js ni la refonte) : le bandeau se rendait comme une note grise pointillée. `.hint.orange` est
 //  l'avertissement de la maison (styles.js l.5241-5242, refonte material.js l.132) : aucune couleur nouvelle.
 //  ROUGE tant que la couche n'est pas posée, VERT une fois posée.
-//  Paie : AbwesenheitenView, UrlaubArbeitHinweis, LohnabzuegeTab (et les dossiers lohn, abwesenheit, zeitbefund)
-//  sont écartés par leur chemin, SANS être lus.
+//  22.12 (C2-GARDES-RETRAIT-4 q13) : la paie est lue comme le reste (elle n'a aucun `hint warn`).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
@@ -25,9 +24,6 @@ const ZEILEN = [
 const nachher = (anker) => `<div className="hint orange" role="alert" data-anker="${anker}">`;
 const vorher = (anker) => `<div className="hint warn" role="alert" data-anker="${anker}">`;
 
-// Paie : écartés par leur chemin, jamais ouverts.
-const PAIE_DATEIEN = ["AbwesenheitenView", "UrlaubArbeitHinweis", "LohnabzuegeTab"];
-const PAIE_ORDNER = ["src/modules/lohn/", "src/modules/abwesenheit/", "src/modules/zeitbefund/"];
 // Hors de cette couche (pas App.jsx) : relevé par le constat, à traiter par une branche à part.
 const AUSSER_SCHICHT = ["src/modules/stammdaten/FicheLueckenHinweis.jsx"];
 
@@ -35,13 +31,15 @@ function quellen(dir, out = []) {
   for (const e of readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
     const rel = `${dir}/${e.name}`;
     if (e.isDirectory()) {
-      if (e.name === "__tests__" || e.name === "node_modules" || PAIE_ORDNER.includes(rel + "/")) continue;
+      if (e.name === "__tests__" || e.name === "node_modules") continue;
       quellen(rel, out);
-    } else if (/\.(jsx?|tsx?|css)$/.test(e.name) && !/\.test\./.test(e.name)
-      && !PAIE_DATEIEN.some((p) => e.name.startsWith(p + ".")) && !AUSSER_SCHICHT.includes(rel)) out.push(rel);
+    } else if (/\.(jsx?|tsx?|css)$/.test(e.name) && !/\.test\./.test(e.name) && !AUSSER_SCHICHT.includes(rel)) out.push(rel);
   }
   return out;
 }
+
+// le code seulement : les commentaires d'historique (« hier : hint warn ») ne sont pas des classes
+const ohneKommentar = (l) => l.replace(/\/\*.*?\*\//g, "").replace(/(^|[^:])\/\/.*$/, "$1");
 
 describe("HINTORANGE · la source", () => {
   it("le doc donne, pour chaque ligne, un extrait « avant » et « après » où seul `hint warn` devient `hint orange`", () => {
@@ -65,11 +63,11 @@ describe("HINTORANGE · la source", () => {
     });
   }
 
-  it("plus aucun `hint warn` dans src/ (hors paie, hors tests, hors FicheLueckenHinweis : autre couche)", () => {
+  it("plus aucun `hint warn` dans src/ (paie comprise, hors tests, hors FicheLueckenHinweis : autre couche)", () => {
     const dateien = quellen("src");
     expect(dateien).toContain("src/legacy/App.jsx");
-    expect(dateien.some((d) => PAIE_DATEIEN.some((p) => d.includes(p)) || PAIE_ORDNER.some((o) => d.startsWith(o)))).toBe(false);
-    const treffer = dateien.flatMap((d) => lies(...d.split("/")).split("\n").map((l, i) => (/\bhint warn\b/.test(l) ? `${d}:${i + 1}` : null)).filter(Boolean));
+    expect(dateien).toContain("src/modules/lohn/components/LohnabzuegeTab.jsx");
+    const treffer = dateien.flatMap((d) => lies(...d.split("/")).split("\n").map((l, i) => (/\bhint warn\b/.test(ohneKommentar(l)) ? `${d}:${i + 1}` : null)).filter(Boolean));
     expect(treffer).toEqual([]);
   });
 
