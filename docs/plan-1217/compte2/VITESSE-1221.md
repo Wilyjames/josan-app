@@ -111,3 +111,26 @@ Pas de correctif app livré dans ce lot : aucun candidat commutable n'a montré 
 | Paquet | Branche | Contenu | Gain mesuré (banc) |
 |---|---|---|---|
 | P1 | `c2/vitesse-p1-1221` | `perf:zwilling_satz_1221` (serveur) + outils de mesure + ce relevé | selbststaendigkeit −84 %, autonomie_einheitlich −67 %, même sortie à l'octet |
+
+## 4. Suite (22.12, ordre COORD2 après h84)
+
+### 4.1 P2 — `fix:autonomie_ohne_deckel_1221` dans le dépôt
+COORD2 a corrigé P1 dans h84 (bf11e21aad) : la clé ohne_deckel est AN en prod depuis le 21.12 (SQL posée à la main) et
+`zwilling_autonomie_grenze` rend alors 4 ou 5 sans plafond ; `zwilling_katalog_satz_1221` suit désormais (v_od). Staging
+(COORD2) : 0 écart sur 1 535 lignes, sorties AN = AUS (md5), selbststaendigkeit 1 611 → 126 ms, einheitlich 548 → 192 ms.
+P2 (`c2/vitesse-p2-1221` @ 41f04aad5d, base h84) : la SQL entre au dépôt, `supabase/migrations/20261221950000_autonomie_ohne_deckel_1221.sql`
++ inverse ; même corps, renommages faits une seule fois (rejouable sur la prod). Banc : 10 cartes dont ohne_deckel AN (AN = AUS à
+l'octet), pose ×2 / inverse ×2. Banc UTC : 614 → 82 ms et 333 → 108 ms ; Berlin : 612 → 82 et 327 → 113.
+
+### 4.2 `netz_eskalation_lesen` — la piste « cache du juge par pas » vérifiée
+Fermeture des dépendances de `netz_reglage_schutz` (`scripts/c2-vitesse/abhaengig.mjs`) : 40 fonctions, 11 tables (app_config,
+netz_echt_alles, netz_motor_einstellungen, netz_schutz_klassen, netz_steuerung_versionen, **profiles, role_permissions,
+rechte_je_konto, zwilling_vertretung_recht**, tagesbericht_ablaeufe, tagesbericht_funktionen), `auth.uid()` et `now()`
+(validité des droits et des Vertretungen). **Un cache du verdict entier par pas n'est pas sûr** : le verdict peut dépendre de
+l'appelant et du jour ; une invalidation oubliée laisserait passer un garde-fou (paie). Non fait.
+Piste sûre trouvée : `netz_echt_alles_lohnwort`, `netz_schutz_wortliste`, `netz_echt_alles_norm` sont **pures** (aucune table, ni
+heure, ni appelant). La partie « mots » du juge (≈ 4 × lohnwort + jusqu'à 4 × wortliste + 3 × norm, ≈ 1,1 ms des 2,2 ms par
+pas au banc) peut être mémorisée par md5(texte du pas) + empreinte du code de ces trois fonctions, sans risque de péremption.
+Gain estimé (non mesuré) ≈ −50 % sur netz_eskalation_lesen une fois la mémoire chaude. Demande de restructurer le juge de
+paie (`netz_reglage_schutz`) : à faire comme lot séparé, prouvé sur les 252 pas et les bancs `netz-reglage-schutz-*-1204`.
+`netz_automatik_heute` est STABLE (ne peut pas écrire une mémoire) et passe par `netz_motor_stufe` : même famille, non traité.
