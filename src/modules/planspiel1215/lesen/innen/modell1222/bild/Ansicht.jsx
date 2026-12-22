@@ -18,7 +18,7 @@ import { Fiche } from "./Fiche.jsx";
 import { BAU_CSS } from "./stil.js";
 import { beiRueckkehr, ortGemerkt, ortMerken, rueckkehrFertig, schirmOeffnen } from "../../../../host/rueckweg1222.js";
 
-const K_MIN = 0.16, K_MAX = 1.8, K_TELEFON = 0.88;   // le téléphone ouvre à une taille lisible (on glisse) ; l'ordinateur ouvre le bâtiment entier
+const K_MIN = 0.16, K_MAX = 1.8, K_TELEFON = 0.88;   // à l'arrivée : le bâtiment entier ; au téléphone, ce qu'on touche s'ouvre à une taille lisible (on glisse)
 const ZEICHEN = { blockiert: "!", offen: "○", ohne: "?", ok: "✓" };
 const std = (h) => `${h.toLocaleString("de-DE")} Std.`;
 
@@ -34,7 +34,7 @@ function raumFiche(r, alle) {
 /** L'entrée ou la sortie : un bouton vers le bâtiment voisin ; son intérieur n'est pas ouvert → son nom seul. */
 const Tor = ({ n, aus = false, style, hin, children }) => (n.ziel ? <button type="button" className="gb-tor" data-aus={aus ? "" : undefined} style={style} onClick={hin(n)}>{children}</button> : <span className="gb-tor" data-aus={aus ? "" : undefined} data-nur="" style={style}>{children}</span>);
 
-export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nacht = true, aktionen = null, standZusatz = null, gestern = null }) {
+export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nacht = true, aktionen = null, standZusatz = null, gestern = null, leiste = true, ficheZusatz = null }) {
   const roh = innen && innen.modell1222, M = useMemo(() => zumZeichnen(roh), [roh]);
   const ort = (M && M.ort) || { schluessel: "", titel: "", von: null, nach: null };
   const merk = M ? ortGemerkt(`${ort.schluessel}|${M.kw || ""}`) : null;
@@ -43,6 +43,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
   const kennt = (id) => !!id && (je.has(id) || raeume.some((r) => r.id === id));
   const [wahl, setWahl] = useState(() => (merk && kennt(merk.id) ? merk.id : !merk && M && kennt(M.start) ? M.start : null));
   const [offen, setOffen] = useState(() => (merk && merk.raum) || null);
+  const [beruehrt, setBeruehrt] = useState(!!merk);   // rien touché encore : le bâtiment entier
   const [k, setK] = useState(null);   // null = à la taille du cadre
   const [weite, setWeite] = useState(0), [hoch, setHoch] = useState(0);
   const huelle = useRef(null), rahmen = useRef(null), fkopf = useRef(null), sprung = useRef(false), zug = useRef(null), finger = useRef(null), striche = useRef(null);
@@ -50,7 +51,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
   const plan = useMemo(() => grundriss(raeume, offen), [raeume, offen]);
   const schmal = weite > 0 && weite < 768;
   const ganz = useMemo(() => (weite ? ganzFaktor(plan, weite, schmal ? Infinity : Math.max(480, 0.92 * window.innerHeight)) : 1), [plan, weite, schmal]);
-  const faktor = k || (!weite ? 1 : schmal ? Math.max(ganz, K_TELEFON) : offen ? Math.max(ganz, 1) : ganz);
+  const faktor = k || (!weite ? 1 : schmal ? (beruehrt && (wahl || offen) ? Math.max(ganz, K_TELEFON) : ganz) : offen ? Math.max(ganz, 1) : ganz);
   // le bâtiment au milieu du cadre : la place qui reste est partagée des deux côtés
   const voll = { b: Math.max(weite, breiteBei(plan, faktor)), h: Math.max(schmal ? hoch : 0, plan.hoehe * faktor + RAND_OBEN + RAND_UNTEN) };
   const rx = Math.max(0, (voll.b - breiteBei(plan, faktor)) / 2), ry = RAND_OBEN + Math.max(0, (voll.h - plan.hoehe * faktor - RAND_OBEN - RAND_UNTEN) / 2);
@@ -101,7 +102,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
   }, []);
   // au début : la première chose arrêtée (sinon l'entrée) ; ensuite, ce qu'on touche
   const anfang = useRef(false);
-  useEffect(() => { if (!weite) return; if (wahl) zeige(wahl, anfang.current || !!merk); else if (!anfang.current) { const b = M && M.objekte.find((o) => o.zustand === "blockiert" && orte.has(o.id)); if (b && voll.b > weite + 1) zeige(b.id, false); } anfang.current = true; }, [wahl, weite, offen]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!weite) return; if (wahl) zeige(wahl, beruehrt); else if (!anfang.current) { const b = M && M.objekte.find((o) => o.zustand === "blockiert" && orte.has(o.id)); if (b && voll.b > weite + 1) zeige(b.id, false); } anfang.current = true; }, [wahl, weite, offen]);   // eslint-disable-line react-hooks/exhaustive-deps
   // à l'ouverture, le haut du bâtiment (Zurück, titre, Einstellen) est à l'écran, même si la ville avait défilé
   useEffect(() => { const h = huelle.current && huelle.current.closest ? huelle.current.closest(".pli") : null; if (!merk && h && h.scrollIntoView) { const o = h.getBoundingClientRect().top; if (o < 64 || o > window.innerHeight / 2) h.scrollIntoView({ block: "start" }); } }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (sprung.current && fkopf.current) { sprung.current = false; fkopf.current.focus({ preventScroll: true }); } }, [wahl]);
@@ -126,24 +127,25 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
     const h = huelle.current, brett = h && h.querySelector(".gb-plan"); if (!brett || !weite) return;
     const B = brett.getBoundingClientRect(), kasten = (e) => { const b = e.getBoundingClientRect(); return { l: b.left - B.left, r: b.right - B.left, o: b.top - B.top, u: b.bottom - B.top }; };
     const ort2 = (x, y, z = 0) => { const [a, b] = plan.pt(x, y, z); return [a * faktor + rx, b * faktor + ry]; };
-    const fest = [...h.querySelectorAll(".gb-raum,.gb-tor")].map(kasten), liste = [];
+    for (const e of h.querySelectorAll(".gb-tor")) { e.style.marginLeft = ""; const b = kasten(e); e.style.marginLeft = b.l < 4 ? `${(4 - b.l).toFixed(1)}px` : b.r > voll.b - 4 ? `${(voll.b - 4 - b.r).toFixed(1)}px` : ""; }   // les deux portes restent dans le cadre
+    const namen = [...h.querySelectorAll(".gb-raum,.gb-tor")].map(kasten), fest = [...namen], liste = [];   // bâtiment tout petit : un signe replié ne couvre jamais une porte ni un numéro (l'objet dessous reste à toucher)
     for (const r of plan.raeume) {
       fest.push(...raumKaesten(r, ort2, faktor));
       for (const s of [...r.sichtbar, ...(r.gruppe ? [r.gruppe] : [])]) fest.push(dingKasten(...ort2(s.x, s.y), faktor, s.o ? s.o.id : `gruppe:${r.id}`));
     }
-    const alle = [...h.querySelectorAll(".gb-schild")]; alle.forEach((e) => { e.removeAttribute("data-eng"); e.style.transform = ""; });
+    const alle = [...h.querySelectorAll(".gb-schild")]; alle.forEach((e) => { e.removeAttribute("data-eng"); e.style.transform = ""; e.style.visibility = ""; });
     const wo = new Map(); for (const r of plan.raeume) { for (const s of r.sichtbar) wo.set(s.o.id, { ...s, rang: s.o.id === wahl ? -1 : ["blockiert", "offen"].indexOf(s.o.zustand) < 0 ? 3 : s.o.zustand === "blockiert" ? 0 : 1 }); if (r.gruppe) wo.set(`gruppe:${r.id}`, { ...r.gruppe, rang: 2 }); }
     for (const e of alle) { const s = wo.get(e.getAttribute("data-oid")); if (!s) continue; const [x, y] = ort2(s.x, s.y); if (e.hasAttribute("data-kurz")) { const b = kasten(e); fest.push(b); } else liste.push({ e, id: e.getAttribute("data-oid"), x, y, b: e.offsetWidth, h: e.offsetHeight, rang: s.rang }); }
     const platz = schilderSetzen(liste, fest, voll, faktor, faktor < 0.5 ? 260 : 170), d = [];
-    for (const s of liste) { const p = platz.get(s.id); if (!p) { s.e.setAttribute("data-eng", ""); continue; } s.e.style.transform = `translate(${(p.l - s.x).toFixed(1)}px,${(p.o - s.y).toFixed(1)}px)`; if (p.strich && (!wahl || V.ids.has(s.id))) d.push(`M${p.strich.map((q) => q.map((n) => n.toFixed(1)).join(" ")).join("L")}`); }
+    for (const s of liste) { const p = platz.get(s.id); if (!p) { s.e.setAttribute("data-eng", ""); if (faktor < 0.5) { const b = kasten(s.e); if (namen.some((x) => b.l < x.r && b.r > x.l && b.o < x.u && b.u > x.o)) s.e.style.visibility = "hidden"; } continue; } s.e.style.transform = `translate(${(p.l - s.x).toFixed(1)}px,${(p.o - s.y).toFixed(1)}px)`; if (p.strich && (!wahl || V.ids.has(s.id))) d.push(`M${p.strich.map((q) => q.map((n) => n.toFixed(1)).join(" ")).join("L")}`); }
     if (striche.current) striche.current.setAttribute("d", d.join(""));
   };
   useLayoutEffect(() => { if (M) setzen(); });
   useEffect(() => { let da = true; if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (da && huelle.current) setHoch((x) => x + 0.01); }); return () => { da = false; }; }, []);
 
   if (!M) return null;
-  const raumOeffnen = (id) => { setOffen(id); sprung.current = false; setWahl(id); };
-  const waehle = (id) => { const o = orte.get(id); if (o && o.id.startsWith("gruppe:")) setOffen(je.get(id).stufe); sprung.current = true; setWahl(id); };
+  const raumOeffnen = (id) => { setBeruehrt(true); setOffen(id); sprung.current = false; setWahl(id); };
+  const waehle = (id) => { const o = orte.get(id); if (o && o.id.startsWith("gruppe:")) setOffen(je.get(id).stufe); setBeruehrt(true); sprung.current = true; setWahl(id); };
   const schliessen = () => { const alt = wahl; setWahl(null); const p = orte.get(alt), e = finde(p ? p.id : alt); if (e) e.focus({ preventScroll: true }); };
   const vorher = () => ortMerken({ kw: schluessel, id: wahl, raum: offen });
   const zoom = (f) => { const R = rahmen.current, neu = Math.min(K_MAX, Math.max(K_MIN, f)); const mx = R ? (R.scrollLeft + R.clientWidth / 2 - rx) / faktor : 0, my = R ? (R.scrollTop + R.clientHeight / 2 - ry) / faktor : 0; setK(neu); if (R) requestAnimationFrame(() => { R.scrollLeft = mx * neu - R.clientWidth / 2; R.scrollTop = my * neu + RAND_OBEN - R.clientHeight / 2; }); };
@@ -178,7 +180,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
     <section className="pi-innen" data-thema={thema === "dunkel" || thema === "hell" ? thema : undefined} data-nacht={nacht ? "" : undefined} aria-label={`Innen: ${ort.titel}`} data-einsatzmodell="">
       <style>{innenCss()}{BAU_CSS}</style>
       <div className="pi-rahmen">
-        <Leiste pfad={fil} titel={ort.titel} onZiel={onZiel} onZurueck={onZurueck} aktionen={aktionen} kw={M.kw} />
+        {leiste && <Leiste pfad={fil} titel={ort.titel} onZiel={onZiel} onZurueck={onZurueck} aktionen={aktionen} kw={M.kw} />}
         <div className="el" ref={huelle} data-wahl={wahl ? "" : undefined} data-klein={faktor < 0.8 ? "" : undefined} data-winzig={faktor < 0.5 ? "" : undefined} data-schmal={schmal ? "" : undefined} onKeyDown={taste}>
           <header className="el-kopf"><div><p>{M.frage}</p><h2>{satz}</h2>{mehr && <p>{mehr}</p>}</div>
             <div className="gb-werkzeug">
@@ -193,7 +195,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
                   <svg className="gb-striche" width={voll.b} height={voll.h} aria-hidden="true"><path ref={striche} /></svg>
                   {ort.von && <Tor n={ort.von} style={setz(0, PFAD_Y, WAND)} hin={hin}><small>Eingang, kommt aus</small>{ort.von.titel}</Tor>}
                   {plan.raeume.map((r) => <div key={r.id} role="group" aria-label={`Raum ${r.nr}: ${r.name}`} style={{ display: "contents" }}>
-                    <button type="button" className="gb-raum" style={setz(r.x0 + 0.15, 0, WAND)} data-z={r.zu ? "blockiert" : undefined} {...oid(r.id)} onClick={() => (wahl === r.id ? schliessen() : waehle(r.id))}><i>{r.nr}</i><b>{r.name}</b><span>{zeileText(r)}</span></button>
+                    <button type="button" className="gb-raum" data-hoch={raeume.length > 8 && r.nr % 2 === 0 ? "" : undefined} style={setz(r.x0 + 0.15, 0, WAND)} data-z={r.zu ? "blockiert" : undefined} {...oid(r.id)} onClick={() => (wahl === r.id ? schliessen() : waehle(r.id))}><i>{r.nr}</i><b>{r.name}</b><span>{zeileText(r)}</span></button>
                     {[...r.sichtbar].sort((a, b) => a.x - b.x).map(({ o, x, y }) => <button key={o.id} type="button" className="gb-schild" style={setz(x, y)} data-z={o.zustand} data-kurz={zeigtVoll(o) ? undefined : ""} {...oid(o.id)} onClick={() => (wahl === o.id ? schliessen() : waehle(o.id))}>
                       <b>{o.schild || o.name}</b><span><i aria-hidden="true">{ZEICHEN[o.zustand]}</i>{o.kurz || o.grund || ZUSTAND_WORT[o.zustand]}</span><em className="el-sr">{`${ARTEN[o.art][0]}, ${ZUSTAND_WORT[o.zustand]}`}</em></button>)}
                     {r.gruppe && <button type="button" className="gb-schild gb-gruppe" style={setz(r.gruppe.x, r.gruppe.y)} {...oid(`gruppe:${r.id}`)} onClick={() => (offen === r.id ? waehle(r.id) : raumOeffnen(r.id))}><b>{`+ ${r.gruppe.objekte.length} weitere`}</b><span>{offen === r.id ? "alle in der Liste" : "Raum ganz öffnen"}</span></button>}
@@ -201,8 +203,9 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
                   {ort.nach && <Tor n={ort.nach} aus style={setz(plan.X + 2.7, PFAD_Y, 0)} hin={hin}><small>Ausgang, weiter zu</small>{ort.nach.titel}</Tor>}
                 </div>
               </div>
-              {F && <Fiche F={F} kw={M.kw} je={je} wahlRaum={F.raum && raeume.find((r) => r.id === F.id).objekte.length > 4 ? { offen: offen === F.id, um: () => setOffen(offen === F.id ? null : F.id) } : null} onWahl={waehle} onZiel={onZiel} zu={schliessen} vorher={vorher} oeffnen={schirmOeffnen} kopfRef={fkopf} />}
+              {F && <Fiche F={F} kw={M.kw} je={je} wahlRaum={F.raum && raeume.find((r) => r.id === F.id).objekte.length > 4 ? { offen: offen === F.id, um: () => setOffen(offen === F.id ? null : F.id) } : null} onWahl={waehle} onZiel={onZiel} zu={schliessen} vorher={vorher} oeffnen={schirmOeffnen} kopfRef={fkopf} zusatz={typeof ficheZusatz === "function" ? ficheZusatz(F) : null} />}
             </div>}
+          {!M.verweigert && raeume.length > 0 && faktor < 0.5 && <div className="gb-namen" role="group" aria-label="Räume">{raeume.map((r) => <button key={r.id} type="button" data-z={r.zu ? "blockiert" : undefined} aria-pressed={wahl === r.id} onClick={() => waehle(r.id)}><i aria-hidden="true">{r.nr}</i>{r.name}</button>)}</div>}
           <div className="el-fuss">
             {M.kette && <ol className="el-sr" aria-label="Weg der Stunde in dieser Woche">{M.kette.map((g) => <li key={g.name}>{`${g.name}: ${g.text}`}</li>)}</ol>}
             {(M.hinweise || []).map((h) => <p key={h}>{h}</p>)}

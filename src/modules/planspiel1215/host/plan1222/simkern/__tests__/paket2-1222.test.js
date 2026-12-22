@@ -99,7 +99,7 @@ describe("④ l'entreprise entière en un calcul", () => {
   const offen = (name, tag) => kasten(name, [[tag, "06:00-14:00"]], [["SIPO", null], ["SAKRA", "p6"]]);
   it("tout est tenu : « ja », aucune Baustelle ouverte", () => {
     const f = firmaRechnen(E());
-    expect([f.antwort, f.satz, f.plan, f.engpaesse, f.doppelt]).toEqual(["ja", "Die Woche geht auf: 60 Std. sind besetzt.", null, [], []]);
+    expect([f.antwort, f.satz, f.plan, f.engpaesse, f.doppelt]).toEqual(["ja", "Die Woche geht ab jetzt auf: 60 Std. sind besetzt.", null, [], []]);
     expect(f.baustellen.map((b) => [b.baustelle, b.minuten, b.zustand])).toEqual([["Nord", 1800, "gut"], ["Süd", 900, "gut"], ["West", 900, "gut"]]);
   });
   it("une place vide vendredi : « ja_mit_plan » ; le plan est rejoué par le même juge", () => {
@@ -172,5 +172,16 @@ describe("⑥ un réglage ne « gagne » jamais d'heures par lui-même", () => {
   it("Frist plus courte : « früher bemerkt »", async () => {
     const r = await reglerRechnen(regler, 2, { wirkung: async () => ({ berechenbar: true, satz: "S", stunden: { differenz: 8, sinn: "frueher_bemerkt", art: "gemessen" } }) });
     expect(r.hinweisStunden.text).toBe("8 Std. früher bemerkt");
+  });
+});
+
+describe("⑦ un permis non saisi n'est pas un permis périmé", () => {
+  const mit = (fuehrerscheine) => rechnen({ stand: voll({ fuehrerscheine }), heute: MO }, []);
+  const sued = (r) => r.woche.find((s) => s.schichtId === SUED);
+  const schein = { nummer: "N", klassen: ["B"], gueltigBis: "2030-01-01" }, alt = { ...schein, gueltigBis: "2020-01-01" };
+  it("aucune fiche, ou une fiche sans numéro : la Schicht tient, à confirmer ; tous périmés : elle tombe", () => {
+    for (const f of [{}, null, { p3: { klassen: ["B"] } }]) expect([sued(mit(f)).minutenOffen, sued(mit(f)).zustand]).toEqual([0, "zu_bestaetigen"]);
+    expect(sued(mit({ p3: schein })).minutenOffen).toBe(0);
+    expect(sued(mit({ p3: alt, p4: alt })).minutenOffen).toBe(900);
   });
 });

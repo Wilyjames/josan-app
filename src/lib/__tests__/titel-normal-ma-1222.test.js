@@ -15,6 +15,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { schalterLeserSetzen } from "../schalterKarte.js";
 import { tt, ttSatz } from "../../i18n.js";
+import { ohneReiterEmoji } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";
 import { TITEL_V2, TITEL_NORMAL, TITEL_V2_MA, TITEL_NORMAL_MA, normalTitel, titelMaCss, _titelNormalZuruecksetzen, _titelNormalMaZuruecksetzen } from "../titelV2_1222.js";
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../..");
@@ -71,11 +72,25 @@ describe("② AN", () => {
 });
 
 describe("③ les hôtes contre h90", () => {
+  // 22.12 (h93) : d'autres lots ont complété ces hôtes depuis h90. LISTE FERMÉE de leurs compléments, chacun présent EXACTEMENT le nombre de
+  // fois dit (sinon la garde tombe) ; une fois retirés, le fichier est celui de h90 plus les seules lignes de ce lot.
+  //  · css:v2_ma_karten_1222 (e6142b04ce9) dans MaKopfTor.jsx ; fix:datum_jjjj_1222 (65889f6fc74) dans DatencenterView.jsx ;
+  //  · css:v2_reiter_ohne_emoji_1222 (95832b2c3b4) dans App.jsx, par sa propre liste fermée (ohneReiterEmoji lève sur un inconnu).
+  const FREMD = {
+    "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1]],
+    "src/modules/datencenter/components/DatencenterView.jsx": [["heuteIso, jahrStelle }", "heuteIso }", 1], ["year: jahrStelle()", 'year: "2-digit"', 2]],
+  };
+  const ohneFremd = (p) => {
+    let t = ohneReiterEmoji(readFileSync(join(WURZEL, p), "utf8"), p);
+    for (const [neu, alt, n] of FREMD[p] || []) { expect(t.split(neu).length - 1, `${p} : ${neu}`).toBe(n); t = t.split(neu).join(alt); }
+    return t;
+  };
   const zwei = (p, muster) => {
     if (!hatBasis()) return;
-    const [plus, moins] = git("diff", "--numstat", BASIS, "--", p).trim().split(/\s+/).map(Number);
-    expect([plus, moins], p).toEqual([2, 2]);
-    const neu = git("diff", "-U0", BASIS, "--", p).split("\n").filter((z) => z.startsWith("+") && !z.startsWith("+++"));
+    const alt = git("show", `${BASIS}:${p}`).split("\n"), jetzt = ohneFremd(p).split("\n");
+    expect(jetzt.length, p).toBe(alt.length);   // des lignes complétées, aucune ajoutée ni retirée
+    const neu = jetzt.filter((z, i) => z !== alt[i]);
+    expect(neu, p).toHaveLength(2);
     expect(neu.every((z) => muster.test(z)), p).toBe(true);
   };
   it("ProfilMaquette.jsx : l'import et <h3>{normalTitel(t)}</h3>", () => {
@@ -87,7 +102,6 @@ describe("③ les hôtes contre h90", () => {
   });
   it("legacy/App.jsx et DatencenterView.jsx : intouchés", () => {
     if (!hatBasis()) return;
-    const A = "src/legacy/App.jsx"; expect(ohneReiterEmoji(readFileSync(join(WURZEL, A), "utf8"), A) === ohneReiterEmoji(git("show", `${BASIS}:${A}`), A)).toBe(true);
-    expect(git("diff", "--name-only", BASIS, "--", "src/modules/datencenter/components/DatencenterView.jsx").trim()).toBe("");
+    for (const p of ["src/legacy/App.jsx", "src/modules/datencenter/components/DatencenterView.jsx"]) expect(ohneFremd(p) === git("show", `${BASIS}:${p}`), p).toBe(true);
   });
 });
