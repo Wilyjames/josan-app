@@ -1,4 +1,4 @@
-# État C2-ROUGES-SUITE (session_013TyqLHG8gS4WDiDkgEMNe3) — 22.12.2026 02:43Z
+# État C2-ROUGES-SUITE (session_013TyqLHG8gS4WDiDkgEMNe3) — 22.12.2026 03:40Z
 
 ## Mission reçue
 De COORD2 : mesurer toute la suite vitest (UTC puis Europe/Berlin), écrire `controle/ROUGES-SUITE-1221.tsv`, puis corriger les
@@ -22,21 +22,20 @@ modification visible derrière une clé fix AUS avec sa fiche, jamais `.skip`/`.
 | p10 | a510ab5350 | h82 | EN PROD h84 — sans clé (NACH, cycle schichtKern → feuille lib/schichtNorm.js, porte vernetzung, inventaire MA, ancres) |
 | p11 | b35ede5170 | h82 + p9 | PRÊT — CONTIENT p9 (poser à la place de p9) ; referenzen20, liens ⑦⑧⑨, d5-abdeckung, nachweis-1219, pdfjs de 2 bancs |
 
-| p12 | (en cours) | h85 + p11 | dlohn-banc (lohn/reancrer-1222.py), d1-dissection (d1-reancrer-1222.py), c3-recette60, c2-inventar-outils ; CONTIENT p11 |
+| p12 | 9f6e52a758 | h85 + p11 | PRÊT, CONTROLE-OK — dlohn-banc (lohn/reancrer-1222.py), d1-dissection (d1-reancrer-1222.py), c3-recette60, c2-inventar-outils ; CONTIENT p11 |
 
 ## EN COURS
 - Mesure h80 (042658976e8) dans /home/user/josan-app (détachée) : `run.sh UTC h80u 16` FINI (40 fichiers / 76 tests rouges sur 95 138) ;
   `run.sh Europe/Berlin h80b 16` en cours (relancer la même commande si elle s'arrête : elle saute les morceaux faits).
   Résultats : scratchpad/mes/h80{u,b}-N.json.
-- Worktree scratchpad/w10 sur c2/rouges-suite-p12-1221 (commits 203cff14ba, 9845abbc70, 9f6e52a758, pas encore poussés) : comparaison des voisins h85 / p12 en cours.
+- Worktree scratchpad/w10 sur c2/rouges-suite-p12-1221 (poussé). Conteneur redémarré une fois : mesure Berlin relancée au morceau 12.
 
 ## RESTE, dans l'ordre
 1. Fin de la mesure Berlin h80 → TSV `controle/ROUGES-SUITE-1221.tsv` (total + liste par famille et par lot) + chiffres à COORD2.
-2. p12 : voisins, push, lot_fini, PRÊT ; signaler à COORD2 D1.json en retard sur d1-teile (+10 gestes, +3 Abläufe si on
-   relance d1-zusammenfuehren — non fait) et schutz-regler-bauen --check rouge sur h82/h85 (migration).
-4. Les 4 « Berlin seul » de ea05 (waechter-bank-parameter, c8-kaskade, registre-1217 : dépassements 20-25 s ; sicht-ma-hors-v2 :
-   crash Chromium) → rejouer seuls en Berlin sur h82 une fois la mesure finie (charge).
-5. Les rouges Berlin de h80 qui ne sont pas en UTC.
+2. Les rouges « Berlin seul » de h80 (6 sur 11 morceaux : a1-stamm-konten-404, r34-echt-chromium, p2.phasec-premium,
+   vsk-b-1219-chromium, freigabe-vorab-1216, tutorial-moteur-monde-chapitres) → rejouer seuls en Berlin sur h85, après la mesure.
+FAIT aussi : les 4 « Berlin seul » de ea05 sont verts seuls en Berlin sur h85 (charge, rien à corriger) ; signalements D1.json
+en retard sur d1-teile et schutz-regler-bauen envoyés à COORD2.
 
 ## Décisions et pourquoi
 - p9 : l'export `KATALOG_1217` reste l'objet d'hier (schirm en français) sous clé AUS → montagen-1218 « même référence » garde son sens.
