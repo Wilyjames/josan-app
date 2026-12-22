@@ -65,13 +65,15 @@ function Mehrere({ r, wert, waehlen, laeuft }) {
   );
 }
 
+const ART = { gemessen: "Gemessen", geschaetzt: "Geschätzt", gerechnet: "Gerechnet" };
 export function Wirkung({ w, quelle = true }) {
   if (!w) return <p className="e22-wirkung" role="status">Wirkung wird gerechnet …</p>;
   return (
     <div className="e22-wirkung" data-e22-berechenbar={w.berechenbar ? "" : undefined} role="status">
       <p>{w.satz}{!w.berechenbar && w.grund ? <span>: {w.grund}</span> : null}</p>
+      {(w.saetze || []).filter((t) => t !== w.satz).slice(0, 3).map((t, i) => <p key={`s${i}`} className="e22-neben">{t}</p>)}
       {(w.andere || []).slice(0, 2).map((a, i) => <p key={i} className="e22-neben">Auch betroffen: {a.text}</p>)}
-      {quelle && w.stunden && w.stunden.quelle ? <p className="e22-neben">{w.stunden.art === "gemessen" ? "Gemessen" : "Geschätzt"} · {w.stunden.quelle}</p> : null}
+      {quelle && w.stunden && w.stunden.quelle ? <p className="e22-neben">{ART[w.stunden.art] || "Gerechnet"} · {w.stunden.quelle}</p> : null}
     </div>
   );
 }

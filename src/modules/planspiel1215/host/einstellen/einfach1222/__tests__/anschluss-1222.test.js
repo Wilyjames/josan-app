@@ -1,7 +1,7 @@
 // EINSTELLEN EINFACH 1222 — le vrai catalogue sous l'écran : lire à la demande, écrire, revenir, ne rien inventer. DONNÉES INVENTÉES.
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { portenBauen, zieleAus } from "../anschluss.js";
+import { portenBauen } from "../anschluss.js";
 import { lageBauen, wertText, niemand } from "../lage.js";
 import { ortWahl } from "../auswahl.js";
 import { probeWelt } from "../_welt.js";
@@ -18,7 +18,7 @@ describe("Einstellen einfach · le catalogue réel", () => {
     const { w, porten, gemalt } = await bauen({ offen: false });
     porten.katalog(); expect(w.lesungen).toEqual([]);
     await Promise.all([porten.oeffnen(), porten.oeffnen()]); await porten.oeffnen();
-    expect([...w.lesungen].sort()).toEqual(["profilziel", "pult", "stufe5", "traeger"]); expect(gemalt()).toBe(1);
+    expect([...w.lesungen].sort()).toEqual(["dossier", "profilziel", "pult", "stufe5", "traeger"]); expect(gemalt()).toBe(1);
   });
   it("une Frist et une Vertretung : deux écritures, la ville suit, Rückgängig remet tout", async () => {
     const { w, app, lage, geladen } = await bauen();
@@ -30,16 +30,21 @@ describe("Einstellen einfach · le catalogue réel", () => {
     expect(lage.nach(f.id).heute.wert).toBe(3); expect(geladen).toHaveLength(1);
     expect(app._q.regler.fristen.find((x) => x.element === "ln_3t" && x.portee === "firma").wert).toBe(3);
     expect("traeger" in app._q).toBe(false);
-    expect(lage.porten.verlauf().map((x) => x.name)).toEqual([v.name, f.name]); expect(lage.porten.verlaufLuecke()).not.toBe("");
+expect(lage.porten.verlauf().slice(0, 2).map((x) => [x.name, x.nachherText, !!x.beleg])).toEqual(expect.arrayContaining([[f.name, "3 Werktage", true], [v.name, v.empfohlen.text, true]]));
     expect(await lage.zurueck(lage.stand().letzte)).toBe(true);
-    expect(lage.nach(f.id).heute.wert).toBe(5); expect(niemand(lage.nach(v.id).heute.wert)).toBe(true); expect(lage.porten.verlauf()).toEqual([]);
+    expect(lage.nach(f.id).heute.wert).toBe(5); expect(niemand(lage.nach(v.id).heute.wert)).toBe(true);
+    const l = lage.porten.verlauf(); expect(l).toHaveLength(4); expect(l.slice(2).every((x) => !x.beleg && x.zurueckWarum)).toBe(true);
   });
-  it("sans calcul : la phrase le dit, aucun chiffre, rien de coché d'avance", async () => {
-    const { porten, lage } = await bauen();
+  it("journal pas lu : la lacune est dite, le geste de cette visite reste visible", async () => {
+    const { w, porten, lage } = await bauen({ offen: false }); w.q.dossier = null; await porten.oeffnen();
+    const f = lage.nach("frist.objektiv.ln_3t"); lage.waehlen(f, 3); await lage.uebernehmen();
+    expect(porten.verlauf().map((x) => x.name)).toEqual([f.name]); expect(porten.verlaufLuecke()).toMatch(/nicht gelesen/);
+  });
+  it("d'un but aux réglages : les heures viennent du catalogue ; ce qui ne se calcule pas n'a aucun chiffre", async () => {
+    const { w, porten } = await bauen();
     const z = porten.ziele(); expect(z.length).toBeGreaterThan(5); expect(z.some((x) => x.ort === "g6")).toBe(false);
-    const w = await porten.wege("ziel.g3"); expect(w.beste).toBe(null);
-    for (const x of w.wege) { expect(x.stunden).toBe(null); expect(x.wirkung.berechenbar).toBe(false); expect(x.regler.fest).toBeUndefined(); }
-    expect(lage.stand().entwurf).toEqual({}); expect(zieleAus(null)).toEqual([]);
+    const g = await porten.wege("ziel.g5"); expect(g.beste.stunden).toBeGreaterThan(0); expect(w.rufe).toEqual([]);
+    for (const x of g.wege) { expect(x.regler.fest).toBeUndefined(); if (x.wirkung && !x.wirkung.berechenbar) { expect(x.stunden).toBe(null); expect(x.wirkung.stunden).toBe(null); } }
   });
   it("chaque valeur du catalogue se dit en mots, jamais une clé ni « nicht gelesen » à tort", async () => {
     const { porten } = await bauen();

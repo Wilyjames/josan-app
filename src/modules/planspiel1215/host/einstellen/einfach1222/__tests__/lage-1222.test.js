@@ -1,8 +1,8 @@
 // EINSTELLEN EINFACH 1222 — la réserve commune : brouillon, effet en retard, refus, raison, retour. Données inventées.
 import { describe, it, expect } from "vitest";
 import { lageBauen, schritt, wertText } from "../lage.js";
-import { fuerOrt, zieleOrdnen, zusammenStunden } from "../auswahl.js";
-import { gleich } from "../lage.js";
+import { fuerOrt, zieleOrdnen, zusammenSatz } from "../auswahl.js";
+import { gleich, stundenText } from "../lage.js";
 import { planAnlegen } from "../../../plan1222/tor.js";
 import { probePorten } from "../_probe.js";
 import { reglerPruefen } from "../../../plan1222/regler/_vertrag.js";
@@ -63,8 +63,8 @@ describe("Einstellen einfach · réserve", () => {
     expect(fuerOrt(porten.katalog(), "g3").zuerst).toHaveLength(3); expect(fuerOrt(porten.katalog(), "x").zuerst).toEqual([]);
     expect(zieleOrdnen(porten.ziele()).at(-1).abstandStunden).toBe(null);
     const w = await porten.wege("ziel.g3");
-    expect(zusammenStunden(w, { [E1]: 1, [E2]: 2 }, gleich)).toEqual({ stunden: 12, genau: false });
-    expect(zusammenStunden(w, Object.fromEntries(w.beste.schritte.map((s) => [s.reglerId, s.wert])), gleich)).toEqual({ stunden: 18, genau: true });
+    expect(zusammenSatz(w, { [E1]: 1, [E2]: 2 }, gleich, stundenText)).toBe("Mindestens 12 Std. in vier Wochen früher bemerkt");
+    expect(zusammenSatz(w, { [E1]: 1 }, gleich, stundenText)).toBe("12 Std. in vier Wochen früher bemerkt"); expect(zusammenSatz(w, { [E1]: 9 }, gleich, stundenText)).toBe(null);
   });
   it("clé AUS ou catalogue pas branché : rien n'est posé", () => {
     const app = {}; expect(lageVon(app)).toBe(null); expect(Reflect.ownKeys(app)).toEqual([]);
