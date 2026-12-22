@@ -59,7 +59,7 @@ export function dingeInDieStadt(app, { fenster = typeof window !== "undefined" ?
   // ---------- les panneaux ----------
   const stadt = { get app() { return APP; }, get profil() { return APP._profil || APP.profil || null; }, zustand, tafel, montag, stand, licht,
     oeffnen: (id) => fenster.PL_SEITE && fenster.PL_SEITE.oeffne(id, "was"),
-    woche: (x) => { Object.assign(zustand, { sicht: "netz" }, x); if (fenster.PL_SEITE) fenster.PL_SEITE.frage("baustellen", true); licht(zustand.wahl); } };
+    woche: (x) => { Object.assign(zustand, { sicht: "netz" }, x); if (frageVorher) frageVorher("baustellen", true); licht(zustand.wahl); } };
   // La ville repeint ses panneaux à chaque lecture. Le même panneau garde SON élément : une saisie commencée, un « Ja » en attente et
   // le focus survivent ; un panneau fermé ou remplacé est démonté.
   const WURZELN = new Map();   // clé « art|id » → { el, w, fokus }
@@ -80,6 +80,21 @@ export function dingeInDieStadt(app, { fenster = typeof window !== "undefined" ?
     for (const [key, x] of WURZELN) if (!da.has(key)) { WURZELN.delete(key); setTimeout(() => x.w.unmount(), 0); }
   }
   const bald = () => queueMicrotask(montieren);
+  // Après chaque lecture la ville repeint la question ouverte (neuMalen.js) ; ce geste fermait la fiche posée dessus, avec une saisie ou un
+  // « Ja » en attente. Fiche ouverte : c'est elle qui est relue, au même onglet (« Einstellen » : pas touchée, une probe peut courir) ;
+  // la question, cachée dessous, est repeinte quand la fiche se ferme.
+  const frageVorher = fenster.PL_SEITE && fenster.PL_SEITE.frage; let nachholen = null;
+  if (frageVorher) {
+    fenster.PL_SEITE.frage = (f, bleib) => {
+      const s = seite(), auf = s.karte || s.zeile != null;
+      if (!(bleib === true && f && s.frage === f && auf)) { nachholen = null; return frageVorher(f, bleib); }
+      nachholen = f; if (!s.karte) return undefined;
+      const an = wurzel.querySelector('.pl-reiter [aria-selected="true"]'), reiter = (an && an.getAttribute("data-reiter")) || "was";
+      if (reiter !== "stellen") fenster.PL_SEITE.oeffne(s.karte, reiter);
+      return undefined;
+    };
+    if (PL.auf) PL.auf("blatt", (id, zeile) => { if (id || zeile != null || !nachholen) return; const f = nachholen; nachholen = null; queueMicrotask(() => { const s = seite(); if (s.frage === f && !s.karte && s.zeile == null) frageVorher(f, true); }); });
+  }
   const blatt0 = PL.app.blatt, frage0 = PL.app.frage;
   PL.app.blatt = (id, reiter) => {
     const b = blatt0(id, reiter); if (typeof id !== "string" || (reiter && reiter !== "was")) return b;

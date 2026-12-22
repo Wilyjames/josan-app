@@ -63,6 +63,14 @@ describe("le branchement", () => {
     expect(A.blatt("bau.1", "passiert").inhalt).toBe("<p>gestern</p>"); expect(A.blatt("leer")).toBe(null);
     expect(A.frage("baustellen")[2]).toMatch(/data-p22-dinge="woche".*<p>Liste<\/p>$/); expect(A.frage("wenn")[2]).toBe("<p>Liste</p>"); expect(A.frage("platz")).toBe(null);
   });
+  it("une lecture pendant qu'une fiche est ouverte ne la ferme plus : la fiche est relue au même onglet, la question quand la fiche se ferme", () => {
+    const los = []; vi.stubGlobal("queueMicrotask", (f) => los.push(f)); const st = { frage: "baustellen", karte: "bau.1", zeile: null }, frage = vi.fn(), oeffne = vi.fn(); let reiter = "passiert", zu;
+    F.PL_WURZEL.querySelector = () => ({ getAttribute: () => reiter }); F.PL.auf = (n, f) => { zu = f; }; F.PL_SEITE = { frage, oeffne, stand: () => st }; dingeInDieStadt({}, { fenster: F }); const P = F.PL_SEITE;
+    P.frage("baustellen", true); expect(frage).not.toHaveBeenCalled(); expect(oeffne).toHaveBeenLastCalledWith("bau.1", "passiert");
+    reiter = "stellen"; P.frage("baustellen", true); expect(oeffne).toHaveBeenCalledTimes(1);
+    zu("bau.2", null); expect(los).toHaveLength(0); st.karte = null; zu(null, null); los.splice(0).forEach((f) => f()); expect(frage).toHaveBeenCalledTimes(1); expect(frage).toHaveBeenCalledWith("baustellen", true);
+    zu(null, null); expect(los).toHaveLength(0); st.karte = "g3"; P.frage("wenn", true); P.frage("wenn"); expect(frage).toHaveBeenCalledTimes(3);
+  });
   it("relue, la ville n'est pas enveloppée deux fois ; pas encore démarrée : rien", () => {
     dingeInDieStadt({}, { fenster: F }); const b = F.PL.app.blatt; expect(dingeInDieStadt({ n: 2 }, { fenster: F })).toBe(true); expect(F.PL.app.blatt).toBe(b);
     expect(F.PL.karte.neuZeichnen()).toBe(7); expect(dingeInDieStadt({}, { fenster: {} })).toBe(false); expect(dingeInDieStadt({}, { fenster: null })).toBe(false);
@@ -76,6 +84,11 @@ describe("la main (hand/)", () => {
     expect(e.hand).toMatchObject({ typ: "schicht", weekTag: "KW52-2026", block: 0, tag: 1, pi: 0, person: "Person 1", status: "bestaetigt" });
     const a = ersatzAktion(e.hand, e.sofort[0]); expect(a).toMatchObject({ art: "plan.ersatz", werte: { abwesender: "Person 1", ersatz: "Person 5", ersatzMaId: "m5", pi: 0 } });
     for (const f of pflichtVon(a.art)) expect(a.werte[f]).toBeDefined(); expect(handFuer(e.hand).map((x) => x.art)).toContain("plan.ersatz");
+  });
+  it("un poste vide dont on sait qui est encore inscrit : on remplace cette personne ; un poste vraiment vide : aucun geste", () => {
+    const w = welt(); w.schichten[1].posten[0] = { ...w.schichten[1].posten[0], person: null, fehlt: "m1" };
+    const g = graphBauen(w), e = schichtZoom(g, "schicht:s2").ersatz.find((x) => x.fehlt); expect(e).toMatchObject({ offen: true, fehlt: "Person 1", hand: { person: "Person 1", pi: 0 } });
+    expect([...e.sofort, ...e.klaeren].map((x) => x.person)).not.toContain("m1"); expect(schichtZoom(g, "schicht:s4").ersatz.filter((x) => x.offen).every((x) => x.hand === null)).toBe(true);
   });
   it("jamais un geste deviné : sans case, sans nom lisible, sans vrai id, sans projet", () => {
     const g = graphBauen(probeWelt()); expect(handPosten(g, "schicht:s4", { person: null })).toBe(null); expect(handPosten(g, "schicht:s2", { person: "m1" })).toBe(null);

@@ -176,6 +176,12 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
       }
       for (const z of frei) posten.push({ funktion: txt(z.rolle), person: String(z.ressourceId), kandidaten: null });   // inscrit au-delà du besoin : montré, jamais perdu
     } else for (const x of eins) posten.push({ funktion: txt(x.e.funktion), person: x.stufen[2] ? txt(x.e.maId) || `name:${txt(x.e.name).toLowerCase()}` : null, kandidaten: null });
+    // inscrit au plan mais plus compté (malade, absent) : le poste est vide ET on sait qui remplacer ; une fois par personne
+    const wessen = (x) => txt(x.e.maId) || `name:${txt(x.e.name).toLowerCase()}`, da = new Set(posten.map((p) => p.person).filter(Boolean));
+    for (const x of eins) {
+      if (!txt(x.e.name) || /^(storniert|ausfall)/i.test(txt(x.e.wirk)) || da.has(wessen(x))) continue;   // une Schicht annulée n'a personne à remplacer
+      const p = posten.find((y) => !y.person && !y.fehlt && txt(y.funktion).split(/\s+/)[0] === txt(x.e.funktion).split(/\s+/)[0]); if (p) { p.fehlt = wessen(x); da.add(p.fehlt); }
+    }
     for (const x of eins) { const id = txt(x.e.maId) || `name:${txt(x.e.name).toLowerCase()}`; if (!personen.has(id)) personen.set(id, { id, name: nameVon(id, x.e.name) }); }
     for (const p of posten) if (p.person) { if (!personen.has(p.person)) personen.set(p.person, { id: p.person, name: nameVon(p.person) }); }
     for (const p of posten) for (const c of liste(p.kandidaten)) if (!personen.has(c.person)) personen.set(c.person, { id: c.person, name: nameVon(c.person), nurKandidat: true });

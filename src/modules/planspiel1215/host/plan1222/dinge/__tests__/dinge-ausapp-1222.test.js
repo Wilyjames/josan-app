@@ -38,6 +38,12 @@ describe("weltAusApp", () => {
     expect(z.gedeckt).toMatchObject({ zustand: "rot", besetzt: 1, soll: 2 }); expect(z.ersatz[0].offen).toBe(true); expect(z.ersatz[0].gelesen).toBe(true);
     expect(z.ersatz[0].sofort.map((x) => x.name)).toContain("Person MA-02");
   });
+  it("la personne absente garde sa case : on sait qui remplacer, elle n'est jamais son propre Ersatz, son motif reste dehors", () => {
+    const s = voll({ antraege: [{ id: "a1", typ: "krank", status: "genehmigt", maId: "e04", name: "MA-04", von: "2026-12-16", bis: "2026-12-16" }] });
+    const g = graphBauen(bauen(s)), id = "schicht:KW51-2026|2|2", p = g.dinge.get(id).roh.posten.find((x) => x.funktion === "100 SI"), z = schichtZoom(g, id).ersatz.find((x) => x.funktion === "100 SI");
+    expect(p.person || p.fehlt).toBe("e04"); expect(z.hand).toMatchObject({ typ: "schicht", weekTag: "KW51-2026", block: 2, tag: 2, pi: 0 });
+    expect(z.sofort.map((x) => x.person)).toEqual(["e01", "e05"]); expect([...z.sofort, ...z.klaeren].map((x) => x.person)).not.toContain("e04"); expect(JSON.stringify(z)).not.toMatch(/krank/i);
+  });
   it("la personne et son véhicule demandés à Nord et Süd la même nuit se voient", () => {
     const g = graphBauen(bauen());
     expect(geteiltSicht(g).konflikte.map((k) => k.ding).sort()).toEqual(["fahrzeug:F1", "material:A1", "person:e01"]);
