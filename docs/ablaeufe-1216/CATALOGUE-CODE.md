@@ -17,7 +17,7 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 5337 |
+| fichiers lus | 5340 |
 | fonctions qui écrivent | 744 |
 | gestes (atteints par un écran) = Schritte | 457 |
 | tâches du système (aucun écran) | 287 |
