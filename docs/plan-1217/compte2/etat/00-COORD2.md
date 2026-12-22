@@ -1,6 +1,6 @@
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 06:15Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 06:37Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -126,6 +126,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 - 06:14Z h89 bancs finis : 15 nouveaux, 11 verts seuls ; corrigés par COORD2 (2140e85e0c1) : moteurs-1216-tete, r58 bouchons, nachweis-1219 (version prod). BLOQUE : cycles-scenes-1219 3/9 (q3 ouvre la paie au graphe) → GARDES q11 sur reprise/c2-hotfix-h89-1221. PRÊT pour h90 : T5-mission2 456bfa0c1d (contient T5+fix KONZEPT, clé planspiel:konzept_versuche_ausfall_1222), VITESSE-SERVEUR P2 0921c957d5 + P3 b651821887 (migrations 122000, 123000), CSS P4 48ba0b1b6b3 (fix:datum_jjjj_1222). ROUGES : décisions A (1216 gelé) et B (auto_max) = oui ; numéros 124000/124100.
 
 - 06:15Z VITESSE : froid avec 3 s de frappe = Lage 2,5–2,8 s (< 3 s) ; clic immédiat 5,1 s (réseau). P7 faul et P8 chunk-plan mesurés sans gain, non livrés. Accordé : outils de banc (petit lot), paquet brotli-11 (staging d'abord), étude chiffrée du découpage de fond avant code.
+
+- 06:37Z h89 EN PROD n°190 96f4924f75 (index-BMFFDGHy ; 6 clés AN ; migration 20261222120000 prod md5 AUS=AN). h90 en bancs ($S/wt-h90, banc90.sh, 1395 fichiers) = h89 + GARDES q6-q10 + CSS P3 P4 P5 + NICHT-GELESEN P4 (migration 20261219506321) + T5-mission2 456bfa0c1d (contient fix KONZEPT 86877845bb) + VITESSE-SERVEUR P2+P3 (122000, 123000) + ENTSCHEIDUNG-2 P4 6a7a423fc5 + ROUGES p13 69ab2b97ac. spaet.js : versuche + ausfall + lernen + zeit. 3 migrations posées en STAGING (md5 AUS=AN), 2 clés perf AN en staging. À allumer à la pose : perf:zwilling_regler_lesen_1222, perf:plan_wochen_lesen_1222, css:v2_material_1222, fix:datum_jjjj_1222, css:v2_titel_normal_1222, planspiel:konzept_versuche_ausfall_1222, fix:szenarien_ausfall_fenster_1222, planspiel:konzept_zeit_1221.
 
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
