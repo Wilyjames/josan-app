@@ -18,6 +18,8 @@
 
 « Übernehmen » était bloqué à tort sur h94 50f7da4be46 (« Der Stand hat sich geändert », avec ou sans nos clés). C2 l'a corrigé (P8 9c71a4501df, P3 5a1b5d46ef1). Ma correction c4/fix-uebernehmen-basis-1222 @ 58ddae0815f est la même : ne pas la prendre.
 
+L'Überblick et « Wenn? » de l'Einsatzleitung ont été vus un peu plus tôt, sur la même branche @ 12ea008c205 avec les têtes de 12:15Z, pas refaits depuis.
+
 ## 2. AU-11.3 : la ville après l'ouverture
 
 **Encore occupée.** Au repos, fenêtre « Wenn? » ouverte : 64 à 88 % du temps pris à 1440, 94 à 95 % à 390 (tâches longues mesurées sur 10 s). Les clics passent.
