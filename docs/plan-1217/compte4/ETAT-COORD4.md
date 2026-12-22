@@ -4,6 +4,9 @@
 - **c4/fix-karte-schicht-1222 @ 89f1b697927** (bloquant AU-6.5) : après « Auf der Karte zeigen », plus aucun clic ne passait. Prête, pas encore rejouée à l'écran.
 - **c4/fix-ln-geprueft-1222 @ eeae4ff2480** : un LN accepté était dit « fehlt ». Prête. Voir dans PRETS la même liste d'états dans cinq fichiers en service, à décider par toi.
 - **Deux autres corrections prêtes, sans clé neuve, à prendre dans h94** : c4/fix-wenn-doppelt-1222 @ 1441805f9ab (résultat périmé sous le nouveau) et c4/fix-stil-doppelt-1222 @ b4599ab1fc1 (« Dossiers » sans style). Aucune des deux n'est encore rejouée à l'écran.
+- **À prendre dans h94 pour que les testeurs jugent vite : c4/banc-h94-rapide-1222 @ 151c5d06466** (tout ce qui précède + `register.js` de dc9ba795ab5). K2 a mesuré un redessin de 3,3 s ramené à 0,06–0,18 s. Je n'ai pas relancé toute la suite sur cette tête, seulement les tests de chaque correction.
+- **Lot 4 jugé par K2** (16 lignes) : 0 complète, 1 vue à 1440, 11 en partie, 4 refusées (6.7, 6.8, 9.1, 9.3). Transmis à WIRTSCHAFT et PROGNOSE ; pour toi : C2-PLAN-REGLER (`regler/wege.js` cherche la Frist dans le mauvais sens) et NICHT-GELESEN (correction tardive).
+- K9 c2cb3002d09 : NE PAS PRENDRE, conflit `stunde/anschluss.js` avec 50f7da4be46 ; nouvelle tête demandée.
 - c4/sofort-p1-1222 @ 27915604d92 : pas de conflit avec 50f7da4be46 ; tests de garde relus par moi, listes fermées complétées, rien d'affaibli.
 
 ## 12:15Z — contrôle
