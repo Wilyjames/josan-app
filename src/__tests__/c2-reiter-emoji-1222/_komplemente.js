@@ -16,8 +16,19 @@ export const REITER_HOTE = Object.freeze({
     reiter: Object.freeze(["🧭 ", "📊 ", "🏠 ", "🏗 ", "📄 ", "📅 ", "📍 ", "🛏 ", "📥 "]) }),
   "src/modules/kraftstoff/components/KraftstoffBereich.jsx": Object.freeze({ imp: IMP("../../../lib"), reiter: Object.freeze(["⛽ "]) }),
 });
-const RUF = /\{reiterEmoji\("([^"]*)"\)\}/g;
 const norm = (p) => String(p || "").replace(/\\/g, "/");
+/** PLAN 22.12 (planspiel:plan_konzept_1222, hand/) : le complément de « Übernehmen » dans App.jsx — l'import et l'appel autour de
+ *  MeinZwilling, exactement ces textes, une fois chacun ; un seul des deux, ou un texte changé → lève ou reste ROUGE. */
+const HAND = Object.freeze([[" import { handFensterMelden } from \"../modules/planspiel1215/host/plan1222/hand/fenster.js\";   /* PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : ne garde rien) : « Übernehmen » appelle les gestes de l'app */", ""],
+  ["<>{handFensterMelden({weeks:data.weeks,week,stammdaten:data.stammdaten,updateWeek:props.updateWeek,setMsgs:props.setMsgs,setWaState:props.setWaState,waState:props.waState,hinweise:props.hinweise,lnState:props.lnState,antraege:props.antraege,toast:props.toast,darf:planTuerDarf,ziel:oeffneZiel})}<MeinZwilling/></>", "<MeinZwilling/>"]]);
+export function ohneHand(text, pfad) {
+  const t = String(text); if (!norm(pfad).endsWith("src/legacy/App.jsx")) return t;
+  const n = HAND.map(([neu]) => t.split(neu).length - 1);
+  if (n.every((x) => x === 0)) return t;
+  if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de planspiel:plan_konzept_1222 (${n.join(", ")})`);
+  return HAND.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
+}
+const RUF = /\{reiterEmoji\("([^"]*)"\)\}/g;
 /** L'hôte nommé par ce chemin (relatif ou absolu), ou null. */
 export function reiterHost(pfad) {
   const p = norm(pfad);
@@ -28,7 +39,7 @@ export function reiterHost(pfad) {
  *  Compléments présents mais pas EXACTEMENT ceux de la liste (nombre, ordre, emoji, import) → lève. */
 export function ohneReiterEmoji(text, pfad) {
   const h = reiterHost(pfad);
-  const t = String(text);
+  const t = ohneHand(text, pfad);
   if (!h) return t;
   const rufe = [...t.matchAll(RUF)].map((m) => m[1]);
   const imp = t.split(h.imp).length - 1;
@@ -42,7 +53,7 @@ export function ohneReiterEmoji(text, pfad) {
 export function zeileOhneReiterEmoji(zeile, pfad) {
   const h = reiterHost(pfad);
   if (!h) return zeile;
-  return String(zeile).replace(h.imp, "").replace(RUF, (m, e) => (h.reiter.includes(e) ? e : m));
+  return HAND.reduce((x, [neu, alt]) => x.replace(neu, () => alt), String(zeile)).replace(h.imp, "").replace(RUF, (m, e) => (h.reiter.includes(e) ? e : m));
 }
 /** Les compléments au format des listes fermées [neu, alt] (outil K-R8, _komplemente.js) : l'import, puis chaque appel connu. */
 export function reiterKomplementListe(pfad) {

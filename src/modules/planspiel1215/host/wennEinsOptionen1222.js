@@ -9,7 +9,7 @@
 //   · « Absagen »      : ce qui ne tient pas est annulé (le nouvel Auftrag d'abord) ; ses gens redeviennent libres pour le reste.
 //  Une possibilité qui ne change rien n'est pas montrée. PUR (l'arrêt au-delà du temps est décidé par `weiter`, passé).
 // ============================================================
-import { durchspielenAsync, nameVon, uhrText, FIKTIV } from "./wennEinsModell1222.js";
+import { dauerVon, durchspielenAsync, nameVon, uhrText, FIKTIV } from "./wennEinsModell1222.js";
 import { gruppenWort, PROFIL_JE_ART } from "./wennEins1222.js";
 import { funktionText } from "../../v2/ansicht/szenarienEcht/modell.js";
 import { stundenText } from "../../v2/kern/zeit.js";
@@ -24,7 +24,7 @@ const minuten = (z) => z.reduce((s, x) => s + x.minuten, 0);
 
 /** Les chiffres comparables d'un résultat (minutes, personnes : jamais un id). */
 export function kennzahlen(b, r) {
-  const je = [...r.roh.je.values()], ersatz = je.flatMap((x) => x.ersatz.map((rid) => ({ rid, min: x.segment.bis - x.segment.von })));
+  const je = [...r.roh.je.values()], ersatz = je.flatMap((x) => x.ersatz.map((rid) => ({ rid, min: dauerVon(b, x.segment) })));
   const fiktiv = ersatz.filter((x) => String(x.rid).startsWith(FIKTIV)), echt = ersatz.filter((x) => !String(x.rid).startsWith(FIKTIV));
   const abgesagt = r.zeilen.filter((z) => z.abgesagt), summe = (l) => l.reduce((s, x) => s + x.min, 0);
   return {
@@ -124,7 +124,7 @@ const GLIEDER = Object.freeze([["personal", "Personal", null], ["fahrzeug", "Fah
 /** → [{ id, name, vorher, nachher } | { id, name, text }] ; une Schicht à qui deux choses manquent compte dans les deux maillons (dit à l'écran). */
 export function glieder(b, r) {
   const sicht = new Set([...b.gezeigt.map((x) => x.engagementId), ...r.roh.k.neu.map((n) => n.engagementId)]);
-  const min = (e) => e.minuten.gefordert, je = (g) => g.jeEngagement.filter((e) => sicht.has(e.engagementId));
+  const seg = new Map([...b.gezeigt, ...r.roh.k.neu].map((x) => [x.engagementId, x.segment])), min = (e) => { const x = b.netto && seg.get(e.engagementId); return x ? Math.round((e.minuten.gefordert / (x.bis - x.von)) * dauerVon(b, x)) : e.minuten.gefordert; }, je = (g) => g.jeEngagement.filter((e) => sicht.has(e.engagementId));
   const V = je(b.l.g), N = je(r.roh.g), out = [{ id: "auftrag", name: "Auftrag", vorher: stundenText(r.vorher.minuten), nachher: stundenText(r.nachher.minuten), wort: "zu leisten" }];
   for (const [id, name, recht] of GLIEDER) {
     if (recht && !b.leser.darf[recht]) { out.push({ id, name, text: "keine Berechtigung" }); continue; }

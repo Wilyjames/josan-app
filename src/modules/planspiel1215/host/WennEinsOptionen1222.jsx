@@ -60,10 +60,10 @@ function Glieder({ g }) {
   );
 }
 
-function Stadt({ schritte, markieren, danach }) {
+function Stadt({ schritte, markieren, danach, leise = false }) {
   const [i, setI] = useState(-1), s = schritte[i] || null;
   useEffect(() => { markieren(s ? s.marken : danach); }, [s, danach]);   // eslint-disable-line react-hooks/exhaustive-deps
-  if (!s) return <button type="button" className="we-haupt" data-wo-stadt="start" onClick={() => setI(0)}>In der Stadt zeigen</button>;
+  if (!s) return <button type="button" className={leise ? "we-k" : "we-haupt"} data-wo-stadt="start" onClick={() => setI(0)}>In der Stadt zeigen</button>;
   const ende = i === schritte.length - 1;
   return (
     <div className="wo-stadt" data-wo-stadt={i + 1}>
@@ -75,7 +75,7 @@ function Stadt({ schritte, markieren, danach }) {
 }
 
 /** `start` : les bancs passent des possibilités déjà calculées. */
-export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, schluessel, markieren = () => {}, projekte = () => null, Zeile, start = null }) {
+export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, schluessel, markieren = () => {}, projekte = () => null, Zeile, start = null, Hand = null, am = null, starten = null }) {
   const da = merk.optionen && merk.optionen.b === b && merk.optionen.s === schluessel ? merk.optionen.x : start;
   const [x, setX] = useState(da), [wahl, setWahl0] = useState((merk.optionen && merk.optionen.s === schluessel && merk.optionWahl) || null), [alle, setAlle] = useState(false);
   const setWahl = (id) => { merk.optionWahl = id; setWahl0(id); };
@@ -109,10 +109,11 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
         <div {...(n.minutenNichtMoeglich > v.minutenNichtMoeglich ? { "data-schlechter": "" } : n.minutenNichtMoeglich < v.minutenNichtMoeglich ? { "data-besser": "" } : {})}><small>{L.length > 1 ? `nachher, mit ${o.buchstabe}` : "nicht möglich, nachher"}</small><b>{`${n.nichtMoeglich} ${n.nichtMoeglich === 1 ? "Schicht" : "Schichten"}`}</b><small>{n.stundenNichtMoeglich}</small></div>
       </div>
       {frist ? <p>{`Erste Entscheidung bis ${frist}.`}</p> : null}
-      <Stadt key={`${oid}${L.length}`} schritte={schritte} markieren={markieren} danach={danach} />
+      {Hand && x ? <Hand.Angebot key={oid} b={b} r={R} name={L.length > 1 && o ? `${o.buchstabe}: ${o.name}` : ""} am={am} starten={starten} /> : null}
+      <Stadt key={`${oid}${L.length}`} schritte={schritte} markieren={markieren} danach={danach} {...(Hand ? { leise: true } : {})} />
       <h4>Stunden je Bereich</h4>
       <Glieder g={O.glieder(b, R)} />
-      <p className="we-grund">Fehlen einer Schicht zwei Dinge, steht sie in beiden Zeilen. Nicht berechnet: Fahrgemeinschaft, Leistungsnachweis, Rechnung und Lohn. Alle Stunden sind mit Pausen gezählt.</p>
+      <p className="we-grund">Fehlen einer Schicht zwei Dinge, steht sie in beiden Zeilen. Nicht berechnet: Fahrgemeinschaft, Leistungsnachweis, Rechnung und Lohn. {b.netto ? "Alle Stunden sind ohne Pausen gezählt." : "Alle Stunden sind mit Pausen gezählt."}</p>
       {wer.length ? <><h4>Wer betroffen ist</h4><dl className="wo-wer" data-wo-wer="">{wer.map((y) => <div key={y.was}><dt>{y.was}</dt><dd>{y.wer.join(", ")}</dd></div>)}</dl></> : null}
       <h4>Schicht für Schicht</h4>
       {R.zeilen.length ? <ul className="we-erg">{zeilen.map((z) => <Zeile key={z.id} z={z} namen={namen} />)}</ul> : <p data-we-gleich="">Keine Schicht dieser Woche wird dadurch anders.</p>}
@@ -120,6 +121,7 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
       {R.zeilen.length && R.unveraendert ? <p className="we-grund">{`${R.unveraendert} ${R.unveraendert === 1 ? "Schicht bleibt" : "Schichten bleiben"} gleich.`}</p> : null}
       {R.hinweise.map((h) => <p key={h} className="we-grund">{h}</p>)}
       {R.nichtGelesen.length ? <p className="we-grund" data-we-quellen="">{`Nicht gelesen: ${R.nichtGelesen.join(", ")}.`}</p> : null}
+      {Hand && x ? <Hand.Regler ereignisse={ereignisse} r={r} /> : null}
     </section>
   );
 }
