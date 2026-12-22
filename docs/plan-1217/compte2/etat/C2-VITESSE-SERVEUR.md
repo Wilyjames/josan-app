@@ -30,8 +30,7 @@
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- Voisins P4 (UTC puis Berlin). P5 : Berlin, fiche, ETAT-CIBLE, générés, commit (worktree /tmp/…/p5).
-  P5 lit bereich et grenze dans zwilling_katalog_satz_1221 (en prod) et recompose eine_hand_stufe → autonomie_stufe → selbst_stufe_mit.
+- 07:29Z : voisins P5 (26 bancs) — UTC 14 verts, 0 rouge, en cours ; Berlin ensuite. Puis push, lot_fini, PRÊT P5.
 
 ## 5. Prochaines étapes
 1. P4 puis P5 : voisins verts → push → lot_fini → PRÊT → message COORD2.
