@@ -1,4 +1,4 @@
-# État C2-VITESSE — 22.12.2026 06:59Z UTC
+# État C2-VITESSE — 22.12.2026 07:03Z UTC
 
 ## 1. Identité / mission
 - **Nom** : C2-VITESSE, fenêtre fille de COORD2 (session COORD2 `session_013TyqLHrk3FbtwnUwvU93ET`).
@@ -30,7 +30,7 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-06:59Z UTC — **prototype « Lage d'abord » mesuré** : plafond, froid avec frappe, 390 3,37 → 0,42 s, 1280 3,32 → 0,79 s ; clic immédiat 5,42 → 3,57 s. Résultat dans ETUDE-COQUE §5. J'attends l'accord de COORD2 pour écrire le vrai hôte.
+07:03Z UTC — **vrai hôte « Lage d'abord » (accord COORD2 06:59Z, clé VITE_PERF_LAGE_ZUERST_1222)** : phase de conception. J'analyse ce que coûte App au démarrage (trace) avant d'écrire P1. La conception sera envoyée à COORD2 avant le code.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -56,14 +56,30 @@
 
 - **P9** (outils de banc) c2/vitesse-p9-1221 @ 06e3e0c7f7c, CONTROLE-OK, PRÊT 06:27Z. **Étude** ETUDE-COQUE-1221.md (bus a7258f91a5).
 
+- **Prototype « Lage d'abord »** c2/vitesse-proto-lage-1221 @ d5db87a5fd8 (jamais livré). Plafond, froid avec frappe : 390 3,37 → 0,42 s ; 1280 3,32 → 0,79 s ; clic immédiat 5,42 → 3,57 s ; réseau rapide 2,72 → 0,57 s (ETUDE-COQUE §5).
+
 ## 4. En ce moment
-- Rien de non commis. Le prototype est sur `c2/vitesse-proto-lage-1221` @ d5db87a5fd8 (base h88, clé AUS, jamais livré).
-- J'attends la décision de COORD2 sur le vrai hôte « Lage d'abord ».
+- Worktree `/home/user/josan-app`, branche locale `c2/vitesse-lage-zuerst-p1-1222` (base h89 96f4924f755). Rien de non commis.
+- Build de banc avec cartes de sources : `scratchpad/dist-h89m` (`bauen-map.sh`).
+- Trace Chromium, h89, 390, froid avec frappe : `scratchpad/trace-h89.json`. Lage à 3,2 s. Fil principal :
+
+  | Poste | Temps |
+  |---|---|
+  | Exécution JS | ≈ 1,0 s |
+  | Compilation V8 | ≈ 0,7 s, en 16 841 petites compilations (pas de fonction géante) |
+  | Layout, style, texte | ≈ 0,6 s |
+
+  Le coût d'App vient de l'**étendue** de ce qu'il exécute au démarrage (les données de tous les métiers), pas d'un point chaud.
+- Dans le profil CPU, « (program) » est surtout fait des pauses du ralentissement ×4 : ne pas le lire comme de la compilation.
+- La Lage dépend d'environ 20 morceaux de l'état d'App : week, data.weeks, ub, lnOffen, openA, openAEnt, unread, postUngelesen, menueWelt, erfahrungLage, lageZusatz, bilanz*, verlaufBilanzQ, droits d'écriture.
+- `sGet` (src/lib/storage.js) ne mémorise pas ses lectures : « aucune RPC en plus » demande un passage de relais des lectures entre l'hôte et App.
 
 ## 5. Prochaines étapes
-1. Découpage de fond de la coque d'App (accord COORD2 04:26Z), par petits paquets sous clé de build AUS, avec mesure à froid et avec cache, et preuve de styles et rendus identiques. On commence par ce qui pèse le plus.
-   - Leçons de P7 et P8 : un module sorti de la coque ne doit pas retomber dans un morceau que la Lage charge (geteilt-spaet, geteilt-mz).
-   - Étape 1 : étude chiffrée de ce que la Lage exige vraiment, à partir de la couverture et du graphe h88.
+1. Conception P1, P2, P3 envoyée à COORD2 avant tout code.
+   - P1 : hôte et coque.
+   - P2 : relais vers App sans remontage.
+   - P3 : preuves et mesures.
+2. P1 : la plus petite tranche possible, derrière la clé VITE_PERF_LAGE_ZUERST_1222 (AUS).
 
 ## 6. Reste
 - P5, P6.
