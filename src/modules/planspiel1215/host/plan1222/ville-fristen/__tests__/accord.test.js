@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { handPlan, handAusfuehren } from "../../hand/index.js";
 import { falscheWelt, AKTIONEN as A, ZELLE } from "../../hand/__tests__/_falsch.js";
 import { aenderungenVon, accordVon, haengtAb, wasGeht, accordSatz } from "../accord.js";
+import { tagIso } from "../../hand/form.js";
 import { alternativen } from "../alternative.js";
 
 const plan = (w, l, mehr = {}) => handPlan(l, { porten: w.p, accord: true, ...mehr });
@@ -21,6 +22,12 @@ describe("ville-fristen · relecture juste avant et nouvel accord (14.3, 16.8, G
     const w = falscheWelt(); let p = await plan(w, [A.fahrzeug]); w.welt.fz[0].mitarbeiterId = ""; p = (await ja(w, p)).neuerPlan;
     w.welt.fz[0].mitarbeiterId = "m3"; const zwei = await ja(w, p, { zugestimmt: ["a1"] }); expect(zwei.neuerPlan.runde).toBe(2); expect(w.namen()).toEqual([]);
     expect((await ja(w, zwei.neuerPlan, { zugestimmt: ["a1"] })).stand).toBe("ganz"); expect(w.namen()).toEqual(["zuordnen"]);
+  });
+  it("la personne conduit déjà un autre véhicule : dit avant le Ja, avec la phrase du Fuhrpark ; un motif le permet ; AUS : comme avant", async () => {
+    const w = falscheWelt(), m = A.fahrzeug.werte.mitarbeiterId; w.welt.fz.push({ id: "f9", kennzeichen: "B-XX 9", mitarbeiterId: m });
+    const s = (await plan(w, [A.fahrzeug])).schritte[0]; expect(s.stand).toBe("gesperrt"); expect(s.grund).toContain("fährt bereits B-XX 9");
+    expect((await plan(w, [{ ...A.fahrzeug, werte: { ...A.fahrzeug.werte, grund: "Werkstatt" } }])).schritte[0].stand).toBe("bereit");
+    expect((await handPlan([A.fahrzeug], { porten: w.p })).schritte[0].stand).toBe("bereit");
   });
   it("simple libellé : l'accord tient et tout part, avec le nouveau nom", async () => {
     const w = falscheWelt(), p = await plan(w, [A.fahrzeug]); w.welt.fz[0].kennzeichen = "B-YY 9";
@@ -52,5 +59,6 @@ describe("ville-fristen · relecture juste avant et nouvel accord (14.3, 16.8, G
     expect(await f(A.fahrzeug)).toEqual([["B-XX 2", "f2"]]); expect(await f(A.belegen)).toEqual([["Haus Süd", "u2"]]);
     expect(await f({ art: "plan.ersatz", werte: { ...ZELLE, abwesender: "Anton Beispiel", ersatz: "Carl Probe", ersatzMaId: "m3" } })).toEqual([["Berta Muster", "Berta Muster"]]); expect(w.namen()).toEqual([]);
   });
+  it("le jour du geste est celui de Berlin, été comme hiver, quelle que soit l'écriture du lundi", () => { expect(["2026-12-20T23:00:00.000Z", "2026-12-21", "21.12.2026"].map((m) => tagIso(m, 2))).toEqual(["2026-12-23", "2026-12-23", "2026-12-23"]); expect(tagIso("2026-07-05T22:00:00.000Z", 0)).toBe("2026-07-06"); });
   it("AUS : le résultat d'avant, sans nouveau plan", async () => { const w = falscheWelt(), p = await handPlan([A.fahrzeug], { porten: w.p }); w.welt.fz[0].mitarbeiterId = "m3"; const e = await handAusfuehren(p, { ja: true, porten: w.p }); expect(e.neuerPlan).toBeUndefined(); expect(e.schritte[0].stand).toBe("veraltet"); });
 });

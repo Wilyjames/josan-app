@@ -18,7 +18,7 @@ const REGLER = { heute: ["Jetzt eingestellt", F], darf: ["Dein Recht", R], art: 
 const FELDER = {
   "plan.ersatz": { abwesender: ["Eingeplant", Z], funktion: ["Funktion", Z], datum: ["Tag", Z], uhrzeit: ["Uhrzeit", Z], baustelle: ["Baustelle", L], sid: [null, Z] },
   "plan.senden": { offen: ["Personen ohne aktuellen Plan", Z], namen: ["Geht an", Z] }, "schicht.bestaetigen": { ...PERSON, uhrzeit: ["Uhrzeit", Z], baustelle: ["Baustelle", L] },
-  "fahrzeug.zuordnen": { fahrzeug: ["Fahrzeug", L], maId: [null, B], person: ["Fahrzeug ist bei", L] },
+  "fahrzeug.zuordnen": { fahrzeug: ["Fahrzeug", L], maId: [null, B], person: ["Fahrzeug ist bei", L], zweites: ["Schon ein Fahrzeug", B] },
   "fahrt.mitfahren": FAHRT, "fahrt.aussteigen": FAHRT, "fahrt.fahrer": FAHRT, "unterkunft.belegen": HAUS, "unterkunft.aendern": HAUS, "unterkunft.ausziehen": HAUS,
   "nachtrag.erfassen": { projekt: ["Projekt", L], gleiche: ["Gleiche Nachträge", F] }, "nachtrag.status": { betreff: ["Nachtrag", L], status: [null, F], stand: ["Stand", F], neu: ["Neuer Stand", L], weg: [null, F] },
   "antrag.entscheiden": { typ: ["Art", F], status: ["Stand", F], name: ["Person", L], recht: ["Dein Recht", R] }, "ln.anfordern": { titel: ["Baustelle", L], key: [null, Z], an: ["Geht an", Z], mahnungen: ["Erinnerungen", F] },
