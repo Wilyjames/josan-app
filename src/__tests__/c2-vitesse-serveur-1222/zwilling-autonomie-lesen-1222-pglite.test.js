@@ -1,5 +1,5 @@
 // ============================================================
-//  C2-VITESSE-SERVEUR (22.12.2026, compte 2) · 20261222124000_perf_zwilling_autonomie_lesen_1222 (PGlite, arbre entier,
+//  C2-VITESSE-SERVEUR (22.12.2026, compte 2) · 20261222125000_perf_zwilling_autonomie_lesen_1222 (PGlite, arbre entier,
 //  carte de clés de la prod, monde grossi : scripts/c2-vitesse/gross.mjs).
 //   ① zwilling_autonomie_stufen_1222() = zwilling_autonomie_stufen(), ligne à ligne (1 535 lignes), et
 //      clé perf:zwilling_autonomie_lesen_1222 AN = AUS à l'octet (zwilling_autonomie_lesen, Chefin ET un compte Büro hors
@@ -24,8 +24,8 @@ const PROD = { ...JSON.parse(fs.readFileSync(path.join(HIER, "../guten-tag-1215/
   "zwilling:regler_1213": "an", "tagesbericht:ablauf": "an", "tagesbericht:modul": "an" };
 const J = (x) => JSON.stringify(x);
 const NEU = "perf:zwilling_autonomie_lesen_1222";
-const MIG = "supabase/migrations/20261222124000_perf_zwilling_autonomie_lesen_1222.sql";
-const INV = "supabase/rollback/20261222124000_perf_zwilling_autonomie_lesen_1222_inverse.sql";
+const MIG = "supabase/migrations/20261222125000_perf_zwilling_autonomie_lesen_1222.sql";
+const INV = "supabase/rollback/20261222125000_perf_zwilling_autonomie_lesen_1222_inverse.sql";
 const KARTEN = {
   prod: {},
   ohne_autopilot: { "zwilling:autopilot_1214": "aus" },

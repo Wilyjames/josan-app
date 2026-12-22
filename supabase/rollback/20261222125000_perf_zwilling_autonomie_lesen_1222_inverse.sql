@@ -1,5 +1,5 @@
 -- =============================================================================
--- INVERSE de 20261222124000_perf_zwilling_autonomie_lesen_1222 (C2-VITESSE-SERVEUR, 22.12.2026) : zwilling_autonomie_lesen reprend
+-- INVERSE de 20261222125000_perf_zwilling_autonomie_lesen_1222 (C2-VITESSE-SERVEUR, 22.12.2026) : zwilling_autonomie_lesen reprend
 -- le corps de 20261214120800 à l'octet ; les deux fonctions neuves sont retirées. Idempotent.
 -- Plus simple : laisser la migration et remettre read_from["perf:zwilling_autonomie_lesen_1222"] à « aus » (effet immédiat).
 -- =============================================================================
