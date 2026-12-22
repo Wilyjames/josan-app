@@ -53,6 +53,7 @@ function vorabLesungen(app, profil) {
 
 /** Tout ce que la ville reçoit, depuis les lectures existantes (pur sauf l'appel de `laden`). */
 export async function appDatenLaden(app, profil, laden = quellenLesen) {
+  if (app && app._innenZuerst) { const z = app._innenZuerst; await z.da; if (app._innenZuerst === z) delete app._innenZuerst; }   // retour d'un écran : le bâtiment ouvert d'abord (host/rueckweg1222.js ; clé AUS : champ absent)
   const heute = chiffresC1217An() ? heuteBerlin() || heuteIso() : heuteIso();   // C8 17.12 C7 (hotfix:chiffres_c_1217) : « heute » à Berlin ; AUS : l'heure de l'appareil
   if (ohneFakezahlenAn()) { if (app.ohneFakezahlen !== true) { app.ohneFakezahlen = true; neuMalen(); } } else if (app.ohneFakezahlen) delete app.ohneFakezahlen;   const vorab = schnellAn() && !(laden && (laden.voll || laden.filPorten)) ? vorabStarten(vorabLesungen(app, profil)) : null; let quellen = null; try { quellen = await laden({ profil, heute }); } catch { quellen = null; }   // HOTFIX 19.12. fix:planspiel_keine_fakezahlen_1219 : la clé AVANT les lectures (la ville est déjà peinte) ; AUS : rien
   const q = quellenNachSicht(quellen || {});   /* concept:v2_baustelle_rechte_1222 (AUS, ou compte sans restriction : le même objet) */

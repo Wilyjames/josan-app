@@ -16,7 +16,7 @@ import { dingKasten, KOPF, naechstesDing, raumKaesten, schilderSetzen } from "./
 import { Gebaeude } from "./Gebaeude.jsx";
 import { Fiche } from "./Fiche.jsx";
 import { BAU_CSS } from "./stil.js";
-import { beiRueckkehr, ortGemerkt, ortMerken, rueckkehrFertig, schirmOeffnen, vorgemerktFuer, vorgemerktGenommen } from "../../../../host/rueckweg1222.js";
+import { beiNeulesen, beiRueckkehr, ortGemerkt, ortMerken, rueckkehrFertig, schirmOeffnen, vorgemerktFuer, vorgemerktGenommen } from "../../../../host/rueckweg1222.js";
 import { zielReiterStellen } from "../../../../host/zielReiter1222.js";
 const schirm = (F) => (pfad, g) => { const da = schirmOeffnen(pfad); if (da) zielReiterStellen(pfad, { geste: g && g.id, tag: F && F.tag, id: F && F.id }); return da; };
 
@@ -129,6 +129,8 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
     return () => { ab(); cancelAnimationFrame(uhr); };
   }, []);   // eslint-disable-line react-hooks/exhaustive-deps
 
+  const [liest, setLiest] = useState(false); useEffect(() => beiNeulesen(setLiest), []);   // au retour d'une action : l'état montré est encore celui d'avant
+
   // bâtiment entier : l'étiquette entière pour ce qui est arrêté ou attend ; le reste, son signe (toucher, survol ou zoom l'ouvre)
   const nah = hochkant ? faktor >= 0.45 : faktor > ganz + 0.03 && faktor >= 0.8;
   const zeigtVoll = (o) => nah || o.zustand === "blockiert" || o.zustand === "offen" || (!!wahl && V.ids.has(o.id));
@@ -200,7 +202,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
       <div className="pi-rahmen">
         {leiste && <Leiste pfad={fil} titel={ort.titel} onZiel={onZiel} onZurueck={onZurueck} aktionen={aktionen} kw={M.kw} />}
         <div className="el" ref={huelle} data-wahl={wahl ? "" : undefined} data-klein={faktor < 0.8 ? "" : undefined} data-winzig={faktor < 0.5 ? "" : undefined} data-schmal={schmal ? "" : undefined} data-hochkant={hochkant ? "" : undefined} onKeyDown={taste}>
-          <header className="el-kopf"><div><p>{M.frage}</p><h2>{satz}</h2>{mehr && <p>{mehr}</p>}</div>
+          <header className="el-kopf"><div><p>{M.frage}</p><h2>{satz}</h2>{liest && <p className="el-liest" role="status">Wird neu gelesen …</p>}{mehr && <p>{mehr}</p>}</div>
             <div className="gb-werkzeug">
               {halte.length > 0 && <button type="button" className="gb-halt" onClick={() => waehle(halte[(hier + 1) % halte.length].id)}>{hier < 0 ? "Zum ersten Halt" : halte.length > 1 ? `Nächster Halt (${hier + 1} von ${halte.length})` : "Der einzige Halt"}</button>}
               <span className="gb-zoom" role="group" aria-label="Größe"><button type="button" aria-label="Kleiner" onClick={() => zoom(faktor / 1.25)}>−</button><button type="button" aria-pressed={Math.abs(faktor - alles) < 0.005} onClick={() => { setK(hochkant && Math.abs(faktor - alles) < 0.005 ? null : alles); requestAnimationFrame(() => { if (rahmen.current) { rahmen.current.scrollLeft = 0; rahmen.current.scrollTop = 0; } }); }}>Ganz</button><button type="button" aria-label="Größer" onClick={() => zoom(faktor * 1.25)}>+</button></span>

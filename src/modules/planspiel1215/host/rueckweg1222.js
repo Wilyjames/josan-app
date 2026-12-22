@@ -41,7 +41,14 @@ export const rueckwegOffen = () => !!WEG;
 const weg = () => { try { const k = document.getElementById(KNOPF_ID); if (k) k.remove(); } catch { /* sans page */ } };
 /** L'action vient d'être faite sur le vrai écran : le bâtiment ouvert se relit tout de suite, sans attendre que toute la ville soit relue
  *  (sinon l'objet garde plusieurs secondes son ancien état, comme si rien n'avait été fait). */
-const neuLesen = () => { try { const i = window.PL_APP.innen; if (typeof i.neu === "function") i.neu(); } catch { /* sans couche ouverte */ } };
+const neuLesen = () => { try { const app = window.PL_APP; if (app._innenSchicht && typeof app.innen.neu === "function") { innenZuerst(app); app.innen.neu(); } } catch { /* sans couche ouverte */ } };
+/** Tant que le bâtiment se relit après une action, il le dit : ce qu'on voit encore est l'état d'avant. */
+let LIEST = false; const LESER = new Set(); const liestSetzen = (v) => { LIEST = v; for (const f of [...LESER]) f(v); };
+export function beiNeulesen(f) { LESER.add(f); f(LIEST); return () => { LESER.delete(f); }; }
+/** La ville relit tout au retour ; cachée derrière le bâtiment, elle attend que lui soit relu (6 s au plus). Sinon sa lecture occupe la
+ *  machine, puis annule celle du bâtiment et la recommence : mesuré au banc, 18 s avant que l'objet change. */
+export const INNEN_ZUERST_MS = 6000;
+export function innenZuerst(app, ms = INNEN_ZUERST_MS) { let los; const da = new Promise((r) => { los = r; }); const uhr = setTimeout(los, ms); liestSetzen(true); app._innenZuerst = { da, los: () => { clearTimeout(uhr); liestSetzen(false); los(); } }; return app._innenZuerst; }
 /** La ville est de nouveau là : plus de bouton, plus d'attente. */
 export function rueckwegDa() { if (!WEG) return false; WEG = null; MERK.zurueck = true; weg(); if (AB) AB(); neuLesen(); for (const f of [...HOERER]) f(); return true; }
 /** La vue rend l'endroit : `f` tout de suite si le retour a déjà eu lieu, sinon quand il a lieu (la ville peut remonter la vue avant ou

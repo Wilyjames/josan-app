@@ -20,7 +20,7 @@ export const tt = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0
 export const T = (n) => plus(TAG, n);
 export const ERSATZ = P[15], AUSFALL_C = P[9], ORT = Object.fromEntries(BAUSTELLEN.map((b) => [b.id, b.name]));
 
-export async function faelleSaeen(db, { konten, nachweisEndet = false, scheinEndet = false }) {
+export async function faelleSaeen(db, { konten, nachweisEndet = false, scheinEndet = false, funkUmbuchen = false }) {
   const q = async (s, p) => (await db.query(s, p)).rows;
   const holen = async (k) => { const r = await q("select value from public.app_state where key = $1", [k]); const v = r.length ? r[0].value : null; return typeof v === "string" ? JSON.parse(v) : v; };
   const kv = (k, w) => q("insert into public.app_state (key, value, version) values ($1, $2, 900001) on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1", [k, JSON.stringify(w)]);
@@ -38,6 +38,9 @@ export async function faelleSaeen(db, { konten, nachweisEndet = false, scheinEnd
   if (!r || !r.ok) throw new Error("semaine : " + JSON.stringify(r).slice(0, 300));
   const m = await holen("state:material");
   m.inventar = m.inventar.filter((x) => x.id !== "w2-funk"); m.inventar.push({ id: "w2-funk", name: "Funkgerät (Übung)", kategorie: "kommunikation", einheit: "Stück", bestand: 1, mindest: 0, preis: 1, standort: "Übungslager", notiz: null, createdAt: `${T(-90)}T08:00:00Z` });
+  // C6, second temps : une deuxième radio existe, mais elle est restée sur une Baustelle dont la semaine est finie
+  m.bewegungen = m.bewegungen.filter((b) => b.id !== "w2-funk-aus");
+  if (funkUmbuchen) { m.inventar.find((x) => x.id === "w2-funk").bestand = 2; m.bewegungen.push({ id: "w2-funk-aus", artikelId: "w2-funk", typ: "ausgabe", menge: 1, baustelle: ORT.E, wer: "Lager (Übung)", empfaenger: P[3].name, empfaengerId: P[3].id, ts: `${plus(HEUTE, -2)}T08:00:00Z` }); }
   m.inventar.find((x) => x.id === "pa-m4").bestand = 10;   // les Handlampen de Probeheim suffisent : seul le cas étudié manque
   for (const b of m.bewegungen) if (!b.empfaengerId) { const p = P.find((x) => x.name === b.empfaenger); if (p) b.empfaengerId = p.id; }   // l'app connaît le porteur par son id : sans lui, elle refuse la Rückgabe
   await kv("state:material", m);
@@ -61,7 +64,20 @@ export async function faelleSaeen(db, { konten, nachweisEndet = false, scheinEnd
   const fg = await holen("state:fahrgemeinschaften");
   for (const x of fg.fahrgemeinschaften) { if (x.status === "durchgefuehrt") x.durchgefuehrt = true; x.status = "Bestätigt"; x.empfangen = Object.fromEntries((x.mitfahrer || []).map((m) => [m.maId, true])); }
   await kv("state:fahrgemeinschaften", fg);
-  const sp = (await q("select value from public.app_config where key = 'kv_spiegel'"))[0];
-  const f = []; for (const s of Object.keys((sp && sp.value) || {})) await q("select public.kv_spiegel_angleichen($1, true)", [s]).catch((e) => f.push(`${s}: ${String(e.message).slice(0, 80)}`));
-  return { tag: tag.slice(10), fehler: f };
+  return { tag: tag.slice(10), fehler: await angleichen(db) };
+}
+
+/** Les tables miroir suivent les états posés. */
+async function angleichen(db) {
+  const sp = (await db.query("select value from public.app_config where key = 'kv_spiegel'")).rows[0], f = [];
+  for (const s of Object.keys((sp && sp.value) || {})) await db.query("select public.kv_spiegel_angleichen($1, true)", [s]).catch((e) => f.push(`${s}: ${String(e.message).slice(0, 80)}`));
+  return f;
+}
+/** Ce que les chemins changent (une vraie action enregistrée) : photographié avant, reposé pour la largeur suivante. */
+const GEAENDERT = ["state:material", "state:fuelreq", "state:fuhrpark", "state:fahrgemeinschaften", "state:fahrgemeinschaft_vorschlaege", "state:unterkunft"];
+export async function bildNehmen(db) { return (await db.query("select key, value from public.app_state where key = any($1)", [GEAENDERT])).rows; }
+export async function bildStellen(db, bild) {
+  await db.query("select set_config('request.jwt.claims', '', false)");
+  for (const r of bild) await db.query("update public.app_state set value = $2, version = version + 1 where key = $1", [r.key, typeof r.value === "string" ? r.value : JSON.stringify(r.value)]);
+  return angleichen(db);
 }

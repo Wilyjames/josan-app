@@ -7,7 +7,7 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import { faelleSaeen, T, TAG, tt, ORT, P, ERSATZ, AUSFALL_C } from "./saat.mjs";
+import { faelleSaeen, bildNehmen, bildStellen, T, TAG, tt, ORT, P, ERSATZ, AUSFALL_C } from "./saat.mjs";
 
 export const AN = ["planspiel:innen_modell_1222", "planspiel:plan_konzept_1222", "planspiel:wenn_eins_1222", "planspiel:wenn_eins_optionen_1222", "unterkunft:meldung_status"];
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -122,5 +122,72 @@ export const WEGE = {
     await h.geste("Kosten schätzen"); await h.p.locator('[data-fuhrpark-key="pa-fpe-1"] input').first().fill("1"); await h.tippe('[data-anker="fuhrpark-panne-schaetzen"]', "Kosten schätzen"); await h.fertig(); soll("base : geschaetzt", (await e()).panneStatus === "geschaetzt", (await e()).panneStatus || null);
     const y = await h.zurueck((x) => x && /an die Leitung/.test(x.gesten.join())); soll("au retour : l'étape suivante", y.fiche && y.fiche.gesten.join() === "Rechnung an die Leitung senden", y); await bild("fuhrpark-panne");
   },
+  /** C4 : le lit du remplaçant est à lui jusqu'à la VEILLE. La nuit où il manque se dit, dans le calcul et dans le bâtiment. */
+  async c4({ h, w, kv, soll, bild }) {
+    const plan = JSON.stringify(await kv("state:unterkunft")); await w.oeffnen(); await w.waehl("person", AUSFALL_C.name.split(" ")[0]); await w.fertig(); const t = await w.text(); h.wege.push("Wenn?", `${AUSFALL_C.name} fällt aus`);
+    const nacht = (t.split(`${ORT.C} · `).find((x) => x.includes(tt(TAG))) || "").split("Schichten bleiben")[0];
+    soll("la nuit sans lit reste « zu bestätigen », avec sa cause", /zu bestätigen/.test(nacht) && /Nicht gedeckt: 1 × Bett/.test(nacht), nacht.slice(0, 260));
+    const davor = (t.split(`${ORT.C} · `).find((x) => x.includes(tt(T(-1)))) || ""); soll("la veille : le lit suffit", davor && !/Bett/.test(davor.split("Wegen:")[0]), davor.slice(0, 200));
+    soll("heures sans lit chiffrées", /Unterkunft\s*\n?nicht gedeckt\t?\s*0 Std\.\s*22,5 Std\./.test(t), (t.match(/Unterkunft[\s\S]{0,60}/) || [])[0]); await bild("c4-wenn");
+    soll("rien d'écrit", plan === JSON.stringify(await kv("state:unterkunft")));
+  },
+  /** C5 : trois absences, un véhicule en panne, un ordre de plus. Une comparaison d'ensemble, le gain par Baustelle, aucun déplacement caché. */
+  async c5({ h, w, soll, bild }) {
+    const p = h.p; await w.oeffnen(); for (const i of [AUSFALL_C, P[5], P[8]]) await w.waehl("person", i.name.split(" ")[0]); await w.waehl("fahrzeug", "XX-UE 100"); await w.frage("auftrag"); const a = p.locator('[data-we-wahl="auftrag"]');
+    await a.locator('[aria-label^="Tag"] button', { hasText: tt(TAG).slice(0, 5) }).first().click(); await a.locator('[aria-label="Uhrzeit"] button', { hasText: "06:00–14:00" }).click(); await a.locator('button[aria-label$="einer mehr"]').first().click(); await a.locator(".we-haupt").click(); await w.fertig(); await warte(800);
+    h.wege.push("Wenn?", "3 × fällt aus", "XX-UE 100 fällt weg", `Neuer Auftrag ${tt(TAG)}`); const t = await w.text(), b = await w.baustellen();
+    soll("les cinq faits ensemble", (t.match(/fällt aus/g) || []).length >= 3 && /XX-UE 100 fällt weg/.test(t) && /Neuer Auftrag/.test(t), t.slice(0, 300)); soll("des solutions comparées", /A · empfohlen/.test(t) && /\nB\n/.test(t), t.slice(300, 900));
+    soll("le gain net de chaque Baustelle touchée", b.length >= 2 && b.every((x) => x.length === 4 && /Std\./.test(x[3])), b); const satz = (t.match(/Niemand, der schon eingeplant ist, wird verschoben\.|Wird verschoben: [^\n]+/) || [])[0]; soll("un poste confirmé déplacé serait nommé", !!satz, satz || null); await bild("c5-wenn");
+  },
+  /** C6 : une radio, deux postes à la même heure. Une seule fois comptée ; l'autre besoin dit ce qui manque et ne propose pas de fausse issue. */
+  async c6({ h, soll, bild }) {
+    await h.auf("prof.material"); const x = await h.ding(`bedarf:${ORT.A}|w2-funk`), y = await h.ding(`bedarf:${ORT.B}|w2-funk`), zu = [x, y].filter((f) => /Bestand reicht nicht/.test(f.text));
+    soll("exactement un des deux besoins est arrêté", zu.length === 1, [x.text.slice(0, 160), y.text.slice(0, 160)]); soll("il dit combien il manque ; aucun Umbuchen impossible n'est proposé", zu.length && /Es fehlen 1 Stück/.test(zu[0].text) && !zu[0].gesten.some((g) => /umbuchen/.test(g)), zu[0] && zu[0].gesten); await bild("c6-material");
+  },
+  /** C6, second temps : une autre radio dort sur une Baustelle finie : le transfert est proposé, puis fait. */
+  async c6b({ h, soll, bild }) {
+    await h.auf("prof.material"); const l = [await h.ding(`bedarf:${ORT.A}|w2-funk`), await h.ding(`bedarf:${ORT.B}|w2-funk`)], y = l.find((f) => f.gesten.some((g) => /umbuchen/.test(g)));
+    soll("le transfert possible est proposé, avec sa source", !!y && y.text.includes(ORT.E), l.map((f) => f.gesten)); await bild("c6-umbuchen"); if (!y) return;
+    await h.ding(y.id); const ort = await h.geste("Auf andere Baustelle umbuchen"); soll("l'écran du transfert s'ouvre", ort === "/matverfolgung", ort); await h.zurueck();
+  },
+  /** C7 : le permis finit le jour du départ, le trajet passe minuit ; un justificatif finit en pleine mission. */
+  async c7({ h, w, soll, bild }) {
+    await h.auf("prof.fahrgemeinschaft"); const d = (await h.dinge()).filter((x) => /^fahrgemeinschaft:/.test(x.id) && x.t.includes(ORT.C)); const f = await h.ding(`fahrgemeinschaft:pa-fg-C${(new Date(`${TAG}T12:00:00Z`).getUTCDay() + 6) % 7}`);
+    soll("le trajet de la nuit est arrêté : le permis ne couvre pas le retour", /Führerschein von .+ läuft vor der Rückfahrt ab/.test(f.text), [d, f.text.slice(0, 300)]); await bild("c7-fahrt");
+    await w.oeffnen(); await w.waehl("person", AUSFALL_C.name.split(" ")[0]); await w.fertig(); const t = await w.text(), nacht = (t.split(`${ORT.C} · `).find((x) => x.includes(tt(TAG))) || "").slice(0, 400);
+    soll("la nuit entière est jugée, pas seulement le jour du départ", /nicht möglich/.test(nacht), nacht); await bild("c7-wenn");
+  },
 };
 
+/** AU-2.4 : le même lit occupé, vu par chaque rôle. Un geste seulement pour qui tient la porte. */
+export async function rolleVorBett({ g, h, kv, soll, bild }, drole) {
+  if (g.griff) { soll(`${drole} : pas de ville pour ce rôle`, drole === "mitarbeiter", g.griff); return; }
+  const c = (await kv("state:unterkunft")).unterkuenfte.find((x) => x.baustelle === ORT.C); await h.auf("prof.unterkunft"); const da = await h.dinge();
+  if (drole === "mitarbeiter") { soll("un Mitarbeiter ne voit ni le lit d'un autre ni un geste", !da.some((x) => x.id.startsWith("bett:")), da.map((x) => x.id)); return; }
+  const f = await h.ding(`bett:${c.id}:Bett 4`); soll(`${drole} : période et gestes du lit`, f.text.includes(tt(TAG)) && f.gesten.length > 0, f.gesten); await bild(`rolle-${drole}`);
+}
+
+const FOLGE = ["c4", "c5", "c6", "material", "fahrgemeinschaft", "kraftstoff", "unterkunft", "fuhrpark"];
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+  const arg = (n, d = null) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : d; }, nur = arg("nur") ? arg("nur").split(",") : null, bilder = arg("bilder"), blatt = [];
+  const { bankStarten, KONTEN } = await import("../planspiel-abnahme-1222/bank.mjs"); if (!arg("karte")) throw new Error("--karte <clés de contrôle.tsv> fehlt");
+  const version = (await import("node:child_process")).execSync("git rev-parse HEAD").toString().trim();
+  const dist = arg("dist"), bank = await bankStarten({ karte: arg("karte"), an: AN, ...(dist ? { dist, bauen: false } : {}) }), kv = lesen(bank.db);
+  const lauf = async (g, breite, rolle, name, f) => {
+    if (nur && !nur.includes(name)) return; const h = haus(g), s = { weg: name, rolle, breite, woche: "erfunden (saat.mjs)", soll: [] }; blatt.push(s);
+    const soll = (was, ok, bekommen = null) => { s.soll.push({ erwartet: was, ok: !!ok, bekommen: ok && JSON.stringify(bekommen || "").length > 400 ? "wie erwartet" : bekommen }); console.log(`${ok ? "  ok  " : "  NEIN"} ${breite} ${name} · ${was}${ok ? "" : ` → ${JSON.stringify(bekommen).slice(0, 700)}`}`); };
+    const bild = async (n) => { if (bilder) await g.bild(path.join(bilder, `${n}-${breite}.png`)); };
+    try { await f({ g, h, w: wenn(g), kv, soll, bild }); } catch (e) { soll("le chemin va jusqu'au bout", false, String(e.message || e).slice(0, 500)); await bild(`fehler-${name}`).catch(() => {}); }
+    s.klicks = h.wege;
+  };
+  await faelleSaeen(bank.db, { konten: KONTEN }); const anfang = await bildNehmen(bank.db);
+  for (const breite of arg("breite", "1440,390").split(",").map(Number)) {
+    await bildStellen(bank.db, anfang); const g = await bank.sitzung({ drole: "chefin", breite }); for (const n of FOLGE) await lauf(g, breite, "chefin", n, WEGE[n]); await g.zu();
+    if (!nur || nur.includes("rollen")) for (const r of ["unterkunft", "mitarbeiter"]) { const x = await bank.sitzung({ drole: r, breite }); await lauf(x, breite, r, "rollen", (c) => rolleVorBett(c, r)); await x.zu(); }
+    if (!nur || nur.includes("c6b")) { await faelleSaeen(bank.db, { konten: KONTEN, funkUmbuchen: true }); const x = await bank.sitzung({ drole: "chefin", breite }); await lauf(x, breite, "chefin", "c6b", WEGE.c6b); await x.zu(); }
+    if (!nur || nur.includes("c7")) { await faelleSaeen(bank.db, { konten: KONTEN, nachweisEndet: true, scheinEndet: true }); const x = await bank.sitzung({ drole: "chefin", breite }); await lauf(x, breite, "chefin", "c7", WEGE.c7); await x.zu(); }
+  }
+  await bank.zu(); const nein = blatt.flatMap((s) => s.soll.filter((x) => !x.ok).map((x) => `${s.breite} ${s.weg} : ${x.erwartet}`)), zahl = blatt.reduce((n, s) => n + s.soll.length, 0);
+  if (arg("json")) fs.writeFileSync(arg("json"), JSON.stringify({ version, schalter: AN, wege: blatt }, null, 1));
+  console.log(`${zahl - nein.length} von ${zahl} gehalten${nein.length ? `\n${nein.join("\n")}` : ""}`); process.exit(nein.length ? 1 : 0);
+}

@@ -50,3 +50,15 @@ describe("l'onglet et le jour du geste", () => {
     expect(klick).not.toHaveBeenCalled(); expect(zielReiterStellen("/fuel", { geste: "kraftstoff.annehmen" }, w)).toBe(false);
   });
 });
+
+describe("au retour, le bâtiment ouvert se relit avant la ville", () => {
+  it("la ville attend sa lecture, au plus le délai", async () => {
+    const { innenZuerst, beiNeulesen, INNEN_ZUERST_MS } = await import("../rueckweg1222.js"), app = {}, spur = [], sagt = []; beiNeulesen((v) => sagt.push(v));
+    innenZuerst(app).da.then(() => spur.push("a")); await vi.advanceTimersByTimeAsync(INNEN_ZUERST_MS - 1); expect(spur).toEqual([]); await vi.advanceTimersByTimeAsync(1); expect(spur).toEqual(["a"]);
+    const z = innenZuerst(app); z.da.then(() => spur.push("b")); z.los(); await vi.advanceTimersByTimeAsync(0); expect(spur).toEqual(["a", "b"]);
+    expect(sagt).toEqual([false, true, true, false]);   // « Wird neu gelesen … » jusqu'à la vraie fin de la lecture, pas jusqu'au délai
+  });
+  it("les deux bouts du signal : le moteur le donne, les données de la ville l'attendent", () => {
+    expect(quelle("planspiel1215/host/innenMotor.jsx")).toContain("lesen={lesenZuerst}"); expect(quelle("planspiel1215/host/appDaten.jsx")).toContain("await z.da");
+  });
+});

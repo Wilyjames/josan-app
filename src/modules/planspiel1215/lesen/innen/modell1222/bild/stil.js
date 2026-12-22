@@ -109,6 +109,7 @@ export const BAU_CSS = `
 .el .gb-weglein li[data-z=ja]::after{background:var(--el-ok);border-color:var(--el-ok)}.el .gb-weglein li[data-z=offen]::after{border-color:var(--el-warn)}.el .gb-weglein li[data-z=nein]::after{background:var(--el-rot);border-color:var(--el-rot)}.el .gb-weglein li[data-z=ng]::after{border-style:dotted}
 .el .gb-weglein b{font-weight:650}.el .gb-weglein span{display:block;color:var(--el-tx);font-size:var(--fs-sm,.8125rem)}
 .el .gb-mehr{margin-top:.75rem}
+.el .el-liest{color:var(--el-cy)!important;font-weight:600}
 .el .el-ersatz{margin-top:.75rem;padding:.75rem;border:1px solid var(--el-cy);border-radius:.75rem}.el .el-ersatz h4:first-child{margin-top:0}.el .el-ersatz h5{margin:.625rem 0 .25rem;font-size:var(--fs-sm,.8125rem);font-weight:650;color:var(--el-leise)}
 .el .el-ersatz>*+div{margin-top:.5rem}.el .el-ersatz>.el-wer{margin-top:.5rem}
 .el .el-wahl{display:grid;gap:.25rem}.el .el-wahl :is(button,p){display:grid;width:100%;min-height:2.75rem;align-content:center;padding:.25rem .75rem;border:1px solid var(--el-rand);border-radius:.625rem;background:var(--ps-nacht2,#0B1722);text-align:left}.el .el-wahl button{cursor:pointer}.el .el-wahl button:hover{border-color:var(--el-cy)}

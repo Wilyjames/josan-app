@@ -258,9 +258,12 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     je.set(A, W);
     return W;
   };
+  // C2-PS-INNEN-W2 1222 : au retour d'un écran (host/rueckweg1222.js, clé planspiel:innen_modell_1222 ; sinon le champ n'existe pas), le bâtiment
+  // est relu d'abord ; la ville attend ce signal (appDaten.jsx). Un temps pour le dessiner avant de rendre la machine.
+  const lesenZuerst = (ref) => { const z = app._innenZuerst, p = lesen(ref); if (z) p.then(() => setTimeout(z.los, 400), z.los); return p; };
   const malen = () => {
     const s = app._innenSchicht; if (!s) return;
-    s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtMit} standZusatz={standZusatz} kopfZeile={zeitZeile()}
+    s.wurzel.render(<InnenSchicht {...s.props} lesen={lesenZuerst} ansichtLaden={ansichtMit} standZusatz={standZusatz} kopfZeile={zeitZeile()}
       fokusHalten={innenDomaeneAn("ablauf", an)} {...(s.Fuss ? { [s.fussOben ? "fussOben" : "fuss"]: <s.Fuss {...s.fussProps} {...fussDazu(s)} /> } : {})} />);   // ABLÄUFE 1218 : clé AUS, la couche d'hier · PLANSPIEL 1221 : sans pied, la couche d'hier
   };
   // PLANSPIEL 1221 : le pied du lieu ouvert (host/innenPied1221.js), chargé à la demande ; ses props relues à chaque rendu (dazu)
