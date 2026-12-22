@@ -155,7 +155,3 @@ describe("④ clé AUS : la porte posée au démarrage est inerte (= jamais pos�
   });
 });
 
-describe("⑤ paie : PAIE_NAME de C, aucun fichier de paie lu par ce banc", () => {
-  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
-  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
-});

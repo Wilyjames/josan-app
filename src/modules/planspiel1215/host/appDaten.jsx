@@ -4,7 +4,7 @@
 //  (ni quellen.js, ni les lecteurs, ni le pont des gestes) n'entre dans les morceaux de l'app (build du 15.12 : +560 ko évités
 //  dans « geteilt »).
 // ============================================================
-import { neuMalen } from "./neuMalen.js"; import { quellenNachSicht, namenNachSicht } from "./baustelleSicht1222.js";   // C2-KONZEPT-RECHTE P1 (§16.5)
+import { neuMalen } from "./neuMalen.js"; import { quellenNachSicht, namenNachSicht, innenStammNachSicht } from "./baustelleSicht1222.js";   /* C2-KONZEPT-RECHTE P1 (§16.5) */ import { heuteBereit } from "./plan1222/heute/platz.js"; import { heuteBauen } from "./plan1222/heute/einbauen.js"; heuteBereit(heuteBauen);   /* PLAN 1222 : seulement déposé ; calculé clé fix:planspiel_stand_heute_1222 AN */
 export { quellenLesen } from "./quellen.js";
 import { werteAus } from "./werte.js";
 import { quellenLesen, rechteAus, schritteAus, LESER } from "./quellen.js";
@@ -13,7 +13,7 @@ import { projekteDerWoche, ketteAus } from "./quellenLeser.js";
 import { baustellenQuellen, baustellenNamenLesen, lesezeit } from "./baustellenQuelle.js"; import { lesenBaustellen } from "../lesen/baustellen.js";   // BAUSTELLEN 1218 (AUS : rien)
 import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert, sollZusatz, sollGestenAn, sollGestenWert } from "./gestenBruecke.js";
 import { autopilotNetzAn, autopilotZusatz, netzZusatz, a3Wert } from "./gestenBruecke.js";
-import { tor } from "../../zwillingRegler/leitstand/laden.js";
+import { tor, quellenHaltenAnlegen, stammHalten } from "./plan1222/quellen/anlegen.js";
 import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn, ohneFakezahlenAn } from "./schalter.js"; import { namenNachRecht } from "./namenRecht.js"; import { schalterAn as namenSchalterAn } from "../../../lib/schalterKarte.js";   /* A39 (AUS : la liste d'avant) */ import { pulsRelesenBauen } from "./pulsLesen.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js"; import { ficheSaeubernPlanen } from "./saeubernSpaet1219.js";
 import { spiegelAn, spiegelAus, brueckenAus, spiegelZeilen } from "./spiegel.js";
 import { zustandStand } from "../../zwillingZustand/zustand.js";
@@ -41,7 +41,7 @@ const heuteIso = () => { const d = new Date(); return `${d.getFullYear()}-${Stri
 export async function appDatenLaden(app, profil, laden = quellenLesen) {
   const heute = chiffresC1217An() ? heuteBerlin() || heuteIso() : heuteIso();   // C8 17.12 C7 (hotfix:chiffres_c_1217) : « heute » à Berlin ; AUS : l'heure de l'appareil
   if (ohneFakezahlenAn()) { if (app.ohneFakezahlen !== true) { app.ohneFakezahlen = true; neuMalen(); } } else if (app.ohneFakezahlen) delete app.ohneFakezahlen;   let quellen = null; try { quellen = await laden({ profil, heute }); } catch { quellen = null; }   // HOTFIX 19.12. fix:planspiel_keine_fakezahlen_1219 : la clé AVANT les lectures (la ville est déjà peinte) ; AUS : rien
-  const q = quellenNachSicht(quellen || {});   // concept:v2_baustelle_rechte_1222 (AUS, ou compte sans restriction : le même objet)
+  const q = quellenNachSicht(quellen || {});   /* concept:v2_baustelle_rechte_1222 (AUS, ou compte sans restriction : le même objet) */
   // PLANSPIEL A3 17.12. (clé planspiel:autopilot_netz_1217, AUS : rien n'est lu) : les niveaux de l'Autopilot, Leitung seulement
   const teil = q._teil instanceof Set ? q._teil : null; if (teil) delete q._teil;   // JUMEAU LIVE 1218 · E2 : relecture ciblée (AUS : jamais posé)
   if (autopilotNetzAn(q.karte) && rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) && (!teil || teil.has("autopilotStufen"))) { try { const s = await tor("autopilot_stufen_lesen", {}); q.autopilotStufen = s && !s.fehler ? s : null; } catch { q.autopilotStufen = null; } }   if (lesbarAn() && rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG)) q.einstellenStamm = teil && !teil.has("einstellenStamm") ? (app._q && app._q.einstellenStamm) || null : await lesbarStammLesen();   // ROUGES 19.12 (fix:planspiel_einstellen_lesbar_1219, AUS : rien n'est lu)
@@ -67,7 +67,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   // BAUSTELLEN 1218 (planspiel:baustellen_1218) : toutes les Baustellen réelles, KW par KW, sans aucun nom de personne ; le carnet
   // des Stammdaten (noms seulement) est relu à chaque lecture complète, gardé lors d'une relecture ciblée. AUS : rien n'est lu, aucun champ.
   if (baustellenAn()) {
-    if (!teil || !Object.prototype.hasOwnProperty.call(q, "baustellenNamen")) { q.baustellenNamen = namenNachSicht(await baustellenNamenLesen()); q.baustellenNamenAm = new Date().toISOString(); }
+    if (!teil || !Object.prototype.hasOwnProperty.call(q, "baustellenNamen")) { q.baustellenNamen = namenNachSicht(await stammHalten("baustellenNamen", baustellenNamenLesen)); q.baustellenNamenAm = new Date().toISOString(); }
     try {
       const v = ketteAus(q.leitstand || null, heute);
       app.baustellen = lesenBaustellen({ baustellen: baustellenQuellen({ leitstand: q.leitstand || null, namenBuch: q.baustellenNamen, standard: v && v.fenster ? v.fenster.montag : null, gelesenAm: lesezeit(q.leitstand), namen: namenNachRecht(profil, { an: namenSchalterAn }) ?? PLANSPIEL_PROFILE.includes(profil) /* le bureau voit les noms (le Chef, 18.12. 19:23) */ }) }, { profil, heute });
@@ -84,7 +84,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   app.rechte = rechte;
   // FIDÉLITÉ 16.12 : la relecture des dossiers en cours (la même lecture, ablaufRepository.liste) toutes les 60 s, seulement
   // quand la ville est à l'écran et l'onglet visible ; elle s'arrête d'elle-même quand la ville n'existe plus. Aucun canal neuf.
-  app._q = q; app._profil = profil; app._heute = heute;
+  app._q = q; app._profil = profil; app._heute = heute; quellenHaltenAnlegen(app, { profil, laden, nachladen: appDatenLaden });
   if (!app._relesen && typeof window !== "undefined") {
     const tick = async () => {
       if (!document.querySelector(".ps1215")) { app._relesen = null; return; }
@@ -140,7 +140,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   // Une lecture de plus, le carnet des Stammdaten (noms des Baustellen, [{ id, name }] des Mitarbeiter ; la même que la ville),
   // gardée lors d'une relecture ciblée ; les autres sources sont celles déjà lues (q). Une couche ouverte se relit (E2).
   if (innenMotorAn()) {
-    if (!teil || !Object.prototype.hasOwnProperty.call(q, "innenStamm")) { const ist = await innenStammdatenLesen(); q.innenStamm = { ...ist, carnet: namenNachSicht(ist.carnet) }; }
+    if (!teil || !Object.prototype.hasOwnProperty.call(q, "innenStamm")) q.innenStamm = innenStammNachSicht(await stammHalten("innenStamm", innenStammdatenLesen));
     const st = q.innenStamm || {};
     app._innenQ = innenQuellen(q, { stammdatenMitarbeiter: st.mitarbeiter || null, baustellenNamen: st.carnet || null });
     app._innenMinute = Math.floor(Date.now() / 60000);   // MONTAGES · QUELLEN : la minute de cette lecture, celle des tampons (jamais inventée)

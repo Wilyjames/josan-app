@@ -4,7 +4,7 @@
 --  Clés : read_from['vernetzung:luecken_<domaine>_1217'] = 'an' (une par domaine : verw, plan, terrain, ln, projekte, res, komm, netz, geld, notation), avec
 --  vernetzung:ereignis_1217 (V7), les exécuteurs (V5) et la maîtresse. La paie n'a pas de clé ici (V11).
 --  ① vernetzung_folgen : colonne luecke (domaine du trou) ; 18 suites de plus (trous E1 avec cible).
---  ② vernetzung_kettenende : 134 fins de chaîne confirmées (trous E4 sans suite au catalogue).
+--  ② vernetzung_kettenende : 139 fins de chaîne confirmées (trous E4 sans suite au catalogue).
 --  ③ vernetzung_luecken_an(p_domaine) → boolean ; colonne kreis : 54 suites du catalogue qui reviennent vers leur
 --     déclencheur, plafonnées à 3 (le même plafond que le client, ereignis.js).
 --  ④ vernetzung_ereignis_melden redéfinie (corps de 20261217120600) : une suite V8 ne compte que sous la clé de son domaine.
@@ -109,6 +109,7 @@ insert into public.vernetzung_kettenende (ablauf_id, domaene) values
   ('D1.app.arbzgAusnahme', 'plan'),
   ('D1.app.assistentMeldung', 'plan'),
   ('D1.app.baustelleLoeschen', 'plan'),
+  ('D1.app.demoLadenModule', 'plan'),
   ('D1.app.einsatzplanungEntfernen', 'plan'),
   ('D1.app.erloesZuordnen', 'plan'),
   ('D1.app.ersatzKette', 'plan'),
@@ -144,8 +145,10 @@ insert into public.vernetzung_kettenende (ablauf_id, domaene) values
   ('D1.befehle.durchfuehrung', 'plan'),
   ('D1.befehle.materialAusgabe', 'plan'),
   ('D1.befehle.tankAnfrage', 'plan'),
+  ('D1.bestaetigung.erinnerungMitteilungenAblegen', 'plan'),
   ('D1.bestaetigung.planUmbau', 'plan'),
   ('D1.bestaetigung.umbenennen', 'plan'),
+  ('D1.bestaetigung.wochenprojektionSetzen', 'plan'),
   ('D1.dispoteam.anfragen', 'komm'),
   ('D1.dispoteam.anheften', 'komm'),
   ('D1.dispoteam.aufgabeErledigen', 'komm'),
@@ -185,6 +188,8 @@ insert into public.vernetzung_kettenende (ablauf_id, domaene) values
   ('D1.maTeamB1.teamChat', 'terrain'),
   ('D1.maTeamB2.gruppe', 'terrain'),
   ('D1.maTeamB2.schwarzesBrett', 'terrain'),
+  ('D1.projekte.planLvGlockeSenden', 'projekte'),
+  ('D1.stammdaten.wochenkontingentSetzen', 'verw'),
   ('D2.ln.nachtragAbrechnen', 'ln'),
   ('D2.tagesbericht.datenschutzSelbst', 'netz'),
   ('D2.tagesbericht.dialogAntworten', 'netz'),

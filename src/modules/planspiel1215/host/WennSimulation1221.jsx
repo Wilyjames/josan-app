@@ -10,6 +10,7 @@ import { createRoot } from "react-dom/client";
 import { appStand, appStandAbonnieren, appStandVersion } from "../../v2/anschluss/appStand.js";
 import { wocheLesen, personenDerWoche, ausfall, fahrzeugeLesen, fahrzeugWeg } from "../../v2/ansicht/szenarienEcht/modell.js";
 import { stadtMarken, PROBE_SATZ } from "./wennSimulation1221.js";
+import { baustelleWegAn, baustellenDerWoche, baustelleWeg } from "./baustelleWeg1222.js";   // T7 planspiel:baustelle_weg_1222 (AUS : la troisième question n'existe pas)
 
 const FRAGEN = [["person", "Jemand fällt aus"], ["fahrzeug", "Ein Fahrzeug fällt weg"]];
 const NG = "nicht gelesen";
@@ -27,9 +28,33 @@ function Wahl({ label, eintraege, gewaehlt, setze }) {
   );
 }
 
+//  T7 (22.12.2026) : « Eine Baustelle fällt weg » — ce qui disparaît, qui devient libre, ce qui devient couvrable ailleurs.
+function BaustelleErgebnis({ r }) {
+  return (
+    <div className="pl-liste" data-wenn-ergebnis="baustelle">
+      <div className="pl-z pl-wenn-z" data-zustand="nicht_moeglich" data-wenn-weg="">
+        <span>{`${r.name}: fällt weg · ${r.weg.schichten} ${r.weg.schichten === 1 ? "Schicht" : "Schichten"} · ${r.weg.stunden}`}</span>
+        <p className="pl-wenn-w">{r.weg.zeilen.map((x) => `${x.wann}: ${x.posten}`).join(" · ")}</p>
+      </div>
+      <div className="pl-z pl-wenn-z" data-wenn-frei="">
+        <span>Dadurch frei</span>
+        <p className="pl-wenn-w">{r.frei.length ? r.frei.map((x) => `${x.name} (${x.tage})`).join(" · ") : "Niemand war hier eingeplant."}</p>
+      </div>
+      {r.zeilen.map((x, i) => (
+        <div key={i} className="pl-z pl-wenn-z" data-zustand={x.zustand} data-wenn-deckbar="">
+          <span>{`${x.wo} · ${x.wann}`}</span>
+          <p className="pl-wenn-w">{`${x.zustandText} · ${x.posten} · mit ${x.wer}`}</p>
+        </div>
+      ))}
+      <p className="pl-hinweis" data-wenn-offen="">{!r.offenVorher ? "Anderswo ist in dieser Woche keine Schicht offen." : r.nochOffen.length ? `Bleibt offen: ${r.nochOffen.map((x) => `${x.wo} · ${x.wann}`).join("; ")}.` : "Alle offenen Schichten dieser Woche werden deckbar."}</p>
+    </div>
+  );
+}
+
 function Ergebnis({ art, r }) {
   if (!r) return null;
   if (r.fehler) return <p className="pl-satz" data-wenn-fehler="">{r.fehler}</p>;
+  if (art === "baustelle") return <BaustelleErgebnis r={r} />;
   const z = r.zeilen || [];
   if (!z.length) return <p className="pl-satz" data-wenn-leer="">{art === "person" ? "Keine Schicht dieser Woche ist betroffen." : "Keine Schicht dieser Woche wird dadurch schlechter."}</p>;
   return (
@@ -47,7 +72,8 @@ function Ergebnis({ art, r }) {
 }
 
 /** `stand`/`heute` : bancs ; sinon l'état déposé par l'app et le jour de Berlin. `merk` : le choix gardé par l'hôte (relectures). */
-export function WennSimulation({ stand = undefined, heute = undefined, profil = null, merk = { art: null, wahl: null }, markieren = () => {}, projekte = () => null }) {
+export function WennSimulation({ stand = undefined, heute = undefined, profil = null, merk = { art: null, wahl: null }, markieren = () => {}, projekte = () => null, baustelleAn = baustelleWegAn }) {
+  const fragen = baustelleAn() ? [...FRAGEN, ["baustelle", "Eine Baustelle fällt weg"]] : FRAGEN;   // T7 (AUS : les deux questions d'hier)
   useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
   const st = stand === undefined ? appStand() : stand;
   const tag = heute || heuteBerlin();
@@ -58,9 +84,10 @@ export function WennSimulation({ stand = undefined, heute = undefined, profil = 
   const setWahl = (x) => { merk.wahl = x; setWahl0(x); };
   const personen = useMemo(() => personenDerWoche(w), [w]);
   const fz = useMemo(() => fahrzeugeLesen(st), [st]);
+  const baustellen = useMemo(() => baustellenDerWoche(w), [w]);   // T7
   const r = useMemo(() => {
     if (wahl == null || !w.gelesen) return null;
-    try { return art === "person" ? ausfall(w, wahl) : art === "fahrzeug" ? fahrzeugWeg(st, wahl, { heute: tag }) : null; } catch { return { fehler: "Für diese Auswahl kann die Probe nicht rechnen. Nichts wird angenommen.", zeilen: [] }; }
+    try { return art === "person" ? ausfall(w, wahl) : art === "fahrzeug" ? fahrzeugWeg(st, wahl, { heute: tag }) : art === "baustelle" ? baustelleWeg(w, wahl) : null; } catch { return { fehler: "Für diese Auswahl kann die Probe nicht rechnen. Nichts wird angenommen.", zeilen: [] }; }
   }, [art, wahl, w, st, tag]);
   const marken = useMemo(() => stadtMarken(r, art, projekte()), [r, art]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { markieren(marken); }, [marken]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -71,13 +98,14 @@ export function WennSimulation({ stand = undefined, heute = undefined, profil = 
       <p>{w.gelesen ? `Woche ${datum(w.von)} – ${datum(w.bis)}. Gerechnet wie in Zwilling-Steuerung › Szenarien. ${PROBE_SATZ}` : `Wochenplan: ${NG}. Ohne gelesenen Plan wird nichts durchgespielt.`}</p>
       {w.gelesen ? <>
         <div className="pl-liste" role="group" aria-label="Was wäre, wenn">
-          {FRAGEN.map(([id, t]) => <button key={id} type="button" className="pl-z" aria-pressed={art === id} data-wenn-frage={id} onClick={() => setArt(art === id ? null : id)}><span>{t}</span><em>{art === id ? "gewählt" : "auswählen"}</em></button>)}
+          {fragen.map(([id, t]) => <button key={id} type="button" className="pl-z" aria-pressed={art === id} data-wenn-frage={id} onClick={() => setArt(art === id ? null : id)}><span>{t}</span><em>{art === id ? "gewählt" : "auswählen"}</em></button>)}
         </div>
         {art === "person" ? (personen.length ? <Wahl label="Wer fällt aus?" eintraege={personen} gewaehlt={wahl} setze={setWahl} /> : <p className="pl-hinweis">In dieser Woche ist niemand eingeplant.</p>) : null}
         {art === "fahrzeug" ? (!fz.gelesen ? <p className="pl-hinweis">{`Fuhrpark: ${NG}.`}</p> : fz.fahrzeuge.length ? <Wahl label="Welches Fahrzeug fällt weg?" eintraege={fz.fahrzeuge} gewaehlt={wahl} setze={setWahl} /> : <p className="pl-hinweis">Im Fuhrpark ist kein Fahrzeug eingetragen.</p>) : null}
+        {art === "baustelle" ? (baustellen.length ? <Wahl label="Welche Baustelle fällt weg?" eintraege={baustellen} gewaehlt={wahl} setze={setWahl} /> : <p className="pl-hinweis">In dieser Woche ist keine Baustelle mit Schicht.</p>) : null}
         <Ergebnis art={art} r={r} />
         {r && !r.fehler && Array.isArray(r.nichtGelesen) && r.nichtGelesen.length ? <p className="pl-hinweis" data-wenn-quellen="">{`Nicht gelesen: ${r.nichtGelesen.join(", ")}`}</p> : null}
-        {marken ? <p className="pl-hinweis" data-wenn-stadt="">In der Stadt markiert: Einsatzleitung{art === "person" ? ", Teamleitung" : ", Fuhrpark"}{marken.orte.some((o) => o.startsWith("bs.")) ? ", die betroffenen Projekte der Woche" : ""}.</p> : null}
+        {marken ? <p className="pl-hinweis" data-wenn-stadt="">In der Stadt markiert: Einsatzleitung{art === "person" ? ", Teamleitung" : art === "baustelle" ? "" : ", Fuhrpark"}{marken.orte.some((o) => o.startsWith("bs.")) ? ", die betroffenen Projekte der Woche" : ""}.</p> : null}
       </> : null}
     </div>
   );

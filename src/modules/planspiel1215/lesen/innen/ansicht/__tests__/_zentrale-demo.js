@@ -1,6 +1,7 @@
 // PLANSPIEL-2 · E6 — monde de démonstration du quartier « Autopilot / Vernetzung » : le VRAI relevé pupitre.gen.json,
 // des réglages et des ordres INVENTÉS (aucun nom, aucun montant). Partagé par les bancs et les captures.
-import GEN from "../../../pupitre.gen.json";
+import { pupitreGen as d1Pupitre } from "../../../katalogD1Schalter1222.js";
+const GEN = d1Pupitre();   // fix:planspiel_katalog_d1_1222 (C2-ROUGES p14) : le Steuerpult que la ville lit — clé absente = celui de la prod, à l'octet
 import { DOMAENEN } from "../../../pupitre.js";
 import { lesenZentrale } from "../../../zentrale.js";
 
