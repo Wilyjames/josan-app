@@ -93,20 +93,20 @@ describe("takt() de la ville : lire tout, puis écrire", () => {
   const lies = (f) => fs.readFileSync(path.join(WURZEL, f), "utf8");
   const block = (q) => { const a = q.indexOf("      const lese1222 ="), e = q.indexOf("// perf:planspiel_schnell_1222 : lire tout", a); expect(a).toBeGreaterThan(0); expect(e).toBeGreaterThan(a); return q.slice(a, e).replace(/\}\s*$/, ""); };   // sans l'accolade du if (dekor …)
   const lauf = (an) => {
-    const spur = [];
+    const spur = [], zwilling = [];
     const linie = (n) => ({ getTotalLength: () => 100, getPointAtLength: (x) => { spur.push("L" + n); return { x: x + n, y: x * 2 + n }; } });
     const punkt = (n) => ({ a: {}, setAttribute(k, v) { spur.push("S" + n); this.a[k] = v; } });
     const LICHTER = [0, 1, 2].map((n) => ({ seg: "s" + n, t: n / 5, v: 0.3, wartet: n === 1, c: punkt(n) })); LICHTER.push({ seg: "fehlt", t: 0, v: 1, c: punkt(9) });
     const kreisG = punkt("k");
-    new Function("window", "LICHTER", "SEGP", "dt", "zeit", "kreisP", "kreisL", "kreisG", block(lies("docs/planspiel-1215/plan/p3-karte.js")))(
-      { PL_SCHNELL_1222: an == null ? undefined : () => an }, LICHTER, { s0: linie(0), s1: linie(1), s2: linie(2) }, 0.05, 3, linie(7), 100, kreisG);
-    return { spur, werte: [...LICHTER.map((l) => [l.t, l.c.a]), kreisG.a] };
+    new Function("window", "LICHTER", "SEGP", "dt", "zeit", "kreisP", "kreisL", "kreisG", "messPfad1222", block(lies("docs/planspiel-1215/plan/p3-karte.js")))(
+      { PL_SCHNELL_1222: an == null ? undefined : () => an }, LICHTER, { s0: linie(0), s1: linie(1), s2: linie(2) }, 0.05, 3, linie(7), 100, kreisG, (p) => { zwilling.push(p); return p; });
+    return { spur, zwilling: zwilling.length, werte: [...LICHTER.map((l) => [l.t, l.c.a]), kreisG.a] };
   };
   it("mêmes positions dans les trois cas ; AUS lit et écrit point par point, AN lit d'abord", () => {
     const ohne = lauf(null), aus = lauf(false), an = lauf(true);
     expect(aus).toEqual(ohne); expect(an.werte).toEqual(aus.werte);
     expect(aus.spur.join(" ")).toBe("L0 S0 S0 L1 S1 S1 L2 S2 S2 L7 Sk");
-    expect(an.spur.join(" ")).toBe("L0 L1 L2 L7 Sk S0 S0 S1 S1 S2 S2");
+    expect(an.spur.join(" ")).toBe("L0 L1 L2 L7 Sk S0 S0 S1 S1 S2 S2"); expect([ohne.zwilling, aus.zwilling, an.zwilling]).toEqual([0, 0, 4]);   // AN mesure sur les jumeaux
   });
   const zeile = (q, a, e) => { const i = q.indexOf(a), j = q.indexOf(e, i); expect(i).toBeGreaterThan(0); expect(j).toBeGreaterThan(i); return q.slice(i, j); };
   const kreis = (an) => {
@@ -115,6 +115,17 @@ describe("takt() de la ville : lire tout, puis écrire", () => {
     const r = new Function("gKreis", "el", "d", "appK", "schnell1222", `let kreisP, kreisL, kreisG;${zeile(lies("docs/planspiel-1215/plan/p3-karte.js"), '    gKreis.textContent = "";', "   // VIVANT 21.12 (Chef) : la lumière fait le tour")}; return kreisL;`)(gKreis, el, "M0 0L9 9", () => true, () => an);
     const flach = (n) => [n.tag, n.at, n.k.map(flach)]; return { spur, r, baum: gKreis.k.map(flach) };
   };
+  it("lauf (trains, signaux) : mêmes positions, même tracé posé ; AN mesure sur UN jumeau hors de la page", () => {
+    const q = lies("docs/planspiel-1215/plan/p3-karte.js"), quelle = `${zeile(q, "const messPfad1222 = (p) =>", "   /* le jumeau")}\n${zeile(q, "  function lauf(d, bau, o) {", "  function fxSignal(")}`;
+    const spiel = (an, ruhig) => {
+      const spur = [], gFx = { k: [] }, fx = []; let gebaut = 0;
+      const el = (tag, at, parent) => { const n = { tag, at: { ...at }, style: {}, drin: !!parent, weg: false, setAttribute(k, v) { this.at[k] = v; }, getAttribute(k) { return this.at[k]; }, remove() { this.weg = true; }, getTotalLength() { spur.push(this.drin ? "posé" : "libre"); return 200; }, getPointAtLength(l) { spur.push(this.drin ? "posé" : "libre"); return { x: l, y: l / 2 }; } }; if (tag === "path") gebaut += 1; if (parent) parent.k.push(n); return n; };
+      new Function("el", "gFx", "PL", "fxDazu", "schnell1222", `${quelle}; lauf("M0 0L9 9", () => {}, { cls: "sp", dauer: 1 });`)(el, gFx, { ruhig: () => ruhig }, (f) => fx.push(f), () => an);
+      const bilder = [], bild = () => bilder.push(gFx.k.map((n) => [n.tag, { ...n.at }, { ...n.style }, n.weg])); bild(); for (const f of fx) for (let i = 0; i < 30; i++) { const w = f(0.07); bild(); if (w === false) break; }
+      return { spur: new Set(spur), bilder, gebaut };
+    };
+    for (const ruhig of [false, true]) { const aus = spiel(false, ruhig), an = spiel(true, ruhig); expect(an.bilder).toEqual(aus.bilder); expect([...aus.spur]).toEqual(["posé"]); expect([...an.spur]).toEqual(["libre"]); expect([aus.gebaut, an.gebaut]).toEqual([1, 2]); expect(aus.bilder.length).toBe(ruhig ? 1 : 26); }
+  });
   it("kreisBauen : même cercle, même départ ; AN mesure AVANT de poser (la page n'est pas recalculée)", () => {
     const aus = kreis(false), an = kreis(true); expect(an.baum).toEqual(aus.baum); expect(an.r).toBe(aus.r); expect(aus.baum).toHaveLength(2); expect(aus.baum[1][1].transform).toBe("translate(1.3 7.0)");
     expect(aus.spur).toEqual(["posé", "posé"]); expect(an.spur).toEqual(["libre", "libre"]);
@@ -128,7 +139,8 @@ describe("takt() de la ville : lire tout, puis écrire", () => {
   });
   it("planspiel.gen.js porte les mêmes lignes que sa source (kreisBauen, neuZeichnen, frei)", () => {
     const a = lies("docs/planspiel-1215/plan/p3-karte.js"), b = lies("src/modules/planspiel1215/host/planspiel.gen.js");
-    for (const m of ["const vor1222 = schnell1222();", "function neuZeichnen() { if (!schnell1222()", "RECHTECK_1222 || host.getBoundingClientRect()", "const schnell1222 = () =>"]) { const z = a.split("\n").filter((l) => l.includes(m)); expect(z, m).toHaveLength(1); expect(b.split("\n").filter((l) => l === z[0]), m).toHaveLength(1); }
+    for (const m of ["const vor1222 = schnell1222();", "function neuZeichnen() { if (!schnell1222()", "RECHTECK_1222 || host.getBoundingClientRect()", "const schnell1222 = () =>", "messPfad1222(p) : p, L"]) { const z = a.split("\n").filter((l) => l.includes(m)); expect(z, m).toHaveLength(1); expect(b.split("\n").filter((l) => l.replace(/ \/\/ garde:[^\n]*$/, "") === z[0]), m).toHaveLength(1);   // app-bauen ajoute sa marque de garde en fin de ligne
+      }
   });
   it("planspiel.gen.js porte la même ligne que sa source", () => { expect(block(lies("src/modules/planspiel1215/host/planspiel.gen.js"))).toBe(block(lies("docs/planspiel-1215/plan/p3-karte.js"))); });
 });

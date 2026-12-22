@@ -67,16 +67,21 @@ export function quellenAus(app, { stand = null, karte = null } = {}) {
     faelle: app && app._profil ? { [app._profil]: fileVon(app) } : {}, zelle: zelleAus(q.leitstand && q.leitstand.weeks), person: personAus, zielFuer: (regel, p) => regel === "ausfall" ? "plan" : sicher(() => zielFuer(regel, p)) };
 }
 
-// une fois par lecture, par état et par jeu : la scène se redessine souvent, le catalogue a 1535 lignes
-let merk = null;
+// une fois par lecture, par état et par jeu : la scène se redessine souvent, le catalogue a 1535 lignes. Quelques places et non une :
+// la carte, la fiche et l'onglet demandent chacun leur profil à tour de rôle, une seule place serait refaite à chaque fois.
+const PLAETZE = 6;
+const merk = [];
+const abdruck = (l) => (l ? sicher(() => JSON.stringify(l), l) : null);   // la file des cas est refaite à chaque lecture (liste et cas neufs) : on compare ce qu'elle dit
 /** Le modèle complet pour le k du socle. `spiel` : { abwesend:[profils] }. */
 export function modellFuer(k, spiel = null, funktionen = null) {
   const app = k && k.app, q = app && app._q, stand = (k && k.stand) || null, profil = (k && k.zoom && k.zoom.stufe === "profil" && k.zoom.id) || (k && k.profil) || null;
-  const schluessel = [q, schirmeVon(app), stand, spiel, funktionen, profil];
-  if (merk && merk.s.length === schluessel.length && merk.s.every((x, i) => x === schluessel[i])) return merk.m;
+  // tout ce que le modèle lit : aussi la file des cas, le Stamm de la fenêtre et le jour, qui peuvent changer sans l'état commun
+  const schluessel = [q, schirmeVon(app), stand, spiel, funktionen, profil, k && k.profil, app && app._profil, app && app._heute, app && app._profil ? abdruck(fileVon(app)) : null, sicher(() => handFenster().stammdaten.mitarbeiter, null)];
+  const i = merk.findIndex((e) => e.s.every((x, n) => x === schluessel[n]));
+  if (i >= 0) { const [e] = merk.splice(i, 1); merk.unshift(e); return e.m; }
   const quellen = { ...quellenAus(app, { stand }), ...(funktionen || {}), darfPlan: istLeitung(k && k.profil), namenErlaubt: darfNamen(k && k.profil) };
   const m = profileModell({ stand, quellen, profil, heute: (app && app._heute) || "", spiel });
-  merk = { s: schluessel, m };
+  merk.unshift({ s: schluessel, m }); merk.length = Math.min(merk.length, PLAETZE);
   return m;
 }
 

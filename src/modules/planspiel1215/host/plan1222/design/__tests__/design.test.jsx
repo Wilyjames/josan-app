@@ -56,6 +56,13 @@ describe("Plan 1222 · design", () => {
     expect(D.designSetzen({ an: () => true, dok: null })).toBe(false);
   });
 
+  it("déjà la dernière : plus touchée (la carte passe ici pour chaque étiquette) ; une feuille arrivée après : elle repasse en dernier, une fois", () => {
+    const dok = dokNeu(); let n = 0; const alt = dok.head.appendChild; dok.head.appendChild = (k) => { n += 1; alt(k); }; Object.defineProperty(dok.head, "lastElementChild", { get: () => dok.kinder.at(-1) || null });
+    for (let i = 0; i < 100; i++) expect(D.designSetzen({ an: () => true, dok })).toBe(true); expect(n).toBe(1);
+    dok.kinder.push({ id: "spaeter" }); for (let i = 0; i < 100; i++) D.designSetzen({ an: () => true, dok }); expect(n).toBe(2);
+    expect(dok.kinder.map((k) => k.id)).toEqual(["alt", "spaeter", D.STIL_ID]);
+  });
+
   it("chaque texte se lit : ≥ 4,5 : 1 sur chaque surface, nuit et jour", () => {
     for (const t of [D.NACHT, D.TAG]) {
       for (const f of ["grund", "flaeche", "hoch"]) for (const s of ["tinte", "text", "leise", "wahl", ...D.ZUSTAENDE]) expect(kontrast(t[s], t[f]), `${t.schema} ${s} auf ${f}`).toBeGreaterThanOrEqual(4.5);

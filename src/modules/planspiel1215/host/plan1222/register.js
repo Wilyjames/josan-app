@@ -54,12 +54,19 @@ export function modelleSammeln(k, teile = TEILE) {
   return aus;
 }
 
-/** L'état commun : la fusion des `stand(app)` ; null tant que personne n'a rien rendu. */
+/** Le dernier état rendu, par app et par liste de morceaux : la carte le demande pour CHAQUE étiquette. */
+const ZULETZT = new WeakMap();
+const gleich = (a, b) => { const k = Object.keys(a); return k.length === Object.keys(b).length && k.every((x) => Object.hasOwn(b, x) && Object.is(a[x], b[x])); };
+/** L'état commun : la fusion des `stand(app)` ; null tant que personne n'a rien rendu. Rien n'a changé : LE MÊME objet (les mémoires d'après comparent la référence). */
 export function standSammeln(app, teile = TEILE) {
   let stand = null;
   for (const t of teile) {
     if (typeof t.stand !== "function") continue;
     try { const s = t.stand(app); if (s && typeof s === "object") stand = { ...(stand || {}), ...s }; } catch (e) { console.error(e); }
   }
+  if (!stand || !app || typeof app !== "object") return stand;
+  let je = ZULETZT.get(app); if (!je) ZULETZT.set(app, je = new WeakMap());
+  const alt = je.get(teile); if (alt && gleich(alt, stand)) return alt;
+  je.set(teile, stand);
   return stand;
 }
