@@ -1,0 +1,174 @@
+// ============================================================
+//  C2-PS-INNEN-W2 · 22.12.2026 — INTÉRIEUR « FUHRPARK » (clé planspiel:innen_modell_1222). Module PUR.
+//  LA QUESTION : quel véhicule peut rouler, lequel est arrêté, et pourquoi ? LE PLACEMENT : l'état réel du véhicule, de « wartet auf
+//  eine Entscheidung » à « stillgelegt ». Chaque véhicule porte `woche` (sept cases : qui le conduit ce jour-là).
+//  SOURCES (`gelesen`) : uebersicht = fuhrparkRepository.uebersicht() (fahrzeuge, zuordnungen, ereignisse, versicherungen,
+//  fuehrerscheine, protokolle, fahrzeugAnfragen), schichten, mitarbeiter, karte (seulement la clé de la libération des réparations).
+//  JAMAIS LUS : montants (kosten, beitrag, kfzKosten), Bußgeld et Lohnabzug, motif et texte libres, numéro et date d'un Führerschein
+//  (seulement gültig / abgelaufen / fehlt, comme condition du véhicule).
+//  LES GESTES suivent l'état, comme FuhrparkBereich.jsx : pas d'attribution d'un véhicule sans TÜV valable ou en atelier ; une panne avance
+//  d'un pas à la fois (gemeldet → geschätzt → bei der Leitung → freigegeben → erledigt).
+// ============================================================
+import {
+  txt, liste, istObj, tagAus, datumDe, tageBis, mehr, woche, leser, personen, WOCHENTAG,
+  schichtenVon, stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht,
+} from "./_hilfeW2.js";
+
+export const DOMAENE = "fuhrpark";
+export const ANSICHTEN = Object.freeze(["fzliste", "fzzuord", "fzprotokoll", "fzpostfach", "fzereignis", "fzwartung", "fzfahrten"]);
+export const FRAGE = "Welches Fahrzeug kann fahren, welches steht, und warum?";
+export const STUFEN = Object.freeze([
+  { id: "wartet", name: "Wartet auf eine Entscheidung" }, { id: "gesperrt", name: "Darf nicht fahren" }, { id: "werkstatt", name: "In der Werkstatt" },
+  { id: "bald", name: "Fährt, Frist läuft ab" }, { id: "vergeben", name: "Fährt mit Fahrer" }, { id: "frei", name: "Frei und fahrbereit" }, { id: "stillgelegt", name: "Stillgelegt" },
+]);
+export const TUEV_BALD_TAGE = 30;   // fuhrpark/logic.js#tuevInfo : « bald » à 30 jours
+const FREIGABE_SCHLUESSEL = "fuhrpark:gf11_reparatur_freigabe";
+
+const G = {
+  zuordnen: ["fuhrpark.zuordnen", "Fahrer zuordnen", "fzzuord"],
+  loesen: ["fuhrpark.zuordnen", "Fahrer vom Fahrzeug nehmen", "fzzuord"],
+  periode: ["fuhrpark.zuordnungPeriodeSpeichern", "Zeitraum mit Fahrer planen", "fzzuord"],
+  tuev: ["fuhrpark.tuevNeuEintragen", "Neues TÜV-Datum eintragen", "fzwartung"],
+  status: ["fuhrpark.speichern", "Fahrzeug und Status ändern", "fzliste"],
+  protokoll: ["fuhrpark.protokollAufnehmen", "Übernahme-Protokoll aufnehmen", "fzprotokoll"],
+  schein: ["fuhrpark.fuehrerscheinSetzen", "Führerschein eintragen", "fzfuehrerschein"],
+  versicherung: ["fuhrpark.versicherungSpeichern", "Versicherung eintragen", "fzversicherung"],
+  anfrageZuordnen: ["fuhrpark.anfrageZuordnen", "Zuordnen und beantworten", "fzprotokoll"],
+  anfrageAntwort: ["fuhrpark.fahrzeugAnfrageErledigen", "Anfrage beantworten", "fzprotokoll"],
+  schaetzen: ["fuhrpark.panneStatusSetzen", "Kosten schätzen", "fzereignis"],
+  leitung: ["fuhrpark.panneStatusSetzen", "Rechnung an die Leitung senden", "fzereignis"],
+  freigeben: ["fuhrpark.reparaturFreigeben", "Reparatur freigeben oder ablehnen", "fzereignis"],
+  erledigt: ["fuhrpark.panneStatusSetzen", "Panne als erledigt eintragen", "fzereignis"],
+};
+const SCHRITTE = ["gemeldet", "geschaetzt", "an_leitung", "erledigt"];
+const PANNE = Object.freeze({ gemeldet: "Panne gemeldet, die Kosten sind noch nicht geschätzt.", geschaetzt: "Kosten geschätzt, die Leitung hat die Rechnung noch nicht.",
+  an_leitung: "Die Rechnung liegt bei der Leitung.", freigegeben: "Reparatur freigegeben, noch nicht erledigt.", abgelehnt: "Die Leitung hat die Reparatur abgelehnt." });
+
+/** Le permis, comme condition seulement : true gültig, false fehlt, "blockiert" abgelaufen. */
+function schein(fs, tag) {
+  if (!istObj(fs) || !txt(fs.nummer)) return false;
+  const bis = tagAus(fs.gueltigBis);
+  return bis && tag && bis < tag ? "blockiert" : true;
+}
+
+export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, profil = null, selbst = null } = {}) {
+  if (!darfDomaene(rechte, ANSICHTEN)) return ohneRecht(DOMAENE, FRAGE);
+  const L = leser(gelesen), tag = tagAus(heute), g = woche(kw, heute);
+  const U = L.objekt("uebersicht", "Fahrzeuge, Zuordnungen und Pannen");
+  const S = L.reihe("schichten", "Schichten im Wochenplan");
+  if (!Array.isArray(L.q.mitarbeiter)) L.fehlt("Mitarbeiter");
+  const teil = (n, wort) => (U ? L.teil(U, n, wort) : null);
+  const F = teil("fahrzeuge", "Fahrzeuge"), Z = teil("zuordnungen", "Zuordnung der Fahrer"), E = teil("ereignisse", "Pannen und Unfälle");
+  const VS = teil("versicherungen", "Versicherungen"), PK = teil("protokolle", "Übernahme-Protokolle"), AN = teil("fahrzeugAnfragen", "Fahrzeug-Anfragen");
+  const FS = U ? (istObj(U.fuehrerscheine) ? U.fuehrerscheine : L.fehlt("Führerscheine")) : null;
+  if (!tag) L.fehlt("Heutiger Tag");
+  if (!g) L.fehlt("Kalenderwoche");
+  const P = personen(profil, selbst, L.q.mitarbeiter), geste = gestenMacher(rechte);
+  const tage = g ? g.tage : [];
+  const karte = istObj(L.q.karte) ? L.q.karte : null, freigabe = karte ? karte[FREIGABE_SCHLUESSEL] === "an" : null;
+  const objekte = [];
+  let ohneStunden = false;
+  const pannen = liste(E).filter((e) => txt(e.id) && txt(e.typ) === "panne" && (txt(e.panneStatus) || "gemeldet") !== "erledigt");
+  const fahrzeug = new Map(liste(F).filter((f) => txt(f.id) && !f.geloescht).map((f) => [txt(f.id), f]));
+  const kz = (id) => txt((fahrzeug.get(txt(id)) || {}).kennzeichen) || "Fahrzeug";
+
+  for (const [fid, f] of fahrzeug) {
+    const st = txt(f.status) || "verfuegbar", tuev = tagAus(f.tuevBis), rest = tag && tuev ? tageBis(tag, tuev) : null;
+    const perioden = liste(Z).filter((z) => txt(z.fahrzeugId) === fid && txt(z.mitarbeiterId));
+    const am = (t) => perioden.filter((z) => tagAus(z.von) && tagAus(z.von) <= t && (!tagAus(z.bis) || t <= tagAus(z.bis))).sort((a, b) => tagAus(b.von).localeCompare(tagAus(a.von)))[0] || null;
+    const jetzt = txt(f.mitarbeiterId) || txt((tag && am(tag) || {}).mitarbeiterId) || null;
+    if (!P.team && !P.sicht(jetzt)) continue;
+    const nameVon = (id) => { const z = perioden.find((x) => txt(x.mitarbeiterId) === id); return P.name(id, z && z.mitarbeiterName) || "eingetragen"; };
+    const wochen = tage.map((t) => { const z = Z ? am(t) : null; return { tag: t, zustand: !Z ? null : z ? "vergeben" : "frei", name: z ? P.name(z.mitarbeiterId, z.mitarbeiterName) : null }; });
+    const police = liste(VS).filter((v) => txt(v.fahrzeugId) === fid && (!txt(v.status) || txt(v.status).toLowerCase() === "aktiv"));
+    const versichert = !VS || !tag ? null : !police.length ? null : police.some((v) => (!tagAus(v.von) || tagAus(v.von) <= tag) && (!tagAus(v.bis) || tagAus(v.bis) >= tag));
+    const letzte = liste(PK).filter((p) => txt(p.fahrzeugId) === fid && !p.widerrufen).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts)))[0] || null;
+    const uebernommen = !jetzt || !PK ? null : !!(letzte && txt(letzte.art) !== "rueckgabe" && txt(letzte.maId) === jetzt);
+    const fs = !jetzt || !FS || !P.team ? null : schein(FS[jetzt], tag);
+    const offen = pannen.filter((e) => txt(e.fahrzeugId) === fid);
+    const tuevWeg = rest != null && rest < 0;
+
+    let stufe, zustand, grund, frist = tuev, wer = "Fuhrpark";
+    if (st === "stillgelegt") { stufe = "stillgelegt"; zustand = jetzt ? "offen" : "ohne"; grund = jetzt ? "Das Fahrzeug ist stillgelegt, hat aber noch einen Fahrer." : "Das Fahrzeug ist stillgelegt."; frist = null; }
+    else if (tuevWeg) { stufe = "gesperrt"; zustand = "blockiert"; grund = `Der TÜV ist seit ${datumDe(tuev)} abgelaufen, das Fahrzeug darf nicht fahren.`; }
+    else if (st === "werkstatt") { stufe = "werkstatt"; zustand = "blockiert"; grund = `Das Fahrzeug ist in der Werkstatt${jetzt ? ` und fehlt ${nameVon(jetzt)}` : ""}.`; frist = null; }
+    else if (fs === "blockiert") { stufe = "gesperrt"; zustand = "blockiert"; grund = `Der Führerschein von ${nameVon(jetzt)} ist abgelaufen.`; }
+    else if (fs === false) { stufe = "gesperrt"; zustand = "blockiert"; grund = `Für ${nameVon(jetzt)} ist kein Führerschein eingetragen.`; }
+    else if (versichert === false) { stufe = "gesperrt"; zustand = "blockiert"; grund = "Die eingetragene Versicherung läuft nicht mehr."; }
+    else if (rest != null && rest <= TUEV_BALD_TAGE) { stufe = "bald"; zustand = "offen"; grund = rest === 0 ? "Der TÜV endet heute." : `Der TÜV endet in ${mehr(rest, "Tag", "Tagen")}, am ${datumDe(tuev)}.`; }
+    else {
+      stufe = jetzt ? "vergeben" : "frei"; zustand = "ok";
+      grund = jetzt ? `Fährt mit ${nameVon(jetzt)}.` : "Kein Fahrer, kann vergeben werden.";
+      if (uebernommen === false) { zustand = "offen"; grund = `Fährt mit ${nameVon(jetzt)}, aber die Übernahme ist nicht unterschrieben.`; frist = null; }
+      else if (!tuev) { zustand = "ohne"; grund = "Es ist kein TÜV-Datum eingetragen."; }
+    }
+    const nutzbar = st !== "stillgelegt" && st !== "werkstatt" && !tuevWeg;
+    const h = jetzt && tag ? stundenSumme(schichtenVon(S, jetzt, (t) => tage.includes(t) && t >= tag)) : null;
+    if (jetzt && S && h == null) ohneStunden = true;
+    objekte.push({ ...objekt({
+      id: `fahrzeug:${fid}`, art: "fahrzeug", name: [txt(f.kennzeichen) || "Ohne Kennzeichen", txt(f.name)].filter(Boolean).join(" · "), stufe, zustand, grund,
+      verantwortlich: wer, frist, stunden: h, links: [jetzt && P.link(jetzt), ...offen.map((e) => `panne:${txt(e.id)}`)],
+      bedingungen: [
+        bed("tuev", !tuev ? "TÜV-Datum fehlt" : `TÜV bis ${datumDe(tuev)}`, rest == null ? null : tuevWeg ? "blockiert" : rest > TUEV_BALD_TAGE),
+        bed("bereit", st === "werkstatt" ? "In der Werkstatt" : st === "stillgelegt" ? "Stillgelegt" : "Nicht in der Werkstatt", st === "werkstatt" || st === "stillgelegt" ? "blockiert" : "ok"),
+        bed("versicherung", versichert == null ? "Versicherung nicht eingetragen" : versichert ? "Versicherung läuft" : "Versicherung abgelaufen", versichert === false ? "blockiert" : versichert),
+        E && bed("panne", offen.length ? "Offene Panne" : "Keine offene Panne", !offen.length),
+        bed("fahrer", jetzt ? `Fahrer: ${nameVon(jetzt)}` : "Kein Fahrer", jetzt ? "ok" : null),
+        jetzt && P.team && bed("schein", fs === true ? "Führerschein gültig" : fs === "blockiert" ? "Führerschein abgelaufen" : fs === false ? "Führerschein fehlt" : "Führerschein", fs === false ? "blockiert" : fs),
+        jetzt && bed("uebernahme", uebernommen ? "Übernahme unterschrieben" : "Übernahme nicht unterschrieben", uebernommen),
+      ],
+      geplant: !Z ? null : wochen.length ? (wochen.some((x) => x.zustand === "vergeben") ? `Vergeben an ${wochen.filter((x) => x.zustand === "vergeben").length} von 7 Tagen: ${wochen.map((x, i) => (x.zustand === "vergeben" ? WOCHENTAG[i] : null)).filter(Boolean).join(", ")}.` : "Diese Woche niemandem zugeteilt.") : null,
+      getan: jetzt ? `Zugeordnet an ${nameVon(jetzt)}.` : "Keine Zuordnung.",
+      beweise: !PK ? null : letzte ? `${txt(letzte.art) === "rueckgabe" ? "Rückgabe" : "Übernahme"} unterschrieben am ${datumDe(letzte.ts) || "unbekanntem Tag"}.` : "Kein unterschriebenes Protokoll.",
+      fehlt: zustand === "ok" ? "Nichts." : grund,
+      gesten: P.team ? geste(
+        tuevWeg || stufe === "bald" || (!tuev && st !== "stillgelegt") ? G.tuev : null,
+        stufe === "werkstatt" || stufe === "stillgelegt" ? G.status : null,
+        stufe === "gesperrt" && (fs === false || fs === "blockiert") ? G.schein : null,
+        stufe === "gesperrt" && versichert === false ? G.versicherung : null,
+        nutzbar && uebernommen === false ? G.protokoll : null,
+        nutzbar && !jetzt ? G.zuordnen : null, nutzbar ? G.periode : null, jetzt ? G.loesen : null,
+      ) : [],
+    }), woche: wochen });
+  }
+
+  // Les pannes ouvertes : un pas à la fois
+  for (const e of pannen) {
+    if (!P.team && !P.sicht(e.meldungMaId)) continue;
+    const ps = txt(e.panneStatus) || "gemeldet", t = tagAus(e.createdAt || e.datum), alt = tag && t ? tageBis(t, tag) : null, von = P.name(e.meldungMaId, e.meldungVon);
+    const beiLeitung = ps === "an_leitung", pos = ps === "freigegeben" || ps === "abgelehnt" ? 2 : SCHRITTE.indexOf(ps);
+    const g1 = ps === "gemeldet" ? G.schaetzen : ps === "geschaetzt" || ps === "abgelehnt" ? G.leitung : ps === "freigegeben" ? G.erledigt
+      : beiLeitung && freigabe === false ? G.erledigt : beiLeitung && freigabe && ["chefin", "master"].includes(txt(profil)) ? G.freigeben : null;
+    if (beiLeitung && freigabe === null) L.fehlt("Regel zur Freigabe von Reparaturen");
+    objekte.push(objekt({
+      id: `panne:${txt(e.id)}`, art: "signal", name: `Panne · ${kz(e.fahrzeugId)}`, stufe: "wartet", zustand: ps === "abgelehnt" ? "blockiert" : "offen",
+      grund: `${PANNE[ps] || "Der Stand der Panne ist nicht eingetragen."}${alt > 0 ? ` Offen seit ${mehr(alt, "Tag", "Tagen")}.` : ""}`,
+      verantwortlich: beiLeitung ? "Leitung" : "Fuhrpark", links: [txt(e.fahrzeugId) && `fahrzeug:${txt(e.fahrzeugId)}`, P.link(e.meldungMaId)],
+      bedingungen: [bed("geschaetzt", "Kosten geschätzt", pos >= 1), bed("leitung", "Rechnung bei der Leitung", pos >= 2), freigabe !== false && bed("frei", ps === "abgelehnt" ? "Von der Leitung abgelehnt" : "Von der Leitung freigegeben", ps === "abgelehnt" ? "blockiert" : ps === "freigegeben"), bed("erledigt", "Reparatur erledigt", false)],
+      geplant: "Kosten schätzen, Rechnung an die Leitung, Reparatur, erledigt.", getan: `Gemeldet${t ? ` am ${datumDe(t)}` : ""}${von ? ` von ${von}` : ""}.`,
+      beweise: txt(e.fotoId) || txt(e.rechnungDateiId) ? [txt(e.fotoId) && "Foto", txt(e.rechnungDateiId) && "Rechnung"].filter(Boolean).join(" und ") + " liegt vor." : "Kein Foto und keine Rechnung.",
+      fehlt: ps === "gemeldet" ? "Die Schätzung der Kosten." : beiLeitung ? "Die Entscheidung der Leitung." : ps === "freigegeben" ? "Der Abschluss der Reparatur." : "Die Rechnung bei der Leitung.",
+      gesten: P.team ? geste(g1) : [], ohneGeste: beiLeitung ? "Die Leitung entscheidet." : undefined,
+    }));
+  }
+
+  // Les demandes de véhicule sans réponse
+  const freie = objekte.filter((o) => o.stufe === "frei" && o.zustand !== "blockiert").length;
+  for (const a of liste(AN)) {
+    if (!txt(a.id) || (txt(a.status) || "offen") !== "offen" || (!P.team && !P.sicht(a.maId))) continue;
+    const t = tagAus(a.createdAt), alt = tag && t ? tageBis(t, tag) : null, wer = P.name(a.maId, a.maName) || "Eine Person", ziel = txt(a.fahrzeugId) ? objekte.find((o) => o.id === `fahrzeug:${txt(a.fahrzeugId)}`) : null;
+    const h = tag ? stundenSumme(schichtenVon(S, a.maId, (x) => tage.includes(x) && x >= tag)) : null;
+    if (S && txt(a.maId) && h == null) ohneStunden = true;
+    objekte.push(objekt({
+      id: `anfrage:${txt(a.id)}`, art: "antrag", name: `${wer} braucht ${ziel ? kz(a.fahrzeugId) : "ein Fahrzeug"}`, stufe: "wartet", zustand: "offen",
+      grund: `Noch keine Antwort${alt == null ? "" : alt > 0 ? ` seit ${mehr(alt, "Tag", "Tagen")}` : ", heute gestellt"}.`, verantwortlich: "Fuhrpark", stunden: h,
+      links: [P.link(a.maId), ziel && ziel.id],
+      bedingungen: [bed("frei", !P.team ? "Freies Fahrzeug" : ziel ? (ziel.stufe === "frei" ? "Gewünschtes Fahrzeug ist frei" : "Gewünschtes Fahrzeug ist nicht frei") : freie ? `${mehr(freie, "Fahrzeug", "Fahrzeuge")} frei` : "Kein Fahrzeug frei", !P.team || !F ? null : ziel ? ziel.stufe === "frei" : freie > 0),
+        P.team && bed("schein", "Führerschein der Person", !FS || !txt(a.maId) ? null : schein(FS[txt(a.maId)], tag)), bed("antwort", "Beantwortet", false)],
+      geplant: "Jede Anfrage bekommt eine Antwort.", getan: `Angefragt${t ? ` am ${datumDe(t)}` : ""}.`, beweise: "Die Anfrage der Person.", fehlt: "Die Antwort.",
+      gesten: P.team ? geste(ziel ? (ziel.stufe === "frei" ? G.anfrageZuordnen : null) : freie ? G.anfrageZuordnen : null, G.anfrageAntwort) : [],
+    }));
+  }
+  if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
+  return { domaene: DOMAENE, frage: FRAGE, achse: { art: "zustand", stufen: STUFEN.map((s) => ({ ...s })) }, objekte: ordnen(objekte), nichtGelesen: L.nichtGelesen };
+}

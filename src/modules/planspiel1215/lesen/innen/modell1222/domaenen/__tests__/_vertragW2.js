@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect } from "vitest";
-import KATALOG from "../../../ablaeufeV2_1216.gen.json";
+import KATALOG from "../../../../ablaeufeV2_1216.gen.json";
 
 export const ARTEN = ["person", "schicht", "baustelle", "fahrzeug", "bett", "material", "beleg", "dokument", "antrag", "nachricht", "rechnung", "signal", "pruefung", "projekt"];
 const FELDER = ["id", "art", "name", "stufe", "zustand", "grund", "verantwortlich", "frist", "stunden", "links", "bedingungen", "fuenf", "gesten"];
@@ -29,14 +29,14 @@ export function haeltVertrag(m) {
     for (const b of o.bedingungen) expect(["ok", "offen", "blockiert", "ohne"], `${o.id}/${b.id}`).toContain(b.zustand);
     expect(eindeutig(o.bedingungen.map((b) => b.id)), `${o.id} Bedingungen`).toBe(true);
     expect(eindeutig(o.gesten.map((x) => x.id + x.name)), `${o.id} Gesten`).toBe(true);
-    for (const x of o.gesten) { expect(GESTEN.has(x.id), x.id).toBe(true); expect(x.ziel).toMatch(/^\/[a-z]/); }
+    for (const x of o.gesten) { expect(GESTEN.has(x.id), x.id).toBe(true); expect(x.ziel).toMatch(/^\/.+/); }
     const texte = [o.name, o.grund, o.verantwortlich, ...Object.values(o.fuenf), ...o.bedingungen.map((b) => b.name), ...o.gesten.map((x) => x.name)].filter((t) => t != null).join(" | ");
     expect(texte, o.id).not.toMatch(/undefined|null|NaN|\[object|\d{4}-\d{2}-\d{2}|\bKat\b|€|EUR/);
     expect(texte, `${o.id} doppelter Punkt`).not.toMatch(/\.\.|\s\./);
   }
 }
 export function reineQuelle(datei) {
-  const src = fs.readFileSync(path.resolve(__dirname, "../domaenen", datei), "utf8");
+  const src = fs.readFileSync(path.resolve(__dirname, "..", datei), "utf8");
   for (const i of [...src.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1])) expect(i).not.toMatch(/react|supabase|backendFlag|(^|\/)lohn|woche\.js|repository/i);
   expect(src).not.toMatch(/\bfetch\(|localStorage|new Date\(\)|Date\.now\(|<select|\bsSet\b/);
 }

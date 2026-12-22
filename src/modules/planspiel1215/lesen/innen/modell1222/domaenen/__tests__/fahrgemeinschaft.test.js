@@ -1,7 +1,7 @@
 // C2-PS-INNEN-W2 · 22.12.2026 — banc du modèle « Fahrgemeinschaft » (données inventées).
 import { describe, it, expect } from "vitest";
-import { modell } from "../domaenen/fahrgemeinschaft.js";
-import { fgDurchfuehrungFehler, ueberbelegt } from "../../../../../fahrgemeinschaft/logic.js";
+import { modell } from "../fahrgemeinschaft.js";
+import { fgDurchfuehrungFehler, ueberbelegt } from "../../../../../../fahrgemeinschaft/logic.js";
 import { haeltVertrag, reineQuelle, finde, gesten } from "./_vertragW2.js";
 
 const HEUTE = "2026-12-22";

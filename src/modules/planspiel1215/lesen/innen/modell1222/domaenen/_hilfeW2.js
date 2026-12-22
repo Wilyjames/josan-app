@@ -5,7 +5,7 @@
 // ============================================================
 import { txt, liste, istObj, isoTag, istFehler, namenRegel, nurSelbst, bueroSicht, baustellenIndex } from "../../_innen.js";
 import { kwGrenzen, kwVon } from "../../kw.js";
-import { adresseBauen } from "../../../../../../lib/navigation/adresse.js";
+import { adresseBauen, linkAdresse } from "../../../../../../lib/navigation/adresse.js";
 import { berlinTag } from "../../../../../../lib/dates.js";
 
 export { txt, liste, istObj, isoTag, baustellenIndex };
@@ -107,8 +107,8 @@ export const schichtenVon = (schichten, maId, imZeitraum) => (Array.isArray(schi
 /** Un geste de l'app : seulement si le profil ouvre l'écran où il se fait. */
 export function gestenMacher(rechte) {
   const darf = Array.isArray(rechte) ? rechte : [];
-  return (...wunsch) => wunsch.filter((g) => g && darf.includes(g[2])).map(([id, name, view]) => ({ id, name, ziel: adresseBauen({ view }) }))
-    .filter((g) => g.ziel && g.ziel !== "/");
+  return (...wunsch) => wunsch.filter((g) => g && darf.includes(g[2])).map(([id, name, view]) => ({ id, name, p: adresseBauen({ view }) }))
+    .filter((g) => g.p && g.p !== "/").map(({ id, name, p }) => ({ id, name, ziel: linkAdresse(p) }));
 }
 
 export const bed = (id, name, zustand) => ({ id, name, zustand: zustand === true ? "ok" : zustand === false ? "offen" : zustand == null ? "ohne" : zustand });
