@@ -1,4 +1,4 @@
-# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 06:19Z
+# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 06:28Z
 
 ## 1 · Identité et mission
 Fenêtre fille de COORD2 (compte 2, session parent session_013TyqLHrk3FbtwnUwvU93ET ; moi session_013TyqLJmFR5evGV5Q3RPQxj).
@@ -13,7 +13,7 @@ Aucune donnée réelle inventée : une valeur vide reste « nicht hinterlegt ».
 Base de travail : h88 dbfa2a166c2, branche c2/ps-konzept-daten-1222 (worktree scratchpad/dwt).
 
 ## 2 · Statut et heure
-EN COURS mission 2 (lecture du concept et du schéma) — 22.12.2026 06:19Z.
+EN COURS mission 2 (stockage écrit et prouvé) — 22.12.2026 06:28Z.
 
 ## 3 · Passé
 | branche | tête | état |
@@ -24,14 +24,20 @@ Note COORD2 06:13Z : nachweis-1219.test.js de P3 (export OHNE_DECKEL_SCHLUESSEL)
 Mission 2 — décisions (concept V2) :
 - Art des Auftrags = ch. 2 question 1 « commande ferme, enveloppe contractuelle, besoin demandé, hypothèse commerciale » → fest / rahmen / angefragt / hypothese (texte déjà à l'écran : lage/fuenfFragen1220.js).
 - Vertragspriorität = 5.1 « Engagement : priorité » et 9 « priorité contractuelle » du besoin.
-- Stand d'un Los = 17.3 phases (Referenz, Vergleich, Pilot auf Lesen, Vorbereitung, Ausweitung) + décision de passage (direction).
+- Stand d'un Los = 17.1 (livrable / validation avant d'élargir) + 17.4 (la direction arbitre) : offen | in_arbeit | geliefert | geprueft.
+- Stockage : migration 20261222130000_konzept_auftrag_daten_1222.sql (+ supabase/rollback/…_inverse.sql) : table projekt_auftrag
+  (projekt_kv_id = id de state:projekte, auftragsart, vertragsprioritaet 1..99 ; RLS projekte.select / projekte.write, classe betrieb),
+  table v2_los_stand (L0..L7 ; RLS direction chefin/master, classe system), RPC konzept_auftrag_je_baustelle() (lit state:projekte
+  `baustellen`, la copie relationnelle projekte n'est plus tenue), clé serveur planspiel:konzept_auftrag_daten_1222 (AUS = rien).
+- Preuve PGlite src/__tests__/c2-konzept-daten-1222/auftrag-daten-1222-pglite.test.js : 7/7 vert (non commité à 07:28Z).
 
 ## 4 · En ce moment
-Exploration du schéma (tables projet/contrat, RLS, tabellen_klassen) dans le worktree scratchpad/dwt (h88). Rien de commité.
+Worktree scratchpad/dwt (branche c2/ps-konzept-daten-1222, base h88) : migration + inverse + preuve PGlite (7/7) non commités ; ensuite saisie et lecture.
 
 ## 5 · Prochaines étapes
-1. Lire le modèle des tables voisines (projets/contrats, RLS, tabellen_klassen, preuves PGlite).
-2. Migration(s) + inverses, preuves PGlite, lecteurs purs, saisie, lecture à l'écran, clé AUS + fiche.
+1. Commit migration + preuve. 2. Saisie : Projekte (ProjekteBereich l.913, panneau ProjektAuftrag.jsx, écrit projekt_auftrag) ;
+   Los : écran Pilot de la Zwilling-Steuerung (V2Pilot.jsx), direction seulement. 3. Lecture : Lage fuenfFragen1220.js (Q1),
+   Planspiel ficheVertrag1221.js (Vertragspriorität), PilotPult.jsx (Stand: … / nicht hinterlegt). 4. Fiche docs/schalter.
 3. Bancs UTC+Berlin, app montée, lot_fini, PRÊT, message COORD2.
 
 ## 6 · Reste
