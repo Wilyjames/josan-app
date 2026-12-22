@@ -137,3 +137,10 @@ Mêmes clés (CLES-CONTROLE-H94). Les animations CSS sont coupées dans mes sess
 ## V2 · AU-11.3 · La ville au repos, version B
 - Toujours 99 à 100 % de travail, dont 67 à 95 % en calcul des styles, à 1440 et 390, sans rien toucher, **même animations CSS coupées** (le 9 % de V1 ne se retrouve pas). App du Mitarbeiter : 1 %.
 - Environ 9 images par seconde ; à chaque image, l'app déplace les points `circle.licht` et les objets `g.fx-ding`, aussi quand un bâtiment couvre la ville. Les cacher ne suffit pas, et couper une à une 14 des 18 feuilles du Planspiel non plus : la cause exacte n'est pas trouvée.
+
+## E18 · AU-2.4, AU-4.2g · Changer l'occupation d'un lit, dans la fiche (version B, Geschäftsführung, 1440)
+- **Départ** : Wohnung Modell, Bett 2, Dario Beispiel du 18.12. au 25.12.2026 ; Bett 3, Linus Tannreich, mêmes dates.
+- **Lit déjà pris** : « Belegung ändern » → « Ab » 24.12.2026, « Bett » Bett 3 → « Weiter zur Prüfung » : « bereit », sans un mot sur Linus. Après « Ja » : « Nichts wurde geändert », « Bett „bett 3“ ist in diesem Zeitraum schon belegt ». Base relue : inchangée. La protection est bonne, l'aperçu la dit trop tard. Texte à corriger : « Bett Bett 3 ».
+- **Date changée** : « Ab » 23.12.2026 → « Ja » → « Erledigt ». Base relue : le séjour va maintenant du 23.12. au 25.12. **Les nuits du 18. au 22.12., déjà passées, ont disparu du registre**, et la vérification ne l'annonce pas. Dans la même fiche, « Welche Nächte? » montre encore 21. et 22.12. occupées.
+- **« Rückgängig »** → « Zurückgenommen. ». Base relue : 18.12. au 25.12., exactement comme au départ.
+- **Verdict** : vu en partie.
