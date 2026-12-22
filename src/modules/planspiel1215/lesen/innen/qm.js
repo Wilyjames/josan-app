@@ -18,7 +18,7 @@
 //  JAMAIS : l'écran « medizinisch » (santé) et l'écran « notation » (aucune note de personne) — pas d'intérieur.
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, innenSchluessel,
+  NICHT_GELESEN, leerWort, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
 import { kwGrenzen, kwVon, inKw, ueberlapptKw, standKw } from "./kw.js";
@@ -51,6 +51,7 @@ export function lesenInnenQm(quellen = {}, { profil = null, heute = null, kw = n
   void namen;
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
+  const leer = leerWort(q);
   const tag = isoTag(heute) || null;
   // la KW du curseur de la ville (opt.kw, « 2026-W51 ») ; sans elle, celle du jour
   const g = kw || tag ? kwGrenzen(kw || kwVon(tag)) : null;
@@ -78,7 +79,7 @@ export function lesenInnenQm(quellen = {}, { profil = null, heute = null, kw = n
       const ueber = liste(n.massnahmen).filter((m) => istObj(m) && isoTag(m.frist) && isoTag(m.frist) < tag).length;
       const schwere = istObj(n.bewertung) && SCHWERE.includes(txt(n.bewertung.schwere)) ? txt(n.bewertung.schwere) : "nicht bewertet";
       objekte.push({ id, art: "nichtkonformitaet", titel: `Nichtkonformität · ${HERKUNFT[txt(n.herkunft)] || "Herkunft nicht gelesen"}`,
-        zustand: st || NICHT_GELESEN, zustandText: NK_TEXT[st] || st || NICHT_GELESEN, stand: isoTag(n.erfasstAm) || NICHT_GELESEN,
+        zustand: st || NICHT_GELESEN, zustandText: NK_TEXT[st] || st || leer("", n, "status"), stand: isoTag(n.erfasstAm) || NICHT_GELESEN,
         werte: { schwere, fristUeberschritten: offen ? ueber : 0 }, innen: null });
       const z = istObj(n.ziel) ? n.ziel : {};
       if (txt(z.art) === "baustelle" && txt(z.id)) links.push({ von: id, nach: `baustelle:${txt(z.id)}`, art: "betrifft" });
@@ -89,8 +90,8 @@ export function lesenInnenQm(quellen = {}, { profil = null, heute = null, kw = n
     for (const a of liste(AU)) {
       if (!txt(a.id)) continue;
       if (!(ueberlapptKw(isoTag(a.von) || null, isoTag(a.bis) || null, g) || (txt(a.status) && txt(a.status) !== "abgeschlossen"))) continue;
-      objekte.push({ id: `audit:${txt(a.id)}`, art: "audit", titel: "Auditmappe", zustand: txt(a.status) || NICHT_GELESEN, zustandText: txt(a.status) || NICHT_GELESEN,
-        stand: NICHT_GELESEN, werte: { von: isoTag(a.von) || NICHT_GELESEN, bis: isoTag(a.bis) || NICHT_GELESEN }, innen: null });
+      objekte.push({ id: `audit:${txt(a.id)}`, art: "audit", titel: "Auditmappe", zustand: txt(a.status) || NICHT_GELESEN, zustandText: txt(a.status) || leer("", a, "status"),
+        stand: NICHT_GELESEN, werte: { von: leer(isoTag(a.von), a, "von"), bis: leer(isoTag(a.bis), a, "bis") }, innen: null });
     }
     for (const s of liste(SC)) {
       if (!txt(s.id) || !sicht(s.mitarbeiterId)) continue;
@@ -99,7 +100,7 @@ export function lesenInnenQm(quellen = {}, { profil = null, heute = null, kw = n
       if (!faellig && !inKw(datum, g)) continue;
       const id = `schulung:${txt(s.id)}`;
       objekte.push({ id, art: "schulung", titel: "Schulung", zustand: faellig ? "faellig" : "erledigt", zustandText: faellig ? "fällig" : "erledigt",
-        stand: datum || NICHT_GELESEN, werte: { faelligAm: ablauf || NICHT_GELESEN }, innen: null });
+        stand: datum || NICHT_GELESEN, werte: { faelligAm: leer(ablauf, s, "ablaufAm") }, innen: null });
       if (txt(s.mitarbeiterId)) { links.push({ von: id, nach: `mitarbeiter:${txt(s.mitarbeiterId)}`, art: "fuer" }); N.add(txt(s.mitarbeiterId), ""); }
       if (faellig) ab.schulung.push(id);
     }
@@ -114,7 +115,7 @@ export function lesenInnenQm(quellen = {}, { profil = null, heute = null, kw = n
     for (const u of liste(UN)) {
       if (!txt(u.id) || !team || !(inKw(isoTag(u.datum), g) || (txt(u.status) && !/abgeschlossen|erledigt/.test(txt(u.status))))) continue;
       const id = `unfall:${txt(u.id)}`;
-      objekte.push({ id, art: "unfall", titel: "Arbeitsunfall", zustand: txt(u.status) || NICHT_GELESEN, zustandText: txt(u.status) || NICHT_GELESEN,
+      objekte.push({ id, art: "unfall", titel: "Arbeitsunfall", zustand: txt(u.status) || NICHT_GELESEN, zustandText: txt(u.status) || leer("", u, "status"),
         stand: isoTag(u.datum) || NICHT_GELESEN, werte: {}, innen: null });
       const b = bau(u.baustelle); if (b) links.push({ von: id, nach: b, art: "baustelle" });   // jamais la personne
     }
