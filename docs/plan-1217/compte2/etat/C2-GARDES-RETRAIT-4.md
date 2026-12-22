@@ -1,4 +1,4 @@
-# État C2-GARDES-RETRAIT-4 — 22.12.2026 03:38Z
+# État C2-GARDES-RETRAIT-4 — 22.12.2026 04:03Z
 
 ## Mission reçue
 Remise compte2/REMISE-GARDES-2.md, suite : points 1, 3, 4, 7 ; point 8 suite (niveau4, selbst, pupitre Planspiel) ;
@@ -24,7 +24,8 @@ Voisins : arbre union h80+p1…p6 contre h80, 13 387 tests UTC et Berlin : 0 éc
 ## EN COURS (vague 2, base h86 a638160e5b — p1…p8 en prod, n°187)
 Ordre COORD2 03:18Z : (1) ~300 bancs à filtre PAIE_NAME, (2) instantanés de paie fichenIndex/schalterManifest, (3) points 2 et 5, (4) pglite-ausschluss.
 FAIT : q1 c2/gardes-retrait4-q1-1222 @bb3c634488 CONTROLE-OK (186 bancs gardeFsStreng → node:fs).
-EN COURS : (1) suite — 147 bancs à filtre propre (_ohnePaie.js x28, PAIE_NAME local, istPaie, pathspecs) ; 57 scripts/sources
+FAIT : q2 c2/gardes-retrait4-q2-1222 @6b431d1bc2 CONTROLE-OK (famille _ohnePaie.js, 19 bancs).
+EN COURS : (1) suite — ~128 bancs à filtre propre (PAIE_NAME local, istPaie, pathspecs) ; 57 scripts/sources
 (dont src/lib/schichtKern.js et planspiel innen/* : code d'app → clé AUS). Worktrees scratchpad q1, b86 (base h86).
 
 ## RESTE (dans l'ordre)

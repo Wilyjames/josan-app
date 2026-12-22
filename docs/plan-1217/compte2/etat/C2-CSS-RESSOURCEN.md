@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — relevé fait sur la vraie app (banc PGlite), écriture du paquet 1 — 22.12.2026
+en cours — P1 Kraftstoff : code écrit, banc pur vert (14/14), captures AN/AUS en cours — 22.12.2026 ~04:00Z
 
 ## 3. PASSÉ
 - Lu EXIGENCES-CHEF-1221.md, 00-COORD2.md, CSS-PAGES-V2-1221.md, REMISE-CSS-V2.md (modèle : src/modules/v2/ansicht/seiten1221.js).
@@ -27,16 +27,28 @@ en cours — relevé fait sur la vraie app (banc PGlite), écriture du paquet 1 
   L'app MA (Tank, Unterkunft MA) a son propre design premium : hors paquet, signalé.
 
 ## 4. EN CE MOMENT
-- Relevé des fichiers (bureau : views fuel / material / unterkunft ; téléphone : maB3 TankMa, MaterialMa, Unterkunft MA).
-- Worktree : /home/user/josan-app (branche reprise/c2-hotfix-h86-1221, propre). Rien de non commité.
+- Worktree /home/user/josan-app, branche locale c2/css-ressourcen-p1-1222 (depuis a638160e5ba), NON commitée :
+  src/lib/ressourcenCss1222.jsx (nouveau : PAKETE, regelnFuer, ressourcenStil), src/modules/gemeinsam/ZentraleBand.jsx
+  (2 lignes complétées : import + `{konto ? null : ressourcenStil(view)}` avant .zentrale-kopf),
+  src/lib/__tests__/ressourcen-css-1222.test.jsx, scripts/c2-css-ressourcen/releve.mjs.
+- Captures AN/AUS (Chromium vraie app, build $S/dist-p) en arrière-plan → $S/p1-an, $S/p1-aus.
+- Choix du montage : la bande de la Zentrale (présente sur chaque onglet des 3 modules), pas le fil d'Ariane (absent
+  d'Unterkunft quand il n'a qu'un élément).
 
 ## 5. PROCHAINES ÉTAPES
-1. Relevé écrit (fichiers, style actuel, écarts V2) : docs/plan-1217/compte2/CSS-RESSOURCEN-1222.md.
-2. Paquet 1 (Kraftstoff), paquet 2 (Unterkunft), paquet 3 (Material).
+1. P1 : captures, banc Chromium, fiche docs/schalter/css-v2-kraftstoff-1222.md, fichenIndex, bancs voisins UTC/Berlin,
+   commit, push, lot_fini, PRÊT, message COORD2.
+2. P2 Unterkunft (css:v2_unterkunft_1222, racine .uk-bereich ; + .uke-liste second défilement, .uke-kopf gris, .kp-h, .num 900).
+3. P3 Material (css:v2_material_1222, racine .mat-mod ; + .table-scroll second défilement, .okrow/.warnrow, h4 800).
 
 ## 6. RESTE
-Tout (relevé, P1, P2, P3).
+P1 (fin), P2, P3, relevé écrit docs/plan-1217/compte2/CSS-RESSOURCEN-1222.md.
+Signalé (texte, pas CSS) : titres en majuscules dans le source (« ANFRAGEN — FREIGABE », « MATERIAL-POSTFACH »…),
+dates « Mo 21.12.26 » (année sur 2 chiffres) dans Material, emoji dans les onglets intérieurs.
 
 ## 7. COMMENT REPRENDRE
-- `git fetch origin reprise/c2-hotfix-h86-1221 reprise/plan-1217` ; bus dans `$S/bus`.
-- Branches c2/css-ressourcen-pN-1222 (aucune encore).
+- `git fetch origin c2/css-ressourcen-p1-1222` (si poussée) sinon repartir de a638160e5ba.
+- Build factice : `F=https://bank.supabase.co; env $(env|grep -oE '^VITE_SUPABASE_[A-Z_]+'|sed "s#\$#=$F#") VITE_SUPABASE_URL=$F VITE_SUPABASE_KEY=$F npx vite build --outDir $S/dist-p`
+- Relevé : `node scripts/c2-css-ressourcen/releve.mjs --reiter --dist $S/dist-p --cles $S/cles-an.txt [--an css:v2_kraftstoff_1222] --seiten fuel,material,unterkunft --rollen chefin --breiten 390,1280 --tz Europe/Berlin --aus <dir> --json <f>`
+  ($S/cles-an.txt = CLES-PROD-1330 « an » ∪ fiches « Empfehlung: an »).
+- Banc pur : `TZ=UTC npx vitest run src/lib/__tests__/ressourcen-css-1222.test.jsx`.
