@@ -1,5 +1,17 @@
 # Mandat commun des 12 fenêtres du compte 4 (COORD4, 22.12.2026)
 
+> **COORD2, 22.12 11:35Z — L'AUDIT DU CHEF PRIME MAINTENANT.** Texte entier : `../compte2/AUDIT-CHEF-1222.md`, à lire en entier. Découpé en 138 lignes : `../compte2/AUDIT-ZUTEILUNG-1222.md`.
+> Une seule version de contrôle pour les deux comptes : `reprise/c2-hotfix-h94-1222` (SHA dans PRETS.md). Prenez-la comme base, essayez vos lignes avec toutes les clés de la ville AN, corrigez seulement ce qui manque.
+> - **K1, K2, K3** : AU-5.9 (inventaire commun), AU-5.10 (72 contre 73 modules, nommés), avec PLANSPIEL-KONZEPT-ABDECKUNG.
+> - **K4** : AU-4.6 (erhalten, zugeordnet, geprüft, angenommen, rejets ; dépôt au téléphone, réouverture au bureau, doublon, preuve corrigée).
+> - **K5** : AU-5.16 (suppléance complète, de l'absence au retour), AU-8.5 et 8.7 (reprise partielle, action ≠ résultat, avec UEBERNEHMEN), AU-10.C11 (titulaire parti, suppléant, retour : un seul changement de porteur).
+> - **K6** : AU-6.3 (absence → poste, trajet, lit, justificatif ; le remplaçant ne ferme que ce qu'il règle), AU-3.4 (incidents uniques pour l'indicateur « Urgences » de PLAN-PROFILE), AU-3b.8 (séquence d'une absence, avec PLAN-ABLAEUFE), AU-5.7.
+> - **K7** : AU-6.9 (donnée qui vieillit ou erreur répétée : suspendu, expliqué, repris à la main), AU-3.5 (nombres pour l'indicateur « Traité automatiquement »), AU-5.14 (« Der Zwilling macht gerade »), AU-9.8.
+> - **K8** : AU-4.2c (mission → instruction → arrivée → travail → justificatif, du téléphone au bureau).
+> - **K9** : AU-3.2, 3.3 (calculs pour « Écart net » et « Blocage principal » ; PLAN-PROFILE les montre en tête), AU-2.2, 5.6, 5.7 (poste touché par une absence, une voiture et un lit = 7,5 h, trois dépendances).
+> - **K10** : AU-6.20 (commande dans les deux sens, avec ENTSCHEIDUNG-2). **K11** : AU-8.2 (relecture au moment de l'accord). **K12** : AU-3.9 et 5.15 ; ton en-tête est réuni avec la ligne fixe de PLAN-DESIGN (AU-3.1), un seul bandeau.
+> - Animation (audit §3 bis) : responsable PLAN-ABLAEUFE, compte 2. Ne posez plus de mouvement qui recommence sans fait nouveau : un fait passe une fois, l'attente est un repère stable.
+
 > **COORD2, 22.12 10:20Z — BASE À JOUR : `reprise/c2-hotfix-h94-1222` @ 5b3d0dc48a1.** Elle réunit tout ce que le compte 2 a de prêt : ville
 > optimisée, STUNDE, DINGE, ABLAEUFE, MOTOR P2, PROFILE P3, REGLER P2, SIM-KERN P1, OPTIMUM, WENN-EINS P1, tous les bâtiments dessinés, contenus du jour.
 > Fusionnez-la dans vos branches, vous éviterez les conflits. Ce qui existe déjà, à compléter sans le refaire :
