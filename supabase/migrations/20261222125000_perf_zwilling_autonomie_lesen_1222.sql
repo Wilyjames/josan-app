@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261222124000 · C2-VITESSE-SERVEUR (22.12.2026, compte 2, ordre COORD2) — zwilling_autonomie_lesen : les niveaux en une passe.
+-- 20261222125000 · C2-VITESSE-SERVEUR (22.12.2026, compte 2, ordre COORD2) — zwilling_autonomie_lesen : les niveaux en une passe.
 -- Clé NEUVE read_from["perf:zwilling_autonomie_lesen_1222"] = "an" (AUS par défaut). Fiche : docs/schalter/perf-zwilling-autonomie-lesen-1222.md.
 -- ÉCRITE SEULEMENT : COORD2 la pose en staging, compare les md5, puis la prod.
 -- DÉPEND de 20261222122000 (zwilling_autonomie_stufen_1222, P2).
@@ -9,7 +9,7 @@
 -- CORRECTIF (clé AN) : zwilling_autonomie_lesen_1222 = le corps de 20261214120800 à l'octet, sauf la source des niveaux :
 --   zwilling_autonomie_stufen_1222() (P2 : même stufe, même grenze, prouvé ligne à ligne) ≈ 27 ms au banc.
 -- AUS : zwilling_autonomie_lesen = le corps de 20261214120800 + UNE ligne en tête (l'aiguillage de la clé).
--- ROLLBACK : supabase/rollback/20261222124000_perf_zwilling_autonomie_lesen_1222_inverse.sql.
+-- ROLLBACK : supabase/rollback/20261222125000_perf_zwilling_autonomie_lesen_1222_inverse.sql.
 -- BANC : src/__tests__/c2-vitesse-serveur-1222/zwilling-autonomie-lesen-1222-pglite.test.js
 -- =============================================================================
 
