@@ -39,6 +39,21 @@ export const PAKETE = Object.freeze([
     zusatz: (W) => [
       `${W} .kf-recap-n{font-variant-numeric:tabular-nums}`,
     ] }),
+  Object.freeze({ schluessel: "css:v2_unterkunft_1222", view: "unterkunft", modul: "Unterkunft",
+    wurzel: ".uk-bereich", spalte: Object.freeze([""]),
+    karten: Object.freeze(["section.sec", "section.lnp-gruppe", "section.ukb-anfragen", "article.uke-fall", "div.kf-card"]),
+    innen: Object.freeze([".hint", ".empty", ".kp", ".ukb-anfrage-gruppe", ".kpi", ".sm-stumm", ".uke-fiche"]),
+    // Entscheidung : l'en-tête « Unterkunft-Entscheidung » n'est plus une carte grise (titre de section, comme les h2 V2) ;
+    // le surtitre « Erfahrung » (10 px) au surtitre V2 ; les faits « prüfen » en 700 (pas 900) ; le nom du paramètre en
+    // var(--fs-md).
+    zusatz: (W) => [
+      `${W} .uke-kopf{background:none;border:0;box-shadow:none;padding:0 .25rem}`,
+      `${W} .uke-kopf .uke-titel{font-size:var(--fs-xl);font-weight:700;line-height:1.25;letter-spacing:-.01em}`,
+      `${W} .kp .kp-h{font-size:var(--fs-xs);font-weight:700;letter-spacing:.08em;color:var(--akzent-tx)}`,
+      `${W} .uke-fakten .num{font-weight:700}`,
+      `${W} .uke-param-name{font-size:var(--fs-md);font-weight:700}`,
+      `${W} .uk-karte{border-radius:1.125rem}`,   // carte d'une maison : garde son bord gauche de couleur (styles.js), rayon V2
+    ] }),
 ]);
 
 /** La racine doublée (0,2,0) : passe devant `.shell .sec`, `.sec{…}` et les retouches d'origine des modules. */
@@ -49,7 +64,8 @@ export function regelnFuer(p) {
   const W = doppelt(p.wurzel);
   const K = `${W} :is(${p.karten.join(",")})`;
   const I = `${W} :is(${p.innen.join(",")})`;
-  const sp = p.spalte.map((s) => `${W} ${s}`).join(",");
+  const inW = (s) => (s ? `${W} ${s}` : W);   // "" = la racine est elle-même la colonne
+  const sp = p.spalte.map(inW).join(",");
   return [
     // cartes
     `${K}{border:1px solid ${LINIE};border-radius:1.125rem;background:var(--flaeche);box-shadow:${SCHATTEN};margin-top:0;margin-bottom:0}`,
@@ -65,7 +81,7 @@ export function regelnFuer(p) {
     `${W} :is(td,th,.num,.tnum,.kv){font-variant-numeric:tabular-nums}`,
     // colonne : un seul écart
     `${sp}{gap:.75rem}`,
-    `${p.spalte.map((x) => `${W} ${x}>:is(${p.karten.join(",")}):last-child`).join(",")}{margin-bottom:.75rem}`,   // la bande suivante (Zwilling, Josan) ne colle pas
+    `${p.spalte.map((x) => `${inW(x)}>:is(${p.karten.join(",")}):last-child`).join(",")}{margin-bottom:.75rem}`,   // la bande suivante (Zwilling, Josan) ne colle pas
     // onglets intérieurs
     `${W} .seg2{border-radius:62.5rem}`,
     `${W} .seg2>button{border-radius:62.5rem}`,
