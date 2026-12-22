@@ -20,8 +20,6 @@ import { reserveSollAn, rahmenTafel } from "./rahmenTafel.js";
 import { gewinnMarginalAn, gewinnTafel } from "./gewinnTafel.js";
 import { heuteIso } from "../../anschluss/QuellenBand.jsx";
 import { messwertArtAn, artTafel } from "./artTafel.js";
-import { useLageFuerTafel } from "../tafelBestaetigung1221/relais.js";   // C2-NICHT-GELESEN P2 (fix:v2_tafel_bestaetigung_lage_1221 AUS : null)
-import { bestaetigungTafelBild } from "../tafelBestaetigung1221/bestaetigungLage1221.js";
 
 /** Le hook de l'hôte : les champs ajoutés à `bild`, ou null si aucune clé n'est AN. */
 export function useTafelZusatz({ quelle, stand, an, leser }) {
@@ -33,10 +31,7 @@ export function useTafelZusatz({ quelle, stand, an, leser }) {
   const gewinnAn = gewinnMarginalAn();
   const gewinn = useMemo(() => (gewinnAn && darfPlan && an ? gewinnTafel(stand, { heute: heuteIso() }) : null), [gewinnAn, darfPlan, an, stand]);
   const art = messwertArtAn() && !!quelle && !quelle.kopie;
-  const lageP2 = useLageFuerTafel();   // C2-NICHT-GELESEN P2 : « Bestätigung des Plans » lue sur les Schichten de la Lage (AUS : null)
-  const bestaetigung = useMemo(() => bestaetigungTafelBild(quelle, lageP2), [quelle, lageP2]);
-  const rest = distinkt || rahmen || gewinn || art ? { ...(distinkt ? { distinkt } : {}), ...(rahmen ? { rahmen } : {}), ...(gewinn ? { gewinn } : {}), ...(art ? { artAn: true } : {}) } : null;
-  return bestaetigung ? { ...bestaetigung, ...(rest || {}) } : rest;
+  return distinkt || rahmen || gewinn || art ? { ...(distinkt ? { distinkt } : {}), ...(rahmen ? { rahmen } : {}), ...(gewinn ? { gewinn } : {}), ...(art ? { artAn: true } : {}) } : null;
 }
 
 /** T2 (concept 6.7 l.460) : au clic, chaque service voit SES Einsätze, avec les MÊMES libellés que l'autre service. */

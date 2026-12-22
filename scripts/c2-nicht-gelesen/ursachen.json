@@ -1,25 +1,137 @@
 [
- { "motiv": "pi-kw|Einstellennicht gelesen|Stand \\d\\d\\.\\d\\d\\.\\d{4} · nicht gelesen|Dossiernicht gelesen", "ursache": "format (KW reçue comme date) — P1", "erklaerung": "La ville passe le lundi (2026-12-21) au lieu de « AAAA-Wnn » ; lesen/innen/_kw.js kwFenster garde la chaîne : semaine courante lue « vergangen », KW illisible. Tiroir refusé : modèle sans stand. Corrigé : fix:planspiel_innen_kw_1221 (P1)." },
- { "motiv": "Kein Recht auf dieses Innere", "ursache": "droit (refus voulu) — KW corrigée P1", "erklaerung": "Le profil n'a pas le droit sur cet intérieur ; seule la KW de l'en-tête disait « nicht gelesen » (P1)." },
- { "motiv": "v2\\.lage\\.tafel.*(Bestätigung des Plans)|Bestätigung des Plans", "ursache": "lecteur absent — P2", "erklaerung": "tafel/tafelWelt.js tafelEingabe ne donne que bedarf, dienste, dokumente ; `schichten` jamais fourni alors que la Lage lit ces Schichten (lage.einsaetze[].stufen[3]). Corrigé : fix:v2_tafel_bestaetigung_lage_1221 (P2)." },
- { "motiv": "v2\\.lage\\.tafel.*(Nachweis im Zeitraum|Festgestellter Verlust|Mobilisierbare Reserve|Mehrkosten)|Nachweis im Zeitraum|Festgestellter Verlust|Mobilisierbare Reserve|Mehrkosten", "ursache": "lecteur absent (pas de source datée)", "erklaerung": "kennzahlenTafel attend leistungen {faelligAm, nachweisAm}, einheiten, reserve, kosten : aucun lecteur ne les fournit (ni date d'échéance du LN, ni unités perdues, ni scénario de coût). À construire ; jusque-là « nicht gelesen » est vrai." },
- { "motiv": "\\b(30|90) Tagenicht gelesen", "ursache": "lecteur absent (horizon)", "erklaerung": "lage/modell.js zeitleiste : seule la semaine du plan est lue (appStand) ; au-delà de la fin de la semaine lue, « nicht gelesen ». Lire les semaines suivantes demanderait un relais de plusieurs semaines." },
- { "motiv": "Art des Auftrags \\(fest, Rahmen", "ursache": "lecteur absent (texte figé)", "erklaerung": "lage/fuenfFragen1220.js:33 écrit toujours « Art des Auftrags … nicht gelesen » : aucune lecture de la nature du contrat." },
- { "motiv": "Frühere Werte vor einer Korrektur", "ursache": "lecteur absent (texte figé)", "erklaerung": "zeitluecken1220/WissenAm.jsx:38 : ligne écrite en dur, aucune lecture du verlauf des corrections." },
- { "motiv": "v2\\.zeit|Fakten: nicht gelesen|Liste: nicht gelesen", "ursache": "lecteur absent (copie seulement)", "erklaerung": "zeit/V2ZeitBand.jsx : `fakten` et la liste n'ont qu'une source de copie (kopie.js) ; données réelles → liste vide → « nicht gelesen »." },
- { "motiv": "ist_art, regel_version, quellen|n3_prognose_ist", "ursache": "migration non posée", "erklaerung": "prognose134/prognoseEcht.js lit les colonnes ist_art, regel_version, quellen PROPOSÉES (besoin I166c) ; absentes de supabase/migrations → 400 42703, repli correct sur les colonnes de base." },
- { "motiv": "damals nicht gelesen", "ursache": "légitime (aucune lecture à cette date)", "erklaerung": "Wochenplan, historique : la semaine n'avait pas de relevé à cette date ; « damals nicht gelesen · heute … » dit vrai." },
- { "motiv": "Vertretungsplan|Quellen nicht gelesen|gelesen · [1-9] nicht gelesen|[1-9] nicht gelesen · [0-9] nicht erlaubt", "ursache": "RPC refusée (droit) / masque", "erklaerung": "Einsatzleitung, Verwaltung : rpc/tagesbericht_vertretungsplan → 403 (droit) ; Mitarbeiter-Dokumente : lues seulement si les pièces médicales sont visibles au profil (zusatz.js dossierSichtbar). La donnée existe mais n'est pas au profil : « nicht gelesen » au lieu de « nicht erlaubt » pour le Vertretungsplan." },
- { "motiv": "Mitarbeiter-Dokumente: nicht gelesen", "ursache": "masque (pièces médicales)", "erklaerung": "anschluss/zusatz.js : maDokumente seulement si dossierSichtbar() ; sinon « nicht gelesen » (jamais un faux vert)." },
- { "motiv": "Lohn wird nicht gelesen", "ursache": "masque (paie, règle affichée)", "erklaerung": "Règle du mode expert (lage/modell.js experte) : la paie n'est jamais lue par la V2. Voulu." },
- { "motiv": "Der Fall liegt bei einem anderen Profil", "ursache": "droit (file d'un autre profil non mesurée)", "erklaerung": "zwillingRegler/leitstand/ziele.js:288 : la règle du catalogue appartient à un autre profil et la file entière (regelkreisLesen) ne la mesure pas pour ce profil." },
- { "motiv": "start\\.ma\\.woche|ma-heute", "ursache": "masque (R-MA1) + monde de banc", "erklaerung": "maHeute/logic.js wocheMoSo : une case au nom du collaborateur sans maId n'est pas attribuable (ma:sicht_nur_ich_1219) → « nicht gelesen ». Les semaines du monde de banc (démo) n'ont pas de maId ; en prod les cases récentes en ont." },
- { "motiv": "Offene Schichten heute nicht gelesen|Wartende Anträge nicht gelesen", "ursache": "course (plan pas encore relayé) / droit", "erklaerung": "heuteBuero/zaehlen.js : null tant que le Wochenplan relayé (appStand) ne contient pas aujourd'hui, ou sans droit « antraege ». Vu 2 cas sur 4 (390), Einsatzleitung, Lage ouverte avant le plan." },
- { "motiv": "Welche Erinnerungen zurückgezogen", "ursache": "légitime (aucune donnée dans l'app)", "erklaerung": "host/KanalOrt1221.jsx : « die App hat dafür keine Lesung » — l'app ne garde pas les rappels retirés." },
- { "motiv": "steht im Kundenvertrag \\(Projekte\\)|Ein Teil davon: nicht gelesen", "ursache": "lecteur absent (texte figé)", "erklaerung": "host/ficheVertrag1221.js PRIORITAET_TEXT : la priorité contractuelle n'est lue nulle part (constante)." },
- { "motiv": "Verlauf nicht gelesen", "ursache": "clé / lecture du journal", "erklaerung": "Planspiel › Stadt, journal « Seit deinem letzten Blick » : Verlauf non lu pour ce profil (journal des ereignisse hors Jetzt ou sans droit)." },
- { "motiv": "Objekte: nicht gelesen", "ursache": "lecteur absent (intérieur de chantier)", "erklaerung": "Intérieurs bau.* / bed.einweisung : la liste d'objets du lieu n'a pas de lecteur pour ce domaine (fixPlanspielInnenQuellen1220)." },
- { "motiv": "Szenarien · nicht gelesen|org\\.sim|Daten: echte Lesungen", "ursache": "lecteur absent (copie verrouillée)", "erklaerung": "v2/ansicht/zwilling : les scénarios de la copie sont fermés avec echte_daten AN ; le relais echtZugang n'ouvre que deux questions réelles." },
- { "motiv": "Abläufe \\(Ob nach der Verteilung", "ursache": "lecteur absent (suite de la Verteilung)", "erklaerung": "planspiel vues ausnahmen : la reprise d'une Verteilung v2 par une Verteilung plus tardive n'est pas lue." },
- { "motiv": "Nicht gemessen — Quelle nicht gelesen", "ursache": "lecteur absent (Kennzahlen)", "erklaerung": "kennzahlenSchirm/KennzahlenSchirm.jsx (Audit-Probe) : indicateurs sans source branchée." }
+ {
+  "motiv": "pi-kw|Einstellennicht gelesen|Stand \\d\\d\\.\\d\\d\\.\\d{4} · nicht gelesen|Dossiernicht gelesen",
+  "ursache": "format (KW reçue comme date) — P1",
+  "erklaerung": "La ville passe le lundi (2026-12-21) au lieu de « AAAA-Wnn » ; lesen/innen/_kw.js kwFenster garde la chaîne : semaine courante lue « vergangen », KW illisible. Tiroir refusé : modèle sans stand. Corrigé : fix:planspiel_innen_kw_1221 (P1)."
+ },
+ {
+  "motiv": "Kein Recht auf dieses Innere",
+  "ursache": "droit (refus voulu) — KW corrigée P1",
+  "erklaerung": "Le profil n'a pas le droit sur cet intérieur ; seule la KW de l'en-tête disait « nicht gelesen » (P1)."
+ },
+ {
+  "motiv": "v2\\.lage\\.tafel.*(Bestätigung des Plans)|Bestätigung des Plans",
+  "ursache": "lecteur absent — P2",
+  "erklaerung": "tafel/tafelWelt.js tafelEingabe ne donne que bedarf, dienste, dokumente ; `schichten` jamais fourni alors que la Lage lit ces Schichten (lage.einsaetze[].stufen[3]). Corrigé : fix:v2_tafel_bestaetigung_lage_1221 (P2)."
+ },
+ {
+  "motiv": "v2\\.lage\\.tafel.*(Nachweis im Zeitraum|Festgestellter Verlust|Mobilisierbare Reserve|Mehrkosten)|Nachweis im Zeitraum|Festgestellter Verlust|Mobilisierbare Reserve|Mehrkosten",
+  "ursache": "lecteur absent (pas de source datée)",
+  "erklaerung": "kennzahlenTafel attend leistungen {faelligAm, nachweisAm}, einheiten, reserve, kosten : aucun lecteur ne les fournit (ni date d'échéance du LN, ni unités perdues, ni scénario de coût). À construire ; jusque-là « nicht gelesen » est vrai."
+ },
+ {
+  "motiv": "\\b(30|90) Tagenicht gelesen",
+  "ursache": "lecteur absent (horizon)",
+  "erklaerung": "lage/modell.js zeitleiste : seule la semaine du plan est lue (appStand) ; au-delà de la fin de la semaine lue, « nicht gelesen ». Lire les semaines suivantes demanderait un relais de plusieurs semaines."
+ },
+ {
+  "motiv": "Art des Auftrags \\(fest, Rahmen",
+  "ursache": "lecteur absent (texte figé)",
+  "erklaerung": "lage/fuenfFragen1220.js:33 écrit toujours « Art des Auftrags … nicht gelesen » : aucune lecture de la nature du contrat."
+ },
+ {
+  "motiv": "Frühere Werte vor einer Korrektur",
+  "ursache": "lecteur absent (texte figé)",
+  "erklaerung": "zeitluecken1220/WissenAm.jsx:38 : ligne écrite en dur, aucune lecture du verlauf des corrections."
+ },
+ {
+  "motiv": "v2\\.zeit|Fakten: nicht gelesen|Liste: nicht gelesen",
+  "ursache": "lecteur absent (copie seulement)",
+  "erklaerung": "zeit/V2ZeitBand.jsx : `fakten` et la liste n'ont qu'une source de copie (kopie.js) ; données réelles → liste vide → « nicht gelesen »."
+ },
+ {
+  "motiv": "ist_art, regel_version, quellen|n3_prognose_ist",
+  "ursache": "migration non posée",
+  "erklaerung": "prognose134/prognoseEcht.js lit les colonnes ist_art, regel_version, quellen PROPOSÉES (besoin I166c) ; absentes de supabase/migrations → 400 42703, repli correct sur les colonnes de base."
+ },
+ {
+  "motiv": "damals nicht gelesen",
+  "ursache": "légitime (aucune lecture à cette date)",
+  "erklaerung": "Wochenplan, historique : la semaine n'avait pas de relevé à cette date ; « damals nicht gelesen · heute … » dit vrai."
+ },
+ {
+  "motiv": "Vertretungsplan|Quellen nicht gelesen|gelesen · [1-9] nicht gelesen|[1-9] nicht gelesen · [0-9] nicht erlaubt",
+  "ursache": "RPC refusée (droit) / masque",
+  "erklaerung": "Einsatzleitung, Verwaltung : rpc/tagesbericht_vertretungsplan → 403 (droit) ; Mitarbeiter-Dokumente : lues seulement si les pièces médicales sont visibles au profil (zusatz.js dossierSichtbar). La donnée existe mais n'est pas au profil : « nicht gelesen » au lieu de « nicht erlaubt » pour le Vertretungsplan."
+ },
+ {
+  "motiv": "Mitarbeiter-Dokumente: nicht gelesen",
+  "ursache": "masque (pièces médicales)",
+  "erklaerung": "anschluss/zusatz.js : maDokumente seulement si dossierSichtbar() ; sinon « nicht gelesen » (jamais un faux vert)."
+ },
+ {
+  "motiv": "Lohn wird nicht gelesen",
+  "ursache": "masque (paie, règle affichée)",
+  "erklaerung": "Règle du mode expert (lage/modell.js experte) : la paie n'est jamais lue par la V2. Voulu."
+ },
+ {
+  "motiv": "Der Fall liegt bei einem anderen Profil",
+  "ursache": "droit (file d'un autre profil non mesurée)",
+  "erklaerung": "zwillingRegler/leitstand/ziele.js:288 : la règle du catalogue appartient à un autre profil et la file entière (regelkreisLesen) ne la mesure pas pour ce profil."
+ },
+ {
+  "motiv": "start\\.ma\\.woche|ma-heute",
+  "ursache": "masque (R-MA1) + monde de banc",
+  "erklaerung": "maHeute/logic.js wocheMoSo : une case au nom du collaborateur sans maId n'est pas attribuable (ma:sicht_nur_ich_1219) → « nicht gelesen ». Les semaines du monde de banc (démo) n'ont pas de maId ; en prod les cases récentes en ont."
+ },
+ {
+  "motiv": "Offene Schichten heute nicht gelesen|Wartende Anträge nicht gelesen",
+  "ursache": "course (plan pas encore relayé) / droit",
+  "erklaerung": "heuteBuero/zaehlen.js : null tant que le Wochenplan relayé (appStand) ne contient pas aujourd'hui, ou sans droit « antraege ». Vu 2 cas sur 4 (390), Einsatzleitung, Lage ouverte avant le plan."
+ },
+ {
+  "motiv": "Welche Erinnerungen zurückgezogen",
+  "ursache": "légitime (aucune donnée dans l'app)",
+  "erklaerung": "host/KanalOrt1221.jsx : « die App hat dafür keine Lesung » — l'app ne garde pas les rappels retirés."
+ },
+ {
+  "motiv": "steht im Kundenvertrag \\(Projekte\\)|Ein Teil davon: nicht gelesen",
+  "ursache": "lecteur absent (texte figé)",
+  "erklaerung": "host/ficheVertrag1221.js PRIORITAET_TEXT : la priorité contractuelle n'est lue nulle part (constante)."
+ },
+ {
+  "motiv": "Verlauf nicht gelesen",
+  "ursache": "clé / lecture du journal",
+  "erklaerung": "Planspiel › Stadt, journal « Seit deinem letzten Blick » : Verlauf non lu pour ce profil (journal des ereignisse hors Jetzt ou sans droit)."
+ },
+ {
+  "motiv": "Objekte: nicht gelesen",
+  "ursache": "lecteur absent (intérieur de chantier)",
+  "erklaerung": "Intérieurs bau.* / bed.einweisung : la liste d'objets du lieu n'a pas de lecteur pour ce domaine (fixPlanspielInnenQuellen1220)."
+ },
+ {
+  "motiv": "Szenarien · nicht gelesen|org\\.sim|Daten: echte Lesungen",
+  "ursache": "lecteur absent (copie verrouillée)",
+  "erklaerung": "v2/ansicht/zwilling : les scénarios de la copie sont fermés avec echte_daten AN ; le relais echtZugang n'ouvre que deux questions réelles."
+ },
+ {
+  "motiv": "Abläufe \\(Ob nach der Verteilung",
+  "ursache": "lecteur absent (suite de la Verteilung)",
+  "erklaerung": "planspiel vues ausnahmen : la reprise d'une Verteilung v2 par une Verteilung plus tardive n'est pas lue."
+ },
+ {
+  "motiv": "Nicht gemessen — Quelle nicht gelesen",
+  "ursache": "lecteur absent (Kennzahlen)",
+  "erklaerung": "kennzahlenSchirm/KennzahlenSchirm.jsx (Audit-Probe) : indicateurs sans source branchée."
+ },
+ {
+  "motiv": "planspiel-pilot-pult|L[0-7] · .*Stand: nicht gelesen",
+  "ursache": "lecteur absent (texte figé)",
+  "erklaerung": "host/pupitre/PilotPult.jsx:72 : « Stand: nicht gelesen » écrit en dur pour chaque Los L0–L7 ; l'état des Lose n'a pas de source lue (renvoi à « Phasen und Ablauf »)."
+ },
+ {
+  "motiv": "die guten Wochen kennt nur der Regler",
+  "ursache": "lecteur absent (relais)",
+  "erklaerung": "v2/anschluss/zielEcht.js:36 : les « bonnes semaines » du Regler ne sont relayées à aucun écran V2."
+ },
+ {
+  "motiv": "Ergebnis · Nutzen",
+  "ursache": "lecteur absent (à confirmer)",
+  "erklaerung": "host/gedaechtnisOrtAnsicht1221.jsx : le saut « V2: Ergebnis · Nutzen » sans résultat lu dans ce tiroir."
+ },
+ {
+  "motiv": "\\(hors tiroir",
+  "ursache": "à confirmer (fiche « Einstellen »)",
+  "erklaerung": "Objets sans intérieur : la fiche « Einstellen » (catalogue du Zwilling, planspiel.gen.js) porte une mention « nicht gelesen » ; un seul panneau, vu depuis plusieurs objets."
+ }
 ]

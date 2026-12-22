@@ -22,7 +22,8 @@ function rein(ort, fall, r, art) {
   if (!/nicht gelesen|wird gelesen|werden gelesen/i.test(ohne)) return;
   const [rolle, breite, tz] = fall.split("|");
   const k = ort.replace(/\/kw‹n›.*/, "") + "§" + norm(r.text) + "§" + (r.anker[0] || "");
-  if (!fam.has(k)) fam.set(k, { ort, text: r.text.slice(0, 140), roh: r.roh, anker: r.anker.slice(0, 3).join(" › "), rollen: new Set(), breiten: new Set(), zonen: new Set(), bleibt: 0, course: 0, netz: new Set() });
+  const sauber = r.text.replace(/[.#][a-zA-Z][\w-]*(?:[ >.:#\w-]*)\{[^}]*(?:\}|$)/g, " ").replace(/\s+/g, " ").trim();   // le CSS d'une image (<style>) n'est pas du texte affiché
+  if (!fam.has(k)) fam.set(k, { ort, text: sauber.slice(0, 140), roh: r.roh, anker: r.anker.slice(0, 3).join(" › "), rollen: new Set(), breiten: new Set(), zonen: new Set(), bleibt: 0, course: 0, netz: new Set() });
   const f = fam.get(k); f.rollen.add(ROLLE[rolle] || rolle); f.breiten.add(breite); f.zonen.add(tz); f[art]++;
 }
 for (const d of dateien) {

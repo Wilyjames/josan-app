@@ -9,15 +9,11 @@
 //  lage/modell.js#offeneSchichten (geplant, heures finies, début = minuit de Berlin du jour). La porte de confirmation est
 //  respectée : sans elle (quote/quoteEcht.js#ohneUngeleseneBestaetigung → einsaetze null), la ligne reste « nicht gelesen »,
 //  jamais 100 % ni 0. Aucune autre ligne n'est touchée (Nachweis, Verlust, Reserve, Mehrkosten : pas de source datée).
-//  PUR : aucune I/O ; imports : le lecteur de clés, la porte de confirmation, l'heure de Berlin, tafelWelt (jamais woche.js).
+//  PUR : aucune I/O ; imports : le lecteur de clés, la porte de confirmation, l'heure de Berlin (jamais woche.js).
 // ============================================================
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { ohneUngeleseneBestaetigung } from "../quote/quoteEcht.js";
 import { berlinMinuten, istIsoTag } from "../../kern/zeit.js";
-import { tafelBild } from "../tafel/tafelWelt.js";
-import { v2Wahrheit06An } from "../../modell/wahrheit06Schalter.js";
-import { v2Audit54An } from "../../modell/audit54Tor.js";
-import { tafelQuellenFrischeAn } from "../tafel/schalter.js";
 
 export const TAFEL_BESTAETIGUNG_SCHALTER = "fix:v2_tafel_bestaetigung_lage_1221";
 const an = (k) => { try { return schalterAn(k) === true; } catch { return false; } };
@@ -38,15 +34,3 @@ export function tafelSchichtenAusLage(lage, { aktiv = tafelBestaetigungAn } = {}
     .map((x) => ({ stunden: Number(x.stunden), bestaetigt: !!(x.stufen && x.stufen[3]), beginn: istIsoTag(x.iso) ? berlinMinuten(x.iso, "00:00") : null }));
 }
 
-/**
- * La Tafel recalculée avec les Schichten de la Lage, ou null (clé AUS, copie, rien lu). Les mêmes options que V2Tafel
- * (concept 6.6 Lücke, audit 5.4, fraîcheur des sources : leurs clés, lues ici). Rendu par useTafelZusatz : V2Tafel fusionne
- * `{ ...bild, ...zusatz }` (ligne épinglée), donc ces champs remplacent ceux d'hier ; seule la ligne « bestaetigung » change.
- */
-export function bestaetigungTafelBild(quelle, lage, { aktiv = tafelBestaetigungAn } = {}) {
-  if (!quelle || quelle.kopie) return null;
-  const s = tafelSchichtenAusLage(lage, { aktiv });
-  if (!s) return null;
-  const luecke = v2Wahrheit06An(), umfang54 = v2Audit54An(), quellenFrische = tafelQuellenFrischeAn();
-  return tafelBild({ ...quelle, schichten: s }, { ...(umfang54 ? { luecke, umfang54 } : { luecke }), ...(quellenFrische ? { quellenFrische } : {}) });
-}

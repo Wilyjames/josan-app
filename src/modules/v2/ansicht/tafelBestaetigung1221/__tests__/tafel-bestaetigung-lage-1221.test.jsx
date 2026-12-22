@@ -13,7 +13,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { appTorSetzen, _appTorLeeren } from "../../../kern/appTor.js";
-import { tafelSchichtenAusLage, bestaetigungTafelBild, TAFEL_BESTAETIGUNG_SCHALTER } from "../bestaetigungLage1221.js";
+import { tafelSchichtenAusLage, TAFEL_BESTAETIGUNG_SCHALTER } from "../bestaetigungLage1221.js";
 import { tafelBild } from "../../tafel/tafelWelt.js";
 import { offeneSchichten } from "../../lage/modell.js";
 
@@ -61,16 +61,18 @@ describe("② AN : la ligne est mesurée avec les Schichten de la Lage", () => {
   });
 });
 
-describe("②b la Tafel recalculée (useTafelZusatz → { ...bild, ...zusatz })", () => {
-  it("AN : seule la ligne « bestaetigung » change ; AUS / copie : null", () => {
+describe("②b tafelWelt : `schichten` posée par V2Tafel remplace la seule ligne « bestaetigung »", () => {
+  it("AN : seule cette ligne change (mêmes options), l'axe ne dit plus « Quelle nicht gelesen »", () => {
     karte({ [ECHT]: "an", [TAFEL_BESTAETIGUNG_SCHALTER]: "an" });
-    const alt = tafelBild(QUELLE()), neu = bestaetigungTafelBild(QUELLE(), LAGE);
-    expect(neu.zeilen.map((z) => z.key)).toEqual(alt.zeilen.map((z) => z.key));
-    neu.zeilen.forEach((z, i) => { if (z.key !== "bestaetigung") expect(z).toEqual(alt.zeilen[i]); });
-    expect(zeile(neu, "bestaetigung").quote).toBe("34,9 %");
-    expect(neu.achsen.find((a) => a.key === "bestaetigung").text).not.toMatch(/Quelle nicht gelesen/);
-    expect(bestaetigungTafelBild({ ...QUELLE(), kopie: true }, LAGE)).toBeNull();
-    karte({ [ECHT]: "an" }); expect(bestaetigungTafelBild(QUELLE(), LAGE)).toBeNull();
+    const s = tafelSchichtenAusLage(LAGE);
+    for (const opt of [{ luecke: false }, { luecke: true, umfang54: true }, { luecke: false, quellenFrische: true }]) {
+      const alt = tafelBild(QUELLE(), opt), neu = tafelBild(QUELLE({ schichten: s }), opt);
+      expect(neu.zeilen.map((z) => z.key)).toEqual(alt.zeilen.map((z) => z.key));
+      neu.zeilen.forEach((z, i) => { if (z.key !== "bestaetigung") expect(z).toEqual(alt.zeilen[i]); });
+      expect(zeile(neu, "bestaetigung").quote).toBe("34,9 %");
+      expect(neu.achsen.find((a) => a.key === "bestaetigung").text).not.toMatch(/Quelle nicht gelesen/);
+      expect(neu.quellen).toEqual(alt.quellen);
+    }
   });
 });
 
@@ -99,7 +101,7 @@ describe("④ le relais Lage → Tafel", () => {
     lageFuerTafelMelden(null); expect(_lageFuerTafel()).toBeNull();
     _relaisLeeren();
   });
-  it("hôtes épinglés : V2Tafel.jsx, tafelWelt.js, V2LageVoll.jsx — même nombre de lignes, lignes COMPLÉTÉES seulement", () => {
+  it("hôtes épinglés : V2Tafel.jsx, tafelWelt.js, V2LageVoll.jsx — même nombre de lignes, lignes COMPLÉTÉES seulement ; TafelZusatz.jsx intact", () => {
     const fs = require("node:fs"), path = require("node:path"), { execFileSync } = require("node:child_process");
     const W = path.resolve(__dirname, "../../../../../..");
     for (const p of ["src/modules/v2/ansicht/tafel/V2Tafel.jsx", "src/modules/v2/ansicht/tafel/tafelWelt.js", "src/modules/v2/ansicht/lage/V2LageVoll.jsx"]) {
