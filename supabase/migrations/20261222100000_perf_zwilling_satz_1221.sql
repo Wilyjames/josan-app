@@ -42,7 +42,9 @@ declare
   v_anker int := public.vernetzung_schutz_wert('V3.zeile.lohn_anker', 2);
   v_geld int := public.vernetzung_schutz_wert('V3.zeile.geld', 3);
   v_netz boolean := to_regclass('public.netz_motor_stufen') is not null;
+  v_od boolean := false;   -- COORD2 h84 : fix:autonomie_ohne_deckel_1221 (posée le 21.12, zwilling_autonomie_grenze sans plafond quand AN)
 begin
+  if to_regprocedure('public.autonomie_ohne_deckel_tx()') is not null then execute 'select public.autonomie_ohne_deckel_tx()' into v_od; end if;
   if v_netz then
     return query
     with n as (select a.katalog_id, max(s.stufe) st from public.netz_motor_stufen s
@@ -55,6 +57,8 @@ begin
                                            and a.element ~ '^(nachtrag|lv_|abruf|projekt|baustellen_register|neue_baustelle)'), false)
                 then 'projekte' else k.domaene end,
            case
+             when v_od and v_s5 and public.zwilling_stufe5_schwelle(k.id) is not null then 5
+             when v_od then 4
              when k.modul = 'lohn' then v_lohn
              when exists (select 1 from public.zwilling_anker a where a.katalog_id = k.id and a.art = 'regel'
                            and a.element in ('lohn_ist_abweichung', 'monat_nicht_abschliessbar', 'lohn_abrechnung_ungesehen', 'abwesenheit_offen')) then v_anker
@@ -72,6 +76,8 @@ begin
                                            and a.element ~ '^(nachtrag|lv_|abruf|projekt|baustellen_register|neue_baustelle)'), false)
                 then 'projekte' else k.domaene end,
            case
+             when v_od and v_s5 and public.zwilling_stufe5_schwelle(k.id) is not null then 5
+             when v_od then 4
              when k.modul = 'lohn' then v_lohn
              when exists (select 1 from public.zwilling_anker a where a.katalog_id = k.id and a.art = 'regel'
                            and a.element in ('lohn_ist_abweichung', 'monat_nicht_abschliessbar', 'lohn_abrechnung_ungesehen', 'abwesenheit_offen')) then v_anker
