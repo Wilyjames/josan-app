@@ -2,7 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { innenLesen, INNEN_SCHALTER } from "../innen.js";
 import { innenW2Modell1222, W2_MODELLE } from "../innenW2Modell1222.js";
-import { INNEN_MODELL_SCHALTER } from "../innenModellW2Lesen1222.js";
+import { INNEN_MODELL_SCHALTER } from "../../../../lib/planspielInnenModell1222.js";
 
 const quellen = { mitarbeiter: [{ id: "m1", name: "Anna Muster" }], baustellen: [{ id: "bs1", name: "BS Nord" }], schichten: [],
   fahrzeuge: [], leitstand: { anfragen: [{ id: "a1", maId: "m1", status: "eingereicht", createdAt: "2026-12-21T08:00:00Z" }], rueckzahlungen: [], belegverluste: [], tankbelegPapierkorb: [] },
