@@ -27,6 +27,9 @@ const MESSEN = () => {
 export async function szenen(page) {
   const o = {}, w = (n) => page.waitForTimeout(n), nimm = async (n) => { const m = await page.evaluate(MESSEN); const rest = Object.fromEntries(Object.entries(m).filter(([, v]) => v.length)); if (Object.keys(rest).length) o[n] = rest; };
   await page.evaluate(() => window.scrollTo(0, 0));
+  // la scène d'avant a pu laisser un bâtiment ouvert : sans en sortir, on mesurerait toujours le même intérieur
+  for (let i = 0; i < 6 && await page.evaluate(() => !!document.querySelector(".pl[data-innen]")); i += 1) { await page.evaluate(() => { const b = [...document.querySelectorAll(".pl-innen button")].find((x) => /Zurück/.test(x.textContent)); if (b) b.click(); }); await w(400); }
+  if (await page.evaluate(() => !!document.querySelector(".pl[data-innen]"))) throw new Error("Gebäude lässt sich nicht verlassen: die Messung wäre falsch");
   for (const f of ["ueberblick", "laeuft", "baustellen", "platz", "wenn", "stellen"]) { await page.evaluate((x) => window.PL_SEITE.frage(x, true), f); await w(450); await nimm("Frage " + f); }
   for (const id of ["prof.einsatzleiter", "g3", "org.sinne"]) { await page.evaluate((x) => window.PL_SEITE.oeffne(x), id); await w(450); const n = await page.evaluate(() => document.querySelectorAll(".pl-reiter button").length); for (let i = 0; i < Math.max(1, n); i++) { await page.evaluate((j) => document.querySelectorAll(".pl-reiter button")[j]?.click(), i); await w(300); await nimm(`Fiche ${id} ${i}`); } }
   await page.evaluate(() => window.PL_SEITE.innen("prof.einsatzleiter")); await w(900); await nimm("Innen Einsatzleitung"); await page.evaluate(() => [...document.querySelectorAll(".pl-innen button")].find((x) => /Zurück/.test(x.textContent))?.click()); await w(300);
