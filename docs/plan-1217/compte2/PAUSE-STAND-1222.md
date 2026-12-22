@@ -41,6 +41,12 @@ Ordre du Chef : rien ne reprend avant la validation de la maquette. Pour reprend
 
 Compte 4 : 17 fenêtres sur 17 arrêtées (`compte4/ETAT-COORD4.md`, 13:58Z).
 
+## Mise à jour du soir (22.12.2026, après l'audit V2 du Chef)
+- **Production = h93c** `c38833ce6b3`, `index-DcEA9gKU.js`, inscription n°194 : les deux défauts ci-dessous sont posés (Ersatz + horaire du collègue, Material de demain). h94 reste en pause.
+- **Maquette** : l'envoi de 15:41 n'a pas été validé (audit V2 du Chef : « on ne peut pas valider »). Tout l'audit V2 est corrigé en place dans la maquette ; l'état est dans `maquette-1222/ATTENTE-VALIDATION.md`. L'ARRÊT reste en vigueur pour toutes les fenêtres.
+- **Moteur plan1222** : trois règles d'horloge corrigées dans le noyau de la maquette, à porter dans h94 avec leurs tests : `compte2/MOTEUR-HORLOGE-1222.md` et `.diff`.
+- **Réglages** : état réel relevé (lecture seule) et lot à faire après validation : `compte2/REGLAGES-ETAT-1222.md`. Aucune valeur n'a été écrite en production.
+
 ## Défauts de l'app en service, à poser dès que le Chef dit oui au hotfix
 1. « Ersatz vorbereiten » : l'horaire changé par un collègue revient à l'ancien. c4/fix-ersatzkette-horaire-1222 @ 0eb7b468bd0, à porter sur h93b (de45199782f).
 2. Téléphone des Mitarbeiter, après 13:00 : pour demain il montre le Material d'aujourd'hui. c4/fix-mappe-morgen-h93-1222 @ e818d807ead, un commit sur h93, prêt.

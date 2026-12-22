@@ -1,4 +1,6 @@
-# ATTENTE : maquette aux vraies données envoyée au Chef le 22.12. à 15:41 (Berlin), son oui n'est pas encore là
+# ATTENTE : maquette corrigée après l'audit V2 du Chef, renvoyée le 22.12. à 23:19 (Berlin), son oui n'est pas encore là
+
+**État du soir (COORD2, 23:19).** L'envoi de 15:41 n'a pas été validé : le Chef a rendu un audit V2 (« on ne peut pas valider », « corrige tout, plus rien ne doit être partiel »). Tout l'audit V2 est corrigé **en place** dans la maquette (rien recommencé, rien retiré) ; version envoyée : V2 · 22.12.2026 22:50 · 90ac48f5. Réception : dix tests aux deux tailles, 918 contrôles sur 918, les neuf moteurs avec leur épreuve décisive, exemplaire anonymisé prouvé sans fuite, 379 tests du moteur. Le noyau de la maquette porte trois corrections du moteur à reprendre dans h94 : `compte2/MOTEUR-HORLOGE-1222.md`. **Rien n'a changé en production (h93c). L'ARRÊT reste en vigueur : personne ne reprend avant le mot « VALIDÉ » ici.**
 
 Code sans données : `maquette-1222/echt/`. **L'ARRÊT de 14:37 prime : personne ne continue, la rubrique « Continue sans attendre » plus bas ne vaut plus.** Reprise seulement quand la première ligne de ce fichier dit « VALIDÉ ».
 
