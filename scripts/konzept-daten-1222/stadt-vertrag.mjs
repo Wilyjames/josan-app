@@ -4,6 +4,7 @@
 //   Geschäftsführung 1440 : Baustellen › projet › « Vertrag » : vide → Priorität 1 (liste, Ja), relue ; Rückgängig ; de nouveau 1, feste
 //     Bestellung ; Stand du Los L2 ; puis « Wenn? » : des personnes manquent, la carte nomme le contrat de ce qui reste ungedeckt.
 //   Geschäftsführung 390 : les mêmes valeurs, relues de la base. Teamleiter : voit, ne règle pas. Clé AUS : rien, aucune requête.
+//   Neuer Auftrag 1440 et 390 (AU-6.20) : les deux sens sur la même commande, sans aucune écriture.
 //  node scripts/konzept-daten-1222/stadt-vertrag.mjs <CLES-PROD….tsv> <dossier> [--dist <build>] [--skala 2]
 // ============================================================
 import fs from "node:fs";
@@ -12,17 +13,17 @@ import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
 
 const arg = (n) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : undefined; };
 const [karte, aus] = process.argv.slice(2).map((x) => path.resolve(x)); fs.mkdirSync(aus, { recursive: true });
-const K = "planspiel:konzept_auftrag_daten_1222", AN = ["planspiel:plan_konzept_1222", "planspiel:wenn_simulation_1221", "planspiel:wenn_eins_1222", "planspiel:wenn_eins_optionen_1222"];
+const K = "planspiel:konzept_auftrag_daten_1222", AN = ["planspiel:plan_konzept_1222", "planspiel:wenn_simulation_1221", "planspiel:wenn_eins_1222", "planspiel:wenn_eins_optionen_1222", "planspiel:ville_entscheidungen_1222"];
 const bank = await bankStarten({ karte, an: [...AN, K], dist: arg("dist") && path.resolve(arg("dist")) });
 const ZEILEN = []; let rot = 0;
 const sagt = (wo, name, gut, text = "") => { if (!gut) rot += 1; ZEILEN.push(`${gut ? "ok   " : "ROUGE"} ${wo} · ${name}${text ? ` : ${String(text).replace(/\s+/g, " ").slice(0, 300)}` : ""}`); console.log(ZEILEN.at(-1)); };
 const unsere = (s) => s.rufe.filter(([, p]) => /projekt_auftrag|v2_los_stand|konzept_auftrag_je_projekt/.test(p)), schreib = (s) => unsere(s).filter(([m, p]) => m !== "GET" && !/\/rpc\//.test(p));
 
 async function lauf(wo, o, was) {
-  const s = await bank.sitzung({ skala: Number(arg("skala") || 1), ...o }), p = s.page;
+  const s = await bank.sitzung({ skala: Number(arg("skala") || 1), ...o }), p = s.page; p.setDefaultTimeout(120000);   // machine chargée : la ville entière se calcule
   s.b = (n) => s.bild(path.join(aus, `vertrag-${n}-${o.breite}.png`));
   s.t = async (sel) => { const e = p.locator(sel).first(); return (await e.count()) ? (await e.innerText()).replace(/\s+/g, " ") : ""; };
-  s.projekt = async (name = "Projekt Übung Eins") => { await p.evaluate(() => window.PL_SEITE.frage("baustellen", true)); await p.waitForSelector("[data-p22-dinge] .pdg-name", { timeout: 40000 }); await p.locator("[data-p22-dinge] .pdg-name").filter({ hasText: name }).first().click(); await p.waitForSelector("[data-p22-dinge] .pdg-kette", { timeout: 90000 }); await s.ruhig(); await p.waitForTimeout(300); };
+  s.projekt = async (name = "Projekt Übung Eins") => { await p.evaluate(() => window.PL_SEITE.frage("baustellen", true)); await p.waitForSelector("[data-p22-dinge] .pdg-name", { timeout: 180000 }); await p.locator("[data-p22-dinge] .pdg-name").filter({ hasText: name }).first().click(); await p.waitForSelector("[data-p22-dinge] .pdg-kette", { timeout: 90000 }); await s.ruhig(); await p.waitForTimeout(300); };
   s.ja = async (wo2 = "[data-vertrag]") => { await p.waitForSelector(`${wo2} [data-hand="liste"]`, { timeout: 90000 }); await p.waitForTimeout(200); const satz = await s.t(`${wo2} [data-hand-pas]`); await p.click(`${wo2} [data-hand-ja]`); await p.waitForSelector(`${wo2} :is([data-hand="ganz"], [data-hand="nichts"], [data-hand="teilweise"])`, { timeout: 90000 }); await s.ruhig(); return satz; };
   s.da = (sel) => p.waitForSelector(sel, { timeout: 60000 }).then(() => true, () => false);   // la fiche relit la base après chaque geste
   try { if (s.griff) throw new Error(s.griff); await was(s, p); } catch (e) { sagt(wo, "interrompu", false, e && e.stack); await s.b(`abbruch-${o.drole}`).catch(() => {}); }
@@ -37,7 +38,7 @@ if (!nur || nur === "aus") {
   await lauf("Clé AUS", { drole: "chefin", breite: 1440 }, async (s, p) => { await s.projekt(); sagt("Clé AUS", "aucun bloc, aucune requête", !(await p.locator("[data-vertrag], [data-lose]").count()) && !unsere(s).length, unsere(s).join(" ")); });
   await bank.kartePosen([...AN, K], []);
 }
-await lauf("Geschäftsführung 1440", { drole: "chefin", breite: 1440 }, async (s, p) => {
+if (!["auftrag", "klein"].includes(nur)) await lauf("Geschäftsführung 1440", { drole: "chefin", breite: 1440 }, async (s, p) => {
   const W = "Geschäftsführung 1440"; await s.projekt();
   await p.waitForSelector('[data-vertrag="gelesen"]', { timeout: 90000 });
   sagt(W, "vide au départ : « nicht hinterlegt »", /Art des Auftrags nicht hinterlegt/.test(await s.t("[data-vertrag]")) && /Vertragspriorität nicht hinterlegt/.test(await s.t("[data-vertrag]")), await s.t("[data-vertrag]"));
@@ -63,8 +64,26 @@ await lauf("Geschäftsführung 1440", { drole: "chefin", breite: 1440 }, async (
   await p.evaluate(() => { const e = document.querySelector("[data-wo]"); if (e) e.scrollIntoView({ block: "start" }); }); await p.waitForTimeout(300); await s.b("4-wenn");
   sagt(W, "« Wenn? » n'écrit rien", schreib(s).length === 5, schreib(s).map((x) => x.slice(0, 2).join(" ")).join(", "));
 });
-if (!nur) {
-  await lauf("Geschäftsführung 390", { drole: "chefin", breite: 390 }, async (s, p) => { await s.projekt(); await p.waitForSelector('[data-vertrag="gelesen"]'); sagt("Geschäftsführung 390", "relu de la base", /feste Bestellung.*Priorität 1/.test(await s.t("[data-vertrag]")), await s.t("[data-vertrag]")); await p.locator("[data-vertrag]").scrollIntoViewIfNeeded(); await s.b("5-fiche"); });
-  await lauf("Teamleiter 1440", { drole: "teamleiter", breite: 1440 }, async (s, p) => { await s.projekt("Beispielhausen Bf"); await p.waitForSelector('[data-vertrag="gelesen"]'); sagt("Teamleiter 1440", "voit, sans bouton ni Lose", /feste Bestellung/.test(await s.t("[data-vertrag]")) && !(await p.locator("[data-vertrag] button, [data-lose]").count()), await s.t("[data-vertrag]")); });
+if (!nur || nur === "klein") {
+  await lauf("Geschäftsführung 390", { drole: "chefin", breite: 390 }, async (s, p) => { await s.projekt(); await p.waitForSelector('[data-vertrag="gelesen"]', { timeout: 180000 }); sagt("Geschäftsführung 390", "relu de la base", /feste Bestellung.*Priorität 1/.test(await s.t("[data-vertrag]")), await s.t("[data-vertrag]")); await p.locator("[data-vertrag]").scrollIntoViewIfNeeded(); await s.b("5-fiche"); });
+  await lauf("Teamleiter 1440", { drole: "teamleiter", breite: 1440 }, async (s, p) => { await s.projekt("Beispielhausen Bf"); await p.waitForSelector('[data-vertrag="gelesen"]', { timeout: 180000 }); sagt("Teamleiter 1440", "voit, sans bouton ni Lose", /feste Bestellung/.test(await s.t("[data-vertrag]")) && !(await p.locator("[data-vertrag] button, [data-lose]").count()), await s.t("[data-vertrag]")); });
 }
+// AU-6.20 (audit du Chef) : la même commande dans les deux sens, dans l'app montée ; aucune écriture du début à la fin (AU-6.11)
+async function auftrag(breite) {
+  const W = `Neuer Auftrag ${breite}`;
+  await lauf(W, { drole: "chefin", breite }, async (s, p) => {
+    const nah = () => s.rufe.filter(([m, q]) => m !== "GET" && m !== "HEAD" && m !== "OPTIONS" && !/\/rpc\/|\/auth\//.test(q)), vorher = nah().length;
+    await p.evaluate(() => window.PL_SEITE.frage("ueberblick", true)); const auf = (k) => p.evaluate((x) => { const d = document.querySelector(`[data-k10-auf="${x}"]`); if (d && !d.open) d.open = true; }, k);
+    await p.waitForSelector('[data-k10-auf="e:auftrag"]'); await auf("e:auftrag"); await p.waitForSelector('[data-k10-tat="a:rechnen"]');
+    const mehr = p.locator('[data-k10-tat^="a:mehr:"]').first(); for (let i = 0; i < 4; i += 1) await mehr.click();   // plus de monde que l'entreprise n'en a de libre ce jour-là
+    const tag = p.locator('[data-k10-tat^="a:fest:2"]').first(); const wann = (await tag.innerText()).trim(); await tag.click(); await p.click('[data-k10-tat="a:art:angefragt"]'); await p.click('[data-k10-tat="a:prio:2"]'); await p.click('[data-k10-tat="a:rechnen"]');
+    await p.waitForSelector('[data-k10-weg="b"]', { timeout: 240000 }); const a = await s.t('[data-k10-weg="a"]'), b = await s.t('[data-k10-weg="b"]');
+    sagt(W, `le ${wann} : A garde l'équipe, B garde la date`, /Team behalten/.test(a) && /Termin behalten/.test(b)); sagt(W, "A", /Kleinste Änderung/.test(a), a); sagt(W, "B : première contrainte et plus petit changement", /Kleinste Änderung/.test(b), b);
+    sagt(W, "Art et Priorität dites, rien d'enregistré", /Art: angefragt\. Priorität 2.*nichts wird gespeichert/.test(await s.t("[data-k10]")));
+    await p.locator('[data-k10-weg="a"]').first().scrollIntoViewIfNeeded(); await s.b("5-zwei-wege");
+    const breit = await p.evaluate(() => [...document.querySelectorAll("[data-k10]")].map((e) => e.scrollWidth - e.clientWidth)); sagt(W, "le bloc ne déborde pas", breit.every((x) => x <= 1), breit.join());
+    sagt(W, "aucune écriture pendant l'exercice", nah().length === vorher, nah().slice(vorher).map((x) => x.slice(0, 2).join(" ")).join(", "));
+  });
+}
+if (!nur || nur === "auftrag") { await auftrag(1440); await auftrag(390); }
 await bank.zu(); fs.writeFileSync(path.join(aus, "stadt-vertrag.txt"), ZEILEN.join("\n") + "\n"); console.log(rot ? `ROUGE : ${rot}` : "VERT"); process.exit(rot ? 1 : 0);

@@ -26,6 +26,7 @@ import { handObjekt, ersatzAktion } from "./handObjekt.js";
 // la seule main qui écrit : chargée au moment où un geste est possible, jamais avant
 const HandGesten = lazy(() => import("../hand/HandGesten.jsx")), HandUebernehmen = lazy(() => import("../hand/HandUebernehmen.jsx"));
 
+const ohnePlan = (g) => !!(g && g.welt && g.welt.gelesen && g.welt.gelesen.plan === false);
 /** Le graphe de la semaine : relu quand le plan, l'état commun ou l'état déposé change ; l'ancien reste visible pendant la lecture. */
 function useGraph(k, laden = dingeLaden) {
   const { app, profil, stand, montag = null } = k, schichten = stand ? stand.schichten : null, plan = app && app._q ? app._q.leitstand : null;
@@ -34,6 +35,7 @@ function useGraph(k, laden = dingeLaden) {
   useEffect(() => { dingeStilSetzen(); return appStandAbonnieren(() => setRunde((n) => n + 1)); }, []);
   useEffect(() => {
     let da = true;
+    setZ((alt) => (ohnePlan(alt.graph) ? { ...alt, graph: null } : alt));   // né avant la lecture du plan : on lit encore, on ne dit pas « nicht gelesen »
     laden({ app, stand, profil, montag }).then((g) => {
       if (!da) return;
       const neu = dingeJetzt(app) !== g;
