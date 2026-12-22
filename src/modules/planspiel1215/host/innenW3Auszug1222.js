@@ -73,24 +73,21 @@ export function abwesenheitenAuszug(roh, idVonName = () => null) {
     id: txt(a.id), mitarbeiterId: txt(a.maId) || txt(a.mitarbeiterId) || idVonName(a.name) || null, name: txt(a.name) || null, status: txt(a.status), von: tag(a.von), bis: tag(a.bis), createdAt: tag(a.erstellt) || tag(a.createdAt) }));
 }
 
-/** Le résultat du mois par Baustelle (la Rentabilität de l'écran) → verdict par LA règle de l'écran Wirtschaft. */
-export function ergebnisseAuszug(rent, rechnungen, { stufen, luecken, vollstaendigkeit, urteil, monat }) {
-  if (!istObj(rent) || !Array.isArray(rent.zeilen)) return null;
-  const forderungen = liste(rechnungen).filter((r) => !/^storn|gutschr/i.test(txt(r.status)) && !(Number(r.netto) < 0) && (zahl(r.offen) == null || zahl(r.offen) > 0.005));
-  return liste(rent.zeilen).filter((z) => txt(z.baustelle) && txt(z.baustelle) !== "—").map((z) => {
-    const kostenFehlen = !!(z.lohnkostenFehlen || z.kosten == null), v = vollstaendigkeit({ luecken: luecken({ zeile: z, stufen: stufen({ zeile: z, forderungen }) }) });
-    const u = urteil({ ergebnis: zahl(z.gewinn), vollstaendig: v }), minus = zahl(z.gewinn) != null && zahl(z.gewinn) < 0;
-    return { baustelle: txt(z.baustelle), monat, kosten: zahl(z.kosten), erloes: zahl(z.erloes), gewinn: zahl(z.gewinn), erloesFehlt: !!z.erloesFehlt, kostenFehlen, sicher: v.darfDefizitHeissen === true && !kostenFehlen,
-      urteil: u.urteil === "unbekannt" ? "unbekannt" : !minus ? (kostenFehlen ? "unbekannt" : "kein_defizit") : u.darfDefizitHeissen && !kostenFehlen ? "defizit" : "defizit_vermutet" };
-  });
+const URTEIL = { defizit_bestaetigt: "defizit", defizit_vermutet: "defizit_vermutet", kein_defizit: "kein_defizit" };
+const zeitVon = (bild) => { const J = bild.jahre || []; return J.length > 1 ? `${J[0]} bis ${J[J.length - 1]}` : J[0] || null; };
+/** Le verdict par Baustelle : celui de wirtschaftModell1222.js, le même que le total et les projets (aucun calcul ici). `zeit` : les années comptées. */
+export function ergebnisseAuszug(bild) {
+  if (!istObj(bild) || !Array.isArray(bild.baustellen)) return null;
+  return bild.baustellen.map((k) => ({ baustelle: k.titel, zeit: zeitVon(bild), kosten: k.kosten ? k.kosten.betrag : null, erloes: k.erloes ? k.erloes.betrag : null, gewinn: k.ergebnis, erloesFehlt: k.erloes ? k.erloesFehlt : null,
+    kostenFehlen: !k.kosten || k.kosten.betrag == null || bild.wochenFehlen > 0, urteil: (k.urteil && URTEIL[k.urteil.urteil]) || "unbekannt" }));
 }
 /** M.7 — le jumeau économique, par projet : les cartes de wirtschaftModell1222.js (aucun calcul ici), sous la forme que lit le domaine. */
 export function wirtschaftAuszug(bild) {
   if (!istObj(bild) || !Array.isArray(bild.projekte)) return null;
-  const U = { defizit_bestaetigt: "defizit", defizit_vermutet: "defizit_vermutet", kein_defizit: "kein_defizit" }, J = bild.jahre || [], jahr = J.length > 1 ? `${J[0]} bis ${J[J.length - 1]}` : J[0] || null;
-  return bild.projekte.filter((k) => txt(k.projektId)).map((k) => ({ id: txt(k.projektId), titel: k.titel, baustellen: k.projektBaustellen, von: tag(k.zeitraum && k.zeitraum.von), bis: tag(k.zeitraum && k.zeitraum.bis), jahr, vertrag: k.vertrag, geteilt: k.geteilt.length > 0,
-    gebucht: J.length ? k.baustellen.length > 0 : null, kosten: k.kosten ? k.kosten.betrag : null, erloes: k.erloes ? k.erloes.betrag : null, gewinn: k.ergebnis, erloesFehlt: k.erloesFehlt, kostenFehlen: !!k.kosten && k.kosten.betrag == null,
-    nachtragOffen: k.nachtraege ? { anzahl: k.nachtraege.nOffen, betrag: k.nachtraege.offen > 0 ? k.nachtraege.offen : null } : null, urteil: (k.urteil && U[k.urteil.urteil]) || "unbekannt" }));
+  const jahr = zeitVon(bild);
+  return bild.projekte.filter((k) => txt(k.projektId)).map((k) => ({ id: txt(k.projektId), titel: k.titel, baustellen: k.projektBaustellen, gebuchte: k.baustellen, von: tag(k.zeitraum && k.zeitraum.von), bis: tag(k.zeitraum && k.zeitraum.bis), jahr, vertrag: k.vertrag, geteilt: k.geteilt.length > 0,
+    gebucht: (bild.jahre || []).length ? k.baustellen.length > 0 : null, kosten: k.kosten ? k.kosten.betrag : null, erloes: k.erloes ? k.erloes.betrag : null, gewinn: k.ergebnis, erloesFehlt: k.erloesFehlt, kostenFehlen: !!k.kosten && (k.kosten.betrag == null || bild.wochenFehlen > 0),
+    nachtragOffen: k.nachtraege ? { anzahl: k.nachtraege.nOffen, betrag: k.nachtraege.offen > 0 ? k.nachtraege.offen : null } : null, urteil: (k.urteil && URTEIL[k.urteil.urteil]) || "unbekannt" }));
 }
 /** La file de la Kosten-Zuordnung : ce que personne n'a encore rangé, hors paie. */
 export function kostenOffenAuszug(roh) {

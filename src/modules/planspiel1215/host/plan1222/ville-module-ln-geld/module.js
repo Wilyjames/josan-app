@@ -150,12 +150,17 @@ async function ergebnisLesen({ basis, heute }) {
   return lauf;
 }
 const einsaetzeVon = (geld) => ((geld && geld.all) || []).map((e) => ({ baustelle: e.baustelle, datum: e.date instanceof Date ? isoDay(e.date) : String(e.date || "").slice(0, 10), zaehlt: !(e.wirk && e.wirk.zaehlt === false) }));
+/** Une somme qui ne compte pas toutes les Baustellen le dit, et une perte ne s'appelle pas « Gewinn ». */
+export function ergebnisWort(b, { zeilen = [], heute = "" } = {}) {
+  const da = zeilen.filter((z) => z && z.baustelle && z.baustelle !== "—"), n = da.filter((z) => !z.lohnkostenFehlen && +z.erloes > 0).length, teil = n < da.length ? `, nur ${n} von ${da.length} Baustellen vollständig` : "";
+  return { ...b, zahlen: (b.zahlen || []).map((z) => (z.text !== "Gewinn gemessen" ? z : n ? { ...z, text: `Ergebnis ${heute.slice(0, 4)}${teil}` } : { n: "–", text: `Ergebnis ${heute.slice(0, 4)}: nicht berechenbar`, ton: "info" })) };
+}
 const statistik = (art) => async (k) => {
   const r = await ergebnisLesen(k);
   if (!r) return null;
   const Z = await import("../../../../zwillingRegler/verhalten/geldZwilling.js"), heute = k.heute, von = `${heute.slice(0, 4)}-01-01`, bis = `${heute.slice(0, 4)}-12-31`, zeilen = r.res.zeilen;
   if (art === "defizit") return { rechne: Z.defizitBefund, daten: { zeilen } };
-  if (art === "rentab") return { rechne: Z.wirtschaftBefund, daten: { zeilen, einsaetze: einsaetzeVon(r.geld), heute, von, bis, ohneLohn: !!r.lohnFehlt } };
+  if (art === "rentab") return { rechne: (d) => ergebnisWort(Z.wirtschaftBefund(d), d), daten: { zeilen, einsaetze: einsaetzeVon(r.geld), heute, von, bis, ohneLohn: !!r.lohnFehlt } };
   return { rechne: Z.kostenBefund, daten: { posten: Z.postenAusHerkunft(zeilen), einsaetze: einsaetzeVon(r.geld), heute, von, quelle: "direkt zugeordnete Kostenpositionen, ohne Lohn und Umlage" } };
 };
 /** Rien trouvé parce que rien n'a pu être mesuré : dit par un objet et `ungemessen` (jamais « alles frei » sur la carte). */

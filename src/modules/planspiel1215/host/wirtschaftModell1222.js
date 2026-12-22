@@ -139,14 +139,17 @@ export function wirtschaftBild(o = {}) {
     geteilt: jeProjekt[i].map((z) => z.baustelle).filter((b) => mitProjekt.get(key(b)) > 1), q }));
   const ohne = zeilen.filter((z) => mitProjekt.get(key(z.baustelle)) !== 1)
     .map((z) => ({ ...karte({ id: `baustelle:${key(z.baustelle)}`, titel: z.baustelle, art: "baustelle", zeilen: [z], alleZeilen: zeilen, q }), projekte: mitProjekt.get(key(z.baustelle)) || 0 }));
+  // le verdict de CHAQUE Baustelle, une fois : la seule source de tout l'écran Finanzen (total, projets, intérieurs)
+  const eigene = new Map(ohne.map((k) => [key(k.titel), k]));
+  const baustellen = zeilen.map((z) => eigene.get(key(z.baustelle)) || karte({ id: `baustelle:${key(z.baustelle)}`, titel: z.baustelle, art: "baustelle", zeilen: [z], alleZeilen: zeilen, q }));
   const rang = (k) => (k.ergebnis == null ? 1 : k.ergebnis < 0 ? 0 : 2);
   const sortiert = (xs) => xs.sort((a, b) => rang(a) - rang(b) || (a.ergebnis || 0) - (b.ergebnis || 0) || a.titel.localeCompare(b.titel, "de"));
-  const alle = [...karten, ...ohne], je = (u) => alle.filter((k) => k.urteil && k.urteil.urteil === u).length;
+  const je = (u) => baustellen.filter((k) => k.urteil && k.urteil.urteil === u).length;
   // le total : chaque Baustelle UNE fois (ses lignes, pas la somme des cartes)
   const kosten = zeilen.length && q.kostenGelesen ? summe(zeilen.map((z) => z.kosten)) : null;
   const erloes = zeilen.length && q.registerGelesen ? summe(zeilen.map((z) => z.erloes)) : null;
   const lvs = karten.filter((k) => k.vertrag && k.vertrag.lv != null);
-  return { projekte: projekte ? sortiert(karten) : null, ohneProjekt: sortiert(ohne), heute: q.heute, jahre: liste(o.jahre).map((j) => String(j.jahr)), wochenFehlen: q.wochenFehlen,
+  return { projekte: projekte ? sortiert(karten) : null, ohneProjekt: sortiert(ohne), baustellen: o.jahre ? baustellen : null, heute: q.heute, jahre: liste(o.jahre).map((j) => String(j.jahr)), wochenFehlen: q.wochenFehlen,
     gesamt: { lv: lvs.length ? eur(lvs.reduce((s, k) => s + ct(k.vertrag.lv), 0)) : null, ohneLv: karten.length - lvs.length, kosten, kostenUnvollstaendig: zeilen.filter((z) => z.kosten == null).length,
       kostenBekannt: zeilen.length ? summe(zeilen.map((z) => z.kostenBekannt)) : null, erloes, basis: zeilen.some((z) => z.basis === "fakturiert") ? "fakturiert" : "eingegangen",
       ergebnis: kosten != null && erloes != null ? eur(ct(erloes) - ct(kosten)) : null, defizit: je("defizit_bestaetigt"), vermutet: je("defizit_vermutet"), unbekannt: je("unbekannt") },

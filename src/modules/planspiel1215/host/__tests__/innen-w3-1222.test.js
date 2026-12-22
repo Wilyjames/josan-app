@@ -37,7 +37,7 @@ const KEYS = {
 const zeile = (baustelle, mehr) => ({ baustelle, kosten: 100, erloes: 50, gewinn: -50, erloesFehlt: false, pauschalUmlage: 0, lohn: 77, ...mehr });
 const P = { id: "p1", titel: "Projekt Probe", kunde: "Musterkunde", baustellen: ["Probebaustelle Nord"], budget: { gesamt: 1000 }, zeitraum: { von: "2026-01-01", bis: "2027-01-31" } };
 const bildW = (kosten, projekte) => wirtschaftBild({ projekte, nachtraege: [{ id: "n1", projektId: "p1", betrag: 40, status: "eingereicht" }], kataloge: {}, weeks: [], heute: "2026-12-22", registerGelesen: kosten, forderungen: [],
-  lvDaten: { reg: [], zuordnung: {}, nachtraege: [] }, jahre: kosten ? [{ jahr: "2026", zeilen: [zeileW("Probebaustelle Nord", 100, 50)] }] : null });
+  lvDaten: { reg: [], zuordnung: {}, nachtraege: [] }, jahre: kosten ? [{ jahr: "2026", zeilen: [zeileW("Probebaustelle Nord", 100, 50), zeileW("Probebaustelle Süd", 100, 50, { arbeitFehlt: true }), zeileW("Dritte", 40, 30), zeileW("Vierte", 40, 50)] }] : null });
 const leser = (mehr = {}) => ({
   schluessel: vi.fn(async (k, leer) => KEYS[k] ?? leer),
   statistik: vi.fn(async () => ({ rent: { zeilen: [zeile("Probebaustelle Nord"), zeile("Probebaustelle Süd", { lohnkostenFehlen: true }), zeile("Dritte", { gewinn: 10 }), zeile("—")] }, rechnungen: [], kostenListe: [{ id: "k1", bezeichnung: "Werkzeug", betrag: 9, datum: "2026-12-01", status: "vorschlag", vorschlag: { baustelle: "Probebaustelle Nord" } }, { id: "k2", bezeichnung: "Lohnkosten Büro", status: "vorschlag" }, { id: "k3", bezeichnung: "Miete", status: "bestaetigt" }] })),
@@ -104,8 +104,12 @@ describe("les lectures W3", () => {
   });
   it("Finanzen : le verdict de l'écran ; des coûts incomplets ne donnent jamais « bestätigt »", async () => {
     const e = await lies("finanzen"), m = vertrag(finanzen(e));
-    expect(e.gelesen.ergebnisse.map((x) => x.urteil)).toEqual(["defizit", "defizit_vermutet", "kein_defizit"]);
-    expect(m.objekte.filter((o) => o.art === "baustelle").map((o) => o.name)).toEqual(["Probebaustelle Nord", "Probebaustelle Süd"]);
+    expect(e.gelesen.ergebnisse.map((x) => x.urteil)).toEqual(["defizit", "unbekannt", "defizit", "kein_defizit"]);
+    // une seule source : le total, les Baustellen et les projets ; la Baustelle seule dans son projet ne se dit qu'une fois
+    expect(m.objekte.filter((o) => o.art === "baustelle").map((o) => [o.name, o.grund])).toEqual([["Dritte", "Defizit bestätigt: −10,00 € (2026)"]]);
+    expect(von(m, "projekt:p1").grund).toMatch(/^Defizit bestätigt: −50,00 € \(2026\)/);
+    const bild = bildW(true, [P]); expect(m.objekte.filter((o) => /Defizit bestätigt/.test(o.grund))).toHaveLength(bild.gesamt.defizit);
+    expect(e.gelesen.ergebnisse[1]).toMatchObject({ kosten: null, gewinn: null, kostenFehlen: true });
     // M.7 : le projet, son contrat, l'année de sa Baustelle, le Nachtrag en route
     expect(e.gelesen.wirtschaft).toMatchObject([{ id: "p1", kosten: 100, erloes: 50, gewinn: -50, urteil: "defizit", geteilt: false, nachtragOffen: { anzahl: 1, betrag: 40 }, vertrag: { gesamt: 1000 } }]);
     expect(von(m, "projekt:p1")).toMatchObject({ stufe: "defizit", verantwortlich: "Geschäftsführung", links: ["baustelle:b1"] });
@@ -118,7 +122,7 @@ describe("les lectures W3", () => {
     expect(L.statistik).not.toHaveBeenCalled(); expect(L.wirtschaft).toHaveBeenCalledWith({ heute: "2026-12-22", kosten: false }); expect(g.wirtschaft[0]).toMatchObject({ gebucht: null, kosten: null, urteil: "unbekannt" });
   });
   it("Statistik, Projektleitung, Verwaltung, Kommunikation, Administration, Geschäftsführung", async () => {
-    expect(vertrag(statistiker(await lies("statistiker", "statistiker"))).objekte.map((o) => o.id)).toEqual(["kosten:k1", "ergebnis:b1", "ergebnis:Probebaustelle Süd", "befund:f1", "ergebnis:Dritte"]);
+    expect(vertrag(statistiker(await lies("statistiker", "statistiker"))).objekte.map((o) => o.id)).toEqual(["kosten:k1", "ergebnis:Probebaustelle Süd", "ergebnis:b1", "ergebnis:Dritte", "befund:f1", "ergebnis:Vierte"]);
     const p = vertrag(projektmanager(await lies("projektmanager", "projektmanager")));
     expect(p.objekte.map((o) => o.id).sort()).toEqual(["nachtrag:n1", "projekt:p1"]);
     expect(gesten(von(p, "nachtrag:n1"))).toEqual([]);   // la Projektleitung ne décide pas son propre Nachtrag

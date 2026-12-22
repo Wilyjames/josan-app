@@ -38,7 +38,6 @@ async function schluessel(k, leer = null) {
   return (aus.gefallen && v == null) || !S.frischGelesen(k) || F.leseFehlerFuer(k) ? null : v ?? leer;
 }
 const monatVon = (tag) => ({ art: "monat", von: `${tag.slice(0, 7)}-01`, bis: `${tag.slice(0, 7)}-${String(new Date(Date.UTC(+tag.slice(0, 4), +tag.slice(5, 7), 0)).getUTCDate()).padStart(2, "0")}` });
-const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 
 /** Les lectures réelles (celles des écrans). Injectables, une à une, pour les bancs. */
 export const W3_LESER = Object.freeze({
@@ -81,12 +80,6 @@ async function planAus(quellen) {
 }
 const dSicher = (f) => { try { return f(); } catch { return null; } };
 
-/** La Rentabilität lue → le verdict de chaque Baustelle, par les règles de l'écran Wirtschaft. */
-async function ergebnisse(w, monat) {
-  const W = await import("../../statistik/wirtschaft.js");
-  return w ? A.ergebnisseAuszug(w.rent, w.rechnungen, { stufen: W.erloesStufenJeBaustelle, luecken: W.lueckenJeBaustelle, vollstaendigkeit: W.vollstaendigkeit, urteil: W.defizitUrteil, monat }) : null;
-}
-
 /** Une source → sa lecture. `c` : le contexte d'UN appel (les lectures communes n'y partent qu'une fois). */
 const LADEN = {
   async antraege(c) {
@@ -102,9 +95,8 @@ const LADEN = {
   },
   async abwesenheiten(c) { const p = await c.plan().catch(() => null); return A.abwesenheitenAuszug(await c.L.schluessel("state:antraege", []), p ? p.idVonName : undefined); },
   rechnreg: (c) => c.L.rechnreg(),
-  async ergebnisse(c) {
-    return ergebnisse(await c.statistik(), `${MONATE[+c.tag.slice(5, 7) - 1]} ${c.tag.slice(0, 4)}`);
-  },
+  // un seul calcul pour les Baustellen, les projets et le total : la Wirtschaft (sa lecture est gardée pour la session)
+  async ergebnisse(c) { return A.ergebnisseAuszug(await c.L.wirtschaft({ heute: c.tag, kosten: true })); },
   // M.7 : par projet — LE calcul de la Wirtschaft (wirtschaftLesen1222.js), un seul pour toute la ville. Sans l'écran des coûts, les coûts ne sont pas lus
   async wirtschaft(c) { return A.wirtschaftAuszug(await c.L.wirtschaft({ heute: c.tag, kosten: darfInnen(c.rechte, W3_ANSICHTEN.ergebnisse) })); },
   kostenOffen: async (c) => { const w = await c.statistik(); return w ? A.kostenOffenAuszug(w.kostenListe) : null; },

@@ -46,21 +46,21 @@ export function rechnungObjekt(k, r) {
   });
 }
 
-/** Une Baustelle au résultat lu (l'écran « Kosten & Erlöse », le mois montré). Null si elle n'a ni défaut ni facture manquante. */
+/** Une Baustelle au résultat lu (la Wirtschaft, toutes les années lues : `zeit`). Null si elle n'a ni défaut ni facture manquante. */
 export function ergebnisObjekt(k, e, { stufe = null, alle = false } = {}) {
   const minus = e.urteil === "defizit" || e.urteil === "defizit_vermutet";
   const s = stufe || (minus ? "defizit" : e.erloesFehlt ? "ohne_rechnung" : null);
   if (!s && !alle) return null;
-  const bid = k.bau(e.baustelle), monat = txt(e.monat);
+  const bid = k.bau(e.baustelle), zeit = txt(e.zeit);
   return objekt({
     id: `ergebnis:${bid ? bid.slice(10) : txt(e.baustelle)}`, art: "baustelle", name: txt(e.baustelle), stufe: s,
     zustand: e.urteil === "defizit" ? "blockiert" : minus || e.erloesFehlt || e.kostenFehlen ? "offen" : e.urteil === "kein_defizit" ? "ok" : "ohne",
-    grund: minus ? [`${e.urteil === "defizit" ? "Defizit bestätigt" : "Defizit vermutet"}${euro(e.gewinn) ? `: ${euro(e.gewinn)}` : ""}`, e.erloesFehlt && "Rechnung fehlt noch", e.kostenFehlen && "Kosten unvollständig"]
+    grund: minus ? [`${e.urteil === "defizit" ? "Defizit bestätigt" : "Defizit vermutet"}${euro(e.gewinn) ? `: ${euro(e.gewinn)}` : ""}${zeit ? ` (${zeit})` : ""}`, e.erloesFehlt && "Rechnung fehlt noch", e.kostenFehlen && "Kosten unvollständig"]
       : e.erloesFehlt ? "Leistung erbracht, noch keine Rechnung" : e.kostenFehlen ? "Kosten unvollständig" : e.urteil === "kein_defizit" ? "Kein Defizit" : "Ergebnis unbekannt",
     verantwortlich: e.erloesFehlt ? "Statistik und Rechnung" : minus ? "Geschäftsführung" : null, links: [bid],
     bedingungen: [bedingung("erloes", "Rechnung vorhanden", e.erloesFehlt == null ? null : !e.erloesFehlt), bedingung("kosten", "Kosten vollständig", e.kostenFehlen == null ? null : !e.kostenFehlen),
       bedingung("ergebnis", "Ergebnis nicht im Minus", e.urteil === "kein_defizit" ? true : e.urteil === "defizit" ? "blockiert" : minus ? false : null)],
-    fuenf: { geplant: euro(e.erloes) ? `Erlös ${euro(e.erloes)}` : null, getan: euro(e.kosten) ? `Kosten ${euro(e.kosten)}` : null, beweise: monat ? `Kosten & Erlöse, ${monat}` : "Kosten & Erlöse",
+    fuenf: { geplant: euro(e.erloes) ? `Erlös ${euro(e.erloes)}` : null, getan: euro(e.kosten) ? `Kosten ${euro(e.kosten)}` : null, beweise: zeit ? `Kosten & Erlöse, ${zeit}` : "Kosten & Erlöse",
       fehlt: [e.erloesFehlt && "Rechnung", e.kostenFehlen && "vollständige Kosten", minus && "Entscheidung zum Defizit"].filter(Boolean) },
     gesten: [e.erloesFehlt && k.geste("rechnung", "Leistung abrechnen", "ln", { bereich: "ln" }), minus && k.geste("defizit", "Defizit ansehen und entscheiden", "defizit"), (minus || e.kostenFehlen) && k.geste("ergebnis", "Kosten der Baustelle öffnen", "rentab")],
   });
@@ -76,7 +76,7 @@ export function wirtschaftObjekt(k, p) {
   const zustand = p.urteil === "defizit" || (ueber && !n) ? "blockiert" : minus || ueber || vor || p.erloesFehlt || p.kostenFehlen || ohneWert || p.geteilt ? "offen" : p.urteil === "kein_defizit" && v.quote != null ? "ok" : "ohne";
   return objekt({
     id: `projekt:${txt(p.id)}`, art: "projekt", name: txt(p.titel) || "Projekt", stufe: minus ? "defizit" : "vertrag", zustand,
-    grund: [minus && [p.urteil === "defizit" ? "Defizit bestätigt" : "Defizit vermutet", e(p.gewinn)].filter(Boolean).join(": "), v.quote != null ? `${prozent(v.quote)} des Vertrags verbraucht` : ohneWert ? "Kein Vertragswert eingetragen" : v.stufe === "ohne_preis" ? "Für die geleisteten Stunden fehlt ein Preis" : "Verbrauch nicht gelesen",
+    grund: [minus && [p.urteil === "defizit" ? "Defizit bestätigt" : "Defizit vermutet", e(p.gewinn) && `${e(p.gewinn)}${p.jahr ? ` (${p.jahr})` : ""}`].filter(Boolean).join(": "), v.quote != null ? `${prozent(v.quote)} des Vertrags verbraucht` : ohneWert ? "Kein Vertragswert eingetragen" : v.stufe === "ohne_preis" ? "Für die geleisteten Stunden fehlt ein Preis" : "Verbrauch nicht gelesen",
       vor && `voraussichtlich ${stundenText(v.prognose)} statt ${stundenText(v.stundenSoll)}`, ueber && (n ? "Nachtrag läuft" : "kein Nachtrag gestellt"), p.geteilt && "Baustelle gehört zu mehreren Projekten, Kosten nicht zuzuordnen", p.erloesFehlt && "Rechnung fehlt noch", p.kostenFehlen && "Kosten unvollständig"],
     verantwortlich: zustand === "ok" ? null : minus ? "Geschäftsführung" : "Projektleitung", frist: isoTag(p.bis) || null, stunden: typeof v.stundenIst === "number" ? v.stundenIst : null, links: liste(p.baustellen).map((b) => k.bau(b)),
     bedingungen: [bedingung("vertrag", "Vertragswert eingetragen", v.gesamt == null ? null : v.gesamt > 0), bedingung("rahmen", "Verbrauch im Vertrag", v.quote == null ? null : ueber ? (n ? false : "blockiert") : true), bedingung("tempo", "Voraussichtliche Stunden im Rahmen", v.prognose == null ? null : !(v.prognose > v.stundenSoll)),
@@ -102,10 +102,12 @@ export function modell(ein = {}) {
   const inWoche = (r) => { const d = isoTag(r.datum), f = isoTag(r.faellig), w = k.woche; return !!w && [d, f].some((x) => x && x >= w.von && x <= w.bis); };
   const nrWort = (v) => txt(v).toLowerCase().replace(/\s+/g, ""), nummern = new Set(rechnungen.map((r) => nrWort(r.nr))), B = quelle(k.q, "belege", "objekt");
   const dateien = new Map(liste(B && B.zeilen).filter((z) => z && z.kategorie === "rechnung" && txt(z.schluessel)).map((z) => [nrWort(z.schluessel), z.datei === true || z.freigegeben === true]));
+  // une Baustelle seule dans son projet : le projet porte déjà ce résultat, il ne se dit pas deux fois
+  const ortWort = (b) => txt(b).toLowerCase(), allein = new Set(liste(W).filter((p) => !p.geteilt && liste(p.gebuchte).length === 1).map((p) => ortWort(p.gebuchte[0])));
   const objekte = [
     ...rechnungen.map((r) => ({ r, o: rechnungObjekt(k, r) })).filter(({ r, o }) => o.zustand !== "ok" || inWoche(r)).map(({ o }) => o),
     ...liste(W).filter((p) => txt(p.id)).map((p) => wirtschaftObjekt(k, p)),
-    ...liste(E).filter((e) => txt(e.baustelle)).map((e) => ergebnisObjekt(k, e)),
+    ...liste(E).filter((e) => txt(e.baustelle) && !allein.has(ortWort(e.baustelle))).map((e) => ergebnisObjekt(k, e)),
     // la datei d'une Rechnung du registre est dite dans sa Rechnung ; une datei sans ligne au registre attend dans le Posteingang
     ...belegObjekte(k, { neu: "offen", pruefung: "offen", fertig: "offen" }, { nimm: (z) => !R || !nummern.has(nrWort(z.schluessel)), mit: (z) => (R ? { ...z, luecke: "Steht nicht im Rechnungsausgang" } : z) }),
   ].filter(Boolean).map((o) => (o.id.startsWith("rechnung:") && dateien.has(nrWort(o.id.slice(9))) ? { ...o, bedingungen: [...o.bedingungen, bedingung("datei", "Rechnungsdatei erhalten", dateien.get(nrWort(o.id.slice(9))))] } : o));
