@@ -44,6 +44,9 @@ export const MA_V2_SCHIRME = Object.freeze({
   // 257dcc3c461 (train 6, V2-MESSWERT, clé fix:v2_messwert_luecken_1220 AUS) : importé par QuellenBand.jsx seulement, monté
   // seulement avec L.darf.plan (Mitarbeiter : non) + la clé + v2QuellenZeitAn ; la carte terrain MA ne rend pas QuellenBand.
   "src/modules/v2/anschluss/MesswertBand1220.jsx": "importé par QuellenBand.jsx, non rendu par la carte terrain ; clé AUS ; sans droit plan rien n'est monté — banc Chromium ①",
+  // f319c651f8b (C2-QUELLEN-UNTEN, clé css:v2_quellen_unten_1221 AUS) : Teile.jsx#KopieBand → quellenUnten1221Punkt.js → ce fichier ;
+  // il n'enveloppe que <QuellenBand /> (AUS : l'élément tel quel), que la carte terrain MA ne rend pas (aucune ancre — banc Chromium ①).
+  "src/modules/v2/ansicht/quellenUnten1221.jsx": "enveloppe QuellenBand dans KopieBand (Teile.jsx), non rendu par la carte terrain ; clé AUS : l'élément tel quel — banc Chromium ①",
   "src/modules/v2/ansicht/warum/Warum.jsx": "importé par Teile.jsx, non rendu par la carte terrain (aucune ancre v2.warum) — banc Chromium ①",
   "src/modules/v2/ansicht/libellen/LibellZeile.jsx": "importé par KraftstoffZwilling.jsx ; l'app MA (KraftstoffAnfrage) n'en rend que KraftstoffPlanHinweis — non rendu",
 });

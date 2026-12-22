@@ -115,8 +115,11 @@ describe("R34 · B5 — l'heure changée se dit, elle ne se re-signe pas", () =>
   });
 
   it("⑤ l'ordre du 22.10 reste écrit où il vit", () => {
-    // L9b (21.12) : gleicherFingerprint vit MOT POUR MOT dans lib/schichtKern.js ; woche.js le réexporte (vérifié ici).
-    const woche = readFileSync(new URL("../../../lib/schichtKern.js", import.meta.url), "utf8");
+    // L9b (21.12) : gleicherFingerprint vivait MOT POUR MOT dans lib/schichtKern.js ; C2-ROUGES p10 (22.12) : MOT POUR MOT dans
+    // lib/schichtNorm.js (la feuille qui casse le cycle schichtKern ↔ versionierung). schichtKern.js puis woche.js le réexportent (vérifié ici).
+    const woche = readFileSync(new URL("../../../lib/schichtNorm.js", import.meta.url), "utf8");
+    const kern = readFileSync(new URL("../../../lib/schichtKern.js", import.meta.url), "utf8");
+    expect(kern).toMatch(/import \{[^}]*\bgleicherFingerprint\b[^}]*\} from "\.\/schichtNorm\.js"; export \{[^}]*\bgleicherFingerprint\b/);
     const wocheAlt = readFileSync(new URL("../../../lib/woche.js", import.meta.url), "utf8");
     expect(wocheAlt).toMatch(/import \{[^}]*\bgleicherFingerprint\b[^}]*\} from "\.\/schichtKern\.js"; export \{[^}]*\bgleicherFingerprint\b/);
     expect(woche).toContain("if(!(gleich(0,\"d\")&&gleich(2,\"b\")&&gleich(3,\"t\")))return false;");
