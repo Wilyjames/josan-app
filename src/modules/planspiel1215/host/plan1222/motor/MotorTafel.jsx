@@ -97,10 +97,11 @@ function Kreis({ k }) {
   if (!k.zeilen) return <Teil id="kreis" titel="Vom Ziel zum Ergebnis" satz={k.satz} />;
   const z = k.zeilen.find((x) => x.id === wahl) || k.zeilen.find((x) => x.eng) || k.zeilen.find((x) => x.unter) || k.zeilen[0];
   return <Teil id="kreis" titel="Vom Ziel zum Ergebnis" satz={k.satz}>
-    <ol className="pm-kette">{k.zeilen.map((x) => <li key={x.id}><button type="button" className="pm-platz" data-ton={x.ton === "abweichung" ? "orange" : x.ton === "gut" ? "ruhig" : "ungelesen"} aria-pressed={z.id === x.id} data-kreis-wahl={x.id} data-geste="motor-kreis" onClick={() => setWahl(x.id)}><b>{tt(x.name)}</b><span>{tt(x.kurz)}</span></button></li>)}</ol>
+    <ol className="pm-kette">{k.zeilen.map((x) => <li key={x.id}><button type="button" className="pm-platz" data-ton={x.ton === "abweichung" ? "orange" : x.ton === "gut" ? "ruhig" : x.ton === "wartet" ? "voraus" : "ungelesen"} aria-pressed={z.id === x.id} data-kreis-wahl={x.id} data-geste="motor-kreis" onClick={() => setWahl(x.id)}><b>{tt(x.name)}</b><span>{tt(x.kurz)}</span></button></li>)}</ol>
     <h5>{tt(z.name)}</h5>
     <ol className="pm-kreis" data-kreis={z.id}>{z.schritte.map((s) => <li key={s.id} data-schritt={s.id} data-linie={s.linie}><b>{tt(s.name)}</b><span>{tt(s.text)}</span>{s.quelle ? <span className="pm-unter">{tt(s.quelle)}</span> : null}
-      {s.schirm ? <a className="pm-tun" href={linkAdresse(s.schirm.pfad)} data-geste="motor-kreis-oeffnen">{tt("Öffnen")}: {tt(s.schirm.name)}</a> : null}</li>)}</ol>
+      {s.schirm ? <a className="pm-tun" href={linkAdresse(s.schirm.pfad)} data-geste="motor-kreis-oeffnen">{tt("Öffnen")}: {tt(s.schirm.name)}</a> : null}
+      {s.ort ? <button type="button" className="pm-tun" data-geste="motor-kreis-ursache" onClick={() => stadtGehen(s.ort)}>{tt("Ansehen")}: {tt(s.ort.name)}</button> : null}</li>)}</ol>
     <p data-anpassen={z.anpassen.art}><b>{tt("Darf sich das Ziel anpassen?")}</b> {tt(z.anpassen.text)}</p>
     {z.anpassen.art === "vorschlag" && z.anpassen.darf ? <button type="button" className="pm-tun" data-geste="motor-kreis-ziel" onClick={() => stadtGehen({ fiche: z.id, reiter: "stellen" })}>{tt("Ziel ansehen und entscheiden")}</button> : null}
     <p className="pm-legende" aria-label={tt("Legende")}>{k.linien.map((l) => <span key={l.id} data-linie={l.id}>{tt(l.text)}</span>)}</p>

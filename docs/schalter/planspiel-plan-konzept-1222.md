@@ -70,6 +70,9 @@ Elle reste visible en Vollbild (elle entre dans la ville, qui lui laisse sa haut
 Les neuf moteurs de la tour disent chacun un nombre ou la raison de son absence. « Vom Ziel her », « Geht das überhaupt? », « Der beste Plan » et
 « Was hält die Woche aus? » sont calculés à l'ouverture de la tour (`motor/werte.js`), avec les modèles existants de la ville, sur une copie du
 Wochenplan déjà chargé : aucune requête, aucune écriture, aucun nom, aucun montant ; clé du moteur éteinte = rien n'est calculé.
+« Vom Ziel zum Ergebnis » (tour, `motor/kreis.js`) suit chaque maillon : gemessen, Ziel, Regel, Schritt, Kontrolle, sur `app.stunde`. Un nouvel
+objectif n'est proposé que si la mesure a moins de 24 heures, qu'elle n'est pas estimée et qu'aucun Ablauf ne court déjà ; Lohn jamais. Traits :
+plein = gemessen, tirets = geschätzt, points = en vue ou pas lu. Les sept organes disent entrée, sortie et « aktiv » ou « Anschluss unvollständig ».
 Les pièces du Zwilling : `motor/zimmer.js` (vrais objets ou raison exacte), lues par `zwillingZimmerLesen`.
 
 Lectures existantes seulement (`netz_leitung_lesen`, `netz_zwilling_verlauf`, `zwilling_autonomie_lesen`, `zwilling_auftraege_lesen`,

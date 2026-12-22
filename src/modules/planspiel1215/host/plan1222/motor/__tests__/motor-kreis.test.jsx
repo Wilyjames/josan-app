@@ -20,13 +20,23 @@ describe("gemessen → Ziel → Regel → Schritt → Kontrolle", () => {
     const s = probeStand(), k = kreisModell({ stunde: s, stoerungen: { ...leer, da: [fall()] } }, { jetzt: T }); expect(k.zeilen.map((z) => z.id)).toEqual(["g1", "g2", "g3", "g4", "g5", "g6", "g7"]);
     const z = k.zeilen[2], m = s.glieder[2].messung; expect(z.schritte.map((x) => x.id)).toEqual(["gemessen", "ziel", "regel", "schritt", "kontrolle"]);
     expect(z.schritte[0].text).toContain(`${F.format(m.ist)} Std.`); expect(z.schritte[0].quelle).toBe("Bestätigungen, 22.12.2026, 06:40 Uhr"); expect(z.schritte[1].text).toContain(`es fehlen ${F.format(m.abstandStunden)} Std.`);
-    expect(z.schritte[3]).toMatchObject({ text: "Posten ohne Person.", schirm: { pfad: "/plan" } }); expect(k.zeilen[3].schritte.at(-1).text).toMatch(/meist nach 14 Std\./); expect(z.schritte.at(-1).text).toMatch(/nicht gemessen/);
+    expect(z.schritte[3]).toMatchObject({ text: "Zuerst die Ursache lösen: Person in Regel. Danach: Posten ohne Person.", schirm: { pfad: "/plan" } }); expect(k.zeilen[3].schritte.at(-1).text).toMatch(/meist nach 14 Std\./); expect(z.schritte.at(-1).text).toMatch(/nicht gemessen/);
   });
   it("estimé : trait à part ; pas lu : jamais un nombre, jamais « erreicht »", () => {
     expect(glied(5).schritte[0]).toMatchObject({ linie: "gestrichelt" }); expect(glied(5).schritte[0].text).toMatch(/geschätzt/);
     const b = glied(7); expect(b).toMatchObject({ kurz: "nicht gelesen", ton: "ungelesen" }); expect(b.schritte[1].text).not.toMatch(/erreicht/); expect(b.schritte[0].linie).toBe("gepunktet");
     expect(kreisModell({}, { jetzt: T })).toMatchObject({ gelesen: false, zeilen: null }); expect(kreisModell({ stunde: { ...probeStand(), wirdGelesen: ["Wochenplan"] } }).satz).toBe("Wird gelesen: Wochenplan.");
     expect(glied(3, { stoer: { ...leer, voraus: [fall({ wann: "in 2 Tagen" })] } }).schritte.find((x) => x.id === "voraus")).toMatchObject({ linie: "gepunktet", quelle: "in 2 Tagen" });
+  });
+});
+describe("dire vrai", () => {
+  it("des heures encore en route : jamais « erreicht », jamais vert", () => {
+    const z = glied(6, { um: (g) => { Object.assign(g.messung, { soll: 74.3, ist: 45, abstandStunden: 0 }); } }); expect(z.ton).toBe("wartet"); expect(z.schritte[1].text).toBe("74,3 Std., 29,3 Std. sind noch unterwegs.");
+    expect(glied(4, { um: (g) => { Object.assign(g.messung, { soll: 74.3, ist: 74.3, abstandStunden: 0 }); } })).toMatchObject({ ton: "gut" });
+  });
+  it("la cause du goulot est dans une condition : le geste y mène", () => {
+    const s = probeStand(); s.engpass = { ...s.engpass, nr: 3, ursachen: [{ regel: "fahrzeug_bedarf", text: "Fahrzeug benötigt", profil: "fuhrpark", stunden: 5 }] }; const z = kreisModell({ stunde: s, stoerungen: leer }, { jetzt: T }).zeilen[2];
+    expect(z.schritte.find((x) => x.id === "schritt")).toMatchObject({ text: "Zuerst die Ursache lösen: Fahrzeug und Fahrer.", ort: { geh: "bed.fahrzeug" }, schirm: null }); expect(z.anpassen.text).toBe("Das Ziel bleibt. Erst den Schritt oben erledigen.");
   });
 });
 describe("un nouvel objectif : les quatre règles", () => {
