@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ZpStil } from "../premium/Teile.jsx";
-import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_BEREICHE, SELBST_TEXT as T, vorschauSatz, selbstSchalterListe } from "./selbst.js"; import { stufe5An } from "../stufe5/stand.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz as katalogSatzHeute } from "../../../lib/lesbarZahlen1215.js"; import { chiffresReglerAn, katalogSatzKlar } from "../../../lib/hotfixChiffresRegler1215.js"; const katalogSatz = (v, a) => (chiffresReglerAn() ? katalogSatzKlar : katalogSatzHeute)(v, a);   // hotfix:chiffres_regler_1215 : « N Aktionen im Katalog » (AUS : la phrase d'aujourd'hui)
+import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_TEXT as T0, selbstBereiche, selbstText, vorschauSatz, selbstSchalterListe } from "./selbst.js"; import { stufe5An } from "../stufe5/stand.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz as katalogSatzHeute } from "../../../lib/lesbarZahlen1215.js"; import { chiffresReglerAn, katalogSatzKlar } from "../../../lib/hotfixChiffresRegler1215.js"; const katalogSatz = (v, a) => (chiffresReglerAn() ? katalogSatzKlar : katalogSatzHeute)(v, a);   // hotfix:chiffres_regler_1215 : « N Aktionen im Katalog » (AUS : la phrase d'aujourd'hui)
 // Les inscriptions des fenêtres (convention de l'interface AUTO-1214) : chaque fenêtre pose src/modules/<module>/autopilot*/selbst.js,
 // qui appelle selbstSchalterRegistrieren(...) à son chargement. Chargées ici une fois, avec la page (aucune autre lecture).
 import.meta.glob(["../../*/autopilot*/selbst.js", "!../../*[lL][oO][hH][nN]*/**", "!../../*[lL][oO][hH][nN]*"], { eager: true });
@@ -42,12 +42,12 @@ function Wahl({ wert, setzen, darf, laeuft, klein = false, folgt = null }) {
   return (
     <ul className={klein ? "zsw-klein" : "zsw-wahl"} aria-label={tt("Stufe")}>
       {folgt != null ? (
-        <li><button type="button" className="zsw-stufe" aria-pressed={wert == null} disabled={!darf || laeuft} title={!darf ? tt(T.nurGf) : ""} onClick={() => setzen(null)}>
-          <b>{folgt}</b><span>{tt(T.wieGlobal)}</span></button></li>
+        <li><button type="button" className="zsw-stufe" aria-pressed={wert == null} disabled={!darf || laeuft} title={!darf ? tt(T0.nurGf) : ""} onClick={() => setzen(null)}>
+          <b>{folgt}</b><span>{tt(T0.wieGlobal)}</span></button></li>
       ) : null}
       {SELBST_STUFEN.map((s) => (
         <li key={s.n}>
-          <button type="button" className="zsw-stufe" data-stufe={s.n} aria-pressed={wert === s.n} disabled={!darf || laeuft || (s.n === 5 && !stufe5An())} title={!darf ? tt(T.nurGf) : s.n === 5 && !stufe5An() ? tt("Stufe 5 ist noch nicht freigegeben.") : ""} onClick={() => setzen(s.n)}>
+          <button type="button" className="zsw-stufe" data-stufe={s.n} aria-pressed={wert === s.n} disabled={!darf || laeuft || (s.n === 5 && !stufe5An())} title={!darf ? tt(T0.nurGf) : s.n === 5 && !stufe5An() ? tt("Stufe 5 ist noch nicht freigegeben.") : ""} onClick={() => setzen(s.n)}>
             <b>{s.n}</b><span>{tt(s.satz)}</span>
           </button>
         </li>
@@ -71,7 +71,7 @@ function Zusatz({ s, darf, sagen }) {
       <h4>{tt(s.titel)}</h4>
       {s.satz ? <span className="zsw-leise">{tt(s.satz)}</span> : null}
       <ul className="zsw-klein">
-        <li><button type="button" className="zsw-stufe" aria-pressed={an} disabled={!darf || laeuft} title={!darf ? tt(T.nurGf) : ""} onClick={kippen}><b>{an ? "✓" : "–"}</b><span>{tt(an ? "Eingeschaltet" : "Ausgeschaltet")}</span></button></li>
+        <li><button type="button" className="zsw-stufe" aria-pressed={an} disabled={!darf || laeuft} title={!darf ? tt(T0.nurGf) : ""} onClick={kippen}><b>{an ? "✓" : "–"}</b><span>{tt(an ? "Eingeschaltet" : "Ausgeschaltet")}</span></button></li>
       </ul>
     </li>
   );
@@ -79,6 +79,7 @@ function Zusatz({ s, darf, sagen }) {
 
 /** @param {{ porten?: object, start?: object, nurLesen?: boolean, melden?: Function }} props */
 export default function SelbstWahl({ porten = null, start = null, nurLesen = false, melden = null, heuteStart = undefined } = {}) {
+  const T = selbstText(), SELBST_BEREICHE = selbstBereiche();   // fix:autonomie_ohne_deckel_1221 : AUS = SELBST_TEXT / SELBST_BEREICHE d'hier
   const an = selbstAn();
   const [P] = useState(() => porten || selbstPorten());
   const [d, setD] = useState(start);

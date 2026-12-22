@@ -105,6 +105,6 @@ describe("③ C36 — le véhicule du Fahrer au TÜV échu, couche B (planung:fa
   it("aucune porte d'envoi ni Plansperre : App.jsx ne lit pas la clé, seule la couche F2FLOTTE y passe la flotte", () => {
     const app = fs.readFileSync("src/legacy/App.jsx", "utf8");
     expect(app.includes(FAHRZEUG_TUEV_WARNUNG_SCHALTER)).toBe(false);
-    expect(app.split("\n")[7745]).toContain("fuehrerscheine:fpk.fuehrerscheine,fahrzeuge:fpk.fahrzeuge,fahrzeugZuordnungen:fpk.zuordnungen,");
+    expect(app).toContain("fuehrerscheine:fpk.fuehrerscheine,fahrzeuge:fpk.fahrzeuge,fahrzeugZuordnungen:fpk.zuordnungen,");
   });
 });

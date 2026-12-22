@@ -12,6 +12,6 @@ describe("audit 10.11 ln m3", () => {
   });
   it("« Verbraucht » nomme sa source à côté du LV", () => {
     expect(src).toMatch(/label=\{tt\("Verbraucht"\)\} wert=\{euro\(stand\.verbraucht\)\} titel=\{\(projekt\.lose \|\| \[\]\)\.length \? tt\("Aus dem Plan/);
-    expect(src.split("\n")[785]).toMatch(/<LvLosePanel /);
+    expect(src).toMatch(/<LvLosePanel /);
   });
 });

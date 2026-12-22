@@ -83,7 +83,7 @@ describe("LN-Management › Postfach : la rangée de filtres prend toute la larg
     const css = fs.readFileSync(path.join(WURZEL, "src/modules/ln/lnPostfachBreite.css"), "utf8");
     for (const sel of css.replace(/\/\*[\s\S]*?\*\//g, "").match(/[^{}]+(?=\{)/g).map((s) => s.trim()).filter((s) => !s.startsWith("@"))) expect(sel, sel).toMatch(/^\.ln-mgmt\.rf-ln /);
     const src = fs.readFileSync(path.join(WURZEL, "src/modules/ln/components/LnPostfach.jsx"), "utf8");
-    expect(src.split("\n")[69]).toContain('import "../lnPostfachBreite.css";');
+    expect(src).toContain('import "../lnPostfachBreite.css";');
     expect((src.match(/lnPostfachBreite\.css/g) || []).length).toBe(1);
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });

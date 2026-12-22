@@ -7,8 +7,8 @@
 //   ③ commits hors essai et « fichiers ≠ essai » ; un fichier de paie de la branche n'est ni compté ni nommé ;
 //   ④ --cles : clé absente signalée, clé de §B / de fiche (nom ou texte) non signalée, bancs ignorés, paie jamais lue ;
 //   ⑤ --md : tableaux ; ⑥ contre-épreuves : on pose le verdict manquant → SANS VERDICT tombe à 0 ; on met la pointe
-//      à jour dans le registre → le PÉRIMÉ disparaît ; la clé d'un fichier de paie n'apparaît jamais ; le banc exige le surveillant (NODE_OPTIONS).
-//  À lancer SOUS SURVEILLANT : node --import <…>/paie-garde.wache.mjs node_modules/.bin/vitest run <ce fichier> --maxWorkers=1
+//      à jour dans le registre → le PÉRIMÉ disparaît ; la clé d'un fichier de paie n'apparaît jamais .
+//  22.12 (C2-GARDES-RETRAIT-4) : le surveillant de paie est retiré (point 9 approuvé) ; le banc ne l'exige plus.
 // ============================================================
 import fs from "node:fs";
 import os from "node:os";
@@ -57,7 +57,6 @@ function bus({ verdictOubli = "", shaBouge = null } = {}) {
 }
 
 beforeAll(() => {
-  expect(process.env.NODE_OPTIONS || "", "le banc doit tourner SOUS le surveillant de paie").toMatch(/paie-garde\.wache\.mjs|bank-wache\.mjs/);   // K-TOUT-4a (20.12) : scripts/bank-wache.mjs (K-WACHE-FILS 70c0d03fd5) REMPLACE paie-garde.wache.mjs et le transmet aux fils par NODE_OPTIONS
   R = fs.mkdtempSync(path.join(os.tmpdir(), "c3-oublis-"));
   g(["init", "-q", "-b", "main"]); g(["config", "user.name", "banc"]); g(["config", "user.email", "banc@local"]);
   const base = commit({ "src/a.js": "export const a = 1;\n", "docs/schalter/concept-fiche-1219.md": "# fiche\n", "docs/schalter/autre.md": "cite `perf:citee_1219`\n" }, "base", "2026-12-12");   // borne : ≥ --depuis (12.12) compte

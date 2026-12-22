@@ -20,7 +20,7 @@ afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks()
 describe("MA-1 · un seul mode : statique", () => {
   it("OfflineLeiste et App.jsx:116 importent ausstandDatei statiquement ; App.jsx garde 22520 lignes", () => {
     expect(LEISTE).toMatch(/import \{[^}]*kollegenVersionBehalten[^}]*\} from "\.\.\/lib\/ausstandDatei\.js";/);
-    expect(APP.split("\n")[115]).toContain('import * as ausstandDatei from "../lib/ausstandDatei.js";');
+    expect(APP).toContain('import * as ausstandDatei from "../lib/ausstandDatei.js";');
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
   it("bandeau : l'échec de « Version des Kollegen behalten » se dit (plus de console.warn seul)", () => {

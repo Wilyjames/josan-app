@@ -48,7 +48,7 @@ describe("MA-Weg · direkte Pfade, faule Reiter-Teile", () => {
     // Funktionen und LIENS-PLAN verliert ≈ 990 Zeilen (Bisektion : App.jsx:427). Die fünf Namen
     // dieser Datei kommen deshalb weiter über das Barrel ; alles andere aus ln direkt.
     expect(barrels).toEqual(["src/modules/ln/index.js"]);
-    expect(APP.split("\n")[426]).toMatch(/^import \{ seedeDemoLn \} from "\.\.\/modules\/ln\/repository\.js"; import \{ seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren \} from "\.\.\/modules\/ln\/index\.js";/);
+    expect(APP).toMatch(/^import \{ seedeDemoLn \} from "\.\.\/modules\/ln\/repository\.js"; import \{ seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren \} from "\.\.\/modules\/ln\/index\.js";/m);
     expect(APP.match(/from "\.\.\/modules\/[a-z_]+\/index\.js"/g)).toHaveLength(1);
     expect(H.length).toBeGreaterThan(400);   // die Hülle ist wirklich gelaufen
   });
