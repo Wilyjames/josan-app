@@ -17,6 +17,9 @@
 //  affiché (`stand`). Clé planspiel:innen_ansicht_1218 (AUS : jamais montée). Pas de <select>, pas de px sauf 1px.
 // ============================================================
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Hier } from "./einstellen/einfach1222/Hier.jsx";   // PLAN 1222 (planspiel:plan_konzept_1222 ; AUS : le bouton « Einstellen » d'hier)
+import { orteInnen } from "./einstellen/einfach1222/orte.js";
+import { planKonzeptAn } from "./plan1222/tor.js";
 
 export const SCHICHT_CSS = `
 .ps1215 .pli{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--ps-nacht,#08121B);color:var(--tinte,#F2F7FA);font-family:var(--jf);border-radius:inherit;overflow:hidden}
@@ -32,6 +35,8 @@ export const SCHICHT_CSS = `
 .ps1215 .pli-pfad span{padding:0 .375rem;color:var(--tx-body,#B9CEDC)}
 .ps1215 .pli-pfad [aria-current]{color:var(--tinte,#F2F7FA);font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ps1215 .pli-stand{margin:0;padding:1rem;border:1px solid var(--ps-rand,#1D3549);border-radius:1rem;background:var(--ps-kn,#13283A);color:var(--tx-body,#B9CEDC);line-height:1.5}
+.ps1215 .pli-regler{display:grid;gap:.75rem;justify-items:start;max-width:44rem;margin:0 0 .75rem;padding:1rem;border:1px solid var(--ps-rand,#1D3549);border-radius:1rem;background:var(--ps-nacht,#08121B)}
+.ps1215 .pli-regler>.e22{width:100%}
 .ps1215 .pli-einst{font-size:var(--fs-lg,0.9375rem);letter-spacing:0}
 .ps1215 .pli :focus-visible{outline:.125rem solid var(--ps-cyan,#9FEAFF);outline-offset:.125rem}
 @media (max-width:47.5rem){.ps1215 .pli-rumpf{padding:.5rem}}
@@ -87,12 +92,13 @@ export function pfadAus(stapel, { viertel = null, titel = null } = {}) {
  * La couche. `lesen(ref)` → host/innen.js#innenLesen (par le pont) ; `ansichtLaden(domaene)` → le composant de la vue ;
  * `zu()` rend la ville ; `einstellen()` (facultatif) ouvre la fiche d'hier sur « Einstellen » ; `viertel` : le nom du quartier.
  */
-export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null, standZusatz = null, kopfZeile = null, fokusHalten = false, fuss = null }) {
+export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null, standZusatz = null, kopfZeile = null, fokusHalten = false, fuss = null, elementId = null, planAn = undefined }) {
   const [stapel, setStapel] = useState(() => [{ ref: start, titel: txt(startTitel) || null }]);
   const [anzeige, setAnzeige] = useState(null);   // { ebene, ergebnis, Ansicht }
   const [alleJe, setAlleJe] = useState({});   // par niveau : les listes que l'utilisateur a dépliées en entier (« Alle n zeigen »)
   const [auswahlJe, setAuswahlJe] = useState({});   // MONTAGES 1218 : par niveau, le quartier choisi dans la Zentrale ou les Quartiere (gardé à la relecture)
   const wurzelRef = useRef(null);
+  const [reglerAuf, setReglerAuf] = useState(null);   // PLAN 1222 : le niveau dont les réglages sont ouverts, sur place
   const oben = stapel.length - 1;
   const ref = stapel[oben].ref;
   const ebene = `${oben}|${refSchluessel(ref)}`;
@@ -176,15 +182,23 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
   if (!da) rumpf = eigen(TEXT.laden);
   else if (da.Ansicht && e && (e.art === "innen" || e.art === "verweigert")) {
     const Ansicht = da.Ansicht;
-    const aktionen = oben === 0 && einstellen ? <button type="button" className="pli-kn pli-einst" onClick={einstellen}>Einstellen</button> : null;
+    const orte = planKonzeptAn(planAn) && e.art === "innen" ? orteInnen(oben === 0 ? elementId : null, e) : [], auf = reglerAuf === ebene;
+    const aktionen = orte.length ? <button type="button" className="pli-kn pli-einst" aria-expanded={auf} data-e22-hier="" onClick={() => { setReglerAuf(auf ? null : ebene); if (!auf) { const w = wurzelRef.current && wurzelRef.current.querySelector(".pli-rumpf"); if (w) w.scrollTo({ top: 0 }); } }}>{auf ? "Einstellen schließen" : "Einstellen"}</button>
+      : oben === 0 && einstellen ? <button type="button" className="pli-kn pli-einst" onClick={einstellen}>Einstellen</button> : null;
     const alle = alleJe[ebene] || [];
     const onAlle = (k) => setAlleJe((a) => ({ ...a, [ebene]: [...new Set([...(a[ebene] || []), String(k)])] }));
-    rumpf = (
+    const regler = orte.length && auf ? (
+      <div className="pli-regler">
+        <Hier key={ebene} orte={orte} an={planAn} leer={<p className="pli-stand">Hier gibt es nichts einzustellen.</p>} />
+        {oben === 0 && einstellen ? <button type="button" className="pli-kn pli-einst" onClick={einstellen}>Alle Einstellungen an diesem Ort</button> : null}
+      </div>
+    ) : null;
+    rumpf = (<>{regler}
       <AnsichtGrenze key={`${ebene}|${stand}`} ersatz={eigen(TEXT.ansicht)}>
         <Ansicht innen={e.modell} pfad={pfad} onZiel={onZiel} onZurueck={zurueck} nacht thema={thema} aktionen={aktionen}
           anker={e.anker || null} filter={e.filter || null} hinweis={e.hinweis || null} alle={alle} onAlle={onAlle}
           auswahl={auswahl} onAuswahl={onAuswahl} standZusatz={typeof standZusatz === "function" ? standZusatz(e.modell) : null} standZusatzFuer={typeof standZusatz === "function" ? standZusatz : null} />
-      </AnsichtGrenze>
+      </AnsichtGrenze></>
     );
   } else rumpf = eigen(e && (e.art === "innen" || e.art === "verweigert") ? (e.art === "verweigert" ? standText(e) : TEXT.ansicht) : standText(e));
 

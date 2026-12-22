@@ -16,6 +16,8 @@ import { gesamtImHintergrund, laufWorkerAn } from "../../v2/anschluss/laufHinter
 import { gesamtPruefen } from "../../v2/szenario/gesamt.js";
 import * as M from "./wennEinsModell1222.js";
 import { stadtMarkenEins } from "./wennEins1222.js";
+import { Hier } from "./einstellen/einfach1222/Hier.jsx";   // PLAN 1222 (clé AUS : rien n'est dessiné ni chargé)
+import { orteWenn } from "./einstellen/einfach1222/orte.js";
 
 const NG = M.NG, SUCHE_AB = 8, ZEILEN_MAX = 12, POSTEN_MAX = 9;
 const heuteBerlin = () => { try { return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date()); } catch { return ""; } };
@@ -207,6 +209,7 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
         <ul className="we-ev">{E.map((e) => <li key={e.id}><span>{namen.get(e.id)}</span><button type="button" aria-label={`Entfernen: ${namen.get(e.id)}`} onClick={() => setE(M.umschalten(E, e))}>×</button></li>)}</ul>
       </div> : null}
       {E.length ? <Ergebnis r={r} namen={namen} rechnet={rechnet} /> : null}
+      {aktuell && r && !r.fehler ? <Hier key={sig} alle orte={orteWenn(E)} titel="Für den Alltag einstellen. Das gilt wirklich." /> : null}
     </div>
   );
 }

@@ -283,7 +283,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     // ABLÄUFE 1218 : lecture seule (la ville n'a pas de fiche « ablauf.* » à régler) ; aucun quartier dans le fil — un Ablauf n'en a
     // pas, et PL.heim d'un id inconnu de la ville rend son repli (« Regler »), qui serait inventé : le fil est « Stadt › <Ablauf> »
     const ablauf = w.ref && typeof w.ref === "object" && w.ref.domaene === "ablauf";
-    app._innenSchicht = { wurzel, props: { start: w.ref, startTitel: zentrale ? "Autopilot" : txt(titel) || null, viertel: zentrale || ablauf ? null : txt(viertel) || null, thema: "dunkel", stand: 0,
+    app._innenSchicht = { wurzel, props: { elementId: txt(id), start: w.ref, startTitel: zentrale ? "Autopilot" : txt(titel) || null, viertel: zentrale || ablauf ? null : txt(viertel) || null, thema: "dunkel", stand: 0,
       zu: () => { schliessen(); if (zu) zu(); }, einstellen: einstellen && !ablauf ? () => { schliessen(); einstellen(); } : null } };
     malen();
     const f = piedFuer(id, an ? { an } : {}); if (f) fussLaden(app._innenSchicht, f);   // PLANSPIEL 1221 (clés AUS : rien)
