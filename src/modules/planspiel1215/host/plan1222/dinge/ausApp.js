@@ -242,7 +242,7 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
       return { id: String(f.id), name: txt(e.kennzeichen) || "Fahrzeug ohne Kennzeichen", zustand: genutzteFz.has(String(f.id)) || z[0] === "ok" ? z[0] : "ohne", text: z[1] }; }),
     unterkuenfte: haeuser.map((u) => ({ id: String(u.id), name: txt(u.name) || "Unterkunft ohne Namen", plaetze: txt(u.plaetze) !== "" && Number.isFinite(Number(u.plaetze)) ? Number(u.plaetze) : null })),
     material: [...genutzteMat].map(([id, name]) => { const a = artikel.get(id); return { id, name: name || "Material ohne Namen", frei: a && zahl(a.bestand) != null ? a.bestand - (zahl(a.defekt) || 0) : null }; }),
-    nachweise: (qualis || []).filter((q) => istObj(q) && imEinsatz.has(txt(q.maId)) && !q.geloescht).map((q, i) => { const a = /^\d{4}-\d{2}-\d{2}/.test(txt(q.ablauf)) ? txt(q.ablauf).slice(0, 10) : null, t = a && heute ? tage(a) : null;
+    nachweise: (qualis == null ? /* pas lu : dit par gelesen.nachweise = false, jamais « lu et vide » */ [] : qualis).filter((q) => istObj(q) && imEinsatz.has(txt(q.maId)) && !q.geloescht).map((q, i) => { const a = /^\d{4}-\d{2}-\d{2}/.test(txt(q.ablauf)) ? txt(q.ablauf).slice(0, 10) : null, t = a && heute ? tage(a) : null;
       return { id: txt(q.id) || `n${i}`, person: txt(q.maId), name: txt(q.name) || "Nachweis", ablauf: a, zustand: t == null ? "unbekannt" : t < 0 ? "rot" : t <= NACHWEIS_VORLAUF ? "offen" : "ok" }; }),
     // un dossier nomme des Einsätze : il touche la Schicht (le Kasten du jour) qui les contient
     vorgaenge: Array.isArray(vorgaenge) ? vorgaenge.map((v) => ({ ...v, bezug: [...new Set([...liste(v.bezug), ...liste(v.einsaetze).map((x) => ausEinsatz.get(String(x))).filter(Boolean)])] })) : null,
