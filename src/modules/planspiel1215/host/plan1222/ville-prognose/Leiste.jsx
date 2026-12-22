@@ -19,7 +19,7 @@ export function Leiste({ s, offen, t }) {
           <button type="button" className="vpg-knopf haupt" data-geste="vorschau-haus" onClick={t.haus}>Warum? Haus öffnen</button>
           {z ? <button type="button" className="vpg-knopf" data-geste="vorschau-dienst" onClick={() => t.dienst(serviceOrt(z.profil))}>{profilName(z.profil)} zeigen</button> : null}
         </div>
-        <p className="vpg-leise">Gerechnet: {T.standText}.{s.veraltet ? <> Seitdem gibt es neue Daten. <button type="button" className="vpg-text" onClick={t.neu}>Neu rechnen</button></> : null}</p>
+        <p className="vpg-leise">Gerechnet: {T.standText}.{s.veraltet ? <> Seitdem gibt es neue Daten. <button type="button" className="vpg-text" onClick={t.neu}>Neu rechnen</button></> : null} <button type="button" className="vpg-text" data-geste="vorschau-war" onClick={t.war}>Wie gut war sie bisher?</button></p>
       </>}
     </section></>;
 }

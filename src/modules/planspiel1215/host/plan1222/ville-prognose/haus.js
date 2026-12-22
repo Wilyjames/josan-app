@@ -46,7 +46,7 @@ export function hausModell(tafel, key, { darf = null } = {}) {
   for (const f of h.faelle.filter(zeigt)) { const l = je.get(f.station) || []; if (l.length < MEHR) l.push(f); else mehr += 1; je.set(f.station, l); }
   if (mehr) hinweise.push(`${mehr} weitere Schichten mit Risiko sind mitgerechnet, aber nicht gezeichnet.`);
   if (h.summe.ungewiss) hinweise.push("Stunden ohne Vergleich zählen nicht in der Schätzung mit.");
-  return { frage: "Wo gehen als Nächstes Stunden verloren?", antwort: null, achse: { art: "fluss", stufen: h.stationen.map((s) => ({ id: `s${s.nr}`, name: s.name, moebel: MOEBEL[s.nr], text: TUT[s.nr], leer: "nichts erwartet" })) },
+  return { frage: "Wo gehen als Nächstes Stunden verloren?", antwort: h.haupt ? `Am meisten bei „${h.stationen[h.haupt - 1].name}“` : null, achse: { art: "fluss", stufen: h.stationen.map((s) => ({ id: `s${s.nr}`, name: s.name, moebel: MOEBEL[s.nr], text: TUT[s.nr], leer: "nichts erwartet" })) },
     objekte: [...h.stationen.map((s) => stationObjekt(s, h, tafel, darf)), ...[...je.values()].flat().map((f) => schichtObjekt(f, darf))], nichtGelesen: tafel.nichtGelesen, hinweise, start: h.haupt ? `s${h.haupt}` : null,
     ort: { schluessel: `prognose:${h.key}`, titel: "Vorausschau", von: { titel: "Störungen", ziel: "rk.stoerung" }, nach: { titel: "Vorschläge", ziel: "org.vorschlag" } } };
 }

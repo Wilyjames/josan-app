@@ -4,6 +4,7 @@ import { horizonteAb, prognoseFenster, prognoseTafel, verlustZeilen, vergleichBa
 import { bilanz, geschlosseneWochen, gueteLauf, wocheNachspielen } from "../rueckblick.js";
 import { hausModell } from "../haus.js";
 import { kartenPlan } from "../karte.js";
+import { rueckModell } from "../rueckhaus.js";
 import { VILLE_PROGNOSE_SCHALTER, villePrognoseAn } from "../schalter.js";
 import * as los from "../../compte4/lots/ville-prognose.js";
 import * as pied from "../../../pied1221/villePrognose.js";
@@ -56,9 +57,9 @@ describe("les faits datés", () => {
 });
 
 describe("la prévision", () => {
-  it("six horizons, avec leur date de fin ; sans plan après la semaine, c'est dit", () => {
-    const h = horizonteAb(JETZT, "2026-12-27"); expect(h.map((x) => x.key)).toEqual(["stunde", "heute", "woche", "wochen", "30t", "90t"]);
-    expect(h[2].text).toBe("bis 27.12.2026"); expect(h[3].text).toBe("kein Plan nach dieser Woche"); expect(h[4].bisTag).toBe("2027-01-21");
+  it("sept horizons, avec leur date de fin ; sans plan après la semaine, c'est dit", () => {
+    const h = horizonteAb(JETZT, "2026-12-27"); expect(h.map((x) => x.key)).toEqual(["stunde", "heute", "woche", "wochen", "monat", "30t", "90t"]);
+    expect(h[2].text).toBe("bis 27.12.2026"); expect(h[3].text).toBe("kein Plan nach dieser Woche"); expect(h[5].bisTag).toBe("2027-01-21"); expect(h[4].text).toBe("bis 31.12.2026, Plan gelesen bis 27.12.2026");
     expect(horizonteAb(JETZT, "2027-01-10")[3].text).toBe("28.12.2026 bis 10.01.2027");
   });
   it("la part perdue des Schichten dans le même état, aussi longtemps avant", () => {
@@ -84,8 +85,8 @@ describe("la prévision", () => {
   it("le tableau : sept stations par horizon, chaque absence a sa raison, chaque horizon ses hypothèses", () => {
     const hist = []; for (let w = 1; w <= 12; w += 1) for (let g = 1; g <= 7; g += 1) hist.push({ montag: plusTage("2026-12-21", -7 * w), glied: g, stunden: 200 - 5 * g });
     const t = prognoseTafel(verlauf(), { T: JETZT, historie: hist });
-    expect(t.horizonte).toHaveLength(6); for (const h of t.horizonte) { expect(h.stationen).toHaveLength(7); expect(h.annahmen.length).toBeGreaterThan(1); for (const s of h.stationen) if (s.wert == null) expect(s.grund).toBeTruthy(); }
-    expect(t.horizonte[4].stationen[4].wert).toBe(4 * 5 * 60); expect(t.horizonte[0].stationen[5].wert).toBe(null); expect(t.standText).toBe("22.12.2026, 05:40 Uhr");
+    expect(t.horizonte).toHaveLength(7); for (const h of t.horizonte) { expect(h.stationen).toHaveLength(7); expect(h.annahmen.length).toBeGreaterThan(1); for (const s of h.stationen) if (s.wert == null) expect(s.grund).toBeTruthy(); }
+    expect(t.horizonte[5].stationen[4].wert).toBe(4 * 5 * 60); expect(t.horizonte[0].stationen[5].wert).toBe(null); expect(t.standText).toBe("22.12.2026, 05:40 Uhr");
   });
 });
 
@@ -122,6 +123,27 @@ describe("la carte et le bâtiment", () => {
     const T = tafel(), h = T.horizonte.find((x) => x.key === "woche"), p = kartenPlan(h);
     expect(p.marken.length).toBeGreaterThan(0); expect(p.marken.every((x) => /^≈ | offen$/.test(x.text))).toBe(true); expect(p.marken.filter((x) => x.haupt).length).toBeLessThanOrEqual(1);
     expect(p.weg[0][0]).toBe("org.voraus"); expect(p.weg[0][1]).toBe(`g${h.haupt}`);
+  });
+});
+describe("prévu contre arrivé (AU-9.3)", () => {
+  it("une perte sans estimation possible est dite à côté du total ; ensemble, toutes les minutes perdues y sont", () => {
+    const L = verlauf(); for (const iso of ["2026-12-08", "2026-12-15"]) L.schichten.push(S(iso, 9, { nein: 11000, frage: 20000, gemacht: null, lnTage: null, bau: "Übung C" })); L.schichten.sort((a, b) => a.beginn - b.beginn);
+    const b = bilanz(L, geschlosseneWochen(L, JETZT).slice(0, 2), JETZT), c = b.jeBaustelle.find((g) => g.name === "Übung C"); expect(c).toMatchObject({ ist: null, istOhne: 900, verglichen: 0 });
+    expect(b.gesamt.ist + b.gesamt.istOhne).toBe(b.wochen.flatMap((w) => w.zeilen).filter((z) => typeof z.ausgang === "number").reduce((a, z) => a + z.s.minuten, 0));
+    expect(JSON.stringify(rueckModell(b).modell)).toMatch(/Dazu 15 Std\. verloren, für die es keine Schätzung gab/);
+  });
+  it("la plus ancienne semaine lue n'est jamais jugée : les LN d'avant elle manquent", () => {
+    const L = verlauf(4), W = geschlosseneWochen(L, JETZT); expect(W).not.toContain(L.wochen.von); expect(W.at(-1)).toBe(plusTage(L.wochen.von, 7)); expect(W).toHaveLength(3);
+  });
+  const B = () => { const L = verlauf(); return bilanz(L, geschlosseneWochen(L, JETZT).slice(0, 8), JETZT); };
+  it("par Baustelle et par motif : les pièces reprennent toutes les minutes et tous les cas", () => {
+    const b = B();
+    for (const nach of ["baustelle", "grund"]) { const r = rueckModell(b, { nach }); expect(vertragFehler(r.modell)).toEqual([]); expect(r.modell.achse.stufen.length).toBeGreaterThan(1);
+      const l = nach === "baustelle" ? b.jeBaustelle : b.jeGrund; for (const k of ["prognose", "ist", "faelle", "fehlalarm", "uebersehen", "treffer"]) expect(l.reduce((a, g) => a + (g[k] || 0), 0), k).toBe(b.gesamt[k]); }
+  });
+  it("une semaine choisie ne montre qu'elle ; constat, cause et euro restent séparés", () => {
+    const b = B(), w = b.wochen[2], r = rueckModell(b, { woche: w.montag }); expect(r.summe).toMatchObject({ prognose: w.prognose, ist: w.ist, faelle: w.faelle });
+    const v = r.modell.objekte.find((o) => o.art === "pruefung"); expect(v.fragen.at(-1).antwort.join(" ")).toMatch(/Ursache nicht.*Euro/); expect(JSON.stringify(r.modell)).not.toMatch(/€|Lohn|noch offen/); expect(Object.keys(r.modell.worte).sort()).toEqual(["blockiert", "offen", "ohne", "ok"]);
   });
 });
 describe("la clé", () => {

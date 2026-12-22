@@ -25,6 +25,11 @@ describe("prognose par gare", () => {
     const a = gare(reihe(2, [10, 20, 30, 40, 50]), 2), b = gare(reihe(2, [10, 20, 30, 40, 9999]), 2);
     expect(b.letzte.prognose).toBe(a.letzte.prognose);
   });
+  it("AU-6.6 : une semaine écrite après coup est masquée dans la relecture, pas dans la prévision d'aujourd'hui", () => {
+    const z = reihe(3, [400, 410, 420, 430, 440]).map((x) => ({ ...x, geschrieben_am: `${plusTage(x.montag, 7)}T08:00:00Z` })), spaet = z.map((x) => (x.montag === "2026-12-07" ? { ...x, geschrieben_am: "2026-12-22T09:00:00Z" } : x));
+    expect(gare(z, 3).letzte.prognose).toBe(415); expect(gare(spaet, 3).letzte).toMatchObject({ prognose: 410, gestern: 420, ist: 440 });   // 400, 410, 420 : le 07.12 n'était pas encore écrit
+    expect(gare(spaet, 3)).toMatchObject({ nachgetragen: 1, eingang: true }); expect(gare(spaet, 3).horizonte[0].wert).toBe(gare(z, 3).horizonte[0].wert); expect(gare(reihe(3, [1, 2, 3]), 3).eingang).toBe(false);
+  });
   it("90 jours avec 12 semaines : jamais vérifiable, et la date du premier contrôle est juste", () => {
     const h = gare(reihe(4, Array(12).fill(50)), 4).horizonte[2];
     expect(h).toMatchObject({ key: "90t", wert: 650, geprueft: 0, fehler: null, spanne: { von: 650, bis: 650, geprueft: false } });

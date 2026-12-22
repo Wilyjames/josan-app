@@ -12,7 +12,7 @@ await tippen(".vpg-start");
 await p.waitForSelector(".vpg-leiste [role=radiogroup], .vpg-leiste [role=status]", L); await p.waitForFunction(() => !/wird gerechnet/.test(document.querySelector(".vpg-leiste").innerText), null, L);
 if (!(await p.locator(".vpg-strecke").count())) { log("sans prévision :", await text(".vpg-leiste")); await bild("karte"); await b.zu(); process.exit(0); }
 await p.waitForTimeout(2500); log(await text(".vpg-leiste"));
-for (const k of ["stunde", "heute", "wochen", "30t", "90t", "woche"]) {
+for (const k of ["stunde", "heute", "wochen", "monat", "30t", "90t", "woche"]) {
   await tippen(`.vpg-leiste [data-horizont="${k}"]`); await p.waitForFunction((x) => document.querySelector(`.vpg-leiste [data-horizont="${x}"]`).getAttribute("aria-checked") === "true", k, L); await p.waitForTimeout(400);
   log(k, "|", await text(".vpg-leiste [aria-live]"), "| carte:", await p.evaluate(() => [...document.querySelectorAll(".vpg-marke")].map((e) => `${e.dataset.vpgMarke}:${e.textContent}`).join(" ")));
   if (k === "wochen" || k === "90t") await bild(`karte-${k}`);
@@ -23,9 +23,18 @@ await tippen('[data-geste="vorschau-haus"]'); await p.waitForSelector(".vpg .gb-
 await p.locator(".vpg .gb-svg").first().scrollIntoViewIfNeeded(); await p.waitForTimeout(600); await bild("haus");
 log("haus |", (await text(".vpg")).slice(0, 1500));
 await tippen('.vpg [data-horizont="30t"]'); await p.waitForTimeout(800); pruef("le même horizon dans la maison et sur la carte", /30 Tage/.test(await text(".vpg .vpg-satz")));
+// AU-9.3 : prévu contre arrivé, en minutes
+await tippen('.vpg [data-ansicht="war"]'); await p.waitForSelector('.vpg [data-horizont="alle"]', L); await p.waitForSelector(".vpg .gb-svg", L); await p.waitForTimeout(800);
+const satz = () => text(".vpg .vpg-satz"); const alle = await satz(); log("war |", alle, "|", await text(".vpg .vpg-zahlen"), "|", await text(".vpg .vpg-zahlen + .vpg-leise")); await p.locator(".vpg h3").first().scrollIntoViewIfNeeded(); await bild("war-oben");
+log("wochen |", (await p.locator(".vpg .vpg-strecke button").allInnerTexts()).map((x) => x.replace(/\n+/g, " ")).join(" ; "));
+await p.locator(".vpg .gb-svg").first().scrollIntoViewIfNeeded(); await p.waitForTimeout(500); await bild("war-baustelle");
+await tippen('.vpg [data-nach="grund"]'); await p.waitForTimeout(900); await p.locator(".vpg .gb-svg").first().scrollIntoViewIfNeeded(); await bild("war-lage"); pruef("même bilan, autre classement", (await satz()) === alle);
+const w1 = p.locator(".vpg .vpg-strecke button").first(); await w1.click(); await p.waitForTimeout(600); log("première semaine |", await satz()); pruef("une semaine seule change le bilan", (await satz()) !== alle);
 await tippen(".pl-innen button:has-text('Zurück')"); await p.waitForFunction(() => { const e = document.querySelector(".vpg-platz"); return e && e.getBoundingClientRect().width > 0; }, null, L); await p.waitForTimeout(1200);
 pruef("retour en ville : toujours en Vorschau, au même horizon", await p.locator('.vpg-leiste [data-horizont="30t"][aria-checked=true]').count() === 1); await bild("karte-zurueck");
 await tippen('[data-geste="vorschau-aus"]'); await p.waitForTimeout(800);
-pruef("retour au direct : ni pastille ni trait", await p.locator(".vpg-karte").count() === 0); const nachher = await zahlen(); pruef(`les compteurs du direct sont les mêmes (${vorher})`, nachher === vorher || log("nachher", nachher));
+pruef("retour au direct : ni pastille ni trait", await p.locator(".vpg-karte").count() === 0); const nachher = await zahlen(), paare = vorher.split(" / ").map((v, i) => [v, nachher.split(" / ")[i]]).filter((x) => x.every((t) => /[A-Za-z]/.test(t)));
+// la ville replie parfois une étiquette à son seul numéro : seules les étiquettes lisibles avant ET après se comparent
+pruef(`les compteurs du direct sont les mêmes (${paare.length} étiquettes lisibles deux fois : ${vorher} → ${nachher})`, paare.length > 0 && paare.every(([v, n]) => v === n));
 pruef("aucune écriture de la prévision", !s.schreiben.slice(n0).some((x) => /prognose|vorschau|voraus/i.test(x.pfad + x.body))); pruef("aucun hôte étranger", !s.fremd.length);
 log("écritures de l'app pendant l'essai", [...new Set(s.schreiben.slice(n0).map((x) => x.pfad.split("/").pop()))].join(" ")); await b.zu(); process.exit(ok ? 0 : 1);

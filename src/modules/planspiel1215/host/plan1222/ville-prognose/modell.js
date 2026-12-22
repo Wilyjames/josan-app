@@ -31,15 +31,17 @@ const datum = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)
 export const zeitText = (min) => { const t = berlinTeile(min); return `${datum(t.tag)}, ${t.uhr} Uhr`; };
 export const minutenText = (m) => { if (m == null) return "nicht gelesen"; const x = Math.round(m), h = Math.floor(Math.abs(x) / 60), r = Math.abs(x) % 60; return !h ? `${r} Min.` : r ? `${h} Std. ${r} Min.` : `${h.toLocaleString("de-DE")} Std.`; };
 
-/** Les six horizons à partir de T. `art` : « schicht » (Schicht par Schicht) ou « woche » (semaine par semaine). planBis : le dernier jour du plan lu. */
+export const monatsEnde = (iso) => new Date(Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)), 0)).toISOString().slice(0, 10);
+/** Les sept horizons à partir de T. `art` : « schicht » (Schicht par Schicht) ou « woche » (semaine par semaine). planBis : le dernier jour du plan lu. */
 export function horizonteAb(T, planBis = null) {
-  const tag = berlinTeile(T).tag, so = plusTage(isoWoche(tag).montag, 6), ende = planBis && planBis > so ? planBis : null;
+  const tag = berlinTeile(T).tag, so = plusTage(isoWoche(tag).montag, 6), ende = planBis && planBis > so ? planBis : null, letzter = monatsEnde(tag), mBis = planBis && planBis < letzter ? (planBis > tag ? planBis : tag) : letzter;
   const h = (key, name, von, bis, bisTag, art, text) => ({ key, name, von, bis, bisTag, art, text });
   return [
     h("stunde", "Nächste Stunde", T, T + 60, tag, "schicht", `bis ${berlinTeile(T + 60).uhr} Uhr`),
     h("heute", "Heute", T, tagesEnde(tag), tag, "schicht", `bis ${datum(tag)}, 24:00 Uhr`),
     h("woche", "Diese Woche", T, tagesEnde(so), so, "schicht", `bis ${datum(so)}`),
     h("wochen", "Nächste Wochen", tagesEnde(so), ende ? tagesEnde(ende) : tagesEnde(so), ende, "schicht", ende ? `${datum(plusTage(so, 1))} bis ${datum(ende)}` : "kein Plan nach dieser Woche"),
+    h("monat", "Dieser Monat", T, tagesEnde(mBis), mBis, "schicht", `bis ${datum(letzter)}${mBis < letzter ? `, Plan gelesen bis ${datum(mBis)}` : ""}`),
     h("30t", "30 Tage", T, tagesEnde(plusTage(tag, 30)), plusTage(tag, 30), "woche", `bis ${datum(plusTage(tag, 30))}`),
     h("90t", "90 Tage", T, tagesEnde(plusTage(tag, 90)), plusTage(tag, 90), "woche", `bis ${datum(plusTage(tag, 90))}`),
   ];
@@ -111,9 +113,10 @@ export function vertragLuecke({ weeks, projekte }, montage) {
 /** Les heures PERDUES à chaque station par semaine close, depuis l'historique de la chaîne ; un trou reste un trou. */
 export function verlustZeilen(zeilen) {
   const je = new Map();
-  for (const z of Array.isArray(zeilen) ? zeilen : []) { const mo = String((z && z.montag) || "").slice(0, 10), v = z.stunden == null || z.stunden === "" ? null : Number(z.stunden); if (!mo) continue; if (!je.has(mo)) je.set(mo, {}); je.get(mo)[Number(z.glied)] = Number.isFinite(v) ? v : null; }
+  for (const z of Array.isArray(zeilen) ? zeilen : []) { const mo = String((z && z.montag) || "").slice(0, 10), v = z.stunden == null || z.stunden === "" ? null : Number(z.stunden); if (!mo) continue; if (!je.has(mo)) je.set(mo, {}); je.get(mo)[Number(z.glied)] = { v: Number.isFinite(v) ? v : null, am: z.geschrieben_am || null }; }
   const aus = [];
-  for (const [montag, g] of je) for (let nr = 2; nr <= 7; nr += 1) { const a = g[nr - 1], b = g[nr]; aus.push({ montag, glied: nr, stunden: a == null || b == null ? null : Math.max(0, a - b) }); }
+  for (const [montag, g] of je) for (let nr = 2; nr <= 7; nr += 1) { const a = g[nr - 1] || {}, b = g[nr] || {};
+    aus.push({ montag, glied: nr, stunden: a.v == null || b.v == null ? null : Math.max(0, a.v - b.v), geschrieben_am: a.am && b.am ? (Date.parse(a.am) > Date.parse(b.am) ? a.am : b.am) : null }); }
   return aus;
 }
 

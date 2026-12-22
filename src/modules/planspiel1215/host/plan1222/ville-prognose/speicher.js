@@ -10,7 +10,7 @@ import { bilanz, geschlosseneWochen, gueteLauf } from "./rueckblick.js";
 import { prognoseLesen } from "./lesen.js";
 import { aktuellerLeser, verweigertText } from "../../../../v2/anschluss/sicht.js";
 
-const LEER = Object.freeze({ zustand: "leer", horizont: "woche", tafel: null, bilanz: null, guete: null, grund: null, veraltet: false });
+const LEER = Object.freeze({ zustand: "leer", horizont: "woche", ansicht: "kommt", rueckWoche: "alle", rueckNach: "baustelle", tafel: null, bilanz: null, guete: null, grund: null, veraltet: false });
 export function prognoseSpeicher({ lesen = prognoseLesen, leser = aktuellerLeser, uhr = Date.now, warten = (f) => setTimeout(f, 0) } = {}) {
   let S = LEER, app = null, q = null, lauf = 0; const hoerer = new Set();
   const setze = (teil) => { S = Object.freeze({ ...S, ...teil }); for (const f of [...hoerer]) { try { f(S); } catch (e) { console.error(e); } } };
@@ -41,6 +41,8 @@ export function prognoseSpeicher({ lesen = prognoseLesen, leser = aktuellerLeser
     /** La ville donne sa lecture ; une prévision déjà montrée n'est pas remplacée, elle est dite ancienne. */
     app(a) { app = a; const l = a && a._q ? a._q.leitstand || null : null; if (S.zustand === "da" && l && l !== q && !S.veraltet) setze({ veraltet: true }); else if (S.zustand === "ungelesen" && l && l !== q) neu(); },
     oeffnen(a) { if (a) app = a; if (S.zustand === "leer" || S.zustand === "verweigert" || S.zustand === "fehler" || S.zustand === "ungelesen" || S.veraltet) neu(); },
+    /** La maison : « kommt » (la prévision) ou « war » (prévu contre arrivé), la semaine rejouée et le classement. */
+    rueck(teil) { setze(teil); },
     waehlen(horizont) { if (horizont !== S.horizont) setze({ horizont }); },
   };
 }
