@@ -243,3 +243,19 @@ Interrupteur de BUILD `VITE_PERF_APP_FAUL_1221`, AUS par défaut. Fiche `docs/sc
 **Conclusion.** Aucun gain, plutôt une perte (dans le bruit). Le levier ② ne vaut rien tant qu'App.jsx importe toute la logique de l'app.
 
 **Ce qui pourrait encore payer à froid :** un vrai découpage de la coque d'App, c'est-à-dire sortir des repositories et de la logique des modules non affichés sur la Lage. C'est un gros chantier, pas un levier.
+
+## 9. (B) P6 — `perf:autopilot_heute_1221` (netz_automatik_heute, livré)
+
+- Branche `c2/vitesse-p6-1221` @ e615c83b5e1, base h87, CONTROLE-OK. Migration `20261222120000_perf_autopilot_heute_1221.sql` + inverse.
+- **Cause.** `netz_automatik_heute` (≈ 330 ms au banc) passe ≈ 315 ms dans `netz_autopilot_heute`. Sa liste « mensch » appelle `netz_motor_stufe` (SECURITY DEFINER, donc jamais en ligne) dans `cross join lateral (select … s) j`. Postgres aplatit la sous-requête et recopie l'appel à chaque référence à `s` : 4 à 5 appels par proposition ouverte au lieu d'un.
+- **Correctif (clé AN).** Ajouter `offset 0` aux deux sous-requêtes latérales, ce qui crée une barrière d'optimisation. Avec la clé AUS, le corps de 20261215121500 reste inchangé à l'octet.
+- **Mesure (banc PGlite, monde gross ×1, plus 120 propositions « beenden » ouvertes).**
+  - Requête « mensch » : 230 → 100 ms.
+  - `netz_automatik_heute` : **329 → 174 ms**, même sha (b9f31424dbc7daab).
+- **Preuve.** Test `src/__tests__/c2-vitesse-1221/autopilot-heute-1221-pglite.test.js` :
+  - ① AN = AUS à l'octet sur 8 cartes ;
+  - ② le banc compare des données réelles ;
+  - ③ AN est plus rapide ;
+  - ④ migration ×2 et inverse ×2.
+- **Banc `gross.mjs`.** À partir de h85, `hotfix:alt_weg_1217` refuse les lignes moteur des anciens Abläufe. Les lignes moteur (aktionen, vorgänge, vorschläge) prennent donc les pas de `jumeau_katalog_1216`.
+- **Suite.** `zwilling_regler_lesen` (329 ms en prod, 104 ms au banc), même méthode.
