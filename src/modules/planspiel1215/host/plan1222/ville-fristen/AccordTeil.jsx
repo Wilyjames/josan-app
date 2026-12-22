@@ -15,7 +15,7 @@ function Andere({ s, porten, laeuft, ersetzen }) {
 export default function AccordTeil({ s, accord, vorher, laeuft, porten }) {
   useEffect(() => { stilSetzen(); }, []);
   const ae = s.aenderungen || [], ja = accord.ja.includes(s.id), wartet = vorher && accord.wartet.get(s.id), neu = s.accord === "neu";
-  const pris = vorher && hatAlternative(s.art) && !(s.lage && s.lage.zweites) && (s.stand === "gesperrt" || (neu && ae.some((x) => x.zeile === "bestand")));
+  const pris = vorher && hatAlternative(s.art) && !(s.lage && (s.lage.zweites || s.lage.schein)) && (s.stand === "gesperrt" || (neu && ae.some((x) => x.zeile === "bestand")));
   if (!ae.length && !wartet && !pris && !(vorher && accord.runde && s.stand === "bereit" && !neu)) return null;
   return (
     <div className="vf-accord" data-vf-accord={neu ? "neu" : "gilt"}>
