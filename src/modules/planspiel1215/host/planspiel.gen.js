@@ -16208,8 +16208,22 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   let FX = [];
   const fxDazu = (f) => { FX.push(f); wecken(); };
   const fxLeeren = () => { FX = []; gFx.textContent = ""; };
-  function lauf(d, bau, o) { const p = el("path", { d, class: `fx-spur ${(o && o.cls) || ""}`, fill: "none" }, gFx), L = p.getTotalLength(), g = el("g", { class: "fx-ding" }, gFx); bau(g); const dauer = (o && o.dauer) || 1.5; let t = -((o && o.spaeter) || 0); // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
-    const stell = (q) => { const c = p.getPointAtLength(L * q); g.setAttribute("transform", `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`); };
+  // perf:planspiel_schnell_1222 : un tracé est mesuré UNE fois, hors de la page, tous les 6 points au plus ; ensuite la position se calcule.
+  //  Avant, chaque pastille demandait sa place au navigateur à chaque image, qui refaisait la mise en page (deux tiers du temps au repos).
+  const BAHNEN_1222 = new Map();
+  function bahn1222(d) {
+    if (!schnell1222() || !d) return null;
+    let b = BAHNEN_1222.get(d); if (b !== undefined) return b;
+    try {
+      const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d); const L = p.getTotalLength();
+      if (!(L > 0)) b = null; else { const n = Math.min(500, Math.max(8, Math.ceil(L / 6))), P = []; for (let i = 0; i <= n; i++) { const c = p.getPointAtLength(L * i / n); P.push(c.x, c.y); }
+        b = { L, bei: (q) => { const w = Math.min(1, Math.max(0, q)) * n, i = Math.min(n - 1, Math.floor(w)), r = w - i, k = i * 2; return { x: P[k] + (P[k + 2] - P[k]) * r, y: P[k + 1] + (P[k + 3] - P[k + 1]) * r }; } }; }
+    } catch (er) { b = null; }
+    if (BAHNEN_1222.size > 300) BAHNEN_1222.clear(); BAHNEN_1222.set(d, b); return b;
+  }
+  const bahnVon = (p) => (p.__B1222 !== undefined ? p.__B1222 : (p.__B1222 = bahn1222(p.getAttribute("d"))));
+  function lauf(d, bau, o) { const b1222 = bahn1222(d), p = el("path", { d, class: `fx-spur ${(o && o.cls) || ""}`, fill: "none" }, gFx), L = b1222 ? b1222.L : p.getTotalLength(), g = el("g", { class: "fx-ding" }, gFx); bau(g); const dauer = (o && o.dauer) || 1.5; let t = -((o && o.spaeter) || 0); // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
+    const stell = (q) => { const c = b1222 ? b1222.bei(q) : p.getPointAtLength(L * q); g.setAttribute("transform", `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`); };
     if (PL.ruhig()) { stell(1); return; } stell(0); g.style.opacity = 0;
     fxDazu((dt) => { t += dt; if (t < 0) return true; const q = Math.min(1, t / dauer), e = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2; g.style.opacity = 1; stell(e); if (q >= 1) { if (o && o.bleibt) return false; g.style.opacity = Math.max(0, 1 - (t - dauer) * 1.6); if (t > dauer + 0.7) { g.remove(); p.remove(); return false; } } return true; }); }
   function fxSignal(von, nach, o) { const p = wo(von), q = wo(nach || "zw.tuerme"); if (!p || !q || (p.x === q.x && p.y === q.y)) return; lauf(bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 4 }), (g) => { el("circle", { r: 15, class: "fx-hof" }, g); el("circle", { r: 6, class: "fx-signal" }, g); }, Object.assign({ cls: "sp-signal" }, o)); }
@@ -16514,8 +16528,8 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (dekor) { wach += dt; zeit += dt; dekorDt += dt; lebenTakt(dt); }
     if (dekor) flussTakt(dt);   // FLUX 21.12 : les flux réels, seulement quand la ville vit
     if (dekor && dekorDt >= 0.05) { const dt = dekorDt; dekorDt = 0;   // le décor : 20 images par seconde suffisent (moitié moins de peinture)
-      const lese1222 = typeof window.PL_SCHNELL_1222 === "function" && window.PL_SCHNELL_1222() === true, setz1222 = []; for (const l of LICHTER) { const p = SEGP[l.seg]; if (!p) continue; const L = p.__L || (p.__L = p.getTotalLength()); l.t += dt * l.v * (l.wartet ? 0.5 : 1); let q = l.t % 1; if (l.wartet) q = Math.min(q, 0.74 + (LICHTER.indexOf(l) % 5) * 0.035); const c = p.getPointAtLength(L * q); if (lese1222) { setz1222.push(l.c, c.x.toFixed(1), c.y.toFixed(1)); continue; } l.c.setAttribute("cx", c.x.toFixed(1)); l.c.setAttribute("cy", c.y.toFixed(1)); }
-      if (kreisP) { const q = (zeit / 22) % 1, c = kreisP.getPointAtLength(kreisL * q); kreisG.setAttribute("transform", `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`); } for (let i = 0; i < setz1222.length; i += 3) { setz1222[i].setAttribute("cx", setz1222[i + 1]); setz1222[i].setAttribute("cy", setz1222[i + 2]); } }   // perf:planspiel_schnell_1222 : lire tout, puis écrire (AUS : l'ordre d'hier)
+      const lese1222 = typeof window.PL_SCHNELL_1222 === "function" && window.PL_SCHNELL_1222() === true, setz1222 = []; for (const l of LICHTER) { const p = SEGP[l.seg]; if (!p) continue; const b = lese1222 ? bahnVon(p) : null, L = b ? b.L : p.__L || (p.__L = p.getTotalLength()); l.t += dt * l.v * (l.wartet ? 0.5 : 1); let q = l.t % 1; if (l.wartet) q = Math.min(q, 0.74 + (LICHTER.indexOf(l) % 5) * 0.035); const c = b ? b.bei(q) : p.getPointAtLength(L * q); if (lese1222) { setz1222.push(l.c, c.x.toFixed(1), c.y.toFixed(1)); continue; } l.c.setAttribute("cx", c.x.toFixed(1)); l.c.setAttribute("cy", c.y.toFixed(1)); }
+      if (kreisP) { const q = (zeit / 22) % 1, b = lese1222 ? bahnVon(kreisP) : null, c = b ? b.bei(q) : kreisP.getPointAtLength(kreisL * q); kreisG.setAttribute("transform", `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`); } for (let i = 0; i < setz1222.length; i += 3) { setz1222[i].setAttribute("cx", setz1222[i + 1]); setz1222[i].setAttribute("cy", setz1222[i + 2]); } }   // perf:planspiel_schnell_1222 : lire tout, puis écrire (AUS : l'ordre d'hier)
     if (dekor || ziel || schmutz || scharfNoetig || entzerrNoetig || stellNoetig || FX.length) requestAnimationFrame(takt); else laeuft = false;
   }
 

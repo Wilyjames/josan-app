@@ -98,8 +98,8 @@ describe("takt() de la ville : lire tout, puis écrire", () => {
     const punkt = (n) => ({ a: {}, setAttribute(k, v) { spur.push("S" + n); this.a[k] = v; } });
     const LICHTER = [0, 1, 2].map((n) => ({ seg: "s" + n, t: n / 5, v: 0.3, wartet: n === 1, c: punkt(n) })); LICHTER.push({ seg: "fehlt", t: 0, v: 1, c: punkt(9) });
     const kreisG = punkt("k");
-    new Function("window", "LICHTER", "SEGP", "dt", "zeit", "kreisP", "kreisL", "kreisG", block(lies("docs/planspiel-1215/plan/p3-karte.js")))(
-      { PL_SCHNELL_1222: an == null ? undefined : () => an }, LICHTER, { s0: linie(0), s1: linie(1), s2: linie(2) }, 0.05, 3, linie(7), 100, kreisG);
+    new Function("window", "LICHTER", "SEGP", "dt", "zeit", "kreisP", "kreisL", "kreisG", "bahnVon", block(lies("docs/planspiel-1215/plan/p3-karte.js")))(
+      { PL_SCHNELL_1222: an == null ? undefined : () => an }, LICHTER, { s0: linie(0), s1: linie(1), s2: linie(2) }, 0.05, 3, linie(7), 100, kreisG, (p) => ({ L: 100, bei: (q) => p.getPointAtLength(100 * q) }));
     return { spur, werte: [...LICHTER.map((l) => [l.t, l.c.a]), kreisG.a] };
   };
   it("mêmes positions dans les trois cas ; AUS lit et écrit point par point, AN lit d'abord", () => {
@@ -129,6 +129,13 @@ describe("takt() de la ville : lire tout, puis écrire", () => {
   it("planspiel.gen.js porte les mêmes lignes que sa source (kreisBauen, neuZeichnen, frei)", () => {
     const a = lies("docs/planspiel-1215/plan/p3-karte.js"), b = lies("src/modules/planspiel1215/host/planspiel.gen.js");
     for (const m of ["const vor1222 = schnell1222();", "function neuZeichnen() { if (!schnell1222()", "RECHTECK_1222 || host.getBoundingClientRect()", "const schnell1222 = () =>"]) { const z = a.split("\n").filter((l) => l.includes(m)); expect(z, m).toHaveLength(1); expect(b.split("\n").filter((l) => l === z[0]), m).toHaveLength(1); }
+  });
+  it("bahn1222 : mesuré une fois hors de la page, même place à 3 points près ; AUS ou tracé vide : null", () => {
+    const q = lies("docs/planspiel-1215/plan/p3-karte.js"), code = zeile(q, "  const BAHNEN_1222 = new Map();", "  const bahnVon ="); let rufe = 0, L = 900;
+    const wahr = (l) => (l < 400 ? { x: l, y: 0 } : { x: 400, y: l - 400 }), document = { createElementNS: () => ({ setAttribute() {}, getTotalLength: () => L, getPointAtLength: (l) => { rufe += 1; return wahr(l); } }) };
+    const bau = (an) => new Function("document", "schnell1222", `${code}; return bahn1222;`)(document, () => an), f = bau(true), b = f("M0"); const n = rufe;
+    for (const x of [0, 0.111, 0.4443, 0.5, 0.987, 1]) { const c = b.bei(x), w = wahr(900 * x); expect(Math.hypot(c.x - w.x, c.y - w.y)).toBeLessThan(3); }
+    f("M0").bei(0.3); expect(rufe).toBe(n); expect(bau(false)("M0")).toBeNull(); L = 0; expect(f("M1")).toBeNull();
   });
   it("planspiel.gen.js porte la même ligne que sa source", () => { expect(block(lies("src/modules/planspiel1215/host/planspiel.gen.js"))).toBe(block(lies("docs/planspiel-1215/plan/p3-karte.js"))); });
 });

@@ -4,6 +4,7 @@ import { katalogHeute, suchen } from "../katalog700.js";
 import { Bahnen } from "./Bahnen.jsx";
 import { Zeichen } from "../../design/Bauteile.jsx";
 import { PSD } from "./haken.js";
+import { Hier } from "../../../einstellen/einfach1222/Hier.jsx";   // les délais que porte l'ancien modèle repris (jamais Lohn)
 
 const RANG = { rot: 0, orange: 1, gruen: 2 };
 const zuVon = (punkte, id) => punkte.filter((p) => p.heute && p.heute.id === id);
@@ -23,6 +24,7 @@ export default function Heute({ m, k, wahlVon }) {
       {a.lohn ? <p>Lohn bleibt beim Menschen. Der Zwilling zeigt hier nur den Namen.</p> : <>
         <Bahnen schritte={a.schritte} hier={(s) => l.filter((p) => p.heute.nr === s.nr)} k={k} />
         <ol className="pab-kurz">{a.schritte.map((s) => <li key={s.nr}><b>{s.nr}. {s.titel}</b><span>{s.funktionName}{s.schirm ? `, ${s.schirm}` : ""}</span></li>)}</ol></>}
+      {a.lohn ? null : <Hier key={a.id} orte={[a.id, ...a.frueher].map((x) => `abl.${x}`)} titel="Diesen Ablauf einstellen" />}
       {ohne.length ? <p className="pab-ohne">Auch unterwegs, Schritt nicht zuordenbar: {ohne.map((p) => <button key={p.id} type="button" className="pab-verweis" onClick={() => k.waehlen(`vorgang.${p.id}`)}>{p.name}</button>)}</p> : null}
       <div className="pab-verbindungen">
         <div><h4>Kommt von</h4>{a.kommtVon.length ? <ul>{a.kommtVon.map(verweis)}</ul> : <p>Startet für sich</p>}</div>

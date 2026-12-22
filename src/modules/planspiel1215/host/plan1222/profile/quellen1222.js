@@ -10,6 +10,7 @@ import { HEBEL } from "../../../../zwillingRegler/leitstand/ziele.js";
 import { zielFuer } from "../../../../../lib/entscheidungen.js";
 import { ansichtenVon } from "../../../../../lib/roles.js";
 import { planSchichten } from "../../../../zwillingRegler/conceptReste/plan.js";
+import { einsatzWeltStand } from "../../../../../lib/einsatzWelt.js";
 import { handFenster } from "../hand/fenster.js";
 import { faelleDesProfils } from "../stunde/anschluss.js";
 import { schalterAn, readFromKarte } from "../../../../../lib/schalterKarte.js";
@@ -43,10 +44,17 @@ const klein = (x) => String(x || "").trim().toLowerCase();
  * Un cas → la case du plan lu qu'il désigne ({ id, weekTag, block, tag, pi, name, bestaetigt }) ; construit au premier besoin.
  * Par sa sid ; sinon par le jour avec la personne ou la Baustelle, et seulement si UNE Schicht correspond : jamais au hasard.
  */
+// Le plan entier est lu une fois tant que ni lui ni les réponses (lib/einsatzWelt.js) n'ont changé : la ville se redessine toutes les quelques secondes.
+let planMerk = null;
+function planZellen(weeks) {
+  const welt = einsatzWeltStand(); if (planMerk && planMerk.weeks === weeks && planMerk.welt === welt) return planMerk;
+  const l = sicher(() => planSchichten(weeks || []), []), m = new Map(); for (const x of l) for (const k of [x.id, x.sid]) if (k) m.set(String(k), m.has(String(k)) && m.get(String(k)) !== x ? null : x);
+  planMerk = { weeks, welt, l, m }; return planMerk;
+}
 export function zelleAus(weeks) {
   let l = null, m = null;
   return (fall) => {
-    if (!l) { l = sicher(() => planSchichten(weeks || []), []); m = new Map(); for (const x of l) for (const k of [x.id, x.sid]) if (k) m.set(String(k), m.has(String(k)) && m.get(String(k)) !== x ? null : x); }
+    if (!l) ({ l, m } = planZellen(weeks));
     if (fall.sid) return m.get(String(fall.sid)) || null;
     const tag = String(fall.tag || fall.frist || "").slice(0, 10), wer = klein(fall.person), wo = klein(fall.baustelle);
     if (!tag || (!wer && !wo)) return null;
