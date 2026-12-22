@@ -114,20 +114,21 @@ function Auftrag({ b, schalten }) {
 }
 
 const schichten = (n) => `${n} ${n === 1 ? "Schicht" : "Schichten"}`;
-function Zeile({ z, namen }) {
+export function Zeile({ z, namen }) {
   const ur = z.ursachen.map((id) => namen.get(id)).filter(Boolean);
   return (
     <li data-we-zeile="" data-vorher={z.vorher || ""} data-nachher={z.nachher}>
       <b>{`${z.wo} · ${z.wann}`}</b>
       <div className="we-stand" aria-label={`vorher ${M.zustandText(z.vorher)}, nachher ${M.zustandText(z.nachher)}`}><s>{M.zustandText(z.vorher)}</s><span aria-hidden="true">→</span><span className="we-pille" data-z={z.nachher}>{M.zustandText(z.nachher)}</span></div>
       {z.weg.length ? <p>{`Fehlt: ${z.weg.join(", ")}`}</p> : null}
+      {z.wechselt && z.wechselt.length ? <p>{`Wechselt woandershin: ${z.wechselt.join(", ")}`}</p> : null}
       {z.ersatz.length ? <p>{`${z.vorher === "neu" ? "Möglich mit" : "Ersatz möglich"}: ${z.ersatz.join(", ")}`}</p> : null}
       {z.vorbehalt.length ? <p className="we-grund">{`Noch zu prüfen – ${z.vorbehalt.join(" · ")}`}</p> : null}
       {z.fahrzeug ? <p>{`Anderes Fahrzeug: ${z.fahrzeug}`}</p> : null}
       {z.fehlt.length ? <p>{`Nicht gedeckt: ${z.fehlt.join(", ")}`}</p> : null}
       {z.frei.length ? <p>{`Wird frei: ${z.frei.join(", ")}`}</p> : null}
       {z.entscheidung ? <p>{z.entscheidung.vorbei ? `Frist vorbei: Entscheidung war bis ${z.entscheidung.text} nötig.` : `Entscheidung bis ${z.entscheidung.text}.`}</p> : null}
-      <p className="we-grund">{ur.length ? `Wegen: ${ur.join(" · ")}` : "Folge der anderen Änderungen (die Lösung teilt dieselben Leute und Mittel)."}</p>
+      <p className="we-grund">{z.abgesagt ? "In dieser Möglichkeit abgesagt." : z.wechselt && z.wechselt.length ? "Folge des Tauschs." : ur.length ? `Wegen: ${ur.join(" · ")}` : "Folge der anderen Änderungen (die Lösung teilt dieselben Leute und Mittel)."}</p>
     </li>
   );
 }
@@ -166,7 +167,7 @@ function basisVon(merk, st, tag, profil, jetzt, leser) {
 const minuteJetzt = () => Math.floor(Date.now() / 60000);
 const schluessel = (E) => E.map((e) => e.id).join("§");
 
-export function WennEins({ stand = undefined, heute = undefined, jetzt = undefined, profil = null, merk = {}, markieren = () => {}, projekte = () => null, rechnen = imHintergrund, leser = undefined }) {
+export function WennEins({ stand = undefined, heute = undefined, jetzt = undefined, profil = null, merk = {}, markieren = () => {}, projekte = () => null, rechnen = imHintergrund, leser = undefined, Zusatz = null }) {
   useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
   useSyncExternalStore(rechteAbonnieren, rechteStand, rechteStand);   // les droits arrivent parfois après l'ouverture
   const st = stand === undefined ? appStand() : stand, tag = heute || heuteBerlin();
@@ -187,7 +188,7 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
     M.durchspielenAsync(b, E, rechnen).then((x) => { if (nr !== lauf.current) return; merk.ergebnis = { b, s: sig, r: x }; setFertig(merk.ergebnis); });
   }, [b, sig, rechnet]);   // eslint-disable-line react-hooks/exhaustive-deps
   const marken = useMemo(() => stadtMarkenEins(aktuell ? r : null, projekte()), [r, aktuell]);   // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { markieren(marken); }, [marken]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!(Zusatz && aktuell && r && !r.fehler)) markieren(marken); }, [marken]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { lauf.current += 1; markieren(null); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!b.gelesen) return <div className="we" data-wenn-eins="" data-gelesen="0"><style>{CSS}</style><h3>Durchspielen</h3><p data-we-zu="">{b.verweigert ? b.verweigert : `Wochenplan: ${NG}. Ohne gelesenen Plan wird nichts durchgespielt.`}</p></div>;
   const F = M.FRAGEN.find((f) => f.id === frage) || null, namen = new Map(E.map((e) => [e.id, M.ereignisText(b, e)]));
@@ -206,7 +207,7 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
         <div className="we-kopf"><h4>Deine Ereignisse</h4><button type="button" className="we-leise" onClick={() => setE([])}>Alles zurücksetzen</button></div>
         <ul className="we-ev">{E.map((e) => <li key={e.id}><span>{namen.get(e.id)}</span><button type="button" aria-label={`Entfernen: ${namen.get(e.id)}`} onClick={() => setE(M.umschalten(E, e))}>×</button></li>)}</ul>
       </div> : null}
-      {E.length ? <Ergebnis r={r} namen={namen} rechnet={rechnet} /> : null}
+      {!E.length ? null : Zusatz && aktuell && !r.fehler ? <Zusatz key={sig} b={b} ereignisse={E} r={r} namen={namen} rechnen={rechnen} merk={merk} schluessel={sig} markieren={markieren} projekte={projekte} Zeile={Zeile} /> : <Ergebnis r={r} namen={namen} rechnet={rechnet} />}
     </div>
   );
 }

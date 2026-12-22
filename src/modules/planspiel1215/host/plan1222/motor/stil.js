@@ -27,6 +27,9 @@ export const MOTOR_CSS = `
 .ps-motor .pm-kette{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.375rem}
 .ps-motor .pm-platz{width:100%;height:100%;display:grid;align-content:start;gap:.125rem;border-bottom-width:.25rem}
 .ps-motor .pm-platz[data-ton="rot"]{border-bottom-color:#FF6B6B}.ps-motor .pm-platz[data-ton="orange"]{border-bottom-color:#FFB454}.ps-motor .pm-platz[data-ton="voraus"]{border-bottom-color:#7CC0FF}.ps-motor .pm-platz[data-ton="ruhig"]{border-bottom-color:#3E8E6A}
+.ps-motor .pm-platz[data-ton="teil"],.ps-motor .pm-platz[data-ton="ungelesen"],.ps-motor .pm-platz[data-ton="laedt"]{border-bottom-style:dotted;border-bottom-color:#8FA6B8}
+.ps-motor .pm-tun{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .875rem;color:#F2F7FA;background:#13283A;border:1px solid #3A5A72;border-radius:.5rem;text-decoration:none}
+.ps-motor .pm-tun:hover{border-color:#9AD0FF}
 .ps-motor .pm-stufen{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.375rem;margin:.5rem 0}
 .ps-motor .pm-stufen button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.5rem;align-items:center}.ps-motor .pm-stufen i{font-style:normal;opacity:.75}
 .ps-motor .pm-suche{display:grid;gap:.25rem;margin:.5rem 0;color:var(--tx-body,#B9CEDC)}

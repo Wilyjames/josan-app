@@ -74,14 +74,14 @@ export function optionLesen(o, { stand, namen, verloren, abwesend }) {
   }
   for (const weekTag of wochen) tun({ art: ART.planSenden, objekt: { typ: "woche", id: weekTag }, werte: { weekTag } });
   if (aktionen.some((a) => a.art === ART.ersatz)) handarbeit.unshift({ text: "Zuerst die Abwesenheit eintragen. Sonst nimmt die App den Ersatz nicht an.", profil: "verwaltung" });
-  const effekte = o.nebenwirkungen.map((n) => ({ art: n.art, text: `${n.text}.`.replace(/\.\.$/, "."), minuten: n.minuten == null ? null : n.minuten, profil: EFFEKT_PROFIL[n.art] || "einsatzleiter" }));
+  const effekte = o.nebenwirkungen.map((n) => ({ art: n.art, text: `${n.text}.`.replace(/\.\.$/, "."), minuten: n.minuten == null ? null : n.minuten, schichtIds: liste(n.engagementIds), profil: EFFEKT_PROFIL[n.art] || "einsatzleiter" }));
   return { schritte, aktionen, handarbeit, effekte };
 }
 
 /** Les heures qui pendent à un maillon (LN refusé, confirmation manquante) : ce qui les rattrape. */
 export function nacharbeit(haengt, { stand }) {
   const schritte = [], aktionen = [], handarbeit = [];
-  const TEXT = { 3: ["Die Bestätigung einholen", "einsatzleiter"], 4: ["Die Ursache vor Ort klären", "einsatzleiter"], 5: ["Den Leistungsnachweis korrigieren und neu anfordern", "lnb"], 7: ["Die Rechnung nachholen", "projektmanager"] };
+  const TEXT = { 1: ["Den Auftrag klären", "projektmanager"], 2: ["Den offenen Platz besetzen", "einsatzleiter"], 3: ["Die Bestätigung einholen", "einsatzleiter"], 4: ["Die Ursache vor Ort klären", "einsatzleiter"], 5: ["Den Leistungsnachweis korrigieren und neu anfordern", "lnb"], 7: ["Die Rechnung nachholen", "projektmanager"] };
   for (const { ereignis, engagementIds, glied, bedingung } of haengt) {
     const [t, p] = TEXT[glied] || TEXT[4];
     schritte.push(...engagementIds.map((schichtId) => ({ schichtId, text: t, zuBestaetigen: ["bis das Ergebnis da ist"] })));
