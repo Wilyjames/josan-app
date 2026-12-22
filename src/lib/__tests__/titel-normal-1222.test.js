@@ -17,7 +17,7 @@ const WURZEL = join(new URL(".", import.meta.url).pathname, "../../..");
 let karte = {};
 const setzen = (k) => { karte = k; schalterLeserSetzen(() => karte); _titelNormalZuruecksetzen(); };
 afterEach(() => setzen({}));
-const ANDERE = ["Menü schließen", "LÖSCHEN", "ZURÜCKSETZEN", "JJJJ-MM-TT", "M-XXXXXX", "ATWS SE", "", "Anfragen — Freigabe", "KW"];
+const ANDERE = ["Menü schließen", "LÖSCHEN", "ZURÜCKSETZEN", "STORNIEREN", "JJJJ-MM-TT", "M-XXXXXX", "ATWS SE", "", "Anfragen — Freigabe", "KW"];
 
 describe("① AUS : tout tel quel", () => {
   for (const wert of [undefined, "aus", "AN", true, ""]) {

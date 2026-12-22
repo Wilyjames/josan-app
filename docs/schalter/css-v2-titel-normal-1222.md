@@ -11,18 +11,20 @@ kein Lohn, kein Betrag.
 
 **Empfehlung: an**
 
-## Was die Clé AN ändert (nur die Groß-/Kleinschreibung von 58 Titeln)
+## Was die Clé AN ändert (nur die Groß-/Kleinschreibung von 65 Titeln)
 
 | Vorher | AN |
 |---|---|
-| « ANFRAGEN — FREIGABE », « FREIGEGEBEN — BELEG NOCH NICHT DA », « MITARBEITER-KONTEN — SALDEN & AUFRECHNUNG » … (Kraftstoff, 25) | « Anfragen — Freigabe », « Freigegeben — Beleg noch nicht da », « Mitarbeiter-Konten — Salden & Aufrechnung » … |
-| « GEMELDETE PROBLEME », « UNTERKÜNFTE », « VERTRÄGE » … (Unterkunft, 7) | « Gemeldete Probleme », « Unterkünfte », « Verträge » … |
-| « MATERIAL-POSTFACH », « ARTIKEL IM LAGER », « JOURNAL — MATERIALBEWEGUNGEN » … (Material, 26) | « Material-Postfach », « Artikel im Lager », « Journal — Materialbewegungen » … |
+| « ANFRAGEN — FREIGABE », « FREIGEGEBEN — BELEG NOCH NICHT DA », « MITARBEITER-KONTEN — SALDEN & AUFRECHNUNG », « ABGESCHLOSSEN », « ZUGEORDNET » … (Kraftstoff, 27) | « Anfragen — Freigabe », « Freigegeben — Beleg noch nicht da », « Mitarbeiter-Konten — Salden & Aufrechnung » … |
+| « GEMELDETE PROBLEME », « UNTERKÜNFTE », « VERTRÄGE », « REGELN » … (Unterkunft, 9) | « Gemeldete Probleme », « Unterkünfte », « Verträge » … |
+| « MATERIAL-POSTFACH », « ARTIKEL IM LAGER », « JOURNAL — MATERIALBEWEGUNGEN », « ARCHIV » … (Material, 29) | « Material-Postfach », « Artikel im Lager », « Journal — Materialbewegungen » … |
 
 Eine feste Tabelle (Text genau → Text in normaler Schreibung, von Hand : Substantive bleiben groß). Nur die Schreibung ändert
 sich (banc ③ : `Wert.toUpperCase() === Schlüssel`) ; jeder andere Text bleibt, wie er ist.
-**Absichtlich nicht** : « LÖSCHEN », « ZURÜCKSETZEN » (Wörter, die zur Bestätigung ABGETIPPT werden), Formate (« JJJJ-MM-TT »,
+**Absichtlich nicht** : « LÖSCHEN », « ZURÜCKSETZEN », « STORNIEREN » (Wörter, die zur Bestätigung ABGETIPPT werden), Formate (« JJJJ-MM-TT »,
 « M-XXXXXX »), Produktnamen (« ATWS SE »). Baustellennamen in Versalien (« KARLSRUHE GBF ») sind Stammdaten, kein Modultext.
+Gleiche Titel anderswo (« REGELN » in Fahrgemeinschaft · Statistik, « ARCHIV » im GF-Cockpit und bei Teamleiter) werden mit
+umgestellt : dieselbe Kartenüberschrift, derselbe Stil.
 
 ## Rückweg
 **Rückweg** : remettre la clé à « aus » (ou la retirer) : au plus une seconde après, chaque titre reprend ses majuscules ;

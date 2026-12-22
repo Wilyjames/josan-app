@@ -5,7 +5,7 @@
 //  Méthode : une TABLE EXPLICITE (texte exact → texte en casse normale, écrite à la main : l'allemand garde ses majuscules
 //  de nom), appliquée par tt() et ttSatz() (src/i18n.js), par où passent ces titres. Seuls les textes de la table changent ;
 //  tout autre texte passe tel quel.
-//  Exclus volontairement : « LÖSCHEN », « ZURÜCKSETZEN » (mots à RECOPIER pour confirmer une suppression : `wort:`),
+//  Exclus volontairement : « LÖSCHEN », « ZURÜCKSETZEN », « STORNIEREN » (mots à RECOPIER pour confirmer une suppression : `wort:`),
 //  formats (« JJJJ-MM-TT », « M-XXXXXX »), noms de produits (« ATWS SE »).
 //  AUS (clé absente ou ≠ « an ») : normalTitel(s) === s, toujours. Clé relue au plus une fois par seconde.
 //  PUR : aucune I/O ; import : le lecteur de clés seulement (qui n'importe rien).
@@ -42,6 +42,8 @@ export const TITEL_V2 = new Map(Object.entries({
   "VERBRAUCHS-VERLAUF — WOCHE FÜR WOCHE": "Verbrauchs-Verlauf — Woche für Woche",
   "MONATS-BERICHT AN DIE CHEFIN": "Monats-Bericht an die Chefin",
   "BAUSTELLEN-ADRESSEN": "Baustellen-Adressen",
+  "ABGESCHLOSSEN": "Abgeschlossen",
+  "ZUGEORDNET": "Zugeordnet",
   // Unterkunft
   "GEMELDETE PROBLEME": "Gemeldete Probleme",
   "BEDARF JE BAUSTELLE": "Bedarf je Baustelle",
@@ -50,6 +52,8 @@ export const TITEL_V2 = new Map(Object.entries({
   "UNTERKUNFT SUCHEN": "Unterkunft suchen",
   "UNTERKÜNFTE": "Unterkünfte",
   "VERTRÄGE": "Verträge",
+  "OPTIMIERUNG": "Optimierung",
+  "REGELN": "Regeln",   // aussi titre de carte dans Fahrgemeinschaft · Statistik
   // Material
   "MATERIAL-POSTFACH": "Material-Postfach",
   "VORSCHLÄGE DES RADARS": "Vorschläge des Radars",
@@ -77,6 +81,9 @@ export const TITEL_V2 = new Map(Object.entries({
   "NÄCHSTE WOCHE — ERWARTETER BEDARF": "Nächste Woche — erwarteter Bedarf",
   "MATERIAL-AUSGANG ANNULLIERT": "Material-Ausgang annulliert",
   "MATERIAL-VERLAUF — ALLE WOCHEN": "Material-Verlauf — alle Wochen",
+  "MIETMATERIAL": "Mietmaterial",
+  "ARCHIV": "Archiv",   // aussi titre de carte dans GF-Cockpit et Teamleiter (koordination)
+  "BESTANDSLAGE": "Bestandslage",
 }));
 
 let anW = false, bis = 0;
