@@ -6,19 +6,23 @@
 - Base : prod h86 a638160e5b (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — 22.12.2026 03:44Z UTC
+en cours — 22.12.2026 03:52Z UTC (commit 4167d925fd4 poussé sur c2/planspiel-versuche-wenn-1222 ; suite planspiel1215 UTC en cours)
 
 ## 3. PASSÉ
-- Lu les 4 documents ; carte du code faite (lesenWasWaere accepte déjà quellen.versuche ; appDaten.jsx:60 ne les passe jamais ; le tiroir Einstellen est le composant React host/einstellen/Einstellen.jsx, Probe = probeMachen). Message de coordination envoyé à C2-KONZEPT (je ne touche pas wennSimulation1221.js).
+- Lu les 4 documents ; carte du code faite : lesenWasWaere accepte déjà quellen.versuche ; appDaten.jsx:60 ne les passe jamais ; le tiroir Einstellen = composant React host/einstellen/Einstellen.jsx, Probe = probeMachen (steuerung.js).
+- Coordination : message à C2-KONZEPT (je ne touche pas wennSimulation1221.js / WennSimulation1221.jsx).
+- Code (commité 4167d925fd4, poussé) : host/einstellen/versuchMelden1222.js (registre, no-op sans abonné) ; steuerung.js probeMachen → `return versuchMelden(zeile, {...})` ; host/versucheWenn1222.js (clé, brouillons ≤ 8, lecteur O4 avec versuche, bloc HTML au-dessus de P1 via wennSim.montieren enveloppé, ville par PL.karte.probeZeilen, mots sans chiffre) ; spaet.js l.6 `machbarkeitAnlegen(versucheAnlegen(wennSimAnlegen(app0)))` (7 lignes gardées) ; fiche docs/schalter/planspiel-konzept-versuche-wenn-1222.md (Empfehlung: an) ; banc host/__tests__/versuche-wenn-1222.test.js 12/12 (faux DOM : pas de jsdom dans le dépôt).
+- Décisions : aucune page de la ville modifiée (planspiel.gen.js régénéré = inchangé) → AUS à l'octet côté ville ; pas d'écoute sans clé ; la simulation P1 n'a pas de réglage d'entrée : les brouillons sont montrés avec elle (même onglet, même ville), dit dans la fiche (« Limite »).
+- Générés : fichenIndex.json, schalterManifest.json (--pruefen 0) ; katalog1217 inchangé.
 
 ## 4. EN CE MOMENT
-Écriture du code sur la branche c2/planspiel-versuche-wenn-1222 (worktree principal /home/user/josan-app), rien de commité.
+`TZ=UTC npx vitest run src/modules/planspiel1215` → scratchpad/ps-utc.log (worktree /home/user/josan-app, branche c2/planspiel-versuche-wenn-1222, fichiers non commités : les 4 nouveaux + steuerung.js, spaet.js, fichenIndex.json, schalterManifest.json).
 
 ## 5. PROCHAINES ÉTAPES
-1. code + banc host/__tests__/versuche-wenn-1222.test.jsx ; 2. fiche ; 3. générés ; 4. vitest planspiel1215 ; 5. voisins UTC+Berlin ; 6. app montée AN/AUS + capture Chromium ; 7. lot_fini, PRETS, message COORD2.
+1. suite planspiel1215 UTC puis Berlin ; 2. commit + push branche ; 3. voisins (einstellen, gesten, zwillingRegler, flux) UTC+Berlin, comparés à h86 ; 4. app montée AN/AUS + capture Chromium ; 5. lot_fini, PRETS, message COORD2.
 
 ## 6. RESTE
-Tout le paquet (code, fiche, bancs, capture, livraison).
+Bancs complets, voisins, app montée, capture, livraison.
 
 ## 7. COMMENT REPRENDRE
 - `git fetch origin c2/planspiel-versuche-wenn-1222 && git checkout c2/planspiel-versuche-wenn-1222` (si poussée ; sinon partir de a638160e5b).
