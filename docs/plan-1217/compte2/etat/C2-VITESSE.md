@@ -1,4 +1,4 @@
-# État C2-VITESSE — 22.12.2026 01:36Z UTC
+# État C2-VITESSE — 22.12.2026 02:14Z UTC
 
 ## Mission reçue
 Ordre du Chef via COORD2 : « la rapidité du serveur et de l'application ». D'abord mesurer, ensuite corriger, toujours avec des chiffres avant/après.
@@ -15,19 +15,20 @@ Suite de COORD2 (h84) : ① SQL ohne_deckel dans supabase/migrations + banc ; �
 - **P2** c2/vitesse-p2-1221 @ 41f04aad5d (base h84), CONTROLE-OK, PRÊT (02:30Z) : 20261221950000_autonomie_ohne_deckel_1221.sql
   (= besoins/20261221090000 ; renommages gardés par to_regprocedure, rejouable sur la prod) + inverse gardé ; ETAT-CIBLE (prod an) ;
   banc 10 cartes dont ohne_deckel AN, pose ×2 / inverse ×2 ; rechte-matrix-1215 recalé (rouge de h84 : +6 lignes dans 20261222100000).
-- Relevé VITESSE-1221.md §0–§4 (bus et branches). Outils : scripts/c2-vitesse/{zeit,teile,gross,app,abhaengig}.mjs.
+- **P3** c2/vitesse-p3-1221 @ 4421d5acb9 (empilé sur P2), CONTROLE-OK, PRÊT (03:40Z) : clé serveur **perf:netz_wort_memo_1221**
+  (AUS, Empfehlung an), migration 20261222110000 + inverse ; netz_eskalation_lesen 716→270 ms (banc), même verdict à l'octet.
+- (A) démarrage mesuré au téléphone simulé : Lage 6,0–6,5 s après le clic ; découpage du build = −0,36 Mo seulement → rien livré ;
+  leviers chiffrés dans VITESSE-1221.md §5.
+- Relevé VITESSE-1221.md §0–§6 (bus et branches). Outils : scripts/c2-vitesse/{zeit,teile,gross,app,abhaengig}.mjs.
 
 ## EN COURS
 Rien ne tourne. Pas de worktree ouvert hors de cette mise à jour du bus. Branche locale courante : c2/vitesse-p2-1221.
 
 ## RESTE (dans l'ordre)
-1. netz_eskalation_lesen : mettre en mémoire les 3 fonctions de mots PURES (netz_echt_alles_lohnwort, netz_schutz_wortliste,
-   netz_echt_alles_norm), clé md5(texte du pas) + empreinte de leur code. Cela restructure netz_reglage_schutz (juge de paie) :
-   **attend l'accord de COORD2** (message 02:30Z). Gain estimé ≈ −50 %, non mesuré.
-2. Démarrage de l'app : 16 Mo de JS avant la connexion, qui viennent du découpage du build (scripts/lib/chunk-plan.mjs). Une clé ne
-   peut pas le couper : il faut un lot de découpage, qui change le build pour tous. **Attend l'accord de COORD2.** Les doublons de la
-   Lage valent ≈ 20 ms (2 simultanés sur 10) : pas de gain mesurable.
-3. netz_automatik_heute (STABLE, passe par netz_motor_stufe) et zwilling_regler_lesen (≈ 30 % à gagner) : non traités.
+1. (A) Démarrage, **décision COORD2 attendue** sur les leviers de VITESSE §5 : ① JSON du catalogue V2 (1 Mo) préchargé, appelants
+   rendus asynchrones ; ② écrans importés statiquement par App.jsx (épinglé) en faul() ; ③ CSS-en-JS par écran. Chacun = un lot avec une clé
+   de build AUS et la mesure `scripts/c2-vitesse/app.mjs --drossel 4,9000,60`.
+2. netz_automatik_heute (STABLE, netz_motor_stufe) et zwilling_regler_lesen (≈ 30 %) : non traités.
 
 ## Décisions et pourquoi
 - Correctifs serveur sous clé read_from (convention du dépôt) : clé AUS = corps d'hier à l'octet.
