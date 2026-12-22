@@ -90,7 +90,11 @@ export function waehlen(id) {
 }
 function lichtAus(auchKarte = true) { ["licht", "stufe2", "stufe3"].forEach((t) => clearTimeout(Z.t[t])); Z.stufe = 3; if (!auchKarte && Z.eben && Z.eben.bleibt) ebenBis(); const an = !!Z.licht; Z.licht = null; if (an && auchKarte && !Z.wahl && !(seite() || {}).karte) karteFrei(); }
 
-const ebenBis = () => { clearTimeout(Z.t.eben); Z.t.eben = setTimeout(() => { Z.eben = null; malen(); }, EBEN_MS); };
+/** La bulle s'en va seule ; `danach` : le blocage encore ouvert qu'une chaîne avait remplacé un moment revient, sans mouvement. */
+const ebenBis = (danach = null) => { clearTimeout(Z.t.eben); Z.t.eben = setTimeout(() => {
+  const v = danach && jetztSicht() ? vorgangVon(Z.stand, danach.v.id) : null; Z.eben = v && !v.vorbei ? { ...danach, v } : null;
+  if (Z.eben && !Z.wahl && !Z.licht && !(seite() || {}).karte) { Z.licht = [v.ort, linien(v)]; Z.stufe = 3; leuchten(); }
+  malen(); }, EBEN_MS); };
 /** Hors « Jetzt », rien ne bouge : ce qui arrive est compté (un incident ou une chaîne, une fois), ce qui se règle est décompté. */
 function zaehlen(neu, weg = []) {
   weg.forEach((id) => Z.inzwischen.delete(id)); neu.forEach(([id, x]) => Z.inzwischen.set(id, x));
@@ -109,7 +113,7 @@ function passiert(neu, zu) {
   if (!neu.length && !zu.length) return;
   if (!jetztSicht()) { zaehlen(neu.map(({ v }) => [v.id, v.titel]), zu.filter((x) => !x.offen).map((x) => x.v.id)); return; }
   const erst = neu[0], s = seite() || {}, bleibt = !!(erst && erst.v.offen);
-  Z.eben = erst ? { v: erst.v, art: erst.art, titel: erst.titel, mehr: neu.length - 1, uhr: uhrText(jetztMin()), bleibt } : { v: zu[0].offen || zu[0].v, art: "erledigt", titel: zu[0].titel, offen: !!zu[0].offen, mehr: zu.length - 1 };
+  Z.eben = erst ? { v: erst.v, art: erst.art, titel: erst.titel, mehr: neu.length - 1, uhr: uhrText(jetztMin()), seit: Date.now(), bleibt } : { v: zu[0].offen || zu[0].v, art: "erledigt", titel: zu[0].titel, offen: !!zu[0].offen, mehr: zu.length - 1 };
   if (bleibt) clearTimeout(Z.t.eben); else ebenBis();
   if (!erst) { if (Z.licht) lichtAus(); return; }
   if (s.spielt || Z.wahl || s.karte) return;   // une fiche ouverte ne subit aucun mouvement non demandé
@@ -120,8 +124,8 @@ function passiert(neu, zu) {
 function ketteWeiter(l) {
   if (!l.length) return; const { art, k } = l[0], s = seite() || {};
   if (!jetztSicht()) { zaehlen(l.map((x) => [`kl:${x.k.id}`, x.k.titel])); return; }
-  if (Z.eben && Z.eben.v) return;
-  Z.eben = { kette: k, art: `kette-${art}`, titel: k.titel, mehr: l.length - 1 }; ebenBis();
+  const vor = Z.eben && Z.eben.v ? Z.eben : (Z.eben && Z.eben.danach) || null; if (Z.eben && Z.eben.v && !(vor.bleibt && Date.now() - (vor.seit || 0) > EBEN_MS)) return;   // un incident tout juste annoncé passe avant
+  Z.eben = { kette: k, art: `kette-${art}`, titel: k.titel, mehr: l.length - 1, danach: vor }; ebenBis(vor);
   if (art === "fertig" || art === "abbruch" || s.spielt || Z.wahl || s.karte) return;
   sequenz([k.ort, kettenLinien(k, hatOrt)], false);
 }

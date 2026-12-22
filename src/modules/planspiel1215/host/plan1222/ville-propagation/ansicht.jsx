@@ -82,7 +82,7 @@ function Wege({ k }) {
   return <details className="vp-wege" open={k.wegeOffen} onToggle={(e) => k.wegeSetzen(e.currentTarget.open)}><summary>{`Alle ${l.length} Wege: Was löst was aus?`}</summary>
     <ul className="vp-liste">{l.map((w) => { const id = `weg:${w.typ}`, an = k.wahl === id, offen = k.stand ? k.stand.jeTyp[w.typ] || 0 : null;
       return <li key={w.typ} className={an ? "vp-v an" : "vp-v"} data-weg={w.typ}>
-        <button type="button" className="vp-kopf" aria-expanded={an} onClick={() => k.waehlen(an ? null : id)}><b>{w.titel}</b><em>{offen == null ? "nicht gelesen" : offen ? `${offen} offen` : "gerade nichts offen"}</em></button>
+        <button type="button" className="vp-kopf" aria-expanded={an} onClick={() => k.waehlen(an ? null : id)}><b>{w.titel}</b><em>{offen == null ? "nicht gelesen" : offen ? `${offen} offen` : w.typ === "terrain_alarm" ? "hier nicht gezählt: Ein Arbeitsunfall geht direkt an die Geschäftsführung" : "gerade nichts offen"}</em></button>
         {an && <div className="vp-dossier"><p className="vp-satz"><b>Geht an: </b>{w.reagieren.map((p) => PROFIL_NAME[p] || p).join(", ")}</p>
           {w.prueft.length > 0 && <p className="vp-satz"><b>Prüft mit: </b>{w.prueft.map((p) => PROFIL_NAME[p] || p).join(", ")}</p>}
           <p className="vp-satz"><b>Erledigt, wenn: </b>{w.abschluss}</p></div>}

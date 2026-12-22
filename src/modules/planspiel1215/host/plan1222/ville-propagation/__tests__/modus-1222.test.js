@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { dossiersBilden } from "../../../../../v2/propagation/dossier.js";
 import { signaleBilden } from "../../../../../v2/propagation/benachrichtigung.js";
 import { modusStarten, modusBeenden, _modusLeer } from "../../leben/modus.js";
-import { montieren, rechnen, _abbauen, FOLGEN_MS, RUHE_MS, EBEN_MS } from "../stadt.js";
+import { montieren, rechnen, kettenRechnen, _abbauen, FOLGEN_MS, RUHE_MS, EBEN_MS } from "../stadt.js";
 
 // pas de DOM ici : ce que la bulle rend est gardé, le reste de la page est muet
 const BILD = vi.hoisted(() => ({ el: null }));
@@ -14,6 +14,7 @@ const JETZT = 29_700_000, von = JETZT + 600, S = { "k|0|1": { baustelle: "Nord",
 const ev = (typ) => ({ typ, objektRef: `${typ}|x`, engagementIds: ["k|0|1"], frist: von });
 const roh = (...typen) => { const { dossiers } = dossiersBilden({ ereignisse: typen.map(ev), zuteilungen: [] }); return { dossiers, signale: signaleBilden(dossiers, { jetzt: JETZT }), schichten: S, woche: new Set(Object.keys(S)), sperre: {}, leute: {}, jetzt: JETZT, faktenGelesen: true, fehlt: [] }; };
 const lies = (...t) => rechnen({ lesen: async () => roh(...t) });
+const CODE = ["baustelle_anlegen", "machbarkeit_entscheiden", "posten_eroeffnen", "material_planen", "unterkunft_pruefen", "einweisung_vorbereiten"];
 let K, app, ruhe;
 const text = () => (BILD.el ? renderToStaticMarkup(BILD.el).replace(/<button.*?<\/button>/g, "").replace(/<\/(b|span)>/g, " · ").replace(/<[^>]+>/g, "") : "");
 const knoten = () => ({ isConnected: true, style: { setProperty() {} }, setAttribute() {}, removeAttribute() {}, toggleAttribute() {}, appendChild() {}, querySelector: () => null, getBoundingClientRect: () => ({ top: 0, bottom: 800, height: 800 }) });
@@ -40,6 +41,17 @@ describe("les trois temps d'une absence (AU-3b.8)", () => {
   it("mouvement réduit : aucun signal, l'état final d'emblée", async () => {
     ruhe = true;
     await lies("nicht_verfuegbar"); await warte(1); expect(K.fokus.mock.lastCall[0]).toContain("g2"); await warte(3000); expect(K.fxSignal).not.toHaveBeenCalled();
+  });
+});
+
+describe("une chaîne avance pendant qu'un blocage reste montré", () => {
+  it("elle s'annonce après les 20 premières secondes, puis le blocage encore ouvert revient ; réglé, il ne revient pas", async () => {
+    const kette = (n) => ({ ende: {}, todos: [0, 1, 2].slice(0, n + 1).map((i) => ({ id: `kette:nachweis:x:${CODE[i]}`, status: i < n ? "erledigt" : "zugewiesen" })), beobachtet: {}, defs: {}, ketten: [{ id: "nachweis:x", kette: "neuer_auftrag", kontext: { baustelle: "Süd" }, eroeffnetRolle: "chefin", schritte: CODE.map((code, i) => ({ code, stand: i < n ? "erledigt" : "offen", ergebnis: null })) }] });
+    const k = (n) => kettenRechnen({ lesen: async () => kette(n) });
+    await k(0); await lies("nicht_verfuegbar"); await warte(2000); await k(1); await warte(1); expect(text()).toMatch(/Gerade passiert/);
+    await warte(EBEN_MS); await k(2); await warte(1); expect(text()).toMatch(/Kette geht weiter: Neuer Auftrag/);
+    await warte(EBEN_MS + 1); expect(text()).toMatch(/Schicht ohne Besetzung/); expect(K.bezuege.mock.lastCall[0].length).toBeGreaterThan(3); expect(K.fxSignal).not.toHaveBeenCalled();
+    await k(1); await warte(1); await k(2); await warte(1); await lies(); await warte(EBEN_MS + 1); expect(text()).toBe("");
   });
 });
 
