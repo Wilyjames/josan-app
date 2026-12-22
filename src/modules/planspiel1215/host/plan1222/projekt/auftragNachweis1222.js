@@ -49,19 +49,32 @@ export async function andereTage(b, E, e, rechnen, { weiter = () => true } = {})
 }
 
 const kurz = (l, n = 3) => (l.length > n ? `${l.slice(0, n).join("; ")} und ${l.length - n} weitere` : l.join("; "));
-/** La Glocke pour l'Einsatzleitung : jamais un nom de personne (les réserves en portent : seulement comptées). */
-export function meldungAus(n) {
+/** La Glocke pour l'Einsatzleitung : jamais un nom de personne ni une Baustelle (seulement comptées) ; `blatt` : le justificatif entier. */
+export function meldungAus(n, blatt = null) {
   const satz = [`${n.uhr}, ${n.posten} (${n.stunden}).`, `Ergebnis: ${M.zustandText(n.ergebnis)}.`,
     `Team: ${n.team.length} von ${n.gebraucht} gefunden${n.reserve == null ? "" : `, ${n.reserve} weitere frei`}.`,
     n.vorbehalt.length ? `Noch zu prüfen bei ${n.vorbehalt.length} ${n.vorbehalt.length === 1 ? "Person" : "Personen"}.` : "",
-    n.fehlt.length ? `Es fehlt: ${kurz(n.fehlt)}.` : "", n.schlechter.length ? `Dadurch schwieriger: ${kurz(n.schlechter.map((x) => `${x.wo}, ${x.wann}`))}.` : "Keine geplante Schicht wird schwieriger.",
+    n.fehlt.length ? `Es fehlt: ${kurz(n.fehlt)}.` : "", n.schlechter.length ? `Dadurch ${n.schlechter.length === 1 ? "wird 1 geplante Schicht" : `werden ${n.schlechter.length} geplante Schichten`} schwieriger.` : "Keine geplante Schicht wird schwieriger.",
     n.zusammen ? "Zusammen mit weiteren angenommenen Ereignissen gerechnet." : "", n.nichtGelesen.length ? `Nicht gelesen: ${n.nichtGelesen.join(", ")}.` : "",
-    `Stand: ${n.stand}. Nur durchgespielt, nichts ist geplant. Ändert sich der Plan, neu prüfen.`];
+    `Stand: ${n.stand}. Nur durchgespielt, nichts ist geplant. Ändert sich der Plan, neu prüfen.`,
+    blatt ? "Der ganze Nachweis liegt in der Stadt im Gebäude Einsatzleiter." : ""];
   return { id: `machbarkeit-nachweis:${n.id}`.slice(0, 160), an: "dispo:einsatzleiter", typ: "mitteilung", prioritaet: "wichtig",
-    titel: `Machbarkeit: Neuer Auftrag ${n.tag}`, text: satz.filter(Boolean).join(" "), ziel: { view: "mein_zwilling" } };
+    titel: `Machbarkeit: Neuer Auftrag ${n.tag}`, text: satz.filter(Boolean).join(" "), ziel: { view: "mein_zwilling", ...(blatt ? { nachweis: blatt } : {}) } };   // AU-6.22 : l'enregistrement entier (des ids, aucun nom)
 }
 const glocke = async (m) => (await import("../../../../notifications/repository.js")).notificationsRepository.sende(m);
 /** Le geste « An die Disposition geben ». → { ok, grund } */
-export async function anDisposition(n, { senden = glocke } = {}) {
-  try { await senden(meldungAus(n)); return { ok: true, grund: null }; } catch { return { ok: false, grund: "Nicht gesendet. Versuch es noch einmal." }; }
+export async function anDisposition(n, { senden = glocke, blatt = null } = {}) {
+  try { await senden(meldungAus(n, blatt)); return { ok: true, grund: null }; } catch { return { ok: false, grund: "Nicht gesendet. Versuch es noch einmal." }; }
+}
+
+/** Le refus de la Disposition : la raison est gardée sur la Mitteilung et au Verlauf, et revient au profil qui a joué l'Auftrag. Rien
+ *  d'autre n'est exécuté. `wer` : { art, drole } ; `m` : l'id de la Mitteilung ; `n` : l'enregistrement. → { ok, grund } */
+export async function nachweisAblehnen({ wer, m, n, grund }, { repo = null } = {}) {
+  const g = String(grund || "").trim(); if (!g) return { ok: false, grund: "Bitte einen Grund angeben." };
+  const R = repo || (await import("../../../../notifications/repository.js")).notificationsRepository;
+  try { await R.ablehnen(wer, m, g); } catch (e) { return { ok: false, grund: /Bereits bestätigt/.test(String(e && e.message)) ? "In der Glocke ist der Eingang schon bestätigt. Danach lässt sich der Nachweis nicht mehr ablehnen." : "Nicht gespeichert. Versuch es noch einmal." }; }
+  if (!n.rolle || n.rolle === wer.drole) return { ok: true, grund: null };
+  try { await R.sende({ id: `machbarkeit-antwort:${n.kennung}:${n.id}`.slice(0, 160), an: `dispo:${n.rolle}`, typ: "mitteilung", prioritaet: "wichtig", titel: `Machbarkeit abgelehnt: Neuer Auftrag ${M.tagText(n.auftrag.tag)}`, text: `Grund: ${g} Im Plan wurde nichts geändert.`, ziel: { view: "mein_zwilling" } }); }
+  catch { return { ok: true, grund: "Abgelehnt. Die Rückmeldung an den Absender ging nicht raus." }; }
+  return { ok: true, grund: null };
 }

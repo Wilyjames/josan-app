@@ -41,3 +41,16 @@ Le même bouton existe sous « Störungen › Krise durchspielen › Variante A 
 Fichiers : `host/plan1222/projekt/{auftragNachweis1222.js,AuftragNachweis.jsx}` ; `WennEins1222.jsx` (2 lignes) ; `wennEinsModell1222.js` (la
 réserve d'un nouvel Auftrag). Banc : `…/projekt/__tests__/auftrag-nachweis-1222.test.jsx` (valeurs à la main).
 Limite : ce qui a été remis est retenu dans l'onglet ouvert seulement ; la Mitteilung, elle, reste chez l'Einsatzleitung.
+
+## Le justificatif horodaté, le même des deux côtés (audit du Chef AU-6.2, AU-6.22, AU-8.3)
+« Ganzen Nachweis zeigen » sous le résultat : périmètre, version (heure et empreinte du plan lu), contraintes vérifiées, **non vérifiées**
+(« Bitte klären », jamais « nicht nötig »), hypothèses, confirmations attendues, durée, responsable, et chaque ligne du résultat.
+- « An die Disposition geben » envoie **l'enregistrement entier** dans la Mitteilung (`ziel.nachweis`) : des ids, aucun nom, aucune Baustelle,
+  aucun montant ; le texte ne nomme plus les Baustellen. Chaque lecteur résout les noms et les Baustellen avec ses propres droits.
+- **Bâtiment Einsatzleiter** › « Machbarkeit neuer Aufträge » (`host/pied1221/machbarkeit.js`) : les mêmes lignes, par le même affichage.
+  « Gilt noch » ou « Der Plan hat sich geändert » ; « Mit dem heutigen Plan prüfen » rejoue la même demande.
+- **Convertir en vrai projet est un geste à part** : la demande est rejouée au moment de l'accord ; résultat changé → il est montré et il faut un
+  nouvel accord ; puis le formulaire Projekte. **Refuser** demande une raison, la garde (Mitteilung et Verlauf), répond à l'auteur, n'exécute rien.
+- Durée : « solange der Plan so bleibt, längstens bis zum Beginn ». Aucune autre durée n'est inventée.
+- Limite : si l'Einsatzleitung a déjà confirmé la réception dans la Glocke, le refus n'est plus possible (règle de la Glocke) ; l'écran le dit.
+Banc : `…/projekt/__tests__/nachweis-blatt-1222.test.jsx` (deux Aufträge faisables seuls avec les mêmes personnes ou la même voiture : refusés ensemble).

@@ -310,7 +310,7 @@ function auswerten(b, E, k, g, planWeg) {
     ];
     const fz = nw && k.welt.fahrzeug ? k.welt.fahrzeug.fahrzeuge.find((f) => f.id === nw) : null, kz = fz ? txt(fz.eigenschaften.kennzeichen) : "";
     const zeigtErsatz = weg.length > 0 || istNeu || wechselt.length > 0;
-    roh.je.set(id, { segment: x.segment, weg, ersatz: zeigtErsatz || nachher !== grund.vorher ? ersatzIds : [], wechselt, frei: [] });
+    roh.je.set(id, { segment: x.segment, weg, ersatz: zeigtErsatz || nachher !== grund.vorher ? ersatzIds : [], wechselt, frei: [], vorbehalt: zeigtErsatz ? ersatzIds.map((r) => ({ rid: r, text: vorbehalt(id, r) })).filter((y) => y.text) : [] });
     zeilen.push({ ...grund, ...(istNeu ? { auftrag: x._ereignis, reserve: reserveFuer(nachL, x) } : {}), nachher, weg: weg.map((r) => nameVon(b, r)), ...(wechselt.length ? { wechselt: wechselt.map((r) => nameVon(b, r)) } : {}), ersatz: zeigtErsatz || nachher !== grund.vorher ? ersatzIds.map((r) => nameVon(b, r)) : [], frei: [],
       vorbehalt: zeigtErsatz ? ersatzIds.map((r) => [nameVon(b, r), vorbehalt(id, r)]).filter((y) => y[1]).map((y) => y.join(": ")) : [],
       fehlt, ursachen, folge: !ursachen.length, entscheidung, fahrzeug: wagenNeu ? (kz && kz !== nw ? kz : nw ? "ein anderes Fahrzeug" : null) : null });
