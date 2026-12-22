@@ -1,7 +1,7 @@
 -- ============================================================
 --  VERNETZUNG V4 (17.12.2026, B5) — HÉRITAGE LE LONG D'UNE CHAÎNE. FICHIER GÉNÉRÉ par scripts/vernetzung/ketten-bauen.mjs (--check).
 --  Clé : read_from['vernetzung:kette_1217'] = 'an' ET la maîtresse read_from['concept:vernetzung_1217'] = 'an'.
---  ① public.zwilling_ablauf_kette : les 700 Abläufe du catalogue unique, leur chaîne (88 chaînes, null pour un Ablauf seul) et
+--  ① public.zwilling_ablauf_kette : les 705 Abläufe du catalogue unique, leur chaîne (88 chaînes, null pour un Ablauf seul) et
 --     leur drapeau paie. public.zwilling_ablauf_stufe : la ligne propre d'un Ablauf (stufe 0–5, quelle 'eigen' ou 'kette').
 --  ② public.vernetzung_kette_an() ; public.vernetzung_stufe redéfinie (corps de 20261217120200) : sous la clé, la ligne de
 --     zwilling_ablauf_stufe passe avant la Netz-Steuerung de l'Ablauf, et l'héritage du déclencheur (p_ausgeloest_von)
@@ -41,6 +41,7 @@ insert into public.zwilling_ablauf_kette (ablauf_id, kette, paie) values
   ('D1.app.baustelleLoeschen', 'kette:D1.app.baustelleLoeschen', false),
   ('D1.app.baustellenAdressen', 'kette:D1.app.baustellenAdressen', false),
   ('D1.app.bestaetigungRuecknahme', 'kette:D1.app.bestaetigungRuecknahme', false),
+  ('D1.app.demoLadenModule', null, false),
   ('D1.app.einsatzplanungEntfernen', null, false),
   ('D1.app.erloesZuordnen', 'kette:D1.app.erloesZuordnen', false),
   ('D1.app.ersatzKette', 'kette:D1.app.ersatzKette', false),
@@ -113,12 +114,14 @@ insert into public.zwilling_ablauf_kette (ablauf_id, kette, paie) values
   ('D1.bestaetigung.abwesenheitKonflikt', 'kette:D1.app.assistentPlan', false),
   ('D1.bestaetigung.einsatzleitungNimmtAuf', 'kette:D1.app.assistentPlan', false),
   ('D1.bestaetigung.erinnern', 'kette:D1.app.assistentPlan', false),
+  ('D1.bestaetigung.erinnerungMitteilungenAblegen', null, false),
   ('D1.bestaetigung.istzeitNachholen', null, true),
   ('D1.bestaetigung.maAntwortet', 'kette:D1.app.assistentPlan', false),
   ('D1.bestaetigung.planUmbau', null, false),
   ('D1.bestaetigung.umbenennen', null, false),
   ('D1.bestaetigung.wocheBestaetigen', 'kette:D1.app.assistentPlan', false),
   ('D1.bestaetigung.wocheZuruecknehmen', 'kette:D1.app.assistentPlan', false),
+  ('D1.bestaetigung.wochenprojektionSetzen', null, false),
   ('D1.dispoteam.alleMitarbeiter', 'kette:D1.dispoteam.alleMitarbeiter', false),
   ('D1.dispoteam.anfragen', null, false),
   ('D1.dispoteam.anheften', null, false),
@@ -193,6 +196,8 @@ insert into public.zwilling_ablauf_kette (ablauf_id, kette, paie) values
   ('D1.maTeamB2.gruppe', null, false),
   ('D1.maTeamB2.sakraKanal', null, false),
   ('D1.maTeamB2.schwarzesBrett', null, false),
+  ('D1.projekte.planLvGlockeSenden', null, false),
+  ('D1.stammdaten.wochenkontingentSetzen', null, false),
   ('D2.anschlaege.aushangVeroeffentlichen', 'kette:D2.anschlaege.aushangVeroeffentlichen', false),
   ('D2.anschlaege.erinnern', 'kette:D2.anschlaege.aushangVeroeffentlichen', false),
   ('D2.anschlaege.lesebestaetigung', 'kette:D2.anschlaege.aushangVeroeffentlichen', false),
