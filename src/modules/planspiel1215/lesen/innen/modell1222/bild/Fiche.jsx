@@ -1,0 +1,38 @@
+// C2-PS-INTERIEURS-3 · 22.12.2026 — LA FICHE d'un objet ou d'une pièce : ce qui l'arrête (cause, responsable, délai, heures), ce qu'on peut
+// faire dans son ÉTAT, son propre chemin (fait, ici, à venir), ses conditions une par une, les cinq questions, ses liens.
+const ZEICHEN = { ok: "✓", offen: "○", blockiert: "!", ohne: "?" };
+const WORT = { ok: "in Ordnung", offen: "offen", blockiert: "fehlt", ohne: "ohne Stand" };
+const FUENF = [["geplant", "Was ist geplant?"], ["getan", "Was ist erledigt?"], ["beweise", "Welche Nachweise gibt es?"], ["fehlt", "Was fehlt?"]];
+
+/** Un geste : le vrai écran, sans recharger ; sans le droit de l'ouvrir, le nom de celui qui le tient. `ziel` = le lien « /?ort=… ». */
+function Gesten({ gesten, vorher, oeffnen }) {
+  const pfad = (g) => { if (g.pfad) return g.pfad; const m = /[?&]ort=([^&]+)/.exec(g.ziel || ""); return m ? decodeURIComponent(m[1]) : g.ziel; };
+  const tun = (e, g) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return; vorher(); if (oeffnen(pfad(g))) e.preventDefault(); };
+  return gesten.map((g) => (g.ziel ? <a key={g.id + g.name} className="el-geste" href={g.ziel} onClick={(e) => tun(e, g)}>{g.name}<span aria-hidden="true">→</span></a>
+    : <p key={g.id + g.name} className="el-wer">{`${g.name}: macht ${g.wer}. Dein Profil öffnet diesen Bildschirm nicht.`}</p>));
+}
+
+export function Fiche({ F, je, wahlRaum = null, onWahl, onZiel, zu, vorher, oeffnen, kopfRef }) {
+  const punkte = F.punkte || (F.zustand !== "ok" && F.grund ? [{ id: "grund", titel: F.grund, zustaendig: F.verantwortlich, frist: F.frist, stunden: F.stunden, schwere: F.zustand }] : []);
+  const fragen = F.fragen || FUENF.map(([k, frage]) => ({ frage, antwort: [F.fuenf && F.fuenf[k] || "nicht gelesen"] }));
+  const links = F.links.map((id) => je.get(id)).filter(Boolean);
+  return (
+    <aside className="el-fiche" aria-label={`Ausgewählt: ${F.titel || F.name}`} data-el-fiche={F.id}>
+      <div className="el-fk"><div><h3 ref={kopfRef} tabIndex={-1}>{F.titel || F.name}</h3><p>{F.unter || F.kurz}</p></div><button type="button" className="el-zu" aria-label="Schließen" onClick={zu}>×</button></div>
+      {punkte.map((p) => <section key={p.id} className="el-bef" data-schwere={p.schwere}><h4>{p.titel}</h4>{p.ursache && <p>{p.ursache}</p>}
+        <dl>{p.zustaendig && <><dt>Zuständig</dt><dd>{p.zustaendig}</dd></>}{p.frist && <><dt>Frist</dt><dd>{p.frist}</dd></>}
+          {(typeof p.stunden === "number" || p.stundenNg) && <><dt>Stunden</dt><dd>{typeof p.stunden === "number" ? `${p.stunden.toLocaleString("de-DE")} Std. hängen daran` : "nicht berechenbar, die Uhrzeit fehlt"}</dd></>}</dl></section>)}
+      {!F.raum && <h4>Was bringt es voran?</h4>}
+      <div className="el-gesten">
+        {F.gesten.length ? <Gesten gesten={F.gesten} vorher={vorher} oeffnen={oeffnen} /> : !F.raum && <p className="el-wer">{F.zustand === "ok" || F.zustand === "ohne" || !links.length ? "Gerade ist nichts zu tun." : "Öffne den Eintrag unter „Gehört dazu“."}</p>}
+        {wahlRaum && <button type="button" className="el-geste" data-neben="" onClick={wahlRaum.um}>{wahlRaum.offen ? "Raum wieder schließen" : "Raum ganz öffnen"}</button>}
+        {F.innen && typeof onZiel === "function" && <button type="button" className="el-geste" data-neben="" onClick={() => { vorher(); onZiel(F.innen.ziel); }}>{F.innen.titel}<span aria-hidden="true">→</span></button>}
+      </div>
+      {F.weg && <><h4>Sein Weg</h4><ol className="gb-weglein">{F.weg.map((s) => <li key={s.name} data-z={s.zustand}><b>{s.name}</b><span>{s.text}</span></li>)}</ol></>}
+      {F.bedingungen.length > 0 && <><h4>Voraussetzungen</h4><ul className="el-bed">{F.bedingungen.map((b) => <li key={b.id} data-z={b.zustand}><i aria-hidden="true">{ZEICHEN[b.zustand]}</i><b>{b.titel || b.name}<span className="el-sr">{`: ${WORT[b.zustand]}`}</span></b>{b.text && <span>{`${b.text} · ${b.wer}`}</span>}</li>)}</ul></>}
+      <dl>{fragen.map((f) => <div key={f.frage} className="el-frage"><dt>{f.frage}</dt>{f.antwort.map((a, i) => <dd key={i}>{a}</dd>)}</div>)}</dl>
+      {links.length > 0 && <><h4>{F.raum ? "In diesem Raum" : "Gehört dazu"}</h4><div className="el-links">{links.map((l) => <button key={l.id} type="button" onClick={() => onWahl(l.id)}>{l.name}{l.art === "schicht" && l.unter ? `, ${l.unter.split(",")[1].split(" · ")[0].trim()}` : ""}</button>)}</div></>}
+    </aside>
+  );
+}
+Fiche.Gesten = Gesten;

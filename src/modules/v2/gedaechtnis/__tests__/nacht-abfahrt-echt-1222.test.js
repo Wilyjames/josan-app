@@ -75,3 +75,14 @@ describe("la fiche complète", () => {
     expect(b.lektion.gruppen[0].text).toBe(a.lektion.gruppen[0].text);
   });
 });
+
+describe("les valeurs sont celles de la maison", () => {
+  it("24 heures, 5 %, douze semaines = VOREINSTELLUNG", async () => {
+    const { VOREINSTELLUNG: V, nachtAbfahrtLektionEingestellt } = await import("../voreinstellung.js");
+    const m = await import("../nachtAbfahrtEcht1222.js");
+    expect([m.LETZTE_MINUTE_MIN, m.LAST_TOLERANZ, m.REVISION_WOCHEN]).toEqual([V.fruehMin.wert, V.lastToleranz.wert, V.revisionWochen.wert]);
+    const jetzt = 29700000, fahrten = [{ id: "a", datum: "2026-06-01", abfahrtZeit: "20:30", abfahrtTageVorher: 0, ts: "2026-05-20T09:00:00Z", status: "Bestätigt", fahrzeugArt: "dienst", startQuelle: "unterkunft" }];
+    const alt = nachtAbfahrtLektionEingestellt(m.abfahrtenAusFahrten(fahrten, [], jetzt).abfahrten, { jetzt });
+    expect(m.nachtAbfahrtEcht({ fahrten, ereignisse: [] }, jetzt).lektion.gruppen).toEqual(alt.gruppen);
+  });
+});

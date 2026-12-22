@@ -39,7 +39,7 @@
 //     kategorisiert » au lieu de le deviner dans les mots.
 // ============================================================
 import { clean, slug } from "../format.js";
-import { ABLEHNUNG_GRUENDE, grundLabel } from "../../modules/ln/management.js";
+import { ABLEHNUNG_GRUENDE, grundLabel } from "../../modules/ln/management.js"; import { statistikMotivAn } from "../dokument/vitesseServeurFix1222.js";   // C2-ROUGES p15
 import { istLeistungsnachweisVorlage, istLnwVorlage, LNW_VORLAGE_ID } from "../lnwVordruck.js";
 
 /** Les six derniers — le nombre du §4. C'est un PARAMÈTRE, pas une loi :
@@ -77,7 +77,7 @@ export const GRENZE_TEXT = Object.freeze({
 const txt = (v) => clean(v);
 const nurListe = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
 const gleich = (a, b) => { const x = slug(a), y = slug(b); return !!x && x === y; };
-const MOTIV_IDS = new Set(ABLEHNUNG_GRUENDE.map((g) => g.id));
+const MOTIV_IDS = new Set(ABLEHNUNG_GRUENDE.map((g) => g.id)); const motivDer = (e) => (statistikMotivAn() ? txt(e.grundCode) || txt(e.motiv) : txt(e.motiv));   // C2-ROUGES p15 (fix:statistik_motiv_1222) : la porte écrit le motif dans `grundCode` (ablage.korrekturAnfordern) ; AUS = `motiv` seul, comme hier
 
 /** Le libellé d'un motif : celui du catalogue, ou la phrase qui dit qu'il
  *  n'y en a pas. Jamais un identifiant nu. */
@@ -179,7 +179,7 @@ export function faelleAusDokumenten({ dokumente = null, verlauf = null, kundeFue
           && !verlaufVergeben.has(txt(z.id))) || null;
         if (zeile) verlaufVergeben.add(txt(zeile.id));
         rueckgaben.push({
-          motiv: MOTIV_IDS.has(txt(e.motiv)) ? txt(e.motiv) : UNKATEGORISIERT,
+          motiv: MOTIV_IDS.has(motivDer(e)) ? motivDer(e) : UNKATEGORISIERT,
           am: txt(e.am) || null, verlaufId: zeile ? txt(zeile.id) : null,
           dokumentId: txt(v.id), version: Number(v.version) > 0 ? Number(v.version) : null,
           text: txt(e.grund) || null,

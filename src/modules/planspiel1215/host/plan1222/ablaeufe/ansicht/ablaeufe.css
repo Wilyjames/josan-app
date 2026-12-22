@@ -1,0 +1,111 @@
+/* PLANSPIEL · PLAN 1222 · ABLÄUFE — la géométrie des trajets seulement ; couleurs, tailles et espaces : jetons de design/ (--psd-*). */
+/* Doublé (.pab-wurzel.pab-wurzel) : la feuille de la ville remet à zéro tous les boutons sous .pl. */
+.pab-wurzel{container:pab/inline-size;margin-bottom:var(--psd-a5)}
+@keyframes pab-da{from{opacity:0}}
+.pab-wurzel.pab-wurzel{
+.pab-kopf,.pab-strecken,.pab-plan,.pab-fiche{color:var(--psd-text);font-size:var(--psd-t-text);line-height:1.45;min-width:0}
+:is(.pab-kopf,.pab-strecken,.pab-plan,.pab-fiche) :is(h2,h3,h4,p,ul,ol){margin:0;padding:0}
+:is(.pab-kopf,.pab-strecken,.pab-plan,.pab-fiche) :is(ul,ol){list-style:none}
+:is(.pab-strecken,.pab-plan,.pab-fiche) :is(h2,h3,h4){color:var(--psd-tinte);text-wrap:balance}
+
+.pab-kopf-zeile{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--psd-linie)}
+.pab-kopf-zeile>button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--psd-a3);align-content:start;min-height:var(--psd-ziel);padding:var(--psd-a3) var(--psd-a4);border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.pab-kopf-zeile>button+button{border-inline-start:1px solid var(--psd-linie)}
+.pab-kopf-zeile strong{color:var(--psd-tinte);font-size:var(--psd-t-titel);font-variant-numeric:tabular-nums}
+.pab-kopf-zeile strong[data-ungelesen]{grid-column:1/-1;color:var(--psd-leise);font-size:var(--psd-t-neben);font-weight:500}
+.pab-kopf-zeile small{grid-column:1/-1;color:var(--psd-leise);font-size:var(--psd-t-neben);overflow-wrap:anywhere}
+.pab-kopf-zeile>button[data-alarm] strong{color:var(--psd-blockiert)}
+.pab-kopf-zeile>button[aria-expanded="true"]{background:var(--psd-wahlfl)}
+.pab-kopf-offen{padding:var(--psd-a2) var(--psd-a4) var(--psd-a4);max-height:min(60vh,32rem);overflow-y:auto;overscroll-behavior:contain;border-bottom:1px solid var(--psd-linie)}
+.pab-kopf>.pab-alarm{padding-inline:var(--psd-a4);background:var(--psd-blockiertfl)}
+
+.pab-strecken>header{display:flex;flex-wrap:wrap;gap:var(--psd-a1) var(--psd-a4);align-items:baseline;margin-bottom:var(--psd-a2)}
+.pab-strecken h2{font-size:var(--psd-t-blatt)}
+.pab-meldung{min-height:1.5em;color:var(--psd-wahl);font-size:var(--psd-t-neben)}
+.pab-ort{padding-top:var(--psd-a4)}
+.pab-ort>h3{display:flex;justify-content:space-between;gap:var(--psd-a3);font-size:var(--psd-t-titel);padding-bottom:var(--psd-a1);border-bottom:1px solid var(--psd-rand)}
+.pab-ort>h3>span{color:var(--psd-stunde);font-variant-numeric:tabular-nums}
+.pab-liste>li+li{border-top:1px solid var(--psd-linie)}
+
+.pab-vorgang{display:grid;grid-template-columns:minmax(0,13rem) minmax(8rem,18rem) minmax(0,1fr) 5.5rem;gap:0 var(--psd-a5);align-items:center;width:100%;min-height:var(--psd-ziel);padding:var(--psd-a3) 0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.pab-vorgang[aria-current="true"]{background:var(--psd-wahlfl)}
+.pab-name{grid-row:1/3;font-weight:600;color:var(--psd-tinte);overflow-wrap:anywhere}
+.pab-vorgang>.pab-strecke{grid-column:2;grid-row:1/3}
+.pab-lage,.pab-grund{grid-column:3;overflow-wrap:anywhere}
+.pab-lage>b{font-weight:500;color:var(--psd-tinte)}
+.pab-grund{color:var(--psd-leise);font-size:var(--psd-t-neben)}
+[data-zustand="orange"]>.pab-grund{color:var(--psd-spaet)}
+[data-zustand="rot"]>.pab-grund{color:var(--psd-blockiert)}
+.pab-std{grid-column:4;grid-row:1/3;text-align:end;color:var(--psd-stunde);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* la ligne et son point : --ort et --halt vont de 0 à 1 */
+.pab-strecke{position:relative;display:block;height:1.25rem;container-type:inline-size}
+.pab-gleis{position:absolute;inset:.5625rem .625rem auto;height:.125rem;background:var(--psd-rand)}
+.pab-gleis>i{position:absolute;inset:0;background:var(--psd-tinte);transform-origin:0 50%;transform:scaleX(var(--ort));transition:transform 480ms var(--psd-kurve)}
+.pab-halt{position:absolute;top:.375rem;left:calc(.375rem + var(--halt)*(100% - 1.25rem));width:.5rem;height:.5rem;border-radius:50%;background:var(--psd-grund);border:1px solid var(--psd-rand)}
+.pab-halt[data-stand="fertig"]{background:var(--psd-tinte);border-color:var(--psd-tinte)}
+.pab-halt[data-stand="ausgelassen"]{border-color:var(--psd-spaet)}
+.pab-punkt{position:absolute;top:0;left:0;display:grid;place-items:center;width:1.25rem;height:1.25rem;border-radius:50%;background:var(--psd-grund);transform:translateX(calc(var(--ort)*(100cqi - 1.25rem)));transition:transform 480ms var(--psd-kurve)}
+.pab-strecke[data-neu] .pab-punkt{animation:pab-da 320ms var(--psd-kurve)}
+
+.pab-motive>li{padding:var(--psd-a2) 0;border-top:1px solid var(--psd-linie)}
+.pab-motive>li>b{display:block;color:var(--psd-tinte)}
+.pab-fiche{display:grid;gap:var(--psd-a3)}
+.pab-fiche>h3{font-size:var(--psd-t-blatt)}
+
+.pab-plan-innen{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:var(--psd-a5);padding-top:var(--psd-a4)}
+.pab-plan nav{max-height:80vh;overflow-y:auto;overscroll-behavior:contain;align-self:start}
+.pab-andere>summary{display:flex;align-items:center;min-height:var(--psd-ziel);color:var(--psd-wahl);cursor:pointer}
+.pab-plan nav h4{margin-top:var(--psd-a4);font-size:var(--psd-t-neben);color:var(--psd-leise);font-weight:500}
+.pab-plan nav>div:first-child h4{margin-top:0}
+.pab-wahl{display:flex;justify-content:space-between;gap:var(--psd-a2);align-items:center;width:100%;min-height:var(--psd-ziel);padding:var(--psd-a1) var(--psd-a2);border:0;border-radius:var(--psd-r-klein);background:none;color:var(--psd-text);font:inherit;text-align:start;cursor:pointer;overflow-wrap:anywhere}
+.pab-wahl[aria-pressed="true"]{background:var(--psd-wahlfl);color:var(--psd-tinte)}
+.pab-zahl{display:inline-flex;align-items:center;gap:var(--psd-a1);font-variant-numeric:tabular-nums}
+.pab-plan-blatt>h3{font-size:var(--psd-t-blatt)}
+.pab-fahrplan{position:relative;display:grid;grid-template-columns:minmax(6rem,11rem) repeat(var(--spalten),minmax(2.75rem,1fr));margin-top:var(--psd-a4);overflow-x:auto}
+.pab-funktion{grid-column:1/-1;display:flex;align-items:center;min-height:3.5rem;font-size:var(--psd-t-neben);border-bottom:1px solid var(--psd-linie)}
+.pab-funktion>span{max-width:10rem}
+.pab-linie{position:absolute;inset:0;grid-column:2/-1;grid-row:1/span var(--zeilen,1);width:100%;height:100%;pointer-events:none}
+.pab-linie polyline{fill:none;stroke:var(--psd-rand);stroke-width:2;vector-effect:non-scaling-stroke}
+.pab-station{position:relative;z-index:1;display:grid;place-items:center;min-height:3.5rem}
+.pab-zuege{position:absolute;inset-inline-start:calc(50% + .375rem);top:calc(50% - 2.5rem);display:flex}
+.pab-station>b{display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--psd-grund);border:1px solid var(--psd-text);color:var(--psd-tinte);font-size:var(--psd-t-neben);font-variant-numeric:tabular-nums}
+.pab-zug{display:grid;place-items:center;width:var(--psd-ziel);height:var(--psd-ziel);margin-inline-end:-1.5rem;padding:0;border:0;background:none;cursor:pointer}
+.pab-schritte{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:0 var(--psd-a5);margin-top:var(--psd-a5)!important}
+.pab-schritte>li{padding:var(--psd-a4) 0;border-top:1px solid var(--psd-linie)}
+.pab-schritte h4{margin-bottom:var(--psd-a2)!important;font-size:var(--psd-t-text)}
+.pab-schritte .psd-werte{grid-template-columns:7rem minmax(0,1fr);gap:var(--psd-a1) var(--psd-a3);font-size:var(--psd-t-neben)}
+.pab-schutz{display:flex;flex-wrap:wrap;gap:var(--psd-a1);margin-top:var(--psd-a2)!important}
+.pab-verbindungen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--psd-a5);padding-top:var(--psd-a4);border-top:1px solid var(--psd-rand)}
+.pab-verbindungen li{display:flex;flex-wrap:wrap;gap:0 var(--psd-a2);align-items:center;padding:var(--psd-a1) 0}
+:is(.pab-verbindungen,.pab-ketten) small{color:var(--psd-leise);font-size:var(--psd-t-neben);font-weight:400}
+.pab-verweis{min-height:var(--psd-ziel);padding:0;border:0;background:none;color:var(--psd-wahl);font:inherit;text-align:start;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.pab-ketten>li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:var(--psd-a2) var(--psd-a5);padding:var(--psd-a4) 0;border-bottom:1px solid var(--psd-linie)}
+.pab-ketten ol{display:flex;flex-wrap:wrap;gap:var(--psd-a2) 0}
+.pab-ketten ol>li{position:relative;max-width:17rem;padding-inline-end:2rem}
+.pab-ketten ol>li:not(:last-child)::after{content:"";position:absolute;inset-inline-end:.5rem;top:.65em;width:1rem;height:1px;background:var(--psd-rand)}
+.pab-ketten ol b{font-weight:500;color:var(--psd-tinte)}
+.pab-ketten ol small{display:block}
+.pab-ketten ol .psd-zeichen{margin-inline-end:var(--psd-a1)}
+
+:is(.pab-kopf-zeile>button,.pab-vorgang,.pab-wahl,.pab-zug,.pab-verweis):focus-visible{outline:.125rem solid var(--psd-wahl);outline-offset:-.125rem}
+@media (hover:hover){:is(.pab-kopf-zeile>button,.pab-wahl):hover{background:var(--psd-hoch)}.pab-vorgang:hover .pab-name{text-decoration:underline;text-underline-offset:.2em}}
+>*+*{margin-top:var(--psd-a5)}
+.pab-zurueck{margin-top:0}
+.pab-mehr>summary{display:flex;align-items:center;min-height:var(--psd-ziel);color:var(--psd-wahl);cursor:pointer}
+@container pab (max-width:44rem){
+.pab-kopf-zeile{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pab-kopf-zeile>button{padding:var(--psd-a2) var(--psd-a3)}
+.pab-kopf-zeile>button:nth-child(odd){border-inline-start:0}
+.pab-kopf-zeile>button:nth-child(n+3){border-top:1px solid var(--psd-linie)}
+.pab-vorgang{grid-template-columns:minmax(0,1fr) auto;gap:var(--psd-a1) var(--psd-a3)}
+.pab-vorgang>.pab-name{grid-area:1/1}.pab-vorgang>.pab-std{grid-area:1/2}
+.pab-vorgang>:is(.pab-strecke,.pab-lage,.pab-grund){grid-column:1/-1;grid-row:auto}
+.pab-plan-innen,.pab-ketten>li{grid-template-columns:minmax(0,1fr)}
+.pab-plan nav{max-height:60vh;border-bottom:1px solid var(--psd-rand)}
+.pab-funktion>span{max-width:5.5rem}
+.pab-fahrplan{grid-template-columns:6rem repeat(var(--spalten),minmax(2.25rem,1fr))}
+.pab-ketten ol{flex-direction:column}.pab-ketten ol>li:not(:last-child)::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){.pab-gleis>i,.pab-punkt{transition:none}.pab-strecke[data-neu] .pab-punkt{animation:none}}
+}
