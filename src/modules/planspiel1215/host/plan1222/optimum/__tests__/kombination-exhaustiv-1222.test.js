@@ -178,7 +178,6 @@ const einer = (samen, bauen = szene, G = null) => {
     for (const z of s.w.personal.zuteilungen) if (!s.krank.includes(z.ressourceId) && !los.some((l) => l.id === z.ressourceId && l.e.engagementId === z.engagementId)) expect(nach.some((y) => y.ressourceId === z.ressourceId && y.engagementId === z.engagementId && y.rolle === z.rolle), `Szene ${samen}`).toBe(true);
   }
   return { los: los.length, optionen: r.optionen.length, moeglich: soll.length, verloren: r.optionen[0] ? r.optionen[0].kosten.verloren : null, erste: r.optionen[0] ? JSON.stringify(r.optionen[0].wahl.map((x) => [x.engagementId, x.besetzung.map((b) => b.personId)])) : "" };
-
 };
 
 describe("le moteur = la recherche exhaustive", () => {
