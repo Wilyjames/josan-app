@@ -67,7 +67,7 @@ function antragObjekt(k, a) {
   const bed = tausch ? tauschBedingungen(a) : [];
   const gesperrt = bed.some((b) => b.zustand === "blockiert");
   const baustelle = txt(p.baustelle) || txt(ref.baustelle);
-  const offeneBed = bed.filter((b) => b.zustand === "offen").map((b) => b.name);
+  const offeneBed = bed.filter((b) => b.zustand === "blockiert" || b.zustand === "offen").map((b) => b.name);
   return objekt({
     id: `antrag:${txt(a.id)}`, art: "antrag", name: [typWort(a.typ), wer].filter(Boolean).join(" – "), stufe,
     zustand: fertig ? "ok" : vorbei || gesperrt ? "blockiert" : "offen",

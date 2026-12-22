@@ -123,10 +123,15 @@ describe("INTÉRIEURS 1218 · de vrais lecteurs", () => {
     expect(Array.isArray(r.modell.objekte)).toBe(true);
   });
   it("⑥ l'intérieur d'un profil : le sien s'ouvre, les sources absentes disent « nicht gelesen »", async () => {
-    const r = await innenLesen("prof.chefin", { profil: "chefin", heute: "2026-12-18", an: alleAn, q: {} });
+    // la vue d'hier (planspiel:innen_modell_1222 AUS), puis le bâtiment dessiné qui la garde (AN) : aucune paie dans les deux
+    const ohne1222 = (k) => k !== "planspiel:innen_modell_1222";
+    const r = await innenLesen("prof.chefin", { profil: "chefin", heute: "2026-12-18", an: ohne1222, q: {} });
     expect(["innen", "verweigert"]).toContain(r.art);
     expect(r.domaene).toBe("profil");
     expect(JSON.stringify(r.modell)).not.toMatch(/"(stundenlohn|iban|lohnart)"/);
+    const n = await innenLesen("prof.chefin", { profil: "chefin", heute: "2026-12-18", an: alleAn, q: {} });
+    expect([n.domaene, n.modell.gestern1222]).toEqual(["modell1222", "profil"]); expect(n.modell).toMatchObject(r.modell);
+    expect(JSON.stringify(n.modell)).not.toMatch(/"(stundenlohn|iban|lohnart)"/);
   });
   it("⑥ un élément de paie : « kein Inneres », sans lecteur", async () => {
     const [id, e] = Object.entries(E).find(([, x]) => /Lohn/.test(x.keinInneres || ""));

@@ -5,6 +5,7 @@ import { innenLesen } from "../innen.js";
 import { innenW3Modell1222, W3_MODELLE } from "../innenW3Modell1222.js";
 import { ansichtenVon, SCHREIB_BEREICHE } from "../../../../lib/roles.js";
 import { W3_BEREICHE } from "../innenW3Lesen1222.js";
+import { vertragFehler } from "../../lesen/innen/modell1222/_vertrag.js";
 import { vertrag, von, bed, gesten } from "../../lesen/innen/modell1222/domaenen/__tests__/_w3Pruefen.js";
 import { modell as antraege } from "../../lesen/innen/modell1222/domaenen/antraege.js";
 import { modell as finanzen } from "../../lesen/innen/modell1222/domaenen/finanzen.js";
@@ -57,15 +58,24 @@ describe("l'accroche dans l'hôte (innenLesen)", () => {
     const r = await innen({ domaene: "antraege" }, BASIS);
     expect(r.art).toBe("innen"); expect("modell1222" in r.modell).toBe(false);
   });
-  it("AN : la sortie d'hier reste, plus `modell1222` ; lieu d'une autre fenêtre ou refus : rien", async () => {
-    const aus = await innen({ domaene: "antraege" }, BASIS), r = await innen({ domaene: "antraege" }, (k) => BASIS(k) || AN(k)), { modell1222, ...hier } = r.modell;
+  it("AN : la sortie d'hier reste entière, plus le bâtiment dans la forme du dessin ; lieu d'une autre fenêtre ou refus : rien", async () => {
+    const aus = await innen({ domaene: "antraege" }, BASIS), r = await innen({ domaene: "antraege" }, (k) => BASIS(k) || AN(k)), { modell1222, ort1222, gestern1222, ...hier } = r.modell;
     expect(hier).toEqual(aus.modell);
-    vertrag(modell1222);
-    expect(modell1222.inhalte.length).toBeGreaterThan(0);
+    expect([r.domaene, gestern1222, ort1222.titel, ort1222.schluessel, ort1222.nach]).toEqual(["modell1222", "antraege", "Anträge", "antraege", { titel: "Wochenplan", ziel: "innen:wochenplan" }]);
+    expect(vertragFehler(modell1222)).toEqual([]); expect(modell1222.inhalte.length).toBeGreaterThan(0); expect(modell1222.kw).toBe("2026-W52");
     const alt = { objekte: [] }, L = leser(), o = { rechte: ansichtenVon("chefin"), profil: "chefin", heute: "2026-12-22", kw: "2026-W52", an: AN, leser: L };
     expect(await innenW3Modell1222({ domaene: "fuhrpark" }, alt, quellen, o)).toBe(alt);
     const v = { verweigert: true }; expect(await innenW3Modell1222({ domaene: "qm" }, v, quellen, o)).toBe(v);
-    for (const ort of Object.keys(W3_MODELLE)) { const [domaene, ziel] = ort.split("/"); vertrag((await innenW3Modell1222({ domaene, ziel }, alt, quellen, o)).modell1222); }
+    for (const ort of Object.keys(W3_MODELLE)) {
+      const [domaene, ziel] = ort.split("/"), x = await innenW3Modell1222({ domaene, ziel }, alt, quellen, o), m = x.modell1222;
+      expect(vertragFehler(m), ort).toEqual([]); expect(x.ort1222.titel, ort).toBeTruthy(); expect(x.ort1222.nach.ziel, ort).toMatch(/^(innen|profil):[a-z]+$/);
+      for (const s of m.achse.stufen) expect(s.moebel, `${ort} ${s.id}`).toBeTruthy();
+      for (const b of m.objekte.filter((y) => y.zustand === "blockiert")) expect(b.punkte[0].ursache, `${ort} ${b.id}`).toMatch(/Steht vor: (Tür|Ausgang) zu/);
+    }
+  });
+  it("rien de lisible : l'intérieur d'hier, jamais un bâtiment vide", async () => {
+    const alt = { objekte: [] }, tot = () => Promise.reject(new Error("weg")), kaputt = Object.fromEntries(Object.keys(leser()).map((k) => [k, tot]));
+    expect(await innenW3Modell1222({ domaene: "finanzen" }, alt, { mitarbeiter: [] }, { rechte: ansichtenVon("chefin"), profil: "chefin", heute: "2026-12-22", kw: "2026-W52", an: AN, leser: kaputt })).toBe(alt);
   });
 });
 
