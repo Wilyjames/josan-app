@@ -14,10 +14,11 @@ Auteurs des lots : K5, K11, K12. K10 ne juge aucun de ses lots. Même forme que 
 | B. Le lit est donné à une autre personne | suite de A : « Trotzdem zustimmen ». Hanno reçoit Bett 4 du 24.12. au 05.01. Puis « Ja » | changement montré avant l'écriture | **pas bon** : la carte écrit tout de suite, le serveur refuse (« Bett „bett 4“ ist … schon belegt »). « Offene Schritte neu prüfen » répond encore **« bereit »**, sans parler de Hanno | pas de double occupation |
 | C. La maison se remplit | « Vertrag für Pension Probe … » › « Person einziehen lassen » › Gesa, 28.12. au 05.01. Carte « Belegt: 0 von 2 ». Deux personnes prennent les deux lits. Puis « Ja » | changement montré, recalculé, nouvel accord | **bon** : « Belegt: 0 → 2 », « überbelegt », nouveau Ja demandé ; « Andere Lösung suchen » propose deux autres maisons, le choix refait la carte | rien d'écrit avant l'accord |
 | D. Rien n'a changé | « Wenn? » › Gesa, Linus, Falk absents › « Übernehmen » | aucun changement annoncé | **pas bon** : 9 étapes « Person einplanen » demandent un nouveau Ja, « Gesa Platzhalter → leer ». Le plan en base porte toujours Gesa | plan inchangé |
+| D rejoué @a4053eda10 (base 3dc37a0518c + deux réunions) | mêmes clics | aucun changement annoncé | **bon** : « 15 von 15 Schritten werden jetzt wirklich gemacht », plus aucun « leer », un seul bloc de résultat | non cliqué sur « Ja » |
 
 - Causes lues dans le code : B, `belegungAendern.lesen/pruefen` (`handgriffe/wege.js:77-113`) ne lit pas les autres séjours du lit. D, `wennEinsHand1222.js:89` envoie `basis.abwesender`, le geste « besetzen » lit `person` (`ausWenn.js:49` le fait bien).
 - **Non joué** : droits retirés pendant la carte, 390.
-- **Verdict : pas encore** (A et C vus, B et D en défaut).
+- **Verdict : pas encore** (A, C et D bons ; B en défaut).
 
 ## AU-8.5 · Double clic, coupure, étape 2 en échec, reprise du reste
 
