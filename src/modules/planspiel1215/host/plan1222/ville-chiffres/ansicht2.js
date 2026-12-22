@@ -24,14 +24,15 @@ export function vergleichInnen(V, liste, mess, offen) {
   else T.push(satz([r.nurA ? `Nur in „${V.a.name}“: ${std(r.nurA)}` : null, r.nurB ? `Nur in „${V.b.name}“: ${std(r.nurB)}` : null].filter(Boolean).join(". ") + "."),
     r.gruende.map((x) => klapp(`vg.r.${x.key}`, x.text.charAt(0).toUpperCase() + x.text.slice(1), `<em>${esc(std(x.minuten))}</em>`, schichtListe(x.schichten, (s) => schichtZeile(s, "", `<em>${esc(std(s.stunden * 60))}</em>`)), offen)).join(""));
   if (r.rundung) T.push(hinweis(`Rundung: ${std(r.rundung * 60)}. Nichts wird passend gemacht.`));
-  T.push(h4("Wie viel davon ist überhaupt messbar?"), satz(mess.zustand === "nicht_gemessen" ? "Nicht gelesen: Durchführung oder Nachweise fehlen." : mess.text), hinweis("Freigegeben und Bilanz werden nicht je Schicht gelesen. Darum stehen sie hier nicht zur Wahl."));
+  T.push(h4("Wie viel davon ist überhaupt messbar?"), satz(mess.teil || (mess.zustand === "nicht_gemessen" ? "Durchführung nicht gelesen." : mess.text)), hinweis("Freigegeben und Bilanz werden nicht je Schicht gelesen. Darum stehen sie hier nicht zur Wahl."));
   return T.join("");
 }
 
 // ---------- 6.4 ----------
 export function tafelInnen(Z) {
-  return `<div class="pl-liste">${Z.map((z) => zeile(z.name, [z.warum || (z.key === "verlust" ? z.satz : `${z.zaehler} von ${z.nenner}`), z.basis || null, z.umfang, z.faellig ? `davon schon fällig: ${z.faellig}` : null, z.nichtFaellig || null, z.ohneDatum ? `${std(z.ohneDatum)} ohne lesbares Datum, nicht mitgezählt` : null, z.quelleUnbekannt && z.quelleUnbekannt !== "0 Std." ? `${z.quelleUnbekannt} mit nicht gelesener Bedingung` : null, z.definition, z.grenze].filter(Boolean).map((x) => String(x).replace(/\.$/, "")).join(". ") + ".",
-    z.warum ? marke("ruhig", "nicht gelesen") : `<em>${esc(z.key === "verlust" ? z.zaehler : z.quote)}</em>`)).join("")}</div>`;
+  const text = (z) => [z.warum ? z.warum.replace(/\.$/, "") : z.key === "verlust" ? z.satz.replace(/· 1 Fälle offen/, "· 1 Fall offen") : `${z.zaehler} von ${z.nenner}`, z.warum ? null : z.basis === "Basis Plan" ? "nur aus dem Plan, keine eigene Bestellung gelesen" : z.basis, z.warum ? null : z.umfang,
+    z.faellig ? `davon schon fällig: ${z.faellig}` : null, z.nichtFaellig || null, z.ohneDatum ? `${std(z.ohneDatum)} ohne lesbares Datum, nicht mitgezählt` : null, z.teilteams && z.teilteams !== "0 Std." ? `${z.teilteams} ohne Person` : null, z.quelleUnbekannt && z.quelleUnbekannt !== "0 Std." ? `${z.quelleUnbekannt} mit nicht gelesener Bedingung` : null].filter(Boolean).join(" · ");
+  return `<div class="pl-liste">${Z.map((z) => `<div class="pl-z"><span class="pl-bau-n"><b>${esc(z.name)}</b><small>${esc(text(z))}</small><small class="vc-heisst">${esc(z.heisst)}</small></span>${z.warum ? marke("ruhig", "nicht gelesen") : `<em>${esc(z.key === "verlust" ? z.zaehler : z.quote)}</em>`}</div>`).join("")}</div>`;
 }
 
 // ---------- 5.2 et 5.3 ----------
@@ -64,7 +65,7 @@ export function warumDingInnen(W) {
     + `<div class="pl-liste">${W.fahrten.map((x) => zeile(x.ding.name, [x.vorbei ? "vorbei" : "vor uns", x.minuten == null ? "Stunden nicht gelesen" : std(x.minuten)].join(" · "), x.konflikt ? marke("rot", "doppelt belegt") : "", x.einsatz ? `data-vc-schicht="${esc(x.einsatz)}"` : "")).join("")}</div>`;
 }
 export const warumWeg = (laeuft = false) => zurueck + satz(laeuft ? "Wird noch gelesen." : "Das steht nicht mehr im gelesenen Plan.");
-export const STIL2 = `.vc .vc-wahl{display:flex;flex-wrap:wrap;gap:.5rem;padding:.25rem 0 .5rem}.vc .vc-wahl button,.vc .vc-zur{min-height:2.75rem;padding:.25rem .875rem;border:1px solid var(--linie);border-radius:1.375rem;background:transparent;color:inherit;font:inherit;font-size:.875rem;cursor:pointer}
+export const STIL2 = `.vc .pl-bau-n small.vc-heisst{margin-top:.125rem;font-style:italic}.vc .vc-wahl{display:flex;flex-wrap:wrap;gap:.5rem;padding:.25rem 0 .5rem}.vc .vc-wahl button,.vc .vc-zur{min-height:2.75rem;padding:.25rem .875rem;border:1px solid var(--linie);border-radius:1.375rem;background:transparent;color:inherit;font:inherit;font-size:.875rem;cursor:pointer}
 .vc .vc-wahl button[aria-pressed="true"]{border-color:var(--akzent);font-weight:650;box-shadow:inset 0 0 0 1px var(--akzent)}.vc .vc-wahl button:disabled{opacity:.45;cursor:default}.vc .vc-zur{margin:.5rem 0}
 .vc .vc-baum{list-style:none;margin:0;padding:0 0 0 1.25rem}.vc .vc-kn{position:relative;padding:0 0 .25rem}.vc .vc-kn::before{content:"";position:absolute;left:-1.25rem;top:0;bottom:0;border-left:.125rem solid var(--linie)}.vc .vc-kn:last-child::before{bottom:auto;height:1.375rem}
 .vc .vc-kn::after{content:"";position:absolute;left:-1.5rem;top:1.0625rem;width:.625rem;height:.625rem;border-radius:50%;background:var(--tx-muted)}.vc .vc-kn.gut::after{background:var(--st-ok)}.vc .vc-kn.rot::after{background:var(--st-gefahr)}.vc .vc-kn.warten::after{background:var(--st-warn)}

@@ -47,8 +47,9 @@ export function warumSchicht(M, graph, id) {
     ...BEDINGUNGEN.map((b) => {
       const w = s.bedingungen[b.key], x = d && d.roh.bedingungen ? d.roh.bedingungen[b.key] : null, dinge = d && BED_DING[b.key] ? nachbarnVon(graph, d.id, BED_DING[b.key]).map((i) => graph.dinge.get(i)).map((y) => ({ id: y.id, name: y.name, zustand: y.zustand })) : [];
       const zustand = w === "blockiert" ? "rot" : x && x.zustand !== "unbekannt" ? x.zustand : w === "frei" ? "ok" : "unbekannt";
+      const ausPruefung = w !== "blockiert" && !!x && x.zustand !== "unbekannt" && x.text !== "kein offener Fall";   // jugé contre les véhicules, lits et pièces réels, pas par la file des cas
       const text = w === "blockiert" ? FEHLT[b.key] : x && x.zustand !== "unbekannt" && x.text ? x.text : zustand === "ok" ? "kein offener Fall" : "nicht gelesen";
-      return n(b.key, b.label, text, zustand, Q.faelle, { art: "bedingung", id: b.key }, "bedingung", { um: um(Q.faelle), dinge, ...(b.key === "unterkunft" && z ? { segment: { von: z.beginn, bis: null } } : {}) });
+      return n(b.key, b.label, text, zustand, ausPruefung ? "Prüfung der Woche" : Q.faelle, { art: "bedingung", id: b.key }, "bedingung", { um: ausPruefung ? minuteVon(graph.welt.gelesenAm) : um(Q.faelle), dinge, ...(b.key === "unterkunft" && z ? { segment: { von: z.beginn, bis: null } } : {}) });
     }),
   ];
   // Les alternatives réelles : ceux que le moteur du personnel juge possibles pour les postes de cette Schicht. Comptés, jamais nommés.

@@ -12,6 +12,7 @@ import { BEDINGUNGEN, minuten } from "../stunde/_vertrag.js";
 import { schichtZeit, minuteVon } from "./zeit.js";
 import { schichtFrist } from "./frist.js";
 
+const de = (x) => x.toLocaleString("de-DE", { maximumFractionDigits: 1 });
 const KOMMT = "kommt noch";
 const mitZeit = (stand) => stand.schichten.map((s) => ({ s, z: schichtZeit(s) })).filter((x) => x.z);
 const tagEnde = (iso) => berlinMinuten(plusTage(iso, 1), "00:00");
@@ -26,7 +27,7 @@ export function indikatoren(stand) {
   return [
     ...stand.glieder.filter((g) => g.nr >= 2 && g.nr <= 5).map((g) => eins(`g${g.nr}`, g.label, gez, wo, (s) => s.stufen[g.nr] === "ja", { ausgeschlossen: [KOMMT], fehlt: g.messung.ist == null ? g.messung.nichtGelesen || "die Quelle" : null })),
     eins("vor", "Bestätigt, kommende Tage", komm, { von: vonKomm, bis: bisAlle }, (s) => s.stufen[3] === "ja", { fehlt: komm.length ? null : "keine kommende Schicht in dieser Woche" }),
-    ...stand.bedingungen.filter((b) => b.key !== "system").map((b) => eins(`bed.${b.key}`, `${b.label}: frei`, alle, ganz, (s) => s.bedingungen[b.key] === "frei", { fehlt: b.messung.ist == null ? b.messung.nichtGelesen || "die Quelle" : null })),
+    ...stand.bedingungen.filter((b) => b.key !== "system").map((b) => eins(`bed.${b.key}`, `${b.label}: kein offener Fall`, alle, ganz, (s) => s.bedingungen[b.key] === "frei", { fehlt: b.messung.ist == null ? b.messung.nichtGelesen || "die Quelle" : null })),
   ].map((x) => ({ ...x, summe: x.schichten.reduce((n, s) => n + minuten(s.stunden), 0), drin: x.schichten.filter((s) => s.zaehlt).reduce((n, s) => n + minuten(s.stunden), 0) }));
 }
 
@@ -49,7 +50,8 @@ export function vergleichen(stand, keyA, keyB) {
 export function messbarkeit(stand) {
   const gez = stand.schichten.filter((s) => s.gezaehlt), std = (l) => Math.round(l.reduce((n, s) => n + minuten(s.stunden), 0) / 6) / 10, lesbar = (nr) => stand.glieder[nr - 1].messung.ist != null;
   const plan = gez.filter((s) => s.besetzt && s.stufen[2] !== "nein"), mess = plan.filter((s) => s.stufen[4] === "ja" || s.stufen[4] === "nein");
-  return messbarkeitSatz({ planStunden: std(plan), messbarStunden: lesbar(4) ? std(mess) : null, belegtStunden: lesbar(5) ? std(mess.filter((s) => s.stufen[5] === "ja")) : null });
+  const teil = lesbar(4) && !lesbar(5) ? `Eine Durchführung liegt für ${de(std(mess))} von ${de(std(plan))} Std. vor. Nachweise dazu sind nicht gelesen, darum gibt es keinen Anteil.` : null;
+  return { ...messbarkeitSatz({ planStunden: std(plan), messbarStunden: lesbar(4) ? std(mess) : null, belegtStunden: lesbar(5) ? std(mess.filter((s) => s.stufen[5] === "ja")) : null }), teil };
 }
 
 const ALLE_BED = BEDINGUNGEN.filter((b) => b.key !== "system").map((b) => b.key);
@@ -58,6 +60,13 @@ export const WARUM_LEER = Object.freeze({
   nachweis: "Wann ein Nachweis angenommen wurde, ist nicht gelesen.",
   reserve: "Der Stand der Stunde nennt keine freien Personen je Funktion und Zone.",
   kosten: "Mehrkosten entstehen erst beim Vergleich von zwei Varianten.",
+});
+/** Ce que chaque ligne veut dire, et sa limite (6.4), en mots simples. */
+export const HEISST = Object.freeze({
+  bedarf: "Stunden mit einer passenden Person, geteilt durch die bestellten Stunden.", bestaetigung: "Bestätigte Stunden, geteilt durch alle geplanten Stunden der Woche.",
+  bereitschaft: "Stunden, bei denen jede Bedingung geprüft ist, geteilt durch alle kommenden Stunden.", nachweis: "Stunden mit rechtzeitigem Nachweis, geteilt durch die Stunden, deren Nachweis schon fällig ist.",
+  verlust: "Nur Stunden, die sicher ausgefallen sind. Eine fehlende Meldung ist noch kein Verlust.", reserve: "Freie Personen, die jetzt einspringen dürfen. Jede Person zählt nur einmal.",
+  dokumente: "Schichten mit einer klaren Antwort, geteilt durch alle Schichten.", kosten: "Was eine Lösung mehr kostet als die andere.",
 });
 /** Les huit indicateurs (6.4) sur l'état commun. `lnVon(s)` → { st, am } | null : l'état du LN et la date de son dernier changement. */
 export function tafel(stand, jetzt, { lnVon = null } = {}) {
@@ -76,7 +85,7 @@ export function tafel(stand, jetzt, { lnVon = null } = {}) {
   }, jetzt);
   const umfang = { bedarf: stand.fenster.text, bestaetigung: "ganze Woche", bereitschaft: "kommende Schichten", nachweis: stand.fenster.text, verlust: stand.fenster.text, dokumente: `Durchführung, ${stand.fenster.text}` };
   const ohne = Math.round(ohneDatum.reduce((n, x) => n + minuten(x.s.stunden), 0));
-  return t.zeilen.map((z) => ({ ...z, umfang: umfang[z.key] || null, warum: z.zustand === "nicht_gelesen" ? WARUM_LEER[z.key] || "Die Quelle ist nicht gelesen." : null, ohneDatum: z.key === "nachweis" ? ohne : 0 }));
+  return t.zeilen.map((z) => ({ ...z, umfang: umfang[z.key] || null, heisst: HEISST[z.key], warum: z.zustand === "nicht_gelesen" ? WARUM_LEER[z.key] || "Die Quelle ist nicht gelesen." : null, ohneDatum: z.key === "nachweis" ? ohne : 0 }));
 }
 /** « 21.12.2026 bis 22.12.2026 » : les jours résolus à Berlin. */
 export const fensterTage = (f) => ({ von: berlinTeile(f.von).tag, bis: berlinTeile(Math.max(f.von, f.bis - 1)).tag });

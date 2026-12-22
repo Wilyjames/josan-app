@@ -14,9 +14,10 @@ describe("clé AUS", () => {
   it("rien n'est posé", () => { const a = neu(); const avant = Object.getOwnPropertyNames(a); expect(stundeAnlegen(a, { an: () => false, bauen })).toBe(a); expect(Object.getOwnPropertyNames(a)).toEqual(avant); expect(bauen).not.toHaveBeenCalled(); });
 });
 describe("clé AN", () => {
-  it("une réponse change sans relecture du plan (maladie rapprochée) : l'état est refait à la lecture suivante", () => {
-    let t = { a: 1 }; const a = neu(); app = a; stundeAnlegen(a, { an: AN, bauen, malen: () => {}, jetzt: () => new Date(uhr), lebt: () => true, tor: () => t });
+  it("une réponse change sans relecture du plan (maladie rapprochée) : l'état est refait à la lecture suivante, et la carte est repeinte une fois", async () => {
+    let t = { a: 1 }; const malen = vi.fn(), a = neu(); app = a; stundeAnlegen(a, { an: AN, bauen, malen, jetzt: () => new Date(uhr), lebt: () => true, tor: () => t });
     const s = a.stunde; expect(a.stunde).toBe(s); t = { a: 2 }; expect(a.stunde).not.toBe(s); expect(bauen).toHaveBeenCalledTimes(2);
+    await Promise.resolve(); expect(malen).toHaveBeenCalledTimes(1); expect(a.stunde).toBe(a.stunde); await Promise.resolve(); expect(malen).toHaveBeenCalledTimes(1);
   });
   it("un état par lecture ; la file pas lue vaut null, jamais []", () => {
     const a = an(neu()); const s = a.stunde;
