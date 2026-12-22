@@ -5,6 +5,7 @@
 //  ailleurs à la même heure n'est jamais « sofort »).
 // ============================================================
 import { GLIEDER, BEDINGUNGEN, ZUSTAND, ART, NG, txt, liste, zahl, cmp, did, artVon, minuten, std, datum, wochentag, zustandGueltig, schlechtester, anzahl } from "./_form.js";
+import { handPosten } from "./handObjekt.js";
 import { nachbarnVon, bedingungVon, personName, schichtMinuten } from "./graph.js";
 
 const schneidet = (a, b) => zahl(a.von) != null && zahl(a.bis) != null && zahl(b.von) != null && zahl(b.bis) != null && a.von < b.bis && b.von < a.bis;
@@ -15,7 +16,7 @@ export function belegtBei(graph, person, s) {
 }
 
 function ersatzFuer(graph, s, posten, k) {
-  const kopf = { nr: k, funktion: txt(posten.funktion) || "Funktion", offen: !posten.person, jetzt: posten.person ? personName(graph, posten.person) : null };
+  const kopf = { hand: handPosten(graph, did("schicht", s.id), posten), nr: k, funktion: txt(posten.funktion) || "Funktion", offen: !posten.person, jetzt: posten.person ? personName(graph, posten.person) : null };
   if (!Array.isArray(posten.kandidaten)) return { ...kopf, gelesen: false, sofort: [], klaeren: [], anderswo: 0, text: `Ersatz: ${NG}` };
   const schon = new Set(liste(s.posten).map((p) => p.person).filter(Boolean));
   const sofort = [], klaeren = []; let anderswo = 0;

@@ -8,6 +8,10 @@ import { bauTafel, namenAmHaus, lichtInDerStadt, konflikteInDerStadt, dingeAmOrt
 import { StadtWoche, StadtBaustelle, StadtOrt } from "../StadtAnsicht.jsx";
 import { dingeInDieStadt } from "../stadt.jsx";
 import { einWort, einWortFiche, zahlAmGlied, dingeAmOrt as amOrt } from "../stadtModell.js";
+import { schichtZoom } from "../schicht.js";
+import { handPosten, handObjekt, ersatzAktion } from "../handObjekt.js";
+import { handFuer } from "../../hand/gesten.js";
+import { pflichtVon } from "../../hand/_vertrag.js";
 
 const STADT = { wochen: [{ mit: [1, 2, 3].map((n) => ({ id: `bau.${n}`, name: `Musterbaustelle ${n}` })), ohne: [{ id: "bau.4", name: "Musterbaustelle  4" }] }] };
 const G = () => graphBauen(probeWelt()), T = bauTafel(STADT);
@@ -83,5 +87,21 @@ describe("le branchement", () => {
   it("relue, la ville n'est pas enveloppée deux fois ; pas encore démarrée : rien", () => {
     dingeInDieStadt({}, { fenster: F }); const b = F.PL.app.blatt; expect(dingeInDieStadt({ n: 2 }, { fenster: F })).toBe(true); expect(F.PL.app.blatt).toBe(b);
     expect(F.PL.karte.neuZeichnen()).toBe(7); expect(dingeInDieStadt({}, { fenster: {} })).toBe(false); expect(dingeInDieStadt({}, { fenster: null })).toBe(false);
+  });
+});
+
+describe("la main (hand/)", () => {
+  const welt = () => { const w = probeWelt(); w.schichten[1].einsaetze.forEach((e, i) => Object.assign(e, { person: ["m1", "m2"][i], zelle: { weekTag: "KW52-2026", block: 0, tag: 1, pi: i } })); return w; };
+  it("un poste tenu : sa case exacte ; un remplaçant touché : l'action complète, que la main sait lire", () => {
+    const g = graphBauen(welt()), e = schichtZoom(g, "schicht:s2").ersatz.find((x) => x.jetzt === "Person 1");
+    expect(e.hand).toMatchObject({ typ: "schicht", weekTag: "KW52-2026", block: 0, tag: 1, pi: 0, person: "Person 1", status: "bestaetigt" });
+    const a = ersatzAktion(e.hand, e.sofort[0]); expect(a).toMatchObject({ art: "plan.ersatz", werte: { abwesender: "Person 1", ersatz: "Person 5", ersatzMaId: "m5", pi: 0 } });
+    for (const f of pflichtVon(a.art)) expect(a.werte[f]).toBeDefined(); expect(handFuer(e.hand).map((x) => x.art)).toContain("plan.ersatz");
+  });
+  it("jamais un geste deviné : sans case, sans nom lisible, sans vrai id, sans projet", () => {
+    const g = graphBauen(probeWelt()); expect(handPosten(g, "schicht:s4", { person: null })).toBe(null); expect(handPosten(g, "schicht:s2", { person: "m1" })).toBe(null);
+    const w = welt(); w.personen.forEach((p) => { p.name = null; }); expect(handPosten(graphBauen(w), "schicht:s2", { person: "m1" })).toBe(null); expect(handObjekt(graphBauen(w), "person:m1")).toBe(null);
+    const o = probeWelt(); o.projekte[0].ohneProjekt = true; expect(handObjekt(graphBauen(o), "projekt:p1")).toBe(null); expect(ersatzAktion({ weekTag: "x" }, { person: "name:x", name: "x" })).toBe(null);
+    for (const id of ["person:m1", "fahrzeug:f1", "unterkunft:u1", "material:a1", "projekt:p2"]) expect(handFuer(handObjekt(g, id)).length).toBeGreaterThan(0);
   });
 });
