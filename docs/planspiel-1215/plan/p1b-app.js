@@ -159,8 +159,10 @@
     // CORRECTIF 19.12 (PLANSPIEL-2, capture du Chef en prod à 390) : chaque entrée est un bloc empilé (.pl-wenn-k : titre, phrase, lignes),
     // non plus l'en-tête en ligne du Spiel (.pl-sp-k : titre tronqué, phrase et pastilles côte à côte, défilement horizontal) ; la ligne
     // (.pl-wenn-z) met le changement SOUS son texte, pleine largeur : « vorher » barré → « nachher » en gras, retour à la ligne, jamais coupé
-    const T = (r.eintraege || []).map((e) => `<div class="pl-wenn-k"><b>${esc(e.titel || "")}</b>${e.satz ? `<p>${esc(e.satz)}</p>` : ""}${(e.zeilen || []).length ? `<div class="pl-liste">${e.zeilen.map((z) => `<div class="pl-z pl-wenn-z"><span>${esc(z.text || "")}</span>${z.vorher != null || z.nachher != null ? `<p class="pl-wenn-w" aria-label="vorher ${esc(txt(z.vorher))}, nachher ${esc(txt(z.nachher))}"><s>${esc(txt(z.vorher))}</s><i aria-hidden="true">→</i><b>${esc(txt(z.nachher))}</b></p>` : ""}</div>`).join("")}</div>` : ""}${e.grau ? `<p class="pl-schutz">${esc(e.grau === true ? "Bleibt grau." : e.grau)}</p>` : ""}</div>`);
-    return (T.length ? T.join("") : leer("Für dein Profil: nichts gelesen.")) + quelleZeile(r);
+    // WENN-EINS 22.12 (planspiel:wenn_eins_1222) : l'hôte pose wennSim.liste, clé AN seulement (sans les Hebel sans effet) ; AUS : la liste d'hier
+    const R = A.wennSim && A.wennSim.liste ? A.wennSim.liste(r) : r;
+    const T = (R.eintraege || []).map((e) => `<div class="pl-wenn-k"><b>${esc(e.titel || "")}</b>${e.satz ? `<p>${esc(e.satz)}</p>` : ""}${(e.zeilen || []).length ? `<div class="pl-liste">${e.zeilen.map((z) => `<div class="pl-z pl-wenn-z"><span>${esc(z.text || "")}</span>${z.vorher != null || z.nachher != null ? `<p class="pl-wenn-w" aria-label="vorher ${esc(txt(z.vorher))}, nachher ${esc(txt(z.nachher))}"><s>${esc(txt(z.vorher))}</s><i aria-hidden="true">→</i><b>${esc(txt(z.nachher))}</b></p>` : ""}</div>`).join("")}</div>` : ""}${e.grau ? `<p class="pl-schutz">${esc(e.grau === true ? "Bleibt grau." : e.grau)}</p>` : ""}</div>`);
+    return (T.length ? T.join("") : leer(R !== r && (r.eintraege || []).length ? "Zum Durchspielen: unten auf „Wenn?“ tippen." : "Für dein Profil: nichts gelesen.")) + quelleZeile(R);
   }
   /** La fiche dans l'app : [famille, titre, court, pille, contenu] ou null (pas de fiche lue → « nicht gelesen »). */
   function blatt(id, reiter) {
