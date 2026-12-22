@@ -13,7 +13,7 @@ import { aktionenVon } from "./wennEinsHand1222.js";
 const CSS = `
 .we.we .wh{display:grid;gap:.5rem;padding:.75rem;border:1px solid var(--akzent);border-radius:.875rem;background:var(--flaeche-hoch)}
 .we.we .wh b{font-size:.875rem}.we.we .wh .we-haupt{justify-self:stretch;text-align:center}
-.we.we .wh-hand{display:grid;gap:.5rem;scroll-margin-top:1rem;outline:none}.we.we .wh ul{display:grid;gap:.375rem;margin:0;padding-left:1.125rem;font-size:.8125rem;line-height:1.4;overflow-wrap:anywhere}
+.we.we .wh-hand{display:grid;gap:.5rem;scroll-margin-top:9rem;outline:none}.we.we .wh ul{display:grid;gap:.375rem;margin:0;padding-left:1.125rem;font-size:.8125rem;line-height:1.4;overflow-wrap:anywhere}
 `;
 const n1 = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 

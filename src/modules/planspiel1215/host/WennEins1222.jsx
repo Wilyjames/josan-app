@@ -173,7 +173,7 @@ function basisVon(merk, st, tag, profil, jetzt, leser, netto) {
 const merken = (merk, x) => { Object.assign(merk, x); };
 /** Ce que la simulation change, dit en une phrase (P9). */
 const unterschied = (r) => { const n = r.zeilen.length, d = r.nachher.minutenNichtMoeglich - r.vorher.minutenNichtMoeglich;
-  return !n ? "Unterschied zum echten Plan: keiner." : `Unterschied zum echten Plan, ohne Eingriff: ${schichten(n)} anders, ${d > 0 ? `${stundenText(d)} mehr nicht möglich` : d < 0 ? `${stundenText(-d)} weniger nicht möglich` : "gleich viele Stunden nicht möglich"}.`; };
+  return !n ? "Unterschied zum echten Plan: keiner." : `Unterschied zum echten Plan: ${schichten(n)} anders. ${d > 0 ? `Auch mit den besten eigenen Mitteln gehen ${stundenText(d).replace(/\.$/, "")}. verloren.` : d < 0 ? `${stundenText(-d).replace(/\.$/, "")}. mehr möglich.` : "Mit eigenen Mitteln muss keine Stunde verloren gehen."}`; };
 const minuteJetzt = () => Math.floor(Date.now() / 60000);
 const schluessel = (E) => E.map((e) => `${e.id}${e.tag && e.art === "person" ? `@${e.tag}${(e.wege || []).map((w) => `>${w.eid}>${w.rid}`).join("")}` : ""}`).join("§");
 
