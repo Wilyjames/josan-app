@@ -116,7 +116,7 @@ export function zwillingVorschauTuer(ctx = {}) {
     const b = week && Array.isArray(week.blocks) ? week.blocks[r.bi] : null;
     const kontext = simulationsKontext({
       block: r.bi, tag: r.tag, datum: r.iso || "", funktion: r.funktion,
-      baustelle: (b && (b.titles || [])[r.tag]) || "", ersatz: r.name,
+      baustelle: (b && (b.titles || [])[r.tag]) || "", ersatz: r.name, ...(r.maId ? { ersatzMaId: r.maId } : {}),   // fix:homonyme_1222 lit l'id
     }, week);
     const sim = ersatzSimulieren({
       weeks, sd: stammdaten, kontext,

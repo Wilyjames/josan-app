@@ -38,7 +38,7 @@ export function autonomieModell(lesung) {
   const zeilen = roh.filter((z) => obj(z) && txt(z.id)).map((z) => {
     const s = Number.isInteger(z.stufe) && z.stufe >= 1 && z.stufe <= 5 ? z.stufe : null, lohn = istLohn(z), v = verlaufVon(z.verlauf);
     const n = { m: z.m, d: z.d, stufe: s, grenze: ganz(z.grenze) };
-    return { id: z.id, titel: titelRein(z.e) || "Aktion ohne Namen", art: txt(z.art) || null, modul: txt(z.m) || null, ort: txt(z.b) || null, stufe: s, grenze: n.grenze, gesetzt: z.gesetzt === true, lohn, verlauf: lohn ? null : v, urteil: urteil(n, v) };
+    return { id: z.id, titel: titelRein(z.e) || "Aktion ohne Namen", art: txt(z.art) || null, modul: txt(z.m) || null, bereich: txt(z.d) || null, ort: txt(z.b) || null, stufe: s, grenze: n.grenze, gesetzt: z.gesetzt === true, lohn, verlauf: lohn ? null : v, urteil: urteil(n, v) };
   }).sort((a, b) => RANG[a.urteil.art] - RANG[b.urteil.art] || ((b.verlauf && b.verlauf.gesamt) || 0) - ((a.verlauf && a.verlauf.gesamt) || 0) || a.titel.localeCompare(b.titel, "de") || a.id.localeCompare(b.id));   // garde:null-ok tri seulement
   const jeStufe = [1, 2, 3, 4, 5].map((n) => ({ n, ...STUFEN_WORT[n], anzahl: zeilen.filter((z) => z.stufe === n).length }));
   const ohneStufe = zeilen.filter((z) => z.stufe == null).length;

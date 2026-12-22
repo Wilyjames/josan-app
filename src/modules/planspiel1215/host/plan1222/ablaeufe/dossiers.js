@@ -7,6 +7,7 @@
 //   wartet_mensch la Weitergabe, un Ja ou une correction manque       wartet_fakt    l'étape ne se ferme que sur un fait, pas encore là
 //  Rouge l'emporte sur orange ; un point peut avoir deux motifs (en retard ET attend un fait), le premier est le principal.
 // ============================================================
+import { heuteVon } from "./katalog700.js";
 import { MOTIV, MOTIV_TEXT, datumText, tageText, seitText, endeText } from "./worte.js";
 import { ALARM, LOHN_NIE_GESPIELT, rattachement } from "./rattachement.js";
 import { modellVon } from "./zuordnung.js";
@@ -42,6 +43,12 @@ export function dossierVergleich(schritte, heute, jetzt = -1) {
   return { uebersprungen, spaet };
 }
 
+/** Qui peut relayer (tagesbericht/ablaufRepository.js) : le porteur de l'étape faite, ou la Geschäftsführung. */
+function werGibtWeiter(vorher, traeger, umfeld) {
+  const t = traegerVon(vorher, traeger, umfeld), gf = "Geschäftsführung";
+  return !t.key || t.name.includes(gf) ? `Die ${gf}` : `${t.name} oder die ${gf}`;
+}
+
 function punkt(d, umfeld) {
   const { heute, traeger, stand, profil } = umfeld;
   const { schritte, i } = d;
@@ -58,7 +65,7 @@ function punkt(d, umfeld) {
   const lohn = LOHN_NIE_GESPIELT.includes(zu.ablauf) || funktion === "personal_lohn" || profile.includes("lohn") || !!(ms && ms.lohn);
 
   const rot = [], orange = [];
-  if (s.stand === "wartet") rot.push(motiv(MOTIV.mensch, i > 0 ? `Schritt ${schritte[i - 1].nr} ist fertig, aber noch nicht weitergegeben.` : "Der erste Schritt ist noch niemandem zugeteilt."));
+  if (s.stand === "wartet") rot.push(motiv(MOTIV.mensch, i > 0 ? `Schritt ${schritte[i - 1].nr} ist fertig. ${werGibtWeiter(schritte[i - 1], traeger, umfeld)} muss an ${tr.name} weitergeben.` : "Der erste Schritt ist noch niemandem zugeteilt."));
   else if (s.stand === "storniert") rot.push(motiv(MOTIV.mensch, "Der Schritt wurde storniert: jemand muss entscheiden, wie es weitergeht."));
   else if (s.stand === "zu_genehmigen") rot.push(motiv(MOTIV.mensch, "Das Ja für diesen Schritt fehlt."));
   else if (s.stand === "fehlgeschlagen") rot.push(motiv(MOTIV.mensch, "Der Schritt ist fehlgeschlagen und muss wiederholt werden."));
@@ -71,7 +78,7 @@ function punkt(d, umfeld) {
   }
   const motive = [...rot, ...orange];
   return {
-    id: d.id, name: d.name, ablauf: d.ablauf, kettenCode: d.kettenCode || null, modell: { ...zu, name: modell ? modell.name : null }, ort,
+    id: d.id, name: d.name, ablauf: d.ablauf, kettenCode: d.kettenCode || null, modell: { ...zu, name: modell ? modell.name : null }, heute: d.kettenCode ? null : heuteVon(d.ablauf, s), ort,
     schritt: { nr: s.nr, position: i + 1, von: schritte.length, titel: s.titel, funktion, profile, ende, stand: s.stand },
     traeger: { ...tr, text: traegerText(tr) }, frist, zustand: rot.length ? "rot" : orange.length ? "orange" : "gruen", motive,
     fertig: schritte.filter((x) => DURCH.has(x.stand)).length, seit: s.seit, alarm: ALARM.includes(zu.ablauf), lohn,

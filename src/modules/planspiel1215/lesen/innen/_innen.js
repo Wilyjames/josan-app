@@ -27,6 +27,20 @@ export const NICHT_GELESEN = "nicht gelesen";
  *  rend ce qu'il lit, sinon « nicht gelesen ». Lue dans quellen.karte (readFromKarte, passée par l'hôte à chaque lecteur). */
 export const GESTEN_NULL_SCHALTER = "fix:planspiel_gesten_null_1219";
 export const gestenNullAn = (q) => !!(q && typeof q === "object" && q.karte && typeof q.karte === "object" && q.karte[GESTEN_NULL_SCHALTER] === "an");
+/** C2-NICHT-GELESEN P10 (22.12.2026) : une ligne LUE dont le champ est vide n'est pas « nicht gelesen » mais « nicht eingetragen ».
+ *  Clé AUS, absente ou illisible : « nicht gelesen » partout, comme avant. AN : « nicht eingetragen » seulement si la ligne lue PORTE le
+ *  champ et qu'il est vide (null, "") ; champ absent de la ligne (peut-être retiré par un droit) ou valeur illisible → « nicht gelesen ». */
+export const NICHT_EINGETRAGEN_SCHALTER = "fix:planspiel_nicht_eingetragen_1222";
+export const NICHT_EINGETRAGEN = "nicht eingetragen";
+/** (quellen) → leer(wert, zeile, feld) : la valeur, sinon le mot juste. */
+export const leerWort = (q) => {
+  const an = !!(q && typeof q === "object" && q.karte && typeof q.karte === "object" && q.karte[NICHT_EINGETRAGEN_SCHALTER] === "an");
+  return (wert, zeile, feld) => {
+    if (wert !== null && wert !== undefined && wert !== "" && wert !== NICHT_GELESEN) return wert;
+    const da = an && !!zeile && typeof zeile === "object" && Object.prototype.hasOwnProperty.call(zeile, feld);
+    return da && (zeile[feld] == null || String(zeile[feld]).trim() === "") ? NICHT_EINGETRAGEN : NICHT_GELESEN;
+  };
+};
 // HOTFIX 20.12. (ordre n°68/71, relecture K-REVUE-7) : l'intérieur Ablauf montrait « Bildschirm : src/…jsx:231 » (chemin de code du
 // catalogue). Clé fix:planspiel_ablauf_ohne_pfad_1220 : AN = ni chemin, ni nom de fichier, ni numéro de ligne à l'écran ; la ligne
 // « Bildschirm » disparaît (aucun nom allemand d'écran n'existe dans le code : rien n'est inventé). Absente / illisible / ≠ "an" = AUS = d'avant.

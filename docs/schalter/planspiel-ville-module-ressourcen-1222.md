@@ -15,7 +15,8 @@ règles existaient dans l'app (`zwillingRegler/verhalten/`), pas dans la ville.
 
 ## Ce que fait la clé AN
 
-1. **Sur la carte**, l'étiquette du bâtiment reçoit une ligne : « 5 Fälle warten » (rouge ou jaune) ou « alles frei » (vert). Rien n'est
+1. **Sur la carte**, l'étiquette du bâtiment reçoit une ligne : « 5 Fälle warten » (rouge ou jaune) « alles frei » (vert) ou
+   « nicht alles geprüft » (une règle ou une source manque). Rien n'est
    écrit tant que rien n'est lu.
 2. **Dans le bâtiment**, sous l'intérieur d'hier, la section « Was Josan hier tut » : une rue dessinée par module — le module, ce que
    Josan a lu, ce qu'il a vérifié et quand, les cas arrêtés devant la barrière, la porte du module. Toucher un cas ouvre sa fiche seule
@@ -23,7 +24,9 @@ règles existaient dans l'app (`zwillingRegler/verhalten/`), pas dans la ville.
 
 La rue ne remplace pas l'intérieur du lieu ni un autre pied : elle se pose dessous.
 
-Modules : voir `plan1222/ville-module-ressourcen/module.js`. Chaque résultat vient de la règle de l'écran de l'app, avec ses propres
+Modules : Ressourcen (Fuhrpark, Fahrgemeinschaft, Material, Unterkunft), Verwaltung et Konformität (Stammdaten et Nachweise, Datencenter,
+Audit, Notation, Rechte et Konto, Verlauf), Kommunikation et Smart (Mitteilungen, Chat, Josan, Erfahrung, Diagnose) :
+`plan1222/ville-module-ressourcen/module.js`. La Personalakte, la paie et les textes des messages ne sont jamais lus ni montrés. Chaque résultat vient de la règle de l'écran de l'app, avec ses propres
 entrées ; rien n'est recompté. Une source tombée : « nicht gelesen », jamais 0. **Rien n'est écrit, aucun montant n'est lu pour l'affichage.**
 
 **Profil** : un module ne se lit et ne se montre qu'à qui a son écran (`lib/roles.js#ansichtenVon`) ; les noms suivent
@@ -40,4 +43,4 @@ entrées ; rien n'est recompté. Une source tombée : « nicht gelesen », jamai
 ## Bancs
 
 `src/modules/planspiel1215/host/plan1222/ville-module/__tests__/ville-module.test.jsx`,
-`src/modules/planspiel1215/host/plan1222/ville-module-ressourcen/__tests__/ressourcen.test.js` (UTC et Europe/Berlin).
+`src/modules/planspiel1215/host/plan1222/ville-module-ressourcen/__tests__/ressourcen.test.js` et `befunde.test.js` (UTC et Europe/Berlin).

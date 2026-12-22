@@ -18,7 +18,7 @@
 //  Montants rendus : Versicherungsbeitrag, Kfz-Kosten, somme des Fahrten. Jamais : coût de panne, Bußgeld, Abzug.
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht,
+  NICHT_GELESEN, leerWort, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
 } from "./_innen.js";
 import { mitKw, tagVon, standTag } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
@@ -76,6 +76,7 @@ function tuevZustand(tuevBis, heute) {
 function lesenInnenFuhrparkOhneKw(quellen = {}, { profil = null, heute = null, rechte = null, selbst = null } = {}) {
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
+  const leer = leerWort(q);
   const tag = isoTag(heute) || null;
   const U = istObj(q.uebersicht) && !istFehler(q.uebersicht) ? q.uebersicht : null;
   const nichtGelesen = [];
@@ -100,11 +101,11 @@ function lesenInnenFuhrparkOhneKw(quellen = {}, { profil = null, heute = null, r
     const id = `fahrzeug:${txt(f.id)}`, st = txt(f.status);
     const tz = tag ? tuevZustand(f.tuevBis, tag) : NICHT_GELESEN;
     objekte.push({ id, art: "fahrzeug", titel: txt(f.kennzeichen) || "Fahrzeug", zustand: st || NICHT_GELESEN,
-      zustandText: FZ_TEXT[st] || st || NICHT_GELESEN, stand: txt(f.updatedAt) || NICHT_GELESEN,
-      werte: { typ: txt(f.typ) || NICHT_GELESEN, tuevBis: isoTag(f.tuevBis) || NICHT_GELESEN, tuev: tz,
+      zustandText: FZ_TEXT[st] || st || leer("", f, "status"), stand: txt(f.updatedAt) || NICHT_GELESEN,
+      werte: { typ: leer(txt(f.typ), f, "typ"), tuevBis: leer(isoTag(f.tuevBis), f, "tuevBis"), tuev: tag ? leer(tz, f, "tuevBis") : tz,
         fahrer: txt(f.mitarbeiterId) ? "zugeordnet" : "frei",
-        adac: f.adac === true || txt(f.adac) === "ja" ? "ja" : f.adac === false || txt(f.adac) === "nein" ? "nein" : NICHT_GELESEN,
-        adacBis: isoTag(f.adacBis) || NICHT_GELESEN },
+        adac: f.adac === true || txt(f.adac) === "ja" ? "ja" : f.adac === false || txt(f.adac) === "nein" ? "nein" : leer("", f, "adac"),
+        adacBis: leer(isoTag(f.adacBis), f, "adacBis") },
       innen: null });
     ma(id, f.mitarbeiterId, "gefahren_von");
     if (tz === "abgelaufen" || tz === "läuft bald ab") { add("fuhrpark_ablauf_flotte", id); tuevFaellig.push(id); }
@@ -117,7 +118,7 @@ function lesenInnenFuhrparkOhneKw(quellen = {}, { profil = null, heute = null, r
     const id = `zuordnung:${txt(z.id || `${z.fahrzeugId}-${isoTag(z.von) || "offen"}`)}`;
     objekte.push({ id, art: "zuordnung", titel: "Fahrzeug-Zuordnung",
       zustand: !bis ? "offen" : "befristet", zustandText: !bis ? "ohne Ende" : `bis ${bis}`,
-      stand: isoTag(z.von) || NICHT_GELESEN, werte: { von: isoTag(z.von) || NICHT_GELESEN, bis: bis || "offen" }, innen: null });
+      stand: isoTag(z.von) || NICHT_GELESEN, werte: { von: leer(isoTag(z.von), z, "von"), bis: bis || "offen" }, innen: null });
     links.push({ von: id, nach: `fahrzeug:${txt(z.fahrzeugId)}`, art: "zuordnung_von" });
     ma(id, z.mitarbeiterId, "zugeordnet_an", z.mitarbeiterName);
   }
@@ -128,7 +129,7 @@ function lesenInnenFuhrparkOhneKw(quellen = {}, { profil = null, heute = null, r
     const ps = typ === "panne" ? txt(e.panneStatus) || "gemeldet" : null;
     objekte.push({ id, art: typ, titel: EREIGNIS_TEXT[typ], zustand: ps || "erfasst",
       zustandText: ps ? PANNE_TEXT[ps] || ps : "erfasst", stand: txt(e.createdAt) || isoTag(e.datum) || NICHT_GELESEN,
-      werte: { datum: isoTag(e.datum) || NICHT_GELESEN }, innen: null });
+      werte: { datum: leer(isoTag(e.datum), e, "datum") }, innen: null });
     if (txt(e.fahrzeugId)) links.push({ von: id, nach: `fahrzeug:${txt(e.fahrzeugId)}`, art: "betrifft" });
     ma(id, e.meldungMaId, "gemeldet_von", e.meldungVon);
     if (ps && ps !== "erledigt") add("fuhrpark_ablauf_schaden", id);
@@ -151,7 +152,7 @@ function lesenInnenFuhrparkOhneKw(quellen = {}, { profil = null, heute = null, r
     const id = `protokoll:${txt(p.id)}`, art = txt(p.art);
     objekte.push({ id, art: "protokoll", titel: art === "rueckgabe" ? "Rückgabe-Protokoll" : "Übernahme-Protokoll",
       zustand: p.widerrufen ? "widerrufen" : "unterschrieben", zustandText: p.widerrufen ? "widerrufen" : "unterschrieben",
-      stand: txt(p.ts) || NICHT_GELESEN, werte: { km: typeof p.km === "number" && Number.isFinite(p.km) ? p.km : NICHT_GELESEN }, innen: null });
+      stand: txt(p.ts) || NICHT_GELESEN, werte: { km: typeof p.km === "number" && Number.isFinite(p.km) ? p.km : leer("", p, "km") }, innen: null });
     if (txt(p.fahrzeugId)) links.push({ von: id, nach: `fahrzeug:${txt(p.fahrzeugId)}`, art: "protokoll_von" });
     ma(id, p.maId, "unterschrieben_von", p.maName);
   }
@@ -163,7 +164,7 @@ function lesenInnenFuhrparkOhneKw(quellen = {}, { profil = null, heute = null, r
       : bis && tageBis(tag, bis) <= BALD_TAGE ? "läuft bald ab" : "laufend";
     objekte.push({ id, art: "versicherung", titel: "Versicherung", zustand: st === "aktiv" ? zeit : st,
       zustandText: st === "aktiv" ? zeit : st, stand: von || NICHT_GELESEN,
-      werte: { beitrag: zahl(v.beitrag), von: von || NICHT_GELESEN, bis: bis || "offen", status: st }, innen: null });
+      werte: { beitrag: leer(zahl(v.beitrag), v, "beitrag"), von: leer(von, v, "von"), bis: bis || "offen", status: st }, innen: null });
     if (txt(v.fahrzeugId)) links.push({ von: id, nach: `fahrzeug:${txt(v.fahrzeugId)}`, art: "versichert" });
     if (st === "aktiv" && (zeit === "abgelaufen" || zeit === "läuft bald ab")) add("fuhrpark_ablauf_einstellungen", id);
   }
@@ -173,7 +174,7 @@ function lesenInnenFuhrparkOhneKw(quellen = {}, { profil = null, heute = null, r
     const id = `kfzkosten:${txt(k.id)}`;
     objekte.push({ id, art: "kfzkosten", titel: "Kfz-Kosten", zustand: "erfasst", zustandText: "erfasst",
       stand: isoTag(k.datum) || NICHT_GELESEN,
-      werte: { art: txt(k.art) || NICHT_GELESEN, betrag: zahl(k.betrag), datum: isoTag(k.datum) || NICHT_GELESEN }, innen: null });
+      werte: { art: leer(txt(k.art), k, "art"), betrag: leer(zahl(k.betrag), k, "betrag"), datum: leer(isoTag(k.datum), k, "datum") }, innen: null });
     if (txt(k.fahrzeugId)) links.push({ von: id, nach: `fahrzeug:${txt(k.fahrzeugId)}`, art: "kosten_von" });
   }
 
@@ -181,7 +182,7 @@ function lesenInnenFuhrparkOhneKw(quellen = {}, { profil = null, heute = null, r
     if (!istObj(d) || !txt(d.id) || PAIE_ODER_PERSON.test(txt(d.art))) continue;
     const id = `dokument:${txt(d.id)}`;
     objekte.push({ id, art: "dokument", titel: "Fahrzeugpostfach", zustand: "abgelegt", zustandText: "abgelegt",
-      stand: isoTag(d.ts) || NICHT_GELESEN, werte: { art: txt(d.art) || "sonstiges", datum: isoTag(d.ts) || NICHT_GELESEN }, innen: null });
+      stand: isoTag(d.ts) || NICHT_GELESEN, werte: { art: txt(d.art) || "sonstiges", datum: leer(isoTag(d.ts), d, "ts") }, innen: null });
     if (txt(d.fahrzeugId)) links.push({ von: id, nach: `fahrzeug:${txt(d.fahrzeugId)}`, art: "abgelegt_bei" });
   }
 

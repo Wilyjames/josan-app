@@ -17,7 +17,7 @@
 //  Couverture : une Schicht (un jour actif d'un Kasten) sans personne = « Lücke ». Aucune absence ni motif ne sort d'ici.
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, innenSchluessel,
+  NICHT_GELESEN, leerWort, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
 import { kwGrenzen, kwVon, inKw, standKw } from "./kw.js";
@@ -54,6 +54,7 @@ export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null
   void namen;   // la règle des noms est namenRegel
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
+  const leer = leerWort(q);
   const tag = isoTag(heute) || null;
   // la KW du curseur de la ville (opt.kw, « 2026-W51 ») ; sans elle, celle du jour
   const g = kw || tag ? kwGrenzen(kw || kwVon(tag)) : null;
@@ -100,7 +101,7 @@ export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null
       if (!st) { schichten++; if (luecke) { luecken++; kLuecken++; } else besetzteSchichten++; }
       objekte.push({ id: sid, art: "schicht", titel: `${titel}${spur ? ` · ${spur}` : ""}`,
         zustand: st ? "storniert" : luecke ? "luecke" : "besetzt", zustandText: st ? "storniert" : luecke ? "Lücke: niemand eingeteilt" : "besetzt",
-        stand: NICHT_GELESEN, werte: { tag: datum, uhrzeit: txt(day.uhrzeit) || NICHT_GELESEN, personen: team ? leute.length : NICHT_GELESEN, gesperrt: SP && team ? ges : NICHT_GELESEN }, innen: "baustelle" });
+        stand: NICHT_GELESEN, werte: { tag: datum, uhrzeit: leer(txt(day.uhrzeit), day, "uhrzeit"), personen: team ? leute.length : NICHT_GELESEN, gesperrt: SP && team ? ges : NICHT_GELESEN }, innen: "baustelle" });
       links.push({ von: sid, nach: kid, art: "im_kasten" });
       for (const l of leute) if (l.maId && sicht(l.maId)) {
         links.push({ von: sid, nach: `mitarbeiter:${l.maId}`, art: gesperrt.has(`${l.maId}|${datum}`) ? "eingeteilt_gesperrt" : "eingeteilt" });

@@ -1,6 +1,7 @@
 // PLAN 1222 · HAND — LES MOYENS : véhicule, trajet, logement (les repositories de l'app, sous le nom de la personne connectée).
 import { ART } from "../_vertrag.js";
 import { txt, gleich, datum, RUECK_GRUND } from "../form.js";
+import { fahrzeugAndersBesetzt, zweitesFahrzeugText } from "../../../../../fuhrpark/logic.js";
 
 const opt = (p) => { const w = p.wer(); return { rolle: w.drole, schreibRechte: p.rechte() }; };
 const fzName = (f) => [f.kennzeichen, f.name].map(txt).filter(Boolean).join(" · ") || "Fahrzeug";
@@ -12,9 +13,11 @@ export const fahrzeug = {
     if (!s) return null;
     if (!f) return { fahrzeug: "", maId: "", person: "" };
     const z = (s.zuordnungen || []).find((x) => x.fahrzeugId === f.id && !x.bis);
-    return { fahrzeug: fzName(f), maId: txt(f.mitarbeiterId), person: f.mitarbeiterId ? txt(z && z.mitarbeiterName) || "eine andere Person" : "" };
+    return { fahrzeug: fzName(f), maId: txt(f.mitarbeiterId), person: f.mitarbeiterId ? txt(z && z.mitarbeiterName) || "eine andere Person" : "",
+      // VILLE-FRISTEN 22.12 (accord : clé planspiel:ville_fristen_1222) : la règle du Fuhrpark (R33) est dite AVANT le Ja, avec sa fonction et sa phrase
+      ...(p.accord ? { zweites: ((a) => (a && !txt(w.grund) ? zweitesFahrzeugText(txt(w.mitarbeiterName), a) : ""))(fahrzeugAndersBesetzt(s, f.id, w.mitarbeiterId)) } : {}) };
   },
-  pruefen: (w, l) => (!l.fahrzeug ? "Dieses Fahrzeug gibt es nicht mehr." : l.maId === txt(w.mitarbeiterId) ? (l.maId ? "Das Fahrzeug gehört schon dieser Person." : "Das Fahrzeug ist schon frei.") : ""),
+  pruefen: (w, l) => (l.zweites ? l.zweites : !l.fahrzeug ? "Dieses Fahrzeug gibt es nicht mehr." : l.maId === txt(w.mitarbeiterId) ? (l.maId ? "Das Fahrzeug gehört schon dieser Person." : "Das Fahrzeug ist schon frei.") : ""),
   satz: (w, l) => { const f = (l && l.fahrzeug) || "Fahrzeug", von = l && l.person ? ` Bisher: ${l.person}.` : ""; return (w.mitarbeiterId ? `${f} geht an ${w.mitarbeiterName}.` : `${f} wird frei.`) + von; },
   betroffen: (w, l) => [l && l.person, w.mitarbeiterId && w.mitarbeiterName],
   zurueck: { moeglich: true, satz: "Rückgängig möglich: das Fahrzeug geht an die Person von vorher zurück." },

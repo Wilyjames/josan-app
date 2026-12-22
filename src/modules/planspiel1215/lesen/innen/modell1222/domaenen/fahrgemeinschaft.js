@@ -22,15 +22,16 @@ export const FRAGE = "Kommt diese Woche jede und jeder zur Baustelle?";
 const FG = "Fahrgemeinschaften", SCHICHT = "Schichten im Wochenplan", HAND = "Von Hand eingetragene Fahrten";
 export const PLAN = Object.freeze({
   raeume: [
-    raum("bedarf", "Ohne Fahrt", "tafel", "Fahrtafel", "Für jede eingeplante Person ist eine Fahrt eingetragen.", FG, HAND, SCHICHT),
-    raum("vorschlag", "Vorschlag entscheiden", "schreibtisch", "Planungstisch", "Kein Vorschlag wartet auf die Entscheidung.", "Vorschläge", FG),
-    raum("anpassen", "Fahrt anpassen", "pult", "Klärungspult", "Keine Fahrt muss angepasst werden.", FG, "Gemeldete Probleme"),
-    raum("zusage", "Zusagen holen", "pult", "Telefontisch", "Keine Zusage fehlt.", FG),
-    raum("abfahrt", "Bereit zur Abfahrt", "parkplatz", "Abfahrtsplatz", "Keine Fahrt steht bereit.", FG, HAND),
-    raum("gefahren", "Gefahren", "regal", "Fahrtenbuch", "Diese Woche ist noch keine Fahrt vorbei.", FG, HAND),
+    raum("bedarf", "Ohne Fahrt", "tafel", "Fahrtafel", "Hier stehen die Einsätze, für die keine Fahrt eingetragen ist.", "Für jede eingeplante Person ist eine Fahrt eingetragen.", FG, HAND, SCHICHT),
+    raum("vorschlag", "Vorschlag entscheiden", "schreibtisch", "Planungstisch", "Hier werden die Vorschläge bestätigt oder abgelehnt.", "Kein Vorschlag wartet auf die Entscheidung.", "Vorschläge", FG),
+    raum("anpassen", "Fahrt anpassen", "pult", "Klärungspult", "Hier werden Probleme geklärt und Fahrten geändert.", "Keine Fahrt muss angepasst werden.", FG, "Gemeldete Probleme"),
+    raum("zusage", "Zusagen holen", "pult", "Telefontisch", "Hier sagen die Mitfahrer zu.", "Keine Zusage fehlt.", FG),
+    raum("abfahrt", "Bereit zur Abfahrt", "parkplatz", "Abfahrtsplatz", "Hier stehen die Fahrten, die losfahren können.", "Keine Fahrt steht bereit.", FG, HAND),
+    raum("gefahren", "Gefahren", "regal", "Fahrtenbuch", "Hier wird eingetragen, dass die Fahrt stattgefunden hat.", "Diese Woche ist noch keine Fahrt vorbei.", FG, HAND),
   ],
+  mitTag: true,
   tuer: { bedarf: "zusage", vorschlag: "zusage" }, zurueck: [["zusage", "anpassen", "Bei Absage: Fahrt anpassen"]],
-  eingang: { domaene: "wochenplan", name: "Wochenplan" }, ausgang: { domaene: "baustelle", name: "Baustellen" },
+  eingang: { domaene: "fuhrpark", name: "Fuhrpark" }, ausgang: { domaene: "profil/einsatzleiter", name: "Einsatzleitung" },
   ablauf: [[/probleme/, "anpassen"], [/pflege/, "zusage"], [/ablauf_fahrten/, "abfahrt"], [/einstellungen/, "bedarf"], [/./, "vorschlag"]],
   signal: [[/./, "anpassen"]],
 });
@@ -144,7 +145,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         S && bid ? bed("plan", nichtImPlan.length ? `Nicht eingeplant: ${namen(nichtImPlan)}` : "Alle an diesem Tag eingeplant", !nichtImPlan.length) : bed("plan", "Einsatz an diesem Tag", null),
         bed("abfahrt", abfahrt ? `Abfahrt ${abfahrt} Uhr` : "Abfahrtszeit fehlt", !!abfahrt),
         bed("treffpunkt", treff ? "Treffpunkt eingetragen" : "Treffpunkt fehlt", treff),
-        art === "fg" && st === "Bestätigt" && bed("zusagen", mit.length ? `${mit.length - warten.length} von ${mit.length} Mitfahrern haben zugesagt` : "Keine Mitfahrer", !warten.length),
+        art === "fg" && st === "Bestätigt" && bed("zusagen", mit.length ? `${mit.length - warten.length} von ${mit.length} Zusagen` : "Keine Mitfahrer", !warten.length),
       ],
       geplant: `${datumDe(t)}: ${bs}, ${mehr(mit.length, "Mitfahrer", "Mitfahrer")}${abfahrt ? `, Abfahrt ${abfahrt} Uhr` : ""}.`,
       getan: f.durchgefuehrt ? "Als durchgeführt eingetragen." : st === "Bestätigt" ? "Bestätigt." : st === "Fahrt" ? "Fahrt eingetragen." : `Stand: ${st}.`,
@@ -195,7 +196,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   }
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
   const heutig = alt || lesenInnenFahrgemeinschaft(L.q, { profil, heute, kw, rechte, selbst });
-  return gebaeude({ domaene: DOMAENE, frage: FRAGE, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });
+  return gebaeude({ domaene: DOMAENE, frage: FRAGE, kw: g ? g.kw : null, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });
 }
 
 function fahrerVon(f) {

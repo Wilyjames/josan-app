@@ -18,4 +18,9 @@ describe("Projektleitung : bleibt jedes Projekt im Vertrag?", () => {
     expect(gesten(von(m, "nachtrag:n5"))).toEqual(["Nachtrag abrechnen"]);
     expect(m.objekte.some((o) => o.id === "nachtrag:n4")).toBe(false);
   });
+  it("montants : la règle de l'app (betraegeFuer) — la Projektleitung lit les parts, la Geschäftsführung les euros", () => {
+    const q = { projekte: [P("1", "ueber", 1.2)], nachtraege: [N("n1", "1", "eingereicht")] };
+    for (const profil of ["projektmanager", "teamleiter", "statistiker"]) expect(JSON.stringify(modell(ein(q, { profil })).objekte), profil).not.toContain("€");
+    for (const profil of ["chefin", "master"]) { const m = modell(ein(q, { profil })); expect(von(m, "nachtrag:n1").grund, profil).toContain("100,00 €"); expect(von(m, "projekt:1").fuenf.geplant).toContain("Vertrag 1.000,00 €"); }
+  });
 });

@@ -19,7 +19,9 @@ export const satzEnde = (s) => { const t = String(s == null ? "" : s); return /[
 /** ③ La phrase du réglage « Diese Woche » quand seuls les jours clos comptent. */
 export const WOCHE_SATZ_1214 = "Diese Woche, nur abgeschlossene Tage (bis gestern).";
 /** ③ Le réglage choisi, avec sa phrase juste. */
-export const zrHotfix = (zr) => (zr && zr.key === "woche" && hotfixAnzeigeAn() ? { ...zr, satz: WOCHE_SATZ_1214 } : zr);
+export const WOCHE_SATZ_1222 = "Diese Woche bis jetzt: Es zählen die beendeten Schichten.";   // PLAN 1222 (fix:ein_fenster_1222, lib/einFenster1222.js)
+const einFenster1222 = () => { try { return schalterAn("fix:ein_fenster_1222") === true; } catch { return false; } };
+export const zrHotfix = (zr) => (zr && zr.key === "woche" && einFenster1222() ? { ...zr, satz: WOCHE_SATZ_1222 } : zr && zr.key === "woche" && hotfixAnzeigeAn() ? { ...zr, satz: WOCHE_SATZ_1214 } : zr);
 //  ③ bis (14.12, HF-TEXTE, capture DOK pose2b) : un LUNDI, « Diese Woche » n'a encore aucun jour clos — le Leitstand montrait
 //     une semaine vide (« nicht gemessen » en grands chiffres verts). Sous la clé : la dernière semaine close, dite en clair.
 const wochentag = (iso) => { const d = new Date(`${String(iso || "").slice(0, 10)}T12:00:00Z`); return Number.isNaN(d.getTime()) ? null : d.getUTCDay(); };
