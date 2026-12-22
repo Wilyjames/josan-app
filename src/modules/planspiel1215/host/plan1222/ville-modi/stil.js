@@ -1,9 +1,10 @@
 // PLANSPIEL 1222 · K12 ville-modi — la feuille des modes (jetons de l'app, rem ; posée clé AN seulement).
 export const STIL = `
-.ps1215 .vm-leiste{flex:1 1 100%;order:9;min-width:0;display:flex}
-.ps1215 .vm-modi{display:flex;gap:.25rem;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:.25rem;border:1px solid var(--linie);border-radius:1.25rem;background:var(--flaeche)}
+.ps1215 .vm-leiste{flex:1 1 100%;order:9;grid-column:1/-1;min-width:0;display:flex}
+@container (min-width:62rem){.ps1215 .pl-seit-platz~.vm-leiste{margin-left:calc(13.5rem + var(--psd-a2))}}
+.ps1215 .vm-modi{display:flex;gap:.25rem;max-width:100%;overflow-x:auto;scrollbar-width:none;border:1px solid var(--psd-rand,var(--linie));border-radius:var(--psd-r-knopf,.75rem);background:var(--psd-flaeche,var(--flaeche))}
 .ps1215 .vm-modi::-webkit-scrollbar{display:none}
-.ps1215 .vm-modi button{flex:none;min-height:2.75rem;padding:0 .875rem;border:0;border-radius:1rem;background:transparent;color:var(--tx-body);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+.ps1215 .vm-modi button{flex:none;min-height:2.75rem;padding:0 .875rem;border:0;border-radius:var(--psd-r-knopf,.75rem);background:transparent;color:var(--tx-body);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
 .ps1215 .vm-modi button:hover{background:var(--flaeche-hoch)}
 .ps1215 .vm-modi button[aria-pressed="true"]{background:var(--akzent-weich);color:var(--akzent-tx);font-weight:800;box-shadow:inset 0 0 0 1px var(--akzent)}
 .ps1215 .vm{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--linie);color:var(--tinte)}
