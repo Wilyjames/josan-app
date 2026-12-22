@@ -14,6 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { SCHIRM_DE } from "../../src/modules/planspiel1215/lesen/schirmDe1221.js";
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const lies = (p) => JSON.parse(fs.readFileSync(path.join(WURZEL, p), "utf8"));
@@ -37,7 +38,7 @@ for (const a of [...KAT.ablaeufe].sort((x, y) => x.id.localeCompare(y.id))) {
   const pultText = new Map(((pult && pult.s) || []).map((s) => [s[0], s[1]]));
   const schritte = (a.schritte || []).map((s, i) => {
     const titel = pultText.get(s.geste) || altTitel.get(s.geste) || wort(s.geste);
-    return { nr: i + 1, titel, kennung: [{ funktion_id: null, titel }], profil: s.profil || null, gesteId: s.geste, geste: s.beleg || null, schirm: s.ecran || null, quelle: a.quelle };
+    return { nr: i + 1, titel, kennung: [{ funktion_id: null, titel }], profil: s.profil || null, gesteId: s.geste, geste: s.beleg || null, schirm: s.ecran ? (SCHIRM_DE[s.ecran] || s.ecran) : null, quelle: a.quelle };   // C2-ROUGES-SUITE (22.12) : l'écran en allemand (schirmDe1221.js)
   });
   // paie : le titre seul, aucun pas (comme le catalogue 1216 : « Lohn: nur der Titel, nie gespielt ») — la table de passage garde ses gestes
   ablaeufe.push({ id: a.id, name: a.titel_de || a.id, profil: a.paie ? "lohn" : (schritte[0] && schritte[0].profil) || null, bereich: pult ? pult.d : null,

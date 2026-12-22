@@ -9,13 +9,22 @@
 // ============================================================
 import K1217 from "./ablaeufeKatalog1217.gen.json";
 import K1216 from "./ablaeufeV2_1216.gen.json";
+import { katalogText, schirmDeutschAn } from "./schirmDe1221.js";   // fix:planspiel_schirm_deutsch_1221 : AUS → les « schirm » d'hier, à l'octet
 
 export const KATALOG_1217_SCHALTER = "planspiel:katalog_1217_1218";
-export const KATALOG_1217 = K1217;
+// fix:planspiel_schirm_deutsch_1221 : le fichier généré porte les « schirm » en allemand ; l'export reste l'objet d'hier
+// (les 16 « schirm » en français, calculé une fois, toujours la même référence), comme avant la clé.
+const K1217_GESTERN = katalogText(K1217, false);
+export const KATALOG_1217 = K1217_GESTERN;
 
 /** Le catalogue que la ville lit : 1217 si la clé est AN, sinon `heute` (le catalogue d'aujourd'hui, même référence). */
 export function verteilungFuer(an, heute) {
-  return an === true ? K1217 : heute;
+  return an === true ? k1217Gelesen() : heute;
+}
+
+/** Clé schirm AN → le fichier généré (allemand) ; AUS → KATALOG_1217, l'objet d'hier (même référence). */
+function k1217Gelesen() {
+  return schirmDeutschAn() ? K1217 : K1217_GESTERN;
 }
 
 /** Un id 1216 → { nach: id 1217 | null, gemeinsam?, von?, mehrdeutig?, grund? } ; id inconnu → null. */
@@ -35,9 +44,12 @@ export function id1217(id) {
 /** Le catalogue 1217 enrichi pour les intérieurs : chaque pas reprend l'écran (schirm, chemin du code), le droit et le
  *  déclencheur du pas 1216 qui porte le MÊME geste (les liens profonds des intérieurs en dépendent) ; sans pendant : schirm null
  *  (le lien dit « nicht gelesen »). Le nom d'écran du 1217 reste dans `ecran`. Calculé une fois (déterministe). */
-let ANGEREICHERT = null;
+let ANGEREICHERT = null, ANGEREICHERT_AN = null;
 export function katalog1217Angereichert() {
-  if (ANGEREICHERT) return ANGEREICHERT;
+  const an = schirmDeutschAn();
+  if (ANGEREICHERT && ANGEREICHERT_AN === an) return ANGEREICHERT;
+  ANGEREICHERT_AN = an;
+  const K1217 = k1217Gelesen();
   const g = new Map();
   for (const a of K1216.ablaeufe || []) for (const s of a.schritte || []) if (s.gesteId && !g.has(s.gesteId)) g.set(s.gesteId, s);
   ANGEREICHERT = { ...K1217, ablaeufe: K1217.ablaeufe.map((a) => ({ ...a, schritte: a.schritte.map((s) => {
