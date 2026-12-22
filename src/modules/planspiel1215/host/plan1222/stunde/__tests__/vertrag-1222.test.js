@@ -34,6 +34,8 @@ describe("le contrôleur", () => {
     expect(V.messung({ soll: 5, sollHerkunft: V.herkunft("start"), nichtGelesen: "X" })).toMatchObject({ ist: null, abstandStunden: null, nichtGelesen: "X" });
     expect(V.messung({ soll: 0, sollHerkunft: V.herkunft("start"), ist: 2, einheit: "Fälle", wenigerIstBesser: true })).toMatchObject({ abstandStunden: null, abstand: 2 });
     expect(V.messung({ soll: 10, sollHerkunft: V.herkunft("start"), ist: 6, offen: 3 }).abstandStunden).toBe(1);
+    expect(V.messung({ soll: 0, sollHerkunft: V.herkunft("fristen"), ist: 0, offen: 400 }).abstandStunden).toBe(0);
+    expect(V.messung({ soll: 5, sollHerkunft: V.herkunft("start"), ist: 7, offen: 400 }).abstandStunden).toBe(-2);
   });
   it("addition : le reste est toujours nommé", () => {
     expect(V.addition(10, [4, 4])).toEqual({ stunden: 8, rest: 2, gruende: [{ text: "nicht zuordenbar", stunden: 2 }] });
