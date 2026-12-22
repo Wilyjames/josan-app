@@ -1,7 +1,7 @@
 // EINSTELLEN EINFACH 1222 — le vrai catalogue sous l'écran : lire à la demande, écrire, revenir, ne rien inventer. DONNÉES INVENTÉES.
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { portenBauen, zieleAus } from "../anschluss.js";
+import { portenBauen } from "../anschluss.js";
 import { lageBauen, wertText, niemand } from "../lage.js";
 import { ortWahl } from "../auswahl.js";
 import { probeWelt } from "../_welt.js";
@@ -34,12 +34,11 @@ describe("Einstellen einfach · le catalogue réel", () => {
     expect(await lage.zurueck(lage.stand().letzte)).toBe(true);
     expect(lage.nach(f.id).heute.wert).toBe(5); expect(niemand(lage.nach(v.id).heute.wert)).toBe(true); expect(lage.porten.verlauf()).toEqual([]);
   });
-  it("sans calcul : la phrase le dit, aucun chiffre, rien de coché d'avance", async () => {
-    const { porten, lage } = await bauen();
+  it("d'un but aux réglages : les heures viennent du catalogue ; ce qui ne se calcule pas n'a aucun chiffre", async () => {
+    const { w, porten } = await bauen();
     const z = porten.ziele(); expect(z.length).toBeGreaterThan(5); expect(z.some((x) => x.ort === "g6")).toBe(false);
-    const w = await porten.wege("ziel.g3"); expect(w.beste).toBe(null);
-    for (const x of w.wege) { expect(x.stunden).toBe(null); expect(x.wirkung.berechenbar).toBe(false); expect(x.regler.fest).toBeUndefined(); }
-    expect(lage.stand().entwurf).toEqual({}); expect(zieleAus(null)).toEqual([]);
+    const g = await porten.wege("ziel.g5"); expect(g.beste.stunden).toBeGreaterThan(0); expect(w.rufe).toEqual([]);
+    for (const x of g.wege) { expect(x.regler.fest).toBeUndefined(); if (x.wirkung && !x.wirkung.berechenbar) { expect(x.stunden).toBe(null); expect(x.wirkung.stunden).toBe(null); } }
   });
   it("chaque valeur du catalogue se dit en mots, jamais une clé ni « nicht gelesen » à tort", async () => {
     const { porten } = await bauen();

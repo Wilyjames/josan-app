@@ -56,9 +56,8 @@ export const E22_CSS = `
 .e22-balken>u{background:repeating-linear-gradient(115deg,var(--psd-stunde) 0 .125rem,transparent .125rem .3125rem)}
 .e22-balken>p{position:absolute;inset:calc(100% + .25rem) 0 auto;display:flex;justify-content:space-between;font-size:var(--psd-t-neben);color:var(--psd-leise)}
 .e22-weg{padding:var(--psd-a3) 0}
-.e22-weg>label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--psd-a3);align-items:start;min-height:var(--psd-ziel);cursor:pointer}
-.e22-weg>label b{display:block;color:var(--psd-tinte);font-weight:600}
-.e22-weg>label em{color:var(--psd-stunde);font-weight:700;white-space:nowrap}
+.e22-weg>label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--psd-a3);align-items:start;min-height:var(--psd-ziel);cursor:pointer}
+.e22-weg>:is(label,.e22-ohne) b{display:block;color:var(--psd-tinte);font-weight:600}
 .e22-weg>:not(label){margin-inline-start:2.25rem}
 .e22-weg[data-e22-fertig]{display:grid;gap:var(--psd-a1)}
 .e22-weg[data-e22-fertig]>*{margin-inline-start:0}

@@ -80,8 +80,8 @@ export function Betrieb({ lage }) {
   useEffect(() => { lage.porten.oeffnen?.(); }, [lage]);
   return (
     <section className="e22 e22-betrieb" aria-label="Einstellen">
-      <Reiter name="Einstellen" liste={REITER} an={an} onWahl={(x) => { setAn(x); setZiel(null); }} />
-      <div className="e22-inhalt" role="tabpanel">
+      {an === "ziele" && ziel ? null : <Reiter name="Einstellen" liste={REITER} an={an} onWahl={(x) => { setAn(x); setZiel(null); }} />}
+      <div className="e22-inhalt" role={an === "ziele" && ziel ? undefined : "tabpanel"}>
         {an === "ziele" ? (ziel ? <Ziel lage={lage} ziel={ziel} zusammenSetzen={setZusammen} onZurueck={() => setZiel(null)} /> : <Ziele lage={lage} onWahl={setZiel} />) : an === "leute" ? <Leute lage={lage} /> : an === "darf" ? <Darf lage={lage} /> : <Gewirkt lage={lage} />}
       </div>
       <Leiste lage={lage} zusammen={zusammen} />
