@@ -63,7 +63,17 @@ P1 rend une KW vraie (la semaine regardée), P2 rend la quote que la Lage lit d�
 | Paquet | Branche | Clé (AUS, fiche Empfehlung: an) | Effet mesuré sur l'app montée |
 |---|---|---|---|
 | P1 | `c2/nicht-gelesen-p1-1221` @ 8e6556140d (CONTROLE-OK) | `fix:planspiel_innen_kw_1221` | GF 1280 Berlin, Planspiel : 83 → 21 ; Einsatzleitung 390 UTC : 63 → 25 (dont 19 = un même panneau « Einstellen ») ; 0 mention nouvelle |
-| P2 | `c2/nicht-gelesen-p2-1221` (sur P1) | `fix:v2_tafel_bestaetigung_lage_1221` | GF Lage et GF-Cockpit, 1280 et 390 : −3 chacun (la ligne « Bestätigung des Plans » et ses deux axes) ; 0 mention nouvelle |
+| P2 | `c2/nicht-gelesen-p2-1221` @ bc9f9a37ce (sur P1, CONTROLE-OK) | `fix:v2_tafel_bestaetigung_lage_1221` | GF Lage et GF-Cockpit, 390/1280 × UTC/Berlin : 31 → 25 partout (la ligne « Bestätigung des Plans » et ses deux axes) ; AUS = avant ; 0 mention nouvelle |
+
+## Suite proposée (par fréquence, hors légitime)
+
+1. **RPC refusée → « nicht erlaubt »** (48) : `anschluss/quellenZeit.js` RECHT_JE_QUELLE donne le Vertretungsplan au droit V2
+   « verwaltung », alors que la RPC `tagesbericht_vertretungsplan` est réservée à la direction (403 pour Einsatzleitung et
+   Verwaltung) : la source doit dire « nicht erlaubt », pas « nicht gelesen ».
+2. **Textes figés** (44) : PilotPult L0–L7 (« Stand » des Lose : lire l'état des clés de chaque Los), « Art des Auftrags »
+   (nature du contrat : Projekte), « Frühere Werte vor einer Korrektur », priorité du contrat.
+3. **Tafel, lignes sans source datée** (48) et **ZeitBand Fakten/Liste** (24), **Audit-Probe** (24) : lecteurs à construire.
+4. **Migration I166c** (4) : `n3_prognose_ist` ist_art, regel_version, quellen.
 
 ## Limites (ce qui n'est pas prouvé)
 
