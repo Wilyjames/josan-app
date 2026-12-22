@@ -101,3 +101,34 @@ export function v2BestaetigungLaden(weekTag) {
     })
     .catch(() => false);
 }
+
+/** C2-NICHT-GELESEN P6 (22.12.2026, compte 2) — fix:v2_zeit_liste_versand_1221 (clé lue par la V2, pas ici) : L'ÉTAT D'ENVOI DU PLAN
+ *  (« Plan senden »), lu par le chemin de l'app et rendu en RÉSULTAT PUR (aucun import de la V2 ici, aucune écriture) :
+ *  `state:wa` (heures d'envoi) + `state:wa_ohne` (cases qu'un envoi n'a pas touchées), jugés par einsatzsteuerung/planSenden.js :
+ *  une case est « offen » si elle n'a pas d'envoi à son compte (waZelleGesendet) OU porte la marque de la grille
+ *  (nichtGesendeteSchichten : « neu », « geaendert » après l'envoi, « ohneAkte » sans destinataire).
+ *  Une des deux lectures n'a pas atteint le serveur (miroir, repli, refus) → null : « nicht gelesen », jamais un état deviné.
+ *  @param o { weeks (les semaines du relais), sd (Stammdaten du relais) ; lesen, frisch : injectables (bancs) }
+ *  @returns Promise<null | { [weekTag]: { gesendet: bool, offen: ["<block>_<tag>", …] } }> */
+export function v2PlanVersandLaden({ weeks = null, sd = null, lesen = null, frisch = null } = {}) {
+  if (!Array.isArray(weeks) || !weeks.length || !sd || typeof sd !== "object") return Promise.resolve(null);
+  return Promise.all([import("../modules/einsatzsteuerung/planSenden.js"), import("./storage.js")])
+    .then(async ([ps, st]) => {
+      const holen = async (key) => { const v = await (lesen || st.sGet)(key, {}); return (frisch || st.frischGelesen)(key) && v && typeof v === "object" && !Array.isArray(v) ? v : null; };
+      const roh = await holen("state:wa"), ohne = await holen("state:wa_ohne");
+      if (!roh || !ohne) return null;
+      const ws = ps.waSicht(roh, ohne);
+      const out = {};
+      for (const w of weeks) {
+        if (!w || !w.tag) continue;
+        const praefix = `${w.tag}_`;
+        const offen = new Set();
+        const alle = ps.planSendenEinsaetze(w), eins = ps.personenKanon(alle, sd).eins;
+        alle.forEach((e, i) => { if (e && e.name && !ps.waZelleGesendet(ws, w, eins[i], sd, eins)) offen.add(`${e.block}_${e.tag}`); });
+        for (const k of ps.nichtGesendeteSchichten({ week: w, waState: ws, stammdaten: sd }).keys()) offen.add(String(k).slice(praefix.length).split("_").slice(0, 2).join("_"));
+        out[w.tag] = { gesendet: Object.keys(ws).some((k) => k.startsWith(praefix) && ws[k]), offen: [...offen].sort() };
+      }
+      return out;
+    })
+    .catch(() => null);
+}

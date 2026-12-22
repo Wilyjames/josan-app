@@ -10,7 +10,7 @@
 //  t2 = course ; vue à t2 = reste affichée. Avec chaque mention : le texte (80 car.), les ancres data-anker des ancêtres, et
 //  les requêtes du lieu en échec (statut, chemin, code). Rend « ERGEBNIS {json} » ; --json <f> : le détail.
 //    node scripts/c2-nicht-gelesen/bank.mjs --dist dist --cles <liste> [--rollen chefin,…] [--breiten 390,1280]
-//        [--tz UTC,Europe/Berlin] [--seiten a,b] [--ohne-seiten] [--ohne-planspiel] [--json f] [--nachlauf-ms 8000]
+//        [--tz UTC,Europe/Berlin] [--seiten a,b] [--ohne-seiten] [--ohne-planspiel] [--json f] [--plan-gesendet] [--nachlauf-ms 8000]
 //        [--karte CLES-PROD-….tsv (porte de lecture kvs: de la prod)] [--unvollstaendig (sans le complément du monde)]
 // ============================================================
 import fs from "node:fs";
@@ -53,7 +53,7 @@ const { db } = await weltBauen({ log: (s) => log("[welt] " + s) });
 // monde COMPLET : complément inventé (Fuhrpark, Material, Unterkünfte, Verwaltung), puis la porte de lecture des tables de la prod
 // (--karte <tsv> : les lignes « kvs:<domaine>\ttables ») ; --unvollstaendig : le monde de banc tel quel (pour comparer).
 if (!flag("unvollstaendig")) {
-  await weltErgaenzen(db, { log: (s) => log("[welt+] " + s) });
+  await weltErgaenzen(db, { log: (s) => log("[welt+] " + s), planGesendet: flag("plan-gesendet") });
   const karte = arg("karte", null);
   if (karte) await lesetuerWieProd(db, fs.readFileSync(path.resolve(karte), "utf8").split("\n").map((l) => l.split("\t")).filter((z) => /^kvs:[a-z_0-9]+$/.test(z[0] || "") && String(z[1] || "").trim() === "tables").map((z) => z[0].slice(4)), { log: (s) => log("[welt+] " + s) });
 }
@@ -152,7 +152,8 @@ async function fall(drole, breite, tz) {
     await geh("/" + s); await durchrollen();
     const r = await zweimal();
     const pfad = await page.evaluate(() => location.pathname);
-    out.seiten[s] = { pfad, ...r, netz: netz.slice(0, 40), fehler: fehler.splice(0) };
+    const zeitText = await page.evaluate(() => { const e = document.querySelector('[data-anker="v2.zeit"]'); return e ? e.innerText.replace(/\s+/g, " ").trim().slice(0, 3000) : null; }).catch(() => null);
+    out.seiten[s] = { pfad, zeitText, ...r, netz: netz.slice(0, 40), fehler: fehler.splice(0) };
     log(`[${drole} ${breite} ${tz} /${s}] → ${pfad} : ${r.bleibt.length} restent, ${r.course.length} course, ${netz.length} échecs réseau`);
   }
   if (!flag("ohne-planspiel")) {
