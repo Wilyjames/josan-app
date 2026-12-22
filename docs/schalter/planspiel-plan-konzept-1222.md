@@ -156,4 +156,5 @@ Dazu (P6) : « 05:40 bis 05:52 » mit dem gelesenen Plan. Man wählt eine Schich
 die Wege, der Plan danach. Gelesen werden zusätzlich nur `state:ln` (falls die Stadt es noch nicht hat) und die beiden Fahrgemeinschafts-Listen, erst beim Klick auf « Durchspielen ».
 « Damit weiterrechnen » setzt den Ausfall dieses einen Tages als Ereignis ; Vergleich und Übernehmen laufen wie sonst. Alle Stunden in « Wenn? » zählen dann ohne Pause.
 Code : `host/wennEinsHeute1222.js`, `host/WennEinsHeute1222.jsx`.
+Dazu (P7, Empfang R36) : « Suche beenden » während Möglichkeiten gerechnet werden. Das bisher Gerechnete bleibt und wird so genannt ; « Weitersuchen » rechnet neu.
 

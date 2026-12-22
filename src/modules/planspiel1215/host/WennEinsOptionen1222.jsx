@@ -4,7 +4,7 @@
 //  Clé planspiel:wenn_eins_optionen_1222, chargé par import() clé AN seulement ; monté par WennEins1222.jsx (`Zusatz`).
 //  Rien n'est écrit. Le choix et les possibilités vivent dans `merk` (la ville repeint le tiroir toutes les 60 s).
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as O from "./wennEinsOptionen1222.js";
 import { stadtMarkenEins } from "./wennEins1222.js";
 import { stundenText } from "../../v2/kern/zeit.js";
@@ -78,13 +78,15 @@ function Stadt({ schritte, markieren, danach, leise = false }) {
 export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, schluessel, markieren = () => {}, projekte = () => null, Zeile, start = null, Hand = null, am = null, starten = null }) {
   const da = merk.optionen && merk.optionen.b === b && merk.optionen.s === schluessel ? merk.optionen.x : start;
   const [x, setX] = useState(da), [wahl, setWahl0] = useState((merk.optionen && merk.optionen.s === schluessel && merk.optionWahl) || null), [alle, setAlle] = useState(false);
+  const [lauf, setLauf] = useState(0), stopp = useRef(false), [stoppt, setStoppt] = useState(false);   // P7 (R36) : « Suche beenden »
   const setWahl = (id) => { merk.optionWahl = id; setWahl0(id); };
   useEffect(() => {
     if (x) return undefined;
     let lebt = true; const bis = Date.now() + ZEIT_MS;
-    O.optionenRechnen(b, ereignisse, r, { rechnen, weiter: () => lebt && Date.now() < bis }).then((y) => { if (!lebt) return; merk.optionen = { b, s: schluessel, x: y }; merk.optionWahl = null; setX(y); }, () => { if (lebt) setX({ optionen: [], fehler: true }); });
+    O.optionenRechnen(b, ereignisse, r, { rechnen, weiter: () => lebt && !stopp.current && Date.now() < bis }).then((y0) => { if (!lebt) return; const y = stopp.current && y0.abgebrochen ? { ...y0, vonHand: true } : y0; merk.optionen = { b, s: schluessel, x: y }; merk.optionWahl = null; setX(y); }, () => { if (lebt) setX({ optionen: [], fehler: true }); });
     return () => { lebt = false; };
-  }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [lauf]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const weitersuchen = () => { stopp.current = false; setStoppt(false); setX(null); setLauf(lauf + 1); };
   const L = x ? x.optionen.map((o, i) => ({ ...o, buchstabe: O.BUCHSTABEN[i] })) : [];
   const o = L.find((y) => y.id === wahl) || L.find((y) => y.empfohlen) || L[0] || null, R = o ? o.r : r;
   const verloren = O.neuUnmoeglich(r).length > 0, zeilen = alle ? R.zeilen : R.zeilen.slice(0, ZEILEN_MAX);
@@ -96,14 +98,16 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
     <section className="we-gruppe" aria-label="Ergebnis" data-we-ergebnis="" data-wo="">
       <style>{CSS}</style>
       <h4>{L.length > 1 ? "Deine Möglichkeiten" : "Was sich ändert"}</h4>
-      {!x ? <p role="status">Möglichkeiten werden durchgerechnet …</p> : null}
+      {!x ? <p role="status">{stoppt ? "Suche wird beendet …" : "Möglichkeiten werden durchgerechnet …"}</p> : null}
+      {!x && Hand ? <button type="button" className="we-k" data-wo-stopp="" disabled={stoppt} onClick={() => { stopp.current = true; setStoppt(true); }}>Suche beenden</button> : null}
       {x && x.fehler ? <p role="status">Weitere Möglichkeiten: nicht gerechnet.</p> : null}
       {L.length > 1 ? <div className="wo-tafel" role="group" aria-label="Möglichkeiten" style={{ "--wo-n": L.length }}>{L.map((y) => <Karte key={y.id} o={y} an={y.id === oid} waehlen={() => setWahl(y.id)} />)}</div> : null}
       {L.length > 1 && o ? <p data-wo-satz=""><b>{`${o.buchstabe}: ${o.name}.`}</b>{` ${o.satz}`}</p> : null}
       {L.length > 1 ? <p className="we-grund">Empfohlen ist, was die wenigsten Stunden ungedeckt lässt. Bei gleichen Stunden wird nichts abgesagt. Dann zählt, was ohne Hilfe von außen geht, dann, was die wenigsten Personen ändert. Abgesagte Stunden und Verstärkung ohne Zusage zählen als ungedeckt.</p> : null}
-      {x && L.length === 1 && r.zeilen.length ? <p className="we-grund">{verloren ? "Eine andere Möglichkeit bringt nichts." : O.kennzahlen(b, r).geaendert ? "Einen anderen Ersatz gibt es nicht." : "Hier ist nichts zu entscheiden."}</p> : null}
+      {x && !x.vonHand && L.length === 1 && r.zeilen.length ? <p className="we-grund">{verloren ? "Eine andere Möglichkeit bringt nichts." : O.kennzahlen(b, r).geaendert ? "Einen anderen Ersatz gibt es nicht." : "Hier ist nichts zu entscheiden."}</p> : null}
       {x && verloren && !L.some((y) => y.id === "tausch") ? <p className="we-grund" data-wo-tausch="">{x.tauschMoeglich ? `Tausch geprüft: ${x.tauschGeprueft} von ${x.tauschMoeglich}, keiner hilft.` : "Ein Tausch ist nicht möglich: niemand mit der passenden Funktion ist anderswo eingeteilt."}</p> : null}
-      {x && x.abgebrochen ? <p className="we-grund">Nicht alles durchgerechnet: die Zeit war um. Es kann noch bessere Möglichkeiten geben.</p> : null}
+      {x && x.abgebrochen ? <p className="we-grund" data-wo-abbruch="">{x.vonHand ? `Du hast die Suche beendet. ${verloren && O.neuUnmoeglich(R).length ? "Bisher ist keine Lösung gefunden. Das heißt nicht, dass es keine gibt." : "Das ist die beste bisher gerechnete Möglichkeit, nicht sicher die beste überhaupt."}` : "Nicht alles durchgerechnet: die Zeit war um. Es kann noch bessere Möglichkeiten geben."}</p> : null}
+      {x && x.vonHand ? <button type="button" className="we-k" data-wo-weitersuchen="" onClick={weitersuchen}>Weitersuchen</button> : null}
       <div className="we-summe">
         <div><small>nicht möglich, vorher</small><b>{`${v.nichtMoeglich} ${v.nichtMoeglich === 1 ? "Schicht" : "Schichten"}`}</b><small>{v.stundenNichtMoeglich}</small></div><i aria-hidden="true">→</i>
         <div {...(n.minutenNichtMoeglich > v.minutenNichtMoeglich ? { "data-schlechter": "" } : n.minutenNichtMoeglich < v.minutenNichtMoeglich ? { "data-besser": "" } : {})}><small>{L.length > 1 ? `nachher, mit ${o.buchstabe}` : "nicht möglich, nachher"}</small><b>{`${n.nichtMoeglich} ${n.nichtMoeglich === 1 ? "Schicht" : "Schichten"}`}</b><small>{n.stundenNichtMoeglich}</small></div>
