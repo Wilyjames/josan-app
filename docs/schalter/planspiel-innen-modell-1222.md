@@ -17,6 +17,9 @@
 - À l'ouverture, le haut du bâtiment (Zurück, titre, Einstellen) est à l'écran.
 - Téléphone : on arrive sur le bâtiment entier, les pièces numérotées et nommées dessous ; ce qu'on touche s'ouvre à une taille lisible, on glisse, on zoome (boutons ou deux doigts).
 - Heures : celles du plan, la pause retirée (`lib/pauseRegel.js`), comme la ville ; elles comptaient la pause avant le 22.12, 12:00.
+- Pièce vide : « erledigt » (l'étape est faite), « nichts erwartet » ou « Quelle fehlt » (la fiche nomme les sources non lues). La fiche d'une pièce arrêtée liste chaque arrêt, sa cause et le rôle qui l'ouvre.
+- « Ersatz suchen » depuis une Schicht à venir (`host/innenErsatz1222.js`) : les candidats du moteur du personnel que la ville utilise déjà ; s'il ne répond pas, les personnes libres d'après le plan, dit comme tel ; puis les réponses reçues et ce qui reste ouvert. Rien n'est écrit : l'affectation se fait dans le Wochenplan.
+- Teamleiter avec le droit du Wochenplan : le chemin de la Schicht, précédé d'une pièce avec ses Aufgaben et Abläufe.
 - Rien n'est retiré : « Alle bisherigen Angaben zu diesem Ort » ouvre la vue d'hier du même lieu, complète ; « Einstellen » reste en haut.
 
 **Sources lues seulement clé AN** : Einweisungen, coûts et Defizit, file des Signale de la personne connectée (W3) ; Zuordnungen, Verträge et problèmes de l'Unterkunft, trajets écrits à la main et véhicules de la Fahrgemeinschaft, matériel du Wochenplan (W2, par la porte `planspiel:innen_quellen_1218`) ; Bestätigungen, Durchführung, états des LN (W1). Jamais un loyer, une adresse, un texte de Nachricht, la personne d'un accident.

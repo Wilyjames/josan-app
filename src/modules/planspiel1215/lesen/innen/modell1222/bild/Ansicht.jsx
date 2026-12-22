@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { innenCss } from "../../ansicht/stil.js";
 import { Leiste } from "../../ansicht/univers/UniversAnsicht.jsx";
-import { inhaltText, nichtGelesenText, raeumeVon, zeileText, ARTEN, ZUSTAND_WORT } from "../_vertrag.js";
+import { inhaltText, leerText, nichtGelesenText, raeumeVon, rolleVon, zeileText, ARTEN, ZUSTAND_WORT } from "../_vertrag.js";
 import { zumZeichnen } from "../uebernehmen.js";
 import { breiteBei, ganzFaktor, grundriss, PFAD_Y, RAND_OBEN, RAND_UNTEN, TIEFE, WAND } from "./geometrie.js";
 import { dingKasten, KOPF, raumKaesten, schilderSetzen } from "./schilder.js";
@@ -25,9 +25,11 @@ const std = (h) => `${h.toLocaleString("de-DE")} Std.`;
 /** La fiche d'une pièce : ce qui s'y fait, ce qui s'y trouve, ce qui bloque. */
 function raumFiche(r, alle) {
   const z = (w) => r.objekte.filter((o) => o.zustand === w);
-  return { id: r.id, titel: r.name, unter: `Raum ${r.nr} von ${alle}`, raum: true, zustand: r.zu ? "blockiert" : z("offen").length ? "offen" : "ok", punkte: [], bedingungen: [], gesten: [], weg: null, innen: null,
-    fragen: [...(r.text ? [{ frage: "Was passiert hier?", antwort: [r.text] }] : []), { frage: "Was steht hier?", antwort: [r.objekte.length ? inhaltText(r) : r.leerSatz || inhaltText(r)] },
-      { frage: "Wie weit ist es?", antwort: r.objekte.length ? ["blockiert", "offen", "ohne", "ok"].filter((w) => z(w).length).map((w) => `${z(w).length} ${ZUSTAND_WORT[w]}`) : ["hier wartet nichts"] },
+  // une porte fermée : chaque arrêt, sa cause et le rôle qui l'ouvre
+  const punkte = r.halt ? r.halt.objekte.slice(0, 6).map((o) => ({ id: o.id, titel: `${o.schild || o.name}: ${o.kurz || o.grund}`, ursache: o.grund && o.grund !== o.kurz ? o.grund : null, zustaendig: rolleVon(o) || "nicht eingetragen", frist: o.frist, stunden: o.stunden, schwere: "blockiert", ding: o.id })) : [];
+  return { id: r.id, titel: r.name, unter: `Raum ${r.nr} von ${alle}`, raum: true, zustand: r.zu ? "blockiert" : z("offen").length ? "offen" : "ok", kurz: r.objekte.length ? inhaltText(r) : leerText(r), punkte, mehr: r.halt && r.halt.objekte.length > 6 ? r.halt.objekte.length - 6 : 0, bedingungen: [], gesten: [], weg: null, innen: null,
+    fragen: [...(r.text ? [{ frage: "Was passiert hier?", antwort: [r.text] }] : []), { frage: "Was steht hier?", antwort: [r.objekte.length ? inhaltText(r) : leerText(r)] },
+      ...(r.objekte.length ? [{ frage: "Wie weit ist es?", antwort: ["blockiert", "offen", "ohne", "ok"].filter((w) => z(w).length).map((w) => `${z(w).length} ${ZUSTAND_WORT[w]}`) }] : []),
       ...(r.stunden != null ? [{ frage: "Wie viele Stunden?", antwort: [std(r.stunden)] }] : []), ...((r.zurueck || []).length ? [{ frage: "Wann geht es zurück?", antwort: r.zurueck }] : [])], inhalte: r.inhalte || [], links: r.objekte.map((o) => o.id) };
 }
 
@@ -45,11 +47,11 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
   const [offen, setOffen] = useState(() => (merk && merk.raum) || null);
   const [beruehrt, setBeruehrt] = useState(!!merk);   // rien touché encore : le bâtiment entier
   const [k, setK] = useState(null);   // null = à la taille du cadre
-  const [weite, setWeite] = useState(0), [hoch, setHoch] = useState(0);
+  const [breite, setBreite] = useState(0), [weite, setWeite] = useState(0), [hoch, setHoch] = useState(0);
   const huelle = useRef(null), rahmen = useRef(null), fkopf = useRef(null), sprung = useRef(false), zug = useRef(null), finger = useRef(null), striche = useRef(null);
 
   const plan = useMemo(() => grundriss(raeume, offen), [raeume, offen]);
-  const schmal = weite > 0 && weite < 768;
+  const schmal = breite > 0 && breite < 768;   // la largeur de toute la vue : une fiche ouverte à côté ne fait pas un téléphone
   const ganz = useMemo(() => (weite ? ganzFaktor(plan, weite, schmal ? Infinity : Math.max(480, 0.92 * window.innerHeight)) : 1), [plan, weite, schmal]);
   const faktor = k || (!weite ? 1 : schmal ? (beruehrt && (wahl || offen) ? Math.max(ganz, K_TELEFON) : ganz) : offen ? Math.max(ganz, 1) : ganz);
   // le bâtiment au milieu du cadre : la place qui reste est partagée des deux côtés
@@ -96,7 +98,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
   useEffect(() => { if (M) ortMerken({ kw: schluessel, id: wahl, raum: offen }); }, [M, schluessel, wahl, offen]);
   useLayoutEffect(() => {
     const e = rahmen.current; if (!e) return undefined;
-    const m = () => { setWeite(e.clientWidth); setHoch(e.clientHeight); }; m();
+    const m = () => { setBreite(huelle.current ? huelle.current.clientWidth : e.clientWidth); setWeite(e.clientWidth); setHoch(e.clientHeight); }; m();
     if (typeof ResizeObserver !== "function") return undefined;
     const o = new ResizeObserver(m); o.observe(e); return () => o.disconnect();
   }, []);
@@ -203,7 +205,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
                   {ort.nach && <Tor n={ort.nach} aus style={setz(plan.X + 2.7, PFAD_Y, 0)} hin={hin}><small>Ausgang, weiter zu</small>{ort.nach.titel}</Tor>}
                 </div>
               </div>
-              {F && <Fiche F={F} je={je} wahlRaum={F.raum && raeume.find((r) => r.id === F.id).objekte.length > 4 ? { offen: offen === F.id, um: () => setOffen(offen === F.id ? null : F.id) } : null} onWahl={waehle} onZiel={onZiel} zu={schliessen} vorher={vorher} oeffnen={schirmOeffnen} kopfRef={fkopf} zusatz={typeof ficheZusatz === "function" ? ficheZusatz(F) : null} />}
+              {F && <Fiche F={F} je={je} ersatzSuchen={typeof M.ersatzSuchen === "function" ? M.ersatzSuchen : null} wahlRaum={F.raum && raeume.find((r) => r.id === F.id).objekte.length > 4 ? { offen: offen === F.id, um: () => setOffen(offen === F.id ? null : F.id) } : null} onWahl={waehle} onZiel={onZiel} zu={schliessen} vorher={vorher} oeffnen={schirmOeffnen} kopfRef={fkopf} zusatz={typeof ficheZusatz === "function" ? ficheZusatz(F) : null} />}
             </div>}
           {!M.verweigert && raeume.length > 0 && faktor < 0.5 && <div className="gb-namen" role="group" aria-label="Räume">{raeume.map((r) => <button key={r.id} type="button" data-z={r.zu ? "blockiert" : undefined} aria-pressed={wahl === r.id} onClick={() => waehle(r.id)}><i aria-hidden="true">{r.nr}</i>{r.name}</button>)}</div>}
           <div className="el-fuss">

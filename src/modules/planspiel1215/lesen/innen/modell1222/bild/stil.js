@@ -28,8 +28,8 @@ export const BAU_CSS = `
 .el .el-gesten{display:grid;gap:.5rem;margin-top:.75rem}
 .el .el-geste{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:2.75rem;padding:.375rem 1rem;border-radius:.75rem;background:var(--ps-hell,#E9FBFF);color:var(--ps-hell-tx,#06141D)!important;font-weight:700;text-decoration:none}
 .el .el-geste:hover{background:#fff}
-.el .el-geste+.el-geste,.el .el-geste[data-neben]{background:transparent;color:var(--tinte,#F2F7FA)!important;border:1px solid var(--el-rand);font-weight:600}
-button.el-geste{width:100%;cursor:pointer}
+.el .el-geste+.el-geste,.el button.el-geste[data-neben],.el .el-geste[data-neben]{background:transparent;color:var(--tinte,#F2F7FA)!important;border:1px solid var(--el-rand);font-weight:600}
+.el button.el-geste{width:100%;cursor:pointer;border:1px solid transparent;text-align:left}
 .el .el-wer{color:var(--el-tx)}
 .el .el-frage{margin-top:.625rem}
 .el .el-frage dt{color:var(--el-leise)}.el .el-frage dd{margin:0}
@@ -104,6 +104,11 @@ button.el-geste{width:100%;cursor:pointer}
 .el .gb-weglein li::after{content:"";position:absolute;left:0;top:.1875rem;width:.9375rem;height:.9375rem;border-radius:50%;background:var(--ps-nacht,#08121B);border:.1875rem solid var(--el-leise)}
 .el .gb-weglein li[data-z=ja]::after{background:var(--el-ok);border-color:var(--el-ok)}.el .gb-weglein li[data-z=offen]::after{border-color:var(--el-warn)}.el .gb-weglein li[data-z=nein]::after{background:var(--el-rot);border-color:var(--el-rot)}.el .gb-weglein li[data-z=ng]::after{border-style:dotted}
 .el .gb-weglein b{font-weight:650}.el .gb-weglein span{display:block;color:var(--el-tx);font-size:var(--fs-sm,.8125rem)}
+.el .el-ersatz{margin-top:.75rem;padding:.75rem;border:1px solid var(--el-cy);border-radius:.75rem}.el .el-ersatz h4:first-child{margin-top:0}.el .el-ersatz h5{margin:.625rem 0 .25rem;font-size:var(--fs-sm,.8125rem);font-weight:650;color:var(--el-leise)}
+.el .el-ersatz>*+div{margin-top:.5rem}.el .el-ersatz>.el-wer{margin-top:.5rem}
+.el .el-wahl{display:grid;gap:.25rem}.el .el-wahl :is(button,p){display:grid;width:100%;min-height:2.75rem;align-content:center;padding:.25rem .75rem;border:1px solid var(--el-rand);border-radius:.625rem;background:var(--ps-nacht2,#0B1722);text-align:left}.el .el-wahl button{cursor:pointer}.el .el-wahl button:hover{border-color:var(--el-cy)}
+.el .el-wahl b{font-weight:650}.el .el-wahl span{color:var(--el-tx);font-size:var(--fs-sm,.8125rem)}
+.el .el-geste[data-ersatz=noetig]{margin-top:.75rem}.el .el-geste[data-ersatz=noetig]~.el-gesten .el-geste{background:transparent;color:var(--tinte,#F2F7FA)!important;border:1px solid var(--el-rand);font-weight:600}
 @container el (min-width:62rem){.el .gb-platz[data-fiche]{grid-template-columns:minmax(0,1fr) 22rem}.el .el-fiche{max-height:calc(100vh - 6rem);max-height:calc(100dvh - 6rem);overflow:auto;position:sticky;top:0}}
 @container el (max-width:47.99rem){.el .el-kopf h2{font-size:var(--fs-xl,1.25rem)}.el .gb-rahmen{height:min(34rem,72vh)}.el .gb-platz[data-fiche] .gb-rahmen{height:min(20rem,42vh)}}
 @media (prefers-reduced-motion:no-preference){
