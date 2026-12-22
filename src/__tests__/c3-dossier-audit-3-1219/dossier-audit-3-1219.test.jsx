@@ -22,6 +22,7 @@ import DatencenterDossiers from "../../modules/datencenter/components/Datencente
 import DispoPosteingang from "../../modules/chat/components/DispoPosteingang.jsx";
 import { DispoFaden } from "../../modules/chat/components/DispoChatFaeden.jsx";
 import KommTeam from "../../modules/dispoteam/komm/KommTeam.jsx";
+import { ohneReiterEmoji, reiterKomplementListe } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const WURZEL = path.resolve(__dirname, "../../..");
 const BASIS = "96a863913d";
@@ -104,7 +105,8 @@ describe("③ gardes", () => {
   }
   it("DossierSchirm.jsx, DispoChatFaeden.jsx (garde ma-chat-sprache-ui ⑥) et les fichiers épinglés intouchés ; le lecteur sans paie, sans lookbehind, sans px", () => {
     const out = execFileSync("git", ["diff", "--name-only", BASIS, "--", "src/modules/smart/components/DossierSchirm.jsx", "src/modules/chat/components/DispoChatFaeden.jsx", "src/App.jsx", "src/styles.js", ":(glob)src/**/AssistentFrage*", ":(glob)src/**/ZwillingModulBand*", ":(glob)src/**/MeinZwilling.jsx", ":(glob)src/**/LeitstandPremium*", ":(glob)src/**/planZwilling*", ":(glob)src/**/NetzCockpit*", ":(glob)src/**/KraftstoffLeitstand*", ":(glob)src/**/PlanspielTor*"], { cwd: WURZEL, encoding: "utf8" });
-    expect(out.trim()).toBe("");
+    // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2) : un fichier changé n'est admis que si, ses compléments nommés retirés, il est la base à l'octet
+    expect(out.split("\n").filter(Boolean).filter((f) => ohneReiterEmoji(lies(f), f) !== amBasis(f)).join("\n")).toBe("");
     const s = lies("src/lib/dossierAudit3_1219.js");
     expect(s).not.toMatch(/\(\?<[!=]|\d+px|lohn/i);
     expect(s.match(/^import .*$/gm)).toEqual(['import { schalterAn } from "./schalterKarte.js";']);
