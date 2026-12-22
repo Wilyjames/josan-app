@@ -107,7 +107,7 @@ export function belegeModell({ wege, gelesen = {}, heute = null, geste = () => n
     if (!w.bleibt) continue;
     if (l === undefined) { ohneZahl.push({ name: w.name, grund: warum.get(w.name) || "die App führt darüber keine Liste" }); continue; }
     if (l === null) { nicht.push(w.name); continue; }
-    gelesenZahl += 1; jeWeg[w.id] = l.length;
+    gelesenZahl += 1; jeWeg[w.id] = new Map(l.map((s) => [s.id, lageVon(w, s)]));
     const je = new Map();
     for (const s of l) { const L = lageVon(w, s), k = `${L.raum}|${L.kurz}`; if (!je.has(k)) je.set(k, { L, l: [] }); je.get(k).l.push(s); gesamt += 1; if (L.zustand === "offen") wartet += 1; if (L.zustand === "blockiert") abgelehnt += 1; if (tag(s.am) && tag(s.am) === tag(heute)) neu += 1; }
     for (const { L, l: g } of je.values()) for (const teil of g.length <= EINZELN && L.zustand !== "ok" ? g.map((s) => [s]) : [g]) objekte.push(objekt(w, L, teil, heute, geste(w)));
@@ -123,9 +123,17 @@ export function belegeModell({ wege, gelesen = {}, heute = null, geste = () => n
   return { frage: "Wo sind die Belege?", antwort, detail: gelesenZahl && gesamt ? `${b(gesamt)} gesamt${neu ? `, heute ${zahl(neu)} neu` : ""}` : null, titel, achse: { art: "fluss", stufen }, objekte, nichtGelesen: nicht, ohneZahl: [...ohneZahl, ...ohneListe.filter((x) => !ohneZahl.some((y) => y.name === x.name))], zahlen: { gesamt, wartet, abgelehnt, neu }, jeWeg };
 }
 
-/** Ce qui est arrivé depuis la lecture d'avant : les chemins qui ont plus de pièces. Une source qui n'était pas lue n'est pas « neuve ». */
+/**
+ * Ce qui a bougé depuis la lecture d'avant, en une phrase : arrivé, corrigé après un refus, décidé. Une source qui n'était pas lue n'est
+ * pas « neuve ». Une pièce corrigée garde sa place (même Schicht, même dossier) : son nombre ne monte pas, c'est son état qui change.
+ */
 export function neuAngekommen(alt, jetzt, wege) {
   if (!alt || !jetzt) return null;
-  const l = wege.map((w) => ({ w, n: (jetzt.jeWeg[w.id] ?? 0) - (alt.jeWeg[w.id] ?? Infinity) })).filter((x) => x.n > 0);
-  return l.length ? `Gerade angekommen: ${l.map((x) => (x.n === 1 ? x.w.name : `${zahl(x.n)} × ${x.w.name}`)).join(", ")}` : null;
+  const da = [], neu = new Map(), sag = (k, w) => { const x = neu.get(k) || neu.set(k, new Map()).get(k); x.set(w, (x.get(w) || 0) + 1); };
+  for (const w of wege) {
+    const a = alt.jeWeg[w.id], j = jetzt.jeWeg[w.id]; if (!a || !j) continue;
+    for (const [id, L] of j) { const v = a.get(id); if (!v) sag("Gerade angekommen", w.name); else if (v.zustand === "blockiert" && L.zustand === "offen") sag("Neue Datei nach der Ablehnung", w.name); else if (v.kurz !== L.kurz) sag(`Gerade geändert, jetzt „${L.kurz}“`, w.name); }
+  }
+  for (const [k, x] of neu) da.push(`${k}: ${[...x].map(([n, z]) => (z === 1 ? n : `${zahl(z)} × ${n}`)).join(", ")}`);
+  return da.length ? da.join(" · ") : null;
 }
