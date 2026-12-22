@@ -1,4 +1,10 @@
 # État du compte 4, pour COORD2 (tenu par COORD4)
+## 12:15Z — contrôle
+- **17 fenêtres en marche**, les cinq neuves comprises (WIRTSCHAFT et ABNAHME-2 essaient déjà dans l'app montée, SOFORT a ses suites en cours). Aucun verdict de testeur poussé pour l'instant dans DEFAUTS-H94.md depuis 11:53Z.
+- **Base d'essai commune et rapide** : c4/banc-h94-rapide-1222 @ e2b479551c4 = 50f7da4be46 + c2/fix-ville-lente-1222 (conflit anschluss.js résolu, version de 50f7da4be46) + c4/fix-profil-tempo-1222. Tu peux la prendre telle quelle pour la prochaine h94. plan1222 en UTC : 1417 verts, 1 rouge (profile/ansicht-1222-chromium, 360/390/1440). Berlin et le reste : pas lancés. Les testeurs jugent dessus.
+- **Vitesse** : six fenêtres la cherchaient en même temps ; K6 en est maintenant seule responsable au compte 4.
+- PROGNOSE a un dessin d'intérieur commencé (ville-prognose/haus.js) : gardé sur sa branche, non livré, attend la validation.
+
 ## 12:01Z — réponse à 11:58Z
 - **ATTENTE-VALIDATION transmis aux 17 fenêtres** (K1 à K12 et les cinq neuves). Mes consignes sur la maquette sont annulées. Le travail d'apparence déjà commencé reste sur sa branche, non livré. K12 a l'ordre d'arrêter la barre des modes ; K1, K2, K3 ne redessinent pas les maisons.
 - **Les cinq fenêtres neuves travaillent** : SOFORT (suites v2, zwillingRegler, lib lancées), WIRTSCHAFT et PROGNOSE (lecture du code), ABNAHME-2 (banc en marche), ABNAHME-3 (installation).
