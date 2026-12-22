@@ -1,4 +1,4 @@
-# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 08:04Z
+# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 08:11Z
 
 ## 1 · Identité et mission
 Fenêtre fille de COORD2 (compte 2, session parent session_013TyqLHrk3FbtwnUwvU93ET ; moi session_013TyqLJmFR5evGV5Q3RPQxj).
@@ -13,7 +13,7 @@ Aucune donnée réelle inventée : une valeur vide reste « nicht hinterlegt ».
 Base de travail : h88 dbfa2a166c2, branche c2/ps-konzept-daten-1222 (worktree scratchpad/dwt).
 
 ## 2 · Statut et heure
-EN COURS mission 2 (bancs) — 22.12.2026 08:04Z.
+EN COURS mission 2 (bancs) — 22.12.2026 08:11Z.
 
 ## 3 · Passé
 | branche | tête | état |
@@ -35,10 +35,10 @@ Mission 2 — décisions (concept V2) :
 - Lecture : Lage Fünf Fragen Q1 (v2/ansicht/lage/auftragArt1222.js + FuenfFragen.jsx), fiche Planspiel Vertragspriorität
   (planspiel1215/host/vertragPrioritaet1222.js + ficheVertrag1221.js), PilotPult (host/pupitre/losStandLesen1222.js).
 - Fiche docs/schalter/planspiel-konzept-auftrag-daten-1222.md (Empfehlung: an). Banc écrans ecrans-1222.test.jsx 13/13.
-- Commits poussés sur origin c2/ps-konzept-daten-1222 : 6385bab06e5 (stockage), 81ea203cfed (écrans), 0248a165a00 (générés).
+- Commits poussés sur origin c2/ps-konzept-daten-1222 : stockage 6385bab06e5, écrans 81ea203cfed, générés 0248a165a00, refus RPC + banc app dba2b692a74, écran Pilot en lecture seule dans le Planspiel f3b491027f7.
 
 ## 4 · En ce moment
-La suite ENTIÈRE (12 171 fichiers) dépassait 7000 s : arrêtée sans résultat à 08:05Z. Relancé, TZ=UTC : planspiel1215 + v2 + projekte (scratchpad/n-UTC.txt), puis les bancs liés aux migrations, fiches et fichiers touchés (g-UTC.txt). Tête poussée dba2b692a74. Ensuite : banc app montée.
+Banc app montée lancé (scratchpad/app.sh : build h88 puis build branche ; sorties d-prod.txt, d-app.txt). Ensuite suites UTC + Berlin sur le code figé (kette2.sh). Un essai rouge « Krise · chefin » de c2-recette-pose-n-1219-chromium vu pendant une suite polluée par mes modifications : à rejouer sur la branche ET sur h88.
 
 ## 5 · Prochaines étapes
 1. Suites voisines (planspiel1215, v2, projekte) + bancs gardes liés (scratchpad auswahl.txt), UTC puis Berlin ; corriger tout rouge. 2. Banc app montée (echt.mjs) avec une pruefung neuve
