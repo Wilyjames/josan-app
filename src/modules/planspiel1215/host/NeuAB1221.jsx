@@ -9,7 +9,7 @@ import { useMemo, useState } from "react";
 import { appStand } from "../../v2/anschluss/appStand.js";
 import { aktuellerLeser } from "../../v2/anschluss/sicht.js";
 import { teamEcranModell, MAX_TAGE_NOETIG } from "../../v2/ansicht/teamEcran1219/modell.js";
-import { kartenLeser, ohneBetrag } from "./konzeptNeuAB1221.js";
+import { kartenLeser, ohneBetrag } from "./konzeptNeuAB1221.js"; import NeuesProjektKnopf from "./plan1222/projekt/NeuesProjektKnopf.jsx";   // C2-KONZEPT-RECHTE P3 (planspiel:wenn_neues_projekt_1222 ; AUS : null)
 
 const NG = "nicht gelesen";
 export function Variante({ name, stand, L, an }) {
@@ -44,6 +44,7 @@ export function Variante({ name, stand, L, an }) {
         <span data-naechte="">Nächte: {m.naechte.length ? m.naechte.map((n) => `${n.tag} ${n.nachgewiesen == null ? NG : n.nachgewiesen} / ${n.soll}`).join(" · ") : "keine"}</span>
       </>}
       {ohneBetrag(m.texte).map((t) => <span key={t}>{t}</span>)}
+      <NeuesProjektKnopf modell={m} name={name} />
     </div>
   );
 }
