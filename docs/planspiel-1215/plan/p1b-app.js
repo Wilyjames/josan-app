@@ -139,6 +139,9 @@
     if (z === null) return `<h4 class="pl-h4">Aus der App gelesen</h4>${dl([["Gesendet und offen", "nicht gemessen"]])}`;
     return z.length ? `<h4 class="pl-h4">Aus der App gelesen</h4>${dl(z)}` : "";
   }
+  // ouvert reste ouvert : la fiche est redessinée à chaque lecture
+  // le clic (souris, doigt, Entrée, Espace) est retenu tout de suite : « toggle » arrive plus tard et se perd quand la fiche est repeinte entre les deux
+  if (typeof document !== "undefined") document.addEventListener("click", (e) => { const z = e.target && e.target.closest && e.target.closest("details.pl-herkunft>summary"); if (z) PL.herkunftAuf = z.parentNode.open ? null : z.parentNode.dataset.herkunft; }, true);
   function wasIst(f, id) {
     const w0 = (f.reiter && f.reiter.was) || {}, T = [], P = PL.planStadt(), Q = (P && P.fiche && P.fiche[id]) || null;
     // PLAN 1222 : la fiche dit les mêmes valeurs que l'étiquette (état commun) ; ses propres lignes restent, sauf celles qu'il mesure. AUS : Q = null
@@ -146,6 +149,8 @@
     T.push(`<p class="pl-satz">${esc(w.satz || NG)}</p>`);
     if (w.schutz) T.push(`<p class="pl-schutz">${esc(w.schutz)}</p>`);
     if (w.kreis) T.push(`<div class="pl-kreis app">${dl([["Ziel", w.kreis.ziel], ["Gemessen", w.kreis.gemessen], ...(w.kreis.abstand ? [["Abstand", w.kreis.abstand]] : []), ...(Q && !w.kreis.werHandelt ? [] : [["Wer handelt", w.kreis.werHandelt]]), ...(Q ? Q.zeilen.map(([a, b]) => [worte(a), worte(b)]) : [])])}${w.kreis.schutz ? `<p class="pl-schutz">${esc(w.kreis.schutz)}</p>` : ""}</div>`);
+    // audit du Chef § 5 : la valeur ouvre sa source, ses jours, sa population, son responsable ; et l'origine de l'objectif
+    if (Q && Q.nachweis) T.push(`<details class="pl-herkunft" data-herkunft="${esc(id)}"${PL.herkunftAuf === id ? " open" : ""}><summary>Woher kommt diese Zahl?</summary><h4 class="pl-h4">Die Zahl</h4>${dl(Q.nachweis.zahl)}<h4 class="pl-h4">Das Ziel</h4>${dl(Q.nachweis.ziel)}</details>`);
     if (w.heim && w.heim.ziel) T.push(`<p class="pl-ortim">Sein Haus steht im Viertel ${kn(w.heim.text || w.heim.ziel, { geh: w.heim.ziel }, "klein")}</p>`);
     // les « fakten » du relevé de la maquette : un chiffre n'y est pas lu dans l'app → « nicht gelesen »
     T.push(dl([["Stand", w.stand], ...((w.fakten || []).map(([a, b]) => [a, /\d/.test(String(b)) ? NG : b]))]));

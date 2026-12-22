@@ -7,7 +7,7 @@
 //      fiche: { <id>: { kreis { ziel, gemessen, abstand }, zeilen [[mot, valeur]], ersetzt [mots de la fiche d'hier] } }
 //  Pas lu = « nicht gelesen », jamais 0. Rien n'est recalculé ici : modell.js lit, ce fichier écrit les mots.
 // ============================================================
-import { szeneModell, std, wert, uhr, NICHT } from "./modell.js";
+import { szeneModell, std, wert, uhr, NICHT } from "./modell.js"; import { nachweisVon } from "../stunde/nachweis.js";
 
 const zahl = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
 const F = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
@@ -72,7 +72,9 @@ function stadtBauen(stand) {
       ...(ursachen || []).map((u) => ["Grund", `${u.text}${zahl(u.stunden) ? ` · ${std(u.stunden)}` : ""}`])]);
   }
   for (const b of M.bedingungen) { chips[b.id] = bruecke(b); chips[b.id] = { ...chips[b.id], marke: { b: "schranke" }, ...(b.gelesen ? { farbe: chips[b.id].art ? GELB : MINT } : {}) }; bed[b.id] = b.gelesen ? { offen: zahl(b.faelle) || (b.messung.ist > 0 ? 1 : 0) } : null; }
+  for (const g of M.glieder) { const n = nachweisVon(stand, { nr: g.nr }); if (n) fiche[g.id].nachweis = n; }   // « Woher kommt diese Zahl? » (stunde/nachweis.js)
   for (const b of M.bedingungen) fiche[b.id] = ficheVon(b, [["Offene Fälle", b.faelle == null ? NICHT : String(b.faelle)], ...(b.schichten.length ? [["Blockierte Schichten", String(b.schichten.length)]] : [])]);
+  for (const b of M.bedingungen) { const n = nachweisVon(stand, { key: b.key }); if (n) fiche[b.id].nachweis = n; }
   // l'anneau du Regelkreis, à ses bâtiments : Ziel et Abweichung aux tours, Vorschläge, Hände (Maßnahmen), Sinne (Ergebnis)
   const ziel = zahl(S.stunden), ab = zahl(S.verlust), v = zahl(Z.vorschlaege), n = zahl(Z.selbst);
   chips["zw.tuerme"] = { name: "Der Zwilling", zeilen: [[`Ziel: ${std(ziel)}`, ziel == null ? "z-leer" : "z-wert"], [ab == null ? `Abweichung: ${NICHT}` : ab > 0 ? `Abweichung: ${minus(ab)}` : "Abweichung: keine", ab == null ? "z-leer" : ab > 0 ? "z-rot" : "z-ok"]], kurz: ab ? `Zwilling ${minus(ab)}` : "", art: ab ? "rot" : "wert" };

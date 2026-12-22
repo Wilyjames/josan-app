@@ -115,7 +115,7 @@ function bahnhof(ort, q) {
   const weg = ort.nr === 2 && S[0] ? { ...planWeg(S[0]), text: "Dringendste Schicht im Wochenplan öffnen" } : e0 ? { view: e0[0], text: e0[1], montag: alle[0] ? montagVon(alle[0].iso) : null, objekt: null } : null;
   return { fragen: antworten([basis, std(g.wert), `${g.quelle || NG} · ${g.art === "gemessen" ? "gemessen" : g.art === "gezaehlt" ? "aus den Schichten gezählt" : "noch nicht fällig"}`,
     [g.ueberfaellig ? `${std(g.ueberfaellig)} überfällig` : "", g.offen ? `${std(g.offen)} warten noch` : ""].filter(Boolean).join(" · ") || "nichts offen", spiel > 0 || top ? `${g.wer}: ${e0 ? e0[1].replace(/ öffnen$/, "") : "prüfen"}` : "Kein Schritt offen."]),
-  ursache: top ? U.map((u) => `${u.wort} (${std(u.stunden)})`).join(" · ") : spiel > 0 ? `Einzelne Ursache: ${NG}` : "keine", zustaendig: g.wer, frist: g.ueberfaellig ? "überfällig" : g.frist ? `fällig ab ${g.frist}` : "keine offene Frist", stunden: std(spiel),
+  ursache: top ? U.map((u) => `${u.wort} (${std(u.stunden)} in der ganzen Woche)`).join(" · ") : spiel > 0 ? `Einzelne Ursache: ${NG}` : "keine", zustaendig: g.wer, frist: g.ueberfaellig ? "überfällig" : g.frist ? `fällig ab ${g.frist}` : "keine offene Frist", stunden: std(spiel),
   wirkung: S.length ? wirkungVon(S) : spiel > 0 ? `Bis zu ${std(spiel)} kommen am nächsten Bahnhof an.` : "Keine Stunde ist bedroht.", bedingungen: [], kette, pfeile: pfeile(kette, top ? top.wort : ""), schichten: S, weg };
 }
 

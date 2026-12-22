@@ -29,7 +29,9 @@
 //
 //  MESURE = { soll, sollHerkunft, ist, istQuelle, istZeit, geschaetzt, abstandStunden, einheit, nichtGelesen? }
 //   · soll, ist       : dans `einheit` ("h", "Fälle", …) ; pas lu = null + nichtGelesen: "<source>" ; JAMAIS un 0 inventé ;
-//   · sollHerkunft    : { rang 1..6, key, text, stand, erreichbar } | null (les six rangs du concept, ch. 4) ;
+//   · sollHerkunft    : { rang 1..6, key, text, stand, erreichbar, anteil, wochen, nieErreicht, gedeckelt? } | null (les six rangs du concept, ch. 4) ;
+//  glied.vertragsZiel (facultatif) = { stunden, woche, stand, geplant? } : le Ziel du contrat, dit même quand un autre rang commande ou que le plan ne l'atteint pas ;
+//  « Woher kommt diese Zahl? » au clic (source, population, jours, fuseau, chantier, plan, état exigé, unité, responsable, dernière lecture) : nachweis.js
 //   · ist             : ce qui est PROUVÉ (les heures encore en route sont à part, `offenStunden`) — comme le Leitstand ;
 //   · geschaetzt      : true = valeur de l'observateur (la mesure arrive tard) ; elle n'entre jamais dans le goulot ;
 //   · abstandStunden  : SIGNÉ, + = mauvais, partout : maillon = Soll − Ist, les heures offen comblant jusqu'au Soll (0) ; condition (heures bloquées, « weniger ist
