@@ -1,0 +1,53 @@
+// ============================================================
+//  C2-PS-WENN-EINS · 22.12.2026 — ville montée + CAPTURES Chromium de l'entrée unique « Wenn? » (planspiel:wenn_eins_1222).
+//  Montage : celui de scripts/planspiel-versuche-wenn-1222/ausfall-cap.mjs (vite local, toute requête hors 127.0.0.1 coupée).
+//  Horloge du navigateur figée au 15.12.2026 12:00 (Berlin), la semaine inventée du banc. DONNÉES INVENTÉES.
+//  Usage : node scripts/planspiel-wenn-eins-1222/wenn-cap.mjs --aus=<dossier> [--breite=390,1440] [--schluessel=k1,k2]
+// ============================================================
+import { createServer } from "vite";
+import { chromium } from "playwright";
+import fs from "node:fs";
+import path from "node:path";
+
+const DEPOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+const ARG = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([a-z-]+)=(.*)$/.exec(a); return m ? [m[1], m[2]] : [a, true]; }));
+const ZIEL = path.resolve(ARG.aus || "wenn-eins-captures");
+const KEY = ARG.schluessel || "planspiel:wenn_eins_1222", P1 = "planspiel:wenn_simulation_1221";
+const { paieAttrappe } = await import(path.join(DEPOT, "scripts/paie-attrappe/vite-plugin.mjs"));
+const server = await createServer({ root: DEPOT, plugins: [paieAttrappe()], configFile: path.join(DEPOT, "vite.config.js"), server: { port: 0, host: "127.0.0.1" }, logLevel: "error", clearScreen: false });
+await server.listen();
+const basis = `http://127.0.0.1:${server.httpServer.address().port}`, browser = await chromium.launch();
+fs.mkdirSync(ZIEL, { recursive: true });
+const TEXT = {};
+async function lauf(breite, id, an) {
+  const ctx = await browser.newContext({ viewport: { width: breite, height: breite < 600 ? 844 : 900 }, colorScheme: "light", timezoneId: "Europe/Berlin", locale: "de-DE", deviceScaleFactor: 2, ...(breite < 600 ? { hasTouch: true, isMobile: true } : {}) });
+  const page = await ctx.newPage(), fehler = [];
+  page.on("pageerror", (e) => fehler.push(e.message.slice(0, 300)));
+  await page.clock.setFixedTime(new Date("2026-12-15T11:00:00Z"));
+  await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:" ? r.continue() : r.abort(); });
+  await page.goto(`${basis}/scripts/planspiel-wenn-eins-1222/szene/wenn.html?p=chefin&alle=1&an=${an}`, { timeout: 180000 });
+  await page.click('[data-geste="planspiel-reiter-planspiel"]', { timeout: 180000 });
+  await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 180000 });
+  await page.waitForTimeout(1500);
+  const start = await page.$(".pl-start:not([hidden]) .pl-zu"); if (start) await start.click();
+  await page.click('[data-frage="wenn"]');
+  const bild = (n) => page.screenshot({ path: path.join(ZIEL, `${id}-${n}-${breite}.jpg`), quality: 82, type: "jpeg" });
+  if (id === "aus") { await page.waitForSelector("[data-planspiel-wenn-sim]", { timeout: 60000 }); await page.waitForTimeout(800); await bild("1-liste"); }
+  else {
+    await page.waitForSelector("[data-we-frage]", { timeout: 60000 }); await page.waitForTimeout(800); await bild("1-fragen");
+    const frage = (f) => page.click(`[data-we-frage="${f}"]`), waehlen = (t) => page.click(`[data-we-wahl] .we-z:has-text("${t}")`);
+    await frage("person"); for (const t of ["SI-1", "SA-1", "SA-2"]) await waehlen(t); await bild("2-personen");
+    await frage("fahrzeug"); await waehlen("XX-1");
+    await frage("auftrag"); await page.click('[data-we-wahl] [aria-label="Tag"] button:has-text("Di 15.12.2026")'); await page.click('[aria-label="150 SA: einer mehr"]'); await bild("3-auftrag");
+    await page.click("[data-we-wahl] .we-haupt"); await frage("auftrag");
+    await page.waitForSelector("[data-we-ergebnis]", { timeout: 60000 }); await page.waitForTimeout(1200);
+    await page.evaluate(() => document.querySelector("[data-we-ereignisse]").scrollIntoView({ block: "start" })); await page.waitForTimeout(500); await bild("4-ergebnis");
+    await page.evaluate(() => document.querySelector(".we-erg").scrollIntoView({ block: "start" })); await page.waitForTimeout(300); await bild("5-schichten");
+  }
+  TEXT[`${id}-${breite}`] = { fehler, ...(await page.evaluate(() => ({ text: (document.querySelector(".pl-frage") || document.body).innerText.replace(/\n{2,}/g, "\n"), breiter: [...document.querySelectorAll(".pl-frage *")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === "visible" && e.clientWidth > 0).length,
+    marken: [...document.querySelectorAll("*")].filter((e) => !e.children.length && /^Probe: /.test(e.textContent)).map((e) => e.textContent) }))) };
+  await ctx.close();
+}
+try { await Promise.all(String(ARG.breite || "390,1440").split(",").map(Number).flatMap((b) => [lauf(b, "aus", P1), lauf(b, "an", `${P1},${KEY}`)])); }
+finally { fs.writeFileSync(path.join(ZIEL, "texte.json"), JSON.stringify(TEXT, null, 1)); await browser.close(); await server.close(); }
+process.exit(0);
