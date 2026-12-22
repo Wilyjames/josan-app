@@ -9,6 +9,8 @@ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { berlinMinuten } from "../../../v2/kern/zeit.js";
 import * as M from "../wennEinsModell1222.js";
 import * as H from "../wennEinsHeute1222.js";
+import { optionenRechnen } from "../wennEinsOptionen1222.js";
+import { gesamtPruefen } from "../../../v2/szenario/gesamt.js";
 import { WennEins } from "../WennEins1222.jsx";
 import { WennEinsHeute } from "../WennEinsHeute1222.jsx";
 import { voll, KARTE, MO, SUED } from "../plan1222/simkern/__tests__/_woche.js";
@@ -106,5 +108,33 @@ describe("les heures sans la Pause (netto)", () => {
   it("Bernd fällt aus : 2 × 7,5 = 15 Std. ; sans la clé 16 Std., comme avant", () => {
     const r = (netto) => M.durchspielen(M.basisLesen(weltStand(), { heute: TAG, profil: "chefin", leser: LESER, netto }), [M.ereignis("person", P.SI1)]);
     expect(r(false).nachher.minutenNichtMoeglich).toBe(960); expect(r(true).nachher.minutenNichtMoeglich).toBe(900); expect(r(true).nachher.minuten).toBe(56 / 8 * 450);
+  });
+});
+
+describe("P8 · une seule réponse : la personne annoncée à 05:43 est celle que « Übernehmen » inscrit", () => {
+  const rechnen = async (w) => gesamtPruefen(w), b = basis(), x = spiel(undefined, b), tag = "2026-12-23";
+  const E = (wege) => [M.ereignis("person", "p3", { tag, wege })];
+  it("chaque proposition du récit est rejouée telle quelle, dans le même ordre", async () => {
+    expect(x.wege.length).toBeGreaterThan(0);
+    const y = await optionenRechnen(b, E(x.wege), M.durchspielen(b, E(x.wege)), { rechnen });
+    expect(y.optionen[0].wer).toBe(M.nameVon(b, x.wege[0].rid));
+    expect(x.schritte.find((s) => s.uhr === "05:43").text).toContain(y.optionen[0].wer);
+    expect(y.optionen[0].r.roh.je.get(SUED).ersatz).toEqual([x.wege[0].rid]);
+  });
+  it("une autre personne que celle du calcul libre est respectée, sans se dire « plan protégé »", async () => {
+    const frei = M.durchspielen(b, E([])), jetztWer = [...frei.roh.je.values()].flatMap((z) => z.ersatz), v = frei.roh.g.personal.verdikte.find((z) => z.engagementId === SUED);
+    const posten = v.detail.teams.flatMap((t) => t.posten).find((p) => jetztWer.includes(p.ressourceId)), andere = posten.kandidaten.find((k) => k.zulaessig && k.ressourceId !== posten.ressourceId && !k.gruende.includes("IN_LOESUNG_ANDERSWO"));
+    expect(andere).toBeTruthy();
+    const r = M.durchspielen(b, E([]), { eingriff: { setzen: [{ rid: andere.ressourceId, eid: SUED, rolle: posten.funktion }] } });
+    expect(r.roh.je.get(SUED).ersatz).toEqual([andere.ressourceId]);
+  });
+  it("une personne non admissible n'est jamais proposée de force : le calcul libre reprend", async () => {
+    const w = [{ rid: "gibtesnicht", eid: SUED, rolle: x.wege[0].rolle }], frei = M.durchspielen(b, E(w)), y = await optionenRechnen(b, E(w), frei, { rechnen });
+    expect(y.optionen[0].r).toBe(frei);
+  });
+  it("un véhicule manquant se dit déjà à 05:52", () => {
+    const z = H.mitGesamt(x, { zeilen: [{ id: SUED, fehlt: ["1 × Fahrzeug"] }] }, SUED), s = z.schritte.at(-1);
+    expect(s.titel).toBe("Die Person ist gefunden, etwas fehlt noch"); expect(s.text).toBe("Es fehlt noch: 1 × Fahrzeug."); expect(z.werte.gruen).toBe(false);
+    expect(H.mitGesamt(x, { zeilen: [{ id: SUED, fehlt: [] }] }, SUED)).toBe(x); expect(H.mitGesamt(x, { fehler: "x" }, SUED)).toBe(x);
   });
 });

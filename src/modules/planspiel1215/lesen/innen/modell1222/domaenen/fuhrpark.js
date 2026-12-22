@@ -152,7 +152,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         nutzbar && uebernommen === false ? G.protokoll : null,
         nutzbar && !jetzt ? G.zuordnen : null, nutzbar ? G.periode : null, jetzt ? G.loesen : null,
       ) : [],
-    }), woche: wochen });
+    }), woche: wochen, ...(P.team ? { hand: { typ: "fahrzeug", id: fid, ...(jetzt ? { maId: jetzt } : null) } } : null) });
   }
 
   // Les pannes ouvertes : un pas à la fois

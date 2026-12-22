@@ -6,7 +6,7 @@ import { HANDGRIFFE, handgriff } from "../katalog.js";
 import { handFensterMelden, handFenster, handAn } from "../fenster.js";
 import { echtePorten } from "../porten.js";
 import { handFuer } from "../gesten.js";
-import { werteAus, datumLesen } from "../HandGesten.jsx";
+import { werteAus, datumLesen } from "../gestenForm.js";
 import { eingeplantUrteil, tagIso, wocheText } from "../form.js";
 import { heuteWert, reglerLesen } from "../reglerPorten.js";
 import { falscheWelt, AKTIONEN as A } from "./_falsch.js";

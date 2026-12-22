@@ -28,6 +28,11 @@ describe("le constat par Einsatz", () => {
     expect(await laden(W(A), st({ [A]: [0, "offen"] }))).toEqual({});
     expect(await laden(W(A), st({ [A]: [0, "nicht_durchgefuehrt", ""] }))).toEqual({});
   });
+  it("remplacement (Wortlaut 376/436) : le constat se lit sous la personne effective, « abgerechnet als » d'abord", async () => {
+    const w = [{ tag: TAG, blocks: [{ pers: [{ perDay: [{ funktion: "SAKRA", gemeldet: A, abgerechnet: B }, {}, {}, {}, {}, {}, {}] }] }] }];
+    expect(await laden(w, st({ [B]: [0, "durchgefuehrt"] }))).toEqual({ [ID]: [{ am: AM, zustand: "erbracht" }] });
+    expect(await laden(w, st({ [A]: [0, "nicht_durchgefuehrt"] }))).toEqual({});   // un constat resté sous le nom remplacé ne dit rien de la Schicht
+  });
   it("non fraîche, refusée, sans semaine → null ; ni nom, ni motif, ni note", async () => {
     expect(await laden(W(A), {}, () => false)).toBe(null);
     expect(await laden(W(A), null)).toBe(null);

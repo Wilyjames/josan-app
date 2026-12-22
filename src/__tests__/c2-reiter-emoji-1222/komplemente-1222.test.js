@@ -6,6 +6,7 @@
 //     une autre ligne changée → le texte rendu diffère de la base (la garde qui compare tombe) ;
 //  ③ la liste au format K-R8 : l'import, puis chaque appel connu.
 // ============================================================
+import { vorParcours } from "../c2-parcours-1222/_komplemente.js";   // concept:v2_parcours_1222 : ses compléments nommés
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -20,7 +21,7 @@ const basis = (p) => { try { return execFileSync("git", ["show", `${BASIS}:${p}`
 describe("① les hôtes : compléments retirés = h88", () => {
   for (const [p, h] of Object.entries(REITER_HOTE)) {
     it(`${p} : ${h.reiter.length} onglet(s)`, () => {
-      const t = lies(p);
+      const t = vorParcours(p, lies(p));
       expect([...t.matchAll(/\{reiterEmoji\("([^"]*)"\)\}/g)].map((m) => m[1])).toEqual([...h.reiter]);
       const b = basis(p);
       if (b === null) return;   // clone sans h88

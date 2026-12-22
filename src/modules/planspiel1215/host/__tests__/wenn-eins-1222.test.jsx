@@ -203,6 +203,10 @@ describe("⑦ l'écran", () => {
     expect(html({ stand: null })).toMatch(/Wochenplan: nicht gelesen/); expect(html({ stand: null })).not.toContain("data-we-frage");
     const h = ohneCss(html({ profil: "mitarbeiter", merk: { frage: "person" } })); expect(h).toContain("eine Person"); expect(h).not.toMatch(/Anna|Bernd/);
   });
+  it("deux blocs voisins n'ont jamais la même clé React : sinon l'ancien résultat reste sous le nouveau après une relecture", () => {
+    const schluessel = [...lies("src/modules/planspiel1215/host/WennEins1222.jsx").matchAll(/<(?:Zusatz|Hier|Ergebnis|AuftragNachweis) key=\{([^ ]*(?: \$\{sig\}`)?)\}/g)].map((x) => x[1]);
+    expect(schluessel.length).toBeGreaterThanOrEqual(2); expect(new Set(schluessel).size).toBe(schluessel.length);
+  });
   it("source : pas de <select>, px seulement 1px, aucun supabase, aucun lookbehind, la porte n'importe pas la V2", () => {
     for (const f of ["wennEins1222.js", "wennEinsModell1222.js", "WennEins1222.jsx"]) {
       const s = lies(`src/modules/planspiel1215/host/${f}`);

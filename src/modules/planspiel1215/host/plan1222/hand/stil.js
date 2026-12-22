@@ -21,6 +21,9 @@ export const HAND_CSS = `
 .hd-wahl{display:flex;flex-wrap:wrap;gap:var(--psd-a2,.5rem)}
 .hd-wenn{display:grid;gap:var(--psd-a2,.5rem);min-width:0}.hd-wenn p{margin:0}
 .hd-hand{margin:var(--psd-a1,.25rem) 0 0;padding-left:1.25rem;font-size:var(--psd-t-neben,.875rem)}
+.hd-innen{display:grid;gap:var(--psd-a2,.5rem);margin-top:var(--psd-a3,.75rem);min-width:0}
+.hd-plaetze{list-style:none;margin:0;padding:0;display:grid;gap:var(--psd-a2,.5rem)}
+.hd-plaetze .psd-knopf.psd-knopf.psd-knopf{width:100%;justify-content:space-between;text-align:left}
 .hd-auswahl{list-style:none;margin:var(--psd-a1,.25rem) 0 0;padding:0;max-height:16rem;overflow:auto}
 `;
 export function handStilSetzen(dok = typeof document !== "undefined" ? document : null) {

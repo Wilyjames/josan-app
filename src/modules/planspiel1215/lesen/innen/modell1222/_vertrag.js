@@ -7,6 +7,7 @@
 //   · bild   de quoi le dessiner : Schicht { leute: ["da"|"offen"|"weg"|"leer"], nacht }, bett { plaetze, belegt } ;
 //   · weg    son propre chemin : [{ name, text, zustand: "ja"|"offen"|"nein"|"ng"|"entfaellt", wer }] ;
 //   · punkte plusieurs motifs : [{ titel, ursache, zustaendig, frist, stunden, schwere }] ; unter (sous-titre) ; innen { ziel, titel }.
+//   · hand   l'objet tel que l'app le connaît { typ, id, status? … } : ses gestes « Übernehmen » se font dans la fiche (plan1222/hand/ausInnen.js).
 //  stufe null = l'objet n'a pas de place à lui (une personne est dessinée dans sa Schicht) ; il s'ouvre par les liens.
 //  Une pièce : leerArt (facultatif) « erledigt » | « nichts » | « quelle » : pourquoi elle est vide ; moebel = l'un de MOEBEL ; text = ce qui s'y fait ; tafel = [{ kurz, anzahl }] (seulement des nombres lus).
 // ============================================================
