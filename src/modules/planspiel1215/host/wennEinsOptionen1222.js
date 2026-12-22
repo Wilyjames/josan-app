@@ -22,18 +22,31 @@ export const BUCHSTABEN = Object.freeze(["A", "B", "C"]);
 export const neuUnmoeglich = (r) => liste(r && r.zeilen).filter((z) => z.nachher === "nicht_moeglich" && z.vorher !== "nicht_moeglich");
 const minuten = (z) => z.reduce((s, x) => s + x.minuten, 0);
 
+/** Audit 1222 (C5) — une recherche arrêtée avant la fin laisse des postes SANS personne à « zu bestätigen » : les heures de ces Schichten, par id.
+ *  Elles comptent comme non couvertes, sinon une possibilité qui remplit moins de postes passerait devant une autre. */
+export function ohnePerson(b, r) {
+  const stand = new Map(liste(r.zeilen).map((z) => [z.id, z])), sicht = new Map([...b.gezeigt, ...r.roh.k.neu].map((x) => [x.engagementId, x])), out = new Map();
+  for (const e of r.roh.g.jeEngagement) {
+    const x = sicht.get(e.engagementId), z = stand.get(e.engagementId); if (!x || (z && z.nachher !== "zu_bestaetigen")) continue;
+    const v = r.roh.g.personal.verdikte.find((y) => y.engagementId === e.engagementId), leer = e.luecken.filter((f) => f.domaene === "personal").reduce((n, f) => n + (Number(f.anzahl) || 0), 0);
+    if (!leer || !v || v.zustand === "nicht_moeglich") continue;
+    out.set(e.engagementId, (b.teilbar ? leer : liste(x.posten).reduce((n, p) => n + (Number(p.anzahl) || 0), 0)) * dauerVon(b, x.segment));
+  }
+  return out;
+}
+
 /** Les chiffres comparables d'un résultat (minutes, personnes : jamais un id). */
 export function kennzahlen(b, r) {
   const je = [...r.roh.je.values()], ersatz = je.flatMap((x) => x.ersatz.map((rid) => ({ rid, min: dauerVon(b, x.segment) })));
   const fiktiv = ersatz.filter((x) => String(x.rid).startsWith(FIKTIV)), echt = ersatz.filter((x) => !String(x.rid).startsWith(FIKTIV));
-  const abgesagt = r.zeilen.filter((z) => z.abgesagt), summe = (l) => l.reduce((s, x) => s + x.min, 0);
+  const abgesagt = r.zeilen.filter((z) => z.abgesagt), summe = (l) => l.reduce((s, x) => s + x.min, 0), offen = [...ohnePerson(b, r).values()].reduce((s, m) => s + m, 0);
   return {
     nichtMoeglich: r.nachher.minutenNichtMoeglich, schichten: r.nachher.nichtMoeglich,
     abgesagt: minuten(abgesagt), abgesagtSchichten: abgesagt.length,
     fiktiv: summe(fiktiv), fiktivPersonen: fiktiv.length,
-    bestaetigen: summe(ersatz),
+    bestaetigen: summe(ersatz), offen,
     geaendert: new Set([...echt.map((x) => x.rid), ...je.flatMap((x) => x.wechselt)]).size,
-    verlust: r.nachher.minutenNichtMoeglich + minuten(abgesagt) + summe(fiktiv),   // ce qui n'est pas couvert par quelqu'un de l'équipe
+    verlust: r.nachher.minutenNichtMoeglich + minuten(abgesagt) + summe(fiktiv) + offen,   // ce qui n'est pas couvert par quelqu'un de l'équipe
   };
 }
 const fingerabdruck = (r) => JSON.stringify([...r.roh.je].map(([id, x]) => [id, [...x.ersatz].sort(), [...x.wechselt].sort()]).sort()) + r.zeilen.map((z) => `${z.id}${z.nachher}`).sort().join();
@@ -140,6 +153,26 @@ export function glieder(b, r) {
   out.splice(2, 0, { id: "bestaetigung", name: "Bestätigung", nachher: stundenText(k.bestaetigen), wort: "neu einzuholen", nur: true, mehr: k.bestaetigen > 0 });
   return out;
 }
+
+/**
+ * Audit 1222 (C5) : LE GAIN, chantier par chantier. `ohne` = les heures perdues si personne ne réagit aux événements ; `mit` = celles
+ * qui restent perdues avec cette possibilité ; `gewinn` = ohne − mit (négatif : ce chantier paie pour un autre). Une Schicht tenue
+ * seulement par un renfort supposé reste perdue. Un chantier retiré par l'événement lui-même n'est pas une perte de la possibilité.
+ */
+export function jeBaustelle(b, r) {
+  const m = new Map(), leer = ohnePerson(b, r);
+  for (const z of r.zeilen) {
+    if (z.nachher === "entfaellt" && !z.abgesagt) continue;
+    const roh = r.roh.je.get(z.id), koepfe = (n) => Math.min(z.minuten, n * dauerVon(b, roh.segment)), getroffen = z.weg.length > 0 || z.vorher === "neu" || !!z.fahrzeug || z.vorher === "nicht_moeglich";
+    const fiktiv = roh ? roh.ersatz.filter((x) => String(x).startsWith(FIKTIV)).length : 0, nurKoepfe = b.teilbar && roh && z.weg.length > 0 && !z.fahrzeug && z.vorher !== "nicht_moeglich";
+    const ohne = !getroffen ? 0 : nurKoepfe ? koepfe(z.weg.length) : z.minuten;
+    const mit = z.nachher === "nicht_moeglich" ? (z.teil ? z.teil.offen : z.minuten) : z.nachher === "entfaellt" ? z.minuten : fiktiv ? (b.teilbar ? koepfe(fiktiv) : z.minuten) : leer.get(z.id) || 0;
+    const x = m.get(z.wo) || { ort: z.wo, ohne: 0, mit: 0 }; x.ohne += ohne; x.mit += mit; m.set(z.wo, x);
+  }
+  return [...m.values()].map((x) => ({ ...x, gewinn: x.ohne - x.mit })).filter((x) => x.ohne || x.mit).sort((x, y) => y.gewinn - x.gewinn || x.ort.localeCompare(y.ort, "de"));
+}
+/** Les postes tenus aujourd'hui par le plan que cette possibilité déplace : [« Nom (Baustelle, quand) »] ; vide = aucun. */
+export const verschoben = (r) => r.zeilen.flatMap((z) => liste(z.wechselt).map((n) => `${n} (bisher ${z.wo}, ${z.wann})`));
 
 /** Qui est touché : [{ was, wer: [noms] }], dans l'ordre de l'effet ; les renforts supposés n'y sont pas (ce ne sont pas des personnes). */
 export function betroffene(b, r) {
