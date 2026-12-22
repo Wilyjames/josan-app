@@ -7,8 +7,8 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 07:02Z UTC — P4 (autonomie_lesen) commis, voisins en cours. P5 `perf:zwilling_eine_hand_lesen_1222` (migration 20261222125000,
-  branche c2/vitesse-serveur-p5-1222, non commise) : banc UTC vert, 80 → 39 ms, AN = AUS sur 12 cartes × 2 comptes × 3 jeux.
+- 07:14Z UTC — P4 commis (60cf984aa6), voisins UTC finis à 0 rouge, Berlin en cours. P5 commis
+  (c2/vitesse-serveur-p5-1222 @ 788df9275b, empilée sur P4) : UTC 80 → 39 ms, Berlin 87 → 41 ms ; voisins P5 après ceux de P4.
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
