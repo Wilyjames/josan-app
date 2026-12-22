@@ -876,3 +876,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-22T05:22Z	c2/gardes-retrait4-q8-1222	4bcf1013fa	COORD2	C2	CONTROLE-OK	-	-	base a638160e5b (1 commits)
 2026-12-22T05:33Z	c2/nicht-gelesen-p4-1221	376dc8cf91	COORD2	C2	CONTROLE-OK	20261219506321_n3_prognose_ist_ist_felder.sql	fix:v2_vertretung_nicht_erlaubt_1221	base bc9f9a37ce (3 commits)
 2026-12-22T05:38Z	c2/gardes-retrait4-q7-1222	db76f3c2d7	COORD2	C2	CONTROLE-OK	-	-	base a638160e5b (1 commits)
+2026-12-22T05:43Z	c2/gardes-retrait4-q9-1222	486786db18	COORD2	C2	CONTROLE-OK	-	-	base a638160e5b (1 commits)
+2026-12-22T05:44Z	c2/gardes-retrait4-q10-1222	37c0553b04	COORD2	C2	CONTROLE-OK	-	-	base dbfa2a166c (1 commits)
