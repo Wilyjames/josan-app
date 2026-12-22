@@ -31,6 +31,8 @@ const MONTAGE_KARTE = Object.fromEntries(["planspiel:quartier_autopilot_1218", "
 // ?zeit=1 (ZEIT 1218) : le Zeitregler du Leitstand pour la ville (planspiel:zeit_1218) et les semaines du curseur (zwilling:q6_konzept_1213)
 const ZEIT_KARTE = { "planspiel:zeit_1218": "an", "zwilling:q6_konzept_1213": "an" };
 // ?seit=1 (FIL 1218 · E3) : la clé du journal « Seit deinem letzten Blick » (planspiel:seit_blick_1218)
+// ?tempo=1 (TEMPO 1222) : planspiel:tempo_1222 AN, avec dix-huit semaines inventées de l'historique (zwilling_kette_woche)
+const TEMPO = q.get("tempo") === "1", TEMPO_KARTE = { "planspiel:tempo_1222": "an", ...(q.get("plan") === "1" ? { "planspiel:plan_konzept_1222": "an" } : {}) };   // &plan=1 : avec la ville du plan 1222
 const SEIT = q.get("seit"), SEIT_KARTE = { "planspiel:seit_blick_1218": "an" };
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
@@ -40,7 +42,7 @@ if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 //   scripts/visuel-v2-1219/ist-prod-1219-0050.json de l'essai) : concept:planspiel_1215, planspiel:autopilot_netz_1217,
 //   planspiel:soll_gesten_1217, zwilling:q6_konzept_1213
 const PROD_KARTE = { "planspiel:autopilot_netz_1217": "an", "planspiel:soll_gesten_1217": "an", "zwilling:q6_konzept_1213": "an" };
-const karte = q.get("an") === "1" ? { "concept:planspiel_1215": "an", ...(q.get("prod") === "1" ? PROD_KARTE : {}), ...(q.get("pult") === "1" ? { "planspiel:pupitre_1217": "an" } : {}), ...(q.get("live") === "1" ? { "planspiel:jumeau_live_1218": "an" } : {}), ...(q.get("bau") === "1" ? { "planspiel:baustellen_1218": "an" } : {}), ...(q.get("design") === "1" ? { "planspiel:design_premium_1218": "an" } : {}), ...(q.get("innen") === "1" ? INNEN_KARTE : {}), ...(q.get("montage") === "1" ? MONTAGE_KARTE : {}), ...(q.get("zeit") === "1" ? ZEIT_KARTE : {}), ...(SEIT ? SEIT_KARTE : {}) } : {};
+const karte = q.get("an") === "1" ? { "concept:planspiel_1215": "an", ...(TEMPO ? TEMPO_KARTE : {}), ...(q.get("prod") === "1" ? PROD_KARTE : {}), ...(q.get("pult") === "1" ? { "planspiel:pupitre_1217": "an" } : {}), ...(q.get("live") === "1" ? { "planspiel:jumeau_live_1218": "an" } : {}), ...(q.get("bau") === "1" ? { "planspiel:baustellen_1218": "an" } : {}), ...(q.get("design") === "1" ? { "planspiel:design_premium_1218": "an" } : {}), ...(q.get("innen") === "1" ? INNEN_KARTE : {}), ...(q.get("montage") === "1" ? MONTAGE_KARTE : {}), ...(q.get("zeit") === "1" ? ZEIT_KARTE : {}), ...(SEIT ? SEIT_KARTE : {}) } : {};
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 const Gestern = () => <section className="tb-modul tb-mz" data-anker="mein-zwilling"><h2>Mein digitaler Zwilling</h2><p className="tb-hinweis">Was heute über deine Funktionen bei dir liegt.</p></section>;
@@ -83,10 +85,11 @@ if (FAKE === "1") karte["fix:planspiel_keine_fakezahlen_1219"] = "an";
 const BODEN_KARTE = q.get("boden") === "1" ? { karte: { ...karte, ...(FAKE_KARTE.karte || {}), "fix:planspiel_boden_1219": "an" } } : {};
 if (q.get("boden") === "1") karte["fix:planspiel_boden_1219"] = "an";
 const LANGSAM = Math.max(0, Number(q.get("langsam")) || 0);   // ?kaputt=1 : la lecture échoue (appDatenLaden : quellen = null)
+const TEMPO_ZEILEN = Array.from({ length: 18 }, (_, i) => i - 18).flatMap((k) => { const b = 400 + ((k * 37) % 90), a = [1, 0.97, 0.95, 0.93, 0.8 + (((k + 40) * 7) % 13) / 100]; return a.map((x, i) => ({ montag: montag(k), glied: i + 1, stunden: Math.round(b * x * 10) / 10 })); });
 const laden = async () => (LANGSAM ? await new Promise((ok) => setTimeout(ok, LANGSAM)) : null, q.get("kaputt") === "1" ? (() => { throw new Error("Lesen gescheitert (Szene)"); })() : null, {
   ...FAKE_KARTE,
   ...BODEN_KARTE,
-  ...(BAU ? { leitstand: LEITSTAND } : {}),
+  ...(BAU ? { leitstand: TEMPO ? { ...LEITSTAND, historie: { zeilen: TEMPO_ZEILEN }, soll: { soll: [{ ziel: "gesamt", wert: 0.88, einheit: "anteil" }], darf_regeln: LEITUNG } } : LEITSTAND } : {}),
   soll: { soll: [{ ziel: "gesamt", wert: 0.88, einheit: "anteil" }], darf_regeln: LEITUNG },
   regler: { fristen: [], matrix: [], darf_regeln: LEITUNG },
   selbst: { global: 2, bereiche: [], darf: PROFIL === "chefin" },
@@ -108,5 +111,12 @@ const VERLAUF = [
 ];
 if (SEIT) laden.filPorten = { lesbar: async () => SEIT !== "aus", lesen: async ({ von }) => { window.__SEIT_VON = von; return { eintraege: SEIT === "leer" ? [] : VERLAUF, abgeschnitten: false }; },
   speicher: () => null, jetzt: () => new Date().toISOString(), sichtbar: () => true };
+// ?tempo=1 : le journal d'UNE semaine demandée (von inclus), inventé — cinq jours, neuf gestes par jour, une correction tardive le mercredi,
+// une ligne de la paie (jamais montrée). Rien d'autre n'est lu.
+if (TEMPO) laden.verlaufPorten = { lesbar: async () => true, lesen: async ({ von, bis }) => {
+  const t0 = Date.parse(von), E = [["05:40", "plan", "bestaetigt"], ["06:10", "fuhrpark", "uebergeben"], ["07:30", "material", "ausgegeben"], ["09:10", "plan", "bestaetigt"], ["11:20", "unterkunft", "gebucht"], ["13:05", "verwaltung", "geaendert"], ["14:15", "lohnfreigabe", "freigegeben"], ["15:40", "material", "ausgegeben"], ["17:30", "plan", "bestaetigt"]];
+  const L = [0, 1, 2, 3, 4].flatMap((d) => E.map(([z, domaene, aktion], i) => ({ id: `w${d}-${i}`, ts: new Date(t0 + d * 86400000 + (Number(z.slice(0, 2)) * 60 + Number(z.slice(3))) * 60000).toISOString(), domaene, aktion, rolle: "dispo" })));
+  L.push({ id: "k1", ts: new Date(t0 + 2 * 86400000 + 10 * 3600000).toISOString(), domaene: "plan", aktion: "geaendert", rolle: "dispo", ref: { korrigiert: "w0-0" }, vorher: "offen", nachher: "bestaetigt" });
+  window.__VERLAUF_VON = von; return { eintraege: L.filter((e) => e.ts <= bis), abgeschnitten: false }; } };
 const Tor = mitPlanspiel(Gestern, { akteur: () => ({ name: "Person A", drole: PROFIL }), laden });
 createRoot(document.getElementById("root")).render(<div className="app-bg"><main className="content" data-szene="bereit" style={{ padding: 24 }}><Tor /></main></div>);

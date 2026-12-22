@@ -42,15 +42,20 @@ export const ZEIT_CSS = `
 .ps1215 .pl-zeit-jetzt:hover{filter:brightness(1.08)}
 @media (pointer:coarse){.ps1215 .pl-zeitleiste .zqz-pfeil{width:2.75rem;min-height:2.75rem}.ps1215 .pl-zeit-jetzt{min-height:2.75rem}}
 @media (max-width:47.5rem){.ps1215 .pl-zeit{flex-basis:100%;order:5}.ps1215 .pl-zeitleiste,.ps1215 .pl-zeitleiste .zqz,.ps1215 .pl-zeitband{width:100%;max-width:none}.ps1215 .pl-zeitleiste .zqz-woche{flex:1}}
+.ps1215 .pl-zeit-tempo{display:inline-flex;align-items:center;min-height:2.5rem;padding:0 .875rem;border-radius:.875rem;border:1px solid var(--linie);background:var(--flaeche-hoch);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:700;white-space:nowrap;cursor:pointer}
+.ps1215 .pl-zeit-tempo:hover{border-color:var(--akzent)}
+.ps1215 .pl-zeit-tempo:focus-visible{outline:.125rem solid var(--akzent);outline-offset:.125rem}
+@media (pointer:coarse){.ps1215 .pl-zeit-tempo{min-height:2.75rem}}@media (max-width:47.5rem){.ps1215 .mit-tempo.mit-tempo.mit-tempo.mit-tempo .zqz{width:auto;flex:1 1 auto}.ps1215 .mit-tempo.mit-tempo.mit-tempo.mit-tempo .zqz-woche{padding:0}.ps1215 [data-plan1222] .mit-tempo.mit-tempo.mit-tempo.mit-tempo .zqz{flex-basis:0}.ps1215 [data-plan1222] .mit-tempo.mit-tempo.mit-tempo.mit-tempo .zqz-woche{flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important}.ps1215 .pl-zeit-tempo{min-height:2.875rem;padding:0 .625rem}.ps1215 .pl-zeit-tempo span{display:none}}
 `;
 
 /** La barre : le curseur, puis, hors « Jetzt », le bandeau. `stand` : l'heure de lecture du Leitstand (« 18.12. 21:40 ») ou null. */
-export function ZeitLeiste({ lage, heute, setzen, stand = null }) {
+export function ZeitLeiste({ lage, heute, setzen, stand = null, tempo = null }) {
   if (!lage || typeof setzen !== "function") return null;
   const t = ZEIT_TEXT[lage.art];
   return (
-    <div className="pl-zeitleiste" data-zeit={lage.art}>
+    <div className={typeof tempo === "function" ? "pl-zeitleiste mit-tempo" : "pl-zeitleiste"} data-zeit={lage.art}>
       <Zeitregler wert={lage.wert} heute={heute} zu={lage.zu} setzen={setzen} />
+      {typeof tempo === "function" ? <button type="button" className="pl-zeit-tempo" data-geste="zeit-tempo" aria-label="Zeit und Tempo" onClick={tempo}><span>Zeit und&nbsp;</span>Tempo</button> : null}
       {lage.jetzt || !t ? null : (
         <div className="pl-zeitband" role="status" aria-live="polite" data-art={lage.art}>
           <span className="pl-zeitband-k">

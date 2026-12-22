@@ -68,7 +68,7 @@ export function zeitBauen(app, { profil, heute, lesenFiche = null, wurzelBauen =
       app._zeitWurzel = wurzelBauen(platz); app._zeitPlatz = platz;
     }
     const stand = standText(lesezeit((app._q && app._q.leitstand) || null));
-    try { app._zeitWurzel.render(<ZeitLeiste lage={app.zeit} heute={heute} setzen={app.zeitSetzen} stand={stand} />); } catch (e) { console.error(e); }
+    try { app._zeitWurzel.render(<ZeitLeiste lage={app.zeit} heute={heute} setzen={app.zeitSetzen} stand={stand} tempo={"tempo" in app ? () => { if (window.PL && typeof window.PL.tempoOeffnen === "function") window.PL.tempoOeffnen(); } : null} />); } catch (e) { console.error(e); }
   };
   app.zeitSetzen = (wert) => {
     zeitAnwenden(app, wert, { heute, jetztFelder: app._jetzt, ableiten });

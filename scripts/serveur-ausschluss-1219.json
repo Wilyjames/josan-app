@@ -1,7 +1,7 @@
 {
  "regel": "n°52 + D4/D5 (COORD3 23:10Z) — NON PROUVÉ (serveur : bouchon, scan natif de vite) : TOUS les bancs à serveur hors suite par défaut, sauf exceptions prouvées (AUSNAHMEN)",
  "quelle": "docs/c3/serveur-bouchon-1219-bancs.txt",
- "anzahl": 428,
+ "anzahl": 429,
  "pfade": [
   "scripts/m3-css/sticky-peinture.test.js",
   "scripts/v10/kampagne/__tests__/j0-lauf3.test.mjs",
@@ -358,6 +358,7 @@
   "src/modules/planspiel1215/host/__tests__/planspiel-1215-sicherheit.test.js",
   "src/modules/planspiel1215/host/__tests__/puls-browser-1218.test.js",
   "src/modules/planspiel1215/host/__tests__/seit-browser-1218.test.js",
+  "src/modules/planspiel1215/host/__tests__/tempo-browser-1222.test.js",
   "src/modules/planspiel1215/host/__tests__/visuel-1219-browser.test.js",
   "src/modules/planspiel1215/host/__tests__/wenn-browser-1219.test.js",
   "src/modules/planspiel1215/host/__tests__/zeit-browser-1218.test.js",
