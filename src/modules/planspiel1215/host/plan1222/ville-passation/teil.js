@@ -19,6 +19,8 @@ import { fachLesen } from "./fach.js";
 import { schrankenFuer } from "./schranken.js";
 import { LESER } from "../../quellen.js";
 import { STIL } from "./stil.js";
+import { handAn } from "../hand/fenster.js";
+import { tagebuchLesen } from "../hand/tagebuchLesen.js";
 
 export const name = (p) => DROLE_LABEL[p] || "ein Profil";
 const RANG = { laeuft: 0, zurueck: 1, geplant: 2 };
@@ -40,9 +42,12 @@ export function PassationInnen({ profil, ich }) {
   }, [anker]);
   const w = useMemo(() => werkstatt(q, profil), [q, profil]);
   const fachLaden = useCallback(() => fachLesen(profil, { ich, heute: heuteIso(), q: Z.app && Z.app._q }), [profil, ich]);
-  const inhalt = createElement(Stockwerke, { fachLaden, key: profil, m, w, profil, ich, name, springen: hinein, zeigen: wegZeigen, geaendert: dossiersNeu, notizAn: tagesberichtUebergabeAn(), notizNeu: spaeter });
+  const wirkung = useMemo(() => ({ laden: tagebuchLesen, schichten: schichtenDerStadt, heute: heuteIso(), hand: handAn() }), [q]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const inhalt = createElement(Stockwerke, { fachLaden, wirkung, key: profil, m, w, profil, ich, name, springen: hinein, zeigen: wegZeigen, geaendert: dossiersNeu, notizAn: tagesberichtUebergabeAn(), notizNeu: spaeter });
   return createElement("div", { className: "vp-innen", ref: setAnker }, platz ? createPortal(inhalt, platz) : inhalt);
 }
+/** L'état commun de la ville (stunde/), s'il est là : les Schichten de la semaine ouverte. */
+function schichtenDerStadt() { try { const s = Z.app && Z.app.stunde; return s && Array.isArray(s.schichten) && s.schichten.length ? s.schichten : null; } catch { return null; } }
 /** Les étages d'un bâtiment, sur ce que la ville a déjà lu : dossiers, barrières, preuves. */
 export function werkstatt(q, profil, heute = heuteIso()) {
   if (!q) return null;

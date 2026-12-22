@@ -54,6 +54,13 @@ export function zelleAus(weeks) {
     return t.length === 1 ? t[0] : null;
   };
 }
+/** Une seule fois par lecture du plan (la même liste de semaines) : la ville se redessine souvent, le plan entier coûte des secondes. */
+const ZELLEN = new WeakMap();
+export function zelleJeLesung(weeks) {
+  if (!Array.isArray(weeks)) return zelleAus(weeks);
+  if (!ZELLEN.has(weeks)) ZELLEN.set(weeks, zelleAus(weeks));
+  return ZELLEN.get(weeks);
+}
 /** Un nom du plan → sa fiche de la Stammdatei déjà chargée par la fenêtre ; deux homonymes ou aucune fiche : null. */
 export const personAus = (name) => { const l = name ? liste(sicher(() => handFenster().stammdaten.mitarbeiter, [])).filter((x) => x.id && !x.geloescht && String(x.name || "").trim().toLowerCase() === String(name).trim().toLowerCase()) : []; return l.length === 1 ? { id: l[0].id, name: l[0].name } : null; };
 
@@ -64,7 +71,7 @@ export function quellenAus(app, { stand = null, karte = null } = {}) {
   for (const p of PROFILE) { const a = arbeitVon(stand, p); if (a) { ziele[p] = a.ziele; arbeit[p] = a.arbeit; } }
   return { katalog: kat ? kat.zeilen : null, vertretungen: kat && liste(kat.vertretungen).length ? kat.vertretungen : (q.regler && q.regler.matrix) || null, autonomie: q.autonomie || null,
     karte: karte || q.karte || sicher(readFromKarte), regelkreise: PROFIL_REGELKREISE, hebel: HEBEL, ziele, arbeit, schirme: schirmeVon(app),
-    faelle: app && app._profil ? { [app._profil]: fileVon(app) } : {}, zelle: zelleAus(q.leitstand && q.leitstand.weeks), person: personAus, zielFuer: (regel, p) => regel === "ausfall" ? "plan" : sicher(() => zielFuer(regel, p)) };
+    faelle: app && app._profil ? { [app._profil]: fileVon(app) } : {}, zelle: zelleJeLesung(q.leitstand && q.leitstand.weeks), person: personAus, zielFuer: (regel, p) => regel === "ausfall" ? "plan" : sicher(() => zielFuer(regel, p)) };
 }
 
 // une fois par lecture, par état et par jeu : la scène se redessine souvent, le catalogue a 1535 lignes

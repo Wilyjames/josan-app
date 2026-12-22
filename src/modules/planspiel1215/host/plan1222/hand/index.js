@@ -8,6 +8,7 @@ import { handgriff } from "./katalog.js";
 import { echtePorten } from "./porten.js";
 import { txt, isoVon, HandNein } from "./form.js";
 import { messungJetzt } from "./tagebuch.js";
+import { villePassationAn } from "../ville-passation/schalter.js"; import { fallVon } from "../ville-passation/fall.js";   // K5 22.12 (planspiel:ville_passation_1222 ; AUS : la ligne du Verlauf d'avant)
 import { villeFristenAn } from "../ville-fristen/schalter.js"; import { aenderungenVon, accordVon, wasGeht, lageErgaenzen } from "../ville-fristen/accord.js";   // VILLE-FRISTEN 22.12 (planspiel:ville_fristen_1222 ; AUS : la relecture d'avant, à l'identique) — §14.3, §16.8
 
 export { handAn, handFensterMelden } from "./fenster.js";
@@ -153,7 +154,7 @@ export async function handAusfuehren(plan, { ja = false, ohne: ohne0 = [], zuges
 /** Une ligne au Verlauf par « Übernehmen » (chaque geste de l'app a déjà la sienne) : ni nom de personne touchée, ni montant. */
 async function spur(p, aktion, plan, erg) {
   const wer = p.wer();
-  try { await p.verlauf({ domaene: "system", aktion, akteur: wer.name, rolle: p.profilName(wer.drole), ref: plan.planId || plan.id, vorher: null, nachher: erg.stand, details: { simuliertAm: plan.simuliertAm || null, ...(plan.titel ? { titel: plan.titel.slice(0, 120) } : null), ...(Number.isFinite(plan.erwartetStunden) ? { erwartetStunden: plan.erwartetStunden } : null), ...(plan.messung ? { messung: plan.messung } : null), schritte: erg.schritte.map((s) => ({ art: s.art, stand: s.stand })) } }); }
+  try { await p.verlauf({ domaene: "system", aktion, akteur: wer.name, rolle: p.profilName(wer.drole), ref: plan.planId || plan.id, vorher: null, nachher: erg.stand, details: { simuliertAm: plan.simuliertAm || null, ...(plan.titel ? { titel: plan.titel.slice(0, 120) } : null), ...(Number.isFinite(plan.erwartetStunden) ? { erwartetStunden: plan.erwartetStunden } : null), ...(plan.messung ? { messung: plan.messung } : null), schritte: erg.schritte.map((s) => { const fall = villePassationAn() ? fallVon(s.aktion) : null; return { art: s.art, stand: s.stand, ...(fall ? { fall } : null) }; }) } }); }
   catch (e) { console.warn("[hand] Verlauf", e && e.message); }
 }
 
