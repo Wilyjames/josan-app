@@ -7,7 +7,7 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 05:35Z UTC — P1, P2, P3 commis (pile P1 → P2 → P3) ; voisins en cours (pile P3 UTC + Berlin, P1 Berlin) ; puis push, lot_fini, PRÊT.
+- 05:14Z UTC — P1, P2, P3 commis (pile P1 → P2 → P3) ; voisins en cours (pile P3 UTC + Berlin, P1 Berlin) ; puis push, lot_fini, PRÊT.
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
