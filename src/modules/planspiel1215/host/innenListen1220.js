@@ -55,8 +55,8 @@ export function fahrgemeinschaftFlach(fahrten) {
 /** Les lectures existantes (lecture seule) : nom attendu par le lecteur → { ansichten, lesen, flach }. */
 export const LISTEN_PLAN = Object.freeze({
   mitarbeiter: Object.freeze({
-    unterkunft: { ansichten: ["unterkunft"], lesen: () => import("../../unterkunft/repository.js").then((m) => m.unterkunftRepository.liste()), flach: unterkunftFlach },
-    fahrgemeinschaft: { ansichten: ["fahrgemeinschaft"], lesen: () => import("../../fahrgemeinschaft/repository.js").then((m) => m.fahrgemeinschaftRepository.liste()), flach: fahrgemeinschaftFlach },
+    unterkunft: { ansichten: ["unterkunft"], lesen: async () => { const { unterkunftRepository } = await import("../../unterkunft/repository.js"); return unterkunftRepository.liste(); }, flach: unterkunftFlach },
+    fahrgemeinschaft: { ansichten: ["fahrgemeinschaft"], lesen: async () => { const { fahrgemeinschaftRepository } = await import("../../fahrgemeinschaft/repository.js"); return fahrgemeinschaftRepository.liste(); }, flach: fahrgemeinschaftFlach },
   }),
 });
 

@@ -34,7 +34,7 @@ function raumFiche(r, alle) {
 /** L'entrée ou la sortie : un bouton vers le bâtiment voisin ; son intérieur n'est pas ouvert → son nom seul. */
 const Tor = ({ n, aus = false, style, hin, children }) => (n.ziel ? <button type="button" className="gb-tor" data-aus={aus ? "" : undefined} style={style} onClick={hin(n)}>{children}</button> : <span className="gb-tor" data-aus={aus ? "" : undefined} data-nur="" style={style}>{children}</span>);
 
-export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nacht = true, aktionen = null, standZusatz = null, gestern = null, leiste = true, ficheZusatz = null }) {
+export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nacht = true, aktionen = null, standZusatz = null, gestern = null, leiste = true, ficheZusatz = null, werkzeug = null }) {
   const roh = innen && innen.modell1222, M = useMemo(() => zumZeichnen(roh), [roh]);
   const ort = (M && M.ort) || { schluessel: "", titel: "", von: null, nach: null };
   const merk = M ? ortGemerkt(`${ort.schluessel}|${M.kw || ""}`) : null;
@@ -184,6 +184,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
         <div className="el" ref={huelle} data-wahl={wahl ? "" : undefined} data-klein={faktor < 0.8 ? "" : undefined} data-winzig={faktor < 0.5 ? "" : undefined} data-schmal={schmal ? "" : undefined} onKeyDown={taste}>
           <header className="el-kopf"><div><p>{M.frage}</p><h2>{satz}</h2>{mehr && <p>{mehr}</p>}</div>
             <div className="gb-werkzeug">
+              {werkzeug && typeof gestern === "function" && <button type="button" className="gb-halt" data-werkzeug="" onClick={gestern}>{werkzeug}</button>}
               {halte.length > 0 && <button type="button" className="gb-halt" onClick={() => waehle(halte[(hier + 1) % halte.length].id)}>{hier < 0 ? "Zum ersten Halt" : halte.length > 1 ? `Nächster Halt (${hier + 1} von ${halte.length})` : "Der einzige Halt"}</button>}
               <span className="gb-zoom" role="group" aria-label="Größe"><button type="button" aria-label="Kleiner" onClick={() => zoom(faktor / 1.25)}>−</button><button type="button" aria-pressed={Math.abs(faktor - ganz) < 0.005} onClick={() => { setK(ganz); requestAnimationFrame(() => { if (rahmen.current) { rahmen.current.scrollLeft = 0; rahmen.current.scrollTop = 0; } }); }}>Ganz</button><button type="button" aria-label="Größer" onClick={() => zoom(faktor * 1.25)}>+</button></span>
             </div></header>

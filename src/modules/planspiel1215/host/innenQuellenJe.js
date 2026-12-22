@@ -34,33 +34,33 @@ const istFehler = (v) => istObj(v) && (v.fehler != null || v.error != null);
 /** Les lectures existantes, par domaine : nom attendu par le lecteur → () => la lecture de l'écran. */
 export const JE_DOMAENE = Object.freeze({
   kraftstoff: {
-    leitstand: () => import("../../kraftstoff/repository.js").then((m) => m.kraftstoffRepository.leitstand()),
-    fahrzeuge: () => import("../../kraftstoff/repository.js").then((m) => m.kraftstoffRepository.fahrzeuge()),
+    leitstand: async () => { const { kraftstoffRepository } = await import("../../kraftstoff/repository.js"); return kraftstoffRepository.leitstand(); },
+    fahrzeuge: async () => { const { kraftstoffRepository } = await import("../../kraftstoff/repository.js"); return kraftstoffRepository.fahrzeuge(); },
   },
-  fuhrpark: { uebersicht: () => import("../../fuhrpark/repository.js").then((m) => m.fuhrparkRepository.uebersicht()) },
+  fuhrpark: { uebersicht: async () => { const { fuhrparkRepository } = await import("../../fuhrpark/repository.js"); return fuhrparkRepository.uebersicht(); } },
   material: {
-    uebersicht: () => import("../../material/repository.js").then((m) => m.materialRepository.uebersicht()),
+    uebersicht: async () => { const { materialRepository } = await import("../../material/repository.js"); return materialRepository.uebersicht(); },
   },
-  unterkunft: { unterkuenfte: () => import("../../unterkunft/repository.js").then((m) => m.unterkunftRepository.liste()) },
+  unterkunft: { unterkuenfte: async () => { const { unterkunftRepository } = await import("../../unterkunft/repository.js"); return unterkunftRepository.liste(); } },
   fahrgemeinschaft: {
-    fahrgemeinschaften: () => import("../../fahrgemeinschaft/repository.js").then((m) => m.fahrgemeinschaftenRepository.liste()),
-    vorschlaege: () => import("../../fahrgemeinschaft/repository.js").then((m) => m.fgVorschlagRepository.liste()),
-    probleme: () => import("../../fahrgemeinschaft/repository.js").then((m) => m.fgProblemRepository.liste()),
+    fahrgemeinschaften: async () => { const { fahrgemeinschaftenRepository } = await import("../../fahrgemeinschaft/repository.js"); return fahrgemeinschaftenRepository.liste(); },
+    vorschlaege: async () => { const { fgVorschlagRepository } = await import("../../fahrgemeinschaft/repository.js"); return fgVorschlagRepository.liste(); },
+    probleme: async () => { const { fgProblemRepository } = await import("../../fahrgemeinschaft/repository.js"); return fgProblemRepository.liste(); },
   },
   projekte: {
-    projekte: () => import("../../projekte/repository.js").then((m) => m.projekteRepository.liste()),
-    nachtraege: () => import("../../projekte/repository.js").then((m) => m.projekteRepository.nachtraege()),
+    projekte: async () => { const { projekteRepository } = await import("../../projekte/repository.js"); return projekteRepository.liste(); },
+    nachtraege: async () => { const { projekteRepository } = await import("../../projekte/repository.js"); return projekteRepository.nachtraege(); },
   },
   qm: {
-    nichtkonformitaeten: () => import("../../../lib/audit/nichtkonformitaeten.js").then((m) => m.nichtkonformitaetenRepository.liste()),
+    nichtkonformitaeten: async () => { const { nichtkonformitaetenRepository } = await import("../../../lib/audit/nichtkonformitaeten.js"); return nichtkonformitaetenRepository.liste(); },
   },
 });
 
 /** PS-C3 1220 : la lecture de Kommunikation (en-têtes seulement, fils de la personne connectée — host/kommunikationQuelle.js). N'existe
  *  pour innenQuellenJe que sous fix:planspiel_innen_kommunikation_lesen_1220 AN ; JE_DOMAENE (ci-dessus) reste inchangé. */
 export const JE_KOMMUNIKATION = Object.freeze({
-  nachrichten: () => import("./kommunikationQuelle.js").then((m) => m.quelleLesen("nachrichten")),
-  faeden: () => import("./kommunikationQuelle.js").then((m) => m.quelleLesen("faeden")),
+  nachrichten: async () => { const { quelleLesen } = await import("./kommunikationQuelle.js"); return quelleLesen("nachrichten"); },
+  faeden: async () => { const { quelleLesen } = await import("./kommunikationQuelle.js"); return quelleLesen("faeden"); },
 });
 
 /** Les sources du relevé qui ne sont PAS lues ici (elles restent « nicht gelesen ») et pourquoi — la fiche les reprend. */

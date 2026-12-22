@@ -45,8 +45,8 @@ export function unterkunftBaustelleFlach(unterkuenfte, zuordnungen, baustellen) 
 }
 
 export const BAUSTELLE_LESEN = Object.freeze({
-  unterkuenfte: () => import("../../unterkunft/repository.js").then((m) => m.unterkunftRepository.liste()),
-  zuordnungen: () => import("../../unterkunft/repository.js").then((m) => m.unterkunftZuordnungRepository.liste()),
+  unterkuenfte: async () => { const { unterkunftRepository } = await import("../../unterkunft/repository.js"); return unterkunftRepository.liste(); },
+  zuordnungen: async () => { const { unterkunftZuordnungRepository } = await import("../../unterkunft/repository.js"); return unterkunftZuordnungRepository.liste(); },
 });
 
 const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null || (istObj(r) && (r.fehler != null || r.error != null)) ? null : r), () => null);

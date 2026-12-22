@@ -26,7 +26,8 @@ const DOM = {
 };
 export const W3_QUELLEN = Object.freeze({ ...DOM, master: DOM.administrator, chefin: [...DOM.antraege, ...DOM.finanzen, ...DOM.qm, ...DOM.signale, "nachtraege"].filter((n) => n !== "belege") });   // le Chefbüro décide ; les pièces sont dans leurs bâtiments
 /** L'écran qui ouvre chaque source (un seul suffit) ; null = la lecture juge elle-même. */
-export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab", "bilanz", "monat", "quartal"], ergebnisse: ["rentab", "defizit"], wirtschaft: ["projekte"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null,
+//  Rechnungen : seulement les écrans qui montrent vraiment des factures ; Bilanz, Monat et Quartal n'en montrent aucune.
+export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab"], ergebnisse: ["rentab", "defizit"], wirtschaft: ["projekte"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null,
   verwaltung: ["dokumente"], personen: ["stamm", "dokumente"], abweichungen: ["abweichungen", "qmcockpit"], einweisungen: ["plan"], schulungen: ["schulungen"], unfaelle: null, auditmappen: ["auditmappe"], konten: ["stamm"], projekte: ["projekte"], nachtraege: ["projekte"], meldungen: null });
 /** Les droits d'écrire que les gestes demandent. */
 export const W3_BEREICHE = Object.freeze(["antraege", "abwesenheit", "nichtkonformitaet", "nichtkonformitaet_massnahme", "nichtkonformitaet_abschluss", "audit_mappe", "kosten", "ln", "nachtrag", "nachtrag_entscheiden", "projekte", "verwaltung", "plan", "nachrichten", "dateien"]);
@@ -54,20 +55,20 @@ export const W3_LESER = Object.freeze({
     const { leseFehlerFuer } = await import("../../../lib/leseFehler.js");
     return leseFehlerFuer(["state:projekte", "state:nachtraege"]) ? null : w;
   },
-  wirtschaft: (o) => import("./wirtschaftLesen1222.js").then((m) => m.wirtschaftGemerkt(o)).then((r) => r.bild),
+  wirtschaft: async (o) => { const { wirtschaftGemerkt } = await import("./wirtschaftLesen1222.js"); return (await wirtschaftGemerkt(o)).bild; },
   abweichungen: async (profil) => {
     const [N, R, V, F] = await Promise.all([import("../../../lib/audit/nichtkonformitaeten.js"), import("../../../lib/roles.js"), import("../../../lib/verlauf.js"), import("../../../lib/leseFehler.js")]);
     const alle = await N.nichtkonformitaetenRepository.liste();
     return F.leseFehlerFuer(N.NK_KEY) ? null : N.nkSichtbarFuer(alle, { drole: profil, person: V.verlaufAkteur(), schreibRechte: R.schreibRechteAktuell() });
   },
-  verwaltung: () => import("./verwaltungLesen1220.js").then((m) => m.verwaltungLesen1220()),
+  verwaltung: async () => { const { verwaltungLesen1220 } = await import("./verwaltungLesen1220.js"); return verwaltungLesen1220(); },
   qm: () => import("./qmLesen1220.js").then((m) => m.JE_QM_1220.qm),
-  rechnreg: () => import("./innenFinanzenLesen1220.js").then((m) => m.JE_FINANZEN_1220.rechnreg()),
-  tauschDaten: (antrag) => import("../../antraege/tauschPruefungLesen1213.js").then((m) => m.tauschPruefungDaten(antrag)),
+  rechnreg: async () => { const { JE_FINANZEN_1220 } = await import("./innenFinanzenLesen1220.js"); return JE_FINANZEN_1220.rechnreg(); },
+  tauschDaten: async (antrag) => { const { tauschPruefungDaten } = await import("../../antraege/tauschPruefungLesen1213.js"); return tauschPruefungDaten(antrag); },
   async post() { const m = await import("./kommunikationQuelle.js"); if (!(await m.darfLesen())) return null; const ich = await m.sitzungsIch(); return ich ? { roh: await m.rohLesen(), ich } : null; },
   async konten() { const { supabase } = await import("../../../supabase.js"), { data, error } = await supabase.functions.invoke("admin-accounts", { body: { action: "list" } }); return error || !data || !Array.isArray(data.profiles) ? null : data.profiles; },
-  belege: (nur) => import("./innenW3Belege1222.js").then((m) => m.belegeLesen(nur)),
-  meldungen: (profil) => import("./innenMeldungen1220.js").then((m) => m.innenMeldungenLesen(m.sitzungsWer(profil))),
+  belege: async (nur) => { const { belegeLesen } = await import("./innenW3Belege1222.js"); return belegeLesen(nur); },
+  meldungen: async (profil) => { const { innenMeldungenLesen, sitzungsWer } = await import("./innenMeldungen1220.js"); return innenMeldungenLesen(sitzungsWer(profil)); },
 });
 
 /** La réunion des aides de l'écran, chargées à la demande (jamais au démarrage de la ville). */

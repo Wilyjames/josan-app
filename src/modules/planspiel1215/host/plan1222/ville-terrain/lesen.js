@@ -36,10 +36,10 @@ export function papiereFuer(vw, qualis, v, istMedizinisch) {
 }
 /** Une source → l'écran qui la montre aujourd'hui → sa lecture existante. */
 export const LESUNGEN = Object.freeze({
-  fahrgemeinschaften: ["fahrgemeinschaft", () => import("../../../../fahrgemeinschaft/repository.js").then((m) => m.fahrgemeinschaftenRepository.liste())],
-  fuhrpark: ["fzliste", (v) => import("../../../../fuhrpark/repository.js").then((m) => m.fuhrparkRepository.uebersicht()).then((fp) => gelesen("state:fuhrpark", fuhrparkFuer(fp, v)))],
+  fahrgemeinschaften: ["fahrgemeinschaft", async () => { const { fahrgemeinschaftenRepository } = await import("../../../../fahrgemeinschaft/repository.js"); return fahrgemeinschaftenRepository.liste(); }],
+  fuhrpark: ["fzliste", async (v) => { const { fuhrparkRepository } = await import("../../../../fuhrpark/repository.js"); const fp = await fuhrparkRepository.uebersicht(); return gelesen("state:fuhrpark", fuhrparkFuer(fp, v)); }],
   papiere: ["dokumente", (v) => Promise.all([import("../../../../verwaltung/repository.js"), import("../../../../verwaltung/logic.js"), kv("state:qualis")()]).then(async ([m, l, qu]) => gelesen("state:verwaltung", papiereFuer(await m.verwaltungRepository.uebersicht(), qu, v, l.istMedizinisch)))],
-  unterkuenfte: ["unterkunft", () => import("../../../../unterkunft/repository.js").then((m) => m.unterkunftRepository.liste())],
+  unterkuenfte: ["unterkunft", async () => { const { unterkunftRepository } = await import("../../../../unterkunft/repository.js"); return unterkunftRepository.liste(); }],
   ln: ["ln", kv("state:ln")],
   anwesen: ["plan", kv("state:anwesen")],
 });

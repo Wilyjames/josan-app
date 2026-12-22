@@ -129,7 +129,7 @@ describe("fix:planspiel_innen_qm_lesen_1220", () => {
   it("⑥ lecture seule : le fichier n'appelle que liste() et verbandbuch(), aucune écriture, aucune paie, aucun Projekte", () => {
     const quelle = fs.readFileSync(path.join(__dirname, "..", "qmLesen1220.js"), "utf8").replace(/\/\/.*$/gm, "");
     expect(/\b(sSet|sEntfernen|sSeriell|dualSchreiben|insert|upsert|delete|remove|setItem|rpc|fetch|setInterval|setTimeout|postMessage|sende|melde|melden|bearbeiten|anlegen|zurueckziehen|wiederherstellen)\b|\.update\(/.test(quelle)).toBe(false);
-    expect([...quelle.matchAll(/\.(auditMappeRepository|arbeitsunfallRepository)\.(\w+)\(/g)].map((m) => `${m[1]}.${m[2]}`).sort()).toEqual(["arbeitsunfallRepository.verbandbuch", "auditMappeRepository.liste"]);
+    expect([...quelle.matchAll(/return (auditMappeRepository|arbeitsunfallRepository)\.(\w+)\(/g)].map((m) => `${m[1]}.${m[2]}`).sort()).toEqual(["arbeitsunfallRepository.verbandbuch", "auditMappeRepository.liste"]);
     const imports = [...quelle.matchAll(/(?:import|from)\s*\(?\s*["']([^"']+)["']/g)].map((m) => m[1]).sort();
     expect(imports).toEqual(["../../../data/repositories/auditMappe.js", "../../../lib/schalterKarte.js", "../../arbeitsunfall/repository.js", "../lesen/innen/_innen.js", "./verwaltungLesen1220.js"]);
     expect(new RegExp(["l", "ohn"].join(""), "i").test(quelle)).toBe(false);

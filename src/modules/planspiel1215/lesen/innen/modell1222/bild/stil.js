@@ -46,6 +46,7 @@ button.el-geste{width:100%;cursor:pointer}
 .el .gb-werkzeug{display:flex;flex-wrap:wrap;gap:.5rem}
 .el :is(.gb-halt,.gb-zoom button,.gb-gestern){min-height:2.75rem;min-width:2.75rem;padding:0 1rem;border:1px solid var(--el-rand);border-radius:999rem;background:var(--el-kn);cursor:pointer;color:var(--tinte,#F2F7FA)}
 .el .gb-halt{border-color:var(--el-rot);font-weight:650}
+.el .gb-halt[data-werkzeug]{border-color:var(--el-cy)}
 .el .gb-zoom{display:flex;gap:.25rem}
 .el .gb-gestern{margin-top:.75rem}
 .el .gb-platz{position:relative;display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);align-items:start}

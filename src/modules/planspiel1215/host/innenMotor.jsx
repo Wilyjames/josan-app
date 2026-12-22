@@ -10,6 +10,7 @@
 // ============================================================
 import React from "react";
 import { createRoot } from "react-dom/client";
+import { innenModellAn } from "../../../lib/planspielInnenModell1222.js";   // C2-PS-INNEN-W3 1222
 import { INNEN_SCHALTER, INNEN_MODULE, innenWas, innenLesen, innenMotorAn, innenDomaeneAn } from "./innen.js";
 import { innenMeldungenAn, sitzungsWer } from "./innenMeldungen1220.js";   // P-INNEN-MELDUNGEN 1220 (fix:planspiel_innen_meldungen_1220, AUS : rien)
 import { InnenSchicht } from "./innenSchicht.jsx";
@@ -143,6 +144,11 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
   // QUELLEN : la minute de lecture d'un modèle lu à l'ouverture (Zentrale, Quartiere) ; les autres : celle de la lecture de l'hôte
   const LESEMINUTE = new WeakMap();
   const gelesenUm = (r) => { try { if (r && r.modell && typeof r.modell === "object") LESEMINUTE.set(r.modell, Math.floor(Date.now() / 60000)); } catch { /* modèle gelé */ } return r; };
+  // C2-PS-INNEN-W3 1222 (planspiel:innen_modell_1222, AUS : `r` tel quel) : « Zeit » et « Probe » ouvrent leur bâtiment, l'outil reste derrière son bouton
+  const mitGebaeude = async (r, w0) => {
+    if (!innenModellAn(an) || !r || r.art !== "innen" || !w0 || w0.art !== "innen") return r;
+    try { const b = await innenLesen(w0.ref, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an }), M = b && b.modell && b.modell.modell1222; return M ? { ...r, modell: { ...r.modell, modell1222: M } } : r; } catch { return r; }
+  };
   const lesen = async (ref) => {
     if (ref === DOSSIER_ZIEL && dossierInnenAn(an)) return dossierLesen({ ...(an ? { an } : {}) });   // P-V2-DOSSIER-INNEN 1221 (AUS : le chemin d'hier)
     if (ref && typeof ref === "object" && ref.domaene === "zentrale") {   // MONTAGES · E6
@@ -154,7 +160,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     if (ref && typeof ref === "object" && ref.domaene === ZEIT_ORT_DOMAENE || ref === ZEIT_ORT_OBJEKTE) {   // L3 1221 (AUS : « aus », rien lu) ; « Alle Objekte des Orts » : l'intérieur d'hier, sans le montage
       const w0 = (() => { try { return innenWas(ZEIT_ORT_ELEMENT, optWas()); } catch { return null; } })();
       if (ref === ZEIT_ORT_OBJEKTE) { if (!(w0 && w0.art === "innen")) return { art: "kein", id: ZEIT_ORT_ELEMENT, text: "Kein Inneres." }; ohneZeitOrt += 1; try { return await lesen(w0.ref); } finally { ohneZeitOrt -= 1; } }
-      return zeitOrtLesen(ref, { profil, heute, objekte: !!(w0 && w0.art === "innen"), ...(an ? { an } : {}) });
+      return mitGebaeude(await zeitOrtLesen(ref, { profil, heute, objekte: !!(w0 && w0.art === "innen"), ...(an ? { an } : {}) }), w0);
     }
     if (ref && typeof ref === "object" && ref.domaene === "quartiere") {   // MONTAGES · E5
       if (!quartiereAn(profil, ...(an ? [an] : []))) return { art: "aus", domaene: "quartiere" };
@@ -170,7 +176,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     if (ref && typeof ref === "object" && ref.domaene === WENN_R3_DOMAENE || ref === WENN_R3_OBJEKTE) {   // L5 1221 (AUS : « aus », rien lu) ; « Alle Objekte des Orts » : l'intérieur d'hier, sans le montage
       const w0 = (() => { ohneWennR3 += 1; try { return innenWas(WENN_R3_ELEMENT, optWas()); } catch { return null; } finally { ohneWennR3 -= 1; } })();
       if (ref === WENN_R3_OBJEKTE) { if (!(w0 && w0.art === "innen")) return { art: "kein", id: WENN_R3_ELEMENT, text: "Kein Inneres." }; ohneWennR3 += 1; try { return await lesen(w0.ref); } finally { ohneWennR3 -= 1; } }
-      return wennR3Lesen(ref, { profil, heute, objekte: !!(w0 && w0.art === "innen"), ...(an ? { an } : {}) });
+      return mitGebaeude(await wennR3Lesen(ref, { profil, heute, objekte: !!(w0 && w0.art === "innen"), ...(an ? { an } : {}) }), w0);
     }
     let zd = null;
     if (typeof ref === "string" && /^[a-z]+:/.test(ref.trim())) { try { zd = (await zielTabelle()).zielDomaene || null; } catch { zd = null; } }
@@ -244,7 +250,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     return W;
   };
   const ansichtMitAblauf = async (domaene) => {
-    if (domaene === ZEIT_ORT_DOMAENE) { try { const m = await ZEIT_ORT_ANSICHT(); return (m && m.default) || null; } catch { return null; } }   // L3 1221 : la vue du lieu « Zeit » (seulement si le montage a rendu « zeitort »)
+    if (domaene === ZEIT_ORT_DOMAENE) { try { const m = await ZEIT_ORT_ANSICHT(), Z = (m && m.default) || null; return Z && innenModellAn(an) ? (await import("./innenAnsichten.js")).mitHuelle(Z, domaene) : Z; } catch { return null; } }   // L3 1221 : la vue du lieu « Zeit » (seulement si le montage a rendu « zeitort »)
     const A = await ansichtLaden(domaene);
     if (typeof A !== "function" || !innenDomaeneAn("ablauf", an)) return A;
     const je = domaene === "ablauf" ? MIT.ablauf : MIT.andere;

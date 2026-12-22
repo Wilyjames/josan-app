@@ -35,9 +35,9 @@ export const QUELLEN = Object.freeze({
     const l = await N.nichtkonformitaetenRepository.liste();
     return Array.isArray(l) && !F.leseFehlerFuer(N.NK_KEY) ? l.map((n) => ({ ...n, status: N.nkStatus(n) })) : null;
   },
-  verbandbuch: () => import("../../../../arbeitsunfall/repository.js").then((m) => m.arbeitsunfallRepository.verbandbuch()),
+  verbandbuch: async () => { const { arbeitsunfallRepository } = await import("../../../../arbeitsunfall/repository.js"); return arbeitsunfallRepository.verbandbuch(); },
   // les 60 derniers jours (la lecture du bureau est bornée)
-  bautagebuch: ({ heute }) => import("../../../../bautagebuch/repository.js").then((m) => m.bautagebuchRepository.liste(tagVor(heute, 60), heute)),
+  bautagebuch: async ({ heute }) => { const { bautagebuchRepository } = await import("../../../../bautagebuch/repository.js"); return bautagebuchRepository.liste(tagVor(heute, 60), heute); },
   async lnMail() {
     const { supabase } = await import("../../../../../supabase.js");
     const { data, error } = await supabase.from("ln_mail_eingang").select("id,status,empfangen_am").order("id", { ascending: false }).limit(100);

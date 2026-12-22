@@ -62,7 +62,7 @@ describe("innenListenBaustelle", () => {
 describe("aucune écriture", () => {
   const src = fs.readFileSync(path.resolve(__dirname, "../innenListenBaustelle1220.js"), "utf8");
   it("seulement .liste() des deux dépôts", () => {
-    expect([...src.matchAll(/\.(unterkunft\w*Repository)\.(\w+)\(/g)].map((m) => `${m[1]}.${m[2]}`).sort()).toEqual(["unterkunftRepository.liste", "unterkunftZuordnungRepository.liste"]);
+    expect([...src.matchAll(/return (unterkunft\w*Repository)\.(\w+)\(/g)].map((m) => `${m[1]}.${m[2]}`).sort()).toEqual(["unterkunftRepository.liste", "unterkunftZuordnungRepository.liste"]);
     expect(src).not.toMatch(/\b(insert|update|upsert|delete|rpc|fetch|sSet|anlegen|aendern|loeschen|belegen|beenden|speichern)\s*\(/);
     expect(src).not.toMatch(new RegExp(["loh" + "n", "gehalt", "betrag", "preis"].join("|"), "i"));
     expect(src).not.toMatch(/<select|\(\?<[=!]/);

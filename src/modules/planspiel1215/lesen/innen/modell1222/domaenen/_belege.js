@@ -19,6 +19,7 @@ export function belegObjekt(k, z, raeume) {
   const stand = z.aushang ? (zu ? "Aushang beendet" : "Hängt aus") : z.luecke ? [z.luecke, ohneDatei && "die Datei fehlt"].filter(Boolean).join(", ") : ohneDatei ? "Die Datei fehlt" : z.urteil === "nein" ? "Abgelehnt" : z.urteil === "ja" ? "Angenommen" : z.wartet === "unterschrift" ? "Gesendet, Unterschrift fehlt" : zu ? "Geprüft"
     : z.zugeordnet === false ? "Erhalten, noch nicht zugeordnet" : geprueft ? "Geprüft, Annahme fehlt" : z.stand === "in_bearbeitung" ? "Wird geprüft" : z.stand == null ? "Erhalten, Prüfstand nicht gelesen" : "Erhalten, Prüfung fehlt";
   const g = z.kategorie === "au" ? k.geste("pruefen", "Nachweis prüfen", "abwesenheiten", { bereich: "abwesenheit" }) : z.kategorie === "ma_dokument" ? k.geste("pruefen", "Nachweis prüfen", "dokumente", { bereich: "verwaltung" }) : k.geste("pruefen", "Datei prüfen", "datencenter", { bereich: "dateien" });
+  const ansehen = k.geste("ansehen", "Datei ansehen", "datencenter") || (z.kategorie === "au" ? k.geste("ansehen", "Nachweis ansehen", "abwesenheiten") : z.kategorie === "ma_dokument" ? k.geste("ansehen", "Nachweis ansehen", "dokumente") : null);   // chaque pièce reçue a son lien, close ou non
   return objekt({
     id: `beleg:${txt(z.id)}`, art: z.kategorie === "au" || z.kategorie === "rechnung" ? "beleg" : "dokument", name: [z.zurueck ? "Unterschriebenes Dokument zurück" : wort, txt(z.titel), wer || txt(z.baustelle)].filter(Boolean).join(" – "),
     stufe: zu ? (z.aushang && !(z.frist && k.tag && isoTag(z.frist) < k.tag) ? raeume.neu : raeume.fertig) : inArbeit ? raeume.pruefung : raeume.neu,
@@ -28,7 +29,7 @@ export function belegObjekt(k, z, raeume) {
     bedingungen: [bedingung("erhalten", "Datei erhalten", !ohneDatei), ...(z.aushang ? [] : [z.zugeordnet == null ? null : bedingung("zugeordnet", "Zugeordnet", z.zugeordnet), bedingung("geprueft", "Geprüft", geprueft), angenommen])],
     fuenf: { geplant: z.aushang && deDatum(z.frist) ? `Gültig bis ${deDatum(z.frist)}` : wort, getan: deDatum(z.am) ? `Erhalten am ${deDatum(z.am)}${von ? ` von ${von}` : ""}` : null, beweise: z.freigegeben ? "Datei lag vor" : z.datei ? "Datei liegt vor" : null,
       fehlt: z.luecke ? "Eintrag im Rechnungsausgang" : ohneDatei ? "Datei" : zu || z.aushang ? "Nichts" : z.zugeordnet === false ? "Zuordnung" : z.wartet === "unterschrift" ? "Unterschrift" : geprueft ? "Annahme" : z.stand == null && z.urteil == null ? null : "Prüfung" },
-    gesten: zu || z.aushang ? [] : [g],
+    gesten: zu || z.aushang ? [ansehen] : [g || ansehen],
   });
 }
 
