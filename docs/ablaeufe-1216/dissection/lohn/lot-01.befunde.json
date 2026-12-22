@@ -22,7 +22,7 @@
      "nr": 1,
      "geste": "woche.weekEinsaetze",
      "titel_de": "Einsätze der Woche ableiten (Name, Netto, Wirkung, Tor, Durchführung)",
-     "beleg": "src/lib/woche.js:832",
+     "beleg": "src/lib/woche.js:782",
      "schreibt": "nichts (Rechnung im Speicher)",
      "profil": "system",
      "auch": [],
@@ -39,13 +39,13 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "src/lib/schichtKern.js:178",
+      "4": "src/lib/schichtKern.js:289",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/woche.js:832"
+      "beleg": "src/lib/woche.js:782"
      },
      "schutz": "garde.bestaetigungsTor"
     },
@@ -1438,7 +1438,7 @@
    "id": "garde.bestaetigungsTor",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/lib/schichtKern.js:178",
+   "beleg": "src/lib/schichtKern.js:289",
    "text_de": "Nicht bestätigte zusagepflichtige Schicht ab 04.08.2026 erhält NICHT_BESTAETIGT (kein Lohn, kein LN).",
    "als_regler_de": "Regler Bestätigungs-Tor: Standard = heute (kein Lohn); höhere Stufen könnten nach Ja der Einsatzleitung zählen lassen."
   },
@@ -1526,25 +1526,25 @@
    "quelle": "D5bis",
    "eintrag": "ks-schaetz-waechter/serverQuellen.js:21 Import unpackWeek aus lib/woche.js",
    "ablauf": "DL.lohn.lohnRechnen",
-   "beleg": "src/lib/woche.js:596"
+   "beleg": "src/lib/woche.js:546"
   },
   {
    "quelle": "D5bis",
    "eintrag": "Zwilling-/Regler-Module importieren weekEinsaetze/geplanteSchicht aus lib/woche.js (machbarkeit, quellen, conceptReste, kettePremium, leitstand, q2, q3, r36, raccord7, stundenKette, verhalten/*)",
    "ablauf": "DL.lohn.lohnRechnen",
-   "beleg": "src/lib/woche.js:832"
+   "beleg": "src/lib/woche.js:782"
   },
   {
    "quelle": "D5bis",
    "eintrag": "GeldZwilling.jsx:9 / FuhrparkGeldZwilling.jsx:9 Import allEinsaetze aus lib/woche.js",
    "ablauf": "DL.lohn.lohnRechnen",
-   "beleg": "src/lib/woche.js:931"
+   "beleg": "src/lib/woche.js:881"
   },
   {
    "quelle": "D5bis",
    "eintrag": "erfahrung/lesen.js:32 Import zusatzNormalisieren; lageQuellen.js:31 blockHatEinsatz; AppZwilling.jsx:12 weekIndexForDate; MaZwilling.jsx:18 nextShifts (lib/woche.js)",
    "ablauf": "DL.lohn.lohnRechnen",
-   "beleg": "src/lib/woche.js:386"
+   "beleg": "src/lib/woche.js:336"
   },
   {
    "quelle": "D4",

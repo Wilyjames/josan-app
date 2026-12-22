@@ -2,7 +2,7 @@
 
 Relevé dans le CODE, lu ligne par ligne (registre `lohn/registre-lecture.json`, contrôle `scripts/lecture/registre-pruefen.mjs`). Rassemblé par `lohn/zusammenfuehren.mjs`. Exception de la Geschäftsführung : la paie est LUE, aucune ligne de code n'est modifiée.
 
-Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54046 lignes.
+Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 53996 lignes.
 
 ## Zählung
 
@@ -591,7 +591,7 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54046 lignes.
 
 | # | Geste | Profil | Regler | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `woche.weekEinsaetze`<br><sub>Einsätze der Woche ableiten (Name, Netto, Wirkung, Tor, Durchführung) · src/lib/woche.js:832</sub> | system<br><sub>src/lib/lohnsaetze.js:153</sub> | keiner / keine<br><sub>src/lib/woche.js:832</sub><br>Schutz garde.bestaetigungsTor | Regler ohne Wirkung: Zeigt die abgeleiteten Einsätze an.<br><sub>—</sub> | Regler ohne Wirkung: Schlägt Korrekturen am Plan vor.<br><sub>—</sub> | Regler ohne Wirkung: Korrigiert nach Ja.<br><sub>—</sub> | Leitet immer selbst ab – fest verdrahtet, unabhängig von jeder Stufe (Bestätigungs-Tor und Durchführung entscheiden über Lohn ja/nein).<br><sub>src/lib/schichtKern.js:178</sub> | Regler ohne Wirkung: Lernt Ausnahmen selbst.<br><sub>—</sub> |
+| 1 | `woche.weekEinsaetze`<br><sub>Einsätze der Woche ableiten (Name, Netto, Wirkung, Tor, Durchführung) · src/lib/woche.js:782</sub> | system<br><sub>src/lib/lohnsaetze.js:153</sub> | keiner / keine<br><sub>src/lib/woche.js:782</sub><br>Schutz garde.bestaetigungsTor | Regler ohne Wirkung: Zeigt die abgeleiteten Einsätze an.<br><sub>—</sub> | Regler ohne Wirkung: Schlägt Korrekturen am Plan vor.<br><sub>—</sub> | Regler ohne Wirkung: Korrigiert nach Ja.<br><sub>—</sub> | Leitet immer selbst ab – fest verdrahtet, unabhängig von jeder Stufe (Bestätigungs-Tor und Durchführung entscheiden über Lohn ja/nein).<br><sub>src/lib/schichtKern.js:289</sub> | Regler ohne Wirkung: Lernt Ausnahmen selbst.<br><sub>—</sub> |
 | 2 | `lohn.lohnVoll`<br><sub>Lohn einer Schicht rechnen (Satz, Grundlohn, Zuschläge, Ist vor Plan, Konstat-Pflicht) · src/lib/lohn.js:852</sub> | system<br><sub>src/lib/lohnsaetze.js:153</sub> | keiner / keine<br><sub>src/lib/lohn.js:852</sub><br>Schutz lohn.konstatPflicht | Regler ohne Wirkung: Meldet nur die Abweichung.<br><sub>—</sub> | Regler ohne Wirkung: Schlägt einen Betrag vor.<br><sub>—</sub> | Regler ohne Wirkung: Setzt den Betrag nach Ja.<br><sub>—</sub> | Rechnet immer selbst nach den Regeln und Schaltern; Konstat-Pflicht (lohn.js:851) hält eine unkonstatierte Schicht zurück.<br><sub>src/lib/lohn.js:852</sub> | Regler ohne Wirkung: Passt Regeln selbst an.<br><sub>—</sub> |
 
 ### `DL.lohn.mindestGrundPflicht` — Lohnmanager-Abrechnung unter dem 8-h-Minimum nur mit Grund
@@ -1049,7 +1049,7 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54046 lignes.
 |---|---|---|---|---|---|
 | katalog.paie.monatsabschluss | lohn_1 | 1 | `src/lib/zwilling/katalog.js:153` | SCHUTZ_ABLAUF paie für monatsabschluss_lohn und jede personal_lohn-Funktion; Niveau gedeckelt auf NIVEAU_SCHUTZ_MAX = 1 (katalog.js:360). | Statt fester Kappe einen Regler je Ablauf (Standard 1 = heute): 2 Vorschau mit Vorschlag, 3 Abschluss nach Ja der Lohnbuchhaltung, 4 Abschluss selbst wenn abschlussPruefung grün, 5 lernt Fristen. |
 | lohn.konstatPflicht | lohn_0 | 0 | `src/lib/lohn.js:851` | Vergangene bestätigte Schicht ab 01.10.2026 ohne Durchführungs-Konstat und ohne Ist wird nicht bezahlt (KONSTAT_OFFEN, pending). | Regler Konstat-Pflicht: 0 = heute (nicht bezahlt), 1 = Glocke an Einsatzleitung, 2 = Vorschlag durchgeführt aus Plan, 3 = nach Ja konstatieren, 4 = selbst konstatieren wenn Ist vorhanden. |
-| garde.bestaetigungsTor | lohn_0 | 0 | `src/lib/schichtKern.js:178` | Nicht bestätigte zusagepflichtige Schicht ab 04.08.2026 erhält NICHT_BESTAETIGT (kein Lohn, kein LN). | Regler Bestätigungs-Tor: Standard = heute (kein Lohn); höhere Stufen könnten nach Ja der Einsatzleitung zählen lassen. |
+| garde.bestaetigungsTor | lohn_0 | 0 | `src/lib/schichtKern.js:289` | Nicht bestätigte zusagepflichtige Schicht ab 04.08.2026 erhält NICHT_BESTAETIGT (kein Lohn, kein LN). | Regler Bestätigungs-Tor: Standard = heute (kein Lohn); höhere Stufen könnten nach Ja der Einsatzleitung zählen lassen. |
 | recht.lohnNurLesen | garde_0 | 0 | `src/lib/lohnsaetze.js:851` | Profil, das Löhne sieht aber nicht schreibt, wird beim Ändern des Lohnteils abgewiesen (kein_recht). | Kein Autonomie-Regler: Rechtsgrenze; bleibt 0 für den Zwilling ohne lohn.saetze_pflegen. |
 | garde.monatGeschlossen | garde_0 | 0 | `src/modules/lohn/azk.js:90` | AZK-Korrektur, AZK-Einstellung (azkEinstellungen.js:79) und Monatsentscheid (azkEinstellungen.js:146) werden in einem geschlossenen Monat verweigert. | Fest bleibt: kein Schreiben in geschlossenen Monat; Stufe 2 könnte den Folgemonat vorschlagen. |
 | garde.abzuegeGeladen | garde_0 | 0 | `src/modules/lohn/abzugSperre.js:21` | Export und Abschluss gesperrt, solange Vorschuss-/Kraftstoff-/Fuhrpark-Abzüge laden oder fehlerhaft sind; ebenso DATEV ohne AZK-Kette (azkAuszahlungRegel.js:224). | Keine Stufe: Datenvollständigkeits-Garde, für jede Stufe ≥ 4 Voraussetzung. |
@@ -1182,10 +1182,10 @@ Nicht berührt durch diesen Perimeter (andere Dissektionen): abwesenheit_ersatz,
 | D5bis | uhrzeitOffen1215.js:13 Import statusWirkung aus lib/lohn.js | DL.lohn.lohnRechnen | `src/lib/lohn.js:89` |
 | D5bis | AushangVorSchicht.jsx:14 Import isSakraFn aus lib/lohn.js | DL.lohn.lohnRechnen | `src/lib/lohn.js:1052` |
 | D5bis | ks-schaetz-waechter/serverQuellen.js:22 Import normSd aus lib/lohn.js | DL.lohn.lohnRechnen | `src/lib/lohn.js:930` |
-| D5bis | ks-schaetz-waechter/serverQuellen.js:21 Import unpackWeek aus lib/woche.js | DL.lohn.lohnRechnen | `src/lib/woche.js:596` |
-| D5bis | Zwilling-/Regler-Module importieren weekEinsaetze/geplanteSchicht aus lib/woche.js (machbarkeit, quellen, conceptReste, kettePremium, leitstand, q2, q3, r36, raccord7, stundenKette, verhalten/*) | DL.lohn.lohnRechnen | `src/lib/woche.js:832` |
-| D5bis | GeldZwilling.jsx:9 / FuhrparkGeldZwilling.jsx:9 Import allEinsaetze aus lib/woche.js | DL.lohn.lohnRechnen | `src/lib/woche.js:931` |
-| D5bis | erfahrung/lesen.js:32 Import zusatzNormalisieren; lageQuellen.js:31 blockHatEinsatz; AppZwilling.jsx:12 weekIndexForDate; MaZwilling.jsx:18 nextShifts (lib/woche.js) | DL.lohn.lohnRechnen | `src/lib/woche.js:386` |
+| D5bis | ks-schaetz-waechter/serverQuellen.js:21 Import unpackWeek aus lib/woche.js | DL.lohn.lohnRechnen | `src/lib/woche.js:546` |
+| D5bis | Zwilling-/Regler-Module importieren weekEinsaetze/geplanteSchicht aus lib/woche.js (machbarkeit, quellen, conceptReste, kettePremium, leitstand, q2, q3, r36, raccord7, stundenKette, verhalten/*) | DL.lohn.lohnRechnen | `src/lib/woche.js:782` |
+| D5bis | GeldZwilling.jsx:9 / FuhrparkGeldZwilling.jsx:9 Import allEinsaetze aus lib/woche.js | DL.lohn.lohnRechnen | `src/lib/woche.js:881` |
+| D5bis | erfahrung/lesen.js:32 Import zusatzNormalisieren; lageQuellen.js:31 blockHatEinsatz; AppZwilling.jsx:12 weekIndexForDate; MaZwilling.jsx:18 nextShifts (lib/woche.js) | DL.lohn.lohnRechnen | `src/lib/woche.js:336` |
 | D4 | stammdaten.baustelleBundeslandSetzen: Spalte nur unter lohn:feiertag_arbeitsort | DL.lohn.lohnRechnen | `src/lib/lohn.js:695` |
 | D4 | abschluss.monatSchliessen Glocke lohn_monat_geschlossen (+dispo:chefin wenn lohn:glocken_nur_lohn AUS) | DL.vorschau.monatAbschlussFrist | `src/lib/lohnMineurs.js:19` |
 | D4 | D4.stammdaten.austritt: austrittLohnMelden (Austrittsregister bleibt für die letzte Zahlung) | DL.lohn.lohnRechnen | `src/modules/lohn/azkAuszahlungMonat.js:100` |
