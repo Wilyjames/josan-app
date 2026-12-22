@@ -201,7 +201,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
                   {ort.nach && <Tor n={ort.nach} aus style={setz(plan.X + 2.7, PFAD_Y, 0)} hin={hin}><small>Ausgang, weiter zu</small>{ort.nach.titel}</Tor>}
                 </div>
               </div>
-              {F && <Fiche F={F} je={je} wahlRaum={F.raum && raeume.find((r) => r.id === F.id).objekte.length > 4 ? { offen: offen === F.id, um: () => setOffen(offen === F.id ? null : F.id) } : null} onWahl={waehle} onZiel={onZiel} zu={schliessen} vorher={vorher} oeffnen={schirmOeffnen} kopfRef={fkopf} />}
+              {F && <Fiche F={F} je={je} wahlRaum={F.raum && raeume.find((r) => r.id === F.id).objekte.length > 4 ? { offen: offen === F.id, um: () => setOffen(offen === F.id ? null : F.id) } : null} onWahl={waehle} onZiel={onZiel} zu={schliessen} vorher={vorher} oeffnen={schirmOeffnen} kopfRef={fkopf} sechs={M.sechs} ort={ort} kw={M.kw} />}
             </div>}
           <div className="el-fuss">
             {M.kette && <ol className="el-sr" aria-label="Weg der Stunde in dieser Woche">{M.kette.map((g) => <li key={g.name}>{`${g.name}: ${g.text}`}</li>)}</ol>}

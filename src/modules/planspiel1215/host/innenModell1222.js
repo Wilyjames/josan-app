@@ -9,6 +9,7 @@ import { modell as signaleModell } from "../lesen/innen/modell1222/domaenen/sign
 import { ortVon } from "../lesen/innen/modell1222/uebernehmen.js";
 import { einsatzModellLesen } from "./innenModellEinsatz1222.js";
 import { innenW3Quellen1222 } from "./innenW3Lesen1222.js";
+import { sechsFuer } from "./ficheSechs1222.js";
 
 /** Le métier d'un profil est un lieu de la ville : son profil ouvre ce bâtiment-là. */
 export const PROFIL_ORT = Object.freeze({ fuhrpark: "fuhrpark", unterkunft: "unterkunft", fahrgemeinschaft: "fahrgemeinschaft", kraftstoff: "kraftstoff", material: "material", qm: "qm", verwaltung: "verwaltung", lnb: "berichte", mitarbeiter: "mitarbeiter" });
@@ -32,5 +33,6 @@ async function eigenes(e, modell, quellen, opt) {
 export async function modell1222Fertig(e, modell, quellen, opt) {
   const M = modell.modell1222 || await eigenes(e, modell, quellen, opt);
   if (!M || M.verweigert) return modell;
-  return { ...modell, modell1222: { ...M, kw: M.kw || (modell.stand && modell.stand.kw) || opt.kw || null, ort: ortVon(e, M, modell.titel, opt.offen) } };
+  const sechs = sechsFuer(opt.rechte, opt.an);   // les six gestes de la fiche (planspiel:fiche_sechs_gesten_1222) ; AUS : aucun champ
+  return { ...modell, modell1222: { ...M, ...(sechs ? { sechs } : {}), kw: M.kw || (modell.stand && modell.stand.kw) || opt.kw || null, ort: ortVon(e, M, modell.titel, opt.offen) } };
 }
