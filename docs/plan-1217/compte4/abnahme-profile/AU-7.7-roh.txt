@@ -1,0 +1,764 @@
+OK    einsatzleiter 1440 · Stadt öffnet — 1640 ms, gelesen 3505 ms
+OK    einsatzleiter 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    einsatzleiter 1440 · Tafel ueberblick — 13001 Zeichen
+OK    einsatzleiter 1440 · Tafel laeuft — 7422 Zeichen
+OK    einsatzleiter 1440 · Tafel baustellen — 2461 Zeichen
+OK    einsatzleiter 1440 · Tafel wenn — 1837 Zeichen
+OK    einsatzleiter 1440 · Tafel stellen — 805 Zeichen
+OK    einsatzleiter 1440 · Tafel platz — 4533 Zeichen
+OK    einsatzleiter 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: Einsatzleitung
+OK    einsatzleiter 1440 · höchstens drei Vorschläge — Schicht bestätigen Schicht nicht bestätigt · 10 Fälle · betrifft 75 Std. Beispielhausen Bf, 21.12.2026; Beispielhausen Bf, 22.12.2026 und 8  | Nachweis erneuern Nachweis läuft vor einer geplanten Schicht ab · 4 Fälle SiPo-Schein (Übung) · Falk Demowski, 22.12.2026; SiPo-Schein (Übun | Ersatz suchen Schicht ohne Besetzung · 5 Fälle Fenster öffnen Aufgabe zuweisen
+OK    einsatzleiter 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE einsatzleiter 1440 · Rückgängig : aus der Datenbank — Beispielhausen Bf, 21.12.2026 Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe einsatzleiter 1
+OK    einsatzleiter 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Schicht bestätigen » → /unbest/kw52-2026 · Bestätigungen ‹ KW 52 · 21.12-27.12.26 ▾ › 4 Kommunikation › Bestätigungen ☆ 🔗 
+ROUGE einsatzleiter 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    einsatzleiter 1440 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 23 eigene Schritte heute offen ; Mein Zwilling: heim Strecke Mo 21.12., 22 Bestätigung nachfassen · Baustelle Beispielhausen Bf Mo 21.12., 7 Bestätigung nachfassen · Baustelle Musterstadt Gbf Mo 21.
+OK    einsatzleiter 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 11 s, 6646 Zeichen, 4 × « nicht gelesen »
+OK    einsatzleiter 1440 · Seitenfehler
+ROUGE einsatzleiter 1440 · Server lehnt ab — 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    einsatzleiter 1440 · technische Wörter
+ROUGE einsatzleiter 1440 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 2028 ms, zusammen 14 s ; langsame Klicks: Fall wählen 4 s
+OK    einsatzleiter 390 · Stadt öffnet — 904 ms, gelesen 2692 ms
+OK    einsatzleiter 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    einsatzleiter 390 · Tafel ueberblick — 13893 Zeichen
+OK    einsatzleiter 390 · Tafel laeuft — 7422 Zeichen
+OK    einsatzleiter 390 · Tafel baustellen — 2461 Zeichen
+OK    einsatzleiter 390 · Tafel wenn — 649 Zeichen
+OK    einsatzleiter 390 · Tafel stellen — 808 Zeichen
+OK    einsatzleiter 390 · Tafel platz — 4546 Zeichen
+OK    einsatzleiter 390 · Mein Platz nennt die Rolle — Deine Rolle heute: Einsatzleitung
+OK    einsatzleiter 390 · höchstens drei Vorschläge — Schicht bestätigen Schicht nicht bestätigt · 10 Fälle · betrifft 75 Std. Beispielhausen Bf, 21.12.2026; Beispielhausen Bf, 22.12.2026 und 8  | Nachweis erneuern Nachweis läuft vor einer geplanten Schicht ab · 4 Fälle SiPo-Schein (Übung) · Falk Demowski, 22.12.2026; SiPo-Schein (Übun | Ersatz suchen Schicht ohne Besetzung · 5 Fälle Fenster öffnen Aufgabe zuweisen
+OK    einsatzleiter 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE einsatzleiter 390 · Rückgängig : aus der Datenbank — Beispielhausen Bf, 21.12.2026 Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe einsatzleiter 3
+OK    einsatzleiter 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Schicht bestätigen » → /unbest/kw52-2026 · ☰ Bestätigungen ‹ KW 52 · 21.12-27.12.26 ▾ › 4 ‹ Kommunikation › Bestätigungen ☆
+ROUGE einsatzleiter 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    einsatzleiter 390 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 23 eigene Schritte heute offen ; Mein Zwilling: beheim Strecke Mo 21.12., 22 Bestätigung nachfassen · Baustelle Beispielhausen Bf Mo 21.12., 7 Bestätigung nachfassen · Baustelle Musterstadt Gbf Mo 2
+OK    einsatzleiter 390 · eigenes Gebäude öffnet beim Antippen — Inneres nach 15 s, 5359 Zeichen, 4 × « nicht gelesen »
+OK    einsatzleiter 390 · Seitenfehler
+ROUGE einsatzleiter 390 · Server lehnt ab — 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    einsatzleiter 390 · technische Wörter
+ROUGE einsatzleiter 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 1770 ms, zusammen 19 s ; langsame Klicks: wenn 5 s, platz 3 s, Tafel zu 4 s
+OK    teamleiter 1440 · Stadt öffnet — 898 ms, gelesen 2631 ms
+OK    teamleiter 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    teamleiter 1440 · Tafel ueberblick — 13350 Zeichen
+OK    teamleiter 1440 · Tafel laeuft — 7582 Zeichen
+OK    teamleiter 1440 · Tafel baustellen — 2461 Zeichen
+OK    teamleiter 1440 · Tafel wenn — 1837 Zeichen
+OK    teamleiter 1440 · Tafel stellen — 805 Zeichen
+OK    teamleiter 1440 · Tafel platz — 3836 Zeichen
+OK    teamleiter 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: Teamleiter
+OK    teamleiter 1440 · höchstens drei Vorschläge — Abwesenheit klären Abwesenheit ungeklärt · 1 Fall Fenster öffnen Aufgabe zuweisen | Schicht bestätigen Schicht nicht bestätigt · 10 Fälle · betrifft 75 Std. Beispielhausen Bf, 21.12.2026; Beispielhausen Bf, 22.12.2026 und 8  | Nachweis erneuern Nachweis läuft vor einer geplanten Schicht ab · 4 Fälle SiPo-Schein (Übung) · Falk Demowski, 22.12.2026; SiPo-Schein (Übun
+OK    teamleiter 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE teamleiter 1440 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe teamleiter 1440 » bis 30.12.2026. Betroffen: 
+OK    teamleiter 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Abwesenheit klären » → /abwesenheiten · Abwesenheiten Kommunikation › ☆ 🔗 Link kopieren Kommunikation Team Chats, Postf
+ROUGE teamleiter 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    teamleiter 1440 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 2 eigene Schritte heute offen ; Mein Zwilling:  Do 24.12., 22 Vertretung prüfen · Baustelle Testdorf BÜ Fr 25.12., 6 2 eigene Schritte heute offen 138 Punkte in der gemeinsamen Liste Meine Aufgaben
+OK    teamleiter 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 4 s, 2372 Zeichen, 9 × « nicht gelesen »
+OK    teamleiter 1440 · Seitenfehler
+ROUGE teamleiter 1440 · Server lehnt ab — 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/team_unterweisung_offen_buero {"code":"42501","message":"keine Berechtigung","details":null,"hint":null} | 400 GET /rest/v1/papierkorb {"code":"P0001","message":"Bezeichner: daten->>vorlage","details":null,"hint":null} | 403 POST /rest/v1/rpc/verbandbuch_lesen {"code":"42501","message":"Keine Berechtigung — das Verbandbuch lesen nur Verwaltung und Lohn","details":null,"hint":null}
+OK    teamleiter 1440 · technische Wörter
+ABBRUCH teamleiter 1440 Cannot read properties of undefined (reading 'some')
+OK    teamleiter 390 · Stadt öffnet — 1469 ms, gelesen 3142 ms
+OK    teamleiter 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    teamleiter 390 · Tafel ueberblick — 13350 Zeichen
+OK    teamleiter 390 · Tafel laeuft — 7582 Zeichen
+OK    teamleiter 390 · Tafel baustellen — 2461 Zeichen
+OK    teamleiter 390 · Tafel wenn — 649 Zeichen
+OK    teamleiter 390 · Tafel stellen — 805 Zeichen
+OK    teamleiter 390 · Tafel platz — 3836 Zeichen
+OK    teamleiter 390 · Mein Platz nennt die Rolle — Deine Rolle heute: Teamleiter
+OK    teamleiter 390 · höchstens drei Vorschläge — Abwesenheit klären Abwesenheit ungeklärt · 1 Fall Fenster öffnen Aufgabe zuweisen | Schicht bestätigen Schicht nicht bestätigt · 10 Fälle · betrifft 75 Std. Beispielhausen Bf, 21.12.2026; Beispielhausen Bf, 22.12.2026 und 8  | Nachweis erneuern Nachweis läuft vor einer geplanten Schicht ab · 4 Fälle SiPo-Schein (Übung) · Falk Demowski, 22.12.2026; SiPo-Schein (Übun
+OK    teamleiter 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE teamleiter 390 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe teamleiter 390 » bis 30.12.2026. Betroffen: E
+OK    teamleiter 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Abwesenheit klären » → /abwesenheiten · ☰ Abwesenheiten ‹ Kommunikation ☆ 🔗 Kommunikation Team WhatsApp Bestätigungen D
+ROUGE teamleiter 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    teamleiter 390 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 2 eigene Schritte heute offen ; Mein Zwilling: ke Do 24.12., 22 Vertretung prüfen · Baustelle Testdorf BÜ Fr 25.12., 6 2 eigene Schritte heute offen 138 Punkte in der gemeinsamen Liste Meine Aufgab
+OK    teamleiter 390 · eigenes Gebäude öffnet beim Antippen — Inneres nach 15 s, 1741 Zeichen, 1 × « nicht gelesen »
+OK    teamleiter 390 · Seitenfehler
+ROUGE teamleiter 390 · Server lehnt ab — 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/team_unterweisung_offen_buero {"code":"42501","message":"keine Berechtigung","details":null,"hint":null} | 400 GET /rest/v1/papierkorb {"code":"P0001","message":"Bezeichner: daten->>vorlage","details":null,"hint":null} | 403 POST /rest/v1/rpc/verbandbuch_lesen {"code":"42501","message":"Keine Berechtigung — das Verbandbuch lesen nur Verwaltung und Lohn","details":null,"hint":null}
+OK    teamleiter 390 · technische Wörter
+ROUGE teamleiter 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 4828 ms, zusammen 36 s ; langsame Klicks: ueberblick 4 s, baustellen 10 s, Fenster öffnen 12 s, Tafel zu 6 s
+OK    unterkunft 1440 · Stadt öffnet — 1127 ms, gelesen 3469 ms
+OK    unterkunft 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    unterkunft 1440 · Tafel ueberblick — 13433 Zeichen
+OK    unterkunft 1440 · Tafel laeuft — 7131 Zeichen
+OK    unterkunft 1440 · Tafel baustellen — 2460 Zeichen
+OK    unterkunft 1440 · Tafel wenn — 1837 Zeichen
+OK    unterkunft 1440 · Tafel stellen — 805 Zeichen
+OK    unterkunft 1440 · Tafel platz — 3338 Zeichen
+OK    unterkunft 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: Unterkunft
+OK    unterkunft 1440 · höchstens drei Vorschläge — Betten neu verteilen Zu wenige Betten · 1 Fall · betrifft 90 Std. Pension Probe: Mo 21.12.2026 3 Personen für 2 Plätze. Fenster öffnen Aufga
+OK    unterkunft 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE unterkunft 1440 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe unterkunft 1440 » bis 30.12.2026. Betroffen: 
+OK    unterkunft 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Betten neu verteilen » → /unterkunft · Unterkunft 0 / 3 1 ☆ 🔗 Link kopieren Unterkunft Entscheidung & Bedarf Wer brauc
+ROUGE unterkunft 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    unterkunft 1440 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 22 eigene Schritte heute offen ; Mein Zwilling: e Mo 21.12., 22 Bett prüfen · Baustelle Beispielhausen Bf Mo 21.12., 7 Bett prüfen · Baustelle Musterstadt Gbf Mo 21.12., 7 Bett prüfen · Baustelle Mo
+OK    unterkunft 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 4 s, 1777 Zeichen, 9 × « nicht gelesen »
+OK    unterkunft 1440 · Seitenfehler
+ROUGE unterkunft 1440 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 404 POST /rest/v1/rpc/v2_unterkunft_storno_rest_lesen {"code":"PGRST202","message":"Could not find the function public.v2_unterkunft_storno_rest_lesen"} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    unterkunft 1440 · technische Wörter
+ROUGE unterkunft 1440 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 2433 ms, zusammen 10 s ; langsame Klicks: wenn 3 s, Tafel zu 4 s
+OK    unterkunft 390 · Stadt öffnet — 2523 ms, gelesen 6224 ms
+OK    unterkunft 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    unterkunft 390 · Tafel ueberblick — 13433 Zeichen
+OK    unterkunft 390 · Tafel laeuft — 7131 Zeichen
+OK    unterkunft 390 · Tafel baustellen — 2460 Zeichen
+OK    unterkunft 390 · Tafel wenn — 649 Zeichen
+OK    unterkunft 390 · Tafel stellen — 805 Zeichen
+OK    unterkunft 390 · Tafel platz — 3338 Zeichen
+OK    unterkunft 390 · Mein Platz nennt die Rolle — Deine Rolle heute: Unterkunft
+OK    unterkunft 390 · höchstens drei Vorschläge — Betten neu verteilen Zu wenige Betten · 1 Fall · betrifft 90 Std. Pension Probe: Mo 21.12.2026 3 Personen für 2 Plätze. Fenster öffnen Aufga
+OK    unterkunft 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE unterkunft 390 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe unterkunft 390 » bis 30.12.2026. Betroffen: E
+OK    unterkunft 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Betten neu verteilen » → /unterkunft · ☰ Unterkunft 1 ☆ 🔗 Unterkunft Entscheidung & Bedarf Unterkünfte & Belegung Baus
+ROUGE unterkunft 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    unterkunft 390 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 22 eigene Schritte heute offen ; Mein Zwilling: cke Mo 21.12., 22 Bett prüfen · Baustelle Beispielhausen Bf Mo 21.12., 7 Bett prüfen · Baustelle Musterstadt Gbf Mo 21.12., 7 Bett prüfen · Baustelle 
+OK    unterkunft 390 · eigenes Gebäude öffnet beim Antippen — Inneres nach 13 s, 1063 Zeichen, 0 × « nicht gelesen »
+OK    unterkunft 390 · Seitenfehler
+ROUGE unterkunft 390 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 404 POST /rest/v1/rpc/v2_unterkunft_storno_rest_lesen {"code":"PGRST202","message":"Could not find the function public.v2_unterkunft_storno_rest_lesen"} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    unterkunft 390 · technische Wörter
+ROUGE unterkunft 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 5587 ms, zusammen 30 s ; langsame Klicks: laeuft 4 s, baustellen 6 s, wenn 6 s, Rückgängig 8 s, Tafel zu 5 s
+OK    statistiker 1440 · Stadt öffnet — 1373 ms, gelesen 3332 ms
+OK    statistiker 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    statistiker 1440 · Tafel ueberblick — 13371 Zeichen
+OK    statistiker 1440 · Tafel laeuft — 7090 Zeichen
+OK    statistiker 1440 · Tafel baustellen — 2254 Zeichen
+OK    statistiker 1440 · Tafel wenn — 1837 Zeichen
+OK    statistiker 1440 · Tafel stellen — 805 Zeichen
+OK    statistiker 1440 · Tafel platz — 3697 Zeichen
+OK    statistiker 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: Statistiker
+OK    statistiker 1440 · höchstens drei Vorschläge — Zahlung nachfassen Rechnung überfällig — Zahlung nachfassen · 1 Fall Musterstadt Gbf, 18.12.2026 Fenster öffnen Aufgabe zuweisen | Stunden einer Position zuordnen Stunden ohne LV-Position — Nachtrag prüfen · 4 Fälle Projekt Übung Drei · Funktion 200 HELFER; Projekt Übung | Nachtrag erfassen LV-Budget fast ausgeschöpft — Nachtrag prüfen · 1 Fall Projekt Übung Zwei · Los P-9002 Fenster öffnen Aufgabe zuweisen
+OK    statistiker 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE statistiker 1440 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe statistiker 1440 » bis 30.12.2026. Betroffen:
+OK    statistiker 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Zahlung nachfassen » → /finanzen · Kosten & Erlöse 1 Controlling › ☆ 🔗 Link kopieren Controlling Rentabilität je B
+ROUGE statistiker 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+ROUGE statistiker 1440 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 1 eigener Schritt heute offen ; Mein Zwilling: Heute keine eigenen Schritte oder Aufträge offen 14 Punkte in der gemeinsamen Liste Wo werde ich gebraucht? MEIN ZWILLING · HEUTE IN DEN DOSSIERS Keine eigene Aufgabe offen · 22 im Blick behalten Deine Rolle heute: Statistiker MEINE AUFGABEN HEUTE 0 Keine eigene Aufgabe offen Geprüft: 22 Einsätze dieser Woche für Statistiker. Gemeinsame Hinweise stehen getrennt unter „Im Blick behalten“.
+OK    statistiker 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 7 s, 3482 Zeichen, 9 × « nicht gelesen »
+OK    statistiker 1440 · Seitenfehler
+ROUGE statistiker 1440 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    statistiker 1440 · technische Wörter
+ROUGE statistiker 1440 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 2614 ms, zusammen 14 s ; langsame Klicks: Vorschlag aufklappen 4 s, Tafel zu 10 s
+OK    statistiker 390 · Stadt öffnet — 1393 ms, gelesen 3310 ms
+OK    statistiker 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    statistiker 390 · Tafel ueberblick — 13371 Zeichen
+OK    statistiker 390 · Tafel laeuft — 7090 Zeichen
+OK    statistiker 390 · Tafel baustellen — 2254 Zeichen
+OK    statistiker 390 · Tafel wenn — 1837 Zeichen
+OK    statistiker 390 · Tafel stellen — 805 Zeichen
+OK    statistiker 390 · Tafel platz — 3697 Zeichen
+OK    statistiker 390 · Mein Platz nennt die Rolle — Deine Rolle heute: Statistiker
+OK    statistiker 390 · höchstens drei Vorschläge — Zahlung nachfassen Rechnung überfällig — Zahlung nachfassen · 1 Fall Musterstadt Gbf, 18.12.2026 Fenster öffnen Aufgabe zuweisen | Stunden einer Position zuordnen Stunden ohne LV-Position — Nachtrag prüfen · 4 Fälle Projekt Übung Drei · Funktion 200 HELFER; Projekt Übung | Nachtrag erfassen LV-Budget fast ausgeschöpft — Nachtrag prüfen · 1 Fall Projekt Übung Zwei · Los P-9002 Fenster öffnen Aufgabe zuweisen
+OK    statistiker 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE statistiker 390 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe statistiker 390 » bis 30.12.2026. Betroffen: 
+OK    statistiker 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Zahlung nachfassen » → /finanzen · ☰ Kosten & Erlöse 1 ‹ Controlling ☆ 🔗 Controlling Rentabilität je Baustelle Kos
+ROUGE statistiker 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+ROUGE statistiker 390 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 1 eigener Schritt heute offen ; Mein Zwilling: Heute keine eigenen Schritte oder Aufträge offen 14 Punkte in der gemeinsamen Liste Wo werde ich gebraucht? MEIN ZWILLING · HEUTE IN DEN DOSSIERS Keine eigene Aufgabe offen · 22 im Blick behalten Deine Rolle heute: Statistiker MEINE AUFGABEN HEUTE 0 Keine eigene Aufgabe offen Geprüft: 22 Einsätze dieser Woche für Statistiker. Gemeinsame Hinweise stehen getrennt unter „Im Blick behalten“.
+OK    statistiker 390 · eigenes Gebäude öffnet beim Antippen — Inneres nach 25 s, 2765 Zeichen, 0 × « nicht gelesen »
+OK    statistiker 390 · Seitenfehler
+ROUGE statistiker 390 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    statistiker 390 · technische Wörter
+ROUGE statistiker 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 1851 ms, zusammen 20 s ; langsame Klicks: Tafel zu 7 s
+OK    lohn 1440 · Stadt öffnet — 1037 ms, gelesen 2631 ms
+OK    lohn 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    lohn 1440 · Tafel ueberblick — 13252 Zeichen
+OK    lohn 1440 · Tafel laeuft — 6158 Zeichen
+OK    lohn 1440 · Tafel baustellen — 2460 Zeichen
+OK    lohn 1440 · Tafel wenn — 1837 Zeichen
+OK    lohn 1440 · Tafel stellen — 805 Zeichen
+OK    lohn 1440 · Tafel platz — 2814 Zeichen
+ROUGE lohn 1440 · Mein Platz nennt die Rolle
+OK    lohn 1440 · höchstens drei Vorschläge — Abwesenheit klären Abwesenheit ungeklärt · 1 Fall Der Fall nennt keine Schicht, darum keine Stunden. Fenster öffnen Aufgabe zuweisen | AU-Bescheinigung für den Mitarbeiter hochladen Ziel verfehlt: Keine fehlende AU nach 3 Tagen · 1 Fall Fenster öffnen Aufgabe zuweisen | Fälle dieses Ziels klären Ziel verfehlt: Vorschüsse binnen 2 Werktagen entschieden · 1 Fall Fenster öffnen Aufgabe zuweisen
+OK    lohn 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE lohn 1440 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe lohn 1440 » bis 30.12.2026. Betroffen: Einsat
+OK    lohn 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Abwesenheit klären » → /abwesenheiten · Abwesenheiten 1 Kommunikation › ☆ 🔗 Link kopieren Kommunikation Team Chats, Pos
+ROUGE lohn 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    lohn 1440 · eigenes Gebäude öffnet beim Antippen — Karte nach 0 s, 0 Zeichen, 0 × « nicht gelesen »
+OK    lohn 1440 · Seitenfehler
+ROUGE lohn 1440 · Server lehnt ab — 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/team_unterweisung_offen_buero {"code":"42501","message":"keine Berechtigung","details":null,"hint":null}
+OK    lohn 1440 · technische Wörter
+ROUGE lohn 1440 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 2054 ms, zusammen 6 s ; langsame Klicks: Tafel zu 3 s
+OK    lohn 390 · Stadt öffnet — 1403 ms, gelesen 3264 ms
+OK    lohn 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    lohn 390 · Tafel ueberblick — 13252 Zeichen
+OK    lohn 390 · Tafel laeuft — 6158 Zeichen
+OK    lohn 390 · Tafel baustellen — 2460 Zeichen
+OK    lohn 390 · Tafel wenn — 1837 Zeichen
+OK    lohn 390 · Tafel stellen — 805 Zeichen
+OK    lohn 390 · Tafel platz — 2814 Zeichen
+ROUGE lohn 390 · Mein Platz nennt die Rolle
+OK    lohn 390 · höchstens drei Vorschläge — Abwesenheit klären Abwesenheit ungeklärt · 1 Fall Der Fall nennt keine Schicht, darum keine Stunden. Fenster öffnen Aufgabe zuweisen | AU-Bescheinigung für den Mitarbeiter hochladen Ziel verfehlt: Keine fehlende AU nach 3 Tagen · 1 Fall Fenster öffnen Aufgabe zuweisen | Fälle dieses Ziels klären Ziel verfehlt: Vorschüsse binnen 2 Werktagen entschieden · 1 Fall Fenster öffnen Aufgabe zuweisen
+OK    lohn 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE lohn 390 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe lohn 390 » bis 30.12.2026. Betroffen: Einsatz
+OK    lohn 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Abwesenheit klären » → /abwesenheiten · ☰ Abwesenheiten 1 ‹ Kommunikation ☆ 🔗 Kommunikation Team Bestätigungen Durchfüh
+ROUGE lohn 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+      Klick « eigenes Schild » geht nicht : locator.click: Timeout 15000ms exceeded. Call log: [2m - waiting for locator('.ps1215 g.chip[data-o="prof.lohn"] rect').first()[22m [2m - locator resolved to <rect y="0" rx="10" width="34" height="31" class="chip-r" s
+ROUGE lohn 390 · eigenes Gebäude öffnet beim Antippen — hors écran (404, 596)
+OK    lohn 390 · Seitenfehler
+ROUGE lohn 390 · Server lehnt ab — 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/team_unterweisung_offen_buero {"code":"42501","message":"keine Berechtigung","details":null,"hint":null}
+OK    lohn 390 · technische Wörter
+ROUGE lohn 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 2438 ms, zusammen 26 s ; langsame Klicks: Tafel zu 16 s
+OK    fuhrpark 1440 · Stadt öffnet — 802 ms, gelesen 2331 ms
+OK    fuhrpark 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    fuhrpark 1440 · Tafel ueberblick — 13488 Zeichen
+OK    fuhrpark 1440 · Tafel laeuft — 6637 Zeichen
+OK    fuhrpark 1440 · Tafel baustellen — 2460 Zeichen
+OK    fuhrpark 1440 · Tafel wenn — 1837 Zeichen
+OK    fuhrpark 1440 · Tafel stellen — 808 Zeichen
+OK    fuhrpark 1440 · Tafel platz — 3651 Zeichen
+OK    fuhrpark 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: Fuhrpark
+OK    fuhrpark 1440 · höchstens drei Vorschläge — Fahrzeug zuordnen Fahrzeug benötigt · 3 Fälle · betrifft 67,5 Std. Beispielhausen Bf, 21.12.2026; Probeheim Strecke, 28.12.2026 und 1 weiter | TÜV-Termin vereinbaren TÜV eines Fahrzeugs läuft ab · 2 Fälle XX-UE 101, 16.12.2026; XX-UE 102, 29.12.2026 Fenster öffnen Aufgabe zuweisen | Ersatzfahrzeug stellen Panne am Fahrzeug · 1 Fall Aufgabe zuweisen
+OK    fuhrpark 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE fuhrpark 1440 · Rückgängig : aus der Datenbank — Beispielhausen Bf, 21.12.2026 Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe fuhrpark 1440 »
+OK    fuhrpark 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Fahrzeug zuordnen » → /fzzuord · Auto ↔ Mitarbeiter 4 Fuhrpark › ☆ 🔗 Link kopieren Fuhrpark Fahrzeugliste Alle F
+ROUGE fuhrpark 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    fuhrpark 1440 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 1 eigener Schritt heute offen ; Mein Zwilling: 01. 1 eigener Schritt heute offen 13 Punkte in der gemeinsamen Liste Meine Aufgaben öffnen MEIN ZWILLING · HEUTE IN DEN DOSSIERS Keine eigene Aufgabe 
+OK    fuhrpark 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 3 s, 2606 Zeichen, 9 × « nicht gelesen »
+OK    fuhrpark 1440 · Seitenfehler
+ROUGE fuhrpark 1440 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    fuhrpark 1440 · technische Wörter
+ROUGE fuhrpark 1440 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 2741 ms, zusammen 23 s ; langsame Klicks: Tafel zu 15 s
+OK    fuhrpark 390 · Stadt öffnet — 2930 ms, gelesen 6340 ms
+OK    fuhrpark 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    fuhrpark 390 · Tafel ueberblick — 13498 Zeichen
+OK    fuhrpark 390 · Tafel laeuft — 6668 Zeichen
+OK    fuhrpark 390 · Tafel baustellen — 2460 Zeichen
+OK    fuhrpark 390 · Tafel wenn — 1837 Zeichen
+OK    fuhrpark 390 · Tafel stellen — 812 Zeichen
+OK    fuhrpark 390 · Tafel platz — 3734 Zeichen
+OK    fuhrpark 390 · Mein Platz nennt die Rolle — Deine Rolle heute: Fuhrpark
+OK    fuhrpark 390 · höchstens drei Vorschläge — Fahrzeug zuordnen Fahrzeug benötigt · 3 Fälle · betrifft 67,5 Std. Beispielhausen Bf, 21.12.2026; Probeheim Strecke, 28.12.2026 und 1 weiter | TÜV-Termin vereinbaren TÜV eines Fahrzeugs läuft ab · 2 Fälle XX-UE 101, 16.12.2026; XX-UE 102, 29.12.2026 Fenster öffnen Aufgabe zuweisen | Ersatzfahrzeug stellen Panne am Fahrzeug · 1 Fall Aufgabe zuweisen
+OK    fuhrpark 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE fuhrpark 390 · Rückgängig : aus der Datenbank — Beispielhausen Bf, 21.12.2026 Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe fuhrpark 390 » 
+OK    fuhrpark 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Fahrzeug zuordnen » → /fzzuord · ☰ Auto ↔ Mitarbeiter 4 ‹ Fuhrpark ☆ 🔗 Fuhrpark Fahrzeugliste Auto ↔ Mitarbeiter
+ROUGE fuhrpark 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    fuhrpark 390 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 1 eigener Schritt heute offen ; Mein Zwilling: 1.01. 1 eigener Schritt heute offen 13 Punkte in der gemeinsamen Liste Meine Aufgaben öffnen MEIN ZWILLING · HEUTE IN DEN DOSSIERS Keine eigene Aufgab
+OK    fuhrpark 390 · eigenes Gebäude öffnet beim Antippen — Inneres nach 8 s, 2094 Zeichen, 2 × « nicht gelesen »
+OK    fuhrpark 390 · Seitenfehler
+ROUGE fuhrpark 390 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    fuhrpark 390 · technische Wörter
+ROUGE fuhrpark 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 5736 ms, zusammen 61 s ; langsame Klicks: baustellen 4 s, stellen 3 s, platz 5 s, Ja 10 s, Tafel zu 10 s
+OK    material 1440 · Stadt öffnet — 3016 ms, gelesen 5133 ms
+OK    material 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    material 1440 · Tafel ueberblick — 13438 Zeichen
+OK    material 1440 · Tafel laeuft — 7212 Zeichen
+OK    material 1440 · Tafel baustellen — 2460 Zeichen
+OK    material 1440 · Tafel wenn — 1837 Zeichen
+OK    material 1440 · Tafel stellen — 812 Zeichen
+OK    material 1440 · Tafel platz — 3732 Zeichen
+OK    material 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: Materialwirtschaft
+OK    material 1440 · höchstens drei Vorschläge — Material nachbestellen Bestand unter Mindestmenge — nachbestellen · 6 Fälle Der Fall nennt keine Schicht, darum keine Stunden. Fenster öffne
+OK    material 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE material 1440 · Rückgängig : aus der Datenbank — Bestand unter Mindestmenge — nachbestellen, 29.12.2026 Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Pr
+OK    material 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Material nachbestellen » → /material/kw52-2026 · Material ‹ KW 52 · 21.12-27.12.26 ▾ › 0 / 3 3 ☆ 🔗 Link kopieren Material Planun
+ROUGE material 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    material 1440 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 18 eigene Schritte heute offen ; Mein Zwilling: heim Strecke Mo 21.12., 22 Material bereitstellen · Baustelle Beispielhausen Bf Mo 21.12., 7 Material bereitstellen · Baustelle Modellingen Hbf Mo 21.
+OK    material 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 6 s, 2836 Zeichen, 9 × « nicht gelesen »
+OK    material 1440 · Seitenfehler
+ROUGE material 1440 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    material 1440 · technische Wörter
+ROUGE material 1440 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 4909 ms, zusammen 29 s ; langsame Klicks: laeuft 4 s, baustellen 6 s, platz 3 s
+OK    material 390 · Stadt öffnet — 2195 ms, gelesen 5255 ms
+OK    material 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    material 390 · Tafel ueberblick — 13438 Zeichen
+OK    material 390 · Tafel laeuft — 7212 Zeichen
+OK    material 390 · Tafel baustellen — 2460 Zeichen
+OK    material 390 · Tafel wenn — 1837 Zeichen
+OK    material 390 · Tafel stellen — 812 Zeichen
+OK    material 390 · Tafel platz — 3732 Zeichen
+OK    material 390 · Mein Platz nennt die Rolle — Deine Rolle heute: Materialwirtschaft
+OK    material 390 · höchstens drei Vorschläge — Material nachbestellen Bestand unter Mindestmenge — nachbestellen · 6 Fälle Der Fall nennt keine Schicht, darum keine Stunden. Fenster öffne
+OK    material 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE material 390 · Rückgängig : aus der Datenbank — Bestand unter Mindestmenge — nachbestellen, 29.12.2026 Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Pr
+OK    material 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Material nachbestellen » → /material/kw52-2026 · ☰ Material ‹ KW 52 · 21.12-27.12.26 ▾ › 3 ‹ Material ☆ 🔗 Material Planung & Aus
+ROUGE material 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    material 390 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 18 eigene Schritte heute offen ; Mein Zwilling: beheim Strecke Mo 21.12., 22 Material bereitstellen · Baustelle Beispielhausen Bf Mo 21.12., 7 Material bereitstellen · Baustelle Modellingen Hbf Mo 2
+OK    material 390 · eigenes Gebäude öffnet beim Antippen — Inneres nach 12 s, 2752 Zeichen, 0 × « nicht gelesen »
+OK    material 390 · Seitenfehler
+ROUGE material 390 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    material 390 · technische Wörter
+ROUGE material 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 5184 ms, zusammen 36 s ; langsame Klicks: Tafel zu 6 s
+ENDE
+OK    chefin 1440 · Stadt öffnet — 2620 ms, gelesen 4851 ms
+OK    chefin 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    chefin 1440 · Tafel ueberblick — 16175 Zeichen
+OK    chefin 1440 · Tafel laeuft — 7083 Zeichen
+OK    chefin 1440 · Tafel baustellen — 2248 Zeichen
+OK    chefin 1440 · Tafel wenn — 1837 Zeichen
+OK    chefin 1440 · Tafel stellen — 808 Zeichen
+OK    chefin 1440 · Tafel platz — 4174 Zeichen
+OK    chefin 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: Geschäftsführung
+OK    chefin 1440 · höchstens drei Vorschläge — Ersatz suchen Schicht ohne Besetzung · 5 Fälle Fenster öffnen Aufgabe zuweisen | Schichttausch entscheiden Schichttausch wartet auf Entscheidung · 1 Fall Fenster öffnen Aufgabe zuweisen | Abwesenheit klären Abwesenheit ungeklärt · 1 Fall Fenster öffnen Aufgabe zuweisen
+OK    chefin 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+OK    chefin 1440 · Rückgängig : aus der Datenbank — Schicht ohne Besetzung, 21.12.2026 Aufgabe zuweisen Alles ist zurückgenommen. Aufgabe zuweisen zurückgenommen Einsatzleitung bekommt die Aufgabe « Prüfaufgabe c
+OK    chefin 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Ersatz suchen » → /plan/kw52-2026 · Wochenplan ‹ KW 52 · 21.12-27.12.26 ▾ › 0 / 1 1 Disposition › Wochenplan ☆ 🔗 Li
+ROUGE chefin 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    chefin 1440 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 2 eigene Schritte heute offen ; Mein Zwilling: ecke Do 24.12., 22 Einsatz entscheiden · Baustelle Testdorf BÜ Fr 25.12., 6 2 eigene Schritte heute offen 151 Punkte in der gemeinsamen Liste Meine Au
+OK    chefin 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 22 s, 2711 Zeichen, 9 × « nicht gelesen »
+OK    chefin 1440 · Seitenfehler
+ROUGE chefin 1440 · Server lehnt ab — 400 GET /rest/v1/papierkorb {"code":"P0001","message":"Bezeichner: daten->>vorlage","details":null,"hint":null}
+OK    chefin 1440 · technische Wörter
+ROUGE chefin 1440 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 1764 ms, zusammen 11 s ; langsame Klicks: platz 4 s, Tafel zu 3 s
+OK    chefin 390 · Stadt öffnet — 2162 ms, gelesen 4311 ms
+OK    chefin 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    chefin 390 · Tafel ueberblick — 16180 Zeichen
+OK    chefin 390 · Tafel laeuft — 7083 Zeichen
+OK    chefin 390 · Tafel baustellen — 2248 Zeichen
+OK    chefin 390 · Tafel wenn — 649 Zeichen
+OK    chefin 390 · Tafel stellen — 808 Zeichen
+OK    chefin 390 · Tafel platz — 4174 Zeichen
+OK    chefin 390 · Mein Platz nennt die Rolle — Deine Rolle heute: Geschäftsführung
+OK    chefin 390 · höchstens drei Vorschläge — Ersatz suchen Schicht ohne Besetzung · 5 Fälle Fenster öffnen Aufgabe zuweisen | Schichttausch entscheiden Schichttausch wartet auf Entscheidung · 1 Fall Fenster öffnen Aufgabe zuweisen | Abwesenheit klären Abwesenheit ungeklärt · 1 Fall Fenster öffnen Aufgabe zuweisen
+OK    chefin 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+OK    chefin 390 · Rückgängig : aus der Datenbank — Schicht ohne Besetzung, 21.12.2026 Aufgabe zuweisen Alles ist zurückgenommen. Aufgabe zuweisen zurückgenommen Einsatzleitung bekommt die Aufgabe « Prüfaufgabe c
+OK    chefin 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Ersatz suchen » → /plan/kw52-2026 · ☰ Wochenplan ‹ KW 52 · 21.12-27.12.26 ▾ › 1 ‹ Disposition › Wochenplan ☆ 🔗 Disp
+ROUGE chefin 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    chefin 390 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 2 eigene Schritte heute offen ; Mein Zwilling: trecke Do 24.12., 22 Einsatz entscheiden · Baustelle Testdorf BÜ Fr 25.12., 6 2 eigene Schritte heute offen 151 Punkte in der gemeinsamen Liste Meine 
+      Klick « eigenes Schild » geht nicht : locator.click: Timeout 15000ms exceeded. Call log: [2m - waiting for locator('.ps1215 g.chip[data-o="prof.chefin"] rect').first()[22m [2m - locator resolved to <rect y="0" rx="10" width="34" height="31" class="chip-r"
+ROUGE chefin 390 · eigenes Gebäude öffnet beim Antippen — couvert par « Lage »
+OK    chefin 390 · Seitenfehler
+ROUGE chefin 390 · Server lehnt ab — 400 GET /rest/v1/papierkorb {"code":"P0001","message":"Bezeichner: daten->>vorlage","details":null,"hint":null}
+OK    chefin 390 · technische Wörter
+ROUGE chefin 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 4815 ms, zusammen 58 s ; langsame Klicks: ueberblick 4 s, laeuft 7 s, stellen 3 s, platz 4 s, Ja 17 s, Tafel zu 4 s
+OK    fahrgemeinschaft 1440 · Stadt öffnet — 871 ms, gelesen 2250 ms
+OK    fahrgemeinschaft 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    fahrgemeinschaft 1440 · Tafel ueberblick — 13362 Zeichen
+OK    fahrgemeinschaft 1440 · Tafel laeuft — 7030 Zeichen
+OK    fahrgemeinschaft 1440 · Tafel baustellen — 2461 Zeichen
+OK    fahrgemeinschaft 1440 · Tafel wenn — 1837 Zeichen
+OK    fahrgemeinschaft 1440 · Tafel stellen — 808 Zeichen
+OK    fahrgemeinschaft 1440 · Tafel platz — 3040 Zeichen
+OK    fahrgemeinschaft 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: Fahrgemeinschaft
+OK    fahrgemeinschaft 1440 · höchstens drei Vorschläge — Fahrt klären Fahrzeug-Problem · 1 Fall Fahrzeug-Problem Für diesen Fall sind keine Stunden gelesen. Fenster öffnen Aufgabe zuweisen | Vorschlag bestätigen (Fahrer, Fahrzeug, Treffpunkt) Ziel verfehlt: Jede geplante Person mit bestätigter Fahrt · 13 Fälle Fenster öffnen Aufg
+OK    fahrgemeinschaft 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE fahrgemeinschaft 1440 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe fahrgemeinschaft 1440 » bis 30.12.2026. Betro
+OK    fahrgemeinschaft 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Fahrt klären » → /fahrgemeinschaft · Fahrgemeinschaft 0 / 3 1 Fahrgemeinschaften › ☆ 🔗 Link kopieren Fahrgemeinschaf
+ROUGE fahrgemeinschaft 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    fahrgemeinschaft 1440 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 2 eigene Schritte heute offen ; Mein Zwilling:  Strecke Do 24.12., 22 Fahrgemeinschaft prüfen · Baustelle Testdorf BÜ Fr 25.12., 6 2 eigene Schritte heute offen 12 Punkte in der gemeinsamen Liste M
+OK    fahrgemeinschaft 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 3 s, 2766 Zeichen, 9 × « nicht gelesen »
+OK    fahrgemeinschaft 1440 · Seitenfehler
+ROUGE fahrgemeinschaft 1440 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    fahrgemeinschaft 1440 · technische Wörter
+ROUGE fahrgemeinschaft 1440 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 2273 ms, zusammen 14 s ; langsame Klicks: Tafel zu 12 s
+OK    fahrgemeinschaft 390 · Stadt öffnet — 1029 ms, gelesen 3127 ms
+OK    fahrgemeinschaft 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    fahrgemeinschaft 390 · Tafel ueberblick — 13368 Zeichen
+OK    fahrgemeinschaft 390 · Tafel laeuft — 7030 Zeichen
+OK    fahrgemeinschaft 390 · Tafel baustellen — 2460 Zeichen
+OK    fahrgemeinschaft 390 · Tafel wenn — 649 Zeichen
+OK    fahrgemeinschaft 390 · Tafel stellen — 808 Zeichen
+OK    fahrgemeinschaft 390 · Tafel platz — 3040 Zeichen
+OK    fahrgemeinschaft 390 · Mein Platz nennt die Rolle — Deine Rolle heute: Fahrgemeinschaft
+OK    fahrgemeinschaft 390 · höchstens drei Vorschläge — Fahrt klären Fahrzeug-Problem · 1 Fall Fahrzeug-Problem Für diesen Fall sind keine Stunden gelesen. Fenster öffnen Aufgabe zuweisen | Vorschlag bestätigen (Fahrer, Fahrzeug, Treffpunkt) Ziel verfehlt: Jede geplante Person mit bestätigter Fahrt · 13 Fälle Fenster öffnen Aufg
+OK    fahrgemeinschaft 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE fahrgemeinschaft 390 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe fahrgemeinschaft 390 » bis 30.12.2026. Betrof
+OK    fahrgemeinschaft 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Fahrt klären » → /fahrgemeinschaft · ☰ Fahrgemeinschaft 1 ‹ Fahrgemeinschaften ☆ 🔗 Fahrgemeinschaften Vorschläge & O
+ROUGE fahrgemeinschaft 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    fahrgemeinschaft 390 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 2 eigene Schritte heute offen ; Mein Zwilling: im Strecke Do 24.12., 22 Fahrgemeinschaft prüfen · Baustelle Testdorf BÜ Fr 25.12., 6 2 eigene Schritte heute offen 13 Punkte in der gemeinsamen Liste
+OK    fahrgemeinschaft 390 · eigenes Gebäude öffnet beim Antippen — Inneres nach 4 s, 1969 Zeichen, 0 × « nicht gelesen »
+OK    fahrgemeinschaft 390 · Seitenfehler
+ROUGE fahrgemeinschaft 390 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    fahrgemeinschaft 390 · technische Wörter
+ROUGE fahrgemeinschaft 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 5745 ms, zusammen 41 s ; langsame Klicks: baustellen 4 s, wenn 6 s, platz 4 s, Wer 3 s, Rückgängig 8 s, Tafel zu 18 s
+OK    projektmanager 1440 · Stadt öffnet — 857 ms, gelesen 3767 ms
+OK    projektmanager 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    projektmanager 1440 · Tafel ueberblick — 13419 Zeichen
+OK    projektmanager 1440 · Tafel laeuft — 7043 Zeichen
+OK    projektmanager 1440 · Tafel baustellen — 2254 Zeichen
+OK    projektmanager 1440 · Tafel wenn — 1837 Zeichen
+OK    projektmanager 1440 · Tafel stellen — 805 Zeichen
+OK    projektmanager 1440 · Tafel platz — 3808 Zeichen
+OK    projektmanager 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: Projektmanager
+OK    projektmanager 1440 · höchstens drei Vorschläge — Stunden einer Position zuordnen Stunden ohne LV-Position — Nachtrag prüfen · 4 Fälle Projekt Übung Drei · Funktion 200 HELFER; Projekt Übung | Nachtrag erfassen LV-Budget fast ausgeschöpft — Nachtrag prüfen · 1 Fall Projekt Übung Zwei · Los P-9002 Fenster öffnen Aufgabe zuweisen | Fälle dieses Ziels klären Ziel verfehlt: Keine Stunde außerhalb des LV ohne Nachtrag · 4 Fälle · betrifft 2.812,5 Std. Fenster öffnen Aufgab
+OK    projektmanager 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE projektmanager 1440 · Rückgängig : aus der Datenbank — Projekt Übung Drei · Funktion 200 HELFER Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe proj
+OK    projektmanager 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Stunden einer Position zuordnen » → /projekte · Projekte & Nachträge 0 / 3 2 Projekte › ☆ 🔗 Link kopieren Projekte Projekte & N
+ROUGE projektmanager 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    projektmanager 1440 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 3 eigene Schritte heute offen ; Mein Zwilling: ecke Do 24.12., 22 Kundenzusage klären · Baustelle Testdorf BÜ Fr 25.12., 6 2 eigene Schritte heute offen 14 Punkte in der gemeinsamen Liste Meine Auf
+OK    projektmanager 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 8 s, 2650 Zeichen, 2 × « nicht gelesen »
+OK    projektmanager 1440 · Seitenfehler
+ROUGE projektmanager 1440 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    projektmanager 1440 · technische Wörter
+ROUGE projektmanager 1440 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 2840 ms, zusammen 11 s ; langsame Klicks: Tafel zu 5 s
+OK    projektmanager 390 · Stadt öffnet — 1323 ms, gelesen 5719 ms
+OK    projektmanager 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    projektmanager 390 · Tafel ueberblick — 13419 Zeichen
+OK    projektmanager 390 · Tafel laeuft — 7043 Zeichen
+OK    projektmanager 390 · Tafel baustellen — 2254 Zeichen
+OK    projektmanager 390 · Tafel wenn — 649 Zeichen
+OK    projektmanager 390 · Tafel stellen — 805 Zeichen
+OK    projektmanager 390 · Tafel platz — 3808 Zeichen
+OK    projektmanager 390 · Mein Platz nennt die Rolle — Deine Rolle heute: Projektmanager
+OK    projektmanager 390 · höchstens drei Vorschläge — Stunden einer Position zuordnen Stunden ohne LV-Position — Nachtrag prüfen · 4 Fälle Projekt Übung Drei · Funktion 200 HELFER; Projekt Übung | Nachtrag erfassen LV-Budget fast ausgeschöpft — Nachtrag prüfen · 1 Fall Projekt Übung Zwei · Los P-9002 Fenster öffnen Aufgabe zuweisen | Fälle dieses Ziels klären Ziel verfehlt: Keine Stunde außerhalb des LV ohne Nachtrag · 4 Fälle · betrifft 2.812,5 Std. Fenster öffnen Aufgab
+OK    projektmanager 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE projektmanager 390 · Rückgängig : aus der Datenbank — Projekt Übung Drei · Funktion 200 HELFER Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe proj
+OK    projektmanager 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Stunden einer Position zuordnen » → /projekte · ☰ Projekte & Nachträge 2 ‹ Projekte ☆ 🔗 Projekte Projekte & Nachträge Baustelle
+ROUGE projektmanager 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    projektmanager 390 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 3 eigene Schritte heute offen ; Mein Zwilling: trecke Do 24.12., 22 Kundenzusage klären · Baustelle Testdorf BÜ Fr 25.12., 6 2 eigene Schritte heute offen 14 Punkte in der gemeinsamen Liste Meine A
+OK    projektmanager 390 · eigenes Gebäude öffnet beim Antippen — Inneres nach 17 s, 1954 Zeichen, 2 × « nicht gelesen »
+OK    projektmanager 390 · Seitenfehler
+ROUGE projektmanager 390 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    projektmanager 390 · technische Wörter
+ROUGE projektmanager 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 5088 ms, zusammen 31 s ; langsame Klicks: baustellen 5 s, wenn 3 s, Tafel zu 5 s
+OK    kraftstoff 1440 · Stadt öffnet — 776 ms, gelesen 2470 ms
+OK    kraftstoff 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    kraftstoff 1440 · Tafel ueberblick — 13472 Zeichen
+OK    kraftstoff 1440 · Tafel laeuft — 7014 Zeichen
+OK    kraftstoff 1440 · Tafel baustellen — 2460 Zeichen
+OK    kraftstoff 1440 · Tafel wenn — 1837 Zeichen
+OK    kraftstoff 1440 · Tafel stellen — 808 Zeichen
+OK    kraftstoff 1440 · Tafel platz — 2941 Zeichen
+OK    kraftstoff 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: Kraftstoff
+OK    kraftstoff 1440 · höchstens drei Vorschläge — Beleg anfordern Tankbeleg fehlt · 2 Fälle Fenster öffnen Aufgabe zuweisen | Anfrage entscheiden Kraftstoff-Anfrage offen · 2 Fälle Fenster öffnen Aufgabe zuweisen
+OK    kraftstoff 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE kraftstoff 1440 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe kraftstoff 1440 » bis 30.12.2026. Betroffen: 
+OK    kraftstoff 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Beleg anfordern » → /fuel/kw52-2026 · Kraftstoff ‹ KW 52 · 21.12-27.12.26 ▾ › 0 / 3 1 ☆ 🔗 Link kopieren Kraftstoff An
+ROUGE kraftstoff 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    kraftstoff 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 3 s, 2595 Zeichen, 9 × « nicht gelesen »
+OK    kraftstoff 1440 · Seitenfehler
+ROUGE kraftstoff 1440 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    kraftstoff 1440 · technische Wörter
+ROUGE kraftstoff 1440 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 2127 ms, zusammen 13 s ; langsame Klicks: Tafel zu 11 s
+OK    kraftstoff 390 · Stadt öffnet — 1139 ms, gelesen 2653 ms
+OK    kraftstoff 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    kraftstoff 390 · Tafel ueberblick — 13472 Zeichen
+OK    kraftstoff 390 · Tafel laeuft — 7014 Zeichen
+OK    kraftstoff 390 · Tafel baustellen — 2460 Zeichen
+OK    kraftstoff 390 · Tafel wenn — 649 Zeichen
+OK    kraftstoff 390 · Tafel stellen — 808 Zeichen
+OK    kraftstoff 390 · Tafel platz — 2941 Zeichen
+OK    kraftstoff 390 · Mein Platz nennt die Rolle — Deine Rolle heute: Kraftstoff
+OK    kraftstoff 390 · höchstens drei Vorschläge — Anfrage entscheiden Kraftstoff-Anfrage offen · 2 Fälle Fenster öffnen Aufgabe zuweisen | Beleg anfordern Tankbeleg fehlt · 2 Fälle Fenster öffnen Aufgabe zuweisen
+OK    kraftstoff 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE kraftstoff 390 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe kraftstoff 390 » bis 30.12.2026. Betroffen: E
+OK    kraftstoff 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Anfrage entscheiden » → /fuel/kw52-2026 · ☰ Kraftstoff ‹ KW 52 · 21.12-27.12.26 ▾ › 1 ‹ Kraftstoff ☆ 🔗 Kraftstoff Anfrage
+ROUGE kraftstoff 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    kraftstoff 390 · eigenes Gebäude öffnet beim Antippen — Inneres nach 15 s, 1850 Zeichen, 0 × « nicht gelesen »
+OK    kraftstoff 390 · Seitenfehler
+ROUGE kraftstoff 390 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    kraftstoff 390 · technische Wörter
+ROUGE kraftstoff 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 2014 ms, zusammen 20 s ; langsame Klicks: stellen 3 s, Fenster öffnen 3 s, Tafel zu 5 s
+OK    verwaltung 1440 · Stadt öffnet — 815 ms, gelesen 2671 ms
+OK    verwaltung 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    verwaltung 1440 · Tafel ueberblick — 13512 Zeichen
+OK    verwaltung 1440 · Tafel laeuft — 7076 Zeichen
+OK    verwaltung 1440 · Tafel baustellen — 2453 Zeichen
+OK    verwaltung 1440 · Tafel wenn — 1837 Zeichen
+OK    verwaltung 1440 · Tafel stellen — 805 Zeichen
+OK    verwaltung 1440 · Tafel platz — 3973 Zeichen
+OK    verwaltung 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: Verwaltung
+OK    verwaltung 1440 · höchstens drei Vorschläge — Nachweis erneuern Nachweis läuft vor einer geplanten Schicht ab · 4 Fälle · betrifft mindestens 15 Std. SiPo-Schein (Übung) · Falk Demowski, | Fehlende Pflicht nachholen Pflicht nicht gedeckt vor dem Einsatz · 56 Fälle · betrifft mindestens 7,5 Std. SiPo-Schein (Übung) · Falk Demows | Akte vervollständigen Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert · 1 Fall Der Fall nennt keine Schicht, 
+OK    verwaltung 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE verwaltung 1440 · Rückgängig : aus der Datenbank — SiPo-Schein (Übung) · Falk Demowski, 22.12.2026 Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufga
+OK    verwaltung 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Nachweis erneuern » → /dokumente · Dokumente & Befähigungen 0 / 3 1 Personal › ☆ 🔗 Link kopieren Personal Dokument
+ROUGE verwaltung 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+ROUGE verwaltung 1440 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 1 eigener Schritt heute offen ; Mein Zwilling: Heute keine eigenen Schritte oder Aufträge offen 128 Punkte in der gemeinsamen Liste Wo werde ich gebraucht? MEIN ZWILLING · HEUTE IN DEN DOSSIERS Keine eigene Aufgabe offen · 2 im Blick behalten Deine Rolle heute: Verwaltung 2 Quellen nicht gelesen MEINE AUFGABEN HEUTE 0 Keine eigene Aufgabe offen Geprüft: 22 Einsätze dieser Woche für Verwaltung. Gemeinsame Hinweise stehen getrennt unter „Im Blick behalten“.
+OK    verwaltung 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 5 s, 3035 Zeichen, 9 × « nicht gelesen »
+OK    verwaltung 1440 · Seitenfehler
+ROUGE verwaltung 1440 · Server lehnt ab — 404 POST /rest/v1/rpc/v2_unterkunft_storno_rest_lesen {"code":"PGRST202","message":"Could not find the function public.v2_unterkunft_storno_rest_lesen"} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/team_unterweisung_offen_buero {"code":"42501","message":"keine Berechtigung","details":null,"hint":null} | 400 GET /rest/v1/papierkorb {"code":"P0001","message":"Bezeichner: daten->>vorlage","details":null,"hint":null}
+OK    verwaltung 1440 · technische Wörter
+ROUGE verwaltung 1440 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 2576 ms, zusammen 13 s ; langsame Klicks: Fall wählen 3 s, Tafel zu 5 s
+OK    verwaltung 390 · Stadt öffnet — 1166 ms, gelesen 4277 ms
+OK    verwaltung 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    verwaltung 390 · Tafel ueberblick — 13512 Zeichen
+OK    verwaltung 390 · Tafel laeuft — 7361 Zeichen
+OK    verwaltung 390 · Tafel baustellen — 2453 Zeichen
+OK    verwaltung 390 · Tafel wenn — 649 Zeichen
+OK    verwaltung 390 · Tafel stellen — 805 Zeichen
+OK    verwaltung 390 · Tafel platz — 3959 Zeichen
+OK    verwaltung 390 · Mein Platz nennt die Rolle — Deine Rolle heute: Verwaltung
+OK    verwaltung 390 · höchstens drei Vorschläge — Nachweis erneuern Nachweis läuft vor einer geplanten Schicht ab · 4 Fälle · betrifft mindestens 15 Std. SiPo-Schein (Übung) · Falk Demowski, | Fehlende Pflicht nachholen Pflicht nicht gedeckt vor dem Einsatz · 56 Fälle · betrifft mindestens 7,5 Std. SiPo-Schein (Übung) · Falk Demows | Akte vervollständigen Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert · 1 Fall Der Fall nennt keine Schicht, 
+OK    verwaltung 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE verwaltung 390 · Rückgängig : aus der Datenbank — SiPo-Schein (Übung) · Falk Demowski, 22.12.2026 Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufga
+OK    verwaltung 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Nachweis erneuern » → /dokumente · ☰ Dokumente & Befähigungen 1 ‹ Personal ☆ 🔗 Personal Dokumente & Befähigungen S
+ROUGE verwaltung 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+ROUGE verwaltung 390 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 1 eigener Schritt heute offen ; Mein Zwilling: Heute keine eigenen Schritte oder Aufträge offen 128 Punkte in der gemeinsamen Liste Wo werde ich gebraucht? MEIN ZWILLING · HEUTE IN DEN DOSSIERS Keine eigene Aufgabe offen · 2 im Blick behalten Deine Rolle heute: Verwaltung 2 Quellen nicht gelesen MEINE AUFGABEN HEUTE 0 Keine eigene Aufgabe offen Geprüft: 22 Einsätze dieser Woche für Verwaltung. Gemeinsame Hinweise stehen getrennt unter „Im Blick behalten“.
+OK    verwaltung 390 · eigenes Gebäude öffnet beim Antippen — Inneres nach 15 s, 2218 Zeichen, 0 × « nicht gelesen »
+OK    verwaltung 390 · Seitenfehler
+ROUGE verwaltung 390 · Server lehnt ab — 404 POST /rest/v1/rpc/v2_unterkunft_storno_rest_lesen {"code":"PGRST202","message":"Could not find the function public.v2_unterkunft_storno_rest_lesen"} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/team_unterweisung_offen_buero {"code":"42501","message":"keine Berechtigung","details":null,"hint":null} | 400 GET /rest/v1/papierkorb {"code":"P0001","message":"Bezeichner: daten->>vorlage","details":null,"hint":null}
+OK    verwaltung 390 · technische Wörter
+ROUGE verwaltung 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 1670 ms, zusammen 16 s ; langsame Klicks: wenn 4 s, Tafel zu 5 s
+OK    lnb 1440 · Stadt öffnet — 1810 ms, gelesen 4107 ms
+OK    lnb 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    lnb 1440 · Tafel ueberblick — 13444 Zeichen
+OK    lnb 1440 · Tafel laeuft — 7057 Zeichen
+OK    lnb 1440 · Tafel baustellen — 2460 Zeichen
+OK    lnb 1440 · Tafel wenn — 1837 Zeichen
+OK    lnb 1440 · Tafel stellen — 809 Zeichen
+OK    lnb 1440 · Tafel platz — 3390 Zeichen
+OK    lnb 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: LN-Management
+OK    lnb 1440 · höchstens drei Vorschläge — LN vorbereiten LN fehlt · 18 Fälle Fenster öffnen Aufgabe zuweisen | Rücklauf prüfen Rücklauf liegt vor — Prüfung durch den Manager steht aus · 1 Fall Modellingen Hbf Fenster öffnen Aufgabe zuweisen
+OK    lnb 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE lnb 1440 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe lnb 1440 » bis 30.12.2026. Betroffen: Einsatz
+OK    lnb 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « LN vorbereiten » → /ln/kw52-2026 · Leistungsnachweise ‹ KW 52 · 21.12-27.12.26 ▾ › 0 / 3 2 ☆ 🔗 Link kopieren Leist
+ROUGE lnb 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    lnb 1440 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 1 eigener Schritt heute offen ; Mein Zwilling: len 30.12. 1 eigener Schritt heute offen 15 Punkte in der gemeinsamen Liste Meine Aufgaben öffnen MEIN ZWILLING · HEUTE IN DEN DOSSIERS Keine eigene A
+OK    lnb 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 7 s, 2747 Zeichen, 0 × « nicht gelesen »
+OK    lnb 1440 · Seitenfehler
+ROUGE lnb 1440 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    lnb 1440 · technische Wörter
+ABBRUCH lnb 1440 Cannot read properties of undefined (reading 'some')
+OK    lnb 390 · Stadt öffnet — 3868 ms, gelesen 8243 ms
+OK    lnb 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    lnb 390 · Tafel ueberblick — 13444 Zeichen
+OK    lnb 390 · Tafel laeuft — 7057 Zeichen
+OK    lnb 390 · Tafel baustellen — 2460 Zeichen
+OK    lnb 390 · Tafel wenn — 1837 Zeichen
+OK    lnb 390 · Tafel stellen — 809 Zeichen
+OK    lnb 390 · Tafel platz — 3390 Zeichen
+OK    lnb 390 · Mein Platz nennt die Rolle — Deine Rolle heute: LN-Management
+OK    lnb 390 · höchstens drei Vorschläge — LN vorbereiten LN fehlt · 18 Fälle Fenster öffnen Aufgabe zuweisen | Rücklauf prüfen Rücklauf liegt vor — Prüfung durch den Manager steht aus · 1 Fall Modellingen Hbf Fenster öffnen Aufgabe zuweisen
+OK    lnb 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE lnb 390 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe lnb 390 » bis 30.12.2026. Betroffen: Einsatzl
+OK    lnb 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « LN vorbereiten » → /ln/kw52-2026 · ☰ Leistungsnachweise ‹ KW 52 · 21.12-27.12.26 ▾ › 2 ‹ Leistungsnachweise ☆ 🔗 Le
+ROUGE lnb 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    lnb 390 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 1 eigener Schritt heute offen ; Mein Zwilling: holen 30.12. 1 eigener Schritt heute offen 15 Punkte in der gemeinsamen Liste Meine Aufgaben öffnen MEIN ZWILLING · HEUTE IN DEN DOSSIERS Keine eigene
+OK    lnb 390 · eigenes Gebäude öffnet beim Antippen — Inneres nach 5 s, 1939 Zeichen, 0 × « nicht gelesen »
+OK    lnb 390 · Seitenfehler
+ROUGE lnb 390 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    lnb 390 · technische Wörter
+ABBRUCH lnb 390 Cannot read properties of undefined (reading 'some')
+OK    qm 1440 · Stadt öffnet — 2861 ms, gelesen 5651 ms
+OK    qm 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+      Klick « ueberblick » geht nicht : locator.click: Timeout 60000ms exceeded. Call log: [2m - waiting for locator('.ps1215 button[data-frage="ueberblick"]:visible').first()[22m 
+ROUGE qm 1440 · Tafel ueberblick — nicht zu öffnen
+      Klick « laeuft » geht nicht : locator.click: Timeout 60000ms exceeded. Call log: [2m - waiting for locator('.ps1215 button[data-frage="laeuft"]:visible').first()[22m 
+ROUGE qm 1440 · Tafel laeuft — nicht zu öffnen
+      Klick « baustellen » geht nicht : locator.click: Timeout 60000ms exceeded. Call log: [2m - waiting for locator('.ps1215 button[data-frage="baustellen"]:visible').first()[22m 
+ROUGE qm 1440 · Tafel baustellen — nicht zu öffnen
+      Klick « wenn » geht nicht : locator.click: Timeout 60000ms exceeded. Call log: [2m - waiting for locator('.ps1215 button[data-frage="wenn"]:visible').first()[22m 
+ROUGE qm 1440 · Tafel wenn — nicht zu öffnen
+      Klick « stellen » geht nicht : locator.click: Timeout 60000ms exceeded. Call log: [2m - waiting for locator('.ps1215 button[data-frage="stellen"]:visible').first()[22m 
+ROUGE qm 1440 · Tafel stellen — nicht zu öffnen
+      Klick « platz » geht nicht : locator.click: Timeout 60000ms exceeded. Call log: [2m - waiting for locator('.ps1215 button[data-frage="platz"]:visible').first()[22m 
+ROUGE qm 1440 · Tafel platz — nicht zu öffnen
+ROUGE qm 1440 · Mein Platz nennt die Rolle
+OK    qm 1440 · höchstens drei Vorschläge — keiner
+  ?   qm 1440 · Geste « Aufgabe zuweisen » — nicht angeboten
+  ?   qm 1440 · Fenster öffnen — nicht angeboten
+      Klick « eigenes Schild » geht nicht : locator.click: Timeout 15000ms exceeded. Call log: [2m - waiting for locator('.ps1215 g.chip[data-o="prof.qm"] rect').first()[22m 
+ROUGE qm 1440 · eigenes Gebäude öffnet beim Antippen — absent
+OK    qm 1440 · Seitenfehler
+ROUGE qm 1440 · Server lehnt ab — 403 POST /rest/v1/rpc/verbandbuch_lesen {"code":"42501","message":"Keine Berechtigung — das Verbandbuch lesen nur Verwaltung und Lohn","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/arbeitsunfaelle_eigene {"code":"42501","message":"Keine Berechtigung — einen Arbeitsunfall meldet der Mitarbeiter selbst","details":null,"hint":null
+OK    qm 1440 · technische Wörter
+ABBRUCH qm 1440 Cannot read properties of undefined (reading 'some')
+OK    qm 390 · Stadt öffnet — 2169 ms, gelesen 6278 ms
+OK    qm 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+      Klick « ueberblick » geht nicht : locator.click: Timeout 60000ms exceeded. Call log: [2m - waiting for locator('.ps1215 button[data-frage="ueberblick"]:visible').first()[22m 
+ROUGE qm 390 · Tafel ueberblick — nicht zu öffnen
+      Klick « laeuft » geht nicht : locator.click: Timeout 60000ms exceeded. Call log: [2m - waiting for locator('.ps1215 button[data-frage="laeuft"]:visible').first()[22m 
+ROUGE qm 390 · Tafel laeuft — nicht zu öffnen
+      Klick « baustellen » geht nicht : locator.click: Timeout 60000ms exceeded. Call log: [2m - waiting for locator('.ps1215 button[data-frage="baustellen"]:visible').first()[22m 
+ROUGE qm 390 · Tafel baustellen — nicht zu öffnen
+      Klick « wenn » geht nicht : locator.click: Timeout 60000ms exceeded. Call log: [2m - waiting for locator('.ps1215 button[data-frage="wenn"]:visible').first()[22m 
+ROUGE qm 390 · Tafel wenn — nicht zu öffnen
+      Klick « stellen » geht nicht : locator.click: Timeout 60000ms exceeded. Call log: [2m - waiting for locator('.ps1215 button[data-frage="stellen"]:visible').first()[22m 
+ROUGE qm 390 · Tafel stellen — nicht zu öffnen
+      Klick « platz » geht nicht : locator.click: Timeout 60000ms exceeded. Call log: [2m - waiting for locator('.ps1215 button[data-frage="platz"]:visible').first()[22m 
+ROUGE qm 390 · Tafel platz — nicht zu öffnen
+ROUGE qm 390 · Mein Platz nennt die Rolle
+OK    qm 390 · höchstens drei Vorschläge — keiner
+  ?   qm 390 · Geste « Aufgabe zuweisen » — nicht angeboten
+  ?   qm 390 · Fenster öffnen — nicht angeboten
+      Klick « eigenes Schild » geht nicht : locator.click: Timeout 15000ms exceeded. Call log: [2m - waiting for locator('.ps1215 g.chip[data-o="prof.qm"] rect').first()[22m 
+ROUGE qm 390 · eigenes Gebäude öffnet beim Antippen — absent
+OK    qm 390 · Seitenfehler
+ROUGE qm 390 · Server lehnt ab — 403 POST /rest/v1/rpc/verbandbuch_lesen {"code":"42501","message":"Keine Berechtigung — das Verbandbuch lesen nur Verwaltung und Lohn","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/arbeitsunfaelle_eigene {"code":"42501","message":"Keine Berechtigung — einen Arbeitsunfall meldet der Mitarbeiter selbst","details":null,"hint":null
+OK    qm 390 · technische Wörter
+ROUGE qm 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 1608 ms, zusammen 3 s ; langsame Klicks: ueberblick 60 s, laeuft 60 s, baustellen 60 s, wenn 60 s, stellen 60 s, platz 60 s
+OK    master 1440 · Stadt öffnet — 2122 ms, gelesen 5103 ms
+OK    master 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    master 1440 · Tafel ueberblick — 16189 Zeichen
+OK    master 1440 · Tafel laeuft — 7295 Zeichen
+OK    master 1440 · Tafel baustellen — 2247 Zeichen
+OK    master 1440 · Tafel wenn — 1837 Zeichen
+OK    master 1440 · Tafel stellen — 816 Zeichen
+OK    master 1440 · Tafel platz — 3648 Zeichen
+OK    master 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: Administrator
+OK    master 1440 · höchstens drei Vorschläge — Recht geben oder neu zuweisen Träger ohne Recht für den Ablauf-Schritt · 6 Fälle Fuhrpark-Übergabe (Vertretung) — fehlt „Menü: Übergabe-Prot | Befund reparieren Ziel verfehlt: Keine wiederholten Fehler im Diagnose · 6 Fälle Fenster öffnen Aufgabe zuweisen | Fälle dieses Ziels klären Ziel verfehlt: Jeder Schalter mit Beschreibung und Rückweg · 5 Fälle Fenster öffnen Aufgabe zuweisen
+OK    master 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+OK    master 1440 · Rückgängig : aus der Datenbank — Fuhrpark-Übergabe (Vertretung) — fehlt „Menü: Übergabe-Protokolle“ · p-rolle-material Aufgabe zuweisen Alles ist zurückgenommen. Aufgabe zuweisen zurückgenommen
+OK    master 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Recht geben oder neu zuweisen » → /stamm · Stammdaten 0 / 1 Verwaltung & System › ☆ 🔗 Link kopieren Verwaltung & System St
+ROUGE master 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    master 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 4 s, 2069 Zeichen, 10 × « nicht gelesen »
+OK    master 1440 · Seitenfehler
+ROUGE master 1440 · Server lehnt ab — 400 GET /rest/v1/papierkorb {"code":"P0001","message":"Bezeichner: daten->>vorlage","details":null,"hint":null}
+OK    master 1440 · technische Wörter
+ROUGE master 1440 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 3036 ms, zusammen 33 s ; langsame Klicks: laeuft 4 s, Planspiel wieder 3 s, Tafel zu 24 s
+OK    master 390 · Stadt öffnet — 2245 ms, gelesen 5346 ms
+OK    master 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    master 390 · Tafel ueberblick — 16189 Zeichen
+OK    master 390 · Tafel laeuft — 7295 Zeichen
+OK    master 390 · Tafel baustellen — 2247 Zeichen
+OK    master 390 · Tafel wenn — 1837 Zeichen
+OK    master 390 · Tafel stellen — 816 Zeichen
+OK    master 390 · Tafel platz — 3640 Zeichen
+OK    master 390 · Mein Platz nennt die Rolle — Deine Rolle heute: Administrator
+OK    master 390 · höchstens drei Vorschläge — Recht geben oder neu zuweisen Träger ohne Recht für den Ablauf-Schritt · 6 Fälle Tank und LN (Hauptträger) — fehlt „Menü: Kraftstoff“ · p-ro | Befund reparieren Ziel verfehlt: Keine wiederholten Fehler im Diagnose · 6 Fälle Fenster öffnen Aufgabe zuweisen | Fälle dieses Ziels klären Ziel verfehlt: Jeder Schalter mit Beschreibung und Rückweg · 5 Fälle Fenster öffnen Aufgabe zuweisen
+OK    master 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+OK    master 390 · Rückgängig : aus der Datenbank — Tank und LN (Hauptträger) — fehlt „Menü: Kraftstoff“ · p-rolle-lnb Aufgabe zuweisen Alles ist zurückgenommen. Aufgabe zuweisen zurückgenommen Einsatzleitung bek
+OK    master 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Recht geben oder neu zuweisen » → /stamm · ☰ Stammdaten ‹ Verwaltung & System ☆ 🔗 Verwaltung & System Stammdaten Speicher 
+ROUGE master 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+ROUGE master 390 · eigenes Gebäude öffnet beim Antippen — Inneres nach 31 s, 0 Zeichen, 0 × « nicht gelesen »
+OK    master 390 · Seitenfehler
+ROUGE master 390 · Server lehnt ab — 400 GET /rest/v1/papierkorb {"code":"P0001","message":"Bezeichner: daten->>vorlage","details":null,"hint":null} | 403 POST /rest/v1/rpc/arbeitsunfaelle_eigene {"code":"42501","message":"Keine Berechtigung — einen Arbeitsunfall meldet der Mitarbeiter selbst","details":null,"hint":null
+OK    master 390 · technische Wörter
+ROUGE master 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 6752 ms, zusammen 96 s ; langsame Klicks: ueberblick 4 s, stellen 5 s, Weiter zur Prüfung 13 s, Tafel zu 55 s
+ENDE
+OK    qm 1440 · Stadt öffnet — 1997 ms, gelesen 5014 ms
+OK    qm 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    qm 1440 · Tafel ueberblick — 11936 Zeichen
+OK    qm 1440 · Tafel laeuft — 6935 Zeichen
+OK    qm 1440 · Tafel baustellen — 2457 Zeichen
+OK    qm 1440 · Tafel wenn — 1837 Zeichen
+OK    qm 1440 · Tafel stellen — 805 Zeichen
+OK    qm 1440 · Tafel platz — 3785 Zeichen
+OK    qm 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: Qualitätsmanagement
+OK    qm 1440 · höchstens drei Vorschläge — Fehler bewerten Neue Abweichung — bewerten · 1 Fall Absperrung unvollständig (Übung) Der Fall nennt keine Schicht, darum keine Stunden. Fens | Fall klären Nichtkonformität offen · 1 Fall Nichtkonformität offen Für diesen Fall sind keine Stunden gelesen. Fenster öffnen Aufgabe zuweis
+ROUGE qm 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank — Aufgabe zuweisen Nichts wurde geändert. Aufgabe zuweisen nicht gegangen Einsatzleitung bekommt die Aufgabe « Prüfaufgabe qm 1440 » bis 30.12.2026. Betroffen: Einsatzleitung Der Qualitätsmanager schlägt vor, er weist keine Aufgabe zu Schirm « Meine Aufgaben » ö
+ROUGE qm 1440 · Rückgängig : aus der Datenbank — kein Knopf « Rückgängig »
+OK    qm 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Fehler bewerten » → /abweichungen · Abweichungen & Maßnahmen 0 / 1 1 Qualitätsmanagement › ☆ 🔗 Link kopieren Qualit
+ROUGE qm 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    qm 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 8 s, 1842 Zeichen, 10 × « nicht gelesen »
+OK    qm 1440 · Seitenfehler
+ROUGE qm 1440 · Server lehnt ab — 403 POST /rest/v1/rpc/verbandbuch_lesen {"code":"42501","message":"Keine Berechtigung — das Verbandbuch lesen nur Verwaltung und Lohn","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null} | 400 POST /rest/v1/app_state {"code":"23505","message":"duplicate key value violates unique constraint \"app_state_pkey\"","details":null,"hint":null} | 403 POST /rest/v1/rpc/team_unterweisung_offen_buero {"code":"42501","message":"keine Berechtigung","details":null,"hint":null} | 400 GET /rest/v1/papierkorb {"code":"P0001","message":"Bezeichner: daten->>vorlage","details":null,"hint":null}
+OK    qm 1440 · technische Wörter
+ROUGE qm 1440 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 3168 ms, zusammen 21 s ; langsame Klicks: stellen 4 s, Tafel zu 4 s
+OK    qm 390 · Stadt öffnet — 1603 ms, gelesen 4236 ms
+OK    qm 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    qm 390 · Tafel ueberblick — 11934 Zeichen
+OK    qm 390 · Tafel laeuft — 6935 Zeichen
+OK    qm 390 · Tafel baustellen — 2457 Zeichen
+OK    qm 390 · Tafel wenn — 1837 Zeichen
+OK    qm 390 · Tafel stellen — 805 Zeichen
+OK    qm 390 · Tafel platz — 3785 Zeichen
+OK    qm 390 · Mein Platz nennt die Rolle — Deine Rolle heute: Qualitätsmanagement
+OK    qm 390 · höchstens drei Vorschläge — Fehler bewerten Neue Abweichung — bewerten · 1 Fall Absperrung unvollständig (Übung) Der Fall nennt keine Schicht, darum keine Stunden. Fens | Fall klären Nichtkonformität offen · 1 Fall Nichtkonformität offen Für diesen Fall sind keine Stunden gelesen. Fenster öffnen Aufgabe zuweis
+ROUGE qm 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank — Aufgabe zuweisen Nichts wurde geändert. Aufgabe zuweisen nicht gegangen Einsatzleitung bekommt die Aufgabe « Prüfaufgabe qm 390 » bis 30.12.2026. Betroffen: Einsatzleitung Der Qualitätsmanager schlägt vor, er weist keine Aufgabe zu Schirm « Meine Aufgaben » öf
+ROUGE qm 390 · Rückgängig : aus der Datenbank — kein Knopf « Rückgängig »
+OK    qm 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Fehler bewerten » → /abweichungen · ☰ Abweichungen & Maßnahmen 1 ‹ Qualitätsmanagement ☆ 🔗 Qualitätsmanagement QM-Ü
+ROUGE qm 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    qm 390 · eigenes Gebäude öffnet beim Antippen — Inneres nach 20 s, 1147 Zeichen, 1 × « nicht gelesen »
+OK    qm 390 · Seitenfehler
+ROUGE qm 390 · Server lehnt ab — 403 POST /rest/v1/rpc/verbandbuch_lesen {"code":"42501","message":"Keine Berechtigung — das Verbandbuch lesen nur Verwaltung und Lohn","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/team_unterweisung_offen_buero {"code":"42501","message":"keine Berechtigung","details":null,"hint":null} | 400 GET /rest/v1/papierkorb {"code":"P0001","message":"Bezeichner: daten->>vorlage","details":null,"hint":null}
+OK    qm 390 · technische Wörter
+ROUGE qm 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 3973 ms, zusammen 50 s ; langsame Klicks: ueberblick 3 s, laeuft 9 s, wenn 3 s, platz 4 s, Tafel zu 7 s
+OK    lnb 1440 · Stadt öffnet — 1319 ms, gelesen 4144 ms
+OK    lnb 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    lnb 1440 · Tafel ueberblick — 13438 Zeichen
+OK    lnb 1440 · Tafel laeuft — 7057 Zeichen
+OK    lnb 1440 · Tafel baustellen — 2461 Zeichen
+OK    lnb 1440 · Tafel wenn — 1837 Zeichen
+OK    lnb 1440 · Tafel stellen — 809 Zeichen
+OK    lnb 1440 · Tafel platz — 3317 Zeichen
+OK    lnb 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: LN-Management
+OK    lnb 1440 · höchstens drei Vorschläge — Rücklauf prüfen Rücklauf liegt vor — Prüfung durch den Manager steht aus · 1 Fall Modellingen Hbf Der Fall nennt keine Schicht, darum keine 
+OK    lnb 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE lnb 1440 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe lnb 1440 » bis 30.12.2026. Betroffen: Einsatz
+OK    lnb 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Rücklauf prüfen » → /ln/kw52-2026 · Leistungsnachweise ‹ KW 52 · 21.12-27.12.26 ▾ › 0 / 3 2 ☆ 🔗 Link kopieren Leist
+ROUGE lnb 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    lnb 1440 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 1 eigener Schritt heute offen ; Mein Zwilling: len 30.12. 1 eigener Schritt heute offen 14 Punkte in der gemeinsamen Liste Meine Aufgaben öffnen MEIN ZWILLING · HEUTE IN DEN DOSSIERS Keine eigene A
+OK    lnb 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 5 s, 2747 Zeichen, 0 × « nicht gelesen »
+OK    lnb 1440 · Seitenfehler
+ROUGE lnb 1440 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    lnb 1440 · technische Wörter
+ROUGE lnb 1440 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 1998 ms, zusammen 10 s ; langsame Klicks: platz 5 s, Tafel zu 6 s
+OK    lnb 390 · Stadt öffnet — 1026 ms, gelesen 3135 ms
+OK    lnb 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    lnb 390 · Tafel ueberblick — 13438 Zeichen
+OK    lnb 390 · Tafel laeuft — 7057 Zeichen
+OK    lnb 390 · Tafel baustellen — 2461 Zeichen
+OK    lnb 390 · Tafel wenn — 649 Zeichen
+OK    lnb 390 · Tafel stellen — 809 Zeichen
+OK    lnb 390 · Tafel platz — 3317 Zeichen
+OK    lnb 390 · Mein Platz nennt die Rolle — Deine Rolle heute: LN-Management
+OK    lnb 390 · höchstens drei Vorschläge — Rücklauf prüfen Rücklauf liegt vor — Prüfung durch den Manager steht aus · 1 Fall Modellingen Hbf Der Fall nennt keine Schicht, darum keine 
+OK    lnb 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE lnb 390 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe lnb 390 » bis 30.12.2026. Betroffen: Einsatzl
+OK    lnb 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Rücklauf prüfen » → /ln/kw52-2026 · ☰ Leistungsnachweise ‹ KW 52 · 21.12-27.12.26 ▾ › 2 ‹ Leistungsnachweise ☆ 🔗 Le
+ROUGE lnb 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    lnb 390 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 1 eigener Schritt heute offen ; Mein Zwilling: holen 30.12. 1 eigener Schritt heute offen 14 Punkte in der gemeinsamen Liste Meine Aufgaben öffnen MEIN ZWILLING · HEUTE IN DEN DOSSIERS Keine eigene
+OK    lnb 390 · eigenes Gebäude öffnet beim Antippen — Inneres nach 10 s, 1939 Zeichen, 0 × « nicht gelesen »
+OK    lnb 390 · Seitenfehler
+ROUGE lnb 390 · Server lehnt ab — 403 POST /rest/v1/rpc/planbar_medizinisch {"code":"42501","message":"planbar_medizinisch : keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null}
+OK    lnb 390 · technische Wörter
+ROUGE lnb 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 5117 ms, zusammen 25 s ; langsame Klicks: laeuft 3 s, baustellen 5 s, Tafel zu 3 s
+ENDE
+OK    teamleiter 1440 · Stadt öffnet — 2072 ms, gelesen 4393 ms
+OK    teamleiter 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    teamleiter 1440 · Tafel ueberblick — 11890 Zeichen
+OK    teamleiter 1440 · Tafel laeuft — 7582 Zeichen
+OK    teamleiter 1440 · Tafel baustellen — 2457 Zeichen
+OK    teamleiter 1440 · Tafel wenn — 1837 Zeichen
+OK    teamleiter 1440 · Tafel stellen — 802 Zeichen
+OK    teamleiter 1440 · Tafel platz — 3881 Zeichen
+OK    teamleiter 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: Teamleiter
+OK    teamleiter 1440 · höchstens drei Vorschläge — Abwesenheit klären Abwesenheit ungeklärt · 1 Fall Fenster öffnen Aufgabe zuweisen | Schicht bestätigen Schicht nicht bestätigt · 5 Fälle · betrifft 37,5 Std. Testdorf BÜ, 22.12.2026; Modellingen Hbf, 22.12.2026 und 3 weitere | Nachweis erneuern Nachweis läuft vor einer geplanten Schicht ab · 4 Fälle SiPo-Schein (Übung) · Falk Demowski, 22.12.2026; SiPo-Schein (Übun
+OK    teamleiter 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE teamleiter 1440 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe teamleiter 1440 » bis 30.12.2026. Betroffen: 
+OK    teamleiter 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Abwesenheit klären » → /abwesenheiten · Abwesenheiten Kommunikation › ☆ 🔗 Link kopieren Kommunikation Team Chats, Postf
+ROUGE teamleiter 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    teamleiter 1440 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 2 eigene Schritte heute offen ; Mein Zwilling:  Do 24.12., 22 Vertretung prüfen · Baustelle Testdorf BÜ Fr 25.12., 6 2 eigene Schritte heute offen 28 Punkte in der gemeinsamen Liste Meine Aufgaben 
+OK    teamleiter 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 8 s, 2372 Zeichen, 9 × « nicht gelesen »
+OK    teamleiter 1440 · Seitenfehler
+ROUGE teamleiter 1440 · Server lehnt ab — 400 POST /rest/v1/app_state {"code":"23505","message":"duplicate key value violates unique constraint \"app_state_pkey\"","details":null,"hint":null} | 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/team_unterweisung_offen_buero {"code":"42501","message":"keine Berechtigung","details":null,"hint":null} | 400 GET /rest/v1/papierkorb {"code":"P0001","message":"Bezeichner: daten->>vorlage","details":null,"hint":null} | 403 POST /rest/v1/rpc/verbandbuch_lesen {"code":"42501","message":"Keine Berechtigung — das Verbandbuch lesen nur Verwaltung und Lohn","details":null,"hint":null}
+OK    teamleiter 1440 · technische Wörter
+ROUGE teamleiter 1440 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 1529 ms, zusammen 11 s ; langsame Klicks: stellen 8 s, platz 3 s
+OK    teamleiter 390 · Stadt öffnet — 1121 ms, gelesen 4413 ms
+OK    teamleiter 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    teamleiter 390 · Tafel ueberblick — 11888 Zeichen
+OK    teamleiter 390 · Tafel laeuft — 7582 Zeichen
+OK    teamleiter 390 · Tafel baustellen — 2457 Zeichen
+OK    teamleiter 390 · Tafel wenn — 649 Zeichen
+OK    teamleiter 390 · Tafel stellen — 802 Zeichen
+OK    teamleiter 390 · Tafel platz — 3881 Zeichen
+OK    teamleiter 390 · Mein Platz nennt die Rolle — Deine Rolle heute: Teamleiter
+OK    teamleiter 390 · höchstens drei Vorschläge — Abwesenheit klären Abwesenheit ungeklärt · 1 Fall Fenster öffnen Aufgabe zuweisen | Schicht bestätigen Schicht nicht bestätigt · 5 Fälle · betrifft 37,5 Std. Testdorf BÜ, 22.12.2026; Modellingen Hbf, 22.12.2026 und 3 weitere | Nachweis erneuern Nachweis läuft vor einer geplanten Schicht ab · 4 Fälle SiPo-Schein (Übung) · Falk Demowski, 22.12.2026; SiPo-Schein (Übun
+OK    teamleiter 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+ROUGE teamleiter 390 · Rückgängig : aus der Datenbank — Aufgabe zuweisen Rückgängig ging nicht. Aufgabe zuweisen erledigt Einsatzleitung bekommt die Aufgabe « Prüfaufgabe teamleiter 390 » bis 30.12.2026. Betroffen: E
+OK    teamleiter 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Abwesenheit klären » → /abwesenheiten · ☰ Abwesenheiten ‹ Kommunikation ☆ 🔗 Kommunikation Team WhatsApp Bestätigungen D
+ROUGE teamleiter 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    teamleiter 390 · « Mein Platz » und « Mein Zwilling » sagen dasselbe — Mein Platz: 2 eigene Schritte heute offen ; Mein Zwilling: ke Do 24.12., 22 Vertretung prüfen · Baustelle Testdorf BÜ Fr 25.12., 6 2 eigene Schritte heute offen 29 Punkte in der gemeinsamen Liste Meine Aufgabe
+OK    teamleiter 390 · eigenes Gebäude öffnet beim Antippen — Inneres nach 12 s, 2215 Zeichen, 0 × « nicht gelesen »
+OK    teamleiter 390 · Seitenfehler
+ROUGE teamleiter 390 · Server lehnt ab — 403 POST /rest/v1/rpc/tagesbericht_vertretungsplan {"code":"42501","message":"Keine Berechtigung","details":null,"hint":null} | 403 POST /rest/v1/rpc/team_unterweisung_offen_buero {"code":"42501","message":"keine Berechtigung","details":null,"hint":null} | 400 GET /rest/v1/papierkorb {"code":"P0001","message":"Bezeichner: daten->>vorlage","details":null,"hint":null}
+OK    teamleiter 390 · technische Wörter
+ROUGE teamleiter 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 4413 ms, zusammen 44 s ; langsame Klicks: laeuft 5 s, Rückgängig 10 s, Tafel zu 5 s
+OK    master 1440 · Stadt öffnet — 2992 ms, gelesen 5161 ms
+OK    master 1440 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    master 1440 · Tafel ueberblick — 16185 Zeichen
+OK    master 1440 · Tafel laeuft — 7011 Zeichen
+OK    master 1440 · Tafel baustellen — 2248 Zeichen
+OK    master 1440 · Tafel wenn — 1837 Zeichen
+OK    master 1440 · Tafel stellen — 813 Zeichen
+OK    master 1440 · Tafel platz — 3560 Zeichen
+OK    master 1440 · Mein Platz nennt die Rolle — Deine Rolle heute: Administrator
+OK    master 1440 · höchstens drei Vorschläge — Recht geben oder neu zuweisen Träger ohne Recht für den Ablauf-Schritt · 6 Fälle Tank und LN (Hauptträger) — fehlt „Menü: Kraftstoff“ · p-ro | Befund reparieren Ziel verfehlt: Keine wiederholten Fehler im Diagnose · 4 Fälle Fenster öffnen Aufgabe zuweisen | Fälle dieses Ziels klären Ziel verfehlt: Jeder Schalter mit Beschreibung und Rückweg · 5 Fälle Fenster öffnen Aufgabe zuweisen
+OK    master 1440 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+OK    master 1440 · Rückgängig : aus der Datenbank — Tank und LN (Hauptträger) — fehlt „Menü: Kraftstoff“ · p-rolle-lnb Aufgabe zuweisen Alles ist zurückgenommen. Aufgabe zuweisen zurückgenommen Einsatzleitung bek
+OK    master 1440 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Recht geben oder neu zuweisen » → /stamm · Stammdaten 0 / 1 Verwaltung & System › ☆ 🔗 Link kopieren Verwaltung & System St
+ROUGE master 1440 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    master 1440 · eigenes Gebäude öffnet beim Antippen — Inneres nach 12 s, 2068 Zeichen, 10 × « nicht gelesen »
+OK    master 1440 · Seitenfehler
+ROUGE master 1440 · Server lehnt ab — 400 GET /rest/v1/papierkorb {"code":"P0001","message":"Bezeichner: daten->>vorlage","details":null,"hint":null}
+OK    master 1440 · technische Wörter
+OK    master 1440 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 1716 ms, zusammen 17 s ; langsame Klicks: keine
+OK    master 390 · Stadt öffnet — 2067 ms, gelesen 4659 ms
+OK    master 390 · Zahlen der Kette bleiben nach dem Öffnen stehen
+OK    master 390 · Tafel ueberblick — 16185 Zeichen
+OK    master 390 · Tafel laeuft — 7011 Zeichen
+OK    master 390 · Tafel baustellen — 2248 Zeichen
+OK    master 390 · Tafel wenn — 649 Zeichen
+OK    master 390 · Tafel stellen — 813 Zeichen
+OK    master 390 · Tafel platz — 3560 Zeichen
+OK    master 390 · Mein Platz nennt die Rolle — Deine Rolle heute: Administrator
+OK    master 390 · höchstens drei Vorschläge — Recht geben oder neu zuweisen Träger ohne Recht für den Ablauf-Schritt · 6 Fälle Tank und LN (Hauptträger) — fehlt „Menü: Kraftstoff“ · p-ro | Befund reparieren Ziel verfehlt: Keine wiederholten Fehler im Diagnose · 5 Fälle Fenster öffnen Aufgabe zuweisen | Fälle dieses Ziels klären Ziel verfehlt: Jeder Schalter mit Beschreibung und Rückweg · 5 Fälle Fenster öffnen Aufgabe zuweisen
+OK    master 390 · Geste « Aufgabe zuweisen » : Ja, in der Datenbank
+OK    master 390 · Rückgängig : aus der Datenbank — Tank und LN (Hauptträger) — fehlt „Menü: Kraftstoff“ · p-rolle-lnb Aufgabe zuweisen Alles ist zurückgenommen. Aufgabe zuweisen zurückgenommen Einsatzleitung bek
+OK    master 390 · Fenster öffnen : Bildschirm aus dem eigenen Menü — « Recht geben oder neu zuweisen » → /stamm · ☰ Stammdaten ‹ Verwaltung & System ☆ 🔗 Verwaltung & System Stammdaten Speicher 
+ROUGE master 390 · Zurück in die Stadt — /mein_zwilling, Reiter « Mein Zwilling »
+OK    master 390 · eigenes Gebäude öffnet beim Antippen — Inneres nach 24 s, 1368 Zeichen, 1 × « nicht gelesen »
+OK    master 390 · Seitenfehler
+ROUGE master 390 · Server lehnt ab — 400 GET /rest/v1/papierkorb {"code":"P0001","message":"Bezeichner: daten->>vorlage","details":null,"hint":null}
+OK    master 390 · technische Wörter
+ROUGE master 390 · Stadt antwortet (kein Stillstand über 3 s) — längster Stillstand 5758 ms, zusammen 52 s ; langsame Klicks: ueberblick 8 s, baustellen 3 s, wenn 3 s, stellen 5 s, platz 3 s, Aufgabe zuweisen 12 s, Wer 6 s, Tafel zu 6 s
+ENDE
