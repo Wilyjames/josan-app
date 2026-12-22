@@ -6,7 +6,7 @@
 //  ADAPTER[domaene](innen) → la liste d'objets { id, art, titel, zustand, zustandText, werte, innen } ; défaut = innen.objekte.
 //  Une fenêtre qui ajoute Baustelle ou Mitarbeiter (objekte non-tableau) écrit ICI son adaptateur, rien d'autre dans le socle.
 // ============================================================
-import { ART_TEXT, WERT_TEXT, label, umlautText, form1220 } from "../InnenAnsicht.jsx";
+import { ART_TEXT, WERT_TEXT, label, umlautText, form1220 } from "../InnenAnsicht.jsx";   import { gruppenName } from "../../../../../../lib/planspielGruppen1222.js";
 import { istPaieView } from "../../../../../../lib/hotfixTexte1214.js";
 import { tonVon } from "./karte.jsx";
 import { zustandKlar } from "../../../../../../lib/fixPlanspielInnenTexte1219.js";
@@ -200,7 +200,7 @@ export function universModell(innen, { domaene = null, adapter = ADAPTER, alle =
     const o = real ? echterZustand(o0) : o0;   // n°137 : aucun ✓ sans vérification (Mitarbeiter, Baustelle : maisons faites ici)
     const art = typeof o.art === "string" && o.art ? o.art : "objekt";
     let g = gruppen.find((x) => x.art === art);
-    if (!g) { g = { art, titel: bild && (txt(o.bereichTitel) || ART_TITEL_1221[art]) ? txt(o.bereichTitel) || ART_TITEL_1221[art] : real && REAL_ART_TEXT[art] ? REAL_ART_TEXT[art] : label(ART_TEXT, art), alle: [] }; gruppen.push(g); }
+    if (!g) { g = { art, titel: bild && (txt(o.bereichTitel) || ART_TITEL_1221[art]) ? txt(o.bereichTitel) || ART_TITEL_1221[art] : real && REAL_ART_TEXT[art] ? REAL_ART_TEXT[art] : gruppenName(art) || label(ART_TEXT, art), alle: [] }; gruppen.push(g); }
     g.alle.push({ id: txt(o.id) || null, titel: form1220(umlautText(txt(o.titel) || txt(o.anzeige) || label(ART_TEXT, art))), ton: tonVon(o.zustand), zustandText: zustandWort(o), o });
   }
   // `alle` (P-INNEN-NUR-BILD) : garde aussi la liste ENTIÈRE de chaque quartier (g.alle, ablaeufeAlle, signaleAlle) pour le panneau

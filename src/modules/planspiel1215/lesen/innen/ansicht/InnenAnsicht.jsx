@@ -25,7 +25,7 @@
 //   planspiel:ablauf_innen_1218 est AN (lesen/innen/ablauf.js#ablaufZiel) ; chaque ligne « Abläufe » porte alors
 //   « Ablauf öffnen » → onZiel(« ablauf:<id> »). Absent (clé AUS) : aucun bouton, rien ne change.
 // ============================================================
-import { gruppenName } from "../../../../../lib/planspielGruppen1222.js";   import { innenCss } from "./stil.js";   import { form1220 } from "./innenForm1220.js";   export { form1220 };   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { laufendZeilen } from "../../../../../lib/fixPlanspielLaufendNull1219.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { keineEintraege1220 } from "../../../../../lib/fixPlanspielInnenQuellen1220.js";   import { ablaeufeZahl1220 } from "../../../../../lib/fixPlanspielAblaeufeZahl1220.js";   /* P-INNEN-BAU-LESEN C : « N laufen · M im Katalog » (AUS : le nombre) */   /* P-INNEN-QUELLEN 1220 : source des objets LUE et vide → « Keine Einträge. » (AUS : null) */   // fix:planspiel_null_1218 (AUS : null → comme avant)
+import { innenCss } from "./stil.js";   import { form1220 } from "./innenForm1220.js";   export { form1220 };   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { laufendZeilen } from "../../../../../lib/fixPlanspielLaufendNull1219.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { keineEintraege1220 } from "../../../../../lib/fixPlanspielInnenQuellen1220.js";   import { ablaeufeZahl1220 } from "../../../../../lib/fixPlanspielAblaeufeZahl1220.js";   /* P-INNEN-BAU-LESEN C : « N laufen · M im Katalog » (AUS : le nombre) */   /* P-INNEN-QUELLEN 1220 : source des objets LUE et vide → « Keine Einträge. » (AUS : null) */   // fix:planspiel_null_1218 (AUS : null → comme avant)
 import { kastenLinks1220 } from "../../../../../lib/fixPlanspielInnenLiensKasten1220.js";   import { nichtGelesenAnzeige } from "../quelleWort.js";   import { innenTexteAn, zustandKlar, nichtGelesenKlar } from "../../../../../lib/fixPlanspielInnenTexte1219.js";   import { knopfGrundRest } from "../../../../../lib/fixKnopfGrundRest1220.js";   /* fix:knopf_grund_rest_1220 (AUS : à l'octet) */   // une clé de source → son mot allemand (19.12) ; TEXTE 1219 : fix:planspiel_texte_1219 (AUS = hier)
 
 export const INNEN_ANSICHT_SCHALTER = "planspiel:innen_ansicht_1218";
@@ -89,7 +89,6 @@ export const WERT_TEXT = Object.freeze({
 });
 /** Libellé allemand d'une clé : table, sinon la clé découpée et en majuscule (jamais la clé brute en camelCase). */
 export function label(tabelle, k) {
-  const g = tabelle === ART_TEXT ? gruppenName(k) : null; if (g) return g;   // planspiel:gruppen_namen_1222 (AUS : null)
   if (tabelle[k]) return tabelle[k];
   const w = String(k || "").replace(/([a-zäöü])([A-Z])/g, "$1 $2").replace(/_/g, " ").toLowerCase();
   return w ? w[0].toUpperCase() + w.slice(1) : "—";

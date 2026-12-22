@@ -5,7 +5,7 @@
 //  = celui de la Liste, pour chaque objet lu. Un changement de la carte d'hier fait rougir ce banc : on recopie alors ici.
 // ============================================================
 import React from "react";
-import { ART_TEXT, WERT_TEXT, LINKS_MAX, label, wertText, zielName, zielDomaene, umlautText } from "../InnenAnsicht.jsx";
+import { ART_TEXT, WERT_TEXT, LINKS_MAX, label, wertText, zielName, zielDomaene, umlautText } from "../InnenAnsicht.jsx";   import { gruppenName } from "../../../../../../lib/planspielGruppen1222.js";
 import { innenTexteAn, zustandKlar } from "../../../../../../lib/fixPlanspielInnenTexte1219.js";
 
 const NG = "nicht gelesen";
@@ -48,7 +48,7 @@ export function Karte({ innen, o, onZiel, links: roh, treffer }) {
   const werte = o.werte && typeof o.werte === "object" ? Object.entries(o.werte) : [];
   return (
     <article className={treffer ? "pi-karte pi-treffer" : "pi-karte"} data-treffer={treffer ? "" : undefined} style={{ "--pi-z": farbe(o.zustand) }}>
-      {o.art && <span className="pi-art">{label(ART_TEXT, o.art)}</span>}
+      {o.art && <span className="pi-art">{gruppenName(o.art) || label(ART_TEXT, o.art)}</span>}
       <h3>{o.titel || o.anzeige || (o.art ? label(ART_TEXT, o.art) : "Objekt")}</h3>
       <Zustand z={o.zustand} text={o.zustandText} />
       {werte.length > 0 && (
