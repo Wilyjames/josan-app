@@ -159,10 +159,20 @@ describe("④ gardes", () => {
     const dateien = execFileSync("git", ["ls-files", "--", ...EPINGLES], { cwd: WURZEL, encoding: "utf8" }).split("\n").filter((f) => f && !/lohn/i.test(f));
     expect(dateien.length).toBeGreaterThanOrEqual(10);
     expect(dateien.some((f) => f.endsWith("/App.jsx")) && dateien.includes("src/styles.js")).toBe(true);   // App.jsx (src/legacy/) et styles.js bien couverts
-    for (const f of dateien) {
+    // 22.12 (C2-PLAN-QUELLEN heute, 77c49ca8f81, fix:planspiel_stand_heute_1222 ; AUS : heuteLaden rend null, rien n'est posé) : LISTE FERMÉE
+    // des compléments de PlanspielTor.jsx — 3 lignes complétées, 0 ajoutée ; tout autre écart reste rouge.
+    const TOR_HEUTE = [['import { heuteLaden } from "./plan1222/heute/platz.js"; ', ""], [", heuteLaden(datenLaden)]).then(([gen, alt, heute]) => {", "]).then(([gen, alt]) => {"],
+      [" if (heute && !app.heute) app.heute = heute;   // PLAN 1222 (fix:planspiel_stand_heute_1222 ; AUS : null, rien)", ""]];
+    // 22.12 (C2-PLAN-1222) : plan1222/profile/MeinZwilling.jsx est un fichier NEUF qui porte par hasard un nom épinglé. Il n'existe pas au point
+    // de départ (vérifié ici) : il n'a pas de « code d'avant » à garder. Le vrai MeinZwilling.jsx reste épinglé.
+    const NEU = "src/modules/planspiel1215/host/plan1222/profile/MeinZwilling.jsx";
+    const start = execFileSync("git", ["merge-base", "HEAD", ESSAI_REF], { cwd: WURZEL, encoding: "utf8" }).trim();
+    expect(execFileSync("git", ["ls-tree", "--name-only", start, "--", NEU], { cwd: WURZEL, encoding: "utf8" }).trim()).toBe("");
+    expect(dateien.filter((f) => f !== NEU && f.endsWith("/MeinZwilling.jsx")).length).toBeGreaterThanOrEqual(1);
+    for (const f of dateien.filter((x) => x !== NEU)) {
       const d = essaiDiff(WURZEL, f);
       expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
-      expect(diffFremd(d, reiterKomplementListe(f)), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
+      expect(diffFremd(d, f === "src/modules/planspiel1215/host/PlanspielTor.jsx" ? TOR_HEUTE : reiterKomplementListe(f)), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
     }
     expect(diffFremd("+// neu\n", [])).toEqual(["+ // neu"]);   // contre-épreuve : la moindre ligne rend ROUGE
   });

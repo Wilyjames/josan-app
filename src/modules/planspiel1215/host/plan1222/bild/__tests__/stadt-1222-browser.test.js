@@ -8,7 +8,8 @@ import { chromium } from "playwright";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const DEPOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../../../.."), KEY = "planspiel:plan_konzept_1222";
+const DEPOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../../../..");
+const KEY = "planspiel:plan_konzept_1222";
 let server, browser, basis;
 beforeAll(async () => {
   server = await createServer({ root: DEPOT, configFile: path.join(DEPOT, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
