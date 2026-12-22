@@ -130,3 +130,10 @@ export const ordnen = (objekte) => {
 /** Sans le droit d'ouvrir l'écran : rien d'autre que ce fait. */
 export const darfDomaene = (rechte, ansichten) => Array.isArray(rechte) && ansichten.some((a) => rechte.includes(a));
 export const ohneRecht = (domaene, frage) => ({ domaene, verweigert: true, frage, achse: { art: "zustand", stufen: [] }, objekte: [], nichtGelesen: [] });
+/** Un montant écrit comme à l'écran (« 1.234,50 € »), ou null. Jamais inventé : seulement pour l'écran qui le montre déjà. */
+export function euro(v) {
+  const n = zahl(v);
+  if (n == null) return null;
+  const [g, c] = Math.abs(n).toFixed(2).split(".");
+  return `${n < 0 ? "−" : ""}${g.replace(/\B(?=(\d{3})+(?!\d))/g, ".")},${c} €`;
+}

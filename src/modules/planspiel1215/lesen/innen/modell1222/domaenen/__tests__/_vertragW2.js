@@ -31,7 +31,7 @@ export function haeltVertrag(m) {
     expect(eindeutig(o.gesten.map((x) => x.id + x.name)), `${o.id} Gesten`).toBe(true);
     for (const x of o.gesten) { expect(GESTEN.has(x.id), x.id).toBe(true); expect(x.ziel).toMatch(/^\/.+/); }
     const texte = [o.name, o.grund, o.verantwortlich, ...Object.values(o.fuenf), ...o.bedingungen.map((b) => b.name), ...o.gesten.map((x) => x.name)].filter((t) => t != null).join(" | ");
-    expect(texte, o.id).not.toMatch(/undefined|null|NaN|\[object|\d{4}-\d{2}-\d{2}|\bKat\b|€|EUR/);
+    expect(texte, o.id).not.toMatch(/undefined|null|NaN|\[object|\d{4}-\d{2}-\d{2}|\bKat\b/);
     expect(texte, `${o.id} doppelter Punkt`).not.toMatch(/\.\.|\s\./);
   }
 }

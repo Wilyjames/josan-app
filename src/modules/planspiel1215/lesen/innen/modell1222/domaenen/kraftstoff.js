@@ -1,0 +1,140 @@
+// ============================================================
+//  C2-PS-INNEN-W2 · 22.12.2026 — INTÉRIEUR « KRAFTSTOFF » (clé planspiel:innen_modell_1222). Module PUR.
+//  LA QUESTION : qui attend de l'argent pour faire le plein, et où manque le Beleg ? LE PLACEMENT : le chemin d'une Anfrage, de la
+//  demande au dossier clos ; une Anfrage est UN objet, posé au pas où elle se trouve.
+//  SOURCES (`gelesen`) : leitstand = kraftstoffRepository.leitstand() sans la paie (anfragen avec transaktion et beleg, rueckzahlungen,
+//  belegverluste, tankbelegPapierkorb), fahrzeuge, schichten, mitarbeiter, baustellen.
+//  JAMAIS LUS : lohnabzuege, konten, bewegungen, chats, adresses, textes libres (notiz, grund). La retenue sur salaire n'est pas un geste d'ici.
+//  LES GESTES suivent l'état, comme LeitstandAnfragen/LeitstandBelege/LeitstandRueckzahlungen ; le Beleg est en retard par la règle
+//  de logic.js#belegFehlt (pas avant le jour de la Schicht, pas pour 0 €, pas après Verlust, fehlendes Geld ou Rückzahlung).
+// ============================================================
+import {
+  txt, liste, istObj, tagAus, datumDe, plusTage, tageBis, zahl, zahlDe, mehr, euro, gleich, woche, leser, personen,
+  schichtenVon, stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht, baustellenIndex,
+} from "./_hilfeW2.js";
+
+export const DOMAENE = "kraftstoff";
+export const ANSICHTEN = Object.freeze(["fuel"]);
+export const FRAGE = "Wer wartet auf Tankgeld, und wo fehlt der Beleg?";
+export const STUFEN = Object.freeze([
+  { id: "angefragt", name: "Angefragt" }, { id: "freigegeben", name: "Geld freigegeben, Fahrt steht an" }, { id: "beleg", name: "Tankbeleg fehlt" },
+  { id: "pruefung", name: "Tankbeleg zu prüfen" }, { id: "rueckzahlung", name: "Rückzahlung offen" }, { id: "fertig", name: "Abgeschlossen" },
+]);
+/** Les étages de relance du module (logic.js#MAHN_STUFEN) : première relance et relance critique. */
+export const MAHN_TAGE = Object.freeze([3, 14]);
+
+const V = "fuel";
+const G = {
+  annehmen: ["kraftstoff.annehmen", "Annehmen und Betrag freigeben", V],
+  ablehnen: ["kraftstoff.ablehnen", "Anfrage ablehnen", V],
+  wieder: ["kraftstoff.anfrageWiederOeffnen", "Ablehnung zurücknehmen", V],
+  korrigieren: ["kraftstoff.freigabeKorrigieren", "Freigabe korrigieren", V],
+  erinnern: ["kraftstoff.erinnern", "An den Tankbeleg erinnern", V],
+  stellvertretend: ["kraftstoff.belegStellvertretend", "Beleg für die Person hochladen", V],
+  verlust: ["kraftstoff.belegverlustErfassen", "Beleg als verloren erfassen", V],
+  verlustZurueck: ["kraftstoff.belegverlustZuruecknehmen", "Belegverlust zurücknehmen", V],
+  pruefen: ["kraftstoff.belegPruefen", "Tankbeleg prüfen", V],
+  belegAblehnen: ["kraftstoff.belegAblehnen", "Tankbeleg ablehnen", V],
+  teil: ["kraftstoff.belegTeilAnnehmen", "Tankbeleg teilweise annehmen", V],
+  pruefungAuf: ["kraftstoff.pruefungWiederOeffnen", "Prüfung wieder öffnen", V],
+  zurueckgezahlt: ["kraftstoff.rueckzahlungErledigen", "Als zurückgezahlt eintragen", V],
+  fehlend: ["kraftstoff.vorschussFehlend", "Als fehlendes Geld eintragen", V],
+  rueckAuf: ["kraftstoff.rueckzahlungWiederOeffnen", "Rückzahlung wieder öffnen", V],
+  herstellen: ["kraftstoff.tankbelegWiederherstellen", "Tankbeleg wiederherstellen", V],
+};
+
+export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, profil = null, selbst = null } = {}) {
+  if (!darfDomaene(rechte, ANSICHTEN)) return ohneRecht(DOMAENE, FRAGE);
+  const L = leser(gelesen), tag = tagAus(heute), g = woche(kw, heute);
+  const K = L.objekt("leitstand", "Tankanfragen und Belege");
+  const FZ = L.reihe("fahrzeuge", "Fahrzeuge"), S = L.reihe("schichten", "Schichten im Wochenplan");
+  if (!Array.isArray(L.q.mitarbeiter)) L.fehlt("Mitarbeiter");
+  const teil = (n, wort) => (K ? L.teil(K, n, wort) : null);
+  const A = teil("anfragen", "Tankanfragen"), RZ = teil("rueckzahlungen", "Rückzahlungen"), VL = teil("belegverluste", "Verlorene Belege"), PK = teil("tankbelegPapierkorb", "Papierkorb der Belege");
+  if (!tag) L.fehlt("Heutiger Tag");
+  const P = personen(profil, selbst, L.q.mitarbeiter), geste = gestenMacher(rechte), bauId = baustellenIndex(L.q.baustellen);
+  const fz = new Map(liste(FZ).map((f) => [txt(f.id), f]));
+  const inWoche = (t) => !!(g && t && t >= g.von && t <= g.bis);
+  const objekte = [];
+  let ohneStunden = false;
+
+  for (const a of liste(A)) {
+    const aid = txt(a.id), st = txt(a.status);
+    if (!aid || a.geloescht || st === "storniert" || !(P.team || P.sicht(a.maId))) continue;
+    const info = istObj(a.schichtInfo) ? a.schichtInfo : {}, tx = istObj(a.transaktion) ? a.transaktion : null, b = istObj(a.beleg) ? a.beleg : null;
+    const schicht = tagAus(info.datum), gestellt = tagAus(a.createdAt), wer = P.name(a.maId, a.name) || "Eine Person", bs = txt(info.baustelle), bid = bs && bauId ? bauId(bs) : null;
+    const rz = liste(RZ).filter((r) => txt(r.anfrageId) === aid).sort((x, y) => (y.status === "offen") - (x.status === "offen"))[0] || null;
+    const rzStand = txt(a.rueckzahlungStatus) || (rz ? txt(rz.status) : "");
+    const verloren = a.belegVerlust === true || (a.belegVerlust == null && liste(VL).some((v) => txt(v.anfrageId) === aid && !v.zurueckgenommenAm));
+    const gezahlt = zahl(tx && tx.betrag) ?? zahl(a.betragFreigegeben), bst = b ? txt(b.status) || "fehlt" : "fehlt", abgelehnt = b && Array.isArray(b.ablehnungen) && b.ablehnungen.length > 0;
+    const seit = tagAus((tx && tx.gesendetAm) || (b && b.createdAt)), offenTage = seit && tag ? tageBis(seit, tag) : null, kuenftig = !!(schicht && tag && schicht > tag);
+    const auto = txt(a.fahrzeugId) ? fz.get(txt(a.fahrzeugId)) || null : null, tuev = auto ? tagAus(auto.tuevBis) : null, stichtag = schicht || tag;
+    const tuevWeg = !!(tuev && stichtag && tuev < stichtag);
+    const doppelt = schicht && txt(a.maId) ? liste(A).filter((x) => txt(x.id) !== aid && !x.geloescht && txt(x.maId) === txt(a.maId) && !["abgelehnt", "storniert"].includes(txt(x.status)) && istObj(x.schichtInfo) && tagAus(x.schichtInfo.datum) === schicht && gleich(x.schichtInfo.baustelle, bs)) : [];
+    const plan = S && txt(a.maId) && schicht ? schichtenVon(S, a.maId, (t) => t === schicht) : null;
+
+    let stufe, zustand, grund, frist = null, verantwortlich = "Kraftstoff", gesten = [], fehlt = null;
+    if (st === "eingereicht") {
+      const alt = gestellt && tag ? tageBis(gestellt, tag) : null, zuSpaet = !!(schicht && tag && schicht < tag);
+      stufe = "angefragt"; frist = schicht; fehlt = "Die Entscheidung.";
+      zustand = tuevWeg ? "blockiert" : "offen";
+      grund = tuevWeg ? `Der TÜV des Fahrzeugs endet am ${datumDe(tuev)}, vor der Fahrt.` : doppelt.length ? "Für dieselbe Schicht gibt es schon eine Anfrage dieser Person."
+        : zuSpaet ? `Die Schicht war am ${datumDe(schicht)}, die Anfrage ist noch nicht entschieden.` : alt > 0 ? `Wartet seit ${mehr(alt, "Tag", "Tagen")} auf die Entscheidung.` : "Wartet auf die Entscheidung.";
+      gesten = tuevWeg ? [G.ablehnen, G.annehmen] : doppelt.length ? [G.ablehnen, G.annehmen] : [G.annehmen, G.ablehnen];
+    } else if (st === "abgelehnt") {
+      stufe = "fertig"; zustand = "ohne"; grund = "Die Anfrage wurde abgelehnt."; gesten = [G.wieder];
+    } else if (rzStand === "offen") {
+      const t = tagAus(rz && rz.createdAt), n = t && tag ? tageBis(t, tag) : null;
+      stufe = "rueckzahlung"; zustand = "offen"; verantwortlich = wer === "Eine Person" ? "Die Person" : wer; fehlt = "Das zurückgezahlte Geld.";
+      grund = `Das Geld ist noch nicht zurück${n > 0 ? `, seit ${mehr(n, "Tag", "Tagen")}` : ""}.`; gesten = [G.zurueckgezahlt, G.fehlend];
+    } else if (st === "abgeschlossen" || bst === "geprueft") {
+      stufe = "fertig"; zustand = "ok"; grund = "Der Tankbeleg ist geprüft."; gesten = [G.pruefungAuf];
+    } else if (rzStand === "erledigt") { stufe = "fertig"; zustand = "ok"; grund = "Das Geld ist zurückgezahlt."; gesten = [G.rueckAuf]; }
+    else if (verloren) { stufe = "fertig"; zustand = "ohne"; grund = "Der Beleg ist als verloren erfasst."; gesten = [G.verlustZurueck]; }
+    else if (a.fehlendesGeld) { stufe = "fertig"; zustand = "ohne"; grund = "Das Geld ist als fehlend eingetragen."; }
+    else if (b && bst !== "fehlt" && bst !== "abgelehnt") {
+      const t = tagAus(b.createdAt || b.updatedAt), n = t && tag ? tageBis(t, tag) : null;
+      stufe = "pruefung"; zustand = "offen"; grund = `Der Beleg ist da und noch nicht geprüft${n > 0 ? `, seit ${mehr(n, "Tag", "Tagen")}` : ""}.`; fehlt = "Die Prüfung."; gesten = [G.pruefen, G.teil, G.belegAblehnen];
+    } else if (gezahlt === 0) { stufe = "fertig"; zustand = "ok"; grund = "Freigegeben ohne Geld, es ist kein Beleg nötig."; gesten = [G.korrigieren]; }
+    else if (kuenftig || !tx) {
+      stufe = "freigegeben"; zustand = tuevWeg ? "blockiert" : "ok"; frist = schicht;
+      grund = tuevWeg ? `Der TÜV des Fahrzeugs endet am ${datumDe(tuev)}, vor der Fahrt.` : schicht ? `Die Fahrt ist am ${datumDe(schicht)}.` : "Das Geld ist freigegeben."; gesten = [G.korrigieren];
+    } else {
+      stufe = "beleg"; zustand = offenTage != null && offenTage >= MAHN_TAGE[1] ? "blockiert" : "offen"; frist = seit ? plusTage(seit, MAHN_TAGE[0]) : null; verantwortlich = wer === "Eine Person" ? "Die Person" : wer; fehlt = "Der Tankbeleg.";
+      grund = `${abgelehnt ? "Der letzte Beleg wurde abgelehnt, ein neuer fehlt" : "Der Tankbeleg fehlt"}${offenTage > 0 ? ` seit ${mehr(offenTage, "Tag", "Tagen")}` : ""}.`;
+      gesten = [G.erinnern, G.stellvertretend, G.verlust, G.korrigieren];
+    }
+    // un dossier clos ne reste au tableau que la semaine où il a bougé
+    if (stufe === "fertig" && ![schicht, tagAus(a.updatedAt), tagAus(a.bearbeitetAm), tagAus(b && b.geprueftAm)].some(inWoche)) continue;
+    const h = stundenSumme(plan);
+    if (plan && plan.length && h == null) ohneStunden = true;
+    const frei = !["eingereicht", "abgelehnt"].includes(st);
+    objekte.push(objekt({
+      id: `anfrage:${aid}`, art: stufe === "angefragt" || st === "abgelehnt" ? "antrag" : "beleg", name: `${wer}${bs ? ` · ${bs}` : ""}${a.besonderheit ? " · Sonderfahrt" : ""}`,
+      stufe, zustand, grund, verantwortlich, frist, stunden: plan && plan.length ? h : null, links: [P.link(a.maId), bid && `baustelle:${bid}`, txt(a.fahrzeugId) && `fahrzeug:${txt(a.fahrzeugId)}`],
+      bedingungen: [
+        bed("plan", !plan ? "Schicht im Wochenplan" : plan.length ? "Schicht im Wochenplan gefunden" : "Keine Schicht an diesem Tag", plan ? plan.length > 0 : null),
+        bed("fahrzeug", !txt(a.fahrzeugId) ? "Kein Firmenfahrzeug angegeben" : tuevWeg ? "TÜV endet vor der Fahrt" : tuev ? "Fahrzeug mit gültigem TÜV" : "TÜV des Fahrzeugs", tuevWeg ? "blockiert" : tuev ? "ok" : null),
+        bed("einmalig", doppelt.length ? "Zweite Anfrage für dieselbe Schicht" : "Nur eine Anfrage für die Schicht", schicht ? !doppelt.length : null),
+        bed("entschieden", st === "abgelehnt" ? "Abgelehnt" : frei ? "Freigegeben" : "Noch nicht entschieden", st === "abgelehnt" ? null : frei),
+        frei && bed("beleg", stufe === "freigegeben" ? "Beleg erst nach der Fahrt nötig" : gezahlt === 0 ? "Kein Beleg nötig" : verloren ? "Beleg verloren" : bst === "fehlt" || bst === "abgelehnt" ? "Beleg fehlt" : "Beleg liegt vor", stufe === "freigegeben" || gezahlt === 0 || verloren ? null : !(bst === "fehlt" || bst === "abgelehnt")),
+        frei && bst !== "fehlt" && bed("geprueft", bst === "geprueft" ? "Beleg geprüft" : "Beleg nicht geprüft", bst === "geprueft"),
+      ],
+      geplant: [schicht ? `Fahrt am ${datumDe(schicht)}` : "Fahrt ohne Datum", zahl(a.kmBerechnet) != null && `${zahlDe(zahl(a.kmBerechnet))} km`, euro(a.betragVorschlag) && `Vorschlag ${euro(a.betragVorschlag)}`].filter(Boolean).join(", ") + ".",
+      getan: st === "eingereicht" ? `Angefragt${gestellt ? ` am ${datumDe(gestellt)}` : ""}.` : st === "abgelehnt" ? "Abgelehnt." : `Freigegeben${gezahlt != null ? `: ${euro(gezahlt)}` : ""}${tx && tagAus(tx.gesendetAm) ? `, gesendet am ${datumDe(tx.gesendetAm)}` : ""}.`,
+      beweise: !frei ? "Noch keine." : b && bst !== "fehlt" ? `Tankbeleg${bst === "geprueft" ? ` geprüft${tagAus(b.geprueftAm) ? ` am ${datumDe(b.geprueftAm)}` : ""}` : " eingereicht"}.` : verloren ? "Der Verlust ist erfasst." : "Kein Tankbeleg.",
+      fehlt: zustand === "ok" ? "Nichts." : fehlt || "Nichts mehr zu tun.", gesten: P.team ? geste(...gesten) : [],
+    }));
+  }
+
+  if (P.team) for (const b of liste(PK)) {
+    const t = tagAus(b.deletedAt);
+    if (!txt(b.id) || !inWoche(t)) continue;
+    objekte.push(objekt({
+      id: `papierkorb:${txt(b.id)}`, art: "beleg", name: "Tankbeleg im Papierkorb", stufe: "pruefung", zustand: "ohne", grund: `Am ${datumDe(t)} entfernt.`, verantwortlich: "Kraftstoff",
+      bedingungen: [bed("da", "Beleg im Papierkorb", null)], geplant: "Ein entfernter Beleg zählt nicht.", getan: `Entfernt am ${datumDe(t)}.`, beweise: "Der Beleg liegt im Papierkorb.", fehlt: "Nichts, wenn das Entfernen richtig war.", gesten: geste(G.herstellen),
+    }));
+  }
+  if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
+  return { domaene: DOMAENE, frage: FRAGE, achse: { art: "fluss", stufen: STUFEN.map((s) => ({ ...s })) }, objekte: ordnen(objekte), nichtGelesen: L.nichtGelesen };
+}
