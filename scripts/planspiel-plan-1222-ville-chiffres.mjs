@@ -1,5 +1,5 @@
 // PLAN 1222 · ville-chiffres (compte 4, K9) — l'essai dans l'app montée (banc C2-PLAN-ABNAHME : base et semaine INVENTÉES), avec de vrais clics.
-//  node scripts/planspiel-plan-1222-ville-chiffres.mjs <CLES-PROD….tsv> <dossier de sortie> [--dist <build déjà fait>] [--aus]
+//  node scripts/planspiel-plan-1222-ville-chiffres.mjs <CLES-PROD….tsv> <dossier de sortie> [--dist <build déjà fait>] [--aus | --warum]
 import fs from "node:fs"; import path from "node:path"; import { chromium } from "playwright"; import { bankStarten } from "./planspiel-abnahme-1222/bank.mjs";
 const CH = "/opt/pw-browsers/chromium", start = chromium.launch.bind(chromium); if (fs.existsSync(CH)) chromium.launch = (o) => start({ executablePath: CH, ...o });   // le navigateur déjà là dans la session cloud
 const [karte, aus] = process.argv.slice(2).map((x) => path.resolve(x)), i = process.argv.indexOf("--dist"), AUS = process.argv.includes("--aus"); fs.mkdirSync(aus, { recursive: true });
@@ -16,6 +16,17 @@ const erg = await Promise.all([390, 1440].map(async (breite) => {
     was.faelle = await p.waitForFunction(() => window.PL_APP.stunde.bedingungen.some((b) => b.faelle > 0 && b.key !== "kraftstoff"), null, { timeout: 50000 }).then(() => true, () => false);   // la file des cas arrive après la ville
     await p.locator('.ps1215 [data-frage="ueberblick"]').first().click(); await p.waitForSelector(".vc"); await p.waitForTimeout(500); await bild("ueberblick"); was.text.kurz = await text();
     for (const k of ["ub.distinkt", "ub.zuerst", "ub.frist", "ub.quellen"]) { was.klicks[k] = await auf(k); await p.locator(`.vc details[data-vc-k="${k}"]`).first().evaluate((e) => e.scrollIntoView({ block: "start" })); await p.waitForTimeout(200); await bild(k.replace("ub.", "ueberblick-")); was.text[k] = await text(`.vc details[data-vc-k="${k}"]`); await auf(k); }
+    if (process.argv.includes("--warum")) {   // lots 2 et 3 : tableau, deux chiffres, puis Schicht → véhicule → retour, tout par vrais clics
+      for (const k of ["ub.tafel", "ub.gleich"]) { was.klicks[k] = await auf(k); await p.locator(`.vc details[data-vc-k="${k}"]`).first().evaluate((e) => e.scrollIntoView({ block: "start" })); await bild(k.replace("ub.", "ueberblick-")); was.text[k] = await text(`.vc details[data-vc-k="${k}"]`); if (k === "ub.tafel") await auf(k); }
+      const tipp = async (sel) => { const e = p.locator(`${sel} >> visible=true`).first(); if (!(await e.count())) return `nicht da: ${sel}`; await e.scrollIntoViewIfNeeded(); await e.click({ timeout: 4000 }); await p.waitForTimeout(300); return true; };
+      await auf("vg.b"); was.klicks.zweite = await tipp('.vc [data-vc-b="bed.unterkunft"]'); was.text.verglichen = await text('.vc details[data-vc-k="ub.gleich"]'); await p.locator('.vc [data-vc-b="bed.unterkunft"]').evaluate((e) => e.scrollIntoView({ block: "start" })); await bild("gleicher-umfang"); await auf("ub.gleich");
+      await auf("ub.distinkt"); const start = await p.locator(".vc [data-vc-schicht] >> visible=true").first().getAttribute("data-vc-schicht").catch(() => null);
+      was.klicks.schicht = await tipp(".vc [data-vc-schicht]"); await p.waitForFunction(() => !/werden noch gelesen/.test(document.querySelector(".vc")?.textContent || ""), null, { timeout: 15000 }).catch(() => {}); await bild("warum-schicht"); was.text.schicht = await text();
+      was.klicks.verbindung = await auf("wa.fahrzeug"); await p.locator('.vc details[data-vc-k="wa.fahrzeug"]').first().evaluate((e) => e.scrollIntoView({ block: "start" })).catch(() => {}); await bild("warum-verbindung");
+      was.klicks.fahrzeug = await tipp(".vc [data-vc-ding]"); if (was.klicks.fahrzeug === true) { await bild("warum-ding"); was.text.ding = await text(); was.klicks.zurueck1 = await tipp(".vc [data-vc-zurueck]"); }
+      was.klicks.zurueck2 = await tipp(".vc [data-vc-zurueck]"); was.startBleibt = await p.locator(".vc [data-vc-schicht][aria-current]").first().getAttribute("data-vc-schicht").catch(() => null) === start && !!start; await bild("warum-zurueck");
+      was.ueberlauf = await p.evaluate(() => [...document.querySelectorAll(".vc")].map((e) => e.scrollWidth - e.clientWidth)); return { ...was, konsole: s.konsole.slice(0, 8), fremd: s.fremd.length };
+    }
     for (const id of ["g3", "g4", "g5", "bed.fahrzeug", "bed.unterkunft"]) {   // un vrai clic sur le lieu ouvre son intérieur ; la fiche ensuite
       await zurueck();
       was.klicks[id] = await s.klick(id); const v = p.locator(".pl-innen .vc"); if (was.klicks[id] !== true) { was.text[id] = "nicht versucht: verdeckt"; await bild(`verdeckt-${id.replace(".", "-")}`); continue; }

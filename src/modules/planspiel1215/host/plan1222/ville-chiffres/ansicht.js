@@ -9,17 +9,19 @@ import { berlinTeile } from "../../../../v2/kern/zeit.js";
 
 export const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const wer = (p) => DROLE_LABEL[p] || p;
-const n = (k, eins, viele) => `${k} ${k === 1 ? eins : viele}`, schichten = (k) => n(k, "Schicht", "Schichten");
+const n = (k, eins, viele) => `${k} ${k === 1 ? eins : viele}`;
+export const schichten = (k) => n(k, "Schicht", "Schichten");
 const TON = { gut: ["ok", "✓"], warten: ["offen", "…"], rot: ["rot", "!"], ruhig: ["ruhig", "?"] };
 export const marke = (ton, wort) => `<em class="pl-bau-st vc-st ${TON[ton][0]}"><i aria-hidden="true">${TON[ton][1]}</i>${esc(wort)}</em>`;
-const klapp = (key, titel, wert, innen, offen) => `<details class="vc-k" data-vc-k="${esc(key)}"${offen.has(key) ? " open" : ""}><summary><span>${esc(titel)}</span>${wert}</summary><div class="vc-i">${innen}</div></details>`;
-const zeile = (titel, unter, wert, attr = "") => `<${attr ? `button type="button" ${attr}` : "div"} class="pl-z"><span class="pl-bau-n"><b>${esc(titel)}</b>${unter ? `<small>${esc(unter)}</small>` : ""}</span>${wert || ""}</${attr ? "button" : "div"}>`;
-const block = (innen) => `<div class="pl-echt vc">${innen}</div>`;
-const h4 = (t) => `<h4 class="pl-h4">${esc(t)}</h4>`;
-const satz = (t) => `<p class="pl-satz klein">${esc(t)}</p>`, hinweis = (t) => `<p class="pl-hinweis">${esc(t)}</p>`;
+export const klapp = (key, titel, wert, innen, offen) => `<details class="vc-k" data-vc-k="${esc(key)}"${offen.has(key) ? " open" : ""}><summary><span>${esc(titel)}</span>${wert}</summary><div class="vc-i">${innen}</div></details>`;
+export const zeile = (titel, unter, wert, attr = "") => `<${attr ? `button type="button" ${attr}` : "div"} class="pl-z"><span class="pl-bau-n"><b>${esc(titel)}</b>${unter ? `<small>${esc(unter)}</small>` : ""}</span>${wert || ""}</${attr ? "button" : "div"}>`;
+export const block = (innen) => `<div class="pl-echt vc">${innen}</div>`;
+export const h4 = (t) => `<h4 class="pl-h4">${esc(t)}</h4>`;
+export const satz = (t) => `<p class="pl-satz klein">${esc(t)}</p>`, hinweis = (t) => `<p class="pl-hinweis">${esc(t)}</p>`;
 const MAX = 8;
-const schichtListe = (l, bau) => `<div class="pl-liste">${l.slice(0, MAX).map(bau).join("")}</div>${l.length > MAX ? hinweis(`und ${schichten(l.length - MAX)} mehr, in den Stunden oben mitgezählt`) : ""}`;
-const schichtZeile = (s, unter, wert) => zeile(schichtName(s), unter, wert);
+export const schichtListe = (l, bau) => `<div class="pl-liste">${l.slice(0, MAX).map(bau).join("")}</div>${l.length > MAX ? hinweis(`und ${schichten(l.length - MAX)} mehr, in den Stunden oben mitgezählt`) : ""}`;
+/** Une Schicht se touche : « Warum? » ouvre son chemin (warum.js). */
+export const schichtZeile = (s, unter, wert) => zeile(schichtName(s), unter, wert, `data-vc-schicht="${esc(s.id)}"`);
 
 // ---------- 6.7 : les heures distinctes ----------
 export function distinktSatz(d) {
@@ -66,7 +68,7 @@ const Q_SATZ = {
   gelesen: "", teilweise: "Nur der beantwortete Teil ist sicher, der Rest ist offen.", veraltet: "Nur noch Geschichte. Vor einer Entscheidung neu lesen.",
   "nicht gelesen": "Kein Schluss möglich. Eine leere Anzeige heißt hier nicht „erledigt“.", widerspruch: "Zwei Quellen sagen das Gegenteil. Der Schluss ruht, bis die Einsatzleitung es klärt.", "nicht erlaubt": "Dein Profil darf diese Quelle nicht lesen.",
 };
-const uhr = (min, jetzt) => { if (min == null) return "Uhrzeit unbekannt"; const t = berlinTeile(min); return t.tag === berlinTeile(jetzt).tag ? `${t.uhr} Uhr` : `${datumDe(t.tag)}, ${t.uhr} Uhr`; };
+export const uhr = (min, jetzt) => { if (min == null) return "Uhrzeit unbekannt"; const t = berlinTeile(min); return t.tag === berlinTeile(jetzt).tag ? `${t.uhr} Uhr` : `${datumDe(t.tag)}, ${t.uhr} Uhr`; };
 function quelleZeile(q, jetzt) {
   const d = q.deckung && q.deckung.von ? (q.deckung.mit ? ` · ${std(q.deckung.mit)} von ${std(q.deckung.von)} beantwortet` : ` · für ${std(q.deckung.von)} noch keine Antwort`) : "";
   return zeile(q.name, [q.zustand === "nicht erlaubt" ? null : q.zustand === "nicht gelesen" ? "nicht gelesen" : `Stand ${uhr(q.um, jetzt)}${d}`, q.zustand === "teilweise" && !q.deckung.mit ? "Noch kein Schluss möglich." : Q_SATZ[q.zustand]].filter(Boolean).join(". "), marke(Q_TON[q.zustand], Q_WORT[q.zustand]));
@@ -87,7 +89,8 @@ function zuerstInnen(M) {
     + hinweis("Reihenfolge: Was in der nächsten Stunde nicht mehr zu retten ist, steht vorn. Danach zählt der größte Abstand.");
 }
 
-export function ueberblickBlock(M, offen) {
+/** `mehr` : des blocs de plus, déjà en HTML (ansicht2.js). */
+export function ueberblickBlock(M, offen, mehr = "") {
   const s = fristSumme(M), schlecht = M.quellen.filter((q) => q.zustand !== "gelesen"), d = M.vorUns;
   return block(h4("Zahlen, denen du trauen kannst")
     + klapp("ub.distinkt", "Bedrohte Stunden, jede einmal", marke(d.minuten ? "rot" : "gut", std(d.minuten)), distinktInnen(M), offen)
@@ -95,7 +98,7 @@ export function ueberblickBlock(M, offen) {
     + klapp("ub.frist", "Wartet oder zu spät?", marke(s.spaet ? "rot" : s.warten ? "warten" : "gut", s.spaet ? `${std(s.spaet)} überfällig` : s.warten ? "nur wartend" : "nichts offen"),
       `<div class="pl-liste">${M.fristen.map((f) => zeile(`Bahnhof ${f.nr} · ${f.label}`, `${std(f.wartet.minuten)} warten · Frist ${f.regel}${f.korrektur.minuten ? ` · ${std(f.korrektur.minuten)} zur Korrektur` : ""}`, marke(f.ueberfaellig.minuten ? "rot" : f.wartet.minuten ? "warten" : "gut", f.ueberfaellig.minuten ? `${std(f.ueberfaellig.minuten)} überfällig` : f.wartet.minuten ? "wartet" : "im Plan"), `data-geh="g${f.nr}"`)).join("")}</div>`, offen)
     + klapp("ub.quellen", "Woher die Zahlen kommen", marke(schlecht.some((q) => q.zustand === "widerspruch") ? "rot" : schlecht.length ? "warten" : "gut", schlecht.length ? `${schlecht.length} unsicher` : `alle ${M.quellen.length} gelesen`),
-      `<div class="pl-liste">${M.quellen.map((q) => quelleZeile(q, M.jetzt)).join("")}</div>${streitListe(M)}`, offen));
+      `<div class="pl-liste">${M.quellen.map((q) => quelleZeile(q, M.jetzt)).join("")}</div>${streitListe(M)}`, offen) + mehr);
 }
 export const gliedBlock = (M, nr, offen) => block(vertrauenInnen(M, nr) + fristInnen(M, nr, offen));
 /** La condition vue de son service : ses heures, et les mêmes Schichten que les autres services retiennent aussi. */

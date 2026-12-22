@@ -14,6 +14,7 @@ import { keineEintraege1220, OBJEKT_QUELLEN, KEINE_EINTRAEGE } from "../../../..
 import { schirmeNeutral, kraftstoffZeilen, echterZustand, domaeneText, innenRealAn, TEXT as REAL_TEXT } from "../../../../../../lib/fixInnenReal1220.js";
 import { bildQuellenAn, baustelleBild1221, mitarbeiterBild1221, profilObjekte1221, profilDomaenenText, ART_TITEL_1221 } from "../../../../../../lib/fixPlanspielInnenBild1221.js";   // C2-INNEN2 1221 (fix:planspiel_innen_bild_quellen_1221, AUS : rien ne change)   // K-INNEN-REAL (fix:innen_real_1220, AUS : champ real1220 absent, rien ne change)
 
+import { leerKurz } from "../../../../host/plan1222/innen/leer.js";
 export const NG = "nicht gelesen";
 export const OBJEKTE_NG = "Objekte: nicht gelesen.";
 export { KEINE_EINTRAEGE };
@@ -169,6 +170,7 @@ export function leerText(I, domaene) {
   const ng = (Array.isArray(I.nichtGelesen) ? I.nichtGelesen : []).map((n) => n && n.id).filter(Boolean);
   const st = istObj(I.stand) && istObj(I.stand.quellen) ? I.stand.quellen : null;
   const qs = (Object.prototype.hasOwnProperty.call(BILD_QUELLEN, domaene) && BILD_QUELLEN[domaene]) || (domaene === "projekte" ? PROJEKTE_BILD_QUELLEN : null) || OBJEKT_QUELLEN[domaene];
+  if (istObj(I.quellenGrund)) return leerKurz(I, qs || null);   // C2-PLAN-QUELLEN 1222 (fix:planspiel_innen_grund_1222 ; AUS : quellenGrund absent)
   const unlesbar = qs ? qs.some((q) => ng.includes(q) || !st || st[q] !== "gelesen") : ng.length > 0;
   return unlesbar ? OBJEKTE_NG : KEINE_EINTRAEGE;
 }
@@ -221,7 +223,7 @@ export function universModell(innen, { domaene = null, adapter = ADAPTER, alle =
     ablaeufe: ablaeufe.slice(0, HAEUSER_MAX), ablaeufeMehr: Math.max(0, ablaeufe.length - HAEUSER_MAX),
     signale: signale.slice(0, HAEUSER_MAX), signaleMehr: Math.max(0, signale.length - HAEUSER_MAX),
     objekteZahl: gruppen.reduce((s, g) => s + g.anzahl, 0),
-    leer: gruppen.length === 0 ? leerText(I, d) : null,
+    leer: gruppen.length === 0 ? leerText(I, d) : null, ...(Array.isArray(I.quellenTexte) && I.quellenTexte.length ? { quellenTexte: I.quellenTexte } : {}), ...(Array.isArray(I.belege1222) ? { belege1222: I.belege1222 } : {}),
     ...(alle ? { ablaeufeAlle: ablaeufe, signaleAlle: signale } : {}),
     ...(realInfo ? { real: realInfo } : {}),
   };

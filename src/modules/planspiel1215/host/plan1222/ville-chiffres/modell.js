@@ -2,7 +2,8 @@
 import { bedrohtVorUns, leitstandAbgleich } from "./distinkt.js";
 import { fristenJeGlied, wasZuerst } from "./frist.js";
 import { quellenBewerten, gliedVertrauen } from "./quellen.js";
-import { einsatzIndex, lnStandVon, widersprueche } from "./einsatz.js";
+import { einsatzIndex, lnStandVon, lnVon, widersprueche } from "./einsatz.js";
+import { tafel, messbarkeit } from "./vergleich.js";
 
 /** @returns null si l'état commun n'a rien lu (la ville dit déjà « nicht gelesen »). */
 export function modellBauen({ stand, daten = null, quellenListe = null, jetzt }) {
@@ -10,7 +11,7 @@ export function modellBauen({ stand, daten = null, quellenListe = null, jetzt })
   const index = einsatzIndex(daten), streit = widersprueche(stand, daten, index);
   const vorUns = bedrohtVorUns(stand, jetzt), fristen = fristenJeGlied(stand, jetzt, { lnStandVon: lnStandVon(daten, index) });
   const quellen = quellenBewerten({ stand, daten, quellenListe, widerspruch: streit }, jetzt);
-  return { stand, jetzt, index, vorUns, abgleich: leitstandAbgleich(stand), fristen, zuerst: wasZuerst(stand, vorUns, jetzt), quellen, widersprueche: streit,
+  return { stand, jetzt, index, vorUns, abgleich: leitstandAbgleich(stand), fristen, zuerst: wasZuerst(stand, vorUns, jetzt), quellen, widersprueche: streit, tafel: tafel(stand, jetzt, { lnVon: lnVon(daten, index) }), messbar: messbarkeit(stand),
     vertrauen: stand.glieder.map((g) => gliedVertrauen(stand, g.nr, quellen, jetzt)) };
 }
 

@@ -5,6 +5,7 @@
 import { weekEinsaetze } from "../../../../../lib/woche.js";
 import { dwKey, dsKey } from "../../../../durchfuehrung/logic.js";
 import { praesenzBrancheVon } from "../../../../zeitbefund/adapter.js";
+import { minuteVon } from "./zeit.js";
 
 const obj = (x) => !!x && typeof x === "object", txt = (v) => (v == null ? "" : String(v)).trim();
 const LN_DA = new Set(["akzeptiert", "unterschrieben", "abgeleitet"]);
@@ -18,6 +19,9 @@ export function einsatzIndex(daten) {
   return je;
 }
 export const lnStandVon = (daten, index) => (s) => { const x = index.get(s.id), r = x && obj(daten.lnState) ? daten.lnState[`${x.weekTag}|${x.e.block}|${x.e.tag}`] : null; return obj(r) ? txt(r.st) || null : null; };
+
+/** L'état du LN et la minute de son dernier changement (`ts`, la même date que lit conceptReste/totzeit.js). */
+export const lnVon = (daten, index) => (s) => { const x = index.get(s.id), r = x && daten && obj(daten.lnState) ? daten.lnState[`${x.weekTag}|${x.e.block}|${x.e.tag}`] : null; return obj(r) ? { st: txt(r.st) || null, am: minuteVon(r.ts) } : null; };
 
 /** Deux sources, deux réponses contraires sur la même Schicht : [{ s, a: { quelle, wert }, b: { quelle, wert } }]. */
 export function widersprueche(stand, daten, index) {

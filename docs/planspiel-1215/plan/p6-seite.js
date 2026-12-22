@@ -173,7 +173,7 @@
     PL.auf("spielende", () => { DAUER = null; seiteZeigen(); if (offenKarte()) karteFuer(B.id(), B.zeile()); else { if (FRAGE) frageMalen(); fragenKarte(); } });
     PL.auf("spielfertig", () => { setTimeout(() => { if (DAUER && S.aktiv() && S.lauf().dauer) dauerWeiter(); }, 300); });
     function dauerStart() {
-      const st = S.ausloeser().filter((d) => d.wirkung === "startet" && !(d.schutz || []).includes("paie") && A.ablaeufe().some((a) => a.id === d.nach)), jeQ = {}; st.forEach((d) => { (jeQ[d.quelle] = jeQ[d.quelle] || []).push(d); });
+      const st = S.ausloeser().filter((d) => d.wirkung === "startet" && !(d.schutz || []).includes("paie") && (A.ablaeufe().some((a) => a.id === d.nach) || (window.PL_APP && window.PL_APP.heute && window.PL_APP.heute.ersatz(d.nach)))), jeQ = {}; st.forEach((d) => { (jeQ[d.quelle] = jeQ[d.quelle] || []).push(d); });
       const reihen = ["glocke", "regel", "kalender", "ereignis", "kette", "ende", "schritt"].map((q) => jeQ[q] || []), liste = []; for (let n = 0; n < 4; n += 1) reihen.forEach((r) => { if (r[n]) liste.push(r[n].id); });
       if (!liste.length) { sagen("Dafür ist nichts verdrahtet.", "nein"); return; } startAus(); DAUER = { liste, i: 0 }; dauerWeiter();
     }

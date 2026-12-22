@@ -7,18 +7,19 @@
 //  {
 //    id: "dinge",
 //    stand:  (app) => ({ … })            l'état commun, ou une partie (surtout stunde/ ; fusion au premier niveau)
-//    modell: (k) => ({ punkte, linien }) modèle PUR dessiné par le socle :
+//    modell: (k) => ({ punkte, linien }) modèle PUR ; les `linien` du point choisi sont tracées sur la ville (`punkte` : pas dessinés) :
 //              punkte : [{ id, an, titel, text, zustand, stunden, ziel }]   an = où le poser : "g1".."g7", "bed.<key>", "prof.<key>",
 //                        "soll" "summe" "regler" "stell" "stoerung" "voraus" "beobachter"
 //                        zustand : "gut" | "achtung" | "rot" | "offen" | null (nicht gelesen) ; ziel : id ouvert au clic
 //              linien : [{ von, nach, text, art, gestrichelt }]             von / nach : les mêmes ids que `an`
-//    plaetze: { <place>: ComposantReact }  reçoit { k } ; React.lazy permis (Suspense et garde d'erreur posés par le socle)
-//              kopf         sous les 4 tuiles (canal d'alarme, ligne « Läuft gerade »)
-//              unter_kette  sous la scène, niveau Unternehmen
-//              projekt · profil · schicht   le contenu de ce niveau de zoom
-//              abhaengigkeiten              la vue de la bascule « Abhängigkeiten »
-//              fiche        en tête de la fiche du point choisi (k.wahl)
-//              unten        bas de page
+//    stadt (ou montieren):  (app) => { … }              se brancher dans la ville d'aujourd'hui (stadt.js) : panneaux, fiches, pastilles ; idempotent
+//    plaetze: { <place>: ComposantReact }  reçoit { k } ; React.lazy permis (Suspense et garde d'erreur posés par bild/Plaetze.jsx).
+//              La ville d'aujourd'hui reste ; chaque place est un panneau qui existe déjà, ou le bas de page :
+//              fiche        en tête de « Was ist das? », le contenu d'hier reste dessous (k.wahl = le bâtiment ouvert)
+//              kopf, unter_kette   sous la ville, tant qu'aucun projet, profil ou Schicht n'est choisi (kopf : toujours)
+//              projekt · profil · schicht   sous la ville, après k.zoomen("projekt", id) ; la ville allume les liens
+//              abhaengigkeiten     sous la ville, derrière le bouton « Abhängigkeiten zeigen »
+//              unten        tout en bas de page
 //  }
 //  k (le contexte, le même pour tous) :
 //    { app, profil, stand, gelesen, zoom: { stufe, id }, wahl, sicht: "netz" | "abhaengigkeiten", schmal,
@@ -34,9 +35,8 @@ import hand from "./hand/teil.js";
 import design from "./design/teil.js";
 import wenn from "./wenn/teil.js";
 import fragen from "./fragen/teil.js";
-import villeChiffres from "./ville-chiffres/teil.js";   // compte 4, K9 (clé planspiel:ville_chiffres_1222)
 
-export const TEILE = Object.freeze([stunde, dinge, ablaeufe, motor, profile, simkern, hand, design, wenn, fragen, villeChiffres].filter(Boolean));
+export const TEILE = Object.freeze([stunde, dinge, ablaeufe, motor, profile, simkern, hand, design, wenn, fragen].filter(Boolean));
 
 /** Les composants inscrits pour une place, dans l'ordre du registre. */
 export const teileFuer = (platz, teile = TEILE) => teile.filter((t) => t.plaetze && t.plaetze[platz]).map((t) => ({ id: t.id, Teil: t.plaetze[platz] }));
