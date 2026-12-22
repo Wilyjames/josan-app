@@ -14,11 +14,14 @@ import * as M from "../../../wennEinsModell1222.js";
 import * as O from "../../../wennEinsOptionen1222.js";
 import { WennEinsOptionen } from "../../../WennEinsOptionen1222.jsx";
 import { weltStand, H, P, LESER } from "../../../__tests__/_wennEinsWelt.js";
+import { bildProbe } from "../../../__tests__/_wirtschaftSzene1222.js";
 import * as K from "../mehrkosten.js";
-import * as W from "../Mehrkosten.jsx";
+import * as Ansicht from "../Mehrkosten.jsx";
+import * as Geld from "../geld.js";
 import { leistungVon, budgetMit } from "../leistung.js";
 import { preiseLesen } from "../preise.js";
 
+const W = { ...Geld, ...Ansicht };
 const flach = (s) => String(s).replace(/[\u00a0\u202f]/g, " ");
 const REGELN = { fahrtRegel: "km_satz", kmSatzEuro: 0.3, kandidatAbKm: 400 };
 const KM = { [P.SA3]: 50, p14: 500, [P.SA2]: 20 };
@@ -83,6 +86,12 @@ describe("③ logement : la maison du chantier", () => {
     const { b, x } = await spiel([person("SA2")], weltStand()), k = K.optionKosten(b, x.optionen[0].r, preise()), n = k.posten.filter((p) => p.art === "unterkunft");
     expect(n.length).toBeLessThanOrEqual(1); expect(new Set(k.posten.map((p) => p.id)).size).toBe(k.posten.length); expect(k.posten.some((p) => p.id.startsWith("bett") || p.id.startsWith("haus"))).toBe(true);
   });
+  it("chaque personne d'un poste est quelqu'un que l'écran nomme comme Ersatz, ou quelqu'un du plan ; Britta échangée : le lit perdu est compté pour Carla seule", async () => {
+    const s = weltStand(); s.sd.mitarbeiter.find((m) => m.id === P.SA2).gesperrteFunktionen = []; s.qualis.push({ maId: P.SA2, name: "Prüfungsschein SIPO", ablauf: "2027-06-30" });
+    const { b, x } = await spiel([person("SI1")], s), t = x.optionen.find((o) => o.id === "tausch"), k = K.optionKosten(b, t.r, preise());
+    expect(new Set(k.posten.filter((p) => p.art !== "frei").map((p) => p.was.replace(/^(Fahrt|Unterkunft) | → .*$/g, "")))).toEqual(new Set(["Britta SA-2", "Carla SA-3"]));
+    expect(k.posten.filter((p) => p.art === "unterkunft" && p.betrag > 0).map((p) => p.was)).toEqual(["Unterkunft Carla SA-3 → Süd"]);
+  });
   it("aucun changement → aucun poste, « keine » Mehrkosten", async () => {
     const { b, x } = await spiel([person("SI1")]), k = K.optionKosten(b, x.optionen.find((o) => o.id === "ersatz").r, preise());
     expect(k).toMatchObject({ posten: [], summe: 0, vollstaendig: true }); expect(K.kostenWort(k).zahl).toBe("keine");
@@ -97,9 +106,23 @@ describe("④ la prestation : projet, position, volume, budget", () => {
     expect(leistungVon(b, r, { projekte: [projekt, { ...projekt, id: "pr2" }] })[0].grund).toContain("mehreren Projekten");
     expect(leistungVon(b, r, { projekte: [projekt], kataloge: {} })[0]).toMatchObject({ projekt: "Probeprojekt Süd", moeglich: null, grund: "Preis je Stunde fehlt im Projekt" });
   });
+  it("LV : position 01.01.0010, 100 h au contrat, 95 h abgerufen sans facture confirmée → 5 h vraiment libres : 8 h ne passent pas ; 8 × 52 € = 416 €", async () => {
+    const lose = [{ id: "l1", projektNr: "P-1", titel: "Los 1", positionen: [{ nr: "01.01.0010", kurztext: "[h] Einsatz Sicherungsaufsicht", einheit: "h", preis: 52, mengeLV: 100, mengeNT: 0 }, { nr: "01.02.0010", kurztext: "[h] Einsatz Sicherungspersonal", einheit: "h", preis: 41, mengeLV: 200, mengeNT: 0 }], abrufe: [{ id: "a1", ln: "LN 1", rechnungNr: "R-1", mengen: { "01.01.0010": 95 } }], rechnungsSchluessel: [] }];
+    const { b, x } = await spiel([person("SA2")]), L = leistungVon(b, x.optionen[0].r, { projekte: [{ ...projekt, nachtragModell: true, lose }], kataloge: {}, lvDaten: { reg: [], zuordnung: {}, nachtraege: [] } })[0], z = (c) => L.zeilen.find((y) => y.code === c);
+    expect(z("150")).toMatchObject({ stunden: 8, preis: 52, betrag: 416, reicht: false, position: { nr: "01.01.0010", soll: 100, rest: 100, offen: 95 } }); expect(z("100")).toMatchObject({ betrag: 328, reicht: true, position: { rest: 200 } });
+    expect(L).toMatchObject({ moeglich: 744, verloren: 0, grund: null });
+  });
   it("budget : 1000 − 600 = 400 libres, 370 avec 30 € ; coûts incomplets → pas de reste avec ce choix", () => {
     expect(budgetMit({ budget: { soll: 1000, ist: 600 } }, 30)).toEqual({ soll: 1000, ist: 600, frei: 400, nachher: 370 }); expect(budgetMit({ budget: { soll: 1000, ist: 600 } }, null).nachher).toBe(null);
-    expect(budgetMit(null, 3).stand).toBe("kein Budget eingetragen"); expect(budgetMit({ budget: { soll: 9, ist: null } }, 3).stand).toContain("nicht vollständig");
+    expect(budgetMit({}, 3).stand).toBe("kein Budget eingetragen"); expect(budgetMit(null, 3).stand).toBe("Budget: nicht gelesen"); expect(budgetMit({ budget: { soll: 9, ist: null } }, 3).stand).toContain("nicht vollständig");
+  });
+});
+
+describe("④b le budget vient de la vraie carte de projet (wirtschaftBild)", () => {
+  it("geldLesen rend les cartes, trouvées par projektId ; la Wirtschaft tombée laisse les prix", async () => {
+    const w = await W.geldLesen({ heute: "2026-12-22" }, { preise: async () => preise(), bild: async () => ({ bild: bildProbe() }) }), k = w.karten.find((c) => c.projektId === "p-nord");
+    expect(k.budget.soll).toBe(90000); expect(budgetMit(k, 100)).toMatchObject({ soll: 90000, ist: 61250.4, frei: 28749.6, nachher: 28649.6 });
+    expect(await W.geldLesen({}, { preise: async () => 1, bild: () => { throw new Error("x"); } })).toEqual({ preise: 1, karten: null });
   });
 });
 
@@ -125,5 +148,5 @@ describe("⑥ l'écran", () => {
     expect(h.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<[^>]*>/g, " ")).not.toMatch(/\bp\d\d\b|verstaerkung\||undefined|NaN/); expect(h).not.toContain("<select");
     const q = fs.readFileSync(path.resolve(__dirname, "../Mehrkosten.jsx"), "utf8"); expect((q.match(/(\d*\.?\d+)px/g) || []).filter((y) => y !== "1px")).toEqual([]);
   });
-  it("rien n'écrit : aucun sSet, aucune sauvegarde dans le dossier", () => { for (const f of ["mehrkosten.js", "leistung.js", "preise.js", "Mehrkosten.jsx"]) expect(fs.readFileSync(path.resolve(__dirname, "..", f), "utf8")).not.toMatch(/\bsSet|speichern\(|\.insert\(|\.upsert\(|fetch\(/); });
+  it("rien n'écrit : aucun sSet, aucune sauvegarde dans le dossier", () => { for (const f of ["mehrkosten.js", "leistung.js", "preise.js", "geld.js", "Mehrkosten.jsx"]) expect(fs.readFileSync(path.resolve(__dirname, "..", f), "utf8")).not.toMatch(/\bsSet|speichern\(|\.insert\(|\.upsert\(|fetch\(/); });
 });

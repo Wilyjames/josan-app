@@ -11,7 +11,7 @@ import { stundenText } from "../../v2/kern/zeit.js";
 import { wirtschaftAn } from "./wirtschaft1222.js";   // WIRTSCHAFT P1 (compte 4, planspiel:wirtschaft_1222) : les Mehrkosten de chaque possibilité ; AUS ou sans droit aux montants : rien n'est chargé ni lu
 import { betraegeSicht } from "./wirtschaftGeld1222.js";
 const geldDarf = (b) => wirtschaftAn() && !!b && betraegeSicht(b.profil).darf;
-const geldLaden = (b) => import("./plan1222/wirtschaft/Mehrkosten.jsx").then(async (M) => ({ M, q: await M.geldLesen({ heute: b.heute }) }));
+const geldLaden = (b) => Promise.all([import("./plan1222/wirtschaft/geld.js"), import("./plan1222/wirtschaft/Mehrkosten.jsx")]).then(async ([G, K]) => ({ M: { ...G, ...K }, q: await G.geldLesen({ heute: b.heute }) }));
 
 const ZEIT_MS = 15000, ZEILEN_MAX = 8;
 const CSS = `
@@ -47,10 +47,10 @@ function Karte({ o, an, waehlen, kosten = null }) {
       {o.wer ? <span className="wo-w" data-wo-wer-kurz="">{`mit ${o.wer}`}</span> : null}
       <Std min={k.nichtMoeglich} text="nicht möglich" schlecht={k.nichtMoeglich > 0} gut={k.nichtMoeglich === 0} />
       <Std min={k.bestaetigen} text="neu zu bestätigen" />
+      {kosten}
       <Std min={k.abgesagt} text="abgesagt, verloren" schlecht={k.abgesagt > 0} />
       <Std min={String(k.geaendert)} text={k.geaendert === 1 ? "Person geändert" : "Personen geändert"} />
       {k.fiktivPersonen ? <Std min={String(k.fiktivPersonen)} text="von außen nötig" schlecht /> : null}
-      {kosten}
     </button>
   );
 }

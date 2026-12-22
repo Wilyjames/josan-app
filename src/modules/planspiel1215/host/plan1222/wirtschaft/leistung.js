@@ -13,13 +13,14 @@ import { dauerVon } from "../../wennEinsModell1222.js";
 const liste = (x) => (Array.isArray(x) ? x : []);
 const r2 = (n) => Math.round(n * 100) / 100;
 
+const lvVon = (p) => { try { return sollLvGruppen(p); } catch { return null; } };
 /** Une fonction dans un projet : { preis, position: { nr, titel, rest, soll } | null }. */
 function preisUndPosition(p, q, code) {
-  let lv = null; try { lv = sollLvGruppen(p); } catch { lv = null; }
+  const lv = lvVon(p);
   const f = lv && lv.funktionen[code], preis = preisVon(p, (q.kataloge || {})[p.kunde] || {}, code) || (f && f.preis) || null;
-  if (!f || !f.nr || !q.lvDaten) return { preis, position: null };
+  if (!f || !f.nr || f.art === "zulage" || !q.lvDaten) return { preis, position: null };
   const pos = liste((projektLvStand(p, q.lvDaten) || {}).lose).flatMap((l) => l.positionen).filter((x) => x.nr === f.nr);
-  return { preis, position: pos.length ? { nr: f.nr, titel: String(pos[0].kurztext || "").replace(/^\[[^\]]*\]\s*/, ""), einheit: pos[0].einheit || "h", rest: r2(pos.reduce((s, x) => s + x.rest, 0)), soll: r2(pos.reduce((s, x) => s + x.soll, 0)) } : null };
+  return { preis, position: pos.length ? { nr: f.nr, titel: String(pos[0].kurztext || "").replace(/^\[[^\]]*\]\s*/, ""), einheit: pos[0].einheit || "h", rest: r2(pos.reduce((s, x) => s + x.rest, 0)), soll: r2(pos.reduce((s, x) => s + x.soll, 0)), offen: r2(pos.reduce((s, x) => s + (x.offen || 0), 0)) } : null };
 }
 
 /**
@@ -42,16 +43,19 @@ export function leistungVon(b, r, q) {
     const p = P[0], C = new Map();
     for (const t of teile) { const c = C.get(t.code) || { ja: 0, nein: 0 }; c[t.haelt ? "ja" : "nein"] += t.min; C.set(t.code, c); }
     const zeilen = [...C].map(([code, c]) => { const { preis, position } = preisUndPosition(p, Q, code), std = r2(c.ja / 60), weg = r2(c.nein / 60);
-      return { code, stunden: std, verloren: weg, preis, betrag: preis ? r2(std * preis) : null, betragVerloren: preis ? r2(weg * preis) : null, position, reicht: position ? position.rest >= std : null }; });
+      return { code, stunden: std, verloren: weg, preis, betrag: preis ? r2(std * preis) : null, betragVerloren: preis ? r2(weg * preis) : null, position, reicht: null }; });
+    // plusieurs fonctions partagent une position (LV_GRUPPEN) : le volume restant se compare à leur SOMME ; ce qui est abgerufen sans facture confirmée est déjà promis
+    for (const z of zeilen) if (z.position) z.reicht = r2(z.position.rest - z.position.offen) >= r2(zeilen.filter((y) => y.position && y.position.nr === z.position.nr).reduce((n, y) => n + y.stunden, 0));
     const s = (f) => (zeilen.every((z) => z[f] != null) ? r2(zeilen.reduce((n, z) => n + z[f], 0)) : null);
     return { ort, projekt: String(p.titel || p.name || "Projekt").trim(), projektId: p.id || null, zeilen, moeglich: s("betrag"), verloren: s("betragVerloren"), grund: zeilen.some((z) => z.preis == null) ? "Preis je Stunde fehlt im Projekt" : null };
   });
 }
 
-/** Le budget d'un projet avec ce choix : carte de wirtschaftModell1222.js → { soll, ist, frei, nachher } ; null si pas de budget ou coûts incomplets. */
+/** Le budget d'un projet avec ce choix : carte de wirtschaftModell1222.js → { soll, ist, frei, nachher }  ; { stand } si pas de budget, pas lu ou coûts incomplets. */
 export function budgetMit(karte, mehr) {
-  const B = karte && karte.budget; if (!B) return { stand: "kein Budget eingetragen" };
-  if (B.ist == null) return { stand: "Kosten des Projekts nicht vollständig", soll: B.soll };
+  if (!karte) return { stand: "Budget: nicht gelesen" };
+  const B = karte.budget; if (!B || !(B.soll > 0)) return { stand: "kein Budget eingetragen" };
+  if (B.ist == null) return { stand: "Kosten des Projekts nicht vollständig", soll: B.soll, mindestens: karte.kosten && karte.kosten.bekannt != null ? karte.kosten.bekannt : null };
   const frei = r2(B.soll - B.ist);
   return { soll: B.soll, ist: B.ist, frei, nachher: mehr == null ? null : r2(frei - mehr) };
 }

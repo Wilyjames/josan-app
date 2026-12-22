@@ -84,28 +84,32 @@ export function optionKosten(b, r, preise, annahme = {}) {
     dazu({ id: `verstaerkung:${f}`, art: "verstaerkung", was: `Verstärkung ${v.n} × ${funktionText(f)}`, betrag, formel: betrag != null ? `${String(Math.round(std * 100) / 100).replace(".", ",")} Std. × ${euro(A.verstaerkung)}` : null, quelle: betrag != null ? "deine Annahme" : null, annahme: betrag != null,
       fehlt: betrag != null ? null : "Preis der Verstärkung mit Fahrt und Unterkunft", eingabe: betrag != null ? null : "verstaerkung" });
   }
-  // ---- ② ce que la possibilité fait manquer EN PLUS (l'équipe en place) : lits, véhicule, matériel ----
-  const vorher = b.l.g;
-  for (const e of liste(g.jeEngagement)) {
-    const s = sicht.get(e.engagementId); if (!s || r.roh.k.weg.has(e.engagementId)) continue;
-    const alt = liste(vorher && vorher.jeEngagement).find((x) => x.engagementId === e.engagementId), hat = (d) => !!alt && liste(alt.luecken).some((l) => l.domaene === d);
-    for (const d of ["fahrzeug", "material"]) if (liste(e.luecken).some((l) => l.domaene === d) && !hat(d)) dazu({ id: `${d}:${e.engagementId}`, art: d, was: `${d === "fahrzeug" ? "Ersatzfahrzeug" : "Material"} für ${s.baustelle}, ${tagText(berlinTeile(s.segment.von).tag)}`,
-      betrag: d === "fahrzeug" ? A.fahrzeug : null, formel: d === "fahrzeug" && A.fahrzeug ? euro(A.fahrzeug) : null, quelle: d === "fahrzeug" && A.fahrzeug ? "deine Annahme" : null, annahme: d === "fahrzeug" && !!A.fahrzeug, fehlt: d === "fahrzeug" ? (A.fahrzeug ? null : "Preis des Ersatzfahrzeugs") : "Preis des Materials", eingabe: d === "fahrzeug" && !A.fahrzeug ? "fahrzeug" : null });
-    const neu = new Set(liste((r.roh.je.get(e.engagementId) || {}).ersatz).map(String)), V = vorher && vorher.betten && liste(vorher.betten.verdikte).find((x) => x.engagementId === e.engagementId), H = g.betten && liste(g.betten.verdikte).find((x) => x.engagementId === e.engagementId);
-    const fehltVor = (iso, p) => liste(V && V.naechte).some((z) => z.iso === iso && liste(z.personen).some((x) => String(x.person) === p && (x.art === "fehlt" || x.art === "doppelt")));
-    for (const z of liste(H && H.naechte)) for (const p of liste(z.personen)) if ((p.art === "fehlt" || p.art === "doppelt") && !neu.has(String(p.person)) && !String(p.person).startsWith("#") && !fehltVor(z.iso, String(p.person)))
-      nacht(`bett2:${p.person}:${z.iso}`, `Unterkunft ${nameVon(b, p.person)} → ${s.baustelle}`, s.baustelle, [z.iso]);
+  // ---- ② ce que la possibilité fait manquer EN PLUS à l'équipe en place : véhicule, matériel, lit ----
+  //  Seulement les Schichten que l'écran montre comme changées (roh.je) et les personnes du plan : une autre répartition trouvée par le
+  //  moteur pour un poste déjà vide n'est pas un effet de cette possibilité.
+  const vorher = b.l.g, bett = new Map(), jeVon = (G, eid) => liste(G && G.jeEngagement).find((x) => x.engagementId === eid);
+  for (const [eid, x] of r.roh.je) {
+    const s = sicht.get(eid), e = jeVon(g, eid); if (!s || !e || r.roh.k.weg.has(eid)) continue;
+    const alt = jeVon(vorher, eid), hat = (l, d) => !!l && liste(l.luecken).some((y) => y.domaene === d), wo = `${s.baustelle}, ${tagText(berlinTeile(s.segment.von).tag)}`;
+    if (hat(e, "fahrzeug") && !hat(alt, "fahrzeug")) dazu({ id: `fahrzeug:${eid}`, art: "fahrzeug", was: `Ersatzfahrzeug für ${wo}`, ...(A.fahrzeug ? { betrag: A.fahrzeug, formel: euro(A.fahrzeug), quelle: "deine Annahme", annahme: true } : { fehlt: "Preis des Ersatzfahrzeugs", eingabe: "fahrzeug" }) });
+    if (hat(e, "material") && !hat(alt, "material")) dazu({ id: `material:${eid}`, art: "material", was: `Material für ${wo}`, fehlt: "Preis des Materials" });
+    const neu = new Set(liste(x.ersatz).map(String)), plan = new Set(liste(g.personal && g.personal.zuteilungen).filter((z) => z.engagementId === eid && z.fest).map((z) => String(z.ressourceId)));
+    const ohne = (G) => new Set(liste(((G && G.betten && liste(G.betten.verdikte).find((y) => y.engagementId === eid)) || {}).naechte).flatMap((z) => liste(z.personen).filter((p) => p.art === "fehlt" || p.art === "doppelt").map((p) => `${p.person}§${z.iso}`)));
+    const da = ohne(vorher);
+    for (const k of ohne(g)) { const [rid, iso] = k.split("§"); if (da.has(k) || neu.has(rid) || !plan.has(rid)) continue; const o = `${rid}§${s.baustelle}`; bett.set(o, [...(bett.get(o) || []), iso]); }
   }
+  for (const [o, tage] of bett) { const [rid, ort] = o.split("§"); nacht(`bett2:${o}`, `Unterkunft ${nameVon(b, rid)} → ${ort}`, ort, tage); }
   const einmal = [...new Map(posten.map((p) => [p.id, p])).values()];   // la même personne, la même nuit, deux Schichten : une fois
   const fehlt = [...new Set(einmal.filter((p) => p.fehlt).map((p) => p.fehlt))], bekannt = einmal.reduce((s, p) => s + (p.betrag == null ? 0 : ct(p.betrag)), 0) / 100;
   return { posten: einmal, bekannt, summe: fehlt.length ? null : bekannt, vollstaendig: !fehlt.length, fehlt, annahme: einmal.some((p) => p.annahme), eingaben: [...new Set(einmal.map((p) => p.eingabe).filter(Boolean))] };
 }
 
+const fest = (n) => euro(n).replace(/ /g, "\u00a0");   // le nombre et son € ne se séparent pas (390)
 /** Les mots d'une carte : { zahl, text, stand }. Incomplet se dit ; « 0 € » seulement si chaque poste est connu. */
 export function kostenWort(k) {
   if (!k) return { zahl: "unbekannt", text: "Mehrkosten", stand: "unbekannt" };
-  if (k.vollstaendig) return k.bekannt || k.posten.length ? { zahl: euro(k.bekannt), text: k.annahme ? "Mehrkosten, mit deiner Annahme" : "Mehrkosten", stand: "voll" } : { zahl: "keine", text: "Mehrkosten", stand: "voll" };
-  return { zahl: k.bekannt ? `ab ${euro(k.bekannt)}` : "unbekannt", text: `Mehrkosten unvollständig. Es fehlt: ${k.fehlt.join(", ")}`, stand: "teil" };
+  if (k.vollstaendig) return k.bekannt || k.posten.length ? { zahl: fest(k.bekannt), text: k.annahme ? "Mehrkosten, mit deiner Annahme" : "Mehrkosten", stand: "voll" } : { zahl: "keine", text: "Mehrkosten", stand: "voll" };
+  return { zahl: k.bekannt ? `ab ${fest(k.bekannt)}` : "unbekannt", text: `Mehrkosten unvollständig. Es fehlt: ${k.fehlt.join(", ")}`, stand: "teil" };
 }
 
 const gleichauf = (p, q) => p.k.verlust === q.k.verlust && p.k.abgesagt === q.k.abgesagt && p.k.fiktiv === q.k.fiktiv;

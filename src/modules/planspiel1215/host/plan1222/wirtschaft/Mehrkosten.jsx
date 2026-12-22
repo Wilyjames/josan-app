@@ -6,21 +6,8 @@
 import { euro } from "../../../../../lib/format.js";
 import { funktionText } from "../../../../v2/ansicht/szenarienEcht/modell.js";
 import { stundenText } from "../../../../v2/kern/zeit.js";
-import { wirtschaftGemerkt } from "../../wirtschaftLesen1222.js";
-import { ANNAHMEN, OHNE_ARBEIT, empfehlen, kostenWort, optionKosten } from "./mehrkosten.js";
+import { ANNAHMEN, OHNE_ARBEIT, kostenWort } from "./mehrkosten.js";
 import { budgetMit, leistungVon } from "./leistung.js";
-import { preiseGemerkt } from "./preise.js";
-
-/** Tout ce que l'écran lit, une fois : les prix, puis les cartes de projet (budget). Le budget tombé n'empêche jamais les coûts. */
-export async function geldLesen({ heute } = {}, { preise = preiseGemerkt, bild = wirtschaftGemerkt } = {}) {
-  const [p, w] = await Promise.all([preise(), Promise.resolve().then(() => bild({ heute })).then((x) => (x && x.bild) || null, () => null)]);
-  return { preise: p, karten: w && Array.isArray(w.karten) ? w.karten : null };
-}
-/** → { optionen (recommandation revue), grund, kosten: Map(id → coûts) } */
-export function bewerten(b, optionen, geld, annahme) {
-  const kosten = new Map(optionen.map((o) => [o.id, optionKosten(b, o.r, geld.preise, annahme)]));
-  return { ...empfehlen(optionen, kosten), kosten };
-}
 
 const CSS = `
 .we.we .wk-l{margin:0;padding:0;list-style:none;display:grid}
@@ -43,10 +30,10 @@ function Leistung({ x, karte, mehr, allein }) {
       {x.zeilen.map((z) => (
         <li key={z.code} {...(z.preis == null ? { "data-fehlt": "" } : {})}>
           <span>{`${funktionText(z.code)}: ${stundenText(Math.round(z.stunden * 60))}`}</span><strong>{z.betrag == null ? "Preis fehlt" : euro(z.betrag)}</strong>
-          <small>{[z.position ? `LV-Position ${z.position.nr}${z.position.titel ? `, ${z.position.titel}` : ""}: noch ${String(z.position.rest).replace(".", ",")} von ${String(z.position.soll).replace(".", ",")} ${z.position.einheit} frei${z.reicht === false ? ", das reicht nicht" : ""}` : "LV-Position: nicht zugeordnet", z.preis != null ? `${euro(z.preis)} je Stunde` : "", z.verloren && z.betragVerloren != null ? `nicht geleistet: ${euro(z.betragVerloren)}` : ""].filter(Boolean).join(". ")}</small>
+          <small>{[z.position ? `LV-Position ${z.position.nr}${z.position.titel ? `, ${z.position.titel}` : ""}: noch ${String(z.position.rest).replace(".", ",")} von ${String(z.position.soll).replace(".", ",")} ${z.position.einheit} frei${z.position.offen ? `, davon ${String(z.position.offen).replace(".", ",")} noch nicht abgerechnet` : ""}${z.reicht === false ? ", das reicht nicht" : ""}` : "LV-Position: nicht zugeordnet", z.preis != null ? `${euro(z.preis)} je Stunde` : "", z.verloren && z.betragVerloren != null ? `nicht geleistet: ${euro(z.betragVerloren)}` : ""].filter(Boolean).join(". ")}</small>
         </li>))}
       <li><span>{B.stand ? "Budget" : B.nachher == null ? "Budget frei, ohne diese Mehrkosten" : "Budget frei, mit diesen Mehrkosten"}</span><strong>{B.stand ? "offen" : euro(B.nachher ?? B.frei)}</strong>
-        <small>{B.stand ? `${B.stand}.` : `${euro(B.soll)} Budget, ${euro(B.ist)} bisher ausgegeben.${B.nachher == null ? (allein ? " Die Mehrkosten sind nicht vollständig bekannt." : " Die Mehrkosten verteilen sich auf mehrere Projekte.") : ""}`}</small></li>
+        <small>{B.stand ? `${B.soll ? `${euro(B.soll)} Budget${B.mindestens ? `, davon mindestens ${euro(B.mindestens)} ausgegeben` : ""}. ` : ""}${B.stand}.` : `${euro(B.soll)} Budget, ${euro(B.ist)} bisher ausgegeben.${B.nachher == null ? (allein ? " Die Mehrkosten sind nicht vollständig bekannt." : " Die Mehrkosten verteilen sich auf mehrere Projekte.") : ""}`}</small></li>
     </ul>
   );
 }
@@ -61,10 +48,10 @@ export function KostenBlatt({ b, r, k, geld, annahme, setAnnahme }) {
       <style>{CSS}</style>
       <h4>Was es mehr kostet</h4>
       {k.posten.length ? <ul className="wk-l" data-wk-posten="">
-        {k.posten.map((p) => <li key={p.id} {...(p.fehlt ? { "data-fehlt": "" } : {})}><span>{p.was}</span><strong>{p.fehlt ? "unbekannt" : euro(p.betrag)}</strong><small>{p.fehlt ? `Es fehlt: ${p.fehlt}.` : [p.formel, p.quelle].filter(Boolean).join(". ")}</small></li>)}
+        {k.posten.map((p) => <li key={p.id} {...(p.fehlt ? { "data-fehlt": "" } : {})}><span>{p.was}</span><strong>{p.fehlt ? "unbekannt" : euro(p.betrag)}</strong><small>{p.fehlt ? `Es fehlt: ${p.fehlt}.` : [p.formel, p.quelle].filter(Boolean).join(" · ")}</small></li>)}
         <li className="wk-s"><span>{k.vollstaendig ? "Zusammen" : "Unvollständig"}</span><strong>{w.zahl}</strong></li>
       </ul> : <p>Keine Fahrt, keine Unterkunft, keine Hilfe von außen.</p>}
-      <p className="we-grund">{`${OHNE_ARBEIT} Was durch den Ausfall gespart wird, ist nicht abgezogen.`}</p>
+      <p className="we-grund">{`${OHNE_ARBEIT} Jede Fahrt ist einzeln gerechnet, ohne Fahrgemeinschaft. Was durch den Ausfall gespart wird, ist nicht abgezogen.`}</p>
       {felder.map((x) => <label key={x} className="wk-a">{ANNAHMEN[x]}<input inputMode="decimal" data-wk-annahme={x} value={annahme[x] || ""} placeholder="deine Annahme" onChange={(e) => setAnnahme({ ...annahme, [x]: e.target.value })} /></label>)}
       {felder.length ? <p className="we-grund">Deine Annahme gilt nur hier in der Probe. Sie wird nicht gespeichert.</p> : null}
       {P.fehlt.length ? <p className="we-grund">{`Nicht gelesen: ${P.fehlt.join(", ")}.`}</p> : null}
