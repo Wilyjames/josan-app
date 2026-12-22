@@ -1,4 +1,4 @@
-# État C2-ROUGES-SUITE (session_013TyqLHG8gS4WDiDkgEMNe3) — 22.12.2026 03:40Z
+# État C2-ROUGES-SUITE (session_013TyqLHG8gS4WDiDkgEMNe3) — 22.12.2026 04:19Z
 
 ## Mission reçue
 De COORD2 : mesurer toute la suite vitest (UTC puis Europe/Berlin), écrire `controle/ROUGES-SUITE-1221.tsv`, puis corriger les
@@ -20,11 +20,13 @@ modification visible derrière une clé fix AUS avec sa fiche, jamais `.skip`/`.
 | p8 | ac1b725d85 | ea05 | en prod h80 |
 | p9 | 3f881aff5f | h80 | EN PROD h84 — clé fix:planspiel_schirm_deutsch_1221 (AUS), fiche docs/schalter/fix-planspiel-schirm-deutsch-1221.md |
 | p10 | a510ab5350 | h82 | EN PROD h84 — sans clé (NACH, cycle schichtKern → feuille lib/schichtNorm.js, porte vernetzung, inventaire MA, ancres) |
-| p11 | b35ede5170 | h82 + p9 | PRÊT — CONTIENT p9 (poser à la place de p9) ; referenzen20, liens ⑦⑧⑨, d5-abdeckung, nachweis-1219, pdfjs de 2 bancs |
+| p11 | b35ede5170 | h82 + p9 | EN PROD h87 (via p12) — CONTIENT p9 (poser à la place de p9) ; referenzen20, liens ⑦⑧⑨, d5-abdeckung, nachweis-1219, pdfjs de 2 bancs |
 
-| p12 | 9f6e52a758 | h85 + p11 | PRÊT, CONTROLE-OK — dlohn-banc (lohn/reancrer-1222.py), d1-dissection (d1-reancrer-1222.py), c3-recette60, c2-inventar-outils ; CONTIENT p11 |
+| p12 | 9f6e52a758 | h85 + p11 | EN PROD h87 88d03b4bd2 — dlohn-banc (lohn/reancrer-1222.py), d1-dissection (d1-reancrer-1222.py), c3-recette60, c2-inventar-outils ; CONTIENT p11 |
 
 ## EN COURS
+- Mesure Berlin h80 : 14/16 morceaux (UTC 16/16 : 40 fichiers / 76 tests rouges sur 95 138).
+- p13 (ordre COORD2) sur h87 88d03b4bd2 : D1.json en retard sur d1-teile (d1-zusammenfuehren) et schutz-regler-bauen --check.
 - Mesure h80 (042658976e8) dans /home/user/josan-app (détachée) : `run.sh UTC h80u 16` FINI (40 fichiers / 76 tests rouges sur 95 138) ;
   `run.sh Europe/Berlin h80b 16` en cours (relancer la même commande si elle s'arrête : elle saute les morceaux faits).
   Résultats : scratchpad/mes/h80{u,b}-N.json.
@@ -49,3 +51,6 @@ en retard sur d1-teile et schutz-regler-bauen envoyés à COORD2.
 - Course sur fichiers temporaires (n299 ⑪ lit `_basis_r6_banc_tmp.js` d'un autre banc) : vert seul.
 - GARDES-RETRAIT-4 p2 refait aussi LIENS-LAUF-4.json / LIENS-PLAN.json : celui qui pose en second relance `node scripts/v10/lauf4/liens.mjs` puis `--plan`.
 - Ne jamais `git stash` dans un worktree pendant qu'un banc y tourne.
+
+## Heure
+Dernière mise à jour : 22.12.2026 04:19Z (toutes les 10 min, et à chaque PRÊT).

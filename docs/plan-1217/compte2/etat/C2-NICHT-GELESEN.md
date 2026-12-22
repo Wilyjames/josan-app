@@ -20,10 +20,10 @@ donnée existe ; « nicht gelesen » reste quand la lecture échoue vraiment (ja
   quellenZeit / QuellenBand / EchtAnsicht (« Büro: … nicht erlaubt ») / compte du bandeau quellenUnten. Banc 19/19 UTC+Berlin.
 
 ## 4. En ce moment
-Voisins P3 UTC FINIS : tagesbericht 3121 verts (ziele-porte chromium : flake) ; anschluss seul selbst-lesen-ecran (rouge h81) ;
-ansicht : dossier-warum ④ CORRIGÉ (82e1cc1b6d : ligne 78 laissée intacte, compléments inscrits dans _echtKomplemente.js, 50/50),
-ma-optionen ④ vert seul (charge), recettes chromium c2-recette-an/pose-n à vérifier sur h81 ; lib 9825, architektur 112,
-v2/__tests__ 1076, zeit 181 : verts. Voisins Berlin en cours, puis build dist-p3.
+Voisins P3 @ 82e1cc1b6d. UTC FINIS : seuls rouges = h81 (selbst-lesen-ecran ; ziele-porte chromium : erreur de build, rouge aussi
+sur h81) ou charge (app-kopplung, ma-optionen ④, recettes chromium : verts seuls / en Berlin). Berlin : tagesbericht, anschluss,
+ansicht faits (même liste ; ansicht + wochenplan-v2-unten-1220-browser, mesure sous charge) ; lib, architektur, __tests__, zeit
+en cours, puis build dist-p3 et app montée.
 
 ## 5. Prochaines étapes
 1. Recettes chromium c2-recette-an/pose-n : vérifier sur h81 (flakes de charge ?) ; relancer ansicht avec 82e1cc1b6d.
