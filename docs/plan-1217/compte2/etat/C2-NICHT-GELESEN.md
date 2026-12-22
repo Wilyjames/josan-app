@@ -24,7 +24,7 @@ textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkoste
 n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
-**22.12.2026 ~08:05Z — P5 PRÊT ; prochain : « Liste: nicht gelesen » (écran Zeit) puis lecteurs Tafel / Audit-Probe / horizon.**
+**22.12.2026 ~08:20Z — P1–P5 PRÊTS ; P6 en attente d'une décision de concept (COORD2) ; analyse des sources restantes faite.**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
@@ -41,20 +41,19 @@ n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes l
   quellenZeit / QuellenBand / EchtAnsicht (« Büro: … nicht erlaubt ») / compte du bandeau quellenUnten. Banc 19/19 UTC+Berlin.
 
 ## 4. En ce moment
-P5 rendu (PRÊT + message). Examen de « Liste: nicht gelesen » (écran Zeit, schnittModell = copie seulement).
+Aucune commande ne tourne. Worktrees propres (wt-p1…wt-p5 commités et poussés). Question de concept envoyée à COORD2 (~08:20Z).
 
-## 5. Prochaines étapes
-1. (P4 fait.)
-2. P5 « Fakten: nicht gelesen » (ZeitBand, 12 mentions) : le vrai lecteur existe (zeitluecken1220/vierDaten.js, clé
-   concept:v2_vier_daten_basis_1220, fiche « aus tant que la migration n'est pas posée » ; le code marche sans : dates « nicht
-   hinterlegt »). Paquet : clé fix:…_1221 qui, quand le bloc réel est monté, retire la ligne vide de la copie ; recommander à
-   COORD2 de passer la clé vier_daten AN (et/ou poser compte3/besoins/concept-v2-vier-daten-basis-1220.sql).
-3. « Liste: nicht gelesen » (ZeitBand, 12) : même examen (liste coupée = copie seulement).
-4. Lecteurs Tafel / Audit-Probe / horizon : vérifier s'il existe une source réelle avant de construire.
-Décisions : PilotPult L0–L7 (32), « Art des Auftrags », « Vertragspriorität » : AUCUNE donnée en base (nature/priorité du contrat
-client non stockées ; la seule Vertragsart est celle du contrat de travail) → hors « là où la donnée existe » ; non traités,
-signalés à COORD2 (option : dire « keine Quelle » au lieu de « nicht gelesen », décision du Chef).
-P5 « Vertretungsplan non lu si le Wochenplan de l'app est ouvert d'abord » abandonné : GF le lit déjà, EL/Verwaltung refusés.
+## 5. Prochaines étapes (analyse des sources restantes, 22.12 ~08:15Z)
+- **P6 « Liste: nicht gelesen » + « Plan in 30 Tagen · Stand je Woche nicht gelesen »** (écran Zeit) : la donnée EXISTE — l'état
+  d'envoi du plan (« Plan senden », `waState` par personne et par semaine, einsatzsteuerung/planSenden.js nichtGesendeteSchichten),
+  non déposé pour la V2 (module qui tire la paie). Lecteur à construire par la porte v2Zufuhr (hors V2). QUESTION DE CONCEPT posée
+  à COORD2 : « Schicht envoyée à la personne et inchangée = veröffentlichter Plan ; pas envoyée ou changée après l'envoi =
+  Planentwurf ; Annahme = aucune source » — d'accord ?
+- **P7 horizon 30/90 Tage** (16 mentions, Lage/GF-Cockpit) : les semaines futures existent en base ; le relais ne dépose que les
+  semaines ouvertes par l'app. Lecteur : charger les semaines du créneau par v2Zufuhr (lecture seule) et les déposer.
+- **P8 Audit-Probe** (24, /auditmappe, kennzahlenSchirm) : indicateurs sans source branchée ; sources à vérifier une par une.
+- Tafel Nachweis/Verlust/Reserve/Mehrkosten (48) : P2 a établi qu'aucune source DATÉE ne les porte → à revérifier une par une.
+- Hors périmètre (aucune donnée, décision Chef) : PilotPult L0–L7 (32), « Art des Auftrags », « Vertragspriorität ».
 
 ## 6. Reste (par fréquence)
 Textes figés (44 : PilotPult L0–L7, « Art des Auftrags », « Frühere Werte », priorité du contrat) ; Tafel sans source datée (48) ;
