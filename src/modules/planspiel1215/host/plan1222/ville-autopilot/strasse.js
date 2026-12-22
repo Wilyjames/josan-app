@@ -18,8 +18,9 @@ export function strasseModell(q = {}, { jetzt } = {}) {
     const n = (f) => (S.spuren ? S.spuren.filter(f).length : null);
     const h = { id, titel, getan: n((s) => s.art === "getan"), korrigiert: n((s) => s.art === "korrigiert"), fehler: n((s) => s.art === "fehler" || s.art === "steckt"), wartet: n((s) => s.art === "wartet" || s.art === "offen"),
       hoch: A.gelesen ? A.zahl.hoch : null, runter: A.gelesen ? A.zahl.runter : null, teil: !!S.spuren && S.nichtGelesen.length > 0 };
+    const etwas = !!(h.getan || h.korrigiert || h.fehler || h.wartet); if (h.teil && !etwas) for (const k of ["getan", "korrigiert", "fehler", "wartet"]) h[k] = null;   // une source manque et rien trouvé : « nicht gelesen », jamais 0
     h.zustand = h.getan == null ? "unbekannt" : h.fehler ? "fehler" : h.korrigiert ? "korrigiert" : h.getan ? "getan" : "ruhig";
-    h.zeilen = h.getan == null ? ["nicht gelesen"] : [`${h.getan} ausgeführt`, h.fehler ? `${h.fehler} nicht gelungen` : null, h.korrigiert ? `${h.korrigiert} korrigiert` : null, h.wartet ? `${h.wartet} ${h.wartet === 1 ? "wartet" : "warten"}` : null, h.teil ? "nur zum Teil gelesen" : null].filter(Boolean);
+    h.zeilen = h.getan == null ? ["nicht gelesen"] : [h.teil && !h.getan ? null : `${h.teil ? "mindestens " : ""}${h.getan} ausgeführt`, h.fehler ? `${h.fehler} nicht gelungen` : null, h.korrigiert ? `${h.korrigiert} korrigiert` : null, h.wartet ? `${h.wartet} ${h.wartet === 1 ? "wartet" : "warten"}` : null, h.teil ? "nur zum Teil gelesen" : null].filter(Boolean);
     h.stufe = ort.bereich === "geld" ? "Stufen bleiben fest" : h.hoch ? `${mehrzahl(h.hoch, "Stufe höher", "Stufen höher")} möglich` : h.runter ? `${mehrzahl(h.runter, "Stufe tiefer", "Stufen tiefer")} ratsam` : null;
     h.satz = `${ort.titel}: ${[...h.zeilen, h.stufe].filter(Boolean).join(", ")}`;
     return h;

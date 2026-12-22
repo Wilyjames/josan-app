@@ -10,6 +10,9 @@ import { laufModell } from "../motor/lauf.js";
 import { linkAdresse } from "../../../../../lib/navigation/adresse.js";
 import { spurenVon, jeTag, amTag, TAGE } from "./spuren.js";
 import { aufstiegModell, stufenVerlauf, verlaufText, STUFE_WORT } from "./aufstieg.js";
+import { wacheModell } from "./wache.js";
+import { geradeVon } from "./gerade.js";
+import { zahlenVon } from "./zahlen.js";
 import { bereichLesen } from "../../../../v2/ansicht/selbst/faelle.js";
 
 export const RAEUME = Object.freeze([
@@ -62,7 +65,7 @@ function stufeObjekt(x, regler) {
 
 const satzZahl = (z) => (!z ? null : [mehrzahl(z.getan, "Aktion", "Aktionen"), z.faelle < z.getan ? ` in ${mehrzahl(z.faelle, "Fall", "Fällen")}` : ""].join(""));
 /** @returns { lauf, tage, zahl, aufstieg, faelle, haus } ; `haus` = le modèle à dessiner (Ansicht1222). */
-export function autopilotModell(q = {}, { jetzt, ort, tag = null } = {}) {
+export function autopilotModell(q = {}, { jetzt, ort, tag = null, gelesenAm = null } = {}) {
   const { bereich, titel } = ort, S = spurenVon(q, { jetzt, bereich }), lauf = laufModell(q, { jetzt }), A = aufstiegModell(q.autonomie, { bereich });
   const alle = S.spuren || [], LAEUFT = new Set(["offen", "wartet"]), hier = tag ? alle.filter((s) => LAEUFT.has(s.art) || amTag(s, tag)) : alle;
   const gruppen = new Map();
@@ -73,7 +76,9 @@ export function autopilotModell(q = {}, { jetzt, ort, tag = null } = {}) {
     korrigiert: hier.filter((s) => s.art === "korrigiert").length, fehler: hier.filter((s) => s.art === "fehler" || s.art === "steckt").length, wartet: hier.filter((s) => LAEUFT.has(s.art)).length, hinfaellig: hier.filter((s) => s.art === "hinfaellig").length } : null;
   const nichtGelesen = [...S.nichtGelesen, ...(A.gelesen ? [] : [{ name: "Stufen der Aktionen (liest nur die Leitung)" }])];
   const zeitraum = tag ? `am ${datumDe(tag)}` : `in ${TAGE} Tagen`;
-  const antwort = !zahl ? "Noch nichts gelesen." : `${zahl.getan ? `${satzZahl(zahl)} ${zeitraum} ausgeführt.` : `Er hat ${zeitraum} nichts ausgeführt.`} ${[zahl.getan ? `${zahl.geprueft} mit Nachweis` : null, zahl.aussteht ? `${zahl.aussteht} ohne Ergebnis` : null, `${zahl.korrigiert} von Menschen korrigiert`, `${zahl.fehler} nicht gelungen`, zahl.wartet ? `${zahl.wartet} ${zahl.wartet === 1 ? "wartet" : "warten"}` : null].filter(Boolean).join(", ").replace(/^./, (c) => c.toUpperCase())}.`;
+  // une source manque (droit ou panne) : jamais « 0 » ni « nichts », seulement ce qui a été lu
+  const teil = !!zahl && S.nichtGelesen.length > 0;
+  const antwort = !zahl ? "Noch nichts gelesen." : teil && !(zahl.getan + zahl.korrigiert + zahl.fehler + zahl.wartet) ? "Nicht gelesen, was er getan hat. Ein Teil konnte nicht gelesen werden." : teil ? `Nur zum Teil gelesen${zahl.getan ? `: mindestens ${mehrzahl(zahl.getan, "Aktion", "Aktionen")} ${zeitraum} ausgeführt` : ""}. ${[zahl.korrigiert ? `${zahl.korrigiert} von Menschen korrigiert` : null, zahl.fehler ? `${zahl.fehler} nicht gelungen` : null, zahl.wartet ? `${zahl.wartet} ${zahl.wartet === 1 ? "wartet" : "warten"}` : null].filter(Boolean).join(", ") || "Mehr ist nicht gelesen"}.` : `${zahl.getan ? `${satzZahl(zahl)} ${zeitraum} ausgeführt.` : `Er hat ${zeitraum} nichts ausgeführt.`} ${[zahl.getan ? `${zahl.geprueft} mit Nachweis` : null, zahl.aussteht ? `${zahl.aussteht} ohne Ergebnis` : null, `${zahl.korrigiert} von Menschen korrigiert`, `${zahl.fehler} nicht gelungen`, zahl.wartet ? `${zahl.wartet} ${zahl.wartet === 1 ? "wartet" : "warten"}` : null].filter(Boolean).join(", ").replace(/^./, (c) => c.toUpperCase())}.`;
   const f = bereich && q.faelle && !q.faelle.fehler && q.faelle.bereiche ? bereichLesen(q.faelle.bereiche[bereich]) : null;
   const hinweise = [
     f && f.losgeschickt != null ? `Nach Fällen gezählt, ${TAGE} Tage: ${f.losgeschickt} losgeschickt, ${f.beantwortet ?? "nicht gemessen"} beantwortet, ${f.geschlossen ?? "nicht gemessen"} mit Nachweis geschlossen.` : null,
@@ -82,7 +87,8 @@ export function autopilotModell(q = {}, { jetzt, ort, tag = null } = {}) {
     A.zahl && A.zahl.ungemessen ? `${mehrzahl(A.zahl.ungemessen, "Aktion hat", "Aktionen haben")} in ${TAGE} Tagen keinen gemessenen Verlauf: Ihre Stufe bleibt.` : null,
     S.gekuerzt ? "Von den Aufträgen sind nur die letzten 200 gelesen." : null,
   ].filter(Boolean);
-  const stufen = RAEUME.map((r) => (r.id !== "stufe" ? (!S.spuren ? { ...r, leer: "nicht gelesen" } : r) : !A.gelesen ? { ...r, leer: "nicht gelesen" } : bereich === "geld" ? { ...r, leer: "Stufen bleiben fest" } : r));
-  return { lauf, tage: jeTag(S.spuren, jetzt), zahl, aufstieg: A, haus: { frage: "Was hat der Autopilot getan, und was kam dabei heraus?", antwort, achse: { art: "fluss", stufen }, objekte, nichtGelesen, hinweise,
+  const stufen = RAEUME.map((r) => (r.id !== "stufe" ? (!S.spuren || teil ? { ...r, leer: S.spuren ? "nur zum Teil gelesen" : "nicht gelesen" } : r) : !A.gelesen ? { ...r, leer: "nicht gelesen" } : bereich === "geld" ? { ...r, leer: "Stufen bleiben fest" } : r));
+  return { wache: wacheModell({ S, lauf, seite: q.seite, bereich, jetzt, gelesenAm }), gerade: geradeVon(S, q, { jetzt }), zahlen: zahlenVon(S, { bereich }), S,
+    lauf, tage: jeTag(S.spuren, jetzt), teil, zahl, aufstieg: A, haus: { frage: "Was hat der Autopilot getan, und was kam dabei heraus?", antwort, achse: { art: "fluss", stufen }, objekte, nichtGelesen, hinweise,
     ort: { schluessel: `autopilot:${ort.ort}`, titel, von: { titel: "Vorschläge", ziel: "org.vorschlag" }, nach: { titel: "Gedächtnis", ziel: "org.gedaechtnis" } } } };
 }

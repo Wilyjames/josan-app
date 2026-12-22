@@ -59,7 +59,7 @@ function netzSpur(a, q, je) {
   const grund = art === "korrigiert" ? (z === "eingespruch" ? "Einspruch von einem Menschen" : "Ein Mensch hat Nein gesagt")
     : art === "steckt" ? (a.grund === "ohne_glocke" ? "Glocke nicht zugestellt" : "Niemand zuständig oder erreichbar")
       : art === "offen" ? (gebremst ? `Schutz: ${schutz}` : "Wartet auf ein Ja") : null;
-  return { id: `netz:${txt(a.id) || txt(a.schluessel)}`, von: "netz", fall: v ? `v:${txt(v.id)}` : `a:${txt(a.id)}`, bereich: "ablaeufe", ablauf: txt(a.ablauf_id), name, was, schritt, art, nachJa, gebremst, grund,
+  return { stufe: ganz(a.stufe), id: `netz:${txt(a.id) || txt(a.schluessel)}`, von: "netz", fall: v ? `v:${txt(v.id)}` : `a:${txt(a.id)}`, bereich: "ablaeufe", ablauf: txt(a.ablauf_id), name, was, schritt, art, nachJa, gebremst, grund,
     zeit: art === "getan" || art === "korrigiert" ? erledigt ?? erstellt : erstellt, bis: art === "wartet" ? faellig : null, warum: [anlass, stufe], ergebnis,
     weg: wegVon({ anlass, stufe, gebremst, erstellt, art, grund, faellig, erledigt, nachJa, ergebnis }) };
 }
@@ -77,7 +77,7 @@ function auftragSpur(a, q) {
     : art === "fehler" ? FEHLER_WORT[txt(obj(a.ergebnis) ? a.ergebnis.fehler : "")] || "Ausführung fehlgeschlagen." : art === "offen" ? (s === "vorschlag" ? "Wartet auf deine Auswahl" : "Wartet auf dein Ja") : null;
   const ergebnis = art === "getan" ? { wort: "Von der App ausgeführt, Wirkung nicht einzeln geprüft", geprueft: false, offen: false } : null;
   const nachJa = art === "getan" && a.stufe === 3;
-  return { id: `auftrag:${txt(a.id)}`, von: "auftrag", fall: `o:${txt(a.id)}`, bereich: (dom && BEREICH[dom]) || "ohne", ablauf: abw ? "abwesenheit" : txt(a.ablauf), name, was: schritt || "Auftrag", schritt: null, art, nachJa, gebremst: false, grund,
+  return { stufe: ganz(a.stufe), id: `auftrag:${txt(a.id)}`, von: "auftrag", fall: `o:${txt(a.id)}`, bereich: (dom && BEREICH[dom]) || "ohne", ablauf: abw ? "abwesenheit" : txt(a.ablauf), name, was: schritt || "Auftrag", schritt: null, art, nachJa, gebremst: false, grund,
     zeit: (art === "korrigiert" ? rueck ?? ent : art === "getan" || art === "fehler" ? aus : null) ?? erstellt, bis: s === "einspruch_frist" ? bis : null, faellig: s === "faellig", warum: [anlass, stufe], ergebnis,
     weg: wegVon({ anlass, stufe, gebremst: false, erstellt, art, grund, faellig: bis, erledigt: art === "korrigiert" ? rueck ?? ent : aus, nachJa, ergebnis }) };
 }

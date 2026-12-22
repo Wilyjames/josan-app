@@ -8,7 +8,7 @@ import { motorModell } from "./modell.js";
 
 const schonGelesen = (app) => { try { return (app && app._q) || null; } catch { return null; } };
 export function motorSpeicher({ laden = () => import("./lesen.js"), uhr = Date.now, versteckt = () => typeof document !== "undefined" && document.hidden } = {}) {
-  let q = null, modell = null, wer = { profil: "", namen: false, app: null }, zahl = 0, ab = null, uhrwerk = null, lauf = 0, tief = 0, schirme = undefined, werte = null;
+  let q = null, gelesen = null, modell = null, wer = { profil: "", namen: false, app: null }, zahl = 0, ab = null, uhrwerk = null, lauf = 0, tief = 0, schirme = undefined, werte = null;
   const hoerer = new Set();
   const rechnen = () => { modell = q ? motorModell({ ...q, innen: schirme ? schirme.innen : null, schichten: schirme ? schirme.schichten : null, schirmeLaden: schirme === undefined, folgen: (wer.app && wer.app.folgen) || null, werte }, { jetzt: uhr(), profil: wer.profil, namen: wer.namen }) : null; stellen(); for (const f of [...hoerer]) f(); };
   function stellen() {
@@ -20,7 +20,7 @@ export function motorSpeicher({ laden = () => import("./lesen.js"), uhr = Date.n
   async function lesen(frisch) {
     const meine = ++lauf, s = schonGelesen(wer.app);
     let r; try { const L = await laden(); if (meine === lauf && zahl && !ab) ab = L.motorHoeren((stand) => { if (q) { q = { ...q, stand }; rechnen(); } }); r = await L.motorLesen({ profil: wer.profil, schon: frisch && s ? { karte: s.karte, modelle: s.modelle, dossiers: s.dossiers, autopilotStufen: s.autopilotStufen } : s }); } catch { r = q || {}; }
-    if (meine === lauf && zahl) { q = r; rechnen(); if (tief) lesenSchirme(); }
+    if (meine === lauf && zahl) { q = r; gelesen = uhr(); rechnen(); if (tief) lesenSchirme(); }
   }
   /** Les écrans : seulement quand une place les montre (l'ouverture de la ville n'attend rien). */
   async function lesenSchirme() {
@@ -34,6 +34,7 @@ export function motorSpeicher({ laden = () => import("./lesen.js"), uhr = Date.n
   return {
     stand: () => modell, neu,
     quellen: () => q,   // K7 : les lectures brutes, pour le bâtiment de l'autopilote (une seule lecture pour les deux)
+    gelesenAm: () => (q ? gelesen : null),   // K7 : l'heure de la dernière lecture complète (un fait qui arrive ne la rajeunit pas)
     abonnieren: (f) => { hoerer.add(f); return () => hoerer.delete(f); },
     /** Une place se monte ; rend l'arrêt. Un autre profil : tout est relu. */
     halten({ profil = "", namen = false, app = null, schirme: mit = false } = {}) {

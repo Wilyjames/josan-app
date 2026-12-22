@@ -6,10 +6,12 @@ const a = (id, o = {}) => ({ id, schluessel: id, aktion: "erinnern", vorgang_id:
   zustand: "ausgefuehrt", faellig_ab: null, erstellt_am: vor(30), erledigt_am: vor(5), durch_motor: true, durch_mensch: false, empfaenger_n: 1, ...o });
 const v = (id, o = {}) => ({ id, ablauf_id: "ln_anforderung", nr: 2, signal: null, herkunft: "motor", frist: "2026-12-21", eroeffnet_am: vor(3 * T), stand: "offen", geschlossen_am: null, durch_motor: null, grund: null, vorschlag_id: null, ...o });
 const z = (id, o = {}) => ({ id, d: "ablaeufe", m: "ln", b: "Leistungsnachweise", e: `Aktion ${id}`, art: "aktion", stufe: 2, grenze: 4, gesetzt: false, verlauf: { ausgefuehrt: 0, korrigiert: 0, fehler: 0, erlaubt: 2 }, ...o });
-export const probe = () => ({
+export const probe = ({ folge = false } = {}) => ({
   ...motorProbe(),
-  netzVerlauf: { vorschlaege: [], vorgaenge: [v("v1"), v("v2", { stand: "geschlossen", grund: "fakt_da", geschlossen_am: vor(2 * T) }), v("v3", { ablauf_id: "tuev", vorschlag_id: "p1", stand: "geschlossen", grund: "signal_weg", geschlossen_am: vor(T) })],
+  seite: { darf: true, global: 4, bereiche: [{ bereich: "ablaeufe", stufe: 3, wirksam: 3 }, { bereich: "planung", stufe: null, wirksam: 4 }] },
+  netzVerlauf: { ablaeufe: [{ id: "ln_anforderung", schritte: [{ nr: 2, funktion_id: "ln_ausgang", frist_werktage: 1 }] }], einstellungen: { werte: { einspruch_stunden: 24, paliers: { erinnerung: 1, vertretung: 2, leitung: 3, gf: 5 } } }, uhr: { echt_seit: "2026-11-01T08:00:00Z" }, feiertage: ["2026-12-25"], vorschlaege: [], vorgaenge: [v("v1"), v("v2", { stand: "geschlossen", grund: "fakt_da", geschlossen_am: vor(2 * T) }), v("v3", { ablauf_id: "tuev", vorschlag_id: "p1", stand: "geschlossen", grund: "signal_weg", geschlossen_am: vor(T) })],
     aktionen: [
+      ...(folge ? [1, 2, 3].map((i) => a(`f${i}`, { zustand: "kein_empfaenger", ablauf_id: "materialbestellung", nr: 1, erledigt_am: null, erstellt_am: vor(i * T + 7), durch_motor: false })) : []),
       a("n1", { vorgang_id: "v1" }), a("n2", { vorgang_id: "v1", palier: 2, erstellt_am: vor(T + 20), erledigt_am: vor(T) }), a("n2b", { vorgang_id: "v1", erstellt_am: vor(2 * T + 20), erledigt_am: vor(2 * T) }),
       a("n3", { vorgang_id: "v2", aktion: "weitergeben", palier: null, erledigt_am: vor(3 * T) }), a("n4", { vorschlag_id: "p1", aktion: "starten", ablauf_id: "tuev", nr: 1, palier: null, signal: "regel:kraftstoff_anfrage", erledigt_am: vor(4 * T) }),
       a("n5", { zustand: "vorgeschlagen", stufe: 1, gewollt: 3, schutz: "kunde", ablauf_id: "nachtrag", aktion: "starten", nr: 1, erledigt_am: null, durch_motor: false }),
