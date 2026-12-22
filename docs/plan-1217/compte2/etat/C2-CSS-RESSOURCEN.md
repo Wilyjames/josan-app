@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — PRÊTS : P4 @48ba0b1b6b3 (remplacé par P4b), P4b @65889f6fc74, P5 @5f911b36a20 (messages envoyés). P7 @21baa21e289 puis P6 @207bd4e4836 : voisins en cours via $S/chain76.sh (UTC+Berlin) — 22.12.2026 06:43Z (UTC vrai)
+en cours — PRÊTS : P4b @65889f6fc74 (remplace P4), P5 @5f911b36a20. P7 REMPLACÉE par c2/css-ressourcen-p7b-1222 @e6142b04ce9 (montage dans MaKopfTor, App.jsx jamais touché : l'histoire de P7 touchait App.jsx épinglé) ; voisins P7b en cours ($S/voisins-p7b.txt, 581 fichiers). P6 BLOQUÉ : App.jsx, KraftstoffLeitstand, UnterkunftBereich épinglés par ~12 gardes d'autres lots → question posée à COORD2 (a: compléter ces gardes / b: 1 onglet seul) ; brouillon $S/wt-p6b (branche c2/css-ressourcen-p6b-1222, non commitée) — 22.12.2026 07:01Z (UTC vrai)
 
 ## 1b. MISSION 2 (COORD2, 22.12 05:19Z, texte complet)
 « bravo, P3 entre dans h90 (h89 a déjà P2) et j'allume les 3 clés. Suite de ta mission, sur base h88 dbfa2a166c :
@@ -46,7 +46,7 @@ p6 (emoji), p7… (app MA).
   banc 9/9 ; sonde AN 8 écrans MA 390 : 0 erreur, 0 défilement horizontal.
 
 ## 5. PROCHAINES ÉTAPES
-1. P7 puis P6 : lire $S/v-p7-*.json, $S/v-p6-*.json (comparer tout rouge à h88 / seul) → lot_fini → PRÊT → message. 2. Ensuite : signaler les titres MAJUSCULES de l'app MA (Profil) et le badge « EINGEREICHT ». NB : si dossier-audit-3-hote est NON PROUVÉ, git fetch origin 96f4924f75 (PROD-SHA = h89).
+1. P7b : voisins → captures AN (8 écrans MA) → lot_fini → PRÊT → message. 2. P6 : attendre la réponse de COORD2 (a/b), puis P6b.
 
 ## 6. RESTE (signalé, hors CSS, non fait)
 - Titres en MAJUSCULES écrits dans le texte des modules (« ANFRAGEN — FREIGABE », « MATERIAL-POSTFACH », « GEMELDETE PROBLEME »…).
