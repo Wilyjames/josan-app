@@ -1,6 +1,6 @@
 # PROMPT DE REPRISE — compte 2 (COORD2 et toutes ses fenêtres)
 
-Assemblé le 22.12.2026 02:31Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
+Assemblé le 22.12.2026 02:40Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
 
 **À coller tel quel dans une nouvelle session pour reprendre.** Tu es le nouveau COORD2. Lis ce document en entier, puis :
 1. clone le dépôt et prends le bus (reprise/plan-1217) ;
@@ -15,7 +15,7 @@ Assemblé le 22.12.2026 02:31Z. Bus : branche reprise/plan-1217 du dépôt Wilyj
 <!-- source : docs/plan-1217/compte2/etat/00-COORD2.md -->
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 02:35Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 02:45Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -99,13 +99,16 @@ SQL de données posée à la main : `supabase/nur-produktion/20261221_draehte_ja
 | Fenêtre | Session | Mission | Où elle en est |
 |---|---|---|---|
 | C2-ROUGES-SUITE | session_013TyqLHG8gS4WDiDkgEMNe3 | Relevé COMPLET des rouges (UTC + Berlin) sur h80, puis tout rouge hors des listes des autres fenêtres. Les 4 « Berlin seul » sont dus à la charge. Autorisé (01:50Z) : dlohn-banc, avec lecture des fichiers de paie. p11 en cours (referenzen20, liens ⑦⑧⑨, d5-abdeckung, heute-zuerst-host, nachweis-1219). | p1-p10 posés. Relevé h80 en cours (~3 h depuis 23:21Z) : **les chiffres sont à donner au Chef**. |
-| C2-GARDES-RETRAIT-4 | session_013TyqLF4yQyoQm4kyU5JeBZ | Gardes de paie restantes : pilot-1218, m3-lohn-audit-fix-1208, _kasten-ohne-paie/garde-statique, garde-p015, verw-c-sondes, oublis, voreinstellung-1219, gate-sweep.mjs (+ gesperrt.json, LIENS), reinheit, montages-fremd, épinglages de lignes, verif-pret.sh, niveau4/selbst « Lohn immer Stufe 1 », regeln.js « Lohn jamais », PAIE_NAME, pglite-ausschluss | p1 017f4ec314 poussé, pas encore PRÊT. |
-| C2-PLANSPIEL-KONZEPT-ABDECKUNG (« C2-KONZEPT ») | session_013TyqLE93iATeduKDoPb35D | Couverture du concept par le Planspiel | Machbarkeit (h81) et ses rouges (h85) en prod. Reste : capture Chromium Mission 2, puis T7. **Ne pas poser** c2/rouges-voisins-1221 ni -h79, ni c2/planspiel-machbarkeit-1221 (version h72). |
+| C2-GARDES-RETRAIT-4 | session_013TyqLF4yQyoQm4kyU5JeBZ | Gardes de paie restantes : pilot-1218, m3-lohn-audit-fix-1208, _kasten-ohne-paie/garde-statique, garde-p015, verw-c-sondes, oublis, voreinstellung-1219, gate-sweep.mjs (+ gesperrt.json, LIENS), reinheit, montages-fremd, épinglages de lignes, verif-pret.sh, niveau4/selbst « Lohn immer Stufe 1 », regeln.js « Lohn jamais », PAIE_NAME, pglite-ausschluss | PRÊT p1-p8 (017f4ec314 6103c51636 d4cfd13a58 853836f1ad f24b5977f2 a063a61eee b2371aecff 80ca1a8595) → fusionnés dans h86 (en pose). Reste : ~300 bancs PAIE_NAME, instantanés paie fichenIndex/schalterManifest, pglite-ausschluss 1 693 bancs, points 2 et 5. |
+| C2-PLANSPIEL-KONZEPT-ABDECKUNG (« C2-KONZEPT ») | session_013TyqLE93iATeduKDoPb35D | Couverture du concept par le Planspiel | Machbarkeit (h81) et ses rouges (h85) en prod. Prépare c2/rouges-h81-1222 (liens ④, r58, ohne-paie ③, pilot-kopie-wort ①, team-unterkunft) ; COORD2 lui a dit (02:38Z) que aa5a2d59f4 est déjà en prod h85 (n301 version prod) → rebaser sur 59a908adc3, sans doublon. Puis capture Chromium Mission 2, puis T7. **Ne pas poser** c2/rouges-voisins-1221 ni -h79, ni c2/planspiel-machbarkeit-1221 (version h72). |
 | C2-PS-KONZEPT-ENTSCHEIDUNG-2 | session_013TyqLJmFR5evGV5Q3RPQxj | Concept ch. 15 (apprentissage) puis ch. 13 (temps et qualité) dans le Planspiel | P3 poussé ; vérifie un écart AUS ≠ prod sur 2 fiches. |
-| C2-VITESSE | session_013TyqLHVYpwRigL3Fjgvi3G | Rapidité serveur et app (objectif < 3 s) | P1 (h84) et P2 (h85) en prod. ACCORDÉ par COORD2 (01:50Z) : (A) découpage du build pour le démarrage (16 Mo de JS avant la connexion), avec mesure avant/après et tous les bancs Chromium et chunk-plan ; puis (B) mémoire des fonctions de mots pures du juge de paie (netz_eskalation_lesen ~1 s), sous clé perf AUS, AN = AUS à l'octet. Relevé : `compte2/VITESSE-1221.md`. |
+| C2-VITESSE | session_013TyqLHVYpwRigL3Fjgvi3G | Rapidité serveur et app (objectif < 3 s) | P1 (h84) et P2 (h85) en prod ; P3 4421d5acb9 (mémoire des mots du juge, clé perf:netz_wort_memo_1221) fusionné dans h86, migration 20261222110000 posée en STAGING 02:42Z (md5 AN=AUS, 1er et 2e appel ; ~750 → ~200 ms). 02:38Z COORD2 a lancé (A) démarrage : ① catalogue V2 asynchrone, puis ③ CSS-en-JS, puis ② écrans d'App.jsx (autorisé à toucher App.jsx), chacun sous clé de build AUS avec mesure. ANCIEN : ACCORDÉ par COORD2 (01:50Z) : (A) découpage du build pour le démarrage (16 Mo de JS avant la connexion), avec mesure avant/après et tous les bancs Chromium et chunk-plan ; puis (B) mémoire des fonctions de mots pures du juge de paie (netz_eskalation_lesen ~1 s), sous clé perf AUS, AN = AUS à l'octet. Relevé : `compte2/VITESSE-1221.md`. |
 | C2-NICHT-GELESEN | session_013TyqLHghoDCWxv8BZbuY5p | Recenser tous les « nicht gelesen » qui restent (4 profils, 390/1280), puis corriger par cause | Recensement FAIT : `compte2/NICHT-GELESEN-1221.md`, 776 mentions en 112 familles. Causes : KW 45 % (corrigé en P1, h85), lecteurs absents (Tafel Nachweis/Verlust/Reserve/Mehrkosten, PilotPult, ZeitBand, Audit-Probe), Vertretungsplan 403 pour Einsatzleitung/Verwaltung, migration non posée (n3_prognose_ist, I166c). P2 (Tafel Bestätigung sur la Lage) en cours. |
 
 Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posés), PS-KONZEPT-ENTSCHEIDUNG (P1-P2 posés), FLUX-SINN, NEU-UNTEN, SQL-EING, EINGESTELLT-2, GARDES-RETRAIT-2 et -3, et les fenêtres de l'après-midi.
+
+## 6b. CE QUE JE FAIS EN CE MOMENT (02:45Z)
+Pose **h86** = base h85 59a908adc3 + GARDES-4 p1-p8 + VITESSE P3. Worktrees `$S/wt-h86` (tête 497d838ee8b) et `$S/wt-p86`. Fusion : LIENS-LAUF-4/LIENS-PLAN pris ours puis `liens.mjs` et `--plan` relancés (0) ; fichenIndex ours puis régénéré ; Planspiel 2264/2264. Bancs `$S/banc86.sh` en cours (liste `$S/h86T.txt`, 1126 fichiers). Migration 20261222110000 déjà en staging (clé AN en staging). Reste : bancs → push reprise/c2-hotfix-h86-1221 → lot_fini → build factice → pose staging → smoke → pose prod → migration prod (comparer md5 1er/2e appel avec `$S/ncmp.sql`) → allumer perf:netz_wort_memo_1221 → chk → inscrire n°187.
 
 ## 7. Ce qui RESTE (dans l'ordre)
 1. Poser chaque PRÊT dès qu'il arrive (h85…). Vérifie `compte2/PRETS.md` et `PRETS.md`.
