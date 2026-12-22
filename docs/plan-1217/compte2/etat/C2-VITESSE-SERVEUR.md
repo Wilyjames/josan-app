@@ -7,8 +7,8 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 06:47Z UTC — P4 (têtes allégées) NON LIVRÉ : en prod 328 têtes ≈ 0,73 Mo, dont zuErgaenzen 67 % (LU par l'écran) ;
-  champs jamais lus ≈ 81 Ko (11 %), rien de mesurable au téléphone. Relevé des 123 RPC sans argument en cours.
+- 06:55Z UTC — P4 `perf:zwilling_autonomie_lesen_1222` commis (c2/vitesse-serveur-p4-1222 @ 60cf984aa6, empilée sur P3) :
+  banc UTC 111 → 61 ms, Berlin 115 → 58 ms, AN = AUS. Voisins en cours (25 bancs, UTC puis Berlin).
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
@@ -31,15 +31,17 @@
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- Relevé des 123 RPC sans argument (Chefin, Berlin, clés de prod + perf déjà en prod), monde grossi.
-  1er passage (sans zwilling_satz / netz_wort_memo) : > 150 ms hors déjà traitées : netz_schutz_liste 184,
-  dokumente_offene_pflicht_zaehlen 174 (faux documents du banc ?), zwilling_autonomie_lesen 156, zwilling_eine_hand_lesen 156.
+- Voisins P4. Relevé des 123 RPC (clés prod + perf de prod) : Lage propre ; > 150 ms au banc : têtes (faux documents),
+  netz_automatik_heute (P6 hors arbre), dokumente_offene_pflicht_zaehlen 206 (Stand non frais au banc), netz_schutz_liste 198
+  (à la demande) ; juste dessous : zwilling_autonomie_lesen 144 (→ P4), zwilling_eine_hand_lesen 133.
 
 ## 5. Prochaines étapes
-1. Confirmer la liste (2e passage), envoyer la proposition à COORD2, puis un paquet par RPC (clé perf:<nom>_1222 AUS).
+1. P4 : voisins verts → push → lot_fini → PRÊT → message COORD2.
+2. P5 zwilling_eine_hand_lesen (zwilling_eine_hand_stufe ≈ 1,9 ms par ancre, 91 ancres).
+3. netz_schutz_liste si COORD2 le veut.
 
 ## 6. Reste
-- Les RPC > 150 ms du relevé (à confirmer).
+- P4 (livraison), P5 eine_hand, peut-être netz_schutz_liste.
 
 ## 7. Comment reprendre
 - Relevé : `TZ=Europe/Berlin node <scratchpad>/alle.mjs cles.txt` (depuis un arbre h88+ ; 123 RPC sans argument, Chefin, médiane de 3).
