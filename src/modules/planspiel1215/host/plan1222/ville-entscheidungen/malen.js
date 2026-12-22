@@ -16,7 +16,7 @@ export const satz = (t, klasse = "pl-satz") => `<p class="${klasse}">${esc(t)}</
 
 export const STIL = `
 .k10 details{margin:0 0 .5rem}.k10 summary{cursor:pointer;min-height:2.75rem;display:flex;align-items:center;gap:.5rem;justify-content:space-between}
-.k10 summary{list-style:none}.k10 summary::-webkit-details-marker{display:none}.k10 summary::after{content:"›";flex:none;font-size:1.25rem;color:var(--tx-muted);transform:rotate(90deg)}.k10 details[open]>summary::after{transform:rotate(-90deg)}.k10 summary>.pl-bau-n{flex:1}
+.k10 summary{list-style:none}.k10 summary::-webkit-details-marker{display:none}.k10 details{overflow-x:clip}.k10 summary::after{content:"›";flex:none;width:1.25rem;height:1.25rem;line-height:1.25rem;text-align:center;font-size:1.25rem;color:var(--tx-muted);transform:rotate(90deg)}.k10 details[open]>summary::after{transform:rotate(-90deg)}.k10 summary>.pl-bau-n{flex:1}
 .k10 .pl-eng-st.rot{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 .k10 .k10-innen{padding:0 0 .25rem .75rem;border-left:1px solid var(--linie)}
 .k10 .k10-reihe{display:flex;flex-wrap:wrap;gap:.5rem;margin:.375rem 0 .75rem}
@@ -28,11 +28,12 @@ export const STIL = `
 .k10 .k10-zahl span{display:block;padding:.5rem .625rem;border:1px solid var(--linie);border-radius:.75rem;font-size:.8125rem;color:var(--tx-muted)}
 .k10 .k10-zahl b{display:block;font-size:1.25rem;color:var(--tinte)}
 .k10 .k10-schritt{display:flex;align-items:center;gap:.5rem}.k10 .k10-schritt .k10-k{min-width:2.75rem;text-align:center}.k10 .k10-schritt output{min-width:1.5rem;text-align:center;font-weight:700}
+.k10 .pl-eng-st{text-align:left}
 .k10 small{overflow-wrap:anywhere}`;
 
 const DOM = { ok: ["ok", "✓", "geprüft"], offen: ["offen", "!", "offen"], fehlt: ["rot", "✕", "fehlt"], kein: ["ruhig", "–", "nicht nötig"], ungelesen: ["ruhig", "?", "nicht gelesen"] };
 function postenZeile(p, zi, pi) {
-  const wer = !p.wer ? "nicht besetzt" : p.fest ? `${p.wer} · im Plan` : `${p.wer} · Vorschlag, noch nicht im Plan`;
+  const wer = p.planWer ? `${p.planWer} steht im Plan, kann so aber nicht arbeiten. ${p.wer ? `Vorschlag: ${p.wer}` : "Kein Vorschlag"}` : !p.wer ? "nicht besetzt" : p.fest ? `${p.wer} · im Plan` : `${p.wer} · Vorschlag, noch nicht im Plan`;
   const reserve = p.wer ? (p.freiSicher ? `Ersatz: ${p.freiSicher} ${p.freiSicher === 1 ? "Person ist" : "Personen sind"} sicher frei` : p.frei ? `Ersatz: ${p.frei} möglich, noch ohne Zusage` : "Kein Ersatz frei") : `Frei und passend: ${p.frei}${p.ohneNachweis ? `, frei ohne Nachweis: ${p.ohneNachweis}` : ""}`;
   return zeile(p.funktion, `${wer}. ${reserve}.`, marke(!p.wer ? "rot" : p.sicher && p.fest ? "ok" : "offen", !p.wer ? "✕" : p.sicher && p.fest ? "✓" : "!", !p.wer ? "offen" : !p.fest ? "Vorschlag" : p.sicher ? "steht" : "zu bestätigen"))
     + (p.wer && !p.sicher && p.antwort ? `<div class="k10-innen">${satz(p.antwort.zusage)}${satz(p.antwort.absage)}</div>` : p.wer && !p.sicher && p.fragbar ? `<div class="k10-reihe">${knopf(`antwort:${zi}:${pi}`, "Zusage und Absage durchspielen")}</div>` : "");
@@ -59,7 +60,7 @@ export function dienstBlock(m, auf, { bau = null } = {}) {
     + (Z.length ? "" : satz("In dieser Woche steht kein Einsatz mehr bevor."))
     + eng.slice(0, 5).map(([z, i]) => dienstZeile(z, i, auf)).join("") + gruppe("mehr-eng", "Weitere offene Einsätze", eng.slice(5)) + gruppe("bereit", "Bereit", rest)
     + klappe("beweis", auf, kopf("Beweis: jede Person zählt nur einmal", `${k.teamsVoll} von ${k.teams} Teams vollständig besetzbar`), `<div class="k10-innen"><div class="pl-liste">${[
-      ["Verlangte Posten", k.posten], ["Im Plan besetzt", k.imPlan], ["Vorschlag, im Plan noch offen", k.vorgeschlagen], ["Ohne Lösung", k.ohne], ["Bestätigung fehlt", k.bestaetigung]].map(([a, b]) => zeile(a, "", `<em>${esc(b)}</em>`)).join("")}</div>`
+      ["Verlangte Posten", k.posten], ["Im Plan und einsetzbar", k.imPlan], ["Im Plan, aber so nicht einsetzbar", k.gesperrt], ["Vorschlag, noch nicht im Plan", k.vorgeschlagen], ["Ohne Lösung", k.ohne], ["Bestätigung fehlt", k.bestaetigung]].map(([a, b]) => zeile(a, "", `<em>${esc(b)}</em>`)).join("")}</div>`
       + satz(m.suche) + (m.doppelt.length ? satz(`Im Plan doppelt eingeteilt, hier nur einmal gezählt: ${m.doppelt.join("; ")}.`) : satz("Im Plan ist niemand doppelt eingeteilt."))
       + m.maengel.map((x) => zeile(x.satz, `${x.wo.join(" · ")}${x.wer.length ? `. Möglich: ${x.wer.join(", ")}` : ""}`)).join("") + `</div>`);
 }

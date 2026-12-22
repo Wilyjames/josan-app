@@ -22,7 +22,7 @@ const bauen = (o = {}) => { const t = anlegen({ fenster, holen, version: () => "
 
 describe("la clé", () => {
   it("littérale ; exactement « an » ; erreur = AUS ; AUS ne charge rien", () => {
-    expect(VILLE_ENTSCHEIDUNGEN_SCHALTER).toBe("planspiel:ville-entscheidungen_1222");
+    expect(VILLE_ENTSCHEIDUNGEN_SCHALTER).toBe("planspiel:ville_entscheidungen_1222");
     expect(an((k) => k === VILLE_ENTSCHEIDUNGEN_SCHALTER)).toBe(true);
     for (const l of [() => false, () => "an", () => { throw new Error("x"); }]) expect(an(l)).toBe(false);
     const f = vi.fn(laden), app = Object.freeze({}); expect(compte4Anlegen(app, { lots: [{ an: () => an(() => false), laden: f }] })).toBe(app); expect(f).not.toHaveBeenCalled();

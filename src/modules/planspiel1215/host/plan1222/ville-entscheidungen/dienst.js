@@ -41,7 +41,7 @@ function schritte({ posten, domaenen }) {
   const S = [];
   for (const p of posten) {
     if (!p.wer) S.push({ was: !p.frei && p.ohneNachweis ? `${p.funktion}: ${p.ohneNachweis} ${p.ohneNachweis === 1 ? "freie Person hat" : "freie Personen haben"} keinen gültigen Nachweis in der App. Nachweis eintragen oder Verstärkung suchen.` : p.frei ? `${p.funktion}: ${p.frei} ${p.frei === 1 ? "Person ist" : "Personen sind"} frei. Eine davon einteilen.` : `${p.funktion}: niemand ist frei. Verstärkung suchen oder den Termin verschieben.`, ansicht: "plan", wort: "Wochenplan" });
-    else if (!p.fest) S.push({ was: `${p.funktion}: ${p.wer} würde passen. Der Vorschlag steht noch nicht im Plan.`, ansicht: "plan", wort: "Wochenplan" });
+    else if (!p.fest) S.push({ was: `${p.funktion}: ${p.planWer ? `${p.planWer} steht im Plan, kann so aber nicht arbeiten. ` : ""}${p.wer} würde passen. Der Vorschlag steht noch nicht im Plan.`, ansicht: "plan", wort: "Wochenplan" });
     else if (!p.sicher) S.push({ was: `${p.funktion}: ${p.wer} — ${p.vorbehalt || "Bestätigung fehlt"}.`, ansicht: "unbest", wort: "Nicht bestätigt" });
   }
   const ZIEL = { fahrzeug: ["fuhrpark", "Fuhrpark"], bett: ["unterkunft", "Unterkunft"], material: ["material", "Material"] };
@@ -77,6 +77,9 @@ export function dienstModell(w, verdikte, { jetzt = 0, gelesen = "", pruefen = t
         frei: frei.length, freiSicher: frei.filter((x) => x.sicher).length, freiIds: frei.map((x) => x.ressourceId), moeglich: liste(p.kandidaten).filter((x) => x.zulaessig).length,
         vorbehalt: k && !k.sicher && !weg ? [...new Set(liste(k.gruende))].filter((g) => g !== "IN_LOESUNG_ANDERSWO").map((g) => grundText(g, funktionText(p.funktion))).join(", ") : "" };
     });
+    // le plan nomme quelqu'un que le moteur n'admet plus (repos, double emploi, absence) : ce n'est pas un poste vide
+    const imPlan = liste(l.a.eingabe.zuteilungen).filter((z) => z.engagementId === v.engagementId && !z.zweitfunktion && !posten.some((p) => p.fest && p.id === z.ressourceId && p.code === String(z.rolle)));
+    for (const p of posten) { if (p.fest) continue; const i = imPlan.findIndex((z) => String(z.rolle) === p.code); if (i >= 0) p.planWer = nameVon(w, imPlan.splice(i, 1)[0].ressourceId); }
     const domaenen = ["fahrzeug", "bett", "material"].map((d) => {
       const x = je && je.domaene ? je.domaene[d] : null, q = pruef[d] || {};
       if (!q.geprueft || !x) return { id: d, name: DOMAENE_NAME[d], stand: /nicht gelesen/.test(txt(q.grund)) || !q.grund ? "ungelesen" : "kein", satz: txt(q.grund) || "nicht gelesen" };
@@ -91,7 +94,7 @@ export function dienstModell(w, verdikte, { jetzt = 0, gelesen = "", pruefen = t
     const lage = zustand === "nicht_moeglich" || imPlanLeer ? "verhindert" : zustand !== "bereit" ? "pruefen" : posten.some((p) => !p.freiSicher) ? "fragil" : "bereit";
     const planGrund = liste(s.gruende).filter((g) => /steht im Plan auf|doppelt|gleichzeitig/.test(g));   // déjà filtrés par sicht.js
     const weg = schritte({ posten, domaenen }), wann = mitJahr(v.segment);
-    zeilen.push({ id: v.engagementId, baustelle: s.baustelle, wann, von: v.segment.von, segment: v.segment, lage, lageSatz: vorgeschlagen && !offen.length && zustand !== "nicht_moeglich" ? "Im Plan fehlt jemand, ein Vorschlag liegt vor." : LAGEN[lage].satz, planGrund, posten, domaenen, weg, stunden: std(posten.length * (v.segment.bis - v.segment.von)), minuten: posten.length * (v.segment.bis - v.segment.von),
+    zeilen.push({ id: v.engagementId, baustelle: s.baustelle, wann, von: v.segment.von, segment: v.segment, lage, lageSatz: vorgeschlagen && !offen.length && zustand !== "nicht_moeglich" ? posten.some((p) => p.planWer) ? "Jemand im Plan kann so nicht arbeiten, ein Ersatz liegt vor." : "Im Plan fehlt jemand, ein Vorschlag liegt vor." : LAGEN[lage].satz, planGrund, posten, domaenen, weg, stunden: std(posten.length * (v.segment.bis - v.segment.von)), minuten: posten.length * (v.segment.bis - v.segment.von),
       gewissheit: gewissheit(stufe, { wann, gelesen, ungelesen, bedingungen: weg.map((x) => x.was.replace(/\.$/, "")), mangel: m ? mangelSatz(m) : leer ? `Für ${leer.funktion} ist zu dieser Zeit niemand einsetzbar.` : offen.length ? `In der gemeinsamen Lösung bleibt offen: ${offen.map((p) => p.funktion).join(", ")}.` : domaenen.filter((d) => d.stand === "fehlt").map((d) => `${d.name} ${d.satz}.`).join(" ") }) });
   }
   zeilen.sort((a, b) => FOLGE.indexOf(a.lage) - FOLGE.indexOf(b.lage) || a.von - b.von);
@@ -99,10 +102,10 @@ export function dienstModell(w, verdikte, { jetzt = 0, gelesen = "", pruefen = t
   return {
     gelesen: true, zeilen, vorbei, zahl: Object.fromEntries(FOLGE.map((k) => [k, zeilen.filter((z) => z.lage === k).length])),
     stundenBereit: std(zeilen.filter((z) => z.lage === "bereit" || z.lage === "fragil").reduce((s, z) => s + z.minuten, 0)), stundenAlle: std(zeilen.reduce((s, z) => s + z.minuten, 0)),
-    kontrolle: { posten: P.length, imPlan: n((p) => p.wer && p.fest), vorgeschlagen: n((p) => p.wer && !p.fest), ohne: n((p) => !p.wer), bestaetigung: n((p) => p.wer && !p.sicher),
+    kontrolle: { posten: P.length, gesperrt: n((p) => !!p.planWer), imPlan: n((p) => p.wer && p.fest), vorgeschlagen: n((p) => p.wer && !p.fest), ohne: n((p) => !p.wer), bestaetigung: n((p) => p.wer && !p.sicher),
       teams: zeilen.length, teamsVoll: zeilen.filter((z) => z.posten.every((p) => p.wer)).length },
     doppelt: doppelt(w),
-    maengel: maengel.map((m) => ({ satz: mangelSatz(m), wo: [...new Set(m.posten.map((p) => `${funktionText(p.funktion)}: ${orte.get(p.engagementId) || "ein Einsatz"}`))], wer: m.personen.map((id) => nameVon(w, id)) })),
+    maengel: maengel.map((m) => ({ funktionen: [...new Set(m.posten.map((p) => p.funktion))], satz: mangelSatz(m), wo: [...new Set(m.posten.map((p) => `${funktionText(p.funktion)}: ${orte.get(p.engagementId) || "ein Einsatz"}`))], wer: m.personen.map((id) => nameVon(w, id)) })),
     suche: l.r.suche.vollstaendig ? "Die ganze Woche ist vollständig durchgerechnet." : "Die Suche hat ihre Grenze erreicht. Gezeigt wird die beste gefundene Lösung, das ist kein Beweis.",
   };
 }
