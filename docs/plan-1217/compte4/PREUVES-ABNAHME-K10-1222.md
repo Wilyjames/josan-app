@@ -73,3 +73,36 @@ Auteurs des lots : K5, K11, K12. K10 ne juge aucun de ses lots. Même forme que 
 
 - Trois endroits différents, aucun dossier ne porte les sept. L'auteur est écrit « p-rolle-chefin@ » : un compte, pas un nom.
 - **Verdict : pas encore.** 390 non joué.
+
+## AU-3.9 · Responsabilités et dépendances, aller et retour (chefin, 1440 et 390)
+
+**Version** : a4053eda10 (base 3dc37a0518c + deux réunions). **Départ** : ville ouverte, KW 52.
+
+| Contrôle | Clics | Obtenu |
+|---|---|---|
+| Les cinq modes se touchent | centre de chaque bouton | **bon** à 1440. À 390, « Organisation » se trouve en faisant glisser la barre ; rien n'indique qu'elle glisse, sauf un « O » coupé. (Sur e501a72ff2c : clic impossible.) |
+| Dépendances d'une Baustelle | « Karte » › « Testdorf BÜ » | **bon** : les liens et les bâtiments concernés restent clairs, la ville s'atténue ; Funktionen, Bestätigungen, Fahrer und Fahrzeug, Material, Unterkunft |
+| Une Schicht allume aussi position LV, personnes, étapes, preuves | même écran | **pas trouvé** |
+| Aller et retour | « Organisation », puis « Karte » | semaine **gardée**, zoom et position **identiques** ; **la Baustelle choisie est perdue** (« Alle Baustellen »), à 1440 et à 390 |
+
+- Cause lue : `ville-modi/zustand.js`, `modusSetzen` remet tout à vide sauf l'horizon.
+- **Verdict : pas encore.**
+
+## AU-5.15 · Une place par rôle (16 rôles, 1440)
+
+**Version** : a4053eda10. Chaque rôle dans sa propre session, clic sur « Mein Platz » ; puis page rechargée, chaque lecture retardée de 1,5 s.
+
+| Contrôle | Obtenu |
+|---|---|
+| Une place pour chaque rôle | **bon** pour 14 rôles. Lohnbuchhaltung : ce bloc n'existe pas (voulu dans le code). Mitarbeiter : pas de Planspiel (droits existants) |
+| Trois priorités au plus, le reste derrière un bouton | **bon** partout : « Alle anzeigen (22, 5 weitere dringend) » |
+| Jamais « tout est fait » pendant une ouverture lente | **bon** : le bloc dit « Mein Tag · wird gelesen … », jusqu'à 49 s ; aucun « Alles erledigt » |
+| Un zéro vrai | **pas bon** : Kraftstoff lit « Keine eigene Aufgabe offen », et juste dessous « 4 Fälle offen, 4 zu viel, Maßnahme 2 bereit ». Qualitätsmanagement lit la même phrase alors qu'une tâche à son nom (« Einweisung Tunnel vorbereiten », 25.12.) est ouverte |
+| Toutes les tâches du rôle | **pas bon** : les tâches simples de la Koordination manquent. Fuhrpark : « Ersatz für Bus 5 stellen », due aujourd'hui, absente. LN-Management : « LN Beispielhausen nachfordern », en retard d'un jour, absente |
+| Une seule échéance par tâche | **pas bon** : « LN anmahnen » est due le 18.12. dans la tâche, « Frist 30.12. » dans « Mein Platz ». « Fahrzeugbedarf decken » : 24.12. dans le bâtiment, 01.01. ici. Le banc pose la date de la tâche à la main ; à confirmer avec une tâche née dans l'app |
+| Tri urgence, gain net, échéance | urgence puis échéance (`v2/audit104/erster.js`, `ordnen`) ; le gain net n'entre pas dans le tri |
+
+- Observation, cause non établie : le profil Qualitätsmanagement a été ramené à « Lage » quelques secondes après l'ouverture de la ville, trois fois sur trois au premier passage ; la deuxième ouverture tient. Peut venir du banc.
+- « Verwaltung » : le bouton « Mein Platz » n'a pas répondu pendant 30 s au premier essai, il a répondu au second.
+- **Non joué** : 390.
+- **Verdict : pas encore.**
