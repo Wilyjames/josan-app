@@ -1,0 +1,8 @@
+#!/bin/bash
+# lance les lots aus/lot-NN.txt sur b86 sans les deux exclusions (config temporaire), TZ=$1 ; un JSON par lot
+S=<ton-scratchpad> ; lots dans aus/ (copier les lot-NN.txt d’ici), b86 = worktree de la base
+cd $S/b86 && grep -v "serveur-ausschluss-1219.json\|pglite-ausschluss-1219.json" vite.config.js > vite.aus-tmp.config.js
+for l in $S/aus/lot-*.txt; do n=$(basename $l .txt); [ -s $S/aus/$n-$t.json ] && continue
+  TZ=$TZ_ timeout 3500 node --max-old-space-size=8192 node_modules/vitest/vitest.mjs run --config vite.aus-tmp.config.js $(cat $l) --reporter=json --outputFile=$S/aus/$n-$t.json > $S/aus/$n-$t.log 2>&1
+  echo "$n $t rc=$?"; done
+rm -f vite.aus-tmp.config.js; echo fini
