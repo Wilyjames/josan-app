@@ -39,11 +39,14 @@ const liste1 = (x) => (Array.isArray(x) ? x : []);
 const gelesenM = (m) => !!m && !m.nichtGelesen && istZahl(m.ist);
 const inEinheit = (x, einheit) => (!istZahl(x) ? NICHT_GELESEN : !einheit || einheit === "h" ? stdText(x) : `${zahlText(x)} ${einheit === "Fälle" && x === 1 ? "Fall" : einheit}`);
 
-const STAND_WORT = f({ erreicht: "erreicht", still: "keine Meldung", abweichung: "Abweichung", nicht_gemessen: NICHT_GELESEN, nicht_messbar: "keine Quelle" });
+const STAND_WORT = f({ erreicht: "erreicht", still: "noch nicht geprüft", abweichung: "Abweichung", nicht_gemessen: NICHT_GELESEN, nicht_messbar: "keine Quelle" });
 export const ZUSTAND_WORT = f({ gruen: "im Ziel", teils: "nicht ganz gemessen", orange: "Abweichung", rot: "bremst das Ganze", nicht_gelesen: NICHT_GELESEN });
 
-/** Un objectif contre les écrans : un constat visible l'annule ; le seul silence de la file ne le prouve pas (« keine Meldung »). */
-function zielPruefen(z, regeln, { schirm, stand }) {
+/** Un objectif contre les écrans : un constat visible l'annule ; le seul silence de la file ne le prouve pas (« noch nicht geprüft »). */
+const AUCH = f({ schicht_problem: ["ausfall"] });   // « 0 unbesetzte Schichten » : l'événement du serveur « Schicht ohne Besetzung » compte aussi
+function zielPruefen(z, regeln, { schirm, stand, faelle }) {
+  const auch = liste(faelle).filter((x) => !x.nichtGemessen && regeln.some((r) => (AUCH[r] || []).includes(x.regel))).reduce((s, x) => s + (x.anzahl > 0 ? x.anzahl : 1), 0);
+  if (auch && z.stand !== "abweichung") return { ...z, stand: "abweichung", anzahl: auch, standText: `${zahlText(auch)} ${auch === 1 ? "Fall" : "Fälle"}`, grund: null };
   if (z.stand === "nicht_messbar" || !regeln.length) return z;
   if (!schirm) return z.stand === "erreicht" && regeln.some((r) => SCHIRM_REGEL[r]) ? { ...z, stand: "still", standText: STAND_WORT.still } : z;
   const n = regeln.reduce((s, r) => s + schirm.jeRegel(r).filter((b) => b.schwere === "rot" || !b.frist).length, 0);
@@ -85,7 +88,7 @@ function messungVon({ stand, e, haelt, schirm, profil }) {
  * Les 15 boucles. eingabe : { stand, ziele:{ [profil]: profilZieleVoll }, regelkreise: PROFIL_REGELKREISE, hebel: HEBEL, katalog:Map, autonomie:Map }
  * → { kreise:[15], gelesen:n, summe:{ verlust, rest, gruende, stimmt } | null, engpass }
  */
-export function profilKreise({ stand = null, ziele = {}, regelkreise = {}, hebel = {}, katalog = null, autonomie = null, schirm = null } = {}) {
+export function profilKreise({ stand = null, ziele = {}, regelkreise = {}, hebel = {}, katalog = null, autonomie = null, schirm = null, faelle = {} } = {}) {
   const engpass = engpassVon(stand);
   const roh = PROFILE.map((p) => {
     const e = standProfil(stand, p), haelt = haeltVon(p), { m, luecke } = messungVon({ stand, e, haelt, schirm, profil: p }), gelesen = gelesenM(m), einheit = (m && m.einheit) || "h", befunde = schirm ? schirm.faellig(p) : [];
@@ -94,7 +97,7 @@ export function profilKreise({ stand = null, ziele = {}, regelkreise = {}, hebel
     const anteil = e && istZahl(e.gewicht) && !(e.gewicht === 0 && !da) ? e.gewicht : null;
     const g = gelesen && e ? liste(stand.glieder).find((x) => (liste1(e.glieder).includes(x.nr) || (!liste1(e.glieder).length && !e.bedingung)) && x.messung && x.messung.ist === m.ist && x.messung.soll === m.soll) : null;
     const regelnVon = new Map(liste(regelkreise[p] && regelkreise[p].ziele).map((z) => [z.id, z.regeln || []]));
-    const zl = zieleVon(regelkreise[p], ziele[p] || (e && liste(e.ziele).length ? e : null)).map((z) => zielPruefen(z, regelnVon.get(z.id) || [], { schirm, stand }));
+    const zl = zieleVon(regelkreise[p], ziele[p] || (e && liste(e.ziele).length ? e : null)).map((z) => zielPruefen(z, regelnVon.get(z.id) || [], { schirm, stand, faelle: faelle[p] }));
     const abw = zl.some((z) => z.stand === "abweichung"), bremst = !!engpass && haelt.some((h) => h.key === engpass);
     const zieleOk = zl.length > 0 && zl.every((z) => z.stand === "erreicht");
     // jamais vert quand un objet de son domaine bloque : un constat à l'écran, un cas compté, des heures perdues chez lui
@@ -159,7 +162,7 @@ export function meinZwilling({ profil, kreise = null, arbeit = null, last = null
   const nicht = k.ziele.filter((z) => z.stand === "nicht_gemessen" || z.stand === "nicht_messbar").length, abw = k.ziele.filter((z) => z.stand === "abweichung").length;
   if (!k.ziele.length) offen.push("Die Ziele sind nicht gelesen.");
   const still = k.ziele.filter((z) => z.stand === "still").length;
-  if (still) offen.push(`${still} ${still === 1 ? "Ziel hat" : "Ziele haben"} keine Meldung, ist aber nicht geprüft.`.replace("haben keine Meldung, ist", "haben keine Meldung, sind"));
+  if (still) offen.push(`${still} ${still === 1 ? "Ziel ist" : "Ziele sind"} noch nicht geprüft.`);
   if (abw) offen.push(`${abw} ${abw === 1 ? "Ziel ist" : "Ziele sind"} nicht erreicht.`);
   if (nicht) offen.push(`${nicht} ${nicht === 1 ? "Ziel ist" : "Ziele sind"} nicht gemessen.`);
   if (k.faelle > 0 && !offen.some((x) => x.endsWith(" offen."))) offen.push(`${k.faelle} ${k.faelle === 1 ? "Fall ist" : "Fälle sind"} offen.`);
