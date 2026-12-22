@@ -12,10 +12,11 @@ const zelleOk = (z) => !!z && !!z.weekTag && [z.block, z.tag, z.pi].every((x) =>
 
 /** La personne d'un poste (ou celle qui y est encore inscrite et qui manque), à SA case du plan → objet « schicht » de la main. */
 export function handPosten(graph, schichtId, posten) {
-  const d = graph.dinge.get(schichtId); const wer = posten && (posten.person || posten.fehlt); if (!d || !wer) return null;
+  const d = graph.dinge.get(schichtId); const wer = posten && (posten.person || posten.fehlt); if (!d || !posten) return null;
+  if (!wer) return zelleOk(posten.zelle) ? { typ: "schicht", id: [posten.zelle.weekTag, posten.zelle.block, posten.zelle.tag, posten.zelle.pi].join("_"), ...posten.zelle, status: "offen" } : null;   // la case vide du plan
   const e = liste(d.roh.einsaetze).find((x) => x.person === wer && zelleOk(x.zelle)), p = graph.dinge.get(`person:${wer}`);
   if (!e || !p || !nameOk(p.name)) return null;
-  return { typ: "schicht", id: e.id, ...e.zelle, person: p.name, status: e.stufen && e.stufen[3] === "ja" ? "bestaetigt" : "offen" };
+  return { typ: "schicht", id: e.id, ...e.zelle, person: p.name, ...(e.antwort && e.antwort.art === "abwesend" ? { abwesend: true } : {}), status: e.stufen && e.stufen[3] === "ja" ? "bestaetigt" : "offen" };
 }
 
 export function handObjekt(graph, id) {
@@ -33,5 +34,7 @@ export function handObjekt(graph, id) {
 export function ersatzAktion(objekt, kandidat) {
   if (!objekt || !kandidat || !nameOk(kandidat.name) || !echt(kandidat.person)) return null;
   const { weekTag, block, tag, pi, person } = objekt;
+  // « Ersatz » demande une absence déclarée ; sinon la main échange la personne, ou remplit la case vide
+  if (!objekt.abwesend) return { id: "besetzen", art: "plan.besetzen", objekt: { typ: "schicht", id: objekt.id }, werte: { weekTag, block, tag, pi, name: kandidat.name, maId: kandidat.person, ...(person ? { statt: person } : {}) } };
   return { id: "ersatz", art: "plan.ersatz", objekt: { typ: "schicht", id: objekt.id }, werte: { weekTag, block, tag, pi, abwesender: person, ersatz: kandidat.name, ersatzMaId: kandidat.person } };
 }

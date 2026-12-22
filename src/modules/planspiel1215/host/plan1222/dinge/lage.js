@@ -22,7 +22,7 @@ export function postenLage(s) {
   const gruppe = (x) => txt(x).split(/\s+/)[0] || "Funktion";
   const ergebnis = liste(s.posten).map((p, nr) => {
     const wer = p.person || p.fehlt || null, e = wer ? nimm((x) => x.person === wer) || nimm((x) => x.person == null && gruppe(x.funktion) === gruppe(p.funktion)) : null;
-    const kopf = { nr, funktion: txt(p.funktion) || "Funktion", gruppe: gruppe(p.funktion), person: wer, stunden: e && zahl(e.stunden) != null ? e.stunden : muster, antwort: (e && e.antwort) || null, geschaetzt: !e, kandidaten: Array.isArray(p.kandidaten), bis: zahl(p.antwortBis) };
+    const kopf = { nr, funktion: txt(p.funktion) || "Funktion", gruppe: gruppe(p.funktion), person: wer, stunden: e && zahl(e.stunden) != null ? e.stunden : muster, antwort: (e && e.antwort) || null, geschaetzt: !e, kandidaten: Array.isArray(p.kandidaten) && !!(p.zelle || (e && e.zelle)), bis: zahl(p.antwortBis) };
     if (!p.person) return { ...kopf, art: "leer" };
     const st = e && e.stufen ? e.stufen[3] : null;
     if (e && e.stufen && e.stufen[4] === "ja") return { ...kopf, art: "ja" };
@@ -53,7 +53,7 @@ export function schichtLage(s, { jetzt = null } = {}) {
     if (!vorbei) saetze.push(laeuft ? "Die Schicht hat schon begonnen." : bis == null ? `Rückmeldung bis: ${NG}.` : `Rückmeldung bis ${zeitpunkt(bis, s.datum)}.`);
     saetze.push(zust);
     zeile = `${std(h)} offen · ${vorbei ? "Posten blieb leer" : "Ersatz fehlt"} · ${ZUSTAENDIG}`;
-    // la référence du poste manque (aucun candidat jugé) : on ne dit pas « niemand da », on envoie corriger, et on dit ce qui sera refait
+    // la référence du poste manque (aucun candidat jugé, ou aucune case dans le plan) : on ne dit pas « niemand da », on envoie corriger, et on dit ce qui sera refait
     aktion = vorbei || !leer.some((p) => p.kandidaten) ? { art: "wochenplan", text: "Schicht im Wochenplan prüfen", danach: vorbei ? null : "Der Posten ist im Plan nicht eindeutig. Sobald er dort stimmt, wird der Ersatz neu gesucht." } : { art: "ersatz", text: "Ersatz prüfen", nr: leer.find((p) => p.kandidaten).nr, danach: null };
   } else {
     const f = frueheste(offen.filter((p) => p.art === x.art)), wort = x.art === "wartet" && f != null ? `Rückmeldung bis ${zeitpunkt(f, s.datum)}` : ANTWORT[x.art] || ANTWORT.unbekannt;

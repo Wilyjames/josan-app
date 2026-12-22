@@ -34,8 +34,9 @@ export function belegtBei(graph, person, s) {
   return nachbarnVon(graph, did("person", person), "eingeteilt").map((id) => graph.dinge.get(id).roh).filter((x) => x.id !== s.id && schneidet(x, s));
 }
 
-function ersatzFuer(graph, s, posten, k) {
-  const kopf = { hand: handPosten(graph, did("schicht", s.id), posten), nr: k, funktion: txt(posten.funktion) || "Funktion", offen: !posten.person, jetzt: posten.person ? personName(graph, posten.person) : null, fehlt: !posten.person && posten.fehlt ? personName(graph, posten.fehlt) : null };
+function ersatzFuer(graph, s, posten, k, frei = !posten.person) {
+  const fehlt = posten.fehlt || (frei ? posten.person : null);
+  const kopf = { hand: handPosten(graph, did("schicht", s.id), posten), nr: k, funktion: txt(posten.funktion) || "Funktion", offen: frei, jetzt: posten.person && !frei ? personName(graph, posten.person) : null, fehlt: fehlt ? personName(graph, fehlt) : null };
   if (!Array.isArray(posten.kandidaten)) return { ...kopf, gelesen: false, sofort: [], klaeren: [], anderswo: 0, text: `Ersatz: ${NG}` };
   const schon = new Set(liste(s.posten).flatMap((p) => [p.person, p.fehlt]).filter(Boolean));
   const sofort = [], klaeren = []; let anderswo = 0;
@@ -93,7 +94,7 @@ export function schichtZoom(graph, id) {
     gedeckt, bestaetigt, weg: schichtWeg(s), bedingungen,
     bedingungenGruen: bedingungen.filter((b) => b.zustand === "ok").length, bedingungenGelesen: bedingungen.filter((b) => b.zustand !== "unbekannt" && b.zustand !== "ohne").length,
     // les postes vides d'abord ; pour un poste tenu : qui pourrait remplacer si la personne tombe
-    ersatz: posten.map((p, i) => ersatzFuer(graph, s, p, i)).sort((a, b) => (b.offen ? 1 : 0) - (a.offen ? 1 : 0) || a.nr - b.nr),
+    ersatz: posten.map((p, i) => ersatzFuer(graph, s, p, i, frei.has(i))).sort((a, b) => (b.offen ? 1 : 0) - (a.offen ? 1 : 0) || a.nr - b.nr),
     leute: posten.filter((p) => p.person).map((p) => ({ id: did("person", p.person), funktion: txt(p.funktion), name: personName(graph, p.person), zustand: graph.dinge.get(did("person", p.person)).zustand })),
     dinge: ["fahrzeug", "unterkunft", "material"].map((a) => ({ art: a, label: ART[a].eins, eintraege: zusammen(a) })),
     ln: lnDing ? { id: lnDing.id, zustand: lnDing.zustand, text: txt(s.ln.text) || ZUSTAND[lnDing.zustand].wort } : { id: null, zustand: "unbekannt", text: `Leistungsnachweis: ${NG}` },

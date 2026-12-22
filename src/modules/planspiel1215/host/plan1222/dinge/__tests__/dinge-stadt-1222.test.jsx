@@ -95,7 +95,8 @@ describe("la main (hand/)", () => {
   it("un poste tenu : sa case exacte ; un remplaçant touché : l'action complète, que la main sait lire", () => {
     const g = graphBauen(welt()), e = schichtZoom(g, "schicht:s2").ersatz.find((x) => x.jetzt === "Person 1");
     expect(e.hand).toMatchObject({ typ: "schicht", weekTag: "KW52-2026", block: 0, tag: 1, pi: 0, person: "Person 1", status: "bestaetigt" });
-    const a = ersatzAktion(e.hand, e.sofort[0]); expect(a).toMatchObject({ art: "plan.ersatz", werte: { abwesender: "Person 1", ersatz: "Person 5", ersatzMaId: "m5", pi: 0 } });
+    const a = ersatzAktion(e.hand, e.sofort[0]); expect(a).toMatchObject({ art: "plan.besetzen", werte: { statt: "Person 1", name: "Person 5", maId: "m5", pi: 0 } });
+    expect(ersatzAktion({ ...e.hand, abwesend: true }, e.sofort[0])).toMatchObject({ art: "plan.ersatz", werte: { abwesender: "Person 1", ersatz: "Person 5", ersatzMaId: "m5" } });
     for (const f of pflichtVon(a.art)) expect(a.werte[f]).toBeDefined(); expect(handFuer(e.hand).map((x) => x.art)).toContain("plan.ersatz");
   });
   it("un poste vide dont on sait qui est encore inscrit : on remplace cette personne ; un poste vraiment vide : aucun geste", () => {

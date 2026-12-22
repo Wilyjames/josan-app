@@ -236,7 +236,7 @@ function Ersatz({ e, k, auf = false }) {
   useEffect(() => { const x = ort.current; if (!auf || !x) return; if (x.tagName === "DETAILS") x.open = true; x.scrollIntoView({ block: "start" }); const h = x.querySelector("button, summary"); if (h) h.focus({ preventScroll: true }); }, [auf]);
   // le geste est figé au moment du choix : après le Ja le poste porte déjà la nouvelle personne, le résultat et « Rückgängig » restent à l'écran
   const [geste, setGeste] = useState(null), wer = geste && geste.wer, aktionen = geste && geste.aktionen;
-  const tippen = (p) => { const a = e.hand && ersatzAktion(e.hand, p); if (!a) { k.waehlen(`person:${p.person}`); return; } setGeste(wer && wer.person === p.person ? null : { wer: p, aktionen: [a] }); };   // un poste vide n'a pas de geste dans l'app : la personne se montre seulement
+  const tippen = (p) => { const a = e.hand && ersatzAktion(e.hand, p); if (!a) { k.waehlen(`person:${p.person}`); return; } setGeste(wer && wer.person === p.person ? null : { wer: p, aktionen: [a] }); };   // sans case dans le plan : la personne se montre seulement
   const titel = e.offen ? `${e.funktion}: unbesetzt` : `${e.funktion}: ${e.jetzt}`;
   const inhalt = <>{e.fehlt ? <p className="psd-satz">{e.fehlt} steht im Plan, zählt hier aber nicht.</p> : null}<p className="psd-satz">{e.text}</p>
     {e.sofort.length ? <Liste name={`Sofort möglich für ${e.funktion}`}>{e.sofort.slice(0, 8).map((p) => <Zeile key={p.person} name={p.name} neben="in Regel und frei" zustand="ok" gewaehlt={!!wer && wer.person === p.person} onClick={() => tippen(p)} />)}</Liste> : null}

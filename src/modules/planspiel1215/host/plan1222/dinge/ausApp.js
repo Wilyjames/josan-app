@@ -189,6 +189,9 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
       if (!txt(x.e.name) || /^(storniert|ausfall)/i.test(txt(x.e.wirk)) || da.has(wessen(x))) continue;   // une Schicht annulée n'a personne à remplacer
       const p = posten.find((y) => !y.person && !y.fehlt && txt(y.funktion).split(/\s+/)[0] === txt(x.e.funktion).split(/\s+/)[0]); if (p) { p.fehlt = wessen(x); da.add(p.fehlt); }
     }
+    // la case vide du plan où ce poste attend quelqu'un : la référence que la main demande ; sans elle, on ne propose pas d'y écrire
+    const [kb, kt] = k.split("|").slice(1).map(Number), leere = liste(liste(week.blocks)[kb] && week.blocks[kb].pers).map((p, pi) => ({ pi, z: (p && liste(p.perDay)[kt]) || null })).filter((x) => x.z && txt(x.z.funktion) && !txt(x.z.gemeldet) && !txt(x.z.abgerechnet));
+    for (const p of posten) if (!p.person && !p.fehlt) { const i = leere.findIndex((x) => txt(x.z.funktion).split(/\s+/)[0] === txt(p.funktion).split(/\s+/)[0]); if (i >= 0) p.zelle = { weekTag: week.tag, block: kb, tag: kt, pi: leere.splice(i, 1)[0].pi }; }
     for (const x of eins) { const id = txt(x.e.maId) || `name:${txt(x.e.name).toLowerCase()}`; if (!personen.has(id)) personen.set(id, { id, name: nameVon(id, x.e.name) }); }
     for (const p of posten) if (p.person) { if (!personen.has(p.person)) personen.set(p.person, { id: p.person, name: nameVon(p.person) }); }
     for (const p of posten) for (const c of liste(p.kandidaten)) if (!personen.has(c.person)) personen.set(c.person, { id: c.person, name: nameVon(c.person), nurKandidat: true });

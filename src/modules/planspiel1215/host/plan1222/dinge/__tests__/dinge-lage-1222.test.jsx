@@ -7,6 +7,7 @@ import { graphBauen, anleuchten } from "../graph.js";
 import { schichtZoom, bedingungWort } from "../schicht.js";
 import { bauTafel, lichtAmBahnhof, zahlAmGlied } from "../stadtModell.js";
 import { StadtOrt, StadtWoche } from "../StadtAnsicht.jsx";
+import { ersatzAktion } from "../handObjekt.js";
 import { dingeMerken } from "../halten.js";
 
 const TAG = "2026-12-21", b = (hm, iso = TAG) => berlinMs(iso, +hm.slice(0, 2) * 60 + +hm.slice(3));
@@ -14,7 +15,7 @@ const JA = { 1: "ja", 2: "ja", 3: "ja" }, OFFEN = { 1: "ja", 2: "ja", 3: "nein" 
 const antwort = (art, mehr = {}) => ({ art, gesendet: null, frist: null, beginn: b("06:00"), ende: b("13:30"), ...mehr });
 const schicht = (mehr = {}) => ({ id: "KW|0|0", baustelle: "Baustelle A", projekt: "p1", datum: TAG, von: 360, bis: 810, zeit: "06:00–13:30", beginnMs: b("06:00"), endeMs: b("13:30"), fahrzeuge: [], unterkuenfte: [], material: [], bedingungen: {}, ln: null,
   einsaetze: [{ id: "e1", person: "m1", funktion: "100 SI", stunden: 7.5, stufen: OFFEN, antwort: antwort("spaet", { frist: b("10:26", "2026-12-19") }) }], posten: [{ funktion: "100 SI", person: "m1", kandidaten: [] }], ...mehr });
-const leer = (mehr = {}) => schicht({ einsaetze: [], posten: [{ funktion: "100 SI", person: null, kandidaten: [], antwortBis: b("05:48") }], ...mehr });
+const leer = (mehr = {}) => schicht({ einsaetze: [], posten: [{ funktion: "100 SI", person: null, kandidaten: [], zelle: { weekTag: "KW", block: 0, tag: 0, pi: 0 }, antwortBis: b("05:48") }], ...mehr });
 const welt = (schichten, mehr = {}) => ({ kw: "KW 52", von: TAG, bis: "2026-12-27", heute: TAG, jetzt: b("05:40"), gelesen: {}, projekte: [{ id: "p1", name: "Musterprojekt", baustellen: ["Baustelle A"], lv: [{ nr: "01", text: "Sicherung", codes: ["100"] }] }], schichten, personen: [{ id: "m1", name: "Person 1" }, { id: "m2", name: "Person 2" }], fahrzeuge: [], unterkuenfte: [], material: [], nachweise: [], vorgaenge: [], ...mehr });
 
 describe("la réponse d'une personne", () => {
@@ -51,7 +52,12 @@ describe("la fiche courte", () => {
     expect(l.saetze.join(" ")).toBe("Baustelle A · Montag 06:00–13:30 · 7,5 Std. offen. Ersatz fehlt. Rückmeldung bis 05:48. Zuständig ist die Einsatzleitung.");
     expect(l.aktion).toMatchObject({ art: "ersatz", text: "Ersatz prüfen" });
   });
+  it("la case vide du plan : « Person einplanen » par la main, sans personne à remplacer", () => {
+    const g = graphBauen(welt([leer({ posten: [{ funktion: "100 SI", person: null, zelle: { weekTag: "KW", block: 0, tag: 0, pi: 0 }, kandidaten: [{ person: "m2", art: "sofort", gruende: [] }] }] })])), e = schichtZoom(g, "schicht:KW|0|0").ersatz[0];
+    expect(ersatzAktion(e.hand, e.sofort[0])).toMatchObject({ art: "plan.besetzen", werte: { weekTag: "KW", block: 0, tag: 0, pi: 0, name: "Person 2", maId: "m2" } }); expect(ersatzAktion(e.hand, e.sofort[0]).werte).not.toHaveProperty("statt");
+  });
   it("sans référence du poste : le Wochenplan, et ce qui sera refait ; jamais « niemand da »", () => {
+    expect(schichtLage(leer({ posten: [{ funktion: "100 SI", person: null, kandidaten: [] }] }), { jetzt: b("05:40") }).aktion.art).toBe("wochenplan");   // des candidats, mais aucune case
     const l = schichtLage(leer({ posten: [{ funktion: "100 SI", person: null, kandidaten: null }] }), { jetzt: b("05:40") });
     expect(l.aktion.text).toBe("Schicht im Wochenplan prüfen"); expect(l.aktion.danach).toContain("neu gesucht");
     expect(l.saetze.join(" ")).toContain("Rückmeldung bis 06:00.");
