@@ -10,7 +10,7 @@
 //  t2 = course ; vue à t2 = reste affichée. Avec chaque mention : le texte (80 car.), les ancres data-anker des ancêtres, et
 //  les requêtes du lieu en échec (statut, chemin, code). Rend « ERGEBNIS {json} » ; --json <f> : le détail.
 //    node scripts/c2-nicht-gelesen/bank.mjs --dist dist --cles <liste> [--rollen chefin,…] [--breiten 390,1280]
-//        [--tz UTC,Europe/Berlin] [--seiten a,b] [--ohne-seiten] [--ohne-planspiel] [--json f] [--plan-gesendet] [--uhr 2026-12-21T09:00:00Z] [--nachlauf-ms 8000]
+//        [--tz UTC,Europe/Berlin] [--seiten a,b] [--ohne-seiten] [--ohne-planspiel] [--json f] [--plan-gesendet] [--spaete-korrektur] [--ausfall state:durchfuehrung] [--uhr 2026-12-21T09:00:00Z] [--nachlauf-ms 8000]
 //        [--karte CLES-PROD-….tsv (porte de lecture kvs: de la prod)] [--unvollstaendig (sans le complément du monde)]
 // ============================================================
 import fs from "node:fs";
@@ -53,7 +53,7 @@ const { db } = await weltBauen({ log: (s) => log("[welt] " + s) });
 // monde COMPLET : complément inventé (Fuhrpark, Material, Unterkünfte, Verwaltung), puis la porte de lecture des tables de la prod
 // (--karte <tsv> : les lignes « kvs:<domaine>\ttables ») ; --unvollstaendig : le monde de banc tel quel (pour comparer).
 if (!flag("unvollstaendig")) {
-  await weltErgaenzen(db, { log: (s) => log("[welt+] " + s), planGesendet: flag("plan-gesendet") });
+  await weltErgaenzen(db, { log: (s) => log("[welt+] " + s), planGesendet: flag("plan-gesendet"), spaeteKorrektur: flag("spaete-korrektur") });
   const karte = arg("karte", null);
   if (karte) await lesetuerWieProd(db, fs.readFileSync(path.resolve(karte), "utf8").split("\n").map((l) => l.split("\t")).filter((z) => /^kvs:[a-z_0-9]+$/.test(z[0] || "") && String(z[1] || "").trim() === "tables").map((z) => z[0].slice(4)), { log: (s) => log("[welt+] " + s) });
 }
@@ -106,6 +106,8 @@ async function fall(drole, breite, tz) {
       else if (event === "heartbeat" || event === "access_token" || event === "phx_leave") antwort({});
     });
   });
+  // P12 : --ausfall <clé> — chaque objet s'ouvre trois fois : lu, la source en panne (503), puis revenue avec un état corrigé entre-temps
+  const AUSFALL = arg("ausfall", null); let stumm = false;
   let imFlug = 0, letzte = performance.now();
   await ctx.route("**/*", async (route) => {
     const rq = route.request(); const url = rq.url();
@@ -113,7 +115,7 @@ async function fall(drole, breite, tz) {
     if (!url.startsWith(FAKE)) return route.abort();
     imFlug++;
     let a;
-    try { a = await rest.behandeln({ method: rq.method(), url, headers: rq.headers(), body: rq.postData() }); }
+    try { a = stumm && `${decodeURIComponent(url)} ${rq.postData() || ""}`.includes(AUSFALL) ? { status: 503, body: JSON.stringify({ message: "panne de banc" }) } : await rest.behandeln({ method: rq.method(), url, headers: rq.headers(), body: rq.postData() }); }
     catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
     const pf = new URL(url).pathname;
     if (a.status >= 400) { let code = ""; try { const j = JSON.parse(a.body); code = (j.code || "") + " " + String(j.message || "").slice(0, 90); } catch { /* */ } netz.push({ s: a.status, m: rq.method(), p: pf, code }); }
@@ -172,11 +174,16 @@ async function fall(drole, breite, tz) {
       const objekte = await page.evaluate(() => [...new Set([...document.querySelectorAll(".ps1215 .o[data-o]")].map((g) => g.getAttribute("data-o")))]);
       log(`[${drole} ${breite} ${tz} planspiel] prêt=${bereit} ; ${objekte.length} objets`);
       const schubladen = {};
-      for (const o of NUR_OBJEKTE.length ? objekte.filter((x) => NUR_OBJEKTE.includes(x)) : objekte) {
-        netz = [];
+      const reihe = NUR_OBJEKTE.length ? objekte.filter((x) => NUR_OBJEKTE.includes(x)) : objekte;
+      for (const [o, phase] of reihe.flatMap((x) => (AUSFALL ? [[x, ""], [x, " Ausfall"], [x, " zurück"]] : [[x, ""]]))) {
+        netz = []; stumm = phase === " Ausfall";
+        if (phase === " zurück") {   // un fait INVENTÉ change pendant la panne : la première entrée de la source disparaît
+          const z = (await db.query("select value from public.app_state where key = $1", [AUSFALL])).rows[0], w = z ? JSON.parse(z.value) : {}, k = Object.keys(w)[0];
+          if (k) { delete w[k]; await db.query("update public.app_state set value = $2, version = version + 1 where key = $1", [AUSFALL, JSON.stringify(w)]); }
+        }
         const ok = await page.evaluate((id) => { const g = document.querySelector(`.ps1215 .o[data-o="${CSS.escape(id)}"]`); if (!g) return false;
           for (const t of ["pointerdown", "pointerup"]) g.dispatchEvent(new PointerEvent(t, { bubbles: true, isPrimary: true })); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); return true; }, o);
-        if (!ok) { schubladen[o] = { griff: "objet absent" }; continue; }
+        if (!ok) { schubladen[o + phase] = { griff: "objet absent" }; continue; }
         await warten(1200); await ruhe(1200, 20000);
         const offen = await page.$(".pli[role=dialog]");
         const r = await zweimal(offen ? ".pli[role=dialog]" : null);
@@ -184,11 +191,11 @@ async function fall(drole, breite, tz) {
         const kS = new Set(stadt.bleibt.map((x) => x.text + "|" + x.anker.join(">")));
         if (!offen) { r.bleibt = r.bleibt.filter((x) => !kS.has(x.text + "|" + x.anker.join(">"))); r.course = r.course.filter((x) => !kS.has(x.text + "|" + x.anker.join(">"))); }
         const titel = offen ? await page.evaluate(() => document.querySelector(".pli[role=dialog]").getAttribute("aria-label")) : null;
-        schubladen[o] = { tiroir: !!offen, titel, ...r, netz: netz.slice(0, 30) };
-        if (arg("sonde", null) && offen) schubladen[o].sonde = await page.evaluate(arg("sonde")).catch((e) => "sonde: " + String(e).slice(0, 100));
+        schubladen[o + phase] = { tiroir: !!offen, titel, ...r, netz: netz.slice(0, 30) };
+        if (arg("sonde", null) && offen) schubladen[o + phase].sonde = await page.evaluate(arg("sonde")).catch((e) => "sonde: " + String(e).slice(0, 100));
         if (r.bleibt.length || r.course.length) log(`  [${o}] ${titel || "(sans tiroir)"} : ${r.bleibt.length} restent, ${r.course.length} course`);
         for (let i = 0; i < 4 && (await page.$(".pli[role=dialog]")); i++) { await page.keyboard.press("Escape").catch(() => {}); await page.evaluate(() => { const d = document.querySelector(".pli[role=dialog]"); if (d) d.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); }).catch(() => {}); await warten(300); }
-        if (await page.$(".pli[role=dialog]")) { schubladen[o].nichtZu = true; break; }
+        if (await page.$(".pli[role=dialog]")) { schubladen[o + phase].nichtZu = true; break; }
       }
       out.planspiel = { bereit, stadt, netz: stadtNetz, schubladen, fehler: fehler.splice(0) };
     }

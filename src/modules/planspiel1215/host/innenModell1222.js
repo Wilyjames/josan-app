@@ -15,6 +15,10 @@ import { INNEN_MODELL_SCHALTER } from "../../../lib/planspielInnenModell1222.js"
 import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";
 import { PLANSPIEL_LEITUNG } from "./schalter.js";
 import { planStandQuellen, planStandAn } from "./planStand1222.js";   // C2-NICHT-GELESEN P11 (fix:planspiel_plan_stand_1222, AUS : rien lu, le modèle tel quel)
+import { herkunftDazu } from "../lesen/innen/modell1222/domaenen/_herkunft1222.js";
+import { quellenStandDazu, herkunftAn } from "./herkunft1222.js";   // P12 (fix:planspiel_herkunft_1222, AUS : le modèle tel quel)
+import { kontoAktuell } from "../../../lib/storage.js";
+import { quelleWort } from "../lesen/innen/quelleWort.js";
 import { planStandDazu } from "../lesen/innen/modell1222/domaenen/_planStand1222.js";
 
 /** Le métier d'un profil est un lieu de la ville : son profil ouvre ce bâtiment-là. */
@@ -39,8 +43,8 @@ async function eigenes(e, modell, quellen, opt) {
   if (e.domaene === "zwilling") { const [signale, motor] = await Promise.all([signaleLesen(quellen, opt), motorLesenFuer(opt)]); return zwillingWeg({ alt: modell, quellen, heute: opt.heute, kw: opt.kw || (modell.stand && modell.stand.kw), rechte: opt.rechte, profil: opt.profil, ziel: e.ziel, signale, motor }); }
   if (e.domaene !== "profil") return null;
   if (e.ziel === "einsatzleiter" && opt.rechte.includes("plan")) {
-    const [W, q] = await Promise.all([einsatzModellLesen(quellen, opt), planStandAn(opt.an) ? planStandQuellen("wochenplan", quellen, { rechte: opt.rechte, an: opt.an, ...(opt.planLesen ? { lesen: opt.planLesen } : {}) }) : null]);
-    const M = einsatzleitungModell(W); if (M) return { ...(q ? planStandDazu(M, W, q) : M), titel: "Einsatzleitung" };
+    const [W, q] = await Promise.all([einsatzModellLesen(quellen, opt), planStandAn(opt.an) ? planStandQuellen("wochenplan", quellen, { rechte: opt.rechte, an: opt.an, ...(opt.planLesen ? { lesen: opt.planLesen } : {}), ...(opt.herkunftLesen ? { herkunftLesen: opt.herkunftLesen } : {}) }) : null]);
+    const M = einsatzleitungModell(W); if (M) return { ...(q ? planStandDazu(M, W, q, herkunftDazu) : M), titel: "Einsatzleitung" };
   }
   const ort = PROFIL_ORT[e.ziel];
   if (ort && typeof opt.lesen === "function") {   // le même chemin, avec les droits de celui qui regarde
@@ -50,9 +54,18 @@ async function eigenes(e, modell, quellen, opt) {
   return profilWeg({ alt: modell, quellen, rechte: opt.rechte, ziel: e.ziel, profil: opt.profil, heute: opt.heute, signale: opt.profil === e.ziel ? await signaleLesen(quellen, opt) : null });
 }
 
+/** P12 : le bâtiment et l'état daté de ses sources ; clé AUS : `M` lui-même. */
+function herkunftMit(e, M, modell, opt) {
+  if (!herkunftAn(opt.an)) return M;
+  const G = modell.quellenGrund && typeof modell.quellenGrund === "object" ? modell.quellenGrund : {};
+  let konto = null; try { konto = kontoAktuell(); } catch { konto = null; }
+  return quellenStandDazu(`${e.domaene}|${e.ziel || ""}|${opt.kw || M.kw || ""}`, M, { raum: `${konto || "-"}|${opt.profil || "-"}|${opt.heute || ""}`, an: opt.an, ...(typeof opt.jetzt === "function" ? { jetzt: opt.jetzt } : {}),   // le moteur passe un nombre sous le même nom
+    gehalten: Object.fromEntries(Object.entries(G).filter(([, z]) => z && z.zustand === "gehalten" && z.gelesenAm).map(([id, z]) => [quelleWort(id), z.gelesenAm])) });
+}
+
 export async function modell1222Fertig(e, modell, quellen, opt) {
   const roh = modell.modell1222 || await eigenes(e, modell, quellen, opt);
   if (!roh || roh.verweigert) return modell;
   const M = heuteErgaenzen(roh, e.domaene === "profil" ? (PROFIL_ORT[e.ziel] && e.ziel !== "einsatzleiter" ? PROFIL_ORT[e.ziel] : `profil:${e.ziel}`) : e.domaene === "zwilling" && !liste(roh.achse && roh.achse.stufen).some((x) => x.id === "sinne") ? "werkstatt" : e.domaene);
-  return { ...modell, modell1222: { ...M, kw: M.kw || (modell.stand && modell.stand.kw) || opt.kw || null, ort: ortVon(e, M, modell.titel, opt.offen) } };
+  return { ...modell, modell1222: { ...herkunftMit(e, M, modell, opt), kw: M.kw || (modell.stand && modell.stand.kw) || opt.kw || null, ort: ortVon(e, M, modell.titel, opt.offen) } };
 }

@@ -3,6 +3,7 @@
 import { kontext, schichtenLesen, schichtUrteil, nichtGelesenVon, modellBauen, verweigertModell, geste, gesteSatz, nurEchte, summe, std, zahlWort, schlimmster, nachDringlichkeit, datum, lnFaellig, NG, RANG, schichtRaum, heutiges } from "./_w1.js";
 import { SCHICHT_RAEUME } from "./_raeume.js";
 import { lesenInnenBaustelle } from "../../baustelle.js";
+import { gruppeSorten } from "./_herkunft1222.js";   // C2-NICHT-GELESEN P12 (fix:planspiel_herkunft_1222)
 
 export const DOMAENE = "baustellen";
 export const FRAGE = "Welche Baustelle kann diese Woche nicht wie geplant arbeiten?";
@@ -31,7 +32,8 @@ export function baustelleObjekt(K, name, bauId, schichten, stufe = null) {
   if (!gesten.length) gesten.push(...nurEchte([lebt[0] && geste(K, "oeffnen", "Baustelle im Wochenplan ansehen", { view: "plan", montag: lebt[0].montag, objekt: { art: "kasten", bi: lebt[0].bi } })]));
   const leute = new Set(lebt.flatMap((s) => s.personen.map((p) => p.maId || p.name))).size, vorbei = lebt.filter((s) => s.vorbei).length;
   const faellig = lebt.filter(lnFaellig), belegt = faellig.filter((s) => /^(akzeptiert|unterschrieben)$/.test(s.ln.st || "")).length;
-  return { id: bauId ? `baustelle:${bauId}` : `baustelle-name:${name}`, art: "baustelle", name, stufe: stufe || raum, zustand,
+  const sorten = gruppeSorten(K.q, U.map(([, u]) => u.stunden));
+  return { ...(sorten ? { sorten } : {}), id: bauId ? `baustelle:${bauId}` : `baustelle-name:${name}`, art: "baustelle", name, stufe: stufe || raum, zustand,
     grund: !lebt.length ? "Alle Schichten dieser Woche sind abgesagt." : erste && zustand !== "ok" ? `${datum(erste[0].datum)}: ${erste[1].grund}` : null,
     verantwortlich: erste && zustand !== "ok" ? erste[1].verantwortlich : null, frist: erste && zustand !== "ok" ? erste[1].frist : null, stunden,
     links: nurEchte([bauId && `baustelle:${bauId}`, ...schichten.map((s) => s.id)]), bedingungen, gesten,

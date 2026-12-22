@@ -27,6 +27,7 @@ import { isX, splitUhrzeit } from "../../../../../../lib/format.js";
 import { arbzgArbeitsMinuten } from "../../../../../../lib/pauseRegel.js";
 import { gebaeude, haltepunkt, kurzVon, raumNach, wegVon } from "./_raeume.js";
 import { planBedingung, planStandVon, stundenHerkunft, vierDatenVon } from "./_planStand1222.js";   // C2-NICHT-GELESEN P11 (fix:planspiel_plan_stand_1222) : sans la source, rien ne change
+import { gruppeSorten, sortenVon, wissenVon } from "./_herkunft1222.js";   // C2-NICHT-GELESEN P12 (fix:planspiel_herkunft_1222) : idem
 
 export const NG = "nicht gelesen";
 export const TAGE = Object.freeze(["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]);
@@ -249,7 +250,8 @@ export function schichtUrteil(K, s) {
   const gesten = tot ? [] : schichtGesten(K, s, B);
   const ja = P.filter((p) => p.bestaetigt === "bestaetigt").length;
   const pst = tot ? null : planStandVon(K.q, s), her = tot ? null : stundenHerkunft(K.q, s, !!K.durchfuehrung), vier = vierDatenVon(K.q, s);
-  return { ...(vier ? { vierDaten: vier } : {}),
+  const sorten = sortenVon(K.q, s, { bestaetigungen: !!K.bestaetigungen, durchfuehrung: !!K.durchfuehrung }), wissen = wissenVon(K.q, s);
+  return { ...(vier ? { vierDaten: vier } : {}), ...(sorten ? { sorten } : {}), ...(wissen ? { wissen } : {}),
     zustand, grund, verantwortlich: tot || !schlimm ? null : schlimm.wer, bedingungen: B.map((b) => ({ id: b.id, name: b.name, zustand: b.zustand })), stunden, gesten, koepfe,
     frist: tot || !schlimm || s.vorbei ? null : datum(s.datum),
     fuenf: {
