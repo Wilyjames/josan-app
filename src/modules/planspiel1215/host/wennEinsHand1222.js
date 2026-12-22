@@ -16,7 +16,7 @@ import { zellePerson } from "../../v2/personal/lesen/wocheLesen.js";
 import { normFunktion } from "../../../lib/funktionen.js";
 import { funktionText } from "../../v2/ansicht/szenarienEcht/modell.js";
 import { berlinTeile, plusTage } from "../../v2/kern/zeit.js";
-import { nameVon, uhrText, tagText, FIKTIV } from "./wennEinsModell1222.js";
+import { dauerVon, nameVon, uhrText, tagText, FIKTIV } from "./wennEinsModell1222.js";
 import { kennzahlen, leerePosten } from "./wennEinsOptionen1222.js";
 
 export const BESETZEN = "plan.besetzen";
@@ -87,7 +87,7 @@ export function aktionenVon(b, r, { kennt = handKennt } = {}) {
       const ok = weg && abwesendGemeldet(b, weg.name, tag)
         ? tun({ art: ART.ersatz, objekt, werte: { ...ort, abwesender: weg.name, ersatz: neu.name, ...(neu.maId ? { ersatzMaId: neu.maId } : {}) }, basis: { abwesender: weg.name } })
         : tun({ art: BESETZEN, objekt, werte: { ...ort, name: neu.name, ...(neu.maId ? { maId: neu.maId } : {}), ...(weg ? { statt: weg.name } : {}) }, basis: { abwesender: weg ? weg.name : "" } });
-      if (ok) { wochen.add(weekTag); minuten += x.segment.bis - x.segment.von; } else nochTun("einsatzleiter", satz);
+      if (ok) { wochen.add(weekTag); minuten += dauerVon(b, x.segment); } else nochTun("einsatzleiter", satz);
     }
     //  qui quitte la Schicht sans que personne ne prenne sa case
     for (const y of offen) if (x.wechselt.includes(y.ressourceId)) nochTun("einsatzleiter", `${wort(y.ressourceId)} aus ${wo} herausnehmen. Der Posten bleibt leer (${funktionText(y.rolle)}).`);

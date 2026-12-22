@@ -161,10 +161,10 @@ function Ergebnis({ r, namen, rechnet }) {
 
 const imHintergrund = (welt) => (laufWorkerAn() ? gesamtImHintergrund(welt) : new Promise((ok) => setTimeout(ok, 0)).then(() => gesamtPruefen(welt)));
 /** La base, gardée tant que l'état de l'app, le jour et le quart d'heure sont les mêmes. */
-function basisVon(merk, st, tag, profil, jetzt, leser) {
-  const k = [st, tag, profil, Math.floor(jetzt / 15), merk.montag || null, leser, !!merk.teilbar], alt = merk.basis;
+function basisVon(merk, st, tag, profil, jetzt, leser, netto) {
+  const k = [st, tag, profil, Math.floor(jetzt / 15), merk.montag || null, leser, !!merk.teilbar, netto], alt = merk.basis;
   if (alt && alt.k.every((x, i) => x === k[i])) return alt.b;
-  const b = M.basisLesen(st, { heute: tag, jetzt, profil, montag: merk.montag || null, leser, teilbar: !!merk.teilbar });
+  const b = M.basisLesen(st, { heute: tag, jetzt, profil, montag: merk.montag || null, leser, teilbar: !!merk.teilbar, netto });
   merk.basis = { k, b, am: new Date().toISOString() };
   return b;
 }
@@ -172,14 +172,14 @@ const merken = (merk, x) => { Object.assign(merk, x); };
 const minuteJetzt = () => Math.floor(Date.now() / 60000);
 const schluessel = (E) => E.map((e) => e.id).join("§");
 
-export function WennEins({ stand = undefined, heute = undefined, jetzt = undefined, profil = null, merk = {}, markieren = () => {}, projekte = () => null, rechnen = imHintergrund, leser = undefined, Zusatz = null, Unten = null, Hand = null, mehr = false }) {
+export function WennEins({ stand = undefined, heute = undefined, jetzt = undefined, profil = null, merk = {}, markieren = () => {}, projekte = () => null, rechnen = imHintergrund, leser = undefined, Zusatz = null, Unten = null, Hand = null, Heute = null, ln = undefined, mehr = false }) {
   useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
   useSyncExternalStore(rechteAbonnieren, rechteStand, rechteStand);   // les droits arrivent parfois après l'ouverture
   const st = stand === undefined ? appStand() : stand, tag = heute || heuteBerlin();
   const uhr = jetzt === undefined ? minuteJetzt() : jetzt;
   const [, setMontag0] = useState(merk.montag || null), setMontag = (m) => { merk.montag = m; setMontag0(m); };
   const [teilbar, setTeilbar0] = useState(!!merk.teilbar), setTeilbar = (t) => { merken(merk, { teilbar: t }); setTeilbar0(t); };   // P5 (R45) : une hypothèse de l'utilisateur
-  const b = basisVon(merk, st, tag, profil, uhr, leser === undefined ? aktuellerLeser() : leser);
+  const b = basisVon(merk, st, tag, profil, uhr, leser === undefined ? aktuellerLeser() : leser, mehr);
   const [frage, setFrage0] = useState(merk.frage || null), [E0, setE0] = useState(merk.ereignisse || []);
   const E = useMemo(() => (b.gelesen ? M.nochGueltig(b, E0) : []), [b, E0]);
   const sig = schluessel(E);
@@ -219,7 +219,8 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
       </div> : null}
       {!E.length ? null : Zusatz && aktuell && !r.fehler ? <Zusatz key={sig} b={b} ereignisse={E} r={r} namen={namen} rechnen={rechnen} merk={merk} schluessel={sig} markieren={markieren} projekte={projekte} Zeile={Zeile} {...(Hand ? { Hand, am: merk.basis.am, starten: setHand } : {})} /> : <Ergebnis r={r} namen={namen} rechnet={rechnet} />}
       {Hand && !Zusatz && E.length && aktuell && !r.fehler ? <><Hand.Angebot b={b} r={r} am={merk.basis.am} starten={setHand} /><Hand.Regler ereignisse={E} r={r} /></> : null}
-      {Unten ? <Unten vorfuehren={!E.length} rechnen={rechnen} markieren={markieren} /> : null}
+      {Heute && !E.length ? <Heute b={b} jetzt={uhr} ln={ln} markieren={markieren} weiter={(id, t) => { setFrage(null); setE([M.ereignis("person", id, { tag: t })]); }} /> : null}
+      {Unten ? <Unten vorfuehren={!E.length} rechnen={rechnen} markieren={markieren} {...(Heute && !E.length ? { leise: true, ohne: ["Leistungsnachweis"] } : {})} /> : null}
     </div>
   );
 }

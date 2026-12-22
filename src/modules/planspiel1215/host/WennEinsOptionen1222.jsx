@@ -113,7 +113,7 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
       <Stadt key={`${oid}${L.length}`} schritte={schritte} markieren={markieren} danach={danach} {...(Hand ? { leise: true } : {})} />
       <h4>Stunden je Bereich</h4>
       <Glieder g={O.glieder(b, R)} />
-      <p className="we-grund">Fehlen einer Schicht zwei Dinge, steht sie in beiden Zeilen. Nicht berechnet: Fahrgemeinschaft, Leistungsnachweis, Rechnung und Lohn. Alle Stunden sind mit Pausen gezählt.</p>
+      <p className="we-grund">Fehlen einer Schicht zwei Dinge, steht sie in beiden Zeilen. Nicht berechnet: Fahrgemeinschaft, Leistungsnachweis, Rechnung und Lohn. {b.netto ? "Alle Stunden sind ohne Pausen gezählt." : "Alle Stunden sind mit Pausen gezählt."}</p>
       {wer.length ? <><h4>Wer betroffen ist</h4><dl className="wo-wer" data-wo-wer="">{wer.map((y) => <div key={y.was}><dt>{y.was}</dt><dd>{y.wer.join(", ")}</dd></div>)}</dl></> : null}
       <h4>Schicht für Schicht</h4>
       {R.zeilen.length ? <ul className="we-erg">{zeilen.map((z) => <Zeile key={z.id} z={z} namen={namen} />)}</ul> : <p data-we-gleich="">Keine Schicht dieser Woche wird dadurch anders.</p>}

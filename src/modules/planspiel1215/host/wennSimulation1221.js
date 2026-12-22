@@ -58,6 +58,8 @@ const optLaden = () => (optP || (optP = import("./WennEinsOptionen1222.jsx")));
 let moP = null;   // WENN-EINS P4 (planspiel:wenn_eins_montag_1222 ; AUS : jamais chargé)
 let hdP = null;   // WENN-EINS P3 (planspiel:plan_konzept_1222 ; AUS : jamais chargé) : « Übernehmen » par la main commune, réglages sur place
 const hdLaden = () => (hdP || (hdP = import("./WennEinsHand1222.jsx")));
+let htP = null;   // WENN-EINS P6 (planspiel:plan_konzept_1222 ; AUS : jamais chargé) : 05:40 → 05:52 sur l'état présent
+const htLaden = () => (htP || (htP = import("./WennEinsHeute1222.jsx")));
 const moLaden = () => (moP || (moP = import("./WennEinsMontag1222.jsx")));
 
 /** Pose sur PL_APP l'accesseur NON énumérable `wennSim` (Object.keys inchangé), clé AN seulement. AUS : rien. */
@@ -88,7 +90,7 @@ export function wennSimAnlegen(app, { an = wennSimAn, einsAn = wennEinsAn, optAn
     if (neu) {
       knoten = document.createElement("div"); gilt = jetzt; const k = knoten;
       k.addEventListener("focusin", (e) => { fokus = e.target; }); k.addEventListener("focusout", () => { if (k.isConnected) fokus = null; });
-      einsLaden().then(async (M) => { const Z = optAn() ? await optLaden().then((O) => O.WennEinsOptionen, () => null) : null, U = moAn() ? await moLaden().then((O) => O.WennEinsMontag, () => null) : null, W = hdAn() ? await hdLaden().then((O) => ({ Angebot: O.Angebot, Blatt: O.Blatt, Regler: O.Regler }), () => null) : null; if (k !== knoten || wurzel) return; wurzel = M.montieren(k, { heute: app._heute || undefined, profil: app._profil || null, merk, markieren, projekte, ...(Z ? { Zusatz: Z } : {}), ...(U ? { Unten: U } : {}), ...(W ? { Hand: W } : {}), ...(hdAn() ? { mehr: true } : {}) }); }, () => { /* module tombé : rien */ });
+      einsLaden().then(async (M) => { const Z = optAn() ? await optLaden().then((O) => O.WennEinsOptionen, () => null) : null, U = moAn() ? await moLaden().then((O) => O.WennEinsMontag, () => null) : null, W = hdAn() ? await hdLaden().then((O) => ({ Angebot: O.Angebot, Blatt: O.Blatt, Regler: O.Regler }), () => null) : null, T = hdAn() ? await htLaden().then((O) => O.WennEinsHeute, () => null) : null; if (k !== knoten || wurzel) return; wurzel = M.montieren(k, { heute: app._heute || undefined, profil: app._profil || null, merk, markieren, projekte, ...(Z ? { Zusatz: Z } : {}), ...(U ? { Unten: U } : {}), ...(W ? { Hand: W } : {}), ...(T ? { Heute: T, ln: () => (app._q && app._q.leitstand ? app._q.leitstand.lnState : null) } : {}), ...(hdAn() ? { mehr: true } : {}) }); }, () => { /* module tombé : rien */ });
     }
     const war = fokus; el.appendChild(knoten);
     if (rolle) { if (!neu) rolle.scrollTop = gerollt; rolle.addEventListener("scroll", () => { if (rolle.isConnected) gerollt = rolle.scrollTop; }, { passive: true }); }

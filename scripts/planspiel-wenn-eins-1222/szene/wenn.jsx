@@ -5,7 +5,7 @@
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { css } from "/src/styles.js";
-import { setDemo } from "/src/lib/storage.js";
+import { setDemo, sSet } from "/src/lib/storage.js";
 import { schalterLeserSetzen } from "/src/lib/schalterKarte.js";
 import { _readFromFuerBank } from "/src/data/backendFlag.js";
 import { appTorSetzen } from "/src/modules/v2/kern/appTor.js";
@@ -28,6 +28,8 @@ const ZEILEN = () => [...standardZeilen(), ...["koordination", "plan", "fuhrpark
   let setzt = false; rechteAbonnieren(() => { if (setzt || rechteGeladen()) return; setzt = true; setTimeout(() => { setRechteZeilen(ZEILEN()); setzt = false; }, 0); }); }
 appStandMelden(WELT, { an: () => true }); appStandTeilMelden({ fuhrpark: WELT.fuhrpark, unterkuenfte: WELT.unterkuenfte }, { an: () => true });
 setDemo(true);
+await sSet("state:fahrgemeinschaft", { fahrten: [{ id: "fg1", datum: "2026-12-17", baustelle: "West", fahrerId: "p03", fahrerName: "Detlef SI-3", plaetze: 4, mitfahrer: [{ maId: "p13", name: "Carla SA-3" }] }] });   // P6 : une Fahrt inventée
+await sSet("state:ln", { "KW51-2026|3|3": { st: "angefordert" } });   // P6 : un LN inventé
 const karte = { ...IST.cles };
 if (q.get("alle") === "1") { for (const k of ALLE) karte[k] = "an"; for (const k of Object.values(INNEN_SCHALTER)) karte[k] = "an"; }
 for (const k of (q.get("an") || "").split(",").map((x) => x.trim()).filter(Boolean)) karte[k] = "an";

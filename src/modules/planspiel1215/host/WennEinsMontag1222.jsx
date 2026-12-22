@@ -18,7 +18,7 @@ const CSS = `
 .we.we .wm-nicht dt{font-weight:700;overflow-wrap:anywhere}.we.we .wm-nicht dd{margin:0;color:var(--tx-body,inherit)}
 `;
 
-function Montag({ rechnen, markieren }) {
+function Montag({ rechnen, markieren, leise }) {
   const [x, setX] = useState(null), [i, setI] = useState(-1), [laeuft, setLaeuft] = useState(false);
   const s = x && x.schritte && i >= 0 ? x.schritte[i] : null;
   useEffect(() => { if (x) markieren(s ? s.marken : null); }, [s]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -29,7 +29,7 @@ function Montag({ rechnen, markieren }) {
       <small>Übungswelt · Personen und Baustellen erfunden</small>
       {!s ? <><b>Ein Montagmorgen, 05:40 bis 05:52</b><p>Jemand meldet sich ab, zwölf Minuten später steht der Ersatz. Jeder Stand wird wirklich gerechnet.</p>
         {x && x.fehler ? <p role="status">Die Übung konnte nicht gerechnet werden.</p> : null}
-        <button type="button" className="we-haupt" data-wm-start="" disabled={laeuft} onClick={start}>{laeuft ? "Wird gerechnet …" : "Vorführen"}</button></>
+        <button type="button" className={leise ? "we-leise" : "we-haupt"} data-wm-start="" disabled={laeuft} onClick={start}>{laeuft ? "Wird gerechnet …" : "Vorführen"}</button></>
         : <><div role="status"><div className="wm-uhr">{s.uhr}</div><b>{s.titel}</b><p>{s.text}</p>{s.zeilen.map((z) => <p key={z} className="we-grund">{z}</p>)}</div>
           <div className="we-reihe"><button type="button" className="we-k" disabled={i === 0} onClick={() => setI(i - 1)}>Zurück</button><button type="button" className="we-k" data-wm-weiter="" onClick={() => setI(i === x.schritte.length - 1 ? -1 : i + 1)}>{i === x.schritte.length - 1 ? "Fertig" : "Weiter"}</button></div></>}
     </div>
@@ -37,12 +37,12 @@ function Montag({ rechnen, markieren }) {
 }
 
 /** `vorfuehren` : faux dès qu'un événement réel est choisi (jamais l'exercice à côté d'un vrai résultat). */
-export function WennEinsMontag({ vorfuehren = true, rechnen, markieren = () => {} }) {
+export function WennEinsMontag({ vorfuehren = true, rechnen, markieren = () => {}, ohne = [], leise = false }) {
   return (
     <>
       <style>{CSS}</style>
-      {vorfuehren ? <Montag rechnen={rechnen} markieren={markieren} /> : null}
-      <details className="wm-nicht" data-wm-nicht=""><summary>Was hier nicht gerechnet wird</summary><dl>{NICHT_GERECHNET.map(([a, t]) => <div key={a}><dt>{a}</dt><dd>{t}</dd></div>)}</dl></details>
+      {vorfuehren ? <Montag rechnen={rechnen} markieren={markieren} leise={leise} /> : null}
+      <details className="wm-nicht" data-wm-nicht=""><summary>Was hier nicht gerechnet wird</summary><dl>{NICHT_GERECHNET.filter(([a]) => !ohne.includes(a)).map(([a, t]) => <div key={a}><dt>{a}</dt><dd>{t}</dd></div>)}</dl></details>
     </>
   );
 }

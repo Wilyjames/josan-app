@@ -35,6 +35,14 @@ async function lauf(breite, id, an) {
   if (id === "aus") { await page.waitForSelector("[data-planspiel-wenn-sim]", { timeout: 60000 }); await page.waitForTimeout(800); await bild("1-liste"); }
   else {
     await page.waitForSelector("[data-we-frage]", { timeout: 60000 }); await page.waitForTimeout(800); await bild("1-fragen");
+    if (KEY.includes("plan_konzept")) {   // P6 : 05:40 → 05:52 sur l'état présent
+      const da = async () => { await page.locator("[data-wt]").scrollIntoViewIfNeeded(); await page.waitForTimeout(500); };
+      await page.waitForSelector("[data-wt-start]", { timeout: 60000 }); await da(); await bild("16-heute-0"); await page.click("[data-wt-start]"); await page.waitForSelector("[data-wt-weiter]", { timeout: 60000 });
+      for (let i = 1; i <= 7; i += 1) { await da(); await bild(`16-heute-${i}`); const w = page.locator("[data-wt-weiter]"); if (!(await w.count())) break; await w.click(); }
+      if (ARG.nur === "heute") { await page.click("[data-wt-uebernehmen]"); await page.waitForSelector("[data-we-ergebnis]", { timeout: 120000 }); await page.waitForTimeout(2500); await page.locator("[data-we-ergebnis]").scrollIntoViewIfNeeded(); await bild("17-weiter");
+        TEXT[`${id}-${breite}`] = { fehler, breiter: await page.evaluate(() => [...document.querySelectorAll(".pl-frage *")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === "visible" && e.clientWidth > 0).length) }; await ctx.close(); return; }
+      while (await page.locator(".wt-fuss .we-k").count()) await page.locator(".wt-fuss .we-k").first().click();
+    }
     if (KEY.includes("wenn_eins_montag")) {   // P4 : le lundi, avant tout événement réel ; puis la liste de ce qui n'est pas calculé
       await page.waitForSelector("[data-wm-start]", { timeout: 60000 });
       const zu = () => page.evaluate(() => document.querySelector("[data-wm]").scrollIntoView({ block: "start" }));

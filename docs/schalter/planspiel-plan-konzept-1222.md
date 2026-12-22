@@ -139,4 +139,8 @@ Namen stehen nur in der Aufgabe der Einsatzleitung. Ein Tausch ohne eingetragene
 Darunter stehen die Regler des betroffenen Ortes (höchstens zwei Orte). AUS : `WennEinsHand1222.jsx` wird nie geladen, « Wenn? » bleibt wie vorher.
 Code : `host/wennEinsHand1222.js`, `host/WennEinsHand1222.jsx`, Anschluss in `host/wennSimulation1221.js`.
 Dazu (Empfang R02, R45) : im neuen Auftrag Baustelle und mehrere Tage ; « Fehlt jemand im Team » : ganzes Team fällt aus oder die anderen arbeiten weiter.
+Dazu (P6) : « 05:40 bis 05:52 » mit dem gelesenen Plan. Man wählt eine Schicht und eine Person ; SIM-KERN rechnet, gezeigt werden Schicht, Leistungsnachweis, Fahrt und Bett,
+die Wege, der Plan danach. Gelesen werden zusätzlich nur `state:ln` (falls die Stadt es noch nicht hat) und die beiden Fahrgemeinschafts-Listen, erst beim Klick auf « Durchspielen ».
+« Damit weiterrechnen » setzt den Ausfall dieses einen Tages als Ereignis ; Vergleich und Übernehmen laufen wie sonst. Alle Stunden in « Wenn? » zählen dann ohne Pause.
+Code : `host/wennEinsHeute1222.js`, `host/WennEinsHeute1222.jsx`.
 
