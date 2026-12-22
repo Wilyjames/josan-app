@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — P4 PRÊT @48ba0b1b6b3 (CONTROLE-OK, message envoyé) ; P5 @5f911b36a20 / P6 @207bd4e4836 : voisins en cours (chain56) ; P7 app MA : code + banc 9/9 + sonde AN faits, à committer — 22.12.2026 06:09Z (UTC vrai)
+en cours — P4 PRÊT @48ba0b1b6b3, P5 PRÊT @5f911b36a20 (CONTROLE-OK, messages envoyés) ; P6 @207bd4e4836 : voisins en cours ; P7 @db58f4d4fda poussée (2 commits ; Stunden « Bestätigte Bürotage » ajouté ; captures AN/AUS 8 écrans × 390/1280 : $S/p7-an, $S/p7-aus, 0 erreur, mêmes mesures), voisins à suivre ($S/chain7.sh, 525 fichiers) — 22.12.2026 06:19Z (UTC vrai)
 
 ## 1b. MISSION 2 (COORD2, 22.12 05:19Z, texte complet)
 « bravo, P3 entre dans h90 (h89 a déjà P2) et j'allume les 3 clés. Suite de ta mission, sur base h88 dbfa2a166c :
@@ -41,12 +41,12 @@ p6 (emoji), p7… (app MA).
 - P5 c2/css-ressourcen-p5-1222 @5f911b36a20 (css:v2_titel_normal_1222, 65 titres) et P6 c2/css-ressourcen-p6-1222 @207bd4e4836
   (css:v2_reiter_ohne_emoji_1222, 27 onglets) : poussées, captures faites ($S/t5, $S/t6, $S/t0) ; voisins en arrière-plan
   ($S/chain56.sh → $S/v-p5-*.json, $S/v-p6-*.json).
-- P7 (worktree $S/wt-p7, base h88, NON commité) : clé css:v2_ma_karten_1222, src/lib/maKarten1222.jsx (titres de carte .mx-sec-h
+- P7 (worktree $S/wt-p7, base h88, poussée @db58f4d4fda) : clé css:v2_ma_karten_1222, src/lib/maKarten1222.jsx (titres de carte .mx-sec-h
   alignés sur le contenu, Team « Abteilungen » au bord de carte, salut sans césure auto), montage dans App.jsx div.maapp ;
   banc 9/9 ; sonde AN 8 écrans MA 390 : 0 erreur, 0 défilement horizontal.
 
 ## 5. PROCHAINES ÉTAPES
-1. Commit + push P7 ; voisins P7. 2. P5/P6 : lire voisins → lot_fini → PRÊT → message. 3. P7 : lot_fini → PRÊT → message.
+1. P6 : lire voisins ($S/v-p6-*.json) → lot_fini → PRÊT → message. 2. P7 : voisins ($S/v-p7-*.json) → lot_fini → PRÊT → message.
 
 ## 6. RESTE (signalé, hors CSS, non fait)
 - Titres en MAJUSCULES écrits dans le texte des modules (« ANFRAGEN — FREIGABE », « MATERIAL-POSTFACH », « GEMELDETE PROBLEME »…).
