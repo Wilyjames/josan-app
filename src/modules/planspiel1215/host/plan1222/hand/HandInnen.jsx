@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Knopf, Gesten } from "../design/Bauteile.jsx";
 import HandGesten from "./HandGesten.jsx";
-import { tagebuchNeu } from "./tagebuchNeu.js";
 import { innenObjekte } from "./ausInnen.js";
 import { handFuer } from "./gesten.js";
 import { handAn, handFenster } from "./fenster.js";
@@ -15,7 +14,7 @@ export default function HandInnen({ F, kw = "", an = handAn, fenster = handFenst
   const orte = useMemo(() => (f ? innenObjekte(F, { kw, fenster: f }).filter((o) => handFuer(o.objekt).length) : []), [F, kw, f, n]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { handStilSetzen(); }, []);
   if (!orte.length) return null;
-  const fertig = () => { tagebuchNeu(); setN((x) => x + 1); };
+  const fertig = () => { setN((x) => x + 1); };
   const einer = orte.length === 1 && !orte[0].name, o = einer ? orte[0] : orte.find((x) => x.schluessel === wahl) || null;
   return (
     <div className="hd-innen" data-hand-innen={F.id}>

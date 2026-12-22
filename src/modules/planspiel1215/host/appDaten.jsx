@@ -13,7 +13,7 @@ import { projekteDerWoche, ketteAus } from "./quellenLeser.js";
 import { baustellenQuellen, baustellenNamenLesen, lesezeit } from "./baustellenQuelle.js"; import { lesenBaustellen } from "../lesen/baustellen.js";   // BAUSTELLEN 1218 (AUS : rien)
 import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert, sollZusatz, sollGestenAn, sollGestenWert } from "./gestenBruecke.js";
 import { autopilotNetzAn, autopilotZusatz, netzZusatz, a3Wert } from "./gestenBruecke.js";
-import { tor, torDirekt, quellenHaltenAnlegen, stammHalten } from "./plan1222/quellen/anlegen.js";
+import { tor, torDirekt, quellenHaltenAnlegen, stammHalten } from "./plan1222/quellen/anlegen.js"; import { stadtNeuAnlegen } from "./plan1222/hand/stadtNeu.js";
 import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn, ohneFakezahlenAn } from "./schalter.js"; import { namenNachRecht } from "./namenRecht.js"; import { schalterAn as namenSchalterAn } from "../../../lib/schalterKarte.js";   /* A39 (AUS : la liste d'avant) */ import { pulsRelesenBauen } from "./pulsLesen.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js"; import { ficheSaeubernPlanen } from "./saeubernSpaet1219.js";
 import { spiegelAn, spiegelAus, brueckenAus, spiegelZeilen } from "./spiegel.js";
 import { zustandStand } from "../../zwillingZustand/zustand.js";
@@ -110,7 +110,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
     };
     app._relesen = setTimeout(tick, 60000);
   }
-  const nachher = () => appDatenLaden(app, profil, (laden && laden.voll) || laden).then(neuMalen);   // JUMEAU LIVE 1218 · E2 : après une relecture ciblée, « Ja » relit toujours TOUT (AUS : laden.voll n'existe pas)
+  const nachher = () => appDatenLaden(app, profil, (laden && laden.voll) || laden).then(neuMalen); stadtNeuAnlegen(app, nachher);   // JUMEAU LIVE 1218 · E2 : après une relecture ciblée, « Ja » relit toujours TOUT (AUS : laden.voll n'existe pas)
   if (jumeauLiveAn()) {   // JUMEAU LIVE 1218 · E2 (planspiel:jumeau_live_1218) : la relecture ciblée que le pouls demande ; AUS : rien
     const voll = (laden && laden.voll) || laden;
     app.pulsRelesen = pulsRelesenBauen({ app, leser: LESER, voll: nachher, teil: (qq) => appDatenLaden(app, profil, Object.assign(async () => qq, { voll })).then(neuMalen), fil: seitBlickAn() && rechtOderListe1219("verlauf.alle_lesen", profil, PLANSPIEL_PROFILE) });
