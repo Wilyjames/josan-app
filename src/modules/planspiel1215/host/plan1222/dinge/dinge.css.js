@@ -36,6 +36,7 @@ export const DINGE_CSS = `
 .pdg .pdg-zelle:empty{background:linear-gradient(var(--psd-linie),var(--psd-linie)) center/.75rem 1px no-repeat}
 .pdg .pdg-kachel{appearance:none;position:relative;display:grid;justify-items:center;align-content:center;gap:.125rem;min-width:0;min-height:var(--psd-ziel);padding:var(--psd-a1);border:1px solid var(--psd-z,var(--psd-rand));border-radius:var(--psd-r-klein);background:var(--psd-zfl,var(--psd-hoch));color:var(--psd-tinte);font:600 var(--psd-t-neben)/1.2 var(--jf);font-variant-numeric:tabular-nums;cursor:pointer;transition:opacity var(--psd-schnell) var(--psd-kurve)}
 .pdg .pdg-kachel>b{display:flex;align-items:center;gap:.25rem}
+.pdg .pdg-kachel>b[data-uhr]{flex-wrap:wrap;justify-content:center;gap:0 .25rem;font-size:var(--psd-t-klein);font-variant-numeric:tabular-nums}
 .pdg .pdg-kachel .pdg-bis,.pdg .pdg-kachel .pdg-lang{display:none}
 .pdg .pdg-kachel[data-licht="nein"],.pdg .pdg-zeile[data-licht="nein"]>.pdg-name{opacity:.34}
 .pdg .pdg-kachel[data-licht="ja"]{outline:.125rem solid var(--psd-wahl);outline-offset:1px}

@@ -7,10 +7,11 @@
 //  Kachel = { id, ids[], art, zustand, zahl, zaehler, stunden, text, konflikt, licht (true | false | null) }
 // ============================================================
 import { ART, ZUSTAND, liste, cmp, did, minuten, std, tagPlus, tagText, wochentag, datum, schlechtester, anzahl, txt } from "./_form.js";
-import { dingeDerArt, nachbarnVon, zaehlen } from "./graph.js";
+import { dingeDerArt, nachbarnVon, zaehlen, einsatzZahl } from "./graph.js";
 
 export const MAX_ZEILEN = 12, MAX_KACHELN = 4;
 const OHNE = "projekt:";   // les Schichten sans projet : une ligne à elles, jamais perdues
+const std0 = (l) => einsatzZahl(l.map((s) => s.roh)).stunden;
 const rang = (z) => ZUSTAND[z].rang;
 const schwere = (d) => d.reduce((n, x) => n + (x.zustand === "rot" ? 1e6 : x.zustand === "offen" ? 1e3 : 1), 0);
 
@@ -35,7 +36,7 @@ export function kartenModell(graph, { zoom = "unternehmen", projekt = null, baus
   const hell = (ids) => (licht ? ids.some((x) => licht.has(x)) : null);
   const kachel = (l) => ({
     id: l.length === 1 ? l[0].id : null, ids: l.map((s) => s.id), art: "schicht", zustand: schlechtester(l.map((s) => s.zustand)), zahl: l.length, zaehler: zaehlen(l),
-    stunden: l.reduce((n, s) => n + minuten(s.stunden), 0) / 60, konflikt: l.some((s) => imKonflikt.has(s.id)), licht: hell(l.map((s) => s.id)),
+    stunden: std0(l), konflikt: l.some((s) => imKonflikt.has(s.id)), licht: hell(l.map((s) => s.id)),
     zeit: l.length === 1 ? l[0].roh.zeit || null : null,
     text: l.length === 1 ? `${l[0].name}: ${ZUSTAND[l[0].zustand].wort}` : `${anzahl(l.length, "Schicht", "Schichten")}: ${["rot", "offen", "unbekannt", "ok"].map((z) => [z, l.filter((s) => s.zustand === z).length]).filter(([, n]) => n).map(([z, n]) => `${n} ${ZUSTAND[z].wort}`).join(", ")}`,
   });
@@ -49,17 +50,17 @@ export function kartenModell(graph, { zoom = "unternehmen", projekt = null, baus
       const passt = h.length <= maxKacheln, einzeln = passt ? h : h.slice(0, maxKacheln - 1), rest = passt ? [] : h.slice(maxKacheln - 1);
       return { iso: t.iso, kacheln: [...einzeln.map((s) => kachel([s])), ...(rest.length ? [kachel(rest)] : [])], mehr: rest.length };
     });
-    return { id, name: d ? d.name : "Ohne Projekt", art: d ? d.art : "projekt", zustand: schlechtester(l.map((s) => s.zustand)), zaehler: zaehlen(l), schichten: l.length, stunden: l.reduce((n, s) => n + minuten(s.stunden), 0) / 60, zellen, licht: licht ? licht.has(id) || hell(l.map((s) => s.id)) : null };
+    return { id, name: d ? d.name : "Ohne Projekt", art: d ? d.art : "projekt", zustand: schlechtester(l.map((s) => s.zustand)), zaehler: zaehlen(l), schichten: l.length, stunden: std0(l), einsaetze: einsatzZahl(l.map((s) => s.roh)).einsaetze, zellen, licht: licht ? licht.has(id) || hell(l.map((s) => s.id)) : null };
   }).sort((a, b) => ernst.get(b.id) - ernst.get(a.id) || b.stunden - a.stunden || cmp(a.name, b.name));
   // une ligne allumée n'est jamais cachée par la limite
   const oben = zeilen.slice(0, maxZeilen), unten = zeilen.slice(maxZeilen), gerettet = licht ? unten.filter((z) => z.licht).slice(0, 4) : [];
   const versteckt = unten.filter((z) => !gerettet.includes(z));
-  const min = sch.reduce((n, s) => n + minuten(s.stunden), 0);
+  const z = einsatzZahl(sch.map((s) => s.roh));
   return {
     zoom: amProjekt ? "projekt" : "unternehmen", titel: baustellen ? baustellen[0] || "Baustelle" : amProjekt ? (graph.dinge.get(projekt) ? graph.dinge.get(projekt).name : "Ohne Projekt") : "Alle Projekte",
     tage, zeilen: [...oben, ...gerettet],
     weitere: versteckt.length ? { zeilen: versteckt.length, schichten: versteckt.reduce((n, z) => n + z.schichten, 0), stunden: versteckt.reduce((n, z) => n + minuten(z.stunden), 0) / 60, liste: versteckt.map((z) => ({ id: z.id, name: z.name, zustand: z.zustand, schichten: z.schichten })) } : null,
-    summe: { schichten: sch.length, stunden: min / 60, zaehler: zaehlen(sch), text: sch.length ? `${anzahl(sch.length, "Schicht", "Schichten")} · ${std(min / 60)}` : "Keine Schicht in dieser Woche" },
+    summe: { schichten: sch.length, stunden: z.stunden, einsaetze: z.einsaetze, ausfall: z.ausfall, zaehler: zaehlen(sch), text: sch.length ? `${anzahl(sch.length, "Schicht", "Schichten")} mit ${anzahl(z.einsaetze, "Einsatz", "Einsätzen")} · ${std(z.stunden)}${z.ausfall ? ` · dazu ${anzahl(z.ausfall, "Einsatz fällt aus", "Einsätze fallen aus")} (${std(z.ausfallStunden)})` : ""}` : "Keine Schicht in dieser Woche" },
     ausserhalb: dingeDerArt(graph, "schicht").length - dingeDerArt(graph, "schicht").filter((s) => inWoche.has(s.roh.datum)).length,
   };
 }

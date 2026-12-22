@@ -7,6 +7,7 @@ import { dingeMerken } from "../halten.js";
 import { bauTafel, namenAmHaus, lichtInDerStadt, konflikteInDerStadt, dingeAmOrt } from "../stadtModell.js";
 import { StadtWoche, StadtBaustelle, StadtOrt } from "../StadtAnsicht.jsx";
 import { dingeInDieStadt } from "../stadt.jsx";
+import { einWort } from "../stadtModell.js";
 import { schichtZoom } from "../schicht.js";
 import { handPosten, handObjekt, ersatzAktion } from "../handObjekt.js";
 import { handFuer } from "../../hand/gesten.js";
@@ -44,7 +45,7 @@ describe("les panneaux", () => {
   const zeigen = (Vue, id, zustand = {}) => { const app = {}; dingeMerken(app, G()); return renderToStaticMarkup(<Vue id={id} stadt={{ app, profil: "chefin", zustand: { zoom: { stufe: "unternehmen", id: null }, wahl: null, sicht: "netz", ...zustand }, tafel: () => T, montag: () => null, stand: () => null, licht() {}, oeffnen() {}, woche() {} }} />).replace(/<[^>]+>/g, " ").replace(/\s+/g, " "); };
   it("la semaine, la Baustelle, la gare", () => {
     expect(zeigen(StadtWoche)).toContain("Die Dinge der Woche"); expect(zeigen(StadtWoche, null, { wahl: "schicht:s2" })).toContain("Auswahl aufheben"); expect(zeigen(StadtWoche, null, { sicht: "abhaengigkeiten" })).toContain("Doppelt verlangt");
-    const b = zeigen(StadtBaustelle, "bau.2"); expect(b).toContain("2 Schichten · 22,5 Std."); expect(b).toContain("Musterprojekt Süd"); expect(b).not.toContain("Musterbaustelle 1"); expect(zeigen(StadtBaustelle, "bau.99")).toContain("keine Schicht auf dieser Baustelle");
+    const b = zeigen(StadtBaustelle, "bau.2"); expect(b).toContain("2 Schichten mit 3 Einsätzen · 22,5 Std."); expect(b).toContain("Musterprojekt Süd"); expect(b).not.toContain("Musterbaustelle 1"); expect(zeigen(StadtBaustelle, "bau.99")).toContain("keine Schicht auf dieser Baustelle");
     expect(zeigen(StadtOrt, "g3")).toContain("1 Schicht mit 7,5 Std."); expect(zeigen(StadtOrt, "g1")).toContain("hier wartet keine Schicht");
   });
 });
@@ -62,6 +63,10 @@ describe("le branchement", () => {
     for (const id of ["prof.lohn", "zw.tuerme", "bed.gleis"]) expect(A.blatt(id).inhalt).toBe("<p>gestern</p>");
     expect(A.blatt("bau.1", "passiert").inhalt).toBe("<p>gestern</p>"); expect(A.blatt("leer")).toBe(null);
     expect(A.frage("baustellen")[2]).toMatch(/data-p22-dinge="woche".*<p>Liste<\/p>$/); expect(A.frage("wenn")[2]).toBe("<p>Liste</p>"); expect(A.frage("platz")).toBe(null);
+  });
+  it("un mot par chose : la liste d'hier compte des personnes, elle dit « Einsätze » ; les balises et les nombres ne changent pas", () => {
+    expect(einWort('<p title="3 Schichten">6 Baustellen mit Schichten · 58 Schichten · 435 Std. · 1 Schicht nicht bestätigt</p><b>11 Schichten</b><dt>Schichten (geplant)</dt>')).toBe('<p title="3 Schichten">6 Baustellen mit Schichten · 58 Einsätze · 435 Std. · 1 Einsatz nicht bestätigt</p><b>11 Einsätze</b><dt>Einsätze (geplant)</dt>');
+    expect(einWort(null)).toBe("");
   });
   it("une lecture pendant qu'une fiche est ouverte ne la ferme plus : la fiche est relue au même onglet, la question quand la fiche se ferme", () => {
     const los = []; vi.stubGlobal("queueMicrotask", (f) => los.push(f)); const st = { frage: "baustellen", karte: "bau.1", zeile: null }, frage = vi.fn(), oeffne = vi.fn(); let reiter = "passiert", zu;

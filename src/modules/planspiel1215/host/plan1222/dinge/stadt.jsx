@@ -14,7 +14,7 @@ import { StadtWoche, StadtBaustelle, StadtOrt } from "./StadtAnsicht.jsx";
 import { stundeAnlegen } from "../stunde/anschluss.js";
 import { designSetzen } from "../design/index.js";
 import { dingeStilSetzen } from "./dinge.css.js";
-import { bauTafel, lichtInDerStadt, konflikteInDerStadt, namenAmHaus } from "./stadtModell.js";
+import { bauTafel, lichtInDerStadt, konflikteInDerStadt, namenAmHaus, einWort } from "./stadtModell.js";
 import { lichtMaler } from "./stadtLicht.js";
 import { dingeLaden } from "./laden.js";
 import { dingeMerken } from "./halten.js";
@@ -102,11 +102,11 @@ export function dingeInDieStadt(app, { fenster = typeof window !== "undefined" ?
     const art = /^bau\./.test(id) ? "baustelle" : /^(g[1-7]|bed\.\w+|prof\.\w+)$/.test(id) && id !== "prof.lohn" && id !== "bed.gleis" ? "ort" : null;
     if (!art) return b;
     if (art === "baustelle") zustand.wahl = null;
-    bald(); return anhaengen(b, platz(art, id));
+    bald(); return anhaengen(art === "baustelle" ? { ...b, inhalt: einWort(b.inhalt) } : b, platz(art, id));
   };
   PL.app.frage = (f) => {
     const r = frage0(f); if (f !== "baustellen" || !Array.isArray(r)) return r;
-    bald(); return [r[0], r[1], platz("woche") + (r[2] || "")];
+    bald(); return [r[0], r[1], platz("woche") + einWort(r[2])];
   };
   PL.p22Dinge = { app: (a) => { APP = a; }, zustand, licht, graph: () => graph };
   return true;

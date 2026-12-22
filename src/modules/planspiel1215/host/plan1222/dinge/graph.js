@@ -35,6 +35,15 @@ export const schichtMinuten = (s) => (liste(s.einsaetze).length ? s.einsaetze.re
 export const schichtZeit = (s) => `${tagText(s.datum)}${s.zeit ? `, ${s.zeit}` : ""}`;
 export const personName = (graph, id) => { const d = graph.dinge.get(did("person", id)); return d ? d.name : EINE_PERSON; };
 
+/** Ses heures qui comptent : sans les Einsätze qui tombent (maillon 2 « nein »), comme la liste et le Leitstand. */
+const faelltAus = (e) => !!e.stufen && e.stufen[2] === "nein";
+export function einsatzZahl(schichten) {
+  const alle = schichten.flatMap((s) => liste(s.einsaetze)), da = alle.filter((e) => !faelltAus(e)), summe = (l) => l.reduce((n, e) => n + minuten(e.stunden), 0) / 60;
+  return { einsaetze: da.length, stunden: summe(da), ausfall: alle.length - da.length, ausfallStunden: summe(alle.filter(faelltAus)) };
+}
+/** Elle a eu lieu : ses conditions ne peuvent plus l'arrêter ; restent la preuve et ce qui a manqué. */
+export const istGelaufen = (s) => { const da = liste(s.einsaetze).filter((e) => !faelltAus(e)); return da.length > 0 && da.every((e) => e.stufen && e.stufen[4] === "ja"); };
+
 /** L'état d'une Schicht et ses motifs, un par un : couverture, confirmation, conditions, double emploi. */
 function schichtGruende(s) {
   const g = [];
@@ -45,7 +54,7 @@ function schichtGruende(s) {
   if (n2) g.push({ code: "ausfall", zustand: "rot", glied: 2, profil: PROFIL_GLIED[2], text: `${anzahl(n2, "Einsatz fällt aus", "Einsätze fallen aus")}` });
   if (n3) g.push({ code: "unbestaetigt", zustand: "offen", glied: 3, profil: PROFIL_GLIED[3], text: `Nicht bestätigt: ${anzahl(n3, "Einsatz", "Einsätze")}` });
   if (n4) g.push({ code: "nicht_durchgefuehrt", zustand: "rot", glied: 4, profil: PROFIL_GLIED[4], text: `Nicht durchgeführt: ${anzahl(n4, "Einsatz", "Einsätze")}` });
-  for (const b of BEDINGUNGEN) {
+  if (!istGelaufen(s)) for (const b of BEDINGUNGEN) {
     const x = s.bedingungen && s.bedingungen[b.key];
     if (x && (x.zustand === "rot" || x.zustand === "offen")) g.push({ code: "bedingung", zustand: x.zustand, bedingung: b.key, profil: b.profil, text: `${NAME_BED[b.key]}: ${txt(x.text) || ZUSTAND[x.zustand].wort}` });
   }
@@ -102,7 +111,7 @@ export function graphBauen(welt) {
     if (!k.konflikt) continue;
     const bed = ART[k.art].bedingungen[0], profil = k.art === "person" ? PROFIL_GLIED[2] : PROFIL_BED[bed];
     const r = dinge.get(k.ding); r.gruende.push({ code: "geteilt", zustand: "rot", profil, text: k.text });
-    for (const id of k.schichten) dinge.get(id).gruende.push({ code: "geteilt", zustand: "rot", profil, ding: k.ding, ...(k.art === "person" ? { glied: 2 } : { bedingung: bed }), text: `${r.name}: ${k.kurz}` });
+    for (const id of k.schichten) if (!istGelaufen(dinge.get(id).roh)) dinge.get(id).gruende.push({ code: "geteilt", zustand: "rot", profil, ding: k.ding, ...(k.art === "person" ? { glied: 2 } : { bedingung: bed }), text: `${r.name}: ${k.kurz}` });
   }
   for (const d of dinge.values()) if (d.gruende.length) d.zustand = schlechtester([d.zustand, ...d.gruende.map((x) => x.zustand)]);
   // une Schicht dont une condition n'est pas lue n'est pas « in Ordnung » : elle le dit

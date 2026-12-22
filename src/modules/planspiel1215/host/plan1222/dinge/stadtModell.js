@@ -84,3 +84,7 @@ export function dingeAmOrt(graph, ort) {
   }
   return [...out.values()].sort((u, v) => ZUSTAND[v.zustand].rang - ZUSTAND[u.zustand].rang || (v.stunden || 0) - (u.stunden || 0) || (u.id < v.id ? -1 : 1));
 }
+
+/** Un mot par chose : la liste d'hier appelle « Schicht » l'heure d'UNE personne ; ici une Schicht est une équipe un jour, et cette ligne-là un
+ *  « Einsatz ». Seuls les nombres écrits devant le mot changent de nom, dans le texte, jamais dans une balise. */
+export const einWort = (html) => String(html || "").replace(/(^|>)([^<]*)/g, (_, a, t) => a + t.replace(/(\d) Schichten\b/g, "$1 Einsätze").replace(/(^|\D)1 Schicht\b/g, "$11 Einsatz").replace(/^Schichten \(geplant\)/, "Einsätze (geplant)").replace(/^alle Schichten bestätigt/, "alle Einsätze bestätigt"));
