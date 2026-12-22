@@ -12,7 +12,7 @@
 //  Pur : aucun réseau, aucune base, aucune paie.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { besteZuteilung } from "../../v2/resilienz/ersatz.js";
+import { besteZuteilung } from "../../v2/resilienz/ersatz.js"; import { werMitVorbehalt } from "../../v2/resilienz/ersatzEcht.js";   // ERSATZ-ECHT : les réserves (« Verfügbarkeit nicht erfasst ») ; sans elles, le nom seul
 import { mitJahr, funktionText, nichtGelesen, personenDerWoche, doppelt } from "../../v2/ansicht/szenarienEcht/modell.js";
 import { berlinTeile } from "../../v2/kern/zeit.js";
 
@@ -90,9 +90,10 @@ export function baustelleWeg(w, name, { rechnen = besteZuteilung } = {}) {
   const neu = liste(nachher.gedeckt).filter((id) => offenSet.has(id));
   const zeilen = neu.map((id) => {
     const b = erster.get(id) || {};
-    const wer = [...new Set(liste(nachher.zuteilungen).filter((z) => z.engagementId === id).map((z) => nameVon(z.ressourceId)))];
+    const hierZ = liste(nachher.zuteilungen).filter((z) => z.engagementId === id);
+    const wer = [...new Set(werMitVorbehalt(hierZ, nameVon))], offenNoch = hierZ.some((z) => liste(z.vorbehalt).length);
     return { wo: txt(b.baustelle) || OHNE_NAME, wann: mitJahr(b.segment), tag: tagWort(b.segment), von: b.segment ? b.segment.von : 0,
-      zustand: "bereit", zustandText: "wird deckbar", wer: wer.join(", ") || "ohne neue Person", posten: postenText(b) };
+      zustand: offenNoch ? "zu_bestaetigen" : "bereit", zustandText: offenNoch ? "wird deckbar, noch zu bestätigen" : "wird deckbar", wer: wer.join(", ") || "ohne neue Person", posten: postenText(b) };
   }).sort((a, b) => a.von - b.von).map(({ von, ...x }) => x);
   const nachherGedeckt = new Set(liste(nachher.gedeckt));
   const nochOffen = offen.filter((id) => !nachherGedeckt.has(id)).map((id) => { const b = erster.get(id) || {}; return { wo: txt(b.baustelle) || OHNE_NAME, wann: mitJahr(b.segment) }; });

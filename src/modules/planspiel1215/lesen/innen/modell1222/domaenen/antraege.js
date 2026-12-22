@@ -2,6 +2,7 @@
 // Placement : le chemin d'une demande, de la question à l'inscription au plan. Un Tausch montre ses quatre conditions une à une ;
 // une absence reste « Abwesenheit » (jamais son motif) ; une demande de paie n'existe pas ici (ni montrée, ni comptée).
 import { txt, liste, istObj, isoTag, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen, schichtenVon, stundenSumme, stundenZwischen } from "./_w3.js";
+import { belegObjekte } from "./_belege.js";
 
 const PAIE = /vorschuss|gehalt|lohn|abschlag|abzug|zahlung|auszahl|verdienst|pr[äa]mie|zulage|spesen/i;
 const ABWESEND = /abwesen|krank|urlaub|\bau\b|arbeitsunf/i;
@@ -66,13 +67,13 @@ function antragObjekt(k, a) {
   const bed = tausch ? tauschBedingungen(a) : [];
   const gesperrt = bed.some((b) => b.zustand === "blockiert");
   const baustelle = txt(p.baustelle) || txt(ref.baustelle);
-  const offeneBed = bed.filter((b) => b.zustand === "offen").map((b) => b.name);
+  const offeneBed = bed.filter((b) => b.zustand === "blockiert" || b.zustand === "offen").map((b) => b.name);
   return objekt({
     id: `antrag:${txt(a.id)}`, art: "antrag", name: [typWort(a.typ), wer].filter(Boolean).join(" – "), stufe,
     zustand: fertig ? "ok" : vorbei || gesperrt ? "blockiert" : "offen",
     grund: fertig ? STATUS_WORT[st]
       : vorbei ? `Die Schicht vom ${deDatum(tag)} ist vorbei, der Antrag ist noch offen`
-        : gesperrt ? bed.filter((b) => b.zustand === "blockiert").map((b) => (b.id === "zusage" ? b.name : `Nicht erfüllt: ${b.name}`))
+        : gesperrt ? bed.filter((b) => b.zustand === "blockiert").map((b) => (b.id === "zusage" ? b.name : `${b.name}: nicht erfüllt`))
           : st === "genehmigt" ? "Genehmigt, aber der Plan zeigt noch die alte Einteilung"
             : [STATUS_WORT[st], seit != null && seit > 0 ? `wartet seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}` : seit === 0 ? "heute gestellt" : null],
     verantwortlich: fertig ? null : st === "kollege" ? kollege || "Der Kollege" : st === "rueckfrage" ? wer || "Antragsteller" : "Einsatzleitung",
@@ -83,7 +84,7 @@ function antragObjekt(k, a) {
     fuenf: {
       geplant: tausch ? [tag && `Schicht am ${deDatum(tag)}`, baustelle, wer && kollege && `${wer} gibt ab, ${kollege} übernimmt`] : [typWort(a.typ), wer],
       getan: [deDatum(a.createdAt) && `Gestellt am ${deDatum(a.createdAt)}`, st !== "beantragt" && st !== "eingereicht" && STATUS_WORT[st]],
-      beweise: tausch ? bed.filter((b) => b.zustand === "ok").map((b) => b.name) : null,
+      beweise: [...(tausch ? bed.filter((b) => b.zustand === "ok").map((b) => b.name) : []), a.anhang === true && "Dokument angehängt"],
       fehlt: fertig ? "Nichts" : st === "genehmigt" ? "Eintrag im Plan" : offeneBed.length ? offeneBed : st === "rueckfrage" ? "Antwort auf die Rückfrage" : "Entscheidung der Einsatzleitung",
     },
     gesten: gestenAntrag(k, a, vorbei, bed),
@@ -118,6 +119,7 @@ export function modell(ein = {}) {
   const objekte = [
     ...liste(A).filter((a) => txt(a.id) && !PAIE.test(txt(a.typ)) && !ABWESEND.test(txt(a.typ)) && k.sieht(a.mitarbeiterId)).map((a) => antragObjekt(k, a)),
     ...liste(W).filter((a) => txt(a.id) && k.sieht(a.mitarbeiterId)).map((a) => abwesenheitObjekt(k, a)),
+    ...belegObjekte(k, { neu: "gestellt", pruefung: "pruefung", fertig: "erledigt" }),
   ].filter(Boolean);
   return modellBauen(k, { frage: "Wer wartet auf eine Antwort?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

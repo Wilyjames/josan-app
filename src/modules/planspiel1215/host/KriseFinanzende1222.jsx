@@ -1,8 +1,8 @@
 // ============================================================
 //  PLANSPIEL · KRISE · FINANZENDE (C2-KONZEPT, 22.12.2026, clé planspiel:krise_finanzende_1222, AUS : jamais chargé).
 //  La partie 9 de « Krise durchspielen » : « Bis zum Ergebnis: Rechnung, Storno, Zahlung ». Le geste « Von allein abspielen
-//  (bis Stufe 4) » lit le registre et le catalogue (host/kriseFinanzende1222.js#finanzendeLaden), puis montre les pas un à un :
-//  ce qui est demandé (Stufe 4), ce qui est joué (plafond du catalogue, raison écrite), les Rechnungen concernées, l'Ergebnis.
+//  » lit le registre et le catalogue (host/kriseFinanzende1222.js#finanzendeLaden), puis montre les pas un à un :
+//  ce que Josan fait seul et ce qu'un humain fait (plafond du catalogue, dit en mots simples, sans numéro de niveau), les Rechnungen concernées, l'Ergebnis.
 //  Rien n'est écrit, rien n'est envoyé. Aucune liste déroulante.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
@@ -31,9 +31,9 @@ export default function KriseFinanzende({ baustellen = [], rolle = null, laden =
   return (
     <div className="pkk" data-krise-finanzende-1222="" style={{ marginTop: 0 }}>
       <h3>9 · Bis zum Ergebnis: Rechnung, Storno, Zahlung</h3>
-      <p>Die Krise endet erst mit dem Geld: Rechnung zuordnen, verfolgen, Storno, Zahlungseingang. Jeder Schritt wird auf Stufe 4 verlangt und so hoch gespielt, wie der Katalog der App ihn erlaubt. Gelesen wird der Rechnungsausgang; nichts wird gebucht, nichts gesendet.</p>
+      <p>Die Krise endet erst mit dem Geld: Rechnung zuordnen, verfolgen, Storno, Zahlungseingang. Josan macht jeden Schritt so weit selbst, wie die App es erlaubt; den Rest macht ein Mensch. Gelesen wird der Rechnungsausgang; nichts wird gebucht, nichts gesendet.</p>
       <div className="pkk-knoepfe">
-        <button type="button" data-geste="krise-finanzende" onClick={abspielen} disabled={laeuft}>{laeuft ? "spielt …" : r ? "Noch einmal abspielen" : "Von allein abspielen (bis Stufe 4)"}</button>
+        <button type="button" data-geste="krise-finanzende" onClick={abspielen} disabled={laeuft}>{laeuft ? "spielt …" : r ? "Noch einmal abspielen" : "Von allein abspielen"}</button>
       </div>
       <div aria-live="polite">
         {r && !r.gelesen ? <p data-nicht-gelesen="" data-finanzende="nicht-gelesen">{r.grund}</p> : null}
@@ -43,8 +43,7 @@ export default function KriseFinanzende({ baustellen = [], rolle = null, laden =
             {S.slice(0, n).map((s) => (
               <li key={s.key} data-schritt={s.key} data-stufe={s.wirksam == null ? "keine" : s.wirksam}>
                 <b>{s.titel}</b>
-                <span>{s.wirksam == null ? ` · ${s.stufeName}` : ` · verlangt Stufe ${s.gewuenscht}, gespielt Stufe ${s.wirksam} „${s.stufeName}“`}</span>
-                <p>{`${s.wer}${s.grund ? ` Warum nicht höher: ${s.grund}` : ""}`}</p>
+                <p>{`${s.wer}${s.warum ? ` ${s.warum}` : ""}`}</p>
                 <p data-betroffen="">{s.betroffen.length ? s.betroffen.join(" · ") : s.leer}</p>
               </li>
             ))}
