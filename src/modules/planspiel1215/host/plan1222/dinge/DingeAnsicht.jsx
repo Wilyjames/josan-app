@@ -11,7 +11,7 @@ import { useEffect, useMemo, useState } from "react";
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
 import { appStandAbonnieren } from "../../../../v2/anschluss/appStand.js";
 import { Zeichen, Zustand, Knopf, Gesten, Liste, Zeile, Teil, Leer, Fehler, Laden } from "../design/Bauteile.jsx";
-import { ART, GLIEDER, BEDINGUNGEN, ZUSTAND, NG, std, menge, anzahl } from "./_form.js";
+import { ART, GLIEDER, BEDINGUNGEN, ZUSTAND, PSD, NG, std, menge, anzahl } from "./_form.js";
 import { anleuchten, dingId } from "./graph.js";
 import { kartenModell, artenLeiste, artListe, lichtMenge, lichtAmOrt } from "./karte.js";
 import { projektZoom } from "./projekt.js";
@@ -23,13 +23,13 @@ import { dingeStilSetzen } from "./dinge.css.js";
 
 /** Le graphe de la semaine : relu quand le plan, l'état commun ou l'état déposé change ; l'ancien reste visible pendant la lecture. */
 function useGraph(k, laden = dingeLaden) {
-  const { app, profil, stand } = k, schichten = stand ? stand.schichten : null, plan = app && app._q ? app._q.leitstand : null;
+  const { app, profil, stand, montag = null } = k, schichten = stand ? stand.schichten : null, plan = app && app._q ? app._q.leitstand : null;
   const [z, setZ] = useState(() => ({ graph: dingeJetzt(app), fehler: false }));
   const [runde, setRunde] = useState(0);
   useEffect(() => { dingeStilSetzen(); return appStandAbonnieren(() => setRunde((n) => n + 1)); }, []);
   useEffect(() => {
     let da = true;
-    laden({ app, stand, profil }).then((g) => {
+    laden({ app, stand, profil, montag }).then((g) => {
       if (!da) return;
       const neu = dingeJetzt(app) !== g;
       dingeMerken(app, g); setZ({ graph: g, fehler: false });
@@ -38,7 +38,7 @@ function useGraph(k, laden = dingeLaden) {
     return () => { da = false; };
     // `stand` est un objet neuf à chaque dessin : ses Schichten disent s'il a changé
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [app, profil, schichten, plan, runde, laden]);
+  }, [app, profil, schichten, plan, montag, runde, laden]);
   return { ...z, nochmal: () => setRunde((n) => n + 1) };
 }
 
@@ -47,7 +47,7 @@ const profilName = (p) => DROLE_LABEL[p] || p;
 const Wert = ({ children }) => <p className="psd-quelle">{children}</p>;
 
 /** Lecture, erreur, semaine vide : les mêmes trois phrases partout. */
-function Rahmen({ k, was, children }) {
+export function Rahmen({ k, was, children }) {
   const g = useGraph(k);
   if (!g.graph) return <div className="pdg">{g.fehler ? <Fehler titel={`${was}: ${NG}`}><p>Die Woche konnte nicht gelesen werden.</p><Knopf onClick={g.nochmal}>Noch einmal lesen</Knopf></Fehler> : <Laden>{was} werden gelesen …</Laden>}</div>;
   return <div className="pdg">{g.fehler ? <Fehler titel="Nicht aktualisiert"><p>Du siehst den letzten gelesenen Stand.</p><Knopf onClick={g.nochmal}>Noch einmal lesen</Knopf></Fehler> : null}{children(g.graph)}</div>;
@@ -76,9 +76,8 @@ function Kachel({ graph, x, amProjekt, zeile, tag, gewaehlt, onClick }) {
     </button>
   );
 }
-const PSD = { rot: "blockiert", offen: "spaet", unbekannt: "ungelesen", ok: "ok", ohne: "neutral" };
 
-function Gitter({ graph, k, modell, onMehr }) {
+export function Gitter({ graph, k, modell, onMehr }) {
   const amProjekt = modell.zoom === "projekt";
   const tippen = (z, x) => (x.id ? k.waehlen(k.wahl === x.id ? null : x.id) : amProjekt ? onMehr() : k.zoomen("projekt", z.id));
   return (
@@ -96,7 +95,7 @@ function Gitter({ graph, k, modell, onMehr }) {
     </div>
   );
 }
-const Legende = ({ amProjekt }) => (
+export const Legende = ({ amProjekt }) => (
   <ul className="pdg-legende" aria-label="Zeichen">
     {["rot", "offen", "unbekannt", "ok"].map((z) => <li key={z}><Zeichen zustand={PSD[z]} />{ZUSTAND[z].wort}</li>)}
     <li><span className="pdg-doppelt">2</span>doppelt verlangt oder zu knapp</li>
@@ -273,7 +272,7 @@ export const Abhaengigkeiten = ({ k }) => <Rahmen k={k} was="Die Abhängigkeiten
 // ------------------------------------------------------------
 //  DINGELICHT — en tête de la fiche : ce que l'objet touché allume
 // ------------------------------------------------------------
-function LichtInnen({ graph, k }) {
+export function LichtInnen({ graph, k }) {
   const a = useMemo(() => anleuchten(graph, k.wahl), [graph, k.wahl]), d = a ? graph.dinge.get(a.id) : null;
   if (!a) return null;
   const an = new Map(a.glieder.map((g) => [g.nr, g.wie])), bed = new Map(a.bedingungen.map((b) => [b.key, b]));

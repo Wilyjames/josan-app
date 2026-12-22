@@ -34,6 +34,8 @@ export const ZUSTAND = Object.freeze({
   ok: Object.freeze({ rang: 1, wort: "in Ordnung", zeichen: "✓" }),
   ohne: Object.freeze({ rang: 0, wort: "nicht nötig", zeichen: "–" }),
 });
+/** Le même état dans les mots de la feuille commune (design/jetons.js). */
+export const PSD = Object.freeze({ rot: "blockiert", offen: "spaet", unbekannt: "ungelesen", ok: "ok", ohne: "neutral" });
 export const zustandGueltig = (z) => (Object.prototype.hasOwnProperty.call(ZUSTAND, z) ? z : "unbekannt");
 /** Le plus défavorable ; liste vide → « ohne ». */
 export const schlechtester = (l) => liste(l).reduce((s, z) => (ZUSTAND[zustandGueltig(z)].rang > ZUSTAND[s].rang ? zustandGueltig(z) : s), "ohne");

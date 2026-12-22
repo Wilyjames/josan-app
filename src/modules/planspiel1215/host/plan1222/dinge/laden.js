@@ -42,10 +42,12 @@ const MERK = new WeakMap();   // une lecture du Leitstand → { schluessel, p } 
 let OHNE = null;
 
 /** → Promise<graph>. `porten` : les bancs. */
-export function dingeLaden({ app = {}, stand = null, profil = null } = {}, porten = {}) {
+export function dingeLaden({ app = {}, stand: stand0 = null, profil = null, montag: gewaehlt = null } = {}, porten = {}) {
   const q = app._q || {}, daten = q.leitstand || null, heute = app._heute || "";
   const woche = app.zeit && app.zeit.jetzt === false && /^\d{4}-\d{2}-\d{2}$/.test(String(app.zeit.montag || "")) ? app.zeit.montag : null;
-  const montag = woche || (stand && stand.fenster && stand.fenster.montag) || (/^\d{4}-\d{2}-\d{2}$/.test(heute) ? tagPlus(heute, -((new Date(`${heute}T12:00:00Z`).getUTCDay() + 6) % 7)) : null);
+  // une autre semaine que celle de l'état commun (curseur de KW de la ville) : lue dans le plan, jamais mêlée à l'état commun
+  const stand = gewaehlt && stand0 && stand0.fenster && stand0.fenster.montag !== gewaehlt ? null : stand0;
+  const montag = gewaehlt || woche || (stand && stand.fenster && stand.fenster.montag) || (/^\d{4}-\d{2}-\d{2}$/.test(heute) ? tagPlus(heute, -((new Date(`${heute}T12:00:00Z`).getUTCDay() + 6) % 7)) : null);
   const abgelegt = (porten.appStand || (() => appStand() || appStandSelbst()))();
   const schluessel = [daten, stand && stand.schichten, abgelegt, montag, profil, heute];
   const alt = daten ? MERK.get(daten) : OHNE;

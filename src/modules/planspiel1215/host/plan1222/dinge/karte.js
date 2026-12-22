@@ -20,12 +20,13 @@ export function wochenTage(w) {
 }
 
 /** `licht` : l'ensemble des objets allumés (anleuchten) ; null = rien n'est choisi, tout est également visible. */
-export function kartenModell(graph, { zoom = "unternehmen", projekt = null, licht = null, maxZeilen = MAX_ZEILEN, maxKacheln = MAX_KACHELN } = {}) {
+export function kartenModell(graph, { zoom = "unternehmen", projekt = null, baustellen = null, licht = null, maxZeilen = MAX_ZEILEN, maxKacheln = MAX_KACHELN } = {}) {
   const w = graph.welt, tage = wochenTage(w), inWoche = new Set(tage.map((t) => t.iso));
   const imKonflikt = new Set(graph.geteilt.filter((k) => k.konflikt).flatMap((k) => k.schichten));
   let sch = dingeDerArt(graph, "schicht").filter((s) => inWoche.has(s.roh.datum));
-  const amProjekt = zoom === "projekt" && projekt != null;
-  if (amProjekt) sch = sch.filter((s) => (s.roh.projekt != null && graph.dinge.has(did("projekt", s.roh.projekt)) ? did("projekt", s.roh.projekt) : OHNE) === projekt);
+  if (baustellen) { const nur = new Set(baustellen); sch = sch.filter((s) => nur.has(txt(s.roh.baustelle))); }   // la fiche d'UNE Baustelle
+  const amProjekt = (zoom === "projekt" && projekt != null) || !!baustellen;
+  if (amProjekt && !baustellen) sch = sch.filter((s) => (s.roh.projekt != null && graph.dinge.has(did("projekt", s.roh.projekt)) ? did("projekt", s.roh.projekt) : OHNE) === projekt);
   const zeileVon = (s) => (amProjekt ? did("baustelle", txt(s.roh.baustelle) || "Baustelle ohne Namen") : s.roh.projekt != null && graph.dinge.has(did("projekt", s.roh.projekt)) ? did("projekt", s.roh.projekt) : OHNE);
   const je = new Map();
   for (const s of sch) { const k = zeileVon(s); if (!je.has(k)) je.set(k, []); je.get(k).push(s); }
@@ -55,7 +56,7 @@ export function kartenModell(graph, { zoom = "unternehmen", projekt = null, lich
   const versteckt = unten.filter((z) => !gerettet.includes(z));
   const min = sch.reduce((n, s) => n + minuten(s.stunden), 0);
   return {
-    zoom: amProjekt ? "projekt" : "unternehmen", titel: amProjekt ? (graph.dinge.get(projekt) ? graph.dinge.get(projekt).name : "Ohne Projekt") : "Alle Projekte",
+    zoom: amProjekt ? "projekt" : "unternehmen", titel: baustellen ? baustellen[0] || "Baustelle" : amProjekt ? (graph.dinge.get(projekt) ? graph.dinge.get(projekt).name : "Ohne Projekt") : "Alle Projekte",
     tage, zeilen: [...oben, ...gerettet],
     weitere: versteckt.length ? { zeilen: versteckt.length, schichten: versteckt.reduce((n, z) => n + z.schichten, 0), stunden: versteckt.reduce((n, z) => n + minuten(z.stunden), 0) / 60, liste: versteckt.map((z) => ({ id: z.id, name: z.name, zustand: z.zustand, schichten: z.schichten })) } : null,
     summe: { schichten: sch.length, stunden: min / 60, zaehler: zaehlen(sch), text: sch.length ? `${anzahl(sch.length, "Schicht", "Schichten")} · ${std(min / 60)}` : "Keine Schicht in dieser Woche" },

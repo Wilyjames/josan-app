@@ -48,6 +48,14 @@ button.pdg-name{cursor:pointer}
 :is(.pdg-kachel,.pdg-leiste button,.pdg-konflikt>button,.pdg-name,.pdg-arten button,.pdg-weg button,.pdg-glied):focus-visible{outline:.125rem solid var(--psd-wahl);outline-offset:.125rem}
 @media (hover:hover){.pdg-kachel:hover{border-color:var(--psd-wahl)}button.pdg-name:hover{text-decoration:underline;text-underline-offset:.2em}.pdg-arten button:hover{background:var(--psd-hoch)}}
 
+.pdg-bezug path{fill:none;vector-effect:non-scaling-stroke}
+.pdg-bezug .pdg-l{stroke-width:.1875rem;stroke-linecap:round}
+.pdg-bezug .pdg-ls{stroke:#08121B;stroke-width:.4375rem;stroke-opacity:.7}
+.pdg-bezug text{font:600 1rem/1 var(--jf);fill:#F2F7FA;paint-order:stroke;stroke:#08121B;stroke-width:.3125rem;stroke-linejoin:round;text-anchor:middle}
+.pdg-bezug [data-z="rot"]{stroke:#FF857A}.pdg-bezug [data-z="offen"]{stroke:#FFB547;stroke-dasharray:.625rem .375rem}.pdg-bezug [data-z="ok"]{stroke:#4FDDA0;stroke-opacity:.75}.pdg-bezug [data-z="unbekannt"]{stroke:#A3B5C4;stroke-dasharray:.125rem .4375rem}
+.pdg-bezug .pdg-haus{stroke:#9FEAFF;stroke-width:.1875rem}
+.pdg-oben{display:flex;flex-wrap:wrap;gap:var(--psd-a2);justify-content:space-between;align-items:center}
+.pdg-wahl{margin-bottom:var(--psd-a4);padding:var(--psd-a3);border:1px solid var(--psd-wahl);border-radius:var(--psd-r-knopf);background:var(--psd-hoch)}
 .pdg-kette{display:grid;grid-template-columns:minmax(0,1fr);margin:0;padding:0;list-style:none}
 .pdg-glied{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.125rem var(--psd-a3);padding:var(--psd-a2) 0 var(--psd-a2) var(--psd-a3);border-left:.1875rem solid var(--psd-z,var(--psd-rand))}
 .pdg-glied+.pdg-glied{border-top:1px solid var(--psd-linie)}
