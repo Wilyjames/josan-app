@@ -114,6 +114,26 @@ describe("⑥ la ville, pas à pas", () => {
   });
 });
 
+describe("⑥b relevé par la recette (ABNAHME, 22.12.)", () => {
+  const krank = (k, name) => ({ antraege: [{ id: "a1", typ: "krank", maId: P[k], name, status: "genehmigt", von: "2026-12-14", bis: "2026-12-20" }] });
+  it("Britta est DÉJÀ malade dans l'app : la lecture a déjà pris Carla ; la Probe le dit (jamais « Fehlt » sans personne)", async () => {
+    const s = weltStand(krank("SA2", "Britta SA-2")), b0 = M.basisLesen(s, { heute: H, profil: "chefin", leser: LESER });
+    const { r, x } = await spiel([person("SA2")], { stand: s });
+    expect(b0.gelesen).toBe(true); expect(r.zeilen.find((z) => z.wo === "Süd")).toMatchObject({ weg: ["Britta SA-2"], ersatz: ["Carla SA-3"] });
+    expect(x.optionen.map((o) => [o.id, o.wer])).toEqual([["ersatz", "Carla SA-3"]]);
+  });
+  it("déjà malade, deux remplaçantes : des noms de possibilité différents, jamais « Es springen ein: . »", async () => {
+    const s = mitDora(); Object.assign(s, krank("SA2", "Britta SA-2")); const { x } = await spiel([person("SA2")], { stand: s });
+    expect(new Set(x.optionen.map((o) => o.name)).size).toBe(x.optionen.length); for (const o of x.optionen) { expect(o.satz).not.toMatch(/ein: \./); expect(o.k.geaendert).toBeGreaterThan(0); }
+  });
+  it("à heures égales, « Absagen » n'est jamais recommandé", async () => {
+    for (const E of [[person("SI1"), person("SA1")], [person("SI2"), M.ereignis("fahrzeug", "F1"), M.ereignis("fahrzeug", "F2")], [person("SI3"), person("SA3")]]) {
+      const { x } = await spiel(E), e = x.optionen.find((o) => o.empfohlen) || x.optionen[0], min = Math.min(...x.optionen.map((o) => o.k.verlust));
+      expect(e.k.verlust).toBe(min); if (x.optionen.some((o) => o.k.verlust === min && !o.k.abgesagt)) expect(e.k.abgesagt).toBe(0);
+    }
+  });
+});
+
 describe("⑦ rien n'est écrit, et le calcul s'arrête", () => {
   it("l'état de l'app ne bouge pas ; `weiter` faux → on s'arrête et on le dit", async () => {
     const st = weltStand(), avant = JSON.stringify(st); await spiel([person("SI1"), auftrag()], { stand: st }); expect(JSON.stringify(st)).toBe(avant);
