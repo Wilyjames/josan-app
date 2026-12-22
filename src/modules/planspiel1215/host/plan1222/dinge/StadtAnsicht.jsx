@@ -11,7 +11,7 @@ import { PSD, NG, std, anzahl, did } from "./_form.js";
 import { DingeKarte, ProjektZoom, SchichtZoom, Abhaengigkeiten, LichtInnen, Rahmen, Gitter, Legende } from "./DingeAnsicht.jsx";
 import { kartenModell, lichtMenge } from "./karte.js";
 import { anleuchten, nachbarnVon } from "./graph.js";
-import { dingeAmOrt, namenAmHaus } from "./stadtModell.js";
+import { dingeAmOrt, namenAmHaus, zahlAmGlied } from "./stadtModell.js";
 
 /** Le contexte `k` des vues, branché sur la ville. */
 function useK(stadt) {
@@ -46,7 +46,7 @@ function BauInnen({ graph, k, stadt, bau }) {
   const m = kartenModell(graph, { baustellen: namen, licht, maxKacheln: 60 });
   const projekte = [...new Set(namen.flatMap((n) => nachbarnVon(graph, did("baustelle", n), "projekt")))].filter((x) => x.startsWith("projekt:")).map((x) => graph.dinge.get(x));
   return <><p className="psd-satz">{graph.welt.kw} · {m.summe.text}</p><Gitter graph={graph} k={k} modell={m} onMehr={() => {}} /><Legende amProjekt />
-    {projekte.length ? <Liste name="Projekt">{projekte.map((p) => <Zeile key={p.id} name={p.name} neben={p.roh.ohneProjekt ? "Kein Projekt zugeordnet: Kette dieser Baustelle" : "Ganzes Projekt: Kette, LV, Nachtrag"} wert={std(p.stunden)} zustand={PSD[p.zustand]} onClick={() => k.zoomen("projekt", p.id)} />)}</Liste> : null}</>;
+    {projekte.length ? <Liste name={projekte.every((p) => p.roh.nurOrt) ? "Baustelle" : "Projekt"}>{projekte.map((p) => <Zeile key={p.id} name={p.name} neben={p.roh.ohneRecht ? "Kette dieser Baustelle" : p.roh.ohneProjekt ? "Kein Projekt zugeordnet: Kette dieser Baustelle" : "Ganzes Projekt: Kette, LV, Nachtrag"} wert={std(p.stunden)} zustand={PSD[p.zustand]} onClick={() => k.zoomen("projekt", p.id)} />)}</Liste> : null}</>;
 }
 export function StadtBaustelle({ stadt, id }) {
   const k0 = useK(stadt), k = { ...k0, zoom: { stufe: "unternehmen", id: null }, zoomen: (stufe, x) => stadt.woche({ zoom: { stufe, id: x }, wahl: x }), sichtSetzen: (sicht) => stadt.woche({ sicht }) };
@@ -56,9 +56,12 @@ export function StadtBaustelle({ stadt, id }) {
 function OrtInnen({ graph, k, ort }) {
   const [max, setMax] = useState(6), l = useMemo(() => dingeAmOrt(graph, ort), [graph, ort]);
   if (!l || graph.welt.gelesen.plan === false) return <p className="psd-satz">Wochenplan: {NG}.</p>;
+  const gl = /^g([2-5])$/.exec(ort), z = gl ? zahlAmGlied(graph, Number(gl[1])) : null, teil = (x, wort) => (x.n ? `${anzahl(x.n, "Einsatz", "Einsätze")} (${std(x.stunden)}) ${wort}` : null);
+  const satz = z && !z.gelesen ? [`Stunden an diesem Bahnhof ${NG}. Der Stand je Schicht`, null] : z ? [[teil(z.verloren, "verloren"), teil(z.offen, "offen")].filter(Boolean).join(", ") || "nichts verloren, nichts offen", teil(z.danach, "hängen noch")] : null;
   if (!l.length) return <p className="psd-satz">{graph.welt.kw}: hier wartet keine Schicht.</p>;
-  return <><p className="psd-satz">{graph.welt.kw}: {anzahl(l.length, "Schicht", "Schichten")} mit {std(l.reduce((n, x) => n + Math.round((x.stunden || 0) * 60), 0) / 60)} hängen hier.</p>
-    <Liste name="Schichten">{l.slice(0, max).map((x) => <Zeile key={x.id} name={x.name} neben={x.text} wert={std(x.stunden)} zustand={PSD[x.zustand]} gewaehlt={k.wahl === x.id} onClick={() => k.zoomen("schicht", x.id)} />)}</Liste>
+  return <>{satz ? <p className="psd-satz">{!z.gelesen ? "" : z.text ? `Wie am Bahnhof, ${z.text}: ` : `${graph.welt.kw}: `}{satz[0]}.{satz[1] ? ` Danach in dieser Woche: ${satz[1]}.` : ""}</p>
+    : <p className="psd-satz">Im Plan der ganzen Woche: {anzahl(l.length, "Schicht", "Schichten")} mit {std(l.reduce((n, x) => n + Math.round((x.stunden || 0) * 60), 0) / 60)} nicht in Ordnung.{/^bed/.test(ort) ? " Oben an der Brücke zählen nur gemeldete Fälle." : ""}</p>}
+    <Liste name="Schichten">{l.slice(0, max).map((x) => <Zeile key={x.id} name={x.name} neben={x.text} wert={x.stunden == null ? null : std(x.stunden)} zustand={PSD[x.zustand]} gewaehlt={k.wahl === x.id} onClick={() => k.zoomen("schicht", x.id)} />)}</Liste>
     {l.length > max ? <Knopf art="still" onClick={() => setMax(max + 30)}>{anzahl(l.length - max, "weitere Schicht", "weitere Schichten")}</Knopf> : null}</>;
 }
 export function StadtOrt({ stadt, id }) {
