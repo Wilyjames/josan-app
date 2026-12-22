@@ -59,7 +59,7 @@ export function QuellenUnten({ band }) {
   const wurzel = ort ? ort.host : null;
   useEffect(() => {
     if (!wurzel) return undefined;
-    const neu = () => setZ((alt) => { const n = zaehlen(wurzel); return n.gelesen === alt.gelesen && n.nicht === alt.nicht ? alt : n; });
+    const neu = () => setZ((alt) => { const n = zaehlen(wurzel); return n.gelesen === alt.gelesen && n.nicht === alt.nicht && n.erlaubtNicht === alt.erlaubtNicht ? alt : n; });
     neu();
     const mo = typeof MutationObserver === "function" ? new MutationObserver(neu) : null;
     if (mo) mo.observe(wurzel, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-gelesen"] });
@@ -68,7 +68,7 @@ export function QuellenUnten({ band }) {
   const zeile = z.nicht > 0 ? <p className="v2e-leise" data-v2-quellen-nicht="">{z.nicht} {tt("Quellen nicht gelesen")}</p> : null;
   const falte = (
     <details className="v2e-karte" data-v2-quellen-falte="">
-      <summary style={{ cursor: "pointer", fontWeight: 600 }}>{tt("Quellen")}: {z.gelesen} {tt("gelesen")} · {z.nicht} {tt("nicht gelesen")}</summary>
+      <summary style={{ cursor: "pointer", fontWeight: 600 }}>{tt("Quellen")}: {z.gelesen} {tt("gelesen")} · {z.nicht} {tt("nicht gelesen")}{z.erlaubtNicht ? ` · ${z.erlaubtNicht} ${tt("nicht erlaubt")}` : ""}</summary>
       {band}
     </details>
   );
