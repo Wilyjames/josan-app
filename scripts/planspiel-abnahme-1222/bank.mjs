@@ -91,7 +91,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
   };
   log(`carte : ${await kartePosen()} clés (+${an.join(", ") || "—"})`);
   const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
-  const browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
+  const browser = await chromium.launch({ ...(fs.existsSync("/opt/pw-browsers/chromium") ? { executablePath: "/opt/pw-browsers/chromium" } : {}), args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 
   /** Une session : connexion réelle, puis Mein Zwilling › Planspiel, ville prête. `ort` : une autre adresse de l'app. */
   async function sitzung({ drole = "chefin", breite = 1440, hoehe, dunkel = false, planspiel = true, uhr = null, skala = 1, ruhig: ruheMs = 600, stoerung = null } = {}) {
