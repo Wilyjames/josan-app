@@ -168,7 +168,7 @@ function normalisieren({ bedarfe, ressourcen, zuteilungen }) {
 // ------------------------------------------------------------
 //  ② LE JUGE D'UNE PERSONNE POUR UN POSTE (sans les autres postes de la demande).
 // ------------------------------------------------------------
-function kandidatPruefen(person, slot, beschaeftigt, ruhe) {
+export function kandidatPruefen(person, slot, beschaeftigt, ruhe) {
   const e = person.eigenschaften || {};
   const seg = slot.segment;
   const nein = [];
