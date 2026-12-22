@@ -141,7 +141,13 @@ describe("pureté, paie, clé AUS", () => {
     lauf(SRC);
     const importeure = alle.filter((p) => p !== fileURLToPath(import.meta.url) && /from\s+["'][^"']*\/(verstehen|verbessern|schalter1219)(\.js)?["']/.test(readFileSync(p, "utf8")))
       .map((p) => relative(SRC, p));
-    expect(importeure).toEqual([]);
+    // 22.12 (K10, planspiel:ville_entscheidungen_1222, AUS : non chargé) : « Das Unternehmen verbessern » — SEUL ville-entscheidungen/verbessern.js
+    // importe le moteur pur ; les trois autres importent ce voisin du même nom (« ./verbessern.js »), pas le moteur. LISTE EXACTE.
+    const VILLE = "modules/planspiel1215/host/plan1222/ville-entscheidungen/", NACHBARN = ["__tests__/verbessern.test.js", "malenVerbessern.js", "verbessernGang.js"].map((n) => VILLE + n);
+    expect(importeure.sort()).toEqual([...NACHBARN, `${VILLE}verbessern.js`].sort());
+    const quellen = (p) => [...readFileSync(join(SRC, p), "utf8").matchAll(/from\s+["']([^"']*\/(?:verstehen|verbessern|schalter1219)(?:\.js)?)["']/g)].map((m) => m[1]);
+    expect(quellen(`${VILLE}verbessern.js`)).toEqual(["../../../../v2/modell/verbessern.js"]);
+    for (const p of NACHBARN) expect(quellen(p).every((q) => q === "./verbessern.js" || q === "../verbessern.js"), p).toBe(true);
   });
 });
 

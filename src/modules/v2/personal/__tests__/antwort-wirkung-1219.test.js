@@ -90,6 +90,7 @@ describe("clé concept:v2_antwort_1219 (AUS) — app identique à l'octet, moteu
     lauf("src");
     const importeurs = fichiers.filter((f) => !f.includes(join("v2", "personal")) && /antwort(Wirkung|Tor)\.js/.test(readFileSync(f, "utf8")));
     expect(importeurs.map((f) => f.split("\\").join("/")).sort()).toEqual([
+      "src/modules/planspiel1215/host/plan1222/ville-entscheidungen/teil.js",   // K10, 22.12 : planspiel:ville_entscheidungen_1222 (AUS : non chargé), antwortPruefen seul (juge pur)
       "src/modules/v2/ansicht/antwort1220/antwortEcht.js",   // 4d78b7b24f9 (train 6) : concept:v2_antwort_ecran_1220 (AUS = octet), concept l.506 — LISTE EXACTE
     ]);
   });

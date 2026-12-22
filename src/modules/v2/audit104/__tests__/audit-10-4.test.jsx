@@ -180,7 +180,11 @@ describe("concept 10.4 · clé AUS = app identique (relais mitAudit104)", () => 
     } };
     gehen("src");
     expect(hz).toEqual(["src/modules/tagesbericht/index.js"]);
-    for (const p of treffer.filter((x) => x !== "src/modules/tagesbericht/index.js")) expect(p, p).toMatch(/^src\/modules\/v2\/ansicht\/mz\//);
+    // 22.12 (K12, planspiel:ville_modi_1222, AUS : non chargé) : « Mein Platz » de la ville lit les mêmes modèles, à la demande ; jamais l'écran
+    const VILLE = "src/modules/planspiel1215/host/plan1222/ville-modi/mein.js";
+    expect(treffer).toContain(VILLE);
+    expect([...new Set([...fs.readFileSync(path.join(WURZEL, VILLE), "utf8").matchAll(/import\("[^"]*audit104\/([^"]+)"\)/g)].map((m) => m[1]))].sort()).toEqual(["erster.js", "pflichtAlarm.js", "suite.js"]);
+    for (const p of treffer.filter((x) => x !== "src/modules/tagesbericht/index.js" && x !== VILLE)) expect(p, p).toMatch(/^src\/modules\/v2\/ansicht\/mz\//);
   });
 });
 

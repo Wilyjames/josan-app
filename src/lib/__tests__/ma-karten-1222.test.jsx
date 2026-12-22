@@ -15,6 +15,8 @@ import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../schalterKarte.js";
 import { MA_KARTEN, maKartenStil, maKartenCss, MA_KARTEN_REGELN } from "../maKarten1222.jsx";
+import { PARCOURS_KOMPLEMENTE } from "../../__tests__/c2-parcours-1222/_komplemente.js";
+import { HAND_APP } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";
 import { LESEJOURNAL_APP } from "../../__tests__/c2-konzept-rechte-1222/_komplementeLesejournal.js";
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../..");
@@ -60,7 +62,9 @@ describe("④ montage", () => {
     // C2-CSS-RESSOURCEN P6c (css:v2_reiter_ohne_emoji_1222) a complété 6 lignes d'App.jsx : aucune autre
     // … et C2-KONZEPT-RECHTE P2 (concept:v2_lesejournal_1222) quatre, par ses compléments nommés : sans eux, la ligne est celle de h88 (emoji compris)
     const roh = git(["diff", "-U0", "dbfa2a166c2", "--", "src/legacy/App.jsx"]).split("\n"), h88 = new Set(roh.filter((z) => z.startsWith("-") && !z.startsWith("---")).map((z) => z.slice(1)));
-    const journal = (z) => { const o = LESEJOURNAL_APP.reduce((t, k) => t.replace(k, ""), z.slice(1)); return o !== z.slice(1) && h88.has(o); };
+    // 22.12 (réunion de h94) : + les compléments nommés de « Übernehmen » (HAND_APP) et des Wege (PARCOURS_KOMPLEMENTE), mot pour mot
+    const BEKANNT = [...LESEJOURNAL_APP.map((k) => [k, ""]), [HAND_APP.imp, ""], [`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`, "<MeinZwilling/>"], ...PARCOURS_KOMPLEMENTE["src/legacy/App.jsx"]];
+    const journal = (z) => { const o = BEKANNT.reduce((t, [neu, alt]) => t.replace(neu, () => alt), z.slice(1)); return o !== z.slice(1) && h88.has(o); };
     const app = roh.filter((z) => z.startsWith("+") && !z.startsWith("+++") && !journal(z));
     expect(app.every((z) => /reiterEmoji/.test(z)) && app.length <= 6).toBe(true);
     const num = git(["diff", "--numstat", "dbfa2a166c2", "--", "src/modules/ma-design/MaKopfTor.jsx"]).trim();

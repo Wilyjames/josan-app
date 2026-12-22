@@ -145,8 +145,9 @@ describe("clé concept:v2_wahrheit06_1219 AUS : app identique à l'octet, module
   it("seul l'écran V2Tafel (déjà derrière ses deux clés) importe wahrheit06, et seulement via v2Wahrheit06An()", () => {
     const code = alle(SRC).filter((p) => /\.(jsx?|mjs)$/.test(p) && !/__tests__/.test(p) && !/\/modell\/wahrheit06(Schalter)?\.js$/.test(p));
     expect(code.filter((p) => /from\s+["'][^"']*wahrheit06/.test(readFileSync(p, "utf8"))).map((p) => relative(SRC, p)).sort())
-      .toEqual(["modules/v2/ansicht/tafel/V2Tafel.jsx", "modules/v2/ansicht/tafel/tafelWelt.js", "modules/v2/ansicht/tafelZusatz/artTafel.js"]);   // lot messwert-art, clé concept:v2_messwert_art_1220 : artTafel.js importe messwertVoll62 (chemin exact)
+      .toEqual(["modules/planspiel1215/host/plan1222/ville-chiffres/vergleich.js", /* K9, 22.12 : planspiel:ville_chiffres_1222 (AUS : non chargé), messbarkeitSatz seul */ "modules/v2/ansicht/tafel/V2Tafel.jsx", "modules/v2/ansicht/tafel/tafelWelt.js", "modules/v2/ansicht/tafelZusatz/artTafel.js"]);   // lot messwert-art, clé concept:v2_messwert_art_1220 : artTafel.js importe messwertVoll62 (chemin exact)
     expect(readFileSync(join(V2, "ansicht/tafel/V2Tafel.jsx"), "utf8")).toContain("tafelBild(quelle, { ...(umfang54 ? { luecke, umfang54 } : { luecke }), ...(quellenFrische ? { quellenFrische } : {}) })");   // C2-SEUL-A06-6 (502ebd7a4f) : luecke toujours passé, umfang54 en plus ; I170e : + quellenFrische seulement clé fix:v2_tafel_quellen_frische_1219 AN (bbe301aa81)
+    expect(readFileSync(join(SRC, "modules/planspiel1215/host/plan1222/ville-chiffres/vergleich.js"), "utf8")).toContain('import { messbarkeitSatz } from "../../../../v2/modell/wahrheit06.js";');
     expect(readFileSync(join(V2, "ansicht/tafel/V2Tafel.jsx"), "utf8")).toContain("const luecke = v2Wahrheit06An();");
   });
   it("pur : aucun réseau, stockage, supabase ; aucun fichier de paie atteint", () => {
