@@ -10,6 +10,7 @@
 //  Ce fichier n'importe RIEN de la V2 : le composant (WennSimulation1221.jsx, hôte inscrit) est chargé par import() à l'ouverture.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
+import { wennEinsAn, listeOhneLeeres } from "./wennEins1222.js";   // WENN-EINS P1 (planspiel:wenn_eins_1222 ; AUS : la Probe d'hier)
 
 export const WENN_SIM_SCHALTER = "planspiel:wenn_simulation_1221";
 /** `an` : la porte des bancs (sinon la carte des clés). Toute erreur : AUS. */
@@ -32,6 +33,13 @@ export function stadtMarken(r, art, projekte = null) {
   if (art === "person") karte["prof.teamleiter"] = alle;
   if (art === "fahrzeug") karte["prof.fuhrpark"] = alle;
   const P = liste(projekte);
+  if (art === "baustelle") {   // T7 planspiel:baustelle_weg_1222 : la Baustelle qui tombe, et l'effet ailleurs — en mots
+    karte["prof.einsatzleiter"] = z.length ? ["Probe: Lücken werden deckbar", "ok"] : liste(r.nochOffen).length ? ["Probe: Lücken bleiben offen", "rot"] : ["Probe: Leute werden frei", "gold"];
+    ["A", "B", "C"].forEach((b, i) => { const p = P[i]; if (!p || !p.name) return;
+      if (p.name === r.name) karte[`bs.${b}`] = ["Probe: Baustelle fällt weg", "rot"];
+      else if (z.some((x) => x.wo === p.name)) karte[`bs.${b}`] = ["Probe: wird deckbar", "ok"]; });
+    return { karte, orte: Object.keys(karte) };
+  }
   ["A", "B", "C"].forEach((b, i) => {
     const p = P[i]; if (!p || !p.name) return;
     const hier = z.filter((x) => x.wo === p.name);
@@ -42,11 +50,14 @@ export function stadtMarken(r, art, projekte = null) {
 
 let modulP = null;
 const modulLaden = () => (modulP || (modulP = import("./WennSimulation1221.jsx")));
+let einsP = null;
+const einsLaden = () => (einsP || (einsP = import("./WennEins1222.jsx")));
 
 /** Pose sur PL_APP l'accesseur NON énumérable `wennSim` (Object.keys inchangé), clé AN seulement. AUS : rien. */
-export function wennSimAnlegen(app, { an = wennSimAn } = {}) {
+export function wennSimAnlegen(app, { an = wennSimAn, einsAn = wennEinsAn } = {}) {
   if (!app || typeof app !== "object" || Object.getOwnPropertyDescriptor(app, "wennSim")) return app;
-  if (!an()) return app;
+  const eins = einsAn();   // WENN-EINS : l'entrée unique vaut aussi sans l'ancienne Probe
+  if (!eins && !an()) return app;
   const merk = { art: null, wahl: null };   // le choix survit aux relectures de la ville (le tiroir est repeint)
   let wurzel = null, ort = null;
   const markieren = (m) => {
@@ -57,9 +68,28 @@ export function wennSimAnlegen(app, { an = wennSimAn } = {}) {
     } catch { /* ville pas prête */ }
   };
   const projekte = () => { try { const PL = window.PL; return PL && PL.appProjekte ? PL.appProjekte() || null : null; } catch { return null; } };
+  // WENN-EINS : la ville repeint le tiroir (innerHTML) régulièrement ; notre nœud est DÉPLACÉ, jamais recréé — la saisie, l'endroit lu
+  // et la touche active restent. Il n'est démonté qu'à la fermeture, ou si le profil ou le jour de l'app change.
+  let knoten = null, gilt = "", gerollt = 0, fokus = null;
+  const einsMontieren = (el) => {
+    const jetzt = `${app._heute || ""}|${app._profil || ""}`;
+    if (knoten && (!el || jetzt !== gilt)) { if (wurzel) { try { wurzel.unmount(); } catch { /* déjà parti */ } } knoten.remove(); wurzel = null; knoten = null; fokus = null; if (!el) gerollt = 0; }
+    if (!el) { markieren(null); return; }
+    if (knoten && knoten.parentNode === el) return;
+    const neu = !knoten, rolle = el.closest(".pl-blatt-i");
+    if (neu) {
+      knoten = document.createElement("div"); gilt = jetzt; const k = knoten;
+      k.addEventListener("focusin", (e) => { fokus = e.target; }); k.addEventListener("focusout", () => { if (k.isConnected) fokus = null; });
+      einsLaden().then((M) => { if (k !== knoten || wurzel) return; wurzel = M.montieren(k, { heute: app._heute || undefined, profil: app._profil || null, merk, markieren, projekte }); }, () => { /* module tombé : rien */ });
+    }
+    const war = fokus; el.appendChild(knoten);
+    if (rolle) { if (!neu) rolle.scrollTop = gerollt; rolle.addEventListener("scroll", () => { if (rolle.isConnected) gerollt = rolle.scrollTop; }, { passive: true }); }
+    if (!neu && war && war.isConnected && document.activeElement !== war) war.focus({ preventScroll: true });
+  };
   const wennSim = {
     merk,
     montieren(el) {
+      if (eins) { einsMontieren(el); return; }
       if (el && el === ort && wurzel) return;
       if (wurzel) { try { wurzel.unmount(); } catch { /* déjà parti */ } wurzel = null; ort = null; }
       if (!el) { markieren(null); return; }
@@ -67,6 +97,7 @@ export function wennSimAnlegen(app, { an = wennSimAn } = {}) {
       modulLaden().then((M) => { if (ort !== el) return; wurzel = M.montieren(el, { heute: app._heute || undefined, profil: app._profil || null, merk, markieren, projekte }); }, () => { /* module tombé : rien */ });
     },
   };
+  if (eins) wennSim.liste = listeOhneLeeres;   // la ville (p1b-app.js) ne montre plus les entrées sans effet ; AUS : absent
   Object.defineProperty(app, "wennSim", { enumerable: false, configurable: true, value: wennSim });
   return app;
 }

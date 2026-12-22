@@ -27,6 +27,7 @@ import { kontextMerken, kontextZurueck, filterAus, dossierAusSuche, dossierUrl, 
 import { V2_DOSSIER_WARUM, dossierWarumAn } from "../schalter.js";
 import { vorher, essaiDiff, diffFremd, ESSAI_REF } from "../../ueberwachung/__tests__/_komplemente.js";   // outil K-R8 (copie à l'octet)
 import { ECHT_DATEI, ECHT_KOMPLEMENTE } from "../../../anschluss/__tests__/_echtKomplemente.js";
+import { ohneReiterEmoji, reiterKomplementListe } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -162,7 +163,7 @@ describe("④ gardes", () => {
     for (const f of dateien) {
       const d = essaiDiff(WURZEL, f);
       expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
-      expect(diffFremd(d, PARCOURS_KOMPLEMENTE[f] || []), f).toEqual([]);   // seules lignes admises : les compléments exacts de concept:v2_parcours_1222 ; ailleurs, aucune
+      expect(diffFremd(d, [...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
     }
     expect(diffFremd("+// neu\n", [])).toEqual(["+ // neu"]);   // contre-épreuve : la moindre ligne rend ROUGE
   });

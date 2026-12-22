@@ -19,6 +19,7 @@ import { describe, it, expect, vi, beforeEach, afterEach, afterAll } from "vites
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { ohneReiterEmoji, reiterKomplementListe } from "../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const D = vi.hoisted(() => ({ ko: null, lesen: null, gelesen: [], abfragen: [], cache: new Map(), offen: [] }));
 vi.mock("../../koordination/hooks.js", async (orig) => ({ ...(await orig()), useKoordination: () => D.ko }));
@@ -336,7 +337,7 @@ describe("③–⑧ comportement (miniHooks, sans navigateur)", async () => {
 
 // ⑪ ------------------------------------------------------------------------------------------------
 describe("⑪ App.jsx : la ligne 6126, posée APRÈS A10 et A12, et rien d'autre", () => {
-  const APP = vorParcours("src/legacy/App.jsx", lies("src", "legacy", "App.jsx"));   // concept:v2_parcours_1222 (AUS) : ses ajouts exacts retirés
+  const APP = ohneReiterEmoji(vorParcours("src/legacy/App.jsx", lies("src", "legacy", "App.jsx")), "src/legacy/App.jsx");   // css:v2_reiter_ohne_emoji_1222 : ses compléments nommés défaits d'abord (liste fermée)
   const Z = APP.split("\n");
   const bloecke = (md) => {
     const out = [];

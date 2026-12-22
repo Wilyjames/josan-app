@@ -37,6 +37,7 @@ import { appStandMelden, _appStandLeeren } from "../../../anschluss/appStand.js"
 import { echteVerdikte } from "../../../anschluss/echt.js";
 import { echtStand } from "../../../anschluss/__tests__/_echtWelt.js";
 import { alsProfil, rechteLeeren } from "../../../anschluss/__tests__/_rechte.js";   // pose l : la porte filtrée lit les droits
+import { ohneReiterEmoji, reiterKomplementListe } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -295,7 +296,7 @@ describe("⑥ gardes", () => {
   const basisVon = (p) => (p === "src/legacy/App.jsx" ? execFileSync("git", ["show", `${R7}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 28 }).toString() : alt(p));
   it("App.jsx, AssistentFrage.jsx et les autres fichiers épinglés : identiques à la base", () => {
     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
-      "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(vorParcours(p, lies(p)) === basisVon(p) ? "" : `${p} modifié`).toBe("");
+      "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(ohneReiterEmoji(vorParcours(p, lies(p)), p) === basisVon(p) ? "" : `${p} modifié`).toBe("");
   });
   it("App.jsx : depuis la base, seul R7-FIX 7c9d345f77 (3 lignes existantes complétées) ; aucune ligne ajoutée", () => {
     const a = alt("src/legacy/App.jsx").split("\n"), b = basisVon("src/legacy/App.jsx").split("\n");

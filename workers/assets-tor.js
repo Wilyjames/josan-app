@@ -48,8 +48,68 @@ export function assetsTor(pfad, res, an) {
   return res;
 }
 
+// ------------------------------------------------------------
+//  C2-VITESSE P10 (22.12.2026) — perf:brotli_1221 : LE BROTLI DE QUALITÉ 11, PRÉPARÉ AU BUILD.
+//  Mesure (COORD2, prod 22.12) : Cloudflare sert nos /assets/ en brotli qu'il compresse lui-même, au niveau 4
+//  (vendor-Dbd1nKM8.js : 358 252 octets ; en qualité 11 : 310 072). Banc à froid (téléphone ×4, 9 Mbit/s) : Lage
+//  4,74 → 4,26 s à 390, 4,34 → 3,45 s à 1280 (br-4 → br-11) ; 6,50 → 5,29 Mo sur le fil.
+//  CLÉ `ASSETS_BROTLI_1221` (vars de wrangler, « aus » par défaut) ; les .br sont écrits au build par
+//  scripts/pose/brotli-vorab-1221.mjs (clé de build VITE_PERF_BROTLI_1221).
+//  AN, et SEULEMENT pour un GET/HEAD d'un fichier texte sous /assets/, sans Range, dont le navigateur accepte br :
+//  on demande `<fichier>.br` au serveur d'assets ; s'il existe (200, pas le repli HTML), il part tel quel avec le
+//  Content-Type du fichier d'origine, `Content-Encoding: br` (corps NON recompressé : encodeBody "manual"),
+//  `Vary: Accept-Encoding`, l'en-tête immuable et nosniff. Sinon (pas de .br — fichier repris d'un ancien build,
+//  petit fichier —, 404, erreur) : le chemin d'aujourd'hui, à l'identique. AUS : le chemin d'aujourd'hui, toujours.
+// ------------------------------------------------------------
+export const BROTLI_SCHALTER = "ASSETS_BROTLI_1221";
+export const BROTLI_TYPEN = Object.freeze({ ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".wasm": "application/wasm" });
+
+/** Pur : le Content-Type d'un fichier texte compressible sous /assets/ ; null sinon. */
+export function brotliTyp(pfad) {
+  if (!istAssetPfad(pfad)) return null;
+  const m = /(\.[a-z0-9]+)$/i.exec(String(pfad));
+  return (m && BROTLI_TYPEN[m[1].toLowerCase()]) || null;
+}
+
+/** Pur : le navigateur accepte-t-il br ? (jeton exact, « br;q=0 » refusé) */
+export function nimmtBr(acceptEncoding) {
+  return String(acceptEncoding || "").split(",").some((t) => { const [n, ...p] = t.trim().toLowerCase().split(";").map((x) => x.trim());
+    return n === "br" && !p.some((x) => /^q=0(\.0*)?$/.test(x)); });
+}
+
+/** Pur : l'adresse du .br à demander, ou null (chemin d'aujourd'hui). */
+export function brotliWahl(request, an) {
+  if (!an || !request) return null;
+  const m = String(request.method || "GET").toUpperCase();
+  if (m !== "GET" && m !== "HEAD") return null;
+  if (request.headers.get("range")) return null;
+  if (!nimmtBr(request.headers.get("accept-encoding"))) return null;
+  let u; try { u = new URL(request.url); } catch { return null; }
+  if (!brotliTyp(u.pathname)) return null;
+  u.pathname = u.pathname + ".br"; u.search = "";
+  return u.href;
+}
+
+/** La réponse brotli, ou null si le .br manque (le chemin d'aujourd'hui reprend la main). */
+export async function brotliAntwort(request, env, brUrl) {
+  const pfad = new URL(request.url).pathname;
+  const h = new Headers(); const inm = request.headers.get("if-none-match"); if (inm) h.set("if-none-match", inm);
+  let br; try { br = await env.ASSETS.fetch(new Request(brUrl, { method: request.method, headers: h })); } catch { return null; }
+  if (!br || (br.status !== 200 && br.status !== 304)) return null;
+  if (/text\/html/i.test(br.headers.get("content-type") || "")) return null;   // le repli SPA : pas de .br
+  const k = new Headers(br.headers);
+  k.set("content-type", brotliTyp(pfad));
+  k.set("content-encoding", "br");
+  k.set("vary", "Accept-Encoding");
+  k.set("cache-control", IMMUABLE);
+  k.set("x-content-type-options", "nosniff");
+  return new Response(br.status === 304 || request.method === "HEAD" ? null : br.body, { status: br.status, headers: k, encodeBody: "manual" });
+}
+
 export default {
   async fetch(request, env) {
+    const brUrl = brotliWahl(request, !!env && env[BROTLI_SCHALTER] === "an");
+    if (brUrl) { const r = await brotliAntwort(request, env, brUrl); if (r) return r; }
     const res = await env.ASSETS.fetch(request);
     let pfad;
     try { pfad = new URL(request.url).pathname; } catch { return res; }

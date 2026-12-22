@@ -30,6 +30,7 @@ import { V2LageKopf } from "../../V2LageKopf.jsx";
 import { V2Dossier } from "../../V2Dossier.jsx";
 import { echteVerdikte } from "../../../anschluss/echt.js";
 import { echtStand } from "../../../anschluss/__tests__/_echtWelt.js";
+import { ohneReiterEmoji, reiterKomplementListe } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -229,7 +230,7 @@ describe("⑥ gardes", () => {
   it("App.jsx, AssistentFrage.jsx, fichiers épinglés : identiques à la base", () => {
     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
       "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
-      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(vorParcours(p, lies(p)) === altVon(p) ? "" : `${p} modifié`).toBe("");
+      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(ohneReiterEmoji(vorParcours(p, lies(p)), p) === altVon(p) ? "" : `${p} modifié`).toBe("");
   });
   it("App.jsx : depuis la base, seul R7-FIX 7c9d345f77 (3 lignes existantes complétées, AUS = inchangé) ; aucune ligne ajoutée", () => {
     const vorher = alt("src/legacy/App.jsx"); const r7 = APP_R7("src/legacy/App.jsx");

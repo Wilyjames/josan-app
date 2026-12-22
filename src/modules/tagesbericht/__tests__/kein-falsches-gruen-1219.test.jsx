@@ -25,6 +25,7 @@ import { zieleLage, kalenderLage, berichteLage } from "../digzwLage.js";
 import { LernVorschlaegeAnsicht } from "../components/LernVorschlaege.jsx";
 import { NeuInTeam } from "../../maHeute/components/HeuteKarten.jsx";
 import { basisOrdner } from "../../../__tests__/_basisDatei.js";   // C2-ROUGES-URGENT (21.12) : les copies d'avant hors de src/ (course ENOENT des parcours de src/)
+import { ohneReiterEmoji, reiterKomplementListe } from "../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const WURZEL = path.resolve(__dirname, "../../../..");
 const PROD = "1ec2cda549";
@@ -139,7 +140,7 @@ describe("⑥ lot B · écrans", () => {
     expect(q).toContain("{...(keinFalschesGruenAn() && qs.some((q) => q && q.isError) ? { nichtGelesen: true } : {})} />;");
   });
   it("Rückzahlungen : Durchführung non lue → plus de « alles sauber » (sous la clé) ; le Leitstand épinglé n'est pas touché", () => {
-    expect(lies("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx")).toBe(execFileSync("git", ["show", `${PROD}:src/modules/kraftstoff/components/KraftstoffLeitstand.jsx`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
+    expect(ohneReiterEmoji(lies("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"), "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx")).toBe(execFileSync("git", ["show", `${PROD}:src/modules/kraftstoff/components/KraftstoffLeitstand.jsx`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
     const z = lies("src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx");
     expect(z).toContain("const durchUngelesen = keinFalschesGruenAn() && ((st) => ");
     expect(z).not.toMatch(/useQuery\(/);

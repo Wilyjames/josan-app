@@ -38,6 +38,7 @@ const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZE
 const APP_R7 = (p) => execFileSync("git", ["show", `7c9d345f77:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
 const basisVon = (p) => (p === "src/legacy/App.jsx" ? APP_R7(p) : basis(p));
 import { leitstandOhneErgaenzungen as ohneErgaenzungen } from "../../../__tests__/_leitstandErgaenzungen.js";   // arbitrage COORD 21:55 : UNE liste nommée des compléments permis de Leitstand.jsx (MZ-A, QUELLEN-L4, …) ; un complément inconnu reste et fait tomber la garde
+import { ohneReiterEmoji, reiterKomplementListe } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 const WC = (s) => s.split("\n").length;
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
@@ -246,7 +247,7 @@ describe("⑤ gardes", () => {
   it("hôtes : une ligne existante complétée, aucune ligne ajoutée", () => {
     for (const p of ["src/modules/ma-design/MaHeute.jsx", "src/modules/v2/ansicht/V2LageKopf.jsx", "src/modules/v2/ansicht/planHost.jsx"]) expect(WC(lies(p)), p).toBe(WC(basis(p)));
     expect(ohneErgaenzungen(lies("src/modules/zwillingRegler/leitstand/Leitstand.jsx")), "Leitstand.jsx à l'octet (banc V2-RACCORD)").toBe(basis("src/modules/zwillingRegler/leitstand/Leitstand.jsx"));
-    for (const p of ["src/legacy/App.jsx", "src/components/AssistentFrage.jsx"]) { try { expect(vorParcours(p, lies(p)), p).toBe(basisVon(p)); } catch (e) { if (!/ENOENT|exists on disk/.test(String(e))) throw e; } }
+    for (const p of ["src/legacy/App.jsx", "src/components/AssistentFrage.jsx"]) { try { expect(ohneReiterEmoji(vorParcours(p, lies(p)), p), p).toBe(basisVon(p)); } catch (e) { if (!/ENOENT|exists on disk/.test(String(e))) throw e; } }
   });
   it("App.jsx : depuis la base, seul R7-FIX 7c9d345f77 (3 lignes existantes complétées, AUS = inchangé) ; aucune ligne ajoutée", () => {
     const vorher = basis("src/legacy/App.jsx"); const r7 = APP_R7("src/legacy/App.jsx");

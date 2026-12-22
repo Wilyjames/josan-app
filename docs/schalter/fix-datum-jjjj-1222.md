@@ -15,9 +15,11 @@ Wochenplan, Kraftstoff, Fuhrpark, LN, Verwaltung …). Kein neues Recht, kein Lo
 | Vorher | AN |
 |---|---|
 | `dateLabel()` : « 21.12.26 » (Material : « Mo 21.12.26 · Di 22.12.26 ») | « 21.12.2026 » (« Mo 21.12.2026 · Di 22.12.2026 ») |
+| Datencenter (Dokumente, Fiche, Auswahl, Zeitstempel) : « 21.12.26 » | « 21.12.2026 » |
+| Dispo-Posteingang : « 21.12.26 » | « 21.12.2026 » |
 
-**Unverändert** : `weekLabel()` (« KW 52 · 21.12-27.12.26 », Bereich im Wochenwähler) — gemessen bei 390 : mit vierstelligem
-Jahr wird er abgeschnitten (« 27.12.20… ») ; die KW nennt die Woche eindeutig. Ebenso `weekTagFor()` — die gespeicherte Wochenkennung (« 21.12-27.12.26 ») ist ein DATENschlüssel, keine Anzeige ;
+**Unverändert (bewusst, mit COORD2 abgestimmt)** : `weekLabel()` (« KW 52 · 21.12-27.12.26 », Bereich im Wochenwähler) — gemessen bei 390 : mit vierstelligem
+Jahr wird er abgeschnitten (« 27.12.20… ») ; die KW nennt die Woche eindeutig. Kurzes Jahr also NUR im Wochenwähler ; jedes andere Datum zeigt TT.MM.JJJJ. Ebenso `weekTagFor()` — die gespeicherte Wochenkennung (« 21.12-27.12.26 ») ist ein DATENschlüssel, keine Anzeige ;
 sie bleibt Byte für Byte gleich (banc ③). Kein Datum wird anders gelesen oder gespeichert.
 
 ## Rückweg
@@ -32,15 +34,18 @@ Seule. Indépendante des clés CSS `css:v2_*_1222`.
 
 ## Fichiers
 - `src/lib/dates.js` — clé, `jahrStelle()`, `dateLabel()` (deux formateurs gardés : « dateLabel » et « dateLabelJJJJ »).
-- Non touchés (signalé) : `src/modules/datencenter/components/{DokumentFiche,DatencenterView,DokumentWaehler}.jsx` et
-  `src/modules/chat/components/DispoPosteingang.jsx` écrivent leur propre `year: "2-digit"` ; `DatencenterView.jsx` et
-  `DispoPosteingang.jsx` sont figés par les gardes de `fix:dossier_audit_3_1219` (chaque ligne changée doit porter cette clé).
-  `jahrStelle()` est exportée pour eux : un lot qui lève ces gardes peut les brancher en une ligne chacun.
+- P4b (ordre COORD2 22.12 : la règle TT.MM.JJJJ passe avant le gel de `fix:dossier_audit_3_1219`) :
+  `src/modules/datencenter/components/{DokumentFiche,DatencenterView,DokumentWaehler}.jsx` et
+  `src/modules/chat/components/DispoPosteingang.jsx` — leur `year: "2-digit"` devient `year: jahrStelle()` (+ l'import).
+  Gardes de `fix:dossier_audit_3_1219` mises à jour, sans rien retirer : les listes fermées
+  (`src/__tests__/c3-dossier-audit-3-1219/_hoteKomplemente.js`) nomment ces 5 compléments un à un (toute autre ligne reste ROUGE,
+  contre-épreuves inchangées) ; la garde ③ admet aussi une ligne qui porte `jahrStelle(`.
 
 ## Bancs
 - `src/lib/__tests__/datum-jjjj-1222.test.js` : ① AUS (absente, « aus », « AN », true, vide, lecteur qui lève) = hier, sur une
   série de dates, UTC et Berlin ; ② AN = TT.MM.JJJJ (dateLabel, Intl via jahrStelle ; weekLabel inchangé) ; ③ `weekTagFor` inchangé ;
-  ④ `jahrStelle()` suit la clé.
+  ④ `jahrStelle()` suit la clé ; les 4 fichiers Datencenter/Posteingang l'utilisent et, sans elle, sont ceux de h88 à l'octet.
+- Gardes `src/__tests__/c3-dossier-audit-3-1219/` (1219, hote, aus) : vertes avec les compléments nommés.
 - Vraie app (scripts/c2-css-ressourcen/releve.mjs, banc PGlite, données inventées) : Material, Kraftstoff, Unterkunft, Wochenplan
   à 390 / 1280 AN : 0 erreur, 0 défilement en largeur.
 

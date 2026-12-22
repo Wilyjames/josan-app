@@ -250,6 +250,7 @@ const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZE
 const APP_R7 = (p) => execFileSync("git", ["show", `7c9d345f77:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
 const basisVon = (p) => (p === "src/legacy/App.jsx" ? APP_R7(p) : basis(p));
 import { leitstandOhneErgaenzungen as ohneErgaenzungen } from "../../__tests__/_leitstandErgaenzungen.js";   // arbitrage COORD 21:55 : UNE liste nommée des compléments permis de Leitstand.jsx (MZ-A, QUELLEN-L4, …) ; un complément inconnu reste et fait tomber la garde
+import { ohneReiterEmoji, reiterKomplementListe } from "../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 const WC = (s) => (s.match(/\n/g) || []).length;
 // K-BANCS-PROD-T5 (COORD3 00:01Z, même cause que warum-1218) : LISTE FERMÉE des blocs des lots postérieurs à la base qui touchent ces
 // écrans, retirés AVANT le compte de lignes (« nachher » → « vorher ») ; chaque bloc trouvé EXACTEMENT une fois, sinon NON PROUVÉ.
@@ -299,7 +300,7 @@ describe("⑤ gardes", () => {
   it("App.jsx, AssistentFrage.jsx et les fichiers épinglés : identiques à la base", () => {
     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
       "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
-      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"]) expect((p.endsWith("leitstand/Leitstand.jsx") ? ohneErgaenzungen(lies(p)) : vorParcours(p, lies(p))) === basisVon(p) ? "" : `${p} modifié`).toBe("");
+      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"]) expect((p.endsWith("leitstand/Leitstand.jsx") ? ohneErgaenzungen(lies(p)) : ohneReiterEmoji(vorParcours(p, lies(p)), p)) === basisVon(p) ? "" : `${p} modifié`).toBe("");
   });
   it("App.jsx : depuis la base, seul R7-FIX 7c9d345f77 (3 lignes existantes complétées, AUS = inchangé) ; aucune ligne ajoutée", () => {
     const vorher = basis("src/legacy/App.jsx"); const r7 = APP_R7("src/legacy/App.jsx");

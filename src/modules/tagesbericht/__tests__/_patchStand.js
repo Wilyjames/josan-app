@@ -38,6 +38,7 @@ import { vorParcours } from "../../../__tests__/c2-parcours-1222/_komplemente.js
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { ohneReiterEmoji, reiterKomplementListe } from "../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const ROOT = process.cwd();
 const lies = (...t) => vorParcours(t.join("/"), fs.readFileSync(path.join(ROOT, ...t), "utf8"));
@@ -152,7 +153,7 @@ export function patchStand() {
     if (!s.extrait) { B[s.wer] = bloeckeAus(lies("docs", "tagesbericht", s.doc)); continue; }
     const k = SCHICHTEN.indexOf(s);
     const frueher = (n) => { for (const t of SCHICHTEN.slice(0, k).reverse()) { const b = (B[t.wer] || []).find((x) => x.datei === "app" && x.n === n); if (b) return b.nachher; } return null; };
-    const r = extraitBloecke(lies("docs", s.dir || "tagesbericht", s.doc), frueher, s.doc, lies(...DATEIEN.app.pfad.split("/")).split("\n"));   // M9 B6bis-2 (30.11) : le doc de la couche sous docs/<dir> (hier : docs/tagesbericht seul)
+    const r = extraitBloecke(lies("docs", s.dir || "tagesbericht", s.doc), frueher, s.doc, ohneReiterEmoji(lies(...DATEIEN.app.pfad.split("/")), DATEIEN.app.pfad).split("\n"));   // M9 B6bis-2 (30.11) : le doc de la couche sous docs/<dir> (hier : docs/tagesbericht seul)
     B[s.wer] = r.bloecke; fehler.push(...r.fehler);
   }
   for (const s of SCHICHTEN) {
@@ -175,7 +176,9 @@ export function patchStand() {
   });
   const dateien = {};
   for (const [id, d] of Object.entries(DATEIEN)) {
-    const live = lies(...d.pfad.split("/"));
+    // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12) : la couche la plus récente, défaite d'abord — ses compléments
+    // nommés (liste fermée c2-reiter-emoji-1222/_komplemente.js, sinon l'aide lève) ; tout le reste se lit comme avant.
+    const live = ohneReiterEmoji(lies(...d.pfad.split("/")), d.pfad);
     const liveZeilen = live.split("\n");
     const plan = SCHICHTEN.map((s) => ({ ...s, bloecke: B[s.wer].filter((b) => b.datei === id) }));
     const nr = awkNR(live);
