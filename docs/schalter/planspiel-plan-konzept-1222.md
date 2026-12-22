@@ -35,3 +35,9 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
 ## Morceaux
 - `design/` (C2-PLAN-DESIGN) : jetons, composants communs, reprise de la feuille. FORME SEULEMENT : aucune donnée, aucune lecture,
   aucune écriture. AN : une feuille `<style id="ps1215-plan1222-design">` posée en dernier dans `<head>` ; AUS : elle n'existe pas.
+
+## Einstellen (c2/plan-einstellen-1222)
+AN : die Frage « Einstellen » zeigt zuerst « Was willst du verbessern? », « Wer vertritt wen », « Was der Zwilling darf », « Hat es gewirkt » ;
+der Reiter « Einstellen » einer Fiche zeigt zuerst höchstens drei Regler dieses Ortes. Die bisherigen Einstellungen bleiben darunter, eingeklappt.
+Ohne angeschlossenen Katalog (`app.reglerPorten`, plan1222/regler) bleibt der bisherige Schirm. AUS : nichts geladen, nichts gesetzt.
+Code : `host/einstellen/einfach1222/`, Anschluss in `host/plan1222/tor.js`. Lohn ist nur sichtbar.
