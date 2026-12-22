@@ -134,3 +134,46 @@ pas au banc) peut être mémorisée par md5(texte du pas) + empreinte du code de
 Gain estimé (non mesuré) ≈ −50 % sur netz_eskalation_lesen une fois la mémoire chaude. Demande de restructurer le juge de
 paie (`netz_reglage_schutz`) : à faire comme lot séparé, prouvé sur les 252 pas et les bancs `netz-reglage-schutz-*-1204`.
 `netz_automatik_heute` est STABLE (ne peut pas écrire une mémoire) et passe par `netz_motor_stufe` : même famille, non traité.
+
+## 5. (A) Démarrage de l'app — mesure au téléphone simulé et leviers (22.12, accord COORD2)
+
+Banc `scripts/c2-vitesse/app.mjs --drossel 4,9000,60` (CPU ×4, 9 Mbit/s, 60 ms, **gzip comme la prod**), build de la base
+h84, Chefin, Berlin, clés de prod AN, monde inventé grossi. Temps depuis le clic « Anmelden » :
+
+| | 390 | 1280 |
+|---|---|---|
+| Formulaire affiché (depuis l'ouverture) | 1,3 s | 1,1 s |
+| **Lage dessinée** | **6,5 s** | **6,0 s** |
+| Calme | 11,7 s | 9,4 s |
+| Sans compression (`--roh`) | Lage 17,6 s | 15,6 s |
+
+Chronologie (390) : 0–0,25 s session et droits ; **0,25 → 3,6 s : aucun appel réseau**, c'est l'exécution de la coque
+statique d'App (≈ 16 Mo de JS déjà téléchargés pendant le formulaire) ; 3,6–4,0 s lectures du plan ; 3,8–4,7 s
+geteilt-ma / geteilt-spaet / geteilt-mz (5,9 Mo bruts) puis ZentraleBand, V2Tafel, tagesbericht ; 4,7–6,3 s une cascade de
+lectures que ces morceaux déclenchent (profondeur 11) ; Lage à 6,5 s.
+
+**Ce que le découpage du build peut gagner : presque rien.** Graphe des modules dumpé au build : sur les 9,39 Mo de `geteilt`,
+**0,36 Mo seulement** ne sont pas exécutés avant la Lage (Assistent, 49 modules). Le démarrage exécute vraiment ≈ 16 Mo parce que
+`legacy/App.jsx` (épinglé) importe STATIQUEMENT presque toute l'app (≈ 21 Mo de source dans sa coque). Redécouper les fichiers
+ne change pas ce qui doit être exécuté. Aucun redécoupage livré (pas de gain mesurable).
+
+Les vrais leviers, par poids exclusif (ce qui sort de la coque d'App si on coupe ce seul lien ; octets de source) :
+| Poids | Module | Tiré par | Remarque |
+|---|---|---|---|
+| 2,3 Mo + 1,4 | `styles.js` → `styles/qualitaet.js` | 11 modules | CSS-en-JS de tous les écrans ; découpe par écran = gros lot |
+| 1,16 Mo | `lib/zwilling/katalogTor.js` → `planspiel1215/lesen/ablaeufeV2_1216.gen.json` (1,08 Mo) | netzVorschlaege, katalog, ablaufNetz | lu de façon SYNCHRONE sous concept:jumeau_ablaeufe_1216 (AN en prod) : il faut un préchargement + appelants asynchrones |
+| 0,46 Mo | `zwillingRegler/leitstand/Leitstand.jsx` | Lage, GfKette | dans la Lage elle-même |
+| 0,22 / 0,22 / 0,20 / 0,16 / 0,16 / 0,15 Mo | ZwillingModulBand (épinglé), f5bAppHosts, MaHeuteTor, GfAbteilungLeiste, GlobalSearch, StammdatenSchirm | import statique d'**App.jsx** | passer en `faul()` = changer des lignes d'App.jsx (épinglé) |
+
+Pour descendre sous 3 s au téléphone, il faut sortir plusieurs Mo de la coque d'App : ① le JSON du catalogue V2 (1 Mo,
+préchargé au repos, appelants rendus asynchrones), ② les écrans importés statiquement par App.jsx (≈ 1,1 Mo, demande
+une exception à l'épinglage ou une voie C22 par écran), ③ le CSS-en-JS par écran (3,7 Mo). Chacun est un lot à part, avec
+une clé de build AUS (comme `perf:mz_schnell_1218`) et sa mesure avant/après sur ce banc. Non commencé ici : décision COORD2.
+
+## 6. (B) P3 — `perf:netz_wort_memo_1221` (livré)
+`c2/vitesse-p3-1221` @ 4421d5acb9 (empilé sur P2). Migration `20261222110000_perf_netz_wort_memo_1221.sql` + inverse. La
+partie « mots » du juge `netz_reglage_schutz` (3 fonctions pures) est lue dans une mémoire indexée par md5(empreinte du code
+|| texte) ; tout le reste du juge est recalculé à chaque appel. Banc 5/5 UTC+Berlin : 6 cartes de clés du juge, 252 pas +
+40 titres pièges + les titres de la revue M3 ; mémoire froide et chaude = AUS à l'octet ; netz_eskalation_lesen identique ;
+lecture seule (rien écrit, même verdict) ; empreinte (code changé → ancienne mémoire ignorée) ; inverse au caractère.
+**netz_eskalation_lesen (médiane de 5, mémoire chaude) : UTC 716 → 270 ms, Berlin 838 → 276 ms (≈ −65 %).** Prod : nicht gemessen.
