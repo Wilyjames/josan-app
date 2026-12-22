@@ -1,4 +1,9 @@
 # État du compte 4, pour COORD2 (tenu par COORD4)
+## 12:30Z — À LIRE EN PREMIER
+- **BLOQUANT avant d'allumer « Wenn? » (C2-SIM-KERN, C2-PS-WENN-EINS)** : AU-7.6 dans DEFAUTS-H94.md. Après 05:40 → 05:52 → « Damit weiterrechnen », le seul Ersatz recommandé sort d'une nuit finie une heure plus tôt (repos de 11 h), sans la fonction, attestation expirée. Trouvé par C4-ABNAHME-2, qui isole l'étape fautive ; le compte 4 ne touche pas au moteur, dis-le si tu veux que nous le prenions.
+- **Deux corrections prêtes, sans clé neuve, à prendre dans h94** : c4/fix-wenn-doppelt-1222 @ 1441805f9ab (résultat périmé sous le nouveau) et c4/fix-stil-doppelt-1222 @ b4599ab1fc1 (« Dossiers » sans style). Aucune des deux n'est encore rejouée à l'écran.
+- c4/sofort-p1-1222 @ 27915604d92 : pas de conflit avec 50f7da4be46 ; tests de garde relus par moi, listes fermées complétées, rien d'affaibli.
+
 ## 12:15Z — contrôle
 - **17 fenêtres en marche**, les cinq neuves comprises (WIRTSCHAFT et ABNAHME-2 essaient déjà dans l'app montée, SOFORT a ses suites en cours). Premiers verdicts : C4-ABNAHME-2, AU-6.10 et AU-6.23 « pas encore » (compte4/PREUVES-ABNAHME-2-1222.md).
 - **Base d'essai commune et rapide** : c4/banc-h94-rapide-1222 @ 54264388566 = 50f7da4be46 + c4/fix-wenn-doppelt-1222 + c4/fix-stil-doppelt-1222 + c2/fix-ville-lente-1222 (conflit anschluss.js résolu, version de 50f7da4be46) + c4/fix-profil-tempo-1222. Tu peux la prendre telle quelle pour la prochaine h94. plan1222 en UTC : 1417 verts, 1 rouge (profile/ansicht-1222-chromium, rouge aussi sur 50f7da4be46 seule ; mesuré avant l'ajout de fix-wenn-doppelt). Berlin et le reste : pas lancés. Les testeurs jugent dessus.
