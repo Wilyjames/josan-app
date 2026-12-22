@@ -6,7 +6,7 @@ import { q1KonzeptAn, systemFaelle, fristenSoll, bilanzSchluss, FRIST_HIER, vert
 import { projektSoll, bilanzStunden, aktiveProjekte, ketteVoll } from "../leitstand/kette.js";
 import { stundenVoll } from "../leitstand/ziele.js";
 import { fristWirkt } from "../leitstand/fristenWirken.js";
-import { trackerParameter } from "../../projekte/trackerEinstellungen.js";
+import { trackerParameter } from "../../projekte/trackerEinstellungen.js"; import { einFenster, wochenEinFenster } from "../../../lib/einFenster1222.js";
 
 const zeitraum = (p) => { try { return trackerParameter(p) || {}; } catch { return {}; } };
 
@@ -36,7 +36,8 @@ export function q1SollOptionen(daten, heute = "", einsaetze = null) {
   let e = Array.isArray(einsaetze) ? einsaetze : null;
   if (!e) {
     try {
-      e = ketteVoll(Array.isArray(daten.weeks) ? daten.weeks : [], { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte || [], stand: daten.stand, vorschau: false }).einsaetze;
+      const fe = einFenster(heute);   // PLAN 1222 (fix:ein_fenster_1222) : les échéances se lisent sur la fenêtre commune, comme au Leitstand ; AUS : null, toutes les semaines lues
+      e = ketteVoll(Array.isArray(daten.weeks) ? wochenEinFenster(daten.weeks, heute) : [], { ...(fe ? { bis: fe.bis, wahr: daten.wahr || null } : {}), lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte || [], stand: daten.stand, vorschau: false }).einsaetze;
     } catch { e = []; }
   }
   const tage = fristTage();
