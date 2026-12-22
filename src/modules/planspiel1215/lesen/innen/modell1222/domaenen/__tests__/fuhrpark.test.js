@@ -21,8 +21,8 @@ const m = (x, q, o) => { const r = modell({ gelesen: Q(x, q), ...O, ...o }); hae
 describe("Fuhrpark — l'état réel de chaque véhicule", () => {
   it("chaque véhicule est à sa place, avec sa cause et ses seuls gestes possibles", () => {
     const r = m(); reineQuelle("fuhrpark.js");
-    const lage = Object.fromEntries(r.objekte.map((o) => [o.id.slice(9), [o.stufe, o.zustand]]));
-    expect(lage).toEqual({ 1: ["vergeben", "ok"], 2: ["frei", "ok"], 3: ["werkstatt", "blockiert"], 4: ["gesperrt", "blockiert"], 5: ["bald", "offen"], 6: ["stillgelegt", "ohne"] });
+    const lage = Object.fromEntries(r.objekte.filter((o) => o.id.startsWith("fahrzeug:")).map((o) => [o.id.slice(9), [o.stufe, o.zustand]]));
+    expect(lage).toEqual({ 1: ["vergeben", "ok"], 2: ["frei", "ok"], 3: ["werkstatt", "blockiert"], 4: ["pruefen", "blockiert"], 5: ["pruefen", "offen"], 6: ["stillgelegt", "ohne"] });
     const n = (id) => finde(r, `fahrzeug:${id}`).gesten.map((x) => x.name);
     expect(n(1)).toEqual(["Zeitraum mit Fahrer planen", "Fahrer vom Fahrzeug nehmen"]);
     expect(n(2)).toEqual(["Fahrer zuordnen", "Zeitraum mit Fahrer planen"]);
@@ -40,14 +40,14 @@ describe("Fuhrpark — l'état réel de chaque véhicule", () => {
   it("le TÜV se juge comme dans l'app, au jour près", () => {
     for (const d of ["2026-12-21", "2026-12-22", "2027-01-21", "2027-01-22"]) {
       const app = tuevInfo(d, JETZT), o = finde(m({ fahrzeuge: [f("9", { tuevBis: d })] }), "fahrzeug:9");
-      expect(o.stufe, d).toBe(app.stufe === "abgelaufen" ? "gesperrt" : app.stufe === "ok" ? "frei" : "bald");
+      expect(o.stufe, d).toBe(app.stufe === "ok" ? "frei" : "pruefen");
     }
     expect(TUEV_BALD_TAGE).toBe(30); expect(FAHRZEUG_STATUS).toEqual(["verfuegbar", "unterwegs", "werkstatt", "stillgelegt"]);
   });
   it("le permis bloque comme dans l'app", () => {
     for (const [fs, ok] of [[null, false], [{ nummer: "1", gueltigBis: "2026-12-21" }, false], [{ nummer: "1", gueltigBis: "2026-12-22" }, true], [{ nummer: "1" }, true]]) {
       expect(fuehrerscheinStatus(fs, JETZT).fahrbereit).toBe(ok);
-      expect(finde(m({ fuehrerscheine: { m1: fs } }), "fahrzeug:1").stufe).toBe(ok ? "vergeben" : "gesperrt");
+      expect(finde(m({ fuehrerscheine: { m1: fs } }), "fahrzeug:1").stufe).toBe(ok ? "vergeben" : "pruefen");
     }
   });
   it("sans Übernahme signée : à faire ; Versicherung finie : arrêté", () => {
@@ -82,6 +82,6 @@ describe("Fuhrpark — l'état réel de chaque véhicule", () => {
     expect(modell({ gelesen: Q(), ...O, rechte: ["fuel"] }).verweigert).toBe(true);
     expect(JSON.stringify(m({}, {}, { profil: null }))).not.toMatch(/Anna|Bert/);
     const ich = m({}, {}, { profil: "mitarbeiter", selbst: "m1" });
-    expect(ich.objekte.map((o) => o.id)).toEqual(["fahrzeug:1"]); expect(ich.objekte[0].gesten).toEqual([]);
+    expect(ich.objekte.map((o) => o.id)).toEqual(["fahrzeug:1", "bestand:fahrzeug", "bestand:kfzkosten"]); expect(ich.objekte[0].gesten).toEqual([]);
   });
 });

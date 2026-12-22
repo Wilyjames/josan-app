@@ -1,6 +1,6 @@
 // C2-PS-INNEN-W2 · 22.12.2026 — banc du modèle « Unterkunft » (données inventées).
 import { describe, it, expect } from "vitest";
-import { modell, NACHFASS_TAGE, VERTRAG_TAGE } from "../unterkunft.js";
+import { modell, STUFEN, NACHFASS_TAGE, VERTRAG_TAGE } from "../unterkunft.js";
 import { NACHFASS_TAGE as APP_NACHFASS, VERTRAG_WARNUNG_TAGE, nachfassLage, bettenNamen, kuendigungsDeadline } from "../../../../../../unterkunft/logic.js";
 import { haeltVertrag, reineQuelle, finde, gesten } from "./_vertragW2.js";
 
@@ -27,9 +27,9 @@ describe("Unterkunft — les nuits et les lits", () => {
   const m = modell({ gelesen: Q, ...O });
   it("tient le contrat ; sept nuits du lundi au dimanche", () => {
     haeltVertrag(m); reineQuelle("unterkunft.js"); reineQuelle("_hilfeW2.js");
-    expect(m.achse.art).toBe("zeit");
-    expect(m.achse.stufen).toHaveLength(7);
-    expect(m.achse.stufen[1]).toEqual({ id: "2026-12-22", name: "Nacht Di 22.12.2026" });
+    expect(m.achse).toEqual({ art: "fluss", stufen: STUFEN });
+    expect(finde(m, "bett:u1:B2").naechte).toHaveLength(7);
+    expect(finde(m, "bett:u1:B2").naechte[1].tag).toBe("2026-12-22");
   });
   it("un lit occupé sans fin : Auszug heute, jamais « Auszug zurücknehmen » ni « Einquartieren »", () => {
     const o = finde(m, "bett:u1:B1");
@@ -41,13 +41,13 @@ describe("Unterkunft — les nuits et les lits", () => {
   });
   it("deux personnes la même nuit : blockiert, posé sur cette nuit, les deux noms", () => {
     const o = finde(m, "bett:u1:B2");
-    expect(o).toMatchObject({ zustand: "blockiert", stufe: "2026-12-23", frist: "23.12.2026" });
+    expect(o).toMatchObject({ zustand: "blockiert", stufe: "zuweisen", tag: "2026-12-23", frist: "23.12.2026" });
     expect(o.grund).toContain("Bert Beispiel und Cora Probe");
     expect(o.naechte.map((n) => n.zustand)).toEqual(["belegt", "belegt", "doppelt", "belegt", "belegt", "belegt", "belegt"]);
   });
   it("un séjour à venir se retire, il ne se termine pas ; des nuits restent libres", () => {
     const o = finde(m, "bett:u1:B3");
-    expect(o.stufe).toBe("2026-12-25");
+    expect([o.stufe, o.tag]).toEqual(["bewohnt", "2026-12-25"]);
     expect(gesten(o)).toEqual(["unterkunft.aufenthaltEntfernen", "unterkunft.belegungAendern", "unterkunft.belegen"]);
   });
   it("un lit libre propose seulement d'y loger quelqu'un", () => {
@@ -86,24 +86,24 @@ describe("Unterkunft — les nuits et les lits", () => {
   it("Haus voll et Haus beendet : blockiert", () => {
     const voll = modell({ gelesen: { ...Q, unterkuenfte: [{ ...U1, plaetze: 1 }] }, ...O });
     haeltVertrag(voll);
-    expect(finde(voll, "ueberbelegt:u1")).toMatchObject({ zustand: "blockiert", stufe: "2026-12-21" });
+    expect(finde(voll, "ueberbelegt:u1")).toMatchObject({ zustand: "blockiert", stufe: "zuweisen" });
     const zu = modell({ gelesen: { ...Q, unterkuenfte: [{ ...U1, status: "Beendet" }] }, ...O });
     expect(finde(zu, "bett:u1:B1").zustand).toBe("blockiert");
     expect(gesten(finde(zu, "bett:u1:B4"))).toEqual([]);
   });
   it("Zuordnung : la première nuit où il manque du monde ; terminée = absente", () => {
-    expect(finde(m, "zuordnung:z1")).toMatchObject({ zustand: "offen", stufe: "2026-12-21", art: "baustelle" });
+    expect(finde(m, "zuordnung:z1")).toMatchObject({ zustand: "offen", stufe: "bedarf", art: "baustelle" });
     expect(finde(m, "zuordnung:z2")).toBeUndefined();
   });
   it("qui travaille sans lit sur une Baustelle logée est nommé ; heures sans fin de Schicht = non lues", () => {
     const o = finde(m, "ohnebett:m9");
-    expect(o).toMatchObject({ art: "person", stufe: "2026-12-22", stunden: null, zustand: "offen" });
+    expect(o).toMatchObject({ art: "person", stufe: "bedarf", stunden: null, zustand: "offen" });
     expect(finde(m, "ohnebett:m1")).toBeUndefined();
     expect(m.nichtGelesen).toEqual(["Ende der Schichten (Stunden)"]);
   });
   it("problèmes : gestes selon l'état, texte libre jamais repris, jour de Berlin", () => {
     expect(gesten(finde(m, "problem:p1"))).toEqual(["unterkunft.problemUebernehmen", "unterkunft.problemErledigen"]);
-    expect(finde(m, "problem:p1").stufe).toBe("2026-12-21");
+    expect(finde(m, "problem:p1").stufe).toBe("klaeren");
     expect(gesten(finde(m, "problem:p2"))).toEqual(["unterkunft.problemErledigen"]);
     expect(finde(m, "problem:p3")).toBeUndefined();
   });

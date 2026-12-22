@@ -52,8 +52,8 @@ describe("Kraftstoff — le chemin d'une Anfrage", () => {
     expect(rz).toMatchObject({ stufe: "rueckzahlung", zustand: "offen" }); expect(gesten(rz)).toEqual(["kraftstoff.rueckzahlungErledigen", "kraftstoff.vorschussFehlend"]);
     expect(eine("angenommen", { ...tx(5), beleg: { status: "fehlt", ablehnungen: [{ grund: "geheim" }] } }).grund).toMatch(/abgelehnt, ein neuer fehlt/);
   });
-  it("un dossier clos sort du tableau la semaine d'après ; retirée ou effacée : absente", () => {
-    expect(m([an("a", "abgeschlossen", { schichtInfo: { datum: "2026-12-07" }, updatedAt: "2026-12-10T08:00:00Z" }), an("b", "storniert"), an("c", "eingereicht", { geloescht: true })]).objekte).toEqual([]);
+  it("un dossier clos rejoint les anciens la semaine d'après ; effacée : absente", () => {
+    expect(m([an("a", "abgeschlossen", { schichtInfo: { datum: "2026-12-07" }, updatedAt: "2026-12-10T08:00:00Z" }), an("b", "storniert"), an("c", "eingereicht", { geloescht: true })]).objekte.map((o) => [o.id, o.enthaelt, o.stufe])).toEqual([["bestand:anfrage", ["anfrage:a", "anfrage:b"], "fertig"]]);
   });
   it("corbeille de la semaine ; ni paie, ni texte libre", () => {
     const r = m([an("a", "angenommen", tx(5))], { tankbelegPapierkorb: [{ id: "p1", deletedAt: "2026-12-21T08:00:00Z" }, { id: "p2", deletedAt: "2026-11-01T08:00:00Z" }] });

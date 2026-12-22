@@ -13,14 +13,23 @@ import {
   txt, liste, istObj, tagAus, datumDe, tageBis, mehr, woche, leser, personen, WOCHENTAG,
   schichtenVon, stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht,
 } from "./_hilfeW2.js";
+import { mitBestand } from "./_bestandW2.js";
+import { lesenInnenFuhrpark } from "../../fuhrpark.js";
 
 export const DOMAENE = "fuhrpark";
 export const ANSICHTEN = Object.freeze(["fzliste", "fzzuord", "fzprotokoll", "fzpostfach", "fzereignis", "fzwartung", "fzfahrten"]);
 export const FRAGE = "Welches Fahrzeug kann fahren, welches steht, und warum?";
 export const STUFEN = Object.freeze([
-  { id: "wartet", name: "Wartet auf eine Entscheidung" }, { id: "gesperrt", name: "Darf nicht fahren" }, { id: "werkstatt", name: "In der Werkstatt" },
-  { id: "bald", name: "Fährt, Frist läuft ab" }, { id: "vergeben", name: "Fährt mit Fahrer" }, { id: "frei", name: "Frei und fahrbereit" }, { id: "stillgelegt", name: "Stillgelegt" },
+  { id: "anfrage", name: "Anfrage beantworten" }, { id: "frei", name: "Bereit zur Übergabe" }, { id: "vergeben", name: "Im Einsatz" },
+  { id: "pruefen", name: "Prüfen und verlängern" }, { id: "werkstatt", name: "Panne und Werkstatt" }, { id: "stillgelegt", name: "Außer Dienst" },
 ]);
+/** Où va ce que le lecteur d'hier montre et qui n'a pas de véhicule à l'écran. */
+const RAEUME = {
+  sonst: ["stillgelegt", "dokument", "weiterer Eintrag", "weitere Einträge"], fahrzeug: ["frei", "fahrzeug", "weiteres Fahrzeug", "weitere Fahrzeuge"], zuordnung: ["vergeben", "dokument", "Zuordnung", "Zuordnungen"],
+  panne: ["werkstatt", "signal", "erledigte Panne", "erledigte Pannen"], unfall: ["werkstatt", "signal", "Unfall", "Unfälle"], fahrzeuganfrage: ["anfrage", "antrag", "beantwortete Anfrage", "beantwortete Anfragen"],
+  protokoll: ["frei", "dokument", "Protokoll", "Protokolle"], versicherung: ["pruefen", "dokument", "Versicherung", "Versicherungen"], kfzkosten: ["pruefen", "rechnung", "Kfz-Kosten-Eintrag", "Kfz-Kosten-Einträge"], dokument: ["pruefen", "dokument", "Dokument im Fahrzeugpostfach", "Dokumente im Fahrzeugpostfach"],
+};
+const GLEICH = (id) => id.replace(/^ereignis:/, "panne:").replace(/^fahrzeuganfrage:/, "anfrage:");
 export const TUEV_BALD_TAGE = 30;   // fuhrpark/logic.js#tuevInfo : « bald » à 30 jours
 const FREIGABE_SCHLUESSEL = "fuhrpark:gf11_reparatur_freigabe";
 
@@ -90,12 +99,12 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
 
     let stufe, zustand, grund, frist = tuev, wer = "Fuhrpark";
     if (st === "stillgelegt") { stufe = "stillgelegt"; zustand = jetzt ? "offen" : "ohne"; grund = jetzt ? "Das Fahrzeug ist stillgelegt, hat aber noch einen Fahrer." : "Das Fahrzeug ist stillgelegt."; frist = null; }
-    else if (tuevWeg) { stufe = "gesperrt"; zustand = "blockiert"; grund = `Der TÜV ist seit ${datumDe(tuev)} abgelaufen, das Fahrzeug darf nicht fahren.`; }
+    else if (tuevWeg) { stufe = "pruefen"; zustand = "blockiert"; grund = `Der TÜV ist seit ${datumDe(tuev)} abgelaufen, das Fahrzeug darf nicht fahren.`; }
     else if (st === "werkstatt") { stufe = "werkstatt"; zustand = "blockiert"; grund = `Das Fahrzeug ist in der Werkstatt${jetzt ? ` und fehlt ${nameVon(jetzt)}` : ""}.`; frist = null; }
-    else if (fs === "blockiert") { stufe = "gesperrt"; zustand = "blockiert"; grund = `Der Führerschein von ${nameVon(jetzt)} ist abgelaufen.`; }
-    else if (fs === false) { stufe = "gesperrt"; zustand = "blockiert"; grund = `Für ${nameVon(jetzt)} ist kein Führerschein eingetragen.`; }
-    else if (versichert === false) { stufe = "gesperrt"; zustand = "blockiert"; grund = "Die eingetragene Versicherung läuft nicht mehr."; }
-    else if (rest != null && rest <= TUEV_BALD_TAGE) { stufe = "bald"; zustand = "offen"; grund = rest === 0 ? "Der TÜV endet heute." : `Der TÜV endet in ${mehr(rest, "Tag", "Tagen")}, am ${datumDe(tuev)}.`; }
+    else if (fs === "blockiert") { stufe = "pruefen"; zustand = "blockiert"; grund = `Der Führerschein von ${nameVon(jetzt)} ist abgelaufen.`; }
+    else if (fs === false) { stufe = "pruefen"; zustand = "blockiert"; grund = `Für ${nameVon(jetzt)} ist kein Führerschein eingetragen.`; }
+    else if (versichert === false) { stufe = "pruefen"; zustand = "blockiert"; grund = "Die eingetragene Versicherung läuft nicht mehr."; }
+    else if (rest != null && rest <= TUEV_BALD_TAGE) { stufe = "pruefen"; zustand = "offen"; grund = rest === 0 ? "Der TÜV endet heute." : `Der TÜV endet in ${mehr(rest, "Tag", "Tagen")}, am ${datumDe(tuev)}.`; }
     else {
       stufe = jetzt ? "vergeben" : "frei"; zustand = "ok";
       grund = jetzt ? `Fährt mit ${nameVon(jetzt)}.` : "Kein Fahrer, kann vergeben werden.";
@@ -122,10 +131,10 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       beweise: !PK ? null : letzte ? `${txt(letzte.art) === "rueckgabe" ? "Rückgabe" : "Übernahme"} unterschrieben am ${datumDe(letzte.ts) || "unbekanntem Tag"}.` : "Kein unterschriebenes Protokoll.",
       fehlt: zustand === "ok" ? "Nichts." : grund,
       gesten: P.team ? geste(
-        tuevWeg || stufe === "bald" || (!tuev && st !== "stillgelegt") ? G.tuev : null,
+        tuevWeg || (stufe === "pruefen" && zustand === "offen") || (!tuev && st !== "stillgelegt") ? G.tuev : null,
         stufe === "werkstatt" || stufe === "stillgelegt" ? G.status : null,
-        stufe === "gesperrt" && (fs === false || fs === "blockiert") ? G.schein : null,
-        stufe === "gesperrt" && versichert === false ? G.versicherung : null,
+        stufe === "pruefen" && (fs === false || fs === "blockiert") ? G.schein : null,
+        stufe === "pruefen" && versichert === false ? G.versicherung : null,
         nutzbar && uebernommen === false ? G.protokoll : null,
         nutzbar && !jetzt ? G.zuordnen : null, nutzbar ? G.periode : null, jetzt ? G.loesen : null,
       ) : [],
@@ -141,7 +150,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       : beiLeitung && freigabe === false ? G.erledigt : beiLeitung && freigabe && ["chefin", "master"].includes(txt(profil)) ? G.freigeben : null;
     if (beiLeitung && freigabe === null) L.fehlt("Regel zur Freigabe von Reparaturen");
     objekte.push(objekt({
-      id: `panne:${txt(e.id)}`, art: "signal", name: `Panne · ${kz(e.fahrzeugId)}`, stufe: "wartet", zustand: ps === "abgelehnt" ? "blockiert" : "offen",
+      id: `panne:${txt(e.id)}`, art: "signal", name: `Panne · ${kz(e.fahrzeugId)}`, stufe: "werkstatt", zustand: ps === "abgelehnt" ? "blockiert" : "offen",
       grund: `${PANNE[ps] || "Der Stand der Panne ist nicht eingetragen."}${alt > 0 ? ` Offen seit ${mehr(alt, "Tag", "Tagen")}.` : ""}`,
       verantwortlich: beiLeitung ? "Leitung" : "Fuhrpark", links: [txt(e.fahrzeugId) && `fahrzeug:${txt(e.fahrzeugId)}`, P.link(e.meldungMaId)],
       bedingungen: [bed("geschaetzt", "Kosten geschätzt", pos >= 1), bed("leitung", "Rechnung bei der Leitung", pos >= 2), freigabe !== false && bed("frei", ps === "abgelehnt" ? "Von der Leitung abgelehnt" : "Von der Leitung freigegeben", ps === "abgelehnt" ? "blockiert" : ps === "freigegeben"), bed("erledigt", "Reparatur erledigt", false)],
@@ -160,7 +169,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     const h = tag ? stundenSumme(schichtenVon(S, a.maId, (x) => tage.includes(x) && x >= tag)) : null;
     if (S && txt(a.maId) && h == null) ohneStunden = true;
     objekte.push(objekt({
-      id: `anfrage:${txt(a.id)}`, art: "antrag", name: `${wer} braucht ${ziel ? kz(a.fahrzeugId) : "ein Fahrzeug"}`, stufe: "wartet", zustand: "offen",
+      id: `anfrage:${txt(a.id)}`, art: "antrag", name: `${wer} braucht ${ziel ? kz(a.fahrzeugId) : "ein Fahrzeug"}`, stufe: "anfrage", zustand: "offen",
       grund: `Noch keine Antwort${alt == null ? "" : alt > 0 ? ` seit ${mehr(alt, "Tag", "Tagen")}` : ", heute gestellt"}.`, verantwortlich: "Fuhrpark", stunden: h,
       links: [P.link(a.maId), ziel && ziel.id],
       bedingungen: [bed("frei", !P.team ? "Freies Fahrzeug" : ziel ? (ziel.stufe === "frei" ? "Gewünschtes Fahrzeug ist frei" : "Gewünschtes Fahrzeug ist nicht frei") : freie ? `${mehr(freie, "Fahrzeug", "Fahrzeuge")} frei` : "Kein Fahrzeug frei", !P.team || !F ? null : ziel ? ziel.stufe === "frei" : freie > 0),
@@ -170,5 +179,5 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     }));
   }
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
-  return { domaene: DOMAENE, frage: FRAGE, achse: { art: "zustand", stufen: STUFEN.map((s) => ({ ...s })) }, objekte: ordnen(objekte), nichtGelesen: L.nichtGelesen };
+  return { domaene: DOMAENE, frage: FRAGE, achse: { art: "fluss", stufen: STUFEN.map((s) => ({ ...s })) }, objekte: mitBestand(ordnen(objekte), lesenInnenFuhrpark(L.q, { profil, heute, kw, rechte, selbst }), { raeume: RAEUME, gleich: GLEICH }), nichtGelesen: L.nichtGelesen };
 }

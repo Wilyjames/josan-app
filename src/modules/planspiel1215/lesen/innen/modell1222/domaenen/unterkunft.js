@@ -1,7 +1,8 @@
 // ============================================================
 //  C2-PS-INNEN-W2 · 22.12.2026 — INTÉRIEUR « UNTERKUNFT » (clé planspiel:innen_modell_1222). Module PUR.
-//  LA QUESTION : chacun a-t-il un lit chaque nuit de la semaine ? LE PLACEMENT : les sept nuits ; chaque lit porte `naechte`
-//  (sept cases : frei, belegt, doppelt, offen) et se pose sur la première nuit qui demande un geste, sinon sur la première nuit belegt/frei.
+//  LA QUESTION : chacun a-t-il un lit chaque nuit de la semaine ? LE CHEMIN : besoin → lit → habité → à confirmer → problème → départ ;
+//  chaque lit est dans la pièce de son étape et porte `naechte`
+//  (sept cases : frei, belegt, doppelt, offen) ; `tag` = la première nuit qui demande un geste.
 //  Une nuit est occupée par la règle du module Unterkunft (logic.js#deckt : von et bis inclus) ; les lits, par bettenListe + bettenNamen.
 //  SOURCES (`gelesen`) : unterkuenfte (belegungen), zuordnungen, vertraege, probleme, schichten, mitarbeiter, baustellen.
 //  JAMAIS LUS : adresse, kontakt, eigentuemer, montants (kostenMonat, betrag, zahlungen, kaution), notiz, texte libre d'un problème.
@@ -9,13 +10,20 @@
 //  « Aufenthalt entfernen » seulement pour un séjour à venir ; « Auszug zurücknehmen » seulement si un Auszug est inscrit.
 // ============================================================
 import {
-  txt, liste, istObj, tagAus, datumDe, plusTage, tageBis, zahl, mehr, reihe, gleich, woche, wochenStufen, leser, personen,
+  txt, liste, istObj, tagAus, datumDe, plusTage, tageBis, zahl, mehr, reihe, gleich, woche, leser, personen,
   schichtenVon, stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht, baustellenIndex,
 } from "./_hilfeW2.js";
+import { mitBestand } from "./_bestandW2.js";
+import { lesenInnenUnterkunft } from "../../unterkunft.js";
 
 export const DOMAENE = "unterkunft";
 export const ANSICHTEN = Object.freeze(["unterkunft"]);
 export const FRAGE = "Hat jede und jeder diese Woche für jede Nacht ein Bett?";
+export const STUFEN = Object.freeze([
+  { id: "bedarf", name: "Bedarf klären" }, { id: "zuweisen", name: "Bett zuweisen" }, { id: "bewohnt", name: "Bewohnt" },
+  { id: "bestaetigen", name: "Aufenthalt bestätigen" }, { id: "klaeren", name: "Problem klären" }, { id: "auszug", name: "Auszug und Vertragsende" },
+]);
+const RAEUME = { sonst: ["bewohnt", "bett", "weiterer Eintrag", "weitere Einträge"], haus: ["bewohnt", "bett", "Haus", "Häuser"], belegung: ["bewohnt", "bett", "weiterer Aufenthalt", "weitere Aufenthalte"] };
 /** La relance « Noch aktuell » du module : 7 jours après l'entrée ou la dernière confirmation (logic.js#NACHFASS_TAGE). */
 export const NACHFASS_TAGE = 7;
 /** Un Vertrag se signale 60 jours avant sa fin (logic.js#VERTRAG_WARNUNG_TAGE). */
@@ -110,39 +118,39 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       const nachfass = auf.find((x) => x.a.nachfass), dannZu = belegt.find((n) => hausZu(u, n.tag));
       const ungewiss = !belegt.length && ohneBett.length > 0 && frei.length > 0;
       const namen = [...new Set(hier.map(wer))];
-      let zustand, grund, stufe, frist = null, gesten;
+      let zustand, grund, stufe, raum, frist = null, gesten;
       if (doppelt.length) {
-        zustand = "blockiert"; stufe = doppelt[0].tag; frist = doppelt[0].tag;
+        zustand = "blockiert"; raum = "zuweisen"; stufe = doppelt[0].tag; frist = doppelt[0].tag;
         grund = `${mehr(doppelt.length, "Nacht", "Nächte")} doppelt belegt ab ${datumDe(doppelt[0].tag)}: ${reihe(doppelt[0].namen)}.`;
         gesten = geste(G.periode, ...auf.flatMap((x) => x.a.gesten));
       } else if (dannZu) {
-        zustand = "blockiert"; stufe = dannZu.tag; frist = dannZu.tag;
+        zustand = "blockiert"; raum = "auszug"; stufe = dannZu.tag; frist = dannZu.tag;
         grund = `Das Haus ist ab ${datumDe(dannZu.tag)} nicht mehr nutzbar, aber ${reihe(namen)} schläft noch hier.`;
         gesten = geste(G.periode, ...auf.flatMap((x) => x.a.gesten));
       } else if (nachfass) {
-        zustand = "offen"; stufe = tage.includes(tag) ? tag : belegt[0].tag; frist = nachfass.a.faellig;
+        zustand = "offen"; raum = "bestaetigen"; stufe = tage.includes(tag) ? tag : belegt[0].tag; frist = nachfass.a.faellig;
         grund = `Ob ${wer(nachfass.b)} noch hier wohnt, ist seit ${datumDe(nachfass.a.faellig)} zu bestätigen.`;
         gesten = geste(...nachfass.a.gesten);
       } else if (belegt.length) {
         const ende = auf.map((x) => x.a.bis).filter((t) => t && t < g.bis).sort().pop() || null;
-        zustand = "ok"; stufe = belegt[0].tag; frist = auf.map((x) => x.a.bis).filter(Boolean).sort()[0] || null;
+        zustand = "ok"; raum = "bewohnt"; stufe = belegt[0].tag; frist = auf.map((x) => x.a.bis).filter(Boolean).sort()[0] || null;
         grund = ende && frei.length ? `Belegt durch ${reihe(namen)}; ${mehr(frei.length, "Nacht ist", "Nächte sind")} diese Woche frei.` : `Belegt durch ${reihe(namen)}.`;
         gesten = geste(...auf.flatMap((x) => x.a.gesten), frei.length ? G.belegen : null);
       } else if (ungewiss) {
-        zustand = "ohne"; stufe = frei[0].tag;
+        zustand = "ohne"; raum = "zuweisen"; stufe = frei[0].tag;
         grund = `Ob dieses Bett frei ist, steht nicht fest: Im Haus ${ohneBett.length === 1 ? "schläft eine Person" : `schlafen ${ohneBett.length} Personen`} ohne eingetragenes Bett.`;
         gesten = geste(G.periode, G.belegen);
       } else if (frei.length) {
-        zustand = "ohne"; stufe = frei[0].tag;
+        zustand = "ohne"; raum = "zuweisen"; stufe = frei[0].tag;
         grund = frei.length === 7 ? "Die ganze Woche frei." : `${mehr(frei.length, "Nacht", "Nächte")} frei.`;
         gesten = geste(G.belegen);
       } else {
-        zustand = "ohne"; stufe = zu.length ? zu[0].tag : null; grund = "Das Haus ist diese Woche nicht nutzbar."; gesten = [];
+        zustand = "ohne"; raum = "auszug"; stufe = zu.length ? zu[0].tag : null; grund = "Das Haus ist diese Woche nicht nutzbar."; gesten = [];
       }
       const einmalig = [...new Map(gesten.map((x) => [x.id, x])).values()];
       const personenH = [...new Set(hier.map((b) => txt(b.maId)).filter(Boolean))].map((m) => stundenAn(m, belegt.map((n) => n.tag)));
       objekte.push({ ...objekt({
-        id: `bett:${uid}:${bett}`, art: "bett", name: `${name} · ${bett}`, stufe, zustand, grund, verantwortlich: "Unterkunft", frist,
+        id: `bett:${uid}:${bett}`, art: "bett", name: `${name} · ${bett}`, stufe: raum, zustand, grund, verantwortlich: "Unterkunft", frist,
         stunden: personenH.length && personenH.every((h) => h != null) ? Math.round(personenH.reduce((a, b) => a + b, 0) * 100) / 100 : null,
         links: [...hausLinks, ...hier.map((b) => P.link(b.maId))],
         bedingungen: [
@@ -155,7 +163,18 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         beweise: hier.length ? reihe(hier.map((b) => (tagAus(b.nachgefasstAm) ? `bestätigt am ${datumDe(b.nachgefasstAm)}` : "Eintrag der Belegung, noch nie bestätigt"))) + "." : "Keine.",
         fehlt: zustand === "ok" ? "Nichts." : ungewiss ? "Das Bett der Personen, die ohne Bett eingetragen sind." : zustand === "ohne" ? "Niemand ist eingeplant." : grund,
         gesten: einmalig,
-      }), naechte });
+      }), tag: stufe, naechte, enthaelt: hier.map((b) => `belegung:${txt(b.id)}`) });
+    }
+
+    // la maison elle-même : ses places cette semaine (les liens `haus:…` y mènent)
+    if (P.team && g) {
+      const belegt = tage.map((t) => dieWoche.filter((b) => deckt(b, t)).length), max = Math.max(...belegt), schliesst = tage.find((t) => hausZu(u, t));
+      objekte.push(objekt({
+        id: `haus:${uid}`, art: "bett", name: `${name} · Haus`, stufe: "bewohnt", zustand: schliesst || plaetze == null ? "ohne" : "ok",
+        grund: schliesst ? `Ab ${datumDe(schliesst)} nicht nutzbar.` : plaetze == null ? "Die Zahl der Plätze ist nicht eingetragen." : `Höchstens ${max} von ${mehr(plaetze, "Platz", "Plätzen")} belegt.`,
+        verantwortlich: "Unterkunft", links: [bau && `baustelle:${bau}`], bedingungen: tage.map((t, i) => bed(`nacht-${i}`, `${datumDe(t)}: ${belegt[i]}${plaetze == null ? "" : ` von ${plaetze}`} belegt`, plaetze == null ? null : belegt[i] <= plaetze || "blockiert")),
+        geplant: plaetze == null ? null : `${mehr(plaetze, "Platz", "Plätze")}.`, getan: `${mehr(dieWoche.length, "Aufenthalt", "Aufenthalte")} in dieser Woche.`, beweise: "Die eingetragenen Aufenthalte.", fehlt: "Nichts.", gesten: geste(!schliesst && (plaetze == null || max < plaetze) ? G.belegen : null),
+      }));
     }
 
     // 2 · un séjour sans lit inscrit (et, pour un Mitarbeiter, son propre séjour)
@@ -163,7 +182,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       const a = aufenthalt(b), n = tage.filter((t) => deckt(b, t)), hatBett = !!txt(b.bett);
       objekte.push({ ...objekt({
         id: `belegung:${txt(b.id)}`, art: "bett", name: `${name} · ${hatBett ? txt(b.bett) : "Bett nicht eingetragen"} · ${wer(b)}`,
-        stufe: n[0], zustand: hatBett && !a.nachfass ? "ok" : "offen",
+        stufe: !hatBett ? "zuweisen" : a.nachfass ? "bestaetigen" : "bewohnt", zustand: hatBett && !a.nachfass ? "ok" : "offen",
         grund: hatBett ? `${mehr(n.length, "Nacht", "Nächte")} diese Woche.` : `${wer(b)} schläft hier, aber in welchem Bett, steht nirgends.`,
         verantwortlich: "Unterkunft", frist: a.nachfass ? a.faellig : a.bis, stunden: stundenAn(b.maId, n),
         links: [...hausLinks, P.link(b.maId)],
@@ -171,14 +190,14 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         geplant: `${zeitraum(b)}.`, getan: `Aufenthalt eingetragen, ${mehr(n.length, "Nacht", "Nächte")} in dieser Woche.`,
         beweise: tagAus(b.nachgefasstAm) ? `Bestätigt am ${datumDe(b.nachgefasstAm)}.` : "Eintrag der Belegung, noch nie bestätigt.",
         fehlt: hatBett ? "Nichts." : "Das Bett.", gesten: geste(!hatBett ? G.periode : null, ...a.gesten.filter((x) => hatBett || x !== G.periode)),
-      }), naechte: tage.map((t) => ({ tag: t, zustand: n.includes(t) ? "belegt" : "frei", namen: [] })) });
+      }), tag: n[0], naechte: tage.map((t) => ({ tag: t, zustand: n.includes(t) ? "belegt" : "frei", namen: [] })) });
     }
 
     // 3 · plus de têtes que de places
     if (P.team && g && plaetze != null) {
       const je = tage.map((t) => ({ t, n: dieWoche.filter((b) => deckt(b, t)).length })), voll = je.filter((x) => x.n > plaetze);
       if (voll.length) objekte.push(objekt({
-        id: `ueberbelegt:${uid}`, art: "signal", name: `${name}: mehr Personen als Plätze`, stufe: voll[0].t, zustand: "blockiert",
+        id: `ueberbelegt:${uid}`, art: "signal", name: `${name}: mehr Personen als Plätze`, stufe: "zuweisen", zustand: "blockiert",
         grund: `${mehr(Math.max(...voll.map((x) => x.n)), "Person", "Personen")} auf ${mehr(plaetze, "Platz", "Plätze")} ab ${datumDe(voll[0].t)}.`,
         verantwortlich: "Unterkunft", frist: voll[0].t, links: [...hausLinks, ...dieWoche.map((b) => P.link(b.maId))],
         bedingungen: tage.map((t, i) => bed(`nacht-${i}`, `${datumDe(t)}: ${je[i].n} von ${plaetze}`, je[i].n > plaetze ? "blockiert" : "ok")),
@@ -198,7 +217,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     const da = u ? naechte.map((t) => ({ t, n: liste(u.belegungen).filter((b) => istObj(b) && deckt(b, t)).length })) : null;
     const luecke = da && geplant ? da.find((x) => x.n < geplant) : null;
     objekte.push(objekt({
-      id: `zuordnung:${txt(z.id)}`, art: "baustelle", name: bs, stufe: (luecke && luecke.t) || naechte[0],
+      id: `zuordnung:${txt(z.id)}`, art: "baustelle", name: bs, stufe: da && geplant && !luecke ? "bewohnt" : "bedarf",
       zustand: !da || !geplant ? "ohne" : luecke ? "offen" : "ok",
       grund: !da ? (U ? "Das zugeordnete Haus gibt es nicht mehr." : "Das Haus wurde nicht gelesen.") : !geplant ? "Wie viele Betten gebraucht werden, ist nicht eingetragen."
         : luecke ? `Am ${datumDe(luecke.t)} ${luecke.n === 1 ? "ist" : "sind"} ${luecke.n} von ${mehr(geplant, "gebuchten Bett", "gebuchten Betten")} belegt.` : "Alle gebuchten Betten sind belegt.",
@@ -219,7 +238,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       gemeldetOhne.add(ma);
       const nm = P.name(ma) || "Eine Person";
       objekte.push(objekt({
-        id: `ohnebett:${ma}`, art: "person", name: `${nm} · kein Bett eingetragen`, stufe: ohne[0], zustand: "offen",
+        id: `ohnebett:${ma}`, art: "person", name: `${nm} · kein Bett eingetragen`, stufe: "bedarf", zustand: "offen",
         grund: `Arbeitet auf ${bs}, für die ein Haus gebucht ist, hat aber für ${mehr(ohne.length, "Nacht", "Nächte")} kein Bett. Ob ein Bett nötig ist, hängt vom Wohnort ab.`,
         verantwortlich: "Unterkunft", frist: ohne[0], stunden: stundenAn(ma, ohne), links: [`mitarbeiter:${ma}`, `baustelle:${id}`, `haus:${txt(z.unterkunftId)}`],
         bedingungen: [bed("schicht", "Schicht eingeplant", "ok"), bed("bett", "Bett eingetragen", false)],
@@ -235,7 +254,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     const arbeit = txt(p.status) === "in_bearbeitung", t = tagAus(p.ts), alt = tag && t ? tageBis(t, tag) : null, h = haus.get(txt(p.unterkunftId));
     objekte.push(objekt({
       id: `problem:${txt(p.id)}`, art: "nachricht", name: `Problem gemeldet · ${txt(p.haus) || txt(h && h.name) || "Haus nicht angegeben"}`,
-      stufe: t && tage.includes(t) ? t : tage[0] || null, zustand: "offen",
+      stufe: "klaeren", zustand: "offen",
       grund: `${arbeit ? "In Bearbeitung" : "Noch von niemandem übernommen"}${alt != null ? (alt > 0 ? `, seit ${mehr(alt, "Tag", "Tagen")}` : ", seit heute") : ""}.`,
       verantwortlich: (arbeit && P.team && txt(p.inBearbeitungVon)) || "Unterkunft", links: [txt(p.unterkunftId) && `haus:${txt(p.unterkunftId)}`, P.link(p.maId)],
       bedingungen: [bed("uebernommen", "Übernommen", arbeit), bed("beantwortet", "Beantwortet", false)],
@@ -254,7 +273,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     if (rest > VERTRAG_TAGE || (rest < 0 && !danach.length)) continue;
     const name = txt(u.name) || "Unterkunft", vorbei = rest < 0;
     objekte.push(objekt({
-      id: `vertrag:${txt(v.id)}`, art: "dokument", name: `Vertrag ${name}`, stufe: tage.includes(bis) ? bis : tage[0] || null,
+      id: `vertrag:${txt(v.id)}`, art: "dokument", name: `Vertrag ${name}`, stufe: "auszug",
       zustand: vorbei ? "blockiert" : "offen",
       grund: vorbei ? `Der Vertrag endete am ${datumDe(bis)}, aber ${mehr(danach.length, "Person ist", "Personen sind")} noch eingetragen.`
         : `Der Vertrag endet am ${datumDe(bis)}${kuend ? (kuend >= tag ? `, Kündigung bis ${datumDe(kuend)} möglich` : ", die Kündigungsfrist ist vorbei") : ""}.`,
@@ -265,5 +284,5 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     }));
   }
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
-  return { domaene: DOMAENE, frage: FRAGE, achse: { art: "zeit", stufen: wochenStufen(g).map((s) => ({ ...s, name: `Nacht ${s.name}` })) }, objekte: ordnen(objekte), nichtGelesen: L.nichtGelesen };
+  return { domaene: DOMAENE, frage: FRAGE, achse: { art: "fluss", stufen: STUFEN.map((s) => ({ ...s })) }, objekte: mitBestand(ordnen(objekte), lesenInnenUnterkunft(L.q, { profil, heute, kw, rechte, selbst }), { raeume: RAEUME }), nichtGelesen: L.nichtGelesen };
 }

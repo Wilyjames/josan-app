@@ -12,6 +12,8 @@ import {
   txt, liste, istObj, tagAus, datumDe, plusTage, tageBis, zahl, zahlDe, mehr, euro, gleich, woche, leser, personen,
   schichtenVon, stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht, baustellenIndex,
 } from "./_hilfeW2.js";
+import { mitBestand } from "./_bestandW2.js";
+import { lesenInnenKraftstoff } from "../../kraftstoff.js";
 
 export const DOMAENE = "kraftstoff";
 export const ANSICHTEN = Object.freeze(["fuel"]);
@@ -20,6 +22,10 @@ export const STUFEN = Object.freeze([
   { id: "angefragt", name: "Angefragt" }, { id: "freigegeben", name: "Geld freigegeben, Fahrt steht an" }, { id: "beleg", name: "Tankbeleg fehlt" },
   { id: "pruefung", name: "Tankbeleg zu prüfen" }, { id: "rueckzahlung", name: "Rückzahlung offen" }, { id: "fertig", name: "Abgeschlossen" },
 ]);
+const RAEUME = {
+  sonst: ["fertig", "beleg", "weiterer Eintrag", "weitere Einträge"], anfrage: ["fertig", "antrag", "frühere Anfrage", "frühere Anfragen"], beleg: ["fertig", "beleg", "früherer Tankbeleg", "frühere Tankbelege"],
+  rueckzahlung: ["fertig", "beleg", "frühere Rückzahlung", "frühere Rückzahlungen"], papierkorb: ["pruefung", "beleg", "Tankbeleg im Papierkorb", "Tankbelege im Papierkorb"], fahrzeug: ["freigegeben", "fahrzeug", "Fahrzeug", "Fahrzeuge"],
+};
 /** Les étages de relance du module (logic.js#MAHN_STUFEN) : première relance et relance critique. */
 export const MAHN_TAGE = Object.freeze([3, 14]);
 
@@ -136,5 +142,5 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     }));
   }
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
-  return { domaene: DOMAENE, frage: FRAGE, achse: { art: "fluss", stufen: STUFEN.map((s) => ({ ...s })) }, objekte: ordnen(objekte), nichtGelesen: L.nichtGelesen };
+  return { domaene: DOMAENE, frage: FRAGE, achse: { art: "fluss", stufen: STUFEN.map((s) => ({ ...s })) }, objekte: mitBestand(ordnen(objekte), lesenInnenKraftstoff(L.q, { profil, heute, kw, rechte, selbst }), { raeume: RAEUME, gleich: (id) => id.replace(/^beleg:/, "anfrage:") }), nichtGelesen: L.nichtGelesen };
 }

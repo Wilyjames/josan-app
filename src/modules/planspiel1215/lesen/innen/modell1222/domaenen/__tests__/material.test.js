@@ -26,7 +26,7 @@ describe("Material — l'endroit où il est, l'endroit où il manque", () => {
     expect(lager).toMatchObject({ stufe: "lager", zustand: "offen", frist: "23.12.2026", grund: "4 Stück liegen im Lager und sind noch nicht ausgegeben." });
     expect(lager.gesten.map((g) => g.name)).toEqual(["Ausgabe buchen"]);
     const fehlt = finde(m({ bewegungen: [bw("b", "a1", "ausgabe", 8, { baustelle: "BS Süd" })] }, { bedarf: [b("a1", 5)] }), "bedarf:bs1|a1");
-    expect(fehlt).toMatchObject({ stufe: "fehlt", zustand: "blockiert" }); expect(fehlt.grund).toBe("Es fehlen 3 Stück: 5 gebraucht, 0 auf der Baustelle, 2 frei im Lager.");
+    expect(fehlt).toMatchObject({ stufe: "bedarf", zustand: "blockiert" }); expect(fehlt.grund).toBe("Es fehlen 3 Stück: 5 gebraucht, 0 auf der Baustelle, 2 frei im Lager.");
   });
   it("deux Baustellen ne se partagent pas deux fois le même Lager : la première date est servie", () => {
     const r = m({}, { bedarf: [b("a1", 7, { baustelle: "bs2", datum: "2026-12-24" }), b("a1", 6)] });
@@ -56,7 +56,7 @@ describe("Material — l'endroit où il est, l'endroit où il manque", () => {
   });
   it("sous le seuil : un objet ; les articles tranquilles : un seul objet pour tous", () => {
     const r = m();
-    expect(finde(r, "artikel:a2")).toMatchObject({ zustand: "offen", stufe: "lager" }); expect(finde(r, "artikel-ruhig").name).toBe("2 weitere Artikel im Lager"); expect(r.objekte).toHaveLength(2);
+    expect(finde(r, "artikel:a2")).toMatchObject({ zustand: "offen", stufe: "beschaffen" }); expect(finde(r, "artikel-ruhig").name).toBe("2 weitere Artikel im Lager"); expect(r.objekte).toHaveLength(2);
   });
   it("remise : attend une réponse seulement pour un dépôt sans réponse ; gestes selon la réponse", () => {
     const u = (x) => finde(m({ bewegungen: [bw("u", "a1", "ausgabe", 2, { ts: "2026-12-21T08:00:00Z", ...x })] }), "uebergabe:u");
@@ -71,7 +71,7 @@ describe("Material — l'endroit où il est, l'endroit où il manque", () => {
       verlustMeldungenMa: [{ id: "v1", artikelId: "a1", menge: 1, grund: "geheim", gemeldetAm: "2026-12-21T08:00:00Z" }, { id: "v2", artikelId: "a1" }], verlustMeldungenMaEntscheid: [{ meldungId: "v2" }],
       miete: [{ id: "g1", bezeichnung: "Aggregat", baustelle: "BS Nord", beginn: "2026-12-01", rueckgabeGeplant: "2026-12-20", preis: 987, vermieter: { name: "geheim" } }, { id: "g2", bezeichnung: "Mast", beginn: "2026-12-01", rueckgabeGeplant: "2027-02-01", anhangId: "x" }, { id: "g3", bezeichnung: "Alt", rueckgabeIst: "2026-12-10" }] });
     expect(gesten(finde(r, "rueckgabe:r1"))).toEqual(["material.rueckgabeEntscheiden"]); expect(gesten(finde(r, "rueckgabe:r2"))).toEqual(["material.rueckgabeNeuEntscheiden"]); expect(finde(r, "rueckgabe:r3")).toBeUndefined();
-    expect(finde(r, "nichterhalten:n1")).toMatchObject({ stufe: "fehlt", zustand: "blockiert" }); expect(finde(r, "nichterhalten:n3"), "remise venue après").toBeUndefined();
+    expect(finde(r, "nichterhalten:n1")).toMatchObject({ stufe: "bedarf", zustand: "blockiert" }); expect(finde(r, "nichterhalten:n3"), "remise venue après").toBeUndefined();
     expect(gesten(finde(r, "defekt:a3"))).toEqual(["material.defektErledigen"]); expect(gesten(finde(r, "verlust:v1"))).toEqual(["material.verlustMaEntscheiden"]); expect(finde(r, "verlust:v2")).toBeUndefined();
     expect(mieteHinweise({ rueckgabeGeplant: "2026-12-20" }, HEUTE)[0].text).toBe("Rückgabe seit 2 Tagen überfällig");
     expect(finde(r, "miete:g1").grund).toContain("seit 2 Tagen überfällig"); expect(finde(r, "miete:g2").zustand).toBe("ok"); expect(finde(r, "miete:g3")).toBeUndefined();
@@ -88,6 +88,6 @@ describe("Material — l'endroit où il est, l'endroit où il manque", () => {
     expect(modell({ gelesen: Q(), ...O, rechte: ["fuel"] }).verweigert).toBe(true);
     const x = { bewegungen: [bw("u", "a1", "ausgabe", 2, { uebergabeArt: "depot" }), bw("w", "a1", "ausgabe", 2, { uebergabeArt: "depot", empfaenger: "Bert Beispiel", empfaengerId: "m2" })] };
     expect(JSON.stringify(m(x, {}, { profil: null }))).not.toMatch(/Anna|Bert/);
-    const ich = m(x, {}, { profil: "mitarbeiter", selbst: "m1" }); expect(ich.objekte.map((o) => o.id)).toEqual(["uebergabe:u"]);
+    const ich = m(x, {}, { profil: "mitarbeiter", selbst: "m1" }); expect(ich.objekte.map((o) => o.id)).toEqual(["uebergabe:u", "bestand:artikel"]);
   });
 });

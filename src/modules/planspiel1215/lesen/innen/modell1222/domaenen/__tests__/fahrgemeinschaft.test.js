@@ -21,7 +21,7 @@ describe("Fahrgemeinschaft — les trajets et les places", () => {
   it("confirmée et complète : ok, une case par siège, les heures des Schichten", () => {
     const m = modell({ gelesen: Q(), ...O }); haeltVertrag(m); reineQuelle("fahrgemeinschaft.js");
     const o = finde(m, "fahrgemeinschaft:a");
-    expect(o).toMatchObject({ zustand: "ok", stufe: "2026-12-23", stunden: 16, frist: null });
+    expect(o).toMatchObject({ zustand: "ok", stufe: "abfahrt", tag: "2026-12-23", stunden: 16, frist: null });
     expect(o.plaetze.map((x) => x.zustand)).toEqual(["fahrer", "zugesagt", "frei", "frei", "frei"]);
     expect(m.nichtGelesen).toEqual([]);
     expect(JSON.stringify(m)).not.toMatch(/Geheim/);
