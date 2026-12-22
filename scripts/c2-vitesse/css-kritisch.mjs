@@ -6,6 +6,8 @@
 //    node scripts/c2-vitesse/css-kritisch.mjs --abdeckung <dossier>
 //  La feuille a changé (styles.js ou un de ses imports) : même liste de règles, texte et empreinte recalculés :
 //    node scripts/c2-vitesse/css-kritisch.mjs --erneuern
+//  Compléter la liste avec des règles relevées ailleurs (écrans de démarrage : start-schirme.mjs --sammeln f.json) :
+//    node scripts/c2-vitesse/css-kritisch.mjs --dazu <f.json>
 //  Vérifier (sans navigateur) : 0 = à jour ; 1 = à renouveler (règles disparues, texte ou empreinte d'une autre feuille) :
 //    node scripts/c2-vitesse/css-kritisch.mjs --pruefen
 //  Une liste périmée ne casse rien : au build, le plugin le voit (empreinte) et sert la feuille entière, comme AUS.
@@ -74,6 +76,14 @@ if (arg("erneuern")) {
   schreiben(inhalt);
   console.log(`css-kritisch-1221 : renouvelé (${inhalt.regeln.length} règles, ${inhalt.css_zeichen} car.)`);
   process.exit(0);
+}
+if (arg("dazu")) {
+  const alt = JSON.parse(fs.readFileSync(PFADE.gen, "utf8")), neu = JSON.parse(fs.readFileSync(arg("dazu"), "utf8")), stil = await stilLaden();
+  const will = new Set([...(alt.regeln || []), ...neu]), da = new Set(), regeln = [];
+  for (const k of alleSchluessel(stil.m.css)) if (will.has(k) && !da.has(k)) { da.add(k); regeln.push(k); }   // dans l'ordre de la feuille
+  const name = path.basename(arg("dazu")).replace(/\.json$/, ""), mehr = regeln.length - (alt.regeln || []).length;
+  const { inhalt } = await bauen(regeln, { ...alt.quelle, dazu: { ...((alt.quelle && alt.quelle.dazu) || {}), [name]: `${neu.length} règles relevées, +${mehr} nouvelles` } });
+  schreiben(inhalt); console.log(`css-kritisch-1221 : +${mehr} règles (${regeln.length}, ${inhalt.css_zeichen} car.)`); process.exit(0);
 }
 const dir = arg("abdeckung");
 if (!dir || dir === true) { console.error("usage : --abdeckung <dossier> | --erneuern | --pruefen"); process.exit(2); }
