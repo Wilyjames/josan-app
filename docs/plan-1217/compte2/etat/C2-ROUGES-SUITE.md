@@ -1,4 +1,4 @@
-# État C2-ROUGES-SUITE — 22.12.2026 07:35Z
+# État C2-ROUGES-SUITE — 22.12.2026 07:36Z
 
 ## 1. Identité
 - Nom : C2-ROUGES-SUITE (compte 2). Session : session_013TyqLHG8gS4WDiDkgEMNe3. Coordinateur : COORD2 (session_013TyqLHrk3FbtwnUwvU93ET).
@@ -17,7 +17,7 @@
 - Base de travail actuelle : prod h87 88d03b4bd2.
 
 ## 2. STATUT
-06:04Z — p14 : la cascade de D1 est traitée dans w10 (non commité) ; voisins p13/p14 en cours (462 fichiers, UTC puis Berlin). Message envoyé à COORD2 avec 2 décisions : A = catalogue 1216 gardé sur D1 gelé ; B = delta auto-max pour les 5 nouveaux Abläufe (bloquant).
+07:36Z — p14 (4709fdffb8) et p14-sql (2aebff7d35) PRÊTS, CONTROLE-OK. Relevé complet de la prod h88 dbfa2a166c EN COURS (UTC puis Berlin, 16 tranches chacun).
 
 ## 3. PASSÉ
 | paquet | sha | base | contenu | état |
@@ -33,6 +33,8 @@
 | p11 | b35ede5170 | h82+p9 | referenzen20, liens ⑦⑧⑨, d5-abdeckung, nachweis-1219, pdfjs « ?worker&url » de 2 bancs | prod h87 (via p12) |
 | p12 | 9f6e52a758 | h85+p11 | dlohn-banc (lohn/reancrer-1222.py), d1-dissection (d1-reancrer-1222.py), recette60, inventar-outils | prod h87 |
 | p13 | 69ab2b97ac | h87 | schutz-regler --check (générateur garde le beleg posé), d5-abdeckung (d5bis/reancrer-1222b.py), d2-alt-zuordnung, KATALOG, VERNETZUNG | PRÊT |
+| p14 | 4709fdffb8 | h87+p13 | D1 réassemblé sous fix:planspiel_katalog_d1_1222 (AUS) ; lots V6/V8 gelés ; 6 gestes Wirkung à 1 ; 1216 gelé ; 600000 figée | PRÊT, CONTROLE-OK |
+| p14-sql | 2aebff7d35 | p14 | deltas 20261222124000 (vernetzung) + 124100 (auto-max), inverses ; 4 posées régénérées (ne pas rejouer) | PRÊT, CONTROLE-OK |
 
 Décisions et raisons :
 - p9 : sous clé AUS, l'export `KATALOG_1217` reste l'objet d'hier (schirm en français, même référence) → montagen-1218 garde son sens.
@@ -48,23 +50,15 @@ Décisions et raisons :
   en Berlin sur h87 : charge, rien à corriger.
 
 ## 4. EN CE MOMENT
-- w10 (branche c2/rouges-suite-p14-1221, non commité), en plus de la clé et des copies gelées :
-  · docs/ablaeufe-1217/vernetzung-bauen.mjs : découpage des lots V6/V8 GELÉ (VERNETZUNG-LOTS-GEPINNT-1222.json) ; les nouveaux groupes vont dans 5 lots « Nachtrag D1 » ;
-  · scripts/ablaeufe-1216/rassembler.mjs lit D1.gestern-1222.json (catalogue 1216 = hier ; décision A à confirmer) ;
-  · 6 gestes Wirkung au plafond 1 (plan.js ×4, projekte.js ×1, verwNachtragD1.js ×1 enregistré par verw.js) ;
-  · pontDomaenen/plan.js : wocheBestaetigen reconnu au RPC woche_bestaetigen (comme avant) ;
-  · compteurs de 7 bancs vernetzung + VERNETZUNG.md ; bancs Planspiel lisant par la clé (pupitreGen / katalog1217Roh) ;
-  · autoMax.gen.json régénéré ; auto-max-bauen --check refuse les 5 nouveaux Abläufe (décision B attendue de COORD2).
-- p14-sql préparé dans scratchpad/p14sql (delta 20261222120000 + inverse + P14-SQL-VERGLEICH.md ; probe PGlite OK).
-- Prochaine étape après COORD2 : relevé complet h88 dbfa2a166c (worktree scratchpad/wh88 prêt, run2.sh).
-
-- Battement 07:35Z : mesures finies — voisins p14 : v14-w10-Berlin v14-w10-UTC v14-wb13-Berlin v14-wb13-UTC  ; relevé h88 : 0/32 tranches.
+- Relevé h88 dbfa2a166c : worktree scratchpad/wh88, `scratchpad/h88.sh` (run2.sh UTC h88-utc 16, puis Europe/Berlin h88-ber 16) ;
+  résultats scratchpad/mes/h88-{utc,ber}-N.json ; une tranche déjà faite est sautée (relancer h88.sh s'il s'arrête).
+- Ensuite : section h88 de controle/ROUGES-SUITE-1221.tsv (comme h80), total à COORD2, puis les rouges sans fenêtre.
+- En attente de COORD2 : décision sur les 7 Abläufe dont P6 a changé le plafond depuis le gel 600000 (aucun delta écrit).
 
 ## 5. PROCHAINES ÉTAPES
-1. Fin des voisins (scratchpad/v14.sh → mes/v14-{wb13,w10}-{UTC,Berlin}.json) ; comparer ; commit p14 (sans les 4 migrations posées).
-2. p14-sql = p14 + 4 migrations posées régénérées + 20261222120000_vernetzung_d1_nachtrag_1222.sql + inverse ; P14-SQL-VERGLEICH.md au bus.
-3. lot_fini, PRÊT p14 et p14-sql, message COORD2 (réponse : upsert OUI pour le delta, NON pour rejouer les fichiers posés).
-4. COORD2 05:19Z : relevé COMPLET sur prod h88 dbfa2a166c (UTC + Berlin), puis corriger hors périmètre des autres fenêtres. garde-p015 / verw-c-sondes : GARDÉS.
+1. Fin du relevé h88 (UTC + Berlin) → TSV section h88 (scratchpad/tsv.py) → total à COORD2.
+2. Rouges de h88 hors URGENT / GARDES-RETRAIT-4 / KONZEPT / autres fenêtres → paquets p15+ (garde-p015 et verw-c-sondes : GARDÉS, ne pas toucher).
+3. Battement d'état toutes les 10 min (scratchpad/battement.sh en arrière-plan).
 
 ## 6. RESTE
 - p14 (D1 sous clé AUS).
