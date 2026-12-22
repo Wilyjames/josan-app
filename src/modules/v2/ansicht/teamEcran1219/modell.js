@@ -13,11 +13,11 @@
 // ============================================================
 import { teamUnterkunftPruefen } from "../../teamUnterkunft1219/pruefen.js";
 import { nennen, istMitarbeiter } from "../../teamUnterkunft1219/namen.js";
-import { tagDe } from "../../teamUnterkunft1219/teamZeitraum.js";
+import { tagDe, tageVonBis } from "../../teamUnterkunft1219/teamZeitraum.js";
 import { NACHT_TEXT } from "../../teamUnterkunft1219/naechteJePerson.js";
 import { plusTage, istIsoTag, tagVon } from "../../kern/zeit.js";
 import { RICHTER_OHNE_LOHN } from "../../anschluss/juges/richter.js";
-import { teamEcranAn } from "./schalter.js";
+import { teamEcranAn } from "./schalter.js"; import { regeln1222 } from "./regeln1222.js";   // D2 + D4 : deux clés fix:neue_baustelle_*_1222, AUS par défaut
 
 export const PREIS_TEXT = "Preis je Nacht: nicht festgelegt";
 export const MAX_TAGE_NOETIG = 7;
@@ -75,7 +75,8 @@ export function teamEcranModell(stand, { auswahl = [], festTag = null, tageNoeti
   const antraege = L.darf.antraege === true && liste(s.antraege) ? s.antraege : null;
   const unterkuenfte = L.darf.unterkunft === true && liste(s.unterkuenfte) ? s.unterkuenfte : null;
   const basis = { team, von, bis, tageNoetig: noetig, stundenJeTag, akteur, eingeplant: eingeplantAusWochen(s.weeks),
-    ...(antraege ? { antraege, abwesenheitAm: RICHTER_OHNE_LOHN.abwesenheitAm } : {}) };
+    ...(antraege ? { antraege, abwesenheitAm: RICHTER_OHNE_LOHN.abwesenheitAm } : {}),
+    ...regeln1222(s, { an, team, akteur, tage: tageVonBis(von, bis), stundenJeTag, montage: liste(s.weeks) ? s.weeks.map(wocheMontag) : [], tagDe, nennen }) };
   const erst = teamUnterkunftPruefen({ ...basis, unterkuenfte }, { an });
   if (!erst) return null;
   const zeitraum = erst.zeitraum;

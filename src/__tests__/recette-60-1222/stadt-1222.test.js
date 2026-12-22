@@ -49,7 +49,10 @@ describe("« Neuer Auftrag A/B » (R06, R40–R43)", () => {
   it("R42 : 1 nuit sur 5 ; le séjour antérieur ne compte pas", () => { expect(u(haus(1, [b({ id: "1", maId: "e01" })]), { auswahl: ["e01"], tageNoetig: 5 })).toEqual([5, 1]); expect(u(haus(1, [b({ id: "1", maId: "e01", von: "2026-12-10", bis: "2026-12-13" })]), { auswahl: ["e01"], tageNoetig: 5 })).toEqual([5, 0]); });
   it("R43 : même lit deux fois, annulation, chambre sans nom → aucune nuit prouvée", () => { expect(u(haus(4, [b({ id: "1", maId: "e01", bett: "B1" }), b({ id: "2", maId: "e02", bett: "B1" }), b({ id: "3", maId: "e03", storniert: true }), b({ id: "4" })]), { auswahl: ["e01", "e02", "e03"], tageNoetig: 1 })).toEqual([3, 0]); });
   it("R07 : la durée est plafonnée à 7 jours — 90 nuits ne peuvent pas être saisies", () => { expect(neuAb(haus(1, []), { auswahl: ["e01"], festTag: H, tageNoetig: 90 }).tageNoetig).toBeLessThanOrEqual(7); });
-  defekt("R40 · disponibilités déclarées, X lundi seul, Y mardi seul → 0 h prête", () => neuAb(wo([], [1, 2], { 1: [0], 2: [1] }, []), { auswahl: ["e01", "e02"] }).zeitraum.stundenBereit, { ist: 16, soll: 0 });
+  it("R40 · disponibilités déclarées, X lundi seul, Y mardi seul → 0 h prête (fix:neue_baustelle_verfuegbarkeit_1222 AN) ; clé AUS : hier", () => {
+    const h40 = () => neuAb(wo([], [1, 2], { 1: [0], 2: [1] }, []), { auswahl: ["e01", "e02"] }).zeitraum.stundenBereit;
+    expect(h40()).toBe(16); prodAn({ "fix:neue_baustelle_verfuegbarkeit_1222": "an" }); expect(h40()).toBe(0);
+  });
 });
 
 describe("« Machbarkeit » de la Baustelle (R11, R39, R50)", () => {
