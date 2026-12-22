@@ -11,6 +11,7 @@
 //  Fiche : docs/schalter/planspiel-design-premium-1218.md.
 // ============================================================
 import { designAn } from "./schalter.js";
+import { innenModellAn } from "../../../lib/planspielInnenModell1222.js";
 
 export const DESIGN_STIL_ID = "ps1215-design";
 // la classe doublée passe devant la feuille de finition (posée après, même sélecteur) sans !important — sauf la marge des
@@ -28,6 +29,12 @@ export const DESIGN_CSS = [
   `@media (max-width:30rem){${T}{padding:0;border-radius:1rem}${T}>.seg2{top:.5rem;left:.5rem}${T}>.seg2 button{padding:0 .75rem;font-size:var(--fs-xs,0.6875rem)}}`,
 ].join("\n");
 
+/** C2-PS-INTERIEURS-3 1222 (planspiel:innen_modell_1222, AUS : jamais posé) : les onglets « Mein Zwilling / Planspiel » flottaient par-dessus
+ *  la ligne d'heure et « Karte / Liste », venues après eux. Ils reprennent leur rangée ; l'en-tête de la ville ne leur garde plus de place. */
+export const REITER_1222_ID = "ps1215-reiter-1222";
+export const REITER_1222_CSS = `${T}>.seg2{position:relative;top:auto;left:auto;margin:.5rem .5rem .375rem!important;width:max-content;max-width:calc(100% - 1rem)}
+${T} .pl.pl-in-app{--pl-reiter:0rem!important}`;
+
 /** Clé AN : pose la feuille de la porte (une fois) et rend true ; clé AUS : ne touche à rien et rend false. */
 export function designVorab({ an = designAn, dok = typeof document !== "undefined" ? document : null } = {}) {
   let aktiv = false;
@@ -38,5 +45,6 @@ export function designVorab({ an = designAn, dok = typeof document !== "undefine
     s.id = DESIGN_STIL_ID; s.setAttribute("data-design", "premium"); s.textContent = DESIGN_CSS;
     dok.head.appendChild(s);
   }
+  if (innenModellAn() && !dok.getElementById(REITER_1222_ID)) { const s = dok.createElement("style"); s.id = REITER_1222_ID; s.textContent = REITER_1222_CSS; dok.head.appendChild(s); }
   return true;
 }

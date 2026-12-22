@@ -10,6 +10,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../../../i18n.js";
+import { rundgangLaufAn, lauf1222, zahlen1222 } from "./recette1222.js";   // recette 60, D17
 import { FAELLE_DE } from "./faelleDe.js";
 import { NACHSPIEL, MIT_NACHSPIEL, nachspielen as nachspielenAus } from "./nachspielen.js";
 import REF from "./referenzen20.gen.json";
@@ -32,6 +33,9 @@ const SEKTION_DE = {
 };
 const PROTOKOLL_DE = ["geprüfte Fassung", "Profil ohne Namen", "Schalter", "simuliertes Datum", "Zeitzone", "Datensatz", "erwartet", "erhalten", "Vorbehalte"];
 const LAUF_RE = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}) UTC/;
+
+/** fix:rundgang_prueflauf_1222 AN : le lauf du 22.12 (app et Stadt) pour les cas R ; sinon le lauf d'hier. */
+const laufVon = (id) => (rundgangLaufAn() && lauf1222(id)) || laufText(id);
 
 /** Le dernier lauf de recette enregistré pour un cas, en mots ; absent ou illisible → « nicht geprüft ». */
 export function laufText(id, lesen = geprueft) {
@@ -62,13 +66,14 @@ function Ergebnis({ r }) {
 
 function Fall({ f, ergebnisse, spielen, mitKnopf = true }) {
   const [titel, erwartet] = FAELLE_DE[f.id] || [f.titel, f.erwartet];
-  const lauf = laufText(f.id);
+  const lauf = laufVon(f.id);
   const via = NACHSPIEL[f.id] ? f.id : MIT_NACHSPIEL[f.id] || null;
   return (
     <li className="pp-zeile" data-fall={f.id}>
       <div className="pp-kopf"><b>{`${f.id} · ${tt(titel)}`}</b></div>
       <div className="pp-meta"><span><b>{tt("Erwartet")}:</b> {tt(erwartet)}</span></div>
       <div className="pp-meta"><span data-lauf={lauf.gruen == null ? "" : lauf.gruen ? "gruen" : "nein"}>{lauf.text}</span></div>
+      {lauf.grund ? <p className="pp-hinweis" data-lauf-grund="">{tt(lauf.grund)}</p> : null}
       {via && mitKnopf ? <button type="button" className="pp-mehr" data-geste="rundgang-nachspielen" data-mit={via} onClick={() => spielen(via)}>{via === f.id ? tt("Nachgespielt zeigen") : `${tt("Nachgespielt zeigen mit")} ${via}`}</button> : null}
       {!via ? <p className="pp-hinweis">{f.id === "H1" ? tt("Hier nicht nachgespielt: die Ruhezeit-Regel rechnet der Personal-Motor; es gilt der Prüflauf.") : tt("Hier nicht nachgespielt: es gilt der Prüflauf.")}</p> : null}
       {via ? <Ergebnis r={ergebnisse[via]} /> : null}
@@ -83,7 +88,7 @@ export default function Rundgang({ profil = null, start = "versuche", abschnittS
   if (!RUNDGANG_SICHT.includes(profil)) return null;
   const spielen = (id) => setErgebnisse((e) => ({ ...e, [id]: nachspielen(id) }));
   const alle = () => setErgebnisse((e) => ({ ...e, ...Object.fromEntries(SECHS_VERSUCHE.map((v) => [v.id, nachspielen(v.id)])) }));
-  const gruen = (ids) => ids.filter((id) => laufText(id).gruen === true).length;
+  const gruen = (ids) => ids.filter((id) => laufVon(id).gruen === true).length;
   return (
     <div className="pp-rundgang" data-anker="planspiel-rundgang-recette" style={{ marginTop: "1rem", paddingTop: ".75rem", borderTop: "1px solid #1C3345" }}>
       <h3>{tt("Rundgang der Prüfungen")}</h3>
@@ -109,6 +114,7 @@ export default function Rundgang({ profil = null, start = "versuche", abschnittS
 
       {reiter === "faelle" ? (
         <div data-rundgang-teil="faelle">
+          {rundgangLaufAn() ? <p className="pp-unter" data-rundgang-zahlen="">{zahlen1222()}</p> : null}
           <div className="pp-filter" role="group" aria-label={tt("Abschnitt")}>
             {ABSCHNITTE.map(([k, n]) => <button key={k} type="button" aria-pressed={abschnitt === k} data-abschnitt={k} onClick={() => setAbschnitt(k)}>{`${k} · ${tt(n)}`}</button>)}
           </div>

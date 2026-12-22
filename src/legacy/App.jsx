@@ -6,7 +6,7 @@
 import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, markeSetzen, markenVon, tagNurMitPersonen, tagMitPersonenSichtbarAn } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
 import { toastHinzu } from "../lib/toastOhneDoppel.js"; import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js"; import { reiterEmoji } from "../lib/ohneEmoji1222.js";
-import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS, uebPostenFuer } from "../lib/aenderungUebertragen.js"; import { planRtLesungAnwendbar } from "../lib/planRtLesung.js";   /* M10-P (06.12, mission 21 pts 1-2, oui de principe M3 06:00Z ; clés planung:rt_lesefehler_behalten_1206 et planung:uebertragen_material_index_1206, AUS = hier) */
+import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS, uebPostenFuer } from "../lib/aenderungUebertragen.js"; import { planRtLesungAnwendbar } from "../lib/planRtLesung.js";   /* M10-P (06.12, mission 21 pts 1-2, oui de principe M3 06:00Z ; clés planung:rt_lesefehler_behalten_1206 et planung:uebertragen_material_index_1206, AUS = hier) */ import WirkungAuswahl from "../modules/zwillingRegler/vorSpeichern/WirkungAuswahl.jsx"; import { frischDann } from "../modules/zwillingRegler/vorSpeichern/wirkungAuswahl1222.js";
 import { zeilenBilden, spurenAnlegen, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js"; import { tagesDeckung, rundUmDieUhrAn, zuLinieFrei } from "../lib/hotfixRundUmDieUhr1215.js"; import RundDeckung1215 from "../modules/wochenplan/RundDeckung1215.jsx";   /* hotfix:rund_um_die_uhr_1215 : AUS, tagesDeckung d aujourd hui (schichtSpuren.js) à l octet */ import { abgelehntZeile, refusGlockeMsgsAn } from "../modules/ma/abgelehntZeile.js";   /* n°234 (M8 nuit 21.11) : ma:refus_glocke_msgs_1121 (AUS) — le refus par la cloche (MA › onEntscheidung) écrit au fil la même ligne que la carte (MaPlan) */
 // Wortlaut 455, lot E : l'ordre des lignes, l'identité d'une semaine à l'autre, Ctrl+D.
 import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from "../lib/wochenplanZeilen.js"; import { useMaChatGlocke } from "../modules/maTeamB1/maChatGlocke.js";
@@ -25,7 +25,7 @@ import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.j
 import { entscheidungenFuer, entscheidungen as entscheidungenAlle } from "../lib/entscheidungen.js";
 // La SEULE fabrique du monde que les écrans passent à la file (D4) : une source
 // absente y reste absente, et la file la rend « nicht gemessen ».
-import { weltFuerKoordination } from "../modules/koordination/sichten.js"; import { gfMenuGruppe } from "../modules/koordination/gfKontrolle.js"; import GfAbteilungLeiste from "../modules/koordination/components/GfAbteilungLeiste.jsx"; import { gfSteuerungUntenAn } from "../modules/koordination/gfSteuerungUnten.js"; import { stammdatenStartSucheAn, stammStartSuche } from "../modules/koordination/stammZiel.js";   /* T45.5 (19.11) : outils de pilotage par Abteilung pour la GF, clé gf:abteilung_steuerung_1119 (AUS : rend null) */import { toastRueckgaengigAn, RUECKGAENGIG_MS } from "../modules/rueckgaengig/angebot.js"; import { meldeWieder } from "../modules/rueckgaengig/wiederMelden.js"; import { rueckgaengigGesperrt } from "../modules/rueckgaengig/monatGarde.js";   // T29 12.11 : interrupteur read_from["ui:toast_rueckgaengig"], AUS par défaut (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
+import { weltFuerKoordination } from "../modules/koordination/sichten.js"; import { handFensterMelden } from "../modules/planspiel1215/host/plan1222/hand/fenster.js";   /* PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : ne garde rien) : « Übernehmen » appelle les gestes de l'app */ import { gfMenuGruppe } from "../modules/koordination/gfKontrolle.js"; import GfAbteilungLeiste from "../modules/koordination/components/GfAbteilungLeiste.jsx"; import { gfSteuerungUntenAn } from "../modules/koordination/gfSteuerungUnten.js"; import { stammdatenStartSucheAn, stammStartSuche } from "../modules/koordination/stammZiel.js";   /* T45.5 (19.11) : outils de pilotage par Abteilung pour la GF, clé gf:abteilung_steuerung_1119 (AUS : rend null) */import { toastRueckgaengigAn, RUECKGAENGIG_MS } from "../modules/rueckgaengig/angebot.js"; import { meldeWieder } from "../modules/rueckgaengig/wiederMelden.js"; import { rueckgaengigGesperrt } from "../modules/rueckgaengig/monatGarde.js";   // T29 12.11 : interrupteur read_from["ui:toast_rueckgaengig"], AUS par défaut (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
 import { wirdVomCacheGeleert, WOCHENPLAN_DICHTE_KEY, WOCHENPLAN_ANSICHT_KEY } from "../lib/geraete-schluessel.js";
 import { kundenModusGemerkt } from "../lib/kundenmodus-sperre.js";
 import { LOGO } from "../lib/logo.js"; import LinienLogo from "../components/LinienLogo.jsx"; import { PwIcon, PwTitel } from "../components/ProfilWahlZier.jsx"; import { PW_STIL } from "../components/profilWahlStil.js";   // 06.11 design : le logo au trait (barre, chargement, portail)
@@ -239,7 +239,7 @@ import { lageFuer, lageQuellenAus } from "../lib/smart/lage.js";
 import { dossierFuer } from "../lib/smart/dossier.js";
 // Clause 407, lot N1 : l'adresse de l'endroit (chemin, Retour, lien).
 import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment, WOCHEN_SICHTEN, maAdresseBauen, maAdresseLesen, MA_START_TAB, ansichtVerweigertText } from "../lib/navigation/adresse.js"; import { zurStartseite } from "../lib/startAnsicht.js";
-import { ortAbonnieren, ortMelden, ortStand } from "../lib/navigation/ort.js";
+import { ortAbonnieren, ortMelden, ortStand } from "../lib/navigation/ort.js"; import { useLesejournal, lesejournalAn } from "../lib/lesejournal1222.js";   /* C2-KONZEPT-RECHTE P2 : concept:v2_lesejournal_1222 (AUS : rien) */
 // Clause 407, lot N2 : le fil d'Ariane sous la barre du haut.
 import { fadenBauen, kwText } from "../lib/navigation/faden.js";
 import NavFaden from "../modules/navigation/NavFaden.jsx";
@@ -709,7 +709,7 @@ const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
 const AufgabeSchirm=faul(()=>import("../modules/todo/components/AufgabeSchirm.jsx"));
 const StellungnahmeBereich=faul(()=>import("../modules/notation/components/StellungnahmeBereich.jsx"));
 const DiagnoseView=faul(()=>import("../modules/diagnose/components/DiagnoseView.jsx"));
-const VerlaufView=faul(()=>import("../modules/verlauf/components/VerlaufView.jsx")); // n°99
+const Lesejournal1222=faul(()=>import("../modules/verlauf/components/Lesejournal1222.jsx"));const VerlaufView=faul(()=>import("../modules/verlauf/components/VerlaufView.jsx")); // n°99
 // 11.09.2026 · ORDRE DE PROPRIETAIRE — la documentation téléchargeable de CHAQUE Abteilung.
 const DokumentationBereich=faul(()=>import("../modules/dokumentation/components/DokumentationBereich.jsx"));
 const AbwesenheitenView=faul(()=>import("../modules/abwesenheit/components/AbwesenheitenView.jsx")); // n°103
@@ -4795,7 +4795,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     if(view==="datencenter"&&ortDerSchirme.datencenter)return{art:"datencenter",...ortDerSchirme.datencenter};
     return null;})();
   const ortPfad=adresseBauen({view,montag:data.weeks[wi]&&data.weeks[wi].monday,objekt:ortObjekt});
-  const ortPfadRef=useRef(ortPfad);
+  useLesejournal(ortPfad,(props.account&&props.account.id)||"");const ortPfadRef=useRef(ortPfad);
   const ortGeschrieben=useRef(false);
   const ortZiel=useRef(null);
   const ortDossierWartet=useRef(null);
@@ -5945,7 +5945,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
         {view==="diagnose"&&drole==="master"&&<DiagnoseView {...props} week={week} drole={drole}/>}{view==="diagnose"&&drole!=="master"&&rechtOderStandard("ansicht.diagnose",drole,["master","qm"])&&<DiagnoseView {...props} week={week} drole={drole} nurLesen/>}   {/* W4 · 27.10.2026 : Inhaber « QM sieht ALLE Menüs, nur lesend » — lecture seule, gestes grisés */}
         {/* n°99 : le journal global — lecture seule, filtres, archives, CSV.
             La garde `allow` (roles.js) le réserve à Admin/GF/Teamleiter. */}
-        {view==="verlauf"&&<VerlaufView toast={props.toast}/>}
+        {view==="verlauf"&&<VerlaufView toast={props.toast}/>}{view==="verlauf"&&lesejournalAn()&&<Lesejournal1222 nav={NAVG} mitarbeiter={data&&data.stammdaten&&data.stammdaten.mitarbeiter} toast={props.toast}/>}
         {/* 11.09.2026 · ORDRE DE PROPRIETAIRE — la documentation de SON Abteilung,
             par jour / par mois / par an, téléchargeable en PDF et envoyable à
             la Geschäftsführung, au Teamleiter ou à l'Administrator. L'écran
@@ -6126,7 +6126,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
         {view==="todos"&&<TodoEcke drole={drole} kontoId={emLow(props.account?.email)||null} toast={props.toast} tagesberichtHaupt={tagesberichtHauptprofil(props.account,drole)} onGoto={go}
           week={week} lnState={props.lnState} mitarbeiter={data.stammdaten.mitarbeiter}/>}{view==="tagesbericht"&&<MeinTagesbericht profil={null} nurLesen={false} vorratWelt={menueWelt} drole={drole} planMontag={week&&week.monday?isoDay(revDate(week.monday)):null} account={props.account}/>}{view==="tagesberichte_team"&&<TagesberichteTeam vorratWelt={menueWelt} drole={drole}/>}{view==="tagesbericht_stand"&&<TagesberichtStand konto={props.account}/>}
         {/* P5 (§2.6) : Notation & Stellungnahme — note objective (bestätigt-Quote +
-            Pünktlichkeit) & manuelle, Verursacher senkt die Note. Nur Dispo/Leitung. */view==="mein_zwilling"&&<MeinZwilling/>}
+            Pünktlichkeit) & manuelle, Verursacher senkt die Note. Nur Dispo/Leitung. */view==="mein_zwilling"&&<>{handFensterMelden({weeks:data.weeks,week,stammdaten:data.stammdaten,updateWeek:props.updateWeek,wocheFertig:props.wocheFertig,setMsgs:props.setMsgs,setWaState:props.setWaState,waState:props.waState,hinweise:props.hinweise,lnState:props.lnState,antraege:props.antraege,toast:props.toast,darf:planTuerDarf,ziel:oeffneZiel})}<MeinZwilling/></>}
         {view==="zwilling_regler"?<ZwillingReglerAnsicht/>:view==="notation"&&<StellungnahmeBereich toast={props.toast} akteur={drole}
           mitarbeiter={data.stammdaten.mitarbeiter} week={week}/>}
         {view==="konto"&&<KontoView account={props.account} drole={drole} data={data} toast={props.toast} demoOn={props.demoOn}
@@ -12085,8 +12085,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             <p className="hint">{tt("Nur die angehakten Änderungen gehen mit; alles andere an den Zieltagen bleibt, wie es ist. Status, kritisch, LN/RE/LO, Bestätigungen, Ist-Zeiten und der Zustand des Materials werden nie übertragen.")}</p>
             <button type="button" className="btn-prim" data-anker="kasten.uebertragen-ok" disabled={!n||!m}
               title={!n?tt("Zuerst mindestens eine Änderung anhaken."):!m?tt("Zuerst mindestens einen Tag wählen."):undefined}
-              onClick={()=>uebAusfuehren(bg)}>⇄ {tt("Übertragen")}{n&&m?` (${n} → ${m} ${tt(m===1?"Tag":"Tage")})`:""}</button>
-            <button type="button" className="btn-ghost" onClick={()=>setUebBogen(null)}>{tt("Abbrechen")}</button>
+              onClick={()=>frischDann(week,()=>uebAusfuehren(bg),(t)=>toast(tt(t),"warn"))}>⇄ {tt("Übertragen")}{n&&m?` (${n} → ${m} ${tt(m===1?"Tag":"Tage")})`:""}</button>
+            <button type="button" className="btn-ghost" onClick={()=>setUebBogen(null)}>{tt("Abbrechen")}</button><WirkungAuswahl week={week} bogen={bg} art="ueb" gesperrt={(d)=>!!monatUrteil(d)}/>
           </div></div></div>);})()}
     {dupBogen&&week.blocks[dupBogen.bi]&&(()=>{const bg=dupBogen;const b=week.blocks[bg.bi];
       const titel=clean((b.titles||[])[bg.von])||clean((b.titles||[]).find(Boolean))||tt("Baustelle");
@@ -12147,8 +12147,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             <button type="button" className="btn-prim" data-anker="wochenplan.duplizieren-ok"
               disabled={!bg.ziele.length||offen.length>0||keinTeil}
               title={!bg.ziele.length?tt("Zuerst mindestens einen Zieltag wählen."):(offen.length>0?tt("Es stehen noch Entscheidungen offen."):(keinTeil?tt("Nichts ausgewählt, was dupliziert werden könnte."):undefined))}
-              onClick={()=>dupAusfuehren(bg)}>⧉ {tt("Duplizieren")}{bg.ziele.length?` (${bg.ziele.length})`:""}</button>
-            <button type="button" className="btn-ghost" onClick={()=>setDupBogen(null)}>{tt("Abbrechen")}</button>
+              onClick={()=>frischDann(week,()=>dupAusfuehren(bg),(t)=>toast(tt(t),"warn"))}>⧉ {tt("Duplizieren")}{bg.ziele.length?` (${bg.ziele.length})`:""}</button>
+            <button type="button" className="btn-ghost" onClick={()=>setDupBogen(null)}>{tt("Abbrechen")}</button><WirkungAuswahl week={week} bogen={bg} art="dup" gesperrt={(d)=>!!monatSperrt(d)}/>
           </div></div></div>);})()}
     {/* Wortlaut 25.07 (28) : la miniature demande d'abord, supprime ensuite. */}
     {loeschFrage&&<Bestaetigen

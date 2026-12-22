@@ -71,7 +71,7 @@ describe("INTÉRIEURS 1218 · lire un intérieur", () => {
   it("④ clé AN : le lecteur reçoit les droits du profil et rend son modèle", async () => {
     const lesenInnenKraftstoff = vi.fn(() => ({ domaene: "kraftstoff", titel: "Kraftstoff", objekte: [] }));
     const module = { ...INNEN_MODULE, kraftstoff: async () => ({ lesenInnenKraftstoff }) };
-    const r = await innenLesen(kraftId, { profil: "kraftstoff", heute: "2026-12-18", an: alleAn, module, quellen: { karte: {} } });
+    const r = await innenLesen(kraftId, { profil: "kraftstoff", heute: "2026-12-18", an: (k) => k !== "fix:planspiel_innen_grund_1222", module, quellen: { karte: {} } });   // cette clé ajoute le motif des sources (banc plan1222/innen)
     expect(r).toMatchObject({ art: "innen", domaene: "kraftstoff", modell: { titel: "Kraftstoff" } });
     const [q, o] = lesenInnenKraftstoff.mock.calls[0];
     expect(q).toEqual({ karte: {} });

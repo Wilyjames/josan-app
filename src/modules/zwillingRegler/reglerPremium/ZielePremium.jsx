@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js";
 import { stundenKetteAn } from "../stundenKette.js";
 import { useStundenKetteDaten, sollSetzen as echtesSollSetzen } from "../stundenKetteLaden.js";
 import { sollJeGlieder } from "../components/StundenKette.jsx";
-import { ketteBerechnen, standText } from "../kettePremium/wahrheit.js";
+import { ketteBerechnen, standText, vorwocheText } from "../kettePremium/wahrheit.js";
 import { PremiumStil, Held, Teil, Balken, Marke, Trend, Aufklapper, Leer } from "../premium/leitstandBausteine.jsx";
 import { prozent, anteil, std, signiert, STD } from "../premium/zahlen.js";
 import { REGLER_CSS } from "./stil.js";
@@ -60,6 +60,7 @@ export default function ZielePremium({ daten, P, melden, neu, zielStart = null, 
   const an = stundenKetteAn();
   const { daten: kd, neu: kNeu } = useStundenKetteDaten(heute, kette && kette.lesen ? { lesen: kette.lesen } : {});
   const km = useMemo(() => (an && kd ? ketteZiele(ketteBerechnen(kd, [], heute), sollJeGlieder(kd.soll ? kd.soll.soll : [])) : null), [an, kd, heute]);
+  const vorwoche = useMemo(() => (an && kd ? vorwocheText(kd, heute) : null), [an, kd, heute]);   // PLAN 1222 (§ 13.5, fix:ein_fenster_1222) ; AUS : null
   const ziele = useMemo(() => daten.ziele || [], [daten]);
   useEffect(() => {
     if (detailsStart || !P || typeof P.ziel !== "function") return undefined;
@@ -120,6 +121,7 @@ export default function ZielePremium({ daten, P, melden, neu, zielStart = null, 
           {!kd ? <p className="zpl-leise" role="status">{tt("Die Kette wird gemessen …")}</p>
             : !km ? <Leer ton="fehler" ikon="fehler" role="alert" titel={tt("Der Wochenplan konnte nicht gelesen werden")} text={tt("Keine Zahl wird geschätzt, solange der Plan fehlt.")} aktion={<button type="button" className="zpl-knopf" onClick={kNeu}>{tt("Erneut messen")}</button>} />
               : <KettenZielBand modell={km} darf={!!(kd.soll && kd.soll.darf_regeln === true)} setzen={(kette && kette.setzen) || echtesSollSetzen} neu={kNeu} />}
+          {km && vorwoche ? <p className="zpl-leise" data-vorwoche="">{tt(vorwoche)}</p> : null}
           {km ? <p className="zpl-leise">{tt("Ein Glied antippen: was hilft, wo man es erledigt, und das Soll mit seiner Herkunft.")}</p> : null}
         </section>
       ) : null}
