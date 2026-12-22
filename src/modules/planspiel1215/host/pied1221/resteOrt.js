@@ -1,4 +1,4 @@
-// C2-KONZEPT-RESTE P8 · 22.12.2026 — cinq lieux de la ville, une section chacun (registre host/innenPied1221.js). Clé planspiel:reste_orte_1222.
+// C2-KONZEPT-RESTE P8 · 22.12.2026 — quatre lieux de la ville, une section chacun (registre host/innenPied1221.js). Clé planspiel:reste_orte_1222.
 import { resteOrteAn, resteTeil } from "../resteOrt1222.js";
 /** Après les sections qui existaient déjà dans le même lieu. */
 export const rang = 5;

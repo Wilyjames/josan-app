@@ -9,11 +9,9 @@ import { innenMotorBauen } from "../innenMotor.jsx";
 import { PIEDS, piedFuer } from "../innenPied1221.js";
 import * as PIED from "../pied1221/resteOrt.js";
 import { KANAL_ORT_SCHALTER } from "../kanalOrt1221.js";
-import { ANTWORTEN, lvBild, materialBild, nachtBild, ORTE, resteOrteAn, resteTeil, RESTE_SCHALTER, teilErlaubt, zuordnungBild } from "../resteOrt1222.js";
-import { Erinnerung, Gedaechtnis, Material, Projekte, ResteOrt, Zuordnung } from "../ResteOrt1222.jsx";
+import { ANTWORTEN, lvBild, materialBild, ORTE, resteOrteAn, resteTeil, RESTE_SCHALTER, teilErlaubt, zuordnungBild } from "../resteOrt1222.js";
+import { Erinnerung, Material, Projekte, ResteOrt, Zuordnung } from "../ResteOrt1222.jsx";
 import { nichtZugeordnet } from "../../../v2/stammqualitaet/nichtZugeordnet1222.js";
-import { nachtAbfahrtEcht } from "../../../v2/gedaechtnis/nachtAbfahrtEcht1222.js";
-import { berlinMinuten } from "../../../v2/kern/zeit.js";
 
 const RACINE = resolve(__dirname, "../../../../.."), HOST = resolve(__dirname, "..");
 afterEach(() => { SK.schalterLeserSetzen(null); });
@@ -29,7 +27,7 @@ describe("la clé et les lieux", () => {
   });
   it("chaque lieu existe dans la ville et ouvre un intérieur ; un autre lieu ne reçoit rien", () => {
     for (const id of Object.keys(ORTE)) expect(ZUORDNUNG.elemente[id] && ZUORDNUNG.elemente[id].domaene, id).toBeTruthy();
-    for (const id of ["g4", "prof.lohn", "bau.x", "toString", "", null]) expect(resteTeil(id)).toBeNull();
+    for (const id of ["g4", "org.gedaechtnis", "prof.lohn", "bau.x", "toString", "", null]) expect(resteTeil(id)).toBeNull();
     expect(PIEDS).toContain(PIED);
     expect(piedFuer("prof.material", { an: () => false })).toBeNull();
     expect(piedFuer("prof.material", { an: (k) => k === RESTE_SCHALTER })).toEqual({ pied: PIED, props: { teil: "material" } });
@@ -109,22 +107,10 @@ describe("Projekte : une cause, sa portée (4.2)", () => {
   });
 });
 
-describe("Kommunikation et Gedächtnis (4.1, 15.2, 1.3)", () => {
+describe("Kommunikation (4.1)", () => {
   it("la règle dit si elle est allumée ; les cinq réponses", () => {
     expect(text(<Erinnerung an />)).toContain("Regel des Servers eingeschaltet"); expect(text(<Erinnerung an={false} />)).toContain("Regel des Servers ausgeschaltet");
     expect(html(<Erinnerung an />).match(/data-reste-antwort=/g)).toHaveLength(ANTWORTEN.length);
-  });
-  it("tôt contre tard, sur le vrai moteur", () => {
-    const jetzt = berlinMinuten("2026-12-22", "12:00"), F = (id, datum) => ({ id, datum, abfahrtZeit: "21:00", status: "Bestätigt", fahrzeugArt: "dienst", startQuelle: "unterkunft", ts: "" });
-    const e = (ref, aktion, ts) => ({ ref, aktion, ts, nachher: "" });
-    const n = nachtBild(nachtAbfahrtEcht({ fahrten: [F("a", "2026-12-10"), F("b", "2026-12-11")], ereignisse: [e("a", "bestaetigt", "2026-12-08T10:00:00Z"), e("b", "bestaetigt", "2026-12-11T10:00:00Z"), e("b", "geaendert", "2026-12-11T15:00:00Z")] }, jetzt));
-    expect([n.frueh, n.spaet]).toEqual([{ ohne: 1, alle: 1 }, { ohne: 0, alle: 1 }]);
-    const t = text(<Gedaechtnis d={{ nacht: n, monat: { urteil: "nur_verlagert", zeilen: ["Problem-Schichten: 3 vorher, 3 nachher"], zeitraum: "z" } }} />);
-    expect(t).toContain("1 von 1 ohne späte Änderung"); expect(t).toContain("Nur verlagert");
-    expect(t).not.toContain("fehlen noch");
-    expect(text(<Gedaechtnis d={{ nacht: { ...n, spaet: { ohne: 0, alle: 0 } }, monat: { urteil: "nicht_gemessen", zeilen: [], zeitraum: "z" } }} />)).toContain("fehlen noch abgeschlossene Nachtfahrten");
-    expect(nachtBild(null)).toBeNull();
-    expect(text(<Gedaechtnis d={{ nacht: null, monat: { urteil: "nicht_gemessen", zeilen: [], zeitraum: "z" } }} />)).toContain("Fahrten: nicht gelesen.");
   });
 });
 

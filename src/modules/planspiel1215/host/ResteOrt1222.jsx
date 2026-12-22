@@ -1,5 +1,5 @@
 // ============================================================
-//  PLANSPIEL · C2-KONZEPT-RESTE P8 (22.12.2026) — la section en bas de cinq lieux de la ville (resteOrt1222.js). Chargée à la
+//  PLANSPIEL · C2-KONZEPT-RESTE P8 (22.12.2026) — la section en bas de quatre lieux de la ville (resteOrt1222.js). Chargée à la
 //  demande par host/pied1221/resteOrt.js, clé planspiel:reste_orte_1222 AN. Chaque section : une question, une image faite de
 //  boutons, le détail de ce qu'on touche, puis la porte de l'écran où l'on corrige. Rien n'est écrit d'ici.
 // ============================================================
@@ -109,29 +109,11 @@ export function Erinnerung({ an = regelAn() }) {
   </>;
 }
 
-const URTEIL = { verbessert: "Verbessert", nur_verlagert: "Nur verlagert", nicht_verbessert: "Nicht verbessert", nicht_vergleichbar: "Nicht vergleichbar", nicht_gemessen: "Nicht gemessen" };
-const Seite = ({ titel, s }) => <div className="pr-detail" data-reste-seite=""><span className="pr-zeile"><b>{titel}</b><span>{s.alle ? `${zahl(s.ohne)} von ${zahl(s.alle)} ohne späte Änderung` : "kein auswertbarer Fall"}</span></span>
-  {s.alle ? <Balken was={`${zahl(s.ohne)} ohne späte Änderung, ${zahl(s.alle - s.ohne)} mit`} ganz={s.alle} teile={[["gut", s.ohne], ["fehlt", s.alle - s.ohne]]} /> : null}</div>;
-export function Gedaechtnis({ d }) {
-  const { nacht, monat } = d;
-  return <>
-    <h3>Hilft es, Nachtfahrten früh zu bestätigen?</h3>
-    {!nacht ? <p data-reste-nicht="nacht">Fahrten: nicht gelesen.</p> : <>
-      <div className="pr-stapel"><Seite titel="Einen Tag vorher oder früher bestätigt" s={nacht.frueh} /><Seite titel="Später bestätigt" s={nacht.spaet} /></div>
-      <p>{nacht.frueh.alle && nacht.spaet.alle ? `${nacht.last}. Ein Zusammenhang ist noch kein Beleg.` : "Für einen Vergleich fehlen noch abgeschlossene Nachtfahrten auf beiden Seiten."}</p>
-      {nacht.zusatz.map((z) => <p key={z}>{z}.</p>)}</>}
-    <h3>Der Monat danach: verbessert oder nur verlagert?</h3>
-    <p data-reste-urteil={monat.urteil}><b>{URTEIL[monat.urteil] || URTEIL.nicht_gemessen}</b></p>
-    {monat.zeilen.map((z) => <p key={z}>{z}</p>)}
-    <p>{monat.zeitraum}</p>
-  </>;
-}
+const TITEL = { zuordnung: "Stunden ohne sicheres Projekt", material: "Was im Lager wirklich frei ist", projekte: "Alarme mit derselben Ursache", erinnerung: "Eine Antwort nimmt ihre Erinnerung mit" };
+const BILD = { zuordnung: Zuordnung, material: Material, projekte: Projekte };
 
-const TITEL = { zuordnung: "Stunden ohne sicheres Projekt", material: "Was im Lager wirklich frei ist", projekte: "Alarme mit derselben Ursache", erinnerung: "Eine Antwort nimmt ihre Erinnerung mit", gedaechtnis: "Was wir aus den letzten Wochen lernen" };
-const BILD = { zuordnung: Zuordnung, material: Material, projekte: Projekte, gedaechtnis: Gedaechtnis };
-
-/** `leser`, `heute`, `jetzt`, `oeffnen` : les portes des bancs. */
-export function ResteOrt({ teil, profil = null, weeks = null, leser = LESER, heute = "", jetzt = null, oeffnen = appOeffnen }) {
+/** `leser`, `heute`, `oeffnen` : les portes des bancs. */
+export function ResteOrt({ teil, profil = null, weeks = null, leser = LESER, heute = "", oeffnen = appOeffnen }) {
   let rechte; try { rechte = ansichtenVon(profil) || []; } catch { rechte = []; }
   const darf = teilErlaubt(teil, rechte), laden = darf ? leser[teil] : null;
   let plan = weeks; if (!plan) { const s = appStand(); plan = (s && s.weeks) || null; }
@@ -139,9 +121,9 @@ export function ResteOrt({ teil, profil = null, weeks = null, leser = LESER, heu
   useEffect(() => {
     if (!laden) return undefined;
     let da = true;
-    Promise.resolve().then(() => laden({ weeks: plan, heute: heute || heuteIso(), jetzt: jetzt == null ? Date.now() : jetzt })).then((x) => { if (da) setD(x || null); }, () => { if (da) setD(null); });
+    Promise.resolve().then(() => laden({ weeks: plan, heute: heute || heuteIso() })).then((x) => { if (da) setD(x || null); }, () => { if (da) setD(null); });
     return () => { da = false; };
-  }, [laden, plan, heute, jetzt]);
+  }, [laden, plan, heute]);
   const Teil = BILD[teil];
   return (
     <section className="pli-reste" aria-label={TITEL[teil]} data-reste-ort={teil}>

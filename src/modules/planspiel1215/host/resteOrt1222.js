@@ -1,12 +1,13 @@
 // ============================================================
 //  PLANSPIEL · C2-KONZEPT-RESTE P8 (22.12.2026) — LES LOTS DU CONCEPT, LÀ OÙ LEUR TRAVAIL SE FAIT DANS LA VILLE. Clé
-//  planspiel:reste_orte_1222 (AUS : aucun pied, rien n'est chargé, le Planspiel d'hier à l'octet). Cinq lieux existants, une
+//  planspiel:reste_orte_1222 (AUS : aucun pied, rien n'est chargé, le Planspiel d'hier à l'octet). Quatre lieux existants, une
 //  section en bas de chacun (registre host/innenPied1221.js) :
 //   · Einsatzleitung  : les heures prévues sans projet sûr (concept 5.4) ;
 //   · Material        : ce qui est vraiment libre au Lager, une pièce déjà sortie n'étant pas retirée deux fois (7.8) ;
 //   · Projekte        : les alertes LV d'une même cause et leur portée sur les Schichten (4.2) ;
-//   · Kommunikation   : ce qu'une réponse retire comme rappels (4.1) ;
-//   · Gedächtnis      : la leçon des départs de nuit (15.2), et « amélioré ou seulement déplacé » (1.3).
+//   · Kommunikation   : ce qu'une réponse retire comme rappels (4.1).
+//  Gedächtnis n'en a pas besoin : ce lieu monte déjà la Zwilling-Steuerung, dont l'Ergebniskontrolle porte la leçon des départs de
+//  nuit (15.2) et « amélioré ou seulement déplacé » (1.3), chacune sous sa clé.
 //  Les calculs sont ceux des lots P1, P6 et P7 ; ce fichier choisit le lieu, juge le droit et met en forme.
 //  PUR : aucune lecture, aucune horloge, aucune écriture. Non lu → null, jamais 0.
 // ============================================================
@@ -22,12 +23,11 @@ export const ORTE = Object.freeze({
   "prof.material": "material", "bed.material": "material", "mod.material": "material", "mod.matverfolgung": "material",
   "prof.projektmanager": "projekte", "mod.projekte": "projekte", lv: "projekte",
   "org.stimme": "erinnerung", "ort.kanal": "erinnerung", "ap.komm": "erinnerung", "mod.bestaetigungen": "erinnerung",
-  "org.gedaechtnis": "gedaechtnis",
 });
 export const resteTeil = (id) => (id != null && Object.prototype.hasOwnProperty.call(ORTE, String(id).trim()) ? ORTE[String(id).trim()] : null);
 
 /** Le droit de chaque section : un écran que le profil ouvre déjà. Erinnerung ne montre aucune donnée : personne n'est exclu. */
-const RECHT = Object.freeze({ zuordnung: ["plan"], material: ["material", "matverfolgung"], projekte: ["projekte"], erinnerung: [], gedaechtnis: ["plan"] });
+const RECHT = Object.freeze({ zuordnung: ["plan"], material: ["material", "matverfolgung"], projekte: ["projekte"], erinnerung: [] });
 export const teilErlaubt = (teil, rechte) => { const r = RECHT[teil]; return !!r && (!r.length || (Array.isArray(rechte) && r.some((x) => rechte.includes(x)))); };
 
 const r2 = (n) => Math.round(n * 100) / 100;
@@ -98,11 +98,3 @@ export const ANTWORTEN = Object.freeze([
 ]);
 export const ERINNERUNG_REGEL = "concept:v2_erinnerung_antwort_1222";
 export const regelAn = (an = schalterAn) => { try { return an(ERINNERUNG_REGEL) === true; } catch { return false; } };
-
-// ---- Gedächtnis ----
-/** Les départs confirmés tôt contre tard, toutes les plages réunies : combien sans changement de dernière minute. */
-export function nachtBild(n) {
-  if (!n || !n.lektion || !n.lektion.gelesen) return null;
-  const summe = (seite) => n.lektion.gruppen.reduce((s, g) => ({ ohne: s.ohne + (g[seite].guenstig || 0), alle: s.alle + (g[seite].auswertbar || 0) }), { ohne: 0, alle: 0 });
-  return { frueh: summe("frueh"), spaet: summe("spaet"), last: n.last ? n.last.text : "", zusatz: n.lektion.zusatz || [], text: n.lektion.text };
-}
