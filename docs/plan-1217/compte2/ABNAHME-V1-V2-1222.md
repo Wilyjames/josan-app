@@ -46,8 +46,8 @@ Même règle : « en route » n'est pas une preuve. « déjà en prod » = clé 
 
 | N° | Exigence | Fenêtre | État | Preuve ou remarque |
 |---|---|---|---|---|
-| H.1 | Les 117 signaux d'aujourd'hui sur la carte, dans les intérieurs et dans « Wenn? » | C2-PLAN-QUELLEN, C2-SIM-KERN | en route | h90 : carte dessinée = 46 anciens codes ; intérieurs = 117 |
-| H.2 | Les 700 Abläufe d'aujourd'hui, avec leur trajet | C2-PLAN-QUELLEN, C2-PLAN-ABLAEUFE | en route | h90 : catalogue 700 lu, dessin encore bâti sur 53 |
-| H.3 | Modules, profils, fonctions, chaînes, app Mitarbeiter : comptés dans le code du jour | C2-PLAN-QUELLEN, C2-PLAN-PROFILE | en route | listes figées au 16.12 |
+| H.1 | Les 117 signaux d'aujourd'hui sur la carte, dans les intérieurs et dans « Wenn? » | C2-PLAN-QUELLEN, C2-SIM-KERN | PRÊT (à voir par ABNAHME) | h90 : carte dessinée = 46 anciens codes ; intérieurs = 117 ; c2/plan-heute-1222 @10428f8b98, clé fix:planspiel_stand_heute_1222 |
+| H.2 | Les 700 Abläufe d'aujourd'hui, avec leur trajet | C2-PLAN-QUELLEN, C2-PLAN-ABLAEUFE | PRÊT (à voir par ABNAHME) | h90 : catalogue 700 lu, dessin encore bâti sur 53 ; c2/plan-heute-1222 @10428f8b98, clé fix:planspiel_stand_heute_1222 |
+| H.3 | Modules, profils, fonctions, chaînes, app Mitarbeiter : comptés dans le code du jour | C2-PLAN-QUELLEN, C2-PLAN-PROFILE | PRÊT (à voir par ABNAHME) | listes figées au 16.12 ; c2/plan-heute-1222 @10428f8b98, clé fix:planspiel_stand_heute_1222 |
 | H.4 | Uploads, documents, Belege, Fotos : chemins et états d'aujourd'hui, du téléphone au bureau, visibles dans les bâtiments | C2-PLAN-QUELLEN, INNEN-W1 à W3 | en route | relevé à faire |
-| H.5 | Un contrôle automatique rougit si la ville est en retard sur l'app | C2-PLAN-QUELLEN | en route | |
+| H.5 | Un contrôle automatique rougit si la ville est en retard sur l'app | C2-PLAN-QUELLEN | PRÊT (à voir par ABNAHME) |c2/plan-heute-1222 @10428f8b98, clé fix:planspiel_stand_heute_1222 |
