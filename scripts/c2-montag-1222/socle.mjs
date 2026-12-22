@@ -18,7 +18,13 @@ import fs from "node:fs";
 export { MONTAG, zeit, KONTEN, P, KONTO_ERSATZ };
 for (const k of KONTO_ERSATZ) if (!KONTEN.some((x) => x.id === k.id)) KONTEN.push(k);   // les remplaçants ont chacun leur téléphone
 
-export async function montagStarten({ karte, an = [], ohne = [], dist, welt = null, ab = null, abUhr = null } = {}) {
+/** Toutes les clés du 22.12 de la ville et des correctifs, lues dans src (version de contrôle : tout AN). */
+export function schluessel1222() {
+  const aus = new Set(), lauf = (d) => { for (const n of fs.readdirSync(d, { withFileTypes: true })) { if (n.name === "__tests__" || n.name === "node_modules") continue; const p = `${d}/${n.name}`; if (n.isDirectory()) lauf(p); else if (/\.jsx?$/.test(n.name)) for (const m of fs.readFileSync(p, "utf8").matchAll(/["'`]((?:planspiel|fix|concept):[a-z0-9_]+_1222)["'`]/g)) aus.add(m[1]); } };
+  lauf("src"); return [...aus].sort();
+}
+
+export async function montagStarten({ karte, an = schluessel1222(), ohne = [], dist, welt = null, ab = null, abUhr = null } = {}) {
   if (abUhr) stellen(abUhr);
   const offen = new Set(), stand = new Map();
   const { weltMontag } = await import("./welt.mjs");
