@@ -19,6 +19,7 @@ export const STIL = `
 .ps1215 .vp-karte[data-phase=geplant] .vp-marke{border-color:#9FB6C6;color:#C6D6E2}
 .ps1215 .vp :is(.vp-zeit,.vp-leise){color:#B3C3D0;font-size:.875rem}
 .ps1215 .vp-haus{container-type:inline-size}
+.ps1215 .vp .vp-flur{padding-right:1rem}
 .ps1215 .vp-weg{list-style:none;display:grid;gap:.25rem}
 .ps1215 .vp-weg li{position:relative;display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:0 .75rem;align-content:center;align-items:end}
 .ps1215 .vp-weg li>span{align-self:start}
@@ -43,4 +44,40 @@ export const STIL = `
 .ps1215 .vp-gruppe li b{color:#F2F7FA}
 .ps1215 .vp-knoepfe{display:flex;flex-wrap:wrap;gap:.5rem}
 .ps1215 .vp-zeile{display:flex;justify-content:space-between;gap:.75rem}
+.ps1215 .vp-etage{display:grid;gap:.75rem}
+.ps1215 .vp-lift{display:flex;flex-wrap:wrap;gap:.5rem}
+.ps1215 .vp .vp-lift>button[aria-selected=true]{background:#1F3E51;border-color:#9FEAFF;font-weight:700}
+.ps1215 .vp .vp-lift>button[data-eng]{border-color:#FFD08A}
+.ps1215 .vp-dossier{display:grid;gap:.75rem;container-type:inline-size}
+.ps1215 .vp-tueren{display:flex;gap:.5rem;overflow-x:auto;padding:.125rem .125rem .5rem;scroll-snap-type:x proximity}
+.ps1215 .vp .vp-tueren>button{flex:0 0 12.5rem;display:grid;gap:.25rem;align-content:start;scroll-snap-align:start;border-radius:.75rem .75rem .25rem .25rem;border-bottom:.25rem solid #2E4A60}
+.ps1215 .vp .vp-tueren>button[data-eng]{border-bottom-color:#FFD08A}
+.ps1215 .vp .vp-tueren>button[aria-pressed=true]{background:#1F3E51;border-color:#9FEAFF}
+.ps1215 .vp-tueren span{color:#B3C3D0;font-size:.8125rem}
+.ps1215 .vp-punkte{display:flex;gap:.25rem}
+.ps1215 .vp-punkte i{width:.625rem;height:.625rem;border-radius:.1875rem}
+.ps1215 .vp-paar{display:grid;gap:1rem;align-items:start}
+.ps1215 .vp-flur{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.25rem,1fr));gap:.5rem 1rem;padding-right:1rem}
+.ps1215 .vp-flur li{position:relative;min-width:0}
+.ps1215 .vp-flur li:not(:last-child)::after{content:"";position:absolute;right:-1rem;top:3.75rem;width:1rem;height:.25rem;background:#3B5A70}
+.ps1215 .vp-flur li[data-stand=erledigt]:not(:last-child)::after{background:#7FF0CC}
+.ps1215 .vp .vp-flur li>:is(button,.vp-stelle){display:grid;gap:.125rem;width:100%;padding:.375rem;text-align:center;align-content:start;background:none;border-color:transparent;overflow-wrap:anywhere}
+.ps1215 .vp .vp-flur li>button[aria-pressed=true]{background:#12283A;border-color:#9FEAFF}
+.ps1215 .vp-flur span{color:#B3C3D0;font-size:.8125rem}
+.ps1215 .vp-flur li:is([data-stand=hakt],[data-stand=wartet]) span{color:#FFD08A}
+.ps1215 .vp-zimmer{display:grid;gap:.625rem;padding:.875rem;border:1px solid #2E4A60;border-radius:.875rem;background:#0D1D29}
+.ps1215 .vp-zimmer dl{display:grid;gap:.375rem;margin:0}
+.ps1215 .vp-zimmer dl>div{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:.5rem}
+.ps1215 .vp-zimmer dt{color:#B3C3D0}
+.ps1215 .vp-zimmer dd{margin:0;color:#F2F7FA;overflow-wrap:anywhere}
+.ps1215 .vp-zimmer dd[data-eng]{color:#FFD08A}
+.ps1215 .vp-wieder{display:grid;gap:.375rem;padding-top:.625rem;border-top:1px solid #2E4A60}
+.ps1215 .vp .vp-ja{border-color:#7FF0CC;background:#0F3D31;font-weight:700}
+.ps1215 .vp-gut{color:#7FF0CC}
+.ps1215 .vp-treppe{overflow-x:auto}
+.ps1215 .vp-treppe svg{display:block;width:100%;max-width:38rem;height:auto}
+.ps1215 .welt:has(>.vp-weg-ebene)>.vp-ebene{display:none}
+.ps1215 .vp-kiste{cursor:pointer;outline:none}
+.ps1215 .vp-kiste:focus-visible rect{stroke:#9FEAFF;stroke-width:3}
+@container (min-width:52rem){.ps1215 .vp-paar{grid-template-columns:minmax(0,1fr) 21rem}}
 `;

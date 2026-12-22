@@ -56,12 +56,12 @@ function Passation({ p, name, springen }) {
 }
 
 /** `m` = le modèle ou null (en lecture) ; `profil` = le bâtiment ouvert ; `ich` = le profil connecté. */
-export default function PassationFiche({ m, profil, ich, name, springen, notizAn = false, notizNeu }) {
+export default function PassationFiche({ m, profil, ich, name, springen, notizAn = false, notizNeu, innen = false }) {
   if (!m) return null;
   const l = fuerProfil(m, profil), meine = ich === profil && notizAn;
   if (!l.length && !meine) return null;
   return (
-    <section className="vp" aria-label="Übergabe und Rückkehr" data-vp-fiche={profil}>
+    <section className={innen ? "vp-etage" : "vp"} aria-label="Übergabe und Rückkehr" data-vp-fiche={profil}>
       <h3>Übergabe und Rückkehr</h3>
       {l.length ? l.map((p) => <Passation key={p.id} p={p} name={name} springen={springen} />) : <p className="vp-leise">Keine Abwesenheit in den nächsten vier Wochen.</p>}
       {meine ? <div className="vp-notiz" onBlur={notizNeu} onClick={notizNeu}><Suspense fallback={null}><Notiz /></Suspense></div> : null}

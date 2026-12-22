@@ -3,7 +3,7 @@
 **Clé** : `read_from["planspiel:ville_passation_1222"] = "an"`. **Livrée AUS** (absente). Lue par le client seulement : `src/modules/planspiel1215/host/plan1222/ville-passation/schalter.js`.
 **Rückweg** : « aus » ou absente → `passationNach` rend la promesse de lecture d'hier telle quelle, aucun pied, aucun lien, rien n'est chargé. Aucune migration, aucune donnée écrite par ce paquet.
 **Profil** : tout profil du bureau qui ouvre le Planspiel, avec ses droits d'aujourd'hui. Le plan de toutes les absences : Geschäftsführung et Administrator seulement (`tagesbericht_vertretungsplan`) ; les autres voient leur propre absence et les profils qu'ils remplacent aujourd'hui.
-**Concept** : V2 §11.3 (recette G.12).
+**Concept** : V2 §11.1, §11.3, §14.4, §14.6, §14.7 (recettes G.12, G.16).
 
 ## Ce que fait la clé AN
 - **Sur la ville** : un lien du bâtiment qui part vers celui qui reprend, avec la date de fin et le nombre de dossiers ouverts. Pointillé = prévu, violet = en cours, vert (sens inverse) = retour, jaune = quelque chose bloque. Un clic sur l'écriteau ouvre le bâtiment.
@@ -12,11 +12,17 @@
 - **Écrire** : la note de passation, « gelesen », la note de retour = l'écran existant `UebergabeNotiz`, ses portes et ses droits.
 - La même chose en tête de la fiche à droite.
 
+## Les étages du bâtiment d'un profil (un seul à la fois)
+- **Übergabe** : ci-dessus.
+- **Dossiers** (V2 §11.1, §14.4, recette G.16) : un couloir par dossier, une pièce par résultat, UN profil responsable par pièce (une étape à plusieurs parties = une pièce par partie). « Angenommen » et « erledigt » sont séparés. Une pièce arrêtée ferme sa porte ; la fiche dit ce qui reste fait, ce qui s'arrête, une proposition. « Hier weitermachen » remet SEULEMENT cette tâche en travail, après confirmation, par la porte existante des tâches (`koordinationRepository.todoStatus`) ; proposé au profil responsable, ou à son relais s'il est absent. « Weg in der Stadt zeigen » trace le dossier de bâtiment en bâtiment.
+- **Was Josan darf** (§14.6) : chaque geste connu avance devant cinq barrières (règle, droit, clés, niveau et son origine, accord ou opposition) et s'arrête à la première fermée, avec la raison. Verdict : `v2/ausfuehrung/tore.js`. Rien ne se règle ni ne part d'ici. L'écran dit l'état réel des clés : avec `fix:autonomie_ohne_deckel_1221` AN, Lexoffice suit le domaine Geld (clé éteinte en prod : proposition seulement).
+- **Getan oder geschafft** (§14.7) : un escalier angefragt → angekommen → Antwort da → geprüft. Relancer ajoute une tentative, jamais une marche ; « erledigt » n'est pas « geprüft ».
+
 ## Sources (toutes existantes)
 `tagesbericht_vertretungsplan`, `dispo_team_konten`, `tagesbericht_uebergabe_lesen`, `tagesbericht_uebergabe_quittungen_lesen`, `tagesbericht_rueckgabe_lesen`, `zwilling_vertretung_bis_lesen`, `zwilling_entscheidungen_lesen` ; déjà lus par la ville : dossiers, Regler (qui remplace qui), Mein Zwilling. Une source refusée ou tombée se dit « nicht gelesen », jamais 0. Aucun nom, aucun motif d'absence. Lohn : jamais transmis, aucun dossier nommé.
 
 ## Bancs
-`host/plan1222/ville-passation/__tests__/` (UTC et Europe/Berlin). App montée, vrais clics, monde inventé : `scripts/planspiel-ville-passation-1222/app.mjs` (demande `scripts/planspiel-abnahme-1222`, branche c2/plan-abnahme-1222).
+`host/plan1222/ville-passation/__tests__/` (UTC et Europe/Berlin). App montée, vrais clics, monde inventé : `scripts/planspiel-ville-passation-1222/app.mjs` et `etagen.mjs` (demandent `scripts/planspiel-abnahme-1222`, branche c2/plan-abnahme-1222).
 
 ## Standardwerte
 Retour visible 7 jours ; absences prévues lues 28 jours à l'avance.
