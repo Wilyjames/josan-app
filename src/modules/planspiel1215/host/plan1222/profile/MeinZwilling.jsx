@@ -13,7 +13,7 @@ import Massnahmen from "./Massnahmen.jsx";
 import PlanBStil from "./PlanBStil.jsx";
 
 const HandGesten = lazy(() => import("../hand/HandGesten.jsx"));
-const Z_FARBE = { erreicht: "ok", abweichung: "spaet" };
+const Z_FARBE = { erreicht: "ok", abweichung: "spaet", still: "neutral" };
 const ungelesen = (z) => z.stand === "nicht_gemessen" || z.stand === "nicht_messbar";
 const zeile = (id) => planBZeigen({ reiter: "zeilen", zeile: id });
 
@@ -25,11 +25,12 @@ function Ziele({ ziele, eigen }) {
 }
 const namen = (l) => l.map((x) => x.text || x.label).join(" · ");
 function Stoerungen({ l, eigen }) {
-  const jetzt = l.filter((x) => x.anzahl > 0), ruhig = namen(l.filter((x) => x.anzahl === 0)), ohne = namen(l.filter((x) => x.stand === "ohne_messung")), ungel = namen(l.filter((x) => x.stand === "nicht_gelesen"));
+  const jetzt = l.filter((x) => x.anzahl > 0), ruhig = namen(l.filter((x) => x.stand === "ruhig")), ohne = namen(l.filter((x) => x.stand === "ohne_messung")), still = namen(l.filter((x) => x.stand === "still")), ungel = namen(l.filter((x) => x.stand === "nicht_gelesen"));
   return <Teil titel="Was dazwischenkommt">{jetzt.length ? <Liste name="Störungen">{jetzt.map((x) => <Zeile key={x.text} data-stoerung={x.stand} zustand={x.zustand} name={x.text} neben={`${zahlText(x.anzahl)} ${x.anzahl === 1 ? "Fall" : "Fälle"} jetzt`} />)}</Liste> : null}
     {ungel ? <p className="psd-satz">{ungel}</p> : null}
     {ungel ? <p className="psd-quelle">{eigen ? "Die Liste der Fälle ist nicht gelesen." : "Ob es gerade trifft, sieht nur das Profil selbst."}</p> : null}
     {ruhig ? <p className="psd-quelle">Gerade kein Fall: {ruhig}</p> : null}
+    {still ? <p className="psd-quelle">Keine Meldung, aber nicht geprüft: {still}</p> : null}
     {ohne ? <p className="psd-quelle">Zählt die App noch nicht: {ohne}</p> : null}</Teil>;
 }
 function Braucht({ l, k }) {
@@ -58,6 +59,7 @@ export default function MeinZwilling({ k }) {
           {mass == null ? <p className="psd-satz">{eigen ? "Der Zwilling hat deine Liste noch nicht geladen." : `Was ansteht, sieht und entscheidet ${z.name} selbst.`}</p>
             : mass.length ? <Massnahmen liste={mass} darf={fensterVon(k.profil)} />
               : <p className="psd-satz">{z.erledigt.wahr ? "Alle Ziele sind gemessen und erreicht. Kein Fall ist offen." : "Kein Fall ist in deiner Liste."}</p>}
+          {z.fremd ? <p className="psd-quelle">{z.fremd === 1 ? "Ein weiteres Thema in deiner Liste entscheidet ein anderes Profil." : `${zahlText(z.fremd)} weitere Themen in deiner Liste entscheiden andere Profile.`}</p> : null}
         </Teil>
         <Ziele ziele={x.ziele} eigen={eigen} />
         <Stoerungen l={r.stoerungen} eigen={eigen} />
