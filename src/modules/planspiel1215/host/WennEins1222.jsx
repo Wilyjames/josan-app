@@ -7,7 +7,7 @@
 //  n'en trouve jamais ; il contredirait ce résultat.
 //  Le choix et le dernier résultat vivent dans `merk` (l'hôte) : la ville repeint le tiroir toutes les 60 s sans rien perdre.
 // ============================================================
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { appStand, appStandAbonnieren, appStandVersion } from "../../v2/anschluss/appStand.js";
 import { rechteAbonnieren, rechteStand } from "../../../lib/rechteSpeicher.js";
