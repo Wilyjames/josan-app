@@ -6,7 +6,8 @@
 //  Stockage : public.v2_los_stand (migration 20261222130000) ; la base garde le droit (direction) et la clé.
 //  Clé planspiel:konzept_auftrag_daten_1222, livrée AUS : `losStandDazu` rend null (l'écran Pilot à l'octet).
 //  Rien n'est allumé ni envoyé ; aucune ligne = « nicht hinterlegt ». Le Planspiel (PilotPult) relit ces lignes.
-//  Des boutons, jamais de <select>.
+//  Des boutons, jamais de <select>. `nurLesen` (l'écran Pilot monté dans le Planspiel, PilotPult.jsx) : les Stände sans aucun
+//  bouton ni champ — le Planspiel n'écrit jamais.
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
@@ -52,8 +53,8 @@ function tor() {
 }
 const refus = (e) => (e && e.code === "42501" ? "Nicht gespeichert: nur die Geschäftsführung, Schalter an." : "Nicht gespeichert: keine Verbindung.");
 
-export function LosStandKarte() {
-  const [karte, setKarte] = useState(null);          // null = wird gelesen ; false = nicht gelesen
+export function LosStandKarte({ nurLesen = false, start = null } = {}) {
+  const [karte, setKarte] = useState(start);         // null = wird gelesen ; false = nicht gelesen
   const [nachweis, setNachweis] = useState("");
   const [meldung, setMeldung] = useState("");
   const [laeuft, setLaeuft] = useState(false);
@@ -79,17 +80,17 @@ export function LosStandKarte() {
       {karte === null ? <p className="v2e-leise">{tt("wird gelesen …")}</p>
         : karte === false ? <p data-los-stand="nicht-gelesen">{tt("Stand der Lose: nicht gelesen")}</p>
         : (<>
-          <label className="v2e-leise" style={{ display: "block", marginBottom: ".5rem" }}>{tt("Nachweis zum nächsten Stand (freiwillig, ohne Namen)")}
-            <input type="text" value={nachweis} maxLength={300} onChange={(e) => setNachweis(e.target.value)} style={{ display: "block", width: "100%" }} /></label>
+          {nurLesen ? <p className="v2e-leise" data-los-nur-lesen="">{tt("Hier nur lesen. Gesetzt wird der Stand in der Zwilling-Steuerung unter „Pilot“.")}</p> : <label className="v2e-leise" style={{ display: "block", marginBottom: ".5rem" }}>{tt("Nachweis zum nächsten Stand (freiwillig, ohne Namen)")}
+            <input type="text" value={nachweis} maxLength={300} onChange={(e) => setNachweis(e.target.value)} style={{ display: "block", width: "100%" }} /></label>}
           <ul>{LOSE.map(([los, n]) => {
             const z = karte.get(los);
             return (
               <li key={los} data-los={los} data-los-stand={z ? z.stand : ""}>
                 <b>{`${los} · ${tt(n)}`}</b> · {tt("Stand")}: <b>{tt(standText(z && z.stand))}</b>{z && z.nachweis ? <span className="v2e-leise"> · {z.nachweis}</span> : null}
-                <div role="group" aria-label={`${los} ${tt("Stand")}`} style={{ display: "flex", flexWrap: "wrap", gap: ".35rem", margin: ".3rem 0 .6rem" }}>
+                {nurLesen ? null : <div role="group" aria-label={`${los} ${tt("Stand")}`} style={{ display: "flex", flexWrap: "wrap", gap: ".35rem", margin: ".3rem 0 .6rem" }}>
                   {STAENDE.map(([k, t]) => <button key={k} type="button" aria-pressed={!!z && z.stand === k} disabled={laeuft} data-los-knopf={k} onClick={() => geste(los, k)}>{tt(t)}</button>)}
                   <button type="button" aria-pressed={!z} disabled={laeuft || !z} data-los-knopf="" onClick={() => geste(los, null)}>{tt("nicht hinterlegt")}</button>
-                </div>
+                </div>}
               </li>
             );
           })}</ul>
@@ -100,6 +101,6 @@ export function LosStandKarte() {
 }
 
 /** Le branchement dans V2Pilot.jsx : clé AUS → null (rien rendu, rien lu). */
-export function losStandDazu() {
-  return losStandAn() ? <LosStandKarte /> : null;
+export function losStandDazu({ nurLesen = false } = {}) {
+  return losStandAn() ? <LosStandKarte nurLesen={nurLesen === true} /> : null;
 }

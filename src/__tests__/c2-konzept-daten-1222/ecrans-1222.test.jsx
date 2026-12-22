@@ -23,7 +23,7 @@ import { prioritaetWort, prioritaetLesen } from "../../modules/planspiel1215/hos
 import { ficheVertragLesen, PRIORITAET_TEXT } from "../../modules/planspiel1215/host/ficheVertrag1221.js";
 import PilotPult from "../../modules/planspiel1215/host/pupitre/PilotPult.jsx";
 import { losStandTexte, losStandText, losStandLesen, HINWEIS_AN } from "../../modules/planspiel1215/host/pupitre/losStandLesen1222.js";
-import { losStandDazu, losKarte, standText, LOSE } from "../../modules/v2/ansicht/pilot/losStand1222.jsx";
+import { losStandDazu, LosStandKarte, losKarte, standText, LOSE } from "../../modules/v2/ansicht/pilot/losStand1222.jsx";
 import ProjektAuftrag from "../../modules/projekte/components/ProjektAuftrag.jsx";
 import { zeileZumSchreiben, auftragAusZeile, refusText, auftragLesen, auftragSchreiben, auftragClientSetzen, artText, prioritaetText } from "../../modules/projekte/auftragDaten1222.js";
 
@@ -64,7 +64,13 @@ describe("① clé AUS : les quatre écrans d'hier, à l'octet, rien de lu", () 
     const html = r(losStandDazu());
     expect(html).toContain('data-pilot="los-stand"'); expect(html).toContain("wird gelesen …"); expect(html).not.toMatch(/<select/);
     const src = fs.readFileSync("src/modules/v2/ansicht/pilot/V2Pilot.jsx", "utf8");
-    expect(src.match(/\{losStandDazu\(\)\}/g)).toHaveLength(1);
+    expect(src.match(/\{losStandDazu\(\{ nurLesen: losNurLesen \}\)\}/g)).toHaveLength(1);
+    // l'écran Pilot monté dans le Planspiel (PilotPult, « Phasen und Ablauf ») : lecture seule, aucun bouton ni champ
+    const k = new Map([["L0", { stand: "geliefert", nachweis: "Probe (erfunden)" }]]);
+    const lesen = r(h(LosStandKarte, { nurLesen: true, start: k })), setzen = r(h(LosStandKarte, { start: k }));
+    expect(lesen).toContain("geliefert"); expect(lesen).toContain("Probe (erfunden)"); expect(lesen).not.toMatch(/<button|<input|<select/);
+    expect(setzen.match(/<button/g)).toHaveLength(8 * 5); expect(setzen).toMatch(/<input/); expect(setzen).not.toMatch(/<select/);
+    expect(fs.readFileSync("src/modules/planspiel1215/host/pupitre/PilotPult.jsx", "utf8")).toMatch(/<g\.V2Pilot \{\.\.\.\(losStandLesenAn\(\) \? \{ losNurLesen: true \} : \{\}\)\} \/>/);
   });
   it("Projekte : la greffe est gardée par la clé (AUS : rien) ; le panneau ne rend jamais de <select>", () => {
     const src = fs.readFileSync("src/modules/projekte/components/ProjekteBereich.jsx", "utf8");

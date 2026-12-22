@@ -11,7 +11,7 @@ import { schalterAn } from "../../../../lib/schalterKarte.js";
 export const LOS_STAND_SCHALTER = "planspiel:konzept_auftrag_daten_1222";
 export const losStandLesenAn = (an = schalterAn) => { try { return an(LOS_STAND_SCHALTER) === true; } catch { return false; } };
 const TEXT = Object.freeze({ offen: "offen", in_arbeit: "in Arbeit", geliefert: "geliefert", geprueft: "geprüft (vor dem Ausweiten)" });
-export const HINWEIS_AN = "Den Stand eines Loses setzt die Geschäftsführung im Zwilling unter „Pilot“. Ohne Eintrag: nicht hinterlegt.";
+export const HINWEIS_AN = "Den Stand eines Loses setzt die Geschäftsführung in der Zwilling-Steuerung unter „Pilot“. Ohne Eintrag: nicht hinterlegt.";
 
 /** Les lignes → Map(Los → texte) (pur) ; `null` (non lu) → null. */
 export function losStandTexte(zeilen) {

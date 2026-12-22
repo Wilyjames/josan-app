@@ -46,7 +46,7 @@ export async function pruefen(page, { an, drole, planspielVerlassen, planspielZu
   // ④ hors Planspiel : Projekte › détail du premier projet
   await geh(page, "/projekte", ruhig); await page.waitForTimeout(1500);
   const geoeffnet = await page.evaluate(() => {
-    const k = document.querySelector("[data-projekt-id], .pj-karte, .pj-liste button, .pj-zeile, [data-anker^=projekt]");
+    const k = document.querySelector('[data-anker="projekte.projekt"]');
     if (k) { k.click(); return k.className || k.tagName; } return null;
   });
   await page.waitForTimeout(1500); await ruhig();

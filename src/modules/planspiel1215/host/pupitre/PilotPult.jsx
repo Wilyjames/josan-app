@@ -49,7 +49,7 @@ export function PilotPhasen() {
   const g = an ? (m || ecransV2) : null;
   if (!an) return <PilotNichtVerfuegbar />;
   if (!g) return <p className="pp-hinweis" data-v2-laedt="">{tt("wird geladen …")}</p>;
-  return <g.V2Pilot />;
+  return <g.V2Pilot {...(losStandLesenAn() ? { losNurLesen: true } : {})} />;   // C2 22.12 : jamais d'écriture depuis le Planspiel → « Stand der Lose » sans bouton (AUS : aucune prop, à l'octet)
 }
 
 const REITER = [["reihenfolge", "Reihenfolge L0–L7"], ["phasen", "Phasen und Ablauf"]];

@@ -71,7 +71,7 @@ function V2PilotEcht(p) {
   const daten = useMemo(() => (darf ? pilotDaten(st, tag) : null), [darf, st, tag]);
   return <V2PilotKern {...p} daten={daten} darfRecht={darf} />;
 }
-/* C2-ECRAN-NUTZEN : concept 18.6 + 14.5, concept:v2_ecran_nutzen_1219 (AUS ou autre profil : le même élément) */ function V2PilotKern({ ich = undefined, karte = undefined, heute = undefined, daten = undefined, darfRecht = undefined } = {}) {
+/* C2-ECRAN-NUTZEN : concept 18.6 + 14.5, concept:v2_ecran_nutzen_1219 (AUS ou autre profil : le même élément) */ function V2PilotKern({ ich = undefined, karte = undefined, heute = undefined, daten = undefined, darfRecht = undefined, losNurLesen = false } = {}) {
   const profile = meineProfile(ich);
   const darf = darfRecht !== undefined ? darfRecht : profile.some((p) => PILOT_SICHT.includes(p));   // A31 : clé AN → role_permissions ; AUS → la liste d'hier, à l'octet
   const k = karte === undefined ? pilotKarte() : karte, tag = heute === undefined ? heuteBerlin() : heute;   // C2-RELECTURE-ECRANS : relues à CHAQUE rendu (avant : figées au montage)
@@ -164,7 +164,7 @@ function V2PilotEcht(p) {
         ))}
       </div>
       <ProfilPilotTor karte={m.karte} {...(daten ? { vergleich: daten.vergleich, v2: daten.v2 } : {})} />
-      <PilotBrancheTor karte={m.karte} heute={tag} ich={ich} />{losStandDazu()}{/* C2 22.12 : Stand der Lose, planspiel:konzept_auftrag_daten_1222 (AUS : null) */}
+      <PilotBrancheTor karte={m.karte} heute={tag} ich={ich} />{losStandDazu({ nurLesen: losNurLesen })}{/* C2 22.12 : Stand der Lose, planspiel:konzept_auftrag_daten_1222 (AUS : null) */}
     </section>
   );
 }

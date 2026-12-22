@@ -128,7 +128,8 @@ describe("④ AN · §17.3 + §17.4 : BLOQUÉ, « nicht verfügbar »", () => {
     const src = fs.readFileSync(path.join(HIER, "../PilotPult.jsx"), "utf8");
     expect(src).toMatch(/BLOQUÉ, cause : pas d'hôte inscrit vers ansicht\/pilot\/V2Pilot\.jsx/);
     const ziele = [...src.matchAll(/(?:\bfrom\s*|^\s*import\s+)["']([^"']+)["']/gm)].map((m) => m[1]);
-    expect(ziele).toEqual(["react", "../../../../i18n.js", "./pilotReihenfolge.js", "../../../../lib/schalterKarte.js"]);
+    expect(ziele).toEqual(["react", "../../../../i18n.js", "./pilotReihenfolge.js", "../../../../lib/schalterKarte.js",
+      "./losStandLesen1222.js"]);   // C2 22.12 : + le lecteur du Stand der Lose (planspiel:konzept_auftrag_daten_1222), hors V2
     expect(ziele.filter((z) => /(^|\/)v2\//.test(z))).toEqual([]);
     expect([...src.matchAll(/\bimport\s*\(\s*["']([^"']+)["']/g)].map((m) => m[1])).toEqual(["../../../v2/ansicht/pilot/V2Pilot.jsx"]);
   });
