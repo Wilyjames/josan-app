@@ -140,10 +140,10 @@ async function ergebnisLesen({ basis, heute }) {
   const [st, g, wochen, stamm] = w, ist = (await basis("ist")) || {};
   if (ERGEBNIS.has(g)) return ERGEBNIS.get(g);
   const lauf = (async () => {
-    const [F, Q, P, E, G, { sGet }] = await Promise.all([import("../../../../statistik/firmenkosten.js"), import("../../../../statistik/firmenQuellen.js"), import("../../../../statistik/lohnPforte.js"), import("../../../../ln/erloesSchicht.js"), import("../../../../../lib/geld.js"), import("../../../../../lib/storage.js")]);
+    // AU-8.8 (22.12, C2-KONZEPT-RECHTE) : la ville ne lit pas la paie. Ni lohnkonfig, ni Sonderfälle, ni Büro, ni AZK ; seule la somme déposée par Baustelle
+    const [F, E, G] = await Promise.all([import("../../../../statistik/firmenkosten.js"), import("../../../../ln/erloesSchicht.js"), import("../../../../../lib/geld.js")]);
     const data = { weeks: wochen, stammdaten: stamm };
-    const [quellen, lohn] = await Promise.all([Q.firmenQuellenLesen(), P.lohnQuellenLesen(sGet, data, {})]);
-    const r = F.firmenErgebnis({ data, fin: G.normFin(g.fin), fuelwk: g.fuelwk, rechnreg: g.rechnreg || { rows: [] }, ist, st, quellen, periode: "jahr", anker: new Date(`${heute}T12:00:00`), lohnAgregate: g.lohnAgregate, schichtRechnung: E.schichtRechnungKarte(g.erloes), befund: lohn.befund || null, lohnZaehlt: lohn.lohnZaehlt || null });
+    const r = F.firmenErgebnis({ data, fin: G.normFin(g.fin), fuelwk: g.fuelwk, rechnreg: g.rechnreg || { rows: [] }, ist, st, quellen: null, periode: "jahr", anker: new Date(`${heute}T12:00:00`), lohnAgregate: g.lohnAgregate, schichtRechnung: E.schichtRechnungKarte(g.erloes), befund: null, lohnZaehlt: () => false });
     return r && r.res && Array.isArray(r.res.zeilen) ? r : null;
   })().catch((e) => { console.error(e); return null; });
   ERGEBNIS.set(g, lauf);

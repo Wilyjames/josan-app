@@ -22,8 +22,9 @@ const MOTIV = /krank|attest|arbeitsunf|urlaub|elternzeit|mutterschutz/i;
 // --beschraenkt : le compte ne voit qu'UNE Baustelle (droit par chantier, P1) ; le nom d'une autre, n'importe où dans la ville, est une fuite
 const ENG = process.argv.includes("--beschraenkt"); let FREMD = [], EIGEN = null;
 if (ENG) {
-  const idx = await B.wert("plan:index") || [], orte = new Map();
-  for (const t of idx) { const w = await B.wert("plan:week:" + t); JSON.stringify(w, (k, v) => { if (k === "titles" && Array.isArray(v)) for (const x of v) if (typeof x === "string" && x.trim().length > 3) orte.set(x.trim(), (orte.get(x.trim()) || 0) + 1); return v; }); }
+  const orte = new Map();   // les titres des Kästen, dans la forme compacte (`t`, un par jour)
+  for (const t of await B.wert("plan:index") || []) for (const b of ((await B.wert("plan:week:" + t)) || {}).blocks || []) for (const x of b.t || []) if (typeof x === "string" && x.trim().length > 3) orte.set(x.trim(), (orte.get(x.trim()) || 0) + 1);
+  if (orte.size < 2) throw new Error("zu wenige Baustellen im Plan : " + orte.size);
   EIGEN = [...orte].sort((a, b) => b[1] - a[1])[0][0]; FREMD = [...orte.keys()].filter((o) => o !== EIGEN && !EIGEN.includes(o));
   for (const r of ROLLEN) { const k = KONTEN.find((x) => x.drole === r); await B.db.query("insert into public.v2_baustelle_sicht_1220 (user_id, baustelle) values ($1, $2)", [k.id, EIGEN]); }
   console.log(`eingeschränkt auf 1 von ${orte.size} Baustellen`);
@@ -53,11 +54,8 @@ async function einProfil(drole) {
         await page.evaluate((q) => { const g = document.querySelector(`.ps1215 .o[data-o="${CSS.escape(q)}"]`); if (!g) return; for (const t of ["pointerdown", "pointerup"]) g.dispatchEvent(new PointerEvent(t, { bubbles: true, isPrimary: true })); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); }, o);
         await page.waitForTimeout(700); await ruhig(4000, 250); await pruefen("Ort " + o);
         for (const l of await page.evaluate(() => [...document.querySelectorAll(".ps1215 button, .ps1215 a[download]")].filter((b) => b.offsetParent && /export|csv|pdf|drucken|herunterladen|kopieren/i.test(b.textContent + (b.getAttribute("aria-label") || ""))).map((b) => (b.textContent || b.getAttribute("aria-label")).trim().slice(0, 60)))) (E.export = E.export || new Set()).add(`${o}: ${l}`);
-        if (o === "prof.einsatzleiter" || o === "g3") { phase("Josan " + o);   // « Frage an Josan » : la réponse s'ouvre par-dessus la ville
-          const n = await page.evaluate(() => document.querySelectorAll('.ps1215 [aria-label="Frage an Josan"] button').length);
-          for (let i = 0; i < Math.min(n, 3); i += 1) { await page.evaluate((k) => { const b = document.querySelectorAll('.ps1215 [aria-label="Frage an Josan"] button')[k]; if (b) b.click(); }, i); await page.waitForTimeout(2500); await ruhig(8000, 400); await pruefen(`Josan ${o} ${i + 1}`, "body"); await page.keyboard.press("Escape"); await page.waitForTimeout(300); } }
         await schliessen(); }
-      for (const [w, re] of [["Überblick", /^Überblick/], ["Was läuft?", /^Was läuft/], ["Baustellen", /^Baustellen/], ["Mein Platz", /^Mein Platz/], ["Was wäre, wenn?", /^Was wäre, wenn/], ["Einstellen", /^Einstellen/], ["Alles finden", /^Alles finden/], ["Quartiere", /^Quartiere/], ["Eine Woche zurück", /^Eine Woche zurück/], ["Seit deinem letzten Blick", /^Seit deinem letzten Blick/]]) {
+      for (const [w, re] of [["Überblick", /^Überblick/], ["Was läuft?", /^(Was läuft|Läuft)/], ["Baustellen", /^Baustellen/], ["Mein Platz", /^Mein Platz/], ["Was wäre, wenn?", /^(Was wäre, wenn|Wenn\?)/], ["Einstellen", /^Einstellen/], ["Alles finden", /^Alles finden/], ["Quartiere", /^Quartiere/], ["Eine Woche zurück", /^Eine Woche zurück/], ["Seit deinem letzten Blick", /^Seit deinem letzten Blick/]]) {
         phase("Weg " + w); const da = await page.evaluate((r) => { const q = new RegExp(r), b = [...document.querySelectorAll(".ps1215 button")].find((x) => x.offsetParent && q.test((x.getAttribute("aria-label") || x.innerText).trim())); if (b) b.click(); return !!b; }, re.source);
         if (!da) { E.wege.push({ weg: w, fehlt: true }); continue; }
         await page.waitForTimeout(1200); await ruhig(6000, 300);
@@ -71,6 +69,11 @@ async function einProfil(drole) {
             const x = await pruefen("Wenn " + f); x.gespielt = da2 && await page.evaluate(() => !!document.querySelector("[data-we-ergebnis],[data-we-gleich],[data-we-zusatz],[data-wenn-eins] .we-erg,[data-wenn-eins] .we-summe")); }
         }
         await pruefen(w); await schliessen(); }
+      for (const o of ["prof.einsatzleiter", "g3"]) for (let i = 0; i < 3; i += 1) {   // « Frage an Josan » quitte la ville pour l'Assistent : à la fin, une question par entrée
+        phase(`Josan ${o}`); if (await stadt()) break; await schliessen();
+        await page.evaluate((q) => { const g = document.querySelector(`.ps1215 .o[data-o="${CSS.escape(q)}"]`); if (g) { for (const t of ["pointerdown", "pointerup"]) g.dispatchEvent(new PointerEvent(t, { bubbles: true, isPrimary: true })); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); } }, o); await page.waitForTimeout(1500); await ruhig(4000, 250);
+        const frage = await page.evaluate((k) => { const b = document.querySelectorAll('.ps1215 [aria-label="Frage an Josan"] button')[k]; if (!b) return null; b.click(); return b.textContent.trim(); }, i); if (!frage) break;
+        await page.waitForTimeout(3000); await ruhig(8000, 400); const f = await pruefen(`Josan „${frage}“`, "body"); f.ort = await page.evaluate(() => location.pathname); await page.keyboard.press("Escape"); }
     }
     // les liens profonds : poussés dans l'app, puis en démarrant dessus ; et l'historique du navigateur
     for (const o of ["/lohn", "/lohnauto", "/loehne", "/finanzen", "/abwesenheiten", "/medizinisch", "/verlauf"]) { phase("Link " + o); await geh(o); await page.waitForTimeout(500); await ruhig(5000, 300); const f = await pruefen("Link " + o, "body"); f.offen = await page.evaluate(() => location.pathname); }

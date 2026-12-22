@@ -52,3 +52,11 @@ describe("AU-8.8 · die Stadt liest die Kosten ohne die Lohndaten", () => {
     expect(stadt2.keys.filter(PAIE)).toEqual([]);
   });
 });
+
+describe("aucun fichier de la ville n'appelle un lecteur de la paie", () => {
+  it("les lecteurs des taux, de la Konfig et des Sonderfälle ne sont importés nulle part sous host/", async () => {
+    const T = import.meta.glob("../host/**/*.{js,jsx}", { query: "?raw", import: "default" }), rot = [];
+    for (const [k, f] of Object.entries(T)) { if (/__tests__|planspiel\.gen/.test(k)) continue;   /* gen : le catalogue cite des noms de fichiers */ const t = await f(); if (/statistik\/(lohnPforte|firmenQuellen)\.js|modules\/lohn\/|\.\.\/lohn\/|sGet\("state:lohn/.test(t.replace(/^\s*\/\/.*$/gm, ""))) rot.push(k); }
+    expect(rot).toEqual([]);
+  }, 60000);
+});
