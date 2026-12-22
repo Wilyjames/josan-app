@@ -21,7 +21,8 @@ import * as SK from "../../../../../lib/schalterKarte.js";
 import PilotPultPlatz from "../PilotPultPlatz.jsx";
 import { REIHENFOLGE } from "../pilotReihenfolge.js";
 import { pupitreLesen, DOMAENEN } from "../../../lesen/pupitre.js";
-import GEN from "../../../lesen/pupitre.gen.json";
+import { pupitreGen as d1Pupitre } from "../../../lesen/katalogD1Schalter1222.js";
+const GEN = d1Pupitre();   // fix:planspiel_katalog_d1_1222 (C2-ROUGES p14) : le Steuerpult que la ville lit — clé absente = celui de la prod, à l'octet
 import { V2_PILOT_PULT_SCHALTER, v2PilotPultAn } from "../../schalter.js";
 import { V2Pilot } from "../../../../v2/ansicht/pilot/V2Pilot.jsx";
 import { appTorSetzen, _appTorLeeren } from "../../../../v2/kern/appTor.js";

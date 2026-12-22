@@ -33,10 +33,10 @@ describe("① aucun pas pj.* au-dessus de 2", () => {
     expect(PROJEKTE_DECKEL).toBe(2);
     expect(PROJEKTE_DECKEL_GRUND).toMatch(/Menschenhand/);
   });
-  it("29 gestes, chacun ≤ 2, sous chaque combinaison de portes et pour chaque fait", () => {
+  it("30 gestes, chacun ≤ 2, sous chaque combinaison de portes et pour chaque fait", () => {
     for (const keys of FAELLE) {
       laden(keys);
-      expect(pj().length, keys.join("+") || "ohne").toBe(29);
+      expect(pj().length, keys.join("+") || "ohne").toBe(30); // C2-ROUGES p14 (22.12.2026) : D1 réassemblé (488 gestes) — 29 → 30 (D1.projekte.planLvGlockeSenden, plafond 1)
       const zuHoch = pj().flatMap((g) => CTX.map((c) => [g.id, c === undefined ? "-" : JSON.stringify(c), gesteDeckel(g, c)])).filter(([, , d]) => d > PROJEKTE_DECKEL);
       expect(zuHoch, keys.join("+") || "ohne").toEqual([]);
     }
