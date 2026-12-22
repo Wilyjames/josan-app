@@ -58,7 +58,7 @@ const teamVon = (G, eid) => G.personal.zuteilungen.filter((z) => z.engagementId 
 export function aktionenVon(b, r, { kennt = handKennt } = {}) {
   const leer = { aktionen: [], grund: null, direkt: 0, aufgaben: 0, stunden: null };
   if (!r || r.fehler || !r.zeilen.length) return { ...leer, grund: "Hier ändert sich nichts. Es gibt nichts zu übernehmen." };
-  const { g, k, je } = r.roh, zeile = new Map(r.zeilen.map((z) => [z.id, z])), aktionen = [], arbeit = new Map(), wochen = new Set(), vergeben = new Set();
+  const { g, k, je } = r.roh, zeile = new Map(r.zeilen.map((z) => [z.id, z])), aktionen = [], arbeit = new Map(), wochen = new Set(), vergeben = new Set(), gesagt = new Map();   // gesagt : les postes vides déjà dits avec le nom de la personne absente
   const nochTun = (rolle, text) => { const l = arbeit.get(rolle) || []; if (!l.includes(text)) l.push(text); arbeit.set(rolle, l); };
   const tun = (a) => { if (!kennt(a.art)) return false; aktionen.push({ id: `w${aktionen.length + 1}`, ...a }); return true; };
   let verdeckt = false, minuten = 0;
@@ -91,7 +91,7 @@ export function aktionenVon(b, r, { kennt = handKennt } = {}) {
     }
     //  qui quitte la Schicht sans que personne ne prenne sa case
     for (const y of offen) if (x.wechselt.includes(y.ressourceId)) nochTun("einsatzleiter", `${wort(y.ressourceId)} aus ${wo} herausnehmen. Der Posten bleibt leer (${funktionText(y.rolle)}).`);
-      else if (x.weg.includes(y.ressourceId)) nochTun("einsatzleiter", `${wo}: für ${wort(y.ressourceId)} gibt es keinen Ersatz (${funktionText(y.rolle)}).`);
+      else if (x.weg.includes(y.ressourceId)) { gesagt.set(`${eid}|${y.rolle}`, (gesagt.get(`${eid}|${y.rolle}`) || 0) + 1); nochTun("einsatzleiter", `${wo}: für ${wort(y.ressourceId)} gibt es keinen Ersatz (${funktionText(y.rolle)}).`); }
     fahrzeugPas(eid, z, x, nachher);
     bettPas(eid, z, x, wo);
   }
@@ -120,7 +120,7 @@ export function aktionenVon(b, r, { kennt = handKennt } = {}) {
   if (verdeckt) return { ...leer, grund: "Übernehmen geht hier nicht: dein Profil sieht nicht alle Namen dieser Schichten." };
   if (r.nachher.nichtMoeglich || kennzahlen(b, r).fiktivPersonen) {
     for (const p of [...je.values()].flatMap((x) => x.ersatz).filter(fiktiv)) { const [, f, i] = String(p).split("|"); nochTun("einsatzleiter", `Verstärkung von außen holen: 1 × ${funktionText(f)}${verstaerkungOrt(r, p) || ` (${Number(i) + 1})`}`); }
-    for (const p of leerePosten(r)) { const z = zeile.get(p.eid); if (z) nochTun("einsatzleiter", `Offen bleibt „${z.wo}“ ${z.wann}: ${p.anzahl} × ${funktionText(p.funktion)}`); }
+    for (const p of leerePosten(r)) { const z = zeile.get(p.eid), n = p.anzahl - (gesagt.get(`${p.eid}|${p.funktion}`) || 0); if (z && n > 0) nochTun("einsatzleiter", `Offen bleibt „${z.wo}“ ${z.wann}: ${n} × ${funktionText(p.funktion)}`); }
   }
   if (!aktionen.length && !arbeit.size) return { ...leer, grund: "Diese Möglichkeit braucht keinen Schritt in der App." };
   const direkt = aktionen.length;

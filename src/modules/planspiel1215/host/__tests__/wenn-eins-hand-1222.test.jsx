@@ -100,6 +100,10 @@ describe("③ ce que la main ne sait pas faire", () => {
     expect(t.aktionen.filter((y) => y.art === BESETZEN)).toHaveLength(1);
     expect(t.aktionen.find((y) => y.werte.besitzerRolle === "einsatzleiter").werte.beschreibung).toMatch(/Detlef SI-3 aus „Ost“ .* herausnehmen/);
   });
+  it("un poste vide n'est dit qu'une fois : avec le nom de l'absent, sans « Offen bleibt » en double", async () => {
+    const { b, von } = await spiel([person("SI1")]), t = aktionenVon(b, von("ersatz"), { kennt: ALLES }).aktionen.find((y) => y.werte.besitzerRolle === "einsatzleiter").werte;
+    expect(t.beschreibung.match(/Nord/g)).toHaveLength(1); expect(t.titel).toContain("(1 Punkt)");
+  });
   it("rien ne change : aucun bouton, une phrase", async () => {
     const { b } = await spiel([person("SA2")]);
     expect(aktionenVon(b, { zeilen: [] })).toMatchObject({ aktionen: [], grund: expect.stringContaining("nichts zu übernehmen") });

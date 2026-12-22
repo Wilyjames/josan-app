@@ -57,6 +57,8 @@ async function lauf(breite, id, an) {
       await zu("[data-wo]"); await page.waitForTimeout(400); await bild("6-moeglichkeiten");
       await zu("[data-wo-glieder]"); await page.waitForTimeout(300); await bild("7-glieder");
       if (KEY.includes("plan_konzept")) {   // P3 : « Übernehmen » sous la possibilité, la liste de la main, le Ja, puis les réglages du lieu
+        await page.click('[data-we-teilbar] button:has-text("Die anderen")'); await page.waitForSelector("[data-wo-option]", { timeout: 60000 }); await zu("[data-wo]"); await page.waitForTimeout(500); await bild("15-teilbar");   // P5 (R45)
+        await page.click('[data-we-teilbar] button:has-text("Das ganze")'); await page.waitForSelector("[data-wo-option]", { timeout: 60000 });
         await zu("[data-wh]"); await page.waitForTimeout(400); await bild("11-uebernehmen");
         if (await page.$("[data-wh-regler]")) { await zu("[data-wh-regler]"); await page.waitForTimeout(400); await bild("12-regler"); }
         await page.click("[data-wh-start]"); await page.waitForSelector('[data-hand="liste"]', { timeout: 60000 }); await zu("[data-wh-hand]"); await page.waitForTimeout(400); await bild("13-liste");
