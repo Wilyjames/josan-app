@@ -14,6 +14,7 @@
 //   ⑪ App.jsx : le patch docs/tagesbericht/AERSATZ-APP-PATCH.md se pose sur la ligne 6126 seule, après A10 et A12
 //  Remplacement de lignes seulement : TodoEcke.jsx garde son nombre de lignes ; seules les lignes de la fiche changent.
 // ============================================================
+import { vorParcours } from "../../../__tests__/c2-parcours-1222/_komplemente.js";
 import { describe, it, expect, vi, beforeEach, afterEach, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -335,7 +336,7 @@ describe("③–⑧ comportement (miniHooks, sans navigateur)", async () => {
 
 // ⑪ ------------------------------------------------------------------------------------------------
 describe("⑪ App.jsx : la ligne 6126, posée APRÈS A10 et A12, et rien d'autre", () => {
-  const APP = lies("src", "legacy", "App.jsx");
+  const APP = vorParcours("src/legacy/App.jsx", lies("src", "legacy", "App.jsx"));   // concept:v2_parcours_1222 (AUS) : ses ajouts exacts retirés
   const Z = APP.split("\n");
   const bloecke = (md) => {
     const out = [];

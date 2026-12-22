@@ -9,6 +9,7 @@
 //    pas de <select> ; aucune paie importée par le lot.
 // ============================================================
 import fs from "node:fs";
+import { PARCOURS_KOMPLEMENTE } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
@@ -161,7 +162,7 @@ describe("④ gardes", () => {
     for (const f of dateien) {
       const d = essaiDiff(WURZEL, f);
       expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
-      expect(diffFremd(d, []), f).toEqual([]);   // liste vide : aucune ligne ajoutée ni retirée
+      expect(diffFremd(d, PARCOURS_KOMPLEMENTE[f] || []), f).toEqual([]);   // seules lignes admises : les compléments exacts de concept:v2_parcours_1222 ; ailleurs, aucune
     }
     expect(diffFremd("+// neu\n", [])).toEqual(["+ // neu"]);   // contre-épreuve : la moindre ligne rend ROUGE
   });

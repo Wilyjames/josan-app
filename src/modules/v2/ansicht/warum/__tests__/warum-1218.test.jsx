@@ -11,6 +11,7 @@
 //  Données INVENTÉES.
 // ============================================================
 import fs from "node:fs";
+import { vorParcours } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
@@ -228,7 +229,7 @@ describe("⑥ gardes", () => {
   it("App.jsx, AssistentFrage.jsx, fichiers épinglés : identiques à la base", () => {
     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
       "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
-      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === altVon(p) ? "" : `${p} modifié`).toBe("");
+      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(vorParcours(p, lies(p)) === altVon(p) ? "" : `${p} modifié`).toBe("");
   });
   it("App.jsx : depuis la base, seul R7-FIX 7c9d345f77 (3 lignes existantes complétées, AUS = inchangé) ; aucune ligne ajoutée", () => {
     const vorher = alt("src/legacy/App.jsx"); const r7 = APP_R7("src/legacy/App.jsx");

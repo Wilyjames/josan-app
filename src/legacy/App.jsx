@@ -6,7 +6,7 @@
 import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, markeSetzen, markenVon, tagNurMitPersonen, tagMitPersonenSichtbarAn } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
 import { toastHinzu } from "../lib/toastOhneDoppel.js"; import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
-import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS, uebPostenFuer } from "../lib/aenderungUebertragen.js"; import { planRtLesungAnwendbar } from "../lib/planRtLesung.js";   /* M10-P (06.12, mission 21 pts 1-2, oui de principe M3 06:00Z ; clés planung:rt_lesefehler_behalten_1206 et planung:uebertragen_material_index_1206, AUS = hier) */
+import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS, uebPostenFuer } from "../lib/aenderungUebertragen.js"; import { planRtLesungAnwendbar } from "../lib/planRtLesung.js";   /* M10-P (06.12, mission 21 pts 1-2, oui de principe M3 06:00Z ; clés planung:rt_lesefehler_behalten_1206 et planung:uebertragen_material_index_1206, AUS = hier) */ import WirkungAuswahl from "../modules/zwillingRegler/vorSpeichern/WirkungAuswahl.jsx"; import { frischDann } from "../modules/zwillingRegler/vorSpeichern/wirkungAuswahl1222.js";
 import { zeilenBilden, spurenAnlegen, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js"; import { tagesDeckung, rundUmDieUhrAn, zuLinieFrei } from "../lib/hotfixRundUmDieUhr1215.js"; import RundDeckung1215 from "../modules/wochenplan/RundDeckung1215.jsx";   /* hotfix:rund_um_die_uhr_1215 : AUS, tagesDeckung d aujourd hui (schichtSpuren.js) à l octet */ import { abgelehntZeile, refusGlockeMsgsAn } from "../modules/ma/abgelehntZeile.js";   /* n°234 (M8 nuit 21.11) : ma:refus_glocke_msgs_1121 (AUS) — le refus par la cloche (MA › onEntscheidung) écrit au fil la même ligne que la carte (MaPlan) */
 // Wortlaut 455, lot E : l'ordre des lignes, l'identité d'une semaine à l'autre, Ctrl+D.
 import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from "../lib/wochenplanZeilen.js"; import { useMaChatGlocke } from "../modules/maTeamB1/maChatGlocke.js";
@@ -12085,8 +12085,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             <p className="hint">{tt("Nur die angehakten Änderungen gehen mit; alles andere an den Zieltagen bleibt, wie es ist. Status, kritisch, LN/RE/LO, Bestätigungen, Ist-Zeiten und der Zustand des Materials werden nie übertragen.")}</p>
             <button type="button" className="btn-prim" data-anker="kasten.uebertragen-ok" disabled={!n||!m}
               title={!n?tt("Zuerst mindestens eine Änderung anhaken."):!m?tt("Zuerst mindestens einen Tag wählen."):undefined}
-              onClick={()=>uebAusfuehren(bg)}>⇄ {tt("Übertragen")}{n&&m?` (${n} → ${m} ${tt(m===1?"Tag":"Tage")})`:""}</button>
-            <button type="button" className="btn-ghost" onClick={()=>setUebBogen(null)}>{tt("Abbrechen")}</button>
+              onClick={()=>frischDann(week,()=>uebAusfuehren(bg),(t)=>toast(tt(t),"warn"))}>⇄ {tt("Übertragen")}{n&&m?` (${n} → ${m} ${tt(m===1?"Tag":"Tage")})`:""}</button>
+            <button type="button" className="btn-ghost" onClick={()=>setUebBogen(null)}>{tt("Abbrechen")}</button><WirkungAuswahl week={week} bogen={bg} art="ueb" gesperrt={(d)=>!!monatUrteil(d)}/>
           </div></div></div>);})()}
     {dupBogen&&week.blocks[dupBogen.bi]&&(()=>{const bg=dupBogen;const b=week.blocks[bg.bi];
       const titel=clean((b.titles||[])[bg.von])||clean((b.titles||[]).find(Boolean))||tt("Baustelle");
@@ -12147,8 +12147,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             <button type="button" className="btn-prim" data-anker="wochenplan.duplizieren-ok"
               disabled={!bg.ziele.length||offen.length>0||keinTeil}
               title={!bg.ziele.length?tt("Zuerst mindestens einen Zieltag wählen."):(offen.length>0?tt("Es stehen noch Entscheidungen offen."):(keinTeil?tt("Nichts ausgewählt, was dupliziert werden könnte."):undefined))}
-              onClick={()=>dupAusfuehren(bg)}>⧉ {tt("Duplizieren")}{bg.ziele.length?` (${bg.ziele.length})`:""}</button>
-            <button type="button" className="btn-ghost" onClick={()=>setDupBogen(null)}>{tt("Abbrechen")}</button>
+              onClick={()=>frischDann(week,()=>dupAusfuehren(bg),(t)=>toast(tt(t),"warn"))}>⧉ {tt("Duplizieren")}{bg.ziele.length?` (${bg.ziele.length})`:""}</button>
+            <button type="button" className="btn-ghost" onClick={()=>setDupBogen(null)}>{tt("Abbrechen")}</button><WirkungAuswahl week={week} bogen={bg} art="dup" gesperrt={(d)=>!!monatSperrt(d)}/>
           </div></div></div>);})()}
     {/* Wortlaut 25.07 (28) : la miniature demande d'abord, supprime ensuite. */}
     {loeschFrage&&<Bestaetigen
