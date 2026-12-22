@@ -1,4 +1,4 @@
-# État C2-VITESSE — 22.12.2026 05:26Z UTC
+# État C2-VITESSE — 22.12.2026 05:45Z UTC
 
 ## 1. Identité / mission
 - **Nom** : C2-VITESSE, fenêtre fille de COORD2 (session COORD2 `session_013TyqLHrk3FbtwnUwvU93ET`).
@@ -30,7 +30,7 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-05:26Z UTC — **froid (b)** : après le clic, 1,8 s de compilation V8 d'App et de geteilt (12 Mo bruts) sur le fil principal. Essai au banc : modulepreload au repos de l'écran de connexion (`messen-vl.sh`) en cours. (a) brotli : mesuré, rapporté à COORD2.
+05:45Z UTC — **froid** : (b) préchargements à l'écran de connexion mesurés **sans gain**, deux essais ; après le clic, le coût est du CPU (compiler, évaluer, rendre), pas du réseau. Je passe à (c), découper les arêtes ; mesure CPU (ScriptDuration) de référence en cours.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -52,27 +52,35 @@
 - **P6** c2/vitesse-p6-1221 @ e615c83b5e1 (base h87), CONTROLE-OK, PRÊT 04:51Z. Migration 20261222120000 + inverse. netz_automatik_heute 329 → 174 ms, même sha.
 
 ## 4. En ce moment
-- Worktree `/home/user/josan-app`, branche locale **`c2/vitesse-p7-1221`** (base h88 dbfa2a166c2). Non commis : scripts/c2-vitesse/app.mjs, avec les options de banc suivantes :
-  - `--br <q>` : brotli, pré-compression sur disque dans `<dist>.br<q>` ;
-  - `DRAHT` : octets envoyés sur le fil ;
-  - `--vorlade-login <fichiers>` : modulepreload au repos de l'écran de connexion (essai de banc seulement) ;
-  - `--tippen <ms>` : temps de frappe simulé.
-- Banc `scratchpad/messen-vl.sh` sur dist-h88, froid 390 et 1280, 3 passages, tippen 3000 :
-  - AUS = sans préchargement ;
-  - AN = modulepreload de App-0a0camgR.js, geteilt-Df0tXR4a.js et vendor-Dbd1nKM8.js.
-  - Journaux `mvl-*.log` et `mvl-*.json`, fin signalée par `mvl-fertig`.
-- Preuve de la cause (profil CPU `prof-h88.cpuprofile`, outil `prof-fenster.cjs`) :
-  - après le clic, 1,8 s de « (program) » pur, c'est-à-dire de la compilation, puis 0,5 s d'évaluation ;
-  - App et geteilt sont déjà téléchargés par le SW (précache KERN) pendant l'écran de connexion, mais pas compilés.
-- (a) brotli, sur dist-an, médiane de 3, froid (4×, 9 Mbit, 60 ms) :
+- Worktree `/home/user/josan-app`, branche locale `c2/vitesse-p7-1221` (base h88 dbfa2a166c2). Non commis : scripts/c2-vitesse/app.mjs, avec les ajouts de banc suivants :
+  - `--br <q>` et `DRAHT` ;
+  - `--vorlade-login` et `--tippen` ;
+  - le temps CPU du fil principal entre le clic et la Lage (`cpu`, CDP Performance.getMetrics) ;
+  - les passages ratés notés puis refaits (`verpasst`).
+- Banc de référence en cours : dist-h88, 390, froid, 5 passages, tippen 3000 (`cpu-h88.log`, fin signalée par `cpu-h88-fertig`).
+- Résultats (b) : médiane de 3, froid, tippen 3000.
 
-  | Largeur | gz-6 | br-4 | br-11 |
+  | Largeur | AUS | modulepreload App, geteilt, vendor | modulepreload geteilt-ma, spaet, mz, tagesbericht… |
   |---|---|---|---|
-  | 390 | 4,91 s | 4,74 s | 4,26 s |
-  | 1280 | 4,38 s | 4,34 s | 3,45 s |
-  | Octets sur le fil | 6,83 Mo | 6,50 Mo | 5,29 Mo |
+  | 390 | 3,04 s | 3,09 s | 3,62 s |
+  | 1280 | 2,84 s | 3,59 s | 2,95 s |
 
-  En réseau rapide, aucune différence. Livrable seulement si l'hôte sert des .br pré-compressés. Cloudflare compresse lui-même ; il faut vérifier son niveau avec un curl sur la prod, ce qui revient à COORD2.
+  Le préchargement est bien fait avant le clic, mais la Lage n'arrive pas plus tôt : il n'y a plus de réseau après le clic, il ne reste que du CPU. **Aucun paquet.**
+- Frontière (c) (`scratchpad/frontiere.txt`, d'après js-nutzung). Ces modules sont importés avant la Lage et aucune de leurs fonctions n'y est appelée :
+
+  | Module | Taille (Ko) |
+  |---|---|
+  | f5bAppHosts | 217 |
+  | MaHeuteTor | 204 |
+  | GlobalSearch | 159 |
+  | WasWaerePanel | 155 |
+  | Stammdaten | 151 |
+  | ln/index | 139 |
+  | Plan | 89 |
+  | MsgsView | 78 |
+  | UnbestaetigtBoard | 69 |
+
+  Total ≈ 1,4 Mo de source, sur 21 Mo de coque d'App. Les fichiers .json et qualitaet.js apparaissent comme jamais appelés, mais ce sont de faux positifs : ce sont des données sans fonction.
 
 ## 5. Prochaines étapes
 1. (a) Lire le banc de compression et rapporter les chiffres à COORD2 ; ne livrer un paquet que s'il apporte un gain mesuré.
