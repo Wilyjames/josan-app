@@ -5,15 +5,23 @@
 //  Donnée d'essai : _probe.js (inventée, même forme). L'état réel : stand.js.
 //
 //  stand = {
-//    vertrag, gelesenAm (ISO | null), kw ("KW 52"), fenster { montag, bis, vorschau },
-//    glieder[7]      Glied      = { nr, key, label, profil, messung, verlustStunden, offenStunden, engpass, totzeit }
+//    vertrag, gelesenAm (ISO | null), kw ("KW 52"), fenster { montag, bis, vorschau, text },
+//                                 fenster.text : la plage de jours à écrire À CÔTÉ de chaque Ist (« bis gestern », « bis heute », « ganze Woche » …)
+//    glieder[7]      Glied      = { nr, key, label, profil, messung, verlustStunden, offenStunden, engpass, nochNichtFaellig, totzeit, schaetzung? }
+//                                 nochNichtFaellig : le Soll vaut 0 parce que rien n'est encore dû → écrire « noch nicht fällig », pas « Ziel 0 Std. »
+//                                 schaetzung (l'observateur) = { ist, von, bis, text } : à montrer « geschätzt » à côté de l'Ist prouvé
 //    bedingungen[8]  Bedingung  = { key, label, profil, messung, faelle, totzeit }
 //    profile[15]     Profil     = { key, label, glieder[nr], bedingung, messung, faelle, gewicht (0..1 | null), ziele[], totzeit }
+//                                 ziele, aktionen (≤ 3), alleWahr : mesurés pour le profil du compte seulement (ziele.js) ; ailleurs ziele = [] = pas lu
 //    projekte[]      Projekt    = { id, name, glieder[7], stunden, verlustStunden, offenStunden, schichten[id], rest[] }
+//                                 le maillon 6 (Lohn) n'a jamais de chiffre par projet ni par Schicht : nichtGelesen le dit
 //    schichten[]     Schicht    = { id, datum, baustelle, projekt (id), stunden, stufen { 1..7: "ja"|"offen"|"nein"|null },
 //                                   verlorenAn (nr | null), offenAn (nr | null), bedingungen { [key]: "blockiert"|"frei"|null } }
-//                                 + besetzt (bool) — jamais un nom de personne, ni un identifiant de personne
-//    engpass         { nr, key, label, profil, regel "unter_soll"|"verlust", stunden, satz, ursachen[] } | null
+//                                 + verlustAn [{ profil, stunden }] : à qui revient l'heure perdue (la cause ; sinon celui qui tient le maillon)
+//                                 + faellig (le jour est échu), gezaehlt (entre dans les sommes ; une Schicht à venir : non),
+//                                 zeit { von, bis }, funktion, besetzt (bool) — jamais un nom de personne, ni un identifiant de personne
+//    engpass         { nr, key, label, profil, regel "unter_soll"|"verlust", stunden, satz, wege[{ nr, label, stunden }],
+//                      ursachen[{ regel, text, profil, stunden }] | null (cas pas lus) } | null
 //    summe           { stunden, verlust, offen, projekte, schichten, organisation, stimmt } (voir SUMME plus bas)
 //    nichtGelesen[]  { quelle, text }
 //  }
@@ -23,8 +31,9 @@
 //   · sollHerkunft    : { rang 1..6, key, text, stand, erreichbar } | null (les six rangs du concept, ch. 4) ;
 //   · ist             : ce qui est PROUVÉ (les heures encore en route sont à part, `offenStunden`) — comme le Leitstand ;
 //   · geschaetzt      : true = valeur de l'observateur (la mesure arrive tard) ; elle n'entre jamais dans le goulot ;
-//   · abstandStunden  : SIGNÉ, + = mauvais, partout : maillon = Soll − (Ist + offen) ; condition (heures bloquées, « weniger ist
+//   · abstandStunden  : SIGNÉ, + = mauvais, partout : maillon = Soll − Ist, les heures offen comblant jusqu'au Soll (0) ; condition (heures bloquées, « weniger ist
 //                       besser ») = Ist − Soll. null si l'écart ne se traduit pas en heures (alors `abstand`, dans l'unité propre).
+//  totzeit (temps mort) = { medianStunden, p90Stunden, wartend, aeltesteStunden, beobachter, text, weitere[] } | null = nicht gemessen
 //  « verlustStunden » est autre chose : les heures perdues À ce maillon. C'est elle qui s'additionne d'un niveau à l'autre
 //  (Σ des 7 maillons = Lücke de l'entreprise = Beauftragt − bout de la chaîne).
 // ============================================================
@@ -79,7 +88,9 @@ const R1 = (x) => Math.round(x * 10) / 10;
 export function messung({ soll = null, sollHerkunft = null, ist = null, istQuelle = null, istZeit = null, geschaetzt = false,
   einheit = "h", offen = 0, wenigerIstBesser = false, nichtGelesen = null } = {}) {
   const s = zahl(soll), i = zahl(ist);
-  const abstand = s == null || i == null ? null : R1(wenigerIstBesser ? i - s : s - i - (zahl(offen) || 0));
+  // les heures en route comblent le Soll, elles ne le dépassent jamais (rien de dû : pas de faux « 400 h d'avance »)
+  const unterwegs = s == null || i == null ? 0 : Math.min(zahl(offen) || 0, Math.max(0, s - i));
+  const abstand = s == null || i == null ? null : R1(wenigerIstBesser ? i - s : s - i - unterwegs);
   const m = { soll: s, sollHerkunft: s == null ? null : sollHerkunft, ist: i, istQuelle: i == null ? null : istQuelle, istZeit: i == null ? null : istZeit,
     geschaetzt: i != null && geschaetzt === true, abstandStunden: einheit === "h" ? abstand : null, einheit };
   if (einheit !== "h") m.abstand = abstand;
@@ -92,17 +103,18 @@ export function messung({ soll = null, sollHerkunft = null, ist = null, istQuell
 //   summe.verlust   = heures perdues de l'entreprise (= Lücke du Leitstand)
 //   summe.projekte  = { stunden, rest }          Σ projets + rest === verlust
 //   summe.schichten = { stunden, rest, gruende[{ text, stunden }] }   Σ Schichten + rest === verlust ; chaque reste est nommé
-//   summe.organisation = { je: [{ profil, stunden }], rest }          Σ profils + rest === verlust
+//   summe.organisation = { je: [{ profil, stunden }], ohneSchicht[{ profil, text, stunden }], rest }   Σ profils + rest === verlust
+//     (l'Abteilung de l'app EST le profil : FUNKTION_ABTEILUNG) ; la descente jusqu'à l'étape : organisation.js
 // ------------------------------------------------------------
 export const minuten = (stunden) => Math.round((zahl(stunden) || 0) * 60);
 export const stundenAus = (min) => Math.round((min / 60) * 100) / 100;
 
 /** Une case d'addition : le tout, ses parties, et le reste TOUJOURS visible. `gruende` : [{ text, stunden }] ; ce qui n'est pas expliqué s'appelle « nicht zuordenbar ». */
-export function addition(ganzes, teile, gruende = []) {
+export function addition(ganzes, teile, gruende = [], toleranz = 3) {   // toleranz : minutes qu'un arrondi au dixième peut expliquer (3 par valeur arrondie)
   const g = minuten(ganzes), t = teile.reduce((s, x) => s + minuten(x), 0), rest = g - t;
   const nennt = gruende.map((x) => ({ text: x.text, min: minuten(x.stunden) })).filter((x) => x.min);
   const unerklaert = rest - nennt.reduce((s, x) => s + x.min, 0);
-  if (unerklaert) nennt.push({ text: Math.abs(unerklaert) <= 3 * Math.max(1, teile.length) ? "Rundung" : "nicht zuordenbar", min: unerklaert });
+  if (unerklaert) nennt.push({ text: Math.abs(unerklaert) <= toleranz ? "Rundung" : "nicht zuordenbar", min: unerklaert });
   return { stunden: stundenAus(t), rest: stundenAus(rest), gruende: nennt.map((x) => ({ text: x.text, stunden: stundenAus(x.min) })) };
 }
 
@@ -121,11 +133,24 @@ function messungFehler(m, wo) {
   return f;
 }
 
+/** La plage de jours que mesurent les Ist, en mots : deux écrans qui s'arrêtent à deux jours différents doivent se voir. */
+export function fensterText(fenster, heute = "") {
+  if (!fenster || !fenster.montag) return null;
+  if (fenster.vorschau) return "ganze Woche, Vorschau";
+  const { montag, bis } = fenster, tag = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  if (!bis) return null;
+  if (bis < montag) return "noch kein Tag abgeschlossen";
+  if (bis >= tag(montag, 6)) return "ganze Woche";
+  if (heute && bis === heute) return "bis heute";
+  if (heute && bis === tag(heute, -1)) return "bis gestern";
+  return `bis ${bis.slice(8, 10)}.${bis.slice(5, 7)}.${bis.slice(0, 4)}`;
+}
 export function standPruefen(s) {
   if (!s || typeof s !== "object") return ["kein Stand"];
   const f = [];
   for (const k of ["vertrag", "gelesenAm", "kw", "glieder", "bedingungen", "profile", "projekte", "schichten", "engpass", "summe", "nichtGelesen"]) if (!(k in s)) f.push(`Feld ${k} fehlt`);
   if (f.length) return f;
+  if (s.fenster && !s.fenster.text) f.push("fenster: Text fehlt");
   const gleich = (name, liste, soll) => { const a = liste.map((x) => x.key).join(), b = soll.join(); if (a !== b) f.push(`${name}: ${a} statt ${b}`); };
   gleich("glieder", s.glieder, GLIEDER.map((g) => g.key));
   gleich("bedingungen", s.bedingungen, BEDINGUNGEN.map((b) => b.key));
@@ -140,7 +165,7 @@ export function standPruefen(s) {
     const eben = (name, teile, rest) => { const t = teile.reduce((a, x) => a + minuten(x), 0) + minuten(rest); if (t !== v) f.push(`Summe ${name}: ${stundenAus(t)} statt ${S.verlust}`); };
     eben("Glieder", s.glieder.map((g) => g.verlustStunden), 0);
     eben("Projekte", s.projekte.map((p) => p.verlustStunden), S.projekte.rest);
-    eben("Schichten", s.schichten.filter((x) => x.verlorenAn != null).map((x) => x.stunden), S.schichten.rest);
+    eben("Schichten", s.schichten.filter((x) => x.verlorenAn != null && x.gezaehlt !== false).map((x) => x.stunden), S.schichten.rest);
     eben("Organisation", S.organisation.je.map((o) => o.stunden), S.organisation.rest);
     for (const n of ["projekte", "schichten", "organisation"]) if (minuten(S[n].rest) !== S[n].gruende.reduce((a, g) => a + minuten(g.stunden), 0)) f.push(`Summe ${n}: Rest ohne Grund`);
   }
