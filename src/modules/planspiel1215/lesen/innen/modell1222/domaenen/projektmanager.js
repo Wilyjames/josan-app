@@ -19,7 +19,7 @@ const N_WORT = Object.freeze({ erfasst: "Erfasst, noch nicht geprüft", pruefung
 
 export function nachtragObjekt(k, n) {
   const st = txt(n.status), seit = tageBis(n.ts, k.tag), g = (id, name, o) => k.geste(id, name, "projekte", o), n1 = { bereich: "nachtrag" }, n2 = { bereich: "nachtrag_entscheiden" }, ohne = !(Number(n.betrag) > 0);
-  return objekt({
+  return { hand: { typ: "nachtrag", id: txt(n.id), status: st }, ...objekt({
     id: `nachtrag:${txt(n.id)}`, art: "rechnung", name: ["Nachtrag", txt(n.betreff) || txt(n.projekt)].filter(Boolean).join(" – "), stufe: "nachtrag", zustand: st === "abgelehnt" ? "blockiert" : "offen",
     grund: [N_WORT[st] || null, ohne ? "Betrag fehlt" : euro(n.betrag), seit > 0 && `seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}`], verantwortlich: st === "eingereicht" ? "Geschäftsführung" : st === "genehmigt" ? "Statistik und Rechnung" : "Projektleitung",
     links: [txt(n.projektId) && `projekt:${txt(n.projektId)}`], bedingungen: [bedingung("betrag", "Betrag eingetragen", !ohne), bedingung("geprueft", "Geprüft und eingereicht", ["eingereicht", "genehmigt", "abgelehnt"].includes(st)),
@@ -27,7 +27,7 @@ export function nachtragObjekt(k, n) {
     fuenf: { geplant: txt(n.projekt) || null, getan: deDatum(n.ts) ? `Erfasst am ${deDatum(n.ts)}` : null, beweise: n.dateien > 0 ? `${n.dateien === 1 ? "1 Datei" : `${n.dateien} Dateien`} angehängt` : null },
     gesten: st === "erfasst" ? [g("pruefen", "Nachtrag prüfen", n1)] : st === "pruefung" ? [g("einreichen", "Nachtrag einreichen", n1)] : st === "eingereicht" ? [!ohne && g("genehmigen", "Nachtrag genehmigen", n2), g("ablehnen", "Nachtrag ablehnen", n2)]
       : st === "genehmigt" ? [g("abrechnen", "Nachtrag abrechnen", n1)] : st === "abgelehnt" ? [g("ueberarbeiten", "Nachtrag überarbeiten", n1)] : [],
-  });
+  }) };
 }
 function projekt(k, p, eigene) {
   const b = istObj(p.budget) ? p.budget : {}, q = typeof b.quote === "number" ? Math.round(b.quote * 100) : null, ende = isoTag(p.bis) || null, n = tageBis(k.tag, ende), vorbei = n != null && n < 0;

@@ -175,7 +175,8 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         beweise: hier.length ? reihe(hier.map((b) => (tagAus(b.nachgefasstAm) ? `bestätigt am ${datumDe(b.nachgefasstAm)}` : "Eintrag der Belegung, noch nie bestätigt"))) + "." : "Keine.",
         fehlt: zustand === "ok" ? "Nichts." : ungewiss ? "Das Bett der Personen, die ohne Bett eingetragen sind." : zustand === "ohne" ? "Niemand ist eingeplant." : grund,
         gesten: einmalig,
-      }), tag: stufe, naechte, enthaelt: hier.map((b) => `belegung:${txt(b.id)}`) });
+      }), tag: stufe, naechte, enthaelt: hier.map((b) => `belegung:${txt(b.id)}`),
+        ...(P.team && hier.length < 2 ? { hand: { typ: "bett", id: `${uid}:${bett}`, name: bett, unterkunftId: uid, ...(hier[0] ? { belegungId: txt(hier[0].id), ...(txt(hier[0].bis) ? { bis: txt(hier[0].bis) } : null) } : null) } } : null) });
     }
 
     // la maison elle-même : ses places cette semaine (les liens `haus:…` y mènent)

@@ -52,10 +52,12 @@ export function werteAus(geste, wahl) {
   return { werte: w, fehlt };
 }
 
-export default function HandGesten({ objekt, onFertig = null, porten: gegeben = null, an = handAn }) {
+export default function HandGesten({ objekt: jetzt, onFertig = null, porten: gegeben = null, an = handAn }) {
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
-  const sig = JSON.stringify(objekt || null), gesten = useMemo(() => handFuer(objekt), [sig]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const [offen, setOffen] = useState(null), [wahl, setWahl] = useState({}), [aktionen, setAktionen] = useState(null), [melden, setMelden] = useState(""), kopf = useRef(null);
+  // un geste ouvert garde SON objet : la ville relue entre-temps (la place porte déjà le nouveau nom) n'efface ni la saisie, ni le résultat et son « Rückgängig »
+  const [offen, setOffen] = useState(null), gehalten = useRef(jetzt); if (!offen) gehalten.current = jetzt;
+  const objekt = gehalten.current, sig = JSON.stringify(objekt || null), gesten = useMemo(() => handFuer(objekt), [sig]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const [wahl, setWahl] = useState({}), [aktionen, setAktionen] = useState(null), [melden, setMelden] = useState(""), kopf = useRef(null);
   useEffect(() => { handStilSetzen(); setOffen(null); setAktionen(null); }, [sig]);
   useEffect(() => { if (offen && kopf.current) kopf.current.focus(); }, [offen]);
   if (!an() || !gesten.length) return null;

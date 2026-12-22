@@ -9,6 +9,7 @@
 //    pas de <select>, pas de px hors 1px, « Std. » jamais « h », aucun import supabase ni paie dans v2/ansicht.
 //  Données INVENTÉES (A, B, X, Y, R-A, R-B), aucune personne réelle.
 // ============================================================
+import { ohneReiterEmoji } from "../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // les compléments nommés d'App.jsx (onglets sans emoji, « Übernehmen »)
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -193,7 +194,7 @@ describe("⑤ gardes", () => {
   it("App.jsx, AssistentFrage.jsx et les fichiers épinglés : identiques à la base", () => {
     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
       "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
-      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === basisVon(p) ? "" : `${p} modifié`).toBe("");
+      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(ohneReiterEmoji(lies(p), p) === basisVon(p) ? "" : `${p} modifié`).toBe("");
   });
   it("App.jsx : depuis la base, seul R7-FIX 7c9d345f77 (3 lignes existantes complétées, AUS = inchangé) ; aucune ligne ajoutée", () => {
     const vorher = basis("src/legacy/App.jsx"); const r7 = basisVon("src/legacy/App.jsx");

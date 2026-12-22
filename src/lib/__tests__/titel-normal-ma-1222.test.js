@@ -8,6 +8,7 @@
 //  ③ les hôtes : ProfilMaquette.jsx et MaKopfTor.jsx, 2 lignes complétées chacun contre h90 ; legacy/App.jsx et
 //    DatencenterView.jsx intouchés.
 // ============================================================
+import { ohneReiterEmoji } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // les compléments nommés d'App.jsx (onglets sans emoji, « Übernehmen »)
 import { describe, it, expect, afterEach } from "vitest";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -86,6 +87,7 @@ describe("③ les hôtes contre h90", () => {
   });
   it("legacy/App.jsx et DatencenterView.jsx : intouchés", () => {
     if (!hatBasis()) return;
-    expect(git("diff", "--name-only", BASIS, "--", "src/legacy/App.jsx", "src/modules/datencenter/components/DatencenterView.jsx").trim()).toBe("");
+    const A = "src/legacy/App.jsx"; expect(ohneReiterEmoji(readFileSync(join(WURZEL, A), "utf8"), A) === ohneReiterEmoji(git("show", `${BASIS}:${A}`), A)).toBe(true);
+    expect(git("diff", "--name-only", BASIS, "--", "src/modules/datencenter/components/DatencenterView.jsx").trim()).toBe("");
   });
 });

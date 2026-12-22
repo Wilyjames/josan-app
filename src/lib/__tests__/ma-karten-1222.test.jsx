@@ -9,8 +9,10 @@
 //    ajoutée ni retirée (contre h88) ; legacy/App.jsx intouché (épinglé par une dizaine de gardes).
 //  La vraie app : scripts/c2-css-ressourcen/releve.mjs --rollen mitarbeiter --probe (bord gauche du titre = bord du contenu).
 // ============================================================
+import { ohneHand } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // les compléments nommés d'App.jsx (onglets sans emoji, « Übernehmen »)
 import { describe, it, expect, afterEach } from "vitest";
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../schalterKarte.js";
@@ -57,7 +59,8 @@ describe("④ montage", () => {
     const git = (args) => execFileSync("git", args, { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
     try { git(["cat-file", "-e", "dbfa2a166c2^{commit}"]); } catch { return; }   // clone sans h88
     // C2-CSS-RESSOURCEN P6c (css:v2_reiter_ohne_emoji_1222) a complété 6 lignes d'App.jsx : aucune autre
-    const app = git(["diff", "-U0", "dbfa2a166c2", "--", "src/legacy/App.jsx"]).split("\n").filter((z) => z.startsWith("+") && !z.startsWith("+++"));
+    const alt = git(["show", "dbfa2a166c2:src/legacy/App.jsx"]).split("\n"), jetzt = ohneHand(readFileSync(join(WURZEL, "src/legacy/App.jsx"), "utf8"), "src/legacy/App.jsx").split("\n");
+    expect(jetzt.length).toBe(alt.length); const app = jetzt.filter((z, i) => z !== alt[i]);
     expect(app.every((z) => /reiterEmoji/.test(z)) && app.length <= 6).toBe(true);
     const num = git(["diff", "--numstat", "dbfa2a166c2", "--", "src/modules/ma-design/MaKopfTor.jsx"]).trim();
     expect(num).not.toBe("");

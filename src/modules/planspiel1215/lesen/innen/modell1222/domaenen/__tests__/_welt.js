@@ -70,7 +70,7 @@ export function vertragPruefen(M) {
   expect(new Set(M.objekte.map((o) => o.id)).size, "ids doubles").toBe(M.objekte.length);
   for (const o of M.objekte) {
     expect(ARTEN, o.id).toContain(o.art); expect(ZU, o.id).toContain(o.zustand); expect(stufen.has(o.stufe), `${o.id} → ${o.stufe}`).toBe(true);
-    expect(Object.keys(o).sort(), o.id).toEqual(["art", "bedingungen", "frist", "fuenf", "gesten", "grund", "id", "links", "name", "stufe", "stunden", "tuer", "verantwortlich", "zustand"]);
+    expect(Object.keys(o).filter((x) => x !== "hand").sort(), o.id).toEqual(["art", "bedingungen", "frist", "fuenf", "gesten", "grund", "id", "links", "name", "stufe", "stunden", "tuer", "verantwortlich", "zustand"]);
     if (o.zustand === "blockiert" || o.zustand === "offen") { expect(o.grund, `${o.id} : la cause`).toBeTruthy(); expect(o.verantwortlich, `${o.id} : le responsable`).toBeTruthy(); }
     if (o.zustand === "ok") expect(o.bedingungen.some((b) => b.zustand === "blockiert"), `${o.id} : ok avec une condition bloquée`).toBe(false);
     expect(o.stunden === null || (typeof o.stunden === "number" && o.stunden > 0), o.id).toBe(true);

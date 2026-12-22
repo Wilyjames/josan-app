@@ -45,6 +45,11 @@ describe("Person einplanen", () => {
     expect(erg.schritte[0].stand).toBe("nicht_bestaetigt"); expect(erg.stand).toBe("teilweise"); expect(erg.satz).toContain("Bitte prüfen");
     const y = welt({}, { abwesender: "" }), { statt: _, ...frei } = statt; y.welt.stumm = true; expect((await los(y, frei)).erg.schritte[0].stand).toBe("nicht_bestaetigt");
   });
+  it("déjà prise ce jour-là : dit dès la liste ; pas si une étape d'avant la libère", async () => {
+    const x = welt(); x.welt.schonDa = true; const a = { id: "1", art: "plan.besetzen", werte: { weekTag: "KW52", block: 0, tag: 1, pi: 0, name: "Berta Muster", maId: "m2", statt: "Anton Beispiel" } };
+    const allein = await handPlan([a], { porten: x.p }); expect(allein.schritte[0].stand).not.toBe("bereit"); expect(JSON.stringify(allein.schritte[0])).toContain("schon eingeplant");
+    const danach = await handPlan([{ id: "0", art: "plan.besetzen", werte: { ...a.werte, pi: 1, statt: "Berta Muster", name: "Cem Probe" } }, a], { porten: x.p }); expect(JSON.stringify(danach.schritte[1])).not.toContain("schon eingeplant");
+  });
   it.each([["schonDa", true, "schon eingeplant"], ["stundenNein", "Zu wenig Ruhezeit.", "Ruhezeit"], ["monatZu", true, "abgeschlossen"]])("%s : nein, nichts geschrieben", async (k, v, satz) => {
     const x = welt({ [k]: v }), { erg } = await los(x, statt);
     expect(erg.stand).toBe("nichts"); expect(erg.schritte[0].grund).toContain(satz); expect(x.namen()).toEqual([]);
