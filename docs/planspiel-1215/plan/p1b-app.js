@@ -249,6 +249,9 @@
       return { nr: n, gemessen: ist != null, ist, verlust: x && typeof x.verlust === "number" ? x.verlust : 0 }; });
     return { engpass: eng && eng.gemessen && Number.isFinite(eng.nr) ? eng.nr : null, glieder };
   };
+  // PLAN 1222 (planspiel:plan_konzept_1222) : l'état commun (host/plan1222/stunde, app.stunde) — la plage de jours, le Ziel en heures avec
+  //  son origine, « noch nicht fällig », le temps mort. Clé AUS : app.stunde n'existe pas → null, la ville d'hier à l'octet.
+  PL.appStunde = () => { try { const A = APP(), s = A && A.stunde; return s && Array.isArray(s.glieder) && s.fenster ? s : null; } catch (e) { return null; } };
   // HOTFIX 16.12 (Chefin : « pourquoi est-elle figée ? ») : la vie de la ville = ce que l'app a lu. Les dossiers EN ROUTE (lecteur
   // « Was läuft? », ablaufRepository.liste) : une pastille par Ablauf actif devant le profil qui a le pas, couleur par état
   // (läuft · wartet · überfällig), et qui roule vers le profil du pas suivant. Lohn : jamais. Liste non lue → aucune pastille

@@ -7,7 +7,8 @@
 //  stand = {
 //    vertrag, gelesenAm (ISO | null), kw ("KW 52"), fenster { montag, bis, vorschau, text },
 //                                 fenster.text : la plage de jours à écrire À CÔTÉ de chaque Ist (« bis gestern », « bis heute », « ganze Woche » …)
-//    glieder[7]      Glied      = { nr, key, label, profil, messung, verlustStunden, offenStunden, engpass, nochNichtFaellig, totzeit, schaetzung? }
+//    glieder[7]      Glied      = { nr, key, label, profil, messung, verlustStunden, offenStunden, engpass, nochNichtFaellig, totzeit, totzeitFehlt, schaetzung?, sollWoche? }
+//                                 sollWoche (maillon 1, contrat) : l'enveloppe de la semaine ENTIÈRE tant qu'elle court ; aucun écart n'en est tiré
 //                                 nochNichtFaellig : le Soll vaut 0 parce que rien n'est encore dû → écrire « noch nicht fällig », pas « Ziel 0 Std. »
 //                                 schaetzung (l'observateur) = { ist, von, bis, text } : à montrer « geschätzt » à côté de l'Ist prouvé
 //    bedingungen[8]  Bedingung  = { key, label, profil, messung, faelle, totzeit }
@@ -33,7 +34,7 @@
 //   · geschaetzt      : true = valeur de l'observateur (la mesure arrive tard) ; elle n'entre jamais dans le goulot ;
 //   · abstandStunden  : SIGNÉ, + = mauvais, partout : maillon = Soll − Ist, les heures offen comblant jusqu'au Soll (0) ; condition (heures bloquées, « weniger ist
 //                       besser ») = Ist − Soll. null si l'écart ne se traduit pas en heures (alors `abstand`, dans l'unité propre).
-//  totzeit (temps mort) = { medianStunden, p90Stunden, wartend, aeltesteStunden, beobachter, text, weitere[] } | null = nicht gemessen
+//  totzeit (temps mort) = { medianStunden, p90Stunden, wartend, aeltesteStunden, beobachter, text, weitere[] } | null = nicht gemessen ; glied.totzeitFehlt dit alors pourquoi (la donnée qui manque)
 //  « verlustStunden » est autre chose : les heures perdues À ce maillon. C'est elle qui s'additionne d'un niveau à l'autre
 //  (Σ des 7 maillons = Lücke de l'entreprise = Beauftragt − bout de la chaîne).
 // ============================================================
@@ -134,12 +135,13 @@ function messungFehler(m, wo) {
 }
 
 /** La plage de jours que mesurent les Ist, en mots : deux écrans qui s'arrêtent à deux jours différents doivent se voir. */
-export function fensterText(fenster, heute = "") {
+export function fensterText(fenster, heute = "", bisJetzt = false) {
   if (!fenster || !fenster.montag) return null;
   if (fenster.vorschau) return "ganze Woche, Vorschau";
   const { montag, bis } = fenster, tag = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   if (!bis) return null;
   if (bis < montag) return "noch kein Tag abgeschlossen";
+  if (bisJetzt && bis === heute) return "bis jetzt";   // fix:ein_fenster_1222 : les Schichten finies de la journée comptent
   if (bis >= tag(montag, 6)) return "ganze Woche";
   if (heute && bis === heute) return "bis heute";
   if (heute && bis === tag(heute, -1)) return "bis gestern";

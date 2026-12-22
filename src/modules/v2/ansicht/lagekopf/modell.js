@@ -7,7 +7,7 @@
 //   ③ « Sources à vérifier » dans les engagements → le nombre d'Einsätze dont une source n'est pas « gelesen ».
 //  Rien d'inventé : sans moment de référence → « nicht gelesen » ; un maillon non mesuré → « nicht gemessen ».
 // ============================================================
-import { berlinTeile, isoWoche, plusTage, istIsoTag } from "../../kern/zeit.js";
+import { berlinTeile, isoWoche, plusTage, istIsoTag } from "../../kern/zeit.js"; import { einFenster, tageText } from "../../../../lib/einFenster1222.js";
 
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const kurz = (iso) => { const [, m, d] = iso.split("-"); return `${d}.${m}.`; };
@@ -18,6 +18,7 @@ export function wocheText(jetzt) {
   if (!Number.isInteger(jetzt)) return "Woche nicht gelesen";
   const heute = berlinTeile(jetzt).tag;
   if (!istIsoTag(heute)) return "Woche nicht gelesen";
+  const ef = einFenster(heute); if (ef) return `KW ${String(isoWoche(ef.montag).woche).padStart(2, "0")} · ${tageText(heute)}`;   // PLAN 1222 (fix:ein_fenster_1222) : la fenêtre de tous les écrans
   const gestern = plusTage(heute, -1);
   return `KW ${String(isoWoche(heute).woche).padStart(2, "0")} · ${wochentag(gestern)} ${kurz(gestern)} abgeschlossen`;
 }

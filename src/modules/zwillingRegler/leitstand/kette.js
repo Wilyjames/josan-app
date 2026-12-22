@@ -41,6 +41,7 @@ const werktag = (iso) => { const w = new Date(`${iso}T12:00:00Z`).getUTCDay(); r
 
 /** Les projets actifs (ni supprimés, ni archivés). */
 export { aktiveProjekte, bilanzStunden } from "./lvAbrufe.js";   // MESURE · ligne 32 : sortis (aucun cycle d'import)
+import { offenPruefer } from "../../../lib/einFenster1222.js";
 import { aktiveProjekte, bilanzStunden } from "./lvAbrufe.js"; import { fensterSollAn, fensterTage, sollImFenster } from "../../../lib/hotfixFensterSoll1216.js"; import { bedingungVorlauf } from "./fristenWirken.js";   // FIX-CHIFFRES 16.12 G9
 
 // ------------------------------------------------------------
@@ -105,13 +106,13 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
   const wq = !vorschau && wahr && typeof wahr === "object" ? { durch: wahr.durch || null, ist: wahr.ist || null, anwesen: wahr.anwesen || null, ln: lnGelesen ? lnState : null } : null;
   let abgeschlossen = 0;   // ligne 31 : heures freigegeben d'un mois clos (sous `wahr`, clôture lue)
   const beurteilt = { 4: 0, 5: 0, 6: 0 };   // heures jugées (ja ou nein) par maillon — sous `wahr`
-  const alle = weekEinsaetze(week);
+  const alle = weekEinsaetze(week); const nochOffen = vorschau ? null : offenPruefer(bis);   // PLAN 1222 (fix:ein_fenster_1222) : une Schicht pas encore finie ne compte pas ; AUS : null
   for (const e of alle) if (e && (e.durchgefuehrt === true || e.konstatOffen === true)) durchGelesen = true;
   const montag = (() => { const d = dayDate(week.monday, 0); return d ? isoDay(d) : null; })();
   for (const e of alle) {
     const d = dayDate(week.monday, e.tag);
     const iso = d ? isoDay(d) : null;
-    if (!iso || (!vorschau && bis && iso > bis)) continue;
+    if (!iso || (!vorschau && bis && iso > bis) || (nochOffen && nochOffen(iso, e.von, e.bis))) continue;
     const stunden = (Number(e.net) || 0) / 60;
     if (stunden <= 0 || istKeinName(e.name)) continue;
     const p = projektFuer(proj, e);
