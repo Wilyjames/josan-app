@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — P1 PRÊT, P2 PRÊT (CONTROLE-OK, COORD2 prévenu) ; P3 @8ccb144d8e7 poussée, voisins UTC/Berlin en cours ($S/v-p3-*.json) — 22.12.2026 ~06:50Z
+en cours — P1 PRÊT, P2 PRÊT (CONTROLE-OK, COORD2 prévenu) ; P3 @8ccb144d8e7 poussée, voisins UTC VERTS (EXIT 0), Berlin en cours ($S/v-p3-*.json) — 22.12.2026 06:05Z (horloge du conteneur)
 
 ## 3. PASSÉ
 - Lu EXIGENCES-CHEF-1221.md, 00-COORD2.md, CSS-PAGES-V2-1221.md, REMISE-CSS-V2.md (modèle : src/modules/v2/ansicht/seiten1221.js).
