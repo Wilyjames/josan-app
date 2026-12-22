@@ -780,6 +780,8 @@ export function zeileUnvollstaendig(pd){return !!clean(pd&&pd.funktion)&&!effekt
 const WOCHE_UMGEBUNG=Object.freeze({netMinutes:(a,b,c,d)=>netMinutes(a,b,c,d),statusWirkung:(s)=>statusWirkung(s),effektiveZelle,durchfuehrungStatus,istBestandGeschuetzt,torBestaetigt,
   tor:()=>TOR,durchfuehrungGeladen:()=>DURCHFUEHRUNG_GELADEN,nichtDurchgefuehrt:NICHT_DURCHGEFUEHRT,nichtBestaetigt:NICHT_BESTAETIGT,pflichtAb:BESTAETIGUNG_PFLICHT_AB});
 export function weekEinsaetze(week){return weekEinsaetzeKern(week,WOCHE_UMGEBUNG);}
+/** Die geplanten Stunden einer Schicht (Minuten, Pause des Plans abgezogen): dieselbe Regel wie `weekEinsaetze` oben — ohne Person, ohne Lohn. */
+export const planMinuten=(von,bis,datum,uhrzeit)=>netMinutes(von,bis,datum,uhrzeit);
 // ============================================================
 //  HOTFIX 19.11.2026 · « planung:tag_mit_personen_sichtbar_1119 » — LES
 //  EINSÄTZE QUE L'ÉCRAN MONTRE (Lage « Heute im Einsatz », Cockpit).

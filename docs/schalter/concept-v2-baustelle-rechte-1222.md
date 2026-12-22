@@ -28,7 +28,9 @@ une restriction ; une panne réseau cachait **tous** les chantiers à **tout le 
   compte qui a le droit « plan ». Un vrai verrou au serveur demanderait de découper `plan:week:*`.
 - Premier démarrage d'un compte restreint sur un appareil neuf, réseau en panne : tout est visible jusqu'à la première lecture réussie.
 - Un nouveau chantier reste caché pour un compte restreint jusqu'à ce qu'on le coche. Effet chez la personne : au plus 10 minutes.
-- Intérieurs du Planspiel lus par leur propre source (Finanzen, QM, Material) : filtrés par le plan et le carnet, pas source par source.
+- Planspiel : les bâtiments qui lisent leur propre source (factures, constats, délais, rue de la semaine) passent par un dernier filet
+  (`host/plan1222/rechte/ortMaske1222.js`, AU-8.8) : le nom d'un chantier caché y devient « nicht verfügbar » avant d'être peint. La ligne
+  reste (numéro de facture, somme) ; seul le nom du chantier est tu. Compte sans restriction : rien n'est chargé.
 
 ## Migration (écrite seulement, COORD2 la pose)
 `supabase/migrations/20261222150000_rechte_je_baustelle_1222.sql` ; inverse `supabase/rollback/…_inverse.sql` (garde la table et ses

@@ -7,12 +7,11 @@
 //  Les noms de personnes ne sortent jamais d'ici : seul « besetzt oui/non » est passé.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
+import { weekEinsaetze, geplanteSchicht, planMinuten } from "../../../lib/woche.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { offenePosten } from "../../../lib/planung/wochenVorschlag.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { ketteAus } from "./quellenLeser.js";
-import { netMinutes } from "../../../lib/lohn.js";   // la règle des heures du Wochenplan (weekEinsaetze l'appelle aussi)
 import { werteEchtAn } from "../lesen/werteEcht1222.js";
 import { lesenEngagement1221, ENGAGEMENT_SCHALTER } from "../lesen/engagement1221.js";
 
@@ -53,7 +52,7 @@ export function engagementQuellen(daten, heute, { kette = ketteAus, einsaetze = 
       const a = /^(\d{1,2}):(\d{2})/.exec(txt(o.von)), b = /^(\d{1,2}):(\d{2})/.exec(txt(o.bis));
       let min = a && b ? (Number(b[1]) * 60 + Number(b[2])) - (Number(a[1]) * 60 + Number(a[2])) : 0; if (min <= 0 && a && b) min += 1440;
       //  fix:planspiel_werte_echt_1222 AN (recette 60, D14) : la même règle que le poste pourvu à côté (Pause, nuit du changement d'heure)
-      if (echt()) min = Number(netMinutes(txt(o.von), txt(o.bis), dayDate(w.monday, o.d), o.uhrzeit)) || 0;
+      if (echt()) min = Number(planMinuten(txt(o.von), txt(o.bis), dayDate(w.monday, o.d), o.uhrzeit)) || 0;
       schichten.push({ id: `offen_${o.bi}_${o.d}_${o.pi == null ? "s" : o.pi}`, iso, baustelle: txt(o.baustelle) || "—", block: o.bi == null ? null : o.bi, von: txt(o.von), bis: txt(o.bis),
         stunden: min / 60, funktion: txt(o.funktion), besetzt: false, bestaetigt: false, durchgefuehrt: null, ln: false, fahrer: false });
     }

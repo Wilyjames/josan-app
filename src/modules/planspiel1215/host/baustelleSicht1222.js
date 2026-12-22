@@ -21,6 +21,10 @@ export function sichtDesKontos(leser = aktuellerLeser) {
 }
 const verborgen = (n, sicht) => { const k = txt(n).toLowerCase(); return !!k && k !== NICHT_VERFUEGBAR && !sicht.has(k); };
 
+const GESEHEN = new Set();   // les noms lus AVANT le filtre : plan1222/rechte/ortMaske1222.js les cherche dans les bâtiments qui lisent leur propre source
+export const gesehen1222 = () => [...GESEHEN];
+const merken = (l) => { for (const n of Array.isArray(l) ? l : []) { const t = txt(n && typeof n === "object" ? n.name : n); if (t && t !== NICHT_VERFUEGBAR) GESEHEN.add(t); } };
+
 /** Une semaine du plan telle que ce compte peut la voir. Rien de caché → la même référence. */
 export function wocheNachSicht(w, sicht) {
   if (!sicht || !w || !Array.isArray(w.blocks)) return w;
@@ -64,6 +68,8 @@ export function quellenNachSicht(q, sicht = sichtDesKontos()) {
   if (!sicht || !q || typeof q !== "object") return q;
   const l = q.leitstand;
   if (l && typeof l === "object") {
+    for (const w of Array.isArray(l.weeks) ? l.weeks : []) for (const b of (w && Array.isArray(w.blocks) ? w.blocks : [])) merken(b && b.titles);
+    for (const p of Array.isArray(l.projekte) ? l.projekte : []) merken(p && p.baustellen);
     q.leitstand = { ...l, ...(Array.isArray(l.weeks) ? { weeks: l.weeks.map((w) => wocheNachSicht(w, sicht)) } : {}),
       ...(Array.isArray(l.projekte) ? { projekte: projekteNachSicht(l.projekte, sicht) } : {}) };
   }

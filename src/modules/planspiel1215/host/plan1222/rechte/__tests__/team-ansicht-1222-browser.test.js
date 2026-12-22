@@ -13,9 +13,9 @@ beforeAll(async () => {
   await server.listen(); const basis = `http://127.0.0.1:${server.httpServer.address().port}`; browser = await chromium.launch(); p = await browser.newPage();
   await p.route("**/*", (x) => { const u = new URL(x.request().url()); if (u.pathname === "/leer") return x.fulfill({ contentType: "text/html", body: "<!doctype html><title>Linus Tannreich</title><body></body>" }); return u.hostname === "127.0.0.1" ? x.continue() : x.abort(); });
   await p.goto(`${basis}/leer`);
-  await p.addScriptTag({ type: "module", content: `import * as T from "${M}/teamAnsicht1222.js"; import * as K from "${M}/teamMaske1222.js";
+  await p.addScriptTag({ type: "module", content: `import * as T from "${M}/teamAnsicht1222.js"; import * as K from "${M}/teamMaske1222.js"; import * as O from "${M}/ortMaske1222.js";
     const Q = { personen: ["Linus Tannreich", "Mara Vogel-Stein", "Ole Krug"], baustellen: ["BS Nordkai 12, Musterhafen"] };
-    window.B = { ...T, ...K, Q, lesen: async () => ({ carnet: Q.baustellen, mitarbeiter: Q.personen.map((name, i) => ({ id: "m" + i, name })) }), ruhe: () => new Promise((r) => { setTimeout(r, 0); }) };` });
+    window.B = { ...T, ...K, ...O, Q, lesen: async () => ({ carnet: Q.baustellen, mitarbeiter: Q.personen.map((name, i) => ({ id: "m" + i, name })) }), ruhe: () => new Promise((r) => { setTimeout(r, 0); }) };` });
   await p.waitForFunction(() => window.B, null, { timeout: 90000 });
 }, 120000);
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
@@ -42,5 +42,13 @@ describe("la page", () => {
   it("noms pas lus : la vue reste fermée et le dit", async () => {
     const r = await p.evaluate(async () => { const { B } = window; const x = await B.teamStarten({}, { lesen: async () => { throw new Error("x"); } }); return [x, B.teamOffen(), document.querySelector('[role="alert"]').textContent]; });
     expect(r[0]).toBe(null); expect(r[1]).toBe(false); expect(r[2]).toContain("nicht gelesen");
+  });
+  it("compte restreint : le chantier caché est tu dans la ville, aussi ce qui arrive après ; hors de la ville rien ne change ; levé → rendu", async () => {
+    const r = await p.evaluate(async () => { const { B } = window, d = document; d.body.innerHTML = '<p id="aussen">Südtor 7</p><div class="ps1215"><b id="a" title="Südtor 7 öffnen">Rechnung 5 – Südtor 7</b><svg><title>Nordwerk</title></svg></div>';
+      const lesen = async () => ({ carnet: ["Südtor 7", "Nordwerk"] }), sicht = () => new Map([["nordwerk", true]]), W = d.querySelector(".ps1215"), vorher = W.innerHTML;
+      const L = await B.ortMaskeAnlegen({ lesen, sicht }), L2 = await B.ortMaskeAnlegen({ lesen, sicht }); const q = d.createElement("p"); q.textContent = "Südtor 7"; W.append(q); await B.ruhe();
+      const drin = W.innerHTML; q.remove(); await B.ortMaskeAnlegen({ lesen, sicht: () => null }); return { gleich: L === L2, drin, aussen: d.getElementById("aussen").textContent, zurueck: W.innerHTML === vorher }; });
+    expect(r.drin).not.toContain("Südtor"); expect(r.drin).toContain("Nordwerk"); expect(r.drin).toContain("Rechnung 5 – nicht verfügbar");
+    expect([r.gleich, r.aussen, r.zurueck]).toEqual([true, "Südtor 7", true]);
   });
 });
