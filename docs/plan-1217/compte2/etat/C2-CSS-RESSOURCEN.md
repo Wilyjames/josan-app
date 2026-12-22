@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — P1 commitée et poussée (c2/css-ressourcen-p1-1222 @8e7f3cf9618), voisins UTC 5828/0 rouge, Berlin en cours ; P2 Unterkunft prête localement ($S/wt-p2), captures AN/AUS en cours — 22.12.2026 ~05:40Z
+en cours — P1 PRÊT (CONTROLE-OK, message COORD2 envoyé) ; P2 poussée (@a84df995959), voisins en cours ; P3 Material codée, captures en cours — 22.12.2026 ~05:55Z
 
 ## 3. PASSÉ
 - Lu EXIGENCES-CHEF-1221.md, 00-COORD2.md, CSS-PAGES-V2-1221.md, REMISE-CSS-V2.md (modèle : src/modules/v2/ansicht/seiten1221.js).
@@ -27,28 +27,18 @@ en cours — P1 commitée et poussée (c2/css-ressourcen-p1-1222 @8e7f3cf9618), 
   L'app MA (Tank, Unterkunft MA) a son propre design premium : hors paquet, signalé.
 
 ## 4. EN CE MOMENT
-- P1 : commit 8e7f3cf9618 sur c2/css-ressourcen-p1-1222 (poussée). PAS ENCORE PRÊT : attend voisins Berlin + lot_fini.
-- P2 : worktree $S/wt-p2, branche c2/css-ressourcen-p2-1222 (depuis P1), NON commitée : ressourcenCss1222.jsx (paquet unterkunft,
-  spalte "" = racine), docs/schalter/css-v2-unterkunft-1222.md, fichenIndex.json. Bancs purs 27/27. Build $S/dist-p2 (0 hôte réel).
-- Captures AN/AUS fuel+unterkunft (build dist-p2) → $S/c-an, $S/c-aus.
-- Worktree /home/user/josan-app, branche locale c2/css-ressourcen-p1-1222 (depuis a638160e5ba), NON commitée :
-  src/lib/ressourcenCss1222.jsx (nouveau : PAKETE, regelnFuer, ressourcenStil), src/modules/gemeinsam/ZentraleBand.jsx
-  (2 lignes complétées : import + `{konto ? null : ressourcenStil(view)}` avant .zentrale-kopf),
-  src/lib/__tests__/ressourcen-css-1222.test.jsx, scripts/c2-css-ressourcen/releve.mjs.
-- Captures AN/AUS (Chromium vraie app, build $S/dist-p) en arrière-plan → $S/p1-an, $S/p1-aus.
-- Relevé écrit sur le bus : docs/plan-1217/compte2/CSS-RESSOURCEN-1222.md.
-- Décision : au bureau, la borne des listes longues est GARDÉE (décision du propriétaire 25.10, styles.js ANKER-D2-LANGE-LISTEN) ;
-  au téléphone (< 40rem) un seul défilement.
-- Fiche docs/schalter/css-v2-kraftstoff-1222.md écrite ; fichenIndex régénéré ; --pruefen 0 / 0.
-- Bancs voisins : liste $S/voisins.txt (tests qui citent ZentraleBand, docs/schalter, fichenIndex, schalterManifest + gemeinsam),
-  sorties $S/v-p1-UTC.json / v-p1-Europe_Berlin.json.
-- Choix du montage : la bande de la Zentrale (présente sur chaque onglet des 3 modules), pas le fil d'Ariane (absent
-  d'Unterkunft quand il n'a qu'un élément).
+- P1 FINI : c2/css-ressourcen-p1-1222 @8e7f3cf9618, CONTROLE-OK, ligne PRÊT compte2/PRETS.md, COORD2 prévenu.
+  Voisins P1 : UTC 5828/0 ; Berlin 5827/1 (entwurf-1219, vert seul sur branche et h86 : charge).
+- P2 : c2/css-ressourcen-p2-1222 @a84df995959 (poussée, empilée sur P1), worktree $S/wt-p2. Captures AN/AUS faites ($S/c-an,
+  $S/c-aus : 390 uke-liste 506/1023 → 0 second défilement ; 0 erreur). Voisins en cours ($S/v-p2-*.json). Reste : lot_fini, PRÊT, message.
+- P3 : worktree $S/wt-p3, branche locale c2/css-ressourcen-p3-1222 (depuis P2), NON commitée : paquet material (racine
+  :is(.mat-mod,.mat-verf)), fiche docs/schalter/css-v2-material-1222.md, fichenIndex, banc Chromium (classe de racine `klasse`,
+  contre-épreuve « au moins un rayon d'origine »). Bancs purs 36/36. Build $S/dist-p3 (0 hôte réel). Captures en cours ($S/m-an, $S/m-aus).
 
 ## 5. PROCHAINES ÉTAPES
-1. P1 : captures, banc Chromium, fiche docs/schalter/css-v2-kraftstoff-1222.md, fichenIndex, bancs voisins UTC/Berlin,
-   commit, push, lot_fini, PRÊT, message COORD2.
-2. P2 Unterkunft (css:v2_unterkunft_1222, racine .uk-bereich ; + .uke-liste second défilement, .uke-kopf gris, .kp-h, .num 900).
+1. P2 : voisins → lot_fini → PRÊT → message.
+2. P3 : captures → commit/push → voisins → lot_fini → PRÊT → message.
+(fait) P2 Unterkunft (css:v2_unterkunft_1222, racine .uk-bereich ; + .uke-liste second défilement, .uke-kopf gris, .kp-h, .num 900).
 3. P3 Material (css:v2_material_1222, racine .mat-mod ; + .table-scroll second défilement, .okrow/.warnrow, h4 800).
 
 ## 6. RESTE
