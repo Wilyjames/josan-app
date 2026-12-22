@@ -31,8 +31,10 @@
 //
 //  Ce fichier n'importe RIEN du domaine : il est lu par `lib/woche.js`, qui est
 //  la racine de presque tout. Une dépendance de plus ici serait une boucle.
+//  Seule exception (V2 §5.4) : tagMarken.js, qui n'importe que la carte des clés.
 // ============================================================
 import { schalterAn } from "./schalterKarte.js"; import { markenNormalisieren, tagGeplant } from "./tagMarken.js";   // C2-KONZEPT-RESTE 22.12 : deux feuilles sans aucun import du domaine (la règle ci-dessus tient : pas de boucle)
+import { mitUrsprung as mitOriginal } from "./tagMarken.js";   // C2-LUECKEN-A P3 (concept:v2_identitaet_1222)
 
 export const SID_NEU_PRAEFIX = "s1-";
 export const SID_ABGELEITET_PRAEFIX = "s0-";
@@ -153,7 +155,8 @@ export function sidIndex(weeks) {
  *  Fonction pure : elle rend un bloc neuf, elle n'écrit pas dans l'ancien. */
 export function blockMitNeuenSids(block) {
   if (!block || typeof block !== "object") return block;
-  return { ...block, days: (block.days || []).map((D) => (D ? mitUrsprung({ ...D, sid: neueSid() }, D) : D)) };
+  // deux clés, un seul sens : concept:v2_identitaet_1222 (LUECKEN-A P3, contient la copie d'un seul jour et l'affichage) ou fix:plan_kopie_ursprung_1222
+  return { ...block, days: (block.days || []).map((D) => { if (!D) return D; const Q = mitOriginal(D, D.sid); return mitUrsprung({ ...Q, sid: neueSid() }, Q); }) };
 }
 
 /** Idem pour une semaine entière (copie de semaine). */

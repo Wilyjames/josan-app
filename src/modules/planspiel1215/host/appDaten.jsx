@@ -4,7 +4,7 @@
 //  (ni quellen.js, ni les lecteurs, ni le pont des gestes) n'entre dans les morceaux de l'app (build du 15.12 : +560 ko évités
 //  dans « geteilt »).
 // ============================================================
-import { neuMalen } from "./neuMalen.js";
+import { neuMalen } from "./neuMalen.js"; import { heuteBereit } from "./plan1222/heute/platz.js"; import { heuteBauen } from "./plan1222/heute/einbauen.js"; heuteBereit(heuteBauen);   /* PLAN 1222 : seulement déposé ; calculé clé fix:planspiel_stand_heute_1222 AN */
 export { quellenLesen } from "./quellen.js";
 import { werteAus } from "./werte.js";
 import { quellenLesen, rechteAus, schritteAus, LESER } from "./quellen.js";
@@ -44,7 +44,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   const q = quellen || {};
   // PLANSPIEL A3 17.12. (clé planspiel:autopilot_netz_1217, AUS : rien n'est lu) : les niveaux de l'Autopilot, Leitung seulement
   const teil = q._teil instanceof Set ? q._teil : null; if (teil) delete q._teil;   // JUMEAU LIVE 1218 · E2 : relecture ciblée (AUS : jamais posé)
-  if (autopilotNetzAn(q.karte) && rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) && (!teil || teil.has("autopilotStufen"))) { try { const s = await tor("autopilot_stufen_lesen", {}); q.autopilotStufen = s && !s.fehler ? s : null; } catch { q.autopilotStufen = null; } }   if (lesbarAn() && rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG)) q.einstellenStamm = teil && !teil.has("einstellenStamm") ? (app._q && app._q.einstellenStamm) || null : await lesbarStammLesen();   // ROUGES 19.12 (fix:planspiel_einstellen_lesbar_1219, AUS : rien n'est lu)
+  if (autopilotNetzAn(q.karte) && rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) && (!teil || teil.has("autopilotStufen"))) { try { const s = await tor("autopilot_stufen_lesen", {}); q.autopilotStufen = s && !s.fehler ? s : null; } catch { q.autopilotStufen = null; } }   if (lesbarAn() && rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG)) q.einstellenStamm = teil && !teil.has("einstellenStamm") ? (app._q && app._q.einstellenStamm) || null : teil && q.einstellenStamm ? q.einstellenStamm : await stammHalten("einstellenStamm", lesbarStammLesen);   // ROUGES 19.12 (fix:planspiel_einstellen_lesbar_1219, AUS : rien n'est lu)
   // PLANSPIEL A5 17.12. (clé planspiel:spiegel_1217, AUS : rien n'est posé) : envois de signaux (Verlauf du Netz, déjà lu) et
   //  file du Kompass (état unique déjà tenu, zustandStand) en lecture seule, Leitung seulement — aucune lecture neuve ; relu à
   //  chaque accès (la file change sans que la ville relise) → les ponts et la fiche d'un signal ou d'un pont

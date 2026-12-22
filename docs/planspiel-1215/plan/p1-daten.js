@@ -319,6 +319,7 @@ window.PL = (() => {
     IDS = [...new Set([...Z.PLATZ.keys(), ...ORT.keys()])].filter((id) => gibt(id) && !(window.PL_APP && entwicklung(id)));
     // KORREKTUR 16.12 (audit 4 §3.1, 6.2) : dans l'app, le « lieu du chantier » parle en mots de la ville, sans phases ni clés
     if (window.PL_APP) { const u = ORT.get("ort.umsetzung"); if (u) Object.assign(u, { name: "Werkstatt", kurz: "was noch gebaut wird", satz: "Hier wird gebaut, was der Zwilling noch lernen soll. Was fertig ist, steht in seinem Viertel." }); }
+    if (window.PL_APP && window.PL_APP.heute) { const u = ORT.get("netz"), z = window.PL_APP.heute.zahlen; if (u) u.kurz = `${zahl(z.ablaeufe)} Abläufe · ${A.funktionen().length} Funktionen`; }   // PLAN 1222 : le nombre du jour (clé AUS : inchangé)
     IDS.forEach((id) => { const m = /^ver\.([a-z_]+)\.([a-z_]+)$/.exec(id); if (m) VERTRETUNG[m[1]] = m[2]; });
     wortBauen(); BEW = null; HEIM.clear();
     BEREIT = true; return true;

@@ -4,6 +4,7 @@
 // (une Abweichung qui vise une personne arrive sans titre) ; einweisungen [{ id, baustelle, datum, von, bis, stunden, leute, status, montag, kasten }] ;
 // schulungen, unfaelle (jour et Baustelle seuls), auditmappen.
 import { txt, liste, isoTag, deDatum, tageBis, tageWort, fristWort, kontext, objekt, bedingung, modellBauen, schichtenVon, stundenSumme, stundenZwischen, ziel } from "./_w3.js";
+import { belegObjekte } from "./_belege.js";
 
 /** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
@@ -109,6 +110,7 @@ export function modell(ein = {}) {
     ...liste(N).filter((n) => txt(n.id)).map((n) => ({ n, o: abweichung(k, n) })).filter(({ n, o }) => o && (o.zustand !== "ok" || inWoche(n.geschlossenAm))).map(({ o }) => o),
     ...liste(E).filter((e) => txt(e.id)).map((e) => einweisung(k, e)), ...[...letzte.values()].map((s) => schulung(k, s)),
     ...liste(U).filter((u) => txt(u.id) && (u.status !== "abgeschlossen" || inWoche(u.datum))).map((u) => unfall(k, u)), ...liste(A).filter((m) => txt(m.id)).map((m) => mappe(k, m)),
+    ...belegObjekte(k, { neu: "festgestellt", pruefung: "wirksamkeit", fertig: "geschlossen" }),
   ].filter(Boolean);
   return modellBauen(k, { frage: "Wird richtig gearbeitet, und ist jede Abweichung behoben?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

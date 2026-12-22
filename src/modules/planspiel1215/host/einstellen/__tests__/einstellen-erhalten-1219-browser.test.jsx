@@ -21,6 +21,7 @@ const APP_DATEN = "src/modules/planspiel1215/host/appDaten.jsx";
 // LISTE FERMÉE des compléments d'AUTRES lots posés depuis l'essai 1872d2782d dans appDaten.jsx : [aujourd'hui, avant, cause],
 // chacun trouvé EXACTEMENT 1 fois et retiré AVANT le compte (K-CONCEPT-LOTS, rouges K-TOUT-36 partie b, prod 10e8515737).
 const FREMD_APP_DATEN = Object.freeze([
+  ['teil && q.einstellenStamm ? q.einstellenStamm : await stammHalten("einstellenStamm", lesbarStammLesen);', 'await lesbarStammLesen();', "C2-PLAN-QUELLEN 1222 : les noms des fonctions relus après une panne (fix:planspiel_quellen_halten_1222)"],
   [", ohneFakezahlenAn }", " }", "3adafd4851 fix:planspiel_keine_fakezahlen_1219"],
   [" import { ficheSaeubernPlanen } from \"./saeubernSpaet1219.js\";", "", "225123b4ff / 1ba839b791 perf:planspiel_saeubern_spaet_1219"],
   [" import { lesbarAn, lesbarStammLesen, lesbarElement, lesbarWert } from \"./einstellen/lesbar1219.js\";", "", "97f0d08590 fix:planspiel_einstellen_lesbar_1219"],
@@ -34,6 +35,7 @@ const FREMD_APP_DATEN = Object.freeze([
   [" quellenHaltenAnlegen(app, { profil, laden, nachladen: appDatenLaden });", "", "C2-PLAN-QUELLEN fix:planspiel_quellen_halten_1222"],
   ["await stammHalten(\"baustellenNamen\", baustellenNamenLesen);", "await baustellenNamenLesen();", "C2-PLAN-QUELLEN fix:planspiel_quellen_halten_1222"],
   ["await stammHalten(\"innenStamm\", innenStammdatenLesen);", "await innenStammdatenLesen();", "C2-PLAN-QUELLEN fix:planspiel_quellen_halten_1222"],
+  [" import { heuteBereit } from \"./plan1222/heute/platz.js\"; import { heuteBauen } from \"./plan1222/heute/einbauen.js\"; heuteBereit(heuteBauen);   /* PLAN 1222 : seulement déposé ; calculé clé fix:planspiel_stand_heute_1222 AN */", "", "C2-PLAN-QUELLEN fix:planspiel_stand_heute_1222"],
 ]);
 const UNMOUNT = "    try { if (app._o5 && !o5Erhalten(app, el, element)) { app._o5.unmount(); app._o5 = null; } } catch { app._o5 = null; }";
 const RENDER = "    try { if (!app._o5) app._o5 = createRoot(el); o5Gemerkt(app, el, element); app._o5.render(<Einstellen element={el2} profil={profil} rechte={rechte} porten={porten} />); } catch (e) { console.error(e); }";
