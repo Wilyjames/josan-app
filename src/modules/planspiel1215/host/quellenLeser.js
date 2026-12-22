@@ -34,7 +34,7 @@ import { ENTSCHEIDUNG_REGELN, SCHALTER_REGELN, C2_REGELN, N3_REGELN, Q2_REGELN, 
 import { ZB_LN_REGELN } from "../../ln/zeitbefundLnRegel1214.js";
 import { ansichtenVon, DROLE_LABEL } from "../../../lib/roles.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
-import { readFromKarte } from "../../../lib/schalterKarte.js"; import { teilen, werLiest } from "./schnell1222.js";
+import { readFromKarte } from "../../../lib/schalterKarte.js"; import { teilen, werLiest, leitstandVorziehen } from "./schnell1222.js";
 import V2 from "../../tagesbericht/profilVerteilungV2.json";
 import V2_1216 from "../lesen/ablaeufeV2_1216.gen.json";   // ABL-AUDIT 16.12 : le catalogue retravaillé, seulement sous concept:ablaeufe_v2_1216
 import { katalogLesen } from "../../zwillingRegler/laden.js";
@@ -65,7 +65,7 @@ import { signalPlanFuer } from "../../../lib/zwilling/katalogTor.js";   // SIGNA
 
 /** Les lectures (asynchrones) que les lecteurs O2–O4 ajoutent à celles de quellen.js. */
 export const LESER_PLUS = Object.freeze({
-  leitstand: ({ profil, heute }) => leitstandLesen(heute, { profil }),
+  leitstand: ({ profil, heute }) => leitstandLesen(heute, { profil, vorziehen: leitstandVorziehen }),
   eskalation: () => ketteRepository.lesen(),
   draehte: () => verbindungenRepository.lesen(),
   netzVerlauf: () => teilen("netzVerlauf28", werLiest(), () => steuerungRepository.verlauf(28)),

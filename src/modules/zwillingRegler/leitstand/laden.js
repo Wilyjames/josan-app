@@ -159,16 +159,25 @@ export async function f2bQuellenLesen(profil, { weeks = null, lv = null, sGet, r
   return q;
 }
 
+/** Le Versandtermin des LN (ln_mail_einstellungen), lu seulement si le versand automatique existe. */
+async function lnVersandLesen() {
+  const { lnMailAn } = await import("../../projekte/lnVersand/lnVersandDaten.js");
+  if (!lnMailAn()) return null;
+  const { supabase } = await import("../../../supabase.js");
+  const { data, error } = await supabase.from("ln_mail_einstellungen").select("projekt_key,aktiv,plan");
+  return error || !Array.isArray(data) ? null : data.map((x) => ({ projekt_key: String(x.projekt_key), aktiv: x.aktiv === true, plan: x.plan && typeof x.plan === "object" ? x.plan : {} }));
+}
+
 /**
  * Tout ce que lit le Leitstand complet. `porten`, `lesen` : bancs et scène.
  * → { weeks, lnState, istState, projekte, lvMeldungen, soll, historie, fristen, quellen, stand }
  */
-export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null, standLeser = null, messungLeser = null } = {}) {
+export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null, standLeser = null, messungLeser = null, vorziehen = null } = {}) {   // vorziehen : perf:planspiel_schnell_1222 (host/schnell1222.js) ; absent : l'ordre d'hier
   const { sGet } = await import("../../../lib/storage.js");
   const sicher = (p) => p.catch(() => null);
   const leitung = profil == null || profil === "chefin" || profil === "master";
   if (q6An() && porten.vorwarnungMelden) porten.vorwarnungMelden(); const schnell = leitstandSchnellAn(); if (schnell) leitstandVorladen(); const vorab = schnell ? { wahr: wahrheitAn() ? wahrLesenLeitstand({ stand: standLeser, mitIst: leitung }) : null, f2b: leitung ? f2bQuellenLesen(profil, { weeks: null, lv: null, sGet }).catch(() => ({})) : null, e: leitung && q1KonzeptAn() ? sicher((async () => { const { erreichbarkeitLesen } = await import("../../notifications/erreichbarkeit.js"); return erreichbarkeitLesen(); })()) : null } : null;   // Q6 annexe 6 : sans attendre — la porte ne lève jamais (tor), la lecture n'en dépend pas
-  const [weeks, lnState, ist, lv, soll, hist, fr, koord, bef, antr, ersatz, vorausblick] = await Promise.all([
+  const vorn = typeof vorziehen === "function" ? vorziehen({ lnVersand: q1KonzeptAn() ? () => lnVersandLesen() : null, messung: messungAn() && !messungLeser ? () => import("../messung/laden.js").then((m) => m.messungPorten().lesen(messungProfil(profil) || null)) : null }) : null; const [weeks, lnState, ist, lv, soll, hist, fr, koord, bef, antr, ersatz, vorausblick] = await Promise.all([
     sicher(q6An() ? (() => { const x = spanne(heute); return wochenLesenZwischen(x.von, x.bis); })() : wochenLesen3(heute)),   // Q6 15.6 : le curseur libre (AUS : ±1 semaine)
     sicher(sGet("state:ln", null)),
     leitung ? sicher(sGet("state:ist", null)) : Promise.resolve(null),
@@ -193,19 +202,13 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
   // Soll du maillon 5. Lu seulement si le versand automatique existe (ln:mail_ms_1203) ; refusé ou absent : null.
   let lnVersand;
   if (q1KonzeptAn()) {
-    lnVersand = await sicher((async () => {
-      const { lnMailAn } = await import("../../projekte/lnVersand/lnVersandDaten.js");
-      if (!lnMailAn()) return null;
-      const { supabase } = await import("../../../supabase.js");
-      const { data, error } = await supabase.from("ln_mail_einstellungen").select("projekt_key,aktiv,plan");
-      return error || !Array.isArray(data) ? null : data.map((x) => ({ projekt_key: String(x.projekt_key), aktiv: x.aktiv === true, plan: x.plan && typeof x.plan === "object" ? x.plan : {} }));
-    })());
+    lnVersand = await sicher(vorn ? vorn.nehmen("lnVersand", lnVersandLesen) : lnVersandLesen());
     if (lnVersand === undefined) lnVersand = null;
   }
   // MESURE (13.12, clé zwilling:messung_alles_1213) : AUS → rien lu, et l'objet rendu reste celui d'hier (pas de champ).
   const mitMessung = messungAn();
   const messung = mitMessung
-    ? await (messungLeser ? messungLeser({ profil: messungProfil(profil), heute, lv }) : import("../messung/laden.js").then((m) => m.messungLesen(messungProfil(profil), { heute, lv }))).catch(() => null)
+    ? await (messungLeser ? messungLeser({ profil: messungProfil(profil), heute, lv }) : import("../messung/laden.js").then((m) => m.messungLesen(messungProfil(profil), { heute, lv, ...(vorn ? { porten: { lesen: (p) => vorn.nehmen("messung", () => m.messungPorten().lesen(p), (r) => !!r && !r.fehler && !r.nichtFreigegeben) } } : {}) }))).catch(() => null)
     : null;
   let lvMeldungen = null;
   if (lv && Array.isArray(lv.projekte)) {
