@@ -48,7 +48,7 @@ const zahl = (text, teil) => text.split(teil).length - 1;
 /** Les emplois d'un nom dans le code (AST : commentaires et chaînes ne comptent pas), hors déclarations d'import.
  *  `export { Nom }` (App.jsx ré-exporte Stammdaten ; aucun module ne l'importe d'App) reste un composant : compté à part. */
 export function emplois(code, name) {
-  const ast = parse(code, { sourceType: "module", plugins: ["jsx"], errorRecovery: true });
+  const ast = parse(code, { sourceType: "unambiguous", plugins: ["jsx"], errorRecovery: true });
   let js = 0, jsx = 0, export_ = 0;
   const SKIP = new Set(["loc", "start", "end", "extra", "leadingComments", "trailingComments", "innerComments"]);
   const lauf = (n, eltern, inImport) => {

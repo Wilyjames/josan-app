@@ -38,7 +38,7 @@ describe("① AUS = aucun plugin ; AN sans liste fraîche = aucun plugin", () =>
   it("vite.config.js branche le plugin sur PLAN.plugin, sans toucher la ligne plugins", () => {
     const cfg = fs.readFileSync(new URL("../../../vite.config.js", import.meta.url), "utf8");
     expect(cfg).toContain("import { cssKritischPlugin } from './scripts/lib/css-kritisch-1221.mjs'; import { registerProjektionPlugin }");
-    expect(cfg).toContain("PLAN.plugin = [].concat(PLAN.plugin, bootWacheInline(), cssKritischPlugin())");
+    expect(cfg).toMatch(/PLAN\.plugin = \[\]\.concat\(PLAN\.plugin, bootWacheInline\(\), cssKritischPlugin\(\)[,)]/);   // P5 (perf:app_faul_1221) se branche juste après
     expect(cfg).toMatch(/plugins: \[(?:bancOhneProd\(\), )?react\(\), cssKommentarePlugin\(\)\]\.concat\(registerProjektionPlugin\(\), PLAN\.plugin, assetGrenze\(MAX_ASSETS\), faulKarte\(\)\),/);
     expect(fs.readFileSync(new URL("../../../build-schalter.json", import.meta.url), "utf8")).not.toContain(CSS_KRITISCH_SCHALTER);
   });
