@@ -34,7 +34,7 @@ function bruecke(b) {
   return { name: b.label, zeilen: [["frei", "z-ok"]], kurz: "", art: "" };
 }
 
-const ERSETZT = ["Ist", "Ziel", "Fehlt hier"];
+const ERSETZT = ["Ist", "Ziel", "Fehlt hier", "Offen", "Stunden"];
 /** Les lignes de la fiche : Ziel avec son origine, Gemessen avec sa source et son heure, Abstand ; puis ce qui se perd et pourquoi. */
 function ficheVon(x, zeilen) {
   const m = x.messung || {}, ist = zahl(m.ist), soll = zahl(m.soll), ab = zahl(m.abstandStunden) ?? zahl(m.abstand), zeit = uhr(m.istZeit);

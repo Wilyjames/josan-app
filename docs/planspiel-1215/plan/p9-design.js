@@ -47,6 +47,15 @@
   } else window.addEventListener("resize", messen);
   pl.addEventListener("transitionend", (e) => { if (e.target && e.target.matches && e.target.matches(DECKEN.join(","))) decken(); });
   // PLAN 1222 (p3-karte.js, clé AN seulement) : le journal et la semaine grandissent après leur lecture — suivis eux aussi
-  PL.designPlan = () => { if (ro) pl.querySelectorAll(".pl-seit-platz,.pl-zeit").forEach((n) => ro.observe(n)); messen(); };
+  // Le journal peut arriver bien après la ville : l'en-tête, puis sa place, sont observés dès qu'ils existent.
+  PL.designPlan = () => {
+    const gesehen = new WeakSet(), k = pl.querySelector(".pl-kopf"), mo = typeof MutationObserver === "function" ? new MutationObserver(() => folgen()) : null;
+    const folgen = () => {
+      if (ro) pl.querySelectorAll(".pl-seit-platz,.pl-seit-platz>*,.pl-zeit").forEach((n) => ro.observe(n));
+      [k, ...pl.querySelectorAll(".pl-seit-platz")].forEach((n) => { if (mo && n && !gesehen.has(n)) { gesehen.add(n); mo.observe(n, { childList: true }); } });
+      messen();
+    };
+    folgen();
+  };
   PL.designMessen = messen; PL.designDecken = decken;
 })();
