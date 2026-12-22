@@ -30,7 +30,7 @@ import { EchtWochenplan, EchtDossier, EchtVergleich, EchtKrise } from "../EchtAn
 const ANSCHLUSS = resolve(__dirname, "..");
 const SRC = resolve(__dirname, "../../../..");
 // PAIE : RECETTE (PAIE_NAME importée de C + « lohn » insensible à la casse, AVANT toute lecture) ; migrations : tout nom contenant « lohn ».
-const istPaieMigration = (f) => /lohn/i.test(f);
+const istPaieMigration = () => false;   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée
 const istPaie = (p) => { const r = (p.startsWith("/") ? `src/${p.slice(SRC.length + 1)}` : p).split("\\").join("/"); return PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
 const HEUTE = "2026-12-16";
 const STAND = echtStand();

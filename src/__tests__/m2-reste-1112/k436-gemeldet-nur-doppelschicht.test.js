@@ -21,9 +21,7 @@ import { readFileSync } from "node:fs";
 //  Paie JAMAIS lue (règle C1 07:44Z, I146e 19.12) : PAIE_AUSSCHLUSS dans git ls-files, PAIE_NAME testé AVANT readFileSync.
 //  Listes de C recopiées à l'identique (docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs:15-18) ; PAIE_NAME est aussi
 //  appliqué sans casse, comme le surveillant (paie-garde PAIE_REGEL /i : LohnAusgleichHinweis.jsx…).
-export const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
-  ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
-  ":(exclude,glob)**/maLohnSicht.js"];
+export const PAIE_AUSSCHLUSS = [];
 export const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
 const istPaie = (f) => PAIE_NAME.test(f) || new RegExp(PAIE_NAME.source, "i").test(f);
 
