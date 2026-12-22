@@ -22,7 +22,8 @@ export const NACHTRAG_MS = 10 * 60000;   // un fait plus vieux que cela à son a
 const haus = (p) => (p && p.schritt.profile.find((x) => x !== "lohn")) || null;
 const quelle = (p) => (p.kettenCode ? "ketten" : "dossiers");
 
-export const speicherNeu = () => ({ da: new Map(), weg: new Map(), gelesen: new Set(), journal: null, nr: 0 });
+export const speicherNeu = () => ({ da: new Map(), weg: new Map(), gelesen: new Set(), journal: null, nr: 0, letzt: new Map() });
+export const NACHLESEN_MS = 90000;   // Vorgang et tâche sont deux lectures : l'une peut arriver une lecture après l'autre
 
 /** Les Vorgänge lus maintenant contre ceux qu'on connaissait. Change `sp`. `lesung` = { dossiers, ketten } : quelle source est lue. */
 export function ausVorgaengen(sp, punkte, { jetzt, lesung = { dossiers: true, ketten: true } }) {
@@ -37,9 +38,13 @@ export function ausVorgaengen(sp, punkte, { jetzt, lesung = { dossiers: true, ke
       for (const e of ereignisse(alt, neu)) {
         const p = je.get(e.id) || null, v = vor.get(e.id) || null, w = sp.weg.get(e.id);
         if (e.art === "neu" && w && w.schritt.nr === p.schritt.nr) continue;   // disparu d'une lecture puis revenu tel quel : ce n'est pas un départ
+        if (e.art === "frei" || (e.art === "haengt" && !p.alarm)) {   // la suite de la même lecture : le fait déjà montré est complété, pas un deuxième
+          const l = sp.letzt.get(e.id); if (l && l.nr === p.schritt.nr && jetzt - l.fakt.gesehen < NACHLESEN_MS) { Object.assign(l.fakt, { zustand: p.zustand, grund: grund(l.fakt.form, p, v, l.grund), text: l.fakt.form === "weiter" ? `${p.name}: weiter an ${p.traeger.name}` : l.fakt.form === "start" ? `${p.name}: gestartet, jetzt bei ${p.traeger.name}` : l.fakt.text }); sp.ergaenzt = true; continue; }
+        }
         const form = { neu: "start", weiter: "weiter", frei: "frei", fertig: "ende" }[e.art] || (p.motive[0].key === "wartet_fakt" || p.motive[0].key === "verspaetet" ? "uhr" : "schranke");
-        aus.push(fakt(sp, { form, vorgang: e.id, name: e.name, von: v ? haus(v) : null, nach: p ? haus(p) : null, zustand: p ? p.zustand : "gruen", kritisch: !!(p || v).alarm, zeit: null, jetzt,
-          text: e.text, grund: grund(form, p, v), bereich: "ablauf" }));
+        const neuF = fakt(sp, { form, vorgang: e.id, name: e.name, von: v ? haus(v) : null, nach: p ? haus(p) : null, zustand: p ? p.zustand : "gruen", kritisch: !!(p || v).alarm, zeit: null, jetzt,
+          text: e.text, grund: grund(form, p, v), bereich: "ablauf" });
+        aus.push(neuF); if (p && (form === "start" || form === "weiter")) sp.letzt.set(e.id, { fakt: neuF, nr: p.schritt.nr, grund: neuF.grund }); else sp.letzt.delete(e.id);
       }
       for (const p of neu) {
         const v = vor.get(p.id); if (!v || v.schritt.nr !== p.schritt.nr || !v.frist.tag || !p.frist.tag || v.frist.tag === p.frist.tag) continue;
@@ -52,11 +57,12 @@ export function ausVorgaengen(sp, punkte, { jetzt, lesung = { dossiers: true, ke
   }
   return aus;
 }
-function grund(form, p, v) {
+function grund(form, p, v, ruhig = null) {
   if (form === "ende") return `Letzter Schritt: ${v.schritt.titel}. Fertig, wenn: ${v.schritt.ende.text}.`;
   if (p && p.motive.length) return p.motive.map((m) => m.text).join(" ");
+  if (form === "weiter" && ruhig && v.schritt.nr === p.schritt.nr) return `Der Schritt davor ist fertig. Jetzt: ${p.schritt.titel}.`;
   if (form === "weiter" && v) return `Schritt ${v.schritt.nr} ist fertig: ${v.schritt.titel}.`;
-  if (form === "start") return `Erster offener Schritt: ${p.schritt.titel}.`;
+  if (form === "start") return `Offen ist Schritt ${p.schritt.position}: ${p.schritt.titel}.`;
   return "Nichts hält den Schritt mehr auf.";
 }
 

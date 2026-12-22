@@ -30,6 +30,13 @@ describe("LEBEN · ce qui est nouveau", () => {
     expect(lesen(g, A)).toEqual([]);
     const h = gedaechtnisNeu(); h.lesen({ punkte: nurKetten, lesung: { dossiers: false, ketten: true }, jetzt: T }); expect(lesen(h, A)).toEqual([]);   // lue pour la première fois : on ouvre
   });
+  it("Vorgang et tâche lus l'un après l'autre : un seul fait, complété par la lecture suivante", () => {
+    const g = gedaechtnisNeu(), halb = DOS.find((p) => p.zustand !== "gruen" && !p.alarm), fertig = { ...halb, zustand: "gruen", motive: [] }; lesen(g, ohne(halb.id));
+    expect(lesen(g, A)).toHaveLength(1); const vorher = g.lage().letzte.grund;
+    const gut = A.map((p) => (p.id === halb.id ? fertig : p));
+    expect(lesen(g, gut, { jetzt: T + 5000 })).toEqual([]); expect(g.lage().liste).toHaveLength(1); expect(g.lage().letzte).toMatchObject({ form: "start", zustand: "gruen" }); expect(g.lage().letzte.grund).not.toBe(vorher);
+    expect(lesen(g, A, { jetzt: T + 200000 }).map((f) => f.vorgang)).toEqual([halb.id]);   // plus tard : un vrai arrêt
+  });
   it("fermé puis revenu tel quel : la fin passe, le retour n'est pas un départ", () => {
     const g = gedaechtnisNeu(); lesen(g, A);
     const e = lesen(g, ohne(eins.id)); expect(e.map((f) => f.form)).toEqual(["ende"]); expect(e[0].grund).toMatch(/Fertig, wenn/);

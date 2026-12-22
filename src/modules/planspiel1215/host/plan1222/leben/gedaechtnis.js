@@ -7,6 +7,8 @@
 import { ausJournal, ausVorgaengen, buendeln, speicherNeu, uhrText } from "./fakten.js";
 
 export const MAX_LISTE = 200, ANSAGE_MS = 60000;   // si longtemps, le rattrapage reste annoncé
+/** Un fait complété par la lecture suivante : le paquet montre l'état complet (le total et l'identité ne changent pas). */
+const auffrischen = (b) => { const { zustand, grund, text } = b.teile[b.teile.length - 1]; return b.anzahl === 1 ? { ...b, zustand, grund, text } : { ...b, zustand, grund }; };
 export function gedaechtnisNeu() {
   const sp = speicherNeu(), S = { liste: [], letzte: null, wartend: 0, nachgeholt: null, gelesenAm: null, unterbrochen: null, folge: null, punkte: null };
   let nachholen = false, nachholenSeit = null;
@@ -17,12 +19,13 @@ export function gedaechtnisNeu() {
     lesen({ punkte = null, lesung, betrieb = null, jetzt, ruhe = true, frisch = true }) {
       const f = [...ausVorgaengen(sp, punkte, { jetzt, lesung }), ...ausJournal(sp, betrieb, { jetzt })];
       if (punkte) S.punkte = punkte;
+      if (sp.ergaenzt) { sp.ergaenzt = false; S.liste = S.liste.map(auffrischen); if (S.letzte) S.letzte = auffrischen(S.letzte); }
       if (frisch) S.gelesenAm = jetzt;
       const rueck = nachholen && frisch && !S.unterbrochen;
       if (!f.length) { if (rueck) { nachholen = false; nachholenSeit = null; } return []; }
       const b = buendeln(f);
       S.liste = [...b.slice().reverse(), ...S.liste].slice(0, MAX_LISTE);
-      S.letzte = b.find((x) => x.kritisch) || b[b.length - 1];
+      S.letzte = b.find((x) => x.kritisch) || (b.some((x) => x.anzahl > 1) ? b[0] : b[b.length - 1]);   // regroupé : le plus important d'abord
       if (S.unterbrochen || rueck) { ansagen(f.length, nachholenSeit, jetzt); if (rueck) { nachholen = false; nachholenSeit = null; } return []; }
       S.nachgeholt = null;
       if (!ruhe) { S.wartend += f.length; return []; }
@@ -37,8 +40,6 @@ export function gedaechtnisNeu() {
     },
     /** Retour à « Jetzt » : ce qui est arrivé entre-temps est annoncé, la liste le détaille. → le nombre. */
     zurueck(jetzt = 0) { const n = S.wartend; S.wartend = 0; if (n) ansagen(n, null, jetzt); return n; },
-    /** La carte n'a pas lu pendant un moment (autre semaine) : la prochaine lecture est un rattrapage. */
-    pause() { nachholen = true; nachholenSeit = nachholenSeit || S.gelesenAm; },
     /** L'annonce du rattrapage s'efface après ANSAGE_MS ; la liste garde tout. */
     altern(jetzt) { if (S.nachgeholt && jetzt - S.nachgeholt.am > ANSAGE_MS) S.nachgeholt = null; },
     folgen(id) { S.folge = id || null; },

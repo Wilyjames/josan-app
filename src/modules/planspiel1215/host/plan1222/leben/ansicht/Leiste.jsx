@@ -6,7 +6,9 @@ import { uhrText } from "../fakten.js";
 
 const viele = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
 
-function Fakt({ f }) { return <><b>{f.text}</b>{f.nachText ? ` → ${f.nachText}` : ""}, {f.wann}</>; }
+/** Le destinataire, seulement quand la phrase ne le dit pas déjà. */
+const an = (f) => (f.nachText && !f.vorgang ? ` → ${f.nachText}` : "");
+function Fakt({ f }) { return <><b>{f.text}</b>{an(f)}, {f.wann}</>; }
 
 /** Ce que la ligne dit en « Jetzt », du plus grave au plus calme. */
 function JetztText({ S, folge }) {
@@ -23,7 +25,7 @@ export function Leiste({ lage, S, folge, alarme, handeln }) {
   const ziel = folge && folge.punkt ? folge.punkt.id : S.letzte && S.letzte.vorgang;
   const zeit = lage.ruhe ? (aus ? (aus.stand ? `Stand ${uhrText(aus.stand)} Uhr` : "Stand nicht gelesen") : S.gelesenAm ? `${uhrText(S.gelesenAm)} Uhr` : "wird gelesen") : lage.uhr || lage.titel || "";
   return (
-    <div className="pl-modus" data-modus={lage.id} data-aus={aus ? "" : undefined} data-offen={mehr ? "" : undefined} onKeyDown={(e) => { if (e.key === "Escape" && auf) { e.stopPropagation(); setzen(null); } }}>
+    <div className="pl-modus" data-modus={lage.id} data-quelle={lage.quelle || undefined} data-aus={aus ? "" : undefined} data-offen={mehr ? "" : undefined} onKeyDown={(e) => { if (e.key === "Escape" && auf) { e.stopPropagation(); setzen(null); } }}>
       <div className="plm-zeile" role="group" aria-label="Was die Stadt gerade zeigt">
         <span className="plm-modus"><i aria-hidden="true">{aus ? "▲" : lage.zeichen}</i>{aus ? "Unterbrochen" : lage.name}<span>{zeit}</span></span>
         <p className="plm-text" role="status" aria-live="polite">{aus ? "Neue Änderungen fehlen, bis die Verbindung wieder da ist" : lage.ruhe ? <JetztText S={S} folge={folge} />
@@ -37,7 +39,7 @@ export function Leiste({ lage, S, folge, alarme, handeln }) {
             {folge ? <button type="button" aria-pressed="true" onClick={() => handeln.folgen(null)}>Nicht mehr folgen</button>
               : <button type="button" aria-expanded={ziel ? undefined : auf === "folgen"} onClick={() => (ziel ? handeln.folgen(ziel) : um("folgen"))}>Diesem Vorgang folgen</button>}
           </span></>
-          : lage.kannBeenden ? <button type="button" onClick={handeln.zurueck}>Zurück zu Jetzt</button> : null}
+          : lage.kannBeenden && lage.quelle !== "woche" ? <button type="button" onClick={handeln.zurueck}>Zurück zu Jetzt</button> : null}
       </div>
       {auf && lage.ruhe ? <div className="plm-blatt">{auf === "letzte" ? <Letzte S={S} handeln={handeln} /> : auf === "warum" ? <Warum S={S} folge={folge} handeln={handeln} /> : <Folgen S={S} folgen={(id) => { handeln.folgen(id); setzen(null); }} />}</div> : null}
     </div>
@@ -48,7 +50,7 @@ function Letzte({ S, handeln }) {
   if (!S.liste.length) return <><h3>Letzte Änderung</h3><p>Seit die Stadt offen ist, hat sich nichts geändert.{S.gelesenAm ? ` Zuletzt gelesen um ${uhrText(S.gelesenAm)} Uhr.` : ""}</p></>;
   const n = S.liste.reduce((a, f) => a + f.anzahl, 0);
   return <><h3>{viele(n, "Änderung", "Änderungen")}, seit die Stadt offen ist</h3>
-    <ul>{S.liste.map((f) => <li key={f.id}><button type="button" onClick={() => handeln.nochmal(f)}><span>{f.text}{f.nachText ? ` → ${f.nachText}` : ""}</span><small>{f.wann}</small></button>
+    <ul>{S.liste.map((f) => <li key={f.id}><button type="button" onClick={() => handeln.nochmal(f)}><span>{f.text}{an(f)}</span><small>{f.wann}</small></button>
       {f.anzahl > 1 ? <details><summary>Einzeln ansehen</summary><ul>{f.teile.map((t) => <li key={t.id}><button type="button" onClick={() => handeln.nochmal({ ...t, anzahl: 1, teile: [t] })}><span>{t.text}</span><small>{t.wann}</small></button></li>)}</ul></details> : null}</li>)}</ul>
     <p>Ein Klick zeigt die Änderung noch einmal auf der Karte, mit hohlem Zeichen.</p></>;
 }

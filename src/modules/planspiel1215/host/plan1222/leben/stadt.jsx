@@ -24,7 +24,6 @@ const beschriften = (l) => { for (const f of l) { f.nachText = f.form === "ende"
 function lesen() {
   const app = APP, k = kontextJetzt(); if (!app || !k) return;
   modusZeit(app.zeit || null, () => { try { app.zeitSetzen(app.zeit.start); } catch (e) { console.error(e); } });
-  if (app.zeit && app.zeit.jetzt === false) { G.pause(); return; }   // une autre semaine : rien de ce qu'on y lit n'est un fait nouveau
   let betrieb; try { betrieb = (app.fluss && app.fluss.betrieb) || null; } catch { betrieb = null; }
   const m = app._q ? ablaeufeAus(k) : null, punkte = m ? m.punkte : null, frisch = !!app._q && app._q !== Q;
   if (!frisch && punkte === PUNKTE && betrieb === B) return;

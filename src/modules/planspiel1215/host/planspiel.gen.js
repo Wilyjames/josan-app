@@ -17503,12 +17503,15 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     const orteVon = (id, bz) => [...new Set([K.ortVon(id), ...bz.flatMap((b) => [b.von, b.nach])].filter(Boolean))];
 
     // ---------- ce que la ville montre pour une fiche ouverte, ou pour une des cinq questions ----------
+    // PLAN 1222 · LEBEN (audit §3 bis, A8) : la caméra ne va à une fiche qu'à son ouverture, jamais à une relecture. AUS : à chaque fois, comme hier.
+    let GEZEIGT = null; const hinzeigen = (was, orte, o) => { const schon = GEZEIGT === was; GEZEIGT = was; if (schon && PL.planLeben && PL.planLeben()) return; K.zeigen(orte, o); };
     function fragenKarte() {
       if (S.aktiv() || offenKarte()) return;
       K.waehlen(null); K.bezuege(null); K.fokus(null); K.zustand({});
       if (FRAGE === "platz") { const id = `prof.${ICH}`, bz = bezuegeVon(id), orte = orteVon(id, bz), a = S.anstehend(ICH), n = a.dran.length + a.karten.length + B.offenBei(ICH).length, eng = a.dran.some((d) => d.zustand === "eng");
-        K.waehlen(id); K.bezuege(bz); K.fokus(orte); if (n) K.zustand({ [id]: [n === 1 ? "1 wartet auf dich" : `${n} warten auf dich`, eng ? "rot" : "gold"] }); K.zeigen(orte, { nurWennNoetig: true, kMax: 1.1, rand: 120 }); }
-      else if (FRAGE === "laeuft") { const je = {}; S.dossiers().forEach((d) => { const o = K.ortVon(d.ort); if (!o) return; const x = (je[o] = je[o] || { n: 0, eng: 0 }); x.n += 1; if (d.zustand === "eng") x.eng += 1; });
+        K.waehlen(id); K.bezuege(bz); K.fokus(orte); if (n) K.zustand({ [id]: [n === 1 ? "1 wartet auf dich" : `${n} warten auf dich`, eng ? "rot" : "gold"] }); hinzeigen("frage.platz", orte, { nurWennNoetig: true, kMax: 1.1, rand: 120 }); return; }
+      GEZEIGT = null;
+      if (FRAGE === "laeuft") { const je = {}; S.dossiers().forEach((d) => { const o = K.ortVon(d.ort); if (!o) return; const x = (je[o] = je[o] || { n: 0, eng: 0 }); x.n += 1; if (d.zustand === "eng") x.eng += 1; });
         K.zustand(Object.fromEntries(Object.entries(je).map(([o, x]) => [o, [`${x.n} ${x.n === 1 ? "Dossier" : "Dossiers"}${x.eng ? ` · ${x.eng} blockiert` : ""}`, x.eng ? "rot" : "ok"]]))); }
       else if (FRAGE === "stellen") { const k = M.ketteJetzt(), Z = { "zw.tuerme": ["Gesamt-Ziel einstellen", "probe"], "org.haende": [`Stufe ${M.selbstGlobal()} von 5 einstellen`, "probe"], g6: ["Lohn · außen", "kommt"] };
         k.glieder.forEach((g) => { if (g.nr > 1 && g.nr !== 6 && g.zielAnteil != null) Z[`g${g.nr}`] = [`Ziel ${pz(g.zielAnteil)} einstellen`, "probe"]; }); K.zustand(Z); }
@@ -17522,7 +17525,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
       if (/^bau\./.test(id)) { K.zustand({}); K.waehlen(id); K.bezuege([]); K.fokus(null); return; }   // BAUSTELLEN 1218 : une maison du quartier (clé AUS : aucun id « bau. »)
       const bz = bezuegeVon(id), orte = orteVon(id, bz);
       K.zustand({}); K.waehlen(id); K.bezuege(bz); K.fokus(orte);
-      if (PL.ORT.has(id)) K.zeigen(orte, { nurWennNoetig: true, kMax: 1.15, rand: 120 });
+      if (PL.ORT.has(id)) hinzeigen(id, orte, { nurWennNoetig: true, kMax: 1.15, rand: 120 });
     }
     const markenSetzen = () => { const je = new Map(); M.katalog().filter((s) => M.hat(s) && s.art !== "geste").forEach((s) => s.orte.forEach((o) => { if (o !== "prof.lohn") je.set(o, [...(je.get(o) || []), s]); }));
       Object.keys(K.ORT).forEach((o) => { const l = je.get(o); K.marke(o, !l ? null : l.length === 1 ? `${PL.kurz(PL.klar(l[0].n), 20)}: ${M.text(l[0], l[0].s)} → ${M.text(l[0], M.wert(l[0], l[0].k))}` : `${l.length} Einstellungen von dir geändert`); }); };
@@ -18124,7 +18127,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     const h = buehne.getBoundingClientRect(), liste = [];
     const dazu = (el) => { if (!el || el.hidden) return; const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return; liste.push({ l: r.left - h.left - 4, r: r.right - h.left + 4, o: r.top - h.top - 4, u: r.bottom - h.top + 4 }); };
     DECKEN.forEach((s) => dazu(pl.querySelector(s)));
-    if (pl.hasAttribute("data-plan1222")) [".pl-seit-platz>*", ".pl-zeit", ".pl-fluss-leg:not(.fx1221)"].forEach((s) => pl.querySelectorAll(s).forEach(dazu));   // PLAN 1222 : tous les panneaux posés sur la ville
+    if (pl.hasAttribute("data-plan1222")) [".pl-seit-platz>*", ".pl-zeit", ".pl-modus>.plm-zeile", ".pl-fluss-leg:not(.fx1221)"].forEach((s) => pl.querySelectorAll(s).forEach(dazu));   // PLAN 1222 : tous les panneaux posés sur la ville
     if (!pl.classList.contains("pl-voll")) dazu(reiterVon());   // en plein écran, les onglets de la porte restent derrière
     K.decken(liste);
   }
@@ -18151,8 +18154,8 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
   PL.designPlan = () => {
     const gesehen = new WeakSet(), k = pl.querySelector(".pl-kopf"), mo = typeof MutationObserver === "function" ? new MutationObserver(() => folgen()) : null;
     const folgen = () => {
-      if (ro) pl.querySelectorAll(".pl-seit-platz,.pl-seit-platz>*,.pl-zeit").forEach((n) => ro.observe(n));
-      [k, ...pl.querySelectorAll(".pl-seit-platz")].forEach((n) => { if (mo && n && !gesehen.has(n)) { gesehen.add(n); mo.observe(n, { childList: true }); } });
+      if (ro) pl.querySelectorAll(".pl-seit-platz,.pl-seit-platz>*,.pl-zeit,.pl-modus").forEach((n) => ro.observe(n));
+      [k, ...pl.querySelectorAll(".pl-seit-platz,.pl-modus-platz")].forEach((n) => { if (mo && n && !gesehen.has(n)) { gesehen.add(n); mo.observe(n, { childList: true }); } });
       messen();
     };
     folgen();
