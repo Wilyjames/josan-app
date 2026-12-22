@@ -1,0 +1,55 @@
+import { describe, it, expect } from "vitest";
+import { MODULE_LN_GELD, projektierungAlle, betragWeg, auZahl, letzterArbeitstag, abschlussMonat } from "../module.js";
+import { leserFuer } from "../quellen.js";
+import { demoData } from "../../../../../../lib/demoData.js";
+
+const heute = "2026-12-22", d0 = demoData();
+const WELT = {
+  wochen: d0.weeks, stamm: d0.stammdaten, lnState: {}, dokumente: [], projekte: { projekte: [{ id: "p1", titel: "Projekt Muster", kunde: "Kunde Eins", zeitraum: { von: "2026-01-01", bis: "2026-12-31" } }], nachtraege: [], kataloge: {} },
+  koordination: { todos: [], entscheidungen: [] }, abweichungen: [], ketten: [], projektierung: { dossiers: [], haus: {}, anzahl: 0 }, bestaetigung: { conf: {}, conf2: {} }, ist: {}, istMagazine: { anwesen: {}, ist: {}, durchfuehrung: {} }, abschluss: {},
+  kraftstoff: { anfragen: [], transaktionen: [], fahrzeuge: [], regeln: {}, matrix: {}, unterkuenfte: [] }, statistik: { alleKosten: [], zuordnungen: {}, einstellungen: null, echterKraftstoff: new Set() },
+  geld: { fin: null, rechnreg: { rows: [] }, fuelwk: {}, erloes: {}, lohnAgregate: {} }, bilanz: [], anschlaege: { anschlaege: { items: [] }, lesungen: {} },
+};
+const app = () => ({ _q: { dossiers: { ketten: [] }, leitstand: {} } });
+const los = async (m, welt, a = app()) => { const d = await m.lesen({ app: a, basis: async (n) => { if (!(n in WELT)) throw new Error("Quelle unbekannt: " + n); return welt[n] ?? null; }, profil: "chefin", heute }); return d && m.befund(d); };
+
+describe("die Module LN & Geld", () => {
+  it("Ids eindeutig, jede hat Haus, Ansicht und Satz", () => {
+    expect(new Set(MODULE_LN_GELD.map((m) => m.id)).size).toBe(MODULE_LN_GELD.length);
+    for (const m of MODULE_LN_GELD) { expect(m.haus).toMatch(/^prof\./); expect(m.tut).toMatch(/\.$/); expect(m.ansicht).toBeTruthy(); }
+  });
+  it.each(MODULE_LN_GELD.map((m) => [m.id, m]))("%s: liest und urteilt auf einer leeren erfundenen Welt", async (_, m) => {
+    const b = await los(m, WELT); expect(b, m.id).toBeTruthy(); expect(typeof b.titel).toBe("string"); expect(Array.isArray(b.zeilen) || b.ruhig).toBe(true);
+  });
+  it.each(MODULE_LN_GELD.filter((m) => m.id !== "ablaeufe").map((m) => [m.id, m]))("%s: nichts gelesen → null, nie 0", async (_, m) => { expect(await los(m, {})).toBe(null); });
+  it("Abläufe nicht gelesen → null", async () => { expect(await los(MODULE_LN_GELD.find((m) => m.id === "ablaeufe"), WELT, { _q: {} })).toBe(null); });
+  it("Lohn nennt weder Betrag noch Person", async () => {
+    for (const id of ["lohn", "abschluss"]) { const s = JSON.stringify(await los(MODULE_LN_GELD.find((m) => m.id === id), WELT)); expect(s).not.toMatch(/€|Brutto|Netto/); for (const p of d0.stammdaten.mitarbeiter) expect(s).not.toContain(p.name); }
+  });
+  it("Kraftstoff: ohne Profil Kraftstoff kein Betrag", () => {
+    const b = betragWeg({ titel: "x", zeilen: [{ grund: "30,00 € beantragt, 20,00 € aus dem geplanten Weg", ton: "rot", warum: ["Preis 1 €", "Regel"] }] });
+    expect(JSON.stringify(b)).not.toContain("€"); expect(b.zeilen[0].warum).toEqual(["Regel"]);
+  });
+  it("AU nur als Zahl des Servers, sonst nicht gelesen", () => {
+    expect(auZahl(app())).toBe(null);
+    expect(auZahl({ _q: { leitstand: { messung: { quellen: { au_3t: { faelle: [{ id: "a" }] } } } } } })).toBe(1);
+  });
+  it("Projektierung: Sicherungsplan ohne Schicht", () => {
+    const b = projektierungAlle({ anzahl: 1, dossiers: [{ id: "1", titel: "Musterstadt", bis: "2026-12-31", schichten: [], bedarf: { personal: { rollen: [{ rolle: "sicherungsposten", anzahl: 2 }] } } }] });
+    expect(b.titel).toBe("1 Sicherungsplan hat noch keine Schicht im Wochenplan"); expect(b.zeilen[0].tag).toBe("2×");
+  });
+  it("Abschlussmonat und letzter Arbeitstag", () => {
+    expect(abschlussMonat({}, "2027-01-04")).toBe("2026-12"); expect(abschlussMonat({ "2026-11": "geschlossen" }, heute)).toBe("2026-12");
+    const t = letzterArbeitstag(d0.weeks, "2999-01-01"); expect(t.datum).toMatch(/^\d{4}-\d\d-\d\d$/); expect(t.week).toBeTruthy();
+  });
+});
+
+describe("die Lesungen", () => {
+  it("einmal je Minute, neu wenn die Stadt neu gelesen hat, Fehler → null", async () => {
+    let n = 0, t = 0; const a = { _q: {} }, leser = { x: async () => ++n, kaputt: async () => { throw new Error("weg"); } };
+    const lies = leserFuer(a, { leser, jetzt: () => t });
+    expect(await lies("x")).toBe(1); expect(await lies("x")).toBe(1);
+    t = 61000; expect(await lies("x")).toBe(2);
+    a._q = {}; expect(await lies("x")).toBe(3); expect(await lies("kaputt")).toBe(null);
+  });
+});
