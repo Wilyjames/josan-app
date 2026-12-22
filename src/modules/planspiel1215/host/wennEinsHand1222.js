@@ -13,7 +13,7 @@ import { ART, WERTE } from "./plan1222/hand/_vertrag.js";
 import { zelleFinden } from "./plan1222/simkern/optionen.js";
 import { wocheEntpacken } from "../../v2/ziel/lesen/wocheEntpacken.js";
 import { zellePerson } from "../../v2/personal/lesen/wocheLesen.js";
-import { normFunktion } from "../../../lib/funktionen.js";
+import { funktionsCode } from "../../../lib/funktionen.js";
 import { funktionText } from "../../v2/ansicht/szenarienEcht/modell.js";
 import { berlinTeile, plusTage } from "../../v2/kern/zeit.js";
 import { dauerVon, nameVon, uhrText, tagText, FIKTIV } from "./wennEinsModell1222.js";
@@ -43,7 +43,7 @@ export function leereZelle(stand, eid, rolle, vergeben = new Set()) {
   const [weekTag, bi, d] = String(eid).split("|"), block = Number(bi), tag = Number(d), roh = liste(stand && stand.weeks).find((w) => w && w.tag === weekTag);
   const bl = roh ? liste(wocheEntpacken(roh).blocks)[block] : null; if (!bl) return null;
   const pers = liste(bl.pers), frei = pers.map((p, pi) => ({ pi, z: (p && p.perDay && p.perDay[tag]) || {} })).filter(({ pi, z }) => !zellePerson(z).name && !vergeben.has(`${eid}|${pi}`));
-  const pi = (frei.find(({ z }) => normFunktion(z.funktion) === rolle) || {}).pi;
+  const pi = (frei.find(({ z }) => funktionsCode(z.funktion) === String(rolle)) || {}).pi;
   if (pi === undefined) return null;
   vergeben.add(`${eid}|${pi}`);
   return { weekTag, block, tag, pi };
