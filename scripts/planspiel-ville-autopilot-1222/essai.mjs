@@ -10,6 +10,7 @@ try {
   { const s = await bank.sitzung({ drole: "chefin", breite: 1440 }); const wie = await hinein(s, "ap.netz"); await s.ruhig(8000); soll("clé AUS : le lieu s'ouvre, rien de K7", !!(await s.page.$(".pli")) && !(await s.page.$(".va")), wie); await s.zu(); }
   await bank.kartePosen([KEY], []);
   for (const breite of [1440, 390]) {
+    await q("update public.zwilling_regler_verlauf set am = am - interval '40 days' where art = 'autonomie' and am > now() - interval '28 days'");   // chaque largeur repart à neuf : une action qu'on vient de régler n'est plus proposée sans mesure nouvelle
     const s = await bank.sitzung({ drole: "chefin", breite, skala: breite === 390 ? 2 : 1 }), p = s.page, wie = await hinein(s, "ap.netz");
     const da = await p.waitForSelector(".va .gb-raum", { timeout: 20000 }).then(() => true, () => false); soll(`${breite} : le bâtiment de l'autopilote est là`, da, wie); if (!da) { if (AUS) await s.bild(`${AUS}/rot-${breite}.png`); await s.zu(); continue; }
     await s.ruhig(8000); await p.waitForTimeout(500);
