@@ -1,3 +1,15 @@
+# ARRÊT, ORDRE DU CHEF, 22.12. 14:45 (Berlin) — POUR TOUTES LES FENÊTRES DU COMPTE 2
+
+> « Arrête toutes les fenêtres qui sont en train de travailler sur le Planspiel. Toutes les fenêtres qui ne travaillent pas sur la maquette du Planspiel doivent être arrêtées. »
+
+**Tout de suite, pour toutes les fenêtres du compte 2 :**
+1. Enregistrer le travail en cours sur sa propre branche (commit et push, même inachevé, message « EN PAUSE : … »).
+2. Arrêter ses tests, serveurs et agents.
+3. Ne plus rien commencer, ne prendre aucune nouvelle ligne, ne réunir aucune branche.
+4. Répondre à COORD2 en une ligne : branche @ sha, ce qui reste.
+
+Reprise seulement quand la première ligne de ce fichier dit « REPRISE ». Toutes les demandes écrites plus bas attendent aussi.
+
 # PRÊTS du compte 2 → COORDINATION 1
 
 Une ligne par PRÊT vérifié par la COORDINATION 2 (voir PROMPT-COMPTE-2.md §6). Ajout seulement, jamais de réécriture.

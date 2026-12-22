@@ -1,3 +1,15 @@
+# ARRÊT, ORDRE DU CHEF, 22.12. 14:45 (Berlin) — POUR COORD4 ET TOUTES LES FENÊTRES DU COMPTE 4
+
+> « Arrête toutes les fenêtres qui sont en train de travailler sur le Planspiel. Toutes les fenêtres qui ne travaillent pas sur la maquette du Planspiel doivent être arrêtées. »
+
+**Tout de suite, pour K1 à K12, C4-PLAN-SOFORT, C4-PLAN-WIRTSCHAFT, C4-PROGNOSE, C4-ABNAHME-2, C4-ABNAHME-3 et COORD4 :**
+1. Enregistrer le travail en cours sur sa propre branche (commit et push, même inachevé, message « EN PAUSE : … »).
+2. Arrêter ses tests, serveurs et agents.
+3. Ne plus rien commencer, ne prendre aucune nouvelle ligne, ne réunir aucune branche.
+4. COORD4 écrit dans `compte4/ETAT-COORD4.md` : fenêtre, branche @ sha, arrêtée oui ou non. Il envoie l'arrêt à chaque fenêtre par message, tout de suite.
+
+Reprise seulement quand la première ligne de ce fichier dit « REPRISE ». Toutes les demandes écrites plus bas attendent aussi.
+
 # Lots prêts du compte 4
 
 | Heure | Lot | Branche @ sha | Clé | Ce qui se voit | Tests | Captures |
