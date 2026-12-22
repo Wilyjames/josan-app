@@ -9,7 +9,9 @@
 // ============================================================
 import { txt, liste, datumDe, mehr, objekt } from "./_hilfeW2.js";
 
-const lesbar = (v) => { const s = txt(v).replace(/\d{4}-\d{2}-\d{2}(T\S*)?/g, (d) => datumDe(d) || ""); return !s || s === "nicht gelesen" ? null : s; };
+/** Les codes que le lecteur d'hier laisse passer, en mots (fuhrpark/logic.js). */
+const WORT = Object.freeze({ verfuegbar: "verfügbar", werkstatt: "in der Werkstatt", stillgelegt: "stillgelegt" });
+const lesbar = (v) => { const s = (WORT[txt(v)] || txt(v)).replace(/\d{4}-\d{2}-\d{2}(T\S*)?/g, (d) => datumDe(d) || ""); return !s || s === "nicht gelesen" ? null : s; };
 
 /**
  * @param {object[]} objekte   les objets du modèle, déjà ordonnés
@@ -38,7 +40,7 @@ export function mitBestand(objekte, alt, { raeume, gleich = () => null }) {
     const je = new Map(); for (const t of teile) { const k = t.grund || "ohne Angabe"; je.set(k, (je.get(k) || 0) + 1); }
     const grund = `${[...je].map(([k, n]) => `${n} × ${k}`).join(", ")}.`;
     aus.push({ ...objekt({ id: `bestand:${art}`, art: form, name: mehr(teile.length, eins, viele), stufe, zustand: "ohne", grund, links: [...new Set(teile.flatMap((t) => t.links))],
-      getan: grund, fehlt: "Nichts Offenes in dieser Woche." }), enthaelt: teile.map((t) => t.id), teile });
+      getan: grund, fehlt: "Hier ist nichts als offen eingetragen." }), enthaelt: teile.map((t) => t.id), teile });
   }
   return aus;
 }

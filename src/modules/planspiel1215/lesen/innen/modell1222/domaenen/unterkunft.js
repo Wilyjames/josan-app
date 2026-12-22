@@ -182,7 +182,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     if (P.team && g) {
       const belegt = tage.map((t) => dieWoche.filter((b) => deckt(b, t)).length), max = Math.max(...belegt), schliesst = tage.find((t) => hausZu(u, t));
       objekte.push(objekt({
-        id: `haus:${uid}`, art: "bett", name: `${name} · Haus`, stufe: "bewohnt", zustand: schliesst || plaetze == null ? "ohne" : "ok",
+        id: `haus:${uid}`, art: "bett", name: `${name} · ganzes Haus`, stufe: "bewohnt", zustand: schliesst || plaetze == null ? "ohne" : "ok",
         grund: schliesst ? `Ab ${datumDe(schliesst)} nicht nutzbar.` : plaetze == null ? "Die Zahl der Plätze ist nicht eingetragen." : `Höchstens ${max} von ${mehr(plaetze, "Platz", "Plätzen")} belegt.`,
         verantwortlich: "Unterkunft", links: [bau && `baustelle:${bau}`], bedingungen: tage.map((t, i) => bed(`nacht-${i}`, `${datumDe(t)}: ${belegt[i]}${plaetze == null ? "" : ` von ${plaetze}`} belegt`, plaetze == null ? null : belegt[i] <= plaetze || "blockiert")),
         geplant: plaetze == null ? null : `${mehr(plaetze, "Platz", "Plätze")}.`, getan: `${mehr(dieWoche.length, "Aufenthalt", "Aufenthalte")} in dieser Woche.`, beweise: "Die eingetragenen Aufenthalte.", fehlt: "Nichts.", gesten: geste(!schliesst && (plaetze == null || max < plaetze) ? G.belegen : null),

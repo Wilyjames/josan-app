@@ -195,7 +195,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       const pruef = liste(RG).filter((r) => txt(r.artikelId) === id && norm(r.baustelle) === k && r.status === "pruefung").reduce((n, r) => n + (menge(r.menge) || 0), 0);
       if (!lang || pruef >= e.menge) continue;
       objekte.push(objekt({
-        id: `draussen:${id}:${k}`, art: "material", name: `${nm} auf ${e.name}`, stufe: "baustelle", zustand: "offen", grund: `${viel(e.menge, id)} seit ${mehr(tage, "Tag", "Tagen")} draußen.`, verantwortlich: "Material", frist: plusTage(seit, RADAR_TAGE), links: [`artikel:${id}`, bauLink(e.name)],
+        id: `draussen:${id}:${k}`, art: "material", name: e.name === "ohne Baustelle" ? `${nm} ohne Baustelle` : `${nm} auf ${e.name}`, stufe: "baustelle", zustand: "offen", grund: `${viel(e.menge, id)} seit ${mehr(tage, "Tag", "Tagen")} draußen.`, verantwortlich: "Material", frist: plusTage(seit, RADAR_TAGE), links: [`artikel:${id}`, bauLink(e.name)],
         bedingungen: [bed("frist", `Länger als ${RADAR_TAGE} Tage draußen`, false), bed("rueckgabe", pruef ? "Ein Teil ist in der Rückgabe" : "Keine Rückgabe gemeldet", pruef > 0)],
         geplant: "Material kommt nach dem Einsatz zurück.", getan: `Ausgegeben am ${datumDe(seit)}.`, beweise: "Die gebuchte Ausgabe.", fehlt: `${viel(rund(e.menge - pruef), id)} zurück im Lager.`, gesten: geste(G.zurueck, G.transfer, G.verlust),
       }));
