@@ -1,4 +1,4 @@
-# ÉTAT — C2-KONZEPT · 22.12.2026 11:11 UTC
+# ÉTAT — C2-KONZEPT · 22.12.2026 13:08 UTC
 
 ## 1. Identité / mission
 Fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG (compte 2), session session_013TyqLE93iATeduKDoPb35D. Mission : (1) carte de couverture du
@@ -9,7 +9,7 @@ niveau 4, clé planspiel:krise_finanzende_1222 (AUS), aucune écriture, rien d'i
 base h89 96f4924f755 ; voisins UTC+Berlin ; PRÊT. Coordination avec T5 (session_013TyqLFqSMU5tqpZSYxjHB2).
 
 ## 2. Statut + heure
-PRÊT D3+D9 (1906f581d39) — 11:11 UTC.
+PRÊT : AU-4.3, 5.9, 5.10, 5.11, 6.16 — 13:08 UTC.
 
 ## 3. Passé (fait)
 - Carte : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md (rendue).
@@ -23,11 +23,10 @@ PRÊT D3+D9 (1906f581d39) — 11:11 UTC.
 - Liste des clés T3/T6/T8 à allumer : écrite dans compte2/PRETS.md (07:10Z).
 
 ## 4. En ce moment
-Tests voisins de la carte + T9 (7944d96aa14), puis D8+D13 (fb984bad566), recette B (aa9ceaf6763) et exercice (89823bbe4cd).
+Attend le verdict d ABNAHME sur c2/konzept-fiche-inventar-1222 @ 4cb3b873570.
 
 ## 5. Prochaines étapes
-1. Livrer dans l ordre : carte + T9 (kj), D8+D13 (km), recette B (kb, c2/ville-recette-b-1222), exercice (ku, base SIM-KERN).
-   Tests voisins : scratchpad/nq.log puis nr.log.
+1. Carte + T9, D8+D13, recette B, exercice : dans h94. AU-4.3, 5.9, 5.10, 5.11, 6.16 : c2/konzept-fiche-inventar-1222 @ 4cb3b873570, PRÊT. Suivre les retours d ABNAHME.
 2. Outil de capture Chromium : docs/plan-1217/compte2/outils/p1p2-cap-1222.mjs (+ .md).
 
 ## 6. Reste
