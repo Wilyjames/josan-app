@@ -1,0 +1,32 @@
+# Refonte complète du Planspiel — contrat commun (COORD2, 22.12.2026)
+Ordre du Chef : « Le Planspiel doit être retravaillé en détail, adapté au concept. Tout le concept doit entrer dedans. »
+Référence : docs/planspiel-1215/konzept/1-KONZEPT.md EN ENTIER, INVENTAIRE-PLANSPIEL-1222.md, EXIGENCES-CHEF-1221.md, controle/CLES-PROD-1222-0816.tsv (clés de la prod).
+## Le défaut
+La carte d'aujourd'hui est un décor : des centaines de cubes sans objet, des étiquettes, une liste à droite. Le schéma du concept (§2 : trois plans d'un même graphe) ne se lit pas : ni les heures qui coulent, ni où elles se perdent, ni pourquoi, ni qui agit.
+## Le but
+On ouvre, et en 5 secondes on voit : combien d'heures avancent, où est le goulot, ce qui bloque, qui agit, ce que le Zwilling fait seul. Tout ce qui est dessiné représente un objet réel ou une relation réelle ; un dessin sans sens est retiré. La nuit et le style de la ville restent.
+## Clé commune
+`planspiel:plan_konzept_1222` (AUS = octet identique). Pas une clé par fenêtre.
+## Partage : chaque fenêtre n'écrit que chez elle
+Code neuf : `src/modules/planspiel1215/host/plan1222/<morceau>/` + `__tests__/`. Dessin : modèle PUR rendu au socle, ou couche propre branchée par `plan1222/register.js` (fichier du socle : chacun y ajoute UNE ligne). Personne sauf PLAN-BILD ne modifie `docs/planspiel-1215/stadt*` ni les anciens fichiers de scène ; personne ne touche `host/spaet.js` (PLAN-BILD y pose le seul branchement).
+| Fenêtre | Morceau | Concept |
+|---|---|---|
+| C2-PLAN-BILD | `bild/` socle : scène, disposition, 4 tuiles de tête, étiquettes, barre, téléphone, zoom | §2 plan A, §4, §11, inventaire E |
+| C2-PLAN-STUNDE | `stunde/` état commun : Soll avec origine, Ist avec source et heure, écart en heures, goulot, additions exactes | §2 A, §3, §4, §13.2 |
+| C2-PLAN-DINGE | `dinge/` objets réels sur la carte, zoom Projekt et Schicht, Abhängigkeiten, ressources partagées | §2 plan C, §4, §11 |
+| C2-PLAN-ABLAEUFE | `ablaeufe/` trajets, dossiers en cours, motifs de blocage, comparaison au modèle | §5 |
+| C2-PLAN-MOTOR | `motor/` moteur, organes, raccordements, perturbations, anticipation, canal d'alarme | §3, §8, §4 fin |
+| C2-PLAN-PROFILE | `profile/` 15 boucles, Mein Zwilling, 17 fonctions, porteur du jour, 73 modules, 1535 lignes, distribution | §2 plan B, §9, §10 |
+| C2-SIM-KERN | `simkern/` UN moteur de calcul : 8 perturbations, 46 signaux, combinaisons, options, lundi 05:40 | §6, §8 n° 4, §13.7 |
+| C2-UEBERNEHMEN | `hand/` « Übernehmen » : une seule main | §6, §8 n° 5 |
+| C2-PS-WENN-EINS | l'écran unique « Wenn? » : affiche SIM-KERN, appelle UEBERNEHMEN | §6, §11 |
+| C2-PLANSPIEL-KONZEPT-ABDECKUNG | cinq questions, six gestes, « Warum? » sur chaque point | §3, §7 |
+| INTERIEURS-3, INNEN-W1/W2/W3 | les intérieurs (CONTRAT-INNEN-1222.md) | §3, §5, §7 |
+| C2-KONZEPT-RESTE | prévoir, détecter, optimiser, reste du concept V2 | §7 n° 4, 5, 8 |
+| C2-PLAN-ABNAHME | recette : §13 et tous les points de l'inventaire, avec de vrais clics | §13 |
+## État commun (PLAN-STUNDE le pousse en premier, `stunde/_vertrag.js`)
+`stand = { gelesenAm, kw, glieder[7], bedingungen[8], profile[15], projekte[], schichten[], engpass, summe }`. Chaque mesure : `{ soll, sollHerkunft, ist, istQuelle, istZeit, geschaetzt, abstandStunden, einheit }` ; non lu = `null` + `nichtGelesen: "source"`. Tous lisent CET état ; personne ne recalcule dans son coin. Commence sans attendre avec une donnée d'essai à cette forme.
+## Règles
+Base reprise/c2-hotfix-h90-1221 (5f2a75edf24). Allemand simple à l'écran ; pas de `<select>` ; pas de px sauf 1px ; dates TT.MM.JJJJ ; « nicht gelesen », jamais un faux 0 ; aucun vrai nom ni montant dans commits, captures, messages. La simulation n'écrit rien ; seul « Übernehmen » exécute, par le chemin existant de l'app. Les tests ne touchent jamais la vraie base. prefers-reduced-motion respecté. Pas de PR, stash, add -A, --no-verify, force-push, rebase.
+## Livrer
+Paquets petits et souvent. Tests Planspiel verts UTC et Berlin, `--pruefen` à 0, captures 390 et 1440 (données inventées) dans `compte2/captures-plan-1222/`, lot_fini.py depuis le clone du bus, PRÊT dans compte2/PRETS.md. Aucun avis à attendre entre les étapes ; sous-agents permis. Seul COORD2 déploie.
