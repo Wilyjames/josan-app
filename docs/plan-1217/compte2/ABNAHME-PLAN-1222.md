@@ -1,4 +1,4 @@
-# Recette du Planspiel (C2-PLAN-ABNAHME) — état 22.12. 10:07Z
+# Recette du Planspiel (C2-PLAN-ABNAHME) — état 22.12. 10:17Z
 
 Référence : `docs/planspiel-1215/konzept/1-KONZEPT.md` §2 à §13 et INVENTAIRE-PLANSPIEL-1222.md (1 à 17).
 Chaque exigence se vérifie dans le Planspiel ACTUEL amélioré : la refonte est annulée (règle du Chef, 09:02Z).
@@ -16,7 +16,7 @@ Banc : branche `c2/plan-abnahme-1222`, `scripts/planspiel-abnahme-1222/` : `bank
 
 | N° | Exigence | Fenêtre | État | Preuve ou remarque |
 |---|---|---|---|---|
-| V.1 | Aucun lieu, aucune fonction, aucun onglet, aucun bouton d'aujourd'hui n'a disparu | toutes ; ABNAHME contrôle | en route | relevé de référence h90 fait : 57 lieux avec leur fiche, 55 visibles, 6 onglets, 15 boutons de barre, pour chefin et einsatzleiter. h90 contre h90 : rien ne manque (avant ajout du contrôle de visibilité). Contre-épreuve : la scène arrêtée 37a1f45a5a7 est refusée, 55 lieux sur 55 ne se voient plus ; clé allumée, GF : rien ne manque avec MOTOR ffad156cd5, ABLAEUFE 1a4008fe88 et QUELLEN P1 2e51c1eb809. Autres branches et profils à faire |
+| V.1 | Aucun lieu, aucune fonction, aucun onglet, aucun bouton d'aujourd'hui n'a disparu | toutes ; ABNAHME contrôle | en route | relevé de référence h90 fait : 57 lieux avec leur fiche, 55 visibles, 6 onglets, 15 boutons de barre, pour chefin et einsatzleiter. h90 contre h90 : rien ne manque (avant ajout du contrôle de visibilité). Contre-épreuve : la scène arrêtée 37a1f45a5a7 est refusée, 55 lieux sur 55 ne se voient plus ; clé allumée, GF : rien ne manque avec MOTOR ffad156cd5, ABLAEUFE 1a4008fe88 et QUELLEN P1 2e51c1eb809. DESIGN P3 135fb3aae25 : lieux et boutons tous là. Autres branches et profils à faire |
 | V.2 | La ville est l'écran principal ; le Regelkreis se lit dedans | C2-PLAN-BILD, C2-PLAN-MOTOR | en route | h90 : la chaîne est dessinée en 7 gares ; Soll, Σ, Regler ne se lisent pas |
 | V.3 | Pas de nouvelle scène, pas de schéma à la place de la ville | C2-PLAN-BILD | en route |  |
 | V.4 | Chaque profil a son jumeau adapté ; on comprend vite et on peut décider une Maßnahme | C2-PLAN-PROFILE, C2-PLANSPIEL-KONZEPT-ABDECKUNG | en route | ordre du Chef de 08:57Z |
@@ -236,13 +236,14 @@ Un essai ne vaut pas « fait » : il reste un défaut ouvert, ou des profils et 
 | QUELLEN P1 | 2e51c1eb809 | les lectures en panne reviennent | `einstellenStamm` ne revient pas |
 | SIM-KERN | 20c3c5ac1c | les 4 remarques levées | véhicule et autres profils pas essayés |
 | STUNDE | 6ab1a71ff40 | sommes exactes, égales aux valeurs posées | conditions à « 0 » faux ; Ziel d'une semaine contre Ist de deux jours. Essayé avec une porte modifiée dans mon arbre |
-| PROFILE P1+P2 | c0860a05f07 | 15 profils ; 73 modules annoncés en 9 domaines ; 1.535 lignes ; Vertretung exacte | mêmes 3 actions pour tous les profils ; « im Ziel » malgré une panne. Essayé avec une porte modifiée dans mon arbre |
+| PROFILE P3 | 0f3fcb86509 | un Regelkreis par profil, objets nommés, « nicht ganz gemessen » (GF, Fuhrpark, Einsatzleitung) ; sur P1+P2 : 73 modules annoncés, 1.535 lignes, Vertretung exacte | **faux vert chez le Fuhrpark** : TÜV expiré non vu, alors que l'Einsatzleitung lit 22,5 Std. blockiert ; « Rechnung fehlt » pour des Schichten à venir |
+| QUELLEN innen-grund | 2e6d63874a | pendant une panne : « nicht gelesen » avec motif, au lieu de « 0 Einträge » | gare 5 : Belege sans motif |
 | MOTOR P2 | 2572f22614 | un Arbeitsunfall s'affiche au-dessus de la ville, GF seule | seulement si le Verlauf est lu en « tables » ; valeur en prod à confirmer. À 390 la page s'ouvre plus bas que l'alarme (app ou outil : à vérifier) |
 | ABLAEUFE P1–P4 | 1a4008fe88 | 4 comptes, 8 Vorgänge, 53 Abläufe, 10 Ketten | « Wartet auf dich 0 » à côté de « 15 warten auf Ja » |
 | DINGE P1 | 14f6f205bc9 | semaine des objets, liens allumés sur la carte, conflit de lits trouvé | 450 et 435 Std. sur le même panneau ; ne contient pas ABLAEUFE 1a4008fe88 |
 | WENN-EINS P2 | 4a4cf85b03a | événements combinés, options côte à côte, propagation dans la ville | **recommande d'annuler 72 Std. chez le client** à heures égales ; 390 pas essayé |
 | WENN-EINS P4 | af8acf4110b | 05:40 → 05:52 en 6 pas | monde d'exercice, pas l'état présent ; LN et trajet absents |
-| DESIGN P2 | 50f664bf3ff | téléphone lisible, vitesse inchangée | lieux de la ville trop petits pour le doigt |
+| DESIGN P2, P3 | 50f664bf3ff, 135fb3aae25 | P2 : téléphone lisible, vitesse inchangée ; P3 : les 57 lieux et les 15 boutons de la barre sont là | P2 : lieux trop petits pour le doigt à 390 ; P3 : un titre de l'Überblick à retrouver |
 | KONZEPT finanzende | d9cac75dbb | marche | textes ; correction 18af337ee7c pas essayée |
 | KONZEPT-RESTE P6b | 052ca90d2f9 | marche | aucun taux mesuré vu |
 
