@@ -14994,12 +14994,14 @@ window.PL_KORREKTUR = (() => {
     l.forEach((n) => { const t = ohneZahl(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; });
   }
   const stOhneZahl = (st) => (st && typeof st === "object" ? { ...st, text: ohneZahl(st.text), titel: ohneZahl(st.titel), ...(st.ent ? { ent: { ...st.ent, satz: ohneZahl(st.ent.satz) } } : {}) } : st);
+  // PLANSPIEL 1222 (host/plan1222/ville-module) : ce que Josan a trouvé dans les modules de ce bâtiment (jamais une gare) ; clés AUS : A.villeModul absent → rien
+  function modulZeile(id, I) { const A = APP(); if (!I.name || /^g\d$/.test(id) || typeof A.villeModul !== "function") return null; const v = A.villeModul(id); return v ? [v.text, v.klasse] : null; }
   // les étiquettes de la carte : Bahnhof → l'Ist lu (O3) et le Ziel lu (Steuerung) ; ailleurs, aucune ligne chiffrée
   function chip(id, o, I) {
     const A = APP(); if (!A) return;
     // PLAN 1222 : l'étiquette vient de l'état commun (host/plan1222/bild/stadt.js) ; AUS : planStadt = null, rien ne change
     const P = PL.planStadt(), c = P && P.chips[id];
-    if (c) { I.name = worte(c.name || I.name || ""); I.zeilen = c.zeilen.map(([t, k]) => [worte(t), k || ""]); I.kurz = c.kurz ? worte(c.kurz) : ""; I.knapp = c.knapp || ""; I.art = c.art || ""; if (c.marke) I.marke = c.marke; if (c.farbe) I.farbe2 = c.farbe; return; }
+    if (c) { I.name = worte(c.name || I.name || ""); I.zeilen = c.zeilen.map(([t, k]) => [worte(t), k || ""]); I.kurz = c.kurz ? worte(c.kurz) : ""; I.knapp = c.knapp || ""; I.art = c.art || ""; if (c.marke) I.marke = c.marke; if (c.farbe) I.farbe2 = c.farbe; const v = modulZeile(id, I); if (v) I.zeilen.push(v); return; }
     const m = /^g(\d)$/.exec(id);
     if (m) {
       // VISUEL 1219 (audit 390) : une gare montrée SANS nom (vue lointaine, ou serrée par ses voisines) n'a que son numéro —
@@ -15013,8 +15015,8 @@ window.PL_KORREKTUR = (() => {
     }
     I.zeilen = (I.zeilen || []).filter((z) => !/\d/.test(String(z && z[0]))).map((z) => [ohneVerboten(worte(String(z[0]))), z[1]]).filter((z) => z[0] !== NG);
     if (I.name) I.name = worte(I.name);
-    // PLANSPIEL 1222 (host/plan1222/ville-module) : ce que Josan a trouvé dans les modules de ce bâtiment ; clés AUS : A.villeModul absent → rien
-    if (I.name && typeof A.villeModul === "function") { const v = A.villeModul(id); if (v) I.zeilen.push([v.text, v.klasse]); }
+    // l'ancienne carte ne range pas ses étiquettes : au téléphone, une ligne de plus couvrirait les lieux voisins (bed.person_regel, ort.kanal)
+    { const v = window.innerWidth >= 600 && modulZeile(id, I); if (v) I.zeilen.push(v); }
     if (I.marke && I.marke.t && /\d/.test(I.marke.t) && !(o && o.art === "bahnhof")) I.marke = { b: "punkt" };
   }
 
