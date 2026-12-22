@@ -86,11 +86,11 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
   const [lauf, setLauf] = useState(0), stopp = useRef(false), [stoppt, setStoppt] = useState(false);   // P7 (R36) : « Suche beenden »
   //  AU-6.10 : la ville relit l'app pendant le jeu ; le choix suit la PERSONNE regardée, jamais la seule lettre. `weg` : il n'existe plus, « Übernehmen » attend un nouveau choix.
   const [weg, setWeg0] = useState((merk.optionen && merk.optionen.s === schluessel && merk.wahlWeg) || ""), setWeg = (t) => { merk.wahlWeg = t; setWeg0(t); };
-  const setWahl = (y) => { merk.optionWahl = y.id; setWahl0(y.id); setWeg(""); merk.wahlInhalt = O.wahlMerken(y, ereignisse); };
+  const setWahl = (y) => { merk.optionWahl = y.id; setWahl0(y.id); setWeg(""); merk.wahlInhalt = { ...O.wahlMerken(y, ereignisse, b.von), geklickt: true }; };
   useEffect(() => {
     if (x) return undefined;
     let lebt = true; const bis = Date.now() + ZEIT_MS;
-    O.optionenRechnen(b, ereignisse, r, { rechnen, weiter: () => lebt && !stopp.current && Date.now() < bis }).then((y0) => { if (!lebt) return; const y = stopp.current && y0.abgebrochen ? { ...y0, vonHand: true } : y0; merk.optionen = { b, s: schluessel, x: y }; const w = O.wahlWieder(merk.wahlInhalt, ereignisse, y.optionen); merk.optionWahl = w && w.id ? w.id : null; setWahl0(merk.optionWahl); setWeg((w && w.weg) || ""); setX(y); }, () => { if (lebt) setX({ optionen: [], fehler: true }); });
+    O.optionenRechnen(b, ereignisse, r, { rechnen, weiter: () => lebt && !stopp.current && Date.now() < bis }).then((y0) => { if (!lebt) return; const y = stopp.current && y0.abgebrochen ? { ...y0, vonHand: true } : y0; merk.optionen = { b, s: schluessel, x: y }; const w = O.wahlWieder(merk.wahlInhalt, ereignisse, y.optionen, b.von); merk.optionWahl = w && w.id ? w.id : null; setWahl0(merk.optionWahl); setWeg((w && w.weg) || ""); setX(y); }, () => { if (lebt) setX({ optionen: [], fehler: true }); });
     return () => { lebt = false; };
   }, [lauf]);   // eslint-disable-line react-hooks/exhaustive-deps
   const weitersuchen = () => { stopp.current = false; setStoppt(false); setX(null); setLauf(lauf + 1); };
@@ -101,6 +101,8 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
   const o = L.find((y) => y.id === wahl) || L.find((y) => y.empfohlen) || L[0] || null, R = o ? o.r : r;
   const verloren = O.neuUnmoeglich(r).length > 0, zeilen = alle ? R.zeilen : R.zeilen.slice(0, ZEILEN_MAX);
   const oid = o ? o.id : "";
+  //  Sans clic, l'option montrée (la recommandée) est retenue de la même façon : elle ne change pas de personne en silence.
+  useEffect(() => { if (o && x && !weg) merk.wahlInhalt = O.gezeigtMerken(merk.wahlInhalt, o, ereignisse, b.von); }, [o, x, weg]);   // eslint-disable-line react-hooks/exhaustive-deps
   const danach = useMemo(() => stadtMarkenEins(R, projekte()), [R]);   // eslint-disable-line react-hooks/exhaustive-deps
   const schritte = useMemo(() => O.stadtSchritte(b, r, namen, L.length > 1 ? o : null, projekte()), [R, oid, L.length]);   // eslint-disable-line react-hooks/exhaustive-deps
   const wer = O.betroffene(b, R), frist = O.ersteFrist(R), v = r.vorher, n = R.nachher;
