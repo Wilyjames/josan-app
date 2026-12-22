@@ -1,4 +1,4 @@
-# ÉTAT — C2-KONZEPT · 22.12.2026 07:25 UTC
+# ÉTAT — C2-KONZEPT · 22.12.2026 07:26 UTC
 
 ## 1. Identité / mission
 Fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG (compte 2), session session_013TyqLE93iATeduKDoPb35D. Mission : (1) carte de couverture du
@@ -9,7 +9,7 @@ niveau 4, clé planspiel:krise_finanzende_1222 (AUS), aucune écriture, rien d'i
 base h89 96f4924f755 ; voisins UTC+Berlin ; PRÊT. Coordination avec T5 (session_013TyqLFqSMU5tqpZSYxjHB2).
 
 ## 2. Statut + heure
-EN COURS — Krise-Finanzende ch. 09 (exploration) — 07:25 UTC.
+EN COURS — Krise-Finanzende ch. 09 : voisins — 07:26 UTC.
 
 ## 3. Passé (fait)
 - Carte : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md (rendue).
@@ -22,7 +22,7 @@ EN COURS — Krise-Finanzende ch. 09 (exploration) — 07:25 UTC.
 - Liste des clés T3/T6/T8 à allumer : écrite dans compte2/PRETS.md (07:10Z).
 
 ## 4. En ce moment
-Exploration en cours (agent) ; worktree scratchpad/kf sur h89, rien de modifié.
+c2/planspiel-krise-finanzende-1222 poussée (base h89 96f4924f75), worktree scratchpad/kf. Clé planspiel:krise_finanzende_1222 (AUS), partie 9 de « Krise durchspielen » : host/kriseFinanzende1222.js + KriseFinanzende1222.jsx + 1 ligne et composant dans KonzeptKrise1221.jsx. Bancs 38/38 UTC+Berlin (avec la crise). Chromium (scripts/planspiel-konzept-1221/krise-fin-cap.mjs, non commité, registre inventé) : 390 et 1280 OK (zuordnen 4, verfolgen 1, Storno lu, Zahlung 1, Ergebnis Prognose, aucun €). Prochain : voisins h89 vs branche UTC+Berlin, lot_fini, PRÊT.
 
 ## 5. Prochaines étapes
 1. Krise-Finanzende (ch. 09) : exploration (concept, modèle des Abläufe, lecteurs de Rechnung) → Ablauf + clé + fiche + banc → générés → voisins UTC+Berlin → lot_fini → PRÊT.
