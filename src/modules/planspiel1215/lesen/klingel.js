@@ -29,6 +29,10 @@ export const DOMAENE_LESER = Object.freeze({
 });
 /** Les clés que les lectures du Planspiel lisent elles-mêmes, hors registre (preuve : en-tête). */
 const EIGENE = Object.freeze({ "state:ketten": "ketten", "state:koordination": "koordination", "state:ist": "leitstand", "state:statistik_befunde": "leitstand" });
+/** fix:planspiel_klingel_1222 (22.12, banc du lundi 05:40) : ce qui change l'ÉTAT d'une Schicht sans toucher au plan (absence, réponse, refus, constat,
+ *  disponibilité, pièce, véhicule, lit, matériel, trajet). Sans elles, la ville gardait l'ancienne situation et avançait quand même son « Stand ». */
+export const LAGE_SCHLUESSEL = Object.freeze(["state:antraege", "state:conf", "state:conf2", "state:wa", "state:durchfuehrung", "state:anwesen", "state:monatsabschluss", "state:verf", "state:qualis",
+  "state:verwaltung", "app:stammdaten", "state:projekte", "state:fuhrpark", "state:unterkunft", "state:material", "state:fahrgemeinschaft", "state:fahrgemeinschaften"]);
 /** Le Broadcast « zwilling » ne dit pas quelle table : on relit les lectures du Zwilling (RPC zwilling_*, host/quellen.js) et le
  *  Leitstand (il lit le Soll et les Fristen). Rien d'autre. */
 export const ZWILLING_LESER = Object.freeze(["soll", "regler", "selbst", "autonomie", "meinZwilling", "katalog", "verteilung", "leitstand", "autopilotStufen"]);
@@ -55,7 +59,7 @@ export function domaeneVon(schluessel, liste = alleMuster()) {
 }
 const istLohn = (d, k) => /^lohn/i.test(String(d || "")) || /(^|:)lohn/i.test(String(k || ""));
 
-export function lesenKlingel(quellen = {}, { profil = null, heute = "" } = {}) {   // eslint-disable-line no-unused-vars
+export function lesenKlingel(quellen = {}, { profil = null, heute = "", lage = false } = {}) {   // eslint-disable-line no-unused-vars
   const roh = quellen && Array.isArray(quellen.klingeln) ? quellen.klingeln : null;
   if (!roh) return { stand: "nicht gelesen", eintraege: [], leser: [], alles: false, nichtGemessen: ["klingeln"] };
   const eintraege = [];
@@ -71,7 +75,7 @@ export function lesenKlingel(quellen = {}, { profil = null, heute = "" } = {}) {
     if (b.quelle !== "app_state") continue;
     const d = domaeneVon(b.schluessel);
     if (istLohn(d, b.schluessel)) continue;   // paie : jamais relue, jamais montrée
-    const l = DOMAENE_LESER[d] || [];
+    const l = DOMAENE_LESER[d] || (lage && LAGE_SCHLUESSEL.includes(String(b.schluessel)) ? ["leitstand"] : []);
     l.forEach((n) => leser.add(n));
     eintraege.push({ quelle: "app_state", schluessel: String(b.schluessel), domaene: d, leser: [...l] });
   }

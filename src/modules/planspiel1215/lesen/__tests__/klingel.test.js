@@ -8,7 +8,7 @@
 //  Les clés de banc sont celles du registre de l'app ; les instants sont INVENTÉS.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { lesenKlingel, domaeneVon, registerMuster, liveZustand, uhrzeitBerlin, DOMAENE_LESER, ZWILLING_LESER } from "../klingel.js";
+import { lesenKlingel, domaeneVon, registerMuster, liveZustand, uhrzeitBerlin, DOMAENE_LESER, ZWILLING_LESER, LAGE_SCHLUESSEL } from "../klingel.js";
 import { QUELLEN_REGISTER } from "../../../../data/quellenRegister.js";
 
 const K = (schluessel) => ({ quelle: "app_state", schluessel });
@@ -109,5 +109,17 @@ describe("④ le bandeau", () => {
   });
   it("chaque état porte un mot (jamais la couleur seule)", () => {
     for (const z of [liveZustand({ online: false }), liveZustand({ kanal: { status: "SUBSCRIBED" } }), liveZustand({ kanal: { status: "TIMED_OUT" } }), liveZustand({})]) expect(z.wort.length).toBeGreaterThan(0);
+  });
+});
+
+describe("fix:planspiel_klingel_1222 : ce qui change la Lage d'une Schicht réveille le plan", () => {
+  const leser = (k, lage) => lesenKlingel({ klingeln: [{ quelle: "app_state", schluessel: k }] }, { lage }).leser;
+  it("AUS : comme hier ; AN : chaque source de la Lage relit « leitstand »", () => {
+    expect(LAGE_SCHLUESSEL.length).toBe(17);
+    for (const k of LAGE_SCHLUESSEL) { expect(leser(k, false), k).toEqual([]); expect(leser(k, true), k).toEqual(["leitstand"]); }
+  });
+  it("AN : chat, notifications et paie ne réveillent rien ; les lectures d'hier ne changent pas", () => {
+    for (const k of ["state:msgs", "state:notifv2", "state:lohnlaeufe"]) expect(leser(k, true), k).toEqual([]);
+    for (const k of ["plan:week:28.12-03.01.27", "state:ln", "state:ketten", "state:koordination"]) expect(leser(k, true), k).toEqual(leser(k, false));
   });
 });
