@@ -105,7 +105,7 @@ const TUER_NACH = Object.freeze({
  *  postfach, pult ; en plus : bett). */
 export const FORM = Object.freeze({ Auftragstafel: "tafel", Wochentafel: "tafel", Telefontisch: "pult", Materialregal: "regal", Schlüsselbrett: "tafel", Einsatztafel: "tafel", Prüftisch: "schreibtisch", Aktenschrank: "regal", Wartebank: "schalter", Rückstandsregal: "regal", Schreibpult: "pult", Posteingang: "postfach", Rückgabefach: "postfach", Garderobe: "regal", Abgabefach: "postfach", Postfach: "postfach", "Schlafplatz und Fahrtafel": "bett", Zeichentisch: "schreibtisch", Projektregal: "regal", Projekttafel: "tafel", Schreibtisch: "schreibtisch", Besprechungstisch: "besprechung", Rechnungstisch: "schreibtisch", Ausrüstungsschrank: "regal" });
 
-const RAUM_VON = { uhrzeit: "bedarf", eingeteilt: "besetzung", besetzt: "besetzung", anwesend: "besetzung", doppelt: "besetzung", ersatz: "besetzung", bestaetigt: "bestaetigung", einweisung: "vorbereitung", material: "vorbereitung", problem: "vorbereitung", fahrt: "vorbereitung", durchgefuehrt: "einsatz", nachweis: "nachweis" };
+const RAUM_VON = { uhrzeit: "bedarf", eingeteilt: "besetzung", besetzt: "besetzung", anwesend: "besetzung", doppelt: "besetzung", ersatz: "besetzung", plan: "bestaetigung", bestaetigt: "bestaetigung", einweisung: "vorbereitung", material: "vorbereitung", problem: "vorbereitung", fahrt: "vorbereitung", durchgefuehrt: "einsatz", nachweis: "nachweis" };
 const SPAET = new Set(["durchgefuehrt", "nachweis"]);
 /** La condition qui arrête : la plus grave ; après la Schicht, ce qui vient après elle (Durchführung, Nachweis) passe d'abord. */
 export function haltepunkt(B, vorbei = false) {
