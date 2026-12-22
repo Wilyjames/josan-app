@@ -214,3 +214,32 @@ Avec cache, la Lage passe sous 3 s aux deux largeurs. À froid sur 9 Mbit, elle 
 **Limites**
 - Un élément absent du monde de banc peut manquer de style pendant ≤ 2,5 s.
 - Hors ligne, si l'app n'est jamais restée 2,5 s en ligne, elle garde la feuille critique.
+
+## 8. (A) P5 — `perf:app_faul_1221` (② écrans d'App en faul()) : NON LIVRÉ, sans gain
+Branche `c2/vitesse-p5-1221` @ fe3e760ace (empilée sur P4), poussée pour la trace. **Aucun PRÊT.**
+Interrupteur de BUILD `VITE_PERF_APP_FAUL_1221`, AUS par défaut. Fiche `docs/schalter/perf-app-faul-1221.md`, **Empfehlung: aus**.
+
+**Ce que fait AN.** Au build, un plugin réécrit trois imports d'App.jsx en `faul(() => import(…))`. Ces trois écrans ne sont rendus que sur leur propre vue :
+- GlobalSearch ;
+- Stammdaten ;
+- UnbestaetigtBoard.
+
+**Pourquoi seulement trois.** Les autres gros imports d'App ne peuvent pas partir ainsi :
+- repositories et logique ;
+- ZwillingModulBand et GfAbteilungLeiste, rendus sur la Lage ;
+- MaHeuteTor, dont une méthode statique sert.
+
+**Effet sur le JS.** La coque perd 0,19 Mo brut (67 Ko gz). Mais le morceau `App` disparaît dans `geteilt`.
+
+**Mesures** (Lage après le clic, médiane de 3, les deux builds avec P4 AN)
+
+| téléphone | largeur | P4 seul | P4 + P5 |
+|---|---|---|---|
+| à froid | 390 | 4,73 s | 5,03 s |
+| à froid | 1280 | 4,26 s | 4,44 s |
+| avec cache | 390 | 2,09 s | 2,57 s |
+| avec cache | 1280 | 2,66 s | 2,62 s |
+
+**Conclusion.** Aucun gain, plutôt une perte (dans le bruit). Le levier ② ne vaut rien tant qu'App.jsx importe toute la logique de l'app.
+
+**Ce qui pourrait encore payer à froid :** un vrai découpage de la coque d'App, c'est-à-dire sortir des repositories et de la logique des modules non affichés sur la Lage. C'est un gros chantier, pas un levier.

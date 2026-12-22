@@ -1,4 +1,4 @@
-# État C2-VITESSE — 22.12.2026 04:11Z UTC
+# État C2-VITESSE — 22.12.2026 04:25Z UTC
 
 ## 1. Identité / mission
 C2-VITESSE, fenêtre fille de COORD2 (compte 2, dépôt Wilyjames/josan-app). Ordre du Chef : la rapidité du serveur et de l'app.
@@ -6,7 +6,7 @@ On mesure d'abord, puis on corrige, toujours avec des chiffres avant/après. Cha
 Côté app, le Chef veut la Lage en moins de 3 s au téléphone. Ordre COORD2 (02:48Z) : ③ CSS-en-JS (P4), puis ② écrans d'App en faul() (P5), puis ① catalogue V2 (P6).
 
 ## 2. Statut + heure
-04:11Z UTC — P4 livré : PRÊT 04:05Z, correctif « AUS = même code, entrée fichenIndex » à 186839d377, CONTROLE-OK. **P5 en mesure.**
+04:25Z UTC — P4 livré. **P5 mesuré sans gain : NON LIVRÉ** (branche fe3e760ace, pour la trace). J'attends l'avis de COORD2 sur la suite.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -26,20 +26,13 @@ Côté app, le Chef veut la Lage en moins de 3 s au téléphone. Ordre COORD2 (0
   - Essai : Lage avec cache 3,5 → 3,05 s (médianes).
 
 ## 4. En ce moment
-**P5 `perf:app_faul_1221`** (clé de build `VITE_PERF_APP_FAUL_1221`, AUS), branche locale `c2/vitesse-p5-1221`, empilée sur P4.
-- Le plugin réécrit, au build seulement, trois imports d'App.jsx en faul() : GlobalSearch, Stammdaten et UnbestaetigtBoard (chacun rendu seulement sur sa vue).
-- Leurs fichiers sont ajoutés au préchargement au repos (faulVorladen).
-- Gain sur la coque : −0,19 Mo brut, −67 Ko gz (petit, comme prévu).
-- Mesure P4-AN contre P4+P5-AN en cours (m5-*.log dans le scratchpad).
-- Test vitest et fiche écrits, pas encore lancés ni commis.
+Rien ne tourne. P5 est écrit dans VITESSE-1221.md §8 : P4 seul contre P4+P5, à froid 390 4,73 → 5,03 s, avec cache 390 2,09 → 2,57 s.
+Message envoyé à COORD2 avec une proposition pour la suite.
 
-## 5. Prochaines étapes
-1. **P5 (②)** — en cours (voir §4) ; : sous une clé de build, un plugin réécrit des imports statiques d'App.jsx en faul(). Candidats sûrs : GlobalSearch (159 Ko, seulement si sucheOpen) et Stammdaten (151 Ko, seulement view==="stamm") ; ensuite MsgsView, TutorialHost, UnbestaetigtBoard, maDesign2/Plan.
-   Écartés :
-   - ZwillingModulBand et GfAbteilungLeiste : rendus sur la Lage ;
-   - MaHeuteTor : méthode statique utilisée.
-   Gain attendu faible : la coque d'App est surtout faite de repositories et de logique.
-2. P6 (①) : catalogue V2, 157 Ko gzip.
+## 5. Prochaines étapes (proposées à COORD2)
+1. ① catalogue V2 (157 Ko gz) : gain attendu ≤ 0,15 s à froid, et il faut rendre asynchrones des appelants synchrones. Je propose de NE PAS le faire.
+2. Revenir au serveur : netz_automatik_heute (≈ 371 ms en prod) et zwilling_regler_lesen (≈ 329 ms), même méthode que P1/P3.
+3. À froid, < 3 s demande de redécouper la coque d'App (repositories et logique hors de la Lage) : gros chantier, décision du Chef.
 
 ## 6. Reste
 - P5, P6.
