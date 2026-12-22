@@ -93,8 +93,8 @@ export const VERWALTUNG = Object.freeze([
 
 const KO = "Kommunikation und Smart";
 export const KOMMUNIKATION = Object.freeze([
-  { id: "notifications", viertel: KO, name: "Mitteilungen", haus: "ort.kanal", orte: [], ansicht: null, rechte: ["lage"], personen: true, wege: [{ was: "Du öffnest sie oben in der App über die Glocke." }],
-    tut: "Eine Mitteilung je Ereignis und Profil, gleiche zusammengefasst, Dringendes zuerst. Ist die Abweichung erledigt, geht sie von allein aus.",
+  { id: "notifications", viertel: KO, name: "Mitteilungen", haus: "ort.kanal", orte: [], ansicht: null, rechte: ["lage"], personen: true,
+    tut: "Eine Mitteilung je Ereignis und Profil, gleiche zusammengefasst, Dringendes zuerst. Ist die Abweichung erledigt, geht sie von allein aus. Du öffnest sie oben in der App über die Glocke.",
     quellen: [["glocken", "Deine Mitteilungen"]],
     rechne: async ({ glocken }) => { const [{ tagesBuendeln }, { istOffen }] = await Promise.all([import("../../../../notifications/tagesBuendel1213.js"), import("../../../../notifications/logic.js")]); return glockenBefund(glocken, { tagesBuendeln, istOffen }); } },
   { id: "chat", viertel: KO, name: "Chat", haus: "ort.kanal", orte: [], ansicht: "msgs", rechte: ["msgs"], personen: true,
