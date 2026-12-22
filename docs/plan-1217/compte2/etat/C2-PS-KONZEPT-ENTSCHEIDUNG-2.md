@@ -1,4 +1,4 @@
-# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 07:50Z
+# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 08:04Z
 
 ## 1 · Identité et mission
 Fenêtre fille de COORD2 (compte 2, session parent session_013TyqLHrk3FbtwnUwvU93ET ; moi session_013TyqLJmFR5evGV5Q3RPQxj).
@@ -13,7 +13,7 @@ Aucune donnée réelle inventée : une valeur vide reste « nicht hinterlegt ».
 Base de travail : h88 dbfa2a166c2, branche c2/ps-konzept-daten-1222 (worktree scratchpad/dwt).
 
 ## 2 · Statut et heure
-EN COURS mission 2 (suite complète en cours) — 22.12.2026 07:50Z.
+EN COURS mission 2 (bancs) — 22.12.2026 08:04Z.
 
 ## 3 · Passé
 | branche | tête | état |
@@ -38,10 +38,10 @@ Mission 2 — décisions (concept V2) :
 - Commits poussés sur origin c2/ps-konzept-daten-1222 : 6385bab06e5 (stockage), 81ea203cfed (écrans), 0248a165a00 (générés).
 
 ## 4 · En ce moment
-Suite complète vitest TZ=UTC dans scratchpad/dwt (lancée 06:37Z, toujours en cours, plafond 7000 s) ; tête poussée dba2b692a74. Ensuite : banc app montée.
+La suite ENTIÈRE (12 171 fichiers) dépassait 7000 s : arrêtée sans résultat à 08:05Z. Relancé, TZ=UTC : planspiel1215 + v2 + projekte (scratchpad/n-UTC.txt), puis les bancs liés aux migrations, fiches et fichiers touchés (g-UTC.txt). Tête poussée dba2b692a74. Ensuite : banc app montée.
 
 ## 5 · Prochaines étapes
-1. Suite complète UTC (en cours) puis Berlin ; corriger tout rouge. 2. Banc app montée (echt.mjs) avec une pruefung neuve
+1. Suites voisines (planspiel1215, v2, projekte) + bancs gardes liés (scratchpad auswahl.txt), UTC puis Berlin ; corriger tout rouge. 2. Banc app montée (echt.mjs) avec une pruefung neuve
    (pruefung-daten.mjs) : clé AN + concept:v2_fuenf_fragen_1220, planspiel:fiche_vertrag_1221, planspiel:v2_pilot_pult_1221 ;
    AUS = prod. 3. lot_fini, PRÊT, message COORD2.
 3. Bancs UTC+Berlin, app montée, lot_fini, PRÊT, message COORD2.

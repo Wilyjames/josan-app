@@ -30,13 +30,12 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-07:57Z UTC — **P1a en cours** (brique 1 de « Lage d'abord », clé `VITE_PERF_LAGE_ZUERST_1222` AUS). Branche locale `c2/vitesse-p1-lage-zuerst-1222`, base h90 5f2a75edf24, pas encore commitée.
-- La 1re vague de lectures d'App part dès le profil Büro (`src/lib/lageZuerst1222/ersteWelle.js`, chargé par AuthGate sous AN seulement).
-- App reprend chaque promesse via `lz1222(nom, fn)` (`uebergabe.js`) : une seule fois, même compte, au plus 15 s, même contrôle ; sinon `fn()`. Sous AUS : `fn()`.
-- App.jsx : 4 lignes complétées (aucune ajoutée) ; `mig` jamais reprise.
-- AuthGate : 2 lignes complétées.
-- 15 tests verts (UTC et Berlin).
+08:02Z UTC — **P1a en cours** (brique 1 de « Lage d'abord », clé `VITE_PERF_LAGE_ZUERST_1222` AUS). Branche `c2/vitesse-p1-lage-zuerst-1222`, base h90 5f2a75edf24, poussée, PAS PRÊT.
+- La 1re vague de lectures d'App part dès le profil Büro (`src/lib/lageZuerst1222/ersteWelle.js`, chargé par AuthGate sous AN seulement) ; App la reprend via `lz1222(nom, fn)` (`uebergabe.js`). `mig` n'est jamais reprise.
+- Corrigé : `akteurErwarten()` est appelé avant toute lecture (sinon les fiches partaient sans rôle, donc 403) ; après une déconnexion, une vague morte ne lit plus.
+- 20 tests verts (UTC et Berlin).
 - Crible des gardes (1 077 fichiers qui lisent App.jsx / AuthGate.jsx) en cours.
+- Pas encore fait : builds, preuve AUS/AN, mesures, fiche.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
