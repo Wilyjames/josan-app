@@ -7,38 +7,47 @@
 //   · laden()    → Promise du composant (import à la demande : clé AUS, jamais chargé) ;
 //   · dazu(app)  → (facultatif) des props relues à chaque rendu (une source déjà lue par le Planspiel).
 //  Toutes les clés AUS : piedFuer rend null, rien n'est chargé, la couche ne reçoit aucun pied → Planspiel à l'octet.
+//   · stadtOffen(app, profil) → (facultatif) appelé quand la ville a lu ses données, clé AN seulement (22.12).
+//  Plusieurs pieds AN pour le même lieu (22.12) : tous sont posés, l'un sous l'autre (`rang`, facultatif, puis le nom du fichier) ;
+//  un pied qui ne se charge pas ou qui casse laisse les autres. Un seul : exactement comme avant.
 //  PUR : aucune lecture, aucune écriture.
 // ============================================================
+import { Component, createElement } from "react";
+
 const MODULE = import.meta.glob("./pied1221/*.js", { eager: true });
 export const PIEDS = Object.freeze(Object.keys(MODULE).sort().map((k) => MODULE[k])
   .filter((m) => m && typeof m.passt === "function" && typeof m.an === "function" && typeof m.laden === "function"));
 
+/** Une section qui casse disparaît seule ; les autres restent. */
+class Halt extends Component {
+  constructor(p) { super(p); this.state = { weg: false }; }
+  static getDerivedStateFromError() { return { weg: true }; }
+  componentDidCatch(e) { console.error(e); }
+  render() { return this.state.weg ? null : this.props.children; }
+}
+/** Plusieurs pieds en un seul : chacun garde ses props, son import et son `dazu`. */
+function zusammen(treffer) {
+  const dazu = (app) => ({ dazuJe: treffer.map(({ pied }) => { try { return (typeof pied.dazu === "function" && pied.dazu(app)) || {}; } catch { return {}; } }) });
+  const laden = () => Promise.all(treffer.map(({ pied }) => Promise.resolve().then(() => pied.laden()).catch(() => null))).then((teile) => function Pieds({ dazuJe = [] }) {
+    return teile.map((T, i) => (typeof T === "function" ? createElement(Halt, { key: i }, createElement(T, { ...treffer[i].props, ...(dazuJe[i] || {}) })) : null));
+  });
+  return { pied: { passt: () => ({}), an: () => true, laden, dazu }, props: {} };
+}
+
 /** Le pied d'un élément de la ville : { pied, props } si un pied lui va ET que sa clé est AN ; sinon null. */
-function erster(id, an, pieds) {
+export function piedFuer(id, { an = null, pieds = PIEDS } = {}) {
+  const treffer = [];
   for (const p of pieds) {
     let props; try { props = p.passt(id); } catch { props = null; }
     if (!props || typeof props !== "object") continue;
     let ok; try { ok = (an ? p.an(an) : p.an()) === true; } catch { ok = false; }
-    if (ok) return { pied: p, props };
+    if (ok) treffer.push({ pied: p, props });
   }
-  return null;
+  if (treffer.length < 2) return treffer[0] || null;
+  return zusammen(treffer.sort((a, b) => (a.pied.rang || 0) - (b.pied.rang || 0)));
 }
 
-/**
- * PLANSPIEL 1222 (ville-module) : un pied qui exporte `stapel = true` se pose SOUS le pied du lieu au lieu de le prendre.
- * Aucun pied `stapel` pour ce lieu → le premier pied seul, l'appel d'hier.
- */
-export function piedFuer(id, { an = null, pieds = PIEDS } = {}) {
-  const haupt = erster(id, an, pieds.filter((p) => p.stapel !== true));
-  const dazu = pieds.filter((p) => p.stapel === true).map((p) => erster(id, an, [p])).filter(Boolean);
-  if (!dazu.length) return haupt;
-  const alle = haupt ? [haupt, ...dazu] : dazu;
-  if (alle.length === 1) return alle[0];
-  return { props: {}, pied: {
-    laden: () => Promise.all([import("react"), ...alle.map((f) => Promise.resolve().then(() => f.pied.laden()).catch(() => null))]).then(([R, ...teile]) => function PiedStapel({ app }) {
-      return teile.map((T, i) => (typeof T === "function" ? R.createElement(T, { key: i, ...alle[i].props, ...dazuVon(alle[i].pied, app) }) : null));
-    }),
-    dazu: (app) => ({ app }),
-  } };
+/** La ville a lu ses données : prévient les pieds AN qui le demandent (`stadtOffen`). Une erreur n'arrête pas les autres. */
+export function piedsStadtOffen(app, profil, { an = null, pieds = PIEDS } = {}) {
+  for (const p of pieds) { try { if (typeof p.stadtOffen === "function" && (an ? p.an(an) : p.an()) === true) p.stadtOffen(app, profil); } catch (e) { console.error(e); } }
 }
-const dazuVon = (p, app) => { try { return typeof p.dazu === "function" ? p.dazu(app) || {} : {}; } catch { return {}; } };

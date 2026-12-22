@@ -611,7 +611,7 @@ export function normDokument(d) {
     // chaînes. Le champ est NOMMÉ ici : un champ que cette fonction ne nomme
     // pas disparaît à la première transition (voir `ausgabe` plus bas).
     anr: txt(d.anr) || null,
-    baustelle: txt(d.baustelle) || null,
+    baustelle: txt(d.baustelle) || null, ...(Array.isArray(d.baustellen) && d.baustellen.some((b) => txt(b)) ? { baustellen: [...new Set(d.baustellen.map(txt).filter(Boolean))] } : {}),   // C2-ROUGES p15 (fix:dokument_baustellen_1222) : les Kästen d'un LN de grappe, nommés SEULEMENT quand ils sont posés (AUS : jamais posés → l'objet d'hier)
     // 30.09.2026 · Wortlaut 266 (§5) — LE CLIENT DU RANGEMENT. « Le Kunde
     // provient de la relation chantier/client confirmée ; une divergence est
     // montrée et traitée explicitement. » Il est NOMMÉ ici, sinon il
@@ -707,13 +707,13 @@ export const inhaltGesperrt = (dok) => {
 export function neuesDokument({
   id, vorlage, vorlageVersion, akte = null, anr = null, baustelle = null, sids = null,
   zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null,
-  jetzt = null, erstelltVon = null,
+  jetzt = null, erstelltVon = null, baustellen = null,   // C2-ROUGES p15 : posé par nachfuehren seulement sous fix:dokument_baustellen_1222
 } = {}) {
   const d = normDokument({
     id, wurzel: id, vorgaenger: null, version: 1,
     modellVersion: DOKUMENT_MODELL_VERSION,
     vorlage, vorlageVersion, akte, anr, baustelle, sids, zeitraum,
-    felder, tabellen, zuErgaenzen,
+    felder, tabellen, zuErgaenzen, baustellen,
     zustand: Z_ENTWURF,
     erstelltAm: jetzt, erstelltVon, geaendertAm: jetzt,
     rueckgabe: null, verlauf: [],

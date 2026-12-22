@@ -20,7 +20,7 @@
 // ============================================================
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
-import { gehoertZuProjekt } from "../../projekte/logic.js";
+import { projektFuer } from "../../projekte/identitaet1222.js";
 import { planSchichten } from "../conceptReste/plan.js";
 import { totzeitMessen } from "../conceptReste/totzeit.js";
 import { beobachterSchaetzen } from "../q6/beobachter.js";
@@ -132,7 +132,7 @@ export function lvBeobachten(projekte, weeks, { zukunft = null, von = null, heut
   const zuProjekt = new Map();
   for (const w of alle) for (const e of weekEinsaetze(w)) {
     if (!e || istKeinName(e.name)) continue;
-    const p = proj.find((x) => { try { return gehoertZuProjekt(x, e); } catch { return false; } });
+    const p = projektFuer(proj, e);
     if (p) zuProjekt.set(`${e.weekTag}|${e.id}`, p);
   }
   return lvBeobachtenSchichten(proj, schichten, (s) => zuProjekt.get(`${s.weekTag}|${s.id}`) || null,

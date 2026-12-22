@@ -1,0 +1,138 @@
+// ============================================================
+//  PLANSPIEL · PLAN 1222 · profile/kreise.js — les 15 boucles de profil (concept §10, ch. 11) et « Mein Zwilling ».
+//  PUR. Lit l'état commun de PLAN-STUNDE (`stand.profile`, `stand.summe`, `stand.engpass`) : aucun écart n'est recalculé ici.
+//  `ziele` = les objectifs du profil déjà mesurés par l'app (profilZieleVoll) ; absents → « nicht gelesen », jamais « erreicht ».
+//   · poids dans la boucle générale = `gewicht` du contrat (part des heures perdues) ; heures = `summe.organisation.je`, le reste
+//     est nommé par ses raisons ; rien n'est additionné à nouveau ici ;
+//   · « Alles erledigt » : seulement si TOUT est lu, tous les objectifs atteints, rien d'ouvert, aucun écart.
+// ============================================================
+import { PROFILE, NICHT_GELESEN, OHNE_GLIED, haeltVon, nameVon, liste, txt, istZahl, stdText, zahlText, R1 } from "./daten.js";
+import { MODULE } from "./module.js";
+import { stufeVon } from "./zeilen.js";
+
+const f = Object.freeze;
+/** Où l'Ist de chaque boucle est mesuré (ch. 11 « Ist, mesuré dans ») : modules du plan, cliquables. */
+export const IST_MODULE = f({
+  chefin: ["antraege", "abwesenheit", "projekte", "zeitbefund", "koordination", "tagesbericht"],
+  teamleiter: ["koordination", "todo", "ketten", "tagesbericht"],
+  master: ["rechte", "konto", "datencenter", "papierkorb", "rueckgaengig", "diagnose"],
+  einsatzleiter: ["einsatzsteuerung", "bestaetigung", "durchfuehrung", "abwesenheit", "zeitbefund"],
+  lohn: ["lohn", "zeitbefund", "abwesenheit", "antraege", "abschluss"],
+  verwaltung: ["verwaltung", "stammdaten", "dateien", "pflichten", "arbeitsunfall"],
+  lnb: ["ln", "postfachDomaenen", "zeitbefund"],
+  projektmanager: ["projekte", "projektierung", "anschlaege"],
+  kraftstoff: ["kraftstoff"], fuhrpark: ["fuhrpark", "arbeitsunfall"], material: ["material", "einsatzsteuerung", "ln"], unterkunft: ["unterkunft"],
+  fahrgemeinschaft: ["fahrgemeinschaft", "maDesign2"], qm: ["audit", "koordination", "arbeitsunfall"], statistiker: ["statistik"],
+});
+
+/** Le profil dans l'état commun (stunde/_vertrag.js) : { key, messung, faelle, gewicht, ziele, totzeit } ou null. */
+export const standProfil = (stand, profil) => liste(stand && stand.profile).find((x) => x.key === profil) || null;
+/** Les heures perdues chez ce profil (summe.organisation.je) ; organisation pas lue → null ; lue et absent de la liste → 0. */
+export function verlustVon(stand, profil) {
+  const o = stand && stand.summe && stand.summe.organisation;
+  if (!o || !Array.isArray(o.je) || !istZahl(stand.summe.verlust)) return null;
+  const e = o.je.find((x) => x && x.profil === profil);
+  return e && istZahl(e.stunden) ? e.stunden : 0;
+}
+const liste1 = (x) => (Array.isArray(x) ? x : []);
+const gelesenM = (m) => !!m && !m.nichtGelesen && istZahl(m.ist);
+const inEinheit = (x, einheit) => (!istZahl(x) ? NICHT_GELESEN : !einheit || einheit === "h" ? stdText(x) : `${zahlText(x)} ${einheit === "Fälle" && x === 1 ? "Fall" : einheit}`);
+
+const STAND_WORT = f({ erreicht: "erreicht", abweichung: "Abweichung", nicht_gemessen: NICHT_GELESEN, nicht_messbar: "keine Quelle" });
+export const ZUSTAND_WORT = f({ gruen: "im Ziel", teils: "nicht ganz gemessen", orange: "Abweichung", rot: "bremst das Ganze", nicht_gelesen: NICHT_GELESEN });
+
+function zieleVon(definition, gemessen) {
+  const m = new Map(liste(gemessen && gemessen.ziele).map((z) => [z.id, z]));
+  const def = liste(definition && definition.ziele);
+  const l = m.size ? [...m.values()] : def;
+  return l.map((z) => {
+    const g = m.get(z.id), stand = g && STAND_WORT[g.stand] ? g.stand : "nicht_gemessen";
+    const n = g && istZahl(g.spaet) ? g.spaet : g && istZahl(g.faelle) ? g.faelle : null;
+    return { id: z.id, text: txt(z.text), stand, standText: stand === "abweichung" && n != null ? `${zahlText(n)} ${n === 1 ? "Fall" : "Fälle"}` : STAND_WORT[stand],
+      stunden: g && istZahl(g.stunden) ? g.stunden : null, geschaetzt: !!g && (g.stundenArt === "geschaetzt" || g.geschaetzt === true), grund: (g && g.grund) || null };
+  });
+}
+
+/**
+ * Les 15 boucles. eingabe : { stand, ziele:{ [profil]: profilZieleVoll }, regelkreise: PROFIL_REGELKREISE, hebel: HEBEL, katalog:Map, autonomie:Map }
+ * → { kreise:[15], gelesen:n, summe:{ verlust, rest, gruende, stimmt } | null, engpass }
+ */
+export function profilKreise({ stand = null, ziele = {}, regelkreise = {}, hebel = {}, katalog = null, autonomie = null } = {}) {
+  const engpass = engpassVon(stand);
+  const roh = PROFILE.map((p) => {
+    const e = standProfil(stand, p), m = e && e.messung, gelesen = gelesenM(m), haelt = haeltVon(p), einheit = (m && m.einheit) || "h";
+    const eigene = einheit !== "h", roh1 = gelesen ? (eigene ? m.abstand : m.abstandStunden) : null, abstand = istZahl(roh1) ? roh1 : null;
+    const v0 = verlustVon(stand, p), verlust = v0 === 0 && !gelesen ? null : v0;   // 0 sans mesure lue = « nicht gelesen », jamais un faux 0
+    const anteil = e && istZahl(e.gewicht) && !(e.gewicht === 0 && !gelesen) ? e.gewicht : null;
+    const g = gelesen && e ? liste(stand.glieder).find((x) => (liste1(e.glieder).includes(x.nr) || (!liste1(e.glieder).length && !e.bedingung)) && x.messung && x.messung.ist === m.ist && x.messung.soll === m.soll) : null;
+    const zl = zieleVon(regelkreise[p], ziele[p] || (e && liste(e.ziele).length ? e : null));
+    const abw = zl.some((z) => z.stand === "abweichung"), bremst = !!engpass && haelt.some((h) => h.key === engpass);
+    const zieleOk = zl.length > 0 && zl.every((z) => z.stand === "erreicht");
+    const schlecht = abw || (abstand != null && abstand > 0);
+    // 0 Fälle dans la liste de celui qui regarde ne prouve rien pour une condition : « im Ziel » seulement si ses objectifs sont tous mesurés et atteints
+    const nurFaelle = haelt.length > 0 && haelt.every((h) => h.art === "bedingung"), zieleDa = !!ziele[p] || !!(e && liste(e.ziele).length);
+    const halb = abstand != null && !zieleOk && (nurFaelle || zieleDa);
+    const zustand = schlecht ? (bremst ? "rot" : "orange") : halb ? "teils" : abstand != null || (zieleOk && !haelt.length) ? "gruen" : "nicht_gelesen";
+    return {
+      profil: p, name: nameVon(p), rolle: txt(regelkreise[p] && regelkreise[p].rolle) || null, haelt, haeltText: haelt.length ? haelt.map((h) => h.label).join(" · ") : OHNE_GLIED[p],
+      soll: { wert: gelesen && istZahl(m.soll) ? m.soll : null, text: !gelesen ? NICHT_GELESEN : m.soll == null ? "nicht festgelegt" : inEinheit(m.soll, einheit), herkunft: (m && m.sollHerkunft && m.sollHerkunft.text) || null }, einheit,
+      ist: { wert: gelesen ? m.ist : null, text: gelesen ? inEinheit(m.ist, einheit) : NICHT_GELESEN, quelle: (m && m.istQuelle) || null, zeit: (m && m.istZeit) || null, geschaetzt: !!(m && m.geschaetzt), nichtGelesen: gelesen ? null : (m && m.nichtGelesen) || "Stand dieses Profils" },
+      abstand, abstandText: abstand == null ? NICHT_GELESEN : abstand > 0 ? `${inEinheit(abstand, einheit)} ${einheit === "h" && haelt.some((h) => h.art === "glied") ? "fehlen" : "über dem Soll"}` : "im Soll",
+      gemessenBei: g && (e.glieder.length !== 1) ? g.label : null,   // un profil de plusieurs maillons (ou la Leitung) : lequel ces heures mesurent
+      unterwegs: g && istZahl(g.offenStunden) && g.offenStunden > 0 ? g.offenStunden : null,
+      zieleText: zl.length ? `${zl.filter((z) => z.stand === "erreicht").length} von ${zl.length} Zielen erreicht` : null,
+      faelle: e && istZahl(e.faelle) ? e.faelle : null, totzeit: (e && e.totzeit) || null, verlust, verlustText: verlust == null ? NICHT_GELESEN : verlust > 0 ? `${stdText(verlust)} verloren` : "keine Stunde verloren",
+      gewicht: { anteil, text: p === "chefin" && !anteil ? "Regelt das Ganze" : anteil == null ? NICHT_GELESEN : anteil > 0 ? `${zahlText(R1(anteil * 100))} % der verlorenen Stunden` : "verliert keine Stunde" },
+      ziele: zl, bremst, zustand, zustandText: ZUSTAND_WORT[zustand],
+      module: IST_MODULE[p].map((id) => MODULE.find((x) => x.id === id)).map((x) => ({ id: x.id, label: x.label, ansicht: x.ansicht })),
+      hebel: liste(hebel[p]).map((h) => { const z = katalog && h.katalog ? katalog.get(h.katalog) : null;
+        return { text: h.text, zeile: h.katalog || null, imKatalog: katalog ? !!z : null, stufe: z ? stufeVon(z, autonomie) : { stufe: null, text: NICHT_GELESEN } }; }),
+    };
+  });
+  const o = stand && stand.summe && istZahl(stand.summe.verlust) ? stand.summe.organisation : null;
+  return { kreise: roh, gelesen: roh.filter((k) => !k.ist.nichtGelesen).length, engpass,
+    summe: o ? { verlust: stand.summe.verlust, rest: istZahl(o.rest) ? o.rest : null, gruende: liste(o.gruende), stimmt: stand.summe.stimmt === true } : null };
+}
+/** Le goulot de l'état commun : sa clé. */
+export const engpassVon = (stand) => (stand && stand.engpass && stand.engpass.key) || null;
+
+export const MAX_AKTIONEN = 3;
+/** Trois actions au plus, par heures débloquées (inconnues en dernier, dites) ; même heures : l'ordre reçu. */
+export function dreiAktionen(aktionen) {
+  if (!Array.isArray(aktionen)) return null;
+  return liste(aktionen).map((a, i) => ({ a, i, h: istZahl(a.stunden) ? a.stunden : null }))
+    .sort((x, y) => (y.h == null ? -1 : y.h) - (x.h == null ? -1 : x.h) || x.i - y.i).slice(0, MAX_AKTIONEN)
+    .map(({ a, h }) => ({ id: a.id, text: txt(a.text) || NICHT_GELESEN, stunden: h, stundenText: h == null ? "Stunden nicht gemessen" : `löst ${stdText(h)}`,
+      geschaetzt: a.stundenArt === "geschaetzt" || a.geschaetzt === true, anzahl: istZahl(a.anzahl) ? a.anzahl : null, aktion: a.aktion || null }));
+}
+
+/**
+ * « Mein Zwilling » : le Planspiel filtré sur un profil.
+ * eingabe : { profil, kreise (profilKreise), arbeit: { gelesen, aktionen, stumm, faelle } | null, last (lastJeProfil) }
+ * → null (profil inconnu) | { profil, name, kreis, aktionen (null = nicht gelesen), last, uebernimmt:[…], erledigt:{ wahr, satz, offen:[raisons] } }
+ */
+export function meinZwilling({ profil, kreise = null, arbeit = null, last = null } = {}) {
+  const k = liste(kreise && kreise.kreise).find((x) => x.profil === profil);
+  if (!k) return null;
+  const da = !!arbeit && arbeit.gelesen === true && Array.isArray(arbeit.aktionen);
+  const offen = [];
+  if (!da) offen.push("Die Liste der Aufgaben ist nicht gelesen.");
+  else {
+    const n = istZahl(arbeit.faelle) ? Math.max(arbeit.faelle, arbeit.aktionen.length) : arbeit.aktionen.length;
+    if (n) offen.push(n === MAX_AKTIONEN && !istZahl(arbeit.faelle) ? "3 oder mehr Fälle sind offen." : `${n} ${n === 1 ? "Fall ist" : "Fälle sind"} offen.`);   // l'état commun en garde trois au plus
+    if (liste(arbeit.stumm).length) offen.push(`${arbeit.stumm.length} ${arbeit.stumm.length === 1 ? "Quelle ist" : "Quellen sind"} nicht gelesen.`);
+  }
+  const nicht = k.ziele.filter((z) => z.stand === "nicht_gemessen" || z.stand === "nicht_messbar").length, abw = k.ziele.filter((z) => z.stand === "abweichung").length;
+  if (!k.ziele.length) offen.push("Die Ziele sind nicht gelesen.");
+  if (abw) offen.push(`${abw} ${abw === 1 ? "Ziel ist" : "Ziele sind"} nicht erreicht.`);
+  if (nicht) offen.push(`${nicht} ${nicht === 1 ? "Ziel ist" : "Ziele sind"} nicht gemessen.`);
+  if (k.faelle > 0 && !offen.some((x) => x.endsWith(" offen."))) offen.push(`${k.faelle} ${k.faelle === 1 ? "Fall ist" : "Fälle sind"} offen.`);
+  if (k.abstand != null && k.abstand > 0) offen.push(`Der Stand liegt neben dem Soll: ${k.abstandText}`);
+  if (k.verlust > 0) offen.push(`Hier gehen Stunden verloren: ${stdText(k.verlust)}`);
+  if (k.haelt.length && k.ist.nichtGelesen) offen.push("Der Stand der Stunden ist nicht gelesen.");   // sans maillon ni condition : les objectifs suffisent
+  if (da && arbeit.alleWahr === false && !offen.length) offen.push("Noch ist nicht alles gemessen.");
+  const l = last && last[profil];
+  return { profil, name: k.name, kreis: k, aktionen: da ? dreiAktionen(arbeit.aktionen) : null, last: l || null,
+    uebernimmt: l ? l.von.map((p) => ({ profil: p, name: nameVon(p), zeilen: last[p].abgegeben })) : [],
+    erledigt: { wahr: offen.length === 0, satz: offen.length === 0 ? "Alles erledigt" : "Noch nicht alles erledigt", offen } };
+}

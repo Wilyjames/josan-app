@@ -15,7 +15,7 @@ export const ANTRAEGE_LESEN_SCHALTER = "fix:planspiel_innen_antraege_lesen_1220"
 export const ANTRAEGE_KEY = "state:sonstige_antraege";   // la clé de sonstigeAntraegeRepository (SONSTIGE_KEY), littérale : ce module n'importe pas ce dépôt
 export const ANTRAEGE_FELDER = Object.freeze(["id", "mitarbeiterId", "name", "typ", "status", "zielMitarbeiterId", "createdAt", "updatedAt"]);
 
-const PAIE = /vorschuss|gehalt|abschlag|abzug|zahlung|auszahl|verdienst|pr[äa]mie|zulage|spesen/i;
+export const PAIE_ANTRAG = /vorschuss|gehalt|abschlag|abzug|zahlung|auszahl|verdienst|pr[äa]mie|zulage|spesen/i;
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 
 /** La clé, lue comme toutes les autres (read_from) : seul « an » allume ; illisible = AUS. */
@@ -29,7 +29,7 @@ export function antraegeAufbereiten(roh) {
   const aus = [];
   for (const a of roh.antraege) {
     if (!istObj(a) || a.geloescht) continue;
-    if (PAIE.test(String(a.typ == null ? "" : a.typ))) continue;   // paie : ne sort jamais, pas même comptée
+    if (PAIE_ANTRAG.test(String(a.typ == null ? "" : a.typ))) continue;   // paie : ne sort jamais, pas même comptée
     const z = {};
     for (const f of ANTRAEGE_FELDER) if (a[f] != null) z[f] = a[f];
     aus.push(z);

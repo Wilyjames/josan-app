@@ -7,7 +7,7 @@
 
 **Retour / Rückweg** : « aus » ou absente → `teil.js` n'est jamais chargé : aucun module inscrit, rien de chargé ni de lu, aucun pied,
 aucune ligne sur la carte (banc AUS). Retrait complet : le dossier `ville-module-ressourcen/`, `compte4/lots/ville-module-ressourcen.js`, cette fiche ;
-`ville-module/`, `host/pied1221/villeModul1222.js`, `stapel` (`host/innenPied1221.js`) et la ligne `A.villeModul` (`p1b-app.js`) sont
+`ville-module/`, `host/pied1221/villeModul1222.js` et la ligne `A.villeModul` (`p1b-app.js`) sont
 communs à K1, K2 et K3 : ils partent avec le dernier paquet.
 
 **Pourquoi** : recette 9.1. Concept V1 ch. 6 : « Aucun module ne reste en dehors. Pour chacun, voici ce que le Zwilling y fait. » Les

@@ -45,6 +45,10 @@ async function verlauf(aktion, ref, vorher, nachher, grund) {
   } catch { /* le journal du serveur (zwilling_regler_verlauf) garde la trace */ }
 }
 
+/** Clé fix:frist_entfernen_1222 (AUS : la réponse d'hier). */
+export const FRIST_ENTFERNEN_SCHALTER = "fix:frist_entfernen_1222";
+const fristEntfernenAn = () => { try { return schalterAn(FRIST_ENTFERNEN_SCHALTER) === true; } catch { return false; } };
+
 /** Les portes. `rpc` : bancs et scène ; sinon le vrai serveur. */
 export function reglerPorten(rpc = echtesRpc) {
   const t = (n, a) => tor(n, a, rpc);
@@ -53,7 +57,10 @@ export function reglerPorten(rpc = echtesRpc) {
     ziel: (modell) => t("zwilling_regler_ziel", { p_modell: modell }),
     autonomieLesen: () => freigabeTor("zwilling_autonomie_lesen", {}, zwillingBuero, () => t("zwilling_autonomie_lesen", {})),
     async fristSetzen({ art, element, portee = "firma", ref = "", wert, einheit = "werktage", grund = "" }) {
-      const r = await t("zwilling_frist_setzen", { p_art: art, p_element: element, p_portee: portee, p_portee_ref: ref, p_wert: wert, p_einheit: einheit, p_grund: grund || null });
+      let leer = false;   // fix:frist_entfernen_1222 : une Frist enlevée sans valeur de départ → le serveur répond « null » : c'est fait, pas un échec
+      const mitLeer = async (n, a) => { const d = await rpc(n, a); leer = d == null; return d; };
+      let r = await tor("zwilling_frist_setzen", { p_art: art, p_element: element, p_portee: portee, p_portee_ref: ref, p_wert: wert, p_einheit: einheit, p_grund: grund || null }, mitLeer);
+      if (r.fehler && leer && wert == null && fristEntfernenAn()) r = { entfernt: true };
       if (!r.fehler) await verlauf("zwilling_frist", `${art}:${element}@${portee}`, null, { wert, einheit }, grund || null);
       return r;
     },
