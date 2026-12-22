@@ -7,7 +7,7 @@
 // ============================================================
 import { ART } from "../_vertrag.js";
 import { txt, gleich, datum, wocheText, TAGE, tagIso, HandNein, HandUnklar, neinWenn, eingeplantUrteil } from "../form.js";
-import { wocheStellen } from "./plan.js";
+import { wocheStellen, ruheVorher } from "./plan.js";
 
 const ort = (w) => ({ block: Number(w.block), tag: Number(w.tag), pi: Number(w.pi) });
 const appWoche = (p, tag) => ((p.fenster() || {}).weeks || []).find((x) => x && x.tag === tag) || null;
@@ -50,7 +50,8 @@ export const besetzen = {
     if (!woche) return null;
     const l = m.lage(woche, ort(w));
     // `abwesender` : le même nom que « Ersatz einsetzen » (la base de « Wenn? », wennEinsHand1222.js) ; `person` : l'ancien nom
-    return l ? { person: l.abwesender, abwesender: l.abwesender, funktion: l.funktion, datum: tagIso(woche.monday, w.tag), baustelle: titelVon(woche, w), ...(await schonNein(w, l, p, woche)) } : { person: "", abwesender: "", funktion: "", datum: "", baustelle: "" };
+    const achtung = l ? await ruheVorher(p, w, w.name, l.abwesender ? "abgerechnet" : "gemeldet") : "";
+    return l ? { person: l.abwesender, abwesender: l.abwesender, funktion: l.funktion, datum: tagIso(woche.monday, w.tag), baustelle: titelVon(woche, w), ...(await schonNein(w, l, p, woche)), ...(achtung ? { achtung } : {}) } : { person: "", abwesender: "", funktion: "", datum: "", baustelle: "" };
   },
   pruefen(w, l, p) {
     if (!l.datum) return { schirm: "Diese Zeile gibt es im Wochenplan nicht. Neue Zeilen legst du dort an." };
@@ -67,7 +68,7 @@ export const besetzen = {
     if (r.ok === null && f.week && f.week.tag === w.weekTag) return `Die App konnte nicht prüfen, ob ${w.name} hier eingeplant werden darf.`;
     return "";
   },
-  satz: (w, l) => `${w.name} ${txt(w.statt) ? `arbeitet statt ${w.statt}` : "arbeitet"} am ${TAGE[Number(w.tag)] || "Tag"}, ${l && l.datum ? datum(l.datum) : wocheText(w.weekTag)}${l && l.baustelle ? `, auf ${l.baustelle}` : ""}.`,
+  satz: (w, l) => `${w.name} ${txt(w.statt) ? `arbeitet statt ${w.statt}` : "arbeitet"} am ${TAGE[Number(w.tag)] || "Tag"}, ${l && l.datum ? datum(l.datum) : wocheText(w.weekTag)}${l && l.baustelle ? `, auf ${l.baustelle}` : ""}.${l && l.achtung ? ` ${l.achtung}` : ""}`,
   betroffen: (w) => [w.statt, w.name],
   zurueck: { moeglich: true, satz: "Rückgängig möglich, solange niemand die Schicht danach ändert." },
   async tun(w, l, p) {

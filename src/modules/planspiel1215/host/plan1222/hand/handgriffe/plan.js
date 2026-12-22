@@ -22,13 +22,20 @@ export async function wocheStellen(p, tag) {
 export const abwesendGemeldet = (liste, name, tag) => liste.some((a) => a && gleich(a.name, name) && !a.deletedAt && !["abgelehnt", "storniert"].includes(txt(a.status))
   && (!tag || (txt(a.von) && txt(a.von) <= tag && tag <= (txt(a.bis) || txt(a.von)))));
 
+/** « Achtung: … weniger als 11 Stunden Ruhe » pour la phrase du geste ; "" si une étape avant change déjà cette semaine (jugé alors par la porte) ou si rien n'est lisible. */
+export async function ruheVorher(p, w, name, feld) {
+  const f = p.fenster() || {}, week = wocheApp(p, w.weekTag);
+  if (!txt(name) || !week || typeof p.einplanen !== "function" || (p.davor || []).some((a) => { const x = (a && a.werte) || {}; return gleich(x.statt, name) || gleich(x.abwesender, name); })) return "";
+  try { const e = await p.einplanen(); return typeof e.ruheAchtung === "function" ? e.ruheAchtung({ week, ...ort(w), name, wochen: f.weeks, feld }) : ""; } catch { return ""; }
+}
 export const ersatz = {
   art: ART.ersatz, titel: "Ersatz einsetzen", bereich: "plan", neu: [["plan"], ["ketten"]],
   async lesen(w, p) {
     const [m, woche] = await Promise.all([p.plan(), p.woche(w.weekTag)]);
     if (!woche) return null;
     const l = m.lage(woche, ort(w));
-    return l ? { ...l, datum: tagIso(woche.monday, w.tag) } : { abwesender: "", funktion: "", datum: "" };
+    const achtung = l ? await ruheVorher(p, w, w.ersatz, "abgerechnet") : "";
+    return l ? { ...l, datum: tagIso(woche.monday, w.tag), ...(achtung ? { achtung } : {}) } : { abwesender: "", funktion: "", datum: "" };
   },
   pruefen(w, l, p) {
     if (!l.abwesender) return "Diese Schicht steht nicht mehr im Wochenplan.";
@@ -42,7 +49,7 @@ export const ersatz = {
     if (r.ok === null && f.week && f.week.tag === w.weekTag) return `Die App konnte nicht prüfen, ob ${w.ersatz} hier eingeplant werden darf.`;
     return "";
   },
-  satz: (w, l) => `${w.ersatz} arbeitet statt ${w.abwesender} (${wannText(w, l)}).`,
+  satz: (w, l) => `${w.ersatz} arbeitet statt ${w.abwesender} (${wannText(w, l)}).${l && l.achtung ? ` ${l.achtung}` : ""}`,
   betroffen: (w) => [w.abwesender, w.ersatz],
   zurueck: { moeglich: true, satz: "Rückgängig möglich, solange niemand die Schicht danach ändert." },
   async tun(w, l, p) {

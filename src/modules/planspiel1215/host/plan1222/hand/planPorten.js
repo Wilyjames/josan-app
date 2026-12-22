@@ -2,7 +2,8 @@
 import { planSchreibenTuer } from "../../../../../lib/assistent/planTuer.js";
 import { planZuruecknehmenTuer } from "../../../../../lib/assistent/planZurueck.js";
 import { planBestaetigungTuer } from "../../../../assistent/planBestaetigt.js";
-import { arbzgZelle } from "../../../../assistent/arbzgZelle.js";
+import { arbzgZelle, wocheMitZelle } from "../../../../assistent/arbzgZelle.js";
+import { arbzgSchreibPruefung, wochenNachbarn } from "../../../../../lib/arbzgSchreiben.js";
 import { kontingentZelle } from "../../../../../lib/planung/vertragsKontingent.js";
 import { schonEingeplantAmTag } from "../../../../antraege/logic.js";
 import { ausstehendeSchreibungen, schreibFehlerText } from "../../../../../lib/storage.js";
@@ -26,6 +27,13 @@ export function stundenNein({ week, block, tag, pi, name, stammdaten, drole, woc
   if (!a.erlaubt) return a.grund;
   const k = kontingentZelle({ ...o, sd: stammdaten });
   return k.erlaubt ? "" : k.freigabeMoeglich ? `${k.text} Eine Freigabe gibt es nur im Wochenplan.` : k.text;
+}
+/** Moins de 11 h de repos avec ce geste, selon le juge de l'app (arbzgSchreiben.js) : dit AVANT le Ja, aussi à qui a droit à l'exception ou quand la porte est éteinte.
+ *  "" = rien à dire. N'empêche rien de plus que l'app. */
+export function ruheAchtung({ week, block, tag, pi, name, wochen, feld }) {
+  const neu = wocheMitZelle(week, block, pi, tag, feld, name); if (!neu) return "";
+  const { verstoesse } = arbzgSchreibPruefung({ alt: week, neu, ...wochenNachbarn(wochen, week) });
+  return verstoesse.some((v) => v.name.trim().toLowerCase() === String(name).trim().toLowerCase() && v.regeln.includes("ruhe")) ? `Achtung: ${name} hat dann weniger als 11 Stunden Ruhe zwischen zwei Schichten.` : "";
 }
 export async function hatZugesagt(week, w) {
   const d = (await bestaetigungRepository.list(week.tag)) || {}, s = wochenStatus(week, d.conf || {}, d.conf2 || {}).get(`${week.tag}_${Number(w.block)}_${Number(w.tag)}_${Number(w.pi)}`);
