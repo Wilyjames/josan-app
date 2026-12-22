@@ -7,6 +7,7 @@
 //   wartet_mensch la Weitergabe, un Ja ou une correction manque       wartet_fakt    l'étape ne se ferme que sur un fait, pas encore là
 //  Rouge l'emporte sur orange ; un point peut avoir deux motifs (en retard ET attend un fait), le premier est le principal.
 // ============================================================
+import { heuteVon } from "./katalog700.js";
 import { MOTIV, MOTIV_TEXT, datumText, tageText, seitText, endeText } from "./worte.js";
 import { ALARM, LOHN_NIE_GESPIELT, rattachement } from "./rattachement.js";
 import { modellVon } from "./zuordnung.js";
@@ -71,7 +72,7 @@ function punkt(d, umfeld) {
   }
   const motive = [...rot, ...orange];
   return {
-    id: d.id, name: d.name, ablauf: d.ablauf, kettenCode: d.kettenCode || null, modell: { ...zu, name: modell ? modell.name : null }, ort,
+    id: d.id, name: d.name, ablauf: d.ablauf, kettenCode: d.kettenCode || null, modell: { ...zu, name: modell ? modell.name : null }, heute: d.kettenCode ? null : heuteVon(d.ablauf, s), ort,
     schritt: { nr: s.nr, position: i + 1, von: schritte.length, titel: s.titel, funktion, profile, ende, stand: s.stand },
     traeger: { ...tr, text: traegerText(tr) }, frist, zustand: rot.length ? "rot" : orange.length ? "orange" : "gruen", motive,
     fertig: schritte.filter((x) => DURCH.has(x.stand)).length, seit: s.seit, alarm: ALARM.includes(zu.ablauf), lohn,

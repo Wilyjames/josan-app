@@ -9,30 +9,53 @@ import { createRoot } from "react-dom/client";
 import { standSammeln } from "../register.js";
 import { ablaeufeAus } from "./daten.js";
 import { pastillen } from "./pastillen.js";
+import { folgenAus, neueFolgen, trajekte } from "./folgen.js";
+import { folgenRoh } from "./folgenLesen.js";
 import { AblaufWeg, AblaufVorgaenge, Laeuft } from "./ansicht/Panel.jsx";
 
 const PLATZ = "data-pab-platz", ANSICHT = { laeuft: Laeuft, was: AblaufWeg, passiert: AblaufVorgaenge };
 const leer = (art, id = "") => `<div ${PLATZ}="${art}" data-pab-id="${id}"></div>`;
 let APP = null, WAHL = null, STAND = { q: undefined, wert: null };
+let FOLGEN, FOLGEN_VON = null, FOLGEN_AM = 0;
 const VUE = new Map(), SCROLL = new Map();
 
 const plan = () => (typeof window !== "undefined" ? window.PL : null) || null;
 export const kontextJetzt = () => (APP ? kontext() : null);
+/** Les traits d'un incident choisi, sur la carte de la ville (sa fonction de liens, ses couleurs) ; rien de choisi → effacés. */
+function leuchten() {
+  const K = (plan() || {}).karte; if (!K || !K.bezuege) return;
+  const g = WAHL && WAHL.startsWith("folge.") && FOLGEN ? FOLGEN.gruppen.find((x) => x.typ === WAHL.slice(6)) : null, l = trajekte(g);
+  K.waehlen(g ? g.ort : null); K.bezuege(g ? l : null); K.fokus(g ? [g.ort, ...l.map((x) => x.nach)] : null);
+}
+/** Recalculer quand la ville a relu, au plus toutes les 20 s ; un incident arrivé entre deux lectures part en signal vers ses profils. */
+function folgenHolen() {
+  const app = APP, q = app._q; if (!q || FOLGEN_VON === q || Date.now() - FOLGEN_AM < 20000) return;
+  FOLGEN_VON = q; FOLGEN_AM = Date.now();
+  folgenRoh(app).catch(() => null).then((roh) => {
+    if (APP !== app) return;
+    const PL = plan(), K = PL && PL.karte, alt = FOLGEN;
+    FOLGEN = folgenAus(roh, { profil: app._profil, mitBaustelle: !!app._profil && app._profil !== "mitarbeiter", hatOrt: (o) => !!(PL && PL.ORT.has(o)) });
+    if (K && K.fxSignal) for (const g of neueFolgen(alt, FOLGEN)) for (const [i, t] of trajekte(g).entries()) K.fxSignal(t.von, t.nach, { spaeter: i * 0.25 });
+    malen(); if (WAHL && WAHL.startsWith("folge.")) leuchten();
+  });
+}
 /** L'état commun, une fois par lecture. */
 function stand(app) { const q = app._q || null; if (STAND.q !== q) STAND = { q, wert: q ? standSammeln(app) : null }; return STAND.wert; }
-const kontext = () => ({ app: APP, stand: stand(APP), profil: APP._profil || null, wahl: WAHL, waehlen, neu: malen, schmal: true });
+const kontext = () => ({ app: APP, stand: stand(APP), profil: APP._profil || null, wahl: WAHL, waehlen, neu: malen, schmal: true, folgen: FOLGEN });
 
 export function waehlen(id) {
   const PL = plan();
   if (id && id.startsWith("abl.")) { if (PL && PL.ruf && PL.info && PL.info(id)) { PL.ruf("geh", id, "was"); return; } }   // dans l'app ces fiches n'existent pas : le trajet s'ouvre dans « Läuft »
-  WAHL = id || null;
+  const vorher = WAHL; WAHL = id || null;
   if (WAHL && PL && PL.ruf && !document.querySelector(`.ps1215 [${PLATZ}="laeuft"]`)) PL.ruf("frage", "laeuft");
   SCROLL.set("laeuft|", 0); malen();
   if (WAHL) { const v = VUE.get("laeuft"), el = v && v.el.closest(".pl-blatt-i"); if (el) el.scrollTop = 0; }
+  if ([vorher, WAHL].some((x) => x && x.startsWith("folge."))) leuchten();
 }
 
 function malen() {
   if (!APP || typeof document === "undefined") return;
+  folgenHolen();
   for (const platz of document.querySelectorAll(`.ps1215 [${PLATZ}]`)) {
     const art = platz.getAttribute(PLATZ), id = platz.dataset.pabId, Teil = ANSICHT[art], s = `${art}|${id}`;
     if (!Teil) continue;
@@ -72,11 +95,18 @@ function hoeren(wurzel) {
   wurzel.addEventListener("click", zug, true); wurzel.addEventListener("keydown", zug, true);
 }
 
+/** La ville nous appelle AVANT la fin de sa première lecture (app._q encore vide) : on redessine et on calcule quand elle est là. */
+function warten(app, versuch = 0) {
+  if (APP !== app || versuch >= 240) return;
+  if (!app._q) { setTimeout(() => warten(app, versuch + 1), 500); return; }
+  if (versuch) malen();
+}
+
 /** Appelé à chaque lecture de la ville ; la ville peut démarrer après : on l'attend au plus une minute. */
 export function stadtAnbinden(app, versuch = 0) {
   APP = app;
   const PL = plan(), wurzel = typeof document !== "undefined" ? document.querySelector(".ps1215") : null;
   if (!PL || !PL.app || !PL.appLeben || !wurzel || !wurzel.querySelector(".pl-frage")) { if (versuch < 120 && typeof window !== "undefined") setTimeout(() => { if (APP === app) stadtAnbinden(app, versuch + 1); }, 500); return false; }
-  huellen(PL); hoeren(wurzel); malen();
+  huellen(PL); hoeren(wurzel); malen(); warten(app);
   return true;
 }

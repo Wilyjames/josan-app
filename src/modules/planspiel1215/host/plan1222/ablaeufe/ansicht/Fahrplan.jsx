@@ -1,28 +1,22 @@
-// PLANSPIEL · PLAN 1222 · ABLÄUFE — les 53 modèles : un Ablauf choisi se lit comme un trajet entre fonctions, étape par étape.
+// PLANSPIEL · PLAN 1222 · ABLÄUFE — les Abläufe d'aujourd'hui (Heute.jsx), les modèles qui portent Frist et fin, les 10 Ketten. Un modèle se lit comme un trajet entre fonctions, étape par étape.
 //  Abszisse = l'ordre des étapes ; une ligne = une fonction qui y participe. Les Vorgänge en cours sont posés sur leur étape.
 import { useState } from "react";
 import { Etikett, Reiter, Zeichen } from "../../design/Bauteile.jsx";
 import { linksJe } from "../index.js";
 import { tageText } from "../worte.js";
 import { useAblaeufe, PSD } from "./haken.js";
+import { Bahnen } from "./Bahnen.jsx";
+import Heute from "./Heute.jsx";
+import { katalogHeute } from "../katalog700.js";
 import "./ablaeufe.css";
 
 const gross = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const ZUSTAND_RANG = { rot: 0, orange: 1, gruen: 2 };
 
 export function Trajekt({ modell, punkte, fristen, k }) {
-  const zeilen = [...new Set(modell.schritte.map((s) => s.funktion))], n = modell.schritte.length;
   return (
-    <div className="pab-fahrplan" style={{ "--spalten": n, "--zeilen": zeilen.length }}>
-      <svg className="pab-linie" viewBox={`0 0 ${n} ${zeilen.length}`} preserveAspectRatio="none" aria-hidden="true">
-        <polyline points={modell.schritte.map((s, i) => `${i + 0.5},${zeilen.indexOf(s.funktion) + 0.5}`).join(" ")} />
-      </svg>
-      {zeilen.map((f, r) => <span key={f} className="pab-funktion" style={{ gridRow: r + 1 }}><span>{modell.schritte.find((s) => s.funktion === f).funktionName}</span></span>)}
-      {modell.schritte.map((s, i) => {
-        const hier = punkte.filter((p) => p.modell.ablauf === modell.id && p.modell.nr === s.nr).sort((a, b) => ZUSTAND_RANG[a.zustand] - ZUSTAND_RANG[b.zustand]);
-        return <span key={s.nr} className="pab-station" style={{ gridColumn: i + 2, gridRow: zeilen.indexOf(s.funktion) + 1 }}><b>{s.nr}</b>
-          {hier.length ? <span className="pab-zuege">{hier.map((p) => <button key={p.id} type="button" className="pab-zug" aria-label={`${p.name}, hier`} title={p.name} onClick={() => k.waehlen(`vorgang.${p.id}`)}><Zeichen zustand={PSD[p.zustand]} /></button>)}</span> : null}</span>;
-      })}
+    <div className="pab-weg-ganz">
+      <Bahnen schritte={modell.schritte} hier={(s) => punkte.filter((p) => p.modell.ablauf === modell.id && p.modell.nr === s.nr)} k={k} />
       <ol className="pab-schritte">{modell.schritte.map((s) => {
         const f = fristen.je.get(`${modell.id}#${s.nr}`);
         return (
@@ -65,8 +59,8 @@ function Ketten({ m }) {
 export default function Fahrplan({ k }) {
   const m = useAblaeufe(k), punkte = m.punkte || [];
   const erst = punkte.find((p) => p.modell.ablauf && p.zustand !== "gruen") || punkte.find((p) => p.modell.ablauf);
-  const [wahl, setWahl] = useState(null), [reiter, setReiter] = useState("modelle");
   const vonAussen = k.wahl && k.wahl.startsWith("abl.") ? k.wahl.slice(4) : null;
+  const [wahl, setWahl] = useState(null), [reiter, setReiter] = useState(vonAussen ? "modelle" : "heute");
   const id = wahl || (vonAussen && m.modelle.some((x) => x.id === vonAussen) ? vonAussen : null) || (erst ? erst.modell.ablauf : "wochenplan_bestaetigung");
   const modell = m.modelle.find((x) => x.id === id);
   const ohneSchritt = punkte.filter((p) => p.modell.ablauf === id && !modell.schritte.some((s) => s.nr === p.modell.nr));
@@ -78,8 +72,8 @@ export default function Fahrplan({ k }) {
   );
   return (
     <section className="pab-plan">
-      <Reiter name="Abläufe und Ketten" an={reiter} onWahl={setReiter} liste={[{ id: "modelle", name: `${m.modelle.length} Abläufe` }, { id: "ketten", name: `${m.ketten.length} Ketten` }]} />
-      {reiter === "ketten" ? <Ketten m={m} /> : (
+      <Reiter name="Abläufe und Ketten" an={reiter} onWahl={setReiter} liste={[{ id: "heute", name: `${katalogHeute().ablaeufe.length} Abläufe` }, { id: "modelle", name: `${m.modelle.length} Vorlagen` }, { id: "ketten", name: `${m.ketten.length} Ketten` }]} />
+      {reiter === "ketten" ? <Ketten m={m} /> : reiter === "heute" ? <Heute m={m} k={k} wahlVon={(x) => { setWahl(x); setReiter("modelle"); }} /> : (
         <div className="pab-plan-innen">
           {k.schmal ? <details className="pab-andere" key={id}><summary>Anderen Ablauf wählen</summary>{auswahl}</details> : auswahl}
           <div className="pab-plan-blatt">
