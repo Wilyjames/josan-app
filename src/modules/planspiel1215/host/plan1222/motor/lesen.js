@@ -52,7 +52,7 @@ export async function motorLesen({ profil = "", schon = null, leser = MOTOR_LESE
     profil === ALARM_PROFIL ? sicher(leser.unfaelle) : null,
     s.karte || sicher(leser.karte),
   ]);
-  return { leitung: L, netzVerlauf: V, autonomie: S, auftraege: Array.isArray(A) ? A : null, stand, unfaelle, karte, modelle: Array.isArray(s.modelle) ? s.modelle : null, profilNamen: DROLE_LABEL, ansichten: ansichtenVon(profil), elemente: FICHE.elemente, dossiers: s.dossiers && !s.dossiers.fehler && Array.isArray(s.dossiers.ketten) ? s.dossiers.ketten : null };
+  return { leitung: L, netzVerlauf: V, autonomie: S, auftraege: Array.isArray(A) ? A : null, stand, unfaelle, karte, modelle: Array.isArray(s.modelle) ? s.modelle : null, profilNamen: DROLE_LABEL, autopilotStufen: leitung ? s.autopilotStufen || null : null, ansichten: ansichtenVon(profil), elemente: FICHE.elemente, dossiers: s.dossiers && !s.dossiers.fehler && Array.isArray(s.dossiers.ketten) ? s.dossiers.ketten : null };
 }
 /** Ce que les écrans montrent : les intérieurs que la ville sait déjà lire, l'un après l'autre (aucune requête neuve). Un refus = null. */
 export async function schirmeLesen(app) {

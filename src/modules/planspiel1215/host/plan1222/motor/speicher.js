@@ -10,7 +10,7 @@ const schonGelesen = (app) => { try { return (app && app._q) || null; } catch { 
 export function motorSpeicher({ laden = () => import("./lesen.js"), uhr = Date.now, versteckt = () => typeof document !== "undefined" && document.hidden } = {}) {
   let q = null, modell = null, wer = { profil: "", namen: false, app: null }, zahl = 0, ab = null, uhrwerk = null, lauf = 0, tief = 0, schirme = undefined;
   const hoerer = new Set();
-  const rechnen = () => { modell = q ? motorModell({ ...q, innen: schirme ? schirme.innen : null, schichten: schirme ? schirme.schichten : null, schirmeLaden: schirme === undefined }, { jetzt: uhr(), profil: wer.profil, namen: wer.namen }) : null; stellen(); for (const f of [...hoerer]) f(); };
+  const rechnen = () => { modell = q ? motorModell({ ...q, innen: schirme ? schirme.innen : null, schichten: schirme ? schirme.schichten : null, schirmeLaden: schirme === undefined, folgen: (wer.app && wer.app.folgen) || null }, { jetzt: uhr(), profil: wer.profil, namen: wer.namen }) : null; stellen(); for (const f of [...hoerer]) f(); };
   function stellen() {
     clearTimeout(uhrwerk); uhrwerk = null;
     const n = zahl && modell && modell.lauf.naechster ? modell.lauf.naechster.zeit : null; if (n == null) return;
@@ -19,7 +19,7 @@ export function motorSpeicher({ laden = () => import("./lesen.js"), uhr = Date.n
   }
   async function lesen(frisch) {
     const meine = ++lauf, s = schonGelesen(wer.app);
-    let r; try { const L = await laden(); if (meine === lauf && zahl && !ab) ab = L.motorHoeren((stand) => { if (q) { q = { ...q, stand }; rechnen(); } }); r = await L.motorLesen({ profil: wer.profil, schon: frisch && s ? { karte: s.karte, modelle: s.modelle, dossiers: s.dossiers } : s }); } catch { r = q || {}; }
+    let r; try { const L = await laden(); if (meine === lauf && zahl && !ab) ab = L.motorHoeren((stand) => { if (q) { q = { ...q, stand }; rechnen(); } }); r = await L.motorLesen({ profil: wer.profil, schon: frisch && s ? { karte: s.karte, modelle: s.modelle, dossiers: s.dossiers, autopilotStufen: s.autopilotStufen } : s }); } catch { r = q || {}; }
     if (meine === lauf && zahl) { q = r; rechnen(); if (tief) lesenSchirme(); }
   }
   /** Les écrans : seulement quand une place les montre (l'ouverture de la ville n'attend rien). */
