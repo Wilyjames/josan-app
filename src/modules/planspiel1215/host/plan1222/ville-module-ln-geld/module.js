@@ -193,7 +193,7 @@ export const MODULE_LN_GELD = Object.freeze([
   m("postfach", "LN-Postfach", "prof.lnb", ["mod.postfach"], "postfach", "Zeigt, welche Leistungsnachweise noch fehlen und wann Nachfassen wirkt.", lnLesen(true), still(lnBefund), { quellen: ["wochen", "stamm", "lnState", "dokumente"] }),
   m("projekte", "Projekte", "prof.projektmanager", ["mod.projekte"], "projekte", "Rechnet voraus, ob die Stunden aus dem Leistungsverzeichnis bis zum Ende reichen, und meldet den Nachtrag rechtzeitig.",
     async ({ basis, heute, profil }) => { const w = await alle(basis, ["projekte", "wochen"]); return { ...w[0], weeks: w[1], heute, namen: namenDarf(profil) }; }, still(projekteBefund), { quellen: ["projekte", "wochen"] }),
-  m("projektierung", "Projektierung", "prof.projektmanager", ["mod.projektierung"], "projekte", "Liest den Bedarf aus dem Sicherungsplan und vergleicht ihn mit dem Wochenplan.",
+  m("projektierung", "Projektierung", "prof.projektmanager", ["mod.projekte"], "projekte", "Liest den Bedarf aus dem Sicherungsplan und vergleicht ihn mit dem Wochenplan.",
     async ({ basis, heute }) => {
       const w = await alle(basis, ["projektierung", "wochen"]);
           const [{ planVon, modellMitKorrekturen }, { schichtenZumPlan, geltung }, { bedarfVon }] = await Promise.all([import("../../../../projektierung/dossier.js"), import("../../../../projektierung/wochenplan.js"), import("../../../../projektierung/besetzung.js")]);
@@ -207,7 +207,7 @@ export const MODULE_LN_GELD = Object.freeze([
       }
       return { dossiers, anzahl: w[0].anzahl };
     }, projektierungAlle, { schwer: true, quellen: ["projektierung", "wochen"] }),
-  m("anschlaege", "Anschläge", "prof.einsatzleiter", ["mod.anschlaege"], "plan", "Zeigt, wer einen Anschlag nicht gelesen hat und welche Schicht das gefährdet.",
+  m("anschlaege", "Anschläge", "prof.einsatzleiter", ["mod.plan"], "plan", "Zeigt, wer einen Anschlag nicht gelesen hat und welche Schicht das gefährdet.",
     async ({ basis, heute }) => {
       const w = await alle(basis, ["anschlaege", "wochen", "stamm"]);
           const [A, { aushangVorSchicht }, { isSakraFn }] = await Promise.all([import("../../../../anschlaege/logic.js"), import("../../../../zwillingRegler/verhalten/aushangVorSchicht.js"), import("../../../../../lib/lohn.js")]);
@@ -217,7 +217,7 @@ export const MODULE_LN_GELD = Object.freeze([
 
   m("ablaeufe", "Abläufe", "prof.teamleiter", ["mod.tagesberichte_team"], "mein_zwilling", "Vergleicht jeden laufenden Ablauf mit seinem Modell: Verzug, übersprungene Schritte, wer aufhält.",
     async ({ app, heute }) => { const q = (app && app._q) || {}; return q.dossiers && Array.isArray(q.dossiers.ketten) ? { dossiers: q.dossiers, verlauf: q.netzVerlauf || null, funktionProfil: FUNKTION_ABTEILUNG, heute } : null; }, ablaufBefund, { ansicht: null, rechte: [], quellen: ["ablaeufe"] }),
-  m("ketten", "Ketten", "prof.teamleiter", ["mod.ketten"], "koord", "Zeigt, bei welchem Schritt eine Kette steht und warum der nächste nicht startet.",
+  m("ketten", "Ketten", "prof.teamleiter", ["mod.koord"], "koord", "Zeigt, bei welchem Schritt eine Kette steht und warum der nächste nicht startet.",
     async ({ basis }) => { const [ketten] = await alle(basis, ["ketten"]); const [{ KETTEN_DEFINITIONEN }, { SCHRITT_WORT }] = await Promise.all([import("../../../../../lib/ketten/repository.js"), import("../../../../ketten/wortlaut.js")]); return { ketten, definitionen: KETTEN_DEFINITIONEN, wort: (s) => SCHRITT_WORT[`kette.schritt.${s.code}`] || s.label || s.code }; }, kettenBefund, { quellen: ["ketten"] }),
   m("koordination", "Koordination", "prof.teamleiter", ["mod.koord"], "koord", "Schlägt eine Aufgabe zur Abnahme vor, sobald ihre Ursache verschwunden ist.", (k) => aufgabenLesen(k, true), koordAufgabenBefund, { quellen: ["koordination"] }),
   m("aufgaben", "Aufgaben", "prof.teamleiter", ["mod.todosall", "mod.todos"], "todos", "Reiht die Aufgaben nach ihrer Wirkung und misst, ob ihr Grund noch besteht.", (k) => aufgabenLesen(k, false), meineAufgabenBefund, { quellen: ["koordination"] }),
@@ -236,15 +236,15 @@ export const MODULE_LN_GELD = Object.freeze([
       const baustellen = [...new Set(allEinsaetze({ weeks: w[1] }).map((e) => e.baustelle).filter(Boolean))];
       return { rechne: (d) => { const b = zuordnungBefund(d); return { ...b, zeilen: (b.zeilen || []).map((z) => ({ ...z, wer: String(z.wer || "").replace(/ \[[a-z_]+\]$/, "") })) }; }, daten: { liste: kostenZuordnungListe({ kostenPositionen: w[0].alleKosten || [], decisions: w[0].zuordnungen || {}, einstellungen: w[0].einstellungen || null, baustellen }), heute } };
     }, rechnen, { schwer: true, quellen: ["statistik", "wochen"] }),
-  m("kosten", "Kosten je Baustelle", "prof.statistiker", ["mod.statkosten"], "statkosten", "Rechnet die Kosten je Baustelle aus dem Gemessenen voraus.", statistik("kosten"), rechnen, { schwer: true, quellen: ["statistik", "geld", "wochen", "stamm"] }),
+  m("kosten", "Kosten je Baustelle", "prof.statistiker", ["mod.statkosten", "mod.kosten"], "statkosten", "Rechnet die Kosten je Baustelle aus dem Gemessenen voraus.", statistik("kosten"), rechnen, { schwer: true, quellen: ["statistik", "geld", "wochen", "stamm"] }),
   m("wirtschaft", "Wirtschaftlichkeit", "prof.statistiker", ["mod.rentab", "mod.finanzen"], "rentab", "Zeigt je Baustelle, was sie bringt, gemessen und vorausgerechnet.", statistik("rentab"), rechnen, { schwer: true, quellen: ["statistik", "geld", "wochen", "stamm"] }),
   m("defizit", "Defizite", "prof.statistiker", ["mod.defizit"], "defizit", "Sagt zu jedem Defizit, an welcher Stelle der Kette es entsteht.", statistik("defizit"), rechnen, { schwer: true, quellen: ["statistik", "geld", "wochen", "stamm"] }),
   m("monat", "Monat", "prof.statistiker", ["mod.monat"], "monat", "Rechnet die Stunden des Monats bis zum letzten Tag voraus.", async ({ basis, heute }) => { const [weeks] = await alle(basis, ["wochen"]); return { weeks, art: "monat", heute }; }, periodeBefund, { quellen: ["wochen"] }),
   m("quartal", "Quartal", "prof.statistiker", ["mod.quartal"], "quartal", "Rechnet die Stunden des Quartals bis zum letzten Tag voraus.", async ({ basis, heute }) => { const [weeks] = await alle(basis, ["wochen"]); return { weeks, art: "quartal", heute }; }, periodeBefund, { quellen: ["wochen"] }),
   m("bilanz", "Bilanz", "prof.chefin", ["mod.bilanz"], "bilanz", "Zählt die Stunden, die durch eine rechtzeitige Entscheidung gehalten wurden.", bilanzLesen, rechnen, { schwer: true, quellen: ["bilanz", "wochen"] }),
-  m("lohn", "Lohn", "g6", ["mod.lohnmonat", "mod.lohnauto", "mod.lohn"], "lohnmonat", "Zeigt nur den Fortschritt: was die Freigabe noch aufhält. Kein Betrag, keine Person.",
+  m("lohn", "Lohn", "g6", ["mod.lohnmonat", "mod.lohnauto", "mod.lohn", "mod.loehne"], "lohnmonat", "Zeigt nur den Fortschritt: was die Freigabe noch aufhält. Kein Betrag, keine Person.",
     async (k) => { const p = await abschlussPunkte(k); return p && { ...p, auFehlt: auZahl(k.app) }; }, lohnBefund, { schwer: true, lohn: true, ansicht: null, quellen: ["wochen"] }),
-  m("abschluss", "Monatsabschluss", "g6", ["mod.abschluss"], "lohnmonat", "Nennt, was den Abschluss aufhält, wer es löst und an welchem Tag er möglich wird.", abschlussPunkte, abschlussBefund, { schwer: true, lohn: true, ansicht: null, quellen: ["wochen"] }),
+  m("abschluss", "Monatsabschluss", "g6", ["mod.lohnmonat"], "lohnmonat", "Nennt, was den Abschluss aufhält, wer es löst und an welchem Tag er möglich wird.", abschlussPunkte, abschlussBefund, { schwer: true, lohn: true, ansicht: null, quellen: ["wochen"] }),
 ]);
 
 /** AU manquantes : le compte déjà agrégé par le serveur (zwilling_messung_q_au_3t) ; aucune demande de maladie n'est lue ici. */
