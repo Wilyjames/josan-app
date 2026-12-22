@@ -58,7 +58,6 @@ export function modulSicht(def, erg = null, { namen = false } = {}) {
 export function hausZeile(sichten) {
   const da = liste(sichten).filter((s) => s.stand === "gelesen");
   if (!da.length) return null;
-  const n = da.reduce((a, s) => a + s.wartet, 0); if (!n && da.some((s) => s.ton === "info")) return null;   // rien ne pouvait être mesuré : jamais « alles frei »
-  const rot = da.some((s) => s.ton === "rot");
-  return n ? { text: `${n} ${n === 1 ? "Fall wartet" : "Fälle warten"}`, klasse: rot ? "z-rot" : "z-gelb" } : da.some((s) => s.teilweise) || da.length < liste(sichten).filter((s) => s.stand !== "kein_recht").length ? { text: "nicht alles geprüft", klasse: "z-leer" } : { text: "alles frei", klasse: "z-ok" };
+  const n = da.reduce((a, s) => a + s.wartet, 0), rot = da.some((s) => s.ton === "rot");
+  return n ? { text: `${n} ${n === 1 ? "Fall wartet" : "Fälle warten"}`, klasse: rot ? "z-rot" : "z-gelb" } : da.some((s) => s.teilweise || s.ton === "info") || da.length < liste(sichten).filter((s) => s.stand !== "kein_recht").length ? { text: "nicht alles geprüft", klasse: "z-leer" } : { text: "alles frei", klasse: "z-ok" };
 }
