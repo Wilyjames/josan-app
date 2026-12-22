@@ -43,7 +43,7 @@ COMPLÉTÉES, rien n'est retiré : une seule LISTE FERMÉE, `src/__tests__/c2-re
 d'import et la suite exacte des onglets). Chaque garde compare `ohneReiterEmoji(aujourd'hui)` à sa base ; un onglet de plus, de
 moins, changé ou déplacé, ou l'import doublé ou absent, fait lever l'aide (ROUGE), et toute autre ligne changée reste ROUGE.
 Gardes touchées (une ligne chacune, sauf ma-optionen) : dossier-audit-3-1219 ③, neu-unten-1221 ④, ecrans-echt-1218 ⑤,
-mz-1218 ⑥, mz-e7-1218 ④, warum-1218 ⑥, terrain-1218 ⑤, dossier-warum-1219 ④, libellen-1218 3b-2, kein-falsches-gruen-1219 ⑥,
+mz-1218 ⑥, mz-e7-1218 ④, lexoffice-tab-1212 ②(a), warum-1218 ⑥, terrain-1218 ⑤, dossier-warum-1219 ④, libellen-1218 3b-2, kein-falsches-gruen-1219 ⑥,
 tb-ersatz-bericht-tag ⑪, l'aide tagesbericht/_patchStand.js (la couche reiterEmoji défaite d'abord ; empreinte sha256 de la base
 inchangée ; sert aussi modul-verhalten-f5b ⑥), ma-optionen-1219 ④ (histoire : un commit hors fusion n'est admis que si son écart
 sur App.jsx est exactement ces compléments et MaHeute.jsx intact). Banc de la liste : `komplemente-1222.test.js` (contre-épreuves).
