@@ -9,7 +9,7 @@ donnée existe ; « nicht gelesen » reste quand la lecture échoue vraiment (ja
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK).
-- **P3 EN COURS** c2/nicht-gelesen-p3-1221 @ a51a4f75b0 (local, pas encore poussé), clé fix:v2_vertretung_nicht_erlaubt_1221.
+- **P3 EN COURS** c2/nicht-gelesen-p3-1221 @ 82e1cc1b6d (local), clé fix:v2_vertretung_nicht_erlaubt_1221.
 
 ## 3. Passé
 - Banc de l'app montée : scripts/c2-nicht-gelesen/{bank,weltKomplett,tabelle}.mjs + ursachen.json (dans P2).
@@ -20,14 +20,13 @@ donnée existe ; « nicht gelesen » reste quand la lecture échoue vraiment (ja
   quellenZeit / QuellenBand / EchtAnsicht (« Büro: … nicht erlaubt ») / compte du bandeau quellenUnten. Banc 19/19 UTC+Berlin.
 
 ## 4. En ce moment
-Voisins P3 (tagesbericht, v2/anschluss, v2/ansicht, lib, architektur, v2/__tests__, zeit ; UTC puis Berlin) + build dist-p3.
-UTC : tagesbericht vert (ziele-porte chromium = flake), anschluss = seulement selbst-lesen-ecran (rouge base). ansicht : la garde
-dossier-warum-1219 ④ exige d'inscrire mes compléments d'EchtAnsicht.jsx dans la liste fermée _echtKomplemente.js : je corrige
-(la ligne 78 d'EchtAnsicht porte déjà d'autres compléments ; inscrire le mien sans casser leur calcul).
+Voisins P3 UTC FINIS : tagesbericht 3121 verts (ziele-porte chromium : flake) ; anschluss seul selbst-lesen-ecran (rouge h81) ;
+ansicht : dossier-warum ④ CORRIGÉ (82e1cc1b6d : ligne 78 laissée intacte, compléments inscrits dans _echtKomplemente.js, 50/50),
+ma-optionen ④ vert seul (charge), recettes chromium c2-recette-an/pose-n à vérifier sur h81 ; lib 9825, architektur 112,
+v2/__tests__ 1076, zeit 181 : verts. Voisins Berlin en cours, puis build dist-p3.
 
 ## 5. Prochaines étapes
-1. Finir la liste fermée (dossier-warum ④ + dossier-warum-aus), relancer ansicht ; recettes chromium c2-recette-an/pose-n et
-   ma-optionen ④ : vérifier sur la base (flakes de charge ?).
+1. Recettes chromium c2-recette-an/pose-n : vérifier sur h81 (flakes de charge ?) ; relancer ansicht avec 82e1cc1b6d.
 2. Voisins Berlin. 3. App montée EL + Verwaltung, 390/1280, UTC/Berlin, AUS vs AN (attendu : « nicht erlaubt », 0 nouvelle).
 4. Générés --pruefen 0, push, lot_fini → CONTROLE-OK, ligne PRÊT, message @parent.
 
