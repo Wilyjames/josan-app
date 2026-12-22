@@ -74,16 +74,23 @@ export function quellenAus(app, { stand = null, karte = null } = {}) {
     faelle: app && app._profil ? { [app._profil]: fileVon(app) } : {}, zelle: zelleJeLesung(q.leitstand && q.leitstand.weeks), person: personAus, zielFuer: (regel, p) => regel === "ausfall" ? "plan" : sicher(() => zielFuer(regel, p)) };
 }
 
-// une fois par lecture, par état et par jeu : la scène se redessine souvent, le catalogue a 1535 lignes
-let merk = null;
+// Une fois par lecture, par état et par jeu : la scène se redessine souvent (une fois par étiquette), le catalogue a 1535 lignes et le plan
+// est relu en entier. standSammeln rend un nouvel objet à chaque appel : on compare ses PARTIES, jamais l'objet. Quelques places en mémoire :
+// l'étiquette de la personne, la fiche ouverte et l'Organisation ne se chassent pas l'une l'autre.
+const PLAETZE = 4; let merk = [], zaehler = 0;
+const flach = (a, b) => { if (a === b) return true; if (!a || !b || typeof a !== "object" || typeof b !== "object") return false; const k = Object.keys(a); return k.length === Object.keys(b).length && k.every((x) => a[x] === b[x]); };
+/** Combien de fois le modèle a vraiment été calculé (banc). */
+export const modellZaehler = () => zaehler;
 /** Le modèle complet pour le k du socle. `spiel` : { abwesend:[profils] }. */
 export function modellFuer(k, spiel = null, funktionen = null) {
   const app = k && k.app, q = app && app._q, stand = (k && k.stand) || null, profil = (k && k.zoom && k.zoom.stufe === "profil" && k.zoom.id) || (k && k.profil) || null;
-  const schluessel = [q, schirmeVon(app), stand, spiel, funktionen, profil];
-  if (merk && merk.s.length === schluessel.length && merk.s.every((x, i) => x === schluessel[i])) return merk.m;
+  const schluessel = [app, q, schirmeVon(app), stand, spiel, funktionen, profil, (k && k.profil) || null, (app && app._heute) || ""];
+  const da = merk.find((x) => x.s.every((y, i) => (i === 3 ? flach(y, stand) : y === schluessel[i])));
+  if (da) return da.m;
   const quellen = { ...quellenAus(app, { stand }), ...(funktionen || {}), darfPlan: istLeitung(k && k.profil), namenErlaubt: darfNamen(k && k.profil) };
+  zaehler += 1;
   const m = profileModell({ stand, quellen, profil, heute: (app && app._heute) || "", spiel });
-  merk = { s: schluessel, m };
+  merk = [{ s: schluessel, m }, ...merk].slice(0, PLAETZE);
   return m;
 }
 

@@ -164,7 +164,7 @@ describe("nie grün, wenn ein Gegenstand des eigenen Bereichs etwas aufhält", (
   });
   it("ein verfehltes Ziel ohne Fall in der Liste hat trotzdem eine Maßnahme; mehrere Regeln sagen, welche wie oft zählt", () => {
     const m = mein("fahrgemeinschaft", { aktionen: [], faelle: [], ziele: [{ id: "fahrt_person", text: "Jede geplante Person mit bestätigter Fahrt", stand: "abweichung", spaet: 13 }] }); expect(m.massnahmen[0]).toMatchObject({ fall: "Ziel verfehlt: Jede geplante Person mit bestätigter Fahrt", anzahlText: "13 Fälle", ziel: "fahrgemeinschaft" }); expect(m.regelkreis.satz).not.toContain("kein Fall in deiner Liste");
-    const e = mein("einsatzleiter", { aktionen: [], faelle: [fall("ausfall", { anzahl: 5 }), fall("abwesenheit_offen")] }).regelkreis.stoerungen.find((x) => x.anzahl === 6); expect(mein("einsatzleiter", { aktionen: [], faelle: [fall("ausfall", { anzahl: 5 })], ziele: erreicht("einsatzleiter") }).kreis.ziele.map((z) => z.standText).slice(0, 2)).toEqual(["5 Fälle", "noch nicht geprüft"]);
+    const e = mein("einsatzleiter", { aktionen: [], faelle: [fall("ausfall", { anzahl: 5 }), fall("abwesenheit_offen")] }).regelkreis.stoerungen.find((x) => x.anzahl === 6); expect(mein("einsatzleiter", { aktionen: [], faelle: [fall("ausfall", { anzahl: 5 })], ziele: erreicht("einsatzleiter") }).kreis.ziele.map((z) => z.standText).slice(0, 2)).toEqual(["5 Fälle", "3 Schichten nicht bestätigt"]);
     expect(e.teile).toMatch(/: 5 · .+: 1|: 1 · .+: 5/);
   });
 });

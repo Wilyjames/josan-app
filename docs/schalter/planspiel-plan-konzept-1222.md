@@ -172,3 +172,12 @@ P8 : die um 05:43 vorgeschlagene Person ist dieselbe, die « Übernehmen » einp
 Code : `host/wennEinsHeute1222.js`, `host/WennEinsHeute1222.jsx`.
 Dazu (P7, Empfang R36) : « Suche beenden » während Möglichkeiten gerechnet werden. Das bisher Gerechnete bleibt und wird so genannt ; « Weitersuchen » rechnet neu.
 
+
+## App des Mitarbeiters : « Bei dir » (C2-PLAN-PROFILE, audit AU-4.2c)
+
+Défaut : « Heute » disait « 3 offen », la feuille « Mein digitaler Zwilling » disait « 0 bei dir », le chemin dans la ville « Nichts zu tun ».
+AN : une seule liste (`src/modules/zwillingMa/beiDir1222.js`), faite des tâches de Heute, de ce que sa chaîne attend de lui et des
+maillons de sa Schicht à régler. Un sujet compte une fois. La première ligne est la prochaine action, la même au-dessus du chemin, dans
+la feuille et dans « Noch offen ». Source en panne : « mind. 3 offen » et son nom ; pas lue : « nicht gelesen », jamais 0. Les cloches non
+lues ne sont pas une tâche. Lectures : les dépôts que la feuille lisait déjà (mêmes clés de cache) ; aucune écriture.
+AUS : aucun magasin, aucune lecture de plus, l'app d'hier.
