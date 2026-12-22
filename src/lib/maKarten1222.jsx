@@ -23,6 +23,8 @@ const W = ".maapp.maapp.maapp";
 export const MA_KARTEN_REGELN = Object.freeze([
   `${W} .mx-card>.mx-sec-h{padding-left:1rem;padding-right:1rem}`,
   `${W} .mx-card>.mx-lead{margin-left:1rem;margin-right:1rem}`,
+  // Stunden : bloc « Bestätigte Bürotage » (.mx-q-buero, dans la carte Urlaub) : même retrait que ses lignes
+  `${W} .mx-q-buero>.mx-sec-h{padding-left:1rem;padding-right:1rem}`,
   // Team : la section « Abteilungen » prenait toute la largeur (0 px de marge, les autres cartes 1rem) ; son titre au bord de page
   `${W} [data-anker="ma-team-b1.abteilungen"]{margin-left:1rem;margin-right:1rem}`,
   `${W} [data-anker="ma-team-b1.abteilungen"]>.mx-sec-h{padding-left:0;padding-right:0}`,

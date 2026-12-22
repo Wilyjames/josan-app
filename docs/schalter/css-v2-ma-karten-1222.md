@@ -15,7 +15,7 @@ kein Betrag.
 |---|---|---|
 | Heute | cartes « Diese Woche », « Für dich » : titre à 4 px du bord, contenu à 16 px | ce paquet |
 | Plan | liste des jours, carte « keine Einsätze » : régulier | — |
-| Stunden | « Netto je Woche », « Verlauf », « Urlaub & Stundenkonto » : titre et texte d'introduction (« So rechnet … ») à 4 px, contenu à 16 px | ce paquet |
+| Stunden | « Netto je Woche », « Verlauf », « Urlaub & Stundenkonto » : titre et texte d'introduction (« So rechnet … ») à 4 px, contenu à 16 px ; « Bestätigte Bürotage » (bloc .mx-q-buero dans la carte Urlaub) : titre à 4 px, lignes à 16 px | ce paquet |
 | Team | section « Abteilungen » pleine largeur (0 px de marge, les autres 16 px), son titre à 4 px du bord de l'écran ; salut « Guten Mor-gen » coupé en plein mot (serré par « Antrag stellen ») | ce paquet |
 | Tank | « Mein Kraftstoff-Konto », « Meine Anfragen », « Meine Woche · Kraftstoff » : titre à 4 px, contenu à 16 px | ce paquet |
 | Material | régulier | — |
