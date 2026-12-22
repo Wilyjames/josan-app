@@ -16,14 +16,10 @@
 //  Aucune donnée n'est calculée ici, aucune minuterie, rien n'est écrit. Une relecture de l'app (sonnettes E2) relit le niveau
 //  affiché (`stand`). Clé planspiel:innen_ansicht_1218 (AUS : jamais montée). Pas de <select>, pas de px sauf 1px.
 // ============================================================
-<<<<<<< HEAD
 import React, { cloneElement, isValidElement, useCallback, useEffect, useRef, useState } from "react";
-=======
-import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Hier } from "./einstellen/einfach1222/Hier.jsx";   // PLAN 1222 (planspiel:plan_konzept_1222 ; AUS : le bouton « Einstellen » d'hier)
 import { orteInnen } from "./einstellen/einfach1222/orte.js";
 import { planKonzeptAn } from "./plan1222/tor.js";
->>>>>>> origin/c2/plan-einstellen-p3-1222
 
 export const SCHICHT_CSS = `
 .ps1215 .pli{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--ps-nacht,#08121B);color:var(--tinte,#F2F7FA);font-family:var(--jf);border-radius:inherit;overflow:hidden}
@@ -96,11 +92,7 @@ export function pfadAus(stapel, { viertel = null, titel = null } = {}) {
  * La couche. `lesen(ref)` → host/innen.js#innenLesen (par le pont) ; `ansichtLaden(domaene)` → le composant de la vue ;
  * `zu()` rend la ville ; `einstellen()` (facultatif) ouvre la fiche d'hier sur « Einstellen » ; `viertel` : le nom du quartier.
  */
-<<<<<<< HEAD
-export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null, standZusatz = null, kopfZeile = null, fokusHalten = false, fuss = null, fussOben = null }) {
-=======
-export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null, standZusatz = null, kopfZeile = null, fokusHalten = false, fuss = null, elementId = null, planAn = undefined }) {
->>>>>>> origin/c2/plan-einstellen-p3-1222
+export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null, standZusatz = null, kopfZeile = null, fokusHalten = false, fuss = null, fussOben = null, elementId = null, planAn = undefined }) {
   const [stapel, setStapel] = useState(() => [{ ref: start, titel: txt(startTitel) || null }]);
   const [anzeige, setAnzeige] = useState(null);   // { ebene, ergebnis, Ansicht }
   const [alleJe, setAlleJe] = useState({});   // par niveau : les listes que l'utilisateur a dépliées en entier (« Alle n zeigen »)
