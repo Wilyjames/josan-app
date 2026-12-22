@@ -5,6 +5,7 @@ import PlanB from "./PlanB.jsx";
 import PlanBStil from "./PlanBStil.jsx";
 import { FunktionZeile, Fuss, ModulDetail, ZeileFiche } from "./Teile.jsx";
 import { moduleFuerAnsicht } from "./module.js";
+import KopfBlatt from "./KopfBlatt.jsx";
 import { useModell, useFunktionen } from "./ansicht.js";
 
 const Rahmen = ({ titel, children }) => <section className="p22b" data-eingebettet="" aria-label={titel}><PlanBStil /><h3 className="p22b-titel">{titel}</h3>{children}</section>;
@@ -24,6 +25,7 @@ function Katalog({ k, id }) {
   return z ? <Rahmen titel="Die Zeile und ihre Wirkung"><ZeileFiche k={k} z={z} kurz /></Rahmen> : null;
 }
 export default function StadtBlock({ k, ziel }) {
+  if (ziel.art === "kopf") return <KopfBlatt k={k} id={ziel.id} />;
   if (ziel.art === "fn") return <Funktion k={k} id={ziel.id} />;
   if (ziel.art === "mod") return <Module k={k} id={ziel.id} />;
   if (ziel.art === "kat") return <Katalog k={k} id={ziel.id} />;

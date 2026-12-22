@@ -19,6 +19,7 @@ import { SEHEN_ALLES, vorgaengeBilden, vorgangVon, linien, linienWeg, orteVon, g
 import { WEGE } from "./orte.js";
 import { Laeuft, ImHaus, Eben } from "./ansicht.jsx";
 import { STIL } from "./stil.js";
+import { folgenMelden } from "./stand.js";
 
 const PLATZ = "data-vp-platz", ANSICHT = { laeuft: Laeuft, haus: ImHaus };
 export const LICHT_MS = 12000, EBEN_MS = 20000, SCHAUEN_MS = 1500, KLINGEL_MS = 800, FILET_MS = 5 * 60 * 1000;
@@ -111,6 +112,7 @@ export async function rechnen({ lesen = folgenLesen } = {}) {
   const quelle = (fakten, fehlt, b) => `${!!fakten}|${!!b}|${(fehlt || []).join()}`, gleich = quelle(M.fakten, M.fehlt, M.bueroDa) === quelle(roh && roh.faktenGelesen, roh && roh.fehlt, buero); if (roh) M.bueroDa = !!buero;   // une source lue pour la première fois n'est pas un fait qui arrive
   if (neu || !alt) { M.stand = neu; M.fakten = !!(roh && roh.faktenGelesen); M.fehlt = (roh && roh.fehlt) || []; }   // une relecture manquée garde le dernier état lu
   if (neu && alt) { if (M.wahl && !/^(weg|kw|kl):/.test(M.wahl) && !vorgangVon(neu, M.wahl)) { M.wahl = null; karteFrei(); } if (gleich) passiert(geradePassiert(alt, neu), geradeErledigt(alt, neu)); }
+  folgenMelden({ stand: M.stand, fakten: M.fakten, fehlt: M.fehlt || [], oeffnen: (id) => kontext().oeffnen(id) });   // le rang de la direction (profile/kopf.js) montre les mêmes incidents
   const offen = offenJeOrt(M.stand), K = (plan() || {}).karte; if (JSON.stringify(offen) !== JSON.stringify(M.offen || {})) { M.offen = offen; if (K && K.neuZeichnen) { K.neuZeichnen(); leuchten(); } }   // les étiquettes des ponts
   malen();
   if (M.nochmal) { M.nochmal = false; bald(); }
@@ -177,6 +179,7 @@ function hoeren(wurzel) {
 
 function abbauen() {
   Object.values(Z.t).forEach((t) => { clearTimeout(t); clearInterval(t); }); if (Z.beob) Z.beob.disconnect(); Z.ab.forEach((f) => { try { f(); } catch { /* déjà parti */ } });
+  folgenMelden(null);
   const alt = [...Z.vue.values(), ...(Z.ebenVue ? [Z.ebenVue] : [])]; Z = NEU(); setTimeout(() => alt.forEach((v) => { try { v.wurzel.unmount(); } catch { /* déjà parti */ } }), 0);
 }
 export { abbauen as _abbauen };
@@ -200,7 +203,7 @@ export function montieren(app) {
   if (typeof document === "undefined" || !app) return app;
   if (Z.app === app && document.querySelector(".ps1215 .vp-eben-platz")) return app;
   if (Z.app) abbauen();
-  Z.app = app; app.folgen = null;   // l'ancien bloc « Was daraus folgt » de plan1222/ablaeufe lit app.folgen : null = il se tait, un seul bloc
+  Z.app = app; folgenMelden({ stand: undefined, fakten: false, fehlt: [], oeffnen: null }); app.folgen = null;   // l'ancien bloc « Was daraus folgt » de plan1222/ablaeufe lit app.folgen : null = il se tait, un seul bloc
   anbinden(Z);
   return app;
 }

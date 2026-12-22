@@ -19,9 +19,11 @@ import { schichtenAusWochen } from "../../../../v2/personal/lesen/wocheLesen.js"
 import { schirmeHolen, domaenenVon } from "./schirme.js";
 import { stadtMit } from "./stadtChip.js";
 import { modellFuer } from "./quellen1222.js";
+import { kopfSetzen, kopfOffen, kopfModellJetzt, kopfZu } from "./kopf.js";
+import { folgenStand } from "../ville-propagation/stand.js";
 
 /** Où se monter, d'après l'état de la ville : { art, id } ou null. PUR. */
-export function zielAus({ frage = null, ich = null, karte = null, katalogId = null, reiter = null } = {}) {
+export function zielAus({ frage = null, ich = null, karte = null, katalogId = null, reiter = null, kopf = null } = {}) {
   if (katalogId) return { art: "kat", id: katalogId };
   if (karte) {
     const m = /^(prof|fn|mod|kat)\.(.+)$/.exec(String(karte)); if (!m || (reiter && reiter !== "was")) return null;
@@ -29,6 +31,7 @@ export function zielAus({ frage = null, ich = null, karte = null, katalogId = nu
     if (m[1] === "mod" && !moduleFuerAnsicht(m[2]).length && !MODULE.some((x) => x.id === m[2])) return null;
     return { art: m[1], id: m[2] };
   }
+  if (frage === "ueberblick" && kopf) return { art: "kopf", id: kopf };
   return frage === "platz" && PROFILE.includes(ich) ? { art: "platz", id: ich } : null;
 }
 
@@ -36,7 +39,7 @@ let HAUS = null, WURZEL = null, WACHE = null, APP = null, ZULETZT = null, FOKUS 
 const zeichnen = () => {
   if (!WURZEL || !ZULETZT) return;
   const k = { app: APP, profil: APP._profil || APP.profil || null, stand: standSammeln(APP), zoom: { stufe: "profil", id: ZULETZT.art === "prof" || ZULETZT.art === "platz" ? ZULETZT.id : null }, eingebettet: true,
-    zoomen: (_, id) => window.PL_SEITE && window.PL_SEITE.oeffne(`prof.${id}`), neu: zeichnen };
+    zoomen: (_, id) => window.PL_SEITE && window.PL_SEITE.oeffne(`prof.${id}`), neu: zeichnen, kopf: kopfModellJetzt(), vorfall: (id) => { const F = folgenStand(); kopfZu(); if (F && F.oeffnen) F.oeffnen(id); } };
   WURZEL.render(<StadtBlock key={`${ZULETZT.art}.${ZULETZT.id}`} k={k} ziel={ZULETZT} />);
 };
 function setzen(stadt) {
@@ -45,13 +48,14 @@ function setzen(stadt) {
   let st; try { st = S.stand(); } catch { return; }
   const blatt = stadt.querySelector(".pl-seite .pl-blatt"), an = blatt && blatt.querySelector('.pl-reiter [aria-selected="true"]');
   const zeile = st.zeile != null && window.PL && window.PL.kat ? window.PL.kat()[st.zeile] : null;
-  const ziel = zielAus({ frage: st.frage, ich: st.ich, karte: st.karte, katalogId: zeile ? zeile.id : null, reiter: an && st.karte ? an.getAttribute("data-reiter") : null });
-  const ort = ziel && stadt.querySelector(`.pl-seite ${ziel.art === "platz" ? ".pl-frage" : ".pl-blatt"} .pl-blatt-i`);
+  if (kopfOffen() && (st.frage !== "ueberblick" || st.karte)) kopfZu();   // un autre lieu ou une autre question : l'indicateur se referme
+  const ziel = zielAus({ kopf: kopfOffen(), frage: st.frage, ich: st.ich, karte: st.karte, katalogId: zeile ? zeile.id : null, reiter: an && st.karte ? an.getAttribute("data-reiter") : null });
+  const ort = ziel && stadt.querySelector(`.pl-seite ${ziel.art === "platz" || ziel.art === "kopf" ? ".pl-frage" : ".pl-blatt"} .pl-blatt-i`);
   if (!ort) { if (HAUS && HAUS.isConnected) HAUS.remove(); ZULETZT = null; return; }
   const gleich = !!ZULETZT && ZULETZT.art === ziel.art && ZULETZT.id === ziel.id;
-  if (gleich && ort.contains(HAUS)) return;
+  if (gleich && ort.contains(HAUS)) { if (ziel.art === "kopf") zeichnen(); return; }
   if (!HAUS) { HAUS = document.createElement("div"); HAUS.className = "p22-stadt"; HAUS.addEventListener("focusin", (e) => { FOKUS = e.target; }); HAUS.addEventListener("focusout", (e) => { const f = e.target; setTimeout(() => { if (FOKUS === f && document.activeElement !== f) FOKUS = null; }, 0); });   /* un repeint enlève le champ : il est repris avant ce délai */ WURZEL = createRoot(HAUS); }
-  const oben = gleich ? ZULETZT.oben : 0, vor = ziel.art === "platz" ? ort.firstChild : (ort.querySelector(":scope > .pl-satz") || {}).nextSibling;
+  const oben = gleich ? ZULETZT.oben : 0, vor = ziel.art === "platz" || ziel.art === "kopf" ? ort.firstChild : (ort.querySelector(":scope > .pl-satz") || {}).nextSibling;
   ort.insertBefore(HAUS, vor || null);
   ZULETZT = { ...ziel, oben };
   if (gleich) { ort.scrollTop = oben; if (FOKUS && HAUS.contains(FOKUS)) FOKUS.focus({ preventScroll: true }); } else { FOKUS = null; }
@@ -108,6 +112,7 @@ export function stadtMontieren(app, dok = document, versuch = 0) {
     WACHE = { stadt, mo, auf: null };
     const s = stadt.querySelector(".pl-seite"); if (s) WACHE.auf = s; mo.observe(s || stadt, { childList: true, subtree: true });
   }
+  try { kopfSetzen(app, stadt, () => setzen(stadt)); } catch (e) { console.error(e); }
   setzen(stadt); zeichnen();
   if (EMPFANGEN !== stadt && versuch < 120) setTimeout(() => { if (APP === app && stadt.isConnected) stadtMontieren(app, dok, versuch + 1); }, 500);   // la ville ou la connexion arrive encore : on l'attend, au plus une minute
   return stadt;
