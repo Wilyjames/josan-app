@@ -1,6 +1,6 @@
 # PROMPT DE REPRISE — compte 2 (COORD2 et toutes ses fenêtres)
 
-Assemblé le 22.12.2026 04:19Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
+Assemblé le 22.12.2026 04:25Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
 
 **À coller tel quel dans une nouvelle session pour reprendre.** Tu es le nouveau COORD2. Lis ce document en entier, puis :
 1. clone le dépôt et prends le bus (reprise/plan-1217) ;
@@ -15,7 +15,7 @@ Assemblé le 22.12.2026 04:19Z. Bus : branche reprise/plan-1217 du dépôt Wilyj
 <!-- source : docs/plan-1217/compte2/etat/00-COORD2.md -->
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 04:19Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 04:25Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -120,6 +120,8 @@ Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posé
 
 - 04:19Z h87 EN PROD n°188 88d03b4bd2 (index-DXoGf8aK, clé fix:v2_tafel_bestaetigung_lage_1221 AN). h88 en bancs ($S/wt-h88, banc88.sh, 1318 fichiers) = h87 + GARDES-4 q1 bb3c634488 + q2 6b431d1bc2 + VITESSE P4 186839d377 avec VITE_PERF_CSS_KRITISCH_1221=an dans build-schalter.json. KONZEPT rouges-h85-1222 640981b161 = seulement LIENS → couverte par h87, pas posée.
 
+- 04:25Z PRÊT GARDES-4 q3 c2/gardes-retrait4-q3-1222 b5aa3068fe (55 bancs, tests seuls) → h89. Bancs h88 en cours.
+
 ## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
 1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
 2. T7 « Baustelle fällt weg » → C2-KONZEPT (session_013TyqLE93iATeduKDoPb35D).
@@ -168,7 +170,7 @@ Prompt de reprise : 6 tâches programmées (:05 :15 :25 :35 :45 :55) = toutes le
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — P1 Kraftstoff : code + fiche + générés faits, bancs purs/Chromium verts (18/18), bancs voisins (419 fichiers) UTC puis Berlin en cours — 22.12.2026 ~05:10Z
+en cours — P1 commitée et poussée (c2/css-ressourcen-p1-1222 @8e7f3cf9618), voisins UTC 5828/0 rouge, Berlin en cours ; P2 Unterkunft prête localement ($S/wt-p2), captures AN/AUS en cours — 22.12.2026 ~05:40Z
 
 ## 3. PASSÉ
 - Lu EXIGENCES-CHEF-1221.md, 00-COORD2.md, CSS-PAGES-V2-1221.md, REMISE-CSS-V2.md (modèle : src/modules/v2/ansicht/seiten1221.js).
@@ -184,6 +186,10 @@ en cours — P1 Kraftstoff : code + fiche + générés faits, bancs purs/Chromiu
   L'app MA (Tank, Unterkunft MA) a son propre design premium : hors paquet, signalé.
 
 ## 4. EN CE MOMENT
+- P1 : commit 8e7f3cf9618 sur c2/css-ressourcen-p1-1222 (poussée). PAS ENCORE PRÊT : attend voisins Berlin + lot_fini.
+- P2 : worktree $S/wt-p2, branche c2/css-ressourcen-p2-1222 (depuis P1), NON commitée : ressourcenCss1222.jsx (paquet unterkunft,
+  spalte "" = racine), docs/schalter/css-v2-unterkunft-1222.md, fichenIndex.json. Bancs purs 27/27. Build $S/dist-p2 (0 hôte réel).
+- Captures AN/AUS fuel+unterkunft (build dist-p2) → $S/c-an, $S/c-aus.
 - Worktree /home/user/josan-app, branche locale c2/css-ressourcen-p1-1222 (depuis a638160e5ba), NON commitée :
   src/lib/ressourcenCss1222.jsx (nouveau : PAKETE, regelnFuer, ressourcenStil), src/modules/gemeinsam/ZentraleBand.jsx
   (2 lignes complétées : import + `{konto ? null : ressourcenStil(view)}` avant .zentrale-kopf),
@@ -269,14 +275,14 @@ Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; pglite-aussch
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-KONZEPT.md -->
-# ÉTAT — C2-KONZEPT · 22.12.2026 04:05 UTC
+# ÉTAT — C2-KONZEPT · 22.12.2026 04:22 UTC
 
 ## 1. Identité / mission
 Fenêtre C2-PLANSPIEL-KONZEPT-ABDECKUNG (compte 2). Mission : (1) carte de couverture du concept par le Planspiel ; (2) boucher les trous
 (simulations « Wenn? », Machbarkeit par Baustelle, puis T7, T5), chaque paquet derrière une clé AUS + fiche ; (3) ordre du Chef : tous les rouges corrigés.
 
 ## 2. Statut + heure
-EN COURS (rouges h85 : voisins LIENS, Berlin) — 04:05 UTC.
+EN COURS (fix Machbarkeit montag + capture Chromium) — 04:22 UTC.
 
 ## 3. Passé (fait)
 - Carte : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md (rendue).
@@ -286,7 +292,7 @@ EN COURS (rouges h85 : voisins LIENS, Berlin) — 04:05 UTC.
 - c2/rouges-h85-1222 @ 640981b161 : registre LIENS LAUF 4 regénéré (liens ⑦ rouge sur h85 propre ; 111/111 branche UTC+Berlin).
 
 ## 4. En ce moment
-Voisins LIENS : UTC prod h85 1 rouge (liens ⑦) → branche 0. Berlin en cours (lv.log).
+Capture Chromium P1/P2 AN : la Machbarkeit disait « KW nicht geladen » (bug P2 : monday toISOString coupé → dimanche). Fix sur c2/fix-machbarkeit-montag-1222 (base h85), banc 8/8 UTC/Berlin/NY. La simulation Wenn? dit « kann nicht rechnen » : diagnostic en cours (capture de toutes les personnes).
 
 ## 5. Prochaines étapes
 1. Fin de la comparaison des 61 bancs lecteurs de LIENS (h85 vs branche, UTC+Berlin) → lot_fini → PRÊT compte2/PRETS.md → message COORD2.
@@ -353,7 +359,7 @@ générés : messung-schalter-manifest, zwilling-fichen-index, c2-montages-fremd
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-PS-KONZEPT-ENTSCHEIDUNG-2.md -->
-# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 04:16Z
+# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 04:25Z
 
 ## 1 · Identité et mission
 Fenêtre fille de COORD2 (compte 2). Remise compte2/REMISE-PS-KONZEPT-ENTSCHEIDUNG.md : P3 = concept ch. 15 (apprentissage,
@@ -361,7 +367,7 @@ clé planspiel:konzept_lernen_1221), P4 = ch. 13 (temps et qualité, clé plansp
 fiches docs/schalter (Empfehlung: an). Ordre du Chef en cours de route : « Tous les rouges doivent être corrigés ».
 
 ## 2 · Statut et heure
-EN COURS (pas encore de PRÊT) — 22.12.2026 04:16Z.
+EN COURS (pas encore de PRÊT) — 22.12.2026 04:25Z.
 
 ## 3 · Passé (fait, poussé)
 | branche | tête | contenu |
@@ -372,7 +378,7 @@ Unitaires UTC + Berlin verts. App montée (prod h82) : P3 et P4 verts en AN (5 s
 Base h80 abandonnée (h80 et h82 entraient en conflit sur la ligne unique de spaet.js).
 
 ## 4 · En ce moment
-Suites finales sur la tête P3 1ea05a4603 : UTC fini, 0 rouge (11 123 verts) ; passage Berlin en cours.
+Suites finales sur la tête P3 1ea05a4603 : UTC 0 rouge ; Berlin en cours, aucun rouge pour l'instant.
 
 ## 5 · Prochaines étapes
 1. Suites finies sans rouge → builds prod h86, P3, P4 ; banc echt.mjs (scripts/planspiel-konzept-1221, --pruefung pruefung-lernen.mjs / pruefung-zeit.mjs, --dazu planspiel:konzept_engagement_1221[,planspiel:v2_gedaechtnis_ort_1221 | ,planspiel:zeit_1218]).
@@ -434,7 +440,7 @@ Voisins, lot_fini, PRETS, message COORD2.
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-ROUGES-SUITE.md -->
-# État C2-ROUGES-SUITE (session_013TyqLHG8gS4WDiDkgEMNe3) — 22.12.2026 03:40Z
+# État C2-ROUGES-SUITE (session_013TyqLHG8gS4WDiDkgEMNe3) — 22.12.2026 04:19Z
 
 ## Mission reçue
 De COORD2 : mesurer toute la suite vitest (UTC puis Europe/Berlin), écrire `controle/ROUGES-SUITE-1221.tsv`, puis corriger les
@@ -456,11 +462,13 @@ modification visible derrière une clé fix AUS avec sa fiche, jamais `.skip`/`.
 | p8 | ac1b725d85 | ea05 | en prod h80 |
 | p9 | 3f881aff5f | h80 | EN PROD h84 — clé fix:planspiel_schirm_deutsch_1221 (AUS), fiche docs/schalter/fix-planspiel-schirm-deutsch-1221.md |
 | p10 | a510ab5350 | h82 | EN PROD h84 — sans clé (NACH, cycle schichtKern → feuille lib/schichtNorm.js, porte vernetzung, inventaire MA, ancres) |
-| p11 | b35ede5170 | h82 + p9 | PRÊT — CONTIENT p9 (poser à la place de p9) ; referenzen20, liens ⑦⑧⑨, d5-abdeckung, nachweis-1219, pdfjs de 2 bancs |
+| p11 | b35ede5170 | h82 + p9 | EN PROD h87 (via p12) — CONTIENT p9 (poser à la place de p9) ; referenzen20, liens ⑦⑧⑨, d5-abdeckung, nachweis-1219, pdfjs de 2 bancs |
 
-| p12 | 9f6e52a758 | h85 + p11 | PRÊT, CONTROLE-OK — dlohn-banc (lohn/reancrer-1222.py), d1-dissection (d1-reancrer-1222.py), c3-recette60, c2-inventar-outils ; CONTIENT p11 |
+| p12 | 9f6e52a758 | h85 + p11 | EN PROD h87 88d03b4bd2 — dlohn-banc (lohn/reancrer-1222.py), d1-dissection (d1-reancrer-1222.py), c3-recette60, c2-inventar-outils ; CONTIENT p11 |
 
 ## EN COURS
+- Mesure Berlin h80 : 14/16 morceaux (UTC 16/16 : 40 fichiers / 76 tests rouges sur 95 138).
+- p13 (ordre COORD2) sur h87 88d03b4bd2 : D1.json en retard sur d1-teile (d1-zusammenfuehren) et schutz-regler-bauen --check.
 - Mesure h80 (042658976e8) dans /home/user/josan-app (détachée) : `run.sh UTC h80u 16` FINI (40 fichiers / 76 tests rouges sur 95 138) ;
   `run.sh Europe/Berlin h80b 16` en cours (relancer la même commande si elle s'arrête : elle saute les morceaux faits).
   Résultats : scratchpad/mes/h80{u,b}-N.json.
@@ -485,6 +493,9 @@ en retard sur d1-teile et schutz-regler-bauen envoyés à COORD2.
 - Course sur fichiers temporaires (n299 ⑪ lit `_basis_r6_banc_tmp.js` d'un autre banc) : vert seul.
 - GARDES-RETRAIT-4 p2 refait aussi LIENS-LAUF-4.json / LIENS-PLAN.json : celui qui pose en second relance `node scripts/v10/lauf4/liens.mjs` puis `--plan`.
 - Ne jamais `git stash` dans un worktree pendant qu'un banc y tourne.
+
+## Heure
+Dernière mise à jour : 22.12.2026 04:19Z (toutes les 10 min, et à chaque PRÊT).
 
 
 ---
