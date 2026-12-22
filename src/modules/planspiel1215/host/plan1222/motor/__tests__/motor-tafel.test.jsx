@@ -4,7 +4,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MotorTeile } from "../MotorTafel.jsx";
 import { MOTOR_ORTE, motorOrt, motorOrtAn, PLAN_KONZEPT_SCHALTER } from "../ort.js";
-import { PIEDS, piedFuer } from "../../../innenPied1221.js";
+import { PIEDS, piedFuer, piedsStadtOffen } from "../../../innenPied1221.js";
 import * as PIED from "../../../pied1221/motorOrt.js";
 import FICHE from "../../../../lesen/fiche.gen.json";
 import { motorModell } from "../modell.js";
@@ -54,6 +54,18 @@ describe("dans la ville d'aujourd'hui", () => {
   it("un autre profil : l'état d'avant disparaît tout de suite, puis tout est relu", async () => {
     const lesen = vi.fn(async () => probe()), sp = motorSpeicher({ uhr: () => JETZT, laden: async () => ({ motorLesen: lesen, motorHoeren: () => () => {} }) }); const a = sp.halten({ profil: "chefin" }); await vi.waitFor(() => expect(sp.stand()).not.toBe(null)); a();
     const b = sp.halten({ profil: "lnb" }); expect(sp.stand()).toBe(null); await vi.waitFor(() => expect(sp.stand()).not.toBe(null)); expect(sp.stand().alarm.darf).toBe(false); b();
+  });
+});
+
+describe("au-dessus de la ville, dès l'ouverture", () => {
+  const kopf = async (q, profil = "chefin") => { const { MotorKopf } = await import("../MotorKopf.jsx"); const m = motorModell(q, { jetzt: JETZT, profil }); return renderToStaticMarkup(h(MotorKopf, { app: null, profil, speicher: { halten: () => () => {}, abonnieren: () => () => {}, stand: () => m } })); };
+  it("la ville ouverte : seuls les pieds AN sont prévenus ; une erreur n'arrête pas les autres", () => {
+    const f = vi.fn(), P = { an: (a) => a("k") === true, stadtOffen: f }, B = { an: () => true, stadtOffen: () => { throw new Error("x"); } }, stumm = vi.spyOn(console, "error").mockImplementation(() => {});
+    piedsStadtOffen({ a: 1 }, "chefin", { an: () => false, pieds: [P] }); expect(f).not.toHaveBeenCalled(); piedsStadtOffen({ a: 1 }, "chefin", { an: () => true, pieds: [B, P] }); expect(f).toHaveBeenCalledWith({ a: 1 }, "chefin"); expect(stumm).toHaveBeenCalledTimes(1); stumm.mockRestore();
+  });
+  it("alarme : visible ; rien à signaler : rien ; pas lu : dit ; un autre profil : rien", async () => {
+    expect(await kopf(probe())).toMatch(/data-motor-kopf="alarm"[^]*Arbeitsunfall/); expect(await kopf({ ...probe(), stand: { fakten: [] }, unfaelle: [] })).toBe("");
+    expect(await kopf({})).toMatch(/data-motor-kopf="ungelesen"[^]*nicht vollständig gelesen/); expect(await kopf(probe(), "lnb")).toBe("");
   });
 });
 
