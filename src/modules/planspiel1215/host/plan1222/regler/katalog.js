@@ -65,7 +65,7 @@ function sollRegler(k) {
     empfohlen: zeilen && !g ? { wert: R1(start * 100), text: prozentText(start), warum: "Das ist der Startwert. Danach leitet der Zwilling die Ziele jeder Stufe selbst ab." } : null,
     zurueck: g || !zeilen ? JA_ZURUECK : { moeglich: false, text: "Das erste Gesamtziel lässt sich ändern, aber nicht löschen." },
     wirktAuf: ["g2", "g3", "g4", "g5", "g7"], orte: ["soll", "prof.chefin"] }));
-  const anteile = anteileAusHistorie(s.historie), voll = zeilen ? sollJeGliederVoll(zeilen, anteile, gem ? { gemessen: gem } : {}) : {};
+  const anteile = anteileAusHistorie(s.historie), voll = zeilen ? sollJeGliederVoll(zeilen, anteile, { ...(s.optionen || {}), ...(gem ? { gemessen: gem } : {}) }) : {};
   const letzteWoche = (nr) => s.historie.filter((x) => x && Number(x.glied) === nr && x.stunden != null).map((x) => String(x.montag)).sort().at(-1) || null;
   for (const nr of [2, 3, 4, 5, 7]) {
     // rang 2 et 3 (contrat, Fristen connues) : l'état commun les a déjà calculés pour cette semaine ; la Leitung reste devant
