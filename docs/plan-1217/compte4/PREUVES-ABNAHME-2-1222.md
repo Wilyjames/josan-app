@@ -168,3 +168,11 @@ Base d'essai modifiée pour le cas, puis remise : attestation BÜP expirée pour
 - **05:40 (AU-7.6)**, 1440 : Ida du début à la liste, trois pas « bereit ». « Ja » non rejoué ici. **Vu.**
 - Non rejoués ici : Arvid absent (Falk en 300 SAS), poste vide à cause du repos.
 - **Verdicts : AU-7.6 vu en partie ; AU-6.10 pas encore.**
+
+## AU-6.20 · La même commande dans les deux sens (essai local : base acc74dfff2272afa581eace2eb60006161550313 + c4/ville-entscheidungen-1222 @ bbd9076050acfcfe9a6cb8f01e8d16f45f947d44)
+- **Clics** (Chefin, 1440 puis 390) : Überblick › « Einen Auftrag annehmen » › 1 × 100 SI, 1 × 150 SA, 07:00–15:00, « fest bestellt », priorité 1 › « Durchrechnen » › « Beide Wege rechnen ».
+- **A** (l'équipe reste) : bloqué le 24.12. par Alba, déjà promise à Musterstadt ; plus petite modification : 26.12. ; quatre dates sur douze, jour par jour. **B** (la date reste) : Ida et Jaro, avec ce qui reste à confirmer. Mêmes réponses à 1440 et 390 ; 5,8 s et 10,2 s.
+- « fest bestellt » fait commencer par B, « nur angefragt » par A ; lot « geliefert » : demande si c'est un nouvel ordre ou une reprise. Aucun service promis n'est rouvert.
+- **Écritures** : 0 table changée pendant le calcul (1440 et 390).
+- **Manquent** : A ne propose pas de louer un véhicule (défaut écrit) ; nature, priorité et lot sont saisis ici, pas lus du projet.
+- Captures : captures/abnahme-2/auftrag-ab-1440.jpg, captures/abnahme-2/auftrag-ab-390.jpg. **Verdict : vu en partie.**
