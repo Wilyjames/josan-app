@@ -9,7 +9,7 @@ donnée existe ; « nicht gelesen » reste quand la lecture échoue vraiment (ja
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK).
-- **P3 EN COURS** c2/nicht-gelesen-p3-1221 @ 82e1cc1b6d (local), clé fix:v2_vertretung_nicht_erlaubt_1221.
+- **P3 PRÊT** c2/nicht-gelesen-p3-1221 @ 82e1cc1b6d, clé fix:v2_vertretung_nicht_erlaubt_1221 (CONTROLE-OK, poussée).
 
 ## 3. Passé
 - Banc de l'app montée : scripts/c2-nicht-gelesen/{bank,weltKomplett,tabelle}.mjs + ursachen.json (dans P2).
@@ -20,17 +20,11 @@ donnée existe ; « nicht gelesen » reste quand la lecture échoue vraiment (ja
   quellenZeit / QuellenBand / EchtAnsicht (« Büro: … nicht erlaubt ») / compte du bandeau quellenUnten. Banc 19/19 UTC+Berlin.
 
 ## 4. En ce moment
-Voisins P3 @ 82e1cc1b6d FINIS, UTC et Berlin : 0 rouge nouveau (rouges h81 : selbst-lesen-ecran, ziele-porte chromium ; charge,
-verts seuls : app-kopplung, ma-optionen ④, recettes chromium, wochenplan-v2-unten browser, jumeau-fonctions). Build dist-p3 OK.
-App montée, Verwaltung 1280 UTC (todos→lage→assistent→mein_zwilling, refus 403 réel) : AUS « 3 Quellen nicht gelesen · … 1 nicht
-gelesen · 2 nicht erlaubt » (6 mentions) ; AN « Quellen: 12 gelesen · 0 nicht gelesen · 3 nicht erlaubt » (3). Matrice complète
-(EL + Verwaltung × 390/1280 × UTC/Berlin × AUS/AN) en cours.
-Constat : si le Wochenplan de l'app est ouvert avant, la V2 ne lit pas le Vertretungsplan (wocheSelbst : seulement à côté de SA
-semaine) → « nicht gelesen » vrai (lecteur absent), hors P3 → à mettre dans un paquet suivant.
+P3 rendu (PRÊT + message @parent). Choix du paquet P4 (par fréquence) : textes figés (44) ou Vertretungsplan non lu quand le
+Wochenplan de l'app est ouvert d'abord (lecteur absent).
 
 ## 5. Prochaines étapes
-1. 2. 3. App montée EL + Verwaltung, 390/1280, UTC/Berlin, AUS vs AN (attendu : « nicht erlaubt », 0 nouvelle).
-4. Générés --pruefen 0, push, lot_fini → CONTROLE-OK, ligne PRÊT, message @parent.
+P4 sur une nouvelle branche c2/nicht-gelesen-p4-1221 empilée sur P3, même RENDU (voisins UTC+Berlin, --pruefen, lot_fini, PRÊT).
 
 ## 6. Reste (par fréquence)
 Textes figés (44 : PilotPult L0–L7, « Art des Auftrags », « Frühere Werte », priorité du contrat) ; Tafel sans source datée (48) ;
