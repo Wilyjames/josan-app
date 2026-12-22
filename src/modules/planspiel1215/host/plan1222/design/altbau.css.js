@@ -253,6 +253,10 @@ ${R} .pl-nein{background:none;border:0;padding:0;color:var(--psd-blockiert)}
 
 /* légende, mot de départ, lecteur, recherche */
 ${R} :is(.pl-zeichen,.pl-start,.pl-spiel,.pl-dialog,.pl-sagen,.pl-tipp){background:var(--psd-flaeche);border:1px solid var(--psd-rand);border-radius:var(--psd-r-blatt);box-shadow:var(--psd-schatten);backdrop-filter:none;-webkit-backdrop-filter:none}
+/* Einstellen : l'accès au Steuerpult, et son arrivée sous l'en-tête de l'app */
+${R} .e22-pult{margin-top:var(--psd-a5);padding-top:var(--psd-a4);border-top:1px solid var(--psd-linie)}
+${T} .ps-pult{scroll-margin-top:.5rem}
+${T} .ps-pult h3:focus{outline:none}
 /* de loin, l'écriture au sol passe sous les étiquettes : elle attend qu'on approche (la règle de la ville pour ses petits textes) */
 ${R} .pl-svg[data-lod="a"] .t-boden{display:none}
 /* « Zeichen » ouvert : une colonne étroite, un domaine par ligne, au lieu d'un tiers de la ville */
