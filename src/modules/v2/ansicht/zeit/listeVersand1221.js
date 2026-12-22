@@ -12,6 +12,7 @@
 //  rend un résultat pur { [weekTag]: { gesendet, offen[] } } ; rien n'est écrit, aucun nom ne sort (titre = Baustelle).
 //  Jamais deviné : semaine sans résultat d'envoi → ses Schichten n'entrent pas dans la liste ; porte absente ou en échec → la
 //  liste reste « nicht gelesen » ; Rückblick (« ce que Josan savait ») : l'heure de réception n'est pas lue → « nicht gelesen ».
+//  Bezugszeit hors des semaines jugées (par exemple « 30 Tage ») : « nicht gelesen », jamais « 0 Zeilen ».
 //  Clé AUS ou données de copie : rien n'est lu, l'écran d'hier à l'octet. Profil sans droit « plan » : rien n'est lu.
 // ============================================================
 import { useEffect, useState, useSyncExternalStore } from "react";
@@ -20,9 +21,10 @@ import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
 import { appTorTeil } from "../../kern/appTor.js";
 import { useLeser } from "../../anschluss/leserHook.js";
+import { montagVon } from "../../anschluss/echt.js";
 import { wocheEntpacken } from "../../ziel/lesen/wocheEntpacken.js";
 import { schichtenAusWochen } from "../../personal/lesen/wocheLesen.js";
-import { berlinMinuten, plusTage } from "../../kern/zeit.js";
+import { berlinMinuten, plusTage, tagVon } from "../../kern/zeit.js";
 import { zeitSchnitt, fehlerJeHorizont } from "../../zeit/audit13.js";
 
 export const ZEIT_LISTE_VERSAND_SCHALTER = "fix:v2_zeit_liste_versand_1221";
@@ -58,14 +60,25 @@ export function versandEintraege({ weeks = null, versand = null } = {}) {
   return out;
 }
 
+/** Les lundis des semaines jugées (lues ET avec un résultat d'envoi) : hors d'elles, la liste ne sait rien. PUR. */
+export function versandWochen({ weeks = null, versand = null } = {}) {
+  return entpackt(weeks).filter((w) => versand && versand[w.tag] && Array.isArray(versand[w.tag].offen)).map((w) => montagVon(w)).filter(Boolean);
+}
+const montagDes = (tag) => plusTage(tag, -((new Date(tag + "T12:00:00Z").getUTCDay() + 6) % 7));
+
 /**
  * Le modèle de la liste en données réelles (même forme que schnittModell de V2ZeitBand). PUR.
+ * Bezugszeit dans une semaine non jugée → null : « 0 Zeilen » y serait un faux 0. La veille compte aussi (Schicht de nuit).
+ * @param echt { eintraege (versandEintraege), wochen (versandWochen) }
  * @returns null (rester sur « Liste: nicht gelesen ») | { liste, fehler }
  */
-export function echtSchnitt(eintraege, bezug, jetzt) {
+export function echtSchnitt(echt, bezug, jetzt) {
+  const { eintraege = null, wochen = [] } = echt || {};
   if (!Array.isArray(eintraege) || !Number.isInteger(bezug) || !Number.isInteger(jetzt)) return null;
   const s = zeitSchnitt(eintraege, bezug, jetzt);
   if (s.art === "rueckblick") return null;                             // l'heure de réception n'est pas lue : pas de « ce que Josan savait »
+  const tag = tagVon(bezug);
+  if (![tag, plusTage(tag, -1)].every((t) => wochen.includes(montagDes(t)))) return null;
   const titel = new Map(eintraege.map((e) => [e.id, e.titel]));
   return { liste: { art: s.art, text: s.text, zeilen: s.zeilen.map((z) => ({ ...z, titel: titel.get(z.id) || "—" })), spaeter: [] }, fehler: fehlerJeHorizont([]) };
 }
@@ -89,7 +102,7 @@ export function useListeVersand(aktiv) {
     if (typeof laden !== "function") { setR(null); return undefined; }
     Promise.resolve().then(() => laden())
       .then((m) => (m && typeof m.v2PlanVersandLaden === "function" ? m.v2PlanVersandLaden({ weeks: entpackt(weeks), sd }) : null))
-      .then((versand) => { if (!weg) setR(versandEintraege({ weeks, versand })); }, () => { if (!weg) setR(null); });
+      .then((versand) => { if (!weg) setR(versand ? { eintraege: versandEintraege({ weeks, versand }), wochen: versandWochen({ weeks, versand }) } : null); }, () => { if (!weg) setR(null); });
     return () => { weg = true; };
   }, [an, darf, weeks, sd]);
   return an && darf ? r : null;

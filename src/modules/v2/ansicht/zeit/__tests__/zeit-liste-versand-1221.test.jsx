@@ -18,7 +18,7 @@ import { v2PlanVersandLaden } from "../../../../../lib/v2Zufuhr.js";
 import { wKey } from "../../../../bestaetigung/logic.js";
 import { berlinMinuten } from "../../../kern/zeit.js";
 import { ZeitAnsicht, schnittModell } from "../V2ZeitBand.jsx";
-import { ZEIT_LISTE_VERSAND_SCHALTER as K, listeVersandAn, versandEintraege, echtSchnitt } from "../listeVersand1221.js";
+import { ZEIT_LISTE_VERSAND_SCHALTER as K, listeVersandAn, versandEintraege, versandWochen, echtSchnitt } from "../listeVersand1221.js";
 
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
@@ -76,14 +76,29 @@ describe("① + ② de l'envoi réel à l'état du plan", () => {
 });
 
 describe("③ la liste à la Bezugszeit", () => {
-  const E = [{ id: "a", titel: "Baustelle Nord", von: 100, bis: 200, stand: "veroeffentlicht" }, { id: "b", titel: "Baustelle Süd", von: 100, bis: 200, stand: "entwurf" }];
+  const B = berlinMinuten("2026-11-17", "10:00");
+  const E = [{ id: "a", titel: "Baustelle Nord", von: B - 60, bis: B + 60, stand: "veroeffentlicht" }, { id: "b", titel: "Baustelle Süd", von: B - 60, bis: B + 60, stand: "entwurf" }];
+  const S = { eintraege: E, wochen: ["2026-11-16"] };
   it("jetzt et Vorausschau : lignes séparées par état ; Rückblick : null", () => {
-    expect(echtSchnitt(E, 150, 150).liste.zeilen.map((z) => [z.titel, z.standText])).toEqual([["Baustelle Nord", "veröffentlichter Plan"], ["Baustelle Süd", "Planentwurf"]]);
-    expect(echtSchnitt(E, 150, 50).liste.zeilen).toHaveLength(2);
-    expect(echtSchnitt(E, 150, 5000)).toBe(null);
-    expect(echtSchnitt(null, 150, 150)).toBe(null);
-    expect(schnittModell({ jetzt: 150, bezug: 150, kopie: false, echt: E }).liste.zeilen).toHaveLength(2);
-    expect(schnittModell({ jetzt: 150, bezug: 150, kopie: false }).liste).toBe(null);
+    expect(echtSchnitt(S, B, B).liste.zeilen.map((z) => [z.titel, z.standText])).toEqual([["Baustelle Nord", "veröffentlichter Plan"], ["Baustelle Süd", "Planentwurf"]]);
+    expect(echtSchnitt(S, B, B - 1440).liste.zeilen).toHaveLength(2);
+    expect(echtSchnitt(S, B, B + 14400)).toBe(null);
+    expect(echtSchnitt(null, B, B)).toBe(null);
+    expect(schnittModell({ jetzt: B, bezug: B, kopie: false, echt: S }).liste.zeilen).toHaveLength(2);
+    expect(schnittModell({ jetzt: B, bezug: B, kopie: false }).liste).toBe(null);
+  });
+  it("jamais de faux 0 : Bezugszeit hors des semaines jugées → null ; dans une semaine jugée sans Schicht à cette heure → 0 vrai", () => {
+    expect(echtSchnitt(S, B + 30 * 1440, B)).toBe(null);
+    expect(echtSchnitt({ eintraege: [], wochen: [] }, B, B)).toBe(null);
+    expect(echtSchnitt(S, B + 600, B).liste.zeilen).toEqual([]);
+    const MONTAG = berlinMinuten("2026-11-16", "03:00");   // la nuit du dimanche appartient à la semaine d'avant, non jugée
+    expect(echtSchnitt(S, MONTAG, MONTAG)).toBe(null);
+    expect(echtSchnitt({ eintraege: E, wochen: ["2026-11-09", "2026-11-16"] }, MONTAG, MONTAG).liste.zeilen).toEqual([]);
+  });
+  it("versandWochen : seulement les semaines lues ET jugées", () => {
+    expect(versandWochen({ weeks: [woche()], versand: { [TAG]: { gesendet: false, offen: [] } } })).toEqual(["2026-11-16"]);
+    expect(versandWochen({ weeks: [woche()], versand: {} })).toEqual([]);
+    expect(versandWochen({ weeks: [woche()], versand: null })).toEqual([]);
   });
 });
 

@@ -10,7 +10,7 @@
 //  t2 = course ; vue à t2 = reste affichée. Avec chaque mention : le texte (80 car.), les ancres data-anker des ancêtres, et
 //  les requêtes du lieu en échec (statut, chemin, code). Rend « ERGEBNIS {json} » ; --json <f> : le détail.
 //    node scripts/c2-nicht-gelesen/bank.mjs --dist dist --cles <liste> [--rollen chefin,…] [--breiten 390,1280]
-//        [--tz UTC,Europe/Berlin] [--seiten a,b] [--ohne-seiten] [--ohne-planspiel] [--json f] [--plan-gesendet] [--nachlauf-ms 8000]
+//        [--tz UTC,Europe/Berlin] [--seiten a,b] [--ohne-seiten] [--ohne-planspiel] [--json f] [--plan-gesendet] [--uhr 2026-12-21T09:00:00Z] [--nachlauf-ms 8000]
 //        [--karte CLES-PROD-….tsv (porte de lecture kvs: de la prod)] [--unvollstaendig (sans le complément du monde)]
 // ============================================================
 import fs from "node:fs";
@@ -133,6 +133,7 @@ async function fall(drole, breite, tz) {
     return { bleibt: t2, course: t1.filter((r) => !k2.has(k(r))) }; };
   const geh = async (ort) => { await page.evaluate((o) => { history.pushState({ josanOrt: o }, "", o); dispatchEvent(new PopStateEvent("popstate", { state: { josanOrt: o } })); }, ort); await warten(1500); await ruhe(1500); };
 
+  if (arg("uhr")) await page.clock.install({ time: new Date(arg("uhr")) });   // P6 : l'heure du monde, qui avance ensuite normalement
   await page.goto(APP + "/", { waitUntil: "domcontentloaded" });
   await page.waitForSelector("input[type=email]", { timeout: 120000 });
   if (drole !== "mitarbeiter") await page.getByText("Disposition", { exact: true }).first().click().catch(() => {});
