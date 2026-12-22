@@ -92,15 +92,16 @@ describe("die 15 Kreise und Mein Zwilling", () => {
   });
   it("Gewicht, Verlust und Rest kommen aus dem gemeinsamen Stand (Probe von STUNDE), nichts wird neu gerechnet", () => {
     const stand = probeStand(), r = profilKreise({ ...code, stand }), je = Object.fromEntries(r.kreise.map((k) => [k.profil, k]));
-    for (const p of stand.profile) expect(je[p.key].gewicht.anteil).toBe(p.gewicht);
+    for (const p of stand.profile) expect(je[p.key].gewicht.anteil).toBe(p.gewicht === 0 && p.messung.nichtGelesen ? null : p.gewicht);
     expect(r.kreise.reduce((s, k) => s + k.verlust, 0) + r.summe.rest).toBeCloseTo(stand.summe.verlust); expect(r.summe).toMatchObject({ verlust: stand.summe.verlust, stimmt: true });
     expect(je.einsatzleiter).toMatchObject({ bremst: true, zustand: "rot" }); expect(je.kraftstoff).toMatchObject({ einheit: "Fälle", abstandText: "2 Fälle über dem Soll", zustand: "orange" });
-    expect(je.master.ist).toMatchObject({ wert: null, text: "nicht gelesen", nichtGelesen: "Konten der App" }); expect(je.verwaltung.soll.herkunft).toBe("Startwert"); expect(je.verwaltung.abstandText).toBe("8 Std. über dem Soll");
+    expect(je.master.verlust).toBeNull(); expect(je.projektmanager.soll.text).toBe("nicht festgelegt"); expect(je.lnb.soll.wert - je.lnb.ist.wert - je.lnb.unterwegs).toBeCloseTo(je.lnb.abstand); expect(je.master.ist).toMatchObject({ wert: null, text: "nicht gelesen", nichtGelesen: "Konten der App" }); expect(je.verwaltung.soll.herkunft).toBe("Startwert"); expect(je.verwaltung.abstandText).toBe("8 Std. über dem Soll");
   });
   it("Abweichung ist orange, der Engpass rot, im Soll grün; ohne Stand gibt es keine Summe", () => {
     const r = profilKreise({ ...code, stand: standMit({ einsatzleiter: 30, lnb: 10 }) }), z = (p) => r.kreise.find((k) => k.profil === p);
     expect(z("einsatzleiter")).toMatchObject({ zustand: "rot", abstandText: "30 Std. fehlen", verlustText: "30 Std. verloren" }); expect(z("einsatzleiter").gewicht.text).toBe("75 % der verlorenen Stunden");
     expect(z("lnb").zustand).toBe("orange"); expect(z("qm")).toMatchObject({ zustand: "gruen", abstandText: "im Soll" }); expect(profilKreise(code).summe).toBeNull();
+    const z2 = profilKreise({ ...code, ziele: { lnb: erreicht("lnb"), chefin: erreicht("chefin") } }).kreise; expect(z2.find((k) => k.profil === "lnb").zustand).toBe("nicht_gelesen"); expect(z2.find((k) => k.profil === "chefin").zustand).toBe("gruen");   // un maillon sans stand lu n'est jamais vert
   });
   it("höchstens drei Aktionen, nach Stunden; unbekannte Stunden zuletzt", () => {
     const a = dreiAktionen([{ id: 1, text: "a" }, { id: 2, text: "b", stunden: 8 }, { id: 3, text: "c", stunden: 24 }, { id: 4, text: "d", stunden: 16 }]);
