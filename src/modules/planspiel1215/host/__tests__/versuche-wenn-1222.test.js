@@ -148,6 +148,8 @@ describe("④ ⑤ l'onglet « Wenn? » et la ville", () => {
   it("stadtZeilen : Lohn jamais, un nom chiffré n'est pas écrit", () => {
     expect(stadtZeilen([{ versuch: { element: "prof.lohn", name: "x" }, eintraege: [{}] }, { versuch: { element: "bf.3", name: "Ziel Bahnhof 3" }, eintraege: [{ zeilen: [] }], nichtGemessen: [] }]))
       .toEqual({ "bf.3": "Probe: durchgespielt" });
+    expect(stadtZeilen([{ versuch: { element: "prof.lnb", name: "Vertretung · LN-Management", elementName: "LN-Management" }, eintraege: [{ zeilen: [] }], nichtGemessen: [] }]))
+      .toEqual({ "prof.lnb": "Probe: durchgespielt · Vertretung" });
   });
 });
 

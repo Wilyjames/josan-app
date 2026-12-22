@@ -47,8 +47,8 @@ async function probe(page) {
     await gefunden.click();
   } else await zeile.click();
   await page.waitForSelector("[data-probe]", { timeout: 30000 });
-  const werte = await page.$$("[data-einstellen] [data-wert]:not([disabled])");
-  if (!werte.length) throw new Error("aucune valeur à choisir");
+  const werte = await page.$$('[data-einstellen] [aria-label="Auswahl"] button:not([disabled])[aria-pressed="false"], [data-einstellen] [aria-label="Wert"] button:not([disabled])');
+  if (!werte.length) throw new Error(`aucune valeur à choisir : ${await page.$eval("[data-einstellen]", (e) => e.innerText.slice(0, 400))}`);
   await werte[werte.length - 1].click();
   await page.click("[data-probe]");
   await page.waitForSelector("[data-probe-satz]", { timeout: 30000 });
@@ -78,12 +78,15 @@ try {
     await page.screenshot({ path: path.join(AUS, `${id}-1-einstellen-probe-${suffix}.jpg`), quality: 80 });
     await wenn(page);
     const tiroir = await page.evaluate(() => { const v = document.querySelector("[data-planspiel-versuche]"); return { versuche: v ? v.innerText : null, anzahl: v ? v.getAttribute("data-anzahl") : null, sim: !!document.querySelector("[data-planspiel-wenn-sim]") }; });
-    const stadt = await page.evaluate(() => [...document.querySelectorAll(".ps1215 svg text")].map((t) => t.textContent).filter((t) => /^Probe/.test(t)));
+    const stadt = await page.evaluate(() => [...new Set([...document.querySelectorAll(".ps1215 svg text, .ps1215 svg tspan")].map((t) => t.textContent.trim()).filter((t) => /^Probe:/.test(t)))]);
+    const diag = await page.evaluate(() => { const K = window.PL.karte; const A = window.PL_APP; let g = null; try { g = A.versucheWenn ? A.versucheWenn.gruppen().map((x) => x.versuch.element) : null; } catch (e) { g = String(e); }
+      return { ort: K.ortVon("prof.lnb"), elemente: g, chip: (() => { const n = [...document.querySelectorAll(".ps1215 [data-o]")].find((x) => x.getAttribute("data-o") === "prof.lnb"); return n ? n.textContent.slice(0, 200) : null; })() }; });
     const quer = await page.evaluate(() => { const r = document.scrollingElement; return r.scrollWidth > r.clientWidth + 1; });
+    for (let i = 0; i < 3; i++) { await page.evaluate(() => document.querySelector(".ps1215").scrollIntoView({ block: "start" })); await page.waitForTimeout(600); }
     await page.screenshot({ path: path.join(AUS, `${id}-2-wenn-${suffix}.jpg`), quality: 80 });
     const box = await page.$("[data-planspiel-versuche]");
     if (box) await box.screenshot({ path: path.join(AUS, `${id}-3-wenn-block-${suffix}.jpg`), quality: 85 });
-    TEXT[id] = { satz, tiroir, stadt, querScroll: quer, fehler };
+    TEXT[id] = { satz, tiroir, stadt, diag, querScroll: quer, fehler };
     if (fehler.length) rot++;
     if (id === "aus" && (tiroir.versuche !== null || /Gemerkt/.test(satz) || stadt.length)) rot++;
     if (id === "an" && (tiroir.anzahl !== "1" || !/Gemerkt/.test(satz) || !stadt.length || !tiroir.sim)) rot++;

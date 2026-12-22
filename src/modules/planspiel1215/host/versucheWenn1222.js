@@ -95,7 +95,7 @@ export function stadtZeilen(gruppen) {
   for (const g of liste(gruppen)) {
     const id = g && g.versuch && g.versuch.element;
     if (!id || id === "prof.lohn" || Object.prototype.hasOwnProperty.call(aus, id)) continue;
-    const n = String(g.versuch.name || "");
+    const en = String(g.versuch.elementName || ""), n = String(g.versuch.name || "").split(" · ").filter((t) => t && t !== en).join(" · ");   // la maison porte déjà son nom
     aus[id] = `${stadtWort(g)}${n && !/\d/.test(n) ? ` · ${n}` : ""}`;
   }
   return aus;
@@ -109,7 +109,7 @@ export function blockHtml(gruppen) {
     const v = g.versuch, wann = zeitText(v.am);
     const ein = liste(g.eintraege).map((e) => `${e.satz ? `<p>${esc(e.satz)}</p>` : ""}${liste(e.zeilen).length ? `<div class="pl-liste">${e.zeilen.map((z) => `<div class="pl-z pl-wenn-z"><span>${esc(z.text || "")}</span>${z.vorher != null || z.nachher != null ? `<p class="pl-wenn-w" aria-label="vorher ${esc(txt(z.vorher))}, nachher ${esc(txt(z.nachher))}"><s>${esc(txt(z.vorher))}</s><i aria-hidden="true">→</i><b>${esc(txt(z.nachher))}</b></p>` : ""}</div>`).join("")}</div>` : ""}${e.grau ? `<p class="pl-schutz">${esc(e.grau === true ? "Bleibt grau." : e.grau)}</p>` : ""}`).join("");
     const ng = liste(g.nichtGemessen).map((x) => `${x.was}: ${x.grund}`).join(" · ");
-    return `<div class="pl-wenn-k" data-versuch="${i}" data-versuch-art="${esc(v.art)}"><b>${esc(v.name)}${v.elementName ? ` · ${esc(v.elementName)}` : ""}</b>${v.satz ? `<p>${esc(`Probe: ${v.satz}`)}</p>` : ""}${ein || `<p>${esc(`Wirkung: ${NICHT_GEMESSEN}.`)}</p>`}${ng ? `<p class="pl-hinweis">${esc(ng)}</p>` : ""}<div class="pl-liste"><button type="button" class="pl-z" data-versuch-weg="${i}"><span>Diese Probe verwerfen</span><em>${esc(wann ? `gemerkt ${wann}` : "gemerkt")}</em></button></div></div>`;
+    return `<div class="pl-wenn-k" data-versuch="${i}" data-versuch-art="${esc(v.art)}"><b>${esc(v.name)}${v.elementName && !String(v.name).includes(v.elementName) ? ` · ${esc(v.elementName)}` : ""}</b>${v.satz ? `<p>${esc(/^Probe\b/.test(v.satz) ? v.satz : `Probe: ${v.satz}`)}</p>` : ""}${ein || `<p>${esc(`Wirkung: ${NICHT_GEMESSEN}.`)}</p>`}${ng ? `<p class="pl-hinweis">${esc(ng)}</p>` : ""}<div class="pl-liste"><button type="button" class="pl-z" data-versuch-weg="${i}"><span>Diese Probe verwerfen</span><em>${esc(wann ? `gemerkt ${wann}` : "gemerkt")}</em></button></div></div>`;
   });
   return `<div class="pl-versuche" data-planspiel-versuche="" data-anzahl="${G.length}">${kopf}${teile.join("")}</div>`;
 }
@@ -128,7 +128,7 @@ export function versucheAnlegen(app, { an = versucheAn, jetzt = () => Date.now()
   const gruppen = () => versucheLesen(alle, app._q || null, { profil: app._profil || null, heute: app._heute || null });
   const markieren = (G) => {
     const PL = PLW(); if (!PL || !PL.karte || typeof PL.karte.probeZeilen !== "function") return;
-    try { const z = G ? stadtZeilen(G) : {}; if (Object.keys(z).length) { PL.karte.probeZeilen(z); markiert = true; } else if (markiert) { PL.karte.probeZeilen(null); markiert = false; } } catch { /* ville pas prête */ }
+    try { const z = G ? stadtZeilen(G) : {}; if (Object.keys(z).length) { PL.karte.probeZeilen(z); markiert = true; if (typeof PL.karte.zeigen === "function") PL.karte.zeigen(Object.keys(z), { nurWennNoetig: true, kMax: 1.1, rand: 120 }); }   /* de loin, la ville efface les lignes : la caméra s'approche, comme P1 */ else if (markiert) { PL.karte.probeZeilen(null); markiert = false; } } catch { /* ville pas prête */ }
   };
   const malen = () => {
     if (!box || !box.isConnected) { box = null; return; }
