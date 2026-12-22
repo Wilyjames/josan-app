@@ -31,15 +31,24 @@ function bildVon(o) {
   if (o.art === "person") return { art: o.stufe === "abwesend" ? "weg" : o.stufe === "bestaetigung" && o.zustand !== "ok" ? "offen" : "da" };
   return {};
 }
+const punktlos = (t) => (typeof t === "string" ? t.replace(/\.$/, "") : t);
 /** L'étiquette dit la raison en peu de mots (la phrase entière est dans la fiche) ; un jour y devient « Do ». */
 const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const tagKurz = (t) => { const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(t || ""); return m ? TAGE[new Date(Date.UTC(+m[3], +m[2] - 1, +m[1])).getUTCDay()] : t; };
-const knapp = (t) => (typeof t === "string" ? punktlos(t).split(/, | · |; |: /)[0].replace(/^(Der|Die|Das) (?=[A-ZÄÖÜ])/, "") : t);
-const punktlos = (t) => (typeof t === "string" ? t.replace(/\.$/, "") : t);
+const STARK = /überfällig|abgelaufen|vorbei|nicht|kein|niemand|fehl|abwesend/i, SCHWACH = /offen|wartet|endet|doppelt|mehr als|\d von \d/i;
+/** Le morceau de la raison qui dit ce qui ne va pas (jamais « Bestätigt » pour « Bestätigt: 1 von 2 ») ; aucun ne le dit : la phrase entière. */
+export function knapp(grund, ok = false) {
+  if (typeof grund !== "string") return null;
+  const d = /^(\d{2}\.\d{2}\.\d{4}): (.*)$/.exec(grund), t = punktlos(d ? d[2] : grund), vor = d ? `${tagKurz(d[1])} · ` : "", kurz = (x) => x.replace(/^(aber|hat aber|das sind) /, "").replace(/^(Der|Die|Das|der|die|das) (?=[A-ZÄÖÜ])/, "");
+  const teile = t.split(/, | · |; |: /); if (ok) return vor + kurz(teile[0]);
+  const w = teile.find((x) => STARK.test(x)) || teile.find((x) => SCHWACH.test(x)); if (!w || /^(ist|sind|hat) (?!aber)/.test(w)) return vor + kurz(t);
+  const k = teile.indexOf(w), wort = k > 0 && t.includes(`${teile[k - 1]}: ${w}`) && !/^(niemand|kein)|abwesend/i.test(w) ? `${teile[k - 1]}: ${w}` : null;
+  return vor + kurz(wort && wort.length <= 40 ? wort : w);
+}
 function objektDrehen(o) {
   if (o.bild || o.kurz) return o;
   const i = o.name.indexOf(", "), name = i > 0 ? o.name.slice(0, i) : o.name, rest = i > 0 ? o.name.slice(i + 2).split(", ")[0] : null;
-  return { ...o, schild: name, kurz: [tagKurz(rest), knapp(o.grund) || ZUSTAND_WORT[o.zustand]].filter(Boolean).join(" · "), unter: `${ARTEN[o.art][0]}, ${ZUSTAND_WORT[o.zustand]}`, bild: bildVon(o) };
+  return { ...o, schild: name, kurz: [tagKurz(rest), knapp(o.grund, o.zustand === "ok") || ZUSTAND_WORT[o.zustand]].filter(Boolean).join(" · "), unter: `${ARTEN[o.art][0]}, ${ZUSTAND_WORT[o.zustand]}`, bild: bildVon(o) };
 }
 /** La phrase du haut : combien n'avancent pas, parmi ce qui est dans le bâtiment. */
 export function antwortVon(M) {
@@ -54,10 +63,12 @@ export function antwortVon(M) {
 
 /** Le voisin d'un bâtiment dans la forme de la ville : { titel, ziel }. */
 const nachbar = (x) => { if (!x || !x.name || !x.domaene) return null; const [d, z] = String(x.domaene).split("/"); return { titel: x.name, ziel: z ? `profil:${z}` : `innen:${d}` }; };
+/** Un voisin dont l'intérieur n'est pas ouvert (sa clé AUS) garde son nom, sans bouton qui ne mènerait nulle part. */
+const tor = (n, offen) => (n && n.ziel && !offen(n.ziel.startsWith("profil:") ? "profil" : n.ziel.slice(6)) ? { ...n, ziel: null } : n || null);
 /** Où l'on est : la clé du lieu (pour y revenir), son nom, d'où l'on vient, où l'on sort. */
-export function ortVon(e, M, titel = null) {
+export function ortVon(e, M, titel = null, offen = () => true) {
   const n = nachbarn(e.domaene, e.ziel);
-  return { schluessel: e.domaene === "profil" || !e.ziel ? ortSchluessel(e.domaene, e.ziel) : `${e.domaene}:${e.ziel}`, titel: M.titel || titel || "", von: nachbar(M.eingang) || n.von, nach: nachbar(M.ausgang) || n.nach };
+  return { schluessel: e.domaene === "profil" || !e.ziel ? ortSchluessel(e.domaene, e.ziel) : `${e.domaene}:${e.ziel}`, titel: M.titel || titel || "", von: tor(nachbar(M.eingang) || n.von, offen), nach: tor(nachbar(M.ausgang) || n.nach, offen) };
 }
 /** Le modèle d'un domaine, prêt à dessiner. */
 export function zumZeichnen(M) {

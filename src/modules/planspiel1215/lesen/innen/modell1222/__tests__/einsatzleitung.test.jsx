@@ -182,9 +182,11 @@ describe("le chemin innenLesen et la clé", () => {
       schalterLeserSetzen(null); const Z = await ansichtFuer("ablauf"); schalterLeserSetzen(() => ({ [INNEN_MODELL_SCHALTER]: "an" })); expect(await ansichtFuer("ablauf")).toBe(Z);
     } finally { schalterLeserSetzen(null); }
   });
-  it("un autre profil visité : sa vue d'hier, à l'identique", async () => {
+  it("un autre profil visité : le bâtiment de son métier, sinon celui de ses Abläufe ; le modèle d'hier reste entier", async () => {
     const f = (cles) => innenLesen({ domaene: "profil", ziel: "fuhrpark" }, { profil: "chefin", heute: HEUTE, quellen: basis(), an: (k) => cles.includes(k) });
-    expect(JSON.stringify(await f([...BASIS_AN, INNEN_MODELL_SCHALTER]))).toBe(JSON.stringify(await f(BASIS_AN)));
+    const aus = await f(BASIS_AN), eigen = await f([...BASIS_AN, INNEN_MODELL_SCHALTER]), beruf = await f([...BASIS_AN, INNEN_MODELL_SCHALTER, "planspiel:innen_fuhrpark_1218", "planspiel:innen_motor_1218"]), ohne = (r) => { const { modell1222, ...modell } = r.modell; return [modell1222, JSON.stringify({ ...r, modell })]; };
+    for (const r of [eigen, beruf]) expect(ohne(r)[1]).toBe(JSON.stringify(aus));
+    expect(ohne(eigen)[0].achse.stufen.map((s) => s.id)).toEqual(["signal", "kommt", "dran", "fertig"]); expect(ohne(beruf)[0].achse.stufen.map((s) => s.id)).toContain("werkstatt"); expect(ohne(beruf)[0].ort.schluessel).toBe("profil:fuhrpark");
   });
   it("innenQuellen : l'état des LN n'est ajouté que clé AN", () => {
     const q = { karte: {}, schalter: {}, leitstand: { weeks: [], lnState: { a: { st: "akzeptiert" } } } };
@@ -192,7 +194,7 @@ describe("le chemin innenLesen et la clé", () => {
     expect(innenQuellen(q, { an: (k) => k === INNEN_MODELL_SCHALTER }).lnState).toEqual(q.leitstand.lnState);
   });
   it("aucune écriture dans les fichiers du lot", () => {
-    for (const p of ["host/innenModell1222.js", "host/Modell1222Ansicht.jsx", "host/innenModellEinsatz1222.js", "host/rueckweg1222.js", ...["_vertrag.js", "register.js", "einsatzWoche.js", "einsatzleitung.js", "uebernehmen.js", "bild/Ansicht.jsx", "bild/Fiche.jsx", "bild/Gebaeude.jsx", "bild/figuren.jsx", "bild/geometrie.js"].map((x) => `lesen/innen/modell1222/${x}`)]) {
+    for (const p of ["host/innenModell1222.js", "host/Modell1222Ansicht.jsx", "host/innenModellEinsatz1222.js", "host/rueckweg1222.js", ...["_vertrag.js", "register.js", "einsatzWoche.js", "einsatzleitung.js", "uebernehmen.js", "ablaufWege.js", "bild/Ansicht.jsx", "bild/Fiche.jsx", "bild/Gebaeude.jsx", "bild/figuren.jsx", "bild/geometrie.js"].map((x) => `lesen/innen/modell1222/${x}`)]) {
       const t = readFileSync(new URL(`../../../../${p}`, import.meta.url), "utf8");
       expect(t, p).not.toMatch(/supabase|\.rpc\(|\.(insert|update|upsert)\(|localStorage|sessionStorage|setInterval|fetch\(/);
     }

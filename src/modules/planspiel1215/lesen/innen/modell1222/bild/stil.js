@@ -75,13 +75,15 @@ button.el-geste{width:100%;cursor:pointer}
 .el .gb-raum[data-z=blockiert] i{background:var(--el-rot);color:#1B0503}
 .el .gb-tor{position:absolute;transform:translate(-72%,calc(-100% - 1rem));padding:.3125rem .75rem;border:1px solid var(--ps-gold,#FFD27A);border-radius:.625rem;background:rgba(8,18,27,.92);color:var(--ps-gold,#FFD27A);font-weight:700;text-align:left;cursor:pointer;line-height:1.2;width:max-content}
 .el .gb-tor small{display:block;color:var(--el-tx);font-weight:450;font-size:var(--fs-xs,.75rem)}
+.el .gb-tor[data-nur]{cursor:default;border-style:dashed}
 .el .gb-tor[data-aus]{transform:translate(-55%,.875rem)}
-.el [data-oid]:hover,.el .gb-tor:hover{filter:brightness(1.2);z-index:3}
+.el [data-oid]:hover,.el .gb-tor:not([data-nur]):hover{filter:brightness(1.2);z-index:3}
 .el[data-wahl] [data-oid]:not([data-an]){opacity:.4}
 .el[data-wahl] [data-oid]:not([data-an]):is(:hover,:focus-visible){opacity:1}
 .el [data-oid][aria-pressed=true]{border-color:var(--el-cy);box-shadow:0 0 0 .125rem var(--el-cy);z-index:4}
 .el[data-klein] .gb-schild{padding:.125rem .375rem}.el[data-klein] .gb-schild b{display:none}.el[data-klein] .gb-schild span{color:transparent;max-width:1rem}.el[data-klein] .gb-schild i{margin:0;font-size:var(--fs-xs,.75rem)}.el[data-klein] .gb-gruppe b{display:block}
 .el[data-klein] .gb-raum span{display:none}.el[data-klein] .gb-raum b{font-size:var(--fs-xs,.75rem)}.el[data-klein] .gb-tor small{display:none}
+.el .gb-mehr{margin-top:.75rem}.el .gb-mehr summary{min-height:2.75rem;display:flex;align-items:center;font-weight:700;cursor:pointer}.el .gb-mehr summary::before{content:"+";width:1.25rem;color:var(--el-leise)}.el .gb-mehr[open] summary::before{content:"−"}.el .gb-mehr summary:focus-visible{outline:.1875rem solid var(--el-cy)}
 .el .gb-inhalte li{padding:.3125rem 0;border-top:1px solid var(--ps-rand,#1D3549)}.el .gb-inhalte b{font-weight:600}.el .gb-inhalte li>span{display:block;color:var(--el-tx);font-size:var(--fs-sm,.8125rem)}
 .el .gb-inhalte a{display:flex;align-items:center;justify-content:space-between;min-height:2.75rem;font-weight:600;text-decoration:none;color:var(--tinte,#F2F7FA)}
 .el .gb-weglein li{position:relative;padding:0 0 .5rem 1.5rem}

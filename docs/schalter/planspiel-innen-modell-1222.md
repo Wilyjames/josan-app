@@ -1,7 +1,7 @@
 # planspiel:innen_modell_1222
 
 **Clé** : `read_from["planspiel:innen_modell_1222"]` = "an". Livrée AUS. Clé commune des intérieurs dessinés (contrat `docs/plan-1217/compte2/CONTRAT-INNEN-1222.md` du bus).
-**Profil** : tout profil qui ouvre un lieu ayant un bâtiment dessiné et le droit de son écran. Ce lot : l'Einsatzleitung (droit de l'écran Wochenplan). Les autres lieux gardent la vue d'hier.
+**Profil** : tout profil qui ouvre un lieu ayant un bâtiment dessiné et le droit de son écran. Tous les lieux : Wochenplan, Baustellen, Berichte, Mitarbeiter, Projekte, Sakra (W1) ; Fuhrpark, Kraftstoff, Fahrgemeinschaft, Unterkunft, Material (W2) ; Anträge, Finanzen, Kommunikation, Verwaltung, QM, Signale et les profils Geschäftsführung, Statistik, Projektleitung, Administration (W3) ; Einsatzleitung, Teamleiter, les profils d'un métier (le bâtiment de leur métier), le Zwilling et sa Werkstatt (INTERIEURS-3). Un lieu sans bâtiment (Zentrale, Quartiere, un Ablauf seul, Stimme, Gedächtnis comme lieu) garde sa vue d'hier.
 **Rückweg** : clé absente, illisible ou ≠ "an" → `innenLesen` rend l'intérieur d'hier à l'octet, rien n'est chargé ni posé. SQL : `update public.app_config set value = value - 'planspiel:innen_modell_1222' where key = 'read_from';`
 
 **Prérequis** : les intérieurs du Planspiel et ceux des profils (AN en prod). Les sources (Fuhrpark, Fahrgemeinschaft, Unterkunft, Kraftstoff, Abwesenheiten) viennent par leurs clés de lecture existantes ; l'une absente = « nicht gelesen ».
@@ -15,12 +15,15 @@
 - Téléphone : le même bâtiment, on glisse, on zoome (boutons ou deux doigts).
 - Rien n'est retiré : « Alle bisherigen Angaben zu diesem Ort » ouvre la vue d'hier du même lieu, complète ; « Einstellen » reste en haut.
 
+**Sources lues seulement clé AN** : Einweisungen, coûts et Defizit, file des Signale de la personne connectée (W3) ; Zuordnungen, Verträge et problèmes de l'Unterkunft, trajets écrits à la main et véhicules de la Fahrgemeinschaft, matériel du Wochenplan (W2, par la porte `planspiel:innen_quellen_1218`) ; Bestätigungen, Durchführung, états des LN (W1). Jamais un loyer, une adresse, un texte de Nachricht, la personne d'un accident.
+**Teamleiter et Zwilling** : leurs objets sont les Abläufe en cours et les signaux lus. Les organes sans état lu (Störungen, Regler, Vorschläge, Probe, Stimme) disent « Stand nicht gelesen » ; ce qui est construit reste listé dans la fiche de la pièce.
+
 **Rien d'inventé, rien d'écrit** : une source absente = « nicht gelesen » ; aucune écriture ; aucun motif d'absence, aucun montant.
 **Limites dites** : Freigegeben, Bilanz, Eingewiesen et System ne sont pas lus par Schicht. Le Wochenplan s'ouvre sur la semaine et la ligne de la Baustelle ; les autres écrans n'ont pas d'adresse par objet et s'ouvrent sur leur liste.
 
-**Fichiers** : `src/lib/planspielInnenModell1222.js` ; `lesen/innen/modell1222/` (`_vertrag.js`, `register.js`, `einsatzWoche.js`, `einsatzleitung.js`, `bild/`) ; `host/innenModell1222.js`, `host/Modell1222Ansicht.jsx`, `host/innenModellEinsatz1222.js`, `host/rueckweg1222.js` ; retouches : `host/innen.js`, `host/innenAnsichten.js`, `univers/UniversAnsicht.jsx` (export de la barre).
-**Un domaine de plus** : un fichier `modell1222/domaenen/<domaene>.js` qui exporte `modell` ; `vertragFehler` (`_vertrag.js`) le contrôle.
-**Bancs** : `modell1222/__tests__/einsatzleitung.test.jsx` ; `__tests__/innen-modell-1222-szene.mjs` (Chromium : clavier, étiquettes, mouvement, captures) ; `__tests__/innen-modell-1222-app.mjs` (vraie app sur un monde inventé : aller, retour, clé AUS).
+**Fichiers** : `src/lib/planspielInnenModell1222.js` ; `lesen/innen/modell1222/` (`_vertrag.js`, `register.js`, `einsatzWoche.js`, `einsatzleitung.js`, `ablaufWege.js`, `uebernehmen.js`, `domaenen/`, `bild/`) ; `host/innenModell1222.js`, `host/Modell1222Ansicht.jsx`, `host/innenModellEinsatz1222.js`, `host/rueckweg1222.js`, `host/innenW1Modell1222.js`, `host/innenW1Lesen1222.js`, `host/innenW2Modell1222.js`, `host/innenModellW2Lesen1222.js`, `host/innenW3Modell1222.js`, `host/innenW3Lesen1222.js`, `host/innenW3Auszug1222.js` ; retouches : `host/innen.js`, `host/innenAnsichten.js`, `univers/UniversAnsicht.jsx` (export de la barre).
+**Un domaine de plus** : un fichier `modell1222/domaenen/<domaene>.js` qui exporte `modell` ; `uebernehmen.js` le traduit pour le dessin, `vertragFehler` (`_vertrag.js`) le contrôle.
+**Bancs** : `modell1222/__tests__/einsatzleitung.test.jsx`, `modell1222/__tests__/orte.test.jsx`, `modell1222/domaenen/__tests__/`, `host/__tests__/innen-w1-*`, `innen-w2-*`, `innen-w3-*` ; `__tests__/innen-modell-1222-orte.mjs` (tous les lieux dans Chromium) ; `__tests__/innen-modell-1222-szene.mjs` (Chromium : clavier, étiquettes, mouvement, captures) ; `__tests__/innen-modell-1222-app.mjs` (vraie app sur un monde inventé : aller, retour, clé AUS).
 **Captures** (données inventées) : `docs/captures/interieurs-1222/`.
 **Valeurs par défaut posées** : aucune.
 

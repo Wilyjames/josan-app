@@ -30,6 +30,9 @@ function raumFiche(r, alle) {
       ...(r.stunden != null ? [{ frage: "Wie viele Stunden?", antwort: [std(r.stunden)] }] : []), ...((r.zurueck || []).length ? [{ frage: "Wann geht es zurück?", antwort: r.zurueck }] : [])], inhalte: r.inhalte || [], links: r.objekte.map((o) => o.id) };
 }
 
+/** L'entrée ou la sortie : un bouton vers le bâtiment voisin ; son intérieur n'est pas ouvert → son nom seul. */
+const Tor = ({ n, aus = false, style, hin, children }) => (n.ziel ? <button type="button" className="gb-tor" data-aus={aus ? "" : undefined} style={style} onClick={hin(n)}>{children}</button> : <span className="gb-tor" data-aus={aus ? "" : undefined} data-nur="" style={style}>{children}</span>);
+
 export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nacht = true, aktionen = null, standZusatz = null, gestern = null }) {
   const roh = innen && innen.modell1222, M = useMemo(() => zumZeichnen(roh), [roh]);
   const ort = (M && M.ort) || { schluessel: "", titel: "", von: null, nach: null };
@@ -37,7 +40,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
   const raeume = useMemo(() => (M ? raeumeVon(M) : []), [M]);
   const je = useMemo(() => new Map(M ? M.objekte.map((o) => [o.id, o]) : []), [M]);
   const kennt = (id) => !!id && (je.has(id) || raeume.some((r) => r.id === id));
-  const [wahl, setWahl] = useState(() => (merk && kennt(merk.id) ? merk.id : null));
+  const [wahl, setWahl] = useState(() => (merk && kennt(merk.id) ? merk.id : !merk && M && kennt(M.start) ? M.start : null));
   const [offen, setOffen] = useState(() => (merk && merk.raum) || null);
   const [k, setK] = useState(null);   // null = à la taille du cadre
   const [weite, setWeite] = useState(0);
@@ -157,14 +160,14 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
               <div className="gb-rahmen" ref={rahmen} tabIndex={-1} {...ziehen}>
                 <div className="gb-plan" style={{ width: `${plan.breite * faktor}px`, height: `${plan.hoehe * faktor}px`, "--gb-b": `${(2 * PAS * U * faktor - 6).toFixed(0)}px` }}>
                   <Gebaeude plan={plan} wahl={wahl} verbunden={V.ids} linien={V.linien} k={faktor} onObjekt={waehle} onRaum={(id, auf) => (auf ? raumOeffnen(id) : waehle(id))} />
-                  {ort.von && <button type="button" className="gb-tor" style={setz(0, PFAD_Y, WAND)} onClick={hin(ort.von)}><small>Eingang, kommt aus</small>{ort.von.titel}</button>}
+                  {ort.von && <Tor n={ort.von} style={setz(0, PFAD_Y, WAND)} hin={hin}><small>Eingang, kommt aus</small>{ort.von.titel}</Tor>}
                   {plan.raeume.map((r) => <div key={r.id} role="group" aria-label={`Raum ${r.nr}: ${r.name}`} style={{ display: "contents" }}>
                     <button type="button" className="gb-raum" style={setz(r.x0 + 0.15, 0, WAND)} data-z={r.zu ? "blockiert" : undefined} {...oid(r.id)} onClick={() => (wahl === r.id ? schliessen() : waehle(r.id))}><i>{r.nr}</i><b>{r.name}</b><span>{zeileText(r)}</span></button>
                     {[...r.sichtbar].sort((a, b) => a.x - b.x).map(({ o, x, y }) => <button key={o.id} type="button" className="gb-schild" style={setz(x, y)} data-z={o.zustand} {...oid(o.id)} onClick={() => (wahl === o.id ? schliessen() : waehle(o.id))} title={o.name}>
                       <b>{o.schild || o.name}</b><span><i aria-hidden="true">{ZEICHEN[o.zustand]}</i>{o.kurz || o.grund || ZUSTAND_WORT[o.zustand]}</span><em className="el-sr">{`${ARTEN[o.art][0]}, ${ZUSTAND_WORT[o.zustand]}`}</em></button>)}
                     {r.gruppe && <button type="button" className="gb-schild gb-gruppe" style={setz(r.gruppe.x, r.gruppe.y)} {...oid(`gruppe:${r.id}`)} onClick={() => (offen === r.id ? waehle(r.id) : raumOeffnen(r.id))}><b>{`+ ${r.gruppe.objekte.length} weitere`}</b><span>{offen === r.id ? "alle in der Liste" : "Raum ganz öffnen"}</span></button>}
                   </div>)}
-                  {ort.nach && <button type="button" className="gb-tor" data-aus="" style={setz(plan.X + 2.7, PFAD_Y, 0)} onClick={hin(ort.nach)}><small>Ausgang, weiter zu</small>{ort.nach.titel}</button>}
+                  {ort.nach && <Tor n={ort.nach} aus style={setz(plan.X + 2.7, PFAD_Y, 0)} hin={hin}><small>Ausgang, weiter zu</small>{ort.nach.titel}</Tor>}
                 </div>
               </div>
               {F && <Fiche F={F} je={je} wahlRaum={F.raum && raeume.find((r) => r.id === F.id).objekte.length > 4 ? { offen: offen === F.id, um: () => setOffen(offen === F.id ? null : F.id) } : null} onWahl={waehle} onZiel={onZiel} zu={schliessen} vorher={vorher} oeffnen={schirmOeffnen} kopfRef={fkopf} />}

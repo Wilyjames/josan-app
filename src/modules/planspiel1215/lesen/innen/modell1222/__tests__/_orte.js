@@ -1,5 +1,8 @@
 // C2-PS-INTERIEURS-3 · 22.12.2026 — tous les lieux sur des mondes INVENTÉS (aucun vrai nom, lieu ni montant) : pour le banc et les captures.
 import { opt } from "../domaenen/__tests__/_welt.js";
+import { profilWeg, zwillingWeg } from "../ablaufWege.js";
+import { lesenInnenTeamleiter } from "../../profil/teamleiter.js";
+import { lesenInnenZwilling } from "../../zwilling.js";
 const D = import.meta.glob("../domaenen/*.js", { eager: true });
 const modell = (d, o) => D[`../domaenen/${d}.js`].modell(o);
 const HEUTE = "2026-12-22";
@@ -33,6 +36,13 @@ const QM = { abweichungen: [nk("1", "erfasst", ["bewertung", "massnahmen"]), nk(
 const proj = (id, stufe, quote) => ({ id, titel: `Projekt ${id}`, baustellen: ["Probebaustelle Nord"], bis: "2027-03-01", budget: { gesamt: 1000, verbraucht: 1000 * (quote || 0), quote, stufe, stunden: 40 } });
 const nt = (id, projektId, status) => ({ id, projektId, projekt: `Projekt ${projektId}`, betreff: "Mehrstunden", betrag: 100, status, ts: "2026-12-12T08:00:00Z" });
 
+const kette = (id, name, nr, frist, profile, fertig = null) => ({ kette: { id, kontext: { folge: { modell: { id: `probe_${id}`, name }, schritte: profile.map((x, i) => ({ nr: i + 1, profil: x, titel: `Probeschritt ${i + 1}` })) } } },
+  lage: profile.map((_, i) => ({ nr: i + 1, titel: `Probeschritt ${i + 1}`, stand: i + 1 < nr ? "erledigt" : i + 1 === nr ? "offen" : "wartet", aufgabe: i + 1 === nr ? { deadline: frist } : i + 1 < nr && fertig ? { erledigtAm: `${fertig}T10:00:00Z` } : null })) });
+const KETTEN = [kette("k1", "Ersatz für eine Schicht", 2, "2026-12-20", ["einsatzleiter", "teamleiter", "verwaltung"], "2026-12-21"), kette("k2", "Neue Einweisung", 1, "2026-12-23", ["teamleiter", "qm"]), kette("k3", "Material nachbestellen", 1, null, ["material", "teamleiter"])];
+/** Un monde avec des Abläufe en cours ; `mitSignal` : la Glocke de celui qui regarde. */
+const lauf = (ziel) => { const quellen = { dossiers: { ketten: KETTEN }, schalter: {} }, o = { profil: "chefin", heute: HEUTE, kw: "2026-W52" }; return ziel === "teamleiter"
+  ? profilWeg({ alt: lesenInnenTeamleiter(quellen, o), quellen, rechte: RECHTE, ziel, profil: "chefin", heute: HEUTE }) : zwillingWeg({ ...o, alt: lesenInnenZwilling(quellen, { ...o, rechte: ["lage"], ziel }), quellen, rechte: ["lage", ...RECHTE], ziel, signale: ORTE.signale() }); };
+
 /** Le modèle de chaque lieu ; W1 lit sa propre semaine inventée. */
 export const ORTE = Object.freeze({
   wochenplan: () => modell("wochenplan", opt()), baustellen: () => modell("baustellen", opt()), berichte: () => modell("berichte", opt()), mitarbeiter: () => modell("mitarbeiter", opt()), projekte: () => modell("projekte", opt()), sakra: () => modell("sakra", opt()),
@@ -51,4 +61,5 @@ export const ORTE = Object.freeze({
   chefin: () => modell("chefin", w3({ ...QM, antraege: [tausch("a", "pruefung")], abwesenheiten: [], rechnreg: { rows: RECHNUNGEN }, ergebnisse: ERGEBNISSE, nachtraege: [{ id: "n", projektId: "p", status: "eingereicht", betrag: 5, betreff: "Mehrstunden" }], meldungen: [signal("s", "fz_panne")] })),
   projektmanager: () => modell("projektmanager", w3({ projekte: [proj("1", "ueber", 1.2), proj("2", "ueber", 1.1), proj("3", "warnung", 0.85), proj("4", "ok", 0.3), proj("5", "ohne_preis", null)], nachtraege: [nt("n1", "2", "erfasst"), nt("n3", "3", "eingereicht")] })),
   administrator: () => modell("administrator", { ...w3({ meldungen: [signal("s", "fz_panne")], konten: { verwaist: [{ id: "k1", name: "Konto Eins" }], doppelt: [{ akteId: "m1", anzahl: 2 }], ohneZugang: [{ id: "m2" }] } }), profil: "master" }),
+  teamleiter: () => lauf("teamleiter"), zwilling: () => lauf("org.sinne"), werkstatt: () => lauf("netz"),
 });
