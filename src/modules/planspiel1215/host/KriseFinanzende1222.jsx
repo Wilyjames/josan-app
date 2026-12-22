@@ -39,16 +39,16 @@ export default function KriseFinanzende({ baustellen = [], rolle = null, laden =
         {r && !r.gelesen ? <p data-nicht-gelesen="" data-finanzende="nicht-gelesen">{r.grund}</p> : null}
         {r && r.gelesen ? <p data-register-stand="">{`Rechnungsausgang gelesen (Stand ${r.registerStand}) · ${r.rechnungen.length} ${r.rechnungen.length === 1 ? "Rechnung" : "Rechnungen"} zu den Baustellen der Krise.`}</p> : null}
         {S.length ? (
-          <ol data-finanzende-schritte={S.length}>
+          <ul data-finanzende-schritte={S.length}>
             {S.slice(0, n).map((s) => (
               <li key={s.key} data-schritt={s.key} data-stufe={s.wirksam == null ? "keine" : s.wirksam}>
                 <b>{s.titel}</b>
                 <span>{s.wirksam == null ? ` · ${s.stufeName}` : ` · verlangt Stufe ${s.gewuenscht}, gespielt Stufe ${s.wirksam} „${s.stufeName}“`}</span>
-                <p>{s.wer}{s.grund ? ` Warum nicht höher: ${s.grund}` : ""}</p>
+                <p>{`${s.wer}${s.grund ? ` Warum nicht höher: ${s.grund}` : ""}`}</p>
                 <p data-betroffen="">{s.betroffen.length ? s.betroffen.join(" · ") : s.leer}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         ) : null}
         {r && r.gelesen && n > S.length ? <p data-finanzende-ergebnis=""><b>{r.ergebnis}</b></p> : null}
       </div>
