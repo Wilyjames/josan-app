@@ -3,7 +3,8 @@ import { describe, it, expect, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
-import K from "../../../ablaeufeKatalog1217.gen.json";
+import { katalog1217Roh as d1Katalog } from "../../../katalogD1Schalter1222.js";
+const K = d1Katalog();   // fix:planspiel_katalog_d1_1222 (C2-ROUGES p14) : le catalogue que la ville lit — clé absente = celui de la prod, à l'octet
 import AblaufAnsicht, { ABLAUF_INNEN_SCHALTER } from "../AblaufAnsicht.jsx";
 import InnenAnsicht, { ART_TEXT, WERT_TEXT } from "../InnenAnsicht.jsx";
 import { lesenInnenAblauf, ablaufZiel } from "../../ablauf.js";

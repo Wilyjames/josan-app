@@ -6,7 +6,8 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { lesenKatalog1217, verteilungFuer, passage1216, id1217, KATALOG_1217, KATALOG_1217_SCHALTER } from "../katalog1217.js";
 import { lesenAblaeufe } from "../ablaeufe.js";
-import PULT from "../pupitre.gen.json";
+import { pupitreGen as d1Pupitre } from "../katalogD1Schalter1222.js";
+const PULT = d1Pupitre();   // fix:planspiel_katalog_d1_1222 (C2-ROUGES p14) : le Steuerpult que la ville lit — clé absente = celui de la prod, à l'octet
 import V2_1216 from "../ablaeufeV2_1216.gen.json";
 import { regelLeserDirekt, regelPaie, regelUi } from "../../__tests__/planspiel-1215-garde/_regeln.js";
 
