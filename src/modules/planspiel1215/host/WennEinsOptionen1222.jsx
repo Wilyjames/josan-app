@@ -40,6 +40,7 @@ function Karte({ o, an, waehlen }) {
   return (
     <button type="button" className="wo-o" data-wo-option={o.id} aria-pressed={an} onClick={waehlen}>
       <b><i>{`${o.buchstabe}${o.empfohlen ? " · empfohlen" : ""}`}</i>{o.name}</b>
+      {o.wer ? <span className="wo-w" data-wo-wer-kurz="">{`mit ${o.wer}`}</span> : null}
       <Std min={k.nichtMoeglich} text="nicht möglich" schlecht={k.nichtMoeglich > 0} gut={k.nichtMoeglich === 0} />
       <Std min={k.bestaetigen} text="neu zu bestätigen" />
       <Std min={k.abgesagt} text="abgesagt" schlecht={k.abgesagt > 0} />
@@ -99,7 +100,7 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
       {x && x.fehler ? <p role="status">Weitere Möglichkeiten: nicht gerechnet.</p> : null}
       {L.length > 1 ? <div className="wo-tafel" role="group" aria-label="Möglichkeiten" style={{ "--wo-n": L.length }}>{L.map((y) => <Karte key={y.id} o={y} an={y.id === oid} waehlen={() => setWahl(y.id)} />)}</div> : null}
       {L.length > 1 && o ? <p data-wo-satz=""><b>{`${o.buchstabe}: ${o.name}.`}</b>{` ${o.satz}`}</p> : null}
-      {L.length > 1 ? <p className="we-grund">Empfohlen ist, was die wenigsten Stunden ungedeckt lässt, dann, was ohne Hilfe von außen geht, dann, was die wenigsten Personen ändert. Abgesagte Stunden und Verstärkung ohne Zusage zählen als ungedeckt.</p> : null}
+      {L.length > 1 ? <p className="we-grund">Empfohlen ist, was die wenigsten Stunden ungedeckt lässt. Bei gleichen Stunden wird nichts abgesagt. Dann zählt, was ohne Hilfe von außen geht, dann, was die wenigsten Personen ändert. Abgesagte Stunden und Verstärkung ohne Zusage zählen als ungedeckt.</p> : null}
       {x && L.length === 1 && r.zeilen.length ? <p className="we-grund">{verloren ? "Eine andere Möglichkeit bringt nichts." : O.kennzahlen(b, r).geaendert ? "Einen anderen Ersatz gibt es nicht." : "Hier ist nichts zu entscheiden."}</p> : null}
       {x && verloren && !L.some((y) => y.id === "tausch") ? <p className="we-grund" data-wo-tausch="">{x.tauschMoeglich ? `Tausch geprüft: ${x.tauschGeprueft} von ${x.tauschMoeglich}, keiner hilft.` : "Ein Tausch ist nicht möglich: niemand mit der passenden Funktion ist anderswo eingeteilt."}</p> : null}
       {x && x.abgebrochen ? <p className="we-grund">Nicht alles durchgerechnet: die Zeit war um. Es kann noch bessere Möglichkeiten geben.</p> : null}
@@ -111,7 +112,7 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
       <Stadt key={`${oid}${L.length}`} schritte={schritte} markieren={markieren} danach={danach} />
       <h4>Stunden je Bereich</h4>
       <Glieder g={O.glieder(b, R)} />
-      <p className="we-grund">Fehlen einer Schicht zwei Dinge, steht sie in beiden Zeilen. Nicht berechnet: Fahrgemeinschaft, Leistungsnachweis, Rechnung und Lohn.</p>
+      <p className="we-grund">Fehlen einer Schicht zwei Dinge, steht sie in beiden Zeilen. Nicht berechnet: Fahrgemeinschaft, Leistungsnachweis, Rechnung und Lohn. Alle Stunden sind mit Pausen gezählt.</p>
       {wer.length ? <><h4>Wer betroffen ist</h4><dl className="wo-wer" data-wo-wer="">{wer.map((y) => <div key={y.was}><dt>{y.was}</dt><dd>{y.wer.join(", ")}</dd></div>)}</dl></> : null}
       <h4>Schicht für Schicht</h4>
       {R.zeilen.length ? <ul className="we-erg">{zeilen.map((z) => <Zeile key={z.id} z={z} namen={namen} />)}</ul> : <p data-we-gleich="">Keine Schicht dieser Woche wird dadurch anders.</p>}
