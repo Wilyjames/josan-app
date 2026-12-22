@@ -137,6 +137,19 @@ ${R} .pl-seite:not([hidden])~.pl-fragen.pl-fragen button svg{display:none}
 }
 @container (min-width:90rem){${R} .pl-titel .pl-du{display:inline;order:3;font-size:var(--psd-t-klein);color:var(--psd-leise)}}`;
 
+// 3b. aucun panneau sur un autre : les modes de K12 ont leur rangée, la bande d'une autre semaine descend sous l'en-tête
+const RAENGE = `
+${R} .pl-kopf>.vm-leiste{grid-column:1/-1;grid-row:4;order:0;min-width:0}
+@media (max-width:47.5rem){${R}[data-seite] .pl-kopf>.vm-leiste{grid-row:auto}}
+@container (min-width:44rem){
+${R} .pl-kopf>.vm-leiste{grid-row:3}
+${R} .pl-kopf .pl-zeitband{position:absolute;z-index:1;top:calc(100% + .5rem);right:0;width:min(34rem,100%)}
+}
+@container (min-width:62rem){
+${R} .pl-kopf:has(>.vm-leiste)>.vm-leiste{grid-column:2/-1;grid-row:2;justify-self:start}
+${R} .pl-kopf:has(>.vm-leiste)>.pl-seit-platz{position:relative;grid-column:1;grid-row:2;top:auto;align-self:center}
+}`;
+
 // 4. le panneau : un seul cadre ; dedans, des filets. Titre, contenu, gestes.
 const BLATT = `
 ${R} .pl-seite{top:auto;left:0;right:0;bottom:0;width:auto;height:min(66%,34rem);background:var(--psd-flaeche);border:1px solid var(--psd-rand);border-width:1px 0 0;border-radius:var(--psd-r-blatt) var(--psd-r-blatt) 0 0;box-shadow:var(--psd-schatten);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -386,6 +399,16 @@ ${R} :is(.pi-kopf,details.pi-teil){padding-inline:var(--psd-a4);background:none;
 ${R} .pi-zahl{padding:0 var(--psd-a4) 0 0;background:none;border:0}
 ${R} .pi-art{text-transform:none;letter-spacing:0;font-size:var(--psd-t-neben)}
 ${R} .pi-link{border-radius:var(--psd-r-knopf);font-size:var(--psd-t-neben)}
+/* aucun texte collé au bord, rien sous le bouton de l'assistant */
+${R} .pi-innen .el>.el-kopf{padding:var(--psd-a3) var(--psd-a4) 0}
+${R} .pi-innen .el>:is(.gb-namen,.el-fuss){margin-inline:var(--psd-a4)}
+${R} .pli-rumpf :is(.vp-oben,.vp-innen,.vm-fuss){padding-inline:var(--psd-a4)}
+@media (max-width:47.5rem){
+${R} .pli-seite .kf{padding-right:4.75rem}
+${R} .pi-leiste .pi-kw{display:none}
+${R} .pl-seite .pl-blatt-i.pl-blatt-i{padding-bottom:5rem}
+}
+@media (min-width:47.5625rem){${R} .pli-seite{padding-bottom:5rem}}
 ${R} .pli-quellen .v2e-chip{padding:0;border:0;background:none;font-size:var(--psd-t-neben);color:var(--psd-leise)}`;
 
 // 8. « Mein Zwilling » (page claire de l'app) : mêmes onglets que la ville, une seule marge à gauche, plus de texte sous 12
@@ -397,4 +420,4 @@ ${Z}>.seg2 button{min-height:var(--psd-ziel);padding:0 var(--psd-a4);border-radi
 ${Z}>.seg2 button.on{background:var(--psd-druck);color:var(--psd-tinte)}
 ${Z} .tb-mzf-kopf{padding-inline:0}`;
 
-export const ALTBAU_CSS = VARIABLEN + TOR + STADT + BLATT + EINSTELLEN + LISTE + INNEN + ZWILLING;
+export const ALTBAU_CSS = VARIABLEN + TOR + STADT + RAENGE + BLATT + EINSTELLEN + LISTE + INNEN + ZWILLING;
