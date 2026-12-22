@@ -28,6 +28,7 @@ export const SUMMEN_CSS = `
 .ps1215 .pli-summen .su-balken i{background:var(--su-ton)}
 .ps1215 .pli-summen .su-karten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.5rem}
 .ps1215 .pli-summen .su-karten>*{display:block;padding:.5rem .75rem;border:1px solid var(--ps-rand,#1D3549);border-top:.25rem solid var(--su-ton);border-radius:.625rem;background:#08121B}
+.ps1215 .pli-summen .su-tuer{margin-top:.75rem}
 .ps1215 .pli-summen .su-karten b,.ps1215 .pli-summen .su-karten span{display:block}
 .ps1215 .pli-summen ul{list-style:none;margin:.5rem 0 0;padding:.75rem;border-radius:.625rem;background:#08121B;display:grid;gap:.375rem}
 `;
@@ -69,7 +70,7 @@ export function SummenBild({ teil, posten, heute, rechte, oeffnen = appOeffnen, 
     <div className="su-reihe" role="group" aria-label="Zeitraum">{ZEITRAEUME.map((x) => <button type="button" key={x.id} aria-pressed={zeit === x.id} data-summen-zeit={x.id} onClick={() => setZeit(x.id)}>{x.titel}</button>)}</div>
     {!z.posten.length ? <p data-summen-leer="">{`In diesem Zeitraum gibt es keine ${T.viele}.`}</p> : T.summen.map((s) => <Summe key={`${zeit}|${s.feld}`} posten={z.posten} feld={s.feld} titel={s.titel} ein={T.ein} viele={T.viele} />)}
     {z.ohneTag ? <p>{`${mehr(z.ohneTag, `${T.ein} hat`, `${T.viele} haben`)} kein Datum. Unter „Alles“ zählen sie mit.`}</p> : null}
-    {view ? <button type="button" data-summen-tuer={view} onClick={() => oeffnen(view)}>{T.tuer}</button> : null}
+    {view ? <button type="button" className="su-tuer" data-summen-tuer={view} onClick={() => oeffnen(view)}>{T.tuer}</button> : null}
   </>;
 }
 
