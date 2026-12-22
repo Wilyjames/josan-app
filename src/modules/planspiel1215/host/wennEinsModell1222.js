@@ -325,6 +325,12 @@ function auswerten(b, E, k, g, planWeg) {
   return erg;
 }
 
+/** P4 : l'état de chaque Schicht visible de la semaine lue, sans aucun événement — le même verdict que Lage, sans passer par le cache de `lauf`. */
+export async function zustaendeAsync(b, rechnen) {
+  if (!b.l.g) b.l.g = await rechnen(b.l.welt);
+  return b.gezeigt.map((x) => { const v = b.l.g.personal.verdikte.find((y) => y.engagementId === x.engagementId), a = v ? anzeigeEcht(v, b.l.a, x, b.l) : null; return { wo: x.baustelle, wann: mitJahr(x.segment), zustand: a ? a.zustand : null }; });
+}
+
 const NICHT_RECHENBAR = "Für diese Auswahl kann die Simulation nicht rechnen. Nichts wird angenommen.";
 /** Dans la page (bancs, petites semaines). */
 export function durchspielen(b, ereignisse, { rechnen = gesamtPruefen, eingriff = null } = {}) {

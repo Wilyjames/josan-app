@@ -167,7 +167,7 @@ function basisVon(merk, st, tag, profil, jetzt, leser) {
 const minuteJetzt = () => Math.floor(Date.now() / 60000);
 const schluessel = (E) => E.map((e) => e.id).join("§");
 
-export function WennEins({ stand = undefined, heute = undefined, jetzt = undefined, profil = null, merk = {}, markieren = () => {}, projekte = () => null, rechnen = imHintergrund, leser = undefined, Zusatz = null }) {
+export function WennEins({ stand = undefined, heute = undefined, jetzt = undefined, profil = null, merk = {}, markieren = () => {}, projekte = () => null, rechnen = imHintergrund, leser = undefined, Zusatz = null, Unten = null }) {
   useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
   useSyncExternalStore(rechteAbonnieren, rechteStand, rechteStand);   // les droits arrivent parfois après l'ouverture
   const st = stand === undefined ? appStand() : stand, tag = heute || heuteBerlin();
@@ -208,6 +208,7 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
         <ul className="we-ev">{E.map((e) => <li key={e.id}><span>{namen.get(e.id)}</span><button type="button" aria-label={`Entfernen: ${namen.get(e.id)}`} onClick={() => setE(M.umschalten(E, e))}>×</button></li>)}</ul>
       </div> : null}
       {!E.length ? null : Zusatz && aktuell && !r.fehler ? <Zusatz key={sig} b={b} ereignisse={E} r={r} namen={namen} rechnen={rechnen} merk={merk} schluessel={sig} markieren={markieren} projekte={projekte} Zeile={Zeile} /> : <Ergebnis r={r} namen={namen} rechnet={rechnet} />}
+      {Unten ? <Unten vorfuehren={!E.length} rechnen={rechnen} markieren={markieren} /> : null}
     </div>
   );
 }

@@ -35,6 +35,14 @@ async function lauf(breite, id, an) {
   if (id === "aus") { await page.waitForSelector("[data-planspiel-wenn-sim]", { timeout: 60000 }); await page.waitForTimeout(800); await bild("1-liste"); }
   else {
     await page.waitForSelector("[data-we-frage]", { timeout: 60000 }); await page.waitForTimeout(800); await bild("1-fragen");
+    if (KEY.includes("wenn_eins_montag")) {   // P4 : le lundi, avant tout événement réel ; puis la liste de ce qui n'est pas calculé
+      await page.waitForSelector("[data-wm-start]", { timeout: 60000 });
+      const zu = () => page.evaluate(() => document.querySelector("[data-wm]").scrollIntoView({ block: "start" }));
+      await zu(); await bild("9-montag-0"); await page.click("[data-wm-start]"); await page.waitForSelector("[data-wm-weiter]", { timeout: 60000 });
+      for (let i = 1; i <= 8; i += 1) { await zu(); await page.waitForTimeout(1100); await bild(`9-montag-${i}`); const w = page.locator("[data-wm-weiter]"), ende = (await w.textContent()) === "Fertig"; await w.click(); if (ende) break; }
+      await page.click("[data-wm-nicht] summary"); await page.evaluate(() => document.querySelector("[data-wm-nicht]").scrollIntoView({ block: "start" })); await page.waitForTimeout(300); await bild("10-nicht-gerechnet");
+      if (ARG.nur === "montag") { TEXT[`${id}-${breite}`] = { fehler, breiter: await page.evaluate(() => [...document.querySelectorAll(".pl-frage *")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === "visible" && e.clientWidth > 0).length) }; await ctx.close(); return; }
+    }
     const frage = (f) => page.click(`[data-we-frage="${f}"]`), waehlen = (t) => page.click(`[data-we-wahl] .we-z:has-text("${t}")`);
     await frage("person"); for (const t of ["SI-1", "SA-1", "SA-2"]) await waehlen(t); await bild("2-personen");
     await frage("fahrzeug"); await waehlen("XX-1");
