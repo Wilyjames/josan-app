@@ -240,3 +240,16 @@ Même version (50f7da4be46 + `register.js` de dc9ba795ab5), mêmes clés, mêmes
 - Dernier passage reculé de trois jours en base : « Letzter Durchgang 19.12.2026, 14:02 Uhr », « Nächster Durchgang: überfällig », « Seit 3 Tagen kein Durchgang ». Conforme.
 - Ordre dont l'opposition a fini il y a huit jours : « Frist vorbei », « Noch nichts ausgeführt », un lien pour décider. Le compteur du bas dit pourtant « 1 in der Einspruchsfrist ».
 - Reste : la suspension par le moteur lui-même, qui ne tourne pas dans le banc.
+
+### AU-8.2, suite · « Übernehmen » sous « Wenn? » et l'horaire du collègue (K11, auteur du lot : verdict à donner par ABNAHME)
+- **Version** c4/ville-fristen-1222 @ e6d203bed10. **Clés** CLES-CONTROLE-H94, toutes. **Rôle** Geschäftsführung, **1440**, mouvement réduit.
+- **Clics** : « Was wäre, wenn? », Musterstadt le 24.12.2026, Alba Testmann fällt aus, « Damit weiterrechnen », « Übernehmen », « Plan senden » laissé de côté, « Liste geprüft », Ja.
+- Le collègue écrit par la même fonction du serveur que l'app ; son changement n'est pas annoncé à la fenêtre par le temps réel.
+
+| Étape | Attendu | Avant (d83a54bc553) | Maintenant (e6d203bed10) |
+|---|---|---|---|
+| collègue : 07:00–15:00 → 09:00–17:00, puis premier Ja | rien ne part, l'écart est montré | oui | oui |
+| nouveau Ja | Ersatz écrit, 09:00 gardé | Ersatz écrit, **horaire revenu à 07:00** | Ersatz et lit écrits, 09:00 gardé |
+| collègue : 10:00–18:00, puis « Alles rückgängig » | Ersatz et lit retirés, 10:00 gardé | pas joué | Ersatz et lit retirés, 10:00 gardé |
+
+- **Pas joué** : 390 ; « Person einplanen » dans l'app montée (test seulement) ; deux vrais navigateurs avec le vrai temps réel.
