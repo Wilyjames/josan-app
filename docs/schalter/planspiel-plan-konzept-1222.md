@@ -168,6 +168,7 @@ Dazu (Empfang R02, R45) : im neuen Auftrag Baustelle und mehrere Tage ; « Fehlt
 Dazu (P6) : « 05:40 bis 05:52 » mit dem gelesenen Plan. Man wählt eine Schicht und eine Person ; SIM-KERN rechnet, gezeigt werden Schicht, Leistungsnachweis, Fahrt und Bett,
 die Wege, der Plan danach. Gelesen werden zusätzlich nur `state:ln` (falls die Stadt es noch nicht hat) und die beiden Fahrgemeinschafts-Listen, erst beim Klick auf « Durchspielen ».
 « Damit weiterrechnen » setzt den Ausfall dieses einen Tages als Ereignis ; Vergleich und Übernehmen laufen wie sonst. Alle Stunden in « Wenn? » zählen dann ohne Pause.
+P8 : die um 05:43 vorgeschlagene Person ist dieselbe, die « Übernehmen » einplant (vorher zwei Rechnungen, zwei Namen) ; fehlt noch Fahrzeug, Bett oder Material, steht das schon um 05:52 da. Nach « Rückgängig » sagt die Karte, wenn der Plan schon gesendet war und noch einmal raus muss. In der App gespielt (erfundene Basis) : `scripts/planspiel-wenn-eins-1222/app-lauf.mjs`.
 Code : `host/wennEinsHeute1222.js`, `host/WennEinsHeute1222.jsx`.
 Dazu (P7, Empfang R36) : « Suche beenden » während Möglichkeiten gerechnet werden. Das bisher Gerechnete bleibt und wird so genannt ; « Weitersuchen » rechnet neu.
 

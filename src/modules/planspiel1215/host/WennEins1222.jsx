@@ -172,7 +172,7 @@ function basisVon(merk, st, tag, profil, jetzt, leser, netto) {
 }
 const merken = (merk, x) => { Object.assign(merk, x); };
 const minuteJetzt = () => Math.floor(Date.now() / 60000);
-const schluessel = (E) => E.map((e) => e.id).join("§");
+const schluessel = (E) => E.map((e) => `${e.id}${e.tag && e.art === "person" ? `@${e.tag}${(e.wege || []).map((w) => `>${w.eid}>${w.rid}`).join("")}` : ""}`).join("§");
 
 export function WennEins({ stand = undefined, heute = undefined, jetzt = undefined, profil = null, merk = {}, markieren = () => {}, projekte = () => null, rechnen = imHintergrund, leser = undefined, Zusatz = null, Unten = null, Hand = null, Heute = null, ln = undefined, mehr = false }) {
   useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
@@ -223,7 +223,7 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
       {r && aktuell ? <AuftragNachweis b={b} E={E} r={r} merk={merk} rechnen={rechnen} /> : null}
       {Hand && !Zusatz && E.length && aktuell && !r.fehler ? <Hand.Angebot b={b} r={r} am={merk.basis.am} starten={setHand} /> : null}
       {aktuell && r && !r.fehler ? <Hier key={sig} alle orte={orteWenn(E)} titel="Für den Alltag einstellen. Das gilt wirklich." /> : null}
-      {Heute && !E.length ? <Heute b={b} jetzt={uhr} ln={ln} markieren={markieren} weiter={(id, t) => { setFrage(null); setE([M.ereignis("person", id, { tag: t })]); }} /> : null}
+      {Heute && !E.length ? <Heute b={b} jetzt={uhr} ln={ln} rechnen={rechnen} markieren={markieren} weiter={(id, t, wege) => { setFrage(null); setE([M.ereignis("person", id, { tag: t, ...(wege && wege.length ? { wege } : {}) })]); }} /> : null}
       {Unten ? <Unten vorfuehren={!E.length} rechnen={rechnen} markieren={markieren} {...(Heute && !E.length ? { leise: true, ohne: ["Leistungsnachweis"] } : {})} /> : null}
     </div>
   );
