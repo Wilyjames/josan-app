@@ -63,6 +63,15 @@ describe("une seule fenêtre pour tous les écrans", () => {
     expect(F.stand.schichten.filter((s) => s.datum === "2026-12-11").every((s) => !s.gezaehlt)).toBe(true);
     expect(A.stand.schichten.filter((s) => s.datum === "2026-12-11").every((s) => s.gezaehlt)).toBe(true);
   });
+  it("l'enveloppe du contrat vaut pour la semaine : tant qu'elle court, elle est dite à part et ne crée aucun écart ; close, elle est le Soll", async () => {
+    const lv = () => [["p1", "A"], ["p2", "B"], ["p3", "C"], ["p4", "D"], ["p5", "E"]].map(([id, b]) => ({ id, titel: `Projekt ${b} (erfunden)`, baustellen: [W.BAUSTELLEN[b]], beginn: "2026-12-07", ende: "2026-12-13", zeitraum: { von: "2026-12-07", bis: "2026-12-13" }, sollStunden: { sipo: 400 } }));
+    const j = "2026-12-11T21:30:00.000Z", M = await lade(MIT, j), bau = (heute) => M.standBauen({ daten: { ...daten(), projekte: lv() }, faelle: [], heute, jetzt: new Date(j) });
+    const offen = bau("2026-12-11"), zu = bau("2026-12-14");
+    const mit = offen.projekte.filter((p) => p.glieder[0].sollWoche != null); expect(mit.length).toBeGreaterThan(0);
+    for (const p of mit) { expect(p.glieder[0].messung.soll).toBe(null); expect(p.glieder[0].messung.abstandStunden).toBe(null); }
+    expect(zu.projekte.some((p) => p.glieder[0].sollWoche != null)).toBe(false); expect(zu.projekte.filter((p) => p.glieder[0].messung.soll != null).length).toBe(mit.length);
+    expect(M.standPruefen(offen)).toEqual([]); expect(M.standPruefen(zu)).toEqual([]);
+  });
   it("lundi : tous les écrans montrent la semaine d'avant, entière", async () => {
     const j = "2026-12-14T08:00:00.000Z", M = await lade(MIT, j), b = beauftragt(M, "2026-12-14", j);
     expect(new Set(zahlen(b)).size, JSON.stringify(zahlen(b))).toBe(1);

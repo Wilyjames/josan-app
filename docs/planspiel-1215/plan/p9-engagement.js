@@ -55,6 +55,15 @@
       ["Zähler ÷ Nenner", g.wert != null && g.nenner != null && n > 1 ? `${std(g.zaehler)} ÷ ${std(g.nenner)}${g.anteil != null ? ` = ${PL.zahl(g.anteil)} %` : ""}` : n === 1 ? "Basis der Kette" : "unbekannt"],
       ["Art", ART[g.art] || g.art], ["Frist", g.ueberfaellig ? `${std(g.ueberfaellig)} überfällig` : g.frist ? `fällig ab ${g.frist}` : "keine offene Frist"],
       ["Farbe", FARBE_WORT[g.farbe] || g.farbe], ["Quelle", g.quelle || NG], ["Zuständig", g.wer]];
+    // PLAN 1222 : l'état commun — jours comptés, Ziel en heures et son origine, temps mort ; clé AUS : rien de plus
+    const S = PL.appStunde ? PL.appStunde() : null, x = S && S.glieder[n - 1];
+    if (x) {
+      const m = x.messung, t = x.totzeit, dauer = (h) => (h >= 48 ? `${PL.zahl(Math.round(h / 2.4) / 10)} Tage` : std(h));
+      if (S.fenster.text) z.splice(2, 0, ["Gezählt", S.fenster.text]);
+      z.push(["Ziel", x.nochNichtFaellig ? "noch nicht fällig" : m.soll != null ? `${std(m.soll)}${m.sollHerkunft ? ` · ${m.sollHerkunft.text}` : ""}` : x.sollWoche != null ? `${std(x.sollWoche)} für die ganze Woche · Aus dem Vertrag` : n === 1 ? "Anfang der Kette" : NG]);
+      if (m.abstandStunden != null && !x.nochNichtFaellig) z.push(["Abstand", m.abstandStunden > 0 ? `${std(m.abstandStunden)} unter dem Ziel` : "im Ziel"]);
+      if (n > 1) z.push(["Zeit bis zur Messung", t ? [t.text, t.medianStunden != null ? `im Mittel ${dauer(t.medianStunden)}` : "noch kein Fall gemessen", t.wartend ? `${t.wartend} ${t.wartend === 1 ? "wartet" : "warten"} noch${t.aeltesteStunden != null ? `, am längsten ${dauer(t.aeltesteStunden)}` : ""}` : ""].filter(Boolean).join(" · ") : x.totzeitFehlt || NG]);
+    }
     return `<div class="pl-echt pl-eng"><h4 class="pl-h4">Wahrheit der Zahlen${e.kw ? ` · ${esc(e.kw)}` : ""}</h4>${dl(z)}<p class="pl-hinweis">${esc(g.satz)}</p>${standLeiste(e)}</div>`;
   }
   function warumListe(eng) {

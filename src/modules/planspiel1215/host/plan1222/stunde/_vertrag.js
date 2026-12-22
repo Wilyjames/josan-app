@@ -7,7 +7,8 @@
 //  stand = {
 //    vertrag, gelesenAm (ISO | null), kw ("KW 52"), fenster { montag, bis, vorschau, text },
 //                                 fenster.text : la plage de jours à écrire À CÔTÉ de chaque Ist (« bis gestern », « bis heute », « ganze Woche » …)
-//    glieder[7]      Glied      = { nr, key, label, profil, messung, verlustStunden, offenStunden, engpass, nochNichtFaellig, totzeit, totzeitFehlt, schaetzung? }
+//    glieder[7]      Glied      = { nr, key, label, profil, messung, verlustStunden, offenStunden, engpass, nochNichtFaellig, totzeit, totzeitFehlt, schaetzung?, sollWoche? }
+//                                 sollWoche (maillon 1, contrat) : l'enveloppe de la semaine ENTIÈRE tant qu'elle court ; aucun écart n'en est tiré
 //                                 nochNichtFaellig : le Soll vaut 0 parce que rien n'est encore dû → écrire « noch nicht fällig », pas « Ziel 0 Std. »
 //                                 schaetzung (l'observateur) = { ist, von, bis, text } : à montrer « geschätzt » à côté de l'Ist prouvé
 //    bedingungen[8]  Bedingung  = { key, label, profil, messung, faelle, totzeit }

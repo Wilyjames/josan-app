@@ -130,6 +130,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
   const roh = wochenMessenVoll(wochen, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, wahr: daten.wahr || null }).jeProjekt;
   const sollJe = {};
   for (const g of glieder) if (g.messung.soll != null) sollJe[g.nr] = verteilen(g.messung.soll, k.projekte.map((p) => (p.glieder[0].wirksam || 0) * Number(sollZeile(g.nr).wert)));
+  const wocheLaeuft = !fenster.vorschau && !!fenster.bis && fenster.bis < berlinTagPlus(fenster.montag, 6);   // l'enveloppe du contrat vaut pour la semaine entière : tant qu'elle court, aucun écart avec un Ist « bis jetzt »
   const idVon = (name) => { const m = roh[name]; return m && m.projektId != null ? String(m.projektId) : `baustelle:${name}`; };
   const projekte = k.projekte.map((p, pi) => {
     const m = roh[p.projekt] || { glieder: {} };
@@ -138,8 +139,8 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
       if (g.nr === 6) return { ...kopf, verlustStunden: 0, offenStunden: null, messung: messung({ nichtGelesen: LOHN }) };
       const offen = g.gemessen ? R1(Math.min((m.glieder[g.nr] && m.glieder[g.nr].offen) || 0, g.wirksam)) : 0;
       const huelle = g.nr === 1 && m.glieder[1] && m.glieder[1].huelle ? m.glieder[1].huelle : null;   // l'enveloppe du contrat de la semaine : le Soll du maillon 1 (rang 2)
-      return { ...kopf, verlustStunden: g.verlust, offenStunden: g.gemessen ? offen : null,
-        messung: messung({ soll: huelle ? huelle.stunden : sollJe[g.nr] ? sollJe[g.nr][pi] : null, sollHerkunft: huelle ? herkunft("vertrag") : sollHerkunft(g.nr), offen,
+      return { ...kopf, verlustStunden: g.verlust, offenStunden: g.gemessen ? offen : null, ...(huelle && wocheLaeuft ? { sollWoche: huelle.stunden } : {}),
+        messung: messung({ soll: huelle ? (wocheLaeuft ? null : huelle.stunden) : sollJe[g.nr] ? sollJe[g.nr][pi] : null, sollHerkunft: huelle ? herkunft("vertrag") : sollHerkunft(g.nr), offen,
           ist: g.gemessen ? R1(g.wirksam - offen) : null, istQuelle: g.quelle || QUELLE_FEHLT[g.nr], istZeit: g.stand || zeit, geschaetzt: g.geschaetzt === true, nichtGelesen: QUELLE_FEHLT[g.nr] }) };
     });
     return { id: idVon(p.projekt), name: p.projekt, glieder: gl, stunden: gl[0].messung.ist, verlustStunden: summe(gl.map((g) => g.verlustStunden)),
@@ -151,6 +152,8 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
     const alt = glieder[0].messung;
     glieder[0].messung = messung({ ...alt, soll: R1(projekte.reduce((s, p) => s + p.glieder[0].messung.soll, 0)), sollHerkunft: herkunft("vertrag") });
   }
+
+  if (projekte.length && projekte.every((p) => p.glieder[0].sollWoche != null)) glieder[0].sollWoche = R1(projekte.reduce((s, p) => s + p.glieder[0].sollWoche, 0));
 
   // ── les conditions ──
   const regeln = (b) => (b.key === "system" ? (q1KonzeptAn() ? SYSTEM_REGELN : []) : (BED_REGELN.find((x) => x.key === b.key) || { regeln: [] }).regeln);
