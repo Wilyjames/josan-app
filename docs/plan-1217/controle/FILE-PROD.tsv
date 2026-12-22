@@ -878,3 +878,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-22T05:38Z	c2/gardes-retrait4-q7-1222	db76f3c2d7	COORD2	C2	CONTROLE-OK	-	-	base a638160e5b (1 commits)
 2026-12-22T05:43Z	c2/gardes-retrait4-q9-1222	486786db18	COORD2	C2	CONTROLE-OK	-	-	base a638160e5b (1 commits)
 2026-12-22T05:44Z	c2/gardes-retrait4-q10-1222	37c0553b04	COORD2	C2	CONTROLE-OK	-	-	base dbfa2a166c (1 commits)
+2026-12-22T06:01Z	c2/planspiel-versuche-ausfall-1222	456bfa0c1d	C2-PS-KONZEPT-T5	C2	CONTROLE-OK	-	fix:szenarien_ausfall_fenster_1222,planspiel:konzept_versuche_ausfall_1222,planspiel:konzept_versuche_wenn_1222	base a638160e5b (10 commits)
