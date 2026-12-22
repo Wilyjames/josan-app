@@ -22,7 +22,7 @@ Tout est compté dans le code, avec les droits standard du code. Ce que l'app mo
 - **72 et 73 ne comptent pas la même chose.** 72 = les écrans de l'app (`zwillingRegler/etape5/modulKarte.js`). 73 = les dossiers de `src/modules/` au moment du concept (`profile/module.js`). Un dossier peut porter plusieurs écrans, ou aucun.
 - Les 15 profils de l'app sont ceux de la ville : 15 sur 15. Le profil « mitarbeiter » n'est pas un des 15 (son app est à part). Le catalogue nomme aussi, hors des 15 : mitarbeiter (186 lignes), sakra (22 lignes), cockpit (76 lignes).
 - Dossiers du jour : 83. Hors des 73 : 10. Des 73, disparus : —.
-- Écrans sans intérieur dans la ville : 12. Écrans sans aucune rue : 9 (wa, medizinisch, cockpit, ziele, entscheidungen, showroom, mein_zwilling, tagesbericht, tagesbericht_stand).
+- Écrans sans intérieur dans la ville : 12. Écrans sans aucune rue : 8 (medizinisch, cockpit, ziele, entscheidungen, showroom, mein_zwilling, tagesbericht, tagesbericht_stand).
 - Dossiers avec des lignes, sans rue : 1 (phasec).
 - Identifiants en double entre K1, K2 et K3 : —.
 
@@ -33,7 +33,7 @@ Aucune rue n'écrit : le geste se fait dans l'écran, où mène le chemin retour
 | Identifiant | Rue | Paquet | Bâtiment | Aussi dans | Seulement une fiche | Station | Objet | Lit | Chemin retour | Profils | Dossiers |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | vm.einsatzsteuerung | Einsatzsteuerung und Wochenplan | K1 | prof.einsatzleiter | g2, mod.plan | — | g2 | Schicht | wochen, stammdaten, antraege, conf, conf2, erinner, wa, qualis, verf, verwaltung, freigaben, ln, fahrgemeinschaften, unterkuenfte | plan | les 15 | einsatzsteuerung, wochenplan, autopilotPlanung |
-| vm.bestaetigung | Bestätigung | K1 | prof.einsatzleiter | g3, mod.unbest, mod.bestaetigungen | — | g3 | Schicht einer Person | wochen, conf, conf2, wa, erinner | unbest | master, chefin, teamleiter, einsatzleiter, verwaltung, lohn, qm | bestaetigung |
+| vm.bestaetigung | Bestätigung | K1 | prof.einsatzleiter | g3, mod.unbest, mod.bestaetigungen, mod.wa | — | g3 | Schicht einer Person | wochen, conf, conf2, wa, erinner | unbest | master, chefin, teamleiter, einsatzleiter, verwaltung, lohn, qm | bestaetigung |
 | vm.durchfuehrung | Durchführung | K1 | prof.einsatzleiter | g4, mod.durchfuehrung | — | g4 | Schicht einer Person | wochen, durchfuehrung, ist, anwesen | durchfuehrung | master, chefin, teamleiter, einsatzleiter, lohn, qm | durchfuehrung |
 | vm.zeitbefund | Zeitbefund | K1 | prof.einsatzleiter | g6, mod.durchfuehrung | — | g6 | Schicht einer Person | wochen, durchfuehrung, ist, anwesen, conf2, antraege, sonstige, ln | durchfuehrung | master, chefin, teamleiter, einsatzleiter, lohn, qm | zeitbefund |
 | vm.zeitMeldung | Zeitmeldung | K1 | prof.einsatzleiter | g6, mod.antr | — | g6 | gemeldete Zeit | wochen, antraege | antr | master, chefin, teamleiter, einsatzleiter, verwaltung, lohn, qm | zeitMeldung |
@@ -97,7 +97,7 @@ Aucune rue n'écrit : le geste se fait dans l'écran, où mène le chemin retour
 | abwesenheiten | Planung | Abwesenheit | oui | vm.abwesenheit | — | abwesenheit |
 | urlaubverw | Planung | Abwesenheit | oui | vm.abwesenheit | — | abwesenheit |
 | antr | Planung | Anträge | oui | vm.zeitMeldung, vm.antraege, vm.ma_einreichen | — | antraege, zeitMeldung, ma-einreichen |
-| wa | Planung | Bestätigung · Planversand | oui | — | — | — |
+| wa | Planung | Bestätigung · Planversand | oui | vm.bestaetigung | — | bestaetigung |
 | msgs | Planung | Dispoteam | oui | vm.dispoteam, vm.anforderungen, vm.chat | — | dispoteam, anforderungen, mitteilungen, chat |
 | koord | Abläufe & Koordination | Koordination | oui | vm.ketten, vm.koordination | — | ketten, koordination |
 | todos | Abläufe & Koordination | Aufgaben | oui | vm.aufgaben | — | todo |

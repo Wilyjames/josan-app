@@ -1,6 +1,6 @@
 // K1 (compte 4) : essai d'ensemble, toutes les clés données AN ; à chaque lieu : les sections montées, leur ordre, les erreurs, ce qui déborde. argv : dossier, lieux ; WER=profil:largeur ; AN=clés.
 import { bankStarten } from "./bank.mjs";
-const [, , ziel, orte] = process.argv; const bank = await bankStarten({ karte: process.env.KARTE, an: (process.env.AN || "").split(",").filter(Boolean) });
+const [, , ziel, orte] = process.argv; const bank = await bankStarten({ karte: process.env.KARTE, dist: process.env.DIST || undefined, an: (process.env.AN || "").split(",").filter(Boolean) });
 const eine = async (drole, breite) => {
   const s = await bank.sitzung({ drole, breite }), W = `${drole}:${breite}`, sag = (...a) => console.log(W, ...a.map((x) => String(x).replace(/\s+/g, " "))); if (s.griff) return sag("GRIFF", s.griff);
   await s.page.waitForTimeout(9000); await s.bild(`${ziel}/${drole}-${breite}-stadt.jpg`); sag("ZEIT", JSON.stringify(s.zeiten));

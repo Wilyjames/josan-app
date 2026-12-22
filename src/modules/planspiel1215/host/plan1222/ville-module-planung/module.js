@@ -108,7 +108,7 @@ const PLANUNG = [
       teil("Gewohnheit", async () => { const weeks = await p.wochen(heute); const { planAuffaelligBefund } = await import("../../../../zwillingRegler/verhalten/planZwilling.js"); return planAuffaelligBefund({ weeks, week: naechsteWoche(weeks, heute) }); }),
       teil("Neue Baustelle", async () => { const weeks = await p.wochen(heute); const w = naechsteWoche(weeks, heute); const { vorplanNeueBaustelle } = await import("../../../../zwillingRegler/conceptReste/vorplan.js"); return neueBaustelleBefund({ vorplan: w ? vorplanNeueBaustelle(weeks, { ab: montagIso(w) }) : null }); }),
     ); } },
-  { id: "bestaetigung", name: "Bestätigung", ordner: ["bestaetigung"], haus: "prof.einsatzleiter", orte: ["prof.einsatzleiter", "g3"], ansicht: "unbest", ansichten: ["unbest", "bestaetigungen"],
+  { id: "bestaetigung", name: "Bestätigung", ordner: ["bestaetigung"], haus: "prof.einsatzleiter", orte: ["prof.einsatzleiter", "g3"], ansicht: "unbest", ansichten: ["unbest", "bestaetigungen", "wa"],
     tut: "Stellt Bestätigungen mit Risiko nach vorn, nennt die Schichten, die bis Montag nicht halten, und den richtigen Zeitpunkt für die Erinnerung.",
     lesen: (k) => { const p = P(k), heute = k.heute, jetzt = jetztVon(k); return alle(
       teil("Risiko", async () => {
