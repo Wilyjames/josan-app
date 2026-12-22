@@ -17,16 +17,25 @@ export const REITER_HOTE = Object.freeze({
   "src/modules/kraftstoff/components/KraftstoffBereich.jsx": Object.freeze({ imp: IMP("../../../lib"), reiter: Object.freeze(["⛽ "]) }),
 });
 const norm = (p) => String(p || "").replace(/\\/g, "/");
-/** PLAN 22.12 (planspiel:plan_konzept_1222, hand/) : le complément de « Übernehmen » dans App.jsx — l'import et l'appel autour de
- *  MeinZwilling, exactement ces textes, une fois chacun ; un seul des deux, ou un texte changé → lève ou reste ROUGE. */
-const HAND = Object.freeze([[" import { handFensterMelden } from \"../modules/planspiel1215/host/plan1222/hand/fenster.js\";   /* PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : ne garde rien) : « Übernehmen » appelle les gestes de l'app */", ""],
-  ["<>{handFensterMelden({weeks:data.weeks,week,stammdaten:data.stammdaten,updateWeek:props.updateWeek,setMsgs:props.setMsgs,setWaState:props.setWaState,waState:props.waState,hinweise:props.hinweise,lnState:props.lnState,antraege:props.antraege,toast:props.toast,darf:planTuerDarf,ziel:oeffneZiel})}<MeinZwilling/></>", "<MeinZwilling/>"]]);
+// ------------------------------------------------------------
+//  PLAN 22.12 (C2-UEBERNEHMEN, planspiel:plan_konzept_1222) — les DEUX compléments de « Übernehmen » dans legacy/App.jsx,
+//  mot pour mot : l'import, et l'appel qui prête au Planspiel les gestes déjà donnés à l'écran (AUS : l'appel rend null et ne
+//  garde rien, <MeinZwilling/> se rend comme hier). Les deux ou aucun ; un mot changé reste dans le texte → la garde tombe.
+// ------------------------------------------------------------
+export const HAND_APP = Object.freeze({
+  imp: " import { handFensterMelden } from \"../modules/planspiel1215/host/plan1222/hand/fenster.js\";   /* PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : ne garde rien) : « Übernehmen » appelle les gestes de l'app */",
+  auf: "<>{handFensterMelden({weeks:data.weeks,week,stammdaten:data.stammdaten,updateWeek:props.updateWeek,wocheFertig:props.wocheFertig,setMsgs:props.setMsgs,setWaState:props.setWaState,waState:props.waState,hinweise:props.hinweise,lnState:props.lnState,antraege:props.antraege,toast:props.toast,darf:planTuerDarf,ziel:oeffneZiel})}", zu: "</>",
+});
+/** Les mêmes, au format [neu, alt] : pour une ligne de diff. */
+const HAND = Object.freeze([[HAND_APP.imp, ""], [`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`, "<MeinZwilling/>"]]);
+/** Le texte sans les deux compléments de « Übernehmen » ; un seul des deux, ou répété → lève. */
 export function ohneHand(text, pfad) {
-  const t = String(text); if (!norm(pfad).endsWith("src/legacy/App.jsx")) return t;
-  const n = HAND.map(([neu]) => t.split(neu).length - 1);
-  if (n.every((x) => x === 0)) return t;
-  if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de planspiel:plan_konzept_1222 (${n.join(", ")})`);
-  return HAND.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
+  const t = String(text);
+  if (!norm(pfad).endsWith("src/legacy/App.jsx")) return t;
+  const a = t.split(HAND_APP.imp).length - 1, b = t.split(`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`).length - 1;
+  if (a === 0 && b === 0) return t;
+  if (a !== 1 || b !== 1) throw new Error(`${pfad} : complément inconnu de planspiel:plan_konzept_1222 (import ×${a}, appel ×${b})`);
+  return t.replace(HAND_APP.imp, "").replace(`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`, "<MeinZwilling/>");
 }
 const RUF = /\{reiterEmoji\("([^"]*)"\)\}/g;
 /** L'hôte nommé par ce chemin (relatif ou absolu), ou null. */

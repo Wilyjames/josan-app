@@ -7,7 +7,7 @@
 //  n'en trouve jamais ; il contredirait ce résultat.
 //  Le choix et le dernier résultat vivent dans `merk` (l'hôte) : la ville repeint le tiroir toutes les 60 s sans rien perdre.
 // ============================================================
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { appStand, appStandAbonnieren, appStandVersion } from "../../v2/anschluss/appStand.js";
 import { rechteAbonnieren, rechteStand } from "../../../lib/rechteSpeicher.js";
@@ -152,6 +152,7 @@ function Ergebnis({ r, namen, rechnet }) {
         <div><small>nicht möglich, vorher</small><b>{schichten(v.nichtMoeglich)}</b><small>{v.stundenNichtMoeglich}</small></div><i aria-hidden="true">→</i>
         <div {...(d > 0 ? { "data-schlechter": "" } : d < 0 ? { "data-besser": "" } : {})}><small>nicht möglich, nachher</small><b>{schichten(n.nichtMoeglich)}</b><small>{n.stundenNichtMoeglich}</small></div>
       </div>
+      <Uebernehmen key={[...namen.keys()].join()} r={r} titel={[...namen.values()].join(" + ")} />
       {r.zeilen.length ? <ul className="we-erg">{z.map((x) => <Zeile key={x.id} z={x} namen={namen} />)}</ul> : <p data-we-gleich="">Keine Schicht dieser Woche wird dadurch anders.</p>}
       {r.zeilen.length > z.length ? <button type="button" className="we-leise" onClick={() => setAlle(true)}>{`Alle ${r.zeilen.length} zeigen`}</button> : null}
       {r.zeilen.length && r.unveraendert ? <p className="we-grund">{`${schichten(r.unveraendert)} ${r.unveraendert === 1 ? "bleibt" : "bleiben"} gleich.`}</p> : null}

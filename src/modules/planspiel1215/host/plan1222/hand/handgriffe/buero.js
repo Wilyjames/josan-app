@@ -3,7 +3,7 @@
 //  Paie, Vorschuss, Urlaub et Krankmeldung ne passent jamais ici : l'écran réel s'ouvre, et la carte le dit.
 // ============================================================
 import { ART } from "../_vertrag.js";
-import { txt, gleich, HandNein, RUECK_GRUND } from "../form.js";
+import { txt, gleich, datum, wocheText, HandNein, RUECK_GRUND } from "../form.js";
 
 const NACHTRAG = { bereich: "nachtrag", neu: [["projekte"], ["nachtraege"]], ziel: () => ({ view: "projekte" }), zielName: "Projekte & Nachträge" };
 export const nachtragErfassen = { ...NACHTRAG, art: ART.nachtragErfassen, titel: "Nachtrag erfassen",
@@ -82,7 +82,7 @@ export const lnAnfordern = { art: ART.lnAnfordern, titel: "Leistungsnachweis anf
     return { titel: box.title, key: box.key, an: v.personen.map((x) => x.name).join(", "), mahnungen: a ? Number(a.mahnungen) || 0 : null };
   },
   pruefen: (w, l) => (!l.titel ? "Diese Baustelle steht nicht mehr im Wochenplan." : !l.an ? "Auf dieser Baustelle ist niemand eingeplant." : ""),
-  satz: (w, l) => (l && l.mahnungen != null ? `Erinnerung an den Leistungsnachweis für ${l.titel}, ${w.weekTag}.` : `Leistungsnachweis für ${(l && l.titel) || "nicht gelesen"}, ${w.weekTag}, wird angefordert.`),
+  satz: (w, l) => (l && l.mahnungen != null ? `Erinnerung an den Leistungsnachweis für ${l.titel}, ${wocheText(w.weekTag)}.` : `Leistungsnachweis für ${(l && l.titel) || "nicht gelesen"}, ${wocheText(w.weekTag)}, wird angefordert.`),
   betroffen: (w, l) => (l && l.an ? l.an.split(", ") : []),
   zurueck: (w, l) => (l && l.mahnungen == null ? { moeglich: true, satz: "Rückgängig möglich: die Anforderung wird geschlossen. Die Nachricht selbst bleibt gesendet." } : { moeglich: false, satz: "Nicht rückgängig: eine Erinnerung bleibt gesendet." }),
   async tun(w, l, p) {
@@ -101,10 +101,10 @@ export const material = { art: ART.material, titel: "Material ausgeben", bereich
     const f = p.fenster(), b = await p.material(), s = await b.repo.uebersicht();
     if (!s || !Array.isArray(s.inventar) || !f || !Array.isArray(f.weeks)) return null;
     const a = s.inventar.find((x) => x.id === w.artikelId), da = b.baustellen(f.weeks);
-    return a ? { artikel: txt(a.name), einheit: txt(a.einheit) || "Stück", bewegungen: (s.bewegungen || []).filter((x) => x.artikelId === a.id).length, baustelleDa: da.some((x) => gleich(x, w.baustelle)),
+    return a ? { artikel: txt(a.name), einheit: txt(a.einheit) || "Stück", imLager: b.stand(a, s.bewegungen || [], { verbrauch: s.verbrauch }).imLager, bewegungen: (s.bewegungen || []).filter((x) => x.artikelId === a.id).length, baustelleDa: da.some((x) => gleich(x, w.baustelle)),
       geplant: b.geplant(f.weeks, w.baustelle, (f.stammdaten || {}).mitarbeiter || []).some((n) => gleich(n, w.empfaenger)) } : { artikel: "" };
   },
-  pruefen: (w, l) => (!l.artikel ? "Diesen Artikel gibt es nicht mehr." : !(Number(w.menge) > 0) ? { fehlt: "Bitte eine Menge über 0 angeben." } : !l.baustelleDa ? "Diese Baustelle steht nicht im Wochenplan."
+  pruefen: (w, l) => (!l.artikel ? "Diesen Artikel gibt es nicht mehr." : !(Number(w.menge) > 0) ? { fehlt: "Bitte eine Menge über 0 angeben." } : Number(w.menge) > l.imLager ? `Im Lager sind nur ${l.imLager} ${l.einheit}.` : !l.baustelleDa ? "Diese Baustelle steht nicht im Wochenplan."
     : !l.geplant && !txt(w.grund) ? { fehlt: `${w.empfaenger} ist auf dieser Baustelle nicht eingeplant. Bitte einen Grund angeben.` } : ""),
   satz: (w, l) => `${w.menge} ${(l && l.einheit) || ""} ${(l && l.artikel) || "Material"} geht an ${w.empfaenger} für ${w.baustelle}.`.replace(/ {2,}/g, " "),
   betroffen: (w) => [w.empfaenger],
@@ -125,7 +125,7 @@ export const aufgabe = { art: ART.aufgabe, titel: "Aufgabe zuweisen", bereich: "
     return s && Array.isArray(s.todos) ? { gleiche: s.todos.filter((t) => t.status !== "erledigt" && t.besitzerRolle === w.besitzerRolle && gleich(t.titel, w.titel)).length } : null;
   },
   pruefen: (w, l) => (l.gleiche ? "Diese Aufgabe ist schon offen." : ""),
-  satz: (w, l, p) => `${p.profilName(w.besitzerRolle)} bekommt die Aufgabe « ${w.titel} ».`,
+  satz: (w, l, p) => `${p.profilName(w.besitzerRolle)} bekommt die Aufgabe « ${w.titel} » bis ${datum(w.deadline)}.`,
   betroffen: (w, l, p) => [p.profilName(w.besitzerRolle)],
   zurueck: { moeglich: true, satz: "Rückgängig möglich: die Aufgabe wird gelöscht." },
   async tun(w, l, p) {
