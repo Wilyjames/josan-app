@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — P4 @8397b6daec8 : captures AN/AUS faites (10 cas, 0 erreur, 0 largeur), voisins en cours ; P5 commitée et poussée @04f77d16b3d — 22.12.2026 ~06:40Z
+en cours — P4 @8397b6daec8 voisins en cours ; P5 @04f77d16b3d et P6 @207bd4e4836 poussées (bancs verts), preuves à faire ; P7 app MA à relever — 22.12.2026 ~07:05Z
 
 ## 1b. MISSION 2 (COORD2, 22.12 05:19Z, texte complet)
 « bravo, P3 entre dans h90 (h89 a déjà P2) et j'allume les 3 clés. Suite de ta mission, sur base h88 dbfa2a166c :
@@ -44,6 +44,9 @@ p6 (emoji), p7… (app MA).
 - P5 : c2/css-ressourcen-p5-1222 @04f77d16b3d (poussée, base h88, worktree $S/wt-p5). Clé css:v2_titel_normal_1222, table
   src/lib/titelV2_1222.js (58 titres), tt/ttSatz dans i18n.js ; garde n°14 de m3-fix-tranche1-1208 passé au comportement.
   Banc 11/11 ; lecteurs i18n 115 fichiers verts. Reste : build + captures + voisins + lot_fini.
+- P6 : c2/css-ressourcen-p6-1222 @207bd4e4836 (poussée, base h88, worktree $S/wt-p6). Clé css:v2_reiter_ohne_emoji_1222,
+  lib/ohneEmoji1222.js reiterEmoji("📥 ") à 27 onglets .seg2 (KraftstoffLeitstand 10, KraftstoffBereich 1, UnterkunftBereich 9,
+  App.jsx 7). Banc 13/13 (retour à h88 à l'octet). Reste : build + captures + voisins + lot_fini.
 - (ancien) P5 relevé : titres en MAJUSCULES des 3 modules (≈ 55 chaînes, presque toutes via tt() ou ttSatz() ; LeitstandBelege PHASEN_UI
   et LeitstandZuordnung Section() passent aussi par tt()). Plan : table explicite MAJUSCULES → casse normale, appliquée dans
   tt()/ttSatz() (src/i18n.js) derrière une clé AUS ; EXCLURE « LÖSCHEN », « ZURÜCKSETZEN » (mots à recopier pour confirmer).
