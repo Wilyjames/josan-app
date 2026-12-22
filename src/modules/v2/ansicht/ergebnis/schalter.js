@@ -13,3 +13,10 @@ export const ERGEBNIS_ANKER = "v2.ergebnis";
  *  dossiers stockés, leurs mesures et la chaîne hebdomadaire alimentent l'écran. AUS : l'écran d'avant, à l'octet. */
 export const V2_ERGEBNIS_ECHT = "concept:v2_ergebnis_echt_1219";
 export const v2ErgebnisEchtAn = () => { try { return schalterAn(V2_ERGEBNIS_ECHT) === true; } catch { return false; } };
+/** Concept 15.2 (C2-KONZEPT-RESTE, 22.12) : concept:v2_nachtabfahrt_echt_1222, livrée AUS. AN (avec concept:v2_ergebnis_echt_1219) : la
+ *  leçon des départs de nuit lit les vrais trajets et leur Verlauf. AUS : « Transportdaten nicht gelesen », comme avant, rien n'est lu. */
+export const V2_NACHTABFAHRT_ECHT = "concept:v2_nachtabfahrt_echt_1222";
+export const v2NachtabfahrtEchtAn = () => { try { return schalterAn(V2_NACHTABFAHRT_ECHT) === true; } catch { return false; } };
+/** §13.8, constat ABNAHME 22.12 : fix:v2_ergebnis_klartext_1222, livrée AUS. AN : la méthode est dite en allemand simple, sans nom de fichier. */
+export const V2_ERGEBNIS_KLARTEXT = "fix:v2_ergebnis_klartext_1222";
+export const klartextAn = () => { try { return schalterAn(V2_ERGEBNIS_KLARTEXT) === true; } catch { return false; } };

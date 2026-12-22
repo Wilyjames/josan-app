@@ -101,3 +101,12 @@ export function v2BestaetigungLaden(weekTag) {
     })
     .catch(() => false);
 }
+
+/** concept:v2_nachtabfahrt_echt_1222 (concept 15.2) — les trajets et leur Verlauf pour la leçon des départs de nuit : lecture pure, sans nom. */
+export const v2NachtfahrtenLaden = () => import("./v2Nachtfahrten1222.js").then((m) => m.nachtfahrtenLaden()).catch(() => null);
+
+/** concept:v2_nicht_zugeordnet_1222 (concept 5.4) — les heures prévues sans projet sûr : règles de l'app, lecture pure. */
+export const v2NichtZugeordnetLaden = (p) => import("./v2NichtZugeordnet1222.js").then((m) => m.nichtZugeordnetLaden(p)).catch(() => null);
+
+/** concept:v2_verlagert_echt_1222 (concept 1.3) — les Schichten des semaines déjà chargées, pour comparer deux mois. */
+export const v2VerlagertLaden = (p) => import("./v2Verlagert1222.js").then((m) => m.verlagertLaden(p)).catch(() => null);

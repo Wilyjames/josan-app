@@ -9,7 +9,7 @@
 //  Fiche : docs/schalter/fix-regler-ketten-einzeln-1220.md. PUR : ni React, ni réseau.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import GEN from "../../planspiel1215/lesen/pupitre.gen.json";
+import { pupitreGen } from "../../planspiel1215/lesen/katalogD1Schalter1222.js";   // fix:planspiel_katalog_d1_1222 (AUS) : le pupitre d'hier, à l'octet ; AN : D1 réassemblé
 
 export const KETTE_EINZELN_SCHALTER = "fix:regler_ketten_einzeln_1220";
 export const KETTE_EINZELN_TEXT = "Enthält Projekte-Abläufe: einzeln einstellen";
@@ -21,19 +21,19 @@ export function ketteEinzelnAn(an = schalterAn) {
 }
 
 /** Un Ablauf est de Projekte d'après GEN ; inconnu de GEN = Projekte (même règle que motor.js#istProjekteAblauf). */
-export function istProjekteAblauf(id, gen = GEN) {
+export function istProjekteAblauf(id, gen = pupitreGen()) {
   const a = gen && gen.ablaeufe && typeof gen.ablaeufe === "object" && Object.prototype.hasOwnProperty.call(gen.ablaeufe, id) ? gen.ablaeufe[id] : null;
   return !(a && typeof a === "object" && typeof a.d === "string" && a.d !== BEREICH);
 }
 
 /** Les membres d'une Kette (hors paie, le serveur ne les règle pas) : au moins un de Projekte ? */
-export function ketteHatProjekte(glieder, gen = GEN) {
+export function ketteHatProjekte(glieder, gen = pupitreGen()) {
   if (!Array.isArray(glieder)) return true;   // Kette illisible : fermée
   return glieder.some((g) => !(g && g.paie) && istProjekteAblauf(g && g.id, gen));
 }
 
 /** Clé AN : cette Kette (par son id) est-elle interdite en bloc ? Une Kette inconnue du catalogue est fermée. */
-export function ketteGesperrt(id, ketten, gen = GEN) {   // `ketten` : le catalogue (ketten.gen.js), donné par l'appelant ; absent = tout fermé
+export function ketteGesperrt(id, ketten, gen = pupitreGen()) {   // `ketten` : le catalogue (ketten.gen.js), donné par l'appelant ; absent = tout fermé
   const g = ketten && Object.prototype.hasOwnProperty.call(ketten, id) ? ketten[id] : null;
   return ketteHatProjekte(g, gen);
 }
@@ -42,7 +42,7 @@ export function ketteGesperrt(id, ketten, gen = GEN) {   // `ketten` : le catalo
  * TOUT appel de la porte « Kette » passe ici. Clé AN et Kette gesperrt : { fehler: true, code: "einzeln" }, la porte n'est PAS appelée.
  * Clé AUS : la porte, telle quelle (même valeur de retour, même appel).
  */
-export function ketteSetzenGeschuetzt(porte, kette, args, { gate = ketteEinzelnAn, ketten = null, gen = GEN } = {}) {
+export function ketteSetzenGeschuetzt(porte, kette, args, { gate = ketteEinzelnAn, ketten = null, gen = pupitreGen() } = {}) {
   if (gate() === true && ketteGesperrt(kette, ketten, gen)) return Promise.resolve({ fehler: true, code: "einzeln" });
   return porte(args);
 }

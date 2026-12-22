@@ -114,9 +114,27 @@ for (const a of K.ablaeufe) if (a.ereignis.erkennung_fehlt) { const d = a.paie ?
 
 // ---------- découpage : un lot de domaine trop gros devient des lots de ≤ 25 Abläufe (④) ou ≤ 40 Abläufe (⑤) ----------
 const gruppe = (x) => x.ablauf || (x.gestes && x.gestes[0] ? modulVonId(x.gestes[0]) : null) || modulVonPfad(x.beleg) || x.ref;
+// C2-ROUGES-SUITE p14 (22.12.2026) : le découpage POSÉ est gelé (VERNETZUNG-LOTS-GEPINNT-1222.json, prod h87). Un groupe connu
+// garde son lot ; un groupe nouveau (p. ex. D1 réassemblé) va au lot « Nachtrag » ajouté après le dernier morceau de sa base.
+// Sans ce gel, un seul Ablauf de plus décalait l'ordre alphabétique et déplaçait des dizaines d'Abläufe déjà livrés d'un lot à l'autre.
+const GEPINNT = JSON.parse(fs.readFileSync(path.join(HIER, "VERNETZUNG-LOTS-GEPINNT-1222.json"), "utf8"));
+function teilenGepinnt(liste, praefix, basis) {
+  const pin = GEPINNT.gruppen[praefix] || {};
+  const alt = Object.keys(GEPINNT.lots).filter((id) => id.startsWith(`${basis}.`)).sort((a, b) => Number(a.split(".").pop()) - Number(b.split(".").pop()));
+  if (!alt.length) return false;
+  const nachtrag = `${basis}.${alt.length + 1}`;
+  let neuGruppen = 0;
+  for (const x of liste.filter((y) => y.lot === basis)) { const l = pin[gruppe(x)]; if (l && l.startsWith(`${basis}.`)) x.lot = l; else { x.lot = nachtrag; neuGruppen += 1; } }
+  const def = LOTS.find((l) => l.id === basis);
+  const morceaux = alt.map((id) => ({ ...def, id, titel: GEPINNT.lots[id].titel, nach: GEPINNT.lots[id].nach }));
+  if (neuGruppen) morceaux.push({ ...def, id: nachtrag, titel: `${def.titel} (Nachtrag D1 22.12.2026)`, nach: [alt[alt.length - 1]] });
+  LOTS.splice(LOTS.indexOf(def), 1, ...morceaux);
+  return true;
+}
 function teilen(liste, praefix, groesse) {
   const neu = [];
   for (const basis of [...new Set(liste.filter((x) => x.lot.startsWith(praefix)).map((x) => x.lot))]) {
+    if (teilenGepinnt(liste, praefix, basis)) continue;
     const g = [...new Set(liste.filter((x) => x.lot === basis).map(gruppe))].sort();
     if (g.length <= groesse) continue;
     const nr = new Map(g.map((k, i) => [k, Math.floor(i / groesse) + 1]));

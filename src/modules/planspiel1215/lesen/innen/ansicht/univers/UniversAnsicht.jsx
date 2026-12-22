@@ -49,7 +49,7 @@ function Reiter({ reiter, setReiter }) {
 }
 
 /** La barre de la Liste (InnenAnsicht), reprise pour le Bild : Zurück, le fil, aktionen, la KW. */
-function Leiste({ pfad, titel, onZiel, onZurueck, aktionen, kw }) {
+export function Leiste({ pfad, titel, onZiel, onZurueck, aktionen, kw }) {
   const pfadVoll = Array.isArray(pfad) && pfad.length ? pfad : [{ titel: "Stadt" }, { titel }];
   const vorher = pfadVoll.length > 1 ? pfadVoll[pfadVoll.length - 2] : null;
   const zurueck = typeof onZurueck === "function" ? () => onZurueck()

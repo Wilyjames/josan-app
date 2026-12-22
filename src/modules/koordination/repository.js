@@ -49,7 +49,7 @@ import { schalterAn } from "../../data/backendFlag.js"; import { leseFehlerFuer 
 // `berichte_lesen` ; l'aligner sur la cloche du rapport enlève une cloche à un
 // profil : interrupteur, AUS par défaut (docs/schalter/koordination-anhang-glocke-wie-bericht.md).
 export const ANHANG_GLOCKE_WIE_BERICHT = "koordination:anhang_glocke_wie_bericht";
-const anhangGlockeWieBericht = () => { try { return schalterAn(ANHANG_GLOCKE_WIE_BERICHT) === true; } catch { return false; } };
+const anhangGlockeWieBericht = () => { try { return schalterAn(ANHANG_GLOCKE_WIE_BERICHT) === true; } catch { return false; } }; const erinnerungAntwortAn = () => { try { return schalterAn("concept:v2_erinnerung_antwort_1222") === true; } catch { return false; } };
 import { darfAufgabeZuweisen, todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS, ZIEL_AN_ALLE, zielAnAllePlan,   // HOTFIX Nr. 3 (30.10.2026)
   // 04.09.2026 - R6 : qui defait quoi (« le decideur ou plus haut »).
   darfOrganisationZuruecknehmen, darfPruefungAufheben,
@@ -419,7 +419,7 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-
     // reçoit la notification (organiser + tenir la Frist).
     const glocke = neueGlocke(); if (!alt && neu.quelle === "zugewiesen" && neu.besitzerRolle)
       await melde(aufgabeZugewiesenNotif(neu.besitzerRolle,
-        { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id }), glocke);   if (alt && neu.besitzerRolle && alt.besitzerRolle !== neu.besitzerRolle && neu.quelle === "zugewiesen" && !["erledigt", "geprueft"].includes(neu.status)) { await melde(aufgabeZugewiesenNotif(neu.besitzerRolle, { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id }), glocke); await ziehZurueck(aufgabeZugewiesenId(neu.id, alt.besitzerRolle)); }   // 06.11.2026 · notif-bout-en-bout A7 (Wortlaut 12) : une tâche RÉATTRIBUÉE à une autre Abteilung la prévient (s'organiser, tenir la Frist) et l'ancienne perd la cloche qui ne la vise plus ; une tâche close ne réclame plus d'organisation. Sur UNE ligne : les citations de lignes de ce fichier (kontrollen.mjs) ne bougent pas.
+        { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id }), glocke);   if (alt && neu.besitzerRolle && alt.besitzerRolle !== neu.besitzerRolle && neu.quelle === "zugewiesen" && !["erledigt", "geprueft"].includes(neu.status)) { await melde(aufgabeZugewiesenNotif(neu.besitzerRolle, { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon, aufgabeId: neu.id }), glocke); await ziehZurueck(aufgabeZugewiesenId(neu.id, alt.besitzerRolle)); } if (alt && alt.besitzerRolle && alt.besitzerRolle !== neu.besitzerRolle && erinnerungAntwortAn()) await ziehZurueck(erinnerungsId(neu.id));   // C2-KONZEPT-RESTE 22.12 (concept 4.1) : l'ancien porteur perd aussi son RAPPEL d'échéance.  // 06.11.2026 · notif-bout-en-bout A7 (Wortlaut 12) : une tâche RÉATTRIBUÉE à une autre Abteilung la prévient (s'organiser, tenir la Frist) et l'ancienne perd la cloche qui ne la vise plus ; une tâche close ne réclame plus d'organisation. Sur UNE ligne : les citations de lignes de ce fichier (kontrollen.mjs) ne bougent pas.
     return mitGlockeFehler(neu, glocke);   // AUDIT A1 : `glockeFehler: true` (non énumérable) si l'Abteilung n'a pas été prévenue
   },
 

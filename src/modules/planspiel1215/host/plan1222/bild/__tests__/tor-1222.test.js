@@ -11,7 +11,7 @@ describe("planspiel:plan_konzept_1222 — porte et registre", () => {
     expect(planKonzeptAn(() => false)).toBe(false); expect(planKonzeptAn((k) => k === PLAN_KONZEPT_SCHALTER)).toBe(true);
     expect(planKonzeptAn(() => { throw new Error("x"); })).toBe(false);
   });
-  it("AN : la scène est montée ; une erreur de chargement laisse la ville", async () => {
+  it("AN : le plan est posé ; une erreur de chargement laisse la ville", async () => {
     const planMontieren = vi.fn(), app = {};
     expect(planAnlegen(app, { an: () => true, laden: async () => ({ planMontieren }) })).toBe(app);
     await vi.waitFor(() => expect(planMontieren).toHaveBeenCalledWith(app));

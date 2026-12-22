@@ -1,0 +1,63 @@
+// ============================================================
+//  C2-CSS-RESSOURCEN P6b (22.12.2026, compte 2 ; choix (a) de COORD2 07:01Z) — LISTE FERMÉE des compléments de
+//  css:v2_reiter_ohne_emoji_1222 dans les hôtes épinglés par d'autres lots (legacy/App.jsx, KraftstoffLeitstand.jsx,
+//  UnterkunftBereich.jsx, KraftstoffBereich.jsx). Un complément = l'emoji d'un onglet .seg2 écrit `{reiterEmoji("📥 ")}` au lieu
+//  de `📥 `, plus UNE ligne d'import complétée (` import { reiterEmoji } from "…/ohneEmoji1222.js";` en fin de ligne).
+//  Les gardes des autres lots comparent `ohneReiterEmoji(aujourd'hui)` à leur base : seuls CES compléments, dans CET ordre et
+//  en CE nombre, sont retirés ; tout autre écart reste ROUGE. Un appel en plus, en moins, déplacé ou un emoji changé → l'aide
+//  lève (« complément inconnu ») : la garde tombe. Rien n'est lu en base ; aucune paie.
+// ============================================================
+const IMP = (rel) => ` import { reiterEmoji } from "${rel}/ohneEmoji1222.js";`;
+export const REITER_HOTE = Object.freeze({
+  "src/legacy/App.jsx": Object.freeze({ imp: IMP("../lib"), reiter: Object.freeze(["📍 ", "📷 ", "📉 ", "⚖️ ", "📄 ", "🏗 ", "🏢 "]) }),
+  "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": Object.freeze({ imp: IMP("../../../lib"),
+    reiter: Object.freeze(["📥 ", "⇄ ", "⛽ ", "🧾 ", "🛠 ", "↩ ", "📤 ", "📈 ", "🧭 ", "⚙ "]) }),
+  "src/modules/unterkunft/components/UnterkunftBereich.jsx": Object.freeze({ imp: IMP("../../../lib"),
+    reiter: Object.freeze(["🧭 ", "📊 ", "🏠 ", "🏗 ", "📄 ", "📅 ", "📍 ", "🛏 ", "📥 "]) }),
+  "src/modules/kraftstoff/components/KraftstoffBereich.jsx": Object.freeze({ imp: IMP("../../../lib"), reiter: Object.freeze(["⛽ "]) }),
+});
+const norm = (p) => String(p || "").replace(/\\/g, "/");
+/** PLAN 22.12 (planspiel:plan_konzept_1222, hand/) : le complément de « Übernehmen » dans App.jsx — l'import et l'appel autour de
+ *  MeinZwilling, exactement ces textes, une fois chacun ; un seul des deux, ou un texte changé → lève ou reste ROUGE. */
+const HAND = Object.freeze([[" import { handFensterMelden } from \"../modules/planspiel1215/host/plan1222/hand/fenster.js\";   /* PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : ne garde rien) : « Übernehmen » appelle les gestes de l'app */", ""],
+  ["<>{handFensterMelden({weeks:data.weeks,week,stammdaten:data.stammdaten,updateWeek:props.updateWeek,setMsgs:props.setMsgs,setWaState:props.setWaState,waState:props.waState,hinweise:props.hinweise,lnState:props.lnState,antraege:props.antraege,toast:props.toast,darf:planTuerDarf,ziel:oeffneZiel})}<MeinZwilling/></>", "<MeinZwilling/>"]]);
+export function ohneHand(text, pfad) {
+  const t = String(text); if (!norm(pfad).endsWith("src/legacy/App.jsx")) return t;
+  const n = HAND.map(([neu]) => t.split(neu).length - 1);
+  if (n.every((x) => x === 0)) return t;
+  if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de planspiel:plan_konzept_1222 (${n.join(", ")})`);
+  return HAND.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
+}
+const RUF = /\{reiterEmoji\("([^"]*)"\)\}/g;
+/** L'hôte nommé par ce chemin (relatif ou absolu), ou null. */
+export function reiterHost(pfad) {
+  const p = norm(pfad);
+  const k = Object.keys(REITER_HOTE).find((h) => p === h || p.endsWith(`/${h}`));
+  return k ? REITER_HOTE[k] : null;
+}
+/** Le texte d'hier : les compléments connus retirés. Hors hôte → inchangé. Texte d'hier (aucun complément) → inchangé.
+ *  Compléments présents mais pas EXACTEMENT ceux de la liste (nombre, ordre, emoji, import) → lève. */
+export function ohneReiterEmoji(text, pfad) {
+  const h = reiterHost(pfad);
+  const t = ohneHand(text, pfad);
+  if (!h) return t;
+  const rufe = [...t.matchAll(RUF)].map((m) => m[1]);
+  const imp = t.split(h.imp).length - 1;
+  if (rufe.length === 0 && imp === 0) return t;
+  if (imp !== 1 || rufe.length !== h.reiter.length || rufe.some((e, i) => e !== h.reiter[i])) {
+    throw new Error(`${pfad} : complément inconnu de css:v2_reiter_ohne_emoji_1222 (import ×${imp}, onglets ${JSON.stringify(rufe)})`);
+  }
+  return t.replace(h.imp, "").replace(RUF, (_, e) => e);
+}
+/** Une LIGNE de diff (sans son « + ») : les compléments connus retirés (emoji de la liste de cet hôte seulement). */
+export function zeileOhneReiterEmoji(zeile, pfad) {
+  const h = reiterHost(pfad);
+  if (!h) return zeile;
+  return HAND.reduce((x, [neu, alt]) => x.replace(neu, () => alt), String(zeile)).replace(h.imp, "").replace(RUF, (m, e) => (h.reiter.includes(e) ? e : m));
+}
+/** Les compléments au format des listes fermées [neu, alt] (outil K-R8, _komplemente.js) : l'import, puis chaque appel connu. */
+export function reiterKomplementListe(pfad) {
+  const h = reiterHost(pfad);
+  if (!h) return [];
+  return [[h.imp, ""], ...[...new Set(h.reiter)].map((e) => [`{reiterEmoji("${e}")}`, e])];
+}

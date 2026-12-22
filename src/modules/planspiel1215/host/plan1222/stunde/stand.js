@@ -20,7 +20,7 @@ import { schichtWeg } from "../../../../zwillingRegler/kettePremium/wahrheit.js"
 import { planSchichten } from "../../../../zwillingRegler/conceptReste/plan.js";
 import { totzeitMessen } from "../../../../zwillingRegler/conceptReste/totzeit.js";
 import { beobachterSchaetzen } from "../../../../zwillingRegler/q6/beobachter.js";
-import { VERTRAG, GLIEDER, BEDINGUNGEN, PROFILE, messung, herkunft, addition, minuten, stundenAus } from "./_vertrag.js";
+import { VERTRAG, GLIEDER, BEDINGUNGEN, PROFILE, messung, herkunft, addition, minuten, stundenAus, fensterText } from "./_vertrag.js";
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const fin = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
@@ -265,5 +265,5 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
     return { key, label: DROLE_LABEL[key] || key, ...h, messung: m, faelle: faelleZahl, gewicht: fl ? (gw ? gw.gewicht : 0) : null, verlustStunden: fl ? je.get(key) || 0 : null, ziele: [], totzeit: tz };
   });
   if (!fl) fehlt(FAELLE, "Offene Fälle nicht gelesen");
-  return { vertrag: VERTRAG, gelesenAm: zeit, kw: `KW ${w.kw}`, fenster: { montag: fenster.montag, bis: fenster.bis, vorschau: !!fenster.vorschau }, glieder, bedingungen, profile, projekte, schichten, engpass, summe: S, nichtGelesen };
+  return { vertrag: VERTRAG, gelesenAm: zeit, kw: `KW ${w.kw}`, fenster: { montag: fenster.montag, bis: fenster.bis, vorschau: !!fenster.vorschau, text: fensterText(fenster, heute) }, glieder, bedingungen, profile, projekte, schichten, engpass, summe: S, nichtGelesen };
 }
