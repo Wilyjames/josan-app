@@ -132,4 +132,6 @@ export function normalTitel(s) {
 
 // L'insigne d'état des demandes de l'app MA (« EINGEREICHT », .st-chip : text-transform: uppercase dans styles.js) : écrit tel
 // quel (« Eingereicht »), comme les insignes V2. Portée .maapp seulement ; posée par l'en-tête MA (MaKopfTor.jsx). AUS → "".
-export const titelMaCss = () => (titelNormalMaAn() ? ".maapp.maapp .st-chip{text-transform:none}" : "");
+// La carte « Meine Unterschriften » du Profil (.sec-t : majuscules par .maapp .sec-t) suit les autres cartes du Profil (h3 .06em).
+export const titelMaCss = () => (titelNormalMaAn() ? ".maapp.maapp .st-chip{text-transform:none}"
+  + '.maapp.maapp [data-anker="ma-profil.meine-unterschriften"] .sec-t{text-transform:none;letter-spacing:.06em}' : "");

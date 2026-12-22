@@ -17,6 +17,7 @@ Indépendante de `css:v2_titel_normal_1222` (P5) : les deux tables sont disjoint
 |---|---|---|
 | App MA · Profil (15 Karten) | PROFILFOTO · JOSAN FOLGEN · MEINE LOHNABRECHNUNGEN · MEINE DATEN · MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …) · MEINE UNTERWEISUNGEN & SCHULUNGEN · ANZEIGE · GEBURTSTAG & NOTFALLKONTAKT · MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN · BENACHRICHTIGUNGEN · PASSWORT ÄNDERN · MEIN FAHRZEUG · MEINE UNTERKUNFT · MEINE FAHRGEMEINSCHAFT · MEINE UNTERSCHRIFTEN | Profilfoto · Josan folgen · Meine Lohnabrechnungen · Meine Daten · Meine Nachweise (Sehtest, Tauglichkeit …) · Meine Unterweisungen & Schulungen · Anzeige · Geburtstag & Notfallkontakt · Meine Verfügbarkeit — nächste 3 Wochen · Benachrichtigungen · Passwort ändern · Mein Fahrzeug · Meine Unterkunft · Meine Fahrgemeinschaft · Meine Unterschriften |
 | App MA · Anträge | Plakette « EINGEREICHT » (CSS : Großbuchstaben) | « Eingereicht » (geschrieben wie im Text ; ebenso « Genehmigt », « Abgelehnt ») |
+| App MA · Profil, Karte « Meine Unterschriften » | Großbuchstaben (CSS) | wie die anderen Karten |
 | Datencenter | « DATENCENTER (3) » | « Datencenter (3) » |
 
 Wo derselbe Text anderswo durch `tt()` läuft (z. B. das alte Profil in `legacy/App.jsx`), folgt er derselben Tabelle.
@@ -35,7 +36,7 @@ Seule. Va bien avec `css:v2_titel_normal_1222` (P5, mêmes titres V2 dans Krafts
 ## Fichiers
 - `src/lib/titelV2_1222.js` — clé, `TITEL_V2_MA`, `titelNormalMaAn`, `normalTitel` (les deux tables), `titelMaCss`.
 - `src/modules/ma-profil/ProfilMaquette.jsx` — `Kopf` : `<h3>{normalTitel(t)}</h3>` (+ l'import) ; 2 lignes complétées.
-- `src/modules/ma-design/MaKopfTor.jsx` — la feuille de l'insigne (`.maapp .st-chip`) après `KopfSlotPlatz` (+ l'import) ; 2 lignes
+- `src/modules/ma-design/MaKopfTor.jsx` — la feuille (`.maapp .st-chip` und Titel der Karte « Meine Unterschriften ») après `KopfSlotPlatz` (+ l'import) ; 2 lignes
   complétées, d'autres lignes que celles de `css:v2_ma_karten_1222` (pas de conflit de fusion).
 - Non touchés : `src/legacy/App.jsx`, `src/modules/datencenter/components/DatencenterView.jsx` (« DATENCENTER » y passe déjà par `tt`).
 

@@ -61,10 +61,10 @@ describe("② AN", () => {
     const quelle = git("grep", "-hIF", "-e", "\"", "--", "src", ":(exclude)**/__tests__/**", ":(exclude)src/lib/titelV2_1222.js");
     for (const k of TITEL_V2_MA.keys()) expect(quelle.includes(`"${k}"`), k).toBe(true);
   });
-  it("la feuille de l'insigne : sous .maapp, text-transform seulement, aucun px", () => {
+  it("la feuille (insigne ; carte « Meine Unterschriften ») : sous .maapp, casse et interlettrage seulement, aucun px", () => {
     setzen({ [TITEL_NORMAL_MA]: "an" });
     const c = titelMaCss();
-    expect(c).toBe(".maapp.maapp .st-chip{text-transform:none}");
+    expect(c).toBe('.maapp.maapp .st-chip{text-transform:none}.maapp.maapp [data-anker="ma-profil.meine-unterschriften"] .sec-t{text-transform:none;letter-spacing:.06em}');
     expect(c).not.toMatch(/px|!important/);
   });
 });
