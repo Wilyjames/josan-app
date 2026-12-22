@@ -26,7 +26,7 @@ export default function Traeger({ p, name }) {
       : p.phase === "zurueck" ? `Offenes trägt wieder ${name(p.von)}${seit}. Was fertig ist, bleibt bei ${name(t.fertigBei)} eingetragen.` : `Jetzt trägt es ${name(p.an)}${seit}.`;
   return <div className="vp-traeger" data-vp-traeger={t.wer || ""} data-wechsel={t.wechsel == null ? "" : t.wechsel}>
     <h5>Wer trägt es jetzt</h5>
-    {p.an ? <svg viewBox="0 0 400 162" role="img" aria-label={satz}>
+    {p.an ? <svg viewBox="0 36 400 126" role="img" aria-label={satz}>
       <Tisch x={0} da={!beiVertretung} offen={beiVertretung ? 0 : n} fertig={0} titel={name(p.von)} />
       <Tisch x={220} da={beiVertretung} offen={beiVertretung ? n : 0} fertig={t.fertigBei === p.an ? f : 0} titel={name(p.an)} />
       <path d="M176 118h44" stroke={t.wechsel ? "#C9B8FF" : "#5B7588"} strokeWidth="3" strokeDasharray={t.wechsel ? undefined : "5 5"} /><path d={p.phase === "zurueck" ? "M176 118l9 -6v12z" : "M220 118l-9 -6v12z"} fill={t.wechsel ? "#C9B8FF" : "#5B7588"} />

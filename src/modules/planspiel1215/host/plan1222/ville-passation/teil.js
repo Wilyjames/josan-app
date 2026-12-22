@@ -7,6 +7,7 @@ import { createElement, useCallback, useEffect, useMemo, useState, useSyncExtern
 import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { heuteIso } from "../../../../../lib/dates.js";
+import { planLage } from "../../../../../lib/ketten/planErsatz.js";
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
 import { tagesberichtUebergabeAn } from "../../../../tagesbericht/schalter.js";
 import { ausStadt, passationLesen } from "./lesen.js";
@@ -20,6 +21,7 @@ import { schrankenFuer } from "./schranken.js";
 import { LESER } from "../../quellen.js";
 import { STIL } from "./stil.js";
 import { handAn } from "../hand/fenster.js";
+import { tagIso } from "../hand/form.js";
 import { tagebuchLesen } from "../hand/tagebuchLesen.js";
 
 export const name = (p) => DROLE_LABEL[p] || "ein Profil";
@@ -42,17 +44,25 @@ export function PassationInnen({ profil, ich }) {
   }, [anker]);
   const w = useMemo(() => werkstatt(q, profil), [q, profil]);
   const fachLaden = useCallback(() => fachLesen(profil, { ich, heute: heuteIso(), q: Z.app && Z.app._q }), [profil, ich]);
-  const wirkung = useMemo(() => ({ laden: tagebuchLesen, schichten: schichtenDerStadt, heute: heuteIso(), hand: handAn() }), [q]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const wirkung = useMemo(() => ({ laden: tagebuchLesen, schichten: schichtenDerStadt, zelleIn, heute: heuteIso(), hand: handAn(), nachher: planNeu }), [q]);   // eslint-disable-line react-hooks/exhaustive-deps
   const inhalt = createElement(Stockwerke, { fachLaden, wirkung, key: profil, m, w, profil, ich, name, springen: hinein, zeigen: wegZeigen, geaendert: dossiersNeu, notizAn: tagesberichtUebergabeAn(), notizNeu: spaeter });
   return createElement("div", { className: "vp-innen", ref: setAnker }, platz ? createPortal(inhalt, platz) : inhalt);
 }
 /** L'état commun de la ville (stunde/), s'il est là : les Schichten de la semaine ouverte. */
 function schichtenDerStadt() { try { const s = Z.app && Z.app.stunde; return s && Array.isArray(s.schichten) && s.schichten.length ? s.schichten : null; } catch { return null; } }
+/** La case du plan ouvert : { person ("" : personne), datum, baustelle }. null : cette semaine n'est pas ouverte dans la ville, ou la case n'existe pas. */
+function zelleIn(z) {
+  try {
+    if (!schichtenDerStadt().some((s) => String(s.id).startsWith(`${z.weekTag}_`))) return null;
+    const w = Z.app._q.leitstand.weeks.find((x) => x && x.tag === z.weekTag), l = planLage(w, z); if (!l) return null;
+    return { person: l.abwesender, datum: tagIso(w.monday, z.tag), baustelle: String((w.blocks[z.block].titles || [])[z.tag] || "").trim() };
+  } catch { return null; }
+}
 /** Les étages d'un bâtiment, sur ce que la ville a déjà lu : dossiers, barrières, preuves. */
 export function werkstatt(q, profil, heute = heuteIso()) {
   if (!q) return null;
-  const { ketten, regler } = ausStadt(q), karte = q.karte && typeof q.karte === "object" ? q.karte : null, stufen = q.autopilotStufen && !q.autopilotStufen.fehler ? q.autopilotStufen : null;
-  return { regler, dossiers: dossiersFuer(ketten, profil, { heute, regler }), schranken: schrankenFuer(profil, { karte, stufen, regler }), tafel: nachweisTafel(ketten, profil, { heute }) };
+  const { ketten, regler, vertretung } = ausStadt(q), karte = q.karte && typeof q.karte === "object" ? q.karte : null, stufen = q.autopilotStufen && !q.autopilotStufen.fehler ? q.autopilotStufen : null;
+  return { regler, vertritt: vertretung && Array.isArray(vertretung.ich_vertrete) ? vertretung.ich_vertrete.map((x) => x && String(x.profil || "")).filter(Boolean) : null, dossiers: dossiersFuer(ketten, profil, { heute, regler }), schranken: schrankenFuer(profil, { karte, stufen, regler }), tafel: nachweisTafel(ketten, profil, { heute }) };
 }
 /** Le chemin d'un dossier sur la ville : on sort du bâtiment par sa porte, le tracé reste jusqu'au prochain. */
 function wegZeigen(d) { Z.weg = d; const zu = document.querySelector(".ps1215 .pi-leiste .pi-knopf"); if (zu) zu.click(); stadtMalen(); }
@@ -62,6 +72,12 @@ async function dossiersNeu() {
   if (!d || d.fehler || app !== Z.app) return;
   app._q = { ...app._q, dossiers: d }; if (Z.weg) Z.weg = (dossiersFuer(d.ketten, Z.weg.pilot, { heute: heuteIso() }) || []).find((x) => x.id === Z.weg.id) || null; rechnen();
 }
+/** Après un geste sur une Schicht : le plan relu par la lecture de la ville. La relecture tombe : l'ancien plan reste, rien n'est deviné. */
+async function planNeu() {
+  const app = Z.app, d = await Promise.resolve(LESER.leitstand({ profil: app.profil, heute: heuteIso() })).catch(() => null);
+  if (!d || d.fehler || !Array.isArray(d.weeks) || app !== Z.app) return;
+  app._q = { ...app._q, leitstand: d }; rechnen();
+}
 /** Le bâtiment (l'intérieur, comme un clic sur la ville) ; sans intérieur, sa fiche. */
 const hinein = (id) => { try { if (!window.PL_SEITE.innen(id)) springen(id); } catch { /* ville pas prête */ } };
 const springen = (id) => { try { window.PL_SEITE.oeffne(id, "was"); } catch { /* ville pas prête */ } };
@@ -69,7 +85,7 @@ function ficheMalen() {
   const seite = document.querySelector(".ps1215 .pl-seite"); if (!seite) return;
   if (!Z.platz || Z.platz.parentNode !== seite) {
     if (Z.wurzel) { const w = Z.wurzel; setTimeout(() => w.unmount(), 0); }
-    Z.platz = document.createElement("div"); Z.platz.className = "vp-platz"; seite.insertBefore(Z.platz, seite.querySelector(".pl-blatt"));
+    Z.platz = document.createElement("div"); Z.platz.className = "vp-ort1222"; seite.insertBefore(Z.platz, seite.querySelector(".pl-blatt"));
     Z.wurzel = createRoot(Z.platz);
   }
   const m = /^prof\.(\w+)$/.exec(Z.wahl || "");
@@ -98,7 +114,7 @@ const spaeter = () => { clearTimeout(UHR); UHR = setTimeout(() => { neuLesen().c
 const stadtDa = () => !!document.querySelector(".ps1215 .pl.pl-in-app");
 function stellenAuf(app, t) {
   Z.app = app; Z.q = app._q;
-  if (!document.getElementById("vp1222-stil")) { const s = document.createElement("style"); s.id = "vp1222-stil"; s.textContent = STIL; document.head.appendChild(s); }
+  if (!document.getElementById("ps1222-ville-passation")) { const s = document.createElement("style"); s.id = "ps1222-ville-passation"; s.textContent = STIL; document.head.appendChild(s); }
   if (window.PL && window.PL.auf && Z.bus !== window.PL) { Z.bus = window.PL; window.PL.auf("blatt", (id) => { Z.wahl = id || null; if (Z.app) ficheMalen(); }); }
   rechnen();   // ce qui est déjà lu d'abord
   neuLesen(t).catch(() => {});

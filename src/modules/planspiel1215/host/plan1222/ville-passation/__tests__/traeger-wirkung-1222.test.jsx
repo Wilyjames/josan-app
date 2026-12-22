@@ -57,7 +57,7 @@ describe("AU-8.7 : sept états, chacun par sa source ; AU-8.5 : le reste seuleme
   const e = (schritte, o = {}) => ({ id: "v1", ref: "p1", aktion: "szenario_uebernommen", ts: "2026-12-22T06:00:00Z", nachher: "ganz", details: { erwartetStunden: 7.5, schritte }, ...o });
   const st = (r) => r.faelle[0].raeume.map((x) => x.stand);
   it("le repère d'une Schicht : sans nom, null sans case entière", () => {
-    expect(fallVon({ werte: { weekTag: "21.12-27.12.26", block: 0, tag: 1, pi: 2, name: "X" } })).toBe(F); expect(fallVon({ werte: { weekTag: "w", block: 0 } })).toBe(null); expect(fallVon(null)).toBe(null);
+    expect(fallVon({ werte: { weekTag: "21.12-27.12.26", block: 0, tag: 1, pi: 2, name: "X" } })).toBe(F); expect(fallVon({ werte: { weekTag: "w", block: 0 } })).toBe(null); expect(fallVon({ werte: { weekTag: "w" } })).toBe("w"); expect(fallVon(null)).toBe(null);
   });
   it("une action réussie ne valide que son étape", () => { expect(st(faelleAus([e([{ art: "plan.besetzen", stand: "erledigt", fall: F }])], { schichten: [s()], heute: "2026-12-22" }))).toEqual(["fertig", "fertig", "hier", "fertig", "ungelesen", "ungelesen", "ungelesen"]); });
   it("le cas entier jusqu'à la preuve ; l'euro reste « pas calculé »", () => {
@@ -80,6 +80,21 @@ describe("AU-8.7 : sept états, chacun par sa source ; AU-8.5 : le reste seuleme
     const l = [{ art: "plan.besetzen", stand: "erledigt", fall: F }, { art: "schicht.bestaetigen", stand: "fehler", fall: F }, { art: "plan.senden", stand: "ausgelassen" }];
     expect(restVon(l)).toEqual({ fertig: ["Person einplanen"], fehler: ["Schicht bestätigen"], still: ["Plan senden"] }); expect(restVon([l[0]])).toBe(null);
     const h = html(<Wirkung start={[e(l, { nachher: "teilweise" })]} schichten={() => [s()]} heute="2026-12-22" />); expect(h).toContain("Hier hielt es an:"); expect(h).toContain("Steht still:"); expect(h).not.toMatch(/<select/);
+  });
+  it("annulée, vide, ou semaine pas ouverte : trois phrases, jamais confondues", () => {
+    const l = [e([{ art: "plan.besetzen", stand: "fehler", fall: F }])], r = (schichten, zelle) => faelleAus(l, { schichten, heute: "2026-12-22", zelleIn: () => zelle }).faelle[0], leer = { person: "", datum: "2026-12-22", baustelle: "Probeheim" };
+    const storno = r([s({ besetzt: false })], { ...leer, person: "Übung" }), frei = r([], leer), zu = r([], null);
+    expect(storno.raeume[3].text).toContain("storniert"); expect(storno.objekt).toMatchObject({ weekTag: "21.12-27.12.26", block: 0, tag: 1, pi: 2, person: "Übung" });
+    expect(frei.raeume[3].text).toContain("steht niemand"); expect(frei.titel).toBe("Probeheim, 22.12.2026"); expect(frei.objekt.person).toBe(undefined);
+    expect(zu.raeume[3].stand).toBe("ungelesen"); expect(zu.objekt).toBe(null);
+  });
+  it("l'histoire reste : un nouvel essai raté n'efface ni la prévision ni le fait ; réussi, seul ce qui reste est encore ouvert ; puis plus rien", () => {
+    const W = "21.12-27.12.26", d1 = e([{ art: "aufgabe.zuweisen", stand: "erledigt" }, { art: "plan.besetzen", stand: "fehler", fall: F }, { art: "plan.senden", stand: "ausgelassen", fall: W }], { ref: "a" });
+    const g = (ts, x) => ({ id: ts, ref: ts, ts: `2026-12-22T${ts}:00Z`, aktion: "planspiel_geste", nachher: "x", details: { schritte: [x] } }), r = (l) => faelleAus(l, { schichten: [s()], heute: "2026-12-22" }).faelle;
+    const a = r([d1, g("07:00", { art: "plan.besetzen", stand: "fehler", fall: F })])[0]; expect(a.raeume[0].text).toContain("7,5 Std."); expect(a.rest).toEqual({ fertig: ["Aufgabe zuweisen"], fehler: ["Person einplanen"], still: ["Plan senden"] }); expect(a.mal).toBe(2);
+    const b = r([d1, g("08:00", { art: "plan.ersatz", stand: "erledigt", fall: F })])[0]; expect(b.raeume[1].stand).toBe("fertig"); expect(b.rest).toEqual({ fertig: ["Aufgabe zuweisen", "Ersatz einsetzen"], fehler: [], still: ["Plan senden"] });
+    expect(r([d1, g("08:00", { art: "plan.ersatz", stand: "erledigt", fall: F }), g("09:00", { art: "plan.senden", stand: "erledigt", fall: "andere" })])[0].rest).not.toBe(null);
+    const alle = r([d1, g("08:00", { art: "plan.ersatz", stand: "erledigt", fall: F }), g("09:00", { art: "plan.senden", stand: "erledigt", fall: W })]); expect(alle).toHaveLength(1); expect(alle[0].rest).toBe(null);
   });
   it("journal pas lu : dit, jamais « keine »", () => { expect(html(<Wirkung start={null} heute="2026-12-22" />)).toContain("nicht gelesen"); });
 });

@@ -43,7 +43,7 @@ function Aufgaben({ tafel }) {
   const n = tafel.zahlen;
   return <Paar stufen={ALLG} zeilen={allgemein(tafel)} titel="Treppe der Aufgaben" kopf={<><b>{n.dossiers} {n.dossiers === 1 ? "Aufgabe" : "Aufgaben"}:</b> {n.angefragt} angefragt, {n.attestiert} angekommen, {n.mitAntwort} mit Antwort, {n.geschlossenMitBeleg} geprüft. {n.versuche} {n.versuche === 1 ? "Versuch" : "Versuche"}. Noch ein Versuch löst keine Aufgabe.</>}
     fiche={(z) => <><h4>{z.titel}</h4><p className="vp-leise">{z.name}</p><dl><div><dt>Belegt ist</dt><dd>{z.text}</dd></div><div><dt>Versuche</dt><dd>{z.versuche}</dd></div>{z.grund ? <div><dt>Grund</dt><dd data-eng="">{z.grund}</dd></div> : null}
-      {z.frist ? <div><dt>Nächste Frist</dt><dd data-eng={z.fristLage === "ueberfaellig" ? "" : undefined}>{datumText(z.frist)}</dd></div> : null}</dl><p>{FEHLT[z.stufe]}</p></>} />;
+      {z.frist ? <div><dt>Nächste Frist</dt><dd data-eng={z.fristLage === "ueberfaellig" ? "" : undefined}>{datumText(z.frist)}</dd></div> : null}<div><dt>Nächste Erinnerung</dt><dd>{NG}. Den Tag gibt der Server hier noch nicht heraus.</dd></div></dl><p>{FEHLT[z.stufe]}</p></>} />;
 }
 export function Fach({ fach, art }) {
   const F = FACH[art];
@@ -52,14 +52,14 @@ export function Fach({ fach, art }) {
   if (!fach.zeilen) return <p className="vp-leise">{F.titel}: {NG}.</p>;
   if (!fach.zeilen.length) return <p className="vp-leise">{F.titel}: gerade ist nichts da.</p>;
   const n = [1, 2, 3, 4].map((s) => fach.zeilen.filter((z) => z.stufe >= s).length);
-  return <Paar stufen={F.stufen} nie={F.nie} zeilen={fach.zeilen} titel={`Treppe: ${F.titel}`} kopf={<><b>{fach.zeilen.length} gelesen:</b> {F.stufen.map((s, i) => F.nie.includes(i) ? `${s}: ${NG}` : `${s} ${n[i]}`).join(", ")}.</>}
-    fiche={(z) => <><h4>{z.titel}</h4><dl><div><dt>Belegt ist</dt><dd data-eng={z.eng ? "" : undefined}>{z.text}</dd></div></dl><p>{z.fehlt}</p></>} />;
+  return <>{F.warum ? <p className="vp-leise" data-vp-warum={art}>{F.warum}</p> : null}<Paar stufen={F.stufen} nie={F.nie} zeilen={fach.zeilen} titel={`Treppe: ${F.titel}`} kopf={<><b>{fach.zeilen.length} gelesen:</b> {F.stufen.map((s, i) => F.nie.includes(i) ? `${s}: ${NG}` : `${s} ${n[i]}`).join(", ")}.</>}
+    fiche={(z) => <><h4>{z.titel}</h4><dl><div><dt>Belegt ist</dt><dd data-eng={z.eng ? "" : undefined}>{z.text}</dd></div></dl><p>{z.fehlt}</p></>} /></>;
 }
 /** `fachLaden()` → fachLesen ; appelé seulement quand l'escalier du métier est ouvert. */
 export default function Nachweis({ tafel, profil = null, fachLaden = null, start = null }) {
   const art = FACH_JE_PROFIL[profil] && FACH_JE_PROFIL[profil].art, [zeige, setZeige] = useState(start || "aufgaben"), [fach, setFach] = useState(null);
   useEffect(() => { if (zeige !== "fach" || !fachLaden) return undefined; let da = true; fachLaden().then((r) => { if (da) setFach(r); }, () => { if (da) setFach({ recht: true, zeilen: null }); }); return () => { da = false; }; }, [zeige, fachLaden]);
-  return <div className="vp-dossier">
+  return <div className="vp-doss">
     {art ? <div className="vp-lift" role="group" aria-label="Welche Treppe">{[["aufgaben", "Aufgaben"], ["fach", FACH[art].titel]].map(([k, t]) => <button type="button" key={k} aria-pressed={zeige === k} data-vp-treppe={k} onClick={() => setZeige(k)}>{t}</button>)}</div> : null}
     {zeige === "fach" && art ? <Fach fach={fach} art={art} /> : <Aufgaben tafel={tafel} />}
   </div>;

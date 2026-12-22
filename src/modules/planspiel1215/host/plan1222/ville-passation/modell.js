@@ -140,7 +140,7 @@ export function passationenBauen(e = {}) {
     const ueber = liste(offene).filter((d) => d.fristLage === "ueberfaellig").length;
     if (ueber && phase !== "geplant") warnungen.push(ueber === 1 ? "1 Dossier ist über der Frist." : `${ueber} Dossiers sind über der Frist.`);
     const offenAnz = offene ? offene.filter((d) => offenIds.has(d.id)).length : null;
-    return { traeger: traegerVon({ phase, von: f.profil, an: f.durch, beginn: f.von, ende: f.bis }), eilig, id: pass.id, von: f.profil, an: f.durch === undefined ? undefined : f.durch, beginn: f.von, ende: f.bis, beginnUnbekannt: !!f.beginnUnbekannt, phase, lohn,
+    return { traeger: traegerVon({ phase, von: f.profil, an: f.durch, beginn: f.beginnUnbekannt ? null : f.von, ende: f.bis }), eilig, id: pass.id, von: f.profil, an: f.durch === undefined ? undefined : f.durch, beginn: f.von, ende: f.bis, beginnUnbekannt: !!f.beginnUnbekannt, phase, lohn,
       stationen: stationen({ phase, notizen: nz ? nz.length : null, gelesen, rueckgabe: anMich, offen: offenAnz, f }),
       dossiers: offene, erledigt, entschieden: entschieden ? r.entscheidungen : null, ausgeschlossen: r.ausgeschlossen.map((x) => x.grund), offen: offenAnz, warnungen };
   });

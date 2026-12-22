@@ -38,12 +38,12 @@ function Gruppe({ titel, leer, zeilen, wert }) {
 function Passation({ p, name, springen }) {
   const zu = p.phase === "zurueck", an = p.an ? name(p.an) : p.an === null ? "niemand" : NG;
   return (
-    <article className="vp-karte" data-phase={p.phase} data-vp-karte={p.id}>
+    <article className="vp-pass" data-phase={p.phase} data-vp-karte={p.id}>
       <header><h4>{name(p.von)} → {an}</h4><span className="vp-marke">{PHASE[p.phase]}</span></header>
       <p className="vp-zeit">{p.beginnUnbekannt ? "Heute" : `Ab ${datumText(p.beginn)}`}, {bisText(p)}</p>
-      <div className="vp-haus"><Weg p={p} /></div>
       <Eilt p={p} heute={heuteIso()} hand={handAn()} springen={springen} />
       <Traeger p={p} name={name} />
+      <div className="vp-haus"><Weg p={p} /></div>
       {p.warnungen.map((w) => <p key={w} className="vp-warn" role="note">{w}</p>)}
       <div className="vp-rueck"><h5>{zu ? "Zurück im Dienst: das ist der Stand" : p.phase === "geplant" ? "Das wird übergeben" : "Stand für die Rückkehr"}</h5><p>{rueckText(p)}</p>
         {p.lohn ? null : <>

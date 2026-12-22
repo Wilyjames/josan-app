@@ -21,7 +21,7 @@ export default function Schranken({ schranken }) {
   if (!schranken.length) return <p className="vp-leise">Für dieses Haus kennt die App keinen Schritt, den Josan übernehmen könnte. Hier macht alles ein Mensch.</p>;
   const g = schranken.find((x) => x.id === wahl) || schranken[0];
   return (
-    <div className="vp-dossier">
+    <div className="vp-doss">
       <div className="vp-tueren" role="group" aria-label="Schritte in diesem Haus">
         {schranken.map((o) => <button type="button" key={o.id} aria-pressed={o.id === g.id} data-vp-geste={o.id} onClick={() => setWahl(o.id)}><b>{o.name}</b><span>{o.allein ? "darf Josan allein" : o.halt === 5 ? "wartet auf dich" : o.halt === 1 ? "eigene Regel" : "nur Vorschlag"}</span></button>)}
       </div>

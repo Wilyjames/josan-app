@@ -25,19 +25,19 @@ function Zimmer7({ nr, stand, letzte }) {
 }
 
 /** `laden()` → les lignes du journal ou null ; lu à l'ouverture de l'étage. `schichten()` → l'état commun. */
-export default function Wirkung({ laden, schichten, heute, hand = false, start = undefined }) {
+export default function Wirkung({ laden, schichten, zelleIn = null, heute, hand = false, nachher = null, start = undefined }) {
   const [roh, setRoh] = useState(start), [wahl, setWahl] = useState(null), [raum, setRaum] = useState(null), [runde, setRunde] = useState(0), ort = useRef(null);
   useEffect(() => { if (!laden) return undefined; let da = true; Promise.resolve().then(laden).then((r) => { if (da) setRoh(r || null); }, () => { if (da) setRoh(null); }); return () => { da = false; }; }, [laden, runde]);
   if (roh === undefined) return <p className="vp-leise">Entscheidungen werden gelesen …</p>;
-  const r = faelleAus(roh, { schichten: schichten ? schichten() : null, heute });
+  const r = faelleAus(roh, { schichten: schichten ? schichten() : null, heute, zelleIn });
   if (!r) return <p className="vp-leise">Entscheidungen: {NG}. Dein Profil darf sie nicht sehen, oder der Verlauf antwortet gerade nicht.</p>;
   const ohne = r.ohneSchicht ? <p className="vp-leise">{r.ohneSchicht === 1 ? "1 Entscheidung gehört" : `${r.ohneSchicht} Entscheidungen gehören`} zu keiner einzelnen Schicht. Der Weg bis zum Euro lässt sich dort nicht verfolgen.</p> : null;
   if (!r.faelle.length) return <><p className="vp-leise">Noch keine Entscheidung zu einer Schicht. Sobald du etwas übernimmst, siehst du hier, was daraus wird.</p>{ohne}</>;
   const c = r.faelle.find((x) => x.id === wahl) || r.faelle[0], auto = c.raeume.findIndex((x) => x.stand !== "fertig"), i = raum == null ? Math.max(0, auto) : raum, x = c.raeume[i];
-  return <div className="vp-dossier">
+  return <div className="vp-doss">
     <div className="vp-tueren" role="group" aria-label="Entschiedene Schichten">{r.faelle.map((o) => <button type="button" key={o.id} aria-pressed={o.id === c.id} data-eng={o.eng ? "" : undefined} data-vp-fall={o.id} onClick={() => { setWahl(o.id); setRaum(null); }}>
       <b>{o.titel}</b><span>{[o.zeit, o.stunden].filter(Boolean).join(" · ") || "nicht gelesen"}</span><span className="vp-punkte" aria-hidden="true">{o.raeume.map((y) => <i key={y.titel} style={{ background: FARBE[y.stand] }} />)}</span></button>)}</div>
-    <p className="vp-zeit"><b>{c.fertig} von 7</b> belegt.{c.mal > 1 ? ` ${c.mal}-mal entschieden, hier zählt die letzte.` : ""} Eine gelungene Aktion belegt nur ihren eigenen Raum.</p>
+    <p className="vp-zeit"><b>{c.fertig} von 7</b> belegt.{c.mal > 1 ? ` ${c.mal}-mal daran gearbeitet.` : ""} Eine gelungene Aktion belegt nur ihren eigenen Raum.</p>
     <div className="vp-paar">
       <ol className="vp-flur" aria-label="Von der Vorhersage bis zum Euro">{c.raeume.map((y, n) => <li key={y.titel} data-stand={y.stand === "fertig" ? "erledigt" : y.stand === "fehlt" ? "hakt" : y.stand}>
         <button type="button" aria-pressed={n === i} data-vp-sieben={n + 1} data-stand7={y.stand} onClick={() => { setRaum(n); if (window.innerWidth < 800) requestAnimationFrame(() => { if (ort.current) ort.current.scrollIntoView({ block: "center" }); }); }}><Zimmer7 nr={n + 1} stand={y.stand} letzte={n === 6} /><b>{y.titel}</b><span>{WORT[y.stand]}</span></button></li>)}</ol>
@@ -46,7 +46,7 @@ export default function Wirkung({ laden, schichten, heute, hand = false, start =
         {c.rest ? <div className="vp-wieder" data-vp-rest=""><h5>Nur zum Teil gemacht</h5>
           <p><b>Fertig, bleibt so:</b> {c.rest.fertig.join(", ") || "nichts"}.</p>{c.rest.fehler.length ? <p data-eng=""><b>Hier hielt es an:</b> {c.rest.fehler.join(", ")}.</p> : null}{c.rest.still.length ? <p><b>Steht still:</b> {c.rest.still.join(", ")}.</p> : null}
           <p className="vp-leise">Mach nur den Rest. Vor jedem Schritt wird neu gelesen. Was schon fertig ist, wird nicht noch einmal gemacht.</p></div> : null}
-        {hand && c.objekt && (c.rest || !c.objekt.besetzt) ? <Suspense fallback={null}><Gesten objekt={c.objekt} onFertig={() => setTimeout(() => setRunde((n) => n + 1), 1200)} /></Suspense> : null}
+        {hand && c.objekt && (c.rest || !c.objekt.besetzt) ? <Suspense fallback={null}><Gesten objekt={c.objekt} onFertig={() => setTimeout(async () => { if (nachher) await nachher(); setRunde((n) => n + 1); }, 1200)} /></Suspense> : null}
       </aside>
     </div>{ohne}
   </div>;
