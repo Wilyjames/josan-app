@@ -64,7 +64,7 @@ describe("une seule fenêtre pour tous les écrans", () => {
   });
   it("Zwilling-Steuerung : le reste ouvert de la semaine d'avant est dit à part, jamais dans « Beauftragt » ; le lundi et clé AUS : rien", async () => {
     const j = "2026-12-11T15:00:00.000Z", M = await lade(MIT, j), d = daten(), v = M.vorwocheOffen(flach(d), "2026-12-11");
-    expect(v).toMatchObject({ montag: "2026-11-30", kw: "KW 49", tage: "30.11.–06.12." }); expect(v.stunden).toBeGreaterThanOrEqual(0); expect(v.label).toBeTruthy();
+    expect(v).toMatchObject({ montag: "2026-11-30", kw: "KW 49", tage: "30.11.–06.12." }); expect(v.stunden).toBeGreaterThanOrEqual(0); expect(v.label).toBeTruthy(); expect(M.vorwocheText(flach(d), "2026-12-11")).toMatch(/^Vorwoche \(KW 49, 30\.11\.–06\.12\.\), nicht mitgezählt: /);
     expect(M.vorwocheOffen({ ...flach(d), weeks: d.weeks.slice(1) }, "2026-12-11").stunden).toBe(null);
     expect(M.vorwocheOffen(flach(d), "2026-12-07")).toBe(null);
     const A = await lade(PROD, j); expect(A.vorwocheOffen(flach(d), "2026-12-11")).toBe(null);

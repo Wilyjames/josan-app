@@ -428,6 +428,11 @@ export function vorwocheOffen(daten, heute) {
   const g = k.glieder.filter((x) => x.nr >= 4 && x.nr <= 6 && x.status !== "nicht_gelesen" && x.status !== "ohne_quelle").pop();
   return { ...kopf, stunden: g ? g.offen : null, label: g ? g.label : null };
 }
+/** La même phrase sur chaque écran de la Zwilling-Steuerung ; null = rien à dire. */
+export function vorwocheText(daten, heute) {
+  const v = vorwocheOffen(daten, heute);
+  return v ? `Vorwoche (${v.kw}, ${v.tage}), nicht mitgezählt: ${v.stunden == null ? "nicht gelesen" : v.stunden > 0 ? `${v.stunden.toLocaleString("de-DE")} Std. noch offen bei „${v.label}“` : "nichts mehr offen"}.` : null;
+}
 
 export function ketteBerechnen(daten, faelle, heute) {
   if (!daten || !Array.isArray(daten.weeks)) return null;
