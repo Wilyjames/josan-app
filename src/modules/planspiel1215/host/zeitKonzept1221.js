@@ -11,7 +11,7 @@
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
-import { quelleBewerten, fehlerMasse, naechsteWoche } from "../../v2/zeit/zeitachse.js";
+import { quelleBewerten, fehlerMasse, naechsteWoche } from "../../v2/zeit/zeitachse.js"; import { lesungenMitAlter, alterTakt } from "./plan1222/alter/alter.js";   // R23 1222 (fix:planspiel_quellen_alter_1222, AUS : la même liste)
 import { anzeigeDatum } from "../../v2/zeit/anzeigeDatum.js";
 import { ketteAus } from "./quellenLeser.js";
 import { engagementQuellen } from "./engagement1221.js";
@@ -33,14 +33,14 @@ export function lesungenAus(q, heute) {
   const weeks = L ? arr(L.weeks) : null;
   let g = null; try { const e = L ? engagementQuellen(L, heute) : null; g = e ? e.gelesen : null; } catch { g = null; }
   const zeilen = L && L.historie ? arr(L.historie.zeilen) : null;
-  return [
+  return lesungenMitAlter([
     { name: "wochenplan", titel: "Wochenplan", gelesen: !!weeks, vollstaendig: true, zeilen: weeks ? weeks.length : 0, kritisch: true, umfang: weeks ? `${weeks.length} Wochen (12 zurück, 4 voraus)` : null },
     { name: "durchfuehrung", titel: "Durchführung", gelesen: !!(g && g.durch), kritisch: true },
     { name: "ln", titel: "Leistungsnachweise", gelesen: !!(g && g.ln), kritisch: false },
     { name: "freigabe", titel: "Freigabe (nur Status)", gelesen: !!(g && g.ist), kritisch: false },
     { name: "bilanz", titel: "Bilanz", gelesen: !!(g && g.lv), kritisch: false },
     { name: "verlauf", titel: "Verlauf der Kette", gelesen: !!zeilen, vollstaendig: true, zeilen: zeilen ? zeilen.length : 0, kritisch: false },
-  ];
+  ], q);
 }
 
 /** L'historique en heures : { montag: { glied: Std.|null } } ; absent → null. */
@@ -84,12 +84,12 @@ export function zeitKonzeptAnlegen(app, { an = zeitKonzeptAn } = {}) {
       return zv;
     } });
   }
-  let zuvor = null, zuvorE = null, zuvorZ = null, wert = null;
+  let zuvor = null, zuvorE = null, zuvorZ = null, wert = null, takt = 0;
   Object.defineProperty(app, "zeitKonzept", { enumerable: false, configurable: true, get() {
     const q = app._q || null; let e = null; try { e = app.engagement; } catch { e = null; }
     const z = app.zeit || null;
-    if (q !== zuvor || e !== zuvorE || z !== zuvorZ || wert === null) {
-      zuvor = q; zuvorE = e; zuvorZ = z;
+    if (q !== zuvor || e !== zuvorE || z !== zuvorZ || wert === null || takt !== alterTakt()) {
+      takt = alterTakt(); zuvor = q; zuvorE = e; zuvorZ = z;
       try {
         const heute = app._heute || "";
         const bezugMontag = z && z.montag ? z.montag : /^\d{4}-\d{2}-\d{2}$/.test(heute) ? montagDes(heute) : null;

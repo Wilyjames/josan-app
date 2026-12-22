@@ -6,7 +6,7 @@
 //  au serveur (SchutzRegler.jsx, KettenRegler.jsx). Les lecteurs purs (Planspiel lesen/**, netzSteuerung.js) ne
 //  l'importent pas : ils n'atteignent plus supabase (garde H4 ④).
 // ============================================================
-import { laufTaktKarte } from "./laufTakt1221.js";
+import { laufTaktKarte } from "./laufTakt1221.js"; import { bueroTorSetzen } from "./bueroTor1222.js";
 import { vernetzungRpcSetzen, vernetzungKarteHoererSetzen } from "./leser.js"; import { pontKarteGekommen } from "./pontHoerer.js"; import { readFromKarte } from "../schalterKarte.js"; import { verlaufAkteur } from "../akteurKarte.js";   // H4 ④ (18.12) : le pont (LOT 56) est posé ici, pas dans leser.js
 
 vernetzungKarteHoererSetzen((k) => { pontKarteGekommen(k); laufTaktKarte(k); }); vernetzungRpcSetzen(leserAufruf);   // C2-PS-EING paquet 4 : + le passage des Auslöser (clé planspiel:ablaeufe_takt_1221 ; AUS : rien)
@@ -76,3 +76,4 @@ export async function leserAufruf(n, a) {
   if (error) { if (an && error.code === "42501") ABGELEHNT.add(n); throw error; }
   return data;
 }
+bueroTorSetzen(() => bueroKonto(verlaufAkteur()));   // fix:auftrag_nur_buero_1222 : la même règle pour les ordres du Zwilling
