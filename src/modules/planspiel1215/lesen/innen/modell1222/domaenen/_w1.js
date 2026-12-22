@@ -10,7 +10,7 @@
 //   · lnStaende      [{ montag, bi, d, st, von, bis, motiv, am }]   une ligne par pièce du registre des Leistungsnachweise
 //   · lnDigital      [{ montag, bi, d, st }]             st : abgeleitet (zur Unterschrift) | unterschrieben
 //   · durchfuehrung  [{ montag, bi, d, pi, st }]         st : durchgefuehrt | nicht_durchgefuehrt (jamais le motif)
-//   · darfSchreiben  [bereich, …]                        les domaines que le profil peut écrire (roles.js)
+//   · darf           { bereich: bool }                   les domaines que le profil peut écrire (roles.js) ; aussi darfSchreiben [bereich, …]
 //  Une Schicht = un jour d'un Kasten du Wochenplan. La personne = la règle de l'app (lib/schichtKern.js#effektiveZelle).
 //  Les règles reprises telles quelles : couverture d'un LN par sa période (ln/logic.js#deckenderLn), responsable du LN
 //  (sakrasDesTeams : les Sakras et BÜP, sinon toute l'équipe), Sollbesetzung (lib/sollBesetzung.js#sollAbgleich).
@@ -36,6 +36,9 @@ export const istGelesen = (q, n) => {
   if (n === "tbStand") return istObj(v) && Array.isArray(v.personen);
   return Array.isArray(v);
 };
+
+/** Le droit d'écrire : `darf` { bereich: bool } (la forme de l'hôte) ou `darfSchreiben` [bereich] ; rien de passé → pas de limite ici (l'écran ouvert la pose). */
+const schreibt = (q, b) => (istObj(q.darf) ? q.darf[b] === true : !Array.isArray(q.darfSchreiben) || q.darfSchreiben.includes(b));
 
 /** « 14.12.2026 » ; "" si illisible. */
 export const datum = (iso) => { const s = isoTag(iso); return s ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : ""; };
@@ -85,7 +88,7 @@ export function kontext({ gelesen, heute = null, kw = null, rechte = null, profi
   const sichten = Array.isArray(rechte) ? rechte : [];
   return {
     q, heute: tag, g, kwText: g ? `KW ${Number(g.kw.slice(-2))}` : "Woche", profil, sichten,
-    darf: (view, bereich = null) => sichten.includes(view) && (!bereich || !Array.isArray(q.darfSchreiben) || q.darfSchreiben.includes(bereich)),
+    darf: (view, bereich = null) => sichten.includes(view) && (!bereich || schreibt(q, bereich)),
     anzeige, sieht: txt(profil) ? nurSelbst(profil, selbst) : () => true,   // sans profil : les droits d'écran (`rechte`) décident, et aucun nom ne sort
     bauId: baustellenIndex(q.baustellen) || (() => null), idVonName: idVonNameEindeutig(q.mitarbeiter),
     sperren: Array.isArray(q.sperren) ? new Set(q.sperren.filter(istObj).map((s) => `${txt(s.maId)}|${isoTag(s.datum)}`)) : null,
