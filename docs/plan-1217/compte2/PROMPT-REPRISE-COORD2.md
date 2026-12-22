@@ -1,6 +1,6 @@
 # PROMPT DE REPRISE — compte 2 (COORD2 et toutes ses fenêtres)
 
-Assemblé le 22.12.2026 03:18Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
+Assemblé le 22.12.2026 03:38Z. Bus : branche reprise/plan-1217 du dépôt Wilyjames/josan-app.
 
 **À coller tel quel dans une nouvelle session pour reprendre.** Tu es le nouveau COORD2. Lis ce document en entier, puis :
 1. clone le dépôt et prends le bus (reprise/plan-1217) ;
@@ -15,7 +15,7 @@ Assemblé le 22.12.2026 03:18Z. Bus : branche reprise/plan-1217 du dépôt Wilyj
 <!-- source : docs/plan-1217/compte2/etat/00-COORD2.md -->
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 03:20Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 03:40Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -108,9 +108,23 @@ SQL de données posée à la main : `supabase/nur-produktion/20261221_draehte_ja
 
 Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posés), PS-KONZEPT-ENTSCHEIDUNG (P1-P2 posés), FLUX-SINN, NEU-UNTEN, SQL-EING, EINGESTELLT-2, GARDES-RETRAIT-2 et -3, et les fenêtres de l'après-midi.
 
-## 6b. CE QUE JE FAIS EN CE MOMENT (03:20Z)
-Pose **h87** = base h86 a638160e5b + NICHT-GELESEN P2 bc9f9a37ce (clé fix:v2_tafel_bestaetigung_lage_1221) + ROUGES p11 b35ede5170 + KONZEPT c2/rouges-h81-1222 3776b81df3 (remplace aa5a2d59f4 déjà en h85 ; pilot-kopie-wort json pris ours = référence h85, à régénérer si rouge). Worktree `$S/wt-h87`. Fusions faites ; _montagesFremd.js re-git rm (démonté par GARDES-4 p3) ; générés régénérés ; liens.mjs + --plan et tests Planspiel en cours (tâche de fond). Ensuite : liste `$S/h87T.txt`, `banc87.sh`, push reprise/c2-hotfix-h87-1221, lot_fini, build factice, poses, allumer fix:v2_tafel_bestaetigung_lage_1221, n°188.
-Ordres donnés 03:18Z : GARDES-4 → reste de REMISE-GARDES-4 (PAIE_NAME, instantanés, points 2 et 5, pglite-ausschluss). VITESSE → ③ CSS-en-JS (P4), puis ② App.jsx, puis ① (son ordre, mesures à l'appui : à froid sur 9 Mbit < 3 s pas atteignable par ces seuls leviers ; avec cache oui). ENTSCHEIDUNG-2 et NICHT-GELESEN : 2e rappel pour leur fichier d'état.
+## 6b. CE QUE JE FAIS EN CE MOMENT (03:40Z)
+- Pose **h87** = base h86 a638160e5b + NICHT-GELESEN P2 bc9f9a37ce (clé fix:v2_tafel_bestaetigung_lage_1221) + ROUGES p12 9f6e52a758 (contient p11) + KONZEPT c2/rouges-h81-1222 3776b81df3 (fusionnée avant de lire qu'elle est remplacée par rouges-h85-1222 ; conflits LIENS et pilot-kopie-wort pris côté prod, LIENS relancés ; Planspiel + pilot-kopie-wort 2364/2364). Worktrees `$S/wt-h87` (tête 88d03b4bd25) et `$S/wt-p87`. Bancs `$S/banc87.sh` relancés après redémarrage du conteneur (03:31Z), liste `$S/h87T.txt` (1129). Ensuite : push reprise/c2-hotfix-h87-1221, lot_fini, build factice, poses, allumer fix:v2_tafel_bestaetigung_lage_1221, n°188.
+- 03:36Z clés allumées staging+prod (smoke 4/4, chk 0) : concept:v2_erstes_bild_1219 (§19 premier écran, prérequis echte_daten + qcm_p1_schirm AN), autopilot:ln_1214 (niveau 4 LN).
+- Clés « aus » restantes en prod (14), laissées pour raison écrite, à présenter au Chef : netz:testmodus_1201 (supprime des données, Chef seul), verlauf:kv / tagesbericht:datenschutz (aufbewahrung), autopilot:geld_1214 (incident Lexoffice 14.12), planung:arbzg_streng et josan.arbzg_tor (règle ArbZG dure sur le plan), ln_ma_digital (bloque les vieilles PWA), ui:responsive_gesamt (clé interdite, remplacée), hotfix:entlasten_1215 (Empfehlung aus), plan:treffpunkt_nur_uk_kraft (retire un droit), planung:woche_archivieren, netz:qe_saisie_1202, notifications:kv.
+
+## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
+1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
+2. T7 « Baustelle fällt weg » → C2-KONZEPT (session_013TyqLE93iATeduKDoPb35D).
+3. T5 brouillons Einstellen → Wenn? → **C2-PS-KONZEPT-T5** (session_013TyqLFqSMU5tqpZSYxjHB2, créée 03:32Z, consigne renvoyée 03:38Z), clé planspiel:konzept_versuche_wenn_1222.
+4. 10 gestes + 3 Abläufe D1 (d1-zusammenfuehren.mjs) → C2-ROUGES-SUITE p13.
+5. Migration schutz-regler en retard → C2-ROUGES-SUITE p13 (je la pose staging puis prod).
+6. « nicht gelesen » restants → C2-NICHT-GELESEN (P3 Vertretungsplan, textes figés, lecteurs, migrations n3_prognose_ist / I166c).
+7. CSS Kraftstoff/Unterkunft + onglets Material/Unterkunft/Kraftstoff → **C2-CSS-RESSOURCEN** (session_013TyqLJCn433xmxD83Lgf1s, créée 03:32Z, consigne renvoyée 03:38Z).
+8. Vitesse < 3 s → C2-VITESSE (P4 = ③ CSS-en-JS en cours, puis ②, puis ①).
+9. Tous les rouges → C2-ROUGES-SUITE (h80 UTC : 76 tests / 40 fichiers sur 95 138 ; Berlin en cours) + GARDES-4 (bancs PAIE_NAME…).
+10. Clés Empfehlung an non allumées → COORD2 : fait 03:36Z (2 clés), le reste = 14 « aus » motivés (§6b).
+Prompt de reprise : 6 tâches programmées (:05 :15 :25 :35 :45 :55) = toutes les 10 min ; fenêtres : état poussé toutes les 10 min avec rubriques identité/statut/passé/en ce moment/prochaines étapes/reste/comment reprendre (ordre envoyé 03:34Z).
 
 ## 7. Ce qui RESTE (dans l'ordre)
 1. Poser chaque PRÊT dès qu'il arrive (h85…). Vérifie `compte2/PRETS.md` et `PRETS.md`.
@@ -134,7 +148,7 @@ Ordres donnés 03:18Z : GARDES-4 → reste de REMISE-GARDES-4 (PAIE_NAME, instan
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-GARDES-RETRAIT-4.md -->
-# État C2-GARDES-RETRAIT-4 — 22.12.2026 01:57Z
+# État C2-GARDES-RETRAIT-4 — 22.12.2026 03:20Z
 
 ## Mission reçue
 Remise compte2/REMISE-GARDES-2.md, suite : points 1, 3, 4, 7 ; point 8 suite (niveau4, selbst, pupitre Planspiel) ;
@@ -157,8 +171,9 @@ _kasten-ohne-paie/garde-statique. Base : h80 reprise/c2-hotfix-h80-1221 04265897
 Les 8 se fusionnent sans conflit deux à deux et sur la prod h84 (9be3292e52). Aucune migration, aucune clé neuve.
 Voisins : arbre union h80+p1…p6 contre h80, 13 387 tests UTC et Berlin : 0 échec nouveau.
 
-## EN COURS
-Rien (pas de commande lancée, worktrees du scratchpad retirés).
+## EN COURS (vague 2, base h86 a638160e5b — p1…p8 en prod, n°187)
+Ordre COORD2 03:18Z : (1) ~300 bancs à filtre PAIE_NAME, (2) instantanés de paie fichenIndex/schalterManifest, (3) points 2 et 5, (4) pglite-ausschluss.
+Commencé : (1) relevé des motifs.
 
 ## RESTE (dans l'ordre)
 Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; instantanés de paie de fichenIndex/schalterManifest
@@ -176,7 +191,7 @@ Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; instantanés 
 ---
 
 <!-- source : docs/plan-1217/compte2/etat/C2-KONZEPT.md -->
-# ÉTAT — C2-PLANSPIEL-KONZEPT-ABDECKUNG (C2-KONZEPT) · 22.12.2026 02:54 UTC
+# ÉTAT — C2-PLANSPIEL-KONZEPT-ABDECKUNG (C2-KONZEPT) · 22.12.2026 03:26 UTC
 
 ## Mission reçue
 1. Carte de couverture du concept par le Planspiel (FAITE : compte2/PLANSPIEL-KONZEPT-ABDECKUNG-1221.md).
@@ -187,10 +202,11 @@ Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; instantanés 
 - P1 wenn_simulation : c2/planspiel-wenn-simulation-1221 @ dfc86192c1, clé planspiel:wenn_simulation_1221 — EN PROD (h75+).
 - P2 Machbarkeit : c2/planspiel-machbarkeit-1221-h79 @ 60ef9d4807, clé planspiel:machbarkeit_1221 — EN PROD h81, clé AN.
 - Rouges h79 : c2/rouges-h79-tous-1222 @ aa5a2d59f4 — EN PROD h85 (59a908adc3), n301 pris en --ours par COORD2.
-- Rouges h81 : c2/rouges-h81-1222 @ 3776b81df3 (PRÊT, CONTROLE-OK) — à REBASER sur h85 : ne garder que ce qui manque (en cours).
+- Rouges h81 : c2/rouges-h81-1222 @ 3776b81df3 — REMPLACÉE par c2/rouges-h85-1222 (le reste est déjà en h85).
 
 ## EN COURS
-- Rebase de c2/rouges-h81-1222 sur h85 59a908adc3 (worktree scratchpad/rgh). Probablement seul reste : LIENS LAUF 4 regénérés sur la base courante.
+- c2/rouges-h85-1222 @ 640981b161 (base h85 59a908adc3, worktree scratchpad/rgh) : SEUL manque après la pose de aa5a2d59f4 = registre LIENS LAUF 4 regénéré (liens ⑦ rouge sur h85 propre, 111/111 sur la branche en UTC). Comparaison des 61 bancs lecteurs de LIENS (prod h85 vs branche, UTC+Berlin) en cours : scratchpad/lv.sh → lv.log. Puis lot_fini, PRÊT, message COORD2.
+- Capture Chromium P1/P2 : script prêt (src/modules/planspiel1215/__tests__/flux2-1221/p1p2-cap.mjs dans rgh, non commité), à lancer après les bancs (build dist adresses factices requis).
 
 ## RESTE (ordre de COORD2)
 1. Capture Chromium de la ville avec P1/P2 AN (non prouvé aujourd'hui).
@@ -209,6 +225,34 @@ Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; instantanés 
 
 ## Comment reprendre
 Lire compte2/REMISE-KONZEPT-ABDECKUNG.md puis ce fichier ; base = dernière prod (PROD-SHA du bus).
+
+
+---
+
+<!-- source : docs/plan-1217/compte2/etat/C2-PS-KONZEPT-ENTSCHEIDUNG-2.md -->
+# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 03:55Z
+
+## Mission reçue
+Remise compte2/REMISE-PS-KONZEPT-ENTSCHEIDUNG.md : P3 = ch. 15 (apprentissage), puis P4 = ch. 13 (temps et qualité), paquets
+séparés, clé AUS + fiche (Empfehlung: an) chacun. Ordre du Chef en cours de route : « Tous les rouges doivent être corrigés ».
+Base donnée h80 ; la prod a bougé (h82 puis h85) : les deux branches sont reposées sur h82 et la prod h85 y est FUSIONNÉE (pas de rebase).
+
+## FAIT (poussé, pas encore de ligne PRÊT : bancs finaux en cours)
+| branche | tête | contenu |
+|---|---|---|
+| c2/ps-konzept-lernen-p3-h82-1221 | c61b11bcab | P3, clé planspiel:konzept_lernen_1221 : 6 niveaux de preuve, semaines alignées par Bahnhof (Gedächtnis V2 wochen.js), fiche de leçon 15.2, « Warum? » 15.3 sur Einsatzzusage et Bahnhof, boutons vers Gedächtnis / Stimme. + rouges : referenzen20, nachweis-1219, team-unterkunft-1219, pilot-1218, selbst-lesen-ecran-1219, sperre-1218 et registre-1217 (délai 60 s). + fusion h85. |
+| c2/ps-konzept-zeit-p4-1221 | 6586330d53 (local, poussé à 99c4c55d07) | P4, clé planspiel:konzept_zeit_1221, EMPILÉ sur P3 : date de référence + 6 horizons, Einsatzzusagen qui suivent le Zeitregler, 4 dates, fiabilité des sources (quelleBewerten), prévision contre 3 Ist + référence Vorwoche (fehlerMasse), semaine suivante. |
+Bancs unitaires UTC + Berlin verts. App montée (sur h82) : P3 et P4 verts en AN (5 sessions), AUS = prod OUI (0 écart / 1 280).
+Branches h80 abandonnées : c2/ps-konzept-lernen-p3-1221 (non poussée).
+
+## EN COURS
+Suites voisines planspiel1215 + v2 sur la tête P3 (UTC fait : 11 165 verts ; Berlin en cours). Rouges restants à corriger :
+wochenplan-v2-unten-1220-browser (« hinweise » encore « nicht berechnet » à la lecture) et heute-zuerst-host-1219-chromium
+(le harnais rolldown ne charge pas pdf.worker.min.mjs?worker&url).
+
+## RESTE (dans l'ordre)
+1. Corriger ces 2 rouges ; push P3 ; banc app montée contre la prod h86 ; lot_fini → CONTROLE-OK ; ligne PRÊT ; message COORD2.
+2. Fusionner P3 dans P4 ; même rendu pour P4.
 
 
 ---

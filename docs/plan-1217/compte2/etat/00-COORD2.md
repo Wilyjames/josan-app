@@ -1,6 +1,6 @@
 # COORD2 — état, passé et méthode (mis à jour toutes les 30 min)
 
-Mis à jour : 22.12.2026 03:20Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
+Mis à jour : 22.12.2026 03:40Z par COORD2 (session session_013TyqLHrk3FbtwnUwvU93ET, compte 2).
 
 ## 0. Qui tu es si tu reprends
 Tu remplaces **COORD2** : le coordinateur du compte 2 sur le dépôt `Wilyjames/josan-app`. COORD2 est **le seul qui déploie** (staging et prod). Il ne code presque pas lui-même : il lance des fenêtres filles (create_session), les relance, fusionne leurs lots « PRÊT », contrôle, teste, pose en staging puis en prod, allume les clés, inscrit, et rend compte au Chef.
@@ -93,9 +93,23 @@ SQL de données posée à la main : `supabase/nur-produktion/20261221_draehte_ja
 
 Archivées ce soir : ROUGES-URGENT (p1-p4 posés), PS-KONZEPT-KRISE (P1-P4 posés), PS-KONZEPT-ENTSCHEIDUNG (P1-P2 posés), FLUX-SINN, NEU-UNTEN, SQL-EING, EINGESTELLT-2, GARDES-RETRAIT-2 et -3, et les fenêtres de l'après-midi.
 
-## 6b. CE QUE JE FAIS EN CE MOMENT (03:20Z)
-Pose **h87** = base h86 a638160e5b + NICHT-GELESEN P2 bc9f9a37ce (clé fix:v2_tafel_bestaetigung_lage_1221) + ROUGES p11 b35ede5170 + KONZEPT c2/rouges-h81-1222 3776b81df3 (remplace aa5a2d59f4 déjà en h85 ; pilot-kopie-wort json pris ours = référence h85, à régénérer si rouge). Worktree `$S/wt-h87`. Fusions faites ; _montagesFremd.js re-git rm (démonté par GARDES-4 p3) ; générés régénérés ; liens.mjs + --plan et tests Planspiel en cours (tâche de fond). Ensuite : liste `$S/h87T.txt`, `banc87.sh`, push reprise/c2-hotfix-h87-1221, lot_fini, build factice, poses, allumer fix:v2_tafel_bestaetigung_lage_1221, n°188.
-Ordres donnés 03:18Z : GARDES-4 → reste de REMISE-GARDES-4 (PAIE_NAME, instantanés, points 2 et 5, pglite-ausschluss). VITESSE → ③ CSS-en-JS (P4), puis ② App.jsx, puis ① (son ordre, mesures à l'appui : à froid sur 9 Mbit < 3 s pas atteignable par ces seuls leviers ; avec cache oui). ENTSCHEIDUNG-2 et NICHT-GELESEN : 2e rappel pour leur fichier d'état.
+## 6b. CE QUE JE FAIS EN CE MOMENT (03:40Z)
+- Pose **h87** = base h86 a638160e5b + NICHT-GELESEN P2 bc9f9a37ce (clé fix:v2_tafel_bestaetigung_lage_1221) + ROUGES p12 9f6e52a758 (contient p11) + KONZEPT c2/rouges-h81-1222 3776b81df3 (fusionnée avant de lire qu'elle est remplacée par rouges-h85-1222 ; conflits LIENS et pilot-kopie-wort pris côté prod, LIENS relancés ; Planspiel + pilot-kopie-wort 2364/2364). Worktrees `$S/wt-h87` (tête 88d03b4bd25) et `$S/wt-p87`. Bancs `$S/banc87.sh` relancés après redémarrage du conteneur (03:31Z), liste `$S/h87T.txt` (1129). Ensuite : push reprise/c2-hotfix-h87-1221, lot_fini, build factice, poses, allumer fix:v2_tafel_bestaetigung_lage_1221, n°188.
+- 03:36Z clés allumées staging+prod (smoke 4/4, chk 0) : concept:v2_erstes_bild_1219 (§19 premier écran, prérequis echte_daten + qcm_p1_schirm AN), autopilot:ln_1214 (niveau 4 LN).
+- Clés « aus » restantes en prod (14), laissées pour raison écrite, à présenter au Chef : netz:testmodus_1201 (supprime des données, Chef seul), verlauf:kv / tagesbericht:datenschutz (aufbewahrung), autopilot:geld_1214 (incident Lexoffice 14.12), planung:arbzg_streng et josan.arbzg_tor (règle ArbZG dure sur le plan), ln_ma_digital (bloque les vieilles PWA), ui:responsive_gesamt (clé interdite, remplacée), hotfix:entlasten_1215 (Empfehlung aus), plan:treffpunkt_nur_uk_kraft (retire un droit), planung:woche_archivieren, netz:qe_saisie_1202, notifications:kv.
+
+## 6c. LES 10 POINTS « CONCEPT COMPLET » (ordre du Chef 03:30Z : tout lancer) — qui fait quoi
+1. Planspiel ch. 15 + 13 → C2-PS-KONZEPT-ENTSCHEIDUNG-2 (P3 planspiel:konzept_lernen_1221, P4 planspiel:konzept_zeit_1221 codés ; 2 rouges à corriger).
+2. T7 « Baustelle fällt weg » → C2-KONZEPT (session_013TyqLE93iATeduKDoPb35D).
+3. T5 brouillons Einstellen → Wenn? → **C2-PS-KONZEPT-T5** (session_013TyqLFqSMU5tqpZSYxjHB2, créée 03:32Z, consigne renvoyée 03:38Z), clé planspiel:konzept_versuche_wenn_1222.
+4. 10 gestes + 3 Abläufe D1 (d1-zusammenfuehren.mjs) → C2-ROUGES-SUITE p13.
+5. Migration schutz-regler en retard → C2-ROUGES-SUITE p13 (je la pose staging puis prod).
+6. « nicht gelesen » restants → C2-NICHT-GELESEN (P3 Vertretungsplan, textes figés, lecteurs, migrations n3_prognose_ist / I166c).
+7. CSS Kraftstoff/Unterkunft + onglets Material/Unterkunft/Kraftstoff → **C2-CSS-RESSOURCEN** (session_013TyqLJCn433xmxD83Lgf1s, créée 03:32Z, consigne renvoyée 03:38Z).
+8. Vitesse < 3 s → C2-VITESSE (P4 = ③ CSS-en-JS en cours, puis ②, puis ①).
+9. Tous les rouges → C2-ROUGES-SUITE (h80 UTC : 76 tests / 40 fichiers sur 95 138 ; Berlin en cours) + GARDES-4 (bancs PAIE_NAME…).
+10. Clés Empfehlung an non allumées → COORD2 : fait 03:36Z (2 clés), le reste = 14 « aus » motivés (§6b).
+Prompt de reprise : 6 tâches programmées (:05 :15 :25 :35 :45 :55) = toutes les 10 min ; fenêtres : état poussé toutes les 10 min avec rubriques identité/statut/passé/en ce moment/prochaines étapes/reste/comment reprendre (ordre envoyé 03:34Z).
 
 ## 7. Ce qui RESTE (dans l'ordre)
 1. Poser chaque PRÊT dès qu'il arrive (h85…). Vérifie `compte2/PRETS.md` et `PRETS.md`.
