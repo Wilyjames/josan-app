@@ -1,6 +1,8 @@
 // C2-PS-INNEN-W3 — les lectures des intérieurs 1222 : lecteurs INJECTÉS (la vraie base n'est jamais touchée), données inventées, puis le modèle.
 import { describe, it, expect, vi } from "vitest";
 import { innenW3Quellen1222, W3_QUELLEN, W3_ANSICHTEN, W3_LESER, INNEN_MODELL_1222_SCHALTER } from "../innenW3Lesen1222.js";
+import { innenLesen } from "../innen.js";
+import { innenW3Modell1222, W3_MODELLE } from "../innenW3Modell1222.js";
 import { ansichtenVon, SCHREIB_BEREICHE } from "../../../../lib/roles.js";
 import { W3_BEREICHE } from "../innenW3Lesen1222.js";
 import { vertrag, von, bed, gesten } from "../../lesen/innen/modell1222/domaenen/__tests__/_w3Pruefen.js";
@@ -47,6 +49,25 @@ const leser = (mehr = {}) => ({
 });
 const lies = (d, profil = "chefin", L = leser()) => innenW3Quellen1222(d, quellen, { rechte: ansichtenVon(profil), profil, heute: "2026-12-22", kw: "2026-W52", an: AN, leser: L, jetzt: Date.parse("2026-12-22T10:00:00Z") })
   .then((gelesen) => ({ gelesen, heute: "2026-12-22", kw: "2026-W52", rechte: ansichtenVon(profil), profil }));
+
+describe("l'accroche dans l'hôte (innenLesen)", () => {
+  const innen = (ref, anFn) => innenLesen(ref, { profil: "chefin", heute: "2026-12-22", kw: "2026-W52", quellen, an: anFn, jeLaden: async (d, q) => q });
+  const BASIS = (k) => k === "planspiel:innen_antraege_1218" || k === "planspiel:innen_profile_1218";
+  it("AUS : aucun champ de plus, la sortie d'hier", async () => {
+    const r = await innen({ domaene: "antraege" }, BASIS);
+    expect(r.art).toBe("innen"); expect("modell1222" in r.modell).toBe(false);
+  });
+  it("AN : la sortie d'hier reste, plus `modell1222` ; lieu d'une autre fenêtre ou refus : rien", async () => {
+    const aus = await innen({ domaene: "antraege" }, BASIS), r = await innen({ domaene: "antraege" }, (k) => BASIS(k) || AN(k)), { modell1222, ...hier } = r.modell;
+    expect(hier).toEqual(aus.modell);
+    vertrag(modell1222);
+    expect(modell1222.inhalte.length).toBeGreaterThan(0);
+    const alt = { objekte: [] }, L = leser(), o = { rechte: ansichtenVon("chefin"), profil: "chefin", heute: "2026-12-22", kw: "2026-W52", an: AN, leser: L };
+    expect(await innenW3Modell1222({ domaene: "fuhrpark" }, alt, quellen, o)).toBe(alt);
+    const v = { verweigert: true }; expect(await innenW3Modell1222({ domaene: "qm" }, v, quellen, o)).toBe(v);
+    for (const ort of Object.keys(W3_MODELLE)) { const [domaene, ziel] = ort.split("/"); vertrag((await innenW3Modell1222({ domaene, ziel }, alt, quellen, o)).modell1222); }
+  });
+});
 
 describe("les lectures W3", () => {
   it("clé AUS, ou lieu d'une autre fenêtre : le même objet, aucune lecture", async () => {
