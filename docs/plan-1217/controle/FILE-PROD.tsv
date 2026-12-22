@@ -928,4 +928,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-22T09:18Z	c2/plan-profile-p1-1222	c0860a05f0	C2-PLAN-PROFILE	2	CONTROLE-OK	-	planspiel:plan_konzept_1222	base 5f2a75edf2 (19 commits) ; note épinglé src/modules/planspiel1215/host/plan1222/profile/MeinZwilling.jsx +52
 2026-12-22T09:21Z	c2/vitesse-serveur-p7-1222	09c0e1f0b3	C2-VITESSE-SERVEUR	C2	CONTROLE-OK	20261222125000_perf_zwilling_autonomie_lesen_1222.sql,20261222125100_perf_zwilling_eine_hand_lesen_1222.sql,20261222125200_perf_netz_schutz_wort_1222.sql,20261222125300_perf_abwesenheit_einmal_1222.sql	perf:abwesenheit_einmal_1222,perf:netz_schutz_wort_1222,perf:zwilling_autonomie_lesen_1222,perf:zwilling_eine_hand_lesen_1222	base b651821887 (10 commits)
 2026-12-22T09:23Z	c2/plan-motor-1222	ffad156cd5	C2-PLAN-MOTOR	2	CONTROLE-OK	-	planspiel:plan_konzept_1222	base 5f2a75edf2 (3 commits)
+2026-12-22T09:25Z	c2/planspiel-wenn-eins-p1-1222	1dc80bf49d	C2-PS-WENN-EINS	C2	CONTROLE-OK	-	planspiel:wenn_eins_1222	base 5f2a75edf2 (4 commits)
 2026-12-22T09:25Z	c2/plan-ablaeufe-1222	1a4008fe88	C2-PLAN-ABLAEUFE	2	CONTROLE-OK	-	planspiel:plan_konzept_1222	base 5f2a75edf2 (15 commits)
