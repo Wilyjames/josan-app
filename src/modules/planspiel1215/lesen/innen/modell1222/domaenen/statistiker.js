@@ -44,5 +44,5 @@ export function modell(ein = {}) {
     }),
     ...liste(B).filter((b) => txt(b.id) && (b.status === "offen" || b.status === "in_arbeit")).map((b) => befund(k, b)),
   ].filter(Boolean);
-  return modellBauen(k, { frage: "Stimmen die Zahlen jeder Baustelle?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
+  return modellBauen(k, { frage: "Stimmen die Zahlen jeder Baustelle?", stufen: STUFEN, leer: "statistiker", ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

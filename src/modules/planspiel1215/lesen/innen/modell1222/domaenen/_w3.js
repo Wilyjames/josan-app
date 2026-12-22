@@ -7,6 +7,7 @@
 import { euro as euroApp } from "../../../../../../lib/format.js";   // la monnaie n'est jamais composée à la main (n°91)
 import { txt, liste, istObj, istFehler, isoTag, bueroSicht, baustellenIndex } from "../../_innen.js";
 import { kwGrenzen, kwVon } from "../../kw.js";
+import { mitLeer } from "./_leer.js";
 import { adresseBauen, linkAdresse } from "../../../../../../lib/navigation/adresse.js";
 
 export { txt, liste, istObj, isoTag, kwGrenzen };
@@ -187,12 +188,12 @@ export function inhalteVerteilen(alt, objekte, orte) {
 }
 
 /** Le bâtiment rendu : les pièces dans l'ordre du travail, chaque objet dans UNE pièce (puis urgence, puis échéance ; stable), la sortie. */
-export function modellBauen(k, { frage, stufen, ausgang, orte, objekte }) {
+export function modellBauen(k, { frage, stufen, leer = null, ausgang, orte, objekte }) {
   const pos = new Map(stufen.map((s, i) => [s.id, i]));
   const O = liste(objekte).filter((o) => o && pos.has(o.stufe)).sort((a, b) => pos.get(a.stufe) - pos.get(b.stufe) || RANG[a.zustand] - RANG[b.zustand]
     || fristIso(a).localeCompare(fristIso(b)) || a.id.localeCompare(b.id));
   const { inhalte } = inhalteVerteilen(k.q.alt, O, orte);
-  return { frage, achse: { art: "fluss", stufen }, objekte: O.map(({ auch, ...o }) => { void auch; return mitTuer(o, stufen, ausgang); }), ausgang, inhalte, nichtGelesen: k.nichtGelesen() };
+  return { frage, achse: { art: "fluss", stufen: mitLeer(k, leer, stufen, O) }, objekte: O.map(({ auch, ...o }) => { void auch; return mitTuer(o, stufen, ausgang); }), ausgang, inhalte, nichtGelesen: k.nichtGelesen() };
 }
 /** Les Schichten d'une personne dans la semaine montrée : [{ …schicht, stunden }] ; null si le plan n'est pas lu. */
 export function schichtenVon(k, maId, { ab = null } = {}) {

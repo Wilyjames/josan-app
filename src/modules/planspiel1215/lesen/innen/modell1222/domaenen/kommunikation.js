@@ -112,5 +112,5 @@ export function modell(ein = {}) {
   objekte.push(...AN.objekte.filter((o) => o.zustand !== "ok").map(({ tuer, ...o }) => { void tuer; return { ...o, stufe: o.stufe === "eintragen" ? "aufgabe" : "frage" }; }));
   for (const w of AN.nichtGelesen) k.fehlt(w);
   objekte.push(...belegObjekte(k, { neu: "ungelesen", pruefung: "aufgabe", fertig: "erledigt" }));
-  return modellBauen(k, { frage: "Welche Nachricht wartet auf mich?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
+  return modellBauen(k, { frage: "Welche Nachricht wartet auf mich?", stufen: STUFEN, leer: "kommunikation", ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

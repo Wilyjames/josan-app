@@ -81,5 +81,5 @@ export function modell(ein = {}) {
   // un Nachweis déjà repris dans les Dokumente (id « dok-q-… ») est montré là, pas deux fois
   const da = new Set(liste(V && V.dokumente).map((d) => txt(d && d.id)));
   objekte.push(...belegObjekte(k, { neu: "ungeprueft", pruefung: "ungeprueft", fertig: "gueltig" }, { nimm: (z) => !da.has(`${Q_DOK}${txt(z.schluessel)}`) }));
-  return modellBauen(k, { frage: "Sind die Nachweise für die Woche gültig?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte: objekte.filter(Boolean) });
+  return modellBauen(k, { frage: "Sind die Nachweise für die Woche gültig?", stufen: STUFEN, leer: "verwaltung", ausgang: AUSGANG, orte: INHALT_ORT, objekte: objekte.filter(Boolean) });
 }

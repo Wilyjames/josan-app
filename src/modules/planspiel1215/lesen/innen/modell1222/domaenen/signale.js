@@ -83,5 +83,5 @@ export function modell(ein = {}) {
     id: "signal:abwesenheit", art: "signal", name: "Abwesenheit", stufe: "ohne_frist", zustand: "offen", grund: abwesend === 1 ? "1 Meldung wartet" : `${abwesend} Meldungen warten`, verantwortlich: "Einsatzleitung",
     fuenf: { getan: abwErste ? `Älteste Meldung vom ${deDatum(abwErste)}` : null, fehlt: "Bearbeitung" }, gesten: [k.geste("abwesenheit", "Abwesenheiten öffnen", "abwesenheiten")],
   }) });
-  return modellBauen(k, { frage: "Was braucht heute eine Hand?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
+  return modellBauen(k, { frage: "Was braucht heute eine Hand?", stufen: STUFEN, leer: "signale", ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }
