@@ -5,6 +5,7 @@ import { innenEintrag, innenLesen, innenWas, INNEN_MOTOR_SCHALTER } from "../inn
 import { innenW1Modell1222, W1_MODELLE } from "../innenW1Modell1222.js";
 import { INNEN_MODELL_SCHALTER } from "../innenW1Lesen1222.js";
 import { vertragFehler } from "../../lesen/innen/modell1222/_vertrag.js";
+import { zumZeichnen } from "../../lesen/innen/modell1222/uebernehmen.js";
 import { GELESEN, HEUTE } from "../../lesen/innen/modell1222/domaenen/__tests__/_welt.js";
 const leer = async () => [];
 vi.mock("../../../../lib/storage.js", async (o) => ({ ...(await o()), sGetStand: async () => ({ gefallen: true }), sGet: async () => null }));
@@ -17,8 +18,8 @@ describe("l'hôte et les bâtiments de W1", () => {
   it.each(["wochenplan", "berichte", "projekte", "mitarbeiter", "baustelle"])("%s : AUS identique à l'octet, AN le bâtiment en plus", async (domaene) => {
     const aus = await lies({ domaene }, HAUPT), ein = await lies({ domaene }, AN);
     expect(aus.art).toBe("innen"); expect("modell1222" in aus.modell).toBe(false);
-    const { modell1222, ort1222, gestern1222, ...rest } = ein.modell; expect(JSON.stringify(rest)).toBe(JSON.stringify(aus.modell));   // l'intérieur d'hier reste entier dessous
-    expect(aus.domaene).toBe(domaene); expect(ein).toMatchObject({ art: "innen", domaene: "modell1222" }); expect(gestern1222).toBe(domaene); expect(ort1222.titel).toBeTruthy(); expect(ort1222.nach.ziel).toMatch(/^(innen|profil):[a-z]+$/); expect(vertragFehler(modell1222)).toEqual([]);
+    const { modell1222, ...rest } = ein.modell; expect(JSON.stringify(rest)).toBe(JSON.stringify(aus.modell));   // l'intérieur d'hier reste entier dessous
+    expect(aus.domaene).toBe(domaene); expect(ein).toMatchObject({ art: "innen", domaene }); expect(modell1222.ort.titel).toBeTruthy(); expect(modell1222.ort.nach.titel).toBeTruthy(); expect(vertragFehler(modell1222)).toEqual([]); expect(vertragFehler(zumZeichnen(modell1222))).toEqual([]);
     expect(modell1222.objekte.length).toBeGreaterThan(0); expect(modell1222.achse.stufen.length).toBeGreaterThan(1);
   });
   it("une Baustelle et une personne : leur propre bâtiment", async () => {
@@ -28,7 +29,7 @@ describe("l'hôte et les bâtiments de W1", () => {
   it("le Sakra : AUS « kein Inneres » comme hier, AN un intérieur avec ses objets", async () => {
     expect(innenEintrag("prof.sakra", undefined, HAUPT).art).toBe("kein"); expect(innenWas("prof.sakra", { an: HAUPT }).art).toBe("kein"); expect((await lies("prof.sakra", HAUPT)).art).toBe("kein");
     expect(innenWas("prof.sakra", { an: AN })).toEqual({ art: "innen", ref: "prof.sakra" });
-    const r = await lies("prof.sakra", AN); expect(r).toMatchObject({ art: "innen", domaene: "modell1222" }); expect(r.modell.objekte.length).toBe(r.modell.modell1222.objekte.length); expect(r.modell.objekte.length).toBeGreaterThan(3);
+    const r = await lies("prof.sakra", AN); expect(r).toMatchObject({ art: "innen", domaene: "sakra" }); expect(r.modell.objekte.length).toBe(r.modell.modell1222.objekte.length); expect(r.modell.objekte.length).toBeGreaterThan(3);
   });
   it("refus, autre lieu, clé AUS ou échec : le même objet", async () => {
     const m = { x: 1 }, o = { rechte: ["plan"], profil: "chefin", heute: HEUTE, an: AN, lesen: { bestaetigungen: leer, durchfuehrung: leer, lnStaende: leer, lnDigital: leer, sperren: leer, kontoMa: leer }, darf: async () => ({}) };

@@ -14,22 +14,30 @@ export const ANSICHTEN = Object.freeze({
   zentrale: () => import("./montageAnsichten.jsx").then((m) => ({ default: m.ZentraleStufe })),
   quartiere: () => import("./montageAnsichten.jsx").then((m) => ({ default: m.QuartiereStufe })),
   // L10 P-V2-ASSISTENT-STIMME 1221 : « Stimme » = la vue d'hier du lieu (Kommunikation) + le bloc « Josan-Assistent fragen » (clé AUS : jamais chargée)
-  assistent_stimme: () => Promise.all([import("./assistentStimmeAnsicht1221.jsx"), ansichtFuer("kommunikation")]).then(([m, K]) => ({ default: m.mitBasis(K) })),
+  assistent_stimme: () => Promise.all([import("./assistentStimmeAnsicht1221.jsx"), ansichtGestern("kommunikation")]).then(([m, K]) => ({ default: m.mitBasis(K) })),
   // ABLÄUFE 1218 : la vue d'un Ablauf de PLANSPIEL-2 (curseur de la semaine, « Danach ») ; l'hôte lui passe onKw et onAblauf
   // (host/innenMotor.jsx#ansichtMit) — clé planspiel:ablauf_innen_1218 AUS : jamais chargée
   ablauf: () => import("../lesen/innen/ansicht/AblaufAnsicht.jsx"),
   // L6 P-V2-GEDAECHTNIS-ORT 1221 : le lieu « Gedächtnis » avec les écrans V2 (clé planspiel:v2_gedaechtnis_ort_1221 AUS : jamais chargée)
-  gedaechtnis_ort: () => Promise.all([import("./gedaechtnisOrtAnsicht1221.jsx"), ansichtFuer("zwilling")]).then(([m, Z]) => ({ default: m.mitBasis(Z) })),
+  gedaechtnis_ort: () => Promise.all([import("./gedaechtnisOrtAnsicht1221.jsx"), ansichtGestern("zwilling")]).then(([m, Z]) => ({ default: m.mitBasis(Z) })),
 });
-import { universFuer } from "../lesen/innen/ansicht/univers/universSchalter.js";
+import { universFuer } from "../lesen/innen/ansicht/univers/universSchalter.js"; import { innenModellAn } from "../../../lib/planspielInnenModell1222.js";
 export const ALLGEMEIN = () => import("../lesen/innen/ansicht/InnenAnsicht.jsx");
 // L5 P-V2-WENN-R3 1221 : les vues montées hors de la table d'hier (ANSICHTEN reste telle quelle) ; le lieu « Probe »
 // (clé planspiel:v2_wenn_r3_1221 AUS : jamais demandée, jamais chargée)
-export const ZUSATZ_ANSICHTEN = Object.freeze({ wennr3: () => import("./WennR3Ansicht1221.jsx"),
-  modell1222: () => import("./Modell1222Ansicht.jsx") });   // C2-PS-INTERIEURS-3 1222 (planspiel:innen_modell_1222 AUS : jamais demandée)
+export const ZUSATZ_ANSICHTEN = Object.freeze({ wennr3: () => import("./WennR3Ansicht1221.jsx") });
 
-/** Le composant de la vue d'un domaine ; null = pas chargé (la couche le dit : « Ansicht nicht geladen »). */
-export async function ansichtFuer(domaene, { ansichten = ANSICHTEN, allgemein = ALLGEMEIN, univers = UNIVERS } = {}) {
+/** Le composant de la vue d'un domaine ; null = pas chargé (la couche le dit : « Ansicht nicht geladen »).
+ *  C2-PS-INTERIEURS-3 1222 (planspiel:innen_modell_1222, AUS : la vue d'hier elle-même, rien chargé) : un lieu avec son bâtiment dessiné montre
+ *  le bâtiment, et la vue d'hier sur demande ; les lieux montés avec leur propre vue (Stimme, Gedächtnis, Probe, un Ablauf…) restent. */
+export async function ansichtFuer(domaene, opt) {
+  const A = await ansichtGestern(domaene, opt);
+  if (!A || opt || EIGENE_VUE.has(domaene) || !innenModellAn()) return A;
+  if (!GEBAEUDE.has(A)) { try { const m = await import("./Modell1222Ansicht.jsx"); GEBAEUDE.set(A, m.gebaeudeHuelle(A)); } catch { return A; } }
+  return GEBAEUDE.get(A);
+}
+const EIGENE_VUE = new Set(["zentrale", "quartiere", "assistent_stimme", "ablauf", "gedaechtnis_ort", "wennr3"]), GEBAEUDE = new WeakMap();
+async function ansichtGestern(domaene, { ansichten = ANSICHTEN, allgemein = ALLGEMEIN, univers = UNIVERS } = {}) {
   const laden = (Object.prototype.hasOwnProperty.call(ansichten, domaene) && ansichten[domaene]) || (ansichten === ANSICHTEN && Object.prototype.hasOwnProperty.call(ZUSATZ_ANSICHTEN, domaene) && ZUSATZ_ANSICHTEN[domaene]) || allgemein;   // L5 1221 : ZUSATZ_ANSICHTEN après la table d'hier
   let A = null;
   try { const m = await laden(); A = (m && typeof m.default === "function" && m.default) || null; } catch { return null; }

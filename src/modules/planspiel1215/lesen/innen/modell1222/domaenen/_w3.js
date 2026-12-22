@@ -4,6 +4,7 @@
 //  Module PUR : ni React, ni lecture, ni horloge, ni paie. Le jour vient de `heute`.
 //  Un objet = la forme du contrat, toujours complète : ce qui n'est pas lu vaut null, et sa source est nommée dans nichtGelesen.
 // ============================================================
+import { euro as euroApp } from "../../../../../../lib/format.js";   // la monnaie n'est jamais composée à la main (n°91)
 import { txt, liste, istObj, istFehler, isoTag, bueroSicht, baustellenIndex } from "../../_innen.js";
 import { kwGrenzen, kwVon } from "../../kw.js";
 import { adresseBauen, linkAdresse } from "../../../../../../lib/navigation/adresse.js";
@@ -50,8 +51,7 @@ export function stundenSumme(xs) {
 /** Un montant du registre, écrit comme l'écran ; null si illisible. */
 export function euro(v) {
   if (v == null || txt(v) === "" || !Number.isFinite(Number(v))) return null;
-  const [g, c] = Math.abs(Number(v)).toFixed(2).split(".");
-  return `${Number(v) < 0 ? "−" : ""}${g.replace(/\B(?=(\d{3})+(?!\d))/g, ".")},${c} €`;
+  return euroApp(Number(v)).replace(/^-/, "−");
 }
 
 /** L'adresse d'un écran de l'app (« /?ort=… »). */

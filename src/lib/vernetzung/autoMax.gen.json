@@ -115,6 +115,12 @@
    "gesten": 1,
    "paie": false
   },
+  "D1.app.demoLadenModule": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
   "D1.app.einsatzplanungEntfernen": {
    "domaene": "plan",
    "deckel": 1,
@@ -554,6 +560,12 @@
    "gesten": 1,
    "paie": false
   },
+  "D1.bestaetigung.erinnerungMitteilungenAblegen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
   "D1.bestaetigung.istzeitNachholen": {
    "domaene": "lohn",
    "deckel": 1,
@@ -581,12 +593,18 @@
   "D1.bestaetigung.wocheBestaetigen": {
    "domaene": "plan",
    "deckel": 1,
-   "gesten": 1,
+   "gesten": 2,
    "paie": false
   },
   "D1.bestaetigung.wocheZuruecknehmen": {
    "domaene": "plan",
    "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.bestaetigung.wochenprojektionSetzen": {
+   "domaene": "plan",
+   "deckel": 1,
    "gesten": 1,
    "paie": false
   },
@@ -1036,6 +1054,18 @@
    "domaene": "terrain",
    "deckel": 1,
    "gesten": 2,
+   "paie": false
+  },
+  "D1.projekte.planLvGlockeSenden": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D1.stammdaten.wochenkontingentSetzen": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
    "paie": false
   },
   "D2.anschlaege.aushangVeroeffentlichen": {

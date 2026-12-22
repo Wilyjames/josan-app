@@ -58,10 +58,9 @@ describe("l'accroche dans l'hôte (innenLesen)", () => {
     expect(r.art).toBe("innen"); expect("modell1222" in r.modell).toBe(false);
   });
   it("AN : la sortie d'hier reste, plus `modell1222` ; lieu d'une autre fenêtre ou refus : rien", async () => {
-    const aus = await innen({ domaene: "antraege" }, BASIS), r = await innen({ domaene: "antraege" }, (k) => BASIS(k) || AN(k)), { modell1222, ort1222, gestern1222, ...hier } = r.modell;   // fusion socle + W1 : le nom du bâtiment et la vue d'hier dessous
-    expect(ort1222.titel && gestern1222).toBeTruthy();
+    const aus = await innen({ domaene: "antraege" }, BASIS), r = await innen({ domaene: "antraege" }, (k) => BASIS(k) || AN(k)), { modell1222, ...hier } = r.modell;
     expect(hier).toEqual(aus.modell);
-    vertrag(modell1222);
+    const { kw, ort, ...bau } = modell1222; expect(kw).toBeTruthy(); expect(ort.titel).toBeTruthy(); vertrag(bau);   // la semaine et le lieu viennent de l'hôte (innenModell1222.js)
     expect(modell1222.inhalte.length).toBeGreaterThan(0);
     const alt = { objekte: [] }, L = leser(), o = { rechte: ansichtenVon("chefin"), profil: "chefin", heute: "2026-12-22", kw: "2026-W52", an: AN, leser: L };
     expect(await innenW3Modell1222({ domaene: "fuhrpark" }, alt, quellen, o)).toBe(alt);

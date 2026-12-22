@@ -18,6 +18,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ohneReiterEmoji, reiterKomplementListe } from "../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const karte = {};
 vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => karte[d] === "an" }));
@@ -165,7 +166,7 @@ const PAARE = {
 describe("② AUS = hier, à l'octet", () => {
   it("(a) retirer les paires ajoutées rend les fichiers d'hier (md5) — rien d'autre n'a bougé", () => {
     for (const [datei, { md5: soll, paare }] of Object.entries(PAARE)) {
-      let s = lies(datei);
+      let s = ohneReiterEmoji(lies(datei), fileURLToPath(new URL(datei, import.meta.url)));   // css:v2_reiter_ohne_emoji_1222 : ses compléments nommés défaits d'abord (liste fermée)
       for (const [neu, alt] of paare) {
         const n = s.split(neu).length - 1;
         expect(n, datei + " : " + neu.slice(0, 60)).toBeGreaterThan(0);
