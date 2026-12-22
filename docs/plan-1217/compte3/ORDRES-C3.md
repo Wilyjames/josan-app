@@ -1212,3 +1212,7 @@ Clé AN : perf:netz_wort_memo_1221.
 ## n°188 — COORD2 22.12 04:12Z
 h87 en prod 88d03b4bd2 (index-DXoGf8aK.js, staging/prod smoke 4/4, chk 0). NICHT-GELESEN P2 bc9f9a37ce (Tafel Bestätigung des Plans lue depuis les Schichten de la Lage : 31 → 25 « nicht gelesen »), ROUGES p12 9f6e52a758 (contient p11 b35ede5170 : dlohn-banc réancré, d1-dissection, c3-recette60, inventar-outils, referenzen), KONZEPT c2/rouges-h81-1222 3776b81df3 (conflits LIENS et pilot-kopie-wort pris côté prod). _montagesFremd.js gardé supprimé (GARDES-4 p3). LIENS regénérés. Planspiel + pilot-kopie-wort 2364/2364. Bancs 1105 fichiers : 8 rouges (prod 11), 0 nouveau (3 chromium verts seuls).
 Clé AN : fix:v2_tafel_bestaetigung_lage_1221.
+
+## n°189 — COORD2 22.12 05:08Z
+h88 en prod dbfa2a166c (index-C-g_2tZI.js, staging/prod smoke 4/4, chk 0). GARDES-4 q1 bb3c634488 (186 bancs sans gardeFsStreng), q2 6b431d1bc2 (famille _ohnePaie retirée) ; VITESSE P4 186839d377 avec interrupteur de BUILD VITE_PERF_CSS_KRITISCH_1221=an dans build-schalter.json (vérifié : stil 2 251 Ko → 1,4 Ko au premier écran, feuille entière styles-*.js 2 230 Ko chargée après ; mesure VITESSE : Lage téléphone avec cache 2,80 → 2,43 s, à froid 5,96 → 4,81 s). Banc css-kritisch-1221 ① suit l allumage. LIENS regénérés. Bancs 1241 fichiers : 7 rouges (prod 7), 0 nouveau (2 délais de charge verts seuls).
+Interrupteur de build AN : VITE_PERF_CSS_KRITISCH_1221.
