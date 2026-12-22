@@ -9,3 +9,7 @@ import { v2EchteDatenAn } from "../../anschluss/schalter.js";   // règle : aucu
 
 export const V2_SZENARIEN_ECHT = "concept:v2_szenarien_echt_1219";
 export const v2SzenarienEchtAn = () => { try { return schalterAn(V2_SZENARIEN_ECHT) === true && v2EchteDatenAn(); } catch { return false; } };
+//  C2-KONZEPT (22.12.2026) — clé fix:szenarien_ausfall_fenster_1222, livrée AUS (fiche docs/schalter/fix-szenarien-ausfall-fenster-1222.md).
+//  AN : « Jemand fällt aus » ne donne au moteur que les affectations des engagements LUS dans la fenêtre (ceux qui ont un besoin).
+export const SZENARIEN_AUSFALL_FENSTER = "fix:szenarien_ausfall_fenster_1222";
+export const ausfallFensterAn = () => { try { return schalterAn(SZENARIEN_AUSFALL_FENSTER) === true; } catch { return false; } };
