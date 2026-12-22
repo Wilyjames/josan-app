@@ -12,6 +12,9 @@ export const ORT_VON = Object.freeze({
   nachweis_ablauf: "bed.person_regel", aufnahme: "bed.person_regel", verantwortlich_fehlt: "prof.teamleiter",
 });
 
+/** La gare dont l'heure est menacée par le fait (audit §3 bis, 2e temps) : le segment qui se distingue des autres traits. */
+export const DROHT = Object.freeze({ nicht_verfuegbar: "g3", schicht_verschoben: "g3", fahrer_fehlt: "g3", panne: "g3", unterkunft_weg: "g3", material_fehlt: "g3", nachweis_ablauf: "g3" });
+
 export const PROFIL_NAME = Object.freeze({
   chefin: "Geschäftsführung", master: "Administrator", teamleiter: "Teamleitung", einsatzleiter: "Einsatzleitung", projektmanager: "Projektmanager", verwaltung: "Verwaltung",
   unterkunft: "Unterkunft", fahrgemeinschaft: "Fahrgemeinschaft", fuhrpark: "Fuhrpark", material: "Materialwirtschaft", kraftstoff: "Kraftstoff", lnb: "LN-Management", qm: "QM",

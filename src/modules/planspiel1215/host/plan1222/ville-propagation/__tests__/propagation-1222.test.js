@@ -12,7 +12,7 @@ import { VILLE_PROPAGATION_SCHALTER, villePropagationAn } from "../tor.js";
 import * as lot from "../../compte4/lots/ville-propagation.js";
 import { compte4Anlegen, LOTS } from "../../compte4/tor.js";
 import { WEGE, ORT_VON, PRUEFEN, PROFIL_NAME } from "../orte.js";
-import { vorgaengeBilden, linien, linienWeg, geradePassiert, geradeErledigt, offenJeOrt, brueckenZeilen, vorgangVon, direkteSchichten, wannText } from "../modell.js";
+import { vorgaengeBilden, linien, linienWeg, geradePassiert, geradeErledigt, offenJeOrt, brueckenZeilen, dringende, vorgangVon, direkteSchichten, wannText } from "../modell.js";
 import { bueroFaktenLesen, folgenLesen, frischLesen, nichtGelesen, standJetzt, ausfallEreignisse, _lesenLeeren, PLAN_SCHLUESSEL, TEIL_SCHLUESSEL } from "../lesen.js";
 
 afterEach(() => { schalterLeserSetzen(null); _appStandLeeren(); _lesenLeeren(); _laufLeeren(); });
@@ -146,7 +146,7 @@ describe("les traits et le moment du fait", () => {
   it("un trait par profil touché, depuis le lieu du fait ; les autres causes y mènent", () => {
     const v = bilden(roh([ev("nicht_verfuegbar", "a1"), ev("fahrer_fehlt", "a1")])).vorgaenge[0], l = linien(v);
     for (const p of v.profile) expect(l.some((x) => x.von === v.ort && x.nach === p.ort), p.id).toBe(true);
-    expect(l.filter((x) => x.art === "fehlt")).toEqual([{ von: v.ursachen[1].ort, nach: v.ort, art: "fehlt", text: v.ursachen[1].titel }]);
+    expect(l.filter((x) => x.art === "fehlt")).toEqual([{ von: v.ort, nach: "g3", art: "fehlt", text: "8 Std. gefährdet" }, { von: v.ursachen[1].ort, nach: v.ort, art: "fehlt", text: v.ursachen[1].titel }]);
     expect(v.profile[0].rolle).toBe("handelt");
   });
   it("première lecture ou lecture manquante : rien n'« arrive » ; ensuite neu, dazu et erledigt", () => {
@@ -208,5 +208,21 @@ describe("la lecture : l'état de l'app, la chaîne de « Meine Signale »", () 
     for (const k of ["plan:week:21.12-27.12.26", "app:stammdaten", "state:antraege", "state:verf", "state:qualis"]) expect(PLAN_SCHLUESSEL.test(k), k).toBe(true);
     for (const k of ["state:fuhrpark", "state:material", "state:unterkunft", "state:verwaltung"]) expect(TEIL_SCHLUESSEL.test(k), k).toBe(true);
     for (const k of ["state:lohn", "state:chat", "state:ist", ""]) expect(PLAN_SCHLUESSEL.test(k) || TEIL_SCHLUESSEL.test(k), k).toBe(false);
+  });
+});
+
+describe("audit du Chef : une Schicht, plusieurs dépendances (AU-5.7) ; les urgences uniques (AU-3.4)", () => {
+  const drei = ["nicht_verfuegbar", "panne", "unterkunft_weg"];
+  it("absence, véhicule et lit sur la même Schicht : un incident, ses heures une fois, trois raisons ; le véhicule seul ne ferme rien", () => {
+    const alt = bilden(roh(drei.map((t) => ev(t, "c1")))), [v] = alt.vorgaenge;
+    expect(alt.vorgaenge).toHaveLength(1); expect(v.minuten).toBe(8 * 60); expect(v.ursachen).toHaveLength(3); expect(v.schichten[0].gruende).toHaveLength(3);
+    const neu = bilden(roh(["nicht_verfuegbar", "unterkunft_weg"].map((t) => ev(t, "c1")))), [e] = geradeErledigt(alt, neu);
+    expect(e.titel).toBe("Panne am Fahrzeug"); expect(e.offen.minuten).toBe(8 * 60); expect(e.offen.schichten[0].gruende).toHaveLength(2); expect(neu.vorgaenge).toHaveLength(1);
+  });
+  it("cinq métiers touchés = un incident ; rouge dans les 24 h, orange après ; sans échéance à part ; pas lu = null", () => {
+    const st = bilden(roh([ev("nicht_verfuegbar", "a1"), ev("unterkunft_weg", "a1"), ev("nicht_verfuegbar", "c1")])), d = dringende(st, M("2026-12-14", "09:00"));
+    expect(st.vorgaenge.find((v) => v.schichten.some((s) => s.id === "a1")).profile.length).toBeGreaterThan(4);
+    expect([d.anzahl, d.rot.length, d.orange.length, d.ohneFrist.length, d.minuten]).toEqual([2, 1, 1, 0, 16 * 60]); expect(d.naechste).toBe(M("2026-12-14", "10:00"));
+    expect(dringende(null, 0)).toBe(null);
   });
 });

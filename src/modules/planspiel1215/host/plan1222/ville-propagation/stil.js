@@ -21,6 +21,20 @@ export const STIL = `
 .ps1215 .vp-wen span,.ps1215 .vp-schichten span{color:var(--leise,#B9CEDC)}
 .ps1215 .vp-wen li[data-rolle="handelt"] span{color:#FFD27A;font-weight:650}
 .ps1215 .vp-schichten b{font-weight:600}
+.ps1215 .vp-schichten .vp-gruende,.ps1215 .vp-schichten .vp-hand{flex:1 1 100%}
+.ps1215 .vp-schichten .vp-gruende{padding-bottom:.375rem;color:#FFD27A}
+.ps1215 .vp-schichten .pl-kn{min-height:2.75rem;margin:.25rem 0 .5rem}
+.ps1215 .vp-hand{padding:.25rem 0 .5rem}
+.ps1215 .vp-dringend{display:grid;gap:.125rem;margin:.375rem 0 .5rem;padding:.625rem .75rem;border:1px solid #FFB547;border-radius:.75rem;font-size:.875rem;line-height:1.4}
+.ps1215 .vp-dringend[data-rot]{border-color:#FF6B5E}
+.ps1215 .vp-dringend b{font-size:.9375rem}
+.ps1215 .vp-dringend span{color:var(--leise,#B9CEDC)}
+.ps1215 .pl[data-vp-n][data-vp-rot] .pl-fragen button[data-frage="laeuft"]::after{background:#FF6B5E;color:#1B0603}
+.ps1215 .vp-eben[data-art="gezaehlt"]{border-color:var(--linie,#2A4659)}
+@keyframes vp-zieht{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
+@keyframes vp-kommt{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){.ps1215 .pl[data-vp-stufe="2"] .bezuege .bz-linie{stroke-dasharray:1600;animation:vp-zieht .8s ease-out both}
+.ps1215 .pl[data-vp-stufe="2"] .bezuege :is(.bz-schild,.bz-pfeil){animation:vp-kommt .3s .5s both}}
 .ps1215 .vp-wege{margin-top:.75rem}
 .ps1215 .vp-wege summary{display:flex;align-items:center;min-height:2.75rem;font-size:.875rem;font-weight:650;cursor:pointer}
 .ps1215 .vp-schritte{list-style:none;margin:.375rem 0 0;padding:0}
@@ -48,5 +62,5 @@ export const STIL = `
 .ps1215 .vp-eben p{font-size:.8125rem;line-height:1.35}
 .ps1215 .vp-eben p span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ps1215 .vp-karte{display:inline-flex;min-height:2.75rem;margin:.375rem 0}
-.ps1215 .pl[data-seite] .vp-eben-platz{bottom:auto;top:.75rem}}
+.ps1215 .pl[data-seite] .vp-eben-platz{bottom:auto;top:var(--vp-oben,.75rem)}}
 `;
