@@ -45,6 +45,7 @@ export const JOB_NAMEN = Object.freeze({
   "n3-ln-kw-fehlt-alle": "Leistungsnachweise: Leistungsnachweis der Woche fehlt",                   // n3_ln_kw_fehlt_alle_ticken
   "n3-lv-verbrauch": "Leistungsnachweise: Verbrauch des Leistungsverzeichnisses",                   // n3_lv_verbrauch_ticken
   "netz-perf-weiter": "Netz: Durchlauf in Abschnitten",                                             // netz_perf_weiter
+  "netz-wort-memo-fuellen-1222": "Netz: Wortliste der Schutzprüfung auffrischen",                   // netz_wort_memo_fuellen_1222
   "notifications-gelesen-purge": "Mitteilungen: gelesene aufräumen",                                // notifications_gelesen_purgen
   "notify-auto-taeglich": "Mitarbeiter: tägliche Erinnerungen",                                     // notify_auto_taeglich
   "papierkorb-frist": "Papierkorb: nach 30 Tagen leeren (mit Sicherung)",                           // papierkorb_frist_leeren
@@ -64,6 +65,7 @@ export const JOB_NAMEN = Object.freeze({
   "unterkunft-fristen-glocken": "Unterkunft: Fristen für Miete und Vertrag",                        // uk_fristen_glocken
   "v2-befund-l2": "Zwilling: Befunde als Ereignisse",                                               // v2_befund_l2_ticken
   "v2-ereignisse-r10": "Zwilling: Ereignisse Panne und Schichtende",                                // v2_ereignisse_r10_ticken
+  "v2-lesejournal-purge": "Lesejournal: alte Einträge löschen",                                     // v2_lesejournal_purgen
   "verlauf-archiv-tage": "Verlauf: Tagesarchive ablegen",                                           // eventlog_kv_tage_archivieren
   "vernetzung-tick": "Vernetzung: fällige Aufträge bereitstellen",                                  // vernetzung_tick
   "waechter-uhr": "Wächter-Uhr (Fristen und Erinnerungen)",                                         // waechter_uhr_ticken

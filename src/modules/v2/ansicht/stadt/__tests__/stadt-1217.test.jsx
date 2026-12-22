@@ -43,7 +43,11 @@ describe("la couche de la ville", () => {
   });
   it("montage : PlanspielTor.jsx (base P1 020c7d086e) sans ligne de plus, deux lignes existantes complétées pour la ville ; planspiel.gen.js identique", () => {
     const p = "src/modules/planspiel1215/host/PlanspielTor.jsx";
-    const jetzt = lies(p).split("\n"), vorher = basisP1(p).split("\n");
+    // PLAN 22.12 : liste FERMÉE des morceaux posés AU MILIEU d'une ligne existante, [aujourd'hui, avant], chacun trouvé exactement une fois
+    // (AUS : planZielDa() rend false, heuteLaden rend null). Le reste se compare comme toujours.
+    const MITTE = [['import { planZielDa } from "./plan1222/profile/planZiel.js"; import { heuteLaden } from "./plan1222/heute/platz.js"; ', ""], ["altLaden(altAn), heuteLaden(datenLaden)]).then(([gen, alt, heute])", "altLaden(altAn)]).then(([gen, alt])"], ['useState(() => (planZielDa() ? "planspiel" : "zwilling"));', 'useState("zwilling");']];
+    const ohneMitte = MITTE.reduce((t, [neu, alt]) => { expect(t.split(neu).length - 1, neu).toBe(1); return t.replace(neu, () => alt); }, lies(p));
+    const jetzt = ohneMitte.split("\n"), vorher = basisP1(p).split("\n");
     expect(jetzt.length).toBe(vorher.length);
     const anders = jetzt.map((z, i) => [z, vorher[i]]).filter(([z, v]) => z !== v);
     for (const [z, v] of anders) expect(z.startsWith(v), z).toBe(true);   // complétée : la ligne d'hier, intacte, en tête (toutes, la ville et les autres lots)

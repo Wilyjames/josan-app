@@ -15,7 +15,7 @@ import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../../../__tests__/m2-s-droits/_welt.js";
 const PAIE_NAME = /(?!)/;   // 22.12 (C2-GARDES-RETRAIT-4) : filtre de paie neutre (ne retient plus rien)
-import { SERVER_JOBS_1219, GRENZE_MINUTEN } from "../server1219.js";
+import { SERVER_JOBS_1219, SERVER_JOBS_1222, GRENZE_MINUTEN } from "../server1219.js";
 
 const J = (x) => JSON.stringify(x);
 const MIGRATION_PAIE = /(^|\/)supabase\/(migrations|rollback)\/[^/]*lohn[^/]*$/i;
@@ -76,7 +76,7 @@ describe("① le fichier", () => {
     expect(code).toContain("alter table public.zwilling_ueberwachung_luecke enable row level security");
     expect(code).not.toMatch(/lohn|gehalt|stundensatz/i);
     expect(JOB && JOB[1]).toBe("*/15 * * * *");
-    expect([...code.matchAll(/cron\.schedule\('([^']+)'/g)].map((m) => m[1])).toEqual([...SERVER_JOBS_1219]);
+    expect([...code.matchAll(/cron\.schedule\('([^']+)'/g)].map((m) => m[1])).toEqual(SERVER_JOBS_1219.filter((n) => !SERVER_JOBS_1222.includes(n)));
     expect([...code.matchAll(/interval '(\d+) minutes'/g)].map((m) => Number(m[1]))).toEqual([GRENZE_MINUTEN]);
     expect([...code.matchAll(/'grenze_minuten', (\d+)/g)].map((m) => Number(m[1]))).toEqual([GRENZE_MINUTEN, GRENZE_MINUTEN]);
   });

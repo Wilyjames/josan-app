@@ -17,7 +17,9 @@ export const V2_UEBERWACHUNG_SERVER_ANSICHT = UEBERWACHUNG_SERVER_ANSICHT_SCHALT
 export const ueberwachungServerAnsichtAn = () => { try { return schalterAn(V2_UEBERWACHUNG_SERVER_ANSICHT) === true; } catch { return false; } };
 
 /** Le job posé par 20261219691900 (cron.schedule) : ajouté au registre SEULEMENT sous la clé écran AN (AUS : registre d'hier). */
-export const SERVER_JOBS_1219 = Object.freeze(["v2-ueberwachung-waechter"]);
+/** Les jobs posés depuis par d'autres lots (20261222125200, 20261222151000) : même règle, montrés sous la même clé écran. */
+export const SERVER_JOBS_1222 = Object.freeze(["netz-wort-memo-fuellen-1222", "v2-lesejournal-purge"]);
+export const SERVER_JOBS_1219 = Object.freeze(["v2-ueberwachung-waechter", ...SERVER_JOBS_1222]);
 export const GRENZE_MINUTEN = 120;   // Standardwert, identique à la migration (v_grenze)
 
 const QUELLE_TEXT = { kompass: "Kompass-Prüfungen", assistent: "Befunde der Assistenten" };

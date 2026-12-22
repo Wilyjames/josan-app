@@ -14,7 +14,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { V2_UEBERWACHUNG_DATUM } from "../schalter.js";
-import { V2_UEBERWACHUNG_SERVER, V2_UEBERWACHUNG_SERVER_ANSICHT, ueberwachungServerAnsichtAn, SERVER_JOBS_1219, lueckenBild, lueckenLesen, datumText } from "../server1219.js";
+import { V2_UEBERWACHUNG_SERVER, V2_UEBERWACHUNG_SERVER_ANSICHT, ueberwachungServerAnsichtAn, SERVER_JOBS_1219, SERVER_JOBS_1222, lueckenBild, lueckenLesen, datumText } from "../server1219.js";
 import { UeberwachungAnsicht, V2Ueberwachung } from "../V2Ueberwachung.jsx";
 import { LueckenAnsicht } from "../V2UeberwachungLuecken.jsx";
 import { essaiDiff, diffFremd, ESSAI_REF } from "./_komplemente.js";
@@ -180,7 +180,7 @@ describe("③ la carte et le code", () => {
     expect([...s.matchAll(/rpc\("([a-z_]+)"/g)].map((m) => m[1])).toEqual(["zwilling_ueberwachung_luecken_lesen"]);
     expect(s).not.toMatch(/\.insert\(|\.update\(|\.delete\(|\.upsert\(|notifications|lohn|\(\?<[!=]|\d+px|<select/i);
     const mig = lies("supabase/migrations/20261219691900_v2_ueberwachung_server.sql");
-    expect([...mig.matchAll(/cron\.schedule\('([^']+)'/g)].map((m) => m[1])).toEqual([...SERVER_JOBS_1219]);
+    expect([...mig.matchAll(/cron\.schedule\('([^']+)'/g)].map((m) => m[1])).toEqual(SERVER_JOBS_1219.filter((n) => !SERVER_JOBS_1222.includes(n)));
     expect(mig).toContain(`'${V2_UEBERWACHUNG_SERVER}'`);
     // le seul relais : V2Ueberwachung.jsx, derrière la clé écran
     const v = lies(`${DIR}/V2Ueberwachung.jsx`);

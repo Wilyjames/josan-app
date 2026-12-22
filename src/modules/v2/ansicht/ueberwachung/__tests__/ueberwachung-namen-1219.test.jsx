@@ -12,6 +12,7 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { UeberwachungAnsicht } from "../V2Ueberwachung.jsx";
 import { SERVER_JOBS } from "../register.js";
+import { SERVER_JOBS_1222 } from "../server1219.js";
 
 const K = "fix:v2_ueberwachung_namen_1219";
 const karte = (k) => schalterLeserSetzen(() => k);
@@ -43,7 +44,7 @@ describe("clé AUS : l'écran à l'octet", () => {
 describe("clé AN : aucun id technique à l'écran", () => {
   it("chaque job du registre a un libellé, et seulement eux", async () => {
     const { JOB_NAMEN } = await import("../namen1219.js");
-    expect(Object.keys(JOB_NAMEN).sort()).toEqual([...SERVER_JOBS].sort());
+    expect(Object.keys(JOB_NAMEN).sort()).toEqual([...SERVER_JOBS, ...SERVER_JOBS_1222].sort());
     for (const [id, t] of Object.entries(JOB_NAMEN)) {
       expect(t, id).toMatch(/^[A-ZÄÖÜ]/);
       expect(t, id).not.toMatch(/\b[a-z0-9]+-[a-z0-9-]+\b|_|\d{4}|\bpx\b|<select/);

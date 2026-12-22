@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { lesenKatalog1217, verteilungFuer, passage1216, id1217, KATALOG_1217, KATALOG_1217_SCHALTER } from "../katalog1217.js";
 import { lesenAblaeufe } from "../ablaeufe.js";
-import { pupitreGen as d1Pupitre } from "../katalogD1Schalter1222.js";
+import { pupitreGen as d1Pupitre, KATALOG_D1_QUELLEN } from "../katalogD1Schalter1222.js";
 const PULT = d1Pupitre();   // fix:planspiel_katalog_d1_1222 (C2-ROUGES p14) : le Steuerpult que la ville lit — clé absente = celui de la prod, à l'octet
 import V2_1216 from "../ablaeufeV2_1216.gen.json";
 import { regelLeserDirekt, regelPaie, regelUi } from "../../__tests__/planspiel-1215-garde/_regeln.js";
@@ -36,13 +36,18 @@ describe("D1 · catalogue 1217 pour la ville", () => {
   });
   it("table 1216 → 1217 : chaque id 1216 a sa ligne ; « ohne Gegenstück » sans cible inventée", () => {
     const ids = V2_1216.ablaeufe.map((a) => a.id);
-    expect(Object.keys(KATALOG_1217.passage).sort()).toEqual([...ids].sort());
-    const ziel = new Set(KATALOG_1217.ablaeufe.map((a) => a.id));
-    for (const [id, p] of Object.entries(KATALOG_1217.passage)) {
-      if (p.nach === null) { expect(KATALOG_1217.ohneGegenstueck, id).toContain(id); expect(p.grund).toBeTruthy(); }
-      else { expect(ziel.has(p.nach), id).toBe(true); expect(p.gemeinsam).toBeGreaterThan(0); }
+    // le catalogue du jour connaît chaque Ablauf du code ; celui d'hier (gelé à l'octet, clé D1 AUS) n'en invente aucun, un Ablauf né depuis y manque
+    const { K1217_NEU, K1217_GESTERN } = KATALOG_D1_QUELLEN;
+    expect(Object.keys(K1217_NEU.passage).sort()).toEqual([...ids].sort());
+    expect(Object.keys(K1217_GESTERN.passage).filter((id) => !ids.includes(id))).toEqual([]);
+    for (const K of [K1217_NEU, K1217_GESTERN]) {
+      const ziel = new Set(K.ablaeufe.map((a) => a.id));
+      for (const [id, p] of Object.entries(K.passage)) {
+        if (p.nach === null) { expect(K.ohneGegenstueck, id).toContain(id); expect(p.grund).toBeTruthy(); }
+        else { expect(ziel.has(p.nach), id).toBe(true); expect(p.gemeinsam).toBeGreaterThan(0); }
+      }
+      expect(K.zaehlung.zugeordnet + K.zaehlung.ohneGegenstueck).toBe(Object.keys(K.passage).length);
     }
-    expect(KATALOG_1217.zaehlung.zugeordnet + KATALOG_1217.zaehlung.ohneGegenstueck).toBe(ids.length);
     expect(id1217("d1_app_woche_anlegen")).toBe(passage1216("d1_app_woche_anlegen").nach);
     expect(id1217("D1.abwesenheit.auMahnung")).toBe("D1.abwesenheit.auMahnung");
     expect(id1217("gibt_es_nicht")).toBeNull();
