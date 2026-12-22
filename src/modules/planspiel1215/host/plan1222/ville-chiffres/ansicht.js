@@ -48,9 +48,14 @@ function distinktInnen(M) {
 
 // ---------- 6.5 : en attente, en retard ----------
 const STAND = { ueberfaellig: ["Überfällig", "rot"], korrektur: ["Korrektur nötig", "warten"], wartet: ["Wartet", "warten"], zu_pruefen: ["Zu prüfen", "ruhig"] };
+/** Le chiffre de la gare ne compte que les Schichten finies : la part de cette liste qui y manque vraiment est nommée, le reste court encore. */
+function zaehltSchon(x, vor) {
+  const lauf = x.minuten - x.gezaehlt; if (!lauf) return "";
+  return `${vor}${x.gezaehlt ? `${std(x.gezaehlt)} davon fehlen schon in der Zahl oben, ` : ""}${std(lauf)} ${x.gezaehlt ? "" : "davon "}gehören zu Schichten, die noch laufen`;
+}
 function fristUnter(k, x, f) {
   const e = x.liste[0]; if (!e) return "";
-  if (k === "ueberfaellig") return `${schichten(x.liste.length)} · älteste fällig seit ${wannDe(e.faelligAm)} · zuständig: ${wer(f.profil)}`;
+  if (k === "ueberfaellig") return `${schichten(x.liste.length)}${zaehltSchon(x, " · ")} · älteste fällig seit ${wannDe(e.faelligAm)} · zuständig: ${wer(f.profil)}`;
   if (k === "wartet") return `${schichten(x.liste.length)} · nächste Frist ${wannDe(e.faelligAm)}`;
   if (k === "korrektur") return `${schichten(x.liste.length)} · Nachweis abgelehnt · zuständig: ${wer(f.profil)}`;
   return `${schichten(x.liste.length)} · die Quelle ist nicht gelesen, also kein Rot`;
@@ -58,7 +63,7 @@ function fristUnter(k, x, f) {
 function fristInnen(M, nr, offen) {
   const f = M.fristen.find((x) => x.nr === nr); if (!f) return "";
   const da = Object.keys(STAND).filter((k) => f[k].minuten);
-  const Z = da.map((k) => klapp(`g${nr}.${k}`, STAND[k][0], marke(STAND[k][1], std(f[k].minuten)), hinweis(fristUnter(k, f[k], f)) + schichtListe(f[k].liste, (x) => schichtZeile(x.s, schrittSatz(M.schritt(x.s)) || `Frist ${wannDe(x.faelligAm)}`, `<em>${esc(std(x.s.stunden * 60))}</em>`)), offen));
+  const Z = da.map((k) => klapp(`g${nr}.${k}`, STAND[k][0], marke(STAND[k][1], std(f[k].minuten)), hinweis(fristUnter(k, f[k], f)) + schichtListe(f[k].liste, (x) => schichtZeile(x.s, (k === "ueberfaellig" && f[k].gezaehlt && f[k].gezaehlt < f[k].minuten ? (x.s.gezaehlt ? "Fehlt oben. " : "Läuft noch. ") : "") + schrittSatz(M.schritt(x.s)) || `Frist ${wannDe(x.faelligAm)}`, `<em>${esc(std(x.s.stunden * 60))}</em>`)), offen));
   return h4("Wartet oder zu spät?") + (Z.length ? Z.join("") : satz("Nichts offen: alles, was fällig war, ist da.")) + hinweis(`Frist: ${f.regel}. Vorher heißt es „wartet“, erst danach „überfällig“.`);
 }
 function fristSumme(M) { return M.fristen.reduce((a, f) => ({ spaet: a.spaet + f.ueberfaellig.minuten, warten: a.warten + f.wartet.minuten }), { spaet: 0, warten: 0 }); }

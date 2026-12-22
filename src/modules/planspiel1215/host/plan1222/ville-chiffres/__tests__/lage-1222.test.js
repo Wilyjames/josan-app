@@ -53,6 +53,11 @@ describe("AU-2.2 : la cause, le délai, le prochain geste", () => {
     expect(gliedBlock(spaet, 3, auf)).toContain("kein Verlust");
     const weg = M([war({ 3: "ja", 4: "nein" })], nach); expect(weg.schritt(weg.stand.schichten[0])).toMatchObject({ stand: "verloren", verlust: true });
   });
+  it("toucher « 7,5 » : la Schicht qui manque déjà et celles qui courent encore ne se mélangent pas", () => {
+    const x = { stufen: { 1: "ja", 2: "ja", 3: "nein" } }, h = gliedBlock(M([war({ 3: "nein" }), s("b", { ...x, zeit: { von: "08:00", bis: "16:00" } }), s("c", { ...x, zeit: { von: "09:00", bis: "17:00" } })], nach), 3, auf);
+    expect(h).toContain("3 Schichten · 7,5 Std. davon fehlen schon in der Zahl oben, 15 Std. gehören zu Schichten, die noch laufen"); expect(h.match(/Fehlt oben\./g)).toHaveLength(1); expect(h.match(/Läuft noch\./g)).toHaveLength(2);
+    expect(gliedBlock(M([war({ 3: "nein" })], nach), 3, auf)).not.toMatch(/Fehlt oben|laufen/);
+  });
   it("chaque étape a son geste ; une étape plus loin déjà là ne redemande pas la précédente", () => {
     const g = (x, t = nach, o) => naechsterSchritt(x, M([x], t), o);
     expect(g(war({ 3: "ja", 4: "offen" }))).toMatchObject({ schritt: "Durchführung feststellen", stand: "wartet" });
