@@ -57,7 +57,7 @@ async function modulLesen(m, ctx) {
     if (e && e.art === "recht") return { stand: "kein_recht" };
     const grund = e && /nicht gelesen/.test(String(e.message)) ? String(e.message) : null;
     if (!grund) console.error(e);
-    return { stand: "nicht_gelesen", grund };
+    return { stand: "nicht_gelesen", grund, fehlt: Array.isArray(e && e.fehlt) ? e.fehlt : [] };
   }
 }
 

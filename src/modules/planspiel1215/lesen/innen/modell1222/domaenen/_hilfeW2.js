@@ -3,6 +3,7 @@
 //  material) pour la clé planspiel:innen_modell_1222. Ni React, ni réseau, ni horloge (« heute » est passé), ni paie.
 //  Règle unique : ce qui n'a pas été lu vaut null et se nomme dans `nichtGelesen` ; jamais 0, jamais une valeur supposée.
 // ============================================================
+import { euro as euroApp } from "../../../../../../lib/format.js";   // la monnaie n'est jamais composée à la main (n°91)
 import { txt, liste, istObj, isoTag, istFehler, namenRegel, nurSelbst, bueroSicht, baustellenIndex } from "../../_innen.js";
 import { kwGrenzen, kwVon } from "../../kw.js";
 import { adresseBauen, linkAdresse } from "../../../../../../lib/navigation/adresse.js";
@@ -133,7 +134,5 @@ export const ohneRecht = (domaene, frage) => ({ domaene, verweigert: true, frage
 /** Un montant écrit comme à l'écran (« 1.234,50 € »), ou null. Jamais inventé : seulement pour l'écran qui le montre déjà. */
 export function euro(v) {
   const n = zahl(v);
-  if (n == null) return null;
-  const [g, c] = Math.abs(n).toFixed(2).split(".");
-  return `${n < 0 ? "−" : ""}${g.replace(/\B(?=(\d{3})+(?!\d))/g, ".")},${c} €`;
+  return n == null ? null : euroApp(n).replace(/^-/, "−");
 }

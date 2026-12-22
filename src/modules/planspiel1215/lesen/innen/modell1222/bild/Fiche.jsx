@@ -17,7 +17,7 @@ function Gesten({ gesten, vorher, oeffnen }) {
     : <p key={g.id + g.name} className="el-wer">{`${g.name}: macht ${g.wer}. Dein Profil öffnet diesen Bildschirm nicht.`}</p>));
 }
 
-export function Fiche({ F, je, wahlRaum = null, onWahl, onZiel, zu, vorher, oeffnen, kopfRef, sechs = null, ort = null, kw = null }) {
+export function Fiche({ F, je, wahlRaum = null, onWahl, onZiel, zu, vorher, oeffnen, kopfRef, zusatz = null, sechs = null, ort = null, kw = null }) {
   const punkte = F.punkte || (F.zustand !== "ok" && F.grund ? [{ id: "grund", titel: F.grund, zustaendig: F.verantwortlich || (F.tuer && F.tuer.wer) || null, tuer: F.tuer && F.tuer.name, frist: F.frist, stunden: F.stunden, schwere: F.zustand }] : []);
   const fragen = F.fragen || FUENF.map(([k, frage]) => ({ frage, antwort: [F.fuenf && F.fuenf[k] || "nicht gelesen"] }));
   const links = F.links.map((id) => je.get(id)).filter(Boolean);
@@ -31,6 +31,7 @@ export function Fiche({ F, je, wahlRaum = null, onWahl, onZiel, zu, vorher, oeff
           {(typeof p.stunden === "number" || p.stundenNg) && <><dt>Stunden</dt><dd>{typeof p.stunden === "number" ? `${p.stunden.toLocaleString("de-DE")} Std. hängen daran` : "nicht berechenbar, die Uhrzeit fehlt"}</dd></>}</dl></section>)}
       {!F.raum && <h4>Was bringt es voran?</h4>}
       <div className="el-gesten">
+        {zusatz}
         {F.gesten.length ? <Gesten gesten={F.gesten} vorher={vorher} oeffnen={oeffnen} /> : !F.raum && <p className="el-wer">{F.zustand === "ok" || F.zustand === "ohne" || !links.length ? "Gerade ist nichts zu tun." : "Öffne den Eintrag unter „Gehört dazu“."}</p>}
         {wahlRaum && <button type="button" className="el-geste" data-neben="" onClick={wahlRaum.um}>{wahlRaum.offen ? "Raum wieder schließen" : "Raum ganz öffnen"}</button>}
         {F.innen && typeof onZiel === "function" && <button type="button" className="el-geste" data-neben="" onClick={() => { vorher(); onZiel(F.innen.ziel); }}>{F.innen.titel}<span aria-hidden="true">→</span></button>}
@@ -40,6 +41,7 @@ export function Fiche({ F, je, wahlRaum = null, onWahl, onZiel, zu, vorher, oeff
       {F.weg && <><h4>Sein Weg</h4><ol className="gb-weglein">{F.weg.map((s) => <li key={s.name} data-z={s.zustand}><b>{s.name}</b><span>{s.text}</span></li>)}</ol></>}
       {F.bedingungen.length > 0 && <><h4>Voraussetzungen</h4><ul className="el-bed">{F.bedingungen.map((b) => <li key={b.id} data-z={b.zustand}><i aria-hidden="true">{ZEICHEN[b.zustand]}</i><b>{b.titel || b.name}<span className="el-sr">{`: ${WORT[b.zustand]}`}</span></b>{b.text && <span>{`${b.text} · ${b.wer}`}</span>}</li>)}</ul></>}
       {!eins && antworten}
+      {F.vierDaten && F.vierDaten.length > 0 && <><h4>Vier Daten je Fakt</h4><dl data-el-vier-daten="">{F.vierDaten.map((f) => <div key={f.name} className="el-frage"><dt>{f.name}</dt>{f.zeilen.map((z) => <dd key={z.name}>{`${z.name}: ${z.text}`}</dd>)}</div>)}</dl></>}
       {(F.inhalte || []).length > 0 && INHALTE.map(([art, titel]) => { const l = F.inhalte.filter((x) => (GRUPPE[x.art] || "sonst") === art); const kurz = l.length <= 12; return l.length ? <details key={art} className="gb-mehr" open={kurz}><summary>{`${titel} (${l.length.toLocaleString("de-DE")})`}</summary><ul className="gb-inhalte">{l.map((x) => <li key={x.id}>{x.ziel ? <a href={x.ziel} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return; vorher(); if (oeffnen(pfadVon(x))) e.preventDefault(); }}>{x.name}<span aria-hidden="true">→</span></a> : <b>{x.name}</b>}
         {(typeof x.anzahl === "number" || x.stand) && <span>{[typeof x.anzahl === "number" ? `${x.anzahl.toLocaleString("de-DE")}${art === "ablauf" ? " laufen" : " offen"}` : null, x.stand].filter(Boolean).join(" · ")}</span>}</li>)}</ul></details> : null; })}
       {links.length > 0 && <details className="gb-mehr" open={links.length <= 12}><summary>{`${F.raum ? "In diesem Raum" : "Gehört dazu"} (${links.length.toLocaleString("de-DE")})`}</summary><div className="el-links">{links.map((l) => <button key={l.id} type="button" onClick={() => onWahl(l.id)}>{l.name}{l.art === "schicht" && l.unter ? `, ${l.unter.split(",")[1].split(" · ")[0].trim()}` : ""}</button>)}</div></details>}

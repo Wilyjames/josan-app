@@ -37,40 +37,40 @@ Chaînes : `abwesenheit`, `baustellenende`, `neuer_auftrag`, `aufnahme`, `audit_
 
 | Dossier | Nom | État | Écran | Lignes | Lu par |
 |---|---|---|---|---:|---|
-| `abschluss` | Abschluss | im Konzept | `lohnmonat` | 6 |  |
+| `abschluss` | Abschluss | im Konzept | `lohnmonat` | 6 | K2 (abschluss) |
 | `abwesenheit` | Abwesenheit | im Konzept | `abwesenheiten` | 26 | K1 (abwesenheit) |
 | `anforderungen` | Anforderungen | im Konzept | `msgs` | 6 | K1 (anforderungen) |
-| `anschlaege` | Anschläge | im Konzept | `projekte` | 6 |  |
+| `anschlaege` | Anschläge | im Konzept | `projekte` | 6 | K2 (anschlaege) |
 | `antraege` | Anträge | im Konzept | `antr` | 26 | K1 (antraege) |
 | `arbeitsunfall` | Arbeitsunfall | im Konzept | `fzereignis` | 8 | K1 (arbeitsunfall) |
-| `assistent` | Josan | im Konzept | `assistent` | 14 |  |
-| `audit` | Audit | im Konzept | `abweichungen` | 28 |  |
+| `assistent` | Josan | im Konzept | `assistent` | 14 | K3 (assistent) |
+| `audit` | Audit | im Konzept | `abweichungen` | 28 | K3 (audit) |
 | `autopilotPlanung` | Autopilot der Planung | neu seit dem 13.12. | `plan` | 0 | K1 (einsatzsteuerung) |
 | `autopilotRessourcen` | Autopilot der Ressourcen | neu seit dem 13.12. |  | 0 |  |
 | `bautagebuch` | Bautagebuch | im Konzept | `berichte` | 4 | K1 (bautagebuch) |
 | `bestaetigung` | Bestätigung | im Konzept | `unbest` | 16 | K1 (bestaetigung) |
-| `chat` | Chat | im Konzept | `msgs` | 34 |  |
+| `chat` | Chat | im Konzept | `msgs` | 34 | K3 (chat) |
 | `cockpitMetier` | Cockpit der Fachprofile | im Konzept, technique |  | 0 |  |
 | `dateien` | Dateien | im Konzept | `datencenter` | 19 |  |
-| `datencenter` | Datencenter | im Konzept | `datencenter` | 11 |  |
+| `datencenter` | Datencenter | im Konzept | `datencenter` | 11 | K3 (datencenter) |
 | `demo` | Übungsdaten | im Konzept, technique |  | 0 |  |
-| `diagnose` | Diagnose | im Konzept | `diagnose` | 7 |  |
+| `diagnose` | Diagnose | im Konzept | `diagnose` | 7 | K3 (diagnose) |
 | `dispoteam` | Dispo-Team | im Konzept | `msgs` | 18 | K1 (dispoteam) |
 | `dokumentation` | Dokumentation | im Konzept | `dokumentation` | 5 |  |
 | `durchfuehrung` | Durchführung | im Konzept | `durchfuehrung` | 15 | K1 (durchfuehrung) |
 | `einsatzsteuerung` | Einsatzsteuerung | im Konzept | `plan` | 35 | K1 (einsatzsteuerung) |
-| `erfahrung` | Erfahrung | im Konzept | `qmcockpit` | 3 |  |
+| `erfahrung` | Erfahrung | im Konzept | `qmcockpit` | 3 | K3 (erfahrung) |
 | `fahrgemeinschaft` | Fahrgemeinschaft | im Konzept | `fahrgemeinschaft` | 25 | K3 (fahrgemeinschaft) |
 | `fuhrpark` | Fuhrpark | im Konzept | `fzliste` | 47 | K3 (fuhrpark) |
 | `gemeinsam` | Gemeinsame Bausteine | im Konzept, technique |  | 0 |  |
 | `geraet` | Gerät und Berechtigungen | im Konzept, technique |  | 0 |  |
 | `kennzahlenSchirm` | Kennzahlen | im Konzept, technique |  | 0 |  |
-| `ketten` | Ketten | im Konzept | `koord` | 9 |  |
+| `ketten` | Ketten | im Konzept | `koord` | 9 | K2 (ketten) |
 | `konto` | Konto | im Konzept | `konto` | 4 |  |
-| `koordination` | Koordination | im Konzept | `koord` | 28 |  |
-| `kraftstoff` | Kraftstoff | im Konzept | `fuel` | 65 |  |
-| `ln` | Leistungsnachweise | im Konzept | `ln` | 64 |  |
-| `lohn` | Lohn | im Konzept | `lohnmonat` | 48 |  |
+| `koordination` | Koordination | im Konzept | `koord` | 28 | K2 (koordination) |
+| `kraftstoff` | Kraftstoff | im Konzept | `fuel` | 65 | K2 (kraftstoff) |
+| `ln` | Leistungsnachweise | im Konzept | `ln` | 64 | K2 (ln) |
+| `lohn` | Lohn | im Konzept | `lohnmonat` | 48 | K2 (lohn) |
 | `ma` | Mitarbeiter-App | im Konzept | `unbest` | 20 | K1 (ma_heute) |
 | `ma-design` | Mitarbeiter-App · Rahmen | im Konzept | `unbest` | 5 | K1 (ma_heute) |
 | `ma-einreichen` | Einreichen | im Konzept | `antr` | 12 | K1 (ma_einreichen) |
@@ -86,32 +86,32 @@ Chaînes : `abwesenheit`, `baustellenende`, `neuer_auftrag`, `aufnahme`, `audit_
 | `material` | Material | im Konzept | `material` | 49 | K3 (material) |
 | `mitteilungen` | Mitteilungen | im Konzept | `msgs` | 11 | K1 (ma_lesen) |
 | `navigation` | Navigation | im Konzept, technique |  | 0 |  |
-| `notation` | Notation | im Konzept | `notation` | 13 |  |
-| `notifications` | Benachrichtigungen | im Konzept | `lage` | 146 |  |
+| `notation` | Notation | im Konzept | `notation` | 13 | K3 (notation) |
+| `notifications` | Benachrichtigungen | im Konzept | `lage` | 146 | K3 (notifications) |
 | `papierkorb` | Papierkorb | im Konzept | `speicher` | 2 |  |
 | `pflichten` | Pflichten | im Konzept | `dokumente` | 1 |  |
 | `phasec` | Akten und Checklisten | im Konzept | `dokumente` | 6 |  |
 | `planspiel1215` | Planspiel | neu seit dem 13.12. |  | 0 |  |
 | `postfachDomaenen` | Postfächer | im Konzept | `postfach` | 4 |  |
-| `projekte` | Projekte | im Konzept | `projekte` | 49 |  |
-| `projektierung` | Projektierung | im Konzept | `projekte` | 21 |  |
+| `projekte` | Projekte | im Konzept | `projekte` | 49 | K2 (projekte) |
+| `projektierung` | Projektierung | im Konzept | `projekte` | 21 | K2 (projektierung) |
 | `pwa` | App-Aktualisierung | im Konzept, technique |  | 0 |  |
 | `rechte` | Rechte | im Konzept | `konto` | 3 |  |
 | `rueckgaengig` | Rückgängig | im Konzept | `verlauf` | 1 |  |
 | `schale` | Rahmen der App | im Konzept, technique |  | 0 |  |
 | `signale1216` | Signale | neu seit dem 13.12. |  | 0 |  |
 | `smart` | Smart | im Konzept | `lage` | 14 |  |
-| `stammdaten` | Stammdaten | im Konzept | `stamm` | 22 |  |
+| `stammdaten` | Stammdaten | im Konzept | `stamm` | 22 | K3 (stammdaten) |
 | `statistik` | Statistik | im Konzept | `finanzen` | 19 |  |
 | `suche` | Suche | im Konzept, technique |  | 0 |  |
-| `tagesbericht` | Tagesberichte und Netz | im Konzept | `tagesberichte_team` | 74 |  |
+| `tagesbericht` | Tagesberichte und Netz | im Konzept | `tagesberichte_team` | 74 | K2 (tagesbericht) |
 | `telPremium` | Ansicht für das Telefon | neu seit dem 13.12. |  | 0 |  |
 | `todo` | Aufgaben | im Konzept | `todosall` | 12 |  |
 | `tutorial` | Einführung | im Konzept, technique |  | 0 |  |
 | `tutorial-integriert` | Einführung im Bild | im Konzept, technique |  | 0 |  |
 | `unterkunft` | Unterkunft | im Konzept | `unterkunft` | 41 | K3 (unterkunft) |
 | `v2` | Fähigkeiten des Zwillings | neu seit dem 13.12. |  | 0 |  |
-| `verlauf` | Verlauf | im Konzept | `verlauf` | 2 |  |
+| `verlauf` | Verlauf | im Konzept | `verlauf` | 2 | K3 (verlauf) |
 | `verwaltung` | Verwaltung | im Konzept | `stamm` | 51 |  |
 | `wochenplan` | Wochenplan | neu seit dem 13.12. | `plan` | 0 | K1 (einsatzsteuerung) |
 | `zeitbefund` | Zeitbefund | im Konzept | `durchfuehrung` | 25 | K1 (zeitbefund) |

@@ -15,7 +15,7 @@
 //  (Urlaub, Krank…) s'écrit « Abwesenheit », jamais son motif ; les Checkins ne sont pas lus (ils disent une absence).
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, innenSchluessel,
+  NICHT_GELESEN, leerWort, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
 } from "./_innen.js";
 import { kwGrenzen, kwVon, inKw, standKw } from "./kw.js";
@@ -57,6 +57,7 @@ export function lesenInnenAntraege(quellen = {}, { profil = null, heute = null, 
   void namen;   // la règle des noms est namenRegel
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
+  const leer = leerWort(q);
   const tag = isoTag(heute) || null;
   // la KW du curseur de la ville (opt.kw, « 2026-W51 ») ; sans elle, celle du jour
   const g = kw || tag ? kwGrenzen(kw || kwVon(tag)) : null;
@@ -81,8 +82,8 @@ export function lesenInnenAntraege(quellen = {}, { profil = null, heute = null, 
     // M1 : un Mitarbeiter ne voit que SES Anträge, ou un Schichttausch qui le vise (jamais l'absence d'un collègue)
     if (!sicht(a.mitarbeiterId) && !(art === "Schichttausch" && sicht(a.zielMitarbeiterId))) continue;
     const id = `antrag:${txt(a.id)}`;
-    objekte.push({ id, art: "antrag", titel: art, zustand: st || NICHT_GELESEN, zustandText: art === "Schichttausch" && st === "genehmigt" && werteEchtAn() ? TAUSCH_OFFEN_TEXT : STATUS_TEXT[st] || st || NICHT_GELESEN,
-      stand: txt(a.updatedAt || a.createdAt) || NICHT_GELESEN, werte: { erstellt: erstellt || NICHT_GELESEN }, innen: null });
+    objekte.push({ id, art: "antrag", titel: art, zustand: st || NICHT_GELESEN, zustandText: art === "Schichttausch" && st === "genehmigt" && werteEchtAn() ? TAUSCH_OFFEN_TEXT : STATUS_TEXT[st] || st || leer("", a, "status"),
+      stand: txt(a.updatedAt || a.createdAt) || NICHT_GELESEN, werte: { erstellt: leer(erstellt, a, "createdAt") }, innen: null });
     if (txt(a.mitarbeiterId) && sicht(a.mitarbeiterId)) { links.push({ von: id, nach: `mitarbeiter:${txt(a.mitarbeiterId)}`, art: "beantragt_von" }); N.add(txt(a.mitarbeiterId), txt(a.name)); }
     if (art === "Schichttausch" && txt(a.zielMitarbeiterId) && sicht(a.zielMitarbeiterId)) { links.push({ von: id, nach: `mitarbeiter:${txt(a.zielMitarbeiterId)}`, art: "tausch_mit" }); N.add(txt(a.zielMitarbeiterId), ""); }
     if (art === "Schichttausch") {

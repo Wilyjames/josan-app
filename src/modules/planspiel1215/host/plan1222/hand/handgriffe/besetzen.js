@@ -1,0 +1,108 @@
+// ============================================================
+//  PLAN 1222 · HAND — EINE PERSON IN EINE SCHICHT SCHREIBEN (Wochenplan), ohne gemeldete Abwesenheit.
+//  Zelle leer : la porte de l'app `planSchreibenTuer` (son contrôle, son attente du serveur, son Verlauf), retour `planZuruecknehmenTuer`.
+//  Zelle besetzt (`statt`) : `ersatzEinsetzen` / `ersatzZurueck` de l'app : le nouveau nom va dans « abgerechnet als », comme à la main.
+//  Avant : les mêmes juges que le Wochenplan (Nachweise, doppelt, Arbeitszeit, Vertrag, Monat zu). Rien n'est écrit à côté de updateWeek.
+//  La personne reçoit la Schicht avec « Plan senden » (règle de l'app) ; qui avait déjà zugesagt apprend tout de suite qu'il n'y va plus.
+// ============================================================
+import { ART } from "../_vertrag.js";
+import { txt, gleich, datum, wocheText, TAGE, tagIso, HandNein, HandUnklar, neinWenn, eingeplantUrteil } from "../form.js";
+import { wocheStellen } from "./plan.js";
+
+const ort = (w) => ({ block: Number(w.block), tag: Number(w.tag), pi: Number(w.pi) });
+const appWoche = (p, tag) => ((p.fenster() || {}).weeks || []).find((x) => x && x.tag === tag) || null;
+const titelVon = (woche, w) => { const b = (woche.blocks || [])[Number(w.block)] || {}; return txt((b.titles || [])[Number(w.tag)]); };
+
+/** La semaine telle que la porte doit la voir : seulement CETTE Baustelle et CETTE ligne libre (les autres noms restent, pour « doppelt »). */
+export function nurDieseZeile(woche, { block, tag, pi }) {
+  return { ...woche, blocks: (woche.blocks || []).map((b, bi) => (bi !== block ? { ...b, titles: (b.titles || []).map((t, i) => (i === tag ? "" : t)) }
+    : { ...b, pers: (b.pers || []).map((z, i) => (i === pi || !z || !z.perDay ? z : { ...z, perDay: z.perDay.map((c, d) => (d === tag && c && !txt(c.gemeldet) && !txt(c.abgerechnet) ? { ...c, funktion: "" } : c)) })) })) };
+}
+/** Un geste sur la semaine de l'app, puis la réponse du serveur ; `mut(week)` rend false s'il n'a rien pu poser. */
+async function schreiben(p, w, e, mut) {
+  const f = p.fenster(), best = e.bestaetigung(f.wocheFertig), seit = best.marke();
+  let lief = false, gesetzt = false;
+  f.updateWeek(w.weekTag, (x) => { lief = true; gesetzt = mut(x) !== false; });
+  for (let i = 0; i < 20 && !lief; i += 1) await p.warten(100);
+  if (!lief) throw new HandNein("Der Wochenplan hat nicht geantwortet. Bitte den Plan prüfen.");
+  if (!gesetzt) throw new HandNein("Die Schicht wurde gerade geändert. Nichts wurde geschrieben.");
+  const b = await best.warten(w.weekTag, seit);
+  return b && b.ok === true ? null : { hart: !!(b && b.hart), text: txt(b && b.refus && b.refus.text) || "Der Server hat das Speichern nicht bestätigt." };
+}
+const warteAufName = async (p, m, w, name) => { for (let i = 0; i < 20; i += 1) { const x = appWoche(p, w.weekTag); if (!x || gleich((m.lage(x, ort(w)) || {}).abwesender, name)) return; await p.warten(100); } };
+
+export const besetzen = {
+  art: ART.besetzen, titel: "Person einplanen", bereich: "plan", neu: [["plan"], ["bestaetigung"]],
+  async lesen(w, p) {
+    const [m, woche] = await Promise.all([p.plan(), p.woche(w.weekTag)]);
+    if (!woche) return null;
+    const l = m.lage(woche, ort(w));
+    return l ? { person: l.abwesender, funktion: l.funktion, datum: tagIso(woche.monday, w.tag), baustelle: titelVon(woche, w) } : { person: "", funktion: "", datum: "", baustelle: "" };
+  },
+  pruefen(w, l, p) {
+    if (!l.datum) return { schirm: "Diese Zeile gibt es im Wochenplan nicht. Neue Zeilen legst du dort an." };
+    if (l.person && !txt(w.statt)) return { veraltet: `In dieser Schicht steht schon ${l.person}.` };
+    if (txt(w.statt) && !gleich(l.person, w.statt)) return { veraltet: l.person ? `In dieser Schicht steht jetzt ${l.person}.` : "Diese Schicht ist inzwischen frei." };
+    if (gleich(l.person, w.name)) return `${w.name} steht schon in dieser Schicht.`;
+    if (!l.person && !l.baustelle) return { schirm: "An diesem Tag steht hier keine Schicht. Neue Schichten legst du im Wochenplan an." };
+    if (!l.funktion) return { schirm: "Für diese Zeile ist keine Funktion eingetragen. Bitte zuerst im Wochenplan." };
+    const f = p.fenster();
+    if (!f || typeof f.updateWeek !== "function") return { schirm: "Der Wochenplan ist hier nicht geladen." };
+    const r = eingeplantUrteil(f, { name: w.name, maId: w.maId, datum: l.datum, funktion: l.funktion }, w.weekTag);
+    if (r.ok === false) return `${w.name} darf für diese Schicht nicht eingeplant werden${r.text ? `: ${r.text}` : ""}.`;
+    if (r.ok === null && f.week && f.week.tag === w.weekTag) return `Die App konnte nicht prüfen, ob ${w.name} hier eingeplant werden darf.`;
+    return "";
+  },
+  satz: (w, l) => `${w.name} ${txt(w.statt) ? `arbeitet statt ${w.statt}` : "arbeitet"} am ${TAGE[Number(w.tag)] || "Tag"}, ${l && l.datum ? datum(l.datum) : wocheText(w.weekTag)}${l && l.baustelle ? `, auf ${l.baustelle}` : ""}.`,
+  betroffen: (w) => [w.statt, w.name],
+  zurueck: { moeglich: true, satz: "Rückgängig möglich, solange niemand die Schicht danach ändert." },
+  async tun(w, l, p) {
+    const f = await wocheStellen(p, w.weekTag), [m, e] = await Promise.all([p.plan(), p.einplanen()]), wer = p.wer(), O = ort(w), woche = appWoche(p, w.weekTag);
+    if (!woche) throw new HandNein("Der Wochenplan ist nicht gelesen.");
+    if (!gleich((m.lage(woche, O) || {}).abwesender, l.person)) throw new HandNein("Der Plan auf diesem Gerät ist nicht der letzte Stand. Bitte neu laden.");
+    if (e.schonDa(woche, O, w.name)) throw new HandNein(`${w.name} ist an diesem Tag schon eingeplant.`);
+    const urteil = eingeplantUrteil(f, { name: w.name, maId: w.maId, datum: l.datum, funktion: l.funktion }, w.weekTag);
+    if (urteil.ok !== true) throw new HandNein(urteil.ok === false ? `${w.name} darf hier nicht eingeplant werden${urteil.text ? `: ${urteil.text}` : ""}.` : "Die App konnte die Person nicht prüfen. Nichts wurde geändert.");
+    const nein = e.stundenNein({ week: woche, ...O, name: w.name, stammdaten: f.stammdaten, drole: wer.drole, wochen: f.weeks, feld: l.person ? "abgerechnet" : "gemeldet" });
+    if (nein) throw new HandNein(nein);
+    if (!l.person) {
+      const best = e.bestaetigung(f.wocheFertig), seit = best.marke();
+      let r;
+      try { r = await e.schreiben({ weeks: () => [nurDieseZeile(woche, O)], stammdaten: () => f.stammdaten, darf: f.darf, updateWeek: (i, mut) => f.updateWeek(w.weekTag, mut), bestaetigung: best })({ was: "plane", person: w.name, ort: l.baustelle, zeit: { iso: l.datum }, funktion: l.funktion, von: wer.name }); }
+      catch (x) { if (["nicht_bestaetigt", "wartet_auf_verbindung"].includes(x && x.code)) throw new HandUnklar(x.message); throw x; }
+      const b = await best.warten(w.weekTag, seit);
+      if (!b || b.ok !== true) throw b && b.hart ? new HandNein(b.refus.text) : new HandUnklar(txt(b && b.refus && b.refus.text));
+      await warteAufName(p, m, w, w.name);
+      return { merk: { tuer: r }, hinweis: `${w.name} bekommt die Schicht mit « Plan senden ».` };
+    }
+    if (await e.monatZu(l.datum)) throw new HandNein("Der Monat ist abgeschlossen: keine Änderung mehr möglich.");
+    const zugesagt = await e.hatZugesagt(woche, w).catch(() => false), id = e.idVon(f.stammdaten, w.name, w.maId), altId = m.zelle(woche, O);
+    let vorher = null, nachher = null;
+    const fehler = await schreiben(p, w, e, (x) => { const r = m.einsetzen(x, { ...O, abwesender: w.statt, ersatz: w.name, ersatzMaId: id }); if (r.refus) return false; vorher = r.vorher; nachher = r.nachher; return m.uebernehmen(x, r.woche, O, r.nachher); });
+    if (fehler) {
+      if (fehler.hart) f.updateWeek(w.weekTag, (x) => { const r = m.zurueck(x, { ...O, vorher, nachher }); if (!r.refus) m.uebernehmen(x, r.woche, O, r.nachher); });
+      throw fehler.hart ? new HandNein(fehler.text) : new HandUnklar(fehler.text);
+    }
+    await warteAufName(p, m, w, w.name);
+    const spur = { woche: w.weekTag, block: O.block, tag: O.tag, baustelle: l.baustelle || "—", funktion: l.funktion || null };
+    await p.verlauf({ domaene: "plan", aktion: "schicht_zugewiesen", ref: w.weekTag, vorher: l.person, nachher: w.name, details: { ...spur, maId: id || null, ueber: "planspiel" } }).catch(() => {});
+    const altMa = altId || e.idVon(f.stammdaten, w.statt, "");
+    if (altMa) await e.nichtMehrDabei({ maId: altMa, zugesagt, weekTag: w.weekTag, ...O, baustelle: l.baustelle, wi: f.weeks.indexOf(woche) }).catch(() => {});
+    return { merk: { vorher, nachher }, hinweis: `${w.name} bekommt die Schicht mit « Plan senden ».${zugesagt ? ` ${w.statt} hatte zugesagt und bekommt Bescheid.` : ""}` };
+  },
+  async rueck(w, merk, p) {
+    const f = p.fenster(), e = await p.einplanen(), m = await p.plan(), wer = p.wer(), O = ort(w);
+    if (!f || typeof f.updateWeek !== "function") throw new HandNein("Der Wochenplan ist hier nicht geladen.");
+    if (merk.tuer) { neinWenn(await e.zurueck({ weeks: () => p.fenster().weeks, updateWeek: (i, mut) => f.updateWeek(w.weekTag, mut), bestaetigung: e.bestaetigung(f.wocheFertig) })({ von: wer.name, ergebnis: merk.tuer })); return; }
+    const woche = appWoche(p, w.weekTag), tag = woche ? tagIso(woche.monday, w.tag) : "";
+    if (tag && await e.monatZu(tag)) throw new HandNein("Der Monat ist abgeschlossen: keine Änderung mehr möglich.");
+    if (woche && e.schonDa(woche, O, w.statt)) throw new HandNein(`${w.statt} ist an diesem Tag inzwischen woanders eingeplant. Bitte zuerst den späteren Schritt zurücknehmen.`);
+    const fehler = await schreiben(p, w, e, (x) => { const r = m.zurueck(x, { ...O, vorher: merk.vorher, nachher: merk.nachher }); return r.refus ? false : m.uebernehmen(x, r.woche, O, r.nachher); });
+    if (fehler) {
+      if (fehler.hart) f.updateWeek(w.weekTag, (x) => { const r = m.zurueck(x, { ...O, vorher: merk.nachher, nachher: merk.vorher }); if (!r.refus) m.uebernehmen(x, r.woche, O, r.nachher); });
+      throw fehler.hart ? new HandNein(fehler.text) : new HandUnklar(fehler.text);
+    }
+    await p.verlauf({ domaene: "plan", aktion: "schicht_zugewiesen", ref: w.weekTag, vorher: w.name, nachher: w.statt, details: { woche: w.weekTag, block: O.block, tag: O.tag, rueckgaengig: true, ueber: "planspiel" } }).catch(() => {});
+  },
+  ziel: (w) => ({ view: "plan", weekTag: w.weekTag, bi: Number(w.block) }), zielName: "Wochenplan",
+};

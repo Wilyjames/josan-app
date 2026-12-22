@@ -261,12 +261,12 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
   const malen = () => {
     const s = app._innenSchicht; if (!s) return;
     s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtMit} standZusatz={standZusatz} kopfZeile={zeitZeile()}
-      fokusHalten={innenDomaeneAn("ablauf", an)} {...(s.Fuss ? { fuss: <s.Fuss {...s.fussProps} {...fussDazu(s)} /> } : {})} />);   // ABLÄUFE 1218 : clé AUS, la couche d'hier · PLANSPIEL 1221 : sans pied, la couche d'hier
+      fokusHalten={innenDomaeneAn("ablauf", an)} {...(s.Fuss ? { [s.fussOben ? "fussOben" : "fuss"]: <s.Fuss {...s.fussProps} {...fussDazu(s)} /> } : {})} />);   // ABLÄUFE 1218 : clé AUS, la couche d'hier · PLANSPIEL 1221 : sans pied, la couche d'hier
   };
   // PLANSPIEL 1221 : le pied du lieu ouvert (host/innenPied1221.js), chargé à la demande ; ses props relues à chaque rendu (dazu)
   const fussDazu = (s) => { try { return s.pied && typeof s.pied.dazu === "function" ? s.pied.dazu(app) || {} : {}; } catch { return {}; } };
   const fussLaden = (s, f) => {
-    Promise.resolve().then(() => f.pied.laden()).then((F) => { if (app._innenSchicht === s && typeof F === "function") { s.Fuss = F; s.pied = f.pied; s.fussProps = f.props; malen(); } }, () => { /* pas chargé : la couche d'hier */ });
+    Promise.resolve().then(() => f.pied.laden()).then((F) => { if (app._innenSchicht === s && typeof F === "function") { s.Fuss = F; s.pied = f.pied; s.fussProps = f.props; s.fussOben = f.oben === true; malen(); } }, () => { /* pas chargé : la couche d'hier */ });
   };
   const schliessen = () => {
     const s = app._innenSchicht; app._innenSchicht = null;
@@ -285,7 +285,7 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     // ABLÄUFE 1218 : lecture seule (la ville n'a pas de fiche « ablauf.* » à régler) ; aucun quartier dans le fil — un Ablauf n'en a
     // pas, et PL.heim d'un id inconnu de la ville rend son repli (« Regler »), qui serait inventé : le fil est « Stadt › <Ablauf> »
     const ablauf = w.ref && typeof w.ref === "object" && w.ref.domaene === "ablauf";
-    app._innenSchicht = { wurzel, props: { start: w.ref, startTitel: zentrale ? "Autopilot" : txt(titel) || null, viertel: zentrale || ablauf ? null : txt(viertel) || null, thema: "dunkel", stand: 0, seite: fragenSeite(id),
+    app._innenSchicht = { wurzel, props: { elementId: txt(id), start: w.ref, startTitel: zentrale ? "Autopilot" : txt(titel) || null, viertel: zentrale || ablauf ? null : txt(viertel) || null, thema: "dunkel", stand: 0, seite: fragenSeite(id),
       zu: () => { schliessen(); if (zu) zu(); }, einstellen: einstellen && !ablauf ? () => { schliessen(); einstellen(); } : null } };
     malen();
     const f = piedFuer(id, an ? { an } : {}); if (f) fussLaden(app._innenSchicht, f);   // PLANSPIEL 1221 (clés AUS : rien)

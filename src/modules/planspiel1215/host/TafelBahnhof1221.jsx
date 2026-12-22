@@ -13,13 +13,16 @@
 //  Clé fix:planspiel_l2_ecrans_v2_1221 (livrée AUS, pas de ligne dans plan.js) : AUS = la section ci-dessus à l'octet, aucun module
 //  V2 chargé (import() dynamique, jamais exécuté) ; AN = §6.2/§6.3/§6.4/§6.7 montrent V2Tafel, §4.2 V2BelegStand (+ V2Nachweis).
 // ============================================================
-import React, { useEffect, useRef, useState } from "react";
+import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { GLIEDER } from "../../zwillingRegler/stundenKette.js";
 import { anteileAusHistorie } from "../../zwillingRegler/leitstand/kette.js";
 import { wirkungGemessen } from "../../zwillingRegler/q6/wirkung.js";
 import { WirktAuf } from "../../zwillingRegler/q6/WirktAuf.jsx";
+import { planKonzeptAn } from "./plan1222/tor.js";
 import { TEILE, NUR_SICHTBAR, NACHWEIS_SCHALTER, teilZustand } from "./tafelBahnhof1221.js";
+
+const Prognose = lazy(() => import("./plan1222/optimum/Bahnhof.jsx"));   // PLAN 22.12 (clé planspiel:plan_konzept_1222 ; AUS : jamais chargé)
 
 export const TAFEL_BAHNHOF_CSS = `
 .ps1215 .pli-v2tafel{margin:.75rem 0 0;padding:.75rem;border:1px solid var(--ps-rand,#1D3549);border-radius:1rem;background:var(--ps-kn,#13283A);color:var(--tx-body,#B9CEDC);line-height:1.45;font-size:var(--fs-md)}
@@ -158,6 +161,7 @@ export function TafelBahnhof({ nr, historie = null, an }) {
       <style>{TAFEL_BAHNHOF_CSS}</style>
       <h2>{TEXT.titel} · {kopf}</h2>
       <p>{TEXT.intro}</p>
+      {(an ? planKonzeptAn(an) : planKonzeptAn()) ? <Suspense fallback={<p role="status">{TEXT.laedt}</p>}><Prognose nr={nr} historie={historie} /></Suspense> : null}
       <h3>{TEXT.teile}</h3>
       <ul className="pli-v2teile">{TEILE.map((t) => (
         <li key={t.teil} data-teil={t.teil} data-zustand={z[t.teil]}><b>{t.wort}</b> · {z[t.teil] === "an" ? TEXT.an : TEXT.aus}</li>))}</ul>
