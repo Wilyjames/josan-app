@@ -129,8 +129,10 @@ describe("perf:zwilling_eine_hand_lesen_1222", () => {
     const corps = (f, name) => { const src = fs.readFileSync(f, "utf8"); const i = src.indexOf(`create or replace function public.${name}(`); const a = src.indexOf("$$", i) + 2; return src.slice(a, src.indexOf("$$", a)); };
     const prosrc = async (n) => (await q("select prosrc from pg_proc where proname = $1", [n]))[0]?.prosrc;
     const lesenAlt = corps("supabase/migrations/20261213740400_zwilling_band_eine_hand.sql", "zwilling_eine_hand_lesen");
+    // le corps du 19.12, à la seule ligne d'aiguillage de P8 près (20261222125400, perf:zwilling_stufe5_1222)
+    const stufen = async () => (await prosrc("zwilling_autonomie_stufen")).split("\n").filter((z) => z !== "  if public.perf_zwilling_stufe5_1222_an() then return query select * from public.zwilling_autonomie_stufen_1222(); return; end if;   -- C2-VITESSE-SERVEUR 1222").join("\n");
     const stufenAlt = corps("supabase/migrations/20261219670000_selbst_stopp_deckel_1219.sql", "zwilling_autonomie_stufen");
-    expect(await prosrc("zwilling_autonomie_stufen")).toBe(stufenAlt);
+    expect(await stufen()).toBe(stufenAlt);
     // l'aiguillage : le corps d'hier + UNE ligne
     const ein = (await prosrc("zwilling_eine_hand_lesen")).split("\n");
     expect(ein.filter((z) => /perf_zwilling_eine_hand_lesen_1222_an/.test(z)).length).toBe(1);
@@ -139,7 +141,7 @@ describe("perf:zwilling_eine_hand_lesen_1222", () => {
     await karte({ [NEU]: "an" }); expect((await lesen()).r).not.toMatch(/^fehler/);
     for (let i = 0; i < 2; i++) await W.exec(lies(INV));
     expect(await prosrc("zwilling_eine_hand_lesen")).toBe(lesenAlt);
-    expect(await prosrc("zwilling_autonomie_stufen")).toBe(stufenAlt);
+    expect(await stufen()).toBe(stufenAlt);
     expect((await q("select count(*)::int n from pg_proc where proname in ('perf_zwilling_eine_hand_lesen_1222_an', 'zwilling_eine_hand_lesen_1222')"))[0].n).toBe(0);
     expect((await lesen()).r).not.toMatch(/^fehler/);
     await W.exec(lies(MIG));
