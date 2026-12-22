@@ -1,4 +1,4 @@
-# État C2-GARDES-RETRAIT-4 — 22.12.2026 01:57Z
+# État C2-GARDES-RETRAIT-4 — 22.12.2026 03:20Z
 
 ## Mission reçue
 Remise compte2/REMISE-GARDES-2.md, suite : points 1, 3, 4, 7 ; point 8 suite (niveau4, selbst, pupitre Planspiel) ;
@@ -21,8 +21,9 @@ _kasten-ohne-paie/garde-statique. Base : h80 reprise/c2-hotfix-h80-1221 04265897
 Les 8 se fusionnent sans conflit deux à deux et sur la prod h84 (9be3292e52). Aucune migration, aucune clé neuve.
 Voisins : arbre union h80+p1…p6 contre h80, 13 387 tests UTC et Berlin : 0 échec nouveau.
 
-## EN COURS
-Rien (pas de commande lancée, worktrees du scratchpad retirés).
+## EN COURS (vague 2, base h86 a638160e5b — p1…p8 en prod, n°187)
+Ordre COORD2 03:18Z : (1) ~300 bancs à filtre PAIE_NAME, (2) instantanés de paie fichenIndex/schalterManifest, (3) points 2 et 5, (4) pglite-ausschluss.
+Commencé : (1) relevé des motifs.
 
 ## RESTE (dans l'ordre)
 Voir compte2/REMISE-GARDES-4.md : ~300 bancs à filtre PAIE_NAME ; instantanés de paie de fichenIndex/schalterManifest
