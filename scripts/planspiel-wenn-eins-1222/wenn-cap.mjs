@@ -49,7 +49,7 @@ async function lauf(breite, id, an) {
       await zu("[data-wo]"); await page.waitForTimeout(400); await bild("6-moeglichkeiten");
       await zu("[data-wo-glieder]"); await page.waitForTimeout(300); await bild("7-glieder");
       await page.click('[data-wo-stadt="start"]'); await zu("[data-wo-stadt]");
-      for (let i = 2; i <= 9; i += 1) { await page.waitForTimeout(1100); await bild(`8-stadt-${i - 1}`); const w = await page.$("[data-wo-weiter]"); if (!w || (await w.textContent()) === "Fertig") break; await w.click(); }
+      for (let i = 2; i <= 9; i += 1) { await page.waitForTimeout(1100); await bild(`8-stadt-${i - 1}`); const w = page.locator("[data-wo-weiter]"); if ((await w.textContent()) === "Fertig") break; await w.click(); }
     }
   }
   TEXT[`${id}-${breite}`] = { fehler, ...(await page.evaluate(() => ({ text: (document.querySelector(".pl-frage") || document.body).innerText.replace(/\n{2,}/g, "\n"), breiter: [...document.querySelectorAll(".pl-frage *")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === "visible" && e.clientWidth > 0).length,
