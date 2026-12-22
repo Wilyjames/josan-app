@@ -239,7 +239,7 @@ import { lageFuer, lageQuellenAus } from "../lib/smart/lage.js";
 import { dossierFuer } from "../lib/smart/dossier.js";
 // Clause 407, lot N1 : l'adresse de l'endroit (chemin, Retour, lien).
 import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment, WOCHEN_SICHTEN, maAdresseBauen, maAdresseLesen, MA_START_TAB, ansichtVerweigertText } from "../lib/navigation/adresse.js"; import { zurStartseite } from "../lib/startAnsicht.js";
-import { ortAbonnieren, ortMelden, ortStand } from "../lib/navigation/ort.js";
+import { ortAbonnieren, ortMelden, ortStand } from "../lib/navigation/ort.js"; import { useLesejournal, lesejournalAn } from "../lib/lesejournal1222.js";   /* C2-KONZEPT-RECHTE P2 : concept:v2_lesejournal_1222 (AUS : rien) */
 // Clause 407, lot N2 : le fil d'Ariane sous la barre du haut.
 import { fadenBauen, kwText } from "../lib/navigation/faden.js";
 import NavFaden from "../modules/navigation/NavFaden.jsx";
@@ -709,7 +709,7 @@ const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
 const AufgabeSchirm=faul(()=>import("../modules/todo/components/AufgabeSchirm.jsx"));
 const StellungnahmeBereich=faul(()=>import("../modules/notation/components/StellungnahmeBereich.jsx"));
 const DiagnoseView=faul(()=>import("../modules/diagnose/components/DiagnoseView.jsx"));
-const VerlaufView=faul(()=>import("../modules/verlauf/components/VerlaufView.jsx")); // n°99
+const Lesejournal1222=faul(()=>import("../modules/verlauf/components/Lesejournal1222.jsx"));const VerlaufView=faul(()=>import("../modules/verlauf/components/VerlaufView.jsx")); // n°99
 // 11.09.2026 · ORDRE DE PROPRIETAIRE — la documentation téléchargeable de CHAQUE Abteilung.
 const DokumentationBereich=faul(()=>import("../modules/dokumentation/components/DokumentationBereich.jsx"));
 const AbwesenheitenView=faul(()=>import("../modules/abwesenheit/components/AbwesenheitenView.jsx")); // n°103
@@ -4795,7 +4795,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     if(view==="datencenter"&&ortDerSchirme.datencenter)return{art:"datencenter",...ortDerSchirme.datencenter};
     return null;})();
   const ortPfad=adresseBauen({view,montag:data.weeks[wi]&&data.weeks[wi].monday,objekt:ortObjekt});
-  const ortPfadRef=useRef(ortPfad);
+  useLesejournal(ortPfad,(props.account&&props.account.id)||"");const ortPfadRef=useRef(ortPfad);
   const ortGeschrieben=useRef(false);
   const ortZiel=useRef(null);
   const ortDossierWartet=useRef(null);
@@ -5945,7 +5945,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
         {view==="diagnose"&&drole==="master"&&<DiagnoseView {...props} week={week} drole={drole}/>}{view==="diagnose"&&drole!=="master"&&rechtOderStandard("ansicht.diagnose",drole,["master","qm"])&&<DiagnoseView {...props} week={week} drole={drole} nurLesen/>}   {/* W4 · 27.10.2026 : Inhaber « QM sieht ALLE Menüs, nur lesend » — lecture seule, gestes grisés */}
         {/* n°99 : le journal global — lecture seule, filtres, archives, CSV.
             La garde `allow` (roles.js) le réserve à Admin/GF/Teamleiter. */}
-        {view==="verlauf"&&<VerlaufView toast={props.toast}/>}
+        {view==="verlauf"&&<VerlaufView toast={props.toast}/>}{view==="verlauf"&&lesejournalAn()&&<Lesejournal1222 nav={NAVG} mitarbeiter={data&&data.stammdaten&&data.stammdaten.mitarbeiter} toast={props.toast}/>}
         {/* 11.09.2026 · ORDRE DE PROPRIETAIRE — la documentation de SON Abteilung,
             par jour / par mois / par an, téléchargeable en PDF et envoyable à
             la Geschäftsführung, au Teamleiter ou à l'Administrator. L'écran
