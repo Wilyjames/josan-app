@@ -8,7 +8,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { useQuery } from "@tanstack/react-query";
-import { dayDate, isoDay, heuteIso } from "../../../lib/dates.js";
+import { dayDate, isoDay, heuteIso } from "../../../lib/dates.js"; import { einFensterAn, wochenEinFenster } from "../../../lib/einFenster1222.js";
 import { weekIndexForDate } from "../../../lib/woche.js";
 import { bedarfsprognose } from "../../../lib/bedarfsprognose.js";
 import { useNachDemZeichnen, NOCH_IN_RECHNUNG } from "../../../lib/nachDemZeichnen.js";
@@ -192,8 +192,9 @@ export function BilanzZwilling({ an = undefined, drole = "", ...p }) {
 //  cockpit — « Die Kette der Stunde und ihre Ausnahmen » (kettenBefund, leitungZwilling.js)
 // ------------------------------------------------------------------------------------------------
 function CockpitInnen({ weeks, antraege, ersatzStart, ...p }) {
-  const week = useMemo(() => { const i = weekIndexForDate({ weeks: weeks || [] }, new Date()); return i >= 0 ? weeks[i] : null; }, [weeks]);
-  return <><KettenZwillingPanel an week={week} {...p} /><AusfallErsatz week={week} antraege={antraege} start={ersatzStart} /></>;
+  const dieseWoche = useMemo(() => { const i = weekIndexForDate({ weeks: weeks || [] }, new Date()); return i >= 0 ? weeks[i] : null; }, [weeks]);
+  const week = einFensterAn() ? wochenEinFenster(weeks || [], heuteIso())[0] || null : dieseWoche;   // PLAN 1222 (fix:ein_fenster_1222) : la semaine de la fenêtre commune (le lundi : la semaine d'avant)
+  return <><KettenZwillingPanel an week={week} {...p} /><AusfallErsatz week={dieseWoche} antraege={antraege} start={ersatzStart} /></>;
 }
 /** La semaine d'aujourd'hui (comme le Cockpit), `lnState`, le monde de la file (`welt`) pour les conditions. */
 export function CockpitKette({ an = undefined, ...p }) {
