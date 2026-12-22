@@ -7,8 +7,8 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 06:55Z UTC — P4 `perf:zwilling_autonomie_lesen_1222` commis (c2/vitesse-serveur-p4-1222 @ 60cf984aa6, empilée sur P3) :
-  banc UTC 111 → 61 ms, Berlin 115 → 58 ms, AN = AUS. Voisins en cours (25 bancs, UTC puis Berlin).
+- 07:02Z UTC — P4 (autonomie_lesen) commis, voisins en cours. P5 `perf:zwilling_eine_hand_lesen_1222` (migration 20261222125000,
+  branche c2/vitesse-serveur-p5-1222, non commise) : banc UTC vert, 80 → 39 ms, AN = AUS sur 12 cartes × 2 comptes × 3 jeux.
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
@@ -31,14 +31,12 @@
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- Voisins P4. Relevé des 123 RPC (clés prod + perf de prod) : Lage propre ; > 150 ms au banc : têtes (faux documents),
-  netz_automatik_heute (P6 hors arbre), dokumente_offene_pflicht_zaehlen 206 (Stand non frais au banc), netz_schutz_liste 198
-  (à la demande) ; juste dessous : zwilling_autonomie_lesen 144 (→ P4), zwilling_eine_hand_lesen 133.
+- Voisins P4 (UTC puis Berlin). P5 : Berlin, fiche, ETAT-CIBLE, générés, commit (worktree /tmp/…/p5).
+  P5 lit bereich et grenze dans zwilling_katalog_satz_1221 (en prod) et recompose eine_hand_stufe → autonomie_stufe → selbst_stufe_mit.
 
 ## 5. Prochaines étapes
-1. P4 : voisins verts → push → lot_fini → PRÊT → message COORD2.
-2. P5 zwilling_eine_hand_lesen (zwilling_eine_hand_stufe ≈ 1,9 ms par ancre, 91 ancres).
-3. netz_schutz_liste si COORD2 le veut.
+1. P4 puis P5 : voisins verts → push → lot_fini → PRÊT → message COORD2.
+2. netz_schutz_liste (à la demande) si COORD2 le veut.
 
 ## 6. Reste
 - P4 (livraison), P5 eine_hand, peut-être netz_schutz_liste.
