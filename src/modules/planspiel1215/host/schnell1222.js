@@ -7,7 +7,8 @@
 //  AN :
 //   ① vorabStarten : ces lectures partent AVEC la première vague ; appDatenLaden les reprend à leur place (vorabNehmen) ;
 //   ② teilen : une même lecture EN VOL est attendue par les deux demandeurs (chacun sa copie) ; finie, elle n'est plus partagée ;
-//   ③ la ville (p3-karte.js#takt) lit toutes les positions des points AVANT d'écrire (window.PL_SCHNELL_1222).
+//   ③ la ville (p3-karte.js) lit les tailles et les positions AVANT d'écrire (takt, neuZeichnen, kreisBauen ; window.PL_SCHNELL_1222) ;
+//   ④ les modules du Leitstand sont prêts avant le clic : ses lectures partent avant le dessin, plus après (moduleVorwaermen).
 //  Les mêmes fonctions, les mêmes droits, les mêmes arguments. Une erreur n'est jamais partagée ni gardée : le demandeur relit.
 //  AUS (défaut) : vorabStarten → null, vorabNehmen et teilen appellent fn() : l'ordre d'hier.
 // ============================================================
@@ -43,6 +44,18 @@ export function leitstandVorziehen(lesungen) {
   const v = vorabStarten(lesungen);
   return v ? { nehmen: (nom, fn) => vorabNehmen(v, nom, fn) } : null;
 }
+let MODULE = null;
+/** Les modules que leitstandLesen charge par import() avant de lire : prêts d'avance (le morceau de la ville est préchargé au repos).
+ *  Un import(), même d'un module déjà là, rend la main une tâche plus tard : au clic, le dessin de la ville (≈ 0,5 s) passait devant. */
+export async function moduleVorwaermen(lader = {
+  storage: () => import("../../../lib/storage.js"), planung: () => import("../../../data/repositories/planung.js"),
+  dates: () => import("../../../lib/dates.js"), lvCockpit: () => import("../../projekte/lvCockpit.js"),
+}) {
+  if (!schnellAn()) return null;
+  try { const n = Object.keys(lader), m = await Promise.all(n.map((k) => lader[k]())); MODULE = Object.freeze(Object.fromEntries(n.map((k, i) => [k, m[i]]))); } catch { MODULE = null; }
+  return MODULE;
+}
+leitstandVorziehen.module = () => (schnellAn() ? MODULE : null);
 
 const kopie = (v) => (v == null || typeof v !== "object" ? v : typeof structuredClone === "function" ? structuredClone(v) : JSON.parse(JSON.stringify(v)));
 const imFlug = new Map();   // nom → { wer, p }

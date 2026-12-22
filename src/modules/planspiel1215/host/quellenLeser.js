@@ -34,7 +34,7 @@ import { ENTSCHEIDUNG_REGELN, SCHALTER_REGELN, C2_REGELN, N3_REGELN, Q2_REGELN, 
 import { ZB_LN_REGELN } from "../../ln/zeitbefundLnRegel1214.js";
 import { ansichtenVon, DROLE_LABEL } from "../../../lib/roles.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
-import { readFromKarte } from "../../../lib/schalterKarte.js"; import { teilen, werLiest, leitstandVorziehen } from "./schnell1222.js";
+import { readFromKarte } from "../../../lib/schalterKarte.js"; import { teilen, werLiest, leitstandVorziehen, moduleVorwaermen } from "./schnell1222.js"; moduleVorwaermen();   /* perf:planspiel_schnell_1222 ; AUS : rien */
 import V2 from "../../tagesbericht/profilVerteilungV2.json";
 import V2_1216 from "../lesen/ablaeufeV2_1216.gen.json";   // ABL-AUDIT 16.12 : le catalogue retravaillé, seulement sous concept:ablaeufe_v2_1216
 import { katalogLesen } from "../../zwillingRegler/laden.js";

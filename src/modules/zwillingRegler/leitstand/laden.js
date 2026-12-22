@@ -72,14 +72,14 @@ async function verlauf(aktion, ref, vorher, nachher) {
 
 const plus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
-async function wochenLesen3(heute) {
+async function wochenLesen3(heute, M = null) {
   const mo = montagVon(heute);
-  return wochenLesenZwischen(plus(mo, -7), plus(mo, wahrheitAn() ? Math.max(7, bedingungVorlauf()) : 7));   // ligne 12 (HF1) : sous la clé, le plan lu couvre le Vorlauf des conditions
+  return wochenLesenZwischen(plus(mo, -7), plus(mo, wahrheitAn() ? Math.max(7, bedingungVorlauf()) : 7), M);   // ligne 12 (HF1) : sous la clé, le plan lu couvre le Vorlauf des conditions
 }
 /** Les semaines du plan dont le lundi est entre `von` et `bis` (inclus). wochenLesen3 = ±1 semaine ; Q6 15.6 : la spanne du curseur. */
-async function wochenLesenZwischen(von, bis) {
-  const { planungRepository, wochenLesen } = await import("../../../data/repositories/planung.js");
-  const { dayDate, isoDay } = await import("../../../lib/dates.js");
+async function wochenLesenZwischen(von, bis, M = null) {   // M : les modules déjà prêts (perf:planspiel_schnell_1222) ; sinon import(), comme hier
+  const { planungRepository, wochenLesen } = M ? M.planung : await import("../../../data/repositories/planung.js");
+  const { dayDate, isoDay } = M ? M.dates : await import("../../../lib/dates.js");
   const idx = await planungRepository.listWeeks();
   if (!Array.isArray(idx)) return null;
   const gesucht = new Set(montageZwischen(von, bis).map(tagFuerMontag).filter(Boolean));
@@ -173,15 +173,15 @@ async function lnVersandLesen() {
  * → { weeks, lnState, istState, projekte, lvMeldungen, soll, historie, fristen, quellen, stand }
  */
 export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null, standLeser = null, messungLeser = null, vorziehen = null } = {}) {   // vorziehen : perf:planspiel_schnell_1222 (host/schnell1222.js) ; absent : l'ordre d'hier
-  const { sGet } = await import("../../../lib/storage.js");
+  const M = (typeof vorziehen === "function" && vorziehen.module && vorziehen.module()) || null; const { sGet } = M ? M.storage : await import("../../../lib/storage.js");
   const sicher = (p) => p.catch(() => null);
   const leitung = profil == null || profil === "chefin" || profil === "master";
   if (q6An() && porten.vorwarnungMelden) porten.vorwarnungMelden(); const schnell = leitstandSchnellAn(); if (schnell) leitstandVorladen(); const vorab = schnell ? { wahr: wahrheitAn() ? wahrLesenLeitstand({ stand: standLeser, mitIst: leitung }) : null, f2b: leitung ? f2bQuellenLesen(profil, { weeks: null, lv: null, sGet }).catch(() => ({})) : null, e: leitung && q1KonzeptAn() ? sicher((async () => { const { erreichbarkeitLesen } = await import("../../notifications/erreichbarkeit.js"); return erreichbarkeitLesen(); })()) : null } : null;   // Q6 annexe 6 : sans attendre — la porte ne lève jamais (tor), la lecture n'en dépend pas
   const vorn = typeof vorziehen === "function" ? vorziehen({ lnVersand: q1KonzeptAn() ? () => lnVersandLesen() : null, messung: messungAn() && !messungLeser ? () => import("../messung/laden.js").then((m) => m.messungPorten().lesen(messungProfil(profil) || null)) : null }) : null; const [weeks, lnState, ist, lv, soll, hist, fr, koord, bef, antr, ersatz, vorausblick] = await Promise.all([
-    sicher(q6An() ? (() => { const x = spanne(heute); return wochenLesenZwischen(x.von, x.bis); })() : wochenLesen3(heute)),   // Q6 15.6 : le curseur libre (AUS : ±1 semaine)
+    sicher(q6An() ? (() => { const x = spanne(heute); return wochenLesenZwischen(x.von, x.bis, M); })() : wochenLesen3(heute, M)),   // Q6 15.6 : le curseur libre (AUS : ±1 semaine)
     sicher(sGet("state:ln", null)),
     leitung ? sicher(sGet("state:ist", null)) : Promise.resolve(null),
-    leitung || profil === "projektmanager" || profil === "statistiker" ? sicher((async () => { const { lvCockpitLesen } = await import("../../projekte/lvCockpit.js"); return lvCockpitLesen(); })()) : Promise.resolve(null),
+    leitung || profil === "projektmanager" || profil === "statistiker" ? sicher((async () => { const { lvCockpitLesen } = M ? M.lvCockpit : await import("../../projekte/lvCockpit.js"); return lvCockpitLesen(); })()) : Promise.resolve(null),
     sicher(sollLesen()),
     q6An() ? porten.historieSpanne() : porten.historieLesen(),   // Q6 15.6 : 26 semaines (AUS : 12, la porte d'hier)
     fristenWirkenAn() ? porten.fristenWirksam() : Promise.resolve(null),
