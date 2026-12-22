@@ -24,7 +24,7 @@ textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkoste
 n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
-**22.12.2026 ~08:20Z — P1–P5 PRÊTS ; P6 en attente d'une décision de concept (COORD2) ; analyse des sources restantes faite.**
+**22.12.2026 06:40Z (horloge machine) — P1–P5 PRÊTS (P3 h89, P4 h90 + migration posée en staging, P5 → h91). File reçue de COORD2 : P6a « keine Quelle », P6b migration vier_daten, P6 Plan senden (règle validée), P7 horizon, P8 Audit-Probe/Tafel.**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
@@ -41,7 +41,16 @@ n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes l
   quellenZeit / QuellenBand / EchtAnsicht (« Büro: … nicht erlaubt ») / compte du bandeau quellenUnten. Banc 19/19 UTC+Berlin.
 
 ## 4. En ce moment
-Aucune commande ne tourne. Worktrees propres (wt-p1…wt-p5 commités et poussés). Question de concept envoyée à COORD2 (~08:20Z).
+Réponses COORD2 (06:38Z) lues. Démarrage de P6a (textes sans donnée → « keine Quelle », clé AUS), empilé sur P5.
+
+## 5bis. File validée par COORD2 (dans l'ordre)
+1. P6a : PilotPult L0–L7 « Stand », « Art des Auftrags », « Vertragspriorität » → « keine Quelle » (clé fix:…_1221 AUS) + note au
+   recensement : données demandées par le concept, qui n'existent pas encore.
+2. P6b : migration vier_daten-basis (compte3/besoins/concept-v2-vier-daten-basis-1220.sql) en forme : supabase/migrations/<n° après
+   20261222124100>, inverse, preuve PGlite, tabellen_klassen si table, fiche concept-v2-vier-daten-basis-1220 → « Empfehlung: an ».
+3. P6 : lecteur « Plan senden » → veröffentlichter Plan / Planentwurf (règle validée), Annahme reste « nicht gelesen ». Lecture seule.
+4. P7 : horizon 30/90 multi-semaines (lecture seule). 5. P8 : Audit-Probe et Tafel, source par source.
+Chaque paquet livré dès qu'il est vert.
 
 ## 5. Prochaines étapes (analyse des sources restantes, 22.12 ~08:15Z)
 - **P6 « Liste: nicht gelesen » + « Plan in 30 Tagen · Stand je Woche nicht gelesen »** (écran Zeit) : la donnée EXISTE — l'état
