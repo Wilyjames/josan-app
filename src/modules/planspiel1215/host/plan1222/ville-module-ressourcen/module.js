@@ -65,6 +65,14 @@ export const VERWALTUNG = Object.freeze([
     tut: "Hängt jedes neue Dokument an sein Objekt und findet die offene Anfrage, die es erfüllt.",
     quellen: [["dokumente", "Dokumente"], VW, ST, wahl(["anfragen", "Offene Anfragen"])],
     rechne: async ({ dokumente, verwaltung: v, stammdaten: sd, anfragen }) => (await import("../../../../zwillingRegler/verhalten/alarmZwilling.js")).datencenterBefund({ dokumente, eintraege: v.maDokumente, typen: v.dokumentTypen, anfragen, mitarbeiter: ma(sd) }) },
+  { id: "dokumentation", viertel: VK, name: "Dokumentation", haus: "prof.verwaltung", orte: [], ansicht: "dokumentation", rechte: ["dokumentation"], personen: true, schwer: true,
+    tut: "Hält jede archivierte Dokumentation an ihrem Objekt und nennt die Stücke, deren Objekt nicht erkannt ist.",
+    quellen: [["archiv", "Archiv deiner Abteilungen"], ST, wahl(["fuhrpark", "Fahrzeuge"])],
+    rechne: async ({ archiv, stammdaten: sd, fuhrpark: fp }) => {
+      const b = (await import("../../../../zwillingRegler/verhalten/alarmZwilling.js")).dokumentationBefund({ archiv, mitarbeiter: ma(sd), fahrzeuge: fp && Array.isArray(fp.fahrzeuge) ? fp.fahrzeuge : null });
+      const alle = (t) => (t ? t.replace("in dieser Abteilung", "in deinen Abteilungen") : t);   // l'écran de l'app en montre une, la ville toutes celles du profil
+      return { ...b, titel: alle(b.titel), ruhigText: alle(b.ruhigText) };
+    } },
   { id: "audit", viertel: VK, name: "Audit und Kontrollen", haus: "prof.qm", orte: ["bed.einweisung"], ansicht: "abweichungen", rechte: ["abweichungen", "qmcockpit"], personen: true,
     tut: "Misst, ob eine Abweichung nach ihrer Maßnahme wiederkommt, und schickt die Kontrolle dorthin, wo das Risiko am höchsten ist.",
     quellen: [["nks", "Abweichungen"]],

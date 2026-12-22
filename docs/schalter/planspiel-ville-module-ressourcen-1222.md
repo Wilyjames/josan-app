@@ -26,9 +26,11 @@ règles existaient dans l'app (`zwillingRegler/verhalten/`), pas dans la ville.
 La rue ne remplace pas l'intérieur du lieu ni un autre pied : elle se pose dessous.
 
 Modules : Ressourcen (Fuhrpark, Fahrgemeinschaft, Material, Unterkunft), Verwaltung et Konformität (Stammdaten et Nachweise, Datencenter,
-Audit, Notation, Rechte et Konto, Verlauf), Kommunikation et Smart (Mitteilungen, Chat, Josan, Erfahrung, Diagnose) :
+Dokumentation, Audit, Notation, Rechte et Konto, Verlauf), Kommunikation et Smart (Mitteilungen, Chat, Josan, Erfahrung, Diagnose) :
 `plan1222/ville-module-ressourcen/module.js`. La Personalakte, la paie et les textes des messages ne sont jamais lus ni montrés. Chaque résultat vient de la règle de l'écran de l'app, avec ses propres
 entrées ; rien n'est recompté. Une source tombée : « nicht gelesen », jamais 0. **Rien n'est écrit, aucun montant n'est lu pour l'affichage.**
+
+**Inventaire** (AU-5.9, AU-5.10) : `ville-module/inventar.js` tire une ligne par module de sa définition ; les 23 modules du concept de ces trois quartiers et de la Diagnose tiennent dans 16 rues.
 
 **Profil** : un module ne se lit et ne se montre qu'à qui a son écran (`lib/roles.js#ansichtenVon`) ; les noms suivent
 `host/namenRecht.js` (sans le droit : « Eine Person », sans détail).

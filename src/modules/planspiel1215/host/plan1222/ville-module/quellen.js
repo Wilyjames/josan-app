@@ -55,6 +55,13 @@ export const QUELLEN = Object.freeze({
     if (!roh || (roh._stand && Array.isArray(roh._stand.fehlendeQuellen) && roh._stand.fehlendeQuellen.length)) return null;
     return L.nurSichtbareKategorien(L.wendeOverlayAn(L.sammleDokumente({ weeks: wochen, ...roh, verwaltung }), einst.dokumente || {}, { papierkorb: false, statusOverlay: status || {} }), profil);
   },
+  /** Les documentations archivées des Abteilungen de CE profil (le dépôt retire lui-même ce qu'il ne doit pas voir). */
+  async archiv({ profil }) {
+    const [{ dokumentationRepository }, { abteilungenFuer }, { DOKUMENTATIONEN_KEY }] = await Promise.all([import("../../../../dokumentation/repository.js"), import("../../../../dokumentation/logic.js"), import("../../../../dokumentation/archiv.js")]);
+    const abteilungIds = abteilungenFuer(profil).map((a) => a.id); if (!abteilungIds.length) return null;
+    const l = sauber(DOKUMENTATIONEN_KEY, await dokumentationRepository.archivListe({ abteilungIds, drole: profil }));
+    return Array.isArray(l) ? l : null;
+  },
   async konten({ heute }) {
     const [m, { sGet }] = await Promise.all([import("../../../../verwaltung/kontoOhneAkte1214.js"), import("../../../../../lib/storage.js")]);
     return m.kontoOhneAkteLesen({ sGet, heute });
