@@ -7,6 +7,8 @@
 import { mehrzahl } from "./_form.js";
 
 const KEIN_PLAN = "Noch keine Zahl: Der Wochenplan ist in dieser Sitzung nicht geladen. Öffne ihn einmal.";
+//  Sans cette clé, le moteur de résilience ne reconnaît aucune personne réelle comme remplaçante (fiche fix-ersatz-echte-personen-1222) : son compte serait faux.
+const ERSATZ = "fix:ersatz_echte_personen_1222", OHNE_ERSATZ = "Noch keine Zahl: Die Suche nach Ersatz unter den echten Personen ist noch ausgeschaltet.";
 const KEINE = "Noch keine Zahl: Dieser Plan lässt sich gerade nicht berechnen.";
 const MODULE = Object.freeze({
   stand: () => import("../../../../v2/anschluss/appStand.js").then((m) => m.appStand()),
@@ -58,7 +60,7 @@ export async function werteLesen(app, { karte = null, profil = "", jetzt = Date.
   const da = !!stand && Array.isArray(stand.weeks) && stand.weeks.length > 0;
   const satz = async (id, key, f) => { if (!an(key)) return; if (!da) { aus[id] = KEIN_PLAN; return; } await pause(); try { aus[id] = await f(); } catch { aus[id] = KEINE; } };
   await satz("ziel", "planspiel:konzept_inverse_1221", async () => zielSatz((await module.invers()).zielSuchen(stand, { heute })));
-  await satz("halt", "planspiel:konzept_inverse_1221", async () => { const f = (await module.invers()).fragilitaet(stand, { heute, profil }); return haltSatz(f, f.doppelt && module.doppelt ? await module.doppelt(stand, { heute, profil }) : null); });
+  await satz("halt", "planspiel:konzept_inverse_1221", async () => { if (!an(ERSATZ)) return OHNE_ERSATZ; const f = (await module.invers()).fragilitaet(stand, { heute, profil }); return haltSatz(f, f.doppelt && module.doppelt ? await module.doppelt(stand, { heute, profil }) : null); });
   await satz("plan", "planspiel:konzept_krise_1221", async () => planSatz((await module.krise()).kriseDurchspielen(stand, { heute })));
   await satz("geht", "planspiel:machbarkeit_1221", () => { const M = app && app.machbarkeit; return M && typeof M.fuer === "function" ? gehtSatz(M.fuer(montagVon(heute))) : KEINE; });
   return aus;

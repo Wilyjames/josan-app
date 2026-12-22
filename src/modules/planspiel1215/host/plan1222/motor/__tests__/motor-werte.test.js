@@ -7,7 +7,7 @@ import { welt4Wochen } from "../../../../../v2/ziel/__tests__/_welt4wochen.js";
 import * as invers from "../../../konzeptInverseModell1221.js";
 import * as krise from "../../../konzeptKriseModell1221.js";
 import { probe, JETZT } from "./_probe.js";
-const KARTE = { "planspiel:konzept_inverse_1221": "an", "planspiel:konzept_krise_1221": "an", "planspiel:machbarkeit_1221": "an" };
+const KARTE = { "planspiel:konzept_inverse_1221": "an", "planspiel:konzept_krise_1221": "an", "planspiel:machbarkeit_1221": "an", "fix:ersatz_echte_personen_1222": "an" };
 const w = welt4Wochen({ wochen: 1 }), stand = { weeks: w.wochen, sd: w.stammdaten, verf: null }, jetzt = Date.parse(`${w.von}T09:00:00Z`);
 const modul = (s) => ({ stand: async () => s, invers: async () => invers, krise: async () => krise });
 
@@ -23,6 +23,9 @@ describe("une phrase, un nombre, ou la raison", () => {
   it("plan absent : la raison, jamais zéro ; clé éteinte : rien n'est calculé", async () => {
     const r = await werteLesen(null, { karte: KARTE, jetzt, module: modul(null) }); for (const k of ["ziel", "halt", "plan", "geht"]) { expect(r[k]).toMatch(/Wochenplan ist in dieser Sitzung nicht geladen/); expect(r[k]).not.toMatch(/\d/); }
     const nie = () => { throw new Error("chargé"); }, aus = await werteLesen(null, { karte: {}, jetzt, module: { stand: async () => stand, invers: nie, krise: nie } }); expect([aus.ziel, aus.halt, aus.plan, aus.geht]).toEqual([undefined, undefined, undefined, undefined]);
+  });
+  it("sans la recherche de remplaçants réels : aucun compte faux, la raison", async () => {
+    const r = await werteLesen(null, { karte: { ...KARTE, "fix:ersatz_echte_personen_1222": "aus" }, jetzt, module: modul(stand) }); expect(r.halt).toBe("Noch keine Zahl: Die Suche nach Ersatz unter den echten Personen ist noch ausgeschaltet."); expect(r.ziel).toMatch(/Weg/);
   });
   it("ce qui n'est pas jugé n'est jamais compté", () => {
     expect(planSatz({ gelesen: true, ausgang: { datum: "23.12.2026" }, plaene: [{ haelt: true }, { haelt: false }, { fehlt: true, haelt: null }] })).toBe("Engste Nacht: 23.12.2026. 1 von 2 Plänen hält dort eine Absage aus.");
