@@ -18123,7 +18123,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
       // deux lignes comme hier, à peine plus larges : une étiquette trop large ferait disparaître le nom de la gare voisine
       const ziel = sg.nochNichtFaellig ? "noch nicht fällig" : g.nr > 1 && sg.messung.soll != null ? `Ziel ${std(sg.messung.soll)}` : "";
       if (g.wert != null && S.fenster.text) I.zeilen[0] = [`${I.zeilen[0][0]} · ${S.fenster.text}`, ""];
-      if (ziel) I.zeilen[1] = [g.wert == null ? ziel : `${g.art === "gezaehlt" ? "gezählt" : I.zeilen[1][0]} · ${ziel}`, ""];
+      if (ziel) I.zeilen[1] = [g.wert == null || (g.art === "gemessen" && window.innerWidth < 600) ? ziel : `${g.art === "gezaehlt" ? "gezählt" : I.zeilen[1][0]} · ${ziel}`, ""];
     }
   };
   const blatt0 = PL.app.blatt;
