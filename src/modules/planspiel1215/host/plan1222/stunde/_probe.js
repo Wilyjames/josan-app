@@ -64,7 +64,7 @@ export function probeStand() {
     return { key, label: LABEL[key], glieder: g, bedingung: b ? b.key : null, messung: m, faelle: b ? bedingungen.find((x) => x.key === b.key).faelle : null, gewicht: h ? Math.round((h.stunden / verlust) * 1000) / 1000 : 0, ziele: [], totzeit: letzte ? letzte.totzeit : null };
   });
   return {
-    vertrag: VERTRAG, gelesenAm: PROBE_ZEIT, kw: "KW 52", fenster: { montag: "2026-12-21", bis: "2026-12-22", vorschau: false },
+    vertrag: VERTRAG, gelesenAm: PROBE_ZEIT, kw: "KW 52", fenster: { montag: "2026-12-21", bis: "2026-12-22", vorschau: false, text: "bis heute" },
     glieder, bedingungen, profile, projekte, schichten,
     engpass: { nr: 3, key: "bestaetigt", label: "Bestätigt", profil: "einsatzleiter", regel: "unter_soll", stunden: glieder[2].messung.abstandStunden, satz: "„Bestätigt“ am weitesten unter seinem Soll (Std.)",
       wege: [{ nr: 2, label: "Geplant", stunden: 8 }, { nr: 3, label: "Bestätigt", stunden: 24 }],
