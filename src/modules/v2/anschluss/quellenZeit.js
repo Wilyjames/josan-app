@@ -17,7 +17,7 @@
 import { quelleBewerten } from "../zeit/zeitachse.js";
 import { berlinTeile, plusTage, istIsoTag } from "../kern/zeit.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { QUELLEN } from "./quellen.js";
+import { QUELLEN } from "./quellen.js"; import { quelleVerweigert } from "./vertretungErlaubt1221.js";   // fix:v2_vertretung_nicht_erlaubt_1221 (AUS : jamais vrai)
 
 export const V2_QUELLEN_ZEIT = "concept:v2_quellen_zeit_1218";
 export const v2QuellenZeitAn = () => { try { return schalterAn(V2_QUELLEN_ZEIT) === true; } catch { return false; } };
@@ -65,7 +65,7 @@ export function nachbarWochen(weeks, von) {
 export function quellenZeit(a, { zeiten = {}, weeks = null, von = "", L = null, jetzt = null, maxAlter = {} } = {}) {
   const stand = a && Array.isArray(a.stand) ? a.stand : [];
   const wochen = nachbarWochen(weeks, von);
-  const darf = (q) => { const r = RECHT_JE_QUELLE[q] || ["plan"]; return !!(L && L.darf && r.some((x) => L.darf[x])); };
+  const darf = (q) => { const r = RECHT_JE_QUELLE[q] || ["plan"]; return !!(L && L.darf && r.some((x) => L.darf[x])) && !quelleVerweigert(q); };   // P3 : le serveur a refusé (42501) → « nicht erlaubt »
   const zeilen = QUELLEN.map(({ name }) => {
     const s = stand.find((x) => x.quelle === name) || { stand: "nicht gelesen" };
     const erlaubt = darf(name);
