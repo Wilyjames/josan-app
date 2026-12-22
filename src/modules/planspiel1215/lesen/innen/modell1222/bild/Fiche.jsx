@@ -1,5 +1,13 @@
 // C2-PS-INTERIEURS-3 · 22.12.2026 — LA FICHE d'un objet ou d'une pièce : ce qui l'arrête (cause, responsable, délai, heures), ce qu'on peut
 // faire dans son ÉTAT, son propre chemin (fait, ici, à venir), ses conditions une par une, les cinq questions, ses liens.
+import { lazy, Suspense } from "react";
+import { handAn } from "../../../../host/plan1222/hand/fenster.js";   // C2-PS-INNEN-W3 : la main unique de C2-UEBERNEHMEN, clé planspiel:plan_konzept_1222 (AUS : rien de monté ni chargé)
+import { handObjekt } from "../hilfeGesten.js";
+
+const HandGesten = lazy(() => import("../../../../host/plan1222/hand/HandGesten.jsx"));
+/** Les gestes faits sur place d'un objet arrêté ou en attente ; le vrai écran reste au-dessus. */
+function Hand({ F }) { const o = handAn() ? handObjekt(F) : null; return o ? <div className="gb-hand"><Suspense fallback={null}><HandGesten objekt={o} /></Suspense></div> : null; }
+
 const ZEICHEN = { ok: "✓", offen: "○", blockiert: "!", ohne: "?" };
 const WORT = { ok: "in Ordnung", offen: "offen", blockiert: "fehlt", ohne: "ohne Stand" };
 const FUENF = [["geplant", "Was ist geplant?"], ["getan", "Was ist erledigt?"], ["beweise", "Welche Nachweise gibt es?"], ["fehlt", "Was fehlt?"]];
@@ -31,6 +39,7 @@ export function Fiche({ F, je, wahlRaum = null, onWahl, onZiel, zu, vorher, oeff
         {wahlRaum && <button type="button" className="el-geste" data-neben="" onClick={wahlRaum.um}>{wahlRaum.offen ? "Raum wieder schließen" : "Raum ganz öffnen"}</button>}
         {F.innen && typeof onZiel === "function" && <button type="button" className="el-geste" data-neben="" onClick={() => { vorher(); onZiel(F.innen.ziel); }}>{F.innen.titel}<span aria-hidden="true">→</span></button>}
       </div>
+      <Hand F={F} />
       {F.weg && <><h4>Sein Weg</h4><ol className="gb-weglein">{F.weg.map((s) => <li key={s.name} data-z={s.zustand}><b>{s.name}</b><span>{s.text}</span></li>)}</ol></>}
       {F.bedingungen.length > 0 && <><h4>Voraussetzungen</h4><ul className="el-bed">{F.bedingungen.map((b) => <li key={b.id} data-z={b.zustand}><i aria-hidden="true">{ZEICHEN[b.zustand]}</i><b>{b.titel || b.name}<span className="el-sr">{`: ${WORT[b.zustand]}`}</span></b>{b.text && <span>{`${b.text} · ${b.wer}`}</span>}</li>)}</ul></>}
       <dl>{fragen.map((f) => <div key={f.frage} className="el-frage"><dt>{f.frage}</dt>{f.antwort.map((a, i) => <dd key={i}>{a}</dd>)}</div>)}</dl>

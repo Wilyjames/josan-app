@@ -22,7 +22,7 @@ import { isoTag } from "../lesen/innen/_innen.js";
 
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 /** Combien d'erreurs reviennent (règle du Leitstand : la même erreur, deux jours sur quatorze) ; non lue : null. */
-const diagnoseZahl = (rows) => { const r = Array.isArray(rows) ? QUELLEN_F2B.diagnose(rows) : null; return r ? r.faelle.length : null; };
+export const diagnoseZahl = (rows) => { const r = Array.isArray(rows) ? QUELLEN_F2B.diagnose(rows) : null; return r ? r.faelle.length : null; };
 const FREI = "Offene Stelle";   // la place vide ajoutée à une COPIE du jour : sa durée nette est celle de la Schicht, même sans personne
 
 /** La semaine de l'app → les Einsätze réduits, la durée nette et le Soll de chaque Schicht. `P` = { weekEinsaetze, bestaetigungsStand,

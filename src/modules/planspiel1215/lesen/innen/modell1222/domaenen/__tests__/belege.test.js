@@ -27,7 +27,7 @@ describe("les étapes d'une pièce : erhalten → zugeordnet → geprüft → an
     expect(s(6)).toEqual(["gestellt", "offen", "Die Datei fehlt · seit 1 Tag", "Datei"]);
     expect(bed(von(m, "beleg:au:3"))).toEqual({ erhalten: "ok", zugeordnet: "ok", geprueft: "ok", angenommen: "offen" });
     expect(von(m, "beleg:au:1")).toMatchObject({ name: "Nachweis zur Abwesenheit – Anna Muster", links: ["mitarbeiter:m1", "abwesenheit:1"], verantwortlich: "Verwaltung", fuenf: { getan: "Erhalten am 21.12.2026 von Anna Muster" } });
-    expect(gesten(von(m, "beleg:au:1"))).toEqual(["Nachweis prüfen"]); expect(gesten(von(m, "beleg:au:4"))).toEqual([]);
+    expect(gesten(von(m, "beleg:au:1"))).toEqual(["Nachweis prüfen"]); expect(gesten(von(m, "beleg:au:4"))).toEqual(["Datei ansehen"]);
   });
   it("une personne hors du bureau ne voit que ses propres pièces", () => {
     const m = mitBelegen(antraege, belege(Z("au:1", "au", { person: "m1" }), Z("au:2", "au", { person: "m2" }), Z("au:3", "au")), {}, { profil: "mitarbeiter", selbst: "m1" });

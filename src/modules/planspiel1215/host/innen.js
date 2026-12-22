@@ -109,6 +109,7 @@ const wennAn = (k, an) => { if (!txt(k)) return false; try { return an(txt(k)) =
  */
 export function innenEintrag(id, tabelle = ZUORDNUNG, an = schalterAn) {
   if (txt(id) === SAKRA_ELEMENT && innenModellAn(an)) return { art: "innen", domaene: SAKRA_DOMAENE, leser: "sakraInnen", anker: null, filter: null, ziel: null, hinweis: null };   // C2-PS-INNEN-W1 1222 (AUS : « kein Inneres » de la table)
+  if (txt(id) === "bed.system" && innenModellAn(an)) return { art: "innen", domaene: "zwilling", leser: "lesenInnenZwilling", anker: null, filter: null, ziel: "ort.umsetzung", hinweis: null };   // C2-PS-INNEN-W3 1222 : la condition « System » ouvre la pièce « Umsetzung » de la Werkstatt (AUS : « kein Inneres » de la table)
   const e0 = tabelle && istObj(tabelle.elemente) ? tabelle.elemente[txt(id)] : null;
   // une porte sous clé (zuordnung.py « tueren » : { id: { schalter, …ligne } }) : la variante seulement si SA clé est AN ; AUS → la ligne d'avant
   const t = istObj(e0) && tabelle && istObj(tabelle.tueren) ? tabelle.tueren[txt(id)] : null;

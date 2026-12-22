@@ -29,14 +29,16 @@ export const ZUSATZ_ANSICHTEN = Object.freeze({ wennr3: () => import("./WennR3An
 
 /** Le composant de la vue d'un domaine ; null = pas chargé (la couche le dit : « Ansicht nicht geladen »).
  *  C2-PS-INTERIEURS-3 1222 (planspiel:innen_modell_1222, AUS : la vue d'hier elle-même, rien chargé) : un lieu avec son bâtiment dessiné montre
- *  le bâtiment, et la vue d'hier sur demande ; les lieux montés avec leur propre vue (Stimme, Gedächtnis, Probe, un Ablauf…) restent. */
+ *  le bâtiment, et la vue d'hier sur demande ; les lieux montés avec leur propre vue (Zentrale, Quartiere, un Ablauf) restent.
+ *  C2-PS-INNEN-W3 1222 : Stimme, Gedächtnis, Probe et Zeit ouvrent aussi leur bâtiment ; leur outil, entier, est derrière le bouton du haut. */
 export async function ansichtFuer(domaene, opt) {
   const A = await ansichtGestern(domaene, opt);
   if (!A || opt || EIGENE_VUE.has(domaene) || !innenModellAn()) return A;
-  if (!GEBAEUDE.has(A)) { try { const m = await import("./Modell1222Ansicht.jsx"); GEBAEUDE.set(A, m.gebaeudeHuelle(A)); } catch { return A; } }
+  if (!GEBAEUDE.has(A)) { try { const m = await import("./Modell1222Ansicht.jsx"); GEBAEUDE.set(A, m.gebaeudeHuelle(A, WERKZEUG[domaene] || null)); } catch { return A; } }
   return GEBAEUDE.get(A);
 }
-const EIGENE_VUE = new Set(["zentrale", "quartiere", "assistent_stimme", "ablauf", "gedaechtnis_ort", "wennr3"]), GEBAEUDE = new WeakMap();
+export const WERKZEUG = Object.freeze({ wennr3: "Und wenn? ausprobieren", zeitort: "Zeit genau ansehen", assistent_stimme: "Josan-Assistent fragen", gedaechtnis_ort: "Ergebnis und Nutzen ansehen" });
+const EIGENE_VUE = new Set(["zentrale", "quartiere", "ablauf"]), GEBAEUDE = new WeakMap();
 async function ansichtGestern(domaene, { ansichten = ANSICHTEN, allgemein = ALLGEMEIN, univers = UNIVERS } = {}) {
   const laden = (Object.prototype.hasOwnProperty.call(ansichten, domaene) && ansichten[domaene]) || (ansichten === ANSICHTEN && Object.prototype.hasOwnProperty.call(ZUSATZ_ANSICHTEN, domaene) && ZUSATZ_ANSICHTEN[domaene]) || allgemein;   // L5 1221 : ZUSATZ_ANSICHTEN après la table d'hier
   let A = null;

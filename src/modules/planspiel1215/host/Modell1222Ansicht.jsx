@@ -3,12 +3,12 @@
 import { useState } from "react";
 import Ansicht1222 from "../lesen/innen/modell1222/bild/Ansicht.jsx";
 
-/** `Gestern` = la vue d'hier du lieu (host/innenAnsichten.js). */
-export function gebaeudeHuelle(Gestern) {
+/** `Gestern` = la vue d'hier du lieu (host/innenAnsichten.js) ; `werkzeug` = le nom de l'outil que cette vue porte (Probe, Zeit, Assistent…). */
+export function gebaeudeHuelle(Gestern, werkzeug = null) {
   return function Modell1222Ansicht(p) {
     const [alles, setAlles] = useState(false);
     if (!p.innen || !p.innen.modell1222) return <Gestern {...p} />;
     if (alles) return <Gestern {...p} onZurueck={() => setAlles(false)} />;
-    return <Ansicht1222 {...p} gestern={() => setAlles(true)} />;
+    return <Ansicht1222 {...p} gestern={() => setAlles(true)} werkzeug={werkzeug} />;
   };
 }

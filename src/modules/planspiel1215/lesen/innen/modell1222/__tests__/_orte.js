@@ -1,5 +1,8 @@
 // C2-PS-INTERIEURS-3 · 22.12.2026 — tous les lieux sur des mondes INVENTÉS (aucun vrai nom, lieu ni montant) : pour le banc et les captures.
 import { opt } from "../domaenen/__tests__/_welt.js";
+import { zwillingRaeume } from "../zwillingRaeume.js";
+import { motorModell } from "../../../../host/plan1222/motor/modell.js";
+import { probe, JETZT, KARTE } from "../../../../host/plan1222/motor/__tests__/_probe.js";
 import { profilWeg, zwillingWeg } from "../ablaufWege.js";
 import { lesenInnenTeamleiter } from "../../profil/teamleiter.js";
 import { lesenInnenZwilling } from "../../zwilling.js";
@@ -11,6 +14,7 @@ const sch = (ma, datum, baustelle = "bs1", von = "07:00", bis = "15:00") => ({ m
 const SCH = [sch("m1", "2026-12-23"), sch("m2", "2026-12-23"), sch("m3", "2026-12-24", "bs2"), sch("m9", "2026-12-22", "bs1", "20:00", "04:00")];
 const basis = { mitarbeiter: MA, baustellen: BAU, schichten: SCH };
 const fz = (n, x = {}) => ({ id: `f${n}`, kennzeichen: `XX-TE ${n}`, name: "Transporter", tuevBis: "2027-08-01", status: "verfuegbar", mitarbeiterId: null, ...x });
+const SCHIRME = { zwilling: { pfad: "/mein_zwilling", name: "Mein Zwilling" }, netz: { pfad: "/tagesberichte_team", name: "Abläufe" }, regler: { pfad: "/zwilling_regler", name: "Regler" }, diagnose: { pfad: "/diagnose", name: "Diagnose" } };
 const FZ = [fz(1, { mitarbeiterId: "m1" }), fz(2), fz(3, { status: "werkstatt", mitarbeiterId: "m2" }), fz(4, { tuevBis: "2026-12-10" }), fz(5, { tuevBis: "2027-01-05" }), fz(6, { status: "stillgelegt" }), fz(7), fz(8)];
 const p = (i) => ({ maId: MA[i].id, name: MA[i].name });
 const fg = (id, x = {}) => ({ id, datum: "2026-12-23", baustelle: "BS Nord", fahrer: p(0), mitfahrer: [p(1)], plaetze: 4, fahrzeugId: "f1", status: "Bestätigt", abfahrtZeit: "05:00", empfangen: { m2: "2026-12-21T10:00:00Z" }, ...x });
@@ -44,7 +48,7 @@ const belege = (...zeilen) => ({ belege: { zeilen, fehlt: [], statusFehlt: false
 const KETTEN = [kette("k1", "Ersatz für eine Schicht", 2, "2026-12-20", ["einsatzleiter", "teamleiter", "verwaltung"], "2026-12-21"), kette("k2", "Neue Einweisung", 1, "2026-12-23", ["teamleiter", "qm"]), kette("k3", "Material nachbestellen", 1, null, ["material", "teamleiter"])];
 /** Un monde avec des Abläufe en cours ; `mitSignal` : la Glocke de celui qui regarde. */
 const lauf = (ziel) => { const quellen = { dossiers: { ketten: KETTEN }, schalter: {} }, o = { profil: "chefin", heute: HEUTE, kw: "2026-W52" }; return ziel === "teamleiter"
-  ? profilWeg({ alt: lesenInnenTeamleiter(quellen, o), quellen, rechte: RECHTE, ziel, profil: "chefin", heute: HEUTE }) : zwillingWeg({ ...o, alt: lesenInnenZwilling(quellen, { ...o, rechte: ["lage"], ziel }), quellen, rechte: ["lage", ...RECHTE], ziel, signale: ORTE.signale() }); };
+  ? profilWeg({ alt: lesenInnenTeamleiter(quellen, o), quellen, rechte: RECHTE, ziel, profil: "chefin", heute: HEUTE }) : zwillingRaeume(zwillingWeg({ ...o, alt: lesenInnenZwilling(quellen, { ...o, rechte: ["lage"], ziel }), quellen, rechte: ["lage", ...RECHTE], ziel, signale: ORTE.signale() }), motorModell(probe(), { jetzt: JETZT, profil: "chefin" }), { leitung: true, karte: KARTE, fehler: 2, schirme: SCHIRME }); };
 
 /** Le modèle de chaque lieu ; W1 lit sa propre semaine inventée. */
 export const ORTE = Object.freeze({
