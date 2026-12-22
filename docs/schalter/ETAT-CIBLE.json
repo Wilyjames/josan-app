@@ -3825,6 +3825,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "perf:zwilling_eine_hand_lesen_1222",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/perf-zwilling-eine-hand-lesen-1222.md",
+   "migration": "20261222125000_perf_zwilling_eine_hand_lesen_1222.sql",
+   "bemerkung": "22.12 (C2-VITESSE-SERVEUR P5) : garde lue par 20261222125000_perf_zwilling_eine_hand_lesen_1222.sql (perf_zwilling_eine_hand_lesen_1222_an) ; zwilling_eine_hand_lesen lit zwilling_eine_hand_lesen_1222 (bereich et grenze par zwilling_katalog_satz_1221, niveaux recomposés). null = clé absente = AUS. Migration écrite, non appliquée."
+  },
+  {
+   "quelle": "read_from",
    "cle": "perf:zwilling_satz_1221",
    "prod": null,
    "staging": null,
