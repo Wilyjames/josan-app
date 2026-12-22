@@ -4,6 +4,7 @@
 //   · einsatz : la barre des questions est EN HAUT au téléphone ; la ville croyait la place prise jusqu'en bas (dessin minuscule) ;
 //   · decken  : « Seit deinem letzten Blick » compte aussi parmi les panneaux : aucune étiquette ne se lit à travers ;
 //   · bords   : un nom coupé par le bord de l'écran ne reste pas à moitié ;
+//   · doigt   : de loin, 14 px de marge autour des lieux ;
 //   · fermer  : la fiche refermée rend toute la place à la ville, sauf si la main a choisi sa vue ;
 //   · hauteur : ce qui reste sous le haut RÉEL de la ville (bandeau « Quelle fehlt », menu du bas compris), jamais un nombre deviné.
 //  Aucune donnée, aucun texte, aucune minuterie permanente.
@@ -26,6 +27,16 @@ export function hoeheRem({ fenster, oben, unten = 0, luft = 16, rem = 16 }) {
 export function raender({ breite, hoehe, weit = 4000 }) {
   if (!(breite > 0) || !(hoehe > 0)) return [];
   return [{ l: -weit, r: 0, o: -weit, u: hoehe + weit }, { l: breite, r: breite + weit, o: -weit, u: hoehe + weit }, { l: -weit, r: breite + weit, o: -weit, u: 0 }, { l: -weit, r: breite + weit, o: hoehe, u: hoehe + weit }];
+}
+
+/** Le lieu le plus proche du doigt, à `weit` près de son cadre ; à égalité le plus petit ; rien à portée : null. PUR. */
+export function naechstes({ x, y, ziele, weit = 14 }) {
+  let best = null, d0 = Infinity, f0 = Infinity;
+  for (const z of ziele || []) {
+    const d = Math.hypot(Math.max(z.l - x, 0, x - z.r), Math.max(z.o - y, 0, y - z.u)), f = (z.r - z.l) * (z.u - z.o);
+    if (d <= weit && (d < d0 || (d === d0 && f < f0))) { best = z; d0 = d; f0 = f; }
+  }
+  return best ? best.id : null;
 }
 
 const kasten = (el) => { if (!el || el.hidden) return null; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 ? r : null; };
@@ -58,6 +69,15 @@ export function stadtAnpassen(win = typeof window !== "undefined" ? window : nul
       if (geschlossen && !eigeneSicht) win.setTimeout(() => { if (!seite.hidden) return; win.PL_SEITE.einsatz(); win.setTimeout(() => { if (seite.hidden && !eigeneSicht) K.anfang(260); }, 40); }, 40);
     }).observe(seite, { attributes: true, attributeFilter: ["hidden"] });
   }
+  // au doigt, de loin : une maison de 9 px prise à côté d'un nom ou d'une Baustelle ouvre ce lieu ; de près, la maison reste choisie. La souris : inchangée
+  if (typeof K.an === "function") {
+    const doigt = (e) => {
+      const svg = q(".pl-svg"); if (!e || e.pointerType !== "touch" || !svg || !/^[0a]$/.test(svg.dataset.lod || "")) return;
+      const ziele = [...svg.querySelectorAll("g.o[data-o]")].filter((g) => g.style.display !== "none" && !g.classList.contains("pl-unter")).map((g) => { const r = kasten(g); return r && { id: g.dataset.o, l: r.left, r: r.right, o: r.top, u: r.bottom }; }).filter(Boolean);
+      const id = naechstes({ x: e.clientX, y: e.clientY, ziele }); if (id && !(win.PL_SEITE.innen && win.PL_SEITE.innen(id))) win.PL_SEITE.oeffne(id, null, { vonKarte: true });   // le chemin du clic de la ville
+    };
+    K.an("haus", (z, e) => doigt(e)); K.an("leer", doigt);
+  }
   // la question choisie reste entière dans la barre, même avec de grandes lettres
   const fragen = q(".pl-fragen");
   if (fragen && typeof win.MutationObserver === "function") new win.MutationObserver(() => {
@@ -68,11 +88,11 @@ export function stadtAnpassen(win = typeof window !== "undefined" ? window : nul
   const messen = () => {
     if (!pl.isConnected || pl.classList.contains("pl-voll")) return;
     let roll = 0; for (let x = pl.parentElement; x; x = x.parentElement) roll += x.scrollTop || 0;   // la position dans la page, pas dans la vue
-    const nav = kasten(dok.querySelector("nav.tabbar")), fenster = win.innerHeight;
-    const h = hoeheRem({ fenster, oben: pl.getBoundingClientRect().top + roll, unten: nav && nav.top > fenster / 2 ? fenster - nav.top : 0, rem: parseFloat(win.getComputedStyle(dok.documentElement).fontSize) || 16 });
+    const nav = kasten(dok.querySelector("nav.mobbar")), fenster = win.innerHeight;
+    const h = hoeheRem({ fenster, oben: pl.getBoundingClientRect().top + roll, unten: nav && nav.top > fenster / 2 ? fenster - nav.top : 0, luft: nav ? 0 : 16, rem: parseFloat(win.getComputedStyle(dok.documentElement).fontSize) || 16 });
     if (h && `${h}` !== vorher) { vorher = `${h}`; pl.style.setProperty("--psd-stadt-h", `${h}rem`); if (win.PL_SEITE && win.PL_SEITE.einsatz) win.PL_SEITE.einsatz(); }
     if (PL.designMessen) PL.designMessen();
   };
   messen(); win.addEventListener("resize", messen);
-  if (typeof win.ResizeObserver === "function") { const ro = new win.ResizeObserver(() => messen()); for (const el of [pl.parentElement, dok.querySelector(".ps-liste-tor"), q(".pl-seit-platz")].filter(Boolean)) ro.observe(el); }
+  if (typeof win.ResizeObserver === "function") { const ro = new win.ResizeObserver(() => messen()); for (const el of [pl.parentElement, pl.closest(".ps1215-tor"), dok.querySelector(".ps-liste-tor"), q(".pl-seit-platz")].filter(Boolean)) ro.observe(el); }
 }
