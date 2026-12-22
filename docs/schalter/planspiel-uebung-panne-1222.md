@@ -15,7 +15,7 @@ En bas des lieux « Hände » et « Umsetzung » : on prend une vraie Schicht à
 - Véhicule obtenu, lit refusé : le véhicule reste, l'arrivée attend, rien n'est demandé deux fois.
 - Réponse perdue : on regarde d'abord, jamais de second envoi à l'aveugle.
 
-Moteurs existants : `v2/dossier`, `v2/ausfuehrung` pour la décision ; `plan1222/simkern` pour les heures et l'autre solution. La porte des modules est une doublure en mémoire : aucune porte réelle n'est importée, rien n'est réservé, envoyé ni enregistré.
+Moteurs existants : ceux de la V2 (décision, exécution), appelés par `v2/ansicht/ausfuehrung/uebung1222.js`, pour la décision ; `plan1222/simkern` pour les heures et l'autre solution. La porte des modules est une doublure en mémoire : aucune porte réelle n'est importée, rien n'est réservé, envoyé ni enregistré.
 
 ## Limites
 Seules les Schichten avec un véhicule déjà attribué se jouent. Sans maison rattachée à la Baustelle, la panne du lit est fermée et le dit.
