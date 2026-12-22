@@ -34,13 +34,14 @@
 // MOBIL-B (30.11) : MOBILB (MOBILB-APP-PATCH.md, extrait, l.110, 3154, 15314, 15690, 17001, 17588, 17626, 22062 : les hôtes du lecteur de fichiers et des icônes du plan, ZahlFeld aux montants, aria-label du 🗑 Material) — après GESPRAECH2 (lignes disjointes ; 22520 lignes gardées).
 // ============================================================
 import crypto from "node:crypto";
+import { vorParcours } from "../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { ohneReiterEmoji, reiterKomplementListe } from "../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const ROOT = process.cwd();
-const lies = (...t) => fs.readFileSync(path.join(ROOT, ...t), "utf8");
+const lies = (...t) => vorParcours(t.join("/"), fs.readFileSync(path.join(ROOT, ...t), "utf8"));
 
 /** Les trois fichiers : chemin, titre de leurs blocs dans les docs, lignes (awk NR) et sha256 de la base d'hier. */
 export const DATEIEN = Object.freeze({

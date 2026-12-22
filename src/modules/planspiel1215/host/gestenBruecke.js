@@ -8,6 +8,7 @@ import { geste as gesteVon, zuordnen } from "../gesten/index.js";
 import { lesungAus, zeileVon } from "../gesten/autonomie.js";
 import { STUFEN } from "../../zwillingRegler/etape7/stand.js";
 import { abgeleitetJeBahnhof, alleListe, bedingungZiel, QUELLE_TEXT } from "../gesten/soll.js";
+import { q1SollOptionen } from "../../zwillingRegler/q1Konzept/rechnen.js"; import { einFensterAn } from "../../../lib/einFenster1222.js"; import { berlinTag } from "../../../lib/dates.js";
 
 /** Pur : (clé de la ville, valeur) → { id, eingabe } ou null (pas de geste pour cette clé). */
 export function eingabeAus(k, v, quellen = {}) {
@@ -154,11 +155,13 @@ export function einstellenZusatz(elementId, { lesen = null, autonomie = null, lo
 export const SOLL_GESTEN_SCHALTER = "planspiel:soll_gesten_1217";
 export const sollGestenAn = (karte) => { try { return !!karte && typeof karte === "object" && karte[SOLL_GESTEN_SCHALTER] === "an"; } catch { return false; } };
 
+/** PLAN 1222 (fix:ein_fenster_1222) : les rangs 2 (contrat) et 3 (échéances) du Soll, comme au Leitstand ; clé AUS : rien. */
+const rang23 = (d) => { if (!d || !einFensterAn()) return {}; try { return { optionen: q1SollOptionen(d, berlinTag(new Date())) }; } catch { return {}; } };
 /** Les lectures dont la règle du Leitstand a besoin, prises dans les lectures déjà faites (zwilling_soll_lesen, zwilling_kette_woche_lesen). */
 export function sollQuellen(q = {}) {
   const d = q && q.leitstand ? q.leitstand : null;
   const h = d && d.historie ? d.historie : null;
-  return { soll: q && q.soll && Array.isArray(q.soll.soll) ? q.soll.soll : [], historie: h && Array.isArray(h.zeilen) ? h.zeilen : [], montagHeute: h && h.montag_heute ? h.montag_heute : null };
+  return { soll: q && q.soll && Array.isArray(q.soll.soll) ? q.soll.soll : [], historie: h && Array.isArray(h.zeilen) ? h.zeilen : [], montagHeute: h && h.montag_heute ? h.montag_heute : null, ...rang23(d) };
 }
 
 const pzt = (x) => `${String(Math.round(Number(x) * 1000) / 10).replace(".", ",")} %`;
