@@ -3,7 +3,7 @@
 //  handPlan lit et dit ; handAusfuehren relit, exécute dans l'ordre, s'arrête au premier refus et dit ce qui est fait ;
 //  handZurueck défait, le dernier d'abord. Aucune écriture directe : chaque pas est un geste existant de l'app (katalog.js).
 // ============================================================
-import { STAND, pflichtVon } from "./_vertrag.js";
+import { ART, STAND, pflichtVon } from "./_vertrag.js";
 import { handgriff } from "./katalog.js";
 import { echtePorten } from "./porten.js";
 import { txt, isoVon, HandNein } from "./form.js";
@@ -171,8 +171,10 @@ export async function handZurueck(ergebnis, { nur = null, onSchritt = null, port
     if (onSchritt) onSchritt({ ...s });
   }
   const rest = aus.filter((s) => [STAND.erledigt, STAND.wartet, STAND.teil].includes(s.stand)).length;
+  //  l'ancien plan est déjà parti : sans un nouvel envoi, la personne retirée croit toujours travailler
+  const nochmal = ok && aus.some((s) => s.art === ART.planSenden && s.stand === STAND.erledigt) && aus.some((s) => (s.art === ART.besetzen || s.art === ART.ersatz) && s.stand === STAND.zurueck) ? " Der Plan mit der Änderung ist aber schon gesendet. Bitte den Plan noch einmal senden, damit alle den richtigen Stand haben." : "";
   const erg = { ...ergebnis, id: kennung("erg"), schritte: aus, stand: ok && !rest ? "zurueck" : ok ? "teilweise" : ergebnis.stand,
-    satz: ok && !rest ? "Alles ist zurückgenommen." : ok ? `Nur teilweise zurückgenommen: ${ok} zurück, ${n1(rest, "bleibt", "bleiben")}.` : schlecht ? "Rückgängig ging nicht." : "Hier lässt sich nichts zurücknehmen." };
+    satz: ok && !rest ? "Alles ist zurückgenommen." : ok ? `Nur teilweise zurückgenommen: ${ok} zurück, ${n1(rest, "bleibt", "bleiben")}.${nochmal}` : schlecht ? "Rückgängig ging nicht." : "Hier lässt sich nichts zurücknehmen." };
   if (ok) await spur(porten, ergebnis.simuliertAm ? "szenario_zurueckgenommen" : "planspiel_geste_zurueck", ergebnis, erg);
   return erg;
 }

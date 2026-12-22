@@ -32,6 +32,11 @@ describe("Person einplanen", () => {
     const x = welt({ gesendet: true }), s = { art: "plan.senden", werte: { weekTag: "KW52" } }, stand = async (l) => (await handPlan(l, { porten: x.p })).schritte.at(-1);
     expect(await stand([{ art: "plan.besetzen", werte: statt }, s])).toMatchObject({ stand: "bereit", satz: expect.stringContaining("Danach geht der neue Plan") }); expect((await stand([s])).stand).toBe("gesperrt");
   });
+  it("zurück nach dem Senden : der Satz sagt, dass der Plan noch einmal raus muss ; ohne Senden nicht", async () => {
+    const x = welt(), plan = await handPlan([{ id: "a", art: "plan.besetzen", werte: statt }, { id: "b", art: "plan.senden", werte: { weekTag: "KW52" } }], { porten: x.p }), erg = await handAusfuehren(plan, { ja: true, porten: x.p });
+    expect(erg.stand).toBe("ganz"); expect((await handZurueck(erg, { porten: x.p })).satz).toContain("Bitte den Plan noch einmal senden");
+    const y = welt(), o = await los(y, statt); expect((await handZurueck(o.erg, { porten: y.p })).satz).toBe("Alles ist zurückgenommen.");
+  });
   it("freie Zelle : die Tür der App schreibt, und ihr Gegenstück nimmt zurück", async () => {
     const x = welt({}, { abwesender: "" }), frei = ohneStatt(), { erg } = await los(x, frei);
     expect(erg.stand).toBe("ganz"); expect(x.namen()).toEqual(["planSchreiben"]);
