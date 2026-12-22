@@ -107,7 +107,7 @@ export function V2Tafel() {
   const quelle = useMemo(() => (basis && !basis.kopie ? { ...basis, jetzt: uhr } : basis), [basis, uhr]);
   const luecke = v2Wahrheit06An();
   const umfang54 = v2Audit54An();
-  const quellenFrische = tafelQuellenFrischeAn();
+  const quellenFrische = tafelQuellenFrischeAn(); if (quelle && !quelle.kopie) quelle.tafelOptionen = { ...(umfang54 ? { luecke, umfang54 } : { luecke }), ...(quellenFrische ? { quellenFrische } : {}) };   // C2-NICHT-GELESEN P2 : la porte passe SES options à useTafelZusatz (fix:v2_tafel_bestaetigung_lage_1221 AUS : non lues)
   const bild = useMemo(() => tafelBild(quelle, { ...(umfang54 ? { luecke, umfang54 } : { luecke }), ...(quellenFrische ? { quellenFrische } : {}) }), [quelle, luecke, umfang54, quellenFrische]); const zusatz = useTafelZusatz({ quelle, stand, an, leser });
   return <TafelAnsicht bild={zusatz ? { ...bild, ...zusatz } : bild} />;
 }
