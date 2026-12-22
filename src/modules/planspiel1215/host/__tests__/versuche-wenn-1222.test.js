@@ -62,7 +62,7 @@ describe("① la clé, AUS à l'octet", () => {
     expect(ws.montieren()).toBe("p1"); expect("versucheWenn" in app).toBe(false);
     const r = await probeMachen(ZEILE, "keine", { porten: PORTEN });
     expect(r.ok).toBe(true); expect(r.satz).not.toContain(GEMERKT);
-    const o = { ok: true }; expect(versuchMelden(ZEILE, o)).toBe(o);
+    const o = { ok: true, satz: "x" }; expect(versuchMelden(ZEILE, o, { id: "vertretung", eingabe: {} })).toBe(undefined); expect(o.satz).toBe("x");
   });
 });
 
@@ -162,7 +162,7 @@ describe("⑥ la source", () => {
     expect(sp.trimEnd().split("\n")).toHaveLength(7);
     expect(sp).toContain("const app = machbarkeitAnlegen(versucheAnlegen(wennSimAnlegen(app0)));");
     const st = lies("src/modules/planspiel1215/host/einstellen/steuerung.js");
-    expect(st.match(/versuchMelden\(/g)).toHaveLength(1);
+    expect(st.match(/versuchMelden\(/g)).toHaveLength(1); expect(st).toContain("} versuchMelden(zeile, r, e);\n  return { ...r, geschrieben: false");
   });
   it("la fiche : Empfehlung: an", () => {
     expect(lies("docs/schalter/planspiel-konzept-versuche-wenn-1222.md")).toMatch(/Empfehlung: an/);

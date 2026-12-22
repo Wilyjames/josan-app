@@ -4,7 +4,7 @@
 //  Avant : les brouillons (Probe) du tiroir « Einstellen » ne passaient jamais à « Wenn? » (appDaten.jsx appelle alleLesen sans
 //  `versuche`) : on ne voyait que les propositions par défaut, jamais SA Probe.
 //  Clé planspiel:konzept_versuche_wenn_1222, livrée AUS. Fiche : docs/schalter/planspiel-konzept-versuche-wenn-1222.md.
-//  AN : chaque Probe réussie du tiroir « Einstellen » (probeMachen → einstellen/versuchMelden1222.js) est gardée comme brouillon
+//  AN : chaque Probe réussie du tiroir « Einstellen » (probeMachen → einstellen/versuchMelden1222.js, fragment ` versuchMelden(zeile, r, e);`) est gardée comme brouillon
 //  (au plus 8, la plus récente d'une même ligne remplace l'ancienne). L'onglet « Was wäre, wenn? » montre, en tête, au-dessus de la
 //  « Probe auf der echten Woche » (planspiel:wenn_simulation_1221), le bloc « Deine Proben aus Einstellen » : l'effet de chaque
 //  brouillon recalculé par le lecteur O4 (lesen/wasWaere.js, quellen.versuche, les fonctions de l'app), et la ville marque
@@ -157,13 +157,13 @@ export function versucheAnlegen(app, { an = versucheAn, jetzt = () => Date.now()
     montieren: eigen,
   };
   Object.defineProperty(app, "versucheWenn", { enumerable: false, configurable: true, value: versucheWenn });
-  versuchHoeren((zeile, r) => {
+  versuchHoeren((zeile, r, e) => {
     const PL = PLW(); let element = null, elementName = "";
     try { element = PL && PL.blatt && typeof PL.blatt.id === "function" ? PL.blatt.id() || null : null; const i = element && PL.info ? PL.info(element) : null; elementName = i && i.name ? String(i.name) : ""; } catch { element = null; }
-    const v = versuchAus(zeile, r, { element, elementName, jetzt: jetzt() });
+    const v = versuchAus(zeile, { ok: !!(r && r.ok === true), id: e && e.id, eingabe: e && e.eingabe, satz: r ? r.satz || r.nein || "" : "" }, { element, elementName, jetzt: jetzt() });
     if (!v) return;
     versucheWenn.merken(v);
-    r.satz = r.satz ? `${r.satz} ${GEMERKT}` : GEMERKT;   // le tiroir dit où la Probe est passée
+    r.satz = r.satz ? `${r.satz} ${GEMERKT}` : r.nein ? `${r.nein} ${GEMERKT}` : GEMERKT;   // le tiroir dit où la Probe est passée (probeMachen rend r.satz)
   });
   const ws = Object.getOwnPropertyDescriptor(app, "wennSim") ? app.wennSim : null;
   if (ws && typeof ws.montieren === "function") {

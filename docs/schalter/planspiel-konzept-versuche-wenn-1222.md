@@ -3,15 +3,16 @@
 **Clé** : `read_from["planspiel:konzept_versuche_wenn_1222"] = "an"` — **livrée AUS** (absente). Lue par le client seulement :
 `src/modules/planspiel1215/host/versucheWenn1222.js` (`versucheAn`, `versucheAnlegen`), appelée par `host/spaet.js` ligne 6
 (`machbarkeitAnlegen(versucheAnlegen(wennSimAnlegen(app0)))`, accesseur non énumérable `PL_APP.versucheWenn`).
-Point d'écoute : `host/einstellen/versuchMelden1222.js`, appelé à la fin de `probeMachen` (`host/einstellen/steuerung.js`).
+Point d'écoute : `host/einstellen/versuchMelden1222.js`, appelé dans `probeMachen` (`host/einstellen/steuerung.js`) par deux
+fragments ajoutés en fin de ligne (fichier épinglé à l'octet) : ` import { versuchMelden } …` et ` versuchMelden(zeile, r, e);` ;
+les bancs einstellen-lesbar-1219, probe-fest-1219 et netzverlauf-ehrlich-1219 les retirent comme ceux des lots voisins.
 Aucun fichier de la ville modifié (`planspiel.gen.js` inchangé) : le bloc se monte par `PL_APP.wennSim.montieren`, la ville marque
 par `PL.karte.probeZeilen` (existants).
 
 **Retour / Rückweg** : « aus » ou absente → `versucheAnlegen` ne pose rien sur `PL_APP` et ne s'abonne pas : `versuchMelden`
 rend la Probe telle quelle (même objet, même phrase) ; l'onglet « Was wäre, wenn? » et la simulation P1 d'hier, à l'octet.
 Retrait complet : supprimer `host/versucheWenn1222.js`, `host/einstellen/versuchMelden1222.js` et leur banc, rendre à `spaet.js`
-`machbarkeitAnlegen(wennSimAnlegen(app0))` et à `steuerung.js` le `return { ...r, … }` sans `versuchMelden(zeile, …)` (lignes
-commentées « T5 22.12 »).
+`machbarkeitAnlegen(wennSimAnlegen(app0))` et retirer de `steuerung.js` les deux fragments (et des trois bancs leur liste « T5 22.12 »).
 
 **Pourquoi** : ordre permanent du Chef (21.12) : « le Planspiel contient TOUT le concept, on doit pouvoir le FAIRE ». Trou T5 :
 les brouillons du tiroir « Einstellen » ne passaient jamais à « Wenn? » (`appDaten.jsx` appelle `alleLesen` sans `versuche`) : on

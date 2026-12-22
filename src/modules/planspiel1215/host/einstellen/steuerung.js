@@ -178,8 +178,8 @@ export async function probeMachen(zeile, wert, { grund = "", porten = {} } = {})
   const g = gesteNach(e.id);
   let r;
   try { r = await g.probe(e.eingabe, quellenFuer(porten, e.id)); }
-  catch { r = { ok: false, satz: TEXT.nichtGespeichert }; }
-  return versuchMelden(zeile, { ...r, geschrieben: false, satz: r && (r.satz || r.nein) ? r.satz || r.nein : "", id: e.id, eingabe: e.eingabe, wert });   // T5 22.12 (planspiel:konzept_versuche_wenn_1222 ; AUS : personne n'écoute, la Probe telle quelle)
+  catch { r = { ok: false, satz: TEXT.nichtGespeichert }; } versuchMelden(zeile, r, e);
+  return { ...r, geschrieben: false, satz: r && (r.satz || r.nein) ? r.satz || r.nein : "", id: e.id, eingabe: e.eingabe, wert };
 }
 
 /** Les options du « Ja » pour le geste `id` (ports de l'écran, comme les écrans d'aujourd'hui). */
