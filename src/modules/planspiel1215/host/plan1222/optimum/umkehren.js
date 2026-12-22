@@ -14,7 +14,7 @@
 //      satz, nichtGelesen, suche }
 // ============================================================
 import { besteKombination } from "./kombination.js";
-import { liste } from "./weltStoerung.js";
+import { liste, netto } from "./weltStoerung.js";
 import { stundenText } from "../../../../v2/kern/zeit.js";
 
 const PRAEFIX = "\u0000zusatz:";
@@ -47,7 +47,7 @@ export function wasMuessteSein(welt = {}, stoerung = {}, opt = {}) {
   const offenVon = (K) => K.betroffen.filter((b) => will.has(b.engagementId)).filter((b) => !(K.optionen[0] && K.optionen[0].wahl.some((w) => w.engagementId === b.engagementId && w.zustand !== "nicht_moeglich" && w.beginn === w.segment.von)));
   const minutenVon = (l) => l.reduce((n, b) => n + b.minuten, 0);
   const K0 = rechnen([]), betroffen = K0.betroffen.filter((b) => will.has(b.engagementId)), offen0 = offenVon(K0);
-  const minutenZiel = [...will].reduce((n, id) => n + liste(E.get(id).posten).reduce((s, p) => s + (Number(p.anzahl) || 0), 0) * (E.get(id).segment.bis - E.get(id).segment.von), 0);
+  const minutenZiel = [...will].reduce((n, id) => n + liste(E.get(id).posten).reduce((s, p) => s + (Number(p.anzahl) || 0), 0) * netto(E.get(id).segment), 0);
 
   // ---- ② les suppositions, Schicht par Schicht, la plus proche d'abord ------------------------------------------------
   let zusatz = [], K = K0, nr = 0; const nicht = [];

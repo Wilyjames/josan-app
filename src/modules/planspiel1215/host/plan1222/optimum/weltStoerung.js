@@ -2,11 +2,20 @@
 //  PLANSPIEL · PLAN 1222 · OPTIMUM — poser une perturbation, puis une option, sur une COPIE du monde de la V2 (PUR).
 //  Le monde reçu n'est jamais modifié. Contrat : _vertrag.js.
 // ============================================================
+import { arbzgArbeitsMinuten } from "../../../../../lib/pauseRegel.js";
 import { ohne, ueberlappt, istSegment, nacht, plusTage } from "../../../../v2/kern/zeit.js";
 
 export const liste = (x) => (Array.isArray(x) ? x : []);
 export const txt = (v) => (v == null ? "" : String(v)).trim();
 export const gleich = (a, b) => txt(a).toLowerCase() === txt(b).toLowerCase();
+/** LES HEURES, partout les mêmes que SIMKERN et la chaîne de la semaine : sans la Pause (lib/pauseRegel.js). Par place. */
+export const netto = (s) => arbzgArbeitsMinuten(s.bis - s.von);
+/** Ce qu'une place perd si l'on commence `spaet` minutes après l'heure. Jamais moins en arrivant plus tard : la règle des pauses saute
+ *  (361 min → 331, 360 min → 360), donc la plus petite durée restante sur le chemin fait foi. */
+export function verlustBei(s, spaet) {
+  const d = s.bis - s.von, rest = Math.max(0, d - Math.max(0, spaet));
+  return Math.max(0, netto(s) - Math.min(arbzgArbeitsMinuten(rest), ...[361, 541, 600].filter((x) => x > rest && x <= d).map(arbzgArbeitsMinuten)));
+}
 export const IMMER = Object.freeze({ von: 0, bis: 9e12 });
 
 /** `[id | { id, von, bis }]` → Map id → [segment] (sans bornes : toujours). */
@@ -81,12 +90,18 @@ export function stoerungAnwenden(welt, stoerung) {
   return { ...w, engagements, personal, fahrzeug, betten };
 }
 
+const ruheVon = (w) => { const r = Number(w && w.personal && w.personal.regeln && w.personal.regeln.ruheMinuten); return Number.isFinite(r) && r >= 0 ? r : 660; };
+/** Cette place du plan est-elle quittée par l'option ? (la personne prend ailleurs une place qui la touche, repos compris) */
+export const verlassen = (z, wahl, ruhe) => !!z && istSegment(z.segment) && [...wahl.values()].some((x) => x.engagementId !== z.engagementId
+  && x.segment.von < z.segment.bis + ruhe && z.segment.von < x.segment.bis + ruhe && x.besetzung.some((b) => b.neu && b.personId === z.ressourceId));
+
 /** Une option jouée sur la copie : → un nouveau monde, prêt pour gesamtPruefen. Rien n'est écrit. */
 export function optionAnwenden(welt, stoerung, option, { fuehrerschein = () => "unbekannt" } = {}) {
   const w = stoerungAnwenden(welt, stoerung), scheine = stoerungLesen(stoerung).scheine;
   const wahl = new Map(liste(option && option.wahl).filter((x) => x.zustand !== "nicht_moeglich").map((x) => [x.engagementId, x]));
   if (!wahl.size) return w;
-  const zuteilungen = [...liste(w.personal.zuteilungen).filter((z) => !wahl.has(z.engagementId)),
+  // qui aide ailleurs quitte la Schicht qui tombe de toute façon (plus personne pour conduire) : jamais inscrit aux deux endroits
+  const zuteilungen = [...liste(w.personal.zuteilungen).filter((z) => !wahl.has(z.engagementId) && !verlassen(z, wahl, ruheVon(w))),
     ...[...wahl.values()].flatMap((x) => x.besetzung.map((b) => ({ ressourceId: b.personId, engagementId: x.engagementId, segment: { ...x.segment }, rolle: b.funktion, ...(b.zweitfunktion ? { zweitfunktion: true } : {}) })))];
   const engagements = liste(w.engagements).map((e) => {
     const x = wahl.get(e.engagementId);

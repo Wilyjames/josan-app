@@ -22,7 +22,7 @@
 //  moment pour agir retire la Fahrzeit lue du remplaçant proposé. Non lue : il vaut l'heure du rouge, et c'est dit.
 // ============================================================
 import { besteKombination, uhr } from "./kombination.js";
-import { stoerungAnwenden, stoerungLesen, faelltAus, liste, txt } from "./weltStoerung.js";
+import { stoerungAnwenden, stoerungLesen, faelltAus, liste, txt, netto, verlustBei } from "./weltStoerung.js";
 import { istSegment, tagVon, tagSegment, nacht, stundenText } from "../../../../v2/kern/zeit.js";
 import { bettenPruefen } from "../../../../v2/ressourcen/betten.js";
 
@@ -40,7 +40,7 @@ export function heuteRot(welt = {}, opt = {}) {
   const team = new Map();
   for (const z of liste(nach.personal && nach.personal.zuteilungen)) team.set(z.engagementId, [...(team.get(z.engagementId) || []), z.ressourceId]);
   const punkte = [], nichtGelesen = [];
-  const rest = (e) => plaetze(e) * (e.segment.bis - Math.max(e.segment.von, jetzt));
+  const rest = (e) => plaetze(e) * (netto(e.segment) - verlustBei(e.segment, jetzt - e.segment.von));
   const punkt = (x) => { const schonRot = x.rotUm <= jetzt; punkte.push({ gruende: [], engagementIds: [], personIds: [], minuten: 0, handelnBis: null, ...x, rotText: wann(x.rotUm), schonRot, handelnText: x.handelnBis == null ? null : x.handelnBis <= jetzt ? "sofort" : `bis ${wann(x.handelnBis)}` }); };
 
   // ---- ① les réponses « nein » connues ce matin sont des absences pour cette Schicht ------------------------------
@@ -109,7 +109,7 @@ export function heuteRot(welt = {}, opt = {}) {
     const danach = liste(nach.personal.zuteilungen).filter((z) => z.ressourceId === r.id && z.rolle === f && z.segment.bis > ende);
     if (!danach.length) continue;                                   // personne n'en a besoin : pas un point d'aujourd'hui
     punkt({ id: `NACHWEIS|${r.id}|${f}`, art: "NACHWEIS", titel: "Nachweis läuft heute ab", text: `Der Nachweis für ${fn(f)} endet um ${wann(ende)}. Danach ${danach.length === 1 ? "ist 1 Schicht" : `sind ${danach.length} Schichten`} damit geplant.`, gruende: [{ code: "NACHWEIS_ENDE", text: "keine Gültigkeit danach gelesen" }],
-      rotUm: ende, handelnBis: ende, engagementIds: [...new Set(danach.map((z) => z.engagementId))], minuten: danach.reduce((n, z) => { const e = alle.find((x) => x.engagementId === z.engagementId); return n + (e ? plaetze(e) * (e.segment.bis - e.segment.von) : 0); }, 0), personIds: [r.id], quelle: "Qualifikationen",
+      rotUm: ende, handelnBis: ende, engagementIds: [...new Set(danach.map((z) => z.engagementId))], minuten: danach.reduce((n, z) => { const e = alle.find((x) => x.engagementId === z.engagementId); return n + (e ? plaetze(e) * netto(e.segment) : 0); }, 0), personIds: [r.id], quelle: "Qualifikationen",
       geste: { code: "NACHWEIS_ERNEUERN", rolle: "verwaltung", text: "Neuen Nachweis eintragen oder die Schichten umplanen" } });
   }
 
@@ -119,14 +119,14 @@ export function heuteRot(welt = {}, opt = {}) {
     if (!f || f.erledigt || !f.id || !Number.isInteger(f.faellig) || f.faellig >= bis) continue;
     const xs = alle.filter((e) => liste(f.engagementIds).includes(e.engagementId));
     punkt({ id: `FRIST|${f.id}`, art: "FRIST", titel: f.faellig <= jetzt ? "Frist überschritten" : "Frist läuft heute ab", text: `${txt(f.was) || "Frist"}: fällig ${wann(f.faellig)}.`, gruende: [{ code: "FRIST", text: "noch nicht erledigt" }], rotUm: f.faellig, handelnBis: Math.max(jetzt, f.faellig),
-      minuten: xs.reduce((n, e) => n + plaetze(e) * (e.segment.bis - e.segment.von), 0), engagementIds: xs.map((e) => e.engagementId), quelle: txt(f.quelle) || "Fristen", geste: { code: "FRIST_ERLEDIGEN", rolle: txt(f.rolle) || null, text: txt(f.geste) || "Jetzt erledigen" } });
+      minuten: xs.reduce((n, e) => n + plaetze(e) * netto(e.segment), 0), engagementIds: xs.map((e) => e.engagementId), quelle: txt(f.quelle) || "Fristen", geste: { code: "FRIST_ERLEDIGEN", rolle: txt(f.rolle) || null, text: txt(f.geste) || "Jetzt erledigen" } });
   }
 
   const letzte = (p) => (p.handelnBis == null ? jetzt : p.handelnBis);
   punkte.sort((a, b) => letzte(a) - letzte(b) || b.minuten - a.minuten || a.rotUm - b.rotUm || cmp(a.id, b.id));
   // chaque Schicht compte une fois, même menacée par deux causes
   const jeSchicht = new Map();
-  for (const p of punkte) for (const id of p.engagementIds) { const e = alle.find((x) => x.engagementId === id); if (e && p.minuten) jeSchicht.set(id, heuteIds.has(id) ? rest(e) : plaetze(e) * (e.segment.bis - e.segment.von)); }
+  for (const p of punkte) for (const id of p.engagementIds) { const e = alle.find((x) => x.engagementId === id); if (e && p.minuten) jeSchicht.set(id, heuteIds.has(id) ? rest(e) : plaetze(e) * netto(e.segment)); }
   const minuten = [...jeSchicht.values()].reduce((a, b) => a + b, 0);
   if (plan) for (const q of plan.nichtGelesen) if (!nichtGelesen.includes(q)) nichtGelesen.push(q);
   return { schreibt: false, vertrag: 1, jetzt, bis, punkte, summe: { punkte: punkte.length, schonRot: punkte.filter((p) => p.schonRot).length, minuten, stunden: stundenText(minuten), rettbar: erste ? erste.minuten.entsperrt : 0 },

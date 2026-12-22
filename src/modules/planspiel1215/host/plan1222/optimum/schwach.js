@@ -13,7 +13,7 @@
 //  `knapp` : rien n'est perdu, mais tout ce qui sauve est encore à confirmer. Aucun nom, aucun id dans les textes.
 // ============================================================
 import { besteKombination } from "./kombination.js";
-import { liste, txt } from "./weltStoerung.js";
+import { liste, txt, netto, verlustBei } from "./weltStoerung.js";
 import { istSegment, ueberlappt, stundenText } from "../../../../v2/kern/zeit.js";
 
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
@@ -47,7 +47,7 @@ export function* schwachstellenLauf(welt = {}, opt = {}) {
       let verloren = 0, bedingt = 0; const weg = [];
       for (const b of neu) {
         const w = wahl.get(b.engagementId), ok = w && w.zustand !== "nicht_moeglich";
-        const v = ok ? Math.max(0, w.beginn - w.segment.von) * (b.minuten / (b.segment.bis - b.segment.von)) : x.art === "haus" ? 0 : b.minuten;
+        const v = ok ? verlustBei(w.segment, w.beginn - w.segment.von) * (b.minuten / netto(b.segment)) : x.art === "haus" ? 0 : b.minuten;
         verloren += v; if (v) weg.push(b);
         if ((ok && w.zustand !== "bereit") || (!ok && x.art === "haus")) bedingt += b.minuten - v;   // une maison perdue : un lit à chercher, pas une Schicht perdue
       }

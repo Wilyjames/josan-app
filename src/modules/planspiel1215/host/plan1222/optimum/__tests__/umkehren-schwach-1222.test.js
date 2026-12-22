@@ -12,12 +12,12 @@ const jetzt = min(MO, "12:00"), bis = min("2026-12-28", "00:00");
 describe("vom Ziel her", () => {
   it("le but tient déjà", () => {
     const r = wasMuessteSein(welt([B()], [person("p", ["SI"])], { B: [["p", "SI"]] }), {}, { ziel: ["B"], jetzt });
-    expect(r).toMatchObject({ haelt: true, erreichbar: "schon", schritte: [], fehlt: [], minuten: { ziel: 480, offen: 0 } });
+    expect(r).toMatchObject({ haelt: true, erreichbar: "schon", schritte: [], fehlt: [], minuten: { ziel: 450, offen: 0 } });
   });
   it("atteignable avec les nôtres : le geste et l'heure au plus tard (début moins le trajet)", () => {
     const w = welt([B()], [person("p", ["SI"]), person("q", ["SI"])], { B: [["p", "SI"]] });
     const r = wasMuessteSein(w, { ohnePersonen: ["p"] }, { ziel: ["B"], jetzt, wege: wegliste({ "Bau B": { q: 45 } }) });
-    expect(r).toMatchObject({ erreichbar: "mit_uns", minuten: { offen: 480, mitUns: 480, mitZusatz: 0 }, fehlt: [] });
+    expect(r).toMatchObject({ erreichbar: "mit_uns", minuten: { offen: 450, mitUns: 450, mitZusatz: 0 }, fehlt: [] });
     expect(r.schritte).toEqual([expect.objectContaining({ engagementId: "B", bis: min(DI, "05:15"), sicher: true, text: "Ersatz einteilen (SI)" })]);
   });
   it("il manque quelqu'un : la plus petite chose qui suffit, et rien de plus", () => {
@@ -25,13 +25,13 @@ describe("vom Ziel her", () => {
     const r = wasMuessteSein(w, { ohnePersonen: ["p"] }, { ziel: ["A"], jetzt });
     expect(r.erreichbar).toBe("mit_zusatz");
     expect(r.fehlt).toEqual([expect.objectContaining({ code: "PERSON", funktion: "SI", anzahl: 1, engagementIds: ["A"] })]);
-    expect(r.minuten).toMatchObject({ mitUns: 0, mitZusatz: 960 });
+    expect(r.minuten).toMatchObject({ mitUns: 0, mitZusatz: 900 });
   });
   it("deux Schichten, un seul remplaçant : UNE personne manque, pas deux", () => {
     const w = welt([schicht("A", DI, "06:00", "14:00", { SI: 1 }), B()], [person("p", ["SI"]), person("p2", ["SI"]), person("q", ["SI"])], { A: [["p", "SI"]], B: [["p2", "SI"]] });
     const r = wasMuessteSein(w, { ohnePersonen: ["p", "p2"] }, { ziel: ["A", "B"], jetzt });
     expect(r.fehlt.reduce((n, x) => n + x.anzahl, 0)).toBe(1);
-    expect(r.minuten).toMatchObject({ offen: 960, mitUns: 480, mitZusatz: 480 });
+    expect(r.minuten).toMatchObject({ offen: 900, mitUns: 450, mitZusatz: 450 });
   });
   it("le véhicule en panne, aucun autre : c'est un véhicule qu'il faut, pas une personne", () => {
     const b = schicht("B", DI, "06:00", "14:00", { SI: 1 }, { fahrzeug: {} });
@@ -55,9 +55,9 @@ describe("wo es reißt", () => {
   it("un seul SA : point unique ; les SI ont une réserve", () => {
     const r = schwachstellen(w(), { jetzt, bis });
     expect(r.geprueft).toBe(3);
-    expect(r.punkte.map((p) => [p.art, p.id, p.minutenVerloren, p.einzelpunkt])).toEqual([["person", "s", 960, true]]);
-    expect(r.baustellen).toEqual([{ baustelle: "Bau A", punkte: 1, minuten: 960 }]);
-    expect(r.punkte[0].text).toBe("Fällt diese Person aus, gehen 16 Std. in 1 Schicht verloren.");
+    expect(r.punkte.map((p) => [p.art, p.id, p.minutenVerloren, p.einzelpunkt])).toEqual([["person", "s", 900, true]]);
+    expect(r.baustellen).toEqual([{ baustelle: "Bau A", punkte: 1, minuten: 900 }]);
+    expect(r.punkte[0].text).toBe("Fällt diese Person aus, gehen 15 Std. in 1 Schicht verloren.");
   });
   it("une Schicht déjà ouverte n'est mise au compte de personne", () => {
     const x = welt([A(), schicht("C", MI, "06:00", "14:00", { SA: 1 })], [person("p", ["SI"]), person("r", ["SI"])], { A: [["p", "SI"]], C: [] });

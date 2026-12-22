@@ -23,10 +23,10 @@ describe("M.4 : la meilleure combinaison, cherchée seule", () => {
     const e = E(krank), avant = JSON.stringify(e), w = wocheHolen(e);
     expect(schonAusgefallen(w.welt, w.jetzt)).toEqual([{ id: "da1", art: "ausfall", personId: "p3", von: MI, bis: MI, schichtId: SUED }]);
     const r = vorschlagen(e);
-    expect(r.lage.danach.minutenOffen).toBe(960);
-    expect(r.optionen[0]).toMatchObject({ minutenGerettet: 960, minutenOffen: 0 });
+    expect(r.lage.danach.minutenOffen).toBe(900);
+    expect(r.optionen[0]).toMatchObject({ minutenGerettet: 900, minutenOffen: 0 });
     expect(r.optionen[0].aktionen.map((a) => a.art)).toContain(ART.ersatz);
-    expect(r.ueberblick).toMatch(/^16 Std\. sind offen\. Der beste Weg rettet 16 Std\./);
+    expect(r.ueberblick).toMatch(/^15 Std\. sind offen\. Der beste Weg rettet 15 Std\./);
     expect(JSON.stringify(e)).toBe(avant);
   });
   it("sans plan : « nicht gelesen », aucun chiffre", () => {
@@ -42,11 +42,11 @@ describe("P3, M.1, M.5 sur la même semaine", () => {
   });
   it("les buts : la semaine d'abord, puis la Baustelle qui ne tient pas ; le chemin est rendu", () => {
     const e = E(krank), z = zieleVon(e);
-    expect(z.ziele.map((x) => [x.id, x.minutenOffen])).toEqual([["woche", 960], ["bau:Süd", 960]]);
+    expect(z.ziele.map((x) => [x.id, x.minutenOffen])).toEqual([["woche", 900], ["bau:Süd", 900]]);
     expect(umkehrenFuer(e, z.ziele[1])).toMatchObject({ gelesen: true, erreichbar: "mit_uns", fehlt: [] });
     // la même main que la proposition : mêmes gestes pour le même trou ; un but qui tient n'offre rien
     const hand = umkehrenFuer(e, z.ziele[1]).uebernehmen;
-    expect(hand.aktionen).toEqual(vorschlagen(e).optionen[0].aktionen); expect(hand.minuten).toBe(960);
+    expect(hand.aktionen).toEqual(vorschlagen(e).optionen[0].aktionen); expect(hand.minuten).toBe(900);
     expect(umkehrenFuer(E(), { id: "woche", engagementIds: [SUED] }).uebernehmen).toBe(null);
   });
   it("les points fragiles, et leur nom sans id", () => {
