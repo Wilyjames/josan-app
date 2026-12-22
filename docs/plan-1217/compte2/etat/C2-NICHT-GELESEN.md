@@ -24,11 +24,13 @@ textes figés ; lecteurs à construire (Tafel Nachweis/Verlust/Reserve/Mehrkoste
 n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes les 10 min.
 
 ## 2. Statut
-**22.12.2026 06:40Z (horloge machine) — P1–P5 PRÊTS (P3 h89, P4 h90 + migration posée en staging, P5 → h91). File reçue de COORD2 : P6a « keine Quelle », P6b migration vier_daten, P6 Plan senden (règle validée), P7 horizon, P8 Audit-Probe/Tafel.**
+**22.12.2026 ~07:00Z (horloge machine) — P1–P5 PRÊTS ; P6a fb55e87388 commité (voisins en cours) ; P6b 36957259e0 commité (voisins à lancer).**
 - Recensement FAIT : docs/plan-1217/compte2/NICHT-GELESEN-1221.md (16 cas, 776 mentions, 112 familles).
 - **P1 PRÊT** c2/nicht-gelesen-p1-1221 @ 8e6556140d, clé fix:planspiel_innen_kw_1221 (CONTROLE-OK).
 - **P2 PRÊT** c2/nicht-gelesen-p2-1221 @ bc9f9a37ce, clé fix:v2_tafel_bestaetigung_lage_1221 (CONTROLE-OK) — entre dans h87 (COORD2).
 - **P3 PRÊT** c2/nicht-gelesen-p3-1221 @ 82e1cc1b6d, clé fix:v2_vertretung_nicht_erlaubt_1221 (CONTROLE-OK, poussée).
+- **P6a EN COURS** c2/nicht-gelesen-p6a-1221 @ fb55e87388 (wt-p6a), clé fix:keine_quelle_1221 : « keine Quelle » pour Stand L0–L7, Art des Auftrags, Vertragspriorität ; banc 9/9.
+- **P6b EN COURS** c2/nicht-gelesen-p6b-1221 @ 36957259e0 (wt-p6b, sur P6a) : migration 20261222130100_vier_daten_basis_1220 + inverse + PGlite 8/8 ; fiche vier_daten → an.
 - **P5 PRÊT** c2/nicht-gelesen-p5-1221 @ 6006e36c92 (CONTROLE-OK, poussée), clé fix:v2_zeit_fakten_echt_1221 : « Fakten: nicht gelesen » (écran Zeit, copie vide) → renvoi au bloc réel Vier Daten ; dépend de concept:v2_vier_daten_basis_1220 AN.
 - **P4 PRÊT** c2/nicht-gelesen-p4-1221 @ 376dc8cf91 (CONTROLE-OK, poussée) : migration I166c 20261219506321 + inverse + banc PGlite (sans clé : additive) — MIGRATION À POSER.
 
@@ -41,7 +43,8 @@ n3_prognose_ist / I166c livrées en paquet (COORD2 pose). État poussé toutes l
   quellenZeit / QuellenBand / EchtAnsicht (« Büro: … nicht erlaubt ») / compte du bandeau quellenUnten. Banc 19/19 UTC+Berlin.
 
 ## 4. En ce moment
-Réponses COORD2 (06:38Z) lues. Démarrage de P6a (textes sans donnée → « keine Quelle », clé AUS), empilé sur P5.
+Voisins P6a (ng/p6a-voisins.sh : planspiel1215, v2/ansicht, lib, architektur, v2/__tests__, UTC puis Berlin) en cours. Ensuite voisins
+P6b (bancs qui lisent supabase/migrations, ng/p4-liste.txt), lot_fini des deux, PRÊT. Puis P6 (Plan senden).
 
 ## 5bis. File validée par COORD2 (dans l'ordre)
 1. P6a : PilotPult L0–L7 « Stand », « Art des Auftrags », « Vertragspriorität » → « keine Quelle » (clé fix:…_1221 AUS) + note au

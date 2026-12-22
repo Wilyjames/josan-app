@@ -1,4 +1,4 @@
-# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 06:37Z
+# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 06:59Z
 
 ## 1 · Identité et mission
 Fenêtre fille de COORD2 (compte 2, session parent session_013TyqLHrk3FbtwnUwvU93ET ; moi session_013TyqLJmFR5evGV5Q3RPQxj).
@@ -13,7 +13,7 @@ Aucune donnée réelle inventée : une valeur vide reste « nicht hinterlegt ».
 Base de travail : h88 dbfa2a166c2, branche c2/ps-konzept-daten-1222 (worktree scratchpad/dwt).
 
 ## 2 · Statut et heure
-EN COURS mission 2 (code écrit, suites en cours) — 22.12.2026 06:37Z.
+EN COURS mission 2 (code écrit et poussé, suite complète en cours) — 22.12.2026 06:59Z.
 
 ## 3 · Passé
 | branche | tête | état |
@@ -38,7 +38,7 @@ Mission 2 — décisions (concept V2) :
 - Commits poussés sur origin c2/ps-konzept-daten-1222 : 6385bab06e5 (stockage), 81ea203cfed (écrans), 0248a165a00 (générés).
 
 ## 4 · En ce moment
-Suite complète vitest TZ=UTC lancée dans scratchpad/dwt (sortie scratchpad/d-voll-UTC.txt) sur la tête 0248a165a00.
+Suite complète vitest TZ=UTC dans scratchpad/dwt (sortie scratchpad/d-voll-UTC.txt, lancée 06:37Z sur 0248a165a00) ; tête locale dba2b692a74 (RPC refuse sans projekte.select + banc app montée), à pousser.
 
 ## 5 · Prochaines étapes
 1. Suite complète UTC (en cours) puis Berlin ; corriger tout rouge. 2. Banc app montée (echt.mjs) avec une pruefung neuve

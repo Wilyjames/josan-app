@@ -7,8 +7,8 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 06:38Z UTC — P2 et P3 posés en STAGING par COORD2 (md5 AUS = AN ; zwilling_regler_lesen staging 266 → 162 ms), entrent avec h90.
-  Nouvelle mission (COORD2 06:37Z) : dokumente_koepfe_stand_seit (réponse de 8,4 Mo au banc) — la réduire sans changer l'écran. Mesure en cours.
+- 06:55Z UTC — P4 `perf:zwilling_autonomie_lesen_1222` commis (c2/vitesse-serveur-p4-1222 @ 60cf984aa6, empilée sur P3) :
+  banc UTC 111 → 61 ms, Berlin 115 → 58 ms, AN = AUS. Voisins en cours (25 bancs, UTC puis Berlin).
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
@@ -31,20 +31,20 @@
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- 06:40Z : dokumente_koepfe_stand_seit mesurée au banc : 8,29 Mo, 982 têtes, dont **8,07 Mo = `positionen`**, un champ
-  FICTIF du monde de banc (welt.mjs:47, 12 × 640 caractères par fiche) que la règle des têtes ne retire pas → le banc
-  ne représente pas la prod (≈ 2,2 Mo d'après le relevé M6 du 18.11 cité dans kopfBasisGeraet.js).
-  Une tête = la fiche entière sauf `tabellen`, `felder` réduit à anr / lnNr / baustelle, images de signature → GIF 1×1.
-  En cours : audit des champs de tête réellement lus par l'écran (menu LN, Postfach, planFolger, GfCockpit, QM).
+- Voisins P4. Relevé des 123 RPC (clés prod + perf de prod) : Lage propre ; > 150 ms au banc : têtes (faux documents),
+  netz_automatik_heute (P6 hors arbre), dokumente_offene_pflicht_zaehlen 206 (Stand non frais au banc), netz_schutz_liste 198
+  (à la demande) ; juste dessous : zwilling_autonomie_lesen 144 (→ P4), zwilling_eine_hand_lesen 133.
 
 ## 5. Prochaines étapes
-1. Mesurer la réponse de dokumente_koepfe_stand_seit (champs, octets) et ce que lisent ses appelants.
-2. Proposer à COORD2 une réduction sans changement d'affichage (avec chiffres), puis paquet P4 si accord.
+1. P4 : voisins verts → push → lot_fini → PRÊT → message COORD2.
+2. P5 zwilling_eine_hand_lesen (zwilling_eine_hand_stufe ≈ 1,9 ms par ancre, 91 ancres).
+3. netz_schutz_liste si COORD2 le veut.
 
 ## 6. Reste
-- P4 dokumente_koepfe_stand_seit (à mesurer, puis à proposer).
+- P4 (livraison), P5 eine_hand, peut-être netz_schutz_liste.
 
 ## 7. Comment reprendre
+- Relevé : `TZ=Europe/Berlin node <scratchpad>/alle.mjs cles.txt` (depuis un arbre h88+ ; 123 RPC sans argument, Chefin, médiane de 3).
 - `git fetch origin c2/vitesse-serveur-p2-1222 c2/vitesse-serveur-p3-1222` (base h88 ; P3 empilée sur P2)
 - Bancs : `TZ=UTC npx vitest run src/__tests__/c2-vitesse-serveur-1222/<fichier> --maxWorkers=1` (puis TZ=Europe/Berlin)
 - Clés prod : `awk -F'\t' '$2=="an"{print $1}' docs/plan-1217/controle/CLES-PROD-1330.tsv > cles.txt` (bus)
