@@ -71,9 +71,7 @@ export function useRegler({ pult, profil, porten = null, neuLesen, aktiv = true,
     darf, chefin: profil === "chefin", grund, setGrund, ok, laeuft, meldung, letzte, vorschau, setVorschau,
     ablauf: (a, stufe) => { const p = einzelPlan(a, stufe); if (p && ok) { if (probeAn()) setVorschau({ plan: p, titel: `${a.titel}: ${tt("Stufe")} ${stufe}`, probe: probeAblauf(pult, p) }); else ausfuehren(p, grund); } },
     bereich: (g, stufe) => { const p = bereichPlan(g, stufe); if (p && ok) { if (probeAn()) setVorschau({ plan: p, titel: `${tt(g.name)}: ${tt("Selbstständigkeit")} ${stufe}`, probe: probeBereich(pult, p) }); else ausfuehren(p, grund); } },
-    ohneProjekte: ohneProjekte === true,
-    // fix:autonomie_ohne_deckel_1221 AN : la lecture rend des Abläufe de paie réglables un par un (paie: false) → plus de « Lohn bleibt manuell »
-    lohnFrei: !!(pult && pult.lohn && Array.isArray(pult.lohn.ablaeufe) && pult.lohn.ablaeufe.some((a) => a && a.paie === false)),
+    ohneProjekte: ohneProjekte === true, lohnFrei: !!(pult && pult.lohn && Array.isArray(pult.lohn.ablaeufe) && pult.lohn.ablaeufe.some((a) => a && a.paie === false)),   // fix:autonomie_ohne_deckel_1221 AN : Abläufe de paie réglables un par un → plus de « Lohn bleibt manuell »
     einzeln: ohneProjekte === true && einzeln === true,   // fix:planspiel_ketten_einzeln_1220
     maximumZeigen: (domaene, titel) => setVorschau({ plan: ohneProjekte === true ? maximumPlanFuer(pult, domaene, true) : maximumPlanFuer(pult, domaene), titel }),
     maximumJa: () => { if (vorschau && ok) ausfuehren(vorschau.plan, grund); },
@@ -90,9 +88,7 @@ function rueckPlanRest(letzte, zurueck) {
 /** La barre « Einstellen » au-dessus de la liste. `gruppe` : le Bereich ouvert (null pour Lohn). */
 export function ReglerLeiste({ r, gruppe }) {
   if (!r.darf) return <p className="pp-hinweis">{tt(r.chefin ? "Einstellen gerade nicht möglich: der Server hat das Recht nicht bestätigt (Ketten-Regler aus oder nicht gelesen)." : "Einstellen: nur die Geschäftsführung.")}</p>;
-  const busy = !!r.laeuft;
-  const lohnFrei = r.lohnFrei === true;
-  const allesTitel = r.ohneProjekte ? "Alles auf Maximum (außer Lohn und Projekte)" : "Alles auf Maximum (außer Lohn)";   // « … auf Maximum » ne parcourt que les 10 domaines : Lohn reste à part, même clé AN
+  const busy = !!r.laeuft, lohnFrei = r.lohnFrei === true, allesTitel = r.ohneProjekte ? "Alles auf Maximum (außer Lohn und Projekte)" : "Alles auf Maximum (außer Lohn)";   // « … auf Maximum » ne parcourt que les 10 domaines : Lohn reste à part, même clé AN
   const bereichRegelbar = gruppe && BEREICH_VON[gruppe.id] && Number.isInteger(gruppe.autopilot);
   return (
     <div className="pp-regeln" data-anker="planspiel-pupitre.regeln" role="group" aria-label={tt("Einstellen")}>
