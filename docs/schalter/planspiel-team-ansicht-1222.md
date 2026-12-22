@@ -11,7 +11,7 @@ Empfehlung: an (C2-KONZEPT-RECHTE, 22.12.2026). Aucune migration.
   avant d'être peint, y compris ce qui s'ouvre ensuite (bâtiment, réponse de Josan, « Wenn? », recherche).
 - Une personne devient « Person 3 », une Baustelle ou un client « Baustelle 2 », toujours le même numéro pendant la séance. Un motif
   (krank, Urlaub, Attest …) devient « abwesend ». **La conséquence reste** : heures, places vides, Lücke, Schicht à risque.
-- Une barre en bas : « Baustellen » et « Namen » se dévoilent séparément. Les motifs restent toujours masqués. « Beenden » termine.
+- En bas à droite, « Verdeckt » ouvre le choix : Baustellen et noms se dévoilent séparément. Les motifs restent toujours masqués. « Beenden » termine.
 - Quitter le plein écran (Échap) ou recharger la page n'arrête **pas** la vue : aucun nom n'apparaît par accident devant l'équipe.
 - Noms pas lus → la vue ne s'ouvre pas et le dit. Dans le doute, le masque cache un mot de trop plutôt qu'un nom de moins.
 

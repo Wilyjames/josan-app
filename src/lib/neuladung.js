@@ -28,6 +28,16 @@ import { nachDerEingabe } from "./updateOhneKlick.js";
 import { eingabeGehtVerloren, zuletztNeuGeladen, neuladenBeginnt } from "./neuLadenNachDeploy.js";   // HOTFIX NEU-LADEN 11.11.
 import { hartNeuLaden } from "./hartNeuLaden.js";   // 03.11. (Inhaber, Safari) : nach einem Deploy sicher vom Netz
 
+import { schalterAn } from "./schalterKarte.js";
+
+/** 22.12.2026 (C2-KONZEPT-RECHTE, matrice AU-8.8) — Vite enveloppe `import("x").then((m) => m.depot.liste())` ENTIER : si la LECTURE est refusée
+ *  (« Nicht freigegeben. »), il émet aussi `vite:preloadError`, et toute l'app se rechargeait au premier clic sur un bâtiment du Planspiel.
+ *  Un fichier manquant est une TypeError (ou une SyntaxError, ou « Unable to preload CSS ») sans `code` ; un refus ou une panne de lecture porte un
+ *  code, ou est une autre sorte d'erreur : elle appartient à celui qui lit. Clé fix:neuladen_nur_fehlende_datei_1222 ; AUS : comme avant. */
+export const SCHALTER_NUR_DATEI = "fix:neuladen_nur_fehlende_datei_1222";
+export const istLesefehler = (p) => !!p && typeof p === "object" && (p.code != null
+  || (!/^(TypeError|SyntaxError)$/.test(String(p.name || "TypeError")) && !/module|import|preload|css|chunk/i.test(String(p.message || ""))));
+
 /** Fenêtre pendant laquelle on ne retente PAS un rechargement automatique. */
 export const NEULADUNG_SPERRE_MS = 60000;
 
@@ -75,6 +85,7 @@ export function installiereChunkNeuladung({ fenster = window, speicher = null, l
     try { const nav = fenster.navigator || (typeof navigator !== "undefined" ? navigator : null); return !!nav && nav.onLine === false; } catch { return false; }
   };
   const beimFehler = (e) => {
+    if (e && istLesefehler(e.payload) && schalterAn(SCHALTER_NUR_DATEI)) return;   // une lecture refusée : l'erreur va à son lecteur, la page reste
     if (offline()) {
       if (!wartetNetz) {
         wartetNetz = () => { wartetNetz = null; beimFehler({}); };

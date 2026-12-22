@@ -11,6 +11,7 @@ const ALLTAG = new Set(["baustelle", "lager", "montage", "material", "planung", 
 /** Les motifs, tels que l'app et ses gens les écrivent → le mot neutre. */
 const MOTIVE = [[/(?<!\p{L})(?:Krankmeldung|Krankheit|Krankschreibung|Attest|AU-Bescheinigung|Arbeitsunfähigkeit|Arbeitsunfall|Elternzeit|Mutterschutz|Sonderurlaub|Resturlaub|Urlaubsantrag|Urlaub|Kur|Reha|Fehlzeit)(?:e?n|e?s|tage?n?)?(?!\p{L})/giu, "Abwesenheit"],
   [/(?<!\p{L})(?:Urlaubs|Kranken|Krankheits|Krankmelde|Attest)(?=\p{Ll}{3})/gu, "Abwesenheits"],   // « Urlaubsänderung » : le mot composé garde sa fin
+  [/(?<!\p{L})(?:urlaub|kranken)(?=\p{Ll}{3})/gu, "abwesenheit"],
   [/(?<!\p{L})(?:krankgeschrieben|krankgemeldet|erkrankt|krank|beurlaubt|verunfallt|verletzt)(?:e[rnms]?)?(?!\p{L})/giu, "abwesend"]];
 
 /** Les noms à masquer. Un prénom ou un nom seul désigne aussi quelqu'un. → { personen: Map(écrit → qui), orte: Map(écrit → où) } */

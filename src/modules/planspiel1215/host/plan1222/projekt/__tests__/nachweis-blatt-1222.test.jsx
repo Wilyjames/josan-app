@@ -117,3 +117,28 @@ describe("⑥ AU-8.3 : refuser garde la raison, rien d'autre ; convertir est un 
     const nein = h({ darf: true }, { nein: "Kein Fahrer." }); expect(nein).toContain("Abgelehnt. Grund: Kein Fahrer."); expect(nein).not.toMatch(/data-machbarkeit-(projekt|ablehnen|pruefen)/);
   });
 });
+
+describe("⑦ plusieurs jours, une Baustelle existante, les hypothèses de l'auteur (h94)", () => {
+  const FR = "2026-12-18", mehr = (o = {}) => M.ereignis("auftrag", `Nord|${FR}+${SA}|x`, { tag: FR, tage: [FR, SA], ort: "Nord", uhr: { von: "06:00", bis: "14:00" }, posten: si(2), fahrzeug: false, ...o });
+  it("chaque jour a sa ligne ; le résultat est celui du jour le plus difficile ; Umfang, titre et heures couvrent tout", () => {
+    const b = basis(), E = [mehr()], r = M.durchspielen(b, E), n = blatt(E, b), k = nachweiseAus(E, r, JETZT * 60000)[0], Z = r.zeilen.filter((x) => x.auftrag);
+    expect(Z).toHaveLength(2); expect(n.zeilen.filter((x) => x.auftrag)).toHaveLength(2); expect(n.auftrag.tage).toEqual([FR, SA]); expect(k.gebraucht).toBe(4); expect(k.stunden).toMatch(/^3[02]|^2[89]/);
+    expect(M.RANG[k.ergebnis]).toBe(Math.max(...Z.map((x) => M.RANG[x.nachher]))); expect(k.tag).toBe("Fr 18.12.2026, Sa 19.12.2026"); expect(blattText(b, n).titel).toMatch(/^Fr 18\.12\.2026, Sa 19\.12\.2026, .* · Nord$/);
+    expect(n.beginn).toBe(berlinMinuten(FR, "06:00"));
+  });
+  it("aucun nom ne voyage, même celui de la Baustelle choisie ou tombée ; le lecteur le retrouve dans son plan, ou « ohne Berechtigung »", async () => {
+    const E = [mehr(), M.ereignis("baustelle", "Süd")], b = basis(), n = JSON.parse(JSON.stringify(blatt(E, b))), m = meldungAus(nachweiseAus(E, M.durchspielen(b, E), JETZT * 60000)[0], n);
+    expect(JSON.stringify(m)).not.toMatch(NAMEN); const t = JSON.stringify(blattText(b, n)); expect(t).toContain("Neuer Auftrag · Nord"); expect(t).toContain("Süd fällt weg");
+    const zu = basis(); zu.sichtbar = (o) => o !== "Nord"; expect(JSON.stringify(blattText(zu, n))).not.toContain("Nord");
+    expect(await nachpruefen(b, n, rechnen, { um: JETZT })).toMatchObject({ gleich: true, anders: 0 });
+  });
+  it("sans Pause ou avec partage : la Disposition compte comme l'auteur", async () => {
+    const lesen = (o) => M.basisLesen(weltStand(), { heute: H, jetzt: JETZT, profil: "chefin", leser: LESER, ...o }), E = [auftrag("a", si(1))], b = lesen({ netto: true }), n = blatt(E, b);
+    expect(n.netto).toBe(true); expect((await nachpruefen(b, n, rechnen, { um: JETZT })).gleich).toBe(true); expect((await nachpruefen(lesen({ netto: false }), n, rechnen, { um: JETZT })).gleich).toBe(false);
+    expect(JSON.stringify(blattText(b, n))).toContain("ohne Pause gezählt");
+  });
+  it("la base range les champs autrement (jsonb) : le même contenu reste « dasselbe »", async () => {
+    const um = (v) => (Array.isArray(v) ? v.map(um) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort((x, y) => x.length - y.length || (x < y ? -1 : 1)).map((k) => [k, um(v[k])])) : v);
+    const b = basis(), n = um(JSON.parse(JSON.stringify(blatt([auftrag("a", si(1)), auftrag("c", si(1))], b)))); expect(await nachpruefen(b, n, rechnen, { um: JETZT })).toMatchObject({ gleich: true, anders: 0 });
+  });
+});

@@ -11,13 +11,14 @@ import { innenBaustellen, innenStammdatenLesen } from "../../innen.js";
 
 const MERK = "josan:v2:team-ansicht-1222", LABELS = ["aria-label", "title", "alt", "placeholder", "aria-description"], NIE = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA"]);
 const L = "div.ta-leiste.ta-leiste.ta-leiste";
-const CSS = `${L}{position:fixed;z-index:2147483000;left:0;right:0;bottom:.5rem;width:fit-content;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25rem .5rem;max-width:calc(100vw - 1rem);box-sizing:border-box;padding:.375rem .75rem;border:1px solid #3A6280;border-radius:.75rem;background:#0E1C28;color:#E8F0F6;font-size:.875rem;line-height:1.4}
+const CSS = `${L}{position:fixed;z-index:2147483000;right:4.75rem;bottom:.5rem;display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 5.25rem);box-sizing:border-box;padding:.25rem;border:1px solid #3A6280;border-radius:.75rem;background:#0E1C28;color:#E8F0F6;font-size:.875rem;line-height:1.4}
 ${L} button{min-height:2.75rem;min-width:2.75rem;margin:0;padding:0 .875rem;border:1px solid #3A6280;border-radius:.5rem;background:transparent;color:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
 ${L} button[aria-pressed="true"]{background:#1F4A66}${L} button[aria-pressed="false"]{border-style:dashed}${L} button:focus-visible{outline:.125rem solid #7FD4FF;outline-offset:.125rem}
 ${L}[role="alert"]{border-color:#E0A33A}
-@media (max-width:47.5rem){${L}{padding:.25rem .5rem}}
+${L}[role="alert"]{padding:.375rem .75rem}
+${L} .ta-wahl{position:absolute;right:0;bottom:calc(100% + .375rem);display:grid;gap:.375rem;min-width:100%;box-sizing:border-box;padding:.75rem;border:1px solid #3A6280;border-radius:.75rem;background:#0E1C28}${L} .ta-wahl[hidden]{display:none}
 html[data-team-ansicht] .ps1215 img,html[data-team-ansicht] .ps1215 video{filter:blur(1rem)}
-.pl-werk .ta-knopf span{display:none}@media (min-width:80rem){.pl-werk .ta-knopf span{display:inline}}`;
+.pl-werk button.ta-knopf{display:inline-flex;align-items:center;gap:.5rem}.pl-werk .ta-knopf span{display:none}@media (min-width:80rem){.pl-werk .ta-knopf span{display:inline}}`;
 
 /** Le plan et le carnet déjà lus → les noms à masquer ; null = pas lus (la vue reste fermée). */
 export async function namenLesen(app, { lesen = innenStammdatenLesen } = {}) {
@@ -71,10 +72,12 @@ export async function teamStarten(app, { doc = document, lesen, voll = true } = 
   if (!N) { merken(false); melden(doc, "Die Namen sind nicht gelesen. Ohne sie kann nichts verdeckt werden, die Team-Ansicht bleibt zu."); return null; }
   const w = { namen: true, orte: true }, maske = maskeBauen(N), lage = maskeLegen(doc.body, maske, () => w), leiste = leisteBauen(doc);
   leiste.setAttribute("role", "region"); leiste.setAttribute("aria-label", "Team-Ansicht");
-  const satz = doc.createElement("span"); satz.textContent = "Verdeckt:"; leiste.append(satz);
-  for (const [k, wort] of [["orte", "Baustellen"], ["namen", "Namen"]]) { const b = doc.createElement("button"); b.type = "button"; b.textContent = wort; b.setAttribute("aria-pressed", "true"); b.setAttribute("data-ta-wahl", k); b.onclick = () => { w[k] = !w[k]; b.setAttribute("aria-pressed", String(w[k])); lage.neu(); }; leiste.append(b); }
-  const g = doc.createElement("span"); g.textContent = "Gründe immer"; leiste.append(g);
-  const ende = doc.createElement("button"); ende.type = "button"; ende.textContent = "Beenden"; ende.setAttribute("data-ta-ende", ""); leiste.append(ende);
+  const knopfBauen = (text, wo = leiste) => { const b = doc.createElement("button"); b.type = "button"; b.textContent = text; wo.append(b); return b; };
+  const wahl = doc.createElement("div"); wahl.className = "ta-wahl"; wahl.id = "ta-wahl"; wahl.hidden = true; leiste.append(wahl);
+  for (const [k, wort] of [["orte", "Baustellen verdeckt"], ["namen", "Namen verdeckt"]]) { const b = knopfBauen(wort, wahl); b.setAttribute("aria-pressed", "true"); b.setAttribute("data-ta-wahl", k); b.onclick = () => { w[k] = !w[k]; b.setAttribute("aria-pressed", String(w[k])); b.textContent = w[k] ? wort : wort.replace("verdeckt", "sichtbar"); lage.neu(); }; }
+  const g = doc.createElement("span"); g.textContent = "Gründe: immer verdeckt"; wahl.append(g);
+  const auf = knopfBauen("Verdeckt"); auf.setAttribute("aria-expanded", "false"); auf.setAttribute("aria-controls", "ta-wahl"); auf.setAttribute("data-ta-auf", ""); auf.onclick = () => { wahl.hidden = !wahl.hidden; auf.setAttribute("aria-expanded", String(!wahl.hidden)); };
+  const ende = knopfBauen("Beenden"); ende.setAttribute("data-ta-ende", "");
   const setzen = () => ort(doc).append(leiste); setzen(); doc.addEventListener("fullscreenchange", setzen); doc.documentElement.setAttribute("data-team-ansicht", ""); merken(true);
   const knopf = doc.querySelector("[data-ta-knopf]"); if (knopf) knopf.setAttribute("aria-pressed", "true");
   const vollKnopf = () => doc.querySelector(".ps1215 .pl-wk.voll"), istVoll = () => !!doc.querySelector(".ps1215 .pl-voll,.ps1215.pl-voll"), vorher = istVoll();

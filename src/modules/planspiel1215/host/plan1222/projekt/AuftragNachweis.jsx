@@ -25,7 +25,7 @@ function Eintrag({ n, blatt, b, E, gegeben, merken, rechnen, geben, projekt }) {
     <li data-nachweis={n.id}>
       <b>{`${n.tag}, ${n.uhr} · ${n.posten}`}</b>
       <div className="we-stand"><Pille z={n.ergebnis} /><span>{`${n.stunden} angefragt`}</span></div>
-      <p>{`Team: ${n.team.length} von ${n.gebraucht} gefunden${n.team.length ? ` (${n.team.join(", ")})` : ""}. ${n.reserve == null ? `Reserve: ${NG}.` : n.reserve ? `${n.reserve} weitere ${n.reserve === 1 ? "Person wäre" : "Personen wären"} frei.` : "Danach ist niemand mehr in Reserve."}`}</p>
+      <p>{`Team: ${n.besetzt} von ${n.gebraucht} ${n.tage > 1 ? `Plätzen an ${n.tage} Tagen besetzt` : "gefunden"}${n.team.length ? ` (${n.team.join(", ")})` : ""}. ${n.reserve == null ? `Reserve: ${NG}.` : n.reserve ? `${n.reserve} weitere ${n.reserve === 1 ? "Person wäre" : "Personen wären"} frei.` : "Danach ist niemand mehr in Reserve."}`}</p>
       {n.vorbehalt.length ? <p className="we-grund">{`Noch zu prüfen – ${n.vorbehalt.join(" · ")}`}</p> : null}
       {n.fehlt.length ? <p>{`Es fehlt: ${n.fehlt.join(", ")}`}</p> : null}
       <p>{n.schlechter.length ? `Dadurch schwieriger: ${n.schlechter.map((x) => `${x.wo}, ${x.wann}: ${zustandText(x.nachher)}`).join(" · ")}` : "Keine geplante Schicht wird schwieriger."}</p>
@@ -35,7 +35,7 @@ function Eintrag({ n, blatt, b, E, gegeben, merken, rechnen, geben, projekt }) {
       {blatt && offen ? <NachweisBlatt b={b} n={blatt} /> : null}
       <div className="we-reihe">
         <button type="button" className="we-k" data-nachweis-knopf="nachweis-geben" disabled={!!laeuft} onClick={abgeben}>{laeuft === "geben" ? "Wird gesendet …" : neu ? "Neuen Stand an die Disposition geben" : "An die Disposition geben"}</button>
-        <button type="button" className="we-k" data-nachweis-knopf="nachweis-tage" disabled={!!laeuft} onClick={pruefen}>{laeuft === "tage" ? "Wird gerechnet …" : "Andere Tage prüfen"}</button>
+        {n.tage > 1 ? null : <button type="button" className="we-k" data-nachweis-knopf="nachweis-tage" disabled={!!laeuft} onClick={pruefen}>{laeuft === "tage" ? "Wird gerechnet …" : "Andere Tage prüfen"}</button>}
         <button type="button" className="we-k" data-nachweis-knopf="nachweis-projekt" onClick={() => setMeldung(projekt(probeAusAuftrag(n.e)).grund)}>Als neues Projekt vorbereiten</button>
       </div>
       {neu ? <p role="status" data-nachweis-alt="">{`Seit der Abgabe (${alt.stand}) hat sich etwas geändert: Der abgegebene Stand gilt nicht mehr.`}</p>

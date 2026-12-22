@@ -19,6 +19,16 @@ const PAIE = /lohn|loehne|gehalt|stundensatz|zuschlag|payroll|datev/i;
 const kennung = (n) => { const k = /^\/app_state/.test(n.was) ? ((/key=eq\.([^&]+)/.exec(n.frage) || /"key":"([^"]+)"/.exec(n.body) || [])[1] || "") : ""; return `${n.art} ${n.was}${k ? ` [${k}]` : ""}`; };
 const MOTIV = /krank|attest|arbeitsunf|urlaub|elternzeit|mutterschutz/i;
 
+// --beschraenkt : le compte ne voit qu'UNE Baustelle (droit par chantier, P1) ; le nom d'une autre, n'importe où dans la ville, est une fuite
+const ENG = process.argv.includes("--beschraenkt"); let FREMD = [], EIGEN = null;
+if (ENG) {
+  const idx = await B.wert("plan:index") || [], orte = new Map();
+  for (const t of idx) { const w = await B.wert("plan:week:" + t); JSON.stringify(w, (k, v) => { if (k === "titles" && Array.isArray(v)) for (const x of v) if (typeof x === "string" && x.trim().length > 3) orte.set(x.trim(), (orte.get(x.trim()) || 0) + 1); return v; }); }
+  EIGEN = [...orte].sort((a, b) => b[1] - a[1])[0][0]; FREMD = [...orte.keys()].filter((o) => o !== EIGEN && !EIGEN.includes(o));
+  for (const r of ROLLEN) { const k = KONTEN.find((x) => x.drole === r); await B.db.query("insert into public.v2_baustelle_sicht_1220 (user_id, baustelle) values ($1, $2)", [k.id, EIGEN]); }
+  console.log(`eingeschränkt auf 1 von ${orte.size} Baustellen`);
+}
+
 /** Tout ce que la page montre : textes et étiquettes ; et les petits blocs où un nom et un motif se touchent. */
 const lesen = (page, wo, name) => page.evaluate(({ wo, name }) => { const w = document.querySelector(wo) || document.body, t = [w.innerText || ""], nah = [];
   for (const e of w.querySelectorAll("[aria-label],[title],text,input,textarea")) t.push(e.getAttribute("aria-label") || "", e.getAttribute("title") || "", e.tagName === "text" ? e.textContent : e.value || "");
@@ -29,7 +39,7 @@ async function einProfil(drole) {
   const E = { drole, wege: [], konsole: [] };
   const roh = await B.sitzung(drole, BREITE, async ({ page, S, netz, konsole, laden, ruhig, geh, anmelden, stadt }) => {
     const pruefen = async (weg, wo = ".ps1215") => { const x = await lesen(page, wo, B.ma).catch(() => ({ t: "", nah: [] }));
-      const f = { weg, zeichen: x.t.length, lohn: x.t.includes(LOHN) || x.t.includes("47.11"), grund: x.t.includes(GRUND), motiv: x.nah.filter((y) => MOTIV.test(y)).slice(0, 2) }; E.wege.push(f); return f; };
+      const f = { weg, zeichen: x.t.length, lohn: x.t.includes(LOHN) || x.t.includes("47.11"), grund: x.t.includes(GRUND), motiv: x.nah.filter((y) => MOTIV.test(y)).slice(0, 2), ...(ENG ? { fremd: FREMD.filter((o) => x.t.includes(o)).slice(0, 4) } : {}) }; E.wege.push(f); return f; };
     const phase = (p) => { S.phase = p; };
     await anmelden(); phase("plan"); await geh("/plan"); await page.waitForTimeout(1200); await ruhig();
     phase("zeuge"); await geh("/mein_zwilling"); await page.waitForTimeout(9000); await ruhig(); await geh("/plan"); await page.waitForTimeout(3000); await ruhig();
@@ -43,6 +53,9 @@ async function einProfil(drole) {
         await page.evaluate((q) => { const g = document.querySelector(`.ps1215 .o[data-o="${CSS.escape(q)}"]`); if (!g) return; for (const t of ["pointerdown", "pointerup"]) g.dispatchEvent(new PointerEvent(t, { bubbles: true, isPrimary: true })); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); }, o);
         await page.waitForTimeout(700); await ruhig(4000, 250); await pruefen("Ort " + o);
         for (const l of await page.evaluate(() => [...document.querySelectorAll(".ps1215 button, .ps1215 a[download]")].filter((b) => b.offsetParent && /export|csv|pdf|drucken|herunterladen|kopieren/i.test(b.textContent + (b.getAttribute("aria-label") || ""))).map((b) => (b.textContent || b.getAttribute("aria-label")).trim().slice(0, 60)))) (E.export = E.export || new Set()).add(`${o}: ${l}`);
+        if (o === "prof.einsatzleiter" || o === "g3") { phase("Josan " + o);   // « Frage an Josan » : la réponse s'ouvre par-dessus la ville
+          const n = await page.evaluate(() => document.querySelectorAll('.ps1215 [aria-label="Frage an Josan"] button').length);
+          for (let i = 0; i < Math.min(n, 3); i += 1) { await page.evaluate((k) => { const b = document.querySelectorAll('.ps1215 [aria-label="Frage an Josan"] button')[k]; if (b) b.click(); }, i); await page.waitForTimeout(2500); await ruhig(8000, 400); await pruefen(`Josan ${o} ${i + 1}`, "body"); await page.keyboard.press("Escape"); await page.waitForTimeout(300); } }
         await schliessen(); }
       for (const [w, re] of [["Überblick", /^Überblick/], ["Was läuft?", /^Was läuft/], ["Baustellen", /^Baustellen/], ["Mein Platz", /^Mein Platz/], ["Was wäre, wenn?", /^Was wäre, wenn/], ["Einstellen", /^Einstellen/], ["Alles finden", /^Alles finden/], ["Quartiere", /^Quartiere/], ["Eine Woche zurück", /^Eine Woche zurück/], ["Seit deinem letzten Blick", /^Seit deinem letzten Blick/]]) {
         phase("Weg " + w); const da = await page.evaluate((r) => { const q = new RegExp(r), b = [...document.querySelectorAll(".ps1215 button")].find((x) => x.offsetParent && q.test((x.getAttribute("aria-label") || x.innerText).trim())); if (b) b.click(); return !!b; }, re.source);
@@ -65,7 +78,7 @@ async function einProfil(drole) {
     E.konsole = konsole; return { netz, laden };
   }).catch((e) => ({ fehler: String(e).slice(0, 300), netz: [], laden: [] }));
   E.fehler = roh.fehler || null; E.export = [...(E.export || [])];
-  const N = roh.netz, spiel = (n) => /^(stadt|Ort|Weg|Wenn)/.test(n.phase), zeuge = new Set(N.filter((n) => !spiel(n) && schreibt(n)).map(kennung)), zeugeL = new Set(N.filter((n) => !spiel(n) && !/^(Link|Zurück)/.test(n.phase)).map(kennung));
+  const N = roh.netz, spiel = (n) => /^(stadt|Ort|Weg|Wenn|Josan)/.test(n.phase), zeuge = new Set(N.filter((n) => !spiel(n) && schreibt(n)).map(kennung)), zeugeL = new Set(N.filter((n) => !spiel(n) && !/^(Link|Zurück)/.test(n.phase)).map(kennung));
   E.schreiben = [...new Set(N.filter((n) => spiel(n) && schreibt(n) && !zeuge.has(kennung(n))).map((n) => `${n.phase}: ${kennung(n)}`))];
   E.paie = [...new Set(N.filter((n) => spiel(n) && !schreibt(n) && !zeugeL.has(kennung(n)) && PAIE.test(`${n.was} ${n.frage} ${n.body}`)).map((n) => `${n.phase}: ${kennung(n)} ${(`${n.frage} ${n.body}`.match(/[a-z:_]*(?:lohn|loehne|gehalt|datev)[a-z:_]*/gi) || []).slice(0, 4).join(" ")}`))];
   E.extern = [...new Set(N.filter((n) => n.art === "extern" || /lexoffice/i.test(n.was + n.body)).map((n) => `${n.phase}: ${n.was}`))];
@@ -74,6 +87,6 @@ async function einProfil(drole) {
 }
 const ERG = []; const warte = [...ROLLEN];
 await Promise.all(Array.from({ length: Number(arg("parallel", 2)) }, async () => { while (warte.length) { const r = warte.shift(), t = Date.now(), e = await einProfil(r); ERG.push(e);
-  console.log(`${r} · Stadt ${e.stadt} · ${e.orte || 0} Orte, ${e.wege.length} Wege · Schreiben ${e.schreiben.length} · Lohn gelesen ${e.paie.length} · extern ${e.extern.length} · Lohn sichtbar ${e.wege.filter((x) => x.lohn).length} · Grund sichtbar ${e.wege.filter((x) => x.grund).length} · Name+Motiv ${e.wege.filter((x) => (x.motiv || []).length).length} · Fehler ${e.konsole.length}${e.fehler ? " · " + e.fehler : ""} · ${Math.round((Date.now() - t) / 1000)} s`); } }));
+  console.log(`${r} · Stadt ${e.stadt} · ${e.orte || 0} Orte, ${e.wege.length} Wege · Schreiben ${e.schreiben.length} · Lohn gelesen ${e.paie.length} · extern ${e.extern.length} · Lohn sichtbar ${e.wege.filter((x) => x.lohn).length} · Grund sichtbar ${e.wege.filter((x) => x.grund).length} ${ENG ? `· fremde Baustelle ${e.wege.filter((x) => (x.fremd || []).length).length} ` : ""}· Name+Motiv ${e.wege.filter((x) => (x.motiv || []).length).length} · Fehler ${e.konsole.length}${e.fehler ? " · " + e.fehler : ""} · ${Math.round((Date.now() - t) / 1000)} s`); } }));
 if (arg("json", "")) fs.writeFileSync(arg("json"), JSON.stringify(ERG, null, 1));
 B.ende(); process.exit(0);

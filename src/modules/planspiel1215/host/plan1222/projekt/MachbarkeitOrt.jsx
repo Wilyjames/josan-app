@@ -50,7 +50,7 @@ function Ein({ x, b, rechnen, jetztMin, ablehnen, projekt, darf, neuLaden }) {
       {gelesen && offen ? <NachweisBlatt b={b} n={n} /> : null}
       {offenNoch ? <button type="button" data-machbarkeit-pruefen="" disabled={!!laeuft} onClick={() => pruefen("pruefen")}>{laeuft === "pruefen" ? "Wird gerechnet …" : "Mit dem heutigen Plan prüfen"}</button> : null}
       {neu === null ? <p role="alert">Diese Anfrage lässt sich mit dem heutigen Plan nicht mehr rechnen.</p> : neu ? <>
-        <p role="status" data-machbarkeit-neu={String(neu.gleich)}>{neu.gleich ? "Neu geprüft: Das Ergebnis ist dasselbe." : `Neu geprüft: Das Ergebnis ist anders${neu.anders ? ` (${neu.anders} ${neu.anders === 1 ? "Zeile" : "Zeilen"})` : ""}. So sieht es heute aus:`}</p>
+        <p role="status" data-machbarkeit-neu={String(neu.gleich)}>{neu.gleich ? `Neu geprüft: Das Ergebnis ist dasselbe.${neu.ungelesen && neu.ungelesen.length ? ` Dein Profil liest nicht: ${neu.ungelesen.join(", ")}.` : ""}` : `Neu geprüft: Das Ergebnis ist anders${neu.anders ? ` (${neu.anders} ${neu.anders === 1 ? "Zeile" : "Zeilen"})` : ""}. So sieht es heute aus:`}</p>
         {neu.gleich ? null : <NachweisBlatt b={b} n={neu.neu} />}</> : null}
       {offenNoch && darf ? <button type="button" data-machbarkeit-projekt="" disabled={!!laeuft} onClick={vorbereiten}>{laeuft === "projekt" ? "Wird geprüft …" : neu && !neu.gleich ? "Mit dem neuen Ergebnis als Projekt vorbereiten" : "Als neues Projekt vorbereiten"}</button> : null}
       {offenNoch && grund === null ? <button type="button" data-machbarkeit-ablehnen="" onClick={() => setGrund("")}>Ablehnen</button> : null}
@@ -68,13 +68,14 @@ export function MachbarkeitOrt({ heute = undefined, profil = null, stand = undef
   const [runde, setRunde] = useState(0);
   useEffect(() => { if (start) return undefined; let weg = false; laden().then((l) => { if (!weg) setListe(blaetterAus(l)); }, () => { if (!weg) setFehler(true); }); return () => { weg = true; }; }, [runde]);   // eslint-disable-line react-hooks/exhaustive-deps
   const st = stand === undefined ? appStand() : stand, L = leser === undefined ? aktuellerLeser() : leser, tag = heute || new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
-  const wochen = useMemo(() => new Map([...new Set((liste || []).map((x) => x.n.woche))].map((w) => [w, basisLesen(st, { heute: tag, jetzt: uhr, profil, montag: w, leser: L })])), [liste, st, L, tag, profil, uhr]);
+  const lage = (n) => `${n.woche}|${!!n.teilbar}|${!!n.netto}`;   // la même semaine, comptée comme l'auteur l'a comptée
+  const wochen = useMemo(() => new Map([...new Map((liste || []).map((x) => [lage(x.n), x.n]))].map(([k, n]) => [k, basisLesen(st, { heute: tag, jetzt: uhr, profil, montag: n.woche, leser: L, teilbar: !!n.teilbar, netto: !!n.netto })])), [liste, st, L, tag, profil, uhr]);
   return (
     <section className="mb-ort" data-planspiel-machbarkeit="" aria-label="Machbarkeit neuer Aufträge">
       <style>{CSS}</style>
       <h2>Machbarkeit neuer Aufträge</h2>
       {fehler ? <p role="alert">{`Mitteilungen: ${NG}.`}</p> : !liste ? <p role="status">Lädt …</p> : !liste.length ? <p>Kein Nachweis abgegeben. Unter „Wenn?“ › „Neuer Auftrag“ gibt „An die Disposition geben“ einen Nachweis hierher.</p>
-        : <ul>{liste.map((x) => <Ein key={`${x.m}|${x.n.um}`} x={x} b={wochen.get(x.n.woche)} rechnen={rechnen} jetztMin={uhr} projekt={projekt} darf={darf} ablehnen={ablehnen} neuLaden={() => setRunde((k) => k + 1)} />)}</ul>}
+        : <ul>{liste.map((x) => <Ein key={`${x.m}|${x.n.um}`} x={x} b={wochen.get(lage(x.n))} rechnen={rechnen} jetztMin={uhr} projekt={projekt} darf={darf} ablehnen={ablehnen} neuLaden={() => setRunde((k) => k + 1)} />)}</ul>}
     </section>
   );
 }

@@ -46,7 +46,7 @@ export async function buehne({ dist, karte: tsv, dazu = {}, log = console.error 
   const namen = new Set(); const lauf = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { if (e.name !== "__tests__") lauf(p); } else if (/\.(js|jsx)$/.test(e.name)) for (const m of fs.readFileSync(p, "utf8").matchAll(/"(planspiel:[a-z0-9_]+)"/g)) namen.add(m[1]); } };
   lauf(new URL("../../src/modules/planspiel1215/host", import.meta.url).pathname);
   const stadt = Object.fromEntries([...namen].map((k) => [k, "an"]));
-  const K = { ...welt0, ...Object.fromEntries(Object.entries(PROD).filter(([k, v]) => (v === "an" || v === "ein") && !OHNE.test(k))), ...stadt, ...dazu };
+  const K = { ...welt0, ...Object.fromEntries(Object.entries(PROD).filter(([k, v]) => (v === "an" || v === "ein") && !OHNE.test(k))), ...stadt, notifications: "tables", "fix:neuladen_nur_fehlende_datei_1222": "an", ...dazu };   // la cloche comme en Prod
   await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(K)]);
   log(`clés AN : ${Object.keys(K).length}, dont ville ${Object.keys(stadt).length} ; absence canari : ${ma.name} ${heute}–${bis}`);
 
@@ -70,6 +70,8 @@ export async function buehne({ dist, karte: tsv, dazu = {}, log = console.error 
         offen++; letzte = performance.now(); const u = new URL(url), body = r.postData() || ""; let a;
         // une écriture se mesure dans la base : une transaction qui change une ligne reçoit un numéro, une lecture n'en reçoit pas
         let neu = false; const meins = REIHE.then(async () => { const v = r.method() === "GET" ? 0 : await xid();
+          // ce double de PostgREST ne sait pas lire une table jointe : il répond ce que répond un serveur sans elle, l'app relit alors sans
+          if (/notification_gelesen\(/.test(decodeURIComponent(url))) { a = { status: 400, body: JSON.stringify({ code: "PGRST200", message: "Could not find a relationship between 'notifications' and 'notification_gelesen' in the schema cache" }) }; return; }
           try { a = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
           neu = r.method() !== "GET" && (await xid()) !== v; }); REIHE = meins.catch(() => {}); await meins;
         netz.push({ phase: S.phase, art: r.method(), was: u.pathname.replace("/rest/v1", ""), frage: decodeURIComponent(u.search).slice(0, 300), body: body.slice(0, 600), status: a.status, neu });
