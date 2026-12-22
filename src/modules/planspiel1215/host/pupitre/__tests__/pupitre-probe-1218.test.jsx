@@ -15,7 +15,8 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import Pupitre from "../Pupitre.jsx";
 import { pupitreLesen, DOMAENEN } from "../../../lesen/pupitre.js";
-import GEN from "../../../lesen/pupitre.gen.json";
+import { pupitreGen as d1Pupitre } from "../../../lesen/katalogD1Schalter1222.js";
+const GEN = d1Pupitre();   // fix:planspiel_katalog_d1_1222 (C2-ROUGES p14) : le Steuerpult que la ville lit — clé absente = celui de la prod, à l'octet
 import { einzelPlan, bereichPlan } from "../regeln.js";
 import { kettenZeilen, kettePlan } from "../motor.js";
 import { PROBE_SCHALTER, PROBE_GRENZE, probeAn, probeAblauf, probeBereich, probeKetten, probeStopp } from "../probe.js";

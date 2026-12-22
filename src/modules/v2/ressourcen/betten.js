@@ -19,7 +19,7 @@
 //  PUR (unterkunft/logic.js est pur : vérifié, aucun import de supabase).
 // ============================================================
 import { bettenListe, selbeKopf, deckt as belegungDeckt } from "../../unterkunft/logic.js";
-import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, nachtSegment, aufenthaltNaechte, plusTage, datumDe } from "./kernBruecke.js";
+import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, nachtSegment, aufenthaltNaechte, plusTage, datumDe } from "./kernBruecke.js"; import { bettAbzugAn, BETT_ABZUG_TEXT, koepfeEinmal, ueberbelegt, personNacht, nichtStorniert } from "./bettAbzug1222.js";   /* 7.8 : fix:v2_bett_doppelabzug_1222 (AUS : le compte d'avant) */
 
 export const DOMAENE_BETT = "bett";
 /** Besoin sans aucune nuit : le kern exige un segment pour l'id ; celui-ci est fixe (l'id reste stable). */
@@ -83,9 +83,9 @@ export function bettenPruefen({ bedarfe = [], unterkuenfte = null, werkzeuge = {
   const ordnung = liste.map((b, i) => ({ b, i })).sort((x, y) => (y.b.geschuetzt === true) - (x.b.geschuetzt === true) || x.i - y.i).map((x) => x.b);
   const verbraucht = new Map();   // `${hausId}|${nacht}` → lits pris par une capacité (un stock compté une fois)
   const reserviertGenutzt = new Set();   // `${belegungId}|${nacht}`
-  const ergebnis = new Map();
+  const ergebnis = new Map(); const einmal = bettAbzugAn(), jePersonNacht = new Map();   // 7.8 AN : `${personne}|${nuit}` → le lit déjà pris pour elle
 
-  const belegungenAm = (u, n) => (u.belegungen || []).filter((b) => belegungGueltig(b) && belegungDeckt(b, n));
+  const belegungenAm = (u, n) => (u.belegungen || []).filter((b) => belegungGueltig(b) && belegungDeckt(b, n) && (!einmal || nichtStorniert(b)));
 
   for (const b of ordnung) {
     const naechte = bedarfNaechte(b);
@@ -106,7 +106,14 @@ export function bettenPruefen({ bedarfe = [], unterkuenfte = null, werkzeuge = {
           if (t) {
             const bett = text(t.bel.bett);
             const doppelt = bett && belegungenAm(t.u, n).some((x) => x !== t.bel && benannt(x) && !selbeKopf(x, p) && gleich(x.bett, bett));
-            if (doppelt) {
+            const eng = einmal && !doppelt ? ueberbelegt(t.u, belegungenAm(t.u, n)) : null, zweiHaeuser = einmal && !doppelt && new Set(treffer.map((x) => x.u.id)).size > 1;
+            if (eng && eng.zuViele.has(t.bel)) {
+              stand = { art: "doppelt", haus: t.u.id };
+              if (!gruende.some((g) => g.code === "BETT_UEBERBELEGT")) gruende.push({ code: "BETT_UEBERBELEGT", text: `${BETT_ABZUG_TEXT.UEBERBELEGT}: ${t.u.name || t.u.id} · ${eng.personen} Personen, ${eng.betten} ${eng.betten === 1 ? "Bett" : "Betten"} · ${datumDe(n)}`, quelle: "unterkuenfte" });
+            } else if (zweiHaeuser) {
+              stand = { art: "kapazitaet", haus: t.u.id, abgleich: true };   // un lit existe : ni preuve, ni troisième lit retiré
+              if (!gruende.some((g) => g.code === "BETT_ABGLEICH")) gruende.push({ code: "BETT_ABGLEICH", text: `${BETT_ABZUG_TEXT.ZWEI_HAEUSER} (${datumDe(n)})`, quelle: "unterkuenfte" });
+            } else if (doppelt) {
               stand = { art: "doppelt", haus: t.u.id };
               if (!gruende.some((g) => g.code === "BETT_DOPPELT")) gruende.push({ code: "BETT_DOPPELT", text: `${BETT_TEXT.DOPPELT}: ${t.u.name || t.u.id} · ${bett} · ${datumDe(n)}`, quelle: "unterkuenfte" });
             } else {
@@ -118,15 +125,16 @@ export function bettenPruefen({ bedarfe = [], unterkuenfte = null, werkzeuge = {
         if (!stand || stand.art === "doppelt") {
           // capacité : maisons du chantier (ou toutes si le besoin n'en nomme pas), réservations sans nom du chantier d'abord
           const passend = haeuser.filter((u) => !text(b.baustelle) || !text(u.baustelle) || gleich(u.baustelle, b.baustelle));
-          let kap = null;
-          for (const u of passend) {
+          const pn = einmal ? personNacht(p, n) : null; let kap = pn && jePersonNacht.get(pn) || null;   // la même personne dort une fois : le lit déjà pris pour elle vaut ici aussi
+          if (!kap) for (const u of passend) {
             const res = belegungenAm(u, n).find((x) => !benannt(x) && text(x.baustelle) && gleich(x.baustelle, b.baustelle) && !reserviertGenutzt.has(`${x.id}|${n}`));
             if (res) { reserviertGenutzt.add(`${res.id}|${n}`); kap = { haus: u.id, reserviert: true }; break; }
           }
           if (!kap) for (const u of passend) {
-            const belegt = belegungenAm(u, n).length + (verbraucht.get(`${u.id}|${n}`) || 0);
+            const belegt = (einmal ? koepfeEinmal(belegungenAm(u, n)).belegt : belegungenAm(u, n).length) + (verbraucht.get(`${u.id}|${n}`) || 0);
             if (bettenListe(u).length - belegt > 0) { verbraucht.set(`${u.id}|${n}`, (verbraucht.get(`${u.id}|${n}`) || 0) + 1); kap = { haus: u.id }; break; }
           }
+          if (kap && pn) jePersonNacht.set(pn, kap); if (einmal && !kap && !gruende.some((g) => g.code === "BETT_OHNE_NAMEN") && passend.some((u) => belegungenAm(u, n).some((x) => !benannt(x) && !text(x.baustelle)))) gruende.push({ code: "BETT_OHNE_NAMEN", text: `${BETT_ABZUG_TEXT.OHNE_NAMEN} (${datumDe(n)})`, quelle: "unterkuenfte" });
           if (kap && (!stand || stand.art === "doppelt")) stand = { art: "kapazitaet", haus: kap.haus, reserviert: !!kap.reserviert };
           else if (!stand) stand = { art: "fehlt" };
         }

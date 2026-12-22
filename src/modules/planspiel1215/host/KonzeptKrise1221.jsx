@@ -6,12 +6,13 @@
 //  tendue reçoivent une marque (attribut data-krise-1221 + un style posé une fois), « nur durchgespielt », retirée par
 //  « Markierung entfernen ». Rien n'est écrit en base, rien n'est envoyé. Aucune liste déroulante.
 // ============================================================
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { appStand } from "../../v2/anschluss/appStand.js";
 import { betragRolle } from "../../v2/ansicht/inverse/reelSchalter.js";
 import { kriseDurchspielen, BAND, NICHT_GELESEN } from "./konzeptKriseModell1221.js";
 import { stadtHalten, stadtLeeren, stadtMarke, stadtZeigen } from "./krisenStadt1221.js";
 import { krise1640An, durchgespieltEreignis, wahlEreignis, probeBild1640 } from "./kriseProbe1640.js";
+import { kriseFinanzendeAn } from "./kriseFinanzende1222.js";   // C2-KONZEPT · ch. 9 fin financière (planspiel:krise_finanzende_1222 ; AUS : rien de plus)
 import { neuAbAn } from "./konzeptNeuAB1221.js";   // P4 · §7.7 (planspiel:konzept_neu_ab_1221 ; AUS : rien de plus)   // P2 · §9.5 §9.6 (planspiel:konzept_krise_1640_1221 ; AUS : rien de plus)
 
 const CSS = `
@@ -77,6 +78,7 @@ export function KonzeptKrise({ stand: standVon = undefined, heute: heuteVon = un
         {an1640 && r && r.gelesen ? <Probe1640 bild={probeBild1640(r, wahl, chronik)} chronik={chronik} /> : null}
         {an1640 ? <EchtesDossier /> : null}
         {neuAbAn() ? <NeuAB /> : null}
+        {kriseFinanzendeAn() ? <Finanzende baustellen={r && r.gelesen ? r.stadt.baustellen : []} rolle={rolleVon === undefined ? betragRolle() : rolleVon} /> : null}
       </div>
     </section>
   );
@@ -171,4 +173,15 @@ export function NeuAB({ laden = () => import("./NeuAB1221.jsx") }) {
         : <div className="pkk-knoepfe"><button type="button" data-geste="neu-ab" onClick={holen}>Variante A und B vergleichen</button></div>}
     </div>
   );
+}
+
+// ---- C2-KONZEPT · ch. 9 fin financière (planspiel:krise_finanzende_1222) ----
+let FIN = null;
+/** La partie 9 (host/KriseFinanzende1222.jsx) : chargée à l'affichage, seulement clé AN. */
+export function Finanzende({ baustellen = [], rolle = null, laden = () => import("./KriseFinanzende1222.jsx") }) {
+  const [K, setK] = useState(() => FIN);
+  const [fehler, setFehler] = useState(false);
+  useEffect(() => { if (!K) laden().then((m) => { FIN = m.default; setK(() => FIN); }, () => setFehler(true)); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  if (fehler) return <div className="pkk" data-krise-finanzende-1222="" style={{ marginTop: 0 }}><p data-nicht-gelesen="">nicht gelesen: die Ansicht konnte nicht geladen werden.</p></div>;
+  return K ? <K baustellen={baustellen} rolle={rolle} /> : null;
 }

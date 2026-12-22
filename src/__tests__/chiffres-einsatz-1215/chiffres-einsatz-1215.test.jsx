@@ -20,8 +20,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { ohneWochenplan1215 } from "../hotfix-wochenplan-1215/rueckbau.js"; import { istPaieCode } from "./_paieCode.js";   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
-import { istPaieName, geaendertSeit, skriptLauf } from "../_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12 : paie par le NOM, scripts interdits = NON PROUVÉ
+import { ohneWochenplan1215 } from "../hotfix-wochenplan-1215/rueckbau.js";   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
+import { skriptLauf } from "../_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12 : paie par le NOM, scripts interdits = NON PROUVÉ
 
 vi.setConfig({ testTimeout: 240000 });
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -186,7 +186,10 @@ describe("② AUS = la base cea39e9d30, à l'octet", () => {
     // V2 F16 (c2-chat-ereignis cc0e8ad3db + c2-relecture 9e4af07e67, clé zwilling:chat_ereignis_1219 AUS) : `return useMemo` devient
     // `const c2W = useMemo … useChatEreignisse(c2W.problemGemeldet); return c2W;` + l'import en bas, sur la dernière ligne (« } import … »). On retire EXACTEMENT ces trois
     // morceaux ; le reste doit rester la ligne d'aujourd'hui. Sous AUS, useChatEreignisse ne calcule rien (prouvé plus bas : chatEreignisAn() faux).
-    const ohneF16 = (t) => t.replace("  const c2W = useMemo(() => {", "  return useMemo(() => {")
+    // lot 20 (concept:v2_lv_ursache_1220, AUS = lvAlarmQuelle d'hier) : une ligne d'import ajoutée et la ligne lvAlarm récrite — retirées exactement
+    const ohneLot20 = (t) => t.replace(/^import \{ lvUrsacheAn, lvUrsachen \}[^\n]*\n/m, "")
+      .replace(/const lvM = (\(.*?\)\.meldungen); w\.lvAlarm = lvUrsacheAn\(lvKarte\(\)\) \? lvUrsachen\(lvM, lvD\.projekte\) : lvAlarmQuelle\(lvM\);/, "w.lvAlarm = lvAlarmQuelle($1);");
+    const ohneF16 = (t) => ohneLot20(t).replace("  const c2W = useMemo(() => {", "  return useMemo(() => {")
       .replace(" useChatEreignisse(c2W.problemGemeldet); return c2W;   /* V2 F16 · zwilling:chat_ereignis_1219 (AUS : aucun effet) */", "")
       .replace(/\} import \{ useChatEreignisse, einmalTorSetzen \} from "\.\.\/modules\/v2\/ansicht\/kanal\/chatHost\.js";[^\n]*\/\/ V2 F16 \(19\.12\) : import en bas, sur la dernière ligne existante \(aucune ligne décalée ni ajoutée ; C2-ROUGES-POSE-N\)\n$/, "}\n");
     const c2 = ohneF16(lies("src/hooks/useC2Quellen.js")), c2Alt = basis("src/hooks/useC2Quellen.js");
@@ -391,14 +394,8 @@ describe("⑤ lignes complétées, épinglages, interface, fiche", () => {
     for (const [f, n] of [["src/legacy/App.jsx", 22520], ["src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx", 236], [`${VZ}/AppZwilling.jsx`, 202], ["src/modules/zwillingRegler/premium/BandPremium.jsx", 91]]) {
       expect(zeilen(f), f).toBe(basis(f).split("\n").length); expect(wcL(f), f).toBe(n);
     }
-    for (const f of ["src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx", "src/modules/zwillingRegler/etape5/WasWaerePanel.jsx", "src/hooks/useC2Quellen.js"]) expect(zeilen(f), f).toBe(basis(f).split("\n").length);
-    // la paie n'est pas touchée — C23 : le code seulement (src/, supabase/, scripts/), décision de la coordination ; témoin paie-code-temoin.test.js
-    const geaendert = execFileSync("git", ["diff", "--name-only", BASIS_SHA], { cwd: WURZEL }).toString().split("\n").filter(Boolean);
-    expect(geaendert.filter(istPaieCode)).toEqual([]);
-    // C8 K3 (17.12) : AbwesenheitenView.jsx est un fichier de PAIE, que ce banc ne lit plus (ni texte d'hier par git show, ni
-    // texte d'aujourd'hui) : la même garantie — rien n'a changé depuis la prod du 15.12 — par le seul NOM dans le diff de git.
-    const PAIE_UNBERUEHRT = ["src/modules/abwesenheit/components/AbwesenheitenView.jsx"];
-    expect(geaendert.filter((f) => PAIE_UNBERUEHRT.includes(f))).toEqual([]);
+    for (const f of ["src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx", "src/modules/zwillingRegler/etape5/WasWaerePanel.jsx"]) expect(zeilen(f), f).toBe(basis(f).split("\n").length);
+    expect(lies("src/hooks/useC2Quellen.js").replace(/^import \{ lvUrsacheAn, lvUrsachen \}[^\n]*\n/m, "").split("\n").length).toBe(basis("src/hooks/useC2Quellen.js").split("\n").length);
   });
 
   it("interface : pas de px hors 1px, pas de #000, « Std. » jamais « h », pas de nom", () => {

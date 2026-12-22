@@ -104,6 +104,9 @@
   // les étiquettes de la carte : Bahnhof → l'Ist lu (O3) et le Ziel lu (Steuerung) ; ailleurs, aucune ligne chiffrée
   function chip(id, o, I) {
     const A = APP(); if (!A) return;
+    // PLAN 1222 : l'étiquette vient de l'état commun (host/plan1222/bild/stadt.js) ; AUS : planStadt = null, rien ne change
+    const P = PL.planStadt(), c = P && P.chips[id];
+    if (c) { I.name = worte(c.name || I.name || ""); I.zeilen = c.zeilen.map(([t, k]) => [worte(t), k || ""]); I.kurz = c.kurz ? worte(c.kurz) : ""; I.knapp = c.knapp || ""; I.art = c.art || ""; if (c.marke) I.marke = c.marke; if (c.farbe) I.farbe2 = c.farbe; return; }
     const m = /^g(\d)$/.exec(id);
     if (m) {
       // VISUEL 1219 (audit 390) : une gare montrée SANS nom (vue lointaine, ou serrée par ses voisines) n'a que son numéro —
@@ -123,7 +126,7 @@
   // ---------- la fiche (O7) ----------
   // la fiche lue (O7), passée au crible : sans phrase d'Übungswelt, avec les mots de l'app
   const sauber = (x) => (typeof x === "string" ? ohneVerboten(worte(ohneUebung(x))) : Array.isArray(x) ? x.map(sauber) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === "ziel" || k === "id" || k === "element" || k === "ort" ? v : sauber(v)])) : x);
-  function fiche(id) { const A = APP(); if (!A || typeof A.fiche !== "function") return null; try { const f = A.fiche(id); return f ? sauber(f) : null; } catch { return null; } }
+  function fiche(id) { const A = APP(); if (!A || typeof A.fiche !== "function") return null; try { const f0 = A.fiche(id), f = A.heute && typeof A.heute.fiche === "function" ? A.heute.fiche(id, f0) : f0; return f ? sauber(f) : null; } catch { return null; } }
   // PLANSPIEL A5 17.12. : le miroir lu par l'hôte (clé planspiel:spiegel_1217) — envois d'un signal, faits ouverts de la file.
   // Sans miroir (clé AUS) : rien, la fiche d'hier.
   function spiegel(id) {
@@ -132,11 +135,13 @@
     if (z === null) return `<h4 class="pl-h4">Aus der App gelesen</h4>${dl([["Gesendet und offen", "nicht gemessen"]])}`;
     return z.length ? `<h4 class="pl-h4">Aus der App gelesen</h4>${dl(z)}` : "";
   }
-  function wasIst(f) {
-    const w = (f.reiter && f.reiter.was) || {}, T = [];
+  function wasIst(f, id) {
+    const w0 = (f.reiter && f.reiter.was) || {}, T = [], P = PL.planStadt(), Q = (P && P.fiche && P.fiche[id]) || null;
+    // PLAN 1222 : la fiche dit les mêmes valeurs que l'étiquette (état commun) ; ses propres lignes restent, sauf celles qu'il mesure. AUS : Q = null
+    const w = Q ? { ...w0, kreis: { ...(w0.kreis || {}), ...Q.kreis }, fakten: (w0.fakten || []).filter(([a]) => !Q.ersetzt.includes(a)) } : w0;
     T.push(`<p class="pl-satz">${esc(w.satz || NG)}</p>`);
     if (w.schutz) T.push(`<p class="pl-schutz">${esc(w.schutz)}</p>`);
-    if (w.kreis) T.push(`<div class="pl-kreis app">${dl([["Ziel", w.kreis.ziel], ["Gemessen", w.kreis.gemessen], ...(w.kreis.abstand ? [["Abstand", w.kreis.abstand]] : []), ["Wer handelt", w.kreis.werHandelt]])}${w.kreis.schutz ? `<p class="pl-schutz">${esc(w.kreis.schutz)}</p>` : ""}</div>`);
+    if (w.kreis) T.push(`<div class="pl-kreis app">${dl([["Ziel", w.kreis.ziel], ["Gemessen", w.kreis.gemessen], ...(w.kreis.abstand ? [["Abstand", w.kreis.abstand]] : []), ...(Q && !w.kreis.werHandelt ? [] : [["Wer handelt", w.kreis.werHandelt]]), ...(Q ? Q.zeilen.map(([a, b]) => [worte(a), worte(b)]) : [])])}${w.kreis.schutz ? `<p class="pl-schutz">${esc(w.kreis.schutz)}</p>` : ""}</div>`);
     if (w.heim && w.heim.ziel) T.push(`<p class="pl-ortim">Sein Haus steht im Viertel ${kn(w.heim.text || w.heim.ziel, { geh: w.heim.ziel }, "klein")}</p>`);
     // les « fakten » du relevé de la maquette : un chiffre n'y est pas lu dans l'app → « nicht gelesen »
     T.push(dl([["Stand", w.stand], ...((w.fakten || []).map(([a, b]) => [a, /\d/.test(String(b)) ? NG : b]))]));
@@ -175,7 +180,7 @@
     }
     const f = fiche(id);
     if (!f) { const n = sauber(String((PL.info && PL.info(id) && PL.info(id).name) || "")); return { familie: "", name: n && n !== NG ? n : NG, kurz: "", pille: null, inhalt: leer(), keine: true }; }   // KORREKTUR 16.12 (lot 3) : sans fiche lue, même le nom passe au crible (jamais un nom de la maquette)
-    const inhalt = reiter === "was" ? wasIst(f) + spiegel(id) : reiter === "passiert" ? passiert(f) : reiter === "wenn" ? wennListe() : null;
+    const inhalt = reiter === "was" ? wasIst(f, id) + spiegel(id) : reiter === "passiert" ? passiert(f) : reiter === "wenn" ? wennListe() : null;
     return { familie: f.familie || "", name: f.name || id, kurz: f.kurz || "", pille: f.pille || null, lohn: !!f.lohn, inhalt };
   }
 
@@ -229,8 +234,12 @@
   }
   // KORREKTUR 16.12 (INHALT) : la couleur des gares, la voie et l'anneau du goulot = la chaîne du Leitstand lue (O3), jamais
   // l'Übungswelt. Gare non mesurée (ou Regelkreis non lu) → grise ; pas de goulot mesuré → pas d'anneau rouge.
+  // PLAN 1222 (planspiel:plan_konzept_1222) : l'hôte pose PL_APP.planStadt (clé AN seulement) = la ville vue par l'état commun :
+  //  { kette, bed, chips }. AUS, hors app ou en erreur : null, la ville d'hier.
+  PL.planStadt = () => { const A = APP(); if (!A || typeof A.planStadt !== "function") return null; try { return A.planStadt() || null; } catch { return null; } };
   PL.appKette = () => {
     const A = APP(); if (!A) return null;
+    { const P = PL.planStadt(); if (P && P.kette) return P.kette; }
     const e = (A.lesen && A.lesen.regelkreis && A.lesen.regelkreis.eintraege) || [], eng = e.find((x) => x.id === "rk.engpass");
     const glieder = [1, 2, 3, 4, 5, 6, 7].map((n) => { const x = e.find((y) => y.id === `rk.ist.glied.${n}`), ist = x && x.gemessen && typeof x.istStd === "number" ? x.istStd : null;
       return { nr: n, gemessen: ist != null, ist, verlust: x && typeof x.verlust === "number" ? x.verlust : 0 }; });

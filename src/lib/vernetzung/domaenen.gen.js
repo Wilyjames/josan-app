@@ -1,5 +1,5 @@
 // GÉNÉRÉ par scripts/vernetzung/domaenen-bauen.mjs depuis docs/ablaeufe-1217/KATALOG.json — ne pas éditer à la main.
-// VERNETZUNG V1 (17.12.2026) : le domaine de l'autopilote de chaque Ablauf du catalogue unique (700 Abläufe).
+// VERNETZUNG V1 (17.12.2026) : le domaine de l'autopilote de chaque Ablauf du catalogue unique (705 Abläufe).
 export const ABLAUF_DOMAENE = Object.freeze({
  "D1.abwesenheit.auMahnung": "plan",
  "D1.abwesenheit.auNachreichen": "plan",
@@ -20,6 +20,7 @@ export const ABLAUF_DOMAENE = Object.freeze({
  "D1.app.baustelleLoeschen": "plan",
  "D1.app.baustellenAdressen": "plan",
  "D1.app.bestaetigungRuecknahme": "plan",
+ "D1.app.demoLadenModule": "plan",
  "D1.app.einsatzplanungEntfernen": "plan",
  "D1.app.erloesZuordnen": "plan",
  "D1.app.ersatzKette": "plan",
@@ -92,12 +93,14 @@ export const ABLAUF_DOMAENE = Object.freeze({
  "D1.bestaetigung.abwesenheitKonflikt": "plan",
  "D1.bestaetigung.einsatzleitungNimmtAuf": "plan",
  "D1.bestaetigung.erinnern": "plan",
+ "D1.bestaetigung.erinnerungMitteilungenAblegen": "plan",
  "D1.bestaetigung.istzeitNachholen": "lohn",
  "D1.bestaetigung.maAntwortet": "plan",
  "D1.bestaetigung.planUmbau": "plan",
  "D1.bestaetigung.umbenennen": "plan",
  "D1.bestaetigung.wocheBestaetigen": "plan",
  "D1.bestaetigung.wocheZuruecknehmen": "plan",
+ "D1.bestaetigung.wochenprojektionSetzen": "plan",
  "D1.dispoteam.alleMitarbeiter": "komm",
  "D1.dispoteam.anfragen": "komm",
  "D1.dispoteam.anheften": "komm",
@@ -172,6 +175,8 @@ export const ABLAUF_DOMAENE = Object.freeze({
  "D1.maTeamB2.gruppe": "terrain",
  "D1.maTeamB2.sakraKanal": "terrain",
  "D1.maTeamB2.schwarzesBrett": "terrain",
+ "D1.projekte.planLvGlockeSenden": "projekte",
+ "D1.stammdaten.wochenkontingentSetzen": "verw",
  "D2.anschlaege.aushangVeroeffentlichen": "projekte",
  "D2.anschlaege.erinnern": "projekte",
  "D2.anschlaege.lesebestaetigung": "projekte",

@@ -152,6 +152,3 @@ describe("I166b · ⑤ la lecture de l'hôte", () => {
   });
 });
 
-describe("I166b · ⑥ graphe d'import sans paie (noms seulement, la paie n'est jamais ouverte)", () => {
-  // 22.12 (C2-GARDES-RETRAIT-4) : contre-épreuve de la garde de paie retirée.
-});

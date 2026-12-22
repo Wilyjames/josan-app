@@ -11,8 +11,8 @@
   const hat = (p) => !!p && PL.ORT.has(`prof.${p}`), pn = PL.pname, std = PL.std, zahl = PL.zahl;
   const info = (id) => PL.info(id), nm = (id) => PL.name(id);
   const da = (l) => [...new Set((l || []).filter((x) => x && PL.gibt(x)))];
-  const ablauf = (aid) => A.ablaeufe().find((x) => x.id === aid) || null;
-  const lohnAblauf = (a) => /lohn/.test(a.id) || a.schritte.every((s) => PL.abtVon(s.f) === "lohn");
+  const ablauf = (aid) => A.ablaeufe().find((x) => x.id === aid) || (window.PL_APP && window.PL_APP.heute && window.PL_APP.heute.ersatz(aid)) || null;   // PLAN 1222 : clé AN, un ancien id joue son remplaçant ; AUS : comme hier
+  const lohnAblauf = (a) => a.lohn === true || /lohn/.test(a.id) || a.schritte.every((s) => PL.abtVon(s.f) === "lohn");   // T5 TROUS 22.12 : a.lohn posé par le catalogue 1217 (bereich lohn) ; les Modelle v1 ne le portent pas
   const sig = (a, b, o) => { const x = K.ortVon(a), y = K.ortVon(b || "zw.tuerme"); if (x && y && x !== y) K.fxSignal(a, b || "zw.tuerme", o); };
   const liste = (l, max) => `${l.slice(0, max).join(" · ")}${l.length > max ? ` und ${l.length - max} weitere` : ""}`;
 
@@ -68,14 +68,15 @@
     const name = PL.ablaufName(aid), texte = PL.ablaufTexte(aid), weg = PL.ablaufWeg(a), aus = ausloeser(), out = []; let vor = null;
     if (lohnAblauf(a)) return [{ titel: name, text: "Dieser Ablauf gehört zur Lohnbuchhaltung. Er bleibt außen: sichtbar, aber nie gespielt.", licht: ["prof.lohn"], grau: true, nur: nurIdx, fx: () => {} }];
     weg.forEach((s, n) => {
-      const roh = texte[n] || "", m = /^(.*?)\s*\((\d+) WT\):\s*(.*)$/.exec(roh), was = (m ? m[3] : roh).replace(/\.$/, ""), fname = PL.funktionName(s.f), fr = `${s.frist} ${s.frist === 1 ? "Werktag" : "Werktage"}`;
+      const roh = texte[n] || "", m = /^(.*?)\s*\((\d+) WT\):\s*(.*)$/.exec(roh), was = (m ? m[3] : roh).replace(/\.$/, ""), fname = s.f == null && s.titel ? s.titel : PL.funktionName(s.f), fr = s.frist == null ? "nicht gelesen" : `${s.frist} ${s.frist === 1 ? "Werktag" : "Werktage"}`;   /* T5 TROUS 22.12 : le catalogue 1217 ne donne ni Funktion ni Frist (les Modelle v1 les donnent toujours) */
       const meldet = aus.filter((d) => d.wirkung === "meldet" && d.nach === aid && d.nr === s.nr && !(d.schutz || []).includes("paie")), startet = aus.filter((d) => d.quelle === "schritt" && d.typ === `${aid}#${s.nr}` && d.wirkung === "startet" && ablauf(d.nach));
       const zus = `${meldet.length ? ` Erledigt erkennt die App selbst: ${meldet.map((d) => `„${faktName(d)}“`).join(", ")}.` : ""}${startet.length ? ` Dieser Schritt kann auch starten: ${startet.map((d) => `„${PL.ablaufName(d.nach)}“${d.wenn ? ` (wenn: ${wennKlar(d.wenn)})` : ""}`).join(", ")}.` : ""}`;
       if (s.lohn) { out.push({ titel: `Schritt ${s.nr} · Lohnbuchhaltung`, text: "Dieser Schritt gehört zur Lohnbuchhaltung. Lohn bleibt außen: nur sichtbar, nie gespielt.", licht: ["prof.lohn"], grau: true, nur: nurIdx, fx: () => {} }); return; }
+      if (!s.ort && (a.schritte[n] || {}).jedes) { out.push({ titel: `Schritt ${s.nr} · Jeder für sich`, text: `${was}.`, licht: vor ? [vor] : ["netz"], nur: nurIdx, fx: () => {} }); return; }   // T5/PLAN 1222 : un pas que chaque profil fait lui-même
       if (!s.ort) { out.push({ titel: `Schritt ${s.nr} · ${fname}`, text: `${was || fname}. Diese Funktion gehört noch zu keinem Profil: das Dossier hat hier keinen Halt.`, licht: vor ? [vor] : ["netz"], gestrichelt: true, nur: nurIdx, fx: () => {} }); return; }
       const von = vor; vor = s.ort;
       const ziele = startet.map((d) => { const w = PL.ablaufWeg(ablauf(d.nach)).find((x) => x.ort); return w ? w.ort : null; }).filter(Boolean);
-      out.push({ titel: `Schritt ${s.nr} · ${pn(s.p)}`, text: `${was || fname}. Frist: ${fr}.${zus}`, licht: [s.ort, ...ziele], ziel: s.ort, nur: nurIdx,
+      out.push({ titel: `Schritt ${s.nr} · ${s.p ? pn(s.p) : "Der Zwilling (App)"}`, text: `${was || fname}. Frist: ${fr}.${zus}`, licht: [s.ort, ...ziele], ziel: s.ort, nur: nurIdx,
         folge: startet.map((d) => ({ spiel: `abl:${d.nach}`, name: PL.ablaufName(d.nach) })), fx: () => { K.fxZug(von, s.ort); K.fxFrist(s.ort, `Frist · ${fr}`); ziele.forEach((z, i) => sig(s.ort, z, { spaeter: 0.5 + i * 0.3 })); } });
     });
     const fw = aus.filter((d) => d.quelle === "ende" && d.typ === aid && d.wirkung === "startet" && ablauf(d.nach) && !(d.schutz || []).includes("paie")), r = M.erkennen({ quelle: "ende", typ: aid }), ids = new Set(((r && r.vorschlaege) || []).map((v) => v.draht)), folg = r ? fw.filter((d) => ids.has(d.id)) : fw;
@@ -150,6 +151,10 @@
 
   // ---------- un Signal ----------
   function signalGeschichte(typ) {
+    const H = window.PL_APP && window.PL_APP.heute, h = H && H.signalSchritte ? H.signalSchritte(typ) : null;   // PLAN 1222 : un signal d'aujourd'hui (clé AUS : la suite)
+    if (h) { const z = da(h.ziele), b = A.bedingungen().find((x) => (x.regeln || []).includes(typ)), o = b ? `bed.${b.key}` : "org.sinne";
+      return { titel: h.name, art: "Signal", schritte: h.schritte.map((s) => ({ titel: s.titel, text: s.text, licht: s.art === "sinn" ? da([o, "org.sinne", "zw.tuerme"]) : s.art === "ablauf" ? ["netz", ...z] : z.length ? z : ["org.sinne"], ...(s.art === "karte" && z.length ? { ziel: z[0] } : {}), ...(s.spiel ? { folge: [{ spiel: s.spiel, name: s.name }] } : {}),
+        fx: () => { if (s.art === "sinn") { if (b) K.fxBlitz(o); sig("org.sinne", "zw.tuerme", { spaeter: 0.4 }); } else if (s.art === "karte") z.slice(0, 6).forEach((x) => K.fxKarte(x)); else if (s.art === "ablauf") K.fxHand("netz"); } })) }; }
     const sg = A.signale().find((s) => s.typ === typ), i = info(`sig.${typ}`); if (!sg && !i) return null;
     const name = sigName(typ), abt = sg && sg.funktion_id ? PL.abtVon(sg.funktion_id) : null, id = hat(abt) ? `prof.${abt}` : null, lohn = (sg && sg.stand === "paie") || abt === "lohn", b = A.bedingungen().find((x) => (x.regeln || []).includes(typ)), o = b ? `bed.${b.key}` : "org.sinne", out = [];
     out.push({ titel: `Signal: ${name}`, text: `Die Sinne erkennen: ${name}.${b ? ` Das gehört zur Bedingung „${b.label}“.` : ""}`, licht: [o, "org.sinne", "zw.tuerme"], zustand: { [o]: ["Signal", "blau"] }, fx: () => { if (b) K.fxBlitz(o); sig(o, "org.sinne"); sig("org.sinne", "zw.tuerme", { spaeter: 0.6 }); } });
@@ -376,7 +381,7 @@ ${folge.length ? `<div class="pl-sp-chips">${folge.map((f) => `<button class="pl
     let m; const B = PL.blatt;
     if ((m = /^(?:abl|dossier)\.(.+)$/.exec(id))) { const aid = m[1], a = ablauf(aid); if (!a) return ""; if (lohnAblauf(a)) return `<p class="pl-schutz">${K.bild("schloss", 16)} Ein Ablauf der Lohnbuchhaltung: sichtbar, aber nie gespielt.</p>`;
       const aus = ausloeser(), rein = aus.filter((d) => d.nach === aid && !(d.schutz || []).includes("paie")), raus = aus.filter((d) => (d.quelle === "ende" && d.typ === aid) || (d.quelle === "schritt" && d.typ.startsWith(`${aid}#`))).filter((d) => ablauf(d.nach) && !(d.schutz || []).includes("paie")), texte = PL.ablaufTexte(aid);
-      return `${spielKnopf(`abl:${aid}`, "Ablauf abspielen")}<ol class="pl-schritte">${PL.ablaufWeg(a).map((s, n) => { const roh = texte[n] || "", mm = /^(.*?)\s*\((\d+) WT\):\s*(.*)$/.exec(roh); return `<li class="${s.lohn ? "lohn" : ""}"><b>${esc(s.lohn ? "Lohnbuchhaltung" : s.p ? pn(s.p) : PL.funktionName(s.f))}</b><span>${esc(s.lohn ? "Lohn · nur sichtbar" : mm ? mm[3] : roh)}</span><em>${s.frist} ${s.frist === 1 ? "Werktag" : "Werktage"}</em></li>`; }).join("")}</ol>
+      return `${spielKnopf(`abl:${aid}`, "Ablauf abspielen")}<ol class="pl-schritte">${PL.ablaufWeg(a).map((s, n) => { const roh = texte[n] || "", mm = /^(.*?)\s*\((\d+) WT\):\s*(.*)$/.exec(roh); return `<li class="${s.lohn ? "lohn" : ""}"><b>${esc(s.lohn ? "Lohnbuchhaltung" : s.p ? pn(s.p) : (a.schritte[n] || {}).system ? "Die App selbst" : (a.schritte[n] || {}).jedes ? "Jeder für sich" : PL.funktionName(s.f))}</b><span>${esc(s.lohn ? "Lohn · nur sichtbar" : mm ? mm[3] : roh)}</span><em>${s.frist == null ? "" : `${s.frist} ${s.frist === 1 ? "Werktag" : "Werktage"}`}</em></li>`; }).join("")}</ol>
 ${B.fach("zr", "Was diesen Ablauf startet, weiterbringt, beendet", rein.length, rein.length ? `<div class="pl-liste">${rein.map((d) => drahtZeile(d, faktName(d))).join("")}</div>` : `<p class="pl-hinweis">Kein Auslöser verdrahtet: dieser Ablauf wird von Hand gestartet.</p>`, true)}
 ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? `<div class="pl-liste">${raus.map((d) => `<button class="pl-z" data-spiel="abl:${esc(d.nach)}"><span>${esc(PL.ablaufName(d.nach))}</span><em>${esc(d.quelle === "ende" ? "nach dem Ende" : `nach Schritt ${d.typ.split("#")[1]}`)}${d.wenn ? ` · ${esc(PL.kurz(wennKlar(d.wenn), 26))}` : ""}</em></button>`).join("")}</div>` : `<p class="pl-hinweis">Danach startet nichts von allein.</p>`, true)}`; }
     if ((m = /^kette\.([a-z_]+)$/.exec(id)) && A.ketten().some((x) => x.code === m[1])) return spielKnopf(`kette:${m[1]}`, "Handlungskette abspielen");

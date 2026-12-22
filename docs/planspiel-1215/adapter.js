@@ -25,6 +25,7 @@ window.PlanspielAdapter = (() => {
   const ALT = () => { const s = window.PL_APP && window.PL_APP.ohneAlt; return s && typeof s.has === "function" ? s : null; };
   const istAlt = (s, id) => s.has(String(id == null ? "" : id).replace(/^(abl|kette)\./, "").split("#")[0]);
   const ohneAlt = (liste, idVon) => { const s = ALT(); return s && Array.isArray(liste) ? liste.filter((x) => !istAlt(s, idVon(x))) : liste; };
+  const mitSpiel = (l) => { const S = window.PL_APP && typeof window.PL_APP.spielAblaeufe === "function" ? window.PL_APP.spielAblaeufe() : null; return Array.isArray(S) && S.length ? [...(l || []), ...S] : l; };   // T5 TROUS 22.12
   const ratOhneAlt = (r) => { const s = ALT(); if (!s || !r || !r.tabelle) return r; return { ...r, tabelle: Object.fromEntries(Object.entries(r.tabelle).map(([g, ids]) => [g, (ids || []).filter((a) => !istAlt(s, a))])) }; };
 
   // — Korrekturen : état des 15 corrections, tel que REPRISE-COORDINATION-1215 §5 le donne (base reprise/train-1215).
@@ -94,7 +95,7 @@ window.PlanspielAdapter = (() => {
     zaehler: () => (OHNE() ? null : L().zaehler),
     profile: () => L().profile,
     funktionen: () => L().funktionen,
-    ablaeufe: () => ohneAlt(L().ablaeufe, (a) => a && a.id),
+    ablaeufe: () => ohneAlt(mitSpiel(L().ablaeufe), (a) => a && !a.katalog1217 && a.id),   // T5 TROUS 22.12 (planspiel:t5_ablaeufe_spiel_1222 ; AUS : spielAblaeufe absent, mitSpiel rend la liste d'hier) : le catalogue 1217 pour le lecteur d'histoires (ses alias v1 ne sont pas retirés)
     signale: () => L().signale,
     starter: () => ohneAlt(L().starter, (x) => x && x.ablauf),
     module: () => L().module,
