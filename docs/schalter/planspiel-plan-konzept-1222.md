@@ -62,6 +62,7 @@ Branché par `host/pied1221/motorOrt.js` (registre `host/innenPied1221.js`, qui 
 
 Lectures existantes seulement (`netz_leitung_lesen`, `netz_zwilling_verlauf`, `zwilling_autonomie_lesen`, `zwilling_auftraege_lesen`,
 `zwilling_fakten_lesen`, Verlauf) ; aucune écriture, aucune migration. Non lu = « nicht gelesen ». Le prochain passage est estimé (Takt 15 Min.).
+
 # planspiel:plan_konzept_1222 — Planspiel : la scène du concept (Kette der Stunde, Bedingungen, Regelkreis), refonte du 22.12.2026
 
 **Clé** : `read_from["planspiel:plan_konzept_1222"] = "an"` — **livrée AUS** (absente). Clé COMMUNE à toutes les fenêtres de la refonte
@@ -91,6 +92,12 @@ La carte de la ville est remplacée par la scène du concept ; les fiches, les q
 - en tête 4 tuiles ; bascule Netz / Abhängigkeiten ; zoom Unternehmen → Projekt → Profil → Schicht.
 Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit « nicht gelesen », jamais 0. Rien n'est écrit.
 
+## Morceaux
+- `design/` (C2-PLAN-DESIGN) : jetons, composants communs, reprise de la feuille. FORME SEULEMENT : aucune donnée, aucune lecture,
+  aucune écriture. AN : une feuille `<style id="ps1215-plan1222-design">` posée en dernier dans `<head>` ; AUS : elle n'existe pas.
+- `hand/` (C2-UEBERNEHMEN) : « Übernehmen », la seule main qui écrit. Elle appelle les gestes existants de l'app (droits, règles et
+  Verlauf de la personne connectée), après une liste et un Ja. AUS : `handFensterMelden` ne garde rien, aucun module n'est chargé.
+
 ## Empfehlung
 
 **Empfehlung: an** — quand les morceaux de la refonte sont fusionnés (recette C2-PLAN-ABNAHME).
@@ -103,3 +110,4 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
   du catalogue, la charge de chaque profil, les anciens chemins de distribution. LECTURE SEULE : une absence jouée reste une copie.
   En plus des lectures de la ville, à l'ouverture de l'onglet « Funktionen » et pour la Leitung seulement : `tagesbericht_vertretungsplan`,
   `tagesbericht_stamm_lesen`, `tagesbericht_konten_namen` (lectures existantes ; noms seulement avec le droit de la ville).
+
