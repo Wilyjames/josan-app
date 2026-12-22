@@ -72,17 +72,17 @@ function Gelesenes({ x, y, liste, n = 30 }) {
 }
 
 function Szene({ s, breit, seite, onWahl }) {
-  const da = s.stand === "gelesen", stat = stationen(s), lage = !da || s.teilweise ? "aus" : s.wartet ? "zu" : "auf";
+  const da = s.stand === "gelesen", stat = stationen(s), stumm = da && s.ton === "info", lage = !da || stumm || s.teilweise ? "aus" : s.wartet ? "zu" : "auf";
   const bis = JE_PLATZ * seite, faelle = s.vorSchranke.slice(0, bis), mehr = s.vorSchranke.length - faelle.length;
   const durch = s.durch.slice(0, JE_DURCH), durchMehr = s.durch.length - durch.length;
   const reihen = Math.max(1, Math.ceil((faelle.length + (mehr ? 1 : 0)) / (breit ? 5 : 6)));
   const haus = da && s.ton ? TON_FARBE[TON[s.ton]] : FARBE.STAHL;
-  const vor = s.stand === "kein_recht" ? "kein Zugang" : s.stand === "nicht_gelesen" ? "nicht gelesen" : !da ? "wartet auf die Lesung" : s.wartet ? `${s.wartet} ${s.wartet === 1 ? "Fall wartet" : "Fälle warten"}` : s.teilweise ? "nicht alles geprüft" : "nichts hält an";
+  const vor = s.stand === "kein_recht" ? "kein Zugang" : s.stand === "nicht_gelesen" ? "nicht gelesen" : !da ? "wartet auf die Lesung" : s.wartet ? `${s.wartet} ${s.wartet === 1 ? "Fall wartet" : "Fälle warten"}` : stumm ? "noch nicht messbar": s.teilweise ? "nicht alles geprüft" : "nichts hält an";
   const schirm = s.ansicht && s.stand !== "kein_recht";
   const schritt = s.wartet ? "Nächster Schritt" : "Zum Modul";
   const label = `${s.name}: ${s.titel}`;
   if (breit) {
-    const y = 120, schild = Math.max(200 + (reihen - 1) * 50, y + 40 + stat.length * 24), h = schild + (s.zahlen.length ? 64 : 4), sch = s.zahlen.slice(0, 4), sb = sch.length ? 920 / sch.length : 0;
+    const y = 120, schild = Math.max(200 + (reihen - 1) * 50, y + 40 + stat.length * 24), h = schild + (s.zahlen.length ? 64 : 4), sch = s.zahlen.slice(0, 4), sb = sch.length ? 920 / sch.length : 0, nz = Math.max(6, Math.floor(sb / 26));
     return (
       <svg className="pu-breit" viewBox={`0 0 960 ${h}`} role="group" aria-label={label}>
         <Strecke d={`M70 ${y}H900`} />
@@ -99,7 +99,7 @@ function Szene({ s, breit, seite, onWahl }) {
         <Sol x={885} y={y} la={56} lb={28} />
         {schirm ? <Knopf label={`${s.name} öffnen`} onWahl={onWahl} wahl={{ art: "schirm" }}><Quader x={885} y={y + 6} w={22} h={40} t={FARBE.GOLD} saat={11} licht={0.8} /><Wort x={885} y={y - 60}>{schritt}</Wort><text className="pu-m" x={885} y={y + 50} textAnchor="middle">Modul öffnen</text><rect className="pu-fokus" x={838} y={y - 78} width="94" height="136" rx="6" /></Knopf>
           : <Quader x={885} y={y + 6} w={22} h={40} t={FARBE.STAHL} saat={11} licht={0.1} />}
-        {sch.map((z, i) => { const x = 20 + i * sb; return <g key={z.text}><path d={`M${x} ${schild}h${sb - 12}v44h-${sb - 12}z`} fill="#0E2232" stroke="#24343D" /><Wort x={x + 12} y={schild + 28} k="vm-n" farbe={TON_FARBE[TON[z.ton]] || "#F2F7FA"} anker="start">{kurz(z.n, 6)}</Wort><Wort x={x + 28 + Math.min(6, z.n.length) * 11} y={schild + 27} k="vm-k" anker="start">{kurz(z.text, Math.floor((sb - 70) / 7))}</Wort></g>; })}
+        {sch.map((z, i) => { const x = 20 + i * sb; return <g key={z.text}><path d={`M${x} ${schild}h${sb - 12}v44h-${sb - 12}z`} fill="#0E2232" stroke="#24343D" /><Wort x={x + 12} y={schild + 28} k="vm-n" farbe={TON_FARBE[TON[z.ton]] || "#F2F7FA"} anker="start">{kurz(z.n, nz)}</Wort><Wort x={x + 28 + Math.min(nz, z.n.length) * 11} y={schild + 27} k="vm-k" anker="start">{kurz(z.text, Math.floor((sb - 40 - Math.max(3, Math.min(nz, z.n.length)) * 11) / 7))}</Wort></g>; })}
       </svg>
     );
   }
@@ -118,7 +118,7 @@ function Szene({ s, breit, seite, onWahl }) {
       <Sol x={70} y={ende + 104} la={50} lb={25} />
       {schirm ? <Knopf label={`${s.name} öffnen`} onWahl={onWahl} wahl={{ art: "schirm" }}><rect x={14} y={ende + 62} width="340" height="66" fill="transparent" /><Quader x={70} y={ende + 108} w={20} h={36} t={FARBE.GOLD} saat={11} licht={0.8} /><Wort x={136} y={ende + 94} anker="start">{schritt}</Wort><text className="pu-m" x={136} y={ende + 114}>Modul öffnen</text><rect className="pu-fokus" x={14} y={ende + 60} width="334" height="70" rx="6" /></Knopf>
         : <Quader x={70} y={ende + 108} w={20} h={36} t={FARBE.STAHL} saat={11} licht={0.1} />}
-      {s.zahlen.map((z, i) => <g key={z.text}><Wort x={20} y={zh + i * 34 + 8} k="vm-n" farbe={TON_FARBE[TON[z.ton]] || "#F2F7FA"} anker="start">{kurz(z.n, 8)}</Wort><Wort x={36 + Math.min(8, z.n.length) * 11} y={zh + i * 34 + 7} k="vm-k" anker="start">{kurz(z.text, 34)}</Wort></g>)}
+      {s.zahlen.map((z, i) => <g key={z.text}><Wort x={20} y={zh + i * 34 + 8} k="vm-n" farbe={TON_FARBE[TON[z.ton]] || "#F2F7FA"} anker="start">{kurz(z.n, 12)}</Wort><Wort x={36 + Math.min(12, z.n.length) * 11} y={zh + i * 34 + 7} k="vm-k" anker="start">{kurz(z.text, Math.min(34, Math.floor((316 - Math.min(12, z.n.length) * 11) / 7.4)))}</Wort></g>)}
     </svg>
   );
 }
