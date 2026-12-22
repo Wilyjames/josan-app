@@ -7,7 +7,7 @@
 //  n'en trouve jamais ; il contredirait ce résultat.
 //  Le choix et le dernier résultat vivent dans `merk` (l'hôte) : la ville repeint le tiroir toutes les 60 s sans rien perdre.
 // ============================================================
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { appStand, appStandAbonnieren, appStandVersion } from "../../v2/anschluss/appStand.js";
 import { rechteAbonnieren, rechteStand } from "../../../lib/rechteSpeicher.js";
@@ -20,6 +20,7 @@ import { Hier } from "./einstellen/einfach1222/Hier.jsx";   // PLAN 1222 (clé A
 import { orteWenn } from "./einstellen/einfach1222/orte.js";
 import { stundenText } from "../../v2/kern/zeit.js";
 
+const PlanFragen = lazy(() => import("./plan1222/optimum/WennFragen.jsx"));   // KONZEPT-OPTIMUM : « Frag den Plan » (planspiel:plan_konzept_1222 ; AUS : jamais chargé)
 const NG = M.NG, SUCHE_AB = 8, ZEILEN_MAX = 12, POSTEN_MAX = 9;
 const heuteBerlin = () => { try { return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date()); } catch { return ""; } };
 //  `.we.we` : la feuille de la ville remet tout <button> à nu (.ps1215 …) ; il faut un cran de plus, sans !important.
@@ -225,6 +226,7 @@ export function WennEins({ stand = undefined, heute = undefined, jetzt = undefin
       {Hand && !Zusatz && E.length && aktuell && !r.fehler ? <><Hand.Angebot b={b} r={r} am={merk.basis.am} starten={setHand} /><Hand.Regler ereignisse={E} r={r} /></> : null}
       {aktuell && r && !r.fehler ? <Hier key={sig} alle orte={orteWenn(E)} titel="Für den Alltag einstellen. Das gilt wirklich." /> : null}
       {Heute && !E.length ? <Heute b={b} jetzt={uhr} ln={ln} markieren={markieren} weiter={(id, t) => { setFrage(null); setE([M.ereignis("person", id, { tag: t })]); }} /> : null}
+      {mehr && !E.length ? <Suspense fallback={null}><PlanFragen merk={merk} /></Suspense> : null}
       {Unten ? <Unten vorfuehren={!E.length} rechnen={rechnen} markieren={markieren} {...(Heute && !E.length ? { leise: true, ohne: ["Leistungsnachweis"] } : {})} /> : null}
     </div>
   );

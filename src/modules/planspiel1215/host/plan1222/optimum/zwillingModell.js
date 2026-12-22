@@ -93,7 +93,7 @@ export function fahrerVon(eingang, ziel) {
   return [...new Set(liste(w.welt.fahrzeug && w.welt.fahrzeug.belegt).filter((b) => b && b.personId && z.some((x) => x.ressourceId === b.personId && ueberlappt(x.segment, b.segment))).map((b) => b.personId))].sort();
 }
 /** M.1 : les buts proposés : toute la semaine, puis chaque Baustelle qui ne tient pas. */
-export function zieleVon(eingang) {
+export function zieleVon(eingang, nurSchicht = null) {
   const w = wocheHolen(eingang);
   if (!w.gelesen) return { gelesen: false, grund: w.grund, ziele: [] };
   const kommend = liste(w.welt.engagements).filter((e) => e.segment.bis > w.jetzt && e.segment.von < w.bis);
@@ -101,6 +101,10 @@ export function zieleVon(eingang) {
   const K = besteKombination(w.welt, {}, { ...w.opt, umfang: kommend.map((e) => e.engagementId), anzahl: 1, nebenwirkungen: false }), je = new Map();
   for (const b of K.betroffen) je.set(txt(b.baustelle), [...(je.get(txt(b.baustelle)) || []), b]);
   const alleVon = (n) => kommend.filter((e) => txt(e.baustelle) === n).map((e) => e.engagementId);
+  if (nurSchicht) {   // depuis la fiche d'une Schicht : ce seul but
+    const e = kommend.find((x) => x.engagementId === nurSchicht), offen = K.betroffen.find((b) => b.engagementId === nurSchicht);
+    return { gelesen: true, grund: null, ziele: e ? [{ id: `schicht:${nurSchicht}`, titel: "diese Schicht hält", engagementIds: [nurSchicht], minutenOffen: offen ? offen.minuten : 0 }] : [] };
+  }
   const naechte = drei(kommend);
   return { gelesen: true, grund: null, ziele: [{ id: "woche", titel: "die ganze Woche hält", engagementIds: kommend.map((e) => e.engagementId), minutenOffen: K.betroffen.reduce((n, b) => n + b.minuten, 0) },
     ...(naechte ? [{ ...naechte, minutenOffen: K.betroffen.filter((b) => naechte.engagementIds.includes(b.engagementId)).reduce((n, b) => n + b.minuten, 0) }] : []),

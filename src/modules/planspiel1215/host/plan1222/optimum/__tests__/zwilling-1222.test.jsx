@@ -6,6 +6,8 @@ import { resolve } from "node:path";
 import { vorschlagen, heuteLesen, zieleVon, umkehrenFuer, schwachLauf, schonAusgefallen, wocheHolen, punktName } from "../zwillingModell.js";
 import Zwilling from "../Zwilling.jsx";
 import Bahnhof from "../Bahnhof.jsx";
+import WennFragen from "../WennFragen.jsx";
+import Loesung from "../Loesung.jsx";
 import { voll, SUED, MI, DO, MO, FUHRPARK } from "../../simkern/__tests__/_woche.js";
 import { ART } from "../../hand/_vertrag.js";
 import { berlinMinuten } from "../../../../../v2/kern/zeit.js";
@@ -82,5 +84,19 @@ describe("l'écran", () => {
       expect(t, f).not.toMatch(/<select/); expect((t.match(/\b\d+px/g) || []).filter((x) => x !== "1px"), f).toEqual([]);
       if (f.endsWith(".js")) expect(t.replace(/\/\/.*|\/\*[\s\S]*?\*\//g, ""), f).not.toMatch(/Date\.now|new Date\(\)|fetch\(|localStorage|supabase/);
     }
+  });
+});
+describe("les entrées : « Wenn? » et la fiche d'une Schicht", () => {
+  it("« Frag den Plan » : les mots du Chef, rien d'ouvert, et la question ouverte survit à un nouveau dessin", () => {
+    const h = renderToStaticMarkup(<WennFragen />);
+    for (const t of ["Beste Kombination", "Ziel rückwärts", "Reicht es für alles?", "Wo sind wir verwundbar?"]) expect(h).toContain(t);
+    expect(h).not.toContain('aria-pressed="true"');
+    const F = [{ id: "x", frage: "X", kurz: "x", Teil: () => <i data-moteur="" /> }];
+    expect(renderToStaticMarkup(<WennFragen merk={{ planFrage: "x" }} fragen={F} />)).toContain("data-moteur");
+  });
+  it("une seule Schicht comme but ; un id illisible n'offre rien ; une Schicht passée n'est pas un but", () => {
+    expect(zieleVon(E(krank), SUED).ziele).toEqual([{ id: `schicht:${SUED}`, titel: "diese Schicht hält", engagementIds: [SUED], minutenOffen: 900 }]);
+    expect(zieleVon(E(krank, "20:00", DO), SUED).ziele).toEqual([]);
+    expect(renderToStaticMarkup(<Loesung schichtId={SUED} />)).toContain("Beste Kombination suchen"); expect(renderToStaticMarkup(<Loesung schichtId="x" />)).toBe("");
   });
 });

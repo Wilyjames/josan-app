@@ -54,7 +54,7 @@ const Ersatz = ({ p, zeigen }) => <div data-ersatz="">
   {p.baustellen.length ? <Gesten><Knopf data-geste="optimum-punkt-karte" onClick={() => zeigen(p.baustellen)}>Auf der Karte zeigen</Knopf></Gesten> : null}</div>;
 
 /** `nur` : seulement ces parties (« vorschlag », « heute », « umkehren », « schwach »), pour « Wenn? » ou un point de la ville ;
- *  `ziel` : le but posé d'avance, « woche » ou « bau:<nom de la Baustelle> » (un nom absent des buts : aucun n'est choisi). */
+ *  `ziel` : le but posé d'avance, « woche », « naechte », « bau:<nom de la Baustelle> » ou « schicht:<weekTag|bloc|jour> » (un nom absent des buts : aucun n'est choisi). */
 export default function Zwilling({ eingang: gegeben = null, leser: leserIn = undefined, zurStadt = null, nur = null, ziel: startZiel = null, Uebernehmen = HandUebernehmen, zusagen = zusagenAusApp, warten = (f) => setTimeout(f, 30) }) {
   const lebt = useRef(true), lauf = useRef(0);
   const L = leserIn === undefined ? aktuellerLeser() : leserIn, darf = !!(L && L.darf && L.darf.plan);
@@ -66,7 +66,7 @@ export default function Zwilling({ eingang: gegeben = null, leser: leserIn = und
     const nr = (lauf.current += 1), e = holen(), gilt = () => lebt.current && nr === lauf.current;
     setE(e); setV(null); setH(null); setZ(null); setU(null); setS(null); setHand(false); setWahl(0); setFehler("");
     const schritte = [zeigt("vorschlag") && (() => setV(vorschlagen(e, { zusagen: zus.current }))), zeigt("heute") && (() => setH(heuteLesen(e))), zeigt("umkehren") && (() => {
-      const r = zieleVon(e), x = startZiel && r.gelesen ? r.ziele.find((y) => y.id === startZiel) : null;
+      const schicht = startZiel && startZiel.startsWith("schicht:") ? startZiel.slice(8) : null, r = zieleVon(e, schicht), x = startZiel && r.gelesen ? r.ziele.find((y) => y.id === startZiel) : null;
       setZ(r); if (x) { setU({ ziel: x, laeuft: true }); schritte.push(() => setU({ ziel: x, fahrer: fahrerVon(e, x), r: umkehrenFuer(e, x, { zusagen: zus.current, ...grenze }) })); }
     })].filter(Boolean);
     const weiter = () => { if (!gilt()) return; const f = schritte.shift(); if (!f) return; try { f(); } catch (x) { console.warn("[optimum]", x); setFehler("Die Rechnung ist abgebrochen. Hier steht deshalb kein Ergebnis."); return; } warten(weiter); };
@@ -130,7 +130,7 @@ export default function Zwilling({ eingang: gegeben = null, leser: leserIn = und
 
       {zeigt("umkehren") ? <div className="pki-teil" data-teil="umkehren">
         <h3>Was müsste passieren, damit …</h3>
-        {!z ? <p role="status">{fehler ? "nicht gerechnet" : "rechnet …"}</p> : !z.gelesen ? <p data-nicht-gelesen="">{z.grund}</p> : !z.ziele.length ? <p>In dieser Woche kommt keine Schicht mehr.</p> : <>
+        {!z ? <p role="status">{fehler ? "nicht gerechnet" : "rechnet …"}</p> : !z.gelesen ? <p data-nicht-gelesen="">{z.grund}</p> : !z.ziele.length ? <p>{startZiel && startZiel.startsWith("schicht:") ? "Diese Schicht ist vorbei oder nicht in dieser Woche." : "In dieser Woche kommt keine Schicht mehr."}</p> : <>
           <Gesten>{z.ziele.slice(0, 7).map((x) => <Knopf key={x.id} data-ziel={x.id === "woche" ? "woche" : "bau"} aria-pressed={!!u && u.ziel.id === x.id} onClick={() => fragen(x)}>{x.titel}</Knopf>)}</Gesten>
           {u ? <>
             <div role="group" aria-label="Personen von außen"><p>Höchstens so viele Personen von außen</p><Gesten>{GRENZE.personenMax.map(([n, t]) => <Knopf key={t} aria-pressed={grenze.personenMax === n} onClick={() => fragen(u.ziel, { ...grenze, personenMax: n }, u.ohne || null)}>{t}</Knopf>)}</Gesten></div>
