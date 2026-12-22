@@ -21,7 +21,8 @@ _kasten-ohne-paie/garde-statique. Base : h80 reprise/c2-hotfix-h80-1221 04265897
 Les 8 se fusionnent sans conflit deux à deux et sur la prod h84 (9be3292e52). Aucune migration, aucune clé neuve.
 Voisins : arbre union h80+p1…p6 contre h80, 13 387 tests UTC et Berlin : 0 échec nouveau.
 
-## EN COURS (06:11Z) — base des nouveaux paquets : h88 dbfa2a166c.
+## EN COURS (06:20Z) — base des nouveaux paquets : h89 2140e85e0c.
+FAIT : q11 @96f4924f75 CONTROLE-OK sur h89 (cycles-scenes-1219, le rouge qui bloquait h89 ; pas de risque d'ordre d'init).
 FAIT vague 2 : q1…q5 (prod/h89), q6 @c719537d5d, q7 @db76f3c2d7, q8 @4bcf1013fa, q9 @486786db18 (points 2 et 5),
 q10 @37c0553b04 (banc vite-config-fermeture) — tous CONTROLE-OK, fusions deux à deux sans conflit (merge-tree).
 - (4) pglite-ausschluss + serveur-ausschluss : 2 057 bancs hors suite, lots de 150 sur h86 sans les deux exclusions : 1/14 faits en UTC
