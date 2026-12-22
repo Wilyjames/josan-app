@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-MISSION 2 LIVRÉE (P4b, P5, P6c, P7b PRÊTS). MISSION 3 (COORD2 07:50Z, base h90 5f2a75edf24) en cours : P8 c2/css-ressourcen-p8-1222 (worktree $S/wt-p8, non commitée) — clé css:v2_titel_normal_ma_1222 : 2e table de titelV2_1222.js (15 titres du Profil MA + DATENCENTER), Kopf de ProfilMaquette via normalTitel, insigne .st-chip « Eingereicht » sans majuscules CSS (feuille dans MaKopfTor, autre ligne que P7b) ; App.jsx intouché ; banc 53/53 UTC+Berlin — 22.12.2026 07:57Z (UTC vrai)
+MISSIONS 2 ET 3 LIVRÉES — PRÊTS : P4b @65889f6fc74, P5 @5f911b36a20, P6c @e01a8cefd0c, P7b @e6142b04ce9, P8 @a9c0c70b5c6 (mission 3, base h90). En attente d'ordres de COORD2 — 22.12.2026 08:34Z (UTC vrai)
 
 ## 1c. MISSION 3 (COORD2, 22.12 07:50Z)
 « les 3 points que tu as signalés : titres en MAJUSCULES de l'app MA (Profil : PROFILFOTO, MEINE DATEN…), badge « EINGEREICHT » dans Anträge, « DATENCENTER (3) ». Même règle que P5, sous clé AUS (ou sous ta clé P5 si elle couvre déjà les majuscules), sans toucher App.jsx si possible. Base h90 5f2a75edf24, voisins UTC et Berlin, puis PRÊT. »
@@ -49,7 +49,7 @@ p6 (emoji), p7… (app MA).
   banc 9/9 ; sonde AN 8 écrans MA 390 : 0 erreur, 0 défilement horizontal.
 
 ## 5. PROCHAINES ÉTAPES
-1. P8 : build + relevé --gross AN/AUS (ma/profil, ma/antr, datencenter ; 390/1280) → commit/push → voisins UTC+Berlin → lot_fini → PRÊT → message.
+1. Attendre COORD2. Signalés, non faits : « PRÜFUNG » (Datencenter) en majuscules ; rouge préexistant sur h90 : tafel-quellen-frische-1219 ⑤ (woche.js).
 
 ## 6. RESTE (signalé, hors CSS, non fait)
 - Titres en MAJUSCULES écrits dans le texte des modules (« ANFRAGEN — FREIGABE », « MATERIAL-POSTFACH », « GEMELDETE PROBLEME »…).
