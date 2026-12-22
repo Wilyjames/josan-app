@@ -15,7 +15,7 @@ function Gesten({ gesten, vorher, oeffnen }) {
     : <p key={g.id + g.name} className="el-wer">{`${g.name}: macht ${g.wer}. Dein Profil öffnet diesen Bildschirm nicht.`}</p>));
 }
 
-export function Fiche({ F, je, wahlRaum = null, onWahl, onZiel, zu, vorher, oeffnen, kopfRef }) {
+export function Fiche({ F, je, wahlRaum = null, onWahl, onZiel, zu, vorher, oeffnen, kopfRef, zusatz = null }) {
   const punkte = F.punkte || (F.zustand !== "ok" && F.grund ? [{ id: "grund", titel: F.grund, zustaendig: F.verantwortlich || (F.tuer && F.tuer.wer) || null, tuer: F.tuer && F.tuer.name, frist: F.frist, stunden: F.stunden, schwere: F.zustand }] : []);
   const fragen = F.fragen || FUENF.map(([k, frage]) => ({ frage, antwort: [F.fuenf && F.fuenf[k] || "nicht gelesen"] }));
   const links = F.links.map((id) => je.get(id)).filter(Boolean);
@@ -27,6 +27,7 @@ export function Fiche({ F, je, wahlRaum = null, onWahl, onZiel, zu, vorher, oeff
           {(typeof p.stunden === "number" || p.stundenNg) && <><dt>Stunden</dt><dd>{typeof p.stunden === "number" ? `${p.stunden.toLocaleString("de-DE")} Std. hängen daran` : "nicht berechenbar, die Uhrzeit fehlt"}</dd></>}</dl></section>)}
       {!F.raum && <h4>Was bringt es voran?</h4>}
       <div className="el-gesten">
+        {zusatz}
         {F.gesten.length ? <Gesten gesten={F.gesten} vorher={vorher} oeffnen={oeffnen} /> : !F.raum && <p className="el-wer">{F.zustand === "ok" || F.zustand === "ohne" || !links.length ? "Gerade ist nichts zu tun." : "Öffne den Eintrag unter „Gehört dazu“."}</p>}
         {wahlRaum && <button type="button" className="el-geste" data-neben="" onClick={wahlRaum.um}>{wahlRaum.offen ? "Raum wieder schließen" : "Raum ganz öffnen"}</button>}
         {F.innen && typeof onZiel === "function" && <button type="button" className="el-geste" data-neben="" onClick={() => { vorher(); onZiel(F.innen.ziel); }}>{F.innen.titel}<span aria-hidden="true">→</span></button>}
