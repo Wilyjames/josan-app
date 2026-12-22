@@ -24,7 +24,8 @@
     const h = buehne.getBoundingClientRect(), liste = [];
     const dazu = (el) => { if (!el || el.hidden) return; const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return; liste.push({ l: r.left - h.left - 4, r: r.right - h.left + 4, o: r.top - h.top - 4, u: r.bottom - h.top + 4 }); };
     DECKEN.forEach((s) => dazu(pl.querySelector(s)));
-    if (pl.hasAttribute("data-plan1222")) [".pl-seit-platz>*", ".pl-zeit", ".pl-fluss-leg:not(.fx1221)"].forEach((s) => pl.querySelectorAll(s).forEach(dazu));   // PLAN 1222 : tous les panneaux posés sur la ville
+    if (pl.hasAttribute("data-plan1222")) [".pl-seit-platz>*", ".vm-modi", ".pl-zeit", ".pl-fluss-leg:not(.fx1221)"].forEach((s) => pl.querySelectorAll(s).forEach(dazu));   // PLAN 1222 : tous les panneaux posés sur la ville
+    if (pl.hasAttribute("data-plan1222")) dazu(document.querySelector(".jd-knopf"));   // le bouton Josan de l'app flotte sur la ville
     if (!pl.classList.contains("pl-voll")) dazu(reiterVon());   // en plein écran, les onglets de la porte restent derrière
     K.decken(liste);
   }
@@ -51,11 +52,12 @@
   PL.designPlan = () => {
     const gesehen = new WeakSet(), k = pl.querySelector(".pl-kopf"), mo = typeof MutationObserver === "function" ? new MutationObserver(() => folgen()) : null;
     const folgen = () => {
-      if (ro) pl.querySelectorAll(".pl-seit-platz,.pl-seit-platz>*,.pl-zeit").forEach((n) => ro.observe(n));
-      [k, ...pl.querySelectorAll(".pl-seit-platz")].forEach((n) => { if (mo && n && !gesehen.has(n)) { gesehen.add(n); mo.observe(n, { childList: true }); } });
+      if (ro) pl.querySelectorAll(".pl-seit-platz,.pl-seit-platz>*,.vm-leiste,.vm-modi,.pl-zeit").forEach((n) => ro.observe(n));
+      [k, ...pl.querySelectorAll(".pl-seit-platz,.vm-leiste")].forEach((n) => { if (mo && n && !gesehen.has(n)) { gesehen.add(n); mo.observe(n, { childList: true }); } });
       messen();
     };
     folgen();
+    let ruht = null; window.addEventListener("scroll", () => { clearTimeout(ruht); ruht = setTimeout(() => { if (pl.isConnected) decken(); }, 160); }, { passive: true });   // la page défile sous ce qui flotte
   };
   PL.designMessen = messen; PL.designDecken = decken;
 })();

@@ -33,6 +33,12 @@ const WORT = {
   "state:ln": "Leistungsnachweise", "state:msgs": "Nachrichten", "state:qualis": "Qualifikationen", "state:verf": "Verfügbarkeit", "state:verwaltung": "Nachweise und Schulungen",
 };
 
+/** La porte de confirmation (lib/woche.js) est posée par l'app à son démarrage. Avant elle, « nicht bestätigt » manque et les nombres sont trop
+ *  petits : on l'ATTEND, on ne la pose jamais d'ici (une lecture tombée poserait une porte vide pour toute l'app, paie comprise). */
+export async function torAbwarten({ lesen, ms = 12000, schritt = 150 } = {}) {
+  for (let t = 0; ; t += schritt) { if (lesen() != null) return true; if (t >= ms) return false; await new Promise((r) => setTimeout(r, schritt)); }
+}
+
 /** Les portes de l'app. Un banc passe les siennes (mêmes noms). */
 export function portenBauen({ stand = null, module = {} } = {}) {
   const M = {
@@ -40,7 +46,7 @@ export function portenBauen({ stand = null, module = {} } = {}) {
     anschlaege: () => import("../../../../anschlaege/repository.js"), chat: () => import("../../../../chat/gruppen.js"), verlauf: () => import("../../../../../lib/verlauf.js"),
     verwaltung: () => import("../../../../verwaltung/repository.js"), kraftstoff: () => import("../../../../kraftstoff/repository.js"), einsatz: () => import("../../../../einsatzsteuerung/repository.js"),
     fahrgemeinschaft: () => import("../../../../fahrgemeinschaft/repository.js"), unterkunft: () => import("../../../../unterkunft/repository.js"),
-    storage: () => import("../../../../../lib/storage.js"), ...module,
+    storage: () => import("../../../../../lib/storage.js"), woche: () => import("../../../../../lib/woche.js"), ...module,
   };
   const t = teilen();
   const g = (name, f, gut = (v) => v != null) => t.lesen(name, async () => {
@@ -60,7 +66,7 @@ export function portenBauen({ stand = null, module = {} } = {}) {
   return {
     vergessen: t.vergessen,
     /** Le plan : huit semaines derrière (les habitudes), cinq devant. */
-    wochen: (heute) => g("Wochenplan", async () => { const mo = montagVon(heute); return wochenImFenster(plus(mo, -56), plus(mo, 35)); }, Array.isArray),
+    wochen: (heute) => g("Wochenplan", async () => { const mo = montagVon(heute); const [w, tor] = await Promise.all([wochenImFenster(plus(mo, -56), plus(mo, 35)), M.woche().then((x) => torAbwarten({ lesen: x.bestaetigungsTorLesen }))]); return tor ? w : null; }, Array.isArray),
     stammdaten: () => kv("app:stammdaten", {}),
     conf: () => kv("state:conf", {}), conf2: () => kv("state:conf2", {}), wa: () => kv("state:wa", {}), erinner: () => kv("state:erinner", {}),
     durchfuehrung: () => kv("state:durchfuehrung", {}), ist: () => kv("state:ist", {}), anwesen: () => kv("state:anwesen", {}),

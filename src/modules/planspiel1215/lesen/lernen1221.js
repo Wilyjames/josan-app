@@ -159,7 +159,7 @@ export function warumBahnhof(g, lern, { heute = "", kw = null } = {}) {
   if (lern && lern.zusammenhang) saetze.push(lern.zusammenhang.text);
   for (const p of liste(lern && lern.zuPruefen)) saetze.push(p.text);
   const fehlend = [];
-  if (g.wert == null) fehlend.push(`${g.name}: Quelle ${NICHT_GELESEN}`);
+  if (g.wert == null) fehlend.push(g.nichtErfasst ? `${g.name}: noch nicht erfasst` : `${g.name}: Quelle ${NICHT_GELESEN}`);
   if (lern && lern.zusammenhang && !lern.zusammenhang.messbar && lern.paarMit) fehlend.push(`Zu wenige gemeinsame Wochen für einen Zusammenhang`);
   const rechnung = g.wert == null ? "Kein Wert: nichts wird geschätzt." : g.nr > 1 && zahl(g.nenner) ? `${std(g.zaehler)} ÷ ${std(g.nenner)} (der Bahnhof davor, dieselben Schichten)` : `${std(g.wert)}: die Basis der Kette`;
   return rahmen({ frage: `Warum steht Bahnhof ${g.nr} · ${g.name} so?`, datum: datumDe(heute) || null, umfang: `Betrieb${kw ? ` · ${kw}` : ""}`, quelle: g.quelle, rechnung, fehlend, saetze,

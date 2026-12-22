@@ -55,11 +55,15 @@ export function modelleSammeln(k, teile = TEILE) {
 }
 
 /** L'état commun : la fusion des `stand(app)` ; null tant que personne n'a rien rendu. */
+const ZULETZT = new WeakMap(), gleich = (a, b) => !!a && !!b && Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => a[k] === b[k]);
 export function standSammeln(app, teile = TEILE) {
   let stand = null;
   for (const t of teile) {
     if (typeof t.stand !== "function") continue;
     try { const s = t.stand(app); if (s && typeof s === "object") stand = { ...(stand || {}), ...s }; } catch (e) { console.error(e); }
   }
-  return stand;
+  // rien n'a changé : le MÊME objet. La ville le demande des centaines de fois par peinture, et les morceaux gardent leur calcul par état (profile/quellen1222.js)
+  if (!stand || !app || typeof app !== "object" || teile !== TEILE) return stand;
+  const vorher = ZULETZT.get(app); if (gleich(vorher, stand)) return vorher;
+  ZULETZT.set(app, stand); return stand;
 }

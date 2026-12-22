@@ -16,6 +16,7 @@
 //  AUS (absente, « aus », autre valeur, carte illisible) : l'écran d'aujourd'hui, à l'octet — banc
 //  src/__tests__/chiffres-lage-1215/hotfix-chiffres-lage-1215.test.jsx. Pur : aucun React, aucun DOM ; ne lève jamais.
 // ============================================================
+import { einFensterAn, BIS_JETZT } from "./einFenster1222.js";   // PLAN 1222 (AUS : « bis gestern »)
 import { schalterAn } from "./schalterKarte.js";
 
 export const HF_CHIFFRES_LAGE_SCHALTER = "hotfix:chiffres_lage_1215";
@@ -83,7 +84,7 @@ export function bedingungenFenster({ heute = "", vorlauf = 28, vorwoche = false,
 export function ausnahmenFenster({ fenster = null, kw = "" } = {}) {
   try {
     if (!kw) return "";
-    if (fenster && fenster.montag && fenster.bis && fenster.bis < plusTage(fenster.montag, 6) && !fenster.vorschau) return `${kw}, bis gestern`;
+    if (fenster && fenster.montag && fenster.bis && fenster.bis < plusTage(fenster.montag, 6) && !fenster.vorschau) return `${kw}, ${einFensterAn() ? BIS_JETZT : "bis gestern"}`;
     return kw;
   } catch { return ""; }
 }

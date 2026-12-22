@@ -44,6 +44,8 @@ const KOMPLEMENTE = Object.freeze({
     ["   import { knopfGrundRest } from \"../../../../lib/fixKnopfGrundRest1220.js\";   // fix:knopf_grund_rest_1220 (AUS : \u00e0 l'octet)", ""],
     [" title={knopfGrundRest(!r.ab, \"Schon der fr\u00fcheste Termin\")}", ""],
     [" title={knopfGrundRest(r.anzahl <= 1, \"Mindestens eine\")}", ""],
+    // fix:krise_reserve_echt_1222 (22.12, clé AUS : z.grundlage absent, le même texte) : la phrase, nommée
+    ["{tt(z.grundlage || GRUNDLAGE)}", "{tt(GRUNDLAGE)}"],
   ]),
   "src/modules/v2/ziel/strategie.js": Object.freeze([
     ["export function einheiten(o, bis) {", "function einheiten(o, bis) {"],

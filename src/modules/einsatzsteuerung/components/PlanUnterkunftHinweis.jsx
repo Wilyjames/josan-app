@@ -11,6 +11,7 @@ import { unterkunftRepository, unterkunftRegelnRepository, UNTERKUNFT_QK } from 
 import { REGELN_STANDARD } from "../../unterkunft/logic.js";
 import { baustellenPersonal } from "../../../lib/einsatzbereich.js";
 import { planUnterkunftAn, ohneUnterkunft, ohneUnterkunftTitel } from "../planUnterkunft1214.js";
+import { parcoursAn } from "../../../lib/parcours1222.js"; import { unterkunftStand } from "../unterkunftStand1222.js"; import UnterkunftStand from "./UnterkunftStand1222.jsx";   // V2 §4.2 [T09] concept:v2_parcours_1222 (AUS : la puce d'hier)
 
 export default function PlanUnterkunftHinweis(props) {
   if (!planUnterkunftAn()) return null;
@@ -26,9 +27,14 @@ function PlanUnterkunftInnen({ data = null, week = null }) {
   const liste = useMemo(() => (unterkuenfte === null ? null : ohneUnterkunft({ week, unterkuenfte,
     mitarbeiter: baustellenPersonal((stamm && stamm.mitarbeiter) || []), baustellenAdr: (stamm && stamm.baustellenAdr) || {}, regeln })),
   [week, unterkuenfte, stamm, regeln]);
+  const mitNaechten = parcoursAn();
+  const stand = useMemo(() => (!mitNaechten || unterkuenfte === null ? null : unterkunftStand({ week, unterkuenfte,
+    mitarbeiter: baustellenPersonal((stamm && stamm.mitarbeiter) || []), baustellenAdr: (stamm && stamm.baustellenAdr) || {}, regeln })),
+  [mitNaechten, week, unterkuenfte, stamm, regeln]);
   if (qU.isError) return (
     <span className="wchip slate" data-testid="plan-senden-unterkunft" data-stand="fehler"
       title={tt("Die Unterkünfte konnten nicht gelesen werden — Senden ist trotzdem möglich.")}>? {tt("Unterkunft nicht geprüft")}</span>);
+  if (mitNaechten) return <UnterkunftStand stand={stand} />;
   if (!liste || !liste.length) return null;
   //  DOK (14.12, revue des captures) : casse normale, une ligne courte ; le reste en sous-texte. La puce garde la classe de la
   //  ligne (wchip amber) — seule la casse est rendue, en ligne, sans feuille ni ligne de plus dans les fichiers partagés.

@@ -19,17 +19,19 @@ export const FEHLT = Object.freeze({ 1: "nicht beauftragt", 2: "nicht besetzt", 
 /** Le nom court d'une condition : il tient partout, même au téléphone. */
 export const BED_KURZ = Object.freeze({ person_regel: "Person", einweisung: "Einweisung", fahrzeug: "Fahrzeug", fahrt: "Fahrt", unterkunft: "Unterkunft", material: "Material", kraftstoff: "Kraftstoff", system: "System" });
 
-function bahnhof(g) {
+function bahnhof(g, tage = null) {
   const m = g.messung || {}, ist = zahl(m.ist), soll = zahl(m.soll), verlust = zahl(g.verlustStunden), offen = zahl(g.offenStunden), Z = [];
   const eigen = m.einheit && m.einheit !== "h", zeit = uhr(m.istZeit), wer = PROFIL_NAME[g.profil];
-  if (ist == null) Z.push([`Ist ${NICHT}`, "z-leer"]);
+  const wartet = ist == null ? zahl(g.nichtErfasstStunden) : null;   // lu, mais aucune heure encore jugée : pas « nicht gelesen »
+  if (wartet) Z.push(["noch nicht erfasst", "z-leer"], [`${std(wartet)} warten`, "z-leise"]);
+  else if (ist == null) Z.push([`Ist ${NICHT}`, "z-leer"]);
   else if (eigen) Z.push([soll != null ? `${F.format(ist)} von ${wert(soll, m.einheit)}` : wert(ist, m.einheit), "z-wert"]);
   else Z.push([soll != null && !g.nochNichtFaellig ? `${m.geschaetzt ? "geschätzt " : ""}${F.format(ist)} von ${std(soll)}` : `${m.geschaetzt ? "geschätzt " : ""}${std(ist)}`, "z-wert"]);
   if (g.nochNichtFaellig) Z.push(["noch nicht fällig", "z-leise"]);
   if (verlust) Z.push([`${minus(verlust)} ${g.engpass ? "· hier hakt es" : FEHLT[g.nr]}`, g.engpass ? "z-rot" : "z-gelb"]);
   if (offen) Z.push([`${std(offen)} noch offen`, "z-leise"]);
   if (g.nr === 6) Z.push(["Lohn · nur sichtbar", "z-leer"]);
-  else if (wer) Z.push([`${wer}${ist != null && zeit ? ` · ${zeit} Uhr` : ""}`, "z-leise z-fuss"]);   // qui en répond, et l'heure de la mesure
+  else if (wer) Z.push([[wer, ist != null && [tage, zeit].filter(Boolean).join(" ")].filter(Boolean).join(" · "), "z-leise z-fuss"]);   // qui en répond ; les jours comptés et l'heure de la mesure
   return { name: g.label, zeilen: Z, kurz: verlust ? minus(verlust) : ist != null ? wert(ist, m.einheit) : "", art: g.engpass ? "eng" : verlust ? "rot" : ist != null ? "wert" : "" };
 }
 
@@ -48,7 +50,7 @@ function ficheVon(x, zeilen) {
   const m = x.messung || {}, ist = zahl(m.ist), soll = zahl(m.soll), ab = zahl(m.abstandStunden) ?? zahl(m.abstand), zeit = uhr(m.istZeit);
   return { ersetzt: ERSETZT, zeilen, kreis: {
     ziel: x.nochNichtFaellig ? "noch nicht fällig" : soll == null ? "noch keins eingestellt" : `${wert(soll, m.einheit)}${m.sollHerkunft && m.sollHerkunft.text ? ` · ${m.sollHerkunft.text}` : ""}`,
-    gemessen: ist == null ? `${NICHT}${m.nichtGelesen ? ` (${m.nichtGelesen})` : ""}` : `${m.geschaetzt ? "geschätzt " : ""}${wert(ist, m.einheit)}${m.istQuelle ? ` · ${m.istQuelle}` : ""}${zeit ? ` · ${zeit} Uhr` : ""}`,
+    gemessen: ist == null && zahl(x.nichtErfasstStunden) ? `noch nicht erfasst · ${std(x.nichtErfasstStunden)} warten` : ist == null ? `${NICHT}${m.nichtGelesen ? ` (${m.nichtGelesen})` : ""}` : `${m.geschaetzt ? "geschätzt " : ""}${wert(ist, m.einheit)}${m.istQuelle ? ` · ${m.istQuelle}` : ""}${zeit ? ` · ${zeit} Uhr` : ""}`,
     abstand: ab == null ? null : ab > 0 ? `${wert(ab, m.einheit)} ${soll === 0 ? "zu viel" : "fehlen"}` : "keiner" } };
 }
 
@@ -59,14 +61,24 @@ export function ergebnisVon(glieder) {
 }
 
 /** La ville vue par l'état commun ; `stand` null (pas encore lu) → null : la ville garde ses étiquettes d'hier. */
+const WIRD = "wird gelesen";
+const inWorten = (x) => (typeof x === "string" ? x.replaceAll(NICHT, WIRD) : Array.isArray(x) ? x.map(inWorten) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, inWorten(v)])) : x);
+/** Une entrée est encore en route : ses « nicht gelesen » deviennent « wird gelesen » (plan ou confirmations : la chaîne et les ponts ; la file : les ponts). */
 export function stadtModell(stand) {
+  const M = stadtBauen(stand), l = (stand && stand.wirdGelesen) || []; if (!M || !l.length) return M;
+  const alle = l.some((x) => x !== "Offene Fälle"), nimm = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, /^bed\./.test(k) || (alle && /^g\d$|^zw\.tuerme$|^org\.sinne$/.test(k)) ? inWorten(v) : v]));
+  return { ...M, chips: nimm(M.chips), fiche: nimm(M.fiche) };
+}
+function stadtBauen(stand) {
   if (!stand) return null;
   const M = szeneModell(stand), S = stand.summe || {}, Z = stand.zwilling || {}, E = ergebnisVon(M.glieder), chips = {}, bed = {}, fiche = {};
   for (const g of M.glieder) {
     const verlust = zahl(g.verlustStunden), offen = zahl(g.offenStunden), ursachen = g.engpass && stand.engpass ? stand.engpass.ursachen : null;
-    chips[g.id] = bahnhof(g);
+    chips[g.id] = bahnhof(g, stand.fenster ? stand.fenster.text : null);
     fiche[g.id] = ficheVon(g, [["Zuständig", PROFIL_NAME[g.profil] || NICHT], ["Gezählt", (stand.fenster && stand.fenster.text) || NICHT], ["Frist vorbei", verlust == null ? NICHT : verlust ? `${std(verlust)} ${FEHLT[g.nr]}` : "nichts offen"], ...(offen ? [["Noch in der Frist", std(offen)]] : []), ...(g.engpass ? [["Hier hakt es", (stand.engpass && stand.engpass.satz) || "die größte Lücke der Woche"]] : []),
       ...(ursachen || []).map((u) => ["Grund", `${u.text}${zahl(u.stunden) ? ` · ${std(u.stunden)}` : ""}`])]);
+    // les « Fünf Fragen » (lesen/karteFragen1222.js) répondent avec ces mêmes mots : un seul état par gare
+    fiche[g.id].lage = { wer: PROFIL_NAME[g.profil] || null, ziel: fiche[g.id].kreis.ziel, gemessen: fiche[g.id].kreis.gemessen, gelesen: zahl(g.messung && g.messung.ist) != null, quelle: (g.messung && g.messung.istQuelle) || null, verlust: verlust || 0, wort: FEHLT[g.nr], offen: offen || 0, wartet: (zahl(g.messung && g.messung.ist) == null && zahl(g.nichtErfasstStunden)) || 0 };
   }
   for (const b of M.bedingungen) { chips[b.id] = bruecke(b); chips[b.id] = { ...chips[b.id], marke: { b: "schranke" }, ...(b.gelesen ? { farbe: chips[b.id].art ? GELB : MINT } : {}) }; bed[b.id] = b.gelesen ? { offen: zahl(b.faelle) || (b.messung.ist > 0 ? 1 : 0) } : null; }
   for (const b of M.bedingungen) fiche[b.id] = ficheVon(b, [["Offene Fälle", b.faelle == null ? NICHT : String(b.faelle)], ...(b.schichten.length ? [["Blockierte Schichten", String(b.schichten.length)]] : [])]);

@@ -8,14 +8,20 @@ import { grundVon, kopfVon } from "./schirme.js";
 
 const kurz = (s, n) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
 export const LANG = 34;
-/** Soll, Ist, ce qui bloque : trois lignes au plus. */
+/** « Soll 74,3 · Ist 45 Std. » : l'unité une fois quand c'est la même ; « 1 von 3 Zielen » dit déjà les deux. */
+function werte(soll, ist) {
+  const s = /^([\d.,]+) (.+)$/.exec(soll), i = /^([\d.,]+) (.+)$/.exec(ist), eins = (u) => u.replace(/^Fall\b/, "Fälle");
+  if (/ von \d+ Zielen/.test(ist)) return `Ist ${ist}`;
+  return s && i && eins(s[2]) === eins(i[2]) ? `Soll ${s[1]} · Ist ${ist}` : `Soll ${soll} · Ist ${ist}`;
+}
+/** Soll et Ist, puis ce qui bloque : deux lignes, l'étiquette laisse voir la ville. */
 export function meinChip(mein) {
   if (!mein || !mein.regelkreis) return null;
   const r = mein.regelkreis, [soll, abw, , ist] = r.schritte, k = mein.kreis, m = mein.massnahmen && mein.massnahmen[0];
   const weicht = k.zustand === "orange" || k.zustand === "rot", blind = k.zustand === "nicht_gelesen";
   const grund = blind ? `Es fehlt: ${k.ist.nichtGelesen || "die Messung"}` : weicht ? (k.befunde.length ? kopfVon(k.befunde[0]) + (k.befunde.length > 1 ? ` und ${k.befunde.length - 1} weitere` : "") : m && m.eigen ? `${m.fall}: ${m.anzahlText}` : abw.wert) : k.zustandText;
   const klasse = blind ? "z-leer" : k.zustand === "rot" ? "z-rot" : weicht ? "z-gelb" : k.zustand === "gruen" ? "z-ok" : "z-leise";
-  return { name: "Mein Platz", zeilen: [[kurz(`Soll ${soll.wert}`, LANG), "z-wert"], [kurz(`Ist ${ist.wert}`, LANG), "z-wert"], [kurz(grund, LANG), klasse]], kurz: `Mein Platz · ${weicht ? "offen" : blind ? "nicht gelesen" : k.zustand === "gruen" ? "im Ziel" : "nicht ganz gemessen"}`, art: weicht ? "rot" : "wert", marke: { b: "person" }, mein: true };
+  return { name: "Mein Platz", zeilen: [[kurz(werte(soll.wert, ist.wert), LANG), "z-wert"], [kurz(grund, LANG), klasse]], kurz: `Mein Platz · ${weicht ? "offen" : blind ? "nicht gelesen" : k.zustand === "gruen" ? "im Ziel" : "nicht ganz gemessen"}`, art: weicht ? "rot" : "wert", marke: { b: "person" }, mein: true };
 }
 /** La ville de base + l'étiquette de la personne + les ponts prouvés par les écrans. */
 export function stadtMit(basis, { mein = null, schirm = null } = {}) {

@@ -3,6 +3,8 @@ import fs from "node:fs";
 import { probeStand } from "../../stunde/_probe.js";
 import { stadtModell, ergebnisVon } from "../stadt.js";
 import { lichtVon, stadtOrt } from "../licht.js";
+import { bedWahl } from "../bedWahl.js";
+import { PROFILE } from "../../stunde/_vertrag.js";
 
 const mitZwilling = () => ({ ...probeStand(), zwilling: { selbst: 4, vorschlaege: 7 } });
 const texte = (c) => [c.name, ...c.zeilen.map((z) => z[0])].join(" | ");
@@ -10,10 +12,10 @@ const texte = (c) => [c.name, ...c.zeilen.map((z) => z[0])].join(" | ");
 describe("la ville dit l'état commun", () => {
   it("gares : Ist, Soll et perte ; une seule Engpass ; les pertes font la Abweichung", () => {
     const s = mitZwilling(), M = stadtModell(s);
-    expect(texte(M.chips.g3)).toMatch(/^Bestätigt \| 61,8 von 90,9 Std\. \| −24 Std\. · hier hakt es$/);
+    expect(texte(M.chips.g3)).toMatch(/^Bestätigt \| 61,8 von 90,9 Std\. \| −24 Std\. · hier hakt es \| Einsatzleitung · bis heute 06:40$/);
     expect(Object.values(M.chips).filter((c) => c.art === "eng")).toHaveLength(1); expect(M.kette.engpass).toBe(3);
     expect(M.kette.glieder.reduce((a, g) => a + g.verlust, 0)).toBeCloseTo(s.summe.verlust, 5);
-    expect(texte(M.chips.g7)).toBe("Bilanz | Ist nicht gelesen"); expect(M.kette.glieder[6]).toMatchObject({ gemessen: false, ist: null });
+    expect(texte(M.chips.g7)).toBe("Bilanz | Ist nicht gelesen | Projektmanager"); expect(M.kette.glieder[6]).toMatchObject({ gemessen: false, ist: null });
     expect(texte(M.chips.g6)).toContain("Lohn · nur sichtbar");
   });
   it("8 conditions : heures bloquées, Fälle, frei, nicht gelesen", () => {
@@ -46,6 +48,20 @@ describe("T1 : un choix allume ce qui est lié", () => {
   });
 });
 
+describe("une Schicht choisie : les huit conditions (bedWahl.js)", () => {
+  it("dit nötig (gesichert, wartet, blockiert), nicht nötig, Bedarf unbekannt ; jamais « nicht nötig » sans l'avoir lu", () => {
+    const w = bedWahl({ fahrzeug: { zustand: "ok" }, fahrt: { zustand: "offen" }, unterkunft: { zustand: "ohne" }, material: { zustand: "rot" }, kraftstoff: { zustand: "unbekannt" } });
+    expect(Object.keys(w)).toHaveLength(8); expect(Object.fromEntries(Object.entries(w).map(([k, x]) => [k.slice(4), x.wort]))).toEqual({ person_regel: "Bedarf unbekannt", einweisung: "Bedarf unbekannt", fahrzeug: "nötig · gesichert", fahrt: "nötig · wartet", unterkunft: "nicht nötig", material: "nötig · blockiert", kraftstoff: "Bedarf unbekannt", system: "Bedarf unbekannt" });
+    expect(bedWahl(null)).toBe(null);
+  });
+});
+describe("la silhouette dit le métier (p3c-bauten.js, pur)", () => {
+  it("chaque profil a sa forme, toutes différentes, sans NaN ; un inconnu garde le bloc d'hier", () => {
+    const PL = {}; new Function("window", fs.readFileSync("docs/planspiel-1215/plan/p3c-bauten.js", "utf8"))({ PL });
+    const bau = (p) => PL.planBau(p, { x: 100, y: 200, h: 60, f: "#abcdef", a: 26, b: 13, quader: (x, y, p1, q, h) => `<path d="M${x} ${y}h${p1}v${q}v${h}"/>` }), alle = PROFILE.map(bau);
+    expect(alle.every(Boolean)).toBe(true); expect(new Set(alle).size).toBe(15); expect(alle.join("")).not.toMatch(/NaN|undefined/); expect(bau("unbekannt")).toBe(null); expect(bau("constructor")).toBe(null);
+  });
+});
 describe("la place des étiquettes (p3a-platz.js, pur)", () => {
   const PL = {}; new Function("window", fs.readFileSync("docs/planspiel-1215/plan/p3a-platz.js", "utf8"))({ PL });
   const rnd = (() => { let s = 7; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; })();

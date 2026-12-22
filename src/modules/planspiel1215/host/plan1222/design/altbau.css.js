@@ -75,6 +75,7 @@ ${R} .pl-zeitleiste .zqz-woche small{font-size:var(--psd-t-klein)}
 ${R} .pl-zeitband{border-radius:var(--psd-r-knopf);box-shadow:none}
 ${R} :is(.pl-zeitband-q){font-size:var(--psd-t-klein)}
 ${R} .pl-seit-platz{grid-column:1/-1;grid-row:3;margin:0;min-width:0;width:auto;height:auto;min-height:var(--psd-ziel);max-width:none}
+${R} .pl-kopf>.vm-leiste{grid-column:1/-1;grid-row:4;justify-self:start;max-width:100%}   /* Lage · Unternehmen · Karte : à côté du journal, jamais dessous */
 ${R} .ps-seit{position:absolute;inset:0 0 auto 0;margin:0;padding:0 var(--psd-a3);background:var(--psd-flaeche);border:1px solid var(--psd-linie);border-radius:var(--psd-r-knopf);color:var(--psd-text);font-size:var(--psd-t-neben);max-height:min(26rem,60dvh);overflow:auto}
 ${R} .ps-seit .ps-seit-kopf b{font-weight:600}
 ${R} .ps-seit .ps-seit-zahl{color:var(--psd-leise);white-space:normal;text-align:right}
@@ -99,7 +100,7 @@ ${R} .pl-zeitleiste .zqz-woche{flex-wrap:nowrap;white-space:nowrap}
 ${R} .pl-titel{padding:0 .375rem}
 ${R} .pl-werk .pl-wk.quartiere{padding:0 var(--psd-a2)}
 ${R} .pl-zeitleiste .zqz-woche b{font-size:var(--psd-t-klein)}
-${R} .pl-zeitleiste .zqz-woche small{font-size:.75rem}
+${R} .pl-zeitleiste .zqz-woche small{font-size:var(--fs-sm,.8125rem)}
 ${R} .ps-seit .ps-seit-kopf{font-size:var(--psd-t-klein)}
 }
 
@@ -107,6 +108,7 @@ ${R} .ps-seit .ps-seit-kopf{font-size:var(--psd-t-klein)}
 ${R} .pl-kopf{top:.5rem;grid-template-columns:minmax(0,1fr) auto}
 ${R} .pl-zeit{grid-column:2;grid-row:1;width:auto}
 ${R} .pl-zeitleiste .zqz{width:auto}
+${R} .pl-kopf>.vm-leiste{grid-row:3}
 ${R} .pl-werk{grid-row:2;justify-self:start}
 ${R} .pl-werk .pl-wk-g{display:flex}
 ${R} .pl-werk .finden{padding:0 var(--psd-a3);min-width:9rem;justify-content:flex-start}
@@ -130,6 +132,9 @@ ${R} .pl-kopf{grid-template-columns:minmax(11rem,1fr) auto auto;gap:var(--psd-a3
 ${R} .pl-werk{grid-column:2;grid-row:1}
 ${R} .pl-zeit{grid-column:3}
 ${R} .pl-seit-platz{position:absolute;grid-column:1/-1;grid-row:1/-1;justify-self:start;left:0;top:calc(100% + .5rem)}
+${R} .pl-kopf:has(>.vm-leiste) .pl-seit-platz{grid-row:2;top:0}
+${R} .pl-kopf>.vm-leiste{grid-row:2;justify-self:end;max-width:calc(100% - 14rem)}   /* deuxième ligne, à droite du journal : la tour du Zwilling reste entière dessous */
+${R} .pl-kopf:has(.pl-seit-platz [aria-expanded="true"])>.vm-leiste{max-width:calc(100% - 24.5rem)}
 ${R} .pl-fragen.pl-fragen button{padding:0 var(--psd-a4);font-size:var(--psd-t-text)}
 ${R} .pl-fragen.pl-fragen button svg{display:block}
 ${R} .pl-seite:not([hidden])~.pl-fragen.pl-fragen button{padding:0 var(--psd-a3);font-size:var(--psd-t-neben)}

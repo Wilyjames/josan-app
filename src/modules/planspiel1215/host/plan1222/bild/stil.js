@@ -25,7 +25,7 @@ ${PL} .pl-seit-platz *{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .ps1215 .p22-unten{padding:.75rem;color:#DCE7EE}
 .ps1215 .p22-unten:empty,.ps1215 .p22-fiche:empty{display:none}
 .ps1215 .p22-teil+.p22-teil{margin-top:.75rem}
-.ps1215 .p22-pfad{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:.75rem 0;font-size:.9375rem}
+.ps1215 .p22-pfad{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:.75rem 0;font-size:var(--fs-md,.9375rem)}
 .ps1215 .p22-pfad button{min-height:2.75rem;padding:.375rem 1rem;border-radius:.75rem;border:1px solid #2E4A60;background:#101F2B;color:#F2F7FA;font:inherit;font-weight:700}
 .ps1215 .p22-pfad button:focus-visible{outline:.125rem solid #9FEAFF;outline-offset:.125rem}
 ${PL} .p22-fiche{margin:0 0 1rem;padding:0 0 1rem;border-bottom:1px solid #22394B}

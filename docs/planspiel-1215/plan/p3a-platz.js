@@ -25,7 +25,7 @@
       const vorn = new Map(), da = liste.map((e) => (knapp === 1 && e.fest === 2 ? { ...e, ab: Math.max(e.ab || 0, Math.min(1, e.formen.length - 1)) } : e)), fest = (e) => (e.fest || 0) >= stufe;
       const lauf = () => einmal([...da.filter(fest), ...vorn.values(), ...da.filter((e) => !fest(e) && !vorn.has(e.id))], o, lager); let W = lauf();
       const ohne = (e) => e.pflicht && !W.get(e.id), nurZeichen = (e) => e.pflicht && e.mind != null && !!W.get(e.id) && W.get(e.id).form > e.mind, fehlt = () => da.filter((e) => ohne(e) || (stufe < 3 && nurZeichen(e)));
-      for (let n = 0; n < 12; n += 1) { const F = fehlt().filter((e) => !vorn.has(e.id) && !fest(e)); if (!F.length) break; F.forEach((e) => vorn.set(e.id, { ...e, muss: true, ab: Math.max(0, e.formen.length - (e.mind != null && stufe < 3 ? 2 : knapp)) })); W = lauf(); }
+      for (let n = 0; n < 12; n += 1) { const F = fehlt().filter((e) => !vorn.has(e.id) && !fest(e)); if (!F.length) break; F.forEach((e) => vorn.set(e.id, { ...e, muss: true, ab: Math.max(0, e.mind != null && stufe < 3 ? e.mind : e.formen.length - knapp) })); W = lauf(); }
       const m = da.filter(ohne).length * 100 + da.filter(nurZeichen).length; if (m < rest) { rest = m; aus = W; } if (!m) break;
     }
     return aus;

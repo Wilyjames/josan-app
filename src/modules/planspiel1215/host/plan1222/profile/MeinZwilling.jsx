@@ -30,7 +30,7 @@ function Stoerungen({ l, eigen }) {
     {ungel ? <p className="psd-satz">{ungel}</p> : null}
     {ungel ? <p className="psd-quelle">{eigen ? "Die Liste der Fälle ist nicht gelesen." : "Ob es gerade trifft, sieht nur das Profil selbst."}</p> : null}
     {ruhig ? <p className="psd-quelle">Gerade kein Fall: {ruhig}</p> : null}
-    {still ? <p className="psd-quelle">Keine Meldung, aber nicht geprüft: {still}</p> : null}
+    {still ? <p className="psd-quelle">Noch nicht geprüft: {still}</p> : null}
     {ohne ? <p className="psd-quelle">Zählt die App noch nicht: {ohne}</p> : null}</Teil>;
 }
 function Braucht({ l, k }) {

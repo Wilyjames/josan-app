@@ -66,7 +66,7 @@ export default function NeueBaustelleKarte({ stand, L, an, anfang = null }) {   
               <thead><tr><th scope="col">{tt("Tag")}</th>{z.tage.map((t) => <th key={t.iso} scope="col">{t.tag}</th>)}</tr></thead>
               <tbody>
                 <tr data-zeile="ganzes-team"><th scope="row">{tt("Ganzes Team frei")}</th>{z.tage.map((t) => (
-                  <td key={t.iso} data-gemeinsam={t.gemeinsam ? "ja" : "nein"}>{z.quellen.Abwesenheiten === "gelesen" ? tt(t.gemeinsam ? "ja" : "nein") : tt("nicht gelesen")}</td>
+                  <td key={t.iso} data-gemeinsam={t.gemeinsam ? "ja" : "nein"}>{t.frei != null ? tt(t.gemeinsam ? "ja" : "nein") : tt("nicht gelesen")}</td>
                 ))}</tr>
                 <tr data-zeile="frei"><th scope="row">{tt("Personen frei")}</th>{z.tage.map((t) => (
                   <td key={t.iso}><Zahl v={t.frei} />{t.frei == null ? "" : ` / ${z.personen}`}</td>

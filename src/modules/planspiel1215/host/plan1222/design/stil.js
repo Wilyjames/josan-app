@@ -9,7 +9,9 @@ import { ALTBAU_CSS } from "./altbau.css.js";
 
 export const PLAN_1222_SCHALTER = "planspiel:plan_konzept_1222";
 export const STIL_ID = "ps1215-plan1222-design";
-export const PLAN_DESIGN_CSS = JETONS_CSS + BAUTEILE_CSS + ALTBAU_CSS;
+// La ville pose « .ps1215 button{…} » (un cran au-dessus d'une classe) : nos boutons y perdaient bord et marge. La classe doublée passe devant, sans !important.
+const VOR_DER_STADT = (css) => css.replace(/\.psd-(knopf|zeile)(?![\w-])/g, ".psd-$1.psd-$1");
+export const PLAN_DESIGN_CSS = JETONS_CSS + VOR_DER_STADT(BAUTEILE_CSS) + ALTBAU_CSS;
 
 export function plan1222An(an = schalterAn) {
   try { return an(PLAN_1222_SCHALTER) === true; } catch { return false; }
@@ -23,6 +25,6 @@ export function designSetzen({ an = plan1222An, dok = typeof document !== "undef
   if (!aktiv) { if (da) da.remove(); return false; }
   const s = da || dok.createElement("style");
   if (!da) { s.id = STIL_ID; s.textContent = PLAN_DESIGN_CSS; }
-  dok.head.appendChild(s);   // toujours après la feuille de la ville et de la finition
+  if (dok.head.lastElementChild !== s) dok.head.appendChild(s);   // toujours après la feuille de la ville et de la finition ; déjà la dernière : on n'y touche pas (la reposer fait recalculer toute la page)
   return true;
 }

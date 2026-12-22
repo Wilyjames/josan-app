@@ -94,6 +94,7 @@ describe("concept 8.3 · effet d'une acquisition : heures rendues possibles et c
 // fichiers de ansicht/inverse lisent rahmen.js, sous leur propre clé concept:v2_inverse_reel_1219 (AUS) : la liste EXACTE des
 // importeurs et des noms importés est épinglée ; tout autre importeur, ou tout autre nom, est rouge (rien n'est assoupli).
 const IMPORTEURE_ERLAUBT = Object.freeze({
+  "modules/planspiel1215/host/wirtschaftGeld1222.js": ["BETRAEGE_STANDARD", "betraegeFuer"],   // 22.12 M.7 : planspiel:wirtschaft_1222 et planspiel:innen_modell_1222 AUS
   "modules/v2/ansicht/inverse/reelSchalter.js": ["BETRAEGE_STANDARD"],
   "modules/v2/ansicht/inverse/reelWelt.js": ["BETRAEGE_STANDARD", "betraegeFuer"],
   "modules/v2/ansicht/tafelZusatz/rahmenTafel.js": ["RESERVE_SOLL_STANDARD", "aenderungsLast", "erwerbWirkung", "reserveSollPruefen"],   // 80cd546ff22 (train 6, K-CONCEPT-TAFEL T3) : concept:v2_reserve_soll_1220 AUS
@@ -117,7 +118,7 @@ describe("clé AUS : rahmen.js n'est importé que par ses bancs et les deux lect
     const INVERSE = ["src/modules/v2/ansicht/inverse/reelSchalter.js", "src/modules/v2/ansicht/inverse/reelWelt.js"];
     const rel = (f) => f.slice(SRC.length - "src".length);
     const TAFEL = ["src/modules/v2/ansicht/tafelZusatz/rahmenTafel.js"];   // 80cd546ff22 (train 6) : concept:v2_reserve_soll_1220 AUS — LISTE EXACTE
-    expect(importeure.map(rel).sort()).toEqual([...INVERSE, ...TAFEL].sort());
+    expect(importeure.map(rel).sort()).toEqual([...INVERSE, ...TAFEL, "src/modules/planspiel1215/host/wirtschaftGeld1222.js"].sort());
     const vonInverse = alle(SRC).filter((f) => !f.includes("__tests__") && /inverse\/reel(Schalter|Welt)(\.js)?["']|\.\/reel(Schalter|Welt)(\.js)?["']/.test(readFileSync(f, "utf8"))).map(rel).sort();
     expect(vonInverse).toEqual(["src/modules/planspiel1215/host/KonzeptInverse1221.jsx", "src/modules/planspiel1215/host/KonzeptKrise1221.jsx", "src/modules/planspiel1215/host/konzeptInverseModell1221.js", "src/modules/planspiel1215/host/konzeptKriseModell1221.js", "src/modules/v2/ansicht/inverse/InverseEcht.jsx", "src/modules/v2/ansicht/inverse/reelWelt.js"]);   // + C2-PS-KONZEPT-KRISE P1 et P3 (21.12) : la crise et le jumeau inversé du Planspiel lisent zielEcht / strategieReal / betragRolle (clés planspiel:konzept_krise_1221, planspiel:konzept_inverse_1221 AUS)
     expect(readFileSync(join(SRC, "modules/v2/ansicht/inverse/InverseEcht.jsx"), "utf8")).toMatch(/v2InverseReelAn\(\)/);

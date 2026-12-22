@@ -3,9 +3,9 @@
 import { BEDINGUNGEN } from "../stunde/_vertrag.js";
 
 export const BED_WORT = Object.freeze({
-  rot: { wort: "nötig · blockiert", klasse: "z-rot", farbe: "#FF6B5E" }, offen: { wort: "nötig · wartet", klasse: "z-gelb", farbe: "#FFB547" },
-  ok: { wort: "nötig · gesichert", klasse: "z-ok", farbe: "#3FE0B0" }, ohne: { wort: "nicht nötig", klasse: "z-leise", farbe: "#8FA6BC" },
-  unbekannt: { wort: "Bedarf unbekannt", klasse: "z-leer", farbe: "#B4C6D4" },
+  rot: { wort: "nötig · blockiert", kurz: "blockiert", klasse: "z-rot", farbe: "#FF6B5E" }, offen: { wort: "nötig · wartet", kurz: "wartet", klasse: "z-gelb", farbe: "#FFB547" },
+  ok: { wort: "nötig · gesichert", kurz: "gesichert", klasse: "z-ok", farbe: "#3FE0B0" }, ohne: { wort: "nicht nötig", klasse: "z-leise", farbe: "#8FA6BC" },
+  unbekannt: { wort: "Bedarf unbekannt", kurz: "unbekannt", klasse: "z-leer", farbe: "#B4C6D4" },
 });
 /** { fahrzeug: { zustand } , … } → { "bed.fahrzeug": { wort, klasse, farbe }, … } (toujours les huit) ; rien de choisi → null. */
 export function bedWahl(bedingungen) {

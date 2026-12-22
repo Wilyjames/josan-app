@@ -92,7 +92,7 @@ export function InverseEcht({ gf = false, uebung = null, stand: standVon = undef
           </div>
         ) : null}
         {n.stoerung ? <p className="v2e-leise">{tt(n.stoerung.text)} {tt("Du entscheidest.")}</p> : null}
-        <p className="v2e-leise">{tt(GRUNDLAGE)}</p>
+        <p className="v2e-leise">{tt(z.grundlage || GRUNDLAGE)}</p>
       </div>
       <div className="v2e-karte" data-naechte="">
         {n.naechte.map((x) => (

@@ -18,11 +18,11 @@ const SCHONUNG = "Schritt einer Abwesenheit";
 
 const naechsteViertelstunde = (ms) => Math.floor(ms / (TAKT_MIN * MIN)) * TAKT_MIN * MIN + TAKT_MIN * MIN;
 
-function netzTitel(a, q) {
+export function netzTitel(a, q) {
   const wohin = a.aktion === "erinnern" && PALIER_WORT[a.palier] ? ` (${PALIER_WORT[a.palier]})` : "";
   return `${AKTION_WORT[a.aktion] || "Aktion"}${wohin} · ${ablaufName(a.ablauf_id, q)}${ganz(a.nr) ? ` · Schritt ${a.nr}` : ""}`;
 }
-function auftragTitel(a, q) {
+export function auftragTitel(a, q) {
   if (istAbwesenheit(a.ablauf, a.schritt, a.geste)) return SCHONUNG;
   const s = schrittName(a.ablauf, a.schritt), n = txt(a.ablauf) ? ablaufName(a.ablauf, q) : null;
   return s && n && s !== n ? `${s} · ${n}` : s || n || "Auftrag des Zwillings";

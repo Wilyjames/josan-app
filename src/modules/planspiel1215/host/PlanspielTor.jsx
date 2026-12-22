@@ -49,9 +49,8 @@ export function PlanspielBuehne({ profil, starten = null, laden = null, zuMeinZw
     let lebt = true;
     if (!HALTER.firstChild) HALTER.textContent = tt("Die Stadt wird geladen …");
     Promise.all([starten ? { planspielStarten: starten, PS_CSS: "" } : genLaden(), altLaden(altAn), heuteLaden(datenLaden)]).then(([gen, alt, heute]) => {
-      if (!lebt) return;
+      if (!lebt) return; if (planKonzeptAn()) app.plan1222 = true;   // PLAN 1222 : la ville est peinte une seule fois, déjà calme ; AUS : rien
       if (alt) app.ohneAlt = alt; else if (app.ohneAlt) delete app.ohneAlt; if (heute && !app.heute) app.heute = heute;   // PLAN 1222 (fix:planspiel_stand_heute_1222 ; AUS : null, rien)
-      if (planKonzeptAn()) app.plan1222 = true;   // PLAN 1222 : la ville est peinte une seule fois, déjà calme (docs/planspiel-1215/plan/p3-karte.js) ; AUS : rien
       stilSetzen(gen.PS_CSS);
       try { gen.planspielStarten(HALTER, app); } catch (e) { console.error(e); }
       try { window.dispatchEvent(new Event("resize")); } catch { /* sans fenêtre */ }
