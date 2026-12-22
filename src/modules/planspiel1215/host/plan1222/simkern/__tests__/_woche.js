@@ -23,11 +23,11 @@ export function stand({ blocks = bloecke(), verf = {}, sperre = true, ...extra }
     antraege: [], qualis: [...SIPO.map((maId) => ({ maId, name: "Prüfungsschein SIPO", ablauf: "2027-12-31" })), ...SAKRA.map((maId) => ({ maId, name: "Prüfungsschein SAKRA", ablauf: "2027-12-31" }))], ...extra };
 }
 export const KARTE = { "plan.sperre_serveur": "ein" };   // sans titre = gesperrt par le serveur : la seule exclusion de la maison
-// ---- les ressources : Süd a un véhicule (F1, conducteur p3), une maison (H1, 2 lits pris) et 2 Funkgeräte ; F2 est libre ; p3 et p5 ont un permis.
+// ---- les ressources : Süd a un véhicule (F1, conducteur p3), une maison (H1, 2 lits pris) et 2 Funkgeräte ; F2 est libre ; p3 et p5 ont un permis valable, les autres un permis périmé.
 export const FUHRPARK = { fahrzeuge: [{ id: "F1", kennzeichen: "XX-1", status: "verfuegbar", sitze: 5, tuevBis: "2027-12-31" }, { id: "F2", kennzeichen: "XX-2", status: "verfuegbar", sitze: 5, tuevBis: "2027-12-31" }],
   zuordnungen: [{ id: "z1", fahrzeugId: "F1", mitarbeiterId: "p3", von: MI, bis: MI }] };
 export const HAEUSER = [{ id: "H1", name: "Haus Süd", baustelle: "Süd", plaetze: 2, status: "Aktiv", belegungen: ["p3", "p4"].map((maId) => ({ maId, name: `Person ${maId}`, von: DI, bis: DO })) }];
 const schein = { nummer: "N", klassen: ["B"], gueltigBis: "2030-01-01" };
-export const voll = (mehr = {}) => stand({ maDokumente: [], dokumentTypen: [], schulungen: [], fuhrpark: FUHRPARK, unterkuenfte: HAEUSER, material: { inventar: [{ id: "A1", name: "Funkgerät", bestand: 3 }], bewegungen: [] }, fuehrerscheine: { p3: schein, p5: schein }, ...mehr });
+export const voll = (mehr = {}) => stand({ maDokumente: [], dokumentTypen: [], schulungen: [], fuhrpark: FUHRPARK, unterkuenfte: HAEUSER, material: { inventar: [{ id: "A1", name: "Funkgerät", bestand: 3 }], bewegungen: [] }, fuehrerscheine: { p3: schein, p5: schein, ...Object.fromEntries(["p1", "p2", "p4", "p6", "p7"].map((id) => [id, { ...schein, gueltigBis: "2020-01-01" }])) }, ...mehr });
 /** Material : la ligne du plan et le stock (doublure des deux outils du métier ; les autres outils sont les vrais). */
 export const materialWerkzeuge = { materialVerlauf: () => [{ wi: 0, bi: 1, mi: 0, tag: TAG, dtag: 2, dateIso: MI, name: "Funkgerät", menge: 2, artikelId: "A1", baustelle: "Süd" }], artikelStand: () => ({ imLager: 3, jeBaustelle: {}, defekt: 0, bestand: 3 }) };

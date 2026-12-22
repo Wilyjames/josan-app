@@ -109,7 +109,10 @@ describe("R6 · ① clé AUS, pureté, un seul exécuteur", () => {
         // K-KRISE-ECHT (19.12, 287a587624 / fusion 8de87cec40) : KriseEcht1640.jsx LIT le dossier réel (dossierLesen) ; kriseEcht1219.js le cite en commentaire ; ausfuehrung/einAusfuehrer.js liste ses appels (Verzeichnis, texte)
         "modules/v2/ansicht/kriseEcht/KriseEcht1640.jsx", "modules/v2/ansicht/kriseEcht/kriseEcht1219.js", "modules/v2/ausfuehrung/einAusfuehrer.js", "modules/v2/anschluss/nachDossierQuelle1220.js",
         // lot 13 n°105 (concept:v2_dossier_phasen_1220, AUS : phasenZeile "" et aucune lecture) : la ligne « Lebenszyklus » de l'écran du Lot E
-        "modules/v2/ansicht/ausfuehrung/phasen1220.js"].sort());   // K-ROUGES-R7D (20.12 ; lot 2 : chemin anschluss depuis le git mv de K-ROUGES-T6 3a33ce49ae) : C-ENTSCH assistent_dossier b960372cd1 (concept:v2_assistent_dossier_1220, AUS) — nachDossierQuelle1220.js LIT seulement (dossierLesen, messungenLesen, et la clé G3 messungAn), sous le droit ansicht.entscheidungen et le bureau ; clé AUS : aucun appel
+        "modules/v2/ansicht/ausfuehrung/phasen1220.js",
+        // compte 4 K5 (22.12, planspiel:ville_passation_1222, AUS : module jamais chargé) : le résumé du retour LIT les décisions (dossierLesen seul, vérifié ci-dessous)
+        "modules/planspiel1215/host/plan1222/ville-passation/lesen.js"].sort());   // K-ROUGES-R7D (20.12 ; lot 2 : chemin anschluss depuis le git mv de K-ROUGES-T6 3a33ce49ae) : C-ENTSCH assistent_dossier b960372cd1 (concept:v2_assistent_dossier_1220, AUS) — nachDossierQuelle1220.js LIT seulement (dossierLesen, messungenLesen, et la clé G3 messungAn), sous le droit ansicht.entscheidungen et le bureau ; clé AUS : aucun appel
+    expect(readFileSync(join(SRC, "modules/planspiel1215/host/plan1222/ville-passation/lesen.js"), "utf8").match(/import\s*\{[^}]*\}\s*from\s+"[^"]*dossier\/speicher\.js"/g)).toEqual(['import { dossierLesen } from "../../../../v2/dossier/speicher.js"']);
     expect(readFileSync(join(SRC, "modules/v2/ansicht/ergebnis/V2Ergebniskontrolle.jsx"), "utf8").match(/import\s*\{[^}]*\}\s*from\s+"[^"]*dossier\/speicher\.js"/g)).toEqual(['import { dossierLesen, messungenLesen } from "../../dossier/speicher.js"']);
   });
 });

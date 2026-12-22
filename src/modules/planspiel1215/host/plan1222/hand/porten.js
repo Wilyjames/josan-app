@@ -22,7 +22,10 @@ export function echtePorten() {
     neuLesen: async (qk) => { const { queryClient } = await import("../../../../../data/queryClient.js"); await Promise.all(qk.map((queryKey) => queryClient.invalidateQueries({ queryKey }))); },
     woche: async (tag) => (await import("../../../../../data/repositories/planung.js")).planungRepository.readWeek(tag, { basis: false }),
     plan: async () => { const [m, k, c, x] = await Promise.all([import("../../../../../lib/ketten/planErsatz.js"), import("../../../../../lib/ketten/repository.js"), import("../../../../../lib/schichtKern.js"), import("../../../../../lib/ketten/kontext.js")]);
-      return { lage: m.planLage, uebernehmen: m.ersatzZelleUebernehmen, kontext: x.ersatzKontext, ketten: k.kettenRepository, einsaetze: c.weekEinsaetzeOhnePaie }; },
+      return { lage: m.planLage, einsetzen: m.ersatzEinsetzen, zurueck: m.ersatzZurueck, zelle: (w, o) => { const z = m.zelleVon(w, o) || {}; return String((z.abgerechnet ? z.abMaId : z.maId) || ""); }, uebernehmen: m.ersatzZelleUebernehmen, kontext: x.ersatzKontext, ketten: k.kettenRepository, einsaetze: c.weekEinsaetzeOhnePaie }; },
+    einplanen: () => import("./planPorten.js"),
+    ablauf: () => import("./ablaufPorten.js"),
+    tagebuch: async () => (await import("./tagebuchLesen.js")).tagebuchLesen(),
     senden: async () => { const [s, q, z] = await Promise.all([import("../../../../einsatzsteuerung/planSenden.js"), import("../../../../zwillingRegler/q3/mitgezogenStand.js"), import("../../../../zwillingZustand/planAenderung.js")]);
       return { lage: s.planSendenLage, senden: s.planAnAlleSenden, melden(week, lage) { q.sendungMelden(week, lage.einsaetze); z.planGesendetMelden(week, lage.zuSenden); } }; },
     bestaetigung: async () => { const [b, r, a, l, w] = await Promise.all([import("../../../../bestaetigung/befehle.js"), import("../../../../bestaetigung/repository.js"), import("../../../../abschluss/repository.js"), import("../../../../bestaetigung/logic.js"), import("../../../../../lib/woche.js")]);
@@ -33,7 +36,7 @@ export function echtePorten() {
     projekte: async () => { const [m, b, n] = await Promise.all([import("../../../../projekte/repository.js"), import("../../../../../lib/befehle.metier.js"), import("../../../../projekte/nachtrag.js")]); return { repo: m.projekteRepository, bewegen: b.nachtragEinreichen, wort: n.NACHTRAG_STATUS_WORT, naechste: n.nachtragNaechste }; },
     antraege: async () => { const [m, l] = await Promise.all([import("../../../../antraege/repository.js"), import("../../../../antraege/logic.js")]); return { repo: m.sonstigeAntraegeRepository, darf: l.kannBearbeiten }; },
     ln: async () => { const [a, m] = await Promise.all([import("../../../../ln/anfrageRepository.js"), import("../../../../ln/management.js")]); return { repo: a.lnAnfrageRepository, verantwortliche: m.verantwortlicheDerBox, boxen: m.lnBaustellenboxen }; },
-    material: async () => { const [m, b, w, l] = await Promise.all([import("../../../../material/repository.js"), import("../../../../../lib/befehle.metier.js"), import("../../../../../lib/woche.js"), import("../../../../material/logic.js")]); return { repo: m.materialRepository, ausgeben: b.materialAusgeben, baustellen: w.aktiveBaustellenNamen, geplant: l.geplanteNamenAuf }; },
+    material: async () => { const [m, b, w, l] = await Promise.all([import("../../../../material/repository.js"), import("../../../../../lib/befehle.metier.js"), import("../../../../../lib/woche.js"), import("../../../../material/logic.js")]); return { repo: m.materialRepository, ausgeben: b.materialAusgeben, baustellen: w.aktiveBaustellenNamen, geplant: l.geplanteNamenAuf, stand: l.artikelStand }; },
     koordination: async () => (await import("../../../../koordination/repository.js")).koordinationRepository,
     regler: () => import("./reglerPorten.js"),
   };

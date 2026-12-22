@@ -167,7 +167,8 @@ describe("④b V2_HOSTS / R33", () => {
 });
 
 describe("⑥ écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)", () => {
-  const aus = (k) => k !== ECRANS_V2_SCHALTER;
+  // la clé du plan 1222 ajoute à la gare sa propre partie chargée à part (optimum/Bahnhof.jsx, son banc : zwilling-1222) : hors de cette preuve
+  const aus = (k) => k !== ECRANS_V2_SCHALTER && k !== "planspiel:plan_konzept_1222";
   const alleAn = () => true;
   it("la clé : littérale, fix:, exactement vrai ; illisible = AUS ; aucune ligne dans plan.js", () => {
     expect(ECRANS_V2_SCHALTER).toBe("fix:planspiel_l2_ecrans_v2_1221");
