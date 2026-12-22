@@ -27,7 +27,7 @@ function tuerFuer(w, { q, tueren, ziel }) {
   const n = w && w.naechste; if (!n || !q) return null;
   if (w.rolle === "sakra") return q.onTab ? ["Im Plan öffnen", () => q.onTab("plan")] : null;
   if (n.quelle === "kette") return n.halt === "dokumente" ? (tueren.profil ? ["Nachweise öffnen", () => tueren.profil("mitarbeiter-nachweise")] : null) : tueren.chat ? ["Im Team melden", tueren.chat] : null;
-  if (n.halt === "schicht" && n.verb !== "Auf Senden warten") return ziel && q.onSchicht ? ["Schicht öffnen", () => q.onSchicht(ziel)] : q.onTab ? ["Plan öffnen", () => q.onTab("plan")] : null;
+  if (n.halt === "schicht" && n.verb !== "Auf Senden warten" && !n.warten) return ziel && q.onSchicht ? ["Schicht öffnen", () => q.onSchicht(ziel)] : q.onTab ? ["Plan öffnen", () => q.onTab("plan")] : null;
   return null;   // à signer, à lire : la ligne avec son bouton est juste dessous, sur Heute
 }
 function Inhalt({ q, name, zeit, kette, tueren, gestern, liste }) {

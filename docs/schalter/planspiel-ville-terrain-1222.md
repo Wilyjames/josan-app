@@ -9,10 +9,11 @@
 
 ## Ce que fait la clé AN
 
-- **Carte** : un drapeau sous « Mitarbeiter » et sous « Sakra vor Ort » (combien aujourd'hui, la prochaine chose à faire, sans nom). Une personne choisie : son chemin numéroté, tracé de lieu en lieu dans la ville.
+- **Carte** : l'étiquette des deux nœuds dit combien aujourd'hui et la prochaine chose à faire, sans nom (vue de loin, l'étiquette du Sakra n'est qu'une icône, dans la couleur de son état). Une personne choisie : son chemin numéroté, tracé de lieu en lieu dans la ville.
 - **Fiche et intérieur** des deux nœuds : le chemin dessiné de la personne (Schicht, Fahrt, Unterkunft, Material, Dokumente, Arbeit ; pour le Sakra : Team, Arbeit, Leistungsnachweis, Prüfung), une seule prochaine action, puis Treffpunkt, Mitbringen, Ansprechpartner, Änderungen. « In der Stadt zeigen » mène à la carte. L'intérieur garde dessous la section « Terrain und Telefon ».
 - **App Mitarbeiter › Heute › « Mein digitaler Zwilling »** : le même chemin, dessiné, de ses propres données ; un Sakra voit aussi le sien.
-- Une source non lue se dit « nicht gelesen ».
+- Schicht refusée : « abgelehnt », on attend la Planung ; modifiée ou à confirmer : la barrière est devant la Schicht.
+- Une source non lue se dit « nicht gelesen » ; un nom de pièce médicale seulement avec l'écran Medizinisch, un Führerschein seulement avec son écran.
 
 ## Empfehlung
 
@@ -24,4 +25,4 @@ Clé à « aus » : effet immédiat. Retrait complet : le dossier `plan1222/vill
 
 ## Standardwerte
 
-Aucun seuil, aucune durée.
+Les pièces : la Vorschau de l'app Mitarbeiter, 30 jours, comme aujourd'hui.

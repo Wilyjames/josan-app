@@ -39,6 +39,13 @@ const daAm = (p, antraege, tag, k) => { try { return k.abwesendAm({ id: p.maId |
 export const teamVon = (eins, e) => (e ? (eins || []).filter((x) => x.weekTag === e.weekTag && x.block === e.block && x.tag === e.tag) : []);
 /** Sa prochaine Schicht (celle en cours comprise), jours d'absence retirés. */
 export const naechsteSchicht = ({ eins, person, q, k, jetzt }) => (eins || []).find((x) => istDiese(x, person) && x.endeMs > jetzt.getTime() && daAm(person, q.antraege, x.datum, k)) || null;
+/** Ses pièces qui expirent avant une de ses Schichten, 30 jours (la Vorschau du Mitarbeiter, comme sur son téléphone) ; une source manque et rien trouvé → undefined. */
+export function ablaufVon({ person, q, k, jetzt }) {
+  const p = q.papiere; if (!p || !Array.isArray(q.weeks)) return undefined;
+  const v = k.vorschauFuerPerson({ ...p, weeks: q.weeks, sd: q.sd || null, person, jetzt, horizontTage: 30 }); if (!v) return undefined;
+  const liste = v.dossiers.filter((d) => d.stueck && txt(d.stueck.gueltigBis)).map((d) => ({ name: d.stueck.name, bis: d.stueck.gueltigBis, schichtTage: (d.schichten || []).map((x) => x && x.datum).filter(Boolean) }));
+  return liste.length || !((v.stand && v.stand.fehlendeQuellen) || []).length ? liste : undefined;
+}
 /** Le chemin d'un employé. Anträge non lus → un jour d'absence pourrait être montré : la chaîne ne l'est pas (comme la vue réelle, L9). */
 export function wegMitarbeiter({ person, q, k, jetzt, alle = undefined }) {
   const eins = alle === undefined ? einsaetzeAus(q.weeks, k) : alle;
@@ -53,24 +60,26 @@ export function wegMitarbeiter({ person, q, k, jetzt, alle = undefined }) {
   const fz = fp ? (k.meinFahrzeug(fp, maId ? { id: maId, name } : name) || {}).fahrzeug || null : undefined;
   const fs = fp && fp.fuehrerscheine ? k.fuehrerscheinStatus(fp.fuehrerscheine[maId], new Date(`${datum}T12:00:00`)) : undefined;
   const uk = Array.isArray(q.unterkuenfte) ? k.maUnterkunftAm(q.unterkuenfte, maId || name, datum) : undefined;
-  const blk = e ? ((e.woche.blocks || [])[e.block] || {}) : {};
+  const ablauf = ablaufVon({ person: { name, maId }, q, k, jetzt }), blk = e ? ((e.woche.blocks || [])[e.block] || {}) : {};
   const kette = maKette({ schicht, fahrt, heute,
     fahrzeug: fz === undefined ? undefined : fz ? { kennzeichen: fz.kennzeichen || "" } : null, fuehrerschein: fs,
     unterkunft: uk === undefined ? undefined : uk ? { name: (uk.unterkunft && uk.unterkunft.name) || "", bis: uk.belegung && uk.belegung.bis } : null,
     material: e ? (Array.isArray(blk.mat) ? blk.mat : []).filter((m) => m && +m.tag === e.tag && txt(m.name)).map((m) => ({ name: m.name, menge: Number(m.menge) || null })) : [],
-    dokumente: {} });
+    dokumente: { ablauf } });
+  // du bureau, ce qui est à signer et à lire n'est pas lu : on dit ce qui l'est
+  if (ablauf && !ablauf.length) for (const g of kette.glieder) if (g.id === "dokumente") g.wert = "Kein Ablauf vor einer Schicht · Unterschrift nicht gelesen";
   return mitarbeiterWeg({ kette, ...schichtLage({ person, q, k, jetzt, e, team }) });
 }
 /** Ce que la Schicht `e` porte en plus de la chaîne : sa confirmation (la règle de la vue réelle, V2 terrain) et les mots du §10.5. */
-export function schichtLage({ person, q, k, jetzt, e, team = [], lokal = false }) {
-  let meldung = null, bestaetigt, geaendert;
+export function schichtLage({ person, q, k, jetzt, e, team = [], lokal = false, ich = false }) {
+  let meldung = null, bestaetigt, geaendert, antwort;
   if (e && q.bst && Array.isArray(q.antraege)) {
     const s = (k.echteSchichten({ weeks: q.weeks, antraege: q.antraege }, person, jetzt, k.kernK, q.bst) || []).find((x) => String(x.id) === String(e.id));
-    if (s) { meldung = k.maSicht({ schichten: [s], gelesen: true, online: true, lokal, jetztMs: jetzt.getTime() }).meldungen[0] || null; bestaetigt = s.status === "bestaetigt" ? true : s.status === "nicht gelesen" ? undefined : false;
-      geaendert = bestaetigt === undefined ? undefined : (s.aenderungen || []).filter((a) => a && a.feld).map((a) => (a.alt && a.neu ? `${a.feld}: ${a.alt} → ${a.neu}` : a.feld)).join(" · "); }
+    if (s) { antwort = s.status; meldung = k.maSicht({ schichten: [s], gelesen: true, online: true, lokal, jetztMs: jetzt.getTime() }).meldungen[0] || null; bestaetigt = s.status === "bestaetigt" ? true : s.status === "nicht gelesen" ? undefined : false;
+      geaendert = bestaetigt === undefined ? undefined : (s.aenderungen || []).filter((a) => a && a.feld).map((a) => (a.alt && a.neu ? `${a.feld}: ${a.alt} → ${a.neu}` : a.feld)).join(" · ") || (s.status === "geaendert" ? "Einzelheiten" : ""); }
   }
   const sak = team.find((x) => istSakraCode(x.funktion) || istSakraCode(x.zweitfunktion));
-  return { meldung, bestaetigt, felder: { treffpunkt: e ? txt(e.tp).replace(/https?:\/\/\S+/g, "").replace(/^Treffpunkt:?\s+/i, "").trim() : "", ansprechpartner: e ? [sak && !istDiese(sak, person) ? `Sakra ${sak.name}` : sak ? "du bist der Sakra" : "", txt(e.ap)].filter(Boolean).join(" · ") : "", geaendert } };
+  return { meldung, bestaetigt, antwort, felder: { treffpunkt: e ? txt(e.tp).replace(/https?:\/\/\S+/g, "").replace(/^Treffpunkt:?\s+/i, "").trim() : "", ansprechpartner: e ? [sak && !istDiese(sak, person) ? `Sakra ${sak.name}` : sak ? ich ? "du bist der Sakra" : "ist selbst der Sakra" : "", txt(e.ap)].filter(Boolean).join(" · ") : "", geaendert } };
 }
 
 /** L'état du LN d'une Schicht finie, par les règles de l'app (ln/logic.js) : sa ligne, sinon celle d'un autre jour qui la couvre, sinon la
@@ -130,7 +139,7 @@ export function personenVon(eins, rolle) {
 export function meineWege({ q, k, person, kette, jetzt, lokal = false }) {
   const eins = einsaetzeAus(q.weeks, k), e = eins ? naechsteSchicht({ eins, person, q, k, jetzt }) : null;
   // la Schicht de la chaîne et celle-ci sont la même ; sinon (règle d'absence différente) on ne lui prête pas une confirmation
-  const lage = e ? schichtLage({ person, q, k, jetzt, e, team: teamVon(eins, e), lokal }) : {};
+  const lage = e ? schichtLage({ person, q, k, jetzt, e, team: teamVon(eins, e), lokal, ich: true }) : {};
   const ich = mitarbeiterWeg({ kette, ...lage }), sakra = eins && sakraEinsaetze(eins, person).length ? wegSakra({ person, q, k, jetzt, alle: eins }) : null;
   return { ich, sakra, ziel: lage.meldung ? lage.meldung.ziel : null, erste: ich && ich.naechste ? "ich" : sakra && sakra.naechste ? "sakra" : null };
 }

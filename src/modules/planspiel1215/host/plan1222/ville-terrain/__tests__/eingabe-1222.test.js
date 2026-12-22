@@ -1,6 +1,7 @@
 // PLANSPIEL 1222 · ville-terrain (K8) — des lectures de l'app au chemin d'une personne : ses données seulement, les règles de l'app (inventé).
 import { describe, it, expect, beforeAll } from "vitest";
-import { rechnerLaden, allesLesen } from "../lesen.js";
+import { rechnerLaden, allesLesen, fuhrparkFuer, papiereFuer, LESUNGEN } from "../lesen.js";
+import { ansichtenVon } from "../../../../../../lib/roles.js";
 import { einsaetzeAus, wegMitarbeiter, wegSakra, knotenLage } from "../eingabe.js";
 import { meineWege } from "../eingabe.js";
 import { maKette } from "../../../../../maHeute/maKette.js";
@@ -41,9 +42,24 @@ describe("du Wochenplan au chemin", () => {
 describe("l'app Mitarbeiter : une seule prochaine action pour les deux rôles", () => {
   const kette = maKette({ schicht: { datum: "2026-12-23", von: "07:00", ort: "Musterstadt Gbf", duFaehrst: false, mit: "X" }, fahrt: null, unterkunft: null, material: [], dokumente: { ablauf: [], unterschreiben: 0, aushaenge: 0 }, heute: "2026-12-22" });
   it("la sienne d'abord ; confirmée : celle du Sakra ; rien : aucune", () => {
-    const offen = meineWege({ k, person: A, kette, jetzt: JETZT, q: Q({ ln: {}, bst: { conf: {}, conf2: {} } }) }); expect(offen.erste).toBe("ich"); expect(offen.sakra.naechste).not.toBeNull(); expect(offen.ziel).toMatchObject({ weekTag: "KW52", block: 0, tag: 2 });
+    const offen = meineWege({ k, person: A, kette, jetzt: JETZT, q: Q({ ln: {}, bst: { conf: {}, conf2: {} } }) }); expect(offen.erste).toBe("ich"); expect(Object.fromEntries(offen.ich.felder).Ansprechpartner).toContain("du bist der Sakra"); expect(Object.fromEntries(wegMitarbeiter({ person: A, q: Q(), k, jetzt: JETZT }).felder).Ansprechpartner).toContain("ist selbst der Sakra"); expect(offen.sakra.naechste).not.toBeNull(); expect(offen.ziel).toMatchObject({ weekTag: "KW52", block: 0, tag: 2 });
     expect(meineWege({ k, person: B, kette, jetzt: JETZT, q: Q({ ln: {} }) }).sakra).toBeNull();
   });
+});
+describe("ses pièces, vues du bureau", () => {
+  const typen = [{ id: "t1", name: "SAKRA-Lehrgang", kategorie: "qualifikation", voraussetzungFuerFunktionen: ["100 SIPO"] }, { id: "t2", name: "G25", kategorie: "medizinisch", voraussetzungFuerFunktionen: ["100 SIPO"] }], med = (x) => x === "medizinisch";
+  const dok = (typId, bis, maId = "m2") => ({ id: `d-${typId}-${maId}`, mitarbeiterId: maId, typId, pruefung: { status: "geprueft" }, createdAt: "2026-09-01", ablaufAm: bis }), P = (d, v = ["dokumente"], qu = []) => papiereFuer({ maDokumente: d, dokumentTypen: typen, maFunktionen: {} }, qu, v, med);
+  const weg = (papiere) => halt(wegMitarbeiter({ person: B, q: Q(papiere ? { papiere } : {}), k, jetzt: JETZT }), "dokumente");
+  it("expire bientôt : dit et devient l'action ; rien : dit ce qui n'est pas lu ; pas lu ou une source manque : nicht gelesen", () => {
+    expect(weg(P([dok("t1", "2026-12-22")])).wert).toContain("SAKRA-Lehrgang läuft am"); expect(weg(P([dok("t1", "2026-12-22", "m1")])).wert).not.toContain("SAKRA-Lehrgang");
+    expect(weg(P([dok("t1", "2028-01-01")])).wert).toBe("Kein Ablauf vor einer Schicht · Unterschrift nicht gelesen"); expect(weg(P([dok("t1", "2028-01-01")])).stand).toBe("ungemessen");
+    expect(weg(null).wert).toBe("nicht gelesen"); expect(weg(P([], ["dokumente"], null)).wert).toBe("nicht gelesen");
+  });
+  it("une pièce médicale reste sans nom, un Führerschein absent, sans leur écran", () => {
+    expect(weg(P([dok("t2", "2026-12-22")])).wert).toMatch(/^Nachweis läuft/); expect(weg(P([dok("t2", "2026-12-22")], ["dokumente", "medizinisch"])).wert).toMatch(/^G25 läuft/);
+    expect(fuhrparkFuer({ fahrzeuge: [], fuehrerscheine: { m1: {} } }, ["fzliste"])).toEqual({ fahrzeuge: [] }); expect(papiereFuer({}, [], [], med)).toBeNull();
+  });
+  it("chaque lecture nomme un écran qui existe (la Geschäftsführung les a tous)", () => { const v = ansichtenVon("chefin"); for (const [n, [sicht]] of Object.entries(LESUNGEN)) expect(v, n).toContain(sicht); });
 });
 describe("les droits", () => {
   const lesungen = { fuhrpark: ["fuhrpark", async () => ({ fahrzeuge: [] })], ln: ["ln", async () => { throw new Error("42501"); }] }, kk = { appStand: () => ({ weeks: [WOCHE], antraege: [] }), bestaetigungenLesen: async () => null };

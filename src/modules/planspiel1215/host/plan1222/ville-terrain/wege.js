@@ -17,7 +17,7 @@ export const ORT_VON = Object.freeze({
   team: "g3", vorort: "g4", nachweis: "g5", pruefung: "prof.lnb",
 });
 export const KNOTEN = Object.freeze({ mitarbeiter: "prof.mitarbeiter", sakra: "prof.sakra" });
-export const STAND_WORT = Object.freeze({ ok: "bereit", info: "", offen: "zu tun", warn: "bitte prüfen", gefahr: "dringend", ungemessen: NICHT_GELESEN, kommt: "kommt danach" });
+export const STAND_WORT = Object.freeze({ ok: "bereit", info: "", offen: "zu tun", warn: "bitte prüfen", gefahr: "dringend", ungemessen: NICHT_GELESEN, kommt: "kommt danach", abgelehnt: "abgelehnt" });
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const zahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
@@ -37,14 +37,15 @@ export const schrittAusMeldung = (m) => (m && m.aktion && m.art !== "uhrzeit" ? 
  * @param jetzt      la première tâche de « Für dich » (l'app Mitarbeiter la connaît ; au bureau : la Meldung)
  * @param felder     §10.5 : { beginn, treffpunkt, ansprechpartner, geaendert } — undefined = pas lu
  */
-export function mitarbeiterWeg({ kette, meldung = null, bestaetigt = undefined, jetzt = undefined, felder = {} } = {}) {
+export function mitarbeiterWeg({ kette, meldung = null, bestaetigt = undefined, antwort = null, jetzt = undefined, felder = {} } = {}) {
   if (!kette || !Array.isArray(kette.glieder)) return null;
   const frei = kette.glieder.some((g) => g.id === "schicht" && g.stand === "info");
   const halte = kette.glieder.map((g) => {
     let stand = g.stand, wert = g.wert === NICHT_BEKANNT ? NICHT_GELESEN : txt(g.wert).replace(NICHT_BEKANNT, NICHT_GELESEN);
     if (g.id === "schicht" && g.stand === "ok") {
-      if (meldung && MELDUNG_STAND[meldung.art]) { stand = MELDUNG_STAND[meldung.art]; wert = `${wert} · ${MELDUNG_WORT[meldung.art]}`; }
-      else if (bestaetigt === false) { stand = "offen"; wert = `${wert} · noch nicht bestätigt`; }
+      if (antwort === "abgelehnt" && !(meldung && meldung.art === "lokal")) stand = "abgelehnt";   // sa réponse est donnée : plus rien à confirmer
+      else if (meldung && MELDUNG_STAND[meldung.art]) { stand = MELDUNG_STAND[meldung.art]; wert = `${wert} · ${antwort === "pendeln" && meldung.art === "offen" ? "noch unsicher" : MELDUNG_WORT[meldung.art]}`; }
+      else if (bestaetigt === false) { stand = "offen"; wert = `${wert} · ${antwort === "pendeln" ? "noch unsicher" : "noch nicht bestätigt"}`; }
       else if (bestaetigt === true) wert = `${wert} · bestätigt`;
       else { stand = "ungemessen"; wert = `${wert} · Bestätigung ${NICHT_GELESEN}`; }
     }
@@ -62,6 +63,7 @@ export function mitarbeiterWeg({ kette, meldung = null, bestaetigt = undefined, 
 /** Rien de pressant, mais un maillon ouvert sans geste à lui (à signer, à lire, réponse pas encore partie) : LE premier, dit en un mot. */
 function offenerHalt(halte, meldung) {
   if (meldung && meldung.art === "lokal") return { verb: "Auf Senden warten", sub: meldung.satz, halt: "schicht", quelle: "halt" };
+  if (halte.some((x) => x.stand === "abgelehnt")) return { verb: "Auf die Planung warten", sub: "Die Schicht ist abgelehnt.", halt: "schicht", quelle: "halt", warten: true };
   const h = halte.find((x) => x.stand === "warn" || x.stand === "offen"); if (!h) return null;
   const verb = h.id === "schicht" ? "Schicht bestätigen" : h.id !== "dokumente" ? `${h.wort} klären` : /unterschreiben/i.test(h.wert) ? "Dokument unterschreiben" : /Aush/.test(h.wert) ? "Aushang lesen" : "Dokumente klären";
   return { verb, sub: h.wert, halt: h.id, quelle: "halt" };

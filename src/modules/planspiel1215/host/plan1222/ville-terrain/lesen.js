@@ -12,22 +12,33 @@ let KP = null;
 export function rechnerLaden() {
   if (!KP) {
     KP = Promise.all([import("../../TerrainOrt1221.jsx"), import("../../../../../lib/dates.js"), import("../../../../v2/ansicht/terrain/maModell.js"), import("../../../../maHeute/logic.js"),
-      import("../../../../fuhrpark/logic.js"), import("../../../../unterkunft/logic.js"), import("../../../../v2/anschluss/juges/richter.js"), import("../../../../ln/logic.js")])
-      .then(async ([T, D, M, H, F, U, R, L]) => { const kernK = await T.vueReelleLaden();
+      import("../../../../fuhrpark/logic.js"), import("../../../../unterkunft/logic.js"), import("../../../../v2/anschluss/juges/richter.js"), import("../../../../ln/logic.js"), import("../../../../../lib/smart/vorschauMitarbeiter.js")])
+      .then(async ([T, D, M, H, F, U, R, L, V]) => { const kernK = await T.vueReelleLaden();
         return { kernK, weekEinsaetzeOhnePaie: kernK.weekEinsaetzeOhnePaie, wochenUmHeute: kernK.wochenUmHeute, echteSchichten: T.echteSchichten, echtePersonen: T.echtePersonen, bestaetigungenLesen: T.bestaetigungenLesen,
           appStand: kernK.appStand, appStandAbonnieren: kernK.appStandAbonnieren, dayDate: D.dayDate, isoDay: D.isoDay, maSicht: M.maSicht, fgDerSchicht: H.fgDerSchicht,
           meinFahrzeug: F.meinFahrzeug, fuehrerscheinStatus: F.fuehrerscheinStatus, maUnterkunftAm: U.maUnterkunftAm, abwesendAm: R.abwesendAm,
-          lnGrund: L.lnGrund, deckenderLn: L.deckenderLn, mapStatus: L.mapStatus, lnRecMitInhalt: L.lnRecMitInhalt }; });
+          lnGrund: L.lnGrund, deckenderLn: L.deckenderLn, mapStatus: L.mapStatus, lnRecMitInhalt: L.lnRecMitInhalt, vorschauFuerPerson: V.vorschauFuerPerson }; });
     KP.catch(() => { KP = null; });
   }
   return KP;
 }
 const still = (f) => Promise.resolve().then(f).then((r) => (r == null || (r && r.fehler != null) ? undefined : r), () => undefined);
 const kv = (key) => async () => { const S = await import("../../../../../lib/storage.js"), v = await S.sGet(key, null), L = await import("../../../../../lib/leseFehler.js"); return L.leseFehlerFuer(key) ? null : v; };
+/** Un dépôt qui rend du vide quand sa clé n'a pas pu être lue : on demande au témoin des lectures. */
+const gelesen = async (key, wert) => ((await import("../../../../../lib/leseFehler.js")).leseFehlerFuer(key) ? null : wert);
+/** Le Fuhrpark sans les Führerscheine pour qui n'a pas leur écran. PUR. */
+export const fuhrparkFuer = (fp, v) => { if (!fp || v.includes("fzfuehrerschein")) return fp; const rest = { ...fp }; delete rest.fuehrerscheine; return rest; };
+/** Du dossier du personnel, seulement les pièces et leurs types ; une pièce médicale reste sans nom pour qui n'a pas l'écran Medizinisch. PUR. */
+export function papiereFuer(vw, qualis, v, istMedizinisch) {
+  if (!vw || !Array.isArray(vw.maDokumente) || !Array.isArray(vw.dokumentTypen)) return null;
+  const typen = v.includes("medizinisch") ? vw.dokumentTypen : vw.dokumentTypen.map((t) => (t && istMedizinisch(t.kategorie) ? { ...t, name: "Nachweis" } : t));
+  return { maDokumente: vw.maDokumente, dokumentTypen: typen, maFunktionen: vw.maFunktionen || null, qualis: Array.isArray(qualis) ? qualis : null };
+}
 /** Une source → l'écran qui la montre aujourd'hui → sa lecture existante. */
 export const LESUNGEN = Object.freeze({
   fahrgemeinschaften: ["fahrgemeinschaft", () => import("../../../../fahrgemeinschaft/repository.js").then((m) => m.fahrgemeinschaftenRepository.liste())],
-  fuhrpark: ["fuhrpark", () => import("../../../../fuhrpark/repository.js").then((m) => m.fuhrparkRepository.uebersicht())],
+  fuhrpark: ["fzliste", (v) => import("../../../../fuhrpark/repository.js").then((m) => m.fuhrparkRepository.uebersicht()).then((fp) => gelesen("state:fuhrpark", fuhrparkFuer(fp, v)))],
+  papiere: ["dokumente", (v) => Promise.all([import("../../../../verwaltung/repository.js"), import("../../../../verwaltung/logic.js"), kv("state:qualis")()]).then(async ([m, l, qu]) => gelesen("state:verwaltung", papiereFuer(await m.verwaltungRepository.uebersicht(), qu, v, l.istMedizinisch)))],
   unterkuenfte: ["unterkunft", () => import("../../../../unterkunft/repository.js").then((m) => m.unterkunftRepository.liste())],
   ln: ["ln", kv("state:ln")],
   anwesen: ["plan", kv("state:anwesen")],
@@ -42,9 +53,9 @@ export async function allesLesen({ profil, k, nur = Object.keys(LESUNGEN), schon
   let v = []; try { v = sichten(profil) || []; } catch { v = []; }
   if (!v.includes("plan")) return { weeks: null, antraege: null };
   const st = (() => { try { return k.appStand(); } catch { return null; } })();
-  const q = { ...schon, weeks: st && Array.isArray(st.weeks) ? st.weeks : Array.isArray(basis) ? basis : null, antraege: st && Array.isArray(st.antraege) ? st.antraege : schon.antraege || null };
+  const q = { ...schon, weeks: st && Array.isArray(st.weeks) ? st.weeks : Array.isArray(basis) ? basis : null, antraege: st && Array.isArray(st.antraege) ? st.antraege : schon.antraege || null, ...(st && st.sd ? { sd: st.sd } : {}) };
   const namen = nur.filter((n) => lesungen[n] && !(n in schon) && v.includes(lesungen[n][0]));
-  const [b, a, ...r] = await Promise.all([q.bst ? q.bst : still(bst || k.bestaetigungenLesen), q.antraege ? q.antraege : still(antraegeLesen), ...namen.map((n) => still(lesungen[n][1]))]);
+  const [b, a, ...r] = await Promise.all([q.bst ? q.bst : still(bst || k.bestaetigungenLesen), q.antraege ? q.antraege : still(antraegeLesen), ...namen.map((n) => still(() => lesungen[n][1](v)))]);
   if (b) q.bst = b;
   q.antraege = Array.isArray(a) ? a : null;
   namen.forEach((n, i) => { if (r[i] !== undefined) q[n] = r[i]; });

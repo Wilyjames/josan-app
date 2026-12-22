@@ -29,6 +29,10 @@ describe("l'employé", () => {
     expect(w.bereit).toBe(true); expect(w.naechste).toBeNull(); expect(w.titel).toBe("Alles bereit für Mi 23.12.");
     expect(w.halte.map((h) => h.ort)).toEqual(["g3", "bed.fahrt", "bed.unterkunft", "bed.material", "bed.person_regel", "g4"]); expect(halt(w, "arbeit").stand).toBe("kommt");
   });
+  it("refusée : plus rien à confirmer, on attend la Planung ; unsicher : dit et à confirmer", () => {
+    const n = mitarbeiterWeg({ kette: maKette(GUT), bestaetigt: false, antwort: "abgelehnt" }); expect(halt(n, "schicht").stand).toBe("abgelehnt"); expect(n.bereit).toBe(false); expect(n.naechste).toMatchObject({ verb: "Auf die Planung warten", warten: true }); expect(JSON.stringify(n)).not.toContain("bestätigen");
+    const u = mitarbeiterWeg({ kette: maKette(GUT), bestaetigt: false, antwort: "pendeln" }); expect(halt(u, "schicht").wert).toContain("noch unsicher"); expect(u.naechste.verb).toBe("Schicht bestätigen");
+  });
   it("une seule action : le maillon le plus grave passe avant la confirmation", () => {
     const kette = maKette({ ...GUT, schicht: { ...SCHICHT, duFaehrst: true }, fahrzeug: { kennzeichen: "XX-AB 1" }, fuehrerschein: { status: "abgelaufen" } });
     const w = mitarbeiterWeg({ kette, bestaetigt: false, meldung: { art: "offen", satz: "Bitte bestätige.", aktion: "Schicht bestätigen" } });

@@ -1,6 +1,6 @@
 // PLANSPIEL 1222 · ville-terrain (K8) — la feuille du chemin. Les couleurs de la ville (docs/planspiel-1215/plan/p3-karte.js), de nuit partout :
 // la même ville au bureau et sur le téléphone. rem seulement, 1px pour un trait ; toute couleur a aussi son mot.
-export const FARBE = Object.freeze({ mitarbeiter: "#FFD27A", sakra: "#F5A66B", ok: "#3FE0B0", info: "#9FEAFF", offen: "#FFB547", warn: "#FFB547", gefahr: "#FF8A80", ungemessen: "#8FA6BC", kommt: "#8FA6BC" });
+export const FARBE = Object.freeze({ mitarbeiter: "#FFD27A", sakra: "#F5A66B", ok: "#3FE0B0", info: "#9FEAFF", offen: "#FFB547", warn: "#FFB547", gefahr: "#FF8A80", ungemessen: "#8FA6BC", kommt: "#8FA6BC", abgelehnt: "#FF8A80" });
 export const WEG_CSS = `
 .vt-weg{container-type:inline-size;color:#D5E3EE;font-family:var(--jf,inherit);line-height:1.4;min-width:0}
 .vt-weg *{box-sizing:border-box}
