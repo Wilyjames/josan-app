@@ -4,7 +4,7 @@
 //  (ni quellen.js, ni les lecteurs, ni le pont des gestes) n'entre dans les morceaux de l'app (build du 15.12 : +560 ko évités
 //  dans « geteilt »).
 // ============================================================
-import { neuMalen } from "./neuMalen.js";
+import { neuMalen } from "./neuMalen.js"; import { heuteBereit } from "./plan1222/heute/platz.js"; import { heuteBauen } from "./plan1222/heute/einbauen.js"; heuteBereit(heuteBauen);   /* PLAN 1222 : seulement déposé ; calculé clé fix:planspiel_stand_heute_1222 AN */
 export { quellenLesen } from "./quellen.js";
 import { werteAus } from "./werte.js";
 import { quellenLesen, rechteAus, schritteAus, LESER } from "./quellen.js";

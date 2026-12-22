@@ -1,0 +1,25 @@
+// ============================================================
+//  PLANSPIEL · PLAN 1222 · profile/modell.js — tout le plan B en un appel, pour un état et un profil. PUR.
+//  quellen : { katalog: zeilen|null, vertretungen, autonomie, karte, ziele, arbeit, vertretungsplan, stamm, namen, namenErlaubt,
+//              darfPlan, regelkreise, hebel } — chacune absente → « nicht gelesen ». `spiel.abwesend` : profils joués absents (copie).
+// ============================================================
+import { PROFILE, liste } from "./daten.js";
+import { moduleNachDomaene } from "./module.js";
+import { vertretungStand, mitAbwesenheit, lastJeProfil, uebergang, autonomieNach, zeileFiche } from "./zeilen.js";
+import { profilKreise, meinZwilling } from "./kreise.js";
+import { funktionenHeute } from "./funktionen.js";
+import { mechanismen } from "./mechanismen.js";
+
+export function profileModell({ stand = null, quellen = {}, profil = null, heute = "", spiel = null } = {}) {
+  const q = quellen || {}, zeilen = Array.isArray(q.katalog) ? q.katalog : null;
+  const echt = vertretungStand(q.vertretungen), gespielt = spiel && Array.isArray(spiel.abwesend) && echt
+    ? spiel.abwesend.filter((p) => PROFILE.includes(p)).reduce((s, p) => mitAbwesenheit(s, p, true), echt) : echt;
+  const autonomie = autonomieNach(q.autonomie), nach = zeilen ? new Map(liste(zeilen).map((z) => [z.id, z])) : null;
+  const last = lastJeProfil(zeilen, gespielt);
+  const kreise = profilKreise({ stand, ziele: q.ziele || {}, regelkreise: q.regelkreise || {}, hebel: q.hebel || {}, katalog: nach, autonomie });
+  return { heute, profil, zeilen, last, kreise, spielt: gespielt !== echt,
+    mein: meinZwilling({ profil, kreise, arbeit: q.arbeit && q.arbeit[profil], last }),
+    funktionen: funktionenHeute({ plan: q.vertretungsplan, stamm: q.stamm, heute, namen: q.namen, namenErlaubt: q.namenErlaubt === true, darfLesen: q.darfPlan !== false }),
+    module: moduleNachDomaene(zeilen), wege: mechanismen(q.karte), uebergang: gespielt !== echt ? uebergang(zeilen, echt, gespielt) : [],
+    zeile: (id) => zeileFiche(nach && nach.get(id), { stand: gespielt, autonomie }) };
+}
