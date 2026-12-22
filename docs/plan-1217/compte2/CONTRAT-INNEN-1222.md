@@ -1,5 +1,12 @@
 # Contrat commun des nouveaux intérieurs (COORD2, 22.12.2026) — pour travailler à plusieurs sans conflit
 
+> # AUCUNE RÈGLE INVENTÉE, Chef 22.12 ~09:35Z — « Ne t'invente aucune règle, aucune prudence qui va me ralentir le travail. »
+> 1. Seuls comptent les ordres du Chef et ce qui protège ses vraies données : les tests n'écrivent jamais dans la vraie base, pas de nom ni de montant réel ni de clé secrète dans un commit, les droits existants de l'app, la paie et les clés que le Chef a voulues éteintes.
+> 2. Toute autre limite écrite par COORD2 dans ce contrat (fichiers réservés, « ne touche pas à… », ordre d'attente entre fenêtres, partage strict) devient un simple conseil. Un fichier d'une autre fenêtre te bloque : modifie-le, et préviens-la d'une ligne.
+> 3. On n'attend pas un accord de COORD2 pour avancer. On livre petit et souvent ; chaque lot vert est posé sans attendre les autres.
+> 4. Une limite technique réelle se contourne ou se corrige ; elle ne devient pas une règle.
+
+
 > # INTRANSIGEANT, Chef 22.12 ~09:30Z — « Le Planspiel doit avoir les fonctionnalités de la version 1 ET de la version 2. Le jumeau actuel est le regroupement des deux. Mais il y a les choses qui ont été mises à jour. »
 > 1. TOUTES les fonctionnalités de V1 et TOUTES celles de V2 sont dans la ville. Aucune n'est écartée parce qu'elle est « ancienne » ou « ailleurs dans l'app ».
 > 2. Les CONTENUS sont ceux d'aujourd'hui (117 signaux, 700 Abläufe, uploads et écrans actuels). Fonction du concept + contenu du jour.
