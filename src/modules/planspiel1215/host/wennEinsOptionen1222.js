@@ -71,7 +71,7 @@ const zaehlen = (posten) => { const m = new Map(); for (const p of posten) m.set
 export async function optionenRechnen(b, ereignisse, r0, { rechnen, weiter = () => true } = {}) {
   const spiel = (eingriff) => durchspielenAsync(b, ereignisse, rechnen, eingriff);
   const out = [], sicht = new Set();
-  const dazu = (id, name, satz, r) => { if (!r || r.fehler || out.length >= 3) return false; const f = fingerabdruck(r); if (sicht.has(f)) return false; sicht.add(f); out.push({ id, name, satz, r, k: kennzahlen(b, r) }); return true; };
+  const dazu = (id, name, satz, r) => { if (!r || r.fehler || out.length >= 3) return false; const f = fingerabdruck(r); if (sicht.has(f)) return false; sicht.add(f); const ids = [...r.roh.je.values()].flatMap((x) => x.ersatz).filter((y) => !String(y).startsWith(FIKTIV)); out.push({ id, name, satz, r, k: kennzahlen(b, r), wer: ids.length ? namenKurz(b, ids) : "" }); return true; };
   const ersatz0 = [...r0.roh.je.values()].flatMap((x) => x.ersatz.map((rid) => ({ rid, von: x.segment.von }))), verloren = neuUnmoeglich(r0);
   dazu("ersatz", ersatz0.length ? "Ersatz" : "Plan lassen", ersatz0.length ? `Der Plan bleibt. Es ${new Set(ersatz0.map((x) => x.rid)).size === 1 ? "springt" : "springen"} ein: ${namenKurz(b, ersatz0.map((x) => x.rid))}.` : "Der Plan bleibt, niemand springt ein.", r0);
   let geprueft = 0, moeglich = 0, abgebrochen = false;
@@ -103,15 +103,15 @@ export async function optionenRechnen(b, ereignisse, r0, { rechnen, weiter = () 
     for (let i = 0; i < 2; i += 1) {
       const da = out[out.length - 1].r, jetzt = [...da.roh.je.values()].flatMap((x) => x.ersatz.map((rid) => ({ rid, von: x.segment.von }))), versuche = [[...ohne, ...jetzt], ...(jetzt.length > 1 ? jetzt.slice(0, 3).map((x) => [...ohne, x]) : [])];
       let gut = null;
-      for (const o of versuche) { if (!weiter()) { abgebrochen = true; break; } const r = await spiel({ ohne: o }); if (r && !r.fehler && !neuUnmoeglich(r).length) { gut = { r, o }; break; } }
+      for (const o of versuche) { if (!weiter()) { abgebrochen = true; break; } const r = await spiel({ ohne: o }); const k = r && !r.fehler ? kennzahlen(b, r) : null; if (k && k.bestaetigen > 0 && k.verlust <= out[0].k.verlust && !neuUnmoeglich(r).length) { gut = { r, o }; break; } }
       if (!gut) break;
       const ids = [...gut.r.roh.je.values()].flatMap((x) => x.ersatz);
-      if (!dazu(`ersatz${i + 2}`, "Anderer Ersatz", `Der Plan bleibt. Es ${new Set(ids).size === 1 ? "springt" : "springen"} ein: ${namenKurz(b, ids)}.`, gut.r)) break;
+      if (!dazu(`ersatz${i + 2}`, i ? "Noch ein Ersatz" : "Anderer Ersatz", `Der Plan bleibt. Es ${new Set(ids).size === 1 ? "springt" : "springen"} ein: ${namenKurz(b, ids)}.`, gut.r)) break;
       ohne = gut.o;
     }
   }
-  // recommandée : le moins d'heures non couvertes par l'équipe, puis le moins d'aide extérieure (rien n'est promis), puis le moins de personnes changées
-  const besser = (p, q) => p.k.verlust - q.k.verlust || p.k.fiktiv - q.k.fiktiv || p.k.geaendert - q.k.geaendert;
+  // recommandée : le moins d'heures non couvertes par l'équipe ; à égalité jamais d'annulation (le client garde sa Schicht), puis le moins d'aide extérieure (rien n'est promis), puis le moins de personnes changées
+  const besser = (p, q) => p.k.verlust - q.k.verlust || p.k.abgesagt - q.k.abgesagt || p.k.fiktiv - q.k.fiktiv || p.k.geaendert - q.k.geaendert;
   const beste = out.reduce((m, o) => (!m || besser(o, m) < 0 ? o : m), null);
   return { optionen: out.map((o) => ({ ...o, empfohlen: out.length > 1 && o === beste })), tauschGeprueft: geprueft, tauschMoeglich: moeglich, abgebrochen };
 }
