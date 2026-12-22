@@ -103,7 +103,7 @@ export const E22_CSS = `
 .e22-getan{flex:1 1 12rem;min-width:0}
 .e22 :is(button,input):focus-visible{outline:.125rem solid var(--psd-wahl);outline-offset:.125rem}
 @media (hover:hover){:is(.e22-ziele,.e22-profile)>li>button:hover>span,.e22-link:hover{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}.e22-pm:not(:disabled):hover,.e22-wahl:hover{background:var(--psd-hoch)}}
-@media (max-width:30rem){.ps1215-tor .ps1215 .pl-in-app .pl-seite:has(.e22):not(.klein){height:min(78%,46rem)}.e22 .psd-reiter{display:grid;grid-template-columns:auto 1fr;column-gap:var(--psd-a5);row-gap:0}.e22 .psd-reiter>[role="tab"]{justify-self:start}.e22-leiste .psd-knopf[data-art="haupt"]{flex:1 1 auto}.e22-leiste>div:not(.e22-getan){flex:1 1 100%}.e22-zahl{max-width:none}}
+@media (max-width:30rem){.e22 .psd-reiter{display:grid;grid-template-columns:auto 1fr;column-gap:var(--psd-a5);row-gap:0}.e22 .psd-reiter>[role="tab"]{justify-self:start}.e22-leiste .psd-knopf[data-art="haupt"]{flex:1 1 auto}.e22-leiste>div:not(.e22-getan){flex:1 1 100%}.e22-zahl{max-width:none}}
 `;
 export function stilSetzen(dok = typeof document !== "undefined" ? document : null) {
   if (!dok || !dok.head || dok.getElementById(E22_STIL_ID)) return;
