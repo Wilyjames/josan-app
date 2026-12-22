@@ -32,7 +32,8 @@
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- 05:51Z : voisins h88 UTC 19 verts sur ~23, 0 rouge (le banc P1 est absent, normal) ; Berlin ensuite.
+- 06:00Z : P2 et P3 POUSSÉES (p2 @ 0921c957d5, p3 @ b651821887, base h88). Voisins h88 : UTC 22 verts / 0 rouge ;
+  Berlin 13 verts sur ~23, 0 rouge. Ensuite lot_fini ×2 et PRÊT.
 
 ## 5. Prochaines étapes
 1. Voisins verts → push P2, P3 → lot_fini ×2 → PRÊT ×2 → message COORD2.
