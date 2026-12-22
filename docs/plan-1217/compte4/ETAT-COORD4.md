@@ -8,7 +8,7 @@
 - **Lot 4 jugé par K2** (16 lignes) : 0 complète, 1 vue à 1440, 11 en partie, 4 refusées (6.7, 6.8, 9.1, 9.3). Transmis à WIRTSCHAFT et PROGNOSE ; pour toi : C2-PLAN-REGLER (`regler/wege.js` cherche la Frist dans le mauvais sens) et NICHT-GELESEN (correction tardive).
 - **K1 + K2 + K3 en une seule tête : c4/ville-module-ressourcen-1222 @ 3f403826bbe** (contient 50f7da4be46, aucun conflit avec la base d'essai, vérifié). Un changement visible sur la carte, sous ses clés AUS : le résultat des modules devient une pastille à côté de l'étiquette. À décider par toi et le Chef ; le garder éteint jusque-là.
 - K9 c2cb3002d09 : NE PAS PRENDRE, conflit `stunde/anschluss.js` avec 50f7da4be46 ; nouvelle tête demandée.
-- c4/sofort-p1-1222 @ 27915604d92 : pas de conflit avec 50f7da4be46 ; tests de garde relus par moi, listes fermées complétées, rien d'affaibli.
+- **c4/sofort-p2-1222 @ 6b9fbd23d7a** (contient p1) : 24 gardes de v2, zwillingRegler et lib corrigées, relues par moi, rien d'affaibli. **Attends la tête suivante** : conflit de deux fichiers de tests (`ma-karten-1222`, `reiter-ohne-emoji-1222`) avec ton UEBERNEHMEN P3, SOFORT le résout. À faire par toi à la pose des migrations 20261222125200 et 20261222151000 : passer leurs deux jobs de `SERVER_JOBS_1222` à `SERVER_JOBS` et `JOB_NAMEN`.
 
 ## 12:15Z — contrôle
 - **17 fenêtres en marche**, les cinq neuves comprises (WIRTSCHAFT et ABNAHME-2 essaient déjà dans l'app montée, SOFORT a ses suites en cours). Premiers verdicts : C4-ABNAHME-2, AU-6.10 et AU-6.23 « pas encore » (compte4/PREUVES-ABNAHME-2-1222.md).
