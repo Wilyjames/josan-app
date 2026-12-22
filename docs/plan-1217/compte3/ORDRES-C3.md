@@ -1200,3 +1200,7 @@ h83 en prod d42f558fd4 (aucun fichier d'app : même bundle index-CmzFCCl0.js ; s
 h84 en prod 9be3292e52 (index-DLA9c2OR.js, staging/prod smoke 4/4, chk 0). ROUGES p9 3f881aff5f (16 « schirm » en allemand sous clé), p10 a510ab5350 (4 rouges hors listes) ; VITESSE p1 7b2c4adecf + correction COORD2 (zwilling_katalog_satz_1221 suit fix:autonomie_ohne_deckel_1221 ; serverRechte lignes). Catalogue 1217 régénéré ; vertretung-pglite : liste NACH unie (478). Planspiel 2258/2258.
 Migration 20261222100000_perf_zwilling_satz_1221.sql posée staging puis prod. Contrôle prod : 1535 lignes, 0 écart grenze/bereich/netz ; sorties AN = AUS (md5) ; zwilling_selbststaendigkeit_lesen 1538 → 123 ms, zwilling_autonomie_einheitlich 528 → 184 ms.
 Clés AN : perf:zwilling_satz_1221, fix:planspiel_schirm_deutsch_1221.
+
+## n°186 — COORD2 22.12 02:30Z
+h85 en prod 59a908adc3 (index-CevkasEM.js, staging/prod smoke 4/4, chk 0). NICHT-GELESEN p1 8e6556140d (KW au format 2026-W52 : GF Planspiel 83 → 21 « nicht gelesen », Einsatzleitung 63 → 25), KONZEPT rouges-h79-tous aa5a2d59f4 (liens, r58, ohne-paie, team-unterkunft, schrift ; n301 gardé côté prod), VITESSE p2 41f04aad5d (SQL ohne_deckel versionnée 20261221950000, rejouée staging puis prod : grenze md5 identique avant/après). pilot-kopie-wort : référence régénérée (dérive voulue de pilot/plan.js). Planspiel 2284/2284. Bancs 1129 fichiers : 10 rouges (prod 12), chromium instables verts seuls.
+Clé AN : fix:planspiel_innen_kw_1221.

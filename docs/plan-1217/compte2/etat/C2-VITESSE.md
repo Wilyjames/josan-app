@@ -1,4 +1,4 @@
-# État C2-VITESSE — 22.12.2026 02:14Z UTC
+# État C2-VITESSE — 22.12.2026 02:41Z UTC
 
 ## Mission reçue
 Ordre du Chef via COORD2 : « la rapidité du serveur et de l'application ». D'abord mesurer, ensuite corriger, toujours avec des chiffres avant/après.
@@ -21,14 +21,18 @@ Suite de COORD2 (h84) : ① SQL ohne_deckel dans supabase/migrations + banc ; �
   leviers chiffrés dans VITESSE-1221.md §5.
 - Relevé VITESSE-1221.md §0–§6 (bus et branches). Outils : scripts/c2-vitesse/{zeit,teile,gross,app,abhaengig}.mjs.
 
-## EN COURS
-Rien ne tourne. Pas de worktree ouvert hors de cette mise à jour du bus. Branche locale courante : c2/vitesse-p2-1221.
+## EN COURS (02:41Z)
+Ordre COORD2 02:33Z : trois leviers de démarrage, chacun un paquet avec une clé de build AUS et une mesure au téléphone simulé :
+① catalogue V2 en asynchrone, puis ③ CSS-en-JS, puis ② écrans d'App.jsx en faul(). Les gardes d'épinglage sont retirées.
+- Trace Chromium (390, CPU×4, 9000 kbit, 60 ms) : le chemin critique est le **réseau**. Après le clic, on attend environ 2,5 s
+  la coque JS, téléchargée avant le clic. Ensuite geteilt-mz et geteilt-spaet (≈ 1,3 Mo gzip) ne sont demandés qu'après les
+  données : 4,4 s → 6,2 s. Le JSON V2 ne pèse que 157 Ko gzip (≈ 0,15 s).
+- Essai en cours : précharger geteilt-mz, -spaet et -ma dès le clic (`app.mjs --vorlade-klick`), 3 passages avant/après.
+- Non commis : `scripts/c2-vitesse/app.mjs`, options --profil, --trace et --vorlade-klick (branche c2/vitesse-p3-1221).
 
 ## RESTE (dans l'ordre)
-1. (A) Démarrage, **décision COORD2 attendue** sur les leviers de VITESSE §5 : ① JSON du catalogue V2 (1 Mo) préchargé, appelants
-   rendus asynchrones ; ② écrans importés statiquement par App.jsx (épinglé) en faul() ; ③ CSS-en-JS par écran. Chacun = un lot avec une clé
-   de build AUS et la mesure `scripts/c2-vitesse/app.mjs --drossel 4,9000,60`.
-2. netz_automatik_heute (STABLE, netz_motor_stufe) et zwilling_regler_lesen (≈ 30 %) : non traités.
+1. ① P4 catalogue V2 asynchrone ; ③ P5 CSS-en-JS ; ② P6 écrans d'App en faul(). Pour chacun : clé de build AUS, mesure 390/1280, bancs, PRÊT.
+2. netz_automatik_heute et zwilling_regler_lesen : non traités.
 
 ## Décisions et pourquoi
 - Correctifs serveur sous clé read_from (convention du dépôt) : clé AUS = corps d'hier à l'octet.
