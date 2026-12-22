@@ -5,6 +5,7 @@
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
 import { std, wannDe, schichtName, datumDe } from "./zeit.js";
 import { ART_WORT } from "./quellen.js";
+import { schrittSatz } from "./lage.js";
 import { berlinTeile } from "../../../../v2/kern/zeit.js";
 
 export const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -36,6 +37,7 @@ function distinktInnen(M) {
   if (d.ursachen.length) T.push(`<div class="pl-liste">${d.ursachen.map((u) => zeile(u.ursache, `${wer(u.profil)} · ${schichten(u.schichten.length)} · nur diese gelöst: ${u.gewinn ? `${std(u.gewinn)} zurück` : "0 Std., es fehlt noch etwas anderes"}`, `<em>${esc(std(u.minuten))}</em>`)).join("")}</div>`);
   if (d.teamMinuten > d.minuten) T.push(hinweis("Fehlt einer, kann das ganze Team nicht arbeiten. Darum kommen mehr Stunden zurück, als direkt fehlen."));
   if (d.schichten.length) T.push(h4("Dieselben Schichten für alle Büros"), schichtListe(d.schichten, (x) => schichtZeile(x.s, x.ursachen.map((u) => `${u.ursache} (${wer(u.profil)})`).join(" · "), marke("rot", n(x.ursachen.length, "Ursache", "Ursachen")))));
+  if (M.vier.posten) { const v = M.vier; T.push(h4("Offen vor uns, vier verschiedene Zahlen"), `<dl class="pl-dl vc-dl">${[["Offene Posten", v.posten], ["Gruppen mit Lücke (Baustelle, Tag, Zeit, Funktion)", v.gruppen], ["Verschiedene Personen im Plan", v.ohnePerson ? `mindestens ${v.personen}` : v.personen], ["Offene Stunden", std(v.minuten)]].map(([x, y]) => `<div><dt>${esc(x)}</dt><dd>${esc(y)}</dd></div>`).join("")}</dl>`); }
   if (d.nichtGelesen.length) T.push(hinweis(`Nicht gelesen, also nicht mitgezählt: ${d.nichtGelesen.join(", ")}.`));
   if (a.leitstand || a.inFaellen.length) {
     T.push(h4(`Abgleich mit dem Leitstand (${M.stand.fenster.text})`));
@@ -56,7 +58,7 @@ function fristUnter(k, x, f) {
 function fristInnen(M, nr, offen) {
   const f = M.fristen.find((x) => x.nr === nr); if (!f) return "";
   const da = Object.keys(STAND).filter((k) => f[k].minuten);
-  const Z = da.map((k) => klapp(`g${nr}.${k}`, STAND[k][0], marke(STAND[k][1], std(f[k].minuten)), hinweis(fristUnter(k, f[k], f)) + schichtListe(f[k].liste, (x) => schichtZeile(x.s, `Frist ${wannDe(x.faelligAm)}`, `<em>${esc(std(x.s.stunden * 60))}</em>`)), offen));
+  const Z = da.map((k) => klapp(`g${nr}.${k}`, STAND[k][0], marke(STAND[k][1], std(f[k].minuten)), hinweis(fristUnter(k, f[k], f)) + schichtListe(f[k].liste, (x) => schichtZeile(x.s, schrittSatz(M.schritt(x.s)) || `Frist ${wannDe(x.faelligAm)}`, `<em>${esc(std(x.s.stunden * 60))}</em>`)), offen));
   return h4("Wartet oder zu spät?") + (Z.length ? Z.join("") : satz("Nichts offen: alles, was fällig war, ist da.")) + hinweis(`Frist: ${f.regel}. Vorher heißt es „wartet“, erst danach „überfällig“.`);
 }
 function fristSumme(M) { return M.fristen.reduce((a, f) => ({ spaet: a.spaet + f.ueberfaellig.minuten, warten: a.warten + f.wartet.minuten }), { spaet: 0, warten: 0 }); }

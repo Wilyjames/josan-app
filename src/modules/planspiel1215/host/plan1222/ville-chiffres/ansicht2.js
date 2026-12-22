@@ -4,6 +4,7 @@
 import { std, wannDe, schichtName, datumDe } from "./zeit.js";
 import { esc, marke, klapp, zeile, h4, satz, hinweis, schichtListe, schichtZeile, schichten, uhr } from "./ansicht.js";
 import { fensterTage } from "./vergleich.js";
+import { schrittSatz } from "./lage.js";
 
 // ---------- 6.6 ----------
 const tage = (x) => { const t = fensterTage(x.fenster); return t.von === t.bis ? datumDe(t.von) : `${datumDe(t.von)} bis ${datumDe(t.bis)}`; };
@@ -52,7 +53,7 @@ function knoten(x, M, offen, pre) {
 const ast = (titel, l, M, offen, pre) => h4(titel) + `<ol class="vc-baum">${l.map((x) => knoten(x, M, offen, pre)).join("")}</ol>`;
 export function warumSchichtInnen(W, M, offen, kaputt = false) {
   const z = W.zaehler, pre = "wa";
-  return zurueck + h4("Warum?") + `<div class="pl-liste">${zeile(schichtName(W.s), `${std(W.s.stunden * 60)} · ${z.geprueft} geprüft, ${z.offen} offen, ${z.unbekannt} nicht gelesen`, z.rot ? marke("rot", `${z.rot} ${z.rot === 1 ? "fehlt" : "fehlen"}`) : z.offen || z.unbekannt ? marke("warten", "offen") : marke("gut", "alles geprüft"))}</div>`
+  return zurueck + h4("Warum?") + `<div class="pl-liste">${zeile(schichtName(W.s), `${std(W.s.stunden * 60)} · ${z.geprueft} geprüft, ${z.offen} offen, ${z.unbekannt} nicht gelesen`, z.rot ? marke("rot", `${z.rot} ${z.rot === 1 ? "fehlt" : "fehlen"}`) : z.offen || z.unbekannt ? marke("warten", "offen") : marke("gut", "alles geprüft"))}</div>` + satz(schrittSatz(M.schritt(W.s)))
     + (W.ungelesenGraph ? hinweis(kaputt ? "Fahrzeuge, Betten und Material: nicht gelesen." : "Fahrzeuge, Betten und Material werden noch gelesen.") : "")
     + ast("Woher sie kommt", W.stamm, M, offen, pre) + ast("Was sie braucht, alles davon", W.braucht, M, offen, pre) + (W.ersatz ? ast("Wenn jemand fehlt", [W.ersatz], M, offen, pre) : "") + ast("Was daraus wird", W.danach, M, offen, pre)
     + (W.naechste && W.naechste.length ? h4("Wartet danach auf dasselbe") + `<div class="pl-liste">${W.naechste.map((x) => zeile(x.ding.name, `teilt: ${[...new Set(x.wege)].join(", ")}`, "", x.einsatz ? `data-vc-schicht="${esc(x.einsatz)}"` : "")).join("")}</div>` : "");
