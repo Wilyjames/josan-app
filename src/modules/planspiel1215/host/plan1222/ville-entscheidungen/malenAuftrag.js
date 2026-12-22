@@ -1,5 +1,6 @@
 // PLANSPIEL 1222 · K10 — le dessin de « Einen Auftrag annehmen » : la saisie par boutons, puis la réponse au client. PUR.
 import { esc, h4, knopf, klappe, kopf, marke, satz, zeile } from "./malen.js";
+import { abBlock, rahmenWahl } from "./malenAB.js";
 import { UHRZEITEN, MAX_TAGE, tagText } from "./auftrag.js";
 
 const ART = { ja: ["ok", "✓"], bedingt: ["offen", "!"], nein: ["rot", "✕"] };
@@ -16,6 +17,7 @@ export function auftragBlock(a, auf) {
     + reihe("Termin", [knopf("a:fest:", "verhandelbar", { an: !E.fest }), ...a.tage.map((d) => knopf(`a:fest:${d}`, tagText(d), { an: E.fest === d }))])
     + reihe("Dazu nötig", [knopf("a:fahrzeug", "Fahrzeug", { an: E.fahrzeug }), knopf("a:unterkunft", "Unterkunft", { an: E.unterkunft })])
     + reihe("Kunde will Antwort bis", [knopf("a:frist:", "nicht gesagt", { an: !E.frist }), ...a.fristen.map((d) => knopf(`a:frist:${d}`, tagText(d), { an: E.frist === d }))])
+    + rahmenWahl(E)
     + `<div class="k10-reihe">${knopf("a:rechnen", a.laeuft ? "Wird gerechnet …" : "Durchrechnen")}</div>`;
   if (!a.spalten.length || !a.antwort) return `${satz("Stell ein, was der Kunde will. Die Stadt rechnet es zusätzlich zur ganzen Woche.")}${wahl}${a.hinweis ? satz(a.hinweis) : ""}`;
   const r = a.antwort, [farbe, zeichen] = ART[r.art], x = r.start;
@@ -24,5 +26,5 @@ export function auftragBlock(a, auf) {
     + (r.bedingungen.length ? h4(r.art === "nein" ? "Was fehlt" : "Bedingungen für das Angebot") + `<div class="pl-liste">${r.bedingungen.map((b) => zeile(b, "")).join("")}</div>` : "")
     + klappe("a:team", auf, kopf("Das ganze Team", x.tag), `<div class="k10-innen">${x.team.map((t) => `${x.team.length > 1 ? h4(t.tag) : ""}<div class="pl-liste">${t.posten.map((p) => zeile(p.funktion, p.wer ? `${p.wer}${p.vorbehalt ? `: ${p.vorbehalt}` : ""}` : "niemand mehr frei", marke(...(p.wer ? (p.sicher ? ["ok", "✓", "frei"] : ["offen", "!", "zu bestätigen"]) : ["rot", "✕", "fehlt"])))).join("")}</div>`).join("")}</div>`)
     + (a.spalten.length > 1 ? klappe("a:tage", auf, kopf("Jeder Tag einzeln", `${a.spalten.filter((s) => s.zustand !== "nicht_moeglich").length} von ${a.spalten.length} Tagen möglich`), `<div class="pl-liste">${a.spalten.map((s) => zeile(s.tag, s.fehlt.length ? `Es fehlt: ${s.fehlt.map((f) => f.funktion).join(", ")}` : s.schlechter.length ? `Dann leidet: ${s.schlechter.join("; ")}` : "Das ganze Team ist frei", marke(...TAG[s.zustand]))).join("")}</div>`) : "")
-    + satz("Nur gerechnet. Es ist nichts gebucht und nichts zugesagt.", "pl-hinweis") + `</div>` + klappe("a:wahl", auf, kopf("Auftrag ändern", `${uhr(E.uhr)}, ${Object.entries(E.posten).filter(([, n]) => n).map(([c, n]) => `${n} × ${(fn.get(c) || { text: c }).text}`).join(", ")}`), `<div class="k10-innen">${wahl}</div>`);
+    + abBlock(a, auf) + satz("Nur gerechnet. Es ist nichts gebucht und nichts zugesagt.", "pl-hinweis") + `</div>` + klappe("a:wahl", auf, kopf("Auftrag ändern", `${uhr(E.uhr)}, ${Object.entries(E.posten).filter(([, n]) => n).map(([c, n]) => `${n} × ${(fn.get(c) || { text: c }).text}`).join(", ")}`), `<div class="k10-innen">${wahl}</div>`);
 }
