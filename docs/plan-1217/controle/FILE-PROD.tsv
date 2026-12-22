@@ -830,3 +830,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-21T23:53Z	reprise/c2-hotfix-h82-1221	e11eeda2b2	COORD2	C2	CONTROLE-OK	-	planspiel:konzept_inverse_1221,planspiel:konzept_krise_1640_1221,planspiel:konzept_neu_ab_1221	base 36289ec230 (21 commits)
 2026-12-22T00:05Z	c2/rouges-urgent-p3-1221	225ea922fd	COORD2	C2	CONTROLE-OK	-	-	base 36289ec230 (1 commits)
 2026-12-22T00:12Z	c2/rouges-urgent-p4-1221	a2f79f6c26	COORD2	C2	CONTROLE-OK	-	-	base 36289ec230 (1 commits)
+2026-12-22T00:26Z	c2/rouges-suite-p9-1221	3f881aff5f	C2-ROUGES	COORD2	CONTROLE-OK	-	fix:planspiel_schirm_deutsch_1221	base 042658976e (1 commits)
