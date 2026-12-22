@@ -119,8 +119,7 @@ export function materialPruefen({ bedarfe = [], artikel = null, reservierungen =
       }
     }
   }
-  const ohneNach = nach && anfragen.some((x) => x.fehltMax > 0) ? materialPruefen({ bedarfe, artikel, reservierungen, quellen }, 0).verdikte : null;   // R49 : ce qui manquerait même sans transfert
-  const verdikte = [];
+  const verdikte = []; const ohneNach = nach && anfragen.some((x) => x.fehltMax > 0) ? materialPruefen({ bedarfe, artikel, reservierungen, quellen }, 0).verdikte : null;   // R49 : ce qui manquerait même sans transfert
   for (const b of liste) {
     const gruende = [], fehlend = [];
     let zustand = ZUSTAND.BEREIT;
@@ -147,8 +146,7 @@ export function materialPruefen({ bedarfe = [], artikel = null, reservierungen =
       if (doppelt) gruende.push({ code: "MAT_DOPPELT", text: `${p.name}: ${MAT_TEXT.DOPPELT} (${p.einzeln.join(" + ")} = ${p.menge})`, quelle: "bedarf" });
       if (fehlt > 0) {
         fehlend.push({ typ: "artikel", artikelId: p.artikelId, segment: { ...b.segment }, anzahl: Math.ceil(fehlt) });
-        gruende.push({ code: "MAT_FEHLT", text: `${p.name}: ${p.menge} gebraucht, ${R2(p.menge - fehlt)} frei — ${fehlt} ${fehlt === 1 ? "fehlt" : "fehlen"}`, quelle: "artikel" });
-        if (ohneNach && !(ohneNach[verdikte.length].positionen[positionen.length].fehlt > 0)) gruende.push({ code: "MAT_TRANSFER", text: `${p.name}: ${TRANSFER_TEXT}`, quelle: "artikel" });
+        gruende.push({ code: "MAT_FEHLT", text: `${p.name}: ${p.menge} gebraucht, ${R2(p.menge - fehlt)} frei — ${fehlt} ${fehlt === 1 ? "fehlt" : "fehlen"}`, quelle: "artikel" }); if (ohneNach && !(ohneNach[verdikte.length].positionen[positionen.length].fehlt > 0)) gruende.push({ code: "MAT_TRANSFER", text: `${p.name}: ${TRANSFER_TEXT}`, quelle: "artikel" });
         // le manque vient-il seulement des lignes en double ? (une seule ligne, la plus grande, tiendrait-elle ?)
         const nurDoppelt = doppelt && Math.max(...p.einzeln) <= R2(p.menge - fehlt);
         const nurTransfer = x && x.ausAndererBaustelle >= fehlt;
