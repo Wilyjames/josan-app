@@ -5,7 +5,7 @@ const M = modell(opt()), A = modell(opt({ ma: "m1" }));
 describe("Mitarbeiter : qui peut travailler", () => {
   it("toute l'équipe, par état ; l'absence sans motif", () => {
     vertragPruefen(M); expect(M.objekte).toHaveLength(5);
-    expect(obj(M, "mitarbeiter:m3")).toMatchObject({ stufe: "besetzung", zustand: "blockiert", grund: "Verfügbar: abwesend am 17.12.2026.", frist: "17.12.2026" }); expect(gesten(obj(M, "mitarbeiter:m3"))).toEqual(["ersatz", "akte"]);
+    expect(obj(M, "mitarbeiter:m3")).toMatchObject({ stufe: "besetzung", zustand: "blockiert", grund: "Abwesend am 17.12.2026.", frist: "17.12.2026" }); expect(gesten(obj(M, "mitarbeiter:m3"))).toEqual(["ersatz", "akte"]);
     expect(obj(M, "mitarbeiter:m5")).toMatchObject({ stufe: "abwesend", zustand: "ok", grund: "Abwesend an 1 Tag dieser Woche." }); expect(gesten(obj(M, "mitarbeiter:m5"))).toEqual(["akte"]);
     expect(obj(M, "mitarbeiter:m4").stufe).toBe("bereit"); expect(bed(obj(M, "mitarbeiter:m2"), "doppelt").zustand).toBe("blockiert");
   });

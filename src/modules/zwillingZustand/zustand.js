@@ -134,7 +134,7 @@ const abdruck = (m) => JSON.stringify([m.gemessen, m.fakten.map((f) => [f.id, f.
 /** Appelé à chaque calcul de la file (clé AN) : retient la dernière mesure et la publie plus tard. */
 export function zustandBeobachten(messung, { jetzt = Date.now(), planen = (f, ms) => setTimeout(f, ms) } = {}) {
   if (!messung || !messung.gemessen.length) return false;
-  const a = abdruck(messung);
+  GEMESSEN = messung; const a = abdruck(messung);
   if (a === letzterAbdruck && !(pulsAn() && letzteZeit > 0 && jetzt - letzteZeit >= PULS_MS)) return false;   // K-R8 : AUS → comme hier
   wartend = messung;
   const warte = Math.max(0, letzteZeit + MELDEN_MS - jetzt);
@@ -159,9 +159,13 @@ export async function zustandJetztMelden() {
   } catch { return null; }
 }
 /** Bancs : remet la publication à zéro. */
-export function _zustandZuruecksetzen() { letzterAbdruck = ""; letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; }
+export function _zustandZuruecksetzen() { letzterAbdruck = ""; letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMESSEN = null; }
 // K-R8 (C3, 19.12) — le pouls (utilisé par zustandBeobachten, plus haut) : sous concept:v2_ueberwachung_server_1219 AN, une mesure INCHANGÉE est republiée au plus toutes les 30 min,
 // pour que le gardien serveur (20261219691900) distingue « ohne Messung » d'une situation stable. AUS : seulement quand la mesure change, comme hier.
 export const PULS_MS = 30 * 60 * 1000;
 export const UEBERWACHUNG_SERVER_SCHALTER = "concept:v2_ueberwachung_server_1219";
 const pulsAn = () => { try { return schalterAn(UEBERWACHUNG_SERVER_SCHALTER) === true; } catch { return false; } };
+// PLAN 1222 (22.12) — ce que ce navigateur a mesuré, pour l'état commun du Planspiel (en bas : les lignes citées plus haut ne bougent pas)
+let GEMESSEN = null;   // la dernière mesure de ce navigateur (rien n'en sort de plus : lue par gemesseneRegeln)
+/** PLAN 1222 — les règles dont une source a répondu ici → { [regel]: nombre de faits ouverts } ; null = rien de mesuré. Une règle absente n'est PAS « 0 ». */
+export const gemesseneRegeln = () => (GEMESSEN ? Object.fromEntries(GEMESSEN.gemessen.map((r) => [r, GEMESSEN.fakten.filter((f) => f.regel === r).length])) : null);

@@ -8,6 +8,7 @@
 //   · dazu(app)  → (facultatif) des props relues à chaque rendu (une source déjà lue par le Planspiel).
 //  Toutes les clés AUS : piedFuer rend null, rien n'est chargé, la couche ne reçoit aucun pied → Planspiel à l'octet.
 //   · stadtOffen(app, profil) → (facultatif) appelé quand la ville a lu ses données, clé AN seulement (22.12).
+//   · oben(id)   → (facultatif) vrai : posé AU-DESSUS de l'intérieur, pas dessous (22.12, K7). Chaque pied reçoit `onZiel` (ouvrir un lieu).
 //  Plusieurs pieds AN pour le même lieu (22.12) : tous sont posés, l'un sous l'autre (`rang`, facultatif, puis le nom du fichier) ;
 //  un pied qui ne se charge pas ou qui casse laisse les autres. Un seul : exactement comme avant.
 //  PUR : aucune lecture, aucune écriture.
@@ -26,10 +27,10 @@ class Halt extends Component {
   render() { return this.state.weg ? null : this.props.children; }
 }
 /** Plusieurs pieds en un seul : chacun garde ses props, son import et son `dazu`. */
-function zusammen(treffer) {
+export function piedsZusammen(treffer) {
   const dazu = (app) => ({ dazuJe: treffer.map(({ pied }) => { try { return (typeof pied.dazu === "function" && pied.dazu(app)) || {}; } catch { return {}; } }) });
-  const laden = () => Promise.all(treffer.map(({ pied }) => Promise.resolve().then(() => pied.laden()).catch(() => null))).then((teile) => function Pieds({ dazuJe = [] }) {
-    return teile.map((T, i) => (typeof T === "function" ? createElement(Halt, { key: i }, createElement(T, { ...treffer[i].props, ...(dazuJe[i] || {}) })) : null));
+  const laden = () => Promise.all(treffer.map(({ pied }) => Promise.resolve().then(() => pied.laden()).catch(() => null))).then((teile) => function Pieds({ dazuJe = [], onZiel = null }) {
+    return teile.map((T, i) => (typeof T === "function" ? createElement(Halt, { key: i }, createElement(T, { ...treffer[i].props, ...(dazuJe[i] || {}), onZiel })) : null));
   });
   return { pied: { passt: () => ({}), an: () => true, laden, dazu }, props: {} };
 }
@@ -43,8 +44,10 @@ export function piedFuer(id, { an = null, pieds = PIEDS } = {}) {
     let ok; try { ok = (an ? p.an(an) : p.an()) === true; } catch { ok = false; }
     if (ok) treffer.push({ pied: p, props });
   }
+  for (const t of treffer) { let o; try { o = typeof t.pied.oben === "function" && t.pied.oben(id) === true; } catch { o = false; } if (o) t.oben = true; }   // K7 : au-dessus de l'intérieur ; sans `oben`, exactement comme avant
   if (treffer.length < 2) return treffer[0] || null;
-  return zusammen(treffer.sort((a, b) => (a.pied.rang || 0) - (b.pied.rang || 0)));
+  const z = piedsZusammen(treffer.sort((a, b) => (a.pied.rang || 0) - (b.pied.rang || 0)));
+  return treffer.some((t) => t.oben) ? { ...z, oben: true } : z;
 }
 
 /** La ville a lu ses données : prévient les pieds AN qui le demandent (`stadtOffen`). Une erreur n'arrête pas les autres. */

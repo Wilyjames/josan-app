@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { expect } from "vitest";
 import { franzoesisch } from "../../../../../../../../scripts/sprache-1218/francais-sichtbar.mjs";
+import { vertragFehler } from "../../_vertrag.js";
 import KATALOG from "../../../../ablaeufeV2_1216.gen.json";
 
 export const ARTEN = ["person", "schicht", "baustelle", "fahrzeug", "bett", "material", "beleg", "dokument", "antrag", "nachricht", "rechnung", "signal", "pruefung", "projekt"];
@@ -15,7 +16,7 @@ export function haeltVertrag(m) {
   expect(m.frage).toMatch(/\?$/);
   const stufen = m.achse.stufen.map((s) => s.id);
   expect(eindeutig(stufen)).toBe(true);
-  if (!m.verweigert) gebaeudePruefen(m, stufen);
+  if (!m.verweigert) { gebaeudePruefen(m, stufen); expect(vertragFehler(m)).toEqual([]); expect(m.antwort).toBeTruthy(); }
   expect(eindeutig(m.objekte.map((o) => o.id)), "ids").toBe(true);
   for (const o of m.objekte) {
     for (const f of FELDER) expect(o, `${o.id}.${f}`).toHaveProperty(f);
@@ -32,6 +33,7 @@ export function haeltVertrag(m) {
     expect(eindeutig(o.gesten.map((x) => x.id + x.name)), `${o.id} Gesten`).toBe(true);
     for (const x of o.gesten) { expect(GESTEN.has(x.id), x.id).toBe(true); expect(x.ziel).toMatch(/^\/.+/); }
     const texte = [o.name, o.grund, o.verantwortlich, ...Object.values(o.fuenf), ...o.bedingungen.map((b) => b.name), ...o.gesten.map((x) => x.name)].filter((t) => t != null).join(" | ");
+    for (const q of o.fragen || []) { expect(q.antwort.length).toBeGreaterThan(0); expect(q.antwort.join(" ")).not.toMatch(/undefined|null|\d{4}-\d\d-\d\d/); }
     expect(franzoesisch(texte), `${o.id} : ${texte}`).toBe(false);
     expect(texte, o.id).not.toMatch(/undefined|null|NaN|\[object|\d{4}-\d{2}-\d{2}|\bKat\b/);
     expect(texte, `${o.id} doppelter Punkt`).not.toMatch(/\.\.|\s\./);
@@ -44,11 +46,11 @@ function gebaeudePruefen(m, stufen) {
   for (const s of m.achse.stufen) {
     const da = m.objekte.some((o) => o.stufe === s.id);
     expect(MOEBEL, s.id).toContain(s.raum.moebel); expect(s.raum.name).toBe(s.name); expect(s.raum.wort).toBeTruthy();
-    if (da) expect(s.leer, s.id).toBe(null); else expect(s.leer, s.id).toMatch(/\.$/);
+    expect(s.moebel && s.text, s.id).toBeTruthy(); if (da) expect(s.leer, s.id).toBe(null); else expect(s.leer, s.id).toMatch(/\.$/);
     expect(franzoesisch([s.name, s.raum.wort, s.leer].join(" "))).toBe(false);
   }
   for (const g of m.achse.gaenge) { expect(stufen).toContain(g.von); expect(stufen).toContain(g.nach); expect(["weiter", "direkt", "zurueck"]).toContain(g.art); expect(stufen.indexOf(g.nach) < stufen.indexOf(g.von)).toBe(g.art === "zurueck"); }
-  for (const n of [m.eingang, m.ausgang]) { expect(n.domaene).toMatch(/^[a-z]+$/); expect(n.name).toBeTruthy(); }
+  for (const n of [m.eingang, m.ausgang]) { expect(n.domaene).toMatch(/^[a-z]+(\/[a-z]+)?$/); expect(n.name).toBeTruthy(); }
   for (const o of m.objekte) {
     if (o.zustand !== "blockiert") expect(o.tuer, o.id).toBe(null);
     else { expect(o.tuer.grund, o.id).toBe(o.grund); expect(o.tuer.wer, o.id).toBeTruthy(); expect(o.tuer.name).toMatch(/^(Tür|Ausgang) zu ./); if (o.tuer.nach !== null) { expect(stufen).toContain(o.tuer.nach); expect(o.tuer.nach).not.toBe(o.stufe); } }

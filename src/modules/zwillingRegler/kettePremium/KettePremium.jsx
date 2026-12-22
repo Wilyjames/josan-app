@@ -16,7 +16,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
 import { sollSetzen, refusText } from "../stundenKetteLaden.js";
-import { ketteBerechnen, standText, bedingungenOrdnen } from "./wahrheit.js"; import VertragListe, { LnFaktenListe } from "./VertragListe.jsx"; import { useMitLnFakten } from "./useLnFakten.js";   // lignes 26, 161
+import { ketteBerechnen, standText, bedingungenOrdnen, vorwocheText } from "./wahrheit.js"; import VertragListe, { LnFaktenListe } from "./VertragListe.jsx"; import { useMitLnFakten } from "./useLnFakten.js";   // lignes 26, 161
 import { lvZeileText } from "./lvBeobachter.js";   // MESURE · ligne 20
 import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js"; import { std } from "../premium/zahlen.js"; import { chiffres1216An } from "../../../lib/hotfixChiffres1216.js"; import { bedingungenEinmal } from "../leitstand/stundenEinmal.js"; import { eineQuelleAn, engpassEinheitlich, ENGPASS_REGEL } from "../quelle/zahlenQuelle1216.js";   // Z1 C-reste (13.12) : zwilling:concept_reste_1213 — AUS : rien · FIX-CHIFFRES 16.12 B4 · G8
 
@@ -255,7 +255,7 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
   const [laeuft, setLaeuft] = useState(false);
   const [entwurf, setEntwurf] = useState("");
   const mitF = useMitLnFakten(daten);   // ligne 161 : la file du serveur (faits LN) au maillon 5
-  const rechnung = useMemo(() => ketteBerechnen(mitF, faelle, heute), [mitF, faelle, heute]);
+  const rechnung = useMemo(() => ketteBerechnen(mitF, faelle, heute), [mitF, faelle, heute]); const vorwoche = useMemo(() => vorwocheText(daten, heute), [daten, heute]);   // PLAN 1222 (§ 13.5) ; AUS : null
   const soll = useMemo(() => sollJeGlieder(daten && daten.soll ? daten.soll.soll : []), [daten, sollJeGlieder]);
 
   const huelle = (kind) => (
@@ -367,6 +367,7 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
         <li className="zkp-zahl" data-ton={luecke > 0 ? "gefahr" : "ok"}><span>{tt("Lücke (festgestellt)")}</span><b>{h(luecke)}</b><small>{luecke > 0 && basis ? `${pz(luecke / basis)} ${tt("der beauftragten Stunden")}${lesbarAn() ? ` · ${basisText(luecke, basis, zeitraum ? zeitraum.kw : "")}` : ""}` : tt("Kein festgestellter Verlust")}</small></li>
         <li className="zkp-zahl" data-ton="engpass"><span>{tt("Engpass")}</span><b>{engpass ? tt(engpass.label) : tt("keiner")}</b><small>{eU ? <><i>{eU.regel === "unter_soll" ? `${h(eU.stunden)} ${tt("unter Soll")}` : `− ${h(eU.stunden)}`}</i> · {tt(ENGPASS_REGEL[eU.regel])}</> : eU === null ? tt("Kein Glied unter seinem Soll") : engpass ? <><i>− {h(engpass.verlust)}</i> · {profilText(engpass.profil)}</> : tt("Kein Glied verliert Stunden")}</small></li>
       </ul>
+      {vorwoche ? <p className="zkp-unter" data-vorwoche="">{tt(vorwoche)}</p> : null}
 
       <div className="zkp-leib">
       <div className="zkp-weg">

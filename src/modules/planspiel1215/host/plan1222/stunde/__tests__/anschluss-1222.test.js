@@ -23,7 +23,7 @@ describe("clé AN", () => {
   it("un état par lecture ; la file pas lue vaut null, jamais []", () => {
     const a = an(neu()); const s = a.stunde;
     expect(s.faelle).toBe(null); expect(a.stunde).toBe(s); expect(bauen).toHaveBeenCalledTimes(1);
-    expect(faelleDesProfils("chefin", { fakten: [], ich: ["chefin"], gelesenAm: "t" })).toEqual({ faelle: [], am: "t" });
+    expect(faelleDesProfils("chefin", { fakten: [], ich: ["chefin"], gelesenAm: "t" })).toEqual({ faelle: [], regelStand: {}, am: "t" });
     expect(faelleDesProfils("qm", { fakten: [], ich: ["chefin"], gelesenAm: "t" }).faelle).toBe(null);
   });
   it("un cas arrive : l'état change aussitôt, les écouteurs et la ville le savent ; la même file relue : rien", () => {
@@ -81,5 +81,10 @@ describe("clé AN", () => {
     const a = neu(); let da = true; app = a; stundeAnlegen(a, { an: AN, bauen, malen: () => {}, lebt: () => da }); void a.stunde; da = false;
     zustandSetzen({ fakten: [fakt("b")], ich: ["chefin"] });
     expect("stunde" in a).toBe(false); expect(a._q).toEqual({ leitstand: { n: 1 } });
+  });
+  it("regelStandVon : une règle pas mesurée est absente ; mesurée et vide « leer » ; mesurée avec des faits absents de la file « offen »", async () => {
+    const { regelStandVon } = await import("../anschluss.js");
+    expect(regelStandVon([{ regel: "kraftstoff_offen" }], { unterkunft_fehlt: 0, bestand_niedrig: 2, kraftstoff_offen: 1 })).toEqual({ unterkunft_fehlt: "leer", bestand_niedrig: "offen", kraftstoff_offen: "leer" });
+    expect(regelStandVon(null, null)).toEqual({});
   });
 });

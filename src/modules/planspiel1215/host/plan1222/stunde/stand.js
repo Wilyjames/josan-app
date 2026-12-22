@@ -29,6 +29,9 @@ const fin = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
 const LOHN = "Lohn: nur für das ganze Unternehmen";
 const FAELLE = "Offene Fälle";
 const QUELLE_FEHLT = { 1: "Wochenplan", 2: "Wochenplan", 3: "Bestätigungen", 4: "Durchführung", 5: "Leistungsnachweise", 6: "Freigabe der Zeiten", 7: "LV-Tracker" };
+const REGEL_NAME = { pflicht_vor_einsatz: "Pflichten vor dem Einsatz", nachweis_laeuft_ab: "Nachweise", ma_nicht_planbar: "Planbarkeit", einweisung_fehlt: "Einweisung", fahrzeug_tuev_laeuft_ab: "TÜV", fuehrerschein_laeuft_ab: "Führerschein", fahrzeug_bedarf: "Fahrzeuge",
+  fahrt_nach_planaenderung: "Fahrten", unterkunft_fehlt: "Betten", material_nicht_bereit: "Material bereit", material_rueckgabe_ueberfaellig: "Rückgaben", bestand_niedrig: "Bestand", kraftstoff_offen: "Kraftstoff", beleg_fehlt: "Belege" };
+const regelName = (x) => REGEL_NAME[x] || (x === "konto_fehlt" ? "Konten der App" : "weitere Regel");
 const montagVonWoche = (w) => { const d = w && w.monday ? dayDate(w.monday, 0) : null; return d ? isoDay(d) : ""; };
 const summe = (l) => stundenAus(l.reduce((s, h) => s + minuten(h), 0));
 
@@ -57,7 +60,7 @@ function totzeitVon(schleifen, nr) {
 }
 
 /** Rien de lu : la forme entière, chaque valeur « nicht gelesen » (jamais un 0). */
-export function leererStand({ gelesenAm = null, quelle = "Wochenplan" } = {}) {
+export function leererStand({ gelesenAm = null, quelle = "Wochenplan", wirdGelesen = [] } = {}) {
   const m = () => messung({ nichtGelesen: quelle });
   const leer = { stunden: null, rest: null, gruende: [] };
   return {
@@ -67,7 +70,7 @@ export function leererStand({ gelesenAm = null, quelle = "Wochenplan" } = {}) {
     profile: PROFILE.map((key) => ({ key, label: DROLE_LABEL[key] || key, ...halt(key), messung: m(), faelle: null, gewicht: null, ziele: [], totzeit: null })),
     projekte: [], schichten: [], engpass: null,
     summe: { stunden: null, verlust: null, offen: null, projekte: leer, schichten: leer, organisation: { je: [], ohneSchicht: [], ...leer }, stimmt: null },
-    nichtGelesen: [{ quelle, text: `${quelle} nicht gelesen` }],
+    nichtGelesen: [{ quelle, text: `${quelle} ${wirdGelesen.includes(quelle) ? "wird gelesen" : "nicht gelesen"}` }], wirdGelesen,
   };
 }
 /** Ce que tient un profil (concept § 2 : le Statistiker lit la Bilanz avec le Projektmanager ; les heures restent à celui-ci). */
@@ -82,14 +85,19 @@ function halt(key) {
  * @param faelleAm  l'heure de lecture de la file (sinon celle du Leitstand)
  * @param heute     AAAA-MM-JJ (Berlin) ; jetzt : l'instant (temps mort, observateur)
  * @param conf2, wa state:conf2 et state:wa (réponses et envois du plan), pour le seul temps mort du maillon 3 ; null = pas lus
+ * @param bestaetigungen false = la porte de confirmation (state:conf, state:conf2) n'est pas là ; wirdGelesen : les entrées encore en route (["Wochenplan", "Bestätigungen", "Offene Fälle"])
+ * @param regelStand { [regel]: "leer" | "offen" } — les règles que l'app a vraiment mesurées (anschluss.js) ; absente = l'appelant garantit une file complète.
+ *                  Une condition sans cas n'est « 0 » que si TOUTES ses règles sont mesurées et vides ; sinon « nicht gelesen » et pourquoi.
  * @param zeitraum  la position du Zeitregler ; absent = la semaine de départ du Leitstand
  */
-export function standBauen({ daten = null, faelle = null, faelleAm = null, heute = "", jetzt = new Date(), zeitraum = null, conf2 = null, wa = null } = {}) {
-  if (!daten || !Array.isArray(daten.weeks)) return leererStand({ gelesenAm: (daten && daten.stand) || null });
+export function standBauen({ daten = null, faelle = null, faelleAm = null, heute = "", jetzt = new Date(), zeitraum = null, conf2 = null, wa = null, regelStand = null, wirdGelesen = [], bestaetigungen = true } = {}) {
+  if (!daten || !Array.isArray(daten.weeks)) return leererStand({ gelesenAm: (daten && daten.stand) || null, wirdGelesen });
+  // sans les confirmations, chaque Schicht passerait pour confirmée : aucun chiffre plutôt qu'un faux
+  if (!bestaetigungen) return leererStand({ gelesenAm: daten.stand || null, quelle: "Bestätigungen", wirdGelesen });
   const fl = Array.isArray(faelle) ? faelle : null;
   const zr = zeitraum || zeitraumHotfix("woche", heute), jetztBis = einFensterAn();   // fix:ein_fenster_1222 : jusqu'à maintenant (Schichten finies) ; AUS : jours clos
   const w = wocheQuelle(daten, fl || [], heute, zr);
-  if (!w) return leererStand({ gelesenAm: daten.stand || null });
+  if (!w) return leererStand({ gelesenAm: daten.stand || null, wirdGelesen });
   const r = w.modell, k = r.kette, fenster = r.fenster, zeit = daten.stand || null;
   const gemessen = r.gemessen, basis = w.basis;
   const wochen = daten.weeks.filter((x) => montagVonWoche(x) === fenster.montag);
@@ -109,6 +117,9 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
   const sollZeile = (nr) => (r.soll && r.soll[nr] && fin(Number(r.soll[nr].wert)) != null ? r.soll[nr] : null);
   const sollHerkunft = (nr) => { const s = sollZeile(nr); return s ? { ...herkunft(s.quelle, { stand: s.stand || null, erreichbar: s.erreichbar ?? null }), ...(s.gedeckelt ? { gedeckelt: s.gedeckelt } : {}) } : null; };
   const sollStunden = (nr) => { const s = sollZeile(nr); return s && basis != null ? R1(basis * Number(s.wert)) : null; };
+  // lu, mais aucune heure encore jugée (le Leitstand ne mesure pas le maillon) : les heures qui attendent, jamais « nicht gelesen »
+  const magazin = { 4: gel.durch || gel.ln || !!(daten.wahr && (daten.wahr.ist || daten.wahr.anwesen)), 5: gel.ln, 6: !!daten.istState };
+  const wartend = (nr) => (daten.wahr && !fenster.vorschau && magazin[nr] ? summe(r.einsaetze.filter((x) => x.stufen[nr] === true).map((x) => x.stunden)) : 0);
   let vorher = null;
   const glieder = k.glieder.map((g, i) => {
     const z = w.glieder[i];
@@ -117,9 +128,10 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
     const schaetzung = b ? { ist: vorher == null ? b.schaetzungH : Math.min(vorher, b.schaetzungH), von: b.spanne ? b.spanne[0] : null, bis: b.spanne ? b.spanne[1] : null, text: "geschätzt vom Beobachter (die Messung ist noch unterwegs)" } : null;
     const ausBeobachter = z.ist == null && schaetzung;   // aucune mesure du Leitstand : l'observateur, dit « geschätzt » ; il n'entre ni dans la perte ni dans le goulot
     if (z.gemessen) vorher = g.wirksam;
-    if (z.ist == null) fehlt(QUELLE_FEHLT[g.nr], `„${g.label}“ ${schaetzung ? "nur geschätzt" : "nicht gelesen"}`);
+    const warten = z.ist == null ? wartend(g.nr) : 0;
+    if (z.ist == null) fehlt(QUELLE_FEHLT[g.nr], `„${g.label}“ ${schaetzung ? "nur geschätzt" : warten ? "noch nicht erfasst" : "nicht gelesen"}`);
     return { nr: g.nr, key: g.key, label: g.label, profil: g.profil, engpass: k.engpass === g.nr, nochNichtFaellig: g.nr > 1 && basis > 0 && sollStunden(g.nr) === 0, totzeit: totzeitVon(schleifen, g.nr), totzeitFehlt: totzeitGrund(g.nr, totzeitVon(schleifen, g.nr), { gelesen: g.nr === 3 ? !!t3 : g.nr === 4 ? gel.durch : g.nr === 5 ? gel.ln : true }),
-      verlustStunden: g.gemessen ? g.verlust : 0, offenStunden: z.gemessen ? offen : null, ...(schaetzung ? { schaetzung } : {}),
+      verlustStunden: g.gemessen ? g.verlust : 0, offenStunden: z.gemessen ? offen : null, ...(schaetzung ? { schaetzung } : {}), ...(warten ? { nichtErfasstStunden: warten } : {}),
       messung: messung({ soll: sollStunden(g.nr), sollHerkunft: sollHerkunft(g.nr), offen,
         ist: ausBeobachter ? schaetzung.ist : z.ist, istQuelle: ausBeobachter ? "Beobachter" : g.quelle || QUELLE_FEHLT[g.nr], istZeit: (ausBeobachter ? null : g.stand) || zeit,
         geschaetzt: !!ausBeobachter || g.geschaetzt === true, nichtGelesen: QUELLE_FEHLT[g.nr] }) };
@@ -159,10 +171,12 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
   const regeln = (b) => (b.key === "system" ? (q1KonzeptAn() ? SYSTEM_REGELN : []) : (BED_REGELN.find((x) => x.key === b.key) || { regeln: [] }).regeln);
   const stumm = (b) => fl.some((f) => f && f.nichtGemessen && regeln(b).includes(f.regel));
   const fZeit = faelleAm || zeit;
+  const regelGrund = (b) => { if (!regelStand) return null; const l = regeln(b), ohne = l.filter((x) => !regelStand[x]), offen = l.filter((x) => regelStand[x] === "offen");
+    return ohne.length ? `noch nicht geprüft: ${ohne.map(regelName).join(", ")}` : offen.length ? `gemeldet, noch nicht in deiner Liste: ${offen.map(regelName).join(", ")}` : null; };
   const bedingungen = BEDINGUNGEN.map((b) => {
     const m = r.bed.find((x) => x.key === b.key) || {};
     const kopf = { key: b.key, label: b.label, profil: b.profil, totzeit: null };
-    const grund = !fl ? FAELLE : m.gemessen === false || (b.key === "system" && !Array.isArray(daten.kontoFehltMa)) ? (b.key === "system" ? "Konten der App" : FAELLE) : !m.faelle && stumm(b) ? FAELLE : null;
+    const grund = !fl ? FAELLE : m.gemessen === false || (b.key === "system" && !Array.isArray(daten.kontoFehltMa)) ? (b.key === "system" ? "Konten der App" : FAELLE) : !m.faelle && stumm(b) ? FAELLE : !m.faelle ? regelGrund(b) : null;
     if (grund) { fehlt(grund, `Bedingung „${b.label}“ nicht gelesen`); return { ...kopf, faelle: null, messung: messung({ nichtGelesen: grund }) }; }
     const inStunden = m.stunden != null || (!m.faelle && b.key !== "kraftstoff");
     const gw = r.gewichte[b.profil] || {};
@@ -249,6 +263,12 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
 
   // ── le goulot du moment, et pourquoi ──
   const ursacheProfil = (regel, halter) => { const f = fl.find((x) => x && x.regel === regel && x.verantwortlich), b = BEDINGUNGEN.find((x) => regeln(x).includes(regel)); return f ? f.verantwortlich : b ? b.profil : halter; };   // la même attribution que verlustAn (verlusteJeGlied)
+  // sans cas dans la file, la cause est le fait lui-même : les Schichten perdues à ce maillon, et leurs jours
+  const FAKT = { 2: "nicht besetzt", 3: "nicht bestätigt", 4: "nicht durchgeführt", 5: "ohne Nachweis" };
+  const ohneFall = (nr) => { const l = verloren.filter((s) => { if (s.verlorenAn !== nr) return false; const v = verlusteJeGlied(nr, [einsatz.get(s.id)], fl || [], gemessen); return !v || v.jeRegel.every((x) => x.regel === "ohne_fall"); });
+    if (!l.length || !FAKT[nr]) return "Kein Fall in der Liste";
+    const tage = [...new Set(l.map((s) => s.datum))].sort(), de = (x) => `${x.slice(8, 10)}.${x.slice(5, 7)}.${x.slice(0, 4)}`;
+    return `${l.length} ${l.length === 1 ? "Schicht" : "Schichten"} ${FAKT[nr]}: ${tage.slice(0, 3).map(de).join(", ")}${tage.length > 3 ? ` und ${tage.length - 3} weitere Tage` : ""}`; };
   let engpass = null;
   if (k.engpass) {
     const g = GLIEDER[k.engpass - 1];
@@ -259,7 +279,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
       stunden: e ? e.stunden : nachSoll ? k.engpassLuecke : k.glieder[g.nr - 1].verlust,
       satz: nachSoll ? `„${g.label}“ liegt am weitesten unter seinem Ziel.` : `„${g.label}“ verliert die meisten Stunden.`,
       wege: glieder.filter((x) => x.nr <= g.nr && x.verlustStunden > 0).map((x) => ({ nr: x.nr, label: x.label, stunden: x.verlustStunden })),
-      ursachen: v ? v.jeRegel.map((x) => { const rg = x.regel === "ohne_fall" ? null : regelVon(x.regel); return { regel: x.regel, text: x.regel === "ohne_fall" ? "Kein Fall in der Liste" : (rg && rg.text) || "Offener Fall", profil: ursacheProfil(x.regel, g.profil), stunden: x.stunden }; }) : null };
+      ursachen: v ? v.jeRegel.map((x) => { const rg = x.regel === "ohne_fall" ? null : regelVon(x.regel); return { regel: x.regel, text: x.regel === "ohne_fall" ? ohneFall(g.nr) : (rg && rg.text) || "Offener Fall", profil: ursacheProfil(x.regel, g.profil), stunden: x.stunden }; }) : null };
   }
 
   // ── les 15 profils : leur dernier maillon ou leur condition (jamais une somme de maillons), leur poids du Leitstand ──
@@ -274,5 +294,5 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
     return { key, label: DROLE_LABEL[key] || key, ...h, messung: m, faelle: faelleZahl, gewicht: fl ? (gw ? gw.gewicht : 0) : null, verlustStunden: fl ? je.get(key) || 0 : null, ziele: [], totzeit: tz };
   });
   if (!fl) fehlt(FAELLE, "Offene Fälle nicht gelesen");
-  return { vertrag: VERTRAG, gelesenAm: zeit, kw: `KW ${w.kw}`, fenster: { montag: fenster.montag, bis: fenster.bis, vorschau: !!fenster.vorschau, text: fensterText(fenster, heute, jetztBis) }, glieder, bedingungen, profile, projekte, schichten, engpass, summe: S, nichtGelesen };
+  return { vertrag: VERTRAG, gelesenAm: zeit, kw: `KW ${w.kw}`, fenster: { montag: fenster.montag, bis: fenster.bis, vorschau: !!fenster.vorschau, text: fensterText(fenster, heute, jetztBis) }, glieder, bedingungen, profile, projekte, schichten, engpass, summe: S, nichtGelesen, wirdGelesen };
 }

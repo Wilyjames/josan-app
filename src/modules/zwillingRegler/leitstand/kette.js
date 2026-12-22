@@ -41,8 +41,7 @@ const werktag = (iso) => { const w = new Date(`${iso}T12:00:00Z`).getUTCDay(); r
 
 /** Les projets actifs (ni supprimés, ni archivés). */
 export { aktiveProjekte, bilanzStunden } from "./lvAbrufe.js";   // MESURE · ligne 32 : sortis (aucun cycle d'import)
-import { offenPruefer } from "../../../lib/einFenster1222.js";
-import { aktiveProjekte, bilanzStunden } from "./lvAbrufe.js"; import { fensterSollAn, fensterTage, sollImFenster } from "../../../lib/hotfixFensterSoll1216.js"; import { bedingungVorlauf } from "./fristenWirken.js";   // FIX-CHIFFRES 16.12 G9
+import { aktiveProjekte, bilanzStunden } from "./lvAbrufe.js"; import { offenPruefer } from "../../../lib/einFenster1222.js"; import { fensterSollAn, fensterTage, sollImFenster } from "../../../lib/hotfixFensterSoll1216.js"; import { bedingungVorlauf } from "./fristenWirken.js";   // FIX-CHIFFRES 16.12 G9
 
 // ------------------------------------------------------------
 //  ① LE SOLL DU PROJET : l'enveloppe commandée, sinon rien (l'appelant garde le plan).
