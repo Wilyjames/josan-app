@@ -153,11 +153,12 @@
     T.push(quelleZeile(f));
     return T.join("");
   }
-  function passiert(f) {
+  function passiert(f, id) {
     const p = (f.reiter && f.reiter.passiert) || {}, T = [];
     (p.abschnitte || []).forEach((a) => { T.push(`<h4 class="pl-h4">${esc(a.titel || "")}</h4>${liste(a.eintraege || [])}${a.hinweis ? leer(a.hinweis) : ""}`); });
     (p.verbunden || []).forEach((g) => { T.push(`<h4 class="pl-h4">${esc(g.titel || "Verbunden")}</h4>${liste(g.eintraege || [])}`); });
-    if (!T.length) T.push(leer(p.hinweis || "Für dieses Element ist nichts weiter hinterlegt."));
+    if (PL.inv && PL.inv.an()) T.push(PL.inv.hierher(id, (p.verbunden || []).flatMap((g) => (g.eintraege || []).map((e) => e.ziel)), (l) => liste(sauber(l))));   // planspiel:inventar_1222 : le lien de retour
+    if (!T.join("")) T.push(leer(p.hinweis || "Für dieses Element ist nichts weiter hinterlegt."));
     T.push(quelleZeile(f));
     return T.join("");
   }
@@ -173,6 +174,8 @@
     const T = (R.eintraege || []).map((e) => `<div class="pl-wenn-k"><b>${esc(e.titel || "")}</b>${e.satz ? `<p>${esc(e.satz)}</p>` : ""}${(e.zeilen || []).length ? `<div class="pl-liste">${e.zeilen.map((z) => `<div class="pl-z pl-wenn-z"><span>${esc(z.text || "")}</span>${z.vorher != null || z.nachher != null ? `<p class="pl-wenn-w" aria-label="vorher ${esc(txt(z.vorher))}, nachher ${esc(txt(z.nachher))}"><s>${esc(txt(z.vorher))}</s><i aria-hidden="true">→</i><b>${esc(txt(z.nachher))}</b></p>` : ""}</div>`).join("")}</div>` : ""}${e.grau ? `<p class="pl-schutz">${esc(e.grau === true ? "Bleibt grau." : e.grau)}</p>` : ""}</div>`);
     return (T.length ? T.join("") : leer(R !== r && (r.eintraege || []).length ? "Zum Durchspielen: unten auf „Wenn?“ tippen." : "Für dein Profil: nichts gelesen.")) + quelleZeile(R);
   }
+  /** planspiel:inventar_1222 : même sans fiche lue, une chose dit qui la nomme et pourquoi elle ne se joue pas. AUS : rien de plus. */
+  function ohneFiche(id, reiter) { const I = PL.inv, i = PL.info && PL.info(id); return !I || !I.an() || !i || i.lohn || PL.ORT.has(id) ? "" : reiter === "passiert" ? I.hierher(id, [], (l) => liste(sauber(l))) : reiter === "wenn" ? I.wennNicht(id, PL.heim(id)) : ""; }
   /** La fiche dans l'app : [famille, titre, court, pille, contenu] ou null (pas de fiche lue → « nicht gelesen »). */
   function blatt(id, reiter) {
     const bs = /^bs\.([ABC])$/.exec(id);
@@ -183,8 +186,8 @@
       return { familie: "Projekt der Woche", name: pr.name, kurz: "aus dem Leitstand", pille: null, inhalt: reiter === "was" ? `<div class="pl-echt">${dl(pr.glieder.map(zeile))}</div>` : leer(), keine: reiter !== "was" };
     }
     const f = fiche(id);
-    if (!f) { const n = sauber(String((PL.info && PL.info(id) && PL.info(id).name) || "")); return { familie: "", name: n && n !== NG ? n : NG, kurz: "", pille: null, inhalt: leer(), keine: true }; }   // KORREKTUR 16.12 (lot 3) : sans fiche lue, même le nom passe au crible (jamais un nom de la maquette)
-    const inhalt = reiter === "was" ? wasIst(f, id) + spiegel(id) : reiter === "passiert" ? passiert(f) : reiter === "wenn" ? wennListe() : null;
+    if (!f) { const n = sauber(String((PL.info && PL.info(id) && PL.info(id).name) || "")); return { familie: "", name: n && n !== NG ? n : NG, kurz: "", pille: null, inhalt: `${leer()}${ohneFiche(id, reiter)}`, keine: true }; }   // KORREKTUR 16.12 (lot 3) : sans fiche lue, même le nom passe au crible (jamais un nom de la maquette)
+    const inhalt = reiter === "was" ? wasIst(f, id) + spiegel(id) : reiter === "passiert" ? passiert(f, id) : reiter === "wenn" ? (PL.inv && PL.inv.an() && !f.lohn && !PL.ORT.has(id) ? PL.inv.wennNicht(id, PL.heim(id)) : wennListe()) : null;
     return { familie: f.familie || "", name: f.name || id, kurz: f.kurz || "", pille: f.pille || null, lohn: !!f.lohn, inhalt };
   }
 

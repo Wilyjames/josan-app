@@ -15044,11 +15044,12 @@ window.PL_KORREKTUR = (() => {
     T.push(quelleZeile(f));
     return T.join("");
   }
-  function passiert(f) {
+  function passiert(f, id) {
     const p = (f.reiter && f.reiter.passiert) || {}, T = [];
     (p.abschnitte || []).forEach((a) => { T.push(`<h4 class="pl-h4">${esc(a.titel || "")}</h4>${liste(a.eintraege || [])}${a.hinweis ? leer(a.hinweis) : ""}`); });
     (p.verbunden || []).forEach((g) => { T.push(`<h4 class="pl-h4">${esc(g.titel || "Verbunden")}</h4>${liste(g.eintraege || [])}`); });
-    if (!T.length) T.push(leer(p.hinweis || "Für dieses Element ist nichts weiter hinterlegt."));
+    if (PL.inv && PL.inv.an()) T.push(PL.inv.hierher(id, (p.verbunden || []).flatMap((g) => (g.eintraege || []).map((e) => e.ziel)), (l) => liste(sauber(l))));   // planspiel:inventar_1222 : le lien de retour
+    if (!T.join("")) T.push(leer(p.hinweis || "Für dieses Element ist nichts weiter hinterlegt."));
     T.push(quelleZeile(f));
     return T.join("");
   }
@@ -15064,6 +15065,8 @@ window.PL_KORREKTUR = (() => {
     const T = (R.eintraege || []).map((e) => `<div class="pl-wenn-k"><b>${esc(e.titel || "")}</b>${e.satz ? `<p>${esc(e.satz)}</p>` : ""}${(e.zeilen || []).length ? `<div class="pl-liste">${e.zeilen.map((z) => `<div class="pl-z pl-wenn-z"><span>${esc(z.text || "")}</span>${z.vorher != null || z.nachher != null ? `<p class="pl-wenn-w" aria-label="vorher ${esc(txt(z.vorher))}, nachher ${esc(txt(z.nachher))}"><s>${esc(txt(z.vorher))}</s><i aria-hidden="true">→</i><b>${esc(txt(z.nachher))}</b></p>` : ""}</div>`).join("")}</div>` : ""}${e.grau ? `<p class="pl-schutz">${esc(e.grau === true ? "Bleibt grau." : e.grau)}</p>` : ""}</div>`);
     return (T.length ? T.join("") : leer(R !== r && (r.eintraege || []).length ? "Zum Durchspielen: unten auf „Wenn?“ tippen." : "Für dein Profil: nichts gelesen.")) + quelleZeile(R);
   }
+  /** planspiel:inventar_1222 : même sans fiche lue, une chose dit qui la nomme et pourquoi elle ne se joue pas. AUS : rien de plus. */
+  function ohneFiche(id, reiter) { const I = PL.inv, i = PL.info && PL.info(id); return !I || !I.an() || !i || i.lohn || PL.ORT.has(id) ? "" : reiter === "passiert" ? I.hierher(id, [], (l) => liste(sauber(l))) : reiter === "wenn" ? I.wennNicht(id, PL.heim(id)) : ""; }
   /** La fiche dans l'app : [famille, titre, court, pille, contenu] ou null (pas de fiche lue → « nicht gelesen »). */
   function blatt(id, reiter) {
     const bs = /^bs\.([ABC])$/.exec(id);
@@ -15074,8 +15077,8 @@ window.PL_KORREKTUR = (() => {
       return { familie: "Projekt der Woche", name: pr.name, kurz: "aus dem Leitstand", pille: null, inhalt: reiter === "was" ? `<div class="pl-echt">${dl(pr.glieder.map(zeile))}</div>` : leer(), keine: reiter !== "was" };
     }
     const f = fiche(id);
-    if (!f) { const n = sauber(String((PL.info && PL.info(id) && PL.info(id).name) || "")); return { familie: "", name: n && n !== NG ? n : NG, kurz: "", pille: null, inhalt: leer(), keine: true }; }   // KORREKTUR 16.12 (lot 3) : sans fiche lue, même le nom passe au crible (jamais un nom de la maquette)
-    const inhalt = reiter === "was" ? wasIst(f, id) + spiegel(id) : reiter === "passiert" ? passiert(f) : reiter === "wenn" ? wennListe() : null;
+    if (!f) { const n = sauber(String((PL.info && PL.info(id) && PL.info(id).name) || "")); return { familie: "", name: n && n !== NG ? n : NG, kurz: "", pille: null, inhalt: `${leer()}${ohneFiche(id, reiter)}`, keine: true }; }   // KORREKTUR 16.12 (lot 3) : sans fiche lue, même le nom passe au crible (jamais un nom de la maquette)
+    const inhalt = reiter === "was" ? wasIst(f, id) + spiegel(id) : reiter === "passiert" ? passiert(f, id) : reiter === "wenn" ? (PL.inv && PL.inv.an() && !f.lohn && !PL.ORT.has(id) ? PL.inv.wennNicht(id, PL.heim(id)) : wennListe()) : null;
     return { familie: f.familie || "", name: f.name || id, kurz: f.kurz || "", pille: f.pille || null, lohn: !!f.lohn, inhalt };
   }
 
@@ -16663,7 +16666,8 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
       T.push(bewohnerFaecher(id, ["Assistenten"]));
     } else if (o) T.push(bewohnerFaecher(id));
     // les liens de l'élément : tout ce qui lui est relié, par famille
-    const rel = PL.bezug(id), GR = {}; rel.forEach((x) => { const ix = PL.info(x); if (!ix) return; (GR[ix.gruppe] = GR[ix.gruppe] || []).push(x); });
+    const rel = PL.inv && PL.inv.an() ? [...new Set([...PL.bezug(id), ...PL.inv.rueck(id)])] : PL.bezug(id), GR = {};   // planspiel:inventar_1222 : les deux sens
+     rel.forEach((x) => { const ix = PL.info(x); if (!ix) return; (GR[ix.gruppe] = GR[ix.gruppe] || []).push(x); });
     const gr = Object.entries(GR).sort((a, b) => b[1].length - a[1].length);
     if (gr.length) T.push(`<h4 class="pl-h4">Verbunden mit</h4>`, gr.map(([g, l]) => fach(`bz:${g}`, grp(g), l.length, liste(l, 60), !o && gr.length <= 3)).join(""));
     return T.join("") || `<p class="pl-hinweis">Für dieses Element ist nichts weiter hinterlegt.</p>`;
@@ -16838,6 +16842,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const sz = PL.Z.SZENARIEN.filter((s) => (s.schritte || []).some((x) => [...(x.licht || []), ...(x.effekte || []).flatMap((f) => (f ? [f.von, f.nach] : []))].some((y) => y === id || (o && y && PL.gibt(y) && PL.heim(y) === id && /^(g\d|bed\.|prof\.|bs\.)/.test(y)))));
     if (sz.length) T.push(fach("w2", "Szenarien, die hier vorbeikommen", sz.length, `<div class="pl-liste">${sz.map((s) => `<button class="pl-z" data-spiel="sz:${esc(s.id)}"><span>${esc(PL.klar(s.titel))}</span><em>${s.schritte.length} Schritte</em></button>`).join("")}</div>`, !trifft.length));
     const u = PL.geste("undWenn", id); if (u && u.text) T.push(fach("w3", "Und wenn?", null, `<p class="pl-satz klein">${esc(PL.klar(u.text))}</p>${u.simulator && PL.info(u.simulator) ? `<div class="pl-liste">${zeile(u.simulator, "der Simulator")}</div>` : ""}<p class="pl-hinweis">Eine Probe schreibt nichts in den Betrieb.</p>`, !trifft.length && !sz.length));
+    if (!T.length && PL.inv && PL.inv.an()) return PL.inv.wennNicht(id, ort);   // planspiel:inventar_1222 : la raison et le geste possible
     return T.join("") || `<p class="pl-hinweis">Für dieses Element ist kein „Was wäre, wenn?“ hinterlegt.</p>${ort !== id ? knopf(`Bei „${esc(PL.name(ort))}“ nachsehen`, { geh: ort, reiter: "wenn" }, "leise") : ""}`;
   }
 
@@ -17654,15 +17659,17 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
       PL.ids().forEach((id) => { if (PL.ORT.has(id)) return; const i = PL.info(id); if (!i) return; L.push({ a: "el", id, n: i.name, u: `${i.gruppe} · ${PL.name(PL.heim(id))}`, t: `${i.name} ${i.gruppe}`.toLowerCase(), lohn: i.lohn }); });
       M.katalog().forEach((s) => { const n = PL.klar(s.n); L.push({ a: "st", k: s.k, n, u: PL.name(stOrt(s)), t: `${n} ${s.g}`.toLowerCase(), lohn: s.orte.length === 1 && s.orte[0] === "prof.lohn" }); });
       PL.kat().forEach((z, n) => { const nm = PL.klar(String(z.e || "").replace(/^[^\p{L}\p{N}„(]+/u, "")); L.push({ a: "kat", z: n, n: nm, u: `${M.BEREICHE[z.d] || z.d} · ${(z.v || []).slice(0, 3).map((p) => PL.pname(p === "cockpit" ? "chefin" : p)).join(", ")}`, t: nm.toLowerCase(), lohn: (z.v || [])[0] === "lohn" || /lohn/i.test(z.m || "") }); });
+      if (PL.inv && PL.inv.an()) L.push(...PL.inv.finden());   // planspiel:inventar_1222
       return L;
     }
-    const FUND = [["ort", "Gebäude und Orte"], ["el", "Bausteine des Zwillings"], ["st", "Einstellungen"], ["kat", "Zeilen des Katalogs"]];
+    const FUND = [["ort", "Gebäude und Orte"], ["el", "Bausteine des Zwillings"], ["st", "Einstellungen"], ["kat", "Zeilen des Katalogs"], ["inv", "Module, Regeln und Innenräume"]];
+    let ALLES = new Set();   // planspiel:inventar_1222 : les groupes dépliés dans « Alles finden »
     function findenMalen() {
-      const ziel = decke.querySelector(".pl-fund"); if (!ziel) return; const q = FINDEN.trim().toLowerCase(); INDEX = INDEX || indexBauen();
+      const ziel = decke.querySelector(".pl-fund"); if (!ziel) return; const q = FINDEN.trim().toLowerCase(); INDEX = INDEX || indexBauen(); const voll = !!(PL.inv && PL.inv.an());
       if (q.length < 2) { ziel.innerHTML = `<p class="pl-hinweis">Suche in ${PL.zahl(INDEX.length)} Dingen: Gebäude, Bausteine, Abläufe, Einstellungen, Zeilen des Katalogs.</p><div class="pl-sp-chips">${["Krankmeldung", "Wochenplan", "Ziel", "Selbstständigkeit", "Leistungsnachweis", "Unterkunft", "Frist", "Vertretung"].map((w) => `<button class="pl-chip" data-fwort="${w}">${w}</button>`).join("")}</div>`; return; }
-      const worte = q.split(/\s+/).filter(Boolean), gef = INDEX.filter((x) => worte.every((w) => x.t.includes(w)));
+      const worte = q.split(/\s+/).filter(Boolean), gef = INDEX.filter((x) => worte.every((w) => x.t.includes(w) || (voll && String(x.u).toLowerCase().includes(w))));
       ziel.innerHTML = gef.length ? FUND.map(([a, titel]) => { const l = gef.filter((x) => x.a === a); if (!l.length) return ""; l.sort((x, y) => (x.n.toLowerCase().startsWith(worte[0]) ? 0 : 1) - (y.n.toLowerCase().startsWith(worte[0]) ? 0 : 1) || x.n.length - y.n.length);
-        return `<h4 class="pl-h4">${titel} · ${l.length}</h4><div class="pl-liste">${l.slice(0, 7).map((x) => (x.lohn ? `<div class="pl-z lohn"><span>${esc(x.n)}</span><em>Lohn · nur sichtbar</em></div>` : `<button class="pl-z" ${a === "kat" ? `data-fzeile="${x.z}"` : a === "st" ? `data-stgeh="${esc(x.k)}"` : `data-fgeh="${esc(x.id)}"`}><span>${esc(PL.kurz(x.n, 70))}</span><em>${esc(PL.kurz(x.u, 40))}</em></button>`)).join("")}</div>${l.length > 7 ? `<p class="pl-hinweis">${l.length - 7} weitere: genauer suchen.</p>` : ""}`; }).join("") : `<p class="pl-hinweis">Nichts gefunden. Versuch ein anderes Wort.</p>`;
+        return `<h4 class="pl-h4">${titel} · ${l.length}</h4><div class="pl-liste">${l.slice(0, ALLES.has(a) ? 200 : 7).map((x) => (x.lohn ? `<div class="pl-z lohn"><span>${esc(x.n)}</span><em>Lohn · nur sichtbar</em></div>` : `<button class="pl-z" ${a === "kat" ? `data-fzeile="${x.z}"` : a === "st" ? `data-stgeh="${esc(x.k)}"` : a === "inv" ? `data-finv="${esc(x.id)}"` : `data-fgeh="${esc(x.id)}"`}><span>${esc(PL.kurz(x.n, 70))}</span><em>${esc(PL.kurz(x.u, 40))}</em></button>`)).join("")}</div>${voll && l.length > 7 && !ALLES.has(a) ? `<button class="pl-chip" data-falles="${a}">Alle ${PL.zahl(l.length)} zeigen</button>` : l.length > (ALLES.has(a) ? 200 : 7) ? `<p class="pl-hinweis">${l.length - (ALLES.has(a) ? 200 : 7)} weitere: genauer suchen.</p>` : ""}`; }).join("") : `<p class="pl-hinweis">Nichts gefunden. Versuch ein anderes Wort.</p>`;
     }
     function deckeAuf(was) {
       decke.hidden = false;
@@ -17673,13 +17680,14 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     }
     function stGeh(k) { const s = M.eins(k); if (!s) return; const ort = stOrt(s); if (ort === "prof.lohn") { sagen("Lohn bleibt außen: hier wird nichts eingestellt.", "nein"); return; } oeffne(ort, "stellen", { blatt: M.fuer(ort).length > 12 ? { suche: s.n } : { offen: [`sg:${s.g}`] } }); }
     decke.addEventListener("click", (e) => {
-      if (e.target === decke) return deckeZu(); const t = e.target.closest("[data-dzu],[data-ich],[data-fgeh],[data-fzeile],[data-stgeh],[data-fwort]"); if (!t) return; const d = t.dataset;
+      if (e.target === decke) return deckeZu(); const t = e.target.closest("[data-dzu],[data-ich],[data-finv],[data-falles],[data-fgeh],[data-fzeile],[data-stgeh],[data-fwort]"); if (!t) return; const d = t.dataset;
       if (d.dzu) return deckeZu();
       if (d.ich) { ICH = d.ich; M.rolle(ICH); merken({ ich: ICH }); kopfMalen(); deckeZu(); return frage("platz", true); }
       if (d.fwort) { FINDEN = d.fwort; const inp = decke.querySelector("input"); inp.value = FINDEN; findenMalen(); inp.focus(); return; }
+      if (d.falles) { ALLES.add(d.falles); findenMalen(); const n = decke.querySelectorAll(".pl-fund button.pl-z")[0]; if (n) n.focus(); return; } if (d.finv) { deckeZu(); return PL.inv.geh(d.finv); }
       if (d.fgeh) return oeffne(d.fgeh); if (d.fzeile) return oeffneZeile(+d.fzeile); if (d.stgeh) return stGeh(d.stgeh);
     });
-    decke.addEventListener("input", (e) => { if (e.target.matches("input")) { FINDEN = e.target.value; findenMalen(); } });
+    decke.addEventListener("input", (e) => { if (e.target.matches("input")) { FINDEN = e.target.value; ALLES = new Set(); findenMalen(); } });
     decke.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("input")) { const b = decke.querySelector(".pl-fund button.pl-z"); if (b) b.click(); } });
 
     // ---------- les gestes de la page ----------
@@ -18337,6 +18345,49 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     if (t.hasAttribute("data-pl-ent-dossier")) { if (window.PL_SEITE && window.PL_SEITE.innen) window.PL_SEITE.innen("konzept.entscheidung"); return; }
     const a = window.PL_APP; if (a && typeof a.entscheidungOeffnen === "function") a.entscheidungOeffnen(t.getAttribute("data-pl-ent-ansicht"));
   });
+})();
+
+  }
+  // ---- plan/p9-finden.js
+  {
+// ============================================================
+//  Planspiel · ALLES FINDEN, IN BEIDE RICHTUNGEN (clé planspiel:inventar_1222, audit AU-5.9 et AU-5.11).
+//   · « Alles finden » cherche aussi dans l'inventaire commun (window.PL_INVENTAR) : modules, règles, bâtiments dessinés ; tout s'affiche ;
+//   · un lien se lit des deux côtés : la fiche d'une chose montre aussi ce qui la nomme ;
+//   · ce qui ne se joue pas le dit, avec sa raison et le geste possible.
+//  Clé AUS : PL.inv.an() rend false → la ville d'hier.
+// ============================================================
+(() => {
+  const PL = window.PL, esc = PL && PL.esc; if (!PL) return;
+  const T = () => window.PL_INVENTAR || null;
+  const an = () => { try { const t = T(); return !!(window.PL_APP && t && t.an()); } catch (e) { return false; } };
+  let RUECK = null, STAND = -1;
+  /** Ce qui nomme `id` : l'inverse des liens de la ville, bâti une fois par relevé. */
+  function rueck(id) {
+    if (!an()) return []; const ids = PL.ids();
+    if (!RUECK || STAND !== ids.length) { STAND = ids.length; RUECK = new Map(); ids.forEach((x) => PL.bezug(x).forEach((y) => { if (!RUECK.has(y)) RUECK.set(y, []); RUECK.get(y).push(x); })); }
+    return RUECK.get(id) || [];
+  }
+  /** « Wer hierher zeigt » : ce qui nomme `id` et que sa fiche ne montre pas déjà. */
+  function hierher(id, schon, liste) {
+    const l = rueck(id).filter((x) => !schon.includes(x) && PL.info(x) && !PL.info(x).lohn), MAX = 40; if (!l.length) return "";
+    return `<h4 class="pl-h4">Wer hierher zeigt · ${PL.zahl(l.length)}</h4>${liste(l.slice(0, MAX).map((x) => ({ text: PL.name(x), ziel: x })))}${l.length > MAX ? `<p class="pl-hinweis">${PL.zahl(l.length - MAX)} weitere: über „Alles finden“.</p>` : ""}`;
+  }
+  const GRUPPE = { modul: "Modul", regel: "Regel der Verteilung", alter_weg: "Alter Weg der Verteilung", gebaeude: "Gebäude von innen" };
+  const finden = () => (an() ? T().eintraege.filter((e) => PL.gibt(e.ort)).map((e) => ({ a: "inv", id: e.id, n: e.name, u: `${GRUPPE[e.art]} · ${PL.name(e.ort)}`, t: `${e.name} ${GRUPPE[e.art]} ${PL.name(e.ort)}`.toLowerCase(), lohn: e.ort === "prof.lohn" || e.schirm === "lohn" })) : []);
+  function geh(id) {
+    const e = T().eintraege.find((x) => x.id === id), P = window.PL_SEITE; if (!e || !P) return;
+    if (e.art === "gebaeude" && P.innen(e.ort)) return;
+    P.oeffne(e.ort, "was");
+  }
+  /** « Was wäre, wenn? » sans rien à jouer : la raison, et ce qui reste possible. */
+  function wennNicht(id, ort) {
+    const w = T().wennNicht(id, (window.PL_APP && window.PL_APP._profil) || null), kn = (t, d) => `<button type="button" class="pl-kn" ${d}>${esc(t)}</button>`;
+    return `<p class="pl-satz klein" data-inv-grund="1">${esc(w.grund)}</p><div class="pl-liste">${w.schirm ? kn("Fenster in der App öffnen", `data-inv-schirm="${esc(w.schirm)}"`) : ""}${kn("Ein Ereignis durchspielen", `data-frage="wenn"`)}${ort && ort !== id ? kn(`Bei „${PL.name(ort)}“ nachsehen`, `data-geh="${esc(ort)}" data-reiter="wenn"`) : ""}</div>`;
+  }
+  const wurzel = window.PL_WURZEL;
+  if (wurzel && wurzel.addEventListener) wurzel.addEventListener("click", (e) => { const t = e.target && e.target.closest ? e.target.closest("[data-inv-schirm]") : null; if (!t || !an()) return; e.stopPropagation(); const id = PL.blatt.id(); T().weg(t.getAttribute("data-inv-schirm"), () => { if (id && PL.blatt.id() !== id && window.PL_SEITE) window.PL_SEITE.oeffne(id, "wenn"); }); }, true);
+  PL.inv = { an, finden, geh, rueck, hierher, wennNicht };
 })();
 
   }

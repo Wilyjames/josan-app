@@ -266,15 +266,17 @@
       PL.ids().forEach((id) => { if (PL.ORT.has(id)) return; const i = PL.info(id); if (!i) return; L.push({ a: "el", id, n: i.name, u: `${i.gruppe} · ${PL.name(PL.heim(id))}`, t: `${i.name} ${i.gruppe}`.toLowerCase(), lohn: i.lohn }); });
       M.katalog().forEach((s) => { const n = PL.klar(s.n); L.push({ a: "st", k: s.k, n, u: PL.name(stOrt(s)), t: `${n} ${s.g}`.toLowerCase(), lohn: s.orte.length === 1 && s.orte[0] === "prof.lohn" }); });
       PL.kat().forEach((z, n) => { const nm = PL.klar(String(z.e || "").replace(/^[^\p{L}\p{N}„(]+/u, "")); L.push({ a: "kat", z: n, n: nm, u: `${M.BEREICHE[z.d] || z.d} · ${(z.v || []).slice(0, 3).map((p) => PL.pname(p === "cockpit" ? "chefin" : p)).join(", ")}`, t: nm.toLowerCase(), lohn: (z.v || [])[0] === "lohn" || /lohn/i.test(z.m || "") }); });
+      if (PL.inv && PL.inv.an()) L.push(...PL.inv.finden());   // planspiel:inventar_1222
       return L;
     }
-    const FUND = [["ort", "Gebäude und Orte"], ["el", "Bausteine des Zwillings"], ["st", "Einstellungen"], ["kat", "Zeilen des Katalogs"]];
+    const FUND = [["ort", "Gebäude und Orte"], ["el", "Bausteine des Zwillings"], ["st", "Einstellungen"], ["kat", "Zeilen des Katalogs"], ["inv", "Module, Regeln und Innenräume"]];
+    let ALLES = new Set();   // planspiel:inventar_1222 : les groupes dépliés dans « Alles finden »
     function findenMalen() {
-      const ziel = decke.querySelector(".pl-fund"); if (!ziel) return; const q = FINDEN.trim().toLowerCase(); INDEX = INDEX || indexBauen();
+      const ziel = decke.querySelector(".pl-fund"); if (!ziel) return; const q = FINDEN.trim().toLowerCase(); INDEX = INDEX || indexBauen(); const voll = !!(PL.inv && PL.inv.an());
       if (q.length < 2) { ziel.innerHTML = `<p class="pl-hinweis">Suche in ${PL.zahl(INDEX.length)} Dingen: Gebäude, Bausteine, Abläufe, Einstellungen, Zeilen des Katalogs.</p><div class="pl-sp-chips">${["Krankmeldung", "Wochenplan", "Ziel", "Selbstständigkeit", "Leistungsnachweis", "Unterkunft", "Frist", "Vertretung"].map((w) => `<button class="pl-chip" data-fwort="${w}">${w}</button>`).join("")}</div>`; return; }
-      const worte = q.split(/\s+/).filter(Boolean), gef = INDEX.filter((x) => worte.every((w) => x.t.includes(w)));
+      const worte = q.split(/\s+/).filter(Boolean), gef = INDEX.filter((x) => worte.every((w) => x.t.includes(w) || (voll && String(x.u).toLowerCase().includes(w))));
       ziel.innerHTML = gef.length ? FUND.map(([a, titel]) => { const l = gef.filter((x) => x.a === a); if (!l.length) return ""; l.sort((x, y) => (x.n.toLowerCase().startsWith(worte[0]) ? 0 : 1) - (y.n.toLowerCase().startsWith(worte[0]) ? 0 : 1) || x.n.length - y.n.length);
-        return `<h4 class="pl-h4">${titel} · ${l.length}</h4><div class="pl-liste">${l.slice(0, 7).map((x) => (x.lohn ? `<div class="pl-z lohn"><span>${esc(x.n)}</span><em>Lohn · nur sichtbar</em></div>` : `<button class="pl-z" ${a === "kat" ? `data-fzeile="${x.z}"` : a === "st" ? `data-stgeh="${esc(x.k)}"` : `data-fgeh="${esc(x.id)}"`}><span>${esc(PL.kurz(x.n, 70))}</span><em>${esc(PL.kurz(x.u, 40))}</em></button>`)).join("")}</div>${l.length > 7 ? `<p class="pl-hinweis">${l.length - 7} weitere: genauer suchen.</p>` : ""}`; }).join("") : `<p class="pl-hinweis">Nichts gefunden. Versuch ein anderes Wort.</p>`;
+        return `<h4 class="pl-h4">${titel} · ${l.length}</h4><div class="pl-liste">${l.slice(0, ALLES.has(a) ? 200 : 7).map((x) => (x.lohn ? `<div class="pl-z lohn"><span>${esc(x.n)}</span><em>Lohn · nur sichtbar</em></div>` : `<button class="pl-z" ${a === "kat" ? `data-fzeile="${x.z}"` : a === "st" ? `data-stgeh="${esc(x.k)}"` : a === "inv" ? `data-finv="${esc(x.id)}"` : `data-fgeh="${esc(x.id)}"`}><span>${esc(PL.kurz(x.n, 70))}</span><em>${esc(PL.kurz(x.u, 40))}</em></button>`)).join("")}</div>${voll && l.length > 7 && !ALLES.has(a) ? `<button class="pl-chip" data-falles="${a}">Alle ${PL.zahl(l.length)} zeigen</button>` : l.length > (ALLES.has(a) ? 200 : 7) ? `<p class="pl-hinweis">${l.length - (ALLES.has(a) ? 200 : 7)} weitere: genauer suchen.</p>` : ""}`; }).join("") : `<p class="pl-hinweis">Nichts gefunden. Versuch ein anderes Wort.</p>`;
     }
     function deckeAuf(was) {
       decke.hidden = false;
@@ -285,13 +287,14 @@
     }
     function stGeh(k) { const s = M.eins(k); if (!s) return; const ort = stOrt(s); if (ort === "prof.lohn") { sagen("Lohn bleibt außen: hier wird nichts eingestellt.", "nein"); return; } oeffne(ort, "stellen", { blatt: M.fuer(ort).length > 12 ? { suche: s.n } : { offen: [`sg:${s.g}`] } }); }
     decke.addEventListener("click", (e) => {
-      if (e.target === decke) return deckeZu(); const t = e.target.closest("[data-dzu],[data-ich],[data-fgeh],[data-fzeile],[data-stgeh],[data-fwort]"); if (!t) return; const d = t.dataset;
+      if (e.target === decke) return deckeZu(); const t = e.target.closest("[data-dzu],[data-ich],[data-finv],[data-falles],[data-fgeh],[data-fzeile],[data-stgeh],[data-fwort]"); if (!t) return; const d = t.dataset;
       if (d.dzu) return deckeZu();
       if (d.ich) { ICH = d.ich; M.rolle(ICH); merken({ ich: ICH }); kopfMalen(); deckeZu(); return frage("platz", true); }
       if (d.fwort) { FINDEN = d.fwort; const inp = decke.querySelector("input"); inp.value = FINDEN; findenMalen(); inp.focus(); return; }
+      if (d.falles) { ALLES.add(d.falles); findenMalen(); const n = decke.querySelectorAll(".pl-fund button.pl-z")[0]; if (n) n.focus(); return; } if (d.finv) { deckeZu(); return PL.inv.geh(d.finv); }
       if (d.fgeh) return oeffne(d.fgeh); if (d.fzeile) return oeffneZeile(+d.fzeile); if (d.stgeh) return stGeh(d.stgeh);
     });
-    decke.addEventListener("input", (e) => { if (e.target.matches("input")) { FINDEN = e.target.value; findenMalen(); } });
+    decke.addEventListener("input", (e) => { if (e.target.matches("input")) { FINDEN = e.target.value; ALLES = new Set(); findenMalen(); } });
     decke.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("input")) { const b = decke.querySelector(".pl-fund button.pl-z"); if (b) b.click(); } });
 
     // ---------- les gestes de la page ----------
