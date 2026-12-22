@@ -19,7 +19,7 @@
 //         LN : X jours ouvrés après la semaine, Frist « ln_3t ») — c'est ce que le maillon doit avoir atteint aujourd'hui.
 //         Le maillon 6 (Freigabe, date du Monatsabschluss) n'a pas d'échéance lisible hors de la paie : il n'en reçoit pas.
 // ============================================================
-import { schalterAn } from "../../../data/backendFlag.js";
+import { schalterAn } from "../../../data/backendFlag.js"; import { einFensterAn } from "../../../lib/einFenster1222.js";
 
 export const Q1_SCHALTER = "zwilling:q1_konzept_1213";
 export const q1KonzeptAn = () => { try { return schalterAn(Q1_SCHALTER) === true; } catch { return false; } };
@@ -49,6 +49,9 @@ export const REGEL_GLIED = Object.freeze({
 });
 export const gliedDerRegel = (regel) => REGEL_GLIED[txt(regel)] || null;
 
+/** PLAN 1222 (fix:ein_fenster_1222) : l'écart = le Soll affiché (au dixième) moins l'Ist affiché, le même sur tous les écrans (5,9, pas 5,8 ici et 5,9 là) ; AUS : arrondi à la fin. */
+const unterSoll = (basis, s, wirksam) => R1((einFensterAn() ? R1(basis * s) : basis * s) - (num(wirksam) || 0));
+
 /**
  * #47 (décision Z1, 13.12) · LE GOULOT = LE PLUS GRAND ÉCART AU SOLL : parmi les maillons mesurés dont le Soll est > 0, celui
  * dont l'Ist MESURÉ (jamais estimé) reste le plus loin sous « Soll × maillon 1 » (en heures). Un maillon à Soll 0 % n'est jamais le goulot ; aucun
@@ -66,7 +69,7 @@ export function engpassNachSoll(kette, soll = {}) {
     if (!g || g.nr === 1 || !g.gemessen || g.geschaetzt) continue;   // mesuré seulement, jamais une estimation (décision Z1)
     const s = soll && soll[g.nr] ? num(soll[g.nr].wert) : null;
     if (s == null || !(s > 0)) continue;
-    const luecke = R1(basis * s - (num(g.wirksam) || 0));
+    const luecke = unterSoll(basis, s, g.wirksam);
     if (luecke > 0 && (!best || luecke > best.luecke)) best = { nr: g.nr, luecke };
   }
   return best ? { engpass: best.nr, luecke_h: best.luecke } : leer;
@@ -89,7 +92,7 @@ export function sollLuecken(kette, soll = {}) {
     if (!g || g.nr === 1 || !g.gemessen || g.geschaetzt) continue;
     const s = soll && soll[g.nr] ? num(soll[g.nr].wert) : null;
     if (s == null || !(s > 0)) continue;
-    const l = R1(basis * s - (num(g.wirksam) || 0));
+    const l = unterSoll(basis, s, g.wirksam);
     if (l > 0) out[g.nr] = l;
   }
   return out;
