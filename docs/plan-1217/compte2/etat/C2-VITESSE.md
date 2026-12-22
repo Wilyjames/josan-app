@@ -1,4 +1,4 @@
-# État C2-VITESSE — 22.12.2026 05:45Z UTC
+# État C2-VITESSE — 22.12.2026 05:56Z UTC
 
 ## 1. Identité / mission
 - **Nom** : C2-VITESSE, fenêtre fille de COORD2 (session COORD2 `session_013TyqLHrk3FbtwnUwvU93ET`).
@@ -30,7 +30,7 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-05:45Z UTC — **froid** : (b) préchargements à l'écran de connexion mesurés **sans gain**, deux essais ; après le clic, le coût est du CPU (compiler, évaluer, rendre), pas du réseau. Je passe à (c), découper les arêtes ; mesure CPU (ScriptDuration) de référence en cours.
+05:56Z UTC — **P8 `perf:boot_ohne_spaet_1221` en mesure** : la Lage ne tire plus geteilt-spaet (3,7 Mo bruts), un essai a donné Lage 2,41 s et script 1,26 s ; banc AUS/AN de 5 passages × 5 scénarios en cours. P7 (arêtes en faul()) mesuré **perdant**, non livré.
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -52,41 +52,32 @@
 - **P6** c2/vitesse-p6-1221 @ e615c83b5e1 (base h87), CONTROLE-OK, PRÊT 04:51Z. Migration 20261222120000 + inverse. netz_automatik_heute 329 → 174 ms, même sha.
 
 ## 4. En ce moment
-- Worktree `/home/user/josan-app`, branche locale `c2/vitesse-p7-1221` (base h88 dbfa2a166c2). Non commis : scripts/c2-vitesse/app.mjs, avec les ajouts de banc suivants :
-  - `--br <q>` et `DRAHT` ;
-  - `--vorlade-login` et `--tippen` ;
-  - le temps CPU du fil principal entre le clic et la Lage (`cpu`, CDP Performance.getMetrics) ;
-  - les passages ratés notés puis refaits (`verpasst`).
-- Banc de référence en cours : dist-h88, 390, froid, 5 passages, tippen 3000 (`cpu-h88.log`, fin signalée par `cpu-h88-fertig`).
-- Résultats (b) : médiane de 3, froid, tippen 3000.
-
-  | Largeur | AUS | modulepreload App, geteilt, vendor | modulepreload geteilt-ma, spaet, mz, tagesbericht… |
-  |---|---|---|---|
-  | 390 | 3,04 s | 3,09 s | 3,62 s |
-  | 1280 | 2,84 s | 3,59 s | 2,95 s |
-
-  Le préchargement est bien fait avant le clic, mais la Lage n'arrive pas plus tôt : il n'y a plus de réseau après le clic, il ne reste que du CPU. **Aucun paquet.**
-- Frontière (c) (`scratchpad/frontiere.txt`, d'après js-nutzung). Ces modules sont importés avant la Lage et aucune de leurs fonctions n'y est appelée :
-
-  | Module | Taille (Ko) |
-  |---|---|
-  | f5bAppHosts | 217 |
-  | MaHeuteTor | 204 |
-  | GlobalSearch | 159 |
-  | WasWaerePanel | 155 |
-  | Stammdaten | 151 |
-  | ln/index | 139 |
-  | Plan | 89 |
-  | MsgsView | 78 |
-  | UnbestaetigtBoard | 69 |
-
-  Total ≈ 1,4 Mo de source, sur 21 Mo de coque d'App. Les fichiers .json et qualitaet.js apparaissent comme jamais appelés, mais ce sont de faux positifs : ce sont des données sans fonction.
+- Worktree `/home/user/josan-app`, branche locale **`c2/vitesse-p8-1221`** (base h88 dbfa2a166c2), non commis :
+  - `scripts/lib/chunk-plan.mjs` : clé de build `VITE_PERF_BOOT_OHNE_SPAET_1221`, AUS par défaut.
+    - ① `lohn/einstellungen/repository.js` passe dans HUELLE_DAZU (App l'importe au démarrage sans geste : P1 P49).
+    - ② La règle des noms `planspiel1215/lesen/innen/_innen.js` (chargée par kennungNamen.js, carte Leitung) et sa coque libre vont dans leur propre morceau `geteilt-namen` (564 Ko), placé avant geteilt-spaet.
+    - Avant, chacun de ces deux import() tirait tout geteilt-spaet après le clic.
+  - `src/__tests__/c2-vitesse-1221/boot-ohne-spaet-1221.test.js` : 11 verts (UTC).
+  - `scripts/c2-vitesse/app.mjs` : options de banc `--br`, `--tippen`, `--vorlade-login`, `cpu`, `verpasst`, et `--wer-laedt <chunk>` (pile JS au moment où le `<link>` est posé).
+- Banc `scratchpad/messen-p8.sh` (journaux `m8-*.log`, fin signalée par `m8-fertig`) : dist-h88 (AUS) contre dist-p8an (AN), 5 passages. Scénarios :
+  - froid avec frappe, à 390 et 1280 ;
+  - froid avec clic immédiat, à 390 ;
+  - réseau rapide, à 390 et 1280.
+- **P7 `perf:app_kanten_1221` (arêtes en faul()) : non livré.**
+  - Mesure : Lage 2,47 → 2,84 s, script 1,27 → 1,44 s.
+  - Cause : les modules sortis de la coque retombent dans geteilt-spaet et geteilt-mz, que la Lage charge après le clic.
+  - Le plugin est gardé dans `scratchpad/app-kanten-1221.mjs.verworfen`.
+- **(b) préchargements : non livrés, sans gain** (voir 05:26Z).
 
 ## 5. Prochaines étapes
-1. (a) Lire le banc de compression et rapporter les chiffres à COORD2 ; ne livrer un paquet que s'il apporte un gain mesuré.
-2. (b) Ordre de chargement, modulepreload et priorités : relever la cascade avant la Lage (--trace / --initiator).
-3. (c) Découper les arêtes lourdes (f5bAppHosts, MaHeuteTor, WasWaerePanel, ln/index…), chacune avec une clé de build AUS.
-- Le serveur n'est plus à moi (C2-VITESSE-SERVEUR, prévenu ; zwilling_regler_lesen lui revient).
+1. Lire `m8-*`. Si le gain est mesuré :
+   - fiche `docs/schalter/perf-boot-ohne-spaet-1221.md` ;
+   - régénérer fichenIndex et manifest ;
+   - preuve AUS : build AUS comparé à h88 avec `vgl.sh`, seule l'entrée fichenIndex doit différer ;
+   - preuve AN : mêmes appels RPC ;
+   - voisins (chunk-plan, k4, r35, huelle-leitstand, geteilt-mz, l1b, gardes) en UTC et Berlin ;
+   - commit, push, lot_fini, PRÊT, message.
+2. Ensuite : geteilt-mz (1,9 Mo, dont 0,22 Mo utilisés avant la Lage) est tiré statiquement par tagesbericht, même famille de cause.
 
 ## 6. Reste
 - P5, P6.
