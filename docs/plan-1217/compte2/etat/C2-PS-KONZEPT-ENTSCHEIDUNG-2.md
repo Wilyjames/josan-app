@@ -1,4 +1,4 @@
-# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 08:11Z
+# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 08:28Z
 
 ## 1 · Identité et mission
 Fenêtre fille de COORD2 (compte 2, session parent session_013TyqLHrk3FbtwnUwvU93ET ; moi session_013TyqLJmFR5evGV5Q3RPQxj).
@@ -13,7 +13,7 @@ Aucune donnée réelle inventée : une valeur vide reste « nicht hinterlegt ».
 Base de travail : h88 dbfa2a166c2, branche c2/ps-konzept-daten-1222 (worktree scratchpad/dwt).
 
 ## 2 · Statut et heure
-EN COURS mission 2 (bancs) — 22.12.2026 08:11Z.
+EN COURS mission 2 (bancs) — 22.12.2026 08:28Z.
 
 ## 3 · Passé
 | branche | tête | état |
@@ -27,8 +27,8 @@ Mission 2 — décisions (concept V2) :
 - Stand d'un Los = 17.1 (livrable / validation avant d'élargir) + 17.4 (la direction arbitre) : offen | in_arbeit | geliefert | geprueft.
 - Stockage : migration 20261222130000_konzept_auftrag_daten_1222.sql (+ supabase/rollback/…_inverse.sql) : table projekt_auftrag
   (projekt_kv_id = id de state:projekte, auftragsart, vertragsprioritaet 1..99 ; RLS projekte.select / projekte.write, classe betrieb),
-  table v2_los_stand (L0..L7 ; RLS direction chefin/master, classe system), RPC konzept_auftrag_je_baustelle() (lit state:projekte
-  `baustellen`, la copie relationnelle projekte n'est plus tenue), clé serveur planspiel:konzept_auftrag_daten_1222 (AUS = rien).
+  table v2_los_stand (L0..L7 ; RLS direction chefin/master, classe system), RPC konzept_auftrag_je_projekt() (projets non archivés de state:projekte + numéros ;
+  rattachement = la règle de l'app einsatzProjekt.js : Los, Projekt-Nr, A-Nr, nom ; sans projekte.select → 42501), clé serveur planspiel:konzept_auftrag_daten_1222 (AUS = rien).
 - Preuve PGlite src/__tests__/c2-konzept-daten-1222/auftrag-daten-1222-pglite.test.js : 7/7 vert.
 - Saisie : Projekte › détail › « AUFTRAG — ART UND VERTRAGSPRIORITÄT » (projekte/components/ProjektAuftrag.jsx, auftragDaten1222.js ;
   greffe ProjekteBereich l.913, même ligne) ; Zwilling › Pilot › « Stand der Lose L0–L7 » (v2/ansicht/pilot/losStand1222.jsx ; greffe V2Pilot).
@@ -38,7 +38,7 @@ Mission 2 — décisions (concept V2) :
 - Commits poussés sur origin c2/ps-konzept-daten-1222 : stockage 6385bab06e5, écrans 81ea203cfed, générés 0248a165a00, refus RPC + banc app dba2b692a74, écran Pilot en lecture seule dans le Planspiel f3b491027f7.
 
 ## 4 · En ce moment
-Banc app montée lancé (scratchpad/app.sh : build h88 puis build branche ; sorties d-prod.txt, d-app.txt). Ensuite suites UTC + Berlin sur le code figé (kette2.sh). Un essai rouge « Krise · chefin » de c2-recette-pose-n-1219-chromium vu pendant une suite polluée par mes modifications : à rejouer sur la branche ET sur h88.
+Défaut trouvé et corrigé : le rattachement Einsatz → projet se faisait par nom de chantier seulement ; il suit maintenant la règle de l'app. Banc app montée relancé (scratchpad/app.sh, sortie d-app.txt). Ensuite suites UTC + Berlin sur code figé (kette2.sh).
 
 ## 5 · Prochaines étapes
 1. Suites voisines (planspiel1215, v2, projekte) + bancs gardes liés (scratchpad auswahl.txt), UTC puis Berlin ; corriger tout rouge. 2. Banc app montée (echt.mjs) avec une pruefung neuve
