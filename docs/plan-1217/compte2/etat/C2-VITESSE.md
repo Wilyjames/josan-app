@@ -1,4 +1,4 @@
-# État C2-VITESSE — 22.12.2026 04:26Z UTC
+# État C2-VITESSE — 22.12.2026 04:32Z UTC
 
 ## 1. Identité / mission
 - **Nom** : C2-VITESSE, fenêtre fille de COORD2 (session COORD2 `session_013TyqLHrk3FbtwnUwvU93ET`).
@@ -30,7 +30,7 @@
   - état toutes les 10 min, avec 7 rubriques.
 
 ## 2. Statut + heure
-04:26Z UTC — **en cours** : analyse de la coque d'App (ordre COORD2 04:25Z) : ce qui peut se charger après la Lage. P4 livré (dans h88). P5 non livré (sans gain).
+04:32Z UTC — **en cours** : serveur, netz_automatik_heute (cause en PGlite). Rien livré depuis P4 ; analyse de la coque d'App envoyée à COORD2 (décision du Chef attendue).
 
 ## 3. Passé (fait)
 - P1 `perf:zwilling_satz_1221` (serveur) : selbststaendigkeit 538 → 85 ms, einheitlich 326 → 109 ms. Posé dans h84.
@@ -50,9 +50,8 @@
   - Essai : Lage avec cache 3,5 → 3,05 s (médianes).
 
 ## 4. En ce moment
-- Analyse du graphe des modules (scratchpad `graph-h85.json`, scripts `excl.cjs` et `pfad.cjs`) : quels modules de la coque d'App ne sont pas exécutés avant la Lage.
-- Worktree principal `/home/user/josan-app`, branche `c2/vitesse-p5-1221` @ fe3e760ace : rien de non commis.
-- Bus : worktree du scratchpad `wt-bus`. Aucun banc ne tourne.
+- **Coque d'App** (fait, envoyé à COORD2 vers 04:30Z). Couverture JS jusqu'à la Lage : 1 531 modules (9,8 Mo de source sur 21,3) ne sont jamais appelés avant elle. La frontière compte 935 modules ; les 50 plus lourds font ≈ 3,4 Mo de source, soit ≈ 0,5 Mo gz au plus. Outils : `app.mjs --js-nutzung` et `scripts/c2-vitesse/js-nutzung.cjs` (branche p5 @ 6922558003).
+- **Serveur** : `gross.mjs` est corrigé pour h85. Avec hotfix:alt_weg_1217 AN, le moteur rejette les anciens Abläufe, donc les lignes du moteur prennent les pas de jumeau_katalog_1216. Banc : netz_automatik_heute 350 ms, zwilling_regler_lesen 104 ms, netz_eskalation_lesen 456 ms. **Non commis** : scripts/c2-vitesse/gross.mjs (branche c2/vitesse-p5-1221, worktree /home/user/josan-app).
 
 ## 5. Prochaines étapes
 1. Mesurer, par couverture JS de Chromium (Profiler.takePreciseCoverage) à la Lage, la part du code de la coque d'App
