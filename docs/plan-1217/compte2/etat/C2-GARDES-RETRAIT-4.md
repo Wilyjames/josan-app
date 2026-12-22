@@ -14,7 +14,7 @@
 - Base de travail : h89 reprise/c2-hotfix-h89-1221 @ 96f4924f75.
 
 ## 2. STATUT
-EN COURS (06:42Z) — q13 PRÊT ; (4) pglite/serveur-ausschluss : lots de bancs en cours.
+EN COURS (06:52Z) — q13 PRÊT ; (4) pglite/serveur-ausschluss : lots de bancs en cours.
 
 ## 3. PASSÉ
 ### Vague 1 (tout CONTROLE-OK, lignes PRÊT dans compte2/PRETS.md)
