@@ -11,7 +11,6 @@
 //  Prod (1ec2cda549 + PROD-CLES-0602 + R0 + R1) : concept:v2_ecran_lage_1217 et _lage_voll_1218 sont « aus » → la Lage
 //  n'est pas montée (relevé DOSSIER 19.12 : 0 caractère pour chefin, einsatzleiter, master, verwaltung). Données inventées.
 // ============================================================
-import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach } from "vitest";
@@ -20,6 +19,7 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { LageVollAnsicht } from "../V2LageVoll.jsx";
 import { kopieVerdikte, KOPIE_JETZT } from "../kopie.js";
+import { basisOrdner } from "../../../../../__tests__/_basisDatei.js";   // C2-ROUGES-URGENT (21.12) : les copies d'avant hors de src/ (course ENOENT des parcours de src/)
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const HOST = "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
@@ -48,8 +48,8 @@ describe("ERFUNDEN-1219 · Lage complète, Experte", () => {
     expect(r(h(LageVollAnsicht, { quelle: MIT_KOPIE(), kette: null }))).toContain("Kopie · Referenz 17.2 (erfunden)");
   });
   it("③ echte_daten AUS : le rendu de 65399fc859, à l'octet", async () => {
-    const tmp = path.join(WURZEL, "src/modules/v2/ansicht/lage/.basis-erfunden-1219.tmp.jsx");
-    fs.writeFileSync(tmp, execFileSync("git", ["show", `${BASIS}:${HOST}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
+    const B = basisOrdner(WURZEL);
+    const tmp = B.datei("src/modules/v2/ansicht/lage/.basis-erfunden-1219.tmp.jsx", execFileSync("git", ["show", `${BASIS}:${HOST}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
     try {
       const alt = await import(/* @vite-ignore */ tmp);
       for (const w of [undefined, "aus", "AN", "true", ""]) {
@@ -61,6 +61,6 @@ describe("ERFUNDEN-1219 · Lage complète, Experte", () => {
       }
       karte({});
       expect(r(h(LageVollAnsicht, { quelle: OHNE_KOPIE(), kette: null }))).toContain("Kopie · Referenz 17.2 (erfunden)");   // AUS : comme hier
-    } finally { fs.rmSync(tmp, { force: true }); }
+    } finally { B.weg(); }
   });
 });

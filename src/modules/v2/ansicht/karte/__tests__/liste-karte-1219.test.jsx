@@ -21,6 +21,7 @@ import { OrtKarte, Umschalter } from "../ListeKarte.jsx";
 import { LageVollAnsicht } from "../../lage/V2LageVoll.jsx";
 import { einsatzListe } from "../../lage/modell.js";
 import { kopieVerdikte, KOPIE_JETZT } from "../../lage/kopie.js";
+import { basisOrdner } from "../../../../../__tests__/_basisDatei.js";   // C2-ROUGES-URGENT (21.12) : les copies d'avant hors de src/ (course ENOENT des parcours de src/)
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const HOST = "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
@@ -87,8 +88,8 @@ describe("concept 10.2 « Liste oder Karte » · ① modèle", () => {
 
 describe("concept 10.2 « Liste oder Karte » · ② clé AUS = hôte identique à l'octet", () => {
   it("le rendu de la Lage clé AUS = le rendu du V2LageVoll.jsx d'avant (même props)", async () => {
-    const tmp = path.join(WURZEL, "src/modules/v2/ansicht/lage/.basis-liste-karte-1219.tmp.jsx");
-    fs.writeFileSync(tmp, basisMitC1(basis(HOST)));
+    const B = basisOrdner(WURZEL);
+    const tmp = B.datei("src/modules/v2/ansicht/lage/.basis-liste-karte-1219.tmp.jsx", basisMitC1(basis(HOST)));
     try {
       const alt = await import(/* @vite-ignore */ tmp);
       for (const w of AUS_WERTE) {
@@ -99,7 +100,7 @@ describe("concept 10.2 « Liste oder Karte » · ② clé AUS = hôte identique 
           expect(r(h(LageVollAnsicht, p)).replace(' data-v2l-gesamt=""', ""), `${w} · ${startModus}`).toBe(r(h(alt.LageVollAnsicht, p)));   // fusion prod (SELBST 19.12) : la ligne du total est hors clé depuis la prod R2 — seul son attribut diffère (Lage lue)
         }
       }
-    } finally { fs.rmSync(tmp, { force: true }); }
+    } finally { B.weg(); }
   });
 });
 

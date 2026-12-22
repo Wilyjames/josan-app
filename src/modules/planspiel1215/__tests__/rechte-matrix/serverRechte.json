@@ -68,13 +68,13 @@
     },
     {
       "id": "selbst", "name": "Wie selbstständig", "recht": "selbstDarf", "clientProfile": ["chefin"],
-      "lesen": { "funktion": "zwilling_selbststaendigkeit_lesen", "datei": "20261219650000_selbst_recht_1219.sql", "zeile": 59, "text": "create or replace function public.zwilling_selbststaendigkeit_lesen()",
-                 "garde": { "zeile": 86, "text": "'darf', public.zwilling_selbst_darf(ich));   -- 650000 D1" }, "feld": "darf" },
+      "lesen": { "funktion": "zwilling_selbststaendigkeit_lesen", "datei": "20261222100000_perf_zwilling_satz_1221.sql", "zeile": 138, "text": "create or replace function public.zwilling_selbststaendigkeit_lesen()",
+                 "garde": { "zeile": 185, "text": "'darf', public.zwilling_selbst_darf(ich));   -- 650000 D1" }, "feld": "darf" },
       "rpc": [
-        { "funktion": "zwilling_selbststaendigkeit_setzen", "datei": "20261219650000_selbst_recht_1219.sql", "zeile": 91,
+        { "funktion": "zwilling_selbststaendigkeit_setzen", "datei": "20261221950000_autonomie_ohne_deckel_1221.sql", "zeile": 60,
           "text": "create or replace function public.zwilling_selbststaendigkeit_setzen(",
-          "garde": { "zeile": 100, "text": "if not public.zwilling_selbst_darf(ich) then   -- 650000 D1 : AUS = leitung 'chefin' ; AN = droit sonder.zwilling_selbst_einstellen" },
-          "lohn": { "zeile": 106, "text": "if v_b in ('lohn', 'paie') then raise exception 'Lohn bleibt immer Stufe 1' using errcode = '22023'; end if;" },
+          "garde": { "zeile": 69, "text": "if not public.zwilling_selbst_darf(ich) then   -- 650000 D1 : AUS = leitung 'chefin' ; AN = droit sonder.zwilling_selbst_einstellen" },
+          "lohn": { "zeile": 75, "text": "if v_b in ('lohn', 'paie') and not public.autonomie_ohne_deckel_tx() then raise exception 'Lohn bleibt immer Stufe 1' using errcode = '22023'; end if;" },
           "helfer": "zwilling_selbst_darf", "nur": "chefin" }
       ],
       "serverProfile": ["chefin"]

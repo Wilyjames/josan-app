@@ -13,7 +13,7 @@ la Geschäftsführung seule. Lohn (et Machbarkeit, Lexoffice) : toujours gris, j
 |---|---|---|---|---|
 | Ziel der Stunden (`soll`) | `sollRegeln` | `zwilling_leitstand_soll_setzen` — 20261213140000_zwilling_leitstand_voll.sql:138 | `zwilling_darf_regeln` — 20261213140000_zwilling_leitstand_voll.sql:146 | Geschäftsführung, Administrator |
 | Ziel der Stunden (`soll`) | `sollRegeln` | `zwilling_soll_setzen` (intern) — 20261213740200_zwilling_q1_soll_garde.sql:18 | `zwilling_darf_regeln` — 20261213740200_zwilling_q1_soll_garde.sql:27 | Geschäftsführung, Administrator |
-| Wie selbstständig (`selbst`) | `selbstDarf` | `zwilling_selbststaendigkeit_setzen` — 20261219650000_selbst_recht_1219.sql:91 | `zwilling_selbst_darf` — 20261219650000_selbst_recht_1219.sql:100 | Geschäftsführung |
+| Wie selbstständig (`selbst`) | `selbstDarf` | `zwilling_selbststaendigkeit_setzen` — 20261221950000_autonomie_ohne_deckel_1221.sql:60 | `zwilling_selbst_darf` — 20261221950000_autonomie_ohne_deckel_1221.sql:69 | Geschäftsführung |
 | Fristen (`fristen`) | `reglerRegeln` | `zwilling_frist_setzen` — 20261213090000_zwilling_regler.sql:370 | `zwilling_regler_leitung` — 20261213090000_zwilling_regler.sql:379 | Geschäftsführung, Administrator |
 | Vertretung (`vertretung`) | `reglerRegeln` | `zwilling_vertretung_setzen` — 20261213600100_n1_netz_eingaben_klar.sql:139 | `zwilling_darf_regeln` — 20261213600100_n1_netz_eingaben_klar.sql:147 | Geschäftsführung, Administrator |
 | Netz steuern (`netz`) | `netzLeitung` | `netz_steuerung_simulation_melden` — 20261201003700_netz_steuerung_5.sql:41 | `netz_steuerung_leitung` — 20261201003700_netz_steuerung_5.sql:49 | Administrator, Geschäftsführung |
@@ -38,7 +38,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Profil | Einstellung | sieht | darf einstellen | in der Stadt | Grund |
 |---|---|---|---|---|---|
 | Administrator (`master`) | Ziel der Stunden | ja | ja | ja | Leitung und Server-Recht: zwilling_leitstand_soll_setzen → zwilling_darf_regeln (20261213140000_zwilling_leitstand_voll.sql:146). |
-| Administrator (`master`) | Wie selbstständig | ja | nein | nein | Nur lesen: die Selbstständigkeit stellt nur die Geschäftsführung ein (Server zwilling_selbststaendigkeit_setzen → zwilling_selbst_darf = 'chefin', 20261219650000_selbst_recht_1219.sql:100). |
+| Administrator (`master`) | Wie selbstständig | ja | nein | nein | Nur lesen: die Selbstständigkeit stellt nur die Geschäftsführung ein (Server zwilling_selbststaendigkeit_setzen → zwilling_selbst_darf = 'chefin', 20261221950000_autonomie_ohne_deckel_1221.sql:69). |
 | Administrator (`master`) | Fristen | ja | ja | ja | Leitung und Server-Recht: zwilling_frist_setzen → zwilling_regler_leitung (20261213090000_zwilling_regler.sql:379). |
 | Administrator (`master`) | Vertretung | ja | ja | ja | Leitung und Server-Recht: zwilling_vertretung_setzen → zwilling_darf_regeln (20261213600100_n1_netz_eingaben_klar.sql:147). |
 | Administrator (`master`) | Netz steuern | ja | ja | nein | Leitung und Server-Recht: netz_steuerung_simulation_melden → netz_steuerung_leitung (20261201003700_netz_steuerung_5.sql:49). In der Stadt führt kein Schlüssel zu diesem Geste: Einstellen nur in der App (Netz-Steuerung). |
@@ -47,7 +47,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Administrator (`master`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | Administrator (`master`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
 | Geschäftsführung (`chefin`) | Ziel der Stunden | ja | ja | ja | Leitung und Server-Recht: zwilling_leitstand_soll_setzen → zwilling_darf_regeln (20261213140000_zwilling_leitstand_voll.sql:146). |
-| Geschäftsführung (`chefin`) | Wie selbstständig | ja | ja | ja | Leitung und Server-Recht: zwilling_selbststaendigkeit_setzen → zwilling_selbst_darf (20261219650000_selbst_recht_1219.sql:100). |
+| Geschäftsführung (`chefin`) | Wie selbstständig | ja | ja | ja | Leitung und Server-Recht: zwilling_selbststaendigkeit_setzen → zwilling_selbst_darf (20261221950000_autonomie_ohne_deckel_1221.sql:69). |
 | Geschäftsführung (`chefin`) | Fristen | ja | ja | ja | Leitung und Server-Recht: zwilling_frist_setzen → zwilling_regler_leitung (20261213090000_zwilling_regler.sql:379). |
 | Geschäftsführung (`chefin`) | Vertretung | ja | ja | ja | Leitung und Server-Recht: zwilling_vertretung_setzen → zwilling_darf_regeln (20261213600100_n1_netz_eingaben_klar.sql:147). |
 | Geschäftsführung (`chefin`) | Netz steuern | ja | ja | nein | Leitung und Server-Recht: netz_steuerung_simulation_melden → netz_steuerung_leitung (20261201003700_netz_steuerung_5.sql:49). In der Stadt führt kein Schlüssel zu diesem Geste: Einstellen nur in der App (Netz-Steuerung). |

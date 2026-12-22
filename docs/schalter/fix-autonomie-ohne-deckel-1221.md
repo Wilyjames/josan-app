@@ -6,6 +6,11 @@ Empfehlung: aus jusqu'à ce que COORD2 ait montré la liste ci-dessous au Chef (
 
 * **Clé CLIENT ET SERVEUR.** Serveur : migration du bus docs/plan-1217/compte2/besoins/20261221090000_autonomie_ohne_deckel.sql
   (avec son inverse), posée par COORD2.
+* **22.12 (C2-VITESSE P2, ordre COORD2)** : la SQL, posée à la main en prod le 21.12 (clé AN en prod), est remise dans le dépôt :
+  `supabase/migrations/20261221950000_autonomie_ohne_deckel_1221.sql`, inverse
+  `supabase/rollback/20261221950000_autonomie_ohne_deckel_1221_inverse.sql`. Même corps ; seuls les `alter function … rename`
+  sont faits une seule fois (rejouable sans erreur sur la prod où elle est déjà posée). Banc :
+  `src/__tests__/c2-vitesse-1221/zwilling-satz-1221-pglite.test.js` ④ (pose ×2, inverse ×2).
 * **AUS par défaut** = l'app et le serveur d'hier, à l'identique.
 * Ordre du Chef du 21.12 (C2-GARDES-RETRAIT-2, point 8). Modules : v2/autonomie/zulaessigkeit.js, v2/ausfuehrung/tore.js,
   lib/autopilot/autopilot.js, autopilotPlanung/tauschAuto.js, lib/vernetzung/wirkung/projekte.js.
