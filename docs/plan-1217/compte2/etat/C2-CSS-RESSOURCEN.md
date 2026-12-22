@@ -11,7 +11,7 @@
 - Base de travail : prod h86 = a638160e5ba (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — P4 @8397b6daec8 voisins en cours ; P5 @04f77d16b3d et P6 @207bd4e4836 poussées (bancs verts), preuves à faire ; P7 app MA à relever — 22.12.2026 ~07:05Z
+en cours — P4 @48ba0b1b6b3 voisins relancés ; P5 @5f911b36a20, P6 @207bd4e4836 poussées, captures AN/AUS faites (0 err, 0 largeur) ; voisins P5/P6 à suivre — 22.12.2026 06:00Z (UTC vrai ; les heures « ~06:xx/07:xx » précédentes étaient fausses d'environ +1 h)
 
 ## 1b. MISSION 2 (COORD2, 22.12 05:19Z, texte complet)
 « bravo, P3 entre dans h90 (h89 a déjà P2) et j'allume les 3 clés. Suite de ta mission, sur base h88 dbfa2a166c :
@@ -37,13 +37,16 @@ p6 (emoji), p7… (app MA).
   L'app MA (Tank, Unterkunft MA) a son propre design premium : hors paquet, signalé.
 
 ## 4. EN CE MOMENT
-- P4 : c2/css-ressourcen-p4-1222 @8397b6daec8 (poussée, base h88). Clé fix:datum_jjjj_1222 : dateLabel() en TT.MM.JJJJ ;
+- P4 : c2/css-ressourcen-p4-1222 @48ba0b1b6b3 (2 commits). CORRECTIF : les voisins ont montré que DatencenterView.jsx et
+  DispoPosteingang.jsx sont figés par les gardes de fix:dossier_audit_3_1219 → les 4 sites Datencenter/Posteingang reviennent à h88 ;
+  P4 = lib/dates.js seulement (dateLabel TT.MM.JJJJ). Rouges vus aussi sur h88 : dossier-audit-3-aus (délai 20 s), vt2609-welt.
+  Ancienne ligne : c2/css-ressourcen-p4-1222 @8397b6daec8 (poussée, base h88). Clé fix:datum_jjjj_1222 : dateLabel() en TT.MM.JJJJ ;
   jahrStelle() dans Datencenter (3) et Dispo-Posteingang. EXCEPTION mesurée : weekLabel (sélecteur de semaine) inchangé, car
   coupé à 390 (« 27.12.20… ») avec l'année longue. Arrière-plan : build $S/dist-p4, captures $S/d-an / $S/d-aus (material, fuel,
   unterkunft, plan, datencenter ; 390/1280), puis voisins $S/voisins-p4.txt (431 fichiers) → $S/v-p4-*.json.
-- P5 : c2/css-ressourcen-p5-1222 @04f77d16b3d (poussée, base h88, worktree $S/wt-p5). Clé css:v2_titel_normal_1222, table
+- P5 : c2/css-ressourcen-p5-1222 @5f911b36a20 (65 titres ; +7 mots seuls après lecture des captures) — ex @04f77d16b3d (poussée, base h88, worktree $S/wt-p5). Clé css:v2_titel_normal_1222, table
   src/lib/titelV2_1222.js (58 titres), tt/ttSatz dans i18n.js ; garde n°14 de m3-fix-tranche1-1208 passé au comportement.
-  Banc 11/11 ; lecteurs i18n 115 fichiers verts. Reste : build + captures + voisins + lot_fini.
+  Banc 11/11 ; lecteurs i18n 115 fichiers verts. Captures AN (build $S/dist-p56 = P5+P6 fusionnées localement, non poussé) : $S/t5, $S/t6, AUS $S/t0. Reste : voisins + lot_fini.
 - P6 : c2/css-ressourcen-p6-1222 @207bd4e4836 (poussée, base h88, worktree $S/wt-p6). Clé css:v2_reiter_ohne_emoji_1222,
   lib/ohneEmoji1222.js reiterEmoji("📥 ") à 27 onglets .seg2 (KraftstoffLeitstand 10, KraftstoffBereich 1, UnterkunftBereich 9,
   App.jsx 7). Banc 13/13 (retour à h88 à l'octet). Reste : build + captures + voisins + lot_fini.
