@@ -16,16 +16,20 @@ import { AblaufWeg, AblaufVorgaenge, Laeuft } from "./ansicht/Panel.jsx";
 const PLATZ = "data-pab-platz", ANSICHT = { laeuft: Laeuft, was: AblaufWeg, passiert: AblaufVorgaenge };
 const leer = (art, id = "") => `<div ${PLATZ}="${art}" data-pab-id="${id}"></div>`;
 let APP = null, WAHL = null, STAND = { q: undefined, wert: null };
+let ANFANG = null;   // la ville était-elle à son cadrage de départ avant le choix d'un incident ?
 let FOLGEN, FOLGEN_VON = null, FOLGEN_AM = 0;
 const VUE = new Map(), SCROLL = new Map();
 
 const plan = () => (typeof window !== "undefined" ? window.PL : null) || null;
 export const kontextJetzt = () => (APP ? kontext() : null);
 /** Les traits d'un incident choisi, sur la carte de la ville (sa fonction de liens, ses couleurs) ; rien de choisi → effacés. */
-function leuchten() {
+function leuchten(gewaehlt = false) {
   const K = (plan() || {}).karte; if (!K || !K.bezuege) return;
   const g = WAHL && WAHL.startsWith("folge.") && FOLGEN ? FOLGEN.gruppen.find((x) => x.typ === WAHL.slice(6)) : null, l = trajekte(g);
   K.waehlen(g ? g.ort : null); K.bezuege(g ? l : null); K.fokus(g ? [g.ort, ...l.map((x) => x.nach)] : null);
+  if (!gewaehlt || !K.zeigen) return;   // la caméra ne bouge qu'au choix de la personne, jamais à une relecture
+  if (g) { if (ANFANG === null) ANFANG = !!(K.istGanz && K.istGanz()); K.zeigen([g.ort, ...l.map((x) => x.nach)], { nurWennNoetig: true, kMax: 1.1, rand: 120 }); }
+  else { if (ANFANG && K.anfang) K.anfang(620); ANFANG = null; }
 }
 /** Recalculer quand la ville a relu, au plus toutes les 20 s ; un incident arrivé entre deux lectures part en signal vers ses profils. */
 function folgenHolen() {
@@ -50,7 +54,7 @@ export function waehlen(id) {
   if (WAHL && PL && PL.ruf && !document.querySelector(`.ps1215 [${PLATZ}="laeuft"]`)) PL.ruf("frage", "laeuft");
   SCROLL.set("laeuft|", 0); malen();
   if (WAHL) { const v = VUE.get("laeuft"), el = v && v.el.closest(".pl-blatt-i"); if (el) el.scrollTop = 0; }
-  if ([vorher, WAHL].some((x) => x && x.startsWith("folge."))) leuchten();
+  if ([vorher, WAHL].some((x) => x && x.startsWith("folge."))) leuchten(true);
 }
 
 function malen() {
