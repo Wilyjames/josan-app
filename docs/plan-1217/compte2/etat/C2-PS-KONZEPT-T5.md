@@ -8,7 +8,7 @@
 - Base mission 2 : c2/planspiel-versuche-ausfall-1222 = T5 8e71608d5a + merge c2/planspiel-wenn-mb-fix-1222 86877845bb (f7fde009e47).
 
 ## 2. STATUT
-PRÊT — 22.12.2026 06:14Z UTC — mission 2 : c2/planspiel-versuche-ausfall-1222 @ 456bfa0c1d (CONTROLE-OK, PRETS, COORD2 prévenu) ; T5 8e71608d5a PRÊT (h89)
+PRÊT — 22.12.2026 06:24Z UTC — mission 2 : c2/planspiel-versuche-ausfall-1222 @ 456bfa0c1d (CONTROLE-OK, PRETS, COORD2 prévenu) ; T5 8e71608d5a PRÊT (h89)
 
 ## 3. PASSÉ
 - Lu les 4 documents ; carte du code faite : lesenWasWaere accepte déjà quellen.versuche ; appDaten.jsx:60 ne les passe jamais ; le tiroir Einstellen = composant React host/einstellen/Einstellen.jsx, Probe = probeMachen (steuerung.js).
