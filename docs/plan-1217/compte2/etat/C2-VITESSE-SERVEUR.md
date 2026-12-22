@@ -7,8 +7,9 @@
   2026122212xxxx + inverse, preuve PGlite AN = AUS à l'octet en UTC et Berlin. Aucune écriture en vraie base.
 
 ## 2. Statut et heure
-- 07:47Z UTC — **P4 et P5 PRÊTS** (CONTROLE-OK). Plus aucune RPC > 150 ms au banc, hors netz_schutz_liste (à la demande,
-  attend l'avis de COORD2) et les lectures de têtes (taille fixée par l'écran, P4-têtes non livré).
+- 07:57Z UTC — P2–P5 PRÊTS (P4 @ eb44155cd9 / 125000, P5 @ 21ee2cd1e8 / 125100). netz_schutz_liste : rien à gagner sans
+  toucher au juge de paie schutz_urteil_kern_1214 ; proposition (mémoire de sa partie « mots », comme P3) envoyée à COORD2,
+  j'attends oui ou non. Rien codé.
 
 ## 3. Passé
 - Lecture EXIGENCES, VITESSE-1221, état C2-VITESSE (piste P6 non poussée : `offset 0` dans netz_autopilot_heute) — reprise ici.
@@ -31,14 +32,15 @@
 - Voisins P1 UTC : 15 bancs lancés, 0 rouge (32 autres = bancs PGlite hors suite, pglite-ausschluss-1219.json).
 
 ## 4. En ce moment
-- Rien en cours ; j'attends COORD2 (netz_schutz_liste : oui ou non).
+- En attente de COORD2. netz_schutz_liste mesurée : 251 ms, dont ≈ 240 dans netz_motor_schutz × 312 éléments (7 libres) ;
+  le noyau schutz_urteil_kern_1214 (≈ 0,75 ms) appelle lohnwort / wortliste / norm, les fonctions pures de P3.
 
 ## 5. Prochaines étapes
-1. COORD2 : poser 20261222124000 puis 20261222125000 en staging (après 122000/123000), comparer les md5, allumer les clés …_1222.
-2. netz_schutz_liste si COORD2 le demande.
+1. Si COORD2 dit oui : P6 perf:netz_schutz_kern_wort_1222 (20261222125200), banc « même verdict » sur 312 éléments, 252 pas, pièges, revue M3.
+2. Sinon : mission close (plus de RPC lente hors juge de paie).
 
 ## 6. Reste
-- netz_schutz_liste (198 ms au banc, ouverte à la demande) : sur ordre seulement.
+- La décision de COORD2 sur le juge de paie.
 
 ## 7. Comment reprendre
 - Relevé : `TZ=Europe/Berlin node <scratchpad>/alle.mjs cles.txt` (depuis un arbre h88+ ; 123 RPC sans argument, Chefin, médiane de 3).

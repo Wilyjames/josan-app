@@ -1,4 +1,4 @@
-# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 07:40Z
+# État C2-PS-KONZEPT-ENTSCHEIDUNG-2 — 22.12.2026 07:50Z
 
 ## 1 · Identité et mission
 Fenêtre fille de COORD2 (compte 2, session parent session_013TyqLHrk3FbtwnUwvU93ET ; moi session_013TyqLJmFR5evGV5Q3RPQxj).
@@ -13,7 +13,7 @@ Aucune donnée réelle inventée : une valeur vide reste « nicht hinterlegt ».
 Base de travail : h88 dbfa2a166c2, branche c2/ps-konzept-daten-1222 (worktree scratchpad/dwt).
 
 ## 2 · Statut et heure
-EN COURS mission 2 (suite complète en cours) — 22.12.2026 07:40Z.
+EN COURS mission 2 (suite complète en cours) — 22.12.2026 07:50Z.
 
 ## 3 · Passé
 | branche | tête | état |
