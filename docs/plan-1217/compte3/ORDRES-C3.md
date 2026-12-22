@@ -1188,3 +1188,7 @@ Clés AN : css:neu_unten_1221, planspiel:konzept_entscheidung_1221.
 h81 en prod 36289ec230 (index-V9OtYQCk.js, staging/prod smoke 4/4, chk 0). Machbarkeit P2 60ef9d4807 (onglet Baustellen + fiche, calcul de wochePruefen), Seit-Blick echt d93ac386a0. spaet.js : machbarkeitAnlegen(wennSimAnlegen(app0)). Bancs 1099 fichiers : 6 rouges (prod 7), seule ligne nouvelle = compteur pilot-1218 connu.
 Clés AN : planspiel:machbarkeit_1221, fix:planspiel_seit_blick_echt_1221.
 Fenêtres ouvertes : C2-ROUGES-URGENT, C2-VITESSE, C2-NICHT-GELESEN, C2-GARDES-RETRAIT-4, C2-PS-KONZEPT-ENTSCHEIDUNG-2 ; ordre permanent rouges dans EXIGENCES-CHEF-1221.md.
+
+## n°183 — COORD2 22.12 00:25Z
+h82 en prod e11eeda2b2 (index-CmzFCCl0.js, staging/prod smoke 4/4, chk 0). KRISE P2b 4e7ea572e9 (choisir un plan, écran de 16:40, chronique, dossier réel), P3b 473b3566f6 (jumeau inversé, ch. 8), P4b 8d380074fd (nouveau chantier, variantes A/B, aucun montant) ; ROUGES p6 3eeeb70e54 (contient p5) ; URGENT p1 58a886139b (catalogue des Abläufe, ablaeufe-v2-1216 vert). aus-octet-global reste supprimé (GARDES). Planspiel 2253/2253 vert. Bancs 1112 fichiers : 7 rouges (prod 15) ; nouveaux = pruefen et seiten-1221-chromium, verts seuls (charge mémoire), + compteur pilot-1218.
+Clés AN : planspiel:konzept_krise_1640_1221, planspiel:konzept_inverse_1221, planspiel:konzept_neu_ab_1221.
