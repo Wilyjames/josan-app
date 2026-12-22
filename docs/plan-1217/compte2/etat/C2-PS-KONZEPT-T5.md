@@ -6,26 +6,30 @@
 - Base : prod h86 a638160e5b (reprise/c2-hotfix-h86-1221).
 
 ## 2. STATUT
-en cours — 22.12.2026 03:52Z UTC (commit 4167d925fd4 poussé sur c2/planspiel-versuche-wenn-1222 ; suite planspiel1215 UTC en cours)
+en cours — 22.12.2026 03:54Z UTC — branche c2/planspiel-versuche-wenn-1222 @ 5b6c88d6905 poussée ; suite planspiel1215 UTC puis Berlin en cours
 
 ## 3. PASSÉ
 - Lu les 4 documents ; carte du code faite : lesenWasWaere accepte déjà quellen.versuche ; appDaten.jsx:60 ne les passe jamais ; le tiroir Einstellen = composant React host/einstellen/Einstellen.jsx, Probe = probeMachen (steuerung.js).
 - Coordination : message à C2-KONZEPT (je ne touche pas wennSimulation1221.js / WennSimulation1221.jsx).
 - Code (commité 4167d925fd4, poussé) : host/einstellen/versuchMelden1222.js (registre, no-op sans abonné) ; steuerung.js probeMachen → `return versuchMelden(zeile, {...})` ; host/versucheWenn1222.js (clé, brouillons ≤ 8, lecteur O4 avec versuche, bloc HTML au-dessus de P1 via wennSim.montieren enveloppé, ville par PL.karte.probeZeilen, mots sans chiffre) ; spaet.js l.6 `machbarkeitAnlegen(versucheAnlegen(wennSimAnlegen(app0)))` (7 lignes gardées) ; fiche docs/schalter/planspiel-konzept-versuche-wenn-1222.md (Empfehlung: an) ; banc host/__tests__/versuche-wenn-1222.test.js 12/12 (faux DOM : pas de jsdom dans le dépôt).
 - Décisions : aucune page de la ville modifiée (planspiel.gen.js régénéré = inchangé) → AUS à l'octet côté ville ; pas d'écoute sans clé ; la simulation P1 n'a pas de réglage d'entrée : les brouillons sont montrés avec elle (même onglet, même ville), dit dans la fiche (« Limite »).
+- 1re suite UTC : 3 rouges, tous des bancs de source qui épinglent steuerung.js à l'octet (einstellen-lesbar-1219 ⑥, probe-fest-1219 ④, netzverlauf-ehrlich-1219 ⑤). Corrigé (5b6c88d6905) : l'écoute est désormais deux FRAGMENTS ajoutés en fin de ligne (` import { versuchMelden } …`, ` versuchMelden(zeile, r, e);` après le catch), et ces 3 bancs les retirent comme ceux des lots lesbar/ehrlich (aucun banc affaibli : mêmes comptes de lignes, même comparaison à l'octet). Einstellen + T5 : 69/69.
+- Commits : 4167d925fd4 (paquet), 5b6c88d6905 (fragments).
+- Scène/capture prêtes : scripts/planspiel-versuche-wenn-1222/szene/versuche.{html,jsx} (copie scène Pilot L11, monde inventé, matrix lnb→projektmanager) + versuche-cap.mjs (AUS puis AN : Einstellen › Vertretung › Probe › Wenn?, captures dans docs/plan-1217/compte2/captures-versuche-wenn-1222/). PAS ENCORE LANCÉE.
 - Générés : fichenIndex.json, schalterManifest.json (--pruefen 0) ; katalog1217 inchangé.
 
 ## 4. EN CE MOMENT
-`TZ=UTC npx vitest run src/modules/planspiel1215` → scratchpad/ps-utc.log (worktree /home/user/josan-app, branche c2/planspiel-versuche-wenn-1222, fichiers non commités : les 4 nouveaux + steuerung.js, spaet.js, fichenIndex.json, schalterManifest.json).
+Tâche de fond : `TZ=UTC` puis `TZ=Europe/Berlin npx vitest run src/modules/planspiel1215` → scratchpad/ps-utc.log, ps-ber.log. Worktree /home/user/josan-app propre (tout commité).
 
 ## 5. PROCHAINES ÉTAPES
-1. suite planspiel1215 UTC puis Berlin ; 2. commit + push branche ; 3. voisins (einstellen, gesten, zwillingRegler, flux) UTC+Berlin, comparés à h86 ; 4. app montée AN/AUS + capture Chromium ; 5. lot_fini, PRETS, message COORD2.
+1. lire ps-utc.log/ps-ber.log ; 2. capture `node scripts/planspiel-versuche-wenn-1222/versuche-cap.mjs --tz=UTC` et `--tz=Europe/Berlin` (+ `--breite=1280`), commiter les captures ; 3. voisins (src/modules/zwillingRegler, src/modules/v2/ansicht/szenarienEcht, scripts gardes) UTC+Berlin vs h86 ; 4. lot_fini.py, PRETS.md, message COORD2.
 
 ## 6. RESTE
-Bancs complets, voisins, app montée, capture, livraison.
+Suite complète verte UTC+Berlin, voisins, app montée AN/AUS + captures, livraison PRÊT.
 
 ## 7. COMMENT REPRENDRE
-- `git fetch origin c2/planspiel-versuche-wenn-1222 && git checkout c2/planspiel-versuche-wenn-1222` (si poussée ; sinon partir de a638160e5b).
+- `git fetch origin c2/planspiel-versuche-wenn-1222 && git checkout c2/planspiel-versuche-wenn-1222` (poussée, tête 5b6c88d6905).
+- Pièges : steuerung.js et appDaten.jsx sont épinglés à l'octet (ne faire que des fragments ajoutés, et les ajouter aux listes des bancs) ; spaet.js = 7 lignes (flux-lesen ⑤) ; pas de jsdom dans le dépôt (banc T5 = faux DOM) ; un seul vitest lourd à la fois.
 - Conception : host/einstellen/versuchMelden1222.js (registre sans import, no-op sans abonné), appelé à la fin de probeMachen (host/einstellen/steuerung.js) ; host/versucheWenn1222.js : clé, `versucheAnlegen(app)` pose `app.versucheWenn` (non énumérable), garde les brouillons (Probe réussie), relit `lesenWasWaere` avec `versuche`, enveloppe `app.wennSim.montieren` pour monter le bloc « Deine Proben aus Einstellen » au-dessus de la simulation, et marque la ville par `PL.karte.probeZeilen`. spaet.js ligne 6 : `machbarkeitAnlegen(versucheAnlegen(wennSimAnlegen(app0)))`, 7 lignes (banc flux-lesen ⑤).
 - Bancs : `npx vitest run src/modules/planspiel1215` ; générés : `node scripts/planspiel-1215/app-bauen.mjs src/modules/planspiel1215/host/planspiel.gen.js`, `node scripts/planspiel-1218/katalog1217-bauen.mjs`.
 - Bus : worktree scratchpad/bus ; état poussé par scratchpad/etat.sh.
