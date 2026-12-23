@@ -1,0 +1,13 @@
+/* ==== Leitwerk des Quality Managers (qm-leitwerk.js). Maße und Farben aus stil-zz0-grund.css. ==== */
+.uebers .uebkopf p.qms{margin:var(--a2) 0 0;font-size:17px;line-height:24px;font-weight:600;color:var(--t,var(--txt));text-wrap:pretty}
+.qmu{color:var(--rot);font-weight:600}
+.qmz{gap:var(--a2)}.qmz>.pkt{flex:none;margin-top:5px;color:var(--t)}.qmz strong small{display:block;overflow-wrap:anywhere}.qmz strong small+small{color:var(--txt3)}
+.qmleer{display:flex;gap:var(--a2);align-items:flex-start;margin:var(--a2) 0 0;color:var(--txt2)}.qmleer .ico{flex:none;width:18px;height:18px;color:var(--mint,#61ebc5)}
+.qmmehr>summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 var(--rand);list-style:none;cursor:pointer;font-weight:600;color:var(--txt2);border-top:1px solid var(--haar)}.qmmehr>summary::-webkit-details-marker{display:none}.qmmehr>summary .ico{width:18px;height:18px;transition:transform .15s}.qmmehr[open]>summary .ico{transform:rotate(90deg)}
+.qmd{margin:var(--a3) 0 0}.qmd>div{display:flex;gap:var(--a3);padding:9px 0;border-top:1px solid var(--haar)}.qmd>div:first-child{border-top:0}.qmd dt{flex:0 0 74px;color:var(--txt3)}.qmd dd{flex:1;min-width:0;margin:0;overflow-wrap:anywhere}.qmd dd .mini{min-height:24px;padding:0;text-align:left;white-space:normal}
+.qmweg{display:flex;gap:4px;margin:var(--a3) 0 0;padding:0;list-style:none}.qmweg li{flex:1 1 0;min-width:0;padding-top:8px;border-top:3px solid var(--haar);font-size:12px;line-height:16px;color:var(--txt3);overflow-wrap:anywhere;hyphens:auto}.qmweg .fertig{border-color:#61ebc5;color:var(--txt2)}.qmweg .jetzt{border-color:#ffcf80;color:var(--txt);font-weight:600}
+/* Vier oder fünf Reiter: das Wort oben, die Zahl darunter, damit jeder ganz zu sehen ist */
+.uebnav .bascule:has([data-do="uebHin:q1"]){height:auto}.uebnav .bascule [data-do^="uebHin:q"]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;flex:1 1 auto;min-width:0;height:auto;min-height:48px;padding:5px 3px;font-size:13px;line-height:17px}.uebnav [data-do^="uebHin:q"] b{display:block;margin:0;font-size:15px;line-height:19px;font-variant-numeric:tabular-nums}
+@media(max-width:400px){.uebnav .bascule [data-do^="uebHin:q"]{font-size:12px;padding:5px 1px}}
+@media(max-width:740px){.qmd dd .mini{min-height:44px;margin:-10px 0}}
+.qmz strong,.qmz strong small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qmz{min-height:52px}
