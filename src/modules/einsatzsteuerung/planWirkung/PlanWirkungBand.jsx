@@ -10,10 +10,10 @@ import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js"; import { dossierAuditAn } from "../../../lib/dossierAudit1219.js";
 import { planWirkungJetzt, planWirkungAbonnieren, planWirkungSchliessen, planWirkungRueckgaengig, nochAktuell } from "../../../lib/planung/planWirkung.js";
-import { wirkungRechnen, stundenText } from "./wirkungRechnen.js";   // A1 23.12 : z-index 55 dans CSS = au-dessus de la page (15 à 41), SOUS toute fenêtre (.modal-bg 80, .frage-bg 1100) ; à 1200, la bande cachait la « Begründung » et les boutons de l'envoi
+import { wirkungRechnen, stundenText } from "./wirkungRechnen.js";
 
 const CSS = `
-.pwb{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:55;width:min(760px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:16px 18px;border:1px solid var(--linie-weich);border-radius:18px;background:linear-gradient(135deg,color-mix(in oklab,var(--akzent) 9%,var(--flaeche)) 0%,var(--flaeche) 55%);color:var(--tinte);box-shadow:0 18px 48px -18px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.08);animation:pwb-ein .18s ease-out}
+.pwb{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:55;width:min(760px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:16px 18px;border:1px solid var(--linie-weich);border-radius:18px;background:linear-gradient(135deg,color-mix(in oklab,var(--akzent) 9%,var(--flaeche)) 0%,var(--flaeche) 55%);color:var(--tinte);box-shadow:0 18px 48px -18px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.08);animation:pwb-ein .18s ease-out} /* A1 23.12 : 55 = au-dessus de la page (15 à 41), SOUS toute fenêtre (.modal-bg 80, .frage-bg 1100) ; à 1200 la bande cachait les boutons de l envoi */
 .pwb *,.pwb *::before,.pwb *::after{box-sizing:border-box}
 .pwb::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,var(--akzent),color-mix(in oklab,var(--akzent) 40%,transparent))}
 .pwb[data-ton=gefahr]::before{background:var(--st-gefahr)}

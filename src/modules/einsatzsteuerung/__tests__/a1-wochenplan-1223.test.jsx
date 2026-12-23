@@ -5,7 +5,7 @@ import * as F from "../../../data/backendFlag.js";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { emptyBlock, leererTag } from "../../../lib/woche.js";
-import { leereZeile } from "../logic.js";
+import { leereZeile, qualitaetsZeilen } from "../logic.js";
 import { schichtLuecken } from "../../../lib/schichtVollstaendig.js";
 import { freiGeworden } from "../../../lib/planung/wochenLots.js";
 import { planAnAlleSenden } from "../planSenden.js";
@@ -78,5 +78,18 @@ describe("« Schicht löschen » et « Tag deaktivieren »", () => {
     const leer = [...app.matchAll(/Object\.assign\((?:z\.days\[d\]|D),\{(uhrzeit:"",[^}]*)\}\)/g)].map((m) => m[1].split(",").map((x) => x.split(":")[0]).sort());
     const felder = Object.keys(leererTag("x")).filter((k) => k !== "sid").sort();
     expect(leer).toEqual([felder, felder]);
+  });
+});
+
+describe("la bande « Planungsqualität »", () => {
+  const it0 = (code, text) => ({ code, text, fix: "f" });
+  it("un même manque sur une même Schicht ne se dit qu'une fois : rouge l'emporte ; ailleurs, l'avertissement reste", () => {
+    const z = qualitaetsZeilen({ schichten: [
+      { bi: 0, tag: 0, baustelle: "B", a: [it0("dokument", "SiPo-Schein")], b: [it0("zertifikat", "SiPo-Schein"), it0("zertifikat", "Erste Hilfe")], d: [] },
+      { bi: 0, tag: 1, baustelle: "B", a: [], b: [it0("zertifikat", "SiPo-Schein")], d: [] }] });
+    expect(z.map((x) => [x.ebene, x.text, x.anzahl])).toEqual([["verboten", "SiPo-Schein", 1], ["warnung", "Erste Hilfe", 1], ["warnung", "SiPo-Schein", 1]]);
+  });
+  it("chaque ligne a sa propre clé React : deux pièces au même code ne laissent plus de ligne fantôme", () => {
+    expect(fs.readFileSync("src/legacy/App.jsx", "utf8")).toContain('<button key={z.ebene+"|"+z.code+"|"+z.text} className="linkbtn"');
   });
 });
