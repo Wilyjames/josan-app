@@ -10,7 +10,7 @@ import { parseHM, namensSchluessel } from "../../../../format.js";
 import { istBuero } from "../../../../einsatzbereich.js";
 import { funktionsLabel } from "../../../../funktionen.js";
 import { aktionLabel } from "../../../../../modules/verlauf/aktionen.js";
-import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, beruehrt, istOrt, istPerson, datum, tagWort, uhr, txt, liste, lebt, einmal, zahl, zeitpunkt, tagVon, plusTage, rueckfrage, aktive } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, wochenUm, inZeit, beruehrt, istOrt, istPerson, datum, tagWort, uhr, txt, liste, lebt, einmal, zahl, zeitpunkt, tagVon, plusTage, rueckfrage, aktive } from "../werkzeug.js";
 
 const PLAN = { view: "plan" };
 const nachTag = (a, b) => a.iso.localeCompare(b.iso) || txt(a.von).localeCompare(txt(b.von));
@@ -61,7 +61,7 @@ export const PLANUNG = {
     leser(x) {
       const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer;
       const [vj, vm, vt] = z.von.split("-").map(Number), [bj, bm, bt] = z.bis.split("-").map(Number);
-      const l = ruheVerstoesse({ weeks: x.weeks }, new Date(vj, vm - 1, vt), new Date(bj, bm - 1, bt, 23, 59, 59)).filter((r) => istPerson(x, r.name, r.zuE && r.zuE.maId) && istOrt(x, r.zuE && r.zuE.baustelle));
+      const l = ruheVerstoesse({ weeks: wochenUm(x, z.von, z.bis) }, new Date(vj, vm - 1, vt), new Date(bj, bm - 1, bt, 23, 59, 59)).filter((r) => istPerson(x, r.name, r.zuE && r.zuE.maId) && istOrt(x, r.zuE && r.zuE.baustelle));
       const wann = (e) => `${datum(isoDay(dayDate(e.monday, e.tag)))} ${uhr(e)}`;
       if (!l.length) return satz(`${z.wort}: Niemand hat weniger als 11 Stunden Ruhe zwischen zwei Schichten.`, [], { ziel: PLAN, grenze: "Schichten ohne Uhrzeit kann ich nicht prüfen." });
       const wer = einmal(l.map((r) => r.name));

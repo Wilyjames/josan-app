@@ -6,7 +6,7 @@ import { baustellenAusWochen, wochenBefunde } from "../../../../../modules/audit
 import { ketteFuer, MAILLON_STAND } from "../../../../audit/auditMappe.js";
 import { zeigerBeweisend, zeigerOffen } from "../../../../dokument/register.js";
 import { ABTEILUNGEN, abteilungenFuer } from "../../../../../modules/dokumentation/logic.js";
-import { satz, zahlWort, datum, txt, liste, tagVon, einmal, zeitraum, inZeit, istOrt, rueckfrage, nichtGelesen, wochenIn, plusTage } from "../werkzeug.js";
+import { satz, zahlWort, datum, txt, liste, tagVon, einmal, zeitraum, inZeit, istOrt, rueckfrage, nichtGelesen, wochenIn, wochenJeBaustelle, plusTage } from "../werkzeug.js";
 import { verlaufZeile } from "./planung.js";
 import { abteilungIn } from "./koordination.js";
 import { gleicherName } from "../../../../format.js";
@@ -46,7 +46,7 @@ export const DOKUMENTE = {
     titel: "Fehlende Dokumente", quelle: "Audit-Mappe (Nachweise je Baustelle)", braucht: ["dokMappe", "plan"], auch: ["auditmappe"],
     leser(x) {
       const Q = x.q.dokMappe, ziel = { view: "auditmappe" }, alle = liste(baustellenAusWochen(Q.weeks));
-      const kette = (b) => ketteFuer(b, wochenBefunde({ ...Q, aNummer: b.aNummer, stichtag: x.heute, jetzt: x.jetzt }));
+      const wochen = wochenJeBaustelle(Q.weeks, (l) => liste(baustellenAusWochen(l)).map((b) => b.aNummer)), kette = (b) => ketteFuer(b, wochenBefunde({ ...Q, weeks: wochen(b.aNummer), aNummer: b.aNummer, stichtag: x.heute, jetzt: x.jetzt }));
       const fehlend = (k) => k.glieder.filter((g) => g.stand === MAILLON_STAND.FEHLT), offen = (k) => k.glieder.filter((g) => g.stand === MAILLON_STAND.UNGEMESSEN).map((g) => g.wort);
       if (x.f.baustelle) {
         const l = alle.filter((b) => istOrt(x, b.name)).map(kette); if (!l.length) return satz(`${x.f.baustelle} steht in keiner lesbaren Woche.`, [], { ziel });

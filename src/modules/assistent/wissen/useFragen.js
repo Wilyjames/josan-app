@@ -4,7 +4,7 @@
 //  AN  : la question comprise lit SEULEMENT ce qu'il lui faut (« wird gelesen … »), puis sa réponse prend la place de l'attente.
 //        La question d'avant reste en mémoire le temps de l'écran, pour « und am Samstag? ».
 // ============================================================
-import { useEffect, useMemo } from "react";
+import { startTransition, useEffect, useMemo } from "react";
 import { fragenAn } from "../../../lib/assistent/wissen/fragen/schalter.js";
 import { fragenTuer, fragenTuerLaden } from "../../../lib/assistent/wissen/fragen/tuer.js";
 import { fragenVorrat } from "./fragenLaden.js";
@@ -21,12 +21,12 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn } = {}) {
     /** Après chaque réponse : retient la question, lit ce qui manque, puis `nochmal()` la repose à la même place. */
     nach(e, { id, kontext, nochmal, welt = null }) {
       if (!an() || !e) return null;
-      if (!fragenTuer()) return fragenTuerLaden().then(() => nochmal(), () => null);   // posée avant l'arrivée du morceau : reposée dès qu'il est là
+      if (!fragenTuer()) return fragenTuerLaden().then(() => startTransition(nochmal), () => null);   // posée avant l'arrivée du morceau : reposée dès qu'il est là
       vorher = e.frageStand || null;
       if (!e.laedt || !e.laedt.length) { runden.delete(id); return null; }
       const n = (runden.get(id) || 0) + 1; if (n > RUNDEN) return null; runden.set(id, n);
       const ctx = { drole: kontext && kontext.drole, kontoId: kontext && kontext.kontoId, person: (kontext && kontext.person) || null, kontext, weeks: (welt && ((welt.data && welt.data.weeks) || welt.maWochen)) || null };
-      return vorrat.holen(e.laedt, ctx, e.frageGelesen).then(() => nochmal());
+      return vorrat.holen(e.laedt, ctx, e.frageGelesen).then(() => startTransition(nochmal));   // la réponse se calcule, puis se peint par morceaux : l'écran reste libre
     },
   };
 }

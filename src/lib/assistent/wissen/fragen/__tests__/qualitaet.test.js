@@ -3,12 +3,18 @@ import { describe, it, expect } from "vitest";
 import { fragenStellen } from "../index.js";
 import { welt } from "./welt.js";
 import { abweichungen } from "./welt-qualitaet.js";
+import { wochenJeBaustelle } from "../werkzeug.js";
+import { baustellenAusWochen, wochenBefunde } from "../../../../../modules/audit/mappeQuellen.js";
 const chefin = { drole: "chefin", person: { name: "Muster Chefin" } };
 const frag = (t, w = welt(), k = chefin) => fragenStellen(t, k, w);
 const text = (e) => [e.antwort.kopf, ...e.antwort.zeilen.map((z) => z.text), e.antwort.grenze || ""].join("\n");
 const W = () => ({ ...welt(), abweichungen: abweichungen() });
 
 describe("S1-FRAGEN · Qualität", () => {
+  it("die Kästen EINER Baustelle geben dieselben Nachweise wie der ganze Plan (schneller, nicht anders)", () => {
+    const Q = welt().fragen.dokMappe.wert, B = baustellenAusWochen(Q.weeks), je = wochenJeBaustelle(Q.weeks, (l) => (baustellenAusWochen(l) || []).map((b) => b.aNummer)); expect(B.length).toBeGreaterThan(0);
+    for (const b of B) { const a = { ...Q, aNummer: b.aNummer, stichtag: "2026-12-16", jetzt: new Date("2026-12-16T10:00:00") }, ganz = wochenBefunde(a); expect(Object.keys(ganz).length).toBeGreaterThan(0); expect(wochenBefunde({ ...a, weeks: je(b.aNummer) })).toEqual(ganz); }
+  });
   it("qm-f1: offene Abweichungen, die schwerste zuerst, auch im Monat", () => {
     const e = frag("Welche Abweichungen sind offen?", W()); expect(e.antwort.kopf).toBe("3 Abweichungen sind offen, 1 davon mit hoher Schwere."); expect(e.antwort.zeilen[0].text).toContain("Schwere hoch");
     expect(frag("Welche Abweichungen sind im November offen?", W()).antwort.kopf).toBe("November 2026: 1 Abweichung ist offen.");

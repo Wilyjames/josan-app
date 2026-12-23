@@ -6,7 +6,7 @@ import { ketteFuer, MAILLON_STAND } from "../../../../audit/auditMappe.js";
 import { baustellenAusWochen, wochenBefunde } from "../../../../../modules/audit/mappeQuellen.js";
 import { DB_ANFORDERUNGEN, DB_STAND } from "../../../../audit/db-anforderungen.js";
 import { lektionenFuerLage } from "../../../../../modules/erfahrung/lageQuellen.js";
-import { satz, zahlWort, zeitraum, inZeit, istOrt, datum, txt, liste, einmal, plusTage, nichtGelesen } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, inZeit, istOrt, datum, txt, liste, einmal, plusTage, nichtGelesen, wochenJeBaustelle } from "../werkzeug.js";
 
 const ABW = { view: "abweichungen" }, QM = { view: "qmcockpit" }, MAPPE = { view: "auditmappe" };
 const klein = (s) => txt(s).toLowerCase();
@@ -31,7 +31,7 @@ const nachSchwere = (a, b) => rang(a) - rang(b) || txt(a.erfasstAm).localeCompar
 // ---------- Nachweise ----------
 /** Ein Hinweis der Kette, Daten auf Deutsch ; bei mehr als fünf Tagen reicht die Zahl. */
 const hinweis = (s) => ((txt(s).match(/\d{4}-\d{2}-\d{2}/g) || []).length > 5 ? txt(s).split(":")[0] : txt(s)).replace(/\d{4}-\d{2}-\d{2}/g, (m) => datum(m)).replace(/\s*—\s*/g, ", ");
-const nachweise = (x, b) => ketteFuer(b, wochenBefunde({ ...x.q.dokMappe, aNummer: b.aNummer, stichtag: x.heute, jetzt: x.jetzt }));
+const nachweise = (x, b) => ketteFuer(b, wochenBefunde({ ...x.q.dokMappe, weeks: (x.wochenJe ||= wochenJeBaustelle(x.q.dokMappe.weeks, (l) => liste(baustellenAusWochen(l)).map((y) => y.aNummer)))(b.aNummer), aNummer: b.aNummer, stichtag: x.heute, jetzt: x.jetzt }));
 const fehlt = (k) => k.glieder.filter((g) => g.stand === MAILLON_STAND.FEHLT);
 const PROBE = "Das ist eine Vorschau aus den Daten der App, kein Urteil eines Prüfers.";
 /** Die Baustellen mit Schichten im Zeitraum, höchstens bis heute (spätere Tage hat noch niemand geleistet). */

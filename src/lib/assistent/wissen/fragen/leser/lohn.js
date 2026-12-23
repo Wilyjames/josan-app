@@ -16,13 +16,16 @@ import { belegFehlt } from "../../../../../modules/kraftstoff/logic.js";
 import { blockDays, niemandVorOrt } from "../../../../woche.js";
 import { UEZ_REFERENZ_STANDARD } from "../../../../lohn.js";
 import { dayDate, isoDay } from "../../../../dates.js";
-import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, inZeit, istOrt, istPerson, datum, tagWort, monatWort, txt, liste, einmal, stunden, rueckfrage } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, wochenUm, plusTage, schichtenIn, inZeit, istOrt, istPerson, datum, tagWort, monatWort, txt, liste, einmal, stunden, rueckfrage } from "../werkzeug.js";
 
 const MONAT = { view: "lohnmonat" }, LOHNZ = { view: "lohn" }, AUTO = { view: "lohnauto" };
 const vormonat = (mk) => { const [j, m] = mk.split("-").map(Number); return m === 1 ? `${j - 1}-12` : `${j}-${String(m - 1).padStart(2, "0")}`; };
 const imMonat = (iso, mk) => txt(iso).slice(0, 7) === mk;
 const zu = (P, mk) => txt((P.abschluss[mk] || {}).status) === "geschlossen";
-const einsaetzeRoh = (x) => lohnEinsaetzeAus({ weeks: x.weeks, stammdaten: x.sd });
+const ende = (mk) => plusTage(`${plusTage(`${mk}-01`, 31).slice(0, 7)}-01`, -1);
+/** Les semaines d'un mois, une de plus de chaque côté ; sans mois dit : du mois passé à celui qui court. */
+const wochenDes = (x, von, bis = von) => wochenUm(x, `${von}-01`, ende(bis));
+const einsaetzeRoh = (x) => lohnEinsaetzeAus({ weeks: x.f.zeit.genannt ? wochenDes(x, x.f.zeit.monat) : wochenDes(x, vormonat(x.heute.slice(0, 7)), x.heute.slice(0, 7)), stammdaten: x.sd });
 /** Le mois dit ; sinon celui qu'on ferme : le précédent s'il est encore ouvert et chargé, sinon celui qui court. */
 function monatVon(x, alle) {
   if (x.f.zeit.genannt) return x.f.zeit.monat;
@@ -32,13 +35,13 @@ function monatVon(x, alle) {
 /** Les points ouverts d'un mois, avec les mêmes entrées que l'écran Lohn-Monat. Trois points demandent la paie ou d'autres magasins : ils ne sont pas mesurés ici, donc pas dits. */
 const NICHT_HIER = ["belege", "kosten", "lohnpruefung"];
 function lage(x) {
-  const P = x.q.lohnPruefung, roh = einsaetzeRoh(x), mk = monatVon(x, roh), data = { weeks: x.weeks, stammdaten: x.sd }, konfig = lohnMonatKonfig(P.konfig, x.heute, x.jetzt.getTime());
+  const P = x.q.lohnPruefung, roh = einsaetzeRoh(x), mk = monatVon(x, roh), weeks = wochenDes(x, mk), data = { weeks, stammdaten: x.sd }, konfig = lohnMonatKonfig(P.konfig, x.heute, x.jetzt.getTime());
   const statusMap = konfig.nurBestaetigt ? statusMapMitAbrechnung(statusMapMitIst(statusMapAlle(data, P.conf, P.conf2), P.ist), abrechnungGiltAn() ? P.zeitbefunde : null, data) : null;
   const einsaetze = lohnZaehltMarkiert(roh, konfig, statusMap), im = einsaetze.filter((e) => imMonat(isoDay(e.date), mk)), je = new Map(im.map((e) => [e.id, e]));
   const istOffen = Object.entries(P.ist).filter(([id, r]) => r && je.has(id) && istUnentschieden({ ist: r, plan: { von: je.get(id).von, bis: je.get(id).bis } })).map(([id]) => je.get(id));
-  const nachweisTage = x.weeks.flatMap((w) => blockDays(w).filter((t) => txt(t.status) !== "Storniert").map((t) => ({ key: `${w.tag}|${t.block}|${t.tag}`, date: dayDate(w.monday, t.tag) })).filter((t) => t.date));
+  const nachweisTage = weeks.flatMap((w) => blockDays(w).filter((t) => txt(t.status) !== "Storniert").map((t) => ({ key: `${w.tag}|${t.block}|${t.tag}`, date: dayDate(w.monday, t.tag) })).filter((t) => t.date));
   const befund = befundKarte({ anwesen: P.anwesen, ist: P.ist, durchfuehrung: P.durchfuehrung, antraege: x.q.antraege, conf: P.conf2, zusatz: P.zeitbefunde }), klaerungen = offeneFaelleImMonat(P.klaerungen, mk);
-  const pr = abschlussPruefung({ einsaetze, statusMap, monat: mk, lnState: P.lnState, offeneIstZeiten: istOffen.length, offeneKlaerungen: klaerungen.length, nachweisTage, nurBestaetigt: konfig.nurBestaetigt, wochen: P.lnNachBox ? x.weeks : null,
+  const pr = abschlussPruefung({ einsaetze, statusMap, monat: mk, lnState: P.lnState, offeneIstZeiten: istOffen.length, offeneKlaerungen: klaerungen.length, nachweisTage, nurBestaetigt: konfig.nurBestaetigt, wochen: P.lnNachBox ? weeks : null,
     offeneKonstate: P.konstatPflicht ? konstatOffenImMonat({ einsaetze, konfig, ist: P.ist, befund, monat: mk, statusMap }) : 0, konstatPflicht: P.konstatPflicht });
   const unbestaetigt = statusMap ? im.filter((e) => e.wirk && (e.wirk.zaehlt || e.unbestaetigt) && e.zusagePflicht !== false && (statusMap.get(e.id) || {}).st !== "bestaetigt") : [];
   return { mk, wort: monatWort(mk), im, istOffen, klaerungen, unbestaetigt, punkte: pr.punkte.filter((p) => !NICHT_HIER.includes(p.id)), laeuft: monatLaeuftNoch(mk, x.heute), zu: zu(P, mk), am: txt((P.abschluss[mk] || {}).geschlossenAm) };

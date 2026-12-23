@@ -50,6 +50,20 @@ export const beruehrt = (von, bis, z) => { const a = txt(von).slice(0, 10), b = 
 export function wochenIn(x, z) {
   return x.weeks.filter((w) => w && w.monday && isoDay(dayDate(w.monday, 0)) <= z.bis && isoDay(dayDate(w.monday, 6)) >= z.von);
 }
+/** Les semaines d'une période, avec `rand` jours de chaque côté : ce qui se lit hors de la période ne se calcule pas. */
+export const wochenUm = (x, von, bis, rand = 7) => wochenIn(x, { von: plusTage(von, -rand), bis: plusTage(bis, rand) });
+/** Par Baustelle, seulement SES Kästen (les places restent, les autres sont vides) : une question sur toutes les Baustellen lit chaque Kasten une fois, pas une fois par Baustelle.
+ *  `schluesselDer(weeks)` rend les clés de Baustelle de semaines (baustellenAusWochen) : la même règle que l'Audit-Mappe. */
+export function wochenJeBaustelle(weeks, schluesselDer) {
+  const je = new Map();
+  for (const w of liste(weeks)) {
+    if (!w || !Array.isArray(w.blocks)) continue;
+    const hier = new Map();
+    w.blocks.forEach((b, i) => { if (b) for (const k of schluesselDer([{ ...w, blocks: [b] }])) { if (!hier.has(k)) hier.set(k, new Set()); hier.get(k).add(i); } });
+    for (const [k, nur] of hier) { if (!je.has(k)) je.set(k, []); je.get(k).push({ ...w, blocks: w.blocks.map((b, i) => (nur.has(i) ? b : null)) }); }
+  }
+  return (k) => je.get(k) || [];
+}
 /** Les Schichten planifiées de la période (la règle de la Lage : geplanteSchicht), chacune avec son jour `iso`. */
 export function schichtenIn(x, z, { alle = false } = {}) {
   return wochenIn(x, z).flatMap((w) => weekEinsaetze(w).filter((e) => e && txt(e.name) && (alle || geplanteSchicht(e)))
