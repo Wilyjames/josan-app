@@ -32,7 +32,7 @@ import { ablehnGrund, lnAblehnText } from "../stunden/gemeldet.js"; import { lnF
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx"; import { tagesStand, absageOffen, anwesenMerken } from "../../maHeute/tagesStand.js"; import { useSonstigeAntraege } from "../../antraege/hooks.js"; import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { offeneAndereWochen } from "./andereWochen.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import { StatusHaken, StatusWort } from "../../antraege/components/StatusOffen.jsx";   // MA-1 23.12
-import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
+import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { standHalten, standWieder, zielGezeigt, zielMerken } from "../../ma-design/standHerkunft.js"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
 
 /** Le motif d'un bouton désactivé en vue empruntée (title) ; vide sinon. */
 const lesenGrund = (nurLesen) => (nurLesen ? tt(MA_ANSICHT_SPERRWORT) : "");
@@ -137,7 +137,7 @@ export function Plan({ k }) {
   const andere = useMemo(() => offeneAndereWochen({ data, name, maId: (me && me.id) || "", wi, abs }), [data, name, me, wi, abs, best.conf2]);   // MA-1 : la pastille du Plan compte aussi les semaines suivantes — dire lesquelles
   const breit = useBreit();
   // Deep-link der Glocke (wie MaPlan) : das Ziel öffnet sein Blatt, einmal je Ziel (t).
-  const [zielT, setZielT] = useState(null); const [zielIst, setZielIst] = useState(null);   // P002-9 : la Schicht dont la saisie d'Ist est demandée (Stunden)
+  const [zielT, setZielT] = useState(() => (zielGezeigt(schichtZiel) ? schichtZiel.t : null)); useEffect(() => { if (schichtZiel && schichtZiel.t === zielT) zielMerken(schichtZiel); }, [schichtZiel, zielT]); const [zielIst, setZielIst] = useState(null);   // P002-9 : la Schicht dont la saisie d'Ist est demandée (Stunden)
   const [zielPsa, setZielPsa] = useState(null);   // V-19 (ba-01) : Heute « PSA & Kleidung bestätigen » → la section PSA ouverte et montrée
   if (schichtZiel && schichtZiel.block != null && schichtZiel.t !== zielT) {
     setZielT(schichtZiel.t);
@@ -145,6 +145,7 @@ export function Plan({ k }) {
     if (e) { setOffen(e.id); setZielIst(schichtZiel.abschnitt === "ist" ? e.id : null); setZielPsa(schichtZiel.abschnitt === "psa" ? e.id : null); }
   }
 
+  useEffect(() => { const w = standWieder("plan.wi", wi); if (w !== wi && typeof zuWoche === "function") zuWoche(w - wi); }, []); useEffect(() => { standHalten("plan.wi", wi); }, [wi]); // eslint-disable-line react-hooks/exhaustive-deps -- h98 : revenu du Zwilling, la semaine d'avant
   const heuteIso = isoDay(new Date());
   const monday = week ? revDate(week.monday) : null;
   const kwNr = monday ? isoWeek(monday) : null;
