@@ -16,12 +16,15 @@
 //     livrer (la porte de confirmation) : si elle change, la suite est recalculée, sauf un Teil qui dit `nurWert: true` (il ne lit que les valeurs) ;
 //   . un Teil a un délai maximum (`maxMs`, 60 s si rien n'est dit) : passé ce délai il est « nicht gelesen », le reste continue ;
 //   . entre deux Teile le navigateur reprend la main ; ce qui bloque l'écran est mesuré (`stau`, en ms) et nommé ;
+//   . une lecture qui n'a rendu que la copie de l'appareil n'est pas une lecture (frisch.js) : le Teil est « nicht gelesen », sa dernière vraie valeur garde SON heure.
+//     Un Teil dont `tabellen` dit tout `app_state` nomme ses clés : `schluessel: ['state:conf', 'plan:week']` ;
 //   . `allein: true` : ce Teil change un état partagé de l'app (session, profil), rien ne tourne à côté de lui ;
 //   . une seule heure de lecture par passage (K.jetzt) : aucune constante de date dans un Teil.
 // ============================================================
 import { durchatmen } from './kontext.js'
 import { gleicherWert } from './vergleich.js'
 import { sitzungVergessen } from './vergessen.js'
+import { zeugeNeu, kopieFehler } from './frisch.js'
 const L = (x) => (Array.isArray(x) ? x : [])
 
 /** Erreurs de forme d'un Teil, en clair. Vide = bon. */
@@ -82,24 +85,26 @@ const mitFrist = (p, ms, steuer) => { let uhr; return Promise.race([p, new Promi
  * Un Teil reçoit (K, { signal, geaendert, alt }) : le signal tombe quand son délai est passé ou le passage arrêté ; `geaendert` = les tables changées qui
  * le touchent et `alt` = ses propres résultats d'avant (null tous les deux si tout est à lire) : il peut alors ne relire que ce qui a changé.
  * `reihe` : Map nom → ms du passage d'avant ; à besoins égaux, les courts passent devant : la page reçoit quelque chose plus tôt.
+ * `zeuge` : qui dit qu'une lecture est tombée sur la copie de l'appareil (frisch.js) ; null = ne pas demander.
  * Rend le compte rendu : par Teil { name, zustand, ms, stau, grund }, zustand = 'fertig' | 'fehler' | 'gesperrt' (pas le droit) |
  * 'ausgelassen' (il lui manque un résultat) | 'behalten' | 'abgebrochen'.
  */
-export async function laufen(K, teile, { nur = null, tabellen = null, reihe = null, melde = null, atmen = durchatmen, maxMs = TEIL_MAX_MS, gleichzeitig = 1, abbruch = null } = {}) {
+export async function laufen(K, teile, { nur = null, tabellen = null, reihe = null, melde = null, atmen = durchatmen, maxMs = TEIL_MAX_MS, gleichzeitig = 1, abbruch = null, zeuge = zeugeNeu } = {}) {
   const { folge, fehler, von } = ordnen(teile), bericht = [], t0 = Date.now(), offen = [...folge], laeuft = new Map(), fertig = new Set(), neuWert = new Set(), neuSpur = new Set(), tab = tabellen ? [...tabellen] : null
   const setz = (t, e) => { const z = { name: t.name, ...e }; bericht.push(z); if (melde) try { melde(z, t, K) } catch { /* l'écran ne casse pas la lecture */ } }
   // l'ancienne valeur ne passe pas pour une lecture fraîche : elle est retirée, gardée à part avec SON heure
   const weg = (t) => { for (const w of t.liefert) neuWert.add(w); K.spuren.delete(t.name); for (const w of t.liefert) if (K.werte.has(w)) { K.letzte.set(w, { wert: K.werte.get(w), gelesen: K.zeiten.get(w) ?? null }); K.werte.delete(w); K.zeiten.delete(w) } }
-  const zu = () => !!(abbruch && abbruch.aborted)
+  const zu = () => !!(abbruch && abbruch.aborted), Z = zeuge ? zeuge() : null
   // l'écran est-il figé ? un battement toutes les 25 ms ; le plus long silence est compté aux Teile qui tournaient
   let schlag = Date.now(); const stauen = () => { const n = Date.now(), s = n - schlag - 25; schlag = n; if (s > 0) for (const m of laeuft.values()) m.stau = Math.max(m.stau, s) }
-  const puls = setInterval(stauen, 25)
+  const puls = setInterval(() => { stauen(); if (Z) Z.schau() }, 25)
   const einer = async (t, m) => {
     const alt = tab && L(t.liefert).every((w) => K.werte.has(w)) ? Object.fromEntries(t.liefert.map((w) => [w, K.werte.get(w)])) : null, geaendert = alt ? tab.filter((y) => L(t.tabellen).some((x) => trifft(x, y))) : null
     const t1 = Date.now(), steuer = new AbortController(), ende = () => steuer.abort(abbruch.reason); if (abbruch) abbruch.addEventListener('abort', ende, { once: true })
     try {
       const r = (await mitFrist(Promise.resolve().then(() => t.rechne(K, { signal: steuer.signal, geaendert, alt })), t.maxMs || maxMs, steuer)) || {}
       if (zu()) { setz(t, { zustand: 'abgebrochen', ms: Date.now() - t1 }); return }
+      const kopie = Z ? Z.fuer(t, t1) : []; if (kopie.length) throw kopieFehler(kopie)
       const leer = t.liefert.filter((w) => r[w] === undefined)
       if (leer.length) throw new Error('nicht geliefert: ' + leer.join(', '))
       // la même chose qu'avant : l'ancien objet reste (avec l'heure de cette lecture), la suite n'a rien à refaire
@@ -108,7 +113,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
       stauen(); setz(t, { zustand: 'fertig', ms: Date.now() - t1, stau: m.stau, ...(selbe ? { gleich: true } : {}) })
     } catch (e) {
       stauen(); if (zu()) { setz(t, { zustand: 'abgebrochen', ms: Date.now() - t1 }); return }
-      weg(t); setz(t, { zustand: e && e.gesperrt ? 'gesperrt' : 'fehler', ms: Date.now() - t1, stau: m.stau, grund: String((e && e.message) || e).slice(0, 200) })
+      weg(t); setz(t, { zustand: e && e.gesperrt ? 'gesperrt' : 'fehler', ms: Date.now() - t1, stau: m.stau, grund: String((e && e.message) || e).slice(0, 200), ...(e && e.kopie ? { kopie: e.kopie } : {}) })
     } finally { if (abbruch) abbruch.removeEventListener('abort', ende) }
   }
   const bereit = (t) => [...L(t.braucht), ...L(t.gern)].every((b) => { const v = von.get(b); return !v || v === t || fertig.has(v) })
@@ -132,7 +137,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
       if (laeuft.size) await Promise.race([...laeuft.values()].map((m) => m.p))
       if (atmen) await atmen()   // laisse le navigateur dessiner entre deux Teile
     }
-  } finally { clearInterval(puls) }
+  } finally { clearInterval(puls); if (Z) Z.halt() }
   return { bericht, fehler, ms: Date.now() - t0, gelesen: K.jetzt, abgebrochen: zu() }
 }
 
