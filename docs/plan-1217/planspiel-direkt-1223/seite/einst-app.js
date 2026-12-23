@@ -7,14 +7,16 @@ const EINAPP = (() => {
   let L = null, uhr = 0;   /* L = die letzte Frage an die App: { ruf, fp, weg, stand, satz } */
   const imRahmen = () => { try { return window.parent !== window && window.parent.location.origin === location.origin; } catch (e) { return false; } };
   const rein = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;'), roh = t => String(t).replace(/&lt;/g, '<').replace(/&amp;/g, '&');
-  const geht = () => { try { return EINST.da && RECHTP.ein() && /^https?:$/.test(location.protocol) && sessionStorage.getItem(MARKE) === '1'; } catch (e) { return false; } };
+  /* Die Einsatzleitung bekommt die ganze Liste nicht immer (ZUSATZ.einst fehlt dann). Die Zeile im Haus nennt ihre Kennung darum selbst, im Feld 18, sobald die App sie mitgibt. */
+  const mitId = () => Object.values(RE.ei.g || {}).some(h => (h.l || []).some(q => q[18])), idVon = (q, haus) => q[18] || (EINST.da ? schluessel(q[0], q[4], haus) : '');
+  const geht = () => { try { return (EINST.da || mitId()) && RECHTP.ein() && /^https?:$/.test(location.protocol) && sessionStorage.getItem(MARKE) === '1'; } catch (e) { return false; } };
   /* Eine Zeile aus dem Haus kennt ihren Schlüssel nicht: über den Namen, und nur wenn er eindeutig ist. */
   const schluessel = (name, heute, haus) => {
     const n = roh(name), l = EINST.Z.r.filter(r => roh(r[3]) === n), e = l.length > 1 ? l.filter(r => r[6] === heute && r[18] === haus) : l; if (e.length) return e.length === 1 ? e[0][0] : '';
     const m = /^„(.*)“: (wie viel allein|wer bekommt es)\?$/.exec(n), k = m ? EINST.Z.kat.filter(x => roh(x[1]) === m[1] && (m[2] !== 'wie viel allein' || x[4] === heute)) : []; return k.length === 1 ? (m[2] === 'wie viel allein' ? 'autonomie.' : 'verteilung.') + k[0][0] : '';
   };
   const ausAllen = () => Object.keys(EINST.P.w).map(id => { const r = EINST.rid(id); return r && { id, wert: EINST.P.w[id], vorher: r[6], text: roh(EINST.wertText(r, EINST.P.w[id])), name: r[3] }; }).filter(Boolean);
-  const ausHaus = () => { const q = EIN(S.einst).l, e = S.ein[S.einst] || {}; return Object.keys(e).map(i => { const y = q[i], x = e[i], o = y[10].find(z => z[0] === x); return { id: schluessel(y[0], y[4], EINK(S.einst)), wert: x, vorher: y[4], text: roh(o ? o[1] : komma(x) + (y[6] ? ' ' + y[6] : '')), name: y[0] }; }); };
+  const ausHaus = () => { const q = EIN(S.einst).l, e = S.ein[S.einst] || {}; return Object.keys(e).map(i => { const y = q[i], x = e[i], o = y[10].find(z => z[0] === x); return { id: idVon(y, EINK(S.einst)), wert: x, vorher: y[4], text: roh(o ? o[1] : komma(x) + (y[6] ? ' ' + y[6] : '')), name: y[0] }; }); };
   const abdruck = (woher, l) => woher + JSON.stringify(l.map(x => [x.id, x.wert]));
   function senden(woher) {
     const alle = woher === 'haus' ? ausHaus() : ausAllen(), l = alle.filter(x => x.id), e = $('einGrund'), haus = S.einst; if (!l.length) return; if (l.length > MAX) return toast(`Höchstens ${MAX} Einstellungen auf einmal.`);
@@ -40,5 +42,5 @@ const EINAPP = (() => {
       + `<p class="kleinp" data-einapp role="status">${L && L.fp === abdruck(woher, l) ? satz() : 'Die App zeigt den alten und den neuen Wert. Erst dein Ja dort speichert.'}</p></div>`;
   }
   ACT.einApp = (n, v) => senden(v);
-  return { geht, knopf, schluessel, ausAllen, ausHaus, get letzte() { return L; } };
+  return { geht, knopf, schluessel, idVon, ausAllen, ausHaus, get letzte() { return L; } };
 })();
