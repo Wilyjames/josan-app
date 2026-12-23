@@ -388,4 +388,18 @@ ${alle(".kf-item", "padding:12px 14px")}
 /* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus ; Notation : les boutons décollés du cadre vide. */
 @media(min-width:641px){.content>.kf-lt.rf-dispo-notation{margin-bottom:var(--sp-4)}}
 .kf-lt.rf-dispo-notation :is(.hint,.st-akt)+.empty{margin-top:10px}
+/* 23.12 · CSS-BUERO lot 7. L'éditeur d'une Baustelle : ses marges automatiques annulaient l'étirement de la colonne, il prenait la
+   largeur de son contenu (1695 dans un écran de 768) et sa droite était coupée. Il a la largeur du plan ; le tableau de
+   l'équipe garde le nom entier, un seul cadre autour de la fonction, et l'avis de contrat en petit texte ; le nom de
+   l'unité ne passe plus sur sa puce, sans logement il n'y a plus d'ovale vide. */
+@media(min-width:641px){
+.dispo-plan>.k2-detail{width:100%;min-width:0;box-sizing:border-box}
+.dispo-plan .k2-teamwrap>.k2-team{min-width:0}
+.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(2){min-width:170px}
+.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(3){min-width:170px}
+.dispo-plan .k2-teamwrap>.k2-mat>tbody>tr>td:first-child{min-width:170px}
+.dispo-plan .k2-team .jw.k2-in{padding:0;border:0;background:transparent}
+.dispo-plan .k2-team .wchip.kontingent-marke{font-size:var(--t-klein);line-height:1.3;padding:4px 8px;border-radius:var(--r-s);white-space:normal}
+.dispo-plan .k2-team span.k2-in-uk{display:inline-block;width:auto;max-width:100%;box-sizing:border-box}
+.dispo-plan .k2-team span.k2-in-uk:empty{display:none}}
 `;
