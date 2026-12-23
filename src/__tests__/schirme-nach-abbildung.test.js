@@ -85,6 +85,11 @@ const ANKER_ATTRIBUTE = ["data-anker", "data-testid", "data-geste", "id", "anker
 const literalDa = (src, anker) =>
   ANKER_ATTRIBUTE.some((attr) => src.includes(`${attr}="${anker}"`));
 
+/** 23.12.2026 (80909030e0e : la Lage en deux morceaux, `data-anker={teil==="rest"?"lage.tor-rest":"lage.tor"}`) · UNE ANCRE CHOISIE ENTRE DEUX MOTS ÉCRITS
+ *  EN ENTIER est posée. Seule cette forme compte : une comparaison à un mot, puis deux littéraux ; tout le reste reste une absence. */
+const zweiWege = (src, anker) => ANKER_ATTRIBUTE.some((attr) =>
+  [...src.matchAll(new RegExp(attr + "=\\{\\s*[\\w$]+\\s*===\\s*\"[^\"]*\"\\s*\\?\\s*\"([^\"]+)\"\\s*:\\s*\"([^\"]+)\"\\s*\\}", "g"))].some((m) => m[1] === anker || m[2] === anker));
+
 /** 02.10.2026 · UNE ANCRE POSÉE PAR UNE CONSTANTE EST PRÉSENTE, quand le JSX
  *  écrit `data-anker={NOM}`, que NOM est importé d'un fichier du dépôt, et que
  *  ce fichier l'exporte avec EXACTEMENT la valeur de l'ancre. C'est l'écriture
@@ -145,6 +150,11 @@ describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · la forme", () => {
     expect(parKonstante(src, hote, "datencenter.nachweis-paket-tor")).toBe(true);
     expect(parKonstante(src, hote, "datencenter.es-gibt-mich-nicht")).toBe(false);
     expect(parKonstante('<div data-anker={UNBEKANNT}/>', hote, "datencenter.nachweis-paket-tor")).toBe(false);
+  });
+
+  it("une ancre choisie entre deux mots compte ; un mot voisin ou une forme libre, non", () => {
+    const src = '<div data-anker={teil==="rest"?"lage.tor-rest":"lage.tor"}><i data-anker={x ? "frei" : y}/>';
+    expect(["lage.tor", "lage.tor-rest", "lage", "rest", "frei"].map((a) => zweiWege(src, a))).toEqual([true, true, false, false, false]);
   });
 
   it("les identifiants d'écran sont uniques", () => {
@@ -212,7 +222,7 @@ describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · les ancres EXISTENT", 
         if (paie(t.wirt)) { wirtePaie++; continue; }
         const src = quelle(t.wirt);
         if (!src) { fehlt.push(`${s.id} · hôte absent : ${t.wirt}`); continue; }
-        for (const a of t.anker || []) if (!literalDa(src, a) && !parKonstante(src, t.wirt, a))
+        for (const a of t.anker || []) if (!literalDa(src, a) && !zweiWege(src, a) && !parKonstante(src, t.wirt, a))
           fehlt.push(`${s.id} · ${t.weg} · ancre ${a} absente de ${t.wirt}`);
       }
     }

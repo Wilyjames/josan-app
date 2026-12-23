@@ -89,7 +89,7 @@ export function abendBericht(auftraege, tag = null, { jetzt = null } = {}) {
     ohneZeit,
     // « Rien à dire » n'est vrai que si l'on a LU. Sans la liste, ce n'est pas
     // un soir vide, c'est un soir inconnu.
-    nichts: gelesen && !!(tag && tag.gemessen) && !getan.length && !bleibt.length && !morgen.length,
+    nichts: gelesen && !!(tag && tag.gemessen) && !getan.length && !bleibt.length && !morgen.length && !(Array.isArray(tag.offen) && tag.offen.length),   // Z4 23.12 : 165 tâches ouvertes, et l'écran disait « Heute ist nichts offen geblieben. »
   };
 }
 

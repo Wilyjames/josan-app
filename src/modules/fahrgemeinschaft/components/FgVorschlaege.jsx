@@ -22,7 +22,7 @@ import { treffpunktTeile, treffpunktLinkLabel } from "../../../lib/treffpunkt.js
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
-import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
+import { baustellenAdresse } from "../../../lib/baustellen-adresse.js"; import { ohneAbwesende } from "../fahrerAbwesend1223.js";
 // 04.09.2026, constructeur R6 — les retours d'une décision sont des
 // ÉCRITURES : la matrice du domaine décide qui les tient, une seule fois.
 import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN, FG_PLAN_NICHT_GELADEN, tagImPlanGeladen } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03, B-11
@@ -62,9 +62,9 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
     // R3.4 (28.10.2026) — benannte Ausnahme `fg_aktualitaet` (Koordinator) : nur mit Schreibrecht ;
     // die Porte schreibt nur bei erkannter Änderung (`geaendert`) und ist idempotent.
     if (!darfSchreiben("fahrgemeinschaft", drole, schreibRechte)) return;
-    fahrgemeinschaftenRepository.aktualitaetPruefen({ datum,
-      eintraege: tagEintraege, fahrzeuge, sperreFn: fahrzeugNutzungssperre,
-      fuehrerscheine }, "System")
+    ohneAbwesende(tagEintraege, datum).then((eintraege) => fahrgemeinschaftenRepository.aktualitaetPruefen({ datum,
+      eintraege, fahrzeuge, sperreFn: fahrzeugNutzungssperre,
+      fuehrerscheine }, "System"))   // Z5 23.12 : un absent n'est plus « eingeplant » (AUS : la liste d'hier)
       .catch((e) => console.warn("[fahrgemeinschaft] Aktualität", e));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- relancé par jour et par changement de plan/Fuhrpark
   }, [datum, planSignatur, fahrzeuge.length, automatik]);
