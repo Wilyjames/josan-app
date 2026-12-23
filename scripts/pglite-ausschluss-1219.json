@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1759,
+ "anzahl": 1760,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -176,6 +176,7 @@
   "src/__tests__/c2-direkt-serveur-1223/fassung-ablegen-pglite.test.js",
   "src/__tests__/c2-direkt-serveur-1223/fassung-alle-profile-pglite.test.js",
   "src/__tests__/c2-direkt-serveur-1223/fassung-je-konto-pglite.test.js",
+  "src/__tests__/c2-dokumente-1223/ln-signatur-konto-schnell-pglite.test.js",
   "src/__tests__/c2-ersatz-schicht-1222/ersatz-schicht-1222-pglite.test.js",
   "src/__tests__/c2-garde-ausfuehrung-ma-1219/garde-ausfuehrung-ma-pglite.test.js",
   "src/__tests__/c2-konzept-daten-1222/auftrag-daten-1222-pglite.test.js",
