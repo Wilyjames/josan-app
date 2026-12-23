@@ -141,6 +141,7 @@ function ausFall(x, profil, q, heute, jetzt) {
     dringend: x.zustand === "blockiert" || (!ohneAbfahrt(impakt) && !!tag && tag <= tagePlus(heute, 1)), ziel: geste ? geste.z : zielVon({ regel, ziel: null }, profil), quelle: "Planspiel",
     geste: geste ? s(geste.g.name) : w.geste, regel: regel || s(x.sorteId) || s(x.sorte), schwere, anzahl: 1, rang, ids: [s(x.id)], person: lohn ? null : s(x.person) || null, tag, warum: lohn ? null : s(x.was) || s(x.ursache) || null,
     fall: lohn ? null : { stunden: x.stunden ?? null, stundenText: x.stundenText || null, optionen: L(x.optionen).length, weitere: x.weitere || null, leute }, dran: q || !x.zustaendig ? profil : x.zustaendig, meins: true, spaeter: [{ id: s(x.id), stand: x.zustand ?? null, anzahl: null, schwere }],
+    lage: lohn ? null : lageAus(x.lage),
   };
 }
 
@@ -295,4 +296,11 @@ function gruppenVon(offen, jede, profil) {
   offen.forEach((f, i) => { const w = wortZu(f), k = f.regel, e = g.get(k) || { thema: w.thema, anzahl: 0, geste: w.geste, ziel: { ...zielVon({ regel: f.regel, ziel: f.ziel }, profil) }, regel: k, rot: 0, ids: [] }; e.anzahl += jede[i].anzahl; if (f.schwere === "rot") e.rot += 1; e.ids.push(s(f.id)); g.set(k, e); });
   for (const e of g.values()) e.einheit = einheitVon(e.anzahl);
   return [...g.values()].sort((a, b) => b.anzahl - a.anzahl || a.thema.localeCompare(b.thema));
+}
+
+/** Les sept réponses que le Planspiel donne déjà avec le cas (`lage`, C2-INFO-FAELLE). Ce qu'il dit ne pas avoir (`fehlt`) reste vide ici : jamais une valeur. Pas de `lage` : null, la carte garde les siennes. */
+function lageAus(l) {
+  if (!l || typeof l !== "object") return null;
+  const fehlt = new Set(L(l.fehlt).map((y) => y && y.frage)), nimm = (k, kopf) => (fehlt.has(k) ? "" : s(l[k]).replace(kopf || /^$/, ""));
+  return { wen: nimm("wen"), seit: nimm("seit", /^seit /), bis: nimm("bis", /^bis /), warum: nimm("warum"), folge: nimm("folge"), quelle: nimm("quelle"), versucht: s(l.versucht), jetzt: l.dringend === 1 };
 }
