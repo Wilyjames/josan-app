@@ -822,7 +822,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
             </div>))}
           {!meine.length && <div className="empty">
             <span className="empty-ic" aria-hidden="true">{lesung && lesung.data === undefined ? "…" : "✅"}</span>
-            {lesung && lesung.data === undefined ? tt(entscheidungenLeerWort(lesung)) : tt("Noch keine Entscheidung — bei Rot ist eine Pflicht (Regel 13).")}</div>}
+            {lesung && lesung.data === undefined ? tt(entscheidungenLeerWort(lesung)) : tt("Noch keine Entscheidung. Steht eine Baustelle auf Rot, ist eine Entscheidung Pflicht.")}</div>}
 
           {neuForm &&
             <div className="fgrid no-print" style={{ marginTop: "var(--sp-2)" }}>
