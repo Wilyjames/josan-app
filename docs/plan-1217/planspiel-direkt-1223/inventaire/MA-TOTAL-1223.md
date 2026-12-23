@@ -1,8 +1,8 @@
 # L'app du Mitarbeiter : le total (fenêtre MA-RECETTE)
 
-État le 24.12., 00:20. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
+État le 24.12., 00:50. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
 
-**En une phrase : l'app du Mitarbeiter et sa page « Mein digitaler Zwilling » (h98) sont BON ; un point reste PAS BON avec une clé pas encore allumée (S4) ; pas FINI : restent D6, D7, D16, un vrai téléphone et les suites de tests.**
+**En une phrase : l'app du Mitarbeiter et sa page « Mein digitaler Zwilling » (h98) sont BON ; un point reste PAS BON avec une clé pas encore allumée (S4), et trois phrases ou nombres sont faux pendant la lecture (S5 à S7) ; pas FINI : restent D6, D7, D16, un vrai téléphone et les suites de tests.**
 
 ## Les verdicts de 19:45 à 23:00
 | Sha | Quoi | Verdict | Joué |
@@ -33,6 +33,9 @@
 | S1 | Avec `josan:zwilling_eins_1223` : « SiPo-Schein: abgelaufen » alors qu'il vaut jusqu'au 01.01.2027 ; carte « Morgen » au-dessus de « Feierabend » dès 16 h ; « alles bereit » alors qu'une réponse manque | S3-PROFILE, MA-1 | FAIT, revu sur 1ed1ed639a2 (180 vues, 17 gestes ; 01.01. et 02.01.2027 joués). La carte « Morgen » est revenue sous la Schicht : BON, revu sur e215c3ac999 |
 | S2 | Conducteur absent, après « → offen » : le passager lit « Der Fahrer fährt doch » alors que rien n'est décidé | Z5 | FAIT, revu sur 974816fd340 (accord, offen, refus, offen, accord) |
 | S4 | Carte « Lohn » : si la lecture des Abrechnungen tombe et que le mois est fermé, elle dit « Abrechnung noch nicht da » sans le savoir. Le reste de la carte est BON (66496e7ffc3), aucun montant | MA-1 | MANQUE |
+| S5 | Pendant la lecture, « Was das Büro für dich macht » change de nombre jusqu'à trois fois (1, 2, 5) | MA-1 | MANQUE (7c57a6fb4d7) |
+| S6 | Pendant la lecture, Heute dit « Material bereit · Nichts eingetragen », puis montre du matériel | MA-1 | MANQUE |
+| S7 | Pendant la lecture, Heute dit « deine Schicht bleibt geplant », puis « sonst fällt deine Schicht weg » | MA-1 | MANQUE |
 | S3 | Wochenplan : le choix « Meine behalten / Die andere behalten » disparaît au rechargement | A1 | FAIT, revu sur 2cccd3ca6e7 |
 
 ## Les verdicts du soir
