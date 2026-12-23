@@ -23,10 +23,10 @@ export const s = (v) => v == null ? '' : String(v).replace(/[&<>"|]/g, (c) => ES
 const F = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
 const zeit = (min) => Object.fromEntries(F.formatToParts(new Date(min * 60000)).map((p) => [p.type, p.value]))
 export const wann = (von, bis) => { const a = zeit(von), b = zeit(bis); return `${a.weekday.replace('.', '')} ${a.day}.${a.month}.${a.year}, ${a.hour}:${a.minute}–${b.hour}:${b.minute} Uhr` }
-/** kommt-neu : les champs neufs par horizon (clé = `k` de m.kommt.k.h) ; `uhr` = la minute du calcul. KENN : objet de l'app → [maison, pièce, objet de la page][]. */
+/** kommt-neu : les champs neufs par horizon ; hUhr = la minute du calcul. KENN : objet de l'app → [maison, pièce, objet de la page][]. */
 export const kommtPacken = (N, KENN) => ({
-  '1h': { rot: N.rot.map((y) => [s(y.titel), s(y.text), s(y.ab), s(y.geste), y.stunden ?? null, y.objekt && KENN[y.objekt] ? KENN[y.objekt][0] : null]), n: N.rot.length, be: N.beginnt.map((b) => s(`${b[1]}, ${wann(b[2], b[3])}`)), sch: N.sch1 },
-  heute: { sch: N.schHeute }, 7: { sch: N.sch7 }, uhr: N.jetzt })
+  h1: { rot: N.rot.map((y) => [s(y.titel), s(y.text), s(y.ab), s(y.geste), y.stunden ?? null, y.objekt && KENN[y.objekt] ? KENN[y.objekt][0] : null]), n: N.rot.length, be: N.beginnt.map((b) => s(`${b[1]}, ${wann(b[2], b[3])}`)), sch: N.sch1 },
+  heute: { sch: N.schHeute }, h7: { sch: N.sch7 }, hUhr: N.jetzt })
 const ORT = { einsatzleitung: 'el', wochenplan: 'el', mitarbeiter: 'mi', sakra: 'sa', berichte: 'ln', projektmanager: 'pm', projekte: 'pm', teamleiter: 'tl', antraege: 'tl', fuhrpark: 'fp', fahrgemeinschaft: 'fg', kraftstoff: 'kr', unterkunft: 'uk', material: 'ma', verwaltung: 'vw', qm: 'qm', kommunikation: 'ko', finanzen: 'st', statistiker: 'st', chefin: 'gf', signale: 'rs', administrator: 'ad', lohn: 'lo', zwilling: 'zw' }
-/** szen-neu : `m.halt.h.s`. Un événement sans pas garde UNE ligne avec sa raison : la page lit toujours le premier pas. */
-export const szenenPacken = (N) => N.szenarien.map((q) => [s(q.titel), q.schritte.length ? q.schritte.map((y) => [s(y.t), s(y.satz), y.verloren, y.offen, y.orte.map((o) => ORT[o] || 'zw'), y.bester ? s(y.bester.titel) + ': ' + s(y.bester.satz) : '', s(y.ohne)]) : [['jetzt', s(q.grund || 'Nicht gelesen.'), null, null, [], '', '']]])
+/** szen-neu : `m.halt.h.s` et la minute du calcul. Un événement sans pas garde UNE ligne avec sa raison : la page lit toujours le premier pas. */
+export const szenenPacken = (N) => ({ sUhr: N.jetzt, s: N.szenarien.map((q) => [s(q.titel), q.schritte.length ? q.schritte.map((y) => [s(y.t), s(y.satz), y.verloren, y.offen, y.orte.map((o) => ORT[o] || 'zw'), y.bester ? s(y.bester.titel) + ': ' + s(y.bester.satz) : '', s(y.ohne)]) : [['jetzt', s(q.grund || 'Nicht gelesen.'), null, null, [], '', '']]]) })
