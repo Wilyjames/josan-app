@@ -33,10 +33,10 @@ export const PERSONEN = {
     titel: "Nachweise", quelle: "Verwaltung (Nachweise der Mitarbeiter)", braucht: ["verwaltung", "stammdaten"],
     leser(x) {
       if (/untersuchung|vorsorge/i.test(x.f.text || "")) return { gemessen: false, kopf: "Untersuchungen nenne ich hier nicht.", zeilen: [], grenze: "Gesundheits-Nachweise zeigt nur die Verwaltung selbst, unter Dokumente & Scheine.", ziel: DOK };
-      if (/ungeprüft|nicht geprüft/i.test(x.f.text || "")) {   // la même liste que le Prüfbüro du Zwilling ; une pièce de santé compte, sans être nommée
-        const v0 = x.q.verwaltung, je = new Map(liste(v0.dokumentTypen).map((t) => [t.id, t])), da = new Set(aktive(x).map((m) => txt(m.id)));
-        const l = liste(v0.maDokumente).filter((d) => lebt(d) && da.has(txt(d.mitarbeiterId)) && ["ungeprueft", "unklar"].includes(dokumentPruefung(d)) && istPerson(x, "", d.mitarbeiterId)).sort((a, b) => txt(a.createdAt).localeCompare(txt(b.createdAt)));
-        return satz(l.length ? `${zahlWort(l.length, "Dokument ist", "Dokumente sind")} noch nicht geprüft.` : "Alle Dokumente der Mitarbeiter sind geprüft.", l.map((d) => { const t = je.get(d.typId); return { text: `${nameVon(x, d.mitarbeiterId)}: ${t && !istMedizinisch(t.kategorie) ? txt(t.name) : "ein weiterer Nachweis"}${datum(d.createdAt) ? `, vom ${datum(d.createdAt)}` : ""}`, ziel: DOK }; }), { ziel: DOK, ...(l.length ? { grenze: "Abgelaufene Dokumente, die niemand geprüft hat, zählen mit." } : {}) });
+      if (/ungeprüft|nicht geprüft/i.test(x.f.text || "")) {   // la règle du Prüfbüro du Zwilling (dokumentPruefung), sans la santé, comme lui
+        const v0 = x.q.verwaltung, je = new Map(liste(v0.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)).map((t) => [t.id, t])), da = new Set(aktive(x).map((m) => txt(m.id)));
+        const l = liste(v0.maDokumente).filter((d) => lebt(d) && je.has(d.typId) && da.has(txt(d.mitarbeiterId)) && ["ungeprueft", "unklar"].includes(dokumentPruefung(d)) && istPerson(x, "", d.mitarbeiterId)).sort((a, b) => txt(a.createdAt).localeCompare(txt(b.createdAt)));
+        return satz(l.length ? `${zahlWort(l.length, "Dokument ist", "Dokumente sind")} noch nicht geprüft.` : "Alle Dokumente der Mitarbeiter sind geprüft.", l.map((d) => ({ text: `${nameVon(x, d.mitarbeiterId)}: ${txt(je.get(d.typId).name)}${datum(d.createdAt) ? `, vom ${datum(d.createdAt)}` : ""}`, ziel: DOK })), { ziel: DOK, grenze: `Ohne Gesundheits-Nachweise.${l.length ? " Abgelaufene Dokumente, die niemand geprüft hat, zählen mit." : ""}` });
       }
       const v = x.q.verwaltung, z = frist(x), aktiv = new Set(aktive(x).map((m) => txt(m.id)));
       // Tout ce qui a une échéance dans la fenêtre, avec la règle « un exemplaire plus long couvre » de la Verwaltung : laeuftAbListe reçoit une fenêtre d'alerte assez large.

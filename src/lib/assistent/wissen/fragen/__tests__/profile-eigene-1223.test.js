@@ -6,6 +6,7 @@ import { schriftlich } from "../../../gesprochen.js";
 import { themaFrage } from "../../../../../modules/planspielFassung/josan/thema.js";
 import { auftragAusSatz } from "../../../auftragAusSatz.js";
 import { _readFromFuerBank } from "../../../../../data/backendFlag.js";
+import { BUERO_PROFILE } from "../../szenario.js";
 import { welt, JETZT } from "./welt.js";
 
 const W = { baustellen: ["Bahnhof Muster", "Gleis Beispiel"], personen: ["Max Muster", "Beispiel Ben", "Anna Musterfrau"] };
@@ -90,13 +91,17 @@ describe("Verwaltung", () => {
     const e = frag("verwaltung", "Wer ist neu bei uns?", w); expect(e.antwort.kopf).toBe("In den letzten 90 Tagen: 1 Person hat neu angefangen."); expect(text(e)).toContain("Max Muster: seit 01.12.2026"); expect(e.antwort.grenze).toBe("Bei 1 Person fehlt der Eintritt.");
   });
   it("Arbeitskleidung : die offenen Bestellungen, und was die App nicht weiß", () => { const t = text(frag("verwaltung", "Wer braucht noch Arbeitskleidung?")); expect(t).toContain("1 Bestellung für Kleidung"); expect(t).toContain("Wer noch etwas braucht, steht nicht in der App."); });
-  it("Dokumente, die noch niemand geprüft hat ; die Gesundheit ohne Namen", () => {
+  it("Dokumente, die noch niemand geprüft hat ; die Gesundheit zählt hier nicht", () => {
     const w = mit("verwaltung", (v) => ({ ...v, maDokumente: [...v.maDokumente, { id: "d8", mitarbeiterId: "m1", typId: "t1", createdAt: "2026-12-14" }, { id: "d9", mitarbeiterId: "m2", typId: "t2", createdAt: "2026-12-15" }] }));
-    const t = text(frag("verwaltung", "Welche Dokumente muss ich prüfen?", w)); expect(t).toContain("2 Dokumente sind noch nicht geprüft.\nMax Muster: Sipo-Schein, vom 14.12.2026\nBeispiel Ben: ein weiterer Nachweis"); expect(t).not.toContain("GEHEIME");
+    const t = text(frag("verwaltung", "Welche Dokumente muss ich prüfen?", w)); expect(t).toContain("1 Dokument ist noch nicht geprüft.\nMax Muster: Sipo-Schein, vom 14.12.2026"); expect(t).toContain("Ohne Gesundheits-Nachweise."); expect(t).not.toMatch(/GEHEIME|Beispiel Ben/);
   });
   it("pers-f11: die Telefonnummer aus den Stammdaten, nur wer sie dort sieht", () => {
     const w = welt(); w.data.stammdaten.mitarbeiter[0].tel = "0000 111"; expect(frag("verwaltung", "Wie ist die Telefonnummer von Max Muster?", w).antwort.kopf).toBe("Max Muster: 0000 111");
     expect(frag("verwaltung", "Wie ist die Telefonnummer von Beispiel Ben?", w).antwort.kopf).toContain("keine Telefonnummer eingetragen"); expect(frag("lohn", "Wie ist die Telefonnummer von Max Muster?", w).refus.code).toBe("kein_recht");
+  });
+  it("„Wessen Nachweis läuft ab?“ : kein Profil liest den Namen einer Untersuchung", () => {
+    for (const p of BUERO_PROFILE) for (const q of ["Wessen Nachweis läuft ab?", "Bei wem fehlt ein Nachweis?", "Welche Dokumente muss ich prüfen?", "Wer braucht eine neue Untersuchung?", "Was fehlt Beispiel Ben, um planbar zu sein?"]) expect(`${p}: ${JSON.stringify(frag(p, q))}`).not.toContain("GEHEIME");
+    expect(BUERO_PROFILE.length).toBe(15); expect(text(frag("verwaltung", "Wessen Nachweis läuft ab?"))).toContain("Sipo-Schein");
   });
   it("Schulungen, die anstehen", () => { expect(frag("verwaltung", "Welche Schulungen stehen an?").frageStand.id).toBe("pers-f8"); });
 });
