@@ -32,7 +32,7 @@ import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN, FG
 // graphies du même nombre dans un seul jeton). L'autorité du module vit dans
 // `FgStatistik.jsx` — une seule, jamais une copie par écran (format.js, n°286).
 import { zahl } from "./FgStatistik.jsx";
-import FgSzenarien from "./FgSzenarien.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_VORSCHLAG_KEY } from "../repository.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // T28 (12.11) : la panne n'est pas « rien »
+import FgSzenarien from "./FgSzenarien.jsx"; import { FgAndereTage, FgStandZeile } from "./FgEchtPlatz1223.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_VORSCHLAG_KEY } from "../repository.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 const STATUS_FARBE = { Vorschlag: "blue", "Bestätigt": "green", Abgelehnt: "red",
   "Änderung erforderlich": "amber", Problem: "red", Beendet: "slate" };
@@ -41,7 +41,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   fuehrerscheine = {}, zuordnungen = [], fahrzeuge = [], fahrten = [],
   vorschlaege = [], fahrgemeinschaften = [], regeln = {}, baustellenAdr = {},
   tagEintraege = [], probleme = [], toast, akteur = "Einsatzleitung", drole = "einsatzleiter",
-  schreibRechte = null }) {
+  schreibRechte = null, echt = null, onTag = null }) {
   const [zielBs, setZielBs] = useState("");
   const [bestForm, setBestForm] = useState(null); // { vorschlagId, treffpunkt, abfahrtZeit }
   const [laeuft, setLaeuft] = useState(false); const durchVerrou = useRef(new Set()); // 27.10.2026 · audit FG n°14 : un clic à la fois par FG
@@ -345,7 +345,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                   {v.score.punkte.map((p, i) => (
                     <span key={i} className="fns">{p.p > 0 ? "＋" : "−"} {tt(p.grund)}</span>))}
                 </div>}
-              {v.hinweis && <div className="warnrow">⚠️ {tt(v.hinweis)}</div>}
+              {v.hinweis && <div className="warnrow">⚠️ {tt(v.hinweis)}</div>}<FgStandZeile echt={echt} v={v} />
               <div className="uk-akt kf-lt-akt no-print">
                 {!darfIchSchreiben ? <span className="hint" data-testid="fg.nur-lesen">{tt(FG_NUR_LESEN)}</span> : bestForm && bestForm.vorschlagId === v.id
                   ? <>
@@ -378,7 +378,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
           {!tagesVorschlaege.length &&
             <LeerOderFehlerSchalter quelle={FAHRG_VORSCHLAG_KEY}><div className="empty fg-empty">
               <span className="empty-ic" aria-hidden="true">🎯</span>
-              {tt("Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.")}</div></LeerOderFehlerSchalter>}
+              {tt("Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.")}</div></LeerOderFehlerSchalter>}<FgAndereTage echt={echt} datum={datum} onTag={onTag} />
 
           {/* §5 : personne n'est escamoté — la dernière analyse dit pourquoi. */}
           {analyseGiltFuer(letzteAnalyse, datum, gewaehlt) && (letzteAnalyse.adressePruefen.length > 0 || letzteAnalyse.alleine.length > 0

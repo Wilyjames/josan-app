@@ -25,3 +25,4 @@
 .pz-knopf>b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-sm);font-weight:650;color:var(--tinte)}
 .pz-knopf>span{flex:none;font-size:var(--fs-sm);color:var(--tx-body)}
 .pz-knopf:focus-visible{outline:.15rem solid var(--fokus);outline-offset:.1rem}
+.pz-liste{display:grid;gap:var(--sp-2);margin-top:var(--sp-2)}
