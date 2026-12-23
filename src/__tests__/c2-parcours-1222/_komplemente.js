@@ -4,6 +4,7 @@
 //  Les gardes restent entières : elles comparent le fichier SANS ces ajouts. Aucune ligne ajoutée (sauf ZwillingModulBand.jsx : son enveloppe, 7 lignes, retirée mot pour mot).
 //  Les autres lots du 22.12 posés sur les mêmes fichiers figés sont nommés ici aussi ; dans App.jsx, « Übernehmen » et le Lesejournal ont leur liste dans ohneReiterEmoji (à composer).
 // ============================================================
+import { vorAutomatik } from "../c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates, sa propre liste fermée
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
     [" import WirkungAuswahl from \"../modules/zwillingRegler/vorSpeichern/WirkungAuswahl.jsx\"; import { frischDann } from \"../modules/zwillingRegler/vorSpeichern/wirkungAuswahl1222.js\";", ""],
@@ -65,6 +66,41 @@ export const P7_KOMPLEMENTE = Object.freeze({
 const P7_ERST = ['if(vab.fehler)toast(vab.fehler,"warn");return;}', 'if(vab.fehler)frage({titel:tt("Vertrag nicht geändert"),text:vab.fehler,okLabel:tt("OK")});return;}'];   // la PREMIÈRE écriture (lot 7), corrigée au lot 17
 export const ohneP7Vorhandene = (pfad, quelle) => (P7_KOMPLEMENTE[pfad] || []).reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, quelle.replace(P7_ERST[0], () => P7_ERST[1]));
 
+/** MA-3 · MEINE SACHEN (23.12.2026, c4/ma-sachen-1223) : corrections SANS clé des écrans du Mitarbeiter, prouvées par ma-profil/__tests__/ma-sachen-1223.
+ *  Absente (révision d'avant), une paire ne retire rien ; trouvée deux fois, elle lève. */
+export const MA3_APP = Object.freeze([
+  Object.freeze([" import MaSonstigeKurz from \"../modules/antraege/components/MaSonstigeKurz.jsx\";", ""]),
+  Object.freeze([":null}<MaSonstigeKurz me={me} mitarbeiter={data.stammdaten.mitarbeiter} onOeffnen={setBereich} leer={meine.length?null:<Empty quelle={[\"state:antraege\",\"state:sonstige_antraege\"]}>{tt(\"Noch keine Anträge.\")}</Empty>}/>", ":<Empty quelle={[\"state:antraege\",\"state:sonstige_antraege\"]}>{tt(\"Noch keine Anträge.\")}</Empty>}"]),
+  Object.freeze(["useEffect(()=>{setFehler(\"\");},[von,bis,detail,betrag]);", ""]),
+  Object.freeze(["if(zielTab===\"antr\"&&z&&(z.bereich||(z.modal&&!nurLesen)))setAntrOeffne({...z,t:Date.now()});", ""]),
+]);
+
+/** MA-3 (même lot) : ProfilMaquette.jsx, mot pour mot. */
+export const MA3_PROFIL = Object.freeze([
+  Object.freeze([", DOK_UNLESBAR", ""]),
+  Object.freeze([" import { NICHTS_GEAENDERT_TEXT, pushGrundText, meldungTag } from \"./profilTexte1223.js\";   // MA-3 (23.12)", ""]),
+  Object.freeze(["{ fehlerZeigen: true }", ""]),
+  Object.freeze(["const nichtsGeaendert = () => (nurLesen ? sperrHinweis() : toast(tt(NICHTS_GEAENDERT_TEXT)));   // MA-3 : « Speichern » répond toujours, même sans changement\n  ", ""]),
+  Object.freeze(["=== (me.start", "!== (me.start"]),
+  Object.freeze([" return nichtsGeaendert(); speichern({ start", " speichern({ start"]),
+  Object.freeze(["=== (me.tel |", "!== (me.tel |"]),
+  Object.freeze([" return nichtsGeaendert(); speichern({ tel", " speichern({ tel"]),
+  Object.freeze(["=== (me.geburtstag", "!== (me.geburtstag"]),
+  Object.freeze([" return nichtsGeaendert(); speichern({ geburtstag", " speichern({ geburtstag"]),
+  Object.freeze(["=== (me.notfallName", "!== (me.notfallName"]),
+  Object.freeze(["&& t === (me.", "|| t !== (me."]),
+  Object.freeze([" return nichtsGeaendert(); speichern({ notfallName", " speichern({ notfallName"]),
+  Object.freeze(["pushGrundText(push)), \"warn\");   // MA-3 : la cause, et ce qu'on peut faire", "\"Aktivierung fehlgeschlagen\"), \"warn\");"]),
+  Object.freeze(["pushGrundText(r.grund)", "\"Aktivierung fehlgeschlagen\""]),
+  Object.freeze(["!viewAs && meineDok === DOK_UNLESBAR ? <div className=\"mx-none\" data-wert=\"unlesbar\">{tt(\"Deine Dokumente von der Verwaltung konnten gerade nicht gelesen werden — es können also welche da sein.\")}</div> : ", ""]),
+  Object.freeze(["{tt(\"Dir ist gerade kein Fahrzeug zugeordnet.\")}", "— kein Fahrzeug —"]),
+  Object.freeze(["meldungTag(x.", "dateLabel(x."]),
+  Object.freeze(["{tt(\"Zeitraum\")}", "📆"]),
+  Object.freeze(["{tt(\"Adresse\")}", "📍"]),
+  Object.freeze(["{tt(\"Kontakt\")}", "☎"]),
+  Object.freeze(["{tt(\"Baustelle\")}", "🏗"]),
+  Object.freeze(["Diese Seite erklären", "Ersteinrichtung ansehen (erste Anmeldung)"]),
+]);
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
@@ -114,7 +150,25 @@ export const A5_APP = Object.freeze([
 // A2-TERRAIN (23.12, c4/app-a2-terrain-1223, demande de COORD4) : SANS clé, un onglet du LN-Management visé sans Leistungsnachweis précis
 //  (« Leistungsnachweise öffnen » du Zwilling) ; prouvé par src/__tests__/a2-terrain-1223-ln-reiter-ohne-ln.test.js.
 export const A2_APP = Object.freeze([
+  // lot 13 : la Lage ne compte plus « bestätigt » une personne absente (banc a2-tag-1223/lage-heute-abwesend)
+  Object.freeze(["onGehZu={(z)=>z.bi!=null?oeffneZiel(z):go(z.view,", "onGehZu={(z)=>go(z.view,"]),   // clé lage:baustelle_oeffnet_karte_1223, AUS : jamais de `bi`
+  Object.freeze(["jetzt:new Date(),antraege:props.antraege}):null} erledigen", "jetzt:new Date()}):null} erledigen"]),
   Object.freeze(["else if(z.view===\"ln\"&&z.unteransicht)setLnZiel({key:\"\",weekTag:z.weekTag||null,unteransicht:z.unteransicht,t:Date.now()});", ""]),
+]);
+// A3-PERSONAL (23.12, c4/app-a3-personal-1223) : corrections SANS clé des comptes d'accès (état non lu, délai dépassé), d'une saisie refusée et du motif dans la
+// cloche d'une demande ; prouvées par a3-konten-1223, a3-abwesenheit-1223 et motiv-nur-berechtigt-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
+export const A3_APP = Object.freeze([
+  Object.freeze(["import { adminMitFrist, passwortUnsicher, kontoFristText, kontenMitStand } from \"../modules/verwaltung/einladung.js\";", "import { adminMitFrist } from \"../modules/verwaltung/einladung.js\";"]),
+  Object.freeze(["adminMitFrist(supabase.functions.invoke(\"admin-accounts\",{body}),undefined,kontoFristText(body.action));", "adminMitFrist(supabase.functions.invoke(\"admin-accounts\",{body}));"]),
+  Object.freeze(["kontenMerken(kontenSchl,kontenMitStand(d))", "kontenMerken(kontenSchl,d.profiles||[])"]),
+  Object.freeze(["            <td>{p.aktiv===false?tt(\"⛔ Deaktiviert\"):p.statusUnbekannt?tt(\"Stand nicht gelesen\"):p.confirmed?", "            <td>{p.aktiv===false?tt(\"⛔ Deaktiviert\"):p.confirmed?"]),
+  Object.freeze(["</div></td><td>{p.aktiv===false?tt(\"⛔ Deaktiviert\"):p.statusUnbekannt?tt(\"Stand nicht gelesen\"):p.confirmed?", "</div></td><td>{p.aktiv===false?tt(\"⛔ Deaktiviert\"):p.confirmed?"]),
+  Object.freeze(["catch(e){if(e&&e.frist)await passwortUnsicher({frage,tt,email:acc.email,temp});else toast&&toast(e.message,\"warn\");}", "catch(e){toast&&toast(e.message,\"warn\");}"]),
+  Object.freeze(["    if(neu!==normalisieren(wert)&&onSpeichern)Promise.resolve(onSpeichern(neu)).then(ok=>{if(ok===false)setText(extern);},()=>{});};", "    if(neu!==normalisieren(wert))onSpeichern&&onSpeichern(neu);};"]),
+  Object.freeze(["import { antragGlockenMotiv, antragGlockenEmpfaenger, antragGlockeAuch,", "import { antragGlockenEmpfaenger, antragGlockeAuch,"]),
+  Object.freeze(["+antragGlockenMotiv(an,typ,payload.grund)+glockeNz,", "+(payload.grund?` — ${payload.grund}`:\"\")+glockeNz,"]),
+  Object.freeze([":\"\"}${grund?` — ${ttFor(L,\"Grund steht im Antrag\")}`:\"\"}`,", ":\"\"}${grund?`: ${grund}`:\"\"}`,"]),
+  Object.freeze(["text:grund?msgA.text.replace(/ — [^—]*$/,()=>`: ${grund}`):msgA.text,ziel:{tab:\"antr\"}", "text:msgA.text,ziel:{tab:\"antr\"}"]),
 ]);
 // A6-LEITUNG (23.12, c4/app-a6-leitung-1223) : corrections SANS clé de Trend, Monat & Statistik, Kosten & Erlöse et Wochenbilanz, prouvées par a6-leitung-1223/.
 // Même règle que A1 : absente, rien ; deux fois, elle lève.
@@ -163,7 +217,7 @@ const A6_ERST = Object.freeze([
 ]);
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle, { p7 = true } = {}) {
-  let s = quelle;
+  let s = vorAutomatik(pfad, quelle);
   if (pfad === "src/styles.js") {   // CSS-SOCLE (23.12) : lignes entières de CSS_STYLES, une fois chacune ou absentes (fichier d'avant)
     const z = s.split("\n");
     for (const [neu, alt] of CSS_STYLES) { const n = z.filter((x) => x === neu).length; if (n > 1) throw new Error(`NON PROUVÉ : styles.js : ligne trouvée ${n} fois`); if (n) z[z.indexOf(neu)] = alt; }
@@ -174,7 +228,7 @@ export function vorParcours(pfad, quelle, { p7 = true } = {}) {
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A2_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A2_APP, ...A3_APP, ...MA3_APP] : pfad === "src/modules/ma-profil/ProfilMaquette.jsx" ? MA3_PROFIL : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

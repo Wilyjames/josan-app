@@ -20,9 +20,12 @@ const LESEFEHLER = ' import { useLeseFehler } from "../../../lib/leseFehlerHook.
 
 // A5-MITTEILUNGEN (23.12, lots 4 et 5, SANS clé) : la cloche du bureau ouvre le fil ou le Brett qu'elle nomme ; prouvé par a5-mitteilungen-1223/team-glocke-oeffnet-baustelle. LISTE FERMÉE.
 export const A5_KOMM = Object.freeze([
-  Object.freeze(['const br = ziel === FIX.brett && !!brettProps; if (pf || bf || br || (', 'if (pf || bf || (']),
-  Object.freeze(['if (br) { setPostFaden(null); setRechts(""); setCur(FIX.brett); setAnsicht("thread"); setPanel("chats"); } else if (pf) {', 'if (pf) {']),
-  Object.freeze(['const fokusOffen = !!fokusKonvId && ((String(fokusKonvId) === FIX.brett && !!brettProps) || (postFaeden || []).some((x) => x && x.konvId === String(fokusKonvId)) || bsFaeden.some((x) => x.id === String(fokusKonvId) || "bs:" + x.id === String(fokusKonvId))); /* A5 (23.12) : la cloche qui NOMME son fil vient de l\'ouvrir plus haut, dans le même rendu — la liste des non-lus ne le referme plus */ ', '']),
+  Object.freeze([' maNachrichtWeg(msgs.filter((m, i) => m && n[i] !== m)); /* A5 */', '']),
+  Object.freeze([' import { maNachrichtWeg } from "../../notifications/maNachrichtGlocke.js";', '']),
+  Object.freeze([' if (n !== msgs) maNachrichtWeg(msgs.filter((m, i) => m && n[i] !== m));', '']),
+  Object.freeze(['const br = ziel === FIX.brett && !!brettProps, mf = !!maIdAus(ziel) && Array.isArray(msgs); if (pf || bf || br || mf || (', 'if (pf || bf || (']),
+  Object.freeze(['if (br) { setPostFaden(null); setRechts(""); setCur(FIX.brett); setAnsicht("thread"); setPanel("chats"); } else if (mf) { setPostFaden(null); setRechts(""); setCur(ziel); setAnsicht("thread"); setPanel("chats"); } else if (pf) {', 'if (pf) {']),
+  Object.freeze(['const fokusOffen = !!fokusKonvId && ((String(fokusKonvId) === FIX.brett && !!brettProps) || !!maIdAus(fokusKonvId) || (postFaeden || []).some((x) => x && x.konvId === String(fokusKonvId)) || bsFaeden.some((x) => x.id === String(fokusKonvId) || "bs:" + x.id === String(fokusKonvId))); /* A5 (23.12) : la cloche qui NOMME son fil vient de l\'ouvrir plus haut, dans le même rendu — la liste des non-lus ne le referme plus */ ', '']),
   Object.freeze(['if (fokusOffen) { /* le fil reste ouvert */ } else if (anfrAuf && msgs', 'if (anfrAuf && msgs']),
 ]);
 export const HOTE = Object.freeze({

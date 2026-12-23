@@ -28,6 +28,7 @@ import { funktionsCode, funktionsLabel, kombiAusText, funktionenTeilen, STANDARD
 import { funktionenVon } from "../verwaltung/logic.js";
 import { expiredCerts } from "../einsatzsteuerung/logic.js";
 import { einweisungNormalisieren } from "../einsatzsteuerung/zusatz.js";
+import { antragInKraft, antragDecktTag } from "../zeitbefund/adapter.js";
 
 export const Q2_SCHALTER = "n3:q2_reste_1213";
 /** Le seul lecteur de la clé ; toute erreur de lecture = AUS. */
@@ -35,7 +36,7 @@ export function tauschPruefungAn(karte = null) {
   try { return ((karte || readFromKarte()) || {})[Q2_SCHALTER] === "an"; } catch { return false; }
 }
 
-export const STUFE = Object.freeze({ OK: "ok", GESPERRT: "gesperrt", EINWEISUNG: "einweisung", NICHT_PRUEFBAR: "nicht_pruefbar" });
+export const STUFE = Object.freeze({ OK: "ok", GESPERRT: "gesperrt", EINWEISUNG: "einweisung", ABWESEND: "abwesend", NICHT_PRUEFBAR: "nicht_pruefbar" });
 
 export const TEXT = Object.freeze({
   planUnlesbar: "Der Plan zu dieser Schicht ist nicht lesbar — Qualifikation und Einweisung sind nicht prüfbar.",
@@ -49,6 +50,8 @@ export const TEXT = Object.freeze({
   qualisUngelesen: "Die Nachweise sind nicht gelesen — abgelaufene Nachweise sind nicht prüfbar.",
   datumFehlt: "Der Tag der Schicht ist unbekannt — abgelaufene Nachweise sind nicht prüfbar.",
   nachweisAbgelaufen: (n, d, s) => `Nachweis abgelaufen am ${d}: ${s} — ${n} darf die Schicht an diesem Tag nicht übernehmen.`,
+  abwesend: (n, d) => `${n} ist am ${d} als abwesend eingetragen — wer genehmigt, plant trotzdem ein.`,
+  abwesenheitUngelesen: "Die Abwesenheiten sind nicht gelesen — ob der Kollege an dem Tag da ist, ist nicht prüfbar.",
   nachweiseOk: (d) => `Keine abgelaufenen Nachweise am ${d}.`,
   einweisungPflicht: (n) => `Für diese Schicht ist eine Einweisung Pflicht. Ein Einweisungsnachweis je Person wird nicht geführt — bitte bestätigen, dass ${n} eingewiesen ist.`,
   einweisungBestaetigt: (n, von) => `Einweisung von ${n} bestätigt${von ? ` (${von})` : ""}.`,
@@ -124,12 +127,13 @@ export function tauschSchichtLesen(week, ref, antrag = null) {
  *   stammdaten   — le blob app:stammdaten ({ mitarbeiter:[…] }), `null` = non lu
  *   maFunktionen — state:verwaltung.maFunktionen (`null` = pas de Zuordnung lue : la fiche parle seule)
  *   qualis       — state:qualis (`null` = non lu)
+ *   abwesenheiten — state:antraege (`null` = non lu ; absent = la question n'est pas posée). Jamais la RAISON : « abwesend », rien d'autre
  *   bestaetigt   — { von } quand la Disposition a confirmé l'Einweisung, sinon null
  */
-export function tauschPruefen({ antrag, schicht, stammdaten = null, maFunktionen = null, qualis = null, bestaetigt = null } = {}) {
+export function tauschPruefen({ antrag, schicht, stammdaten = null, maFunktionen = null, qualis = null, abwesenheiten = undefined, bestaetigt = null } = {}) {
   const a = antrag || {};
   const sperren = [], hinweise = [], gutes = [];
-  let nichtPruefbar = false;
+  let nichtPruefbar = false, abwesend = false;
   const ma = stammdaten && Array.isArray(stammdaten.mitarbeiter)
     ? stammdaten.mitarbeiter.find((m) => m && a.zielMitarbeiterId && m.id === a.zielMitarbeiterId) || null : null;
   const name = clean(ma && ma.name) || clean(a.zielName) || "Der Kollege";
@@ -165,12 +169,19 @@ export function tauschPruefen({ antrag, schicht, stammdaten = null, maFunktionen
       else gutes.push(TEXT.nachweiseOk(deDatum(s.datum)));
     }
   }
+  // (d) A3-PERSONAL (23.12.2026) : la carte disait « kann genehmigt werden » pour un collègue en congé ou malade ce jour-là.
+  if (s.gefunden && s.datum && abwesenheiten === null) { nichtPruefbar = true; hinweise.push(TEXT.abwesenheitUngelesen); }
+  else if (s.gefunden && s.datum && Array.isArray(abwesenheiten)) {
+    abwesend = abwesenheiten.some((x) => x && ["urlaub", "krank", "abwesend"].includes(x.typ) && antragInKraft(x) && antragDecktTag(x, s.datum)
+      && (x.maId && a.zielMitarbeiterId ? x.maId === a.zielMitarbeiterId : gleicherName(x.name, name)));
+    if (abwesend) hinweise.push(TEXT.abwesend(name, deDatum(s.datum)));
+  }
   // (c) l'Einweisung
   const einweisungPflicht = !!(s.gefunden && s.einweisungPflicht);
   const einweisungNoetig = einweisungPflicht && !bestaetigt;
   if (einweisungPflicht) hinweise.push(bestaetigt ? TEXT.einweisungBestaetigt(name, clean(bestaetigt.von)) : TEXT.einweisungPflicht(name));
-  const stufe = sperren.length ? STUFE.GESPERRT : einweisungNoetig ? STUFE.EINWEISUNG : nichtPruefbar ? STUFE.NICHT_PRUEFBAR : STUFE.OK;
-  return { ok: stufe === STUFE.OK, stufe, sperren, hinweise, gutes, einweisungPflicht, einweisungNoetig, nichtPruefbar,
+  const stufe = sperren.length ? STUFE.GESPERRT : einweisungNoetig ? STUFE.EINWEISUNG : abwesend ? STUFE.ABWESEND : nichtPruefbar ? STUFE.NICHT_PRUEFBAR : STUFE.OK;
+  return { ok: stufe === STUFE.OK, stufe, sperren, hinweise, gutes, einweisungPflicht, einweisungNoetig, nichtPruefbar, abwesend,
     name, datum: s.datum || "", baustelle: s.baustelle || "", funktion: s.funktion || "" };
 }
 

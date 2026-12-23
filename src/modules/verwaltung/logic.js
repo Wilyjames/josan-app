@@ -458,8 +458,8 @@ export function funktionenVon(ma, maFunktionen) {
  *  ferait une promesse que lui seul ne peut pas tenir — les congés, les
  *  formations et la disponibilité se jugent à la porte, pas ici. Il nomme ce
  *  qu'il ferme, et se tait sur le reste. */
-export function nichtPlanbar(mitarbeiter, maDokumente, dokumentTypen, maFunktionen, now = new Date(), einstellungen = null) {
-  return (mitarbeiter || [])
+/* A3-PERSONAL 23.12 : wer ausgetreten oder deaktiviert ist, wird nicht mehr geplant — er zählt nicht als « nicht planbar » und nicht als « läuft ab » (Austrittstag selbst zählt noch). */ const istWeg = (m, now) => !!m && (m.aktiv === false || (/^\d{4}-\d{2}-\d{2}$/.test(String(m.austritt || "")) && String(m.austritt) < berlinTag(now))); export function nichtPlanbar(mitarbeiter, maDokumente, dokumentTypen, maFunktionen, now = new Date(), einstellungen = null) {
+  return (mitarbeiter || []).filter((m) => !istWeg(m, now))
     .map((m) => {
       const fn = funktionenVon(m, maFunktionen);
       const docs = (maDokumente || []).filter((d) => d.mitarbeiterId === m.id && !d.deletedAt);
@@ -584,7 +584,7 @@ export function laeuftAbListe(maDokumente, dokumentTypen, mitarbeiter, now = new
   //  La couverture se juge donc ICI comme là-bas : valable ET geprüft.
   const massgeblich = new Map();       // `personne|type` → l'exemplaire qui fait foi
   for (const d of (maDokumente || [])) {
-    if (d.deletedAt) continue;
+    if (d.deletedAt || istWeg(maById.get(d.mitarbeiterId), now)) continue;
     const k = `${d.mitarbeiterId}|${d.typId}`;
     const t0 = typById.get(d.typId);
     const gueltig = !d.ablaufAm || tageBis(d.ablaufAm, now) >= 0;

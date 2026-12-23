@@ -19,7 +19,7 @@
 //  NICHT GELESEN ⇒ KEINE ZAHL (null), nie eine erfundene « 0 ». Ohne React,
 //  ohne DOM : eine Bank liest es ohne Browser.
 // ============================================================
-import { weekEinsaetze, weekEinsaetzeSichtbar, geplanteSchicht } from "../woche.js";
+import { weekEinsaetze, weekEinsaetzeSichtbar, geplanteSchicht, buildAbsences, isAbsent } from "../woche.js";
 import { dayDate, isoDay, isoWeek } from "../dates.js";
 import { splitUhrzeit } from "../format.js";
 import { istKeinName } from "../dispo/wocheErsetzenPlan.js"; import { ungelesenMarkieren } from "../lesbarErledigt1215.js";
@@ -47,7 +47,7 @@ export function wocheMitTag(weeks, tagIso) {
  * @returns null | { tag, kw, wocheTag, plan:boolean, schichten, leute, baustellen:[…], beginn, ende, unbestaetigt }
  *   `plan:false` heißt : für diese Woche gibt es keinen Plan (eine Tatsache, kein Zähler).
  */
-export function dispoHeute({ weeks, jetzt = new Date() } = {}) {
+export function dispoHeute({ weeks, jetzt = new Date(), antraege = null } = {}) {
   if (!Array.isArray(weeks)) return null;
   const now = gueltig(jetzt) ? jetzt : new Date(jetzt);
   if (!gueltig(now)) return null;
@@ -57,18 +57,22 @@ export function dispoHeute({ weeks, jetzt = new Date() } = {}) {
   const basis = { tag, kw: Number.isFinite(kw) ? kw : null, wocheTag: w ? txt(w.tag) : null };
   const nacht = nachtVonGestern(weeks, now);
   if (!w && !nacht.length) return { ...basis, plan: false, schichten: 0, leute: 0, baustellen: [], beginn: null, ende: null, unbestaetigt: 0 };
-  const heute = [...nacht, ...(w ? heuteEinsaetze(w, tagIndex(w, tag)) : [])];   // P071-2 : la Schicht de nuit d'hier qui court encore compte aujourd'hui
+  const alle = [...nacht, ...(w ? heuteEinsaetze(w, tagIndex(w, tag)) : [])];   // P071-2 : la Schicht de nuit d'hier qui court encore compte aujourd'hui
+  // A2 1223 : wer heute abwesend ist (Antrag in Kraft), steht noch im Plan, arbeitet aber nicht ; sein Platz ist leer, nicht « bestätigt ».
+  //  Eine Nachtschicht von gestern zählt am Tag ihres Beginns. Ohne gelesene Anträge : wie bisher.
+  const abs = Array.isArray(antraege) ? buildAbsences(antraege) : null, gestern = new Date(now); gestern.setHours(12, 0, 0, 0); gestern.setDate(gestern.getDate() - 1);
+  const fehlt = (e) => !!abs && !!isAbsent(abs, txt(e.name), e.nacht ? gestern : now);
+  const heute = alle.filter((e) => !fehlt(e));
   const je = new Map();
   const leute = new Set();
-  for (const e of heute) {
-    leute.add(txt(e.name).toLowerCase());
+  for (const e of alle) {
+    const weg = fehlt(e); if (!weg) leute.add(txt(e.name).toLowerCase());
     const [v, b] = splitUhrzeit(e.uhrzeit);
     const k = e.nacht ? `gestern:${e.block}` : `${e.block}`;
     const g = je.get(k) || { id: k, name: txt(e.baustelle) || "—", kunde: txt(e.kunde) || null, ...(e.nacht ? { nacht: true } : {}),
       von: hm(v) || null, bis: hm(b) || null, leute: 0, unbestaetigt: 0, namen: [], ...(e.nurPersonen ? { ohneUhrzeit: true } : {}) };   // HOTFIX 1119 : posé seulement sous AN
-    g.leute += 1;
-    if (e.unbestaetigt) g.unbestaetigt += 1;
-    g.namen.push(txt(e.name));
+    if (weg) g.fehlt = (g.fehlt || 0) + 1;
+    else { g.leute += 1; if (e.unbestaetigt) g.unbestaetigt += 1; g.namen.push(txt(e.name)); }
     je.set(k, g);
   }
   const baustellen = [...je.values()].sort((a, b) => ((a.nacht ? 0 : 1) - (b.nacht ? 0 : 1)) || (a.von || "99").localeCompare(b.von || "99") || a.name.localeCompare(b.name));
