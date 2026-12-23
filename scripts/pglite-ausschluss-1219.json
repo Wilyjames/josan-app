@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1731,
+ "anzahl": 1732,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -195,6 +195,7 @@
   "src/__tests__/c2-vitesse-1221/autopilot-heute-1221-pglite.test.js",
   "src/__tests__/c2-vitesse-1221/netz-wort-memo-1221-pglite.test.js",
   "src/__tests__/c2-vitesse-1221/zwilling-satz-1221-pglite.test.js",
+  "src/__tests__/c2-vitesse-1223/read-from-unkomprimiert-pglite.test.js",
   "src/__tests__/c2-vitesse-serveur-1222/abwesenheit-einmal-1222-pglite.test.js",
   "src/__tests__/c2-vitesse-serveur-1222/nacht-gleich-1222-pglite.test.js",
   "src/__tests__/c2-vitesse-serveur-1222/netz-schutz-wort-1222-pglite.test.js",
