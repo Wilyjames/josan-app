@@ -361,6 +361,12 @@ const A6_ERST = Object.freeze([
 const A5_ERST = Object.freeze([
   Object.freeze(['onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}))}', 'onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}']),
 ]);
+// K11 (23.12, perf:wochen_nachlesen_1223, AUS : `vorleser` rend Date.now() et ne lit rien) : les semaines relues par vagues au retour du réseau.
+export const K11_APP = Object.freeze([
+  Object.freeze([" import { wochenVorleser } from \"../lib/wochenNachlesen1223.js\";", ""]),
+  Object.freeze(["const vorleser=wochenVorleser(wochenTags,{lesen:l=>wochenLesen(l,{basis:false,werfen:true}),tippt:inTipparbeit});   // K11 23.12 : beaucoup de semaines = par vagues (clé perf:wochen_nachlesen_1223)", ""]),
+  Object.freeze(["const losAm=await vorleser(tag);", "const losAm=Date.now();"]),
+]);
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
   let s = vorAutomatik(pfad, quelle);
@@ -381,7 +387,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP] : false ? MA3_PROFIL : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...K11_APP] : false ? MA3_PROFIL : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);
