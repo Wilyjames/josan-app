@@ -8,7 +8,9 @@ import { LAGE_APP } from "../smart-lage-1223/_komplemente.js";   // S5-LAGE (23.
 import { STEUERUNG_APP } from "../zwilling-steuerung-1223/_komplemente.js";   // Z2-STEUERUNG (23.12, zwilling:nach_planspiel_1223, AUS) : sa propre liste fermée
 import { PLANEN_KOMPLEMENTE_APP } from "../../modules/planenSmart/__tests__/_komplemente.js";   // S6-PLANEN 23.12, mêmes règles
 import { ASSISTENT_FRAGE } from "../smart-assistent-1223/_komplemente.gen.js";   // S1, S2, S7 (23.12) : AssistentFrage.jsx, liste générée
+import { CSS_SOCLE } from "../css-socle-1223/_komplemente.js";   // CSS-SOCLE (23.12) : les 18 lignes de styles.js, lot par lot
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
+  "src/styles.js": CSS_SOCLE,
   "src/legacy/App.jsx": Object.freeze([
     // A3-PERSONAL (23.12.2026) : le motif d'une demande ne part dans la cloche que chez qui peut le lire.
     ["import { antragGlockenMotiv, antragGlockenEmpfaenger, antragGlockeAuch,", "import { antragGlockenEmpfaenger, antragGlockeAuch,"],

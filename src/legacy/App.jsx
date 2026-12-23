@@ -4761,8 +4761,8 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     // la REGLE (`z.name`), jamais devine ici.
     if(z.view==="loehne"&&z.name)setSatzZiel({name:z.name,t:Date.now()});if(z.view&&z.tab)setTabZiel(tabZielFuer(z.view,z,allow));
     // Wortlaut 454 : un dossier passé par la cloche (le relais) s'ouvre lui-même.
-    if(z.dossierId){setDossierStapel(null);setSmartDossier(z.dossierId);}};useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,stammdaten:data.stammdaten,antraege,unterweisungen:props.qualis,drole,allow,view,oeffne:oeffneZiel});});   /* S4-VERBUNDEN 23.12 : la porte du volet « Verbunden », rien n est lu */
-  // ============================================================
+    if(z.dossierId){setDossierStapel(null);setSmartDossier(z.dossierId);}};
+useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,stammdaten:data.stammdaten,antraege,unterweisungen:props.qualis,drole,allow,view,oeffne:oeffneZiel});});   /* S4-VERBUNDEN 23.12 : la porte du volet « Verbunden », rien n est lu */  // ============================================================
   //  07.10.2026 · CLAUSE 407, LOT N1 — CHAQUE ENDROIT A UNE ADRESSE.
   //  (docs/KONZEPT-NAVIGATION-2026-10-07.md §3.1 ; clause 417 : 1A, 2B.)
   //

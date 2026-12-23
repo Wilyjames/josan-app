@@ -169,7 +169,7 @@ describe("concept 10.5 · ④ gardes", () => {
     // et du Lesejournal (ohneReiterEmoji), ceux des Wege (vorParcours), et la PREMIÈRE écriture de l'appel « Übernehmen » (93bdd43fbc9,
     // complétée par 432967d09ab : `wocheFertig` en plus). Un seul mot hors de ces listes → l'écart reste, ou l'aide lève : NON PROUVÉ.
     const HAND_ERST = HAND_APP.auf.replace("wocheFertig:props.wocheFertig,", "");
-    const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = git("show", `${rev}:${A}`).replace(HAND_ERST, () => HAND_APP.auf);
+    const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx"; let t = git("show", `${rev}:${A}`).replace(HAND_ERST, () => HAND_APP.auf);
       // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : un commit d'avant n'a pas ses paires ; 440648f453c en a la première écriture. Exactes, elles aussi.
       const p = PARCOURS_KOMPLEMENTE[A], erst = p.find((x) => !A3_KOMPLEMENTE.includes(x)); if (t.includes(erst[0])) t = MA3_APP.reduce((q, [neu, alt]) => q.split(neu).length === 2 ? q.replace(neu, () => alt) : q, mitA3(t));   // h96i : A3 pas encore arrivé à ce commit ; MA-3 absent = rien
       const lage = t.includes(LAGE_APP[0][0]) ? LAGE_APP : t.includes(LAGE_APP_LOT2[0][0]) ? LAGE_APP_LOT2 : [];

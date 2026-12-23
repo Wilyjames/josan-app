@@ -6,10 +6,10 @@ export const ZEIGEN_FRIST = 10000, RUHE = 1500;
 const ZEILE = "[data-such-key], tr, li, article, [role='row'], [role='listitem']", STILL = "nav, header, option, script, style, template, [aria-hidden='true'], [data-josan-knopf]", GESTEN = ["wheel", "touchstart", "pointerdown", "keydown"];
 const glatt = (x) => String(x ?? "").replace(/\s+/g, " ").trim().toLowerCase();
 
-const WAGEN = /(?<!\p{L})(?:[A-ZÄÖÜ]{1,3}-[A-ZÄÖÜ]{1,2} ?\d{1,4}|Bus \d+)(?!\d)/gu;   // un cas de véhicule porte son nom dans son titre
+const WAGEN = /(?:^|[^\p{L}])((?:[A-ZÄÖÜ]{1,3}-[A-ZÄÖÜ]{1,2} ?\d{1,4}|Bus \d+)(?!\d))/gu;   /* kein Lookbehind : iOS vor 16.4 */   // un cas de véhicule porte son nom dans son titre
 /** Les mots qui désignent la chose, du plus précis au plus large ; une tâche se retrouve par son titre. Une carte protégée n'a ni lieu ni personne : aucun mot. */
 export function sucheVon(e) {
-  const wo = String((e && e.wo) || "").replace(/^zuerst: /, "").replace(/, bis [^,]*$/, "").replace(/ und \d+ weitere .*$/, ""), wagen = String((e && e.was) || "").match(WAGEN) || [], titel = e && e.art === "aufgabe" ? [String(e.was || "")] : [], alle = [...titel, wo, ...wagen, ...wo.split(/,\s+|\s+·\s+/), (e && e.person) || ""].map((x) => x.trim()).filter((x) => glatt(x).length >= 3);
+  const wo = String((e && e.wo) || "").replace(/^zuerst: /, "").replace(/, bis [^,]*$/, "").replace(/ und \d+ weitere .*$/, ""), wagen = Array.from(String((e && e.was) || "").matchAll(WAGEN), (m) => m[1]), titel = e && e.art === "aufgabe" ? [String(e.was || "")] : [], alle = [...titel, wo, ...wagen, ...wo.split(/,\s+|\s+·\s+/), (e && e.person) || ""].map((x) => x.trim()).filter((x) => glatt(x).length >= 3);
   return [...new Set(alle)].slice(0, 5);
 }
 

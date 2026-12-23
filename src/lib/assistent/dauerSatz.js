@@ -6,7 +6,7 @@
 //  (« Bereite jeden Freitag um 15 Uhr die LN vor »). « Wer arbeitet jeden Freitag? » et « Plane Adel jeden Freitag … » n'en sont pas.
 // ============================================================
 import { lesen } from "./grammatik.js";
-import { uhrzeitLesen } from "./dauerauftraege.js";
+import { uhrzeitLesen } from "./dauerauftraege.js"; import { mitGrenze } from "../wortGrenze.js";
 
 const TAGE = [
   "montags?|lundis?|poniedzia[lł]ek|poniedzia[lł]ki|luni|lunea|pazartesi|mondays?",
@@ -19,13 +19,13 @@ const TAGE = [
 ];
 const JEDER = "jede[nrs]?|immer(?:\\s+am)?|chaque|tous\\s+les|ka[zż]d(?:y|[aą]|ego|ej)|co|[iî]n\\s+fiecare|fiecare|her|every";
 const TAG_WORT = "tag|abend|morgen|mittag|jour|jours|dzie[nń]|zi|g[uü]n|day";
-const A = "(?<![\\p{L}\\d])", Z = "(?![\\p{L}\\d])";   // \b ne connaît pas « ś » ni « ç »
+const Z = "(?![\\p{L}\\d])";   // \b ne connaît pas « ś » ni « ç »
 const re = (s, f = "iu") => new RegExp(s, f);
-const UHR = re(`${A}(?:(?:um|gegen|ab|à|a|o|la\\s+ora|ora|saat|at)\\s+)?(\\d{1,2})(?:\\s*(?:[:.]|h|uhr)\\s*([0-5]\\d))?\\s*(uhr|h|heures?)?${Z}`, "giu");
+const UHR = mitGrenze(`(?:(?:um|gegen|ab|à|a|o|la\\s+ora|ora|saat|at)\\s+)?(\\d{1,2})(?:\\s*(?:[:.]|h|uhr)\\s*([0-5]\\d))?\\s*(uhr|h|heures?)?${Z}`);
 
 /** L'heure et sa place dans la phrase. Un nombre nu n'est une heure qu'après « um / à / o / la ora / saat / at », avec « Uhr / h », ou en HH:MM. */
 function uhrFinden(t) {
-  for (const m of t.matchAll(UHR)) {
+  for (const m of UHR.alle(t)) {
     const vorwort = /^(um|gegen|ab|à|a|o|la\s+ora|ora|saat|at)\s/iu.test(m[0]);
     if (!vorwort && !m[2] && !m[3]) continue;
     if (/\d\.\d/.test(m[0]) && !vorwort) continue;   // 24.12 est une date
@@ -44,12 +44,12 @@ export function dauerAusSatz(text) {
   if (!t) return null;
   const funde = [];
   TAGE.forEach((w, i) => {
-    for (const m of t.matchAll(re(`${A}(?:(?:${JEDER})\\s+)?(${w})${Z}`, "giu"))) {
+    for (const m of mitGrenze(`(?:(?:${JEDER})\\s+)?(${w})${Z}`).alle(t)) {
       const mitJeder = m[0].length > m[1].length;
       if (mitJeder || /^(mon|diens|mitt?woch|donners|frei|sams|sonn)\p{L}*s$/iu.test(m[1])) funde.push({ tag: i, von: m.index, bis: m.index + m[0].length });
     }
   });
-  const tgl = t.match(re(`${A}(?:t[äa]glich|quotidiennement|codziennie|zilnic|daily|(?:${JEDER})\\s+(?:${TAG_WORT}))${Z}`));
+  const tgl = mitGrenze(`(?:t[äa]glich|quotidiennement|codziennie|zilnic|daily|(?:${JEDER})\\s+(?:${TAG_WORT}))${Z}`).exec(t);
   if (tgl) funde.push({ taeglich: true, von: tgl.index, bis: tgl.index + tgl[0].length });
   if (!funde.length) return null;
   funde.sort((a, b) => a.von - b.von);
