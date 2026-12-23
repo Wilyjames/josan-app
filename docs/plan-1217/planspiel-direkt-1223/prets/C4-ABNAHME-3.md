@@ -1,9 +1,20 @@
-EN COURS · ligne 46 · c4/direkt-abnahme3-1223 @ e1c8e29b907 · **ALERTE app_config (app entière)** · h96 tablette : BON · **h96b (95cbba9b7a7) : les trois cas de manque BONS** ; 24 maisons et sources coupées sur h96b en cours
+EN COURS · c4/direkt-abnahme3-1223 · **correction app_config 84bcfdff1c5 : BONNE pour les documents, les notifications restent (K5)** · h96 tablette : BON · h96b (95cbba9b7a7) : trois cas de manque BONS, 24 maisons et coupures à refaire (ouverture en deux temps, jugée trop tôt)
 
-# ALERTE : app_config illisible, l'app écrit toute seule (23.12.2026, 07:35)
+# app_config illisible : l'app écrit toute seule (23.12.2026, 08:15)
 
-Pas le Planspiel : l'app entière. Base inventée, tête 326f3049fcc, direction, `ohne-schalter.mjs`, joué deux fois. `app_config` rendue en 503 : toutes les clés paraissent éteintes, et l'app écrit 9 documents (3 LNW-FWD, 6 Baustellen-Checklisten, acteur « Wochenplan (automatisch) »), leurs entrées au Verlauf et des notifications. Deux ouvertures sans panne juste avant : 0 document. Les documents restent après la panne.
-**Pas prouvé** : que ce soit arrivé en production ; quelle clé retient cet automate d'habitude. Rien n'a été regardé en production. Pour COORD2.
+L'app entière, pas le Planspiel. Base inventée. `ohne-schalter.mjs`, `schreibt-in-der-panne.mjs` (deux mondes neufs, appels et toutes les tables avant et après), `checkliste-knopf.mjs`.
+
+| Écrit seulement dans la panne | 95cbba9b7a7 | 84bcfdff1c5 |
+|---|---|---|
+| Direction : documents (3 LNW-FWD, 6 Checklisten) | 9 | 0, et 0 au retour de la carte |
+| Direction : notifications | 13 (10 aufgabe_eskaliert, 2 lv_alarm, 1 au_fehlt à un Mitarbeiter) | 13 |
+| Einsatzleiter | 0 document, 16 notifications (10 aufgabe_eskaliert, 5 fz_tuev, 1 au_fehlt) | pas joué |
+| Mitarbeiter, écran d'accueil | rien | pas joué |
+
+- Mémoire du navigateur vidée : pareil. Seul le premier GET échoue : rien ne s'écrit, dans les deux versions.
+- Bouton « Entwurf in das Baustellen-Postfach legen » : crée la Checkliste au nom de la personne, carte lue et en panne. « Vorbereitung anlegen » (LN) : pas joué.
+- Cause : `ln:auf_kommando` pour les documents ; pour les notifications, probablement les clés « le serveur s'en charge » (lu dans le code).
+- **Pas prouvé** : que ce soit arrivé en production. Rien n'y a été regardé.
 
 # Sources coupées une à une, 326f3049fcc : 190 sur 190
 
