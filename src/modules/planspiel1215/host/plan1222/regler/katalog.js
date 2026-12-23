@@ -12,7 +12,7 @@ import { gemessenAus } from "../../../gesten/soll.js";
 import { sollQuellen, AUTOPILOT_BEREICH } from "../../gestenBruecke.js";
 import { sollJeGliederVoll, anteileAusHistorie } from "../../../../zwillingRegler/leitstand/kette.js";
 import { STARTWERTE, BEDINGUNGEN } from "../../../../zwillingRegler/stundenKette.js";
-import { bedingungSollKarte } from "../../../../zwillingRegler/eineSeite/sollZieleRein.js";
+import { bedingungSollKarte, istStandard } from "../../../../zwillingRegler/eineSeite/sollZieleRein.js";
 import { PROFIL_REGELKREISE } from "../../../../zwillingRegler/etape4/profilRegelkreis.js";
 import { GETRENNT, OHNE_QUELLE } from "../../../../zwillingRegler/leitstand/ziele.js";
 import { VERTRETUNG_VORSCHLAG } from "../../../../zwillingRegler/vertretungVorschlag.js";
@@ -26,6 +26,7 @@ const R1 = (x) => Math.round(x * 10) / 10;
 const txt = (v) => (v == null ? "" : String(v).replace(/\s+/g, " ").trim());
 const liste = (x) => (Array.isArray(x) ? x : []);
 const her = (key, text = HERKUNFT_TEXT[key]) => ({ key, text });
+const herSoll = (s) => (istStandard(s) ? her("start", "Standardwert") : her("leitung"));   // C2-EINSTELLEN W9 : posé par la migration, pas encore choisi par une personne
 const gelesen = (wert, text, herkunft, seit = null) => ({ wert, text, herkunft, seit });
 const nicht = (quelle) => ({ wert: null, text: TEXT.nichtGelesen, herkunft: null, seit: null, nichtGelesen: quelle });
 export const profilName = (p) => DROLE_LABEL[p] || "Unbekanntes Profil";
@@ -57,7 +58,7 @@ function sollRegler(k) {
   const g = zeilen && zeilen.find((z) => z.ziel === "gesamt" && z.einheit === "anteil"), start = STARTWERTE[7];
   aus.push(bauen({ id: "soll.gesamt", art: "soll", name: "Gesamtziel des Betriebs", form: "zahl", grenzen, darf, rang: 1,
     satz: "Dieser Teil der beauftragten Stunden soll bis zur Bilanz kommen. Alle anderen Ziele leiten sich davon ab.",
-    heute: !zeilen ? nicht("Ziele der Stunden") : g ? gelesen(R1(g.wert * 100), prozentText(Number(g.wert)), her("leitung"), g.stand || null) : gelesen(null, "noch nicht festgelegt", her("start")),
+    heute: !zeilen ? nicht("Ziele der Stunden") : g ? gelesen(R1(g.wert * 100), prozentText(Number(g.wert)), herSoll(g), g.stand || null) : gelesen(null, "noch nicht festgelegt", her("start")),
     empfohlen: zeilen && !g ? { wert: R1(start * 100), text: prozentText(start), warum: "Das ist der Startwert. Danach leitet der Zwilling die Ziele jeder Stufe selbst ab." } : null,
     zurueck: g || !zeilen ? JA_ZURUECK : { moeglich: false, text: "Das erste Gesamtziel lässt sich ändern, aber nicht löschen." },
     wirktAuf: ["g2", "g3", "g4", "g5", "g7"], orte: ["soll", "prof.chefin"] }));
@@ -110,7 +111,7 @@ function profilzielRegler(k) {
       const text = (n) => (n === 0 ? "kein offener Fall" : n === 1 ? "höchstens 1 offener Fall" : `höchstens ${n} offene Fälle`);
       aus.push(bauen({ id: `soll.profil.${p}.${z.id}`, art: "profilziel", name: ZIEL_NAME[`${p}:${z.id}`] || z.text, satz: `Wie viele offene Fälle sind für ${profilName(p)} noch in Ordnung?`, form: "zahl",
         grenzen: { min: 0, max: 999, schritt: 1, einheit: "faelle", einheitText: "offene Fälle", optionen: null }, darf: darfVon(k, "profilzielRegeln"), rang: 30 + (i += 1),
-        heute: !l ? nicht("Ziele der Profile") : s ? gelesen(Number(s.wert), text(Number(s.wert)), her("leitung"), s.stand || null) : gelesen(0, text(0), her("start")),
+        heute: !l ? nicht("Ziele der Profile") : s ? gelesen(Number(s.wert), text(Number(s.wert)), herSoll(s), s.stand || null) : gelesen(0, text(0), her("start")),
         empfohlen: l && s && Number(s.wert) > 0 ? { wert: 0, text: text(0), warum: "So steht es im Konzept: kein Fall bleibt liegen." } : null,
         ...(p === "lohn" ? { fest: { satz: TEXT.lohn } } : ohne ? { fest: { satz: ohne } } : {}),
         zurueck: { moeglich: true, text: s ? "Der Wert von vorher kommt zurück." : "Danach gilt wieder der Startwert." }, wirktAuf: PROFIL_ORT[p] || [], orte: [`prof.${p}`] }));
