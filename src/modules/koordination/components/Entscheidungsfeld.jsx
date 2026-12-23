@@ -263,7 +263,7 @@ function Zeile({
         {e.anzahl > 1
           ? <span className="ef-zahl" title={tt("Betroffene Fälle")}>{e.anzahl}</span>
           : null}
-        <span className={`ef-chip ${chip.klasse}`}>{tt(chip.label)}</span>
+        <span className={`ef-chip ${chip.klasse}`}>{tt(e.schwere === "info" && !e.nichtGemessen ? "Hinweis" : chip.label)}</span>
       </div>
 
       {e.objekte.length
