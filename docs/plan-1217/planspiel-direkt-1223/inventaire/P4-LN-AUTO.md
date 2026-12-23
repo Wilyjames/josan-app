@@ -21,7 +21,10 @@
 | Le « Ja » du Zwilling libérait un LN sans montrer à qui il part, et même avec un trou | `wirkung-terrain-reprise.test.js` | f04718568b7 | FAIT, vu dans l'app montée |
 | Avec les clés de production, « Aufträge des Zwillings » et « Ausführung der Entscheidungen » ne sont pas sur « Mein digitaler Zwilling » : `zwilling:mein_fokus_1208` rend un autre écran avant (`MeinZwilling.jsx`). Un ordre qui attend un Ja n'y a donc pas de bouton | app montée, avec et sans la clé | pour P3 ou COORD4 | MANQUE, important |
 | Dans « Aufträge des Zwillings », la réponse (refus ou « Ausgeführt ») s'écrit en haut de la carte : hors de vue si la liste est longue ; et le nombre dit « nicht gemessen » | app montée | pour P3 | MANQUE |
+| Le oui de « LN-Versand » restait valable après un changement de destinataire, d'Absender ou de Termin | RECETTE, puis `p5-mail-ln-1223-pglite.test.js` | efc083ad591, migration 20261223440000 corrigée | FAIT, à poser |
+| Rien ne disait clairement que ce oui valait pour toujours | même banc, `p5-lage-1223-browser` | efc083ad591 | FAIT |
+| Un réglage changé pendant que la liste était ouverte passait dans le oui sans être vu | même banc | efc083ad591 | FAIT |
 
 Après un Ja du Zwilling, le journal nomme « Zwilling », pas la personne.
 
-Trouvés 18, corrigés 14 (dont 1 par P5 et 1 par une migration à poser), restants 4 : volet du Postfach en 390 (CSS), cloche « abrechenbar » (faible), écran des ordres du Zwilling invisible (P3), réponse hors de vue (P3).
+Trouvés 21, corrigés 17 (dont 1 par P5 et 2 qui attendent une migration), restants 4 : volet du Postfach en 390 (CSS), cloche « abrechenbar » (faible), écran des ordres du Zwilling invisible (P3), réponse hors de vue (P3).

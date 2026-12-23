@@ -1,7 +1,7 @@
 # C2-ROUGES-SUITE (ligne 4) : RÉUNION h96
 
-EN COURS · suite entière de **h96b @ 95cbba9b7a7** (en production d'après COORD2), UTC puis Berlin · corrections sur `reprise/c2-h96-direkt-1223` (part de cette tête, ne touche ni `public/` ni `seite/`)
-État 09:20 : h96b en UTC, parts 16 à 35 sur 40 jouées. **Aucun défaut de l'app.** 5 rouges d'épreuve, tous corrigés et rejoués verts sur `reprise/c2-h96-direkt-1223` @ bd0a6e15ea6 (contient la tête h96c @ c8df5beecde). Sur a1829afc77b (h96) avant : 15 parts, 37 690 verts, 4 rouges de poste. Reste : parts 36 à 40, 1 à 15, puis Berlin.
+EN COURS · réunion **h97**, lots du compte 2 : `reprise/c2-h97-tete-1223` @ b4113064682, tout est dans `REUNION-H97.md`. Suite entière en route, UTC puis Berlin.
+État 10:45 : la suite de h96b @ 95cbba9b7a7 est arrêtée (version remplacée). Jouées en UTC : parts 16 à 40 et 1 à 4 sur 40. **Aucun défaut de l'app**, 5 rouges d'épreuve corrigés. Pas joués : parts 5 à 15 (jouées sur a1829afc77b seulement) et Berlin.
 
 | Rouge (UTC) | Cause | Rejoué seul |
 |---|---|---|

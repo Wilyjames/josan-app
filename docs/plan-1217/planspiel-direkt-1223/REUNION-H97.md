@@ -6,7 +6,7 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 
 | # | Lot | Branche | Sha lu à 10:05 | Migrations | Fonctions Edge | Clés |
 |---|---|---|---|---|---|---|
-| 1 | C2-REGISTRE, oublis retrouvés | c2/rattrapage-1223 | b3124010c52 | aucune | konfig, kartenlink, notify, push-dispatch (code prêt depuis novembre) | `fix:v2_graph_uk_id_1219`, `ma:profil_ohne_akte_1223` ; déjà dans la version : `perf:planspiel_karte_ruhe_1222`, `fix:lesung_vollstaendig_1222`, `fix:planspiel_klingel_1222` |
+| 1 | C2-REGISTRE, oublis retrouvés | c2/rattrapage-1223 | b70c3732464 | aucune | konfig, kartenlink, notify, push-dispatch (code prêt depuis novembre) | `fix:v2_graph_uk_id_1219`, `ma:profil_ohne_akte_1223`, `css:v2_ueberschriften_1222` ; déjà dans la version : `perf:planspiel_karte_ruhe_1222`, `fix:lesung_vollstaendig_1222`, `fix:planspiel_klingel_1222` |
 | 2 | SRV1-FEHLER, refus du serveur, Tagesbericht perdu | c4/app-srv-fehler-1223 | c0b0532272a | 20261223600000 | – | – | <!-- PRIS PAR COORD2 DANS h96e (des saisies se perdent aujourd'hui) : ne pas refaire, il arrive avec h96e -->
 | 3 | Automates muets sans carte des clés (C4-ABNAHME-3 : base COORD2 + relance de K5) | c2/fix-app-config-ungelesen-1223, **puis** l'union de K5 (`c4/fix-karte-eins-1223`, attendre son sha : au retour du serveur la carte se relit tout de suite, pas après 5 min) | 0c42e57d161 | aucune | – | aucune, exprès |
 | 4 | Lectures tombées | c2/direkt-gefallen-1223 | fc5d9900d3c | aucune | – | – |
@@ -21,6 +21,7 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 | 13 | Un ordre échu, une seule fois | `prets/Z5-SERVER-einmal-p3.diff` + son test (après 11 et 12) | – | dans 11 ou 12 (une seule des deux réservations) | – | – |
 | 14 | C2-VITESSE, Lage au téléphone (18,2 s → 8 s au banc) | c2/app-tempo-1223 | a62598f8721 | aucune | – | `perf:app_tempo_1223` (à essayer allumée en staging) |
 | 15 | COORD4, reprise après coupure sans tout redemander d'un coup | c4/fix-start-wiederholt-1223 | 351f588fdeb | aucune | – | `start_wiederholt_1223` (après elle seulement) |
+| 16 | Controlling, le Jahreslohn compté comme mesuré (manquait ici, C2-REGISTRE) | c4/controlling-jahreslohn-h96d-1223 | bf2f1650248 | aucune | – | `fix:controlling_jahreslohn_1223` éteinte : oui du Chef |
 | – | Serveur plus rapide | `c2/serveur-eins-1223`, en préparation chez C2-VITESSE-SERVEUR | – | une seule série | – | – |
 | – | Zwilling + Smart + Josan | `c4/zwilling-smart-tete-1223` : quand COORD4 la dit prête | – | – | – | – |
 
@@ -37,3 +38,38 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 - Ligne 13 : plus de diff à appliquer, `ausfuehren.js` est dans `c4/app-entiere-tete-1223`.
 - À ajouter seul et vite : `c4/app-srv-grund-1223` @ fa81f529e76, migration 20261223650000 (la sauvegarde de nuit laisse aujourd'hui l'ancien magasin dehors).
 - Les deux têtes du compte 4 sont en contrôle ; je mets leurs shas ici quand je les dis PRÊTES.
+
+## 10:45, C2-ROUGES-SUITE : lots du compte 2 réunis
+
+EN COURS · `reprise/c2-h97-tete-1223` @ **b41130646824e445050501dbd2086fd695791543** · part de 3ad4ba9ac80 (h96d) · suite entière en route sur ce sha, UTC puis Berlin
+
+**Dedans**
+| Ligne | Lot | sha pris |
+|---|---|---|
+| 1 | C2-REGISTRE | b3124010c52 |
+| 2 | SRV1-FEHLER (déjà réuni quand la liste a changé ; ce sont les commits de ton h96e) | c0b0532272a |
+| 3 | porte des automates, plus la relance de K5 | 0c42e57d161 et 19e6967ebd3 |
+| 4 | lectures tombées | fc5d9900d3c |
+| 5 | réouverture, `szenen` dans un Worker | dc409eca6a9 |
+| 14 | Lage au téléphone | a62598f8721 |
+| – | mes corrections de bancs | bd0a6e15ea6 |
+
+**Dehors**
+- Ligne 15 (351f588fdeb) : COORD4 dit d'attendre la nouvelle tête de K11.
+- `c4/fix-karte-eins-1223` @ 45d9150008e (K5) : couvre plus que ma version de la ligne 3 (files d'attente des cloches). J'attends le verdict de C4-ABNAHME-3 ; trois fichiers en conflit, connus. K11 redemande lui aussi la carte : à la fin, UNE seule relance.
+- c2/rattrapage-1223 @ b70c3732464 et c2/direkt-gefallen-1223 @ e6786feab43 : plus récents que leur fiche, pas encore dits PRÊT.
+- `c4/app-srv-grund-1223` @ fa81f529e76 et lignes 6 à 13 : pas pris.
+
+**Conflits réglés**
+1. `ZwillingAuftraege.jsx` : la liste s'affiche d'abord (h96d) ; le passage automatique attend la carte des clés.
+2. Relance de K5 sur la porte de COORD2 : la carte redemandée après 15 à 30 s, huit fois au plus ; nouvel essai `karte-wiederholt.test.js`. La veille des 14 jours du Material attend aussi la carte.
+3. `lauf.js`, `quellen.js`, `antrieb.js` : les deux côtés gardés (clé mineure, première vague, cloche d'avance).
+4. `HeuteBuero.jsx` : clé allumée, la phrase dit qu'elle charge en attendant son tour, pas « nicht gelesen ».
+5. Le banc des profils construit sa scène avec les Workers, comme `vite.config.js`.
+
+**Migrations** (dans l'ordre) : 20261223120000 et 20261223130000 (h96d), 20261223600000 (SRV1).
+**Fonctions Edge** : `konfig`, `kartenlink`, `notify`, `push-dispatch` (ligne 1).
+**Clés, livrées éteintes** : `fix:v2_graph_uk_id_1219`, `ma:profil_ohne_akte_1223`, `perf:app_tempo_1223`.
+
+**Joué** : planspielFassung et planspiel1215/host, 4 045 essais, 1 banc rouge corrigé et rejoué ; data et material 2 403 verts ; build sans hôte réel ; direkt-beweis vert : ouverture 7,0 s (18,3 s avant), un changement visible dans l'autre navigateur en 6,3 s (13,0 s avant). Au banc, une mesure.
+**Pas joué** : la suite entière (en cours), la panne de app_config à l'écran sur cette réunion, la Lage au téléphone clé allumée.

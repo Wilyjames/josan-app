@@ -1,0 +1,36 @@
+// klicks.mjs <wurzel> <vor|nach> [clés,…] : les mêmes gestes (données inventées) dans l'app montée ; lit la base après chaque geste
+const [,, W, ORT, AN=""]=process.argv; const S="/tmp/claude-0/s/238837738036/scratchpad"; process.env.BANK_TMP=ORT.startsWith("vor")?S+"/bank-vor":S+"/bank";
+import fs from "node:fs"; const {bankStarten}=await import(W+"/scripts/planspiel-abnahme-1222/bank.mjs");
+const okt={modus:"fix",fixgehalt:2000,stundenTag:8,stundenMonat:160,stundenWoche:null,notiz:"",abMonat:"2026-10",von:"Probe",ts:"2026-10-01T08:00:00Z"};
+const lies=async(db,k)=>{const r=(await db.query("select value from public.app_state where key=$1",[k])).rows[0]; if(!r)return null; return typeof r.value==="string"?JSON.parse(r.value):r.value;};
+const setz=(db,k,v)=>db.query("insert into public.app_state (key,value,version) values ($1,$2,900001) on conflict (key) do update set value=excluded.value, version=public.app_state.version+1",[k,JSON.stringify(v)]);
+const bank=await bankStarten({karte:S+"/cles.tsv",an:AN.split(",").filter(Boolean),weltFertig:async(db)=>{const sd=await lies(db,"app:stammdaten");
+  for(const [id,name] of [["p7a","Bea Probe"],["p7b","Cem Probe"]]) sd.mitarbeiter.push({id,name,einsatzbereich:"buero",vertrag:"vollzeit_168",eintritt:"2026-01-01"});
+  sd.loehne={...sd.loehne,p7a:{std:20},p7b:{std:20}}; await setz(db,"app:stammdaten",sd); await setz(db,"state:buerokonfig",{p7a:okt}); await setz(db,"state:monatsabschluss",{"2026-05":{monat:"2026-05",status:"geschlossen",ts:"2026-06-05T08:00:00Z",von:"Probe"}});}});
+const dir=`${S}/bild/klick-${ORT}`; fs.mkdirSync(dir,{recursive:true}); const aus=(n,x)=>console.log(n+" :",typeof x==="string"?x:JSON.stringify(x));
+const schritt=async(n,f)=>{try{await f();}catch(e){aus(n,"FEHLER "+String(e.message).split("\n")[0].slice(0,200));}};
+const s=await bank.sitzung({drole:"lohn",planspiel:false,hoehe:1000}),p=s.page; await s.geh("/lohnauto"); await s.ruhig();
+const spur=(n,v)=>aus(n+" écritures",s.schreiben.slice(v).map(x=>x.pfad.split("/").pop()+" "+x.body.slice(0,260)));
+const tab=async(n)=>{await p.evaluate((n)=>{const b=[...document.querySelectorAll(".rf-lohn-auto button")].find(x=>x.innerText.trim().endsWith(n));b&&b.click();},n);await s.ruhig(9000,500);};
+const karte=()=>p.locator(".uk-karte",{hasText:"Büro-Konditionen — Fixgehalt"}).first();
+const wahl=async(i,name)=>{await karte().locator(".jw-knopf").nth(i).click();await p.locator(".jw-blatt [role=option]",{hasText:name}).first().click();await p.waitForTimeout(150);};
+const fix=()=>karte().locator("label",{hasText:/^Fix/i}).locator("input").first();
+await tab("Büro");
+await schritt("1",async()=>{const z=p.locator("tr[data-buero-key]",{hasText:"Cem Probe"});await z.getByTestId("buero-personal-bearbeiten").click();await p.waitForTimeout(300);const f=p.locator('[data-anker="lohn.buero-personal.form"]');
+  const mk=f.locator("label",{hasText:/Modus|Vergütung|Art/}).locator(".jw-knopf").last();await mk.click();await p.locator(".jw-blatt [role=option]",{hasText:"Fixgehalt"}).first().click();await f.locator("label",{hasText:"Fixgehalt (€/Monat)"}).locator("input").last().fill("3.000");await f.locator("label",{hasText:"Fixgehalt (€/Monat)"}).scrollIntoViewIfNeeded();
+  await f.getByRole("button",{name:/Speichern/}).last().click();await p.waitForTimeout(2500);await s.ruhig(6000,700);const d=p.locator("[role=dialog],[role=alertdialog]");if(await d.count()){aus("1 dialogue",(await d.last().innerText()).slice(0,200));await d.last().getByRole("button").last().click();await p.waitForTimeout(2500);await s.ruhig(6000,700);}
+  await z.scrollIntoViewIfNeeded();aus("1 ligne à l'écran",(await z.innerText()).replace(/\s+/g," "));await s.bild(dir+"/1-fixgehalt.jpg");
+  const k=(await lies(bank.db,"state:buerokonfig")).p7b; aus("1 Fixgehalt « 3.000 » enregistré",k?k.fixgehalt:"rien");});
+await schritt("2",async()=>{const v0=s.schreiben.length;await wahl(0,"Bea Probe");await p.getByTestId("buero-kondition-entfernen").click();await p.waitForTimeout(400);await s.bild(dir+"/2-entfernen.jpg");
+  const d=p.locator("[role=dialog],[role=alertdialog]").last();aus("2 question",(await d.innerText()).replace(/\s+/g," ").slice(0,300));await d.locator("input,textarea").last().fill("Probe");await d.getByRole("button",{name:/Kondition entfernen/}).click();await p.waitForTimeout(2500);await s.ruhig(6000,700);spur("2",v0);
+  const k=(await lies(bank.db,"state:buerokonfig")).p7a; aus("2 après « Kondition entfernen » en décembre",k?{ab:k.abMonat,entfernt:!!k.entfernt,frueher:(k.frueher||[]).map(f=>[f.abMonat,f.fixgehalt])}:"plus rien : octobre et novembre l'ont perdue");});
+await schritt("2b",async()=>{const m=p.locator(".rf-lohn-auto [aria-label=Monat]").last();const was=await m.evaluate(e=>e.outerHTML.slice(0,160));await m.fill("2026-11").catch(async()=>{await m.locator("input").fill("2026-11")});await s.ruhig(6000,500);aus("2b novembre à l'écran, même personne",(await karte().innerText()).replace(/\s+/g," ").slice(60,260)+" | Fix="+(await fix().inputValue().catch(()=>"champ absent")));await s.bild(dir+"/2b-november.jpg");});
+await tab("Konditionen");
+await schritt("3",async()=>{const f=p.getByTestId("lohn-feiertage");await f.scrollIntoViewIfNeeded();const vor=JSON.stringify((await lies(bank.db,"app:stammdaten")).feiertagListe||null);await p.getByTestId("lohn-feiertag-weg-2026-05-01").click();await s.ruhig(6000,600);await f.scrollIntoViewIfNeeded();await s.bild(dir+"/3-feiertag.jpg");
+  const m=await p.getByTestId("lohn-feiertage-fehler").innerText().catch(()=>null);aus("3 1er mai, mois clos",{encoreDansLaListe:await p.getByTestId("lohn-feiertag-2026-05-01").count(),message:await p.getByTestId("lohn-feiertage-fehler").count()?m:null});});
+aus("konsole",s.konsole.slice(0,4));aus("http4",s.http4.slice(0,4)); await s.zu();
+for (const breite of [1440,390]) await schritt("4 "+breite,async()=>{const m=await bank.sitzung({drole:"mitarbeiter",planspiel:false,breite,stoerung:(pf)=>/meine_lohnabrechnungen/.test(pf)});
+  await m.geh("/ma/profil"); await m.ruhig(8000,800);
+  const t=await m.page.evaluate(()=>{const b=document.body.innerText.replace(/\s+/g," ");const r=b.match(/(Noch keine Lohnabrechnungen[^.]*\.|Deine Lohnabrechnungen konnten[^.]*\.)/);const e=[...document.querySelectorAll("*")].filter(x=>!x.children.length&&/Noch keine Lohnabrechnungen|Deine Lohnabrechnungen konnten/.test(x.textContent))[0];e&&e.scrollIntoView({block:"center"});return r?r[0]:"pas trouvé : "+location.pathname+" "+b.slice(0,200);});
+  await m.page.waitForTimeout(300);await m.bild(`${dir}/4-mitarbeiter-${breite}.jpg`);aus(`4 Mitarbeiter ${breite}, lecture en panne`,t);await m.zu();});
+await bank.zu();process.exit(0);
