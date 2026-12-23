@@ -53019,56 +53019,6 @@
    ]
   },
   {
-   "id": "notifications_repository",
-   "name": "Notifications",
-   "profil": "mitarbeiter",
-   "ausloeser": "Ein Geste im Schirm MaFaden.jsx",
-   "schritte": [
-    {
-     "nr": 1,
-     "titel": "Notifications: Senden",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Notifications: Senden"
-      }
-     ],
-     "profil": "mitarbeiter",
-     "gesteId": "scan.src/modules/notifications/repository.js:2525",
-     "geste": "src/modules/notifications/repository.js:2525",
-     "schirm": "src/modules/dispoteam/komm/MaFaden.jsx:77",
-     "bereich": "meldungen",
-     "recht": "module",
-     "rechtZeile": "src/lib/roles.js:1748",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "quelle": "scanner"
-    },
-    {
-     "nr": 2,
-     "titel": "Notifications: Zurueckziehen",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Notifications: Zurueckziehen"
-      }
-     ],
-     "profil": "mitarbeiter",
-     "gesteId": "scan.src/modules/notifications/repository.js:2526",
-     "geste": "src/modules/notifications/repository.js:2526",
-     "schirm": "src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:56",
-     "bereich": "meldungen",
-     "recht": "module",
-     "rechtZeile": "src/lib/roles.js:1748",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "quelle": "scanner"
-    }
-   ]
-  },
-  {
    "id": "projekte_vertragsdaten",
    "name": "Vertragsdaten",
    "profil": "projektmanager",
