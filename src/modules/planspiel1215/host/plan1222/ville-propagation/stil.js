@@ -25,9 +25,9 @@ export const STIL = `
 .ps1215 .vp-schichten .vp-gruende{padding-bottom:.375rem;color:#FFD27A}
 .ps1215 .vp-schichten .pl-kn{min-height:2.75rem;margin:.25rem 0 .5rem}
 .ps1215 .vp-hand{padding:.25rem 0 .5rem}
-.ps1215 .vp-dringend{display:grid;gap:.125rem;margin:.375rem 0 .5rem;padding:.625rem .75rem;border:1px solid #FFB547;border-radius:.75rem;font-size:.875rem;line-height:1.4}
+.ps1215 .vp-dringend{display:grid;gap:.125rem;margin:.375rem 0 .5rem;padding:.625rem .75rem;border:1px solid #FFB547;border-radius:.75rem;font-size:var(--fs-md);line-height:1.4}
 .ps1215 .vp-dringend[data-rot]{border-color:#FF6B5E}
-.ps1215 .vp-dringend b{font-size:.9375rem}
+.ps1215 .vp-dringend b{font-size:var(--fs-lg)}
 .ps1215 .vp-dringend span{color:var(--leise,#B9CEDC)}
 .ps1215 .pl[data-vp-n][data-vp-rot] .pl-fragen button[data-frage="laeuft"]::after{background:#FF6B5E;color:#1B0603}
 .ps1215 .vp-eben[data-art="gezaehlt"]{border-color:var(--linie,#2A4659)}

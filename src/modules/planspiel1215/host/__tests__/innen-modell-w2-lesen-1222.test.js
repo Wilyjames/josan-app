@@ -33,7 +33,7 @@ describe("planspiel:innen_modell_1222 — les lectures de Unterkunft, Fahrgemein
   });
   it("AN : les sources arrivent sous leur nom, sans montant, sans adresse, sans texte libre ; le modèle dit la même chose que sur le registre brut", async () => {
     const g = [], je = bau(g), u = await innenQuellenJe("unterkunft", basis, o("unterkunft", { jeW2: je })), f = await innenQuellenJe("fahrgemeinschaft", basis, o("fahrgemeinschaft", { jeW2: je }));
-    expect(Object.keys(u.quellenAm)).toEqual(["zuordnungen", "vertraege", "probleme"]); expect(Object.keys(f.quellenAm)).toEqual(["fahrten", "fahrzeuge", "scheine", "fzZuordnungen", "autos"]);
+    expect(Object.keys(u.quellenAm)).toEqual(["zuordnungen", "vertraege", "probleme"]); expect(Object.keys(f.quellenAm)).toEqual(["fahrten", "fahrzeuge", "scheine", "fzZuordnungen", "wege", "autos"]);
     expect(JSON.stringify([u, f])).not.toMatch(/GEHEIM|98765/);
     const opt = { heute: "2026-12-22", profil: "chefin", rechte: ["unterkunft", "fahrgemeinschaft"] }, haeuser = [{ id: "u1", name: "Haus Eins", plaetze: 2, belegungen: [] }];
     const roh = (...k) => ({ ...basis, ...Object.fromEntries(k.map(([n, s]) => [n, REG[s]])) });

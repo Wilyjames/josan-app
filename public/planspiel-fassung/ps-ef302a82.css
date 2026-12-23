@@ -676,6 +676,7 @@ nb-z{white-space:nowrap}
 .spwas{margin:10px 0}.spwas button{min-height:40px}.spwer h4{margin:14px 0 4px}.spkn{min-height:40px;margin:8px 0}@media(pointer:coarse){.spwas button,.spk .mini,.spkn{min-height:44px}}
 @media(max-width:950px){.spl{max-height:none;overflow:visible}}
 .wwa>button:last-child:nth-child(odd){grid-column:1/-1}.spiel .wwtab th{white-space:normal;text-align:right;vertical-align:bottom}.spiel .wwtab th:first-child{text-align:left}
+.spiel p.spr{padding:10px 12px;border-left:3px solid #8fc7ff;background:#0a1624;border-radius:0 10px 10px 0;color:#d5e5f2}
 .ueb-f{border:0;padding:0;margin:14px 0 0;min-width:0}.ueb-f legend{padding:0;font-weight:600;margin-bottom:6px}.ueb-f .wahl{display:block;width:100%;text-align:left;min-height:44px;margin-top:6px}.ueb-f .wahl:disabled{opacity:1;cursor:default}.ueb-f .ueb-r{border-color:var(--haar);color:#61ebc5}.ueb-f .ueb-x{border-color:var(--haar);color:#ff8974}#fenster .haupt:disabled{opacity:.45;cursor:default}
 /* ---- Stadt von Rand zu Rand · Vollbild ---- */
 /* Zwei Bilder, eine Stadt: innen das scharfe Bild (2600 × 1700), ringsum das Umland (5200 × 3600). Die Tönung steckt schon in den Bildern, ein weicher Rand auch: kein Filter, keine Maske, also schneller beim Zoomen. */
@@ -1328,6 +1329,7 @@ p+.simd{margin-top:12px}
 .stau,.staul{--x1:var(--txt,#eef4f9);--x2:var(--txt2,#a9bccb);--x3:var(--txt3,#8299ab);--hl:var(--haar,#ffffff14);display:grid;gap:var(--a4,16px);margin-top:var(--a3,12px)}.stau section,.staul section{display:grid;align-content:start}
 .stauk{display:grid;grid-template-columns:8px auto 1fr auto;align-items:center;gap:0 10px;width:100%;min-height:44px;margin:0;padding:0;border:0;border-radius:var(--r1);background:none;color:var(--x1);text-align:left}
 .stauk .pkt{width:8px;height:8px;border-radius:50%;background:var(--t);box-shadow:none}.stauk b{font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.2px;font-variant-numeric:tabular-nums;color:var(--x1)}.stauk span{font-size:15px;line-height:20px;font-weight:600}
+.stauk small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--x2)}   /* wovon: „6 Schichten, 2 Fahrzeuge“ */
 .stauu,.staur{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;width:100%;min-height:52px;margin:0;padding:7px 0 7px 18px;border:0;border-top:1px solid var(--haar);border-radius:0;background:none;color:var(--x1);text-align:left;font-size:14px;line-height:21px;font-weight:500}
 .staur{grid-template-columns:minmax(0,1fr) auto 16px;padding-right:6px}.stauu span,.staur span{min-width:0;overflow-wrap:anywhere}.stauu small,.staur small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--x2)}
 .stauu b,.staur b{font-size:15px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--x1)}.stauu.mehr{color:var(--x2);min-height:44px}.stauk .ico,.staur .ico{width:16px;height:16px;color:var(--x3);transition:transform var(--ruhig,.18s cubic-bezier(.2,.8,.2,1))}
@@ -2152,6 +2154,15 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 .rs{font-weight:650;font-variant-numeric:tabular-nums}#schnitt .leer small,.leerz small{display:block;margin-top:4px;font-size:12.5px;line-height:18px;color:var(--txt2)}
 .sl path{stroke:#ffffff66;stroke-width:.9;pointer-events:none}
 @media(max-width:740px){#schnitt .leer{width:auto;max-width:270px;padding:10px 14px;font-size:13px;line-height:18px}}
+/* „In Stunden“ am schmalen Telefon: der Bahnhof steht über seinen fünf Zahlen, nichts ragt hinaus */
+@media(max-width:389px){
+#fenster .breit .std7,#fenster .breit .std7 :is(thead,tbody){display:block}
+#fenster .breit .std7 tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--haar);padding:var(--a2) 0}
+#fenster .breit .std7 :is(thead tr,tr.klein){border:0;padding:0}
+#fenster .breit .std7 tr :is(td,th){border:0;padding:2px 0;text-align:right}
+#fenster .breit .std7 tr :is(td,th):first-child{grid-column:1/-1;text-align:left;font-size:14px}
+#fenster .breit .std7 tr.klein td:first-child{font-size:12.5px;color:var(--txt3);padding:0 0 var(--a2)}
+}
 /* ---------- Leiste links: das Menü der App (leiste.js). Maße: PREMIUM.md, mit Ersatzwert, wo die Datei der Maße noch fehlt. Alles über #leiste steht hier. ---------- */
 #leiste{grid-row:1/3;background:var(--p1,#0b1724);border-right:1px solid var(--haar,#ffffff14);display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px 0;z-index:9;overflow:hidden}
 /* Offen liegt die Leiste über der Seite. Kopf und Stadt behalten ihren Platz: Vorher rutschten sie in die schmale Spalte, und die Stadt war weg. */
@@ -2639,6 +2650,7 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 #rahmen #werte .wert small{font-size:12px;line-height:15px;margin:0;color:var(--txt3)}
 #rahmen #werte .wert b{font-size:17px;line-height:21px;font-weight:600;letter-spacing:-.2px}
 #rahmen #werte .wert em{font-size:12px;margin-left:5px;color:var(--txt3)}
+#rahmen #werte .wert{padding-inline:clamp(5px,calc(10vw - 31px),var(--a2))}
 /* Werkzeuge: in der dunklen Ecke über der Stadt, ohne Kasten */
 #rahmen #werkzeug,#rahmen.voll #werkzeug{top:calc(var(--ob,0px) + 52px);right:var(--a1);left:auto;display:flex;padding:0;gap:0;border:0;background:none;box-shadow:none}
 #rahmen #werkzeug i,#rahmen #werkzeug .zoomk{display:none}
@@ -2803,6 +2815,13 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 .mvda{animation:mvda 1.3s ease-out}
 @keyframes mvda{0%,40%{background:var(--p3)}100%{background:transparent}}
 #tafelR h3,#tafelR h4,#tafelR summary{scroll-margin-top:var(--a4)}
+/* ---- Was der Motor weiß, was fehlt, was er vorschlägt, seit wann (motoren-wissen.js) ---- */
+#tafelR .teil.mvw,#tafelR.modi>.teil.eng.mvw{padding-top:var(--a2);padding-bottom:calc(var(--a5) + var(--a2));border:0}
+#tafelR .mvw dl{display:grid;gap:6px;margin:0}
+#tafelR .mvw dl>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--a2)}
+#tafelR .mvw dt{font-size:12.5px;line-height:20px;color:var(--txt3)}
+#tafelR .mvw dd{margin:0;font-size:14px;line-height:20px;color:var(--txt);overflow-wrap:break-word}
+#tafelR .mvw .fe dd{color:var(--gelb,#ffd27a)}
 /* ==== ÜBERBLICK: die erste Ansicht der Tafel „Jetzt“ (ueberblick.js). Nimmt nur die Maße und Bauteile aus stil-zz0-grund.css. ==== */
 .uebers{display:flex;flex-direction:column;flex:1 0 auto}.uebers>*{order:0;flex:none}.uebers>.fuell{flex:1}
 .uebkopf h2{margin-top:var(--a2)}
@@ -2841,6 +2860,15 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 @media(max-width:740px){.uebnav .bascule button{min-height:44px}.uebzur .mini,.uebfil{min-height:44px}}
 /* „Wo es hängt“ (liegt.js) */
 .liegF{display:flex;align-items:flex-start;gap:var(--a3)}.liegF strong{flex:1;min-width:0}.liegF small{display:block}.liegF .st{white-space:nowrap}.liegB .uebgr .uebgr>summary{margin:0}
+/* Was unter dem Rand liegt, rechnet der Browser erst, wenn man hinkommt: Der Klick zurück ist am Telefon dadurch schneller */
+.uebers:not(.ganz)>.teil~.teil{content-visibility:auto;contain-intrinsic-size:auto 560px}
+/* Sofort antworten: Was du drückst, wird heller, noch bevor gerechnet wird. */
+#tafelR button:active,#werte button:active{filter:brightness(1.35)}
+/* Auch innerhalb der langen Fall-Liste: Stufe für Stufe */
+.uebers:not(.ganz) .uebs~.uebs{content-visibility:auto;contain-intrinsic-size:auto 600px}
+/* Telefon: der dringendste Fall mit Namen, ohne zu rollen */
+.uebeins{display:none}
+@media(max-width:740px){.uebeins{display:flex;align-items:center;gap:var(--a2);width:100%;min-height:44px;margin-top:var(--a2);padding:0;border:0;background:none;text-align:left}.uebeins span{flex:1;min-width:0}.uebeins b,.uebeins small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uebeins b{font-weight:600;color:var(--txt)}.uebeins small{color:var(--txt2)}.uebeins+.uebbar{margin-top:var(--a2)}.uebkopf:has(.uebeins)>.chip{display:none}}
 /* Die Karte einer Sache (dingkarte.js, C2-PREMIUM-MENUES): zuerst ein Satz, dann Zeilen, keine Kästen in Kästen */
 .dk{display:grid;gap:var(--a3);margin-top:var(--a3);font-size:14px;line-height:20px;color:var(--txt)}
 .dkj{margin:0!important}.dkj b{display:block;font-size:15px;line-height:21px;font-weight:600;color:var(--txt);text-wrap:balance}
@@ -2894,6 +2922,16 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 .auff{font-size:14px;line-height:22px;color:var(--txt)}
 #fenster .fadl{width:100%;margin:0;padding:6px 0}#fenster .fadl[disabled]{cursor:default;opacity:1}
 .fadl.aufv{grid-template-columns:36px minmax(0,1fr) auto}.aufv svg{width:36px;height:8px;color:var(--t)}
+/* „Einstellungen auf einer Seite“ (einseite.js) */
+.eseite{margin-top:var(--a3)}.eseite section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:0 var(--a3);padding:var(--a3) 0;border-top:1px solid #ffffff14}
+.eseite h3{grid-column:1/-1;margin:0;font-size:15px;line-height:22px;font-weight:600}
+#fenster .eseite button{display:block;min-height:48px;margin:0;padding:6px 0;border:0;background:none;color:var(--txt);text-align:left;cursor:pointer;min-width:0}
+.eseite small,.eseite b,.eseite em{display:block;overflow-wrap:break-word}.eseite small,.eseite em{font-size:12.5px;line-height:18px;font-style:normal;font-weight:400;color:var(--txt2)}.eseite b{font-size:14px;line-height:20px;font-weight:500;color:var(--t,var(--txt))}
+#fenster .eseite button[disabled]{cursor:default;opacity:1}.eseite button:not([disabled]):hover b{text-decoration:underline;text-underline-offset:3px}.eseite button:focus-visible{outline:2px solid var(--mode);outline-offset:2px;border-radius:var(--r1)}
+@media (min-width:900px){.eseite section{grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr);align-items:start}}
+#fenster .fadl.eskz{grid-template-columns:auto minmax(0,1fr) auto}.eskz strong{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--txt)}
+/* Legende: ein flaches Zeichen (Plan) wird unten nicht abgeschnitten */
+.lz svg{overflow:visible}
 /* Einstellen: erst das Ziel, dann höchstens drei Stellen (einst-vorn.js) */
 .ezw>h3{margin:var(--a4,20px) 0 var(--a2)!important;font-size:15px;line-height:21px;font-weight:600;color:var(--txt);text-wrap:balance}.ezw:first-child>h3{margin-top:0!important}
 .ezw>h3 small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2)}.ezrest[hidden]{display:none}.ezrest{margin-top:var(--a3)}
@@ -2929,6 +2967,36 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 @media(max-width:420px){.emtabs button{padding:0 6px}}
 #tafelR .emnz strong{display:block;flex:1;min-width:0}#tafelR .emnz small{display:block;margin-top:1px;font-weight:400}
 @media(max-width:950px){.emkopf{margin:0 calc(var(--a4)*-1);padding:0 var(--a4) var(--a2)}}
+/* Josans Antwort im Fenster (josan-antwort.js). Frage klein oben, Antwort groß, Karten ohne Rahmen, Quelle als letzte Zeile. */
+#fenster .jofr{margin:0 0 var(--a2);font-size:13px;line-height:19px;color:var(--txt2)}
+#fenster [data-jo="da"] .sprich span{font-size:16px;line-height:24px;font-weight:600}
+#fenster [data-jo="da"]>p:not([class]){margin:var(--a2) 0 0;font-size:14px;line-height:21px;color:var(--txt)}
+#fenster .joka{margin-top:var(--a3);padding:12px 14px;border-radius:var(--r2);background:var(--p2)}
+#fenster .joka .split{align-items:start;gap:10px}#fenster .joka b{font-size:14px;line-height:20px;font-weight:600;min-width:0;overflow-wrap:anywhere}
+#fenster .joka .pill{flex:none;font-size:13px;line-height:20px;font-weight:600;color:var(--gelb,#ffcf80);white-space:nowrap}
+#fenster .joka p{margin:4px 0 0;font-size:13.5px;line-height:20px;color:var(--txt2);overflow-wrap:anywhere}
+#fenster .jokn{margin-top:var(--a3)}#fenster .jokn button{min-height:44px}
+#fenster .joq{margin:var(--a3) 0 0}
+#fenster .joka details{margin-top:4px}#fenster .joka summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:13px;color:var(--txt2);list-style:none}#fenster .joka summary:after{content:"";width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}#fenster .joka details[open] summary:after{transform:rotate(225deg)}
+#fenster .jol{margin-top:var(--a2)}#fenster .jol p{margin:0;padding:9px 0;font-size:14px;line-height:20px;box-shadow:0 1px 0 var(--haar)}#fenster .jol b{font-weight:500;color:var(--txt)}#fenster .jol small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2)}
+/* „Wer hält Abläufe auf?“ und „Nachtrag nötig?“ (ketten.js), „Auffällig“ (auffaellig.js) */
+.ketn{margin:var(--a3) 0}.ketn p{font-size:14px;line-height:22px;color:var(--txt)}.ketn .pkt{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--t);box-shadow:none}
+#fenster div.fadl{cursor:default}#fenster div.fadl:hover{background:none}
+/* „Empfohlen“ (empfohlen.js): eigene Form, damit die Ordnung der Stellen (einst-vorn.js, zählt .wahl) sie nicht mitzählt */
+.empw{margin:0 0 var(--a3)}.empw strong{display:block;font-size:14px;line-height:20px;font-weight:500}.empw p{margin:2px 0 0;font-size:14px;line-height:20px;color:var(--txt)}.empw .kleinp{font-size:12.5px;line-height:18px;color:var(--txt2)}
+/* „Im Alltag am häufigsten“ und „Was daraus folgt“ (taeglich.js) */
+.tgl{display:grid;grid-template-columns:1fr;gap:0}.tgf{margin:0 0 10px}.tgf>div{display:grid;grid-template-columns:minmax(92px,34%) minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--haar)}.tgf dt{color:var(--txt2);margin:0}.tgf dd{margin:0;color:var(--txt);overflow-wrap:anywhere}
+.tgl .emz small,.spl .emz small{display:block;color:var(--txt2)}
+/* ---- Korrekturen (korrektur.js): vorher, jetzt, was, wer und wann. Maße aus stil-zz0-grund.css. ---- */
+.korl{display:grid;margin:var(--a2) 0}
+.korz{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);align-items:end;gap:var(--a1) var(--a2);width:100%;min-height:44px;padding:var(--a3) 0;border:0;border-radius:0;background:none;color:var(--txt);text-align:left;font-size:15px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+.korz+.korz{border-top:1px solid var(--haar)}
+.korz:hover{background:var(--hauch)}
+.korz .ico{width:16px;height:16px;margin-bottom:2px;color:var(--txt3)}
+.korz small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt3)}
+.korv{color:var(--txt2);font-weight:450}
+.kort{grid-column:1/-1;font-size:14px;font-weight:450;color:var(--txt2)}
+.korw s{color:var(--txt3)}
 /* Der Weg für die Tastatur (tasten.js): erst zu sehen, wenn er den Fokus hat */
 #zumInhalt{position:fixed;left:var(--a2);top:var(--a2);z-index:99;width:auto;min-height:44px;padding:0 var(--a4);border-radius:var(--r2);background:var(--p3);color:var(--txt);font-size:14px;transform:translateY(-200%);transition:none}
 #zumInhalt:focus{transform:none}

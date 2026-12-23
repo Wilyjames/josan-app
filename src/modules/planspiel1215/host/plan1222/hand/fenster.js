@@ -30,7 +30,7 @@ const profilJetzt = () => (verlaufAkteur() || {}).drole;
 export function handFensterMelden(f, an = schalterAn, profil = profilJetzt) {
   const geste = fassungGesteAn(an);
   FENSTER = (handAn(an) || geste) && f && typeof f === "object" ? f : null;
-  const p = profil(), liest = liestPlanspiel(p), teile = [geste && FENSTER && liest && Empfang, fassungEinstellenAn(an) && f && liest && Regeln, fassungStoppAn(an) && f && darfHandeln(p, "stopp") && Stopp, fassungAntwortAn(an) && f && liest && Antwort, fassungProjektAn(an) && f && Projekt, fahrtAnalyseAn(an) && f && Fahrt, vorliebenAn(an) && f && Vorlieben].filter(Boolean);   // Projekt, Fahrt, Vorlieben : chacun relit le droit lui-même
+  const p = profil(), liest = liestPlanspiel(p), teile = [geste && FENSTER && liest && Empfang, fassungEinstellenAn(an) && f && liest && Regeln, fassungStoppAn(an) && f && darfHandeln(p, "stopp") && Stopp, fassungAntwortAn(an) && f && liest && Antwort, fassungProjektAn(an) && f && liest && Projekt, fahrtAnalyseAn(an) && f && liest && Fahrt, vorliebenAn(an) && f && liest && Vorlieben].filter(Boolean);   // Projekt, Fahrt, Vorlieben : chacun relit le droit lui-même
   return teile.length ? createElement(Suspense, { fallback: null }, ...teile.map((T, i) => createElement(T, T === Fahrt ? { key: i, weeks: f.weeks, sd: f.stammdaten } : T === Vorlieben ? { key: i, sd: f.stammdaten } : { key: i }))) : null;
 }
 export const handFenster = () => FENSTER;

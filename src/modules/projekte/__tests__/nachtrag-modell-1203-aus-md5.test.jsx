@@ -74,7 +74,7 @@ const BASE = {
   "lv t=true f=false los:los_010": "5c827d8e9822595012851743632f9f4d",
   "lv t=true f=false los:los_013": "81051f2263000ca27fe342490cc482e2",
   "lv t=true f=false antrag": "937c5b6a14cddfc6bdfdd93f4331bf2b",
-  "register t=true f=false": "47cc2e8636541e13b28e2c21d595a196",
+  "register t=true f=false": "16e299b3c357c8603086bdeecec5c2b1",
   "lv t=true f=true cockpit": "2a9595b5fec7ea52e6f5ac7d537b563a",
   "lv t=true f=true alarm": "9ce9637fa9aee6a309d73121159d758c",
   "lv t=true f=true lose": "c0e5662f5bba12834fa2c0e8dd410c20",
@@ -83,7 +83,7 @@ const BASE = {
   "lv t=true f=true los:los_010": "5c827d8e9822595012851743632f9f4d",
   "lv t=true f=true los:los_013": "81051f2263000ca27fe342490cc482e2",
   "lv t=true f=true antrag": "937c5b6a14cddfc6bdfdd93f4331bf2b",
-  "register t=true f=true": "47cc2e8636541e13b28e2c21d595a196",
+  "register t=true f=true": "16e299b3c357c8603086bdeecec5c2b1",
 };
 // 13.12.2026 (t7, décision Z1) · Q10 a11y c7a85cb55b : le bouton ✕ du NT-Antrag (TrackerAntrag.jsx:80, data-testid « nt-antrag-zu »)
 // reçoit aria-label="Schließen" — un attribut, rien d'autre (diff de rendu vérifié contre la prod 26c651ae57) ; les 2 empreintes

@@ -3,9 +3,13 @@ const UHR = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hourCy
 const zwei = (n) => String(n).padStart(2, '0')
 /** Date et heure de Berlin d'un instant : { tag: 'JJJJ-MM-TT', uhr: 'HH:MM' } */
 export function berlin(ms) {
-  // la réponse ne change qu'à la minute : un passage la demande des dizaines de milliers de fois, et bâtir l'horloge de Berlin à chaque fois coûtait 0,3 s
+  // la réponse ne change qu'à la minute : un passage la demande des dizaines de milliers de fois, et bâtir l'horloge de Berlin à chaque fois coûtait des secondes
   const m = Math.floor(+new Date(ms) / 60000); let e = MINUTEN.get(m)
-  if (!e) { const p = Object.fromEntries(UHR.formatToParts(new Date(ms)).map((x) => [x.type, x.value])); if (MINUTEN.size >= 20000) MINUTEN.clear(); MINUTEN.set(m, e = { tag: `${p.year}-${p.month}-${p.day}`, uhr: `${p.hour}:${p.minute}` }) }
+  if (!e) {
+    const p = Object.fromEntries(UHR.formatToParts(new Date(ms)).map((x) => [x.type, x.value])); e = { tag: `${p.year}-${p.month}-${p.day}`, uhr: `${p.hour}:${p.minute}` }
+    if (MINUTEN.size >= 60000) MINUTEN.clear()   // plus qu'un Verlauf entier (20 000 entrées) : sinon chaque tour jetterait ce dont le suivant a besoin
+    MINUTEN.set(m, e)
+  }
   return { ...e }
 }
 /** Le lundi de la semaine d'un jour (JJJJ-MM-TT), sans passer par le fuseau de l'appareil. */
@@ -59,7 +63,7 @@ export function kontextNeu({ sb = null, jetzt = Date.now(), profil = 'chefin', w
     /** Par nom livré : les mots de ce qui manque, quand sa valeur est celle d'avant (`behaelt`, lauf.js) ; son heure est dans `zeiten`. */
     gehalten,
     /** Par nom livré : les clés, quand il ne manque que parce que leur lecture n'a donné que la copie de l'appareil. */
-    nurKopie,
+    nurKopie: nurKopie,
     atmen: durchatmen, inScheiben,
     /** Un calcul partagé par plusieurs Teile, fait une seule fois par passage. Un échec n'est pas gardé : le suivant réessaie. */
     einmal(name, fn) { if (merk.has(name)) { if (K.ohr) K.ohr.geerbt(merkAb.get(name)) } else { merkAb.set(name, K.ohr ? K.ohr.marke() : 0); const p = Promise.resolve().then(fn); merk.set(name, p); p.catch(() => { if (merk.get(name) === p) merk.delete(name) }) } return merk.get(name) },

@@ -302,6 +302,7 @@ const DYNAMISCHE_STELLEN = [
   "modules/planspielFassung/host/leihe.js  k",
   // 23.12.2026 (ligne 15) : MARKE est la constante « josan-planspiel-josan-an » de josanStadt/vertrag.js, préfixe admis, valeur « 1 », retirée en quittant — lu, sain.
   "modules/planspielFassung/josanStadt/anschluss.js  MARKE",
+  "modules/planspielFassung/projekt/ProjektEmpfang.jsx  AN_MARKE",   // 23.12 (h97b) : constante de projekt/vertrag.js, « josan-planspiel-projekt-an »
   "modules/planspielFassung/rechte/planspielRechte.js  marke",
   "modules/projektierung/faTelefon.js  k",
   // 23.12.2026 (h96h) : `k` est une des deux marques nommées juste au-dessus (DATEI_MARKEN), lues seulement, dans le sessionStorage de cet onglet — lu, sain.

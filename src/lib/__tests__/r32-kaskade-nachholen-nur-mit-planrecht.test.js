@@ -46,8 +46,10 @@ describe("R3.2 · Kaskaden-Journal nur mit Plan-Recht nachspielen", () => {
     const kern = fs.readFileSync(path.join(process.cwd(), "src/lib/baustelleCascade.js"), "utf8");
     const hinweise = kern.slice(kern.indexOf("export async function offeneKaskadenHinweise("));
     expect(hinweise.slice(0, hinweise.indexOf("return (await offeneKaskaden("))).toMatch(/kaskadenNachholenErlaubt\(akteur\)/);
-    expect(src).toMatch(/aufAkteur\(\(\) => \{ kaskadenLesen\(\); \}\)/);
+    expect(src).toMatch(/aufAkteur\(\(\) => \{ resteLesen\(\); \}\)/);   // 23.12.2026 : la barre fait relire les faits (lib/loeschReste.js), qui passe par la même porte
+    expect(fs.readFileSync(path.join(process.cwd(), "src/lib/loeschReste.js"), "utf8")).toMatch(/for \(const h of await offeneKaskadenHinweise\(akteur\)\)/);
     expect(src).not.toMatch(/baustelleKaskadenWiederaufnehmen\(/);
-    expect(src.match(/baustelleKaskadeWiederaufnehmen\(/g)).toHaveLength(1);
+    expect(src).not.toMatch(/baustelleKaskadeWiederaufnehmen\(/);
+    expect(fs.readFileSync(path.join(process.cwd(), "src/components/LoeschResteKarte.jsx"), "utf8").match(/baustelleKaskadeWiederaufnehmen\(/g)).toHaveLength(1);
   });
 });

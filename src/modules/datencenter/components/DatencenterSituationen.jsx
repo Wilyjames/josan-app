@@ -20,7 +20,7 @@ import { useState } from "react";
 import { deckungFehltText, quellenNamen } from "../quellenNamen.js"; import { tt } from "../../../i18n.js"; import { schalterAn as schalterAnKarte } from "../../../lib/schalterKarte.js";   // n°606 d3-22
 import { frage } from "../../../lib/frage.js";
 import { registerRepository } from "../registerRepository.js";
-import { vorschlaegeErzeugen } from "../vorschlagLauf.js"; import { vorschlagLaufMeldung } from "../meldungen.js";
+import { vorschlaegeSuchen } from "../vorschlagLauf.js"; import { vorschlagLaufMeldung } from "../meldungen.js";
 import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL, zielWort } from "../blicke.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 import { planFuerVorschlag, planFuerFehlendeDeckung } from "../../../lib/dokument/aktionsplan.js";
@@ -95,7 +95,7 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
   const suchen = async () => {
     setLaeuft("suche");
     try {
-      const r = await vorschlaegeErzeugen({ weeks: weeks || [], von: akteur });
+      const r = await vorschlaegeSuchen({ weeks: weeks || [], von: akteur });
       const m = vorschlagLaufMeldung(r);
       toast && toast(m.text, m.ton);
     } catch (e) {

@@ -12,7 +12,7 @@ import { gemessenAus } from "../../../gesten/soll.js";
 import { sollQuellen, AUTOPILOT_BEREICH } from "../../gestenBruecke.js";
 import { sollJeGliederVoll, anteileAusHistorie } from "../../../../zwillingRegler/leitstand/kette.js";
 import { STARTWERTE, BEDINGUNGEN } from "../../../../zwillingRegler/stundenKette.js";
-import { bedingungSollKarte, istStandard } from "../../../../zwillingRegler/eineSeite/sollZieleRein.js";
+import { bedingungSollKarte, istStandard, profilzielWirktAn, BEDINGUNG_OHNE_STUNDEN } from "../../../../zwillingRegler/eineSeite/sollZieleRein.js";
 import { PROFIL_REGELKREISE } from "../../../../zwillingRegler/etape4/profilRegelkreis.js";
 import { GETRENNT, OHNE_QUELLE } from "../../../../zwillingRegler/leitstand/ziele.js";
 import { VERTRETUNG_VORSCHLAG } from "../../../../zwillingRegler/vertretungVorschlag.js";
@@ -101,7 +101,8 @@ function bedingungRegler(k) {
       grenzen: { min: 0, max: 999, schritt: 1, einheit: inFaellen ? "faelle" : "stunden", einheitText: inFaellen ? "offene Fälle" : "Std.", optionen: null },
       heute: !da ? nicht("Ziele der Stunden") : s ? gelesen(s.wert, text(s.wert), her("leitung"), s.stand) : gelesen(0, text(0), her("start")),
       empfohlen: s && s.wert > 0 ? { wert: 0, text: text(0), warum: "So steht es im Konzept: Alle Bedingungen sind in Ordnung." } : null,
-      zurueck: { moeglich: true, text: s ? "Der Wert von vorher kommt zurück." : "Danach gilt wieder der Startwert." }, wirktAuf: [`bed.${b.key}`], orte: [`bed.${b.key}`, `prof.${b.profil}`] });
+      zurueck: { moeglich: true, text: s ? "Der Wert von vorher kommt zurück." : "Danach gilt wieder der Startwert." }, wirktAuf: [`bed.${b.key}`], orte: [`bed.${b.key}`, `prof.${b.profil}`],
+      ...(inFaellen && profilzielWirktAn() ? { fest: { satz: BEDINGUNG_OHNE_STUNDEN } } : {}) });
   });
 }
 
@@ -220,7 +221,7 @@ function ablaufRegler(k) {
       grenzen: { min: 0, max, schritt: 1, einheit: null, einheitText: "", optionen: stufenOptionen(max || 0, { von: 0 }) },
       heute: !Number.isInteger(a.stufe) ? nicht("Selbstständigkeit der Abläufe") : gelesen(a.stufe, STUFEN_TEXT[a.stufe], a.eigen && a.eigen.quelle === "eigen" ? her("leitung") : her("bereich")),
       empfohlen: Number.isInteger(a.stufe) && max > a.stufe && g.id !== "projekte" ? { wert: max, text: STUFEN_TEXT[max], warum: max === 4 ? VIER.warum : "Mehr geht hier nicht: ein Schritt braucht dich." } : null,
-      wirktAuf: BEREICH_ORT[b] || [], orte: [`abl.${a.id}`], bereich: g.id, ...(lohn ? { fest: { satz: TEXT.lohn } } : {}) }));
+      wirktAuf: BEREICH_ORT[b] || [], orte: [`abl.${a.id}`], bereich: g.id, ...(a.eigen && a.eigen.quelle === "kette" ? { ausKette: a.eigen.stufe } : {}), ...(lohn ? { fest: { satz: TEXT.lohn } } : {}) }));
   }
   return aus;
 }

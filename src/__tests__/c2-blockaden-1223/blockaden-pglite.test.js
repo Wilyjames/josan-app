@@ -293,6 +293,18 @@ describe("F · la requête de preuve pour COORD2 (blockaden-1223-NACHWEIS.sql)",
   });
 });
 
+describe("F2 · ligne 2, quelles sortes (blockaden-1223-ZEILE2.sql)", () => {
+  it("compte par sorte ce que la ligne 2 compte, seulement pour le compte le plus chargé", async () => {
+    const SQL = lies("docs/plan-1217/compte2/besoins/blockaden-1223-ZEILE2.sql"), NACH = lies("docs/plan-1217/compte2/besoins/blockaden-1223-NACHWEIS.sql"); await leer();
+    await q("delete from public.notifications");
+    for (const [id, o] of [["a", { typ: "t_eins" }], ["b", { typ: "t_eins", tage: 400 }], ["c", { typ: "t_zwei", prio: "kritisch" }], ["d", { typ: "t_info", prio: "info" }]]) await glocke("chefin", { id, ...o });
+    await glocke("master", { id: "m", typ: "t_master" });
+    const z = await q(SQL); expect(z.map((x) => [x.typ, x.prioritaet, x.anzahl]).sort()).toEqual([["t_eins", "wichtig", 2], ["t_zwei", "kritisch", 1]]);
+    expect(z.reduce((s, x) => s + x.anzahl, 0)).toBe((await q(NACH)).find((x) => x.nr === 2).jetzt);
+    expect(SQL.replace(/--.*$/gm, "")).not.toMatch(/\b(insert|update|delete|alter|create|grant)\b/i);
+  });
+});
+
 describe("G · la lecture du registre (blockaden-1223-LECTURE.sql)", () => {
   it("compte les pièces sans rattachement ouvert ; un rattachement clos ne compte pas, une pièce effacée non plus", async () => {
     const setzen = (k, v) => q("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value", [k, JSON.stringify(v)]);

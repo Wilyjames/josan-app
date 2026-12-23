@@ -1,5 +1,21 @@
-# « Zuordnungsvorschläge suchen » au serveur : à compter avant de construire (23.12.2026)
+# « Zuordnungsvorschläge suchen » au serveur (23.12.2026)
 
+**État : construit, clé éteinte.** Migration `20261223144100_zuordnung_suchen_server_1223`, clé `zuordnung:suchen_server_1223`, fiche `docs/schalter/zuordnung-suchen-server-1223.md`.
+
+**La lecture en production (COORD2, 17:08)** : 98 Tankbelege et 14 pièces de demande au registre, 0 cherchable, 0 proposition depuis toujours. La cause décrite plus bas est donc la bonne.
+
+## Ce qui se regarde après la pose
+1. `select public.zuordnung_suchen_1223(200);` avec la clé allumée, en préproduction d'abord. La réponse dit : `geprueft` (112 au plus), `gesetzt`, `zugeordnet` (déjà rangés par une personne) et `ohne` (les raisons, avec leur nombre).
+2. Rejouer tout de suite : `gesetzt` doit être 0.
+3. Datencenter › « Zuordnungen zu bestätigen » : chaque ligne montre son score et sa raison.
+4. Si presque tout est « kein Fahrzeug eingetragen », le défaut est dans la saisie, pas dans la recherche.
+
+## Limites, dites
+- Le véhicule vient de la **demande** (`fahrzeugId`), le jour de sa Schicht. Un trajet en voiture privée n'a pas de véhicule : seule la Schicht de la demande peut alors aider.
+- Le calcul repris de l'app est comparé à son code sur 200 pièces inventées : A-Nummer et « personne à un seul endroit », mêmes cibles. Trois différences voulues : le lien proposé dit « betrifft » (une pièce de carburant ne prouve pas une Schicht) ; un même nom de fichier ne suffit pas (« image.jpg ») ; une Schicht déclarée non faite n'est pas lue.
+- Un Ja relie le document à la Baustelle, il ne change pas la répartition des coûts du Kraftstoff.
+
+# Le constat d'avant la construction
 **Constat** : pour les Tankbelege et les pièces jointes des Tankanfragen, cette recherche ne trouve rien, même quand tout concorde. La porter telle quelle au serveur donnerait le même rien, toutes les heures. Je ne l'ai donc pas encore construite.
 
 ## Ce que j'ai essayé

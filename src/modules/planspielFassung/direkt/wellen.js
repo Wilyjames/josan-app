@@ -21,7 +21,7 @@ import { SAGT } from './nichtGelesen.js'
 
 const L = (x) => (Array.isArray(x) ? x : []), S = (k) => 'app_state#state:' + k, RESSOURCE = Object.values(RESSOURCEN_SCHLUESSEL).flat().map(S), einer = (muster, namen) => namen.some((n) => muster.some((m) => trifft(m, n)))
 /** Les Teile de l'app relus tels quels dans la vague 1, s'ils sont touchés. */
-export const WELLE_TEILE = Object.freeze(['quellen', 'appstand', 'graph', 'ablaeufe', 'eingang', 'wochenwelt', 'verlauf', 'faelle_werkzeug', 'faelle_a', 'faelle_b', 'faelle', 'stunde', 'haeuser'])
+export const WELLE_TEILE = Object.freeze(['quellen', 'appstand', 'graph', 'ablaeufe', 'eingang', 'wochenwelt', 'verlauf_roh', 'verlauf', 'faelle_werkzeug', 'faelle_a', 'faelle_b', 'faelle', 'stunde', 'haeuser'])
 /** Les maisons relues selon la clé changée ; la première est celle qui porte les Schichten (les gares comptent sur elle). */
 const HAEUSER = [
   [RESSOURCE, RESS_HAEUSER],

@@ -12,7 +12,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["<td className=\"r mono\">{a.preis?euro(a.preis):a.preisStandard?`${euro(a.preisStandard)} (Standardwert)`:\"–\"}</td>", "<td className=\"r mono\">{a.preis?euro(a.preis):\"–\"}</td>"],
     ["  const budgetStd=+sd.fuelBudget?0:budgetStandard(monthSum,selM),budget=+sd.fuelBudget||budgetStd;", "  const budget=+sd.fuelBudget||0;"],
     ["l={budget?`Budget ${euro(budget)}${budgetStd?\" (Standardwert)\":\"\"}`:\"Budget (Parameter)\"}", "l={budget?`Budget ${euro(budget)}`:\"Budget (Parameter)\"}"],
-    ["t+=`\\n${tt(\"Budget\")}${budgetStd?\" (Standardwert)\":\"\"} ${euro(budget)}:", "t+=`\\n${tt(\"Budget\")} ${euro(budget)}:"],
+    ["t+=`\\n${tt(\"Budget\")}${budgetStd?` (${tt(\"Standardwert\")})`:\"\"} ${euro(budget)}:", "t+=`\\n${tt(\"Budget\")} ${euro(budget)}:"],
     [" import { budgetStandard } from \"../modules/standardwerte/katalog.js\"; import { useStandardwerte } from \"../modules/standardwerte/repository.js\";", ""],
     ["const stdWerte=useStandardwerte(),inventar=useMemo(()=>lagerInventar(mat.inventar,verlauf,{bewegungen:mat.bewegungen}),[mat.inventar,mat.bewegungen,verlauf,stdWerte]);", "const inventar=useMemo(()=>lagerInventar(mat.inventar,verlauf,{bewegungen:mat.bewegungen}),[mat.inventar,mat.bewegungen,verlauf]);"],
     // C2-EINSTELLEN K2 (23.12.2026, glocke:weg_ehrlich_1223, AUS : sicheresZiel) : la cloche ouvre la chose dont elle parle ; le menu réel (lot 3 d'A5).
@@ -135,6 +135,8 @@ export const SPERRE_APP = Object.freeze([
 
 /** C2-ROLLEN16 (23.12) : l'alerte « Nachweis » mène à un écran du menu — une ligne d'App.jsx, retirée mot pour mot. */
 export const ROLLEN16_APP = Object.freeze([
+  Object.freeze(["import{useProjektierungSchalter}from\"../modules/projektierung/schalter.js\";const PlanspielFreigabe=faul(()=>import(\"../modules/planspielFassung/freigabe/PlanspielFreigabe.jsx\"));import FreigabeTuer from \"../modules/planspielFassung/freigabe/FreigabeTuer.jsx\";import{menueMitFreigabe as projektierungMenue,navMitFreigabe as projektierungNav}from\"../modules/planspielFassung/freigabe/schalter.js\";", "import{useProjektierungSchalter,projektierungMenue,projektierungNav}from\"../modules/projektierung/schalter.js\";"]),   // écran /planspiel_freigabe (planspiel:rechte_1223)
+  Object.freeze(["{view===\"planspiel_freigabe\"&&<PlanspielFreigabe tt={tt}/>}{view===\"stamm\"&&<FreigabeTuer drole={drole} onZiel={oeffneZiel} tt={tt}/>}", ""]),
   Object.freeze(["qq.ausDokument&&ansichtenVon(drole).includes(\"dokumente\")?\"dokumente\":\"stamm\"", "qq.ausDokument?\"dokumente\":\"stamm\""]),
   Object.freeze(["   /* C2-ROLLEN16 23.12. : wer die Dokumente nicht öffnen darf (Einsatzleitung), kommt zur Person in den Stammdaten */", ""]),
 ]);
@@ -235,6 +237,7 @@ export const A5_APP = Object.freeze([
   // A5 lot 12 (23.12, clé glocke:erledigt_sieben_1223, éteinte) : banc notifications/__tests__/a5-erledigt-sieben-1223
   [" import ErledigtWaechter from \"../modules/notifications/components/ErledigtWaechter.jsx\"; import { glockenErledigt } from \"../modules/notifications/erledigtSieben1223.js\"; import { infoStandardAn } from \"../modules/notifications/infoStandard1223.js\";", ""],
   [" wochen={infoStandardAn()&&data?data.weeks:null}", ""],   // lot 13, clé glocke:info_standard_1223, éteinte
+  ["<AutomatikTor><ErledigtWaechter weeks={data.weeks} msgs={msgs} antraege={props.antraege}/></AutomatikTor>", ""],
   ["<ErledigtWaechter weeks={data.weeks} msgs={msgs} antraege={props.antraege}/>", ""],
   ["glockenErledigt([\"au-eingegangen:\"+a.id]);", ""],
   ["\"; import { grundlageTeile, grundlageTeileSumme, grundlageCsvSpalten, grundlageTage } from \"../modules/lohn/grundlageTeile.js\"; import { lohnKarteFic", "\"; import { lohnKarteFic"],

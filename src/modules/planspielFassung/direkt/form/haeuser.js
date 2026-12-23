@@ -1,6 +1,6 @@
 // D1, die Häuser der Stadt: Dinge, Namen, 24 Häuser, jede Baustelle, jede Person, Bahnhöfe, Brücken, Plätze (Werkstatt: bauer/bauen.mjs). Rein.
 // Ein Haus ohne Lesung bleibt stehen und sagt es: seine Räume heißen „Nicht gelesen.“, nie „hier wartet nichts“.
-import { buendeln, mitFahrern } from './buendeln.js'
+import { buendeln, mitFahrern, mitSchicht } from './buendeln.js'
 import { genau, s, zc } from './worte.js'
 import { NAME as INFO_NAME } from '../../../../lib/planAuskunft1223.js'
 import { absageSicht, roteSchichten } from './absage.js'
@@ -79,7 +79,7 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   const N = [], NM = new Map(), nam = (t) => { t = s(t); let i = NM.get(t); if (i == null) { i = N.length; N.push(t); NM.set(t, i) } return i }
   const alleVon = (m, h, nurObj) => [...L(m && m.objekte), ...(nurObj ? [] : L(neu.get(h)))]   // die Dinge des Hauses und die der anderen Lesungen (Anschluss)
   const zimmer = (m, h, nurObj) => {
-    const ob = nurObj ? alleVon(m, h, true) : mitFahrern(alleVon(m, h), modell('fuhrpark'), heute, zu('fuhrpark')), inh = L(m && m.inhalte), inhalt = nurObj ? null : raumInhalt(h, ob)
+    const ob = nurObj ? alleVon(m, h, true) : mitFahrern(mitSchicht(alleVon(m, h), leit.objekte), modell('fuhrpark'), heute, zu('fuhrpark')), inh = L(m && m.inhalte), inhalt = nurObj ? null : raumInhalt(h, ob)
     return L(m && m.achse && m.achse.stufen).map((q, ri) => {
       const R = inhalt ? inhalt(q.id) : { zahl: ob.filter((o) => o.stufe === q.id), dazu: [], satz: '' }, zeilen = nurObj ? R.zahl : buendeln(R.zahl, h)   // der Satz zählt jedes Ding, die Liste zeigt eine Zeile je Ursache
       const d = [...zeilen].sort((a, b) => rang(a) - rang(b)).map((o) => { const i = nimm(o, h); if (!nurObj) for (const id of o.auch || [o.id]) merke(id, h, ri, i); return i })

@@ -17,6 +17,7 @@
 //   · LE POIDS du profil dans la boucle générale (profilSollAusGesamt de kette.js).
 //  Pur. Aucune donnée de paie, aucune donnée de santé.
 // ============================================================
+import { profilzielErlaubt } from "../eineSeite/sollZieleRein.js";
 import { PROFIL_REGELKREISE, STUNDEN_JE_FALL, zielMitZeitbefund } from "../etape4/profilRegelkreis.js";   /* MANQUE n°282 (14.12) : + zielMitZeitbefund, concept:zeitbefund_ln_1214 (AUS : les règles d'hier) */
 import { faktTrifft } from "../stundenKette.js"; import { wahrheitAn } from "../kettePremium/wahrheit.js";   // ligne 44 (HF1)
 import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 49
@@ -244,7 +245,7 @@ export function zieleDefinition(profil) {
 /**
  * @param profil   code du profil
  * @param kompass  sa file (kompassFuerProfil) : { gelesen, aufgaben, stumm }
- * @param ctx      { heute, jetzt, fristen, quellen: { ziele, befunde, vorschuss, lv_erschoepft }, einsaetze, gewicht, katalogGibt, gesamt }
+ * @param ctx      { profilSoll (Map « profil:ziel » → { wert }, facultatif), heute, jetzt, fristen, quellen: { ziele, befunde, vorschuss, lv_erschoepft }, einsaetze, gewicht, katalogGibt, gesamt }
  *   gesamt (Q4) : regelkreisLesen(profil, règles, monde) → une règle donnée à un autre profil se mesure sur la file entière.
  *   katalogGibt(regel) → false : la règle n'est plus donnée au profil par le catalogue → l'objectif est « nicht gemessen ».
  * @returns null | { profil, rolle, gelesen, ziele:[{id,text,stand,faelle,spaet,imTakt,unbekannt,stunden,stundenArt,schwelle,grund}],
@@ -328,7 +329,9 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
       basis.grund = basis.grund ? `${fz} · ${basis.grund}` : fz;
       basis.sollQuelle = "plan";
     }
-    return { ...basis, stand: spaet ? "abweichung" : "erreicht", faelle: spaet + imTakt, spaet, imTakt, unbekannt, stunden, stundenArt: art };
+    const erlaubt = profilzielErlaubt(ctx.profilSoll, profil, zl.id);   // fix:profilziel_wirkt_1223 : le Soll du profil ; AUS ou rien de réglé : 0, d'hier
+    if (erlaubt) basis.erlaubt = erlaubt;
+    return { ...basis, stand: spaet > erlaubt ? "abweichung" : "erreicht", faelle: spaet + imTakt, spaet, imTakt, unbekannt, stunden, stundenArt: art };
   });
   if (q1KonzeptAn()) for (const z of ziele) { const zl = d.ziele.find((x) => x.id === z.id); z.hebel = zielHebel(profil, z.id, { profilHebel: HEBEL[profil], regeln: zl ? zl.regeln : [] }); z.ohneHebel = !z.hebel.length; }   // Q1 #22 : les leviers de CET objectif ; AUS : rien — N2 13.12 : un objectif de la MESURE (extraZiele, regeln: []) n'est pas dans d.ziele (q1 + messung allumées : TypeError, écran d'erreur)
   let stunden = null, stundenArt = null; const einmalAlle = {};

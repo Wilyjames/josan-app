@@ -21,7 +21,7 @@ export const SERVER_JOBS = Object.freeze([
 
 /** 22.12 : les jobs des migrations 20261222125200, 20261222151000 et 20261222188100 (23.12 : et 20261223142000), écrites au dépôt et pas encore posées. Nommés ici (registre exact), PAS encore
  *  montrés : l'écran dirait « nicht eingeplant » pour un job qui n'existe pas. Après la pose : les passer dans SERVER_JOBS et JOB_NAMEN. */
-export const SERVER_JOBS_1222 = Object.freeze(["netz-wort-memo-fuellen-1222", "planspiel-prognose-datiert", "v2-lesejournal-purge", "zwilling-stau-waechter", "zwilling-vertretung", "zwilling-fenster-lauf"]);
+export const SERVER_JOBS_1222 = Object.freeze(["netz-wort-memo-fuellen-1222", "planspiel-prognose-datiert", "v2-lesejournal-purge", "zwilling-stau-waechter", "zwilling-vertretung", "zwilling-fenster-lauf", "abwesenheit-abgleich-server", "stufe4-server-lauf", "signale-faelle-zu", "signale-faelle-zu-2", "zuordnung-suchen"]);
 
 /** Jobs planifiés seulement si pg_cron existait déjà (juillet) et jamais rattrapés : leur fonction est menée par un autre job
  *  (enquête cron 18.12, docs/plan-1217/v2-cron/enquete-5-emetteurs.md ; banc signale1216/cron-emetteurs-1218). */
@@ -50,5 +50,5 @@ export const BROWSER = Object.freeze([
     beleg: "src/modules/zwillingZustand/zustand.js:156" },
   { id: "assistent", quelle: "assistent", text: "Befunde der Assistenten", bereich: "alle Bereiche", beleg: "src/modules/zwillingZustand/laden.js:50" },
   { id: "vernetzung-faellig", quelle: null, text: "Fällige Vernetzungs-Aufträge ausführen", bereich: "Zwilling und Vernetzung",
-    beleg: "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx:26", hinweis: "Der Server macht sie fällig (vernetzung-tick); ausgeführt werden sie erst, wenn jemand „Mein Zwilling“ öffnet." },
+    beleg: "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx:27", hinweis: "Der Server macht sie fällig (vernetzung-tick); ausgeführt werden sie erst, wenn jemand „Mein Zwilling“ öffnet." },
 ]);

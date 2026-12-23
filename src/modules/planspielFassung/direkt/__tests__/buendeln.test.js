@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { modell as statistiker } from '../../../planspiel1215/lesen/innen/modell1222/domaenen/statistiker.js'
 import { modell as chefin } from '../../../planspiel1215/lesen/innen/modell1222/domaenen/chefin.js'
 import { modell as signale } from '../../../planspiel1215/lesen/innen/modell1222/domaenen/signale.js'
-import { buendeln, mitFahrern } from '../form/buendeln.js'
+import { buendeln, mitFahrern, mitSchicht } from '../form/buendeln.js'
 import { ding } from '../form/ding.js'
 
 const kosten = [...Array.from({ length: 80 }, (_, i) => ({ id: 'k' + i, bezeichnung: 'Werkzeug ' + i, betrag: 10.5 + i, datum: '2027-01-04', vorschlag: null, ziel: 'alle' })), { id: 'x1', bezeichnung: 'Miete', betrag: 5, datum: '2027-01-04', vorschlag: null, ziel: 'fehlt' }]
@@ -50,6 +50,21 @@ describe('buendeln', () => {
     expect(weg.mitglieder.map((x) => x.slice(0, 2))).toEqual([['WI-AB 2, seit 20.12.2026', 'Abgelaufen seit 20.12.2026. Bis Sonntag fährt niemand damit.'], ['WI-AB 3, seit 03.01.2027', 'Abgelaufen seit 03.01.2027. Wer damit fährt, ist nicht gelesen.']])
     expect(bald.name).toBe('TÜV wird fällig – WI-AB 1, bis 30.01.2027'); expect(bald.grund).toMatch(/Bis Sonntag fährt damit: Muster A, Muster B\.$/); expect(bald.frist).toBe('30.01.2027')
     expect(mitFahrern(o, { objekte: [{ ...w('f1', []), woche: [] }] }, '2027-01-05')[0].grund).toMatch(/nicht gelesen/)
+  })
+  it('Absage und Notfall stehen vorn, mit Baustelle, Tag und Schicht; der Grund der Absage wird nie gezeigt', () => {
+    const M = [meldung('a', 'ma_absage', '2027-01-04', { text: '✋ ABSAGE · Muster Nord · Mi 06.01.: bin krank' }), meldung('n', 'ma_notfall', '2027-01-04', { prioritaet: 'kritisch', text: '🚨 NOTFALL-STANDORT von Muster A: https://x' }), meldung('z', 'antrag_neu', '2027-01-04')]
+    const o = signale({ gelesen: { meldungen: M, baustellen: [], mitarbeiter: [{ id: 'm1', name: 'Muster A' }] }, heute: '2027-01-05', profil: 'chefin', rechte: ['plan', 'antr'] }).objekte
+    const b = mitSchicht(o, [{ art: 'schicht', name: 'Muster Süd', unter: '04.01.2027, 06:00–14:00', links: ['mitarbeiter:m1'] }, { art: 'schicht', name: 'Falscher Tag', unter: '05.01.2027, 06:00', links: ['mitarbeiter:m1'] }])
+    const a = b.find((x) => x.id === 'signal:a'), n = b.find((x) => x.id === 'signal:n')
+    expect(a.name).toBe('Absage eines Mitarbeiters – Muster Nord, 06.01.2027'); expect(JSON.stringify(b)).not.toMatch(/krank|maps|https/); expect(n.name).toBe('Notfall eines Mitarbeiters – Muster A'); expect(n.grund).toMatch(/Schicht an dem Tag: Muster Süd\.$/)
+    expect([a.vorn, n.vorn, b.find((x) => x.id === 'signal:z').vorn]).toEqual([true, true, undefined])
+  })
+  it('unbestätigte Schichten sind eine Zeile mit ihrer Summe; alte Rückmeldungen sind Auskünfte; Nachrichten: die neueste zuerst', () => {
+    const st = (i, n) => meldung('s' + i, 'statistik_daten_unvollstaendig', '2027-01-02', { prioritaet: 'info', text: `[2026-12] Muster ${i}: Datenqualität 40 % — ${n} Schichten nicht bestätigt — Lohn vorläufig.` })
+    const M = [st(1, 5), st(2, 1), meldung('z', 'ziel_rueckmeldung', '2026-11-01'), meldung('n1', 'chat_nachricht', '2027-01-02'), meldung('n2', 'chat_nachricht', '2027-01-04'), meldung('n3', 'chat_nachricht', '2027-01-03')]
+    const b = buendeln(signale({ gelesen: { meldungen: M, baustellen: [], mitarbeiter: [] }, heute: '2027-01-20', profil: 'chefin', rechte: ['plan', 'unbest'] }).objekte, 'signale')
+    expect(b.find((x) => /Schichten/.test(x.name))).toMatchObject({ name: '2 Baustellen: Schichten nicht bestätigt', grund: expect.stringMatching(/^6 Schichten warten auf eine Bestätigung/), verantwortlich: 'Einsatzleitung' }); expect(JSON.stringify(b)).not.toMatch(/Lohn/)
+    expect(b.find((x) => x.stufe === 'auskunft').name).toBe('1 Auskunft'); expect(b.find((x) => /Neue Nachricht/.test(x.name)).auch).toEqual(['signal:n2', 'signal:n3', 'signal:n1'])
   })
   it('auch bei der Geschäftsführung ist dieselbe Meldung eine Zeile', () => {
     const M = Array.from({ length: 40 }, (_, i) => meldung('s' + i, 'antrag_neu', '2026-12-30', { ziel: { view: 'antr', maId: 'm' + i } }))
