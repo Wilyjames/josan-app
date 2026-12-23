@@ -87,7 +87,7 @@ describe("n°2 — échéance dans un mois clos : l'écran propose le mois suiva
     const src = readFileSync(new URL("../../lohn/components/LohnabzuegeTab.jsx", import.meta.url), "utf8");
     const abziehen = src.slice(src.indexOf("const abziehen = async"), src.indexOf("const wirklich ="));
     expect(abziehen).toMatch(/abzugBestaetigenMitAusweg\(/);
-    expect(abziehen).toMatch(/verfuegbarFuer\(a\.name, zielMonat \|\| /);
+    expect(abziehen).toMatch(/vorschussGrenze\(\(m\) => verfuegbarFuer\(a\.name, m, a\.mitarbeiterId \|\| null\), zielMonat \|\| /);
     expect(abziehen).toMatch(/monat: zielMonat, ausweg: !!zielMonat,/);
   });
 });

@@ -14,7 +14,7 @@ import { clean } from "../../../lib/format.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { anhangOderOhneNetz } from "../../../lib/files.js";
 import { queryClient } from "../../../data/queryClient.js";
-import { materialRepository } from "../repository.js";
+import { materialRepository } from "../repository.js"; import { verlustWort } from "../verlustWort.js"; import { ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { normName, meinMaterial } from "../logic.js";
 import { auditFix1208An } from "../../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (C8, clé fuhrpark:audit_fix_1208)
 import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx";
@@ -64,7 +64,7 @@ export function VerlustMaBlatt({ maName, maId = null, weeks = [], toast, onClose
       await materialRepository.verlustMaMelden({ artikelId, baustelle: bsAnzeige, menge, grund, feststellungsDatum: feststellung || heute,
         fotoId, fotoName: foto ? foto.name : null, wer: maName, maId, clientRequestId: ruf });
       queryClient.invalidateQueries({ queryKey: ["material"] });
-      const wort = "✓ " + tt(VERLUST_MA_TEXTE.gesendet) + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "");
+      const wort = verlustWort(ausstehendeSchreibungen(), tt) + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "");
       setErfolg(wort);
       if (toast) { toast(wort, ohneNetz ? "warn" : undefined); onClose && onClose(); }
     } catch (e) { setFehler(klartextBreit(tt(e.message))); }
@@ -84,10 +84,9 @@ export function VerlustMaBlatt({ maName, maId = null, weeks = [], toast, onClose
           <label className="lbl">{tt("Artikel")} *
             <JosanWahl className="inp" value={artikelId} onChange={(e) => setArtikelId(e.target.value)} data-anker="ma-material-verlust-artikel">
               <option value="">{tt("— Artikel wählen —")}</option>
-              {c8 && beiMirIds.size > 0
-                ? <><optgroup label={tt("Bei mir")}>{[...inventar].filter((a) => beiMirIds.has(a.id)).sort((a, b) => String(a.name).localeCompare(String(b.name), "de")).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</optgroup>
-                  <optgroup label={tt("Weitere Artikel")}>{[...inventar].filter((a) => !beiMirIds.has(a.id)).sort((a, b) => String(a.name).localeCompare(String(b.name), "de")).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</optgroup></>
-                : [...inventar].sort((a, b) => String(a.name).localeCompare(String(b.name), "de")).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+              {/* MA-2 (23.12.2026) : JosanWahl kennt kein <optgroup> — die Liste war leer, niemand konnte einen Artikel wählen. Eine Liste, das Eigene zuerst. */}
+              {[...inventar].sort((a, b) => (beiMirIds.has(b.id) - beiMirIds.has(a.id)) || String(a.name).localeCompare(String(b.name), "de"))
+                .map((a) => <option key={a.id} value={a.id}>{beiMirIds.has(a.id) ? `${a.name} · ${tt("bei dir")}` : a.name}</option>)}
             </JosanWahl></label>
           <label className="lbl">{tt("Menge")} *<input className="inp" inputMode="decimal" value={menge} onChange={(e) => setMenge(e.target.value)} data-anker="ma-material-verlust-menge" /></label>
           <label className="lbl">{tt("Datum der Feststellung")}<DatumFeld className="inp" style={c8 ? { display: "flex", width: "100%" } : undefined} max={heute} value={feststellung} onChange={(e) => setFeststellung(e.target.value)} /></label>

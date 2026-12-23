@@ -70,5 +70,7 @@ const ZIEL_REITER = Object.freeze(["dossier", "klassisch", "postfach", "zeitraum
  *  (`da[seg] !== false`), sinon « Nach Tag » — le comportement d'hier. */
 export function lnZielReiter(lnZiel, da = {}) {
   const u = lnZiel && lnZiel.unteransicht;
+  // A2-TERRAIN 23.12 : une Baustelle nommée sans onglet — ce qui attend une décision sous « Zu prüfen », sinon sa carte sous « Fehlend »
+  if (lnZiel && !lnZiel.key && !u && lnZiel.bi != null) return da.zuPruefen && da.zuPruefen(lnZiel.bi) ? "offen" : "zeitraum";
   return ZIEL_REITER.includes(u) && da[u] ? u : "offen";
 }

@@ -21,12 +21,12 @@
     [
      1,
      60,
-     "Kopf Z1 F5b Geld/Kraftstoff, Schalter zwilling:modul_verhalten_1213, reine Logik ohne Schreibung und ohne Meldung an eine Warteschlange; begruendungVon liest die Begründung einer Anfrage, planFahrtVon findet die geplante Fahrt der Schicht, anfrageGegenPlan vergleicht Betrag mit Plan gegen Schwelle (Standard 10 %)."
+     "Kopf Z1 F5b Geld/Kraftstoff, Schalter zwilling:modul_verhalten_1213, reine Logik ohne Schreibung und ohne Meldung an eine Warteschlange; begruendungVon liest die Begründung einer Anfrage, planFahrtVon findet die geplante Fahrt der Schicht, anfrageGegenPlan vergleicht Betrag mit Plan gegen Schwelle (Standard 10 %). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      61,
      122,
-     "kraftstoffBefund: eingereichte Anfragen gegen geplanten Weg, Tankbeleg über Auszahlung (>110 %), Fahrzeugverbrauch ±20 %; Aktion 'geprüfte Belege an Lexoffice' nur als Knopf-Callback zuLexoffice (App-Eingabe, manuell); eigeneAnfrageHinweis für die eigene Anfrage. Keine Stufenlogik, keine Schreibung in dieser Datei."
+     "kraftstoffBefund: eingereichte Anfragen gegen geplanten Weg, Tankbeleg über Auszahlung (>110 %), Fahrzeugverbrauch ±20 %; Aktion 'geprüfte Belege an Lexoffice' nur als Knopf-Callback zuLexoffice (App-Eingabe, manuell); eigeneAnfrageHinweis für die eigene Anfrage. Keine Stufenlogik, keine Schreibung in dieser Datei. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -36,12 +36,12 @@
     [
      1,
      84,
-     "Kopf Leitung Berichte/Cockpit (Schalter zwilling:modul_verhalten_1213), reine Logik; aufgabeHemmnis (blockiert/kritisch/überfällig), berichteBefund: offener Bericht mit hemmender Aufgabe (refTabelle berichte) = kritisch, Status neu > 3 Tage = ungelesen; Aktion nur 'Bericht öffnen' (Navigation, keine Schreibung, keine Stufe). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "Kopf Leitung Berichte/Cockpit (Schalter zwilling:modul_verhalten_1213), reine Logik; aufgabeHemmnis (blockiert/kritisch/überfällig), berichteBefund: offener Bericht mit hemmender Aufgabe (refTabelle berichte) = kritisch, Status neu > 3 Tage = ungelesen; Aktion nur 'Bericht öffnen' (Navigation, keine Schreibung, keine Stufe). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      85,
      129,
-     "kettenBefund: misst die Stundenkette der Woche (wocheMessen/ketteSumme/bedingungenMessen aus stundenKette.js), Verlust je Glied und Projekt, Bedingungen aus faelle; Engpass rot; Aktion 'Zu den Entscheidungen' als Navigation. Keine Schreibung, kein Autonomie-Regler, Erkennung nur bei Anzeige. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "kettenBefund: misst die Stundenkette der Woche (wocheMessen/ketteSumme/bedingungenMessen aus stundenKette.js), Verlust je Glied und Projekt, Bedingungen aus faelle; Engpass rot; Aktion 'Zu den Entscheidungen' als Navigation. Keine Schreibung, kein Autonomie-Regler, Erkennung nur bei Anzeige. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -76,17 +76,17 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/materialZwilling.js": {
-   "lignes": 103,
+   "lignes": 109,
    "tranches": [
     [
      1,
-     52,
-     "Kopf Ressourcen/Material, reine Logik; planFaktor skaliert Verbrauch nach Schichten der nächsten 14 gegenüber letzten 56 Tagen; tagesVerbrauch = Netto-Ausgaben minus Rückgaben je Tag über 56 Tage (geplantAb ausgenommen). Keine Schreibung."
+     55,
+     "Kopf Ressourcen/Material, reine Logik; planFaktor skaliert Verbrauch nach Schichten der nächsten 14 gegenüber letzten 56 Tagen; tagesVerbrauch = Netto-Ausgaben minus Rückgaben je Tag über 56 Tage (geplantAb ausgenommen). Keine Schreibung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     53,
-     103,
-     "materialBefund: unter Mindestbestand rot, Mindestbestand innerhalb 21 Tagen orange mit Datum, überfällige Rückgaben (Baustellenende/entfallen/zu lange draußen); Aktion nur Navigation zuSeg('bestand'|'ar'). Keine Bestellung, keine Rückgabe ausgelöst trotz Kopf 'Retours lancés' — nur Anzeige, keine Stufe."
+     56,
+     109,
+     "materialBefund: unter Mindestbestand rot, Mindestbestand innerhalb 21 Tagen orange mit Datum, überfällige Rückgaben (Baustellenende/entfallen/zu lange draußen); Aktion nur Navigation zuSeg('bestand'|'ar'). Keine Bestellung, keine Rückgabe ausgelöst trotz Kopf 'Retours lancés' — nur Anzeige, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -111,7 +111,7 @@
     [
      1,
      46,
-     "Kopf Monat/Quartal gemessen und vorhergesagt, reine Logik ohne Beträge; importiert weekEinsaetze aus lib/woche.js (Lohn — D-LOHN, nicht geöffnet); periodeGrenzen berechnet Monat/Quartal und Vorperiode, datierteSchichten datiert alle Einsätze."
+     "Kopf Monat/Quartal gemessen und vorhergesagt, reine Logik ohne Beträge; importiert weekEinsaetze aus lib/woche.js (Lohn — D-LOHN, nicht geöffnet); periodeGrenzen berechnet Monat/Quartal und Vorperiode, datierteSchichten datiert alle Einsätze. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      47,
@@ -131,12 +131,12 @@
     [
      56,
      150,
-     "nachweisZeilen: je künftiger Schicht maPlanbar (verwaltung/logic.js) zum Tag und zur Funktion; Gründe gefiltert nach Art (dokumente/stamm/psa/medizinisch, medizinisch ohne Typname); fehlt/ablauf rot, Prüfung offen orange; nachweisBefund baut Titel/Zahlen, Aktion nur Person öffnen. Keine Schreibung, keine Sperre der Schicht."
+     "nachweisZeilen: je künftiger Schicht maPlanbar (verwaltung/logic.js) zum Tag und zur Funktion; Gründe gefiltert nach Art (dokumente/stamm/psa/medizinisch, medizinisch ohne Typname); fehlt/ablauf rot, Prüfung offen orange; nachweisBefund baut Titel/Zahlen, Aktion nur Person öffnen. Keine Schreibung, keine Sperre der Schicht. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ],
     [
      151,
      244,
-     "psaBefund: PSA-Quittungen gegen Plan plus psaUnterMindest mit offener Bestellung (nur Anzeige, keine Bestellung ausgelöst); unterweisungBefund: erfasste Unterweisungen je Thema gegen Schichtdatum, ohne Eintrag orange; Pflichtkatalog fehlt, wird als nicht gemessen gesagt."
+     "psaBefund: PSA-Quittungen gegen Plan plus psaUnterMindest mit offener Bestellung (nur Anzeige, keine Bestellung ausgelöst); unterweisungBefund: erfasste Unterweisungen je Thema gegen Schichtdatum, ohne Eintrag orange; Pflichtkatalog fehlt, wird als nicht gemessen gesagt. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      245,
@@ -146,7 +146,7 @@
     [
      343,
      389,
-     "stammBefund: Nachweise gegen Plan, onboardingListe für Eintritte (rot wenn Schicht und offene Schritte), austrittSchichten für Ausgetretene innerhalb 42 Tagen (Schichten neu zu besetzen, rot). Nur Befund, kein Entfernen der Schichten, kein Autonomie-Niveau."
+     "stammBefund: Nachweise gegen Plan, onboardingListe für Eintritte (rot wenn Schicht und offene Schritte), austrittSchichten für Ausgetretene innerhalb 42 Tagen (Schichten neu zu besetzen, rot). Nur Befund, kein Entfernen der Schichten, kein Autonomie-Niveau. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -161,7 +161,7 @@
     [
      61,
      104,
-     "durchfuehrungAbgleich: offene Zeilen des Durchführungs-Boards über befundKarte, nur 'machbar' Zeilen landen in stimmt (Vorschlag Feststellung im Stapel); zeitbefundAbgleich schlägt Freigabe der Ist-Stunden vor, wenn stimmt und nicht schon ist.abgleich===istOk (Marke aus abrechnung.js — Lohn — D-LOHN). Nur Vorschlagslisten, keine Schreibung."
+     "durchfuehrungAbgleich: offene Zeilen des Durchführungs-Boards über befundKarte, nur 'machbar' Zeilen landen in stimmt (Vorschlag Feststellung im Stapel); zeitbefundAbgleich schlägt Freigabe der Ist-Stunden vor, wenn stimmt und nicht schon ist.abgleich===istOk (Marke aus abrechnung.js — Lohn — D-LOHN). Nur Vorschlagslisten, keine Schreibung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      105,
@@ -316,7 +316,7 @@
     [
      1,
      49,
-     "ZVH_CSS: Stylesheet der Zwilling-Panels (Präfix zvh-, Titel, Zahlenkacheln mit Ton rot/orange/ok/info, Liste mit Tonbalken, Warum-Details, Knöpfe, Mobil- und Touch-Regeln). Reines CSS als String, keine Logik, keine Schreibung."
+     "ZVH_CSS: Stylesheet der Zwilling-Panels (Präfix zvh-, Titel, Zahlenkacheln mit Ton rot/orange/ok/info, Liste mit Tonbalken, Warum-Details, Knöpfe, Mobil- und Touch-Regeln). Reines CSS als String, keine Logik, keine Schreibung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -346,37 +346,37 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/unterkunftZwilling.js": {
-   "lignes": 123,
+   "lignes": 124,
    "tranches": [
     [
      1,
-     59,
-     "Kopf Unterkunft, reine Logik; Hilfen deckt/aktiv/arbeitsTage/tageVon; unterkunftFunde über 14 Nächte: Kapazität überbelegt (kap), offene Buchung ohne Schicht (ohne), bezahltes leeres Bett (leer)."
-    ],
-    [
      60,
-     96,
-     "unterkunftBefund: Zeilen überbelegt rot, 'Buchung beenden?' orange (nur Vorschlag, nichts beendet), Bett bezahlt und leer orange; Hotfix unterkunftBefund1215; Aktion Unterkunft öffnen. Keine Schreibung."
+     "Kopf Unterkunft, reine Logik; Hilfen deckt/aktiv/arbeitsTage/tageVon; unterkunftFunde über 14 Nächte: Kapazität überbelegt (kap), offene Buchung ohne Schicht (ohne), bezahltes leeres Bett (leer). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
+     61,
      97,
-     123,
+     "unterkunftBefund: Zeilen überbelegt rot, 'Buchung beenden?' orange (nur Vorschlag, nichts beendet), Bett bezahlt und leer orange; Hotfix unterkunftBefund1215; Aktion Unterkunft öffnen. Keine Schreibung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     98,
+     124,
      "leerstaende: deterministische Ids unterkunft:<kurzHash>:bett_leer|buchung_ohne_schicht für das Ereignis-Journal (N4), ohne Namen/Beträge; nur Rückgabe, das Schreiben ins Journal geschieht anderswo. Ereignis-Quelle für ein Ablauf Leerstand."
     ]
    ]
   },
   "src/modules/zwillingRegler/verhalten/useBandHandeln.js": {
-   "lignes": 65,
+   "lignes": 66,
    "tranches": [
     [
      1,
-     32,
-     "Kopf Fähigkeit 9 Handeln, Schalter zwilling:band_handeln_1213 (bandHandelnAn, Fehler = AUS); bandHandelnUebung blockiert bei DEMO/Global-Demo/Harnisch/Demo-Welt (im Zweifel blockiert); verlaufHat prüft im Verlauf, ob die Aktion schon lief (unvollständig = Exception)."
+     33,
+     "Kopf Fähigkeit 9 Handeln, Schalter zwilling:band_handeln_1213 (bandHandelnAn, Fehler = AUS); bandHandelnUebung blockiert bei DEMO/Global-Demo/Harnisch/Demo-Welt (im Zweifel blockiert); verlaufHat prüft im Verlauf, ob die Aktion schon lief (unvollständig = Exception). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     33,
-     65,
-     "bandHandelnLauf: ohne Schalter/Band/Fakt null; Vorprüfung bandHandelnPruefen ohne Netz, dann eineHandLesen (lib/ketten/eineHand.js, die eine Hand = Stufe 3), erneute Prüfung, bandHandelnAusfuehren schreibt über die Modul-Schreibung mit Verlauf und Rückgängig; useBandHandeln löst es per useEffect beim Anzeigen der Bande aus (Ereignis = Schirm offen, nicht Server). Autonome Ausführung nur client-seitig, wenn ein Mensch den Schirm öffnet."
+     34,
+     66,
+     "bandHandelnLauf: ohne Schalter/Band/Fakt null; Vorprüfung bandHandelnPruefen ohne Netz, dann eineHandLesen (lib/ketten/eineHand.js, die eine Hand = Stufe 3), erneute Prüfung, bandHandelnAusfuehren schreibt über die Modul-Schreibung mit Verlauf und Rückgängig; useBandHandeln löst es per useEffect beim Anzeigen der Bande aus (Ereignis = Schirm offen, nicht Server). Autonome Ausführung nur client-seitig, wenn ein Mensch den Schirm öffnet. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -426,7 +426,7 @@
     [
      69,
      126,
-     "zieleIstBefund: Ziele der letzten 28 Tage; erfasst 'erreicht' aber Aufgaben ausser Frist = rot (Widerspruch), überfällig oder ohne Urteil (QUELLEN_MESSEN.ziele) orange; keine Aktion, keine Schreibung, kein Regler."
+     "zieleIstBefund: Ziele der letzten 28 Tage; erfasst 'erreicht' aber Aufgaben ausser Frist = rot (Widerspruch), überfällig oder ohne Urteil (QUELLEN_MESSEN.ziele) orange; keine Aktion, keine Schreibung, kein Regler. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -451,7 +451,7 @@
     [
      68,
      99,
-     "React-Komponente WirkungVorab unter '+ Mitarbeiter': zeigt Besetzung fehlt vorher → nachher und geplante Stunden, Hinweis ArbZG erst nach Wahl; CSS zvs-. Nur Anzeige vor dem Klick, schreibt nichts, kein Stufenbezug. · Nachgelesen 18.12 (Diff seit 51c790cd43): FIX-VITESSE 1216 (perf:wochenplan_impakt_1216) — nur die eine Person « als ob » (personWirkungSchnell). Rein, nur Anzeige."
+     "React-Komponente WirkungVorab unter '+ Mitarbeiter': zeigt Besetzung fehlt vorher → nachher und geplante Stunden, Hinweis ArbZG erst nach Wahl; CSS zvs-. Nur Anzeige vor dem Klick, schreibt nichts, kein Stufenbezug. · Nachgelesen 18.12 (Diff seit 51c790cd43): FIX-VITESSE 1216 (perf:wochenplan_impakt_1216) — nur die eine Person « als ob » (personWirkungSchnell). Rein, nur Anzeige. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -606,22 +606,22 @@
    ]
   },
   "src/modules/zwillingZustand/zustand.js": {
-   "lignes": 171,
+   "lignes": 226,
    "tranches": [
     [
      1,
      62,
-     "Ein Zustand (zwilling:ein_zustand_1213): GESCHUETZT-Regeln (lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen, lohn_pruefung, krankmeldung) nur an Inhaber und ohne katalog_id — Schutz, Lohn — D-LOHN; FELDER-Whitelist; zustandSetzen/Abonnieren; faktAlsEintrag formt Server-Fakt (quelle netz/ereignis/kompass) zur Eintragsform, Netz-Fakt zeigt Ablaufname und Schritt nr/anzahl."
+     "Ein Zustand (zwilling:ein_zustand_1213): GESCHUETZT-Regeln (lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen, lohn_pruefung, krankmeldung) nur an Inhaber und ohne katalog_id — Schutz, Lohn — D-LOHN; FELDER-Whitelist; zustandSetzen/Abonnieren; faktAlsEintrag formt Server-Fakt (quelle netz/ereignis/kompass) zur Eintragsform, Netz-Fakt zeigt Ablaufname und Schritt nr/anzahl. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      63,
      123,
-     "zustandMischen fügt Server-Fakten der eigenen Profile zur lokalen Liste; zustandNurServer (Q2 zwilling:q2_konzept_1213) nur Server-Liste; messungAus baut aus gemessenen Regeln die Fakten mit katalog_id aus REGEL_ANKER, objekt_art/ref (objektFuerFakt unter conceptResteAn), inhaber je Regel."
+     "zustandMischen fügt Server-Fakten der eigenen Profile zur lokalen Liste; zustandNurServer (Q2 zwilling:q2_konzept_1213) nur Server-Liste; messungAus baut aus gemessenen Regeln die Fakten mit katalog_id aus REGEL_ANKER, objekt_art/ref (objektFuerFakt unter conceptResteAn), inhaber je Regel. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      124,
-     171,
-     "Veröffentlichung höchstens einmal je Minute und nur bei geänderter Messung: zustandBeobachten plant, zustandJetztMelden ruft über das Tor RPC zwilling_fakten_melden (p_quelle kompass). Läuft im Browser des angemeldeten Nutzers, kein Server-Cron; ohne geöffnete App keine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     226,
+     "Veröffentlichung höchstens einmal je Minute und nur bei geänderter Messung: zustandBeobachten plant, zustandJetztMelden ruft über das Tor RPC zwilling_fakten_melden (p_quelle kompass). Läuft im Browser des angemeldeten Nutzers, kein Server-Cron; ohne geöffnete App keine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -656,7 +656,7 @@
    ]
   },
   "supabase/functions/admin-accounts/index.ts": {
-   "lignes": 1274,
+   "lignes": 1306,
    "tranches": [
     [
      1,
@@ -685,28 +685,28 @@
     ],
     [
      611,
-     760,
-     "invite: E-Mail/Rolle prüfen, Dispositions-Konto braucht bekanntes Profil, Akte mit bestätigtem Konto = 409, ausgetretene Akte = 409; Testadressen ohne Mail auf Staging (JOSAN_EINLADUNG_OHNE_MAIL); sonst einladungOderSupabase (inviteUserByEmail oder Graph); Fehler 429 Versandlimit, 409 Konto besteht, 400 sonst."
+     762,
+     "invite: E-Mail/Rolle prüfen, Dispositions-Konto braucht bekanntes Profil, Akte mit bestätigtem Konto = 409, ausgetretene Akte = 409; Testadressen ohne Mail auf Staging (JOSAN_EINLADUNG_OHNE_MAIL); sonst einladungOderSupabase (inviteUserByEmail oder Graph); Fehler 429 Versandlimit, 409 Konto besteht, 400 sonst. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     761,
-     913,
-     "invite Fortsetzung: nie bestätigte Altkonten derselben Akte löschen, profiles upsert (drole nur für disposition, aktiv true), bei Fehler neues Auth-Konto zurücknehmen; Spur zugang_eingeladen; reinvite: nur unbestätigte Konten, recovery-Link über einladungOderSupabase, Spur einladung_erneut_gesendet."
+     763,
+     917,
+     "invite Fortsetzung: nie bestätigte Altkonten derselben Akte löschen, profiles upsert (drole nur für disposition, aktiv true), bei Fehler neues Auth-Konto zurücknehmen; Spur zugang_eingeladen; reinvite: nur unbestätigte Konten, recovery-Link über einladungOderSupabase, Spur einladung_erneut_gesendet. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     914,
-     1057,
-     "setRole (nur bestehende Dispositions-Konten, nicht sich selbst, drole aus ALLOWED, Spur rollen_geaendert); setDroles (mehrere Profile, eigene Admin-Rolle nicht entziehbar, vorher_droles-Abgleich 409 veraltet); resetPassword: temporäres Passwort mit passwortTor oder Link per Mail, Spur ohne Passwort."
+     918,
+     1063,
+     "setRole (nur bestehende Dispositions-Konten, nicht sich selbst, drole aus ALLOWED, Spur rollen_geaendert); setDroles (mehrere Profile, eigene Admin-Rolle nicht entziehbar, vorher_droles-Abgleich 409 veraltet); resetPassword: temporäres Passwort mit passwortTor oder Link per Mail, Spur ohne Passwort. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     1058,
-     1147,
+     1064,
+     1153,
      "setActive (nicht sich selbst, Reaktivierung ausgetretener Akte 409, 404 bei unbekannter Id, Spur zugang_aktiviert/deaktiviert); delete (nicht sich selbst, Auth zuerst löschen, dann profiles, Fehler werden gesagt, Spur zugang_geloescht)."
     ],
     [
-     1148,
-     1274,
-     "kontoUmhaengen: nur Mitarbeiter-Konto, vorher-Abgleich, Ziel-Akte ohne anderes Konto und nicht ausgetreten, update mitarbeiter_id, Spur konto_umgehaengt; Fallback Unbekannte Aktion; Deno.serve mit CORS; einladungOderSupabase lädt _shared/einladungMs.js nur bei Schalter auth:einladung_ms_1203, msFehlerAntwort 502 ohne stillen Rückfall."
+     1154,
+     1306,
+     "kontoUmhaengen: nur Mitarbeiter-Konto, vorher-Abgleich, Ziel-Akte ohne anderes Konto und nicht ausgetreten, update mitarbeiter_id, Spur konto_umgehaengt; Fallback Unbekannte Aktion; Deno.serve mit CORS; einladungOderSupabase lädt _shared/einladungMs.js nur bei Schalter auth:einladung_ms_1203, msFehlerAntwort 502 ohne stillen Rückfall. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

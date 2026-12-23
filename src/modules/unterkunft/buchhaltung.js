@@ -16,8 +16,8 @@
 //     besoin d'un lit) × leurs nuits × le prix moyen par nuit mesuré sur la
 //     période (sinon `regeln.prognosePreisNacht`, marqué « geschätzt »).
 // ============================================================
-import { clean } from "../../lib/format.js";
-import { berlinTagPlus } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js"; import { csvFeld } from "../../lib/export/datev.js";   // A6 23.12 : LE csvFeld de la maison (un nom qui commence par « = » n'est pas une formule)
+import { berlinTagPlus, heuteIso } from "../../lib/dates.js";
 import { kwAus, kwVon, kwSchluessel, kwVerschieben, kwLabel } from "../gemeinsam/modulNavigation.js";
 import { sollKostenMonat, koepfeAm, monatsKostenAm } from "./logic.js";
 import { ukBedarf, haeuserInDerNaehe, naeheSuchLink, routenLink } from "./ukBedarf.js";
@@ -128,7 +128,7 @@ export function gruppieren(naechte = [], achse = "monat") {
  * (marqué « geschätzt »), sinon 0 (marqué « ohne Preis »).
  */
 export function prognoseGegenIst({ von, bis, naechte = [], weeks = [], unterkuenfte = [], mitarbeiter = [],
-  baustellenAdr = {}, regeln = null } = {}) {
+  baustellenAdr = {}, regeln = null, heute = heuteIso() } = {}) {
   const alleKosten = naechte.reduce((s, n) => s + n.kosten, 0);
   const preis = naechte.length ? alleKosten / naechte.length : (+(regeln && regeln.prognosePreisNacht) || 0);
   const preisQuelle = naechte.length ? "gemessen" : preis ? "geschätzt" : "ohne Preis";
@@ -138,13 +138,16 @@ export function prognoseGegenIst({ von, bis, naechte = [], weeks = [], unterkuen
   for (let i = 0; k && i < 60; i++, k = kwVerschieben(k, 1)) {
     const s = kwSchluessel(k);
     const bed = ukBedarf({ kw: k, weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln });
-    const planNaechte = bed.personen.filter((p) => p.status !== "ohne_bedarf").reduce((a, p) => a + p.naechte, 0);
+    const planNaechte = bed.personen.filter((p) => p.status !== "ohne_bedarf")
+      .reduce((a, p) => a + p.tage.filter((t) => t >= tag(von) && t <= tag(bis)).length, 0);   // A4 23.12 : la KW 49 ou 53 à cheval sur deux mois comparait 7 jours de plan à 4 jours de nuits
     const ist = naechte.filter((n) => n.kw === s);
     const istKosten = R2(ist.reduce((a, n) => a + n.kosten, 0));
     const prognose = R2(planNaechte * preis);
     wochen.push({ kw: s, label: kwLabel(k), planNaechte, prognose, istNaechte: ist.length, istKosten,
-      abweichung: R2(istKosten - prognose),
-      abweichungPz: prognose ? Math.round(((istKosten - prognose) / prognose) * 1000) / 10 : null });
+      // A4 23.12 : une semaine qui court ou qui vient n'a pas d'« Ist » : ses nuits sont réservées, pas passées — pas d'écart
+      stand: bed.tage[0] > heute ? "kommt" : bed.tage[6] >= heute ? "laeuft" : "vorbei",
+      abweichung: bed.tage[6] >= heute ? null : R2(istKosten - prognose),
+      abweichungPz: bed.tage[6] >= heute ? null : prognose ? Math.round(((istKosten - prognose) / prognose) * 1000) / 10 : null });
     if (s === ende) break;
   }
   return { preisProNacht: R2(preis), preisQuelle, wochen };
@@ -182,22 +185,21 @@ export function freiePlaetze(u, tage = [], zuordnungen = []) {
 }
 
 const zahlDe = (x) => (x == null ? "" : String(R2(x)).replace(".", ","));
-const csvFeld = (v) => { const s = v == null ? "" : String(v); return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 
 /** Export CSV (Semikolon, Dezimalkomma) eines Récapitulatifs. */
 export function buchhaltungCsv(zeilen = [], achse = "monat") {
   const titel = (BUCHHALTUNG_ACHSEN[achse] || BUCHHALTUNG_ACHSEN.monat).titel;
   const kopf = [titel, "Nächte", "Personen", "Betten", "Kosten €", "€ pro Nacht", "€ pro Person"];
   return [kopf, ...zeilen.map((z) => [z.schluessel, z.naechte, z.personen, z.betten, zahlDe(z.kosten),
-    zahlDe(z.kostenProNacht), zahlDe(z.kostenProPerson)])].map((r) => r.map(csvFeld).join(";")).join("\n") + "\n";
+    zahlDe(z.kostenProNacht), zahlDe(z.kostenProPerson)])].map((r) => r.map((f) => csvFeld(f)).join(";")).join("\n") + "\n";
 }
 
 /** Export CSV der Prognose gegen Ist. */
 export function prognoseCsv(prog) {
   const kopf = ["KW", "Plan-Nächte", "Prognose €", "Ist-Nächte", "Ist €", "Abweichung €", "Abweichung %"];
   return [kopf, ...(prog.wochen || []).map((w) => [w.kw, w.planNaechte, zahlDe(w.prognose), w.istNaechte,
-    zahlDe(w.istKosten), zahlDe(w.abweichung), w.abweichungPz == null ? "" : zahlDe(w.abweichungPz)])]
-    .map((r) => r.map(csvFeld).join(";")).join("\n") + "\n";
+    zahlDe(w.istKosten), w.abweichung == null ? "" : zahlDe(w.abweichung), w.abweichungPz == null ? "" : zahlDe(w.abweichungPz)])]
+    .map((r) => r.map((f) => csvFeld(f)).join(";")).join("\n") + "\n";
 }
 
 // ------------------------------------------------------------

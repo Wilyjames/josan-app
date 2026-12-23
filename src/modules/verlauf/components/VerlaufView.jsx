@@ -23,7 +23,7 @@ import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.
 import { berlinZeit, berlinDatum, DAYS, heuteIso } from "../../../lib/dates.js";
 // 05.09.2026 · S69 — les bornes de calendrier d'une période nommée.
 import { verlaufSpanne, mitKorrekturenDerSpanne, verlaufHeuteFelder } from "../zeitraum.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { ROLLEN_WORT as DROLE_LABEL } from "../wer.js"; import { rolleWort } from "../wer.js";   // rolleWort : aussi le nom de rôle du serveur (« geschaeftsfuehrung »)
 import { downloadText } from "../../../lib/files.js";
 // 05.09.2026 · S69 — le jour du filtre se choisit avec le champ de date de
 // la maison, comme partout ailleurs (DatumFeld, Wortlaut 04.09).
@@ -395,7 +395,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
     const datei = verlaufCsvDatei(verlaufCsvDateiname(heuteIso(), gefiltert.length, quelle.length),
       verlaufCsvText(gefiltert, (e) => [
         berlinZeit(e.ts), dLabel(e.domaene), aktionLabel(e.aktion),
-        [werName(personText(e.akteur)), werMail(personText(e.akteur))].filter(Boolean).join(" · "), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "",   // 050-F6 : le NOM comme à l'écran (wer.js), l'adresse seule suit en second
+        [werName(personText(e.akteur)), werMail(personText(e.akteur))].filter(Boolean).join(" · "), e.rolle ? tt(rolleWort(e.rolle)) : "",   // 050-F6 : le NOM comme à l'écran (wer.js), l'adresse seule suit en second
         personText(e.vorher), personText(e.nachher), personText(e.grund),
         // n°136 : la colonne « Bezug » de l'export sortait l'UUID nu, comme l'écran.
         bezugText(e),
@@ -561,7 +561,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                             ? <span className="vlf-wer-m mono">{werMail(personText(e.akteur))}</span>
                             : null}
                         </>
-                      : tt("System")}{e.rolle && personText(e.akteur) !== (DROLE_LABEL[e.rolle] || e.rolle) ? ` · ${tt(DROLE_LABEL[e.rolle] || e.rolle)}` : ""}{/* AUD-E1 05.11.2026 : auteur = profil (compte sans nom, lib/verlauf.js#eintragBauen) → le profil ne se dit pas deux fois */}</span>
+                      : tt("System")}{e.rolle && personText(e.akteur) !== (rolleWort(e.rolle)) ? ` · ${tt(rolleWort(e.rolle))}` : ""}{/* AUD-E1 05.11.2026 : auteur = profil (compte sans nom, lib/verlauf.js#eintragBauen) → le profil ne se dit pas deux fois */}</span>
                     {/* n°136 : `bezugText` et non `refText` — quand `ref` ne porte
                         qu'un UUID, le sujet se lit dans `details`. Corrigé ici, à
                         la lecture, donc les 158 entrées déjà écrites en profitent. */}

@@ -37,17 +37,17 @@
 //  LE STATUT EST DANS SA PASTILLE, jamais dans un pictogramme de bouton (le
 //  « faux vert du pictogramme » a déjà coûté une revue).
 // ============================================================
-import { tt } from "../../../i18n.js"; import { SchrittZurueckziehen } from "./KetteSteuerung.jsx";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { tt } from "../../../i18n.js"; import { SchrittZurueckziehen } from "./KetteSteuerung.jsx"; import ErsatzWeiter, { GewaehltHier } from "./ErsatzWeiter1223.jsx";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import { gleicherName } from "../../../lib/format.js";
 import { OHNE_TUER } from "../../../lib/ketten/kette.js";
 // `KETTEN_SCHRITT_ANKER` n'est PAS importé ici, et c'est voulu : le juge du
 // registre des écrans lit les SOURCES et ne sait pas interpoler une constante.
 // L'ancre d'étape se pose donc en LITTÉRAL (`"kette.schritt-" + s.code`), et
 // c'est le banc de rendu qui croise le littéral contre la constante — un
 // préfixe changé d'un côté rougit l'autre.
-import { KETTEN_KANDIDAT_ANKER } from "../anker.js";
+import { KETTEN_KANDIDAT_ANKER } from "../anker.js"; import { RUHE_WORT } from "../ersatzRuhe1223.js";
 import {
-  SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT, KETTE_STAND_WORT, STAND_FARBE,
+  KETTE_GESTARTET, SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT, KETTE_STAND_WORT, STAND_FARBE,
   SICHTBAR_WORT, SICHTBAR_FARBE, VERFUEGBAR_WORT, VERFUEGBAR_FARBE,
   QUELLE_WORT, QUELLE_UNGELESEN, SCHIRM_WORT, fehlerText, TUER_WORT, BEREICH_WORT, GESPERRT_WORT, VORBEDINGUNG_WORT,
 } from "../wortlaut.js";
@@ -80,7 +80,7 @@ export default function ErsatzVorbereiten({
   onErsatzWaehlen = null, onStart = null, onJa = null,
   onSchrittAusfuehren = null, onSchrittZurueckziehen = null,
   // 02.10.2026 · le titre de la chaîne montrée, quand ce n est pas l absence.
-  titel = null,
+  titel = null, laeuft = false,   // A1 23.12 : un geste s'enregistre → les boutons se grisent (l'hôte ignorait le clic sans un mot)
 }) {
   const ktx = kontext && typeof kontext === "object" ? kontext : null;
   const schritte = (vorschau && Array.isArray(vorschau.schritte)) ? vorschau.schritte : [];
@@ -90,8 +90,8 @@ export default function ErsatzVorbereiten({
       ? kette.schritte.find((x) => x && x.code === code) : null;
     return s || null;
   };
-
-  return (
+  const kern = schritte.find((s) => s && s.kern), kernStand = kern && standVon(kern.code), kernJa = !!(kernStand && (kernStand.freigabe || kernStand.stand === "erledigt"));   // A1 23.12 : le oui du noyau est inscrit → « … und Kette starten » n'a plus rien à faire
+  const gewaehlt = (k) => !!(kette && ktx && ktx.ersatz && gleicherName(k.name, ktx.ersatz)); return (
     <div className="kf-liste" data-anker="kette.vorschau" data-testid="kette-ersatz-vorbereiten">
 
       {/* ── L'EN-TÊTE. L'absent, le chantier et la date sont des DONNÉES, pas
@@ -103,7 +103,7 @@ export default function ErsatzVorbereiten({
             <span className={"kf-chip " + ((zaehler.fehlgeschlagen.anzahl || zaehler.stand === "abgebrochen") ? "rot"
               : zaehler.blockiert.anzahl ? "blau"
                 : zaehler.stand === "erledigt" ? "gruen" : "orange")}>{/* FAUTE-A2-partiels-18 (13.11) : une chaîne interrompue est ROUGE */}
-              {tt(KETTE_STAND_WORT[zaehler.stand] || STAND_WORT[zaehler.stand] || zaehler.stand)}{/* FAUTE-A2-partiels-18 : le mot de la chaîne, pas son code */}
+              {kernJa && zaehler.stand === "vorbereitet" ? tt(KETTE_GESTARTET) : tt(KETTE_STAND_WORT[zaehler.stand] || STAND_WORT[zaehler.stand] || zaehler.stand)}{/* FAUTE-A2-partiels-18 : le mot de la chaîne, pas son code */}
             </span>)}
         </div>
         {!!ktx && (
@@ -122,7 +122,7 @@ export default function ErsatzVorbereiten({
           </div>)}
         {!!(dossier && dossier.sichtbarkeit) && (
           <div className="kf-item-g">{quelle(dossier.sichtbarkeit.quelle)}</div>)}
-      </div>
+      </div>{!!(onErsatzWaehlen || onStart) && <ErsatzWeiter ersatz={ktx ? ktx.ersatz : ""} kette={kette} schritte={schritte} kernJa={kernJa} />}
 
       {/* ── LES CANDIDATS ET LEUR « WARUM ». `null` n'est pas `[]` : une source
           non lue se dit, et ne se montre jamais comme « personne ». ── */}
@@ -141,16 +141,16 @@ export default function ErsatzVorbereiten({
               <div className="kf-item-g">{tt(SCHIRM_WORT.keineKandidaten)}</div>
             </div>)}
           {kandidaten.kandidaten.map((k) => (
-            <div key={k.name} className={"kf-item " + (VERFUEGBAR_FARBE[k.verfuegbarkeit] || "blau")}
+            <div key={k.name} className={"kf-item " + (k.arbzg && k.arbzg.length ? "orange" : VERFUEGBAR_FARBE[k.verfuegbarkeit] || "blau")}
               data-anker={KETTEN_KANDIDAT_ANKER + k.rang}>
               <div className="kf-item-h">
                 <b className="kf-item-t">{k.name}</b>
                 {/* ③ LA PASTILLE, PUIS SA SOURCE. */}
                 <span className={"kf-chip " + (VERFUEGBAR_FARBE[k.verfuegbarkeit] || "blau")}>
                   {tt(VERFUEGBAR_WORT[k.verfuegbarkeit] || k.verfuegbarkeit)}
-                </span>
+                </span>{gewaehlt(k) && <span className="kf-chip gruen" data-anker="kette.kandidat-gewaehlt">{tt("gewählt")}</span>}
               </div>
-              <div className="kf-item-g">{quelle(k.quelle)}</div>
+              <div className="kf-item-g">{k.verfuegbarkeit === "frei" ? tt(SCHIRM_WORT.freiOhneMeldung) : quelle(k.quelle)}</div>{!!(k.arbzg && k.arbzg.length) && (<div className="kf-item-g" data-anker="kette.kandidat-ruhe">⚠ {k.arbzg.map((r) => tt(RUHE_WORT[r] || r)).join(" · ")}</div>)}
               {/* LE RANG DU TITRE SE DIT : depuis le n°409, personne ne
                   disparaît de la liste, donc l'écran doit nommer pourquoi un
                   nom se trouve derrière les autres. */}
@@ -158,9 +158,9 @@ export default function ErsatzVorbereiten({
                 <div className="kf-item-g">{tt(SCHIRM_WORT.nachgereiht)}</div>)}
               {!!onErsatzWaehlen && (
                 <div className="kf-lt-akt no-print" style={{ marginTop: 6 }}>
-                  <button className="btn-ghost sm" onClick={() => onErsatzWaehlen(k.name)}>
+                  {gewaehlt(k) ? (kernJa ? null : <GewaehltHier />) : <button className="btn-ghost sm" disabled={laeuft} onClick={() => onErsatzWaehlen(k.name)}>
                     {tt(SCHIRM_WORT.waehlen)}
-                  </button>
+                  </button>}
                 </div>)}
             </div>))}
         </div>)}
@@ -209,7 +209,7 @@ export default function ErsatzVorbereiten({
                     {/* 07.10.2026 · clause 385 — LA PORTE QUI MANQUE SE DIT :
                         traduite et marquée, jamais confondue avec une porte. */}
                     {tt(SCHIRM_WORT.zielTor)}: {s.zielTor === OHNE_TUER
-                      ? <span className="kf-chip orange" data-anker="kette.ohne-tuer">{tt(OHNE_TUER)}</span>
+                      ? <span className="kf-chip orange" data-anker="kette.ohne-tuer" title={tt(OHNE_TUER)}>{tt("außerhalb der App")}</span>
                       : wort(TUER_WORT, s.zielTor)}
                     {/* 02.10.2026 · le NOM du profil, pas son code (« unterkunft »
                         s affichait tel quel), et chacun des porteurs. */}
@@ -224,10 +224,10 @@ export default function ErsatzVorbereiten({
                 {/* LE OUI, AVEC SON AUTEUR ET SON RANG — jamais un ordre déduit
                     de l'heure. */}
                 {!!(st && st.freigabe) && (
-                  <div className="kf-item-g">
+                  <div className="kf-item-g" title={"#" + st.freigabe.rang}>
                     {tt(SCHIRM_WORT.freigegebenVon)}: {st.freigabe.von}
                     {st.freigabe.rolle ? " · " + tt(DROLE_LABEL[st.freigabe.rolle] || st.freigabe.rolle) : ""}
-                    {" · "}#{st.freigabe.rang}
+
                   </div>)}
                 {/* LE MOTIF D'UN REFUS OU D'UN ÉCHEC. Il vient de la porte,
                     déjà en allemand et déjà traduisible ; l'écran ne le
@@ -243,18 +243,18 @@ export default function ErsatzVorbereiten({
                     réellement réversible (§10). */}
                 <div className="kf-lt-akt no-print" style={{ marginTop: 6 }}>
                   {!!onJa && !(st && st.freigabe) && (
-                    <button className="btn-ghost sm" onClick={() => onJa(s.code)}>
+                    <button className="btn-ghost sm" disabled={laeuft} onClick={() => onJa(s.code)}>
                       {tt(SCHIRM_WORT.jaGeben)}
                     </button>)}
                   {/* K3/fn-kette : l'étape EN ÉCHEC se reprend par « Schritt wiederholen » (KetteSteuerung, porte schrittWiederholen), pas ici. */}
                   {!!onSchrittAusfuehren && !!(st && st.freigabe) && stand !== "erledigt" && stand !== "fehlgeschlagen" && (
-                    <button className="btn-ghost sm" onClick={() => onSchrittAusfuehren(s.code)}>
+                    <button className="btn-ghost sm" disabled={laeuft} onClick={() => onSchrittAusfuehren(s.code)}>
                       {tt(stand === "fehlgeschlagen" || stand === "blockiert"
                         ? SCHIRM_WORT.wiederholen : SCHIRM_WORT.ausfuehren)}
                     </button>)}
                   {!!onSchrittZurueckziehen && stand === "erledigt" && s.umkehrbar && (
                     // D-2 (revue 11.11, TRANCHÉ) : la question et le motif obligatoire, comme « Kette abbrechen ».
-                    <SchrittZurueckziehen key={"zurueck-" + s.code} code={s.code} onZurueckziehen={onSchrittZurueckziehen} />
+                    <SchrittZurueckziehen key={"zurueck-" + s.code} code={s.code} laeuft={laeuft} onZurueckziehen={onSchrittZurueckziehen} />
                   )}
                 </div>
               </div>);
@@ -292,7 +292,7 @@ export default function ErsatzVorbereiten({
           {vorschau.sammel.eigenesJa.map((code) => {
             const s = schritte.find((x) => x.code === code);
             return s ? (
-              <div key={code} className="kf-item-g">{wort(SCHRITT_WORT, s.label)}{s.hand && s.hand.grund ? <span data-testid="kette-eine-hand" style={{ display: "block", marginTop: 3, fontStyle: "normal", fontSize: "var(--fs-xs, .78rem)", fontWeight: 400, lineHeight: 1.4, color: "var(--tx-muted)" }}>{tt(s.hand.grund)}{Number.isInteger(s.hand.stufe) ? ` · ${tt("Stufe")} ${s.hand.stufe}` : ""}</span> : null}</div>) : null;   /* Z1 fix 4 : pourquoi l'étape attend son oui (AUS : `hand` absent, la ligne d'hier) */
+              <div key={code} className="kf-item-g">{wort(SCHRITT_WORT, s.label)}{s.hand && s.hand.grund ? <span data-testid="kette-eine-hand" title={Number.isInteger(s.hand.stufe) ? `${tt("Stufe")} ${s.hand.stufe}` : undefined} style={{ display: "block", marginTop: 3, fontStyle: "normal", fontSize: "var(--fs-xs, .78rem)", fontWeight: 400, lineHeight: 1.4, color: "var(--tx-muted)" }}>{tt(s.hand.grund)}</span> : null}</div>) : null;   /* Z1 fix 4 : pourquoi l'étape attend son oui (AUS : `hand` absent, la ligne d'hier) */
           })}
         </div>)}
 
@@ -301,10 +301,10 @@ export default function ErsatzVorbereiten({
           couvre — sans quoi l'Einsatzleiter croirait avoir autorisé six gestes
           en cliquant une fois. ── */}
       {!!onStart && !schritte.length && <div className="kf-item blau"><div className="kf-item-g">{tt(SCHIRM_WORT.nichtBewertet)}</div></div>}
-      {!!onStart && !!schritte.length && (   /* revue 11.11 : pas de oui sans les étapes vues (§10) */
+      {!!onStart && !!schritte.length && !kernJa && (   /* revue 11.11 : pas de oui sans les étapes vues (§10) */
         <div className="kf-item" data-anker="kette.start">
           <div className="kf-lt-akt no-print">
-            <button className="btn-prim" onClick={onStart}>
+            <button className="btn-prim" disabled={laeuft} onClick={onStart}>
               {tt(SCHIRM_WORT.start)}
             </button>
           </div>

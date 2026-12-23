@@ -123,6 +123,7 @@ let gemeldet = false;
 export const SITZUNG_SCHONFRIST_MS = 5000;
 let erneuertOhneWirkung = 0; let sperreBis = 0; let erzwingen = false; let meldungen = 0;   // D5 (39, ma-erreichbarkeit tour 7 m2) : COMPTEUR de signalements, grâce comprise — ne change rien à la fonction ; dit à un lecteur qu'un 401 est passé PENDANT sa lecture (verwaltung/urlaubFreigabenLesen.js)
 
+let nurAusfall = false;   // 23.12 K11
 export function sitzungTotMeldungen() { return meldungen; }   /** Rendu (sitzungTotMelden) : `true` si c'est CE signalement qui a mis fin à la session. */
 export function sitzungTotMelden(jetzt = Date.now()) { meldungen += 1;
   if (gemeldet || jetzt < sperreBis) return false;
@@ -131,17 +132,22 @@ export function sitzungTotMelden(jetzt = Date.now()) { meldungen += 1;
   try {
     const s = typeof window !== "undefined" && window.storage;
     if (s && typeof s.sitzungBeenden === "function") {
-      erzwingen = erneuertOhneWirkung > 0;
+      erzwingen = erneuertOhneWirkung > 0; nurAusfall = false;
       const r = s.sitzungBeenden();
       if (r && typeof r.then === "function") r.then((beendet) => {
         erzwingen = false;
-        if (beendet === false) { erneuertOhneWirkung += 1; sperreBis = Date.now() + SITZUNG_SCHONFRIST_MS; gemeldet = false; }
+        if (beendet === false) { if (!nurAusfall) erneuertOhneWirkung += 1; nurAusfall = false; sperreBis = Date.now() + SITZUNG_SCHONFRIST_MS; gemeldet = false; }
         else if (beendet === true) erneuertOhneWirkung = 0;   // abgemeldet : der Riegel bleibt zu bis zur nächsten gelungenen Lesung (wie bisher)
       }, () => { erzwingen = false; erneuertOhneWirkung += 1; sperreBis = Date.now() + SITZUNG_SCHONFRIST_MS; gemeldet = false; });
     }
   } catch { /* un signalement ne doit jamais casser la lecture qui l'a levé */ }
   return true;
 }
+
+/** 23.12.2026 · K11 (`fix:sitzung_haengt_1223`) — le renouvellement n'a même pas REÇU de réponse (réseau coupé, 5xx, délai) : ce n'est pas un
+ *  « Refresh ohne Wirkung ». Compté comme tel, le 401 suivant fermait la session d'une personne dont le réseau venait de revenir. Le verrou
+ *  s'ouvre après la même Schonfrist, et le 401 suivant redemande UN renouvellement. Un refus du serveur, ou un renouvellement réussi sans effet, ferme comme avant. */
+export function sitzungNurAusfall() { nurAusfall = true; }
 
 /** Für `supabase.js#sitzungBeenden` : nach einem Refresh ohne Wirkung KEIN zweiter Refresh. */
 export function sitzungErzwungen() { return erzwingen; }

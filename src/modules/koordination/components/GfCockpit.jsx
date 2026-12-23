@@ -20,7 +20,7 @@ import { useQuery } from "@tanstack/react-query"; import { lvCockpitLesen, lvCoc
 // serait le défaut qu'elle vient de fermer, une marche plus haut.
 import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js";
 import { tt, activeLocale } from "../../../i18n.js"; import { archivAbrufen } from "../../../lib/archivAbruf.js"; import { periodeLabel, periodenKey, periodenTitel } from "../../statistik/logic.js"; import { periodeSchritt, gfCockpitPeriodeAn, GF_COCKPIT_PERIODEN } from "../gfPeriode.js";   // GF-06 (gf:cockpit_periode) : Monat / Quartal / Jahr au Zahlen-Cockpit
-import { euro, clean } from "../../../lib/format.js";
+import { euro, clean, prozent } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { normFin } from "../../../lib/geld.js"; import { firmenErgebnis, kostenPostenAus, baustellenVerdikt } from "../../statistik/firmenkosten.js"; import { useFirmenQuellen } from "../../statistik/firmenQuellen.js"; import { useStatistik } from "../../statistik/hooks.js"; import { useLohnPforte } from "../../statistik/lohnPforte.js"; import { lohnkostenRepository, LOHNKOSTEN_QK } from "../../statistik/lohnkosten.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../../ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../../ln/erloesSchichtRepository.js";   // GF-01 (07.11.2026) : l'Erlös zugeordnet à la Schicht, comme la Statistik
@@ -406,7 +406,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
               <JosanWahl className="inp" value={f.prioritaet} onChange={(e) => setF({ ...f, prioritaet: e.target.value })}>
                 {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
               </JosanWahl></label>
-            <label className="lbl">{tt("Deadline")}
+            <label className="lbl">{tt("Frist")}
               <DatumFeld className="inp" value={f.deadline} onChange={(e) => setF({ ...f, deadline: e.target.value })} /></label>
             <label className="lbl taa-breit">{tt("Titel")} *
               <input className="inp" value={f.titel} onChange={(e) => setF({ ...f, titel: e.target.value })} /></label>
@@ -518,7 +518,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
           <span className="grow" />{onPeriode && periode && (() => { const p = periode.periode; const titel = (a) => periodenTitel(periodenKey(a, p), p); const zurueck = periodeSchritt(periode.anker, p, -1), vor = periodeSchritt(periode.anker, p, 1); return (<span className="seg gf-periode" data-anker="koordination.gf.periode">{GF_COCKPIT_PERIODEN.map((x) => <button key={x} type="button" className={p === x ? "on" : ""} aria-pressed={p === x} onClick={() => onPeriode({ periode: x, anker: periode.anker })}>{tt(periodeLabel(x))}</button>)}<button type="button" title={titel(zurueck)} aria-label={titel(zurueck)} onClick={() => onPeriode({ periode: p, anker: zurueck })}>‹</button><b className="tnum">{titel(periode.anker)}</b><button type="button" title={titel(vor)} aria-label={titel(vor)} onClick={() => onPeriode({ periode: p, anker: vor })}>›</button></span>); })()}
           {/* Une marge calculee sur des zeros non mesures est un chiffre faux :
               la pastille se tait au lieu d'annoncer 0 %. */}
-          {!ohneLohn && !geldStumm && k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {String(k.marge).replace(".", ",")}%</span>}{!ohneLohn && !geldStumm && k.zuKassieren != null && <span className="kf-chip" data-anker="gf.zu-kassieren">{tt("Noch zu kassieren")} {geld(k.zuKassieren)}</span>}{!ohneLohn && !geldStumm && k.lohnkostenFehlen && <span className="kf-chip" title={k.lohnkostenFehlen.baustellen.join(", ")}>{k.lohnkostenFehlen.anzahl} {tt("Baustelle(n)")}: {tt("Lohnkosten fehlen")} — {tt("nicht in Gewinn und Marge")}</span>}
+          {!ohneLohn && !geldStumm && k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {prozent(k.marge)}</span>}{!ohneLohn && !geldStumm && k.zuKassieren != null && <span className="kf-chip" data-anker="gf.zu-kassieren">{tt("Noch zu kassieren")} {geld(k.zuKassieren)}</span>}{!ohneLohn && !geldStumm && k.lohnkostenFehlen && <span className="kf-chip" title={k.lohnkostenFehlen.baustellen.join(", ")}>{k.lohnkostenFehlen.anzahl} {tt("Baustelle(n)")}: {tt("Lohnkosten fehlen")} — {tt("nicht in Gewinn und Marge")}</span>}
           {(geldStumm || ohneLohn) && <span className="kf-chip" data-anker="koordination.gf.geld-nicht-gemessen">{tt("nicht gemessen")}</span>}
         </div>
         <div className="sec-b">
@@ -677,7 +677,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                       <span key={i} className={"gf-metrik" + (m.alarm ? " alarm" : "")}
                         data-regel={regel || undefined}
                         data-entscheidung={ids || undefined}>
-                        {m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert === NICHT_GEMESSEN_KACHEL ? tt(m.wert) : m.wert}</b></span>
+                        {m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert === NICHT_GEMESSEN_KACHEL ? tt(m.wert) : typeof m.wert === "number" ? m.wert.toLocaleString("de-DE") : m.wert}</b></span>
                     );
                   })}
                 </div>

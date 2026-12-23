@@ -1,0 +1,5 @@
+/* 23.12.2026 · MA-3 — « nicht geladen » (NichtGeladen.jsx) : der Satz, darunter « Erneut laden ». */
+.mx-nichtgeladen{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left}
+#tk-liste>.mx-nichtgeladen,#mt-bei>.mx-nichtgeladen{padding:4px 16px 16px}
+.mx-card.mx-nichtgeladen{padding:16px}
+.mx-ng-blatt{padding:24px 20px 28px}

@@ -1307,8 +1307,10 @@ export function qualitaetsZeilen(wb) {
   const proCode = new Map();
 
   for (const s of schichten) {
+    const gesperrt = new Set((s.a || []).map((it) => it.text));   // A1 23.12 : ce qui EMPÊCHE ne se redit pas en avertissement pour la même Schicht (« SiPo-Schein » comptait deux fois)
     for (const [ebene, liste] of [[EBENE.A, s.a], [EBENE.B, s.b], [EBENE.D, s.d]]) {
       for (const it of (liste || [])) {
+        if (ebene !== EBENE.A && gesperrt.has(it.text)) continue;
         // REVUE E1 : grouper par CODE SEUL fusionnait tous les verrous
         // documents sous une seule etiquette. Ils partagent le code
         // « dokument » mais portent chacun le NOM de leur certificat : deux

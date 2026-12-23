@@ -24,7 +24,7 @@ const ERSATZ = Object.freeze({
   "✓": "v", "✔": "v", "✗": "x", "✘": "x", "☐": "", "□": "", "▪": "•", "●": "•",
   "\u2009": " ", "\u202F": " ", "\u2011": "-", "\u2212": "-", "\u2010": "-",
   // Revue 11.11.2026 : alertes et coches en pictogramme, espaces typographiques.
-  "⚠": "!", "✅": "v", "☑": "v", "❌": "x", "❎": "x", "➜": "->", "➔": "->", "➡": "->", "⬅": "<-", "≈": "~",
+  "⚠": "!", "✅": "v", "☑": "v", "❌": "x", "❎": "x", "➜": "->", "▶": "»", "➔": "->", "➡": "->", "⬅": "<-", "≈": "~",
   "\u2002": " ", "\u2003": " ", "\u2004": " ", "\u2005": " ", "\u2006": " ", "\u2007": " ", "\u2008": " ", "\u200A": " ",
 });
 
@@ -38,7 +38,7 @@ const ERSATZ = Object.freeze({
 //  qu'une cellule ne se vide pas en silence.
 // ------------------------------------------------------------
 const UNSICHTBAR = /^(?:[\u200B-\u200D]|\u2060|\uFEFF|[\uFE00-\uFE0F]|\u20E3|[\u{1F3FB}-\u{1F3FF}]|[\u{E0020}-\u{E007F}])$/u;
-const PIKTOGRAMM = /^(?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}])$/u;
+const PIKTOGRAMM = /^(?:\p{Extended_Pictographic}|[▲△▴▼▽▾▸▹►◂◃]|[\u{1F1E6}-\u{1F1FF}])$/u;
 // Le cas courant (allemand, ASCII, cp1252) en UN test, sans tableau par texte.
 const ALLES_KODIERBAR = /^[\t\n\r\x20-\x7E\xA0-\xFF€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]*$/;
 

@@ -111,7 +111,7 @@ function Lage({ liste, h, stopp, netzMotor, netzHaelt, darf, darfStart = darf, l
   const kannStopp = darf && stopp.gelesen, wartet = h && h.wartet ? `${h.wartet} ${tt(h.wartet === 1 ? "wartet auf dein Ja" : "warten auf dein Ja")}` : "", weiter = tt(stoppWeiter({ motor: netzMotor !== false, netzHaelt }));
   const zurueck = h && [h.zurueck ? `${h.zurueck} ${tt("zurückgenommen")}` : "", h.fehler ? `${h.fehler} ${tt(h.fehler === 1 ? "hat nicht geklappt" : "haben nicht geklappt")}` : ""].filter(Boolean).map((x) => `, ${x}`).join("");
   const satz = !h ? tt("Was er heute getan hat, ist gerade nicht gelesen.")
-    : `${tt("Heute")}: ${zahl(h.getan, tt("Schritt erledigt"), tt("Schritte erledigt"))}${zurueck}${h.wartet === 0 ? `, ${tt("nichts wartet auf dich")}` : h.wartet && !meinsAuf ? `, ${wartet}` : ""}.`;
+    : `${tt("Heute")}: ${zahl(h.getan, tt("Schritt erledigt"), tt("Schritte erledigt"))}${zurueck}${h.wartet === 0 ? `, ${tt("kein Schritt des Zwillings wartet auf dich")}` : h.wartet && !meinsAuf ? `, ${wartet}` : ""}.`;
   return (
     <section className="zst-lage" data-steht={alle ? "" : undefined} data-anker="zst.lage">
       <div>

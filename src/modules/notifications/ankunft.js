@@ -16,9 +16,19 @@
 //  nouvelle information.
 // ============================================================
 
+import { berlinTag } from "../../lib/dates.js";
+
 /** L'identité d'une cloche pour l'œil : son id ET sa date d'émission. */
 export function ankunftSchluessel(n) {
   return n && n.id != null ? String(n.id) + "|" + String(n.created_at || "") : "";
+}
+
+/** A4 (23.12) : le canal « einmal am Tag gesammelt » ne rappelle pas pour chaque cloche d'un groupe (`signalGruppe`,
+ *  signale1216/anbindung.js) déjà annoncé et encore non lu ce jour-là. kritisch n'a pas de groupe : elle s'annonce toujours. */
+function gruppeBekannt(n, alle, gesehen, neu) {
+  if (!n.signalGruppe) return false;
+  const gleich = (x) => x !== n && x.signalGruppe === n.signalGruppe && berlinTag(x.created_at) === berlinTag(n.created_at);
+  return neu.some(gleich) || alle.some((x) => gleich(x) && gesehen.has(ankunftSchluessel(x)));
 }
 
 /**
@@ -34,7 +44,7 @@ export function neueAnkuenfte(gesehen, liste) {
     const s = ankunftSchluessel(n);
     const schonDa = naechste.has(s); for (const k of (n.signalEinmal && Array.isArray(n.signalEinmal.schluessel) ? n.signalEinmal.schluessel : [])) naechste.add(String(k)); if (schonDa) continue;   // lot T3-bis (décision M10 n° 75) : les sœurs d'une ligne repliée (clé T3 AN seulement) sont vues avec elle — celle qui reprend la place n'est pas une arrivée ; sans `signalEinmal` (AUS) : la ligne d'hier
     naechste.add(s);
-    if (gesehen && !n.gelesen_am) neu.push(n);
+    if (gesehen && !n.gelesen_am && !gruppeBekannt(n, alle, gesehen, neu)) neu.push(n);
   }
   neu.sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
   return { gesehen: naechste, neu };

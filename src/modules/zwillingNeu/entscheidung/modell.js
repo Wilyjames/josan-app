@@ -75,7 +75,7 @@ export function nachricht(e, w, { wochenTag, stand, ruf }) {
   const bett = w.schichten.map(id).filter(Boolean);
   const offen = w.hand.map((h) => ({ profil: h.profil, text: h.text }));
   if (/Unterkunft suchen/.test(w.bett) && !offen.some((x) => x.profil === "unterkunft")) offen.push({ profil: "unterkunft", name: "Unterkunft", z: "f", titel: "Bett fehlt", text: "Für diesen Weg ist kein Bett frei.", ids: bett });
-  if (w.fahrt.includes(NICHT)) offen.push({ profil: "fahrgemeinschaft", name: "Weg", z: "w", titel: "Fahrzeit nicht gelesen", text: "Ob die Person rechtzeitig ankommt, ist noch zu klären.", ids: bett });
+  if (w.fahrtOffen) offen.push({ profil: "fahrgemeinschaft", name: "Weg", z: "w", titel: w.fahrt.includes(NICHT) ? "Fahrzeit nicht gelesen" : "Fahrzeit noch nicht geprüft", text: "Ob die Person rechtzeitig ankommt, ist noch zu klären.", ids: bett });
   for (const p of w.personen) for (const t of p.offen) offen.push({ profil: "einsatzleiter", name: "Qualifikation", z: "w", titel: `${p.name}: ${t}`, text: `${p.name}: ${t}` });
   return { kanal: "josan-planspiel", v: 1, art: "uebernehmen", ruf, titel: `${e.titel}: ${w.titel}`.slice(0, 120), grund: e.warum || "", stand,
     schichten: mit.map((s) => ({ id: id(s), bau: s.baustelle, von: s.von, personen: s.personen.map(({ name, id: pid, funktion }) => ({ name, id: pid, funktion })), fahrzeug: s.fahrzeug })),
@@ -95,10 +95,13 @@ function mitTagen(f, heute) {
 }
 function wegAus(o, i, kosten, auto, heute) {
   const f = lesen(o), geld = typeof kosten === "function" ? kosten(f.schichten) : null, zeile = (l) => (l.length ? l.join("; ") : f.ganz ? "" : NICHT);
+  // pas de temps de trajet lu : la distance déjà connue des Mehrkosten le dit, en estimation ; il reste à vérifier (fahrtOffen)
+  const roh = zeile(f.fahrten), fahrtOffen = roh.includes(NICHT), weg = fahrtOffen && typeof kosten === "function" && kosten.fahrt ? kosten.fahrt(f.schichten) : "";
+  const fahrt = !weg ? roh : roh === NICHT ? weg : roh.replace(/(Fahrzeit |Fahrt )?nicht gelesen/, weg);
   const hand = L(o.handarbeit).map((h) => ({ text: txt(h && h.text), profil: ORT_PROFIL[h && h.ort] || txt(h && h.ort) })).filter((h) => h.text && PROFILE.includes(h.profil) && !/^Im Wochenplan (eintragen|austauschen):/.test(h.text));
   const ohneBett = f.betten.some((b) => /Unterkunft suchen/.test(b)), offen = eins(f.personen.filter((p) => !p.sicher).flatMap((p) => (p.offen.length ? p.offen.flatMap((x) => x.split(/;\s*/)).filter(Boolean) : ["Zusage"])));
   return { nr: i + 1, huerde: huerdeVon(o), bedingung: bedingungVon(ohneBett, offen), offen, titel: wegTitel(o.titel, f.personen, [...new Map(f.schichten.filter((s) => s.fahrzeug).map((s) => [s.fahrzeug.name, s.fahrzeug])).values()], auto), zeitraum: heute ? tageVon(f.schichten.filter((s) => s.von != null).map((s) => berlin(s.von * 60000).tag), heute) : "", gerettet: o.gerettet ?? null, sicher: o.sicher ?? null, zuKlaeren: o.gerettet != null && o.sicher != null ? Math.max(0, Math.round((o.gerettet - o.sicher) * 10) / 10) : null,
-    personen: mitTagen(f, heute), fahrzeug: zeile(f.fahrzeuge), fahrt: zeile(f.fahrten), bett: zeile(f.betten), kosten: typeof kosten === "string" ? kosten : geld ? geld.zahl : NICHT, kostenDazu: geld ? geld.dazu : "",
+    personen: mitTagen(f, heute), fahrzeug: zeile(f.fahrzeuge), fahrt, fahrtOffen, bett: zeile(f.betten), kosten: typeof kosten === "string" ? kosten : geld ? geld.zahl : NICHT, kostenDazu: geld ? geld.dazu : "",
     schichten: f.schichten, hand, warum: L(o.warum).map(txt).filter(Boolean), neben: eins(L(o.nebenwirkungen).map((n) => `${fkt(n.text)}${n.stunden ? ` (${std(n.stunden)})` : ""}`)) };
 }
 

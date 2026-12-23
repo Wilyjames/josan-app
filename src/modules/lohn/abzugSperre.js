@@ -28,3 +28,34 @@ export function abzugSperreVon(abfragen = []) {
   if (qs.some((q) => q.isLoading)) return { art: "laedt", text: ABZUG_SPERRE_LAEDT };
   return null;
 }
+
+// ============================================================
+//  P7-LOHN · 23.12.2026 — UNE LECTURE TOMBÉE N'EST PAS « RIEN À RETENIR ».
+//  `sGet` ne lève pas : sur un 500, un délai ou un 401, il rend le miroir ou le repli `[]`. `isError` restait donc
+//  faux, et l'export comme la clôture partaient sans la retenue. Le registre des lectures tombées
+//  (lib/leseFehler.js) le sait : l'écran le lit (`useLeseFehler(LOHN_QUELLEN)`) et le donne ici.
+//  Aucun montant n'est calculé : la garde dit seulement si les sources du mois ont été lues.
+// ============================================================
+/** Les sources dont l'argent du mois dépend : retenues, absences payées, Sonderfälle, compte AZK. */
+export const LOHN_QUELLEN = Object.freeze(["state:sonstige_antraege", "state:fuelreq", "state:lohnabzug_fuhrpark",
+  "state:antraege", "state:lohnsonderfall", "state:lohneinstellungen", "state:azkeinstellungen", "state:azkkorrektur", "state:nachweis",
+  "app:stammdaten", "state:lohnsaetze", "state:conf", "state:conf2"]);   // A5 (23.12) : les taux et les Bestätigungen portent aussi le montant
+export const GRUNDLAGE_SPERRE_FEHLER = "Lohn-Grundlagen nicht geladen — Export, Abzug und Abschluss gesperrt, sonst wären Beträge falsch. Seite neu laden.";
+export const GRUNDLAGE_SPERRE_LAEDT = "Lohn-Grundlagen werden geladen — gleich noch einmal versuchen.";
+
+/** A5 (23.12, signalé par MA-3) : une semaine du mois non lue manque dans `einsaetze` ; le mois se lisait 0,00 €, « Keine Auffälligkeiten ». */
+export const PLAN_SPERRE_FEHLER = "Der Wochenplan dieses Monats ist nicht vollständig geladen — Export, Freigabe und Abschluss gesperrt, sonst fehlten Stunden. Seite neu laden.";
+
+/** La première raison de ne pas sortir ni fermer le mois, ou `null`. `abzug` : `abzugSperreVon(…)` ;
+ *  `leseFehler` : `leseFehlerFuer(LOHN_QUELLEN)` ; `azk` : `azkDatevSperre(…)` (le Brutto porte l'AZK-Geld partout, pas au seul DATEV). */
+export function lohnSperreVon({ abzug = null, leseFehler = null, azk = null, laedt = false, planFehlt = false } = {}) {
+  if (planFehlt) return { art: "fehler", text: PLAN_SPERRE_FEHLER, detail: "" };
+  if (abzug && abzug.art === "fehler") return abzug;
+  if (leseFehler) return { art: "fehler", text: GRUNDLAGE_SPERRE_FEHLER, detail: leseFehler.key || "" };
+  if (azk && azk.art === "fehler") return { art: "fehler", text: GRUNDLAGE_SPERRE_FEHLER, detail: azk.detail || "" };
+  if (abzug) return abzug;
+  return azk || laedt ? { art: "laedt", text: GRUNDLAGE_SPERRE_LAEDT } : null;
+}
+
+/** Ce qui reste dû sur un Vorschuss (une coupe partielle en a déjà pris une part). */
+export const offenerRest = (a) => (a && a.stand && a.stand.rest != null ? +a.stand.rest || 0 : +(a && a.betrag) || 0);

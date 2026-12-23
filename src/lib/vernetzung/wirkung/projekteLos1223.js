@@ -18,8 +18,8 @@ import { modellProjekt } from "../../../modules/projekte/nachtragModell.js";
 import { trackerAn } from "../../../modules/projekte/trackerEinstellungen.js";
 import { lnStandAktiv, lnVerbrauch, verbrauchKurz } from "../../../modules/projekte/lnStandMassgeblich.js";
 import { lnStandLesen, lnStandFuer } from "../../../modules/projekte/useLnStand.js";
+import { wer } from "../wer.js";   // la personne qui a dit Ja, jamais « Zwilling » en dur
 import { darfNachtrag } from "./projekteAuto1223.js";
-import { wer } from "../wer.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const RUECK = "Rückgängig (Zwilling)";

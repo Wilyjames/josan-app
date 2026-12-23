@@ -117,7 +117,7 @@
    "von": "DL.lohn.klaerungFall",
    "nach": "DL.lohn.freigabe",
    "art": "code",
-   "schreibt": "src/modules/lohn/klaerung.js:510",
+   "schreibt": "src/modules/lohn/klaerung.js:512",
    "liest": "src/modules/lohn/repository.js:602",
    "signal": "Klärung offen → klaerungSperre bloque la Freigabe ; geklärt → la Freigabe passe"
   },
@@ -125,7 +125,7 @@
    "von": "DL.lohn.vorschussEntscheiden",
    "nach": "DL.lohn.vorschussAbziehen",
    "art": "code",
-   "schreibt": "src/modules/antraege/repository.js:655",
+   "schreibt": "src/modules/antraege/repository.js:657",
    "liest": "src/modules/lohn/components/LohnabzuegeTab.jsx:252",
    "signal": "glocke vorschuss_genehmigt an dispo:lohn (antraege/repository.js:657)"
   },
@@ -134,7 +134,7 @@
    "nach": "DL.lohn.lohnmonatAbrechnen",
    "art": "code",
    "schreibt": "src/modules/lohn/components/LohnabzuegeTab.jsx:367",
-   "liest": "src/modules/lohn/logic.js:826",
+   "liest": "src/modules/lohn/logic.js:838",
    "signal": "abzuege[] du Vorschuss lus par abzuegeJeMitarbeiter"
   },
   {
@@ -142,7 +142,7 @@
    "nach": "DL.lohn.lohnmonatAbrechnen",
    "art": "code",
    "schreibt": "src/modules/lohn/components/LohnabzuegeTab.jsx:92",
-   "liest": "src/modules/lohn/logic.js:746",
+   "liest": "src/modules/lohn/logic.js:758",
    "signal": "Kraftstoff-Abzug bestätigt lu par abzuegeJeMitarbeiter"
   },
   {
@@ -150,7 +150,7 @@
    "nach": "DL.lohn.lohnmonatAbrechnen",
    "art": "code",
    "schreibt": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:36",
-   "liest": "src/modules/lohn/logic.js:746",
+   "liest": "src/modules/lohn/logic.js:758",
    "signal": "décisions Fuhrpark confirmées lues par abzuegeJeMitarbeiter"
   },
   {
@@ -222,7 +222,7 @@
    "nach": "DL.lohn.bueroDatevExport",
    "art": "code",
    "schreibt": "src/modules/lohn/buero.js:710",
-   "liest": "src/modules/lohn/components/BueroTab.jsx:524",
+   "liest": "src/modules/lohn/components/BueroTab.jsx:525",
    "signal": "Büro-Monat geschlossen lu avant l'export DATEV (bueroExportOffenBestaetigt)"
   }
  ],

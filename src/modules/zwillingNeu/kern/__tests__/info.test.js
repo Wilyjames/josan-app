@@ -16,4 +16,12 @@ describe("les sept réponses", () => {
   it("toute la liste de l'exemple : jamais « undefined », jamais une date ISO, jamais un code de profil", () => {
     for (const profil of ["einsatzleiter", "fuhrpark", "chefin", "lohn"]) for (const e of wasLiegtBei({ profil, jetzt, teile: T }).eintraege) { const t = antworten(punktVon(e, jetzt)).antworten.map((a) => a.text).join(" | "); expect(t).not.toMatch(/undefined|null|NaN|\d{4}-\d{2}-\d{2}|\b(einsatzleiter|teamleiter|chefin)\b/); }
   });
+  it("les réponses du Planspiel (`lage`) passent d'abord ; ce qu'il dit manquer reste vide, jamais une valeur", () => {
+    const e = { id: "a", was: "Stelle unbesetzt", dran: "einsatzleiter", geste: "Wochenplan öffnen", ziel: { view: "plan" }, bis: "heute", warum: "alt", anzahl: 1, quelle: "Planspiel" };
+    const p = punktVon({ ...e, lage: { seit: "heute, 05:12 Uhr", bis: "heute, 18:00 Uhr: dann beginnt die Schicht", folge: "8 Std. fallen aus.", quelle: "Wochenplan", jetzt: true } }, jetzt);
+    expect(p).toMatchObject({ gruppe: "jetzt", seit: "heute, 05:12 Uhr", bis: "heute, 18:00 Uhr: dann beginnt die Schicht", warum: "alt", folge: "8 Std. fallen aus.", woher: "Wochenplan" });
+    const F = { stand: jetzt, faelle: [{ id: "c1", sorte: "Stelle unbesetzt", titel: "Stelle offen", zustand: "offen", zustaendig: "einsatzleiter", fristIso: `${tag(0)}T23:00`, lage: { seit: "Beginn nicht eingetragen", bis: "bis heute, 23:00 Uhr: dann beginnt die Schicht", fehlt: [{ frage: "seit", was: "Beginn" }] } }] };
+    const c = wasLiegtBei({ profil: "einsatzleiter", jetzt, teile: { ...T, FAELLE: F } }).eintraege.find((x) => x.ids.includes("c1"));
+    expect(c.lage).toMatchObject({ seit: "", bis: "heute, 23:00 Uhr: dann beginnt die Schicht" }); expect(antworten(punktVon(c, jetzt)).fehlt).toContain("seit");
+  });
 });

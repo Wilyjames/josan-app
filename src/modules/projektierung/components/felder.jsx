@@ -7,22 +7,19 @@
 //  `onWert` rend `false` quand le dossier refuse : le champ reprend alors la
 //  valeur d'avant.
 // ============================================================
+import { zahlLesen } from "../feldZahl.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
-const zahlLesen = (text) => {
-  const t = String(text ?? "").trim().replace(",", ".");
-  return t === "" || !Number.isFinite(Number(t)) ? undefined : Number(t);
-};
 const zahlText = (v) => (v == null || v === "" ? "" : String(v).replace(".", ","));
 
-export function ZahlFeld({ wert, onWert, anker, platzhalter, gesperrt }) {
+export function ZahlFeld({ wert, onWert, anker, platzhalter, gesperrt, km = false }) {
   const start = zahlText(wert);
   return (
     <input key={start} className="inp num" inputMode="decimal" data-anker={anker} defaultValue={start} placeholder={platzhalter == null ? "" : String(platzhalter)} disabled={gesperrt}
       onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }}
       onBlur={(e) => {
         const roh = e.target.value.trim();
-        const z = zahlLesen(roh);
+        const z = zahlLesen(roh, km);
         let ok = true;
         if (roh === "") { if (wert != null) ok = onWert(undefined); } else if (z === undefined) ok = false; else if (z !== wert) ok = onWert(z);
         if (ok === false) e.target.value = start;

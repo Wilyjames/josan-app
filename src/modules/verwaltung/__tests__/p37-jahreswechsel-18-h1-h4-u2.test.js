@@ -208,7 +208,7 @@ describe("P1 P37 · AN", () => {
         kontoOpts: () => ({ standard: 24, belegtDurch: {} }), faktenDa: true, wacheFehler: null, toast: () => {}, akteur: "Verwaltung", ...extra }));
       const html = await knopf({ m1: BELEG_H4(), m2: { jahr: 2027, anspruch: 24, genommen: 0 } });
       expect(html).toContain('data-testid="verwaltung-urlaub-jahreswechsel-alle"');
-      expect(html).toMatch(/1 Urlaubskonten stehen noch im Vorjahr/);
+      expect(html).toMatch(/1 Urlaubskonto steht noch im Vorjahr/);
       expect(await knopf({ m1: { jahr: 2027, anspruch: 24 } })).toBe("");
       expect(await knopf({ m1: BELEG_H4() }, { wacheFehler: "gesperrt" })).not.toContain("verwaltung-urlaub-jahreswechsel-alle");
     });

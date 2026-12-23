@@ -26,6 +26,7 @@
 //  BANC_BILDER=<dossier> : une capture par contexte. BANC_MESS=<fichier> : les mesures, une ligne par contexte.
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { lot11Zeilen, LOT11 } from "../../../modules/lohn/__tests__/_a5Lot11.js";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -43,11 +44,10 @@ const BASIS = "50274fbde6";   // la veille du lot M9 (30.11) — le rendu ⑥ et
 // aussi d'autres fichiers de src (ils ont leurs propres bancs ; ce banc ne modifie aucun fichier de paie). La garde juge donc :
 //   (a) le lot M9 lui-même, BASIS → M9_SPITZE : une ligne par fichier, className et commentaire seuls, rien d'autre dans src ;
 //   (b) la liste EXACTE des commits entre M9_SPITZE et BASIS_NEU sur les cinq JSX (NACH_M9 — un commit de plus rougit ici) ;
-//   (c) depuis BASIS_NEU = b5aedc6454 (le dernier d'entre eux) jusqu'à la pointe : la même règle qu'en (a).
+//   (c) depuis BASIS_NEU (le dernier d'entre eux) jusqu'à la pointe : la même règle qu'en (a).
 const M9_SPITZE = "9bba50fb6c";
-// 23.12 (A3-PERSONAL) : AbwesenheitenView.jsx passe le profil à la liste des changements (le motif seulement avec le droit) ; aucun fichier de paie dans ce commit.
-const BASIS_NEU = "b06737c9fb";
-const NACH_M9 = ["b06737c9fb", "b5aedc6454", "c57f6c1e13", "0666081097"];   // git log --no-merges M9_SPITZE..BASIS_NEU -- <les cinq JSX>, du plus récent au plus ancien
+const BASIS_NEU = "c7234f4d4a";   // A3-PERSONAL 23.12 : base déplacée après la première vue (LageZuerst) dans AbwesenheitenView, commits nommés (hors du site M9, l. 473 intacte)
+const NACH_M9 = ["c7234f4d4a", "a1b9c50236", "7bbb85cc5d", "0bd05a4f61", "315c749549", "745320bef2", "909e594831", "b5aedc6454", "c57f6c1e13", "0666081097"];   // git log --no-merges M9_SPITZE..BASIS_NEU -- <les cinq JSX>, du plus récent au plus ancien
 const lies = (rel) => fs.readFileSync(path.join(process.cwd(), rel), "utf8");
 const zeile = (rel, n) => (lies(rel).split("\n")[n - 1] || "").trim();
 /** 10.12 (rot-d) : la SEULE ligne qui porte `marke` (1-basé) — les citations de LohnBereich.jsx s'ancrent sur une marque, plus sur un
@@ -368,6 +368,11 @@ function hintFehlerPaieUnveraendert() { const b = git("show", `${BASIS}:src/styl
 // ---------------------------------------------------------------- ⑥ la garde d'invariance de la paie
 const JSX = [ZS, ZRZ, LAT, ABW, UAH];
 const basisDa = [BASIS, M9_SPITZE, BASIS_NEU].every((c) => git("cat-file", "-e", `${c}^{commit}`) != null);
+// A5 lot 11 (23.12) : dans ZuschlagSaetze.jsx, SEULE la typographie d'un texte change (« 2026 ; davor » → « 2026; davor »).
+// Le commit est nommé ici (comme NACH_M9) ; la ligne, elle, reste comparée mot pour mot à la base, au blanc devant « ; » et « : » près.
+// Il n'est accepté que si ses lignes sont, mot pour mot, celles de lohn/__tests__/fixtures/a5-lot11-1223.diff.txt ; a5-lot11-paie-unveraendert-1223 prouve qu'aucun montant ne bouge.
+const A5_LOT11 = lot11Zeilen(git) ? LOT11 : "aucun";
+const strichpunkt = (t) => t.replaceAll(" ; ", "; ").replaceAll("Inhaber-Entscheid : je", "Inhaber-Entscheid: je");
 // Une ligne de la pointe, ramenée à la base : la classe d'avant, sans le commentaire M9 de fin de ligne.
 const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").replace(/ {3}\/\/ M9 \(30\.11\) : .*$/, "")
   .replace('<div className="hint rot" role="alert" data-testid="vorschuss-nicht-lesbar">', '<div className="hint warn" role="alert" data-testid="vorschuss-nicht-lesbar">')
@@ -381,7 +386,7 @@ describe("⑥ garde d'invariance de la paie (condition de la coordination)", () 
       expect(p.length, `${rel} (${von} → ${bis}) : même nombre de lignes`).toBe(b.length);
       const anders = p.map((l, i) => (l !== b[i] ? i : -1)).filter((i) => i >= 0);
       expect(anders.length, `${rel} (${von} → ${bis}) : une seule ligne change`).toBeLessThanOrEqual(1);
-      for (const i of anders) expect(zurueck(p[i]), `${rel}:${i + 1} (${von} → ${bis}) : hors className et commentaire, la ligne est celle de la base`).toBe(b[i]);
+      for (const i of anders) expect(strichpunkt(zurueck(p[i])), `${rel}:${i + 1} (${von} → ${bis}) : hors className et commentaire, la ligne est celle de la base`).toBe(strichpunkt(b[i]));
     }
   };
   it("le diff des cinq JSX contre la base : une seule ligne chacun, et seuls le className et le commentaire changent", (ctx) => {
@@ -402,7 +407,7 @@ describe("⑥ garde d'invariance de la paie (condition de la coordination)", () 
     if (!basisDa) return ctx.skip(`une des bases ${BASIS}, ${M9_SPITZE}, ${BASIS_NEU} n'est pas dans ce dépôt`);
     // 10.12 (rot-d) : (a) le lot M9 (BASIS..M9_SPITZE) et (c) tout ce qui vient après la base déplacée (BASIS_NEU..HEAD) ;
     // les trois commits de l'audit Lohn 1208 entre les deux sont nommés en (b), ils ne sont pas le lot M9.
-    const eigene = [`${BASIS}..${M9_SPITZE}`, `${BASIS_NEU}..HEAD`].map((r) => git("log", "--no-merges", "--format=%H", r, "--", ...JSX)).join("\n").trim().split("\n").filter(Boolean); const geaendert = [...new Set(eigene.flatMap((c) => git("show", "--format=", "--name-only", c, "--", "src").trim().split("\n").filter(Boolean)))];   // M9 (30.11) : relecture M3 — les fichiers des SEULS commits P5 (ceux qui touchent les cinq JSX), pour qu'une fusion de P2/P3/train ne rougisse pas (hier : git diff de l'arbre contre la base, 34/35 sur l'union)
+    const eigene = [`${BASIS}..${M9_SPITZE}`, `${BASIS_NEU}..HEAD`].map((r) => git("log", "--no-merges", "--format=%H", r, "--", ...JSX)).join("\n").trim().split("\n").filter(Boolean).filter((c) => !c.startsWith(A5_LOT11)); const geaendert = [...new Set(eigene.flatMap((c) => git("show", "--format=", "--name-only", c, "--", "src").trim().split("\n").filter(Boolean)))];   // M9 (30.11) : relecture M3 — les fichiers des SEULS commits P5 (ceux qui touchent les cinq JSX), pour qu'une fusion de P2/P3/train ne rougisse pas (hier : git diff de l'arbre contre la base, 34/35 sur l'union)
     const erlaubt = [...JSX, "src/styles/refonte/__tests__/hint-err-warn-paie-chromium.test.js", "src/styles/refonte/__tests__/hint-fehler-paie-chromium.test.js"];
     expect(geaendert.filter((f) => !erlaubt.includes(f)), "rien d'autre dans src").toEqual([]);
   });
@@ -439,7 +444,7 @@ describe("⑥ garde d'invariance de la paie (condition de la coordination)", () 
         expect(p.length).toBe(b.length);
         expect(p[0], `${f.name} : le tableau des taux est rendu`).toMatch(/<table class="tbl tbl-karten">/);
         expect(p[0], `${f.name} : un taux « Heute » au moins`).toMatch(/data-lbl="Heute">\d/);
-        p.forEach((x, i) => expect(x, `${f.name} #${i} : même balisage, mêmes taux, mêmes Zuschläge`).toBe(b[i]));
+        p.forEach((x, i) => expect(strichpunkt(x), `${f.name} #${i} : même balisage, mêmes taux, mêmes Zuschläge`).toBe(strichpunkt(b[i])));
       }
       // le chemin d'erreur (état) n'est pas rendu par renderToStaticMarkup : il ne porte que tt(message) ; le message vient de
       // ../zuschlagSaetze.js (eingabePruefen, uezUmwandelnEintragen), inchangé (test précédent), et seule la classe a changé (diff).

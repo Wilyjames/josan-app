@@ -1201,9 +1201,9 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
             onClick={() => setRuheAuf(ruhe ? datum + "|" + ruheStatus : "")}>
             {ruhe ? tt("Trotzdem Bericht schreiben") : tt("Felder wieder einklappen")}
           </button>
-          {!ruhe && bloecke.length === 0 ? <p className="tb-hinweis">{tt("Für diesen Tag sind keine Aufgaben hinterlegt.")}</p> : null}
+          {!ruhe && bloecke.length === 0 ? <p className="tb-hinweis">{tt("In deinem Tagesbericht gibt es für diesen Tag keine eigenen Aufgabenfelder.")}</p> : null}
         </div>
-      ) : !imVoraus && bloecke.length === 0 ? <p className="tb-hinweis">{tt("Für diesen Tag sind keine Aufgaben hinterlegt.")}</p> : null}
+      ) : !imVoraus && bloecke.length === 0 ? <p className="tb-hinweis">{tt("In deinem Tagesbericht gibt es für diesen Tag keine eigenen Aufgabenfelder.")}</p> : null}
 
       {(() => {
         if (ruhe) return null;   // train11 : le jour sans travail n'a ni Geplant d'hier ni Cockpit à reprendre
@@ -1334,7 +1334,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
           {...(fach && fach.navi ? { auto: true } : {})}
           konflikt={stand === "konflikt"} onNeuLaden={neuLaden}
           onFertig={() => { box.current.fertig = true; speichern(); }}
-          naechster={naechster && naechster.fuer === datum ? naechster.ziel : null}
+          naechster={naechster && naechster.fuer === datum ? naechster.ziel : null} bleibtOffen={!!naechster && naechster.fuer === datum && !!serverTag && !tagErfasst(serverTag)}
           onNaechster={typeof onTagOeffnen === "function" ? (d) => onTagOeffnen(d) : undefined} />
       ) : nurLesen ? null : (
         <div className="tb-werkzeug">

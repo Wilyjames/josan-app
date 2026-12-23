@@ -5,7 +5,7 @@
    Pendant la prise (.mx-team-spricht) : la barre du chat (🗑 · ● 0:12 · niveaux · max. 2:00 · ■ · ➤) sur UNE rangée, en 360 comme
    au bureau ; ➤ est le disque vert ; l'erreur passe dessous. Preuve : werkzeug/sprache-team.cjs (390 / 820 / 1440). */
 .maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-wa-comp:has(>.spr-mikro)>.mx-sendb:disabled{display:none}
-.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-wa-comp>.spr-mikro{order:5;flex:0 0 auto;width:var(--sp-7);height:var(--sp-7);min-width:var(--sp-7);min-height:var(--sp-7);margin:0;padding:0;border:0;border-radius:50%;background:var(--mx-team-aktion-b);color:var(--mx-auf-nacht);font-size:var(--mx-fs-lg);line-height:1}
+.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-wa-comp>.spr-mikro{order:5;flex:0 0 auto;width:var(--sp-7);height:var(--sp-7);min-width:var(--sp-7);min-height:var(--sp-7);margin:0;padding:0;border:0;border-radius:50%;background:var(--mx-team-aktion-b);color:var(--mx-auf-nacht);font-size:var(--mx-fs-lg);line-height:1;justify-content:center}
 .maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-wa-comp:has(>.spr-fehler){flex-wrap:wrap}
 .maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-wa-comp>.spr-fehler{order:6;flex:1 1 100%}
 .maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-team-spricht{align-items:center}
@@ -17,3 +17,7 @@
 .maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht .spr-vorhoeren{flex:1 1 0;min-width:0}
 .maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht :is(.spr-max,.spr-status){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:24.99em){.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht .spr-max{display:none}}
+/* le micro : un dessin clair au milieu du rond (l'emoji était sombre sur le vert et dépassait) ; le triangle de lecture au milieu du sien */
+.maapp .mx-team-fil .mx-wa-comp>.spr-mikro{position:relative;-webkit-text-fill-color:transparent}
+.maapp .mx-team-fil .mx-wa-comp>.spr-mikro::before{content:"";position:absolute;inset:calc((100% - var(--sp-5)) / 2);background:var(--mx-auf-nacht);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3'/%3E%3C/svg%3E") center/contain no-repeat}
+.maapp .spr-play{display:grid;place-items:center;padding:0}

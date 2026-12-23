@@ -77,6 +77,9 @@
  border:1.5px solid var(--linie);border-radius:999px}
 .shell .main .kme .kme-ordnung .chip-pick.on::before{border-color:transparent;background:var(--hd-verlauf-prim)}
 .shell .main .kme .kme-ordnung .chip-pick:hover:not(:disabled)::before{border-color:var(--akzent)}
+/* 23.12 · CSS-BUERO lot 8 : le dessin 1211 donne déjà sa pastille au bouton ; ce second dessin la doublait et, en sombre,
+   couvrait « Tag » d'or sous une encre claire. */
+@media(min-width:641px){.shell .main [data-kf-design="1211"] .kme .kme-ordnung .chip-pick::before{content:none}}
 
 /* ============================================================
    ZERO-RESPONSIVE (b) (11.11.2026, banc agenten-responsive-planung :

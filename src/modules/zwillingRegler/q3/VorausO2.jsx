@@ -3,7 +3,7 @@
 //  (clé zwilling:q3_konzept_1213 ; AUS ou rien calculé : aucun nœud). Deux rangées de tuiles par KW à venir :
 //  la Machbarkeit (wochePruefen) et la Wochenprognose Kraftstoff (wochenPrognose). Lecture seule.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { nichtLesbar, gross } from "../../../lib/nichtLesbar1223.js";
 import { NICHT_GEMESSEN, machbarkeitKachel, kraftstoffKachel } from "./vorausO2.js"; import { nennerAn, nennerHinweis } from "../../../lib/hotfixAbdeckungNenner1215.js";
 
 export const Q3O_CSS = `
@@ -50,7 +50,7 @@ export default function VorausO2({ o2 }) {
       <div className="q3o-kopf"><h3 id="q3o-t">{tt("Machbarkeit und Kraftstoff")}</h3><span className="q3o-meta">{tt("Die kommenden Wochen im Plan")}</span></div>
       <div className="q3o-teil" data-teil="machbarkeit">
         <h4>{tt("Machbarkeit je KW")}</h4>
-        {m.stand === NICHT_GEMESSEN || !m.wochen.length ? <p className="q3o-hinweis">{tt("Nicht gemessen — Wochenplan oder Stammdaten nicht geladen.")}</p> : <Reihe wochen={m.wochen} kachel={machbarkeitKachel} anker="zwilling.q3.machbarkeit" />}
+        {m.stand === NICHT_GEMESSEN || !m.wochen.length ? <p className="q3o-hinweis">{nichtLesbar(m) ? `${tt(gross(nichtLesbar(m).kurz))} — ${tt(nichtLesbar(m).satz)}` : tt("Nicht gemessen — Wochenplan oder Stammdaten nicht geladen.")}</p> : <Reihe wochen={m.wochen} kachel={machbarkeitKachel} anker="zwilling.q3.machbarkeit" />}
         <p className="q3o-hinweis">{nennerAn() ? tt(nennerHinweis()) : tt("Derselbe Zwilling wie „Diese Woche prüfen“: offene Posten und Lücken, ohne etwas zu schreiben.")}</p>
       </div>
       <div className="q3o-teil" data-teil="kraftstoff">

@@ -71,7 +71,7 @@ const BASE = {
   "lv t=true f=false lv": "5063c8cbd2a52b2fde399502d4c8ee80",
   "lv t=true f=false los:los_010": "5c827d8e9822595012851743632f9f4d",
   "lv t=true f=false los:los_013": "81051f2263000ca27fe342490cc482e2",
-  "lv t=true f=false antrag": "7b13381c6eb3f8fb936b1cc7c1af71df",
+  "lv t=true f=false antrag": "937c5b6a14cddfc6bdfdd93f4331bf2b",
   "register t=true f=false": "47cc2e8636541e13b28e2c21d595a196",
   "lv t=true f=true cockpit": "2a9595b5fec7ea52e6f5ac7d537b563a",
   "lv t=true f=true alarm": "9ce9637fa9aee6a309d73121159d758c",
@@ -80,7 +80,7 @@ const BASE = {
   "lv t=true f=true lv": "5063c8cbd2a52b2fde399502d4c8ee80",
   "lv t=true f=true los:los_010": "5c827d8e9822595012851743632f9f4d",
   "lv t=true f=true los:los_013": "81051f2263000ca27fe342490cc482e2",
-  "lv t=true f=true antrag": "7b13381c6eb3f8fb936b1cc7c1af71df",
+  "lv t=true f=true antrag": "937c5b6a14cddfc6bdfdd93f4331bf2b",
   "register t=true f=true": "47cc2e8636541e13b28e2c21d595a196",
 };
 // 13.12.2026 (t7, décision Z1) · Q10 a11y c7a85cb55b : le bouton ✕ du NT-Antrag (TrackerAntrag.jsx:80, data-testid « nt-antrag-zu »)
@@ -88,6 +88,7 @@ const BASE = {
 // « antrag » sous Tracker ALLUMÉ regelées par M11_MD5_AUSGABE (lv t=true f=false ; lv t=true f=true). Tracker éteint : à l'octet.
 // 23.12.2026 (P1-PROJEKTE) : 6 empreintes sous Tracker allumé (alarm, los:*) regelées — Mengen écrites « 2.520 » partout et « – » au lieu de
 // « 0 » pour un LN jamais payé ; prouvé : trackerDaten.js, TrackerLos.jsx et TrackerAlarm.jsx d'avant remis, les 36 d'hier reviennent.
+// Même jour, lot 3 : les 2 empreintes « antrag » (« 1.260 » au lieu de « 1260 ») ; TrackerAntrag.jsx d'avant remis, elles reviennent.
 // Horloge figée au jour où BASE fut gelé (03.12.2026) : le rendu « antrag » porte la date du jour — sans elle, le banc
 // rougit chaque nouveau jour sans qu'aucun octet de code ne change (constaté le 04.12 : prod @e379d421f4 et branche identiques 36/36).
 beforeEach(() => { queryClient.clear(); vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-03T12:00:00+01:00")); });

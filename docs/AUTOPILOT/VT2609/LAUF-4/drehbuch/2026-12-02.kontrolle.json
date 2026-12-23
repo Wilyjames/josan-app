@@ -8634,9 +8634,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnKlaerungRepository.liste, src/modules/lohn/klaerung.js:468)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnKlaerungRepository.liste, src/modules/lohn/klaerung.js:470)",
    "tor": "lohnKlaerungRepository.liste",
-   "torOrt": "src/modules/lohn/klaerung.js:468",
+   "torOrt": "src/modules/lohn/klaerung.js:470",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9809,9 +9809,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#qmFreigabeRepository.liste, src/modules/projekte/qmFreigabe.js:137)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#qmFreigabeRepository.liste, src/modules/projekte/qmFreigabe.js:139)",
    "tor": "qmFreigabeRepository.liste",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:137",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:139",
    "lesung": true,
    "eingabe": {
     "lesung": []

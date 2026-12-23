@@ -45,7 +45,7 @@ export const BEHANDELT = Object.freeze({
   MaPlan: NICHT, Stunden: NICHT, TeamMaB1: NICHT, MaChatSchichten: NICHT, MaTeamKanaele: NICHT, AlleMitarbeiterKanal: NICHT, MaGruppenNachweise: NICHT,
   MaAnschlaege: NICHT, BrettAlsKanal: NICHT, MaDokument: NICHT, MeineUnterschriften: NICHT, MaStellungnahme: NICHT, MaNkErklaerungen: NICHT,
   MaAbweichungMelden: NICHT, MaterialMaEinstieg: NICHT, ProfilMaquette: NICHT, MaC2SucheTor: `${NICHT} (zone ma-suche)`, MaC2Antrag: NICHT,
-  MaUnterkunftKommend: NICHT, FahrzeugProtokollSheet: NICHT, SakraMappe: NICHT, SakraLnBereich: NICHT, MaSonstigeAntraege: NICHT,
+  MaUnterkunftKommend: NICHT, FahrzeugProtokollSheet: NICHT, SakraMappe: NICHT, SakraLnBereich: NICHT, MaSonstigeAntraege: NICHT, MaSonstigeKurz: `lignes de ses propres demandes (state:sonstige_antraege, filtre maId ; bancs ma-profil/ma-sachen-1223)`, WartetAufNetz: "message sans réseau, aucune donnée de personne",
   MaAntragAktionen: `${NICHT} (zone abwesenheit)`, AbwesenheitWaechter: `${NICHT} (zone abwesenheit)`, MaAuNachreichen: `${NICHT} (zone abwesenheit)`,
   NotificationBell: NICHT, PushOptIn: "réglage du téléphone, aucune donnée de personne", GeraeteBerechtigungen: "réglage du téléphone, aucune donnée de personne",
   JosanBand: NICHT, JosanKnopf: NICHT, JosanWahl: "bouton de choix, aucune donnée", TutorialAnstoss: "tutoriel, aucune donnée de personne",
