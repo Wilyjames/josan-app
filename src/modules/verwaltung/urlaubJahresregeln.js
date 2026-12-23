@@ -60,6 +60,16 @@ export function mitJahresregeln(erg, konto, opts, verdraengteTage) {
   return neu ? { ...erg, konto: k } : erg;
 }
 
+/** ② über mehrere Jahre auf einmal (2026 → 2028) : Jahr für Jahr, damit schon 2027 mit dem ganzen Anspruch rechnet. Ohne ② oder bei
+ *  einem Jahr : der eine Schritt von gestern. `schritt(konto, jahr, opts)` = der Wechsel selbst. */
+export function jahrFuerJahr(konto, jahr, opts, schritt) {
+  const von = konto ? +konto.jahr : 0;
+  if (!an(VOLLES_JAHR) || !opts || opts.vollesJahr == null || !(von > 0) || !(+jahr > von + 1)) return schritt(konto, jahr, opts);
+  let erg = schritt(konto, von + 1, opts);
+  for (let y = von + 2; y <= +jahr; y++) erg = schritt(erg.konto, y, { ...opts, standard: opts.vollesJahr, belegtDurch: null, vollesJahr: null });   // die Fakten gelten, wie gestern, nur für das verlassene Jahr
+  return { ...erg, vonJahr: von, uebertragAlt: +konto.uebertrag || 0 };
+}
+
 /** Die Merker, die das Formular beim Speichern mitnimmt (es baut das Konto Feld für Feld). */
 export function jahresregelFelder(ueb, bisher = {}) {
   if (!ueb || !ueb.gewechselt) return {};
