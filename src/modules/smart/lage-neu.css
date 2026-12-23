@@ -35,3 +35,6 @@
 .lgn-zahlen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:0 0 .5rem}
 .lgn-zahlen>div{padding:.5rem .625rem;border-radius:.5rem;background:var(--zn-kasten)}
 .lgn-zahlen dt{font-size:.8125rem;color:var(--zn-leise)}.lgn-zahlen dd{margin:0;font-size:1.125rem;font-weight:680;color:var(--zn-tinte)}
+/* la bande : les boutons de la liste portent des mots plus longs ; ils passent à la ligne, jamais coupés */
+.jd-satz .jd-gesten.lgn-gesten{display:flex;flex-wrap:wrap;gap:.375rem;overflow:visible}
+.jd-satz .jd-gesten.lgn-gesten>.jd-g{flex:0 1 auto;max-width:100%;white-space:normal;text-align:center}
