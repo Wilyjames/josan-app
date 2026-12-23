@@ -7062,8 +7062,8 @@
    "titel_de": "Schichttag durchführen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « PSA vollständig — hiermit bestätigt » — Plan · Schichtblatt · « PSA & Sicherheit » — src/modules/maDesign2/plan/Plan.jsx:794",
-    "beleg": "src/modules/maDesign2/plan/Plan.jsx:798",
+    "was": "clic · « PSA vollständig — hiermit bestätigt » — Plan · Schichtblatt · « PSA & Sicherheit » — src/modules/maDesign2/plan/Plan.jsx:795",
+    "beleg": "src/modules/maDesign2/plan/Plan.jsx:799",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7071,7 +7071,7 @@
      "geste": "maDesign2.psaBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Plan · PSA & Sicherheit",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:798"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:799"
     },
     {
      "geste": "maHeute.ichBinVorOrt",
@@ -7089,13 +7089,13 @@
      "geste": "maDesign2.istZeitErfassen",
      "profil": "mitarbeiter",
      "ecran": "Plan · Nach der Schicht",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:767"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:768"
     },
     {
      "geste": "maDesign2.lnHochladen",
      "profil": "mitarbeiter",
      "ecran": "Plan · LN hochladen",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:900"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:901"
     }
    ],
    "endSignal": {
@@ -14168,7 +14168,7 @@
      "geste": "maDesign2.problemMelden",
      "profil": "mitarbeiter",
      "ecran": "Plan · Problem melden",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:865"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:866"
     }
    ],
    "endSignal": {
@@ -14201,8 +14201,8 @@
     },
     {
      "art": "eingabe",
-     "was": "clic · « Jetzt melden » — Plan · Feuille « Problem melden » (ProblemBlatt) — src/modules/maDesign2/plan/Plan.jsx:847",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:865",
+     "was": "clic · « Jetzt melden » — Plan · Feuille « Problem melden » (ProblemBlatt) — src/modules/maDesign2/plan/Plan.jsx:848",
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:866",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.maDesign2.problemNotfall"
     }

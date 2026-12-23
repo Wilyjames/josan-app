@@ -1,21 +1,7 @@
 {
  "lot": "datencenter",
  "fichiers": {
-  "src/modules/cockpitMetier/CockpitMetier.jsx": {
-   "lignes": 75,
-   "tranches": [
-    [
-     1,
-     58,
-     "Vue pure CockpitMetierAnsicht : tuiles KPI (data-kennzahl) cliquables vers onGehZu({view:k.ziel}) et liste des 8 premières tâches dues (clic → view « todos ») ; aucune écriture, navigation seule."
-    ],
-    [
-     59,
-     75,
-     "CockpitMetierInnen lit useMeineTodos et metierKennzahlen(drole, welt) ; tâches non lues → null (« nicht geladen »). Point d'entrée gardé par istMetier(drole) et l'interrupteur cockpit:metier ; aucune écriture."
-    ]
-   ]
-  },
+  "src/modules/cockpitMetier/CockpitMetier.jsx": {"lignes": 75, "tranches": [[1, 58, "Vue pure CockpitMetierAnsicht : tuiles KPI (data-kennzahl) cliquables vers onGehZu({view:k.ziel}) et liste des 8 premières tâches dues (clic → view « todos ») ; aucune écriture, navigation seule. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."], [59, 75, "CockpitMetierInnen lit useMeineTodos et metierKennzahlen(drole, welt) ; tâches non lues → null (« nicht geladen »). Point d'entrée gardé par istMetier(drole) et l'interrupteur cockpit:metier ; aucune écriture."]]},
   "src/modules/cockpitMetier/logik.js": {
    "lignes": 100,
    "tranches": [
@@ -141,81 +127,8 @@
     ]
    ]
   },
-  "src/modules/datencenter/hooks.js": {
-   "lignes": 317,
-   "tranches": [
-    [
-     1,
-     106,
-     "QUELL_KEYS (18 clés sources) ; quelleGeaendert relit seulement la source changée (gezieltLesen → datencenterRepository.quellen({nur}) puis setQueryData) ou invalide tout ; state:dateien_status invalide sa requête ; aucune écriture métier, seulement du cache."
-    ],
-    [
-     107,
-     131,
-     "useQuellenSynchron : abonnement aufSchreiben l.113 (écoute des sSet locaux) et window.storage.subscribe (temps réel) qui appellent quelleGeaendert ; mécanisme de rafraîchissement, aucune écriture."
-    ],
-    [
-     132,
-     263,
-     "useDatencenter : lit einstellungen l.134, quellen (bornées par catégorie ou par voile B3 derrière datencenter:nur_sichtbare_quellen) et bearbStatusList l.159 ; calcule aktive/alle/meine/alleSichtbar/badge/bilanz par wendeOverlayAn et le voile nurSichtbareKategorien ; pur affichage."
-    ],
-    [
-     264,
-     317,
-     "anzeigeSetzen : tri/ordre des catégories appliqués en session, persistés par einstellungenSpeichern l.267 seulement si darfSchreiben(\"dateien\") ; expose bearbStatusSetzen l.285, unterlageAnfordern l.289, dokumentSetzen l.293 en passant drole à la porte ; refresh relit les trois requêtes."
-    ]
-   ]
-  },
-  "src/modules/datencenter/components/DatencenterView.jsx": {
-   "lignes": 977,
-   "tranches": [
-    [
-     1,
-     126,
-     "Imports et état : akteur = personne de session sinon libellé du profil ; darfDateien = darfSchreiben(\"dateien\") l.97 cache les boutons d'écriture ; protocole de suppression lu par loeschProtokollLesen, relu sur aufSchreiben(BAUSTELLE_DELETE_AUDIT_KEY) l.115 (écoute, pas écriture) ; dokumentAnsicht ouvre phaseC."
-    ],
-    [
-     127,
-     216,
-     "Trois regards (dokumente, dossiers, situationen) calculés par useDatencenterLesung + blicke ; veilleAusLesung ; abschlussRepository.list en lecture ; zielKandidaten ; zeigerAufmachen appelle zeigerWiederOeffnenAusfuehren (planSchritt) l.170/175 ; recherche plein texte ; textLesen lance l'OCR local par paquet de 20 (textFuerEintraege, index de l'appareil)."
-    ],
-    [
-     217,
-     297,
-     "ansehen (getFile, dernier clic gagne), herunterladen, details/ficheVonEintrag via alleSichtbar (voile), fiche calculée par ficheAus/abgedeckteAnforderungen ; adresse ortMelden et réouverture par empreinte avec attente de 6 s ; aucune écriture."
-    ],
-    [
-     298,
-     346,
-     "entfernen (frage puis schichtSetzen geloescht:true) et wiederherstellen (geloescht:false) écrivent la couche document ; suiviWiederherstellen appelle dateienRepository.wiederherstellen l.342 (suivi state:dateien_status remis à neu) après question."
-    ],
-    [
-     347,
-     445,
-     "suiviEntfernen : motif obligatoire puis dateienRepository.statusEntfernen l.379 (retrait terminal du suivi) ; standSetzen → dz.bearbStatusSetzen l.402 avec refus dit et refresh ; schichtSetzen → dz.dokumentSetzen l.421 ; bearbeitenSpeichern n'écrit que si bearbeitungGeaendert, verrou anti double tap."
-    ],
-    [
-     446,
-     620,
-     "verschieben réordonne les catégories via dz.kategorienSetzen (préférence) ; rendu : DatencenterZwilling, en-tête (Kategorien ordnen, Papierkorb), onglets des regards, DomaenenPostfach derrière POSTFACH_SCHALTER, KPI Neu/In Bearbeitung/Bearbeitet/Archiviert, barres Mein Bereich/Ganzes Haus/Nur unerledigte, recherche, tri (sortSetzen), bouton « Text der Dateien lesen »."
-    ],
-    [
-     621,
-     800,
-     "Filtres de catégorie, squelette, avis de lecture tombée, vides distincts ; tableau : select Stand (désactivé au Papierkorb ou sans droit) → standSetzen ; boutons Ansehen, Details, Dokument-Ansicht, puis si darfDateien : Wiederherstellen (Papierkorb) ou Prüfen, Bearbeiten, 🗑, « Wieder in Arbeit » (archiviert/geloescht), « Stand entfernen » (hatManuellenStand)."
-    ],
-    [
-     801,
-     937,
-     "DokumentPruefung (lecture), DokumentPruefDialog branché sur bearbStatusSetzen et unterlageAnfordern, DatencenterNachweisPaket sous DC_PAKET_TOR, LÖSCH-PROTOKOLL en lecture, modale d'aperçu avec DokumentFiche (onWiederOeffnen/onZuordnen si darfDateien) et DatencenterZuordnen, modale « Dokument bearbeiten » (nom, catégorie) → bearbeitenSpeichern."
-    ],
-    [
-     938,
-     977,
-     "Note SIM5 sur la traduction (werWort déplacé dans hausWorte.js) ; dokName traduit seulement les noms posés par le centre (istAutoName) ; aucune écriture."
-    ]
-   ]
-  },
+  "src/modules/datencenter/hooks.js": {"lignes": 317, "tranches": [[1, 106, "QUELL_KEYS (18 clés sources) ; quelleGeaendert relit seulement la source changée (gezieltLesen → datencenterRepository.quellen({nur}) puis setQueryData) ou invalide tout ; state:dateien_status invalide sa requête ; aucune écriture métier, seulement du cache. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."], [107, 131, "useQuellenSynchron : abonnement aufSchreiben l.113 (écoute des sSet locaux) et window.storage.subscribe (temps réel) qui appellent quelleGeaendert ; mécanisme de rafraîchissement, aucune écriture."], [132, 263, "useDatencenter : lit einstellungen l.134, quellen (bornées par catégorie ou par voile B3 derrière datencenter:nur_sichtbare_quellen) et bearbStatusList l.159 ; calcule aktive/alle/meine/alleSichtbar/badge/bilanz par wendeOverlayAn et le voile nurSichtbareKategorien ; pur affichage."], [264, 317, "anzeigeSetzen : tri/ordre des catégories appliqués en session, persistés par einstellungenSpeichern l.267 seulement si darfSchreiben(\"dateien\") ; expose bearbStatusSetzen l.285, unterlageAnfordern l.289, dokumentSetzen l.293 en passant drole à la porte ; refresh relit les trois requêtes. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."]]},
+  "src/modules/datencenter/components/DatencenterView.jsx": {"lignes": 977, "tranches": [[1, 126, "Imports et état : akteur = personne de session sinon libellé du profil ; darfDateien = darfSchreiben(\"dateien\") l.97 cache les boutons d'écriture ; protocole de suppression lu par loeschProtokollLesen, relu sur aufSchreiben(BAUSTELLE_DELETE_AUDIT_KEY) l.115 (écoute, pas écriture) ; dokumentAnsicht ouvre phaseC. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."], [127, 216, "Trois regards (dokumente, dossiers, situationen) calculés par useDatencenterLesung + blicke ; veilleAusLesung ; abschlussRepository.list en lecture ; zielKandidaten ; zeigerAufmachen appelle zeigerWiederOeffnenAusfuehren (planSchritt) l.170/175 ; recherche plein texte ; textLesen lance l'OCR local par paquet de 20 (textFuerEintraege, index de l'appareil)."], [217, 297, "ansehen (getFile, dernier clic gagne), herunterladen, details/ficheVonEintrag via alleSichtbar (voile), fiche calculée par ficheAus/abgedeckteAnforderungen ; adresse ortMelden et réouverture par empreinte avec attente de 6 s ; aucune écriture."], [298, 346, "entfernen (frage puis schichtSetzen geloescht:true) et wiederherstellen (geloescht:false) écrivent la couche document ; suiviWiederherstellen appelle dateienRepository.wiederherstellen l.342 (suivi state:dateien_status remis à neu) après question."], [347, 445, "suiviEntfernen : motif obligatoire puis dateienRepository.statusEntfernen l.379 (retrait terminal du suivi) ; standSetzen → dz.bearbStatusSetzen l.402 avec refus dit et refresh ; schichtSetzen → dz.dokumentSetzen l.421 ; bearbeitenSpeichern n'écrit que si bearbeitungGeaendert, verrou anti double tap."], [446, 620, "verschieben réordonne les catégories via dz.kategorienSetzen (préférence) ; rendu : DatencenterZwilling, en-tête (Kategorien ordnen, Papierkorb), onglets des regards, DomaenenPostfach derrière POSTFACH_SCHALTER, KPI Neu/In Bearbeitung/Bearbeitet/Archiviert, barres Mein Bereich/Ganzes Haus/Nur unerledigte, recherche, tri (sortSetzen), bouton « Text der Dateien lesen »."], [621, 800, "Filtres de catégorie, squelette, avis de lecture tombée, vides distincts ; tableau : select Stand (désactivé au Papierkorb ou sans droit) → standSetzen ; boutons Ansehen, Details, Dokument-Ansicht, puis si darfDateien : Wiederherstellen (Papierkorb) ou Prüfen, Bearbeiten, 🗑, « Wieder in Arbeit » (archiviert/geloescht), « Stand entfernen » (hatManuellenStand)."], [801, 937, "DokumentPruefung (lecture), DokumentPruefDialog branché sur bearbStatusSetzen et unterlageAnfordern, DatencenterNachweisPaket sous DC_PAKET_TOR, LÖSCH-PROTOKOLL en lecture, modale d'aperçu avec DokumentFiche (onWiederOeffnen/onZuordnen si darfDateien) et DatencenterZuordnen, modale « Dokument bearbeiten » (nom, catégorie) → bearbeitenSpeichern."], [938, 977, "Note SIM5 sur la traduction (werWort déplacé dans hausWorte.js) ; dokName traduit seulement les noms posés par le centre (istAutoName) ; aucune écriture."]]},
   "src/modules/datencenter/components/DatencenterSituationen.jsx": {
    "lignes": 230,
    "tranches": [

@@ -456,12 +456,12 @@
     [
      1,
      89,
-     "Kopf (concept:leitstand_kette_reste_1214), Importe ketteBerechnen, useStundenKetteDaten, VertragListe, vertragFenster, useEngpassMelden, wirkungText; FEU_WORT, CSS; feuer() Ampel je Glied gegen Soll (ketteAmpel); vertragZeilen Soll je Projekt/Funktion; WirkungZeilen Texte der Wirkung je Option. Rein darstellend."
+     "Kopf (concept:leitstand_kette_reste_1214), Importe ketteBerechnen, useStundenKetteDaten, VertragListe, vertragFenster, useEngpassMelden, wirkungText; FEU_WORT, CSS; feuer() Ampel je Glied gegen Soll (ketteAmpel); vertragZeilen Soll je Projekt/Funktion; WirkungZeilen Texte der Wirkung je Option. Rein darstellend. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      90,
      164,
-     "KetteResteKarte: ruft useEngpassMelden(kette) — meldet den Engpass der Kette an die Listen der Abläufe (n3:q2_reste_1213, Signal in q2rest), liest StundenKette-Daten erneut, ketteBerechnen; zeigt Ampel, Vertrag, LN-Schritte, LN-Fakten, Quelle/Stand je Glied, 'veraltet'. Keine Schreibung, keine Stufe."
+     "KetteResteKarte: ruft useEngpassMelden(kette) — meldet den Engpass der Kette an die Listen der Abläufe (n3:q2_reste_1213, Signal in q2rest), liest StundenKette-Daten erneut, ketteBerechnen; zeigt Ampel, Vertrag, LN-Schritte, LN-Fakten, Quelle/Stand je Glied, 'veraltet'. Keine Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

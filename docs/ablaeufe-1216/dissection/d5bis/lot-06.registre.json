@@ -51,7 +51,7 @@
     [
      1,
      46,
-     "Kopf, Importe (stundenKette, leitstand/laden leitstandPorten, q2/q6/q1-Karten, Hotfix-Schalter) und Huelle-Rahmen des Leitstand Ultra Premium (zwilling:leitstand_premium_1213). Keine Logik ausser Rahmen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "Kopf, Importe (stundenKette, leitstand/laden leitstandPorten, q2/q6/q1-Karten, Hotfix-Schalter) und Huelle-Rahmen des Leitstand Ultra Premium (zwilling:leitstand_premium_1213). Keine Logik ausser Rahmen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      47,
@@ -66,7 +66,7 @@
     [
      126,
      236,
-     "Render: Held-Satz, Kennzahlen, BilanzSchluss/RegelSchleife (q1), FaktenPrognose/ErsatzOptionen/Vorausblick (q6), Sieben-Glieder-Liste mit Balken, Ausnahmen mit Optionen (nur Navigation + autonomieMelden), Profilgewichte, Bedingungen, KetteResteKarte/PremiumSeite hinter Schaltern; Nachimporte am Dateiende. Einzige DB-Schreibwege: sollSetzen und autonomieMelden ueber leitstandPorten. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici."
+     "Render: Held-Satz, Kennzahlen, BilanzSchluss/RegelSchleife (q1), FaktenPrognose/ErsatzOptionen/Vorausblick (q6), Sieben-Glieder-Liste mit Balken, Ausnahmen mit Optionen (nur Navigation + autonomieMelden), Profilgewichte, Bedingungen, KetteResteKarte/PremiumSeite hinter Schaltern; Nachimporte am Dateiende. Einzige DB-Schreibwege: sollSetzen und autonomieMelden ueber leitstandPorten. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -466,12 +466,12 @@
     [
      1,
      56,
-     "VorausblickPremium Teil 1: groesste Deckungsluecke der 4 KW als Held, KW-Kacheln (Defizit/Kapazitaet, Fuss unter nennerAn/ressourcenAn), teilweise gemessen mit fehlenden Quellen. Reine Anzeige von vorausblickRechnen. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "VorausblickPremium Teil 1: groesste Deckungsluecke der 4 KW als Held, KW-Kacheln (Defizit/Kapazitaet, Fuss unter nennerAn/ressourcenAn), teilweise gemessen mit fehlenden Quellen. Reine Anzeige von vorausblickRechnen. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      57,
      120,
-     "Abwesenheiten je KW (q2 abwesenheitKacheln), ablaufende Nachweise vor Einsatz (Liste, alle zeigen), LV-Budget bis Projektende (alle_sinne), Ungewoehnliches im Wochenplan (Median-Ausreisser). Keine Schreibung, keine Ausloesung eines Ablaufs trotz erkanntem Ereignis. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "Abwesenheiten je KW (q2 abwesenheitKacheln), ablaufende Nachweise vor Einsatz (Liste, alle zeigen), LV-Budget bis Projektende (alle_sinne), Ungewoehnliches im Wochenplan (Median-Ausreisser). Keine Schreibung, keine Ausloesung eines Ablaufs trotz erkanntem Ereignis. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -851,7 +851,7 @@
     [
      1,
      72,
-     "WocheNachspielen (q2 Zeile 80): Knoepfe fruehere/spaetere Woche (waehlen -> Zeitraum), Vergleich 'damals gesichert / heute nachgespielt' je Glied aus Historie (damalsUndHeute), wer/wann gesichert. Unter q2An; reine Anzeige, keine Schreibung."
+     "WocheNachspielen (q2 Zeile 80): Knoepfe fruehere/spaetere Woche (waehlen -> Zeitraum), Vergleich 'damals gesichert / heute nachgespielt' je Glied aus Historie (damalsUndHeute), wer/wann gesichert. Unter q2An; reine Anzeige, keine Schreibung. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -891,7 +891,7 @@
     [
      1,
      81,
-     "abwesenheitPrognose (rein): je der 4 naechsten KW sichere (genehmigte) und moegliche (beantragte Urlaub) Abwesenheiten, betroffene geplante Schichten (weekEinsaetze/geplanteSchicht aus lib/woche.js, Lohn-Bereich, nicht geoeffnet); Grund nie ausgegeben, keine Krankheitsprognose. abwesenheitKacheln, ABW_HINWEIS. Keine Schreibung. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "abwesenheitPrognose (rein): je der 4 naechsten KW sichere (genehmigte) und moegliche (beantragte Urlaub) Abwesenheiten, betroffene geplante Schichten (weekEinsaetze/geplanteSchicht aus lib/woche.js, Lohn-Bereich, nicht geoeffnet); Grund nie ausgegeben, keine Krankheitsprognose. abwesenheitKacheln, ABW_HINWEIS. Keine Schreibung. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
