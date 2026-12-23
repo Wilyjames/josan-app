@@ -26,6 +26,10 @@ export const COMMITS_APP_1223 = Object.freeze([
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
+  "0f92953fd457ba605c2cb39dbbd99005393f4b57",   // Réunion : A1 lot 5 (c4/app-a1-union-1223) dans la grande version
+  "f0edea4983475c2570ac452ec415da6cbc145cc2",   // Réunion : c4/app-gesamt-1223 @ c638ec8f1d7 (grande version du compte 4) dans h98 ; 14 conflits, les deux côtés
+  "19f6ddeb0af0579272a4d406fa66627c8514666d",   // Réunion : h98 @ c22b3c0af98 (h97d, vitesse de Z4) dans la grande version
+  "3697a800bd048efb27094d410b9ca7f5a725674e",   // Réunion : Z3 lots 24 et 25 ; sans conflit, une déclaration double (SZ) retirée à la main
   "b1f31215172e2493703bf2484c53573028781d4c",   // Réunion : app-ma @ 84a467b1b72 (MA-TELEFON lot 4)
   "5a307a898c13de469f5b1e2598ed6958de76373c",   // Réunion : a1-wochenplan @ fd2d9af97e0 (lot 5)
   "6e865f8669b0f7bca5d144658232d3669f2e20fd",   // Réunion : a6-lot-7 @ 6f08ced6477
