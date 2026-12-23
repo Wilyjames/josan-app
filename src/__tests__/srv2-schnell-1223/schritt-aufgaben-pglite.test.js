@@ -15,6 +15,7 @@ import { weltBauen, KONTEN } from "../../../scripts/r33/boot-bank/welt.mjs";
 const lies = (f) => __anwenden(() => fs.readFileSync(path.join(process.cwd(), f), "utf8"));
 const MIG = lies("supabase/migrations/20261223630000_schritt_aufgaben_einmal_1223.sql"); const INV = lies("supabase/rollback/20261223630000_schritt_aufgaben_einmal_1223_inverse.sql");
 const KATALOG = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/ablaeufe-prod-20261207-nach-v1.json"), "utf8")).ablaeufe;   // sans aucun nom de personne
+const PROD = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/__tests__/guten-tag-1215/fixtures/carte-prod-entlasten-aus-plus5.json"), "utf8"));
 const IDS = [...KATALOG.map((a) => a.id), "a_b", "aXb", "gibt_es_nicht", "", null];
 const vor = (t) => new Date(Date.now() - t * 864e5 - 36e5).toISOString();
 const T = [null, 5, "x", [], {}, { id: 7, createdAt: vor(1) }, { id: "kette:andere:a:b:folge_1", createdAt: vor(1) }];
@@ -49,6 +50,7 @@ const alle = async () => (await q("select md5(string_agg(pg_get_functiondef(p.oi
 
 beforeAll(async () => {
   db = (await weltBauen({ log: () => {} })).db; await db.exec(INV);
+  await q("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify(PROD)]);   // les clés de la production : la Steuerung est ouverte
   await db.exec("alter table public.app_state disable trigger user; alter table public.tagesbericht_ablaeufe disable trigger user");
   for (const a of KATALOG) await q("insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ($1, $2, 1, $3::jsonb) on conflict do nothing", [a.id, a.name, JSON.stringify(a.schritte || [])]);
 }, 300000);
@@ -61,7 +63,7 @@ describe("20261223630000 : les tâches des Abläufe décodées une fois", () => 
     for (const k of Object.keys(a)) expect(b[k], k).toEqual(a[k]);
     expect(a["lesen/voll"].filter((x) => x.v).length).toBeGreaterThan(40); expect(a["lesen/leer"].some((x) => x.v)).toBe(false);
     expect(a.folge.length).toBe(6); expect(a.folge[0]).not.toEqual(a.folge[1]); expect(a.folge[2]).toBe(null); expect(a.folge[3]).toEqual(a.folge[1]); expect(a.folge[4]).toBe(null); expect(a.folge[5]).toEqual(a.folge[0]);   // écrit, vidé, annulé, effacé, reposé
-    expect(a.datum).toMatch(/^fehler 22/); expect(a.datumAndere).toEqual([]); expect(a["regler/chefin"].ziele.some((z) => z.ist.anzahl > 0)).toBe(true); expect(a["regler/mitarbeiter"]).toMatch(/^fehler/);
+    expect(a.datum).toMatch(/^fehler 22/); expect(a.datumAndere).toEqual([]); expect(a["regler/chefin"], String(a["regler/chefin"])).toBeTypeOf("object"); expect(a["regler/chefin"].ziele.some((z) => z.ist.anzahl > 0)).toBe(true); expect(a["regler/mitarbeiter"]).toMatch(/^fehler/);
     const einmal = await alle(); await db.exec(MIG); expect(await alle()).toBe(einmal);
     for (let r = 0; r < 2; r++) { await db.exec(INV); expect(await alle()).toBe(ff); }
     await db.exec("create or replace function public.zwilling_schritt_aufgaben(p_modell text, p_tage int) returns table(nr int, erstellt timestamptz, erledigt timestamptz, storniert boolean) language plpgsql stable security definer set search_path = '' as $$ begin return; end $$");
