@@ -4,7 +4,7 @@ Ces mails sont l'**invitation** et le **mot de passe oublié**. Fais les pas dan
 Les noms de menus viennent de l'aide de Strato et de Supabase : un mot peut différer un peu à l'écran.
 
 ## Pas 0. Sans Strato : les invitations par Microsoft (2 minutes)
-1. Dans l'app : **Projekte › LN-Versand (E-Mail) › Absender**, projet « Standard ».
+1. Dans l'app : **Projekte & Nachträge › LN-Versand (E-Mail) › Absender**, choix « Standard (alle Projekte) ».
 2. Ligne **« Absender für Einladungen »** : choisis une adresse. Seules celles dont la Testmail a réussi sont proposées.
 - **Vérifier :** le message « Gespeichert. » apparaît et l'adresse reste choisie. Les invitations et « Erneut senden » partent alors par Microsoft.
 - **Reste à faire :** « Passwort vergessen? » passe toujours par Strato. Il faut donc aussi les pas 1 à 7.
@@ -26,7 +26,7 @@ Les noms de menus viennent de l'aide de Strato et de Supabase : un mot peut diff
 ```
 v=spf1 include:_spf.strato.com ~all
 ```
-Une seule ligne « v=spf1 » par domaine. S'il y en a déjà une, n'en ajoute pas : envoie-moi une photo.
+Une seule ligne « v=spf1 » par domaine. S'il y en a déjà une, n'en ajoute pas : envoie une photo de la page à COORD2.
 - **Vérifier :** la règle est encore là quand tu rouvres la page. L'effet peut prendre jusqu'à 24 heures.
 
 ## Pas 4. Strato : DKIM (la signature)
