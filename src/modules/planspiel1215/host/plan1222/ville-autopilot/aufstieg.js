@@ -34,14 +34,14 @@ export const verlaufText = (v) => `${v.ausgefuehrt} ausgeführt, ${v.korrigiert}
 export function seitAenderung(q = {}, { jetzt } = {}) {
   const m = new Map(), s = obj(q.seit) && !q.seit.fehlt ? arr(q.seit.zeilen) : null;
   for (const x of s || []) if (obj(x) && txt(x.id)) { const v = verlaufVon(x); m.set(txt(x.id), { am: zeitMs(x.am), ausgesetzt: x.ausgesetzt === true, eigen: ganz(x.eigen), vorher: ganz(x.vorher), mess: v && { ...v, seit: zeitMs(x.am) } }); }
-  if (!s) for (const x of stufenVerlauf(q.regler) || []) { const am = zeitMs(x.am); if (am != null && jetzt - am < TAGE * TAG && !m.has(x.ziel)) m.set(x.ziel, { am, ausgesetzt: x.ausgesetzt, eigen: null, vorher: x.von, mess: null }); }
+  if (!s) for (const x of stufenVerlauf(q.regler) || []) { const am = zeitMs(x.am); if (am != null && jetzt - am < TAGE * TAG && !m.has(x.ziel)) m.set(x.ziel, { am, ausgesetzt: x.ausgesetzt, eigen: null, eigenUnklar: true, vorher: x.von, mess: null }); }
   return m;
 }
 
 /** Une ligne lue → { art: "hoch"|"runter"|"unterwegs"|"ruhig"|"ungemessen"|"neu"|"ausgesetzt"|"fest", ziel, … }. */
 export function aufstiegVon(z, seit = null) {
   const w = (seit && seit.get(txt(z.id))) || null, v28 = verlaufVon(z.verlauf), v = w ? w.mess && { ...w.mess, erlaubt: v28 ? v28.erlaubt : null } : v28, stufe = Number.isInteger(z.stufe) && z.stufe >= 1 && z.stufe <= 5 ? z.stufe : null, grenze = ganz(z.grenze);
-  const o = { id: txt(z.id), titel: txt(z.e) || "Aktion ohne Namen", ort: txt(z.b) || null, bereich: txt(z.d) || null, stufe, grenze, gesetzt: z.gesetzt === true, verlauf: v, verlauf28: v28, geaendertAm: w && w.am, eigen: w && w.eigen, vorher: w && w.vorher, ziel: null, bedingungen: [] };
+  const o = { id: txt(z.id), titel: txt(z.e) || "Aktion ohne Namen", ort: txt(z.b) || null, bereich: txt(z.d) || null, stufe, grenze, gesetzt: z.gesetzt === true, verlauf: v, verlauf28: v28, geaendertAm: w && w.am, eigen: w && w.eigen, eigenUnklar: !!(w && w.eigenUnklar), vorher: w && w.vorher, ziel: null, bedingungen: [] };
   if (stufeFest(z)) return { ...o, art: "fest", verlauf: null, verlauf28: null };
   if (w && w.ausgesetzt && stufe != null && stufe <= 2) return { ...o, art: "ausgesetzt" };
   if (w && stufe != null && (!v || !(v.ausgefuehrt + v.korrigiert + v.fehler))) return { ...o, art: "neu" };   // rien de mesuré depuis : aucune autre proposition
@@ -56,6 +56,9 @@ export function aufstiegVon(z, seit = null) {
   if (v.erlaubt != null && v.erlaubt > stufe && (ziel > 2 || v.erlaubt >= 3) && (!w || bed.every((x) => x.zustand === "ok"))) return { ...o, art: "hoch", ziel, bedingungen: bed };
   return { ...o, art: "unterwegs", ziel: Math.max(3, ziel), bedingungen: bed };
 }
+
+/** Le niveau que « Wieder selbst machen lassen » rend : le sien, ou null = comme son Bereich. Si on ignore s'il en avait un (journal seul), exactement celui d'avant, jamais plus ; undefined = pas lu, pas de geste. */
+export const stufeZurueck = (x) => (x.eigenUnklar ? (x.vorher == null ? undefined : Math.min(4, x.vorher)) : x.eigen == null ? null : Math.min(4, x.eigen));
 
 const RANG = { hoch: 0, runter: 1, unterwegs: 2 };
 const naehe = (x) => (x.verlauf ? x.verlauf.ausgefuehrt / SCHWELLE[x.ziel >= 4 ? 4 : 3].mindestens : 0);

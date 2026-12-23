@@ -120,7 +120,8 @@ export function eilRaum({ matrix, ketten, eilige, wort = (p) => p }) {
   return { stufen: [{ ...kopf, text: kopf.text + (ng ? ` Bei ${zahl(ng, 'Profil', 'Profilen')} ist die Abwesenheit nicht gelesen.` : '') + mehrSatz(objekte.length - ZEILEN), leer: 'Keine kritische Aufgabe liegt bei einer abwesenden Person.' }], objekte: objekte.slice(0, ZEILEN) }
 }
 
-/* Zwilling: was der Server nach zwei Fehlern hintereinander angehalten hat (zwilling:aussetzen_1222, AU-6.9). Der Raum ist nur da, wenn etwas ausgesetzt ist ; wieder einstellen kann es die Geschäftsführung in der App. */
+/* Zwilling: was der Server nach zwei Fehlern hintereinander angehalten hat (zwilling:aussetzen_1222, AU-6.9). Der Raum ist nur da, wenn etwas ausgesetzt ist ; wieder einstellen kann es die Geschäftsführung in der App.
+   Der Satz „Vom Server angehalten“ ist auch das Zeichen für die Seite (seite/autopilot.js, WIEDER): daran erkennt sie die Karte. */
 export function ausgesetztRaum(ausgesetzt) {
   const l = L(ausgesetzt); if (!l.length) return { stufen: [], objekte: [] }
   const kopf = raum('ausgesetzt', 'Ausgesetzt', 'tafel', 'Zweimal hintereinander nicht gelungen: Der Zwilling schlägt es nur noch vor und macht es nicht mehr selbst.', '')
