@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ErsatzVorbereiten from "../components/ErsatzVorbereiten.jsx";
-import { weiterLage } from "../components/ErsatzWeiter1223.jsx";
+import { weiterLage } from "../weiter1223.js";
 import { ABWESENHEIT_KETTE, kandidatLage } from "../../../lib/ketten/abwesenheit.js";
 import { kettenVorschau, schrittNeu, ketteZaehler } from "../../../lib/ketten/kette.js";
 import { HAND_WORT } from "../../../lib/ketten/eineHand.js";

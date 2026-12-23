@@ -4,7 +4,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { standProPerson, wochenBilanz } from "../logic.js";
 import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js";
-import ErsatzSuchenLinks, { offeneErsatzSchichten } from "../../abwesenheit/components/ErsatzSuchenLinks.jsx";
+import ErsatzSuchenLinks from "../../abwesenheit/components/ErsatzSuchenLinks.jsx";
+import { offeneErsatzSchichten } from "../../abwesenheit/ersatzSchichten.js";
 import { weekEinsaetze, allEinsaetze } from "../../../lib/woche.js";
 
 const zelle = (n) => ({ gemeldet: n, abgerechnet: "", funktion: "100 SI", auto: "" });

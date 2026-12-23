@@ -5,19 +5,9 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { SCHRITT_WORT } from "../wortlaut.js";
+import { weiterLage } from "../weiter1223.js";
 
 const zu = (anker) => { try { const e = document.querySelector(`[data-anker="${anker}"]`); if (e) e.scrollIntoView({ behavior: "instant", block: "center" }); } catch { /* sans page (banc) : rien */ } };
-
-/** Où en est-on ? `gewaehlt` → `schritt` (le prochain) → `null` (rien à dire). */
-export function weiterLage({ ersatz = "", kette = null, schritte = [], kernJa = false } = {}) {
-  if (!ersatz || !kette || kette.abgebrochen) return null;
-  if (!kernJa) return schritte.length ? { art: "gewaehlt" } : null;
-  const stand = (code) => ((kette.schritte || []).find((x) => x && x.code === code) || {});
-  const s = schritte.find((x) => x && stand(x.code).stand !== "erledigt");
-  if (!s) return null;
-  const st = stand(s.code);
-  return { art: "schritt", code: s.code, nr: s.nr, label: s.label, text: st.stand === "fehlgeschlagen" ? "fehlgeschlagen" : st.freigabe ? "ausfuehren" : "ja" };
-}
 
 const SATZ = {
   ausfuehren: "Dieser Schritt ist freigegeben, aber noch nicht erledigt. Er startet erst mit „Ausführen“.",

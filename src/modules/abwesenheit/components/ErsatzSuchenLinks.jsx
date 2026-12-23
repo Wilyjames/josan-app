@@ -2,18 +2,8 @@
 // La ligne nommait le geste sans y mener, et disparaissait après la confirmation, au moment où l'on cherche.
 // Une ligne par Schicht encore tenue par la personne absente, à partir d'aujourd'hui ; un remplaçant inscrit la fait partir.
 import { tt } from "../../../i18n.js";
-import { clean, gleicherName } from "../../../lib/format.js";
-import { DAYS_S, dayDate, isoDay, berlinDatum, heuteIso } from "../../../lib/dates.js";
-import { geplanteSchicht } from "../../../lib/woche.js";
-
-export function offeneErsatzSchichten({ antrag, einsaetze = [], wochen = [], heute = heuteIso() }) {
-  const von = clean(antrag && antrag.von).slice(0, 10), bis = clean((antrag && (antrag.bis || antrag.von)) || "").slice(0, 10);
-  if (!von || !bis || bis < heute) return [];
-  return einsaetze.filter((e) => e && geplanteSchicht(e) && gleicherName(e.name, antrag.name))
-    .map((e) => ({ datum: isoDay(dayDate(e.monday, e.tag)) || "", tag: e.tag, bi: e.block, weekTag: (wochen[e.wi] || {}).tag || null, baustelle: clean(e.baustelle), uhrzeit: clean(e.uhrzeit) }))
-    .filter((s) => s.datum >= von && s.datum <= bis && s.datum >= heute && s.weekTag)
-    .sort((a, b) => a.datum.localeCompare(b.datum) || a.uhrzeit.localeCompare(b.uhrzeit));
-}
+import { DAYS_S, berlinDatum } from "../../../lib/dates.js";
+import { offeneErsatzSchichten } from "../ersatzSchichten.js";
 
 export default function ErsatzSuchenLinks({ antrag, einsaetze, wochen, oeffneZiel, heute }) {
   if (typeof oeffneZiel !== "function") return null;
