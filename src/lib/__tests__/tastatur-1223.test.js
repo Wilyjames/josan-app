@@ -1,5 +1,5 @@
 // Clavier et lecteur d'écran (clé ui:tastatur_1223) : focus, Tab, Échap, noms des champs. Vrai Chromium, données inventées.
-/* global a, b:writable, box, f, x */   // éléments nommés par leur id, dans la page du banc
+/* global a, box, f, x */   // éléments nommés par leur id, dans la page du banc
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from "vitest";
 import fs from "node:fs";
 import { createRequire } from "node:module";
