@@ -36,3 +36,5 @@ Banc PGlite, carte des clés h94, compte Geschäftsführung. **Mesure partielle 
 **Pour vos bancs hors de l'app :** poser l'utilisateur courant (`akteurLeserSetzen` de `src/lib/akteurKarte.js`), sinon `ablaufBild` attend 15 s. Dans l'app, il est posé.
 
 À refaire quand `AS`, `KENN` et les moteurs sont là.
+
+FINI · fenêtre à ranger · `c2/konzept-reste-p9-1222` @ adf0cd2cdd1 poussée (son contenu était déjà sur origin, dans c2/konzept-reste-p13-1222). Aucun fichier non commité. Reste seulement en local : la réunion d’essai du R2, jetable.
