@@ -205,3 +205,35 @@ Personnes inventées. Fiche créée, remplie, invitation, première connexion ; 
 **Chez d'autres :** Urlaub, l'en-tête « Mitarbeiter » passe sous la première colonne (CSS-BUERO) ; la feuille Krankmeldung nomme deux fois les destinataires (MA-TELEFON).
 
 **Tests :** 502 verts autour de Stammdaten, 562 autour d'Abwesenheit. Pas joué : la grande série sur ce sha.
+
+## C2-SPERRE, lots 3 et 5, relus à l'écran (23.12. au soir)
+
+**D'abord une correction :** j'avais compté ces lots dans la tête réunie du compte 4. Ils n'y sont pas. Absents de `c4/app-gesamt-1223` @ 59649526113, présents sur `c2/sperre-1223` seulement :
+
+| Lot | sha | Contenu |
+|---|---|---|
+| 2 | a9366d5c1a8 | propositions, Machbarkeit, prévision |
+| 3 | b44508128b0 | interrupteur « Plansperre: aus / ein », serveur et écran (migration 20261223152000) |
+| 4 | 8e800b513f1 | Planspiel, départ, remplaçants, app Mitarbeiter |
+| 5 | 176d3ebe0fb | cloches d'échéance, phrases (migration 20261223152100) |
+| 6 | 9862e67f368 | Notation |
+
+Relu donc dans l'app construite sur `c2/sperre-1223` @ 623b79b8253, personnes inventées, base d'essai :
+
+| Ligne | Vu |
+|---|---|
+| 7, l'interrupteur | direction et Verwaltung : le bouton ; QM : la phrase seule. Coupé après une question claire. « Heute gesperrt: 1 Person, in 30 Tagen: 2 » |
+| 13, la prévision | interrupteur coupé : « abgelaufen seit … — Schicht … » disparaît de Stammdaten, le rappel « 2 Nachweise laufen … ab » reste. Chez la Teamleitung, le manque de la prévision passe de 9 à 3 |
+| 15, la tuile Verwaltung | elle est dans le Zahlen-Cockpit de la direction (pas chez la Teamleitung). Interrupteur coupé : « nicht planbar » passe de 1 à 0, le rappel « Doku läuft ab / abgelaufen: 3 » reste. La couleur orange au lieu de rouge n'a pas été regardée, elle est tenue par le test n335 |
+
+Interrupteur coupé, la branche du compte 2 dit encore « kein Voraussetzungs-Dokument abgelaufen », ce qui est faux (deux le sont). Au compte 4 la phrase est déjà juste (« Keine eingeschaltete Sperre greift »). **À la réunion, garder la phrase du compte 4.**
+
+## Tête réunie reprise : `c4/app-a3-personal-1223` @ 817eaa67817 (avec 59649526113)
+
+Voisins : 2 943 verts, 2 rouges. L'un était à moi (un test qui tenait l'ancienne phrase du départ), mis à jour et vert. L'autre, `importe-aufgeloest`, est rouge aussi sur la tête réunie seule : `src/legacy/bueroTor.jsx` importe `bueroTeile.gebaut.js`, que seule une construction crée (commit 26548733537). Grande série : jouée par Z2 sur la tête réunie, la mienne est arrêtée (décision de COORD4).
+
+## Vitesse, au banc (23.12., 1440, médiane de 6, version 817eaa67817)
+- **System-Health** : 0,9 s chez l'administrateur (aussi à 390), 0,7 s chez QM, lecture comprise. Rien à corriger.
+- **Dokumente** : l'écran est là en 0,1 s. Le mot « Lädt … » reste 3 s dans la corbeille : le serveur du banc refuse cette lecture (`daten->>vorlage`) et l'app réessaie. Limite du banc, pas mesuré en vrai.
+
+**En attente :** le nombre 59 / 3 du menu « Personal », à rejouer sur `c4/h98-pflichten-1223` quand la branche existe.

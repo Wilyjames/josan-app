@@ -2,6 +2,9 @@
 
 **Lots 1 à 4 PRÊTS À RÉUNIR** : @ 829d873f873. **Lots 5 et 6 (INFO-STANDARD) PRÊTS** : @ 48f0c874c89. **Lot 7 PRÊT** : @ daf0bf16a5c, sans clé (stock libre contre Mindestbestand, Führerschein pas enregistré, voiture bloquée). Branche `c4/app-a4-ressourcen-1223`, réunie avec `c4/app-entiere-tete-1223` @ 6e4abeff5d9 · **deux clés neuves, éteintes** : `ressourcen:zuweisen_ab_heute_1223` et `ressourcen:info_1223` (une fiche chacune dans `docs/schalter/`) · aucune migration.
 
+**Lot 10 PRÊT** : `c4/app-a4-ressourcen-1223` @ bd2d66f3c3e. Sans clé ni migration. Un Mitarbeiter part avec une voiture : le Fuhrpark reçoit la demande de la récupérer avec la clé. Détail : inventaire, « Lot 10 ».
+- Tests au commit f93b875d036 : Fuhrpark, Verwaltung, Stammdaten, Mitteilungen, Fahrgemeinschaft, 4 096 verts. Gardes : 3 042 verts, 3 rouges : 2 rouges aussi sans ce lot (`n301`, `k713-1215`), 1 citait une ligne que j'ai changée (`aud-d10-fuhrpark-rest`), mis à jour, vert.
+
 **Lot 9 PRÊT** : `c4/app-a4-ressourcen-1223` @ d54c448a97a, posé sur `c4/app-gesamt-1223`. Sans clé, sans migration. Le téléphone du conducteur et du passager dit « Fahrzeug gesperrt » et la raison ; stock libre dans la ville ; raison du besoin de lit (clé `ressourcen:info_1223`, éteinte). Sept points : inventaire, « Lot 9 ».
 - Tests au commit 444a83847cf : mes cinq modules, 7 205 verts, aucun rouge. zwillingRegler, Planspiel, gardes, téléphone et assistant : 12 369 verts, 9 rouges, tous les 9 aussi sur la base sans mon travail. Un des neuf venait de mon lot 7 (`audit-schirm-rendu`) : corrigé, vert.
 - Les commits suivants (jours sans lit, formulaire en lecture seule) et la base du soir : tests des écrans touchés rejoués, 2 050 verts, 1 rouge (`plan-f11`, assistant ; rouge aussi sur la base). La grande série n'a pas été relancée.

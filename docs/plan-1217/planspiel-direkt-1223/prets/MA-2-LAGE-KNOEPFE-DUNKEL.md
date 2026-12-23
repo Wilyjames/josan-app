@@ -9,7 +9,7 @@ Profils : Administrator, Kraftstoff, Material, Projektmanager, Statistiker, Unte
 
 | N° | Pour | Constat | État |
 |---|---|---|---|
-| L1 | tous | Après « Projekt öffnen », « Fahrzeug zuordnen » et d'autres, le cadre se posait sur la petite ligne de Josan en bas de page, pas sur la vraie ligne ; la page descendait tout en bas | **corrigé** : `c4/ma-nachweise-suite2-1223` @ 997b3f596a1 (`kern/zeigen.js`, un sélecteur et un test) ; pas revu dans l'app montée |
+| L1 | tous | Après « Projekt öffnen », « Fahrzeug zuordnen » et d'autres, le cadre se posait sur la petite ligne de Josan en bas de page, pas sur la vraie ligne ; la page descendait tout en bas | **corrigé** : `c4/ma-nachweise-suite2-1223` @ 997b3f596a1 (`kern/zeigen.js`, un sélecteur et un test), revu dans l’app montée à 360 : Projekt Übung Zwei et la ligne de Beispielhausen Bf |
 | L2 | S5 | **Kraftstoff et Material voient 73 « Die Rechnung für diese Woche fehlt »** dans « Schon überfällig 75 ». Ils n'écrivent pas de factures. Dans l'autre banc, où l'Administrator n'avait pas ouvert l'app, Projektmanager, Statistiker, Unterkunft et Fahrgemeinschaft en voient 0 : le nombre dépend de qui a ouvert l'app avant | à faire |
 | L3 | S5 | « Rechnung öffnen » (Statistiker) ouvre la prévision « 3 Baustellen laut Prognose im Minus », pas la facture | à faire |
 | L4 | S5 | « Rechte setzen » et « Rechte öffnen » (Administrator) ouvrent les Stammdaten sur « Arbeitszeitregelung an / aus » ; aucun droit à l'écran | à faire |
@@ -37,6 +37,25 @@ Profils : Administrator, Kraftstoff, Material, Projektmanager, Statistiker, Unte
 | J7 | tous | « Warum? » sous une réponse | « Nicht gemessen · Keine Quelle liefert diese Zahl », « absicht: liste · profil: … », « katalog: fg-f1 » | la source est nommée juste au-dessus ; mots internes |
 
 « Wie hoch ist der Lohn von …? » : aucun montant donné à aucun des sept profils.
+
+## 4. Ce qui devrait être écrit ou ouvert (proposition, pas encore décidée)
+| N° | Écran, profil | Au lieu de | Attendu |
+|---|---|---|---|
+| L2 | Lage, Kraftstoff et Material | « 73 × Die Rechnung für diese Woche fehlt », « Schon überfällig 75 » | ces cas n'apparaissent pas chez eux ; les autres profils voient le même nombre, que l'Administrator ait ouvert l'app ou non |
+| L3 | Lage, Statistiker | « Rechnung öffnen » → prévision | la facture de Musterstadt Gbf ; si le profil ne peut pas l'ouvrir : « Baustelle ansehen » |
+| L4 | Lage, Administrator | « Rechte setzen » → Arbeitszeitregelung | l'endroit des droits, sur la première des six personnes |
+| L5 | Lage, Administrator | « Nachweis öffnen » → Falk Demowski | la personne de la carte (COORD4 : « Nachweis öffnen » est déjà pris par Z0 et A2 pour le Teamleiter ; à couvrir ici aussi) |
+| L6 | Lage, Administrator, Kraftstoff, Material | « Woche öffnen » → haut de la KW 39 | la Baustelle citée, dans cette semaine |
+| L7 | Lage, Kraftstoff | demande du 23.12. sous « KW 39 » | « KW 52 », la semaine de la demande |
+| L8 | Lage, Material | « Zur Lage » | « Fall öffnen » |
+| L9 | Dossier, Material | « Konzept SMART, Lot J v2 », « zustand:kompass », « Ebene — » | « Gemeldet von: Josan », « Quelle: Fuhrpark, TÜV-Termine » ; ligne vide absente |
+| J1 | Josan, Fahrgemeinschaft | « 6 Fahrten sind eingetragen » | « 3 Fahrten sind eingetragen », chaque trajet une fois |
+| J2 | Josan, Statistiker | « Jede aktive Baustelle dieser Woche hat eine Rechnung … » | « 1 Rechnung ist überfällig: Musterstadt Gbf, seit 19.12.2026 » |
+| J3 | Josan, Fahrgemeinschaft | la liste des 8 véhicules | « 3 Einsätze ohne passendes Fahrzeug: Beispielhausen Bf (21.12. und 28.12.), Probeheim Strecke (28.12.) » |
+| J4 | Josan, Projektmanager | « 3 aktive Projekte » | « Projekt Übung Zwei, Los P-9002, ist fast ausgeschöpft » |
+| J5 | Josan, Administrator | « Heute ist keine Schicht für dich geplant » | « 6 Aufgaben-Träger können ihren Schritt nicht öffnen » |
+| J6 | Josan, Unterkunft | lits libres | la prochaine date de fin, ou « Kein Enddatum eingetragen » |
+| J7 | Josan, tous, « Warum? » | « Keine Quelle liefert diese Zahl », « absicht: … », « katalog: … » | le nom de la source déjà cité dans la réponse ; aucun mot interne |
 
 ## Pas fait
 Vrai téléphone ; mode sombre des gestes (S2) ; clés éteintes ; 768 pour les boutons de la Lage.

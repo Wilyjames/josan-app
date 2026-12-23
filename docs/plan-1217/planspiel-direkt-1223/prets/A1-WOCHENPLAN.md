@@ -1,3 +1,20 @@
+**PRÊT · lot 6 · `c4/app-a1-h98-1223` @ 808fe6fa995** = `reprise/c2-h98-1223` @ b718e821fd3 (qui porte déjà A1 lots 1 à 5 par ta grande version), plus :
+1. bcffba51243, qui manquait : la fenêtre d'envoi dit qui est retenu, quel jour, quel Nachweis ;
+2. **ordre « ohne Sperre kein Blockieren », les lignes A1** : mots de l'envoi, de l'Assistent, de la Machbarkeit et des Entscheidungen ; un papier qui manque ne se dit plus « abgelaufen » ;
+3. **435:00 h contre 397:30 h** : le Wochenplan comptait aussi les absents et les refus. Il dit maintenant « 397:30 h geplant · 37:30 h fallen aus ». Le montant du Lohn ne change pas ; au toucher, la ligne dit que ces heures y sont encore comptées.
+
+Aucune migration, aucune clé. **Vu à l'écran** (données inventées, 1440) : le point 3. **Par test seulement** : le point 2.
+**Tests :** 1 827 fichiers qui citent App.jsx, plus les voisins. 37 rouges, les 37 mêmes sur h98 sans moi. Pas joué : suite entière, vraie base, vrai téléphone.
+**À savoir :** les calculs de C2-SPERRE lot 2 (propositions, Machbarkeit) ne sont pas dans h98. Tant que `c2/sperre-1223` n'est pas réunie, un titre échu y écarte encore quelqu'un.
+
+**Pour C2-SPERRE, deux textes restent, je n'y touche pas :** `nachweisSperre1213.js`, la question à la direction dit « nach Ablauf eines Nachweises » même quand le papier manque (proposé : « Für diese Schichten fehlt ein gültiger Nachweis, und die Sperre dafür ist eingeschaltet. ») ; `audit/qmInfo.js` ligne 32, « darf die Schicht nicht beginnen » même sans Sperre.
+
+**Effacements restés à moitié (demande de COORD4) :** la requête est `prets/A1-LOESCHEN-lesen.sql`, en lecture seule, des nombres par mois, sans nom. Essayée sur un banc avec des données inventées, jamais sur la vraie base. C'est un minimum : le journal ne garde pas tout.
+**Ce qui se retrouve :** le journal garde des nombres, pas les contenus. Un chat décalé existe toujours, un rang plus haut. Le chat de la ligne effacée et les pièces de Durchführung ne reviennent ni par le journal ni par le Papierkorb ; seulement par une sauvegarde d'avant le geste (celle de l'app emporte chats et fichiers), si elle existe. Je n'ai pas vérifié qu'il y en a une.
+
+---
+État précédent :
+
 **PRÊT · lots 1 à 5 · `c4/app-a1-union-1223` @ da40eef3c23** = tête réunie 6e4abeff5d9 + `c4/app-a1-wochenplan-1223` @ 91c6572f3cf. Aucune migration, aucune clé neuve depuis le lot 1 (les deux d'alors restent éteintes).
 
 62 défauts dans l'inventaire. Prendre la branche réunie : App.jsx s'y fusionne sans conflit ; trois petits conflits avec A6 (EntscheidungsSicht, Entscheidungsfeld, zustand.js) y sont réglés, son banc `lot2-radar` est ajusté (« Zur Info » au lieu de « Hinweis », mot interdit seul par INFO-STANDARD).

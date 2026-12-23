@@ -91,3 +91,7 @@ Les tirages tombent surtout sur des lignes répétées (88 LN acceptés, par exe
 | Les cinq lignes de MA-1 | sur `c4/ma-info-1223` @ dd85f431bff, texte et comptes dans `MA-1-ARBEIT.md` | livré, à relire par MA-RECETTE |
 
 À corriger après l'ordre du Chef sur la Sperre : Dokumente dit encore « Sonst fällt deine Schicht am Mo 04.01. weg » même si la Sperre n'est pas activée (MA-1, n° 14 de C2-SPERRE ; je n'ai pas vérifié la clé dans mon monde).
+
+## Nombre de touches, 19:45
+Sur 53d37a35920 (« Schnell melden » dans Team), depuis Heute : les 27 fonctions comptées demandent deux touches au plus, 3 en une touche et 24 en deux. Compté jusqu'à l'ouverture du bon écran, sans la saisie.
+Le compte des informations (36 % sur six écrans) n'est pas refait : les écrans de MA-1 n'y sont pas encore.
