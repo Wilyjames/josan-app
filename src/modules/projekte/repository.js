@@ -8,7 +8,7 @@
 // ============================================================
 import { sGet, sSet, sSeriell } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
-import { uid, clean, euro } from "../../lib/format.js"; import { heuteIso } from "../../lib/dates.js"; import { schalterAn } from "../../data/backendFlag.js"; import { NT_ANTRAG_SCHALTER } from "./ntAntrag.js";   // T51 W5 : antragDatum = le jour de Berlin de la génération du PDF (E11)
+import { uid, clean, euro, zahlAusDe } from "../../lib/format.js"; import { heuteIso } from "../../lib/dates.js"; import { schalterAn } from "../../data/backendFlag.js"; import { NT_ANTRAG_SCHALTER } from "./ntAntrag.js";   // T51 W5 : antragDatum = le jour de Berlin de la génération du PDF (E11)
 // 01.10.2026 · LE RÔLE N'EST PAS UNE PERSONNE, MÊME DANS UN CHAMP STOCKÉ.
 //  Le n°159 avait fermé la porte du Verlauf (`logEreignis` passe son acteur par
 //  `akteurPerson`, et un libellé de profil tombe dans la colonne `rolle`). Les
@@ -886,7 +886,7 @@ _projekteRepositoryRoh.nachtragZahlung = async function nachtragZahlung({ id, be
   if (!schalterAn(NACHTRAG_ZAHLUNG_SCHALTER)) throw new Error("Zahlungseingang ist noch nicht freigeschaltet");
   const fehler = nachtragZahlungFehler({ betrag, datum });
   if (fehler) throw new Error(fehler);
-  const wert = Math.round(Number(String(betrag).replace(",", ".")) * 100) / 100;
+  const wert = Math.round((zahlAusDe(betrag) ?? NaN) * 100) / 100;
   let n = null;
   await sSeriell(NACHTRAG_KEY, async () => {
     const alle = await sGet(NACHTRAG_KEY, []);
