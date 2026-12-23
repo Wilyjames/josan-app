@@ -50,6 +50,8 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 **« Alle Einstellungen » hors direction (C2-KONZEPT-RECHTE)** : je garde ta version fermée. K1 propose d'y laisser lire 118 réglages sur 135 (532805d5c95 + `prets/K1-einstell.diff`, les deux ensemble) : à toi de voir, sans urgence, la page n'est ouverte qu'à la direction et à l'Administrator.
 
 **À faire chez les autres**
+- **COORD2, page : `compte4/k5-seite/faelle-ungelesen.diff` (K5)** : pendant une panne, les gares affichaient de FAUX ZÉROS (« Durchgeführt 0/23 ») ; maintenant « nicht gelesen ». Se pose après M3 et L14 (essayé). C4-PLAN-WIRTSCHAFT le met dans la page de h96.
+- **COORD2, SQL à poser avec h96** : 20261223005900 et 20261223110000, sinon la dernière lecture gardée n'existe pas. Avec elle, la ville est là en 2,7 s (mise à jour 33 s plus tard) ; sans elle, 28 à 30 s d'attente (K5, base inventée).
 - **COORD2, page : `prets/K9-L14.patch`** (lot L14 : la fiche d'une Schicht dit ce qui revient si un seul problème est réglé, puis si les deux le sont ; 9 cas égaux au vrai moteur ; puis `vorab.mjs`).
 - **C2-PS-INNEN-W2 (vu par K4)** : une personne absente reste « Fahrer » en vert dans la Fahrt (`fahrgemeinschaft.js:86` et `:122`, `abwesend` n'arrive jamais ; même filtre dans `unterkunft.js:319`). Et dans l'app, écran Kraftstoff : « Beleg 1.1 » ouvre la photo mais laisse « Prüfen » gris.
 - **VITESSE d'un geste (K4, quatre sessions, aux clics, base inventée)** : 7 à 25 s jusqu'à l'écran de la direction, dont 9 à 18 s de calcul. K2 et K4 y travaillent.
@@ -125,7 +127,7 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 | 31 | K2 | LN et argent en direct | vitesse PRÊTE, dans la réunion d’essai h96 ; suite : téléphone et ouverture |
 | 32 | K3 | Ressources en direct | PRÊT, réuni ; ressource à l’écran en 2,2 à 3,0 s ; `ablaufBild` trop lent, c4/direkt-ablaufbild-1223 |
 | 33 | K4 | Documents en direct | parcours aux clics vert ; sort les messages de `bau` (vitesse) |
-| 34 | K5 | Passation en direct | PRÊT ; **chaîne entière verte dans l’app montée, sauf un point** ; attente à l’ouverture, bouton de retour hors ligne |
+| 34 | K5 | Passation en direct | PRÊT : chaîne verte, faux zéros en panne corrigés ; dernier passage sur la réunion h96 |
 | 35 | K6 | Propagation en direct | archivée le 23.12. 04:50, ligne 35 finie par K5, tout est poussé (c4/ville-propagation-1222 @ 6b1b2da31aa) |
 | 36 | K7 | Autopilote en direct | panne prouvée dans l’app montée ; porte sa nouvelle version dans la réunion h96 |
 | 37 | K8 | Bauer bew | PRÊT, dans la réunion d’essai h96 ; patch h95 livré |
