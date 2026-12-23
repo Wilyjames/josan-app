@@ -8,7 +8,7 @@
 //    hôte V2TerrainMa.jsx sans ligne ajoutée (2 lignes complétées), MaHeute.jsx et App.jsx : aucun commit du lot ne les touche (base calculée).
 // ============================================================
 import { VERBUNDEN_COMMITS_APP } from "../../../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js";
-import { TEXTE_COMMITS_APP } from "../../../../../__tests__/texte-1223/_komplemente.js";
+import { TEXTE_APP, TEXTE_COMMITS_APP } from "../../../../../__tests__/texte-1223/_komplemente.js";
 import { PLANEN_KOMPLEMENTE_APP, PLANEN_COMMITS_APP } from "../../../../planenSmart/__tests__/_komplemente.js";
 import fs from "node:fs";
 import path from "node:path";
@@ -172,7 +172,7 @@ describe("concept 10.5 · ④ gardes", () => {
     const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = git("show", `${rev}:${A}`).replace(HAND_ERST, () => HAND_APP.auf);
       // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : un commit d'avant n'a pas ses paires ; 440648f453c en a la première écriture. Exactes, elles aussi.
       const p = PARCOURS_KOMPLEMENTE[A], lage = t.includes(LAGE_APP[0][0]) ? LAGE_APP : t.includes(LAGE_APP_LOT2[0][0]) ? LAGE_APP_LOT2 : [];
-      const ohne = [...(t.includes(p[0][0]) ? p.filter((x) => !LAGE_APP.some((y) => y[0] === x[0]) && !STEUERUNG_APP.includes(x) && !PLANEN_KOMPLEMENTE_APP.some((y) => y[0] === x[0])) : []), ...lage, ...(t.includes(STEUERUNG_APP[0][0]) ? STEUERUNG_APP : []), ...(PLANEN_KOMPLEMENTE_APP.every(([neu]) => t.includes(neu)) ? PLANEN_KOMPLEMENTE_APP : [])].reduce((q, [neu, alt]) => { const x = q.split(neu); if (x.length !== 2) throw new Error("NON PROUVÉ"); return x.join(alt); }, t);
+      const ohne = [...(t.includes(p[0][0]) ? p.filter((x) => !LAGE_APP.some((y) => y[0] === x[0]) && !STEUERUNG_APP.includes(x) && ![...PLANEN_KOMPLEMENTE_APP, ...TEXTE_APP].some((y) => y[0] === x[0])) : []), ...lage, ...(t.includes(STEUERUNG_APP[0][0]) ? STEUERUNG_APP : []), ...(PLANEN_KOMPLEMENTE_APP.every(([neu]) => t.includes(neu)) ? PLANEN_KOMPLEMENTE_APP : []), ...(TEXTE_APP.every(([neu]) => t.includes(neu)) ? TEXTE_APP : [])].reduce((q, [neu, alt]) => { const x = q.split(neu); if (x.length !== 2) throw new Error("NON PROUVÉ"); return x.join(alt); }, t);
       return ohneReiterEmoji(ohne, A); };
     // 22.12 (K8, planspiel:ville_terrain_1222, AUS : DeinStandKette ne lit pas `offen`) : LE complément de MaHeute.jsx, mot pour mot ; un autre mot → l'écart reste.
     const MA_OFFEN = [[" offen={{ liste, gelesen }} /> : null;", " /> : null;"],
