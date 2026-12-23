@@ -116,7 +116,7 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 | 37 | K8 | Bauer bew | patch h95 livré ; le lit à longue distance (B2, B1), bloque h96 |
 | 38 | K9 | Les chiffres | réunit ses chiffres avec C2-PLAN-MOTOR |
 | 39 | K10 | Décisions en direct | PRÊT, dans la réunion d’essai h96 ; lecture coupée dite « nicht gelesen » |
-| 40 | K11 | Essai du temps réel | **version b7f5dee9b8e relue, 5 points à fermer** ; ligne 40 ensuite |
+| 40 | K11 | Essai du temps réel | **8f910e2dfef relue, PAS ENCORE À POSER** : contradiction après rechargement réglée ; restent les pertes muettes (refus, 5xx, 24 h), le curseur à séparer (pas d’accord du Chef), h95 à inclure |
 | 41 | K12 | Les quinze profils | PRÊT, dans la réunion d’essai h96 ; test de l’hôte à mettre à la règle de l’app |
 | 42 | C4-PLAN-SOFORT | Rouges de la réunion | au travail |
 | 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | « Wenn? » relit les coûts : c4/wirtschaft-frisch-1223 @ 808d9a8a658, clé `planspiel:wenn_geld_frisch_1223` éteinte, accord du Chef demandé ; réunion avec h96 |
