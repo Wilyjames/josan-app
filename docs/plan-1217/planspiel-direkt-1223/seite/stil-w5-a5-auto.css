@@ -1,25 +1,25 @@
 /* ---------- A5-AUTO (Durchsicht 05, Seiten 4 und 10): Unterbrechung als ein Vorgang ; „Was ist neu?“ vor dem Tausch ---------- */
-.ap-vf{margin-top:10px;border:1px solid color-mix(in srgb,var(--t) 42%,#2a4255);border-left:4px solid var(--t);border-radius:10px;padding:10px 12px;background:#0b1a2a}
-.ap-vf>.split>b{font-size:14px;color:#eef7ff}
-.ap-vf dl{display:grid;grid-template-columns:78px minmax(0,1fr);gap:5px 10px;margin:8px 0 0;font-size:13px;line-height:1.45}
-.ap-vf dt{color:#a9bdcc}
-.ap-vf>small{display:block;margin-top:8px;color:#a9bdcc;font-size:12px;line-height:1.45}
-.ap-vf dd{margin:0;color:#e3eef7;overflow-wrap:anywhere}
-.nst-w{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #1d3447}
+.ap-vf{margin-top:10px;border:1px solid var(--haar);border-left:4px solid var(--t);border-radius:var(--r1);padding:10px 12px;background:var(--p2)}
+.ap-vf>.split>b{font-size:14px;color:var(--txt)}
+.ap-vf dl{display:grid;grid-template-columns:78px minmax(0,1fr);gap:5px 10px;margin:8px 0 0;font-size:12.5px;line-height:1.45}
+.ap-vf dt{color:var(--txt2)}
+.ap-vf>small{display:block;margin-top:8px;color:var(--txt2);font-size:12.5px;line-height:1.45}
+.ap-vf dd{margin:0;color:var(--txt);overflow-wrap:anywhere}
+.nst-w{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--haar)}
 .nst-l>.nst-w:first-child{border-top:0}
 .nst-l+.nst-t,.nst-gut+.nst-t{margin-top:14px}
 .nst-w>.ico{width:18px;height:18px;margin-top:2px;color:var(--t)}
-.nst-w b{display:block;color:#f2f8ff;font-weight:640}
-.nst-w small{display:block;margin-top:2px;color:#b9cbd8;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums}
+.nst-w b{display:block;color:var(--txt);font-weight:640}
+.nst-w small{display:block;margin-top:2px;color:var(--txt);font-size:12.5px;line-height:1.4;font-variant-numeric:tabular-nums}
 table.nst{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-.nst th,.nst td{text-align:left;padding:8px 10px 8px 0;border-top:1px solid #1d3447;vertical-align:top;font-weight:500}
-.nst thead th{border-top:0;padding-top:0;color:#a9bdcc;font-size:13px;white-space:nowrap}
-.nst tbody th small{display:block;color:#a9bdcc;font-size:13px;font-weight:400}
-.nst td{color:#dfeaf3;font-weight:640}
+.nst th,.nst td{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--haar);vertical-align:top;font-weight:500}
+.nst thead th{border-top:0;padding-top:0;color:var(--txt2);font-size:12.5px;white-space:nowrap}
+.nst tbody th small{display:block;color:var(--txt2);font-size:12.5px;font-weight:400}
+.nst td{color:var(--txt);font-weight:640}
 .nst td.anders{color:var(--gelb)}
 .nst-t+.nst-t{margin-top:16px}
 .nst-gut{display:flex;gap:9px;align-items:flex-start}.nst-gut .ico{flex:none;width:18px;height:18px;margin-top:2px;color:var(--mint)}
 .nst-r{margin-top:14px}
 .nst-k{margin-top:18px}
 .nst .nurvor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.ap-vfl{margin-top:4px;color:#b9cbd8}.ap-vfl summary{cursor:pointer;color:#cfe2ff;min-height:28px;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.ap-vfl{margin-top:4px;color:var(--txt)}.ap-vfl summary{cursor:pointer;color:var(--txt);min-height:28px;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
