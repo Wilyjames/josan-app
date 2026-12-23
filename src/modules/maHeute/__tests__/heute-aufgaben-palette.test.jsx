@@ -71,7 +71,7 @@ describe("Heute · la liste à faire comme la palette", () => {
   });
   it("③ PSA « 8 Punkte · 150 SA » ; FG « Di., 10.11. · MA-14 fährt · Abfahrt 06:15 »", () => {
     const L = liste(props, fg);
-    expect(L.find((z) => z.id === "psa-s5").sub).toBe("8 Punkte · 150 SA");
+    expect(L.find((z) => z.id === "psa-s5").sub).toBe("8 Punkte · 150 SA · sonst fehlt dein Nachweis für diese Schicht");
     expect(L.find((z) => z.id === "fg").sub).toBe("Di., 10.11. · MA-14 fährt · Abfahrt 06:15");
     expect(tagKurz("2026-11-10")).toBe("Di., 10.11.");
     expect(tagKurz("2026-11-02T08:00:00.000Z")).toBe("Mo., 02.11.");

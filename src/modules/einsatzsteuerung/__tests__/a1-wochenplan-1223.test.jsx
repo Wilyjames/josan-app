@@ -58,7 +58,7 @@ describe("la question « Nachweis abgelaufen » à l'envoi", () => {
     await planAnAlleSenden({ week: WEEK, wi: 0, hinweise: {}, stammdaten: STAMM, wochen: [], eins: EINS, nurNeue: true, waState: {},
       setMsgs: () => {}, setWaState: (f) => marken.push(typeof f === "function" ? f({}) : f), toast: (t) => gesagt.push(t), antraege: [], freigaben: null, statusMap: new Map(), kopieSchreiben: async () => {},
       bestaetigen: async (o) => { boxen.push(o); return true; } });
-    expect(gesagt.join()).toContain("Nicht gesendet — Nachweis abgelaufen: Bernd Beispiel · 24.12."); expect(boxen[0]).toMatchObject({ details: "Anna Muster", text: "1 eingeplante Person erhält eine App-Mitteilung." });
+    expect(gesagt.join()).toContain("Nicht gesendet — Nachweis abgelaufen: Bernd Beispiel · 24.12."); expect(boxen[0]).toMatchObject({ details: expect.stringMatching(/^Anna Muster\nZurückgehalten: /), text: "1 eingeplante Person erhält eine App-Mitteilung." });
     expect(JSON.stringify(marken)).not.toMatch(/bernd/i);
   });
   it("avec une Schicht à venir encore valable, la personne reste destinataire : seule la Schicht échue manque", async () => {

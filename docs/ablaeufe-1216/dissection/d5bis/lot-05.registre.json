@@ -636,17 +636,17 @@
     [
      1,
      98,
-     "Kopf volle Kette (zwilling:leitstand_voll_1213); Importe u.a. weekEinsaetze/geplanteSchicht aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), schichtWeg/freigabeStufe, sollLvGruppen, trackerParameter; projektSoll (LV-Hülle oder Soll je Funktion), wochenAnteil nach Werktagen. Rein. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "Kopf volle Kette (zwilling:leitstand_voll_1213); Importe u.a. weekEinsaetze/geplanteSchicht aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), schichtWeg/freigabeStufe, sollLvGruppen, trackerParameter; projektSoll (LV-Hülle oder Soll je Funktion), wochenAnteil nach Werktagen. Rein. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici."
     ],
     [
      99,
      221,
-     "wocheMessenVoll: je Schicht Projekt, Glieder 1–3, unter wahr die Wege 4–6 mit offen/beurteilt, Glied 6 nur Status 'ok' der Ist-Zeit (Lohnnähe, Status ohne Beträge), Monatsabschluss; Glied 1 aus LV-Hülle (oder huelle unter messungAn), Glied 7 aus LV-Abrufen begrenzt durch Glied 5; wochenMessenVoll summiert. Reine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "wocheMessenVoll: je Schicht Projekt, Glieder 1–3, unter wahr die Wege 4–6 mit offen/beurteilt, Glied 6 nur Status 'ok' der Ist-Zeit (Lohnnähe, Status ohne Beträge), Monatsabschluss; Glied 1 aus LV-Hülle (oder huelle unter messungAn), Glied 7 aus LV-Abrufen begrenzt durch Glied 5; wochenMessenVoll summiert. Reine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici."
     ],
     [
      222,
      306,
-     "verlusteJeGlied verteilt verlorene Stunden je Profil/Regel (Fakt der Schicht, sonst Halter des Glieds); offenAnhaengen; gliedAnzeige; ketteVoll mit Schätzung aus Historie (messungAn) und gemessen-Set ohne Schätzungen."
+     "verlusteJeGlied verteilt verlorene Stunden je Profil/Regel (Fakt der Schicht, sonst Halter des Glieds); offenAnhaengen; gliedAnzeige; ketteVoll mit Schätzung aus Historie (messungAn) und gemessen-Set ohne Schätzungen. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici."
     ],
     [
      307,

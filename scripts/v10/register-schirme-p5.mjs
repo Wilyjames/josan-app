@@ -1686,7 +1686,7 @@ schirme.push({
 const QM3_QMU = [
   "qm.schirm", "qm.kopf", "qm.summe", "qm.summe.offen", "qm.summe.stumm",
   "qm.ungelesen", "qm.raeume", "qm.raum", "qm.raum.offen", "qm.raum.stumm",
-  "qm.raum.aufgaben", "qm.raum.leer", "qm.raum.ungelesen", "qm.raum.ohne-quelle",
+  "qm.raum.leer", "qm.raum.ungelesen", "qm.raum.ohne-quelle",
   "qm.raum.stumm-liste", "qm.stumm.punkt", "qm.fakt", "qm.fakt.anzahl",
   "qm.fakt.oeffnen", "qm.ausserhalb", "qm.ungeordnet", "qm.ungeordnet.punkt",
 ];
@@ -2244,11 +2244,10 @@ if (qmUebersichtGemountet) schirme.push({
     },
     {
       id: "qm-ue-r2",
-      titel: "Les six espaces du §8, dans l ordre du concept, avec leurs Aufgaben",
+      titel: "Les six espaces du §8, dans l ordre du concept",
       gesten: ["Ouvrir qm.schirm avec le profil Qualitatsmanagement, la file lue."],
       lesen: [
         "Six qm.raum, dans l ordre : einsatzbereitschaft, kontrollen, abweichungen, qualifikationen, audits, datenqualitaet.",
-        "Chaque qm.raum.aufgaben porte le ou les numeros d Aufgabe de son espace, chacun dans sa pastille.",
         "Aucune phrase de qm.raum ne porte de chiffre : les comptes vivent dans qm.raum.offen et qm.raum.stumm.",
       ],
     },

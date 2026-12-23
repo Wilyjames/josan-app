@@ -313,7 +313,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     schwere: "rot", ic: "⛔", impakt: "sicherheit", schicht: "beleg",
     ziel: "dokumente", zielJeProfil: SPERRE_ZIEL, besitzer: "verwaltung",
     text: "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert",
-    ursache: "Ein Nachweis fehlt, ist abgelaufen oder wurde nicht kontrolliert.",
+    ursache: "Für diesen Nachweis ist die Sperre eingeschaltet (Verwaltung › Dokumente › Plansperre — je Funktion), und er ist abgelaufen, noch nicht geprüft oder fehlt.",
   },
   {
     regel: "aufgabe_ueberfaellig", herkunft: "eskalationen",
@@ -705,7 +705,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
       unbekannt: {
         text: "Gültigkeit eines Nachweises ist unbekannt — geplante Schichten betroffen",
         ursache: "Ob der Nachweis die geplanten Schichten deckt, ist nicht bekannt: die Quelle, die Person oder das Ablaufdatum wurde nicht gelesen.",
-      },
+      }, fehlt: { text: "Nachweis fehlt vor einer geplanten Schicht — Erinnerung", ursache: "Der Nachweis liegt nicht vor. Kein Sperrgrund: für diesen Nachweis und diese Funktion ist keine Sperre eingeschaltet." },   // 23.12.2026
     },
   },
   // ------------------------------------------------------------
@@ -1855,3 +1855,8 @@ export function schirmUnterwegs(profil, view, welt) {
 }
 /** S3-PROFILE (23.12) : les codes des règles ACTIVES (la table, plus celles dont la clé est « an ») — une règle éteinte n'est pas « nicht gelesen ». */
 export const regelnAktiv = () => new Set(regelnMitSchalter().map((r) => r.regel));
+/** S2-HANDELN (23.12) — comme schirmUnterwegs, pour toute la file du profil : ce que ce navigateur a mesuré manque-t-il encore à la file du serveur ? */
+export function fileUnterwegs(profil, welt) {
+  if (!zustandAn() || !q2An() || !istProfil(text(profil))) return false;
+  try { return zustandFehltNoch(entscheidungenFuerLokal(profil, welt).filter((e) => e && !e.nichtGemessen).map((e) => e.id)); } catch { return false; }
+}

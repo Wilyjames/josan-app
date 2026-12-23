@@ -154,7 +154,7 @@ ${S} .cak-ic.ton-material{background:color-mix(in srgb,var(--gold) 18%,transpare
 .maapp .modal .antrag-art-b{min-height:48px;padding:10px;border-radius:14px;border:1px solid var(--linie-weich);background:var(--flaeche-hoch);color:var(--tinte);font-weight:700;text-align:center}
 .maapp .modal .antrag-art-b.an{border:2px solid var(--st-ok);background:color-mix(in srgb,var(--st-ok) 12%,transparent)}
 .maapp .modal .antrag-spanne>div{display:flex;flex-direction:column}
-.maapp .modal .antrag-wt{padding:2px 12px 6px;font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}
+.maapp .modal .antrag-wt{padding:2px 12px 6px;font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}.maapp .modal .datum-feld:not(.leer)+.antrag-wt{display:none}
 .maapp .modal .antrag-tage{margin-top:6px;font-size:var(--fs-sm);font-weight:700;color:var(--tinte)}
 .maapp .modal .antrag-datei{flex-wrap:wrap;min-height:64px;border-style:dashed}
 .maapp .modal .antrag-datei-sub{flex-basis:100%;text-align:center;font-size:var(--fs-xs);color:var(--tx-muted)}

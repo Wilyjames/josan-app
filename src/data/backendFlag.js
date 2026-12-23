@@ -429,7 +429,7 @@ let karteNochmal = null; let lesungLaeuft = null; let lesungEnde = 0; let lesung
 /** Eine stumme Lesung hält die nächste nicht auf : nach 30 s gilt sie als gefallen. */
 function mitFrist(frage) { return frage && typeof frage.abortSignal === "function" && typeof AbortSignal !== "undefined" && AbortSignal.timeout ? frage.abortSignal(AbortSignal.timeout(30_000)) : frage; }
 function lesungBegleiten(p) {
-  if (!netzHoert && typeof window.addEventListener === "function") { netzHoert = true; window.addEventListener("online", () => { baldZahl = 0; lesungEnde = 0; karteNachholen(); }); }
+  if (!netzHoert && typeof window !== "undefined" && typeof window.addEventListener === "function") { netzHoert = true; window.addEventListener("online", () => { baldZahl = 0; lesungEnde = 0; karteNachholen(); }); }
   lesungLaeuft = p; p.then((r) => r, () => undefined).then((r) => {
     lesungLaeuft = null; lesungEnde = Date.now(); lesung401 = r === true;
     if (konfigHatGeantwortet() || r === true || r === "aus" || baldUhr) return;

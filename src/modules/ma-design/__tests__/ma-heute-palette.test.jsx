@@ -33,7 +33,7 @@ describe("MA-DESIGN · Heute (palette)", () => {
     expect(h).toContain("mx-btn gold");
     expect(h).toContain('data-anker="heute.route"');
     expect(h).toContain("Fahrgemeinschaft: MA-14 fährt");
-    expect(h).toContain("150 SA · du bist Sakra · A-2291");
+    expect(h).toContain("Du bist Sakra (150 SA) · Auftrag A-2291");
   });
   it("① laeuft : barre, « Vor Ort seit 06:52 · pünktlich », titre « Noch offen »", () => {
     const h = rend("laeuft");

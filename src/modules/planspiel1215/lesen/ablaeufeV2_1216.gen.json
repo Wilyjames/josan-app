@@ -20516,6 +20516,37 @@
     },
     {
      "nr": 2,
+     "titel": "Art des Auftrags und Vertragspriorität setzen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Art des Auftrags und Vertragspriorität setzen"
+      }
+     ],
+     "profil": "projektmanager",
+     "auch": [
+      "master",
+      "chefin"
+     ],
+     "gesteId": "projekte.vertragsdatenSpeichern",
+     "geste": "src/modules/projekte/vertragsdaten.js:97",
+     "schirm": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
+     "rechtZeile": "src/lib/roles.js:1574",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "meldet": [
+      {
+       "art": "text",
+       "typ": "Gespeichert.",
+       "an": [],
+       "beleg": "src/modules/projekte/components/ProjektAuftrag.jsx:35"
+      }
+     ],
+     "quelle": "D2"
+    },
+    {
+     "nr": 3,
      "titel": "Passende Baustelle (A-Nr., Namen) dem Projekt zuordnen",
      "kennung": [
       {
@@ -20547,7 +20578,7 @@
      "quelle": "D2"
     },
     {
-     "nr": 3,
+     "nr": 4,
      "titel": "Preiskatalog je Kunde (€/h Verkauf) setzen",
      "kennung": [
       {
@@ -20585,7 +20616,7 @@
      "quelle": "D2"
     },
     {
-     "nr": 4,
+     "nr": 5,
      "titel": "Soll, Budget, Preise, Ist-Korrektur, Zeitraum, Material, Zuordnung des Projekts setzen",
      "kennung": [
       {
@@ -20617,7 +20648,7 @@
      "quelle": "D2"
     },
     {
-     "nr": 5,
+     "nr": 6,
      "titel": "Machbarkeit: Variante (Plan, A, B, C) speichern",
      "kennung": [
       {
@@ -20669,7 +20700,7 @@
      "quelle": "D2"
     },
     {
-     "nr": 6,
+     "nr": 7,
      "titel": "Machbarkeit-Variante verwerfen",
      "kennung": [
       {
@@ -20708,37 +20739,6 @@
        "typ": "cloche du teamleiter retirée",
        "an": [],
        "beleg": "src/modules/projekte/repository.js:610"
-      }
-     ],
-     "quelle": "D2"
-    },
-    {
-     "nr": 7,
-     "titel": "Art des Auftrags und Vertragspriorität setzen",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Art des Auftrags und Vertragspriorität setzen"
-      }
-     ],
-     "profil": "projektmanager",
-     "auch": [
-      "master",
-      "chefin"
-     ],
-     "gesteId": "projekte.vertragsdatenSpeichern",
-     "geste": "src/modules/projekte/vertragsdaten.js:97",
-     "schirm": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
-     "rechtZeile": "src/lib/roles.js:1574",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "meldet": [
-      {
-       "art": "text",
-       "typ": "Gespeichert.",
-       "an": [],
-       "beleg": "src/modules/projekte/components/ProjektAuftrag.jsx:35"
       }
      ],
      "quelle": "D2"
@@ -50421,9 +50421,9 @@
      ],
      "profil": "chefin",
      "gesteId": "leitstand.bilanzAnzeigen",
-     "geste": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
-     "schirm": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:37",
-     "rechtZeile": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
+     "geste": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52",
+     "schirm": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:44",
+     "rechtZeile": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -51788,6 +51788,40 @@
       "art": "klick"
      },
      "quelle": "D6"
+    }
+   ]
+  },
+  {
+   "id": "antraege_checkinstatus",
+   "name": "Checkin Status",
+   "profil": "verwaltung",
+   "ausloeser": "Ein Geste im Schirm StatusOffen.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Checkin Status: Wartende Status Senden",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Checkin Status: Wartende Status Senden"
+      }
+     ],
+     "profil": "verwaltung",
+     "auch": [
+      "teamleiter",
+      "einsatzleiter",
+      "lohn"
+     ],
+     "gesteId": "scan.src/modules/antraege/checkinStatus.js:53",
+     "geste": "src/modules/antraege/checkinStatus.js:53",
+     "schirm": "src/modules/antraege/components/StatusOffen.jsx:17",
+     "bereich": "antraege",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1540",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
     }
    ]
   },

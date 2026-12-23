@@ -567,12 +567,12 @@
    ]
   },
   "src/modules/tagesbericht/components/MeineSchritteV2.jsx": {
-   "lignes": 37,
+   "lignes": 38,
    "tranches": [
     [
      1,
-     37,
-     "Sous hotfix:meine_schritte_v2_1215 : « Deine Schritte nach Profil » selon la répartition v2 (meineSchritteSicht), étapes sans profil fixe (Lohn, vier Augen) comptées à part. Affichage seul, aucune écriture. · Relu 18.12 (diff depuis f3a5952189) : ADAPT JUMEAU — profileVon (jumeauAn, kontoProfile, verlaufAkteur) ; texte selon la clé. Lecture seule, aucune écriture."
+     38,
+     "Sous hotfix:meine_schritte_v2_1215 : « Deine Schritte nach Profil » selon la répartition v2 (meineSchritteSicht), étapes sans profil fixe (Lohn, vier Augen) comptées à part. Affichage seul, aucune écriture. · Relu 18.12 (diff depuis f3a5952189) : ADAPT JUMEAU — profileVon (jumeauAn, kontoProfile, verlaufAkteur) ; texte selon la clé. Lecture seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis b57c5ce32333216952a8fb50bc0f6fe02958ef12) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
