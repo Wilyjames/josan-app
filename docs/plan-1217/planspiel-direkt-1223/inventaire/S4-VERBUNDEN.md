@@ -1,5 +1,7 @@
 # S4-VERBUNDEN : ce qui existe, ce qui manque (code lu le 23.12., tête c8df5beecde)
 
+> **23.12., après les trois lots :** tout ce qui est marqué MANQUE ci-dessous est fait, clé `josan:zwilling_eins_1223`, sauf « Was wäre, wenn » (toujours seulement dans la Lage). Détail et limites : `prets/S4-VERBUNDEN.md`. Le tableau reste l'état d'avant.
+
 **En une phrase : les huit boutons « Verbunden » existent et sont allumés en production (`smart.verbunden_alle` = ein), mais une bonne partie de ce qu'ils promettent n'arrive pas à l'écran, et le clic manque ou ne vise rien.**
 
 FAIT = lu à l'écran avec les données que l'écran donne vraiment. MANQUE = tout le reste, y compris « calculé mais pas alimenté ». Preuves du 23.12. : lecture du code (pas encore l'app montée).
