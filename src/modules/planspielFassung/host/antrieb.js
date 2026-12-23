@@ -12,7 +12,7 @@ import { mitEilweg } from '../direkt/eilweg.js'
 import { ersteWelle, eiligAlles, nachgerechnet } from '../direkt/wellen.js'
 import { autopilotLesungNeu, AUTOPILOT_BRAUCHT } from '../direkt/autopilotLesung.js'
 import { spaeter } from '../direkt/ressourcen.js'
-import { nochOffen } from '../direkt/oeffnen.js'
+import { nochOffen, nochSpaet } from '../direkt/oeffnen.js'
 import { sagen } from './sagen.js'
 import { ALLES } from './horchen.js'
 import { iso } from './protokoll.js'
@@ -57,7 +57,8 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
     if (!s.eil) gefallen = s.gefallen || []   // la première vague ne sait rien du reste
     // premier temps d'une ouverture : la ville s'ouvre, le reste est nommé « wird gelesen ». Ce n'est ni un état à garder, ni une lecture pour l'autopilote (lesung: null, la page attend la vraie).
     if (s.erst) { offen = nochOffen(T, s.erst, s.wie); return ruf(gib, { erst: s.wie || true, gelesen: s.gelesen, werte: gut, nichtGelesen: nennen(), weg: weg(), lesung: null }) }
-    if (!s.gescheitert && !s.eil) offen = []
+    // complet, sauf un long calcul qui suit (dauerlauf.js) : nommé, avec l'heure de sa valeur d'avant s'il y en a une
+    if (!s.gescheitert && !s.eil) offen = s.spaet ? nochSpaet(T, s.spaet, s.K).map(({ gelesen, ...x }) => ({ ...x, ...(gelesen != null ? { stand: iso(gelesen) } : {}) })) : []
     if (s.eil) for (const t of T) for (const w of t.liefert) if (s.K.werte.has(w)) { gut.set(w, s.K.werte.get(w)); wann.set(t.name, s.K.zeiten.get(w) ?? wann.get(t.name)) }
     const ng = nennen(); if (s.gescheitert) ng.unshift({ was: 'Neue Daten' })
     if (s.offen) for (const x of nachgerechnet(s.offen, T, s.K)) if (!ng.some((y) => y.was === x.was)) ng.push({ was: x.was, grund: x.grund, ...(x.ausser ? { ausser: x.ausser } : {}), ...(x.gelesen != null ? { stand: iso(x.gelesen) } : {}) })   // la deuxième vague les apporte
@@ -66,7 +67,7 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
     // pour qui cherche la cause (console) : chaque racine une fois, tant qu'elle ne change pas
     const w = [...zustand.values()].filter((e) => e.zustand === 'fehler' || e.zustand === 'gesperrt').map((e) => `${e.name}: ${e.grund}`).join(' | '); if (w !== gesagt) { gesagt = w; if (w) console.warn('[planspiel-fassung] nicht gelesen: ' + w) }
     // un passage qui n'a rien lu n'a pas d'heure à lui : celle d'avant reste
-    stand = { gelesen: s.gescheitert ? (stand ? stand.gelesen : null) : s.gelesen, werte: gut, nichtGelesen: ng, weg: weg() || !!s.gescheitert, lesung: L }
+    stand = { gelesen: s.gescheitert ? (stand ? stand.gelesen : null) : s.gelesen, werte: gut, nichtGelesen: ng, weg: weg() || !!s.gescheitert, lesung: L, ...(s.spaet ? { halb: true } : {}) }
     const n0 = performance.now(); ruf(gib, stand); messen({ name: 'senden', ms: performance.now() - n0 }, s.eil ? 'psf1:' : 'psf:'); arbeitet(false)
     if (langsam && namen.size) { const n = spaeter([...namen]); namen = new Set(); if (n.length) D.geaendert(n) }   // les Teile lents suivent, une fois
   }

@@ -39,15 +39,17 @@ function leseFehler(tabelle, error) {
 }
 const NETZ = /fetch|network|timeout|load failed|kein Netz|50[234]/i
 /**
- * @param {object} o  sb : le client Supabase de l'app (src/supabase.js) ; jetzt : instant de la lecture (ms) ; profil : rôle de la session ('chefin' …)
+ * @param {object} o  sb : le client Supabase de l'app (src/supabase.js) ; jetzt : instant de la lecture (ms) ; profil : rôle de la session ('chefin' …) ; wer : le profil de la personne, si le moteur lit plus large (lesesicht.js)
  *                    alt : le contexte du passage d'avant ; ses résultats sont repris (copiés), chacun avec l'heure de SA lecture
  */
-export function kontextNeu({ sb = null, jetzt = Date.now(), profil = 'chefin', alt: vorher = null } = {}) {
-  const alt = vorher && vorher.profil === profil ? vorher : null   // un autre profil ne reprend rien : ce que l'un a lu, l'autre n'a peut-être pas le droit de le voir
+export function kontextNeu({ sb = null, jetzt = Date.now(), profil = 'chefin', wer = profil, alt: vorher = null } = {}) {
+  const alt = vorher && vorher.profil === profil && (vorher.wer ?? vorher.profil) === wer ? vorher : null   // un autre profil ne reprend rien : ce que l'un a lu, l'autre n'a peut-être pas le droit de le voir
   const { tag, uhr } = berlin(jetzt), merk = new Map(), merkAb = new Map()
   const werte = new Map(alt ? alt.werte : []), zeiten = new Map(alt ? alt.zeiten : []), letzte = new Map(alt ? alt.letzte : []), spuren = new Map(alt ? alt.spuren : []), luecken = new Map(alt ? alt.luecken || [] : [])
   const K = {
-    sb, jetzt, profil, heute: tag, uhr, montag: montagVon(tag), kw: kwVon(tag), werte,
+    sb, jetzt, profil,
+    /** La personne connectée ; `profil` est ce avec quoi le moteur lit (lesesicht.js). Les deux sont pareils, sauf « alles lesen ». */
+    wer, heute: tag, uhr, montag: montagVon(tag), kw: kwVon(tag), werte,
     /** Par nom livré : l'instant de sa lecture. */
     zeiten,
     /** Ce qui n'est plus lu, avec sa dernière valeur et SON heure : { wert, gelesen }. À montrer seulement avec cette heure. */
@@ -56,6 +58,8 @@ export function kontextNeu({ sb = null, jetzt = Date.now(), profil = 'chefin', a
     spuren,
     /** Le premier temps d'une ouverture (oeffnen.js) : un Teil lent ne livre que ce qui ouvre la ville. */
     erst: false,
+    /** Les noms livrés qui passent après le reste et ne sont pas encore là (`danach`, lauf.js). */
+    spaet: new Set(alt ? alt.spaet || [] : []),
     /** Par nom livré : les sources tombées pendant son calcul (gefallen.js). Il sera relu. */
     luecken,
     atmen: durchatmen, inScheiben,
