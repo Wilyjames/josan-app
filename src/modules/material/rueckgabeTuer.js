@@ -183,7 +183,7 @@ export function nichtGesendetHinweisIds(eintrag, opt) { return new Set(geparkteR
  *  Gerät liegt, ist NIE « wird geprüft » : sie zählt nicht als eingereicht, sperrt den Knopf nicht (der MA
  *  kann sie über die enge Tür neu einreichen) und heißt NICHT_GESENDET_WORT.
  *  Rend { pending, ungesendet, gesperrt, knopf, zeile } — knopf/zeile sind die (deutschen) Wörter. */
-export function maRueckgabeAnzeige({ rueckgaben = [], ungesendet = new Set(), hinweis = ungesendet, artikelId, baustelle, maId, maName, menge = 0, offeneMenge } = {}) {   // L3 : hinweis ⊆ ungesendet — nur sie heißen « Nicht gesendet »
+export function maRueckgabeAnzeige({ rueckgaben = [], ungesendet = new Set(), hinweis = ungesendet, wartend = new Set(), artikelId, baustelle, maId, maName, menge = 0, offeneMenge } = {}) {   // L3 : hinweis ⊆ ungesendet — nur sie heißen « Nicht gesendet »
   const norm = (x) => String(x == null ? "" : x).trim().toLowerCase();
   const n = norm(maName);
   const passt = (r) => r && r.status === "pruefung" && (!artikelId || r.artikelId === artikelId)
@@ -191,10 +191,12 @@ export function maRueckgabeAnzeige({ rueckgaben = [], ungesendet = new Set(), hi
   const summe = (l) => Math.round(l.reduce((s, r) => s + (Number(r.menge) || 0), 0) * 100) / 100;
   const eigene = (Array.isArray(rueckgaben) ? rueckgaben : []).filter(passt);
   const pending = typeof offeneMenge === "function" ? offeneMenge(eigene.filter((r) => !ungesendet.has(r.id))) : summe(eigene.filter((r) => !ungesendet.has(r.id)));
-  const nichtGesendet = summe(eigene.filter((r) => ungesendet.has(r.id) && hinweis.has(r.id)));
-  const gesperrt = pending >= menge && menge > 0;
-  return { pending, ungesendet: nichtGesendet, gesperrt,
-    knopf: gesperrt ? "Rückgabe wird geprüft" : "Ins Lager zurückbringen",
+  const nichtGesendet = summe(eigene.filter((r) => ungesendet.has(r.id) && hinweis.has(r.id) && !wartend.has(r.id)));
+  // MA-TELEFON 23.12 — wartet auf das Netz ≠ beiseitegelegt : sie geht von allein raus. « Bitte erneut zurückgeben » ließ dasselbe Material zweimal zurückgeben.
+  const wartet = summe(eigene.filter((r) => wartend.has(r.id)));
+  const gesperrt = pending + wartet >= menge && menge > 0;
+  return { pending, ungesendet: nichtGesendet, wartet, gesperrt,
+    knopf: gesperrt ? (wartet > 0 ? "Rückgabe wartet auf Netz" : "Rückgabe wird geprüft") : "Ins Lager zurückbringen",
     zeile: nichtGesendet > 0 ? NICHT_GESENDET_WORT : pending > 0 ? "zur Prüfung eingereicht — Bestand noch unverändert" : null };
 }
 /** Die Liste des MA-Telefons : was der Stand trägt, plus die geparkten, die er nicht trägt (eine im Papierkorb
@@ -205,6 +207,8 @@ export function mitGeparkten(rueckgaben, eintrag) {
   const dazu = geparkteRueckgaben(eintrag).filter((r) => !da.has(r.id));
   return dazu.length ? [...l, ...dazu] : l;
 }
+/** MA-TELEFON 23.12 — für die Mengenprüfung : dazu die, die auf das Netz warten (sie gehen von allein raus, das Material ist schon zurückgegeben). */
+export function mitWartenden(rueckgaben) { const l = Array.isArray(rueckgaben) ? rueckgaben : []; const da = new Set(l.map((r) => r && r.id)); return [...l, ...ausstehendeRueckgaben().filter((r) => !da.has(r.id))]; }
 /** Die Rückgaben ohne die nur geparkten — für Zähler (« in Prüfung ») und die Mengenprüfung beim Einreichen. */
 export function ohneUngesendete(rueckgaben, ungesendet = new Set()) {
   return (Array.isArray(rueckgaben) ? rueckgaben : []).filter((r) => !(r && ungesendet.has(r.id)));

@@ -6,7 +6,7 @@
 import { heldSatz } from "../material/heldSatz.js"; import { useMemo, useState } from "react";
 import { tt } from "../../i18n.js";
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
-import { useMaterial } from "../material/hooks.js"; import VerlustMaMelden from "../material/components/VerlustMaMelden.jsx"; import { STRICH } from "../ma-design/nichtGeladenStand.js";   // MA-3 23.12 : nicht geladen ≠ 0
+import { useMaterial } from "../material/hooks.js"; import VerlustMaMelden from "../material/components/VerlustMaMelden.jsx"; import { STRICH } from "../ma-design/nichtGeladenStand.js"; import { uebergabeWarten } from "../material/uebergabeWarten.js"; import { useWartende } from "../../lib/wartelisteHook.js"; import UebergabeWartet from "../material/components/UebergabeWartet.jsx";   // MA-TELEFON 23.12 · MA-3 : nicht geladen ≠ 0
 import { kartenPuces } from "../material/maKartenPuces.js";
 import { artOeffnenId } from "./materialZiel.js";
 import { meinMaterialOhneUnterwegs, meinVerlauf, matArtikelCode, matEinheitCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../material/logic.js";
@@ -39,7 +39,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   const [blatt, setBlatt] = useState(null);   // "bs" | "pr" | { art: "voll" | "teil" | "ab", id } (FIX-TANK : les trois issues d'une Übergabe en un clic)
   const [fotoGesehen, setFotoGesehen] = useState({});   // Übergabe-Id → true : n°310 ⑨ — « Foto zuerst öffnen », bevor die drei Issues freigegeben sind
   const [alt, setAlt] = useState(null); const [scan, setScan] = useState(false); const altZu = useRueckTaste(!!alt, () => setAlt(null)); const scanZu = useRueckTaste(scan && !nurLesen, () => setScan(false));   // PR-ma-f-03 : le Retour ferme aussi le scanner   // { id } : l'écran existant ; scan : le scanner au premier tap (P004-06) ; retour du navigateur = « ‹ Material » (P004-08)
-  const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
+  const antwortWartet = useWartende(uebergabeWarten, mat.refresh); const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
   const geparkt = useMemo(() => ausstandEintrag("state:material"), [mat.rueckgaben]); // eslint-disable-line react-hooks/exhaustive-deps -- comme MaterialMaBereich : la file se relit avec le magasin
   const wartend = () => { try { return ausstehendeRueckgaben().map((r) => r.id); } catch { return []; } };
@@ -172,7 +172,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           <p className="mx-lead">
             {"Das Lager hat dir Material hingelegt. Prüfe es und bestätige die Übernahme."}
           </p>
-          {uebergaben.map((b) => { const a = artikelVon(b.artikelId); const draussen = uebergabeUnterwegsMenge(b, bewegungen); return (
+          {uebergaben.map((b) => { const a = artikelVon(b.artikelId); const draussen = uebergabeUnterwegsMenge(b, bewegungen); const w = antwortWartet.find((x) => x.id === b.id); return (
               <div key={b.id} className="mx-mtu-c">
                 <div className="mx-mtu-h">
                   <span className="mx-ri">
@@ -235,7 +235,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                 </button> : <div className="hint">
                   {"Prüfe Foto, Material und Nachricht. Bestätige den Empfang erst danach."}
                 </div>}
-                <div className="mx-mtu-a">
+                {w ? <UebergabeWartet e={w} knopf="mx-btn line" /> : <div className="mx-mtu-a">
                   {!nurLesen && <button className="mx-btn gold" data-a="mtUeb" data-v={b.id + "|all"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setBlatt({ art: "voll", id: b.id })}>
                     {"✓ Alles annehmen"}
                   </button>}
@@ -245,7 +245,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                   {!nurLesen && <button className="mx-btn line mx-no" data-a="mtUeb" data-v={b.id + "|ab"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setBlatt({ art: "ab", id: b.id })}>
                     {"✗ Ablehnen"}
                   </button>}
-                </div>
+                </div>}
               </div>
           ); })}
         </section>

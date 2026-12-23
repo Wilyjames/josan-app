@@ -122,7 +122,7 @@ export const MA3_PROFIL = Object.freeze([
   Object.freeze([", DOK_UNLESBAR", ""]),
   Object.freeze([" import { NICHTS_GEAENDERT_TEXT, pushGrundText, meldungTag } from \"./profilTexte1223.js\";   // MA-3 (23.12)", ""]),
   Object.freeze(["{ fehlerZeigen: true }", ""]),
-  Object.freeze(["const nichtsGeaendert = () => (nurLesen ? sperrHinweis() : toast(tt(NICHTS_GEAENDERT_TEXT)));   // MA-3 : « Speichern » répond toujours, même sans changement\n  ", ""]),
+  Object.freeze(["const nichtsGeaendert = () => (nurLesen ? sperrHinweis() : profilWarten.wartende().then((w) => w.some((x) => !x.fehler), () => false).then((foto) => toast(tt(foto ? WARTET_TEXT : wortOderWartet(NICHTS_GEAENDERT_TEXT, \"app:stammdaten\")))));   // MA-3 : « Speichern » répond toujours, même sans changement · MA-TELEFON : ce qui attend sur le téléphone n'est pas « schon so gespeichert »\n  ", ""]),
   Object.freeze(["=== (me.start", "!== (me.start"]),
   Object.freeze([" return nichtsGeaendert(); speichern({ start", " speichern({ start"]),
   Object.freeze(["=== (me.tel |", "!== (me.tel |"]),

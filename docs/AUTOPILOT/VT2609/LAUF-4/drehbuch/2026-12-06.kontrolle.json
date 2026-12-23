@@ -2779,7 +2779,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:qm_freigaben",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/qmFreigabe.js:154"
+      "clefQuelle": "src/modules/projekte/qmFreigabe.js:156"
      },
      {
       "was": "état final",
@@ -2816,7 +2816,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:qm_freigaben",
-      "clefQuelle": "src/modules/projekte/qmFreigabe.js:154"
+      "clefQuelle": "src/modules/projekte/qmFreigabe.js:156"
      },
      "endzustand": "la porte relit les libérations après la collision, y trouve celle du premier onglet et rend « unveraendert » : une seule libération (celle du QM), une seule ligne, un seul jeu de cloches"
     }
@@ -5978,7 +5978,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:qm_freigaben",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/qmFreigabe.js:189"
+      "clefQuelle": "src/modules/projekte/qmFreigabe.js:191"
      },
      {
       "was": "état final",
@@ -6015,7 +6015,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:qm_freigaben",
-      "clefQuelle": "src/modules/projekte/qmFreigabe.js:189"
+      "clefQuelle": "src/modules/projekte/qmFreigabe.js:191"
      },
      "endzustand": "la porte relit les libérations après la collision, n'y trouve plus rien et rend « unveraendert » : la libération est retirée une seule fois, avec le motif du premier onglet"
     }
