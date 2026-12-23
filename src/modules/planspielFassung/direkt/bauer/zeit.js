@@ -4,12 +4,13 @@
 // Jede Quelle darf fehlen: Ihr Teil ist dann null, und `nichtGelesen` sagt, warum. Beträge der Tankanfragen nur für Profile, die sie in der App sehen (ich.js: tank).
 import * as Z from '../form/zeit.js'
 import { antwortenAus } from '../form/ged.js'
+import { magasin } from '../schluessel.js'
 import { ichVon } from '../ich.js'
 const ZU = 'für dein Profil nicht sichtbar', NG = 'nicht gelesen'
 
 export const teil = {
   name: 'zeit', braucht: ['D1', 'IQ'], gern: ['CONF2', 'WA', 'Z_kom'], liefert: ['Z_zeit'],
-  tabellen: ['schichten', 'schicht_zeilen', 'ist_zeiten', 'kraftstoff_kv_eintraege', 'unterkunft_entscheidungen', 'app_state#state:fuelreq', 'app_state#state:tankbelegzuordnung', 'app_state#state:unterkunft_entscheidungen'],
+  tabellen: ['schichten', 'schicht_zeilen', 'ist_zeiten', 'kraftstoff_kv_eintraege', 'unterkunft_entscheidungen', ...magasin(['state:fuelreq', 'state:tankbelegzuordnung', 'state:unterkunft_entscheidungen'])],
   async rechne(K) {
     const [{ namensSchluessel, splitUhrzeit }, { arbzgArbeitsMinuten }, { schluesselLesen, oder }, FR, UK] = await Promise.all([import('../../../../lib/format.js'), import('../../../../lib/pauseRegel.js'), import('../../../statistik/baustellenKosten1222.js'), import('../../../kraftstoff/fuelreqRein.js'), import('../../../unterkunft/entscheidungRoh.js')])
     const da = (n) => (K.werte.has(n) ? K.werte.get(n) : null), nichtGelesen = {}, tankDarf = ichVon(K.profil).tank, plusTag = Z.plus(K.montag, 6)
