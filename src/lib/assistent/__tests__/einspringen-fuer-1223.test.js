@@ -20,6 +20,9 @@ describe("einspringen für eine Person", () => {
     expect(um("Wer kann morgen für Max einspringen?")).toBe("Was passiert, wenn Max Muster ausfällt?");   // zwei Schichten am 17.12.
     expect(um("Wer kann morgen für Anna einspringen?")).toBe("Hat Anna Musterfrau am 17.12.2026 Schicht?");
   });
+  it("« wenn Ben ausfällt » : mit ganzem Namen, damit immer dieselbe Rechnung antwortet", () => {
+    expect(um("Was passiert, wenn ben ausfällt?")).toBe("Was passiert, wenn Beispiel Ben ausfällt?"); expect(um("Was passiert, wenn der Bus ausfällt?")).toBe("Was passiert, wenn der Bus ausfällt?");
+  });
   it("ohne Person, ohne Plan, mit unklarem Namen : die Frage bleibt", () => {
     for (const t of ["Wer kann morgen einspringen?", "Wer kann für Bahnhof Muster einspringen?", "Haben wir ein Fahrzeug für morgen?", ""]) expect(um(t)).toBe(t);
     expect(um("Wer kann für Ben einspringen?", { ...opt, weeks: null })).toBe("Wer kann für Ben einspringen?");

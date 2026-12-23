@@ -15,7 +15,7 @@ describe("S1-FRAGEN · Leistungsnachweise", () => {
     let lage = 0;   // la règle de la coque (App.jsx, lnOffen), écrite une seconde fois ici pour la comparer : elle est la part « fehlen »
     const tagVon = (i) => { const t = new Date(W.monday); t.setDate(t.getDate() + i); return t; }, jetzt = new Date(w.jetzt);
     W.blocks.forEach((b, bi) => b.days.forEach((d, i) => { const r = (L.lnState || {})[lnKey(W.tag, bi, i)]; if (tagGeplant(d) && d.status !== "Storniert" && !isX(d.ln) && lnSchichtBeendet(d, tagVon(i), jetzt) && (!r || r.st === "abgelehnt")) lage++; }));
-    expect(e.antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 9 Leistungsnachweise sind offen, 3 davon fehlen, 1 zu prüfen, 5 kommen noch. Zusammen betrifft das 2 Baustellen.");
+    expect(e.antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026), Leistungsnachweise: 9 sind offen, 3 davon fehlen, 1 zu prüfen, 5 kommen noch. Zusammen betrifft das 2 Baustellen.");
     const b = mgmtBilanz(lnManagementListe(W, L.lnState || {}, w.data.stammdaten, L.dokumente, jetzt)); expect([lage, b.fehlen, b.pruefen, b.kommen]).toEqual([3, 3, 1, 5]);   // la Lage, l'écran et Josan
     expect(e.antwort.grenze).toBe("1 geplanter Tag hat noch keine Person und zählt hier nicht mit.");
     expect(e.antwort.kopf).toContain(`das ${boxenBilanz(lnBaustellenboxen(W, L.lnState || {}, w.data.stammdaten, L.dokumente)).ohneLn} Baustellen`);   // le nombre de l'écran, sous „Fehlend“
@@ -23,7 +23,7 @@ describe("S1-FRAGEN · Leistungsnachweise", () => {
   });
   it("ln-f1: die Teile ergeben immer das Ganze", () => {
     for (const q of ["Welche Leistungsnachweise fehlen in KW 51?", "Fehlende LN KW 50", "Welche Leistungsnachweise fehlen beim Bahnhof Muster in KW 50?"]) {
-      const k = kopf(q), m = /: (\d+) Leistungsnachweise? (?:ist|sind) offen, (.+?)\./.exec(k); expect(m, k).toBeTruthy();
+      const k = kopf(q), m = /: (\d+) (?:ist|sind) offen, (.+?)\./.exec(k); expect(m, k).toBeTruthy();
       expect([...m[2].replace(/\(.*?\)/g, "").matchAll(/(\d+) /g)].reduce((n, t) => n + Number(t[1]), 0), k).toBe(Number(m[1]));
     }
     expect(kopf("Fehlende LN KW 50")).toContain("(1 abgelehnt)"); expect(frag("Fehlende LN KW 50", welt(), "fuhrpark").refus.code).toBe("kein_recht");
