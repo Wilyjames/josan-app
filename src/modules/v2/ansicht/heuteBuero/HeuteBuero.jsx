@@ -30,7 +30,7 @@ export function HeuteBueroAnsicht({ schichten = null, antraege = null, laedt = f
 export function HeuteBuero() {
   const stand = useAppStand();
   const leser = useLeser();
-  const heute = heuteIso(), ladephase = useLadephase(), dran = useNachZahlen(), laedt = ladephase || !dran;   // perf:app_tempo_1223 : la phrase se compte après les chiffres (AUS : tout de suite)
+  const heute = heuteIso(), dran = useNachZahlen(), laedt = useLadephase() || !dran;   // perf:app_tempo_1223 : la phrase se compte après les chiffres (AUS : tout de suite) ; jusque-là « wird geladen », jamais « nicht gelesen »
   const schichten = useMemo(() => { if (!stand || !dran) return null; try { return offeneSchichtenHeute(v2LageFuerLeser(stand, { heute, leser }), heute); } catch { return null; } }, [stand, leser, heute, dran]);
   const antraege = useMemo(() => { try { return wartendeAntraege(stand, leser); } catch { return null; } }, [stand, leser]);
   return <HeuteBueroAnsicht schichten={schichten} antraege={antraege} laedt={laedt} />;

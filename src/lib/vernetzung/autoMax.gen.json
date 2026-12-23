@@ -1274,7 +1274,7 @@
   },
   "D2.projektierung.pruefung": {
    "domaene": "projekte",
-   "deckel": 4,
+   "deckel": 3,
    "gesten": 2,
    "paie": false
   },
@@ -3307,7 +3307,7 @@
   },
   "projekte.ablauf.nachtragKreislauf": {
    "domaene": "projekte",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 5,
    "paie": false
   },

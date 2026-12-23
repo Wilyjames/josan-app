@@ -86,7 +86,7 @@ const ohneLeere = (liste) => liste.filter(Boolean);
 
 const gleisKey = (g) => `${g.art}${g.nr}`;
 const unterText = (u) => { const an = Object.keys(u || {}).filter((k) => u[k]); return an.length ? an.sort().join(", ") : LEER; };
-const maschinenText = (liste) => ((liste || []).length ? liste.map((x) => `${x.anzahl} ${x.maschine} ${x.dbA} dB(A)`).join("; ") : LEER);
+const maschinenText = (liste) => ((liste || []).length ? liste.map((x) => `${x.anzahl} ${x.maschine} ${x.dbA ?? "–"} dB(A)`).join("; ") : LEER);
 
 /** Ce qui a changé entre deux plans lus (les objets de `siplaModell`). */
 export function modellVergleich(alt, neu) {

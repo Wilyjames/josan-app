@@ -748,17 +748,17 @@
    ]
   },
   "src/modules/bestaetigung/zellnameFiche.js": {
-   "lignes": 101,
+   "lignes": 120,
    "tranches": [
     [
      1,
-     36,
-     "CONF2-2 (clé bestaetigung:zellname_fiche_1121, AUS) : cellule au maId dont le nom diffère de la fiche → écriture sous wKey(tag, nom de la fiche) ; l'en-tête cite un nom d'exemple dans un commentaire ; ficheSchluessel."
+     54,
+     "CONF2-2 (clé bestaetigung:zellname_fiche_1121, AUS) : cellule au maId dont le nom diffère de la fiche → écriture sous wKey(tag, nom de la fiche) ; l'en-tête cite un nom d'exemple dans un commentaire ; ficheSchluessel. · Nachgelesen 23.12 (Diff seit 3ad4ba9ac80): TEMPO 1223 : pendant un passage (ficheLauf, posé par weekEinsaetze, code d'un seul tenant), ficheKeys relève une seule fois par carte les clés zelleFiche, dans le même ordre ; hors passage, Object.keys comme avant ; sans aucune clé, mitFicheEintrag rend la base. Lecture seule."
     ],
     [
-     37,
-     101,
-     "ficheNameVon (compte qui répond pour lui, sinon app:stammdaten), ficheFelder, zellEintrag et mitFicheEintrag (fusion cellule + fiche, Schicht par Schicht la réponse la plus récente, à égalité la cellule). Lecture seule, ne lève jamais."
+     55,
+     120,
+     "ficheNameVon (compte qui répond pour lui, sinon app:stammdaten), ficheFelder, zellEintrag et mitFicheEintrag (fusion cellule + fiche, Schicht par Schicht la réponse la plus récente, à égalité la cellule). Lecture seule, ne lève jamais. · Nachgelesen 23.12 (Diff seit 3ad4ba9ac80): TEMPO 1223 : pendant un passage (ficheLauf, posé par weekEinsaetze, code d'un seul tenant), ficheKeys relève une seule fois par carte les clés zelleFiche, dans le même ordre ; hors passage, Object.keys comme avant ; sans aucune clé, mitFicheEintrag rend la base. Lecture seule."
     ]
    ]
   },

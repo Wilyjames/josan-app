@@ -25,6 +25,14 @@ describe("start_wiederholt_1223", () => {
     fenster.navigator.onLine = false; await vi.advanceTimersByTimeAsync(300_000); expect(n).toBe(1); fenster.navigator.onLine = true; fenster.ruf("online"); await vi.advanceTimersByTimeAsync(1); expect(n).toBe(2);
     halt(); expect(fenster.h.online.size + dok.h.visibilitychange.size).toBe(0);
   });
+  it("cent appareils ensemble : étalés, à la première demande comme au retour du réseau ; un réseau qui clignote ne fait pas de boucle", async () => {
+    let s = 7; const zufall = () => (s = (s * 16807) % 2147483647) / 2147483647, zeiten = [], halte = []; const spitze = () => { const j = {}; for (const [t] of zeiten) j[Math.floor(t / 1000)] = (j[Math.floor(t / 1000)] || 0) + 1; return Math.max(...Object.values(j)); };
+    for (let i = 0; i < 100; i++) halte.push(wiederholen({ versuchen: () => zeiten.push([Date.now(), i]), fenster, dok, zufall }));
+    await vi.advanceTimersByTimeAsync(20_001); expect(zeiten.length).toBe(100); expect(spitze()).toBeLessThan(35);
+    fenster.navigator.onLine = false; await vi.advanceTimersByTimeAsync(120_000); zeiten.length = 0; fenster.navigator.onLine = true; fenster.ruf("online"); await vi.advanceTimersByTimeAsync(5001); expect(zeiten.length).toBe(100); expect(spitze()).toBeLessThan(35);
+    zeiten.length = 0; for (let k = 0; k < 60; k++) { await vi.advanceTimersByTimeAsync(1000); fenster.ruf("online"); }
+    const eins = zeiten.filter(([, i]) => i === 0).map(([t]) => t); expect(eins.length).toBeGreaterThan(3); expect(eins.length).toBeLessThan(8); eins.slice(1).forEach((t, k) => expect(t - eins[k]).toBeGreaterThanOrEqual(10_000)); halte.forEach((f) => f());
+  });
   it("une demande qui lève n'arrête pas les suivantes", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {}); const halt = wiederholen({ versuchen: () => { n += 1; throw new Error("x"); }, fenster, dok, zufall: () => 0 }); await vi.advanceTimersByTimeAsync(30_000); expect(n).toBe(2); halt();
   });

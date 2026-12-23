@@ -287,7 +287,7 @@
    ]
   },
   "src/modules/tagesbericht/components/TagEditor.jsx": {
-   "lignes": 1347,
+   "lignes": 1358,
    "tranches": [
     [
      1,
@@ -296,22 +296,27 @@
     ],
     [
      301,
-     600,
-     "speichern (:501) : schreib({datum, tag, version}) (:514) — 40001 → konflikt + relecture (designKonflikt), hors ligne → « offline », 22023 → message sous le champ ; succès : version suivante, brouillon effacé, « Nächster offener Tag » proposé (naechsterOffen, 14 jours), onGespeichert, puis markenSenden (F2) ; ablegen (brouillon local) ; planen (timer PAUSE_MS) ; aufsetzen (le serveur fait foi, la saisie différente est PROPOSÉE)."
+     506,
+     "speichern (:501) : schreib({datum, tag, version}) (:514) — 40001 → konflikt + relecture (designKonflikt), hors ligne → « offline », 22023 → message sous le champ ; succès : version suivante, brouillon effacé, « Nächster offener Tag » proposé (naechsterOffen, 14 jours), onGespeichert, puis markenSenden (F2) ; ablegen (brouillon local) ; planen (timer PAUSE_MS) ; aufsetzen (le serveur fait foi, la saisie différente est PROPOSÉE). · Relu 23.12 (diff depuis 3ad4ba9ac80) : SRV1 : le jour jugé est celui qui part (z.datum) ; des heures impossibles ne partent pas, l'écran le dit sous le champ ; un jour futur jamais enregistré dont le choix est défait n'envoie rien. Aucune écriture nouvelle."
     ],
     [
-     601,
-     900,
+     507,
+     611,
+     "speichern (:501) : schreib({datum, tag, version}) (:514) — 40001 → konflikt + relecture (designKonflikt), hors ligne → « offline », 22023 → message sous le champ ; succès : version suivante, brouillon effacé, « Nächster offener Tag » proposé (naechsterOffen, 14 jours), onGespeichert, puis markenSenden (F2) ; ablegen (brouillon local) ; planen (timer PAUSE_MS) ; aufsetzen (le serveur fait foi, la saisie différente est PROPOSÉE). · Relu 23.12 (diff depuis 3ad4ba9ac80) : SRV1 : le jour jugé est celui qui part (z.datum) ; des heures impossibles ne partent pas, l'écran le dit sous le champ ; un jour futur jamais enregistré dont le choix est défait n'envoie rien. Aucune écriture nouvelle."
+    ],
+    [
+     612,
+     911,
      "markenSenden : marque « aus Vorschlag » envoyée par herkunftQ.setzen APRÈS enregistrement du champ (:618) ; effets : changement de jour/version, onLokal (semaine), envoi immédiat à pagehide/visibilitychange/online, nettoyage des brouillons d'autres profils (:675) ; repli téléphone ; sonde diktat au premier focus ; minuterie Josan jusqu'à 16 h ; aendern/planen ; C1 « In Geplant übernehmen » (Wochenvorrat, :778) ; F1 punktUebernehmen ; F2 uebernehmen (ajoute une ligne, jamais d'écrasement) ; F3 josanNehmen ; F4 diktatNehmen ; restNehmen."
     ],
     [
-     901,
-     1149,
+     912,
+     1160,
      "neuLaden (sortie de conflit) ; schwaerzenFragen (:909) : confirmation « endgültig schwärzen » puis onSchwaerzen avec version lue (Leitung en lecture) ; calculs d'affichage : statusAllein (HOTFIX TB-28 : un statut de travail sans texte n'est pas « abgegeben »), « Wie immer » statut+heure, repli des tâches, focus du jour, Geplant du jour (kompakt) ; rendu de l'en-tête : date ‹ ›, pastille « Gespeichert · hh:mm », statut par StatusPuecke ou JosanWahl, EingabeRest."
     ],
     [
-     1150,
-     1347,
+     1161,
+     1358,
      "Rendu : Arbeitszeit (Von/Bis/Std., « Die Stunden gehen in keine Lohnabrechnung »), ligne de jour sans travail (Urlaub/Krank/Schulung repliés), GeplantBlock + VorschlagPanel (« Seit deinem letzten Bericht »), HerkunftQuelle, une ThemaKarte par tâche (diktat, Schwärzen, Frist, ZielBezugWahl, fil du dialogue), Geplant du jour, FristenListe, JosanAbendKarte (≥ 16 h), alerte statut seul, conflit « Neu laden », SchnellLeiste « Tag fertig » ou bouton Speichern, AnhaengeBlock."
     ]
    ]
@@ -587,7 +592,7 @@
    ]
   },
   "src/modules/tagesbericht/demo.js": {
-   "lignes": 1765,
+   "lignes": 1766,
    "tranches": [
     [
      1,
@@ -596,27 +601,32 @@
     ],
     [
      301,
-     600,
-     "Règles lues sur l'état : themenAm (+ Weitergaben sous clé), berichtLesen, tagSchreibenAuf (ordre des refus de tagesbericht_tag_schreiben, version dépassée → 40001 en démo, korrekturen sans texte, nachgetragen > 7 jours), teamLesen, stammJson, opAnwenden (funktion/thema/zuordnung/person/einstellung ; signal refusé jusqu'à Stufe C ; une Zuordnung ne change jamais de personne)."
+     383,
+     "Règles lues sur l'état : themenAm (+ Weitergaben sous clé), berichtLesen, tagSchreibenAuf (ordre des refus de tagesbericht_tag_schreiben, version dépassée → 40001 en démo, korrekturen sans texte, nachgetragen > 7 jours), teamLesen, stammJson, opAnwenden (funktion/thema/zuordnung/person/einstellung ; signal refusé jusqu'à Stufe C ; une Zuordnung ne change jamais de personne). · Relu 23.12 (diff depuis 3ad4ba9ac80) : tagSchreibenAuf : un jour futur déjà enregistré peut être vidé (retirer sa propre absence posée d'avance, comme la migration 20261223600000). Démonstration seulement."
     ],
     [
+     384,
      601,
-     900,
+     "Règles lues sur l'état : themenAm (+ Weitergaben sous clé), berichtLesen, tagSchreibenAuf (ordre des refus de tagesbericht_tag_schreiben, version dépassée → 40001 en démo, korrekturen sans texte, nachgetragen > 7 jours), teamLesen, stammJson, opAnwenden (funktion/thema/zuordnung/person/einstellung ; signal refusé jusqu'à Stufe C ; une Zuordnung ne change jamais de personne). · Relu 23.12 (diff depuis 3ad4ba9ac80) : tagSchreibenAuf : un jour futur déjà enregistré peut être vidé (retirer sa propre absence posée d'avance, comme la migration 20261223600000). Démonstration seulement."
+    ],
+    [
+     602,
+     901,
      "Stand/Erinnerung (62 jours, pas à soi, une fois par jour), kanalAuf ; Datenschutz : hinweisAuf/bestaetigenAuf, Angaben (leitung, version, Fassung+1), auskunftAuf (jamais von_profil), schwaerzenAuf (soi ou leitung, version) ; Vertretung D1 : zuVertretenAuf, plan, fensterSchreibenAuf (autrui = leitung, PT409, rétroactif marqué)."
     ],
     [
-     901,
-     1200,
+     902,
+     1201,
      "Suite fenêtre (korrekturen avec durch selbst/leitung), kannNichtAuf (archiver = retirer), Vorschlag F2 (verlauf inventé, herkunft, abwahl) ; demoSpeicherErstellen expose les méthodes (nurLeitung, nurStand, nurVertretung…) ; pannes simulées 42501/40001/offline ; section B Dialog : dialogAnfang (fils, punkte, weitergaben de démo), nachrichtJson."
     ],
     [
-     1201,
-     1500,
+     1202,
+     1501,
      "Dialog démo : lesen, schreiben (rueckmeldung leitung, antwort/stellungnahme soi ; erledigt ferme le point), korrigieren (15 min), zuruecknehmen, gelesen, punktSetzen (≤1 ouvert par fil, ≤10), punktZurueckziehen, punktErledigen (leitung), punkteOffen, weitergabeAnbieten/Entscheiden/Zurueckziehen (mêmes refus que le serveur) ; les cloches ne sont PAS simulées. Section E Ziele : zieleAnfang (objectifs/bezüge inventés)."
     ],
     [
-     1501,
-     1765,
+     1502,
+     1766,
      "Ziele démo : zieleLesen, zieleSchreiben (ops ziel/schritt/stand/abschluss/janein ; leitung sauf stand = la personne), messpunktSchreiben (leitung OU titulaire haupt de la fonction, comme le serveur), zielbezugSchreiben, zieleJauge (seuil 2 personnes, cases klein tues), hindernisAuszuege. Aucun appel extrait : tout reste en mémoire (pas de geste)."
     ]
    ]
@@ -3413,9 +3423,9 @@
    "fichier_ligne": "src/modules/tagesbericht/components/TagEditor.jsx:501",
    "appels": [],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/TagEditor.jsx:514",
-    "src/modules/tagesbericht/components/TagEditor.jsx:1325",
-    "src/modules/tagesbericht/components/TagEditor.jsx:1330",
+    "src/modules/tagesbericht/components/TagEditor.jsx:525",
+    "src/modules/tagesbericht/components/TagEditor.jsx:1336",
+    "src/modules/tagesbericht/components/TagEditor.jsx:1341",
     "src/modules/tagesbericht/hooks.js:115",
     "src/modules/tagesbericht/repository.js:223"
    ],
@@ -3429,7 +3439,7 @@
      "cible": "brouillon local entwurfAblage (localStorage, par profil et jour)"
     }
    ],
-   "ecran": "TagEditor (Mein Tagesbericht › Tag) src/modules/tagesbericht/components/TagEditor.jsx:1084",
+   "ecran": "TagEditor (Mein Tagesbericht › Tag) src/modules/tagesbericht/components/TagEditor.jsx:1095",
    "bouton": "Tippen (Senden nach 1,5 s) / « Speichern » / « Tag fertig » / Strg+S / Seite verlassen",
    "declencheur": "clic",
    "suivants": [
@@ -3449,7 +3459,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/tagesbericht/components/TagEditor.jsx:1335",
+     "ou": "src/modules/tagesbericht/components/TagEditor.jsx:1346",
      "quoi": "« Gespeichert » / « Offline — wird gesendet … »",
      "devrait": false
     }
@@ -3467,8 +3477,8 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/tagesbericht/components/TagEditor.jsx:420 (zeitVorschlag : heures habituelles)",
-      "src/modules/tagesbericht/components/TagEditor.jsx:969 (zuletztStatus)",
-      "src/modules/tagesbericht/components/TagEditor.jsx:1025 (VorschlagPanel : faits du Cockpit)"
+      "src/modules/tagesbericht/components/TagEditor.jsx:980 (zuletztStatus)",
+      "src/modules/tagesbericht/components/TagEditor.jsx:1036 (VorschlagPanel : faits du Cockpit)"
      ],
      "schwelle": "le jumeau PRÉ-REMPLIT (statut habituel, heures « wie immer », lignes du Cockpit) ; la personne valide d'un tap « Tag fertig » — jamais d'envoi d'un texte qu'elle n'a pas vu (le texte est le sien, Art. 17)",
      "sichtbar": "propositions marquées « aus Vorschlag » + SchnellLeiste",
@@ -3759,7 +3769,7 @@
   {
    "id": "tagesbericht.vorschlagHerkunftSetzen",
    "titre_de": "Herkunft „aus Vorschlag“ eines übernommenen Feldes markieren",
-   "fichier_ligne": "src/modules/tagesbericht/components/TagEditor.jsx:618",
+   "fichier_ligne": "src/modules/tagesbericht/components/TagEditor.jsx:629",
    "appels": [],
    "autres_lieux": [
     "src/modules/tagesbericht/components/VorschlagPanel.jsx:40",
@@ -3793,17 +3803,17 @@
    "ereignis": {
     "art": "geste",
     "was": "enregistrement réussi d'un champ repris d'une proposition",
-    "erkannt": "src/modules/tagesbericht/components/TagEditor.jsx:618"
+    "erkannt": "src/modules/tagesbericht/components/TagEditor.jsx:629"
    },
    "signal_aus": "marque visible sur la carte de tâche",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:618 (posée seule après l'enregistrement, sans clic de plus)"
+    "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:629 (posée seule après l'enregistrement, sans clic de plus)"
    },
    "stufen": {
     "1": {
      "tut": "posée par le code après le geste de reprise",
-     "pfad": "src/modules/tagesbericht/components/TagEditor.jsx:618"
+     "pfad": "src/modules/tagesbericht/components/TagEditor.jsx:629"
     },
     "ref": "keiner",
     "regler": "aucun"

@@ -1,5 +1,8 @@
 # SMTP Brevo → Supabase (envoi des e-mails d'invitation / auth)
 
+> **Ce fichier est une solution de rechange, pas l'état d'aujourd'hui (relu le 23.12.2026).** Staging et production envoient
+> par **Strato** (port 465). La marche à suivre est dans `docs/P6-MAILS-STRATO-1223.md`. Brevo ne sert que si Strato est abandonné.
+
 Objectif : que les e-mails Supabase (Invitation, Confirm, Reset, Change Email, Magic Link,
 Reauthentication) partent réellement vers les invités, avec une bonne délivrabilité.
 
