@@ -39,10 +39,10 @@ export function wegKarte(o, i, D1) {
     bes.length ? `Bett: ${viele(ein(bes.map((b) => b.uk && b.uk.text))) || 'nicht gelesen'}.` : '',
     gr.length ? `Nachweis: ${ende(gr.slice(0, 2).join(' · '))}` : bes.length ? 'Nachweis: nichts offen.' : '',
     mat.length ? `Material: ${mat.join(', ')}.` : '',
-  ].filter(Boolean).join(' ') }
+  ].filter(Boolean).join('\n') }
 }
 /** Un Weg que l'app nomme sans le calculer. */
-const handgriff = (o, i) => ({ name: `Weg ${ABC[i]}: ${o.n}`, pastille: o.std ? std(o.std) : '', zeile: [o.t ? ende(o.t) : '', L(o.p).length ? `Wer: ${viele(o.p)}.` : '', L(o.f).length ? `Fahrzeug: ${viele(o.f)}.` : ''].filter(Boolean).join(' ') })
+const handgriff = (o, i) => ({ name: `Weg ${ABC[i]}: ${o.n}`, pastille: o.std ? std(o.std) : '', zeile: [o.t ? ende(o.t) : '', L(o.p).length ? `Wer: ${viele(o.p)}.` : '', L(o.f).length ? `Fahrzeug: ${viele(o.f)}.` : ''].filter(Boolean).join('\n') })
 const karten = (l, block) => l.map((k) => ({ text: '', block, karte: k }))
 /** Ce qui manque au cas (D2.f[…].bed) : véhicule, trajet, lit, Nachweis. */
 const fehlt = (f) => L(f.bed).filter((b) => b[2] === 'x' || b[2] === 'w').map((b) => (b[1] ? `${b[0]}: ${b[1]}` : b[0]))
@@ -58,7 +58,7 @@ async function wegeVon(f, b, rechne, max) {
 /** Un cas en une carte ; `mit` : son premier Weg dans la même carte. */
 function fallKarte(f, w, mit) {
   const m = fehlt(f), k = mit && w.wege[0]
-  return { name: f.ti, pastille: f.z === 'x' ? 'blockiert' : 'wartet', zeile: [ende(f.x), f.st ? `Es geht um ${std(f.st)}` : '', f.bis ? `Frist: ${f.bis}.` : '', m.length ? `Es fehlt: ${m.join('; ')}.` : '', k ? `${k.name}. ${k.zeile}` : '', w.grund ? ende(w.grund) : ''].filter(Boolean).join(' ') }
+  return { name: f.ti, pastille: f.z === 'x' ? 'blockiert' : 'wartet', zeile: [ende(f.x), f.st ? `Es geht um ${std(f.st)}` : '', f.bis ? `Frist: ${f.bis}.` : '', m.length ? `Es fehlt: ${m.join('; ')}.` : '', k ? `${k.name}\n${k.zeile}` : '', w.grund ? ende(w.grund) : ''].filter(Boolean).join('\n') }
 }
 
 async function brennt(b, rechne) {

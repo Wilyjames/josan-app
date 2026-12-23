@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 const AN = vi.hoisted(() => ({ eins: true, fassung: true }))
 vi.mock('../../../../lib/schalterKarte.js', async (o) => ({ ...(await o()), schalterAn: (k) => (k === 'josan:zwilling_eins_1223' ? AN.eins : k === 'planspiel:fassung_1223' ? AN.fassung : false) }))
 vi.mock('../../../planspiel1215/host/schalter.js', async (o) => ({ ...(await o()), fassungAn: () => AN.fassung }))
-import { zwillingFragt, zwillingAntwort, zwillingOeffnen } from '../kopf.js'
+import { zwillingFragt, zwillingWaermen, zwillingAntwort, zwillingOeffnen } from '../kopf.js'
 import { lesungNeu, teileFuer, FRISCH_MS } from '../lesung.js'
 import { fallAus, fallLegen, fallNehmen, fallZeigen, zielLegen, zielSehen, zielRein, zielErledigt, FALL_FRIST_MS, ZIEL_FRIST_MS } from '../post.js'
 import { josanAnschliessen } from '../anschluss.js'
@@ -19,7 +19,7 @@ describe('la porte', () => {
   it('clé éteinte, ville fermée, ou profil sans la ville : null, le Josan d’hier', () => {
     expect(zwillingFragt('Was brennt heute?', CHEFIN).q).toEqual({ art: 'brennt' }); expect(zwillingFragt('Guten Tag', CHEFIN)).toBe(null)
     for (const d of ['mitarbeiter', 'fuhrpark', 'lohn', null]) expect([d, zwillingFragt('Was brennt heute?', { drole: d })]).toEqual([d, null]); expect(zwillingFragt('Was brennt heute?', null)).toBe(null)
-    AN.eins = false; expect(zwillingFragt('Was brennt heute?', CHEFIN)).toBe(null); expect(zwillingOeffnen({ ziel: { fall: 'a' } }, CHEFIN).ok).toBe(false); AN.eins = true; AN.fassung = false; expect(zwillingFragt('Was brennt heute?', CHEFIN)).toBe(null)
+    AN.eins = false; expect(zwillingWaermen(CHEFIN)).toBe(undefined); expect(zwillingFragt('Was brennt heute?', CHEFIN)).toBe(null); expect(zwillingOeffnen({ ziel: { fall: 'a' } }, CHEFIN).ok).toBe(false); AN.eins = true; AN.fassung = false; expect(zwillingFragt('Was brennt heute?', CHEFIN)).toBe(null)
   })
   it('une lecture qui échoue rend la réponse d’hier et le dit', async () => {
     const f = await zwillingAntwort({ q: { art: 'brennt' }, fall: null }, CHEFIN, { alt, lesung: { holen: async () => { throw new Error('Netz') } }, werk: {} }); expect(f.saetze.map((s) => s.text)).toEqual(['wie gestern', 'Der Zwilling ist gerade nicht gelesen: Netz.'])

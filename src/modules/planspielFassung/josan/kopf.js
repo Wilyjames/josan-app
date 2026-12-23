@@ -5,13 +5,12 @@
 // ============================================================
 import { zwillingEinsAn } from './schalter.js'
 import { frageLesen } from './frage.js'
-import { antwortAus, mitFall, mitStand } from './antwort.js'
-import { lesungNeu } from './lesung.js'
-import { rechenwerkNeu } from './rechenwerk.js'
 import { stadtZeigen, stadtOeffnen } from './oeffnen.js'
 import { fallNehmen, fallZeigen } from './post.js'
 
-const LESUNG = lesungNeu(), WERK = rechenwerkNeu()
+// réponse, lecture et moteur : chargés à la première question pour le jumeau, jamais avant (clé éteinte : jamais)
+let TEILE = null
+const teile = () => (TEILE = TEILE || Promise.all([import('./antwort.js'), import('./lesung.js'), import('./rechenwerk.js')]).then(([A, L, W]) => ({ ...A, lesung: L.lesungNeu(), werk: W.rechenwerkNeu() })).catch((e) => { TEILE = null; throw e }))
 const darf = (kontext) => zwillingEinsAn() && !!kontext && !!kontext.drole && stadtZeigen(kontext.drole)
 const heuteBerlin = (ms) => new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })
 export const WARTET = Object.freeze({ sprache: 'de', art: 'antwort', saetze: [{ text: 'Ich schaue in den Zwilling …', kopf: true }], gesten: [] })
@@ -23,18 +22,20 @@ export function zwillingFragt(text, kontext) { if (!darf(kontext)) return null; 
  * @param v ce que zwillingFragt a rendu ; `alt` : () => la réponse d'hier (si la ville ne sait pas répondre)
  * @param zeig (f) => void : la réponse sur la dernière lecture, avec son heure, pendant que la neuve arrive
  */
-export async function zwillingAntwort(v, kontext, { alt, zeig = () => {}, lesung = LESUNG, werk = WERK, jetzt = Date.now } = {}) {
-  let nr = 0
+export async function zwillingAntwort(v, kontext, { alt, zeig = () => {}, lesung = null, werk = null, jetzt = Date.now } = {}) {
+  let nr = 0, M = null
   const bau = async (b) => {
-    const rechne = (f) => werk.frage(b, f), heute = (b.kern && b.kern.heute) || heuteBerlin(jetzt()), stadt = v.q ? await antwortAus(v.q, b, rechne, { heute, fallOffen: v.fall || fallNehmen(jetzt()) }) : null
+    const { antwortAus, mitFall, mitStand } = M, rechne = (f) => (werk || M.werk).frage(b, f), heute = (b.kern && b.kern.heute) || heuteBerlin(jetzt()), stadt = v.q ? await antwortAus(v.q, b, rechne, { heute, fallOffen: v.fall || fallNehmen(jetzt()) }) : null
     const f = await mitFall(stadt || alt(), v.fall, b, rechne); return stadt || v.fall ? mitStand(f, b) : f
   }
   try {
-    const b = await lesung.holen(kontext.drole, (b0) => { const n = ++nr; bau(b0).then((f) => { if (n === nr) zeig(f) }, () => {}) })
+    M = await teile(); const b = await (lesung || M.lesung).holen(kontext.drole, (b0) => { const n = ++nr; bau(b0).then((f) => { if (n === nr) zeig(f) }, () => {}) })
     nr++; return await bau(b)
   } catch (e) {
     nr++; const f = alt(); return { ...f, saetze: [...f.saetze, { text: `Der Zwilling ist gerade nicht gelesen: ${String((e && e.message) || e).slice(0, 160).replace(/[.\s]+$/, '')}.`, grenze: true }] }
   }
 }
+/** La personne touche le champ : la lecture part déjà, sa première question n'attend pas. Clé éteinte ou sans la ville : rien ne part. */
+export function zwillingWaermen(kontext) { if (darf(kontext)) teile().then((M) => M.lesung.holen(kontext.drole)).catch(() => {}) }
 /** Le geste « Im Planspiel öffnen ». Rend la forme de lib/assistent/geste.js. */
 export function zwillingOeffnen(geste, kontext) { return darf(kontext) && stadtOeffnen(geste.ziel) ? { ok: true, art: 'navigation', ziel: { view: 'mein_zwilling' } } : { ok: false, art: 'zwilling', refus: { code: 'stadt_zu', text: 'Das Planspiel lässt sich gerade nicht öffnen.' } } }
