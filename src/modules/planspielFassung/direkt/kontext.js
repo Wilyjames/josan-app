@@ -37,7 +37,7 @@ const NETZ = /fetch|network|timeout|load failed|kein Netz|50[234]/i
  */
 export function kontextNeu({ sb = null, jetzt = Date.now(), profil = 'chefin', alt: vorher = null } = {}) {
   const alt = vorher && vorher.profil === profil ? vorher : null   // un autre profil ne reprend rien : ce que l'un a lu, l'autre n'a peut-être pas le droit de le voir
-  const { tag, uhr } = berlin(jetzt), merk = new Map()
+  const { tag, uhr } = berlin(jetzt), merk = new Map(), merkAb = new Map()
   const werte = new Map(alt ? alt.werte : []), zeiten = new Map(alt ? alt.zeiten : []), letzte = new Map(alt ? alt.letzte : []), spuren = new Map(alt ? alt.spuren : []), luecken = new Map(alt ? alt.luecken || [] : [])
   const K = {
     sb, jetzt, profil, heute: tag, uhr, montag: montagVon(tag), kw: kwVon(tag), werte,
@@ -53,7 +53,11 @@ export function kontextNeu({ sb = null, jetzt = Date.now(), profil = 'chefin', a
     luecken,
     atmen: durchatmen, inScheiben,
     /** Un calcul partagé par plusieurs Teile, fait une seule fois par passage. Un échec n'est pas gardé : le suivant réessaie. */
-    einmal(name, fn) { if (!merk.has(name)) { const p = Promise.resolve().then(fn); merk.set(name, p); p.catch(() => { if (merk.get(name) === p) merk.delete(name) }) } return merk.get(name) },
+    einmal(name, fn) { if (merk.has(name)) { if (K.ohr) K.ohr.geerbt(merkAb.get(name)) } else { merkAb.set(name, K.ohr ? K.ohr.marke() : 0); const p = Promise.resolve().then(fn); merk.set(name, p); p.catch(() => { if (merk.get(name) === p) merk.delete(name) }) } return merk.get(name) },
+    /** L'écoute du passage en cours (gefallen.js) : un calcul partagé fait pendant qu'une source tombait peut porter son vide ; qui le reprend l'apprend. */
+    ohr: null,
+    /** Oublie les calculs partagés : ils ont pu avaler une lecture tombée. Les bonnes réponses restent dans la fenêtre de lecture (leseFenster.js). */
+    einmalVergessen() { merk.clear(); merkAb.clear() },
     /**
      * Toutes les lignes d'une table, par pages de 1000, avec la session de l'utilisateur. Une erreur est une erreur : le Teil est alors « nicht gelesen ».
      * `ordnung` : la colonne unique qui range les pages (« id » par défaut). Sans ordre, deux pages peuvent se répéter ou sauter des lignes :

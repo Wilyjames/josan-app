@@ -40,6 +40,21 @@ describe('eine verschluckte Lesung', () => {
     teile.push({ name: 'haus', braucht: ['B'], liefert: ['C'], tabellen: [], rechne: async (K) => ({ C: K.B }) })
     const K1 = kontextNeu({ sb, jetzt: T0 }), a = await laufen(K1, teile, { atmen: null, gleichzeitig: 3 }), z = Object.fromEntries(a.bericht.map((e) => [e.name, e.zustand])); expect(z).toEqual({ schuld: 'fehler', nachbar: 'fertig', haus: 'fertig' }); expect(a.bericht).toHaveLength(3)
   })
+  it('eine Rechnung, die mehrere Teile teilen, verschluckt die Störung: Wer sie übernimmt, gilt nicht als gelesen, allein oder nebeneinander ; der Nachbar bleibt ganz', async () => {
+    for (const gleichzeitig of [1, 3]) {
+      let zu = true; const sb = { rest: { fetch: async (u) => new Response('[1,2]', { status: zu && /stand/.test(u) ? 500 : 200 }) } }, lies = (K, n) => K.sb.rest.fetch(U + 'rpc/' + n, { method: 'POST', body: '{}' })
+      const geteilt = (K) => K.einmal('haus', async () => { const r = await lies(K, 'tagesbericht_stand'); return r.ok ? (await r.json()).length : 0 })
+      const teile = ['a', 'b', 'c'].map((name) => ({ name, braucht: [], liefert: [name.toUpperCase()], tabellen: [], rechne: async (K) => ({ [name.toUpperCase()]: await geteilt(K) }) }))
+      teile.push({ name: 'nachbar', braucht: [], liefert: ['N'], tabellen: [], rechne: async (K) => ({ N: (await (await lies(K, 'zwilling_regler_ziel')).json()).length }) })
+      const K1 = kontextNeu({ sb, jetzt: T0 }), r1 = await laufen(K1, teile, { atmen: null, gleichzeitig }), z1 = Object.fromEntries(r1.bericht.map((e) => [e.name, e.zustand])); expect(z1).toEqual({ a: 'fehler', b: 'fehler', c: 'fehler', nachbar: 'fertig' })
+      expect(sagen(r1.bericht, teile, new Map()).map((x) => x.was)).toEqual(['Tagesberichte']); expect(K1.werte.get('N')).toBe(2); expect(K1.ohr).toBe(null)
+      zu = false; const K2 = kontextNeu({ sb, jetzt: T0 + 1000, alt: K1 }); await laufen(K2, teile, { atmen: null, gleichzeitig, tabellen: [] }); expect([K2.A, K2.B, K2.C]).toEqual([2, 2, 2])
+    }
+  })
+  it('zwei Schritte: Eine geteilte Rechnung aus dem ersten bringt ihre Lücke nicht stumm in den zweiten', async () => {
+    const sb = { rest: { fetch: async () => new Response('x', { status: 500 }) } }, teil = (name) => ({ name, braucht: [], liefert: [name.toUpperCase()], tabellen: [], rechne: async (K) => ({ [name.toUpperCase()]: await K.einmal('haus', async () => ((await K.sb.rest.fetch(U + 'rpc/tagesbericht_stand', { method: 'POST', body: '{}' })).ok ? 1 : 0)) }) })
+    const K = kontextNeu({ sb, jetzt: T0 }); await laufen(K, [teil('a')], { atmen: null }); const r = await laufen(K, [teil('b')], { atmen: null }); expect(r.bericht[0].zustand).toBe('fehler'); expect(K.werte.has('B')).toBe(false)
+  })
   it('eine Funktion des Servers, die während der Rechnung fällt, zählt auch ohne Erklärung ; « quellen » behält sie selbst und wird nur genannt und nachgelesen', async () => {
     let kaputt = false; const sb = { rest: { fetch: async () => (kaputt ? new Response('x', { status: 500 }) : new Response('[1]')) } }, teil = { name: 'einst', braucht: [], liefert: ['E'], tabellen: [], rechne: async (K) => { const r = await K.sb.rest.fetch(U + 'rpc/zwilling_ablauf_stufen_lesen', { method: 'POST', body: '{}' }); return { E: r.ok ? 1 : 0 } } }
     const lauf = async (alt, t) => { const K = kontextNeu({ sb, jetzt: t, alt }), r = await laufen(K, [teil], { atmen: null }); return { K, e: r.bericht[0] } }

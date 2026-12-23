@@ -60,12 +60,14 @@ export function quellenDer(u, o = {}) {
 
 /** Écoute le client. `seit(marke)` : les sources dont la DERNIÈRE réponse, depuis cette marque (0 : tout), est un échec ; `fehlend()` : celles que le serveur n'a pas (404). `ende()` rend le client tel qu'il était. */
 export function gefallenHoeren(sb) {
-  let n = 0; const marke = () => n   // un compteur, pas l'heure : deux Teile tiennent dans la même milliseconde
+  let n = 0, erbe = 0; const marke = () => n   // un compteur, pas l'heure : deux Teile tiennent dans la même milliseconde
   const rest = sb && sb.rest, echt = rest && rest.fetch, stand = new Map()
   const seit = (m) => [...stand].filter(([, s]) => s.am > m && s.gut === false).map(([n]) => n)
   const fehlend = () => [...stand].filter(([, s]) => s.gut === null).map(([x]) => x)
+  /** Un calcul partagé, commencé à la marque `m`, est repris : ce qui est tombé depuis compte aussi pour celui qui le reprend. `erbeSeit(m)` : est-ce arrivé ? */
+  const geerbt = (m) => { const l = seit(m); if (!l.length) return; erbe = ++n; for (const x of l) stand.set(x, { gut: false, am: n }) }, erbeSeit = (m) => erbe > m
   const da = (x) => !!(stand.get(x) || {}).gut   // sa dernière réponse est bonne
-  if (typeof echt !== 'function') return { marke, seit, fehlend, da, ende() {} }
+  if (typeof echt !== 'function') return { marke, seit, fehlend, da, geerbt, erbeSeit, ende() {} }
   const neu = (u, o) => {
     const q = quellenDer(u, o), p = echt(u, o); if (!q.length || !p || typeof p.then !== 'function') return p
     const merke = (gut) => { n++; for (const x of q) stand.set(x, { gut, am: n }) }
@@ -79,5 +81,5 @@ export function gefallenHoeren(sb) {
     }, (x) => { merke(false); throw x })
   }
   rest.fetch = neu
-  return { marke, seit, fehlend, da, ende() { if (rest.fetch === neu) rest.fetch = echt } }
+  return { marke, seit, fehlend, da, geerbt, erbeSeit, ende() { if (rest.fetch === neu) rest.fetch = echt } }
 }
