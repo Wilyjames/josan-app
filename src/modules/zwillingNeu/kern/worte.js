@@ -27,6 +27,7 @@ export const WORTE = Object.freeze({
   rechnung_ueberfaellig: w("Überfällige Rechnungen", "Eine Rechnung ist nicht bezahlt", "Das Geld fehlt weiter.", "Rechnung öffnen"),
   stunden_ohne_lv: w("Stunden ohne LV-Position", "Geleistete Stunden haben keine Position im Leistungsverzeichnis", "Diese Stunden lassen sich so nicht abrechnen.", "Projekt öffnen"),
   lv_alarm: w("Projekte fast ausgeschöpft", "Das bestellte Budget ist fast verbraucht", "Weitere Stunden sind nicht mehr gedeckt.", "Projekt öffnen"),
+  lv_waechter: w("Projekte fast ausgeschöpft", "Bei einem Projekt ist fast alles abgerufen", "Weitere Stunden sind nicht mehr gedeckt.", "Nachtrag prüfen"),
   kraftstoff_offen: w("Tankanfragen", "Eine Tankanfrage wartet auf deine Antwort", "Die Person kann nicht tanken.", "Anfrage öffnen"),
   beleg_fehlt: w("Fehlende Tankbelege", "Ein Tankbeleg fehlt", "Die Ausgabe bleibt ohne Beleg.", "Belege öffnen"),
   fahrzeug_bedarf: w("Fehlende Fahrzeuge", "Für einen Einsatz fehlt ein passendes Fahrzeug", "Das Team kommt so nicht zur Baustelle.", "Fahrzeug zuordnen"),
@@ -63,14 +64,38 @@ export const WORTE = Object.freeze({
   lohn_abrechnung_ungesehen: w("Lohn", "Im Lohn ist etwas anzusehen", null, "Öffnen"),
   lohn_pruefung: w("Lohn", "Im Lohn ist etwas zu prüfen", null, "Lohn öffnen"),
   monat_nicht_abschliessbar: w("Monatsabschluss", "Der Monat lässt sich noch nicht abschließen", "Der Abschluss des Monats verschiebt sich.", "Monat öffnen"),
+  // les événements que le serveur écrit lui-même (zwilling_ereignis_titel) : leur titre finit par une date ou un renvoi, la carte dit déjà le jour
+  ausfall: w("Schichten ohne Besetzung", "Eine Schicht hat keine Besetzung", "Zum Beginn der Schicht fehlt jemand.", "Schicht besetzen"),
+  panne: w("Pannen", "Ein Fahrzeug hat eine Panne", "Ohne Ersatz kommt das Team nicht zur Baustelle.", "Fahrzeug öffnen"),
+  neuer_auftrag: w("Neue Aufträge", "Ein neuer Auftrag ist da", "Die Baustelle ist zum Start nicht vorbereitet.", "Auftrag öffnen"),
+  baustellenende: w("Baustellen am Ende", "Eine Baustelle geht zu Ende", "Der Abschluss bleibt liegen.", "Abschluss öffnen"),
+  aufnahme: w("Neue Mitarbeiter", "Ein neuer Mitarbeiter fängt an", "Der Einstieg ist nicht vorbereitet.", "Einstieg öffnen"),
+  nachweis_ablauf: w("Nachweise zu erneuern", "Ein Nachweis läuft bald ab", "Ab dann darf die Person nicht arbeiten.", "Nachweis öffnen"),
+  sperrpause: w("Entfallene Sperrpausen", "Eine Sperrpause entfällt", "Einsatz, Fahrt und Unterkunft bleiben umsonst geplant.", "Einsatz prüfen"),
+  chat_problem: w("Probleme aus dem Chat", "Im Baustellen-Chat steht ein Problem", "Die Meldung bleibt ohne Antwort.", "Meldung lesen"),
+  arbeitsunfall: w("Arbeitsunfälle", "Ein Arbeitsunfall ist gemeldet", "Die gesetzliche Frist von drei Tagen läuft ab.", "Unfall öffnen"),
+  sicherheitsrisiko: w("Sicherheitsrisiken", "Ein Sicherheitsrisiko ist gemeldet", "Die Gefahr bleibt offen.", "Meldung öffnen"),
+  auftrag_offen: w("Aufträge aus dem Tagesbericht", "Ein Auftrag aus dem Tagesbericht wartet auf dich", "Niemand hat ihn übernommen.", "Auftrag öffnen"),
   anforderung_ueberfaellig_bestaetigung: ANFORDERUNG, anforderung_ueberfaellig_ln: ANFORDERUNG, anforderung_ueberfaellig_kraftstoff: ANFORDERUNG,
   anforderung_ueberfaellig_verfuegbarkeit: ANFORDERUNG, anforderung_ueberfaellig_anschlaege: ANFORDERUNG, anforderung_ueberfaellig_checkliste: ANFORDERUNG,
 });
 const LEER = w("Weitere Hinweise", null, null, "Öffnen");
-/** Ces règles n'ont pas de phrase à elles : le titre du fait dit déjà de quoi il s'agit (l'étape, l'échéance). */
-export const EIGENER_TEXT = new Set(["kette_schritt_wartet", "frist_droht"]);
+/** Le préavis du serveur : une autre chose de la file, dont l'échéance est aujourd'hui ou demain. */
+export const VORWARNUNG = "frist_droht";
+/** Ces mots de la coque ne disent rien à personne (zwillingZustand/zustand.js) : la liste ne les montre pas. */
+export const LEERE_URSACHE = /^(Gemeldet im gemeinsamen Zustand|Ereignis — betrifft dich)$/;
+/** Ces règles n'ont pas de phrase à elles : le titre du fait dit déjà de quoi il s'agit (l'étape, l'échéance, l'ordre donné). */
+export const EIGENER_TEXT = new Set(["kette_schritt_wartet", "frist_droht", "auftrag_offen"]);
 /** Un titre de l'app, lisible : la partie après « — » et les points de liaison partent au deuxième niveau (`warum`). */
 export const kurzText = (t) => String(t || "").split(/\s+—\s+/)[0].replace(/\s+·\s+/g, ", ").trim();
+/** « … fällt am 24.12.2026 aus » : la carte écrit déjà ce jour en dessous ; un autre jour reste dans la phrase. */
+export const ohneTag = (titel, tag) => (tag ? String(titel).replace(` am ${tag}`, "") : String(titel));
+/** L'alarme du LV-Wächter porte dans son titre « Projekt · Los N: LV fast verbraucht (…) — Nachtrag prüfen » : le lieu d'un côté, une phrase simple de l'autre. Autre forme : null. */
+export function lvSatz(titel) {
+  const m = /^LV-Wächter\s*·\s*(.+?):\s*(.+)$/.exec(String(titel || "").trim()); if (!m) return null;
+  const mehr = /über dem LV|erschöpft|überschritten/.test(m[2]), fast = /fast verbraucht/.test(m[2]); if (!mehr && !fast) return null;
+  return { wo: m[1].replace(/\s+·\s+/g, ", "), was: mehr ? "Mehr geleistet als bestellt" : "Fast alles ist abgerufen", geste: mehr ? "Nachtrag beantragen" : "Nachtrag prüfen" };
+}
 export const wortVon = (regel) => (Object.prototype.hasOwnProperty.call(WORTE, regel) ? WORTE[regel] : LEER);
 
 /** Un cas du Planspiel (sa sorte) → la règle de la Lage qui dit la même chose, et s'il en porte TOUS les faits (`alle`) ou un seul. Sans ligne ici : un cas que seul le Planspiel calcule. */
@@ -79,7 +104,7 @@ export const SORTE = Object.freeze({
   "Tankbeleg fehlt": ["beleg_fehlt", true], "Tankanfrage offen": ["kraftstoff_offen", true], "Antrag offen": ["abwesenheit_offen", true], "Dokument-Auffälligkeit": ["dokument_auffaelligkeit", true],
   "Schicht nicht beendet": ["schicht_offen", true], Planänderung: ["planaenderung", true], "Rolle ohne Recht": ["traeger_ohne_recht", true], Lohn: ["lohn_ist_abweichung", true],
   "TÜV abgelaufen": ["fahrzeug_tuev_laeuft_ab", false], "Fahrzeug benötigt": ["fahrzeug_bedarf", false], "Pflicht vor dem Einsatz": ["pflicht_vor_einsatz", false], "Nachweis abgelaufen": ["nachweis_laeuft_ab", false],
-  "Material nicht bereit": ["material_nicht_bereit", false], Unterkunft: ["unterkunft_fehlt", false], "Stunden ohne LV-Position": ["stunden_ohne_lv", false], "Aufgabe überfällig": ["aufgabe_ueberfaellig", false],
+  "Material nicht bereit": ["material_nicht_bereit", false], Unterkunft: ["unterkunft_fehlt", false], "Stunden ohne LV-Position": ["stunden_ohne_lv", false], "Aufgabe überfällig": ["aufgabe_ueberfaellig", false], "Panne oder Schaden": ["panne", false],
 });
 
 /** Une sorte du Planspiel qui n'est pas lue ne manque qu'à qui la porte : le Fuhrpark n'attend pas les Tankanfragen. Sans ligne ici : dite à tous. */

@@ -3,6 +3,8 @@
 //  Un calcul écrit en générateur (`yield` entre deux personnes) se joue d'un trait (`amStueck` : le résultat d'hier, tout de
 //  suite) ou en laissant la main à l'écran toutes les 40 ms (`inRuhe` → Promise). Un seul calcul, deux façons de l'attendre.
 // ============================================================
+/** `yield PAUSE` : un gros morceau suit, la main est rendue d'abord. */
+export const PAUSE = "pause";
 export function amStueck(lauf) {
   for (;;) { const x = lauf.next(); if (x.done) return x.value; }
 }
@@ -14,7 +16,7 @@ export async function inRuhe(lauf, { scheibe = 40, pause = naechste, uhr = jetzt
   for (;;) {
     const x = lauf.next();
     if (x.done) return x.value;
-    if (uhr() - ab >= scheibe) {
+    if (x.value === PAUSE || uhr() - ab >= scheibe) {
       await pause();
       if (abgebrochen && abgebrochen()) return null;
       ab = uhr();

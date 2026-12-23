@@ -26,7 +26,7 @@
 //     d'une phrase rassurante. Un repos qui ne se mesure pas ne se dit pas
 //     « eingehalten ».
 // ============================================================
-import { amStueck } from "./inRuhe.js";
+import { amStueck, PAUSE } from "./inRuhe.js";
 import { kandidatenBefund, qualifikationFuer } from "../planungsAssistent.js";
 import { darfEingeplantWerden, sperrText, personDerZelle } from "../../modules/einsatzsteuerung/logic.js";
 import { ruheFuerAnfrage } from "../assistent/faktenraum.js"; import { arbzgMessung } from "../arbzg.js"; import { weekEinsaetze } from "../woche.js";
@@ -99,7 +99,7 @@ function kopie(week) {
 
 /** S6-PLANEN : à l'intérieur de l'ordre choisi, qui tient déjà passe devant qui reste à confirmer (ordre stable, sinon inchangé). */
 function bereiteZuerst(l) {
-  const rang = (x) => (x.fakten.machbar && x.fakten.machbar.stand === "zu_bestaetigen" ? 1 : 0);
+  const rang = (x) => (x.fakten.machbar && x.fakten.machbar.nachrang ? 2 : x.fakten.machbar && x.fakten.machbar.stand === "zu_bestaetigen" ? 1 : 0);
   l.sort((a, b) => rang(a) - rang(b));
 }
 
@@ -153,8 +153,8 @@ export function* vorschlagLauf({ week = null, ctxFuer = null, gewichte = null, t
   if (typeof ctxFuer !== "function") return { gemessen: false, grund: "kontext_ungelesen" };
   const sim = kopie(week); let basis = weekEinsaetze(sim); const plus = new Map(); const vorherJe = new Map();   // 27.10.2026 : les Einsätze de la copie, lus une fois (puis Kasten par Kasten) ; les minutes que le brouillon a déjà posées ; la mesure du repos d'avant, par personne
   const aus = new Set(Array.isArray(ausgeschlossen) ? ausgeschlossen.map(clean).filter(Boolean) : []);
-  const zeilen = []; const R = typeof richter === "function" ? richter(week) : null;
-  for (const posten of offenePosten(sim, { tage, kaesten })) { if (posten.virtuell) { zeilen.push(sollZeile(posten)); continue; }   // L-REFUS-7 · F-BA02-01b : pas de ligne où poser un nom
+  const zeilen = []; const R = typeof richter !== "function" ? null : richter.schritte ? yield* richter.schritte(week) : richter(week);
+  for (const posten of offenePosten(sim, { tage, kaesten })) { if (posten.virtuell) { zeilen.push(sollZeile(posten)); continue; } if (R) yield PAUSE;   // L-REFUS-7 · F-BA02-01b : pas de ligne où poser un nom
     const dd = dayDate(week.monday, posten.d);
     const ctx = mitEntwurf(ctxFuer(dd), plus);
     const befund = kandidatenBefund(sim, posten.d, ctx, { funktion: posten.funktion, adresse: posten.adresse, gewichte });
@@ -182,7 +182,7 @@ export function* vorschlagLauf({ week = null, ctxFuer = null, gewichte = null, t
         }
       }
       passend.push({ name, fakten: { ...fakten(name, posten, ctx, ruhe), ...(urteil ? { machbar: urteil } : {}) } });
-      if (passend.length > ALTERNATIVEN) break;
+      if (passend.filter((x) => !(x.fakten.machbar && x.fakten.machbar.nachrang)).length > ALTERNATIVEN) break;   // S6 : une personne sans lit enregistré ne prend pas la place d'une autre qui n'en a pas besoin
     }
     if (R && !schichtHindernis) bereiteZuerst(passend);
     const erste = schichtHindernis ? null : passend[0] || null;
@@ -299,12 +299,12 @@ export function vorschlagGruende(f, t = (x) => x) {
   return out;
 }
 /** Ce qui reste à confirmer pour une proposition (S6-PLANEN) : [] quand tout est lu et tient. */
-export const zuBestaetigen = (f, t = (x) => x) => (f && f.machbar && f.machbar.gruende ? f.machbar.gruende.filter((g) => !(g.code === "BETT" && f.machbar.unterkunft && f.machbar.unterkunft.art === "frei")).map((g) => t(g.text)) : []);
+export const zuBestaetigen = (f, t = (x) => x) => (f && f.machbar && f.machbar.gruende ? f.machbar.gruende.filter((g) => !(g.code === "BETT" && f.machbar.unterkunft && f.machbar.unterkunft.art === "frei")).map((g) => (g.km != null ? `${t(g.text)} (${Math.round(g.km)} km)` : t(g.text))) : []);
 
 /** Pourquoi un candidat est passé. */
 export function uebergangenText(u, t = (x) => x) {
   if (!u) return "";
-  if (u.grund === UEBERGANGEN.MACHBAR) return u.km != null && (u.hindernis === "bett" || u.hindernis === "weg") ? `${Math.round(u.km)} km, ${t(u.text)}` : t(u.text);
+  if (u.grund === UEBERGANGEN.MACHBAR) return t(u.text);
   if (u.grund === UEBERGANGEN.RUHE) return fuellen(t(VORSCHLAG_SATZ.uebergangen_ruhe), { stunden: stunden(u.minuten || 0) }); if (u.grund === UEBERGANGEN.WOCHE) return fuellen(t(VORSCHLAG_SATZ.uebergangen_woche), { stunden: stunden(u.minuten || 0) });
   return t(VORSCHLAG_SATZ.uebergangen_nachweis);
 }

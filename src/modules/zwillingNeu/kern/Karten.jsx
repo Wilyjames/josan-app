@@ -8,7 +8,7 @@ export const Zn = ({ children, ...p }) => <section className="zn" {...p}>{childr
 export const ZnTitel = ({ children }) => <h2 className="zn-titel">{children}</h2>;
 export const ZnAbschnitt = ({ titel, neben = null, children, ...p }) => <div className="zn-abschnitt" {...p}><h3>{titel}{neben ? <small>{neben}</small> : null}</h3>{children}</div>;
 export const ZnStand = ({ ton = "ruhig", children }) => <span className="zn-stand" data-ton={ton}>{children}</span>;
-export const ZnKnopf = ({ haupt = false, children, ...p }) => <button type="button" className="zn-knopf" data-art={haupt ? "haupt" : undefined} {...p}>{children}</button>;
+export const ZnKnopf = ({ haupt = false, children, onClick, ...p }) => <button type="button" className="zn-knopf" data-art={haupt ? "haupt" : undefined} onClick={onClick} {...p}>{children}</button>;
 
 /** Une chose à faire. `erste` : son bouton est le bouton principal de l'écran. */
 export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
@@ -20,7 +20,8 @@ export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
         <strong>{tt(e.was)}</strong>
         {ort ? <p className="zn-ort">{ort}</p> : null}
         {e.folge ? <p className="zn-satz"><b>{tt("Sonst:")}</b> {tt(e.folge)}</p> : null}
-        <p className="zn-satz">{e.bis ? <><b>{tt("Bis:")}</b> {e.bis}. </> : null}{tt(e.warumDu)}</p>
+        {e.bis ? <p className="zn-satz"><b>{tt("Bis:")}</b> {e.bis}</p> : null}
+        <p className="zn-satz">{tt(e.warumDu)}</p>
       </div>
       <ZnKnopf haupt={erste} onClick={() => oeffnen(e.ziel, e)}>{tt(e.geste)}</ZnKnopf>
     </li>
@@ -33,5 +34,11 @@ export const ZnGruppen = ({ gruppen, oeffnen }) => <ul className="zn-liste">{gru
 export const ZnAndere = ({ andere, oeffnen }) => (andere && andere.length ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={andere.length}><ul className="zn-liste">{andere.slice(0, 5).map((e) => <ZnEintrag key={e.id} eintrag={e} oeffnen={oeffnen} />)}</ul>{andere.length > 5 ? <p className="zn-satz">{andere.length - 5} {tt("weitere")}</p> : null}</ZnAbschnitt> : null);
 /** L'heure des cas calculés. */
 export const ZnZeit = ({ stand }) => (stand && stand.text ? <p className="zn-satz" data-stand={stand.frisch ? "frisch" : "alt"}>{tt(stand.text)}</p> : null);
-/** Ce qui manque, nommé. Rien ne manque : rien ne s'écrit. */
-export const ZnUngelesen = ({ nichtGelesen }) => (nichtGelesen.length ? <p className="zn-hinweis" data-ungelesen={nichtGelesen.length}>{tt("Nicht gelesen")}: {nichtGelesen.join(" · ")}</p> : null);
+/** Ce qui manque, nommé. Rien ne manque : rien ne s'écrit. `laedt` (liste.laedt) : ce qui est encore en route se dit « wird geladen », pas « nicht gelesen ». */
+export function ZnUngelesen({ nichtGelesen, laedt = [] }) {
+  const weg = nichtGelesen.filter((x) => !laedt.includes(x));
+  return <>
+    {laedt.length ? <p className="zn-satz" role="status" data-laedt={laedt.length}>{tt("Wird geladen …")} {laedt.join(" · ")}</p> : null}
+    {weg.length ? <p className="zn-hinweis" data-ungelesen={weg.length}>{tt("Nicht gelesen")}: {weg.join(" · ")}</p> : null}
+  </>;
+}

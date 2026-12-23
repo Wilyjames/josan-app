@@ -93,7 +93,7 @@ import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText
 import { darfLohn, rechtEntzogenText } from "../rechte.js"; import { abschlussRechnerFuer } from "../../statistik/lohnkosten.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
 import { frage } from "../../../lib/frage.js"; import { datevPnrPruefliste, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js"; import SammelFreigabeKnopf from "./SammelFreigabeKnopf.jsx"; import SammelRuecknahmeKnopf from "./SammelRuecknahmeKnopf.jsx"; import { freigabeFehler } from "../sammelfreigabe.js";   // 15-H1 (W2-e) : Sammel-Freigabe
 // §8.2 — le Prüfassistent : les dix anomalies, la simulation avant clôture.
-import { notificationsRepository } from "../../notifications/repository.js"; import PruefassistentPanel from "./PruefassistentPanel.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5 : « Verbunden » sur le mois (AUS smart.verbunden_alle)
+import PruefassistentPanel from "./PruefassistentPanel.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5 : « Verbunden » sur le mois (AUS smart.verbunden_alle)
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
 import { useLohnabzuege, useVerbrauchsWochen } from "../../kraftstoff/hooks.js";
 // Clause 419 ④ : la semaine payee au-dela du seuil sur son estimation entre au
@@ -745,7 +745,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  par `toast`, il ne double pas la garde.
   // ============================================================
   const schreibRechte = (sd && sd.schreibrechte) || null;
-  const darfFreigeben = darfLohn("lohn", drole || "", schreibRechte); const relaisLohn = useMemo(() => ({ profil: drole || null, kontoId, akteur: wer ? { name: wer, rolle: drole || null } : null, tueren: { sende: (n) => notificationsRepository.sende(n), logEreignis } }), [drole, kontoId, wer]);   // S6-PLANEN : « Schick das an … » du Prüfassistent
+  const darfFreigeben = darfLohn("lohn", drole || "", schreibRechte); const relaisLohn = useMemo(() => ({ profil: drole || null, kontoId, akteur: wer ? { name: wer, rolle: drole || null } : null }), [drole, kontoId, wer]);   // S6-PLANEN : « Schick das an … » du Prüfassistent
   const darfExport = darfLohn("lohn_export", drole || "", schreibRechte);
   const freigabenQ = useQuery(Q_FREIGABEN);
   const freigaben = freigabenQ.data || {};
@@ -2789,7 +2789,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   };
   const lohnkostenRechnen = abschlussRechnerFuer({ data, rechnreg, ist, befund, konfig: kfg, statusMap });   // T41 ST-03 (relecture paie) : la clôture dépose ce que la rentabilité dépose (lohnkosten.js)
   const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, lohnkostenRechnen, toast, drole, suche,
-    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, sonderfaelle, alleWochen: data.weeks, onVorschau, wer, kontoId };
+    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, sonderfaelle, alleWochen: data.weeks, kontoId, onVorschau, wer };
   /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue : `lohnauto`
      (7 cit., KONTROLLE) et `hoch474-lohnauto` (4 cit., V3) demandent la MÊME
      valeur, comme `BilanzSchirm.jsx:39`. Une seule pose. */

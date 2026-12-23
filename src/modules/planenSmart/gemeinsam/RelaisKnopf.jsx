@@ -8,6 +8,9 @@ import { auftragAusfuehren } from "../../../lib/assistent/auftragLauf.js";
 import { relaisStellen } from "../../smart/relaisRepository.js";
 import "./gemeinsam.css";
 
+// les portes de la maison, chargées au clic : la cloche et le Verlauf (l'hôte de paie ne les connaît pas)
+const TUEREN = { sende: async (n) => { const { notificationsRepository } = await import("../../notifications/repository.js"); return notificationsRepository.sende(n); }, logEreignis: async (e) => { const { logEreignis } = await import("../../../lib/verlauf.js"); return logEreignis(e); } };
+
 export default function RelaisKnopf({ an, relais = null, frage, fakten = [] }) {
   const [offen, setOffen] = useState(false), [laeuft, setLaeuft] = useState(false), [stand, setStand] = useState(null);
   if (!relais || !relais.profil || !an || an === relais.profil) return null;
@@ -16,7 +19,7 @@ export default function RelaisKnopf({ an, relais = null, frage, fakten = [] }) {
   const senden = async () => {
     if (laeuft) return; setLaeuft(true);
     try {
-      const l = await auftragAusfuehren(relaisAlsAuftrag(v), { akteur: relais.akteur, tueren: relais.tueren, speicher: null, frage });
+      const l = await auftragAusfuehren(relaisAlsAuftrag(v), { akteur: relais.akteur, tueren: relais.tueren || TUEREN, speicher: null, frage });
       if (l.ok) relaisStellen(v.meldung);
       const b = (l.bericht || []).find((x) => x.refus);
       setStand(l.ok ? { ok: true } : { text: klartextBreit(tt((l.refus && l.refus.text) || (b && b.refus && b.refus.text) || "Die Tür hat den Schritt abgelehnt.")) });

@@ -30,9 +30,9 @@ describe("S6 · le juge du Planspiel dans le brouillon", () => {
     expect(u.gruende).toEqual([]);
     expect(u).toMatchObject({ stand: URTEIL.JA, km: 30, minuten: 36, unterkunft: { art: "nicht_noetig" } });
   });
-  it("trop loin pour rentrer, et aucun lit libre : impossible, jamais proposé", () => {
+  it("trop loin pour rentrer, et aucun lit enregistré : proposé quand même, en second, « Bett noch buchen »", () => {
     const u = urteil(welt({ unterkuenfte: [] }), "Person p6", { km: { p6: 500 } });
-    expect(u).toMatchObject({ stand: URTEIL.NEIN, hindernis: HINDERNIS.BETT, km: 500 });
+    expect(u).toMatchObject({ stand: URTEIL.OFFEN, nachrang: true, km: 500, gruende: [{ code: "BETT_BUCHEN", text: "Bett noch buchen", km: 500 }] });
   });
   it("trop loin, un lit libre dans la maison : à confirmer", () => {
     const h = [{ id: "H1", name: "Haus Süd", baustelle: "Süd", plaetze: 4, status: "Aktiv", belegungen: [] }];
@@ -44,13 +44,14 @@ describe("S6 · le juge du Planspiel dans le brouillon", () => {
     const h = [{ id: "H1", name: "Haus Süd", baustelle: "Süd", plaetze: 4, status: "Aktiv", belegungen: [{ maId: "p6", name: "Person p6", von: "2026-12-22", bis: "2026-12-24" }] }];
     expect(urteil(welt({ unterkuenfte: h }), "Person p6", { km: { p6: 500 } })).toMatchObject({ stand: URTEIL.JA, unterkunft: { art: "belegt" } });
   });
-  it("tous les véhicules à l'atelier : impossible pour tout le monde (schichtweit)", () => {
+  it("tous les véhicules à l'atelier : à organiser, personne n'est exclu pour ça ; loin, le lit se dit aussi", () => {
     const f = { ...FUHRPARK, fahrzeuge: FUHRPARK.fahrzeuge.map((x) => ({ ...x, status: "werkstatt" })) };
-    expect(urteil(welt({ fuhrpark: f }), "Person p6", { km: { p6: 30 } })).toMatchObject({ stand: URTEIL.NEIN, hindernis: HINDERNIS.FAHRZEUG, schichtweit: true });
+    expect(urteil(welt({ fuhrpark: f }), "Person p6", { km: { p6: 30 } })).toMatchObject({ stand: URTEIL.OFFEN, nachrang: true, km: 30, gruende: [{ text: "Fahrzeug noch organisieren" }] });
+    expect(urteil(welt({ fuhrpark: f, unterkuenfte: [] }), "Person p6", { km: { p6: 500 } }).gruende.map((g) => g.text)).toEqual(["Fahrzeug noch organisieren", "Bett noch buchen"]);
   });
-  it("personne ne peut conduire : la dernière place attend quelqu'un qui a le permis", () => {
+  it("personne ne peut conduire : proposé en second, « Führerschein » dit ; avec permis, d'abord", () => {
     const s = welt(); s.fuehrerscheine = { ...s.fuehrerscheine, p3: s.fuehrerscheine.p1, p7: s.fuehrerscheine.p5 };
-    expect(urteil(s, "Person p6", { km: { p6: 30 } })).toMatchObject({ stand: URTEIL.NEIN, hindernis: HINDERNIS.FAHRZEUG, schichtweit: false });
+    expect(urteil(s, "Person p6", { km: { p6: 30 } })).toMatchObject({ stand: URTEIL.OFFEN, nachrang: true, gruende: [{ text: "Noch jemanden mit Führerschein einplanen" }] });
     expect(urteil(s, "Person p7", { km: { p7: 30 } }).stand).toBe(URTEIL.JA);
   });
   it("distance non lue, logements non lus : à confirmer, et c'est dit", () => {
@@ -62,7 +63,7 @@ describe("S6 · le juge du Planspiel dans le brouillon", () => {
   it("une Schicht passée se complète encore ; une Schicht à venir compte l'arrivée", () => {
     const ende = Date.parse("2026-12-23T13:00:00Z") / 60000;
     expect(urteil(welt(), "Person p6", { km: { p6: 30 }, jetzt: ende + 600 }).stand).toBe(URTEIL.JA);
-    expect(urteil(welt(), "Person p6", { km: { p6: 100 }, jetzt: ende - 30 })).toMatchObject({ stand: URTEIL.NEIN, hindernis: HINDERNIS.WEG });
+    expect(urteil(welt(), "Person p6", { km: { p6: 100 }, jetzt: ende - 30 })).toMatchObject({ stand: URTEIL.OFFEN, nachrang: true, gruende: [{ text: "Kommt erst nach dem Ende der Schicht an" }] });
   });
   it("le lit pris par la première personne ne l'est pas deux fois", () => {
     const h = [{ id: "H1", name: "Haus Süd", baustelle: "Süd", plaetze: 1, status: "Aktiv", belegungen: [] }];
@@ -71,9 +72,9 @@ describe("S6 · le juge du Planspiel dans le brouillon", () => {
     const u1 = sitz.pruefen(posten(0, "SIPO"), "Person p5");
     expect(u1.stand).toBe(URTEIL.OFFEN);
     sitz.setzen(posten(0, "SIPO"), "Person p5", u1);
-    expect(sitz.pruefen(posten(1, "SAKRA"), "Person p6")).toMatchObject({ stand: URTEIL.NEIN, hindernis: HINDERNIS.BETT });
+    expect(sitz.pruefen(posten(1, "SAKRA"), "Person p6")).toMatchObject({ stand: URTEIL.OFFEN, nachrang: true, gruende: [{ code: "BETT_BUCHEN" }] });
   });
-  it("Ersatz du conducteur : son véhicule se remet, son lit compte après son départ ; sans permis, personne ne prend sa place", () => {
+  it("Ersatz du conducteur : son véhicule se remet, son lit compte après son départ ; sans permis, en second", () => {
     const h = [{ id: "H1", name: "Haus Süd", baustelle: "Süd", plaetze: 1, status: "Aktiv", belegungen: [{ maId: "p3", name: "Person p3", von: MI, bis: MI }] }];
     const s = welt({ sued: [["SIPO", "p3"]], unterkuenfte: h }), kopie = structuredClone(s.weeks[0]);
     kopie.blocks[1].soll = s.weeks[0].blocks[1].soll = [{ funktion: "SIPO", anzahl: 1 }];
@@ -81,7 +82,12 @@ describe("S6 · le juge du Planspiel dans le brouillon", () => {
     const sitz = richterBauen({ stand: s, matrix: matrix({ p5: 500, p7: 30 }) })(kopie), u = sitz.pruefen(posten(0, "SIPO"), "Person p5");
     expect(u).toMatchObject({ stand: URTEIL.OFFEN, fahrzeug: { id: "F1", art: "uebergabe" }, unterkunft: { art: "frei" } });
     expect(u.unterkunft.text).toMatch(/erst nach deren Abreise/);
-    expect(sitz.pruefen(posten(0, "SIPO"), "Person p7")).toMatchObject({ stand: URTEIL.NEIN, hindernis: HINDERNIS.FAHRZEUG });
+    expect(sitz.pruefen(posten(0, "SIPO"), "Person p7")).toMatchObject({ stand: URTEIL.OFFEN, nachrang: true });
+  });
+  it("réellement exclu : absent, déjà pris ailleurs — même tout près, même avec un lit", () => {
+    const s = welt(); s.verf = { ...s.verf, p6: { ...(s.verf.p6 || {}), [MI]: "nein" } };
+    expect(urteil(s, "Person p6", { km: { p6: 10 } })).toMatchObject({ stand: URTEIL.NEIN, hindernis: HINDERNIS.PERSONAL });
+    const d = welt(); d.weeks[0].blocks[0] = { ...kasten("Nord", [[2, "06:00-14:00"]], [["SAKRA", "p6"]]), addr: "Nordstraße 1" }; expect(urteil(d, "Person p6", { km: { p6: 10 } }).stand, "déjà pris").toBe(URTEIL.NEIN);
   });
   it("l'état reçu n'est jamais modifié ; sans état, pas de juge", () => {
     const s = welt(), vor = JSON.stringify(s), sitz = richterBauen({ stand: s, matrix: matrix({ p6: 30 }) })(s.weeks[0]);

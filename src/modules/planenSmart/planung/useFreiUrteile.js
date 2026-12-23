@@ -19,7 +19,7 @@ export function useFreiUrteile({ week = null, personen = [], matrix = null }) {
   useEffect(() => {
     if (!week || !personen.length) return undefined;
     let weg = false;
-    (async () => { let l; try { const s = (await richterHolen({ matrix }))(week); l = s ? await inRuhe(freiLauf(s, personen), { abgebrochen: () => weg }) : personen.map((f) => ({ ...f, ungeprueft: true })); } catch (x) { console.warn("[planung] frei", x); l = personen.map((f) => ({ ...f, ungeprueft: true })); }
+    (async () => { let l; try { const r = await richterHolen({ matrix }), s = r.schritte ? await inRuhe(r.schritte(week), { abgebrochen: () => weg }) : null; l = s ? await inRuhe(freiLauf(s, personen), { abgebrochen: () => weg }) : personen.map((f) => ({ ...f, ungeprueft: true })); } catch (x) { console.warn("[planung] frei", x); l = personen.map((f) => ({ ...f, ungeprueft: true })); }
       if (!weg && l) setE({ von: personen, l }); })();
     return () => { weg = true; };
   }, [week, personen, matrix]);

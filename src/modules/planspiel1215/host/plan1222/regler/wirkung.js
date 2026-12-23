@@ -21,11 +21,15 @@ import { reglerPorten } from "../../../../zwillingRegler/etape7/stand.js";
 import { wirkungGemessen } from "../../../../zwillingRegler/q6/wirkung.js";
 import { globalSetzen, leererEntwurf } from "../../../../tagesbericht/netzSteuerung.js";
 import { werteVon } from "../../../../../lib/zwilling/reglerSimulation.js";
+import { schalterAn } from "../../../../../lib/schalterKarte.js";
+
+export const FRIST_WIRKUNG_SCHALTER = "planspiel:plan_konzept_1222";   // la même que dans 20261222170000
 
 export const TAGE = 28;
 /** Les lectures de calcul ; les bancs en remplacent autant qu'ils veulent (`porten`). */
 export const WIRKUNG_PORTEN = Object.freeze({
-  fristWirkung: ({ element, wert, baustelle = null }) => tor("zwilling_frist_wirkung", { p_element: element, p_wert: wert, p_tage: TAGE, p_baustelle: baustelle }),
+  //  23.12.2026 : la fonction du serveur refuse (55000) tant que sa clé est AUS ; en production 91 refus en une demi-heure. Clé AUS : la même réponse, sans appel.
+  fristWirkung: ({ element, wert, baustelle = null }) => !schalterAn(FRIST_WIRKUNG_SCHALTER) ? Promise.resolve({ fehler: true, code: "55000" }) : tor("zwilling_frist_wirkung", { p_element: element, p_wert: wert, p_tage: TAGE, p_baustelle: baustelle }),
   rejeu: (element, wert) => leitstandPorten().hebelRejeu(element, wert, TAGE),
   ziel: (modell) => reglerPorten().ziel(modell),
 });

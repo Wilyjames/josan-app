@@ -20,7 +20,7 @@ export function useTagUrteile(frage, namen = []) {
     let weg = false;
     (async () => {
       try {
-        const sitz = (await richterHolen({ matrix }))(week);
+        const r = await richterHolen({ matrix }), sitz = r.schritte ? await inRuhe(r.schritte(week), { abgebrochen: () => weg }) : null;
         const map = sitz ? await inRuhe(urteileLauf(sitz, p, liste), { abgebrochen: () => weg }) : LEER;
         if (!weg && map) setStand({ week, key, map, gelesen: !!sitz });
       } catch (e) { console.warn("[planung] Machbarkeit", e); if (!weg) setStand({ week, key, map: LEER, gelesen: false }); }

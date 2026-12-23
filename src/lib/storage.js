@@ -3,7 +3,7 @@
 // vivent dans ce fichier, et tous les trois nommaient « hors ligne » ce qui
 // était une session morte. Le fait est désormais LU. La règle de
 // reconnaissance vit à côté, sans import, pour rester relisible.
-import { outboxIdbAn, outboxSchreiben, outboxDepot, outboxStarten, outboxBereit } from "./outboxIdb.js"; import { rohLeseBuendel } from "./rohLesung.js";   // AUD-X-003 (04.11.2026)
+import { outboxIdbAn, outboxSchreiben, outboxDepot, outboxStarten, outboxBereit } from "./outboxIdb.js"; import { rohLeseBuendel } from "./rohLesung.js"; import { wachFrist } from "./wachUhr.js";   // AUD-X-003 (04.11.2026)
 import { elementKennung, elementSchluessel, idsEntkollidieren } from "./elementSid.js"; import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
 
 // 02.09.2026, agents — UN REFUS QUE LE TEMPS NE GUÉRIRA PAS. Le serveur a
@@ -2591,12 +2591,12 @@ const LESE_FRIST_TEXT="Lesen hat nicht geantwortet";
 function mitLeseFrist(lauf,key){
   let uhr=null;
   const ab=typeof AbortController==="function"?new AbortController():null;
-  const aus=()=>{if(uhr!=null){clearTimeout(uhr);uhr=null;}};
+  const aus=()=>{if(uhr!=null){uhr();uhr=null;}};   // 23.12.2026 : l'échéance ne compte que le temps éveillé (wachUhr.js) ; un téléphone bloqué n'est pas un serveur muet
   let p;
   try{p=typeof lauf==="function"?lauf(ab?ab.signal:undefined):lauf;}catch(e){p=Promise.reject(e);}
   return Promise.race([
     Promise.resolve(p).then((w)=>{aus();return w;},(e)=>{aus();throw e;}),
-    new Promise((_,ablehnen)=>{uhr=setTimeout(()=>{
+    new Promise((_,ablehnen)=>{uhr=wachFrist(()=>{
       const e=new Error(LESE_FRIST_TEXT+": "+key);e.status=408;e.frist=true;
       if(ab)try{ab.abort(e);}catch{/* rien à couper */}
       ablehnen(e);

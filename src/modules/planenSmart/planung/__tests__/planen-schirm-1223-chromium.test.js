@@ -37,7 +37,7 @@ window.__zeigen = (was, an, breite) => {
     ? h(PlanungsPanel, { week: W.week, ctxFuer: W.ctxFuer, stammdaten: W.sd, tuerKontext: W.tuerKontext, onUebernehmen: setzen, telefon: breite < 600, einstellungen: { matrix: W.matrix } })
     : h(AssistentPanel, { tag: 2, baustelle: "Beispielhausen Süd", kunde: "Musterbahn", datumLabel: "23.12.2026", kandidaten: W.namen.filter((n) => n !== "Malik Beispiel"), ctx: W.ctxFuer(), funktion: "150 SA",
         erklaerungOpt: { datum: new Date(2026, 11, 23), tag: 2, funktion: "150 SA", adresse: posten.adresse }, sektionStart: "kandidaten", pruefe: () => ({ erlaubt: true }), onEinplanen: setzen,
-        ...(planenSmartAn() ? { machbar: { week: W.week, matrix: W.matrix, posten } } : {}) }));
+        ...(planenSmartAn() ? { machbar: { week: W.week, matrix: W.matrix, posten, onBett: () => { window.__bett = (window.__bett || 0) + 1; } } } : {}) }));
 };
 `;
 let c, skript;
@@ -75,7 +75,7 @@ describe("S6 lot 1 · les écrans", () => {
       expect(text[false]).not.toMatch(/Bett|Fahrzeug|km bis/);
       expect(text[true]).toMatch(/\d+ km bis zur Baustelle/);
       expect(text[true]).toMatch(/freies Bett, noch zu belegen/);
-      expect(text[true]).toMatch(/kein Fahrzeug mit genug Plätzen frei/);
+      expect(text[true]).toMatch(/5 \/ 5 offene Posten[\s\S]*Musterdorf Ost[\s\S]*→ Malik Beispiel[\s\S]*Fahrzeug bleibt beim Team/);   // il amène son véhicule : le premier refus ne vide plus la Schicht
     }, 60000);
     it(`jour ${breite}${dunkel ? " sombre" : ""}`, async (ctx) => {
       if (!c.browser) return ctx.skip(c.grund);
@@ -85,9 +85,11 @@ describe("S6 lot 1 · les écrans", () => {
         if (an) await s.page.getByText("Fahrzeug, Fahrt und Bett sind geprüft.", { exact: false }).waitFor();
         else expect(await s.page.locator('[data-anker="w4-machbar"]').count()).toBe(0);
         if (an) {
-          await s.page.locator('[data-anker="planung.kommt-nicht"] summary').click();
-          expect(await s.page.locator('[data-anker="planung.kommt-nicht"]').innerText()).toMatch(/Kann nicht kommen \(5\)[\s\S]*Adel Muster: 470 km, kein Bett in den erfassten Unterkünften/);
-          expect(await s.page.locator('[data-anker^="w4-kandidat-einplanen-"]').count()).toBe(1);
+          const karten = s.page.locator('[data-anker^="w4-kandidat-einplanen-"]'), text = await s.page.locator('[data-anker="w4-kandidaten"]').innerText();
+          expect(await karten.count()).toBe(6);                                                                   // personne ne disparaît faute de lit
+          expect(await karten.first().getAttribute("data-anker")).toBe("w4-kandidat-einplanen-Paula Muster");   // son lit est déjà à son nom : d'abord
+          expect(text).toMatch(/Adel Muster[\s\S]*Noch zu tun: Bett noch buchen \(470 km\)/);
+          await s.page.locator('[data-anker="planung.bett-buchen"]').first().click(); expect(await s.page.evaluate(() => window.__bett)).toBe(1);
         }
         await s.passt(); await s.bild("tag"); await s.zu();
       }

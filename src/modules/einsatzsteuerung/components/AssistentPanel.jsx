@@ -243,7 +243,7 @@ export default function AssistentPanel({
   const zuPruefen = useMemo(() => (machbar ? [...kandidaten, ...alleVorschlaege.flatMap((v) => (v.daten && v.daten.namen) || [])] : []), [machbar, kandidaten, alleVorschlaege]);
   const mach = useTagUrteile(machbar, zuPruefen), kommtNicht = (n) => { const u = mach.urteil(n); return !!u && u.stand === "nicht_moeglich"; };
   const vorschlaege = !mach.an ? alleVorschlaege : alleVorschlaege.filter((v) => v.art === VORSCHLAG_ART.WARNUNG || !((v.daten && v.daten.namen) || []).some((n) => kommtNicht(n) && mach.urteil(n).hindernis !== "personal"));
-  const kandidatenDa = mach.an ? kandidaten.filter((n) => !kommtNicht(n)) : kandidaten;
+  const kandidatenDa = mach.an ? kandidaten.filter((n) => !kommtNicht(n)).map((n, i) => [n, i, (mach.urteil(n) || {}).nachrang ? 1 : 0]).sort((a, b) => a[2] - b[2] || a[1] - b[1]).map(([n]) => n) : kandidaten;   // S6 : qui a encore besoin d'un lit ou d'un véhicule vient après
   const gezeigteVorschlaege = !filterCode ? vorschlaege : vorschlaege.filter((v) => {
     if (v.art === VORSCHLAG_ART.WARNUNG) return true;
     const c = v.daten && v.daten.funktion ? funktionsCode(v.daten.funktion) : null;
@@ -477,7 +477,7 @@ export default function AssistentPanel({
                       ＋ {tt("einplanen")}</button>
                   )}
                 </div>
-                <KandidatMachbar urteil={mach.urteil(n)} />
+                <KandidatMachbar urteil={mach.urteil(n)} onBett={machbar ? machbar.onBett : null} />
                 {auf && gruende && (
                   <div className="w4a-gruende" data-anker={`w4-kandidat-gruende-${n}`}>
                     <div className="w4a-gruende-kopf">

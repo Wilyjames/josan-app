@@ -62,7 +62,7 @@ export const teil = {
     const nur = vor && !(uhr && alt10) && vor.heute === jetzt.heute && vor.profil === jetzt.profil && (vor.IQ === jetzt.IQ || gleicherWert(vor.IQ, jetzt.IQ))
       ? zuLesen(NAMEN, { geaendert: grund, schlecht: NAMEN.filter((n) => schlecht(alt.BAU[n])), tor: vor.tor !== jetzt.tor || vor.AS !== jetzt.AS, leitstand: vor.Q !== jetzt.Q }) : null;
     jetzt.voll = nur ? vor.voll : K.jetzt;
-    const neu = await orteLesen(lesen, K.erst ? FRUEH : nur || NAMEN);
+    const neu = await orteLesen(lesen, K.erst ? (Array.isArray(K.erst) ? K.erst : FRUEH) : nur || NAMEN);
     // ces maisons comptent aussi les coûts, et la Statistik ne dit pas que ses Tankanfragen sont vieilles : « nicht gelesen », jamais un demi-compte
     if (await tankGefallen()) for (const n of KOSTEN_HAEUSER) if (neu[n]) neu[n] = { fehler: "Tankanfragen: nicht gelesen" };
     const BAU = Object.fromEntries(NAMEN.map((n) => [n, neu[n] || (K.erst ? { fehler: WIRD, offen: true } : alt.BAU[n])]));

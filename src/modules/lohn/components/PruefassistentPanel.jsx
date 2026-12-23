@@ -115,13 +115,13 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     }));
     return pruefGedaechtnis([{ monat, anomalien }, ...vergangen]);
   }, [vormonate, monat, anomalien, statusMap, sd]);
-  const bereit = blocker.gesamt === 0;
   // S6 (V5 §7.5.4 à §7.5.6) : le champ de question et la mémoire des chantiers lisent les mêmes lignes et les mêmes points que ce panneau.
   const welt = useMemo(() => {
     if (!smart) return null;
     const vergangen = vergangeneMonate({ vormonate, statusMap, sd, heute });
     return { zeilen, punkte, kopf, res, monat, sd, heute, vergangen, orte: gedaechtnisOrte([{ monat, zeilen, res }, ...vergangen]) };
   }, [smart, vormonate, statusMap, sd, heute, zeilen, punkte, kopf, res, monat]);
+  const bereit = blocker.gesamt === 0;
 
   return (
     // 05.09.2026 — `lohn-pruef` n'est qu'un ANCRAGE de territoire (`sec` reste
