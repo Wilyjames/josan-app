@@ -4,6 +4,8 @@ import { wochenTag } from '../profile/woche.js'
 export const teil = {
   name: 'profilstand', braucht: ['Q', 'I', 'IQ', 'APP', 'CONF2', 'WA', 'GRAPH', 'FUNK', 'PROFILKONTEN', 'FILES'], liefert: ['SJE', 'SJEF', 'APPS', 'PSTAND', 'PM'],
   tabellen: ['app_state', 'zwilling_soll', 'zwilling_autonomie'],
+  // les clés qu'il lit vraiment, relevées sur le monde inventé (chefin) : une autre clé tombée ne le touche pas
+  schluessel: ['app:stammdaten', 'state:antraege', 'state:auditmappen', 'state:conf', 'state:conf2', 'state:dateien_status', 'state:datencenter', 'state:dokumentationen', 'state:durchfuehrung', 'state:fahrgemeinschaft', 'state:fahrgemeinschaft_probleme', 'state:fahrgemeinschaft_vorschlaege', 'state:fahrgemeinschaften', 'state:fuelreq', 'state:fuhrpark', 'state:hinweise', 'state:ln', 'state:material', 'state:nichtkonformitaeten', 'state:notifstatus', 'state:notifv2', 'state:qualis', 'state:unterkunft', 'state:unterkunft_probleme', 'state:unterkunft_vertraege', 'state:unterkunft_zuordnungen', 'state:verwaltung', 'state:wa', 'state:wa_ohne'],
   async rechne(K) {
     const [M, SC, Q2, D, B, ZA, WL2, W, Z, EF] = await Promise.all([import('../../../planspiel1215/host/plan1222/motor/befunde.js'), import('../../../planspiel1215/host/plan1222/profile/schirme.js'), import('../../../planspiel1215/host/plan1222/profile/quellen1222.js'),
       import('../../../planspiel1215/host/plan1222/profile/daten.js'), import('../../../planspiel1215/host/plan1222/stunde/stand.js'), import('../../../planspiel1215/host/plan1222/stunde/ziele.js'), import('../../../v2/personal/lesen/wocheLesen.js'),
