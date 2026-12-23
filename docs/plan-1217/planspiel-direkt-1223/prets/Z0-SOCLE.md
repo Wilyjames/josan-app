@@ -163,7 +163,7 @@ PRÊT · socle 1 et 2 · c4/zwilling-neu-socle-1223 @ 4c7e87b72e8 · base c8df5b
 |---|---|---|
 | QM | 22 | 1 (« Liste schließen », un bouton de fermeture) |
 | Abläufe | 31 sur 161 vues | 2 sur 210 vues |
-| Controlling | 17 sur 100 | 8 sur 100 (chez A6 : il manque trois ancres) |
+| Controlling | 17 sur 100 | 8 sur 100 (7 : la liste « Baustelle » du Kostenmodell, il manque une ancre, chez A6 ; 1 : un second Beleg) |
 
 Mesuré avec l'outil de RECETTE, complété d'un clic par bouton « Direkt zu », monde inventé, clés du banc (`nach_planspiel_1223` allumée : d'où 31 et non 48, 17 et non 40). Compté sur le code final. Reste dans Abläufe : « Zielgespräch planen » (une ligne par personne) et un bouton de fermeture.
 3. **Début des cas calculés** : la carte lit `lage.seit` (et bis, wen, warum, folge, quelle) de C2-INFO-FAELLE ; écrit dans leur fiche. Visible seulement quand `c2/stufe4-1223` sera réunie : pas vu ensemble à l'écran.
