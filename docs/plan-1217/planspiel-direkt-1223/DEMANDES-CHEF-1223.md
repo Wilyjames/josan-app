@@ -129,7 +129,7 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 | 9 | (fait : C2-SIM-FREI) Comparer deux choix à 30 et 90 jours | A3 L17 |
 | 10 | (pris : C2-SIM-FREI) Préférences du bureau, vue du téléphone du Mitarbeiter, trajets communs encore bons ? | A3 L12, L15 |
 | 11 | (pris : C2-PROFILE13) Les indicateurs de la tête de la ville : écart net, blocage principal, urgences uniques ; prévu contre réel ; exercice sur un chantier d'essai | AU 3.2 à 3.4, 9.3, 11.6 |
-| 12 | Rejouer les 129 lignes sans verdict de la recette du 22.12. | A11 |
+| 12 | (pris : C2-ANTWORTEN) Rejouer les 129 lignes sans verdict de la recette du 22.12. | A11 |
 | 13 | Mots techniques de la page, titres maladroits d'Abläufe | A9 |
 | 14 | « Entscheidung anlegen » invisible pour tous ; Abläufe pour les profils hors direction ; écrans V2 du Zwilling pas relus | B1.3, B1.5, B1.7 |
 | 15 | Josan : phrases libres pas comprises, 8 profils incomplets, réponse sur la ville en 6 à 11 s | B2.2, B2.5, B2.13 |
