@@ -3,7 +3,7 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
-  "7e83644c9f9d793877af352ffa125ac9233cdc9a",   // S5 : Absage, « Fehlend », jamais « nichts » sans avoir lu (clé josan:zwilling_eins_1223)
+  "f73658eae6d5d0eb6a3054156b02918d41eff5e3",   // S5 : Absage, « Fehlend », jamais « nichts » sans avoir lu (clé josan:zwilling_eins_1223)
   "80909030e0e1a04f28aaf6fef54e11a7aca047a7",   // S5 : la Lage dans l'ordre du Chef (clé josan:zwilling_eins_1223)
   "d750272663e95a538ad19c50db409d8ad4d9b793",   // Papier: Plan als PDF nennt auf jeder Seite die Baustelle und zerschneidet keinen Tag; eine Tabelle sagt auf de
   "79637f60b28294749cb62bbfa21ff6f6d10c3b92",   // fix(deux postes): la relecture après un refus est entière, la porte connaissait déjà la dernière version
