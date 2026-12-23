@@ -20,6 +20,7 @@ import { horchen } from './horchen.js'
 import { buehneNeu } from './buehne.js'
 import { letzteNeu } from './letzte.js'
 import { bandFolgen } from './band.js'
+import { updateBegleiten } from '../../pwa/rueckkehr.js'
 
 const GRUND = {
   daten: 'Die Daten für die Stadt sind gerade nicht vollständig lesbar. Es wird gleich noch einmal gelesen.',
@@ -53,6 +54,7 @@ const PORTEN = {
   // le droit de la session, pas le profil regardé dans la page ; le serveur juge de toute façon chaque geste
   mensch: (profil) => ({ name: DROLE_LABEL[profil] || '', darf: rechtOderListe1219('sonder.zwilling_selbst_einstellen', profil, ['chefin']) === true }),
   letzte: () => letzteNeu(supabase),
+  lebt,
 }
 
 export default function FassungHost({ profil, onZu, porten = PORTEN }) {
@@ -61,8 +63,9 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
   useEffect(() => { zu.current = onZu }, [onZu])
   const konto = porten.wer()   // un autre compte, même profil : une scène neuve, rien de l'ancienne
   useEffect(() => bandFolgen(dach.current), [])
+  useEffect(() => updateBegleiten(), [])   // eine neue Fassung der App: nie mitten in einer Simulation, und danach wieder hier
   useEffect(() => {
-    const X = B.current = buehneNeu({ antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher, letzte: porten.letzte(), wer: konto, werJetzt: porten.wer, ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: setB, schliessen: () => zu.current && zu.current() })
+    const X = B.current = buehneNeu({ antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher, letzte: porten.letzte(), lebt: porten.lebt, wer: konto, werJetzt: porten.wer, ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: setB, schliessen: () => zu.current && zu.current() })
     if (ref.current) X.rahmenSetzen(ref.current)
     const josanAb = josanAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })
     const gestenAb = gestenAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })   // ein Handgriff der Stadt öffnet seinen Bildschirm

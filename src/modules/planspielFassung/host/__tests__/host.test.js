@@ -9,7 +9,7 @@ import { sagen } from '../sagen.js'
 import { horchen, tabellenAufteilen, ALLES, RUHE_MS, FENSTER_MS, NETZ_MS, STUMM_MS, VOLL_MS, ZWILLING_MS, KANAL_MS, ANLAUF_MS } from '../horchen.js'
 import { antriebNeu } from '../antrieb.js'
 import { WIEDER_MS } from '../../direkt/dauerlauf.js'
-import { buehneNeu, sitzungVergessen, PULS_MS, GEDULD_MS } from '../buehne.js'
+import { buehneNeu, sitzungVergessen, PULS_MS, GUT_MS, FRAGE_MS, GEDULD_MS } from '../buehne.js'
 import { kontextNeu } from '../../direkt/kontext.js'
 
 const lies = (f) => fs.readFileSync(new URL('../../../../../' + f, import.meta.url), 'utf8')
@@ -126,9 +126,9 @@ describe('antrieb', () => {
 
 describe('bühne', () => {
   const voll = (x = 1) => new Map([...START_BRAUCHT, ...STUECKE.map((k) => 'Z_' + k)].map((n) => [n, { n }]).concat([ ['D1', { x, t: '1.250,50 € offen' }], ['BAU', { geheim: 1 }]]))
-  function welt({ letzte = null, wer = 'konto-1', k = 'gf', werJetzt } = {}) {
+  function welt({ letzte = null, wer = 'konto-1', k = 'gf', werJetzt, lebt } = {}) {
     const W = { bilder: [], post: [], G: null, zu: vi.fn(), holen: vi.fn(async () => letzte), ablegen: vi.fn(async () => null) }, A = W.A = { wecken: vi.fn(async () => {}), tabellen: async () => ['schichten'], stop: vi.fn() }; W.H = { zustand: () => ({ netz: W.netz || 'live' }), stop: vi.fn() }
-    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzte: { holen: W.holen, ablegen: W.ablegen }, ursprung: 'https://a.de', wer, ...(werJetzt ? { werJetzt } : {}), ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
+    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzte: { holen: W.holen, ablegen: W.ablegen }, ursprung: 'https://a.de', wer, ...(werJetzt ? { werJetzt } : {}), ...(lebt ? { lebt } : {}), ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
     W.fenster = { PSBUEHNE: {}, postMessage: (d, o) => { expect(o).toBe('https://a.de'); W.post.push(d) } }; W.el = { contentWindow: W.fenster }; W.B.rahmenSetzen(W.el)
     W.von = (art, x) => W.B.nachricht({ origin: 'https://a.de', source: W.fenster, data: { ...x, von: 'josan-planspiel', art } }); W.b = () => W.bilder.at(-1); W.art = (a) => W.post.filter((d) => d.art === a); W.pass = (werte, gelesen, ng = []) => { W.G.arbeitet(true); W.G.gib({ gelesen, werte, nichtGelesen: ng, lesung: { gelesen, fehlt: [] } }); W.G.arbeitet(false) }; return W
   }
@@ -143,6 +143,22 @@ describe('bühne', () => {
     W.G.arbeitet(true); W.G.gibAusfall({ nichtGelesen: [{ was: 'Kosten' }], weg: false }); expect(W.art('stand').at(-1)).toMatchObject({ gelesen: '1970-01-01T00:00:50.000Z', nichtGelesen: [{ was: 'Kosten' }] }); expect(W.art('puls').at(-1).verbunden).toBe(true)
     W.G.gibAusfall({ nichtGelesen: [{ was: 'Kosten' }, { was: 'Fälle' }], weg: true }); expect(W.post.at(-1)).toMatchObject({ art: 'puls', verbunden: false }); vi.advanceTimersByTime(PULS_MS); expect(W.art('puls').at(-1).verbunden).toBe(false)
     W.pass(voll(2), 60000); expect(W.post.at(-1)).toMatchObject({ art: 'puls', verbunden: true }); W.B.stop()
+  })
+  it('„unterbrochen“ steht nur da, wenn nichts mehr antwortet: Kanal zu, aber die App liest → verbunden, jede Minute neu ; danach lange keine Lesung oder kein Netz → unterbrochen', async () => {
+    const W = welt(); await W.B.los(); W.von('bereit'); await ruhe(); W.netz = 'unterbrochen'; const P = () => W.art('puls').at(-1)
+    W.G.arbeitet(true); expect(P()).toMatchObject({ verbunden: true, netz: 'minute', laeuft: true })   // die erste Lesung läuft noch, der schnelle Kanal ist nicht offen
+    W.pass(voll(), 50000); expect(P()).toMatchObject({ verbunden: true, netz: 'minute', laeuft: false })
+    vi.advanceTimersByTime(GUT_MS + PULS_MS); expect(P()).toMatchObject({ verbunden: false, netz: 'weg' })
+    W.pass(voll(2), 60000); expect(P().netz).toBe('minute'); W.netz = 'live'; W.HO.zustand(); expect(P()).toMatchObject({ verbunden: true, netz: 'live' })
+    W.netz = 'offline'; W.G.arbeitet(true); expect(P()).toMatchObject({ verbunden: false, netz: 'weg', laeuft: true }); W.B.stop()
+  })
+  it('viele Schlüssel fallen auf einem langsamen Gerät: erst wird der Server gefragt ; antwortet er, bleibt die Seite verbunden ; schweigt er, nach 8 s unterbrochen ; antwortet er spät, stimmt es wieder', async () => {
+    let antwort; const lebt = vi.fn(() => new Promise((r) => { antwort = r })), W = welt({ lebt }), P = () => W.art('puls').at(-1), aus = { nichtGelesen: [{ was: 'Kosten' }], weg: true }
+    await W.B.los(); W.von('bereit'); W.pass(voll(), 50000); W.G.arbeitet(true); W.G.gibAusfall(aus); await ruhe(); expect(lebt).toHaveBeenCalledTimes(1); expect(P()).toMatchObject({ verbunden: true, laeuft: true })
+    W.G.gibAusfall(aus); await ruhe(); expect(lebt).toHaveBeenCalledTimes(1); antwort(true); await ruhe(); expect(P().verbunden).toBe(true); expect(W.art('stand').at(-1).nichtGelesen).toEqual([{ was: 'Kosten' }])   // was fehlt, bleibt genannt
+    vi.advanceTimersByTime(FRAGE_MS); W.G.gibAusfall(aus); await ruhe(); expect(lebt).toHaveBeenCalledTimes(2); vi.advanceTimersByTime(FRAGE_MS); expect(P()).toMatchObject({ verbunden: false, netz: 'weg' }); antwort(true); await ruhe(); expect(P().verbunden).toBe(true)
+    vi.advanceTimersByTime(FRAGE_MS); W.G.gibAusfall(aus); await ruhe(); antwort(false); await ruhe(); expect(P().verbunden).toBe(false); W.pass(voll(2), 60000); expect(P().verbunden).toBe(true)
+    W.G.gibAusfall(aus); await ruhe(); W.B.stop(); expect(vi.getTimerCount()).toBe(0)
   })
   it('erste Öffnung in zwei Schritten: die Stadt steht, aber nur die ganze Lesung wird aufbewahrt', async () => {
     const W = welt(); await W.B.los(); expect(W.G.inZweiZeiten()).toBe(true); W.von('bereit'); const erst = { gelesen: 5, werte: new Map([['D1', {}], ['D2', { wird: 1 }], ['Z_kern', {}]]), nichtGelesen: [{ was: 'Fälle', grund: 'wird gelesen' }], lesung: null, erst: true }; W.G.gib(erst)
