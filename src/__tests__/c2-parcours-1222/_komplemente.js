@@ -43,8 +43,14 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 const A1_APP = Object.freeze([
+  Object.freeze(["nachGsmrAbgleich, kastenForm as form } from \"../modules/rueckgaengig/gsmrGleich.js\"; import { useBogenEscape } from \"../modules/einsatzsteuerung/bogenEscape1223.js\"; import { ", ""]),
   Object.freeze(["filter(m=>m&&(+(m.tag??0))===d).map(m=>m.name)].map(x=>clean(x)).join(\" \").toLowerCase();   // A1 23.12 : le matériel du JOUR, comme la carte le montre", "map(m=>m.name)].map(x=>clean(x)).join(\" \").toLowerCase();"]),
   Object.freeze([" role=\"status\">{nurLuecken&&!hasFilter?tt(\"Keine unvollständige Schicht in dieser Woche.\"):tt(\"Keine Schicht dieser Woche passt zu Suche und Filter.\")}", ">—"]),
+  Object.freeze(["useBogenEscape([[\"wochenplan.soll-bogen\",sollBogen,setSollBogen],[\"wochenplan.schichten-bogen\",spurBogen,setSpurBogen],[\"kasten.uebertragen-bogen\",uebBogen,setUebBogen],[\"wochenplan.duplizieren-bogen\",dupBogen,setDupBogen]]); ", ""]),
+  Object.freeze(["const gelungen=plan.gelungen(v,plan.schritte.map(x=>setP(bi,x.pi,d,x.feld,x.wert)===true));if(!gelungen)return", "plan.schritte.forEach(x=>{setP(bi,x.pi,d,x.feld,x.wert);})"]),
+  Object.freeze(["(gelungen,", "(v,"]),
+  Object.freeze(["// `form` : la forme stockée, sans la date du dernier changement (rueckgaengig/gsmrGleich.js, A1 23.12).", "const form=(w,b)=>JSON.stringify(packWeek({tag:w.tag,monday:w.monday,blocks:[b]}).blocks[0]);"]),
+  Object.freeze(["![e.nachher,nachGsmrAbgleich(e.vorher,e.nachher,planMat.inventar)].some(x=>form(w,x)===form(w,jetzt)", "form(w,jetzt)!==form(w,e.nachher"]),
   Object.freeze(["tp:\"\",ap:\"\",pnr:\"\",shareId:\"\",sap:\"\"});delete z", "tp:\"\",ap:\"\"});delete z"]),
   Object.freeze(["tp:\"\",ap:\"\",pnr:\"\",shareId:\"\",sap:\"\"});delete D", "tp:\"\",ap:\"\"});delete D"]),
   Object.freeze(["lk.length===1?tt(\"fehlt\"):", ""]),
