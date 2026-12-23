@@ -51,7 +51,7 @@ const JOSAN = (() => {
     if (!z.ausfall) return;
     S.haus = ''; modus(2); S.sim = 4; S.art4 = 0; S.ph = 0; malen({ alles: true, oben: true });
     const { wie, name } = z.ausfall, n = x => (x.art === 'fahrzeug' ? FZN(x.i) : NM(x.i)); let mal = 0;
-    const suche = () => { const h = R.halt(); if (!h && ++mal < 240) return; clearInterval(SUCHT); if (!h || S.modus !== 2 || S.sim !== 4) return; const i = h.gelesen ? h.p.findIndex(x => x.art === wie && n(x) === name) : -1; if (i < 0) return toast(h.gelesen ? name + ': Dieser Ausfall kostet diese Woche keine Schicht.' : h.grund, null, 'w'); S.schock = i; malen({ alles: true }); };
+    const suche = () => { const h = R.halt(); if (!h && ++mal < 240) return; clearInterval(SUCHT); if (!h || S.modus !== 2 || S.sim !== 4) return; const i = h.gelesen ? h.p.findIndex(x => x.art === wie && n(x) === name) : -1; if (i < 0) return toast(h.gelesen ? `${name}: Dieser Ausfall öffnet keine weitere Schicht. Schichten ${wie === 'fahrzeug' ? 'mit diesem Fahrzeug' : 'dieser Person'} können schon jetzt offen sein.` : h.grund, null, 'w'); S.schock = i; malen({ alles: true }); };
     SUCHT = setInterval(suche, 250); suche();
   }
   addEventListener('ps-app', e => { const d = e.detail; if (!d || d.art !== 'josan-ziel' || !d.ziel) return; parent.postMessage({ art: 'josan-ziel-da' }, location.origin); if (window.FERTIG) ziel(d.ziel); else setTimeout(() => ziel(d.ziel), 400); });
