@@ -64,3 +64,9 @@ fait ≈ 180 Ko de texte (1 315 règles). Preuve navigateur : 0 différence de s
 **Profil** : alle Büro-Profile (Lage, Leitstand…) ; Mitarbeiter : kein Unterschied (eigene Feuille).
 - **Standardwerte** : Valeurs par défaut : aucune valeur à poser (borne OBERGRENZE_MS = 2500, source `src/hooks/useAppStilKritisch1221.js`).
 - **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
+
+## 22.12.2026, 14:30 : retiré de `build-schalter.json` (hotfix demandé par le Chef)
+Allumé, l'interrupteur laissait l'écran « Profil wählen » (compte à plusieurs profils, app ouverte sans rien toucher) sans
+mise en page : la feuille critique n'avait que `.pw-tile` et `.pw-out`, et cet écran n'a pas d'ancre `.schirm`. Mesuré au
+téléphone simulé (CPU ×4, 9 Mbit/s) : 4,1 s sans mise en page ; retiré : mise en page dès la première image.
+Il ne revient qu'avec une liste qui couvre tous les écrans de démarrage ; le test `css-kritisch-1221.test.js` le vérifie.

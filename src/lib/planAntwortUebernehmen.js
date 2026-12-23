@@ -84,3 +84,28 @@ export function serverWocheUebernehmen(d, tag, ersetzt, woche) {
   if (ersetzt && d.weeks[i] !== ersetzt) return d;
   const weeks = d.weeks.slice(); weeks[i] = woche; return { ...d, weeks };
 }
+
+// ============================================================
+//  22.12.2026 (AU-8.2) — UNE PORTE HORS DE LA FILE A ÉCRIT LA SEMAINE : L'ÉCRAN SUIT, LUI AUSSI.
+//
+//  Mesuré sur la version en service (h93, base inventée) : un collègue passe la Schicht de 07:00 à 09:00, la fenêtre ne
+//  l'a pas encore reçu, « Ersatz vorbereiten » → « Ausführen ». La porte fusionne et écrit juste (09:00). Mais l'hôte ne
+//  posait que SA case dans la semaine de l'écran, restée à 07:00, et l'enregistrement différé la réécrivait entière :
+//  la base de la fusion (`planBasis`) portait déjà 09:00, l'ancien 07:00 y passait pour une saisie. Sans un mot. Pareil
+//  au « Zurückziehen », et un Kasten ajouté par le collègue disparaissait de la même façon.
+//
+//  La règle est celle du haut de ce fichier, pour une écriture qui n'est pas partie de la file : fusion à trois voies
+//  (base = `gesendet`, la semaine partie avec le geste ; la mienne = l'écran maintenant ; le serveur = `serverWoche`).
+//  Une saisie faite entre-temps reste. Si la file attend encore une valeur, c'est la semaine fusionnée qu'elle écrit ;
+//  si elle n'attend rien, rien ne part. Le même champ changé des deux côtés : le serveur reste, le conflit se montre.
+//  CE N'EST PAS UN GESTE : ni bandeau « Wirkung dieser Änderung » (son « Rückgängig » remettrait l'heure du collègue
+//  en arrière), ni jugement du contrat — l'appelant passe donc par `setData`, pas par `updateWeek`.
+// ============================================================
+export function wocheNachgezogen(d, tag, gesendet, serverWoche, file) {
+  const i = d && d.weeks ? d.weeks.findIndex((x) => x && x.tag === tag) : -1;
+  if (i < 0 || !gesendet || !serverWoche) return d;
+  const f = planZusammenfuehren(gesendet, d.weeks[i], serverWoche);
+  if (file && file.offenerWert && file.offenerWert(tag)) file.plane(tag, f.ergebnis);
+  merken(tag, f.konflikte || []);
+  const weeks = d.weeks.slice(); weeks[i] = f.ergebnis; return { ...d, weeks };
+}
