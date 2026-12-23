@@ -424,7 +424,7 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState, abgeleitete = nu
     return rt >= boxTs;
   });
   const nurKreuz = alleGecoched && lnPlanxZuPruefenAn() && !recs.some((r) => r && LN_AKZEPTIERT_ST.includes(r.st));   // L3 v2 : AN → des croix sans pièce acceptée ne valent pas acceptation
-  if (!spaeterAbgelehnt && ((boxRec && boxRec.bestaetigt) || (alleGecoched && !nurKreuz)))
+  if (!spaeterAbgelehnt && ((boxRec && boxRec.bestaetigt) || (alleGecoched && !nurKreuz) || (zaehlendTage.length > 0 && zaehlendTage.every((d) => LN_AKZEPTIERT_ST.includes((lnState[lnKey(week.tag, bi, d)] || {}).st)))))   // A2 1223 : chaque jour a son LN accepté → la box aussi, même sans croix au plan
     return { lnStatus: "akzeptiert", boxRec, quelle: (boxRec && boxRec.quelle) || ((neuesteZuerst(recs).find((r) => r.fileId) || {}).quelle) || "" }; // R35 N1 : la source de la pièce acceptée (la plus récente)
   // Provenance du LN de la box = celle du rec porteur du statut (§92 : 3 sources).
   const eing = neuesteZuerst(recs).find((r) => mapStatus(r) === "eingereicht"); // R35 N1 : la remise la PLUS RÉCENTE (un dépôt du LN-Management après la pièce du MA)
