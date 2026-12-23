@@ -10,7 +10,7 @@
 const EINST_HALT = () => (typeof R !== 'undefined' ? R.basis({ art: 'halt' }) : null);   /* hier draußen ist R der Rechner; in EINST ist R die Liste der Einstellungen */
 const EINST = (() => {
   const Z = (typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.einst) || null;
-  if (!Z) return { da: false, tafel: () => teil('<h2>Alle Einstellungen</h2><p>nicht gelesen</p>'), zahlen: () => null, bild: () => null, stufeGlobal: () => null };
+  if (!Z) return { da: false, tafel: () => teil('<h2>Alle Einstellungen</h2><p>' + (['gf', 'ad'].includes(S.profil) ? 'nicht gelesen' : 'Für dein Profil nicht sichtbar. Die Einstellungen deiner Häuser findest du in den Häusern.') + '</p>'), zahlen: () => null, bild: () => null, stufeGlobal: () => null };
   const R = Z.r, K = Z.kat, ZU = Z.zust, HKL = Z.hkl, n0 = v => Number(v || 0).toLocaleString('de-DE'), esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const idx = new Map(R.map((r, i) => [r[0], i])), rid = id => R[idx.get(id)];
   const st = { tab: 0, fil: 'alle', such: '', mehr: 40, offen: '', haus: '', ber: -1, kl: '', von: '', fam: -1, mitStd: true };   /* mitStd: Was in der App leer ist, füllt der Entwurf mit dem Standard */
