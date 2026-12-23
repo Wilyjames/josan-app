@@ -1,0 +1,31 @@
+/* ==== ÜBERBLICK: die erste Ansicht der Tafel „Jetzt“ (ueberblick.js). Nimmt nur die Maße und Bauteile aus stil-zz0-grund.css. ==== */
+.uebers{display:flex;flex-direction:column;flex:1 0 auto}.uebers>*{order:0;flex:none}.uebers>.fuell{flex:1}
+.uebkopf h2{margin-top:var(--a2)}
+.uebbar{display:flex;gap:2px;height:6px;margin-top:var(--a4);border-radius:99px;overflow:hidden}.uebbar i{min-width:4px}
+.uebd3{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:var(--a2);margin:var(--a2) calc(var(--a2)*-1) 0}
+.uebd3 button{display:block;min-height:52px;padding:var(--a2);border:0;border-radius:var(--r1);background:none;text-align:left}
+.uebd3 b{display:block;font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.4px;color:var(--t);font-variant-numeric:tabular-nums}.uebd3 small{display:block;color:var(--txt2)}
+.uebnav{position:sticky;top:0;z-index:4;padding:var(--a2) var(--rand);background:var(--p1);border-bottom:1px solid var(--haar)}
+.uebnav .bascule button{padding:0 var(--a1);min-height:36px}.uebnav b{color:var(--mode);margin-left:2px}
+.uebt .uebh{font-size:15px;line-height:20px;letter-spacing:-.1px;margin:0}.uebt .split{align-items:center;min-height:28px}
+.uebt .grp{display:flex;align-items:center;gap:var(--a2);margin:var(--a4) 0 0}.uebt .grp .pkt{flex:none}.uebt .grp small{font-size:12.5px}
+.uebd{margin-top:var(--a4);color:var(--mode)}.uebd small{color:var(--txt3)}
+.uebu{margin:var(--a3) 0 0;font-size:12.5px;line-height:18px;color:var(--txt2)}.uebu b{color:var(--txt)}
+.uebs .liste{margin-top:var(--a1)}
+.zeile.uebf{align-items:flex-start;padding:10px var(--a2)}.zeile.uebf .sym{margin-top:0}.zeile.uebf .st{line-height:20px;white-space:nowrap;color:var(--txt);font-variant-numeric:tabular-nums}
+.zeile.uebf small.uz{color:var(--txt2)}.zeile.uebf small b{color:var(--mode)}
+.uebf .uebwer{display:block}
+.uebfil .ico:first-child{width:16px;height:16px}
+.uebg{display:grid;grid-template-columns:1fr 1fr;margin:var(--a2) calc(var(--a2)*-1) 0}
+.uebk{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;min-height:104px;padding:var(--a3) var(--a2);border:0;border-radius:0;background:none;text-align:left;box-shadow:0 1px 0 var(--haar)}
+.uebk:last-child,.uebk:nth-last-child(2):nth-child(odd){box-shadow:none}
+.uebk>small{display:flex;align-items:center;gap:6px;color:var(--txt2)}.uebk>small .ico{width:16px;height:16px;flex:none;color:var(--txt3)}
+.uebk b{font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.4px;color:var(--txt);font-variant-numeric:tabular-nums}.uebk b.rot{color:var(--rot)}.uebk b.ngl{font-size:14px;letter-spacing:0;color:var(--gelb)}
+.uebk em{font-style:normal;font-size:12.5px;color:var(--txt3)}.uebk>small.ud{display:block;color:var(--txt3)}.uebk .ud i{font-style:normal;color:var(--rot)}
+.zeile.uebz,.zeile.uebn{align-items:flex-start;padding:10px var(--a2)}.zeile.uebz+.zeile:before,.zeile.uebn+.zeile:before{left:var(--a2)}
+.uebz .st b,.uebn .st b{font-size:15px;line-height:20px;white-space:nowrap;font-variant-numeric:tabular-nums}.uebn .st b{color:var(--txt)}
+.uebn small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.uebr{margin:var(--a3) 0}.uebr button{height:auto;min-height:44px;padding:var(--a1) 6px;line-height:16px}.uebr button b{display:block;color:var(--txt);font-variant-numeric:tabular-nums}
+.uebzur{padding:var(--a3) var(--rand) 0}.uebzur .mini{padding-left:0}.uebzur+.teil{padding-top:var(--a1)}
+@media(max-width:950px){.uebers>.teil,.uebers>.tun{order:0}}
+@media(max-width:740px){.uebnav .bascule button{min-height:44px}.uebzur .mini,.uebfil{min-height:44px}}
