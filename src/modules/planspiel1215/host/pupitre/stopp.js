@@ -19,17 +19,17 @@ export function stoppAus(r) {
 }
 
 /** Ce qu'un Stopp n'arrête PAS (23.12, Z2 et Z5, lu dans les fonctions du serveur). Une seule phrase pour tous les écrans.
- *   · un ordre déjà préparé : vernetzung_tick le rend « faellig » et ausfuehren.js l'exécute, sans relire le Stopp. AUFTRAEGE_HALTEN passera à
- *     vrai avec le changement d'ausfuehren.js (zwilling_auftrag_einmal_reservieren, 20261223205000), pas avant ;
+ *   · un ordre déjà préparé : retenu sous zwilling:nach_planspiel_1223 (ausfuehren.js relit le Stopp juste avant d'exécuter). Clé AUS, il
+ *     s'exécute encore : l'appelant passe alors `haelt: false` ;
  *   · le moteur du Netz (netz:motor_1201) : il ne lit le Stopp qu'avec 20261223206000 et zwilling:nach_planspiel_1223 (`netzHaelt`), et alors
  *     seulement celui de « netz » ou de « projekte » ; il propose encore, il ne fait plus rien seul ;
  *   · les tâches à l'heure. `bereich` null : tous les Bereiche. */
 export const NETZ_MOTOR_SCHALTER = "netz:motor_1201";
-export const AUFTRAEGE_HALTEN = false;
-export function stoppWeiter({ bereich = null, motor = true, netzHaelt = false } = {}) {
+export const AUFTRAEGE_HALTEN = true;
+export function stoppWeiter({ bereich = null, motor = true, netzHaelt = false, haelt = AUFTRAEGE_HALTEN } = {}) {
   const netz = !motor ? "" : !netzHaelt ? "Auch die Tages-Abläufe im Netz laufen weiter." : !bereich || bereich === "netz" ? "Die Tages-Abläufe im Netz schlagen nur noch vor."
     : bereich === "projekte" ? "Die Tages-Abläufe der Projekte schlagen nur noch vor." : "Die Tages-Abläufe im Netz laufen weiter: Die stoppst du unter „Abläufe & Netz“.";
-  return [AUFTRAEGE_HALTEN ? "" : "Was er schon vorbereitet hat, läuft trotzdem, bis du widersprichst.", netz, "Feste Erinnerungen kommen weiter."].filter(Boolean).join(" ");
+  return [haelt ? "Was er schon vorbereitet hat, bleibt liegen, bis du wieder startest." : "Was er schon vorbereitet hat, läuft trotzdem, bis du widersprichst.", netz, "Feste Erinnerungen kommen weiter."].filter(Boolean).join(" ");
 }
 /** Ce qu'un Stopp fait, avant le « Ja ». */
 export const stoppWas = (o) => `Der Zwilling beginnt in diesem Bereich nichts Neues. Die Einstellungen bleiben gespeichert. ${stoppWeiter(o)}`;
