@@ -145,7 +145,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                 </span>))}
             </span>}
         </div>
-        <div className="hint">{tt("Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist.")}</div>
+        {sperre && sperre.art === "frage" && <div className="hint orange" role="alert" data-testid="lohn-pruef-frueher">⚠ {tt(sperre.text)}</div>}<div className="hint">{tt("Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist.")}</div>
 
         {/* La simulation AVANT clôture : la masse, ce qui reste ouvert, et
             l'écart au mois précédent. Trois chiffres, pas un tableau. */}
