@@ -362,6 +362,8 @@ export const A3_APP = Object.freeze([
 // A6-LEITUNG (23.12, c4/app-a6-leitung-1223) : corrections SANS clé de Trend, Monat & Statistik, Kosten & Erlöse et Wochenbilanz, prouvées par a6-leitung-1223/.
 // Même règle que A1 : absente, rien ; deux fois, elle lève.
 export const A6_APP = Object.freeze([
+  Object.freeze(["  const send=async()=>{const t=clean(txt);if(!t)return toast(tt(\"Bitte zuerst die Nachricht", "  const send=()=>{const t=clean(txt);if(!t)return toast(tt(\"Bitte zuerst die Nachricht"]),
+  Object.freeze(["    setTxt(\"\");if((await setMsgs(ft3()?(p=>[...(p||msgs||[]),...add]):[...msgs,...add]))===false){setTxt(x=>x||t);return;}   // A6 23.12 : abgelehnt → der Text kommt zurück, keine Glocke, kein « gesendet »", "    if(ft3())setMsgs(p=>[...(p||msgs||[]),...add]);else setMsgs([...msgs,...add]);setTxt(\"\");"]),
   Object.freeze(["if(!t)return toast(tt(\"Bitte zuerst die Nachricht schreiben.\"),\"warn\");", "if(!t)return;"]),
   Object.freeze(["uroTausend, prozent, fmtH, stunde", "uroTausend, fmtH, stunde"]),
   Object.freeze(["natIst.js\"; import { letzteBegonneneWochen } from \"../modules/statistik/trendWochen.js\";   /* R17 : l", "natIst.js\";   /* R17 : l"]),

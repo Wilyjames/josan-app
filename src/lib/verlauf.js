@@ -1291,7 +1291,7 @@ function verlaufGemerkt(e, lauf) {
   catch (err) { console.warn("[verlauf] ligne non déposée sur le disque", err); }
   const p = gemerkt && verlaufOffline() ? Promise.reject(verlaufOfflineFehler()) : lauf();   // L-REFUS-7 · BA01-LIB-1 : hors ligne, la ligne attend dans la file DU JOURNAL (verlaufNachholen), jamais dans la file KV de storage (rejouée en écriture directe de state:eventlog → 403 → « abgelehnt … Papierkorb »)
   verlaufBeobachten(id, p).then((ok) => { if (ok) verlaufNachholenBald(); });   // la file suit l'écriture RÉELLE : la ligne reste sur le disque jusqu'au vrai envoi · revue 11.11 (l-revue-d V1) : une écriture qui aboutit prouve réseau ET session — c'est le moment d'emmener ce qui attend
-  return p.catch((err) => { if (gemerkt && netzFehler((err && err.cause) || err)) return eintragBauen({ ...e, id: e.id || id, ts: e.ts || new Date().toISOString() }); throw err; });   // revue 11.11 (P084-05) : hors ligne, le geste ne tombe pas pour une trace déjà gardée
+  return p.catch((err) => { if (gemerkt && ((err && err.serverWeg) || netzFehler((err && err.cause) || err))) return eintragBauen({ ...e, id: e.id || id, ts: e.ts || new Date().toISOString() }); throw err; });   // revue 11.11 (P084-05) : hors ligne, le geste ne tombe pas pour une trace déjà gardée · A6 23.12 : ni sur un serveur en panne (5xx) — la donnée, elle, est déjà dans la file, et l'écran disait « internal error »
 }
 
 /** LA PORTE DES DIX-NEUF `spure` : la ligne part, PERSONNE NE L'ATTEND. Rend
