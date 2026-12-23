@@ -50,7 +50,7 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 **« Alle Einstellungen » hors direction (C2-KONZEPT-RECHTE)** : je garde ta version fermée. K1 propose d'y laisser lire 118 réglages sur 135 (532805d5c95 + `prets/K1-einstell.diff`, les deux ensemble) : à toi de voir, sans urgence, la page n'est ouverte qu'à la direction et à l'Administrator.
 
 **À faire chez les autres**
-- **COORD2, page : `compte4/k5-seite/faelle-ungelesen.diff` (K5)** : pendant une panne, les gares affichaient de FAUX ZÉROS (« Durchgeführt 0/23 ») ; maintenant « nicht gelesen ». Se pose après M3 et L14 (essayé). C4-PLAN-WIRTSCHAFT le met dans la page de h96.
+- **COORD2, page : `planspiel-direkt-1223/compte4/k5-seite/faelle-ungelesen.diff` (K5)** : pendant une panne, les gares affichaient de FAUX ZÉROS (« Durchgeführt 0/23 ») ; maintenant « nicht gelesen ». Se pose après M3 et L14 (essayé). C4-PLAN-WIRTSCHAFT le met dans la page de h96.
 - **COORD2, SQL à poser avec h96** : 20261223005900 et 20261223110000, sinon la dernière lecture gardée n'existe pas. Avec elle, la ville est là en 2,7 s (mise à jour 33 s plus tard) ; sans elle, 28 à 30 s d'attente (K5, base inventée).
 - **COORD2, page : `prets/K9-L14.patch`** (lot L14 : la fiche d'une Schicht dit ce qui revient si un seul problème est réglé, puis si les deux le sont ; 9 cas égaux au vrai moteur ; puis `vorab.mjs`).
 - **C2-PS-INNEN-W2 (vu par K4)** : une personne absente reste « Fahrer » en vert dans la Fahrt (`fahrgemeinschaft.js:86` et `:122`, `abwesend` n'arrive jamais ; même filtre dans `unterkunft.js:319`). Et dans l'app, écran Kraftstoff : « Beleg 1.1 » ouvre la photo mais laisse « Prüfen » gris.
