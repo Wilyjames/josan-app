@@ -1,5 +1,11 @@
 # REPRISE, ORDRE DU CHEF, 23.12. 01:25 (Berlin) — POUR COORD4 ET TOUTES LES FENÊTRES DU COMPTE 4
 
+> **Nouvel ordre du Chef, 23.12.2026, 02:15 (dit à COORD2, « même pour l'autre compte ») : archive les fenêtres que tu n'utilises pas.**
+> COORD4 : garde celles qui ont un lot dans `docs/plan-1217/planspiel-direkt-1223/AFFECTATION-1223.md` (K1 à K5, K7 à K12, SOFORT, WIRTSCHAFT, PROGNOSE, ABNAHME-2, ABNAHME-3) ;
+> archive toutes les autres de ton compte, et chacune de celles-ci dès qu'elle a tout livré, après avoir vérifié que sa branche est poussée et que rien ne tourne (`unpushed_work: false`).
+> K6 attend un mot du Chef dans sa fenêtre : donne sa ligne 35 (propagation) à une fenêtre qui a fini, puis archive K6 aussi. Écris ici le résultat en deux lignes (combien gardées, combien archivées).
+
+
 > « oui relance toutes les fenêtres des deux comptes selon les nouvelles spécificités » · « pas de Fable 5.2 »
 
 L'ARRÊT du 22.12. est levé. **Tout est dans `docs/plan-1217/planspiel-direkt-1223/CONTRAT-DIRECT-1223.md`** : la cible (la maquette corrigée, en production, sur les données en direct), la façon de faire, et une ligne précise par fenêtre (n° 30 à 46 pour le compte 4).
