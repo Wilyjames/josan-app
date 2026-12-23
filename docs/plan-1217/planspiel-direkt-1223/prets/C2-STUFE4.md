@@ -17,8 +17,17 @@ Fenêtre C2-STUFE4, compte 2. Branche `c2/stufe4-1223`, base c0a636e28fb, tête 
 - Dans le doute, le serveur n'écrit pas ; l'app reste là. Une Schicht passée ou commencée, une « Ausfallschicht bezahlt », un mois clos : jamais.
 - « Krank » s'écrit « Abwesend » dans les cas et les cloches du serveur (santé).
 - Semaine courante créée par le serveur : abandonné. Une semaine vide n'apporte rien, l'app la crée à la première ouverture.
-- `nk.massnahme` et `dc.pruefungSpeichern` (niveau 4) restent à l'app pour l'instant : pas encore reliés au serveur.
+- `nk.massnahme` et `dc.pruefungSpeichern` (niveau 4) restent à l'app ouverte : la première donne une tâche et un délai à une personne, la seconde ne change qu'une étiquette.
+- Au niveau 3, la réponse Ja se donne dans une app ouverte, et cette app exécute aussitôt. Les relier au serveur n'apporterait presque rien.
 - Partage proposé à C2-BLOCKADEN, sans réponse à ce jour : elle ferme les ordres dont le fait a disparu, retente les erreurs, montre le Ja et le responsable. Mon passage compte ces ordres (`fakt_weg`) et n'y touche pas.
+
+## Les 103 gestes de niveau 4 que rien ne déclenche
+
+Lus un par un d'après leur nom, une dizaine d'après leur code. Presque tous sont des outils de la main : écrire dans un chat, épingler, régler un droit ou une stratégie, restaurer.
+Pour les faire partir seuls, il faudrait inventer une règle par geste, et le Chef ne veut pas de nouvelles règles (23.12.). Je ne les relie donc pas.
+Le seul candidat dont l'app calcule déjà « c'est prêt » est la clôture de la semaine LN (`kwSchliessbar`, `src/modules/ln/postfach.js:1371`). Son code dit : « La clôture n'est jamais automatique, un humain décide. » Je la laisse.
+
+**Défaut vu en passant, pas corrigé (moteur, compte 4)** : `ln.ln.postfachWoche.postfachKwSchliessen` (`src/lib/vernetzung/wirkung/lnReprise.js:71`) appelle la porte sans le nombre `offen`. La porte refuse alors toujours, elle rend `{ refus }` sans lever d'erreur, et le geste ne regarde pas ce retour : l'ordre serait marqué « ausgefuehrt » alors que rien n'est écrit. Lu dans le code, pas rejoué. Sans effet aujourd'hui, car rien ne déclenche ce geste. À vérifier aussi pour ses voisins du même fichier.
 
 ## Le compte, sur c0a636e28fb
 
