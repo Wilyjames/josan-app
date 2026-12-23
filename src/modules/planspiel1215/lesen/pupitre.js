@@ -67,6 +67,10 @@ export function schrittAus(roh, gruende = [], tueren = false) {
   return { id, text: text || null, deckel: t ? d1 : d0, grund: !t && gi >= 0 ? gruende[gi] || null : null, ausfuehrer: !!(t ? a1 : a0), rueckweg: !!(t ? r1 : r0), fakt: !!fakt, ohneGeste: !text };
 }
 
+/** S2 (23.12.2026, zwilling:kontingent_einmal_1223, AUS = à l'octet) : la question unique du Wochenkontingent s'exécute après un Ja (Stufe 3), et se défait. */
+const kontingentPas = (p, ablauf, karte) => (ablauf === "D4.stammdaten.planungNachVertrag" && p.id === "stammdaten.wochenkontingentSetzen" && istObj(karte) && karte["zwilling:kontingent_einmal_1223"] === "an"
+  ? { ...p, deckel: 3, grund: "Den Wert bestätigt ein Mensch, für alle zusammen: höchstens Stufe 3", ausfuehrer: true, rueckweg: true } : p);
+
 const leerZaehler = () => Object.fromEntries(STATUS.map((s) => [s, 0]));
 
 /** Les ordres du Zwilling par Ablauf → { ablauf: { status: n } } ; null = pas lus. */
@@ -125,7 +129,7 @@ export function pupitreLesen({ gen = null, karte = null, ablaufStufen = null, au
     const r = ab[id];
     const d = r.d;
     if (!d || !gruppen[d]) continue;
-    const schritte = (r.s || []).map((x) => schrittAus(x, gruende, !!(s && s.tueren)));
+    const schritte = (r.s || []).map((x) => kontingentPas(schrittAus(x, gruende, !!(s && s.tueren)), id, karte));
     const deckel = schritte.length ? Math.max(...schritte.map((x) => x.deckel)) : 1;
     const paie = (!!r.p || d === "lohn") && !(istObj(karte) && karte[OHNE_DECKEL_SCHLUESSEL] === "an");   // fix:autonomie_ohne_deckel_1221 AN : la paie se lit et se règle comme les autres
     // niveau : le lecteur unique ; sans la lecture des niveaux propres alors que les chaînes sont AN → « nicht gemessen »
