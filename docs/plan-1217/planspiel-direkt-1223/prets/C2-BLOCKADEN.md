@@ -47,6 +47,7 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 - `app-kopplung` ⑤ : dépasse 20 s sur ce conteneur ; vert avec 60 s.
 
 - `ueberwachung-r8` (la ligne citée de `ZwillingAuftraege.jsx`) et `dossier-warum-1219` (fichiers épinglés).
+- `ville-autopilot-chromium` : son montage ne se construit pas (fichier manquant), pareil sur la base.
 
 ## Pas réparé ici
 - Dans la carte, « Kritische Meldungen » n'a pas de bouton : la cloche n'a pas d'adresse dans l'app. Le texte dit quoi faire.
