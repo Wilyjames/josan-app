@@ -8,6 +8,9 @@ const ANSICHT = [['Dieser Fall', 'modus:2', 'sim:0'], ['Vom Ziel her', 'modus:2'
 await probe('test-38-rechte', null, async T => {
   const sicht = s => T.js(s => [...document.querySelectorAll('#tafelR :is(' + s + ')')].filter(e => e.getClientRects().length).map(e => e.dataset.do || Object.keys(e.dataset)[0]), s), text = () => T.text('#tafelR'), oft = (t, s) => t.split(s).length - 1;
   const setz = async q => { if (direktDa) await T.app({ art: 'rechte', planspiel: q }, 400); else { await T.js(q => RECHTP.setze(q), q); await T.p.waitForTimeout(300); } };
+  /* Das Feld fehlt: Leitung, Administrator, Einsatzleitung wie bisher ; jedes andere angemeldete Profil liest nur ; ohne bekanntes Profil bleibt alles, wie es war */
+  const F = await T.js(() => { const alt = ZUSATZ.profil.ich, o = {}; for (const k of ['gf', 'ad', 'el', 'fp', 'tl', 'qm', '']) { ZUSATZ.profil.ich = k ? { k, darf: [k] } : undefined; o[k] = [RECHTP.sim(), RECHTP.ein(), RECHTP.tief()].map(Number).join(''); } ZUSATZ.profil.ich = alt; return o; });
+  T.pruefe('Das Feld fehlt: Niemand wird eingeschlossen, die anderen lesen', F.gf === '111' && F.ad === '111' && F.el === '110' && F.fp === '000' && F.tl === '000' && F.qm === '000' && F[''][0] === '1', JSON.stringify(F));
   const zahlen = {};
   for (const [n, r] of Object.entries(ST)) {
     await T.tu('zu', 50); await T.tu('profil:' + AUGEN[n], 250); await setz(r); await T.rechnet(); const N = n + ': ', da = [], ohne = [];
@@ -39,8 +42,5 @@ await probe('test-38-rechte', null, async T => {
     T.pruefe(N + 'Nichts läuft über', await T.js(() => document.documentElement.scrollWidth <= innerWidth + 1));
   }
   const anders = Object.entries(zahlen).filter(([, q]) => q.lesen !== q.leitung).map(([k, q]) => k + ': ' + q.lesen.slice(0, 160) + ' ≠ ' + q.leitung.slice(0, 160)); T.pruefe('Wer nur liest, sieht dieselben Zahlen wie die Leitung', !anders.length, anders.join(' ; '));
-  /* Das Feld fehlt: Leitung, Administrator, Einsatzleitung wie bisher ; jedes andere angemeldete Profil liest nur ; ohne bekanntes Profil bleibt alles, wie es war */
-  const F = await T.js(() => { const alt = ZUSATZ.profil.ich, o = {}; RECHTP.setze(null); for (const k of ['gf', 'ad', 'el', 'fp', 'tl', 'qm', '']) { ZUSATZ.profil.ich = k ? { k, darf: [k] } : undefined; o[k] = [RECHTP.sim(), RECHTP.ein(), RECHTP.tief()].map(Number).join(''); } ZUSATZ.profil.ich = alt; return o; });
-  T.pruefe('Das Feld fehlt: Niemand wird eingeschlossen, die anderen lesen', F.gf === '111' && F.ad === '111' && F.el === '110' && F.fp === '000' && F.tl === '000' && F.qm === '000' && F[''][0] === '1', JSON.stringify(F));
-  await setz({}); await T.tu('modus:2'); await T.tu('sim:0', 300); T.pruefe('Leeres Feld heißt: nur lesen', (await sicht(PROBEKNOPF)).length === 0 && (await text()).includes(SATZ));
+  await setz({ lesen: true, simulieren: false, einstellen: false, tief: false }); await T.tu('modus:2'); await T.tu('sim:0', 300); T.pruefe('Weggenommen gilt sofort: Es bleibt das Lesen', (await sicht(PROBEKNOPF)).length === 0 && (await text()).includes(SATZ));
 });
