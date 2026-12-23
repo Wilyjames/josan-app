@@ -9,9 +9,9 @@ export const FRAGEN = [
   // Planung
   { id: "plan-heute", frage: "Wer arbeitet heute?", wort: "heute eingeplant", thema: /eingeplant/, josan: /(\d+) Personen eingeplant/, wahr: (E) => E.schichtenJeTag[tag(0)] || 0 },
   { id: "plan-heute-zahl", frage: "Wie viele Personen arbeiten heute?", wort: "heute eingeplant", thema: /eingeplant|arbeiten/, josan: /(\d+) Personen (?:sind |arbeiten |eingeplant)/, wahr: (E) => E.schichtenJeTag[tag(0)] || 0 },
-  { id: "plan-abwesend", frage: "Wer ist heute abwesend?", wort: "heute abwesend (hingelegt: 3 genehmigt, 1 beantragt)", thema: /abwesen/i, josan: /ABWESENDE \| (\d+)|(\d+) \| Personen abwesend/i, stadt: raum("mitarbeiter", "Abwesend") },
+  { id: "plan-abwesend", frage: "Wer ist heute abwesend?", wort: "heute abwesend (hingelegt: 3 genehmigt, 1 beantragt)", thema: /abwesen/i, josan: /ABWESENDE \| (\d+)|(\d+) \| Personen (?:sind (?:diese Woche |heute )?)?abwesend/i, stadt: raum("mitarbeiter", "Abwesend") },
   { id: "plan-abwesend-kommt", frage: "Wer ist in der nächsten Woche abwesend?", wort: "nächste Woche abwesend (hingelegt: 1 beantragt, 0 genehmigt)", thema: /nächste Woche|KW \d/i, nicht: heuteWort },
-  { id: "plan-offen", frage: "Welche Posten sind diese Woche offen?", wort: "offene Posten", thema: /offen|ohne Person|unbesetzt/i, josan: /(\d+) (?:\| )?(?:offene[rn]? )?Posten|Posten ohne Person: (\d+)/, schirm: ["plan", /(\d+) Posten offen/], wahr: (E) => E.offenerBedarf },
+  { id: "plan-offen", frage: "Welche Posten sind diese Woche offen?", wort: "offene Posten", thema: /offen|ohne Person|besetzt/i, josan: /^(\d+) \| (?:Schicht|Posten)|(\d+) (?:\| )?(?:offene[rn]? )?Posten|Posten ohne Person: (\d+)/, schirm: ["plan", /(\d+) Posten offen/], wahr: (E) => E.offenerBedarf },
   { id: "plan-unvollst", frage: "Welche Schichten sind unvollständig?", wort: "unvollständige Schichten", thema: /unvollständig/i, josan: /(\d+) (?:\| )?Schichten|(keine) Schicht/, schirm: ["plan", /(\d+) Schichten unvollständig/] },
   { id: "plan-unbest", frage: "Wer hat seine Schicht noch nicht bestätigt?", wort: "nicht bestätigte Schichten", thema: /bestätigt/, josan: /(\d+) Schicht/, schirm: ["unbest", /(\d+) offen/], stadt: raum("einsatzleitung", "Bestätigung") },
   { id: "plan-std", frage: "Wie viele Stunden sind diese Woche geplant?", wort: "geplante Stunden der Woche", thema: /Std/, josan: /([\d.,]+) Std/, stadt: (X) => X.wo.stunden, wahr: (E) => E.wochen.jetzt.geplant },
@@ -22,8 +22,8 @@ export const FRAGEN = [
   { id: "plan-bst", frage: "Wie viele Baustellen haben wir diese Woche?", wort: "Baustellen der Woche", thema: /Baustellen/, josan: /(\d+) (?:\| )?Baustellen/, stadt: (X) => X.baustellen, wahr: (E) => E.baustellen.length, nicht: /Handbuch/ },
   { id: "pers-zahl", frage: "Wie viele Mitarbeiter haben wir?", wort: "Mitarbeiter", thema: /Mitarbeiter/, josan: /(\d+) (?:\| )?(?:aktive )?Mitarbeiter/, wahr: (E) => E.mitarbeiter, nicht: /Handbuch/ },
   // Personen & Verwaltung
-  { id: "pers-nachweis", frage: "Welche Nachweise sind abgelaufen?", wort: "abgelaufene Nachweise", thema: /abgelaufen/, josan: /(\d+) abgelaufen/, schirm: ["dokumente", (t) => (t.match(/\| abgelaufen · \d+ Tage?/g) || []).length], wahr: (E) => E.nachweise.abgelaufen },
-  { id: "pers-antrag", frage: "Welche Anträge sind offen?", wort: "offene Anträge", thema: /Antr/, josan: /(\d+) Anträge/, stadt: satz("antraege", /(\d+) Sachen? warte/) },
+  { id: "pers-nachweis", frage: "Welche Nachweise sind abgelaufen?", wort: "abgelaufene Nachweise", thema: /abgelaufen/, josan: /(\d+) abgelaufen|(\d+) \| Unterlagen? (?:sind|ist) abgelaufen/, schirm: ["dokumente", (t) => (t.match(/\| abgelaufen · \d+ Tage?/g) || []).length], wahr: (E) => E.nachweise.abgelaufen },
+  { id: "pers-antrag", frage: "Welche Anträge sind offen?", wort: "offene Anträge", thema: /Antr/, josan: /(\d+) (?:\| )?Anträge/, stadt: satz("antraege", /(\d+) Sachen? warte/) },
   { id: "pers-urlaub", frage: "Wer hat noch Resturlaub?", wort: "Resturlaub", thema: /Resturlaub|Urlaubstage/i },
   { id: "pers-planbar", frage: "Wer ist nicht planbar und warum?", wort: "nicht planbar", thema: /planbar|nicht gedeckt/i },
   // LN
@@ -36,13 +36,13 @@ export const FRAGEN = [
   { id: "fz-schein", frage: "Wessen Führerschein läuft ab?", wort: "Führerschein läuft ab", thema: /Führerschein/, josan: /(\d+) \| laufen/, schirm: ["fzfuehrerschein", /(\d+) läuft bald ab/], widersinn: /abgelaufen seit (\d\d)\.(\d\d)\.(\d{4})/ },
   { id: "fz-protokoll", frage: "Welche Übergabe-Protokolle fehlen?", wort: "fehlende Protokolle", thema: /Protokoll/i },
   // Kraftstoff
-  { id: "kr-anfrage", frage: "Welche Tankanfragen sind offen?", wort: "offene Tankanfragen", thema: /Kraftstoff|Tank/, josan: /(\d+) Kraftstoff-Anfragen/, schirm: ["fuel", /Freigabe \((\d+) offen\)/], stadt: raum("kraftstoff", "Angefragt"), wahr: (E) => E.kraftstoff.anfragenOffen },
+  { id: "kr-anfrage", frage: "Welche Tankanfragen sind offen?", wort: "offene Tankanfragen", thema: /Kraftstoff|Tank/, josan: /(\d+) (?:\| )?(?:Kraftstoff-Anfragen|Tankanfragen)/, schirm: ["fuel", /Freigabe \((\d+) offen\)/], stadt: raum("kraftstoff", "Angefragt"), wahr: (E) => E.kraftstoff.anfragenOffen },
   { id: "kr-beleg", frage: "Welche Tankbelege fehlen?", wort: "fehlende Tankbelege", thema: /beleg/i, josan: /(\d+) (?:\| )?(?:Tankb|B)elege?/, schirm: ["fuel", /(\d+) Tankbelege FEHLEN/], stadt: raum("kraftstoff", "Tankbeleg fehlt"), wahr: (E) => E.kraftstoff.belegeFehlen },
   // Unterkunft, Fahrt, Material
   { id: "uk-frei", frage: "Wie viele Betten sind frei?", wort: "freie Betten", thema: /Bett/, josan: /(\d+) \| frei/, wahr: (E) => E.betten.plaetze - E.betten.belegt },
   { id: "uk-belegt", frage: "Wie viele Betten sind belegt?", wort: "belegte Betten", thema: /Bett/, josan: /(\d+) belegt/, stadt: satz("unterkunft", /(\d+) Personen sind heute untergebracht/), wahr: (E) => E.betten.belegt },
-  { id: "uk-braucht", frage: "Wer braucht ein Bett?", wort: "Bett zu klären", thema: /Bett|Unterkunft/, josan: /(\d+) (?:\| )?Personen/, stadt: satz("unterkunft", /Bei (\d+) Person/) },
-  { id: "fg-ohne", frage: "Welche Schichten haben noch keine Fahrt?", wort: "Schichten ohne Fahrt", thema: /ohne Fahrt|keine Fahrt|Fahrgemeinschaft/i, josan: /(\d+) (?:\| )?Schichten/, stadt: satz("fahrgemeinschaft", /(\d+) Schichten haben noch keine Fahrt/) },
+  { id: "uk-braucht", frage: "Wer braucht ein Bett?", wort: "Bett zu klären", thema: /Bett|Unterkunft/, josan: /(\d+) (?:\| )?Person|ist (keine) Entscheidung zu einem Bett/, stadt: satz("unterkunft", /Bei (\d+) Person/) },
+  { id: "fg-ohne", frage: "Welche Schichten haben noch keine Fahrt?", wort: "Schichten ohne Fahrt", thema: /ohne Fahrt|keine Fahrt|Fahrgemeinschaft/i, josan: /(\d+) (?:\| )?(?:kommende )?Schichten/, stadt: satz("fahrgemeinschaft", /(\d+) Schichten haben noch keine Fahrt/) },
   { id: "mat-min", frage: "Welche Artikel liegen unter dem Mindestbestand?", wort: "Artikel unter Mindestbestand", thema: /Mindest/i, josan: /(\d+) (?:\| )?Artikel/, schirm: ["material", /(\d+) Artikel liegen unter dem Mindestbestand/], stadt: raum("material", "Nachbestellen") },
   { id: "mat-zurueck", frage: "Was ist überfällig zurück?", wort: "überfällige Rückgaben", thema: /Rückgabe/, josan: /(\d+) \| Rückgaben? überfällig/, stadt: raum("material", "Rückgabe prüfen") },
   // Qualität, Aufgaben, Projekte
@@ -54,9 +54,9 @@ export const FRAGEN = [
   { id: "ent-gf", frage: "Welche Entscheidungen warten auf die Geschäftsführung?", wort: "Entscheidungen für die Geschäftsführung", thema: /Entscheidung/, josan: /(\d+) \| offene Punkte/, stadt: raum("chefin", "Chefbüro") },
   { id: "pj-zahl", frage: "Welche Projekte laufen gerade?", wort: "laufende Projekte", thema: /Projekt/, josan: /(\d+) (?:\| )?(?:aktive |laufende )?Projekte/, stadt: satz("projekte", /(\d+) Projekte laufen/), wahr: (E) => E.projekte },
   // Schritt C: eine einzige Kopf ; planspiel: die Antwort muss DIESEN Fall in der Stadt öffnen können
-  { id: "z-brennt", frage: "Was brennt heute?", wort: "was heute brennt", thema: /Schicht|Baustelle|Aufgabe|Frist/, planspiel: true },
+  { id: "z-brennt", frage: "Was brennt heute?", wort: "was heute brennt", thema: /Schicht|Baustelle|Aufgabe|Frist/, josan: /(\d+) \| Fälle sind blockiert/, planspiel: true },
   { id: "z-ersatz", frage: "Wer kann am ${heute} die 325 BÜP in Testdorf BÜ übernehmen?", wort: "Ersatz für einen Posten", thema: /Testdorf|BÜP|übernehmen/, planspiel: true },
-  { id: "z-wenn", frage: "Was passiert, wenn Joris Fernbach heute ausfällt?", wort: "Ausfall einer Person", thema: /Ausfall|zu besetzen/, planspiel: true },
+  { id: "z-wenn", frage: "Was passiert, wenn Joris Fernbach heute ausfällt?", wort: "Ausfall einer Person", thema: /Ausfall|zu besetzen|reißt das/, josan: /([\d,]+) Std\./, planspiel: true },
   { id: "z-verhindert", frage: "Was hat Josan diese Woche verhindert?", wort: "geschlossener Kreis", thema: /verhindert|vermieden/i },
 ];
 export const fuellen = (t) => t.replace("${heute}", tag(0).split("-").reverse().join("."));
