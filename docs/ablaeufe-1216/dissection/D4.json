@@ -2718,7 +2718,7 @@
    "id": "verwaltung.psaAusgabeUnterschreiben",
    "titre_de": "PSA-Ausgabe quittieren (Unterschrift)",
    "appels": [
-    "src/modules/ma/PsaAusgabeUnterschreiben.jsx:49",
+    "src/modules/ma/PsaAusgabeUnterschreiben.jsx:50",
     "src/modules/verwaltung/psaAusgabe.js:130"
    ],
    "ecrit": [
@@ -2727,7 +2727,7 @@
      "cible": "psa_ausgabe_unterschreiben (psa_ausgaben.unterschrieben_am/von, unterschrift_sid)"
     }
    ],
-   "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:49)",
+   "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:50)",
    "bouton": "✍ Erhalt bestätigen und unterschreiben",
    "declencheur": "clic",
    "suivants": [],
@@ -19885,7 +19885,7 @@
     {
      "geste": "verwaltung.psaAusgabeUnterschreiben",
      "profil": "mitarbeiter",
-     "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:49)",
+     "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:50)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -19904,7 +19904,7 @@
      "ausfuehrung": {
       "1": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:213 (psa_ausgabe_erinnern_ticken, hors niveau)",
       "2": "Regler ohne Wirkung",
-      "3": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:49 (clic du MA)",
+      "3": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 (clic du MA)",
       "4": "Regler ohne Wirkung",
       "5": "Regler ohne Wirkung"
      }
@@ -41375,7 +41375,7 @@
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:49 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "lot": "verwaltungB"
   },
   {
@@ -41383,7 +41383,7 @@
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:49 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "lot": "verwaltungB"
   },
   {
@@ -41391,7 +41391,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:49 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "lot": "verwaltungB"
   },
   {

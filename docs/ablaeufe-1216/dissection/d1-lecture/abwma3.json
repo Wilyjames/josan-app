@@ -47,12 +47,12 @@
    ]
   },
   "src/modules/ma/PsaAusgabeUnterschreiben.jsx": {
-   "lignes": 62,
+   "lignes": 63,
    "tranches": [
     [
      1,
-     62,
-     "Composant « PSA erhalten — bitte unterschreiben » sous psa:ausgabe_signatur_1130 (psaAusgabeAn) : lit les remises (ausgabenLesen), filtre les miennes non signées par maId (meineOffenenAusgaben), bouton « Erhalt bestätigen und unterschreiben » → ausgabeUnterschreiben(id) (l.32, RPC psa_ausgabe_unterschreiben, serveur pose heure et compte), puis mise à jour locale unterschrieben_am. Profil mitarbeiter (sa propre fiche). Aucune cloche vers Verwaltung après signature ; sans person.maId la liste est vide. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     63,
+     "Composant « PSA erhalten — bitte unterschreiben » sous psa:ausgabe_signatur_1130 (psaAusgabeAn) : lit les remises (ausgabenLesen), filtre les miennes non signées par maId (meineOffenenAusgaben), bouton « Erhalt bestätigen und unterschreiben » → ausgabeUnterschreiben(id) (l.32, RPC psa_ausgabe_unterschreiben, serveur pose heure et compte), puis mise à jour locale unterschrieben_am. Profil mitarbeiter (sa propre fiche). Aucune cloche vers Verwaltung après signature ; sans person.maId la liste est vide. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

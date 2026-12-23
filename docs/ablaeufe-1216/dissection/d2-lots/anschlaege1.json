@@ -227,17 +227,17 @@
    ]
   },
   "src/modules/bautagebuch/components/BautagebuchEintrag.jsx": {
-   "lignes": 187,
+   "lignes": 188,
    "tranches": [
     [
      1,
      105,
-     "Feuille du Sakra (ouverte par BautagebuchKnopf depuis HeuteHeld) : départ du brouillon en attente, du refus (clé abgelehnt_entwurf) ou d'une feuille neuve avec Personal du plan ; schichtLesen (l.64, lecture) pour compléter l'entrée existante, lecture en échec bloque l'envoi ; fotoNehmen → anhangOderOhneNetz (upload, l.77 ; sans réseau « Fotos nachreichen ») ; speichern → bautagebuchRepository.speichern (l.92), toast, solde le refus (abgelehntVerstanden). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Feuille du Sakra (ouverte par BautagebuchKnopf depuis HeuteHeld) : départ du brouillon en attente, du refus (clé abgelehnt_entwurf) ou d'une feuille neuve avec Personal du plan ; schichtLesen (l.64, lecture) pour compléter l'entrée existante, lecture en échec bloque l'envoi ; fotoNehmen → anhangOderOhneNetz (upload, l.77 ; sans réseau « Fotos nachreichen ») ; speichern → bautagebuchRepository.speichern (l.92), toast, solde le refus (abgelehntVerstanden). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
-     187,
-     "Formulaire : Wetter, Temperatur, Leistung, Behinderungen (« gehen als Meldung an die Einsatzleitung »), Mängel, Fotos (6 max), Personal ; bouton « Bautagebuch speichern » ; message « Vom Server abgelehnt … Verstanden ». Les Mängel ne déclenchent aucun signal (seules les Behinderungen sonnent). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     188,
+     "Formulaire : Wetter, Temperatur, Leistung, Behinderungen (« gehen als Meldung an die Einsatzleitung »), Mängel, Fotos (6 max), Personal ; bouton « Bautagebuch speichern » ; message « Vom Server abgelehnt … Verstanden ». Les Mängel ne déclenchent aucun signal (seules les Behinderungen sonnent). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -252,12 +252,12 @@
    ]
   },
   "src/modules/bautagebuch/components/BautagebuchKnopf.jsx": {
-   "lignes": 46,
+   "lignes": 47,
    "tranches": [
     [
      1,
-     46,
-     "Bouton « 📓 Bautagebuch » de Heute (HeuteHeld.jsx:19) pour le Sakra de la Schicht seulement (schicht.binSakra), clé doku:bautagebuch, absent sous viewAs ; arme le rejeu (wacheStarten) au montage et affiche « ⚠ Vom Server abgelehnt » ou ⏳. Aucune écriture propre ; aucun rappel si le Sakra n'écrit pas sa journée. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     47,
+     "Bouton « 📓 Bautagebuch » de Heute (HeuteHeld.jsx:19) pour le Sakra de la Schicht seulement (schicht.binSakra), clé doku:bautagebuch, absent sous viewAs ; arme le rejeu (wacheStarten) au montage et affiche « ⚠ Vom Server abgelehnt » ou ⏳. Aucune écriture propre ; aucun rappel si le Sakra n'écrit pas sa journée. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

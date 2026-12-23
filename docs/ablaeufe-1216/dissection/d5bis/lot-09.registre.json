@@ -131,7 +131,7 @@
     [
      56,
      150,
-     "nachweisZeilen: je künftiger Schicht maPlanbar (verwaltung/logic.js) zum Tag und zur Funktion; Gründe gefiltert nach Art (dokumente/stamm/psa/medizinisch, medizinisch ohne Typname); fehlt/ablauf rot, Prüfung offen orange; nachweisBefund baut Titel/Zahlen, Aktion nur Person öffnen. Keine Schreibung, keine Sperre der Schicht. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "nachweisZeilen: je künftiger Schicht maPlanbar (verwaltung/logic.js) zum Tag und zur Funktion; Gründe gefiltert nach Art (dokumente/stamm/psa/medizinisch, medizinisch ohne Typname); fehlt/ablauf rot, Prüfung offen orange; nachweisBefund baut Titel/Zahlen, Aktion nur Person öffnen. Keine Schreibung, keine Sperre der Schicht. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ],
     [
      151,
@@ -146,7 +146,7 @@
     [
      343,
      389,
-     "stammBefund: Nachweise gegen Plan, onboardingListe für Eintritte (rot wenn Schicht und offene Schritte), austrittSchichten für Ausgetretene innerhalb 42 Tagen (Schichten neu zu besetzen, rot). Nur Befund, kein Entfernen der Schichten, kein Autonomie-Niveau."
+     "stammBefund: Nachweise gegen Plan, onboardingListe für Eintritte (rot wenn Schicht und offene Schritte), austrittSchichten für Ausgetretene innerhalb 42 Tagen (Schichten neu zu besetzen, rot). Nur Befund, kein Entfernen der Schichten, kein Autonomie-Niveau. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

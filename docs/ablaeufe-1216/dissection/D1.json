@@ -7153,7 +7153,7 @@
    "id": "einsatzsteuerung.strategieWaehlen",
    "titre_de": "Planungsstrategie wählen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:737",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:761",
     "src/modules/einsatzsteuerung/repository.js:115"
    ],
    "ecrit": [
@@ -7293,8 +7293,8 @@
    "id": "einsatzsteuerung.vorschlagUebernehmen",
    "titre_de": "Planungsvorschlag übernehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:240",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:282"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:247",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:289"
    ],
    "ecrit": [
     {
@@ -7322,7 +7322,7 @@
    "id": "einsatzsteuerung.vorschlagZuruecknehmen",
    "titre_de": "Übernommenen Vorschlag zurücknehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:246"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:253"
    ],
    "ecrit": [
     {
@@ -7350,7 +7350,7 @@
    "id": "einsatzsteuerung.kastenAusSatzAnlegen",
    "titre_de": "Baustelle aus einem Satz anlegen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:297"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:317"
    ],
    "ecrit": [
     {
@@ -7369,7 +7369,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:322",
+     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
      "quoi": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
      "devrait": false
     }
@@ -7382,8 +7382,8 @@
    "id": "einsatzsteuerung.relaisSchicken",
    "titre_de": "Reparatur an den Verantwortlichen schicken",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:322",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:323"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343"
    ],
    "ecrit": [
     {
@@ -7415,7 +7415,7 @@
    "id": "einsatzsteuerung.assistentVorschlagUebernehmen",
    "titre_de": "Vorschlag des Tagesassistenten übernehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:221"
+    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:223"
    ],
    "ecrit": [
     {
@@ -7423,7 +7423,7 @@
      "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
     }
    ],
-   "ecran": "Wochenplan › Assistent des Tages (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:130, monté App.jsx:10489 ; onUebernehmen → vorschlagAnwenden)",
+   "ecran": "Wochenplan › Assistent des Tages (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:131, monté App.jsx:10489 ; onUebernehmen → vorschlagAnwenden)",
    "bouton": "Übernehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7449,7 +7449,7 @@
    "id": "einsatzsteuerung.kandidatEinplanen",
    "titre_de": "Kandidat direkt einplanen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:468"
+    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:476"
    ],
    "ecrit": [
     {
@@ -7457,7 +7457,7 @@
      "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
     }
    ],
-   "ecran": "Wochenplan › Assistent des Tages › Kandidaten (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:130 ; onEinplanen → App einplanen)",
+   "ecran": "Wochenplan › Assistent des Tages › Kandidaten (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:131 ; onEinplanen → App einplanen)",
    "bouton": "einplanen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -8430,7 +8430,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/repository.js:728",
+     "ou": "src/modules/projekte/repository.js:732",
      "quoi": "nachtrag_eingereicht à la GF",
      "devrait": false
     }
@@ -8467,7 +8467,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/repository.js:732",
+     "ou": "src/modules/projekte/repository.js:736",
      "quoi": "nachtrag_entschieden au Projektmanager (motif obligatoire si abgelehnt/storniert, befehle.metier.js:244)",
      "devrait": false
     }
@@ -16321,7 +16321,7 @@
      "cible": "app:stammdaten"
     }
    ],
-   "ecran": "Profil › GEBURTSTAG & NOTFALLKONTAKT — src/modules/ma-profil/ProfilMaquette.jsx:673",
+   "ecran": "Profil › GEBURTSTAG & NOTFALLKONTAKT — src/modules/ma-profil/ProfilMaquette.jsx:672",
    "bouton": "Speichern",
    "declencheur": "clic",
    "suivants": [],
@@ -16345,7 +16345,7 @@
      "cible": "app:stammdaten"
     }
    ],
-   "ecran": "Profil › GEBURTSTAG & NOTFALLKONTAKT — src/modules/ma-profil/ProfilMaquette.jsx:673",
+   "ecran": "Profil › GEBURTSTAG & NOTFALLKONTAKT — src/modules/ma-profil/ProfilMaquette.jsx:672",
    "bouton": "Speichern",
    "declencheur": "clic",
    "suivants": [],
@@ -16367,7 +16367,7 @@
      "cible": "state:verf"
     }
    ],
-   "ecran": "Profil › MEINE VERFÜGBARKEIT — src/modules/ma-profil/ProfilMaquette.jsx:696",
+   "ecran": "Profil › MEINE VERFÜGBARKEIT — src/modules/ma-profil/ProfilMaquette.jsx:695",
    "bouton": null,
    "declencheur": "clic",
    "suivants": [],
@@ -16435,7 +16435,7 @@
      "cible": "state:qualis"
     }
    ],
-   "ecran": "Profil › MEINE NACHWEISE — src/modules/ma-profil/ProfilMaquette.jsx:594",
+   "ecran": "Profil › MEINE NACHWEISE — src/modules/ma-profil/ProfilMaquette.jsx:593",
    "bouton": "Datei nachreichen",
    "declencheur": "clic",
    "suivants": [
@@ -16466,7 +16466,7 @@
      "cible": "state:qualis"
     }
    ],
-   "ecran": "Profil › MEINE NACHWEISE — src/modules/ma-profil/ProfilMaquette.jsx:596",
+   "ecran": "Profil › MEINE NACHWEISE — src/modules/ma-profil/ProfilMaquette.jsx:595",
    "bouton": "Ja, entfernen",
    "declencheur": "clic",
    "suivants": [],
@@ -16544,7 +16544,7 @@
      "cible": "supabase.auth.updateUser (password)"
     }
    ],
-   "ecran": "Profil › PASSWORT ÄNDERN — src/modules/ma-profil/ProfilMaquette.jsx:738",
+   "ecran": "Profil › PASSWORT ÄNDERN — src/modules/ma-profil/ProfilMaquette.jsx:737",
    "bouton": "Passwort speichern",
    "declencheur": "clic",
    "suivants": [],
@@ -16571,7 +16571,7 @@
      "cible": "fuhrparkRepository.panneMelden"
     }
    ],
-   "ecran": "Profil › MEIN FAHRZEUG — src/modules/ma-profil/ProfilMaquette.jsx:767",
+   "ecran": "Profil › MEIN FAHRZEUG — src/modules/ma-profil/ProfilMaquette.jsx:766",
    "bouton": "Melden",
    "declencheur": "clic",
    "suivants": [
@@ -16596,7 +16596,7 @@
      "cible": "fuhrparkRepository.fahrzeugAnfrageStellen"
     }
    ],
-   "ecran": "Profil › MEIN FAHRZEUG — src/modules/ma-profil/ProfilMaquette.jsx:790",
+   "ecran": "Profil › MEIN FAHRZEUG — src/modules/ma-profil/ProfilMaquette.jsx:789",
    "bouton": "Anfrage senden",
    "declencheur": "clic",
    "suivants": [
@@ -16621,7 +16621,7 @@
      "cible": "unterkunftProblemMelden"
     }
    ],
-   "ecran": "Profil › MEINE UNTERKUNFT — src/modules/ma-profil/ProfilMaquette.jsx:821",
+   "ecran": "Profil › MEINE UNTERKUNFT — src/modules/ma-profil/ProfilMaquette.jsx:820",
    "bouton": "Melden",
    "declencheur": "clic",
    "suivants": [
@@ -16652,7 +16652,7 @@
      "cible": "fgProblemRepository.melden"
     }
    ],
-   "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:844",
+   "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:843",
    "bouton": "Melden",
    "declencheur": "clic",
    "suivants": [],
@@ -16682,7 +16682,7 @@
      "cible": "fahrgemeinschaftenRepository.empfangBestaetigen"
     }
    ],
-   "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:872",
+   "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:871",
    "bouton": "Ich komme",
    "declencheur": "clic",
    "suivants": [
@@ -16706,7 +16706,7 @@
      "cible": "fahrgemeinschaftenRepository.empfangZurueckziehen"
     }
    ],
-   "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:873",
+   "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:872",
    "bouton": "Doch nicht mitfahren",
    "declencheur": "clic",
    "suivants": [],
@@ -16735,7 +16735,7 @@
      "cible": "fahrgemeinschaftenRepository.mitfahrtAbsagen"
     }
    ],
-   "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:874",
+   "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:873",
    "bouton": "Kann nicht mitfahren",
    "declencheur": "clic",
    "suivants": [
@@ -24168,10 +24168,10 @@
    "appels": [
     "src/modules/ma-profil/ProfilMaquette.jsx:370",
     "src/modules/ma-profil/ProfilMaquette.jsx:371",
-    "src/modules/ma-profil/ProfilMaquette.jsx:649",
-    "src/modules/ma-profil/ProfilMaquette.jsx:656",
-    "src/modules/ma-profil/ProfilMaquette.jsx:658",
-    "src/modules/ma-profil/ProfilMaquette.jsx:663"
+    "src/modules/ma-profil/ProfilMaquette.jsx:648",
+    "src/modules/ma-profil/ProfilMaquette.jsx:655",
+    "src/modules/ma-profil/ProfilMaquette.jsx:657",
+    "src/modules/ma-profil/ProfilMaquette.jsx:662"
    ],
    "raison": "Anzeige-Präferenz (Thema, Schriftgröße, Schriftart) auf diesem Gerät",
    "teil": "abwma"
@@ -24305,7 +24305,7 @@
   {
    "id": "ma-profil.anzeige",
    "appels": [
-    "src/modules/ma-profil/ProfilMaquette.jsx:650"
+    "src/modules/ma-profil/ProfilMaquette.jsx:649"
    ],
    "raison": "Anzeige: dunkles Thema (relecture intégrale, lot abwma2)",
    "teil": "lecture"
@@ -24556,6 +24556,14 @@
     "src/modules/maDesign2/plan/planGesten.js:47"
    ],
    "raison": "« Ich kann doch kommen » : retire la cloche de l'Absage devenue fausse ; le message lui-même part par setMsgs de l'hôte et maMeldungSenden (notifications.maMeldungSenden). Une panne laisse la cloche.",
+   "teil": "mab"
+  },
+  {
+   "id": "maDesign2.dochKommenGlockeZurueck",
+   "appels": [
+    "src/modules/maDesign2/plan/planGesten.js:47"
+   ],
+   "raison": "Dérivée de « Ich kann doch kommen » (dochKommen) : retire la cloche de l'Absage après l'envoi du message neuf ; refusée, la cloche reste. Le geste lui-même (un message dans state:msgs et maMeldungSenden) n'est pas encore un geste de D1 : à inscrire au prochain relevé",
    "teil": "mab"
   }
  ],
@@ -25035,7 +25043,7 @@
     "src/modules/abwesenheit/repository.js:371",
     "src/modules/abwesenheit/repository.js:380",
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:4",
-    "src/modules/ma-profil/ProfilMaquette.jsx:895"
+    "src/modules/ma-profil/ProfilMaquette.jsx:894"
    ],
    "raison": "Kommentar",
    "teil": "abwma"

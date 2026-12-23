@@ -3633,7 +3633,7 @@
    ],
    "endSignal": {
     "was": "cloche nachtrag_eingereicht à la GF",
-    "beleg": "src/modules/projekte/repository.js:728",
+    "beleg": "src/modules/projekte/repository.js:732",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3669,7 +3669,7 @@
    ],
    "endSignal": {
     "was": "cloche nachtrag_entschieden au Projektmanager (motif obligatoire si abgelehnt/storniert, befehle.metier.js:244)",
-    "beleg": "src/modules/projekte/repository.js:732",
+    "beleg": "src/modules/projekte/repository.js:736",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -5427,7 +5427,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « STRATEGIE_LABEL[k] (Ausgewogen, …) » — Planungsassistent › Einstellungen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64)",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:737",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:761",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5435,7 +5435,7 @@
      "geste": "einsatzsteuerung.strategieWaehlen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:737"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:761"
     },
     {
      "geste": "einsatzsteuerung.baremSpeichern",
@@ -5447,12 +5447,12 @@
      "geste": "einsatzsteuerung.relaisSchicken",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen › Prüfen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:322"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342"
     }
    ],
    "endSignal": {
     "was": "cloche question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:322",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -5585,7 +5585,7 @@
      "geste": "einsatzsteuerung.kastenAusSatzAnlegen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:297"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:317"
     },
     {
      "geste": "einsatzsteuerung.zelleNameWaehlen",
@@ -6333,7 +6333,7 @@
    "titel_de": "Mitarbeiter antwortet auf seine Fahrgemeinschaft",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ich komme » — Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:872",
+    "was": "clic · « Ich komme » — Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:871",
     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:442",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -6367,7 +6367,7 @@
    "titel_de": "Mitarbeiter meldet Panne oder fragt ein Fahrzeug an",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Melden » — Profil › MEIN FAHRZEUG — src/modules/ma-profil/ProfilMaquette.jsx:767",
+    "was": "clic · « Melden » — Profil › MEIN FAHRZEUG — src/modules/ma-profil/ProfilMaquette.jsx:766",
     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:390",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -6481,7 +6481,7 @@
    "titel_de": "Mitarbeiter meldet ein Problem in der Unterkunft",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Melden » — Profil › MEINE UNTERKUNFT — src/modules/ma-profil/ProfilMaquette.jsx:821",
+    "was": "clic · « Melden » — Profil › MEINE UNTERKUNFT — src/modules/ma-profil/ProfilMaquette.jsx:820",
     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:415",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -8148,7 +8148,7 @@
    ],
    "endSignal": {
     "was": "Nachtrag abgerechnet + cloche",
-    "beleg": "src/modules/projekte/repository.js:743"
+    "beleg": "src/modules/projekte/repository.js:747"
    },
    "weiter": [],
    "suite_hors": [],
@@ -17633,7 +17633,7 @@
     {
      "geste": "verwaltung.psaAusgabeUnterschreiben",
      "profil": "mitarbeiter",
-     "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:49)",
+     "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:50)",
      "beleg": null
     }
    ],
@@ -29279,7 +29279,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "LN freigegeben / envoyé avec positions du LV (state:dokumente)",
-    "beleg": "src/modules/projekte/components/AbrufVorschlaege.jsx:106"
+    "beleg": "src/modules/projekte/components/AbrufVorschlaege.jsx:97"
    },
    "schritte": [
     {
@@ -29585,7 +29585,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche abrechenbar / Rechnung bezahlt (rechnreg)",
-    "beleg": "src/modules/projekte/repository.js:745"
+    "beleg": "src/modules/projekte/repository.js:749"
    },
    "schritte": [
     {
@@ -29597,7 +29597,7 @@
    ],
    "endSignal": {
     "was": "Verlauf nachtrag_geaendert (zahlung)",
-    "beleg": "src/modules/projekte/repository.js:817"
+    "beleg": "src/modules/projekte/repository.js:821"
    },
    "weiter": [],
    "suite_hors": [],
@@ -29716,7 +29716,7 @@
    ],
    "endSignal": {
     "was": "statut eingereicht : Verlauf nachtrag_eingereicht + cloche NACHTRAG_EINGEREICHT_EMPFAENGER [chefin, statistiker]",
-    "beleg": "src/modules/projekte/repository.js:731"
+    "beleg": "src/modules/projekte/repository.js:735"
    },
    "weiter": [
     "projekte.ablauf.nachtragEntscheiden"
@@ -29765,7 +29765,7 @@
    ],
    "endSignal": {
     "was": "Verlauf nachtrag_genehmigt/abgelehnt ; cloche dispo:projektmanager ; genehmigt → NACHTRAG_ABRECHENBAR_EMPFAENGER [lnb, projektmanager]",
-    "beleg": "src/modules/projekte/repository.js:737"
+    "beleg": "src/modules/projekte/repository.js:741"
    },
    "weiter": [
     "projekte.ablauf.nachtragAbrechnen",
@@ -29791,7 +29791,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche nachtrag_eingereicht (chefin)",
-    "beleg": "src/modules/projekte/repository.js:728"
+    "beleg": "src/modules/projekte/repository.js:732"
    },
    "schritte": [
     {
@@ -29803,7 +29803,7 @@
    ],
    "endSignal": {
     "was": "statut genehmigt/abgelehnt + cloches nachtrag_entschieden (projektmanager, auteur) et nachtrag_abrechenbar (lnb, projektmanager)",
-    "beleg": "src/modules/projekte/repository.js:747"
+    "beleg": "src/modules/projekte/repository.js:751"
    },
    "weiter": [
     "D2.ln.nachtragAbrechnen",
@@ -29866,7 +29866,7 @@
    ],
    "endSignal": {
     "was": "Nachtrag eingereicht + cloche nachtrag_eingereicht à dispo:chefin et dispo:statistiker",
-    "beleg": "src/modules/projekte/repository.js:728"
+    "beleg": "src/modules/projekte/repository.js:732"
    },
    "weiter": [
     "projekte.ablauf.nachtragEntscheidungGF"
@@ -29906,7 +29906,7 @@
    ],
    "endSignal": {
     "was": "Verlauf nachtrag_geaendert",
-    "beleg": "src/modules/projekte/repository.js:817"
+    "beleg": "src/modules/projekte/repository.js:821"
    },
    "weiter": [
     "projekte.ablauf.mehrleistungBestaetigen"

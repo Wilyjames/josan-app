@@ -197,6 +197,7 @@ src/modules/notation/hooks.js
 src/modules/notation/index.js
 src/modules/notation/logic.js
 src/modules/notation/repository.js
+src/modules/projekte/abrufDokumente.js
 src/modules/projekte/akteOrdnung.js
 src/modules/projekte/akteVerbundenWelt.js
 src/modules/projekte/akteVerlaufAbfrage.js
@@ -232,6 +233,7 @@ src/modules/projekte/components/ProjektLnModus.jsx
 src/modules/projekte/components/ProjektStammdaten.jsx
 src/modules/projekte/components/ProjektUnklar.jsx
 src/modules/projekte/components/ProjekteBereich.jsx
+src/modules/projekte/components/ProjekteLage.jsx
 src/modules/projekte/components/SollLvMatrix.jsx
 src/modules/projekte/components/TrackerAlarm.jsx
 src/modules/projekte/components/TrackerAntrag.jsx
@@ -254,6 +256,7 @@ src/modules/projekte/identitaet1222.js
 src/modules/projekte/kandidatenGruppen.js
 src/modules/projekte/kontrolleEntwurf.js
 src/modules/projekte/kontrolleErfassungSpeichern.js
+src/modules/projekte/lage1223.js
 src/modules/projekte/lnStandMassgeblich.js
 src/modules/projekte/lnVersand/LnVersandBadge.jsx
 src/modules/projekte/lnVersand/LnVersandLage.jsx
@@ -284,6 +287,8 @@ src/modules/projekte/lvWaechterSinn1214.js
 src/modules/projekte/machbarkeitPaar1215.jsx
 src/modules/projekte/nachtrag.js
 src/modules/projekte/nachtragAutor.js
+src/modules/projekte/nachtragGruppe1223.js
+src/modules/projekte/nachtragGruppeGeste1223.js
 src/modules/projekte/nachtragModell.js
 src/modules/projekte/nachtragModellSchirm.js
 src/modules/projekte/nachtragNummer.js
@@ -444,6 +449,7 @@ src/modules/projektierung/hinweisZiel.js
 src/modules/projektierung/kalkulation.js
 src/modules/projektierung/kiHilfe.js
 src/modules/projektierung/kontoEmail.js
+src/modules/projektierung/lage1223.js
 src/modules/projektierung/lageplan.js
 src/modules/projektierung/lageplanAblage.js
 src/modules/projektierung/lageplanAnsicht.js

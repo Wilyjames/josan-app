@@ -17,7 +17,7 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 5943 |
+| fichiers lus | 5959 |
 | fonctions qui écrivent | 751 |
 | gestes (atteints par un écran) = Schritte | 457 |
 | tâches du système (aucun écran) | 294 |
@@ -491,7 +491,7 @@
 |  projekte Repository Roh | 4. Variante Annehmen | `src/modules/projekte/repository.js:545` | `src/modules/projekte/components/MachbarkeitPanel.jsx:393` | chefin | — | nachtrag_entscheiden (geste, `src/modules/projekte/repository.js:547`) |
 |  projekte Repository Roh | 5. Variante Verwerfen | `src/modules/projekte/repository.js:582` | `src/modules/projekte/components/MachbarkeitPanel.jsx:402` | chefin | — | nachtrag_entscheiden (geste, `src/modules/projekte/repository.js:595`) |
 |  projekte Repository Roh | 6. Katalog Setzen | `src/modules/projekte/repository.js:618` | `src/modules/projekte/components/ProjekteBereich.jsx:655` | projektmanager | statistiker | projekte (module, `src/lib/roles.js:1574`) |
-|  projekte Repository Roh | 7. Nachtrag Status | `src/modules/projekte/repository.js:690` | `src/modules/projekte/components/NachtragModellPanel.jsx:209` | projektmanager | statistiker | projekte (module, `src/lib/roles.js:1574`) |
+|  projekte Repository Roh | 7. Nachtrag Status | `src/modules/projekte/repository.js:694` | `src/modules/projekte/components/NachtragModellPanel.jsx:209` | projektmanager | statistiker | projekte (module, `src/lib/roles.js:1574`) |
 |  projekte Repository Roh | 8. Loeschen | `src/modules/projekte/repository.js:430` | `src/modules/projekte/components/ProjekteBereich.jsx:339` | projektmanager | statistiker | projekte (module, `src/lib/roles.js:1574`) |
 |  qm Freigabe Roh | 1. Freigabe Erteilen | `src/modules/projekte/qmFreigabe.js:145` | `src/modules/phasec/PhaseCSchirme.jsx:829` | projektmanager | statistiker | projekte (module, `src/lib/roles.js:1574`) |
 |  qm Freigabe Roh | 2. Freigabe Zurueckziehen | `src/modules/projekte/qmFreigabe.js:176` | `src/modules/phasec/PhaseCSchirme.jsx:832` | projektmanager | statistiker | projekte (module, `src/lib/roles.js:1574`) |

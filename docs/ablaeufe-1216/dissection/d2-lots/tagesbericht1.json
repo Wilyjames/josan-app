@@ -700,6 +700,16 @@
      "« Mein Teil des Netzes » (QV-2) : repo.leitstand() + Stamm en parallèle, 42501 → rien ; phrase, Laufend/Verspätet/Blockiert, Probleme, Läuft gerade, propositions en attente de la GF. Lecture seule, aucun bouton, aucun signal."
     ]
    ]
+  },
+  "src/modules/tagesbericht/ruhigeSignale1223.jsx": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : enveloppe de « Mein Zwilling » qui redessine quand le Worker a compté ; une clé éteinte : l'écran seul ; aucune écriture."
+    ]
+   ]
   }
  },
  "gestes": [

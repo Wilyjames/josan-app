@@ -377,6 +377,7 @@ src/modules/ma/MeineUnterschriften.jsx
 src/modules/ma/PsaAusgabeUnterschreiben.jsx
 src/modules/ma/abgelehntZeile.js
 src/modules/ma/auditFix1208.js
+src/modules/ma/infoSatz.js
 src/modules/ma/lnZiel.js
 src/modules/ma/maPlanLogik.js
 src/modules/ma/maPlanSchirm.jsx

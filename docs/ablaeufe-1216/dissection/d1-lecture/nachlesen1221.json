@@ -302,7 +302,7 @@
     [
      1,
      23,
-     "Neuf, lu en entier le 23.12 : « Feierabend » sur Heute, seulement une fois « Vor Ort » dit et la Schicht commencée, jamais en lecture seule ; passe par la même porte que le Plan (planGesten.js praesenz), aucune écriture propre."
+     "Neuf, lu en entier le 23.12 : le bouton « Feierabend » sur Heute : seulement « Vor Ort » déjà dit, Schicht commencée, semaine lue, jamais en lecture seule ; le clic passe par praesenz (planGesten.js), la même porte que le Plan, un seul envoi à la fois ; déjà dit : l'heure, sans bouton."
     ]
    ]
   },
@@ -342,7 +342,7 @@
     [
      1,
      22,
-     "Neuf, lu en entier le 23.12 : la copie de la présence tout de suite, puis state:anwesen relu une fois ; lecture tombée, la copie reste ; aucune écriture serveur."
+     "Neuf, lu en entier le 23.12 : relit une fois state:anwesen à l'ouverture de Team et du Check-in ; lecture tombée : la copie du même compte reste ; aucune écriture au magasin."
     ]
    ]
   },
@@ -352,7 +352,17 @@
     [
      1,
      15,
-     "Neuf, lu en entier le 23.12 : « Vor Ort » offert à partir de trois heures avant le début ; sans heure lisible, jamais « trop tôt » ; pur."
+     "Neuf, lu en entier le 23.12 : « Vor Ort » offert à partir de 3 heures avant le début ; plus tôt, la phrase dit l'heure ; heure illisible : jamais « trop tôt » ; pur."
+    ]
+   ]
+  },
+  "src/modules/ma/infoSatz.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Neuf, lu en entier le 23.12 : phrases d'INFO-STANDARD pour les écrans du Mitarbeiter (Ist-Zeit fehlt, LN, PSA, Nachweis, Unterweisung, Meldung, Bautagebuch) ; dates en Europe/Berlin, une nuit finit le lendemain ; une valeur absente retire sa partie ; pur, aucune écriture, aucun montant."
     ]
    ]
   }

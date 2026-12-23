@@ -597,12 +597,12 @@
    ]
   },
   "src/modules/ln/components/SakraLnSuivi.jsx": {
-   "lignes": 131,
+   "lignes": 133,
    "tranches": [
     [
      1,
-     131,
-     "Suivi v2 des LN du Mitarbeiter (ui:ma_ln_suivi_v2) : hero avec tuiles (zu tun, in Prüfung, akzeptiert, nicht möglich), cartes par statut avec Zeitraum modifiable, hochladen / neu hochladen / entfernen (callbacks de SakraLnBereich), listes erledigt et nicht möglich, règles. Pur affichage, aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     133,
+     "Suivi v2 des LN du Mitarbeiter (ui:ma_ln_suivi_v2) : hero avec tuiles (zu tun, in Prüfung, akzeptiert, nicht möglich), cartes par statut avec Zeitraum modifiable, hochladen / neu hochladen / entfernen (callbacks de SakraLnBereich), listes erledigt et nicht möglich, règles. Pur affichage, aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -792,7 +792,7 @@
     [
      1,
      22,
-     "Neuf, lu en entier le 23.12 : clé fix:ln_frisch_nach_urteil_1222 (AUS) : après une décision, l'écran relit la carte des LN au lieu de reposer son ancienne copie ; relecture impossible, rien n'est écrit."
+     "Neuf, lu en entier le 23.12 : après une décision sur un LN, clé fix:ln_frisch_nach_urteil_1222 : AN, l'écran relit state:ln au lieu d'y reposer sa copie d'avant ; relecture tombée ou vide : rien n'est posé ; AUS : comme hier."
     ]
    ]
   },
@@ -1763,7 +1763,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/ln/components/NachtraegeAbrechenbar.jsx:27 darfSchreiben('ln') ; porte src/modules/projekte/repository.js:844 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "droit": "src/modules/ln/components/NachtraegeAbrechenbar.jsx:27 darfSchreiben('ln') ; porte src/modules/projekte/repository.js:848 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "peutAussi": [
     "master",
     "chefin"
@@ -1777,7 +1777,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/repository.js:842",
+     "ou": "src/modules/projekte/repository.js:846",
      "quoi": "trace de nachtragStatus (abgerechnet)",
      "devrait": false
     }
@@ -1786,7 +1786,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Nachtrag passé genehmigt (cloche nachtrag_abrechenbar)",
-    "erkannt": "src/modules/projekte/repository.js:743 (cloche nachtrag_abrechenbar à dispo:lnb) ; câble Zwilling R11 src/lib/zwilling/drahtVorschlaege.js:175",
+    "erkannt": "src/modules/projekte/repository.js:747 (cloche nachtrag_abrechenbar à dispo:lnb) ; câble Zwilling R11 src/lib/zwilling/drahtVorschlaege.js:175",
     "brancher": ""
    },
    "signal_aus": "Verlauf du statut abgerechnet (nachtragStatus, projekte/repository.js:842) ; aucune cloche vers le Projektmanager",
@@ -1807,7 +1807,7 @@
    "stufen": {
     "1": {
      "tut": "la cloche nachtrag_abrechenbar mène lnb à la liste",
-     "pfad": "src/modules/projekte/repository.js:743"
+     "pfad": "src/modules/projekte/repository.js:747"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine), non appliqué"
@@ -2605,7 +2605,7 @@
    },
    "endSignal": {
     "was": "Nachtrag abgerechnet + cloche",
-    "beleg": "src/modules/projekte/repository.js:743",
+    "beleg": "src/modules/projekte/repository.js:747",
     "soll": "inchangé"
    }
   },

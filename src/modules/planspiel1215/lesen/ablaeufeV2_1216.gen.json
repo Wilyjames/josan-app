@@ -6842,7 +6842,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.kastenAusSatzAnlegen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:293",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:317",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -18171,7 +18171,7 @@
        "art": "verlauf",
        "typ": "trace de nachtragStatus (abgerechnet)",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:842"
+       "beleg": "src/modules/projekte/repository.js:846"
       }
      ],
      "quelle": "D2"
@@ -21195,7 +21195,7 @@
        "art": "verlauf",
        "typ": "nachtrag_erfasst",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673"
+       "beleg": "src/modules/projekte/repository.js:677"
       },
       {
        "art": "toast",
@@ -21207,7 +21207,7 @@
        "art": "cloche",
        "typ": "keine Glocke an die Prüfung: der erfasste Nachtrag wartet darauf, in der Liste gefunden zu werden",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673",
+       "beleg": "src/modules/projekte/repository.js:677",
        "soll": true
       }
      ],
@@ -21239,13 +21239,13 @@
        "art": "verlauf",
        "typ": "nachtrag_erfasst",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673"
+       "beleg": "src/modules/projekte/repository.js:677"
       },
       {
        "art": "cloche",
        "typ": "keine Glocke: der erfasste Nachtrag wartet darauf, gesendet zu werden",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673",
+       "beleg": "src/modules/projekte/repository.js:677",
        "soll": true
       }
      ],
@@ -21277,13 +21277,13 @@
        "art": "verlauf",
        "typ": "nachtrag_erfasst, dann nachtrag_pruefung / nachtrag_eingereicht",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673"
+       "beleg": "src/modules/projekte/repository.js:677"
       },
       {
        "art": "cloche",
        "typ": "Nachtrag eingereicht → chefin, statistiker",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:731"
+       "beleg": "src/modules/projekte/repository.js:735"
       }
      ],
      "quelle": "D2"
@@ -21314,7 +21314,7 @@
        "art": "verlauf",
        "typ": "nachtrag_erfasst",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673"
+       "beleg": "src/modules/projekte/repository.js:677"
       },
       {
        "art": "cloche",
@@ -21352,7 +21352,7 @@
        "art": "verlauf",
        "typ": "nachtrag_erfasst",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673"
+       "beleg": "src/modules/projekte/repository.js:677"
       },
       {
        "art": "cloche",
@@ -21390,7 +21390,7 @@
        "art": "verlauf",
        "typ": "nachtrag_erfasst",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673"
+       "beleg": "src/modules/projekte/repository.js:677"
       },
       {
        "art": "toast",
@@ -21440,7 +21440,7 @@
        "art": "verlauf",
        "typ": "nachtrag_erfasst",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673"
+       "beleg": "src/modules/projekte/repository.js:677"
       }
      ],
      "quelle": "D2"
@@ -21471,13 +21471,13 @@
        "art": "verlauf",
        "typ": "nachtrag_geaendert",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:817"
+       "beleg": "src/modules/projekte/repository.js:821"
       },
       {
        "art": "verlauf",
        "typ": "nachtrag_geaendert (vorher → nachher)",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:817"
+       "beleg": "src/modules/projekte/repository.js:821"
       }
      ],
      "quelle": "D2"
@@ -21514,7 +21514,7 @@
        "art": "verlauf",
        "typ": "nachtrag_nachweis_ergaenzt",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:931"
+       "beleg": "src/modules/projekte/repository.js:935"
       }
      ],
      "quelle": "D2"
@@ -21534,7 +21534,7 @@
       "chefin"
      ],
      "gesteId": "projekte.nachtragStatusSetzen",
-     "geste": "src/modules/projekte/repository.js:693",
+     "geste": "src/modules/projekte/repository.js:697",
      "schirm": "src/modules/projekte/components/ProjekteBereich.jsx:1121",
      "rechtZeile": "src/lib/befehle.metier.js:217",
      "ausloeser": {
@@ -21543,27 +21543,27 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "cloches de nachtragStatus (src/modules/projekte/repository.js:731-747) : eingereicht → chefin, statistiker ; genehmigt/abgelehnt → projektm…",
+       "typ": "cloches de nachtragStatus (src/modules/projekte/repository.js:735-747) : eingereicht → chefin, statistiker ; genehmigt/abgelehnt → projektm…",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:731"
+       "beleg": "src/modules/projekte/repository.js:735"
       },
       {
        "art": "verlauf",
        "typ": "nachtrag_<status>",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:713"
+       "beleg": "src/modules/projekte/repository.js:717"
       },
       {
        "art": "cloche",
        "typ": "Nachtrag eingereicht → chefin, statistiker (wichtig)",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:728"
+       "beleg": "src/modules/projekte/repository.js:732"
       },
       {
        "art": "cloche",
        "typ": "sendeAlle / zurueckziehenAlle (die Glocke vergeht mit ihrem Fakt, unter Schalter)",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:747"
+       "beleg": "src/modules/projekte/repository.js:751"
       }
      ],
      "quelle": "D2"
@@ -21592,15 +21592,15 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "cloches de nachtragStatus (src/modules/projekte/repository.js:731-747) : eingereicht → dispo:chefin, dispo:statistiker (repository.js:282) …",
+       "typ": "cloches de nachtragStatus (src/modules/projekte/repository.js:735-747) : eingereicht → dispo:chefin, dispo:statistiker (repository.js:282) …",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:731"
+       "beleg": "src/modules/projekte/repository.js:735"
       },
       {
        "art": "verlauf",
        "typ": "nachtrag_<status>",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:713"
+       "beleg": "src/modules/projekte/repository.js:717"
       }
      ],
      "quelle": "D2"
@@ -21630,7 +21630,7 @@
       "master"
      ],
      "gesteId": "projekte.nachtragEntscheiden",
-     "geste": "src/modules/projekte/repository.js:693",
+     "geste": "src/modules/projekte/repository.js:697",
      "schirm": "src/modules/projekte/components/ProjekteBereich.jsx:1084",
      "rechtZeile": "src/lib/befehle.metier.js:220",
      "ausloeser": {
@@ -21641,19 +21641,19 @@
        "art": "cloche",
        "typ": "Nachtrag genehmigt/abgelehnt → projektmanager ; abrechenbar → lnb, projektmanager",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:737"
+       "beleg": "src/modules/projekte/repository.js:741"
       },
       {
        "art": "cloche",
        "typ": "Nachtrag N genehmigt/abgelehnt → projektmanager",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:732"
+       "beleg": "src/modules/projekte/repository.js:736"
       },
       {
        "art": "cloche",
        "typ": "genehmigt — abrechenbar → lnb, projektmanager",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:743"
+       "beleg": "src/modules/projekte/repository.js:747"
       },
       {
        "art": "cloche",
@@ -21690,7 +21690,7 @@
        "art": "cloche",
        "typ": "Nachtrag genehmigt/abgelehnt → projektmanager ; abrechenbar → lnb, projektmanager",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:737"
+       "beleg": "src/modules/projekte/repository.js:741"
       }
      ],
      "quelle": "D2"
@@ -21739,7 +21739,7 @@
        "art": "verlauf",
        "typ": "nachtrag_zahlung_erfasst",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:901"
+       "beleg": "src/modules/projekte/repository.js:905"
       }
      ],
      "quelle": "D2"
@@ -37804,8 +37804,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "verwaltung.psaAusgabeUnterschreiben",
-     "geste": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:49",
-     "schirm": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:49",
+     "geste": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:50",
+     "schirm": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:50",
      "rechtZeile": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:189",
      "ausloeser": {
       "art": "klick"
@@ -53696,28 +53696,28 @@
   {
    "gesteId": "ln.mailVersenden",
    "titel": "ln.mailVersenden",
-   "geste": "supabase/functions/ln-mail/index.ts:176",
+   "geste": "supabase/functions/ln-mail/index.ts:153",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.versandNachholenGlocke",
    "titel": "Verpasster Termin älter als eine Periode: nur Glocke « LN-Versand nachholen? »",
-   "geste": "supabase/functions/ln-mail/index.ts:331",
+   "geste": "supabase/functions/ln-mail/index.ts:261",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.unterschriftErinnern",
    "titel": "Erinnerung « Unterschrift Bauüberwacher fehlt » nach N Werktagen",
-   "geste": "supabase/functions/ln-mail/index.ts:385",
+   "geste": "supabase/functions/ln-mail/index.ts:302",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.eingangAblegen",
    "titel": "ln.eingangAblegen",
-   "geste": "supabase/functions/ln-mail/index.ts:440",
+   "geste": "supabase/functions/ln-mail/index.ts:350",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
@@ -54474,7 +54474,7 @@
   {
    "gesteId": "ln.glocke",
    "titel": "ln.glocke",
-   "geste": "supabase/functions/ln-mail/index.ts:157",
+   "geste": "supabase/functions/ln-mail/index.ts:134",
    "ablauf": "d5_ln_glocke",
    "quelle": "D5"
   },

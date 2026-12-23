@@ -4997,7 +4997,7 @@
     [
      1,
      23,
-     "Neuf, lu en entier le 23.12 : « Feierabend » sur Heute, seulement une fois « Vor Ort » dit et la Schicht commencée, jamais en lecture seule ; passe par la même porte que le Plan (planGesten.js praesenz), aucune écriture propre."
+     "Neuf, lu en entier le 23.12 : le bouton « Feierabend » sur Heute : seulement « Vor Ort » déjà dit, Schicht commencée, semaine lue, jamais en lecture seule ; le clic passe par praesenz (planGesten.js), la même porte que le Plan, un seul envoi à la fois ; déjà dit : l'heure, sans bouton."
     ]
    ]
   },
@@ -5412,12 +5412,12 @@
    ]
   },
   "src/modules/ma-profil/ProfilMaquette.jsx": {
-   "lignes": 930,
+   "lignes": 929,
    "tranches": [
     [
      1,
      150,
-     "En-tête (Profil MA palette, logique reprise de MaProfil/MaFahrzeugPanel/MaUnterkunftPanel/MaFahrgemeinschaftPanel, gardes nurLesen/viewAs) et ~45 imports (storage sGet/sSet, files, nachweisStand, nachweisEingangGlocke, push, nichtStoeren, notificationsRepository, fuhrpark, unterkunft, fahrgemeinschaft, profilHilfen, startpunktMeldung, meineMeldungen, profilStil…). Définit WT, tag, glockenMitStand (cloches de l'homme avec état lu, nom du type réclamé, jamais médical), VST, BUERO/NICHT_GESPEICHERT, hook useBuero (matchMedia ≥1024 px), PFS_IC, kleKey, PfIc, WARN, PROTOKOLL, Kopf, puis la signature de ProfilMaquette (l.129, citée D1) et ses premiers états (nurLesenFeld, bad/markBad/klar, sperrHinweis, qn/qd/qf, p1/p2, meineUw, vomServer, meineDok, push). Profil mitarbeiter ; aucune écriture dans la tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "En-tête (Profil MA palette, logique reprise de MaProfil/MaFahrzeugPanel/MaUnterkunftPanel/MaFahrgemeinschaftPanel, gardes nurLesen/viewAs) et ~45 imports (storage sGet/sSet, files, nachweisStand, nachweisEingangGlocke, push, nichtStoeren, notificationsRepository, fuhrpark, unterkunft, fahrgemeinschaft, profilHilfen, startpunktMeldung, meineMeldungen, profilStil…). Définit WT, tag, glockenMitStand (cloches de l'homme avec état lu, nom du type réclamé, jamais médical), VST, BUERO/NICHT_GESPEICHERT, hook useBuero (matchMedia ≥1024 px), PFS_IC, kleKey, PfIc, WARN, PROTOKOLL, Kopf, puis la signature de ProfilMaquette (l.129, citée D1) et ses premiers états (nurLesenFeld, bad/markBad/klar, sperrHinweis, qn/qd/qf, p1/p2, meineUw, vomServer, meineDok, push). Profil mitarbeiter ; aucune écriture dans la tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ],
     [
      151,
@@ -5442,31 +5442,31 @@
     [
      482,
      561,
-     "Rendu : carte PROFILFOTO (input « Foto ändern » → upFoto, bouton « 🗑 Foto entfernen » → fotoWeg l.489), JOSAN FOLGEN (liens sociaux), MEINE LOHNABRECHNUNGEN (liste, pastille « neu », boutons « ansehen »/« Herunterladen », lecture seule), dokBlock « Meine Dokumente » (hors viewAs), MEINE DATEN (Startpunkt/Adresse + « Speichern » → saveStart ; bouton « Änderung melden » l.556 sous ma:profil_p57a qui pose antragVorlageSetzen puis onAntrag(\"sonstige\"), cité D1 ; champ Telefon). Profil mitarbeiter, actions absentes sous nurLesen. Titres de cartes en majuscules en dur sans tt (PROFILFOTO, MEINE LOHNABRECHNUNGEN, MEINE DATEN). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Rendu : carte PROFILFOTO (input « Foto ändern » → upFoto, bouton « 🗑 Foto entfernen » → fotoWeg l.489), JOSAN FOLGEN (liens sociaux), MEINE LOHNABRECHNUNGEN (liste, pastille « neu », boutons « ansehen »/« Herunterladen », lecture seule), dokBlock « Meine Dokumente » (hors viewAs), MEINE DATEN (Startpunkt/Adresse + « Speichern » → saveStart ; bouton « Änderung melden » l.556 sous ma:profil_p57a qui pose antragVorlageSetzen puis onAntrag(\"sonstige\"), cité D1 ; champ Telefon). Profil mitarbeiter, actions absentes sous nurLesen. Titres de cartes en majuscules en dur sans tt (PROFILFOTO, MEINE LOHNABRECHNUNGEN, MEINE DATEN). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ],
     [
      562,
-     641,
-     "Fin de MEINE DATEN (« Speichern » → saveTel) ; carte MEINE NACHWEISE : cartons « Dokument angefordert » (cloches Verwaltung), liste des Nachweise avec état d'échéance, verdict du bureau (nachweisPruefung), conséquences (nachweisFolgeText), boutons « Datei nachreichen » (l.593), « ansehen », « × » → nachweisEntfernen (l.595), formulaire Bezeichnung/Ablaufdatum/Datei + « Speichern » → addQuali, input caché de nachreichen ; carte MEINE UNTERWEISUNGEN & SCHULUNGEN (lecture seule) avec ProfilTeamNachweise hors viewAs. Écritures citées D1, profil mitarbeiter. « · von der Verwaltung » (l.578) et « gültig » (l.583) non traduits. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     640,
+     "Fin de MEINE DATEN (« Speichern » → saveTel) ; carte MEINE NACHWEISE : cartons « Dokument angefordert » (cloches Verwaltung), liste des Nachweise avec état d'échéance, verdict du bureau (nachweisPruefung), conséquences (nachweisFolgeText), boutons « Datei nachreichen » (l.593), « ansehen », « × » → nachweisEntfernen (l.595), formulaire Bezeichnung/Ablaufdatum/Datei + « Speichern » → addQuali, input caché de nachreichen ; carte MEINE UNTERWEISUNGEN & SCHULUNGEN (lecture seule) avec ProfilTeamNachweise hors viewAs. Écritures citées D1, profil mitarbeiter. « · von der Verwaltung » (l.578) et « gültig » (l.583) non traduits. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     642,
-     721,
+     641,
+     720,
      "Carte ANZEIGE (boutons « Hell » l.648 et « Dunkel » l.649 → setUi theme, « A−/A+ » l.655/657 → fsProzent, JosanWahl Schriftart l.662, « Wie im Haus » → wieImHaus) — préférences de l'appareil ; la ligne 649 (Dunkel) n'est PAS citée dans D1 alors que 648 l'est (nonEcriture ma-profil.anzeige) ; carte GEBURTSTAG & NOTFALLKONTAKT (DatumFeld + « Speichern » → saveGeb, Notfall Name/Telefon + « Speichern » → saveNotfall, texte NOTFALL_SICHT_TEXT) ; carte MEINE VERFÜGBARKEIT (21 cases cliquables → cycVerf, affichage seul sous nurLesen, légende) ; début de la carte BENACHRICHTIGUNGEN (hors viewAs). Profil mitarbeiter. Libellés « Hell »/« Dunkel »/« Wie im Haus » non traduits. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     722,
-     791,
+     721,
+     790,
      "Carte BENACHRICHTIGUNGEN : interrupteur Push (→ pushUmschalten), interrupteur « 🌙 Nicht stören außerhalb meiner Schichten » (→ nsUmschalten) ; carte PASSWORT ÄNDERN (hors viewAs : deux champs, « Passwort anzeigen », « Passwort speichern » → savePassword) ; meineMeld/meineFg (lectures sous ma:meine_meldungen) ; carte MEIN FAHRZEUG : chips TÜV/ADAC, boutons « Rückgabe / Protokoll » (ouvre FahrzeugProtokollSheet), « Panne melden » → panneMelden, « Foto zur Panne » (fotosVorbereiten, préparation locale), MeineProtokolle, SchadenMelden (écritures dans son propre module). Profil mitarbeiter ; gardes nurLesen. « Push ist aktiv », « Bei mir », « Kennzeichen », « — kein Fahrzeug — » non traduits. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     792,
-     861,
+     791,
+     860,
      "Formulaire de Fahrzeug-Anfrage (JosanWahl véhicule hors « stillgelegt » sous fuhrpark:audit_fix_1208, Grund obligatoire, « Abbrechen », « Anfrage senden » → anfrageSenden ; sinon bouton « Fahrzeug anfragen ») ; « Meine Meldungen » Fuhrpark (lecture seule), MeineAbzuege (lecture) ; carte MEINE UNTERKUNFT (Belegung, adresse, contact, Baustelle, MaUnterkunftKommendListe, textarea + « Melden » → problemMelden sous meldenZeigen) ; carte MEINE FAHRGEMEINSCHAFT : calcul par Fahrt (binFahrer, eigeneAbsage, eigenZurueck, planNeu, empfangen, statut affiché, abgesprungen sans motif d'autrui). Pas d'écriture nouvelle (déléguée aux gestes cités) ; profil mitarbeiter. Libellé « Grund (Pflicht) » et placeholders non traduits. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     862,
-     930,
+     861,
+     929,
      "Rendu d'une Fahrgemeinschaft : en-tête, Fahrer/Mitfahrer, Abfahrt, Treffpunkt, messages d'Absage, boutons « ✓ Ich komme » (fgKomme l.871), « ↩ Doch nicht mitfahren » (fgZurueck l.872), « ✗ Kann nicht mitfahren » (fgAbsagen l.873), « Problem melden » (fgMelden) ; Handfahrten en lecture ; « Meine Meldungen » FG ; pied (« Ersteinrichtung ansehen », « 🔀 Profil wechseln », « Abmelden »/« Zurück zur Disposition ») ; aktRef (couture de banc exposant les gestes), sUnters, colonnes A/B ou BUERO_SPALTEN, DateiVorschau et FahrzeugProtokollSheet. Écritures citées D1 ; profil mitarbeiter. La couture aktionen expose les gestes au parent (aucun effet en app : App ne passe rien). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -5607,12 +5607,12 @@
    ]
   },
   "src/modules/ma/PsaAusgabeUnterschreiben.jsx": {
-   "lignes": 62,
+   "lignes": 63,
    "tranches": [
     [
      1,
-     62,
-     "Composant « PSA erhalten — bitte unterschreiben » sous psa:ausgabe_signatur_1130 (psaAusgabeAn) : lit les remises (ausgabenLesen), filtre les miennes non signées par maId (meineOffenenAusgaben), bouton « Erhalt bestätigen und unterschreiben » → ausgabeUnterschreiben(id) (l.32, RPC psa_ausgabe_unterschreiben, serveur pose heure et compte), puis mise à jour locale unterschrieben_am. Profil mitarbeiter (sa propre fiche). Aucune cloche vers Verwaltung après signature ; sans person.maId la liste est vide. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     63,
+     "Composant « PSA erhalten — bitte unterschreiben » sous psa:ausgabe_signatur_1130 (psaAusgabeAn) : lit les remises (ausgabenLesen), filtre les miennes non signées par maId (meineOffenenAusgaben), bouton « Erhalt bestätigen und unterschreiben » → ausgabeUnterschreiben(id) (l.32, RPC psa_ausgabe_unterschreiben, serveur pose heure et compte), puis mise à jour locale unterschrieben_am. Profil mitarbeiter (sa propre fiche). Aucune cloche vers Verwaltung après signature ; sans person.maId la liste est vide. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5633,6 +5633,16 @@
      1,
      70,
      "Règles pures de l'audit MA 08.12 (clé ma:audit_fix_1208) : meldungAngenommen/meldungFehler (verdict de la porte d'Antrag), constantes pièce jointe hors réseau (krank/sonstige/vorschuss), glockenTag (ISO → TT.MM.JJJJ), fzQrUrteil (lien profond QR véhicule : oeffnen/fehlt/lesefehler/warten), sitzungsMaIdFuer (maId de la session via verlaufAkteur), texte VORLAGE_LESEFEHLER. Aucune écriture, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/ma/infoSatz.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Neuf, lu en entier le 23.12 : phrases d'INFO-STANDARD pour les écrans du Mitarbeiter (Ist-Zeit fehlt, LN, PSA, Nachweis, Unterweisung, Meldung, Bautagebuch) ; dates en Europe/Berlin, une nuit finit le lendemain ; une valeur absente retire sa partie ; pur, aucune écriture, aucun montant."
     ]
    ]
   },
@@ -6132,7 +6142,7 @@
     [
      1,
      151,
-     "Plan MA (maquette) : imports, MQ2_MANQUE_PLAN, icônes, avFarbe/kuerzel, kartenStatus (entzogen, storniert, abwesend, vorbei, bestätigt, neu zu bestätigen, abgelehnt, unsicher, offen), spanne, zeit. Début de Plan({k}) : états offen/notfall, deep-link de la cloche (schichtZiel → ouvre la Schicht, cible ist/psa) via setState pendant le rendu. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Plan MA (maquette) : imports, MQ2_MANQUE_PLAN, icônes, avFarbe/kuerzel, kartenStatus (entzogen, storniert, abwesend, vorbei, bestätigt, neu zu bestätigen, abgelehnt, unsicher, offen), spanne, zeit. Début de Plan({k}) : états offen/notfall, deep-link de la cloche (schichtZiel → ouvre la Schicht, cible ist/psa) via setState pendant le rendu. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ],
     [
      152,
@@ -6152,12 +6162,12 @@
     [
      616,
      745,
-     "SchichtBlatt suite : Adresse/Auftraggeber, Sakra (tel:+ brut sans normTel l.606, Chat via k.onChat), Team, Material du jour, Arbeit & Sicherung, Kontakte, Hinweise, slots Unterkunft/Richtigstellung ; section Heute : présence Unterwegs/Vor Ort/Feierabend → praesenz l.675 (citée), Sakra « Team melden » anwesend/abwesend → sakraMelden l.690 (citée) ; Nach der Schicht : saisie Ist → saveIst l.712 (citée, fermeture selon zeiten:ist_offen_bis_antwort), LN « entfernen » → lnEntfernen l.721 (cité) et « hochladen ». Le bouton « entfernen » reste offert même quand lnZu (Monat abgeschlossen) — seule une ligne de Verlauf le signale ensuite. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "SchichtBlatt suite : Adresse/Auftraggeber, Sakra (tel:+ brut sans normTel l.606, Chat via k.onChat), Team, Material du jour, Arbeit & Sicherung, Kontakte, Hinweise, slots Unterkunft/Richtigstellung ; section Heute : présence Unterwegs/Vor Ort/Feierabend → praesenz l.675 (citée), Sakra « Team melden » anwesend/abwesend → sakraMelden l.690 (citée) ; Nach der Schicht : saisie Ist → saveIst l.712 (citée, fermeture selon zeiten:ist_offen_bis_antwort), LN « entfernen » → lnEntfernen l.721 (cité) et « hochladen ». Le bouton « entfernen » reste offert même quand lnZu (Monat abgeschlossen) — seule une ligne de Verlauf le signale ensuite. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ],
     [
      746,
      867,
-     "Fin SchichtBlatt : LN « macht der Sakra », PSA & Sicherheit → setPsaq l.743 (state:psaq, cité), sakraTeil, liens « Problem … melden » (setProb, formulaire) / « Kann nicht » → kannNicht l.750 (cité) / Notfall ; pied Ablehnen/Unsicher/(Neu) bestätigen l.756-758 (cités). NotfallBlatt : 112, Geschäftsführung (tel normTel), « Meinen Standort senden » l.778 (cité). ProblemBlatt « Jetzt melden » → sendProblem l.802 (cité). LnBlatt : input fichier → upLn l.816 et « Datei wählen & hochladen » l.837 (cités), bornes de semaine et erreur bis<von. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Fin SchichtBlatt : LN « macht der Sakra », PSA & Sicherheit → setPsaq l.743 (state:psaq, cité), sakraTeil, liens « Problem … melden » (setProb, formulaire) / « Kann nicht » → kannNicht l.750 (cité) / Notfall ; pied Ablehnen/Unsicher/(Neu) bestätigen l.756-758 (cités). NotfallBlatt : 112, Geschäftsführung (tel normTel), « Meinen Standort senden » l.778 (cité). ProblemBlatt « Jetzt melden » → sendProblem l.802 (cité). LnBlatt : input fichier → upLn l.816 et « Datei wählen & hochladen » l.837 (cités), bornes de semaine et erreur bis<von. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6282,22 +6292,22 @@
     [
      1,
      211,
-     "En-tête et imports (stundenNachFiche, woche, spiegel, maRecht, maLohnSicht, verwaltung, abwesenheit, zeitMeldung, kontoErklaerung) ; constantes SRC/icônes ; fonctions pures exportées urlaubVerplant, wirdGeprueft, konstatWartet, stundenSumme, zeile (source Ist/korr/pruef/plan/geplant/konstat, istFehlt) ; StdRow et WeekChart (SVG). Composant Stunden (profil mitarbeiter, écran « Stunden ») : lectures seules sGetStand state:antraege / state:buero (marque « Nicht gelesen » si tombée) et sGet state:antraege pour MeineMeldungen ; calcule rows, boden (maTagesBoden), sommes du mois, miss (Ist fehlt hors mois clos), proWoche. Aucune écriture dans la tranche. Bizarrerie : l'effet de lecture dépend de vwMa.urlaubKonto (relit Anträge/Büro à chaque changement du compte). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "En-tête et imports (stundenNachFiche, woche, spiegel, maRecht, maLohnSicht, verwaltung, abwesenheit, zeitMeldung, kontoErklaerung) ; constantes SRC/icônes ; fonctions pures exportées urlaubVerplant, wirdGeprueft, konstatWartet, stundenSumme, zeile (source Ist/korr/pruef/plan/geplant/konstat, istFehlt) ; StdRow et WeekChart (SVG). Composant Stunden (profil mitarbeiter, écran « Stunden ») : lectures seules sGetStand state:antraege / state:buero (marque « Nicht gelesen » si tombée) et sGet state:antraege pour MeineMeldungen ; calcule rows, boden (maTagesBoden), sommes du mois, miss (Ist fehlt hors mois clos), proWoche. Aucune écriture dans la tranche. Bizarrerie : l'effet de lecture dépend de vwMa.urlaubKonto (relit Anträge/Büro à chaque changement du compte). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ],
     [
      212,
      419,
-     "Suite de Stunden : ws (wochenRaster), proMonat, Urlaubskonto (urlaubMaKonto, Anspruch, genommen, Übertrag, Rest, verplant), Stundenkonto (stundenkontoSoll + Gutschrift, saldo, « Nicht gelesen »), explication M9 (kontoWochen/kontoLuecken). Rendu : held avec flèches Vormonat/Nächster Monat, KPI (bouton « Jetzt nachtragen » ouvre le Tag), Verlauf Tag/Woche/Monat, carte Urlaub avec boutons « Urlaub beantragen » (onUrlaub → AntragModal d'App.jsx), « Tag nachmelden », « Welche Wochen? ». Feuilles : TagBlatt (« Zeiten erfassen »/« Im Plan öffnen » → navigation onZuSchicht l.364, pas d'écriture locale), NachmeldenForm/ReklamierenForm l.385/386 qui écrivent via la porte onMeldung (App.jsx, citées dans D1). Aucune écriture directe ; l.232/234 citent des numéros de ligne périmés (l.226/l.225 au lieu de 230/229) ; KPI Stundenkonto prend la classe « g » quand saldo>=0 même si « Nicht gelesen ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Suite de Stunden : ws (wochenRaster), proMonat, Urlaubskonto (urlaubMaKonto, Anspruch, genommen, Übertrag, Rest, verplant), Stundenkonto (stundenkontoSoll + Gutschrift, saldo, « Nicht gelesen »), explication M9 (kontoWochen/kontoLuecken). Rendu : held avec flèches Vormonat/Nächster Monat, KPI (bouton « Jetzt nachtragen » ouvre le Tag), Verlauf Tag/Woche/Monat, carte Urlaub avec boutons « Urlaub beantragen » (onUrlaub → AntragModal d'App.jsx), « Tag nachmelden », « Welche Wochen? ». Feuilles : TagBlatt (« Zeiten erfassen »/« Im Plan öffnen » → navigation onZuSchicht l.364, pas d'écriture locale), NachmeldenForm/ReklamierenForm l.385/386 qui écrivent via la porte onMeldung (App.jsx, citées dans D1). Aucune écriture directe ; l.232/234 citent des numéros de ligne périmés (l.226/l.225 au lieu de 230/229) ; KPI Stundenkonto prend la classe « g » quand saldo>=0 même si « Nicht gelesen ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/maDesign2/stunden/gemeldet.js": {
-   "lignes": 29,
+   "lignes": 31,
    "tranches": [
     [
      1,
-     29,
-     "Fonction pure gemeldeteZeit(befund,e) : lit befund.istFuer(e) et rend {von,bis} de la Meldung déclarée par le Mitarbeiter (st offen + meldung), null sinon ; sert la ligne « wird geprüft » de Stunden. Aucune écriture, aucun droit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     31,
+     "Fonction pure gemeldeteZeit(befund,e) : lit befund.istFuer(e) et rend {von,bis} de la Meldung déclarée par le Mitarbeiter (st offen + meldung), null sinon ; sert la ligne « wird geprüft » de Stunden. Aucune écriture, aucun droit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6657,7 +6667,7 @@
     [
      1,
      22,
-     "Neuf, lu en entier le 23.12 : la copie de la présence tout de suite, puis state:anwesen relu une fois ; lecture tombée, la copie reste ; aucune écriture serveur."
+     "Neuf, lu en entier le 23.12 : relit une fois state:anwesen à l'ouverture de Team et du Check-in ; lecture tombée : la copie du même compte reste ; aucune écriture au magasin."
     ]
    ]
   },
@@ -6667,7 +6677,7 @@
     [
      1,
      15,
-     "Neuf, lu en entier le 23.12 : « Vor Ort » offert à partir de trois heures avant le début ; sans heure lisible, jamais « trop tôt » ; pur."
+     "Neuf, lu en entier le 23.12 : « Vor Ort » offert à partir de 3 heures avant le début ; plus tôt, la phrase dit l'heure ; heure illisible : jamais « trop tôt » ; pur."
     ]
    ]
   },

@@ -427,7 +427,7 @@
     [
      1,
      110,
-     "« Heute zu tun » (pur) : range en une liste ce que tafel() et abgleichGesamt() disent (Besetzung abweicht/leer, plan à renouveler, à lire, Projektierung im Entwurf, wartet auf Planprüfung, Schicht ohne SiPla, Plan läuft ab), trié par date puis RANG, regroupé par plan/Kasten. C'est exactement la liste d'ÉVÉNEMENTS détectables du module — mais elle ne sert qu'à l'écran d'accueil, rien ne l'émet en cloche ni ne lance un Ablauf."
+     "« Heute zu tun » (pur) : range en une liste ce que tafel() et abgleichGesamt() disent (Besetzung abweicht/leer, plan à renouveler, à lire, Projektierung im Entwurf, wartet auf Planprüfung, Schicht ohne SiPla, Plan läuft ab), trié par date puis RANG, regroupé par plan/Kasten. C'est exactement la liste d'ÉVÉNEMENTS détectables du module — mais elle ne sert qu'à l'écran d'accueil, rien ne l'émet en cloche ni ne lance un Ablauf. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
