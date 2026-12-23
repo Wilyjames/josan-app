@@ -167,8 +167,8 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
     fehlendeQuellen: fenster ? fehlendeQuellen : null, horizont: fenster };
   if (!fenster || fehlendeQuellen.length) return { stand, katalog: null, faelle: null, pruefungOffen: null, heute: null };
 
-  const regime = dokumentRegel(stammdaten);
-  const katalog = katalogAusHaus({ dokumentTypen: verwaltung.dokumentTypen, einstellungen: { ...(stammdaten && typeof stammdaten === "object" ? stammdaten : {}), dokumentRegel: regime } });
+  const typen = beurteilbareTypen(verwaltung.dokumentTypen), regime = dokumentRegel(stammdaten);   // M2 23.12.2026 : un type dont les pièces sont retirées à ce profil ne se juge pas ici
+  const katalog = katalogAusHaus({ dokumentTypen: typen, einstellungen: { ...(stammdaten && typeof stammdaten === "object" ? stammdaten : {}), dokumentRegel: regime } });
   const lesung = leseDatencenter({
     quellen: { verwaltung: mitPlanPieces(verwaltung), mitarbeiter, _stand: { gelesenAm: stand.jetzt, fehlendeQuellen: [] } },
     weeks, register: Array.isArray(register) ? register : [], zeiger: Array.isArray(zeiger) ? zeiger : [],
@@ -181,12 +181,12 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
   for (const e of einsaetze) {
     const p = personVon(e, mitarbeiter);
     if (!p) { ohnePerson += 1; continue; }
-    const d = deckungAusLesung({ eintraege: lesung.eintraege, stand: lesung.stand, typen: verwaltung.dokumentTypen,
+    const d = deckungAusLesung({ eintraege: lesung.eintraege, stand: lesung.stand, typen,
       regime, autoritaet: katalog.anforderungen.find((a) => a.familie === "dokument")
         ? katalog.anforderungen.find((a) => a.familie === "dokument").autoritaet : null,
       ziel: { art: "person", id: p.id }, stichtag: e.tag, funktionen: einsatzFunktionen(e, p.ma, verwaltung.maFunktionen), zugriff });
     for (const roh of d.ergebnisse) {
-      const r = wieDieTuer(roh, hauptAn, verwaltung.dokumentTypen, e, p, verwaltung.maFunktionen);
+      const r = wieDieTuer(roh, hauptAn, typen, e, p, verwaltung.maFunktionen);
       if (!r.nichtAnwendbar && r.ergebnis === DECKUNG.PRUEFUNG && r.blockierend === true) {
         const code = r.anforderung.code, key = `${p.id}|${code}`;
         if (!jePruefung.has(key)) jePruefung.set(key, { maId: p.id, person: p.name, code,
@@ -206,7 +206,7 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
           maId: p.id, person: p.name, code, bezeichnung: r.anforderung.bezeichnung || code,
           regelVersion: katalog.anforderungen.find((a) => a.code === code)
             ? katalog.anforderungen.find((a) => a.code === code).regelVersion : null,
-          autoritaet: r.anforderung.autoritaet, ergebnis: r.ergebnis, blockierend: r.blockierend === true, ...(medizinTyp(verwaltung.dokumentTypen, code, r.anforderung.bezeichnung) ? { medizinisch: true } : null),
+          autoritaet: r.anforderung.autoritaet, ergebnis: r.ergebnis, blockierend: r.blockierend === true, ...(medizinTyp(typen, code, r.anforderung.bezeichnung) ? { medizinisch: true } : null),
           ersteSchicht: { tag: e.tag, baustelle: e.baustelle, funktion: e.funktion, einsatzId: e.einsatzId },
           schichten: [],
           frist: r.fehlend && r.fehlend[0] && r.fehlend[0].bis ? r.fehlend[0].bis : null,
@@ -331,7 +331,7 @@ export function pflichtVorEinsatzFuerSchale({ verwaltung = null, stammdaten = nu
 let gemerkt = null;
 function lageGemerkt(a) {
   const v = a.verwaltung || {};
-  const k = [v.maDokumente, v.dokumentTypen, v.maFunktionen, a.mitarbeiter, a.weeks, a.stammdaten, isoDay(a.jetzt), readFromKarte(), plansperreHauptAn()];
+  const k = [v.maDokumente, v.dokumentTypen, v.maFunktionen, a.mitarbeiter, a.weeks, a.stammdaten, isoDay(a.jetzt), readFromKarte(), plansperreHauptAn(), medizinVerdeckt()];
   if (!gemerkt || gemerkt.k.some((x, i) => x !== k[i])) gemerkt = { k, lage: personenDeckungsLage(a) };
   return gemerkt.lage;
 }
@@ -379,4 +379,4 @@ export function radarAusLage(lage) {
   }
   return heute.size;
 }
-import { medizinTyp } from "../zwillingNeu/kern/nachweisName.js"; import { readFromKarte } from "../../lib/schalterKarte.js";   // en bas : aucune ligne décalée
+import { medizinTyp } from "../zwillingNeu/kern/nachweisName.js"; import { beurteilbareTypen, medizinVerdeckt } from "../verwaltung/medizinUrteil.js"; import { readFromKarte } from "../../lib/schalterKarte.js";   // en bas : aucune ligne décalée
