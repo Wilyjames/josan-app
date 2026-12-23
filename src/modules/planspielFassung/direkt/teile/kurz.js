@@ -12,6 +12,7 @@ const worte = (n, trenner) => String(n || '').split(trenner).filter((x) => x.len
 export const namenAus = (mitarbeiter, traeger) => [...new Set([...(mitarbeiter || []).flatMap((m) => worte(m.name || m.n, /[ ,]+/)), ...(traeger || []).flatMap((t) => worte(t.name, /[ ,._@-]+/))])].sort((a, b) => b.length - a.length)
 export const teil = {
   name: 'kurz', braucht: ['ST'], liefert: ['kurz', 'leise', 'NAMEN', 'TRAEGER', 'ZPT'],
+  nurWert: true,   // ne lit que ST : une réponse à une Schicht ne le concerne pas
   tabellen: ['profiles', 'zwilling_profil_traeger', 'app_state#app:stammdaten'],
   async rechne(K) {
     const { data, error } = await K.sb.rpc('zwilling_traeger_lesen', {})

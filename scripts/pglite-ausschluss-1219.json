@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1724,
+ "anzahl": 1726,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -170,6 +170,7 @@
   "src/__tests__/c14-securite-1217/3-hand-beweis-pglite.test.js",
   "src/__tests__/c19-sperre-1217/sperre-folgt-pglite.test.js",
   "src/__tests__/c2-besoins-i166c-1219/prognose-ist-felder-pglite.test.js",
+  "src/__tests__/c2-direkt-serveur-1223/fassung-ablegen-pglite.test.js",
   "src/__tests__/c2-ersatz-schicht-1222/ersatz-schicht-1222-pglite.test.js",
   "src/__tests__/c2-garde-ausfuehrung-ma-1219/garde-ausfuehrung-ma-pglite.test.js",
   "src/__tests__/c2-konzept-rechte-1222/baustelle-rechte-pglite.test.js",
@@ -1514,6 +1515,7 @@
   "src/modules/planspiel1215/gesten/__tests__/gesten-soll-a2-1217-pglite.test.js",
   "src/modules/planspiel1215/host/plan1222/regler/__tests__/frist-wirkung-1222-pglite.test.js",
   "src/modules/planspiel1215/host/plan1222/regler/__tests__/serveur-1222-pglite.test.js",
+  "src/modules/planspielFassung/direkt/__tests__/erinnerungen-zurueck-pglite.test.js",
   "src/modules/planspielFassung/direkt/__tests__/fakten-1223-pglite.test.js",
   "src/modules/planspielFassung/direkt/__tests__/ged-zahlen-pglite.test.js",
   "src/modules/planspielFassung/direkt/__tests__/kom-pglite.test.js",

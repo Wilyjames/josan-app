@@ -20,9 +20,9 @@ let bau, KERN
 beforeAll(async () => { bau = await kernBauen(); KERN = vm.runInNewContext(bau.code + ';KERN', { Intl, Date, Map, Set, TextEncoder, console }); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze }) }, 60000)
 afterAll(() => { _readFromFuerBank({}); _werkzeugeLeeren() })
 
-const zahlen = (r) => JSON.parse(JSON.stringify(r.gelesen ? { v: r.lage.vorher, d: r.lage.danach, kette: r.kette, ohne: r.ohneOption, o: r.optionen.map((o) => [o.titel, o.satz, o.minutenGerettet, o.minutenSicher, o.minutenOffen, o.schritte.map((s) => s.text)]) } : r.grund))
-function beide(karte, ereignis, opt) {
-  _readFromFuerBank(karte); const st = voll(), w = weltLesen(st, [MO]), jetzt = KERN.berlinMinuten(DI, '06:00'), namen = Object.fromEntries(w.namen); expect(w.gelesen).toBe(true)
+const zahlen = (r) => JSON.parse(JSON.stringify(r.gelesen ? { v: r.lage.vorher, d: r.lage.danach, kette: r.kette, ohne: r.ohneOption, o: r.optionen.map((o) => [o.titel, o.satz, o.minutenGerettet, o.minutenSicher, o.minutenOffen, o.warum, o.schritte.map((s) => s.text)]) } : r.grund))
+function beide(karte, ereignis, opt, mehr) {
+  _readFromFuerBank(karte); const st = voll(mehr), w = weltLesen(st, [MO]), jetzt = KERN.berlinMinuten(DI, '06:00'), namen = Object.fromEntries(w.namen); expect(w.gelesen).toBe(true)
   const roh = { welt: { ...w.welt, schalter: kernSchalter(readFromKarte()) }, namen, fremd: w.fremd, schein: scheinZeiten(IDS, (id, t) => scheinVon(st, t)(id), [...w.welt.engagements.map((e) => e.segment.bis), KERN.berlinMinuten(SO, '23:59')]), mehrdeutig: [...w.mehrdeutig], nichtGelesen: w.nichtGelesen }
   // les identifiants gardent leur ordre : p1 … → p000 …
   const Z = JSON.parse(JSON.stringify(kernWelt(roh, { heute: DI, jetzt, wk: 'x', haeuser: { ma: IDS.map((n) => ({ n })), bs: [] }, kennung: {}, stamm: IDS.map((id) => ({ id })), tarif: {} })))
@@ -42,6 +42,10 @@ describe('planspielFassung · direkt · kern.js der Seite', () => {
     for (const p of IDS) it(`${name}: fällt ${p} aus, rechnen Seite und App dasselbe`, () => { const [a, s] = beide(karte, p, { anzahl: 3 }); expect(s).toEqual(a) })
     it(`${name}: die ganze Woche`, () => { const [a, s] = beide(karte, null, { umfang: 'alle', anzahl: 3 }); expect(s).toEqual(a); expect(typeof a).toBe('object') })
   }
+  it('im Warum steht ein Name, nie die Kennung', () => {
+    const r = IDS.map((p) => beide(KARTE, p, { anzahl: 3 }, { verf: Object.fromEntries(IDS.map((id) => [id, { [MI]: '' }])) })), t = r.flatMap(([, s]) => s.o.flatMap((o) => o[5])).join(' '); for (const [a, s] of r) expect(s).toEqual(a)
+    expect(t).toMatch(/noch zu bestätigen: Person p\d \(/); expect(t).not.toMatch(/[:;] p\d+ \(/i)
+  })
   it('ohne Schalter in Z_kern stünde die Seite auf „aus“: die Übergabe wirkt', () => {
     _readFromFuerBank({ ...KARTE, ...alleAn }); expect(Object.keys(kernSchalter(readFromKarte())).length).toBe(KERN_SCHALTER.length); expect(kernSchalter({ fremd: 'an' })).toEqual({})
   })

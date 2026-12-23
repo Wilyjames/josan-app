@@ -5,6 +5,7 @@ import path from 'node:path'
 import { teilFehler } from '../lauf.js'
 import { kontextNeu } from '../kontext.js'
 import { fahrzeugZu, uuidTeil, laufendVon } from '../ablaufBauen.js'
+import { akteurLeserSetzen } from '../../../../lib/akteurKarte.js'
 import { teil } from '../teile/ablaufBild.js'
 import { teil as katalog } from '../teile/ablaufKatalog.js'
 const aufruf = vi.hoisted(() => vi.fn())
@@ -12,11 +13,11 @@ vi.mock('../../../../lib/vernetzung/leserRpc.js', async (echt) => ({ ...(await e
 const SCHRITT = { nr: 1, titel: 'Prüfen', profile: ['fuhrpark'], position: '1/1', von: 1 }
 const punkt = (id, frist = null) => ({ id, ablauf: 'fahrzeug_schaden', schritt: SCHRITT, schritte: [SCHRITT], seit: '2026-12-30', zustand: 'offen', motive: [], traeger: null, frist })
 const MODELL = { id: 'fahrzeug_schaden', name: 'Fahrzeugschaden (Ergänzung zur Kette)', ort: null, schritte: [] }
-async function rechnen(ABL, innen = vi.fn()) {
-  const K = kontextNeu({ jetzt: Date.UTC(2027, 0, 1, 9), profil: 'chefin' }); for (const [k, v] of Object.entries({ ABL: { modelle: [MODELL], links: [], ...ABL }, Q: {}, IQ: {}, I: { innenLesen: innen }, ...(await katalog.rechne()) })) K.werte.set(k, v)
+async function rechnen(ABL, innen = vi.fn(), sb = null) {
+  const K = kontextNeu({ sb, jetzt: Date.UTC(2027, 0, 1, 9), profil: 'chefin' }); for (const [k, v] of Object.entries({ ABL: { modelle: [MODELL], links: [], ...ABL }, Q: {}, IQ: {}, I: { innenLesen: innen }, ...(await katalog.rechne()) })) K.werte.set(k, v)
   return { ...(await teil.rechne(K)), innen }
 }
-beforeEach(() => { aufruf.mockReset(); aufruf.mockResolvedValue({ stufen: {} }) })
+beforeEach(() => { akteurLeserSetzen(() => ({ drole: 'chefin' })); aufruf.mockReset(); aufruf.mockResolvedValue({ stufen: {} }) })
 
 describe('planspielFassung · direkt · ablaufBild', () => {
   it('Woche und Tag kommen aus der Uhr der Lesung, auch am Jahreswechsel', async () => {
@@ -29,6 +30,10 @@ describe('planspielFassung · direkt · ablaufBild', () => {
     const id = (await katalog.rechne()).KH.ablaeufe[3].id; aufruf.mockResolvedValue({ stufen: { [id]: { stufe: 2, quelle: 'eigen' } } })
     expect((await rechnen({ punkte: [] })).ABLAEUFE.katalog.filter((x) => x.st != null).map((x) => [x.id, x.st])).toEqual([[id, 2]])
     aufruf.mockRejectedValue(new Error('Nicht freigegeben.')); const { ABLAEUFE: A } = await rechnen({ punkte: [] }); expect(A.katalog.some((x) => 'st' in x)).toBe(false); expect(A.nichtGelesen).toEqual(['Stufen der Abläufe'])
+  })
+  it('noch kein Akteur bekannt: keine Wartezeit, der Server antwortet selbst, eine Ablehnung wird gesagt', async () => {
+    akteurLeserSetzen(null); const id = (await katalog.rechne()).KH.ablaeufe[3].id, rpc = vi.fn().mockResolvedValueOnce({ data: { stufen: { [id]: { stufe: 1 } } }, error: null }).mockResolvedValueOnce({ data: null, error: { code: '42501' } })
+    expect((await rechnen({ punkte: [] }, vi.fn(), { rpc })).ABLAEUFE.katalog.find((x) => x.id === id).st).toBe(1); expect(aufruf).not.toHaveBeenCalled(); expect((await rechnen({ punkte: [] }, vi.fn(), { rpc })).ABLAEUFE.nichtGelesen).toEqual(['Stufen der Abläufe'])
   })
   it('das Fahrzeug eines Vorgangs: gefunden über seine Kennung, und nur dann wird der Fuhrpark gelesen', async () => {
     const objekte = [{ art: 'fahrzeug', id: 'f1', name: 'Bus 1', enthaelt: ['fahrzeug:a'] }, { art: 'fahrzeug', id: 'f2', name: 'Bus 2', enthaelt: ['panne:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'] }], innen = vi.fn().mockResolvedValue({ modell: { modell1222: { objekte } } })
