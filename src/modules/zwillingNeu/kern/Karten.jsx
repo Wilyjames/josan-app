@@ -60,7 +60,7 @@ export function ZnBlatt({ eintrag: e, tun, tunTeil = null, onZu }) {
 /** Une chose à faire, en UNE ligne (Chef, 23.12., 19:40 : rien n'encombre la page) : titre court, jour, lieu ; trait rouge = urgent ; un bouton court.
  *  Toucher la ligne ouvre la feuille avec la grande carte. `erste` : son bouton est le bouton principal de l'écran. */
 export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
-  const [auf, setAuf] = useState(false), tunTeil = (x) => hin(oeffnen, x, sucheVon(x)), tun = () => tunTeil(e), neben = [kurzTag(e), ortVon(e)].filter(Boolean).map((x) => ` · ${tt(x)}`).join(""), titel = tt(kurzTitel(e));
+  const [auf, setAuf] = useState(false), tunTeil = (x) => hin(oeffnen, x, sucheVon(x)), tun = () => tunTeil(e), neben = [kurzTag(e).replace(/ /g, "\u00a0"), ortVon(e)].filter(Boolean).map((x) => ` ·\u00a0${tt(x)}`).join(""), titel = tt(kurzTitel(e));
   return (
     <li className="zn-zeile" data-ton={tonVon(e)} data-eintrag={e.id}>
       <button type="button" className="zn-zeile-text" aria-haspopup="dialog" onClick={() => setAuf(true)}><span><strong>{titel}</strong>{neben}</span></button>
