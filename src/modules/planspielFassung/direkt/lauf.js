@@ -103,7 +103,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
   // l'ancienne valeur ne passe pas pour une lecture fraîche : elle est retirée, gardée à part avec SON heure
   const weg = (t) => { for (const w of t.liefert) neuWert.add(w); K.spuren.delete(t.name); for (const w of t.liefert) if (K.werte.has(w)) { K.letzte.set(w, { wert: K.werte.get(w), gelesen: K.zeiten.get(w) ?? null }); K.werte.delete(w); K.zeiten.delete(w) } }
   const zu = () => !!(abbruch && abbruch.aborted), Z = zeuge ? zeuge() : null
-  K.selbstLeer = Z ? new Map() : null   // Teil → les clés tombées dans sa valeur, dites par lui (kopieSelbst) ; null : personne n'a regardé
+  K.selbstLeer = Z ? ('selbstLeer' in K && K.selbstLeer) || new Map() : null   // (le second temps d'une ouverture garde ce que le premier a dit) Teil → les clés tombées dans sa valeur, dites par lui (kopieSelbst) ; null : personne n'a regardé
   // l'écran est-il figé ? un battement toutes les 25 ms ; le plus long silence est compté aux Teile qui tournaient
   let schlag = Date.now(); const stauen = () => { const n = Date.now(), s = n - schlag - 25; schlag = n; if (s > 0) for (const m of laeuft.values()) m.stau = Math.max(m.stau, s) }
   const puls = setInterval(() => { stauen(); if (Z) Z.schau() }, 25)
@@ -115,7 +115,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
       if (zu()) { setz(t, { zustand: 'abgebrochen', ms: Date.now() - t1 }); return }
       const kopie = Z ? Z.fuer(t, t1) : []; if (kopie.length) throw kopieFehler(kopie)
       const luecke = Z && Z.selbst ? Z.selbst(t) : []   // il l'a dit lui-même : lu, mais à relire
-      if (luecke.length) K.selbstLeer.set(t.name, luecke)
+      if (luecke.length) K.selbstLeer.set(t.name, luecke); else if (K.selbstLeer) K.selbstLeer.delete(t.name)
       const leer = t.liefert.filter((w) => r[w] === undefined)
       if (leer.length) throw new Error('nicht geliefert: ' + leer.join(', '))
       // l'app a avalé une lecture dont ce Teil dépend : il n'est pas lu. La dernière bonne valeur tient, avec son heure

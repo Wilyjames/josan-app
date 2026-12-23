@@ -5,10 +5,12 @@ import { RESSOURCEN_TABELLEN } from '../ressourcen.js'
 export const SCHLUESSEL = Object.freeze([...RESSOURCEN_TABELLEN.map((t) => t.replace(/^app_state#/, '')), 'app:stammdaten', 'plan:*'])
 export const teil = {
   name: 'wege', eilig: true, braucht: ['RESS'], liefert: ['WEGE'], tabellen: [],
+  // eine Lesung ist gefallen: er wird von selbst noch einmal gefragt (dauerlauf.js). RESS kann danach gleich sein ; ohne das bliebe „nicht gelesen“ stehen
+  nochmal: (r) => r.WEGE.gefallen === true,
   async rechne(K) {
     const { leseFehlerFuer } = await import('../../../../lib/leseFehler.js'), davor = K.werte.get('WEGE') || (K.letzte && (K.letzte.get('WEGE') || {}).wert) || null
-    const jetzt = abdruck(K.RESS, { heute: K.heute, montag: K.montag }), fehlt = !jetzt.schichten || Object.values(jetzt.dinge).some((d) => !d) || !!leseFehlerFuer(SCHLUESSEL), um = new Date(K.jetzt).toISOString()
-    if (fehlt) return { WEGE: { um, l: [], basis: davor && davor.basis ? davor.basis : null, nichtGelesen: true } }
+    const jetzt = abdruck(K.RESS, { heute: K.heute, montag: K.montag }), gefallen = !!leseFehlerFuer(SCHLUESSEL), fehlt = !jetzt.schichten || Object.values(jetzt.dinge).some((d) => !d) || gefallen, um = new Date(K.jetzt).toISOString()
+    if (fehlt) return { WEGE: { um, l: [], basis: davor && davor.basis ? davor.basis : null, nichtGelesen: true, ...(gefallen ? { gefallen } : {}) } }
     return { WEGE: { um, l: wege(davor && davor.basis, jetzt), basis: jetzt, nichtGelesen: false } }
   },
 }

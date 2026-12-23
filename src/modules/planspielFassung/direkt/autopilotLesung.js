@@ -4,6 +4,7 @@
 // Deshalb zählt die älteste Lesung in der ganzen Kette seines Bedarfs, nicht die Uhr des letzten Bauers.
 import { ordnen } from './lauf.js'
 import { schluesselVon, deckt } from './frisch.js'
+import { wortFuer } from './gefallen.js'
 
 /** Worauf er steht. Fälle und Abläufe sind eigens genannt: Der Bauer „rest“ liefert D2 auch ohne sie (`gern`), dann fehlt dem Autopiloten trotzdem der Boden. */
 export const AUTOPILOT_BRAUCHT = Object.freeze({ FAELLE: 'Fälle', ABLAEUFE: 'Abläufe', D2: 'Stand der Seite', Z_kern: 'Rechenkern', Z_ged: 'Rechte und Regeln' })
@@ -49,6 +50,11 @@ function quellenStand(liste) {
   return { alt, fehlt }
 }
 /**
+ * Ein Teil darf sich trotz gefallener Tabelle liefern (gefallen.js: erste Öffnung, oder nach fünf Minuten). Die Seite sagt dann, was fehlt ; der Autopilot aber steht darauf nicht.
+ * „quellen“ sagt seine Funktionen selbst (QSTAND, oben) ; ein geerbter Name ohne eigene Quelle steht über seine Zutat in der Kette.
+ */
+const unvollstaendig = (K, t, n) => (((K.luecken && K.luecken.get(n)) || []).filter((x) => !(t && t.sagtSelbst === 'rpc' && x.startsWith('rpc:'))).map((x) => wortFuer(x) || 'weitere Angaben'))
+/**
  * Was die Seite bekommt, NACHDEM sie die neuen Daten zeigt: AUTO.lesung(lesungFuerAutopilot(K, teile, …)). Nur Zeiten und Wörter, keine Daten.
  * `gefallen`: Name → Wörter der Lesungen, die beim Rechnen dieses Namens gefallen waren. `autopilotLesungNeu` führt sie über die Durchgänge.
  */
@@ -57,7 +63,7 @@ export function lesungFuerAutopilot(K, teile, { braucht = AUTOPILOT_BRAUCHT, gut
   const o = ordnen(teile), fehlt = new Set(), q = quellenStand(K.werte.get('QSTAND')); let alt = q.alt
   for (const [name, w] of Object.entries(braucht)) { const z = wahreLesung(K, teile, name, o), gut = gutVon[name]; if (z == null || (gut && !gut(K.werte.get(name)))) fehlt.add(w); else alt = Math.min(alt, z) }
   for (const w of q.fehlt) fehlt.add(w)
-  const gesehen = new Set(), geh = (n) => { if (gesehen.has(n)) return; gesehen.add(n); for (const w of gefallen.get(n) || []) fehlt.add(w); const t = o.von.get(n); if (t) [...(t.braucht || []), ...(t.gern || [])].forEach(geh) }
+  const gesehen = new Set(), geh = (n) => { if (gesehen.has(n)) return; gesehen.add(n); for (const w of gefallen.get(n) || []) fehlt.add(w); const t = o.von.get(n); for (const x of unvollstaendig(K, t, n)) fehlt.add(x); if (t) [...(t.braucht || []), ...(t.gern || [])].forEach(geh) }
   Object.keys(braucht).forEach(geh)
   return { gelesen: alt === Infinity ? null : alt, fehlt: [...fehlt] }
 }
