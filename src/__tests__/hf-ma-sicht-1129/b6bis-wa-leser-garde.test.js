@@ -106,6 +106,7 @@ export const LESER = {
   "src/modules/planspiel1215/host/innenW3Lesen1222.js": [2, "objet", "23.12 : lit state:wa entière et la passe telle quelle à unbestaetigteZeilen (lecteur classé) ; ne lit aucune clé lui-même"],
   // ---- scripts --------------------------------------------------------------------------------------------
   "scripts/rechte/zurueck-auf-27-10.mjs": [1, "nennt", "liste"],
+  "scripts/srv2-schnell/messen17.mjs": [1, "nennt", "23.12 (SRV2) : mesure de vitesse d'une vue du serveur, monde inventé ; compte des lignes, ne montre aucune valeur"],
   "scripts/v10/balayage/excel-import-zuruecknehmen.mjs": [3, "nom", "SIDECAR_MAP_KEYS : retire « <tag>_… » ET « <tag>#… » (L1 30.11, l.229) : la clé « # » part avec la semaine retirée, plus orpheline (hier : limite signalée) ; ne lit pas la valeur — M9, fusion b6bis-l1-garde"],
   "scripts/v10/balayage/reset-september.mjs": [2, "nom", "par le nom (minuscules)"],
   "scripts/v10/balayage/staging-sol.mjs": [1, "nennt", "liste"],
