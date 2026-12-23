@@ -49,7 +49,7 @@ async function pasBauen(aktion, i, p0) {
   const setzen = (stand, grund) => { pas.stand = stand; pas.grund = grund; return pas; };
   if (fehlt.length) { pas.satz = h.titel; pas.schirm = { ziel: h.ziel(w, null), name: h.zielName }; pas.fehlt = fehlt; return setzen(STAND.fehlt, "Es fehlt noch eine Angabe."); }
   const bereich = h.bereichVon ? h.bereichVon(w) : h.bereich;
-  if (bereich && !p.darf(bereich, p.wer().drole)) { satzSetzen(null); return setzen(STAND.ohneRecht, `Dein Profil darf « ${p.bereichName(bereich)} » nicht ändern.`); }
+  if (bereich && !p.darf(bereich, p.wer().drole)) { satzSetzen(null); return setzen(STAND.ohneRecht, `Dein Profil darf „${p.bereichName(bereich)}“ nicht ändern.`); }
   const lage = await lesenSicher(h, w, p);
   satzSetzen(lage, lage && h.vorschau ? await h.vorschau(w, lage, p).catch(() => null) : null); pas.lage = lage;
   if (!lage) return setzen(STAND.nichtGelesen, "Der Stand ist nicht gelesen. Ohne ihn wird nichts geändert.");
@@ -117,7 +117,7 @@ export async function handAusfuehren(plan, { ja = false, ohne: ohne0 = [], zuges
   const ohne = geht ? (plan.schritte || []).filter((s) => s.stand === STAND.bereit && !geht.ids.has(s.id)).map((s) => s.id) : ohne0;
   const weg = new Set(ohne), aus = (plan.schritte || []).map((s) => ({ ...s, ergebnis: null }));
   const dran = aus.filter((s) => s.stand === STAND.bereit && !weg.has(s.id));
-  for (const s of aus) if (weg.has(s.id)) { s.stand = STAND.ausgelassen; s.grund = geht && geht.wartet.has(s.id) ? `Wartet auf « ${geht.wartet.get(s.id)} ».` : geht && !ohne0.includes(s.id) ? "Ohne dein neues Ja nicht gemacht." : "Von dir weggelassen."; }
+  for (const s of aus) if (weg.has(s.id)) { s.stand = STAND.ausgelassen; s.grund = geht && geht.wartet.has(s.id) ? `Wartet auf „${geht.wartet.get(s.id)}“.` : geht && !ohne0.includes(s.id) ? "Ohne dein neues Ja nicht gemacht." : "Von dir weggelassen."; }
   if (ja !== true || !dran.length || aus.some((s) => s.stand === STAND.veraltet)) return ergebnisVon(plan, aus);
   if (VERBRAUCHT.has(plan.id)) return ergebnisVon(plan, aus.map((s) => (s.stand === STAND.bereit ? { ...s, stand: STAND.ausgelassen, grund: "Diese Liste wurde schon ausgeführt." } : s)));
   VERBRAUCHT.add(plan.id);
