@@ -636,7 +636,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                         <td className="tnum" data-label={tt("Monat")}>{datumDe(z.monat)}</td><td className="r tnum" data-label={tt("Soll")}>{euro(z.soll)}</td>
                         <td className="r tnum" data-label={tt("Bezahlt")}>{z.ist ? euro(z.ist) : "—"}</td>
                         <td data-label={tt("Stand")}><span className={"wchip " + (z.status === "bezahlt" ? "green" : z.status === "teilweise" ? "amber" : "red")}>
-                          {tt(z.status)}</span></td>
+                          {tt(z.status)}</span>{z.ist - z.soll >= 0.01 ? <span className="wchip amber">{euro(z.ist - z.soll)} {tt("zu viel")}</span> : null}</td>
                       </tr>))}
                   </tbody></table>
                 </div>}

@@ -329,7 +329,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           <div className="mx-rows">
             {verlauf.map((x) => { const a = artikelVon(x.artikelId); return (
                 <button key={x.id} className="mx-row" data-a="mtArt" data-v={a ? matArtikelCode(a) : x.artikelId} onClick={() => setAlt({ id: artOeffnenId(x.artikelId, a) })}>
-                  <span className={"mx-ri " + (x.typ === "ausgabe" ? "b" : x.status === "abgelehnt" ? "r" : "g")}>
+                  <span className={"mx-ri " + (x.typ === "ausgabe" ? "b" : x.status === "abgelehnt" || x.typ === "verlust" || x.typ === "schaden" ? "r" : "g")}>
                     {x.typ === "ausgabe" ? <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M21 3 10.5 13.5" />
                       <path d="M21 3l-6.5 18-4-7.5L3 9.5z" />
@@ -346,7 +346,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                       {wochenZeit(x.ts) + " · " + (x.baustelle || "—") + (x.pruefer ? " · Prüfer: " + x.pruefer : "") + (x.pruefNotiz ? " · " + x.pruefNotiz : "")}
                     </small>
                   </span>
-                  <span className={"mx-mst " + (nieGesendet(x) ? "r" : x.typ === "pruefung" ? (x.status === "akzeptiert" ? "g" : x.status === "abgelehnt" ? "r" : "o") : x.typ === "rueckgabe" ? (x.quelle === "teilannahme" ? "o" : "g") : x.annahme === "abgelehnt" ? "r" : "")}>
+                  <span className={"mx-mst " + (nieGesendet(x) ? "r" : x.typ === "pruefung" ? (x.status === "akzeptiert" ? "g" : x.status === "abgelehnt" ? "r" : "o") : x.typ === "rueckgabe" ? (x.quelle === "teilannahme" ? "o" : "g") : x.annahme === "abgelehnt" || x.typ === "verlust" || x.typ === "schaden" ? "r" : "")}>
                     {nieGesendet(x) ? NICHT_GESENDET_WORT : verlaufEtikett(x)}
                   </span>
                 </button>

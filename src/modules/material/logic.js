@@ -3522,6 +3522,8 @@ export const istAblehnungsGegenbuchung = (x) => !!x && x.typ === "rueckgabe" && 
 export function maVerlaufWort(x) {
   if (!x) return "";
   if (x.typ === "rueckgabe") return x.quelle === "storno" ? "Ausgabe storniert" : x.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : x.quelle === "teilannahme" ? "nicht angenommen" : "zurückgebracht";
+  // A4 23.12 : une perte ou une casse porte aussi le nom du porteur ; elle se lisait « mitgenommen », comme une pièce de plus.
+  if (x.typ === "verlust") return "als Verlust gebucht"; if (x.typ === "schaden") return "als Schaden gebucht";
   return x.annahme === "abgelehnt" ? "Übergabe abgelehnt" : "mitgenommen";
 }
 
