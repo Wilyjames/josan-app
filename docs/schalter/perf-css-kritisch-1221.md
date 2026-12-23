@@ -35,6 +35,17 @@ un écran est là (`[data-anker$=".schirm"]`) et le navigateur est libre ; une t
 - Banc `src/__tests__/c2-vitesse-1221/css-kritisch-1221.test.js` : AUS = aucun plugin ; sélection, ordre, @-règles ; la
   liste existe dans la feuille d'aujourd'hui ; jetons ; redirections ; changement de feuille (touche, écran, borne, échec).
 
+## Hotfix du 22.12.2026 — « Profil wählen » sans mise en page
+- **Vu par le Chef** (13:58, téléphone) : au démarrage d'un compte à plusieurs profils, les tuiles étaient des boutons gris bruts.
+- **Cause** : la liste avait été relevée sur les premières pages des profils, jamais sur les écrans d'AVANT. L'écran de choix n'avait
+  aucune règle, et rien n'y appelait la feuille entière avant la borne de 2,5 s ; un téléchargement tombé n'était pas redemandé.
+- **Corrigé** : 232 règles de plus (1 547, ≈ 218 Ko) : choix du profil, chargement, attente, compte sans fiche, « Mein Bereich », app
+  Mitarbeiter, Kundenmodus, bandeaux, à TOUTE largeur ; « Profil wählen » compte comme un écran (la feuille entière vient au creux) ;
+  un téléchargement tombé est redemandé toutes les 4 s.
+- **Preuve** : `scripts/c2-vitesse/start-schirme.mjs` (app entière, connexion réelle, feuille entière RETENUE sur le réseau, service
+  worker et démarrage suivant compris) : avant, 15 tuiles brutes sur 15 ; après, 0 différence de style calculé à 320, 390, 412 et 1440.
+  Banc durable : `src/__tests__/c2-vitesse-1221/css-start-schirme-1222.test.js` (rouge sur l'ancienne liste).
+
 ## Limites (honnêtes)
 - Pendant le premier écran seulement : un élément qui n'existe pas dans le monde de banc (un état rare) peut manquer de
   styles jusqu'au changement de feuille (≤ 2,5 s, ou le premier geste). Une liste périmée (règle renommée) se voit à
