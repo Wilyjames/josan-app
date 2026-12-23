@@ -23,8 +23,8 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 | S2 | « kein Konto » avant le oui, Tausch joué en entier | suite entière avec Z2 | réserve |
 | S5 | LN : un seul nombre partout | lectures avec SRV2 | réserve |
 | A1 | copie envoyée sur une Schicht retenue, R8, R13 | neuf corrections à l'écran | Zwilling d'un Kasten, vitesse |
-| A2 | l'image « 1 fehlt · 1 unbestätigt » ; carte refusée (n° 61) | réserve | réserve |
-| A3 | grande série, PRÊT | Anträge avec h96g à l'écran | Verlauf : qui lit quoi (liste pour le Chef) |
+| A2 | l'image « 1 fehlt · 1 unbestätigt » | réserve | réserve |
+| A3 | fait : congés PRÊT, INFO-STANDARD, Anträge à l'écran, Verlauf (`inventaire/A3-VERLAUF-WER-LIEST.md`) | grande série sur sa tête | ses lignes ouvertes de l'inventaire |
 | A4 | tests, PRÊT | vers la tête réunie | défauts restants |
 | A5 | `notify`, avis perdus | Baustellen-Postfach, réglages | vitesse des Mitteilungen |
 | A6 | Prüfassistent | exports Excel, CSV, PDF ouverts vraiment | réserve |
@@ -95,4 +95,5 @@ Un Nachweis échu ou absent n'écarte quelqu'un que si la Sperre est activée. S
 | Changement d'année : KW 53, 31.12. et 01.01., Schicht de nuit, Urlaub reporté, clôture de décembre | C2-JAHRESWECHSEL (compte 2, 13:17) |
 | L'argent d'une Rechnung, écran par écran : payée en partie, sur plusieurs Baustellen, Gutschrift, Storno après paiement ; le même montant partout | C2-BAUSTELLE-GANZ (compte 2, 23.12., 16:22), fait : dd30eb55a69 |
 | La même journée au téléphone (390) : Einsatzleiter, puis QM ; et les gestes pas joués au bureau (envoyer le plan, répondre, clôturer) | A2 (compte 4), fait : 5143e71116b |
-| Un Mitarbeiter qui part, de la date de sortie au dernier jour, dans l'app montée : Schichten après la sortie, véhicule, logement, Material, Fahrgemeinschaft, compte fermé (sans la paie, faite par P7) | Z5 (compte 4), fait : fd09ca11cf9 |
+| Un Mitarbeiter qui part, de la date de sortie au dernier jour, dans l'app montée : Schichten après la sortie, véhicule, logement, Material, Fahrgemeinschaft, compte fermé (sans la paie, faite par P7) | Z5 (compte 4), fait : 983aae57d0f (production : 7bf530fc44f) |
+| Une Krankmeldung un matin de travail, dans l'app montée : du téléphone du Mitarbeiter (05:15) au remplaçant sur la Baustelle : qui l'apprend, quand, combien de clics, ce qui reste au plan, ce que voit chacun (sans la paie) | Z5 (compte 4), 23.12., 17:21 UTC |

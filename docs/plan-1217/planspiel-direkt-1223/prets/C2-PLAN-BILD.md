@@ -124,3 +124,24 @@ Un fichier de l'app change : `host/innen.js`, un paramètre facultatif `leser` p
 - Banc du va-et-vient : `scripts/planspiel-direkt-1223/hin-und-her.mjs` (onglets toutes les 2 s, trois allers-retours, profil, déconnexion). Un seul Worker ; au retour 0 à 53 demandes du moteur (avant : environ 270 à 350, app comprise).
 - vitest UTC et Berlin : 6907 verts, un rouge (b6bis, `messen17.mjs`) classé ensuite et vert. r34-lese-aufrufe 5/5.
 - **Ouvert, page** : le bandeau dit « Live » quand une source est tombée ; l'hôte la nomme et la fenêtre l'affiche (`ausfall-app.mjs`, 7 rouges à 1440). Morceaux de 200 à 510 ms aux changements d'onglet.
+
+## 23.12.2026, soir — Verlauf, code de forme, deuxième ville (FINI)
+- **sha : `ee55aad657d6c9b731a913b69c17a1200b322b0e`** sur `c2/direkt-oeffnen-1223`, h98 `2b19eb5259d` fusionnée. Le lot Verlauf (`1ad8f16676e`) est déjà dans h97d.
+- Verlauf : tranches de temps, 6 à la fois, puis seulement la fin (`direkt/verlaufSpeicher.js`, `teile/verlaufRoh.js`). Banc, 20 000 entrées inventées : 5,8 s à l'ouverture, 0,7 s à chaque minute.
+- Dernière lecture gardée : code `FORM` dans `host/letzte.js` ; à changer à la main quand la forme de D1, D2 ou D3 change. Aucune épreuve ne le détecte.
+- Deuxième ville : `direkt-kern.js#gleich` ignorait déjà l'heure, mais pas `sUhr`, `hUhr` ni les bornes de « die nächste Stunde ». Une ville était donc bâtie chaque minute pour rien. Banc, trois minutes au repos : 5 cadres avant, 3 après. Un vrai changement bâtit toujours une ville ; au plus tard après 15 minutes aussi.
+- `arbeiter-gleich` : chefin égal (h97c + lot Verlauf), master égal sur ce sha. `kette` 390 : tout vert sur ce sha ; 1440 : tout vert avant h98.
+- Outils nouveaux : `ruhe.mjs` (ce qui change au repos), `minute.mjs` (ce qui tourne à chaque minute), `viele-eintraege.mjs`, `zeitachse.mjs` reconnaît `/stadt`.
+
+### Reste ouvert
+- Premier paquet sous 5 s : pas atteint au banc (ville 6,3 s, tout lu 11,7 s avec 20 000 entrées) ; « mes cas » attendent le Verlauf entier. Production : pas mesurée après h97d.
+- 360×780 ×4 sous 150 ms : pas atteint (243 ms à l'ouverture, 270 à 370 ms à une nouvelle lecture).
+- `tafelR`, `rand`, `lageMass`, `zeitleiste`, et la liste des vingt clics les plus lents : pas faits.
+- Une seule horloge pour les mouvements dans les maisons (Pause et vitesse) : pas fait.
+- `ausfall-app.mjs` 1440 : un rouge, « Finanzen fällt: das Band der Seite sagt es » (le bandeau dit encore « wird gelesen »).
+- `hin-und-her.mjs` : 4 rouges, « nicht gelesen » dans des textes de la ville (Fahrzeit).
+- `pruefen-direkt.mjs`, partie navigateur : ne va pas au bout avec mes données d'essai (délai au premier affichage), ancienne page comprise ; à rejouer avec les données de SEITE.
+- `kern-seite.test.js` rouge depuis h98 : quatre clés nommées par la page servie manquent dans la liste.
+- Vitest hors Planspiel : `keine-quelle-1221` ×4, `b3-qualis`, `stufe-v1` rouges.
+- Demandes en double côté écran `state:notif*` et `hinweise`.
+- Côté serveur, proposé à C2-VITESSE-SERVEUR : `zwilling_regler_ziel` et `zwilling_frist_wirkung` en un appel groupé, page de `verlauf_seite_brut` plus grande que 500.

@@ -1,0 +1,24 @@
+diff --git a/src/modules/planspielFassung/host/leihe.js b/src/modules/planspielFassung/host/leihe.js
+index e73fbcd6530..2e46ca225a2 100644
+--- a/src/modules/planspielFassung/host/leihe.js
++++ b/src/modules/planspielFassung/host/leihe.js
+@@ -8,7 +8,8 @@
+ //   · les droits des profils, au départ : l'app les a lus à son démarrage ;
+ //  Tout le reste, le moteur le lit lui-même au serveur. Preuve d'égalité : scripts/planspiel-direkt-1223/arbeiter-gleich.mjs.
+ // ============================================================
+-import { rechteRoh, setRechteKatalog, setRechteZeilen } from '../../../lib/rechteSpeicher.js'
++import { rechteLeihen as tabelleNehmen } from '../../../lib/rechte.js'
++import { rechteRoh } from '../../../lib/rechteSpeicher.js'
+ import { messungJetzt, messungLeihen } from '../../zwillingZustand/zustand.js'
+ 
+ export const ABFRAGEN = Object.freeze(['chat-abt-buero'])
+@@ -21,7 +22,8 @@ export function speicherVon(s) { const aus = {}; try { for (let i = 0; i < s.len
+  *  null : pas encore lus, ou seulement ceux d'un rôle (session « Mitarbeiter ») : il les lit lui-même. */
+ export function rechteLeihen(roh = rechteRoh()) { const z = roh && roh.zeilen; return Array.isArray(z) && new Set(z.map((x) => x && x.rolle)).size > 1 ? { zeilen: z.map((x) => ({ rolle: x.rolle, permission: x.permission })), katalog: roh.katalog || null } : null }
+ /** Côté Worker : vrai si les droits sont là. */
+-export function rechteGeliehen(r) { if (!r) return false; setRechteKatalog(r.katalog); return setRechteZeilen(r.zeilen) }
++// par lib/rechte.js : il sait alors que la table est là, et supabase.js, qui démarre aussi dans le Worker, ne la relit pas
++export function rechteGeliehen(r) { return tabelleNehmen(r) }
+ 
+ /** Côté hôte : → la valeur à prêter, ou null si rien n'a changé depuis le dernier appel. */
+ export function leiheNeu({ client, speicher }) {

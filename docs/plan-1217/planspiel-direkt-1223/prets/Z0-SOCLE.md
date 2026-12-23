@@ -191,3 +191,14 @@ Tests : dossiers touchés, 375 verts ; série entière pas rejouée.
 Ce qui reste : surtout des choix sur une ligne précise (une Baustelle, un LN, un Fahrzeug) et les filtres de Kraftstoff. **Fuhrpark reste à 31, Personal à 2** : essayé pour Fuhrpark, aucun gain, retiré. Là, il faut changer l'écran lui-même (le détail et le choix du Fahrer sont sur chaque ligne).
 
 Tests : dossiers touchés, série entière pas rejouée. Boutons essayés un par un à 360, sauf les deux de l'archive LN, seulement à 1440.
+
+## Socle 23 · `c4/zwilling-neu-socle-1223` @ 846e57c7400 (contient `c4/app-gesamt-1223` @ 8594bea87c1) · URGENT, page du Chef
+
+1. **« Deine Schritte nach Profil » (138 Schritte in 70 Abläufen) n'apparaît plus** sous `zwilling:nach_planspiel_1223`, ni en haut, ni derrière « Alle Funktionen und Abläufe ». Test : `schritte-v2-weg.test.jsx`.
+2. **Compte à quinze profils** : le serveur ne sert que la file du profil principal (`fix:nur_hauptprofil_1213`). Dans un autre profil, la page disait « Nicht gelesen: Offene Fälle ». Elle prend maintenant ce que l'app a mesuré pour ce profil. Aucun droit élargi. Limite : les Meldungen que le serveur seul connaît (Netz, événements) restent dans le profil principal.
+3. **Défaut de 8594bea87c1** : la partie `verlaufRoh` était appelée par un mauvais nom ; aucun cas calculé n'arrivait. Corrigé.
+4. **Clés et migrations, dans l'ordre** : app en ligne ; 20261223200000 à 204000, puis 206000 à 213000 (205000 déjà posée) ; `zwilling:nach_planspiel_1223` ; `zwilling:entscheidungen_einsatzleitung_1223` (pas de migration à elle) ; 20261223300000 à 306000, 360000, 361000 ; `josan:zwilling_eins_1223` (pas nécessaire à cette page).
+5. Une Schicht du 04.01.2027 n'ouvre plus la semaine en cours.
+6. **Direkt zu** : Projekte 12 → 0 au-delà de deux clics, Personal 2 → 0, Lohn 7 → 2.
+
+Vu au banc, monde inventé, 360 × 780, principal Administrator et vue Geschäftsführung : `compte4/bilder-Z0-MEIN/`. Tests des dossiers touchés verts. Trois rouges d'épingles restent, sur des fichiers que je ne touche pas (PlanspielTor.jsx, tagesbericht/index.js) : mz-1218, dossier-warum-1219, dossier-audit-3-1219. Pas fait : série entière, Safari, vrai téléphone, vraie base.

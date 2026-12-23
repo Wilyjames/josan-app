@@ -117,3 +117,35 @@ Dans `c2/baustelle-ganz-1223`, déjà réunie avec h97c. Fermée, la barre fait 
 
 ## Réunion avec h97c : 7b5379294bc
 Douze conflits tranchés, 1 114 verts sur les 39 fichiers concernés. Ma branche d'avant est passée à Berlin : 17 787 verts, 6 rouges, tous de la base. La suite réunie à Berlin tourne encore.
+
+## FINI, 23.12. : les messages que l'app montre d'elle-même (point 3)
+À prendre sur h98, dans l'ordre : `59164982bc0` (migrations) puis `877dea0c7bb` (corrections). Les deux se posent sans conflit.
+
+Mesure : 241 vues, quatre profils (master, chefin, einsatzleiter, verwaltung), 1440. Quand un texte de ce genre paraît, on attend 12 s et on relit. 116 vues datent du premier passage (avant les corrections), 125 du second (une partie des corrections déjà dedans). Une vue n'a pas pu être lue (le favori du menu de master). Le tableau ne compte que ce qui est encore là après 12 s.
+
+| Message | Où, combien de vues | Vrai ? | Fait |
+|---|---|---|---|
+| Stunden im Spiel : nicht gemessen | bande de chaque module, 77 | sans objet : aucun point n'a d'heures | **supprimé** quand il n'y a pas d'heures ; un vrai 0 reste |
+| N Quellen nicht gelesen | Mein Zwilling, 4 profils | **faux** : 15 sources lues sur 15, deux se contredisent | **remplacé** : « Bitte prüfen: Wochenplan (Widerspruch), Abwesenheiten (Widerspruch) » + « Quellen zeigen » |
+| noch nicht lesbar | Assistent, une ligne par phrase | vrai | **replié** par domaine, avec sa raison quand elle est connue |
+| Dieser Bereich konnte nicht geladen werden (HTTP …) | Personal, comptes | vrai (sur le banc, la fonction manque) | **remplacé** : « Konten nicht gelesen » + « Erneut laden » |
+| Der Plan zu dieser Schicht ist nicht lesbar | Anträge, Tausch, 4 | faux mot : la Schicht n'est pas dans le plan | **remplacé** : ouvrir la semaine ; sinon refuser l'Antrag |
+| Noch nicht gemessen — keine Prognose | Kosten, Rentabilität, Fahrzeugkosten, 5 | vrai | **remplacé** : dit ce qu'il faut saisir |
+| Les barres du haut | partout | voir plus haut | **une seule, une ligne** ; « Eingeschränkte Sicht » retirée |
+| Bilanz : nicht gemessen | Lage, Cockpit, chaîne des heures | vrai, l'app ne mesure pas ce maillon | gardé : cacher le maillon ferait croire la chaîne finie |
+| nicht gemessen / nicht gelesen dans la Lage | Lage, Leitstand | vrai, état d'une donnée | gardé ; le geste est le bouton du bas de page |
+| Schichten unvollständig, unvollständig | Wochenplan, Personal, Rentabilität | vrai | gardé : « Nächste ↓ » ou la liste est à côté |
+| Ist-Zeit, Quelle : nicht gemessen | Cockpit, 3 | vrai (décision 497) | gardé : confirmer ou refuser est sur la ligne |
+| Nicht geladen, Archiv | Unterkunft | vrai | gardé : « Archiv laden » est à côté |
+| Leitfäden, Pflicht-Unterweisungen : nicht hinterlegt | Dokumentation, Schulungen | vrai, donnée absente | gardé, à saisir par la Verwaltung |
+| Lädt … | Konto, Team & Rollen | normal : la liste se lit quand on y descend | gardé |
+
+Contrôle : 132 fichiers de bancs à Berlin, puis les bancs touchés en UTC. Restent rouges sept bancs, tous rouges aussi sur h98 sans mon lot : beiseite (Hook der Glocke), ecrans-echt-1218, warum-1218, n301 ④, konten-hotfix (six ajouts), sim5-t5 (401), F5B App.jsx. `urgence-2210` tombe par dépassement de temps, avec et sans mon lot. La suite entière n'a pas été jouée sur h98.
+
+## Reste ouvert
+- **Les lots 2 à 5 (4958fb74b81) ne sont pas dans h98**, seulement dans h97b (940d76f1ef8). Ils corrigent de l'argent : une Rechnung payée comptée deux fois, une Rechnung ouverte comptée en brutto.
+- Migration 146100 : écrite, posée nulle part. 146000 est posée en préproduction et n'était pas dans h98 ; elle est dans 59164982bc0.
+- « Eingeschränkte Sicht » retirée : revient sur une décision d'octobre (K4), à relire.
+- Konto, liste des comptes en erreur : pas encore de « Erneut laden » (la ligne est dans App.jsx).
+- Pas commencé : la carte d'une Baustelle aux sept questions, les données absentes (adresse, budget, facture, prix), les plans de sécurité lus par la Baustelle, la preuve sur 11 Baustellen.
+- « Vus, non corrigés » plus haut dans cette fiche : inchangé.

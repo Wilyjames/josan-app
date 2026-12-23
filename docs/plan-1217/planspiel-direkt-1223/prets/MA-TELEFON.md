@@ -77,3 +77,28 @@
 **Tests existants modifiés** : `g2-app-quelle.test.js`, `audit-schirm-rendu.test.js`, `_komplementeLesejournal.js`, `_komplemente.js`, `komplemente-1222.test.js`, `sw-ma-vorrat.test.js`, `m8-nuit-monat-zu.test.js`, `e1-maplan-gleicher-text.test.js`, `n339-die-tote-sitzung-log-weiter.test.js`, `titel-normal-ma-1222.test.js`, `ma-checkin-status-pglite.test.js`, `praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js`, `dossier-audit-1219-lot2.test.jsx`, `audit-1011-m4-beleg-nicht-in-team.test.js`, `ba10-ma-vorrat-vollstaendig.test.js`.
 
 **Images** : `docs/plan-1217/compte4/captures/ma-telefon-1223/` (à gauche avant, à droite après). **Défauts** : `inventaire/MA-TELEFON.md`.
+
+## Correctif court pour la production et lot 7 (23.12.2026, soir)
+
+| Branche | Sha | Contenu |
+|---|---|---|
+| `c4/fix-reserve-app-1223` | 6519a3b089f (depuis la production 029389d24a4) | Une mise à jour installée juste avant une coupure ne laisse plus l'app fermée : 7 fichiers manquants → 0 sur Heute, Plan, Stunden, Team. 37 fichiers de tests, 804 verts. Aucune clé, aucune migration. |
+| `c4/app-ma-1223d` | 9b8e989f521 | « Arbeitsunfall melden » : l'heure suit les règles du champ de la date. Un seul fichier CSS et son test. 1 rouge déjà là avant (`keine-nativen-felder`). |
+
+Pas joué : un vrai téléphone ; la suite entière sur ces deux sha.
+
+## Trois branches courtes pour la production, et la tête (23.12.2026, 18:55)
+
+Aucune clé, aucune migration, rien posé.
+
+| Ordre | Branche | Sha | Ce que la personne voit | Contrôle |
+|---|---|---|---|---|
+| 1 | `c4/fix-reserve-app-1223` | 6519a3b089f | L'app s'ouvre sans réseau après une mise à jour | BON de MA-RECETTE |
+| 2 | `c4/fix-schale-1223` (contient la 1) | 5283fd8afe8 | Pareil si la coupure vient dans les premières secondes | 406 verts ; vrai service worker, deux cas |
+| 3 | `c4/fix-wartet-netz-1223` (depuis 029389d24a4) | 5a819c70445 | « wartet auf Netz » ne ment plus | BON de MA-RECETTE (360 et 1440) ; 846 verts, 1 rouge déjà rouge en production |
+| tête | `c4/app-ma-tete-1223` (app-gesamt 935d8598485) | 879238b513c | Tout ce qui précède, plus chat, PSA, Urlaub, iOS 15 | 1 270 verts, 1 rouge connu ; 0 fichier manquant sans réseau |
+
+**À savoir** : la branche 2 aide à partir de la mise à jour SUIVANTE : l'ancienne version doit déjà avoir la réserve de la branche 1.
+**Correction** : dans les lots 4 à 6, l'essai hors ligne « Team » ouvrait le Plan (l'adresse est `/ma/chat`). Refait sur le vrai Team pour la branche 1 et pour la tête : 0 manquant.
+**Z4** : `c4/app-start-tete-1223` @ 9d3ea72cef7, `perf:ma_heute_sofort_1223` allumée au banc seulement : 0 manquant sur les 8 onglets ; sans réseau, la coque laisse l'app après 1 s.
+**Pas joué** : vrai téléphone ; suite entière.

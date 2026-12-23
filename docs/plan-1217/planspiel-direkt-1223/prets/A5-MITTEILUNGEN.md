@@ -186,3 +186,53 @@ Preuves :
 Les trois points de COORD4 sont livrés : R17 (lot 19), la preuve de paie du lot 11 (lot 18), les cloches (lot 20). Rien ne tourne.
 À d'autres : RECETTE sur les six clés `glocke:ma_nachricht_buero_1223`, `glocke:erledigt_sieben_1223`, `glocke:info_standard_1223`, `komm:ohne_antwort_1223`, `ln:postfach_je_baustelle_1223`, `komm:reiter_sichtbar_1223` ; COORD2 pour la migration 20261223540000 ; SRV2 pour « Ich komme » retiré (403).
 Pas prouvé : l'arrivée d'un vrai push sur un vrai téléphone.
+
+## Lot 21, Lohn pendant une panne du plan (réserve d'A6), sans clé
+| Où | Branche et sha |
+|---|---|
+| Seul, sur la production 029389d24a4 | `c4/fix-lohn-plan-ungelesen-1223` @ 442dba39f98 (lots 18 et 21) |
+| Avec tout A5, sur c4/app-gesamt-1223 | `c4/app-a5-mitteilungen-1223` @ e815eed82c8 |
+
+Monde inventé, semaine 09.11-15.11 coupée sur les trois voies de lecture (`plan_wochen_lesen`, `plan_woche_lesen`, `app_state`) et retirée de la copie de l'appareil. App montée, 1440 :
+| Situation | Production 029389d24a4 | Avec la correction |
+|---|---|---|
+| Novembre pas encore clos | le bouton de clôture marche : mois fermé à **9.696 € au lieu de 12.798 €** (essayé) | bouton fermé, 0 clôture écrite ; réseau revenu : 12.798 € seul en 7 s |
+| Novembre clos, avec lignes figées | « hat sich seit dem Abschluss verändert … -3.102 € … neu abschließen » et « -23,31 % » : faux ; exports ouverts | « geschlossen » reste, « nicht vollständig geladen » en plus, plus aucun écart ; exports fermés |
+| Décembre (la semaine manque dans un mois d'avant) | rien de dit | « Eine frühere Woche … ist nicht geladen » ; exports, Freigabe et Abschluss fermés |
+| Octobre (la semaine vient après) | inchangé | inchangé |
+
+Pourquoi un mois d'avant compte : le Brutto porte l'AZK et l'Ausgleich des mois passés. Banc : une semaine de septembre qui manque enlève 600 € à octobre. Le verrou ferme donc aussi quand, ce mois-là, le montant n'aurait pas bougé : l'app ne peut pas le savoir sans la semaine.
+Si l'appareil a encore sa copie de la semaine, les montants restent justes et rien ne se ferme.
+Aucun calcul touché. Plan lu en entier : mêmes textes et mêmes montants que la production (seul le compteur de la Lage différait, 8 contre 10).
+
+Tests. Branche courte : Lohn et Abschluss 4 084 verts ; 453 fichiers qui lisent ces écrans, un rouge déjà sur la base (`b3-qualis-ungelesen-garde`). Branche A5 : 5 324 verts (Lohn, Abschluss, Dokumentation, cloches, planenSmart) ; 458 fichiers, deux rouges déjà sur c4/app-gesamt-1223 (`agenten-fix-a9-ronde8` K-1926, `ist-gilt-bestaetigt`).
+
+## Lot 22 (732fb64d125), document envoyé dont la cloche ne part pas, sans clé
+Sans client Supabase, `eigeneId` rend « rien ». Un document déposé dont la cloche tombe n'est plus une erreur : l'écran dit « Die Dokumentation ist abgelegt, aber ohne Meldung. Bitte noch einmal senden », le Verlauf garde le motif, et le second essai porte la même clé d'envoi. Il ne dit pas « gesendet » : le destinataire n'a rien reçu. `archivieren-kollision-vor-dem-depot` : tout vert, un cas de plus.
+`kein-falsches-gruen-1219` : déjà vert sur c4/app-gesamt-1223, rien à changer.
+
+## « Ich komme » retiré : pas de travail serveur
+Essayé dans l'app montée, téléphone du passager :
+- cloches en `tables`, comme en production : « kommt mit » part chez le conducteur, la cloche du retrait arrive, aucun 403 ;
+- cloches en `kv`, l'ancien rangement qu'un banc prend par défaut : c'est là que tombe le 403 de `state:notifv2`.
+Le signalement de MA-3 venait donc du réglage du banc. Rien à demander à SRV2 ; les lignes plus haut qui le disent sont dépassées.
+
+## Lot 23, Lohn : une semaine d'un mois d'avant pose une question, elle ne ferme plus (relecture d'A6), sans clé
+**Remplace le lot 21 pour les mois d'avant.** Une semaine abîmée ne se lit jamais : le verrou du lot 21 aurait fermé tous les mois suivants pour toujours.
+
+| Où | sha |
+|---|---|
+| Branche courte sur la production 029389d24a4 | `c4/fix-lohn-plan-ungelesen-1223` @ 778e9377b99 |
+| Avec tout A5, sur c4/app-gesamt-1223 @ 59649526113 | `c4/app-a5-mitteilungen-1223` @ eed4e85c664 |
+
+| La semaine manque | Export, Freigabe, Abschluss |
+|---|---|
+| dans le mois lui-même | fermés, comme au lot 21 ; la phrase nomme la KW |
+| dans un mois d'avant | une question qui nomme la KW ; « Abbrechen » ne fait rien, « Trotzdem weitermachen » continue et laisse une trace au Verlauf (geste, semaine, nom) |
+
+Trouvé en route : « freigeben » pour tous les Mitarbeiter n'avait aucun verrou au lot 21. Il suit maintenant la même règle.
+Reste : si la semaine abîmée est dans le mois lui-même, ce mois reste fermé jusqu'à sa réparation. C'est voulu.
+
+Essayé dans l'app montée sur les deux branches, monde inventé, KW 42 abîmée, 1440 : octobre fermé et KW 42 nommée ; novembre avec la question pour l'export CSV (« Abbrechen » : aucun fichier ; oui : le fichier), la Freigabe de tous et l'Abschluss, clos après le oui. À 390, rien ne déborde. Traces relues dans `event_log` sur la branche courte. Images : `lot23-frage-1440.png`, `lot23-frueher-390.png`.
+
+Tests. Branche courte : 7 448 verts, 4 rouges, dont 3 réparés ensuite et 1 déjà sur la base (`k1676` ②). Branche A5 : 7 278 verts, 5 rouges, les mêmes 5 sur c4/app-gesamt-1223 sans ce lot (`agenten-fix-a9-ronde8` K-1926, `ist-gilt-bestaetigt`, `audit-schirm-rendu` ⑨ à cause de `fuhrpark/FsEintragen1223`, `hint-err-warn-paie-chromium` ⑥ deux fois). La grande série entière n'a pas tourné.

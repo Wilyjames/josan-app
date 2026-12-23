@@ -238,3 +238,60 @@ Compté avec l'outil de RECETTE, plus un clic par bouton « Direkt zu » :
 - Rien ne déborde à 1440 et 390. Images `a4/direkt-zu-1440.jpg` et `a4/direkt-zu-390.jpg`.
 - À 1440 la bande fait 153 px de haut, trois rangées de boutons. Pour les fenêtres CSS, si c'est trop.
 - La bulle « Neue Benachrichtigung » couvre un bouton de la bande tant qu'elle est là. Pour A5.
+
+## Lot 9 · le téléphone dit la même chose que le bureau
+Branche `c4/app-a4-ressourcen-1223` @ d54c448a97a, posée sur `c4/app-gesamt-1223` @ 58e6160136e. Sans clé, sauf la ligne 5.
+
+| # | Avant | Maintenant | Preuve |
+|---|---|---|---|
+| 1 | Voiture au TÜV expiré : « Fahrt bereit » chez le conducteur et chez le passager (M2 de C2-UEBUNG) | « Fahrzeug gesperrt », le kennzeichen, la raison, et « Im Team fragen » | vu à 390 avec deux personnes du banc, avant et après |
+| 2 | Même trajet, Schicht du Plan et Profil : « Bestätigt — gute Fahrt! », « du fährst » | la même phrase rouge | vu à 390, après seulement |
+| 3 | Le conducteur d'une voiture nommée par la Fahrgemeinschaft lisait « noch kein Fahrzeug » | le kennzeichen de cette voiture, ou « eigenes Auto » | test |
+| 4 | Ville, Material : un article comparait tout ce que la maison possède au Mindestbestand | le stock libre, comme l'app ; lignes de `c2/stufe4-1223` mot pour mot | test |
+| 5 | Unterkunft : une personne sur la liste sans lit, sans dire pourquoi | la raison, une fois par Baustelle (clé `ressourcen:info_1223`) | vu à 1440 et 390 ; la raison par personne : test |
+| 6 | « 5 Tage in Folge täglich hin und zurück » comptait aussi les jours avec un lit | seulement les jours sans lit | test, rouge avant, vert après |
+| 7 | QM (lecture seule) voyait le formulaire d'une offre de logement, sans rien pouvoir enregistrer | le formulaire n'apparaît plus ; « Nur Lesen » reste | test |
+
+**Une seule règle, un seul fichier :** `fahrgemeinschaft/wagenDerFahrt1223.js`. Le bureau, « Dein Stand », le Plan, le Profil, l'assistant et la ville le lisent. TÜV et atelier se jugent au jour du trajet. Fuhrpark pas lu : « Fahrzeug noch nicht bekannt », ni vert ni rouge. Voiture privée : rien n'est jugé. Aucun droit ajouté : le Mitarbeiter lisait déjà le TÜV des voitures.
+
+**Quatre profils, au banc, à 1440, première page de chaque écran :**
+- Verwaltung : Unterkunft s'ouvre, rien à corriger. Les adresses du Fuhrpark et des Fahrgemeinschaften ramènent à la Lage.
+- Lohn : Kraftstoff seulement, rien à corriger.
+- QM : les cinq modules, en lecture seule. « Nachfassen » marche et c'est voulu. Corrigé : ligne 7.
+- Projektmanager : aucun de mes modules.
+
+**Teamleiter dans Controlling : je me suis trompé, il n'y a pas de vide.** Le serveur refuse bien `lohnkosten_je_baustelle` (403), mais l'écran affiche un Lohn : il le calcule lui-même. Pour un profil sans Lohnsätze, le code écrit déjà « Lohn nicht sichtbar ». Rien changé.
+
+**À trancher par COORD4 ou le Chef :** au banc, le Teamleiter reçoit les Lohnsätze de chaque personne, alors que le serveur lui refuse la somme par Baustelle. Les deux droits se contredisent. Je n'ai touché à aucun droit et je n'ai pas vérifié la vraie base.
+
+**Reste :**
+- Le texte rouge du Plan est collé à droite : une règle CSS générale `.r`. « Du hast abgesagt » a le même défaut. Pour les fenêtres CSS.
+- « Verbrauch speichern » est désactivé chez QM mais garde l'air actif. Pour les fenêtres CSS.
+- Kraftstoff : la barre rouge des Tankbelege répète la ligne du dessous. Le fichier est figé, pas touché.
+- Material : un même manque se lit dans l'alerte et dans le Bestand.
+- M6 de C2-UEBUNG (à midi, « sonst fällt deine Fahrt weg » pour un trajet fini) : pas touché.
+
+Images : `a4/tel-fahrer-vorher-390.jpg`, `a4/tel-fahrer-nachher-390.jpg`, `a4/tel-mitfahrer-vorher-390.jpg`, `a4/tel-mitfahrer-nachher-390.jpg`, `a4/tel-plan-nachher-390.jpg`.
+
+## Lot 10 · quelqu'un part avec une voiture
+`c4/app-a4-ressourcen-1223` @ bd2d66f3c3e. Sans clé, sans migration.
+
+**Avant :** la Verwaltung retirait un Mitarbeiter, sa voiture devenait « frei », et le Fuhrpark n'apprenait rien.
+
+**Maintenant :**
+- **Cloche au Fuhrpark, une par voiture :** « Fahrzeug und Schlüssel zurückholen: XX-UE 101 ». Elle donne la personne, depuis quand elle avait la voiture, sa dernière et sa prochaine Fahrt planifiées. Un clic mène aux Übergabe-Protokolle.
+- **Liste des Protokolle :** « noch nicht zurück: Linus Tannreich » au lieu de « frei ».
+- **Formulaire :** il s'ouvre sur Rückgabe, avec le nom de la personne partie.
+- **TÜV échu :** la Rückgabe se signe quand même. Avant, le bouton était fermé, même pour un conducteur encore en poste.
+- **Fin :** la cloche tombe quand le Protokoll est signé ou que quelqu'un d'autre reçoit la voiture.
+
+**Ce que l'app ne sait pas, et la cloche le dit :** où la voiture est garée, et qui va la chercher. Aucun champ n'existe pour cela. Le « jusqu'à quand » est la prochaine Fahrgemeinschaft avec cette voiture ; s'il n'y en a pas, la cloche demande de fixer un jour.
+
+**Prouvé au banc, du premier clic au dernier :** retrait par la Verwaltung, cloche vue par le Fuhrpark à 390, Rückgabe signée, cloche partie. Aucun message à la personne. Le cas « quelqu'un d'autre reçoit la voiture » : par test.
+
+**Reste :**
+- La cloche va au profil Fuhrpark. Je ne l'ai pas vue chez Administrator, Geschäftsführung et Einsatzleiter. Sans personne au profil Fuhrpark, qui la reçoit ? Question pour A5.
+- Une voiture au nom de quelqu'un sans période de Zuordnung enregistrée : la cloche part, mais ne tombe pas seule.
+- « Auto ↔ Mitarbeiter » et les propositions de voiture libre ne montrent pas encore « noch nicht zurück ».
+
+Images : `a4/austritt-glocke-390.jpg`, `a4/austritt-rueckgabe-390.jpg`.

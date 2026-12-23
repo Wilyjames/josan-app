@@ -92,7 +92,7 @@ const KOMACT = {
   vsicht(n) { if (n === 3) return act('vkost'); S.vk = n === 4 ? 2 : n === 2 ? 1 : 0; S.vm = n === 1 ? 1 : 0; malen({ oben: true }); if (n === 1) { const e = document.querySelector('#tafelR .vmehrT'); if (e) e.scrollIntoView({ block: 'start' }); } }, vri(n) { S.vr = n; S.vrh = S.hor; return malen({ alles: true, oben: true }); }, vralle() { S.vra = S.hor; return tafelR(); },
   /* ein Tag im Verlauf beginnt mit seiner ersten Änderung auf einer Baustelle, nicht mit dem ersten Klick des Tages */
   tag(n) { S.tag = n; S.verl = 0; S.vf = VERLAUFK.erste(n); S.ph = 0; S.spielt = false; return malen({ oben: true }); },
-  vzalle() { S.vza = S.verl === 1 ? 99 : S.tag; return tafelR(); },
+  vzalle() { S.vza = S.verl === 1 ? 99 : S.zr ? 98 : S.tag; return tafelR(); },
   vgr(n) { S.vz = S.vz === n ? -1 : n; return act('fakt:' + n); }, vbuero() { S.vzb = S.vzb ? 0 : 1; return tafelR(); }, gmehr() { S.gm = S.gm || S.gv ? 0 : 1; if (!S.gm) S.gv = 0; return tafelR(); },
   vwarn() { return fensterWarn(); }, vmeld() { return fensterMeld(); }, vfest() { return fensterFest(); },
   /* „Wege ansehen“: derselbe Fall in der Simulation (dieselbe Tür wie im Autopilot). Führt das Profil den Fall nicht selbst, zeigt ihn die Geschäftsführung. */

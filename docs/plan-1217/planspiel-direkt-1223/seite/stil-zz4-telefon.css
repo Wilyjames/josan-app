@@ -75,6 +75,7 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 #rahmen #modi button.an{color:var(--mode);font-weight:600}
 #rahmen #modi button.an:after{content:"";position:absolute;top:-1px;left:50%;width:32px;height:2px;margin-left:-16px;border-radius:0 0 2px 2px;background:var(--mode)}
 #rahmen #modi button:active{color:var(--txt)}
+.druck{filter:brightness(1.5)}   /* der Finger sieht sofort, dass er getroffen hat (blatt.js) */
 
 #rahmen:not(.voll) #flaeche{position:absolute;inset:calc(var(--k) + var(--mvh)) 0 var(--nav);display:block}
 #rahmen:not(.voll) #stadt,#rahmen:not(.voll):not(.drin) #stadt{position:absolute;inset:0;height:auto;min-height:0}
@@ -102,6 +103,7 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 #rahmen .schiene{margin:0 6px 0 10px}#rahmen .gleis{margin:14px 0 8px}#rahmen #jetztM:after,#rahmen #jetztM:before{font-size:12px}#rahmen .marken{z-index:2;pointer-events:none}#rahmen .marken button{font-size:12px;min-height:0;pointer-events:auto}#rahmen .zvor .marken .li.an{visibility:hidden}#rahmen #zug{height:40px;top:-18px}
 #rahmen .tempo{min-width:44px;height:44px;border:0;background:none;color:var(--txt2);font-size:14px}
 #rahmen #meldung,#rahmen.voll.tafel #meldung{display:flex;bottom:calc(var(--bl,0px) + 72px);max-width:calc(100% - 24px);padding:7px var(--a3);border:0;border-radius:var(--r2);background:#0b1724e6;box-shadow:none;font-size:12.5px;line-height:17px;font-weight:500}
+#rahmen.wochan #meldung{display:none!important}   /* eine vergangene Woche: Die Meldung von heute gehört nicht dazu */
 #rahmen.drin #zeit,#rahmen.drin #meldung,#rahmen.drin #folgK{visibility:hidden!important}   /* nicht „display“: Die Marken der Zeitleiste brauchen ihre Breite, wenn du das Haus verlässt */
 
 /* Die Tafel */

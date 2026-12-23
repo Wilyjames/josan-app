@@ -28,3 +28,21 @@ Une lecture cassée ne remplace jamais la page : l'ancienne reste et le dit.
 
 ## Preuve
 `node pruefen-direkt.mjs <dossier public> <dossier d1..d3.json> [images]`
+
+## Page de h98 : l'état remis au compte 4 (23.12.2026, 18:40)
+Version « V2 · 23.12.2026 18:36 · bf546448 », code 02eb22b1, moteur bâti depuis l'app @ 1d3a45bb703 (md5 4f776822, identique @ bdc297161a8). La page livrée est ce dossier au commit d83d778d993 ; ce qui y est entré après (362c600674f, C2-PREMIUM-MENUES : notre liste à la place des `<select>`) n'est pas dans h98b.
+
+**Bâtir**, depuis une copie de ce dossier :
+1. Moteur : dans l'app, `node scripts/planspiel-fassung/kern-bauen.mjs <copie>/kern/kern.js`
+2. Page : `python3 bauen.py probe-h96.html`, puis `rm -rf oeff && mkdir oeff && python3 bauen-app.py probe-h96.html oeff daten-h96.json`, puis `python3 direkt-bauen.py oeff`. `daten-h96.json` contient du réel : il n'est pas sur le bus, un fichier inventé de la même forme suffit.
+3. Une épreuve : `PS_LAUT=1 PS_NUR=360 PS_DIREKT=$PWD/oeff PS_APP_DATEN=<données.json> PS_BILDER=<dossier> JOSAN_APP=<app> node abnahme/<épreuve>.mjs probe-h96.html` ; tailles 360, 390, 1440. « !! » = rouge.
+
+**Le nom** : `name.py`, lignes `WORT, WESFALL`. Les sources gardent l'ancien mot, il est remplacé à la construction ; les textes venus de l'app le sont à la lecture. Épreuve : `test-52-name`.
+
+**CSS** : `test-53-schmal` parcourt vues, semaines, maisons, salles, cartes, cas et fenêtres avec des noms longs. Sur cette page : 1425 états à 360, 1424 à 1440, 0 rouge. La liste sort dans `PS_BILDER/schmal-<taille>.json`, sans aucun texte des données. Elle cherche : un mot coupé lettre par lettre, une colonne trop étroite, un texte hors de l'écran, un texte coupé sans « … ». Elle ne voit ni les couleurs, ni les recouvrements, ni les alignements : cela reste à regarder.
+
+**Reste ouvert dans la page**
+- 1440, bas de la tafel : `#tafelR.modi>.tun` (`stil-zz3-modi.css`, fond à 94 %) laisse deviner le texte qui passe dessous.
+- Téléphone : `stil-zz4-telefon.css` donne à `#meldung` un `display:flex` plus fort que `.mittour #meldung{display:none}` (`stil-neu.css`). La même cause est corrigée pour les semaines passées ; pendant la Tour, pas vérifié.
+- Le titre des étapes est toujours « Weg der Stunde », même pour de l'argent (remarque de LOTS-VILLE).
+- « Wieder selbst machen lassen » : le code est là, jamais vu avec une vraie action suspendue.
