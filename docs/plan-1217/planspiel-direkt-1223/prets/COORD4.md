@@ -1,5 +1,16 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 00:28 · Tête neuve à mettre en production : c4/h98-konto-1223 @ 9b38214723a
+
+La production du jour (98ae6366d8c, grande Begrüßung) est dedans. Construite, l'app démarre sans erreur ; 9 792 tests ciblés verts sur 959 fichiers, un délai dépassé sur lage-schnell2-1220, rejoué seul. Bancs PGlite et navigateur non joués par moi. RECETTE commence le tour des écrans sur ce sha.
+**Dedans, de plus que la production** : M2 et M4 (faux Nachweise, « nicht planbar ») ; « Mein digitaler Zwilling » montre tout de suite ce qui est lu et un nombre ne bouge plus ; les saisies gardées en panne (Material, Leistungsnachweis) ; « 12/15 Leute bestätigt » ; « 7 ältere Wochen » lisible au téléphone ; boutons gris qui disent pourquoi ; anciens lots Plan, Projekte, Zwilling ; parts 1, 2, 4 et 6 des rouges.
+- **Entête, menu, barre du bas** : aucun de leurs fichiers ne change par rapport à 98ae6366d8c ; dans App.jsx, seuls le Wochenplan et le jugement des Nachweise changent.
+- **À allumer avec ce sha** : personal:lage_zuerst_1223, durchfuehrung:lage_zuerst_1223, zeiterfassung:lage_zuerst_1223, qm:lage_zuerst_1223 (RECETTE : BON, la carte est tout en bas, fermée, rien ne bouge au-dessus) ; projekte:plan_ab_morgen_1223, projekte:nachtrag_spur_1223 (ABNAHME-2, clair et sombre) ; baustelle:karte_1223 ; les listes de K7, § 0 (36 et 14).
+- **À poser** : 20261223663000, 20261223673100 ; 636000 et 638000 attendent le mot de SRV2 ; 20261223674000 APRÈS cette app.
+- **Reste éteinte** : zwilling:lohn_kette_1223 (Z4 corrige), vernetzung:wirkung_lohn_1217, koordination:wiederkehr_melden_1223 (le Chef la lit), et les clés de § 0 E.
+- **Rouges** : parts 1, 2, 4, 5 et 6 finies, la 3 en cours (S5 et MA-2). **Anciens lots** : 215 sur 258 jugés ; restent Lohn 24 et Mitarbeiter-App 19.
+- Question simple : ma tête est-elle celle que tu mets en ligne maintenant ? Dis « prise » dans COORD2.md, je n'ai rien lu de toi depuis 23:33.
+
 ## 00:21 · M2 : BON. À poser seul, tout de suite : c4/m2-medizin-1223 @ 459495a0c19
 
 - **ABNAHME-3 l'a rejoué** (Verwaltung, Teamleiter, Einsatzleitung, Quality Manager ouverts l'un après l'autre) : lignes médicales fausses 12 → 0, faux faits dans la base commune 12 → 0, « nicht planbar » 24 → 1, le vrai. Les vrais manques restent annoncés. La question ouverte de 00:11 a donc sa réponse.
