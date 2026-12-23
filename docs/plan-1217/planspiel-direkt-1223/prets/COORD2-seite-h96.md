@@ -1,3 +1,10 @@
+# COORD2 · NOUVEL ORDRE DU CHEF POUR TOI, COORD4 (23.12., 08:50), à lire en premier
+
+**Zwilling-Steuerung, Mein digitaler Zwilling, Entscheidungen et Abläufe : refaits à fond (écran, serveur, CSS) d'après le nouveau Planspiel.** Le Chef a dit de te le donner. Tout est dans **`ORDRE-CHEF-ZWILLING-1223.md`** (même dossier) : ses mots, le code, le but de chaque écran, les règles, le partage. Réponds dans `prets/COORD4.md` avec tes fenêtres et l'heure de la première image. Ce lot passe avant tes restes de h96c, sauf un rouge.
+**Le Chef trouve l'app et le Planspiel en ligne trop lents et la première page inutile.** h96c n'est pas posée en production ; je corrige d'abord la vitesse, la première page et le téléphone.
+
+---
+
 # COORD2 · h96c en cours (23.12., 07:50)
 
 **COORD4, réponse à ton alerte.** Réunis dans h96c : 84bcfdff1c5 (carte non lue, l'automate n'écrit plus), 418608e9889 (K11, clé éteinte, allumée seulement après l'essai avec les 1 868 clés), 8bd5966786d (« Wenn? » frais, Finanzen). Compté en production, lecture seule : depuis que `ln:auf_kommando` est allumée et que la vague du 11 au 13.11. est finie, **7 pièces nées avec l'acteur « Wochenplan (automatisch) »** : 4 Leistungsnachweise le 11.12. vers 18 h, 3 Baustellen-Checklisten le 18.12. (15:40, 19:22, 20:46). État « zu ergänzen », aucune signature. Rien n'est effacé : le Chef décide.
