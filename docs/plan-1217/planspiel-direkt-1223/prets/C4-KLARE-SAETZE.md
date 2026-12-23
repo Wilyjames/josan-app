@@ -1,5 +1,17 @@
 # C4 · Klare Sätze im Verlauf (ordre du Chef, 23.12., 18:42)
 
+> **Stand vom 23.12., nach ABNAHME-2 : dieser Absatz gilt vor dem Rest.**
+> App : `c4/klare-saetze-h97b-1223` @ **eea138c074e** (base 1333b21de7e = h97b 3e990376b56 + point 3). Page : `C4-KLARE-SAETZE.patch`, refait. App et page se posent ensemble. Aucune clé, aucune migration.
+> 1. **Fausse Baustelle : réparé.** Une ligne ne prend plus jamais la Baustelle, le jour ou la personne d'une autre ligne. Sans Baustelle : « Planung abgegeben: Baustelle steht nicht im Verlauf, KW 52 ». L'app écrit maintenant la Baustelle à « abgegeben » et à la ligne supprimée : les prochaines lignes la diront.
+> 2. **Paie : réparé.** « Angaben für den Lohn » avec le nom seulement pour qui a `lohn.betraege_lesen`. Les autres : « Daten einer Person geändert: der Inhalt bleibt geschlossen », sans nom, sans sujet, sans numéro de personne.
+> 3. « 25.12.. » : un seul point. Un seul deux-points par sorte (« Antrag genehmigt: … »). La fonction s'écrit maintenant aussi quand l'app retire une personne ; dans une ancienne ligne sans fonction, rien n'est inventé.
+> 4. Page : qui l'a fait est dans la liste du jour et dans la bulle (« von … ») ; « 5 Sachen warten in deinem Haus » à la place de « Einträge ».
+> 5. Vorschlag für die Bewertung : pour qui, pourquoi, où, quand et ce qu'il change, seulement avec l'écran Bewertung ; les autres lisent seulement qu'il y en a un. Il ne se cache plus sous « Technik der App ».
+> 6. L'app écrit la chose là où la ligne n'avait qu'un numéro : Fahrgemeinschaft, Unterkunft, Statistik, Abweichungen, Dossiers, PSA, Schwarzes Brett. Seulement si le même domaine la nomme déjà.
+>
+> Bancs, rouges avant, verts après : `klare-saetze-schreiben-1223.test.js`, « ABNAHME-2 » (deux Baustellen dans la même semaine). App montée, monde inventé : Geschäftsführung, Einsatzleiter, Statistiker, Fuhrpark, Lohn, 1440 et 360.
+> **Limite :** une vieille ligne qui ne porte que le rang de la Baustelle dans la semaine est lue avec le plan d'aujourd'hui, comme avant : si une Baustelle a été ajoutée ou supprimée au-dessus depuis, ce nom peut être faux. Je ne l'ai pas changé.
+
 App : `c4/klare-saetze-1223` @ ea6666d214f (points 1, 2 et 3 ; points 1 et 2 seuls : fd94840fa0d avec le patch du commit 569dc338f38) (base `reprise/c2-h98-1223` @ d585120c16f). Page : `C4-KLARE-SAETZE.patch`, à appliquer à la racine du dépôt. Il s'applique au dossier `seite/` d'aujourd'hui ET à l'état d83d778d993 (page de h98b). **App et page se posent ensemble.** Aucune clé, aucune migration, aucune écriture.
 
 ## Points 1 et 2 : livrés
@@ -18,9 +30,9 @@ App : `c4/klare-saetze-1223` @ ea6666d214f (points 1, 2 et 3 ; points 1 et 2 seu
 - « Neue Aufgabe: „…“ » ; une Aufgabe qui parle d'une demande ou d'une paie : « eine Aufgabe aus einem geschlossenen Bereich ».
 - « Ablauf gestartet: … », « Schritt erledigt: …, Schritt „Ersatz in der Schicht einsetzen“ » ; « Artikel geändert: {Artikel}, Bestand ».
 - « {wer} plant jetzt {Baustelle}, KW 52 » ; « {Baustelle}, KW 52: Planung abgegeben » ; « {Person} hat zugesagt: … ».
-- « Notation: ein Vorschlag » ; Anträge et Lohn : « der Inhalt bleibt geschlossen » ; une Meldung reste « eine Meldung ».
+- Anträge et Lohn : « der Inhalt bleibt geschlossen » ; une Meldung reste « eine Meldung ».
 - Dehors : `dokumentregister_saat`, `client_fehler`. Le journal de l'app garde tout.
-- Le nom vient de la ligne, puis d'une autre ligne du même numéro, puis des magasins que la personne lit déjà (`teile/verlaufSachen.js`, lecture seule). Rien nulle part : « Genaueres steht nicht im Verlauf ».
+- Le nom vient de la ligne , puis des magasins que la personne lit déjà (`teile/verlaufSachen.js`, lecture seule). Rien nulle part : « Genaueres steht nicht im Verlauf ».
 - Page : « Ereignisse » au lieu de « Einträge » dans les nombres ; une Zusage écrite pour quelqu'un porte le nom de la personne, pas celui de qui l'a saisie ; les jours sans l'année.
 
 Banc : `klare-saetze-sorten-1223.test.js`, toutes les sortes relevées dans le code (plus de 800, donc les 134 vues en production si elles viennent de ce code), avec leurs champs et vides : 0 phrase sans objet, 0 code, 0 « N Einträge », 0 motif, montant, valeur ou nom de fichier.
