@@ -18,14 +18,14 @@
 | | nombre |
 |---|---|
 | fichiers lus | 6231 |
-| fonctions qui écrivent | 753 |
-| gestes (atteints par un écran) = Schritte | 455 |
+| fonctions qui écrivent | 752 |
+| gestes (atteints par un écran) = Schritte | 454 |
 | tâches du système (aucun écran) | 298 |
-| gestes couverts par un Ablauf | 455 / 455 = 100 % |
-| Abläufe | 136 |
+| gestes couverts par un Ablauf | 454 / 454 = 100 % |
+| Abläufe | 135 |
 | Schritte en titre seul (paie) | 1 |
 
-**Où le droit a été trouvé** : module de l'écran 1, fichier 26, geste 12, chemin du fichier 27, appelant 19, écran Administrator 5, module 364, aucun 1.
+**Où le droit a été trouvé** : module de l'écran 1, fichier 26, geste 12, chemin du fichier 27, appelant 19, écran Administrator 5, module 363, aucun 1.
 
 **Schritte par profil**
 
@@ -38,7 +38,7 @@
 | statistiker | 15 |
 | kraftstoff | 14 |
 | fuhrpark | 21 |
-| verwaltung | 95 |
+| verwaltung | 94 |
 | lohn | 1 |
 | material | 24 |
 | lnb | 24 |
@@ -76,7 +76,6 @@
 
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
-| Checkin Status | 1. Wartende Status Senden | `src/modules/antraege/checkinStatus.js:53` | `src/modules/antraege/components/StatusOffen.jsx:17` | verwaltung | teamleiter, einsatzleiter, lohn | antraege (module, `src/lib/roles.js:1540`) |
 | Kv | 1. Antrag Stellen | `src/modules/antraege/repository.js:302` | `src/modules/antraege/components/MaSonstigeAntraege.jsx:253` | mitarbeiter | — | antraege (module, `src/lib/roles.js:1540`) |
 | Kv | 2. Tausch Kollege Antwort | `src/modules/antraege/repository.js:463` | `src/modules/antraege/components/MaSonstigeAntraege.jsx:423` | mitarbeiter | — | antraege (module, `src/lib/roles.js:1540`) |
 | Kv | 3. Antrag Bearbeiten | `src/modules/antraege/repository.js:505` | `src/modules/antraege/components/SonstigeAntraegeBereich.jsx:85` | verwaltung | teamleiter, einsatzleiter, lohn | antraege (module, `src/lib/roles.js:1540`) |

@@ -6,7 +6,7 @@
     [
      1,
      97,
-     "Kopf und Konstanten: SCHWELLEN der Kapitel-11-Ziele (alter/vor_woche/nach_woche/wochenende, z. B. kraftstoff:beleg_48h, qm:nk_5t), QUELLE_ZIELE (ziele, befunde, vorschuss, lv_erschoepft, F2B, konto_akte), OHNE_QUELLE (lohn:au_3t Gesundheitsdaten nicht gelesen), GETRENNT (material/fahrgemeinschaft geteilt), HEBEL je Profil mit Katalog-IDs. Reine Daten, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "Kopf und Konstanten: SCHWELLEN der Kapitel-11-Ziele (alter/vor_woche/nach_woche/wochenende, z. B. kraftstoff:beleg_48h, qm:nk_5t), QUELLE_ZIELE (ziele, befunde, vorschuss, lv_erschoepft, F2B, konto_akte), OHNE_QUELLE (lohn:au_3t Gesundheitsdaten nicht gelesen), GETRENNT (material/fahrgemeinschaft geteilt), HEBEL je Profil mit Katalog-IDs. Reine Daten, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      98,
@@ -21,7 +21,7 @@
     [
      244,
      379,
-     "profilZieleVoll: berechnet je Profil Zielstand (nicht_messbar/nicht_gemessen/abweichung/erreicht), Faelle spaet/imTakt, Stunden, Top-3-Aktionen (sortiert nach Stunden, Engpass unter q1KonzeptAn, Dringlichkeit unter Messung), Hebel mit Geste (hebelMitGeste). zielOhneHebelGrund verweigert Soll ohne Hebel. Liest nur, schreibt keine Tabelle, liest keine Autonomiestufe: reine Anzeige-/Messlogik ohne Ablauf-Ausloesung. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "profilZieleVoll: berechnet je Profil Zielstand (nicht_messbar/nicht_gemessen/abweichung/erreicht), Faelle spaet/imTakt, Stunden, Top-3-Aktionen (sortiert nach Stunden, Engpass unter q1KonzeptAn, Dringlichkeit unter Messung), Hebel mit Geste (hebelMitGeste). zielOhneHebelGrund verweigert Soll ohne Hebel. Liest nur, schreibt keine Tabelle, liest keine Autonomiestufe: reine Anzeige-/Messlogik ohne Ablauf-Ausloesung. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -281,12 +281,12 @@
    ]
   },
   "src/modules/zwillingRegler/premium/GewichtPremium.jsx": {
-   "lignes": 33,
+   "lignes": 34,
    "tranches": [
     [
      1,
-     33,
-     "GewichtPremium: Anteil des Profils an blockierten Stunden/offenen Punkten der Gesamtschleife (profilGewicht), Balken, Fussnote 8-Std.-Pauschale bei geschaetzt; ungelesen -> Leertext. Reine Anzeige."
+     34,
+     "GewichtPremium: Anteil des Profils an blockierten Stunden/offenen Punkten der Gesamtschleife (profilGewicht), Balken, Fussnote 8-Std.-Pauschale bei geschaetzt; ungelesen -> Leertext. Reine Anzeige. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -396,7 +396,7 @@
     [
      1,
      86,
-     "ProfilZieleVollPremium: Anzeige von profilZieleVoll (Mein Regelkreis voll): Held-Zahl ueberfaellige Stunden, Kette mit eigenen Gliedern, Gewicht, 'Jetzt oeffnen' (geh -> Navigation), Ziele mit Stand, Danach-Liste, Hebel-Knoepfe (hebelKlickAn: hebelZiel/hebelGeh, deaktiviert ohne Menuerecht) oder Chips. Keine Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "ProfilZieleVollPremium: Anzeige von profilZieleVoll (Mein Regelkreis voll): Held-Zahl ueberfaellige Stunden, Kette mit eigenen Gliedern, Gewicht, 'Jetzt oeffnen' (geh -> Navigation), Ziele mit Stand, Danach-Liste, Hebel-Knoepfe (hebelKlickAn: hebelZiel/hebelGeh, deaktiviert ohne Menuerecht) oder Chips. Keine Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -421,7 +421,7 @@
     [
      1,
      69,
-     "RegelkreisPremium (Startseite Lage): Anzeige von profilRegelkreis: blockierte Stunden am eigenen Glied (geschaetzt mit 8-Std.-Pauschale), Kette, Ziele, 'Jetzt oeffnen'/Oeffnen nur Navigation (geh), Einheit unter chiffresReglerAn. Keine Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "RegelkreisPremium (Startseite Lage): Anzeige von profilRegelkreis: blockierte Stunden am eigenen Glied (geschaetzt mit 8-Std.-Pauschale), Kette, Ziele, 'Jetzt oeffnen'/Oeffnen nur Navigation (geh), Einheit unter chiffresReglerAn. Keine Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -436,17 +436,17 @@
    ]
   },
   "src/modules/zwillingRegler/premium/Teile.jsx": {
-   "lignes": 207,
+   "lignes": 209,
    "tranches": [
     [
      1,
-     94,
-     "Gemeinsame Premium-Bausteine: ZpStil (Stylesheet einmal in head), FORM-Symbole je Status, ZwillingZeichen, ZpStatus, ZpKarte, ZpKopf/ZpHeld (wert null -> nicht gemessen, nie 0), ZpZahlen/ZpZahl (mit ZeilenKnopf unter hfTexteAn), ZpBalken. Keine Daten, keine Schreibung."
+     95,
+     "Gemeinsame Premium-Bausteine: ZpStil (Stylesheet einmal in head), FORM-Symbole je Status, ZwillingZeichen, ZpStatus, ZpKarte, ZpKopf/ZpHeld (wert null -> nicht gemessen, nie 0), ZpZahlen/ZpZahl (mit ZeilenKnopf unter hfTexteAn), ZpBalken. Keine Daten, keine Schreibung. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     95,
-     207,
-     "ZpKette (klickbare oder statische Glieder), ZpUmschalter, ZpAktion, ZpErst, ZpListe/ZpZeile, ZpAbschnitt, ZpRuhig, ZpLeer, ZpFehler (Erneut laden), ZpChips/ZpChip/ZpFuss/ZpMeldung, Zp-Rahmen. Reine Darstellung, kein Stufen- oder Ablaufbezug. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici."
+     96,
+     209,
+     "ZpKette (klickbare oder statische Glieder), ZpUmschalter, ZpAktion, ZpErst, ZpListe/ZpZeile, ZpAbschnitt, ZpRuhig, ZpLeer, ZpFehler (Erneut laden), ZpChips/ZpChip/ZpFuss/ZpMeldung, Zp-Rahmen. Reine Darstellung, kein Stufen- oder Ablaufbezug. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -621,7 +621,7 @@
     [
      1,
      83,
-     "BilanzSchluss (Q1 #33, zwilling:q1_konzept_1213): CSS und Liste je Projekt mit Urteil (Nachtrag noetig/Haelt/nicht gemessen), abgerufen vs. Auftrag, Prognose, Text. Erkennt 'Nachtrag noetig', loest aber keinen Nachtrag-Ablauf aus; reine Anzeige. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "BilanzSchluss (Q1 #33, zwilling:q1_konzept_1213): CSS und Liste je Projekt mit Urteil (Nachtrag noetig/Haelt/nicht gemessen), abgerufen vs. Auftrag, Prognose, Text. Erkennt 'Nachtrag noetig', loest aber keinen Nachtrag-Ablauf aus; reine Anzeige. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -891,7 +891,7 @@
     [
      1,
      81,
-     "abwesenheitPrognose (rein): je der 4 naechsten KW sichere (genehmigte) und moegliche (beantragte Urlaub) Abwesenheiten, betroffene geplante Schichten (weekEinsaetze/geplanteSchicht aus lib/woche.js, Lohn-Bereich, nicht geoeffnet); Grund nie ausgegeben, keine Krankheitsprognose. abwesenheitKacheln, ABW_HINWEIS. Keine Schreibung. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
+     "abwesenheitPrognose (rein): je der 4 naechsten KW sichere (genehmigte) und moegliche (beantragte Urlaub) Abwesenheiten, betroffene geplante Schichten (weekEinsaetze/geplanteSchicht aus lib/woche.js, Lohn-Bereich, nicht geoeffnet); Grund nie ausgegeben, keine Krankheitsprognose. abwesenheitKacheln, ABW_HINWEIS. Keine Schreibung. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -2,7 +2,7 @@
 
 Relevé dans le CODE, lu ligne par ligne (registre `lohn/registre-lecture.json`, contrôle `scripts/lecture/registre-pruefen.mjs`). Rassemblé par `lohn/zusammenfuehren.mjs`. Exception de la Geschäftsführung : la paie est LUE, aucune ligne de code n'est modifiée.
 
-Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54062 lignes.
+Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54064 lignes.
 
 ## Zählung
 
@@ -132,7 +132,7 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54062 lignes.
 
 - Ereignis (db_schreiben): Ein Monat in state:monatsabschluss wird wieder geöffnet (wiedergeoeffnetAm / Verlauf 'geoeffnet') oder steht in der Liste 'alte Regel ausgezahlt'. — `src/modules/lohn/lohnAusgleich.js:51`
 - Erkennung heute: src/modules/lohn/lohnAusgleich.js:64 ausgleichNoetig, gelesen beim Rechnen (src/modules/lohn/lohnMonatQuelle.js:136) — fehlt: Das Wieder-Öffnen (lohn_monat_wieder_geoeffnet) als Fakt an die Paie geben, damit der Folgemonat neu geprüft wird.
-- Signal: Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx, beim Wieder-Schließen) (`src/modules/abschluss/components/MonatsAbschluss.jsx:207`) · Endsignal: keines (`—`)
+- Signal: Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx, beim Wieder-Schließen) (`src/modules/abschluss/components/MonatsAbschluss.jsx:208`) · Endsignal: keines (`—`)
 - weiter: — · von: DL.lohn.monatAbschluss, DL.lohn.monatsabschlussOeffnen
 - weiter (Soll): DL.lohn.lohnmonatAbrechnen — Ausgleich als Prüfpunkt des Folgemonats melden.
 - Verkettung der Stufe: keine (`—`) · Altkatalog: —
@@ -934,11 +934,11 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54062 lignes.
 
 ### `DL.statistik.lohnkostenBeimAbschluss` — Lohnkosten-Foto (Monat und Jahr) bei Schließung des Lohn-Monats ablegen
 
-- Ereignis (signal): Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS). — `src/modules/abschluss/components/MonatsAbschluss.jsx:208`
+- Ereignis (signal): Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS). — `src/modules/abschluss/components/MonatsAbschluss.jsx:209`
 - Erkennung heute: src/modules/statistik/lohnkosten.js:475
-- Signal: Monat geschlossen (Promise des Abschlusses) (`src/modules/abschluss/components/MonatsAbschluss.jsx:208`) · Endsignal: Invalidierung LOHNKOSTEN_QK (`src/modules/abschluss/components/MonatsAbschluss.jsx:208`)
+- Signal: Monat geschlossen (Promise des Abschlusses) (`src/modules/abschluss/components/MonatsAbschluss.jsx:209`) · Endsignal: Invalidierung LOHNKOSTEN_QK (`src/modules/abschluss/components/MonatsAbschluss.jsx:209`)
 - weiter: DL.statistik.lohnkostenAblegen · von: DL.lohn.monatAbschluss
-- Verkettung der Stufe: geerbt (`src/modules/abschluss/components/MonatsAbschluss.jsx:208`) · Altkatalog: monatsabschluss_lohn
+- Verkettung der Stufe: geerbt (`src/modules/abschluss/components/MonatsAbschluss.jsx:209`) · Altkatalog: monatsabschluss_lohn
 
 | # | Geste | Profil | Regler | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|---|---|

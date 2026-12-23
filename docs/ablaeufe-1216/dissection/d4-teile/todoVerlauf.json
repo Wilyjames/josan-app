@@ -32,7 +32,7 @@
     [
      1,
      145,
-     "Écran AufgabePanel : liste + détail ; AufgabeDetail calcule rolle par urteilRolle(profil) et juge chaque commande par aufgabeStatusFehler (même juge que la porte) ; befehleFuer réduit une tâche close au seul « Wieder öffnen ». Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Écran AufgabePanel : liste + détail ; AufgabeDetail calcule rolle par urteilRolle(profil) et juge chaque commande par aufgabeStatusFehler (même juge que la porte) ; befehleFuer réduit une tâche close au seul « Wieder öffnen ». Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      146,
@@ -47,7 +47,7 @@
     [
      505,
      622,
-     "Rendu de l'en-tête, recherche, six filtres (bascule ou texte, titre « Dieser Filter bleibt auf diesem Gerät gespeichert »), todos===null rend « nicht gelesen », liste Zeile et détail monté par key. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Rendu de l'en-tête, recherche, six filtres (bascule ou texte, titre « Dieser Filter bleibt auf diesem Gerät gespeichert »), todos===null rend « nicht gelesen », liste Zeile et détail monté par key. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -232,7 +232,7 @@
     [
      1,
      186,
-     "BerichtBox : useBerichtErsatz (tagesbericht:modul, lecture tagesberichtRepository à la demande) ; senden → ko.berichtSpeichern (l.121, state:koordination.berichte, clientRequestId) après berichtFehler ; « Meine Berichte » ; berichtAnlageEntfernen (l.173) archive une pièce. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "BerichtBox : useBerichtErsatz (tagesbericht:modul, lecture tagesberichtRepository à la demande) ; senden → ko.berichtSpeichern (l.121, state:koordination.berichte, clientRequestId) après berichtFehler ; « Meine Berichte » ; berichtAnlageEntfernen (l.173) archive une pièce. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      187,
@@ -257,7 +257,7 @@
     [
      816,
      974,
-     "Rendu : trois Bereiche (Meine/Arbeitstag/Fristen), compteurs, Kalender, System-Vorschläge (bouton Übernehmen l.906, Frist geschätzt), MeineZiele en lecture, BerichtBox sous contextes, cinq zones aufgabenZonen avec AufgabeKarte. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Rendu : trois Bereiche (Meine/Arbeitstag/Fristen), compteurs, Kalender, System-Vorschläge (bouton Übernehmen l.906, Frist geschätzt), MeineZiele en lecture, BerichtBox sous contextes, cinq zones aufgabenZonen avec AufgabeKarte. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -302,7 +302,7 @@
     [
      520,
      819,
-     "Suite : Entscheidung (vertagt, abgelehnt, geschlossen…), eintrag_richtiggestellt, Fahrzeug, Kette, Kosten, LN, Lohn (libellés seulement), Notification, Plan, Rechnung, Schicht, Tankbeleg, Urlaub. Pure. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Suite : Entscheidung (vertagt, abgelehnt, geschlossen…), eintrag_richtiggestellt, Fahrzeug, Kette, Kosten, LN, Lohn (libellés seulement), Notification, Plan, Rechnung, Schicht, Tankbeleg, Urlaub. Pure. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      820,

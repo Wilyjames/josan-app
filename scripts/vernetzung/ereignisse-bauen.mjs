@@ -201,10 +201,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const ohneZeilen = (t) => t.replace(/(\.(?:jsx?|mjs|sql)):\d+(?:[-–, ]+\d+(?!\d*[.\w]))*/g, "$1:n").replace(/\(l\.\d+\)/g, "(l.n)");
   const posee = fs.existsSync(path.join(RACINE, MIG)) ? lies(MIG) : null, mig = posee !== null && ohneZeilen(posee) === ohneZeilen(migNeu) ? posee : migNeu;
   const DATEIEN = [[GEN, gen], [MIG, mig], [INV, inv], [MIG_DE, migDe], [INV_DE, invDe]];
-  // 23.12.2026 : 20261217120600 est posée en production. Quand SEULS les numéros de ligne cités en motif ont bougé (« …/repository.js:991, 1415 »),
-  // la migration posée reste telle quelle : le motif est un texte d'explication, le registre rendu est le même. Un autre mot → « veraltet », comme avant.
-  const ohneZeilen = (t) => t.replace(/(\.(?:jsx?|mjs)):\d+(?:, \d+)*/g, "$1:_");
-  for (const d of DATEIEN) if (d[0].endsWith(".sql") && fs.existsSync(path.join(RACINE, d[0])) && ohneZeilen(lies(d[0])) === ohneZeilen(d[1])) d[1] = lies(d[0]);
   if (process.argv.includes("--check")) {
     const alt = DATEIEN.filter(([f, t]) => !fs.existsSync(path.join(RACINE, f)) || lies(f) !== t).map(([f]) => f);
     if (alt.length) { console.error(`pas à jour : ${alt.join(", ")}`); process.exit(1); }
