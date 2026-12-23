@@ -10,7 +10,7 @@
 //  (host/innenMotor.jsx#was). Clé AUS : rien n'est posé — PL_APP d'hier.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { inventarVon } from "../../autopilotRessourcen/inventar.js";
 import { zuSchirm } from "../../suche/ziel.js";
 import { lesenEntscheidung1221, ENTSCHEIDUNG_SCHALTER, ENTSCHEIDUNG_DOSSIER_ID } from "../lesen/entscheidung1221.js";
@@ -19,7 +19,9 @@ export { ENTSCHEIDUNG_SCHALTER, ENTSCHEIDUNG_DOSSIER_ID };
 export const entscheidungAn = (an = schalterAn) => { try { return (an || schalterAn)(ENTSCHEIDUNG_SCHALTER) === true; } catch { return false; } };
 /** Les écrans que la ville peut ouvrir (vues de la coque) : rien d'autre. */
 export const ANSICHTEN = Object.freeze(["plan", "unbest", "fzzuord", "material", "unterkunft", "durchfuehrung", "ln", "entscheidungen"]);
-const SCHREIBER = Object.freeze(["chefin", "master", "einsatzleiter", "teamleiter"]);
+/** Ce profil peut-il écrire le plan ? La question du Wochenplan lui-même (roles.js : role_permissions d'abord, puis le réglage des Stammdaten, puis le standard). Sans profil : undefined, « nicht gelesen ».
+ *  23.12.2026 : une liste écrite ici annonçait ce droit au Teamleiter, qui ne l'a pas. */
+export const planRecht = (profil) => (profil ? darfSchreiben("plan", profil, schreibRechteAktuell()) === true : undefined);
 
 // La règle des gestes des leviers du Planspiel, dans l'ordre de la V2 (concept 14.6) : geste humain (« aufgabe » : une tâche
 // pour un humain ; « tausch_umsetzen » : Tausch « Vorschlag, dann Bestätigung ») ; geste de l'inventaire : sa décision (mensch,
@@ -52,7 +54,7 @@ export function entscheidungAnlegen(app, { an = entscheidungAn, oeffnen = zuSchi
     if (q !== zuvor || e !== zuvorE || wert === null) {
       zuvor = q; zuvorE = e;
       try {
-        const recht = app._profil ? rechtOderListe1219("schreiben.plan", app._profil, SCHREIBER) : undefined;
+        const recht = planRecht(app._profil);
         wert = lesenEntscheidung1221({ engagement: e, stufen: q ? q.autopilotStufen : null, karte: q ? q.karte : null, recht, tor: planspielTor }, { profil: app._profil || "", heute: app._heute || "" });
       } catch { wert = null; }
     }

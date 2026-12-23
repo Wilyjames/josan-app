@@ -1,6 +1,6 @@
 // C2-NICHT-GELESEN · 23.12.2026 — eine Lesung, die die App verschluckt (sGet gibt [] zurück), wird nie zu einer 0.
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { gefallenHoeren, quellenDer, wortFuer, HALTEN_MS } from '../gefallen.js'
+import { gefallenHoeren, quellenDer, wortFuer } from '../gefallen.js'
 import { laufen } from '../lauf.js'
 import { kontextNeu } from '../kontext.js'
 import { dauerlaufNeu } from '../dauerlauf.js'
@@ -29,22 +29,25 @@ describe('eine verschluckte Lesung', () => {
     const mit = [...w.teile, { name: 'signale', braucht: [], liefert: ['SIGNALE'], tabellen: [] }, { name: 'beide', braucht: ['KOSTEN', 'SIGNALE'], liefert: ['D2'], tabellen: [] }], z = sagen([...b.r.bericht, { name: 'signale', zustand: 'fehler', grund: 'Failed to fetch' }, { name: 'beide', zustand: 'ausgelassen', grund: 'es fehlt KOSTEN, SIGNALE' }], mit, wann); expect(z).toHaveLength(3); expect(z[0].was).toBe('Fakten des Zwillings')
     w.kaputt.clear(); const c = await w.lauf(b.K, T0 + 70000, { tabellen: [] }); expect(c.K.D1).toBe('3 offen'); expect(c.z.kosten.zustand).toBe('fertig')
   })
-  it('bei der ersten Öffnung kommt die Seite trotzdem, und die Quelle ist genannt ; danach wird sie von selbst nachgelesen', async () => {
-    const w = welt(); w.kaputt.add('zwilling_fakten'); const a = await w.lauf(null, T0)
-    expect(a.z.kosten).toMatchObject({ zustand: 'fertig', luecken: ['zwilling_fakten'] }); expect(sagen(a.r.bericht, w.teile, new Map())).toEqual([{ was: 'Fakten des Zwillings', grund: 'Zahlen dazu sind unvollständig' }])
-    const b = await w.lauf(a.K, T0 + 60000, { tabellen: [] }); expect(b.z.kosten.luecken).toHaveLength(1); expect(b.z.chat.zustand).toBe('behalten')   // ein lückenhafter Wert gilt nie als guter Wert
-    w.kaputt.clear(); const c = await w.lauf(b.K, T0 + 70000, { tabellen: [] }); expect(c.K.D1).toBe('3 offen'); expect(c.K.luecken.size).toBe(0); expect(c.z.kosten.luecken).toBeUndefined()
+  it('auch beim ersten Öffnen nie eine 0: Der Teil fehlt, die Quelle ist genannt, und er kommt von selbst nach', async () => {
+    const w = welt(); w.kaputt.add('zwilling_fakten'); const a = await w.lauf(null, T0); expect(a.z.kosten.zustand).toBe('fehler'); expect([a.K.werte.has('KOSTEN'), a.K.werte.has('D1')]).toEqual([false, false]); expect(sagen(a.r.bericht, w.teile, new Map())).toEqual([{ was: 'Fakten des Zwillings', grund: 'keine Antwort vom Server' }])
+    const b = await w.lauf(a.K, T0 + 60000, { tabellen: [] }); expect(b.z.kosten.zustand).toBe('fehler'); expect(b.z.chat.zustand).toBe('behalten'); w.kaputt.clear(); const c = await w.lauf(b.K, T0 + 70000, { tabellen: [] }); expect(c.K.D1).toBe('3 offen')
     const d = await w.lauf(c.K, T0 + 80000, { tabellen: [] }); expect(d.r.bericht.every((e) => e.zustand === 'behalten')).toBe(true)
   })
-  it('fällt sie länger als HALTEN_MS, lebt die Seite weiter und sagt, was fehlt', async () => {
-    const w = welt(), a = await w.lauf(null, T0); w.kaputt.add('zwilling_fakten'); const b = await w.lauf(a.K, T0 + 60000), c = await w.lauf(b.K, T0 + HALTEN_MS + 1000)
-    expect(b.z.kosten.zustand).toBe('fehler'); expect(c.z.kosten).toMatchObject({ zustand: 'fertig', luecken: ['zwilling_fakten'] }); expect(c.z.haus.zustand).toBe('fertig')
+  it('wer nur zur selben Zeit rechnete, rechnet sofort allein noch einmal: Der Schuldige trennt sich, der Nachbar und was von ihm lebt bleiben ganz', async () => {
+    const rpc = (K, n) => K.sb.rest.fetch(U + 'rpc/' + n, { method: 'POST', body: '{}' }), warte = (ms) => new Promise((r) => setTimeout(r, ms)), sb = { rest: { fetch: async (u) => new Response('[1]', { status: /ziel/.test(u) ? 500 : 200 }) } }
+    const teile = [{ name: 'schuld', braucht: [], liefert: ['A'], tabellen: [], rechne: async (K) => { await warte(5); const r = await rpc(K, 'zwilling_regler_ziel'); return { A: r.ok ? 1 : 0 } } }, { name: 'nachbar', braucht: [], liefert: ['B'], tabellen: [], rechne: async (K) => { await warte(15); await rpc(K, 'zwilling_messung_lesen'); return { B: 1 } } }]
+    teile.push({ name: 'haus', braucht: ['B'], liefert: ['C'], tabellen: [], rechne: async (K) => ({ C: K.B }) })
+    const K1 = kontextNeu({ sb, jetzt: T0 }), a = await laufen(K1, teile, { atmen: null, gleichzeitig: 3 }), z = Object.fromEntries(a.bericht.map((e) => [e.name, e.zustand])); expect(z).toEqual({ schuld: 'fehler', nachbar: 'fertig', haus: 'fertig' }); expect(a.bericht).toHaveLength(3)
   })
   it('eine Funktion des Servers, die während der Rechnung fällt, zählt auch ohne Erklärung ; « quellen » behält sie selbst und wird nur genannt und nachgelesen', async () => {
     let kaputt = false; const sb = { rest: { fetch: async () => (kaputt ? new Response('x', { status: 500 }) : new Response('[1]')) } }, teil = { name: 'einst', braucht: [], liefert: ['E'], tabellen: [], rechne: async (K) => { const r = await K.sb.rest.fetch(U + 'rpc/zwilling_ablauf_stufen_lesen', { method: 'POST', body: '{}' }); return { E: r.ok ? 1 : 0 } } }
     const lauf = async (alt, t) => { const K = kontextNeu({ sb, jetzt: t, alt }), r = await laufen(K, [teil], { atmen: null }); return { K, e: r.bericht[0] } }
     const a = await lauf(null, T0); kaputt = true; expect((await lauf(a.K, T0 + 1000)).e).toMatchObject({ zustand: 'fehler', grund: 'Stufen der Abläufe: nicht gelesen' })
     teil.sagtSelbst = 'rpc'; expect((await lauf(a.K, T0 + 1000)).e).toMatchObject({ zustand: 'fertig', luecken: ['rpc:zwilling_ablauf_stufen_lesen'] })
+  })
+  it('eine Funktion, die der Server nicht hat (404), ist keine Störung: genannt, nichts zurückgehalten, nichts im Kreis gelesen', async () => {
+    const w = welt(); w.kaputt.add('zwilling_fakten'); w.status = 404; const a = await w.lauf(null, T0); expect(a.z.kosten.zustand).toBe('fertig'); expect(a.z.kosten.luecken).toBeUndefined(); expect(a.r.gefallen).toEqual(['zwilling_fakten'])
   })
   it('was niemand erklärt und keinen Namen hat (ein anderer Bildschirm der App), hält niemanden auf ; ein Refus oder eine ausgeschaltete Funktion ist keine Störung ; `sagtSelbst` bleibt frei', async () => {
     const w = welt(); let a = await w.lauf(null, T0); w.kaputt.add('andere_seite'); let b = await w.lauf(a.K, T0 + 1000); expect(b.z.chat.zustand).toBe('fertig'); expect(b.r.gefallen).toEqual(['andere_seite']); expect(sagen(b.r.bericht, w.teile, new Map(), null, [], b.r.gefallen)).toEqual([])
@@ -81,10 +84,16 @@ it('ein Schlüssel von app_state (frisch.js): auch hier eine Zeile je Quelle sta
   const b = [{ name: 'bau', zustand: 'fehler', grund: 'Failed to fetch', kopie: ['state:finanzen'] }, { name: 'sakra', zustand: 'fehler', grund: 'Failed to fetch', kopie: ['state:finanzen'] }, { name: 'graph', zustand: 'ausgelassen', grund: 'es fehlt BAU' }]
   expect(sagen(b, teile, new Map([['bau', T0], ['sakra', T0 - 1000]]))).toEqual([{ was: 'Finanzen', grund: 'keine Antwort vom Server', stand: new Date(T0 - 1000).toISOString() }])
 })
+it('Bauer « rest »: ein Teil fehlt, sein letzter Wert von heute bleibt stehen ; gestern gilt nicht mehr ; ein entzogenes Recht lässt nichts stehen', async () => {
+  const { teil } = await import('../bauer/rest.js'), form = await import('../form/rest.js'), rf = vi.spyOn(form, 'restForm'), K0 = kontextNeu({ jetzt: T0 }); for (const [w, x] of [['D1', { o: [], bahn: [[], [], [0, 0, []]] }], ['KENN', {}], ['IQ', { mitarbeiter: [] }]]) K0.werte.set(w, x)
+  const mit = async (gelesen) => { K0.letzte.clear(); if (gelesen) K0.letzte.set('SIGNALE', { wert: { marke: 1 }, gelesen }); try { await teil.rechne(K0) } catch { /* nur was hineingeht, zählt hier */ } return rf.mock.calls.at(-1)?.[0].SIGNALE ?? null }
+  expect([await mit(T0 - 60000), await mit(T0 - 86400000), await mit(null)]).toEqual([{ marke: 1 }, null, null]); rf.mockRestore()
+  let zu = false; const t = [{ name: 'a', braucht: [], liefert: ['A'], tabellen: ['ta'], rechne: async () => { if (zu) throw Object.assign(new Error('permission denied'), { gesperrt: true }); return { A: 1 } } }], K1 = kontextNeu({ jetzt: T0 }); await laufen(K1, t, { atmen: null }); zu = true; const K2 = kontextNeu({ jetzt: T0 + 1000, alt: K1 }); await laufen(K2, t, { atmen: null }); expect([K2.werte.has('A'), K2.letzte.has('A')]).toEqual([false, false])
+})
 describe('im Dauerlauf', () => {
   afterEach(() => vi.useRealTimers())
   it('eine Lücke wird nach 10 s von selbst nachgelesen', async () => {
     vi.useFakeTimers({ now: T0 }); const w = welt(); w.kaputt.add('zwilling_fakten'); const D = dauerlaufNeu({ teile: w.teile, kontext: (alt) => kontextNeu({ sb: w.sb, alt }), atmen: async () => {} })
-    const a = await D.start(); expect(a.K.KOSTEN).toBe(0); expect(a.bericht.find((e) => e.name === 'kosten').luecken).toHaveLength(1); w.kaputt.clear(); await vi.advanceTimersByTimeAsync(10050); expect(D.stand().K.D1).toBe('3 offen'); D.halt(); expect(vi.getTimerCount()).toBe(0)
+    const a = await D.start(); expect(a.K.werte.has('KOSTEN')).toBe(false); w.kaputt.clear(); await vi.advanceTimersByTimeAsync(10050); expect(D.stand().K.D1).toBe('3 offen'); D.halt(); expect(vi.getTimerCount()).toBe(0)
   })
 })

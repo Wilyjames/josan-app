@@ -31,15 +31,16 @@ const log = (s) => console.error(`[bank] ${s}`);
 const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2", ".wasm": "application/wasm", ".pdf": "application/pdf" };
 
 /** Le build de l'arbre, sur le faux hôte de staging. Refait si le commit ou les fichiers de src ont changé. */
-export function appBauen({ dist = path.join(TMP, "dist"), neu = false } = {}) {
+/** zusatz : du code ajouté à la fin de src/main.jsx dans CE build seulement (rien n'est écrit dans l'arbre) ; sert aux mesures. */
+export function appBauen({ dist = path.join(TMP, "dist"), neu = false, zusatz = "" } = {}) {
   const git = (...a) => execFileSync("git", a, { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
-  const stand = crypto.createHash("sha1").update(git("rev-parse", "HEAD:src") + git("rev-parse", "HEAD:docs/planspiel-1215") + git("diff", "HEAD", "--", "src", "docs/planspiel-1215", "index.html", "public") + git("status", "--porcelain", "--", "src", "docs/planspiel-1215")).digest("hex");
+  const stand = crypto.createHash("sha1").update(git("rev-parse", "HEAD:src") + git("rev-parse", "HEAD:docs/planspiel-1215") + git("diff", "HEAD", "--", "src", "docs/planspiel-1215", "index.html", "public") + git("status", "--porcelain", "--", "src", "docs/planspiel-1215") + zusatz).digest("hex");
   const marke = path.join(path.dirname(dist), path.basename(dist) + ".stand");
   if (!neu && fs.existsSync(path.join(dist, "index.html")) && fs.existsSync(marke) && fs.readFileSync(marke, "utf8") === stand) return dist;
   log("vite build → " + dist);
   fs.mkdirSync(path.dirname(dist), { recursive: true });
   const cfg = path.join(path.dirname(dist), path.basename(dist) + ".vite.mjs");
-  fs.writeFileSync(cfg, `import basis from ${JSON.stringify(path.join(WURZEL, "vite.config.js"))};\nexport default async (env) => { const c = typeof basis === "function" ? await basis(env) : basis; return { ...c, cacheDir: ${JSON.stringify(dist + ".cache")} }; };\n`);
+  fs.writeFileSync(cfg, `import basis from ${JSON.stringify(path.join(WURZEL, "vite.config.js"))};\nexport default async (env) => { const c = typeof basis === "function" ? await basis(env) : basis; const zusatz = ${JSON.stringify(zusatz)}; return { ...c, cacheDir: ${JSON.stringify(dist + ".cache")}, ...(zusatz ? { plugins: [...(c.plugins || []), { name: "bank-zusatz", enforce: "pre", transform: (code, id) => (/\\/src\\/main\\.jsx$/.test(id) ? { code: code + "\\n" + zusatz, map: null } : null) }] } : {}) }; };\n`);
   execFileSync("npx", ["vite", "build", "--config", cfg, "--outDir", dist, "--emptyOutDir"], { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
     env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$|^MODE$|^VITE_/.test(k))), NODE_ENV: "production",
       VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank",
@@ -49,19 +50,21 @@ export function appBauen({ dist = path.join(TMP, "dist"), neu = false } = {}) {
   return dist;
 }
 
+/** Une colonne `date` sort comme chez PostgREST (« 2026-12-28 »), pas comme un instant JS : sans cela, un Teil juste échoue ici et marche en ligne. */
+const ausDatei = (datei) => new PGlite({ extensions: { pgcrypto }, parsers: { 1082: (v) => v }, loadDataDir: new Blob([fs.readFileSync(datei)]) });
 /** Le monde inventé, gardé dans un fichier par (migrations, boot-bank, woche.mjs, jour). */
 async function weltHolen({ neu = false } = {}) {
   const h = crypto.createHash("sha1").update(new Date().toDateString());
   for (const f of fs.readdirSync("supabase/migrations").sort()) h.update(f + fs.statSync(path.join("supabase/migrations", f)).size);
   for (const f of ["scripts/r33/boot-bank/welt.mjs", "scripts/planspiel-abnahme-1222/woche.mjs", "src/lib/demoData.js"]) h.update(fs.readFileSync(f));
   const datei = path.join(TMP, `welt-${h.digest("hex").slice(0, 12)}.tar`);
-  if (!neu && fs.existsSync(datei)) return new PGlite({ extensions: { pgcrypto }, parsers: { 1082: (v) => v }, loadDataDir: new Blob([fs.readFileSync(datei)]) })   /* une date reste « JJJJ-MM-TT », comme le vrai PostgREST */
+  if (!neu && fs.existsSync(datei)) return ausDatei(datei);
   const { db, tags } = await weltBauen({ log, lesetuer: LESETUER_STAGING });
   const bericht = await wocheBauen(db, { tags, konten: KONTEN });
   for (const z of bericht) log(z);
   fs.mkdirSync(TMP, { recursive: true });
   fs.writeFileSync(datei + ".teil", Buffer.from(await (await db.dumpDataDir("none")).arrayBuffer())); fs.renameSync(datei + ".teil", datei);
-  return db;
+  await db.close(); return ausDatei(datei);
 }
 
 /** Les clés AN d'un fichier « clé<TAB>valeur » ou « une clé par ligne ». */
@@ -72,17 +75,19 @@ export function kartelesen(datei) {
   return aus;
 }
 
-export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !dist, neueWelt = false, welt = null } = {}) {
+export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !dist, neueWelt = false, zusatz = "", nachSchreiben = null, weltFertig = null, welt = null } = {}) {
   if (!karte) throw new Error("karte : le fichier des clés de la prod manque (docs/plan-1217/controle/CLES-PROD-….tsv du bus)");
-  const DIST = bauen ? appBauen({ dist }) : path.resolve(dist);
+  const DIST = bauen ? appBauen({ dist, zusatz }) : path.resolve(dist);
   const server = http.createServer((req, res) => {
     let f = path.join(DIST, decodeURIComponent(new URL(req.url, "http://x").pathname));
+    if (f.startsWith(DIST) && f !== DIST && fs.existsSync(path.join(f, "index.html"))) f = path.join(f, "index.html");   // /planspiel-fassung/ : sa propre page, comme en ligne
     if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
     res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const APP = `http://bank.staging.localhost:${server.address().port}`;
   const db = await weltHolen({ neu: neueWelt });
+  if (weltFertig) await weltFertig(db);   // un banc ajuste son monde après la semaine commune
   if (welt) log(await welt(db));   // une variante du monde (welt-voll.mjs) : posée sur la copie en mémoire, jamais dans le fichier gardé
   const erwartet = ((await db.query("select value from public.app_config where key = 'abnahme_erwartet'")).rows[0] || {}).value || null;   // ce que woche.mjs a posé : l'écran doit dire la même chose
   const welt0 = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0].value;
@@ -95,14 +100,14 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
   const browser = await chromium.launch({ ...(fs.existsSync("/opt/pw-browsers/chromium") ? { executablePath: "/opt/pw-browsers/chromium" } : {}), args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 
   /** Une session : connexion réelle, puis Mein Zwilling › Planspiel, ville prête. `ort` : une autre adresse de l'app. */
-  async function sitzung({ drole = "chefin", person = null, breite = 1440, hoehe, dunkel = false, planspiel = true, uhr = null, skala = 1, ruhig: ruheMs = 600, stoerung = null } = {}) {
+  async function sitzung({ drole = "chefin", person = null, breite = 1440, hoehe, dunkel = false, planspiel = true, uhr = null, skala = 1, ruhig: ruheMs = 600, stoerung = null, zone = "Europe/Berlin" } = {}) {
     const konto = KONTEN.find((k) => (person ? k.person === person : k.drole === drole)); if (!konto) throw new Error("aucun compte pour " + (person || drole)); drole = konto.drole;   // person : le téléphone d'une personne précise (comptes de welt-voll.mjs)
     const rest = new PgRest(db, nutzer), mobil = breite <= 414;
-    const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe || (mobil ? 844 : 900) }, serviceWorkers: "block", timezoneId: "Europe/Berlin", locale: "de-DE", hasTouch: mobil, isMobile: mobil, deviceScaleFactor: skala, colorScheme: dunkel ? "dark" : "light" });
+    const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe || (mobil ? 844 : 900) }, serviceWorkers: "block", timezoneId: zone, locale: "de-DE", hasTouch: mobil, isMobile: mobil, deviceScaleFactor: skala, colorScheme: dunkel ? "dark" : "light" });
     const page = await ctx.newPage();
     if (uhr) await page.clock.install({ time: uhr });
-    const s = { page, ctx, konsole: [], http4: [], schreiben: [], rufe: [], fremd: [], zeiten: {}, stoerung };
-    let offen = 0, letzte = performance.now(); const kanaele = new Map();
+    const s = { drole, konto, rest, page, ctx, konsole: [], http4: [], schreiben: [], rufe: [], fremd: [], zeiten: {}, stoerung };
+    let offen = 0, letzte = performance.now(); const kanaele = new Map(); s.kanaele = kanaele;   // les canaux temps réel ouverts : topic → { ws, arr, jr, pg }
     /** La sonnette du serveur : « la clé K a changé » (table app_state_signal), sans la valeur, comme en vrai. → nombre de canaux joints. */
     s.klingel = (key) => { let n = 0; for (const [topic, k] of kanaele) k.pg.forEach((c, i) => { if (c.table !== "app_state_signal") return; n += 1;
       const payload = { ids: [i + 1], data: { schema: "public", table: c.table, type: "UPDATE", commit_timestamp: new Date().toISOString(), columns: [{ name: "key", type: "text" }], record: { key }, old_record: { key }, errors: null } };
@@ -119,6 +124,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
       const pfad = new URL(url).pathname; offen++; letzte = performance.now(); const t = performance.now(); let a;
       // stoerung(chemin, méthode) → vrai : cette requête tombe en 503 (panne inventée ; s.stoerung se change en route)
       if (s.stoerung && s.stoerung(pfad, r.method())) a = { status: 503, body: '{"message":"Störung (Bank)"}' }; else try { a = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
+      if (nachSchreiben && a.status < 400 && !["GET", "HEAD"].includes(r.method()) && !/\/auth\//.test(pfad)) await nachSchreiben(s, pfad).catch((e) => log("nachSchreiben " + e.message));
       s.rufe.push([r.method(), pfad, Math.round(performance.now() - t)]);
       if (!["GET", "HEAD"].includes(r.method()) && !/\/rpc\/([a-z0-9_]*_lesen|zwilling_verteilung_stempel)$|\/auth\//.test(pfad)) s.schreiben.push({ wann: Date.now(), methode: r.method(), pfad, body: String(r.postData() || "").slice(0, 400) });
       offen--; letzte = performance.now(); if (a.status >= 400) s.http4.push(`${a.status} ${r.method()} ${pfad} ${String(a.body || "").slice(0, 160)}`);

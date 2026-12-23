@@ -6,6 +6,7 @@
 // Rien n'est écrit. Deux lectures simultanées de la même clé partagent déjà leur requête (src/supabase.js) : lire ensemble les réunit.
 
 import { direktAn } from "../schalterDirekt.js";
+import { zeugeNeu, kopieFehler } from "../frisch.js";
 
 /** Combien d'intérieurs à la fois : au-delà de 8 le gain est faible (mesuré), et l'app doit garder des requêtes pour ses propres écrans. */
 export const GLEICHZEITIG = 8;
@@ -89,6 +90,19 @@ export async function innenLeser(K) {
       return leser(neu, async (d, basis, o) => (basis === neu ? mit(await jeLaden(d, IQ, o)) : jeLaden(d, basis, o)));
     },
   });
+}
+/**
+ * Pour un Teil qui déclare `kopieSelbst: ['state:fuelreq']` : à créer AVANT ses lectures ; appelé après, il dit si les Tankanfragen sont tombées depuis le début du passage.
+ * Les lecteurs des maisons le demandent déjà (host/innenQuellen1220.js#ohneLeseFehler) ; leur clé éteinte, ils ne demandent rien : le Teil échoue alors tout entier, comme avant.
+ */
+export const TANK = "state:fuelreq";
+export function tankZeuge(K, { zeuge = zeugeNeu, an = null } = {}) {
+  const Z = zeuge({ uhr: () => K.jetzt });
+  return async () => {
+    const weg = Z.selbst({ kopieSelbst: [TANK] }).length > 0; Z.halt();
+    if (weg && !(an || (await import("../../../planspiel1215/host/innenQuellen1220.js")).quellen1220An)()) throw kopieFehler([TANK]);
+    return weg;
+  };
 }
 /** Un échec, en clair et court (jamais une pile, jamais une valeur). */
 export const grundVon = (e) => String((e && e.message) || e || "nicht gelesen").slice(0, 150);

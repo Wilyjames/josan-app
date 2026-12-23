@@ -163,7 +163,11 @@ describe("⑤ chaque appel nomme un droit dont les porteurs = la liste passée",
   (function lauf(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); const r = relW(p); if (e.isDirectory()) { if (e.name !== "__tests__" && !PAIE_NAME.test(`${r}/`) && !PAIE_NAME.test(r)) lauf(p); } else if (/\.(js|jsx)$/.test(e.name)) { if (PAIE_NAME.test(r)) paie.push(r); else dateien.push(p); } } })(SRC);
   const LISTEN = { LEITUNG: L_INNEN, PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, GELD_PROFILE, RECHNUNG_LESER, AUFTRAG_LESER, VOLLER_BLICK, BETRAEGE_STANDARD, VOLLZUGRIFF_PROFILE };   // I166d : + VOLLZUGRIFF_PROFILE (prognoseEcht)
   const aufrufe = dateien.flatMap((f) => [...fs.readFileSync(f, "utf8").matchAll(/rechtOderListe1219\("([a-z0-9_.]+)",\s*[^,]+,\s*([A-Z_]+)\)/g)].map((m) => ({ datei: path.relative(SRC, f), recht: m[1], liste: m[2] })));
-  it("les 24 appels (Planspiel 14 — dont le miroir A5 de #230, le journal E3 ×2 et la ligne lesbar, host/appDaten.jsx —, V2 10 ; rahmen : porte injectée par l’hôte)", () => { expect(aufrufe).toHaveLength(24); });   // fusion prod → essai (SELBST 19.12, demande PLANSPIEL 11:47Z) : + la ligne lesbar (sonder.vollzugriff, PLANSPIEL_LEITUNG) comme autopilotStufen
+  // 23.12.2026 (K1) : 24 → 43 ; un appel de plus se lit, puis s'inscrit ici.
+  it("les 43 appels : Planspiel 32, V2 11 (rahmen : porte injectée par l’hôte)", () => {
+    const n = (re) => aufrufe.filter((a) => re.test(a.datei.split(path.sep).join("/"))).length;
+    expect([n(/^modules\/planspiel1215\//), n(/^modules\/v2\//), aufrufe.length]).toEqual([32, 11, 43]);
+  });
   // POSE N (COORD 19.12 07:59) : 22e et 23e appels, lecteurs réels du compte 2 sous clé AUS — fea5550e9b (I161 R25, factures) et 183a307568 (I166b §13.4, prévision)
   it("les 2 appels nommés du compte 2 (rechnungenEcht, prognoseEcht) sont comptés", () => {
     const d = aufrufe.map((a) => a.datei.split(path.sep).join("/"));

@@ -58,6 +58,24 @@ export function abwesendeSchichten(welt, wk, min, tagVon) {
   }
   return aus.sort((a, b) => a.von - b.von || String(a.id).localeCompare(String(b.id)))
 }
+/**
+ * Les « Kann nicht » du téléphone que le plan ne connaît pas encore (K8, 23.12.) : { p, id, baustelle, tag, von, ts }, une ligne par personne et Schicht, l'imminente d'abord.
+ * Une ligne disparaît d'elle-même : absence inscrite (`sperren`), personne plus dans la Schicht (remplacée), message effacé, Schicht finie, ou refus déjà dit par l'app (`nein`).
+ */
+export function gemeldeteAbsagen(welt, wk, min, tagVon, meldungen, nein = () => false) {
+  const sperren = new Map((welt.personal.ressourcen || []).map((x) => [String(x.id), ((x.eigenschaften || {}).sperren) || []])), je = new Map(), glatt = (s) => String(s || '').trim().replace(/\s+/g, ' ')
+  const plan = new Set(welt.personal.zuteilungen.map((z) => `${z.engagementId}#${z.ressourceId}`))
+  for (const e of welt.engagements) {
+    if (!String(e.engagementId).startsWith(wk + '|') || e.segment.bis <= min) continue
+    const tag = tagVon(e.segment.von)
+    for (const m of meldungen) {
+      if (m.tag !== tag || glatt(m.baustelle) !== glatt(e.baustelle) || !plan.has(`${e.engagementId}#${m.personId}`) || nein(m.personId, tag)) continue
+      if ((sperren.get(m.personId) || []).some((s) => s.von < e.segment.bis && s.bis > e.segment.von)) continue
+      const k = `${e.engagementId}#${m.personId}`, alt = je.get(k); if (!alt || String(m.ts || '') < String(alt.ts || '')) je.set(k, { p: m.personId, id: e.engagementId, baustelle: e.baustelle, tag, von: e.segment.von, dauer: e.segment.bis - e.segment.von, ts: m.ts })
+    }
+  }
+  const eilig = eiligZuerst(min, (x) => [x.von]); return [...je.values()].sort((a, b) => eilig(a, b) || a.von - b.von || a.id.localeCompare(b.id) || a.p.localeCompare(b.p))
+}
 /** Réunit les Schichten d'un même chantier (deux Kästen du même nom = un seul chantier) ; d'abord celui qui a le plus d'heures en danger, puis le plus proche. */
 export function jeBaustelle(liste) {
   const m = new Map(); for (const x of liste) { if (!m.has(x.baustelle)) m.set(x.baustelle, []); m.get(x.baustelle).push(x) }

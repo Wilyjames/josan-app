@@ -30,6 +30,13 @@ export const fahrtenAuszug = auszug(["id", "datum", "baustelle", "fahrerId", "fa
   mitfahrer: (Array.isArray(f.mitfahrer) ? f.mitfahrer : []).filter(istObj).map(person),
   treffpunkt: f.treffpunkt || f.abfahrtOrt ? "eingetragen" : "",   // l'adresse ne sort pas : seulement si elle est écrite
 }));
+const ortNorm = (n) => txt(n).normalize("NFC").toLowerCase().replace(/\s+/g, " ");
+/** Le « Ziel » écrit à part d'une Fahrt (K3) : gardé SEULEMENT s'il est le nom d'une Baustelle du Wochenplan lu ; sinon c'est peut-être une adresse, elle ne sort pas. */
+export const mitZiel = (reihe, weeks) => {
+  const namen = new Set(liste(weeks).filter(istO).flatMap((w) => liste(w.blocks).filter(istO).flatMap((b) => liste(b.titles))).map(ortNorm).filter(Boolean));
+  const je = new Map(reihe.filter(istObj).map((f) => [f.id, f.zielOrt]));
+  return fahrtenAuszug(reihe).map((f) => (namen.has(ortNorm(je.get(f.id))) ? { ...f, zielOrt: txt(je.get(f.id)) } : f));
+};
 export const fahrzeugeAuszug = auszug(["id", "kennzeichen", "name", "typ", "status", "tuevBis", "sitze"]);
 /** Les permis : une ligne par personne, « eingetragen » et le jour de fin ; jamais le numéro ni les classes. */
 export const scheineAuszug = (o) => Object.entries(o).filter(([, f]) => istObj(f)).map(([maId, f]) => ({ maId, eingetragen: !!String(f.nummer == null ? "" : f.nummer).trim(), gueltigBis: f.gueltigBis || null }));
@@ -96,7 +103,7 @@ export function jeModellW2Bauen({ lesen = registerLesen, scheine = scheineLesen,
       probleme: (o) => (problemListeAn(an) ? probleme(o) : null),
     },
     fahrgemeinschaft: {
-      fahrten: register(["fahrgemeinschaft"], "state:fahrgemeinschaft", "fahrten", fahrtenAuszug),
+      fahrten: mit(["fahrgemeinschaft"], (basis) => Promise.resolve(lesen("state:fahrgemeinschaft", "fahrten")).then((r) => (Array.isArray(r) ? mitZiel(r, istObj(basis) ? basis.weeks : null) : null))),
       fahrzeuge: register(["fahrgemeinschaft"], "state:fuhrpark", "fahrzeuge", fahrzeugeAuszug),
       scheine: mit(["fahrgemeinschaft"], () => Promise.resolve(scheine()).then((r) => (istObj(r) ? scheineAuszug(r) : null))),
       fzZuordnungen: register(["fahrgemeinschaft"], "state:fuhrpark", "zuordnungen", fzZuordnungenAuszug),

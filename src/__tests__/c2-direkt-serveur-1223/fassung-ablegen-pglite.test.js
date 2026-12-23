@@ -5,10 +5,11 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, code, SPALTEN } from "../m2-s-droits/_welt.js";
 import { FENSTER_LESER, OHNE_AUFTRAG, SCHREIBT_NUR_AUFTRAG } from "../../modules/planspielFassung/direkt/leseFenster.js";
 
+// 20261223120000 (C2-PLAN-ABNAHME) : chaque compte a sa place « fassung.compte.droits » ; ces épreuves jouent donc une suite d'envois d'UN compte (les deux comptes : fassung-je-konto-pglite.test.js).
 const NAME = "20261223110000_planspiel_fassung_ablegen_1223";
 const MIG = fs.readFileSync(`supabase/migrations/${NAME}.sql`, "utf8"), INV = fs.readFileSync(`supabase/rollback/${NAME}_inverse.sql`, "utf8");
 let W;
-const zeilen = async (f = "t") => (await W.query("select teil, inhalt::text inhalt, hinterlegt_am am from public.planspiel_fassung where fassung = $1 order by teil", [f])).rows;
+const zeilen = async (f = "t") => (await W.query("select teil, inhalt::text inhalt, hinterlegt_am am from public.planspiel_fassung where split_part(fassung, '.', 1) = $1 order by teil", [f])).rows;
 const legen = (wer, teile, vor = "0 seconds", f = "t") => als(W, wer, async () => (await W.query("select public.planspiel_fassung_ablegen($1, now() - $2::interval, $3::jsonb) r", [f, vor, JSON.stringify(teile)])).rows[0].r);
 const tabelle = async (typ) => {
   await W.exec(`drop table if exists public.planspiel_fassung; create table public.planspiel_fassung (fassung text not null, teil text not null, inhalt ${typ} not null, hinterlegt_am timestamptz not null default now(), primary key (fassung, teil));
@@ -25,16 +26,16 @@ for (const typ of ["text", "jsonb"]) describe(`planspiel_fassung_ablegen · inha
     const darf = [];
     for (const wer of SPALTEN) { const c = await code(legen(wer, { d1: "A" }, "0 seconds", "rolle-" + wer)); if (c === "ok") darf.push(wer); else expect(c, wer).toBe("42501"); }
     expect(darf.sort()).toEqual(["chefin", "master"]);
-    expect((await W.query("select distinct fassung f from public.planspiel_fassung order by 1")).rows.map((x) => x.f)).toEqual(["rolle-chefin", "rolle-master"]);
+    expect((await W.query("select distinct split_part(fassung, '.', 1) f from public.planspiel_fassung order by 1")).rows.map((x) => x.f)).toEqual(["rolle-chefin", "rolle-master"]);
   });
   it("alles oder nichts, nie zurück, die Zeit der Lesung", async () => {
     await tabelle(typ);
     expect(await legen("chefin", { d1: "eins", d2: "zwei" }, "10 minutes")).toMatchObject({ ok: true, teile: 2 });
     let z = await zeilen(); expect(z.map((x) => x.inhalt)).toEqual([roh("eins"), roh("zwei")]); expect(Math.round((Date.now() - +z[0].am) / 6e4)).toBe(10);
     expect(await legen("chefin", { d1: "neu" })).toEqual({ ok: false, grund: "unvollstaendig" });
-    expect(await legen("master", { d1: "alt", d2: "alt" }, "20 minutes")).toMatchObject({ ok: false, grund: "aelter" });
+    expect(await legen("chefin", { d1: "alt", d2: "alt" }, "20 minutes")).toMatchObject({ ok: false, grund: "aelter" });
     expect((await zeilen()).map((x) => x.inhalt)).toEqual([roh("eins"), roh("zwei")]);
-    expect(await legen("master", { d1: "neu", d2: "neu", d3: "drei" }, "1 minute")).toMatchObject({ ok: true, teile: 3 });
+    expect(await legen("chefin", { d1: "neu", d2: "neu", d3: "drei" }, "1 minute")).toMatchObject({ ok: true, teile: 3 });
     z = await zeilen(); expect(z.map((x) => x.inhalt)).toEqual([roh("neu"), roh("neu"), roh("drei")]); expect(new Set(z.map((x) => +x.am)).size).toBe(1);
     // l'appareil avance de deux heures : ramené à l'heure du serveur
     expect(await legen("chefin", { d1: "v", d2: "v", d3: "v" }, "-2 hours")).toMatchObject({ ok: true }); expect(+(await zeilen())[0].am).toBeLessThanOrEqual(Date.now() + 1000);

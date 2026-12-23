@@ -30,4 +30,9 @@ describe('planspielFassung · direkt · ged (Gedächtnis)', () => {
     expect(gedForm({ ...basis, conf2, wa: null, conf: null }).g).toMatchObject({ wb: null, versand: { n: null, ohneAntwort: null } })
   })
   it('Nacht, Wochen über Neujahr, Form des Vertrags', () => { expect(['22:00-06:00', '20:30-23:00', '07:00-15:00', ''].map(istNacht)).toEqual([true, true, false, null]); expect(montagDerWoche('28.12-03.01.27')).toBe('2026-12-28'); expect(teilFehler(teil)).toEqual([]) })
+  it('erkennt den Ablauf eines Falls auch in der Schreibweise der Datenbank (sonst heißt es „Stufe nicht gelesen“)', () => {
+    const f = (id, ablauf) => ({ id, zustaendig: 'einsatzleiter', ablauf: { id: ablauf, art: 'Katalog', schritt: 1, von: 2, schritte: [{ stand: 'jetzt', stufe: null }] } })
+    const z = gedForm({ ...basis, titelVon: (a) => a, zahlen: { ...zahlen, ablaeufe: { 'D1.app.ersatzKette': [null, 1, 'plan'], 'fahrgemeinschaft.ablauf.pflege': [3, 3, 'res'] } }, faelle: [f('a', 'd1_app_ersatz_kette'), f('b', 'fahrgemeinschaft_ablauf_pflege'), f('c', 'gibt_es_nicht')] }).auto.fall
+    expect(z.a.slice(5, 8)).toEqual([null, 1, 'plan']); expect(z.b.slice(5, 8)).toEqual([3, 3, 'res']); expect(z.c.slice(5, 8)).toEqual([null, null, null])
+  })
 })
