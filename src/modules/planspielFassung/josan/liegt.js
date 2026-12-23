@@ -4,7 +4,6 @@
 //  D'abord ce que l'app tient déjà (aucune lecture), puis les cas calculés dès qu'ils sont là (kern/faelle.js, comme useListe).
 // ============================================================
 import { listeAusApp } from '../../zwillingNeu/kern/teile.js'
-import { einheitVon } from '../../zwillingNeu/kern/liste.js'
 import { berechnetNeu } from '../../zwillingNeu/kern/faelle.js'
 
 export const WARTEN_MS = 45000, ZEIGEN = 6
@@ -13,13 +12,14 @@ const zeile = (e) => [[e.wo, e.wann].filter(Boolean).join(' · '), e.bis ? `Bis:
 
 /** La liste du socle → la forme de l'assistant. `zahlen.offen` null : pas lu, et dit. */
 export function liegtForm(l) {
-  const n = l.eintraege.length, dringend = l.eintraege.filter((e) => e.dringend).length, vorn = L(l.vorn).length ? l.vorn : l.eintraege.slice(0, ZEIGEN), lohn = (l.zahlen || {}).lohn, rest = n - vorn.length
-  const kopf = n ? `Bei dir ${n === 1 ? 'liegt' : 'liegen'} ${Z(n, 'Sache', 'Sachen')}${dringend ? `, davon ${dringend} dringend` : ''}.` : (l.zahlen || {}).offen == null ? 'Was bei dir liegt, ist gerade nicht gelesen.' : 'Bei dir liegt gerade nichts.', wege = new Set()
+  // le nombre est celui de la Lage (le bouton y mène) ; « von dir » : ce que ce profil porte (meins), le reste, il le voit seulement
+  const n = l.eintraege.length, fremd = l.eintraege.filter((e) => e.meins === false).length, wessen = !fremd ? (n === 1 ? 'von dir' : 'alle von dir') : fremd === n ? 'keine von dir, du siehst sie nur' : `${n - fremd} von dir, ${fremd} bei anderen im Betrieb`, dringend = l.eintraege.filter((e) => e.dringend).length, vorn = L(l.vorn).length ? l.vorn : l.eintraege.slice(0, ZEIGEN), lohn = (l.zahlen || {}).lohn, rest = n - vorn.length
+  const kopf = n ? `${Z(n, 'Sache', 'Sachen')} in deiner Lage: ${wessen}.${dringend ? ` ${dringend} ${dringend === 1 ? 'ist' : 'sind'} dringend.` : ''}` : (l.zahlen || {}).offen == null ? 'Was bei dir liegt, ist gerade nicht gelesen.' : 'Bei dir liegt gerade nichts.', wege = new Set()
   return { sprache: 'de', art: 'antwort', saetze: [
     { text: kopf, kopf: true }, ...vorn.map((e) => ({ text: '', block: 'zwilling_liegt', karte: { name: e.was, pastille: e.dringend ? 'dringend' : '', zeile: zeile(e) } })),
-    ...[l.hinweis, (l.zahlen || {}).offen ? `In der Lage: ${l.zahlen.offen} ${einheitVon(l.zahlen.offen)}.` : '', rest > 0 ? `${Z(rest, 'weitere Sache steht', 'weitere Sachen stehen')} in deiner Liste.` : '', lohn ? `Dazu ${Z(lohn, 'Punkt', 'Punkte')} aus dem Lohn. Dazu sagt Josan hier nichts.` : '', L(l.andere).length ? `Eilig bei anderen: ${l.andere.length}. Zuerst: ${punkt(l.andere[0].was)}` : '', L(l.vertagt).length ? `Auf später gelegt: ${l.vertagt.length}.` : '',
+    ...[l.hinweis, rest > 0 ? `${Z(rest, 'weitere Sache steht', 'weitere Sachen stehen')} in deiner Liste.` : '', lohn ? `Dazu ${Z(lohn, 'Punkt', 'Punkte')} aus dem Lohn. Dazu sagt Josan hier nichts.` : '', L(l.andere).length ? `Eilig bei anderen: ${l.andere.length}. Zuerst: ${punkt(l.andere[0].was)}` : '', L(l.vertagt).length ? `Auf später gelegt: ${l.vertagt.length}.` : '',
       l.nichtGelesen.length ? `Nicht gelesen: ${l.nichtGelesen.join(', ')}.` : '', l.stand && l.stand.text ? punkt(l.stand.text) : ''].filter(Boolean).map((text) => ({ text, grenze: true })),
-  ], gesten: vorn.filter((e) => e.ziel && e.ziel.view && !wege.has(e.ziel.pfad + e.geste) && wege.add(e.ziel.pfad + e.geste)).slice(0, 3).map((e) => ({ id: 'zwilling_liste', art: 'navigation', ziel: { view: e.ziel.view, ...(e.ziel.anker ? { anker: e.ziel.anker } : {}), ...(e.ziel.reiter ? { reiter: e.ziel.reiter } : {}) }, text: e.geste || 'Öffnen' })) }
+  ], gesten: [...(n ? [{ id: 'zwilling_liste', art: 'navigation', ziel: { view: 'lage' }, text: 'Zur Lage' }] : []), ...vorn.filter((e) => e.ziel && e.ziel.view && e.ziel.view !== 'lage' && !wege.has(e.ziel.pfad + e.geste) && wege.add(e.ziel.pfad + e.geste)).slice(0, 3).map((e) => ({ id: 'zwilling_liste', art: 'navigation', ziel: { view: e.ziel.view, ...(e.ziel.anker ? { anker: e.ziel.anker } : {}), ...(e.ziel.reiter ? { reiter: e.ziel.reiter } : {}) }, text: e.geste || 'Öffnen' }))] }
 }
 
 // une question n'écrit rien : la garde du compte est lue, jamais rangée (c'est « Mein Zwilling » qui la range)
