@@ -9,7 +9,8 @@ vi.mock("../../modules/zwillingMa/schalter.js", async (orig) => ({ ...(await ori
 const { DeinStandKetteKarte } = await import("../../modules/maHeute/components/DeinStand.jsx");
 const { TerrainMaKarte } = await import("../../modules/v2/ansicht/terrain/V2TerrainMa.jsx");
 const { maKette } = await import("../../modules/maHeute/maKette.js");
-const { tagErledigt, MA_PLATZ_SCHALTER } = await import("../../lib/maPlatz1223.js");
+const { geplantTeilen, tagErledigt, MA_PLATZ_SCHALTER } = await import("../../lib/maPlatz1223.js");
+const { zeile } = await import("../../modules/maDesign2/stunden/Stunden.jsx");
 
 const GUT = { schicht: { datum: "2026-12-14", von: "07:00", ort: "Musterstadt Gbf", duFaehrst: true }, fahrt: null, fahrzeug: { kennzeichen: "XX-UE 100" }, fuehrerschein: { status: "gueltig" },
   unterkunft: null, material: [], dokumente: { ablauf: [], unterschreiben: 0, aushaenge: 0 }, heute: "2026-12-13" };
@@ -53,6 +54,16 @@ describe("Plan · un jour passé", () => {
   it("court seulement si plus rien n'attend", () => {
     expect(tagErledigt(f)).toBe(true); expect(tagErledigt({ ...f, lnZeile: false, ln: null })).toBe(true);
     for (const x of [{ vorbei: false }, { heute: true }, { zaehlt: false }, { st: "offen" }, { st: "entzogen" }, { ist: null }, { ist: { st: "abgelehnt" } }, { ist: { st: "pruef" } }, { ln: null }, { ln: { st: "abgelehnt" } }, { ln: { st: "hochgeladen" } }]) expect(tagErledigt({ ...f, ...x }), JSON.stringify(x)).toBe(false);
+  });
+});
+
+describe("Stunden · « Geplant »", () => {
+  const e = (tag, von, bis) => zeile({ id: `s${tag}`, date: new Date(2026, 11, tag), von, bis, geplant: true, sp: {} }, "2026-12-23", new Date(2026, 11, 23, 5, 0));
+  const ids = (l) => { const t = geplantTeilen(l); return [t.heute.map((r) => r.id), t.danach.map((r) => r.id)]; };
+  it("la Schicht d'aujourd'hui reste visible, les jours suivants se replient", () => {
+    expect(ids([e(23, "06:00", "23:00"), e(24, "06:00", "14:00"), e(28, "06:00", "14:00")])).toEqual([["s23"], ["s24", "s28"]]);
+    expect(ids([e(22, "22:00", "06:00"), e(23, "22:00", "06:00"), e(24, "22:00", "06:00")])).toEqual([["s22", "s23"], ["s24"]]);
+    expect(ids([e(24, "06:00", "14:00")])).toEqual([[], ["s24"]]); expect(ids([])).toEqual([[], []]);
   });
 });
 

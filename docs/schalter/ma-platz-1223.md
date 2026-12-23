@@ -16,7 +16,7 @@ Chef, 23.12., 19:40 : « Tout ça ne doit pas encombrer la page. Les trucs infor
 |---|---|
 | Heute | « Dein Stand » : en haut seulement ce qui demande un geste et « Als Nächstes » ; la carte entière descend en bas de la page. « Keine Änderung für dich » tient sur une ligne ; au toucher, la carte s'ouvre |
 | Plan | un jour passé où plus rien n'attend (Ist confirmé, Leistungsnachweis vérifié) tient en trois lignes courtes ; au toucher, la même feuille |
-| Stunden | les heures faites d'abord, sept lignes puis « Alle zeigen » ; « Geplant » et « So rechnet die Lohnabrechnung » fermés dessous ; le graphique après |
+| Stunden | la Schicht d'aujourd'hui (ou la nuit en cours) en haut, puis les heures faites, sept lignes puis « Alle zeigen » ; « Geplant » (les jours suivants) et « So rechnet die Lohnabrechnung » fermés dessous ; le graphique après |
 | Tank | le bouton « Neue Anfrage » en premier, « Meine Anfragen » avant le compte ; le mode d'emploi fermé en bas |
 | Material | le bouton de scan en premier ; le mode d'emploi fermé en bas |
 
