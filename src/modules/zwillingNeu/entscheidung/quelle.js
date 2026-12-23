@@ -3,6 +3,7 @@
 //   ① les cas ouverts : le calcul du socle (kern/faelle.js), UN SEUL pour tous les écrans ; ce qui est gardé d'abord, avec son heure, puis le frais ;
 //   ② ce qui a été décidé : le Teil « entschieden » du Planspiel. L'issue mesurée demande l'état du plan : lue après, et seulement s'il y a une décision ;
 //   ③ les Mehrkosten : en dernier. Sans le droit aux montants, elles ne sont pas lues du tout.
+//   ④ les dossiers du bureau : une lecture du serveur (server/schirm.js), refaite quand « entschieden » bouge.
 //  Une décision prise dans le Planspiel change une clé, la clé sonne ici, et l'inverse. Une partie tombée garde sa dernière valeur ; jamais lue, elle vaut null.
 //  Lecture seule. Sans le droit aux montants, aucun euro ne sort d'ici (ohneBetraege.js, la règle de la ville).
 // ============================================================
@@ -12,6 +13,7 @@ import { kontextNeu } from "../../planspielFassung/direkt/kontext.js";
 import { texteOhne } from "../../planspielFassung/direkt/ohneBetraege.js";
 import { ichVon } from "../../planspielFassung/direkt/ich.js";
 import { berechnetGeteilt } from "../kern/faelle.js";
+import { schirmLesen } from "../server/schirm.js";
 
 const lade = (l) => Promise.all(l).then((m) => m.map((x) => x.teil));
 /** Ce qui a été décidé ; puis la même chose avec l'issue (STUNDE vient de `graph`, qui demande `quellen` et `appstand`). */
@@ -30,13 +32,13 @@ export const sitzungVergessen = () => { SITZUNG = null; };
 const PORTEN = {
   konto: () => { try { return window.storage.kontoId() || null; } catch { return null; } }, geld: (profil) => ichVon(profil).geld,
   rechnung: async (profil) => berechnetGeteilt((await import("../kern/anschluss.js")).berechnetPorten(profil)),
-  entschieden: entschiedenLaden, ausgang: ausgangLaden, kosten: kostenLaden,
+  dossiers: () => schirmLesen("entscheidungen"), entschieden: entschiedenLaden, ausgang: ausgangLaden, kosten: kostenLaden,
   kontext: async (profil, alt) => { const { supabase } = await import("../../../supabase.js"); return kontextNeu({ sb: supabase, profil, alt }); },
   horcher: async (o) => { const { zwillingEchtzeit } = await import("../../zwillingZustand/echtzeit.js"); return horchen({ ...o, speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }); },
 };
 
 /**
- * @param o.profil le profil de la session ; @param o.zeige ({ FAELLE, DRAN, ENTSCHIEDEN, KOSTEN, gelesen, alt }) => void
+ * @param o.profil le profil de la session ; @param o.zeige ({ FAELLE, DRAN, ENTSCHIEDEN, KOSTEN, DOSSIERS, gelesen, alt }) => void
  *   undefined = on lit encore ; null = nicht gelesen ; `gelesen` : l'heure des cas ; `alt` : ils sont d'avant, leur heure est à dire.
  *   KOSTEN : false = pas le droit aux montants ; sinon { welt, regel }.
  * @returns { neu(), stop() }
@@ -45,7 +47,7 @@ export function quelleNeu({ profil, zeige, porten = {}, dauer = {} }) {
   const p = { ...PORTEN, ...porten }, konto = p.konto(), wer = konto ? `${konto}|${profil}` : null, zu = new Set();
   let lebt = true, geld = false, R = null, E = null; try { geld = p.geld(profil) === true; } catch { geld = false; }
   if (!wer || !SITZUNG || SITZUNG.wer !== wer) SITZUNG = null;
-  let B = { FAELLE: undefined, DRAN: undefined, ENTSCHIEDEN: undefined, KOSTEN: geld ? undefined : false, gelesen: null, alt: false, ...(SITZUNG ? SITZUNG.bild : {}) };
+  let B = { FAELLE: undefined, DRAN: undefined, ENTSCHIEDEN: undefined, KOSTEN: geld ? undefined : false, DOSSIERS: undefined, gelesen: null, alt: false, ...(SITZUNG ? SITZUNG.bild : {}) };
   const ohne = (v) => (geld ? v : texteOhne(v));
   // le compte a changé dans un autre onglet : rien de lu avant ne se montre ni ne se garde
   const setz = (x) => { if (!lebt || p.konto() !== konto) return; B = { ...B, ...x }; if (wer) SITZUNG = { wer, bild: { ENTSCHIEDEN: B.ENTSCHIEDEN || undefined, KOSTEN: B.KOSTEN || (geld ? undefined : false) } }; zeige(B); };
@@ -58,9 +60,10 @@ export function quelleNeu({ profil, zeige, porten = {}, dauer = {} }) {
     await D.start(); return M;
   };
   const gesperrt = (s, n) => (s.nichtGelesen || []).some((x) => x.zustand === "gesperrt" && x.liefert.includes(n));   // le droit retiré emporte aussi l'ancienne valeur
-  const gibEntschieden = (w, s) => { const v = w.get("ENTSCHIEDEN"); setz({ ENTSCHIEDEN: v ? ohne(v) : gesperrt(s, "ENTSCHIEDEN") ? null : B.ENTSCHIEDEN || null }); };
-  const gibKosten = (w) => { const welt = w.get("KOSTENWELT"), regel = w.get("BETTREGEL"); setz({ KOSTEN: welt && regel ? { welt, regel } : B.KOSTEN || null }); };
   const melde = (e) => console.warn("[entscheidungen]", String((e && e.message) || e).slice(0, 200));
+  let dran = null; const dossiers = () => (dran ||= Promise.resolve().then(p.dossiers).then((r) => setz({ DOSSIERS: ohne(r) }), melde).finally(() => { dran = null; }));
+  const gibEntschieden = (w, s) => { dossiers(); const v = w.get("ENTSCHIEDEN"); setz({ ENTSCHIEDEN: v ? ohne(v) : gesperrt(s, "ENTSCHIEDEN") ? null : B.ENTSCHIEDEN || null }); };
+  const gibKosten = (w) => { const welt = w.get("KOSTENWELT"), regel = w.get("BETTREGEL"); setz({ KOSTEN: welt && regel ? { welt, regel } : B.KOSTEN || null }); };
 
   const faelle = Promise.resolve(p.rechnung(profil)).then((r) => {
     if (!lebt) { r.halt(); return null; } R = r;

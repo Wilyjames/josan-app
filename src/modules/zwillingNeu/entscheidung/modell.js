@@ -120,7 +120,7 @@ export function entschieden(E, { zeit = (x) => x } = {}) {
   if (!E || !Array.isArray(E.wahlen)) return null;
   return E.wahlen.map((w) => {
     const g = w.grund, zu = w.zurueck;
-    return { id: txt(w.id), um: zeit(w.um), titel: txt(w.titel), wo: [txt(w.person), txt(w.baustelle)].filter(Boolean).join(", "), von: PROFIL_NAME[txt(w.von)] || "", grund: g ? (g.t || `Grund geschützt (${g.zu})`) : "",
+    return { id: txt(w.id), ms: Date.parse(w.um) || 0, um: zeit(w.um), titel: txt(w.titel), wo: [txt(w.person), txt(w.baustelle)].filter(Boolean).join(", "), von: PROFIL_NAME[txt(w.von)] || "", grund: g ? (g.t || `Grund geschützt (${g.zu})`) : "",
       schritte: txt(w.schritte), stand: zu ? `zurückgenommen${zu.um ? `, ${zeit(zu.um)}` : ""}` : txt(w.stand), zurueck: !!zu, noch: L(w.offen).length ? L(w.offen).map(txt).join("; ") : typeof w.offen === "string" ? txt(w.offen) : "",
       ausgang: txt(w.wirkung) || "noch nicht gemessen" };
   });

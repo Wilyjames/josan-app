@@ -61,10 +61,11 @@ export const HOECHSTENS = 5;
 /**
  * @param stand     entscheidungen(…) ; undefined = on lit encore ; null = nicht gelesen
  * @param gemacht   entschieden(…) ; undefined / null pareil
+ * @param dossiers  dossiersAus(…) ; undefined = rien à montrer ; null = nicht gelesen
  * @param nehmen    (entscheidung, weg) => fonction du bouton, null si ce n'est pas à cette personne, ou la phrase qui dit pourquoi l'app ne peut pas
  * @param um        l'heure de la lecture, dite seulement si elle n'est pas de maintenant
  */
-export default function Entscheidungen({ stand, gemacht, nehmen = () => null, onZiel = () => {}, um = "", startFall = null }) {
+export default function Entscheidungen({ stand, gemacht, dossiers = undefined, nehmen = () => null, onZiel = () => {}, um = "", startFall = null }) {
   useInsertionEffect(() => { stilSetzen(); }, []);
   const [auf, setAuf] = useState(startFall || undefined), [alle, setAlle] = useState(false), [mehr, setMehr] = useState(false);
   const offen = L(stand && stand.offen), offenId = auf === undefined ? (offen[0] || {}).id : auf, sicht = alle ? offen : offen.slice(0, HOECHSTENS), nicht = L(stand && stand.nichtGelesen);
@@ -79,6 +80,12 @@ export default function Entscheidungen({ stand, gemacht, nehmen = () => null, on
         {offen.length > sicht.length ? <Knopf art="text" data-geste="zne-alle" onClick={() => setAlle(true)}>{tt("Alle ansehen")} ({offen.length})</Knopf> : null}
         {nicht.length ? <p className="zne-nicht" role="status" data-anker="zne.nicht-gelesen">{tt("nicht gelesen")}: {nicht.join(", ")}</p> : null}
       </section>
+      {dossiers === null || (dossiers && dossiers.offen.length) ? <section className="zne-teil" data-anker="zne.dossiers">
+        <header className="zne-kopf"><h2>{tt("Eigene Dossiers")}</h2><span>{dossiers ? `${dossiers.offen.length + dossiers.mehr} ${tt("offen")}` : ""}</span></header>
+        {dossiers ? <ul className="zne-reihen">{dossiers.offen.slice(0, HOECHSTENS).map((d) => <li className="zne-reihe" key={d.id} data-dossier={d.id}><time>{[d.um, tt(d.wer)].filter(Boolean).join(" · ")}</time><b>{d.titel}</b><small>{d.optionen.join(" · ")}</small></li>)}</ul>
+          : <p className="zne-nicht" role="status">{tt("nicht gelesen")}: {tt("eigene Dossiers")}</p>}
+        {dossiers && dossiers.offen.length + dossiers.mehr > HOECHSTENS ? <p className="zne-ruhe">{tt("Gezeigt sind die neuesten")} {HOECHSTENS}.</p> : null}
+      </section> : null}
       <section className="zne-teil" data-anker="zne.entschieden">
         <header className="zne-kopf"><h2>{tt("Entschieden")}</h2><span>{tt("letzte 14 Tage")}</span></header>
         {gemacht === undefined ? <p className="zne-ruhe" role="status">{tt("Wird gelesen …")}</p>
