@@ -270,9 +270,9 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   // On ne relance QUE ceux dont on attend encore une réponse. Envoyer
   // « bestätige deinen Wochenplan (0 offen) » à quelqu'un qui vient de refuser
   // avec un motif, c'est lui répondre qu'on ne l'a pas lu.
-  const frei = (n) => !week || schichtFreigegeben({ tag: week.tag, monday: week.monday, name: n, waState }); const zuErinnern = (ub.laedt ? [] : ub.zeilen).filter((z) => z.wartend > 0 && nochWartend(z).length > 0 && frei(z.name)); // W3 : on ne relance pas pour une semaine à venir qu'il n'a pas reçue (planSenden.js:78) — il ne peut pas encore confirmer
+  const frei = (n) => !week || schichtFreigegeben({ tag: week.tag, monday: week.monday, name: n, waState }); const zuErinnern = ub.zeilen.filter((z) => z.wartend > 0 && nochWartend(z).length > 0 && frei(z.name)); // W3 : on ne relance pas pour une semaine à venir qu'il n'a pas reçue (planSenden.js:78) — il ne peut pas encore confirmer
   const alleErinnern = async () => {
-    if (!zuErinnern.length || busy) return;
+    if (ub.laedt || !zuErinnern.length || busy) return;
     // Un envoi groupé : la boîte NOMME qui va recevoir la relance.
     if (!await frage({
       titel: tt("Unbestätigte erinnern?"), gefahr: false,
@@ -582,7 +582,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         <span className="sec-t">{tt("WER HAT NICHT BESTÄTIGT")} ({ub.laedt ? "…" : ub.zeilen.length})</span>
         {/* Un refus ne se relance pas : il se remplace (versionierung.js:80).
             Le compteur de la relance n'est donc pas celui de la liste. */}
-        {darf && zuErinnern.length > 0 && <span className="sec-act">
+        {darf && !ub.laedt && zuErinnern.length > 0 && <span className="sec-act">
           <button data-anker="einsatzleiter-unbest-erinnern" className="btn-dark" disabled={busy} onClick={alleErinnern}>
             <LinienIcon name="glocke" size={14} className="ub-ic" /> <span>{tt("Alle erinnern")} ({zuErinnern.length})</span></button></span>}
       </div>

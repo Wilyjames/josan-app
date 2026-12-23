@@ -8,6 +8,7 @@ import { SAKRA_GSMR_AUTO, gsmrAutoAbgleich } from "../../../lib/sakraGsmr.js";
 import { leereZeile } from "../logic.js";
 import { vorschlagZeilen } from "../vorschlagZeilen.js";
 import { nachGsmrAbgleich, kastenForm } from "../../rueckgaengig/gsmrGleich.js";
+import { PLAN_WIRKUNG_SCHALTER, planWirkungMerken, planWirkungRueckgaengig, _planWirkungZuruecksetzen, nurAppMaterial } from "../../../lib/planung/planWirkung.js";
 import { bogenZuEscape } from "../bogenEscape1223.js";
 
 const APP = fs.readFileSync("src/legacy/App.jsx", "utf8");
@@ -103,5 +104,25 @@ describe("« + Woche » et « Woche kopieren » montrent la semaine créée", ()
   });
   it("la copie passe par le même geste", () => {
     expect(stueck("const copyWeek=(", 'toast("Woche kopiert')).toContain("verankerRef.current=weeks;setWi(weeks.findIndex(x=>x.tag===tag));");
+  });
+});
+
+describe("la bande « Wirkung dieser Änderung » après une duplication avec Sakra", () => {
+  const doc = globalThis.document;
+  beforeEach(() => { _planWirkungZuruecksetzen(); globalThis.document = { querySelector: () => ({}), createElement: () => ({ setAttribute() {} }) }; F._readFromFuerBank({ [PLAN_WIRKUNG_SCHALTER]: "an" }); });
+  afterEach(() => { _planWirkungZuruecksetzen(); if (doc === undefined) delete globalThis.document; else globalThis.document = doc; F._readFromFuerBank({}); });
+  const W = (name, mat, stand = null) => ({ tag: "21.12-27.12.26", monday: "2026-12-21", blocks: [{ titles: ["B"], days: [{ uhrzeit: "07:00-15:00", stand }], pers: [{ perDay: [{ funktion: "150 Sakra", gemeldet: name }] }], mat }] });
+  const auto = { tag: 0, name: "GSM-R", menge: 1, auto: "ma-a" };
+  it("la ligne GSM-R de l'app rejoint le geste : un seul « Rückgängig » défait les deux", () => {
+    const a = W("", []), b = W("Anna", []), c = W("Anna", [auto], { am: "x", von: "P" }); let jetzt = c;
+    const zurueck = (_, mut) => { jetzt = JSON.parse(JSON.stringify(jetzt)); mut(jetzt); };
+    planWirkungMerken({ i: 0, alt: a, neu: b, zurueck }); const s = planWirkungMerken({ i: 0, alt: b, neu: c, zurueck });
+    expect(s.altWoche).toBe(a); expect(planWirkungRueckgaengig(s)).toBe(true);
+    expect([jetzt.blocks[0].pers[0].perDay[0].gemeldet, jetzt.blocks[0].mat]).toEqual(["", []]);
+  });
+  it("une ligne tapée à la main, ou un autre champ, reste un geste à part", () => {
+    expect(nurAppMaterial(W("Anna", []), W("Anna", [auto]))).toBe(true); expect(nurAppMaterial(W("Anna", [auto]), W("Anna", []))).toBe(true);
+    expect(nurAppMaterial(W("Anna", []), W("Anna", [{ tag: 0, name: "GSM-R", menge: 1 }]))).toBe(false);
+    expect(nurAppMaterial(W("Anna", []), W("Bernd", [auto]))).toBe(false); expect(nurAppMaterial(W("Anna", []), W("Anna", []))).toBe(false);
   });
 });

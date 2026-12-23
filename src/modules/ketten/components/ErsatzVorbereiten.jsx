@@ -90,11 +90,7 @@ export default function ErsatzVorbereiten({
       ? kette.schritte.find((x) => x && x.code === code) : null;
     return s || null;
   };
-
-  // A1 23.12 : le oui du noyau est déjà inscrit → le bouton « … und Kette starten » n'a plus rien à faire ici.
-  const kern = schritte.find((s) => s && s.kern); const kernStand = kern && standVon(kern.code);
-  const kernJa = !!(kernStand && (kernStand.freigabe || kernStand.stand === "erledigt"));
-
+  const kern = schritte.find((s) => s && s.kern), kernStand = kern && standVon(kern.code), kernJa = !!(kernStand && (kernStand.freigabe || kernStand.stand === "erledigt"));   // A1 23.12 : le oui du noyau est inscrit → « … und Kette starten » n'a plus rien à faire
   return (
     <div className="kf-liste" data-anker="kette.vorschau" data-testid="kette-ersatz-vorbereiten">
 
@@ -154,9 +150,7 @@ export default function ErsatzVorbereiten({
                   {tt(VERFUEGBAR_WORT[k.verfuegbarkeit] || k.verfuegbarkeit)}
                 </span>
               </div>
-              <div className="kf-item-g">{k.verfuegbarkeit === "frei" ? tt(SCHIRM_WORT.freiOhneMeldung) : quelle(k.quelle)}</div>
-              {!!(k.arbzg && k.arbzg.length) && (
-                <div className="kf-item-g" data-anker="kette.kandidat-ruhe">⚠ {k.arbzg.map((r) => tt(RUHE_WORT[r] || r)).join(" · ")}</div>)}
+              <div className="kf-item-g">{k.verfuegbarkeit === "frei" ? tt(SCHIRM_WORT.freiOhneMeldung) : quelle(k.quelle)}</div>{!!(k.arbzg && k.arbzg.length) && (<div className="kf-item-g" data-anker="kette.kandidat-ruhe">⚠ {k.arbzg.map((r) => tt(RUHE_WORT[r] || r)).join(" · ")}</div>)}
               {/* LE RANG DU TITRE SE DIT : depuis le n°409, personne ne
                   disparaît de la liste, donc l'écran doit nommer pourquoi un
                   nom se trouve derrière les autres. */}
