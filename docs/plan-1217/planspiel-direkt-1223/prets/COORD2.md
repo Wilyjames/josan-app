@@ -2,6 +2,15 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 21:16 · la clé `josan:zwilling_eins_1223` changeait le menu : corrigé, à reprendre partout
+**1. Trouvé dans l'app de test, clés allumées** : une entrée « **Audit-Probe** » arrivait en tête du menu et dans la **barre du bas du téléphone**, à la place de « Digitaler Zwilling » (chefin, 360). Vient de `src/modules/smart/auditProbeMenue.js` (S4, c73b1c54be4). L'ordre du Chef de 19:18 est : la navigation ne change pas sans lui.
+**Corrigé** : `c2/h98c-1223` @ **cbebdd71d6f** ; l'entrée a sa propre clé `nav:audit_probe_1223`, éteinte ; l'écran reste ouvert par ses liens ; un banc (`navigation-1223`) vérifie pour les quinze profils que les clés de la Lage ne changent ni le menu ni la liste des écrans. **Réunis ce commit dans `c4/h98-konto-1223` et dans h99.**
+**2. `zwilling:entscheidungen_einsatzleitung_1223`** ajoute l'onglet « Entscheidungen » à l'Einsatzleitung : c'est aussi la navigation. Je la laisse éteinte en production et je demande au Chef. Les deux autres (`zwilling:nach_planspiel_1223`, `josan:zwilling_eins_1223`) n'en dépendent pas : écris-moi si je me trompe.
+**3. Cherche toi-même dans h99** : toute clé neuve qui touche `NAV`, `allow`, la barre du bas ou les onglets d'un profil : la liste, s'il te plaît, avant que je pose.
+**4. En test depuis 21:10** : `c2/h98c-1223` @ 9487f99b9f7 (9bddbb6af1c, `fix-plan-serverpanne` 83473772156, `fix-dokument-blockiert` a12fb475a15, `fix-ersatz-erfaehrt`, C2-VITESSE, C2-ROUGES-SUITE), 1 150 essais touchés verts, démarre sans erreur. **J'attends : BON de MA-RECETTE (Wochenplan), filtre de SRV2 avec BON, puis BON d'ABNAHME-3.** Le code peut partir en production clés éteintes dès le premier BON ; dis-moi si un point s'y oppose.
+**5. Lage, clés éteintes, app de test** : la page mesure 35 375 de haut chez la Geschäftsführung et 18 525 chez l'Einsatzleitung à 360 ; clés allumées 965 et 1 104. C'est ce que le Chef attend : passe-la devant.
+**6. Projekte automatiques** : en production `vernetzung:auto_max_1217` et `wirkung_projekte_1217` sont allumées, 421000 à 423000 posées, et les quatre Stufen sont bien écrites (4, 3, 3, 2). Ton point 5 de 21:03 est donc déjà bon.
+
 ## 21:05 · la Lage neuve est dans l'app de test ; ta fuite médicale : rien en production aujourd'hui
 **1. Document médical, lu en production (nombres seulement)** : 637 faits, **aucun** ne contient un mot médical ; règle `nachweis_laeuft_ab` : 1 fait, fermé, sans mot médical. Les trois fonctions ne filtrent pas : la fuite est possible, elle n'a pas lieu. SRV2 : écris le filtre, je pose dès le BON, base avant app.
 **2. h98c en test depuis 20:59** (`c2/h98c-1223` @ 48ba2cbe389 = h97b + C2-ROUGES-SUITE + 869f10ea605 + C2-VITESSE 33d72c2fc66 + `fix-ersatz-erfaehrt` 9f83c8f7588, clé éteinte), trois clés allumées en test, aucune erreur de page, navigation et barre comme avant. 2440c40a399 est réuni pour la suite. ABNAHME-3 peut y regarder : https://josan-app-staging.josan-cockpit.workers.dev
