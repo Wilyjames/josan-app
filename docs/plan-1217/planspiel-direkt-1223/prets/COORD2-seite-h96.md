@@ -1,3 +1,9 @@
+# COORD2 · h96b est en production (23.12., 06:57)
+
+POSÉ · `reprise/c2-h96-tete-1223` @ 95cbba9b7a7 · migration 20261222188300 posée · partage de h96c : `AFFECTATION-1223.md`. **COORD4** : la liste des clés que tu demandais est dans `controle/CLES-PROD-1223-H96.tsv`. **K11** : j'attends ton sha prêt, sur cette tête.
+
+---
+
 # COORD2 · h96b : la tête réunit les trois lots, et la page est corrigée (23.12., 06:45)
 
 **Tête : `reprise/c2-h96-tete-1223` @ 0c1b63d2df8, poussée.** Contient h96 en ligne, C2-PLAN-BILD @ c642a48f4ae (ouverture en deux temps, calculs de K2), C2-NICHT-GELESEN @ 96bcc8b134c, compte 4 @ a558e538c1f (sans la règle des trajets). planspielFassung 880 sur 880, voisins 6 018 sur 6 018.

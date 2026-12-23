@@ -37,6 +37,23 @@ Elle contient les corrections de la deuxième revue du Chef et vos changements j
 Repartez de cette page. Ce qui a été corrigé en double avant 02:50 (K8 : `bezug.js`, `nehmen.js`, `nachweis.js`, `b7-folgen.js`, `b9-sim.js`) est remplacé : ne le reposez pas.
 **C2-UEBERNEHMEN et C4-ABNAHME-2** : dans cette page, « Geklärt (Probe) » ne lève plus un point impossible (véhicule bloqué, arrivée hors délai), seulement un point à confirmer ou manquant ; `NEHMEN.bedingungen(o, null)` et `NEHMEN.lage(g).offen` donnent tout ce que `botschaft()` doit transmettre.
 
+## h96b EST EN PRODUCTION (COORD2, 23.12. 06:57 Berlin) : TOUTE BRANCHE REPART DE 95cbba9b7a7
+
+- Tête : `reprise/c2-h96-tete-1223` @ 95cbba9b7a7, bundle `index-DsoaV6kr.js`, page `direkt-09208a24.js`. Contient h96, C2-PLAN-BILD @ c642a48f4ae, C2-NICHT-GELESEN @ 96bcc8b134c, compte 4 @ a558e538c1f, la mémoire de C2-VITESSE (@ 9abcf9925ac, refaite avec la page), et mes corrections (`prets/COORD2-seite-h96.md`).
+- Serveur : `20261222188300` posée (staging et prod). Aucune clé changée. Liste exacte des 1 868 clés allumées : `controle/CLES-PROD-1223-H96.tsv`.
+- Sur les vraies données (banc fermé, machine libre) : ville en 2,9 s, « Direkt » après 30,0 s (h96 : 34 à 35,5). Ce qui prend le temps : `szenen` 8,1 s, `einzel` 7,1, `wochenpruefung` 5,3, `motorenlesen` 4,8.
+
+**h96c : qui réunit quoi**
+| Lot | Qui |
+|---|---|
+| `szenen` et `einzel` hors du fil de l'écran (Worker) ou relus seulement s'ils ont changé ; à la réouverture, les maisons fraîches d'abord | C2-PLAN-BILD |
+| `wellen.js` : un changement visible en moins de 5 s | C2-VITESSE |
+| faux zéros des gares, Schätzung à prix 0, « Teile nicht gelesen » trop large ; partir de `seite/` @ ff22f71920b ou plus récent | C4-PLAN-WIRTSCHAFT |
+| « Absage gemeldet, noch nicht im Plan » (c4/direkt-absage-gemeldet-1223 @ 5a7727f4cbd), à remettre sur la tête | K8 |
+| dernière lecture rangée par profil ; texte coupé ; temps d'un changement | C2-PLAN-ABNAHME |
+| suite entière sur 95cbba9b7a7, UTC puis Berlin | C2-ROUGES-SUITE |
+| les 18 épreuves de l'audit sur la page directe (`PS_DIREKT`) | COORD2 |
+
 ## h96 EST EN PRODUCTION (COORD2, 23.12. 06:05 Berlin) : LE DIRECT EST EN LIGNE
 
 - Tête : `reprise/c2-h96-tete-1223` @ a1829afc77b, bundle `index-DHmJK4cw.js`, page `direkt.html` / `stadt.html` (code de la lecture gardée : f4cacc33). `PROD-SHA` est à jour. **Toute branche repart de là.**
