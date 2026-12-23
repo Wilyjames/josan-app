@@ -26,9 +26,9 @@ afterEach(() => { _zustandZuruecksetzen(); vi.useRealTimers(); });
 describe("Entscheidungen : la file du serveur", () => {
   it("mesuré ici, pas encore chez le serveur : la phrase le dit ; relu : les faits sont là, la phrase est partie", async () => {
     const w = welt(); const vor = schirm(w);
-    expect(entscheidungenFuer("chefin", w)).toHaveLength(0); expect(fileUnterwegs("chefin", w)).toBe("unterwegs"); expect(vor).toContain("Die Zahlen oben steigen noch.");
+    expect(entscheidungenFuer("chefin", w)).toHaveLength(0); expect(fileUnterwegs("chefin", w)).toBe("unterwegs"); expect(vor).toContain("Die Zahlen oben ändern sich noch.");
     await vi.advanceTimersByTimeAsync(61000);
-    expect(entscheidungenFuer("chefin", w).filter((e) => !e.nichtGemessen)).toHaveLength(3); expect(fileUnterwegs("chefin", w)).toBe(false); expect(schirm(w)).not.toContain("Die Zahlen oben steigen noch.");
+    expect(entscheidungenFuer("chefin", w).filter((e) => !e.nichtGemessen)).toHaveLength(3); expect(fileUnterwegs("chefin", w)).toBe(false); expect(schirm(w)).not.toContain("Die Zahlen oben ändern sich noch.");
   });
   it("sans l'état commun : l'écran d'hier, aucune phrase", () => {
     KARTE.an = new Set(); const w = welt(); expect(fileUnterwegs("chefin", w)).toBe(false); expect(schirm(w)).not.toContain("entscheidungen-unterwegs");

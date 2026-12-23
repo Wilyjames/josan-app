@@ -717,7 +717,7 @@ export default function Entscheidungsfeld({
         )
         : null}
 
-      {unterwegs ? <div className="ef-hinweis" role="status" data-anker="entscheidungen-unterwegs">{tt("Weitere Punkte sind gefunden und werden gerade übertragen. Die Zahlen oben steigen noch.")}</div> : null}
+      {unterwegs ? <div className="ef-hinweis" role="status" data-anker="entscheidungen-unterwegs">{tt("Weitere Punkte sind gefunden und werden gerade übertragen. Die Zahlen oben ändern sich noch.")}</div> : null}
 
       {unvollstaendig.length
         ? (

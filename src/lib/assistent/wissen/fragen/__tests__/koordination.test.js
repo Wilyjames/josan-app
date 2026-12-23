@@ -1,5 +1,6 @@
 // S1-FRAGEN · Koordination : une vraie réponse par question, les cases dites respectées, les refus dits. Noms inventés.
 import { entscheidungenFuer } from "../../../../entscheidungen.js";
+import { zustandSetzen, _zustandZuruecksetzen } from "../../../../../modules/zwillingZustand/zustand.js";
 import * as F from "../../../../../data/backendFlag.js";
 import { describe, it, expect } from "vitest";
 import { fragenStellen, frageAntworten } from "../index.js";
@@ -50,6 +51,15 @@ describe("S1-FRAGEN · Koordination", () => {
     const w = welt(); w.file = { berichtKritisch: [{ id: "b1", titel: "Muster" }], lohnAbrechnungUngesehen: 0, todosBlockiert: [{ id: "a1", titel: "Muster" }] };
     const n = entscheidungenFuer("chefin", w.file).filter((e) => !e.nichtGemessen).length, a = frag("Welche Entscheidung wartet auf die Geschäftsführung?", chefin, w).antwort;
     expect(n).toBeGreaterThan(1); expect(a.zeilen).toHaveLength(n); expect(a.kopf).toBe(`${n} Entscheidungen warten in deiner Liste, davon 1 kritisch.`); expect(JSON.stringify(a.zeilen)).toContain("zuständig: ");
+  });
+  it("koo-f4: was hier gefunden und noch nicht in der gemeinsamen Liste ist, macht die Zahl zum Zwischenstand", () => {
+    const vor = { ...F.readFromKarte() }; F._readFromFuerBank({ ...vor, "zwilling:ein_zustand_1213": "an", "zwilling:q2_konzept_1213": "an" }); _zustandZuruecksetzen();
+    const f = "Welche Entscheidung wartet auf die Geschäftsführung?", w = welt(), fakt = { id: "assistent:probe", quelle: "assistent", titel: "Probe", schwere: "info", daten: {} };
+    try {
+      w.file = { berichtKritisch: [{ id: "b1", titel: "Muster" }], lohnAbrechnungUngesehen: 0 };
+      zustandSetzen({ fakten: [], ich: ["chefin"] }); const leer = frag(f, chefin, w).antwort; expect(leer.gemessen).toBe(false); expect(leer.grenze).toContain("werden gerade übertragen");
+      zustandSetzen({ fakten: [fakt], ich: ["chefin"] }); const teil = frag(f, chefin, w).antwort; expect(teil.kopf).toMatch(/^Bisher: 1 Entscheidung wartet/); expect(teil.grenze).toContain("Die Zahl ändert sich noch.");
+    } finally { _zustandZuruecksetzen(); F._readFromFuerBank(vor); }
   });
   it("koo-f5: ordnet, erfindet keine Grenze", () => {
     const e = frag("Wer hat zu viele Aufgaben?"); expect(e.antwort.kopf).toBe("Am meisten hat Geschäftsführung: 3 offene Aufgaben, 1 überfällig."); expect(e.antwort.grenze).toContain("Eine feste Grenze");
