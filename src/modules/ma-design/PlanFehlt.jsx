@@ -8,6 +8,6 @@ export function PlanFehlt({ meId = "", jetzt = null }) {
   return (
     <section className="mx-card mx-nichtgeladen" data-anker="ma.plan-fehlt">
       <PlanNichtGeladen className="mx-nichtgeladen" />
-      {letzter ? <p className="mx-lead" data-anker="ma.plan-fehlt.letzter">{tt(letzter)}</p> : null}
+      {letzter ? <small data-anker="ma.plan-fehlt.letzter">{tt(letzter)}</small> : null}
     </section>);
 }
