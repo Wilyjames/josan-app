@@ -117,12 +117,12 @@
     [
      1,
      60,
-     "Bandeau « Wirkung dieser Änderung » (clé zwilling:plan_wirkung_1213) : imports React/react-query/planWirkung.js et la feuille CSS pwb- complète (position fixe en bas, variantes téléphone ≤600 px, pointer coarse, impression masquée). Aucune logique ni écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Bandeau « Wirkung dieser Änderung » (clé zwilling:plan_wirkung_1213) : imports React/react-query/planWirkung.js et la feuille CSS pwb- complète (position fixe en bas, variantes téléphone ≤600 px, pointer coarse, impression masquée). Aucune logique ni écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      61,
      202,
-     "ART_TEXT (ArbZG >10h, <11h Ruhe, Nacht > 8h), Feld, useStand (useSyncExternalStore sur planWirkung), useProjekte (lecture projekteRepository.liste via react-query), PlanWirkungInhalt : calcule wirkungRechnen, titre/pastilles Stunden/ArbZG/Abdeckung/LV, Échap ferme, boutons « Rückgängig » (ÉCRITURE indirecte : planWirkungRueckgaengig(stand) l.134 rejoue l'ancienne valeur par le chemin d'écriture du Wochenplan, désactivé si la cellule a rechangé), « Einzelheiten »/« Weniger », « Schließen ». Band + export par défaut avec QueryClientProvider. Profil : celui qui vient de modifier le Wochenplan (aucune garde ici)."
+     "ART_TEXT (ArbZG >10h, <11h Ruhe, Nacht > 8h), Feld, useStand (useSyncExternalStore sur planWirkung), useProjekte (lecture projekteRepository.liste via react-query), PlanWirkungInhalt : calcule wirkungRechnen, titre/pastilles Stunden/ArbZG/Abdeckung/LV, Échap ferme, boutons « Rückgängig » (ÉCRITURE indirecte : planWirkungRueckgaengig(stand) l.134 rejoue l'ancienne valeur par le chemin d'écriture du Wochenplan, désactivé si la cellule a rechangé), « Einzelheiten »/« Weniger », « Schließen ». Band + export par défaut avec QueryClientProvider. Profil : celui qui vient de modifier le Wochenplan (aucune garde ici). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

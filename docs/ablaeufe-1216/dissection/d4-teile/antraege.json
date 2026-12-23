@@ -437,7 +437,7 @@
     [
      1,
      124,
-     "Carte d'impact calculé au bureau (clé n3:q2_reste_1213) : Schicht touchée, heures du plan, couverture avant/après, remplaçants classés, conséquences (lit, Einweisung, matériel) ; Vorschuss : « keine Schicht betroffen ». Lecture seule (useEinreichenImpakt), aucune écriture."
+     "Carte d'impact calculé au bureau (clé n3:q2_reste_1213) : Schicht touchée, heures du plan, couverture avant/après, remplaçants classés, conséquences (lit, Einweisung, matériel) ; Vorschuss : « keine Schicht betroffen ». Lecture seule (useEinreichenImpakt), aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -457,7 +457,7 @@
     [
      1,
      124,
-     "Pur : eigeneZelle, deckungNachTausch (Sollbesetzung avant/après via sollAbgleich), deckungSatz, einreichenImpakt (Schicht, heures schichtStunden, couverture, remplaçants, conséquences wechselFolgen ; Vorschuss sans calcul ; santé exclue), ersatzOhne, kopfTon. Aucune écriture."
+     "Pur : eigeneZelle, deckungNachTausch (Sollbesetzung avant/après via sollAbgleich), deckungSatz, einreichenImpakt (Schicht, heures schichtStunden, couverture, remplaçants, conséquences wechselFolgen ; Vorschuss sans calcul ; santé exclue), ersatzOhne, kopfTon. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
