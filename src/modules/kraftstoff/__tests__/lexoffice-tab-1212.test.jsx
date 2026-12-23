@@ -106,6 +106,8 @@ describe("① la clé", () => {
 // Les paires ajoutées (texte d'aujourd'hui → texte d'hier) : les retirer rend le fichier d'hier, au md5 près.
 const PAARE = {
   "../components/KraftstoffLeitstand.jsx": { md5: "23823be293ececa15f2c537c825edaf4", paare: [
+    // A4 (23.12) : le panneau du Zwilling attend que le Leitstand soit lu — un attribut, retiré d'abord.
+    [" gelesen={lt.gelesen} />", " />"],
     // REPRISE 15.12 (hotfix:chiffres_ressourcen_1215, R3) : le chiffre du Reiter passé au Zwilling, retiré d'abord.
     [' lexofficeZahl={lxTab ? lxZahl : null} />', " />"],
     // N4 (13.12, fix:kein_falscher_null_1213) : paires ajoutées après le lot Lexoffice, retirées d'abord.
@@ -121,8 +123,6 @@ const PAARE = {
     [">↩ {tt(\"Rückzahlungen\")}{durchFehlt ? <i className=\"seg-badge\" data-anker=\"kraftstoff.rueck-ungelesen\" title={tt(DURCH_UNGELESEN)} aria-label={tt(DURCH_UNGELESEN)}>—</i> : durchGelesen && ", ">↩ {tt(\"Rückzahlungen\")}{"],
     ["dnungListe} rueckFaelle={durchGelesen ? rueckFaelle : null", "dnungListe} rueckFaelle={rueckFaelle"],
     ["     {seg === \"rueck\" && durchFehlt && <div data-anker=\"kraftstoff.durchfuehrung-ungelesen\"><LeseFehlerHinweis fehler text={tt(DURCH_UNGELESEN)} onErneut={() => durchQ.refetch()} /></div>}{seg === \"rueck\" && ", "     {seg === \"rueck\" && "],
-    // A4 (23.12) : le panneau du Zwilling attend que le Leitstand soit lu — un attribut, retiré d'abord.
-    [" gelesen={lt.gelesen} />", " />"],
     // Z1 F5b (13.12) : le panneau Kraftstoff du Zwilling (clé zwilling:modul_verhalten_1213) n'est pas du lot lexoffice : ses deux ajouts sont retirés aussi.
     ['import KraftstoffZwillingPanel from "../../zwillingRegler/verhalten/KraftstoffZwilling.jsx"; /* Z1 F5b (13.12) : zwilling:modul_verhalten_1213, profil principal « kraftstoff » seul */ ', ""],
     ['<KraftstoffZwillingPanel drole={drole} anfragen={lt.anfragen} transaktionen={lt.transaktionen} fahrzeuge={fahrzeuge} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} zuLexoffice={lxTab ? () => setSeg("lexoffice") : null} />', ""],
