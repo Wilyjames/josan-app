@@ -92,7 +92,7 @@ ${BAND} .zentrale-glied.an::after{content:"";position:absolute;left:12px;right:1
 :is(.zvr-ueber,.zrg-ueber).tb-modul.tb-modul[data-design]:not([data-seite]){background:color-mix(in srgb,black 45%,transparent)}
 .zvr-ueber .zvr-chip.zvr-chip small{opacity:.9}
 .frage-box>.m-actions>button{flex:0 1 auto}
-.modal-bg>.modal label.lbl>.datum-feld{display:flex;width:100%;margin-top:4px}
+.modal-bg>.modal label.lbl>.datum-feld{display:flex;width:100%}
 .side .side-foot.side-foot :is(.lang-sel,.side-out).lang-sel,.side .side-foot.side-foot .side-out.side-out{border-radius:12px}
 /* ── 10 · ce qui ferme la page (bande du Zwilling, pilotage, Josan) attend qu'elle soit posée, puis paraît : avant, il se montrait en haut et se faisait pousser ── */
 .shell .content>:is([data-anker="zwilling.modul-band"],[data-anker="josan-band-ende"],[data-anker^="t45-"]){animation:me-spaet .2s ease-out .7s backwards}

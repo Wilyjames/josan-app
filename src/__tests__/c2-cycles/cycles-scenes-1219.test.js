@@ -113,7 +113,7 @@ describe("C2-GARDE-CYCLES · ② graphe statique : cycles, portes, appels au cha
 
 // Nombre de portes relevé le 19.12 sur pose n c66236039a (+ cette garde) : identique sur reprise/c2-sens-essai-n-1219 @16a26fc6fb.
 const PORTES = {
-  "src/data/backendFlag.js|src/data/vorLesenKarte1223.js|src/lib/frische.js|src/lib/storage.js|src/lib/vorLesen1223.js|src/modules/planspielFassung/direkt/leseFenster.js": 4,   // 4e porte : vorLesen1223.js, lu par diagnose/sammler.js (le nom de sa clé)
+  "src/data/backendFlag.js|src/data/vorLesenKarte1223.js|src/lib/frische.js|src/lib/storage.js|src/lib/vorLesen1223.js|src/modules/planspielFassung/direkt/leseFenster.js": 4,   // 4e porte : leseFenster.js, importé aussi par la page du Leitwerk (direkt)
   "src/lib/planungsAssistent.js|src/modules/einsatzsteuerung/logic.js": 2,
   "src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/verwaltung/logic.js": 3,
   "src/modules/kraftstoff/logic.js|src/modules/kraftstoff/plausibilitaet.js": 2,
