@@ -719,3 +719,19 @@ Direction 10 et 8 cas, Einsatzleitung 9, QM 9 : mêmes cas, même ordre, mêmes 
 ### Steuerung, 47221c09c94 contre production : BON
 1440 : 182 → 124 mots, page 1366 → 1025. 360 : 99 → 70 mots, 1779 → 1015. Tous les boutons sont là (158 → 159). « Macht 3 von 150 allein, fragt dich bei 9 » est maintenant dans le Bereich ouvert.
 Leitwerk : 1440 vu, une image chacun, pas jugé à 360 (mon outil a buté sur le menu ouvert).
+
+### Menu, c4/h98-zeile-1223 @ ebee4f56005 (23:07 UTC) : BON
+Deux clés, page ouverte 0,5 / 3 / 6 minutes, Teamleiter, Administrator, Geschäftsführung, QM : « Koordination » ouvre toujours /koord, la pastille 3 reste ; Controlling, QM, Fuhrpark ouvrent la même page que la production. Menu entier sur quinze profils : en cours.
+
+### Types de documents dans state:verwaltung (23:07 UTC) : qui reçoit quoi
+Relevé sur ebee4f56005, seize profils, 19 types dont 2 médicaux, 33 documents dont 2 médicaux.
+
+| Profils | Types | Noms des types médicaux | Documents médicaux de personnes |
+|---|---|---|---|
+| Administrator, Geschäftsführung, Verwaltung | 19 | lus | 2 sur 2 (ils ont le droit) |
+| Mitarbeiter | 19 | lus | 1, le sien |
+| Les douze autres | 19 | lus | **0** (le serveur les retire) |
+
+- On y lit par type : numéro, nom (« Psychologische Untersuchung », « Bahnarzt-Untersuchung »), Pflicht oui/non, jours d'alerte, Kategorie, fonctions qui l'exigent. Aucune personne, aucune date, aucune note.
+- La même liste reste sur l'appareil (`spiegel:state:verwaltung`), avec le même filtre.
+- À l'écran, ces noms sont déjà remplacés par « Pflichtuntersuchung » pour qui n'a pas le droit (`medizinSicht.js`) : le vrai nom n'est que dans la réponse du serveur.
