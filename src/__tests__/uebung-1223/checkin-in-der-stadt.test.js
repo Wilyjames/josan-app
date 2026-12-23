@@ -23,11 +23,15 @@ describe("Check-in in der Stadt", () => {
     expect(text(schicht(), ["04.01-10.01.27:6:1:p1", `${W}:5:1:p1`], "07:56").text).toBe("kommt noch");
     const h = { objekte: [schicht()] }; expect(vorOrtSicht(null, { heute: HEUTE, uhr: "05:00" }).haus(h)).toBe(h);
   });
-  it("liest nur die Kennungen, mit dem Recht der Anträge; gefallen ist nicht leer", async () => {
+  it("liest nur die Kennungen, mit dem Recht beider Ansichten; gefallen ist nicht leer", async () => {
     const lies = vi.spyOn(SG, "sGetStand"), lauf = async (profil) => (await teil.rechne(kontextNeu({ sb: {}, jetzt: Date.parse("2027-01-12T07:00:00Z"), profil }))).CHECKIN;
-    lies.mockResolvedValue({ wert: { checkins: [{ zuweisungRef: beide[1], am: "x", minuten: 12, stufe: "spaet" }] }, gefallen: null }); expect(await lauf("einsatzleiter")).toEqual({ da: [beide[1]], grund: null });
-    lies.mockResolvedValue({ wert: null, gefallen: null }); expect(await lauf("einsatzleiter")).toEqual({ da: [], grund: null });
-    lies.mockResolvedValue({ wert: null, gefallen: "netz" }); expect(await lauf("einsatzleiter")).toEqual({ da: null, grund: "nicht gelesen" });
-    lies.mockClear(); expect((await lauf("gibtesnicht")).da).toBe(null); expect(lies).not.toHaveBeenCalled();
+    const welt = (o) => lies.mockImplementation(async (k) => ({ wert: null, gefallen: null, ...(o[k] || {}) })), A = "state:sonstige_antraege", N = "state:anwesen", S = { "app:stammdaten": { wert: { mitarbeiter: [{ id: "p1", name: "Kira Vorlage" }, { id: "p2", name: "Mila Modellmann" }, { id: "x1", name: "Dora Doppelt" }, { id: "x2", name: "Dora Doppelt" }] } } };
+    welt({ ...S, [A]: { wert: { checkins: [{ zuweisungRef: beide[1], am: "x", minuten: 12, stufe: "spaet" }] } } }); expect(await lauf("einsatzleiter")).toEqual({ da: [beide[1]], grund: null });
+    welt(S); expect(await lauf("einsatzleiter")).toEqual({ da: [], grund: null });
+    // « Vor Ort » du Plan (state:anwesen) compte autant ; « unterwegs », « abwesend » et un nom double ne comptent pas ; deux gestes de la même personne = une fois
+    welt({ ...S, [A]: { wert: { checkins: [{ zuweisungRef: beide[1] }] } }, [N]: { wert: { [`${W}_6_1_0`]: { st: "vorort", name: "Kira Vorlage" }, [`${W}_6_1_1`]: { st: "feierabend", name: "Mila Modellmann" }, [`${W}_6_2_0`]: { st: "unterwegs", name: "Kira Vorlage" }, [`${W}_6_2_1`]: { st: "abwesend", name: "Mila Modellmann" }, [`${W}_6_3_0`]: { st: "vorort", name: "Dora Doppelt" } } } });
+    expect(await lauf("einsatzleiter")).toEqual({ da: beide, grund: null });
+    for (const k of [A, N]) { welt({ ...S, [k]: { wert: null, gefallen: "netz" } }); expect(await lauf("einsatzleiter")).toEqual({ da: null, grund: "nicht gelesen" }); }
+    lies.mockClear(); for (const p of ["gibtesnicht", "verwaltung"]) expect((await lauf(p)).da).toBe(null); expect(lies).not.toHaveBeenCalled();
   });
 });
