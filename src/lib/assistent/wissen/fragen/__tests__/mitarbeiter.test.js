@@ -100,7 +100,7 @@ describe("S1-FRAGEN · Mitarbeiter", () => {
     const U = quellen().maUrlaub, e = frag("Ist mein Urlaub genehmigt?", ich, mit("maUrlaub", { ...U, antraege: [{ ...U.antraege[0], status: "abgelehnt" }] })); expect(e.antwort.kopf).toBe("Vor dir liegt gerade kein genehmigter Urlaub."); expect(text(e)).toContain("Abgelehnt: 28.12.2026 bis 29.12.2026");
   });
   it("ma-f2: der Treffpunkt der nächsten Schicht, mit der Abfahrt; fehlend wird gesagt", () => {
-    const e = frag("Wo ist der Treffpunkt?"); expect(e.antwort.kopf).toBe("Heute ist der Treffpunkt: Tor Nord."); expect(text(e)).toContain("Parkplatz Süd, 05:00 Uhr");
+    const e = frag("Wo ist der Treffpunkt?"); expect(e.antwort.kopf).toBe("Heute ist der Treffpunkt auf der Baustelle: Tor Nord."); expect(text(e)).toContain("Parkplatz Süd, 05:00 Uhr");
     const w = welt(); for (const b of w.maWochen[1].blocks) for (const d of b.days) d.tp = ""; expect(frag("Wo ist der Treffpunkt?", ich, w).antwort.kopf).toContain("noch kein Treffpunkt eingetragen");
   });
   it("ma-f3: was für morgen offen ist, mit der Kette seines Bildschirms", () => {

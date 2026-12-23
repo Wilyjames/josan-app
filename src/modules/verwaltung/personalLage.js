@@ -65,7 +65,7 @@ const passt = (s, x) => (s.maId && x.maId ? String(s.maId) === String(x.maId) : 
 //  Dokumente & Befähigungen
 // ------------------------------------------------------------
 /** @param zeilen  nachweisZeilen({ art }) ; `bald` : laeuftAbListe (abgelaufen | bald) */
-export function nachweisLage({ zeilen = [], schichten = [], bald = [], heute = "", uhrzeit = "", vorsorge = false } = {}) {
+export function nachweisLage({ zeilen = [], schichten = [], bald = [], sperrt = () => null, heute = "", uhrzeit = "", vorsorge = false } = {}) {
   const plan = vorne(schichten, heute, uhrzeit), im = personen(plan);
   const offen = zeilen.map((z) => ({ ...z, betroffen: vorne(z.betroffen, heute, uhrzeit) })).filter((z) => z.betroffen.length), betroffen = new Set(offen.map((z) => z.maId)).size;
   const faelle = offen.map((z) => {
@@ -76,22 +76,23 @@ export function nachweisLage({ zeilen = [], schichten = [], bald = [], heute = "
       was: z.verdeckt ? `${z.wer} ist dafür noch nicht freigegeben` : `${z.wer}: ${z.was} ${was}`, wen: t.text,
       seit: [z.art === "ablauf" ? `${vorbei ? "abgelaufen seit" : "gültig bis"} ${kurz(ab)}` : "", `nächste betroffene Schicht ${naechste(erste, heute)}`].filter(Boolean).join(" · "),
       warum: z.verdeckt ? "Ein Pflichtnachweis ist nicht in Ordnung. Welcher, ist für dein Profil nicht sichtbar" : z.art === "fehlt" ? `Für ${erste.funktion || "die geplante Funktion"} nötig, in der Akte ist keiner` : z.art === "ablauf" ? "In der Akte ist keine Erneuerung eingetragen" : "Hochgeladen, aber noch niemand hat ihn kontrolliert",
-      folge: z.verdeckt ? `${t.verlust} fallen aus, solange das nicht geklärt ist` : z.art === "pruef" ? `Ob ${t.verlust} stattfinden dürfen, bleibt offen` : `${t.verlust} fallen aus, denn ohne gültigen Nachweis ist die Person dafür gesperrt`,
+      folge: z.verdeckt ? `${t.verlust} fallen aus, solange das nicht geklärt ist` : z.art === "pruef" ? `Ob ${t.verlust} stattfinden dürfen, bleibt offen` : `${t.verlust} fallen aus, denn dafür ist eine Sperre eingeschaltet`,
       woher: "aus der Personalakte und dem Wochenplan", liste: sch.map((s) => zeile(s)), listeText: "Schichten",
       tun: z.verdeckt ? { art: "akte", text: "Akte öffnen", dran: "Verwaltung", maId: z.maId } : z.art === "pruef" || vorsorge || !z.typId ? { art: "akte", text: z.art === "pruef" ? "Akte öffnen und kontrollieren" : "Akte öffnen", dran: "Verwaltung", maId: z.maId } : { art: "anfordern", text: "Nachweis anfordern", dran: "Verwaltung", maId: z.maId, typId: z.typId, typName: z.was },
     };
   });
   const schon = new Set(offen.map((z) => `${z.maId}|${z.typId}`));
-  const rest = bald.filter((d) => d.status === "abgelaufen" && !schon.has(`${d.mitarbeiterId}|${d.typId}`));
-  if (rest.length) faelle.push({
-    id: "nw|ohne_schicht", gruppe: "spaeter", faellig: "", stunden: 0, anzahl: rest.length, was: `${n1(rest.length, "Nachweis ist", "Nachweise sind")} abgelaufen, noch ohne betroffene Schicht`,
+  const alle = bald.filter((d) => d.status === "abgelaufen" && !schon.has(`${d.mitarbeiterId}|${d.typId}`));
+  // Ordre du Chef (23.12.) : sans Sperre, un papier échu n'est qu'un rappel. Deux causes, deux lignes.
+  for (const [id, rest, zu] of [["nw|ohne_schicht", alle.filter((d) => sperrt(d) !== false), true], ["nw|erinnerung", alle.filter((d) => sperrt(d) === false), false]]) if (rest.length) faelle.push({
+    id, gruppe: "spaeter", faellig: "", stunden: 0, anzahl: rest.length, was: `${n1(rest.length, "Nachweis ist", "Nachweise sind")} abgelaufen, ${zu ? "noch ohne betroffene Schicht" : "ohne Sperre"}`,
     wen: n1(new Set(rest.map((d) => d.mitarbeiterId)).size, "Kollege", "Kollegen"), seit: `der älteste seit ${kurz(rest.map((d) => iso(d.ablaufAm)).sort()[0])}`,
-    warum: "In der Akte ist keine Erneuerung eingetragen", folge: "Wird der Nachweis für eine Schicht gebraucht, ist die Person dafür gesperrt",
+    warum: "In der Akte ist keine Erneuerung eingetragen", folge: zu ? "Wird der Nachweis für eine Schicht gebraucht und ist seine Sperre eingeschaltet, kann die Person sie nicht machen" : "Niemand ist deshalb gesperrt. Der Nachweis bleibt ungültig, bis er erneuert ist",
     woher: "aus der Personalakte", liste: rest.map((d) => [d.maName, d.typName, `abgelaufen ${kurz(d.ablaufAm)}`].filter(Boolean).join(" · ")), listeText: "Nachweise",
     tun: { art: "bald", text: "Liste öffnen und anfordern", dran: "Verwaltung" } });
-  const wort = vorsorge ? "Vorsorge" : "Nachweise";
+  const wort = vorsorge ? "einer Vorsorge" : "eines Nachweises";
   const satz = !im ? "In den nächsten sechs Wochen ist niemand eingeplant."
-    : !offen.length ? `${im === 1 ? "Bei der einen eingeplanten Person" : `Bei allen ${im} eingeplanten Personen`} der nächsten sechs Wochen sind die ${wort} in Ordnung.`
+    : !offen.length ? `${im === 1 ? "Die eine eingeplante Person der nächsten sechs Wochen ist nicht" : `Keine der ${im} eingeplanten Personen der nächsten sechs Wochen ist`} wegen ${wort} gesperrt.`
       : `${im - betroffen} von ${n1(im, "eingeplanten Person", "eingeplanten Personen")} der nächsten sechs Wochen ${im - betroffen === 1 ? "ist" : "sind"} bereit, bei ${betroffen} ist noch etwas zu tun.`;
   return { satz, faelle: ordnen(faelle) };
 }
