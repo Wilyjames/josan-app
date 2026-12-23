@@ -6,7 +6,7 @@ import { useMemo } from "react";
 import { heuteIso } from "../../../lib/dates.js";
 import { lnManagementListe } from "../../ln/management.js";
 import { modulVerhaltenAn } from "./schalter.js";
-import { lnBefund } from "./lnZwilling.js";
+import { lnBefund } from "./lnZwilling.js"; import { lnJeBaustelle, lnJeBaustelleAn } from "./lnJeBaustelle1223.js"; import "./lnJeBaustelle1223.css";
 import ZwillingBefund from "./ZwillingBefund.jsx";
 
 const ueberLn = "Zwilling · Leistungsnachweise";
@@ -20,9 +20,9 @@ export function LnZwillingPanel({ mgmt, darf = true, an = undefined, heute = und
   return <ZwillingBefund an rechne={lnBefund} daten={daten} ueber={ueberLn} anker="zwilling.ln" />;
 }
 
-const rechnePf = (d) => lnBefund({ ...d, postfach: true });
+const rechnePf = (d) => { const b = lnBefund({ ...d, postfach: true }); return lnJeBaustelleAn() ? lnJeBaustelle(b, { oeffnen: d.oeffnen }) : b; };   // A5 (23.12, clé ln:postfach_je_baustelle_1223) : une ligne par Baustelle
 /** LN-Postfach : les six dernières semaines du plan (les LN attendus), toutes semaines pour les délais. */
-export function LnPostfachPanel({ data, lnState, an = undefined, heute = undefined }) {
+export function LnPostfachPanel({ data, lnState, an = undefined, heute = undefined, oeffnen = null }) {
   const ein = an === undefined ? modulVerhaltenAn() : !!an;
   const daten = useMemo(() => {
     if (!ein || !data) return null;
@@ -32,8 +32,8 @@ export function LnPostfachPanel({ data, lnState, an = undefined, heute = undefin
     const alle = weeks.flatMap((w) => { try { return lnManagementListe(w, lnState || {}, sd, null); } catch { return []; } });
     const grenze = Date.parse(`${h}T00:00:00Z`) - 42 * 86400000;
     const liste = alle.filter((e) => e && e.dd instanceof Date && e.dd.getTime() >= grenze);
-    return { liste, alle, heute: h };
-  }, [ein, data, lnState, heute]);
+    return { liste, alle, heute: h, oeffnen };
+  }, [ein, data, lnState, heute, oeffnen]);
   if (!daten) return null;
   return <ZwillingBefund an rechne={rechnePf} daten={daten} ueber={ueberPf} anker="zwilling.ln-postfach" />;
 }

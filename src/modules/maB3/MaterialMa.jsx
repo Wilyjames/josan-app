@@ -6,7 +6,7 @@
 import { heldSatz } from "../material/heldSatz.js"; import { useMemo, useState } from "react";
 import { tt } from "../../i18n.js";
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
-import { useMaterial } from "../material/hooks.js"; import VerlustMaMelden from "../material/components/VerlustMaMelden.jsx";
+import { useMaterial } from "../material/hooks.js"; import VerlustMaMelden from "../material/components/VerlustMaMelden.jsx"; import { STRICH } from "../ma-design/nichtGeladenStand.js";   // MA-3 23.12 : nicht geladen ≠ 0
 import { kartenPuces } from "../material/maKartenPuces.js";
 import { artOeffnenId } from "./materialZiel.js";
 import { meinMaterialOhneUnterwegs, meinVerlauf, matArtikelCode, matEinheitCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../material/logic.js";
@@ -34,7 +34,7 @@ const grossAnfang = (t) => (t ? String(t).charAt(0).toUpperCase() + String(t).sl
 const springe = (id) => { const el = typeof document !== "undefined" ? document.getElementById(id) : null; if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
 export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen = false, updateWeek, onTeam, mitKopf = false, onGlocke, onProfil, glockeZahl = 0 }) {
-  const mat = useMaterial(); const zahl = (n) => (mat.gelesen === false && !n ? "—" : n);
+  const mat = useMaterial(); const zahl = (n) => ((mat.gelesen === false || fehlt) && !n ? STRICH : n);
   const buero = useBuero();
   const [blatt, setBlatt] = useState(null);   // "bs" | "pr" | { art: "voll" | "teil" | "ab", id } (FIX-TANK : les trois issues d'une Übergabe en un clic)
   const [fotoGesehen, setFotoGesehen] = useState({});   // Übergabe-Id → true : n°310 ⑨ — « Foto zuerst öffnen », bevor die drei Issues freigegeben sind
@@ -78,6 +78,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   // Einzel-QR : hält die Person genau EINE nummerierte Einheit dieser Position, trägt die Karte « M-XXXXXX-007 » (matEinheitCode, Autorität des Etiketts).
   const einheitVon = (m) => { const nrn = new Set(bewegungen.filter((b) => b.typ === "ausgabe" && b.einheitNr != null && b.artikelId === m.artikelId && (clean(b.baustelle) || "—") === m.baustelle
     && clean(b.empfaenger).toLowerCase() === clean(maName).toLowerCase()).map((b) => Number(b.einheitNr))); return nrn.size === 1 ? [...nrn][0] : null; };
+  const fehlt = !!mat.gefallen && !bewegungen.length;   // MA-3 23.12
   const artikelVon = (id) => inventar.find((x) => x.id === id) || null;
   if (alt) return (
     <div>
@@ -249,7 +250,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           ); })}
         </section>
   );
-  const ungelesen = mat.gelesen === false;   // A4 (23.12) : noch nicht oder nicht gelesen ≠ « kein Material bei dir »
+  const ungelesen = mat.gelesen === false || fehlt;   // A4 (23.12) : noch nicht oder nicht gelesen ≠ « kein Material bei dir »
   const bei = (
         <section className="mx-card" id="mt-bei" data-anker="ma-material-bei-mir">
           <div className="mx-sec-h">
@@ -266,9 +267,9 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                 <svg className="mx-i" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" /><path d="m3 8 9 5 9-5M12 13v8" /></svg>
               </span>
               <span className="mxb3-leer-t">
-                <b>{!ungelesen ? "Gerade ist kein Material bei dir." : mat.fehler ? "Dein Material konnte nicht geladen werden." : "Wird geladen …"}</b>
+                <b>{!ungelesen ? "Gerade ist kein Material bei dir." : mat.fehler || fehlt ? "Dein Material konnte gerade nicht geladen werden." : "Wird geladen …"}</b>
                 {!ungelesen ? <small>{"Nimmst du etwas mit, scanne den QR-Code — es steht dann hier, mit Baustelle und Datum."}</small>
-                  : mat.fehler && <><small>{"Es kann also noch etwas bei dir sein."}</small><button className="mx-btn line" data-anker="ma-material-erneut" onClick={() => { quelleNeuLaden(MATERIAL_KEY); mat.refresh && mat.refresh(); }}>{"Erneut laden"}</button></>}
+                  : (mat.fehler || fehlt) && <><small>{"Es kann also noch etwas bei dir sein."}</small><button className="mx-btn line" data-anker="ma-material-erneut" onClick={() => { quelleNeuLaden(MATERIAL_KEY); mat.refresh && mat.refresh(); }}>{"Erneut laden"}</button></>}
               </span>
             </div>
           ) : (

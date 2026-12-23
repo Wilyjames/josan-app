@@ -10,6 +10,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, berlinTagPlus, dayDate, isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { istOffen, prioNorm, vergleicheZuErledigen } from "./logic.js";
+import { sorteVon } from "./infoSorten1223.js";
 
 export const INFO_STANDARD_SCHALTER = "glocke:info_standard_1223";
 export const infoStandardAn = () => { try { return schalterAn(INFO_STANDARD_SCHALTER) === true; } catch { return false; } };
@@ -60,37 +61,6 @@ function ortVon(n, weeks) {
   return name && !glatt(n.text).includes(glatt(name)) ? `${name}, Woche ${z.weekTag}` : "";
 }
 
-// Par sorte : ce qui arrive si personne ne fait rien (`folge`), le geste (`tun`), d'où l'app le sait (`woher`). Des faits de l'app, jamais une estimation.
-const PLATZ = "der Platz fehlt auf der Baustelle", BEST = "aus der Bestätigung", MA = "aus der App der Person", PLAN = "aus dem Wochenplan";
-const SORTEN = Object.freeze({
-  ma_notfall: { folge: "die Person bleibt ohne Hilfe", tun: "sofort anrufen", woher: MA },
-  ma_absage: { folge: PLATZ, tun: "Ersatz einteilen", woher: MA },
-  ma_problem: { folge: "die Person bleibt ohne Antwort", tun: "antworten", woher: MA },
-  abwesenheit_konflikt: { folge: PLATZ, tun: "Ersatz einteilen", woher: "aus dem Antrag und dem Wochenplan" },
-  schicht_zuweisung: { folge: "ohne deine Antwort weiß die Einsatzleitung nicht, ob du kommst", tun: "bestätigen oder ablehnen", woher: PLAN },
-  schicht_aenderung: { folge: "die Schicht gilt als nicht bestätigt", tun: "neu bestätigen", woher: PLAN },
-  schicht_problem: { folge: "die Schicht bleibt als Problem im Plan", tun: "die Schicht im Plan klären", woher: PLAN },
-  antrag_neu: { folge: "die Person bekommt keine Entscheidung", tun: "Antrag entscheiden", woher: "aus dem Antrag" },
-  antrag_rueckfrage: { folge: "über den Antrag wird nicht entschieden", tun: "Rückfrage beantworten", woher: "aus dem Antrag" },
-  au_fehlt: { folge: "die Krankmeldung bleibt ohne Bescheinigung", tun: "AU nachreichen", woher: "aus der Krankmeldung" },
-  au_eingegangen: { tun: "AU ansehen", woher: "aus der hochgeladenen Bescheinigung" },
-  dokument_ablauf: { folge: "nach dem Ablauf fehlt der Nachweis", tun: "neues Dokument hochladen", woher: "aus der Personalakte" },
-  dokument_angefordert: { folge: "der Nachweis fehlt weiter in der Akte", tun: "Dokument hochladen", woher: "aus der Personalakte" },
-  kraftstoff_anfrage: { folge: "die Person kann nicht tanken", tun: "Anfrage entscheiden", woher: "aus der Anfrage" },
-  kraftstoff_rueckzahlung: { folge: "die Rückzahlung bleibt offen", tun: "Rückzahlung klären", woher: "aus dem Tankkonto" },
-  kraftstoff_belegverlust: { folge: "der Tankbeleg fehlt weiter", tun: "Tankbeleg einreichen", woher: "aus dem Tankkonto" },
-  ln_klaerung: { folge: "die Frage zur Schicht bleibt ohne Antwort", tun: "Frage beantworten", woher: "aus dem Leistungsnachweis" },
-  ln_abgelehnt: { folge: "der Leistungsnachweis zählt noch nicht", tun: "Leistungsnachweis korrigieren", woher: "aus der Prüfung" },
-  material_rueckgabe_faellig: { folge: "das Material fehlt im Lager", tun: "Material zurückgeben", woher: "aus der Materialausgabe" },
-  material_geplant: { folge: "das Material ist nicht vorbereitet", tun: "Material vorbereiten", woher: PLAN },
-  kraftstoff_freigabe: { woher: "aus der Kraftstoff-Freigabe" }, postfach_eingang: { tun: "Foto ansehen", woher: "aus dem Baustellen-Postfach" },
-});
-function sorteVon(n) {
-  if (n.typ === "zuweisung_status") return prioNorm(n.prioritaet) === "info" ? { woher: BEST } : /ist noch unsicher/.test(t(n.text))
-    ? { folge: "niemand weiß, ob die Person kommt", tun: "nachfragen", woher: BEST } : { folge: PLATZ, tun: "Ersatz einteilen", woher: BEST };
-  if (n.typ === "abwesenheit_konflikt" && t(n.an).startsWith("ma:")) return { tun: "nichts, du musst nicht antreten", woher: "aus deiner Abwesenheit" };
-  return SORTEN[n.typ] || {};
-}
 /** La personne n'est plus sur cette Schicht (elle est nommée au début du texte ou du titre) : l'affaire a déjà avancé, la suite annoncée serait fausse. */
 function ersetzt(n, s) {
   if (!s || !s.leute || !["zuweisung_status", "abwesenheit_konflikt"].includes(n.typ) || t(n.an).startsWith("ma:")) return false;
@@ -124,11 +94,11 @@ export function reich(n, { weeks = null, now = new Date() } = {}) {
   const stufe = stufeVon(n, s, now), beginn = s ? (s.von ? `Schicht ${tagWort(s.tag, heute)}, ${s.von}–${s.bis} Uhr` : `Schicht ${tagWort(s.tag, heute)}`) : "";
   const frist = n.deadline ? `bis ${zeitpunkt(n.deadline, heute)}` : "", folge = offen && !vorbei ? so.folge || "" : "";
   const ort = n.typ === "postfach_eingang" ? ortVon(n, weeks) : "";
-  const zeile = [ort, beginn && n.typ === "abwesenheit_konflikt" && !kein && wer === "du" ? `Du arbeitest nicht: ${beginn}` : beginn, frist, folge && `Wenn niemand etwas tut: ${folge}`].filter(Boolean).join(" · ");
+  const zeile = [ort, beginn && (n.typ === "abwesenheit_konflikt" || so.entfaellt) && !kein && wer === "du" ? `Du arbeitest nicht: ${beginn}` : beginn, frist, folge && `Wenn niemand etwas tut: ${folge}`].filter(Boolean).join(" · ");
   const leute = wer !== "du" && s && s.leute && s.leute.length ? `${s.leute.length} ${s.leute.length === 1 ? "Person" : "Personen"} auf dieser Schicht: ${s.leute.slice(0, 5).join(", ")}${s.leute.length > 5 ? ` und ${s.leute.length - 5} weitere` : ""}` : "";
   const grund = n.typ === "abwesenheit_konflikt" ? /Abwesenheit \(([^()]{2,})\)/.exec(t(n.text)) : /\(([^()]{2,})\)|: ([^:·]{2,})$/.exec(t(n.typ === "ma_absage" || n.typ === "zuweisung_status" ? n.text : ""));
   const karte = [
-    ["Wen betrifft es?", leute], ["Seit wann?", seit && `gemeldet ${seit}`], ["Bis wann?", [beginn, frist].filter(Boolean).join(" · ")],
+    ["Wen betrifft es?", leute], ["Seit wann?", seit && `gemeldet ${seit}`], ["Bis wann?", [so.entfaellt ? "" : beginn, frist].filter(Boolean).join(" · ")],
     ["Warum?", grund ? (n.typ === "abwesenheit_konflikt" ? `abwesend: ${grund[1]}` : t(grund[1] || grund[2])) : offen && ["ma_absage", "zuweisung_status"].includes(n.typ) ? "Grund nicht eingetragen" : ""],
     ["Wenn niemand etwas tut?", folge], ["Was tun?", !kein && ersetzt(n, s) ? "nichts, die Person steht nicht mehr auf dieser Schicht" : (offen || !n.gelesen_am) && !vorbei && so.tun ? `${so.tun}${wer && wer !== "du" ? ` · dran: ${wer}` : ""}` : ""], ["Woher weiß die App das?", so.woher ? `${so.woher}${seit ? `, ${seit}` : ""}` : ""],
   ].filter(([, a]) => a);

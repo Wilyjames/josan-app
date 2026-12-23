@@ -1309,7 +1309,7 @@ export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {
   const ausTab = tables ? await ((!basis && fondLesenOhneCasAn()) ? fondLesen(_fondKarten(), _fondBeiseite, liste, () => tabellenLesenViele(liste)) : tabellenLesenViele(liste)).catch(() => null) : null;   // M10-B1 (04.12, AUS = tabellenLesenViele seul)
   const kvWerte = await kvRoh;
   if (!kvWerte || (tables && !ausTab)) return einzeln();
-  const je = new Map();
+  const je = new Map(), gefallen = new Set();
   await Promise.all(liste.map(async (tag) => {
     try {
       const p = kvWerte["plan:week:" + tag];
@@ -1319,9 +1319,9 @@ export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {
       const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv;
       if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
       je.set(tag, raus);
-    } catch (e) { if (werfen) throw e; je.set(tag, null); }
+    } catch (e) { if (werfen) throw e; je.set(tag, null); gefallen.add(tag); }
   }));
-  if (tables) funklochAlleNachholen(); return tags.map((t) => (je.has(t) ? je.get(t) : null));   // K11 23.12
+  if (tables) funklochAlleNachholen(); wochenStandMerken(liste, gefallen); return tags.map((t) => (je.has(t) ? je.get(t) : null));   // K11 23.12 · MA-3 23.12 : welche Woche nicht gelesen wurde
 }
 import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
 /** Banc : la porte groupée est-elle à nouveau à essayer. */
@@ -2321,3 +2321,18 @@ planFunklochAnschliessen({
     setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); return streit.length ? "strittig" : "gesendet";
   },
 });
+
+// ============================================================
+//  23.12.2026 · MA-3 — welche Woche zuletzt NICHT gelesen werden konnte (lib/planUngelesen.js).
+//  `wochenLesen` gibt für sie `null`, und der Start ließ sie still weg : « Heute frei » für jemanden mit Schicht.
+//  Hier wird nur gemerkt ; was `readWeek` und `wochenLesen` zurückgeben oder werfen, bleibt gleich.
+// ============================================================
+import { wocheGelesen, wocheUngelesenMelden } from "../../lib/planUngelesen.js";
+function wochenStandMerken(liste, gefallen) { for (const t of liste) { if (gefallen.has(t)) wocheUngelesenMelden(t); else wocheGelesen(t); } }
+{
+  const _puReadWeek = planungRepository.readWeek;
+  planungRepository.readWeek = async function readWeek(tag, ...rest) {
+    try { const w = await _puReadWeek.call(this, tag, ...rest); wocheGelesen(tag); return w; }
+    catch (e) { wocheUngelesenMelden(tag); throw e; }
+  };
+}

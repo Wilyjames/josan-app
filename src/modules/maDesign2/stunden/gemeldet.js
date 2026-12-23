@@ -13,6 +13,8 @@ export const istStand = (roh) => String((roh && (roh.st != null ? roh.st : roh.a
 export const istAbgelehnt = (roh) => !!roh && typeof roh === "object" && istStand(roh) === "abgelehnt" && !(roh.geprueft && typeof roh.geprueft === "object");
 /** Le motif que le bureau DOIT écrire en refusant (« Grund (Pflicht) ») : il ne s'affichait nulle part chez le Mitarbeiter. */
 export const ablehnGrund = (roh) => (istAbgelehnt(roh) ? String(roh.motiv || "").trim() : "");
+/** INFO-STANDARD : quand la déclaration qui attend est partie (son horodatage), pour « Gemeldet am … ». */
+export const gemeldetSeit = (roh) => (istStand(roh) === "offen" ? (roh && (roh.ts || (roh.meldung && roh.meldung.ts))) || null : null);
 /** Le total des heures DÉCLARÉES (pause de la règle comprise), pour l'affichage : la paie, elle, garde le Plan jusqu'à la Prüfung. */
 export const meldungNetto = ({ gemeldet: m } = {}, datum) => (m ? netMinutes(m.von, m.bis, datum) : null);
 /** La Schicht planifiée a-t-elle commencé ? null = pas d'heure lisible. */

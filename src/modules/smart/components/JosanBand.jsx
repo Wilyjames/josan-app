@@ -26,7 +26,7 @@
 //  QUAND ELLE NE REND RIEN. Sur l'écran du Kompass, et quand il n'y a rien
 //  nulle part : `null`. Le silence est une phrase du concept.
 // ============================================================
-import { useState } from "react"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js";
+import { nichtAllesGeladen } from "../../../lib/planUngelesen.js"; import { useState } from "react"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js";
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // 04.11 : « 2026-11-04 » se lit « 04.11.2026 » (UI allemande)
 import { dimension, dimensionWort } from "../../../lib/smart/dimensionen.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js"; import { warumErstesAn } from "../warumErstes.js"; import { BandWarumKette } from "./WarumErstes.jsx";   // N4 13.12 · ligne 208 (zwilling:warum_erstes_1213, AUS : rien)
@@ -172,7 +172,7 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
         : null}
       {b.grund === BEIFAHRER_GRUND.ANDERSWO && onLage
         ? <p className="jd-leer jd-anderswo" data-anker="josan-anderswo">
-          <span>{tt("Hier ist nichts zu entscheiden; in deiner Lage wartet etwas.")}</span>
+          <span>{tt(nichtAllesGeladen() ? "Hier ist gerade nicht alles geladen; in deiner Lage wartet etwas." : "Hier ist nichts zu entscheiden; in deiner Lage wartet etwas.")}</span>
           <span className="sm-chip" data-anker="josan-anderswo-zahl">{b.anderswo}</span>
           <button type="button" className="jd-g jd-g-tun" onClick={onLage}>{tt("Lage öffnen")}</button>
         </p>

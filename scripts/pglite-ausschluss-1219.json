@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1763,
+ "anzahl": 1764,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -1726,6 +1726,7 @@
   "src/modules/zwillingRegler/__tests__/katalog-ueberall-1213-pglite.test.js",
   "src/modules/zwillingRegler/__tests__/katalog-verteilung-1213-pglite.test.js",
   "src/modules/zwillingRegler/__tests__/l7-grenzen-1213-pglite.test.js",
+  "src/modules/zwillingRegler/__tests__/nachtrag-quelle-1223-pglite.test.js",
   "src/modules/zwillingRegler/__tests__/q1-soll-garde-1213-pglite.test.js",
   "src/modules/zwillingRegler/__tests__/q2-frist-rejeu-1213-pglite.test.js",
   "src/modules/zwillingRegler/__tests__/q3-netz-wirkung-pglite.test.js",
