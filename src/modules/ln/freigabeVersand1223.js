@@ -7,6 +7,8 @@
 import { lnMailAn, lnMailLaden } from "../projekte/lnVersand/lnVersandDaten.js";
 import { adressenLesen, naechsterTermin, planNormal } from "../projekte/lnVersand/lnMailRegeln.js";
 import { offenePflicht } from "../../lib/dokument/objekt.js";
+import { istBueroLn } from "../../lib/dokument/lnBueroKopf1212.js";
+import { bueroUnterschrieben } from "./projektBuero.js";
 import { frage } from "../../lib/frage.js";
 import { PFLICHT_TEXT } from "./pflichtHilfe.js";
 import { tt } from "../../i18n.js";
@@ -23,6 +25,7 @@ export function versandAussicht({ dokument = null, einstellungen = null, projekt
   const offen = [...new Set((genannt || offenePflicht(d).map((o) => o.label)).map((l) => tt(l)))];
   if (offen.length) zeilen.push({ code: "offen", text: tt("Noch offen, steht so auf dem Dokument"), wert: offen.join(", ") });
   const an = (code, text, wert = "") => zeilen.push({ code, text, wert });
+  if (!istBueroLn(d)) { an("kein_projekt", tt("Dieser Leistungsnachweis trägt kein Büro-Projekt: Empfänger und Termin stehen nicht fest.")); return zeilen; }
   if (!mailAn) { an("aus", tt("Der E-Mail-Versand ist ausgeschaltet: es geht nichts hinaus.")); return zeilen; }
   if (!Array.isArray(einstellungen) || !einstellungen.length) {
     an("nicht_gelesen", tt("Empfänger und Termin konnten nicht gelesen werden. Nach der Freigabe kann dieser Leistungsnachweis per E-Mail an den Kunden gehen."));
@@ -67,4 +70,25 @@ export async function trouFragen(punkt, { fragen = frage } = {}) {
   const a = await fragen({ gefahr: false, titel: `${tt("Offene Angabe bestätigen")}: ${tt(punkt.label)}`, text: tt("Die Angabe wird dadurch nicht ausgefüllt. Mit Ihrer Bestätigung kann das LN-Management trotzdem unterschreiben. Ihr Name und Ihre Begründung stehen im Verlauf."),
     eingabe: { label: tt(PFLICHT_TEXT.begruendung), pflicht: true, mehrzeilig: true }, okLabel: tt(TROU_KNOPF) });
   return a && a.ok ? txt(a.text) : "";
+}
+
+// ---- LE JA DU ZWILLING : la même boîte, et jamais un trou non confirmé ----
+export const JA_TEXT = Object.freeze({
+  nichtGelesen: "Der Leistungsnachweis ist nicht lesbar: nichts freigegeben.",
+  unterschrift: "Das LN-Management hat noch nicht unterschrieben: nichts freigegeben.",
+  offen: "Offene Angaben: zuerst im Leistungsnachweis ausfüllen oder dort bestätigen. Nichts freigegeben.",
+  abgebrochen: "Abgebrochen: nichts freigegeben.",
+});
+/** Pourquoi ce LN ne peut PAS être libéré par le Zwilling, ou null. */
+export function freigabeSperre(dokument) {
+  if (!dokument) return { grund: "nicht_gelesen", text: tt(JA_TEXT.nichtGelesen) };
+  if (offenePflicht(dokument).length) return { grund: "pflicht_offen", text: tt(JA_TEXT.offen) };
+  if (istBueroLn(dokument) && !bueroUnterschrieben(dokument)) return { grund: "unterschrift_fehlt", text: tt(JA_TEXT.unterschrift) };
+  return null;
+}
+/** Avant le Ja : { ja: true }, ou pourquoi non. */
+export async function freigabeVorJa(dokument, opt = {}) {
+  const nein = freigabeSperre(dokument);
+  if (nein) return { ja: false, ...nein };
+  return await freigabeFragen(dokument, dokument.lnProjekt, opt) ? { ja: true } : { ja: false, grund: "abgebrochen", text: tt(JA_TEXT.abgebrochen) };
 }

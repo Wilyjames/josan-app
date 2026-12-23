@@ -94,9 +94,18 @@ function endeMelden(auftrag, porten) {
   if (!ereignisAn()) return;
   Promise.resolve().then(() => ablaufEndeMelden(auftrag, porten)).catch(() => {});
 }
+/** Le geste demande-t-il à être lu avant le Ja ? null = continuer ; sinon le Ja ne part pas. Une lecture qui tombe = pas de Ja. */
+async function vorJaFragen(auftrag, ctx) {
+  const g = gesteVon(auftrag && auftrag.geste);
+  if (!g || !g.vorJa) return null;
+  let r; try { r = await g.vorJa((auftrag && auftrag.entwurf) || {}, ctx); } catch { r = null; }
+  if (r && r.ja === true) return null;
+  return { lief: false, grund: (r && r.grund) || "nicht_gelesen", text: (r && r.text) || "Nicht gelesen, was freigegeben würde: nichts ausgeführt." };
+}
 /** « Ja » sur un ordre de niveau 3 : le serveur le rend « faellig », puis le geste s'exécute. */
 export async function jaSagen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
+  const vor = await vorJaFragen(auftrag, ctx); if (vor) return vor;   // P4 (23.12) : rien n'est écrit au serveur avant cette réponse
   if (jaVeraltetAn()) return jaMitVersion(auftrag, ctx, porten);   // fix:v2_ja_veraltet_1220 (AUS : le Ja d'hier)
   const r = await porten.ja({ p_id: auftrag && auftrag.id });
   if (!r || r.fehler) return { lief: false, grund: "server", code: r ? r.code : "" };
