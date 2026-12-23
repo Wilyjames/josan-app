@@ -9,6 +9,13 @@ import { isoDay } from "../../lib/dates.js";
 
 const k = (x) => clean(x).toLowerCase();
 
+/** Les numéros (minuscules) dont TOUTES les lignes du registre sont stornierte. */
+export function stornierteNr(reg = []) {
+  const L = (Array.isArray(reg) ? reg : []).filter((r) => r && k(r.nr) && !istGutschrift(r));
+  const lebt = new Set(L.filter((r) => !isRegStorno(r.status)).map((r) => k(r.nr)));
+  return new Set(L.map((r) => k(r.nr)).filter((n) => !lebt.has(n)));
+}
+
 /** Les factures du Rechnungsausgang qui portent une A-Nr. du projet et qu'aucune ligne LN de ses Lose ne nomme. */
 export function rechnungenOhneLv(projekt, reg = []) {
   const anrs = new Set(((projekt && projekt.anrs) || []).map(k).filter(Boolean));
@@ -21,6 +28,9 @@ export function rechnungenOhneLv(projekt, reg = []) {
 /** La ligne « Rechnung » du Handlungsbedarf quand aucune facture du LV n'est ouverte : null = tout est payé, la phrase d'hier. */
 export function rechnungHinweis(lz) {
   const L = (lz && lz.ohneLv) || [];
+  const alt = lz && lz.storniert ? ((lz.ln || []).find((x) => x && lz.storniert.has(k(x.rechnungNr))) || null) : null;
+  if (alt) return { zeile1: `Rechnung ${clean(alt.rechnungNr)} (${clean(alt.ln)}) ist storniert`, badge: "RE fehlt",
+    zeile2: `Im Los beim LN die neue Rechnungs-Nr. eintragen${L.length ? ` · im Rechnungsausgang steht ${L.map((r) => r.nr).join(", ")}` : ""}` };
   if (L.length) {
     const r = L[0], betrag = r.netto != null && Number.isFinite(+r.netto) ? ` · ${euro(+r.netto)} netto` : "";
     return { zeile1: `Rechnung ${r.nr} steht im Rechnungsausgang`, badge: "nicht im LV", erfassen: { rechnungNr: r.nr, datum: r.datum || "" },

@@ -2,6 +2,8 @@
 import { describe, it, expect } from "vitest";
 import { buildGeld, margeRechnungAnwenden, restNetto } from "../../../lib/geld.js";
 import { rechnregMitZahlung } from "../../ln/rechnungKreis1213.js";
+import { gemerkt } from "../../ln/useRechnregEineQuelle1213.js";
+import { wochenEinnahmen } from "../../../lib/bugs947/wochenGeld.js";
 import { erloesStufenJeBaustelle, erloesOffenJeBaustelle } from "../wirtschaft.js";
 
 const F = (mehr) => ({ nr: "R-1", netto: 1000, brutto: 1190, eingB: 0, eingNetto: 0, offen: 1190, status: "offen", baustelle: "Probe", datum: "2026-12-10", anteile: { Probe: 1 }, ...mehr });
@@ -37,5 +39,21 @@ describe("offener Betrag : brutto im Rechnungsausgang, netto im Erlös", () => {
     const reg = rechnregMitZahlung({ rows: [F()] }, { k: { nr: "R-1", bestaetigt: true, bezahltAm: "2026-12-20" } });
     expect(reg.rows[0]).toMatchObject({ status: "bezahlt", eingNetto: 1000, offen: 0 });
     expect(buildGeld({ weeks: [], stammdaten: {} }, {}, { rechnreg: reg }).forderungen).toEqual([]);
+  });
+  it("gleiche Eingaben geben dasselbe Objekt (das Cockpit merkt sich sein Ergebnis an der Identität)", () => {
+    const reg = { rows: [F()] }, z = { k: { nr: "R-1", bestaetigt: true, bezahltAm: "2026-12-20" } };
+    expect(gemerkt(reg, z)).toBe(gemerkt(reg, z));
+    expect(gemerkt(reg, { ...z }).rows[0].offen).toBe(0);
+    expect(gemerkt(reg, {})).toBe(reg);
+    expect(gemerkt(null, z)).toBe(null);
+  });
+  it("Wochenplan : eine Gutschrift mindert die Einnahmen der Woche, mit und ohne Bezug", () => {
+    const w = { von: "2026-12-21T00:00:00.000Z", bis: "2026-12-27T00:00:00.000Z", anr: "A-1" };
+    const G = { nr: "G-1", netto: -200, eingNetto: 0, offen: 0, status: "gutschrift", datum: "2026-12-23", ...w };
+    const e = (rows) => wochenEinnahmen({ fin: null, rechnreg: { rows }, anrs: ["A-1"], montag: new Date(2026, 11, 21) });
+    const voll = F({ ...w, eingNetto: 1000, offen: 0, status: "bez." });
+    expect(e([voll])).toBe(1000);
+    expect(e([voll, { ...G, baustelle: "Probe" }])).toBe(800);
+    expect(e([voll, { ...G, baustelle: "" }])).toBe(800);
   });
 });

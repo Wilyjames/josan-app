@@ -114,6 +114,10 @@ export const BAUSTELLE_GANZ_APP = Object.freeze([
   ["},[regZ,selM]", "},[rechnreg,selM]"],
   ["regRows=((regZ&&regZ.rows)", "regRows=((rechnreg&&rechnreg.rows)"],
   ["regAll={};((regZ&&regZ.rows)", "regAll={};((rechnreg&&rechnreg.rows)"],
+  ["const regBez=useRechnregEineQuelle(rechnreg);", ""],
+  ["rechnreg:regBez,anrs", "rechnreg,anrs"],
+  [".filter(x=>!istGutschrift(x)).filter(x=>(x.anr", ".filter(x=>(x.anr"],
+  ["{+v0.eingNetto>0?euro(v0.eingNetto):`${euro(v0.netto)} ${tt(\"netto, offen\")}`}", "{euro(v0.eingNetto)}"],
   ["if(z.view===\"projekte\"&&z.projektId)import(\"../modules/projekte/projektZiel1223.js\").then((m)=>m.projektZielMerken(z.projektId),()=>{});", ""],
 ]);
 

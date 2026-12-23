@@ -172,7 +172,7 @@ export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
 }
 
 // ---------- Agrégation entreprise (source unique : buildGeld) ----------
-export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg = undefined, ist = undefined, befund = null, periode = "jahr", anker = null, ohneJahr = false }) {   // fix:gf_cockpit_schnell_1220 : `ohneJahr` = la vue ne montre pas l'année (AN seulement) · LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte le donne
+import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; /* 23.12.2026 : ein Zahlungseingang aus dem LN-Management zählt auch hier */ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg: regRoh = undefined, ist = undefined, befund = null, periode = "jahr", anker = null, ohneJahr = false }) { const rechnreg = useRechnregEineQuelle(regRoh);   // fix:gf_cockpit_schnell_1220 : `ohneJahr` = la vue ne montre pas l'année (AN seulement) · LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte le donne
   const fp = useFuhrpark();
   const vw = useVerwaltung();
   const mat = useMaterial();
