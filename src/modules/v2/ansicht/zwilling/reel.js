@@ -64,7 +64,7 @@ export const tagKurz = (iso) => { const [y, m, d] = String(iso).split("-"); retu
  * @param stand  appStand() (ou null)
  * @param o.jetzt minute epoch ; o.heute « AAAA-MM-JJ » (Berlin) ; o.leser le lecteur (sicht.js) ; o.stunden l'horizon
  */
-export function unternehmenEcht(stand, { jetzt, heute, leser = null, stunden = DIENSTE_STUNDEN } = {}) {
+export function unternehmenEcht(stand, { jetzt, heute, leser = null, stunden = DIENSTE_STUNDEN, spaeter = false } = {}) {   // `spaeter` (proben1223.js) : les probes sont rendues à faire, pas faites
   if (!planGeladen(stand)) return { gelesen: false, grund: NICHT_GELADEN };
   if (!(leser && leser.darf && leser.darf.plan)) return { gelesen: true, verweigert: true, text: verweigertText(leser) };
   if (!Number.isInteger(jetzt) || !istIsoTag(heute)) return { gelesen: false, grund: "Nicht gelesen: die Uhrzeit fehlt." };
@@ -86,16 +86,17 @@ export function unternehmenEcht(stand, { jetzt, heute, leser = null, stunden = D
   const fzVerdikte = l.g.fahrzeug && Array.isArray(l.g.fahrzeug.verdikte) ? l.g.fahrzeug.verdikte : [];
   const fahrzeuge = leser.darf.fuhrpark ? [...new Set(fzVerdikte.filter((v) => ids.has(v.engagementId)).map((v) => v.fahrzeugId).filter(Boolean))].sort() : [];
   const fzName = (id) => { const f = liste(l.welt.fahrzeug && l.welt.fahrzeug.fahrzeuge).find((x) => x.id === id); return txt(f && (f.kennzeichen || f.name)) || id; };
-  const probe = (id, art) => {
-    const x = gesamtPruefen(variante(l.welt, art === "fahrzeug" ? { ohneFahrzeuge: [id] } : { ohneRessourcen: [id] }));
+  const weltOhne = (id, art) => variante(l.welt, art === "fahrzeug" ? { ohneFahrzeuge: [id] } : { ohneRessourcen: [id] });
+  const urteil = (x, id, art) => {
     const faellt = x.jeEngagement.filter((e) => ids.has(e.engagementId) && RANG[e.zustand] > RANG[basis.get(e.engagementId)])
       .map((e) => txt((bedarfe.find((b) => b.engagementId === e.engagementId) || {}).baustelle) || e.engagementId);
     return faellt.length ? { id, name: art === "fahrzeug" ? fzName(id) : anzeige.get(id) || id, art: art === "fahrzeug" ? "Fahrzeug" : "Person", faellt: [...new Set(faellt)] } : null;
   };
-  const einzelpunkte = [...personen.map((id) => probe(id, "person")), ...fahrzeuge.map((id) => probe(id, "fahrzeug"))].filter(Boolean);
+  const auftraege = [...personen.map((id) => [id, "person"]), ...fahrzeuge.map((id) => [id, "fahrzeug"])];
+  const einzelpunkte = spaeter ? null : auftraege.map(([id, art]) => urteil(gesamtPruefen(weltOhne(id, art)), id, art)).filter(Boolean);
   const ohneWoche = tageOhneWoche(stand.weeks, heute, berlinTeile(bis).tag);
   return {
-    gelesen: true, stunden, dienste, einzelpunkte,
+    gelesen: true, stunden, dienste, einzelpunkte, ...(spaeter ? { proben: auftraege.map(([id, art]) => ({ welt: () => weltOhne(id, art), urteil: (x) => urteil(x, id, art) })) } : {}),
     nichtGelesen: ohneWoche.length ? `Nicht gelesen: ${ohneWoche.map(tagKurz).join(", ")} (Woche nicht geladen).` : null,
     fahrzeugeGeprueft: !!leser.darf.fuhrpark && !!l.welt.fahrzeug,
     abdruck: Object.fromEntries(dienste.map((d) => [d.id, d.zustand])),

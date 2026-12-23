@@ -256,11 +256,11 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     if (s) for (const [k, e] of s.je) {
       const seit = seitWann(BW.filter((b) => txt(b.artikelId) === id && b.typ === "ausgabe" && norm(b.baustelle || "ohne Baustelle") === k), e.menge), tage = seit && tag ? tageBis(seit, tag) : null, lang = tage != null && tage > RADAR_TAGE;
       const pruef = liste(RG).filter((r) => txt(r.artikelId) === id && norm(r.baustelle) === k && r.status === "pruefung").reduce((n, r) => n + (menge(r.menge) || 0), 0);
-      if (!lang || pruef >= e.menge) continue;
+      if (pruef >= e.menge || (!lang && nachTag.some((x) => x.artikel === id && x.bid && bauId && bauId(e.name) === x.bid))) continue;   // 23.12 (D16) : tout ce qui est dehors se voit ; ce que le besoin de la semaine montre déjà ne vient pas deux fois
       objekte.push(objekt({
-        id: `draussen:${id}:${k}`, art: "material", name: e.name === "ohne Baustelle" ? `${nm} ohne Baustelle` : `${nm} auf ${e.name}`, stufe: "baustelle", zustand: "offen", grund: `${viel(e.menge, id)} seit ${mehr(tage, "Tag", "Tagen")} draußen.`, verantwortlich: "Material", frist: plusTage(seit, RADAR_TAGE), links: [`artikel:${id}`, bauLink(e.name)],
-        bedingungen: [bed("frist", `Länger als ${RADAR_TAGE} Tage draußen`, false), bed("rueckgabe", pruef ? "Ein Teil ist in der Rückgabe" : "Keine Rückgabe gemeldet", pruef > 0)],
-        geplant: "Material kommt nach dem Einsatz zurück.", getan: `Ausgegeben am ${datumDe(seit)}.`, beweise: "Die gebuchte Ausgabe.", fehlt: `${viel(rund(e.menge - pruef), id)} zurück im Lager.`, gesten: geste(G.zurueck, G.transfer, G.verlust),
+        id: `draussen:${id}:${k}`, art: "material", name: e.name === "ohne Baustelle" ? `${nm} ohne Baustelle` : `${nm} auf ${e.name}`, stufe: "baustelle", zustand: lang ? "offen" : "ok", grund: tage == null ? `${viel(e.menge, id)} draußen, der Tag der Ausgabe fehlt.` : tage === 0 ? `${viel(e.menge, id)} seit heute draußen.` : `${viel(e.menge, id)} seit ${mehr(tage, "Tag", "Tagen")} draußen.`, verantwortlich: "Material", frist: seit ? plusTage(seit, RADAR_TAGE) : null, links: [`artikel:${id}`, bauLink(e.name)],
+        bedingungen: [bed("frist", lang ? `Länger als ${RADAR_TAGE} Tage draußen` : tage == null ? "Tag der Ausgabe" : `Höchstens ${RADAR_TAGE} Tage draußen`, lang ? false : tage == null ? null : "ok"), bed("rueckgabe", pruef ? "Ein Teil ist in der Rückgabe" : "Keine Rückgabe gemeldet", pruef > 0)],
+        geplant: "Material kommt nach dem Einsatz zurück.", getan: seit ? `Ausgegeben am ${datumDe(seit)}.` : "Ausgegeben, ohne Datum.", beweise: "Die gebuchte Ausgabe.", fehlt: lang ? `${viel(rund(e.menge - pruef), id)} zurück im Lager.` : "Nichts.", gesten: geste(G.zurueck, G.transfer, G.verlust),
       }));
     }
   }

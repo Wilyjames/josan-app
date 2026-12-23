@@ -5,29 +5,15 @@
 // ============================================================
 import { useEffect, useRef, useState } from 'react'
 import { tt } from '../../../i18n.js'
-import { supabase } from '../../../supabase.js'
-import { DROLE_LABEL } from '../../../lib/roles.js'
-import { rechtOderListe1219 } from '../../../lib/rollenRecht1219.js'
-import { alleTeile } from '../direkt/lauf.js'
-import { kontextNeu } from '../direkt/kontext.js'
 import { ichVon } from '../direkt/ich.js'
 import { josanAnschliessen } from '../josan/anschluss.js'
 import { gestenAnschliessen } from '../direkt/gesten/anschluss.js'
-import { leseFehlerListe, aufLeseFehler } from '../../../lib/leseFehler.js'
-import { zwillingEchtzeit } from '../../zwillingZustand/echtzeit.js'
-import { readFromKarte } from '../../../data/backendFlag.js'
-import { queryClient } from '../../../data/queryClient.js'
-import { verlaufAkteur } from '../../../lib/verlauf.js'
-import { antriebNeu } from './antrieb.js'
-import { antriebImArbeiter } from './arbeiter.js'
-import { leiheNeu } from './leihe.js'
-import { lebtNeu } from './lebt.js'
-import { horchen } from './horchen.js'
-import { buehneNeu, sitzungVergessen } from './buehne.js'
-import { halterNeu } from './halten.js'
-import { letzteMitVorab } from './vorab.js'
+import { buehneNeu } from './buehne.js'
 import { bandFolgen } from './band.js'
 import { updateBegleiten } from '../../pwa/rueckkehr.js'
+import { durch } from '../../../lib/appRuht.js'
+import { ruheHalten } from './ruhe.js'
+import { PORTEN } from './porten.js'
 
 const GRUND = {
   daten: 'Die Daten für die Stadt sind gerade nicht vollständig lesbar. Es wird gleich noch einmal gelesen.',
@@ -51,29 +37,6 @@ body:has(.pfh[data-phase="seite"]) .netz-band{display:none!important}
 .pfh button.haupt{background:#e9fbff;border-color:#e9fbff;color:#06141d}
 .pfh button:focus-visible{outline:.125rem solid #83baff;outline-offset:.125rem}`
 
-/** Le moteur attend quelques minutes quand on passe à un autre onglet (halten.js) ; une déconnexion ou un autre compte l'arrête et oublie sa lecture. */
-const HALTER = halterNeu()
-let wache = false
-const wachen = () => { if (wache) return; wache = true; let wer; supabase.auth.onAuthStateChange((_e, s) => { const n = (s && s.user && s.user.id) || null; if (wer !== undefined && n !== wer) { HALTER.weg(); sitzungVergessen() } wer = n }) }
-
-/** Les pièces réelles ; les bancs donnent les leurs. */
-const PORTEN = {
-  // le moteur tourne dans un Worker ; `hier` : le même, sur le fil de l'écran, si le navigateur n'en veut pas
-  antrieb: (o, profil) => antriebImArbeiter(o, {
-    profil, karte: readFromKarte, akteur: verlaufAkteur, leihe: leiheNeu({ client: queryClient, speicher: () => window.localStorage }), huelle: window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : null,
-    sitzung: async () => { const { data } = await supabase.auth.getSession(); return data ? data.session : null },
-    aufSitzung: (f) => { const { data } = supabase.auth.onAuthStateChange((_e, s) => f(s)); return () => data.subscription.unsubscribe() },
-    hier: () => antriebNeu({ ...o, teile: alleTeile, kontext: (alt) => kontextNeu({ sb: supabase, profil, alt }), leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler }, lebt: lebtNeu(supabase) }),
-  }),
-  horcher: (o) => horchen({ ...o, speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }),
-  wer: () => { try { return window.storage.kontoId() || null } catch { return null } },
-  // le droit de la session, pas le profil regardé dans la page ; le serveur juge de toute façon chaque geste
-  mensch: (profil) => ({ name: DROLE_LABEL[profil] || '', darf: rechtOderListe1219('sonder.zwilling_selbst_einstellen', profil, ['chefin']) === true }),
-  letzte: (wer, profil) => letzteMitVorab({ sb: supabase, wer, profil }),
-  halten: (o) => { wachen(); return HALTER.nehmen(o) },
-  lebt: lebtNeu(supabase),
-}
-
 /** « 23.12., 14:05 Uhr », in Berlin : die Lesung kann von gestern sein. */
 const uhrzeit = (ms) => `${new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(ms)} ${tt('Uhr')}`
 
@@ -86,7 +49,7 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
   useEffect(() => updateBegleiten(), [])   // eine neue Fassung der App: nie mitten in einer Simulation, und danach wieder hier
   useEffect(() => {
     const ruhig = { schluessel: konto ? `${konto}|${profil}` : null, antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher }, M = porten.halten ? porten.halten(ruhig) : ruhig
-    const X = B.current = buehneNeu({ antrieb: M.antrieb, horcher: M.horcher, letzte: porten.letzte(konto, profil), lebt: porten.lebt, wer: konto, werJetzt: porten.wer, ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: setB, schliessen: () => zu.current && zu.current() })
+    const X = B.current = buehneNeu({ antrieb: M.antrieb, horcher: M.horcher, letzte: porten.letzte(konto, profil), lebt: porten.lebt, wer: konto, werJetzt: porten.wer, ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: (x) => { durch(); setB(x) }, schliessen: () => { durch(); if (zu.current) zu.current() } })
     if (ref.current) X.rahmenSetzen(ref.current)
     const josanAb = josanAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })
     const gestenAb = gestenAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })   // ein Handgriff der Stadt öffnet seinen Bildschirm
@@ -94,6 +57,7 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
     const h = document.documentElement, alt = h.style.overflow; h.style.overflow = 'hidden'
     return () => { window.removeEventListener('message', X.nachricht); window.removeEventListener('online', X.netzWieder); josanAb(); gestenAb(); X.stop(); h.style.overflow = alt }
   }, [profil, konto, porten])
+  useEffect(() => (b.phase === 'seite' && porten.ruhe && porten.ruhe() ? ruheHalten() : undefined), [b.phase, porten])   // die Stadt deckt alles: die App dahinter zeichnet sich nicht neu
   const rahmen = (el) => { ref.current = el; if (el && B.current) B.current.rahmenSetzen(el) }   // la page parle avant la fin de son chargement
   const zurueck = <button type="button" data-geste="planspiel-fassung-zu" onClick={() => onZu && onZu()}>{tt('Zurück zur App')}</button>
   return (

@@ -18,7 +18,7 @@ import { innenLeser } from '../hilfe/innenLauf.js'
 import { freiText } from '../../../planspiel1215/lesen/innen/modell1222/domaenen/_hilfeW2.js'
 import { UNTERKUNFT_SCHRITTE, SCHRITT_MIT_ANGEBOT, schrittVon } from '../../../unterkunft/entscheidung.js'
 
-export const STUFEN = Object.freeze([['bedarf', 'Bedarf klären', 'Wer braucht für welche Nacht ein Bett?'], ['zuweisen', 'Bett zuweisen', 'Der Bedarf steht fest, das Bett fehlt.'], ['bewohnt', 'Bewohnt', 'Wer heute Nacht untergebracht ist.'], ['bestaetigen', 'Aufenthalt bestätigen', 'Wer wirklich da war.'], ['problem', 'Problem klären', 'Doppelt belegt, zurückgenommen oder nicht erreichbar.'], ['auszug', 'Auszug', 'Der Aufenthalt ist vorbei.']].map(([id, name, text]) => ({ id, name, text, leer: 'Hier wartet nichts.' })))
+export const STUFEN = Object.freeze([['bedarf', 'Bedarf klären', 'Wer braucht für welche Nacht ein Bett?'], ['zuweisen', 'Bett zuweisen', 'Wer ein Bett braucht, und welches Bett frei ist.'], ['bewohnt', 'Bewohnt', 'Wer heute Nacht untergebracht ist.'], ['bestaetigen', 'Aufenthalt bestätigen', 'Wer wirklich da war.'], ['problem', 'Problem klären', 'Doppelt belegt, zurückgenommen oder nicht erreichbar.'], ['auszug', 'Auszug', 'Der Aufenthalt ist vorbei.']].map(([id, name, text]) => ({ id, name, text, leer: 'Hier wartet nichts.' })))
 /** Les sources dont vit chaque pièce : une pièce vide dit d'abord ce qu'elle n'a pas pu lire. */
 const HAUS = 'Häuser und Betten', FALL = 'Entscheidungen zur Unterkunft'
 const QUELLEN = { bedarf: [HAUS, FALL, 'Kandidaten für eine Unterkunft', 'Bedarf der Woche'], zuweisen: [HAUS, FALL], bewohnt: [HAUS, FALL], bestaetigen: [HAUS], problem: [HAUS, FALL], auszug: [HAUS, FALL] }

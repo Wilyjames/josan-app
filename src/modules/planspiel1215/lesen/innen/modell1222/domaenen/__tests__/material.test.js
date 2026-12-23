@@ -54,7 +54,8 @@ describe("Material — l'endroit où il est, l'endroit où il manque", () => {
     // L'hôte ne donne que le JOUR : le septième jour même, l'app bascule à l'heure de la sortie, le modèle le lendemain (jamais trop tôt).
     for (const ts of ["2026-12-01T08:00:00Z", "2026-12-14T08:00:00Z", "2026-12-15T13:00:00Z", "2026-12-16T08:00:00Z"]) {
       const bews = [bw("b", "a1", "ausgabe", 2, { ts, empfangBestaetigt: true })], o = finde(m({ bewegungen: bews }), "draussen:a1:bs nord");
-      expect(!!o, ts).toBe(offeneRueckgaben(inv, bews, [], JETZT)[0].zuLangeDraussen);
+      // 23.12 (D16) : tout ce qui est dehors se voit ; seul ce qui dépasse la frontière du radar attend un geste
+      expect(o, ts).toBeTruthy(); expect(o.zustand === "offen", ts).toBe(offeneRueckgaben(inv, bews, [], JETZT)[0].zuLangeDraussen);
     }
     expect(finde(m({ bewegungen: [bw("b", "a1", "ausgabe", 2, { ts: "2026-12-01T08:00:00Z" })] }), "draussen:a1:bs nord").gesten.map((g) => g.name)).toEqual(["Rückgabe buchen", "Auf andere Baustelle umbuchen", "Verlust oder Schaden buchen"]);
   });

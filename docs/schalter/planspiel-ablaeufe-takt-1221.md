@@ -10,3 +10,5 @@
 **Attention** : avec les clés des domaines AN, les gestes de niveau 4 partent sans ouvrir Mein Zwilling (opposition 24 h) — vrai plan, Glocken/messages aux salariés.
 
 **Banc** : `src/lib/vernetzung/__tests__/lauf-takt-1221.test.js`.
+
+**23.12.2026, le premier passage** : il se perdait quand la carte des clés arrivait avant le compte connecté (premier ordre à 321 s dans le banc). Maintenant les ordres échus partent dès que le compte et les droits sont lus, 8 s au plus après la carte ; la recherche de nouveaux faits garde ses 20 s de repos. Un onglet ouvert caché passe quand on le regarde. Banc : `src/lib/vernetzung/__tests__/erster-durchlauf-1223.test.js`.
