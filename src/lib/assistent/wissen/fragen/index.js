@@ -7,7 +7,8 @@
 //   · `verstanden` dit les cases comprises ; `frageStand` porte la question suivante (« und am Samstag? »).
 //  welt.fragen = { nom ou « nom|case » : { wert, stand } }, rempli par modules/assistent/wissen/fragenLaden.js. PUR ici.
 // ============================================================
-import { ansichtenVon, profileMitAnsicht } from "../../../roles.js";
+import { ansichtenVon } from "../../../roles.js";
+import { BUERO_PROFILE } from "../szenario.js";
 import { readFromKarte } from "../../../schalterKarte.js";
 import { berlinTag } from "../../../dates.js";
 import { zielFuerId } from "../../../smart/katalogZiel1214.js";
@@ -54,8 +55,8 @@ export function darfFrage(id, kontext) {
   const menu = menuVon(kontext && kontext.drole), ansicht = L.ansicht || (k && k.ansicht);
   return [].concat(ansicht || []).some((a) => menu.includes(a)) && [].concat(L.auch || []).every((a) => menu.includes(a));
 }
-/** La vue qui porte le droit d'une question (le Relais va au profil qui l'a). */
-export const frageAnsicht = (id) => [].concat((LESER[id] || {}).ansicht || (KATALOG.get(id) || {}).ansicht || [])[0] || null;
+/** La vue qui porte le droit d'une question (le Relais va au profil qui l'a) ; quand il en faut deux, la seconde est la plus étroite. */
+export const frageAnsicht = (id) => [].concat((LESER[id] || {}).auch || [])[0] || [].concat((LESER[id] || {}).ansicht || (KATALOG.get(id) || {}).ansicht || [])[0] || null;
 
 /** Ce que la réponse a sous la main pour une source : undefined = pas encore lue, null = pas lisible. */
 function quelleLesen(name, f, welt, ms) {
@@ -95,7 +96,7 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   const L = LESER[f.id], k = KATALOG.get(f.id);
   const kopf = { erkannt: true, spracheDerFrage: "de", frage: `wissen:frage_${f.id}`, parameter: { katalog: f.id }, fehlend: [], praezisierung: null, refus: null, antwort: null,
     verstanden: f.verstanden, frageStand: standVon(f) };
-  if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", text: `„${L.titel}“ gehört nicht zu deinem Bereich. ${sehenKann(profileMitAnsicht(frageAnsicht(f.id)), kontext && kontext.drole)}` } };
+  if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", text: `„${L.titel}“ gehört nicht zu deinem Bereich. ${sehenKann(BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })), kontext && kontext.drole, f.id)}` } };
   const huelle = (a, stand) => ({ ...kopf, antwort: { art: "wissen", domain: zielFuerId(f.id) || `frage_${f.id}`, katalog: f.id, titel: L.titel, quelle: `${L.quelle}${stand ? `, gelesen ${zeitpunkt(stand)}` : ""}`, ...a } });
   if (f.offen) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n })) });
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = []; let stand = null;
