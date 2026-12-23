@@ -352,3 +352,4 @@ Edge : `ln-mail` change aussi, à poser après 150200.
 ## C4-CSS-BUERO, lot 19
 - `c4/app-css-buero-1223` @ ea4f4c271bf (PRÊT), base `c4/app-gesamt-1223` @ f5824bffbae. Remplace b3fe9d72945. Clé neuve éteinte `css:info_unten_1223`, aucune migration.
 - **MA-2, lot 5 : `c4/ma2-lage-1223` @ c502f477c8d (PRÊT À RELIRE)**, base app-gesamt-next @ ab3cbbd9952 déjà fusionnée. Lage : les factures étrangères plus chez Kraftstoff, Material, Fuhrpark, Lohn, Unterkunft, Fahrgemeinschaft ; chaque bouton s'arrête sur la chose de sa carte (L3 à L8) ; « Ursprung » en mots (L9). Aucune clé, aucune migration, aucun droit. Fiche `prets/MA-2-LAGE-KNOEPFE-DUNKEL.md`, partie 5.
+- C4-CSS-BUERO, lot 20 : `c4/app-css-buero-1223` @ 1938f3ba2f1 (PRÊT), base `c4/app-gesamt-1223` @ 1c4424d65ad. Remplace ea4f4c271bf. Clé `css:info_unten_1223` éteinte, aucune migration.
