@@ -1,0 +1,17 @@
+// Bank zu 20261223662100 : nach scripts/c2-rollen16/ legen ; BANK_TMP=<Ordner> KARTE=<CLES.tsv> PRETS=<Ordner prets> node scripts/c2-rollen16/z1-unklar.mjs. Erfundene Welt, jeder Ruf geht zurück.
+import fs from "node:fs"; import { weltHolen, KONTEN, kartelesen } from "../planspiel-abnahme-1222/bank.mjs";
+const HIN = fs.readFileSync(`${process.env.PRETS}/20261223662100_zwilling_unklar_nur_zustaendige_1223.sql`, "utf8"), ZUR = fs.readFileSync(`${process.env.PRETS}/20261223662100_zwilling_unklar_nur_zustaendige_1223_inverse.sql`, "utf8");
+let rot = 0; const soll = (ok, was) => { if (!ok) rot++; console.log((ok ? "✓ " : "✗ ") + was); };
+const db = await weltHolen(), q = async (s, p) => (await db.query(s, p)).rows, K = KONTEN.filter((x) => !x.person);
+const basis = { ...(await q("select value from public.app_config where key='read_from'"))[0].value, ...kartelesen(process.env.KARTE) }, karte = (x) => db.query("update public.app_config set value=$1::jsonb where key='read_from'", [JSON.stringify({ ...basis, "zwilling:nach_planspiel_1223": "an", "zwilling:ja_nur_zustaendige_1223": x })]);
+const text = async () => (await q("select pg_get_functiondef('public.zwilling_auftrag_unklar_klaeren(uuid,text)'::regprocedure) d"))[0].d;
+const ruf = async (uid, wie, ab) => { await db.exec("begin"); try { const [{ id }] = await q("insert into public.zwilling_auftraege (schluessel, geste, ablauf, schritt, entwurf, stufe, status, ergebnis) values ('e:u','probe.geste',$1,'1','{}',3,'fehler','{\"fehler\":\"unklar\"}') returning id", [ab]);
+  await q("select set_config('request.jwt.claims',$1,true), set_config('request.jwt.claim.sub',$2,true)", [JSON.stringify({ sub: uid, role: "authenticated" }), uid]); await db.exec("set local role authenticated");
+  return "ok " + (await q("select public.zwilling_auftrag_unklar_klaeren($1,$2) r", [id, wie]))[0].r.status; } catch (e) { return `${e.code} ${e.message}`; } finally { await db.exec("rollback"); } };
+const lauf = async () => { const r = {}; for (const k of K) for (const w of ["erledigt", "noch_einmal"]) for (const ab of ["fuhrpark.ablauf.schaden", "D9.erfunden"]) r[`${k.drole}|${w}|${ab}`] = await ruf(k.id, w, ab); return r; };
+await karte("an"); console.log("   ohne 662100, Schalter AN, Statistik :", await ruf(K.find((k) => k.drole === "statistiker").id, "noch_einmal", "fuhrpark.ablauf.schaden"));
+await karte("aus"); const t0 = await text(), g = JSON.stringify(await lauf());
+await db.exec(HIN); const t1 = await text(); await db.exec(HIN); soll(t1 !== t0 && (await text()) === t1, "gesetzt, zweiter Lauf ändert nichts"); const aus = await lauf(); soll(JSON.stringify(aus) === g, `Schalter AUS : ${Object.keys(aus).length} Antworten wie gestern`);
+await karte("an"); const an = await lauf(), falsch = Object.entries(an).filter(([k, v]) => { const [d, , ab] = k.split("|"), darf = ["master", "chefin", "einsatzleiter", ...(ab.startsWith("fuhr") ? ["fuhrpark", "material"] : [])].includes(d); return d === "mitarbeiter" ? !/^42501/.test(v) : darf ? !/^ok/.test(v) : !/^42501 Das entscheidet: /.test(v); });
+soll(!falsch.length, `Schalter AN : ${Object.keys(an).length} Urteile, offen nur für Zuständige`); falsch.slice(0, 8).forEach((x) => console.log("   ", x)); console.log("   Statistik :", an["statistiker|noch_einmal|fuhrpark.ablauf.schaden"]);
+await db.exec(ZUR); soll((await text()) === t0, "Umkehr wortgleich"); console.log(rot ? rot + " ROT" : "alles grün"); process.exit(rot ? 1 : 0);

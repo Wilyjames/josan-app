@@ -1,10 +1,14 @@
-**PRÊT · lot 6 · `c4/app-a1-h98-1223` @ 808fe6fa995** = `reprise/c2-h98-1223` @ b718e821fd3 (qui porte déjà A1 lots 1 à 5 par ta grande version), plus :
+**PRÊT, seul, pour la production · `c4/fix-plan-senden-anzeige-1223` @ 26f091771af** = h97f (945511fcb26) + un seul geste (planSenden.js, un banc) : après « Plan senden », l'écran relit la semaine. C'est le point 4 du lot 6 ci-dessous, déjà dedans. Tests : 84 fichiers, 1 rouge (`stufe-v1`), rouge aussi sur h97f sans lui. Sans clé ni migration. Retour : le commit d'avant.
+
+**PRÊT · lot 6 · `c4/app-a1-h98-1223` @ 10df6e3602f** = `reprise/c2-h98-1223` @ b718e821fd3 (qui porte déjà A1 lots 1 à 5 par ta grande version), plus :
 1. bcffba51243, qui manquait : la fenêtre d'envoi dit qui est retenu, quel jour, quel Nachweis ;
 2. **ordre « ohne Sperre kein Blockieren », les lignes A1** : mots de l'envoi, de l'Assistent, de la Machbarkeit et des Entscheidungen ; un papier qui manque ne se dit plus « abgelaufen » ;
 3. **435:00 h contre 397:30 h** : le Wochenplan comptait aussi les absents et les refus. Il dit maintenant « 397:30 h geplant · 37:30 h fallen aus ». Le montant du Lohn ne change pas ; au toucher, la ligne dit que ces heures y sont encore comptées.
+4. **Plan senden, dès le deuxième envoi de la semaine** : l'écran gardait « 3 / 15 haben den aktuellen Plan noch nicht erhalten » et 📨 jusqu'au rechargement, et proposait de renvoyer à tous. Il se relit maintenant seul (2,5 s) ;
+5. **⚠ sur la carte** : il accusait le SiPo-Schein quand la Sperre venait de l'Aufsicht-Schein. Il dit le rappel d'un côté, la vraie raison du ⛔ de l'autre.
 
-Aucune migration, aucune clé. **Vu à l'écran** (données inventées, 1440) : le point 3. **Par test seulement** : le point 2.
-**Tests :** 1 827 fichiers qui citent App.jsx, plus les voisins. 37 rouges, les 37 mêmes sur h98 sans moi. Pas joué : suite entière, vraie base, vrai téléphone.
+Aucune migration, aucune clé. **Vu à l'écran** (données inventées, 1440) : points 1, 3, 4, 5 et l'envoi sans Sperre (personne retenu) et avec (Enno retenu, papier nommé). **Par test seulement** : Assistent, Machbarkeit et Entscheidungen du point 2. Le point 4 est mesuré sur le banc, sans le temps réel de la production, qui peut parfois le masquer.
+**Tests :** 1 827 fichiers qui citent App.jsx, plus les voisins. 37 rouges, les 37 mêmes sur h98 sans moi. Après les points 4 et 5 : 504 fichiers voisins, 4 rouges, les mêmes sur h98 ; l'un était mon banc, réparé. Pas joué : suite entière, vraie base, vrai téléphone.
 **À savoir :** les calculs de C2-SPERRE lot 2 (propositions, Machbarkeit) ne sont pas dans h98. Tant que `c2/sperre-1223` n'est pas réunie, un titre échu y écarte encore quelqu'un.
 
 **Pour C2-SPERRE, deux textes restent, je n'y touche pas :** `nachweisSperre1213.js`, la question à la direction dit « nach Ablauf eines Nachweises » même quand le papier manque (proposé : « Für diese Schichten fehlt ein gültiger Nachweis, und die Sperre dafür ist eingeschaltet. ») ; `audit/qmInfo.js` ligne 32, « darf die Schicht nicht beginnen » même sans Sperre.

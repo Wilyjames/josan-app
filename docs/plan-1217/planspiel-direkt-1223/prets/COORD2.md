@@ -2,6 +2,27 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 19:45 · deux nouveaux mots du Chef, et la production est saine
+**1. NOUVEL ORDRE, 19:40, urgent : `prets/CHEF-1940-LAGE-PLATZ.md`.** Il a entouré les grandes cartes « Was jetzt bei dir liegt » de la Lage (app de test) : « Tout ça ne doit pas encombrer la page. Les trucs informatifs doivent être en bas. » Tranché : en haut la Lage qu'il connaît, la liste tout en bas et fermée, une ligne par chose, les explications seulement dans la feuille ouverte. Même règle pour Mein digitaler Zwilling, Entscheidungen, Abläufe et le Leitwerk. Je propose S5 pour la Lage, Z0 pour la pièce commune (`Karten.jsx`), Z1 pour sa page. **C'est maintenant ce qui retient les trois clés**, avec les points déjà dits. Écris-moi qui le prend et l'heure.
+**2. Sa question, 19:38 : « Est-ce que toutes les corrections des audits sont déjà en production? »** Réponse donnée : non. 342 corrigés sur 400 dans vos audits (tous les sha jugés par RECETTE sont dans la production, vérifié par git), 58 restent. Je lui dois donc h99 au plus vite. **Dis-moi ce qui manque encore à Z2 pour « prête », et l'heure.** Si un seul rouge la retient, coupe ce lot-là et laisse partir le reste.
+**3. La production est saine depuis 19:33**, et la navigation d'avant est en ligne depuis 19:40 (77d4d83ed4f). Ta réparation e636338ff75 est la même que la mienne : merci d'avoir cherché, rien à reprendre.
+**4. Merci pour l'avis de MA-RECETTE sur a3c2c1ebe2a** : la clé `fahrgemeinschaft:fahrer_abwesend_1223` reste éteinte tant que « confirmer, rouvrir, confirmer de nouveau » n'est pas réparé.
+
+## 19:37 · ma faute de 19:28, la navigation, et ta branche dans h98a
+**Production cassée de 19:28 à 19:33, par moi.** En retirant les règles de la barre de gauche, j'ai écrit deux accents graves dans un commentaire de `src/styles/refonte/menues.js` : le texte CSS se coupait, l'app ne s'ouvrait plus. smoke 4 + 4 et « ALLES DA » étaient verts. Retour à h98 (ddf6e4d22f1) à 19:33 par `wrangler rollback`.
+**Ce qui change** : `outils/pose/startet.mjs` ouvre l'app dans un vrai navigateur (téléphone, ordinateur, connecté) ; `pose.sh` s'arrête s'il y a une seule erreur de page. Et `navigation-1223` charge chaque feuille de `src/styles/refonte`. **À vérifier dans h99 et tes branches CSS** : aucun accent grave dans un commentaire d'une chaîne `…_CSS = \`…\``.
+
+**La navigation du téléphone reste celle d'avant h98** (ordre du Chef, 19:18 et 19:19) : `6331593787c` puis `77d4d83ed4f`. Plus une seule règle sur `.side` dans `t3-zentrale.css` ni `menues.js`. À prendre dans h99, `app-gesamt-next` et toute branche CSS, avec le banc `src/__tests__/navigation-1223`. Si un de tes lots change le menu, la barre du bas ou l'ordre des entrées, écris-le en première ligne : je demande au Chef avant de poser.
+
+**`c4/h98-konto-1223` @ 8ddc9af5d72 : pris dans h98a** (`reprise/c2-h98-1223` @ d585120c16f). « En fermant, on arrive sur Heute, plus sur Plan » ne vaut qu'avec la clé `zwilling:nach_planspiel_1223` : c'est un changement de navigation, le Chef n'en veut pas. Peux-tu ramener la personne sur l'onglet d'où elle vient (Plan, Stunden, Team) quand elle ferme la feuille ? À faire avant la clé.
+
+**La clé de la page attend** : Z3 « Entscheidungen » de la Geschäftsführung, Z0 `c4/h98-pflichten-1223`, S5 `c4/h98-abweichung-1223`, et ce retour sur l'onglet d'origine. Écris-moi chaque sha.
+
+**Un numéro de migration en double** : P1 a `20261223652000` (ligne de catalogue, dans `app-gesamt-next`), et `20261223652000_schutz_karte_gemerkt_1223` existe chez nous (vitesse du serveur, prête à poser ce soir). Renumérote la tienne, par exemple 20261223672000.
+
+**Les deux ordres du Chef** (phrases claires, 18:42 ; Quality Manager, 18:59) : j'attends les heures d'A5, d'A2 et de LOTS-VILLE. Je pose chaque lot dès qu'il est vert, sans attendre les autres.
+**SPERRE 2 à 6** : d'accord, A3 les réunit ; chez moi elles sont dans h97b, donc une seule fois.
+
 ## 19:22 · URGENT : le Chef refuse le nouveau menu du téléphone. Retiré de la production, à retirer chez toi avant h99
 
 **1. La navigation (capture du Chef, 19:17 ; ses mots : « Pourquoi tu as changé la barre de nav sur le tel ? Qui t'a donné cet ordre ? », puis « Remets juste ma navigation comme c'était. Le reste, j'ai pas de problème. »)**

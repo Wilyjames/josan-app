@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T17:55:12.668Z",
- "paket": "index-BR0pAljP.js",
+ "am": "2026-12-23T19:11:59.330Z",
+ "paket": "index-B8932ohT.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1803,11 +1803,19 @@
   "20261223646000",
   "20261223647000",
   "20261223648000",
+  "20261223649000",
   "20261223650000",
   "20261223651000",
+  "20261223652000",
+  "20261223653000",
   "20261223654000",
   "20261223655000",
+  "20261223656000",
+  "20261223657000",
   "20261223659100",
+  "20261223661000",
+  "20261223661100",
+  "20261223661200",
   "20261223662000"
  ],
  "schalter": {
@@ -3840,6 +3848,7 @@
   "stamm:fix_gros1_1208": "an",
   "stamm:rechte_zu": "an",
   "stammdaten_ma_fremd_ohne": "ein",
+  "stammdaten:austritt_schichten_1223": "an",
   "stammdaten:eintritt_fix_1211": "an",
   "stammdaten:ma_anlage_1218": "an",
   "stammdaten:start_suche": "an",
@@ -4197,19 +4206,34 @@
  },
  "funktionen": [
   {
+   "name": "notify",
+   "version": 17,
+   "am": "2026-12-23T12:35:19.981Z"
+  },
+  {
    "name": "ln-mail",
    "version": 6,
    "am": "2026-12-23T15:01:09.939Z"
   },
   {
-   "name": "push-dispatch",
-   "version": 14,
-   "am": "2026-12-23T12:35:25.408Z"
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 4,
+   "am": "2026-11-28T14:56:00.999Z"
+  },
+  {
+   "name": "netz-vorschlaege",
+   "version": 15,
+   "am": "2026-12-14T20:15:53.510Z"
   },
   {
    "name": "admin-accounts",
    "version": 24,
    "am": "2026-12-23T15:01:12.351Z"
+  },
+  {
+   "name": "kartenlink",
+   "version": 6,
+   "am": "2026-12-23T12:35:11.492Z"
   },
   {
    "name": "backfill",
@@ -4227,24 +4251,9 @@
    "am": "2026-12-23T12:35:15.103Z"
   },
   {
-   "name": "kartenlink",
-   "version": 6,
-   "am": "2026-12-23T12:35:11.492Z"
-  },
-  {
-   "name": "netz-vorschlaege",
-   "version": 15,
-   "am": "2026-12-14T20:15:53.510Z"
-  },
-  {
-   "name": "notify",
-   "version": 17,
-   "am": "2026-12-23T12:35:19.981Z"
-  },
-  {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 4,
-   "am": "2026-11-28T14:56:00.999Z"
+   "name": "push-dispatch",
+   "version": 14,
+   "am": "2026-12-23T12:35:25.408Z"
   },
   {
    "name": "lexoffice-tankbeleg",

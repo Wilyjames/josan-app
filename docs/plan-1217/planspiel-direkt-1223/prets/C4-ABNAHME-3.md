@@ -550,3 +550,28 @@ Non fait : Nachrichten (l'adresse ouvre un autre écran), Finanzen.
 
 Bon : 69 boutons à chaque largeur, 1 rouge (n° 2), 2 pas jugés dans la série (le n° 3 rejoué à part ; « Woche öffnen » chez Unterkunft). Liste, ouvertures des Entscheidungen, rien qui déborde chez Direction, Teamleiter, QM.
 Non fait : clé éteinte contre la production ; temps avec appareil ralenti.
+
+### h98, dernière tête ddf6e4d22f1 (code de l'app identique à b718e821fd3, le sha monté)
+
+- Unterkunft : « Woche öffnen » bon, 360 et 1440. « Fehlende Rechnungen » y dit 6 s'il ouvre le premier, 79 après un autre profil (Z0).
+- Einsatzleiter « Antrag öffnen » : rouge aussi en 1440.
+- Par le menu, 360 et 1440 : Entscheidungen bon chez Direction, Administrator, QM ; Abläufe bon chez Direction, Administrator. Les autres profils n'ont pas ces écrans : question à COORD4.
+- Processeur ×4, 360, première carte : 0,5 à 0,8 s ; **Teamleiter 3,8 s et Lohn 3,7 s à la première session**, 0,6 et 0,9 s ensuite. Premier appui : 0,3 à 0,6 s chez cinq profils ; Lohn 1,2 à 1,4 s ; Direction vers Finanzen 1,7 s (blocage 1,5 s). Entscheidungen 1,5 s (Direction), 2,6 s (QM) ; Abläufe 4,8 s.
+- Clé éteinte contre h97f (945511fcb26), 93 vues : rien du nouveau Zwilling, aucune erreur ; mais les 93 textes changent (« Leitwerk », « Bitte prüfen … Quellen zeigen », cartes d'Entscheidungen, Fahrgemeinschaft du Mitarbeiter). À confirmer par COORD2. « Quellen zeigen » : pas essayé.
+- c4/zwilling-neu-socle-1223 @ 846e57c7400, compte à deux profils : bon (Verwaltung + Fuhrpark, Lohn + QM) ; sur h98, « Nicht gelesen: Offene Fälle ».
+
+### c4/h98-pflichten-1223 @ 456e411ea9b (Z0), clé allumée
+
+- **Rectification** : « Pflichten 2 au lieu de 56 » venait de la base neuve du banc (4 types de documents ; la Direction en ajoute 15 à sa première ouverture). Avec 19 types et rien de publié avant, QM et Teamleiter lisent 56. Retiré des défauts. Pas vérifié : le nombre de types dans la vraie base.
+- « Fehlende Rechnungen: mindestens 6 », avec sa phrase, chez Unterkunft, Lohn, Einsatzleiter, Verwaltung : bon.
+- Einsatzleiter « Antrag öffnen » : bon, 6 sur 6 en 360 et en 1440.
+- Rouge : Teamleiter « Nachweis öffnen » après « Status der Aufgabe setzen » (A2).
+- Rouge : « Bestätigte Schichten ohne Leistungsnachweis », Direction : 3 si elle ouvre la première ou après Teamleiter et QM ; 9 après Unterkunft, Lohn, Einsatzleiter ou Verwaltung (Z0).
+- À trancher : Verwaltung a une cinquantaine de cartes séparées « Vor dem Einsatz fehlt ein Pflicht-Nachweis », presque identiques ; les autres profils une seule, « 56 ».
+
+### c4/h98-konto-1223 @ 07bb8ea76f3, clé allumée
+
+- Les trois défauts sont corrigés : Pflichten 56 partout (19 types), Teamleiter « Nachweis öffnen », Einsatzleiter « Antrag öffnen » ; 360 et 1440.
+- Boutons : 5 profils en 360, 3 en 1440, aucun rouge. Page du Mitarbeiter : pas jugée ici.
+- Première carte lente, processeur ×4 : Teamleiter 3,6–3,7 s, Lohn 3,5 s, seulement sans résultat gardé pour ce compte (première fois ou plus de 24 h) ; sinon 0,8 s. Temps : démarrage du calcul environ 1 s, lectures 1,3 s (26 sur 68 pour le Verlauf entier), calcul 0,6 s. Donné à K11. Outil : `zwilling-wo.mjs`.
+- Rouge : « Bestätigte Schichten ohne Leistungsnachweis » 3 ou 9 selon l'ordre (Z0).

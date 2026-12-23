@@ -1,3 +1,70 @@
+# PRÊT · S2-HANDELN · lot 18, le calendrier de la page : année, semaine, date (23.12.2026, soir)
+
+Branche `c4/s2-kalender-1223` @ `fb0f468296e`, sur `c4/seite-1223` : d'abord « Nächste Woche » (lot 17), puis ce lot. Le même en patch : `prets/S2-HANDELN-kalender-seite.diff` (après celui du lot 17). Ni clé ni migration, l'app ne change pas.
+
+- **Vue « Jahr »** (Verlauf) : un clic sur le nom du mois montre douze petits mois avec les mêmes couleurs, rouge pour une Absage ou un Notfall, ambre pour ce qui est encore ouvert. Un clic ouvre le mois. Hors de ce qui est lu : « nicht gelesen » ou « kommt noch ».
+- **« Woche wählen »** (Wochen davor) : une ligne « ‹ KW 51 · 14.12. bis 20.12.2026 › » et le même mois, où une ligne est une semaine, à la place des douze boutons. La semaine en cours ramène à « Jetzt ».
+- **Date** dans « Was wäre wenn? » : notre calendrier à la place de celui du navigateur (`datumfeld.js`). Le champ garde sa valeur ; tout `<input type="date">` futur l'aura aussi.
+- Clavier partout (flèches, Enter, Esc), boutons d'au moins 44 px au doigt.
+- **Preuve**, données inventées sur quatorze mois : `test-55-kalender` 29 sur 29 à 1440, 23 sur 23 à 390 et 360 ; `test-26-tage` 38 sur 38 à 1440 ; `test-25-was-waere`, `test-53-auswahl`, `test-54` verts à 1440 et 360 ; `test-53-schmal` à 360 : 963 états, 0 rouge.
+- **Rouge d'avant, pas de moi** : `test-26-tage` s'arrête au téléphone (« lange drücken und ziehen » ne choisit pas la période). Pareil sur la page sans mes lignes. Cause pas cherchée : l'épreuve ou le geste, à voir sur un vrai téléphone.
+- **Pas fait** : un calendrier dans Vorschau. La page y va par étapes (heure, jour, semaine), il n'y a pas de jour à choisir ; le Steuerpult est dans l'app, pas dans cette page. Les heures « Beginn » et « Ende » restent les champs du navigateur. La page n'a pas été essayée montée dans l'app.
+
+---
+
+# PRÊT · S2-HANDELN · lot 17, « Nächste Woche » dans la simulation (23.12.2026, soir)
+
+`prets/S2-HANDELN-naechste-woche-seite.diff`, à appliquer sur `seite/` (s'applique sur 51017cca5a2 ; `kern/kern.js` à bâtir comme toujours). `seite/` n'est pas touché. L'app doit porter `c2/stufe4-1223` @ e2fbae40ca0 (déjà dans `c2/rattrapage-1223`). Outil et monde inventé : `c4/s2-uebernehmen-1223` @ `c95657a5c03`. Ni clé ni migration.
+
+- **À l'écran** : dans « Durchspielen » (Signal ou Handgriff), « Diese Woche » et « Nächste Woche », avec les dates et le nombre de Schichten. Choix de la Schicht, de la personne, report sur d'autres jours : tout se fait sur la semaine choisie.
+- **Calcul** : un second moteur en arrière-plan (`naechste.js`), lancé au premier clic. Sans Worker, la page calcule elle-même puis revient à cette semaine. Personnes et véhicules passent par `p` et `f`.
+- **Ruhezeit** : qui finit dimanche à 22:00 reçoit pour lundi 07:00 « Nein. Weniger als 11 Std. Ruhe ». Quelqu'un de reposé reçoit « Ja ».
+- **`kern` null** : la phrase de l'app telle quelle. Une app qui ne livre pas `naechste` : pas de bouton.
+- **Trouvé** : `rechner.js` devait quand même changer, à deux endroits. Le dimanche d'avant, livré pour la Ruhezeit, comptait comme une Schicht de la semaine suivante (24 au lieu de 23). La règle ne joue que si le « heute » du monde est dans le futur ; cette semaine ne change pas. `kosten.js` prend aussi les distances des personnes et lieux que seule la semaine suivante connaît, sans changer celles de cette semaine.
+- **Limite** : « Als Annahme dazunehmen » n'est pas offert pour la semaine suivante, et les hypothèses de cette semaine n'y comptent pas (c'est écrit). « Der beste Plan », « Vom Ziel her » et les autres vues restent sur cette semaine.
+- **Preuve** : page bâtie, données inventées. `test-54` 30 sur 30 à 1440, 390 et 360 ; `test-54b` (sans Worker) 3 sur 3 à 1440 ; `test-40-spielen` et `test-25-was-waere` verts à 1440 et 360. `test-49` (1 rouge) et `test-51` (3 rouges) : exactement les mêmes rouges sur la page d'avant avec ces données, trop petites pour eux ; à rejouer avec les vôtres. Pas joué : les autres épreuves de la page, ni la page neuve montée dans l'app.
+- Données pour rejouer : `BANK_WELT=naechste BANK_TMP=<d> node scripts/planspiel-direkt-1223/daten-holen.mjs --karte <CLES.tsv> --aus daten.json`.
+
+---
+
+# PRÊT · S2-HANDELN · lot 16, « 5 ou 104 décisions », et la suite de COORD2 (23.12.2026, soir)
+
+Aucune migration ni clé neuve. Rien posé, rien allumé.
+
+| Quoi | Branche @ sha | Base |
+|---|---|---|
+| « 5 ou 104 décisions », Josan à 600 px, Diagnose | `c4/smart-josan-handeln-1223` @ `88bf39e3946` | `c4/app-gesamt-1223`, réunie |
+| « Übernehmen » de l'Einsatzleitung | `c4/s2-uebernehmen-1223` @ `a73f82831e2` | `c2/rattrapage-1223` @ 52cabbff3fd |
+| Les 36 réglages de `heute-lesen.sql` | `c4/s2-heute-lesen-1223` @ `e41cb997c77` | `c2/einstellen-1223` @ efc3af258f2 |
+
+## 5 ou 104 décisions (MA-2)
+- **Cause** : la première personne du jour mesure les faits et les envoie au serveur ; le serveur les rend aussitôt. L'écran « Entscheidungen » gardait pourtant sa vieille liste jusqu'au prochain changement du plan. Même faute dans « Wochenvorrat » et « Signale ».
+- **Maintenant** : l'écran suit seul (5, puis 173 au banc, sans un clic). Jusque-là : « Weitere Punkte sind gefunden und werden gerade übertragen. Die Zahlen oben ändern sich noch. », et Josan répond « Bisher: 5 … ».
+- **La minute d'attente** disparaît avec `zwilling:nach_planspiel_1223` (socle 17 de Z0, éteinte dans la carte H96) : l'envoi part en quelques secondes. Le menu suit avec `fix:vorwarnung_eine_zeile_1223`.
+- Preuve : `scripts/josan-handeln-1223/liste-gleich.mjs`, master et chefin, 1440 et 360 ; master à 600. 0 rouge.
+
+## Josan en sombre et à 768
+- `app-bank.mjs --dunkel --breite 768` : dix gestes et le reste, 0 rouge. `ersatz-gleich.mjs` à 768 et 1440, `ausfall-alle.mjs` à 360, dix profils : 0 rouge.
+- Trouvé et réparé : entre 431 et 620 px (téléphone couché), « Fragen » passait sous la barre du bas. Feuille critique refaite.
+
+## Diagnose
+La page du Leitwerk garde dans l'appareil la dernière visite (deux clés), l'invitation au Rundgang et l'état du calendrier. Diagnose les dénonçait comme inconnues. Inscrites ; un banc lit maintenant aussi la page livrée.
+
+## « Übernehmen » de l'Einsatzleitung
+- C2 avait déjà ouvert la porte et la page. Il manquait : Zuständigkeit et Verteilung n'étaient lues que pour la direction, et les lignes des maisons n'avaient pas leur clé (champ 18, attendu par `einst-app.js`). **Aucun changement dans `seite/`.**
+- Elle règle Fristen, Vertretung, Zuständigkeit, Verteilung. Soll, Abläufe et Motoren : « Das stellt nur der Administrator ein. », refusé aussi par le serveur.
+- Demande `planspiel:rechte_1223`, `planspiel:fassung_einstellen_1223`, `planspiel:fassung_alle_profile_1223`. Sans la première : comme hier.
+- Preuve : `einsatz-uebernehmen-live.mjs`, app montée, 1440, 390, 360 : maison, valeur, Ja, écrit au serveur, « Rückgängig » ; 0 rouge. `einsatzleitung-1223-pglite.test.js` 5 sur 5 ; 1594 tests voisins verts.
+- **Trouvé** : l'app montée ne démarrait plus sur `c2/rattrapage-1223` (213000 après 160000). L'ordre n'était corrigé que dans une des deux chaînes de bancs ; il est maintenant à un seul endroit (`scripts/lib/migrations-bootstrap.mjs`).
+
+## Les 36 réglages
+Bewertung 19, Projekte 6, Standardwerte 5, Dokument-Typen 2, Netz 3, Tagesbericht 1. Un seul SELECT en lecture seule ; par projet, type ou signal, seulement la valeur et combien de fois : ni titre ni nom. Sans la table des Standardwerte (150400), le reste se lit. Essayé sur PGlite avec des données inventées, pas sur la vraie base.
+
+## Rouges de la base, pas de moi
+Série des styles, 530 fichiers : 5965 verts, 18 rouges. Deux de moi, corrigés ; un délai dépassé, vert seul ; une clé d'`AuthGate.jsx` (`app-kopplung`) ; les 14 autres tombent pareil sur 2fb51567c5a sans mes lignes. `zwilling-signal-regler-1204` ④ aussi (un `import` neuf dans `signalRegler.js`).
+
+---
+
 # PRÊT · S2-HANDELN · lot 15 bis, « wenn … ausfällt » pareil pour tous (MA-2, défaut 3)
 
 - Branche `c4/smart-josan-handeln-1223`, sha `a133db0f257` : contient le lot 15 ci-dessous et `c4/app-gesamt-1223` @ 2a344601f4a. Aucune migration ni clé de plus.
