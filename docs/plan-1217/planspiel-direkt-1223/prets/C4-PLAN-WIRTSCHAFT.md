@@ -1,10 +1,15 @@
-PRÊT · Teil `kosten` (livre KOSTENWELT) · c4/direkt-wirtschaft-1223 @ 6e1f4afe046 · égalité 3/3 (km, vertrag, huellen, contre welt-bauen.py, monde inventé) · 0,3 s (premier passage 4,1 s dans Node, chargement des modules compris)
+PRÊT · Teil `kosten` (livre KOSTENWELT) · c4/direkt-wirtschaft-1223 @ 7661a792f2c · égalité 3/3 (km, vertrag, huellen, contre welt-bauen.py, monde inventé) · 0,3 s (premier passage 4,1 s dans Node, chargement des modules compris)
 PRÊT · page `seite/kosten.js` (sur ce bus) · avec les anciennes données : 35 feuilles sur 35 au même texte qu'avant ; avec les nouvelles : 0 erreur, 1440 et 390
 
-PRÊT · branchement dans le Bauer `kern` · c4/direkt-kosten-kern-1223 @ b778405cc02 (contient c2/direkt-kern-1223 @ 2e4bf574f2c et le Teil) · 110 tests verts en UTC et à Berlin
+FAIT · branchement dans le Bauer `kern` : repris par C2-SIM-KERN (c2/direkt-kern-1223 @ 66663cab6a7) ; ma branche c4/direkt-kosten-kern-1223 n'est plus à réunir
 PRÊT · lot `wirtschaft-fix1` (défauts de K2, l'app d'aujourd'hui) · c4/wirtschaft-fix1-1222 @ 927db7f511e · 572 tests verts en UTC et à Berlin
 
-**À prendre par C2-SIM-KERN ou COORD4 : c4/direkt-kosten-kern-1223.** Sans elle, `kern` ne lit pas mes coûts. Trois petites modifications : `gern` avec KOSTENWELT et `kosten` transmis (`bauer/kern.js`), `fuerKern` appelé dans `kernWelt` (`kern/welt.js`). Sans le Teil `kosten`, `kern` marche comme avant.
+## Le bilan figé trouvé par K2 : pas dans ce Teil
+`kosten` n'utilise pas `wirtschaftGemerkt` : chaque passage relit tout. Rejoué sur la vraie lecture (base inventée), le passage suivant montre bien un contrat renommé, son budget, ses heures et ses prix, une Tankanfrage, le prix du litre, une nuit payée, une distance et une facture. Test ajouté : `kosten-frisch.test.js`. `plan1222/wirtschaft/geld.js` (écran « Wenn? » de l'app d'aujourd'hui) garde sa règle : une lecture par jour et par session.
+
+## Coûts avec le vrai `kern` (7970681594c), deux profils
+Direction : tarif, nuits, contrats et comparaison sont dans Z_kern. Einsatzleiter (sans droit aux montants) : 27 distances et les heures des contrats restent, tous les montants sont null ; aucun des six montants inventés ne se retrouve dans Z_kern.
+Vu en passant, profil Einsatzleiter : `motoren3` tombe (« Cannot read properties of null (reading 'map') », C2-PLAN-MOTOR).
 
 ## Essai dans l'app montée (23.12., base inventée, 1440 et 390)
 Réunion d'essai de presque toutes les branches c2/c4 du direct (sauf innen-w3, rechte et sofort, en conflit), app construite avec l'hôte et la page : 72 Teile sur 72 lus, page ouverte en 15 à 18 s, 8 cas calculés sur 8 avec leurs coûts, 0 erreur, aucun débordement. Total recalculé à la main : 672 km × 1,05 × 7 l × 1,90 € + 3 nuits à 50 € = 243,84 €. Sans Tankanfragen ni nuits payées : « Betrag fehlt », jamais 0 €.
