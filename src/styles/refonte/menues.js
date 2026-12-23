@@ -50,6 +50,7 @@ ${F}>.modal-h :is(b,h3){font-size:18px;font-weight:600;letter-spacing:-.01em;lin
 ${F}>.modal-h .antrag-ic{width:36px;height:36px;border-radius:12px;font-size:16px;box-shadow:none}
 ${F}>.modal-h .m-x{width:36px;height:36px;border-radius:12px;color:var(--tx-muted);font-size:20px}
 ${F}>.modal-h .m-x:hover{background:var(--me-wahl);color:var(--tinte)}
+${F}>.modal-b{padding-left:24px;padding-right:24px}
 ${F}>.m-actions,[data-theme=dark] ${F}>.m-actions{margin-top:24px;padding:16px 24px;border-top:1px solid var(--linie-weich);background:transparent}
 ${F} table button{white-space:nowrap}
 /* ── 4 · la recherche dans toute l'app : une liste, plus des boîtes ── */
