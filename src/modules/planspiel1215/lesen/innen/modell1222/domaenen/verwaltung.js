@@ -36,7 +36,7 @@ function dokument(k, d, typ) {
     zustand: stufe === "gueltig" ? "ok" : (aus || ungueltig) && (typ.pflicht || im) ? "blockiert" : "offen",
     grund: stufe === "gueltig" ? (ablauf ? `Gültig bis ${deDatum(ablauf)}` : "Geprüft, ohne Ablaufdatum")
       : [ungueltig ? "Bei der Prüfung als ungültig markiert" : ablauf ? (n === 0 ? "Läuft heute ab" : aus ? `Abgelaufen, ${fristWort(k.tag, ablauf)}` : `Läuft ${fristWort(k.tag, ablauf)} ab`) : d.status === "unklar" ? "Prüfung unklar" : "Noch nicht geprüft",
-        im > 0 && `${im === 1 ? "1 Schicht" : `${im} Schichten`} betroffen`],
+        im > 0 && `${im === 1 ? "1 Schicht" : `${im} Schichten`} dieser Woche betroffen`],
     verantwortlich: stufe === "gueltig" ? null : "Verwaltung", frist: stufe === "gueltig" ? null : erste && (!ablauf || erste < ablauf || aus) ? erste : ablauf,
     stunden: im ? stundenSumme(betroffen.map((s) => s.stunden)) : null,
     links: [txt(d.mitarbeiterId) && `mitarbeiter:${txt(d.mitarbeiterId)}`, ...liste(im ? betroffen : []).map((s) => s.baustelle && `baustelle:${s.baustelle}`)],
@@ -81,5 +81,5 @@ export function modell(ein = {}) {
   // un Nachweis déjà repris dans les Dokumente (id « dok-q-… ») est montré là, pas deux fois
   const da = new Set(liste(V && V.dokumente).map((d) => txt(d && d.id)));
   objekte.push(...belegObjekte(k, { neu: "ungeprueft", pruefung: "ungeprueft", fertig: "gueltig" }, { nimm: (z) => !da.has(`${Q_DOK}${txt(z.schluessel)}`) }));
-  return modellBauen(k, { frage: "Sind die Nachweise für die Woche gültig?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte: objekte.filter(Boolean) });
+  return modellBauen(k, { frage: "Sind die Nachweise für die Woche gültig?", stufen: STUFEN, leer: "verwaltung", ausgang: AUSGANG, orte: INHALT_ORT, objekte: objekte.filter(Boolean) });
 }
