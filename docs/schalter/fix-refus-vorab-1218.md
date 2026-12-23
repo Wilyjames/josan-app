@@ -30,3 +30,20 @@ la clé existante `zwilling:freigabe_vorab_1216` (`src/lib/vernetzung/leserRpc.j
 **Paie** : aucun fichier de paie ouvert ni importé.
 
 **Retour** : clé AUS (aucun état serveur).
+
+## SRV1, 23.12.2026 (même clé, déjà AN : aucune bascule)
+
+| Lecture (RPC) | Garde serveur | Règle côté client | Refus en 24 h (22.–23.12.) |
+|---|---|---|---|
+| `arbeitsunfaelle_eigene` | `arbeitsunfall_an` ET `team_ma_konto` | module allumé ET session Mitarbeiter | 64 (passage des Abläufe, `verwUnfall.js`, dans chaque session de bureau) |
+| `verbandbuch_lesen` | `arbeitsunfall_an` ET `lesen.verbandbuch` | module allumé ET un profil du compte porte le droit | 41 (même cause) |
+| `tagesbericht_vertretungsplan` | leitung (`sonder.vollzugriff`) | règle LEITUNG | 7 |
+| `vernetzung_ereignis_melden`, `zwilling_fristen_wirksam` | compte du bureau | `bueroKonto` (leserRpc.js) | avec les `ma_chat_*` : 6 |
+
+- Chat : un fil neuf n'existe pas encore au serveur, son refus éteignait Status, Umfragen et Termine de TOUS les fils jusqu'au
+  rechargement. La mémoire porte maintenant le fil (redemandé après 30 s, 1 min … 30 min) ; un fil sans message ne demande rien.
+- La mémoire porte le compte : un autre compte au même onglet redemande.
+- Suppléance (`fix:vertretung_recht_1217`) : avant de dire non sur un droit, `meine_vertretung_rechte` est lue une fois par
+  jour et par compte ; le suppléant garde donc ce que le serveur lui donne. Pas lisible : le serveur juge.
+- Démarrage : acteur ou droits inconnus → on attend 10 s au plus, puis le serveur juge.
+- Banc : `src/lib/__tests__/srv1-refus-vorab-1223.test.js`.

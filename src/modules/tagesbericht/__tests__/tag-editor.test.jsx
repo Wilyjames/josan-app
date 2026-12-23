@@ -307,6 +307,41 @@ describe("② comportement (miniHooks)", async () => {
     expect(D.schreib.mock.calls[1][0].version).toBe(4);
   });
 
+  it("SRV1 · d'aujourd'hui vers un jour futur pendant la frappe : la saisie d'aujourd'hui part ENTIÈRE (heures et textes)", async () => {
+    const tage = [{ datum: DI, status: "buero", von: "08:00", bis: "16:30", version: 2, nachgetragen: false, geaendert_am: "2026-11-24T08:00:00Z", eintraege: [] }];
+    let b = await rendern(el(demoBericht(tage), DI), R);
+    tippen(feld(b, T1, "erledigt"), "Karten geprüft"); await rendern(el(demoBericht(tage), DI), R, 1);
+    await rendern(el(demoBericht(tage), MI), R, 1); await ruhe();
+    expect(D.schreib).toHaveBeenCalledTimes(1);
+    expect(D.schreib.mock.calls[0][0]).toEqual({ datum: DI, version: 2, tag: { status: "buero", von: "08:00", bis: "16:30",
+      eintraege: [{ thema_id: T1, erledigt: "Karten geprüft", geplant: null, zielbezug: null }] } });
+  });
+
+  it("SRV1 · « Speichern » avec Von sans Bis : rien ne part (hier : 400), l'écran le dit", async () => {
+    const tage = [{ datum: DI, status: "buero", von: "08:00", bis: null, version: 2, nachgetragen: false, geaendert_am: "2026-11-24T08:00:00Z", eintraege: [] }];
+    let b = await rendern(el(demoBericht(tage), DI), R);
+    knopf(b, "Speichern").props.onClick(); await ruhe(); b = await rendern(el(demoBericht(tage), DI), R, 1);
+    expect(D.schreib).not.toHaveBeenCalled();
+    expect(text(b)).toContain("Von und Bis gehören zusammen");
+    expect(text(stand(b))).toBe("Nicht gespeichert");
+  });
+
+  it("SRV1 · jour futur sans statut : jamais enregistré → rien ne part ; Urlaub déjà posé puis retiré → le retrait part", async () => {
+    let b = await rendern(el(demoBericht([]), MI), R);
+    knopf(b, "Speichern").props.onClick(); await ruhe();
+    expect(D.schreib).not.toHaveBeenCalled();
+    zuruecksetzen();
+    const tage = [{ datum: MI, status: "urlaub", von: null, bis: null, version: 1, nachgetragen: false, geaendert_am: "2026-11-24T08:00:00Z", eintraege: [] }];
+    vi.stubGlobal("document", { addEventListener() {}, removeEventListener() {} });
+    b = await rendern(el(demoBericht(tage), MI), R);
+    alle(b, (n) => n.type === "button" && String(n.props.id).endsWith("-status"))[0].props.onClick();
+    b = await rendern(el(demoBericht(tage), MI), R, 1);
+    alle(b, (n) => n.props && n.props.role === "option" && n.props["data-wert"] === "")[0].props.onClick();
+    await rendern(el(demoBericht(tage), MI), R, 1);
+    vi.advanceTimersByTime(1500); await ruhe();
+    expect(D.schreib).toHaveBeenCalledWith({ datum: MI, version: 1, tag: { status: null, von: null, bis: null, eintraege: [] } });
+  });
+
   it("texte vidé ou de blancs → null dans p_tag ; statut vide → null ; jour neuf → version null", async () => {
     const e = el(demoBericht(), MO);
     let b = await rendern(e, R);
