@@ -9,5 +9,5 @@
 | 5 | Deux pièces du même nom : la seconde perdue | Nom rendu unique | FAIT |
 | 6 | Réponse avec photo ou PDF trop gros : jetée en silence | Cloche | FAIT |
 | 7 | Lecture des retours refusée par Microsoft : invisible | Dit à l'écran avec le code | FAIT |
-| 8 | Le passage relit tous les documents pour chaque projet et chaque semaine (jusqu'à 8 fois par projet, toutes les 10 min) | Une seule lecture par passage | MANQUE, lot 2 |
-| 9 | Un LN libéré plus de 8 semaines après son lundi n'est plus regardé et ne se montre pas | À montrer dans la carte | MANQUE, lot 2 |
+| 8 | Le passage relit tous les documents pour chaque projet et chaque semaine (jusqu'à 8 fois par projet, toutes les 10 min) | Une seule lecture par passage ; réponse coupée à 1000 lignes prise en compte | FAIT |
+| 9 | Un LN libéré plus de 8 semaines après son lundi n'est plus regardé et ne se montre pas | Montré dans la carte, part à la main | FAIT |
