@@ -22,7 +22,7 @@ const RUND = (() => {
       s: () => { const n = MOTV.stand.filter(q => q && q.s === 'ruft').length; return `${n ? `<b>${n} von 9</b> rufen dich gerade.` : 'Gerade ruft dich <b>keiner</b>.'} Jeder beantwortet eine Frage:`; } },
     { t: 'Simulation: erst probieren', d: 9, an: () => ansicht(2, { sim: 3, wert: 0 }), hell: () => [el('#tafelR .mvk')[0] || el('#tafelR>.teil')[0], el('#tafelR>.tun')[0]],
       s: () => { const w = R.woche(), k = w && w.gelesen && KOMB()[0]; return (!w ? 'Der beste Plan wird gerade gerechnet.' : !w.gelesen ? 'Der Wochenplan ist nicht gelesen.' : k ? `Dieser Plan rettet ${k.anf && k.anf.wartet ? 'bis zu ' : ''}<b>${std(k.std)}</b>` : 'Gerade ist <b>kein Plan</b> nötig.') + ' Probieren ändert nichts. ' + (NURLESEN.uebernehmen() ? 'Übernehmen kann der Administrator und jeder, dem er es freigibt.' : 'Erst „Übernehmen“ und dein Ja machen ernst.'); } },
-    { t: 'Verlauf: was war', d: 8, an: () => ansicht(1, { verl: 0, kal: 1, kalM: '' }), oben: '.vtag', obenK: '.vkg', untenK: '.vkg button:not(:disabled)', hell: () => [el('#tafelR .vtag')[0] || el('#tafelR>.teil')[0]],
+    { t: 'Verlauf: was war', d: 8, an: () => ansicht(1, { verl: 0, kal: 1, kalM: '', kalJ: 0 }), oben: '.vtag', obenK: '.vkg', untenK: '.vkg button:not(:disabled)', hell: () => [el('#tafelR .vtag')[0] || el('#tafelR>.teil')[0]],
       s: () => (UNGELESEN.has('verlauf') || !NE ? 'Der Verlauf ist nicht gelesen.' : `An <b>${zahl(TAGL.length, 'Tag', 'Tagen')}</b> steht hier etwas.`) + ' Tippe im Kalender auf einen Tag und sieh, was sich geändert hat.' },
     { t: 'Vorschau: was kommt', d: 8, an: () => ansicht(3, { hor: 2, vk: 0 }), hell: () => [el('#tafelR>.teil')[0]],
       s: () => { const n = UNGELESEN.has('kommt') ? null : VORAUSK.liste(2).length; return (n == null ? ngl('Die Fristen') : n ? `In den nächsten 7 Tagen: <b>${zahl(n, 'Punkt', 'Punkte')}</b>.` : 'In den nächsten 7 Tagen: <b>nichts</b>.') + ' So siehst du eine Frist, bevor sie brennt.'; } },
@@ -88,7 +88,7 @@ const RUND = (() => {
   let uhr = 0; const nachsehen = () => { if (an()) stelle(); };
   function auf() { karte.hidden = false; R0.classList.add('mitrund'); clearInterval(uhr); uhr = setInterval(nachsehen, 250); addEventListener('resize', nachsehen); }
   function ab() { karte.hidden = licht.hidden = true; karte.innerHTML = licht.innerHTML = ''; R0.classList.remove('mitrund'); clearInterval(uhr); removeEventListener('resize', nachsehen); clearTimeout(flieg.t); $('welt').classList.remove('flug'); $('schilder').classList.remove('weg'); }
-  const EXTRA = ['ueb', 'uebw', 'kal', 'kalM', 'vk', 'licht', 'bl'];
+  const EXTRA = ['ueb', 'uebw', 'kal', 'kalM', 'kalJ', 'vk', 'licht', 'bl'];
   function start() {
     merke(); zuF(); if (TR) tourEnde(true); if (S.bezug) BEZUG.aus(true); const vor = tourMerken(), x = {}; EXTRA.forEach(k => { x[k] = S[k]; });
     TR = Object.assign(TOUREN.stadt(), { art: 'stadt', i: 0, z: 0, t: 0, halt: false, in: null, fertig: 0, vor, prof: S.profil, dauer: DAUER, aus: () => { ab(); EXTRA.forEach(k => { S[k] = x[k]; }); if (typeof BLATT !== 'undefined') BLATT.setze(x.bl); } });

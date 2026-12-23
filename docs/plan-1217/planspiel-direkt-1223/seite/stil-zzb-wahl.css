@@ -15,3 +15,10 @@ select[hidden]{display:none!important}
 @media(pointer:fine){.wliste [role=option]{min-height:40px;padding-block:8px}}
 @media(max-width:740px){#rahmen button.wknopf,dialog button.wknopf,.wliste,.wliste input[type=text]{font-size:16px;line-height:22px}}
 @media(prefers-reduced-motion:reduce){.wliste{animation:none}.wknopf,.wknopf>.ico{transition:none}}
+/* ---- unser Kalender in einem Datumsfeld (datumfeld.js) ---- */
+input[type=date][hidden]{display:none!important}
+.wknopf.dknopf>.ico,.wknopf.dknopf[aria-expanded=true]>.ico{transform:none}
+.wliste.dliste{margin:0;padding:4px 0 8px}.dliste .vkal{border:0;padding-top:0}.dliste .vkg button:disabled{opacity:.35}
+.dliste .vkg button.an{color:#fff}.dliste .vkg button:focus-visible{outline:2px solid var(--blau);outline-offset:-3px}
+.dknopf>span{white-space:nowrap}.wwz:has(.dknopf){grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+@media(max-width:400px){#rahmen button.dknopf{gap:6px;padding-inline:11px 9px}}
