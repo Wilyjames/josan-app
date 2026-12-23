@@ -112,3 +112,35 @@ Limite : l'app ne sait pas si un message demande une réponse. « Plan gesehen, 
 
 Gardes rougies par mes lots 9, 11 et 13, nommées : `t36/e1-maplan`, `t36/e1-msgs`, `hint-err-warn-paie` (les espaces devant « ; » dans ZuschlagSaetze ; mon commit du lot 11 y est nommé, donc cette garde ne le regarde plus), `hint-fehler-paie`.
 Encore rouges, pas à A5 : `hint-err-warn-paie` ⑥ (deux cas, AbwesenheitenView, 0bd05a4f61e, A3), `t36/e2-stammdaten` (six cas, à dire à A6), `n301-das-kreuz` ④ (StoppEmpfang.jsx, un portail de plus), `s97-zwei-haende` (supabase.js), `audit-g2/g2-app-quelle`.
+
+## Lot 15 (92cac00b3b5), 67 sortes de cloches décrites, même clé `glocke:info_standard_1223`, éteinte
+Avant : 23. En plus : Chat, Aushang, Aufgaben, Tausch, Fahrgemeinschaft, TÜV, Führerschein, Tankbeleg, Leistungsnachweis, Material, Unterkunft, Anwesenheit.
+Corrigé en même temps : sous la clé, une Schicht retirée ou annulée se lisait comme une Schicht à faire (« Schicht morgen, 07:00–15:00 »). Elle dit maintenant « Du arbeitest nicht: … ».
+
+Preuve du § 6 :
+1. Dix cloches des vraies fabriques : **26 réponses sur 70** avant, **47 sur 70** après, carte ouverte. Choisies parmi les nouvelles sortes, pas tirées au hasard. « Bis wann », « Warum » et la suite manquent quand l'app ne les a pas.
+2. Nombres, clics : rien n'a changé depuis le lot 13. Le Mitarbeiter lit « 4 Sachen warten auf dich », sa pastille dit 4.
+3. Images : `lot15-1440.png`, `lot15-ma-390.png`.
+4. Temps d'ouverture : pas mesuré à nouveau, la description vient d'une table en mémoire.
+Reste : environ 120 sortes sans suite ni geste. Beaucoup informent seulement ; elles gardent « seit wann » et leur Frist.
+
+## Lot 16 (4480312697e), Baustellen-Postfach, clé `ln:postfach_je_baustelle_1223`, éteinte
+Carte « Erwartete Leistungsnachweise » : une ligne par Baustelle au lieu d'une par jour, la plus grande perte d'abord, et « Baustelle öffnen ». Ce qui est dans les temps tient en une ligne. Les règles et les nombres de P4 ne changent pas.
+
+Preuve du § 6 :
+1. Le monde inventé donne douze lignes avant (six visibles, « Alle zeigen (12) »), trois après. Une ligne en retard répondait à trois questions (Was, Wen, Seit wann), à quatre avec « Warum? » ; elle répond maintenant à six (en plus : la suite, écrite une fois en haut ; quoi faire ; la source, sous « Warum? »).
+2. Tuile « 6 jetzt nachfassen » = 4 + 2 ; tuile « 6 im üblichen Zeitraum » = 6.
+3. Ouvrir la Baustelle d'un LN qui manque : 1 clic. Avant, il fallait la chercher dans la liste.
+4. Images : `lot16-vor-1440.png`, `lot16-nach-1440.png`, `lot16-nach-390.png`. La carte passe de 639 à 428 px de haut à 1440, de 836 à 701 à 390.
+5. Ouvrir le Postfach, 14 fois : milieu 173 ms sans la clé, 168 avec.
+
+Tests des lots 14 à 16 : 4 604 verts dans les 390 fichiers voisins, 6 840 dans les 386 qui balaient le code. Deux rouges venaient du lot 14 (`komm-12-hotfix-seiten`, `komm-12-online`), réparés.
+Rouges qui ne viennent pas d'A5 : `lauf4/kontrollen` (a825d49a23c), `n91-euro` (bueroNachweisPdf, 7728699bedd), `referenzen20` (1608e4489b7), `maxalter-1219` (echtzeitKarte, 502db54cf6f), `netz-p6-paie-an` (nombre de migrations de Lohn). `r355` et `verw-c-sondes` demandent un build que ce banc n'a pas.
+
+## Lot 17 (8fff6b90196), Team du Mitarbeiter, sans clé
+Dix Abteilungen disaient toutes « Direkt an die Abteilung ». Chacune dit maintenant pour quoi lui écrire (« Lohn, Abrechnung, Vorschuss »). Affichage seulement ; les destinataires ne changent pas.
+Vu à 390 dans l'app montée, aucun texte coupé : `lot17-ma-390.png`. Tests du Team, du Chat et de l'app du Mitarbeiter : 889 verts, un rouge déjà connu (`ma-krank-empfaenger`, pas à A5).
+
+## Où en est A5
+Tout est poussé, rien ne tourne. À faire par d'autres : RECETTE sur les cinq clés `glocke:ma_nachricht_buero_1223`, `glocke:erledigt_sieben_1223`, `glocke:info_standard_1223`, `komm:ohne_antwort_1223`, `ln:postfach_je_baustelle_1223` ; COORD2 pour la migration 20261223540000.
+Pas fait : environ 120 sortes de cloches sans suite ni geste, et l'arrivée d'un vrai push sur un vrai téléphone.

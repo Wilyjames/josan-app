@@ -107,3 +107,22 @@ Dix lignes choisies pour couvrir les états (demandes inventées, pas tirées au
 - Images 390 et 1440, avant et après : `captures/ma3-info/`.
 
 **Tests :** 431 fichiers voisins. Rouges restants : `r33-checkin-nur-am-schichttag` et `dossier-audit-1219-lot2` (ligne de DispoFaden.jsx), rouges aussi sans mes lignes. Quatre tests adaptés à la nouvelle phrase ou au nouveau chemin : `k3-ma-antraege`, `k3-ma-antraege-schirm`, `gespraech-termin-ma-client`, `_ma3-1223-zeilen`. La suite entière n'a pas été jouée. Tausch, Krank, Rückfrage et « Antworten » : vus ensuite à 360 et 1440, rien ne déborde, pas d'erreur.
+
+## Réunion : `c4/ma-sachen-suite-1223` @ 1dda2986cdd (PRÊT À RELIRE)
+Faite depuis `c4/app-entiere-suite-1223` @ 6081f00e6ca, avec les lots 4 et 5. Cette tête a avancé depuis ; toujours aucun conflit.
+Neuf conflits réglés, les deux intentions gardées :
+- Bande du Zwilling : une seule phrase, « nicht gelesen », pour une lecture tombée comme pour une source muette.
+- Material : un seul bloc pour « pas lu » (celui d'A4), avec ma phrase et « – » à la place des nombres.
+- Lohnabrechnungen du Profil : mon état (« Wird geladen … », « Erneut laden ») remplace celui de P7, qui reste dans App.jsx. Son test est adapté.
+- Team : le chemin d'A5 vers la Disposition est gardé, le mien retiré.
+- `chat/fadenBereit.js` est parti, `fadenZuerst.js` reste.
+
+Ajouté après les lignes de MA-RECETTE :
+- Tank : « Beleg offen, seit 5 Tagen » ; « Betrag noch nicht berechenbar » dit pourquoi et « Du kannst trotzdem anfragen. »
+- Vorschuss : « wartet die Anfrage auf die Geschäftsführung oder die Lohnbuchhaltung » (les deux qui en ont le droit).
+- Liste vide : « Tippe oben an, was du brauchst. Hier siehst du dann die Antwort. »
+- **Erreur à moi corrigée :** le lot 5 écrivait « bei der Disposition » pour l'Urlaub ; ce n'est pas elle qui décide. C'est « beim Büro ».
+
+**Tests :** 1 590 fichiers voisins (645 verts sur 648, puis 934 sur 942 ; un des miens, réglé depuis). Rouges restants : 4 fichiers sans navigateur ici ; `r33-checkin-nur-am-schichttag`, `dossier-audit-1219`, `dossier-audit-1219-lot2`, `faehigkeiten-1213`, `modul-verhalten-f5b-app-1213`, `q1-kapitel-1-1213`, rouges aussi sur la tête sans mes lignes. Après les derniers mots, seuls 1 070 tests du Mitarbeiter rejoués. Suite entière pas jouée.
+**Écran :** 360, 390, 1440, serveur présent puis coupé ; bandes du bureau serveur coupé. Pas vus à l'écran : le texte de la liste vide et « Betrag noch nicht berechenbar ».
+**Reste :** Vorschuss et Panne à 3 touches (menus du téléphone : CSS-TELEFON).

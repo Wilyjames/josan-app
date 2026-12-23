@@ -9,7 +9,7 @@ const RECHTP = (() => {
   const SIM = ('nehmen ja rueck nzurueck antwort nweiter nbed nklar anSetz anleer anweg probeWeg geldLeer geldWeg ohnePreis kmh kp kf kb ke kette ketteAn wasWaere faelltAus wwArt wwFrist wwZu wwV wwPost wwNimm wwWeg wwGilt wwAend '
     + 'zwDreh zwNach uebung uebS uebA uebG uebW inapp inappG projektVor antw antwAuf apLauf apHand apFrei apZ apJa apNein apSelbst apNeu apStoer apTag apKopie gedAb gedWeg bezugMin bezugSetz bezugFrei bezugVar bezugApp fahrtOhne sim:6 art4:2').split(' ');
   /* Felder der Motoren (motoren-vorn.js), die nur zu einem Regler führen: über den Namen, denn ihr Platz in der Liste wechselt */
-  const NURPROBE = / (ändern|festlegen|setzen|proben)$/, felder = () => (typeof MOTV === 'undefined' ? [] : MOTV.FKT.flatMap((l, i) => l.flatMap((f, k) => (NURPROBE.test(f[1]) ? [f[3] || `mvz:${i}:${k}`] : []))));
+  const NURPROBE = / (ändern|festlegen|setzen|proben)$/, felder = () => { try { return MOTV.FKT.flatMap((l, i) => l.flatMap((f, k) => (NURPROBE.test(f[1]) ? [f[3] || `mvz:${i}:${k}`] : []))); } catch (e) { return []; /* beim Laden gibt es die Motoren noch nicht */ } };
   const SIMA = () => [...SIM, ...felder()];
   const EINS = 'eStd eStdAlle eStdAus eDreh eWahl eJa eFertig eRueck eLeer eWeg wahlE dreh einstJa einstFertig einstRueck einApp'.split(' '), TIEF = 'eAusf bApp'.split(' ');
   const FSIM = ['geld', 'an', 'zielh', 'deckel', 'zw', 'ww', 'wv'];   /* Felder und Regler, die nur eine Probe ändern */

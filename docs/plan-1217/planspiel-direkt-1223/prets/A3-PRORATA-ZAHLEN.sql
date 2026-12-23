@@ -1,4 +1,5 @@
 -- A3-PERSONAL · 23.12.2026 · LECTURE SEULE pour COORD2, avant d'allumer « verwaltung:ad4_urlaub_anteilig » = "ein".
+-- Accordée au code 14b91a55001 (relecture d'A6 : six mois juste = encore réduit).
 -- Règle corrigée le 23.12 : jamais sous le minimum légal (§§ 3, 4, 5 BUrlG). Rend TROIS NOMBRES, aucun nom, aucun jour :
 --   konten_anders : personnes dont le droit et le reste baissent à l'écran dès l'allumage (entrée ou sortie dans l'année de leur compte)
 --   unter_minimum : parmi elles, celles qui passeraient sous le minimum légal qui leur est dû. DOIT ÊTRE 0. Sinon : ne pas allumer.
@@ -19,8 +20,10 @@ ma as (
          case when btrim(coalesce(m ->> 'urlaubTage', '')) ~ '^\d+([.]\d+)?$' then (m ->> 'urlaubTage')::numeric
               when m ->> 'vertrag' like 'vollzeit%' then 24 when m ->> 'vertrag' like 'teilzeit%' then 12 end std
     from ma where btrim(coalesce(k ->> 'anspruch', '')) = ''
+), p2 as (
+  select nr, jahr, ein, case when aus < ein then null else aus end aus, std from p   -- retour dans la même année : l'ancienne date de sortie ne compte pas
 ), q as (
-  select p.*, make_date(jahr, 1, 1) j1, make_date(jahr, 12, 31) j12, extract(year from ein) = jahr ein_hier, extract(year from aus) = jahr aus_hier from p
+  select p.*, make_date(jahr, 1, 1) j1, make_date(jahr, 12, 31) j12, extract(year from ein) = jahr ein_hier, extract(year from aus) = jahr aus_hier from p2 p
 ), n as (
   -- mois entiers du calendrier sous contrat (la règle de l'app)
   select q.*, (select count(*) from generate_series(0, 11) g
@@ -40,9 +43,9 @@ ma as (
                                   then (ein + g * interval '1 month')::date else (ein + g * interval '1 month')::date - 1 end ab_ein) e) w
 ), t as (
   select v.*, least(std, 20) minimum,
-         case when ein_hier and ((aus_hier and aus < halbjahr_ende) or extract(month from ein) > 6) then bis_ende        -- § 5 Abs. 1 a, b
+         case when ein_hier and ((aus_hier and aus <= halbjahr_ende) or extract(month from ein) > 6) then bis_ende        -- § 5 Abs. 1 a, b
               when ein_hier then null
-              when aus_hier and ein is not null and aus < halbjahr_ende then bis_ende - bis_vorjahr                      -- b, commencé l'an passé
+              when aus_hier and ein is not null and aus <= halbjahr_ende then bis_ende - bis_vorjahr                      -- b, commencé l'an passé
               when aus_hier and extract(month from aus) <= 6 then seit_januar end teil                                   -- c
     from v where (ein_hier or aus_hier) and monate < 12
 ), r as (

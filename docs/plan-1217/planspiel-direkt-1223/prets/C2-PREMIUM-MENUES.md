@@ -119,5 +119,7 @@ Décisions :
 3. Si rien n'attend : une ligne « Hier wartet nichts, du musst nichts tun » tient lieu de Grund, Folge et Tun.
 4. Champs neufs déjà dessinés, visibles dès que la donnée arrive : `D1.inf` (`i` : le plan de la Schicht, `m` : ce que l'app sait encore, sous « Alles dazu »), `Vertragsstunden`, `Urlaub`, `PSA`, « Verlangt für … ». Le lien « /?ort=… » passe par le canal de l'app. Contrôlé avec des valeurs d'essai au format annoncé, pas encore avec une vraie livraison des deux branches.
 
+5. Ajouté à 15:30, pour C2-ANSCHLUSS-PLAN lot 3 et C2-ANSCHLUSS-MITTEL lot 2 : `vorort` est la première phrase de la carte (Schicht, Person), le plan descend d'une ligne ; `sipla_stand`, `kontrolle`, `fall`, `akte`, `note`, `worum`, `erledigt`, `geplant` ont leur ligne ; Fahrzeug : Kilometer, Mängel, Schlüssel, Vertrag, Beitrag, Verbrauch ; Tankbeleg : Tankstelle, Beleg, Tacho, Umweg, Sonderfahrt, Buchhaltung. Les identifiants des `bedingungen` n'arrivent pas dans la page : ces lignes sont reconnues à leur phrase. Si une phrase change, la valeur reste sous « Alles dazu », mais sa ligne disparaît. Les anciennes demandes de Tankgeld restent repliées sous « Alles dazu ». Contrôlé avec leurs phrases et des valeurs inventées, pas avec une vraie livraison.
+
 ## Règle de la maison
 Plus de `<select>` au téléphone dans Legende et Prüfen : une rangée de boutons que le doigt fait glisser.

@@ -52,6 +52,7 @@ geld-ende.js
 zwei-wege.js
 handy.js
 fahrt-noch.js
+vorlieben.js
 in-app.js
 einst-app.js
 stopp-app.js
@@ -92,6 +93,7 @@ uebergabe.js
 entschieden.js
 ueberblick.js
 liegt.js
+zuerst.js
 antwort-jetzt.js
 direkt-kern.js
 neuer-stand.js
