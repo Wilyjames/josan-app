@@ -171,8 +171,9 @@ export function buchhaltungCsv(buch) {
     "Ist nicht zugeordnet EUR", "Abweichung EUR", "Abweichung %", "Status", "Begründung", "Begründet von", "Begründet am"]));
   for (const w of (buch && buch.wochen) || []) {
     const b = w.begruendung || {};
-    z.push(zeileCsv([w.weekTag, w.soll, w.toleranzProzent, w.grenze, w.ist.plan, w.ist.punktuell, w.ist.nicht_zugeordnet,
-      w.abweichungEur, w.abweichungPz, WOCHE_STATUS_WORT[w.status] || w.status, b.text || "", b.von || "", b.am || ""]));
+    const offen = w.nichtBerechnet || w.mitPrognose === false;   // A6 23.12 : comme l'écran (« — ») : une prévision non calculée n'est pas 0 €
+    z.push(zeileCsv([w.weekTag, offen ? "" : w.soll, w.toleranzProzent, offen ? "" : w.grenze, w.ist.plan, w.ist.punktuell, w.ist.nicht_zugeordnet,
+      w.nichtBerechnet ? "" : w.abweichungEur, w.nichtBerechnet ? "" : w.abweichungPz, WOCHE_STATUS_WORT[w.status] || w.status, b.text || "", b.von || "", b.am || ""]));
   }
   return z.join("\r\n") + "\r\n";
 }

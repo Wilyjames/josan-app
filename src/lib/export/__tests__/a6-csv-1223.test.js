@@ -17,6 +17,8 @@ describe("CSV der Abteilungen", () => {
     const t = kfCsv({ posten: [{ datumIso: "2026-12-01", monat: "2026-12", name: "Anna Beispiel", grund: FORMEL, betrag: -12.5, id: "a1" }],
       wochen: [{ weekTag: "KW 49", soll: 10, ist: { plan: 9.5, punktuell: 0, nicht_zugeordnet: 0 }, abweichungEur: -0.5, status: "im_rahmen" }] });
     expect(t).toContain(`;${SICHER};-12,5;`); expect(t).toContain(";im Rahmen;"); expect(t).not.toContain("im_rahmen");
+    const u = kfCsv({ wochen: [{ weekTag: "KW 50", soll: 0, grenze: 0, toleranzProzent: 20, mitPrognose: true, nichtBerechnet: true, ist: { plan: 0, punktuell: 3, nicht_zugeordnet: 0 }, abweichungEur: 0, status: "nicht_berechnet" }] });
+    expect(u).toContain("KW 50;;20;;0;3;0;;;Prognose nicht berechnet;");
   });
   it("Aufstellplan", () => {
     const t = aufstellplanCsv({ geraete: [{ nr: 1, kennung: FORMEL, rolle: "zentrale", km: 12.4, entfernungZurZentraleM: 1.5 }], reihenfolge: { aufbau: [1], abbau: [1] } }, {});
