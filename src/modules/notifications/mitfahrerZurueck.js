@@ -21,7 +21,10 @@ function mitWorten(n) {
 }
 
 /** La liste de la cloche sans les « kommt mit » dépassés. La même liste quand il n'y a rien à taire. */
-export function letzteMitfahrerAntwort(liste) {
+export function letzteMitfahrerAntwort(roh) {
+  // les cloches de la Fahrgemeinschaft portent la date du serveur (2026-12-24) : à l'écran, 24.12.2026
+  const iso = (n) => String((n && n.id) || "").startsWith("fg-") && /\b\d{4}-\d{2}-\d{2}\b/.test(String(n.text || ""));
+  const liste = (roh || []).some(iso) ? roh.map((n) => (iso(n) ? { ...n, text: deutsch(n.text) } : n)) : roh;
   const weg = new Map();
   for (const n of liste || []) { const id = String((n && n.id) || ""); if (!id.startsWith(WEG)) continue;
     const i = id.lastIndexOf(":"), wer = id.slice(WEG.length, i), t = Number(id.slice(i + 1)) || 0;

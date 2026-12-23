@@ -21,6 +21,7 @@ describe("la cloche du conducteur, réécrite par le serveur", () => {
   it("une phrase déjà juste reste ; les autres cloches ne changent pas", () => {
     const gut = { id, titel: "Bruno Probe fährt doch nicht mit", text: "Musterstadt Gbf am 24.12.2026 · krank" }, andere = { id: "x", titel: "Fahrgemeinschaft geändert", text: "A · B am 2026-12-24" };
     expect(letzteMitfahrerAntwort([gut, andere])).toEqual([gut, andere]);
+    expect(letzteMitfahrerAntwort([{ id: "fg-empfang:f1:b", titel: "Mitfahrer bestätigt", text: "Bruno Probe · Musterstadt Gbf am 2026-12-24" }])[0].text).toBe("Bruno Probe · Musterstadt Gbf am 24.12.2026");
   });
 });
 
