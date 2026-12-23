@@ -2,7 +2,7 @@
 //   { <domaene> | "profil/<métier>": { art, ms, m: le bâtiment dessiné ou null, alt: les angaben de l'intérieur } | { fehler } }.
 // Après un changement, seuls les lieux touchés sont relus (hilfe/orte.js) ; les autres gardent leur réponse, avec l'heure de leur lecture.
 // Un lieu qui ne se lit pas garde sa raison (`fehler`), les autres restent ; si aucun ne se lit, le Teil entier est en échec.
-import { buendel, innenLeser, grundVon, GLEICHZEITIG } from "../hilfe/innenLauf.js";
+import { buendel, innenLeser, grundVon, GLEICHZEITIG, tankZeuge } from "../hilfe/innenLauf.js";
 import { zuLesen } from "../hilfe/orte.js";
 import { gleicherWert } from "../vergleich.js";
 import { REST, WIRD } from "../oeffnen.js";
@@ -12,6 +12,8 @@ export const DOMAENEN = ["wochenplan", "mitarbeiter", "baustelle", "fuhrpark", "
 export const PROFILE = ["einsatzleiter", "chefin", "projektmanager", "statistiker", "master", "teamleiter", "lnb", "verwaltung", "qm", "fuhrpark", "unterkunft", "fahrgemeinschaft", "material", "kraftstoff", "mitarbeiter", "lohn"];
 const ORTE = [...DOMAENEN.map((d) => [d, { domaene: d, ziel: null }]), ...PROFILE.map((p) => ["profil/" + p, { domaene: "profil", ziel: p }])];
 
+/** Les maisons dont les chiffres viennent des coûts de la Statistik (host/innenW3Lesen1222.js : ergebnisse, wirtschaft, kostenOffen). */
+export const KOSTEN_HAEUSER = ["finanzen", "profil/chefin", "profil/statistiker"];
 export const VOLL_MS = 600000;
 /** Les maisons du premier temps d'une ouverture (oeffnen.js) : la semaine, les personnes, les chantiers et ce qui les porte. Les autres (argent, projets, Werkstatt) coûtent plus de la moitié du temps. */
 export const FRUEH = ["wochenplan", "mitarbeiter", "baustelle", "fuhrpark", "fahrgemeinschaft", "unterkunft", "material", "kraftstoff", "berichte", "verwaltung", "qm", "antraege", "kommunikation", "signale", "sakra", "profil/einsatzleiter", "profil/teamleiter", "profil/master"];
@@ -49,15 +51,21 @@ export const teil = {
     "app_state#app:stammdaten", "app_state#plan:index", "app_state#plan:week:*", "app_state#state:anschlaege", "app_state#state:antraege", "app_state#state:anwesen", "app_state#state:auditmappen", "app_state#state:baustellenfotos", "app_state#state:buero", "app_state#state:buerokonfig", "app_state#state:conf", "app_state#state:conf2", "app_state#state:dateien_status", "app_state#state:datencenter", "app_state#state:dispomsgs", "app_state#state:dokumentationen", "app_state#state:dokumente", "app_state#state:durchfuehrung", "app_state#state:erloeszuordnung", "app_state#state:fahrgemeinschaft", "app_state#state:fahrgemeinschaft_probleme", "app_state#state:fahrgemeinschaft_vorschlaege", "app_state#state:fahrgemeinschaften", "app_state#state:finanzen", "app_state#state:fuelreq", "app_state#state:fuelwk", "app_state#state:fuhrpark", "app_state#state:ist", "app_state#state:kundenkataloge", "app_state#state:ln", "app_state#state:lohnkosten", "app_state#state:material", "app_state#state:msgs", "app_state#state:nachtraege", "app_state#state:nachweis", "app_state#state:nichtkonformitaeten", "app_state#state:personalakte", "app_state#state:projekte", "app_state#state:qualis", "app_state#state:rechnreg", "app_state#state:rechnungzuordnung", "app_state#state:sonstige_antraege", "app_state#state:statistik", "app_state#state:statistik_befunde", "app_state#state:statistik_entscheidungen", "app_state#state:statistik_wirtschaftregeln", "app_state#state:tankbelegzuordnung", "app_state#state:unterkunft", "app_state#state:unterkunft_probleme", "app_state#state:unterkunft_vertraege", "app_state#state:unterkunft_zahlungen", "app_state#state:unterkunft_zuordnungen", "app_state#state:verwaltung", "app_state#state:wa", "app_state#state:wa_ohne", "app_state#state:zeitbefunde"],
   egal: EGAL,
   // la cloche n'est pas ici : un message ne refait que ses compteurs (Teil « glocke »)
+  // les lecteurs des maisons demandent eux-mêmes si les Tankanfragen sont tombées (host/innenQuellen1220.js#ohneLeseFehler) et disent « nicht gelesen » :
+  // une seule clé tombée ne fige plus les 34 maisons. Clé de ces lecteurs éteinte : ils ne demandent rien, alors tout le Teil est refusé (tankZeuge).
+  kopieSelbst: ["state:fuelreq"],
   async rechne(K, { geaendert = null, alt = null } = {}) {
-    const lesen = await innenLeser(K);
+    const tankGefallen = tankZeuge(K), lesen = await innenLeser(K);
     const jetzt = { IQ: K.IQ, Q: K.Q, AS: K.werte.get("AS"), tor: K.spuren.get("quellen"), heute: K.heute, profil: K.profil }, vor = alt && WORAUS.get(alt.BAU);
     // l'heure fait vieillir les maisons (« seit 2 Std. », une nuit finie) : tout est relu, mais au plus toutes les 10 minutes, elle sonne chaque minute
     const uhr = !!geaendert && geaendert.includes("uhr"), alt10 = !!vor && K.jetzt - vor.voll >= VOLL_MS, grund = geaendert && geaendert.filter((y) => y !== "uhr" && y !== REST);
     const nur = vor && !(uhr && alt10) && vor.heute === jetzt.heute && vor.profil === jetzt.profil && (vor.IQ === jetzt.IQ || gleicherWert(vor.IQ, jetzt.IQ))
       ? zuLesen(NAMEN, { geaendert: grund, schlecht: NAMEN.filter((n) => schlecht(alt.BAU[n])), tor: vor.tor !== jetzt.tor || vor.AS !== jetzt.AS, leitstand: vor.Q !== jetzt.Q }) : null;
     jetzt.voll = nur ? vor.voll : K.jetzt;
-    const neu = await orteLesen(lesen, K.erst ? FRUEH : nur || NAMEN), BAU = Object.fromEntries(NAMEN.map((n) => [n, neu[n] || (K.erst ? { fehler: WIRD, offen: true } : alt.BAU[n])]));
+    const neu = await orteLesen(lesen, K.erst ? FRUEH : nur || NAMEN);
+    // ces maisons comptent aussi les coûts, et la Statistik ne dit pas que ses Tankanfragen sont vieilles : « nicht gelesen », jamais un demi-compte
+    if (await tankGefallen()) for (const n of KOSTEN_HAEUSER) if (neu[n]) neu[n] = { fehler: "Tankanfragen: nicht gelesen" };
+    const BAU = Object.fromEntries(NAMEN.map((n) => [n, neu[n] || (K.erst ? { fehler: WIRD, offen: true } : alt.BAU[n])]));
     for (const o of Object.values(neu)) LESER.set(o, lesen);
     if (NAMEN.every((n) => schlecht(BAU[n]) || !BAU[n].art)) throw new Error("kein Ort gelesen: " + (BAU[NAMEN[0]].fehler || "nicht gelesen"));
     // le moteur garde l'ancien objet s'il est égal au nouveau : il vient alors de la même lecture. S'il diffère, il garde sa provenance (passage abandonné → relu)

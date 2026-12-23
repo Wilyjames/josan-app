@@ -75,6 +75,27 @@ describe('Kopie des Geräts im Dauerlauf', () => {
     const { d, st } = bau(); await d.start(); let n = 0; const teil = (k) => k === 'state:conf' && n++ === 0; netz.aus = teil; const p = d.start(); await warte(4); leseFehlerFrei('state:conf'); await p
     expect(st[1].nichtGelesen.map((x) => x.name)).toContain('zusagen'); await warte(1150); expect(st).toHaveLength(3); expect(st[2].nichtGelesen).toEqual([]); d.halt()
   })
+  it('ein Feld, das der Teil selbst „nicht gelesen“ nennt, wird von selbst nachgelesen: sobald der Schlüssel wieder da ist, und sonst nach der Wartezeit', async () => {
+    for (const mitRuf of [true, false]) {
+      _leseFehlerVergessen(); const t = teile(); t[2].schluessel = ['state:fotos']; t[1] = { ...t[1], kopieSelbst: ['state:conf'], rechne: async () => { const v = await lies('state:conf'); return { ZUSAGEN: netz.aus('state:conf') ? null : v } } }; const { d, st } = bau({ teile: t, wiederMs: [mitRuf ? 100000 : 80] })
+      netz.aus = (k) => k === 'state:conf'; await d.start(); expect(st[0].nichtGelesen).toEqual([]); expect(st[0].bericht.find((e) => e.name === 'zusagen')).toMatchObject({ zustand: 'fertig', luecke: ['state:conf'] }); expect(st[0].K.werte.get('ZUSAGEN')).toBe(null)
+      netz.aus = () => false; if (mitRuf) await lies('state:conf'); await warte(250); expect(st.at(-1).K.werte.get('ZUSAGEN')).toBe('Ja 1'); expect(st.at(-1).K.werte.get('D2')).toBe('Ja 1'); const n = st.length; await warte(200); expect(st).toHaveLength(n); d.halt()
+    }
+  })
+  it('ein Teil mit einer gehaltenen Quelle wird von selbst noch einmal gefragt, er allein mit seinen Folgen ; ist alles da, ist Ruhe', async () => {
+    let gut = false, n = 0, still = 0; const gefragt = [], t = [T('quellen', [], ['Q'], ['app_config'], async (K, { geaendert }) => { n++; gefragt.push(geaendert); return { Q: gut } }, { nochmal: (r) => !r.Q }), T('d1', ['Q'], ['D1'], [], async (K) => ({ D1: K.Q })), T('still', [], ['D2'], ['schichten'], async () => { still++; return { D2: 1 } })]
+    const { d, st } = bau({ teile: t, wiederMs: [60] }); await d.start(); await warte(90); gut = true; await warte(250); expect(st.at(-1).K.werte.get('D1')).toBe(true); expect(gefragt.at(-1)).toEqual(['nochmal:quellen']); expect(still).toBe(1); const bis = n; await warte(150); expect(n).toBe(bis); d.halt()
+  })
+  it('nach einem langen Ausfall fehlt noch eine Quelle: Sie wird nach der kurzen Wartezeit gefragt, nicht nach der langen', async () => {
+    let lage = 0; const t = [T('quellen', [], ['Q'], ['app_config'], async () => { if (lage === 0) throw new Error('Failed to fetch'); return { Q: lage++ > 1 } }, { nochmal: (r) => !r.Q })]
+    const { d, st } = bau({ teile: t, wiederMs: [40, 40, 100000] }); await d.start(); await warte(250); expect(st).toHaveLength(3); lage = 1; await d.start(); await warte(200); expect(st.at(-1).K.werte.get('Q')).toBe(true); d.halt()
+  })
+  it('der ganze Server war lange weg: er wird leise gefragt, und sobald er antwortet, wird gelesen ; bei einem einzelnen Schlüssel fragt niemand', async () => {
+    let da = false, gefragt = 0; const lebt = async () => { gefragt++; return da }, keys = ['a', 'b', 'c', 'd', 'e'].map((k) => 'state:' + k), viele = (l) => [T('viele', [], ['V'], l.map((k) => 'app_state#' + k), async () => { for (const k of l) await lies(k); return { V: 1 } })]
+    netz.aus = () => true; const { d, st } = bau({ teile: viele(keys), wiederMs: [100000], lebt, lebtMs: 30 }); await d.start(); await warte(110); expect(gefragt).toBeGreaterThan(1); expect(st).toHaveLength(1)
+    netz.aus = () => false; da = true; await warte(150); expect(st).toHaveLength(2); expect(st[1].nichtGelesen).toEqual([]); const n = gefragt; await warte(100); expect(gefragt).toBe(n); d.halt()
+    _leseFehlerVergessen(); netz.aus = () => true; const e = bau({ teile: viele(keys.slice(0, 1)), wiederMs: [100000], lebt, lebtMs: 30 }); await e.d.start(); await warte(100); expect(gefragt).toBe(n); e.d.halt()
+  })
   it('nach dem Ende hört niemand mehr zu', async () => { const { d, st } = bau(); netz.aus = () => true; await d.start(); d.halt(); netz.aus = () => false; for (const k of Object.keys(netz.wert)) await lies(k); await warte(30); expect(st).toHaveLength(1) })
   it('ohne Ausfall liest der Durchgang genau so oft wie vorher', async () => { const { d } = bau(); await d.start(); expect(netz.rufe).toBe(3); d.halt() })
 })

@@ -1,14 +1,17 @@
 import { describe, it, expect } from "vitest";
-import { teil, DOMAENEN, PROFILE } from "../teile/bau.js";
+import { teil, DOMAENEN, PROFILE, KOSTEN_HAEUSER } from "../teile/bau.js";
 import { INNEN_SCHALTER } from "../../../planspiel1215/host/innen.js";
 import { SAKRA_DOMAENE } from "../../../planspiel1215/host/innenW1Modell1222.js";
 import { PROFIL_INNEN } from "../../../planspiel1215/lesen/innen/profil/index.js";
-import { buendel, jeMerken, mitMeldungen } from "../hilfe/innenLauf.js";
+import { buendel, jeMerken, mitMeldungen, tankZeuge } from "../hilfe/innenLauf.js";
 import { kontextNeu } from "../kontext.js";
 import { betroffen } from "../lauf.js";
+import { zeugeNeu } from "../frisch.js";
+import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { leseFehlerMelden, _leseFehlerVergessen } from "../../../../lib/leseFehler.js";
 
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
-const mitK = (innenLesen) => { const K = kontextNeu({ jetzt: Date.UTC(2026, 11, 30, 9), profil: "chefin" }); K.werte.set("I", { innenLesen }); K.werte.set("Q", {}); K.werte.set("IQ", { weeks: [] }); return K; };
+const mitK = (innenLesen, jetzt = Date.UTC(2026, 11, 30, 9)) => { const K = kontextNeu({ jetzt, profil: "chefin" }); K.werte.set("I", { innenLesen }); K.werte.set("Q", {}); K.werte.set("IQ", { weeks: [] }); return K; };
 const modell = (n) => ({ art: "innen", modell: { titel: n, stand: { kw: "2026-W53" }, objekte: [1, 2], nichtGelesen: [], ablaeufe: [], signale: [], links: [], modell1222: { titel: n, objekte: [] } } });
 
 describe("planspielFassung · direkt · bau", () => {
@@ -22,6 +25,16 @@ describe("planspielFassung · direkt · bau", () => {
     expect(Object.keys(BAU)).toEqual([...DOMAENEN, ...PROFILE.map((p) => "profil/" + p)]);
     expect(hoechst).toBe(8); expect([...tage]).toEqual(["2026-12-30"]); expect([...wer]).toEqual(["chefin"]);
     expect(BAU.fuhrpark.alt).toEqual({ titel: "fuhrpark", stand: { kw: "2026-W53" }, n: 2, ng: [], ablaeufe: [], signale: [], links: [] }); expect(BAU["profil/qm"].m.titel).toBe("qm");
+  });
+  it("nur die Tankanfragen fallen aus: die Häuser bleiben, wer Kosten zählt, sagt „nicht gelesen“ ; prüfen die Leser nicht selbst, scheitert der ganze Teil", async () => {
+    const K = { jetzt: 1000 }, mit = (an, am) => { const f = tankZeuge(K, { an: () => an, zeuge: (o) => zeugeNeu({ ...o, auf: () => null, liste: () => (am ? [{ key: "state:fuelreq", am }] : []), sitzung: () => 0 }) }); return f(); };
+    expect(await mit(true, 2000)).toBe(true); expect(await mit(true, 500)).toBe(false); expect(await mit(false, 0)).toBe(false); await expect(mit(false, 2000)).rejects.toMatchObject({ kopie: ["state:fuelreq"] });
+    expect(teil.kopieSelbst).toEqual(["state:fuelreq"]); expect(KOSTEN_HAEUSER.every((h) => [...DOMAENEN, ...PROFILE.map((p) => "profil/" + p)].includes(h))).toBe(true);
+    _leseFehlerVergessen(); schalterLeserSetzen(() => ({ "fix:planspiel_innen_quellen_1220": "an" }));
+    try {
+      const { BAU } = await teil.rechne(mitK(async (ref) => { if (ref.domaene === "kraftstoff") leseFehlerMelden("state:fuelreq", { status: 503 }); return modell(ref.domaene); }, Date.UTC(2026, 0, 5, 9)));
+      expect(Object.keys(BAU).filter((h) => BAU[h].fehler)).toEqual(KOSTEN_HAEUSER.filter((h) => !h.includes("/")).concat(PROFILE.map((p) => "profil/" + p).filter((h) => KOSTEN_HAEUSER.includes(h)))); expect(BAU.finanzen).toEqual({ fehler: "Tankanfragen: nicht gelesen" }); expect(BAU.fuhrpark.m).toBeTruthy();
+    } finally { schalterLeserSetzen(null); _leseFehlerVergessen(); }
   });
   it("ein Ort, der nicht lesbar ist, sagt es; die anderen bleiben", async () => {
     const { BAU } = await teil.rechne(mitK(async (ref) => { if (ref.domaene === "fuhrpark") throw new Error("state:fuhrpark: nicht gelesen"); return ref.domaene === "sakra" ? null : modell(ref.domaene); }));
