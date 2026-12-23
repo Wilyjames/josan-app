@@ -9,7 +9,7 @@ import { rhythmusWorte, WOCHENTAGE } from "../../../lib/assistent/heute.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import ZeitFeld from "../../../components/ZeitFeld.jsx";
 import { geraeteSpeicher } from "../../smart/speicher.js";
-import { dauerKonto, dauerUmziehen, wannWorte, DAUER_EREIGNIS } from "../handelnKonto.js";
+import { dauerKonto, dauerUmziehen, wannWorte, WACHE_FAKT, DAUER_EREIGNIS } from "../handelnKonto.js";
 
 const QK = ["josan", "dauer-konto"];
 const datum = (iso) => { const d = new Date(String(iso || "")); return isNaN(d) ? "" : d.toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }); };
@@ -68,7 +68,7 @@ export function DauerKontoAnsicht({ lage, fehler = false, meldung = null, busy =
             {wachen.map((w) => (
               <li key={w.id} className="jah-zeile" data-art={w.art}>
                 <span className="jah-satz">{w.satz}</span>
-                <span className="jah-rh">{w.art === "zeit" ? wannWorte(w.faelligAm) : `${tt("Leistungsnachweis")} · ${w.baustelle || tt("jede Baustelle")}${w.kw ? ` · KW ${w.kw}` : ""}`}</span>
+                <span className="jah-rh">{w.art === "zeit" ? wannWorte(w.faelligAm) : WACHE_FAKT[w.art] ? tt(WACHE_FAKT[w.art].wort) : `${tt("Leistungsnachweis")} · ${w.baustelle || tt("jede Baustelle")}${w.kw ? ` · KW ${w.kw}` : ""}`}</span>
                 <span className="jah-gesten"><button type="button" className="ja-btn" data-anker="assistent.wache-weg" disabled={busy} onClick={() => onWacheWeg(w)}>{tt("Nicht mehr nötig")}</button></span>
               </li>))}
           </ul>
