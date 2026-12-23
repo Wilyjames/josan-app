@@ -108,9 +108,9 @@ export const verdeckt = (ort) => {
 export const rundKnopf = async () => {
   const j = document.querySelector(".jd-knopf"); if (!j || !j.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return [];
   const k = (e) => e.tagName.toLowerCase() + "." + String(e.className?.baseVal ?? e.className ?? "").trim().split(/\s+/).slice(0, 3).join("."), aus = new Map(), ZIEL = "button,a[href],input,textarea,summary,select,[role=button],[role=tab],[role=switch]", vor = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-  const orte = [...new Set([0, max, ...Array.from({ length: Math.min(12, Math.ceil(max / (innerHeight / 2))) }, (_, i) => Math.round(i * innerHeight / 2))])].filter((y) => y >= 0 && y <= max);
+  const orte = [...new Set([0, max, ...Array.from({ length: Math.min(8, Math.ceil(max / (innerHeight / 2))) }, (_, i) => Math.round(i * Math.max(innerHeight / 2, max / 8)))])].filter((y) => y >= 0 && y <= max);
   for (const y of orte) {
-    scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 420)); if (!j.isConnected || !j.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue; const r = j.getBoundingClientRect(), m = [(r.left + r.right) / 2, (r.top + r.bottom) / 2], rad = r.width / 2;
+    scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 230)); if (!j.isConnected || !j.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue; const r = j.getBoundingClientRect(), m = [(r.left + r.right) / 2, (r.top + r.bottom) / 2], rad = r.width / 2;
     for (let a = 0; a < 25; a++) { const w = a * Math.PI / 4, q = a === 0 ? 0 : a < 9 ? rad * .92 : a < 17 ? rad * .6 : rad * .3, x = m[0] + Math.cos(w) * q, yy = m[1] + Math.sin(w) * q; if (x >= innerWidth || yy >= innerHeight) continue; const st = document.elementsFromPoint(x, yy); if (!st.length || !j.contains(st[0])) continue; const u = st.find((e) => !j.contains(e)), z = u && u.closest(ZIEL); if (z && !j.contains(z) && !z.disabled) { const n = k(z); if (!aus.has(n)) aus.set(n, { art: "josan_deckt_knopf", wer: n, text: (z.innerText || z.getAttribute("aria-label") || z.placeholder || "").replace(/\s+/g, " ").trim().slice(0, 60), wert: `page à ${y}` }); } }
   }
   scrollTo({ top: vor, behavior: "instant" }); return [...aus.values()].slice(0, 10);

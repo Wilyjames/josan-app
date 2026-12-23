@@ -371,4 +371,13 @@ ${LAGE} .sx-tun-zeile{padding:12px 16px;gap:12px}
 .jab dl>div{display:grid;grid-template-columns:minmax(5.5em,max-content) minmax(0,1fr);column-gap:12px}
 .jab dt{margin:0;font-size:var(--fs-sm);color:var(--tx-muted)}
 .jab dd{margin:0;min-width:0;overflow-wrap:break-word;color:var(--tx-body)}
+/* CSS-BUERO · 23.12.2026 (ordre du Chef) — LE ROND « J » NE COUVRE JAMAIS UN BOUTON (src/lib/smart/josanPlatz.js). Quand il y a quelque
+   chose à toucher à sa place, il devient petit et se range dans la marge de droite ; le nombre reste un point, le titre dit tout. */
+@media (min-width:768px){
+ .jd-knopf{transition:transform .18s ease}
+ .jd-knopf.jd-knopf.jd-knopf-klein{width:2rem;height:2rem;box-shadow:var(--sh-1)}
+ .jd-knopf-klein>:not(.jd-zahl){transform:scale(.6)}
+ .jd-knopf-klein .jd-zahl.jd-zahl{top:-.125rem;right:-.125rem;min-width:0;width:.625rem;height:.625rem;padding:0;font-size:0}
+}
+@media (prefers-reduced-motion:reduce){.jd-knopf{transition:none}}
 `;
