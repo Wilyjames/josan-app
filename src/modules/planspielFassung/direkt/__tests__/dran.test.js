@@ -38,5 +38,10 @@ describe('planspielFassung · direkt · wer ist dran (K5)', () => {
     expect(dranFuerFall({ zustaendig: 'fuhrpark', ablauf: { vorgang: 'k1' } }, d)).toMatchObject({ profil: 'material', gemessen: true }); expect(dranFuerFall({ zustaendig: 'chefin', aufgaben: [{ id: 'a1' }] }, d)).toMatchObject({ profil: 'verwaltung', fuer: 'qm', gemessen: true })
     expect(dranFuerFall({ zustaendig: 'qm' }, d)).toMatchObject({ profil: 'verwaltung', fuer: 'qm', gemessen: false }); expect(dranFuerFall({ zustaendig: 'material' }, null)).toBe(null)
   })
+  it('ein Profil ohne Einsicht: Abwesenheit unbekannt, nicht « anwesend »', () => {
+    const m = { matrix: ['fuhrpark', 'material', 'qm'].map((p) => ({ profil: p, abwesend: null, vertretung: 'chefin' })) }, mz = { vertretung: { ich_vertrete: [{ profil: 'fuhrpark', durch: 'material' }], mich_vertreten: [{ profil: 'material', durch: 'fuhrpark', heute: false }] } }
+    const d = bau({ regler: m, meinZwilling: mz, profil: 'material', aufgaben: [T('a', 'fuhrpark', 'offen'), T('b', 'material', 'offen'), T('c', 'qm', 'offen')] })
+    expect(d.vorgaenge.map((x) => [x.dran, x.offen])).toEqual([['material', null], ['material', null], ['qm', 'Abwesenheit für dieses Profil nicht sichtbar']]); expect(d.verdeckt).toEqual(['qm']); expect(dranFuerFall({ zustaendig: 'qm' }, d).offen).toMatch(/nicht sichtbar/)
+  })
   it('hat die Form eines Teils', () => { expect(teilFehler(teil)).toEqual([]) })
 })
