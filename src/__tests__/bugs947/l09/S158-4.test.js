@@ -61,7 +61,7 @@ describe("S158-4 · la porte d'abord, le plan ensuite", () => {
     // R34 · R1 (28.10) : la porte ET le plan vivent dans UN geste attendu,
     // rechnungInsPlan.js#rechnungZuordnenMitPlan — la porte y passe d'abord.
     expect(INS_PLAN.indexOf("rechnungRepository.bestaetigen(")).toBeGreaterThan(-1);
-    expect(INS_PLAN.indexOf("rechnungRepository.bestaetigen(")).toBeLessThan(INS_PLAN.indexOf("rechnungImPlanSetzen(e, nr, true)"));
+    expect(INS_PLAN.indexOf("rechnungRepository.bestaetigen(")).toBeLessThan(INS_PLAN.indexOf("rechnungImPlanSetzen(e, nr, true"));
     expect(k).toContain("rechnungZuordnenMitPlan(");
     expect(k).toMatch(/catch \(err\) \{\s*\n?\s*toast && toast\(String\(\(err && err\.message\) \|\| err\), "err"\);/);
   });
@@ -72,7 +72,7 @@ describe("S158-4 · la porte d'abord, le plan ensuite", () => {
     // R34 · R1 (28.10) : la porte ET le plan vivent dans UN geste attendu,
     // rechnungInsPlan.js#rechnungZuordnenMitPlan — la porte y passe d'abord.
     expect(INS_PLAN.indexOf("rechnungRepository.bestaetigen(")).toBeGreaterThan(-1);
-    expect(INS_PLAN.indexOf("rechnungRepository.bestaetigen(")).toBeLessThan(INS_PLAN.indexOf("rechnungImPlanSetzen(e, nr, true)"));
+    expect(INS_PLAN.indexOf("rechnungRepository.bestaetigen(")).toBeLessThan(INS_PLAN.indexOf("rechnungImPlanSetzen(e, nr, true"));
     expect(k).toContain("rechnungZuordnenMitPlan(");
     expect(k).toMatch(/catch \(err\) \{\s*\n?\s*toast && toast\(String\(\(err && err\.message\) \|\| err\), "err"\);/);
   });

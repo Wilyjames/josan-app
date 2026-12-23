@@ -41,7 +41,7 @@ export function eintragKarte(e, ctx) {
           <span className={"wchip " + chip}>{tt(meta.label)}</span>
           <QuelleChip quelle={e.quelle} />
           <span className="grow" />
-          {e.needsLn && <span className="wchip red">{tt("ohne LN")}</span>}
+          {e.needsLn && (e.lnStatus === "eingereicht" ? <span className="wchip amber">{tt("LN noch nicht angenommen")}</span> : <span className="wchip red">{tt("ohne LN")}</span>)}
           {e.needsRe && <span className="wchip amber">{tt("ohne RE")}</span>}
         </div>
         <div className="ln-card-g">
@@ -62,7 +62,7 @@ export function eintragKarte(e, ctx) {
           <div className="ln-card-z ln-ap">
             <LnIkon name="person" />{tt("Ansprechpartner")}: <b>{e.ap.name || "—"}</b>
             <ContactActions name={e.ap.name} tel={e.ap.tel} mail={e.ap.mail} />
-            {e.needsLn && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
+            {e.needsLn && e.lnStatus !== "eingereicht" && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
           </div>}
 
         {/* Bandeau de rejet */}

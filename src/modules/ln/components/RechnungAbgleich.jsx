@@ -15,7 +15,7 @@ import { clean, euroOderStrich } from "../../../lib/format.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 import { manuellGrundLabel, vorschlagListe, manuellListe, zugeordnetListe, abgelehntListe, offenListe,
   ausgangNummern, baustellenImZeitraum, rechnungZeitraum, zeitraumAlsTage,
-  anrDerWoche, baustellenNachAnr, rechnungAuswahl, erloesZeile } from "../rechnung.js";
+  anrDerWoche, baustellenNachAnr, rechnungAuswahl, erloesZeile, rechnungBetragText, baustelleZurRechnung, rowAnrs } from "../rechnung.js";
 import { wochenTage } from "../management.js";
 import { lesbar } from "../../../lib/farbeLesbar.js";
 import { ErledigtHuelle } from "./LnErledigt.jsx";   // M9 (03.12) LN-STRUKTUR C-2
@@ -114,7 +114,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
   const schonAuf = rechnungSchonAuf ? rechnungSchonAuf(zrNr, zrModus === "manuell" && zrBstEintrag ? zrBstEintrag.title : "") : [];
 
   // ------------------------------------------------------------
-  //  Vorgaben : erste Baustelle / erste A-Nummer, sobald vorhanden.
+  //  Vorgaben : Baustelle / A-Nummer der gewählten Rechnung.
   //
   //  16.10.2026 · BUGS-947 S157-5 — ET ELLES NE SURVIVENT PLUS A UN
   //  CHANGEMENT DE SEMAINE. Les deux valeurs par défaut ne se posaient que
@@ -127,18 +127,20 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
   //  répare dès qu'elle n'existe plus dans la liste.
   // ------------------------------------------------------------
   const wochenSchluessel = week ? week.tag : "";
+  const zurRechnung = baustelleZurRechnung(alleBaustellen, zrNr);
+  const eigeneAnr = rowAnrs(zrRow).find((a) => anrListe.some((x) => x.anr === a)) || "";
   useEffect(() => {
-    if (zrBst == null || !alleBaustellen.some((e) => e.bi === zrBst)) {
-      setZrBst(alleBaustellen.length ? alleBaustellen[0].bi : null);
-    }
+    if (zrBst == null || !alleBaustellen.some((e) => e.bi === zrBst)) setZrBst(zurRechnung);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wochenSchluessel, alleBaustellen.length]);
   useEffect(() => {
-    if (!zrAnr || !anrListe.some((a) => a.anr === zrAnr)) {
-      setZrAnr(anrListe.length ? anrListe[0].anr : "");
-    }
+    if (!zrAnr || !anrListe.some((a) => a.anr === zrAnr)) setZrAnr(eigeneAnr);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wochenSchluessel, anrListe.length]);
+  // 23.12.2026 — chantier et A-Nummer viennent de la FACTURE choisie (déjà attribuée, ou candidate d'un seul Kasten).
+  // Sans lien certain, rien n'est choisi d'avance : la première Baustelle de la semaine n'a rien à voir avec elle.
+  useEffect(() => { setZrBst(zurRechnung); }, [zrNr, wochenSchluessel, zurRechnung]);
+  useEffect(() => { setZrAnr(eigeneAnr); }, [zrNr, wochenSchluessel, eigeneAnr]);
 
   const startPick = (e) => {
     setPickFor(e.key);
@@ -189,7 +191,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
 
   const RowOpt = (r) => (
     <option key={r.nr} value={clean(r.nr)}>
-      {`Nr. ${r.nr} · ${eur(r.eingNetto)} · ${r.kunde || "—"} · ${r.status || "—"}${r.baustelle ? " · " + r.baustelle : ""}`}
+      {`Nr. ${r.nr} · ${rechnungBetragText(r)} · ${r.kunde || "—"} · ${r.status || "—"}${r.baustelle ? " · " + r.baustelle : ""}`}
     </option>);
 
   return (
@@ -212,7 +214,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                 {ausgang.map((r) => {
                   const zr = rechnungZeitraum(r);
                   return <option key={r.nr} value={clean(r.nr)}>
-                    {`Nr. ${r.nr} · ${eur(r.eingNetto)} · ${r.kunde || "—"}${r.baustelle && r.baustelle !== r.kunde ? " · " + r.baustelle : ""}${zr.hat ? ` · ${dateLabel(zr.von)}–${dateLabel(zr.bis)}` : ""}`}
+                    {`Nr. ${r.nr} · ${rechnungBetragText(r)} · ${r.kunde || "—"}${r.baustelle && r.baustelle !== r.kunde ? " · " + r.baustelle : ""}${zr.hat ? ` · ${dateLabel(zr.von)}–${dateLabel(zr.bis)}` : ""}`}
                   </option>;
                 })}
               </JosanWahl>
@@ -368,7 +370,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             <div className="rg-g">{e.anrs.join(", ") || tt("ohne A-Nr.")}{e.kunden.length ? " · " + e.kunden.join(", ") : ""}</div>
             <div className="rg-vs">
               <span className="rg-num">{tt("Nr.")} {e.vorschlag.nr}</span>
-              <b>{eur(e.vorschlag.betrag)}</b>
+              <b>{rechnungBetragText(e.vorschlag)}</b>
               <span className="fns">{e.vorschlag.kunde || ""} · {e.vorschlag.status || "—"}</span>
             </div>
             {/* EXT-05b — vor dem Bestätigen : was der Kasten neben dieser Rechnung trägt. */}
