@@ -13,7 +13,7 @@ import { medizinProfilSetzen } from "../../verwaltung/medizinUrteil.js";
 import { dauerlaufNeu } from "../../planspielFassung/direkt/dauerlauf.js";
 import { kontextNeu } from "../../planspielFassung/direkt/kontext.js";
 import { leihen } from "../../planspielFassung/host/leihe.js";
-import { istLeitung } from "../../planspiel1215/host/plan1222/profile/quellen1222.js";
+import { istLeitung } from "../../planspiel1215/host/plan1222/profile/istLeitung.js";
 import { teileLaden } from "./faelle.js";
 import { kontenEinmal, oeffnungsFenster, vorherHolen, VORHER_LEITUNG, VORHER_WORKER } from "./oeffnungsFenster.js";
 import { wocheFertig } from "../entscheidung/woche.js";

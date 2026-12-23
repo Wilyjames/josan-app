@@ -481,17 +481,17 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/BestaetigungRisiko.jsx": {
-   "lignes": 79,
+   "lignes": 92,
    "tranches": [
     [
      1,
      36,
-     "Kopf Risiko der Bestätigung (Schalter modul_verhalten); RisikoChip zeigt Risiko hoch/mittel mit 'Warum?'-Gründen je Zeile des Boards — Darstellung."
+     "Kopf Risiko der Bestätigung (Schalter modul_verhalten); RisikoChip zeigt Risiko hoch/mittel mit 'Warum?'-Gründen je Zeile des Boards — Darstellung. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      37,
-     79,
-     "BestaetigungRisikoPanel 'Vor Montag melden': Schichten, die voraussichtlich nicht halten (abgelehnt, ohne Zusage hohes Risiko), Kennzahlen Personen hoch/mittel und abgelehnte Schichten, max 8 sichtbar — nur Anzeige, keine Meldung wird gesendet."
+     92,
+     "BestaetigungRisikoPanel 'Vor Montag melden': Schichten, die voraussichtlich nicht halten (abgelehnt, ohne Zusage hohes Risiko), Kennzahlen Personen hoch/mittel und abgelehnte Schichten, max 8 sichtbar — nur Anzeige, keine Meldung wird gesendet. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1041,7 +1041,7 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/bestaetigungRisiko.js": {
-   "lignes": 138,
+   "lignes": 142,
    "tranches": [
     [
      1,
@@ -1050,8 +1050,8 @@
     ],
     [
      84,
-     138,
-     "zeileRisiko: Punkte für abgelehnt (+3), Frist abgelaufen (+2), Schicht <3 Tage ohne Zusage (+2), Ablehnungsquote ≥25 % (+2), spät (+1), unsicher (+1), ≥2 Erinnerungen (+1) → hoch/mittel/niedrig; risikoBild sortiert, 'hält nicht'-Liste; risikoReihe — Information Stufe 1, nichts gesendet."
+     142,
+     "zeileRisiko: Punkte für abgelehnt (+3), Frist abgelaufen (+2), Schicht <3 Tage ohne Zusage (+2), Ablehnungsquote ≥25 % (+2), spät (+1), unsicher (+1), ≥2 Erinnerungen (+1) → hoch/mittel/niedrig; risikoBild sortiert, 'hält nicht'-Liste; risikoReihe — Information Stufe 1, nichts gesendet. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

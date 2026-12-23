@@ -78,12 +78,12 @@
     [
      1,
      40,
-     "Sentinelle de l'AU manquante (n°112, étages 3/7/14 jours, ids déterministes au-fehlt:<antrag>:<étage> avec destinataire) ; la fabrique vit dans logic.js#auMahnungen ; imports (notifications, waechterTor, FolgeWaechter)."
+     "Sentinelle de l'AU manquante (n°112, étages 3/7/14 jours, ids déterministes au-fehlt:<antrag>:<étage> avec destinataire) ; la fabrique vit dans logic.js#auMahnungen ; imports (notifications, waechterTor, FolgeWaechter). · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      41,
      85,
-     "Effet : rien sans antraege ET personnel ; envoi du lot neuf (sendeAlle) puis mémorisation APRÈS l'envoi (S089-5), raeumeAuf des au-fehlt hors soll ; un tour par soll (waechterTor). Rend FolgeWaechter (null). Static Zurueckziehen = MaAntragZurueckziehen pour App.jsx sans import neuf. Écritures : notifications."
+     "Effet : rien sans antraege ET personnel ; envoi du lot neuf (sendeAlle) puis mémorisation APRÈS l'envoi (S089-5), raeumeAuf des au-fehlt hors soll ; un tour par soll (waechterTor). Rend FolgeWaechter (null). Static Zurueckziehen = MaAntragZurueckziehen pour App.jsx sans import neuf. Écritures : notifications. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -728,7 +728,7 @@
     [
      72,
      185,
-     "ablehnungGrundFehler (refus = motif obligatoire) ; échelle de relance (keine → einfach → prioritär → EL-Alarm → Ersatz, 96/48/24/8 h par défaut) ; stundenBisNaechste (Schicht passée la plus récente si aucune à venir) ; relanceStufe ; relanceRang. Pur."
+     "ablehnungGrundFehler (refus = motif obligatoire) ; échelle de relance (keine → einfach → prioritär → EL-Alarm → Ersatz, 96/48/24/8 h par défaut) ; stundenBisNaechste (Schicht passée la plus récente si aucune à venir) ; relanceStufe ; relanceRang. Pur. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      186,
@@ -1013,12 +1013,12 @@
     [
      1,
      44,
-     "En-tête et imports : tout vient des sources d'avant (maHeute/logic, aufgabenQuellen, Sakra-Mappe, Aushänge, checkinAusfuehren) ; Ic pose IC[n] en dangerouslySetInnerHTML (table interne, pas d'entrée utilisateur). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "En-tête et imports : tout vient des sources d'avant (maHeute/logic, aufgabenQuellen, Sakra-Mappe, Aushänge, checkinAusfuehren) ; Ic pose IC[n] en dangerouslySetInnerHTML (table interne, pas d'entrée utilisateur). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      45,
      105,
-     "COL/SANFT/fristKlasse, uhr/kurzTag sans timeZone explicite (heure de l'hôte, pas Europe/Berlin forcé), dauer en « Std. »/« Min. », useBreit (≥1200), Ring ; CheckinKnopf : seule écriture de l'écran, par checkinAusfuehren, absent en nurLesen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "COL/SANFT/fristKlasse, uhr/kurzTag sans timeZone explicite (heure de l'hôte, pas Europe/Berlin forcé), dauer en « Std. »/« Min. », useBreit (≥1200), Ring ; CheckinKnopf : seule écriture de l'écran, par checkinAusfuehren, absent en nurLesen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
@@ -1038,12 +1038,12 @@
    ]
   },
   "src/modules/ma-design/MaHeuteTor.jsx": {
-   "lignes": 99,
+   "lignes": 100,
    "tranches": [
     [
      1,
-     99,
-     "Porte Heute avec repli alt : construit basis/naechste/josanHinweis, deineLageSetzen, UnterwegsLeiste ; Kopf, demoSaatKette et palettePastille statiques ; aucune écriture hors des portes de l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     100,
+     "Porte Heute avec repli alt : construit basis/naechste/josanHinweis, deineLageSetzen, UnterwegsLeiste ; Kopf, demoSaatKette et palettePastille statiques ; aucune écriture hors des portes de l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
