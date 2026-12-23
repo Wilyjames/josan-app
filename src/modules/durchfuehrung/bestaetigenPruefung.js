@@ -52,3 +52,20 @@ export function bestaetigenPruefung({ g, datumIso, abwesend = () => null, jetzt 
   }
   return { fehler: "", ungeprueft, widerspruch };
 }
+
+/** A2-TERRAIN 1223 — « Alle offenen als durchgeführt bestätigen » ne lève pas une
+ *  Schicht refusée ou sans réponse : elle reste sans paie. La boîte nomme ces
+ *  personnes AVANT le oui ; vide quand il n'y en a pas. */
+export function nochOhneLohn(eintraege, wort, tagText) {
+  const x = (eintraege || []).filter((e) => e && e.unbestaetigt);
+  return x.length ? ` — ${wort}: ${x.map((e) => `${e.name} (${tagText(e).trim()})`).join(", ")}` : "";
+}
+
+/** Clé (AUS) : sous elle, le oui en lot LAISSE OUVERTES les Schichten d'une personne
+ *  absente (Antrag accordé). Fiche : docs/schalter/durchfuehrung-masse-ohne-abwesende-1223.md */
+export const MASSE_ABWESEND_SCHALTER = "durchfuehrung:masse_ohne_abwesende_1223";
+
+/** Avec ou sans la clé, la boîte NOMME qui est absent d'après un Antrag accordé. */
+export function abwesendeNamen(eintraege, abwesend, wort, tagText) {
+  return nochOhneLohn((eintraege || []).map((e) => ({ ...e, unbestaetigt: !!abwesend(e) })), wort, tagText);
+}
