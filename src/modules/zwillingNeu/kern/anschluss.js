@@ -4,6 +4,7 @@ import { kontextNeu } from "../../planspielFassung/direkt/kontext.js";
 import { dauerlaufNeu } from "../../planspielFassung/direkt/dauerlauf.js";
 import { horchen } from "../../planspielFassung/host/horchen.js";
 import { zwillingEchtzeit } from "../../zwillingZustand/echtzeit.js";
+import { vorherHolen } from "./oeffnungsFenster.js";
 
 /** La garde de Z5 : une lecture et un rangement, par compte et par droits. Fonction absente ou refusée : rien de gardé, et l'écran attend le calcul. */
 export const LESEN = "zwilling_neu_berechnet_lesen", ABLEGEN = "zwilling_neu_berechnet_ablegen", ABSTAND_MS = 5 * 60000;
@@ -21,7 +22,7 @@ export function berechnetPorten(profil) {
     wer, gilt: () => konto() === k, ablage: ablage(wer),
     lauf: (o) => dauerlaufNeu({ ...o, gleichzeitig: 2, ruheMs: 2000, ruheMaxMs: 10000,
       // erst : « bau » lit seulement les maisons dont les cas ont besoin, pas les 34 ; Finanzen et Projekte n'y donnent qu'un lien
-      kontext: (alt) => Object.assign(kontextNeu({ sb: supabase, profil, alt }), { erst: HAEUSER }) }),
+      kontext: (alt) => { if (!alt) vorherHolen(window.storage); return Object.assign(kontextNeu({ sb: supabase, profil, alt }), { erst: HAEUSER }); } }),
     // sans « uhr » : elle ferait tout relire chaque minute ; horchen.js redemande de lui-même ce qui ne sonne pas, toutes les 5 minutes
     horcher: (o) => horchen({ ...o, tabellen: o.tabellen.filter((t) => t !== "uhr"), speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }),
   };
