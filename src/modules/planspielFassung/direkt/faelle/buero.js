@@ -3,6 +3,7 @@
 // { entscheidungen, kandidaten, todos, vertretung } ; une lecture en échec est `null`, et le cas le dit ou n'existe pas.
 import { eintrag, hausVon, linkHaus, klein, L, mz, slug } from './hilfe.js'
 import { berlin } from '../kontext.js'
+import { istUeberfaellig, massgeblicheFrist } from '../../../koordination/logic.js'
 import { ereignisDef } from '../../../v2/propagation/ereignisse.js'   // qui réagit à une Schicht déplacée : la règle de l'app, pas une copie
 
 const kein = (...gruende) => ({ text: 'Kein Vorschlag', gruende })
@@ -41,13 +42,13 @@ export function ohneLv({ K, FW, H }) {
 }
 
 // 21 · les tâches en retard ; à la une : la plus ancienne. Déjà donnée à quelqu'un : l'étape de maintenant est « als erledigt melden », pas « zuweisen »
-const ZU = /erledigt|storniert|abgeschlossen/
 const rein = (t) => String(t || '').replace(/Krankmeldung des Mitarbeiters erfassen und AU-Bescheinigung anfordern/g, 'Abwesenheit des Mitarbeiters erfassen und Bescheinigung anfordern')
 // le catalogue nomme un profil d'exemple pour cette étape ; ici, c'est celui qui porte vraiment la tâche (inconnu : le Teamleiter, qui suit les tâches)
 const beiTraeger = (FW, rolle) => { const a = FW.ablaufKat('d4_todo_selbst_aufgabe', 3, 'überfällig'), profil = rolle && FW.ORTP[rolle] ? rolle : 'teamleiter'; return a && { ...a, schritte: a.schritte.map((s) => (s.nr === 3 ? { ...s, profil, ort: FW.ORTP[profil] || null } : s)) } }
 export function aufgabe({ K, FW, H, E }) {
   if (!E.todos) throw new Error('Aufgaben: nicht gelesen')
-  const z = E.todos.filter((t) => t.deadline && String(t.deadline).slice(0, 10) < K.heute && !ZU.test(t.status || '')).sort((a, b) => String(a.deadline).localeCompare(String(b.deadline)) || String(a.id).localeCompare(String(b.id))), a = z[0]; if (!a) return null
+  // la question du retard se pose à un seul endroit (koordination/logic.js) : une heure vraie compte à l'heure, un jour nu jusqu'à son dernier soir ; la Frist convenue passe avant la première
+  const jetzt = new Date(K.jetzt), z = E.todos.filter((t) => istUeberfaellig(t, jetzt)).map((t) => ({ ...t, deadline: massgeblicheFrist(t) })).sort((a, b) => String(a.deadline).localeCompare(String(b.deadline)) || String(a.id).localeCompare(String(b.id))), a = z[0]; if (!a) return null
   const { startF: start, de } = FW, f = H.nachFrist(FW.fakten('aufgabe_ueberfaellig'))[0] || null, ti = {}, netz = z.filter((t) => /^kette:/.test(String(t.id))).length, erster = z.filter((t) => /:folge_1$/.test(String(t.id))).length, rolle = {}; for (const t of z) { const n = rein(t.titel); ti[n] = (ti[n] || 0) + 1; if (t.besitzerRolle && FW.ORTP[t.besitzerRolle]) rolle[t.besitzerRolle] = (rolle[t.besitzerRolle] || 0) + 1 }
   const [meist, wie] = Object.entries(rolle).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0] || []
   return { id: 'aufgabe-ueberfaellig', sorte: 'Aufgabe überfällig', titel: z.length === 1 ? '1 Aufgabe ist überfällig' : `${z.length} Aufgaben sind überfällig`, was: `${z.length === 1 ? 'Sie ist es' : 'Die älteste'} seit dem ${de(a.deadline)}: ${rein(a.titel)}.`, ursache: f ? (f.daten || {}).ursache || null : null, ort: 'teamleiter', blockGrund: a.blockGrund || null, traegerRolle: a.besitzerRolle || null, objekt: 'aufgabe:' + a.id, objekte: z.slice(0, 10).map((t) => 'aufgabe:' + t.id), eintraege: z.map((t) => eintrag(rein(t.titel), [`fällig seit ${de(String(t.deadline).slice(0, 10))}`, t.baustelle], 'offen', 'aufgabe:' + t.id)), baustelle: a.baustelle || null, person: null, aufgaben: Object.entries(ti).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).slice(0, 10).map(([titel, anzahl]) => ({ titel, anzahl })), stunden: null, stundenText: 'Keine Einsatzstunden zugeordnet.', frist: de(a.deadline), fristIso: String(a.deadline).slice(0, 10), zustaendig: 'teamleiter', seit: f ? FW.iso(f.erste_am) : null, zustand: 'offen', signal: 'Aufgabe fällig', weitere: erster ? (erster === 1 ? '1 davon ist der erste Schritt eines laufenden Ablaufs' : `${erster} davon sind der erste Schritt eines laufenden Ablaufs`) : null, ablauf: a.besitzerRolle || a.besitzerId ? beiTraeger(FW, a.besitzerRolle) : FW.ablaufKat('d1_koordination_aufgabe_zuweisen_und_pruefen', 1, 'überfällig'),
