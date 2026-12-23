@@ -12,7 +12,7 @@
 
 **Les quatre correctifs ensemble : BON, avec un reste à poser, `prets/ABNAHME2-bett-seite.patch`** (`bezug.js`). La page du bus porte encore la première version du correctif de K8 (section « Les quatre ensemble »).
 
-**h95b (d34c380c434, programme ps-83191921) : M1, M2 et B1 y sont corrigés**, 44 contrôles sur 44 qui la concernent.
+**h95c en service (95445a3baf6, programme ps-f4cacc33), et h95b avant elle (d34c380c434) : M1, M2 et B1 y sont corrigés**, 44 contrôles sur 44 qui la concernent.
 
 FINI pour la ligne 45, sauf la section « Non fait ».
 
@@ -111,7 +111,9 @@ Résultats de la page du bus @ 0691d8fe4b9 + ce reste, `vorab.mjs` recalculé (V
 | `besuch-live`, app montée (h96-essai @ c39c79d8ea4) | 7/7 et 7/7 |
 | `neue-daten-live`, app montée | 6/6 et 6/6 |
 
-Jouées juste avant, sur f292860f022 + ce reste + M3 (V2 · 04:33 · 57399715), **pas rejouées** après E1 et L14 :
+**Tête du bus @ 379da2ef0bf (`kern.js` avec la nouvelle règle des véhicules) + ce reste** (V2 · 05:27 · b8eedb60), 1440 et 390, page seule : `h95-probe` 48/48, `test-11` 129/129 deux fois, `abfahrt` 16/16, `abfahrt-uebernahme` 11/11. Pas rejouée dans l'app montée.
+
+Jouées avant ces deux changements, sur f292860f022 + ce reste + M3 (V2 · 04:33 · 57399715), **pas rejouées** depuis, sauf `test-11` :
 
 | Épreuve | 1440 et 390 |
 |---|---|
@@ -122,7 +124,7 @@ Jouées juste avant, sur f292860f022 + ce reste + M3 (V2 · 04:33 · 57399715), 
 | `pruefen-dokumente` ; `pruefen-ablauf` (un parcours sur six) | vert |
 | `pruefen-gesten` | **non jugé** : il faut `d3.gesten`, absent des données inventées |
 
-h95b servie (d34c380c434) : 44/48. Les 4 autres contrôles ne la concernent pas : ils donnent de nouvelles données à une page ouverte, ce que h95b ne sait pas faire.
+h95b (d34c380c434) et h95c (95445a3baf6), programmes tels que servis, données inventées : 44/48 chacune. Les 4 autres contrôles ne la concernent pas : ils donnent de nouvelles données à une page ouverte, ce que h95 ne sait pas faire.
 
 ## 1. ANCIENNE page (avant 02:50), remplacée par la section 0 · Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : la fermeture est juste, « Geklärt » ne l'est pas
 
