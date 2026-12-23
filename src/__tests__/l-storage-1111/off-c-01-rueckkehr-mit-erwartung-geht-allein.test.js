@@ -23,7 +23,7 @@ beforeEach(() => {
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.spyOn(console, "info").mockImplementation(() => {});
 });
-afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
+afterEach(async () => { await vi.dynamicImportSettled(); /* 23.12 : pas de registre vidé pendant un import en route */ vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
 
 /** A lit (version 1), saisit dans le tunnel ; B prend le téléphone puis le rend. */
 async function aSaisitBPasse(saisie) {
