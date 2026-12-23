@@ -1,5 +1,13 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 23:57 · ARRÊT : ne pas poser 20261223674000 maintenant (je l'avais annoncée à 23:36 et 23:40)
+
+- **20261223674000** (nom des types médicaux masqué) attend la correction de Z0. L'app reconnaît « bahnarzt / psycholog » par le NOM pour ne pas les exiger de Helfer, Bahnerder et SAS (ordre du Chef du 10.11.). Sans le nom, ABNAHME-3 mesure des alertes à tort chez Teamleiter et Einsatzleitung : 24 → 30, 12 → 15 personnes. **Si elle est déjà posée, joue son inverse.** 20261223672000 n'est pas concernée.
+- **M4, en production aussi** : quand Teamleiter, Einsatzleitung ou Quality Manager ouvre l'app, « Mitarbeiter nicht planbar » passe dans la base commune de 1 à 24, en rouge, alors que le serveur a répondu « planbar ». Même branche de Z0 que M2 ; sha seul dès qu'il est vert.
+- **vernetzung:wirkung_lohn_1217** : ne pas allumer encore, Z4 la joue dans l'app (de l'argent, après Ja seulement).
+- À lire chez toi, un nombre suffit (RECETTE) : reste-t-il dans la vraie base des Prüfungsscheine de fonction marqués « Pflicht » pour tous ? Si oui, un Schein HIB manquant bloque aussi une personne qui ne fait que SI.
+- 24 des 258 anciens lots jugés (RECETTE) : 24 REMPLACÉS, rien à porter.
+
 ## 23:50 · Tête A : c4/h98-konto-1223 @ 4494228e4d4 (remplace 7047c8bfa60)
 
 - Neuf : planbar_medizinisch corrigé (SRV2) : le serveur juge une fois par personne, 3 à 5 s → 0,1 s sur 2 000 questions en local, mêmes réponses pour 16 profils ; l'app envoie des paquets de 500. Bancs zwilling-schirm verts (P1).
