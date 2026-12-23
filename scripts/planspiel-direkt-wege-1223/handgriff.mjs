@@ -1,14 +1,14 @@
 // C4-ABNAHME-3 · 23.12.2026 — dans l'app montée : un Handgriff ouvre-t-il son écran, et retrouve-t-on sa place au retour ?
-//   KARTE=<clés.tsv> [PROFIL=chefin] node …/handgriff.mjs <dist> <dossier> [maisons,séparées] [1440|390]
+//   KARTE=<clés.tsv> [PROFIL=chefin] node …/handgriff.mjs <dist> <dossier> [maisons,séparées] [1440|390|820x1180]
 // ALLE=1 : chaque sorte de Handgriff une fois (son nom + l'écran visé), avec la question : la chose choisie est-elle visible dans l'écran ouvert ? NUR="Muster" : seulement les gestes qui portent ce nom.
 // Sinon une chose ouverte par maison, vrai clic. Rien n'est validé dans l'écran ouvert : on regarde, on revient.
 import fs from "node:fs";
 import path from "node:path";
-import { appStarten, inDerApp, sichtbareStadt } from "./in-der-app.mjs";
-const [dist, aus, nur, breite = "1440"] = process.argv.slice(2), PROFIL = process.env.PROFIL || "chefin", w = +breite;
+import { appStarten, inDerApp, groesse, sichtbareStadt } from "./in-der-app.mjs";
+const [dist, aus, nur, breite = "1440"] = process.argv.slice(2), PROFIL = process.env.PROFIL || "chefin", G = groesse(breite), w = G.w;
 if (!dist || !aus) { console.error("Aufruf: handgriff.mjs <dist> <ordner> [maisons] [breite]"); process.exit(2); }
 fs.mkdirSync(aus, { recursive: true });
-const bank = await appStarten(dist, process.env.KARTE), A = await inDerApp(bank, w, PROFIL);
+const bank = await appStarten(dist, process.env.KARTE), A = await inDerApp(bank, w, PROFIL, G);
 if (A.nein) { console.log(A.nein); await bank.zu(); process.exit(2); }
 const p = A.s.page, E = async (fn, x) => (await sichtbareStadt(p)).evaluate(fn, x); let rot = 0;
 await E(() => { S.spielt = false; });
@@ -20,7 +20,7 @@ console.log(`${alle.length} Handgriffe zu prüfen`);
 for (const z of alle) { const k = z.k;
   if (z.leer) { console.log(`     ${k}: kein offenes Ding mit Handgriff`); continue; }
   await E(({ k }) => { act("haus:" + k); }, { k }); await p.waitForTimeout(800);
-  const klick = async (sel) => { const q = await E((s) => { const e = document.querySelector(s); if (!e) return null; e.scrollIntoView({ block: "center", behavior: "instant" }); const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, sel); if (!q) return false; if (w < 700) await p.touchscreen.tap(q.x, q.y); else await p.mouse.click(q.x, q.y); return true; };
+  const klick = async (sel) => { const q = await E((s) => { const e = document.querySelector(s); if (!e) return null; e.scrollIntoView({ block: "center", behavior: "instant" }); const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, sel); if (!q) return false; if (G.finger) await p.touchscreen.tap(q.x, q.y); else await p.mouse.click(q.x, q.y); return true; };
   await klick(`#raumtabs [data-raum="${z.i}"]`); await p.waitForTimeout(400);
   await klick(`#seite [data-ding="${z.i}:${z.j}"]`); await p.waitForTimeout(400);
   const vorher = await p.evaluate(() => location.pathname + location.search), t = Date.now();

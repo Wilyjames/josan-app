@@ -6,8 +6,10 @@ export const appStarten = async (dist, karte) => (await import(process.cwd() + "
 // les en-têtes de Cloudflare (public/_headers), comme host-bank.mjs : « ! » retire, le bloc du chemin pose
 export const kopf = (pfad) => { const h = {}; let da = false; for (const z of fs.readFileSync("public/_headers", "utf8").split("\n")) { if (!z.trim() || z.startsWith("#")) continue; if (!/^\s/.test(z)) { const m = z.trim(); da = m.endsWith("*") ? pfad.startsWith(m.slice(0, -1)) : pfad === m; continue; } if (!da) continue; const t = z.trim(); if (t.startsWith("!")) { delete h[t.slice(1).trim().toLowerCase()]; continue; } const i = t.indexOf(":"), k = t.slice(0, i).toLowerCase(), v = t.slice(i + 1).trim(); h[k] = h[k] ? h[k] + ", " + v : v; } return h; };
 /** Dans l'app : connexion, Mein Zwilling, onglet Planspiel. Rend la session ; la ville visible change de cadre à chaque lecture. */
-export async function inDerApp(bank, w, PROFIL) {
-  const s = await bank.sitzung({ drole: PROFIL, breite: w, planspiel: false }), p = s.page;
+/** « 820x1180 » → { w, h, finger } ; une largeur seule garde la hauteur du banc. Jusqu'à 1200 px avec une hauteur : tactile (téléphone, tablette). */
+export const groesse = (x) => { const [w, h] = String(x).split("x").map(Number); return { w, h: h || 0, finger: h ? w <= 1200 : w < 700 }; };
+export async function inDerApp(bank, w, PROFIL, g = null) {
+  const s = await bank.sitzung({ drole: PROFIL, breite: g && g.h && g.finger ? 390 : w, planspiel: false }), p = s.page; if (g && g.h) await p.setViewportSize({ width: w, height: g.h });
   await s.ctx.route((u) => u.href.startsWith(bank.APP), async (r) => { if (r.request().resourceType() !== "document") return r.continue(); const a = await r.fetch({ url: r.request().url().replace("bank.staging.localhost", "127.0.0.1") }), h = kopf(new URL(r.request().url()).pathname), c = "content-security-policy"; if (h[c]) h[c] = h[c].replace(/;?\s*upgrade-insecure-requests/, "").replace("connect-src 'self'", "connect-src 'self' https://bank.supabase.co wss://bank.supabase.co"); return r.fulfill({ response: a, headers: { ...a.headers(), ...h } }); });
   await p.reload({ waitUntil: "domcontentloaded" }); await p.waitForSelector("nav", { timeout: 90000 }); await s.ruhig(15000); await s.geh("/mein_zwilling");
   const K = '[data-geste="planspiel-reiter-planspiel"]';

@@ -1,5 +1,5 @@
 // C4-ABNAHME-3 · 23.12.2026 — le chemin de chaque métier dans le Planspiel direct, par vrais clics (souris à 1440, doigt à 390).
-//   node scripts/planspiel-direkt-wege-1223/wege.mjs <seite.html | http…> <dossier> [maisons,séparées] [1440|390]
+//   node scripts/planspiel-direkt-wege-1223/wege.mjs <seite.html | http…> <dossier> [maisons,séparées] [1440|390|820x1180]
 // Dans l'app montée : wege.mjs app:<dist> <dossier> […], KARTE=<clés.tsv>, PROFIL=chefin (depuis un dépôt qui a l'hôte ; <dist> vient de host-bank.mjs --bauen).
 // Contre une page servie : PS_APP_DATEN=<daten.json> (forme de bauen-app.py), l'adresse en premier argument.
 // Aucune maison, personne ou date en dur : tout vient de la page (HAUS, OBJ). Une lacune est écrite, jamais sautée en silence.
@@ -9,7 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { appStarten, inDerApp, sichtbareStadt } from "./in-der-app.mjs";
+import { appStarten, inDerApp, groesse, sichtbareStadt } from "./in-der-app.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 const [wo, aus, nur, breiten] = process.argv.slice(2);
@@ -22,9 +22,9 @@ const daten = process.env.PS_APP_DATEN ? fs.readFileSync(process.env.PS_APP_DATE
 const APP = wo.startsWith("app:") ? path.resolve(wo.slice(4)) : "", PROFIL = process.env.PROFIL || "chefin";
 const bank = APP ? await appStarten(APP, process.env.KARTE) : null;
 const browser = bank ? bank.browser : await chromium.launch();
-async function gang(w) {
-  const mobil = w < 700, h = mobil ? 844 : 900;
-  const A = APP ? await inDerApp(bank, w, PROFIL) : null, p = A ? A.s.page : await browser.newPage({ viewport: { width: w, height: h }, isMobile: mobil, hasTouch: mobil });
+async function gang(b) {
+  const G = groesse(b), w = G.w, mobil = G.finger, h = G.h || (mobil ? 844 : 900);
+  const A = APP ? await inDerApp(bank, w, PROFIL, G) : null, p = A ? A.s.page : await browser.newPage({ viewport: { width: w, height: h }, isMobile: mobil, hasTouch: mobil });
   if (A && A.nein) { console.log(`== ${w} · ${PROFIL} · ${A.nein}`); await A.s.zu(); return null; }
   const stadt = async () => (A ? sichtbareStadt(p) : p);
   const E = async (fn, x) => { for (let i = 0; ; i += 1) try { return await (await stadt()).evaluate(fn, x); } catch (e) { if (!A || i > 3 || !/detached|destroyed|navigat/i.test(e.message)) throw e; } };   // un échange de données pendant la question : on la repose à la nouvelle ville
@@ -141,7 +141,7 @@ async function gang(w) {
   return { breite: w, voll: VOLL, allgemein, fassung, fehler, netz, maisons };
 }
 
-const t0 = Date.now(), W = breiten ? breiten.split(",").map(Number) : [1440, 390];
+const t0 = Date.now(), W = breiten ? breiten.split(",") : [1440, 390];
 const erg = []; if (APP) for (const w of W) erg.push(await gang(w)); else erg.push(...await Promise.all(W.map(gang)));
 if (bank) await bank.zu(); else await browser.close();
 if (erg.includes(null)) process.exit(2);
