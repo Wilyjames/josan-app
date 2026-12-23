@@ -55,3 +55,19 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 ## Bande « Unterwegs »
 
 - `c4/ma-unterwegs-wort-1223` @ f94a818cffb1142c049c0c0cedb811296418ad4b, un commit de plus sur la branche ci-dessus. Lecture tombée avec du réseau : plus de « Kein Netz ». Vu avant et après à 360 px, 113 bancs verts.
+
+## Une ligne par chose (ordre du Chef, 23.12., 19:40), page du Mitarbeiter
+
+- `c4/h98-ma-platz-1223` @ 06bc020b25edf892a7d5a2d086420e7713e9b006, avec la Zeile de Z0 (5f5a57012df) et le retour à l'onglet (fc6e877d2fd).
+- Image à 360 × 780, avant, après, feuille d'une ligne : `bilder/MA-1-PLATZ-360.jpg`.
+
+| 360 × 780, compte Bruno | avant | après |
+|---|---|---|
+| hauteur de la page | 1022 px | 570 px |
+| choses à faire vues sans défiler | 3 | 4 (toutes) |
+| hauteur d'une chose | 119 à 160 px | 52 px |
+| mots sur le premier écran | 75 | 69, prochaines Schichten comprises |
+
+- Rien ne se perd : le détail d'une ligne est dans sa feuille ; « Was das Büro für dich macht », « Nicht gelesen » et « Alles, was über dich läuft » sont fermés tout en bas.
+- Vu : 320, 360, 390, 768, 1440 sans débordement ; à 360, la feuille s'ouvre, se ferme au Retour et à Échap, son bouton et celui de la ligne mènent à la Fahrgemeinschaft.
+- **Pas vu :** plus de cinq choses à la fois et la ligne « Nicht gelesen » (bancs seulement), un vrai téléphone.
