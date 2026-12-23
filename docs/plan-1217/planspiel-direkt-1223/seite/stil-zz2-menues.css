@@ -222,6 +222,23 @@
 .raumz.an{border:0;background:linear-gradient(var(--mode) 0 0) 0 50%/2px calc(100% - 20px) no-repeat,var(--p3);box-shadow:none}
 .raumz.an strong{font-weight:600}.raumz.an .z{color:var(--txt)}
 .raumz.an .nrb{background:var(--mode);box-shadow:none;color:#06231d}
+#ebenen .ebk button+.tt{margin-top:var(--a3)}
+@media(max-width:1200px){#werkzeug .nurbreit{display:none}}
+.rlage{display:grid;margin:var(--a2) -12px var(--a3)}
+.rlz,.rltu{display:grid;align-items:start;gap:14px;width:100%;margin:0;padding:10px 12px;border:0;border-radius:var(--r2);background:none;color:var(--txt);text-align:left;cursor:pointer;transition:background var(--ruhig)}
+.rlz{grid-template-columns:32px minmax(0,1fr)}
+.rlz>b{font-size:15px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;color:var(--t)}
+.rlz strong,.rltu strong{display:block;font-size:14px;line-height:20px;font-weight:600}
+.rlz small,.rltu small{display:block;margin-top:2px;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2);text-wrap:pretty}
+.rlz em{font-style:normal;font-weight:400;font-size:12.5px;color:var(--t)}.rlz small+small{color:var(--txt3)}
+.rlz:hover,.rltu:hover{background:#ffffff0b}
+.rlz.an{background:linear-gradient(var(--mode) 0 0) 0 50%/2px calc(100% - 20px) no-repeat,var(--p3)}
+.rlmehr{align-items:center;min-height:44px;font-size:14px;color:var(--txt2)}
+.rltu{grid-template-columns:minmax(0,1fr) 16px;align-items:center;width:calc(100% - 24px);min-height:52px;margin:var(--a2) 12px 0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mode) 42%,transparent)}
+.rltu .ico{width:16px;height:16px;color:var(--mode)}
+.rlz:focus-visible,.rltu:focus-visible{outline:2px solid var(--mode);outline-offset:-2px}
+.rlgut{margin:var(--a2) 0 var(--a3)!important;font-size:14px;line-height:21px;color:var(--txt2)}.rlage .rlgut{margin:var(--a3) 12px 0!important;font-size:12.5px;line-height:18px;color:var(--txt3)}
+.rlnur{display:flex;align-items:center;justify-content:space-between;gap:var(--a3);margin:0!important;font-size:12.5px;line-height:18px;color:var(--txt2)}.rlnur button{flex:none;min-height:44px;padding:0 var(--a2);border:0;background:none;color:var(--mode);font-size:12.5px;font-weight:600}
 .stuecke{gap:0 var(--a2);margin:var(--a2) -8px var(--a4)}
 .stuecke button{min-height:52px;gap:10px;padding:6px 8px;border:0;background:none;border-radius:var(--r2);font-size:12.5px;line-height:18px;font-weight:500;color:var(--txt);transition:background var(--ruhig)}
 .stuecke small{margin-top:1px;font-size:12.5px;line-height:17px;font-weight:400;color:var(--t)}
@@ -313,7 +330,7 @@
 /* Haus: Die Stationen tragen nur ihre Zahl, darüber steht der Raum, in dem man ist */
 #innenKopf{padding:12px var(--a4) 0}#innenKopf .mini{min-height:44px;margin-block:-6px}#innenKopf .knopf{min-height:44px}.haustabs button{min-height:40px}
 #raumtabs{flex-wrap:wrap;padding:0 var(--a2) 4px}#raumtabs button{flex:1 1 9%;min-height:48px;padding:6px 0 2px}#raumtabs button:not(:last-child):after{top:20px}#raumtabs em{margin-top:-4px;font-size:11.5px;line-height:14px}
-.rjetzt{display:flex;flex:1 0 100%;justify-content:center;gap:8px;font-size:12.5px;line-height:18px;color:var(--txt3)}.rjetzt b{color:var(--txt);font-weight:600}
+.rjetzt{display:block;flex:1 0 100%;text-align:center;text-wrap:balance;font-size:12.5px;line-height:18px;color:var(--txt3)}.rjetzt b{margin-right:8px;color:var(--txt);font-weight:600}
 .raumz{min-height:48px}.inhalt .chips button{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){#fenster[open],#fenster::backdrop,#ebenen,#toast,#innen,#rahmen.menue #leiste{animation:none!important}}

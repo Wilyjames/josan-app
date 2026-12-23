@@ -19,6 +19,6 @@ const VOLL = {
 /* Die Leiste über der Karte. Im Vollbild steht statt „Vollbild“ der Knopf für die Tafel ; „Vollbild beenden“ steht oben im Kopf, überall sichtbar. */
 function werkzeug() {
   const v = !!S.voll, t = VOLL.offen(), k = (d, i, n, x = '') => `<button data-do="${d}" title="${n}" aria-label="${n}"${x}>${ico(i)}</button>`;
-  $('werkzeug').innerHTML = k('minus', 'minus', 'Kleiner', ' class="zoomk"') + k('plus', 'plus', 'Größer', ' class="zoomk"') + k('mitte', 'focus', 'Ganze Stadt') + '<i></i>' + k('suche', 'search', 'Alles finden') + k('ebenen', 'layers', 'Ebenen') + '<i></i>'
+  $('werkzeug').innerHTML = k('minus', 'minus', 'Kleiner', ' class="zoomk"') + k('plus', 'plus', 'Größer', ' class="zoomk"') + k('mitte', 'focus', 'Ganze Stadt') + '<i></i>' + k('suche', 'search', 'Alles finden') + k('glocke', 'bell', 'Mitteilungen', ' class="nurbreit"') + k('ebenen', 'layers', 'Ebenen') + '<i></i>'
     + (v ? `<button class="wt${t ? ' an' : ''}" data-do="tafel" aria-pressed="${t}" title="Details zum Fall ${t ? 'schließen' : 'öffnen'}">${ico('tafel')}<span>Details</span></button>` : `<button class="wt" data-do="voll" title="Vollbild (Taste F)">${ico('expand')}<span>Vollbild</span></button>`);
 }

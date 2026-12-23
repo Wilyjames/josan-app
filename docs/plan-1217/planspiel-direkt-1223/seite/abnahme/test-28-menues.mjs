@@ -22,6 +22,20 @@ await probe('test-28-menues', '', async T => {
   /* Haus: ein Weg mit Stationen, jede trägt Zahl und Namen */
   const R = await js(() => { const l = [...document.querySelectorAll('#raumtabs button')], z = l.map(b => b.getBoundingClientRect()); return { n: l.length, r: HAUS.fuhrpark.r.length, eine: new Set(z.map(q => Math.round(q.top))).size, links: z[0].left, rechts: innerWidth - z[z.length - 1].right, name: l.every(b => /^Raum \d+: /.test(b.getAttribute('aria-label'))), an: l.filter(b => b.getAttribute('aria-current')).length }; });
   pruefe('Räume in einer Reihe, alle da, im Bild', R.n === R.r && R.eine === 1 && R.links >= 0 && R.rechts >= 0 && R.name && R.an === 1, JSON.stringify(R)); await T.tu('raus');
+  /* Jeder Raum sagt, was in ihm passiert: Zahl = Liste, seit wann, wer, was sonst, ein Handgriff ; ein Raum ohne Sorgen sagt es in einem Satz */
+  const G = await js(async () => {
+    const f = [], w = ms => new Promise(r => setTimeout(r, ms)); let u = 0, still = 0, leer = 0;
+    for (const h of ['einsatzleitung', 'wochenplan', 'fuhrpark', 'antraege', 'kraftstoff', 'unterkunft', 'signale', 'mitarbeiter', 'berichte', 'finanzen'].filter(x => HAUS[x])) { for (let i = 0; i < HAUS[h].r.length; i++) {
+      S.ru = ''; oeffnen(h, i); const n = HAUS[h].r[i][3].length, wo = h + ' ' + i; if (!n) { leer++; const e = document.querySelector('.leerz'); if (!e || e.innerText.trim().length < 8) f.push(wo + ' leer ohne Satz'); continue; }
+      const z = [...document.querySelectorAll('.rlz[aria-pressed]')]; if (!z.length) { still++; if (!document.querySelector('.rlgut')) f.push(wo + ' sagt nichts'); continue; }
+      if (document.querySelectorAll('.rltu').length !== 1) f.push(wo + ' Handgriff');
+      for (const id of z.map(b => b.dataset.do)) { u++; const b = document.querySelector(`.rlz[data-do="${id}"]`), t = b.innerText, k = RAUML.von(h, i).find(q => 'raumU:' + q.id === id); if (!/Dran: \S/.test(t) || !/(seit|heute|am|Frist|vorbei)\b/i.test(t) || /undefined|NaN|\.\./.test(t)) f.push(wo + ' ' + t); b.click(); await w(0); const g = document.querySelectorAll('.stuecke button').length; if (g !== Math.min(60, k.l.length) || +b.querySelector('b').innerText.replace('.', '') !== k.l.length) f.push(wo + ' Zahl ' + b.querySelector('b').innerText + ' Liste ' + g); act(id); }
+    } } act('raus'); return { f, u, still, leer };
+  });
+  pruefe(`Jeder Raum sagt seine Lage (${G.u} Ursachen, ${G.still} ohne Sorgen, ${G.leer} leer)`, G.u > 10 && !G.f.length, G.f.slice(0, 4).join(' | '));
+  if (!klein) { await T.tu('haus:wochenplan'); await p.click('#raumtabs button:nth-of-type(3)'); await ruhe(700); const s = await js(() => [document.querySelector('.rlage').getBoundingClientRect().top, document.querySelector('#seite').getBoundingClientRect().bottom]); pruefe('Raum gewählt: seine Lage steht oben in der Tafel', s[0] > 0 && s[0] < 300, s.join(' / ')); await T.tu('raus'); }
+  /* Jede Funktion in zwei Klicks */
+  await p.click('#werkzeug [data-do="suche"]'); await ruhe(); pruefe('Alles finden beginnt mit den Funktionen', await js(() => { const l = [...document.querySelectorAll('#treffer button')].map(b => b.dataset.do); return ['motoren', 'glocke', 'live', 'profile', 'uebung', 'liste'].every((d, i) => l[i] === d); })); await p.keyboard.press('Escape'); await ruhe();
   /* Ebenen */
   const auf = '#werkzeug [data-do="ebenen"]'; await p.click(auf); await ruhe(); pruefe('Ebenen offen', await eb()); { const m = await rand(); pruefe('Ebenen: im Bild, nichts quer', m.l >= 0 && m.o >= 0 && m.r >= 0 && m.u >= -1 && m.quer <= 1, JSON.stringify(m)); }
   await js(() => { const e = document.querySelector('#ebenen [data-eb="module"]'); e.click(); }); await ruhe(200); pruefe('Ebenen: Schalter wirkt, Menü bleibt offen', await eb() && await js(() => S.eb.module === 1)); await js(() => document.querySelector('#ebenen [data-eb="module"]').click());
