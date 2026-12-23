@@ -1,29 +1,37 @@
 # MA-TELEFON
 
-**PAS PRÊT, nouveau sha attendu.** Ne pas poser 5c601213adc : des tests existants étaient rouges. Corrigé depuis sur `c4/app-ma-1223` ; le nouveau sha viendra ici quand les séries de tests en cours seront vertes et R11 corrigé. La suite de cette fiche décrit l'ancien état.
+**PRÊT, lot 1 : `ae38097d9ff`** (branche `c4/app-ma-1223`, base h96 `3ad4ba9ac80`). Il remplace 5c601213adc, b115844bd9d, f37676075ce et 80fd2c74d67 : ne poser aucun de ceux-là.
+Le lot 2 est sur la même branche, tests en cours : ne pas le prendre avant son sha ici.
 
-**Migration à poser avec l'app** : `20261223560000_ma_status_nachmelden_1223.sql` (retour : `_inverse.sql`). Elle ajoute une fonction qui reçoit « vor Ort / Feierabend » faits sans réseau, avec l'heure du geste, et une colonne. Sans elle, rien ne se perd : ces gestes restent dans le téléphone et attendent.
+**Migration à poser avec l'app** : `20261223560000_ma_status_nachmelden_1223.sql` (retour : `_inverse.sql`). Elle ajoute une fonction qui reçoit « vor Ort / Feierabend » faits sans réseau, avec l'heure du geste, et une colonne. Sans elle, rien ne se perd : ces gestes attendent dans le téléphone.
 
-**Ce qui change pour le Mitarbeiter sans réseau**
-- Ce qu'il saisit n'est plus refusé au retour du réseau, même sur un écran jamais ouvert avant.
-- « Ich bin vor Ort » marche et dit qu'il attend. « Meine Anträge » et Tank disent « ⏳ wartet auf Netz » au lieu de « Eingereicht ».
-- Tank montre ses Schichten au lieu de « Keine anstehende Schicht gefunden ».
-- Le bandeau « Kein Netz » ne cache plus le titre, « Zurück », la cloche ni le haut des fenêtres.
-- Un écran pas encore chargé dit « Keine Verbindung » au lieu de « Admin informieren ».
+| Clé (éteinte) | Allumée | Empfehlung |
+|---|---|---|
+| `ma:netz_stumm_1223` | Réseau annoncé mais mort : l'écran le dit après 5 s | an |
+| `netz:wieder_lesen_1223` | Au retour du réseau, l'app relit ce qui a changé pendant la coupure | an |
+
+**Ce qui change sans réseau**
+- Une saisie n'est plus refusée au retour, même sur un écran jamais ouvert avant. Trois étaient perdues : photo du LN, « Schaden melden », message à « Alle Mitarbeiter ».
+- Une demande encore dans le téléphone dit « ⏳ wartet auf Netz », plus « Eingereicht ».
+- R11 : l'arrivée en retard, sa note et sa cloche arrivent, avec l'heure du geste. Aucun droit changé.
+- Notfall : le message rouge ne couvre plus le bouton 112.
+- « Keine Verbindung » au lieu de « Admin informieren » sur un écran pas encore chargé.
 
 | Tests | Résultat |
 |---|---|
-| File hors réseau (120 fichiers), sur un état juste avant le dernier commit | 683 verts, 1 rouge corrigé depuis et rejoué vert, 5 sautés |
-| Kraftstoff (204 fichiers), pareil | 1 968 verts, 1 rouge corrigé ; les 57 fichiers de la demande rejoués verts (598) |
-| Tank et Material du MA, hors-réseau de l'app | 299 verts |
-| Écrans à la demande (42 fichiers), sur 5c601213adc | 327 verts |
-| App montée, 360 × 780, coupure du réseau, ancien et nouveau côte à côte | vu |
-| **Pas joué** | suite entière ; 30 fichiers qui ouvrent un navigateur, en cours |
+| Série 1 : 10 morceaux, sur 7525cca0952 | 3 rouges : 1 corrigé, 2 dus à la charge du banc (l'un vert seul, l'autre rouge aussi sur l'ancien code) |
+| Série 2 : 970 fichiers, sur f37676075ce | 10 864 verts ; 12 rouges : 9 corrigés, 1 rouge aussi sur la base (`ueberwachung-r8`), 2 par manque de temps ou de réglage, verts rejoués |
+| Série 3 : 818 fichiers demandés, 782 joués, sur ae38097d9ff | 7 523 verts, aucun rouge |
+| App montée, 360 et 1440, coupures de 8 s, 2 et 5 min, ancien et nouveau côte à côte | vu |
+| **Pas joué** | la suite entière sur le sha exact ; `verw-c-sondes` (demande un `dist` construit avant) ; les fichiers que la configuration écarte ; un vrai téléphone |
 
 **À savoir avant de poser**
-- `src/data/queryClient.js` change la règle de lecture pour toute l'app, pas seulement le Mitarbeiter : sans réseau, chaque écran essaie sa copie locale au lieu de rester vide.
-- L'arrivée de « vor Ort » au serveur est prouvée dans la base de test, pas depuis l'app montée (le profil du banc n'a pas d'identifiant serveur).
-- Le faux « Ein anderes Gerät war schneller » n'a été vu qu'une fois. La correction est logique, mais pas prouvée.
-- Tests existants modifiés : `sw-ma-vorrat.test.js` (liste 20 → 22) et `ba10-ma-vorrat-vollstaendig.test.js` (cherche plus large).
+- `src/data/queryClient.js` change la lecture sans réseau pour toute l'app, bureau compris : chaque écran essaie la copie de l'appareil au lieu de rester vide. Au retour, ce qui vient de cette copie est relu.
+- La saisie du Wochenplan pendant une coupure est chez K11 (`fix:plan_funkloch_1223`), pas ici.
+- Le faux « Ein anderes Gerät war schneller », vu une fois, ne revient pas : ni avec une réponse perdue, ni avec un autre poste qui écrit pendant la coupure.
+- Conflits connus avec h97 : `titel-normal-ma-1222.test.js` (garder les deux listes) et `fichenIndex.json` (lancer `node scripts/zwilling-fichen-index.mjs`).
+- `App.jsx` : les morceaux ajoutés sont nommés dans `src/__tests__/ma-telefon-1223/_komplementeApp.js`. Trois sont nouveaux depuis la liste `MA_APP` de COORD4 : l'import de `netzWiederLesen`, `const abNetz=…` et `abNetz();`.
+
+**Tests existants modifiés** : `g2-app-quelle.test.js`, `audit-schirm-rendu.test.js`, `_komplementeLesejournal.js`, `_komplemente.js`, `komplemente-1222.test.js`, `sw-ma-vorrat.test.js`, `m8-nuit-monat-zu.test.js`, `e1-maplan-gleicher-text.test.js`, `n339-die-tote-sitzung-log-weiter.test.js`, `titel-normal-ma-1222.test.js`, `ma-checkin-status-pglite.test.js`, `praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js`, `dossier-audit-1219-lot2.test.jsx`, `audit-1011-m4-beleg-nicht-in-team.test.js`, `ba10-ma-vorrat-vollstaendig.test.js`.
 
 **Images** : `docs/plan-1217/compte4/captures/ma-telefon-1223/` (à gauche avant, à droite après). **Défauts** : `inventaire/MA-TELEFON.md`.

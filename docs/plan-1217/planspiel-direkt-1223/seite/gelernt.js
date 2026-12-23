@@ -94,7 +94,7 @@ const GED = (() => {
   /* Die Wirkung auf die ganze Woche (Gegenprobe) kostet Rechenzeit: Sie wird hier nur geholt, wenn sie schon da ist oder der Rechner gerade frei ist. */
   const GM = new Map();
   function gegen(id, sofort) { const k = id + '|' + JSON.stringify(AN.s()); if (GM.has(k)) return GM.get(k); if (!sofort && AN.zahl() && R.laeuft) return null; const g = R.gegen(id); if (g) { if (GM.size > 300) GM.clear(); GM.set(k, g); } return g; }
-  const ratRoh = (l, g) => !l.length ? -1 : g && g.gelesen && g.rat ? Math.min(g.rat - 1, l.length - 1) : 0;
+  const ratRoh = (l, g) => !l.length ? -1 : ratIn(l, g);
   /* bei gleichen Stunden und gleicher Wirkung auf die Woche: der Weg mit dem kleinsten Abzug ; sonst bleibt die Wahl des Rechenkerns */
   function vorzug(l, i, g, bs, nurEcht) {
     if (!(i >= 0) || !l[i]) return i; let ab = abzugVon(l[i], bs, nurEcht).abzug, best = i; if (!ab) return i;

@@ -8,6 +8,7 @@ figuren.js
 haus.js
 wege.js
 umlaute.js
+stau.js
 echt.js
 klar.js
 teile/a1-grund.js
@@ -45,6 +46,7 @@ projekt-vor.js
 in-app.js
 einst-app.js
 stopp-app.js
+antwort-app.js
 nachweis.js
 legende-mehr.js
 josan.js

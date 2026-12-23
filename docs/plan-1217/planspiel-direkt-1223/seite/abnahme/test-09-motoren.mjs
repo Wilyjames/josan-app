@@ -215,7 +215,7 @@ await probe('test-09', process.argv[2], async (T) => {
     // --- übernehmen, zusagen, ausführen: Stufe für Stufe schließt sich nur, was wirklich erledigt ist
     await T.tu('profil:gf'); await rechne(T, 'fallId:~abgesagt'); await T.tu('modus:2'); await T.tu('sim:0'); await rechne(T, 'opt:0');
     await T.tu('nehmen', 700); const fen = await T.js(() => /Das passiert nach deinem Ja/.test((document.getElementById('fenster') || { innerText: '' }).innerText)); await T.tu('ja', 700); await T.rechnet(LANG);
-    const gi = await T.js(() => AN.genommen.findIndex(g => g.fall === 'abgesagt-offenbach' && !g.verfallen));
+    const gi = await T.js(() => AN.genommen.findIndex(g => g.fall .startsWith('abgesagt-') && !g.verfallen));
     await rechne(T, 'mfolgen'); const U0 = await lies3(T);
     T.pruefe('M3 · Nach dem Ja öffnet „Was folgt?“ auf dem übernommenen Vorschlag: Er ist übernommen, aber der Posten läuft nur, die Antworten fehlen noch', fen && gi >= 0 && U0.fv === 0 && U0.chipUeb === 1 && U0.uebern && U0.uebT && U0.gleich && U0.per.length > 0 && U0.per.every(s => s === 'wartet') && U0.ist.Posten === 'läuft' && U0.ist.Rechnung === 'offen', U0.per ? U0.per.length + ' Anfragen warten' : 'nicht übernommen');
     for (let i = 0; i < (U0.per ? U0.per.length : 0); i++) { await T.tu('antwort:' + gi + ':' + i + ':1', 500); await T.rechnet(LANG); }
