@@ -18,6 +18,13 @@ const FIX = "   // fix:dossier_audit_3_1219";
 const LIB = ' import { auditQuellen, leerText, dossierAudit3An, NICHT_GELESEN } from "../../../lib/dossierAudit3_1219.js";';
 const LESEFEHLER = ' import { useLeseFehler } from "../../../lib/leseFehlerHook.js";';
 
+// A5-MITTEILUNGEN (23.12, lots 4 et 5, SANS clé) : la cloche du bureau ouvre le fil ou le Brett qu'elle nomme ; prouvé par a5-mitteilungen-1223/team-glocke-oeffnet-baustelle. LISTE FERMÉE.
+export const A5_KOMM = Object.freeze([
+  Object.freeze(['const br = ziel === FIX.brett && !!brettProps; if (pf || bf || br || (', 'if (pf || bf || (']),
+  Object.freeze(['if (br) { setPostFaden(null); setRechts(""); setCur(FIX.brett); setAnsicht("thread"); setPanel("chats"); } else if (pf) {', 'if (pf) {']),
+  Object.freeze(['const fokusOffen = !!fokusKonvId && ((String(fokusKonvId) === FIX.brett && !!brettProps) || (postFaeden || []).some((x) => x && x.konvId === String(fokusKonvId)) || bsFaeden.some((x) => x.id === String(fokusKonvId) || "bs:" + x.id === String(fokusKonvId))); /* A5 (23.12) : la cloche qui NOMME son fil vient de l\'ouvrir plus haut, dans le même rendu — la liste des non-lus ne le referme plus */ ', '']),
+  Object.freeze(['if (fokusOffen) { /* le fil reste ouvert */ } else if (anfrAuf && msgs', 'if (anfrAuf && msgs']),
+]);
 export const HOTE = Object.freeze({
   DispoPosteingang: Object.freeze({
     datei: "src/modules/chat/components/DispoPosteingang.jsx",
@@ -60,6 +67,7 @@ export const HOTE = Object.freeze({
       [' if (lebt && dossierAudit3An()) setKontenGefallen(!!r && r.grund === "fehler");', ""],
       ["() => { if (lebt && dossierAudit3An()) setKontenGefallen(true); }", "() => {}"],
       ['tt(leerText(kontenGefallen || profileGefallen, NICHT_GELESEN.kontakte, "Keine Kontakte"))', 'tt("Keine Kontakte")'],
+      ...A5_KOMM,
     ].map((p) => Object.freeze(p))),
   }),
   LnDossier: Object.freeze({
