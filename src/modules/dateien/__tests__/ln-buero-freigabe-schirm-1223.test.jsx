@@ -1,6 +1,6 @@
 // ============================================================
 //  P4-LN-AUTO (23.12.2026) — L'ÉCRAN DU LN BÜRO MONTRE LE BON PREMIER GESTE, PUIS LE SUIVANT.
-//  Pflichtangabe ouverte, aucune Sakra au plan : signer est ouvert, libérer dit pourquoi il attend ;
+//  Aucune Sakra au plan : rien ne manque, signer est ouvert, libérer dit pourquoi il attend ;
 //  une fois signé par le bureau, libérer s'ouvre. DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
@@ -31,10 +31,10 @@ const rendern = (d, extra = {}) => {
     onUnterschreiben: () => {}, onFreigeben: () => {}, ...extra }));
   const out = { sign: knopf(html, 'data-anker="dokument.pdf-ansicht.unterschreiben"'), frei: knopf(html, 'data-testid="dka-freigeben"') };
   expect(out.sign && out.frei, "les deux boutons sont à l'écran").toBeTruthy();
-  return out;
+  return { ...out, html };
 };
 
-describe("LN Büro, Pflichtangabe ouverte, sans Sakra", () => {
+describe("LN Büro, sans Sakra", () => {
   it("avant la signature : signer est ouvert et mis en avant ; libérer est gris et dit pourquoi", () => {
     const { sign, frei } = rendern(dok());
     expect(sign).toContain("btn-prim");
@@ -50,5 +50,17 @@ describe("LN Büro, Pflichtangabe ouverte, sans Sakra", () => {
   it("projet qui lève l'obligation de signer : libérer est ouvert tout de suite", () => {
     const { frei } = rendern(dok(), { bueroProjekt: { id: "p-of1", ln_modus: "infrago_buero", unterschrift_vor_freigabe: false } });
     expect(frei).not.toContain('disabled=""');
+  });
+  it("« Sakra » n'est écrit nulle part comme manquant", () => {
+    const { html } = rendern(dok());
+    expect(html).not.toContain("keine Sakra");
+    expect(html).toMatch(/data-testid="dka-zustand">Entwurf</);
+  });
+  it("un vrai trou : signer est gris et le nomme ; chaque trou a son bouton de confirmation", () => {
+    const d = dok({ zuErgaenzen: [{ feld: "sakra", label: "Sakra", pflicht: true, grund: "x" }, { feld: "bestellnummer", label: "Bestellnummer", pflicht: true, grund: "fehlt" }] });
+    const { sign, html } = rendern(d, { onPflichtQuittieren: () => {} });
+    expect(sign).toContain('disabled=""');
+    expect(sign).toContain("Bestellnummer");
+    expect(html.match(/data-testid="dka-quittieren"/g)).toHaveLength(1);
   });
 });

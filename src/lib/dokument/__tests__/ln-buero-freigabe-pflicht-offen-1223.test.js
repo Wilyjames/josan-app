@@ -1,7 +1,8 @@
 // ============================================================
-//  P4-LN-AUTO (23.12.2026) — UN LN BÜRO AVEC UNE PFLICHTANGABE OUVERTE ARRIVE À LA FREIGABE.
+//  P4-LN-AUTO (23.12.2026) — UN LN BÜRO NÉ SANS SAKRA ARRIVE À LA FREIGABE ; UN VRAI TROU SE CONFIRME D'ABORD.
 //  Avant : la signature du bureau exigeait la Freigabe (`pflicht_vor_unterschrift`), et la Freigabe exigeait la
 //  signature du bureau (`unterschrift_vor_freigabe`) : aucun des deux gestes ne pouvait être le premier.
+//  « Sakra » n'est pas une Pflichtangabe d'un LN Büro ; tout autre trou est rempli ou quittancé avec motif avant la signature.
 //  Vraies portes (planFolgen → unterschreiben → freigeben), magasin en mémoire, données inventées.
 // ============================================================
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
@@ -68,14 +69,34 @@ const lnm = { name: "P-LN-Management", drole: "lnb" };
 const signieren = (a, dok, G, person = lnm, zone = "ln_management") =>
   a.unterschreiben(dok.id, G, { zone, bild: STRICH, person, einsaetze: [], kundenName: "" });
 
-describe("P4 · LN Büro ohne Sakra im Plan (Pflichtangabe offen)", () => {
-  it("le plan fait naître le LN avec une Pflichtangabe ouverte, rattaché au projet", async () => {
+describe("P4 · LN Büro ohne Sakra im Plan", () => {
+  it("né du plan sans Sakra : rien ne manque, et un LN ordinaire garde sa Pflichtangabe", async () => {
     const { dok, offenePflicht } = await geboren();
+    const { offeneErgaenzungen } = await import("../objekt.js");
     expect(dok.lnProjekt).toBe("p-of1");
-    expect(offenePflicht(dok).length).toBeGreaterThan(0);
+    expect(dok.zuErgaenzen.some((z) => z.feld === "sakra" && z.pflicht)).toBe(true);   // la fiche n'est pas réécrite, elle est lue
+    expect(offenePflicht(dok)).toEqual([]);
+    expect(offeneErgaenzungen(dok).some((z) => /^sakra/.test(z.feld))).toBe(false);
+    expect(offenePflicht({ ...dok, lnProjekt: null, variante: null }).map((z) => z.feld)).toEqual(["sakra"]);
   }, 60000);
 
-  it("le bureau signe, puis libère : le LN est freigegeben, avec son PDF, et le manque reste écrit", async () => {
+  it("un vrai trou ferme la signature du bureau, jusqu'à ce qu'une personne le quittance avec son motif", async () => {
+    const { dokumentAblage, dok, G } = await geboren();
+    const { quittungSpeichern } = await import("../quittung.js");
+    const punkt = { feld: "bestellnummer", label: "Bestellnummer" };
+    const lies = async () => (await dokumentAblage.liste()).find((d) => d.id === dok.id);
+    expect((await dokumentAblage.speichern({ ...dok, zuErgaenzen: [...dok.zuErgaenzen, { ...punkt, pflicht: true, grund: "fehlt" }] }, { von: "P" })).refus).toBeUndefined();
+    const nein = await signieren(dokumentAblage, dok, G);
+    expect(nein.refus.code).toBe("pflicht_vor_unterschrift");
+    expect(JSON.stringify(nein.refus)).not.toContain("Sakra");
+    expect((await quittungSpeichern(dokumentAblage, await lies(), { ...punkt, motiv: " ", von: lnm.name })).refus.code).toBe("motiv_fehlt");
+    expect((await quittungSpeichern(dokumentAblage, await lies(), { ...punkt, motiv: "kommt vom Kunden nach", von: lnm.name })).refus).toBeUndefined();
+    expect((await signieren(dokumentAblage, dok, G)).refus).toBeUndefined();
+    expect((await dokumentAblage.freigeben(dok.id, { von: lnm.name })).refus).toBeUndefined();
+    expect((await lies()).zuErgaenzen.find((z) => z.feld === "bestellnummer").quittung).toMatchObject({ von: lnm.name, motiv: "kommt vom Kunden nach" });
+  }, 60000);
+
+  it("le bureau signe, puis libère : le LN est freigegeben, avec son PDF, sans rien quittancer", async () => {
     const { dokumentAblage, dok, G, offenePflicht } = await geboren();
     const zuFrueh = await dokumentAblage.freigeben(dok.id, { von: lnm.name });
     expect(zuFrueh.refus.code).toBe("unterschrift_vor_freigabe");
@@ -90,7 +111,7 @@ describe("P4 · LN Büro ohne Sakra im Plan (Pflichtangabe offen)", () => {
     expect(e).toHaveLength(1);
     expect(e[0].von).toBe(lnm.name);
     expect(e[0].nachher.dateiId).toMatch(/^[A-Za-z0-9_-]{1,120}$/);
-    expect(offenePflicht(nach).length).toBe(offenePflicht(dok).length);
+    expect(offenePflicht(nach)).toEqual([]);
   }, 60000);
 
   it("la libération d'un LN Büro ne sonne chez personne du terrain ; celle d'un LN ordinaire, oui", async () => {
@@ -118,6 +139,6 @@ describe("P4 · LN Büro ohne Sakra im Plan (Pflichtangabe offen)", () => {
   it("rien d'autre ne s'ouvre : un profil étranger et le client restent refusés avant la Freigabe", async () => {
     const { dokumentAblage, dok, G } = await geboren();
     expect((await signieren(dokumentAblage, dok, G, { name: "P-EL", drole: "einsatzleiter" })).refus.code).toBe("nicht_zustaendig");
-    expect((await signieren(dokumentAblage, dok, G, lnm, "auftraggeber")).refus.code).toBe("pflicht_vor_unterschrift");
+    expect((await signieren(dokumentAblage, dok, G, lnm, "auftraggeber")).refus).toBeTruthy();
   }, 60000);
 });
