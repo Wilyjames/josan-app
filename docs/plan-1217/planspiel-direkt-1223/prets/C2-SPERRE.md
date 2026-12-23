@@ -17,7 +17,7 @@ Branche `c2/sperre-1223`, base `reprise/c2-h96h-1223`.
 | 4 | Interrupteur général, client | `verwaltung/plansperreHaupt1223.js`, `sipo425.js` | n'existait pas | **lot 1, prêt** (absent = état d'aujourd'hui) |
 | 5 | Propositions de semaine et de remplaçant | `lib/planung/wochenVorschlag.js`, `wochenLots.js`, `lib/planungsAssistent.js` | écartés une 2ᵉ fois après la porte | **lot 2, prêt** |
 | 6 | Machbarkeit et prévision de capacité | `lib/zwilling/machbarkeit.js`, `lib/bedarfsprognose.js` | idem, crée un faux manque | **lot 2, prêt** |
-| 7 | Interrupteur général, serveur ; écran | migration 20261223152000, `PlansperreJeFunktion.jsx` | n'existe pas | lot 3, à faire |
+| 7 | Interrupteur général, serveur ; écran | migration 20261223152000, `PlansperreJeFunktion.jsx` | n'existait pas | **lot 3, prêt** |
 | 8 | Page Planspiel : « Nachweis fehlt » arrête le départ, rouge | `seite/nehmen.js` (bedingungen), `rechner.js` | un rappel (« nicht gesperrt ») devient un arrêt | lot 4, à faire |
 | 9 | Fassung : « Die Abfahrt ist gesperrt » | `planspielFassung/direkt/bauer/bew.js`, `dokumente.js`, `faelle/betrieb.js` | domaine non « bereit » ferme le départ | lot 4, à faire |
 | 10 | Ville : missions, service, crise | `plan1222/ville-entscheidungen/auftrag.js`, `dienst.js`, `v2/ansicht/inverse/kriseReserve1222.js` | personne écartée, « verhindert » | lot 4, à faire |
@@ -49,3 +49,11 @@ Les anciens bancs de l'envoi et du Tausch tenaient l'ancienne règle : leurs don
 - Sans clé. Aucune migration, aucun réglage.
 - Bancs changés : ceux qui tenaient l'ancienne règle portent maintenant une Sperre activée dans leurs données ; les fichiers figés à l'octet reçoivent la liste fermée `SPERRE_1223`.
 - Suite ciblée (192 fichiers, UTC) : restent rouges `c2-constats-repli-1219` ②, `k713-1215` ⑥, `dossier-warum-1219` (`styles.js`) et `kern-seite` (`css:v2_ueberschriften_1222`), tous déjà rouges à la base c0a636e28fb. 33 fichiers rejoués en Europe/Berlin : verts. Suite complète et navigateur : pas faits.
+
+## Lot 3 — interrupteur général : serveur et écran
+
+- **À poser** : `supabase/migrations/20261223152000_plansperre_haupt_1223.sql`. Inverse : `supabase/rollback/20261223152000_plansperre_haupt_1223_inverse.sql`. La requête de contrôle est dans l'en-tête (attendu : ein, geflickt, stempel = true). Elle ne pose pas la clé : après elle, rien ne change.
+- Écran, en haut de « PLANSPERRE — JE FUNKTION » : « Plansperre: ein / aus », un bouton avec confirmation, et une phrase : combien de types ferment, combien de personnes aujourd'hui et dans 30 jours. Éteint, le compte dit qui serait bloqué.
+- Banc serveur (PGlite, toutes les migrations, droits de production) : pose sans effet ; « aus » ouvre plan, registre et client ; « ein » rend exactement l'état d'avant ; aucune cloche ; clé posée à la main vue au tick suivant ; 16 profils ; inverse au bit près.
+- Banc navigateur (Chromium, 360 et 1280) : abandonner, confirmer, rien ne déborde.
+- Gardes : 345 fichiers sans navigateur ni PGlite et 9 fichiers PGlite. 6 fichiers rouges, tous rouges aussi sur h96k (4bb1e27e897) : `constats-repli-1219`, `k713-1215`, quatre bancs dont le mock n'a pas `onlineManager` (`audit-schirm-rendu`, `w3-eingang-pruefen`, `w5-ein-wort`, `ln-postfach-design-1212`). `meine-schritte-v2-1215` a dépassé son délai sous charge et passe rejoué seul. Suite complète : pas faite.
