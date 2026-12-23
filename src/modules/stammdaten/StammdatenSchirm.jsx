@@ -27,7 +27,7 @@ import React from "react";
 import RechteMatrix from "../rechte/RechteMatrix.jsx";
 import { STAMM_ORDNUNG, zielStundenNormal } from "./stammSchirm.js";
 import StammFaulBlock from "./StammFaulBlock.jsx"; import StammMaZeile from "./StammMaZeile.jsx"; import { stammMaZeileSofort } from "./stammMaZeilenSchalter.js";   // 18.11 LENTEUR : perf:stamm_ma_zeilen (AUS) — les lignes Mitarbeiter loin de l'écran attendent
-import StammKopf from "./StammKopf.jsx";
+import StammKopf from "./StammKopf.jsx"; import { andererWeg, einladungSatz, serienWache, versandTon } from "./mailNichtRaus1223.js";   // P6 23.12 : le mail de connexion pas parti
 import { StundensatzAbweichungen } from "../lohn/components/StundensatzMatrix.jsx";
 import { URLAUB_NICHT_ERFASST, urlaubAnspruchAusFiche, urlaubSaisieFestAn } from "../verwaltung/urlaubSaisieFest.js";
 import { VORSCHAU_HORIZONT_LABEL, VORSCHAU_HORIZONT_MAX, VORSCHAU_HORIZONT_MIN, VORSCHAU_HORIZONT_STANDARD, vorschauHorizont } from "../../lib/vorschauAblauf.js";
@@ -55,7 +55,7 @@ import { austrittLohnMelden } from "./austrittLohnGlocke.js";   // L8 v2 (30.11,
 import OnboardingCheckliste from "./OnboardingCheckliste.jsx";   // F4 vague 3 (30.11, C50) : verwaltung:onboarding_checkliste_1130 (AUS)
 import { rechteGeladen, schreibListeSetzen } from "../../lib/rechte.js";
 import { rechteKatalogEinmal } from "../../lib/rechteKatalogEinmal.js";
-import { sGet, schreibFehlerText } from "../../lib/storage.js";
+import { sGet, schreibFehlerText } from "../../lib/storage.js"; import { krankAmAustrittHinweis } from "../lohn/krankAmAustritt.js";
 import { stammNeueFiche } from "../verwaltung/neueFiche.js";
 import { schalterAn as stammSchalterAn } from "../../data/backendFlag.js";
 import { FIX_GROS1, kaskadeFehlerText, schichtenMitFunktion } from "../../lib/fixGros1.js"; import { geprueftSchreiben } from "../lohn/stammdatenRueckleser.js";   // gros-1 (08.12) : interrupteur read_from["stamm:fix_gros1_1208"], AUS = comme avant
@@ -408,7 +408,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     //  accepte quand même un juge (`gesperrt`) — le jour où un écran voudra
     //  purger autre chose que le futur, il n'aura pas à réinventer la règle.
     // ============================================================
-    const stichtag=heuteIso();
+    const stichtag=heuteIso();const krankHinweis=await krankAmAustrittHinweis(m,stichtag);
     const austrittMonate=await austrittMonatsKarte((data&&data.weeks)||[],m,stichtag);const planFolgen=austrittSchichten((data&&data.weeks)||[],
       {name:m&&m.name,maId:m&&m.id,stichtag,gesperrt:(d)=>austrittMonatGesperrt(austrittMonate,d)});
     // S34 — ET CE QUI RESTE SANS PROMESSE. Une Schicht gardée mais jamais
@@ -451,7 +451,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       details:tt("Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben.")
         +"\n"+`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`
         +"\n"+`${offeneZusagen.length} ${tt("Schichten nicht bestätigt — Lohn vorläufig")}`
-        +"\n"+tt("Dieser Schritt ist unwiderruflich."),
+        +"\n"+tt("Dieser Schritt ist unwiderruflich.")+(krankHinweis?"\n"+krankHinweis:""),
       wort:tt("LÖSCHEN")})){
       try{await verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(),(m&&m.name)||null,"Austritt",{nurPruefen:true}); // T6-U · cascade ⑯ (décision de Proprietaire, 23.10) : la cascade est DEMANDÉE avant que l'homme ne soit retiré — un séjour qui touche un mois clos refuse, le motif nomme le mois et passe par le catch ci-dessous comme tout refus d'écriture ; rien n'est fait
         await mitarbeiterSchreiben(frisch=>{const fi=(frisch.mitarbeiter||[]).findIndex(x=>x&&x.id===m.id);
@@ -569,10 +569,10 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         La trace écrite ici par le navigateur doublait celle du serveur : chaque
         geste de compte apparaissait 2× au Verlauf.
         Le serveur trace aussi l'appel direct à l'API et setRole/setDroles. */
-      toast&&toast(result?.delivery==="smtp_accepted"
-        ? "Einladung an den E-Mail-Server übergeben: "+m.email+" · Bitte auch den Spam-Ordner prüfen."
-        : "Einladung gesendet an "+m.email);
-      await loadKonten();}catch(e){toast&&toast(e.message,"warn");if(e&&(e.frist||e.grund==="konto_besteht"))loadKonten();}setBusyK("");};   // M3 konto-fix 1208 (G6) : « konto_besteht » relit la liste — le compte existant (gesperrt, verwaist, Dispo) se montre et ses gestes avec   // K4-BUERO-NAME : nach der Frist sagt die neu gelesene Liste, ob das Konto doch entstand
+      // P6 23.12 : trois issues (remis au serveur d'envoi, envoyé par Microsoft, rien envoyé), dites
+      // par mailNichtRaus1223.js ; un envoi refusé relit la liste, comme « konto_besteht ».
+      toast&&toast(einladungSatz(result?.delivery,m.email));
+      await loadKonten();}catch(e){toast&&toast(e.message,versandTon(e));if(e&&(e.frist||e.grund==="konto_besteht"||versandTon(e)==="err"))loadKonten();}setBusyK("");};   // M3 konto-fix 1208 (G6) : « konto_besteht » relit la liste — le compte existant (gesperrt, verwaist, Dispo) se montre et ses gestes avec   // K4-BUERO-NAME : nach der Frist sagt die neu gelesene Liste, ob das Konto doch entstand
   // ============================================================
   //  07.10.2026 · Wortlaut 391 — « ÇA C'EST BLOQUÉ PARCE QUE J'AI INVITÉ
   //  PLUSIEURS MITARBEITER À LA FOIS... ÇA DOIT ÊTRE DE NOUVEAU DISPONIBLE...
@@ -616,9 +616,9 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         Le serveur trace aussi l'appel direct à l'API et setRole/setDroles. */
       // On ne promet pas « une nouvelle invitation » : ce qui part est un lien
       // de mot de passe, et c'est ce que la personne va lire.
-      toast&&toast("Link zum Passwort-Setzen an "+m.email+" gesendet · Bitte auch den Spam-Ordner prüfen.");
+      toast&&toast("Link zum Passwort-Setzen an "+m.email+" übergeben · Kommt nichts an: Spam-Ordner prüfen.");
       await loadKonten();
-    }catch(e){toast&&toast(e.message,"warn");if(e&&e.frist)loadKonten();}
+    }catch(e){setBusyK("");if(await andererWeg({fehler:e,konto:isAdmin?accOf(m):null,email:m.email,frage,resetPw}))return;toast&&toast(e.message,versandTon(e));if(e&&e.frist)loadKonten();}   // P6 23.12 : pas parti → « Reset » proposé ici
     setBusyK("");};
   // M3 konto-fix 1208 (B2 · G4) — RÉACTIVER d'ici. Un compte ⛔ n'avait, à cet écran, que Reset
   // et Löschen ; le Wiedereintritt finissait dans l'impasse. Le serveur refuse une fiche sortie.
@@ -679,7 +679,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         wieder.length?`${wieder.length}× ${tt("Erneut senden")}`:"",
         einladbare.map(m=>m.name||m.email).join(", ")].filter(Boolean).join(" · "),
       okLabel:tt("Senden")}))return;
-    const geschafft=[];const gescheitert=[];let limit=false;
+    const geschafft=[];const gescheitert=[];let limit=false;const wache=serienWache();
     for(let i=0;i<einladbare.length;i++){
       const m=einladbare[i];
       setSammelLauf({gesamt:einladbare.length,fertig:i,name:m.name||m.email});
@@ -694,23 +694,23 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           Le serveur trace aussi l'appel direct à l'API et setRole/setDroles.
           Qui, quand, avant → après : lus par le serveur (auth.uid, profil).
           Banc : src/__tests__/audit-appjsx-20261104/aud-appjsx-queue.test.js */
-        geschafft.push(m.name||m.email);
+        geschafft.push(m.name||m.email);wache.geschafft();
       }catch(e){
         // La limite d'envoi ARRÊTE la série : continuer brûlerait les autres
         // sans qu'aucun courriel ne parte, et la trace dirait qu'ils ont été
         // invités. Les suivants restent « einladbar » — le même bouton les
         // reprendra, sans redemander ceux qui sont déjà partis.
         if(e&&e.grund==="versand_limit"){limit=true;break;}
-        gescheitert.push(`${m.name||m.email} (${(e&&e.message)||"?"})`);
+        gescheitert.push(`${m.name||m.email} (${wache.gescheitert(e)})`);if(wache.aus())break;   // P6 23.12
       }
     }
     setSammelLauf(null);
     await loadKonten();
     const rest=einladbare.length-geschafft.length-gescheitert.length;
-    const stueck=[`${geschafft.length}/${einladbare.length} ${tt("gesendet")}`];
+    const stueck=[`${geschafft.length}/${einladbare.length} ${tt("an den E-Mail-Server übergeben")}`,...wache.satz(rest)];
     if(limit)stueck.push(`⏸ ${tt("Versand-Limit erreicht")} — ${rest} ${tt("offen")}`);
     if(gescheitert.length)stueck.push(`⚠ ${gescheitert.join(" · ")}`);
-    toast&&toast(stueck.join(" · "),limit||gescheitert.length?"warn":undefined);};
+    toast&&toast(stueck.join(" · "),wache.aus()?"err":limit||gescheitert.length?"warn":undefined);};
   const resetPw=async(acc)=>{if(!acc||!acc.id){toast&&toast("Noch kein Konto — zuerst einladen.","warn");return;}
     // 04.09.2026, règle (1) — A1-39. Le geste coupe IMMÉDIATEMENT l'accès de
     // quelqu'un : son ancien mot de passe ne vaut plus rien à la seconde même.

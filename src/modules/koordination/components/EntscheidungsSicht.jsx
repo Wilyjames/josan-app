@@ -33,10 +33,10 @@
 //  Les styles vivent dans le bloc nommé « ANKER-D4-ENTSCHEIDUNGSSICHT » de
 //  `src/styles.js`, sur les jetons de P0 (`docs/DESIGN-PREMIUM.md`).
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { faktZeichen } from "../faktZeichen.js";
 import { clean } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
-import { DROLE_IC, DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
 import { NICHT_GEMESSEN, regelVon } from "../../../lib/entscheidungen.js";
 import { zielMitAnker } from "../sichten.js";
 
@@ -66,7 +66,7 @@ const tagText = (iso) => {
   return Number.isNaN(d.getTime()) ? String(iso) : dateLabel(d);
 };
 
-const rolleText = (r) => `${DROLE_IC[r] || ""} ${tt(DROLE_LABEL[r] || r || "")}`.trim();
+const rolleText = (r) => tt(DROLE_LABEL[r] || r || "");   // A6 (23.12.) : le nom seul ; « ✅ LN-Management » se lisait « fait »
 
 /** Une valeur absente s'ÉCRIT, elle ne se devine pas (n°450 : `null` ≠ `[]`). */
 function Wert({ wert }) {
@@ -98,6 +98,7 @@ export function EntscheidungsZeile({ e, profil, istErreichbar, onOeffnen, kompak
   const chip = SCHWERE_CHIP[e.schwere] || SCHWERE_CHIP.info;
   const { view, anker } = zielMitAnker(e, profil);
   const erreichbar = !!(view && istErreichbar(view));
+  const regel = regelVon(e.regel) || {}, mehrere = e.anzahl > 1 ? tt("mehrere, siehe Liste") : "";   // A6 (23.12.) : ein Fakt des Servers bringt weder Verantwortlichen noch Auswirkung mit ; seine Regel kennt beide
   const kannGehen = !e.nichtGemessen && erreichbar && typeof onOeffnen === "function";
 
   return (
@@ -109,13 +110,13 @@ export function EntscheidungsZeile({ e, profil, istErreichbar, onOeffnen, kompak
     >
       <div className="kf-item-h">
         <b className="kf-item-t">
-          <span aria-hidden="true">{e.ic}</span> {tt(e.text)}
+          <span aria-hidden="true">{faktZeichen(e.ic)}</span> {tt(e.text)}
           {e.anzahl > 1
             ? <span className="d4-zahl" title={tt("Betroffene Fälle")}>{e.anzahl}</span>
             : null}
         </b>
         <span className="grow" />
-        <span className={`kf-chip ${chip.klasse}`}>{tt(chip.label)}</span>
+        <span className={`kf-chip ${chip.klasse}`}>{tt(e.schwere === "info" && !e.nichtGemessen ? "Hinweis" : chip.label)}</span>
         <button
           type="button"
           className="btn-ghost sm no-print"
@@ -144,14 +145,14 @@ export function EntscheidungsZeile({ e, profil, istErreichbar, onOeffnen, kompak
         ? null
         : (
           <dl className="d4-gitter">
-            <Paar dt="Baustelle"><Wert wert={e.baustelle} /></Paar>
+            <Paar dt="Baustelle"><Wert wert={e.baustelle || mehrere} /></Paar>
             <Paar dt="Schicht">
               {e.sid
                 ? <span className="d4-mono">{e.sid}{e.tag ? ` · ${tagText(e.tag)}` : ""}</span>
-                : <Wert wert={e.tag ? tagText(e.tag) : ""} />}
+                : <Wert wert={e.tag ? tagText(e.tag) : mehrere} />}
             </Paar>
             <Paar dt="Frist"><Wert wert={e.frist ? tagText(e.frist) : ""} /></Paar>
-            <Paar dt="Verantwortlich"><span className="d4-w">{rolleText(e.besitzer)}</span></Paar>{e.person ? <Paar dt="Person"><Wert wert={e.person} /></Paar> : null}   {/* P016-F4 : la carte dit QUI */}
+            <Paar dt="Verantwortlich"><Wert wert={rolleText(e.besitzer || regel.besitzer)} /></Paar>{e.person ? <Paar dt="Person"><Wert wert={e.person} /></Paar> : null}   {/* P016-F4 : la carte dit QUI */}
             <Paar dt="Nachweis">
               {e.beleg && e.beleg.schicht
                 ? (
@@ -165,7 +166,7 @@ export function EntscheidungsZeile({ e, profil, istErreichbar, onOeffnen, kompak
                 : <Wert wert="" />}
             </Paar>
             <Paar dt="Auswirkung">
-              <span className="d4-w">{tt(IMPAKT_LABEL[e.impakt] || e.impakt)}</span>
+              <Wert wert={tt(IMPAKT_LABEL[e.impakt || regel.impakt] || e.impakt || "")} />
             </Paar>
           </dl>
         )}
@@ -252,7 +253,7 @@ export default function EntscheidungsSicht({
                 <span key={e.id} className="kf-chip grau d4-stumm-chip"
                   data-entscheidung={e.id} data-regel={e.regel}
                   title={tt("Die Quelle dieser Regel hat in diesem Durchlauf nicht geantwortet.")}>
-                  {e.ic} {tt(r ? r.text : e.text)}
+                  {faktZeichen(e.ic)} {tt(r ? r.text : e.text)}
                 </span>
               );
             })}

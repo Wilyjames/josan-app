@@ -184,6 +184,20 @@ export function betraDbLesen(roh, { gestrichen = null, lfErweitert = false } = {
       ohneModus = [];
       return true;
     };
+    // Les heures d'une nuit : « 00:30 bis 04:30 » tombe APRÈS minuit, le jour du matin ; « 21:00 bis 23:30 » avant, le jour du soir.
+    const uhrSetzen = (f, uhr) => {
+      f.vonZeit = uhr ? uhr.a : null; f.bisZeit = uhr ? uhr.e : null;
+      if (!f.nacht || !uhr || !uhr.a || !uhr.e || uhr.e <= uhr.a) return;
+      const { n1, n2 } = f.nacht;
+      if (uhr.a < "12:00") { f.vonDatum = n1.bis; f.bisDatum = n2.bis; } else { f.vonDatum = n1.von; f.bisDatum = n2.von; }
+    };
+    // Une période du tant au tant, puis « jeweils von … bis … » : chaque jour ces heures-là, pas d'un bout à l'autre.
+    const taeglichAus = (f, uhr) => {
+      f.art = "taeglich"; f.vonZeit = uhr.a; f.bisZeit = uhr.e;
+      // De nuit : le dernier début est la veille du dernier matin.
+      if (uhr.e <= uhr.a && f.bisDatum > f.vonDatum) f.bisDatum = new Date(Date.parse(`${f.bisDatum}T00:00:00Z`) - 86400000).toISOString().slice(0, 10);
+    };
+    let spannen = [];
     const zeiten = (z) => { const m = RE_UHR.exec(z); return m ? { a: uhrzeit(m[1]), e: uhrzeit(m[2]), rest: z.slice(m.index + m[0].length) } : null; };
     for (const z of t.zeilen) {
       const jahr = jahrBerichtigen(z.replace(/^[-–•]\s*/, ""));
@@ -202,7 +216,8 @@ export function betraDbLesen(roh, { gestrichen = null, lfErweitert = false } = {
         if (!n1 || !n2 || n1.von > n2.von) { zweifel(z, "betra_zeitangabe_unsicher", { rubrik: t.nr }); continue; }
         if (!tagePassen(m[6], [n1.von, n1.bis]) || !tagePassen(m[12], [n2.von, n2.bis])) { zweifel(z, "betra_wochentag_passt_nicht", { rubrik: t.nr }); continue; }
         if (!inGeltung(n1.von, n2.bis)) { zweifel(z, "betra_sperrzeit_ausserhalb_geltung", { rubrik: t.nr }); continue; }
-        const f = neu({ art: "taeglich", vonDatum: n1.von, bisDatum: n2.von, vonZeit: uhr ? uhr.a : null, bisZeit: uhr ? uhr.e : null, modus: null });
+        const f = neu({ art: "taeglich", vonDatum: n1.von, bisDatum: n2.von, vonZeit: null, bisZeit: null, modus: null, nacht: { n1, n2 } });
+        uhrSetzen(f, uhr);
         if (!uhr) warten.push(f);
         modus(kern);
       } else if ((m = RE_NACHT.exec(kern))) {
@@ -213,24 +228,30 @@ export function betraDbLesen(roh, { gestrichen = null, lfErweitert = false } = {
         if (!tagePassen(m[6], [n.von, n.bis])) { zweifel(z, "betra_wochentag_passt_nicht", { rubrik: t.nr }); continue; }
         if (!inGeltung(n.von, n.bis)) { zweifel(z, "betra_sperrzeit_ausserhalb_geltung", { rubrik: t.nr }); continue; }
         // Une nuit : du soir au matin ; si les deux heures sont du même côté de minuit, le jour suit l'heure.
-        const f = neu({ art: "durchgehend", vonDatum: n.von, bisDatum: n.bis, vonZeit: uhr ? uhr.a : null, bisZeit: uhr ? uhr.e : null, modus: null });
-        if (uhr && uhr.a && uhr.e && uhr.e > uhr.a) { if (uhr.a < "12:00") f.vonDatum = n.bis; else f.bisDatum = n.von; }
+        const f = neu({ art: "durchgehend", vonDatum: n.von, bisDatum: n.bis, vonZeit: null, bisZeit: null, modus: null, nacht: { n1: { von: n.von, bis: n.bis }, n2: { von: n.von, bis: n.bis } }, eine: true });
+        uhrSetzen(f, uhr);
         if (!uhr) warten.push(f);
         modus(kern);
       } else if (RE_SPANNE.test(kern)) {
         zeitGesehen = true;
         const s = spanne(kern);
-        if (!s.von || !s.bis || s.von > s.bis || RE_ZEITWERT.test(s.rest)) { zweifel(z, "betra_zeitangabe_unsicher", { rubrik: t.nr }); continue; }
+        const jeweils = s.von && s.bis && s.von <= s.bis && /^[,;\s]*(?:täglich|jeweils)\b/i.test(s.rest) ? zeiten(s.rest) : null;
+        // « täglich », « jeweils nachts » sans heures lisibles : ce n'est PAS une fermeture d'un bout à l'autre.
+        const nurTeile = /\b(?:täglich|jeweils|nachts|tagsüber|werktags|nur)\b/i.test(s.rest) && !jeweils;
+        if (!s.von || !s.bis || s.von > s.bis || (!jeweils && RE_ZEITWERT.test(s.rest)) || nurTeile) { zweifel(z, "betra_zeitangabe_unsicher", { rubrik: t.nr }); continue; }
         if (s.klammern.some(([k, d]) => !tagePassen(k, [d]))) { zweifel(z, "betra_wochentag_passt_nicht", { rubrik: t.nr }); continue; }
         if (!inGeltung(s.von, s.bis)) { zweifel(z, "betra_sperrzeit_ausserhalb_geltung", { rubrik: t.nr }); continue; }
-        neu({ art: "durchgehend", vonDatum: s.von, vonZeit: s.vonZeit, bisDatum: s.bis, bisZeit: s.bisZeit, modus: null });
-        modus(s.rest);
+        const f = neu({ art: "durchgehend", vonDatum: s.von, vonZeit: s.vonZeit, bisDatum: s.bis, bisZeit: s.bisZeit, modus: null });
+        if (jeweils) taeglichAus(f, jeweils); else spannen.push(f);
+        modus(jeweils ? jeweils.rest : s.rest);
+        continue;
       } else if (/^am\s+\d{1,2}\.\d{1,2}\.\d{2,4}/i.test(kern)) {
         zeitGesehen = true;
         const uhr = zeiten(kern);
         const kopf = uhr ? kern.slice(0, RE_UHR.exec(kern).index) : kern;
         const tage = [...kopf.matchAll(RE_TAG)].map((x) => ({ d: iso(x[1], x[2], x[3]), klammer: x[4] }));
-        if (!tage.length || tage.some((x) => !x.d) || /\d{4}\s+\d{4}/.test(kopf)) { zweifel(z, "betra_zeitangabe_unsicher", { rubrik: t.nr }); continue; }
+        // « am 10.03. bis 12.03. » : deux jours ou une période ? Le jour du milieu ne se perd pas en silence.
+        if (!tage.length || tage.some((x) => !x.d) || /\d{4}\s+\d{4}/.test(kopf) || /\d{4}(?:\s*\([^)]*\))?\s*(?:bis|–|-)\s*(?:zum\s*)?\d{1,2}\./i.test(kopf)) { zweifel(z, "betra_zeitangabe_unsicher", { rubrik: t.nr }); continue; }
         if (tage.some((x) => !tagePassen(x.klammer, [x.d]))) { zweifel(z, "betra_wochentag_passt_nicht", { rubrik: t.nr }); continue; }
         if (tage.some((x) => !inGeltung(x.d, x.d))) { zweifel(z, "betra_sperrzeit_ausserhalb_geltung", { rubrik: t.nr }); continue; }
         for (const x of tage) {
@@ -240,9 +261,19 @@ export function betraDbLesen(roh, { gestrichen = null, lfErweitert = false } = {
         modus(uhr ? uhr.rest : "");
       } else if (warten.length && /^(?:jeweils\s+)?von\s+\d/i.test(kern) && zeiten(kern)) {
         const uhr = zeiten(kern);
-        for (const f of warten) { f.vonZeit = uhr.a; f.bisZeit = uhr.e; }
+        for (const f of warten) uhrSetzen(f, uhr);
         warten = [];
         modus(uhr.rest);
+      } else if (spannen.length && /^(?:jeweils|täglich)\b/i.test(kern) && zeiten(kern)) {
+        const uhr = zeiten(kern);
+        for (const f of spannen) taeglichAus(f, uhr);
+        spannen = [];
+        modus(uhr.rest);
+      } else if (spannen.length && /^(?:jeweils|täglich|nachts|nur)\b/i.test(kern)) {
+        // Des heures par jour, mais illisibles : la période ne reste pas « durchgehend ».
+        for (const f of spannen) { f.art = null; f.vonZeit = null; f.bisZeit = null; }
+        spannen = [];
+        zweifel(z, "betra_zeitangabe_unsicher", { rubrik: t.nr });
       } else if (RE_ARBEITSZEIT.test(kern)) {
         zeitGesehen = true;
         const a = betra.arbeitszeit;

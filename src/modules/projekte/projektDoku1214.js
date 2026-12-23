@@ -24,7 +24,7 @@ import { weekEinsaetze, niemandVorOrt, zusatzNormalisieren, hinweisFuer } from "
 import { dayDate, berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { clean, zahlAusDe } from "../../lib/format.js";
 import { gehoertZuProjekt } from "./logic.js";
-import { losCode } from "./nachtragModell.js";
+import { losCode } from "./nachtragModell.js"; import { betreffAnzeige } from "./kandidatenGruppen.js";
 import { stundenText } from "../tagesbericht/logic.js";   // DOKFIX (14.12) : le formateur de la maison, « 7,5 Std. » (jamais « h »)
 
 export const PROJEKT_DOKU_SCHALTER = "projekte:dokumentation_1214";
@@ -282,6 +282,12 @@ export function zonenNorm(zonen) {
   return out.length ? out : ZONEN_STANDARD.map((z) => ({ ...z }));
 }
 
+/** Ajoute une zone sous un identifiant libre (P1, 23.12 : k1, k3 + une neuve ne donne pas deux k3). */
+export function zoneDazu(zonen, funktion) {
+  const da = new Set((zonen || []).map((z) => z.zone)); let i = (zonen || []).length + 1; while (da.has(`k${i}`)) i += 1;
+  return [...(zonen || []), { zone: `k${i}`, funktion }];
+}
+
 /** Les fassungen enregistrées d'UNE Baustelle et d'UNE KW : la vivante (ou null) et l'historique (ersetzt). */
 export function dokuStand(liste, { baustelle, kw }) {
   const meine = (Array.isArray(liste) ? liste : []).filter((d) => d && d.baustelle === baustelle && d.kw === kw)
@@ -364,7 +370,7 @@ export function dokuDokument(inhalt, { id = null, unterschriften = [], erstelltA
       material: leer((I.material || []).map((m) => ({ name: zelle(m.name), menge: String(m.menge).replace(".", ","), einheit: zelle(m.einheit), tage: zelle(m.tage) })), "name"),
       bautagebuch: leer((I.bautagebuch || []).map((x) => ({ datum: d(x.datum), text: zelle(x.text) })), "text"),
       leistungsnachweise: leer((I.leistungsnachweise || []).map((x) => ({ datum: `${x.tag} ${d(x.datum)}`, schicht: zelle(x.schicht), stand: zelle(x.stand) })), "schicht"),
-      nachtraege: leer((I.nachtraege || []).map((x) => ({ nr: zelle(x.nr), betreff: zelle(x.betreff), status: zelle(x.status) })), "betreff"),
+      nachtraege: leer((I.nachtraege || []).map((x) => ({ nr: zelle(x.nr), betreff: zelle(betreffAnzeige(x.betreff)), status: zelle(x.status) })), "betreff"),
       abweichungen: leer((I.abweichungen || []).map((x) => ({ datum: `${x.tag} ${d(x.datum)}`, name: zelle(x.name), grund: zelle(x.grund) })), "name"),
     },
     // Wortlaut 218/260 : seules les signatures DESSINÉES par une personne ; nom en clair et fonction sur la ligne

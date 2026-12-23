@@ -153,6 +153,7 @@ describe("④ l'inverse", () => {
     expect(vorher).toBeGreaterThan(0);
     // INV (13.12) : 730700 est posée par-dessus → 55000, rien d'écrit ; puis l'ordre inverse strict : 730700⁻¹, puis 730000⁻¹
     const em = async () => (await H.q("select md5(prosrc) m from pg_proc where proname = 'zwilling_ereignis_melden'"))[0].m;
+    await W.exec(lies("supabase/rollback/20261223623000_zwilling_fakten_melden_auf_einmal_1223_inverse.sql"));   // SRV2-SCHNELL (23.12) posée par-dessus R8 : son inverse d'abord
     if (fs.existsSync(path.join(process.cwd(), "supabase/rollback/20261218200000_v2_ueberwachung_inverse.sql"))) await W.exec(lies("supabase/rollback/20261218200000_v2_ueberwachung_inverse.sql"));   // R8 (18.12) posée par-dessus : son inverse d'abord
     if (fs.existsSync(path.join(process.cwd(), `supabase/migrations/${NACH}.sql`))) {
       const davor = await em();

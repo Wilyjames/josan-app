@@ -327,7 +327,7 @@ function aufgabeVon(e, profil, aufschub) {
   const regel = text(e.regel);
   const ziel = zielMitAnker(e, profil);
   const bedingung = abschlussVon(regel);   // SMART CH7
-  const verantwortlich = text(e.besitzer) || null;
+  const verantwortlich = text(e.besitzer) || text((regelVon(regel) || {}).besitzer) || null;   // A6 (23.12.) : ein Fakt des Servers bringt keinen Verantwortlichen mit ; seine Regel kennt ihn
   const frist = text(e.frist) || null;
   return {
     id: e.id,

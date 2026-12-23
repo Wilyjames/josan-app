@@ -59,3 +59,11 @@ describe("PJ2 — le registre se retient tant que le plan est le même", () => {
     expect(baustellenRegister({ weeks: null })).toEqual([]);
   });
 });
+
+describe("P1-PROJEKTE (23.12.2026) — les semaines d'une Baustelle se suivent dans le temps", () => {
+  it("août avant novembre, Nouvel An compris (en texte, « 02.11 » passait avant « 31.08 »)", () => {
+    const tags = ["28.12-03.01.27", "02.11-08.11.26", "04.01-10.01.27", "31.08-06.09.26"];
+    const reg = baustellenRegister({ weeks: tags.map((t) => woche(t, "", "P1-Nord", "A-7009")) });
+    expect(reg[0].eintraege[0].wochen).toEqual(["31.08-06.09.26", "02.11-08.11.26", "28.12-03.01.27", "04.01-10.01.27"]);
+  });
+});

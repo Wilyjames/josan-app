@@ -62,6 +62,7 @@ export default function ZieleDesTages({ drole = "", welt = null, bericht = null,
             <li key={a.id} className="tb-auftrag-karte tb-auftrag-karte--vertretung" data-aktion={a.id}>
               <p className="tb-auftrag-titel">{`${i + 1}. `}{tt(a.text)}</p>
               <p className="tb-auftrag-meta">
+                {a.ort ? <span>{a.ort}</span> : null}
                 {faelleText(a.anzahl) ? <span>{faelleText(a.anzahl)}</span> : null}
                 {stundenText(a.stunden, a.geschaetzt) ? <span>{stundenText(a.stunden, a.geschaetzt)}</span> : null}
               </p>

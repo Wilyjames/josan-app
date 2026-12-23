@@ -661,13 +661,13 @@ export function stueckliste(blatt, profilWahl, optionen = {}) {
     const entfernungM = zentraleKm != null && istZahl(s.beginnKm) ? Math.abs(meter(s.beginnKm) - meter(zentraleKm))
       : istZahl(s.annaeherungsstreckeM) && istZahl(blatt.ausdehnungM) ? s.annaeherungsstreckeM + blatt.ausdehnungM : null;
     return {
-      seite, gleis: s.gleis ?? null, km: s.beginnKm ?? null, art: blatt.einschaltArt, entfernungZurZentraleM: entfernungM,
+      seite, gleis: s.gleis ?? null, km: s.beginnKm ?? null, art: blatt.einschaltArt, entfernungZurZentraleM: entfernungM, ...(zentraleKm == null && entfernungM != null ? { entfernungHoechstens: true } : {}),
       detektoren: technisch ? jeEin : 0, handschalter: technisch ? 0 : 1,
     };
   });
   // Les itinéraires par aiguilles (weichen.js, einschaltstellenVon) : un point de plus chacun.
   for (const z of Array.isArray(optionen.zusatzEinschaltstellen) ? optionen.zusatzEinschaltstellen : []) {
-    const km = istZahl(z.km) ? z.km : null;
+    const km = istZahl(z.km) ? z.km : istZahl(z.beginnKm) ? z.beginnKm : null;
     einschaltstellen.push({
       seite: ["links", "rechts"].includes(z.seite) ? z.seite : "links", gleis: z.name ?? null, fahrweg: z.fahrweg ?? null, km, art: blatt.einschaltArt,
       entfernungZurZentraleM: zentraleKm != null && km != null ? Math.abs(meter(km) - meter(zentraleKm)) : null,

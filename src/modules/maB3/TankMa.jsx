@@ -10,7 +10,7 @@ import { werkstattText } from "./werkstattText.js"; import { tasteKlick } from "
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
 import { euro } from "../../lib/format.js";
 import { useKraftstoff, useFahrzeuge } from "../kraftstoff/hooks.js";
-import { statusInfo, anfrageZeitpunkt, belegFehlt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../kraftstoff/logic.js"; import { tagAbsageAn, fahrtenAbgesagtDer, absageText } from "../kraftstoff/tagAbsage.js";   // T45.2 (AUS kraftstoff:tag_absage_grund_1119)
+import { statusInfo, anfrageZeitpunkt, belegFehlt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../kraftstoff/logic.js"; import { tagAbsageAn, fahrtenAbgesagtDer, absageText } from "../kraftstoff/tagAbsage.js"; import { WARTET_AUF_NETZ } from "../kraftstoff/offlineWartend.js";   // T45.2 (AUS kraftstoff:tag_absage_grund_1119)
 import { useMeineWoche } from "../kraftstoff/components/VerbrauchMeineWoche.jsx"; import { MeineKraftstoffWochen } from "../kraftstoff/components/KraftstoffDossier.jsx"; // M2.reste-non-fait : Wortlaut 523 ① (collé)
 import { meineWocheKacheln, kwLabel } from "../kraftstoff/meineWoche.js";
 import { tankUebersicht, anfrageTitel, anfrageBetrag, zurAnfrageScrollen } from "../kraftstoff/tankHeld.js";
@@ -49,7 +49,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   const n = u.fehlt.length; const P = tankPremiumAn();   // HOTFIX 14.12 : AUS = l'écran d'hier
   const mw = useMeineWoche({ me, name, sd });
   const kacheln = meineWocheKacheln(mw.z);
-  const pruef = anfragen.find((x) => x.status === "eingereicht");
+  const pruef = anfragen.find((x) => x.status === "eingereicht" && !x.offlineWartend);   // MA-TELEFON 23.12 : une demande encore sur le téléphone n'est pas « in Prüfung »
   const wocheLead = mw.weeksQ.isError || mw.fehler ? "Dieser Bereich konnte nicht geladen werden."
     : !mw.weeksQ.data ? "Keine Woche im Plan."
       : mw.laedt ? "Wird geladen …"
@@ -234,7 +234,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                           {anfrageTitel(a)}
                         </b>
                         <span className={"mx-mst " + (a.zurueckgezogen ? "" : (STATUS_KLASSE[a.status] || ""))}>
-                          {a.zurueckgezogen ? "zurückgezogen" : st.label}
+                          {a.zurueckgezogen ? "zurückgezogen" : a.offlineWartend ? "⏳ " + WARTET_AUF_NETZ : st.label}
                         </span>
                       </span>
                       <small>

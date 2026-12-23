@@ -22,11 +22,11 @@ import process from "node:process";
 import { MA_FAUL } from "../../../../scripts/lib/ma-vorrat.mjs";
 
 const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
-const MA_FUNKTIONEN = ["MA", "MaAntraege", "MaChat"];
+const MA_FUNKTIONEN = ["MA", "MaAntraege", "MaChat", "MaStunden", "MaUnterkunftPanel", "MaFahrgemeinschaftPanel", "MaFahrzeugPanel"];
 
 function faulImMa() {
   const faul = {};
-  for (const m of APP.matchAll(/const ([A-Za-z0-9_]+)=faul\(\(\)=>import\("\.\.\/([^"]+)"\)\)/g)) faul[m[1]] = "src/" + m[2];
+  for (const m of APP.matchAll(/const ([A-Za-z0-9_]+)=faul\(\(\)=>import\("\.\.\/([^"]+)"\)/g)) faul[m[1]] = "src/" + m[2];
   const benutzt = new Set();
   for (const f of MA_FUNKTIONEN) {
     const i = APP.search(new RegExp("\\nfunction " + f + "\\("));
