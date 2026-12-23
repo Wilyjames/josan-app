@@ -1,0 +1,44 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/kosten.js b/docs/plan-1217/planspiel-direkt-1223/seite/kosten.js
+index 8311cf68e40..2dd0f0a84f2 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/kosten.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/kosten.js
+@@ -20,8 +20,10 @@ const KOSTEN = (() => {
+   /* Was in der Fahrtregel der App fehlt. Ein fehlender Wert ist kein 0 € ; die Probe „Der Kraftstoffpreis fehlt“ wirkt genauso. */
+   const satz = T.regel === 'km_satz', tarifFehlt = () => (Z.geldSicht === false ? 'Beträge verdeckt' : satz ? (T.kmSatz == null ? 'Betrag je Kilometer fehlt' : '') : AN.ohnePreis || T.preis == null ? 'Kraftstoffpreis fehlt' : T.verbrauch == null ? 'Verbrauch fehlt' : T.toleranz == null ? 'Zuschlag für Umwege fehlt' : '');
+   const betrag = km => (tarifFehlt() ? null : satz ? r2(km * T.kmSatz) : r2(km * (1 + T.toleranz / 100) * T.verbrauch / 100 * T.preis));
++  /* Standardwerte der App (standardwerte:rechnen_1223): nur wenn die App sie mitschickt ; deine Annahme und ein bezahlter Preis gehen vor */
++  const STDW = Z.standard || {}, wechselPreis = () => AN.geld.wechsel ?? STDW.fahrzeug ?? null;
+   /* Preis je Nacht: deine Annahme ; sonst der zuletzt bezahlte Preis, den die App bei dieser Baustelle oder in ihrer Nähe kennt ; sonst fehlt er */
+-  const bettPreis = b => (AN.geld.bett != null ? { eur: AN.geld.bett, art: 'annahme' } : NACHT.has(b) ? { eur: NACHT.get(b)[1], art: 'app', t: ['zuletzt bezahlt', NACHT.get(b)[2]].filter(Boolean).join(', ') } : { eur: null, art: 'fehlt' });
++  const bettPreis = b => (AN.geld.bett != null ? { eur: AN.geld.bett, art: 'annahme' } : NACHT.has(b) ? { eur: NACHT.get(b)[1], art: 'app', t: ['zuletzt bezahlt', NACHT.get(b)[2]].filter(Boolean).join(', ') } : STDW.nacht != null ? { eur: STDW.nacht, art: 'standard', t: 'Standardwert' } : { eur: null, art: 'fehlt' });
+   /* Entfernung (einfach): deine Annahme ; sonst aus den eigenen Tankanfragen der Person ; sonst das Mittel der Kollegen zu dieser Baustelle (geschätzt) ; sonst fehlt sie */
+   const strecke = (p, b) => (AN.geld.km[p + '|' + b] != null ? { km: AN.geld.km[p + '|' + b], art: 'annahme' } : KM.has(p + '|' + b) ? { km: KM.get(p + '|' + b), art: 'eigen' } : KMM.has(p + '|' + b) ? { km: KMM.get(p + '|' + b), art: 'gemessen' } : JE.has(b) ? { km: med(JE.get(b)), art: 'geschaetzt', n: JE.get(b).length } : { km: null, art: 'fehlt' });
+   const kostenNie = () => !Z.geldFehlt || Z.geldFehlt.some(t => /^Kosten.*nicht gelesen/.test(t));
+@@ -48,14 +50,14 @@ const KOSTEN = (() => {
+     /* Eine Schicht, die nicht mehr zu erreichen ist (ANFAHRT.zuSpaet), kostet nichts: Niemand fährt hin. Dieselbe Regel in schnell(). */
+     for (const s of x.wahl) { if (ANFAHRT.zuSpaet(s)) continue; for (const q of s.bes) { const k = q.p + '|' + s.b; if (!grp.has(k)) grp.set(k, { p: q.p, b: s.b, bn: s.bn, n: 0, erst: s.von }); grp.get(k).n++; } if (s.fz && s.fz.art !== 'bleibt') { wechselS++; wagen.add(s.fz.f); } }
+     /* Ein Fahrzeugwechsel hat in der App keinen Preis. Nimmst du einen an (Probe), zählt er einmal je Fahrzeug, das wechselt. Ohne ihn bleibt der Posten offen, nie 0 €. */
+-    const wechsel = wagen.size, wp = AN.geld.wechsel, wechselEur = wechsel && wp != null ? r2(wechsel * wp) : null, wechselOhne = wp == null ? wechsel : 0;
+-    const z = []; let sprit = 0, km = 0, ohneKm = 0, gesch = 0, eigenA = 0, naechte = 0, ohnePreis = 0, bettSumme = 0, ohneBett = 0, bettAnnahme = 0;
++    const wechsel = wagen.size, wp = wechselPreis(), wechselEur = wechsel && wp != null ? r2(wechsel * wp) : null, wechselOhne = wp == null ? wechsel : 0;
++    const z = []; let sprit = 0, km = 0, ohneKm = 0, gesch = 0, eigenA = 0, naechte = 0, ohnePreis = 0, bettSumme = 0, ohneBett = 0, bettAnnahme = 0, bettStd = 0;
+     for (const g of grp.values()) { const w = strecke(g.p, g.b), zeit = reise(g.p, g.b).min, bett = bettNoetig(w.km, zeit), fahrten = bett ? 1 : g.n, weg = w.km == null ? null : w.km * 2 * fahrten, je = w.km == null ? null : betrag(w.km * 2), e = je == null ? null : r2(je * fahrten);
+-      if (w.km == null) ohneKm += fahrten; else { km += weg; if (w.art === 'geschaetzt') gesch += fahrten; if (w.art === 'annahme') eigenA += fahrten; if (e == null) ohnePreis += fahrten; else sprit += e; } const bp = bett ? bettPreis(g.b) : null; if (bett) { naechte += g.n; if (bp.eur == null) ohneBett += g.n; else { bettSumme += g.n * bp.eur; if (bp.art === 'annahme') bettAnnahme += g.n; } }
++      if (w.km == null) ohneKm += fahrten; else { km += weg; if (w.art === 'geschaetzt') gesch += fahrten; if (w.art === 'annahme') eigenA += fahrten; if (e == null) ohnePreis += fahrten; else sprit += e; } const bp = bett ? bettPreis(g.b) : null; if (bett) { naechte += g.n; if (bp.eur == null) ohneBett += g.n; else { bettSumme += g.n * bp.eur; if (bp.art === 'annahme') bettAnnahme += g.n; if (bp.art === 'standard') bettStd += g.n; } }
+       z.push({ ...g, bp, einfach: w.km, art: w.art, nk: w.n || 0, fahrten, km: weg, eur: e, zeit, bett, naechte: bett ? g.n : 0 }); }
+     const bettEur = naechte > ohneBett ? r2(bettSumme) : null;
+     const fehlt = [ohneKm ? zahl(ohneKm, 'Fahrt', 'Fahrten') + ' ohne Entfernung' : '', ohnePreis ? tarifFehlt() : '', ohneBett ? zahl(ohneBett, 'Nacht', 'Nächte') + ' ohne Bettpreis' : '', wechselOhne ? zahl(wechsel, 'Fahrzeugwechsel', 'Fahrzeugwechsel') + ' ohne Betrag' + (wechselS > wechsel ? ' in ' + wechselS + ' Schichten' : '') : ''].filter(Boolean);
+-    const annahmen = [bettAnnahme ? 'Bettpreis ' + zahlE(AN.geld.bett) + ' je Nacht' : '', eigenA ? zahl(eigenA, 'Fahrt', 'Fahrten') + ' mit deiner Entfernung' : '', wechselEur != null ? 'Fahrzeugwechsel ' + zahlE(wp) + ' je Fahrzeug' : ''].filter(Boolean), U = [ohneKm, ohnePreis, ohneBett, wechselOhne];
++    const annahmen = [bettAnnahme ? 'Bettpreis ' + zahlE(AN.geld.bett) + ' je Nacht' : '', bettStd ? 'Bettpreis ' + zahlE(STDW.nacht) + ' je Nacht (Standardwert)' : '', eigenA ? zahl(eigenA, 'Fahrt', 'Fahrten') + ' mit deiner Entfernung' : '', wechselEur != null ? 'Fahrzeugwechsel ' + zahlE(wp) + ' je Fahrzeug' + (AN.geld.wechsel == null ? ' (Standardwert)' : '') : ''].filter(Boolean), U = [ohneKm, ohnePreis, ohneBett, wechselOhne];
+     /* U : wie viel in jeder Art unbekannt ist (für den Vergleich ohne Beträge) */
+     return { z, eur: r2(sprit + (bettEur || 0) + (wechselEur || 0)), sprit: r2(sprit), bettEur, wechselEur, wechselS, km, ohneKm, gesch, eigenA, naechte, wechsel, ohnePreis, fehlt, annahmen, unvoll: fehlt.length > 0, fahrten: z.reduce((n, q) => n + q.fahrten, 0), U, offen: U.reduce((a, n) => a + n, 0) };
+   }
+@@ -63,7 +65,7 @@ const KOSTEN = (() => {
+      Beides zählt genau wie von(): Fahrten, Nächte, Fahrzeugwechsel. */
+   function schnell(s) {
+     const gid = new Map(), G = [], tot = s.map(ANFAHRT.zuSpaet), je = s.map((x, i) => (tot[i] ? [] : x.bes).map(q => { const k = q.p + '|' + x.b; if (!gid.has(k)) { const w = strecke(q.p, x.b), zeit = reise(q.p, x.b).min, bett = bettNoetig(w.km, zeit), e = w.km == null ? null : betrag(w.km * 2), np = bett ? bettPreis(x.b).eur : 0; gid.set(k, G.length); G.push({ e: e || 0, bett, nacht: np || 0, ohne: e == null ? 1 : 0, ohneN: np == null ? 1 : 0 }); } return gid.get(k); }));
+-    const n = new Array(G.length), fz = s.map((x, i) => (!tot[i] && x.fz && x.fz.art !== 'bleibt' ? x.fz.f : null)), wp = AN.geld.wechsel, wagen = l => { const m = new Set(); for (const i of l) if (fz[i] != null) m.add(fz[i]); return m.size; }, zaehl = l => { n.fill(0); for (const i of l) for (const g of je[i]) n[g]++; };
++    const n = new Array(G.length), fz = s.map((x, i) => (!tot[i] && x.fz && x.fz.art !== 'bleibt' ? x.fz.f : null)), wp = wechselPreis(), wagen = l => { const m = new Set(); for (const i of l) if (fz[i] != null) m.add(fz[i]); return m.size; }, zaehl = l => { n.fill(0); for (const i of l) for (const g of je[i]) n[g]++; };
+     const kost = l => { zaehl(l); let c = 0; for (let g = 0; g < G.length; g++) if (n[g]) c += (G[g].bett ? 1 : n[g]) * G[g].e + n[g] * G[g].nacht; return wp ? c + wagen(l) * wp : c; };
+     kost.offen = l => { zaehl(l); let c = 0; for (let g = 0; g < G.length; g++) if (n[g]) c += (G[g].bett ? 1 : n[g]) * G[g].ohne + n[g] * G[g].ohneN; return wp == null ? c + wagen(l) : c; };
+     /* dasselbe Schritt für Schritt (rein / raus), damit die Suche nicht jedes Mal von vorn zählt */
