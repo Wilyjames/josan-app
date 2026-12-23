@@ -3,7 +3,7 @@
 // reprennent MaterialMaBereich.jsx (mêmes fonctions de logic.js / rueckgabeTuer.js, mêmes gardes).
 // Feuilles mtUeb / mtFoto / mtArt / mtScan : pas encore convertibles (option de l'outil commun en attente) —
 // en attendant, elles ouvrent l'écran existant MaterialMaBereich (Übergabe, Foto, Rückgabe, QR-Scan).
-import { useMemo, useState } from "react";
+import { heldSatz } from "../material/heldSatz.js"; import { useMemo, useState } from "react";
 import { tt } from "../../i18n.js";
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
 import { useMaterial } from "../material/hooks.js";
@@ -93,7 +93,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           <h2>
             {"Alles im Blick."}
             <br />
-            {"Alles sauber zurück."}
+            {heldSatz({ gelesen: mat.gelesen, bei: mein.length, unterwegs: uebergaben.length, pruefung: pruefung.length })}
           </h2>
           <p className="mx-hp">
             {"Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist."}

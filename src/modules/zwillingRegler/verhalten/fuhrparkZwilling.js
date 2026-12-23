@@ -14,7 +14,7 @@
 //   · l'assurance : un véhicule dont l'assurance finit avant une Schicht planifiée.
 //  Les vues du Fuhrpark choisissent ce qu'elles montrent (Führerschein, TÜV, Schaden, Versicherung, tout).
 // ============================================================
-import { fahrzeugBedarf, BEDARF_MOTIVE } from "../../fuhrpark/planBedarf.js"; import { fuhrparkBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; import { wahrerSatz } from "../../../lib/kohaerenz1216.js"; /* FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) : « Fahrten offen » ; AUS : tel quel */   // hotfix:chiffres_ressourcen_1215 R6
+import { fahrzeugBedarf, fahrzeugVorschlaege, BEDARF_MOTIVE } from "../../fuhrpark/planBedarf.js"; import { fuhrparkBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; import { wahrerSatz } from "../../../lib/kohaerenz1216.js"; /* FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) : « Fahrten offen » ; AUS : tel quel */   // hotfix:chiffres_ressourcen_1215 R6
 
 const WOCHEN = 8;
 const RANG = ["schaden", "fahrzeug_gesperrt", "tuev", "fuehrerschein", "versicherung", "kein_fahrzeug", "plaetze", "unbekannt"];
@@ -63,16 +63,21 @@ export function fuhrparkLage({ data, mitarbeiter = [], fp = {}, heute = "" } = {
   for (const b of bedarf) {
     const tage = (b.tage || []).filter((t) => t.datum >= heute);
     if (!tage.length) continue;
-    const motive = new Set(b.motive);
+    // A4 23.12 : seuls les jours qui viennent comptent. Un lundi sans véhicule ne garde plus la semaine ouverte le mercredi.
+    const jeTag = tage.map((t) => new Set(t.motive || b.motive)), motive = new Set(jeTag.flatMap((m) => [...m]));
+    if (b.motive.includes("unbekannt")) { motive.add("unbekannt"); for (const m of jeTag) m.add("unbekannt"); }
     let sch = null;
-    for (const t of tage) {
+    for (const [i, t] of tage.entries()) {
       const f = t.fahrzeugId && fahrzeuge.find((x) => x && x.id === t.fahrzeugId);
-      if (f && f._schaden && (!f._schaden.seit || f._schaden.seit <= t.datum)) { sch = { ...f._schaden, kennzeichen: f.kennzeichen || "" }; motive.add("schaden"); motive.delete("fahrzeug_gesperrt"); }
+      if (f && f._schaden && (!f._schaden.seit || f._schaden.seit <= t.datum)) { sch = { ...f._schaden, kennzeichen: f.kennzeichen || "" }; motive.add("schaden"); motive.delete("fahrzeug_gesperrt"); jeTag[i].add("schaden"); jeTag[i].delete("fahrzeug_gesperrt"); }
       const vb = f ? versicherungBis(fp.versicherungen, f.id) : "";
-      if (vb && vb < t.datum) motive.add("versicherung");
+      if (vb && vb < t.datum) { motive.add("versicherung"); jeTag[i].add("versicherung"); }
     }
     if (!motive.size) continue;
-    out.push({ ...b, tage, von: tage[0].datum, motive: [...motive].sort((x, y) => RANG.indexOf(x) - RANG.indexOf(y)), schaden: sch });
+    const rest = { ...b, tage, von: tage[0].datum, plaetzeNoetig: Math.max(1, ...tage.map((t) => t.plaetzeNoetig || 1)) };
+    const fzTag = tage.map((t) => t.fahrzeugId && fahrzeuge.find((x) => x && x.id === t.fahrzeugId)).find(Boolean) || null;
+    if (rest.von !== b.von && ["kein_fahrzeug", "fahrzeug_gesperrt", "schaden", "tuev", "plaetze"].some((m) => motive.has(m))) rest.vorschlaege = fahrzeugVorschlaege({ bedarf: rest, fahrzeuge, zuordnungen: fp.zuordnungen || [], max: 4 });
+    out.push({ ...rest, betroffen: tage.filter((_, i) => jeTag[i].size), tageJe: Object.fromEntries([...motive].map((m) => [m, tage.filter((_, i) => jeTag[i].has(m))])), tuevBis: fzTag ? String(fzTag.tuevBis || "").slice(0, 10) : "", motive: [...motive].sort((x, y) => RANG.indexOf(x) - RANG.indexOf(y)), schaden: sch });
   }
   // un même véhicule n'est jamais proposé deux fois le même jour : chaque besoin prend le premier véhicule encore libre
   const vergeben = new Map();
@@ -84,25 +89,33 @@ export function fuhrparkLage({ data, mitarbeiter = [], fp = {}, heute = "" } = {
   return out;
 }
 
+/** Les véhicules en service sans assurance active datée : rien n'a pu être comparé au plan. */
+export function ohneVersicherungZahl(fahrzeuge, versicherungen) {
+  return (Array.isArray(fahrzeuge) ? fahrzeuge : []).filter((f) => f && f.id && !f.geloescht && !/stillgelegt|verkauft|abgemeldet/i.test(String(f.status || "")) && !versicherungBis(versicherungen, f.id)).length;
+}
+
 const SICHT = Object.freeze({
   fzfuehrerschein: ["fuehrerschein"],
   fzwartung: ["tuev"],
   fzversicherung: ["versicherung"],
   fzadac: ["schaden", "fahrzeug_gesperrt"], fzereignis: ["schaden", "fahrzeug_gesperrt"], fzprotokoll: ["schaden", "fahrzeug_gesperrt"],
 });
+/** Une personne sur trois semaines reste UNE personne (« 6 Fahrer brauchen … » en comptait trois). */
+export const personenVon = (liste) => new Set(liste.map((b) => b.maId || b.name || b.schluessel)).size;
 const TON = { schaden: "rot", tuev: "rot", fuehrerschein: "rot", fahrzeug_gesperrt: "rot", versicherung: "orange", kein_fahrzeug: "orange", plaetze: "orange", unbekannt: "info" };
 
 /** Le Befund d'une vue du Fuhrpark. `uebernehmen(b, v)` : le geste existant (zuordnenPeriode), ou null. */
-export function fuhrparkBefund({ lage = [], view = "fzliste", uebernehmen = null, darf = true, flotte = null } = {}) {
+export function fuhrparkBefund({ lage = [], view = "fzliste", uebernehmen = null, darf = true, flotte = null, ohneVersicherung = 0 } = {}) {
   const nur = SICHT[view] || null;
   const liste = lage.filter((b) => !nur || b.motive.some((m) => nur.includes(m)));
-  const zahl = (ms) => liste.filter((b) => b.motive.some((m) => ms.includes(m))).length;
+  const zahl = (ms) => personenVon(liste.filter((b) => b.motive.some((m) => ms.includes(m))));
   const vorschlagbar = liste.filter((b) => (b.vorschlaege || []).length);
   const erst = vorschlagbar[0] || null;
   const zeilen = liste.map((b) => {
     const m = (nur ? b.motive.filter((x) => nur.includes(x)) : b.motive)[0] || b.motive[0];
-    const v = (b.vorschlaege || [])[0];
-    const grund = m === "schaden" && b.schaden ? `${b.schaden.art} an ${b.schaden.kennzeichen || "dem Fahrzeug"} offen — ${b.tage.length} Fahrt${b.tage.length === 1 ? "" : "en"} neu ordnen` : FZ_MOTIVE[m] || m;
+    const v = (b.vorschlaege || [])[0], je = (b.tageJe && b.tageJe[m]) || b.tage;
+    const grund = m === "schaden" && b.schaden ? `${b.schaden.art} an ${b.schaden.kennzeichen || "dem Fahrzeug"} offen — ${b.tage.length} Fahrt${b.tage.length === 1 ? "" : "en"} neu ordnen`
+      : m === "tuev" && b.tuevBis && b.tuevBis >= b.von ? `TÜV nur bis ${kurz(b.tuevBis)} — ${je.length} von ${b.tage.length} Fahrtagen danach` : FZ_MOTIVE[m] || m;
     return {
       key: b.schluessel || `${b.name}|${b.von}`,
       tag: kurz(b.von), klein: b.tage.length > 1 ? `${b.tage.length} Tage bis ${kurz(b.tage[b.tage.length - 1].datum)}` : WT[new Date(`${b.von}T12:00:00Z`).getUTCDay()] || "",
@@ -113,15 +126,21 @@ export function fuhrparkBefund({ lage = [], view = "fzliste", uebernehmen = null
     };
   });
   const sicht = { fzfuehrerschein: "Führerscheine gegen die künftigen Schichten", fzwartung: "TÜV gegen die künftigen Schichten", fzversicherung: "Versicherungen gegen die künftigen Schichten" }[view];
+  // A4 23.12 : une vue qui ne regarde que les Schäden ne dit plus « alle Fahrten haben ein fahrbereites Fahrzeug » quand un TÜV ou un Führerschein manque.
+  const andere = nur && !liste.length ? personenVon(lage) : 0;
+  const nurSchaden = nur && nur.includes("schaden");
   return fuhrparkBefund1215({
     titel: liste.length ? `${liste.length} ${liste.length === 1 ? "Fahrt braucht" : "Fahrten brauchen"} eine Entscheidung vor der Schicht` : "Alle geplanten Fahrten der nächsten 8 Wochen sind gedeckt",
     ruhig: !liste.length,
-    ruhigText: sicht ? `${sicht}: nichts läuft vor einer geplanten Schicht ab` : "Alle geplanten Fahrten der nächsten 8 Wochen haben ein fahrbereites Fahrzeug",
+    ruhigText: nurSchaden ? "Kein offener Schaden trifft eine geplante Fahrt der nächsten 8 Wochen"
+      : view === "fzversicherung" && ohneVersicherung ? `Keine eingetragene Versicherung endet vor einer Schicht — ${ohneVersicherung} ${ohneVersicherung === 1 ? "Fahrzeug" : "Fahrzeuge"} ohne eingetragene Versicherung, nicht geprüft`
+      : sicht ? `${sicht}: nichts läuft vor einer geplanten Schicht ab` : "Alle geplanten Fahrten der nächsten 8 Wochen haben ein fahrbereites Fahrzeug",
+    ...(andere ? { ruhigSub: `${andere} Fahrer ${andere === 1 ? "braucht" : "brauchen"} aus einem anderen Grund eine Entscheidung (TÜV, Führerschein, Fahrzeug): siehe Fahrzeugliste.` } : {}),
     sub: "Aus dem Plan der nächsten 8 Wochen: Fahrzeug je Fahrer, TÜV, Führerschein und Versicherung am Fahrtag, offene Schäden. Ein freies Fahrzeug wird vorgeschlagen.",
     zahlen: [
       { n: zahl(["schaden", "fahrzeug_gesperrt"]), text: wahrerSatz("Schaden: Fahrten neu"), ton: zahl(["schaden", "fahrzeug_gesperrt"]) ? "rot" : "ok" },
       { n: zahl(["tuev", "fuehrerschein", "versicherung"]), text: "TÜV · Führerschein · Versicherung", ton: zahl(["tuev", "fuehrerschein", "versicherung"]) ? "rot" : "ok" },
-      { n: vorschlagbar.length, text: "mit Vorschlag", ton: "info" },
+      { n: personenVon(vorschlagbar), text: "mit Vorschlag", ton: "info" },
     ],
     zeilen,
     listeLabel: "Fahrten nach Dringlichkeit",

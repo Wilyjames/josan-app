@@ -166,6 +166,8 @@ describe("⑥ lot B · écrans", () => {
   });
 });
 
+// A4 (23.12) : ressourcen:zuweisen_ab_heute_1223 — deux compléments nommés de FahrzeugBedarf.jsx, retirés mot pour mot avant la comparaison.
+const ohneAbHeute = (s) => [' import { abHeute } from "../../../lib/abHeute1223.js";', " const b = abHeute(roh);   // ressourcen:zuweisen_ab_heute_1223 (AUS : l'objet reçu)"].reduce((t, k) => t.split(k).join(""), s).replace("const zuordnen = async (roh, v) => {", "const zuordnen = async (b, v) => {");
 describe("⑦ clé AUS · chaque fichier touché, ligne à ligne contre 1ec2cda549", () => {
   const DATEIEN = [
     "src/modules/tagesbericht/components/ZieleTeam.jsx", "src/modules/tagesbericht/components/LernVorschlaege.jsx",
@@ -180,7 +182,7 @@ describe("⑦ clé AUS · chaque fichier touché, ligne à ligne contre 1ec2cda5
   const TRAEGER = /keinFalschesGruen|dossierAudit|PROJEKTE_NICHT_GELESEN|durchUngelesen|nichtGelesen|versucht|gelesenZahl|stammUnbekannt|stammLage|teilGelesen|gesamtText|ohne === null|funktionen === null|fehler|A1 23\.12 : 55/;   // A1 : la bande « Wirkung » passe sous les fenêtres
   for (const d of DATEIEN) it(d, () => {
     const alt = execFileSync("git", ["show", `${PROD}:${d}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8").split("\n");
-    const neu = lies(d).split("\n");
+    const neu = ohneAbHeute(lies(d)).split("\n");
     expect(neu.length).toBe(alt.length);
     const anders = neu.map((l, i) => [i + 1, l, alt[i]]).filter(([, l, a]) => l !== a);
     expect(anders.length).toBeGreaterThan(0);

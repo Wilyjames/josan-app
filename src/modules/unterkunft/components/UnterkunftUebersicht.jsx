@@ -785,7 +785,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
             {nachfassFaellig > 0 &&
               <span className="wchip amber">{nachfassFaellig} {tt("fällig")}</span>}</div>
           <div className="sec-b">
-            <div className="hint">{tt("Alle")} {NACHFASS_STUNDEN} {tt("Stunden wird eine belegte Stelle nachgefragt: „noch aktuell?“ — eine Frage, keine Kündigung. Freie Betten fragen nichts.")}</div>
+            <div className="hint">{tt("Alle")} {NACHFASS_STUNDEN % 24 ? NACHFASS_STUNDEN : NACHFASS_STUNDEN / 24} {tt(NACHFASS_STUNDEN % 24 ? "Stunden wird eine belegte Stelle nachgefragt: „noch aktuell?“ — eine Frage, keine Kündigung. Freie Betten fragen nichts." : "Tage wird eine belegte Stelle nachgefragt: „noch aktuell?“ — eine Frage, keine Kündigung. Freie Betten fragen nichts.")}</div>
             {nachfass.map(({ u, lage }) => (
               <div key={"nf" + u.id}>
                 {lage.scharf.map((z) => (
@@ -796,12 +796,12 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                   // garde toute sa force sans les compter avec les huit autres.
                   <div key={"nf" + u.id + z.belegungId} className="drow nachfass">
                     <span className="w150"><span className={"wchip " + (z.faellig ? "amber" : "blue")}>
-                      {z.faellig ? tt("fällig") : tt("scharf")}</span></span>
+                      {z.faellig ? tt("fällig") : tt("aktuell")}</span></span>
                     <span className="grow"><b>{u.name}</b>{" "}
                       <span className="fns">{z.bett || tt("ohne Bett")} · {z.wer} · {datumDe(z.von)} → {z.bis ? datumDe(z.bis) : tt("offen")}</span></span>
                     <span className="mono b">{z.faellig
                       ? `${tt("seit")} ${datumDe(z.faelligAm)}`
-                      : `${tt("in")} ${z.tageBisFaellig} ${tt("Tagen")}`}</span>
+                      : `${tt("in")} ${z.tageBisFaellig} ${tt(z.tageBisFaellig === 1 ? "Tag" : "Tagen")}`}</span>
                     <button className="btn-ghost" data-anker="unterkunft.uebersicht.nachfassen.geste"
                       disabled={nachfassLaeuft === z.belegungId}
                       onClick={() => nachfassen(u.id, z)}>
@@ -809,7 +809,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                   </div>))}
                 {lage.stumm.length > 0 &&
                   <div className="drow nachfass">
-                    <span className="w150"><span className="wchip slate">{tt("stumm")}</span></span>
+                    <span className="w150"><span className="wchip slate">{tt("frei")}</span></span>
                     <span className="grow"><b>{u.name}</b>{" "}
                       <span className="fns">{lage.stumm.join(" · ")} — {tt("frei, keine Nachfrage")}</span></span>
                     <span className="mono b">{lage.stumm.length}</span>

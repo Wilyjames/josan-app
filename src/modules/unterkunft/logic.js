@@ -1460,9 +1460,11 @@ export function bedarfJeBaustelle({ baustelle, von, bis, eintraege = [], baustel
   //  qu'une adresse est encore à vérifier.
   // ============================================================
   const zuviel = Math.max(0, gedeckt - personen.length);
+  // A4 23.12 : qui dort DÉJÀ dans une maison de cette Baustelle. Additif : `gedeckt`, `fehlt` et les cloches restent les mêmes.
+  const mitBett = von ? bestaetigte.filter((p) => { const h = maUnterkunftAm(unterkuenfte, p.name, tag(von)) || (p.maId ? maUnterkunftAm(unterkuenfte, p.maId, tag(von)) : null); return !!h && unterkunftPasstZuBaustelle(h.unterkunft, baustelle); }) : [];
   return { baustelle, von: tag(von), bis: tag(bis),
     geplant: personen.length, bestaetigt: bestaetigte.length,
-    mitBedarf, pruefen, ohneBedarf, gedeckt, freieKapazitaet: frei, fehlt, zuviel };
+    mitBedarf, pruefen, ohneBedarf, gedeckt, freieKapazitaet: frei, fehlt, zuviel, mitBett };
 }
 
 /** n°149 — le logement est-il celui de CETTE Baustelle ?
@@ -2266,6 +2268,7 @@ export function unterkunftZusammenlegung(unterkuenfte = [], zuordnungen = [],
         ersparnisMonat: ersparnis,
         text: `${a.u.name}: ${a.score.tatsaechlich}/${a.score.kapazitaet} · ${z.u.name}: ${z.score.tatsaechlich}/${z.score.kapazitaet}`
           + (km != null ? ` · ${km} km` : "")
+          + (unterkunftPasstZuBaustelle(a.u, z.u.baustelle) ? "" : ` · verschiedene Baustellen: ${clean(a.u.baustelle)}, ${clean(z.u.baustelle)}`)   // A4 23.12 : deux maisons voisines pour deux chantiers — se dit avant de décider
           + ` — ${koepfe} Mitarbeiter passen in ${z.u.name}`
           + (ersparnis > 0 ? ` (spart ${euro(ersparnis)}/Monat)` : "") });
     }

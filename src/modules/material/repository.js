@@ -232,7 +232,7 @@ function traegerBestand(bewegungen, { artikelId, baustelle, gesamtDraussen, maId
   if (!id && !name) return null;
   const { traeger } = positionsTraeger(bewegungen, { artikelId, baustelle, menge: gesamtDraussen });
   const mein = (traeger || []).filter((t) => (id && clean(t.empfaengerId) === id)
-    || (!id && name && normName(t.name) === name));
+    || (name && (!id || !clean(t.empfaengerId)) && normName(t.name) === name));   // A4 (23.12) : une sortie SANS numéro (nom tapé, ancienne ligne) se reconnaît au nom, comme sur l'écran du Mitarbeiter — sinon sa Rückgabe était refusée « bereits zurückgebucht »
   if (!mein.length) return 0;
   return Math.round(mein.reduce((n, t) => n + (Number(t.menge) || 0), 0) * 100) / 100;
 }

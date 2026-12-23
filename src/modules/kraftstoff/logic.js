@@ -18,7 +18,7 @@ import { belegverlustPruefung } from "./plausibilitaet.js";
 // 24.09.2026 · n°453 — `berlinDatum` : la relance dit le JOUR du fait, jamais
 // son âge. Voir le pavé devant `tankbelegMahnungen`.
 import { berlinDatum, berlinTag } from "../../lib/dates.js";
-import { tagEnde } from "../../lib/ladeplan.js"; import { doppelBelege } from "./doppelbeleg.js"; import { VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; // RELECTURE LOT C (23.10) : plusieurs imports neufs sur la meme ligne, aucune ligne existante ne bouge
+import { tagEnde } from "../../lib/ladeplan.js"; import { doppelBelege } from "./doppelbeleg.js"; import { VERBRAUCH_SCHWELLE_STANDARD } from "./schwelle.js"; // RELECTURE LOT C (23.10) : plusieurs imports neufs sur la meme ligne, aucune ligne existante ne bouge
 
 // 03.09 (17 h 30) : les refus de l'entrée 76 portaient leur ADRESSE D'EXEMPLE
 // et leur « Straße + Ort » DANS la chaîne — un littéral d'un seul bloc que le
@@ -104,12 +104,20 @@ export function zuordnungZieleFreigegeben(z) {
 //  C'est la mesure que fait n'importe quel chauffeur avec un carnet.
 // ------------------------------------------------------------
 
+/** La vue du Leitstand (Beleg et Transaktion rattachés à l'Anfrage) rendue sous la forme du magasin. */
+function ausLeitstandSicht({ anfragen = [] }) {
+  const mit = (anfragen || []).filter((a) => a && a.transaktion && a.beleg);
+  return { anfragen, transaktionen: mit.map((a) => ({ ...a.transaktion, anfrageId: a.id })), belege: mit.map((a) => ({ ...a.beleg, transaktionId: a.transaktion.id })) };
+}
+
 /** Écart entre deux pleins jugé exploitable. Au-delà, un plein a été oublié
  *  (ou payé en privé) et l'intervalle mentirait — mieux vaut ne rien dire. */
 export const VERBRAUCH_MAX_KM = 2500;
 
 export function echterVerbrauch(fuelreq = {}, { preisEurL = null, fahrzeuge = [] } = {}) {
-  const S = fuelreq || {};
+  // A4 (23.12.2026) : le Leitstand et le Zwilling ne reçoivent pas le magasin mais sa vue (`leitstandAus`) — le Beleg et la
+  // Transaktion y sont RATTACHÉS à l'Anfrage, sans liste `belege`. On cherchait la liste : zéro véhicule, la section jamais montrée.
+  const S = fuelreq && !fuelreq.belege ? ausLeitstandSicht(fuelreq) : fuelreq || {};
   const anfById = new Map((S.anfragen || []).map((a) => [a.id, a]));
   const txById = new Map((S.transaktionen || []).map((t) => [t.id, t]));
   const fzById = new Map((fahrzeuge || []).map((f) => [f.id, f]));
@@ -1638,7 +1646,7 @@ export function tankbelegeLeitstand({ anfragen = [], zuordnung = {}, kaesten = [
       note: z ? (z.note || "") : "",
       // Wortlaut 24.07 : la Zuordnung affiche QUI l'a faite et QUAND.
       herkunft: herkunftText(z),
-      autoKey: auto ? auto.key : (vorschlag ? vorschlag.baustelleKey : null), autoBaustelle: auto ? auto.baustelle : (vorschlag ? vorschlag.baustelle || "" : ""),
+      autoKey: auto ? auto.key : (vorschlag ? vorschlag.baustelleKey : null), autoBaustelle: auto ? auto.baustelle : (vorschlag ? vorschlag.baustelle || "" : ""), ...(status === "auto" && auto && !(String(a.schichtId || "").startsWith(auto.key.replace("|", "_") + "_")) ? { ausZiel: true } : {}),   // A4 23.12 : rattaché par le but du trajet, pas par une Schicht
       datum: anfrageZeitpunkt(a),   // R3.4 K2 : le jour de la Schicht, pas celui du dépôt
       automatisch: status === "manuell" && !!z && (z.modus === "automatisch" || z.automatisch === true),   // R3.4 K3 : rangée sans geste humain (dépôt qui reprend les Baustellen de la demande) ; EXT-02b K3 : et la reconnaissance de la machine, une fois libérée — la source reste la machine
       status, baustelleKey, baustelle,

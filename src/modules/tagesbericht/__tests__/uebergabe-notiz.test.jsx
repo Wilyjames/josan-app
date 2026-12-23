@@ -173,7 +173,7 @@ describe("② UebergabeNotiz, rendu réel", async () => {
     expect(h).toContain("<p class=\"tb-uebergabe-hinweis\">Bitte keinen Grund der Abwesenheit angeben.</p>");
     expect(h).toMatch(/<textarea[^>]*class="tb-feld-text"[^>]*maxLength="500"/);
     expect(h).toMatch(/class="tb-uebergabe-zaehler"[^>]*>0(<!-- -->)? \/ (<!-- -->)?500</);
-    expect(h).toMatch(/<button type="button" class="tb-knopf tb-knopf-prim"[^>]*disabled=""[^>]*title="Übergabe: Text fehlt \(zum Entfernen archivieren\)"/);
+    expect(h).toMatch(/<button type="button" class="tb-knopf tb-knopf-prim"[^>]*disabled=""[^>]*title="Schreib zuerst die Notiz, dann kannst du speichern\."/);
     expect(h).not.toContain("<select");
   });
   it("banc 390 · « Speichern » refusé : le motif est aussi une ligne VISIBLE (tb-hinweis), liée par aria-describedby", () => {
@@ -182,9 +182,9 @@ describe("② UebergabeNotiz, rendu réel", async () => {
     expect(knopf).toContain('disabled=""');
     const id = (knopf.match(/aria-describedby="([^"]+)"/) || [])[1];
     expect(id, "aria-describedby sur le bouton refusé").toBeTruthy();
-    expect(h).toContain(`<p id="${id}" class="tb-hinweis" data-anker="tagesbericht.uebergabe.grund">Übergabe: Text fehlt (zum Entfernen archivieren)</p>`);
+    expect(h).toContain(`<p id="${id}" class="tb-hinweis" data-anker="tagesbericht.uebergabe.grund">Schreib zuerst die Notiz, dann kannst du speichern.</p>`);
     // le title garde le même texte (la règle de la maison)
-    expect(knopf).toContain('title="Übergabe: Text fehlt (zum Entfernen archivieren)"');
+    expect(knopf).toContain('title="Schreib zuerst die Notiz, dann kannst du speichern."');
   });
   it("titulaire avec note : le texte, « Ändern » et « Archivieren » ; la fenêtre ouverte dit « bis auf Weiteres »", () => {
     const e = EIGENE({ id: "n-9", text: "Belege im Fach.", version: 2 });

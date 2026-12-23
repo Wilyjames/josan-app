@@ -101,9 +101,9 @@ export const KOMM_REPRISE = Object.freeze({
     async (e, ctx) => { await koordinationRepository.todoOrganisation({ id: e.id, organisationDeadline: e.organisationDeadline, wer: wer(ctx) }); return { id: e.id }; },
     async (e, ctx) => { await koordinationRepository.todoOrganisationZurueckziehen({ id: e.id, wer: wer(ctx), grund: RUECK }); }),
   "km.todo.aufgabeZuweisen.aufgabeZuweisen": AUFGABE_NEU("zugewiesen"),
-  "km.todo.aufgabePruefen.aufgabePruefen": paar((c) => ({ id: txt(c.id) }),
+  "km.todo.aufgabePruefen.aufgabePruefen": { vierAugen: true, ...paar((c) => ({ id: txt(c.id) }),
     async (e, ctx) => { await koordinationRepository.todoStatus({ id: e.id, status: "geprueft", wer: wer(ctx) }); return { id: e.id }; },
-    async (e, ctx) => { await koordinationRepository.todoPruefungAufheben({ id: e.id, wer: wer(ctx), grund: RUECK }); }),
+    async (e, ctx) => { await koordinationRepository.todoPruefungAufheben({ id: e.id, wer: wer(ctx), grund: RUECK }); }) },
   "km.todo.aufgabeWiederoeffnen.aufgabeWiederoeffnen": STATUS("offen"),
   "km.todo.berichtAnDieLeitung.berichtSenden": nur(G.NAMENS),
   // ---------- dispoteam ----------

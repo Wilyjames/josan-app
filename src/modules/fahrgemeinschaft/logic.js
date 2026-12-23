@@ -230,6 +230,7 @@ export function fahrzeugEinsatzFehler(fahrzeug, { sperre = null } = {}) {
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
 import { dayDate, berlinTag, berlinInstant, berlinTeile, berlinTageDiff } from "../../lib/dates.js";
 import { naehe, plzVon, ortVon } from "../../lib/geo.js";
+import { SITZE_STANDARD, sitzplaetze } from "./sitze.js";
 // AUDIT 06.08 (JOSAN-P1-012) — la forme des Zuordnungen appartient au Fuhrpark.
 // Les deux fonctions d'ici cherchaient `z.maId` et `!z.ende` ; le Fuhrpark écrit
 // `mitarbeiterId` et `bis`. Aucune voiture de service n'était donc JAMAIS
@@ -393,15 +394,8 @@ export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
 //  disparaître des gens sans le dire ne se vérifie pas.
 // ============================================================
 
-/** Places PASSAGERS d'un véhicule (conducteur non compris). `sitze` sur la
- *  fiche prime si on la renseigne un jour ; sinon un ordre de grandeur par
- *  type. Ce sont des VALEURS PAR DÉFAUT, pas une vérité constructeur. */
-export const SITZE_STANDARD = { auto: 4, bus: 8 };
-export function sitzplaetze(fahrzeug) {
-  const s = +(fahrzeug && fahrzeug.sitze);
-  if (s > 0) return Math.floor(s);
-  return SITZE_STANDARD[clean(fahrzeug && fahrzeug.typ)] || SITZE_STANDARD.auto;
-}
+// Places PASSAGERS d'un véhicule : sitze.js (le Worker des scènes du Planspiel les lit sans toute la Fahrgemeinschaft).
+export { SITZE_STANDARD, sitzplaetze };
 
 /** AUDIT 07-B-02 (30.10.2026) — LES PLACES D'UNE FAHRT QUAND PERSONNE NE LES
  *  DIT. `+plaetze || 0` donnait 0 à un champ vide : chaque « Einsteigen »
@@ -1495,7 +1489,7 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = [], regeln = 
     bestaetigt: 0, abgelehnt: 0,
     beendet: 0, problem: 0, fahrzeugeVermieden: 0,
     geschaetzt: { km: 0, liter: 0, betrag: 0 }, bestaetigtReal: { km: 0, liter: 0, betrag: 0 },
-    auslastung: null, ablehnGruende: {}, jeBaustelle: {} };
+    auslastung: null, ablehnGruende: {}, jeBaustelle: {} }; const ohne = { geschaetzt: 0, real: 0 };   // A4 (23.12) : trajets dont la distance n'est pas connue — « 0 km » n'est pas une mesure
   let sitze = 0, besetzt = 0;
   for (const fg of fahrgemeinschaften || []) {
     if (fg.status === "Bestätigt") {
@@ -1511,11 +1505,11 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = [], regeln = 
           st.bestaetigtReal.betrag = R2_(st.bestaetigtReal.betrag + (fg.betrag || 0));
         }
       }
-      sitze += +fg.plaetze || 0;
+      if (fg.kmErsparnis == null) { ohne.geschaetzt++; if (fg.durchgefuehrt) ohne.real++; } sitze += +fg.plaetze || 0;
       besetzt += (fg.mitfahrer || []).length;
       const b = clean(fg.baustelle);
       st.jeBaustelle[b] = st.jeBaustelle[b] || { bestaetigt: 0, kmErsparnis: 0 };
-      st.jeBaustelle[b].bestaetigt++;
+      st.jeBaustelle[b].bestaetigt++; if (fg.kmErsparnis == null) st.jeBaustelle[b].ohneStrecke = (st.jeBaustelle[b].ohneStrecke || 0) + 1;
       st.jeBaustelle[b].kmErsparnis = R2_(st.jeBaustelle[b].kmErsparnis + (fg.kmErsparnis || 0));
     }
     if (fg.status === "Abgelehnt") {
@@ -1526,7 +1520,7 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = [], regeln = 
     if (fg.status === "Beendet") { st.beendet++; if (fg.durchgefuehrt) beendetErsparnisZaehlen(st, fg, R2_); } // 27.10.2026 · audit FG n°7
     if (fg.status === "Problem") st.problem++;
   }
-  st.auslastung = sitze > 0 ? Math.round(besetzt / sitze * 100) / 100 : null;
+  st.auslastung = sitze > 0 ? Math.round(besetzt / sitze * 100) / 100 : null; if (ohne.geschaetzt) st.ohneStrecke = ohne;
   // ============================================================
   //  04.11.2026 · AUD-D13-003 — LES LITRES DE L'ÉCRAN SUIVENT LA RÈGLE DE
   //  L'ÉCRAN. `liter`/`betrag` sont figés à la création de chaque trajet avec
