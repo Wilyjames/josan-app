@@ -5427,7 +5427,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « STRATEGIE_LABEL[k] (Ausgewogen, …) » — Planungsassistent › Einstellungen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64)",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:724",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:748",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5435,7 +5435,7 @@
      "geste": "einsatzsteuerung.strategieWaehlen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:724"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:748"
     },
     {
      "geste": "einsatzsteuerung.baremSpeichern",
@@ -5447,12 +5447,12 @@
      "geste": "einsatzsteuerung.relaisSchicken",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen › Prüfen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:338"
     }
    ],
    "endSignal": {
     "was": "cloche question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:338",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -5585,7 +5585,7 @@
      "geste": "einsatzsteuerung.kastenAusSatzAnlegen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:293"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:313"
     },
     {
      "geste": "einsatzsteuerung.zelleNameWaehlen",
@@ -25624,26 +25624,26 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
-    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:101"
+    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:104"
    },
    "schritte": [
     {
      "geste": "lohn.anomalienErkennen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:101",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:104",
      "beleg": "src/modules/lohn/pruefassistent.js:200"
     },
     {
      "geste": "lohn.beifahrerKopf",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:101",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:104",
      "beleg": "src/modules/lohn/pruefassistent.js:589"
     },
     {
      "geste": "lohn.pruefungMelden",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:121",
-     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:101"
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:130",
+     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:104"
     }
    ],
    "endSignal": {
