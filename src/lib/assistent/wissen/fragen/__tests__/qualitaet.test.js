@@ -5,7 +5,8 @@ import { fragenStellen } from "../index.js";
 import { welt } from "./welt.js";
 import { abweichungen } from "./welt-qualitaet.js";
 import { wochenJeBaustelle } from "../werkzeug.js";
-import { regelkreisLesen } from "../../../../entscheidungen.js";
+import { zustandSetzen, _zustandZuruecksetzen } from "../../../../../modules/zwillingZustand/zustand.js";
+import { entscheidungenFuer, regelkreisLesen } from "../../../../entscheidungen.js";
 import { nkQuellen } from "../../../../audit/nichtkonformitaeten.js";
 import { baustellenAusWochen, wochenBefunde } from "../../../../../modules/audit/mappeQuellen.js";
 const chefin = { drole: "chefin", person: { name: "Muster Chefin" } };
@@ -30,6 +31,15 @@ describe("S1-FRAGEN · Qualität", () => {
     const e = frag("Welche Abweichungen sind offen?", { ...welt(), abweichungen: fremd, file }, k); expect(e.antwort.kopf).toBe("Im ganzen Haus: 1 Abweichung ist noch nicht bewertet. Dich betrifft davon keine."); expect(text(e)).not.toContain("Geheimer Titel");
     expect(frag("Welche Abweichungen sind offen?", { ...welt(), abweichungen: fremd, file: null }, k).antwort.kopf).toMatch(/^Für dich sichtbar: /);
     _readFromFuerBank({});
+  });
+  it("qm-f1: das Gerät kennt den Fall nicht, ein anderer Platz hat ihn gemeldet : Josan zählt wie die Lage", () => {
+    _readFromFuerBank({ "qm:nk_bewertung_offen": "an", "zwilling:ein_zustand_1213": "an" });
+    const k = { drole: "lohn", person: { name: "Lohn Muster" } }, file = nkQuellen([], { jetzt: "2026-12-16T09:00:00.000Z" }), w = { ...welt(), abweichungen: [], file }, fakt = { id: "kompass:nk_bewertung_offen:nk-9", quelle: "kompass", regel: "nk_bewertung_offen", titel: "Geheimer Titel", schwere: "orange", daten: { ziel: "abweichungen", anzahl: 1 } };
+    zustandSetzen({ fakten: [fakt], ich: ["lohn"] });
+    expect(entscheidungenFuer("lohn", file).filter((e) => e.regel === "nk_bewertung_offen")).toHaveLength(1);
+    const e = frag("Welche Abweichungen sind offen?", w, k); expect(e.antwort.kopf).toBe("Im ganzen Haus: 1 Abweichung ist noch nicht bewertet. Dich betrifft davon keine."); expect(text(e)).not.toContain("Geheimer Titel");
+    zustandSetzen({ fakten: [], ich: ["lohn"] }); expect(frag("Welche Abweichungen sind offen?", w, k).antwort.kopf).toBe("Für dich sichtbar: Es ist keine Abweichung offen.");
+    _zustandZuruecksetzen(); _readFromFuerBank({});
   });
   it("qm-f1 bis qm-f4: ohne Register « nicht gelesen »", () => {
     for (const t of ["Welche Abweichungen sind offen?", "Welche Maßnahmen sind überfällig?", "Welche Abweichungen gibt es auf einer Baustelle?", "Wessen Wirksamkeit ist noch zu prüfen?"]) { const e = frag(t, { ...welt(), abweichungen: undefined }); expect(e.antwort.gemessen, t).toBe(false); expect(e.antwort.kopf).toContain("nicht gelesen"); }
