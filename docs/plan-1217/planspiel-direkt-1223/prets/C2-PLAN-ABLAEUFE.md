@@ -1,6 +1,20 @@
-# C2-PLAN-ABLAEUFE (ligne 8)
+# C2-PLAN-ABLAEUFE (ligne 8, lot L9)
 
-PRÊT · `ablaeufe`, `ablaufKatalog`, `ablaufBild` · c2/direkt-ablaeufe-1223 @ c47b383d6e2 · égalité 19/19 · 158 ms (38 + 0 + 120, sans `quellen`)
+FINI · ligne 8, L9, umlauts, noms introuvables, R2
+
+PRÊT · L9 « Durchspielen » · `seite/ablauf-spiel.js`, `seite/stil-ablauf.css`, `seite/umlaute.js`, deux lignes dans `reihenfolge.txt` · 716 Abläufe joués du début à la fin (2 498 arrêts), 1440 et 390, tout vert
+
+- **Où** : le bouton « Durchspielen » sur la carte de chaque Ablauf du catalogue (633), sur les 53 modèles et les 30 Vorgänge en cours ; et « Ein Ablauf » dans « Geführte Tour ».
+- **Ce que ça montre** : pas après pas, de maison en maison ; qui est dran (profil, noms, Vertretung), la Frist, l'état réel du pas pour un Vorgang en cours, puis les Abläufe qui démarrent après, chacun jouable à son tour. C'est la visite guidée de la page : mêmes rues, même caméra, même pause ; « Beenden » rend la vue d'avant.
+- **Rien n'est lancé, écrit ou envoyé** ; zéro requête. Les 72 Abläufe de la paie n'ont pas de bouton ; un pas de paie dans un autre Ablauf est nommé, sans titre ni entrée dans la maison.
+- **Umlauts** : `umlaute.js`, placé avant `echt.js`, corrige des mots entiers d'une liste fixe, dans d1, d2 et d3 à la fois (199 textes, 50 ms). Pas de règle « ue → ü » : les noms de personnes ne changent pas. Les pas nommés par leur seul code sont dits en clair quand le sens est sûr (« tuev_erneuern (Kern) » → « TÜV erneuern »).
+- **Les noms introuvables existent tous dans la page.** Treize étaient écrits autrement que dans l'app (« -> » devenu « → », « problem_gemeldet ») ; la recherche accepte maintenant les deux écritures : 700 noms du catalogue sur 700.
+- **Teil `ablaufBild`** : les 15 s mesurées par C2-PLAN-PROFILE venaient de l'attente de l'acteur, absent du banc. Sans acteur connu, le serveur juge maintenant tout de suite.
+- **Contrôle** : `node pruefen-ablauf.mjs <seite.html> [namen.json]` (5 min ; `KURZ=8` : un Ablauf sur huit). Le tour complet date de la page de 02:10 ; sur celle de 02:36, un sur huit, les deux largeurs, et `rauch.mjs`, tout vert.
+- **Reste** : l'étiquette du chemin dit « Rundgang » (`a3-karte.js`, fichier commun, pas touché). Une centaine de pas du catalogue gardent un titre maladroit venu du code (« Ohne ersatz melden », « Client fehler server ») : à renommer dans le catalogue de l'app. Pas essayé : dans l'app montée et avec des données en direct.
+- **Si les Vorgänge en cours ne sont pas lus** (`ab.l` null), `echt.js` tombe aussi (`LAUF30`) : même garde à mettre que dans `rest`.
+
+PRÊT · `ablaeufe`, `ablaufKatalog`, `ablaufBild` · c2/direkt-ablaeufe-1223 @ c03536e548e · égalité 19/19 · 158 ms (38 + 0 + 120, sans `quellen`)
 
 - **Livrent** : ABL, EXTRA (`ablaeufe`, remplace s4.js) ; K7, KH, S117, SP, K1216 (`ablaufKatalog`, remplace f/a6.js et f/a9.js) ; ABLAEUFE, KHN (`ablaufBild`, forme de `ablaeufe.json`).
 - **f/p16.js** refait le calcul de s4.js : prendre ABL et EXTRA partout, il n'y a pas d'ABLNETZ ni d'EXTRANETZ.
