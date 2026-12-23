@@ -36,6 +36,15 @@ describe('planspielFassung · direkt · Bauer kern', () => {
     expect(vertraege(p, [{ titel: 'V', vertrag: { stundenSoll: 10, stundenIst: 4.5 } }]).huellen).toEqual({ Nord: { restMinuten: 330, quelle: 'Vertrag V' } }); expect(vertraege(null, null)).toEqual({ vertrag: [], huellen: {} })
   })
 })
+describe('planspielFassung · direkt · die Kosten im Kern', () => {
+  const kosten = (mehr) => ({ sicht: true, km: [[A, 'Nord', 12], ['fremd', 'Nord', 9]], kmMatrix: [[B, 'SÜD ', 33]], tarif: { regel: 'km_satz', kmSatz: 0.3 }, vertrag: [{ t: 'V' }], huellen: { Nord: { restMinuten: 60, quelle: 'Vertrag V' } }, nacht: [['Nord', 55, 'gleiche Baustelle', null]], vergleich: { fahrt: null, nacht: null }, fehlt: ['Wochenplan: nicht gelesen'], ...mehr })
+  it('ist der Teil „kosten“ da, gelten seine Werte, mit den Kennungen der Seite', () => {
+    const z = kernWelt(roh(), { ...EIN, kosten: kosten() })
+    expect(z).toMatchObject({ km: [['p001', 0, 12]], kmMatrix: [['p000', 1, 33]], tarif: { kmSatz: 0.3 }, vertrag: [{ t: 'V' }], huellen: { Nord: { restMinuten: 60 } }, nacht: [[0, 55, 'gleiche Baustelle', null]], geldSicht: true, geldFehlt: ['Wochenplan: nicht gelesen'], ohneOrt: 1 })
+    expect(z.p).toEqual([1, 0, 2]); expect(JSON.stringify(z)).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}/)
+  })
+  it('ohne ihn bleibt alles wie bisher', () => { const z = kernWelt(roh(), EIN); expect(z.tarif).toEqual(EIN.tarif); expect(z).not.toHaveProperty('geldSicht') })
+})
 describe('planspielFassung · direkt · was der Kern je Fall rechnet', () => {
   it('ein leerer Platz: genau diese Schichten; geprüft wird die nächste, die noch nicht läuft', () => { expect(faelle([{ id: 'x', sorte: 'Niemand eingeteilt', objekt: 'schicht:0-2', objekte: ['schicht:0-4', 'schicht:0-3', 'schicht:9-9'] }]).x).toEqual({ ids: ['W|0|2', 'W|0|3', 'W|0|4'], kand: 'W|0|3' }) })
   it('jemand kann nicht: ab der ersten Schicht, die noch nicht begonnen hat, bis Sonntag; eine Absage nur für ihre Schichten', () => {
