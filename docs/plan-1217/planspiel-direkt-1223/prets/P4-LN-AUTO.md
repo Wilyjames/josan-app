@@ -1,6 +1,25 @@
 # P4-LN-AUTO : lots prêts (branche `c4/app-ln-auto-1223`, base c8df5beecde)
 
-**ORDRE DE POSE : P5-MAIL-LN lot 1 (migration `20261223440000`, Edge `ln-mail`, app) AVANT le lot 1 d'ici.** Le lot 1 rend la libération possible à nouveau. Avec l'ancienne Edge, un LN libéré dans un projet bien réglé partirait seul au prochain Termin (lundi 28.12., 08:00 par défaut).
+## POSE COMPLÈTE POUR COORD2 : une seule liste · avant lundi 28.12.2026, 08:00 (heure de Berlin)
+**Pourquoi cette heure :** c'est le prochain Termin par défaut. Tant que l'ancienne fonction `ln-mail` tourne, un LN libéré dans un projet bien réglé part seul à ce moment, sans oui. Si un projet est réglé sur « sofort », il part dans les 10 minutes.
+**Pas prêt à temps ? Ne rien poser de P4**, et éteindre `ln:mail_ms_1203` s'il y a déjà des LN libérés non envoyés (contrôle 1, ligne 7).
+
+Tout se prend sur la tête de COORD4 qui contient `c4/app-ln-auto-1223` @ 7ece663f0a6 (lots 1 à 8 et P5). Faire les étapes à la suite, sans s'arrêter entre 2 et 4.
+
+| # | Étape | Quoi | On continue si |
+|---|---|---|---|
+| 1 | Contrôle avant (lecture seule) | `scripts/p5-mail-ln-1223/1-vor-der-pose.sql` ; et la requête du lot 1 plus bas (dit si la cause est la bonne en production) | attendu : 2 = 0, 4 = 12, 6 = 0. Si 7 est au-dessus de 0, des LN attendent déjà : c'est urgent, surtout si 8 est au-dessus de 0 |
+| 2 | Migration | `supabase/migrations/20261223440000_ln_mail_ja_und_ergebnis_1223.sql` | elle passe sans erreur (elle peut être rejouée) |
+| 3 | Edge | `npx supabase functions deploy ln-mail --project-ref <REF> --no-verify-jwt --use-api` | le déploiement est vert |
+| 4 | App | la tête de COORD4 | l'app s'ouvre ; « LN-Versand » montre « Stand des Versands » |
+| 5 | Contrôle après, 15 minutes après l'étape 3 | `scripts/p5-mail-ln-1223/2-nach-der-pose.sql` | 1, 2 et 4 = true, 3 = 0, 6 inchangé, **7 = 0**. Si 4 = false, l'ancienne Edge tourne encore : refaire l'étape 3 tout de suite |
+| 6 | Migration du compteur, sans urgence, quand on veut après l'étape 4 | `supabase/migrations/20261223450000_ln_postfach_zaehler_ohne_sakra_1223.sql` | elle passe sans erreur ; le chiffre « Postfach » peut seulement baisser |
+
+**Si l'étape 3 rate après la 2 :** l'ancienne Edge continue comme hier, sans oui. Ne pas poser l'app avant d'avoir réussi.
+**Si l'app rate après la 3 :** rien ne part tout seul. C'est l'état sûr, on peut attendre.
+**Retour en arrière, dans cet ordre :** 1. éteindre `ln:mail_ms_1203` ; 2. ancienne app ; 3. ancienne Edge ; 4. `supabase/rollback/20261223440000_ln_mail_ja_und_ergebnis_1223_inverse.sql` et, si l'étape 6 est faite, `supabase/rollback/20261223450000_ln_postfach_zaehler_ohne_sakra_1223_inverse.sql`. Ne rallumer la clé qu'en sachant que l'ancienne Edge envoie sans oui.
+**Aucune clé à allumer.** `projekte:abruf_rechnung_vorschlag_1223` reste éteinte. **Ne plus poser** la migration de `c4/app-mail-ln-1223` @ cda03d08355.
+**Pas essayé :** cette suite sur staging, le vrai Microsoft.
 
 ## Lot 1 · un LN Büro peut de nouveau être signé puis libéré · 22af77487d9 · à prendre AVEC le lot 5, jamais seul
 **Pourquoi rien n'arrivait à « freigegeben », prouvé sur la base inventée :**
@@ -100,3 +119,9 @@ La branche contient maintenant la tête c4/app-entiere-tete-1223 (e4797485c75). 
 
 **Tests :** l'essai de RECETTE est devenu un banc ; je l'ai réécrit d'après sa description, son fichier n'est pas dans les branches que j'ai regardées. 9 cas neufs, dont 5 rouges sans la correction. `p5-mail-ln-1223-pglite` 27 verts, UTC et Berlin. Tout `lnVersand` avec PGlite (272) : 2 rouges, deux anciens essais qui changeaient un réglage après le oui ; ils confirment maintenant de nouveau, rejoués verts. Écran dans Chromium, 390 et 1440 : 6 verts. L'assemblage libérer → Ja → Termin repasse. Voisins et gardes : 1 509, 1 rouge, celui de la tête (`ueberwachung-r8`). Les bancs PGlite sont hors de la suite : lancés avec une configuration à part, hors du dépôt. **Pas joués :** suite entière, vrai Microsoft, staging, types Deno.
 Images : `7-…` dans `compte4/captures/p4-ln-auto/`.
+
+## Lot 8 · un LN accepté au Postfach dit « abrechenbar » · 7ece663f0a6 · PRÊT
+Accepter un dépôt papier prévenait le LN-Management qu'une facture est à faire ; accepter un document au Postfach ne disait rien. Maintenant les deux sonnent pareil : une cloche par Kasten encore sans facture. La facture posée, une Korrektur ou « Annahme zurücknehmen » la retire. Lexoffice n'est pas touché, rien n'est facturé tout seul.
+- Suit la clé déjà allumée `ln:abrechenbar_glocke_1130`. Aucune migration. Les LN déjà acceptés avant la pose ne sonnent pas.
+- **Vu dans l'app montée :** « Trotzdem annehmen » cliqué, la cloche est gardée pour le LN-Management, au bon jour.
+- **Tests :** 8 neufs, UTC et Berlin ; voisins 298 fichiers, 3 681 verts, UTC, avant une dernière retouche du calcul du jour ; après elle, les 8 et leurs proches voisins rejoués verts. **Pas joués :** suite entière.

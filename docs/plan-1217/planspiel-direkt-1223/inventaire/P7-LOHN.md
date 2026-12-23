@@ -42,6 +42,7 @@ Les bancs s'appellent `src/modules/lohn/__tests__/p7-*-1223*.test.js`.
 
 ## Vérifié, rien à corriger
 - Clés neuves éteintes, base c8df5beecde contre 0f0be5e8904, épreuve au hasard de RECETTE sur 400 mois : 2 000 lignes de paie, DATEV et Büro compris, 0 centime d'écart.
+- Même comparaison sur 40 années entières (480 mois) : 0 différence.
 - Les deux clés de sortie allumées : fiche retirée ou fiche gardée avec la sortie, 0 écart sur les mêmes 400 mois.
 - Vertragswochenstunden sans garde de mois clos : ce réglage nourrit le Stundenkonto et le contingent, pas le Brutto.
 
