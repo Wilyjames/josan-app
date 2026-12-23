@@ -3,7 +3,7 @@
 //  Weitergeben und eine Aufgabe zuweisen geschehen HIER, durch die eine Hand (hand/HandGesten.jsx) ; pour le reste, le bouton ouvre
 //  l'écran de l'app où ce geste existe, avec ses droits et sa trace.
 //   /tagesberichte_team  Digitaler Zwilling › Entscheidungen & Abläufe (Weitergabe, Vertretung, Vorgang)
-//   /lage                la Kette du Kompass (son Ja, sa reprise)
+//   /lage                la Kette du Kompass (clé AUS seulement : sinon son Ja, sa reprise et son abandon sont ici)
 // ============================================================
 const TEAM = "tagesberichte_team", LAGE = "lage";
 export function gesteFuer(p) {
@@ -15,9 +15,13 @@ export function gesteFuer(p) {
   return { text: "Vorgang öffnen", schirm: TEAM };
 }
 
-/** Le même Vorgang pour la main : l'étape qui attend (la Leitung la passe, `leitung`) ou la mienne (faite et passée). Les chaînes du code et la paie : null. */
+/** Le même Vorgang pour la main : l'étape qui attend (la Leitung la passe, `leitung`) ou la mienne (faite et passée). Une Kette du code : son pas actuel, à qui il manque un Ja. La paie : null. */
 export function handVorgang(p, leitung = false) {
-  if (!p || p.kettenCode || p.lohn) return null;
+  if (!p || p.lohn) return null;
+  if (p.kettenCode) {
+    const z = p.schritte[p.schritt.position - 1] || {}, begonnen = p.schritte.some((x) => x.freigegeben || ["erledigt", "fehlgeschlagen", "blockiert"].includes(x.stand));
+    return { typ: "kette", id: p.id, name: p.name, schritt: z.code || "", status: p.schritt.stand, begonnen };
+  }
   const s = p.schritt.stand, dran = (s === "wartet" && leitung) || (s === "offen" && p.duBistDran);
   return { typ: "ablauf", id: p.id, name: p.name, nr: p.schritt.nr, status: dran ? s : "" };
 }
