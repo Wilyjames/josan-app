@@ -706,7 +706,7 @@ async function planRechtFehler(tag, week, basis = undefined) {   // R34 · R1′
   if (!drole) return null;
   const rechte = schreibRechteAktuell();
   if (darfSchreiben("plan", drole, rechte)) return null;
-  if (tag && week && (darfSchreiben("ln", drole, rechte) || darfSchreiben("material", drole, rechte))) {
+  if (tag && (week || basis === "vorab") && (darfSchreiben("ln", drole, rechte) || darfSchreiben("material", drole, rechte))) {
     if (basis === "vorab") return null; const alt = basis === "server" ? await _planungRepositoryRoh.readWeek(tag, { basis: false }) : basis !== undefined ? basis : await kv.readWeek(tag);
     if (alt) {
       // Wortlaut 410 ① : la date d'une Schicht n'est pas une colonne écrite.
