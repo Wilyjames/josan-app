@@ -38,7 +38,7 @@ import { LAGE_STAND, OHNE_QUELLE } from "../../../lib/smart/lageMitarbeiter.js";
 import { vorname, grussFuer } from "../../../lib/assistent/lesart.js";
 import { startDatum, startNaechste, startStand, startKw } from "../../../lib/smart/startseite.js";
 import { maCountdown, maWoche } from "../../../lib/smart/startTag.js";
-import StartIcon from "./StartIcon.jsx"; import { lesbarAn, maLageGelesen } from "../../../lib/lesbarErledigt1215.js";
+import StartIcon from "./StartIcon.jsx"; import MaAbend from "../profil/MaAbend.jsx";   /* S3-PROFILE (23.12) : josan:zwilling_eins_1223 */ import { lesbarAn, maLageGelesen } from "../../../lib/lesbarErledigt1215.js";
 import { ZU_ART } from "../../../lib/sakra-mappe.js";
 // 07.11.2026 · LAUF 4 · fenêtre MA (maquette v22) : héros du jour + check-in, liste groupée, semaine Mo–So,
 // « Neu in Team », « Alles zur Schicht ». Sans `heuteQuellen` (bancs, Dispo), l'écran d'avant reste tel quel.
@@ -252,8 +252,9 @@ export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimen
   zurUnterschrift = null, lnFehlt = null, heuteQuellen = null }) {
   const gruss = <Begruessung lage={lage} name={name} jetzt={jetzt} onPlan={onPlan} onDimension={onDimension}
     zurUnterschrift={zurUnterschrift} lnFehlt={lnFehlt} q={heuteQuellen} />;
+  const abend = heuteQuellen ? <MaAbend lage={lage} data={heuteQuellen.data} person={{ name, maId: heuteQuellen.me && heuteQuellen.me.id }} jetzt={jetzt} onPlan={onPlan} /> : null;
   if (!lage) {
-    return (<>{gruss}<PushEinladung />
+    return (<>{gruss}{abend}<PushEinladung />
       <section className="lma card" data-anker="lage-ma">
         <h3 className="lma-t">{tt("Deine Lage")}</h3>
         <p className="lma-leer" data-anker="lage-ma-stumm">{tt("nicht gemessen")}</p>
@@ -261,7 +262,7 @@ export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimen
     );
   }
   const tabelle = new Map((Array.isArray(dimensionen) ? dimensionen : []).map((d) => [d && d.id, d]));
-  return (<>{gruss}<PushEinladung />
+  return (<>{gruss}{abend}<PushEinladung />
     <details className="sx-mehr sx-mehr-ma" data-anker="start.ma.mehr">
       <summary className="sx-mehr-knopf"><span className="sx-mehr-t">{tt("Deine Lage")}</span><span className="sx-mehr-wer">{tt("Heute, 7 und 30 Tage")}</span><StartIcon name="rechts" className="sx-chevron" groesse={18} /></summary>
     <section className="lma card" data-anker="lage-ma">

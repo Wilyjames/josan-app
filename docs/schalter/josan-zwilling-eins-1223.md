@@ -12,6 +12,8 @@ Module : `src/modules/planspielFassung/josan/schalter.js`.
 - « Wenn? » est joué par le moteur du Planspiel, en simulation. Rien ne s'écrit.
 - « Frage an Josan » porte aussi le cas ouvert dans la ville.
 
+- **« Dein Tag » (S3-PROFILE)** : dans la Lage, chaque profil de bureau a sa fiche à la place de « Heute zuerst » : le matin ce qui presse dans SON métier, à partir de 16 h (Berlin) ce qui est fait et ce qui compte pour demain, et ses trois ordres. Dans Heute du Mitarbeiter, à partir de 16 h : demain, l'heure, le Treffpunkt, ce qui reste à faire. Code : `src/modules/smart/profil/`. Le plan, les Stammdaten et les Anträge arrivent par la porte du Vorausblick (`zwilling:ablauf_kontrolle_1213`, allumée) ; éteinte, ces lignes disent « nicht gelesen ».
+
 ## Ce que la clé ne change pas
 
 La paie (ni lue, ni montrée), les droits, les freins de l'autopilote. Une lecture qui manque se dit « nicht gelesen », jamais 0.
