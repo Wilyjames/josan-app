@@ -50,6 +50,10 @@ describe("Mein digitaler Zwilling, Mitarbeiter (Z1)", () => {
     expect(renderToStaticMarkup(<ZnGrosseKarte eintrag={{ id: "s", was: z.verb, wann: z.due, warumDu: z.sub, geste: "Öffnen", nurBekannt: true }} />)).toContain(z.sub);
     expect(h).not.toMatch(/<details[^>]* open/); expect(h.indexOf("zn.ma.danach")).toBeLessThan(h.indexOf("zn.ma.buero")); expect(h).toMatch(/Was das Büro für dich macht<small>1</); expect(h.match(/zn\.(ma\.buero|ma\.ungelesen|weiteres)/g)).toHaveLength(3);
   });
+  it("mehrere offene Leistungsnachweise: offen seit dem ältesten, auch wenn die Zeile den neuesten nennt", async () => {
+    const { heuteBasis } = await import("../../../ma-design/heuteBasis.js"), ln = heuteBasis({ lnFehlt: [{ datum: "2030-01-15", baustelle: "Musterstadt" }, { datum: "2030-01-22", baustelle: "Musterstadt" }] }).find((z) => z.id === "ln");
+    expect([ln.seit, ln.aeltester]).toEqual(["2030-01-22", "2030-01-15"]);
+  });
   it("ohne gelesenen Plan keine leere Schichtliste", () => { expect(schichtenVon({}, "Erika Beispiel", "ma-1")).toBeNull(); expect(schichtenVon({ weeks: [] }, "Erika Beispiel", "ma-1")).toEqual([]); });
   it("nach 20 s ohne Antwort: « nicht gelesen » und die bisherige Ansicht, nie ein ewiges Lesen", () => {
     const h = bild({ stand: null, zuLange: true, weiteres: () => <p>GESTERN</p> }); expect(h).toContain("nicht gelesen"); expect(h).toContain("GESTERN"); expect(h).not.toContain("werden gelesen");
