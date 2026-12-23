@@ -1,0 +1,8 @@
+// C2-PLAN-ABNAHME · 23.12.2026 — JEDER FALL, wie die App ihn schickt und wie die Seite ihn zeigt: Rang, Text der Tafel, Lage (sieben Antworten). Erfundene Welt, Vorgaben wie direkt.mjs.
+//   KARTE=… [DIST=…] node scripts/planspiel-direkt-abnahme-1223/faelle.mjs      Ausgabe: eine Zeile je Fall
+import { direktStarten } from "./bank-direkt.mjs"; import { stadtOeffnen, stand } from "./stadt.mjs"; import path from "node:path";
+const TMP = path.resolve(process.env.BANK_TMP || "/tmp/planspiel-abnahme"), bank = await direktStarten({ karte: process.env.KARTE, an: ["planspiel:fassung_1223"], dist: process.env.DIST || path.join(TMP, "dist-motor"), bauen: !process.env.DIST });
+const s = await bank.sitzung({ drole: process.env.ROLLE || "chefin", breite: 1440, hoehe: 900, planspiel: false }), { f, grund } = await stadtOeffnen(s, 90000); if (!f) throw new Error(grund);
+while ((await stand(f)) == null) await s.page.waitForTimeout(300); await s.ruhig(60000, 3000); await s.page.waitForTimeout(6000);
+const l = await f.evaluate(async () => { const aus = []; for (const x of faelle()) { fallSetzen(x.id, null, false); S.modus = 0; malen({ alles: true, oben: true }); await new Promise((r) => setTimeout(r, 500)); aus.push({ art: x.id.split("-")[0], std: x.f && x.f.std, lage: x.f && x.f.lage ? x.f.lage : x.lage || null, t: document.getElementById("tafelR").innerText.replace(/\s+/g, " ").slice(0, 900) }); } return aus; });
+l.forEach((q, i) => console.log(`\n## ${i + 1} ${q.art}\nLAGE ${JSON.stringify(q.lage)}\nTAFEL ${q.t}`)); await s.page.screenshot({ path: path.join(TMP, "bilder97", "faelle.png") }); await bank.zu(); process.exit(0);
