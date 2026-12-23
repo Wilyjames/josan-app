@@ -48,7 +48,7 @@ import { geplanteSchicht } from "../../lib/woche.js"; import { weekEinsaetzeGeme
 import { dayDate, isoDay, revDate } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { dokumentRegel, funktionenVon } from "../verwaltung/logic.js"; import { mitStandardFunktion } from "../../lib/funktionen.js"; import { funktionsSchluessel } from "../verwaltung/logic.js"; import { strengFuer } from "../verwaltung/plansperreFunktion.js"; import { plansperreHauptAn } from "../verwaltung/plansperreHaupt1223.js";
-import { VORSCHAU_HORIZONT_STANDARD } from "../../lib/vorschauAblauf.js";
+import { VORSCHAU_HORIZONT_STANDARD } from "../../lib/vorschauAblauf.js"; import { dossierGelesen } from "../verwaltung/dossierGelesen.js";
 
 /** Les résultats qui ouvrent un fait AVANT une vacation. Les mêmes que S1
  *  (`OEFFNET_ENTSCHEIDUNG` : manquant, échu, refusé ou en conflit), traduits
@@ -159,7 +159,7 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
   const fenster = fensterVon(jetzt, horizontTage);
   const fehlendeQuellen = [];
   const vwLesbar = !!verwaltung && typeof verwaltung === "object"
-    && Array.isArray(verwaltung.maDokumente) && Array.isArray(verwaltung.dokumentTypen);
+    && Array.isArray(verwaltung.maDokumente) && Array.isArray(verwaltung.dokumentTypen) && dossierGelesen(verwaltung);
   if (!vwLesbar) fehlendeQuellen.push("state:verwaltung");
   if (!Array.isArray(weeks)) fehlendeQuellen.push("weeks");
   if (!Array.isArray(mitarbeiter)) fehlendeQuellen.push("app:stammdaten");
