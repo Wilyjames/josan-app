@@ -19,9 +19,9 @@ import { hatNachweis } from "../../../modules/projekte/nachtrag.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../roles.js";
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
 import { ich } from "../ich.js";
+import { wer } from "../wer.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
-const WER = "Zwilling";
 const RUECK = "Rückgängig (Zwilling)";
 const K = "pj.projekte.ablauf.nachtragKreislauf.";
 export const ML_GESTE = `${K}mehrleistungAlsNachtrag`;
@@ -86,24 +86,24 @@ export function projekteSichern(g) {
 const nachtragVon = async (id) => { const l = await projekteRepository.nachtraege(); return (Array.isArray(l) ? l : []).find((n) => n && n.id === id) || null; };
 
 /** Mehrleistung → Nachtrag : relue au moment d'agir ; déjà reprise (par la main) → rien n'est écrit. */
-export async function mehrleistungAusfuehren(e) {
+export async function mehrleistungAusfuehren(e, ctx) {
   const l = await nachtragTerrainRepository.mehrleistungen();
   const m = (Array.isArray(l) ? l : []).find((x) => x && x.id === e.mehrleistungId);
   if (!m) throw new Error("Mehrleistung nicht gefunden");
   if (m.status !== "gemeldet") return { schonVorhanden: true };
-  const n = await projekteRepository.nachtragErfassen(nachtragAusMehrleistung(m, txt(m.projektId)), WER);
-  await nachtragTerrainRepository.mehrleistungUebernehmen(m.id, { nachtragId: n.id, nachtragNr: n.nr }, WER);
+  const n = await projekteRepository.nachtragErfassen(nachtragAusMehrleistung(m, txt(m.projektId)), wer(ctx));
+  await nachtragTerrainRepository.mehrleistungUebernehmen(m.id, { nachtragId: n.id, nachtragNr: n.nr }, wer(ctx));
   return { id: txt(n.id), nr: txt(n.nr), schonVorhanden: !!n.schonVorhanden };
 }
 /** Le retour : seulement tant que personne n'a travaillé sur ce Nachtrag ; la Mehrleistung redevient « gemeldet ». */
-export async function mehrleistungZurueck(e, erg) {
+export async function mehrleistungZurueck(e, erg, ctx) {
   if (!erg || !erg.id || erg.schonVorhanden) return;
   const n = await nachtragVon(erg.id);
   if (n && n.status !== "storniert") {
     if (n.status !== "erfasst" || +n.betrag > 0) throw new Error("Der Nachtrag wurde schon bearbeitet: nur von Hand stornieren");
-    await projekteRepository.nachtragStatus(erg.id, "storniert", WER, RUECK);
+    await projekteRepository.nachtragStatus(erg.id, "storniert", wer(ctx), RUECK);
   }
-  await nachtragTerrainRepository.mehrleistungWiederOeffnen(e.mehrleistungId, { nachtragId: erg.id }, WER);
+  await nachtragTerrainRepository.mehrleistungWiederOeffnen(e.mehrleistungId, { nachtragId: erg.id }, wer(ctx));
 }
 /** Un pas du circuit demandé pour un état vu : l'état a changé entre-temps → rien n'est écrit. */
 export async function statusNochAktuell(e) {

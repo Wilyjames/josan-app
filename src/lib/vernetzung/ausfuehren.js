@@ -124,6 +124,7 @@ async function vorJaFragen(auftrag, ctx) {
 export async function jaSagen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
   const g = auftrag && gesteVon(auftrag.geste); if (g && g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3 : le Ja reste ouvert
+  ctx = { ...ctx, mensch: true };   // la trace nomme cette personne (wer.js)
   const vor = await vorJaFragen(auftrag, ctx); if (vor) return vor;   // P4 (23.12) : rien n'est écrit au serveur avant cette réponse
   if (jaVeraltetAn()) return jaMitVersion(auftrag, ctx, porten);   // fix:v2_ja_veraltet_1220 (AUS : le Ja d'hier)
   const r = await porten.ja({ p_id: auftrag && auftrag.id });
@@ -160,6 +161,7 @@ export async function neinSagen(auftrag, grund = "", porten = AUFTRAG_PORTEN) {
 export async function rueckgaengigMachen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
   if (!auftrag || auftrag.status !== "ausgefuehrt") return { lief: false, grund: "nicht_ausgefuehrt" };
+  ctx = { ...ctx, mensch: true };   // défaire est toujours le geste d'une personne
   const g = gesteVon(auftrag.geste);
   if (!g || !g.rueckgaengig) return { lief: false, grund: "ohne_rueckweg" };
   if (g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3
