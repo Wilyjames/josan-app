@@ -386,7 +386,8 @@ export function buildGeld(data,fin,opts){
     // LAUF 4 · ST-07 : l'avoir « schon abgezogen » baisse la créance ouverte de sa facture,
     // et l'avoir entier (abgezogen + mindernd) baisse le facturé — le client ne doit que le net.
     const abCt=gut.abJeZeile.get(r)||0,gutCt=abCt+(gut.jeZeile.get(r)||0);
-    const offenNetto=Math.round(((+r.offen||0)-abCt/100)*100)/100;
+    const steuer=+r.netto>0&&+r.brutto>+r.netto?r.brutto/r.netto:1;   // 23.12.2026 : `offen` est BRUTTO, la Gutschrift (abCt) netto — elle s'enlève en brutto
+    const offenNetto=Math.round(((+r.offen||0)-abCt*steuer/100)*100)/100;
     if(offenNetto>0.005)forderungen.push({...r,offen:offenNetto,quelle:"register",anteile});
     {const n=zahlOderNull(r.netto);rechnungen.push({nr:r.nr,datum:r.datum||null,von:r.von||null,bis:r.bis||null,
       netto:Math.round(((n!=null?n:((+r.eingNetto||0)+(+r.offen||0)))-gutCt/100)*100)/100,eingNetto:+r.eingNetto||0,offen:Math.max(0,offenNetto),
@@ -736,6 +737,14 @@ export function anteilDerRechnung(r,baustelle){
   if(!("anteile" in r))return clean(r.baustelle).toLowerCase()===name?1:0;
   if(!r.anteile)return 0;
   return Object.entries(r.anteile).reduce((s,[b,q])=>s+(clean(b).toLowerCase()===name?+q||0:0),0);}
+/** 23.12.2026 — CE QUI RESTE DÛ, EN NETTO. Le registre porte `offen` en BRUTTO (colonne du Rechnungsausgang : 1.000 €
+ *  netto, 1.190 € brutto, 1.190 € offen) ; l'Erlös, l'encaissé réparti (`eingNetto`) et les coûts sont en netto. Additionné
+ *  tel quel, une facture impayée gonflait l'Erlös et la marge de toute la TVA — et le chiffre baissait au paiement.
+ *  Sans netto ou sans brutto lisible, ou sans TVA (brutto = netto) : `offen` tel quel. */
+export function restNetto(f){
+  const o=+((f&&f.offen)||0)||0,n=+((f&&f.netto)||0),b=+((f&&f.brutto)||0);
+  if(Math.abs(o-(n-(+f?.eingNetto||0)))<0.01)return o;   // ein Register, dessen Spalte « offen » schon netto ist
+  return n>0&&b>n?Math.round(o*n/b*100)/100:o;}
 /** Pose les deux lectures sur un résultat FINAL de Rentabilität (`{zeilen,
  *  summe}`, après Lohn-Agregat et seaux) : `erloes` devient le facturé,
  *  `gewinn`/`marge`/`defizit`/`erloesFehlt` suivent ; `eingegangen`,
@@ -747,7 +756,7 @@ export function margeRechnungAnwenden(res,geld,{an=false,imZeitraum=null,sortier
   const tagVon=(f)=>{const roh=f&&(f.datum||f.von),t=roh?tagStart(roh):null;return t?isoDay(t):"";};   // M10-B2 (04.12) : jour LOCAL d'un horodatage d'import, pas ses 10 caractères
   const ford=((geld&&geld.forderungen)||[]).filter(Boolean)
     .filter((f)=>{if(typeof imZeitraum!=="function")return true;const t=tagVon(f);return !!t&&imZeitraum(t);});
-  const offenCtVon=(b)=>ford.reduce((s,f)=>s+(f.offen==null||f.offen===""?0:margeCt(+f.offen*anteilDerRechnung(f,b))),0);
+  const offenCtVon=(b)=>ford.reduce((s,f)=>s+(f.offen==null||f.offen===""?0:margeCt(restNetto(f)*anteilDerRechnung(f,b))),0);
   const neu=res.zeilen.map((z)=>{
     const m=margeAufRechnung({fakturiert:(margeCt(z.erloes)+offenCtVon(z.baustelle))/100,eingegangen:z.erloes,kosten:z.kosten});
     const fCt=margeCt(m.fakturiert),gCt=margeCt(m.gewinn);

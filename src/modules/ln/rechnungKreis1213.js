@@ -39,14 +39,15 @@ export function bezahltVon(row, idx) {
   return String(row.status || "").trim().toLowerCase().startsWith("bez") ? "register" : "";
 }
 
-/** Le registre (objet { rows } ou tableau) où une facture payée par la Zuordnung est « bezahlt », encaissé = netto. */
+/** Le registre (objet { rows } ou tableau) où une facture payée par la Zuordnung est « bezahlt », encaissé = netto, plus rien d'offen. */
+// 23.12.2026 : `offen` restait plein ; la Rentabilität additionne encaissé + offen, une facture payée y comptait donc deux fois.
 export function rechnregMitZahlung(rechnreg, zuordnung) {
   const idx = bezahltNachNr(zuordnung);
   if (!idx.size || !rechnreg) return rechnreg;
   const rows = zeilenVon(rechnreg).map((r) => {
     if (!r || isRegStorno(r.status) || String(r.status || "").trim().toLowerCase().startsWith("bez")) return r;
     const d = idx.get(nrSchluessel(r.nr));
-    return d ? { ...r, status: "bezahlt", eingNetto: Number(r.netto) || 0, bezahltAm: d, zahlungQuelle: "zuordnung" } : r;
+    return d ? { ...r, status: "bezahlt", eingNetto: Number(r.netto) || 0, offen: 0, bezahltAm: d, zahlungQuelle: "zuordnung" } : r;
   });
   return Array.isArray(rechnreg) ? rows : { ...rechnreg, rows };
 }

@@ -105,6 +105,15 @@ export const BAUSTELLE_GANZ_APP = Object.freeze([
   ["(v)=>setNummer(bi,d,\"p", "(v)=>setDay(bi,d,\"p"],
   ["olve(setNummer(zDetail", "olve(setDay(zDetail"],
   ["oUnread,abs,istSakra", "oUnread,istSakra"],
+  [" import { useRechnregEineQuelle } from \"../modules/ln/useRechnregEineQuelle1213.js\";", ""],
+  ["const regZ=useRechnregEineQuelle(rechnreg);/* 23.12.2026 : Zahlungseingang aus dem LN-Management zählt auch hier */", ""],
+  ["fuelwk,rechnreg:regZ,ist", "fuelwk,rechnreg,ist"],
+  ["fuelwk,regZ,ist", "fuelwk,rechnreg,ist"],
+  ["nr?(((regZ&&regZ.rows)", "nr?(((rechnreg&&rechnreg.rows)"],
+  ["const rows=((regZ&&regZ.rows)", "const rows=((rechnreg&&rechnreg.rows)"],
+  ["},[regZ,selM]", "},[rechnreg,selM]"],
+  ["regRows=((regZ&&regZ.rows)", "regRows=((rechnreg&&rechnreg.rows)"],
+  ["regAll={};((regZ&&regZ.rows)", "regAll={};((rechnreg&&rechnreg.rows)"],
   ["if(z.view===\"projekte\"&&z.projektId)import(\"../modules/projekte/projektZiel1223.js\").then((m)=>m.projektZielMerken(z.projektId),()=>{});", ""],
 ]);
 
