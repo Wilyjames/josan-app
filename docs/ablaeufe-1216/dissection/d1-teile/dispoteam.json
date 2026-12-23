@@ -3408,6 +3408,12 @@
     "src/modules/dispoteam/komm/KommTeam.jsx:508"
    ],
    "raison": "Lecture chatRepository.nachrichten (useQueries)."
+  },
+  {
+   "appels": [
+    "src/modules/dispoteam/komm/ohneAntwort.js:36"
+   ],
+   "raison": "Map.delete en mémoire : le bureau a répondu, le fil n'attend plus (rien n'est écrit)."
   }
  ],
  "ecrans": [

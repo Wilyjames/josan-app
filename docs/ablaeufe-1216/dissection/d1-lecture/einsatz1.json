@@ -100,7 +100,7 @@
      "En-tête du panneau « Planungs-Assistent » (W4) : il n'écrit rien lui-même, les gestes sortent vers l'appelant. Imports (tapSperre anti-double-tap, useSinnMelden/planungHerkunft du Zwilling, planungsErklaerung, planungsVorschlaege, sperrText, interrupteurs r36/q3), constantes TAGE, ART_TON/ART_WORT (Offene Funktion, Sakra, Stammteam, Person, Hinweis), AUSNAHME_WORT (motifs de la Bedarfsprognose), HINDERNIS_WORT (« Monat abgeschlossen », « Nur lesen », « Keine freie Zeile »), basisText (« 7 von 9 Wochen » ou « nicht bekannt »), GrundZeile (une raison de rang), début de la signature du composant (props du jour, candidats, pruefe, nurLesen…). Aucune écriture dans la tranche."
     ],
     [
-     170,
+     171,
      329,
      "Fin des props (kopfExtra, barem, bedarf) et corps : ligne 195 useSinnMelden(planungHerkunft…) qui, sous la clé zwilling:alle_sinne_1213, publie les constats du Planungsassistent vers le Zwilling (assistentAbgleichen → rpc zwilling_fakten_melden, écriture serveur NON citée dans D1). États offen/sektion, fenêtre de 10 bloqués, tapSperre ; uebernehmen() est gardé par nurLesen et darfTippen, mais ablehnen() (l.222) ne vérifie ni nurLesen ni double tap. Filtre par fonction (boutons « Alle » + chips), onglets Vorschläge/Kandidaten/Warum/Bedarf/Wirkung, début des cartes de propositions. Profil : celui qui planifie (plan, einsatzleiter/teamleiter) — aucune garde lue ici, nurLesen vient de l'appelant."
     ],
@@ -112,7 +112,7 @@
     [
      490,
      647,
-     "Section « Warum » (barème : part % ou « nicht begrenzt », poids par unité, emplacement BaremEditor), onglet « Wirkung » sous r36An (WirkungsRang qui reçoit onEinplanen/pruefe/nurLesen, et LehrenNebenan), section « Bedarf » : états rechnet/« Nicht gelesen »/« Kein Bedarf für diesen Zeitraum gefunden », tableau KW/Funktion/Bestätigter Bedarf/Mobilisierbare Kapazität/Defizit avec le détail dépliable des exclus et incertains (AUSNAHME_WORT) et la formation. Aucune écriture, aucun signal ; lecture seule de valeurs déjà calculées."
+     "Section « Warum » (barème : part % ou « nicht begrenzt », poids par unité, emplacement BaremEditor), onglet « Wirkung » sous r36An (WirkungsRang qui reçoit onEinplanen/pruefe/nurLesen, et LehrenNebenan), section « Bedarf » : états rechnet/« Nicht gelesen »/« Kein Bedarf für diesen Zeitraum gefunden », tableau KW/Funktion/Bestätigter Bedarf/Mobilisierbare Kapazität/Defizit avec le détail dépliable des exclus et incertains (AUSNAHME_WORT) et la formation. Aucune écriture, aucun signal ; lecture seule de valeurs déjà calculées. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -242,7 +242,7 @@
    ]
   },
   "src/modules/einsatzsteuerung/components/NachweisPanel.jsx": {
-   "lignes": 708,
+   "lignes": 709,
    "tranches": [
     [
      1,
@@ -257,11 +257,11 @@
     [
      361,
      540,
-     "Par ligne de matériel : statusSetzen l.361 (planStatusSetzen par article ou materialStatusSetzen par indice) déclenché par « Status setzen », les puces de statut (MATERIAL_STATI, HAUS_STATI et déjà employés, multi-statut), « ohne Status », « Eigener Status » + « Hinzufügen » ; retrait « ✕ » l.469 (materialEntfernen, seulement pour une ligne saisie ici). Affiche la colonne du gabarit, « nicht bestimmbar », « von der Einsatzleitung gesetzt ». Section « Team des Tages » : explication, état vide, en-têtes Mitarbeiter/Sakra/Buchstabe/Personalnummer, calcul schreibPlatz (p.index obligatoire) et lettre buchstabeFuer. Écritures citées D1 (l.361/469). Défaut mineur : les lignes du tableau matériel gardent key={i} (l.365) alors que le correctif S124-4 a fait des clés stables pour le sélecteur."
+     "Par ligne de matériel : statusSetzen l.361 (planStatusSetzen par article ou materialStatusSetzen par indice) déclenché par « Status setzen », les puces de statut (MATERIAL_STATI, HAUS_STATI et déjà employés, multi-statut), « ohne Status », « Eigener Status » + « Hinzufügen » ; retrait « ✕ » l.469 (materialEntfernen, seulement pour une ligne saisie ici). Affiche la colonne du gabarit, « nicht bestimmbar », « von der Einsatzleitung gesetzt ». Section « Team des Tages » : explication, état vide, en-têtes Mitarbeiter/Sakra/Buchstabe/Personalnummer, calcul schreibPlatz (p.index obligatoire) et lettre buchstabeFuer. Écritures citées D1 (l.361/469). Défaut mineur : les lignes du tableau matériel gardent key={i} (l.365) alors que le correctif S124-4 a fait des clés stables pour le sélecteur. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ],
     [
      541,
-     708,
+     709,
      "Ligne d'équipe : bouton Sakra « wählen »/« Sakra » l.554 (sakraSetzen sur lnw), pastille « Vorschlag », champ Buchstabe l.583 (onPersonAendern(schreibPlatz,{lnwBuchstabe}) écrit à chaque frappe, fermé sans p.index), Personalnummer en lecture seule. Section « Meldung der Sakra » : quantité gemeldet par article au commit l.629 (gemeldetSetzen) et « Bemerkung für den Nachweis » l.640 (bemerkungLnwSetzen). Section « So steht es auf dem Nachweis » : manques, Vorlage/Auftragnehmer/Auftraggeber, ligne d'aperçu (pause « nicht gemessen »), rappel que Nachweis-Nr. et signatures restent vides. Écritures citées D1. Incohérence : en lecture seule le bouton Sakra dit toujours « Dieser Monat ist abgeschlossen » (l.553) même si la lecture seule vient du profil."
     ]
    ]

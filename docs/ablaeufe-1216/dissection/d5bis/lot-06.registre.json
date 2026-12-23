@@ -116,7 +116,7 @@
     [
      1,
      111,
-     "lageHf1214 (hotfix:texte_1214): einheitZeile (Tage ab 48 h), KETTE_CSS/TEMPO_CSS als Stil-Strings, LAGE_WORT-Woerterbuch alter Text -> klarer Text fuer Kette der Stunde und Tempo. Reine Textdaten, keine Schreibwirkung."
+     "lageHf1214 (hotfix:texte_1214): einheitZeile (Tage ab 48 h), KETTE_CSS/TEMPO_CSS als Stil-Strings, LAGE_WORT-Woerterbuch alter Text -> klarer Text fuer Kette der Stunde und Tempo. Reine Textdaten, keine Schreibwirkung. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ],
     [
      112,
@@ -261,12 +261,12 @@
     [
      1,
      38,
-     "Kopf BandPremium (zwilling:premium_ueberall_1213), Importe, tagKurz, Schwere/Kette-Woerter; ZpWarum zeigt warumKette (Ursachenkette inkl. Schutz) aufklappbar. Reine Anzeige."
+     "Kopf BandPremium (zwilling:premium_ueberall_1213), Importe, tagKurz, Schwere/Kette-Woerter; ZpWarum zeigt warumKette (Ursachenkette inkl. Schutz) aufklappbar. Reine Anzeige. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ],
     [
      39,
      91,
-     "BandPremium: Modul-Band mit Zahlen (Punkte, Stunden im Spiel ausser bei schutz lohn, nicht gemessen), Gesten nur Navigation (go zu view/anker, 'Zuerst'), Liste, Was-waere-wenn (simAbsichtSetzen -> sessionStorage), je Fall BandReste/ZpWarum, AbwesenheitErsatz bei regel ausfall, VerbundenKnopf, BandFaden. Lohn-Schutz: s.schutz==='lohn' blendet Stunden und Objekte aus. Keine DB-Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "BandPremium: Modul-Band mit Zahlen (Punkte, Stunden im Spiel ausser bei schutz lohn, nicht gemessen), Gesten nur Navigation (go zu view/anker, 'Zuerst'), Liste, Was-waere-wenn (simAbsichtSetzen -> sessionStorage), je Fall BandReste/ZpWarum, AbwesenheitErsatz bei regel ausfall, VerbundenKnopf, BandFaden. Lohn-Schutz: s.schutz==='lohn' blendet Stunden und Objekte aus. Keine DB-Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -466,7 +466,7 @@
     [
      1,
      56,
-     "VorausblickPremium Teil 1: groesste Deckungsluecke der 4 KW als Held, KW-Kacheln (Defizit/Kapazitaet, Fuss unter nennerAn/ressourcenAn), teilweise gemessen mit fehlenden Quellen. Reine Anzeige von vorausblickRechnen."
+     "VorausblickPremium Teil 1: groesste Deckungsluecke der 4 KW als Held, KW-Kacheln (Defizit/Kapazitaet, Fuss unter nennerAn/ressourcenAn), teilweise gemessen mit fehlenden Quellen. Reine Anzeige von vorausblickRechnen. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ],
     [
      57,
@@ -581,7 +581,7 @@
     [
      106,
      210,
-     "ZP_CSS Teil 2: Abschnitt, Raster, Ruhig-Einklapper, Leer/Fehler/Fuss/Chips/Meldung, Schleier/Schublade, Schicht, Band, Impakt-Details, Warum, klickbare Glieder, Umschalter, Raster 3-spaltig, Detail, Feld, Reihe. Kein Verhalten."
+     "ZP_CSS Teil 2: Abschnitt, Raster, Ruhig-Einklapper, Leer/Fehler/Fuss/Chips/Meldung, Schleier/Schublade, Schicht, Band, Impakt-Details, Warum, klickbare Glieder, Umschalter, Raster 3-spaltig, Detail, Feld, Reihe. Kein Verhalten. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -811,7 +811,7 @@
     [
      1,
      76,
-     "AbwesenheitErsatz (q2 Zeile 93): bei Urlaub (Zellen) oder Ausfall-Fakt holt ersatzNachWirkung/ersatzFuerAusfall (Server-Rangliste der Ersatzleute) und zeigt bis 3 Schichten, Rang, Name, Grund. Nur Lesen: 'der choix reste un geste du Wochenplan' — Ereignis Abwesenheit erkannt, Vorschlag (Stufe 2) ohne Ausfuehrung, kein Regler."
+     "AbwesenheitErsatz (q2 Zeile 93): bei Urlaub (Zellen) oder Ausfall-Fakt holt ersatzNachWirkung/ersatzFuerAusfall (Server-Rangliste der Ersatzleute) und zeigt bis 3 Schichten, Rang, Name, Grund. Nur Lesen: 'der choix reste un geste du Wochenplan' — Ereignis Abwesenheit erkannt, Vorschlag (Stufe 2) ohne Ausfuehrung, kein Regler. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -861,7 +861,7 @@
     [
      1,
      83,
-     "ZieleDesTages (q2 6.A3, Tagesbericht): Ziele mit Abweichung und naechste Aktionen des Hauptprofils (zieleDesTages), Knopf 'In Geplant uebernehmen' gibt eine Zeile an den Host (onInGeplant -> TagEditor geplantZusatz), nur fuer heutigen Tag mit Thema. Keine eigene DB-Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "ZieleDesTages (q2 6.A3, Tagesbericht): Ziele mit Abweichung und naechste Aktionen des Hauptprofils (zieleDesTages), Knopf 'In Geplant uebernehmen' gibt eine Zeile an den Host (onInGeplant -> TagEditor geplantZusatz), nur fuer heutigen Tag mit Thema. Keine eigene DB-Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -916,17 +916,17 @@
    ]
   },
   "src/modules/zwillingRegler/q2/bandPrognose.js": {
-   "lignes": 105,
+   "lignes": 110,
    "tranches": [
     [
      1,
-     42,
-     "Ablage des letzten Vorausblick-Ergebnisses im Browser (vorausblickMelden, LETZTER, Hoerer), Zuordnung Ansicht -> Prognoseart (abdeckung, abwesenheit, ablauf, lv). Kein Server-Schreiben. · Nachgelesen 18.12 (Diff seit 4a832222b9): FIX-PROFILS G2 — vorausblickSicht auf die gemeldete Prognose. Rein."
+     44,
+     "Ablage des letzten Vorausblick-Ergebnisses im Browser (vorausblickMelden, LETZTER, Hoerer), Zuordnung Ansicht -> Prognoseart (abdeckung, abwesenheit, ablauf, lv). Kein Server-Schreiben. · Nachgelesen 18.12 (Diff seit 4a832222b9): FIX-PROFILS G2 — vorausblickSicht auf die gemeldete Prognose. Rein. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     43,
-     105,
-     "bandPrognose: Prognosesatz fuer das Modul-Band (Luecke KW, Abwesenheit trifft Schichten, Nachweise laufen vor Einsatz ab, LV-Budget erschoepft); schutz 'lohn' -> nichts (Lohn-Schutz), ohne Lage-Recht nichts; useBandPrognose abonniert Ablage. Reine Anzeige, kein Ablaufstart."
+     45,
+     110,
+     "bandPrognose: Prognosesatz fuer das Modul-Band (Luecke KW, Abwesenheit trifft Schichten, Nachweise laufen vor Einsatz ab, LV-Budget erschoepft); schutz 'lohn' -> nichts (Lohn-Schutz), ohne Lage-Recht nichts; useBandPrognose abonniert Ablage. Reine Anzeige, kein Ablaufstart. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -551,7 +551,7 @@
    ]
   },
   "src/modules/lohn/components/KlaerungTab.jsx": {
-   "lignes": 598,
+   "lignes": 599,
    "tranches": [
     [
      1,
@@ -570,8 +570,8 @@
     ],
     [
      402,
-     598,
-     "Gesten je Fall: Frage an Einsatzleitung (lohnKlaerungRepository.fragen mit Sendeschluessel, Glocke an Einsatzleitung im Repository), Entscheidung festhalten (geklaert), fuer Lohn freigeben mit frage() (freigeben, entsperrt den Monatsabschluss), Fall verwerfen mit Pflichtgrund (fallVerwerfen mit Rolle), wieder oeffnen (verwerfenZuruecknehmen), Freigabe zuruecknehmen (freigabeZuruecknehmen). Alles menschlich, Stufe 3."
+     599,
+     "Gesten je Fall: Frage an Einsatzleitung (lohnKlaerungRepository.fragen mit Sendeschluessel, Glocke an Einsatzleitung im Repository), Entscheidung festhalten (geklaert), fuer Lohn freigeben mit frage() (freigeben, entsperrt den Monatsabschluss), Fall verwerfen mit Pflichtgrund (fallVerwerfen mit Rolle), wieder oeffnen (verwerfenZuruecknehmen), Freigabe zuruecknehmen (freigabeZuruecknehmen). Alles menschlich, Stufe 3. · Ajout lu le 23.12 : au-delà de 20 candidats « alle zeigen », et une lecture tombée (LOHN_KLAERUNG_KEY) montre l'état « fehler »."
     ]
    ]
   },

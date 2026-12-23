@@ -137,12 +137,12 @@
    ]
   },
   "src/modules/tagesbericht/cockpitAlle.js": {
-   "lignes": 113,
+   "lignes": 115,
    "tranches": [
     [
      1,
-     113,
-     "Cockpit en LECTURE pour les profils Büro hors Leitung (clé netz:cockpit_alle_1204 + tagesbericht:netz) : cockpitTeilSicht met en mots netz_cockpit_teil (statut auto/fragt/ruht selon status.echt/automatisch — reflet du niveau du Netz, sans le régler), trois nombres, Läuft gerade, propositions « warten auf die Geschäftsführung » ; dépôt : une RPC netz_cockpit_teil l.108 (lecture, filtre serveur)."
+     115,
+     "Cockpit en LECTURE pour les profils Büro hors Leitung (clé netz:cockpit_alle_1204 + tagesbericht:netz) : cockpitTeilSicht met en mots netz_cockpit_teil (statut auto/fragt/ruht selon status.echt/automatisch — reflet du niveau du Netz, sans le régler), trois nombres, Läuft gerade, propositions « warten auf die Geschäftsführung » ; dépôt : une RPC netz_cockpit_teil l.108 (lecture, filtre serveur). · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

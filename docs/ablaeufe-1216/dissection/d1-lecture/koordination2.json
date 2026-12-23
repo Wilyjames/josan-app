@@ -262,7 +262,7 @@
     [
      1201,
      1350,
-     "zielLoeschenMitFrage() : frage « Ziel löschen? » avec motif obligatoire puis tor(id, grund) = zielLoeschen l. 1204/1216 (toast « Ziel gelöscht ») ; ZielBlock : liste des Ziele, garde darfZielPruefen l. 1245, boutons « ✓ Abschließen », « ↩ Unzureichend », « ✓ erreicht », « ✗ verfehlt », « ↺ offen », corbeille 🗑 sans garde de rôle ; ZieleTab : clé zielRuf, tagZiele/wochenZiele/weitereZiele, save → zielSpeichern l. 1327 (zielSendung, gesetztVon = akteur, clientRequestId) ; début de setStatus. Écritures citées. Profil teamleiter/chefin/master (domaine ziele)."
+     "zielLoeschenMitFrage() : frage « Ziel löschen? » avec motif obligatoire puis tor(id, grund) = zielLoeschen l. 1204/1216 (toast « Ziel gelöscht ») ; ZielBlock : liste des Ziele, garde darfZielPruefen l. 1245, boutons « ✓ Abschließen », « ↩ Unzureichend », « ✓ erreicht », « ✗ verfehlt », « ↺ offen », corbeille 🗑 sans garde de rôle ; ZieleTab : clé zielRuf, tagZiele/wochenZiele/weitereZiele, save → zielSpeichern l. 1327 (zielSendung, gesetztVon = akteur, clientRequestId) ; début de setStatus. Écritures citées. Profil teamleiter/chefin/master (domaine ziele). · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1351,

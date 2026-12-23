@@ -72,7 +72,7 @@
     [
      1,
      300,
-     "Plan de pose d'un Warnsystem : profilDesBlatts (profil maison sinon liste), warngeberStandorte (pose aux limites, gestreckt si le compte maison étire le pas, chaîne courte avec restM), montagezeit seulement si haus.aufbau.montageMinuten, reihenfolge proposée ; blattAufstellplan numérote WG/Z/ES/AS par km, câble entre voisins, portée radio/repeater, contrôle des limites du profil avec liste ungeprueft ; aufstellplan agrège et ajoute aufbau_reihenfolge_vorschlag. Calcul pur, Hinweise en codes, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Plan de pose d'un Warnsystem : profilDesBlatts (profil maison sinon liste), warngeberStandorte (pose aux limites, gestreckt si le compte maison étire le pas, chaîne courte avec restM), montagezeit seulement si haus.aufbau.montageMinuten, reihenfolge proposée ; blattAufstellplan numérote WG/Z/ES/AS par km, câble entre voisins, portée radio/repeater, contrôle des limites du profil avec liste ungeprueft ; aufstellplan agrège et ajoute aufbau_reihenfolge_vorschlag. Calcul pur, Hinweise en codes, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -577,12 +577,12 @@
    ]
   },
   "src/modules/projektierung/components/HeuteZuTun.jsx": {
-   "lignes": 94,
+   "lignes": 103,
    "tranches": [
     [
      1,
-     94,
-     "« Heute zu tun » (Baustein 5, clé projektierung:heute_zu_tun) : lit le verdict de l'Abgleich posé en mémoire (useAbgleichErgebnis, abgleichStand.js) et la tafel du Wochenplan, heuteZuTun range les tâches la plus proche d'abord (aujourd'hui/morgen), un bouton par ligne vers le Kasten (oeffneZiel), le dossier (onOeffnen) ou la lecture du PDF (onLesen) ; affiche « Besetzung wird noch geprüft » tant que le verdict manque. Lecture et navigation seules, aucune cloche ni écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     103,
+     "« Heute zu tun » (Baustein 5, clé projektierung:heute_zu_tun) : lit le verdict de l'Abgleich posé en mémoire (useAbgleichErgebnis, abgleichStand.js) et la tafel du Wochenplan, heuteZuTun range les tâches la plus proche d'abord (aujourd'hui/morgen), un bouton par ligne vers le Kasten (oeffneZiel), le dossier (onOeffnen) ou la lecture du PDF (onLesen) ; affiche « Besetzung wird noch geprüft » tant que le verdict manque. Lecture et navigation seules, aucune cloche ni écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

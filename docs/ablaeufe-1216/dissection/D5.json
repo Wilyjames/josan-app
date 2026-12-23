@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 93849
+  "lignes": 93871
  },
  "gestes": [
   {
@@ -6392,7 +6392,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "Profil des Antragsschirms (antraegeFuer)",
-   "recht": "src/modules/zwillingRegler/verhalten/appZwilling.js:227",
+   "recht": "src/modules/zwillingRegler/verhalten/appZwilling.js:228",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -6400,7 +6400,7 @@
    "notiz": "D5bis, D5.antraege.tauschPruefen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/appZwilling.js:170"
+    "src/modules/zwillingRegler/verhalten/appZwilling.js:171"
    ]
   },
   {
@@ -6604,7 +6604,7 @@
    "notiz": "D5bis, D5.fahrgemeinschaft.neuZusammensetzen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:55"
+    "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:56"
    ]
   },
   {
@@ -8730,7 +8730,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "Profile mit Lage-Ansicht",
-   "recht": "src/modules/zwillingRegler/q2/bandPrognose.js:46",
+   "recht": "src/modules/zwillingRegler/q2/bandPrognose.js:48",
    "peutAussi": [
     "verwaltung"
    ],
@@ -9078,10 +9078,10 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Antrag Tausch oder Vorschuss wartet auf Entscheidung",
-    "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:172"
+    "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:173"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/appZwilling.js:170 (antrBefund im Schirm antr)",
+    "heute": "src/modules/zwillingRegler/verhalten/appZwilling.js:171 (antrBefund im Schirm antr)",
     "fehlt_de": null
    },
    "signal": {
@@ -9100,10 +9100,10 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Qualifikation, Einweisung, Wirkung des Tauschs; Vorschuss nur Weg zum Profil",
-     "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:170",
+     "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:171",
      "schreibt": "nichts",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingRegler/verhalten/appZwilling.js:227",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/appZwilling.js:228",
      "stufen": {
       "1": "Hindernisse vor der Entscheidung anzeigen; Vorschuss nur entscheidendes Profil, nie Betrag",
       "2": "Regler ohne Wirkung: kein Vorschlag mit Geste; identisch zu Stufe 1",
@@ -9112,7 +9112,7 @@
       "5": "Regler ohne Wirkung: kein Lernen codiert"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/verhalten/appZwilling.js:170",
+      "1": "src/modules/zwillingRegler/verhalten/appZwilling.js:171",
       "2": null,
       "3": null,
       "4": null,
@@ -9121,7 +9121,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:227"
+      "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:228"
      },
      "schutz": "S.vorschuss.keinBetrag"
     }
@@ -10825,10 +10825,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Absage 'kann nicht mitfahren' oder Person nicht mehr eingeplant in bestätigter Gruppe (14 Tage)",
-    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:35"
+    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:36"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:25 (beim Rendern Fahrgemeinschaft)",
+    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:26 (beim Rendern Fahrgemeinschaft)",
     "fehlt_de": "Kein Trigger bei Planänderung; die übrigen Mitfahrer werden nur genannt, nicht informiert."
    },
    "signal": {
@@ -10847,7 +10847,7 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Gruppe neu, zu informierende Mitfahrer, bester km-Vorschlag",
-     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:55",
+     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:56",
      "schreibt": "nichts",
      "auch": [],
      "rechtZeile": "src/modules/zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx:12",
@@ -10859,8 +10859,8 @@
       "5": "Regler ohne Wirkung: kein Lernen codiert"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:55",
-      "2": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:65",
+      "1": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:56",
+      "2": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:66",
       "3": null,
       "4": null,
       "5": null
@@ -19538,7 +19538,7 @@
    },
    "signal": {
     "name": "vorausblick.ablauf.treffer",
-    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:84"
+    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:89"
    },
    "endSignal": {
     "name": "keins",
@@ -19557,7 +19557,7 @@
      "auch": [
       "verwaltung"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/q2/bandPrognose.js:46",
+     "rechtZeile": "src/modules/zwillingRegler/q2/bandPrognose.js:48",
      "stufen": {
       "1": "Informiert (Karte, Band-Satz)",
       "2": "Regler ohne Wirkung: kein Vorschlag 'Nachweis erneuern'",
@@ -19566,7 +19566,7 @@
       "5": "Regler ohne Wirkung: kein Lernen"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:88",
+      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:93",
       "2": null,
       "3": null,
       "4": null,
@@ -19575,7 +19575,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:43"
+      "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:45"
      },
      "schutz": "lohn_band_prognose"
     }
@@ -22633,9 +22633,9 @@
    "ablauf": "D5.antraege.tauschPruefen",
    "art": "app_eingabe",
    "text_de": "Antrag Tausch oder Vorschuss wartet auf Entscheidung",
-   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:172",
+   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:173",
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/appZwilling.js:170 (antrBefund im Schirm antr)",
+    "heute": "src/modules/zwillingRegler/verhalten/appZwilling.js:171 (antrBefund im Schirm antr)",
     "fehlt_de": null
    },
    "signal": {
@@ -22871,9 +22871,9 @@
    "ablauf": "D5.fahrgemeinschaft.neuZusammensetzen",
    "art": "db_schreiben",
    "text_de": "Absage 'kann nicht mitfahren' oder Person nicht mehr eingeplant in bestätigter Gruppe (14 Tage)",
-   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:35",
+   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:36",
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:25 (beim Rendern Fahrgemeinschaft)",
+    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:26 (beim Rendern Fahrgemeinschaft)",
     "fehlt_de": "Kein Trigger bei Planänderung; die übrigen Mitfahrer werden nur genannt, nicht informiert."
    },
    "signal": {
@@ -23956,7 +23956,7 @@
    },
    "signal": {
     "name": "vorausblick.ablauf.treffer",
-    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:84"
+    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:89"
    }
   },
   {
@@ -27135,10 +27135,10 @@
    "id": "fahrgemeinschaft_ausfall",
    "urteil": "ersetzt",
    "durch": "D5.fahrgemeinschaft.neuZusammensetzen",
-   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:25",
+   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:26",
    "lot": 8,
    "belege": [
-    "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:25"
+    "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:26"
    ],
    "urteile_der_lots": [
     "Lot 8: ersetzt → D5.fahrgemeinschaft.neuZusammensetzen"
@@ -27299,7 +27299,7 @@
     "src/lib/zwilling/katalog.js:97",
     "src/modules/planspiel1215/lesen/geschichten.js:101",
     "src/modules/planspiel1215/lesen/signale.js:79",
-    "src/modules/zwillingRegler/q2/bandPrognose.js:81",
+    "src/modules/zwillingRegler/q2/bandPrognose.js:86",
     "src/modules/zwillingRegler/q2rest/ereignisStart.js:38",
     "src/modules/zwillingZustand/n3Emittenten1213.js:54",
     "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:584",
@@ -27398,7 +27398,7 @@
    "belege": [
     "src/modules/autopilotPlanung/tauschAuto.js:54",
     "src/modules/ketten/components/ErsatzKetteHost.jsx:258",
-    "src/modules/zwillingRegler/verhalten/appZwilling.js:170"
+    "src/modules/zwillingRegler/verhalten/appZwilling.js:171"
    ],
    "urteile_der_lots": [
     "Lot 2: ersetzt → D5.autopilotPlanung.tauschImPlanEintragen",
@@ -27464,10 +27464,10 @@
    "id": "vorschuss",
    "urteil": "veraltet",
    "durch": "D5.antraege.tauschPruefen",
-   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:226",
+   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:227",
    "lot": 8,
    "belege": [
-    "src/modules/zwillingRegler/verhalten/appZwilling.js:226"
+    "src/modules/zwillingRegler/verhalten/appZwilling.js:227"
    ],
    "hinweis_de": "veraltet nur im D5-Perimeter: der Vorschuss liegt im Lohn-Bereich — Lohn — D-LOHN muss bestätigen, bevor das Modell gelöscht wird.",
    "urteile_der_lots": [

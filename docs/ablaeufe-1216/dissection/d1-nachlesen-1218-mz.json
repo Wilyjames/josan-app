@@ -153,12 +153,12 @@
    ]
   },
   "src/modules/abwesenheit/components/MaAntragAktionen.jsx": {
-   "lignes": 29,
+   "lignes": 34,
    "tranches": [
     [
      1,
-     29,
-     "Sous chaque demande du MA : motif (Ablehnung/Rückfrage/Storno, maGrundText), ligne du Gesprächstermin, « Antworten » sur une Rückfrage (ouvre le chat, désactivé en nurLesen avec raison). Aucune écriture."
+     34,
+     "Sous chaque demande du MA : motif (Ablehnung/Rückfrage/Storno, maGrundText), ligne du Gesprächstermin, « Antworten » sur une Rückfrage (ouvre le chat, désactivé en nurLesen avec raison). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -593,12 +593,12 @@
    ]
   },
   "src/modules/bestaetigung/repository.js": {
-   "lignes": 1172,
+   "lignes": 1173,
    "tranches": [
     [
      1,
      101,
-     "Porte des confirmations (state:conf2, state:warueck, state:planungsfaelle, state:erinner) : imports (storage, torwache, d6 positions, dates, woche.js weekEinsaetze/setBestaetigungsTor — appels seulement, paie : B — notifications, logic, rueck, versionierung, zellnameFiche, verlauf, rôles), spure (journal sans attendre), melde, v1 (lecture legacy sous A22), clés, antwortRechtFehler (MA : seulement sa Schicht, nom ou maId ; sinon droit bestaetigung du rôle), REJEU_FENSTER_MS. · Nachgelesen 21.12 (Diff seit 3529e6f760): C2 I161b (1a81538f91, 19.12) : kv.list, après setBestaetigungsTor, pose aussi appTorSetzen({ bestaetigungsTorGeladen: true }) (modules/v2/kern/appTor.js) dans le même try (hors app : rien). I157d (de9830d913, ma:sicht_nur_ich_1219, AUS = rien) : import eigeneSchichtenVon ; antwort (geste du MA lui-même : non stellvertretend, quelle « app ») et wocheBestaetigen (non stellvertretend) filtrent alleSchichten par eigeneSchichtenVon(…, maId) AVANT de déplier la confirmation v1 ; procuration et gestes Dispo inchangés. Mêmes écritures KV/RPC qu'avant, aucun nouvel appel d'écriture. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): import lesungVollstaendigAn sur la ligne 33 ; l.1055, après l'écriture de conf2, la porte des Bestätigungen reçoit la carte qui vient d'être écrite (setBestaetigungsTor), seulement clé AN et dans un try. Aucune écriture nouvelle."
+     "Porte des confirmations (state:conf2, state:warueck, state:planungsfaelle, state:erinner) : imports (storage, torwache, d6 positions, dates, woche.js weekEinsaetze/setBestaetigungsTor — appels seulement, paie : B — notifications, logic, rueck, versionierung, zellnameFiche, verlauf, rôles), spure (journal sans attendre), melde, v1 (lecture legacy sous A22), clés, antwortRechtFehler (MA : seulement sa Schicht, nom ou maId ; sinon droit bestaetigung du rôle), REJEU_FENSTER_MS. · Nachgelesen 21.12 (Diff seit 3529e6f760): C2 I161b (1a81538f91, 19.12) : kv.list, après setBestaetigungsTor, pose aussi appTorSetzen({ bestaetigungsTorGeladen: true }) (modules/v2/kern/appTor.js) dans le même try (hors app : rien). I157d (de9830d913, ma:sicht_nur_ich_1219, AUS = rien) : import eigeneSchichtenVon ; antwort (geste du MA lui-même : non stellvertretend, quelle « app ») et wocheBestaetigen (non stellvertretend) filtrent alleSchichten par eigeneSchichtenVon(…, maId) AVANT de déplier la confirmation v1 ; procuration et gestes Dispo inchangés. Mêmes écritures KV/RPC qu'avant, aucun nouvel appel d'écriture. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): import lesungVollstaendigAn sur la ligne 33 ; l.1055, après l'écriture de conf2, la porte des Bestätigungen reçoit la carte qui vient d'être écrite (setBestaetigungsTor), seulement clé AN et dans un try. Aucune écriture nouvelle. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ],
     [
      102,
@@ -627,17 +627,17 @@
     ],
     [
      766,
-     981,
-     "erinnern (une relance par minute au plus, REJEU_FENSTER_MS, trace) ; zuruecknehmen d'un retour validé (motif, nimmRueckZurueck, mois clos, statut zurueckgenommen, cloche reposée) ; validieren (rétroactif, Schichten couvertes, refus de semaine seulement à venir sous clé, last-write-wins, mois clos sur toutes les Schichten sous sperreAlleSchichten, cloches soldées) ; verwerfen ; fallErledigt. Écritures : state:conf2, state:warueck, state:planungsfaelle."
-    ],
-    [
      982,
-     1111,
-     "abwesenheitAbgleichen (après la fenêtre de chargement : Schichten confirmées en conflit avec une absence → pendeln/abgelehnt selon P48, motif, planungs_fall, cloches Dispo et MA, double écriture planungs_faelle, invalidation des requêtes ; mois clos jamais touchés) ; rueckRepository sériel avec garde (lectures sans garde) ; annonce au pont Ausfall du Zwilling. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): import lesungVollstaendigAn sur la ligne 33 ; l.1055, après l'écriture de conf2, la porte des Bestätigungen reçoit la carte qui vient d'être écrite (setBestaetigungsTor), seulement clé AN et dans un try. Aucune écriture nouvelle."
+     "erinnern (une relance par minute au plus, REJEU_FENSTER_MS, trace) ; zuruecknehmen d'un retour validé (motif, nimmRueckZurueck, mois clos, statut zurueckgenommen, cloche reposée) ; validieren (rétroactif, Schichten couvertes, refus de semaine seulement à venir sous clé, last-write-wins, mois clos sur toutes les Schichten sous sperreAlleSchichten, cloches soldées) ; verwerfen ; fallErledigt. Écritures : state:conf2, state:warueck, state:planungsfaelle. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ],
     [
+     983,
      1112,
-     1172,
+     "abwesenheitAbgleichen (après la fenêtre de chargement : Schichten confirmées en conflit avec une absence → pendeln/abgelehnt selon P48, motif, planungs_fall, cloches Dispo et MA, double écriture planungs_faelle, invalidation des requêtes ; mois clos jamais touchés) ; rueckRepository sériel avec garde (lectures sans garde) ; annonce au pont Ausfall du Zwilling. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): import lesungVollstaendigAn sur la ligne 33 ; l.1055, après l'écriture de conf2, la porte des Bestätigungen reçoit la carte qui vient d'être écrite (setBestaetigungsTor), seulement clé AN et dans un try. Aucune écriture nouvelle. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     1113,
+     1173,
      "seedeDemoBestaetigung : semaine de démonstration (noms inventés, retours WhatsApp et téléphone fictifs) écrite par sSet sans attendre — démo seulement."
     ]
    ]
@@ -808,12 +808,12 @@
    ]
   },
   "src/modules/durchfuehrung/bestaetigenPruefung.js": {
-   "lignes": 54,
+   "lignes": 83,
    "tranches": [
     [
      1,
-     54,
-     "AUD-D07-G2-007 : « Situation bestätigen » refusé avant le début planifié (heure de Berlin via berlinWandMs) ; après : nomme les non contrôlés et les présents malgré une absence accordée (Krank/Urlaub) ; l'Einsatzleitung tranche. Pur."
+     83,
+     "AUD-D07-G2-007 : « Situation bestätigen » refusé avant le début planifié (heure de Berlin via berlinWandMs) ; après : nomme les non contrôlés et les présents malgré une absence accordée (Krank/Urlaub) ; l'Einsatzleitung tranche. Pur. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -833,17 +833,17 @@
     [
      1,
      140,
-     "Board Durchführung : imports (woche.js effektiveZelle, lib/lohn.js maByName, lohn/klaerung.js — fichiers de paie NON ouverts, paie : B), état local, requêtes Klärungen LN et Lohn, droit rechteDienst(durchfuehrung), mois clos, contradictions et différences calculées depuis la logique pure, feux par Schicht. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Board Durchführung : imports (woche.js effektiveZelle, lib/lohn.js maByName, lohn/klaerung.js — fichiers de paie NON ouverts, paie : B), état local, requêtes Klärungen LN et Lohn, droit rechteDienst(durchfuehrung), mois clos, contradictions et différences calculées depuis la logique pure, feux par Schicht. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ],
     [
      141,
      330,
-     "Gestes : setze → befehl durchfuehrungAbschliessen (planRef, maId par nom, droits, garde contre la ligne déjà en cours), avertissement si la cloche Krankmeldung est tombée ; nicht durchgeführt (motif de liste, boîte qui dit « nicht vergütet ») ; Feststellung zurücknehmen (motif obligatoire) ; alle bestätigen (mois clos sautés et dits). Écriture : state:durchfuehrung par le befehl. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Gestes : setze → befehl durchfuehrungAbschliessen (planRef, maId par nom, droits, garde contre la ligne déjà en cours), avertissement si la cloche Krankmeldung est tombée ; nicht durchgeführt (motif de liste, boîte qui dit « nicht vergütet ») ; Feststellung zurücknehmen (motif obligatoire) ; alle bestätigen (mois clos sautés et dits). Écriture : state:durchfuehrung par le befehl. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ],
     [
      331,
      560,
-     "Rendu : bandeau mois clos (correction motivée), ABSCHLUSS (quote, motifs), WAS ANDERS WAR, Widersprüche, réponses aux Klärungen du LN-Management (klaerungRepository.antworten) et du Lohnbüro (lohnKlaerungRepository.antworten — module de paie appelé, non ouvert, paie : B), filtre offen/alle, bouton « Alle offenen ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Rendu : bandeau mois clos (correction motivée), ABSCHLUSS (quote, motifs), WAS ANDERS WAR, Widersprüche, réponses aux Klärungen du LN-Management (klaerungRepository.antworten) et du Lohnbüro (lohnKlaerungRepository.antworten — module de paie appelé, non ouvert, paie : B), filtre offen/alle, bouton « Alle offenen ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ],
     [
      561,
@@ -858,17 +858,17 @@
     [
      1,
      120,
-     "Präsenz-Kontrolle (Planung ⇄ réel) : imports (ln/klaerung praesenzVergleich, kontrolle, logic, repository, differenz, abschluss, zeitbefund, woche.js weekEinsaetze — appel seulement, paie : B, checkinAbgleich) ; écriture anwesen par mutiereAnwesen sinon setAnwesen ; lectures Klärungen, contrôle, Durchführung, Abschluss ; check-in sous clé."
+     "Präsenz-Kontrolle (Planung ⇄ réel) : imports (ln/klaerung praesenzVergleich, kontrolle, logic, repository, differenz, abschluss, zeitbefund, woche.js weekEinsaetze — appel seulement, paie : B, checkinAbgleich) ; écriture anwesen par mutiereAnwesen sinon setAnwesen ; lectures Klärungen, contrôle, Durchführung, Abschluss ; check-in sous clé. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ],
     [
      121,
      330,
-     "Statut par Kasten-jour : abschließen refusé si un absent n'a pas de constat (la Schicht serait payée) ; sous la garde de pruefungGilt, bestätigen/abschließen passent par bestaetigenPruefung (absences via deckung) ; mois clos → motif ; abschließen → boîte qui dit le gel des Ist-Zeiten ; réouverture motivée sous clé ; kontrolleRepository.setzen."
+     "Statut par Kasten-jour : abschließen refusé si un absent n'a pas de constat (la Schicht serait payée) ; sous la garde de pruefungGilt, bestätigen/abschließen passent par bestaetigenPruefung (absences via deckung) ; mois clos → motif ; abschließen → boîte qui dit le gel des Ist-Zeiten ; réouverture motivée sous clé ; kontrolleRepository.setzen. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ],
     [
      331,
      500,
-     "Klärung vers l'Einsatzleitung (LN-Management), trace Verlauf, rendu des cartes par Schicht (personnes, statut, prévu/réel, contradictions check-in), droit de geste (darf, pas de mois clos, pas d'avenir). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Klärung vers l'Einsatzleitung (LN-Management), trace Verlauf, rendu des cartes par Schicht (personnes, statut, prévu/réel, contradictions check-in), droit de geste (darf, pas de mois clos, pas d'avenir). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ],
     [
      501,
@@ -1078,7 +1078,7 @@
     [
      1,
      157,
-     "Feuille PROFIL_STIL en chaîne (classes mx-prof-*, .mx-plak nowrap, grille 4+3 sous 390, bascule sombre fp1208) : jetons seulement, aucun hex/rgba ; les px n'apparaissent que dans les commentaires et les @container/max-width. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
+     "Feuille PROFIL_STIL en chaîne (classes mx-prof-*, .mx-plak nowrap, grille 4+3 sous 390, bascule sombre fp1208) : jetons seulement, aucun hex/rgba ; les px n'apparaissent que dans les commentaires et les @container/max-width. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

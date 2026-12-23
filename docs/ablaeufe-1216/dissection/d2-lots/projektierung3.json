@@ -710,6 +710,16 @@
      "Neuf, lu en entier le 23.12 : le km de la Zentrale : celui de la feuille avant celui du dossier, sinon inconnu ; signale une contradiction ; pur."
     ]
    ]
+  },
+  "src/modules/projektierung/lage1223.js": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "Neuf, lu en entier le 23.12 : clé projekte:info_standard_1223 : chaque tâche de heuteZuTun.js avec wen, warum, sonst, tun, woher et la liste de ses Schichten ; toutes les Schichten sans Sicherungsplan en une ligne ; plan non lu : « wird gelesen » ; pur."
+    ]
+   ]
   }
  },
  "gestes": [],

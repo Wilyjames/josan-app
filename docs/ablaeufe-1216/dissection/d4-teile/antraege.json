@@ -672,7 +672,7 @@
     [
      1,
      22,
-     "Compose le PDF paysage du Verbandbuch (lib/export) et le télécharge ; aucune écriture en base."
+     "Compose le PDF paysage du Verbandbuch (lib/export) et le télécharge ; aucune écriture en base. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -732,12 +732,12 @@
     [
      1,
      41,
-     "NachmeldenForm : date, Baustelle, heures, motif ; senden (l.21) → nachmeldungFehler puis onMeldung(NACHMELDUNG, payload) (l.25), c.-à-d. la porte submit de l'app MA (src/legacy/App.jsx:19658 → state:antraege, journal, cloche) ; bouton « Zur Prüfung senden » (l.37). La feuille ne se ferme que sur un oui (auditFix1208). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "NachmeldenForm : date, Baustelle, heures, motif ; senden (l.21) → nachmeldungFehler puis onMeldung(NACHMELDUNG, payload) (l.25), c.-à-d. la porte submit de l'app MA (src/legacy/App.jsx:19658 → state:antraege, journal, cloche) ; bouton « Zur Prüfung senden » (l.37). La feuille ne se ferme que sur un oui (auditFix1208). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ],
     [
      42,
      87,
-     "ReklamierenForm : motif + pièce (prepFile), onMeldung(REKLAMATION, …) (l.53), « Reklamation senden » / « Zeiten bestreiten » (l.63, Ist saisie par un autre sous zeit:ist_bestreiten_1121 : cloche aussi à l'auteur) ; MeineMeldungen : liste lecture seule avec statut."
+     "ReklamierenForm : motif + pièce (prepFile), onMeldung(REKLAMATION, …) (l.53), « Reklamation senden » / « Zeiten bestreiten » (l.63, Ist saisie par un autre sous zeit:ist_bestreiten_1121 : cloche aussi à l'auteur) ; MeineMeldungen : liste lecture seule avec statut. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -767,7 +767,7 @@
    ]
   },
   "src/modules/zeitMeldung/logic.js": {
-   "lignes": 164,
+   "lignes": 165,
    "tranches": [
     [
      1,
@@ -776,8 +776,8 @@
     ],
     [
      90,
-     164,
-     "Pur : payloads (zaehltNicht, monatAbgeschlossen, bezug de la ligne, art ist_bestreiten + glockeAuch), meineZeitMeldungen, zeitMeldungStatus (erledigt si folge.erledigtAm), fremdErfasst / bestreitenGlocken (Sakra ou Einsatzleitung) / fremdFuerZeile sous zeit:ist_bestreiten_1121. Aucune écriture."
+     165,
+     "Pur : payloads (zaehltNicht, monatAbgeschlossen, bezug de la ligne, art ist_bestreiten + glockeAuch), meineZeitMeldungen, zeitMeldungStatus (erledigt si folge.erledigtAm), fremdErfasst / bestreitenGlocken (Sakra ou Einsatzleitung) / fremdFuerZeile sous zeit:ist_bestreiten_1121. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }

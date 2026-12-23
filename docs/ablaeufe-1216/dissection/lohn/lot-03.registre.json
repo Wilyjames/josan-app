@@ -526,7 +526,7 @@
    ]
   },
   "src/modules/lohn/einheit.js": {
-   "lignes": 211,
+   "lignes": 212,
    "tranches": [
     [
      1,
@@ -535,8 +535,8 @@
     ],
     [
      108,
-     211,
-     "Adapter: beideNamen (zu/zuschlaege, net/netMin), lohnMonatKarte (Schlüssel über lohnKarteSchluessel, unter lohn:gruppe_maid_1122 maId), lohnMonatSumme aus res.summe, lohnMonatEinheitlich = berechneLohnMonat + Karte + Summe, lohnDivergenz (einig/abweichung/unvollständig/nicht gemessen, auf Cent). Rein, kein Schreiben; Divergenz wäre ein Ereignis ohne Signal."
+     212,
+     "Adapter: beideNamen (zu/zuschlaege, net/netMin), lohnMonatKarte (Schlüssel über lohnKarteSchluessel, unter lohn:gruppe_maid_1122 maId), lohnMonatSumme aus res.summe, lohnMonatEinheitlich = berechneLohnMonat + Karte + Summe, lohnDivergenz (einig/abweichung/unvollständig/nicht gemessen, auf Cent). Rein, kein Schreiben; Divergenz wäre ein Ereignis ohne Signal. · Ajout lu le 23.12 : azkAuszahlung et ausgleich, déjà comptés dans le Brutto, voyagent avec lui (l.150) ; aucun calcul changé."
     ]
    ]
   },

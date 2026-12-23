@@ -22,12 +22,12 @@
    ]
   },
   "src/modules/statistik/kostenKategorien.js": {
-   "lignes": 47,
+   "lignes": 57,
    "tranches": [
     [
      1,
-     47,
-     "Tables de libellés allemands (KAT_LABEL, BEFUND_STATUS_WORT, SZENARIO_WORT, BEREICH_WORT, BELEG_ART_WORT) et helpers wortAus / entscheidungenLeerWort (dit 'nicht gelesen' sur une lecture en échec) ; pur affichage, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     57,
+     "Tables de libellés allemands (KAT_LABEL, BEFUND_STATUS_WORT, SZENARIO_WORT, BEREICH_WORT, BELEG_ART_WORT) et helpers wortAus / entscheidungenLeerWort (dit 'nicht gelesen' sur une lecture en échec) ; pur affichage, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
