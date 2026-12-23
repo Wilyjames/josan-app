@@ -76,6 +76,7 @@ leiste.js
 zeit-neu.js
 vergangen.js
 faktdaten.js
+ding-sieben.js
 dingkarte.js
 teile/c6-legende.js
 teile/d1-fenster.js

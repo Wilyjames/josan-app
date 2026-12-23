@@ -2,7 +2,6 @@
 .dk{display:grid;gap:var(--a3);margin-top:var(--a3);font-size:14px;line-height:20px;color:var(--txt)}
 .dkj{margin:0!important}.dkj b{display:block;font-size:15px;line-height:21px;font-weight:600;color:var(--txt);text-wrap:balance}
 .dk small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2)}
-.dks{display:grid;gap:2px;padding:2px 0 2px 12px;border-left:2px solid var(--t);font-size:12.5px;line-height:18px;color:var(--txt2)}.dks b{font-size:14px;line-height:20px;font-weight:600;color:var(--txt)}
 .dk dl{display:grid;margin:0}
 .dk dl>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 var(--a3);padding:9px 0;border-top:1px solid var(--haar)}
 .dk dt{font-size:12.5px;line-height:20px;color:var(--txt2);hyphens:auto}
@@ -14,7 +13,7 @@
 .dkwo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin:0 0 6px -4px}
 .dkwo>*{display:grid;justify-items:center;gap:1px;min-width:0;min-height:44px;padding:4px 0;border:0;border-radius:var(--r1);background:none;color:var(--txt)}.dkwo b{font-size:12.5px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.2px}.dkwo span b{font-weight:400;color:var(--txt3)}
 .dkwo button{cursor:pointer;box-shadow:inset 0 -2px 0 var(--t);background:#ffffff08}.dkwo button:hover{background:#ffffff14}.dkwo .heute small{color:var(--mode);font-weight:600}.dkwo button:focus-visible{outline:2px solid var(--mode)}
-.dkf{padding-top:var(--a3);border-top:1px solid var(--haar)}.dkf p{margin:4px 0 0!important;font-size:12.5px;line-height:18px;color:var(--txt3)}.dkf b{display:block;font-weight:500;color:var(--txt2)}
+.dkf{padding-top:var(--a3);border-top:1px solid var(--haar)}.dkf button{display:flex;align-items:center;justify-content:space-between;gap:var(--a3);width:calc(100% + 16px);min-height:44px;margin:0 -8px;padding:6px 8px;border:0;border-radius:var(--r2);background:none;font-size:12.5px;line-height:18px;text-align:left;color:var(--txt2);cursor:pointer}.dkf button:hover{background:#ffffff0b}.dkf button:focus-visible{outline:2px solid var(--mode)}.dkf b{display:block;font-weight:500;color:var(--txt)}.dkf .ico{flex:none;width:16px;height:16px}
 .dkq{margin:0!important;font-size:12.5px;line-height:18px;color:var(--txt3)}
 .dkmehr{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin:var(--a2) 0 0;padding:0;border:0;border-top:1px solid var(--haar);background:none;color:var(--txt2);font-size:14px;font-weight:500;cursor:pointer}.dkmehr:hover{color:var(--txt)}.dkmehr .ico{width:16px;height:16px;transition:transform var(--ruhig)}.dkmehr[aria-expanded=true] .ico{transform:rotate(90deg)}
 .dkrest[hidden]{display:none}#seite .dkz{margin-bottom:var(--a2);color:var(--mode)}
@@ -24,3 +23,10 @@
 .dkt+.dkt{margin-top:var(--a3);padding-top:var(--a3);border-top:1px solid var(--haar)}.dkt>.dkl{color:var(--txt2);font-variant-numeric:tabular-nums}.dkt .dkb{margin-top:2px}
 .dktun{display:grid;margin:0 -8px}.dktun button{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:44px;padding:6px 8px;border:0;border-radius:var(--r2);background:none;color:var(--txt);font-size:14px;font-weight:600;text-align:left;cursor:pointer}.dktun button:hover{background:#ffffff0b}.dktun .ico{color:var(--mint,var(--mode))}
 .dkfuss{display:grid;gap:var(--a2);margin-top:var(--a3)}.dkfuss small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2)}
+/* Die sieben Antworten (ding-sieben.js): ein ruhiger Block an einer farbigen Linie, darunter der eine volle Knopf */
+.dk .dk7{gap:7px;padding-left:12px;border-left:2px solid var(--t,var(--haar))}.dk .dk7>div{grid-template-columns:52px minmax(0,1fr);padding:0;border:0}.dk7 strong{font-weight:600}.dk7 .dkw{font-size:12.5px;color:var(--txt2)}
+.dkfehl{display:inline-flex;color:var(--txt2);text-decoration-style:dashed}.dkst{display:flex;align-items:center;gap:8px;margin:0 0 -8px!important;font-size:12.5px;line-height:18px;font-weight:500;color:var(--txt2)}.dkst .pkt{width:8px;height:8px;border-radius:50%;background:var(--t)}
+.dk .dkeins{width:100%;margin:0}.dkmd{display:grid;gap:var(--a2);margin:var(--a2) 0 0}.dkmd dt{font-size:12.5px;line-height:18px;color:var(--txt2)}.dkmd dd{margin:0;font-size:14px;line-height:20px;overflow-wrap:anywhere}
+/* Ein voller Knopf auf einmal: Liegt eine Karte mit ihrem Handgriff offen, tritt „Nächster Schritt“ zurück */
+#tafelR:has(.dkeins) .tun>.haupt{background:var(--p2);color:var(--txt);border:1px solid var(--haar2,var(--haar))}
+#seite .dkz{justify-content:flex-start;text-align:left}
