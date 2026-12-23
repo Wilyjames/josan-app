@@ -34,12 +34,14 @@ export const gruppeVon = (f, l) => (KOSTET.has(txt(f && f.sorte)) && l.length ? 
 /** → { titel, was } ; un champ vide = garder le texte de l'app. */
 export function klar(f, l, { min, heute }) {
   const s = l[0], n = l.length, B = txt(f.baustelle), alt = fkt(f.titel), T = s ? am(s.tag, heute) : "", summe = l.every((x) => x.std != null) ? l.reduce((a, x) => a + x.std, 0) : null, std = summe ? `${zahl(summe)} Std.` : "", laeuft = s && s.von <= min;
+  if (txt(f.sorte) === "Unterkunft" && B) return { titel: `${B}: Bett fehlt`, was: txt(f.was).replace("In der App ist kein Haus zugewiesen.", "Gebucht ist noch keins.") };
   if (!s || !B) return { titel: "", was: "" };
   switch (txt(f.sorte)) {
     case "Niemand eingeteilt": return { titel: n > 1 ? (s.tag === heute ? `${B}: ab heute niemand eingeteilt` : `${B}: ${n} Schichten ohne Person`) : `${B}: ${T} niemand eingeteilt`,
       was: `${n > 1 ? `${n} Schichten (${tageWort(l, heute)}) haben keine Person.` : `Für die Schicht ${T} ab ${s.uhr} Uhr ist niemand eingeteilt.`}${laeuft ? ` ${n > 1 ? "Die erste" : "Sie"} läuft seit ${s.uhr} Uhr leer.` : ""}${std ? ` Springt niemand ein, fallen ${std} aus.` : ""}` };
     case "Stelle unbesetzt": { const m = /: (eine|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\d+) (.+?) (fehlt|fehlen|fällt|fallen) /.exec(alt); if (!m) return { titel: "", was: "" };
       const eine = m[1] === "eine", wer = m[2] === "Stellen" ? "Stellen" : m[2]; return { titel: `${B}: ${eine ? wer : `${m[1]} ${wer}`} ${m[3]} ${T}${/^f[aä]ll/.test(m[3]) ? " aus" : ""}`, was: "" }; }
+    case "Absage gemeldet": return { titel: `${B}: ${txt(f.person) || "Eine Person"} kann ${T} nicht kommen`, was: "Die Absage kam als Nachricht, im Wochenplan steht die Person noch." };
     case "Zusage abgelehnt": return { titel: n === 1 && /eine Schicht abgelehnt/.test(alt) ? `${B}: Schicht ${T} abgelehnt` : "", was: "" };
     case "Kein passendes Fahrzeug": return { titel: `${B}: ${gross(tagName(s.tag, heute))} um ${s.uhr} Uhr fehlt ein Fahrzeug`, was: `Im Team gibt es kein Auto, das fahren darf, oder niemanden, der es fahren darf.` };
     default: return { titel: "", was: "" };
@@ -59,7 +61,7 @@ export function wegTitel(titel, personen, fahrzeuge, auto = false) {
   if (t && !/^\d+ (Person|Fahrzeug|Bett)|^(Neu einteilen|Nacharbeiten)$/.test(t)) return t;
   const wer = da.length ? `${da.length > 2 ? `${da.slice(0, 2).join(", ")} und ${da.length - 2} weitere` : und(da)} ${da.length === 1 ? "springt ein" : "springen ein"}` : "";
   const wagen = fz.length === 1 ? (auto ? `${ohneKlammer(fz[0].name)} nehmen${fz[0].fahrer ? `, ${fz[0].fahrer} fährt` : ""}` : `${ohneKlammer(fz[0].name)} kommt dazu`) : fz.length ? (auto ? `${fz.length} andere Fahrzeuge nehmen` : `${fz.length} Fahrzeuge kommen dazu`) : "";
-  return (auto ? [wagen, wer] : [wer, wagen]).filter(Boolean).join(", ") || t || "Neu einteilen";
+  return (auto ? [wagen, wer, da.length && !fz.length ? "Fahrzeug nicht gelesen" : ""] : [wer, wagen]).filter(Boolean).join(", ") || t || "Neu einteilen";
 }
 /**
  * Ce qui se perd si rien n'est fait : « 22,5 Std., morgen ». Le Fall compte parfois une seule personne (« 7,5 Std. dieser Stelle »), un Weg toute l'équipe :
@@ -78,7 +80,20 @@ export function zeitraumVon(f, o, heute) {
   return n > new Set(l.map((x) => x.von)).size ? `${n} Schichten ab ${tagName(l[0].tag, heute)}` : tageVon(l.map((x) => x.tag), heute);
 }
 /** Le verbe du bouton, celui de la page. */
-export const griffWort = (name) => (/^(Schicht besetzen|Fehlende Person einteilen|Ersatz einteilen)$/.test(txt(name)) ? "Selbst einteilen" : txt(name));
+export const griffWort = (name) => (/^(Schicht besetzen|Fehlende Person einteilen)$/.test(txt(name)) ? "Selbst einteilen" : txt(name));
+const ZUERST = { "TÜV abgelaufen": ["Anderes Fahrzeug zuordnen", "fzzuord"], Unterkunft: ["Bett zuweisen", "unterkunft"], "Fahrzeug benötigt": ["Fahrzeug zuordnen", "fzzuord"], "Kein passendes Fahrzeug": ["Fahrzeug zuordnen", "fzzuord"] };
+/** Les boutons d'un Fall (trois au plus). Avec un Vorschlag, le premier fait ce que le Vorschlag dit : la Schicht d'une personne qui a annulé, un autre véhicule (s'il est nommé), un lit. */
+export function zieleVon(f, griffe, mitWeg, mitWagen = true) {
+  const l = [...L(f.gesten).filter((g) => g && g.ziel), ...griffe].map((g) => ({ ...g, name: griffWort(g.name) })), s = txt(f.sorte), z = mitWeg && (mitWagen || s !== "TÜV abgelaufen") && ZUERST[s];
+  if (z) l.unshift({ name: z[0], ziel: `/?ort=%2F${z[1]}` });
+  if (s === "Absage gemeldet" && l[0]) l[0] = { ...l[0], name: "Ersatz einteilen" };
+  if (mitWeg && s === "Pflicht vor dem Einsatz") l.sort((a, b) => (b.name === "Ersatz einteilen") - (a.name === "Ersatz einteilen"));
+  if (mitWeg && !l.length) l.push({ name: "Wochenplan öffnen", ziel: "/?ort=%2Fplan" });
+  const namen = new Map(); for (const g of l) if (!namen.has(g.name)) namen.set(g.name, g);
+  return [...namen.values()].filter((g, i, a) => !(z && i && g.ziel === a[0].ziel && s !== "TÜV abgelaufen" && s !== "Unterkunft")).slice(0, 3);
+}
+/** Un Vorschlag calculé « au cas où » dit sa condition. */
+export const fallsWort = (f) => ({ "Zusage fehlt": "Vorschlag, falls die Zusage ausbleibt", "Pflicht vor dem Einsatz": "Vorschlag, falls der Nachweis nicht kommt", "Antrag offen": "Vorschlag, falls die Abwesenheit gilt" })[txt(f.sorte)] || "Vorschlag";
 
 const MITTEL = [["Personal", /^Person einsatzbereit$/], ["Fahrzeug", /^Fahrzeug und Fahrer$/], ["Unterkunft", /^Unterkunft$/], ["Material", /^Material$/]];
 const KURZ = [[/^niemand abwesend, Nachweise der Personen nicht gelesen$/, "niemand abwesend, Nachweise nicht gelesen"], [/^kein Fahrzeug zugeordnet$/, "keins zugeordnet"], [/^keine Unterkunft eingetragen$/, "kein Bett eingetragen"], [/^kein Material eingetragen$/, "keins eingetragen"], [/ohne Lagerartikel$/, "nicht im Lager gefunden"]];
