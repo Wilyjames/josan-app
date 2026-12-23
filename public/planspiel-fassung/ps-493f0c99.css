@@ -411,6 +411,8 @@ label.feld input,label.feld>span{flex:none}
 .ap-s span{color:#93acbf;flex-shrink:0}
 .ap-s b{font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere}
 .ap-log span,.teil .log span{min-width:0;overflow-wrap:anywhere}
+/* echter Stopp je Bereich (stopp-app.js) */
+.stz{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px}.stz>div{min-width:0}.stz b,.stz small{display:block}.stz>button{flex:0 0 auto;width:auto;min-height:44px;padding:0 14px;white-space:nowrap}.stz.aus{border-color:color-mix(in srgb,#ff6b5e 55%,#31475b)}.stz.aus b+small{color:#ffb3ab}
 .gtext{display:block;text-align:left;font-weight:inherit;line-height:1.35}.gtext small{display:block;color:#8fa9bd;font-size:12px;font-weight:500}.josan-feld{display:flex;gap:9px;margin-top:10px}.josan-feld input{flex:1;min-width:0;min-height:44px;font:inherit;font-size:16px;color:inherit;background:#0d2435;border:1px solid #365166;border-radius:9px;padding:0 12px}.josan-feld button{flex:none;min-height:44px;width:auto}#josanSagt{min-height:1.4em;color:#ffcf80}
 /* ---- F-KOM: Wiedergabe, bestätigter Stand, Vorhersage · Vorhersage gegen Ist ---- */
 /* Ein Zeichen je Zustand, überall gleich: Bestätigter Stand grün mit vollem Punkt · Wiedergabe blau mit Rücklauf-Zeichen · Vorhersage gelb, gepunktet, offener Ring */
