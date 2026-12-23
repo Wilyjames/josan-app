@@ -27,7 +27,7 @@ const AUFTRAG = { offen: ["Wartet auf dein Ja", "gelb"], erledigt: ["Erledigt", 
 // ici, le premier groupe ne tient que des échéances dépassées : une facture impayée depuis samedi ne « passiert » pas « gerade »
 const TITEL = Object.freeze({ jetzt: "Schon überfällig" });
 // `seit` d'une Meldung est toujours une Frist dépassée ; celui d'un Vorgang, son début
-const ueberfaellig = (e) => !!e.seit && (e.seit === e.tag || e.art === "meldung");
+const ueberfaellig = (e) => !!e.vorbei || (!!e.seit && (e.seit === e.tag || e.art === "meldung"));
 /** Une cause, la ligne riche : quoi, qui, jusqu'à quand, sinon quoi, un geste. Une seule chose : son bouton l'ouvre tout de suite. Plusieurs : chacune a sa ligne, deux d'abord, le reste d'un toucher. */
 function Ursache({ u, erste, oeffnen, jetzt }) {
   const [mehr, setMehr] = useState(false), [alle, setAlle] = useState(false), id = useId();

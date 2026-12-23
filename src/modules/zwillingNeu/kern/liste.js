@@ -30,7 +30,7 @@
 // ============================================================
 import { entscheidungRang, zielFuer, ENTSCHEIDUNG_ANKER, reiterFuer, regelVon } from "../../../lib/entscheidungen.js";
 import { aufschubFuer } from "../../../lib/kompass.js";
-import { ansichtenVon, DROLE_LABEL, istProfil, profileMitAnsicht } from "../../../lib/roles.js";
+import { ansichtenVon, darfFuhrparkSchreiben, darfSchreiben, DROLE_LABEL, istProfil, profileMitAnsicht } from "../../../lib/roles.js";
 import { isoWeek, isoJahr } from "../../../lib/dates.js";
 import { schichtKetteAusSchluessel } from "../../zwillingZustand/objektSchluessel1213.js";
 import { kurzHash } from "../../zwillingZustand/kurzHash.js";
@@ -41,7 +41,7 @@ import { istLeitung } from "../../planspiel1215/host/plan1222/profile/istLeitung
 import { ablaufWort, EIGENER_TEXT, LEERE_URSACHE, SORTE, SORTE_BEI, VORWARNUNG, kurzText, lvSatz, ohneTag, wortVon, wortZu } from "./worte.js";
 import { kurzSatz } from "../entscheidung/worte.js";
 import { mitarbeiterListe } from "./listeMitarbeiter.js";
-import { berlinInstant, berlinJetzt, bisText, deTag, isoTag, tagePlus, tagWort, wannText } from "./zeit.js";
+import { berlinInstant, berlinJetzt, bisText, deTag, isoTag, tagePlus, tagWort, vorbei, wannText } from "./zeit.js";
 
 const L = (x) => (Array.isArray(x) ? x : []);
 const s = (x) => String(x ?? "").trim();
@@ -87,6 +87,16 @@ function offenesZiel(e, profil, vertretung, satz = true) {
   if (view === "todosall" && auf.includes("todos")) return { ziel: { ...EIGENE_AUFGABEN }, geste: "Meine Aufgaben öffnen" };
   const weg = new Set(Object.keys(vertretung || {})), wer = profileMitAnsicht(view).filter((q) => q !== "master" && q !== profil && !weg.has(q)).sort((a, b) => istLeitung(a) - istLeitung(b)).slice(0, 2).map(nameVon);
   return { ziel: { view: "lage", anker: null, reiter: null, pfad: "/lage" }, geste: "Zur Lage", ...(satz ? { warumDu: `${e.warumDu} ${wer.length ? `Öffnen kann es: ${wer.join(" oder ")}.` : "Dein Profil kann es nicht öffnen."}` } : {}) };
+}
+
+/** Une panne va aussi à l'Einsatzleitung et à la Fahrgemeinschaft (« Ersatz und Fahrt prüfen »), mais seul le Fuhrpark écrit dans ses écrans : chez elles, « Fahrzeug öffnen »
+ *  ouvrait « Nur-Lese-Zugriff » (réception h98, point 8). Leur bouton ouvre l'écran où elles agissent ; aucun droit n'est élargi. */
+function panneBei(e, profil, satz = true) {
+  if (e.regel !== "panne" || !istProfil(profil) || darfFuhrparkSchreiben(profil)) return null;
+  const eigen = profil === "fahrgemeinschaft" ? ["fahrgemeinschaft", "Fahrt prüfen", "Du prüfst, wer jetzt mit wem fährt."] : darfSchreiben("plan", profil) && ansichtenVon(profil).includes("plan") ? ["plan", "Schicht prüfen", "Du prüfst, ob das Team trotzdem zur Baustelle kommt."] : null;
+  const wer = "Um das Fahrzeug kümmert sich der Fuhrpark.";
+  if (!eigen) return satz ? { warumDu: wer } : null;
+  return { ziel: { view: eigen[0], anker: null, reiter: null, pfad: `/${eigen[0]}` }, geste: eigen[1], ...(satz ? { warumDu: `${wer} ${eigen[2]}` } : {}) };
 }
 
 /** Le rang d'une chose. Un jour déjà passé n'est plus un départ : il compte comme un retard, et ne passe pas devant la Schicht de ce soir. */
@@ -273,8 +283,8 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
     const z = (F ? L(F.faelle) : []).filter((x) => x && x.zustand !== "geschlossen" && (SORTE[x.sorte] || [])[0] === e.regel && s(x.baustelle)).sort((a, b) => s(a.fristIso || "9").localeCompare(s(b.fristIso || "9")))[0];
     if (z) e.wo = `zuerst: ${[s(z.baustelle), isoTag(z.fristIso) ? `bis ${tagWort(isoTag(z.fristIso))}` : ""].filter(Boolean).join(", ")}`;
   }
-  for (const e of new Set([...faelle, ...jede, ...vorgaenge, ...vertagt, ...(andere || [])])) { ohneCode(e); Object.assign(e, offenesZiel(e, p, vertretung)); e.ziel = { ...e.ziel, text: e.geste }; }
-  for (const g of gruppen) Object.assign(g, offenesZiel(g, p, vertretung, false));
+  for (const e of new Set([...faelle, ...jede, ...vorgaenge, ...vertagt, ...(andere || [])])) { ohneCode(e); Object.assign(e, panneBei(e, p)); Object.assign(e, offenesZiel(e, p, vertretung)); e.ziel = { ...e.ziel, text: e.geste }; e.vorbei = vorbei(e.bis, heute); }
+  for (const g of gruppen) { Object.assign(g, panneBei(g, p, false)); Object.assign(g, offenesZiel(g, p, vertretung, false)); }
   const alles = [...faelle, ...jede.filter((f) => !weg.has(f)), ...vorgaenge].sort(nachRang);
   const eintraege = alles.filter((e) => !spaeter(e, heute)), danach = alles.filter((e) => spaeter(e, heute)).sort((a, b) => a.tag.localeCompare(b.tag) || nachRang(a, b));
   const lohn = lohnF.length, karten = fremdesZusammen(eintraege);

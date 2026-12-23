@@ -6,12 +6,13 @@
 import { listeAusApp } from '../../zwillingNeu/kern/teile.js'
 import { berechnetNeu, gemerkt } from '../../zwillingNeu/kern/faelle.js'
 import { werVon } from '../../zwillingNeu/kern/konto.js'
+import { bisKopf } from '../../zwillingNeu/kern/zeit.js'
 import { abgleichStand, zustandAbonnieren } from '../../zwillingZustand/zustand.js'
 
 const KERN = ['Abgleich mit dem Wochenplan', 'Berechnete Fälle der Woche', 'Laufende Abläufe', 'Aufgaben']
 export const WARTEN_MS = 45000, ZEIGEN = 6
 const L = (x) => (Array.isArray(x) ? x : []), Z = (n, e, v) => `${n.toLocaleString('de-DE')} ${n === 1 ? e : v}`, punkt = (t) => String(t).trim().replace(/[.\s]+$/, '') + '.'
-const zeile = (e) => [[e.wo, e.wann].filter(Boolean).join(' · '), e.bis ? `Bis: ${e.bis}` : '', e.warumDu, e.folge].filter(Boolean).map((t, i) => (i < 2 ? t : punkt(t))).join('\n')
+const zeile = (e) => [[e.wo, e.wann].filter(Boolean).join(' · '), e.bis ? `${bisKopf(e)} ${e.bis}` : '', e.warumDu, e.folge].filter(Boolean).map((t, i) => (i < 2 ? t : punkt(t))).join('\n')
 
 /** La liste du socle → la forme de l'assistant. `zahlen.offen` null : pas lu, et dit. */
 export function liegtForm(l) {
