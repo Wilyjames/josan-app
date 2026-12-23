@@ -5,7 +5,7 @@
    Gerechnet wird mit demselben Kern wie überall (WW.lese), immer gegen heute und ohne die Annahmen. Geschrieben und angenommen wird nichts, bis jemand „Als Annahme dazunehmen“ drückt. */
 const SPIEL = (() => {
   const L = x => (Array.isArray(x) ? x : []), rein = t => String(t == null ? '' : t).replace(/&amp;/g, '&').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), roh = t => String(t || '').replace(/&amp;/g, '&'), klar = t => rein(t).replace(/ — /g, ': ').replace(/^[^\p{L}\p{N}„]+/u, '');
-  const um = t => String(t).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss'), K = () => ZUSATZ.kern, st = { k: '', such: '', auf: 40, p: '', f: '', sid: '', was: '' };
+  const um = t => String(t).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss'), K = () => NAECHSTE.kern(), st = { k: '', such: '', auf: 40, p: '', f: '', sid: '', was: '' };
   /* ---------- Wirkungen: jede Art einmal. w = was man dafür wählt ; hilft = der Handgriff verhindert den Ausfall, sonst löst er ihn aus ---------- */
   const ARTW = {
     person: { n: 'Eine Person fällt aus', w: 'p' }, einmal: { n: 'Eine Person fehlt in einer Schicht', w: 'sp' }, nachweis: { n: 'Ein Nachweis gilt nicht mehr', w: 'p' }, schein: { n: 'Ein Führerschein gilt nicht mehr', w: 'p' },
@@ -80,12 +80,12 @@ const SPIEL = (() => {
   /** → null (wird gerechnet) | { grund } | { off, rest, sch, tage, leute, ohneRe, l: [[Schicht, Minuten, Ersatz]] } : die Woche, wenn das Schlechte eintritt */
   function schlecht(q, a, r0) {
     const s = kommt(r0).find(x => x.id === st.sid), leer = { off: r0.off, rest: r0.rest, sch: 0, tage: 0, leute: 0, ohneRe: 0, l: [] }, tagV = x => KERN.tagVon(x.von);
-    if (a === 'nichts') return leer; if (!kommt(r0).length) return { grund: 'In dieser Woche steht keine Schicht mehr im Plan.' };
+    if (a === 'nichts') return leer; if (!kommt(r0).length) return { grund: NAECHSTE.an() ? 'In der nächsten Woche steht keine Schicht im Plan.' : 'In dieser Woche steht keine Schicht mehr im Plan.' };
     if (a === 'einteil') { if (!s.off) return { ...leer, voll: 1 }; const w = r0.o && r0.o.wahl.find(x => x.id === s.id); return { ...leer, o: r0.o, sch: 1, tage: 1, leute: koepfe(s.off, s), eint: s.off, ers: w ? WW.planText(r0.o, s.id) : '', l: [[s, s.off, '']] }; }
     if (['haengt', 'weg', 'ln'].includes(a)) { const m = s.min - s.off; if (!m) return { ...leer, unbesetzt: 1, l: [[s, 0, '']] }; return a === 'ln' ? { ...leer, sch: 1, tage: 1, leute: teamVon(s.id).length, ohneRe: m, l: [[s, m, '']] } : a === 'weg' ? { ...leer, off: r0.off - s.off, rest: r0.rest - ((r0.T.l || []).filter(x => x.id === s.id).reduce((n, x) => n + x.off - x.mach - x.wartet, 0)), sch: 1, tage: 1, leute: teamVon(s.id).length, wegM: s.min, l: [[s, s.min, '']] } : { ...leer, off: r0.off + m, rest: r0.rest + m, sch: 1, tage: 1, leute: teamVon(s.id).length, l: [[s, m, '']] }; }
     if ((ARTW[a].w === 'f' ? st.f : /p/.test(ARTW[a].w) ? st.p : 0) === '') return { grund: ARTW[a].w === 'f' ? 'Keinem Fahrzeug ist ein Fahrer zugeordnet.' : 'In dieser Schicht ist niemand eingeteilt.' };
     if (a === 'zusage' && !teamVon(st.sid).length) return { ...leer, unbesetzt: 1, l: [[s, 0, '']] };
-    const r = WW.lese(frage(a, st.p, st.f, st.sid)); if (!r) return null; if (!r.gelesen) return { grund: r.grund };
+    const r = NAECHSTE.lese(frage(a, st.p, st.f, st.sid)); if (!r) return null; if (!r.gelesen) return { grund: r.grund };
     const l = WW.anders(r0, r).filter(x => x.wie === 'offen');
     return { o: r.o, off: r.off, rest: r.rest, sch: l.length, tage: new Set(l.map(x => tagV(x.s))).size, leute: l.reduce((n, x) => n + koepfe(x.m, x.s), 0), ohneRe: 0, l: l.map(x => [x.s, x.m, WW.planText(r.o, x.s.id)]) };
   }
@@ -100,14 +100,14 @@ const SPIEL = (() => {
     if (a === 'weg') return `${std(z.wegM)} Auftrag fallen weg.${teamVon(s.id).length ? ` Dadurch frei: ${teamVon(s.id).slice(0, 4).map(NM).join(', ')}${z.leute > 4 ? ` und ${z.leute - 4} weitere` : ''}.` : ''}`;
     if (a === 'ln') return `Die Schicht findet statt. Aber für ${std(z.ohneRe)} gibt es keine Rechnung, bis der Leistungsnachweis stimmt.`;
     if (!z.sch) { const mehr = z.rest - r0.rest, f = ARTW[a].w === 'f';   /* Die Person oder das Fahrzeug war im besten Plan der Ersatz für andere: Dann sagt der Satz auch das, sonst widerspricht ihm die Tabelle */
-      return `${rein(dinge(q, a))}: Keine Schicht dieser Woche ändert sich dadurch.${mehr > 0 ? ` Aber der beste Plan setzt ${f ? 'dieses Fahrzeug' : 'diese Person'} als Ersatz ein. Ohne ${f ? 'das Fahrzeug' : 'sie'} bleiben ${std(mehr)} mehr offen.` : ''}`; }
+      return `${rein(dinge(q, a))}: Keine Schicht ${NAECHSTE.an() ? 'der nächsten' : 'dieser'} Woche ändert sich dadurch.${mehr > 0 ? ` Aber der beste Plan setzt ${f ? 'dieses Fahrzeug' : 'diese Person'} als Ersatz ein. Ohne ${f ? 'das Fahrzeug' : 'sie'} bleiben ${std(mehr)} mehr offen.` : ''}`; }
     return `${zahl(z.sch, 'Schicht verliert', 'Schichten verlieren')} ${std(m)} an ${zahl(z.tage, 'Tag', 'Tagen')}. ${gut >= m ? 'Der beste Plan kann das ganz auffangen, wenn alle zusagen.' : gut > 0 ? `Der beste Plan fängt ${std(gut)} auf, ${std(m - gut)} bleiben offen.` : 'Der beste Plan findet dafür keinen Ersatz.'}`;
   }
   const zell = m => stdM(m).replace(/ Std\.$/, '');
   function tabelle(q, a, z, r0) {
     const h = a === 'einteil' && z.eint ? { off: r0.off - (z.ers ? z.eint : 0), rest: r0.rest, ohneRe: 0, sch: 0, leute: z.ers ? 0 : z.leute } : { off: r0.off, rest: r0.rest, ohneRe: 0, sch: 0, leute: 0 };
-    const paar = q.k[0] === 'k', gutS = a === 'einteil' ? h : { ...h }, sp = paar ? (q.hilft ? [['Du machst es', gutS], ['Bleibt liegen', z]] : [['Heute', h], ['Du machst es', z]]) : a === 'einteil' ? [['Mit Ersatz', h], ['Ohne Ersatz', z]] : [['Heute', h], ['Danach', z]];
-    const re = [['Offene Stunden ab jetzt', 'off', 1], ['Bleibt mit dem besten Plan offen', 'rest', 1], ['Stunden ohne Rechnung', 'ohneRe', 1], ['Betroffene Schichten', 'sch', 0], [a === 'ln' || a === 'weg' ? 'Personen im Team' : 'Betroffene Plätze im Team', 'leute', 0]].filter(x => x[1] !== 'ohneRe' || a === 'ln');
+    const paar = q.k[0] === 'k', jetztT = NAECHSTE.an() ? 'Geplant' : 'Heute', gutS = a === 'einteil' ? h : { ...h }, sp = paar ? (q.hilft ? [['Du machst es', gutS], ['Bleibt liegen', z]] : [[jetztT, h], ['Du machst es', z]]) : a === 'einteil' ? [['Mit Ersatz', h], ['Ohne Ersatz', z]] : [[jetztT, h], ['Danach', z]];
+    const re = [[NAECHSTE.an() ? 'Offene Stunden der Woche' : 'Offene Stunden ab jetzt', 'off', 1], ['Bleibt mit dem besten Plan offen', 'rest', 1], ['Stunden ohne Rechnung', 'ohneRe', 1], ['Betroffene Schichten', 'sch', 0], [a === 'ln' || a === 'weg' ? 'Personen im Team' : 'Betroffene Plätze im Team', 'leute', 0]].filter(x => x[1] !== 'ohneRe' || a === 'ln');
     return `<table class="tab wwtab"><thead><tr><th></th>${sp.map(x => `<th>${x[0]}</th>`).join('')}</tr></thead><tbody>${re.map(([t, k, m]) => `<tr data-sp-zeile="${k}"><td>${t}</td>${sp.map((x, i) => `<td data-min="${x[1][k]}"${i && x[1][k] !== sp[0][1][k] ? ' class="anders"' : ''}>${m ? zell(x[1][k]) : x[1][k]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
   /* Ein Handgriff lässt sich an einer Schicht oder an einem Fahrzeug spielen, auch wenn er dort nichts bewirkt: Dann steht genau das da. */
@@ -120,8 +120,8 @@ const SPIEL = (() => {
   }
   function dran(q) { const g = q.k[0] === 's' ? SI.l[+q.k.slice(1)] : null, fach = g ? g[4] : q.p, p = PN[fach] || wer(q)[0]; if (q.k[0] === 'k') return ''; const s = g && g[7] && g[7][3] ? klar(g[7][3]) : ''; return p ? `<p class="spd">${ico('user')}<span><b>Dran: ${p}</b>${s ? `<br>Erster Schritt: ${s}` : ''}${g && g[5] ? `<br>Frist: ${klar(g[5])}` : ''}</span></p>` : ''; }
   function ergebnis(q) {
-    const r0 = WW.ohne(), art = q.k[0] === 'k' ? 'geste' : 'signal', w = ding(q);
-    const kopf = `<div class="split spk"><h3 id="spName" tabindex="-1">${q.n}</h3><button class="mini" data-do="spZu">${ico('back')}${art === 'geste' ? 'Anderer Handgriff' : 'Anderes Signal'}</button></div><p class="spw">${ico('users')}<span>Bekommen: ${werT(q)}</span></p>`;
+    const r0 = NAECHSTE.grund() ? { gelesen: false, grund: rein(NAECHSTE.grund()) } : NAECHSTE.ohne(), art = q.k[0] === 'k' ? 'geste' : 'signal', w = ding(q);
+    const kopf = `<div class="split spk"><h3 id="spName" tabindex="-1">${q.n}</h3><button class="mini" data-do="spZu">${ico('back')}${art === 'geste' ? 'Anderer Handgriff' : 'Anderes Signal'}</button></div><p class="spw">${ico('users')}<span>Bekommen: ${werT(q)}</span></p>` + NAECHSTE.wahl();
     if (!r0) return kopf + warteT('Die Woche wird gerechnet …'); if (!r0.gelesen) return kopf + `<p>${r0.grund}</p>` + wen(q);
     vorwahl({ ...q, w }, r0); const was = art === 'geste' && !q.tg ? `<div class="chips spwas"><button class="${w !== 'f' ? 'an' : ''}" data-do="spWas:s" aria-pressed="${w !== 'f'}">An einer Schicht</button><button class="${w === 'f' ? 'an' : ''}" data-do="spWas:f" aria-pressed="${w === 'f'}">An einem Fahrzeug</button></div>` : '';
     let a = q.a, mitte; const falsch = art === 'geste' && a !== 'nichts' && !passt(q, w); if (falsch) a = 'nichts'; if (w === 'f' && q.a === 'haengt' && !falsch) a = 'fz';
@@ -131,12 +131,12 @@ const SPIEL = (() => {
       const vor = art === 'geste' && a !== 'nichts' ? (q.hilft ? 'Bleibt er liegen: ' : 'Machst du ihn: ') : '';
       mitte = `<p class="sps" data-sp-art="${a}" role="status">${falsch ? `Dieser Handgriff ändert ${w === 'f' ? 'an einem Fahrzeug' : 'an einer Schicht'} nichts. ${w === 'f' ? 'Er wirkt an einer Schicht.' : 'Er wirkt an einem Fahrzeug.'}` : (vor ? `<b>${vor}</b>` : '') + (q.tg && q.tg.s ? q.tg.s : satz(q, a, z, r0))}</p>` + (a === 'nichts' ? '' : tabelle(q, a, z, r0))
         + (z.l.length > 1 || (z.l[0] && z.l[0][2]) ? z.l.slice(0, 5).map(([s, m, e]) => `<p class="kleinp"><b>${rein(schichtT(s))}</b>: ${std(m)}. ${e ? 'Ersatz: ' + rein(e) : 'Kein Ersatz gefunden.'}</p>`).join('') + (z.l.length > 5 ? `<p class="kleinp">und ${z.l.length - 5} weitere</p>` : '') : '')
-        + (['person', 'fz', 'tuev', 'schein', 'nachweis', 'einmal', 'zusage'].includes(a) && z.sch && RECHTP.sim() ? `<div class="paar eng">${kn('spDazu:' + a, 'Als Annahme dazunehmen', 'plus', 'neben')}</div>` : '')
+        + (['person', 'fz', 'tuev', 'schein', 'nachweis', 'einmal', 'zusage'].includes(a) && z.sch && RECHTP.sim() && !NAECHSTE.an() ? `<div class="paar eng">${kn('spDazu:' + a, 'Als Annahme dazunehmen', 'plus', 'neben')}</div>` : '')
         + (falsch ? '' : TAEGLICH.folgen(q, a, z, /s/.test(w) ? kommt(r0).find(x => x.id === st.sid) : null, st.p, /s/.test(w) ? teamVon(st.sid) : [], kommt(r0)));
     }
     const rg = falsch || (a === 'nichts' && !q.tg) ? '' : regel(q);
     const s0 = /s/.test(w) && !falsch ? kommt(r0).find(x => x.id === st.sid) : null, selbst = !s0 ? '' : q.tg && q.tg.mehr ? SELBST.feld(q, s0, st.p) + SELBST.tage(q, s0, st.p, kommt(r0)) : a === 'einteil' && s0.off ? SELBST.feld(q, s0, null) : a === 'einmal' && st.p !== '' ? SELBST.feld(q, s0, st.p) : '';
-    return kopf + was + felder(w, r0) + selbst + mitte + (rg ? `<p class="spr" data-sp-regel><b>Regel der App:</b> ${rein(rg)}</p>` : '') + dran(q) + `<div class="spwer">${wen(q)}</div><p class="kleinp">${art !== 'geste' ? '' : genau(q) ? 'Welche Regel für diesen Handgriff gilt, ist in der App nachgesehen. ' : 'Was der Handgriff bewirkt, ist aus seinem Namen hergeleitet. Die App nennt es nicht. '}Gerechnet ab jetzt bis Sonntag, gegen den Plan von heute. Es wird nichts gesendet und nichts geschrieben.</p>`;
+    return kopf + was + felder(w, r0) + selbst + mitte + (rg ? `<p class="spr" data-sp-regel><b>Regel der App:</b> ${rein(rg)}</p>` : '') + dran(q) + `<div class="spwer">${wen(q)}</div><p class="kleinp">${art !== 'geste' ? '' : genau(q) ? 'Welche Regel für diesen Handgriff gilt, ist in der App nachgesehen. ' : 'Was der Handgriff bewirkt, ist aus seinem Namen hergeleitet. Die App nennt es nicht. '}${NAECHSTE.an() ? 'Gerechnet für die nächste Woche, gegen ihren Plan von heute. Deine Annahmen gelten für diese Woche und zählen hier nicht mit.' : 'Gerechnet ab jetzt bis Sonntag, gegen den Plan von heute.'} Es wird nichts gesendet und nichts geschrieben.</p>`;
   }
   /* ---------- Die Liste ---------- */
   const zeile = q => `<button class="emz" data-do="spWahl:${q.k}"><span><strong>${q.n}</strong><small>${werT(q)}${q.warten ? ' · ' + zahl(q.warten, 'wartet', 'warten') + ' jetzt' : ''}</small></span>${ico('next')}</button>`;
@@ -149,19 +149,19 @@ const SPIEL = (() => {
   }
   function form(art) {
     if (st.k) { const q = nimm(st.k); if (q && (st.k[0] === 'k') === (art === 'geste')) return `<div class="spiel" data-spiel="${rein(q.k)}">${ergebnis(q)}</div>`; st.k = ''; }
-    return `<div class="spiel"><label class="wwf"><span>${art === 'geste' ? 'Welcher Handgriff?' : 'Welches Signal?'}</span><input id="sp-such" type="search" value="${rein(st.such)}" placeholder="${art === 'geste' ? 'z. B. Ersatz, Panne, bestätigen' : 'z. B. Absage, TÜV, Unterkunft'}" autocomplete="off"></label><div id="spListe" class="spl">${liste(art)}</div></div>`;
+    return `<div class="spiel">${NAECHSTE.wahl()}${NAECHSTE.grund() ? `<p>${rein(NAECHSTE.grund())}</p>` : ''}<label class="wwf"><span>${art === 'geste' ? 'Welcher Handgriff?' : 'Welches Signal?'}</span><input id="sp-such" type="search" value="${rein(st.such)}" placeholder="${art === 'geste' ? 'z. B. Ersatz, Panne, bestätigen' : 'z. B. Absage, TÜV, Unterkunft'}" autocomplete="off"></label><div id="spListe" class="spl">${liste(art)}</div></div>`;
   }
   const zeig = () => { tafelR(); const e = document.querySelector('.spiel'); if (e) e.scrollIntoView({ block: 'start' }); };
-  const leer = () => Object.assign(st, { k: '', such: '', auf: 40, p: '', f: '', sid: '', was: '' });
+  const leer = () => { NAECHSTE.diese(); Object.assign(st, { k: '', such: '', auf: 40, p: '', f: '', sid: '', was: '' }); };
   Object.assign(ACT, {
     spWahl: (n, v, w, s) => { Object.assign(st, { k: s.slice(7), p: '', f: '', sid: '', was: '' }); zeig(); const e = $('spName'); if (e) e.focus({ preventScroll: true }); }, spZu: () => { st.k = ''; zeig(); }, spWas: (n, v) => { st.was = v; tafelR(); },
     spMehr: () => { st.auf += 60; const e = $('spListe'); if (e) e.innerHTML = liste(WW.form.art); },
     /* von der Karte eines Signals oder einer Aufgabe: direkt zum Ergebnis */
     spAuf: (n, v, w, s) => { const k = s.slice(6); if (!WW.da()) return toast('Der Wochenplan ist nicht gelesen.'); if (!nimm(k)) return; leer(); st.k = k; WW.spielAuf(k[0] === 'k' ? 'geste' : 'signal'); zeig(); },
-    spDazu: (n, a) => { if (NURLESEN.uebernehmen()) return toast(NURLESEN.satz); if (a === 'person') AN.setze('aus', +st.p, 1); else if (a === 'fz') AN.setze('fz', +st.f, 1); else annahmen(a, st.p, st.f, st.sid, '').forEach(q => WW.dazu(q)); leer(); WW.formZu(); $('seite').scrollTop = 0; },
+    spDazu: (n, a) => { if (NAECHSTE.an()) return; if (NURLESEN.uebernehmen()) return toast(NURLESEN.satz); if (a === 'person') AN.setze('aus', +st.p, 1); else if (a === 'fz') AN.setze('fz', +st.f, 1); else annahmen(a, st.p, st.f, st.sid, '').forEach(q => WW.dazu(q)); leer(); WW.formZu(); $('seite').scrollTop = 0; },
   });
   document.addEventListener('change', e => { const d = (e.target && e.target.dataset) || {}; if (!d.sp) return; st[d.sp] = e.target.value; if (d.sp === 'sid') st.p = ''; tafelR(); const x = $('sp-' + d.sp); if (x) x.focus({ preventScroll: true }); });
   document.addEventListener('input', e => { if (e.target && e.target.id === 'sp-such') { st.such = e.target.value; st.auf = 40; $('spListe').innerHTML = liste(WW.form.art); } });
-  return { HAEUFIG, regel, genau, form, leer, zeilen, nimm, st, knopf: k => (WW.da() && RECHTP.sim() && nimm(k) ? `<button class="mini spkn" data-do="spAuf:${k}">${ico('sim')}Durchspielen: Was passiert dann?</button>` : '') };
+  return { neueWoche: () => Object.assign(st, { p: '', f: '', sid: '' }), HAEUFIG, regel, genau, form, leer, zeilen, nimm, st, knopf: k => (WW.da() && RECHTP.sim() && nimm(k) ? `<button class="mini spkn" data-do="spAuf:${k}">${ico('sim')}Durchspielen: Was passiert dann?</button>` : '') };
 })();
 window.SPIEL = SPIEL;

@@ -70,8 +70,8 @@ const WW = (() => {
   function loese(id) { if (/^(aus|fz):/.test(id)) { const [a, i] = id.split(':'); return AN.setze(a, +i, 0); } const q = AN.wenn.find(x => x.id === id); if (!q) return; if (fest(id)) return toast('Diese Annahme gehört zu einem übernommenen Vorschlag. Nimm zuerst den Vorschlag zurück.'); AN.wenn = AN.wenn.filter(x => x.id !== id); PROT.neu({ art: 'annahme', titel: 'Annahme gelöst: ' + text(q), wer: 'du' }); AN.geaendert(); }
   /* ---------- Das Ergebnis: dieselbe Woche vorher und nachher, aus demselben Rechenkern ---------- */
   /* Dieselbe Zählung wie „Der beste Plan“, „Vom Ziel her“ und „Geht es auf?“ (stunden.js): ab jetzt, mit Fahrzeug, nach der Anfahrt */
-  function lese(an) {
-    const w = an ? R.hole({ art: 'woche' }, an, 1) : R.woche(), z = an ? R.hole({ art: 'ziel', zid: 'woche' }, an, 1) : R.ziel('woche'); if (!w || !z) return null; if (z.gelesen && !Array.isArray(z.stunden)) return { gelesen: false, grund: 'Die offenen Stunden sind noch nicht gelesen.' }; if (!w.gelesen || !z.gelesen) return { gelesen: false, grund: (w.gelesen ? z : w).grund };
+  function lese(an, hole) {   /* hole: der Rechner einer anderen Woche (naechste.js) ; ohne ihn der dieser Woche */
+    const H = hole || R.hole, w = an ? H({ art: 'woche' }, an, 1) : R.woche(), z = an ? H({ art: 'ziel', zid: 'woche' }, an, 1) : R.ziel('woche'); if (!w || !z) return null; if (z.gelesen && !Array.isArray(z.stunden)) return { gelesen: false, grund: 'Die offenen Stunden sind noch nicht gelesen.' }; if (!w.gelesen || !z.gelesen) return { gelesen: false, grund: (w.gelesen ? z : w).grund };
     const o = w.opt[0] || null, T = STUNDEN.rechne(z, o ? o.wahl : []); return { gelesen: true, w, z, o, T, n: w.lage.d.n, gef: w.lage.d.gef, off: T.off, mach: T.mach, wartet: T.wartet, rest: T.off - T.mach - T.wartet, je: new Map(L(z.stunden).map(x => [x.id, x.off])) };
   }
   const ohne = () => lese(R.AN0), zellT = m => stdM(m).replace(/ Std\.$/, '');

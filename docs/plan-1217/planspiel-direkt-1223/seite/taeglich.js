@@ -37,6 +37,7 @@ const TAEGLICH = (() => {
     if (!KOSTEN.darf()) return (k.km ? KOSTEN.kmT(k.km) + ' hin und zurück. ' : '') + 'Beträge sieht die Geschäftsführung.';
     const f = k.fehlt.length ? 'Es fehlt: ' + esc(k.fehlt.map(t => t.replace(/ fehlt$/, '')).join(', ')) + '.' : ''; return k.unvoll && !k.eur ? 'Betrag fehlt. ' + f : `${k.unvoll ? 'mindestens ' : k.gesch ? 'ca. ' : ''}${KOSTEN.eu(k.eur)} für ${zahl(k.fahrten, 'Fahrt', 'Fahrten')}${k.naechte ? ' und ' + zahl(k.naechte, 'Nacht', 'Nächte') : ''}. ${f}`;
   }
+  const bisSo = () => (NAECHSTE.an() ? 'in der nächsten Woche' : 'bis Sonntag');
   const bett = k => (k.naechte ? zahl(k.naechte, 'Nacht', 'Nächte') + ', die Fahrt ist zu weit für einen Tag' : k.ohneKm ? 'nicht zu sagen, die Entfernung fehlt' : 'keines nötig');
   /** q = Zeile, a = Art, z = Wirkung (spielen.js), s = gewählte Schicht, p = gewählte Person, team = Personen der Schicht, woche = kommende Schichten */
   function folgen(q, a, z, s, p, team, woche) {
@@ -45,7 +46,7 @@ const TAEGLICH = (() => {
     const wahl = ers.length ? ers : verlust && a !== 'zusage' ? [] : s && leute.length ? [{ id: s.id, b: s.b, bn: s.bn, von: s.von, bis: s.bis, beginn: s.von, min: s.min, bes: leute.map(i => ({ p: i, fn: '' })), fz: null }] : [], k = wahl.length ? KOSTEN.von({ wahl }) : null, m = l.reduce((n, x) => n + x[1], 0);
     R1.push(['Wer fehlt', wer.length && z.sch ? namen(wer) + ' in ' + zahl(z.sch, 'Schicht', 'Schichten') : a === 'einteil' && z.leute ? zahl(z.leute, 'Person', 'Personen') : a === 'zusage' && team.length ? 'Ohne Zusage: ' + namen(team) : a === 'haengt' && team.length ? 'Es warten: ' + namen(team) : z.sch && /^(fz|tuev)$/.test(a) ? 'das Fahrzeug in ' + zahl(z.sch, 'Schicht', 'Schichten') : 'niemand']);
     R1.push(['Stunden', a === 'nichts' ? (s ? stdM(s.min) + ' geplant, davon ' + stdM(s.off) + ' offen' : 'keine') : a === 'ln' ? stdM(m) + ' ohne Rechnung, solange es fehlt' : a === 'weg' ? stdM(m) + ' fallen weg' : m ? stdM(m) + ' in Gefahr' + (a === 'einmal' && s && m === s.min && team.length > 1 ? '. Die ganze Schicht zählt als offen, weil ein Pflichtplatz fehlt' : '') : 'keine in Gefahr']);
-    if (t.mehr && s) { const d = woche.filter(x => x.b === s.b && x.id !== s.id), o = d.reduce((n, x) => n + x.off, 0); R1.push(['Andere Tage', d.length ? `${zahl(d.length, 'weitere Schicht', 'weitere Schichten')} dieser Baustelle bis Sonntag, ${o ? stdM(o) + ' davon offen' : 'alle besetzt'}` : 'keine weitere Schicht dieser Baustelle bis Sonntag']); }
+    if (t.mehr && s) { const d = woche.filter(x => x.b === s.b && x.id !== s.id), o = d.reduce((n, x) => n + x.off, 0); R1.push(['Andere Tage', d.length ? `${zahl(d.length, 'weitere Schicht', 'weitere Schichten')} dieser Baustelle ${bisSo()}, ${o ? stdM(o) + ' davon offen' : 'alle besetzt'}` : 'keine weitere Schicht dieser Baustelle ' + bisSo()]); }
     if (verlust && m) R1.push([t.neu ? 'Neue Person' : 'Ersatz', ers.length ? 'Vorschlag: ' + namen([...new Set(ers.flatMap(w => w.bes.map(y => y.p)))]) + ', Zusage fehlt noch' : 'niemand gefunden']);
     const wo = ers.length ? ' des Ersatzes' : a === 'weg' ? ', die wegfällt' : '', nix = verlust && m ? 'nicht zu rechnen, solange kein Ersatz da ist' : 'keine zu rechnen, niemand ist eingeteilt';
     R1.push(['Fahrt' + wo, k ? fahrt(k) : nix]);

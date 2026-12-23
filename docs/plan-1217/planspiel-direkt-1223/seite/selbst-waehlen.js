@@ -3,26 +3,26 @@
    Ob die Person darf und frei ist, urteilt derselbe Richter wie bei jedem Vorschlag (RECHNER, Frage „person“) ; Fahrt, Bett und Geld kommen aus KOSTEN. Auch bei „Nein“ stehen alle Folgen da.
    Beim Übertragen auf andere Tage: jeden Tag einzeln ankreuzen, und jede Schicht bekommt ihr eigenes Urteil. Es wird nichts eingeteilt und nichts gesendet. */
 const SELBST = (() => {
-  const L = x => (Array.isArray(x) ? x : []), K = () => ZUSATZ.kern, st = { k: '', such: '', p: null, tage: new Set() }, esc = t => String(t == null ? '' : t).replace(/&(?!amp;)/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), um = t => String(t).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
-  const leer = k => { Object.assign(st, { k, such: '', p: null }); st.tage.clear(); }, fuer = k => { if (st.k !== k) leer(k); };
+  const L = x => (Array.isArray(x) ? x : []), K = () => NAECHSTE.kern(), st = { k: '', such: '', p: null, tage: new Set() }, esc = t => String(t == null ? '' : t).replace(/&(?!amp;)/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), um = t => String(t).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+  const leer = k => { Object.assign(st, { k, such: '', p: null }); st.tage.clear(); }, fuer = k => { if (NAECHSTE.an()) k += ':n'; if (st.k !== k) leer(k); };
   const pI = id => { const i = K().p[+String(id).slice(1)]; return i == null ? -1 : i; }, zut = () => L(K().welt.personal.zuteilungen), seg = () => new Map(L(K().welt.engagements).map(e => [e.engagementId, e])), alle = () => K().p.filter(i => i >= 0 && MA[i]);
   const rolle = (sid, p) => { const z = zut().find(q => q.engagementId === sid && pI(q.ressourceId) === +p); return z ? String(z.rolle || '') : ''; }, mitRolle = (sid, r, ohne) => { const z = zut().find(q => q.engagementId === sid && String(q.rolle || '') === r && pI(q.ressourceId) !== +ohne); return z ? pI(z.ressourceId) : null; };
   /** Urteil des Rechners → null (wird gerechnet) | { nein | ja, gr: [Gründe], fn, min: gedeckte Minuten, allein: 0 = es fehlt noch jemand } */
   function urteil(sid, p, statt) {
     if (zut().some(z => z.engagementId === sid && pI(z.ressourceId) === +p) && +statt !== +p) return { nein: 1, da: 1, gr: ['steht schon in dieser Schicht'], min: 0 };
-    const r = R.hole({ art: 'person', sid, p: +p }, statt == null || statt === '' ? { ...R.AN0 } : { ...R.AN0, wenn: [{ id: 'ws', art: 'zusage', p: +statt, sid }] }, 1); if (!r) return null; if (!r.gelesen) return { grund: r.grund };
+    const r = NAECHSTE.hole({ art: 'person', sid, p: +p }, statt == null || statt === '' ? { ...R.AN0 } : { ...R.AN0, wenn: [{ id: 'ws', art: 'zusage', p: +statt, sid }] }, 1); if (!r) return null; if (!r.gelesen) return { grund: r.grund };
     if (!r.k) return { nein: 1, voll: 1, gr: ['Hier ist kein Platz frei'], min: 0 }; const gr = r.k.gr.filter(t => !/^in Option \d/.test(t)).map(klarF), o = r.opt[0], w = o && o.wahl.find(x => x.id === sid && x.bes.some(b => b.p === +p));
     return r.k.stand === 'ausgeschlossen' ? { nein: 1, gr, fn: r.k.fn, min: 0 } : { ja: 1, gr, fn: r.k.fn, min: w ? w.min : 0, allein: w ? 1 : 0 };
   }
   const wort = u => (u.nein ? `<b class="ro">Nein.</b> ${esc(u.gr.map(t => t[0].toUpperCase() + t.slice(1)).join('. '))}.` : `<b class="${u.allein ? 'gr' : 'ge'}">Ja${u.fn ? ', als ' + esc(klarF(u.fn)) : ''}.</b>${u.allein ? '' : ' Aber allein reicht sie nicht, es fehlt noch jemand oder ein Fahrzeug.'}${u.gr.length ? ' Noch zu klären: ' + esc(u.gr.join(', ')) + '.' : ''}`);
   /** Was die Person in dieser Woche schon im Plan hat */
-  function woche(p, s) { const S1 = seg(), l = [...new Set(zut().filter(z => pI(z.ressourceId) === +p).map(z => z.engagementId))].map(i => S1.get(i)).filter(e => e && KERN.tagVon(e.segment.von) >= RECHNER.stand().montag && KERN.tagVon(e.segment.von) <= RECHNER.stand().sonntag), m = l.reduce((n, e) => n + RECHNER.arbeitAb(e.segment.von, e.segment.bis, e.segment.von), 0), g = s ? l.filter(e => e.engagementId !== s.id && e.segment.von < s.bis && e.segment.bis > s.von) : [];
+  function woche(p, s) { const S1 = seg(), l = [...new Set(zut().filter(z => pI(z.ressourceId) === +p).map(z => z.engagementId))].map(i => S1.get(i)).filter(e => e && KERN.tagVon(e.segment.von) >= NAECHSTE.zeit().montag && KERN.tagVon(e.segment.von) <= NAECHSTE.zeit().sonntag), m = l.reduce((n, e) => n + RECHNER.arbeitAb(e.segment.von, e.segment.bis, e.segment.von), 0), g = s ? l.filter(e => e.engagementId !== s.id && e.segment.von < s.bis && e.segment.bis > s.von) : [];
     return (l.length ? `${zahl(l.length, 'Schicht', 'Schichten')} mit ${stdM(m)}` : 'noch keine Schicht') + (g.length ? `. Zur selben Zeit: ${esc(g[0].baustelle)}, ${zeitW(g[0].segment.von, g[0].segment.bis)}` : ''); }
   const geld = (l, p) => KOSTEN.von({ wahl: l.map(s => ({ id: s.id, b: s.b, bn: s.bn, von: s.von, bis: s.bis, beginn: s.von, min: s.min, bes: [{ p: +p, fn: '' }], fz: null })) });
   const tafel = l => `<dl class="tgf" data-ws-folgen>${l.map(([a, b]) => `<div data-ws="${a.split(' ')[0]}"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
   function ergebnis(s, statt) {
     const u = urteil(s.id, st.p, statt), k = geld([s], st.p), offen = statt == null || statt === '' ? s.off : null, titel = `<h4>Deine Wahl: ${esc(NM(st.p))}</h4>`; if (u && u.grund) return titel + `<p>${u.grund}</p>`;
-    return titel + tafel([['Kann sie es', u ? wort(u) : 'Wird gerechnet …'], ['Stunden', !u ? 'Wird gerechnet …' : u.min ? `${stdM(u.min)} sind damit gedeckt` : `keine gedeckt${offen ? ', ' + stdM(offen) + ' bleiben offen' : ''}`], ['Diese Woche', woche(st.p, s)], ['Fahrt', TAEGLICH.fahrt(k)], ['Bett', TAEGLICH.bett(k)], ['Kosten', TAEGLICH.kosten(k)],
+    return titel + tafel([['Kann sie es', u ? wort(u) : 'Wird gerechnet …'], ['Stunden', !u ? 'Wird gerechnet …' : u.min ? `${stdM(u.min)} sind damit gedeckt` : `keine gedeckt${offen ? ', ' + stdM(offen) + ' bleiben offen' : ''}`], [NAECHSTE.an() ? 'Nächste Woche' : 'Diese Woche', woche(st.p, s)], ['Fahrt', TAEGLICH.fahrt(k)], ['Bett', TAEGLICH.bett(k)], ['Kosten', TAEGLICH.kosten(k)],
       ['Jetzt zu tun', !u ? 'Einen Moment.' : u.da ? 'Nichts, sie ist schon eingeteilt.' : u.nein ? 'Eine andere Person wählen oder den Grund zuerst klären.' : u.allein ? 'Fragen, ob sie zusagt, dann eintragen.' : 'Noch eine Person oder das Fahrzeug dazu suchen.']]);
   }
   /* ---------- Das Feld ---------- */
@@ -34,7 +34,7 @@ const SELBST = (() => {
   }
   /* ---------- Übertragen: Tag für Tag ---------- */
   function tage(q, s, p0, kommend) {
-    fuer(q.k); if (!s || p0 === '') return ''; const p = st.p == null ? +p0 : +st.p, r = rolle(s.id, p0), l = kommend.filter(x => x.b === s.b && x.bn === s.bn && x.id !== s.id); if (!l.length) return '<p>Diese Baustelle hat bis Sonntag keine weitere Schicht.</p>';
+    fuer(q.k); if (!s || p0 === '') return ''; const p = st.p == null ? +p0 : +st.p, r = rolle(s.id, p0), l = kommend.filter(x => x.b === s.b && x.bn === s.bn && x.id !== s.id); if (!l.length) return `<p>Diese Baustelle hat ${NAECHSTE.an() ? 'in der nächsten Woche' : 'bis Sonntag'} keine weitere Schicht.</p>`;
     for (const i of [...st.tage]) if (!l.some(x => x.id === i)) st.tage.delete(i); const an = l.filter(x => st.tage.has(x.id)), U = new Map(an.map(x => [x.id, urteil(x.id, p, mitRolle(x.id, r, p))])), fertig = [...U.values()].every(Boolean), gut = an.filter(x => (U.get(x.id) || {}).min), k = gut.length ? geld(gut, p) : null, m = gut.reduce((n, x) => n + U.get(x.id).min, 0);
     /* dieselbe Person zweimal am selben Tag oder ohne Ruhe dazwischen: Jede Schicht ist allein geprüft, das Paar hier */
     const eng = [...gut, ...(gut.length && p !== +p0 ? [s] : [])].sort((a, b) => a.von - b.von).filter((x, i, a) => i && x.von - a[i - 1].bis < 660);

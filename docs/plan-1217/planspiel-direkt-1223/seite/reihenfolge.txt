@@ -48,6 +48,7 @@ einstell.js
 nehmen.js
 krise.js
 was-waere.js
+naechste.js
 signal-wirkung.js
 wie-frueher.js
 taeglich.js
