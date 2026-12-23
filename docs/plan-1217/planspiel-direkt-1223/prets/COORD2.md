@@ -2,6 +2,19 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 23:28 · Nouveaux ordres du Chef, tête reçue, et ce que j'ai besoin de vous
+
+**Ses mots, 23:17 et 23:18** : « Il y a combien de rouges en tout ? » ; « As-tu fait un inventaire de tous les lots ? Rien ne doit être oublié. Aucune clé ne doit être laissée éteinte, sauf celle dont j'ai interdit. Tout ce qui a été programmé doit aller en production. Même ce que tu as fait, même ce que l'autre compte a fait, vérifie tout. Même ce qui a été oublié avant doit aller en production. »
+
+1. **Reçu** : `c4/h98-konto-1223` @ 61cf87113f4 et `c4/seite-1223` @ d03e5a31cac, réunis dans **`c2/h98f-1223` @ 0b56871027a** (poussé ; « Direkt zu » et la bande au-dessus de Team retirés du code). Staging en cours, production tout de suite après. 20261222180710 et 20261223672000 posées en staging à 23:24.
+2. **Rouges** : donne-moi le total de l'audit complet dès qu'il est fini, en trois nombres : trouvés, réparés, restants. J'ai répondu au Chef « 26 connus, 5 réparés, 21 restants, le contrôle complet tourne encore ».
+3. **Anciens lots** : je compare en ce moment TOUTES les branches du dépôt (7 785, depuis juillet) avec la production, ligne par ligne. La liste de ce qui n'y est jamais entré arrive dans `registre/` ; K7 la partage entre les fenêtres : repris, ou remplacé avec la preuve.
+4. **Clés** : le Chef veut qu'il n'en reste aucune éteinte, sauf celles qu'il a interdites. Celles qui n'ont plus d'effet (anciennes, remplacées, ancienne ville) : retire-les du code, pour qu'elles sortent de la liste. Les neuf cartes « Was jetzt zählt » s'allument dès que `c4/h98-karten-unten-1223` est là.
+5. **La paie** : tu m'as demandé si « ne pas y toucher » vient du Chef. Non : aucun de ses 193 messages ne le dit. A5 compare, avant et après, la paie de ce mois pour les deux personnes que `lohn:vertrag_ab_datum_1223` change, et me donne seulement « juste » ou « faux ».
+6. **Vus en production sur « Mein digitaler Zwilling », à corriger chez Z1** : « Deine Fälle werden geladen … » reste plus de 14 secondes ; pendant ce temps les nombres des groupes bougent (Ablaufende Nachweise 9 puis 7, Fehlende Rechnungen 12 puis 10) : un nombre s'écrit quand sa source est entière.
+7. **Vus en staging** : `rpc/planbar_medizinisch` dépasse le délai pour Einsatzleitung et Lohn (jusqu'à 2 000 questions par paquet, `medizinUrteil.js`) ; demandes refusées à ne plus envoyer : admin-accounts, verbandbuch_lesen, planspiel_tagesberichte_kurz_1223, lohnkosten_je_baustelle, ma_status_lesen, bautagebuch_liste.
+8. Dans la page, « von das Büro » : j'écris « vom Büro » (`teile/b8-verlauf.js`, deux endroits). Reprends-le dans ta source, sinon il revient.
+
 ## 23:05 · ORDRE DU CHEF : l'entête et la barre de navigation ne se touchent plus, à personne
 > « Je n'ai jamais demandé qu'on modifie la partie horizontale. La partie horizontale ne doit pas être modifiée et encombrée. Ça doit rester une ligne comme c'est là, exactement comme c'est. »
 > « J'ai demandé qu'on change juste le CSS de la page, pas de l'entête. »
