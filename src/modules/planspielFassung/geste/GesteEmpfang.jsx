@@ -27,6 +27,8 @@ const CSS = `${PLAN_DESIGN_CSS.slice(0, PLAN_DESIGN_CSS.length - ALTBAU_CSS.leng
 .pfg-dialog [data-eingebettet]>.psd-blatt-kopf{padding-top:0}
 .pfg-dialog [data-eingebettet] .psd-blatt-titel{font-size:1.0625rem}
 .pfg-dialog [data-eingebettet]>.psd-blatt-fuss{position:sticky;bottom:0;z-index:1}
+.pfg-dialog>.psd-wurzel>.psd-blatt>.psd-blatt-inhalt{padding-bottom:0}
+.pfg-dialog .psd-blatt-inhalt>.psd-teil:last-child,.pfg-dialog .psd-blatt-inhalt>.hd-neben:last-child{padding-bottom:var(--psd-a4)}
 .pfg-selbst{list-style:none;margin:0;padding:0}
 `;
 const zahl = (n) => (n === 1 ? "1 Schritt" : `${n} Schritte`);

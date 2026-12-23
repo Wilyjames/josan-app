@@ -31,6 +31,7 @@ export const abwesendGemeldet = (liste, name, tag) => liste.some((a) => a && gle
 
 /** « Achtung: … weniger als 11 Stunden Ruhe » pour la phrase du geste ; "" si une étape avant change déjà cette semaine (jugé alors par la porte) ou si rien n'est lisible. */
 export async function ruheVorher(p, w, name, feld) {
+  if (typeof p.fenster !== "function") return "";
   const f = p.fenster() || {}, week = wocheApp(p, w.weekTag);
   if (!txt(name) || !week || typeof p.einplanen !== "function" || (p.davor || []).some((a) => { const x = (a && a.werte) || {}; return gleich(x.statt, name) || gleich(x.abwesender, name); })) return "";
   try { const e = await p.einplanen(); return typeof e.ruheAchtung === "function" ? e.ruheAchtung({ week, ...ort(w), name, wochen: f.weeks, feld }) : ""; } catch { return ""; }
