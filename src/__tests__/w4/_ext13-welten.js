@@ -17,7 +17,7 @@ import { Buffer } from "node:buffer";
 import { vi } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { DECOR, SEED, migrationsListe, spielen, spielenOhne, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
 export const SCHLUESSEL = Object.freeze({
   material: "state:material", bestaetigungen: "state:conf2", bestaetigungen_v1: "state:conf",
@@ -121,7 +121,7 @@ export function groesse(v) {
 export async function basisBauen({ ohne = [] } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (!ohne.some((p) => f.startsWith(p))) await spielen(db, f);
+  for (const f of migrationsListe()) if (!ohne.some((p) => f.startsWith(p))) await (ohne.length ? spielenOhne : spielen)(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const ma = KONTEN.ma;

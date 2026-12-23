@@ -6,7 +6,7 @@
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import fs from "node:fs";
-import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { DECOR, SEED, migrationsListe, spielen, spielenOhne, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 import { DISPO, q, altFunktion } from "../perf-0311/_dok-schreiben.js";
 
 export const LOS_B = ["20261103171000_lotb_dokumente_kopf_je_fiche.sql", "20261103171100_lotb_dokumente_blob_nachzug.sql",
@@ -25,7 +25,7 @@ export async function weltB({ ohne = [] } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   const ohneB2 = ohne.length > 0 && LOS_B.some((f) => ohne.includes(f));
-  for (const f of migrationsListe()) if (!ohne.includes(f) && !(ohneB2 && NACH_B.includes(f))) await spielen(db, f);
+  for (const f of migrationsListe()) if (!ohne.includes(f) && !(ohneB2 && NACH_B.includes(f))) await (ohne.length ? spielenOhne : spielen)(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   for (const [id, n] of [[DISPO, "dispo"], [DISPO2, "dispo2"], [DISPO3, "dispo3"]]) {
