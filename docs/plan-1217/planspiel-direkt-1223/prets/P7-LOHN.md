@@ -22,7 +22,29 @@ Toutes les clés neuves sont éteintes : à la pose, aucun montant payé ne chan
 2. L'app. Aucun ordre imposé : sans la migration, l'écran dit que le nom n'est pas enregistré.
 
 3. À lancer en lecture seule : `prets/P7-LOHN-lecture.sql`. Elle compte, sans nom ni montant, mois clos et ouverts à part : A les absences payées après la sortie, B celles perdues au dernier mois, C les contrats changés en plein mois avec un Minijob. Essayée sur la base de banc avec des cas inventés : les nombres sont justes.
-   Pas comptés : le Vorschuss reporté et l'AZK versé deux fois (il faut le calcul de la paie), et une condition Büro déjà écrasée (l'ancienne valeur n'est plus dans la base).
+   Pas comptés : l'AZK versé deux fois (il faut le calcul de la paie), et une condition Büro déjà écrasée (l'ancienne valeur n'est plus dans la base).
+
+## Les nombres et l'ordre d'allumage (A6, 23.12.2026)
+`prets/P7-LOHN-lecture.sql` compte maintenant les huit clés : A à F comme avant, G à K en plus. Lecture seule, des nombres, aucun nom, aucun montant.
+Essayée sur le monde inventé, dans une transaction en lecture seule, avec 8 personnes et des cas pour et contre : chaque nombre est celui attendu à la main.
+« Au plus » : la requête voit les données, pas le calcul de la paie. Un cas compté peut ne rien changer ; un 0 veut dire que personne n'est touché aujourd'hui.
+Stand : `geschlossen` = mois clos · `freigegeben` = la paie de cette personne est validée (lu pour J seulement) · `offen vorbei` = mois passé jamais clos · `laufend` = ce mois · `künftig`.
+
+**À savoir avant d'allumer :** la lecture de 14:31 donne 0 mois clos (E). Rien n'est donc figé par une clôture : un ancien mois déjà payé se recalcule quand on le rouvre à l'écran ou qu'on le réexporte. Les cas `offen vorbei` et `freigegeben` sont à regarder un par un, pas seulement le mois en cours.
+
+| Ordre | Clé | Nombre | Ce qu'il veut dire | Allumer si |
+|---|---|---|---|---|
+| 1 | `lohn:nach_austritt_unbezahlt_1223` | A (lu : 0) | jours d'absence payés après la sortie ; ces personnes recevront **moins** | A = 0 : personne ne bouge |
+| 1, même geste | `lohn:austritt_abwesenheit_1223` | B (lu : 0) | absences perdues du dernier mois ; ces personnes recevront **plus**. L'AZK versé deux fois n'est pas compté ici | B = 0 et E sans mois rouvert (lu : 0). Jamais seule |
+| 2 | `lohn:datev_stunden_bezahlt_1223` | J | Krank à cheval sur la fin des quatre semaines : moins d'heures sur la ligne 1002, aucun euro | toujours possible ; J vorbei ou freigegeben > 0 : ne pas renvoyer un ancien fichier sans le dire au Steuerberater |
+| 3 | `lohn:nachweis_buero_euro_1223` | I1 Fixgehalt · I2 sans Vertragsart · I3 pas Vollzeit et krank | Nachweise du Büro qui peuvent montrer un autre montant ; la paie ne bouge pas. Pas comptée : une personne au Fixgehalt sans heure ni absence ce mois | toujours possible ; un Nachweis déjà remis peut différer du nouveau |
+| 4 | `lohn:vorschuss_grenze_monat_1223` | H1 Vorschüsse encore dus · H2 dont le mois est déjà validé | H2 seul change : la prochaine retenue est limitée à ce que le mois suivant peut payer | toujours possible ; H2 = 0 : rien ne bouge aujourd'hui |
+| 5 | `lohn:buero_kondition_monat_1223` | G1 plusieurs conditions · G2 condition déjà prévue pour plus tard · G3 jours d'absence avec un Soll autre que 8 h | G2 : personnes dont le salaire prévu serait effacé par une correction, c'est ce que la clé protège. G1 et G3 : le Soll et le compte AZK affichés d'anciens mois peuvent bouger, pas la paie | toujours possible ; G3 > 0 : prévenir que le compte affiché peut changer |
+| 6 | `lohn:vertrag_ab_datum_1223` | C (lu : 2 personnes, mois ouvert) | contrat changé en plein mois avec un Minijob : leur paie de ce mois **peut bouger** dès l'allumage | après avoir comparé la paie de ces 2 personnes avant et après, dans l'app |
+| 7 | `fix:controlling_jahreslohn_1223` | K : profils, comptes actifs, périodes et Baustellen avec du travail déposé | qui verra d'autres chiffres au Controlling, et sur combien de Baustellen. Gain plus bas, aucune paie touchée | toujours possible ; Baustellen = 0 : rien ne change |
+
+Une clé à la fois, sauf le rang 1 ; relire les nombres juste avant. Revenir : retirer la clé. Le oui du Chef, clé par clé, reste nécessaire.
+K compte aussi le Qualitätsmanagement, que la fiche de la clé ne nomme pas : il ouvre la Rentabilität et n'a pas les taux.
 
 ## Relu par RECETTE (BON, 6380f5709dd)
 Les sept clés : fiches `docs/schalter/lohn-*-1223.md` (règle citée, avant et après). Chaque banc montre d'abord le défaut clé éteinte, puis la correction clé allumée.
