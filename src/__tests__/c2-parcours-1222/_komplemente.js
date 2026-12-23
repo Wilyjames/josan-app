@@ -53,9 +53,9 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["useState(() => (planZielDa() ? \"planspiel\" : \"zwilling\"));   // PLAN 22.12 : « Im Planspiel zeigen » d'un écran ; AUS : toujours « zwilling »", "useState(\"zwilling\");"],
   ].map((p) => Object.freeze(p))),
   "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx": Object.freeze([
-    ["import { planLinkAn } from \"../../planspiel1215/host/plan1222/profile/planZiel.js\"; import PlanLink from \"../../planspiel1215/host/plan1222/profile/PlanLink.jsx\"; import { MODUL_KARTE } from \"./modulKarte.js\"; import { qmInfoAn } from \"../../audit/qmInfo.js\";   // PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : la bande seule)\n", ""],
+    ["import { planLinkAn } from \"../../planspiel1215/host/plan1222/profile/planZiel.js\"; import PlanLink from \"../../planspiel1215/host/plan1222/profile/PlanLink.jsx\"; import { MODUL_KARTE } from \"./modulKarte.js\";   // PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : la bande seule)\n", ""],
     ["\nfunction Band({ view", "\nexport default function ZwillingModulBand({ view"],
-    ["\n/** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */\nexport default function ZwillingModulBand(p = {}) {\n  const link = !!MODUL_KARTE[p.view] && p.view !== \"mein_zwilling\" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);\n  const band = p.view === \"qmcockpit\" && qmInfoAn() ? null : <Band {...p} />;   // QM : l'écran répond lui-même (« Läuft alles so, wie es soll? ») ; pas de « ruhig » d'un autre calcul au-dessus\n  return link ? <>{band}<PlanLink view={p.view} /></> : band;\n}\n", ""],
+    ["\n/** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */\nexport default function ZwillingModulBand(p = {}) {\n  const link = !!MODUL_KARTE[p.view] && p.view !== \"mein_zwilling\" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);\n  const band = <Band {...p} />;\n  return link ? <>{band}<PlanLink view={p.view} /></> : band;\n}\n", ""],
   ].map((p) => Object.freeze(p))),
   "src/modules/tagesbericht/components/NetzCockpit.jsx": RECHTE_COCKPIT,
   "src/modules/ln/components/LnManagementView.jsx": Object.freeze([
