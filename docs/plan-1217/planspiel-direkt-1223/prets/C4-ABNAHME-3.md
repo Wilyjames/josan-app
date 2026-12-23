@@ -1,6 +1,52 @@
-EN COURS · ligne 46, le chemin de chaque métier (1440 et 390) · c4/direkt-abnahme3-1223 @ 9d48c22fd7f · parcours écrit et joué sur la page à l'arrêt ; **en direct : non fait** (Bauer `haeuser` et page h96 pas encore là)
+EN COURS · ligne 46, le chemin de chaque métier (1440 et 390) · c4/direkt-abnahme3-1223 @ 6ee417e7500 · joué avec les données des vrais Teile et Bauer (monde inventé) ; **dans l'app montée, en direct : non fait** (l'hôte et h96 ne sont pas annoncés)
 
 **Pour toutes les fenêtres qui montent la page de `seite/` avec `muster/` :** elle s'arrête à « Die Stadt wird aufgebaut … » (`Cannot read properties of undefined (reading 'liste')`, echt.js, `const PROFIL`). `muster/d3` ne contient pas `Z_profil`. Remède d'essai : `{"liste":[["gf","<Fall>"],…]}`, chaque profil avec le premier Fall dont `p` contient son code. `Z_zeit`, nommé dans le contrat, manque aussi, mais la page démarre sans lui. Les pièces d'habillage (stadt.json, stadt.webp, logo-gold.png, police, module.json) sont dans `maquette-1222/echt/`.
+
+## Deuxième passage, 23.12.2026 : les vrais Teile et Bauer, monde inventé
+
+Fusion d'essai locale, jamais poussée : h96 @ f032e84fca6 et les branches `c2/direkt-*` et `c4/direkt-*` de 02:20, sauf `c4/direkt-sofort-1223`. **68 Teile et Bauer sur 68 finissent**, 33 à 55 s en Node sur le banc (les plus lents : `bau` 12 s, `szenen` 8 s, `quellen` 6 s, avec d'autres essais en marche), aucune écriture vue. La page montée avec ce résultat : 24 maisons, 1440 et 390, 0 erreur, 0 réseau étranger. Le monde est lu à 10:00 (`UHR=…`) et aussi à 02:24.
+
+Pas essayé : l'app montée, l'arrivée d'un changement, les gestes jusqu'au bout, les autres profils (K12).
+
+### Ce qui ment
+| N° | Constat | Preuve | Pour |
+|---|---|---|---|
+| M1 | **Material manque, et l'Einsatzleitung reste verte.** Probeheim, 24.12. : la Materialwirtschaft est rouge (« Es fehlen 3 Stück »), le Wochenplan est orange (« nicht im Bestand »), l'Einsatzleitung dit « bereit » et « nichts, was gelesen wurde ». Sa propre condition Material est pourtant orange. La phrase du haut du Wochenplan ne compte pas cette Schicht non plus. | `modell1222/einsatzWoche.js` : aucun `befund(…, "material", …)` | C2-PS-INNEN-W1 |
+| M2 | **L'heure n'est pas suivie.** `bau`, `einzel` et `sakra` n'ont pas `uhr` dans `tabellen`, et les maisons prennent l'heure de la machine, pas `K.jetzt`. Une nuit finie à 06:00 ne change la ville qu'à la prochaine relecture d'une de leurs tables (celles que le temps réel n'annonce pas : toutes les 5 min dans l'hôte, lu dans le code, pas mesuré). Entre-temps, un Nachweis refusé reste dans « Noch nicht fällig » et la Korrektur dit « Kein Nachweis ist zurückgegeben. » | même monde : 02:24, « 4 von 22 » ; 10:00, « 5 von 22 ». Avec le seul `K.jetzt` changé : rien ne bouge | C2-PLAN-BILD, C2-PS-INTERIEURS-3, C2-PS-INNEN-W2 |
+| M3 | **« 1 Sache wartet. » alors que 3 pièces sur 4 ne sont pas lues** (Administrator : « Konten: nicht gelesen. »). Pareil pour Kommunikation (« Postfach deiner Abteilung: nicht gelesen »). La phrase du haut (`seite/echt.js`, ligne 28) ne le dit pas. C'est D3, confirmé. | à l'écran | C2-NICHT-GELESEN |
+
+### Ce qui manque
+| N° | Constat | Pour |
+|---|---|---|
+| D1 | Onglets couverts par l'ombre du dessin : 55 pièces sur 144 à 1440. **Aussi à 390** : Material, onglet 4 (« Übergabe offen »). Remède : `.raumtabs{position:relative;z-index:1}`, essayé avec l'exemplaire anonyme. | C2-PLAN-DESIGN / COORD2 |
+| D2 | **Réglé** par les vrais Bauer : chaque pièce vide dit pourquoi. | |
+| D4 | Pas de Frist, et rien ne le dit : tous les Nachweise (LN-Management, Sakra, Wochenplan), Projekte, Panne, Kraftstoff, Nachbestellen, QM, Rechnungen, Statistiker. La même chose « Projekt » a une Frist chez Projektmanager, pas chez Projekte. | page (`karteDing`) : écrire « ohne Frist » |
+| D5 | « Was beweist es? » absent : Anträge, Kraftstoff, Kommunikation, QM, Störungen, Administrator, Zwilling. | page : écrire « nicht gelesen » ou « noch keiner » ; C2-PS-INNEN-W3 |
+| D6 | Personne « Dran » pour un Baustellen-Hinweis (Störungen, Administrator) et pour les Sinne du Zwilling ; pas de Handgriff (Zwilling : Vorausschau, Hände). | C2-PS-INNEN-W3 |
+
+### Métier par métier (1440 et 390)
+| Maison | Verdict |
+|---|---|
+| Einsatzleitung | marche, sauf M1 |
+| Wochenplan, Baustellen, Mitarbeiter | marchent ; M1 dans la phrase du haut ; D4 |
+| Sakra, LN-Management | marchent le jour ; M2 la nuit ; D4 |
+| Projektmanager, Projekte | marchent ; D4 |
+| Teamleiter | s'ouvre ; vide dans ce monde, donc **non jugé** |
+| Anträge, Geschäftsführung | marchent ; D5 (Geschäftsführung : D4 aussi) |
+| Fuhrpark, Kraftstoff | marchent ; D4 ; D5 pour Kraftstoff |
+| Fahrgemeinschaft | marche, une fois le banc corrigé (ci-dessous) ; D4 |
+| Unterkunft, Verwaltung | marchent, rien trouvé |
+| Material | marche ; D1 à 390 ; D4 |
+| QM, Kommunikation | marchent ; D4, D5 ; M3 pour Kommunikation |
+| Finanzen, Statistiker | marchent ; D4 |
+| Störungen, Administrator | D4, D5, D6 ; M3 pour Administrator |
+| Zwilling | D4, D5, D6 |
+
+### Deux choses pour les autres fenêtres
+- **Le banc commun ment, pas l'app** (→ C2-PLAN-ABNAHME, `scripts/planspiel-abnahme-1222/woche.mjs`, partie ⑪) : il écrit les Fahrgemeinschaften avec `bestaetigt` et `durchgefuehrt`. L'app n'écrit que « Bestätigt » et « Beendet » (`FG_STATUS`). Effet : 13 Schichten « ohne Fahrt » au lieu de 3, « Keine Zusage fehlt » au lieu de 7. Corrigé seulement dans ma copie.
+- **Conflits vus dans la réunion** (→ COORD2) : `_w3.js` (deux imports, il faut garder les deux : `arbzgArbeitsMinuten` et `mitLeer`), `innenW3Lesen1222.js` (h96 contre c2/direkt-innen-w3-1223), `simkern/index.js` (h96 contre c2/direkt-optimum-1223), `verwaltung.test.js` (15 heures sans la pause contre 16). Le reste : fichiers générés, un script (`huelle.mjs`) et le registre.
+
+Rejouer : `UHR=<jour>T10:00:00+01:00 node scripts/planspiel-direkt-wege-1223/daten-bauen.mjs <bus>/docs/plan-1217/controle/CLES-CONTROLE-H94.tsv <bus>/docs/plan-1217/planspiel-direkt-1223 <données>` dans la réunion, puis `seite-bauen.mjs <bus>/docs/plan-1217 <page> <données>`, puis `wege.mjs`.
 
 ## Premier passage, 23.12.2026, page V2 (4bd5145d) avec l'exemplaire anonyme
 

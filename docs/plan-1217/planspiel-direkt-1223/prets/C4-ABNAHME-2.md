@@ -1,8 +1,73 @@
 # C4-ABNAHME-2 · ligne 45 · Accord ≠ faisabilité, en direct
 
-EN COURS · épreuves prêtes et ROUGES sur la page d'aujourd'hui · c4/direkt-abnahme2-1223 @ 92e8aae217b (base 339836e4ede)
+EN COURS · K8 : départ fermé 18/18, **« Geklärt (Probe) » 0/4 et 0/6, pas encore accepté** · « In der App übernehmen » : 7 défauts, tous en épreuves rouges, pour C2-UEBERNEHMEN · c4/direkt-abnahme2-1223 @ 9fa113683e2
 
-**Vu où :** la page `seite/` (V2 · 23.12.2026 01:52 · fcbe71cf) montée avec le `muster` anonyme, 1440 et 390. **Rejoué sur la page V2 · 23.12.2026 02:03 · 446beaf5 : mêmes résultats, 2/10 et 2/8.** PAS dans l'app montée en direct : elle n'existe pas encore.
+## 1. Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : la fermeture est juste, « Geklärt » ne l'est pas
+
+Page V2 · 23.12.2026 02:33 · 61f403e2, `muster` anonyme, 1440 et 390 : `abfahrt.mjs` **10/10**, `abfahrt-uebernahme.mjs` **8/8** (avant : 2/10 et 2/8). Lit, véhicule, trajet : « Abfahrt gesperrt » avec la raison, personne ne bouge, aucune heure ne revient ; tout est réuni : le départ s'ouvre.
+Rejoué sur V2 · 23.12.2026 02:37 · e52998ea : toujours 10/10 et 8/8.
+
+**Ce que ces épreuves ne voyaient pas (`geklaert-probe.mjs`, 1440 et 390 : 0/4), pour K8 :**
+1. Après « Geklärt (Probe) », **le point disparaît de la fenêtre**. Le lit manquant n'est plus écrit que dans le Protokoll.
+2. La fenêtre dit alors en vert **« 16 Std. sicher (zugesagt und geklärt) »** et « Zugesagt in der Probe », sans dire que cela repose sur une hypothèse.
+3. « Direkt vor dem Ja geprüft : … Unterkunft » reste vert, même quand l'Unterkunft est ouverte : « geprüft » se lit comme « en ordre ».
+
+Attendu : le point reste affiché, « Unterkunft: als geklärt angenommen (Probe) » avec sa raison et un moyen de revenir en arrière ; les heures s'appellent par exemple « sicher, wenn die Annahmen stimmen (Probe) ».
+La version finale de K8 (durée de trajet estimée, défaut de projet) sera rejouée avec les trois épreuves.
+
+**« Geklärt » sur du bloqué (`blockiert-probe.mjs`, 1440 et 390 : 0/6)**, essayé cette fois : véhicule au TÜV expiré, Material bloqué, Unterkunft bloquée. Un seul clic ouvre le départ. (Aucun chemin du muster n'est bloqué : c'est l'épreuve qui bloque, après la Zusage.) Attendu : « Geklärt » lève un point « noch zu bestätigen », jamais un point bloqué.
+4. Unterkunft bloquée : la raison affichée est « Kein Bett nötig. », le contraire de ce qui ferme.
+5. **« Material für diese Schichten » n'est pas pour ces Schichten.** `pruefliste` lit `x.bed`, qui est l'état le plus grave de toute la semaine (`simkern/wirkung.js`, `bedingungenBauen`). Depuis la correction, un Material ou une Unterkunft rouge sur un autre chantier fermerait donc tous les départs. Lu dans le code, pas encore vu dans des données.
+6. « Fahrzeug und Plätze : Kein Fahrzeug wechselt » est vert même quand aucun véhicule n'est connu pour la Schicht : 81 Schichten sur 90 dans le muster.
+**Reste : l'app montée en direct**, qui n'existe pas encore.
+
+## 2. « In der App übernehmen » (C2-UEBERNEHMEN, c2/direkt-uebernehmen-1223 @ 5e018182ca1)
+
+Essayé dans l'app montée, base inventée, clés de CLES-CONTROLE-H94 plus `planspiel:fassung_geste_1223`, 1440 et 390 ; chaque résultat relu au serveur. Le message a la forme de `in-app.js`, envoyé depuis une page vide dans un vrai cadre `/planspiel-fassung/`. Ce que la vraie page met dans son message est mesuré à part (50 chemins du muster).
+
+**L'app refuse-t-elle ce qu'elle doit refuser ? Oui pour le plan, les droits et le TÜV. La liste dit-elle avant le Ja ce qui n'est pas faisable ? Non pour le lit, le trajet et le véhicule en atelier.**
+
+| Cas | Résultat | |
+|---|---|---|
+| Collègue change la case entre la liste et le Ja | rien n'est écrit, « In dieser Schicht steht jetzt … », nouveau Ja demandé | juste |
+| Droit retiré entre la liste et le Ja (Einsatzleitung) | rien n'est écrit, « Dein Recht: nicht mehr erlaubt » | juste |
+| Double clic sur Ja | une seule écriture, une seule Aufgabe | juste |
+| Deuxième message, liste déjà ouverte | refusé, avec la raison | juste |
+| Rückgängig après le changement d'un collègue | refusé, la case du collègue reste | juste |
+| Personne en Urlaub (1440 seulement) | bloqué avant le Ja, le plan attend | juste |
+| TÜV expiré (1440 seulement) | véhicule bloqué avant le Ja, **mais la personne est placée et le plan part** | défaut 3 |
+| Véhicule en atelier | « bereit », attribué, **aucun mot** | défaut 2 |
+| Lit manquant | « bereit », plan envoyé, « ganz » | défaut 1 |
+| Trajet inconnu (personne sans adresse, 1440 seulement) | « bereit », aucun mot ; Ja non donné | défaut 1 |
+| Personne qui n'a pas répondu | placée ; la liste ne dit pas qu'elle n'a pas encore répondu | défaut 6 |
+
+### À corriger, le plus grave d'abord
+
+1. **Le lit et le trajet manquants se perdent dans la page.** Sur 50 chemins : lit non attribué 3 fois sur 3, trajet inconnu 21 sur 21, début impossible à l'heure 6 sur 6 (« 14:03 statt 06:00 »), qualification à confirmer 21 sur 21 : jamais dans le message. `botschaft()` (`in-app.js`) ne transmet que `uk.art === 'frei'` et les Mitfahrten. Il faut y mettre tout ce que `NEHMEN.vorAbfahrt` laisse ouvert, et le début réel. Et même quand le lit est transmis, la liste dit seulement « Weg A: 1 Punkt klären », jamais « Bett fehlt ».
+2. **Véhicule en atelier : la liste se tait.** L'attribution est permise (décision du 02.09), mais l'app doit le dire : `fahrzeugWarnung()` (`fuhrpark/logic.js`) existe déjà. À afficher avant le Ja (`handgriffe/wege.js`).
+3. **Un véhicule refusé ou un lit ouvert n'arrête pas « Plan senden ».** Seule une personne non placée ferme l'envoi (`sperre`, `uebersetzen.js`). L'équipe reçoit donc un plan sans véhicule. Proposition : même règle pour un véhicule, un lit et un trajet ouverts, ou au moins la phrase juste au-dessus du Ja.
+4. **« Gesendet an 0 von 2 » alors que les deux messages sont partis.** À la deuxième Übernahme de la même semaine : au serveur, l'heure d'envoi est neuve et il y a bien un message de plus par personne. La personne risque d'envoyer une deuxième fois. Cause probable, lue dans le code : `planSenden` attend le nouveau `waState`, mais pas la copie envoyée que la semaine porte (`handgriffe/plan.js`). Vu trois fois.
+5. **Une Aufgabe sans date ne peut pas partir.** Un chemin sans Schicht, ou une Schicht déjà commencée, ne donne pas de `deadline` : « Angabe fehlt », sans champ pour la saisir. 2 chemins sur 50.
+6. **Pas encore de réponse.** La règle de l'app (placer, envoyer, puis demander) est respectée, mais il manque la phrase « hat noch nicht zugesagt ».
+7. **Quelqu'un qui a déjà refusé cette même Schicht est replacé sans un mot.** Refus posé dans la base inventée, puis la Probe propose à nouveau la personne : « bereit », placée, plan envoyé ; celle qui avait dit oui apprend qu'elle n'y va plus. Le refus est pourtant enregistré à cette place (`state:conf2`). À dire avant le Ja : « hat diese Schicht schon abgelehnt ».
+
+À savoir : après le changement du collègue, « Plan senden » reste seul prêt ; un Ja enverrait alors le plan du collègue.
+
+**Quand est-ce fini ?** Tout doit être vert, sans perdre les gardes (S) :
+
+| Épreuve | Aujourd'hui |
+|---|---|
+| `geste-probe.mjs` | D1 à D7 rouges ; S vertes : tout est là, Urlaub, TÜV, collègue, double clic, Rückgängig, droit |
+| `botschaft-probe.mjs` | 1/4 : lit 0 sur 3, trajet inconnu 0 sur 21, début plus tardif 0 sur 6, véhicule 2 sur 2 |
+
+Une autre phrase allemande que celle attendue peut être juste : dans ce cas, dites-le-moi et j'adapte l'épreuve. Le cas « recht » se joue avec `einsatzleiter`.
+
+**Rejouer** : `BAUM=<arbre> BANK_TMP=<dossier avec dist/> KARTE=<clés>.tsv node scripts/planspiel-direkt-1223/geste-probe.mjs 1440 chefin` ; `node scripts/planspiel-direkt-1223/botschaft-probe.mjs <page montée>`.
+**Non fait** : la vraie page dans le vrai cadre de l'app ; un refus enregistré avec l'empreinte de la Schicht (le mien n'en a pas : l'app pourrait alors ne pas lui envoyer le plan) ; le Ja pour le trajet inconnu ; plusieurs vrais appareils à la fois (le collègue écrit par la porte du serveur, sans signal temps réel).
+
+---
+
+# Avant la correction de K8 (gardé comme trace)
 
 ## Ce qui est faux aujourd'hui
 
