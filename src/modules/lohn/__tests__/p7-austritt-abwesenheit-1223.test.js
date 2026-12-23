@@ -6,7 +6,7 @@ import { _readFromFuerBank } from "../../../data/backendFlag.js";
 import { normSd, statusWirkung, netMinutes, lohnStamm } from "../../../lib/lohn.js";
 import { mitarbeiterEntfernen } from "../../../lib/stammdaten.js";
 import { berechneLohnMonat } from "../logic.js";
-import { kategorienJeMaBauer, lohnMonatArgumente } from "../lohnMonatQuelle.js";
+import { kategorienJeMaBauer, lohnMonatArgumente, lohnAusgleichBauer } from "../lohnMonatQuelle.js";
 import { azkAuszahlungBauer, azkKategorienJeMaBauer } from "../azkAuszahlungMonat.js";
 
 const mesure = (was, x) => { if (process.env.P7_MESURE) appendFileSync(process.env.P7_MESURE, `${was} ${JSON.stringify(x)}\n`); };
@@ -132,4 +132,22 @@ describe("⑤ le vrai geste « Entfernen » archive les Anträge de la personne"
     for (const a of [{ ...archiv, archiviertGrund: "storniert" }, { ...archiv, maId: "m7" }, { ...archiv, status: "abgelehnt" }]) expect(lohn(sd, a)).toBe(ohne);
   });
   it("AN : la fiche vivante ne ressort aucun Antrag archivé", () => { schalte(true); expect(lohn(stamm(), archiv)).toBe(rechne({ sd: stamm(), einsaetze, monat: "2026-12" })); });
+});
+
+describe("⑥ décembre payé et clos clé éteinte, puis la clé s'allume", () => {
+  const einsaetze = werktage("2026-12").filter((t) => t > "2026-12-16" && t <= "2026-12-23").map((t) => einsatz(t));
+  const antraege = [{ id: "u", typ: "urlaub", status: "genehmigt", name: NAME, maId: "m1", von: "2026-12-14", bis: "2026-12-16" }];
+  const januar = (mehr) => {
+    const sd = weg(stamm(), "2026-12-30"), bezahlt = rechne({ sd, einsaetze, antraege, monat: "2026-12" });
+    const abschluesse = { "2026-12": { monat: "2026-12", status: "geschlossen", ...mehr, schnappschuss: { erstelltAm: "2027-01-05T10:00:00Z", lohn: { jeMitarbeiter: [{ maId: "m1", name: NAME, brutto: bezahlt, ausgleich: 0 }] } } } };
+    schalte(true);
+    const kategorienJeMaFuer = kategorienJeMaBauer({ antraege, sd, einsaetze });
+    const a = lohnAusgleichBauer({ abschluesse, bezahltAlt: [], einsaetze, sd, konfig: { nurBestaetigt: false }, kategorienJeMaFuer, azkAuszahlungFuer: azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer }) })("2027-01");
+    return a && [...a.jeMa.values()].filter((z) => z.maId === "m1").map((z) => z.ausgleich);
+  };
+  it("jamais rouvert : janvier ne porte aucun Ausgleich", () => { expect(januar({})).toBe(null); });
+  it("rouvert puis refermé : janvier paie l'écart, par la règle Ausgleich qui existe déjà", () => {
+    const a = januar({ verlauf: [{ aktion: "geoeffnet" }] }); mesure("MESURE ⑥", a);
+    expect(a).toEqual([a[0]]); expect(a[0]).toBeGreaterThan(0);
+  });
 });

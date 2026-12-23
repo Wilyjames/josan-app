@@ -31,6 +31,9 @@ Trois jours travaillés, sortie le 10.12, absence accordée du 10.12 au 18.12.
 | Urlaub | 1 280,00 € | 512,00 € |
 | Krank | 1 280,00 € | 512,00 € |
 
+## Mois clos
+Un mois clos et jamais rouvert garde sa photo, et le mois suivant ne porte rien. Un mois clos qui a été ROUVERT une fois suit la règle « Ausgleich » de la maison : si la clé change son montant, l'écart passe sur le mois suivant s'il est ouvert. Pour une personne partie, l'écart serait une reprise ; sans paie ce mois-là, rien n'est retenu et la somme reste seulement marquée comme ouverte.
+
 ## Banc
 `src/modules/lohn/__tests__/p7-nach-austritt-1223.test.js` (mesure : `P7_CLES=<fichier de clés> P7_MESURE=<sortie>`).
 
