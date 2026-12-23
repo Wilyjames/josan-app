@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { teil, betrBauen, betrQuellen, entfernungen, z, tag, ZUST, SCHLUESSEL, RECHTE } from '../bauer/betr.js'
-import { teilFehler } from '../lauf.js'
+import { teilFehler, betroffen } from '../lauf.js'
 import { kontextNeu } from '../kontext.js'
 // Monde inventé : aucune vraie personne, aucun vrai montant.
 const CFG = { deadline_bestaetigung_h: 24, ln_eskalation_ablehnungen: 2, ln_eskalation_rolle: 'teamleiter', kraftstoff_verbrauch_auto_l100: 8, kraftstoff_verbrauch_bus_l100: 12, kraftstoff_preis_eur_l: 2, tankbeleg_erinnerung_tage: 14, erinnerung_stufen_intervall_h: 12, pausenregeln: [{ ab_h: 5, pause_min: 30 }, { ab_h: 9, pause_min: 45 }, { ab_h: 10, pause_min: 60 }], arbzg: { ruhezeit_h: 11, max_stunden_tag: 10, ziel_stunden_woche: 40 }, urlaub_uebertrag_verfall: '03-31', zuverlaessigkeit_start: 100, bewertung_delta_stellungnahme: -5, marge_ziel: 20 }
@@ -9,6 +9,7 @@ const q = (mehr = {}) => ({ stand: '23.12.2026, 02:07', uk: {}, sd: { preis: 2, 
 const w = (r, id) => r.w.find((x) => x[0] === id)
 describe('planspielFassung · direkt · betr', () => {
   it('hat die Form des Vertrags', () => { expect(teilFehler(teil)).toEqual([]); expect(teil.liefert).toEqual(['Z_betr']); expect(teil.tabellen).toContain('app_config') })
+  it('rechnet neu nach den eigenen Schlüsseln, nicht nach jedem', () => { const n = (t) => betroffen([teil], [t]).size; expect([n('app_state'), n('app_state#app:stammdaten'), n('app_state#state:finanzen'), n('app_state#state:chat'), n('app_config')]).toEqual([1, 1, 1, 0, 1]) })
   it('schreibt Zahlen und Tage deutsch, den Tag von Berlin', () => {
     expect([z(1500), z(1234567.5), z(-7.5), z(2, 2), z(null), z(true), z(0)]).toEqual(['1.500', '1.234.567,5', '-7,5', '2,00', '', 'ja', '0'])
     expect([tag('2026-12-01T23:30:00Z'), tag('2026-12-01 23:30:00+00'), tag('2026-12-01'), tag('')]).toEqual(['02.12.2026', '02.12.2026', '01.12.2026', ''])
