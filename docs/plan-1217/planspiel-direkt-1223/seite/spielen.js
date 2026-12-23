@@ -32,11 +32,20 @@ const SPIEL = (() => {
     [/problem auf (der|dieser) baustelle|schicht auf problem/i, 'haengt', 1, ''], [/nachweis (hinterlegen|eingereicht)|nachweis hinzufügen|dokument (prüfen|hinzufügen|anfordern|läuft ab)|einsatz-freigabe entscheiden|funktionen (der person|von hand)|bestätigte funktionen/i, 'nachweis', 1], [/dokument (als un|löschen|ungültig)|nachweis entfernen|funktion zurücknehmen|sperre setzen/i, 'nachweis', 0],
   ];
   const handW = x => { const n = roh(x.q[1]), h = /^(kraftstoff|statistiker|lohn)$/.test(x.h) ? null : HAND.find(q => q[0].test(n) && (!q[4] || q[4].split(' ').includes(x.h))); return h ? [h[1], h[3] || '', h[2] || 0] : ['nichts', '', 0]; };
+  /* ---------- Die Regel der App ----------
+     Die Sätze stehen einmal in raum-lage.js (FOLGE) und sind gegen den Code der App geprüft (C2-FOLGE-SAETZE, 23.12.2026). ART → Satz.
+     HAEUFIG: die Handgriffe, die am häufigsten gebraucht werden, einzeln zugeordnet, mit ihrem genauen Namen im Katalog ; bei allen anderen kommt die Zuordnung aus dem Namen, und das steht da. */
+  const HAEUFIG = new Map([['Schicht bestätigen', 'zusage'], ['Wochenplan bestätigen (alle offenen Schichten)', 'zusage'], ['Einzelnen Mitarbeiter erinnern', 'zusage'], ['Alle erinnern', 'zusage'], ['Ganze Woche bestätigen', 'zusage'], ['Schicht ablehnen (Grund Pflicht)', 'absage'], ['Kann nicht — Einsatzleitung informieren (Absage)', 'absage'], ['Plan senden (an alle, die ihn noch nicht haben)', 'plan'],
+    ['Kandidat einplanen', 'person'], ['Freie Person einem offenen Posten zuweisen', 'person'], ['Ersatz vorschlagen / Ersetzen', 'person'], ['Sakra des Tages bestimmen', 'sakra'], ['Schicht als „Durchgeführt“ feststellen', 'durch'], ['LN anfordern / Erneut erinnern', 'ln'], ['Leistungsnachweis hochladen', 'ln'], ['Unterschrift anfordern (Anfrage senden / Text kopieren)', 'ln'], ['Dokument anfordern', 'nachweis'], ['＋ Nachweis hinzufügen', 'nachweis'], ['Dokument prüfen: ✓ geprüft', 'nachweis'],
+    ['Panne melden', 'fahrzeug'], ['Neues TÜV-Datum eintragen', 'fahrzeug'], ['Fahrzeug einem Mitarbeiter zuordnen / entziehen (sofort)', 'fahrzeug'], ['Mitarbeiter einquartieren (Bett, von–bis)', 'bett'], ['Material ausgeben (Empfänger, Baustelle, Menge; persönlich oder abgelegt mit Foto)', 'lager'], ['Fahrt von Hand anlegen / bearbeiten', 'fahrt']]);
+  const JEART = { person: 'abwesend', einmal: 'absage', nachweis: 'nachweis', fz: 'fahrzeug', tuev: 'fahrzeug', zusage: 'zusage', einteil: 'person', ln: 'ln' }, JEBED = { unterkunft: 'bett', material: 'lager', fahrt: 'fahrt', plan: 'plan', fahrzeug: 'fahrzeug' };
+  const FEST = { zusage: ['zusage', '', 1], absage: ['einmal', '', 0], plan: ['zusage', '', 1], person: ['einteil', '', 1], sakra: ['einteil', '', 1], durch: ['ln', '', 1], ln: ['ln', '', 1], nachweis: ['nachweis', '', 1], bett: ['haengt', 'unterkunft', 1], lager: ['haengt', 'material', 1], fahrt: ['haengt', 'fahrt', 1] };
+  const genau = q => (q.k[0] === 'k' ? HAEUFIG.get(roh(q.x.q[1])) || '' : ''), regel = q => (RAUML.FOLGE[genau(q) || (q.a === 'haengt' ? JEBED[q.b] : JEART[q.a]) || ''] || '');
   /* ---------- Die Zeilen ---------- */
   let ALLES = null; const NACH = new Map();
   function zeilen() {
     if (ALLES) return ALLES; const e = EMPF.alle(), s = [], g = [];
-    for (const x of e) { if (x.art === 0) { const q = SI.l[+x.k.slice(1)], z = SIGNALW.heute[roh(q[0])] || []; const [a, b] = ausApp(...z); s.push({ k: x.k, n: x.n, x, a, b, hilft: 0, warten: q[8] || 0, such: x.n }); } else if (x.art === 2) { const [a, b, h] = handW(x); g.push({ k: x.k, n: x.n, x, a, b, hilft: h, such: x.n }); } }
+    for (const x of e) { if (x.art === 0) { const q = SI.l[+x.k.slice(1)], z = SIGNALW.heute[roh(q[0])] || []; const [a, b] = ausApp(...z); s.push({ k: x.k, n: x.n, x, a, b, hilft: 0, warten: q[8] || 0, such: x.n }); } else if (x.art === 2) { const m = handW(x), f = FEST[HAEUFIG.get(roh(x.q[1]))], [a, b, h] = f && m[0] === 'nichts' ? f : m; g.push({ k: x.k, n: x.n, x, a, b, hilft: h, such: x.n }); } }
     for (const [c, n, p, a0, gl, bd] of SIGNALW.regeln) { const [a, b] = ausApp(a0, gl, bd); s.push({ k: 'r' + c, n: klar(n), x: null, p, a, b, hilft: 0, warten: 0, such: n }); }
     ALLES = { signal: s, geste: g }; s.concat(g).forEach(q => NACH.set(q.k, q)); return ALLES;
   }
@@ -123,7 +132,8 @@ const SPIEL = (() => {
         + (z.l.length > 1 || (z.l[0] && z.l[0][2]) ? z.l.slice(0, 5).map(([s, m, e]) => `<p class="kleinp"><b>${rein(schichtT(s))}</b>: ${std(m)}. ${e ? 'Ersatz: ' + rein(e) : 'Kein Ersatz gefunden.'}</p>`).join('') + (z.l.length > 5 ? `<p class="kleinp">und ${z.l.length - 5} weitere</p>` : '') : '')
         + (['person', 'fz', 'tuev', 'schein', 'nachweis', 'einmal', 'zusage'].includes(a) && z.sch && RECHTP.sim() ? `<div class="paar eng">${kn('spDazu:' + a, 'Als Annahme dazunehmen', 'plus', 'neben')}</div>` : '');
     }
-    return kopf + was + felder(w, r0) + mitte + dran(q) + `<div class="spwer">${wen(q)}</div><p class="kleinp">${art === 'geste' ? 'Was der Handgriff bewirkt, ist aus seinem Namen hergeleitet. Die App nennt es nicht. ' : ''}Gerechnet ab jetzt bis Sonntag, gegen den Plan von heute. Es wird nichts gesendet und nichts geschrieben.</p>`;
+    const rg = falsch || a === 'nichts' ? '' : regel(q);
+    return kopf + was + felder(w, r0) + mitte + (rg ? `<p class="spr" data-sp-regel><b>Regel der App:</b> ${rein(rg)}</p>` : '') + dran(q) + `<div class="spwer">${wen(q)}</div><p class="kleinp">${art !== 'geste' ? '' : genau(q) ? 'Welche Regel für diesen Handgriff gilt, ist in der App nachgesehen. ' : 'Was der Handgriff bewirkt, ist aus seinem Namen hergeleitet. Die App nennt es nicht. '}Gerechnet ab jetzt bis Sonntag, gegen den Plan von heute. Es wird nichts gesendet und nichts geschrieben.</p>`;
   }
   /* ---------- Die Liste ---------- */
   const zeile = q => `<button class="emz" data-do="spWahl:${q.k}"><span><strong>${q.n}</strong><small>${werT(q)}${q.warten ? ' · ' + zahl(q.warten, 'wartet', 'warten') + ' jetzt' : ''}</small></span>${ico('next')}</button>`;
@@ -149,6 +159,6 @@ const SPIEL = (() => {
   });
   document.addEventListener('change', e => { const d = (e.target && e.target.dataset) || {}; if (!d.sp) return; st[d.sp] = e.target.value; if (d.sp === 'sid') st.p = ''; tafelR(); const x = $('sp-' + d.sp); if (x) x.focus({ preventScroll: true }); });
   document.addEventListener('input', e => { if (e.target && e.target.id === 'sp-such') { st.such = e.target.value; st.auf = 40; $('spListe').innerHTML = liste(WW.form.art); } });
-  return { form, leer, zeilen, nimm, st, knopf: k => (WW.da() && RECHTP.sim() && nimm(k) ? `<button class="mini spkn" data-do="spAuf:${k}">${ico('sim')}Durchspielen: Was passiert dann?</button>` : '') };
+  return { HAEUFIG, regel, genau, form, leer, zeilen, nimm, st, knopf: k => (WW.da() && RECHTP.sim() && nimm(k) ? `<button class="mini spkn" data-do="spAuf:${k}">${ico('sim')}Durchspielen: Was passiert dann?</button>` : '') };
 })();
 window.SPIEL = SPIEL;
