@@ -1,18 +1,25 @@
 /* ==== Die neun Motoren, vorn (motoren-vorn.js): das Band unter dem Kopf und die Funktionen in jeder Ansicht. Nur Maße aus stil-zz0-grund.css. ==== */
 #motoren{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));background:var(--p1);border-bottom:1px solid var(--haar);min-width:0;z-index:5}
-#motoren button{--t:var(--txt3);position:relative;display:grid;grid-template-rows:auto 1fr auto;justify-items:start;gap:2px;min-width:0;min-height:88px;padding:var(--a2) var(--a3);border:0;border-radius:0;background:none;color:var(--txt2);text-align:left;font-size:12.5px;line-height:18px;font-weight:450;cursor:pointer}
+#motoren button{--t:var(--txt3);position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;min-width:0;height:96px;padding:10px var(--a3) var(--a1);border:0;border-radius:0;background:none;color:var(--txt2);text-align:left;font-size:12.5px;line-height:18px;font-weight:450;cursor:pointer}
 #motoren button+button:before{content:'';position:absolute;left:0;top:var(--a3);bottom:var(--a3);width:1px;background:var(--haar)}
 #motoren button:hover{background:var(--hauch)}
-#motoren button[aria-current]{background:var(--p3);color:var(--txt)}
+#motoren button[aria-current]{background:var(--p3)}
 #motoren button[aria-current]:after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--mode)}
+#motoren button[data-z=ruft]:after{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--t)}
+#motoren button[data-z=ruft][aria-current]:after{top:auto;bottom:0;background:var(--mode)}
 #motoren button:focus-visible{outline-offset:-3px}
+#motoren button>span{display:block}
 #motoren .mvn{display:flex;align-items:center;gap:7px;min-width:0}
-#motoren .mvn b{font-size:12.5px;line-height:18px;font-weight:600;color:var(--txt);white-space:nowrap}
+#motoren .mvn b{font-size:12.5px;line-height:18px;font-weight:500;color:var(--txt2);white-space:nowrap}
 #motoren .pkt{flex:none;background:var(--t);color:var(--t)}
-#motoren .mvz{align-self:start;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
-#motoren .mvz>b{color:var(--txt);font-weight:600;font-size:14px;white-space:nowrap}
-#motoren .mvs{color:var(--txt3)}
+#motoren .mvs{margin-left:auto;font-style:normal;color:var(--txt3);white-space:nowrap}
 #motoren [data-z=ruft] .mvs{color:var(--t)}
+#motoren .mvz{height:28px;line-height:18px;display:flex;align-items:baseline;gap:4px;font-size:14px;color:var(--txt2);white-space:nowrap;font-variant-numeric:tabular-nums}
+#motoren .mvz b{color:var(--txt);font-weight:600;font-size:24px;line-height:28px;letter-spacing:-.3px}
+#motoren .mvz em{font-style:normal;color:var(--txt3)}
+#motoren .mvt{color:var(--txt);overflow-wrap:break-word}
+/* Wo kein Platz für das Wort ist, sagen es Punkt und Strich ; die Stimme liest es immer. */
+@media(max-width:1839px){#motoren .mvs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(min-width:951px){
 #rahmen:not(.voll){grid-template-rows:64px auto minmax(0,1fr)}
 #rahmen:not(.voll)>#leiste{grid-row:1/4}
@@ -21,28 +28,33 @@
 @media(min-width:951px) and (max-width:1500px){#motoren button{padding:var(--a2) 10px}}
 /* Schmaler: Die Schilder behalten ihre Breite, das Band lässt sich mit dem Finger schieben. Das angeschnittene Schild zeigt, dass es weitergeht. */
 @media(max-width:1240px){#motoren{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}#motoren::-webkit-scrollbar{display:none}#motoren button{flex:0 0 160px;scroll-snap-align:start}}
-@media(max-width:740px){#motoren button{flex-basis:168px}}
+/* Hand (bis 950, Platz und Lage bestimmt stil-zz4-telefon.css): eine Zeile, Name und Zahl. Was die Zahl heißt, liest die Stimme, und die Ansicht zeigt es. */
+@media(max-width:950px){#rahmen>#motoren button{flex:0 0 auto;flex-direction:row;height:43px;font-size:14px}#rahmen>#motoren .mvn b{font-size:14px}#rahmen>#motoren .mvz{height:20px;line-height:20px}#rahmen>#motoren .mvz b{font-size:15px;line-height:20px;letter-spacing:0}}
 /* Vollbild: Das Band liegt unter dem Kopf über der Stadt, alles darunter rückt um seine Höhe nach (--kopf). Am Telefon steht dort nur Name und Zahl, damit die Stadt Platz behält. */
-#rahmen.voll{--mvk:54px;--mvh:95px;--kopf:calc(var(--mvk) + var(--mvh))}
+#rahmen.voll{--mvk:54px;--mvh:98px;--kopf:calc(var(--mvk) + var(--mvh))}
 #rahmen.voll header{height:var(--mvk)}
 #rahmen.voll>#motoren{position:absolute;left:0;right:0;top:var(--mvk);height:var(--mvh);overflow-y:hidden;z-index:12;background:color-mix(in srgb,var(--p1) 94%,transparent);border-top:1px solid var(--haar)}
-@media(max-width:740px),(max-height:520px){
+@media(min-width:951px) and (max-height:520px){
 #rahmen.voll{--mvk:52px;--mvh:44px}
 #rahmen.voll header{grid-template-rows:var(--mvk)}
 #rahmen.voll>#motoren{display:flex;overflow-x:auto}
-#rahmen.voll>#motoren button{flex:0 0 auto;display:flex;align-items:center;gap:var(--a2);min-height:44px;padding:0 var(--a3)}
-#rahmen.voll>#motoren .mvz{align-self:center}
+#rahmen.voll>#motoren button{flex:0 0 auto;flex-direction:row;align-items:center;gap:var(--a2);height:44px;padding:0 var(--a3)}
+#rahmen.voll>#motoren .mvz b{font-size:15px}
 #rahmen.voll>#motoren :is(.mvt,.mvs){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
-/* ---- Funktionen in der Ansicht: zwei Spalten, ohne Kästen ---- */
-.mvf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--a4)}
-.mvf button,#tafelR .mvf button{display:flex;align-items:center;justify-content:flex-start;gap:var(--a2);min-width:0;min-height:44px;padding:var(--a1) var(--a2);margin:0 calc(var(--a2) * -1);border:0;border-radius:var(--r1);background:none;color:var(--txt);font-size:14px;line-height:18px;font-weight:500;text-align:left;cursor:pointer}
-.mvf button:hover{background:var(--hauch)}
-.mvf button.an{background:var(--p3)}
-.mvf .ico{flex:none;width:17px;height:17px;color:var(--txt3)}
-.mvf .an .ico{color:var(--mode)}
-.mvf button span{min-width:0;overflow-wrap:break-word;hyphens:auto}
-.mvf em{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--txt3);font-variant-numeric:tabular-nums}
+/* ---- Funktionen in der Ansicht: eine Zeile je Funktion, links der Name, rechts der Wert von jetzt ---- */
+#tafelR .mvf{padding-top:var(--a2);padding-bottom:var(--a2)}
+#tafelR .mvf button{display:flex;align-items:center;justify-content:flex-start;gap:var(--a3);width:calc(100% + var(--a4));min-width:0;min-height:44px;padding:var(--a1) var(--a2);margin:0 calc(var(--a2) * -1);border:0;border-radius:var(--r1);background:none;color:var(--txt);font-size:14px;line-height:18px;font-weight:500;text-align:left;cursor:pointer}
+/* In den Ansichten mit data-m liegt das Feld in der Fläche von stil-zz3-modi.css: Dort füllen die Zeilen sie genau aus. */
+#tafelR.modi>.mvf button{width:100%;margin:0}
+#tafelR .mvf button+button{box-shadow:0 -1px 0 var(--haar)}
+#tafelR .mvf button:hover{background:var(--hauch)}
+#tafelR .mvf button.an{background:var(--p3)}
+#tafelR .mvf .ico{flex:none;width:17px;height:17px;color:var(--txt3)}
+#tafelR .mvf .an .ico{color:var(--mode)}
+#tafelR .mvf button>span{flex:1;min-width:0;overflow-wrap:break-word}
+#tafelR .mvf em{flex:none;max-width:52%;font-style:normal;font-weight:450;font-size:12.5px;color:var(--txt2);text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:740px){#tafelR .mvf button{min-height:52px}}
 .mvda{animation:mvda 1.3s ease-out}
 @keyframes mvda{0%,40%{background:var(--p3)}100%{background:transparent}}
 #tafelR h3,#tafelR h4,#tafelR summary{scroll-margin-top:var(--a4)}
