@@ -322,5 +322,6 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 /* 23.12 · « → ablehnen », « → stornieren », « → offen » : 6 entre deux gestes qui décident (écrit dans App.jsx), un doigt prenait vite le voisin ; 12 */
 .rf-komm-antr .antrag-btns .linkbtn+.linkbtn{margin-inline-start:6px}
 /* 23.12 · CSS-BUERO : WhatsApp, le nom se lit en entier dans la liste ; il passe à la ligne au lieu d'être coupé. */
-@media(min-width:768px){.rf-komm-wa .wax-rn{white-space:normal;overflow-wrap:anywhere;line-height:1.35}}
+@media(min-width:768px){.rf-komm-wa .wax-rn{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.rf-komm-wa .wax-row{flex-shrink:0}.rf-komm-wa .wax-sentchip{white-space:nowrap}}
 `;
