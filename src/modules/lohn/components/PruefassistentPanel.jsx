@@ -39,7 +39,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, vormonate = null,
   // Clause 419 ④ : les semaines payees au-dela du seuil sur leur estimation
   // (`verbrauchPruefPunkte`), deja sous la forme d une anomalie « mittel ».
-  kraftstoffVerbrauch = [], konstatOffen = 0, bstStand = null, abschluss = null, auszahlungBisher = null }) {   // R35 W2′ : le mois clos (abschlussRepository.fuerMonat)
+  kraftstoffVerbrauch = [], konstatOffen = 0, bstStand = null, abschluss = null, auszahlungBisher = null, sperre = null }) { const luecke = sperre && sperre.art === "fehler" ? sperre : null;   // R35 W2′ : le mois clos (abschlussRepository.fuerMonat)
   const [erklaertFuer, setErklaertFuer] = useState(null);
   // §7.5.3 — « au choix d'un onglet » : par cause, ou par personne.
   const [nach, setNach] = useState("ursache");
@@ -123,7 +123,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
         <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monat}` : ""}</span>
         <span className="grow" />
         <span className={"kf-chip " + (kopf.geschlossen ? "blau" : bereit ? "gruen" : "rot")}>
-          {kopf.geschlossen ? "🔒 " + tt("geschlossen") : bereit ? "✓ " + tt("abschlussbereit")
+          {kopf.geschlossen ? "🔒 " + tt("geschlossen") : luecke ? "⚠ " + tt("nicht geladen") : bereit ? "✓ " + tt("abschlussbereit")
             : `⚠ ${blocker.gesamt} ${blocker.gesamt === 1 ? tt("schwerer Punkt offen") : tt("schwere Punkte offen")}`}</span>
       </div>
       <div className="sec-b">
@@ -134,8 +134,8 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             clôture reste le clic de la Lohn. */}
         <div className="pa-kopf" data-anker="lohn-pruef-beifahrer">
           <span className="pa-marke"><JosanMarke /><b>{tt("Assistent")}</b></span>
-          {kopf.geschlossen ? <span className="pa-satz" data-anker="lohn-pruef-beifahrer-geschlossen">{tt("Monat geschlossen")}{kopf.geschlossen.am ? ` ${tt("am")} ${kopf.geschlossen.am}` : ""}{kopf.geschlossen.von ? ` ${tt("von")} ${kopf.geschlossen.von}` : ""}{kopf.geschlossen.erzwungen ? ` (${tt("erzwungen")})` : ""}.{kopf.punkte.length > 0 && <>{" "}{tt("Beim Abschluss offen (nur zur Info):")}{kopf.punkte.map((p) => (<span key={p.typ} className="pa-punkt"><span className="kf-chip grau">{p.anzahl}</span> {tt(p.satz)}</span>))}</>}</span>
-            : kopf.abschliessbar
+          {kopf.geschlossen ? <span className="pa-satz" data-anker="lohn-pruef-beifahrer-geschlossen">{tt("Monat geschlossen")}{kopf.geschlossen.am ? ` ${tt("am")} ${kopf.geschlossen.am}` : ""}{kopf.geschlossen.von ? ` ${tt("von")} ${kopf.geschlossen.von}` : ""}{kopf.geschlossen.erzwungen ? ` (${tt("erzwungen")})` : ""}.{kopf.punkte.length > 0 && <>{" "}{tt("Beim Abschluss offen (nur zur Info):")}{kopf.punkte.map((p) => (<span key={p.typ} className="pa-punkt"><span className="kf-chip grau">{p.anzahl}</span> {tt(p.satz)}</span>))}</>}{luecke && <span role="alert" data-testid="lohn-pruef-luecke">{" "}{tt(luecke.text)}</span>}</span>
+            : luecke ? <span className="pa-satz" role="alert" data-testid="lohn-pruef-luecke">{tt(luecke.text)}</span> : kopf.abschliessbar
             ? <span className="pa-satz" data-anker="lohn-pruef-beifahrer-frei">{tt("Keine Auffälligkeiten — der Monat kann abgeschlossen werden.")}</span>
             : <span className="pa-satz" data-anker="lohn-pruef-beifahrer-offen">
               {tt("Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“):")}{/* 04.11.2026 · AUD-D16-G5-002 : le bouton s'appelle « Trotzdem schließen » — le texte le dit */}
@@ -220,7 +220,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             })}
           </div>}
 
-        {!anomalien.length && !nullEuro.length
+        {luecke && !punkte.length ? null : !anomalien.length && !nullEuro.length
           ? <div className="okrow" style={{ marginTop: 10 }}>✓
             <span>{tt("Keine Auffälligkeiten — der Monat kann abgeschlossen werden.")}</span></div>
           : nach !== "person" ? null : <div className="kf-liste" style={{ marginTop: 10 }}>
