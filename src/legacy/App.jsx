@@ -245,7 +245,7 @@ import { fadenBauen, kwText } from "../lib/navigation/faden.js";
 import NavFaden from "../modules/navigation/NavFaden.jsx";
 // Clause 407, lot N4 : les récents et les favoris, sur l'appareil.
 // Clause 407, lot N5 : le jeu court de raccourcis et sa feuille.
-import { tasteDeuten } from "../lib/navigation/tasten.js";import { tabZielFuer, tabFuer } from "../lib/navigation/kurzwege.js";
+import { tasteDeuten } from "../lib/navigation/tasten.js";import { tabZielFuer, tabFuer } from "../lib/navigation/kurzwege.js";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from "../modules/einsatzsteuerung/kostenLuecken1223.js";
 import Tastenblatt from "../modules/navigation/Tastenblatt.jsx";
 import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";import { merkSpeicher } from "../lib/geraete-konto.js";
 import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
@@ -7333,15 +7333,15 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // existent maintenant : la distance (U4.3), la consommation (U5.2) et le
     // prix au litre. Il en manque un, le poste sort du total en le disant.
     const preisL=+data.stammdaten.preis||0;
-    let kmS=0,fahrer=0,fzVerbrauch=null;const wege=[];
+    let kmS=0,fahrer=0,fzVerbrauch=null;const wege=[],ohneWeg=[],luecken=neueLuecken();   /* A1 23.12 : ce qui manque, nommé (kostenLuecken1223.js) */
     team.forEach(p=>{
-      const pd=(p.perDay||[])[d]||{};const m=personDerZelle(data.stammdaten,pd).ma;if(!m)return;
+      const pd=(p.perDay||[])[d]||{};const m=personDerZelle(data.stammdaten,pd).ma;if(!m){const wer=clean(pd.abgerechnet)||clean(pd.gemeldet);if(wer)luecken.satz.push(wer);return;}
       const satz=rateFor(data.stammdaten,m.id,pd.funktion,dd)||0;
-      if(satz>0)satzTreffer++;
+      if(satz>0)satzTreffer++;else luecken.satz.push(m.name);
       lohnS+=satz*(minB/60);
       if(minB>=(+vma.abStunden||8)*60)vmaS+=(+vma.satz||0);
       const t=maUnterkunftAm(unterkuenfte,m.id,dd);
-      if(t){ukTreffer++;ukS+=(kostenJeKopf(t.unterkunft,dd,ukZuordnungen)||0)/tageImMonat;}
+      if(t){ukTreffer++;ukS+=(kostenJeKopf(t.unterkunft,dd,ukZuordnungen,ukVertraege)||0)/tageImMonat;if(!mieteBekannt(t.unterkunft,ukVertraege,dd))lueckeMerken(luecken,"miete",t.unterkunft.name||"Unterkunft",ukVertragQ.isSuccess);}
       // SEULS CEUX QUI CONDUISENT consomment. Compter le trajet de chaque
       // passager multiplierait le carburant par la taille de l'equipe — et le
       // total aurait l'air precis. La colonne « mit Auto » existe depuis
@@ -7349,7 +7349,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       if(!isX(pd.auto))return;
       const dist=planungsDistanz(distanzMatrix,
         {art:MATRIX_ART.MA_BAU,von:m.start,nach:b.addr});
-      if(dist.km==null)return;
+      if(dist.km==null){lueckeMerken(luecken,"weg",m.name,distQ.isSuccess);ohneWeg.push({name:m.name,km:null,grund:dist.grund});return;}
       fahrer++;kmS+=dist.km*2;   // aller-retour : la personne rentre le soir
       wege.push({name:m.name,km:dist.km*2,lage:dist.lage,grund:dist.grund});
       // LA CONSOMMATION DU VEHICULE REEL D'ABORD. `verbrauchJe100` classe la
@@ -7382,8 +7382,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // PERSONNE, plutot que de tout mettre sur le conducteur.
     const insassen=team.map(p2=>{const m2=personDerZelle(data.stammdaten,p2.perDay[d]).ma;
       return m2?m2.id:null;}).filter(Boolean);
-    const strecken=wege;
-    return{team,insassen,strecken,kosten:schichtKosten({
+    const strecken=[...wege,...ohneWeg];
+    return{team,insassen,strecken,luecken,kosten:mitLuecken({
       // DEUX RAISONS DE NE PAS SAVOIR, DEUX MOTIFS DISTINCTS — et dans les deux
       // cas le poste sort du total en se faisant NOMMER, au lieu de valoir zero
       // (regle n°1 de U0.3, appliquee a mon propre code). Sans horaire :
@@ -7424,7 +7424,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         kmLage:wege.reduce((l,w)=>(LAGE_RANG[w.lage]??0)<(LAGE_RANG[l]??0)?w.lage:l,LAGE.GEMESSEN),/* F10c (11.11.2026) : le maillon le plus faible des trajets — une Luftlinie ne sort plus « berechnet » */verbrauch,preisJeLiter:preisL});
         return kp.betrag==null?{kraftstoff:{betrag:null,grund:kp.grund}}
           :{kraftstoff:{betrag:kp.betrag,lage:kp.lage,grund:kp.grund}};})():{}),
-    })};
+    },luecken)};
   };
   // Konzept 07.08 §7 : la 🏠 a QUATRE états — vorhanden · fehlt · Prüfung ·
   // nicht notwendig. Le seuil de « loin » vient des Regeln réglables.
@@ -10536,7 +10536,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                   const k=tk.kosten;
                   const kraft=(k.posten||[]).find(x=>x&&x.name===KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF]);
                   const geteilt=fahrtKostenTeilen(kraft,tk.insassen);
-                  const wegSumme=streckenSumme(tk.strecken);
+                  const wegSumme=streckenSumme(tk.strecken);const uv=unvollstaendig(k,tk.luecken);
                   return<>
                   {/* UN FAIT, PAS UN JETON. `wchip` est uppercase / 900 /
                       nowrap : « CA. 165.00 EUR, OHNE FAHRZEUGANTEIL,
@@ -10546,12 +10546,12 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                       Le NOMBRE et ce qu'il IGNORE se separent : le nombre ne
                       bouge pas, le complement tronque. C'est l'inverse de ce
                       qui se passait — la phrase poussait le nombre dehors. */}
-                  <span className="wfakt" title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.text}${z.grund?" — "+z.grund:""}`).join(String.fromCharCode(10))}>
+                  <span className="wfakt" data-anker="kasten.tageskosten" title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.text}${z.grund?" — "+z.grund:""}`).concat(lueckenNamen(tk.luecken)).join(String.fromCharCode(10))}>
                     <span className="k">🧮</span>
-                    <span className="v">{k.betrag==null?tt("unbekannt"):euro(k.betrag)}</span>
-                    {k.fehlend.length>0&&<span className="r">
-                      {`${tt("ohne")} ${k.fehlend.map(f=>tt(f.name)).join(", ")}`}</span>}
-                  </span>
+                    <span className="v" style={uv?{color:"var(--st-warn)"}:undefined}>{uv?tt(uv.kurz):euro(k.betrag)}</span>
+                    {uv&&(uv.rest||k.betrag!=null)&&<span className="r">
+                      {[uv.rest,k.betrag!=null?`${tt("bisher bekannt")} ${euro(k.betrag)}`:""].filter(Boolean).join(" · ")}</span>}
+                  </span>{oeffneZiel&&tk.luecken.satz.length>0&&<button type="button" className="btn ghost sm" data-anker="kasten.satz-eingeben" title={tk.luecken.satz.join(", ")} onClick={()=>oeffneZiel({view:"loehne",name:tk.luecken.satz[0]})}>{tt("Satz eingeben")}</button>}
                   {/* U5.3 · CE QUE CHACUN PORTE, ET LE CHEMIN PARCOURU.
                       Le carburant est paye par le conducteur mais consomme par
                       l equipe. `fahrtKostenTeilen` refuse de diviser par 1 :
@@ -10568,7 +10568,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                   {wegSumme.betrag!=null&&<span className="wfakt"
                     title={lageText(wegSumme,{tt,einheit:"km",dezimalen:1})}>
                     <span className="k">🛣</span>
-                    <span className="v">{`${String(wegSumme.betrag.toFixed(1)).replace(".",",")} km`}</span></span>}
+                    <span className="v">{`${wegSumme.fehlend.length?tt("mindestens")+" ":""}${String(wegSumme.betrag.toFixed(1)).replace(".",",")} km`}</span></span>}
                   </>;
                 })()}
                 <span className="wchip slate" data-anker="einsatzleiter-plan-material-auto" data-tag={d}>🚗 {autos}/{besetzt} {tt("mit Auto")}</span>
@@ -11421,21 +11421,21 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           // lignes doit etre DANS la ligne.
           const ziel=`${clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`} · ${tt(DAYS_S[d])}`;
           const kp=(tk.kosten.posten||[]).find(x=>x&&x.name===KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF]);
-          if(kp&&kp.betrag!=null)posten2.push(fahrtPosten({ziel},kp));
+          if(kp&&(kp.betrag!=null||(tk.strecken||[]).length))posten2.push(fahrtPosten({ziel},kp));
           for(const w of (tk.strecken||[]))wege.push(w);
         }});
       if(!posten2.length&&!wege.length)return null;
-      const ges=summe(posten2);
-      const km=streckenSumme(wege);
-      return(<DispoFalte k="fahrten" telefon={telefon} titel={tt("Fahrten")} zahl={km.betrag!=null?`${String(km.betrag.toFixed(1)).replace(".",",")} km`:null}><div className="geld-banner no-print reihe">
+      const ges=summe(posten2),fehlt=ges.fehlend.length;
+      const km=streckenSumme(wege);if(km.betrag==null)return null;
+      return(<DispoFalte k="fahrten" telefon={telefon} titel={tt("Fahrten")} zahl={km.betrag!=null?`${km.fehlend.length?tt("mindestens")+" ":""}${String(km.betrag.toFixed(1)).replace(".",",")} km`:null}><div className="geld-banner no-print reihe">
         <b>{tt("Fahrten")}</b>
         {km.betrag!=null&&<span className="fns" style={{color:kvFarbe(C.slate)}}>
-          {`${String(km.betrag.toFixed(1)).replace(".",",")} km`}</span>}
+          {`${km.fehlend.length?tt("mindestens")+" ":""}${String(km.betrag.toFixed(1)).replace(".",",")} km`}</span>}
         {ges.betrag!=null&&<span className="wchip"
           title={ges.posten.map(p=>`${p.name}: ${p.betrag==null?tt("unbekannt"):euro(p.betrag)}`)
             .join(String.fromCharCode(10))}>
-          {kostenText(ges,{tt,einheit:"EUR",dezimalen:2,gruende:false})}</span>}
-        {!posten2.length&&<span className="fns" style={{color:ft3()?"var(--st-warn)":"#B0893C"}}>
+          {fehlt?`${tt("unvollständig: Kosten fehlen für")} ${fehlt} ${fehlt===1?tt("Schicht"):tt("Schichten")} · ${tt("bisher bekannt")} ${euro(ges.betrag)}`:kostenText(ges,{tt,einheit:"EUR",dezimalen:2,gruende:false})}</span>}
+        {ges.betrag==null&&<span className="fns" style={{color:ft3()?"var(--st-warn)":"#B0893C"}}>
           {tt("keine Fahrtkosten berechenbar")}</span>}
       </div></DispoFalte>);
     })()}
