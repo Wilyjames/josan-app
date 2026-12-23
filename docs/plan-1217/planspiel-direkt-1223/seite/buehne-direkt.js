@@ -21,13 +21,21 @@
   }
   /* Das Alter für den Autopiloten nennt die App selbst (die älteste Lesung der ganzen Kette). Nur wenn sie dazu schweigt, gilt die Uhrzeit dieser Lesung: nie vorschnell jünger. */
   let schweigt = 0; const ersatz = r => { if (auto) return; if (schweigt === 2) return r.api.alterSetzen(); if (!schweigt) { schweigt = 1; setTimeout(() => { schweigt = 2; if (!auto && jetzt) jetzt.api.alterSetzen(); }, 5000); } };
+  /* Der Tausch in vier kurzen Schritten: Ansicht holen, neu hinstellen, vergleichen, umschalten. Dazwischen ist der Faden frei.
+     Fasst jemand die alte Seite währenddessen an, gilt die geholte Ansicht nicht mehr: Dann beginnt der Tausch später von vorn, und nichts geht verloren. */
+  let tauscht = 0;
   function tausche() {
-    const a = jetzt, n = neu; let sicht = null, war = null;
-    if (a) { try { sicht = a.api.sicht(); war = a.api.abdruck(); } catch (e) { console.error('Planspiel: Ansicht nicht übernommen', e); } }
-    neu = null; jetzt = n; vorab = null; clearTimeout(n.frist); const fokus = a && document.activeElement === a.el;
+    if (tauscht) return; const a = jetzt, n = neu; let sicht = null, war = null, rest = null;
     /* Eine Kopie, im neuen Rahmen gemacht: Ein Gegenstand aus dem alten hielte den ganzen alten Rahmen im Speicher, und der seinen Vorgänger. */
-    const drueben = x => (x == null ? x : n.el.contentWindow.JSON.parse(JSON.stringify(x)));
-    try { n.api.zeig(drueben(sicht), drueben(war)); } catch (e) { console.error('Planspiel: Ansicht nicht übernommen', e); }
+    const drueben = x => (x == null ? x : n.el.contentWindow.JSON.parse(JSON.stringify(x))), fehl = e => console.error('Planspiel: Ansicht nicht übernommen', e);
+    const holen = () => { try { sicht = a.api.sicht(); war = a.api.abdruck(); } catch (e) { fehl(e); } }, hin = () => { try { rest = n.api.zeig(drueben(sicht), drueben(war), 1); } catch (e) { fehl(e); } }, neues = () => { try { if (rest) rest(); } catch (e) { fehl(e); } };
+    if (!a) { hin(); neues(); return um(a, n, sicht); }
+    const marke = window.PSBUEHNE.beruehrt, gilt = () => neu === n && jetzt === a && window.PSBUEHNE.beruehrt === marke && (zwang || !a.api.frei());
+    const l = [holen, hin, neues, () => um(a, n, sicht)], geh = () => { if (!gilt()) { tauscht = 0; return schau(); } const f = l.shift(); if (!l.length) tauscht = 0; f(); if (l.length) setTimeout(geh, 0); };
+    tauscht = 1; geh();
+  }
+  function um(a, n, sicht) {
+    neu = null; jetzt = n; vorab = null; clearTimeout(n.frist); const fokus = a && document.activeElement === a.el;
     n.el.className = ''; n.el.removeAttribute('aria-hidden'); n.el.removeAttribute('tabindex'); if (offen === n.p) offen = null; zuletzt = Date.now(); zwang = 0; sag('');
     if (fokus || !a) n.el.contentWindow.focus(); if (fokus && sicht) n.api.fokus(sicht.fokus);
     if (a) { a.el.className = 'geht'; setTimeout(() => weg(a), SAUM); }
@@ -36,7 +44,7 @@
   }
   /* Eine Runde: Was ist zu tun? */
   function schau() {
-    clearTimeout(uhr); if (!offen && !neu) return;
+    clearTimeout(uhr); if (tauscht) { uhr = setTimeout(schau, 250); return; } if (!offen && !neu) return;
     if (!jetzt) { if (!neu) lade(offen); return; }                               // der erste Aufbau läuft immer zu Ende
     if (neu && neu.p !== offen && !(vorab && vorab.p === neu.p)) { const r = neu; neu = null; weg(r); }   // unterwegs ist Neueres gekommen ; was gerade zur Entscheidung vorliegt, bleibt
     const f = zwang ? '' : jetzt.api.frei();
