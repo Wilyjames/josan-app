@@ -88,3 +88,33 @@ COORD4 : relance chaque fenêtre avec sa ligne, vérifie son modèle (Opus 5.6, 
 | 44 | C4-PROGNOSE | **Bauer `kom`, et les prévisions gardées** | `zusatz-kom.mjs` → Z_kom. Et dans l'app : une table des prévisions DATÉES avec leurs hypothèses, comparées à 7, 30 et 90 jours aux résultats réels (contrôle 4 de la revue du Chef). Migration, RLS, preuve sur PGlite. |
 | 45 | C4-ABNAHME-2 | **Accord ≠ faisabilité, en direct** | Accord reçu, lit manquant, véhicule bloqué, trajet inconnu : le départ reste fermé dans la version en direct, avec les vraies conditions de l'app. Fiches de preuve. |
 | 46 | C4-ABNAHME-3 | **Le chemin de chaque métier, en direct** | Les lieux de métier du premier au dernier pas dans la version en direct, 1440 et 390. Fiches de preuve. |
+
+## Le champ `lage` d'un cas (C2-INFO-FAELLE, 23.12.2026)
+
+`FAELLE.faelle[i].lage` dans le direct, `D2.f[i].lage` sur la page (textes déjà échappés). Un seul endroit : `direkt/faelle/lage.js`. Aucun champ existant n'a changé.
+
+| Champ | Ce qu'il dit | Forme |
+|---|---|---|
+| `was` | ce qui se passe, avec le lieu | phrase |
+| `wen` | personne nommée par le cas, nombre de la liste, Schichten, personnes eingeteilt | morceaux séparés par « · » |
+| `seit` | « seit … » (vrai début), « gestellt am … » (demande), « gemeldet am … » (première mesure du Zwilling) | phrase |
+| `bis` | la dernière heure utile : le début de la prochaine Schicht, sinon la Frist | phrase |
+| `warum` | la première cause, avec son heure quand l'historique la donne | phrase |
+| `folge` | ce qui arrive si personne ne fait rien, avec les heures | phrase |
+| `tun` | UN pas, le plus prêt (le remplaçant proposé, sinon la première option, sinon le geste de l'app) | phrase |
+| `geste`, `ziel` | le bouton de l'app et son lien | texte ou `null` |
+| `wer` | qui est dran ; sur la page, la Vertretung du jour est déjà prise en compte | texte |
+| `quelle` | la maison, et l'heure du dernier fait | texte |
+| `versucht` | relances, Ablauf lancé, remplaçants déjà examinés | phrase (`null` pour Lohn) |
+| `dringend` | 1 se passe maintenant · 2 aujourd'hui ou dans les 12 heures · 3 cette semaine ou en retard · 4 plus tard | 1 à 4 |
+| `ursache` | clé de regroupement : même clé = même cause (`person:…`, `fahrzeug:…`, `nachweis:…`, `besetzung:…`) | texte sans espace, jamais affiché |
+| `seitUm`, `bisUm` | pour trier. `bisUm` est à l'heure de Berlin, sans zone (`2026-01-31T06:00`) ou un jour seul ; `seitUm` est un instant ou un jour | texte ou `null` |
+| `zahl` | `{ schichten, personen, std }`, `null` = non compté, jamais un faux 0 | nombres |
+| `vorort` | la Schicht en cours ou la prochaine : `{ treffpunkt, kontakt }`. `null` : pas une affaire de Schicht, ou plan non lu. `kontakt` est `null` pour un profil qui n'y a pas droit ; jamais un numéro | textes ou `null` |
+| `fehlt` | les réponses que l'app n'a pas : `[{ frage: 'seit'|'bis'|'warum'|'tun', was, geste, ziel }]`. Le texte le dit déjà (« Grund nicht eingetragen ») | liste |
+
+- Classer : `dringend`, puis `zahl.std` décroissant, puis `bisUm`. Regrouper : `ursache`.
+- `lage` peut être `null` (calcul tombé) : le cas reste, et `FAELLE.nichtGelesen` le nomme.
+- Les textes disent « heute » et « morgen » : ne pas les garder d'un jour à l'autre.
+- Jamais dans `lage` : un montant, le motif d'une absence, un mot médical. Une phrase qui en contient un est retirée ou remplacée.
+- Une sorte nouvelle s'ajoute dans `SORTEN` (faelle/lage.js) ; le test `lage.test.js` échoue tant qu'elle n'y a pas ses réponses.

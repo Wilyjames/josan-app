@@ -80,4 +80,5 @@ direkt-kern.js
 neuer-stand.js
 teile/e1-direkt.js
 weg.js
+motoren-vorn.js
 ende.js
