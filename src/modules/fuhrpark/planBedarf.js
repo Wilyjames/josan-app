@@ -153,13 +153,16 @@ export function fahrzeugBedarf({ data, montage = [], mitarbeiter = [], fahrzeuge
       const f = fahrzeugDesMa({ zuordnungen, fahrzeuge, maId: b.maId, datum: t.datum });
       const voll = f && (fahrzeuge || []).find((x) => x.id === f.id);
       t.fahrzeugId = f ? f.id : null;
-      if (!voll) { motive.add("kein_fahrzeug"); continue; }
+      t.motive = [];   // A4 23.12 : les motifs de CE jour — un lecteur qui commence en milieu de semaine ne juge plus les jours passés
+      if (!voll) { t.motive.push("kein_fahrzeug"); motive.add("kein_fahrzeug"); continue; }
       fz = fz || voll;
-      if (gesperrt(voll)) motive.add("fahrzeug_gesperrt");
-      if (fahrzeugNutzungssperre(voll, new Date(`${t.datum}T12:00:00`))) motive.add("tuev");
-      if (plaetzeFuerTeam(voll) < t.plaetzeNoetig) motive.add("plaetze");
+      if (gesperrt(voll)) t.motive.push("fahrzeug_gesperrt");
+      if (fahrzeugNutzungssperre(voll, new Date(`${t.datum}T12:00:00`))) t.motive.push("tuev");
+      if (plaetzeFuerTeam(voll) < t.plaetzeNoetig) t.motive.push("plaetze");
+      for (const m of t.motive) motive.add(m);
     }
     const fs = b.maId ? (fuehrerscheine || {})[b.maId] : null;
+    if (b.bekannt) for (const t of b.tage) if (fuehrerscheinSperreFuerZeitraum(fs || null, `${t.datum}T00:00:00`, `${t.datum}T23:59:59`)) t.motive.push("fuehrerschein");
     if (b.bekannt && fuehrerscheinSperreFuerZeitraum(fs || null, `${von}T00:00:00`, `${bis}T23:59:59`)) motive.add("fuehrerschein");
     const reihe = Object.keys(BEDARF_MOTIVE).filter((m) => motive.has(m));
     const eintrag = {

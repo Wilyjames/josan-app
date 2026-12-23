@@ -65,7 +65,7 @@ export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vo
   }
   zeilen.sort((a, b) => a.rang - b.rang);
   return {
-    titel: neu ? `${neu} ${neu === 1 ? "Fahrgemeinschaft muss" : "Fahrgemeinschaften müssen"} neu zusammengesetzt werden` : offen.length ? `${km(kmSumme)} sparbar mit ${offen.length} offenen Vorschlägen` : "Alle Fahrgemeinschaften passen zum Plan",
+    titel: neu ? `${neu} ${neu === 1 ? "Fahrgemeinschaft muss" : "Fahrgemeinschaften müssen"} neu zusammengesetzt werden` : offen.length ? `${km(kmSumme)} sparbar mit ${offen.length} ${offen.length === 1 ? "offenen Vorschlag" : "offenen Vorschlägen"}` : "Alle Fahrgemeinschaften passen zum Plan",
     ruhig: !zeilen.length,
     ruhigText: "Alle Fahrgemeinschaften der nächsten 14 Tage passen zum aktuellen Plan",
     sub: "Bei jeder Planänderung und jeder Absage neu gerechnet; die übrigen Mitfahrer werden genannt, der neue Vorschlag nimmt den besten Kompromiss der Kilometer.",

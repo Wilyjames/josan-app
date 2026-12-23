@@ -63,7 +63,7 @@ export function materialBefund({ inventar = [], bewegungen = [], schichten = [],
     const warum = [`${zahl(rate)} ${a.einheit || "Stück"} pro Tag erwartet (Verbrauch der letzten 8 Wochen${pf.vor ? `, Plan der nächsten 14 Tage ×${zahl(pf.faktor)}` : ""})`];
     if (verf < mindest) {
       unter++;
-      zeilen.push({ key: a.id, tag: "jetzt", klein: "unter Minimum", wer: a.name || "Artikel", was: `${verf} von mindestens ${mindest}`, grund: `${mindest - verf} ${a.einheit || "Stück"} fehlen zum Mindestbestand`, warum, ton: "rot", rang: 0, t: 0 });
+      zeilen.push({ key: a.id, tag: "jetzt", klein: "unter Minimum", wer: a.name || "Artikel", was: `${verf} von mindestens ${mindest}`, grund: `${mindest - verf} ${a.einheit || "Stück"} ${mindest - verf === 1 ? "fehlt" : "fehlen"} zum Mindestbestand`, warum, ton: "rot", rang: 0, t: 0 });
       continue;
     }
     if (rate <= 0) continue;
@@ -71,7 +71,7 @@ export function materialBefund({ inventar = [], bewegungen = [], schichten = [],
     if (tage <= WARN) {
       bald++;
       const am = h + Math.max(0, Math.floor(tage)) * TAG;
-      zeilen.push({ key: a.id, tag: kurz(am), klein: `in ${Math.max(0, Math.floor(tage))} Tagen`, wer: a.name || "Artikel", was: `${verf} verfügbar, Minimum ${mindest}`, grund: `erreicht den Mindestbestand voraussichtlich am ${kurz(am)}`, warum, ton: "orange", rang: 1, t: am });
+      zeilen.push({ key: a.id, tag: kurz(am), klein: tage < 1 ? "heute" : Math.floor(tage) === 1 ? "in 1 Tag" : `in ${Math.floor(tage)} Tagen`, wer: a.name || "Artikel", was: `${verf} verfügbar, Minimum ${mindest}`, grund: verf === mindest ? "steht genau auf dem Mindestbestand" : `erreicht den Mindestbestand voraussichtlich ${tage < 1 ? "heute" : `am ${kurz(am)}`}`, warum, ton: "orange", rang: 1, t: am });
     }
   }
   const faellig = (Array.isArray(rueckgaben) ? rueckgaben : []).filter((r) => r && r.ueberfaellig && !r.inPruefung);
@@ -79,11 +79,13 @@ export function materialBefund({ inventar = [], bewegungen = [], schichten = [],
     zeilen.push({ key: `r|${r.artikelId}|${r.baustelle}`, tag: r.ende ? kurz(tagMs(r.ende.slice(0, 10))) : "fällig", klein: r.einsatzVorbei ? "Baustellenende" : r.baustelleEntfallen ? "Baustelle entfallen" : "zu lange draußen", wer: r.name || "Artikel", was: `${r.menge} auf ${r.baustelle}`, grund: r.grund || "Rückgabe fällig", ton: "orange", rang: 2, t: 0 });
   }
   zeilen.sort((a, b) => (a.rang - b.rang) || (a.t - b.t));
+  const inPruefung = (Array.isArray(rueckgaben) ? rueckgaben : []).filter((r) => r && r.ueberfaellig && r.inPruefung).length;   // A4 23.12 : « Keine Rückgabe überfällig » au-dessus de « Überfällig 1 »
+  const pruefSatz = inPruefung ? `${inPruefung} überfällige ${inPruefung === 1 ? "Rückgabe ist" : "Rückgaben sind"} gemeldet und ${inPruefung === 1 ? "wartet" : "warten"} auf die Prüfung` : "";
   const titel = unter ? `${unter} ${unter === 1 ? "Artikel liegt" : "Artikel liegen"} unter dem Mindestbestand` : bald ? `${bald} ${bald === 1 ? "Artikel erreicht" : "Artikel erreichen"} bald den Mindestbestand` : faellig.length ? `${faellig.length} ${faellig.length === 1 ? "Rückgabe ist" : "Rückgaben sind"} fällig` : "Bestand und Rückgaben im Plan";
   return materialBefund1215({
     titel,
     ruhig: !zeilen.length,
-    ruhigText: nurRueckgaben ? "Keine Rückgabe überfällig" : "Kein Artikel erreicht in den nächsten 3 Wochen den Mindestbestand, keine Rückgabe überfällig",
+    ruhigText: nurRueckgaben ? pruefSatz || "Keine Rückgabe überfällig" : `Kein Artikel erreicht in den nächsten 3 Wochen den Mindestbestand, ${pruefSatz || "keine Rückgabe überfällig"}`,
     sub: wahrerSatz(nurRueckgaben   // FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) : « angezeigt », rien n'est déclenché ; AUS : tel quel
       ? "Rückgaben am Baustellenende ausgelöst; überfällige zuerst."
       : "Mindestbestand vorhergesagt aus dem Verbrauch der letzten 8 Wochen und dem Plan der nächsten 14 Tage; Rückgaben am Baustellenende ausgelöst."),
