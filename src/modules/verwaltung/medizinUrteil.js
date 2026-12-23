@@ -20,11 +20,12 @@
 //  hors ligne — `urteilLesen` rend `null` et `maPlanbar` dit « Prüfung nicht
 //  möglich », jamais planbar.
 //
-//  Module-feuille : il n'importe que rechteSpeicher.js (feuille) ; le client
+//  Module-feuille : il n’importe que des feuilles (rechteSpeicher.js, refusVorab1218.js) ; le client
 //  Supabase se charge à la demande (le banc injecte le sien).
 // ============================================================
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 import { gleicherName } from "../../lib/format.js";
+import { REGEL, vorabRpc } from "../../lib/refusVorab1218.js";
 
 /** L'identifiant d'une personne pour les appelants qui la tiennent par son NOM
  *  (volets « smart ») : la fiche des Stammdaten d'abord, sinon une de ses
@@ -162,7 +163,8 @@ function planen() {
 async function rufen(fragen) {
   if (RPC) return RPC(fragen);
   const { supabase } = await import("../../supabase.js");
-  const { data, error } = await supabase.rpc("planbar_medizinisch", { p_fragen: fragen });
+  // C2-PROFILE13 (23.12.) : sans aucun des droits que lit le serveur, la question ne part plus (même refus 42501, sans l'appel)
+  const { data, error } = await vorabRpc("planbar_medizinisch", REGEL.PLANBAR_MEDIZIN, () => supabase.rpc("planbar_medizinisch", { p_fragen: fragen }));
   if (error) throw error;
   return data;
 }
