@@ -10,7 +10,9 @@ const KLAR = (() => {
   const KZ = '(?:SI|SA W|SA|HELFER|ARB W|ARB|BAE|BE|MO LF|SAS|HBÜP|BÜP|HIB|ATWS BED|ATWS B|WS HFE)(?![A-Za-zÄÖÜäöüß])';
   const RXD = new RegExp('(^|[^\\d.,])(' + Object.keys(FN).join('|') + ') ' + KZ + '(?: (?:' + Object.values(FN).map(t => t.replace(/[/.]/g, '\\$&')).join('|') + '))?', 'g');
   /** Codes werden Worte: „1 × 150 SA nicht besetzt“ → „1 × Sakra nicht besetzt“ ; „275 MO LF Monteur / Lokführer“ → „Monteur / Lokführer“ */
-  const fkt = t => String(t == null ? '' : t).replace(RXD, (m, v, c) => v + FN[c]);
+  /* „eine Helfer fällt aus“ → „ein Helfer“: Jede Funktion ist männlich (dieselbe Regel wie in „Mein digitaler Zwilling“, worte.js) */
+  const RXE = new RegExp('\\b([Ee])ine (' + Object.values(FN).map(n => n.replace(/[/.]/g, '\\$&')).join('|') + ') (?=fällt |fehlt)', 'g');
+  const fkt = t => String(t == null ? '' : t).replace(RXD, (m, v, c) => v + FN[c]).replace(RXE, '$1in $2 ');
   const WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], p2 = n => String(n).padStart(2, '0'), uhr = m => KERN.berlinTeile(m).uhr;
   const tagKurz = t => { const [y, m, d] = t.split('-').map(Number); return WT[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] + ' ' + p2(d) + '.' + p2(m) + '.'; };
   const morgen = () => KERN.plusTage(HEUTE(), 1), tagName = t => (t === HEUTE() ? 'heute' : t === morgen() ? 'morgen' : tagKurz(t)), tagWort = t => (/^(heute|morgen)$/.test(tagName(t)) ? tagName(t) : 'am ' + tagName(t)), gross = t => t.charAt(0).toUpperCase() + t.slice(1);
