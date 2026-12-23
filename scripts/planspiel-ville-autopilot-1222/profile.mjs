@@ -5,10 +5,10 @@
 //  Prouve : clé AUS → rien ; AN → le bâtiment dit les traces de la base ; un jour filtre ; « Übernehmen » écrit au serveur
 //  (zwilling_autonomie + zwilling_regler_verlauf), « Rückgängig » rend l'ancien niveau.
 // ============================================================
-import { bank, KEY, AUS, arg, q, soll, kat, stufe, hinein, rot, rotPlus } from "./saat.mjs";
+import { bank, KEY, BILD, AUS, arg, q, soll, kat, stufe, hinein, rot, rotPlus } from "./saat.mjs";
 // Chaque profil : la ville, les Hände, chez l'autopilote du Netz, la fiche d'un niveau proposé ; puis le serveur, appelé en direct avec SA session.
 const NUR = arg("nur", null), GF = "chefin", { KONTEN } = await import("../planspiel-abnahme-1222/bank.mjs");
-await bank.kartePosen([KEY], []);
+await bank.kartePosen([KEY, BILD], ["planspiel:fassung_1223"]);
 const liste = KONTEN.map((k) => k.drole).filter((d) => !NUR || NUR.split(",").includes(d));
 async function einer(drole) {
   const s = await bank.sitzung({ drole, breite: 1440 }), p = s.page;

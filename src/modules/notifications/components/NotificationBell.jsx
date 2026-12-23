@@ -11,8 +11,8 @@ import { useState, useRef, useEffect } from "react"; import { createPortal } fro
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
-import { zaehleUngelesen as zaehleRoh, tieflinkLesen, tieflinkMeldung } from "../logic.js";import { navZiel } from "../navZiel.js"; import { buendelAn, zaehleBuendel } from "../tagesBuendel1213.js"; const zaehleUngelesen = (l) => (buendelAn() ? zaehleBuendel(l) : zaehleRoh(l));   /* N3 Q2 (13.12) point 1 — la pastille (l.65, ligne gardée au caractère près) : clé n3:q2_reste_1213 AN = une par sujet et par jour (kritisch : une par glocke) ; AUS = zaehleUngelesen de logic.js, le compte d'hier */ import { usePostfach } from "../postfach.js";
-import NotificationCenter from "./NotificationCenter.jsx"; import PushErreichbarkeit from "./PushErreichbarkeit.jsx";   /* notif-bout-en-bout D1 */ import { AnrufStammdaten } from "../anrufKontext.js";import PostfachWahl from "../../../components/PostfachWahl.jsx";
+import { zaehleUngelesen as zaehleRoh, tieflinkLesen, tieflinkMeldung } from "../logic.js";import { navZiel } from "../navZiel.js"; import { buendelAn, zaehleBuendel } from "../tagesBuendel1213.js"; const zaehleEigene = (l) => (buendelAn() ? zaehleBuendel(l) : zaehleRoh(l));   /* N3 Q2 (13.12) point 1 — la pastille (l.65, ligne gardée au caractère près) : clé n3:q2_reste_1213 AN = une par sujet et par jour (kritisch : une par glocke) ; AUS = zaehleUngelesen de logic.js, le compte d'hier */ import { usePostfach } from "../postfach.js";
+import NotificationCenter from "./NotificationCenter.jsx"; import AndereProfile from "./AndereProfile.jsx"; import { AndereLesen, ANDERE_LEER, alleProfileAn, andereProfileVon } from "../andereProfile.js";   /* C2-EINSTELLEN K1 (glocke:alle_profile_1223) */ import PushErreichbarkeit from "./PushErreichbarkeit.jsx";   /* notif-bout-en-bout D1 */ import { AnrufStammdaten } from "../anrufKontext.js";import PostfachWahl from "../../../components/PostfachWahl.jsx";
 import { notificationsRepository, notifKey } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
 import { gruppeEntscheiden } from "../schichtGruppe.js";   /* notif-bout-en-bout A12 */ import { telefonAufraeumen } from "../telefonAufraeumen.js";   /* A10 */
@@ -40,7 +40,7 @@ const GLOCKE = (
 const darfAufraeumen = (who) => !!who && who.art === "dispo" && istProfil(who.drole)
   && darfSchreiben("meldungen", who.drole, schreibRechteAktuell());
 
-export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast, quittiert: quittProp = true, stammdaten = null, wochen = null }) {   /* 06.11.2026 · anrufen-glocke (B) : les Stammdaten de la Dispo, pour « 📞 <Name> anrufen » ; jamais pour un MA */
+export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast, quittiert: quittProp = true, stammdaten = null, wochen = null, droles = null, onAnderes = null }) {   /* 06.11.2026 · anrufen-glocke (B) : les Stammdaten de la Dispo, pour « 📞 <Name> anrufen » ; jamais pour un MA */
   //  24.09.2026 (chaîne push) — LA CLOCHE S'OUVRE DÈS LE PREMIER RENDU quand
   //  le doigt vient du téléphone. L'état est DÉRIVÉ de l'adresse, il n'est pas
   //  posé après coup : ouvrir dans un effet ferait un rendu fermé, puis un
@@ -61,7 +61,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   const { list, laedt, bereit, markGelesen: gelesenRoh, markAlleGelesen: alleGelesenRoh, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
     ablehnungGrundKorrigieren, lesemarkierungOffen, fehler: leseFehler } =
-    useNotifications(who, { userId, lesemarkierung: open && quittiert }); const markGelesen = (id) => leise(gelesenRoh(id));   // audit 11.11 : la marque « lu » d'un clic qui ouvre ne devient jamais un rejet non attrapé
+    useNotifications(who, { userId, lesemarkierung: open && quittiert }); const [andere, setAndere] = useState(ANDERE_LEER); const andereDroles = quittProp && onAnderes && alleProfileAn() ? andereProfileVon(who, droles) : []; const zaehleUngelesen = (l) => zaehleEigene(l) + andere.anzahl; /* K1 (glocke:alle_profile_1223 ; AUS : + 0) : la pastille compte aussi les autres profils du compte */ const markGelesen = (id) => leise(gelesenRoh(id));   // audit 11.11 : la marque « lu » d'un clic qui ouvre ne devient jamais un rejet non attrapé
   const anzahl = zaehleUngelesen(list);
 
   // ------------------------------------------------------------
@@ -268,7 +268,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   } : null;
 
   return (
-    <div className="nbell-wrap" ref={wrapRef} data-anker="schale-glocke">
+    <div className="nbell-wrap" ref={wrapRef} data-anker="schale-glocke">{andereDroles.length > 0 && <AndereLesen who={who} profile={andereDroles} gezeigt={list} onStand={setAndere} />}
       {/* 29.09.2026 · P3, clause 232 — LES ANCRES DE LA CLOCHE.
           Trois ancres, et pas une quatrième : l'enveloppe, le geste qui
           ouvre, le panneau qui s'ouvre. La PASTILLE (`i.nbell-badge`) n'en
@@ -320,7 +320,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               recouvrait la barre d'un calque z-index 40 : un clic sur un autre
               outil de la barre lui était pris. Retiré ; la fermeture reste où
               elle a toujours été, au-dessus. */}
-          <div className="nbell-panel" data-gl2={panelNeu ? "" : undefined} ref={panelRef} data-anker="schale-glocke-panel">{pf.boxen.length > 1 && <PostfachWahl pf={pf} />}
+          <div className="nbell-panel" data-gl2={panelNeu ? "" : undefined} ref={panelRef} data-anker="schale-glocke-panel">{pf.boxen.length > 1 && <PostfachWahl pf={pf} />}{!pf.fremd && <AndereProfile stand={andere} onWechseln={(p) => { setOpen(false); onAnderes(null, p); }} onOeffnen={(n, p) => { leise(andere.gelesen(p, n.id)); setOpen(false); onAnderes(n, p); }} />}
             <PushErreichbarkeit aktiv={open && !!who && who.art === "dispo" && quittiert} />
             <AnrufStammdaten.Provider value={who && who.art === "ma" ? null : stammdaten}><NotificationCenter
               list={pf.liste || list} laedt={laedt || pf.laedt} nichtGelesen={!bereit && !!leseFehler && !pf.liste} onErneut={refresh}   /* N1 (13.12) : premier chargement en panne = « nicht gelesen », jamais « Keine Benachrichtigungen » */

@@ -1,15 +1,15 @@
-// PLANSPIEL-FASSUNG · ANTWORT — lire, puis faire ce qu'un humain a confirmé : jaSagen, neinSagen, rueckgaengigMachen de la Vernetzung, rien d'autre. PUR (les portes sont données).
+// PLANSPIEL-FASSUNG · ANTWORT — lire, puis faire ce qu'un humain a confirmé : jaSagen, vorschlagAnnehmen, neinSagen, rueckgaengigMachen de la Vernetzung, rien d'autre. PUR (les portes sont données).
 //  Mêmes droits, même trace que « Aufträge des Zwillings » dans « Mein Zwilling ». Le résultat est relu au serveur quand une réponse manque.
 import { fuerAlle } from "../../zwillingNeu/mein/auftraege.js";
 import { OFFEN, WARUM, fragenAus } from "./vertrag.js";
 
-/** → { gelesen: true, gruppen, lohn } | { gelesen: false, code }. Un état après l'autre : la limite du serveur (200) vaut alors pour chacun. */
+/** → { gelesen: true, gruppen, lohn } | { gelesen: false, code }. Un état après l'autre : la limite du serveur (200, puis 1 000) vaut alors pour chacun. */
 export async function lesen(P) {
   try {
     if (!P.an()) return { gelesen: false, code: "aus" };
     const [zustaendig, ...l] = await Promise.all([P.zustaendig().catch(() => null), ...OFFEN.map((s) => P.auftraege.lesen({ p_status: [s] })), P.gestenLaden()]), listen = Object.fromEntries(OFFEN.map((s, i) => [s, l[i]]));
     const weg = OFFEN.map((s) => listen[s]).find((x) => !Array.isArray(x)); if (weg !== undefined || OFFEN.some((s) => !Array.isArray(listen[s]))) return { gelesen: false, code: (weg && weg.code) || "" };
-    return { gelesen: true, ...fragenAus(listen, { gesteVon: P.gesteVon, zustaendig }) };
+    return { gelesen: true, ...fragenAus(listen, { gesteVon: P.gesteVon, zustaendig, zusatz: P.zusatz }) };
   } catch { return { gelesen: false, code: "" }; }
 }
 const n = (x) => `${x} ${x === 1 ? "Auftrag" : "Aufträge"}`;
@@ -24,7 +24,7 @@ export async function antwortTun(P, l, tun, { grund = "", weiter = null } = {}) 
   // la réponse s'est peut-être perdue en route : le serveur sait ce qu'il en est, et les suivants continuent
   const verloren = (r) => !r || (r.grund === "server" && !["42501", "22023", "55000", "PT409"].includes(r.code));
   const f = async (a) => {
-    let r = await (tun === "ja" ? P.jaSagen(a, {}, P.auftraege) : P.neinSagen(a, grund, P.auftraege)), unklar = false;
+    let r = await (tun === "ja" ? (a.status === "vorschlag" ? P.vorschlagAnnehmen : P.jaSagen)(a, {}, P.auftraege) : P.neinSagen(a, grund, P.auftraege)), unklar = false;
     if (verloren(r)) { const da = await P.auftraege.lesen({ p_status: [ZIEL(a)] }).catch(() => null); if (!Array.isArray(da)) unklar = true; else if (da.some((x) => x.id === a.id)) r = { lief: true }; }
     if (r && r.lief) ok.push(a.id); else letzter = { r, unklar }; return r;
   };

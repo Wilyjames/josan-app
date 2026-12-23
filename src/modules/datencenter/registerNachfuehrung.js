@@ -56,6 +56,7 @@ async function automatik(schritt) {
   if (!vernetzungAn()) return null;
   try { const m = await import("../../lib/vernetzung/lauf.js"); return m.automatikStufe({ ablauf: ABLAUF_NACHFUEHRUNG, schritt }); } catch { return null; }
 }
+const suchenServerAn = () => { try { return schalterAn("zuordnung:suchen_server_1223") === true; } catch { return false; } };
 const wartend = new Map();
 let kontext = null;
 /** V6.verw.2 : les domaines dont l'inscription attend un Ja (niveau réglé sous 4). */
@@ -124,6 +125,7 @@ async function einschreiben(d, weeks, vonWert) {
   if (bericht.dokumente && bericht.dokumente.neu > 0) {
     const vStufe = await automatik("datencenter.vorschlaegeAuto");   // V6.verw.2 : null = comme avant
     if (vStufe != null && vStufe < 2) return bericht;
+    if (suchenServerAn()) return bericht;   // C2-BLOCKADEN 23.12 : le serveur cherche chaque heure ; ce navigateur ne propose plus en double
     try {
       const { vorschlaegeErzeugen } = await vorschlagLaden();
       const v = await vorschlaegeErzeugen({ weeks, von: vonWert });

@@ -21,6 +21,7 @@ import { chatMerker } from "../../../modules/dispoteam/komm/chatMerker.js";
 import { dmStumm } from "../../../modules/dispoteam/komm/dmStumm.js";
 import { postfachAktionen } from "../../../modules/dispoteam/komm/postfachAktionen.js";
 import { koordinationRepository } from "../../../modules/koordination/repository.js";
+import { fensterSchritt } from "../fensterServer1223.js";   // C2-PLAFONDS lot 4
 import { anforderungenRepository } from "../../../modules/anforderungen/anforderungen.js";
 import { grundVon, wer } from "../wer.js";
 import { aufgabePruefbar } from "./aufgabePruefbar1223.js";
@@ -44,6 +45,7 @@ export const KOMM_GRUENDE = Object.freeze({
   NAMENS: "Handlung der Abteilung selbst: der Zwilling schreibt nicht in ihrem Namen",
   DEMO: "Kein Vorführtermin ist gespeichert: Demodaten legt der Zwilling nicht ungefragt an",
   MA: "Handlung des Mitarbeiters selbst",
+  SERVER: "Der Server archiviert beantwortete Fäden selbst, 30 Tage nach der letzten Antwort",
 });
 const G = KOMM_GRUENDE;
 const nur = (grund, deckel = 1) => ({ deckel, deckelGrund: grund });
@@ -66,6 +68,9 @@ const AUFGABE_NEU = (quelle) => paar((c) => ({ titel: txt(c.titel), besitzerRoll
   async (e, ctx, ergebnis = {}) => { if (ergebnis.id) await koordinationRepository.todoLoeschen(ergebnis.id, RUECK); });
 const ARCHIV_KONV = drei((c) => ({ konvId: txt(c.konvId), drole: txt(c.drole) || null }),
   async (e, ctx) => { const r = await chatRepository.archivieren(e.konvId, { akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); if (r && r.fehler) throw new Error("Faden fehlt: nichts archiviert"); if (r && r.nurAnsicht) throw new Error("Diesen Faden darfst du nur ansehen: nichts archiviert"); return { konvId: e.konvId }; });
+/** C2-PLAFONDS lot 4 (23.12., clé zwilling:fenster_server_1223) : le serveur trouve le fil et l'archive ; l'app ne le lance pas elle-même (plafond 1) et sait le rouvrir. */
+const FADEN_SERVER = { entwurf: (c) => ({ konvId: txt(c.konvId), letzte: txt(c.letzte) }), deckel: 1, deckelGrund: G.SERVER,
+  ausfuehren: (e) => fensterSchritt("km.mitteilungen.fadenArchivieren.fadenArchivieren", e), rueckgaengig: async (e, ctx) => { await chatRepository.reaktivieren(e.konvId, { akteur: wer(ctx) }); } };
 const ALLE_ENTFERNEN = drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await teamServer.alleEntfernen(e.id, grundVon(ctx)); return { id: e.id }; });
 
 export const KOMM_REPRISE = Object.freeze({
@@ -92,7 +97,8 @@ export const KOMM_REPRISE = Object.freeze({
   "km.chat.faktFaden.faktFadenSenden": nur(G.IDENTITAET, 2),
   // ---------- mitteilungen (setMsgs de la fenêtre) ----------
   "km.mitteilungen.maNachrichtBeantworten.gelesenQuittieren": nur(G.GELESEN),
-  ...nimm("mitteilungen.", ["maNachrichtBeantworten.nachrichtAnMaSenden", "maNachrichtBeantworten.nachrichtBearbeiten", "anAlle.anAlleSenden", "fadenArchivieren.fadenArchivieren"], nur(G.FENSTER_MSGS)),
+  ...nimm("mitteilungen.", ["maNachrichtBeantworten.nachrichtAnMaSenden", "maNachrichtBeantworten.nachrichtBearbeiten", "anAlle.anAlleSenden"], nur(G.FENSTER_MSGS)),
+  "km.mitteilungen.fadenArchivieren.fadenArchivieren": FADEN_SERVER,
   // ---------- todo (portes de la Koordination) ----------
   "km.todo.selbstAufgabe.selbstAufgabeAnlegen": AUFGABE_NEU("selbst"),
   ...nimm("todo.", ["selbstAufgabe.aufgabeStarten", "vorschlagUebernehmen.aufgabeStarten", "zugewieseneAufgabeBearbeiten.aufgabeStarten"], STATUS("in_arbeit")),

@@ -11,12 +11,12 @@ import { hatRecht } from "../../../lib/rechte.js";
 import { istAdmin } from "../../../lib/roles.js";
 import { versandTextAn, versandTextFeld, versandSpurAn, versandSpur } from "./lnVersandText.js";   // M10-C5 D-C3-9 (clé ln:versand_text_1204, AUS)
 import { dokumentAblage } from "../../../lib/dokument/ablage.js";
-import * as K from "./lnMailRegeln.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native   // règles pures (src/ n'atteint rien hors de src/)
+import { ersatzSatz } from "./lnMailErsatz.js"; import * as K from "./lnMailRegeln.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native   // règles pures (src/ n'atteint rien hors de src/)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { versandStandAn, versandStand, versandStandDokumente } from "./lnVersandStand.js";   // M3-LN (08.12) : « Stand je KW » sous ln:offenbach_signal_1208 (AUS = hier)
 import LnVersandVorschauVoll from "./LnVersandVorschauVoll.jsx";   // M3 (12.12) : la Vorschau = l'e-mail entier, pièces jointes comprises (clé ln:versand_vorschau_voll_1212, AUS = hier)
 import { ruecklaufUebernehmen } from "./lnRuecklauf.js"; import LnVersandLage from "./LnVersandLage.jsx";   // P5 23.12 : ce qui est parti, ce qui manque, le oui d'une personne
-import { vorschauVollAn, einladungMsAn, lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js";
+import { ersatzAn, wirksam, vorschauVollAn, einladungMsAn, lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js";
 
 const REITER = [["absender", "Absender"], ["empfaenger", "Empfänger"], ["nachricht", "Standardnachricht"], ["zeitplan", "Zeitplan"], ["verlauf", "Verlauf"]];
 const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
@@ -149,6 +149,7 @@ function Absender({ d, scope, aktuell, darf, laeuft, schreiben, laden }) {
   const [test, setTest] = useState({});
   const gueltig = K.emailGueltig(neu);
   const aktive = d.absender.filter((a) => a.aktiv);
+  const ersatz = ersatzSatz(d.absender.map((a) => ({ ...a, testmail_ok: a.testmail_status === "ok" })), wirksam(d.einstellungen, aktuell));   // C2-EINSTELLEN W10 : null = clé AUS ou personne d'absent
   const testmail = async (a) => {
     setTest((t) => ({ ...t, [a.id]: "…" }));
     const r = await lnMailAufruf("testmail", { adresse: a.adresse });
@@ -157,6 +158,7 @@ function Absender({ d, scope, aktuell, darf, laeuft, schreiben, laden }) {
   };
   return (
     <div className="lnv-teil">
+      {ersatz && <div className={ersatz.ok ? "lnv-vorschau" : "lnv-meldung"} role={ersatz.ok ? "status" : "alert"} data-anker="ln-versand.ersatz">{tt(ersatz.text)}</div>}
       {d.absender.length === 0 && <p className="pa2-hinweis">{tt("Noch keine Absender-Adresse. Jede Adresse ist das Postfach einer Person, die das Projekt betreut; jeder Versand geht von genau einer Adresse.")}</p>}
       {d.absender.length > 0 && <div className="lnv-liste">{d.absender.map((a) => {
         const [st, kl] = STATUS_TEXT[a.testmail_status] || STATUS_TEXT.ungeprueft;
@@ -165,7 +167,7 @@ function Absender({ d, scope, aktuell, darf, laeuft, schreiben, laden }) {
             <div className="lnv-haupt"><div>{a.adresse}</div>{test[a.id] && <small>{test[a.id]}</small>}</div>
             <div className="lnv-akt">
             <span className={`lnv-chip ${kl}`}>{tt(st)}</span>
-            {!a.aktiv && <span className="lnv-chip lnv-neutral">{tt("inaktiv")}</span>}
+            {!a.aktiv && <span className="lnv-chip lnv-neutral">{tt("inaktiv")}</span>}{a.weg_heute && <span className="lnv-chip lnv-warn">{tt("heute abwesend")}</span>}{a.ln_management && <span className="lnv-chip lnv-neutral">{tt("LN-Management")}</span>}
             <button className="btn-ghost sm" disabled={!darf || !a.aktiv} title={!darf ? tt("Dafür fehlt das Recht.") : !a.aktiv ? tt("Absender ist deaktiviert – erst aktivieren.") : undefined} onClick={() => testmail(a)}>{tt("Testmail senden")}</button>
             <label className="lnv-check"><input type="checkbox" disabled={!darf || laeuft} checked={!!a.abwesend} onChange={(e) => schreiben(() => absenderAendern(a.id, { abwesend: e.target.checked }))} />{tt("abwesend")}</label>
             <button className="btn-ghost sm" disabled={!darf || laeuft} title={!darf ? tt("Dafür fehlt das Recht.") : undefined} onClick={() => schreiben(() => absenderAendern(a.id, { aktiv: !a.aktiv }))}>{a.aktiv ? tt("Deaktivieren") : tt("Aktivieren")}</button>
@@ -198,6 +200,7 @@ function Absender({ d, scope, aktuell, darf, laeuft, schreiben, laden }) {
           </JosanWahl></label>
         <p className="pa2-hinweis">{tt("Einladungen, erneute Einladungen und Passwort-Links gehen von dieser Adresse über Microsoft. Ohne Auswahl oder ohne Testmail: wie bisher.")}</p>
       </div>}
+      {ersatzAn() && <p className="pa2-hinweis">{tt("Ist die zuständige Person im Urlaub oder krank und die Vertretung auch nicht bereit, sendet das LN-Management. Der genehmigte Urlaub wird von selbst gelesen, das Häkchen « abwesend » gilt zusätzlich.")}</p>}
       <p className="pa2-hinweis">{tt("Automatischer Versand: von der zuständigen Adresse; ist sie abwesend oder ohne Testmail, von der Vertretung. Manueller Versand: von Ihrer Adresse, wenn sie in der Liste steht. Microsoft muss jede Adresse für die App freigeben.")}</p>
     </div>
   );

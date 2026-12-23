@@ -8,6 +8,7 @@ import { fahrzeugZu, uuidTeil, laufendVon } from '../ablaufBauen.js'
 import { akteurLeserSetzen } from '../../../../lib/akteurKarte.js'
 import { teil } from '../teile/ablaufBild.js'
 import { teil as katalog } from '../teile/ablaufKatalog.js'
+import '../../../../lib/verlauf.js'   // zuerst geladen: beim Laden setzt es seinen eigenen Leser, nicht mitten im Test
 const aufruf = vi.hoisted(() => vi.fn())
 vi.mock('../../../../lib/vernetzung/leserRpc.js', async (echt) => ({ ...(await echt()), leserAufruf: aufruf }))
 const SCHRITT = { nr: 1, titel: 'Prüfen', profile: ['fuhrpark'], position: '1/1', von: 1 }

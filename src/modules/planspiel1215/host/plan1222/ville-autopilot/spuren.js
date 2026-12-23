@@ -7,7 +7,8 @@
 //  (concept V2 §14.7). Le résultat vient du Vorgang suivi (netz_motor_vorgaenge), jamais du seul départ.
 //  Jamais repris : entwurf, grund libre et ergebnis d'un ordre (noms ou montants possibles). Lohn : compté, jamais nommé.
 // ============================================================
-import { TAG, NICHT_GELESEN, txt, obj, arr, ganz, zeitMs, zeitDe, datumDe, tagIso, schutzWort, AKTION_WORT, PALIER_WORT, ablaufName, schrittName, istLohnAblauf, istAbwesenheit } from "../motor/_form.js";
+import { TAG, NICHT_GELESEN, txt, obj, arr, ganz, zeitMs, zeitDe, datumDe, tagIso, schutzWort, AKTION_WORT, PALIER_WORT, ablaufName, schrittName, istAbwesenheit } from "../motor/_form.js";
+import { offeneNetz, istLohnAuftrag, istLohnNetz } from "../motor/lauf.js";
 import { ABLAUF_DOMAENE } from "../../../../../lib/vernetzung/domaenen.gen.js";
 import { BEREICH } from "../../../../v2/autonomie/zulaessigkeit.js";
 import { SIGNALE } from "../../../../signale1216/signalPlan.js";
@@ -48,7 +49,7 @@ function netzSpur(a, q, je) {
   const stufe = `${NETZ_STUFE[a.stufe] || "Stufe nicht gelesen."}${gebremst ? ` Schutz: ${schutz}.` : ""}`;
   const erstellt = zeitMs(a.erstellt_am), erledigt = zeitMs(a.erledigt_am), faellig = zeitMs(a.faellig_ab);
   const nachJa = z === "ausgefuehrt" && a.durch_mensch === true;
-  const art = z === "ausgefuehrt" ? "getan" : z === "eingespruch" || z === "abgelehnt" ? "korrigiert" : z === "kein_empfaenger" ? "steckt" : z === "wartet" ? "wartet" : z === "vorgeschlagen" ? "offen" : "hinfaellig";
+  const art = z === "ausgefuehrt" ? "getan" : z === "abgelehnt" ? "abgelehnt" : z === "eingespruch" ? "korrigiert" : z === "kein_empfaenger" ? "steckt" : z === "wartet" ? "wartet" : z === "vorgeschlagen" ? "offen" : "hinfaellig";
   let ergebnis = null;
   if (art === "getan") {
     const e = v && v.stand === "geschlossen" ? ENDE[txt(v.grund)] || { wort: "Schritt ist geschlossen", geprueft: false } : null;
@@ -56,11 +57,11 @@ function netzSpur(a, q, je) {
       : e ? { ...e, offen: false, am: zeitMs(v.geschlossen_am) }
         : v ? { wort: `Schritt ist noch offen${frist ? `, Frist ${frist}` : ""}`, geprueft: false, offen: true } : { wort: "Kein Ergebnis gefunden", geprueft: false, offen: true };
   }
-  const grund = art === "korrigiert" ? (z === "eingespruch" ? "Einspruch von einem Menschen" : "Ein Mensch hat Nein gesagt")
+  const grund = art === "korrigiert" || art === "abgelehnt" ? (z === "eingespruch" ? "Einspruch von einem Menschen" : "Ein Mensch hat Nein gesagt")
     : art === "steckt" ? (a.grund === "ohne_glocke" ? "Glocke nicht zugestellt" : "Niemand zuständig oder erreichbar")
       : art === "offen" ? (gebremst ? `Schutz: ${schutz}` : "Wartet auf ein Ja") : null;
   return { stufe: ganz(a.stufe), id: `netz:${txt(a.id) || txt(a.schluessel)}`, von: "netz", fall: v ? `v:${txt(v.id)}` : `a:${txt(a.id)}`, bereich: "ablaeufe", ablauf: txt(a.ablauf_id), name, was, schritt, art, nachJa, gebremst, grund,
-    zeit: art === "getan" || art === "korrigiert" ? erledigt ?? erstellt : erstellt, bis: art === "wartet" ? faellig : null, warum: [anlass, stufe], ergebnis,
+    zeit: art === "getan" || art === "korrigiert" || art === "abgelehnt" ? erledigt ?? erstellt : erstellt, bis: art === "wartet" ? faellig : null, warum: [anlass, stufe], ergebnis,
     weg: wegVon({ anlass, stufe, gebremst, erstellt, art, grund, faellig, erledigt, nachJa, ergebnis }) };
 }
 
@@ -72,14 +73,14 @@ function auftragSpur(a, q) {
   const stufe = SEITE_STUFE[a.stufe] || "Stufe nicht gelesen.";
   const erstellt = zeitMs(a.erstellt_am), aus = zeitMs(a.ausgefuehrt_am), ent = zeitMs(a.entschieden_am), rueck = zeitMs(a.rueckgaengig_am), bis = zeitMs(a.einspruch_bis);
   const art = s === "ausgefuehrt" ? "getan" : s === "fehler" ? "fehler" : s === "einspruch_frist" || s === "faellig" ? "wartet" : s === "vorschlag" || s === "wartet_ja" ? "offen"
-    : ["abgelehnt", "einspruch", "rueckgaengig", "rueckgaengig_laeuft", "verworfen"].includes(s) ? "korrigiert" : "hinfaellig";
-  const grund = art === "korrigiert" ? ({ abgelehnt: "Ein Mensch hat Nein gesagt", einspruch: "Einspruch von einem Menschen", verworfen: "Vorschlag verworfen" }[s] || "Von einem Menschen zurückgenommen")
+    : s === "abgelehnt" || s === "verworfen" ? "abgelehnt" : ["einspruch", "rueckgaengig", "rueckgaengig_laeuft"].includes(s) ? "korrigiert" : "hinfaellig";
+  const grund = art === "korrigiert" || art === "abgelehnt" ? ({ abgelehnt: "Ein Mensch hat Nein gesagt", einspruch: "Einspruch von einem Menschen", verworfen: "Vorschlag verworfen" }[s] || "Von einem Menschen zurückgenommen")
     : art === "fehler" ? FEHLER_WORT[txt(obj(a.ergebnis) ? a.ergebnis.fehler : "")] || "Ausführung fehlgeschlagen." : art === "offen" ? (s === "vorschlag" ? "Wartet auf deine Auswahl" : "Wartet auf dein Ja") : null;
   const ergebnis = art === "getan" ? { wort: "Von der App ausgeführt, Wirkung nicht einzeln geprüft", geprueft: false, offen: false } : null;
   const nachJa = art === "getan" && a.stufe === 3;
   return { stufe: ganz(a.stufe), id: `auftrag:${txt(a.id)}`, von: "auftrag", fall: `o:${txt(a.id)}`, bereich: (dom && BEREICH[dom]) || "ohne", ablauf: abw ? "abwesenheit" : txt(a.ablauf), name, was: schritt || "Auftrag", schritt: null, art, nachJa, gebremst: false, grund,
-    zeit: (art === "korrigiert" ? rueck ?? ent : art === "getan" || art === "fehler" ? aus : null) ?? erstellt, bis: s === "einspruch_frist" ? bis : null, faellig: s === "faellig", warum: [anlass, stufe], ergebnis,
-    weg: wegVon({ anlass, stufe, gebremst: false, erstellt, art, grund, faellig: bis, erledigt: art === "korrigiert" ? rueck ?? ent : aus, nachJa, ergebnis }) };
+    zeit: (art === "korrigiert" || art === "abgelehnt" ? rueck ?? ent : art === "getan" || art === "fehler" ? aus : null) ?? erstellt, bis: s === "einspruch_frist" ? bis : null, faellig: s === "faellig", warum: [anlass, stufe], ergebnis,
+    weg: wegVon({ anlass, stufe, gebremst: false, erstellt, art, grund, faellig: bis, erledigt: art === "korrigiert" || art === "abgelehnt" ? rueck ?? ent : aus, nachJa, ergebnis }) };
 }
 
 /** Le chemin d'UNE exécution : Anlass → Stufe → Frist ou Ja → Ausführung → Ergebnis. */
@@ -88,7 +89,7 @@ function wegVon({ anlass, stufe, gebremst, erstellt, art, grund, faellig, erledi
   if (art === "offen") return [...w, wegZeile("Entscheidung", grund, "offen"), wegZeile("Ausführung", "kommt danach", "offen")];
   if (art === "wartet") return [...w, wegZeile("Einspruch", faellig == null ? "Frist ist vorbei" : `möglich bis ${zeitDe(faellig)}`, "offen"), wegZeile("Ausführung", "kommt nach der Frist", "offen")];
   if (nachJa) w.push(wegZeile("Entscheidung", "Ein Mensch hat Ja gesagt", "ja")); else if (faellig != null && art === "getan") w.push(wegZeile("Einspruch", "Frist lief ohne Einspruch ab", "ja"));
-  if (art === "korrigiert") return [...w, wegZeile("Entscheidung", `${grund}${erledigt == null ? "" : `, ${zeitDe(erledigt)}`}`, "nein")];
+  if (art === "korrigiert" || art === "abgelehnt") return [...w, wegZeile("Entscheidung", `${grund}${erledigt == null ? "" : `, ${zeitDe(erledigt)}`}`, "nein")];
   if (art === "steckt" || art === "fehler") return [...w, wegZeile("Ausführung", grund, "nein")];
   if (art === "hinfaellig") return [...w, wegZeile("Ausführung", "nicht mehr nötig", "entfaellt")];
   return [...w, wegZeile("Ausführung", erledigt == null ? NICHT_GELESEN : zeitDe(erledigt), "ja"), wegZeile("Ergebnis", `${ergebnis.wort}${ergebnis.am == null ? "" : `, ${zeitDe(ergebnis.am)}`}`, ergebnis.offen ? "offen" : ergebnis.geprueft ? "ja" : "ng")];
@@ -101,16 +102,22 @@ export function spurenVon(q = {}, { jetzt, bereich = null } = {}) {
   const nichtGelesen = [], mitNetz = bereich == null || bereich === "ablaeufe";
   if (!N && mitNetz) nichtGelesen.push({ name: "Verlauf des Netzes (liest nur die Leitung)" });
   if (!A) nichtGelesen.push({ name: "Aufträge des Zwillings" });
-  if (!A && !(N && mitNetz)) return { spuren: null, lohn: null, gekuerzt: false, nichtGelesen };
+  const offen = mitNetz ? offeneNetz(q) : null;
+  if (!A && !(N && mitNetz) && !offen) return { spuren: null, lohn: null, gekuerzt: false, nichtGelesen };
   const je = { vorgang: new Map(), vorgangVonVorschlag: new Map() };
   for (const v of (V && arr(V.vorgaenge)) || []) { if (!obj(v)) continue; if (txt(v.id)) je.vorgang.set(txt(v.id), v); if (txt(v.vorschlag_id)) je.vorgangVonVorschlag.set(txt(v.vorschlag_id), v); }
   let lohn = (mitNetz && V && obj(V.paie) && ganz(V.paie.aktionen)) || 0; const alle = [];   // garde:null-ok le serveur rend les pas de paie en compte seulement
-  for (const a of (mitNetz && N) || []) { if (!obj(a) || a.simuliert === true || a.zustand === "simuliert") continue; if (istLohnAblauf(a.ablauf_id)) { lohn += 1; continue; } alle.push(netzSpur(a, q, je)); }
+  // ce qui attend encore vient de la MÊME liste que les autres bâtiments (motor/lauf.js) ; le Verlauf y ajoute son détail quand c'est la même action
+  const LAEUFT = new Set(["vorgeschlagen", "wartet"]), ausV = (o) => (N || []).find((a) => obj(a) && a.simuliert !== true && a.zustand === o.zustand && a.ablauf_id === o.ablauf_id && a.nr === o.nr && a.aktion === o.aktion && a.palier === o.palier && zeitMs(a.erstellt_am) === zeitMs(o.erstellt_am));
+  for (const o of (offen && offen.ausLeitung && offen.liste) || []) alle.push(netzSpur(ausV(o) || { ...o, id: o.id || o.ref }, q, je));
+  for (const a of (mitNetz && N) || []) { if (!obj(a) || a.simuliert === true || a.zustand === "simuliert" || (offen.ausLeitung && LAEUFT.has(a.zustand))) continue; if (istLohnNetz(a)) { lohn += 1; continue; } alle.push(netzSpur(a, q, je)); }
   for (const a of A || []) {
     if (!obj(a) || !txt(a.id)) continue;
-    if (istLohnAblauf(a.ablauf) || ABLAUF_DOMAENE[txt(a.ablauf)] === "lohn" || ABLAUF_DOMAENE[txt(a.geste)] === "lohn") { lohn += 1; continue; }
+    if (istLohnAuftrag(a)) { lohn += 1; continue; }
     alle.push(auftragSpur(a, q));
   }
+  // la Frist est passée (à la fin exacte aussi, comme au serveur) : plus d'Einspruch, pas encore exécuté
+  for (const s of alle) if (s.art === "wartet" && (s.faellig || (s.bis != null && s.bis <= jetzt))) { s.vorbei = true; s.grund = "Frist vorbei, noch nicht ausgeführt"; s.weg = s.weg.map((w) => (w.name === "Einspruch" ? { ...w, text: s.bis == null ? "Frist ist vorbei" : `war möglich bis ${zeitDe(s.bis)}`, zustand: "ja" } : w.name === "Ausführung" ? { ...w, text: "noch nicht geschehen" } : w)); }
   const spuren = alle.filter((s) => (bereich == null || s.bereich === bereich) && (LAUFEND.has(s.art) || (s.zeit != null && s.zeit <= jetzt && jetzt - s.zeit <= TAGE * TAG)))
     .sort((a, b) => (b.zeit ?? 0) - (a.zeit ?? 0) || a.id.localeCompare(b.id));   // garde:null-ok tri seulement
   return { spuren, lohn, gekuerzt: !!A && A.length >= HOECHSTENS_AUFTRAEGE, nichtGelesen };

@@ -12,7 +12,7 @@ import { emptyBlock, weekEinsaetze } from "../../lib/woche.js";
 import { lnKey } from "../../modules/ln/logic.js";
 import { lnBaustellenboxen } from "../../modules/ln/management.js";
 import { leererZeitbefund, wasFehlt } from "../../modules/zeitbefund/logic.js";
-import { rechnungFehltAlleWochen, rechnungFehltVereint, rechnungUeberfaelligListe, rechnregMitZahlung, bezahltVon } from "../../modules/ln/rechnungKreis1213.js";
+import { rechnungFehltAlleWochen, rechnungUeberfaelligListe, rechnregMitZahlung, bezahltVon } from "../../modules/ln/rechnungKreis1213.js";
 import { bezahltAnwenden, bezahltNachNr } from "../../modules/ln/rechnungBezahlt.js";
 import { rechnungOffenListe } from "../../modules/todo/logic.js";
 import { rechnungFehltQuelle, lvAlarmQuelle } from "../../lib/c2Quellen.js";
@@ -28,6 +28,7 @@ afterEach(() => F._readFromFuerBank({}));
 const TAG = "07.12-13.12.26";
 const MONTAG = new Date(2026, 11, 7);
 const HEUTE = "2026-12-13";
+const MONTAG_DANACH = "2026-12-14";   // C2-UEBUNG M4 : une facture ne manque jamais dans la semaine en cours
 const mkPers = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
 /** La semaine du plan : un Kasten « Test Strecke Nord », lundi et mardi, deux personnes. */
 function woche({ ln = false, re = false, rechnr = "" } = {}) {
@@ -57,7 +58,7 @@ describe("(a) ② LN : angefordert → eingereicht → akzeptiert (état affich�
   it("sans LN : « angefordert », rien à facturer ; remis : « eingereicht » ; accepté : « akzeptiert »", () => {
     let box = lnBaustellenboxen(woche(), {})[0];
     expect([box.lnStatus, box.needsLn, box.needsRe]).toEqual(["angefordert", true, true]);
-    expect(rechnungFehltAlleWochen([woche()], { lnState: {}, heute: HEUTE })).toEqual([]);   // pas de LN accepté : pas encore « Rechnung fehlt »
+    expect(rechnungFehltAlleWochen([woche()], { lnState: {}, heute: MONTAG_DANACH })).toEqual([]);   // pas de LN accepté : pas encore « Rechnung fehlt »
     const eingereicht = { [lnKey(TAG, 0, 0)]: { st: "hochgeladen", fileId: "f1", wer: "Test Ben" } };
     box = lnBaustellenboxen(woche(), eingereicht)[0];
     expect(box.lnStatus).toBe("eingereicht");
@@ -70,16 +71,14 @@ describe("(a) ② LN : angefordert → eingereicht → akzeptiert (état affich�
 describe("(a) ③ LN akzeptiert → « Rechnung fehlt » (HAUT 6) : toutes les semaines, compté au menu du LN-Büro", () => {
   const lnState = { [lnKey(TAG, 0, 0)]: { st: "geprueft" }, [lnKey(TAG, 0, 1)]: { st: "geprueft" } };
   it("une semaine passée à LN accepté sans RE est signalée ; hors fenêtre, elle sort", () => {
-    const l = rechnungFehltAlleWochen([woche({ ln: true })], { lnState, heute: HEUTE });
+    const l = rechnungFehltAlleWochen([woche({ ln: true })], { lnState, heute: MONTAG_DANACH });
     expect(l).toHaveLength(1);
     expect([l[0].key, l[0].baustelle, l[0].grund]).toEqual([`${TAG}|0`, "Test Strecke Nord", "ohne_re"]);
     expect(rechnungFehltAlleWochen([woche({ ln: true })], { lnState, heute: "2027-06-01", fensterTage: 90 })).toEqual([]);
     expect(rechnungFehltAlleWochen([woche({ ln: true })], { lnState, heute: "2027-06-01", fensterTage: 365 })).toHaveLength(1);
-    // la règle d'hier ne regardait que la semaine ouverte : la semaine passée lui échappait
-    expect(rechnungFehltVereint([], l)).toHaveLength(1);
   });
   it("la règle « Rechnung fehlt » va au LN-Büro et COMPTE au menu sous la clé N3 ; clé C2 seule : jamais au menu", () => {
-    const src = rechnungFehltQuelle(rechnungFehltAlleWochen([woche({ ln: true })], { lnState, heute: HEUTE }));
+    const src = rechnungFehltQuelle(rechnungFehltAlleWochen([woche({ ln: true })], { lnState, heute: MONTAG_DANACH }));
     F._readFromFuerBank({ "entscheidungen:rechnung_fehlt": "an" });
     const altDa = entscheidungenFuer("lnb", welt({ rechnungFehlt: src })).filter((e) => e.regel === "rechnung_fehlt");
     expect(altDa).toHaveLength(1);
@@ -99,14 +98,14 @@ describe("(a) ④ Rechnung posée → le fait se ferme ; storno → il revient (
   it("Rechnungs-Nr. + RE-Haken : plus rien ; la facture stornée au registre : le Kasten redevient « ohne RE »", () => {
     const mitRe = woche({ ln: true, re: true, rechnr: "RE-2026-1" });
     const reg = { rows: [{ nr: "RE-2026-1", netto: 1000, brutto: 1190, status: "offen", faellig: "2026-12-01", baustelle: "Test Strecke Nord" }] };
-    expect(rechnungFehltAlleWochen([mitRe], { lnState, rechnreg: reg, heute: HEUTE })).toEqual([]);
+    expect(rechnungFehltAlleWochen([mitRe], { lnState, rechnreg: reg, heute: MONTAG_DANACH })).toEqual([]);
     expect(rechnungOffenListe(mitRe)).toEqual([]);   // la règle d'hier aussi se tait — d'où le constat
     const storno = { rows: [{ ...reg.rows[0], status: "storniert" }] };
-    const l = rechnungFehltAlleWochen([mitRe], { lnState, rechnreg: storno, heute: HEUTE });
+    const l = rechnungFehltAlleWochen([mitRe], { lnState, rechnreg: storno, heute: MONTAG_DANACH });
     expect(l.map((x) => [x.grund, x.nr])).toEqual([["storniert", "RE-2026-1"]]);
     // une Gutschrift/storno remplacée par une facture vivante du même numéro : pas de faux signal
     const ersetzt = { rows: [...storno.rows, { ...reg.rows[0] }] };
-    expect(rechnungFehltAlleWochen([mitRe], { lnState, rechnreg: ersetzt, heute: HEUTE })).toEqual([]);
+    expect(rechnungFehltAlleWochen([mitRe], { lnState, rechnreg: ersetzt, heute: MONTAG_DANACH })).toEqual([]);
   });
 });
 

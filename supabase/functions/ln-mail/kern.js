@@ -32,6 +32,9 @@ export { regeln1204, lnsOhneNummer, lnsOhneSignatur, einzelnTeilen, EINZELN_SCHA
 // M3 (12.12) : les pièces jointes d'un envoi, une seule fonction pour l'envoi et la Vorschau (clé ln:versand_vorschau_voll_1212 côté réponse)
 import { anhangName, anhangListe, vorschauAufteilen, versandReihenfolge, NICHT_GRUENDE, VORSCHAU_VOLL_SCHALTER } from "../../../src/modules/projekte/lnVersand/lnVersandAnhaenge.js";
 export { anhangName, anhangListe, vorschauAufteilen, versandReihenfolge, NICHT_GRUENDE, VORSCHAU_VOLL_SCHALTER };
+// C2-EINSTELLEN W10 (23.12) : responsable absent → LN-Management (clé serveur ln:mail_ersatz_lnb_1223, AUS = le choix d'hier)
+import { heuteSetzen, absenderMitErsatz } from "../../../src/modules/projekte/lnVersand/lnMailErsatz.js";
+export { heuteSetzen, absenderMitErsatz };
 const txt = (v) => (v == null ? "" : String(v).trim());
 
 // ---------------------------------------------------------------- règle d'or + idempotence
@@ -283,7 +286,7 @@ export function versandVorbereiten({ projekt, global, absender, lns, periode, ic
   }
   const einst = (projekt && projekt.einstellungen) || {};
   const g = r1204.mailRegeln ? global || {} : {};   // M10-C5 D-C3-1 (clé ln:mail_regeln_1204, M40-CB) : un projet sans zuständige / Vertretung propre prend celles de « Standard (alle Projekte) » ; AUS = hier
-  const ab = absenderWaehlen(absender, { zustaendig: einst.zustaendig || g.zustaendig, vertretung: einst.vertretung || g.vertretung }, ich);
+  const ab = absenderMitErsatz(absenderWaehlen, absender, { zustaendig: einst.zustaendig || g.zustaendig, vertretung: einst.vertretung || g.vertretung }, ich);
   if (!ab.ok) return { ok: false, grund: ab.grund, abgelehnt };
   const emp = empfaengerWaehlen(einst.empfaenger, global && global.empfaenger);
   if (!emp.an.length) return { ok: false, grund: "keine_empfaenger", abgelehnt };

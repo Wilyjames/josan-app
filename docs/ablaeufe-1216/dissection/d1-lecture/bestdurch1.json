@@ -104,7 +104,7 @@
   { "ort": "src/modules/bestaetigung/erinnernGlocke.js:37", "ecrit": "setter persistant setMsgs (Mitteilungen de relance, liste fraîche)", "ecran": "Bestätigungen (board Unbestätigt)", "bouton": "Alle erinnern", "profil": "einsatzleiter", "droit": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:114 (domaine bestaetigung)", "proposition": { "id": "bestaetigung.erinnerungMitteilungenAblegen", "titre_de": "Erinnerungs-Mitteilungen ablegen (Glocke-Variante)", "declencheur": "clic", "technique": false } }
  ],
  "bugs": [
-  "docs/ablaeufe-1216/dissection/D1.json — cite src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:216 alors que le fichier n'a que 103 lignes (référence morte ; l'écriture réelle est l.63).",
+  "docs/ablaeufe-1216/dissection/D1.json — cite src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:34 alors que le fichier n'a que 103 lignes (référence morte ; l'écriture réelle est l.63).",
   "src/modules/bestaetigung/befehle.js:250 — wocheBestaetigen.rechte = OHNE : aucune vérification que `name` est la personne de la session (contrairement à schichtBestaetigen l.160) ; la seule garde est celle du dépôt/serveur.",
   "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:503 — verwerfen appelé directement sur rueckRepository, hors commande : pas de rechte.fehler côté befehl ni journal de refus D6 (idem erinnern l.686 et fallErledigt l.886/903) ; seule protection : `darf` à l'écran et la garde du dépôt.",
   "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:886 — fallErledigt d'un Fall de la semaine n'invalide pas la query ['planungsfaelle','alle'] (l.905 le fait) : sous la clé planungsfaelle_alle, la liste des autres semaines reste périmée.",

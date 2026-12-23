@@ -28,4 +28,14 @@ describe("Mitarbeiter : qui peut travailler", () => {
     ohneQuelle(modell, ["sperren", "bestaetigungen", "unterkunft"]); ohneQuelle(modell, ["fahrgemeinschaft", "antraege", "tankanfragen", "nachrichten", "tagesberichte"], { ma: "m1" });
     expect(obj(modell(opt({ gelesen: ohne("sperren") })), "mitarbeiter:m5").zustand).toBe("ohne");
   });
+  it("les réponses reçues par WhatsApp ou téléphone : jour, sens, état ; jamais le motif ; un droit refusé est dit", () => {
+    const o = (rueckmeldungen) => obj(modell(opt({ gelesen: { ...opt().gelesen, rueckmeldungen } })), "mitarbeiter:m1").bedingungen.filter((b) => /^rueck/.test(b.id)).map((b) => b.name);
+    expect(o([{ ma: "m1", rueck: [{ montag: "2026-12-14", umfang: "woche", antwort: "abgelehnt", quelle: "whatsapp", am: "2026-12-12", stand: "validiert", grund: "Grippe" }] }])).toEqual(["Antwort per WhatsApp am 12.12.2026: abgelehnt für die ganze Woche ab 14.12.2026, übernommen"]);
+    expect(o([{ ma: "m1", rueck: [] }])).toEqual([]); expect(o([{ ma: "m1", zu: true }])[0]).toMatch(/^Antworten per WhatsApp und Telefon: .*nicht freigegeben/);
+  });
+  it("la distance vers la Baustelle, avec son origine ; inconnue : ce qui manque ; un droit refusé est dit", () => {
+    const o = (z) => obj(modell(opt({ gelesen: { ...opt().gelesen, wege: z } })), "mitarbeiter:m1").bedingungen.filter((b) => /^weg\d/.test(b.id)).map((b) => b.name), w = (x) => o([{ ma: "m1", wege: [{ ort: "Gleis Nord", ...x }] }]);
+    expect(w({ km: 40.26, art: "karte" })).toEqual(["Fahrt nach Gleis Nord: 40,3 km einfach, auf der Karte gemessen"]); expect(w({ km: 12, art: "geschaetzt" })[0]).toMatch(/12 km einfach, nur geschätzt, noch nicht gemessen$/); expect(w({ km: null, fehlt: "ziel" })).toEqual(["Fahrt nach Gleis Nord: Adresse der Baustelle nicht eingetragen"]);
+    expect(o([{ ma: "m1", zu: true }])[0]).toMatch(/nicht freigegeben/); expect(o(undefined)).toEqual([]);
+  });
 });
