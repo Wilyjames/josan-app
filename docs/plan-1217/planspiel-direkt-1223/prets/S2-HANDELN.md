@@ -1,3 +1,32 @@
+# PRÊT · S2-HANDELN · lot 18, le calendrier de la page : année, semaine, date (23.12.2026, soir)
+
+Branche `c4/s2-kalender-1223` @ `665eb10ef79`, sur `c4/seite-1223` : d'abord « Nächste Woche » (lot 17), puis ce lot. Le même en patch : `prets/S2-HANDELN-kalender-seite.diff` (après celui du lot 17). Ni clé ni migration, l'app ne change pas.
+
+- **Vue « Jahr »** (Verlauf) : un clic sur le nom du mois montre douze petits mois avec les mêmes couleurs, rouge pour une Absage ou un Notfall, ambre pour ce qui est encore ouvert. Un clic ouvre le mois. Hors de ce qui est lu : « nicht gelesen » ou « kommt noch ».
+- **« Woche wählen »** (Wochen davor) : une ligne « ‹ KW 51 · 14.12. bis 20.12.2026 › » et le même mois, où une ligne est une semaine, à la place des douze boutons. La semaine en cours ramène à « Jetzt ».
+- **Date** dans « Was wäre wenn? » : notre calendrier à la place de celui du navigateur (`datumfeld.js`). Le champ garde sa valeur ; tout `<input type="date">` futur l'aura aussi.
+- Clavier partout (flèches, Enter, Esc), boutons d'au moins 44 px au doigt.
+- **Preuve**, données inventées sur quatorze mois : `test-55-kalender` 29 sur 29 à 1440, 23 sur 23 à 390 et 360 ; `test-26-tage` 38 sur 38 à 1440 ; `test-25-was-waere`, `test-53-auswahl`, `test-54` verts à 1440 et 360 ; `test-53-schmal` à 360 : 963 états, 0 rouge.
+- **Trouvé et réparé** : au téléphone, « Lange drücken und ziehen » ne choisissait jamais la période. Le panneau suivait le doigt (`blatt.js`), et les jours avec lui. Défaut d'avant ce lot. `test-26-tage` s'arrêtait là ; il donne maintenant 29 sur 29 à 390 et 360. `test-31-blatt` et `test-17-finger` verts à 360.
+- **Pas fait** : un calendrier dans Vorschau. La page y va par étapes (heure, jour, semaine), il n'y a pas de jour à choisir ; le Steuerpult est dans l'app, pas dans cette page. Les heures « Beginn » et « Ende » restent les champs du navigateur. La page n'a pas été essayée montée dans l'app.
+
+---
+
+# PRÊT · S2-HANDELN · lot 17, « Nächste Woche » dans la simulation (23.12.2026, soir)
+
+`prets/S2-HANDELN-naechste-woche-seite.diff`, à appliquer sur `seite/` (s'applique sur 51017cca5a2 ; `kern/kern.js` à bâtir comme toujours). `seite/` n'est pas touché. L'app doit porter `c2/stufe4-1223` @ e2fbae40ca0 (déjà dans `c2/rattrapage-1223`). Outil et monde inventé : `c4/s2-uebernehmen-1223` @ `c95657a5c03`. Ni clé ni migration.
+
+- **À l'écran** : dans « Durchspielen » (Signal ou Handgriff), « Diese Woche » et « Nächste Woche », avec les dates et le nombre de Schichten. Choix de la Schicht, de la personne, report sur d'autres jours : tout se fait sur la semaine choisie.
+- **Calcul** : un second moteur en arrière-plan (`naechste.js`), lancé au premier clic. Sans Worker, la page calcule elle-même puis revient à cette semaine. Personnes et véhicules passent par `p` et `f`.
+- **Ruhezeit** : qui finit dimanche à 22:00 reçoit pour lundi 07:00 « Nein. Weniger als 11 Std. Ruhe ». Quelqu'un de reposé reçoit « Ja ».
+- **`kern` null** : la phrase de l'app telle quelle. Une app qui ne livre pas `naechste` : pas de bouton.
+- **Trouvé** : `rechner.js` devait quand même changer, à deux endroits. Le dimanche d'avant, livré pour la Ruhezeit, comptait comme une Schicht de la semaine suivante (24 au lieu de 23). La règle ne joue que si le « heute » du monde est dans le futur ; cette semaine ne change pas. `kosten.js` prend aussi les distances des personnes et lieux que seule la semaine suivante connaît, sans changer celles de cette semaine.
+- **Limite** : « Als Annahme dazunehmen » n'est pas offert pour la semaine suivante, et les hypothèses de cette semaine n'y comptent pas (c'est écrit). « Der beste Plan », « Vom Ziel her » et les autres vues restent sur cette semaine.
+- **Preuve** : page bâtie, données inventées. `test-54` 30 sur 30 à 1440, 390 et 360 ; `test-54b` (sans Worker) 3 sur 3 à 1440 ; `test-40-spielen` et `test-25-was-waere` verts à 1440 et 360. `test-49` (1 rouge) et `test-51` (3 rouges) : exactement les mêmes rouges sur la page d'avant avec ces données, trop petites pour eux ; à rejouer avec les vôtres. Pas joué : les autres épreuves de la page, ni la page neuve montée dans l'app.
+- Données pour rejouer : `BANK_WELT=naechste BANK_TMP=<d> node scripts/planspiel-direkt-1223/daten-holen.mjs --karte <CLES.tsv> --aus daten.json`.
+
+---
+
 # PRÊT · S2-HANDELN · lot 16, « 5 ou 104 décisions », et la suite de COORD2 (23.12.2026, soir)
 
 Aucune migration ni clé neuve. Rien posé, rien allumé.

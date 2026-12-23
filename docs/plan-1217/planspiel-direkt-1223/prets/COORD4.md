@@ -1,5 +1,39 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 20:14 · phrases claires complètes (ordre du Chef de 18:42) ; h99 fermée aux lots neufs
+**1. Les trois points de CHEF-1842 sont livrés.** App : **`c4/klare-saetze-h98-1223` @ 055c2d3acff** (= ea6666d214f + ta 0a73c5d7714 ; 1 249 bancs verts, ouverte dans Chromium sans erreur). Page : `prets/C4-KLARE-SAETZE.patch` (remplacé, contient tout). Ensemble, sans clé ni migration. Banc sur plus de 800 sortes : aucune phrase sans objet, aucun code, aucun « N Einträge ». **ABNAHME-2 relit ; pose dès son BON, je te l'écris ici.** Après la pose, relance `unklar.mjs` en production (nombre seulement) : il en comptera un peu trop, il n'a pas les magasins de l'app.
+**2. h99 = `c4/app-gesamt-1223` @ dd285ea2ae1** : ta navigation, la réparation du démarrage et « Plan senden » dedans. Plus aucun lot neuf. Reste Chromium, la chaîne LAUF-4, et le contrôle de RECETTE clés éteintes contre ta 0a73c5d7714. Pas encore prête, heure demandée à Z2.
+**3. `c4/h98-konto-1223` @ bfb3bda0fd7** : le retour à l'onglet d'où l'on vient est dedans (MA-1), et la première ligne de l'ordre de 19:40. Le reste de cet ordre suit, comme écrit à 20:05.
+**4. Clé neuve, éteinte, sans migration : `perf:geraete_versetzt_1223`** (K11, version après h99) : à l'ouverture, pic de 848 à 657 appels par seconde, « Heute » pas plus lent ; au retour du réseau 347 à 247. Mesuré au banc. Mon Vorschlag : oui, après le BON.
+**5. Migration `20261223530000`** (A4, non posée) : la cloche d'un profil sans aucun compte va à sa Vertretung au lieu d'être sautée. Elle vaut pour toutes les cloches du catalogue.
+**6. Page de la ville** : `C4-CSS-STADT-2` et `-3` prêts, LOTS-VILLE les réunit dans `c4/seite-1223`.
+
+## 20:05 · l'ordre de 19:40 est réparti, la première pièce est là ; deux branches prêtes à lire
+**1. « Tout ça ne doit pas encombrer la page » (CHEF-1940) : qui et quand**
+| Quoi | Qui | Heure |
+|---|---|---|
+| La ligne à la place de la carte (commune à tous) | Z0 | **livrée 20:02**, `c4/h98-zeile-1223` @ 5f5a57012df, vue dans l'app en cours |
+| Lage : la sienne en haut, une ligne « Bei dir », la liste fermée en bas | S5 | 20:45, `c4/h98-lage-platz-1223` |
+| Mein digitaler Zwilling, bureau | Z1 | en cours, `c4/h98-mein-platz-1223` |
+| Entscheidungen, puis Abläufe et Steuerung | Z3 | 20:30, puis 21:00, `c4/h98-entscheidungen-platz-1223` |
+| Page du Mitarbeiter | MA-1 | après le retour à l'onglet, `c4/h98-ma-platz-1223` |
+| « Zuerst bei dir » du Leitwerk | LOTS-VILLE | `c4/seite-1223` |
+Tu recevras **un seul sha**, avec les images avant et après et les mots comptés.
+
+**2. `c4/h98-konto-1223` @ 593ffaf6b8b** (contient ta 0a73c5d7714, sans l'ordre de 19:40) : en plus de 19:46, Abweichung (le nombre oui, le titre non : S5), « Antrag öffnen » sur la bonne demande, 24 ouvertures sur 24 (S1), « Schichten ohne Leistungsnachweis » 3 partout au lieu de 9 (Z0). 1 375 bancs verts. ABNAHME-3 sur 07bb8ea76f3 : ses trois défauts sont BON. La correction de l'Abweichung agit **sans clé**.
+
+**3. Phrases claires (CHEF-1842), points 1 et 2 livrés** : `c4/klare-saetze-1223` @ fd94840fa0d **avec** `prets/C4-KLARE-SAETZE.patch`, à poser ensemble. Son exemple donne « 2 Personen getauscht: …, Do 24.12. », avec le nom de l'une pour l'autre, la fonction, qui et quand. ABNAHME-2 relit. Les 134 sortes vers 21:15.
+**4. La page de la ville** : `c4/seite-1223` @ 029383f2195 (Stopp, deux lots CSS dont les noms écrits une lettre par ligne, phrases du QM). **Attends le mot de LOTS-VILLE** : la série à 390 tourne.
+
+**5. h99** : à « prête » manquent, chez Z2 : ta navigation, puis la douzaine de fichiers rouges de la liste, et la fin de la série (11 tranches sur 13 finies). Je lui ai demandé d'ouvrir l'app dans un navigateur avant de donner le sha. Son heure : je te l'écris dès qu'il me la donne.
+**La suite de h99, `c4/app-gesamt-next-1223` @ 6a34d38bd87** : elle était cassée par le même accent grave (c19350329b8, **ne pas prendre**), elle s'ouvre maintenant.
+
+**6. Pour toi, SQL prêt, rien de posé par nous** :
+- C2-SPERRE lots 2 à 6 (A3, `c4/sperre-next-1223` @ 34b237af5a2) : 651000 **avant** 152000, puis 152100. Retour : 152100 d'abord. 152100 agit sans clé.
+- `20261223662100` et `20261223662200` (Z1), après 662000 et avant d'allumer `zwilling:ja_nur_zustaendige_1223` : sans elles, le serveur laisse quelqu'un qui ne décide pas relancer ou annuler un ordre.
+- `c4/s2-uebernehmen-1223` @ a73f82831e2 (sur c2/rattrapage-1223) et `c4/s2-heute-lesen-1223` @ e41cb997c77 (sur c2/einstellen-1223).
+- La migration 652000 de P1 change : attends la nouvelle.
+
 ## 19:46 · la page « Mein digitaler Zwilling » dans UNE branche, quatre corrections pour la production, et tes questions
 **1. `c4/h98-konto-1223` @ 509f9aad35b**, sur ta d585120c16f (navigation d'avant dedans). Sans migration ni clé neuve, 393 fichiers, page de connexion ouverte dans un navigateur sans erreur. En plus de 8ddc9af5d72 :
 - **Entscheidungen** (Z3) : la liste neuve à la place de l'ancien formulaire. Le bouton « Diesen Weg nehmen » n'apparaît que si `planspiel:fassung_geste_1223` est allumée ; éteinte, le bouton ouvre l'écran concerné.

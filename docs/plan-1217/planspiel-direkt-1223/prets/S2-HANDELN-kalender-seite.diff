@@ -1,0 +1,362 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-26-tage.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-26-tage.mjs
+index 0f127cf6973..8b54e4f05f4 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-26-tage.mjs
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-26-tage.mjs
+@@ -49,7 +49,7 @@ const gut = await probe('test-26-tage', process.argv[2], async (T) => {
+   P('Links steht die Kalenderwoche', !o.dez || o.kw.join() === '49,50,51,52,53', o.kw.join()); P('Feiertage tragen ihren Namen', !o.dez || ['24. Heiligabend', '25. 1. Weihnachtstag', '26. 2. Weihnachtstag'].every(x => o.FE.includes(x)), o.FE.join(' · '));
+   P('Mehr Änderungen, kräftigere Füllung', o.st.length > 1 && o.st.every((x, i) => !i || x > o.st[i - 1]), o.st.join(' < ')); P(`Jeder Tag sagt in Worten, was seine Punkte zeigen (${o.rot} rot, ${o.gelb} gelb)`, !o.f.length && o.rot > 0 && o.gelb > 0, o.f.slice(0, 4).join(' | '));
+   /* die Blase: Maus oder langes Drücken */
+-  const mitte = sel => T.js(s => { const e = document.querySelector(s); if (e.getBoundingClientRect().top < 120 || e.getBoundingClientRect().bottom > innerHeight - 170) e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, sel);
++  const mitte = sel => T.js(s => { const e = document.querySelector(s); const s0 = document.getElementById('seite').getBoundingClientRect(); /* am Telefon beginnt das Blatt erst in der Mitte: Der Tag muss darin zu sehen sein, nicht nur auf dem Schirm */ if (e.getBoundingClientRect().top < Math.max(120, s0.top + 40) || e.getBoundingClientRect().bottom > innerHeight - 170) e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, sel);
+   const cdp = T.klein ? await T.p.context().newCDPSession(T.p) : null, finger = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x == null ? [] : [{ x, y }] });
+   const tz = await T.js(() => { const p = TAGWAHL.plan().iso; return [p[0], p[Math.min(4, p.length - 1)]]; }), A = `#tafelR .vkg [data-t="${tz[0]}"]`, B = `#tafelR .vkg [data-t="${tz[1]}"]`;
+   await T.js(() => document.querySelector('#vkal').scrollIntoView({ block: 'center' })); await T.p.waitForTimeout(200); let a = await mitte(A);
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-55-kalender.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-55-kalender.mjs
+new file mode 100644
+index 00000000000..360fd2f8beb
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-55-kalender.mjs
+@@ -0,0 +1,31 @@
++// Der Kalender, zweiter Teil: das ganze Jahr im Verlauf (b8k-tagwahl.js), „Woche wählen“ als Zeile und Monat statt zwölf Knöpfen (vergangen.js), das Datumsfeld in „Was wäre wenn?“ (datumfeld.js).
++import { probe } from './lib.mjs';
++const gut = await probe('test-55-kalender', process.argv[2], async T => {
++  const P = T.pruefe, warte = ms => T.p.waitForTimeout(ms), taste = async k => { await T.p.keyboard.press(k); await warte(140); }, fok = () => T.js(() => { const f = document.activeElement; return f ? f.dataset.do || f.dataset.d || f.id || f.tagName : ''; });
++  const rand = wo => T.js(wo => { const k = document.querySelector(wo), R = k.getBoundingClientRect(), l = []; for (const e of k.querySelectorAll('*')) { const u = e.getBoundingClientRect(); if (u.width && (u.right > R.right + 1 || u.left < R.left - 1)) l.push('Rand ' + (e.dataset.do || e.className)); } for (const e of k.querySelectorAll('button,b,em,.vtn span')) if (e.clientWidth && e.scrollWidth > e.clientWidth + 1) l.push('abgeschnitten ' + e.textContent.slice(0, 20)); for (const e of k.querySelectorAll('button')) if (matchMedia('(pointer:coarse)').matches && e.getBoundingClientRect().height < 43.5) l.push('klein ' + (e.dataset.do || e.dataset.d)); return l.slice(0, 5).join(', '); }, wo);
++  /* ---- das Jahr ---- */
++  await T.js(() => { S.ruhig = true; act('modus:1'); if (!S.kal) act('kal'); }); await warte(300); await T.klick('.vkj'); await warte(200);
++  const J = await T.js(() => { const k = document.getElementById('vkal'), p = TAGWAHL.plan(), j = k.querySelector('.vkk b').textContent, von = p.iso[0].slice(0, 7), bis = TAGWAHL.heute().slice(0, 7), m = [...k.querySelectorAll('[data-m]')]; return { j, n: m.length, soll: TAGWAHL.heute().slice(0, 4), offen: m.every(e => (e.tagName === 'BUTTON') === (e.dataset.m >= von && e.dataset.m <= bis)), wort: m.filter(e => e.tagName !== 'BUTTON').every(e => e.querySelector('em').textContent === (e.dataset.m > bis ? 'kommt noch' : 'nicht gelesen')), tage: m.filter(e => e.tagName === 'BUTTON').every(e => e.querySelectorAll('.vkjt i:not(.l)').length === p.iso.filter(t => t.startsWith(e.dataset.m)).length), davor: !k.querySelector('.vkk .l').disabled, sollDavor: von.slice(0, 4) < j }; });
++  P('Der Monatsname öffnet das ganze Jahr: zwölf Monate', J.n === 12 && J.j === J.soll, JSON.stringify(J)); P('Offen ist, was gelesen ist ; der Rest sagt „nicht gelesen“ oder „kommt noch“', J.offen && J.wort); P('Jeder Monat zeigt genau seine Tage mit Einträgen', J.tage); P('Der Pfeil „Jahr davor“ geht nur, wenn es gelesen ist', J.davor === J.sollDavor);
++  { const r = await rand('#vkal'); P('Jahr: nichts ragt heraus, nichts ist abgeschnitten, alles mit dem Finger zu treffen', !r, r); } await T.hin('.vtag', 'start'); await T.bild('jahr');
++  if (J.sollDavor) { await T.klick('#vkal .vkk .l'); await warte(150); P('Jahr davor', await T.js(j => document.querySelector('#vkal .vkk b').textContent === String(+j - 1), J.j)); { const r = await rand('#vkal'); P('Jahr davor: nichts ragt heraus', !r, r); } }
++  const z = await T.js(() => { const e = document.querySelector('#vkal button.vkjm'); return e.dataset.m; }); await T.klick(`[data-do="kalmon:${z}"]`); await warte(200); P('Ein Tipp auf einen Monat öffnet ihn', await T.js(z => !S.kalJ && [...document.querySelectorAll('.vkg [data-t]')].every(e => e.dataset.t.startsWith(z)) && document.querySelectorAll('.vkg [data-t]').length > 0, z), z);
++  if (!T.klein) { await T.js(() => document.querySelector('.vkj').focus()); await taste('Enter'); P('Tastatur: Enter öffnet das Jahr, der Fokus steht auf einem Monat', /^kalmon:/.test(await fok()), await fok()); await taste('Escape'); P('Esc: zurück zum Monat, der Kalender bleibt offen', await T.js(() => !S.kalJ && !!S.kal && !!document.querySelector('.vkg'))); }
++  /* ---- die Woche ---- */
++  await T.js(() => act('woche:0')); await warte(350); const W = await T.js(() => ({ n: ZUSATZ.woche.w.length, wand: document.querySelectorAll('.wochz').length, zeile: document.querySelector('.vtn').innerText.replace(/\s+/g, ' '), kn: document.querySelectorAll('#tafelR .vtag button').length, soll: WOCHE.titel(WOCHE.w()) }));
++  P('Eine Zeile statt der Wand aus zwölf Knöpfen', !W.wand && W.kn === 4, `${W.n} Wochen, ${W.kn} Knöpfe: „${W.zeile}“`); P('Die Woche steht in Worten da', W.zeile === W.soll.replace(' · ', ' '), W.zeile); { const r = await rand('.vtag'); P('Woche, zu: nichts abgeschnitten', !r, r); }
++  await T.klick('.vtk'); await warte(200); const wer = await T.js(() => { const da = new Set(), l = []; const sehen = () => document.querySelectorAll('.wkr[data-do^="woche:"]').forEach(b => { da.add(b.dataset.do); const w = ZUSATZ.woche.w[+b.dataset.do.slice(6)], t = [...b.querySelectorAll('span')].map(x => +x.textContent), s = +w.von.slice(8); if (t[0] !== s || +b.querySelector('small').textContent !== w.kw) l.push(b.dataset.do); }); sehen(); const an = (document.querySelector('.wkr.an') || {}).dataset; const jetzt0 = !!document.querySelector('.wjetzt'); act('wkalm:1'); sehen(); act('wkalm:1'); const jetzt = jetzt0 || !!document.querySelector('.wjetzt'); for (let i = 0; i < 8; i++) { act('wkalm:-1'); sehen(); } return { da: da.size, an: an && an.do, l, jetzt }; });
++  P('Jede gelesene Woche ist im Monat zu wählen, mit richtigen Tagen und KW', wer.da === W.n && !wer.l.length, JSON.stringify(wer)); P('Die gewählte Woche ist gefüllt', wer.an === 'woche:0'); P('Die laufende Woche führt zu Jetzt', wer.jetzt); { const r = await rand('.vtag'); P('Woche, offen: nichts ragt heraus, alles mit dem Finger zu treffen', !r, r); }
++  await T.js(() => { act('wkal'); act('wkal'); }); await T.hin('.vtag', 'start'); await T.bild('woche'); await T.js(() => [...document.querySelectorAll('.wkr[data-do^="woche:"]')][0].click()); await warte(300); P('Ein Tipp auf eine Zeile zeigt diese Woche, der Kalender bleibt offen', await T.js(() => S.woche > 0 && !!document.querySelector('.wkr.an') && document.querySelector('.vtn b').textContent === 'KW ' + WOCHE.w().kw));
++  if (!T.klein) { await T.js(() => document.querySelector('.wkr.an').focus()); const v = await T.js(() => document.activeElement.dataset.w); for (let i = 0; i < 6; i++) await taste('ArrowUp'); const n = await T.js(() => document.activeElement.dataset.w); P('Pfeile gehen Woche für Woche, auch über den Monat', !!n && (Date.parse(v) - Date.parse(n)) / 6048e5 === 6 || (await T.js(n => ZUSATZ.woche.w[ZUSATZ.woche.w.length - 1].von === n, n)), `${v} → ${n}`); await taste('Escape'); P('Esc schließt den Kalender, die Woche bleibt', await T.js(() => !S.wkal && WOCHE.an())); }
++  await T.js(() => act('woche:0')); await T.klick('#tafelR .vtz .vtp:not(.l)'); await warte(300); P('Vor der neuesten Woche liegt Jetzt', await T.js(() => !WOCHE.an() && S.modus === 0));
++  /* ---- das Datumsfeld ---- */
++  await T.js(() => { profil('gf'); modus(2); act('wasWaere'); act('wwArt:neu'); }); await T.warte('R.laeuft===0', 60000); await warte(500); const D = await T.js(() => { const f = document.getElementById('ww-A-tag'), b = document.getElementById('ww-A-tag-dk'); return { da: !!b, zu: !f.getClientRects().length, t: b && b.innerText.trim(), soll: f.value.split('-').reverse().join('.'), v: f.value, min: f.min }; });
++  P('Das Datumsfeld ist unser Knopf mit Wochentag und Datum', D.da && D.zu && D.t.endsWith(D.soll) && /^(Mo|Di|Mi|Do|Fr|Sa|So) /.test(D.t), D.t); await T.hin('#ww-A-tag-dk', 'center'); await T.klick('#ww-A-tag-dk'); await warte(200);
++  const K = await T.js(min => { const l = document.querySelector('.dliste'); if (!l) return null; const r = l.getBoundingClientRect(); return { drin: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, vorbei: [...l.querySelectorAll('[data-d]')].every(b => b.disabled === (b.dataset.d < min)), an: (l.querySelector('.an') || {}).dataset }; }, D.min);
++  P('Das Datum steht in einer Zeile', await T.js(() => { const s = document.querySelector('.dknopf>span'); return s.getBoundingClientRect().height < 30 && s.scrollWidth <= s.clientWidth + 1; })); P('Der Kalender steht ganz im Bild, Tage vor heute sind aus', !!K && K.drin && K.vorbei && K.an.d === D.v, JSON.stringify(K)); { const r = await rand('.dliste'); P('Datum: nichts ragt heraus, alles mit dem Finger zu treffen', !r, r); } await T.bild('datum');
++  const ziel = await T.js(() => { const l = [...document.querySelectorAll('.dliste [data-d]:not(:disabled)')]; return l[Math.min(2, l.length - 1)].dataset.d; }); await T.klick(`.dliste [data-d="${ziel}"]`); await warte(200); P('Ein Tipp setzt den Tag, der Kalender ist zu, der Fokus steht wieder am Knopf', await T.js(z => document.getElementById('ww-A-tag').value === z && !document.querySelector('.dliste') && document.getElementById('ww-A-tag-dk').innerText.trim().endsWith(z.split('-').reverse().join('.')) && document.activeElement.id === 'ww-A-tag-dk', ziel), ziel);
++  await T.js(() => { act('wwV:1'); act('wwV:0'); }); await warte(150); P('Nach dem Neuzeichnen steht derselbe Tag da', await T.js(z => document.getElementById('ww-A-tag').value === z, ziel));
++  if (!T.klein) { await T.js(() => document.getElementById('ww-A-tag-dk').focus()); await taste('ArrowDown'); await taste('PageDown'); await taste('ArrowRight'); const n = await T.js(() => document.activeElement.dataset.d); await taste('Enter'); P('Tastatur: Monat vor, Tag vor, Enter', !!n && n > ziel && await T.js(n => document.getElementById('ww-A-tag').value === n, n), n); await taste('ArrowDown'); await taste('Escape'); P('Esc schließt nur den Kalender', await T.js(() => !document.querySelector('.dliste') && !!document.getElementById('ww-A-tag'))); }
++});
++process.exit(gut ? 0 : 1);
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/blatt.js b/docs/plan-1217/planspiel-direkt-1223/seite/blatt.js
+index 808e84487f1..1d16cabba48 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/blatt.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/blatt.js
+@@ -19,7 +19,7 @@ const BLATT = (() => {
+   /* ---------- Ziehen ---------- */
+   let Z = null; const v0 = { t: 0, y: 0, v: 0 };
+   s.addEventListener('pointerdown', e => { if (!an() || !e.isPrimary) return; const griff = !!e.target.closest('#griff'); if (!griff && (S.bl === 'gross' || e.pointerType === 'mouse' || e.target.closest('input,select,textarea'))) return; Z = { id: e.pointerId, x: e.clientX, y: e.clientY, h: s.offsetHeight, los: 0 }; v0.t = e.timeStamp; v0.y = e.clientY; v0.v = 0; });
+-  s.addEventListener('pointermove', e => { if (!Z || e.pointerId !== Z.id) return; const dy = Z.y - e.clientY, dx = Math.abs(e.clientX - Z.x); if (!Z.los) { if (Math.abs(dy) < 8 || Math.abs(dy) < dx) return; Z.los = 1; Z.y -= dy > 0 ? 8 : -8; s.setPointerCapture(e.pointerId); s.classList.add('zieht'); if (S.bl === 'zeile') r.dataset.blatt = 'halb'; }
++  s.addEventListener('pointermove', e => { if (!Z || e.pointerId !== Z.id) return; if (!Z.los && TAGWAHL.imZug()) { Z = null; return; } const dy = Z.y - e.clientY, dx = Math.abs(e.clientX - Z.x); if (!Z.los) { if (Math.abs(dy) < 8 || Math.abs(dy) < dx) return; Z.los = 1; Z.y -= dy > 0 ? 8 : -8; s.setPointerCapture(e.pointerId); s.classList.add('zieht'); if (S.bl === 'zeile') r.dataset.blatt = 'halb'; }
+     const dt = e.timeStamp - v0.t; if (dt > 12) { v0.v = (v0.y - e.clientY) / dt; v0.t = e.timeStamp; v0.y = e.clientY; } Z.z = Math.max(52, Math.min(mass('gross'), Z.h + Z.y - e.clientY)); s.style.height = Z.z + 'px'; });
+   const ende = e => { if (!Z || e.pointerId !== Z.id) return; const q = Z; Z = null; if (!q.los) return; s.classList.remove('zieht'); void s.offsetHeight; KEINKL = 1; setTimeout(() => { KEINKL = 0; }, 60); const ruht = e.timeStamp - v0.t > 90, ziel = q.z + (ruht ? 0 : v0.v * 180); zuletzt = ''; 
+     /* Wer deutlich zieht, kommt mindestens eine Höhe weiter ; wer weit oder schnell zieht, auch zwei */
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/datumfeld.js b/docs/plan-1217/planspiel-direkt-1223/seite/datumfeld.js
+new file mode 100644
+index 00000000000..d95a00ab809
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/datumfeld.js
+@@ -0,0 +1,40 @@
++/* ---------- DATUMF: unser Kalender statt dem des Browsers ----------
++   Jedes <input type="date"> der Seite bekommt einen Knopf mit dem Datum in Worten und denselben Monat wie im Verlauf (Aussehen: stil-w9-tage.css, stil-zzb-wahl.css).
++   Das Feld bleibt unsichtbar im Blatt und hält den Wert: Wer es zeichnet, liest oder setzt, ändert nichts. min und max gelten.
++   Tastatur: Enter, Leertaste oder Pfeil runter öffnet ; Pfeile gehen Tag und Woche, Bild auf und ab einen Monat ; Enter wählt ; Esc schließt nur den Kalender. */
++const DATUMF = (() => {
++  let L = null, F = null, KN = null, m = '', tag = '', nr = 0; const K = TAGWAHL, isoOk = t => /^\d{4}-\d\d-\d\d$/.test(t || ''), felder = () => document.querySelectorAll('input[type=date]');
++  const knopf = f => (f.previousElementSibling && f.previousElementSibling.classList.contains('dknopf') ? f.previousElementSibling : null), geht = t => (!F.min || t >= F.min) && (!F.max || t <= F.max), wtag = t => (new Date(t + 'T12:00:00Z').getUTCDay() + 6) % 7;
++  function schreib(f) { const b = knopf(f); if (!b) return; const t = isoOk(f.value) ? K.WT[wtag(f.value)] + ' ' + K.de(f.value) : 'Tag wählen'; if (b.firstChild.textContent !== t) b.firstChild.textContent = t; b.classList.toggle('wkohne', !f.value); b.disabled = f.disabled; }
++  function ruest(f) {
++    const b = document.createElement('button'), n = 'dk' + ++nr, t = f.parentElement && f.parentElement.querySelector(':scope>span'); b.type = 'button'; b.className = 'wknopf dknopf'; b.id = f.id ? f.id + '-dk' : n; b.innerHTML = '<span></span>' + ico('cal'); b.firstChild.id = n + 'w';
++    if (t) { t.id = t.id || n + 't'; b.setAttribute('aria-labelledby', t.id + ' ' + n + 'w'); } b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); f.hidden = true; f.before(b); schreib(f);
++  }
++  function setz() { const r = KN.getBoundingClientRect(), w = Math.min(320, innerWidth - 24), h = L.offsetHeight, u = innerHeight - r.bottom - 12, hoch = u < h && r.top - 12 > u; L.style.width = w + 'px'; L.style.left = Math.max(12, Math.min(r.left, innerWidth - w - 12)) + 'px'; L.style.top = Math.max(12, Math.min(innerHeight - h - 12, hoch ? r.top - h - 6 : r.bottom + 6)) + 'px'; }
++  function mal(fokus) {
++    const [j, k] = m.split('-').map(Number), n = new Date(Date.UTC(j, k, 0)).getUTCDate(), leer = wtag(m + '-01'), H = K.heute(), erst = m + '-01', letzt = m + '-' + n, z = [];
++    for (let i = -leer; i < n; i += 7) { const T = Array.from({ length: 7 }, (_, q) => (i + q >= 0 && i + q < n ? m + '-' + String(i + q + 1).padStart(2, '0') : '')); z.push(`<small class="kw" title="Kalenderwoche ${K.kwVon(T.find(Boolean))}">${K.kwVon(T.find(Boolean))}</small>` + T.map(t => { if (!t) return '<span></span>'; const fe = K.fest(t), kl = `${t === H ? 'heute ' : ''}${wtag(t) > 4 ? 'we ' : ''}${fe ? 'fest' : ''}`; return `<button type="button" class="s0 ${kl}${t === F.value ? ' an' : ''}" data-d="${t}" tabindex="${t === tag ? 0 : -1}"${geht(t) ? '' : ' disabled'} aria-label="${K.voll(t)}${fe ? ', ' + fe : ''}"${t === F.value ? ' aria-current="date"' : ''}${fe ? ` title="${fe}"` : ''}>${+t.slice(8)}</button>`; }).join('')); }
++    const pf = (d, t, zu, l) => `<button type="button" class="vtp${l}" data-m="${d}" title="${t}" aria-label="${t}"${zu ? ' disabled' : ''}>${ico('next')}</button>`;
++    L.innerHTML = `<div class="vkal"><div class="vkk"><b aria-live="polite">${K.MONAT[k - 1]} <span>${j}</span></b>${pf(-1, 'Monat davor', !!F.min && erst <= F.min, ' l')}${pf(1, 'Monat danach', !!F.max && letzt >= F.max, '')}</div><div class="vkg"><small class="kw" title="Kalenderwoche">KW</small>${K.WT.map(t => `<small aria-hidden="true">${t}</small>`).join('')}${z.join('')}</div></div>`; setz();
++    if (fokus) { const e = L.querySelector(`[data-d="${tag}"]:not(:disabled)`) || L.querySelector('.vkg button:not(:disabled)'); if (e) { e.tabIndex = 0; e.focus({ preventScroll: true }); } }
++  }
++  function zu(fokus) { if (!L) return; const k = KN; L.remove(); L = F = KN = null; if (k.isConnected) { k.setAttribute('aria-expanded', 'false'); if (fokus) k.focus({ preventScroll: true }); } }
++  function auf(f) { zu(); F = f; KN = knopf(f); const H = K.heute(); tag = isoOk(f.value) ? f.value : H; if (f.min && tag < f.min) tag = f.min; if (f.max && tag > f.max) tag = f.max; m = tag.slice(0, 7); L = document.createElement('div'); L.className = 'wliste dliste vtag'; L.setAttribute('popover', 'manual'); L.setAttribute('role', 'dialog'); L.setAttribute('aria-label', 'Tag wählen'); (KN.closest('dialog') || document.body).append(L); if (L.showPopover) L.showPopover(); KN.setAttribute('aria-expanded', 'true'); mal(true); }
++  function nimm(t) { const f = F, id = KN.id; if (!geht(t)) return; const neu = f.value !== t; zu(true); if (!neu) return; f.value = t; schreib(f); f.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('change', { bubbles: true })); ruesten(); const k = document.getElementById(id); if (k && document.activeElement !== k) k.focus({ preventScroll: true }); }
++  const blaettern = n => { const x = K.plusM(m, n); m = x; const t = x + tag.slice(7), l = x + '-' + new Date(Date.UTC(+x.slice(0, 4), +x.slice(5), 0)).getUTCDate(); tag = t > l ? l : t; if (F.min && tag < F.min) tag = F.min; if (F.max && tag > F.max) tag = F.max; };
++  /* Das Blatt wurde neu gezeichnet: Der offene Kalender gehört zum neuen Knopf desselben Felds */
++  function ruesten() { for (const f of felder()) if (!knopf(f)) ruest(f); else schreib(f); if (L && !KN.isConnected) { const k = document.getElementById(KN.id); if (k && k.nextElementSibling && k.nextElementSibling.type === 'date') { KN = k; F = k.nextElementSibling; k.setAttribute('aria-expanded', 'true'); setz(); } else zu(); } }
++  document.addEventListener('click', e => { const q = s => e.target.closest && e.target.closest(s), b = q('.dknopf'); if (b) { e.preventDefault(); e.stopImmediatePropagation(); if (L && KN === b) zu(true); else auf(b.nextElementSibling); return; } if (!L || !L.contains(e.target)) return; e.preventDefault(); e.stopPropagation(); const d = q('[data-d]'), p = q('[data-m]'); if (d) nimm(d.dataset.d); else if (p) { const n = +p.dataset.m; blaettern(n); mal(); const x = L.querySelector(`[data-m="${n}"]:not(:disabled)`); if (x) x.focus({ preventScroll: true }); } }, true);
++  document.addEventListener('pointerdown', e => { if (L && !L.contains(e.target) && !KN.contains(e.target)) zu(); }, true);
++  document.addEventListener('keydown', e => {
++    if (e.ctrlKey || e.metaKey || e.altKey) return; const halt = () => { e.preventDefault(); e.stopImmediatePropagation(); };
++    if (!L) { const b = e.target.closest && e.target.closest('.dknopf'); if (b && /^Arrow(Up|Down)$/.test(e.key)) { halt(); auf(b.nextElementSibling); } return; }
++    if (e.key === 'Escape') { halt(); return zu(true); } if (e.key === 'Tab') { zu(true); return; } const d = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.d; if (!d) { e.stopImmediatePropagation(); return; }
++    if (e.key === 'Enter' || e.key === ' ') { halt(); return nimm(d); } const s = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; tag = d;
++    if (s) { halt(); const t = plusT(d, s); if (geht(t)) { tag = t; m = t.slice(0, 7); mal(true); } } else if (/^Page(Up|Down)$/.test(e.key)) { halt(); blaettern(e.key === 'PageUp' ? -1 : 1); mal(true); }
++  }, true);
++  document.addEventListener('change', e => { if (e.target.type === 'date') schreib(e.target); }, true);
++  const mit = () => { if (!L) return; const r = KN.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) zu(); else setz(); }; addEventListener('resize', mit); document.addEventListener('scroll', e => { if (L && !L.contains(e.target)) mit(); }, true);
++  new MutationObserver(() => ruesten()).observe(document.body, { childList: true, subtree: true }); ruesten();
++  return { auf, zu };
++})();
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt b/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
+index 566f91d95bd..8078b009c0c 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
+@@ -125,4 +125,5 @@ blatt.js
+ drehen.js
+ rundgang.js
+ wahlknopf.js
++datumfeld.js
+ ende.js
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/rundgang.js b/docs/plan-1217/planspiel-direkt-1223/seite/rundgang.js
+index b70804ffc43..9a5727fadd4 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/rundgang.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/rundgang.js
+@@ -22,7 +22,7 @@ const RUND = (() => {
+       s: () => { const n = MOTV.stand.filter(q => q && q.s === 'ruft').length; return `${n ? `<b>${n} von 9</b> rufen dich gerade.` : 'Gerade ruft dich <b>keiner</b>.'} Jeder beantwortet eine Frage:`; } },
+     { t: 'Simulation: erst probieren', d: 9, an: () => ansicht(2, { sim: 3, wert: 0 }), hell: () => [el('#tafelR .mvk')[0] || el('#tafelR>.teil')[0], el('#tafelR>.tun')[0]],
+       s: () => { const w = R.woche(), k = w && w.gelesen && KOMB()[0]; return (!w ? 'Der beste Plan wird gerade gerechnet.' : !w.gelesen ? 'Der Wochenplan ist nicht gelesen.' : k ? `Dieser Plan rettet ${k.anf && k.anf.wartet ? 'bis zu ' : ''}<b>${std(k.std)}</b>` : 'Gerade ist <b>kein Plan</b> nötig.') + ' Probieren ändert nichts. ' + (NURLESEN.uebernehmen() ? 'Übernehmen kann der Administrator und jeder, dem er es freigibt.' : 'Erst „Übernehmen“ und dein Ja machen ernst.'); } },
+-    { t: 'Verlauf: was war', d: 8, an: () => ansicht(1, { verl: 0, kal: 1, kalM: '' }), oben: '.vtag', obenK: '.vkg', untenK: '.vkg button:not(:disabled)', hell: () => [el('#tafelR .vtag')[0] || el('#tafelR>.teil')[0]],
++    { t: 'Verlauf: was war', d: 8, an: () => ansicht(1, { verl: 0, kal: 1, kalM: '', kalJ: 0 }), oben: '.vtag', obenK: '.vkg', untenK: '.vkg button:not(:disabled)', hell: () => [el('#tafelR .vtag')[0] || el('#tafelR>.teil')[0]],
+       s: () => (UNGELESEN.has('verlauf') || !NE ? 'Der Verlauf ist nicht gelesen.' : `An <b>${zahl(TAGL.length, 'Tag', 'Tagen')}</b> steht hier etwas.`) + ' Tippe im Kalender auf einen Tag und sieh, was sich geändert hat.' },
+     { t: 'Vorschau: was kommt', d: 8, an: () => ansicht(3, { hor: 2, vk: 0 }), hell: () => [el('#tafelR>.teil')[0]],
+       s: () => { const n = UNGELESEN.has('kommt') ? null : VORAUSK.liste(2).length; return (n == null ? ngl('Die Fristen') : n ? `In den nächsten 7 Tagen: <b>${zahl(n, 'Punkt', 'Punkte')}</b>.` : 'In den nächsten 7 Tagen: <b>nichts</b>.') + ' So siehst du eine Frist, bevor sie brennt.'; } },
+@@ -88,7 +88,7 @@ const RUND = (() => {
+   let uhr = 0; const nachsehen = () => { if (an()) stelle(); };
+   function auf() { karte.hidden = false; R0.classList.add('mitrund'); clearInterval(uhr); uhr = setInterval(nachsehen, 250); addEventListener('resize', nachsehen); }
+   function ab() { karte.hidden = licht.hidden = true; karte.innerHTML = licht.innerHTML = ''; R0.classList.remove('mitrund'); clearInterval(uhr); removeEventListener('resize', nachsehen); clearTimeout(flieg.t); $('welt').classList.remove('flug'); $('schilder').classList.remove('weg'); }
+-  const EXTRA = ['ueb', 'uebw', 'kal', 'kalM', 'vk', 'licht', 'bl'];
++  const EXTRA = ['ueb', 'uebw', 'kal', 'kalM', 'kalJ', 'vk', 'licht', 'bl'];
+   function start() {
+     merke(); zuF(); if (TR) tourEnde(true); if (S.bezug) BEZUG.aus(true); const vor = tourMerken(), x = {}; EXTRA.forEach(k => { x[k] = S[k]; });
+     TR = Object.assign(TOUREN.stadt(), { art: 'stadt', i: 0, z: 0, t: 0, halt: false, in: null, fertig: 0, vor, prof: S.profil, dauer: DAUER, aus: () => { ab(); EXTRA.forEach(k => { S[k] = x[k]; }); if (typeof BLATT !== 'undefined') BLATT.setze(x.bl); } });
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/stil-w9-tage.css b/docs/plan-1217/planspiel-direkt-1223/seite/stil-w9-tage.css
+index 156db58f02d..732ea846a07 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stil-w9-tage.css
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-w9-tage.css
+@@ -85,3 +85,20 @@
+ #fenster .fassz span{white-space:nowrap}
+ /* Am Telefon steht der Kalender gleich unter dem Satz, die Wahl der Ansicht danach */
+ @media(max-width:740px){#tafelR .teil:has(>.vtag){display:flex;flex-direction:column}#tafelR .teil:has(>.vtag)>.vtag{order:1}#tafelR .teil:has(>.vtag)>.fkt{order:2;margin-top:16px}}
++/* ---- das ganze Jahr (b8k-tagwahl.js): zwölf kleine Monate mit denselben Farben wie im Monat ---- */
++.vkk .vkj{display:flex;align-items:center;justify-self:start;gap:6px;margin-left:-8px;padding:0 10px 0 8px;font-weight:inherit;text-align:left}.vkk .vkj:hover{background:#ffffff0d}.vkj .ico{width:14px;height:14px;color:#8fa9bc;transform:rotate(90deg)}
++.vkjg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
++.vtag .vkjm{display:grid;justify-items:stretch;justify-content:stretch;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:6px;align-content:start;min-width:0;min-height:88px;height:auto;padding:8px;border-radius:10px;text-align:left;color:#eef6fc}
++.vtag button.vkjm:hover{background:#ffffff0d}.vtag button.vkjm.an{box-shadow:inset 0 0 0 1px var(--blau)}
++.vkjm b{font-size:13px;font-weight:600;line-height:18px;overflow:hidden;text-overflow:ellipsis}.vkjm em{font-size:12px;line-height:16px;font-style:normal;color:#8299ab}.vtag span.vkjm b{color:#8299ab}
++.vkjt{display:grid;width:100%;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;align-content:start}.vkjt i{height:7px;border-radius:2px;background:#ffffff0a}
++.vkjt .s0{background:#ffffff1f}.vkjt .s1{background:color-mix(in srgb,var(--blau) 26%,transparent)}.vkjt .s2{background:color-mix(in srgb,var(--blau) 42%,transparent)}.vkjt .s3{background:color-mix(in srgb,var(--blau) 62%,transparent)}.vkjt .s4{background:color-mix(in srgb,var(--blau) 86%,transparent)}
++.vkjt .r{background:var(--rot)}.vkjt .g{background:var(--gelb)}.vkjt .h{box-shadow:0 0 0 1px #fff}
++@media(max-width:400px){.vtz .vtn[data-do=wkal]{gap:6px;padding:0}.vtn[data-do=wkal] span{font-size:12px;letter-spacing:-.2px}}
++/* ---- die Woche wählen (vergangen.js): derselbe Monat, eine Zeile = eine Woche ---- */
++.wkal{padding-bottom:4px}.wkk,.wkr{display:grid;grid-template-columns:28px repeat(7,minmax(0,1fr));align-items:center;width:100%;padding:0;text-align:center}
++.wkk small{font-size:12px;font-weight:500;line-height:28px;color:#8fa9bc}
++.vtag .wkr{height:44px;min-height:44px;border-radius:10px;font-size:14px;font-weight:540;font-variant-numeric:tabular-nums;color:#eef6fc}
++.wkr small{font-size:12px;color:#8299ab}.wkr .aussen,.wkr .we{color:#8fa9bc}.wkr .fest{color:#ffcf80}.wkr .heute{font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:4px}
++.vtag button.wkr:hover{background:#ffffff0d}.vtag .wkr.an{background:color-mix(in srgb,var(--blau) 30%,transparent);color:#fff}.vtag .wkr.an :is(small,span){color:#fff}
++.vtag .wkr.wleer{color:#8299ab}.vtag .wkr.waus,.vtag .wkr.waus span{color:#6f8799}
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/stil-zeit.css b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zeit.css
+index 04dd0bbc5f9..285a05fe294 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stil-zeit.css
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zeit.css
+@@ -1,9 +1,4 @@
+-.wochz{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.35rem;margin:.75rem 0}
+-.wochz button{display:flex;flex-direction:column;align-items:center;min-height:2.75rem;justify-content:center;border-radius:var(--r1);border:1px solid var(--haar);background:var(--p2);color:var(--txt);font-weight:620;font-size:14px;line-height:1.1}
+-.wochz button small{font-size:12.5px;color:var(--soft);font-weight:500}
+-.wochz button.an{border-color:var(--haar);background:var(--p3);color:var(--txt)}
+-.wochz button.wleer{border-style:dashed;color:var(--soft)}
+-.wochz button:focus-visible,.wochbes:focus-visible{outline:.15rem solid var(--blau);outline-offset:.1rem}
++.wochbes:focus-visible{outline:.15rem solid var(--blau);outline-offset:.1rem}
+ .wochev{display:grid;grid-template-columns:repeat(7,1fr);gap:.25rem;margin:.5rem 0}
+ .wochev span{display:flex;flex-direction:column;align-items:center;padding:.35rem 0;border-radius:var(--r1);background:var(--p2)}
+ .wochev small{font-size:12.5px;color:var(--soft)}
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/stil-zzb-wahl.css b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zzb-wahl.css
+index d7a6760b6a8..6142f60fa28 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stil-zzb-wahl.css
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zzb-wahl.css
+@@ -15,3 +15,10 @@ select[hidden]{display:none!important}
+ @media(pointer:fine){.wliste [role=option]{min-height:40px;padding-block:8px}}
+ @media(max-width:740px){#rahmen button.wknopf,dialog button.wknopf,.wliste,.wliste input[type=text]{font-size:16px;line-height:22px}}
+ @media(prefers-reduced-motion:reduce){.wliste{animation:none}.wknopf,.wknopf>.ico{transition:none}}
++/* ---- unser Kalender in einem Datumsfeld (datumfeld.js) ---- */
++input[type=date][hidden]{display:none!important}
++.wknopf.dknopf>.ico,.wknopf.dknopf[aria-expanded=true]>.ico{transform:none}
++.wliste.dliste{margin:0;padding:4px 0 8px}.dliste .vkal{border:0;padding-top:0}.dliste .vkg button:disabled{opacity:.35}
++.dliste .vkg button.an{color:#fff}.dliste .vkg button:focus-visible{outline:2px solid var(--blau);outline-offset:-3px}
++.dknopf>span{white-space:nowrap}.wwz:has(.dknopf){grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
++@media(max-width:400px){#rahmen button.dknopf{gap:6px;padding-inline:11px 9px}}
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/teile/b8k-tagwahl.js b/docs/plan-1217/planspiel-direkt-1223/seite/teile/b8k-tagwahl.js
+index 8cb40c9f303..638f93f9934 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/teile/b8k-tagwahl.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/teile/b8k-tagwahl.js
+@@ -4,8 +4,9 @@
+    Unter der Maus, mit dem Fokus oder nach langem Drücken sagt eine Blase den Tag in Worten. Wählbar ist jeder Tag, an dem im Verlauf etwas steht (TAGL).
+    Mehrere Tage: mit der Maus ziehen, mit dem Finger lange drücken und ziehen, mit der Tastatur Umschalt und Pfeile, dann Enter. Die Stadt spielt diese Tage ab (S.zr = [erster, letzter Tag]).
+    S.kal = 1: der Monat ist offen ; S.kalM: der gezeigte Monat „2026-12“, leer = der Monat des gewählten Tags. Beides bleibt, wenn ein neuer Stand die Seite ablöst.
++   Ein Tipp auf den Monatsnamen zeigt das ganze Jahr (S.kalJ = das gezeigte Jahr, 0 = der Monat): zwölf kleine Monate mit denselben Farben, ein Tipp öffnet einen. „nicht gelesen“ und „kommt noch“ stehen dort als Wort.
+    „Wochen davor“ setzt vergangen.js an die Marke davor. */
+-Object.assign(S, { kal: 1, kalM: '', zr: null }); try { if (localStorage.getItem('josan-ps-kal') === '0') S.kal = 0; } catch (e) { /* dieser Browser merkt sich nichts: Der Kalender ist offen */ }
++Object.assign(S, { kal: 1, kalM: '', kalJ: 0, zr: null }); try { if (localStorage.getItem('josan-ps-kal') === '0') S.kal = 0; } catch (e) { /* dieser Browser merkt sich nichts: Der Kalender ist offen */ }
+ const TAGWAHL = (() => {
+   const MONAT = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'], WT = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], LANG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+   const ISO = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }), de = t => t.split('-').reverse().join('.'), wt = t => new Date(t + 'T12:00:00Z').getUTCDay(), ZWEI = n => String(n).padStart(2, '0');
+@@ -41,7 +42,22 @@ const TAGWAHL = (() => {
+   /* wohin die beiden Pfeile führen: immer zu einem Tag, an dem etwas steht */
+   const davor = () => (S.verl === 1 ? TAGL.length - 1 : (zr() ? zr().i[0] : S.tag) - 1), danach = () => (S.verl === 1 ? TAGL.length : (zr() ? zr().i[zr().i.length - 1] : S.tag) + 1), monate = () => { const l = plan().iso; return [l[0].slice(0, 7), [heute(), l[l.length - 1]].sort()[1].slice(0, 7)]; };
+   const plusM = (m, n) => { const [j, k] = m.split('-').map(Number), d = new Date(Date.UTC(j, k - 1 + n, 1)); return d.getUTCFullYear() + '-' + ZWEI(d.getUTCMonth() + 1); };
++  /** Das ganze Jahr: je Monat ein Knopf mit seinen Tagen als kleine Flächen */
++  function jahr() {
++    const p = plan(), [von, bis] = monate(), H = heute(), of = offene(), j0 = +von.slice(0, 4), j1 = +bis.slice(0, 4), j = S.kalJ = Math.max(j0, Math.min(j1, S.kalJ)), an = S.verl ? '' : p.iso[S.tag], wahl = S.kalM || (an || p.iso[p.iso.length - 1]).slice(0, 7);
++    const pfeil = (d, zu, l) => { const t = d < 0 ? 'Jahr davor' : 'Jahr danach'; return `<button class="vtp${l}" data-do="kalj:${j + d}" title="${t}" aria-label="${t}"${zu ? ' disabled' : ''}>${ico('next')}</button>`; };
++    const mon = k => {
++      const m = j + '-' + ZWEI(k), aus = m < von || m > bis, name = MONAT[k - 1]; if (aus) return `<span class="vkjm" data-m="${m}"><b>${name}</b><em>${m > H.slice(0, 7) ? 'kommt noch' : 'nicht gelesen'}</em></span>`;
++      const n = new Date(Date.UTC(j, k, 0)).getUTCDate(), leer = (new Date(Date.UTC(j, k - 1, 1)).getUTCDay() + 6) % 7; let da = 0, r = 0, g = 0;
++      const z = Array.from({ length: n }, (_, i) => { const t = m + '-' + ZWEI(i + 1), q = p.nr.get(t), R = q != null && rot(q); if (q != null) da++; if (R) r++; if (of.has(t)) g++; return `<i class="${q != null ? 's' + p.stufe[q] : 'l'}${R ? ' r' : of.has(t) ? ' g' : ''}${t === H ? ' h' : ''}${t === an ? ' an' : ''}"${i ? '' : ` style="grid-column:${leer + 1}"`}></i>`; }).join('');
++      const w = [zahl(da, 'Tag', 'Tage') + ' mit Einträgen', r ? `${zahl(r, 'Tag', 'Tage')} mit Absage oder Notfall` : '', g ? `an ${zahl(g, 'Tag', 'Tagen')} noch etwas offen` : ''].filter(Boolean).join(', ');
++      return `<button class="vkjm${m === wahl ? ' an' : ''}" data-do="kalmon:${m}" data-m="${m}" title="${w}" aria-label="${name} ${j}: ${w}"${m === wahl ? ' aria-current="true"' : ''}><b>${name}</b><span class="vkjt" aria-hidden="true">${z}</span></button>`;
++    };
++    return `<div class="vkal vkjahr" id="vkal" role="group" aria-label="Kalender, ganzes Jahr"><div class="vkk"><b aria-live="polite">${j}</b>${pfeil(-1, j <= j0, ' l')}${pfeil(1, j >= j1, '')}</div><div class="vkjg">${Array.from({ length: 12 }, (_, i) => mon(i + 1)).join('')}</div>`
++      + `<p class="vkw"><span><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i> mehr</span><span><i class="r"></i> Absage, Notfall</span><span><i class="g"></i> noch offen</span></p><div class="vkf"><button data-do="kalmon:${wahl}">Zurück zum Monat</button></div></div>`;
++  }
+   function monat() {
++    if (S.kalJ) return jahr();
+     const p = plan(), an = S.verl ? '' : p.iso[S.tag], [von, bis] = monate(), m = S.kalM || (an || p.iso[p.iso.length - 1]).slice(0, 7), [j, k] = m.split('-').map(Number), H = heute(), Z = S.verl ? null : zr(), leer = (new Date(Date.UTC(j, k - 1, 1)).getUTCDay() + 6) % 7, n = new Date(Date.UTC(j, k, 0)).getUTCDate(), tage = Array.from({ length: n }, (_, i) => m + '-' + ZWEI(i + 1));
+     const da = tage.filter(t => p.nr.has(t)), rein = da.includes(ziel) ? ziel : da.includes(an) ? an : da[da.length - 1], neu = frisch, of = offene(); frisch = '';
+     const tag = t => {
+@@ -51,7 +67,7 @@ const TAGWAHL = (() => {
+     const wochen = []; for (let i = -leer; i < n; i += 7) { const T = Array.from({ length: 7 }, (_, q) => tage[i + q] || ''), e = T.find(Boolean); wochen.push(`<small class="kw" title="Kalenderwoche ${kwVon(e)}">${kwVon(e)}</small>${T.map(t => (t ? tag(t) : '<span></span>')).join('')}`); }
+     const F = tage.filter(fest);
+     const pfeil = (d, t, zu, l) => `<button class="vtp${l}" data-do="kalm:${d}" title="${t}" aria-label="${t}"${zu ? ' disabled' : ''}>${ico('next')}</button>`;
+-    return `<div class="vkal${neu ? ' ' + neu : ''}" id="vkal" role="group" aria-label="Kalender"><div class="vkk"><b aria-live="polite">${MONAT[k - 1]} <span>${j}</span></b>${pfeil(-1, 'Monat davor', m <= von, ' l')}${pfeil(1, 'Monat danach', m >= bis, '')}</div>`
++    return `<div class="vkal${neu ? ' ' + neu : ''}" id="vkal" role="group" aria-label="Kalender"><div class="vkk"><button class="vkj" data-do="kalj:${j}" title="Das ganze Jahr zeigen"><b aria-live="polite">${MONAT[k - 1]} <span>${j}</span></b>${ico('next')}</button>${pfeil(-1, 'Monat davor', m <= von, ' l')}${pfeil(1, 'Monat danach', m >= bis, '')}</div>`
+       + `<div class="vkg"><small class="kw" title="Kalenderwoche">KW</small>${WT.map((t, i) => `<small aria-hidden="true"${i > 4 ? ' class="we"' : ''}>${t}</small>`).join('')}${wochen.join('')}</div>`
+       + (F.length ? `<p class="vkfe">${F.map(t => `<span><b>${+t.slice(8)}.</b> ${fest(t)}</span>`).join('')}</p>` : '')
+       + `<p class="vkw"><span><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i> mehr</span><span><i class="r"></i> Absage, Notfall</span><span><i class="g"></i> noch offen</span></p><p class="vkh">${matchMedia('(pointer:coarse)').matches ? 'Lange drücken und ziehen' : 'Ziehen'}: mehrere Tage abspielen</p>`
+@@ -64,7 +80,7 @@ const TAGWAHL = (() => {
+     return `<div class="vtag${S.kal ? ' auf' : ''}"><div class="vtz" role="group" aria-label="Tag wählen">${pfeil('tagz', v, 'Tag davor', ' l')}<button class="vtn" data-do="kal:1" title="${S.kal ? 'Kalender schließen' : 'Einen anderen Tag wählen'}"><b>${n}</b>${x ? `<span>${x}</span>` : ''}</button>${pfeil('tagw', d, 'Tag danach', '')}<i></i><button class="vtk${S.kal ? ' an' : ''}" data-do="kal" aria-expanded="${!!S.kal}" aria-controls="vkal" title="${S.kal ? 'Kalender schließen' : 'Kalender öffnen'}" aria-label="${S.kal ? 'Kalender schließen' : 'Kalender öffnen'}">${ico(S.kal ? 'close' : 'cal')}</button></div>${S.kal ? monat() : ''}</div>`;
+   }
+   const el = q => document.querySelector('#tafelR ' + q), hin = q => { const e = el(q); if (e) e.focus({ preventScroll: false }); return e; }, taste = () => { const f = document.activeElement; return !!(f && f.closest && f.closest('.vtag') && f.matches(':focus-visible')); };
+-  function auf(an) { const k = taste(); S.kal = an; ziel = ''; try { localStorage.setItem('josan-ps-kal', an ? '1' : '0'); } catch (e) { /* dann merkt er es sich nur bis zum Neuladen */ } if (an) { S.kalM = ''; frisch = 'frisch'; } tafelR(); if (k) hin(an ? '.vkg button[tabindex="0"]' : '.vtk'); else if (an) { const e = el('.vkal'); if (e) e.scrollIntoView({ block: 'nearest' }); } }
++  function auf(an) { const k = taste(); S.kal = an; ziel = ''; try { localStorage.setItem('josan-ps-kal', an ? '1' : '0'); } catch (e) { /* dann merkt er es sich nur bis zum Neuladen */ } S.kalJ = 0; if (an) { S.kalM = ''; frisch = 'frisch'; } tafelR(); if (k) hin(an ? '.vkg button[tabindex="0"]' : '.vtk'); else if (an) { const e = el('.vkal'); if (e) e.scrollIntoView({ block: 'nearest' }); } }
+   /* Tastatur im Monat: links und rechts der Tag davor und danach, hoch und runter eine Woche, Bild auf und ab ein Monat. Immer nur zu Tagen, an denen etwas steht. */
+   function lauf(t, taste2) {
+     const l = plan().iso, i = l.indexOf(t), ab = z => { const k = l.findIndex(x => x >= z); return k < 0 ? l.length - 1 : k; }, bis = z => { let k = l.length - 1; while (k > 0 && l[k] > z) k--; return k; }, mt = l.map((x, k) => [x, k]).filter(q => q[0].slice(0, 7) === t.slice(0, 7)), gleich = n => plusM(t.slice(0, 7), n) + '-' + t.slice(8);
+@@ -83,17 +99,19 @@ const TAGWAHL = (() => {
+   const zuTag = (x, y) => { const e = document.elementFromPoint(x, y), q = e && e.closest('#tafelR .vkg [data-d]'); return q ? q.dataset.d : ''; };
+   function nimm(t, u) { const [a, b] = sort(t, u); anker = ''; act(`zeitraum:${a}:${b}`); }
+   document.addEventListener('keydown', e => {
++    if (e.target.closest && e.target.closest('.dliste')) return;   /* der Kalender eines Datumsfelds hat seine eigene Tastatur (datumfeld.js) */
+     const k = document.getElementById('vkal'), o = e.target.closest ? e.target.closest('.vtag') : null; if ((!o && !k) || $('fenster').open || e.ctrlKey || e.metaKey || e.altKey) return; const halt = () => { e.preventDefault(); e.stopPropagation(); };
+-    if (e.key === 'Escape' && anker) { halt(); const t0 = anker; anker = ''; ziel = t0; tafelR(); hin(`.vkg [data-t="${t0}"]`); return; } if (e.key === 'Escape' && k) { halt(); const f = !!o; auf(0); if (f) hin('.vtk'); return; } if (!o) return;
++    if (e.key === 'Escape' && anker) { halt(); const t0 = anker; anker = ''; ziel = t0; tafelR(); hin(`.vkg [data-t="${t0}"]`); return; } if (e.key === 'Escape' && k && S.kalJ) { halt(); act('kalmon:' + (S.kalM || (S.verl ? monate()[1] : plan().iso[S.tag].slice(0, 7)))); return; } if (e.key === 'Escape' && k) { halt(); const f = !!o; auf(0); if (f) hin('.vtk'); return; } if (!o) return;
+     const t = e.target.closest('.vkg button'); if (t) { if (/^(Enter| )$/.test(e.key) && anker && anker !== t.dataset.t) { halt(); nimm(anker, t.dataset.t); return; } if (/^(Arrow|Page|Home|End)/.test(e.key)) anker = e.shiftKey ? anker || t.dataset.t : ''; if (lauf(t.dataset.t, e.key)) halt(); return; }
+     if (!e.target.closest('.vtz')) return; if (e.key === 'ArrowDown') { halt(); if (!k) auf(1); hin('.vkg button[tabindex="0"]'); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { halt(); act(e.key === 'ArrowLeft' ? 'tagz' : 'tagw'); }
+   }, true);
+   BEW.push(() => {
+-    Object.assign(ACT, { tagz: () => (davor() >= 0 ? act('tag:' + davor()) : undefined), tagw: () => (danach() < TAGL.length ? act('tag:' + danach()) : undefined), kal: () => auf(S.kal ? 0 : 1), kalm: n => { const [von, bis] = monate(), m = plusM(S.kalM || (S.verl ? bis : plan().iso[S.tag].slice(0, 7)), n); const M0 = S.kalM || (S.verl ? bis : plan().iso[S.tag].slice(0, 7)); S.kalM = m < von ? von : m > bis ? bis : m; if (S.kalM === M0) return; frisch = S.kalM < M0 ? 'vonl' : 'vonr'; ziel = ''; return tafelR(); } });
++    const inJ = () => { const f = document.activeElement; return !!(f && f.closest && f.closest('.vkal')); };
++    Object.assign(ACT, { kalj: n => { const f = inJ(); S.kalJ = +n; tafelR(); if (f) hin('.vkjm.an') || hin('.vkjg button') || hin('.vkf button'); }, kalmon: (n, v, w, s) => { const f = inJ(); S.kalJ = 0; S.kalM = s.slice(7); ziel = ''; frisch = 'frisch'; tafelR(); if (f) hin('.vkj'); }, tagz: () => (davor() >= 0 ? act('tag:' + davor()) : undefined), tagw: () => (danach() < TAGL.length ? act('tag:' + danach()) : undefined), kal: () => auf(S.kal ? 0 : 1), kalm: n => { const [von, bis] = monate(), m = plusM(S.kalM || (S.verl ? bis : plan().iso[S.tag].slice(0, 7)), n); const M0 = S.kalM || (S.verl ? bis : plan().iso[S.tag].slice(0, 7)); S.kalM = m < von ? von : m > bis ? bis : m; if (S.kalM === M0) return; frisch = S.kalM < M0 ? 'vonl' : 'vonr'; ziel = ''; return tafelR(); } });
+     /* Ein Zeitraum: Die Stadt beginnt mit der ersten Änderung des ersten Tags und spielt bis zur letzten des letzten */
+     ACT.zeitraum = (n, v, w) => { const k = taste(), z = zrVon(v, w); if (!z.l.length) { S.zr = null; tafelR(); return toast('An diesen Tagen ist nichts eingetragen.'); } if (v === w) return act('tag:' + z.i[0]); Object.assign(S, { zr: [v, w], verl: 0, vf: z.bau.length ? z.bau[0] : z.l[0].i, ph: 0, spielt: !still && !S.ruhig, haus: '', kalM: v.slice(0, 7) === w.slice(0, 7) ? '' : S.kalM }); tagNach(); malen({ oben: true }); if (k) hin('.vkg button.an'); };
+     /* Ist ein Tag gewählt, zeigt der Kalender seinen Monat und bleibt offen ; mit der Tastatur bleibt man auf dem Tag */
+-    const a = act; act = s => { const w = /^(tag|verl):/.test(s), k = w && S.kal && taste(); if (s === 'los' && S.modus === 1 && !S.live && !S.spielt && zr() && weiter() < 0) { S.vf = (zr().bau[0] ?? zr().l[0].i); S.ph = 0; } if (w) { S.zr = null; anker = ''; S.kalM = ''; ziel = ''; } const r = a(s); if (k && S.modus === 1) hin('.vkg button.an') || hin('.vkf .an'); return r; };
++    const a = act; act = s => { const w = /^(tag|verl):/.test(s), k = w && S.kal && taste(); if (s === 'los' && S.modus === 1 && !S.live && !S.spielt && zr() && weiter() < 0) { S.vf = (zr().bau[0] ?? zr().l[0].i); S.ph = 0; } if (w) { S.zr = null; anker = ''; S.kalM = ''; S.kalJ = 0; ziel = ''; } const r = a(s); if (k && S.modus === 1) hin('.vkg button.an') || hin('.vkf .an'); return r; };
+     /* Der Tag unter der Maus oder unter dem Fokus steht in Worten in der Blase */
+     const R = $('tafelR'), zeig = e => { if (zieht && zieht.an) return; const q = e.target.closest && e.target.closest('.vkg [data-w]'); blase(q, q ? q.dataset.w : ''); };
+     R.addEventListener('mouseover', zeig); R.addEventListener('focusin', e => { if (!anker && e.target.matches(':focus-visible')) zeig(e); }); R.addEventListener('focusout', () => { if (!zieht) blase(null); }); R.addEventListener('mouseleave', () => { if (!zieht) blase(null); });
+@@ -109,6 +127,6 @@ const TAGWAHL = (() => {
+     R.addEventListener('touchend', e => { loesen(); tipp = Date.now(); if (zieht && zieht.f) { if (e.cancelable) e.preventDefault(); stumm = Date.now(); ende(); F0 = null; return; } if (!F0) return; const q = e.changedTouches[0], x = q.clientX - F0[0], y = q.clientY - F0[1]; F0 = null; if (Math.abs(x) > 44 && Math.abs(x) > Math.abs(y) * 1.6) { if (e.cancelable) e.preventDefault(); act('kalm:' + (x < 0 ? 1 : -1)); } });
+     R.addEventListener('touchcancel', () => { loesen(); zieht = null; F0 = null; }); R.addEventListener('contextmenu', e => { if (Date.now() - tipp < 3000 && e.target.closest('.vkg')) e.preventDefault(); });
+   });
+-  return { zeile, plan, auf, zr, zrName, weiter };
++  return { /* lange gedrückt: Der Finger wählt Tage, das Blatt bleibt stehen (blatt.js) */ imZug: () => !!(zieht && zieht.f), zeile, plan, auf, zr, zrName, weiter, MONAT, WT, kwVon, fest, plusM, heute, voll, de };
+ })();
+ window.TAGWAHL = TAGWAHL;
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/vergangen.js b/docs/plan-1217/planspiel-direkt-1223/seite/vergangen.js
+index ffd0bef8008..02f41b9828e 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/vergangen.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/vergangen.js
+@@ -20,7 +20,25 @@ const WOCHE = (() => {
+   const ohneZahl = t => String(t || '').replace(/^[\d.]+ /, '');
+   /* die Schilder: Stunden statt „x von 121“, und keine Zahl von heute an einem Haus */
+   function schildZahl() { const w = W(); document.querySelectorAll('#schilder button.s').forEach(b => { const k = b.dataset.ort, m = /^g(\d)$/.exec(k), e = b.querySelector('em'); if (m && e) { const v = w.bahn && w.bahn[m[1] - 1]; e.textContent = v == null ? (w.bw && w.bw[m[1] - 1] === 'geschlossen' ? 'zu' : '–') : komma(v) + ' Std.'; } else if (e) { if (k === 'bs') e.textContent = (w.bs || []).filter(q => q[1]).length + ''; else e.remove(); } b.title = ohneZahl((O[k] || {}).name); b.setAttribute('aria-label', b.title); }); }
+-  const wahl = () => `<div class="wochz" role="group" aria-label="Woche wählen">${Z().w.map((w, i) => `<button class="${i === S.woche ? 'an' : ''}${w.da ? '' : ' wleer'}" data-do="woche:${i}" title="${titel(w)}${w.da ? '' : ', ' + NG}"${i === S.woche ? ' aria-current="true"' : ''}><small>KW</small>${w.kw}</button>`).reverse().join('')}</div>`;
++  /* Die Woche wählen: dieselbe Zeile und derselbe Monat wie im Verlauf (teile/b8k-tagwahl.js), nur ist hier jede Zeile des Monats ein Knopf für ihre ganze Woche.
++     S.wkal = 1: der Monat ist offen ; S.wkalM: der gezeigte Monat, leer = der Monat, in dem die gewählte Woche liegt (ihr Donnerstag). */
++  const donnerstag = w => plusT(w.von, 3), monVon = () => S.wkalM || donnerstag(W()).slice(0, 7), grenzen = () => { const l = Z().w; return [donnerstag(l[l.length - 1]).slice(0, 7), TAGWAHL.heute().slice(0, 7)]; };
++  const wwort = w => (w.da ? [w.sch == null ? '' : zahl(w.sch, 'Schicht', 'Schichten'), w.std == null ? '' : komma(w.std) + ' Std.'].filter(Boolean).join(', ') || 'gelesen' : NG), pf = (tun, t, l, zu) => `<button class="vtp${l}" data-do="${tun}" title="${t}" aria-label="${t}"${zu ? ' disabled' : ''}>${ico('next')}</button>`;
++  function monatW() {
++    const m = monVon(), [j, k] = m.split('-').map(Number), [von, bis] = grenzen(), H = TAGWAHL.heute(), e = m + '-01', l = plusT(TAGWAHL.plusM(m, 1) + '-01', -1), start = plusT(e, -((new Date(e + 'T12:00:00Z').getUTCDay() + 6) % 7)), z = [];
++    for (let t = start; t <= l; t = plusT(t, 7)) {
++      const i = Z().w.findIndex(w => w.von === t), w = Z().w[i], so = plusT(t, 6), jetzt = t <= H && H <= so, tage = Array.from({ length: 7 }, (_, q) => { const d = plusT(t, q); return `<span class="${d.slice(0, 7) === m ? '' : 'aussen'}${q > 4 ? ' we' : ''}${TAGWAHL.fest(d) ? ' fest' : ''}${d === H ? ' heute' : ''}">${+d.slice(8)}</span>`; }).join(''), kw = TAGWAHL.kwVon(t);
++      z.push(w ? `<button class="wkr${i === S.woche ? ' an' : ''}${w.da ? '' : ' wleer'}" data-do="woche:${i}" data-w="${t}" title="${titel(w)}: ${wwort(w)}" aria-label="${titel(w)}: ${wwort(w)}"${i === S.woche ? ' aria-current="true"' : ''}><small>${kw}</small>${tage}</button>`
++        : jetzt ? `<button class="wkr wjetzt" data-do="wochZu" data-w="${t}" title="Diese Woche: zurück zu Jetzt" aria-label="Diese Woche, KW ${kw}: zurück zu Jetzt"><small>${kw}</small>${tage}</button>` : `<div class="wkr waus" title="${t > H ? 'kommt noch' : NG}"><small>${kw}</small>${tage}</div>`);
++    }
++    const mpf = (n, t, zu, c) => pf('wkalm:' + n, t, c, zu); return `<div class="vkal wkal" id="wkal" role="group" aria-label="Woche im Kalender wählen"><div class="vkk"><b aria-live="polite">${TAGWAHL.MONAT[k - 1]} <span>${j}</span></b>${mpf(-1, 'Monat davor', m <= von, ' l')}${mpf(1, 'Monat danach', m >= bis, '')}</div><div class="wkk" aria-hidden="true"><small>KW</small>${TAGWAHL.WT.map(t => `<small>${t}</small>`).join('')}</div>${z.join('')}<p class="vkh">Eine Zeile ist eine Woche. Gelesen sind die letzten ${Z().w.length} Wochen.</p></div>`;
++  }
++  const wahl = () => { const w = W(), n = S.woche, zurueckT = n ? titel(Z().w[n - 1]) : 'Zurück zu Jetzt', davor = Z().w[n + 1]; return `<div class="vtag${S.wkal ? ' auf' : ''}"><div class="vtz" role="group" aria-label="Woche wählen">${pf('woche:' + (n + 1), davor ? 'Woche davor: ' + titel(davor) : 'Weiter zurück ist nichts gelesen', ' l', !davor)}<button class="vtn" data-do="wkal" title="${S.wkal ? 'Kalender schließen' : 'Eine andere Woche wählen'}"><b>KW ${w.kw}</b><span>${kurzT(w.von)} bis ${deT2(w.bis)}</span></button>${pf(n ? 'woche:' + (n - 1) : 'wochZu', n ? 'Woche danach: ' + zurueckT : zurueckT, '')}<i></i><button class="vtk${S.wkal ? ' an' : ''}" data-do="wkal" aria-expanded="${!!S.wkal}" aria-controls="wkal" title="${S.wkal ? 'Kalender schließen' : 'Kalender öffnen'}" aria-label="${S.wkal ? 'Kalender schließen' : 'Kalender öffnen'}">${ico(S.wkal ? 'close' : 'cal')}</button></div>${S.wkal ? monatW() : ''}</div>`; };
++  /* Nach einem Tastendruck bleibt der Fokus dort, wo er war: auf der Woche, auf dem Pfeil, auf dem Knopf mit dem Kalender */
++  const neu = (tu, wohin) => { const f = document.activeElement, da = !!(f && f.closest && f.closest('#tafelR .vtag')); tu(); if (da) { const e = document.querySelector('#tafelR ' + wohin); if (e) e.focus({ preventScroll: true }); } };
++  const kal = () => neu(() => { S.wkal = S.wkal ? 0 : 1; S.wkalM = ''; tafelR(); }, '.vtk'), kalm = n => neu(() => { const [von, bis] = grenzen(), m = TAGWAHL.plusM(monVon(), n); S.wkalM = m < von ? von : m > bis ? bis : m; tafelR(); }, `[data-do="wkalm:${n}"]:not(:disabled),#tafelR .vtk`);
++  document.addEventListener('keydown', e => { if (!W() || e.ctrlKey || e.metaKey || e.altKey || $('fenster').open) return; const r = e.target.closest && e.target.closest('.wkal'); if (e.key === 'Escape' && S.wkal && e.target.closest && e.target.closest('.vtag')) { e.preventDefault(); e.stopPropagation(); kal(); return; }
++    const z = r && e.target.closest('button.wkr'); if (!z || !/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); e.stopPropagation(); const l = [...r.querySelectorAll('button.wkr')], q = l[l.indexOf(z) + (e.key === 'ArrowUp' ? -1 : 1)]; if (q) return q.focus(); kalm(e.key === 'ArrowUp' ? -1 : 1); const k = [...document.querySelectorAll('#tafelR button.wkr')].filter(x => (e.key === 'ArrowUp' ? x.dataset.w < z.dataset.w : x.dataset.w > z.dataset.w)); const d = e.key === 'ArrowUp' ? k[k.length - 1] : k[0]; if (d) d.focus(); }, true);
+   const zahlen = w => `<div class="kz4">${[['Schichten', w.sch], ['Stunden', w.std], ['Personen', w.leute], ['Einträge', w.ev ? w.ev.n : null]].map(([n, v]) => `<div class="kz" style="--t:${C.blau}"><b>${v == null ? '–' : komma(v)}</b><small>${n}${v == null ? ', ' + NG : ''}</small></div>`).join('')}</div>`;
+   const bahnT = w => `<h3>Weg der Stunde</h3>${!w.bahn ? `<p>Die Stunden dieser Woche sind ${NG}.</p>` : `<div class="wegz">${w.bahn.map((v, i) => `<span style="--t:${v == null ? C.soft : C.blau}"><i>${i + 1}</i><b>${BN[i]}</b><small>${v == null ? (w.bw[i] === 'geschlossen' ? 'geschlossen, gehört zum Lohn' : NG) : komma(v) + ' Std.'}</small></span>`).join('')}</div>`}`;
+   const bsT = q => `<button class="log oz lauf" style="--t:${TC[q[3]]}" data-do="wochWo:${nr.has(q[0]) ? 'bs.' + nr.get(q[0]) : ''}"><i class="pkt" style="color:${TC[q[3]]}"></i><span>${E(q[0])}<br><small>${zahl(q[1], 'Schicht', 'Schichten')}, ${komma(q[2])} Std. · ${ZW[q[3]]}</small></span></button>`;
+@@ -36,7 +54,7 @@ const WOCHE = (() => {
+     return teil(`<h2>${E(name)}</h2>${h}${zu}`);
+   }
+   function tafel() {
+-    const w = W(), kopf0 = teil(`${chip('Vergangenheit', C.blau)}<h2>${titel(w)}</h2><p>Die ganze Stadt zeigt diese Woche, nur zum Lesen. Gehandelt wird immer in „Jetzt“.</p>${wahl()}<div class="paar">${kn('woche:' + Math.min(Z().w.length - 1, S.woche + 1), 'Woche davor', 'undo', 'neben', S.woche >= Z().w.length - 1 ? 'disabled' : '')}${kn(S.woche ? 'woche:' + (S.woche - 1) : 'wochZu', S.woche ? 'Woche danach' : 'Zurück zu Jetzt', 'next', 'neben')}</div>`);
++    const w = W(), kopf0 = teil(`${chip('Vergangenheit', C.blau)}<h2>${titel(w)}</h2><p>Die ganze Stadt zeigt diese Woche, nur zum Lesen. Gehandelt wird immer in „Jetzt“.</p>${wahl()}`);
+     if (S.wo) return kopf0 + ortT(w) + `<div class="tun">${kn('wochZu', 'Zurück zu Jetzt', 'live')}</div>`;
+     const bs = (w.bs || []).filter(q => q[1]);
+     return kopf0 + teil((w.da ? '' : `<p class="hinw zwarn">${ico('warn')}<span>${E(w.weil)}</span></p>`) + zahlen(w) + bahnT(w)) + teil(`<h3>Baustellen</h3>${!w.bs ? `<p>Für diese Woche ${NG}.</p>` : bs.length ? bs.map(bsT).join('') : '<p>In dieser Woche war keine Schicht geplant.</p>'}`, 'eng fuell')
+@@ -44,10 +62,10 @@ const WOCHE = (() => {
+       + (w.ng.length ? `<p class="kleinp wochng">Für diese Woche ${NG}: ${E(w.ng.join(', '))}.</p>` : '') + `<div class="tun">${kn('wochZu', 'Zurück zu Jetzt', 'live')}</div>`;
+   }
+   const tagIn = (w, i) => new Date(Date.parse(w.von + 'T12:00:00Z') + i * 864e5).toISOString().slice(0, 10);
+-  function geh2(i) { if (!Z() || !Z().w[i]) return toast('Vergangene Wochen: ' + NG + '.'); zuF(); if (S.woche == null) { if (S.tour) { S.tour = null; tourKopf(); } S.live = null; S.folgen = 0; S.auto = 0; S.einst = ''; S.spielt = false; } S.haus = ''; S.ding = ''; S.woche = i; $('rahmen').classList.add('wochan'); leute(); kopf(); malen({ alles: true, oben: true }); }
++  function geh2(i) { if (!Z() || !Z().w[i]) return toast('Vergangene Wochen: ' + NG + '.'); zuF(); if (S.woche == null) { if (S.tour) { S.tour = null; tourKopf(); } S.live = null; S.folgen = 0; S.auto = 0; S.einst = ''; S.spielt = false; } S.haus = ''; S.ding = ''; if (S.woche == null) S.wkal = 0; S.woche = i; S.wkalM = ''; $('rahmen').classList.add('wochan'); leute(); kopf(); malen({ alles: true, oben: true }); }
+   function zurueck(still2) { if (S.woche == null) return; S.woche = null; S.wo = ''; $('rahmen').classList.remove('wochan'); leute(); if (!still2) modus(0); }
+   const werteT = () => { const w = W(); $('werte').innerHTML = [['Woche', 'KW ' + w.kw, C.blau], ['Schichten', w.sch == null ? '–' : w.sch, C.ink], ['Stunden', w.std == null ? '–' : komma(w.std), C.ink]].map(([n, v, c]) => `<button class="wert" data-do="wochWo:" title="${titel(w)}"><small>${n}</small><b style="color:${c}">${v}</b></button>`).join(''); };
+-  return { an: () => !!W(), da: () => !!Z(), mit, sz, schildZahl, tafel, geh: geh2, zurueck, werte: werteT, w: W, titel, setzen(neu) { if (typeof ZUSATZ !== 'undefined' && ZUSATZ) ZUSATZ.woche = neu || null; if (S.woche != null) { if (!W()) zurueck(); else malen({ alles: true }); } } };
++  return { kal, kalm, an: () => !!W(), da: () => !!Z(), mit, sz, schildZahl, tafel, geh: geh2, zurueck, werte: werteT, w: W, titel, setzen(neu) { if (typeof ZUSATZ !== 'undefined' && ZUSATZ) ZUSATZ.woche = neu || null; if (S.woche != null) { if (!W()) zurueck(); else malen({ alles: true }); } } };
+ })();
+ /* Der letzte Besuch: Wer innerhalb einer halben Stunde neu lädt, ist noch beim selben Besuch */
+ const BESUCH = (() => {
+@@ -69,5 +87,5 @@ const BESUCH = (() => {
+   act = s => { if (WOCHE.an() && RAUS.has(s.split(':')[0])) WOCHE.zurueck(1); if (s === 'modus:1' && S.modus !== 1 && S.vf === NF - 1) S.vf = VERLAUFK.anfang(); return g(s); };   /* der Verlauf öffnet am letzten Tag, an dem sich auf einer Baustelle etwas geändert hat */
+   pVerlauf = () => { let t = h(); t = t.replace('<!--davor-->', WOCHE.da() ? '<button data-do="woche:0">Wochen davor</button>' : ''); return t.replace('<!--besuch-->', () => (BESUCH.neu().length ? BESUCH.zeile() : '')).replace('<!--besuch2-->', () => (BESUCH.neu().length ? '' : BESUCH.zeile())); }; }
+ TAFEL.unshift([() => WOCHE.an() && !S.haus && !S.einst, () => WOCHE.tafel()]); SIGX.push(() => (WOCHE.an() ? 'W' + S.woche + (S.wo || '') : ''));
+-BEW.push(() => { Object.assign(ACT, { woche: n => WOCHE.geh(n), wochZu: () => WOCHE.zurueck(), wochWo: (n, v, w, s) => { S.wo = s.slice(7); malen({ alles: true, oben: true }); }, besuch: () => BESUCH.zeig() }); if (WOCHE.da()) LEGX.push(({ pk }) => `<h3 class="grp">Vergangene Wochen</h3><div class="lg">${pk(C.mint, 'Fertig', 'Jede Schicht der Baustelle ist gearbeitet, ihr Leistungsnachweis angenommen.')}${pk(C.gelb, 'Noch offen', 'Etwas fehlt noch, zum Beispiel ein Leistungsnachweis.')}${pk(C.rot, 'Nicht gearbeitet', 'Bei mindestens einer Schicht steht: nicht durchgeführt.')}</div>`); });
++BEW.push(() => { Object.assign(ACT, { woche: n => { const f = document.activeElement, k = f && f.closest && f.closest('#tafelR .vtag') ? (f.closest('.wkr') ? 1 : 2) : 0; WOCHE.geh(n); if (k) { const e = document.querySelector(k === 1 ? '#tafelR .wkr.an' : '#tafelR .vtk'); if (e) e.focus({ preventScroll: true }); } }, wkal: () => WOCHE.kal(), wkalm: n => WOCHE.kalm(n), wochZu: () => WOCHE.zurueck(), wochWo: (n, v, w, s) => { S.wo = s.slice(7); malen({ alles: true, oben: true }); }, besuch: () => BESUCH.zeig() }); if (WOCHE.da()) LEGX.push(({ pk }) => `<h3 class="grp">Vergangene Wochen</h3><div class="lg">${pk(C.mint, 'Fertig', 'Jede Schicht der Baustelle ist gearbeitet, ihr Leistungsnachweis angenommen.')}${pk(C.gelb, 'Noch offen', 'Etwas fehlt noch, zum Beispiel ein Leistungsnachweis.')}${pk(C.rot, 'Nicht gearbeitet', 'Bei mindestens einer Schicht steht: nicht durchgeführt.')}</div>`); });
+ window.WOCHE = WOCHE; window.BESUCH = BESUCH;
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/wahlknopf.js b/docs/plan-1217/planspiel-direkt-1223/seite/wahlknopf.js
+index fbcd847d5d5..4be59fea0e1 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/wahlknopf.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/wahlknopf.js
+@@ -23,12 +23,12 @@ const WAHLK = (() => {
+   function nimm(i) { const s = SEL, id = KN.id, o = s.options[i]; if (!o || o.disabled) return; const neu = s.selectedIndex !== i; zu(true); if (!neu) return; s.selectedIndex = i; schreib(s); s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true })); ruesten(); const k = document.getElementById(id); if (k && document.activeElement !== k) k.focus({ preventScroll: true }); }
+   function ruesten() { for (const s of [...alle]) if (!knopf(s)) ruest(s); else schreib(s); /* Eine Rechnung ist fertig und das Blatt neu gezeichnet: Die offene Liste bleibt und gehört zum neuen Knopf, wenn er dieselbe Auswahl hat */
+     if (L && !KN.isConnected) { const k = document.getElementById(KN.id), s = k && k.nextElementSibling; if (s && s.options.length === SEL.options.length && [...s.options].every((o, i) => o.value === SEL.options[i].value)) { KN = k; SEL = s; k.setAttribute('aria-expanded', 'true'); setz(); } else zu(); } }
+-  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.wknopf'); if (b) { e.preventDefault(); e.stopPropagation(); if (L && KN === b) zu(true); else auf(b.nextElementSibling); return; } if (!L) return; const o = e.target.closest('.wliste [role=option]'); if (o) { e.preventDefault(); e.stopPropagation(); nimm(+o.dataset.i); } }, true);
++  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.wknopf:not(.dknopf)'); if (b) { e.preventDefault(); e.stopPropagation(); if (L && KN === b) zu(true); else auf(b.nextElementSibling); return; } if (!L) return; const o = e.target.closest('.wliste [role=option]'); if (o) { e.preventDefault(); e.stopPropagation(); nimm(+o.dataset.i); } }, true);
+   document.addEventListener('pointerdown', e => { if (L && !L.contains(e.target) && !KN.contains(e.target)) zu(); }, true);
+   document.addEventListener('mousemove', e => { const o = L && e.target.closest && e.target.closest('.wliste [role=option]:not([aria-disabled=true])'); if (o && !o.classList.contains('da')) zeig(o, false); });
+   document.addEventListener('keydown', e => {
+     if (e.ctrlKey || e.metaKey || e.altKey) return; const halt = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+-    if (!L) { const b = e.target.closest && e.target.closest('.wknopf'); if (b && /^Arrow(Up|Down)$/.test(e.key)) { halt(); auf(b.nextElementSibling); } return; }
++    if (!L) { const b = e.target.closest && e.target.closest('.wknopf:not(.dknopf)'); if (b && /^Arrow(Up|Down)$/.test(e.key)) { halt(); auf(b.nextElementSibling); } return; }
+     if (e.key === 'Tab') { zu(true); return; } if (e.key === 'Escape') { halt(); zu(true); return; } const f = feld(), l = eintraege(), i = l.findIndex(x => +x.dataset.i === an);
+     if (e.key === 'Enter' || (e.key === ' ' && document.activeElement !== f)) { halt(); if (an >= 0) nimm(an); return; }
+     const z = { ArrowDown: Math.min(l.length - 1, i + 1), ArrowUp: Math.max(0, i - 1), PageDown: Math.min(l.length - 1, i + 8), PageUp: Math.max(0, i - 8), ...(document.activeElement === f ? {} : { Home: 0, End: l.length - 1 }) }[e.key]; if (z != null) { halt(); zeig(l[z]); return; }

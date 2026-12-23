@@ -568,3 +568,34 @@ Non fait : clé éteinte contre la production ; temps avec appareil ralenti.
 - Rouge : Teamleiter « Nachweis öffnen » après « Status der Aufgabe setzen » (A2).
 - Rouge : « Bestätigte Schichten ohne Leistungsnachweis », Direction : 3 si elle ouvre la première ou après Teamleiter et QM ; 9 après Unterkunft, Lohn, Einsatzleiter ou Verwaltung (Z0).
 - À trancher : Verwaltung a une cinquantaine de cartes séparées « Vor dem Einsatz fehlt ein Pflicht-Nachweis », presque identiques ; les autres profils une seule, « 56 ».
+
+### c4/h98-konto-1223 @ 07bb8ea76f3, clé allumée
+
+- Les trois défauts sont corrigés : Pflichten 56 partout (19 types), Teamleiter « Nachweis öffnen », Einsatzleiter « Antrag öffnen » ; 360 et 1440.
+- Boutons : 5 profils en 360, 3 en 1440, aucun rouge. Page du Mitarbeiter : pas jugée ici.
+- Première carte lente, processeur ×4 : Teamleiter 3,6–3,7 s, Lohn 3,5 s, seulement sans résultat gardé pour ce compte (première fois ou plus de 24 h) ; sinon 0,8 s. Temps : démarrage du calcul environ 1 s, lectures 1,3 s (26 sur 68 pour le Verlauf entier), calcul 0,6 s. Donné à K11. Outil : `zwilling-wo.mjs`.
+- Rouge : « Bestätigte Schichten ohne Leistungsnachweis » 3 ou 9 selon l'ordre (Z0).
+
+### Ordre du Chef de 19:40 : l'« avant », sur 593ffaf6b8b
+
+Clés `zwilling:nach_planspiel_1223`, `zwilling:entscheidungen_einsatzleitung_1223`, `josan:zwilling_eins_1223` allumées ; données inventées ; pris le soir (« Guten Abend »). Mots = premier écran. Choses = cartes vues en entier sans défiler, sur les cartes de la page.
+
+| Profil | Écran | Mots 360 | Haut 360 | Choses 360 | Mots 1440 | Haut 1440 | Choses 1440 |
+|---|---|---|---|---|---|---|---|
+| Direction | Lage | 77 | 5405 | 1 sur 10 | 363 | 2991 | 3 sur 10 |
+| Direction | Mein digitaler Zwilling | 76 | 4618 | 2 sur 10 | 133 | 3199 | 4 sur 10 |
+| Direction | Entscheidungen | 133 | 1914 | – | 322 | 1256 | – |
+| Direction | Abläufe | 101 | 3025 | 0 sur 8 | 255 | 1800 | 2 sur 8 |
+| Einsatzleitung | Lage | 77 | 4013 | 1 sur 5 | 362 | 2103 | 4 sur 5 |
+| Einsatzleitung | Mein digitaler Zwilling | 77 | 2463 | 2 sur 5 | 131 | 1856 | 4 sur 5 |
+| Einsatzleitung | Entscheidungen | 134 | 1934 | – | 344 | 1207 | – |
+| Verwaltung | Lage | 95 | 3781 | 1 sur 5 | 370 | 1993 | 3 sur 5 |
+| Verwaltung | Mein digitaler Zwilling | 90 | 2676 | 2 sur 5 | 171 | 1935 | 4 sur 5 |
+| QM | Lage | 72 | 3991 | 2 sur 5 | 358 | 2031 | 4 sur 5 |
+| QM | Mein digitaler Zwilling | 78 | 2410 | 2 sur 5 | 155 | 1814 | 4 sur 5 |
+| QM | Entscheidungen | 134 | 1929 | – | 346 | 1251 | – |
+
+Pas d'accès : Abläufe chez Einsatzleitung, Verwaltung, QM ; Entscheidungen chez Verwaltung. Une carte fait 192 à 291 px en 360. Entscheidungen : la page n'a pas de cartes comptables, seulement mots et hauteur.
+Images : branche c4/direkt-abnahme3-1223, `scripts/planspiel-direkt-wege-1223/bilder-vorher-1940/`. Outil : `lage-platz.mjs`. Gestes : en cours.
+
+« 3 ou 9 » : 5153e2e0069 est bon (3 dans tous les ordres essayés), mais il n'est pas dans 593ffaf6b8b, qui dit encore 9 après Lohn.
