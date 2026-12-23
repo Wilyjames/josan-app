@@ -847,7 +847,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
               montant PROPOSE au lieu du montant LIBERE. La clef porte donc ce
               qui change ces valeurs : le statut et le montant libere. */}
           {g.eintraege.map((a) => (
-            <Kurz key={`${a.id}:${a.status}:${a.betragFreigegeben == null ? "-" : a.betragFreigegeben}`} {...anfrageZeile(a, entfallen.get(a.id))}><AnfrageKarte
+            <Kurz key={a.id} {...anfrageZeile(a, entfallen.get(a.id))}><AnfrageKarte key={`${a.id}:${a.status}:${a.betragFreigegeben == null ? "-" : a.betragFreigegeben}`}
               a={a} fahrzeuge={fahrzeuge} alleAnfragen={sortiert} fahrzeugPlan={a.status === "eingereicht" ? fahrzeugGeplant(a, weeks) : null}
               entfaellt={entfallen.get(a.id) || null}
               annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast} fahrerDaten={fahrerDaten}

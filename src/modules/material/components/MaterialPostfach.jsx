@@ -19,7 +19,7 @@ import { MAT_REITER_LABEL } from "../matBereiche.js"; import { Kurz } from "../.
 const datumDe = (t) => (t ? `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(2, 4)}` : "");
 
 export default function MaterialPostfach({ mat = {}, engpass = null, weeks = [], stammdaten = null, drole = "", onOeffnen }) {
-  const [offen, setOffen] = useState(platzAn);
+  const [offen, setOffen] = useState(platzAn());
   const heute = mieteHeute();
   const geld = mieteGeldSicht(drole);
   const projekte = useProjekteFuerEnde();   // 14.11 · train 42 : AUS → null, rien n'est lu
