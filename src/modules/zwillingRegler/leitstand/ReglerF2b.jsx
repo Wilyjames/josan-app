@@ -30,7 +30,7 @@ import { HebelRejeu } from "../q6/HebelRejeu.jsx";
 import { q1SollOptionen } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213, fusion F2B) ; AUS : {}
 import { q2An } from "../q2/schalter.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js";   // Z1 Q2 ligne 61 (fusion F2B)
 import WeitereStellschrauben from "./WeitereStellschrauben.jsx";   // HF1 ligne 12 (fusion F2B)
-import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpErst, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZpLeer, ZpFehler, ZpMeldung, ZpFuss } from "../premium/Teile.jsx"; import { glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:glossar_1216) ; AUS : tel quel */
+import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpErst, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZpLeer, ZpFehler, ZpMeldung, ZpFuss } from "../premium/Teile.jsx"; import { glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:glossar_1216) ; AUS : tel quel */ import { planspielRechteAn } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../NurAnsehen.jsx";
 
 const zahl = (x, n = 1) => (x == null ? null : new Intl.NumberFormat("de-DE", { maximumFractionDigits: n }).format(x));
 const pz = (a) => (a == null ? null : zahl(a * 100));
@@ -86,7 +86,7 @@ export function LernenKarte({ lernen, darf = false, onSoll = null, laeuft = fals
       {lernen.sollVorschlag != null ? (
         <ZpErst ueber="Vorschlag des Zwillings" titel={`${tt("Neues Gesamt-Soll")}: ${pz(lernen.sollVorschlag)} %`}
           grund={`${tt("Median der letzten")} ${lernen.sollWochen} ${tt("abgeschlossenen Wochen")} · ${tt("gilt erst, wenn die Leitung es übernimmt")}`}
-          knopf={<ZpAktion data-geste="lernen-soll" disabled={!darf || laeuft || !onSoll} title={!darf ? tt("Nur die Leitung legt das Soll fest.") : undefined} onClick={() => onSoll && onSoll(lernen.sollVorschlag)}>{tt("Als Gesamt-Soll übernehmen")}</ZpAktion>} />
+          knopf={!darf && planspielRechteAn() ? <NurAnsehen /> : <ZpAktion data-geste="lernen-soll" disabled={!darf || laeuft || !onSoll} title={!darf ? tt("Nur die Leitung legt das Soll fest.") : undefined} onClick={() => onSoll && onSoll(lernen.sollVorschlag)}>{tt("Als Gesamt-Soll übernehmen")}</ZpAktion>} />
       ) : <ZpLeer neutral titel={tt("Noch kein neues Gesamt-Soll")} text={tt("Dafür braucht der Zwilling zwei abgeschlossene Wochen mit gemessenem Bilanz-Glied.")} />}
     </ZpKarte>
   );
@@ -107,7 +107,7 @@ export function GliederVoll({ daten, parameter = {}, lesen = null, zuFrist = () 
   const anteile = useMemo(() => anteileAusHistorie(ls && ls.historie ? ls.historie.zeilen : []), [ls]);
   const soll = useMemo(() => sollJeGliederVoll(ls && ls.soll ? ls.soll.soll : [], anteile, q1SollOptionen(ls, heute)), [ls, anteile, heute]);   // Q1 #55/195 : rangs 2 et 3 (clé AUS : {})
   const lernen = useMemo(() => (lernRoh == null ? null : lernRoh.fehler ? lernRoh : lernenMonat(lernRoh)), [lernRoh]);
-  const darf = !!(daten && daten.darf_regeln === true);
+  const darf = planspielRechteAn() ? !!(ls && ls.soll && ls.soll.darf_regeln === true) : !!(daten && daten.darf_regeln === true);   // RECHTE-1223 : le Gesamt-Soll selon la marque de sa lecture
   const uebersicht = useMemo(() => {
     let unter = 0, gemessen = 0, abstand = null, glied = null;
     for (const g of GLIEDER.filter((x) => x.nr > 1)) {

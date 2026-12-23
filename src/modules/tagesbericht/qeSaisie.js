@@ -4,7 +4,7 @@
 //  « Fertig » se lit sur la réponse IDEMPOTENTE du serveur elle-même : aucune lecture neuve. Aucun uuid n'est affiché.
 // ============================================================
 
-export const QE_TEXT = Object.freeze({
+import { nurAnsehen } from "../../lib/planspielRecht1223.js"; export const QE_TEXT = Object.freeze({
   knopf: "Q-E anlegen (12 Aufgaben, 5 Abläufe, 3 Ergänzungen)",
   fertig: "Q-E angelegt",
   frage: "Jetzt anlegen: 12 Aufgaben im Stamm (mit ihren Fristen), 5 neue Abläufe und je einen letzten Schritt in 3 bestehenden Abläufen (neue Version; laufende Abläufe bleiben unverändert). Bereits Vorhandenes wird nicht überschrieben.",
@@ -28,7 +28,7 @@ const UUID = /[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}/g
 export function qeFehlerText(r) {
   const code = r && r.code != null ? String(r.code) : "";
   if (code === "55000") return QE_TEXT.aus;
-  if (code === "42501") return QE_TEXT.kein_recht;
+  if (code === "42501") return nurAnsehen(QE_TEXT.kein_recht);
   if (code === "22023") {
     const was = String((r && r.fehler) || "").replace(UUID, "").replace(/^Q-E:\s*/, "").trim();
     return was ? `${QE_TEXT.vorbedingung} (${was})` : QE_TEXT.vorbedingung;
