@@ -87,7 +87,7 @@ const MA_APP = Object.freeze([
 ]);
 // S5-LAGE (23.12, c4/ln-offen-beendet-1223) : SANS clé, l'alarme « LN fehlt » ne compte que les Schichten finies ; prouvé par ln/__tests__/coquille-app-lnoffen et ln-schicht-beendet-1223.
 const LN_APP = Object.freeze([
-  Object.freeze(["lnRecMitInhalt, lnSchichtBeendet }", "lnRecMitInhalt }"]),
+  Object.freeze([" import { lnSchichtBeendet } from \"../modules/ln/logic.js\";", ""]),
   Object.freeze(["if(!lnSchichtBeendet(D,dayDate(week.monday,d)))continue;", ""]),
 ]);
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
