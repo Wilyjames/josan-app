@@ -568,3 +568,10 @@ Non fait : clé éteinte contre la production ; temps avec appareil ralenti.
 - Rouge : Teamleiter « Nachweis öffnen » après « Status der Aufgabe setzen » (A2).
 - Rouge : « Bestätigte Schichten ohne Leistungsnachweis », Direction : 3 si elle ouvre la première ou après Teamleiter et QM ; 9 après Unterkunft, Lohn, Einsatzleiter ou Verwaltung (Z0).
 - À trancher : Verwaltung a une cinquantaine de cartes séparées « Vor dem Einsatz fehlt ein Pflicht-Nachweis », presque identiques ; les autres profils une seule, « 56 ».
+
+### c4/h98-konto-1223 @ 07bb8ea76f3, clé allumée
+
+- Les trois défauts sont corrigés : Pflichten 56 partout (19 types), Teamleiter « Nachweis öffnen », Einsatzleiter « Antrag öffnen » ; 360 et 1440.
+- Boutons : 5 profils en 360, 3 en 1440, aucun rouge. Page du Mitarbeiter : pas jugée ici.
+- Première carte lente, processeur ×4 : Teamleiter 3,6–3,7 s, Lohn 3,5 s, seulement sans résultat gardé pour ce compte (première fois ou plus de 24 h) ; sinon 0,8 s. Temps : démarrage du calcul environ 1 s, lectures 1,3 s (26 sur 68 pour le Verlauf entier), calcul 0,6 s. Donné à K11. Outil : `zwilling-wo.mjs`.
+- Rouge : « Bestätigte Schichten ohne Leistungsnachweis » 3 ou 9 selon l'ordre (Z0).
