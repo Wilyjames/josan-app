@@ -26,4 +26,8 @@ describe('direkt · motoren (1 bis 5)', () => {
     const { K, schlecht } = await spiele([teil], { VORG: null, ROH: null, KRISEECHT: null, WO: { welt: null }, Q: {}, SCHWACH: { wert: null, grund: 'Der Wochenplan ist nicht gelesen.', welt: null }, BAU: {}, VORSCHLAG: { gelesen: false, grund: 'Der Wochenplan ist nicht gelesen.', lage: null, optionen: [], nichtGelesen: [] } })
     expect(schlecht).toEqual([]); expect(e(K, 'folgen')).toMatchObject({ ereignisse: null, vorgaenge: null, nichtGelesen: ['Folgen der Ereignisse: nicht gelesen'] }); expect(e(K, 'geht')).toMatchObject({ satz: 'Der Wochenplan ist nicht gelesen.', schichten: null, stunden: null, sicher: null }); expect(e(K, 'halt')).toMatchObject({ geprueft: null, satz: 'Der Wochenplan ist nicht gelesen.' }); expect(e(K, 'plan').krise.satz).toBe('Nicht gelesen.')
   })
+  it('eine Woche ohne Schicht ist nicht „voll besetzt“', async () => {
+    const V = { ueberblick: 'Diese Woche ist jede Stunde besetzt. Nichts zu tun.', lage: { danach: { schichten: 0, schichtenOffen: 0, minutenGedeckt: 0, minutenZuBestaetigen: 0 } } }, { K } = await spiele([teil], { VORSCHLAG: V })
+    expect(e(K, 'geht').satz).toMatch(/noch keine Schicht im Plan/); expect(e(K, 'plan').satz).toBe(e(K, 'geht').satz)
+  })
 })
