@@ -159,7 +159,7 @@ export const ECHTZEIT_KARTE = {
   "state:anschlaege": [["alle-profil"],["anschlaege"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["lohn"]],
   "state:anschlag_lesungen": [["alle-profil"],["anschlaege"],["chat-unread"],["datencenter"],["dokumente"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["lohn"]],
   "state:antraege": [["abschluss"],["antraege"],["dateien"],["datencenter"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["ketten"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["planungsfaelle"],["projekte"],["qualis"],["sonstige_antraege"],["statistik"],["unterkunft"],["verwaltung"],["zeitbefund"],["zwilling-ma"]],
-  "state:anwesen": [["bestaetigung"],["lohn"],["lohnkosten"],["planungsfaelle"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
+  "state:anwesen": [["bestaetigung"],["lohn"],["lohnkosten"],["planungsfaelle"],["team-alle"],["team-gruppen-meine"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
   "state:auditmappen": [["auditmappen"]],
   "state:aufgabenerinnerung": [["ketten"],["koordination"]],
   "state:aufgabenerinnerung-zurueck": [["ketten"],["koordination"]],
@@ -300,6 +300,7 @@ export const ECHTZEIT_KARTE_PRAEFIX = {
 export const ECHTZEIT_OHNE_LESER = [
   "app:demoglobal",
   "app:fix_tranche3_1208",
+  "app:installieren_menue_1223",
   "app:planspiel-1215:motor",
   "app:planspiel-1215:seite",
   "app:ui",

@@ -282,7 +282,7 @@ export default function MaDokument({
   if (!gabarit) return (
     <Leer anker="ma-dokument-ohne-vorlage"
       text="Für dieses Dokument ist keine Vorlage hinterlegt."
-      grund="Ohne Vorlage lässt es sich weder anzeigen noch als PDF ausgeben."
+      grund="Es lässt sich hier nicht anzeigen. Bitte schreib der Disposition im Team."
       onSchliessen={onSchliessen} />);
 
   // La pièce se fabrique à la volée, dans l'appareil : elle n'écrit rien.
@@ -487,7 +487,7 @@ export default function MaDokument({
               {` · ${tt("erfasst am")} ${zeitText(g.gesteAm) || tt("nicht bekannt")}`}
             </li>))}
         </ul>}
-      <DokumentAnsicht
+      <DokumentAnsicht einfach
         dokument={dokument} kette={kette} gabarit={gabarit}
         /* Un Mitarbeiter ne réécrit pas un document : ni champ, ni version, ni
            état. Ces trois-là ne sont pas « oubliés », ils sont refusés. */

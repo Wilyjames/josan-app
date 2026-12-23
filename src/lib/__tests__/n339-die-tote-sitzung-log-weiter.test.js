@@ -396,8 +396,7 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
   });
 
   it("⑱ `backendFlag.js` reçoit enfin l'erreur qu'il ne destructurait pas", () => {
-    // 23.12.2026 : `mitFrist` borne la lecture à 30 s ; la réponse et son erreur sont destructurées comme avant.
-    expect(FLAG).toMatch(/const \{ data, error, status \} = await (?:mitFrist\()?supabase\.from\("app_config"\)/);
+    expect(FLAG).toMatch(/const \{ data, error, status \} = await supabase\.from\("app_config"\)/);
     expect(FLAG).toMatch(/istSitzungTot\(error, status\)/);
   });
 
@@ -419,11 +418,16 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
     // 06.11.2026, H2-ter · 4 (h2-mineurs-reprise) : `teilFusion` (fin du fichier) relit la clé
     // avant la fusion à trois voies d'une part. Il n'attrape rien : il n'est appelé QUE dans le
     // `try` du rejeu (TEIL_FUSION), dont le `catch(e)` lit `istSitzungTot(e)` avant tout autre motif.
-    // 23.12.2026, MA-TELEFON : `teilOhneStandSenden` (fin du fichier) lit et écrit la part d'un dossier jamais lu. Il ne garde
-    // pour lui que la collision (il relit) ; toute autre erreur est rejetée (`throw f`) dans ce même `try` du rejeu.
+    // 23.12.2026, MA-TELEFON (144ea19eeb9) : `teilOhneStandSenden` (fin du fichier) relit la clé puis envoie la réunion : un get, un set.
+    // Son `catch(f)` ne garde que la collision, pour recommencer ; tout le reste repart (`throw f`). Il n'est appelé QUE dans le `try` du
+    // rejeu, dont le `catch(e)` lit `istSitzungTot(e)` d'abord.
     expect(attrapeurs.length, "un nouvel appel à window.storage est apparu").toBe(11);
-    expect(ST, "teilOhneStandSenden rejette tout ce qui n'est pas une collision").toContain("catch(f){if(istKollision(f)&&n<2)continue;throw f;}");
-    expect([...ST.matchAll(/await teilOhneStandSenden\(/g)].length, "un seul appelant : le try du rejeu").toBe(1);
+    const ohneStand = ST.slice(ST.indexOf("async function teilOhneStandSenden(key,e){"), ST.indexOf("export function zeileWartet("));
+    expect([...ohneStand.matchAll(/window\.storage\.(get|set)\(/g)].map((m) => m[1]), "teilOhneStandSenden : une lecture, un envoi").toEqual(["get", "set"]);
+    expect([...ohneStand.matchAll(/catch\(/g)].length, "…un seul attrapeur").toBe(1);
+    expect(ohneStand, "…qui rend tout sauf la collision").toContain("catch(f){if(istKollision(f)&&n<2)continue;throw f;}");
+    expect([...ST.matchAll(/await teilOhneStandSenden\(/g)].length, "…et un seul appelant").toBe(1);
+    expect(ST, "…l'envoi du rejeu").toContain("const r=await seriellSchreiben(key,async()=>{await teilVorlesen(key);const jetzt=ausstandLesen()[key];if(!jetzt||jetzt.json!==gesendetJson)return UEBERHOLT;{const t=teilUmfangPruefen(key,false);if(t)return t;}/* H2-ter · 4 */if(await teilOhneStandSenden(key,jetzt))return TEIL_VEREINT;");
     expect(ST).toContain("einzeln:(k)=>mitLeseFrist((signal)=>window.storage.get(k,true,{signal}),k)");
     expect(ST, "teilFusion relit sans rien attraper").toContain('const e=ausstandLesen()[key];if(!e)return"offen";\n  const g=await window.storage.get(key);');
     expect([...ST.matchAll(/await teilFusion\(/g)].length, "teilFusion n'a qu'un appelant : le try du rejeu").toBe(1);

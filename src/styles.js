@@ -17108,7 +17108,7 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
    rien tant que la bascule ne s ouvre pas. */
 .tut-anstoss{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);padding:0 var(--sp-2);border:1px solid var(--akzent);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:800;cursor:pointer}
 .tut-anstoss:focus-visible{outline:none;box-shadow:var(--ring)}
-.tut-anstoss-stand{font-size:var(--fs-sm);font-weight:700;opacity:.85}
+.tut-anstoss-stand{font-size:var(--fs-sm);font-weight:700}
 @media print{.tut-schleier,.tut-halo,.tut-finger,.tut-karte,.tut-blatt,.tut-leiste,.tut-tor,.tut-anstoss,.tut-vitre{display:none}}
 /* 02.10.2026 · Wortlaut 360 ; Wortlaut 361 : LA FEUILLE DU TUTORIAL, PREMIUM. Une tete
    bleu nuit au filet d or, comme le menu de la maison ; le nom du profil en

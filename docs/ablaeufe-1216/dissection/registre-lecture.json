@@ -2287,7 +2287,7 @@
     [
      1,
      116,
-     "Écran téléphone du Mitarbeiter : useMeineStellungnahmen (lecture étroite, sans notes ni Schuldfrage), cartes par affaire (beantwortet / bewertet sous Schalter notation:bewertet_schliesst / erledigt / Antwort steht aus), champ réponse et bouton « Antwort speichern » qui appelle st.antworten → stellungnahmeAntworten avec sprache = LANG et wer = me.id ; le champ ne se vide qu après succès (S179-1). Aucune écriture directe, aucun niveau lu ; la réponse déclenche côté porte la cloche stellungnahme_beantwortet vers la Disposition."
+     "Écran téléphone du Mitarbeiter : useMeineStellungnahmen (lecture étroite, sans notes ni Schuldfrage), cartes par affaire (beantwortet / bewertet sous Schalter notation:bewertet_schliesst / erledigt / Antwort steht aus), champ réponse et bouton « Antwort speichern » qui appelle st.antworten → stellungnahmeAntworten avec sprache = LANG et wer = me.id ; le champ ne se vide qu après succès (S179-1). Aucune écriture directe, aucun niveau lu ; la réponse déclenche côté porte la cloche stellungnahme_beantwortet vers la Disposition. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2437,12 +2437,12 @@
    ]
   },
   "src/modules/projekte/alarmZentrale.js": {
-   "lignes": 176,
+   "lignes": 148,
    "tranches": [
     [
      1,
-     176,
-     "Logique pure de l'Alarm-Zentrale du Nachtrag-Tracker (clé read_from projekte:nachtrag_tracker) : Handlung à 5 issues (l.52-58), ntInPruefung, blocs par Los via trackerStand ou modellStand (schalter NACHTRAG_MODELL), Handlungsbedarf top 3 + 1re RE offen ; lvAlarmeTracker (l.146-176) fabrique les MELDUNGEN de cloche (préfixe LV_ALARM_PRAEFIX, étages jetzt/jetzt-erschoepft/laeuft/prognose, priorités kritisch/wichtig/info) pour LV_ALARM_EMPFAENGER — c'est la DÉTECTION de l'événement « position/budget en alarme », envoyée par LvWaechter. N'écrit rien, ne lit aucun niveau d'autonomie. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     148,
+     "Logique pure de l'Alarm-Zentrale du Nachtrag-Tracker (clé read_from projekte:nachtrag_tracker) : Handlung à 5 issues (l.52-58), ntInPruefung, blocs par Los via trackerStand ou modellStand (schalter NACHTRAG_MODELL), Handlungsbedarf top 3 + 1re RE offen ; lvAlarmeTracker (l.146-176) fabrique les MELDUNGEN de cloche (préfixe LV_ALARM_PRAEFIX, étages jetzt/jetzt-erschoepft/laeuft/prognose, priorités kritisch/wichtig/info) pour LV_ALARM_EMPFAENGER — c'est la DÉTECTION de l'événement « position/budget en alarme », envoyée par LvWaechter. N'écrit rien, ne lit aucun niveau d'autonomie. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3412,7 +3412,7 @@
     [
      1,
      200,
-     "Modèle Nachtrag 1203 (projekte:nachtrag_modell_1203 ET projekt.nachtragModell) PUR en centimes : statuts Entwurf/Beantragt/Genehmigt/Abgelehnt/Storniert, n° NT-<Los>-NNN (D10), modellParameter dont nachfassenTage = projet, sinon Frist du Regler q1FristWirkt(« relance », « nachtrag », 14) (l.79, zwilling:q1_konzept_1213) — un réglage réellement lu, mais seulement pour marquer « überfällig/nachfassen » à l'écran ; modellRegister (prix figé dès Beantragt, alterTage, ueberfaellig) ; preiseFixFuer ; modellLn (statuts LN : leer, LN fehlt, doppelt, RE fehlt, bezahlt, RE offen) ; modellHandlung (JETZT / NACHFASSEN / EINPLANEN / BEOBACHTEN)."
+     "Modèle Nachtrag 1203 (projekte:nachtrag_modell_1203 ET projekt.nachtragModell) PUR en centimes : statuts Entwurf/Beantragt/Genehmigt/Abgelehnt/Storniert, n° NT-<Los>-NNN (D10), modellParameter dont nachfassenTage = projet, sinon Frist du Regler q1FristWirkt(« relance », « nachtrag », 14) (l.79, zwilling:q1_konzept_1213) — un réglage réellement lu, mais seulement pour marquer « überfällig/nachfassen » à l'écran ; modellRegister (prix figé dès Beantragt, alterTage, ueberfaellig) ; preiseFixFuer ; modellLn (statuts LN : leer, LN fehlt, doppelt, RE fehlt, bezahlt, RE offen) ; modellHandlung (JETZT / NACHFASSEN / EINPLANEN / BEOBACHTEN). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      201,
@@ -3467,7 +3467,7 @@
     [
      1,
      153,
-     "Les quatre portes du terrain, sous la clé (sinon TERRAIN_AUS) et torWache : mehrleistungMelden (l.46 : sSeriell/sSet state:mehrleistungen, dédoublonnage clientRequestId, Verlauf mehrleistung_gemeldet, cloche sendeAlle l.40 → dispo:projektmanager) ; mehrleistungUebernehmen (l.67 : droit nachtrag seul, statut uebernommen + nachtragId, refus si déjà relié à un autre Nachtrag, Verlauf, aucune cloche) ; nachtragNachweisErgaenzen (l.90 : union des Nachweise sur state:nachtraege, Verlauf nachtrag_nachweis_ergaenzt, aucune cloche) ; mehrleistungBestaetigen (l.115 : une fois, Verlauf + cloche mehrleistung_bestaetigt). Aucun niveau d'autonomie lu ; invalidation ['projekte']. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Les quatre portes du terrain, sous la clé (sinon TERRAIN_AUS) et torWache : mehrleistungMelden (l.46 : sSeriell/sSet state:mehrleistungen, dédoublonnage clientRequestId, Verlauf mehrleistung_gemeldet, cloche sendeAlle l.40 → dispo:projektmanager) ; mehrleistungUebernehmen (l.67 : droit nachtrag seul, statut uebernommen + nachtragId, refus si déjà relié à un autre Nachtrag, Verlauf, aucune cloche) ; nachtragNachweisErgaenzen (l.90 : union des Nachweise sur state:nachtraege, Verlauf nachtrag_nachweis_ergaenzt, aucune cloche) ; mehrleistungBestaetigen (l.115 : une fois, Verlauf + cloche mehrleistung_bestaetigt). Aucun niveau d'autonomie lu ; invalidation ['projekte']. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7932,7 +7932,7 @@
     [
      212,
      463,
-     "tagesberichtRepository : lectures (lesen l.215, team, stamm, stand, vorrat, hinweis, angaben, auskunft, auftraege, mein_zwilling) ; écritures tag_schreiben (l.222), stamm_schreiben (l.238), erinnern (l.252) + envoi Team (teamSendenEcht) + kanalVermerken, hinweis_bestaetigen (l.298), hinweis_angaben_schreiben (l.313), text_schwaerzen (l.330), auftrag_abteilung_setzen (l.336), auftrag_anlegen (l.342), zwilling_mein_zwilling_spiegeln avant la lecture par profil (l.361, écrit zwilling_fakten), auftrag_uebernehmen (l.369), herkunft_setzen (l.395), vorschlag_abwahl (l.401). G3 : lernQuellenLesen (l.425) lit chaque rapport ; démo lernen. · Relu 18.12 (diff depuis 8113e575a1) : import freigabe1216 (l.114) ; meinZwillingLesen refuse avant l'envoi si la porte n'est pas libérée (vorabGesperrt) et retient le refus (refusMerken). Lecture seule ; les appels d'écriture sont les mêmes, décalés de 1 à 3 lignes."
+     "tagesberichtRepository : lectures (lesen l.215, team, stamm, stand, vorrat, hinweis, angaben, auskunft, auftraege, mein_zwilling) ; écritures tag_schreiben (l.222), stamm_schreiben (l.238), erinnern (l.252) + envoi Team (teamSendenEcht) + kanalVermerken, hinweis_bestaetigen (l.298), hinweis_angaben_schreiben (l.313), text_schwaerzen (l.330), auftrag_abteilung_setzen (l.336), auftrag_anlegen (l.342), zwilling_mein_zwilling_spiegeln avant la lecture par profil (l.361, écrit zwilling_fakten), auftrag_uebernehmen (l.369), herkunft_setzen (l.395), vorschlag_abwahl (l.401). G3 : lernQuellenLesen (l.425) lit chaque rapport ; démo lernen. · Relu 18.12 (diff depuis 8113e575a1) : import freigabe1216 (l.114) ; meinZwillingLesen refuse avant l'envoi si la porte n'est pas libérée (vorabGesperrt) et retient le refus (refusMerken). Lecture seule ; les appels d'écriture sont les mêmes, décalés de 1 à 3 lignes. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      464,

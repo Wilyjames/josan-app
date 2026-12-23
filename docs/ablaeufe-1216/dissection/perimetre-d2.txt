@@ -248,6 +248,7 @@ src/modules/projekte/eingabe.js
 src/modules/projekte/einsatzProjekt.js
 src/modules/projekte/export.js
 src/modules/projekte/feldWert.js
+src/modules/projekte/handlungsbedarf.js
 src/modules/projekte/identitaet1222.js
 src/modules/projekte/kandidatenGruppen.js
 src/modules/projekte/kontrolleEntwurf.js

@@ -2264,7 +2264,7 @@ const kv = {
     if (!antragId) throw new Error("Antrag fehlt");
     const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const offen = { ...(S.urlaubFreigaben || {}) };
-    const alt = offen[antragId]; if (alt && !["offen", "hinfaellig"].includes(alt.status) && !alt.stornoAm) return alt;   // A3-PERSONAL 23.12 : un congé rouvert ou raccourci, puis accordé de nouveau, redemande sa libération (l'ancienne entrée « hinfällig » restait, personne ne pouvait trancher)
+    if (offen[antragId] && !["offen", "hinfaellig"].includes(offen[antragId].status) && !offen[antragId].stornoAm) return offen[antragId]; const alt = offen[antragId];   // A3-PERSONAL 23.12 : un congé rouvert ou raccourci, puis accordé de nouveau, redemande sa libération (l'ancienne entrée « hinfällig » restait, personne ne pouvait trancher)
     // 03.09.2026 — REJEU n°158 : on retient l'état d'AVANT pour ne pas
     // raconter deux fois la même saisine.
     const schonOffen = !!alt && alt.status === "offen";
