@@ -18,7 +18,8 @@ import { idVonNameEindeutig } from "../lesen/innen/_schichten.js";
 import { kwGrenzen } from "../lesen/innen/kw.js";
 import { materialAusWeeks } from "./innenBauMaterial1220.js";
 import { buchungLesen } from "./innenBuchung1223.js";
-import { fahrtenLesen } from "./innenFahrten1223.js";
+// C2-ANSCHLUSS-MITTEL 23.12. : chargés au moment de lire seulement, sinon ce fichier tirerait toute la logique Kraftstoff au démarrage
+const fahrtenLesen = async (...a) => (await import("./innenFahrten1223.js")).fahrtenLesen(...a), wegeLesen = async (...a) => (await import("./innenWege1223.js")).wegeLesen(...a);
 
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 const nur = (felder) => (o) => Object.fromEntries(felder.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
@@ -94,7 +95,7 @@ export async function scheineLesen({ ports = null } = {}) {
 /** Les signalements ne sont suivis que sous leur propre clé : sans elle, l'app n'a pas de liste, et « aucun problème » serait faux. */
 const problemListeAn = (an) => { try { return an("unterkunft:meldung_status") === true; } catch { return false; } };
 
-export function jeModellW2Bauen({ lesen = registerLesen, scheine = scheineLesen, buchung = buchungLesen, fahrten = fahrtenLesen, an = schalterAn } = {}) {
+export function jeModellW2Bauen({ lesen = registerLesen, scheine = scheineLesen, buchung = buchungLesen, fahrten = fahrtenLesen, wege = wegeLesen, an = schalterAn } = {}) {
   const mit = (ansichten, f) => ({ rechte = null, basis = null } = {}) => (darfInnen(rechte, ansichten) ? f(basis) : null);
   const register = (ansichten, schluessel, feld, form) => mit(ansichten, () => Promise.resolve(lesen(schluessel, feld)).then((r) => (Array.isArray(r) ? form(r) : null)));
   const probleme = register(["unterkunft"], "state:unterkunft_probleme", "probleme", problemeAuszug);
@@ -111,6 +112,7 @@ export function jeModellW2Bauen({ lesen = registerLesen, scheine = scheineLesen,
       fahrzeuge: register(["fahrgemeinschaft"], "state:fuhrpark", "fahrzeuge", fahrzeugeAuszug),
       scheine: mit(["fahrgemeinschaft"], () => Promise.resolve(scheine()).then((r) => (istObj(r) ? scheineAuszug(r) : null))),
       fzZuordnungen: register(["fahrgemeinschaft"], "state:fuhrpark", "zuordnungen", fzZuordnungenAuszug),
+      wege: ({ rechte = null, basis = null } = {}) => (darfInnen(rechte, ["fahrgemeinschaft"]) && istObj(basis) ? wege(basis, rechte) : null),   // C2-ANSCHLUSS-MITTEL 23.12.
       autos: mit(["fahrgemeinschaft"], (basis) => (istObj(basis) ? autosAusWeeks(basis.weeks, { baustellen: basis.baustellen, mitarbeiter: basis.mitarbeiter }) : null)),
     },
     material: {
