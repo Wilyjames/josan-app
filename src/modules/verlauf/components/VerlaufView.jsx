@@ -259,7 +259,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // 06.09.2026 · DÉCISION 42 — la fenêtre vive est-elle PLEINE ? Le drapeau
   // se prend sur la liste BRUTE, avant le filtre de domaine : une part d'une
   // fenêtre pleine reste un plancher (`zaehler.js`).
-  const [voll, setVoll] = useState(false);  const [unvollstaendig, setUnvollstaendig] = useState(false);   // W2 P16 : une lecture coupée ou tombée se DIT à l'écran (verlauf.js#verlaufMarkiert), pas seulement à la console
+  const [voll, setVoll] = useState(false);  const [unvollstaendig, setUnvollstaendig] = useState(false);    // W2 P16 : une lecture coupée ou tombée se DIT à l'écran (verlauf.js#verlaufMarkiert), pas seulement à la console
 
   useEffect(() => {
     let ok = true;
@@ -424,9 +424,9 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
             {/* DÉCISION 42 — « 500+ » quand la fenêtre vive est pleine : le
                 nombre affiché est alors un plancher, pas un total. La valeur
                 exacte se lit à côté (« im Archiv ») et sous « mit Archiv ». */}
-            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{eintraegeZahl(alle.length, voll)}</div></div><div className="kl">{tt("Einträge (aktuell)")}</div></div>
-            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{heute == null ? "—" : heute}</div></div><div className="kl">{tt("heute")}</div></div>
-            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{domaenen.length}</div></div><div className="kl">{tt("Bereiche")}</div></div>
+            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{unvollstaendig && !alle.length ? "–" : eintraegeZahl(alle.length, voll)}</div></div><div className="kl">{tt("Einträge (aktuell)")}</div></div>
+            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{heute == null ? "—" : unvollstaendig && !heute ? "–" : heute}</div></div><div className="kl">{tt("heute")}</div></div>
+            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{unvollstaendig && !domaenen.length ? "–" : domaenen.length}</div></div><div className="kl">{tt("Bereiche")}</div></div>
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{archivStand == null ? tt("unbekannt") : archivStand}</div></div><div className="kl">{tt("im Archiv")}</div></div>{/* OPT-02 : le COMPTE vient du compteur, et un compte inconnu SE DIT inconnu — jamais 0 sur une archive de sept mille entrées */}
           </div>
 
@@ -498,7 +498,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                 qu'un plancher — sans filtre, la tuile dirait « 500+ » et cette
                 ligne « 500 » sur le même écran. Archive dépliée, le compte est
                 entier : le « + » tombe de lui-même. */}
-            <b>{eintraegeZahl(gefiltert.length, voll && !mitArchiv)}</b> {tt("Einträge")}{nullVermerk(gefiltert.length, voll && !mitArchiv) ? ` · ${tt(nullVermerk(gefiltert.length, voll && !mitArchiv))}` : ""}{unvollstaendig ? <span className="vlf-luecke" role="status"> · ⚠ {tt("unvollständig gelesen — der Speicher hat nicht alles geliefert")}</span> : null}
+            <b>{unvollstaendig && !gefiltert.length ? "–" : eintraegeZahl(gefiltert.length, voll && !mitArchiv)}</b> {tt("Einträge")}{nullVermerk(gefiltert.length, voll && !mitArchiv) ? ` · ${tt(nullVermerk(gefiltert.length, voll && !mitArchiv))}` : ""}{unvollstaendig ? <span className="vlf-luecke" role="status"> · ⚠ {tt("unvollständig gelesen — der Speicher hat nicht alles geliefert")}</span> : null}
             {gefiltert.length > limit
               ? <span>· {tt("angezeigt")}: <b>{limit}</b></span> : null}
           </div>
@@ -509,7 +509,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
           {!gefiltert.length &&
             <div className="empty">
               <span className="empty-ic" aria-hidden="true">🧾</span>
-              {liest ? tt("Wird geladen …") : tt("Keine Einträge für diese Auswahl.")}
+              {liest ? tt("Wird geladen …") : tt(unvollstaendig && !alle.length ? "Der Verlauf konnte gerade nicht gelesen werden." : "Keine Einträge für diese Auswahl.")}
             </div>}
 
           {/* La clé porte le RANG et non le jour : le journal est

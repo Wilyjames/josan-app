@@ -424,6 +424,20 @@ export const A2_APP = Object.freeze([
 ]);
 // A3-PERSONAL (23.12, c4/app-a3-personal-1223) : corrections SANS clé des comptes d'accès (état non lu, délai dépassé), d'une saisie refusée et du motif dans la
 // cloche d'une demande ; prouvées par a3-konten-1223, a3-abwesenheit-1223 et motiv-nur-berechtigt-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
+export const RESTES_APP = Object.freeze([
+  // LOTS-RESTES (23.12) : une source pas lue dit « – » ou « nicht gelesen », jamais 0 (A3, 5fc134cab03 ; sans clé)
+  Object.freeze(["\"; import { antwortenUngelesen } from \"../lib/antwortenUngelesen.js\"; import { fehlerKlartext } from \"../lib/fehlerKlartext.js\"; import { LeerOderFehler, LeseFehlerHinweis } from \"../components/LeseFehler.jsx\"; import { leseFehlerRelesenSetzen } from \"../lib/leseFehler.js\"; import PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, titelOhneNull, oderLuecke", "\"; import { fehlerKlartext } from \"../lib/fehlerKlartext.js\"; import { LeerOderFehler, LeseFehlerHinweis } from \"../components/LeseFehler.jsx\"; import { leseFehlerRelesenSetzen } from \"../lib/leseFehler.js\"; import PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, oderLuecke"]),
+  Object.freeze(["t\">{ttSatz(titelOhneNull(t))}</span>", "t\">{ttSatz(t)}</span>"]),
+  Object.freeze(["me=\"kl\">{tt(titelOhneNull(l,q))}</div></di", "me=\"kl\">{tt(l)}</div></di"]),
+  Object.freeze(["     {week&&!antwortenUngelesen()&&<Ring pct={c", "     {week&&<Ring pct={c"]),
+  Object.freeze(["unden\")}>✓ {antwortenUngelesen()?tt(\"Antworten nicht gelesen\"):<>{best.bilanz.gruen}/{best.bilanz.gesamt} {tt(\"Leute bestätigt\")} · {fmtH(best.bilanz.minuten)} h</>}</div>", "unden\")}>✓ {best.bilanz.gruen}/{best.bilanz.gesamt} {tt(\"Leute bestätigt\")} · {fmtH(best.bilanz.minuten)} h</div>"]),
+  Object.freeze(["`} zahl={`${zahlOderStrich(gemessen)} / ${zeilen", "`} zahl={`${gemessen} / ${zeilen"]),
+  Object.freeze(["        {`${zahlOderStrich(gemessen)} / ${zeilen", "        {`${gemessen} / ${zeilen"]),
+  Object.freeze(["        {tt(leerSatz(\"keine Ist-Zeiten erfasst\"))}</span>}", "        {tt(\"keine Ist-Zeiten erfasst\")}</span>}"]),
+  Object.freeze(["        {`${zahlOderStrich(bil.vergleichbareAchsen)} / ${ACHSEN", "        {`${bil.vergleichbareAchsen} / ${ACHSEN"]),
+  Object.freeze([" sent\"/><b>{zahlOderStrich(nSent)}</b>/{names", " sent\"/><b>{nSent}</b>/{names"]),
+  Object.freeze(["pd ok\"/><b>{antwortenUngelesen()?\"–\":nOk}</b>/{na", "pd ok\"/><b>{nOk}</b>/{na"]),
+]);
 export const A3_APP = Object.freeze([
   Object.freeze(["import { adminMitFrist, passwortUnsicher, kontoFristText, kontenMitStand } from \"../modules/verwaltung/einladung.js\";", "import { adminMitFrist } from \"../modules/verwaltung/einladung.js\";"]),
   Object.freeze(["adminMitFrist(supabase.functions.invoke(\"admin-accounts\",{body}),undefined,kontoFristText(body.action));", "adminMitFrist(supabase.functions.invoke(\"admin-accounts\",{body}));"]),
@@ -731,7 +745,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...RESTES_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

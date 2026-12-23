@@ -19,6 +19,8 @@
 //  d'une source qui ne soit pas une donnée de paie individuelle — il est dit « nicht gemessen ».
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
+import { antwortenUngelesen } from "../../lib/antwortenUngelesen.js";
+import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js"; import { offenPruefer } from "../../lib/einFenster1222.js";
 import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
@@ -192,11 +194,11 @@ const sidVon = (week, e) => {
  *   6, 7           = non mesurés ici (null).
  * @returns { jeProjekt: { [baustelle]: messung }, einsaetze: [{ e, sid, iso, stunden, baustelle, geplant }] }
  */
-export function wocheMessen(week, { lnState = null, bis = null, stand = null, durchfuehrungGelesen = null } = {}) {
+export function wocheMessen(week, { lnState = null, bis = null, stand = null, durchfuehrungGelesen = null, antwortenGelesen = !antwortenUngelesen() } = {}) {
   const jeProjekt = {};
   const einsaetze = [];
   if (!week || !Array.isArray(week.blocks)) return { jeProjekt, einsaetze };
-  const lnGelesen = !!(lnState && typeof lnState === "object");
+  const lnGelesen = !!(lnState && typeof lnState === "object") && !(leseFehlerFuer("state:ln") && !Object.keys(lnState).length);
   // La Durchführung vient d'un état que l'app charge (lib/woche.js) : sans lui, `durchgefuehrt` vaut false partout —
   // une fausse perte. Lue si l'appelant le dit, ou si une Schicht porte un constat (durchgefuehrt / konstatOffen).
   let durchGelesen = durchfuehrungGelesen === true; const nochOffen = offenPruefer(bis);   // PLAN 1222 (fix:ein_fenster_1222) ; AUS : null
@@ -228,6 +230,8 @@ export function wocheMessen(week, { lnState = null, bis = null, stand = null, du
     einsaetze.push({ e, sid: sidVon(week, e), iso, stunden, baustelle: bst, geplant });
   }
   if (durchfuehrungGelesen !== true && !durchGelesen) for (const p of Object.values(jeProjekt)) delete p.glieder[4];   // « nicht gemessen »
+  // 23.12. : les réponses non lues → tout paraît « unbestätigt ». Les maillons 3 à 5 en dépendent : non mesurés, jamais « 0 von 255 Std. ».
+  if (!antwortenGelesen) for (const p of Object.values(jeProjekt)) for (const nr of [3, 4, 5]) delete p.glieder[nr];
   return { jeProjekt, einsaetze };
 }
 

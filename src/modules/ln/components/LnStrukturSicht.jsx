@@ -16,7 +16,7 @@
 //  PAIE : aucun taux, aucun montant, aucune Zeiterfassung ne passe ici.
 // ============================================================
 import { useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { LUECKE_TEXT } from "../../../lib/planUngelesen.js";
 import { LnSec } from "./LnSec.jsx";
 import { mgmtBilanz } from "../management.js";
 import { nachBaustelle, ausDateien, erledigtWerWann, gleicheMenge, entscheidungFehlt } from "../lnStruktur.js";
@@ -82,6 +82,7 @@ export default function LnStrukturSicht({
   klaerungen = null /* { n, knoten } */, pruefHilfe = null, postfach = null,
   andereWochen = null, planUnvolln = null, menage = null, onAnmahnen = null, anmahnenGesperrt = false,
 }) {
+  const lnGefallen = !!useLeseFehler("state:ln");   // 23.12. : « Nichts zu prüfen » nur, wenn die LN gelesen sind
   const f = file || LEER;
   // les fichiers déjà dans la file (cartes, envois de MA, retours signés) : l'Eingang du Postfach ne les remontre pas
   // revue M3 (03.12) ④ : l'objet `file` est recalculé à chaque rendu de la vue ; l'ensemble, lui, ne change que si son CONTENU
@@ -114,9 +115,9 @@ export default function LnStrukturSicht({
             <h4 className="ln-struktur-gruppe-t">{g.titel} <span className="fns">({g.eintraege.length})</span></h4>
             {g.eintraege.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey} zusatz={entscheidungFehlt(e) ? tt("Entscheidung fehlt") : null} />)}
           </div>))}
-        {f.anzahl === 0 && (vollstaendig
+        {f.anzahl === 0 && (vollstaendig && !lnGefallen
           ? <div className="okrow" data-anker="ln.struktur.nichts">✓ <span>{tt("Nichts zu prüfen in dieser Woche.")}</span></div>
-          : <div className="fns" role="status" data-anker="ln.struktur.postfach-unbekannt">{postfachFehler ? `${tt("Postfach nicht lesbar")}: ${postfachFehler}` : tt("Postfach wird gelesen …")}</div>)}
+          : <div className="fns" role="status" data-anker="ln.struktur.postfach-unbekannt">{lnGefallen ? tt(LUECKE_TEXT) : postfachFehler ? `${tt("Postfach nicht lesbar")}: ${postfachFehler}` : tt("Postfach wird gelesen …")}</div>)}
         {f.andereWochen > 0 &&
           <div className="fns" data-anker="ln.struktur.andere-wochen">+{f.andereWochen} {tt(f.andereWochen === 1 ? "Einreichung von Mitarbeitern in einer anderen Woche" : "Einreichungen von Mitarbeitern in anderen Wochen")}
             {typeof onSeg === "function" && <> <button type="button" className="linkbtn" onClick={() => onSeg("ar")}>→ {tt("Ausgabe · Rückgabe")}</button></>}</div>}

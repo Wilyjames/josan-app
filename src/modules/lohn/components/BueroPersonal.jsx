@@ -19,9 +19,9 @@
 //  Schalter « nicht über die App abrechnen » (9′).
 //  Rechte aus EINER Quelle : `bueroPersonal.js` (wie am Server).
 // ============================================================
-import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import { ZAHL_UNLESBAR, zahlUnlesbar } from "./zahlLesbar.js";   /* 11.11 · revue lohn2 Z-4 */ import { aufFelderVerworfen } from "../../../lib/lohnsaetze.js";   // R355 : nie still verworfen
+import { zahlOderStrich } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import { ZAHL_UNLESBAR, zahlUnlesbar } from "./zahlLesbar.js";   /* 11.11 · revue lohn2 Z-4 */ import { aufFelderVerworfen } from "../../../lib/lohnsaetze.js";   // R355 : nie still verworfen
 import EinsatzbereichFeld from "./EinsatzbereichFeld.jsx"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // R355 (RETEST R1, #25 6481659420) : lohn stellt Baustelle ↔ Büro HIER um — lohn hat keine Ansicht `stamm`
-import { useQuery, useQueryClient } from "@tanstack/react-query"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import GeleseneZahl from "../../gemeinsam/GeleseneZahl.jsx";
+import { useQuery, useQueryClient } from "@tanstack/react-query"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import GeleseneZahl, { LeereListeStattZahl } from "../../gemeinsam/GeleseneZahl.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { urlaubSaisieFestAn, URLAUB_NICHT_ERFASST, urlaubAnspruchStandardFest } from "../../verwaltung/urlaubSaisieFest.js"; import { urlaubAnspruchAnzeige } from "../../verwaltung/logic.js";   // paie G6 : « 5,5 » Urlaubstage ne devient plus « 55 »
 import { tt } from "../../../i18n.js";
@@ -210,7 +210,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
           {umMa && !darfFicheAendern(drole, umMa) && <div className="hint" role="note" data-anker="lohn.buero-personal.umstellen.feldsperre">🔒 {tt("Hier nur der Einsatzbereich — die übrigen Felder einer Baustellen-Fiche ändert nur Verwaltung/Administrator.")}</div>}
         </div>}
         {!sichtbar.length
-          ? <div className="fns" data-anker="lohn.buero-personal.leer">{tt(oderLuecke("Noch kein Büro-Personal."))}</div>
+          ? <div className="fns" data-anker="lohn.buero-personal.leer"><LeereListeStattZahl quelle={BP_QUELLEN} leer>{tt("Noch kein Büro-Personal.")}</LeereListeStattZahl></div>
           : <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
             <thead><tr><th>{tt("Name")}</th><th>{tt("Funktion")}</th><th>{tt("Eintritt")}</th><th>{tt("Austritt")}</th><th>{tt("DATEV-PNr.")}</th>
               <th>{tt("Konditionen")}</th><th>{tt("Soll")}</th><th>{tt("Urlaub/J.")}</th>{urlaubRegelTageAn() && <th>{tt("Arbeitstage")}</th>}<th /></tr></thead>
