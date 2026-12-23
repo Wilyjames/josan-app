@@ -11,6 +11,7 @@ const { CLES } = vi.hoisted(() => ({ CLES: { "abwesenheit:kollision_zukunft_abge
 vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), schalterAn: (k) => CLES[k] === "an" }));
 
 const NAME = "20261223147000_abwesenheit_abgleich_server_1223";
+const SAMMEL = "20261223147200_abwesenheit_abgleich_sammelglocke_1223";
 const TAG = "08.03-14.03.27", JETZT = "2027-03-09T09:00:00Z";   // mardi 10:00 à Berlin
 const iso = (d) => `2027-03-${String(8 + d).padStart(2, "0")}`;
 // une personne par ligne ; le jour est la colonne posée. [clé du cas, jour, réglages]
@@ -76,6 +77,7 @@ beforeAll(async () => {
   schalterLeserSetzen(() => CLES);
   db = await welt(); h = hilfen(db); await h.server();
   if (!(await h.q("select to_regprocedure('public.abwesenheit_abgleich_ticken(timestamptz)') f"))[0].f) await db.exec(lies(`supabase/migrations/${NAME}.sql`));
+  await db.exec(lies(`supabase/migrations/${SAMMEL}.sql`));
   await h.schalter(CLES);
 }, 900000);
 afterAll(async () => { schalterLeserSetzen(null); await db?.close(); });
@@ -105,10 +107,11 @@ describe("20261223147000 : l'Abgleich au serveur", () => {
       const e = c[`${TAG}_${x.name.toLowerCase()}`].schichten[x.schichtKey];
       expect(e).toEqual({ st, ts: "2027-03-09T09:00:00.000Z", quelle: "app", grund: abwesenheitGrundFuer(k, st) });
       expect(x).toMatchObject({ tag: TAG, name: k.name, day: k.day, status: "offen", quelle: "abwesenheit", beschreibung: abwesenheitFallText(k, st) });
-      const n = await h.q("select distinct titel, text, prioritaet::text p, ziel from public.notifications where quelle_id = $1", [`abwesenheit-konflikt:${TAG}:${x.schichtKey}`]);
-      const soll = abwesenheitNotif(k, st);
-      expect(n).toEqual([{ titel: soll.titel, text: soll.text, p: soll.prioritaet, ziel: soll.ziel }]);
     }
+    // une seule cloche pour la Einsatzleitung, qui nomme les huit
+    const n = await h.q("select distinct quelle_id, titel, text from public.notifications where an = 'dispo:einsatzleiter' and typ = 'abwesenheit_konflikt' and zurueckgezogen_am is null");
+    expect(n).toHaveLength(1); expect(n[0]).toMatchObject({ quelle_id: "abwesenheit-konflikt:tag:2027-03-09", titel: "8 Abwesenheiten kollidieren mit Zuweisungen" });
+    for (const x of neu) expect(n[0].text).toContain(x.name);
     // tout le reste de conf2 : intact
     const unberuehrt = Object.keys(conf2).filter((k) => !neu.some((x) => k === `${TAG}_${x.name.toLowerCase()}`));
     for (const k of unberuehrt) expect(c[k]).toEqual(conf2[k]);
@@ -139,6 +142,29 @@ describe("20261223147000 : l'Abgleich au serveur", () => {
     await h.q("update public.profiles set mitarbeiter_id = $1 where id = $2", [vor, konto]);
   }, 120000);
 
+  it("un conflit : la cloche de l'app ; deux autres le même jour : une seule cloche ", async () => {
+    await stellen(); const konto = (await h.q("select id, mitarbeiter_id m from public.profiles where role = 'mitarbeiter' limit 1"))[0], id = "st4-zukunft";
+    await h.q("update public.profiles set mitarbeiter_id = $1 where id = $2", [id, konto.id]);
+    const glocken = () => h.q("select distinct an, quelle_id, titel, text from public.notifications where typ = 'abwesenheit_konflikt' and zurueckgezogen_am is null order by an, quelle_id");
+    const einer = app().find((k) => k.maId === id);
+    await h.kvSetzen("state:conf2", { [`${TAG}_${einer.name.toLowerCase()}`]: conf2[`${TAG}_${einer.name.toLowerCase()}`] });
+    expect((await ticken()).abgeglichen).toBe(1); const d = abwesenheitNotif(einer, "abgelehnt"), m = abwesenheitMaNotif(einer);
+    expect(await glocken()).toEqual([{ an: "dispo:einsatzleiter", quelle_id: `abwesenheit-konflikt:${TAG}:${einer.schichtKey}`, titel: d.titel, text: d.text }, { an: "ma:" + id, quelle_id: m.id, titel: m.titel, text: m.text }]);
+    // deux autres Schichten de la MÊME personne : la case de deux collègues lui est donnée
+    const w = packWeek(woche); const c = await h.kv("state:conf2"); const eigene = app().filter((k) => k.schichtKey !== einer.schichtKey && k.tagIso > "2027-03-09").slice(0, 2);
+    for (const k of eigene) { const [, b, t] = /^b(\d+):t(\d+)/.exec(k.schichtKey); w.blocks[b].p[0][t][1] = einer.name; w.blocks[b].p[0][t][4] = id;
+      c[`${TAG}_${einer.name.toLowerCase()}`].schichten[k.schichtKey] = conf2[`${TAG}_${k.name.toLowerCase()}`].schichten[k.schichtKey];
+      antraege.push({ id: "x" + b, typ: "abwesend", status: "genehmigt", name: einer.name, mitarbeiterId: id, von: k.tagIso, bis: k.tagIso }); }
+    await h.als("master"); const gelesen = (await h.q("select public.plan_woche_lesen($1) r", [TAG]))[0].r.gelesen;
+    expect((await h.q("select public.plan_woche_schreiben($1, $2::jsonb, $3::jsonb) r", [TAG, JSON.stringify(w), JSON.stringify(gelesen)]))[0].r).toMatchObject({ ok: true }); await h.server();
+    await h.kvSetzen("state:conf2", c); await h.kvSetzen("state:antraege", antraege);
+    expect((await ticken("2027-03-09T10:00:00Z")).abgeglichen).toBe(2); const g = await glocken();
+    expect(g.map((x) => [x.an, x.quelle_id, x.titel])).toEqual([["dispo:einsatzleiter", "abwesenheit-konflikt:tag:2027-03-09", "3 Abwesenheiten kollidieren mit Zuweisungen"],
+      ["ma:" + id, `abwesenheit-konflikt-ma:tag:2027-03-09:${id}`, "3 Konflikte mit deiner Abwesenheit"]]);
+    expect((g[1].text.match(/\d\d\.\d\d\.\d{4}/g) || [])).toHaveLength(3);
+    await h.q("update public.profiles set mitarbeiter_id = $1 where id = $2", [konto.m, konto.id]);
+  }, 120000);
+
   it("nuit, Stopp du Bereich, magasin illisible, mois clos : rien n'est écrit", async () => {
     await stellen();
     expect(await ticken("2027-03-09T01:00:00Z")).toEqual({ lauf: "nacht" });
@@ -156,8 +182,11 @@ describe("20261223147000 : l'Abgleich au serveur", () => {
 
   it("aucun compte ne peut l'appeler ; rejouable ; l'inverse enlève tout", async () => {
     for (const d of ["master", "mitarbeiter"]) { await h.als(d); await expect(ticken()).rejects.toThrow(/permission denied/); await h.server(); }
-    await db.exec(lies(`supabase/migrations/${NAME}.sql`));
-    await db.exec("begin"); await db.exec(lies(`supabase/rollback/${NAME}_inverse.sql`));
+    await db.exec(lies(`supabase/migrations/${SAMMEL}.sql`));
+    await db.exec("begin");
+    const corps = async () => (await h.q("select prosrc from pg_proc where proname = 'abwesenheit_abgleich_ticken'"))[0].prosrc;
+    await db.exec(lies(`supabase/rollback/${SAMMEL}_inverse.sql`)); const zurueck = await corps(); await db.exec(lies(`supabase/migrations/${NAME}.sql`)); expect(await corps()).toBe(zurueck);
+    await db.exec(lies(`supabase/rollback/${NAME}_inverse.sql`));
     expect((await h.q("select count(*)::int n from pg_proc where proname like 'abwesenheit_abgleich_%' or proname like 'stufe4_%'"))[0].n).toBe(0);
     await db.exec("rollback");
   }, 120000);

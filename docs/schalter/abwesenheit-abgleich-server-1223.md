@@ -22,6 +22,9 @@ l'app ; le serveur n'y revient pas. **Stopp** du Bereich Planung : rien n'est é
 
 **Rückweg** : retirer la clé. Ce qui a été écrit a la forme de ce qu'écrit l'app et reste valable.
 
-**Empfehlung: an** — le premier passage peut lever d'un coup les Schichten à venir déjà en conflit ; chacune sonne chez la personne concernée.
+**Une cloche par personne et par jour** (migration `20261223147200`, après 147000) : dès deux conflits le même jour, une seule cloche (« 3 Konflikte mit deiner
+Abwesenheit », avec les dates), complétée si un autre s'ajoute ; même chose pour la Einsatzleitung, avec les noms. Un seul conflit : la cloche de l'app.
+
+**Empfehlung: an**, une fois 147200 posée — le premier passage peut lever d'un coup les Schichten à venir déjà en conflit ; chaque personne ne reçoit alors qu'une cloche.
 
 **Banc** : `src/__tests__/c2-stufe4-1223/abgleich-pglite.test.js` (22 cas, le serveur comparé à la règle de l'app ; UTC et Berlin).
