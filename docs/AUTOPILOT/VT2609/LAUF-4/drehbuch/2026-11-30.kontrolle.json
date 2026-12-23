@@ -1456,7 +1456,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:746"
+      "clefQuelle": "src/modules/antraege/repository.js:748"
      },
      {
       "was": "état final",
@@ -1495,7 +1495,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:746"
+      "clefQuelle": "src/modules/antraege/repository.js:748"
      },
      "endzustand": "un seul échange au plan, statut umgesetzt, umgesetztVon einsatzleiter ; la seconde, rejouée sur l'état frais, voit un Tausch déjà umgesetzt"
     }
@@ -1880,7 +1880,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:903"
+      "clefQuelle": "src/modules/antraege/repository.js:905"
      },
      {
       "was": "état final",
@@ -1919,7 +1919,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:903"
+      "clefQuelle": "src/modules/antraege/repository.js:905"
      },
      "endzustand": "une seule ligne d'Abzug de 300 € (mois 2026-12), statut abgezogen, abgezogenVon Lohnbuchhaltung ; la seconde, rejouée sur l'état frais, voit un Vorschuss qui n'est plus genehmigt"
     }
@@ -18204,7 +18204,7 @@
     "anker": [
      "abw-urlaub-aenderungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/UrlaubAenderungen.jsx:61 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.aenderungEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › URLAUB, ÄNDERUNG BEANTRAGT › ✓ Annehmen / ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/UrlaubAenderungen.jsx:65 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.aenderungEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › URLAUB, ÄNDERUNG BEANTRAGT › ✓ Annehmen / ✕ Ablehnen (motif) »"
    }
   },
   {
@@ -18336,7 +18336,7 @@
     "anker": [
      "abw-urlaub-aenderungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/UrlaubAenderungen.jsx:61 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.aenderungEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › URLAUB, ÄNDERUNG BEANTRAGT › ✓ Annehmen / ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/UrlaubAenderungen.jsx:65 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.aenderungEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › URLAUB, ÄNDERUNG BEANTRAGT › ✓ Annehmen / ✕ Ablehnen (motif) »"
    },
    "nach": [
     "2026-11-30|verwaltung|ohne-grund|abwesenheitAenderungTor.aenderungEntscheiden#kontrolle"
@@ -18416,7 +18416,7 @@
     "anker": [
      "abw-urlaub-aenderungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/UrlaubAenderungen.jsx:61 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.aenderungEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › URLAUB, ÄNDERUNG BEANTRAGT › ✓ Annehmen / ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/UrlaubAenderungen.jsx:65 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.aenderungEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › URLAUB, ÄNDERUNG BEANTRAGT › ✓ Annehmen / ✕ Ablehnen (motif) »"
    },
    "nach": [
     "2026-11-30|verwaltung|passage|abwesenheitAenderungTor.aenderungEntscheiden#kontrolle"
@@ -18521,7 +18521,7 @@
     "anker": [
      "abw-urlaub-aenderungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/UrlaubAenderungen.jsx:61 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.aenderungEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › URLAUB, ÄNDERUNG BEANTRAGT › ✓ Annehmen / ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/UrlaubAenderungen.jsx:65 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.aenderungEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › URLAUB, ÄNDERUNG BEANTRAGT › ✓ Annehmen / ✕ Ablehnen (motif) »"
    },
    "nach": [
     "2026-11-30|verwaltung|passage|abwesenheitAenderungTor.aenderungEntscheiden#kontrolle"
@@ -19119,7 +19119,7 @@
     "anker": [
      "abw-urlaub-aenderungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/UrlaubAenderungen.jsx:61 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.aenderungEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › URLAUB, ÄNDERUNG BEANTRAGT › ✓ Annehmen / ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/UrlaubAenderungen.jsx:65 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.aenderungEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › URLAUB, ÄNDERUNG BEANTRAGT › ✓ Annehmen / ✕ Ablehnen (motif) »"
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|abwesenheit|verwaltung#kontrolle"
@@ -19801,7 +19801,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:329 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -19920,7 +19920,7 @@
      "filter": {
       "key": "eq.state:sonstige_antraege"
      },
-     "quelle": "src/modules/antraege/repository.js:1601"
+     "quelle": "src/modules/antraege/repository.js:1603"
     }
    },
    "erwartet": {
@@ -19969,7 +19969,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:99 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -20009,7 +20009,7 @@
      "filter": {
       "key": "eq.state:sonstige_antraege"
      },
-     "quelle": "src/modules/antraege/repository.js:1704"
+     "quelle": "src/modules/antraege/repository.js:1706"
     }
    },
    "erwartet": {
@@ -20219,7 +20219,7 @@
     "anker": [
      "mitarbeiter-tausch-antwort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:480 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:488 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-tausch-antwort"
@@ -21595,7 +21595,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:844 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:845 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -21684,7 +21684,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:844 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:845 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -22010,7 +22010,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:844 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:845 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -22939,7 +22939,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:844 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:845 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -33818,7 +33818,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:1207"
+      "clefQuelle": "src/modules/antraege/repository.js:1209"
      },
      {
       "was": "état final",
@@ -33857,7 +33857,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:1207"
+      "clefQuelle": "src/modules/antraege/repository.js:1209"
      },
      "endzustand": "l'Abzug est repris une seule fois : abzuege vide, une ligne dans abzugStornos (montant, mois, Lohnbuchhaltung, motif), statut genehmigt, abzugFaellig reporté au 15 du mois suivant ; la seconde, rejouée sur l'état frais, ne trouve plus la ligne"
     }
@@ -45835,7 +45835,7 @@
     "anker": [
      "abw-urlaub-aenderungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/UrlaubAenderungen.jsx:61 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.aenderungEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › URLAUB, ÄNDERUNG BEANTRAGT › ✓ Annehmen / ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/UrlaubAenderungen.jsx:65 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.aenderungEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › URLAUB, ÄNDERUNG BEANTRAGT › ✓ Annehmen / ✕ Ablehnen (motif) »"
    },
    "nach": [
     "2026-11-30|verwaltung|passage|abwesenheitAenderungTor.aenderungEntscheiden#kontrolle"
