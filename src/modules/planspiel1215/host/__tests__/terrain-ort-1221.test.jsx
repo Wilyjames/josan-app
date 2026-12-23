@@ -114,7 +114,7 @@ describe("④ la section", () => {
 
 describe("⑤ règles d'écran", () => {
   it("pas de liste déroulante, px seulement 1px, polices var(--fs-*), pas de lookbehind", () => {
-    const src = ["terrainOrt1221.js", "TerrainOrt1221.jsx", "pied1221/terrainOrt.js"].map((f) => readFileSync(resolve(__dirname, "..", f), "utf8")).join("\n");
+    const src = ["terrainOrt1221.js", "terrainOrtKern1221.js", "TerrainOrt1221.jsx", "pied1221/terrainOrt.js"].map((f) => readFileSync(resolve(__dirname, "..", f), "utf8")).join("\n");
     expect(src).not.toMatch(/<select/);
     expect(TERRAIN_ORT_CSS.replace(/\b1px\b/g, "")).not.toMatch(/\d+px/);
     for (const m of TERRAIN_ORT_CSS.match(/font-size:[^;}]+/g) || []) expect(m).toMatch(/var\(--fs-/);

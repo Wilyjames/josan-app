@@ -1,7 +1,7 @@
 // C2-PS-INNEN-W2 · 22.12.2026 — l'accroche dans l'hôte : AUS = la sortie d'hier à l'octet ; AN = la même sortie, plus le bâtiment du lieu.
 import { describe, it, expect } from "vitest";
 import { innenLesen, INNEN_SCHALTER } from "../innen.js";
-import { innenW2Modell1222, W2_MODELLE } from "../innenW2Modell1222.js";
+import { innenW2Modell1222, W2_MODELLE, mitSchichtende } from "../innenW2Modell1222.js";
 import { neuVon, signalVon } from "../../../signale1216/signalPlan.js";
 import { INNEN_MODELL_SCHALTER } from "../../../../lib/planspielInnenModell1222.js";
 
@@ -19,6 +19,11 @@ describe("innenW2Modell1222", () => {
     expect(alt.ablaeufe.map((x) => x.name || x.titel).filter((n) => !da("ablauf").has(n))).toEqual([]); expect(alt.gesten.map((x) => x.name || x.titel).filter((n) => !da("geste").has(n))).toEqual([]);
     const heute = (x) => (signalVon(x.code) || neuVon(`regel:${x.code}`) || neuVon(`glocke:${x.code}`) || {}).name;
     expect(alt.signale.filter((x) => !da("signal").has(x.name || x.titel) && !da("signal").has(heute(x))).map((x) => x.code)).toEqual([]);
+  });
+  it("la fin et les heures viennent de « 06:00–14:30 », la nuit passe minuit, sans la pause ; sans fin écrite rien n'est inventé", () => {
+    const weeks = [{ monday: "2026-12-21", blocks: [{ titles: [], days: [{ uhrzeit: "06:00–14:30" }, { uhrzeit: "22:00-06:00" }, { uhrzeit: "07:00" }] }] }], schichten = [0, 1, 2].map((i) => ({ ma: "m1", datum: `2026-12-2${1 + i}`, von: "x", bis: null, kasten: 0 }));
+    expect(mitSchichtende({ weeks, schichten }).schichten.map((s) => [s.bis, s.stunden])).toEqual([["14:30", 8], ["06:00", 7.5], [null, undefined]]);
+    const q = { schichten }; expect(mitSchichtende(q)).toBe(q); expect(schichten[0].bis).toBe(null);
   });
   it("AUS, autre lieu, refus, sources qui jettent : le modèle reçu lui-même", async () => {
     const m = { a: 1 }, o = { an: () => true, rechte: ["fuel"], profil: "chefin", heute: "2026-12-22" };

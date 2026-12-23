@@ -3,6 +3,7 @@
 // semaines passées reste sur le trajet (« Frühere Wochen »), une ligne par Baustelle et semaine, comme la Baustellenbox de l'écran LN.
 // Les Tagesberichte du bureau ont leur propre place ; ni leur contenu ni l'adresse d'une personne ne sort.
 import { kontext, schichtenLesen, lnObjekt, lnFaellig, lnVerantwortlich, nichtGelesenVon, modellBauen, verweigertModell, geste, gesteSatz, nurEchte, summe, rund, std, zahlWort, datum, isoTag, inKw, istObj, txt, liste, NG, nachDringlichkeit, LN_TEXT, heutiges } from "./_w1.js";
+import { nameAusEmail } from "../../../../../../lib/roles.js";   // le nom que montre l'écran « Tagesbericht · Stand » (tagesbericht/erinnerung.js#nameVon)
 import { lesenInnenBerichte } from "../../berichte.js";
 import { gruppeSorten } from "./_herkunft1222.js";   // C2-NICHT-GELESEN P12 (fix:planspiel_herkunft_1222)
 
@@ -32,7 +33,7 @@ function tagesberichte(K, nameVon) {
   return K.q.tbStand.personen.filter((p) => istObj(p) && txt(p.profil_id) && K.sieht(p.profil_id)).map((p, i) => {
     const offen = liste(p.offen).map(isoTag).filter((d) => d && inKw(d, K.g)).sort(), frueher = liste(p.offen).map(isoTag).filter((d) => d && d < K.g.von).length, n = offen.length;
     const ist = typeof p.erfasst === "number" ? p.erfasst : null, soll = typeof p.soll === "number" ? p.soll : null;
-    const zustand = n || frueher ? "offen" : "ok", name = nameVon(txt(p.profil_id)) || `Konto ${i + 1}`;
+    const zustand = n || frueher ? "offen" : "ok", name = nameVon(txt(p.profil_id)) || nameAusEmail(txt(p.email)) || `Konto ${i + 1}`;
     const gesten = nurEchte([zustand === "offen" ? geste(K, "erinnern", "An den Tagesbericht erinnern", { view: "berichte" }) : null]);
     const zahl = ist != null && soll != null ? `${ist} von ${soll} Tagen eingetragen` : `Zahl der Tage: ${NG}`;
     return { id: `tagesbericht:${txt(p.profil_id)}`, art: "dokument", name, titel: `Tagesberichte ${name}`, kurz: n + frueher ? `${zahlWort(n + frueher, "Tag", "Tage")} offen` : "vollständig", stufe: zustand === "ok" ? "fertig" : "tagesberichte", zustand, grund: n ? `Offen am ${offen.map(datum).join(", ")}.` : frueher ? `${zahlWort(frueher, "Tag", "Tage")} aus früheren Wochen offen.` : null, verantwortlich: zustand === "offen" ? name : null, frist: null, stunden: null, links: [],

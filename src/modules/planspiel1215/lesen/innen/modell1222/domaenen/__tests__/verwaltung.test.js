@@ -11,7 +11,7 @@ describe("Verwaltung : sind die Nachweise für die Woche gültig?", () => {
     expect(m.objekte.map((o) => [o.id, o.stufe])).toEqual([["dokument:d4", "ungeprueft"], ["dokument:d5", "gueltig"], ["dokument:d3", "bald"], ["dokument:d2", "woche"], ["dokument:d1", "abgelaufen"]]);
     const d1 = von(m, "dokument:d1");
     // abgelaufen am 15.12 : les Schichten à venir de la semaine (23. et 24.), 16 heures ; la première est l'échéance réelle
-    expect(d1).toMatchObject({ zustand: "blockiert", stunden: 16, frist: "23.12.2026", grund: "Abgelaufen, seit 7 Tagen vorbei · 2 Schichten betroffen" });
+    expect(d1).toMatchObject({ zustand: "blockiert", stunden: 16, frist: "23.12.2026", grund: "Abgelaufen, seit 7 Tagen vorbei · 2 Schichten dieser Woche betroffen" });
     expect(bed(d1)).toEqual({ geprueft: "ok", gueltig: "blockiert", woche: "blockiert" });
     expect(gesten(d1)).toEqual(["Neuen Nachweis hinterlegen"]);
     expect(von(m, "dokument:d2")).toMatchObject({ stunden: 8, zustand: "offen" });

@@ -11,7 +11,7 @@ import { kontrolleAn } from "../kontrolle.js"; import { vorausblickSicht } from 
 import { premiumUeberallAn } from "../../premium/schalter.js"; import VorausblickPremium from "../../premium/VorausblickPremium.jsx";   // Z1 D1 (13.12)
 import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN, ZU_WENIG_VERLAUF, lvBisEnde, lvMitSchaetzung, ungewoehnlich, planReihe } from "../vorausblick.js";
 import { schalterAn } from "../../../../data/backendFlag.js";
-import { prognoseIstAn } from "../../q2rest/prognoseIst.js"; import PrognoseIstKarte from "../../q2rest/PrognoseIstKarte.jsx"; import { prognoseBasenAn } from "../../q2rest/prognoseBasen.js"; import PrognoseBasenKarte from "../../q2rest/PrognoseBasen.jsx";   // V2 (20.12) : concept:v2_prognose_ist_1220 (AUS : jamais monté)   // Z1 · N3 point 4 (13.12) : Prognose gegen Ist, clé n3:q2_reste_1213 (AUS : rien lu, rien écrit, rien rendu de plus)
+import { prognoseIstAn } from "../../q2rest/prognoseIst.js"; import PrognoseIstKarte from "../../q2rest/PrognoseIstKarte.jsx"; import { prognoseBasenAn } from "../../q2rest/prognoseBasen.js"; import PrognoseBasenKarte from "../../q2rest/PrognoseBasen.jsx"; import { datiertAn } from "../../q2rest/prognoseDatiert.js"; import PrognoseDatiertKarte from "../../q2rest/PrognoseDatiertKarte.jsx";   // V2 (20.12) : concept:v2_prognose_ist_1220 (AUS : jamais monté)   // Z1 · N3 point 4 (13.12) : Prognose gegen Ist, clé n3:q2_reste_1213 (AUS : rien lu, rien écrit, rien rendu de plus)
 import { q2An } from "../../q2/schalter.js"; import { vorausblickMelden } from "../../q2/bandPrognose.js"; /* Q2 ligne 83 : le résultat déposé pour la bande Zwilling (AUS : rien) */ import { abwesenheitPrognose, abwesenheitKacheln, ABW_HINWEIS } from "../../q2/abwesenheitPrognose.js"; import { q3An } from "../../q3/schalter.js"; import { mitO2 } from "../../q3/vorausO2Laden.js"; import { kommendeWochen, machbarkeitJeKw, kraftstoffJeKw } from "../../q3/vorausO2.js"; import VorausO2 from "../../q3/VorausO2.jsx";   // Z1 · Q2 (13.12) : prévision des absences, clé zwilling:q2_konzept_1213 (AUS : rien de plus)
 
 /** Z1 fix 4 : l'enveloppe LV et l'inhabituel (clé zwilling:alle_sinne_1213 ; AUS : ni lecture ni rendu de plus). */
@@ -131,7 +131,8 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = f
     return () => { lebt = false; clearTimeout(t); clearInterval(iv); };
   }, [an, hatQuelle, start, fabriken, piAn, prognoseIstPorte]);
   if (!an || (!quellen && !start)) return null;
-  const mitVergleich = (karte) => (piAn ? <>{karte}<PrognoseIstKarte v={vg} />{prognoseBasenAn() ? <PrognoseBasenKarte v={vg} /> : null}</> : karte);   // N3 point 4 : AUS → la carte d'hier, seule
+  const mitIst = (karte) => (piAn ? <>{karte}<PrognoseIstKarte v={vg} />{prognoseBasenAn() ? <PrognoseBasenKarte v={vg} /> : null}</> : karte);   // N3 point 4 : AUS → la carte d'hier, seule
+  const mitVergleich = (karte) => (datiertAn() ? <>{mitIst(karte)}<PrognoseDatiertKarte /></> : mitIst(karte));   // C4 23.12 : planspiel:prognose_datiert_1223 — AUS : la ligne d'au-dessus, seule
   if (premiumUeberallAn()) return mitVergleich(<><VorausblickPremium d={d} />{d && d.o2 ? <VorausO2 o2={d.o2} /> : null}</>);   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier   // Q3 · O2
 
   const ab = d && d.abdeckung;

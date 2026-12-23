@@ -52,7 +52,7 @@ export const FRISTEN_CSS = `
 .vf-stufen>li[data-da]{color:var(--psd-tinte)}
 .vf-felder{display:grid;gap:var(--psd-a3);grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin:var(--psd-a2) 0}
 .vf-feld{display:grid;gap:var(--psd-a1);font-size:var(--psd-t-neben)}
-.vf-feld input{font:inherit;font-size:1rem;color:inherit;color-scheme:inherit;background:var(--psd-druck,transparent);border:1px solid var(--psd-rand);border-radius:.5rem;min-height:2.75rem;padding:0 .75rem;width:100%;box-sizing:border-box}
+.vf-feld input{font:inherit;font-size:max(1rem,var(--fs-lg,1rem));color:inherit;color-scheme:inherit;background:var(--psd-druck,transparent);border:1px solid var(--psd-rand);border-radius:.5rem;min-height:2.75rem;padding:0 .75rem;width:100%;box-sizing:border-box}
 .vf-haus text{font:600 .8125rem/1 var(--jf);fill:#FFB547;paint-order:stroke;stroke:#08121B;stroke-width:.25rem;stroke-linejoin:round;text-anchor:middle}
 .vf-haus path{fill:#FFB547;stroke:#08121B;stroke-width:.125rem;paint-order:stroke}
 `;
