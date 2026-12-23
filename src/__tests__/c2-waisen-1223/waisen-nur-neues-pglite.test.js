@@ -129,6 +129,7 @@ describe("la pose", () => {
     expect(await q(RECHT)).toEqual(recht0);
     expect(await q(`select p.proname from pg_proc p where p.proname like 'waisen%1223' and (has_function_privilege('authenticated', p.oid, 'execute') or has_function_privilege('anon', p.oid, 'execute')
       or not coalesce(p.proconfig::text, '') like '%search_path=%')`)).toEqual([]);
+    expect(await q("select klasse from public.tabellen_klassen where tabelle = 'waisen_suche_1223'")).toEqual([{ klasse: "system" }]);
     expect(await eins("select has_table_privilege('authenticated', 'public.waisen_suche_1223', 'select') a, has_table_privilege('anon', 'public.waisen_suche_1223', 'select') b, relrowsecurity r from pg_class where relname = 'waisen_suche_1223'"))
       .toEqual({ a: false, b: false, r: true });
     const neu = (await eins(DEF)).d; await db.exec(POSE); expect((await eins(DEF)).d).toBe(neu);

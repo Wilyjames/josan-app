@@ -141,4 +141,5 @@ $function$$c2alt$;
   drop function if exists public.waisen_werte_1223(text[],text[],bigint,bigint,boolean);
   drop function if exists public.waisen_merken_1223(jsonb,bigint,text);
   drop table if exists public.waisen_suche_1223;
+  if to_regclass('public.tabellen_klassen') is not null then delete from public.tabellen_klassen where tabelle = 'waisen_suche_1223'; end if;
 end $c2$;

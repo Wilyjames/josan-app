@@ -25,6 +25,11 @@ begin
   alter table public.waisen_suche_1223 enable row level security;
   revoke all on table public.waisen_suche_1223 from public, anon, authenticated;
   comment on table public.waisen_suche_1223 is 'Interner Zwischenstand der Suche nach verwaisten Dateien (20261223647000). Leeren kostet nur einen vollen Durchgang.';
+  if to_regclass('public.tabellen_klassen') is not null then   -- sans classe, la remise à zéro d'usine refuserait la table
+    insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+      ('waisen_suche_1223', 'system', 'Technischer Zwischenstand der Suche nach verwaisten Dateien (C2-VITESSE-SERVEUR, 23.12.2026) : keine Fachdaten, entsteht von selbst neu.', null, 0)
+    on conflict (tabelle) do nothing;
+  end if;
   execute $c2neu$CREATE OR REPLACE FUNCTION public.waisen_merken_1223(p_fund jsonb, p_bis bigint, p_abdruck text)
  RETURNS void
  LANGUAGE sql
