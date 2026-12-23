@@ -20711,6 +20711,37 @@
       }
      ],
      "quelle": "D2"
+    },
+    {
+     "nr": 7,
+     "titel": "Art des Auftrags und Vertragspriorität setzen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Art des Auftrags und Vertragspriorität setzen"
+      }
+     ],
+     "profil": "projektmanager",
+     "auch": [
+      "master",
+      "chefin"
+     ],
+     "gesteId": "projekte.vertragsdatenSpeichern",
+     "geste": "src/modules/projekte/vertragsdaten.js:97",
+     "schirm": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
+     "rechtZeile": "src/lib/roles.js:1574",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "meldet": [
+      {
+       "art": "text",
+       "typ": "Gespeichert.",
+       "an": [],
+       "beleg": "src/modules/projekte/components/ProjektAuftrag.jsx:35"
+      }
+     ],
+     "quelle": "D2"
     }
    ],
    "weiter": [

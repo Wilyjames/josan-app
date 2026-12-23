@@ -16533,7 +16533,8 @@
    "id": "ma-profil.passwortAendern",
    "titre_de": "Passwort ändern",
    "appels": [
-    "src/modules/ma-profil/ProfilMaquette.jsx:350"
+    "src/modules/ma-profil/ProfilMaquette.jsx:350",
+    "src/modules/ma-profil/ProfilOhneAkte.jsx:12"
    ],
    "ecrit": [
     {

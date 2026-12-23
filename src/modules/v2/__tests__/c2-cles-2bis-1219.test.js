@@ -99,6 +99,7 @@ const LECTEUR = {
   "fix:v2_daumen_ziel_1219": "ansicht/daumen/schalter.js",   // I154p : cibles ≥ 2.75rem au téléphone (V2Stil, patch C1 besoins/I154p) ; lecteur strict === true
   "fix:v2_fahrer_echt_1219": "anschluss/fahrerEchtSchalter1219.js",   // I160e R09 (RACCORD) : le conducteur quitte le groupe ; lecteur strict schalterAn(…) === true
   "concept:v2_prognose_echt_1219": "ansicht/prognose134/prognoseEcht.js",   // I166b (§13.4) : lecteur réel n3_prognose_ist, clé c2, fiche c2
+  "fix:v2_graph_uk_id_1219": "ansicht/zwilling/schalter.js",   // I175 (C2-GRAPH-UK-ID, D-2) : une Unterkunft = son id dans le graphe ; lecteur strict schalterAn(…) === true
   "fix:v2_constats_repli_1219": "repli/schalter.js",   // I164 (C2-CONSTATS-REPLI) : clé c2, fiche fix-v2-constats-repli-1219.md
   "concept:v2_tausch_echt_1219": "ansicht/tausch/tauschEcht.js",   // I161d (R57) : lecteur réel des échanges acceptés (via I161e e810b64385)
   "concept:v2_rechnungen_bezahlt_echt_1219": "ansicht/rechnungen/rechnungenEcht.js",   // I158g (R25) : 2e source, bezahltAm des factures
@@ -184,7 +185,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
     expect(ohne).toEqual([]);
   });
   it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
-    expect(CLES.length).toBe(91);   // I155c : + concept:v2_lektion_revision_1219 ;   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
+    expect(CLES.length).toBe(92);   // I175 : + fix:v2_graph_uk_id_1219 ; I155c : + concept:v2_lektion_revision_1219 ;   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
   });
