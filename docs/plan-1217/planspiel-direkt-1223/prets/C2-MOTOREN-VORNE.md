@@ -92,4 +92,11 @@ Vorschau et Autopilot ont la rangée de C2-PREMIUM-MODI : la mienne n'y montre q
 - La phrase du haut additionnait les minutes des étapes ; le Streifen limite chaque Schicht à ce qui y est ouvert. Dans l'app d'essai : 112,5 Std. en haut, 67,5 en dessous. Les deux lisent maintenant la même fonction (`teile/a2-szene.js` KOMB, `stunden.js`), et la plaque avec eux.
 - « ohne Vorschlag » est remplacé par la raison, quand elle est la même pour toutes les Schichten du reste ; sinon la phrase renvoie à « Schicht für Schicht ».
 - **Épreuve** : `test-46-wissen` 54/54 à 1440 et 390 (bloc J, avec une étape gonflée exprès). 07, 08, 11 verts à 1440, 27 aux deux tailles.
-- **Pas prouvé** : pourquoi le plan comptait 45 Std. de plus dans l'app d'essai. Demandé à C2-PLAN-ABNAHME ; si le nombre du haut était le bon, c'est le Streifen qu'il faudra corriger.
+- **Cause, donnée par C2-PLAN-ABNAHME** : le plan avait 3 étapes cette semaine (67,5 Std.) et 2 la semaine suivante (45 Std.). Les deux totaux étaient égaux par hasard. Le bon nombre est 67,5.
+- Les étapes d'après dimanche restent visibles : « Für die Zeit nach Sonntag enthält der Plan noch … Sie zählen oben nicht mit. » (`STUNDEN.danachT`).
+
+# Moteur 2 : plus de « Ja » quand une Schicht est en danger (demande de COORD2, avec C2-UEBERBLICK)
+- `STUNDEN.gefahr()` lit `UEBER.lage()`, la même liste que « in Gefahr » dans l'Überblick. La lisent : la plaque et la vue du moteur 2, celles du moteur 4 quand rien n'est ouvert, et « Was du tun kannst ».
+- Pas lu → « nicht gelesen ». En danger → « Nein, 1 Schicht: <raison> ». Zusage manquante → « noch ohne Zusage ». « Ja » seulement si rien ne reste.
+- Une Schicht déjà « gesichert » dans la Probe ne compte plus.
+- **Épreuve** : `test-46-wissen` 61/61 à 1440 et 390 (blocs K et L).
