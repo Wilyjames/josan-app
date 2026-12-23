@@ -44,3 +44,7 @@ select a.version, octet_length(a.value) octets, public.dokumente_kopf_je_fiche(a
 -- L7 · ce que kv_zeilen_lesen recompose : lignes et octets par clé (les 25 plus lourdes), et les clés les plus grosses de app_state
 select schluessel, count(*) lignes, sum(pg_column_size(daten)) octets from public.kv_zeilen group by 1 order by 3 desc limit 25;
 select key, octet_length(value) octets, version from public.app_state order by 2 desc nulls last limit 25;
+
+-- L8 · APRÈS la pose de 20261223130000, 131000 (et une écriture de clé) et 132000 : relancer L1, puis L5 deux fois à 30 minutes d'écart.
+--      La différence des deux L5 (calls, s_total) donne le vrai coût par appel ; la moyenne depuis le 22.10. ne le montre pas.
+select value is not null as da, pg_column_compression(value) as kompression, pg_column_size(value) as octets from public.app_config where key = 'read_from';
