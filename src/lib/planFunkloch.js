@@ -108,7 +108,9 @@ export async function mitFunkloch(tag, wert, schreiben, { sagen = null, beginnt 
   let gesagt = false, pause = 5000, behalten = false;
   try {
     for (;;) {
-      try { const r = await schreiben(tag, wert); if (anschluss.erledigt) anschluss.erledigt(tag, wert); return r; }
+      try { const r = await schreiben(tag, wert); if (anschluss.erledigt) anschluss.erledigt(tag, wert);
+        if (gehalten.has(t) && r && r.konflikte && r.konflikte.length && anschluss.konflikte) anschluss.konflikte(tag, r.konflikte);   // une 2e saisie attend souvent derrière : son écriture sans conflit refermait le choix de la 1re, sans un mot
+        return r; }
       catch (e) {
         const netz = istNetzAusfall(e), h = gehalten.has(t);
         if (anschluss.konto() !== konto) { behalten = true; throw e; }   // un autre compte : jamais rejoué ici, gardé pour le sien

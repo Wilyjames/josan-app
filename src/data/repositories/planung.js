@@ -1393,7 +1393,7 @@ export async function rejeuInDieTabellen(key, json) {
   return true;
 }
 aufRejeu(rejeuInDieTabellen);
-import { umbasierteKonflikte, umbasierterKonfliktErledigt } from "../../lib/planAntwortUebernehmen.js";   // K07.1 — import en bas : les lignes du haut sont citées par numéro
+import { konflikteOffenHalten, umbasierteKonflikte, umbasierterKonfliktErledigt } from "../../lib/planAntwortUebernehmen.js";   // K07.1 — import en bas : les lignes du haut sont citées par numéro
 
 // ============================================================
 //  30.10.2026 · K1-OFFLINE — Audit GESAMT Nr. 12 (G35, G36).
@@ -2300,6 +2300,7 @@ function funklochMelden(tag, art, pMeins, text) {
 }
 planFunklochAnschliessen({
   basis: planBasis, konto: () => kontoAktuell(), packen: packWeek, erledigt: (tag, w) => vormerkungErledigt("plan:week:" + tag, packWeek(w)),
+  konflikte: konflikteOffenHalten,
   ohneBasis: (tag, w) => schreibungVormerken("plan:week:" + tag, packWeek(w)),
   endgueltig: (e) => FUNKLOCH_NEIN.has(funklochGrund(e).grund),
   sagen: (tag, art, pBasis, pMeins, e) => funklochMelden(tag, art, pMeins, funklochBleibtText(art, unpackWeek(pBasis), unpackWeek(pMeins), e ? funklochGrund(e).text : "")),

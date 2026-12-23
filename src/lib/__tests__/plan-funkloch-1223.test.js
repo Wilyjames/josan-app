@@ -6,7 +6,7 @@ vi.mock("../../data/backendFlag.js", async (echt) => ({ ...(await echt()), schal
 import { schreibFile } from "../schreibfile.js";
 import { funklochNachholen, funklochStreitText, gehalteneBasis, planFunklochAnschliessen } from "../planFunkloch.js";
 import { planZusammenfuehren } from "../planMerge.js";
-import { antwortUmbasieren } from "../planAntwortUebernehmen.js";
+import { antwortUmbasieren, konflikteOffenHalten, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from "../planAntwortUebernehmen.js";
 import { planBestaetigungTuer, planSchreibGemeldet, tauschPlanWeiter } from "../../modules/assistent/planBestaetigt.js";
 import { packWeek, unpackWeek, emptyBlock } from "../woche.js";
 
@@ -49,6 +49,13 @@ describe("Wochenplan : saisie pendant une coupure", () => {
     f.plane(TAG, mit(eins, (d) => { d.kunde = "Kunde Neu"; })); await vi.advanceTimersByTimeAsync(1000);
     server = mit(server, (d) => { d.tp = "Tor Zwei"; }); netz = true; await vi.advanceTimersByTimeAsync(12000);
     expect(server.blocks[0].days[3]).toMatchObject({ uhrzeit: "09:00-17:00", kunde: "Kunde Neu", tp: "Tor Zwei" }); expect(konflikte).toEqual([]);
+  });
+  it("même champ des deux côtés PUIS une seconde saisie ailleurs : le choix reste ouvert, la 2e écriture sans conflit ne le referme pas", async () => {
+    planFunklochAnschliessen({ basis: () => klon(basis), konto: () => konto, konflikte: konflikteOffenHalten }); umbasierteKonflikteVerwerfen(TAG); let f, panneau = [];
+    f = schreibFile({ schreiben: async (tag, w) => { konflikte = []; const r = await schreiben(tag, w); antwortUmbasieren(tag, w, r.woche, f); panneau.push(umbasierteKonflikte(tag, konflikte).map((k) => k.meins)); return { ...r, konflikte }; }, belegen: () => () => {}, verzoegerung: 400 });
+    netz = false; const eins = mit(start(), (d) => { d.uhrzeit = "06:00-14:00"; }); f.plane(TAG, eins); await vi.advanceTimersByTimeAsync(1000); f.plane(TAG, mit(eins, (d) => { d.kunde = "Kunde Neu"; })); await vi.advanceTimersByTimeAsync(1000);
+    server = mit(server, (d) => { d.uhrzeit = "08:00-16:00"; }); netz = true; await vi.advanceTimersByTimeAsync(12000);
+    expect(panneau).toEqual([["06:00-14:00"], ["06:00-14:00"]]); expect(server.blocks[0].days[3]).toMatchObject({ uhrzeit: "08:00-16:00", kunde: "Kunde Neu" }); umbasierteKonflikteVerwerfen(TAG);
   });
   it("réponse perdue après une écriture réussie : le nouvel essai ne trouve ni doublon ni conflit avec moi-même", async () => {
     let n = 0; const f = schreibFile({ schreiben: async (t, w) => { const r = await schreiben(t, w); n += 1; if (n === 1) throw new TypeError("Failed to fetch"); return r; }, belegen: () => () => {}, aufFehler: (e) => fehler.push(e.message) });
