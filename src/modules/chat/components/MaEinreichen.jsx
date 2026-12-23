@@ -36,7 +36,7 @@ export function EinreichenBlatt({ tt = (s) => s, nurLesen = false, onWahl, hierA
   );
 }
 
-export default function MaEinreichen({ tt = (s) => s, nurLesen = false, onWahl, onMeineAntraege = null, offenAnfang = false }) {
+export default function MaEinreichen({ tt = (s) => s, nurLesen = false, onWahl, onMeineAntraege = null, offenAnfang = false, plan = null }) {
   const [offen, setOffen] = useState(offenAnfang);
   return (
     <div className="chat-einreichen">
@@ -50,7 +50,7 @@ export default function MaEinreichen({ tt = (s) => s, nurLesen = false, onWahl, 
           onClick={() => setOffen((o) => !o)}>＋ {tt("Einreichen")}</button>}
       </div>
       {/* MA-C2 (8 nov.) : la feuille de la maquette (team.html#ma, conversion automatique), mêmes gestes. */}
-      {offen && <MaC2EinreichenBlatt nurLesen={nurLesen} onClose={() => setOffen(false)} onWahl={(e) => { setOffen(false); onWahl && onWahl(e); }} />}
+      {offen && <MaC2EinreichenBlatt nurLesen={nurLesen} plan={plan} onClose={() => setOffen(false)} onWahl={(e) => { setOffen(false); onWahl && onWahl(e); }} />}
     </div>
   );
 }

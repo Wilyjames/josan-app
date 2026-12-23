@@ -246,7 +246,7 @@ function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false
       <TeamSuche wert={suche} onAendern={setSuche} tt={tt} />
       {/* MJ-A2 : « Meine Anträge » (liste, statut, Stellungnahmen) garde une entrée VISIBLE ; E4 : en tête de Team. */}
       <MeinStatus tt={tt} nurLesen={nurLesen} />
-      <MaEinreichen tt={tt} nurLesen={nurLesen} onWahl={oeffneEinreichen}
+      <MaEinreichen tt={tt} nurLesen={nurLesen} plan={{ data, name, maId: michId || "" }} onWahl={oeffneEinreichen}
         onMeineAntraege={einreichen ? () => einreichen({ tab: "antr" }) : null} />
       {/* 07.11 · T2-a étape 3 (Proprietaire v29, B 7z9i a) : « Meine Baustellen » d'abord, les Abteilungen ensuite. */}
       {schichten.length === 0 ? (
