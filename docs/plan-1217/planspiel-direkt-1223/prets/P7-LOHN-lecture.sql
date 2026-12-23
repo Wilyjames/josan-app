@@ -36,3 +36,10 @@ select fall, case when monat in (select monat from zu) then 'geschlossen' when m
 with sd as (select case when jsonb_typeof(value::jsonb) = 'string' then (value::jsonb #>> '{}')::jsonb else value::jsonb end w from public.app_state where key = 'app:stammdaten')
 select (select count(*) from sd, jsonb_array_elements(w -> 'mitarbeiter') m where coalesce(m ->> 'austritt', '') <> '' and coalesce(m ->> 'einsatzbereich', '') <> 'buero') fiches_chantier_avec_sortie,
        (select count(*) from sd, jsonb_each(coalesce(w -> 'austritte', '{}')) a) sorties_au_registre;
+
+-- E · les mois rouverts au moins une fois : là seulement, une clé qui change un montant peut créer une compensation (Ausgleich) sur le mois suivant
+with zu as (select m.key monat, m.value v from public.app_state s,
+              jsonb_each(case when jsonb_typeof(s.value::jsonb) = 'string' then (s.value::jsonb #>> '{}')::jsonb else s.value::jsonb end) m where s.key = 'state:monatsabschluss')
+select count(*) filter (where v ->> 'status' = 'geschlossen') mois_clos,
+       count(*) filter (where coalesce(v ->> 'wiedergeoeffnetAm', '') <> '' or v -> 'verlauf' @> '[{"aktion":"geoeffnet"}]') mois_rouverts,
+       max(monat) filter (where coalesce(v ->> 'wiedergeoeffnetAm', '') <> '' or v -> 'verlauf' @> '[{"aktion":"geoeffnet"}]') dernier_mois_rouvert from zu;
