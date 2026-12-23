@@ -50,7 +50,7 @@ describe("P7 · une écriture refusée se dit, et ne laisse aucune trace", () =>
 
 describe("P7 · « 3.000 » vaut trois mille euros", () => {
   it("⑦ le champ de la maison rend 3000, et les cinq champs Büro-Personal l'emploient", async () => {
-    expect(zahlEingabeLesen("3.000", { nachkomma: 2 }).wert).toBe(3000); expect(zahlEingabeLesen("2.850,50", { nachkomma: 2 }).wert).toBe(2850.5);
+    expect(zahlEingabeLesen("3.000", { nachkomma: 2 }).wert).toBe(3000); for (const [t, w] of [["2.850,50", 2850.5], ["2.750", 2750], ["1.250,50", 1250.5], ["12.345,67", 12345.67], ["2750", 2750], ["2750,5", 2750.5]]) expect(zahlEingabeLesen(t, { nachkomma: 2 }).wert).toBe(w);
     const q = fs.readFileSync("src/modules/lohn/components/BueroPersonal.jsx", "utf8");
     for (const f of ["fixgehalt", "stundenlohn", "stundenTag", "stundenWoche", "stundenMonat"]) { expect(q).toMatch(new RegExp(`<ZahlFeld[^>]*value=\\{form\\.${f}\\}`)); expect(q).not.toMatch(new RegExp(`<input[^>]*value=\\{form\\.${f}\\}`)); }
   });
