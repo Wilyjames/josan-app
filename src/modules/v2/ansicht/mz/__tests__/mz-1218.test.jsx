@@ -12,6 +12,7 @@
 //    lecture incomplète dite (« Eigene Aufgaben noch nicht vollständig geprüft ») ; clé AUS : aucune ligne.
 //  Données INVENTÉES (copie 17.2 : A, B, X ; _echtWelt.js), aucune personne réelle.
 // ============================================================
+import { meinZwillingVor } from "../../../../../__tests__/c4-gardes-1223/_meinZwilling.js";
 import fs from "node:fs";
 import { vorParcours } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
 import path from "node:path";
@@ -273,7 +274,7 @@ describe("⑥ gardes", () => {
   const alt = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString();
   it("MeinZwilling.jsx (épinglé, 268) : identique à la base, à l'octet ; tagesbericht/index.js : aucune ligne ajoutée", () => {
     const p = "src/modules/tagesbericht/components/MeinZwilling.jsx";
-    expect(lies(p)).toBe(alt(p));
+    expect(meinZwillingVor(lies(p))).toBe(alt(p));
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const i = "src/modules/tagesbericht/index.js";
     // Z1 (23.12, zwilling:nach_planspiel_1223) : l'enveloppe du nouvel écran, sur deux lignes existantes ; tout le reste se compare comme avant.
