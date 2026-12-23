@@ -22,7 +22,7 @@ describe("welche Teile", () => {
 describe("welche Häuser", () => {
   it("jedes Haus, das ein Fall öffnet, wird gelesen ; Finanzen und Projekte geben nur einen Link", () => {
     const D = "src/modules/planspielFassung/direkt/", t = [...readdirSync(D + "faelle").filter((f) => f.endsWith(".js")).map((f) => D + "faelle/" + f), ...["faelle", "faelle_a", "faelle_b", "faelle_werkzeug", "absage_gemeldet"].map((f) => `${D}teile/${f}.js`)].map((f) => readFileSync(f, "utf8")).join("\n");
-    const an = readFileSync("src/modules/zwillingNeu/kern/anschluss.js", "utf8"), HAEUSER = JSON.parse(/HAEUSER = Object\.freeze\((\[[^\]]*\])\)/.exec(an)[1]);
+    const an = readFileSync("src/modules/zwillingNeu/kern/umfang.js", "utf8"), HAEUSER = JSON.parse(/HAEUSER = Object\.freeze\((\[[^\]]*\])\)/.exec(an)[1]);
     const gebraucht = [...t.matchAll(/(?:hausVon\(K, |haus\(|\bobj\()'([a-z/_]+)'/g), ...t.matchAll(/BAU\.([a-z]+)\b/g)].map((m) => m[1]); expect(new Set(gebraucht).size).toBeGreaterThan(7); for (const h of gebraucht) expect(HAEUSER, h).toContain(h);
     expect([...t.matchAll(/linkHaus\(K, '([a-z]+)'/g)].map((m) => m[1]).filter((h) => !HAEUSER.includes(h)).sort()).toEqual(["finanzen", "projekte"]);
   });

@@ -8,7 +8,7 @@ import { bilanzZeitraeume, bilanzDerWoche } from "../../../../smart/bilanzWoche.
 import { entscheidungen, ZWILLING_GESCHUETZT } from "../../../../entscheidungen.js";
 import { GESCHUETZT } from "../../../../../modules/zwillingZustand/zustand.js";
 import { allEinsaetze } from "../../../../woche.js";
-import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, monatWort, datum, txt, liste, zahl, euro, stunden, spanne, rueckfrage, nichtGelesen } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, monatWort, datum, txt, liste, zahl, euro, stunden, spanne, rueckfrage, nichtGelesen, sehenKann } from "../werkzeug.js";
 
 const RENTAB = { view: "rentab" }, KOSTEN = { view: "statkosten" }, ZUORD = { view: "statzuord" }, MONAT = { view: "monat" }, LAGE = { view: "lage" };
 const klein = (s) => txt(s).toLowerCase();
@@ -164,7 +164,7 @@ export const WIRTSCHAFT = {
     titel: "Bilanz von Josan", quelle: "Bilanz der Woche (Momentaufnahmen der Lage)", braucht: ["wirtschaftBilanz", "file"],
     leser(x) {
       const b0 = x.q.wirtschaftBilanz, ziel = { ...LAGE, anker: "lage.bilanz-tor" };
-      if (b0.keinRecht) return nichtGelesen("Bilanz von Josan", "Die Bilanz ist für dein Profil nicht freigegeben.", LAGE);
+      if (b0.keinRecht) return nichtGelesen("Bilanz von Josan", `Die Bilanz ist für dein Profil nicht freigegeben. ${sehenKann(b0.wer, x.drole)}`, LAGE);
       const alle = bilanzZeitraeume(b0.wochen, { jetzt: x.jetzt }) || [], w = x.f.zeit.woche, zr = x.f.zeit.genannt === "woche" ? alle.find((t) => t.woche === `${w.jahr}-W${String(w.kw).padStart(2, "0")}`) : alle[0];
       const keine = "Gerettete Stunden misst die Bilanz noch nicht: Sie zählt Fälle, keine Stunden.";
       if (!zr) return satz(x.f.zeit.genannt === "woche" && alle.length ? `Für KW ${w.kw} gibt es keine Momentaufnahme.` : "Es gibt noch keine Momentaufnahme.", [], { ziel, grenze: keine });

@@ -24,6 +24,7 @@
 //  AUS (défaut, prod) : rien de ce fichier n'est appelé par l'écran.
 //  Pur : aucune écriture, aucun réseau ; seule la carte `read_from` est lue.
 // ============================================================
+import { fragenAn } from "../../lib/assistent/wissen/fragen/schalter.js";
 import { readFromKarte } from "../../data/backendFlag.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, revDate } from "../../lib/dates.js";
@@ -62,7 +63,7 @@ export function maFrageArt(text) {
   const t = norm(text);
   if (!t.trim()) return null;
   if (/\bwas kommt\b|\bwas steht (mir )?(an|bevor)\b|\bmeine woche\b/.test(t)) return "was_kommt";
-  if (/\b(naechste|nachste|kommende)\s+schicht\b|\bwann (ist|habe ich) meine (naechste |nachste )?schicht\b|\bwann arbeite ich\b/.test(t)) return "meine_schicht";
+  if (/\b(naechste|nachste|kommende)\s+schicht\b|\bwann (ist|habe ich) meine (naechste |nachste )?schicht\b|\bwann arbeite ich\b/.test(t)) return fragenAn() ? null : "meine_schicht";   // S1-FRAGEN (josan:zwilling_eins_1223) : cette règle ne regarde qu'à partir de DEMAIN ; clé AN, la question du catalogue (ma-f1) compte aussi celle de tout à l'heure
   return null;
 }
 
