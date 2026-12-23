@@ -20,7 +20,7 @@ beforeAll(async () => { KERN = vm.runInNewContext((await kernBauen()).code + ';K
 afterAll(() => { _readFromFuerBank({}); _werkzeugeLeeren(); vi.restoreAllMocks() })
 
 const D1 = { ma: IDS.map((n) => ({ n })), bs: [{ n: 'Nord' }, { n: 'Süd' }, { n: 'West' }, { n: 'Ost' }] }, KENN = { 'schicht:0-1': [['einsatzleitung', 0, 7]], 'schicht:1-3': [['einsatzleitung', 0, 8]], 'fahrzeug:F1': [['fuhrpark', 0, 5]] }
-const FAELLE = { faelle: [{ id: 'n', sorte: 'Nachweis abgelaufen', personId: 'p1', objekt: 'schicht:0-1' }, { id: 'a', sorte: 'Zusage abgelehnt', personId: 'p1', objekt: 'schicht:0-1' }, { id: 'l', sorte: 'Niemand eingeteilt', objekt: 'schicht:1-3' }] }
+const FAELLE = { faelle: [{ id: 'n', sorte: 'Nachweis abgelaufen', zustand: 'blockiert', personId: 'p1', objekt: 'schicht:0-1' }, { id: 'a', sorte: 'Zusage abgelehnt', personId: 'p1', objekt: 'schicht:0-1' }, { id: 'l', sorte: 'Niemand eingeteilt', objekt: 'schicht:1-3' }] }
 async function bauen(APPSTAND) {
   const merk = new Map(), K = { APPSTAND, D1, KENN, IQ: { mitarbeiter: IDS.map((id) => ({ id })) }, montag: MO, heute: DI, jetzt: KERN.berlinMinuten(DI, '12:00') * 60000, profil: 'chefin', werte: new Map([['FAELLE', FAELLE]]), einmal: (k, f) => { if (!merk.has(k)) merk.set(k, f()); return merk.get(k) } }
   return JSON.parse(JSON.stringify((await teil.rechne(K)).Z_kern))

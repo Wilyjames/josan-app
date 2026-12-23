@@ -65,7 +65,7 @@ describe("dans les écrans", () => {
   it("budget d'un projet : 10 h sans prix × 45 €, dit en toutes lettres ; sans aucun prix : « ohne Preis » ; éteinte : hier", () => {
     const p = { id: "P", budget: { gesamt: 1000 }, preise: { 100: 40, 150: 50 } }, ist = { verbraucht: 400, gesamtStunden: 20, ohnePreisStunden: 10 }, s = budgetStand(p, ist);
     expect(s).toMatchObject({ verbraucht: 850, stufe: "warnung", standard: { stunden: 10, preis: 45, betrag: 450 } }); expect(budgetHinweis({ projekt: p, ist }).standard).toEqual(s.standard);
-    expect(standardSatzText(s.standard)).toMatch(/^Davon 450,00 € mit Standardwert: 10,00 h ohne eigenen Preis × 45,00 €/);
+    expect(standardSatzText(s.standard)).toMatch(/^Davon 450,00 € mit Standardwert: 10,00 Std\. ohne eigenen Preis × 45,00 €/);
     expect(budgetStand({ ...p, preise: {} }, { verbraucht: 0, gesamtStunden: 10, ohnePreisStunden: 10 }).stufe).toBe("ohne_preis");
     aus(); expect(budgetStand(p, ist)).toMatchObject({ verbraucht: 400, stufe: "ok" }); expect(budgetStand(p, ist)).not.toHaveProperty("standard");
   });
