@@ -3,7 +3,7 @@
 import { magasin } from '../schluessel.js'
 import { dranBauen, uebergaben } from '../dran.js'
 export const teil = {
-  name: 'dran', braucht: [], liefert: ['DRAN'],
+  name: 'dran', eilig: true, braucht: [], liefert: ['DRAN'],
   // `state:antraege` : le serveur la lit (une absence change la Vertretung), l'app non ; aucune copie de l'appareil n'est donc en jeu
   tabellen: [...magasin(['state:ketten', 'state:koordination', 'state:antraege']), 'zwilling_vertretung', 'tagesbericht_fenster'],
   schluessel: ['state:ketten', 'state:koordination'], kopieSelbst: ['state:ketten', 'state:koordination', 'state:antraege'],

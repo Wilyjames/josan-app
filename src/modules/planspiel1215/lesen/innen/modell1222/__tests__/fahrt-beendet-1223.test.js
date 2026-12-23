@@ -2,6 +2,7 @@
 // en cours ou à venir (plus personne ne roule), ni quand elle n'était qu'un Vorschlag. « Heute » = mercredi 16.12.2026.
 import { describe, expect, it } from "vitest";
 import { objektVon } from "../einsatzWoche.js";
+import { fahrtRegel } from "../fahrtRegel1223.js";
 import { modell, QUELLEN } from "./_szene.js";
 
 const g = (status, x = {}) => ["2026-12-14", "2026-12-16", "2026-12-17"].map((datum) => ({ id: `g-${datum}`, datum, baustelle: "Bahnhof Musterstadt", fahrer: { maId: "m1" }, mitfahrer: [{ maId: "m2" }], fahrzeugId: "f4", status, ...x }));
@@ -19,5 +20,9 @@ describe("Fahrgemeinschaft « Beendet »", () => {
     expect(await lesen({ fahrgemeinschaften: [], vorschlaege: g("Beendet") })).toEqual(["kein", "kein", "kein"]);
     expect(await lesen({ fahrgemeinschaften: g("Beendet", { baustelle: "Brücke Testtal" }), vorschlaege: [] })).toEqual(["kein", "kein", "kein"]);
     expect(await lesen({ fahrgemeinschaften: g("Beendet", { fahrer: { maId: "m8" }, mitfahrer: [] }), vorschlaege: [] })).toEqual(["kein", "kein", "kein"]);
+  });
+  it("la règle commune des deux maisons : terminée, elle ne compte que pour un jour passé", () => {
+    const r = fahrtRegel({ fahrgemeinschaften: g("Beendet"), fahrten: [], autos: [{ ma: "m1", datum: "2026-12-17" }] }, "2026-12-16");
+    expect(["2026-12-14", "2026-12-16", "2026-12-17"].map((t) => r("m1", t))).toEqual(["fahrt", null, "auto"]);
   });
 });
