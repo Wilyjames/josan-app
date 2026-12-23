@@ -31,7 +31,8 @@ const STUNDEN = 7.5;   // 8 h moins 30 min de Pause
 // ---- les personnes : 5 du monde de démo (gardées) + 19, noms visiblement inventés ----
 const VOR = ["Alba", "Bruno", "Cleo", "Dario", "Elif", "Falk", "Gesa", "Hanno", "Ida", "Jaro", "Kira", "Lasse", "Mila", "Nico", "Oda", "Piet", "Quinn", "Romy", "Silas"];
 const NACH = ["Testmann", "Probst-Probe", "Musterfeld", "Beispiel", "Übungsberg", "Demowski", "Platzhalter", "Scheinbar", "Fantasius", "Erfunden", "Vorlage", "Attrappe", "Modellmann", "Versuch", "Skizze", "Entwurf", "Schablone", "Kulisse", "Szenario"];
-export const NEUE = VOR.map((v, i) => ({ id: `pa-ma-${String(i + 1).padStart(2, "0")}`, name: `${v} ${NACH[i]}`, start: `Erfundene Straße ${i + 1}, Musterstadt`, tel: "", pin: "0000", setupOk: true, sprache: "de" }));
+const LANG = process.env.BANK_WELT === "lang";   // le même monde, avec de longs noms de personnes et de chantiers (CSS-MESSUNG --voll)
+export const NEUE = VOR.map((v, i) => ({ id: `pa-ma-${String(i + 1).padStart(2, "0")}`, name: LANG ? `${v}-Maximiliane ${NACH[i]}-Beispielhausen` : `${v} ${NACH[i]}`, start: `Erfundene Straße ${i + 1}, Musterstadt`, tel: "", pin: "0000", setupOk: true, sprache: "de" }));
 const ALT = [{ id: "enno-sandmark", name: "Enno Sandmark" }, { id: "linus-tannreich", name: "Linus Tannreich" }, { id: "arvid-brachfeld", name: "Arvid Brachfeld" }, { id: "sverre-morgental", name: "Sverre Morgental" }, { id: "joris-fernbach", name: "Joris Fernbach" }];
 const P = [...ALT, ...NEUE];   // 24
 const n = (i) => P[i].name;
@@ -44,7 +45,7 @@ export const BAUSTELLEN = [
   { id: "D", name: "Testdorf BÜ", adr: "Bahnübergang Testdorf", kunde: "Kunde Zwei", anr: "A-9004", pnr: "P-9002", u: "06:00-14:00", tage: [1, 2, 3, 4], team: [["325 BÜP", 4, 1], ["100 SI", 11]] },
   { id: "E", name: "Modellingen Hbf", adr: "Hauptbahnhof Modellingen", kunde: "Kunde Drei", anr: "A-9005", pnr: "P-9003", u: "08:00-16:00", tage: [0, 1, 2], team: [["150 SA", 3, 1], ["200 ARB", 12]] },
   { id: "F", name: "Übungstal Tunnel", adr: "Tunnel Übungstal", kunde: "Kunde Drei", anr: "A-9006", pnr: "P-9003", u: "06:00-14:00", tage: [5, 6], team: [["150 SA", 13, 1], ["100 SI", 14]] },
-];
+]; if (LANG) for (const b of BAUSTELLEN) b.name += " – Hinterwalden, Streckenabschnitt km 104,350 bis 112,800 links";
 // Libres (remplaçants possibles) : 15, 16, 17, 20, 21, 22, 23 ; en Urlaub : 18, 19.
 const URLAUB = [18, 19];
 

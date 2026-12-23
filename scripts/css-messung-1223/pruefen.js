@@ -70,6 +70,24 @@ export const pruefen = ({ telefon, wurzel = null }) => {
     const o = deck(e), vf = F(s.color).slice(); vf[3] *= o; const alleK = gruende.map((g) => verh(ueber(vf, g), g)), k = Math.min(...alleK), bestes = Math.max(...alleK), px = parseFloat(s.fontSize), gross = px >= 24 || (px >= 18.66 && Number(s.fontWeight) >= 700);
     const soll = (gross ? 3 : 4.5) - .02; if (k < soll) melden(bestes >= soll ? "kontrast_verlauf" : "kontrast", e, k.toFixed(2) + (o < .98 ? ` (opacité ${o.toFixed(2)})` : ""), text);
   }
+  // ── 13 à 16 : les boutons et les noms écrasés (capture du Chef, Anträge, 23.12. 12:26) ──
+  const zeilenVon = (t) => { const o = []; for (const z of t.linien.map((x) => (x.top + x.bottom) / 2).sort((a, b) => a - b)) if (!o.length || z - o[o.length - 1] > 4) o.push(z); return o.length; };
+  for (const e of W.querySelectorAll("button,a[href].btn,[role=button],[role=tab]")) {
+    if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true })) continue; const r = R(e); if (r.width < 3 || r.height < 3 || r.right <= 0 || r.left >= VW) continue;
+    const eig = texte.filter((t) => e.contains(t.e)), roh = satz(e.innerText); if (!/[\p{L}\p{N}]/u.test(roh)) continue;
+    // 14 son texte ne se voit nulle part : coupé en entier, ou posé hors du bouton
+    const im = eig.filter((t) => { const q = schneide(t.sicht, r); return !leer(q) && (q.bottom - q.top) >= (t.b.bottom - t.b.top) * .5; }); if (!im.length) { let q = r; for (const [p, , , cx, cy] of klemmen(e, false)) { const k = R(p); q = schneide(q, { left: cx ? k.left : -1e9, right: cx ? k.right : 1e9, top: cy ? k.top : -1e9, bottom: cy ? k.bottom : 1e9 }); } if (q.right - q.left > r.width / 2 && (q.bottom - q.top > r.height / 2 || q.bottom - q.top > 60)) melden("knopftext_unsichtbar", e, `${Math.round(r.width)}×${Math.round(r.height)}`, roh); continue; }
+    // 13 plus haut que son texte et deux lignes de plus (un mot seul : trois lignes) ; une image dedans compte comme du contenu
+    const lh = Math.max(...eig.map((t) => parseFloat(S(t.e).lineHeight) || parseFloat(S(t.e).fontSize) * 1.3)), bild = [...e.querySelectorAll("svg,img,canvas,video")].map(R).filter((q) => q.height > 2), alle = [...im.map((t) => t.b), ...bild], voll = Math.max(...alle.map((q) => q.bottom)) - Math.min(...alle.map((q) => q.top));
+    if (r.height > Math.max(60, voll + 2 * lh + 2)) melden("knopf_zu_hoch", e, `${Math.round(r.height)} de haut pour ${Math.round(voll)} de texte`, roh);
+  }
+  for (const t of texte) {
+    const w = t.text.replace(/\s+/g, " ").trim(), n = zeilenVon(t); if (t.e.closest("svg") || n < 2) continue; const block = (() => { let p = t.e; while (p && S(p).display === "inline") p = p.parentElement; return p || t.e; })();
+    // 15 écrit lettre par lettre : moins de trois signes par ligne, alors que ses mots sont plus longs
+    if (n >= 3 && w.length / n < 3 && w.split(" ").some((x) => x.length > 3)) { melden("buchstabenweise", t.e, `${w.length} signes sur ${n} lignes`, w); continue; }
+    // 16 la colonne d'un nom : moins de dix signes de large, et le nom s'y replie
+    if (w.length >= 10 && t.e.closest("b,strong,h1,h2,h3,h4,[class*=name i],[class*=titel i],[class*=title i],[class$='-t'],th[scope=row],td:first-child") && !t.e.closest("button,.btn,th:not([scope=row])")) { const zeichen = parseFloat(S(t.e).fontSize) * .52, platz = block.clientWidth; if (platz / zeichen < 10 && platz > 0) melden("name_schmal", t.e, `${Math.floor(platz / zeichen)} signes de large, ${n} lignes`, w); }
+  }
   // ── 12 tableau au téléphone ──
   if (telefon) for (const t of W.querySelectorAll("table")) { if (!t.checkVisibility()) continue; const p = klemmen(t, false)[0], platz = p ? p[0].clientWidth : VW, b = R(t).width; if (b > platz + 2) melden("tabelle_breit", t, `${Math.round(b)} dans ${Math.round(platz)}, ${Math.max(0, ...[...t.rows].slice(0, 5).map((z) => z.cells.length))} colonnes`); }
   // ── 10 100vh sans dvh, sur un élément présent ──
@@ -85,4 +103,15 @@ export const verdeckt = (ort) => {
     let d = null, n = 0; for (const f of [.2, .5, .8]) { const x = r.left + r.width * f; if (x < 0 || x >= innerWidth) continue; const t = document.elementFromPoint(x, y); if (!t || e.contains(t) || t.contains(e)) continue; const b = festVon(t); if (b && !b.contains(e)) { const q = b.getBoundingClientRect(), m = (q.top + q.bottom) / 2; if (ort === "ende" ? m > innerHeight / 2 : m <= innerHeight / 2) { d = b; n++; } } }
     if (d && n >= 1) aus.push({ art: "von_leiste_verdeckt", wer: k(d), text: (e.innerText || e.value || "").replace(/\s+/g, " ").trim().slice(0, 60), wert: `${ort} : cache ${k(e)}` }); }
   return aus.slice(0, 12);
+};
+/** 17 le rond « J » de Josan : à chaque demi-écran de la page, couvre-t-il un bouton, un lien, un champ ? (la page défile, puis revient) */
+export const rundKnopf = async () => {
+  const j = document.querySelector(".jd-knopf"); if (!j || !j.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return [];
+  const k = (e) => e.tagName.toLowerCase() + "." + String(e.className?.baseVal ?? e.className ?? "").trim().split(/\s+/).slice(0, 3).join("."), aus = new Map(), ZIEL = "button,a[href],input,textarea,summary,select,[role=button],[role=tab],[role=switch]", vor = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  const orte = [...new Set([0, max, ...Array.from({ length: Math.min(12, Math.ceil(max / (innerHeight / 2))) }, (_, i) => Math.round(i * innerHeight / 2))])].filter((y) => y >= 0 && y <= max);
+  for (const y of orte) {
+    scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 420)); if (!j.isConnected || !j.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue; const r = j.getBoundingClientRect(), m = [(r.left + r.right) / 2, (r.top + r.bottom) / 2], rad = r.width / 2;
+    for (let a = 0; a < 25; a++) { const w = a * Math.PI / 4, q = a === 0 ? 0 : a < 9 ? rad * .92 : a < 17 ? rad * .6 : rad * .3, x = m[0] + Math.cos(w) * q, yy = m[1] + Math.sin(w) * q; if (x >= innerWidth || yy >= innerHeight) continue; const st = document.elementsFromPoint(x, yy); if (!st.length || !j.contains(st[0])) continue; const u = st.find((e) => !j.contains(e)), z = u && u.closest(ZIEL); if (z && !j.contains(z) && !z.disabled) { const n = k(z); if (!aus.has(n)) aus.set(n, { art: "josan_deckt_knopf", wer: n, text: (z.innerText || z.getAttribute("aria-label") || z.placeholder || "").replace(/\s+/g, " ").trim().slice(0, 60), wert: `page à ${y}` }); } }
+  }
+  scrollTo({ top: vor, behavior: "instant" }); return [...aus.values()].slice(0, 10);
 };
