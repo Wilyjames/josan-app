@@ -14,6 +14,8 @@ import { objektTuerGesten, OBJEKT_SCHALTER } from "./objektTuer.js";   // V9b : 
 import { ICH_SCHALTER } from "../ich.js";
 import { PROJEKTE_REPRISE } from "./projekteReprise.js";   // V6.reprise (LOT 45) : le plafond = ce que la porte permet
 import { projekteSichern, PROJEKTE_AUTO_AUSLOESER } from "./projekteAuto1223.js";   // P3 (23.12) : plafonds sûrs, deux Auslöser
+import { LIEGT_GESTEN, LIEGT_AUSLOESER } from "./projekteLiegt1223.js";   // P3 lot 3 : un Nachtrag qui dort est dit
+import { LOS_GESTEN, LOS_AUSLOESER } from "./projekteLos1223.js";   // P3 lot 2 : LV-Alarm → brouillon de Nachtrag, après un Ja
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";   // LOT projekte-deckel : un pas de paie → signal seul
 
 export const D = "projekte";
@@ -78,13 +80,14 @@ export function projekteDeckeln(g, ohneDeckel = wirkungKarteLesen(OHNE_DECKEL_SC
 }
 const PROJEKTE_ROH = zeilenGesten("pj", ZEILEN, PROJEKTE_REPRISE);
 export const PROJEKTE_GESTEN = Object.freeze(PROJEKTE_ROH.map((g) => projekteDeckeln(g, false)));   // la liste du pupitre : toujours plafonnée
-export const PROJEKTE_AUSLOESER = PROJEKTE_AUTO_AUSLOESER;
+export const PROJEKTE_AUSLOESER = Object.freeze([...PROJEKTE_AUTO_AUSLOESER, ...LOS_AUSLOESER, ...LIEGT_AUSLOESER]);
 
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
 export function registrieren() {
   const setzen = (g) => gesteRegistrieren(projekteSichern(projekteDeckeln(g)));   // P3 : le plafond réglé se lit ICI (« .map(projekteDeckeln) » passait l'indice à la place de la clé)
   for (const g of PROJEKTE_ROH) setzen(g);
+  for (const g of [...LOS_GESTEN, ...LIEGT_GESTEN]) setzen(g);   // hors de PROJEKTE_GESTEN : son Ablauf n'a pas de Regler propre
   if (wirkungKarteLesen(ICH_SCHALTER)) for (const g of ichTuerGesten(PROJEKTE_ROH)) setzen(g);   // V9c : par-dessus, même id
   if (wirkungKarteLesen(OBJEKT_SCHALTER)) for (const g of objektTuerGesten(PROJEKTE_ROH)) setzen(g);   // V9b : par-dessus, même id
-  for (const a of PROJEKTE_AUSLOESER) { const g = PROJEKTE_ROH.find((x) => x.id === a.geste); ausloeserRegistrieren({ ...a, domaene: D, ablauf: g.ablauf, schritt: g.schritt }); }
+  for (const a of PROJEKTE_AUSLOESER) { const g = [...PROJEKTE_ROH, ...LOS_GESTEN, ...LIEGT_GESTEN].find((x) => x.id === a.geste); ausloeserRegistrieren({ ...a, domaene: D, ablauf: g.ablauf, schritt: g.schritt }); }
 }

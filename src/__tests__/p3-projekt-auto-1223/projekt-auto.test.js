@@ -3,7 +3,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 const { S } = vi.hoisted(() => ({ S: { kv: {}, trace: [], glocken: [], drole: "projektmanager", schalter: {} } }));
 vi.mock("../../lib/storage.js", async (orig) => ({ ...(await orig()),
-  sGet: async (k, d) => (k in S.kv ? structuredClone(S.kv[k]) : d), sSet: async (k, v) => { S.kv[k] = structuredClone(v); }, sSeriell: async (_k, f) => f() }));
+  sGet: async (k, d) => (k in S.kv ? structuredClone(S.kv[k]) : d), sSet: async (k, v) => { S.kv[k] = structuredClone(v); }, sSeriell: async (_k, f) => f(), sGetStand: async (k, d) => ({ wert: k in S.kv && S.lesefehler !== k ? structuredClone(S.kv[k]) : d, gefallen: S.lesefehler === k ? "netz" : null }) }));
 vi.mock("../../lib/verlauf.js", async (orig) => ({ ...(await orig()), logEreignis: async (e) => { S.trace.push(e.aktion); } }));
 vi.mock("../../modules/notifications/repository.js", async (orig) => ({ ...(await orig()), notificationsRepository: { sendeAlle: async (l) => { S.glocken.push(...l); }, sende: async (n) => { S.glocken.push(n); }, zurueckziehenAlle: async () => {}, zurueckziehen: async () => {} } }));
 vi.mock("../../lib/akteurKarte.js", async (orig) => ({ ...(await orig()), verlaufAkteur: () => (S.drole ? { name: "Test Person", drole: S.drole } : null) }));
@@ -17,6 +17,7 @@ import { ABLAUF_DOMAENE } from "../../lib/vernetzung/domaenen.gen.js";
 import { faelligeAusfuehren, jaSagen, rueckgaengigMachen } from "../../lib/vernetzung/ausfuehren.js";
 import { nachtragTerrainRepository } from "../../modules/projekte/nachtragTerrainRepository.js";
 import { projekteRepository } from "../../modules/projekte/repository.js";
+import { projektLvStand, nachtragVorschlagAusLos } from "../../modules/projekte/lvLose.js";
 import { nachtragAusMehrleistung } from "../../modules/projekte/nachtragTerrain.js";
 
 const KEYS = ["concept:vernetzung_1217", "vernetzung:ausfuehrer_1217", "vernetzung:ereignis_1217", "vernetzung:leser_1217", "planspiel:eingestellt_real_1221",
@@ -32,7 +33,10 @@ function server() {
     lesen: async ({ p_status }) => l.filter((a) => p_status.includes(a.status)).map((a) => ({ ...a })),
     ja: async ({ p_id }) => nach(p_id, ["wartet_ja"], "faellig"), erledigt: async ({ p_id, p_ok, p_ergebnis }) => nach(p_id, ["faellig"], p_ok ? "ausgefuehrt" : "fehler", p_ergebnis),
     rueckgaengig: async ({ p_id }) => nach(p_id, ["ausgefuehrt"], "rueckgaengig"),
-    reservieren: async ({ p_id }) => { const a = z(p_id); if (!a || a.status !== "faellig" || a.res) return { fehler: true, code: "22023" }; a.res = true; return { ...a }; } };
+    // la forme de 20261223205000 (Z5-SERVER)
+    reservieren: async ({ p_id }) => { const a = z(p_id); if (!a || a.status !== "faellig") return { reserviert: false, grund: "schon" }; if (a.marke && !a.abgelaufen) return { reserviert: false, grund: "laeuft" };
+      a.mal = (a.mal || 0) + 1; a.marke = `m${a.mal}`; a.abgelaufen = false; return { reserviert: true, marke: a.marke, wiederholt: a.mal > 1 }; },
+    abschliessen: async ({ p_id, p_marke, p_ok, p_ergebnis }) => (z(p_id).marke === p_marke ? nach(p_id, ["faellig"], p_ok ? "ausgefuehrt" : "fehler", p_ergebnis) : { fehler: true, code: "PT409" }) };
 }
 const ML = { id: "m1", status: "gemeldet", projektId: "p1", baustelle: "Bf Test", menge: 4, einheit: "h", beschreibung: "Zusatzposten", fotoIds: [] };
 const nachtraege = () => S.kv["state:nachtraege"] || [];
@@ -54,8 +58,8 @@ describe("P3 · rien à vide, rien en double par une suite", () => {
     }
     expect(n).toBeGreaterThan(15); expect(s.l.filter((a) => a.geste.startsWith("pj."))).toEqual([]);
   });
-  it("brouillon vide → 1 pour les 30 gestes ; vers l'Auftraggeber : 2 (jamais écrit) ; Prüfung : au plus 3 ; paie : 1", () => {
-    const pj = gestenAlle().filter((g) => g.id.startsWith("pj.")); expect(pj.length).toBe(30);
+  it("brouillon vide → 1 pour les 32 gestes ; vers l'Auftraggeber : 2 (jamais écrit) ; Prüfung : au plus 3 ; paie : 1", () => {
+    const pj = gestenAlle().filter((g) => g.id.startsWith("pj.")); expect(pj.length).toBe(32);
     expect(pj.filter((g) => gesteDeckel(g, {}) > 1).map((g) => g.id)).toEqual([]);
     for (const k of ["freigeben", "fuerAuftraggeber"]) expect(gesteDeckel(gesteVon(`pj.bautagebuch.freigabe.${k}`), { id: "b", schluessel: "text" })).toBe(2);
     expect(gesteDeckel(gesteVon("pj.projektierung.pruefung.dossierSpeichern"), { objekt: { dossier: { id: "d" } } })).toBe(3);
@@ -124,5 +128,76 @@ describe("P3 · Nachtrag prêt → in Prüfung, après un Ja", () => {
   it("l'état a changé avant le Ja → rien n'est écrit", async () => {
     S.kv["state:nachtraege"] = [N]; const s = server(); await vernetzungLauf(s);
     S.kv["state:nachtraege"][0].status = "storniert"; await jaSagen({ ...s.l[0] }, {}, s); expect(nachtraege()[0].status).toBe("storniert");
+  });
+});
+
+describe("P3 lot 2 · LV-Alarm → brouillon de Nachtrag, après un Ja", () => {
+  const LOS = { id: "l1", projektNr: "P-1", positionen: [{ nr: "1", kurztext: "Posten", einheit: "h", preis: 10, mengeLV: 100 }], abrufe: [{ id: "a", ln: "LN1", rechnungNr: "R1", mengen: { 1: 90 } }] };
+  const P = { id: "p1", titel: "T", lose: [LOS] };
+  const ZU = { k: { nr: "R1", bestaetigt: true } };
+  const REG = { rows: [{ nr: "R1", netto: 900, status: "geschrieben" }] };
+  const legen = (p = P) => { liste.mockImplementation(async () => [p]); S.kv = { "state:mehrleistungen": [], "state:nachtraege": [], "state:projekte": [p], "state:rechnreg": REG, "state:rechnungzuordnung": ZU }; };
+  const nurLos = (s) => s.l.filter((a) => a.geste.includes("nachtragAusLos"));
+  it("attend le Ja, sans montant dans l'ordre ; puis UN Nachtrag chiffré, égal à la proposition de l'écran ; Rückgängig", async () => {
+    legen(); const s = server(); await vernetzungLauf(s); await vernetzungLauf(s);
+    expect(nurLos(s).map((a) => [a.stufe, a.status, a.entwurf])).toEqual([[3, "wartet_ja", { projektId: "p1", losId: "l1", los: "P-1", positionen: "1" }]]);
+    expect(nachtraege()).toEqual([]);
+    expect(await jaSagen({ ...nurLos(s)[0] }, {}, s)).toMatchObject({ lief: true });
+    const v = nachtragVorschlagAusLos(projektLvStand(P, { reg: REG.rows, zuordnung: ZU, nachtraege: [] }).lose[0]);
+    expect(v.betrag).toBeGreaterThan(0); expect(nachtraege()).toHaveLength(1);
+    expect(nachtraege()[0]).toMatchObject({ ref: "lv:l1", status: "erfasst", betrag: v.betrag, positionen: [{ nr: "1", menge: v.positionen[0].menge, preis: 10 }] });
+    await vernetzungLauf(s); expect(nurLos(s)).toHaveLength(1);
+    await rueckgaengigMachen({ ...nurLos(s)[0] }, {}, s); expect(nachtraege()[0].status).toBe("storniert");
+  });
+  it("Nachtrag posé à la main avant le Ja → rien de plus", async () => {
+    legen(); const s = server(); await vernetzungLauf(s); S.kv["state:nachtraege"] = [{ id: "h", projektId: "p1", ref: "lv:l1", status: "eingereicht", betrag: 1 }];
+    await jaSagen({ ...nurLos(s)[0] }, {}, s); expect(nachtraege()).toHaveLength(1);
+  });
+  it("pas d'alarme, archivé, Nachtrag-Modell, sans droit, source non lue → aucun ordre", async () => {
+    for (const p of [{ ...P, lose: [{ ...LOS, abrufe: [] }] }, { ...P, archiviert: true }, { ...P, nachtragModell: true }]) { legen(p); const s = server(); await vernetzungLauf(s); expect(nurLos(s)).toEqual([]); }
+    legen(); S.drole = "unterkunft"; let s = server(); await vernetzungLauf(s); expect(s.l).toEqual([]);
+    S.drole = "projektmanager";
+    for (const k of ["state:projekte", "state:rechnreg", "state:rechnungzuordnung", "state:nachtraege"]) { S.lesefehler = k; s = server(); const r = await vernetzungLauf(s); S.lesefehler = null; expect(nurLos(s)).toEqual([]); expect(r.fehler).toBe(1); }
+    s = server(); await vernetzungLauf(s); S.kv["state:nachtraege"] = [{ id: "h", projektId: "p1", ref: "lv:l1", status: "eingereicht", betrag: 1 }]; S.lesefehler = "state:nachtraege";   // panne au moment du Ja : pas de second Nachtrag
+    expect(await jaSagen({ ...nurLos(s)[0] }, {}, s)).toMatchObject({ lief: false }); S.lesefehler = null; expect(nachtraege()).toHaveLength(1);
+  });
+});
+
+describe("P3 lot 3 · un Nachtrag qui dort est dit, rien n'est écrit", () => {
+  const vor = (t) => new Date(Date.now() - t * 86400000).toISOString();
+  const N = (id, status, tage, mehr = {}) => ({ id, nr: `N-${id}`, projektId: "p1", status, betrag: 50, ts: vor(60), ...(status === "erfasst" ? { ts: vor(tage) } : { [`${status}Ts`]: vor(tage) }), ...mehr });
+  const liegt = (s) => s.l.filter((a) => a.geste.endsWith("nachtragLiegt"));
+  it("genehmigt 7 j, Prüfung et erfasst 14 j → une proposition chacun ; plus tôt, eingereicht ou déjà demandé → rien ; un seul ordre par état", async () => {
+    S.kv = { "state:mehrleistungen": [], "state:nachtraege": [N("a", "genehmigt", 8), N("b", "genehmigt", 3), N("c", "pruefung", 15), N("d", "pruefung", 9), N("e", "erfasst", 20, { betrag: 0 }),
+      N("f", "erfasst", 20, { dateien: [{ dateiId: "d1", name: "x" }] }), N("g", "eingereicht", 40), N("h", "abgerechnet", 40)] };
+    const vorher = structuredClone(S.kv); const s = server(); await vernetzungLauf(s); await vernetzungLauf(s);
+    expect(liegt(s).map((a) => [a.entwurf.id, a.status, a.entwurf.stand]).sort()).toEqual([["a", "vorschlag", "genehmigt, nicht abgerechnet"], ["c", "vorschlag", "in Prüfung"], ["e", "vorschlag", "erfasst"]]);
+    expect(Object.keys(liegt(s)[0].entwurf)).toEqual(["id", "nr", "stand", "seit"]); expect(liegt(s)[0].entwurf.seit).toMatch(/^\d{4}-\d\d-\d\d$/);
+    s.frist(); await faelligeAusfuehren({}, s); expect(S.kv).toEqual(vorher); expect(S.glocken).toEqual([]);
+    S.kv["state:nachtraege"][2] = N("c", "genehmigt", 10); await vernetzungLauf(s); expect(liegt(s).filter((a) => a.entwurf.id === "c")).toHaveLength(2);
+  });
+  it("sans le droit → rien", async () => { S.kv["state:nachtraege"] = [N("a", "genehmigt", 8)]; S.drole = "unterkunft"; const s = server(); await vernetzungLauf(s); expect(s.l).toEqual([]); });
+});
+
+describe("P3 · une seule réservation, celle de Z5-SERVER", () => {
+  const einAuftrag = async () => { const s = server(); await vernetzungLauf(s); s.frist(); return s; };
+  it("deux postes ensemble → un seul Nachtrag ; l'autre n'est pas une erreur", async () => {
+    const s = await einAuftrag(); const [a, b] = await Promise.all([faelligeAusfuehren({}, s), faelligeAusfuehren({}, s)]);
+    expect(nachtraege()).toHaveLength(1); expect([a.ausgefuehrt + b.ausgefuehrt, a.fehler + b.fehler]).toEqual([1, 0]);
+  });
+  it("poste mort APRÈS avoir écrit, réservation expirée → refait sans second Nachtrag", async () => {
+    const s = await einAuftrag(); await faelligeAusfuehren({}, { ...s, abschliessen: async () => ({ fehler: true, code: "" }) }).catch(() => {});
+    expect(nachtraege()).toHaveLength(1); expect(s.l[0].status).toBe("faellig"); s.l[0].abgelaufen = true;
+    await faelligeAusfuehren({}, s); expect(nachtraege()).toHaveLength(1); expect(s.l[0].status).toBe("ausgefuehrt");
+  });
+  it("mort ENTRE les deux écritures (Nachtrag posé, Mehrleistung encore « gemeldet ») → le même Nachtrag, puis marquée", async () => {
+    const s = await einAuftrag(); await faelligeAusfuehren({}, { ...s, abschliessen: async () => ({ fehler: true, code: "" }) });
+    S.kv["state:mehrleistungen"] = [structuredClone(ML)]; s.l[0].abgelaufen = true;
+    await faelligeAusfuehren({}, s); expect(nachtraege()).toHaveLength(1); expect(ml()).toMatchObject({ status: "uebernommen", nachtragId: nachtraege()[0].id });
+  });
+  it("seuls les trois gestes vérifiés se refont ; tout geste avec un effet exige la réservation", () => {
+    const pj = gestenAlle().filter((g) => g.id.startsWith("pj."));
+    expect(pj.filter((g) => g.wiederholbar).map((g) => g.id.split(".").pop()).sort()).toEqual(["mehrleistungAlsNachtrag", "nachtragAusLosBeantragen", "nachtragStatusSetzen"]);
+    expect(pj.filter((g) => g.ausfuehren && !g.reservieren)).toEqual([]);
   });
 });
