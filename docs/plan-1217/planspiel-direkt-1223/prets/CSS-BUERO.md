@@ -1,11 +1,11 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
-## PRÊT, lot 17 (fenêtres des autres profils, gestes des Anträge) : `c4/app-css-buero-1223` @ b2e7b920999 (contient les lots 1 à 16)
-Base : `c4/app-gesamt-1223` @ 7ca26743ee1. Aucune clé, aucune migration. CSS critique renouvelé.
+## PRÊT, lot 17 (fenêtres des autres profils, gestes des Anträge) : `c4/app-css-buero-1223` @ 9dd0f065cac (contient les lots 1 à 16)
+Base : `c4/app-gesamt-1223` @ dd285ea2ae1. Aucune clé, aucune migration. CSS critique renouvelé.
 
 1. **Anträge, « → ablehnen », « → stornieren », « → offen »** : mesuré au doigt à 360, 390 et 768, les zones ne se recouvrent pas dans cette base, mais n'étaient séparées que de 6. Il y a maintenant 12.
 2. **Fenêtres des 13 autres profils à 1906** : 3404 vues mesurées, clair et sombre ; toutes les formes différentes regardées. Deux défauts, corrigés : le contenu était décalé de 6 par rapport au titre ; « Erlauben » était blanc en sombre, il est doré.
-3. Menu de gauche en sombre : initiales foncées sur l'or (elles étaient blanches).
+3. Menu de gauche : **rien**. Ordre du Chef de 19:17, la navigation reste comme elle était. Ma règle des initiales est retirée ; elles restent blanches sur l'or en sombre (à lui de dire).
 4. Wochenplan : les bandeaux restent à leur place, plus minces. Le tableau commence à 1542 (1440) et 1377 (1906).
 5. Un champ d'heure vide a la même hauteur que la date.
 6. Kommunikation à deux clics : réglé par la clé d'A5 (`komm:reiter_sichtbar_1223`), ma question du lot 16 tombe. **Pas encore regardé** clé allumée.
