@@ -97,4 +97,4 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 .blaett button{width:44px;height:44px}.blaett .bl{height:44px;margin:0}
 #zeit.zvor .uhr{min-width:0}#zeit.zvor .uhr b{font-size:15px;line-height:22px}#zeit.zvor .schiene{margin-left:var(--a3)}
 }
-@media(max-width:380px){.wert{padding:6px 7px 0 9px}.wert em{margin-left:3px;letter-spacing:-.2px}#zeit.zvor .marken button:nth-child(2):not(.an){visibility:hidden}}
+@media(max-width:380px){.wert{padding:6px 7px 0 9px}.wert em{font-size:11px;margin-left:3px;letter-spacing:-.2px}#zeit.zvor .marken button:is(:nth-child(2),:nth-child(4)):not(.an){visibility:hidden}}
