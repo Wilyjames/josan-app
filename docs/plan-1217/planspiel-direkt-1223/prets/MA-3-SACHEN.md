@@ -140,3 +140,11 @@ Au bureau, une lecture tombée ne montre plus « 0 » ni « keine ». Affichage 
 
 **Mesure :** 38 écrans, chefin, 1440, lectures en 500, avant et après ; 11 écrans sans panne, les vrais 0 sont là ; Lohn, Fuhrpark, Aufgaben aussi à 390, rien ne déborde. Images : `captures/ma3-null/`. Autres profils pas joués en panne. La carte Lohnabrechnungen du Profil avec la phrase de MA-2 n'a pas été revue à l'écran.
 **Tests :** 65 fichiers rouges sur environ 4 000 joués, rejoués avec la tête sans mes lignes : mêmes rouges, 50 tests (navigateur absent, lignes épinglées d'autres lots). Un rouge de plus une fois, `w2-datenschicht` : fichier passager d'un autre test, vert seul. Nouveau test : `ma3-null-heisst-gelesen-1223`. Suite entière pas jouée.
+
+## Lot 7 : `c4/ma-sachen-suite-1223` @ 53d37a35920, tête 236f10d83c9 intégrée (PRÊT À RELIRE)
+1. **Cinq Meldungen en deux touches** (accord de CSS-TELEFON) : dans Team, sous la carte du jour, « Schnell melden » : Krank, Unfall, Panne, Tausch, Vorschuss. Chaque bouton ouvre le formulaire déjà là ; les anciens chemins restent. Panne sans véhicule : la carte « Mein Fahrzeug » vient à l'écran, avec « Dir ist gerade kein Fahrzeug zugeordnet. » Fichiers à part : `maTeamB1/SchnellMelden.jsx`, `schnellMeldungen.js`, `schnell-melden.css`, `lib/schnellStart.js`, `ma-profil/PanneSofort.jsx`.
+2. **Durées** : « verspätet +549′ » → « verspätet · 9 Std. 9 Min. » ; aussi dans la liste du Mitarbeiter et au bureau (`dauerWort` dans `antraege/logic.js`).
+3. **Pour la réunion** : `lib/planUngelesen.js` n'importe plus React ; `usePlanUngelesen` vient de `lib/planUngelesenHook.js`, même fichier que chez MA-1. Garder de chez moi `zahlOderStrich`, `leerSatz`, `zahlenOhneNull`.
+
+**Écran :** les cinq ouverts à 360 et 1440 (conducteur) et à 360 (sans véhicule), Panne aussi à 390 ; une seule ligne à 360, 44 px de haut, rien ne déborde. Rien n'a été envoyé. Images : `captures/ma3-schnell/`. Les durées sont prouvées par le test, pas revues à l'écran.
+**Tests :** 481 fichiers voisins, 20 tests rouges, les mêmes rejoués sans mon lot. Nouveau : `ma3-schnell-melden-1223`. Suite entière pas jouée. `t40-regel-graph-rein` reste rouge pour `urlaubAnteilig.js`, pas à moi.

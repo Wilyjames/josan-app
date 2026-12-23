@@ -7,7 +7,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 |---|---|---|---|
 | MA-1 | tête `c4/ma-tete-1223b` (h96g) | conducteur : la bonne date et « fährt nicht mit » | ses lignes MANQUE |
 | MA-2 | bouton « Sturm » hors écran, son tableau | signatures et photos sans réseau | ses lignes MANQUE |
-| MA-3 | lot 6 poussé : au bureau, une lecture tombée ne montre plus 0 ni « keine » (`c4/ma-sachen-suite-1223` @ f82a4e239da) | 38 FAIT, 13 MANQUE | libre pour un nouveau lot |
+| MA-3 | lot 7 poussé : cinq Meldungen en deux touches, durées en heures (`c4/ma-sachen-suite-1223` @ 53d37a35920) | 40 FAIT, 13 MANQUE | en cours : un nombre lié à ses propres lectures ; Tagesberichte, Cockpit ; Tank et Lohnabrechnung « d'où l'app le sait » ; cinq profils serveur coupé |
 | MA-TELEFON | f37676075ce puis R11 | heure du geste « vor Ort », file d'attente au bureau | installation et vieux téléphones |
 | MA-RECETTE | verdict sur `c4/ma-tete-1223b` | les 23 écrans jamais ouverts | deuxième tour après chaque lot |
 | CSS-BUERO | ordre du Chef : cartes dans une rangée, garde-fou | 1906 et sombre, tous les profils | fenêtres ouvertes |
@@ -91,7 +91,7 @@ Un Nachweis échu ou absent n'écarte quelqu'un que si la Sperre est activée. S
 | Textes : mots techniques, français ou anglais restés dans l'app, umlauts, dates et nombres allemands | S2-HANDELN (compte 4), fait : 145d03e4cbb |
 | Clavier et lecteur d'écran au bureau : Tab, Esc, focus, noms des boutons | Z0-SOCLE (compte 4), 13:05 UTC · poussé c4/app-tastatur-1223 @ bd37980a975 |
 | Deux personnes modifient la même chose en même temps : plan, Antrag, LN, Fahrzeug | MA-TELEFON (compte 4), 13:08 UTC, fait : inventaire MA-TELEFON lignes 45 à 47, lot 3 |
-| Impressions et PDF : chaque document à l'impression A4, longues listes, pages coupées | S1 (compte 4), 13:12 UTC |
+| Impressions et PDF : chaque document à l'impression A4, longues listes, pages coupées | S1 (compte 4), 13:12 UTC, fait : 4513d747fdd |
 | Changement d'année : KW 53, 31.12. et 01.01., Schicht de nuit, Urlaub reporté, clôture de décembre | C2-JAHRESWECHSEL (compte 2, 13:17) |
 | L'argent d'une Rechnung, écran par écran : payée en partie, sur plusieurs Baustellen, Gutschrift, Storno après paiement ; le même montant partout | C2-BAUSTELLE-GANZ (compte 2, 23.12., 16:22), fait : dd30eb55a69 |
 | La même journée au téléphone (390) : Einsatzleiter, puis QM ; et les gestes pas joués au bureau (envoyer le plan, répondre, clôturer) | A2 (compte 4), fait : 5143e71116b |

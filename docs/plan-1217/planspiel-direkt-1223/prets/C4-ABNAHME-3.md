@@ -474,3 +474,12 @@ Le banc voit 193 ou 194 sources, dont app_config et profiles laissées de côté
 - Clé allumée, eec79b33092, 360, 15 profils : 69 boutons bons, 1 rouge (Teamleiter « Nachweis öffnen », Probeheim 1700 px au-dessus, vu une fois), 4 pas jugés. Liste, 8 ouvertures : aucune carte perdue.
 - Même titre, deux nombres : « Pflichten vor dem Einsatz » 56 chez Direction et Administrator, 97 chez QM (question à Z0).
 - Clé éteinte, 6e865f8669b contre h97a (9c343f137b7), Mein Zwilling et Entscheidungen, 93 vues : bon pour le Zwilling. 81 mêmes textes ; 9 vues avec une étape de plus dans le catalogue (1392 → 1393, 39 → 40) ; 3 vues du Mitarbeiter avec la ligne neuve « Fahrgemeinschaft: du fährst › », sans la clé du Zwilling, à confirmer par COORD4.
+
+### Coupures sur h97c d2f77775280 : aucun faux zéro dans les pièces
+
+- 48 sources coupées une à une, dont les 12 rouges de h96k. Partout où une pièce perd son contenu, elle dit « Wird gelesen. ». La correction de COORD2 tient : 12 sur 12.
+- Aucun faux « Alles in Ordnung. » (le banc n'en montre aucun sans panne : pas une preuve).
+- 7 autres sources ferment toute la ville, avec la phrase honnête : `app:stammdaten`, `state:anwesen`, `state:conf`, `state:fahrgemeinschaft`, `state:nachtraege`, `state:nichtkonformitaeten`, `state:unterkunft_probleme`.
+- Avec les deux passages, 193 sources ont été coupées au moins une fois : 157 sur h96k, 48 sur h97c, dont 12 sur les deux. Les 145 qui n'étaient pas rouges sur h96k ne sont PAS rejouées sur h97c.
+- Pas couvert : `app_config` et `profiles` (laissées de côté : sans elles l'app ne s'ouvre pas comme il faut), `tabelle app_state` (pas demandée), `role_permissions` (la ville garde sa dernière lecture).
+- Z3 @ ac8d196a718 : bon ; le cas ouvert ne saute plus, QM ne lit plus le nom d'un examen médical.

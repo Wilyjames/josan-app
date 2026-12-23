@@ -15,10 +15,10 @@ antrag as (
 ziel as (
   select 'ziel:' || (e ->> 'id') || ':rueckmeldung' q, min(coalesce(e ->> 'status', 'ohne Status')) status
     from public.app_state a, lateral jsonb_array_elements(coalesce(nullif(a.value, '')::jsonb -> 'ziele', '[]')) e where a.key = 'state:koordination' group by 1),
-faden as (   -- la dernière réponse du bureau dans chaque fil de chantier
+faden as (   -- la dernière réponse de la direction elle-même dans chaque fil de chantier
   select substr(a.key, 11) konv, max((m ->> 'ts')::timestamptz) letzte
     from public.app_state a, lateral jsonb_array_elements(coalesce(nullif(a.value, '')::jsonb -> 'messages', '[]')) m
-   where a.key like 'chat:konv:%' and coalesce(m ->> 'vonRolle', '') <> '' and m ->> 'ts' ~ '^\d{4}-\d{2}-\d{2}T' group by 1),
+   where a.key like 'chat:konv:%' and m ->> 'vonRolle' = 'chefin' and m ->> 'ts' ~ '^\d{4}-\d{2}-\d{2}T' group by 1),
 post as (   -- la dernière réponse du bureau à chaque personne
   select e ->> 'maId' ma, max((e ->> 'ts')::timestamptz) letzte
     from public.app_state a, lateral jsonb_array_elements(case jsonb_typeof(nullif(a.value, '')::jsonb) when 'array' then nullif(a.value, '')::jsonb else '[]' end) e
