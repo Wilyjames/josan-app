@@ -153,6 +153,34 @@ describe("les retours signés", () => {
   });
 });
 
+describe("lot 2 : une lecture par passage, et les LN trop anciens", () => {
+  it("quatre projets, huit semaines : les documents sont lus UNE fois, par le tic comme par « lage »", async () => {
+    um(MONTAG); await w.dienst();
+    // le tic : 1 lecture ; les autres appels viennent de l'ouverture des envois, qui rejuge chaque LN DANS le serveur
+    expect(w.rpcs.filter((x) => x === "ln_mail_lns").length).toBe(1);
+    w.rpcs.length = 0; await w.ruf("lage");
+    expect(w.rpcs.filter((x) => x === "ln_mail_lns").length).toBe(1);
+  });
+  it("plus de 1000 LN dans l'année : l'API coupe à 1000, aucun LN prêt n'est perdu", async () => {
+    await nur(PF); um(MONTAG);
+    const viele = Array.from({ length: 1500 }, (_, i) => ({ ...DOKS[0], id: `alt${i}`, entscheidungen: [], zustand: "Entwurf", zeitraum: { von: new Date(Date.UTC(2026, 0, 5 + (i % 300))).toISOString().slice(0, 10) } }));
+    await w.setzen("state:dokumente", [...viele, ...DOKS]);
+    expect((await lage(PF)).wartend.map((x) => x.id)).toEqual(["lnf1", "lnf2"]);
+  });
+  it("un LN libéré de septembre : montré, jamais envoyé tout seul, envoyé à la main par sa semaine", async () => {
+    await nur(PF); um(MONTAG);
+    await w.setzen("state:dokumente", [{ ...DOKS[0], zeitraum: { von: "2026-09-08" } }]);
+    await w.dienst(); expect(w.graph.gesendet()).toEqual([]);
+    const l = await lage(PF);
+    expect(l.wartend).toMatchObject([{ nummer: "F-2026-0001", periode: "2026-W37", nur_hand: true }]);
+    expect(codes(l)).toContain("nur_hand");
+    const p = l.perioden.find((x) => x.wartend > 0);
+    expect(p).toMatchObject({ schluessel: "2026-W37", von: "2026-09-07" });
+    expect(await w.ruf("senden", { projekt_key: PF.id, tag: p.von })).toMatchObject({ ok: true, lns: 1 });
+    expect((await lage(PF)).wartend).toEqual([]);
+  });
+});
+
 it("la migration passe deux fois ; son inverse aussi, sans autre trace", async () => {
   const fs = await import("node:fs");
   const lies = (f) => fs.readFileSync(f, "utf8");

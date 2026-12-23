@@ -140,7 +140,7 @@ function clientAufPglite(db, welt) {
     if (!setArt.has(name)) setArt.set(name, (await db.query("select proretset s from pg_proc where proname = $1 and pronamespace = 'public'::regnamespace", [name])).rows[0]?.s === true);
     const k = Object.keys(args); const p = k.map((x) => args[x]);
     const ruf = `public.${ident(name)}(${k.map((x, i) => `${ident(x)} := $${i + 1}`).join(", ")})`;
-    if (setArt.get(name)) return { data: (await db.query(`select coalesce(jsonb_agg(to_jsonb(q)), '[]'::jsonb) r from ${ruf} q`, p)).rows[0].r, error: null };
+    if (setArt.get(name)) return { data: (await db.query(`select coalesce(jsonb_agg(to_jsonb(q)), '[]'::jsonb) r from (select * from ${ruf} limit 1000) q`, p)).rows[0].r, error: null };   // P5 23.12 : comme l'API, 1000 lignes au plus
     const v = (await db.query(`select ${ruf} r`, p)).rows[0].r;
     return { data: v instanceof Date ? v.toISOString() : v === "" || v === undefined ? null : v, error: null };
   });

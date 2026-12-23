@@ -81,9 +81,10 @@ export function projektLage({ projekt, global = {}, absender = [], perioden = nu
   if (!emp.an.length) maengel.push(mangel("keine_empfaenger", "Keine Empfänger eingetragen.", V("empfaenger")));
   const einrichtungOk = !maengel.some((m) => m.sperrt);
 
-  const zeilen = Array.isArray(perioden) ? perioden : [];
+  const zeilen = Array.isArray(perioden) ? perioden : [];   // p.alt : LN prêts, trop anciens pour le tic
+  const blick = zeilen.filter((p) => !p.alt).length;
   // un Termin manqué (« verpasst », ou ancien et jamais traité) ne part jamais tout seul, même après le oui
-  const lns = zeilen.flatMap((p, i) => (p.lns || []).map((l) => ({ ...l, periode: p.periode.schluessel, nur_hand: p.marke === "verpasst" || (i > 0 && !p.marke) })));
+  const lns = zeilen.flatMap((p, i) => (p.lns || []).map((l) => ({ ...l, periode: p.periode.schluessel, nur_hand: p.alt === true || p.marke === "verpasst" || (i > 0 && !p.marke) })));
   const zu = (l) => ["abgelehnt", "archiviert"].includes(txt(l.zustand));
   const wartet = (l) => l.freigegeben === true && (!l.versand || l.versand === "fehler");   // un échec est repris par le tic : il se montre aussi
   const wartend = lns.filter(wartet);
@@ -92,8 +93,10 @@ export function projektLage({ projekt, global = {}, absender = [], perioden = nu
   const zahlen = Array.isArray(perioden) ? { ln: lns.length, wartend: wartend.length, nicht_freigegeben: offen.length, abgewiesen,
     gesendet: lns.filter((l) => l.versand === "gesendet").length, fehler: lns.filter((l) => l.versand === "fehler").length } : null;
   if (zahlen) {
-    if (!lns.length) maengel.push(mangel("keine_ln", `Für dieses Projekt gibt es in den letzten ${zeilen.length} Zeiträumen keinen digitalen LN. Ein LN als Foto, Upload oder WhatsApp geht nicht per E-Mail raus.`, { ort: "ln" }));
+    if (!lns.length) maengel.push(mangel("keine_ln", `Für dieses Projekt gibt es in den letzten ${blick} Zeiträumen keinen digitalen LN. Ein LN als Foto, Upload oder WhatsApp geht nicht per E-Mail raus.`, { ort: "ln" }));
     else if (offen.length) maengel.push(mangel("nicht_freigegeben", EINZAHL(offen.length, "1 LN ist noch nicht freigegeben.", "{n} LN sind noch nicht freigegeben."), { ort: "ln" }, !wartend.length));
+    const hand = wartend.filter((l) => l.nur_hand).length;
+    if (hand) maengel.push(mangel("nur_hand", EINZAHL(hand, "1 freigegebener LN hat seinen Termin verpasst und geht nur von Hand raus.", "{n} freigegebene LN haben ihren Termin verpasst und gehen nur von Hand raus."), { ort: "ja_hand" }, false));
     if (abgewiesen) maengel.push(mangel("ohne_projekt", EINZAHL(abgewiesen, "1 LN ist keinem Projekt eindeutig zugeordnet.", "{n} LN sind keinem Projekt eindeutig zugeordnet."), { ort: "ln" }, false));
     const ohneNr = regeln.nummerPflicht ? lnsOhneNummer(wartend) : [];
     if (ohneNr.length) maengel.push(txt(projekt.lnBuchstabe)

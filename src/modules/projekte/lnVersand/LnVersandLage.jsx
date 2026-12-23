@@ -14,7 +14,7 @@ import { lageAusEinstellungen, laufSatz, ruecklaufSatz } from "./lnVersandLageTe
 import { lnMailAufruf } from "./lnVersandDaten.js";
 
 const REITER_NAME = { absender: "Absender", empfaenger: "Empfänger", zeitplan: "Zeitplan", verlauf: "Verlauf" };
-const WO = { projekt: "Projekt öffnen › LN-Modus › LN-Buchstabe", ln: "LN-Management › Postfach › Projekte", it: "Verwaltung (Microsoft-Zugang)", ja: "Liste ansehen, dann bestätigen" };
+const WO = { projekt: "Projekt öffnen › LN-Modus › LN-Buchstabe", ln: "LN-Management › Postfach › Projekte", it: "Verwaltung (Microsoft-Zugang)", ja: "Liste ansehen, dann bestätigen", ja_hand: "Liste ansehen, dann « Jetzt versenden »" };
 const tagDe = (t) => (t ? `${t.slice(8, 10)}.${t.slice(5, 7)}.` : "");
 
 const CSS = `
@@ -89,7 +89,7 @@ export default function LnVersandLage({ d, buero, scope, darfSchreiben, darfSend
                 <span>{tt(m.text)}</span>
                 {m.wo.ort === "versand"
                   ? <button type="button" className="btn-ghost sm" onClick={() => zeige(l.key, m.wo.reiter)}>{`${tt("Öffnen")}: ${tt(REITER_NAME[m.wo.reiter])}`}</button>
-                  : <small>{m.wo.ort === "ja" ? tt(WO.ja) : `${tt("Wo")}: ${tt(WO[m.wo.ort])}`}</small>}
+                  : <small>{m.wo.ort.startsWith("ja") ? tt(WO[m.wo.ort]) : `${tt("Wo")}: ${tt(WO[m.wo.ort])}`}</small>}
               </div>)}
               {!darfSchreiben && sperrt.some((m) => m.wo.ort === "versand") && <small>{tt("Diese Einstellungen ändert die Leitung.")}</small>}
               {gelesen && (l.wartend.length > 0 || l.bestaetigt === false) && <Warteliste l={l} darfSenden={darfSenden} laeuft={laeuft}

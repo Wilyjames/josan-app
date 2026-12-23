@@ -26,6 +26,7 @@ import { lnMailBetreff, lnNummerParse } from "../../../src/modules/ln/lnNummerKe
 
 const NUMMER = { betreff: lnMailBetreff, parse: lnNummerParse };
 const LOOKBACK_PERIODEN = 8;
+const API_ZEILEN = 1000;
 
 const CORS_URSPRUENGE = ["https://josan-cockpit.de", "https://www.josan-cockpit.de",
   "https://josan-app-staging.josan-cockpit.workers.dev", "capacitor://localhost", "https://localhost"];
@@ -90,21 +91,39 @@ function globalSicht(g: Obj) {
     firma: String((g.plan && g.plan.firma) || "Josan GmbH") };
 }
 
-/** Les LN d'un projet pour une période, avec leur état d'envoi. */
-async function lnsDerPeriode(sb: SB, projekt: Obj, periode: Obj, bueroSichten: Obj[], abgewiesen: Obj[] = [], r1204: Obj = {}) {
-  const { data, error } = await sb.rpc("ln_mail_lns", { p_von: periode.von, p_bis: periode.bis });
-  if (error) throw error;
-  const rows = (data || []).filter((r: Obj) => {
+/** P5 23.12 : ln_mail_lns relit et découpe TOUT state:dokumente à chaque appel ; un passage la lit donc une fois, pour tous les
+ *  projets et toutes les semaines. L'envoi rejuge chaque LN au serveur juste avant de partir : une lecture un peu vieille n'y change rien. */
+async function lnsVorrat(sb: SB, spannen: Obj[]): Promise<Obj[]> {
+  if (!spannen.length) return [];
+  const lies = async (von: string, bis: string): Promise<Obj[]> => {
+    const { data, error } = await sb.rpc("ln_mail_lns", { p_von: von, p_bis: bis });
+    if (error) throw error;
+    // l'API coupe une réponse à 1000 lignes SANS le dire : réponse pleine = la période est lue en deux moitiés
+    if ((data || []).length < API_ZEILEN) return data || [];
+    const tage = Math.round((Date.parse(bis) - Date.parse(von)) / 864e5);
+    if (tage < 1) throw new Error("ln_mail_lns : zu viele LN an einem Tag");
+    const mitte = K.tagPlus(von, Math.floor(tage / 2));
+    return [...await lies(von, mitte), ...await lies(K.tagPlus(mitte, 1), bis)];
+  };
+  return lies(spannen.map((p) => p.von).sort()[0], spannen.map((p) => p.bis).sort().reverse()[0]);
+}
+/** Les LN d'un projet pour une période, avec leur état d'envoi. `vorrat` : les lignes déjà lues par ce passage. */
+async function lnsDerPeriode(sb: SB, projekt: Obj, periode: Obj, bueroSichten: Obj[], abgewiesen: Obj[] = [], r1204: Obj = {}, vorrat: Obj[] | null = null) {
+  const data = vorrat ? vorrat.filter((r) => String(r.tag) >= periode.von && String(r.tag) <= periode.bis) : await lnsVorrat(sb, [periode]);
+  const rows = data.filter((r: Obj) => {
     const z = K.lnGehoertZuProjekt({ projekt: r.projekt, anr: r.anr, variante: r.variante }, projekt, bueroSichten);
     if (!z.ja && (z.grund === "anr_mehrdeutig" || z.grund === "variante")) abgewiesen.push({ id: r.dok_id, nummer: r.nummer, grund: z.grund });
     return z.ja;
   });
   const ids = rows.map((r: Obj) => r.dok_id);
-  const { data: vl } = ids.length
-    ? await sb.from("ln_mail_versand_ln").select("dok_id,version,erneut,versand_id,ln_mail_versand(status)").in("dok_id", ids)
-    : { data: [] };
+  const vl: Obj[] = [];
+  for (let i = 0; i < ids.length; i += 100) {   // P5 23.12 : par paquets (adresse trop longue sinon) ; non lu = erreur, jamais « pas encore parti »
+    const { data: teil, error } = await sb.from("ln_mail_versand_ln").select("dok_id,version,erneut,versand_id,ln_mail_versand(status)").in("dok_id", ids.slice(i, i + 100));
+    if (error) throw error;
+    vl.push(...(teil || []));
+  }
   const reserviert = new Map<string, Obj>();
-  for (const v of vl || []) if (!v.erneut) reserviert.set(`${v.dok_id}:${v.version}`, { status: v.ln_mail_versand?.status || "laeuft", id: v.versand_id });
+  for (const v of vl) if (!v.erneut) reserviert.set(`${v.dok_id}:${v.version}`, { status: v.ln_mail_versand?.status || "laeuft", id: v.versand_id });
   return rows.map((r: Obj) => ({ id: r.dok_id, version: r.version, nummer: r.nummer, freigegeben: r.freigegeben === true,
     datei_id: r.datei_id, tag: r.tag, zustand: r.zustand, versand: reserviert.get(`${r.dok_id}:${r.version}`)?.status || null,
     versand_id: reserviert.get(`${r.dok_id}:${r.version}`)?.id || null,
@@ -225,6 +244,8 @@ async function lageLesen(sb: SB, env: Obj, r1204: Obj, nurKey: string | null = n
   const global = globalSicht(g); const jetzt = new Date();
   const sichten = buero.map((x) => projektSicht(x, proEinst.get(String(x.id)) as Obj | undefined));
   const out: Obj[] = [];
+  // une seule lecture : un an, pour montrer aussi ce que le tic ne regarde plus
+  const vorrat = await lnsVorrat(sb, [{ von: K.tagPlus(K.berlin(jetzt).datum, -365), bis: K.berlin(jetzt).datum }]);
   for (const projekt of sichten) {
     if (nurKey && projekt.key !== nurKey) continue;
     const plan = K.planNormal({ ...global.plan, ...projekt.plan });
@@ -232,14 +253,18 @@ async function lageLesen(sb: SB, env: Obj, r1204: Obj, nurKey: string | null = n
     const liste = K.periodenListe({ ...plan, pausiert: false, rhythmus: plan.rhythmus === "manuell" ? "woechentlich" : plan.rhythmus }, jetzt, LOOKBACK_PERIODEN);
     const { data: marken } = await sb.from("ln_mail_termin_lauf").select("periode_schluessel,art").eq("projekt_key", projekt.key);
     const marke = new Map((marken || []).map((m: Obj) => [m.periode_schluessel, m.art]));
-    // une seule lecture des LN pour toutes les semaines, rangée ensuite par jour
     const abgewiesen: Obj[] = [];
-    const alle = await lnsDerPeriode(sb, projekt, { von: liste[liste.length - 1].von, bis: liste[0].bis }, sichten, abgewiesen, r1204);
+    const alle = await lnsDerPeriode(sb, projekt, { von: liste[liste.length - 1].von, bis: liste[0].bis }, sichten, abgewiesen, r1204, vorrat);
+    const alt = (await lnsDerPeriode(sb, projekt, { von: "0000", bis: K.tagPlus(liste[liste.length - 1].von, -1) }, sichten, [], r1204, vorrat)).filter((l: Obj) => l.freigegeben && !l.versand);
     const { data: weg } = await sb.from("ln_mail_versand").select("periode_schluessel").eq("projekt_key", projekt.key).eq("status", "gesendet");
     const perioden = liste.map((periode: Obj, i: number) => ({ periode, marke: marke.get(periode.schluessel) || null,
       gesendet: (weg || []).filter((v: Obj) => v.periode_schluessel === periode.schluessel).length,
       lns: alle.filter((l: Obj) => l.tag >= periode.von && l.tag <= periode.bis), abgewiesen: i === 0 ? abgewiesen : [] }));
-    const signiert = r1204.signaturPflicht ? await signiertLesen(sb, alle.filter((l: Obj) => l.freigegeben && !l.versand)) : null;
+    for (const s of [...new Set(alt.map((l: Obj) => K.periodeVonTag(l.tag, plan.periode).schluessel))].sort().reverse()) {   // LN prêts, trop anciens pour le tic : montrés, jamais envoyés tout seuls
+      const lns = alt.filter((l: Obj) => K.periodeVonTag(l.tag, plan.periode).schluessel === s);
+      perioden.push({ periode: K.periodeVonTag(lns[0].tag, plan.periode), marke: marke.get(s) || null, gesendet: 0, lns, abgewiesen: [], alt: true } as Obj as typeof perioden[0]);
+    }
+    const signiert = r1204.signaturPflicht ? await signiertLesen(sb, [...alle, ...alt].filter((l: Obj) => l.freigegeben && !l.versand)) : null;
     out.push(K.projektLage({ projekt, global, absender: abs, perioden, signiert, regeln: r1204, eingerichtet: K.graphBereit(env), jetzt }));
   }
   return out;
@@ -260,6 +285,7 @@ async function faellig(sb: SB, env: Obj, r1204: Obj = {}) {
       p_text: "Ein Versand blieb über 15 Minuten ohne Ergebnis. Er wird erst nach Prüfung der « Gesendeten Elemente » wiederholt.", p_daten: { versand_id: id } });
   }
   const bueroSichten = buero.map((x) => projektSicht(x, proEinst.get(String(x.id)) as Obj | undefined));
+  const vorrat = await lnsVorrat(sb, bueroSichten.filter((p) => p.einstellungen.aktiv).flatMap((p) => K.periodenListe(K.planNormal({ ...global.plan, ...p.plan }), jetzt, LOOKBACK_PERIODEN)));
   for (const p of buero) {
     const projekt = projektSicht(p, proEinst.get(String(p.id)) as Obj | undefined);
     if (!projekt.einstellungen.aktiv) continue;
@@ -272,7 +298,7 @@ async function faellig(sb: SB, env: Obj, r1204: Obj = {}) {
     const alleLns: Obj[] = [];
     for (const [i, periode] of perioden.entries()) {
       const abgewiesen: Obj[] = [];
-      const lns = await lnsDerPeriode(sb, projekt, periode, bueroSichten, abgewiesen, r1204);
+      const lns = await lnsDerPeriode(sb, projekt, periode, bueroSichten, abgewiesen, r1204, vorrat);
       if (abgewiesen.length) out.push({ projekt: projekt.key, periode: periode.schluessel, abgewiesen });
       alleLns.push(...lns);
       // reprise d'un envoi en échec : son contenu exact (même empreinte), au plus 6 essais

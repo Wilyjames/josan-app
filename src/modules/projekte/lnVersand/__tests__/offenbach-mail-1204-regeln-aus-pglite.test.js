@@ -63,7 +63,7 @@ async function spur(antworten) {
     versand: (await w.versand()).map(({ projekt_key, periode_schluessel, art, grund, absender, empfaenger_anzahl, empfaenger_hash, status, versuche, fehler }) =>
       ({ projekt_key, periode_schluessel, art, grund, absender, empfaenger_anzahl, empfaenger_hash, status, versuche, fehler })),
     adressen: await w.q("select adresse, testmail_status from public.ln_mail_absender order by adresse"),
-    rpcs: w.rpcs.filter((x) => x !== "ln_mail_lauf_ergebnis"),
+    rpcs: w.rpcs.filter((x) => !["ln_mail_lauf_ergebnis", "ln_mail_lns"].includes(x))   /* P5 lot 2 : une lecture des LN par passage, au lieu d'une par projet et par semaine */,
   };
 }
 
