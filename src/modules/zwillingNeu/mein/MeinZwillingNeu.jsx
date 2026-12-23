@@ -43,10 +43,16 @@ function Getan({ getan, laeuft, meldung, onRueck }) {
   </>;
 }
 
-export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, entscheidungen = null, unklar = undefined, onKlaeren = null, weiteres = null }) {
+export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, dossier = null, entscheidungen = null, unklar = undefined, onKlaeren = null, weiteres = null }) {
   const [einzeln, setEinzeln] = useState(null), [entAuf, setEntAuf] = useState(false);
   // une étape d'un Ablauf s'ouvre ici même, dans son Ablauf ; tout le reste à son endroit dans l'app
-  const oeffnen = (ziel, e, ort) => { const id = ablauf && ablaufVon(e); if (!id) { onZiel(ziel, e, ort); return; } const f = flaecheVon(wurzel.current); zurueck.current = f ? f.scrollTop : 0; setEinzeln(id); };
+  const hinein = (art, id) => { const f = flaecheVon(wurzel.current); zurueck.current = f ? f.scrollTop : 0; setEinzeln({ art, id }); };
+  const oeffnen = (ziel, e, ort) => {
+    const id = ablauf && ablaufVon(e); if (id) { hinein("ablauf", id); return undefined; }
+    if (!dossier || !e || e.art === "ablauf") return onZiel(ziel, e, ort);
+    // un choix entre plusieurs Wege s'ouvre ici, avec son dossier ; tout autre cas, ou un dossier pas chargé : son endroit dans l'app
+    return Promise.resolve(dossier.hat(e)).then((ja) => (ja && wurzel.current ? hinein("dossier", e.id) : onZiel(ziel, e, ort)), () => onZiel(ziel, e, ort));
+  };
   // le détail prend la place de l'écran, depuis le haut ; « Zurück » ramène à la carte d'où l'on vient
   const wurzel = useRef(null), zurueck = useRef(null);
   useLayoutEffect(() => { if (zurueck.current === null) return; const f = flaecheVon(wurzel.current); if (f) f.scrollTop = einzeln ? 0 : zurueck.current; if (!einzeln) zurueck.current = null; }, [einzeln]);
@@ -54,7 +60,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
   const eintraege = L(liste && liste.eintraege), vorn = L(liste && liste.vorn), danach = L(liste && liste.danach), nicht = L(liste && liste.nichtGelesen), laedt = L(liste && liste.laedt), eilig = L(liste && liste.andere), zeig = alle ? eintraege : vorn, neben = tt(jeProfil && !leitung ? "für dich" : "im ganzen Büro");
   return (
     <div ref={wurzel} className="zn-wurzel">
-    {einzeln ? <div data-anker="zn.ablauf">{ablauf(einzeln, () => setEinzeln(null))}</div> : null}
+    {einzeln ? <div data-anker={einzeln.art === "dossier" ? "zn.dossier" : "zn.ablauf"}>{(einzeln.art === "dossier" ? dossier.zeigen : ablauf)(einzeln.id, () => setEinzeln(null))}</div> : null}
     <Zn data-schirm="mein" data-anker="mein-zwilling-neu" hidden={!!einzeln}>
       <ZnAbschnitt data-anker="zn.jetzt" titel={<ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>} neben={eintraege.length > zeig.length ? `${zeig.length} ${tt("von")} ${eintraege.length} ${tt("Fällen")}` : null}>
         {liste && liste.hinweis ? <Hinweis data-anker="zn.vertretung">{tt(liste.hinweis)}</Hinweis> : null}
@@ -68,7 +74,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
         <ZnUngelesen nichtGelesen={nicht} laedt={laedt} />
         {L(liste && liste.gruppen).length > 1 ? <details className="zn-mehr" data-anker="zn.themen"><summary>{tt("Nach Thema")}</summary><ul className="zn-liste">{mitAntwort("themen", liste.gruppen, (g, i) => <ZnGruppe key={g.regel} gruppe={g} oeffnen={(z, x) => onZiel(z, x, wo("themen", g.regel, i))} />, meldung)}</ul></details> : null}
       </ZnAbschnitt>
-      {eilig.length ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={eilig.length}><ul className="zn-liste">{mitAntwort("eilig", eilig.slice(0, 5), (e, i) => <ZnEintrag key={e.id} eintrag={e} oeffnen={(z, x) => onZiel(z, x, wo("eilig", e.id, i))} />, meldung)}</ul>{eilig.length > 5 ? <Hinweis>{zahl(eilig.length - 5, "weiterer Fall", "weitere Fälle")}</Hinweis> : null}</ZnAbschnitt> : null}
+      {eilig.length ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={eilig.length}><ul className="zn-liste">{mitAntwort("eilig", eilig.slice(0, 5), (e, i) => <ZnEintrag key={e.id} eintrag={e} oeffnen={(z, x) => oeffnen(z, x, wo("eilig", e.id, i))} />, meldung)}</ul>{eilig.length > 5 ? <Hinweis>{zahl(eilig.length - 5, "weiterer Fall", "weitere Fälle")}</Hinweis> : null}</ZnAbschnitt> : null}
       <div className="zn-zwei">
         <ZnAbschnitt data-anker="zn.getan" titel={tt("Was der Zwilling heute getan hat")} neben={neben}>
           {getan === undefined ? <Laedt /> : getan === null ? <Fehlt weil={weil && weil.getan} /> : <Getan getan={getan} laeuft={laeuft} meldung={meldung} onRueck={onRueck} />}
