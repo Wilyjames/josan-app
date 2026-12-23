@@ -6,6 +6,8 @@ import { faelleDesProfils } from "../../planspiel1215/host/plan1222/stunde/ansch
 import { listenJeProfil } from "../../planspielFassung/direkt/profile/publikum.js";
 import { gemeinsamOffen } from "../../zwillingRegler/conceptReste/EinZustand.jsx";
 import { wasLiegtBei } from "../../zwillingNeu/kern/liste.js";
+import { renderToStaticMarkup } from "react-dom/server";
+import { ZnGrosseKarte, ZnGruppen, ZnListe } from "../../zwillingNeu/kern/Karten.jsx";
 import { siehtAbweichungen } from "../abweichungTitel.js";
 import { zustandLesen } from "../laden.js";
 import { zustandMischen, zustandSetzen, zustandStand } from "../zustand.js";
@@ -40,6 +42,16 @@ describe("Abweichung: das Register entscheidet, wer den Titel liest", () => {
     expect(JSON.stringify(await lesen(["qm"]))).toMatch(VERRAT); expect((await lesen(["qm"])).fakten).toBe(FAKTEN);
     // ein Konto mit zwei Profilen: als QM lesen, als Statistiker nicht
     const s = await lesen(["qm", "statistiker"]); expect(JSON.stringify(faelleDesProfils("statistiker", s, { speicher: null }).faelle)).not.toMatch(VERRAT);
+  });
+  it("ohne Register: kein Knopf ins Leere, die Zeile sagt, wer entscheidet ; mit Register: der Knopf wie bisher", () => {
+    for (const p of ALLE) {
+      const l = wasLiegtBei({ profil: p, jetzt: Date.parse("2030-01-09T08:00:00+01:00"), teile: { FILES: { [p]: { faelle: faelleDesProfils(p, stand(p), { speicher: null }).faelle } } } });
+      const nk = l.eintraege.filter((e) => e.regel !== "ln_fehlt"), html = renderToStaticMarkup(<><ZnListe eintraege={nk} oeffnen={() => {}} />{nk.map((e) => <ZnGrosseKarte key={e.id} eintrag={e} tun={() => {}} />)}<ZnGruppen gruppen={l.gruppen.filter((g) => /^nk_/.test(g.regel))} oeffnen={() => {}} /></>);
+      expect([p, nk.length]).toEqual([p, 3]);
+      if (OHNE.includes(p)) { expect(nk.map((e) => e.entscheidet)).toEqual(nk.map(() => DROLE_LABEL.qm)); expect(html).toContain(`Das entscheidet: ${DROLE_LABEL.qm}`); expect(html).not.toMatch(/Bewerten|Abweichung öffnen|Zur Lage/); expect(nk.every((e) => e.ziel.view === "lage")).toBe(true); }
+      else { expect(nk.every((e) => !e.entscheidet)).toBe(true); expect(html).not.toContain("Das entscheidet:"); }
+      expect(l.eintraege.filter((e) => e.regel === "ln_fehlt").every((e) => !e.entscheidet)).toBe(true);
+    }
   });
   it("Seite: auch die Geschäftsführung sieht die Liste eines anderen Profils so wie dieses Profil", () => {
     const { je } = listenJeProfil({ profile: ["lohn", "qm"], ich: ["chefin", "master"], eigen: FAKTEN, buero: [], katalog: {}, inhaberVon: () => ["lohn", "qm"], geschuetzt: [] });
