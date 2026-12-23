@@ -175,6 +175,7 @@ describe("concept 10.5 · ④ gardes", () => {
       ['result?.delivery==="nicht_gesendet_testadresse"?tt("Konto angelegt, keine E-Mail gesendet (Test-Adresse)"):tt("Einladung gesendet"));   /* P6 23.12 */', 'tt("Einladung gesendet"));'],   // P6 0b99c101d6e → ed85b34fd10
       ['e&&["mail_versand","ms_versand","mail_unklar"].includes(e.grund)?"err":"warn"', '"warn"'],   // P6, les mêmes
       ['lnRecMitInhalt, lnSchichtBeendet } from', 'lnRecMitInhalt } from'],   // S5-LAGE 7827dea1bdf → e80f86c92b1 (l'import à part, dans LN_APP)
+      ['onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}))}', 'onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}'],   // A5 lot 3 2c55740f8b4 → lot 6 71a14393ef4 (l'appel complet est dans A5_APP)
     ];
     for (const [neu] of ZWISCHEN) expect(git("show", "HEAD:src/legacy/App.jsx").includes(neu), `écriture provisoire encore dans la tête : ${neu.slice(0, 60)}`).toBe(false);
     const ohneZwischen = (q) => ZWISCHEN.reduce((s, [neu, alt]) => { const x = s.split(neu); if (x.length > 2) throw new Error(`écriture provisoire trouvée ${x.length - 1} fois : ${neu.slice(0, 60)}`); return x.join(alt); }, q);
