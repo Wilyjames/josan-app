@@ -1,4 +1,5 @@
-FINI · Bauer `kom` + prévisions datées · c4/direkt-prognose-1223 @ 18ba3a9ad3c · égalité 3/3 · 12 à 31 ms (base du banc)
+FINI · Bauer `kom` + prévisions datées · c4/direkt-prognose-1223 @ 8d844b828b0 · égalité 3/3 · 12 à 31 ms (base du banc)
+EN COURS (23.12., ordre de COORD4) · Bauer `zeit` (`Z_zeit` : heures prévues, heures réelles, carburant, registre des prévisions) · C2-PLAN-STUNDE : ne pas le faire, c’est chez moi
 
 ## 1. Bauer `kom` → Z_kom
 - `direkt/bauer/kom.js` ; égal au script d'origine (joué tel quel dans le test) sur trois mondes inventés : semaine courante, nuit du Nouvel An (KW 53), été.
@@ -59,21 +60,28 @@ La chaîne entière produit les entrées ; les scripts d'origine du bus lisent e
 - `r1-welten.mjs` de K8 garde son nom ; le mien s'appelle maintenant `r1-schreibprobe.mjs`.
 
 ## Gardien de la chaîne (tenu à jour) · état du 23.12.2026, essai h96
-**Verdict : `c4/direkt-h96-essai-1223` @ 997eca7f20e : aucun montant interdit ne sort vers la page, 15 profils sur 15 en sortie 0.**
-Outil : `scripts/planspiel-direkt-1223/kette-waechter.mjs` (c4/direkt-prognose-1223 @ 18ba3a9ad3c), à jouer dans la réunion. Arbre : l'essai seul, sans autre lot, aucun conflit.
+**Verdict : `c4/direkt-h96-essai-1223` @ 934624dc212 : aucun montant interdit ne sort vers la page (15 profils sur 15 en sortie 0), aucun échec avec des données.**
+Outil : `scripts/planspiel-direkt-1223/kette-waechter.mjs` (c4/direkt-prognose-1223 @ 18ba3a9ad3c ou plus récent), à jouer dans la réunion. Arbre : l'essai seul, sans autre lot, aucun conflit.
 
-| Monde (direction), 997eca7f20e | Finis | Un passage |
+| Monde (direction) | Finis | Un passage |
 |---|---|---|
-| Semaine courante | 74/74 | 23,8 s, puis 17,1 et 16,8 s |
-| Nouvel An | 74/74 | 20,9 s |
-| Sans plan | 74/74 | 15,6 s |
-| Aucun véhicule | 74/74 | 23,4 s |
-| Base sans données | 30 finis, 5 en échec, 39 non lancés | 7,0 s |
+| Semaine courante | 75/75 | 23,7 s, puis 15,6 et 15,4 s |
+| Nouvel An | 75/75 | 19,5 s |
+| Sans plan | 75/75 | 15,6 s |
+| Aucun véhicule | 75/75 | 21,0 s |
+| Base sans données | 31 finis, 5 en échec, 39 non lancés | 7,1 s |
 
-- Aucune valeur malade. Droits vérifiés à chaque passage. Durées du banc, deux essais à la fois.
-- **Les plus lents** : 1er passage `bau` 4,6 s, `szenen` 3,7 s, `quellen` 3,2 s ; ensuite `szenen` 3,9 s, `bau` 2,4 s, `profilstand` 2,2 s.
+- Aucune valeur malade. Droits vérifiés à chaque passage. Durées du banc, deux essais à la fois. Lectures d'un passage : 418, contre 501 à 997eca7f20e.
+- **Les plus lents** : 1er passage `szenen` 4,7 s, `bau` 4,5 s, `quellen` 3,3 s ; ensuite `szenen` 4,1 à 4,3 s, `bau` 2,4 s, `quellen` 1,0 s.
+- **Profils** : `chefin` et `master` 75 finis ; les 13 autres 73 finis et 2 « für dein Profil nicht sichtbar » (`einst_pult`, `netzv`).
 - **Base sans données** : les cinq échecs disent « nicht gelesen » : `appstand`, `woche` (C2-PLAN-QUELLEN), `einzel` (C2-PS-INTERIEURS-3), `vergangen` (C2-LUECKEN-A), `lnGeld` (K2).
-- **Profils à 997eca7f20e** : hors `chefin` et `master` (74 finis), `motoren3` et `einst_pult` échouaient pour 13 profils, `stunde` pour 12. **À b4ef4e81d69, plus aucun de ces échecs** chez `einsatzleiter`, `qm`, `lohn`, `unterkunft` : 73 finis, 2 « für dein Profil nicht sichtbar » (`einst_pult`, `netzv`) ; `chefin` 75/75. Les 10 autres profils et les autres mondes ne sont pas rejoués sur cette tête.
+
+### `kom` et « Invalid time value » (vu par K2)
+- **Cause : le banc, pas l'app.** PGlite sans `parsers: { 1082: (v) => v }` rend une colonne `date` comme un horodatage. `kom` tombait dès que `n3_prognose_ist` avait une ligne ; cette table est vide au départ, d'où « par moments ». Prouvé sur le banc : 0 ligne, fini ; 1 ligne, « Invalid time value », `montag` lu « 2026-12-21T00:00:00.000Z ».
+- La vraie base ne peut pas rendre ces dates vides : les colonnes sont `not null` (`frist` et `geschlossen_am` peuvent être vides, c'est prévu). `minB(null)` ne levait pas d'erreur : il donnait 1970.
+- **À corriger par les propriétaires des bancs** (une option par `new PGlite`) : `skript-bank.mjs:21`, `scripts/r33/boot-bank/welt.mjs:69`, `kern-bank.mjs:39`, `profile.mjs:43`, `ressourcen-kette.mjs:16`, `ressourcen-live.mjs:15`, `wege-live.mjs:10`, `kern-profile.mjs:9`, `zahlen-probe.mjs:13`, `gleich-stunde.mjs:10`, `gleich-lngeld.mjs:10`. `bank.mjs:58` l'a déjà. Mon gardien passe par `skript-bank.mjs` : il ne joue donc pas `kom` avec des lignes `n3`.
+- **`kom` rendu solide** (8d844b828b0) : une date vide, mal formée ou « infinity » retire sa seule ligne ; `Z_kom.nichtGelesen` dit combien. Test avec six mauvaises formes et avec la base du banc (« infinity ») ; 8 tests verts en UTC et à Berlin ; l'ancien code échoue au nouveau test.
+- **Page** (bus f9e61230ae8) : « Vorhersage gegen Ist » dit en haut ce qui n'est pas lu. Vu à 1440 et 390, sans débordement.
 
 ### Ce qui sort vraiment vers la page : aucun montant interdit
 Épreuve : `kette-waechter.mjs … geld <profil>`. La vraie scène de l'hôte (`host/buehne.js` + `host/antrieb.js`) parle à une fausse page, et chaque message envoyé est fouillé. Sorties : 1 = un montant interdit, 2 = rien à trouver avant le filtre (épreuve vide), 3 = l'hôte n'envoie rien.
