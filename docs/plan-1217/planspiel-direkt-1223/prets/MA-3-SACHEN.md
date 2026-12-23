@@ -49,3 +49,14 @@ Construit sur `c4/ma-tete-1223` @ 6e64e5631b2. MA-RECETTE a jugé BON les trois 
 - Trois mots techniques retirés : Push au Plan, Kamera, « Eigentum der Maßnahme nicht gelesen » (`src/lib/entscheidungen.js`, le bureau lit aussi la nouvelle phrase).
 - Tests : 432 fichiers voisins, UTC, sans les pglite : 18 rouges, les 18 mêmes sur la tête sans mes lignes. Rien de rouge ne vient de MA-3.
 - Tableau : 21 FAIT, 20 MANQUE.
+
+## Lot 3 : `c4/ma-sachen-1223b` @ c22c1eefdeb, base c4/ma-tete-1223b @ 17775954119 (PRÊT À RELIRE)
+Contient aussi tout ce qui manquait des lots 1 et 2 à cette tête. Tableau : 34 FAIT, 11 MANQUE. Aucune clé, aucune migration, aucun droit changé, App.jsx pas touché.
+1. Chat : le premier message peut être un vocal, une Umfrage ou un Termin (il était refusé).
+2. Chat : « Abstimmen » et « Zusagen » là où on ne pouvait que lire.
+3. Stellungnahme et Erklärung : le titre ne réclame plus après la réponse ; une lecture tombée ne fait plus croire à une question.
+4. Check-in d'Anträge : connaît « Vor Ort » dit au Plan ; dit pourquoi un autre jour est gris.
+5. Tank : le message rouge du montant part une fois le montant saisi.
+6. Menu : une seule entrée « Diese Seite erklären » (décision COORD4).
+7. Mots : « als wichtig gemeldet », « Schicht am 23.12.2026 », plus de point double.
+**Rouges connus, déjà sur la tête :** `dossier-audit-3-1219`, `n301`, `dossier-warum-1219`, `ma-optionen-1219`. Pas jouables ici (navigateur absent) : `f2-zur-anfrage`, `css-start-schirme-1222`. La suite entière n'a pas été jouée.

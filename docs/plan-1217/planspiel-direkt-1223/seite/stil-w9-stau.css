@@ -1,0 +1,15 @@
+/* ---- Was steht still, warum, bei wem (stau.js) ---- */
+.stau{display:grid;gap:10px;margin-top:12px}.stau section{border-left:3px solid var(--t);padding-left:10px;display:grid;gap:4px}
+.stauk,.stauu{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;align-content:center;gap:8px;width:100%;text-align:left;border-radius:8px;padding:6px 8px;min-height:36px;justify-content:flex-start}
+.stauk{background:color-mix(in srgb,var(--t) 13%,transparent);font-size:14px;font-weight:620;color:#f0f8fd}.stauk b{font-size:18px;color:var(--t);font-variant-numeric:tabular-nums}.stauk .ico{width:15px;height:15px;align-self:center;opacity:.7}
+.stauu{grid-template-columns:34px 1fr;font-size:13.5px;font-weight:560;color:#d9e8f2;border:1px solid transparent}.stauu b{font-variant-numeric:tabular-nums;text-align:right;color:#f0f8fd}.stauu small,.stauw small{display:block;font-weight:450;color:#a9c0d0;line-height:1.35;margin-top:1px;overflow-wrap:anywhere}
+.stauu:hover,.stauk:hover{border-color:color-mix(in srgb,var(--t) 45%,transparent)}.stauu.mehr{color:#a9c0d0;font-weight:500}.stauw{margin:0;padding:4px 8px 4px 50px;font-size:13.5px;font-weight:560;color:#d9e8f2;border:0}
+.stau>.mini{min-height:34px;justify-self:start}
+.staumal{font-variant-numeric:tabular-nums;color:#ffe08a;font-weight:700}
+.staufil{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}.staufil button{min-height:34px;padding:5px 11px;border-radius:17px;font-size:13px;font-weight:560;border:1px solid color-mix(in srgb,var(--t) 40%,#22384a);color:#d9e8f2;background:transparent}.staufil button b{color:var(--t);font-variant-numeric:tabular-nums;margin-left:3px}.staufil button.an{background:color-mix(in srgb,var(--t) 20%,transparent);border-color:var(--t);color:#fff}
+#fenster .staugr{margin:14px 0 4px}#fenster .staugr:first-child{margin-top:6px}#fenster .staugr .grp{margin:0}#fenster .staugr .kleinp{margin:2px 0 6px}#fenster .staugr .kleinp b{font-weight:600;color:#d9e8f2}
+@media(max-width:740px){.stauk,.stauu,.stau>.mini{min-height:44px}.staufil{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:2px 4px}.staufil button{min-height:44px;border-radius:22px;white-space:nowrap;flex:0 0 auto}}
+/* Ein langes Wort trennt sich nach der Sprache („Fahrzeugproto-koll“), nicht irgendwo */
+.stuecke span,.zz strong,.stauu span,.dkopf strong{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 5 4}
+/* Das Band nennt die Quelle, die fehlt: am Rechner bis zu 34 Zeichen, am Telefon bis zum Rand */
+#zband .zb2z .dfe,#zband .zb2z .dfk{max-width:215px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:740px){#zband .zb2z .dfk{max-width:84px}}

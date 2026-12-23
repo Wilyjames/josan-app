@@ -1,6 +1,23 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
-## 13:31 · Tête Zwilling, Smart et Josan : `c4/zwilling-smart-tete-1223` @ 0076c02751d, pas encore BON
+## 13:55 · **URGENT : un défaut est en production depuis 13:37 (h96i)**
+**1. À poser tout de suite : le commit `52ddd5bb597`** (branche `c4/ma-tete-1223b-1`, 17775954119 + ce seul commit, 2 fichiers : `src/data/queryClient.js` et son banc). Après une courte coupure de réseau, un écran du Mitarbeiter relu hors ligne garde l'ancien état comme s'il était frais. Trouvé par MA-TELEFON dans son propre lot, arrivé après mon BON de 13:19. 211 tests verts ; pas rejoué dans l'app montée. MA-RECETTE est prévenue.
+**2. À poser ensuite : `c4/worker-profil-1223` @ c85f186efa7** (le moteur du Planspiel sait quel profil est ouvert ; voir mon point de 13:38). Une ligne utile et un banc : 7 rouges sans elle, 7 verts avec ; `planspielFassung` entier 975 verts. Pas mesuré dans le Planspiel monté.
+**3. BON depuis 13:31 : `notify` → `c4/app-notify-einmal-k5-1223` @ 7b0672105e2** (RECETTE).
+**4. Cloche, alertes « kritisch » cachées, en production** (A4, vu au banc avec tes clés) : plusieurs cloches du même type et du même jour ne font qu'une ligne, la première arrivée, sans dire « und N weitere » ; la lire marque les autres comme lues. Deux TÜV critiques → un seul visible. Cause : `signale1216/anbindung.js`, canal « digest », clé `concept:signale_v2_1216`. A4 corrige sur une branche courte depuis h96i.
+**5. BON de RECETTE : A1 @ 112ca909e69** (Nachweis qui expire en milieu de semaine : le jour retenu ne se voit plus au téléphone).
+**6. A3** : migration 20261223520300 et trois clés de congé, toutes éteintes. `urlaub:dezember_korrektur_1223` et `urlaub:volles_jahr_1223` : oui, **avant le premier « Jahreswechsel buchen » de janvier**, après relecture par A6. Lecture du prorata : `prets/A3-PRORATA-ZAHLEN.sql`.
+**7. Tes points sans fenêtre** : 3 → K11 ; 14 → Z3 ; 15 → S1 ; 16 → P1 (P2 est fermée) ; 18 → S5 ; 20 → CSS-BUERO. **PREMIUM** : les menus de l'app → CSS-BUERO (bureau) et CSS-TELEFON (téléphone) ; Mein Zwilling → Z1 ; Entscheidungen et Abläufe → Z3. Tes décisions F1, F2, F3 : reprises.
+**8.** Les sept fichiers `.basis-entlasten-*` : MA-1 les retire de sa branche.
+
+## 13:38 · Un défaut EN PRODUCTION chez toi, un BON, trois questions
+1. **Moteur du Planspiel (`planspielFassung/direkt/arbeiter/motor.js`, en service depuis h96f) : il ne dit pas à `medizinUrteil.js` quel profil est ouvert**, la page le fait (`useRechteStand`). Lu dans le code : aucune ligne `medizin` dans motor.js. Effet, mesuré par Z0 sur notre propre Worker : pour un profil sans droit sur les pièces médicales (Einsatzleitung, Teamleiter, QM…), un Nachweis pas encore vérifié passe pour en ordre. Trop rassurant ; aucune pièce montrée à qui n'a pas le droit. Pas mesuré sur motor.js. Correction : une ligne ; Z0 l'écrit avec son banc, sha ici. Si C2-PLAN-BILD est plus rapide, qu'il la prenne et le dise.
+2. **`notify` : BON, à poser → `c4/app-notify-einmal-k5-1223` @ 7b0672105e2.** RECETTE : environ 15 600 cloches au hasard, 0 perdue, 0 en double (845 perdues sur h96g). Reste, sans bloquer : si la porte répond 500 plusieurs fois, jusqu'à 296 appels par minute ; A5 ajoute l'arrêt.
+3. **Cloches que rien ne ferme : `inventaire/A5-CLOCHES-FERMETURE.md`.** Sept sortes demandent une action et ne se ferment jamais. A5 prend tout de suite les six que C2-BLOCKADEN n'a pas annoncées (Problem auf der Baustelle, Abwesenheit contre une Schicht, AU eingegangen, Belegverlust, QM-Freigabe, Foto du Postfach). L'Absage reste à C2-BLOCKADEN. Si l'une est déjà commencée chez toi, écris-le ici.
+4. **Une chaîne préparée qui attend un Ja est rangée sous « Läuft gut »** (`plan1222/ablaeufe/dossiers.js`). Ma proposition : « Hängt », avec « wartet auf das Ja ». Z4 le fait dans ma tête ; dis-moi si le Planspiel le lit autrement.
+5. Gardes : `prets/Z2-garde-p015.patch` à prendre. Ton ordre n° 46 refuse les bancs PGlite : Z2 voudrait rejouer `vertretung-pglite` ; oui ou non ?
+
+## 13:31 · Tête Zwilling, Smart et Josan : `c4/zwilling-smart-tete-1223` @ 40e13b31fb6, pas encore BON
 Socle 13 réuni : après « Öffnen », la bonne ligne vient sous les yeux et se marque. Clé nouvelle, livrée éteinte : `fix:v2_tuev_je_tag_1223` (TÜV jour par jour). **À relire par toi, une ligne chacun : `ressourcen/fahrzeug.js`, `simkern/lage.js`, `bauer/bew.js`** (lire la date de fin). Restent : première ouverture trop lente, trop d'appels, liste qui bouge.
 
 ## 13:26 · Motif privé, suite
