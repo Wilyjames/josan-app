@@ -636,11 +636,11 @@
    "tranches": [
     [
      1,
-     72,
-     "Cartes « à faire » en tête d'un fil MA : lit anforderungenRepository.fuerDich et les Erklärungen de Nichtkonformität (lectures, useFrischeLesung sous glockeFrisch), rien en nurLesen ni au nom d'un autre. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     75,
+     "Cartes « à faire » en tête d'un fil MA : lit anforderungenRepository.fuerDich et les Erklärungen de Nichtkonformität (lectures, useFrischeLesung sous glockeFrisch), rien en nurLesen ni au nom d'un autre. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     73,
+     76,
      112,
      "antworten (l.75-81) écrit la réponse du MA à SA Anforderung par repo.antworten (team_anforderung_antworten) — Bestätigen/Ablehnen, Checkliste, Gelesen/Gesehen ; umschalten (l.83) ne coche qu'un état local (Set.delete en mémoire) ; boutons « vorlage » préremplissent le champ du fil, « ziel » naviguent vers un onglet."
     ]
@@ -667,7 +667,7 @@
     [
      54,
      146,
-     "anforderungKarte (boutons Bestätigen/Ablehnen {ja}, Checkliste {punkte}, Gelesen/Gesehen sous antwortVorOrtAn, sinon lien d'onglet), checklisteKnopf, erklaerungKarte, rueckgabeKarte (« Bitte abholen » préremplit seulement), nachweisKarte, kartenFuerFaden. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "anforderungKarte (boutons Bestätigen/Ablehnen {ja}, Checkliste {punkte}, Gelesen/Gesehen sous antwortVorOrtAn, sinon lien d'onglet), checklisteKnopf, erklaerungKarte, rueckgabeKarte (« Bitte abholen » préremplit seulement), nachweisKarte, kartenFuerFaden. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1680,9 +1680,9 @@
    "id": "chat.anforderungAntworten",
    "titre_de": "Anforderung im Chat beantworten (Bestätigen, Checkliste, Gelesen)",
    "appels": [
-    "src/modules/chat/maKanaele/MaTodoKarten.jsx:81",
-    "src/modules/chat/maKanaele/MaTodoKarten.jsx:102",
-    "src/modules/chat/maKanaele/MaTodoKarten.jsx:106"
+    "src/modules/chat/maKanaele/MaTodoKarten.jsx:84",
+    "src/modules/chat/maKanaele/MaTodoKarten.jsx:105",
+    "src/modules/chat/maKanaele/MaTodoKarten.jsx:109"
    ],
    "ecrit": [
     {
@@ -1690,10 +1690,10 @@
      "cible": "anforderungenRepository.antworten (RPC team_anforderung_antworten)"
     }
    ],
-   "ecran": "ChatFil › MaTodoKarten (src/modules/chat/maKanaele/MaTodoKarten.jsx:46)",
+   "ecran": "ChatFil › MaTodoKarten (src/modules/chat/maKanaele/MaTodoKarten.jsx:47)",
    "declencheur": "clic",
    "profil": "mitarbeiter",
-   "droit": "serveur team_anforderung_antworten : le MA répond à SA Anforderung (src/modules/chat/maKanaele/todoKarten.js:7-8) ; rien en nurLesen src/modules/chat/maKanaele/MaTodoKarten.jsx:79"
+   "droit": "serveur team_anforderung_antworten : le MA répond à SA Anforderung (src/modules/chat/maKanaele/todoKarten.js:7-8) ; rien en nurLesen src/modules/chat/maKanaele/MaTodoKarten.jsx:82"
   },
   {
    "signaux": [],
@@ -2370,7 +2370,7 @@
    "id": "chat.faktFadenSenden",
    "titre_de": "Im Faden eines delegierten Fakts schreiben",
    "appels": [
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:631",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:634",
     "src/modules/chat/repository.js:1185",
     "src/modules/chat/repository.js:1187",
     "src/modules/chat/repository.js:1192"
@@ -2381,7 +2381,7 @@
      "cible": "chat:konv:f_<fait>__<profilA>__<profilB>"
     }
    ],
-   "ecran": "Entscheidungsfeld (src/modules/koordination/components/Entscheidungsfeld.jsx:631)",
+   "ecran": "Entscheidungsfeld (src/modules/koordination/components/Entscheidungsfeld.jsx:634)",
    "declencheur": "clic",
    "profil": "qm",
    "droit": "src/modules/chat/faktFaden.js:89 (darfFaktFadenSchreiben : les deux profils du fil seulement) ; porte src/modules/chat/repository.js:1186"
@@ -2474,7 +2474,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "fil ouvert, brouillon src/modules/chat/components/MaChatSchichten.jsx:405, Anforderungen ouvertes src/modules/chat/maKanaele/MaTodoKarten.jsx:55",
+      "daten": "fil ouvert, brouillon src/modules/chat/components/MaChatSchichten.jsx:405, Anforderungen ouvertes src/modules/chat/maKanaele/MaTodoKarten.jsx:57",
       "schwelle": "seulement des messages préparés (Vorlage « Bitte abholen », réponse type) ; jamais d'envoi sans texte de l'homme",
       "sichtbar": "le brouillon prérempli dans la saisie",
       "zurueck": "src/modules/chat/components/MaChatSchichten.jsx:485 (retrait 30 min avec motif)"
@@ -2821,11 +2821,11 @@
     {
      "art": "glocke",
      "typ": "Anforderung erinnert (côté Dispo, hors lot)",
-     "ou": "src/modules/chat/maKanaele/MaTodoKarten.jsx:96",
+     "ou": "src/modules/chat/maKanaele/MaTodoKarten.jsx:99",
      "soll": false
     }
    ],
-   "endSignal": "src/modules/maHeute/checkin.js:25 (Check-in posé) / src/modules/chat/maKanaele/MaTodoKarten.jsx:81 (réponse envoyée)",
+   "endSignal": "src/modules/maHeute/checkin.js:25 (Check-in posé) / src/modules/chat/maKanaele/MaTodoKarten.jsx:84 (réponse envoyée)",
    "kette": "les Anforderungen viennent d'un Ablauf Dispo hors lot (anforderungen) ; aucun niveau partagé",
    "schritte": [
     {
@@ -2877,7 +2877,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/maKanaele/MaTodoKarten.jsx:81 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/maKanaele/MaTodoKarten.jsx:84 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
      }
@@ -3687,7 +3687,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Délégation d'un fait depuis Entscheidungsfeld (koordination)",
-    "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:631"
+    "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:634"
    },
    "erkennung": {
     "heute": "src/modules/chat/repository.js:1192 (cloche au profil d'en face)",
@@ -3817,7 +3817,7 @@
   },
   {
    "appels": [
-    "src/modules/chat/maKanaele/MaTodoKarten.jsx:86"
+    "src/modules/chat/maKanaele/MaTodoKarten.jsx:89"
    ],
    "raison": "Set.delete sur l'état local des cases cochées (useState), aucune écriture"
   },
@@ -4202,28 +4202,28 @@
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:81 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:84 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.maTeamHeute",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:81 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:84 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.maTeamHeute",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:81 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:84 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.maTeamHeute",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:81 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:84 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.maEingang",

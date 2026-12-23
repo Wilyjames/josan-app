@@ -367,7 +367,7 @@
     [
      301,
      450,
-     "zuordnungEntfernen (frage puis sollSetzen) ; projektLoeschen (frage LÖSCHEN + motif → projekteRepository.loeschen l.339, Papierkorb serveur) ; projektArchivieren (l.343, aendern archiviert ; « sein LV-Alarm schweigt ») ; erfassen (l.344-354) : nachtragErfassen (l.346) d'un candidat ; statusSetzen (l.355-412) : pas du circuit par la commande befehlNachtragEinreichen (l.407, lib/befehle.metier.js, hors extracteur), frage « Bist du sicher? » pour genehmigt/abgelehnt/abgerechnet (Rechnungs-Nr. obligatoire)/storniert, Mengen genehmigt sous tracker ; pdf/projektPdf (export local). Étage 1 : liste, ModulKopf, compteur de Nachträge offen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "zuordnungEntfernen (frage puis sollSetzen) ; projektLoeschen (frage LÖSCHEN + motif → projekteRepository.loeschen l.339, Papierkorb serveur) ; projektArchivieren (l.343, aendern archiviert ; « sein LV-Alarm schweigt ») ; erfassen (l.344-354) : nachtragErfassen (l.346) d'un candidat ; statusSetzen (l.355-412) : pas du circuit par la commande befehlNachtragEinreichen (l.407, lib/befehle.metier.js, hors extracteur), frage « Bist du sicher? » pour genehmigt/abgelehnt/abgerechnet (Rechnungs-Nr. obligatoire)/storniert, Mengen genehmigt sous tracker ; pdf/projektPdf (export local). Étage 1 : liste, ModulKopf, compteur de Nachträge offen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ],
     [
      451,
@@ -912,7 +912,7 @@
     [
      1,
      72,
-     "Neuf, lu en entier le 23.12 : art et priorité du contrat d'un projet, clé planspiel:konzept_auftrag_daten_1222 chez l'hôte ; boutons seulement pour qui peut écrire et après une lecture réussie ; refus affiché ; une écriture : vertragsdatenSpeichern. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : art et priorité du contrat d'un projet, clé planspiel:konzept_auftrag_daten_1222 chez l'hôte ; boutons seulement pour qui peut écrire et après une lecture réussie ; refus affiché ; une écriture : vertragsdatenSpeichern. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1002,7 +1002,7 @@
     [
      1,
      39,
-     "Lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits, sans le plan ni phrase ni point (PlanNichtGelesen) ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture."
+     "Lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits, sans le plan ni phrase ni point (PlanNichtGelesen) ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1037,12 +1037,12 @@
    ]
   },
   "src/modules/tagesbericht/components/TagLage.jsx": {
-   "lignes": 22,
+   "lignes": 23,
    "tranches": [
     [
      1,
-     22,
-     "Neuf, lu en entier le 23.12 : tagLage.js à l'écran ; aucune écriture."
+     23,
+     "Neuf, lu en entier le 23.12 : tagLage.js à l'écran ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

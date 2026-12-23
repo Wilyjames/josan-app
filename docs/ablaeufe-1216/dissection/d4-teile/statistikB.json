@@ -217,7 +217,7 @@
     [
      651,
      950,
-     "echteKraftstoffMonate, baustellenBasis (Lohn par lignes mois×Lohnart arrondies une fois, estimation carburant tue là où le réel existe, Erlös au plus grand reste), satzEinmalJePeriode, anteilsFenster/positionenDerPeriode (postes mensuels au jour), satzBasisImFenster, positionBetragCt ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "echteKraftstoffMonate, baustellenBasis (Lohn par lignes mois×Lohnart arrondies une fois, estimation carburant tue là où le réel existe, Erlös au plus grand reste), satzEinmalJePeriode, anteilsFenster/positionenDerPeriode (postes mensuels au jour), satzBasisImFenster, positionBetragCt ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ],
     [
      951,
@@ -242,7 +242,7 @@
     [
      1376,
      1675,
-     "rentabilitaetJeBaustelle : pools pauschal par clé, résidu à la plus grosse part, gleichverteilung sur les lignes actives, defizit seulement si Erlös > 0, erloesFehlt, summe/pauschal/basis ; sortiereRentabilitaet, rentabilitaetJeKunde, median, POSTEN ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "rentabilitaetJeBaustelle : pools pauschal par clé, résidu à la plus grosse part, gleichverteilung sur les lignes actives, defizit seulement si Erlös > 0, erloesFehlt, summe/pauschal/basis ; sortiereRentabilitaet, rentabilitaetJeKunde, median, POSTEN ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1676,
@@ -302,7 +302,7 @@
     [
      1,
      299,
-     "Logique PURE du concept Wirtschaftlichkeit : kostenId (identité économique), doppelVerdacht (même identité, même source sous deux catégories, même montant/mois/Baustelle, saisie manuelle double), WIRTSCHAFT_REGELN_STANDARD, baustellenStatus (marge + Prognose + qualité + Lohn vorläufig), projektZeitraeume, prognoseRechnen symétrique ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "Logique PURE du concept Wirtschaftlichkeit : kostenId (identité économique), doppelVerdacht (même identité, même source sous deux catégories, même montant/mois/Baustelle, saisie manuelle double), WIRTSCHAFT_REGELN_STANDARD, baustellenStatus (marge + Prognose + qualité + Lohn vorläufig), projektZeitraeume, prognoseRechnen symétrique ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ],
     [
      300,

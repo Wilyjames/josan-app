@@ -32,7 +32,7 @@
     [
      1,
      145,
-     "Écran AufgabePanel : liste + détail ; AufgabeDetail calcule rolle par urteilRolle(profil) et juge chaque commande par aufgabeStatusFehler (même juge que la porte) ; befehleFuer réduit une tâche close au seul « Wieder öffnen ». Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "Écran AufgabePanel : liste + détail ; AufgabeDetail calcule rolle par urteilRolle(profil) et juge chaque commande par aufgabeStatusFehler (même juge que la porte) ; befehleFuer réduit une tâche close au seul « Wieder öffnen ». Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ],
     [
      146,
@@ -47,7 +47,7 @@
     [
      505,
      622,
-     "Rendu de l'en-tête, recherche, six filtres (bascule ou texte, titre « Dieser Filter bleibt auf diesem Gerät gespeichert »), todos===null rend « nicht gelesen », liste Zeile et détail monté par key. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "Rendu de l'en-tête, recherche, six filtres (bascule ou texte, titre « Dieser Filter bleibt auf diesem Gerät gespeichert »), todos===null rend « nicht gelesen », liste Zeile et détail monté par key. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -232,7 +232,7 @@
     [
      1,
      186,
-     "BerichtBox : useBerichtErsatz (tagesbericht:modul, lecture tagesberichtRepository à la demande) ; senden → ko.berichtSpeichern (l.121, state:koordination.berichte, clientRequestId) après berichtFehler ; « Meine Berichte » ; berichtAnlageEntfernen (l.173) archive une pièce. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "BerichtBox : useBerichtErsatz (tagesbericht:modul, lecture tagesberichtRepository à la demande) ; senden → ko.berichtSpeichern (l.121, state:koordination.berichte, clientRequestId) après berichtFehler ; « Meine Berichte » ; berichtAnlageEntfernen (l.173) archive une pièce. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ],
     [
      187,
@@ -257,7 +257,7 @@
     [
      816,
      974,
-     "Rendu : trois Bereiche (Meine/Arbeitstag/Fristen), compteurs, Kalender, System-Vorschläge (bouton Übernehmen l.906, Frist geschätzt), MeineZiele en lecture, BerichtBox sous contextes, cinq zones aufgabenZonen avec AufgabeKarte. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "Rendu : trois Bereiche (Meine/Arbeitstag/Fristen), compteurs, Kalender, System-Vorschläge (bouton Übernehmen l.906, Frist geschätzt), MeineZiele en lecture, BerichtBox sous contextes, cinq zones aufgabenZonen avec AufgabeKarte. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -372,7 +372,7 @@
     [
      235,
      343,
-     "État de l'écran, lecture bornée (verlaufListe/verlaufArchiv/archivStandNur/verlaufListeGezielt l.267), masque gehaltMaskieren ; correction : darfKorrigieren (!erlaubt, richtigstellenErlaubt sous clé) l.322, korrigieren → verlaufRepository.richtigstellen (l.328) avec garde ref anti double clic, relecture de la période. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "État de l'écran, lecture bornée (verlaufListe/verlaufArchiv/archivStandNur/verlaufListeGezielt l.267), masque gehaltMaskieren ; correction : darfKorrigieren (!erlaubt, richtigstellenErlaubt sous clé) l.322, korrigieren → verlaufRepository.richtigstellen (l.328) avec garde ref anti double clic, relecture de la période. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ],
     [
      344,
@@ -382,7 +382,7 @@
     [
      410,
      670,
-     "Rendu : VerlaufZwillingPanel (clé zwilling:modul_verhalten_1213), tuiles 500+, filtres Bereich/Wer/Zeitraum/KwWahl/MonatFeld/Suche, bouton Archiv, lignes (QUI, Bezug, avant→après, motif, betroffen, Konsequenzen, korrigiertDurch) ; champs « Was war falsch? » / « Was ist richtig? » et bouton « Korrektur eintragen » (l.639). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "Rendu : VerlaufZwillingPanel (clé zwilling:modul_verhalten_1213), tuiles 500+, filtres Bereich/Wer/Zeitraum/KwWahl/MonatFeld/Suche, bouton Archiv, lignes (QUI, Bezug, avant→après, motif, betroffen, Konsequenzen, korrigiertDurch) ; champs « Was war falsch? » / « Was ist richtig? » et bouton « Korrektur eintragen » (l.639). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -5991,7 +5991,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Übernehmen » — GfCockpit › Entscheidungsfeld (src/modules/koordination/components/Entscheidungsfeld.jsx:482, monté src/modules/koordination/components/GfCockpit.jsx:1235)",
-    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:599",
+    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:602",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5999,12 +5999,12 @@
      "geste": "koordination.entscheidungUebernehmen",
      "profil": "chefin",
      "ecran": "Entscheidungen",
-     "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:599"
+     "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:602"
     }
    ],
    "endSignal": {
     "was": "verlauf entscheidung_uebernommen (logEreignis à l'écran)",
-    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:618",
+    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:621",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -6333,7 +6333,7 @@
    "titel_de": "Mitarbeiter antwortet auf seine Fahrgemeinschaft",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ich komme » — Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:874",
+    "was": "clic · « Ich komme » — Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:875",
     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:442",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -6876,7 +6876,7 @@
    "titel_de": "Schicht absagen (Kann nicht)",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Kann nicht — Einsatzleitung informieren » — Plan · Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:612",
+    "was": "clic · « Kann nicht — Einsatzleitung informieren » — Plan · Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:632",
     "beleg": "src/modules/maDesign2/plan/planGesten.js:62",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -6910,8 +6910,8 @@
    "titel_de": "Wochenplan beantworten",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Noch unsicher » — Plan · Karte / Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:424",
-    "beleg": "src/modules/maDesign2/plan/Plan.jsx:552",
+    "was": "clic · « Noch unsicher » — Plan · Karte / Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:442",
+    "beleg": "src/modules/maDesign2/plan/Plan.jsx:572",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6919,18 +6919,18 @@
      "geste": "maDesign2.schichtUnsicher",
      "profil": "mitarbeiter",
      "ecran": "Plan",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:552"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:572"
     },
     {
      "geste": "maDesign2.schichtBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Plan",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:553"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:573"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:conf2 (useBestaetigung.antworten) (aucun signal hors écran)",
-    "beleg": "src/modules/maDesign2/plan/Plan.jsx:553",
+    "beleg": "src/modules/maDesign2/plan/Plan.jsx:573",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -6950,8 +6950,8 @@
    "titel_de": "Zeiten nachmelden oder reklamieren",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Tag nachmelden » — Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:429",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:432",
+    "was": "clic · « Tag nachmelden » — Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:440",
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:443",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6959,12 +6959,12 @@
      "geste": "maDesign2.tagNachmelden",
      "profil": "mitarbeiter",
      "ecran": "Stunden",
-     "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:432"
+     "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:443"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:antraege (submit NACHMELDUNG) (aucun signal hors écran)",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:432",
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:443",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -7026,7 +7026,7 @@
    "titel_de": "Fahrgemeinschaft beantworten",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « ✓ Ich komme » — Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:577",
+    "was": "clic · « ✓ Ich komme » — Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:597",
     "beleg": "src/modules/maDesign2/plan/planGesten.js:167",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -7062,8 +7062,8 @@
    "titel_de": "Schichttag durchführen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « PSA vollständig — hiermit bestätigt » — Plan · Schichtblatt · « PSA & Sicherheit » — src/modules/maDesign2/plan/Plan.jsx:837",
-    "beleg": "src/modules/maDesign2/plan/Plan.jsx:841",
+    "was": "clic · « PSA vollständig — hiermit bestätigt » — Plan · Schichtblatt · « PSA & Sicherheit » — src/modules/maDesign2/plan/Plan.jsx:858",
+    "beleg": "src/modules/maDesign2/plan/Plan.jsx:862",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7071,7 +7071,7 @@
      "geste": "maDesign2.psaBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Plan · PSA & Sicherheit",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:841"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:862"
     },
     {
      "geste": "maHeute.ichBinVorOrt",
@@ -7089,13 +7089,13 @@
      "geste": "maDesign2.istZeitErfassen",
      "profil": "mitarbeiter",
      "ecran": "Plan · Nach der Schicht",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:810"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:831"
     },
     {
      "geste": "maDesign2.lnHochladen",
      "profil": "mitarbeiter",
      "ecran": "Plan · LN hochladen",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:943"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:964"
     }
    ],
    "endSignal": {
@@ -7706,7 +7706,7 @@
    ],
    "endSignal": {
     "was": "cloche info typ dokumentation au destinataire interne",
-    "beleg": "src/modules/dokumentation/repository.js:1450"
+    "beleg": "src/modules/dokumentation/repository.js:1455"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7741,7 +7741,7 @@
    ],
    "endSignal": {
     "was": "Verlauf dokumentation_monat_archiviert (archiviert, neu, unveraendert, fehler)",
-    "beleg": "src/modules/dokumentation/repository.js:1286"
+    "beleg": "src/modules/dokumentation/repository.js:1291"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7774,7 +7774,7 @@
    ],
    "endSignal": {
     "was": "KV doku_regeln.schwellen écrit + spure",
-    "beleg": "src/modules/dokumentation/repository.js:988"
+    "beleg": "src/modules/dokumentation/repository.js:993"
    },
    "weiter": [],
    "suite_hors": [],
@@ -8362,7 +8362,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Rechnungsausgang importé (state:rechnreg, nouvelles lignes neuNr — registerV5.js:234) qui crée un Vorschlag 1:1 ou un Kasten à LN accepté sans RE (rechnungFehltAlleWochen)",
-    "beleg": "src/modules/ln/rechnungKreis1213.js:116"
+    "beleg": "src/modules/ln/rechnungKreis1213.js:126"
    },
    "schritte": [
     {
@@ -11279,7 +11279,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le Mitarbeiter ouvre « Schicht-Tausch beantragen »",
-    "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:471"
+    "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:472"
    },
    "schritte": [
     {
@@ -11413,7 +11413,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "formulaire Vorschuss du Mitarbeiter",
-    "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:523"
+    "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:524"
    },
    "schritte": [
     {
@@ -11970,7 +11970,7 @@
     "bewerten n'émet aucune cloche : l'Einsatzleitung n'apprend pas qu'un écart « wesentlich » attend sa Sofortmaßnahme — brancher une cloche nk-bewertet à NK_MELDEN_AN."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/entscheidungen.js:1643 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)\",\"src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)\"],\"granularit…",
+    "regler": "{\"wo\":[\"src/lib/entscheidungen.js:1644 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)\",\"src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)\"],\"granularit…",
     "kette": "rien ne démarre l'Einsatzleitung en niveau : seule la cloche nk-massnahme (nichtkonformitaeten.js:732) arrive quand une mesure est posée"
    },
    "paie": false,
@@ -12084,7 +12084,7 @@
     }
    ],
    "endSignal": {
-    "was": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1671)",
+    "was": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1672)",
     "beleg": "src/lib/audit/nichtkonformitaeten.js:598"
    },
    "weiter": [],
@@ -12467,7 +12467,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Délégation d'un fait depuis Entscheidungsfeld (koordination)",
-    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:631"
+    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:634"
    },
    "schritte": [
     {
@@ -12792,7 +12792,7 @@
     }
    ],
    "endSignal": {
-    "was": "src/modules/maHeute/checkin.js:25 (Check-in posé) / src/modules/chat/maKanaele/MaTodoKarten.jsx:81 (réponse envoyée)",
+    "was": "src/modules/maHeute/checkin.js:25 (Check-in posé) / src/modules/chat/maKanaele/MaTodoKarten.jsx:84 (réponse envoyée)",
     "beleg": "src/modules/maHeute/checkin.js:25"
    },
    "weiter": [],
@@ -14168,7 +14168,7 @@
      "geste": "maDesign2.problemMelden",
      "profil": "mitarbeiter",
      "ecran": "Plan · Problem melden",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:908"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:929"
     }
    ],
    "endSignal": {
@@ -14201,8 +14201,8 @@
     },
     {
      "art": "eingabe",
-     "was": "clic · « Jetzt melden » — Plan · Feuille « Problem melden » (ProblemBlatt) — src/modules/maDesign2/plan/Plan.jsx:890",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:908",
+     "was": "clic · « Jetzt melden » — Plan · Feuille « Problem melden » (ProblemBlatt) — src/modules/maDesign2/plan/Plan.jsx:911",
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:929",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.maDesign2.problemNotfall"
     }
@@ -14868,7 +14868,7 @@
     "Aucun lien Vertretung → droit temporaire"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/rechte/RechteMatrix.jsx:148 (rechte.je_konto)\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/modules/rechte/RechteMatrix.jsx:150 (rechte.je_konto)\"],\"granularite\":\"aucun\"}",
     "kette": "rien"
    },
    "paie": false,
@@ -15921,7 +15921,7 @@
    "ereignis": {
     "art": "signal",
     "was": "un Beitrag de la lacune (doublon, coût au-dessus de la médiane, facture manquante) sur une Baustelle déficitaire",
-    "beleg": "src/modules/statistik/components/Wirtschaft.jsx:223"
+    "beleg": "src/modules/statistik/components/Wirtschaft.jsx:228"
    },
    "schritte": [
     {
@@ -18586,7 +18586,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le MA a travaillé un jour absent du plan",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:432"
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:443"
    },
    "schritte": [
     {
@@ -18625,7 +18625,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le MA conteste une ligne de ses heures",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:433"
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:444"
    },
    "schritte": [
     {
@@ -23193,13 +23193,13 @@
     {
      "geste": "zwillingMa.bruecheZeigen",
      "profil": "jedes",
-     "ecran": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:118",
-     "beleg": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:118"
+     "ecran": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:117",
+     "beleg": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:117"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (nur Anzeige) (aucun signal de fin)",
-    "beleg": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:118",
+    "beleg": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:117",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -23329,25 +23329,25 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Leitung wählt unter den Szenarien A–D der Fahrgemeinschaft „Szenario X …“.",
-    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:68"
+    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:73"
    },
    "schritte": [
     {
      "geste": "q6.fgFragen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:71",
-     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:48"
+     "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:76",
+     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:54"
     },
     {
      "geste": "fahrgemeinschaft.vorschlaegeSpeichern",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:73",
-     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:70"
+     "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:78",
+     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:76"
     }
    ],
    "endSignal": {
     "was": "Meldung „Szenario X übernommen: n Vorschläge“",
-    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:55"
+    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:60"
    },
    "weiter": [],
    "suite_hors": [],
@@ -26108,7 +26108,7 @@
     {
      "art": "eingabe",
      "was": "le Mitarbeiter ouvre « Vorschuss beantragen »",
-     "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:517",
+     "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:518",
      "von": "D4.antraege.vorschuss"
     }
    ],
@@ -26431,12 +26431,12 @@
      "geste": "statistik.lohnkostenHinterlegen",
      "profil": "lohn",
      "ecran": "src/modules/statistik/components/StatistikBereich.jsx:371",
-     "beleg": "src/modules/statistik/lohnkosten.js:191"
+     "beleg": "src/modules/statistik/lohnkosten.js:194"
     }
    ],
    "endSignal": {
     "was": "Verlauf lohnkosten_hinterlegt",
-    "beleg": "src/modules/statistik/lohnkosten.js:200"
+    "beleg": "src/modules/statistik/lohnkosten.js:203"
    },
    "weiter": [],
    "suite_hors": [],
@@ -26466,7 +26466,7 @@
      "geste": "statistik.lohnkostenBeimAbschluss",
      "profil": "lohn",
      "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:211",
-     "beleg": "src/modules/statistik/lohnkosten.js:490"
+     "beleg": "src/modules/statistik/lohnkosten.js:493"
     }
    ],
    "endSignal": {
@@ -26494,13 +26494,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Statistik-Schirm fragt fuer einen Monat die Lohnkosten je Baustelle ab (Foto state:lohnkosten wurde vorher beim Abschluss/Oeffnen abgelegt)",
-    "beleg": "src/modules/statistik/lohnkosten.js:424"
+    "beleg": "src/modules/statistik/lohnkosten.js:427"
    },
    "schritte": [
     {
      "geste": "statistik.lohnkostenLesen",
      "profil": "statistiker",
-     "ecran": "src/modules/statistik/lohnkosten.js:424",
+     "ecran": "src/modules/statistik/lohnkosten.js:427",
      "beleg": "supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:79"
     }
    ],

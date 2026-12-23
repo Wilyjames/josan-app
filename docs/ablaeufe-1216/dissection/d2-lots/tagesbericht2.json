@@ -217,7 +217,7 @@
     [
      1,
      218,
-     "Sous-partie « Schwellen in Tagen und Priorität » (Leitung, clé zwilling:signal_regler_1204) : aucune lecture avant ouverture, puis netz_signal_regler_lesen + _lage (:52) ; signaux de la liste blanche serveur (paliers en jours min–max, priorité), signaux « noch nicht einstellbar » listés ; texte wirkung (:122) : seuls les gardiens serveur TÜV/Führerschein lisent le réglage ; Simulieren local ; Übernehmen → repo.anwenden (:91) ; Zurücksetzen → repo.zurueck (:103). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "Sous-partie « Schwellen in Tagen und Priorität » (Leitung, clé zwilling:signal_regler_1204) : aucune lecture avant ouverture, puis netz_signal_regler_lesen + _lage (:52) ; signaux de la liste blanche serveur (paliers en jours min–max, priorité), signaux « noch nicht einstellbar » listés ; texte wirkung (:122) : seuls les gardiens serveur TÜV/Führerschein lisent le réglage ; Simulieren local ; Übernehmen → repo.anwenden (:91) ; Zurücksetzen → repo.zurueck (:103). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -237,7 +237,7 @@
     [
      1,
      176,
-     "Écrans « Signale » de la GF (clé tagesbericht:signale) : SignaleReferenz = table signal → fonction → tâche pré-remplie par la proposition ; rien n'est écrit sans clic : « Übernehmen/Speichern » par ligne ou « Alle Vorschläge übernehmen » (tout ou rien) → useStamm().schreiben (op « signal » de tagesbericht_stamm_schreiben, :102) ; serveur refuse sans tagesbericht:vorrat ; aucun code de paie proposé. SignaleKachel = « Wochenvorrat je Funktion » : faits ouverts de entscheidungenFuer par fonction, « unbesetzt », « nicht gemessen », jamais par personne. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "Écrans « Signale » de la GF (clé tagesbericht:signale) : SignaleReferenz = table signal → fonction → tâche pré-remplie par la proposition ; rien n'est écrit sans clic : « Übernehmen/Speichern » par ligne ou « Alle Vorschläge übernehmen » (tout ou rien) → useStamm().schreiben (op « signal » de tagesbericht_stamm_schreiben, :102) ; serveur refuse sans tagesbericht:vorrat ; aucun code de paie proposé. SignaleKachel = « Wochenvorrat je Funktion » : faits ouverts de entscheidungenFuer par fonction, « unbesetzt », « nicht gemessen », jamais par personne. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -342,7 +342,7 @@
     [
      301,
      573,
-     "Composition : lecture useTeam(période) et du jour (carte Heute, « gesehen » d'écran seulement), kontenNamenLesen, stammKonten (la GF schreibt false), navigation lesen/aufgabenOeffnen (Stamm en focus), bande du Ressort ; panneau premium (Lage par onglet, digzw) ; monte OffenePunkte, TeamCockpit, UngedecktKachel, FristenWoche, SignaleKachel, TeamKalender, PersonLeser, StammEditor, SignaleReferenz, HinweisAngaben, ErfassungsStand, AuftraegeLeitung, LernVorschlaege, Vertretungsplan, UebergabeLeitung, ZieleTeam, ZielgespraecheTeam, AblaufVerwaltung ; CockpitKacheln replie les tuiles sans Befund. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "Composition : lecture useTeam(période) et du jour (carte Heute, « gesehen » d'écran seulement), kontenNamenLesen, stammKonten (la GF schreibt false), navigation lesen/aufgabenOeffnen (Stamm en focus), bande du Ressort ; panneau premium (Lage par onglet, digzw) ; monte OffenePunkte, TeamCockpit, UngedecktKachel, FristenWoche, SignaleKachel, TeamKalender, PersonLeser, StammEditor, SignaleReferenz, HinweisAngaben, ErfassungsStand, AuftraegeLeitung, LernVorschlaege, Vertretungsplan, UebergabeLeitung, ZieleTeam, ZielgespraecheTeam, AblaufVerwaltung ; CockpitKacheln replie les tuiles sans Befund. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -462,7 +462,7 @@
     [
      1,
      174,
-     "Bloc Wochenvorrat (clé tagesbericht:vorrat) : faits de la file des décisions (entscheidungenFuer, profil principal drole) par fonction et tâche ; « In Geplant übernehmen » rend une ligne à onInGeplant (le TagEditor l'ajoute au Geplant puis enregistre normalement) ; « Als Aufgabe » :117 → uebernahmeAufgabe puis useKoordination().todoSpeichern (:125, module koordination, refId = id du fait, jamais deux tâches). Jamais de cloche. Aucune ligne extraite ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "Bloc Wochenvorrat (clé tagesbericht:vorrat) : faits de la file des décisions (entscheidungenFuer, profil principal drole) par fonction et tâche ; « In Geplant übernehmen » rend une ligne à onInGeplant (le TagEditor l'ajoute au Geplant puis enregistre normalement) ; « Als Aufgabe » :117 → uebernahmeAufgabe puis useKoordination().todoSpeichern (:125, module koordination, refId = id du fait, jamais deux tâches). Jamais de cloche. Aucune ligne extraite ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -557,7 +557,7 @@
     [
      1,
      300,
-     "Fonctions PURES des Lagen du « Digitaler Zwilling » premium : Übersicht (abgegeben, ungelesen, quote, ungedeckt → bouton « Vertretung regeln »), Kalender, Berichte, Offene Berichte (bouton « erinnern » = zuAnker vers le bouton existant d'ErfassungsStand, aucun envoi ici), Aufträge, Vertretung, Ziele (« Funktionsziel anlegen » focus), Lernen (propositions par fonction), Stamm, Abläufe/Netz (warten, probleme). zuAnker ne fait que défiler/focaliser. Non lu = « nicht gemessen », jamais 0. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "Fonctions PURES des Lagen du « Digitaler Zwilling » premium : Übersicht (abgegeben, ungelesen, quote, ungedeckt → bouton « Vertretung regeln »), Kalender, Berichte, Offene Berichte (bouton « erinnern » = zuAnker vers le bouton existant d'ErfassungsStand, aucun envoi ici), Aufträge, Vertretung, Ziele (« Funktionsziel anlegen » focus), Lernen (propositions par fonction), Stamm, Abläufe/Netz (warten, probleme). zuAnker ne fait que défiler/focaliser. Non lu = « nicht gemessen », jamais 0. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -1517,7 +1517,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/tagesbericht/components/StammEditor.jsx:416 (inhaber d'une fonction à une date)",
-      "src/modules/tagesbericht/components/Signale.jsx:168 (Funktion unbesetzt)"
+      "src/modules/tagesbericht/components/Signale.jsx:169 (Funktion unbesetzt)"
      ],
      "schwelle": "fonction sans titulaire haupt à partir de demain et un Vertretung de rang 1 existe → préparer l'Übergabe (aperçu) ; jamais de création de fonction ni d'archivage seuls",
      "sichtbar": "aperçu « Was sich ändert » prêt + cloche Leitung",
@@ -3892,10 +3892,10 @@
   {
    "id": "tagesbericht.vorratAlsAufgabe",
    "titre_de": "Fakt aus dem Wochenvorrat als Aufgabe anlegen",
-   "fichier_ligne": "src/modules/tagesbericht/components/WochenVorrat.jsx:121",
+   "fichier_ligne": "src/modules/tagesbericht/components/WochenVorrat.jsx:122",
    "appels": [],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/WochenVorrat.jsx:129",
+    "src/modules/tagesbericht/components/WochenVorrat.jsx:130",
     "src/modules/koordination/hooks.js:89",
     "src/modules/koordination/repository.js:250"
    ],
@@ -3908,7 +3908,7 @@
      "cible": "koordinationRepository.todoSpeichern → Todo (refTabelle entscheidungen, refId = id du fait)"
     }
    ],
-   "ecran": "Mein Tagesbericht › KW › Wochenvorrat src/modules/tagesbericht/components/WochenVorrat.jsx:168",
+   "ecran": "Mein Tagesbericht › KW › Wochenvorrat src/modules/tagesbericht/components/WochenVorrat.jsx:169",
    "bouton": "« Als Aufgabe »",
    "declencheur": "clic",
    "suivants": [],
@@ -3918,7 +3918,7 @@
    "signaux": [
     {
      "type": "texte",
-     "ou": "src/modules/tagesbericht/components/WochenVorrat.jsx:131",
+     "ou": "src/modules/tagesbericht/components/WochenVorrat.jsx:132",
      "quoi": "« Aufgabe angelegt. » ; la ligne dit ensuite « Aufgabe läuft »",
      "devrait": false
     }
@@ -3926,7 +3926,7 @@
    "ereignis": {
     "art": "db",
     "was": "un fait de la file des décisions concerne une fonction portée cette KW",
-    "erkannt": "src/modules/tagesbericht/components/WochenVorrat.jsx:107 (entscheidungenFuer à l'affichage seulement)"
+    "erkannt": "src/modules/tagesbericht/components/WochenVorrat.jsx:108 (entscheidungenFuer à l'affichage seulement)"
    },
    "signal_aus": "tâche dans la TodoEcke",
    "auto": {

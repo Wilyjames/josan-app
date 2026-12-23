@@ -796,14 +796,14 @@
    "id": "ROW.planspiel.stellschraubeOhneKnopf",
    "art": "nie_gelesen",
    "regler": "Stellschrauben der Vues ohne Geste ('Fuer diese Stellschraube gibt es noch keinen Knopf')",
-   "beleg": "src/modules/planspiel1215/host/vues/filter.js:76",
+   "beleg": "src/modules/planspiel1215/host/vues/filter.js:78",
    "anschluss_de": "Fehlende Gesten (z. B. schwelle) an vorhandene RPCs anbinden."
   },
   {
    "id": "ROW.planspiel.netzInStadt",
    "art": "gelesen_ohne_wirkung",
    "regler": "netz.steuerung.* in der Stadt-Bruecke (eingabeAus kennt netz nicht, ja antwortet 'Das wird in der App eingestellt')",
-   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:16",
+   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:17",
    "anschluss_de": "netz in gestenBruecke.eingabeAus aufnehmen wie in einstellen/steuerung.js:88."
   },
   {
@@ -1106,7 +1106,7 @@
    "beleg": "src/modules/planspiel1215/gesten/netzSteuerung.js:72",
    "schreibt": "RPC netz_steuerung_simulation_melden (Zeile 67) und netz_steuerung_anwenden (werte, stufen 0-3)",
    "profil": "master/chefin (netzLeitung)",
-   "rechtZeile": "src/modules/planspiel1215/host/quellen.js:87"
+   "rechtZeile": "src/modules/planspiel1215/host/quellen.js:88"
   },
   {
    "id": "planspiel.einstellen.ja",
@@ -1117,10 +1117,10 @@
   },
   {
    "id": "planspiel.stadt.ja",
-   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:81",
+   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:82",
    "schreibt": "geste.ja aus der Stadt",
    "profil": "master/chefin mit Serverrecht",
-   "rechtZeile": "src/modules/planspiel1215/host/gestenBruecke.js:73"
+   "rechtZeile": "src/modules/planspiel1215/host/gestenBruecke.js:74"
   }
  ],
  "zweifel": [
