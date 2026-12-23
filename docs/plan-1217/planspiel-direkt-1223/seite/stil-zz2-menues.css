@@ -129,7 +129,8 @@
 
 /* Welche Zeit sehe ich: drei Zustände, drei Zeilen */
 #fenster .zerkl{gap:0;margin:var(--a2) 0 var(--a4)}#fenster .zerkl>div{padding:var(--a3) 0;border:0;border-radius:0}#fenster .zerkl>div+div{border-top:1px solid var(--haar)}
-#fenster .zchip{padding:0;border:0;background:none;font-size:14px;line-height:20px}
+#fenster .zchip:not(.k-vor){border-style:solid}
+#fenster .zchip{padding:0 0 3px;border-width:0 0 1.5px;border-color:color-mix(in srgb,var(--zc) 60%,transparent);border-radius:0;background:none;font-size:14px;line-height:20px}
 
 /* 7 · Ebenen: links, was auf der Karte liegt (Schalter), rechts, was sich sonst öffnet */
 #ebenen{width:608px;max-width:calc(100% - 32px);padding:0 var(--a4) var(--a4);border:1px solid #ffffff1f;border-radius:var(--r3);background:color-mix(in srgb,var(--p1) 96%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);box-shadow:var(--licht),var(--hebe2);scrollbar-color:#33495b transparent;overscroll-behavior:contain;transform-origin:78% 0;animation:menklapp var(--ruhig) both}
@@ -179,6 +180,7 @@
 @keyframes leisteauf{from{opacity:.4;transform:translateX(-12px)}}
 #rahmen.menue #leiste button{min-height:44px;gap:14px;padding:0 12px;border-radius:var(--r2)}
 #rahmen.menue #leiste span.t{font-size:14px;line-height:20px;font-weight:500}
+#rahmen.menue #leiste .an:before{display:none}
 #rahmen.menue #leiste .zahl{position:static;margin-left:auto;padding:0;background:none;color:var(--gold);font-size:12.5px;font-weight:600}
 #rahmen.menue #leiste .an{background:linear-gradient(var(--gold) 0 0) 0 50%/2px calc(100% - 20px) no-repeat,var(--p3);box-shadow:none}
 
