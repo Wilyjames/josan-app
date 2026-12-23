@@ -35,7 +35,7 @@ export function useMaterial() {
       return r;
     };
     return {
-      laedt: q.isLoading, gefallen, gelesen: q.data !== undefined, fehler: !!q.isError && q.data === undefined,   // Z1 audit-fix 13.12 : « gelesen » ≠ « leer » (ligne existante, hooks.js est cité par numéro)
+      laedt: q.isLoading, gelesen: q.data !== undefined, fehler: !!q.isError && q.data === undefined, gefallen,   // Z1 audit-fix 13.12 : « gelesen » ≠ « leer » (ligne existante, hooks.js est cité par numéro)
       inventar: daten.inventar || [],
       bewegungen: daten.bewegungen || [],
       rueckgaben: daten.rueckgaben || [],

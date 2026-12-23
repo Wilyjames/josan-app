@@ -259,7 +259,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             <VerlustMaMelden maName={maName} maId={maId} weeks={weeks} toast={toast} nurLesen={nurLesen} />
           </div>
           {/* 09.11 MA-DESIGN-2c (Proprietaire en prod : « carte creuse ») : rien chez le MA → un état vide soigné, pas une carte creuse. */}
-          {fehlt ? <NichtGeladen was="material" quelle={MATERIAL_KEY} /> : !mein.length ? (
+          {fehlt ? <NichtGeladen was="material" quelle={MATERIAL_KEY} /> : <>{!mein.length ? (
             <div className="mxb3-leer" data-anker="ma-material-leer">
               <span className="mx-tic" aria-hidden="true">
                 <svg className="mx-i" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" /><path d="m3 8 9 5 9-5M12 13v8" /></svg>
@@ -273,7 +273,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           <p className="mx-lead">
             {"Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst."}
           </p>
-          )}
+          )}</>}
           {mein.length > 0 && <div className="mx-mtl">
             {mein.map((m) => { const a = artikelVon(m.artikelId); return (
                 <button key={m.artikelId + "|" + m.baustelle} className="mx-mtc" data-a="mtArt" data-v={(a ? matArtikelCode(a) : m.artikelId) + "|" + m.baustelle} onClick={() => setAlt({ id: artOeffnenId(m.artikelId, a) })}>
