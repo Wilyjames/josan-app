@@ -327,3 +327,5 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 }
 /* 23.12 : « Fahrgemeinschaft … fährt » sur deux lignes (nuit, 320) : la marge négative de la cible mordait sur la ligne d'après ; la place revient en dedans. */
 .maapp .mx-hero .mx-meta .mx-hm.mx-hm { padding-block: calc((var(--mx-ziel) - 1.45em) / 2); text-align: start; }
+/* 23.12 : après le retrait, la liste gardait « Eingereicht » (« noch nicht bestätigt », « AU nachreichen ») à côté de « zurückgezogen » jusqu'à la prochaine lecture ; un seul état se lit */
+.antr-item:has([data-anker="ma-antrag-zurueckgezogen"]) :is([data-anker="ma-antrag-status"],[data-anker="ma-antrag-info"],[data-testid="ma-au-nachreichen"]),.mx-rows:has([data-anker="ma-antrag-zurueckgezogen"]) .mx-steps2{display:none}
