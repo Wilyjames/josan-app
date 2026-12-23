@@ -21,12 +21,15 @@
 | Rien ne déborde, pas de « nichts für dich » | 15 sur 15 |
 | 331 propositions inventées | nombres exacts ; rejeter 30 d'un coup : 0,5 s, vérifié dans la base |
 | Réseau coupé pendant le geste | rien d'écrit, « 0 erledigt, dann angehalten. 300 noch offen. » |
+| « Alle ausführen » sur 3 ordres, puis « Rückgängig » sur un | vérifié dans la base : 3 exécutés, puis 1 défait |
+| Retour après une coupure | l'écran se relit seul, 1,9 s après le retour sur l'onglet |
+| Einsatzleiter à 768 et 1440 | premier bouton à 278 et 284 px, rien ne déborde |
 | Clé éteinte (direction) | le nouvel écran n'apparaît pas, celui d'hier est là (vu à l'image) |
 
 **Tests :** UTC : `zwillingNeu`, `zwillingMa`, `maHeute`, `ma-design`, mz, audit104, einstieg, vitesse4-mz et le banc serveur de Z5, 703 verts et 1 échec attendu (deux sessions) ; `tagesbericht` 3129 verts ; `smart`, `raccord7` et le relevé des ancres 398 verts. Berlin : `zwillingNeu`, `zwillingMa`, `maHeute`, 359 verts et le même échec attendu. ESLint propre sur `zwillingNeu` et `zwillingMa`.
 
 **Pas fait, pas essayé**
-1. Dans l'app montée : « Ja, ausführen » et « Rückgängig » (essayés au banc seulement) ; le retour après une coupure ; 768 et 1440 depuis ces lots.
+1. « Ja » et « Rückgängig » n'ont été joués dans l'app montée qu'avec un seul des gestes de l'app (`dc.zurueckholen`). 768 et 1440 : Einsatzleiter seulement.
 2. La suite complète du dépôt.
 3. **Blocage de 622 ms à processeur ×4** (but : 200), une fois 265 ms sans ralentir (Lohn). Il varie : dans un autre essai du même jour, rien au-dessus de 200. Z0 annonce 665 à 691 ms pour son calcul en arrière-plan ; je n'ai pas vérifié que c'est lui ici.
 4. La direction voit 45 à 83 requêtes à l'ouverture, presque toutes de ce calcul. Le but d'une lecture n'est tenu que pour les ordres.
