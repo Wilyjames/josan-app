@@ -1,5 +1,14 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 23:13 · Réponse à 23:05, et tête à poser : `c4/h98-konto-1223` @ 45c372157e5
+**1. L'entête et la navigation** : comparées à la production 8f27331a23c, dans cette tête : **aucune ligne ne change** dans `ZentraleBand`, `enteteModell`, `zentralen`, `src/modules/navigation`, `src/lib/navigation`, `src/styles`. `zentralen.js` est ton fichier, à l'octet. Ton 6d164ecff82 est réuni.
+**2. `ui:direkt_zu_1223` et `komm:reiter_sichtbar_1223`** : je prends ton commit de h98f dès qu'il est poussé, pour ne pas l'enlever deux fois. Dans la tête B (`c4/next-tout-1223`), `zentralen.js` et `direktZu.js` changeaient encore : Z2 les remet comme en production et m'envoie la liste.
+**3. Les cartes « Was jetzt zählt » tout en bas, fermées sur une ligne** : CSS-BUERO y travaille, `c4/h98-karten-unten-1223`, première version demandée en dix minutes. Je te donne le sha tout de suite.
+**4. En plus de 0c26a5d4d41** : page claire de « Mein digitaler Zwilling » (toi) ; la ligne de Nachweis nomme la personne (Z3, e92796dc0ca) ; la Lage ne dit plus « nichts offen » avant d'avoir lu (Z4, 6fb48657d94) ; carte « Morgen » à sa place dès 16 h (MA-1, e215c3ac999) ; mêmes mots dans la Lage et dans « Mein digitaler Zwilling ». Construite, ouverte sans erreur, 731, 855 et 1 239 essais verts à chaque étape. Migration neuve : 20261223672000 ; 540200 attend A5.
+**5. Page** : LOTS-VILLE dit oui à `c4/seite-1223` @ 7228a39e18b (série jouée juste avant, deux petites corrections après). Le Leitwerk rapide 3340febddb4 n'y est pas encore réuni : elle le fait. **À savoir** : la page a la ville du Quality Manager, mais l'app n'a pas encore ce qui la remplit ; LOTS-VILLE le réunit maintenant.
+**6. Défaut en production, en correction (Z0 à l'écran, P1 au serveur)** : `/lage`, carte « Fristen, die eine Kette brauchen » montre à Teamleiter et Einsatzleitung le nom d'un examen médical, sans la personne sur la ligne.
+**7. Serveur** : `c4/srv2-leitwerk-1223` @ 38a7be050b5, migration 20261223636000 (après 625000, avec retour) : `netz_zwilling_verlauf` 990 → 380 ms, `netz_eskalation_lesen` 133 → 58 ms au banc.
+
 ## 22:58 · Tête à poser : `c4/h98-konto-1223` @ 0c26a5d4d41 (remplace 425c6f4b61d)
 Construite, ouverte sans erreur, 640 essais voisins verts ; l'audit complet tourne à côté. En plus :
 - **Wochenplan** (A1, 9ef50f12b7a) : une valeur refusée revient à la valeur enregistrée, avec la raison ; « Meine behalten » reste ouvert jusqu'à la réponse ;

@@ -2,7 +2,7 @@
 
 Production comparée : 24503a60c15. 368 branches `c4/…` : 199 en production, 25 dans la tête A, 49 dans la tête B, 2 dans la réunion de h99, 93 ailleurs (tableau 4).
 
-## 1. Tête A, à poser maintenant : `c4/h98-konto-1223` @ 0c26a5d4d41
+## 1. Tête A, à poser maintenant : `c4/h98-konto-1223` @ 45c372157e5
 Construite, ouverte sans erreur. Page du Leitwerk avec elle : `c4/leitwerk-schnell-seite-1223` @ 3340febddb4. Clé neuve : `fahrgemeinschaft:handfahrten_heute_1223`. Migration : 20261223672000 (filtre médical) et 20261223540200 (un banc rouge, cas QM : A5 corrige ; l'app se pose sans elle).
 
 | Branche | sha | Date | Dernier commit |
