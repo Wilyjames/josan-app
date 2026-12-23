@@ -52,7 +52,7 @@ describe('planspielFassung · direkt · Lesefenster', () => {
   it('ohne Client geschieht nichts', () => { const f = leseFensterAuf(null); f.vergessen(); f.zu(); expect(f.stand()).toEqual({ netz: 0, geteilt: 0 }) })
 })
 describe('planspielFassung · direkt · Ablage', () => {
-  const lesend = (r) => ({ from: () => { const q = { select: () => q, eq: () => q, in: () => q, then: (ja, nein) => Promise.resolve(r).then(ja, nein) }; return q } })
+  const lesend = (r) => ({ from: () => { const q = { select: () => q, like: () => q, in: () => q, then: (ja, nein) => Promise.resolve(r).then(ja, nein) }; return q } })
   it('letzte Lesung: die älteste Zeit der Teile; leer, unvollständig, verweigert und Fehler werden gesagt', async () => {
     const z = [{ teil: 'd1', inhalt: 'A', hinterlegt_am: '2026-12-23T10:00:00Z' }, { teil: 'd2', inhalt: 'B', hinterlegt_am: '2026-12-23T09:00:00Z' }]
     expect(await letzteLesung(lesend({ data: z }), 't', ['d1', 'd2'])).toEqual({ teile: { d1: 'A', d2: 'B' }, gelesen: Date.parse('2026-12-23T09:00:00Z') })
