@@ -52,6 +52,7 @@ export const ERLAUBTE_PREFIXE = [
   // — le KV (démo : la diagnose tourne sur MEM) —
   "state:", "plan:", "app:", "chat:", "file:", "foto:", "backup:", "demo:",
   // — le poste de travail —
+  "josan:vorlesen1223",                  // les demandes de lecture du dernier démarrage du téléphone : adresse et corps, jamais une réponse (lib/vorLesen1223.js)
   "spiegel:", "verlauf:", "josan-versionswache", "josan.glocke.warteschlange", "josan.glocke.gesten", /* josan.glocke.gesten (23.12.2026) : les gestes de la cloche faits sans app_config, en attente sur CET appareil · notif-bout-en-bout A11 : la file locale des cloches à renvoyer après 429/5xx (notifications/warteschlange.js) — CET appareil, ne remonte nulle part */ // AUD (04.11.2026) : josan-versionswache = horodatage anti-boucle de la Versionswache (lib/versionsWache.js, cecd00460) ; miroir local d'une clé KV ; verlauf: la file durable du Verlauf (lib/verlauf.js, VERLAUF_OFFEN_KEY, née avec d643574d4) — la clé s'ajoute à la liste, jamais l'inverse
   // 07.10.2026 — le Wochenplan en lignes memorise la DENSITE choisie par le
   // lecteur (clause 379). C'est un reglage d'affichage de CET appareil, au
