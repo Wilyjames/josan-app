@@ -270,7 +270,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   // On ne relance QUE ceux dont on attend encore une réponse. Envoyer
   // « bestätige deinen Wochenplan (0 offen) » à quelqu'un qui vient de refuser
   // avec un motif, c'est lui répondre qu'on ne l'a pas lu.
-  const frei = (n) => !week || schichtFreigegeben({ tag: week.tag, monday: week.monday, name: n, waState }); const zuErinnern = ub.zeilen.filter((z) => z.wartend > 0 && nochWartend(z).length > 0 && frei(z.name)); // W3 : on ne relance pas pour une semaine à venir qu'il n'a pas reçue (planSenden.js:78) — il ne peut pas encore confirmer
+  const frei = (n) => !week || schichtFreigegeben({ tag: week.tag, monday: week.monday, name: n, waState }); const zuErinnern = (ub.laedt ? [] : ub.zeilen).filter((z) => z.wartend > 0 && nochWartend(z).length > 0 && frei(z.name)); // W3 : on ne relance pas pour une semaine à venir qu'il n'a pas reçue (planSenden.js:78) — il ne peut pas encore confirmer
   const alleErinnern = async () => {
     if (!zuErinnern.length || busy) return;
     // Un envoi groupé : la boîte NOMME qui va recevoir la relance.
@@ -579,7 +579,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     {/* ---------- 1) Wer hat nicht bestätigt ---------- */}
     <section className="sec" data-anker="einsatzleiter-unbest-board-lecture">
       <div className="sec-h"><span className="sec-n">!</span>
-        <span className="sec-t">{tt("WER HAT NICHT BESTÄTIGT")} ({ub.zeilen.length})</span>
+        <span className="sec-t">{tt("WER HAT NICHT BESTÄTIGT")} ({ub.laedt ? "…" : ub.zeilen.length})</span>
         {/* Un refus ne se relance pas : il se remplace (versionierung.js:80).
             Le compteur de la relance n'est donc pas celui de la liste. */}
         {darf && zuErinnern.length > 0 && <span className="sec-act">
@@ -600,7 +600,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           contextes il faut pouvoir scroller ». Les trois listes du board
           défilent dans `.feed-scroll` (la boîte que le fil et la boîte de
           réception emploient déjà) au lieu d'allonger la page sans fin. */}
-      {ub.zeilen.length ? <div className="feed-scroll">{ubNachStunden(risikoReihe(zRisiko, ub.zeilen)).map((z) => {
+      {ub.laedt ? <div className="fns" role="status" data-anker="bestaetigung.laedt">{tt("Wird geladen …")}</div> /* A1 23.12 : réponses pas encore lues → personne n'est dit « nicht bestätigt », « Alle erinnern » attend */ : ub.zeilen.length ? <div className="feed-scroll">{ubNachStunden(risikoReihe(zRisiko, ub.zeilen)).map((z) => {
         const offenPanel = erfassenFuer === z.name;
         const tel = telOf(z.name, z.maId);
         return (<div key={z.name} data-such-key={ubSchluessel(z)} className={"ub-row" + (z.ueberfaellig ? " late" : "")}>

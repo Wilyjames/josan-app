@@ -53,10 +53,10 @@ export function PlanPastille({ data, name, me = null, ausser = null, freigegeben
   const best = useBestaetigung(week, name, { ausser, maId });
   const liste = wochenplanListe(week, name, best.statusMap, { ausser, conf2: best.conf2 });
   // une semaine pas encore publiée ne demande rien (MaPlan désarme alors ses boutons)
-  const offen = week && typeof freigegeben === "function" && !freigegeben(week) ? 0 : liste.faellige.length + liste.aktualisiert.length;
+  const offen = week && typeof freigegeben === "function" && !freigegeben(week) || best.laedt ? 0 /* A1 23.12 : réponses pas encore lues ≠ « offen » */ : liste.faellige.length + liste.aktualisiert.length;
   // n°150 (B) : la semaine N+1 déjà publiée compte aussi (ma:plan_pastille_n1_1121, AUS → n1 = null, rien ne s'ajoute)
   const n1 = naechsteVeroeffentlichteWoche(data, new Date(), freigegeben);
   const best1 = useBestaetigung(n1, name, { ausser, maId });
   const liste1 = wochenplanListe(n1, name, best1.statusMap, { ausser, conf2: best1.conf2 });
-  return <Pastille n={offen + liste1.faellige.length + liste1.aktualisiert.length} anker="ma-tab-plan-badge" />;
+  return <Pastille n={offen + (best1.laedt ? 0 : liste1.faellige.length + liste1.aktualisiert.length)} anker="ma-tab-plan-badge" />;
 }
