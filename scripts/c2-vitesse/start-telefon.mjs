@@ -41,6 +41,8 @@ new WebSocketServer({ server: api }).on("connection", (ws) => ws.on("message", (
 const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox", "--no-proxy-server", `--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1, MAP bank.supabase.co 127.0.0.1:${api.address().port}, MAP * ~NOTFOUND , EXCLUDE 127.0.0.1`] });
 const breite = +arg("breite", 360), mobil = breite <= 820;
 const ctx = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: breite, height: +arg("hoehe", 780) }, serviceWorkers: "block", timezoneId: "Europe/Berlin", locale: "de-DE", hasTouch: mobil, isMobile: mobil });
+// --wer f : qui lance chaque demande (pile d'appels, build lisible : --minify false)
+if (hat("wer")) await ctx.addInitScript(() => { Error.stackTraceLimit = 60; window.__wer = []; const f = window.fetch; window.fetch = function (u, o) { const url = String((u && u.url) || u); window.__wer.push({ t: Math.round(performance.now()), url: url.replace(/^https?:\/\/[^/]+/, "").slice(0, 300), b: String((o && o.body) || "").slice(0, 300), s: new Error().stack.split("\n").slice(2).map((x) => x.trim().replace(/^at /, "").replace(/\(?https?:\/\/[^)]*\/assets\/([^)]*)\)?/, "$1")).slice(0, 40) }); return f.apply(this, arguments); }; });
 await ctx.addInitScript(() => {
   window.__m = { lt: [], bilder: [], app: null, lage: null }; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__m.lt.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: "longtask", buffered: true }); } catch { /* alt */ }
   const schau = () => { const m = window.__m, t = performance.now(); if (m.app != null) return; if (m.login == null && document.querySelector("input[type=email]")) m.login = t; if (m.app == null && document.querySelector("nav")) { m.app = t; requestAnimationFrame(() => setTimeout(() => { m.appBild = performance.now(); }, 0)); }
@@ -80,6 +82,7 @@ const reihe = []; for (let i = 0; i < MAL; i++) {
   const je = (von, bis) => rufe.filter((r) => T(r) >= von && T(r) < bis), lt = (von, bis) => m.lt.filter((x) => x[0] >= von && x[0] < bis), sum = (l) => l.reduce((a, x) => a + x[1], 0);
   const R = Math.round, z = { sicht: R(m.sicht), zahlen: R(m.zahlen || 1e6), voll: m.voll, rufeA: je(-1e9, m.sicht).length, rufeB: je(m.sicht, m.zahlen).length, ltA: sum(lt(0, m.sicht)), ltB: sum(lt(m.sicht, m.zahlen)) }; reihe.push(z);
   console.log(`Lauf ${i + 1}: erstes Bild ${R(m.fcp)} · App sichtbar ${z.sicht} · Lage mit Zahlen ${z.zahlen} · Text steht ${z.voll} ms · Anfragen ${z.rufeA}+${z.rufeB}, bis ruhig ${je(-1e9, ende1).length} · lange Aufgaben ${z.ltA}+${z.ltB} ms`);
+  if (letzter && hat("wer")) fs.writeFileSync(arg("wer"), JSON.stringify(await page.evaluate(() => window.__wer)));
   if (letzter && hat("spur")) { const fertig = new Promise((r) => cdp.once("Tracing.tracingComplete", r)); await cdp.send("Tracing.end"); await fertig; fs.writeFileSync(arg("spur"), JSON.stringify({ spur, app: m.sicht, voll: m.zahlen, bilder: b })); }
   if (letzter) {
     const c = lt(m.zahlen, m.ende); console.log(`danach (${Math.round((m.ende - m.zahlen) / 1000)} s): ${rufe.filter((r) => T(r) >= m.zahlen).length} Anfragen, ${c.length} lange Aufgaben, Summe ${sum(c)} ms, über 200 ms: ${c.filter((x) => x[1] > 200).map((x) => `${x[0]}+${x[1]}`).join(" ") || "keine"}`);
