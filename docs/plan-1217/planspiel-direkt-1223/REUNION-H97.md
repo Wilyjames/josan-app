@@ -190,3 +190,4 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 **Deux choses visibles SANS clé, jugées BON par RECETTE, à savoir :** les conversations privées apparaissent dans « Neu im Team » ; la fiche véhicule dit « kein fester Fahrer, bis … » pour une attribution à durée limitée.
 
 **Rouges :** 24 gardes rouges à la réunion, tous corrigés (listes nommées, doublures) ; aucun défaut d'app trouvé. Suite UTC : 1/40 finie, 0 vrai rouge. Berlin ensuite.
+- **MA-2, lot 3 suite : `c4/ma-nachweise-1223b` @ 37d1325646d (PRÊT À RELIRE)**, remplace 4f59cabeaca : les cinq pires lignes de MA-RECETTE. 47 FAIT, 3 MANQUE.
