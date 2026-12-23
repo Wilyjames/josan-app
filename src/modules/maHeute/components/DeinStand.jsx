@@ -26,7 +26,7 @@ import { villeTerrainAn } from "../../planspiel1215/host/plan1222/ville-terrain/
 import { tt } from "../../../i18n.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { IC } from "../../ma-design/icons.jsx";
-import { nextShifts, weekEinsaetze } from "../../../lib/woche.js";
+import { nextShifts, weekEinsaetze, buildAbsences, isAbsent } from "../../../lib/woche.js"; import { mitEigenerKrankmeldung } from "../../ma-design/krankHeute1223.jsx";
 import { schichtModell } from "../../../lib/planNachricht.js";
 import { isoDay } from "../../../lib/dates.js";
 import { ZU_ART } from "../../../lib/sakra-mappe.js";
@@ -117,7 +117,8 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   if (!daten || !Array.isArray(daten.weeks)) schicht = undefined;
   else {
     // MA-1 (23.12) : la Schicht d'aujourd'hui jusqu'à sa vraie fin, la nuit comprise (avant : dès 6 h après le début, « Stand für » passait à demain).
-    e = ohneAbwesenheit(eigeneEinsaetze(nextShifts(daten, name, new Date(zeit.getTime() - 18 * 36e5)) || [], meId) || [], q.abs, name).find((x) => x && x.start instanceof Date && !schichtZuEnde(x, { monday: x.monday }, zeit)) || null;
+    const abs = q && Array.isArray(q.antraege) ? buildAbsences(mitEigenerKrankmeldung(q.antraege, meId, name)) : null;   // Z5 23.12 : un jour d'absence n'est pas « Schichtbereit » (la même table que Heute et le Plan)
+    e = ohneAbwesenheit(eigeneEinsaetze(nextShifts(daten, name, new Date(zeit.getTime() - 18 * 36e5)) || [], meId) || [], q.abs, name).filter((x) => !(abs && x && x.start instanceof Date && isAbsent(abs, name, x.start))).find((x) => x && x.start instanceof Date && !schichtZuEnde(x, { monday: x.monday }, zeit)) || null;
     // La carte du Plan (schichtModell) : qui conduit (« du », ou le collègue) et le matériel de la Schicht ce jour-là.
     const woche = e ? daten.weeks.find((w) => w && w.tag === e.weekTag) || null : null;
     let sm = null;
