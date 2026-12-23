@@ -1,3 +1,36 @@
+# C2-ROUGES-SUITE : FINI (23.12.2026, 20:50)
+
+- **h97b** : `c2/h97b-rouges-1223` @ **8264e5fe3b506b91f2c271099dd7575edf492d19**, posé sur `reprise/c2-h97b-1223` @ 3e990376b56.
+- **h98** : `c2/rouges-h98-1223` @ **5e7f2d3ec61** (contenu dans le sha ci-dessus).
+
+## À savoir avant la pose en production
+1. **`20261223181000` a changé.** Le pas « Art des Auftrags und Vertragspriorität setzen » est le pas 7 de « Projekt aufsetzen », comme dans l'app déjà en production ; l'ancienne écriture en faisait un Ablauf à part que l'app ne connaît pas. La nouvelle retire cette ligne si elle existe. **L'app de test a peut-être déjà l'ancienne : y rejouer le fichier.** Pas posée en production.
+2. Avec elle, le catalogue de l'app a exactement les mêmes 534 Abläufe que h98.
+
+## Vrais défauts de l'app corrigés dans cette série
+| Défaut | Où |
+|---|---|
+| Un fichier de la page ne se chargeait pas sur les iPhone d'avant iOS 16.4 | `planspielFassung/geste/vertrag.js` (déjà dans h97b) |
+| Les règles de droits tiraient 172 fichiers avec elles | `lib/planspielRecht1223.js` |
+| « nur die Geschäftsführung stellt sie ein » était faux | `v2/ansicht/zwilling/modell.js` |
+| « zu spät » du Check-in restait en allemand dans les autres langues | check-in, par `tt` |
+| Ordre des migrations 160000 à 160200 (213000 refusait après elles) | 661000 à 661200 ; 1 802 migrations rejouées dans l'ordre des noms, 0 échec |
+
+Vu aussi, déjà réparé par une autre fenêtre : la feuille des menus qui empêchait l'app de démarrer (77d4d83ed4f).
+
+## Vérifié sur h97b
+955 tests verts en un passage (catalogue, relevé, intérieurs, références), puis ma-optionen (tous les commits d'App.jsx nommés) et modul-verhalten-f5b-app, verts seuls.
+
+## Ce qui reste
+| Quoi | Cause |
+|---|---|
+| Suite h98 : listes 057 à 176 sur 177 **pas jouées** (fin de l'app, puis les gardes) ; Berlin pas joué | fenêtre fermée ; 000 à 056 jouées, sur trois têtes successives |
+| `lauf4/liens.test.js` **pas mesuré** | n'a pas répondu en 400 s sur cette machine, seul |
+| Rouges sur **h98 seul**, verts sur h97b : innen-real, innen-signale, innen-meldungen, ma-optionen, q6-uebernehmen, motor-id-1217 | bancs recalés sur h97b seulement ; motor-id attend aussi 181000 |
+| ma-optionen et f5b-app : 90 à 220 s seuls | dépassent leur délai quand la machine est chargée |
+
+---
+
 # C2-ROUGES-SUITE (ligne 4) : RÉUNION h96
 
 EN COURS · réunion **h97** sur h96h : `reprise/c2-h97-tete-1223` @ 861c6f03573a8916efbdd8f2d40e9e8a7b593671. Tout est dans `REUNION-H97.md`, section 13:50. Suite entière UTC en route, puis Berlin.

@@ -1,5 +1,16 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
+## PRÊT, lot 18 (Controlling ne saute plus, WhatsApp) : `c4/app-css-buero-1223` @ b3fe9d72945 (contient les lots 1 à 17)
+Base : `c4/app-gesamt-1223` @ 83ebbf8eac0, fusionnée sans conflit. `controlling.js`, `kommunikation.js`. Aucune clé, aucune migration. CSS critique renouvelé. Navigation : rien.
+
+1. **Rentabilität, Kosten-Zuordnung, Kostenmodell, Wirtschaft** : la page sautait de 0,15 (1440), 0,21 (768) et 0,13 (1906) au chargement ; maintenant 0,00 pour les quatre. Même cause, une seule règle.
+2. **WhatsApp** : dans la liste, les noms longs étaient coupés ; ils se lisent en entier. La liste est plus large sur grand écran, le nom passe à la ligne sinon.
+3. **Kommunikation d'A5, clé `komm:reiter_sichtbar_1223` allumée au banc seulement**, regardée à 1440 et 1906, clair mesuré et sombre mesuré : les sept onglets restent au-dessus de Team, rien n'est coupé ni recouvert. À savoir : la bande est tout en haut dans Team (plein écran) et sous l'en-tête sur les autres onglets.
+
+**Image** : `buero-whatsapp-namen-1906-avant-apres.jpg`.
+**Tests** : 214 fichiers, 3411 verts, 4 rouges, les 4 aussi sur la base sans mes lignes : `agenten-szenario-doppelrolle` ①, `a1-wochenplan-lot2` « + Woche », `hint-err-warn-paie` (deux).
+**Pas joué** : la suite entière, Safari, un vrai écran.
+
 ## PRÊT, lot 17 (fenêtres des autres profils, gestes des Anträge) : `c4/app-css-buero-1223` @ 9dd0f065cac (contient les lots 1 à 16)
 Base : `c4/app-gesamt-1223` @ dd285ea2ae1. Aucune clé, aucune migration. CSS critique renouvelé.
 

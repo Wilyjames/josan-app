@@ -1,6 +1,6 @@
 # S1 : « Antrag öffnen » s'ouvre sur la demande
 
-Branche `c4/h98-antrag-oeffnen-1223` @ 5eb013596a0, base `reprise/c2-h98-1223` @ ddf6e4d22f1. Aucune clé, aucune migration, App.jsx pas touché.
+Branche `c4/h98-antrag-oeffnen-1223` @ b951ba61511, avec `c4/h98-konto-1223` @ 509f9aad35b. Aucune clé, aucune migration, App.jsx pas touché.
 
 ## Cause
 Après « Öffnen », l'écran cherche des mots de la carte (lieu, personne, véhicule). Un Schichttausch n'en porte aucun : l'écran restait en haut. La carte connaissait pourtant le numéro de l'Antrag.
@@ -21,9 +21,11 @@ Einsatzleitung, Verwaltung, Geschäftsführung, à 360 et 1440 : 24 ouvertures s
 | Schichttausch | corrigé |
 | Krankmeldung, Urlaub | corrigé |
 | Vorschuss, Ausgleich | aucune carte n'existe dans « Mein digitaler Zwilling » : rien à ouvrir |
-| Tankanfrage (« Anfrage öffnen ») | pas corrigé, ouvre l'écran en haut : le fait ne dit que le nombre |
+| Tankanfrage (« Anfrage öffnen ») | corrigé : la première demande qui attend, 6 sur 6 |
+| « Nachweis öffnen » après « Status der Aufgabe setzen » | correction d'A2 (c3dbb375b9c) réunie, rejouée en Teamleiter et Administrator, 360 et 1440 |
+| « Belege öffnen » | pas corrigé : ouvre l'onglet Anfragen, pas Belege |
 
 ## Tests
-zwillingNeu et les 26 fichiers qui touchent ces lignes : 592 verts en UTC et à Berlin. Rouge : un test de `mz-1218` (MeinZwilling.jsx épinglé), rouge aussi sur la base. `r33-checkin-nur-am-schichttag` aussi. Pas rejoué : la série entière.
+zwillingNeu, Kraftstoff et les tests d'ancres : 3567 verts en UTC et à Berlin. Pas joués : la série entière, 768, sombre. Les 24 ouvertures et « Nachweis öffnen » datent de 828b0eb8b9f, pas rejoués après la Tankanfrage.
 
-À savoir : une carte dont la règle a une ancre (`ENTSCHEIDUNG_ANKER` : Zusagen, LN, Kraftstoff, Beleg) dit « l'app se pose elle-même », mais l'ouverture par l'adresse n'envoie pas l'ancre. Ces écrans s'ouvrent donc en haut. C'est peut-être la cause du défaut d'A2. Pas touché.
+Réglé aussi : une carte dont la règle a une ancre (`ENTSCHEIDUNG_ANKER`) restait à la hauteur de la page quittée. Elle s'ouvre en haut, puis sur sa ligne, puis sur l'ancre si rien d'autre n'est trouvé.
