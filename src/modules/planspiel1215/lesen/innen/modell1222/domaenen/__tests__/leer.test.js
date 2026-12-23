@@ -9,7 +9,7 @@ const TEILE = Object.fromEntries(await Promise.all(NAMEN.map(async (n) => [n, aw
 const rechte = ["finanzen", "rentab", "defizit", "projekte", "ln", "statzuord"], basis = { heute: "2026-12-09", profil: "chefin", rechte };
 const LISTEN = Object.fromEntries(Object.keys(WORT).map((q) => [q, []]));
 const ALLES = { ...LISTEN, rechnreg: { rows: [] }, verwaltung: { dokumente: [], typen: [{ id: "t", name: "Nachweis" }] }, konten: { verwaist: [], doppelt: [], ohneZugang: [] }, belege: { zeilen: [] } };
-const E0 = { baustelle: "Musterhof", monat: "Dezember 2026", kosten: 100, erloes: 50, gewinn: -50, erloesFehlt: false, kostenFehlen: false, urteil: "defizit" };
+const E0 = { baustelle: "Musterhof", zeitraum: "Jahr 2026", kosten: 100, erloes: 50, gewinn: -50, erloesFehlt: false, kostenFehlen: false, urteil: "defizit" };
 const P0 = { id: "p1", titel: "Projekt Muster", baustellen: ["Musterhof"], jahr: "2026", vertrag: { gesamt: 1000, quote: 0.5, stufe: "ok", stundenIst: 10 }, gebucht: true, erloesFehlt: true, kostenFehlen: false, urteil: "unbekannt" };
 const geld = (mehr) => finanzen.modell({ ...basis, gelesen: { ...ALLES, baustellen: [{ id: "b1", name: "Musterhof" }], ...mehr } });
 
@@ -38,12 +38,15 @@ describe("Finanzen : les pièces ne se contredisent plus", () => {
     const da = geld({ wirtschaft: [P0], ergebnisse: [{ ...E0, erloesFehlt: true, urteil: "unbekannt", gewinn: null }] }).objekte.filter((x) => x.stufe === "ohne_rechnung");
     expect(da.map((x) => x.id)).toEqual(["ergebnis:b1"]);
   });
-  it("des coûts sans Baustelle ou un projet incomplet : « Kosten vollständig » n'est pas coché, et le mot le dit", () => {
+  it("un coût dont la Baustelle manque : « Kosten vollständig » n'est pas coché ; une proposition en attente est déjà comptée", () => {
     const kosten = (m) => m.objekte.find((x) => x.id === "ergebnis:b1").bedingungen.find((b) => b.id === "kosten").zustand, grund = (m) => m.objekte.find((x) => x.id === "ergebnis:b1").grund;
     expect(kosten(geld({ ergebnisse: [E0] }))).toBe("ok");
-    const offen = geld({ ergebnisse: [E0], kostenOffen: [{ id: "k1" }, { id: "k2" }] });
-    expect(kosten(offen)).toBe("ohne"); expect(grund(offen)).toContain("2 Kostenposten sind noch keiner Baustelle zugeordnet");
-    const lueckig = geld({ ergebnisse: [E0], wirtschaft: [{ ...P0, kostenFehlen: true }] });
-    expect(kosten(lueckig)).toBe("offen"); expect(grund(lueckig)).toContain("Kosten des Projekts unvollständig");
+    const offen = geld({ ergebnisse: [E0], kostenOffen: [{ id: "k1", ziel: "fehlt" }, { id: "k2", ziel: "fehlt" }, { id: "k3", ziel: "alle" }] });
+    expect(kosten(offen)).toBe("ohne"); expect(grund(offen)).toContain("2 Kostenposten haben noch keine Baustelle");
+    expect(kosten(geld({ ergebnisse: [E0], kostenOffen: [{ id: "k3", ziel: "alle" }] }))).toBe("ok");
+  });
+  it("sans Erlös : « Rechnung fehlt », jamais « Baustelle im Minus » (le mot de l'écran Rentabilität)", () => {
+    const o = geld({ ergebnisse: [{ ...E0, erloesFehlt: true, erloes: 0, urteil: "defizit_vermutet" }] }).objekte.find((x) => x.id === "ergebnis:b1");
+    expect(o.stufe).toBe("ohne_rechnung"); expect(o.zustand).toBe("offen"); expect(o.grund).toContain("noch keine Rechnung"); expect(o.grund).not.toMatch(/Defizit/);
   });
 });

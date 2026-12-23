@@ -39,7 +39,8 @@ async function schluessel(k, leer = null) {
   return (aus.gefallen && v == null) || !S.frischGelesen(k) || F.leseFehlerFuer(k) ? null : v ?? leer;
 }
 const monatVon = (tag) => ({ art: "monat", von: `${tag.slice(0, 7)}-01`, bis: `${tag.slice(0, 7)}-${String(new Date(Date.UTC(+tag.slice(0, 4), +tag.slice(5, 7), 0)).getUTCDate()).padStart(2, "0")}` });
-const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+/** La période sur laquelle les écrans « Rentabilität », « Wirtschaft » et « Kosten-Zuordnung » s'ouvrent (statistik/logic.js#gemerktePeriode) : l'année en cours. */
+const jahrVon = (tag) => ({ art: "jahr", von: `${tag.slice(0, 4)}-01-01`, bis: `${tag.slice(0, 4)}-12-31` });
 
 /** Les lectures réelles (celles des écrans). Injectables, une à une, pour les bancs. */
 export const W3_LESER = Object.freeze({
@@ -90,9 +91,9 @@ async function planAus(quellen) {
 const dSicher = (f) => { try { return f(); } catch { return null; } };
 
 /** La Rentabilität lue → le verdict de chaque Baustelle, par les règles de l'écran Wirtschaft. */
-async function ergebnisse(w, monat) {
+async function ergebnisse(w, zeitraum) {
   const W = await import("../../statistik/wirtschaft.js");
-  return w ? A.ergebnisseAuszug(w.rent, w.rechnungen, { stufen: W.erloesStufenJeBaustelle, luecken: W.lueckenJeBaustelle, vollstaendigkeit: W.vollstaendigkeit, urteil: W.defizitUrteil, monat }) : null;
+  return w ? A.ergebnisseAuszug(w.rent, w.rechnungen, { stufen: W.erloesStufenJeBaustelle, luecken: W.lueckenJeBaustelle, vollstaendigkeit: W.vollstaendigkeit, urteil: W.defizitUrteil, zeitraum }) : null;
 }
 
 /** Une source → sa lecture. `c` : le contexte d'UN appel (les lectures communes n'y partent qu'une fois). */
@@ -111,7 +112,7 @@ const LADEN = {
   async abwesenheiten(c) { const p = await c.plan().catch(() => null); return A.abwesenheitenAuszug(await c.L.schluessel("state:antraege", []), p ? p.idVonName : undefined); },
   rechnreg: (c) => c.L.rechnreg(),
   async ergebnisse(c) {
-    return ergebnisse(await c.statistik(), `${MONATE[+c.tag.slice(5, 7) - 1]} ${c.tag.slice(0, 4)}`);
+    return ergebnisse(await c.statistik(), `Jahr ${c.tag.slice(0, 4)}`);
   },
   // M.7 : par projet — LE calcul de la Wirtschaft (wirtschaftLesen1222.js), un seul pour toute la ville. Sans l'écran des coûts, les coûts ne sont pas lus
   async wirtschaft(c) { return A.wirtschaftAuszug(await c.L.wirtschaft({ heute: c.tag, kosten: darfInnen(c.rechte, W3_ANSICHTEN.ergebnisse) })); },
@@ -138,8 +139,10 @@ const LADEN = {
     if (!w) return Array.isArray(c.quellen.weeks) && g ? [] : null;
     const [conf, conf2, wa, erinner] = await Promise.all(["state:conf", "state:conf2", "state:wa", "state:erinner"].map((x) => c.L.schluessel(x, {})));
     if (!conf || !conf2 || !wa) return null;
-    const [K, R] = await Promise.all([import("../../../lib/schichtKern.js"), import("../../bestaetigung/rueck.js")]);
-    return A.unbestaetigtAuszug(R.unbestaetigteZeilen(w, K.wochenStatusOhnePaie(w, conf, conf2), { waState: wa, erinnerungen: erinner || {}, jetzt: new Date(c.jetzt) }));
+    const [K, R] = await Promise.all([import("../../../lib/schichtKern.js"), import("../../bestaetigung/rueck.js")]), status = K.wochenStatusOhnePaie(w, conf, conf2);
+    // un vieux refus que seule la copie du plan (avec la paie) peut juger : l'écran le compte, la ville le montre comme « noch zu prüfen », jamais comme absent
+    const alt = K.weekEinsaetzeOhnePaie(w).filter((e) => (status.get(e.id) || {}).st === K.NICHT_GELESEN_STATUS);
+    return A.unbestaetigtAuszug(R.unbestaetigteZeilen(w, status, { waState: wa, erinnerungen: erinner || {}, jetzt: new Date(c.jetzt) }), alt, K.weekEinsaetzeOhnePaie(w));
   },
   verwaltung: async (c) => { const v = await c.verwaltung(); return v ? { typen: v.typen, dokumente: v.dokumente } : null; },
   schulungen: async (c) => { const v = await c.verwaltung(); return v && Array.isArray(v.schulungen) ? v.schulungen : null; },
@@ -193,7 +196,7 @@ export async function innenW3Quellen1222(domaene, quellen, { rechte = null, prof
   const L = { ...W3_LESER, ...(leser || {}) }, merk = new Map();
   const einmal = (name, f) => () => { if (!merk.has(name)) merk.set(name, Promise.resolve().then(f)); return merk.get(name); };
   const spanne = tag ? monatVon(tag) : null;
-  const c = { domaene, quellen, rechte, profil, kw: g || null, tag: h || tag, jetzt, L, plan: einmal("plan", () => planAus(quellen)), statistik: einmal("statistik", () => (spanne ? L.statistik(spanne) : null)), projekte: einmal("projekte", () => (spanne ? L.projekte(spanne) : null)),
+  const c = { domaene, quellen, rechte, profil, kw: g || null, tag: h || tag, jetzt, L, plan: einmal("plan", () => planAus(quellen)), statistik: einmal("statistik", () => (tag ? L.statistik(jahrVon(tag)) : null)), projekte: einmal("projekte", () => (spanne ? L.projekte(spanne) : null)),
     verwaltung: einmal("verwaltung", () => L.verwaltung()), stammdaten: einmal("stammdaten", () => L.schluessel("app:stammdaten")) };
   const namen = [...new Set(W3_QUELLEN[domaene])], neu = {};
   const werte = await Promise.all(namen.map((n) => {

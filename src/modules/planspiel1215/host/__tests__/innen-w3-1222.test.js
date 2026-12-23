@@ -136,7 +136,7 @@ describe("les lectures W3", () => {
     expect(JSON.stringify(a)).not.toMatch(/@|geheim/);
     const L = leser(), c = vertrag(chefin(await lies("chefin", "chefin", L)));
     expect(c.objekte.map((o) => o.stufe)).toEqual(expect.arrayContaining(["entscheidung", "geld", "qualitaet", "signal"]));
-    expect(L.statistik.mock.calls.map(([x]) => x.art).sort()).toEqual(["monat"]); expect(L.verwaltung).toHaveBeenCalledTimes(1); expect(L.projekte).toHaveBeenCalledTimes(1);
+    expect(L.statistik.mock.calls.map(([x]) => x.art).sort()).toEqual(["jahr"]); expect(L.verwaltung).toHaveBeenCalledTimes(1); expect(L.projekte).toHaveBeenCalledTimes(1);
   });
   it("sans l'écran : rien n'est lu ; lecture tombée : « nicht gelesen », jamais 0", async () => {
     const L = leser(), m = finanzen(await lies("finanzen", "material", L));

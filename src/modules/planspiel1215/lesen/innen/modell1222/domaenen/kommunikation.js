@@ -70,13 +70,13 @@ const vonMa = (k, m) => objekt({
 
 /** Quelqu'un n'a pas encore répondu à son plan (l'écran « Bestätigungen »). */
 function bestaetigung(k, z) {
-  const wer = k.wer(z.maId, z.wer) || "Mitarbeiter", n = z.abgesagt, sch = (x) => mehrzahl(x, "Schicht", "Schichten");
+  const wer = k.wer(z.maId, z.wer) || "Mitarbeiter", n = z.abgesagt, u = z.unklar || 0, sch = (x) => mehrzahl(x, "Schicht", "Schichten");
   return objekt({
     id: `bestaetigung:${z.id}`, art: "nachricht", name: `Bestätigung von ${wer}`, stufe: "frage", zustand: n || z.vorbei ? "blockiert" : "offen",
-    grund: [n ? `${sch(n)} abgesagt, Ersatz fehlt` : null, z.wartend ? `${sch(z.wartend)} noch nicht bestätigt` : null, !n && z.vorbei ? `Antwort war fällig am ${deDatum(z.bis)}` : null, !z.gesendet && z.wartend ? "Plan noch nicht gesendet" : null],
-    verantwortlich: n || !z.gesendet ? "Einsatzleitung" : wer, frist: z.bis || null, links: [k.sieht(z.maId) && z.maId && `mitarbeiter:${z.maId}`],
-    bedingungen: [bedingung("gesendet", "Plan gesendet", !!z.gesendet), bedingung("antwort", "Alle Schichten bestätigt", n ? "blockiert" : false)],
-    fuenf: { geplant: `${sch(z.gesamt)} in dieser Woche`, getan: z.gesendet ? `Plan gesendet am ${deDatum(z.gesendet)}` : null, beweise: `${z.gesamt - z.wartend - n} von ${sch(z.gesamt)} bestätigt` },
+    grund: [n ? `${sch(n)} abgesagt, Ersatz fehlt` : null, z.wartend ? `${sch(z.wartend)} noch nicht bestätigt` : null, u ? `${sch(u)} mit alter Absage, noch zu prüfen` : null, !n && z.vorbei ? `Antwort war fällig am ${deDatum(z.bis)}` : null, !z.gesendet && z.wartend ? "Plan noch nicht gesendet" : null].filter(Boolean),
+    verantwortlich: n || u || !z.gesendet ? "Einsatzleitung" : wer, frist: z.bis || null, links: [k.sieht(z.maId) && z.maId && `mitarbeiter:${z.maId}`],
+    bedingungen: [bedingung("gesendet", "Plan gesendet", z.gesendet ? true : u && !z.wartend ? null : false), bedingung("antwort", "Alle Schichten bestätigt", n ? "blockiert" : false)],
+    fuenf: { geplant: `${sch(z.gesamt)} in dieser Woche`, getan: z.gesendet ? `Plan gesendet am ${deDatum(z.gesendet)}` : null, beweise: `${z.gesamt - z.wartend - n - u} von ${sch(z.gesamt)} bestätigt` },
     gesten: [k.geste("bestaetigung", "Bestätigungen öffnen", "unbest")],
   });
 }
