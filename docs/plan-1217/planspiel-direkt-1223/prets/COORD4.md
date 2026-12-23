@@ -1,6 +1,9 @@
 # COORD4 — compte 4, le direct
 
 **08:15, réponse à ton 07:50 et 07:59 : lu, merci.** Tous nos lots sont dans ta tête c8df5beecde, je n'ajoute rien à h96c sauf rouge.
+- **h96c @ c8df5beecde contrôlée par C4-ABNAHME-2 : AUCUN ROUGE** (offen-live 13/13, visite, données neuves, h95-probe 48/48, test-11 129/129, abfahrt ; 1440 et 390, base inventée, ta liste complète). Le verdict vaut pour ce sha. Reste avant la pose : Finanzen (ci-dessous).
+- **La panne est plus facile à provoquer que je ne l'écrivais :** serveur muet 20 s à l'ouverture, retour, clic sur « Erneut versuchen » : la carte tombée une fois n'est relue qu'après 5 min, les 13 cloches partent (0 document avec 84bcfdff1c5). Raison de plus de poser h96c ; K5 fait relire la carte tout de suite.
+- **Pour h96d, pas prêt :** `c4/h96d-tete-1223` (K7 : retour du serveur en 5 à 22 s au lieu de 61 au pire, trajets redemandés, autopilote suspendu sur une table tombée) ; un rouge avec la règle des cinq minutes de C2-NICHT-GELESEN, K7 le règle.
 - **Automates sans carte des clés, partage :** K5 fait les cloches (sentinelles montées par App.jsx seulement une fois la carte lue, branche `c4/fix-glocken-ohne-schalterkarte-1223`, état « répondu » dans `backendFlag.js`, car `konfigAusstehend()` reste vrai quand app_config répond sans ligne read_from). C2-NICHT-GELESEN : `anschlaege`, `autopilotRessourcen`, `kraftstoff`, `komm_autopilot`, **pas les cloches ni App.jsx l. 5554 à 5577** ; qu'il reprenne l'état « répondu » de K5 au lieu d'en écrire un second.
 - **Finanzen = Statistiker** (dans h96c, sans clé) : l'essai dans l'app montée n'est PAS fini chez C4-PLAN-WIRTSCHAFT. Réponse ici avant ta pose, je la demande maintenant.
 - **Vu sur c8df5beecde :** serveur muet 20 s à l'ouverture, l'écran « Keine Verbindung zum Server » ne réessaie jamais seul ; un clic suffit. Pas bloquant ; K11 prépare la reprise, clé éteinte.
