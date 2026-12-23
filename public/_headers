@@ -103,3 +103,79 @@
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# 23.12.2026 · LE PLANSPIEL EN DIRECT VIT DANS UN CADRE DE L'APP (src/modules/planspielFassung/host). Ses deux pages seulement, direkt.html et
+#  stadt.html, se laissent encadrer, et par NOUS seulement : frame-ancestors 'self' (tout le reste garde 'none' et DENY). « ! » retire
+#  l'en-tête du bloc /* (sinon Cloudflare joint les deux et la plus sévère gagne). La page n'appelle aucun serveur : connect-src 'self'.
+/planspiel-fassung/direkt*
+  ! Content-Security-Policy
+  ! X-Frame-Options
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests
+  X-Frame-Options: SAMEORIGIN
+
+/planspiel-fassung/stadt*
+  ! Content-Security-Policy
+  ! X-Frame-Options
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests
+  X-Frame-Options: SAMEORIGIN
+
+# =============================================================================
+#  PLANSPIEL-FASSUNG — 23.12.2026
+# =============================================================================
+#  `/planspiel-fassung/` est une page statique a elle (public/planspiel-fassung/) :
+#  son CODE seulement, jamais ses donnees (table planspiel_fassung, lue avec la
+#  session par le passage /planspiel-fassung-laden).
+#
+#  . Les fichiers a nom empreinte (ps-<empreinte>.js / .css, kern-<empreinte>.js,
+#    stadt-<empreinte>.webp, umland-<empreinte>.webp) ne changent jamais sous le
+#    meme nom : cache long.
+#    Un seul `*` par regle, et aucune regle ne recouvre l'autre (Cloudflare
+#    JOINT les valeurs d'un meme en-tete quand deux regles s'appliquent).
+#  . La page et `version.json` portent le nom des fichiers du moment : ils sont
+#    revalides a chaque visite, pour qu'une nouvelle version se voie tout de
+#    suite. `/planspiel-fassung/index.html` est rendu sous `/planspiel-fassung/`
+#    (redirection de la plateforme) : les deux adresses sont nommees.
+#
+#  Le bloc `/*` n'est pas modifie : la CSP et les en-tetes de securite
+#  s'appliquent a toutes les autres pages ; celle-ci a la sienne, ci-dessus.
+# =============================================================================
+
+/planspiel-fassung/ps-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/planspiel-fassung/kern-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/planspiel-fassung/stadt-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/planspiel-fassung/umland-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/planspiel-fassung/
+  Cache-Control: no-cache
+
+/planspiel-fassung/index.html
+  Cache-Control: no-cache
+
+/planspiel-fassung/version.json
+  Cache-Control: no-cache
+
+# direkt.html et ses cadres (h96) : les fichiers a empreinte en cache long, les pages revalidees
+/planspiel-fassung/direkt-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/planspiel-fassung/buehne-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/planspiel-fassung/direkt.html
+  Cache-Control: no-cache
+
+/planspiel-fassung/direkt
+  Cache-Control: no-cache
+
+/planspiel-fassung/stadt.html
+  Cache-Control: no-cache
+
+/planspiel-fassung/stadt
+  Cache-Control: no-cache

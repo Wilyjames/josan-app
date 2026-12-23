@@ -142,7 +142,7 @@ export async function innenW1Quellen(domaene, basis, { rechte = null, profil = n
   if (!innenModellAn(an) || !Object.prototype.hasOwnProperty.call(W1_QUELLEN, domaene) || !istObj(basis)) return basis;
   const R = Array.isArray(rechte) ? rechte : [];
   if (!["plan", "ln", "berichte", "projekte"].some((v) => R.includes(v))) return basis;
-  const namen = W1_QUELLEN[domaene].filter((n) => !Array.isArray(basis[n]) && (n === "kontoMa" || Array.isArray(basis.weeks)));
+  const namen = W1_QUELLEN[domaene].filter((n) => typeof lesen[n] === "function" && !Array.isArray(basis[n]) && (n === "kontoMa" || Array.isArray(basis.weeks)));
   const sicher = (f) => Promise.resolve().then(f).then((v) => (Array.isArray(v) ? v : null), () => null);
   const [d, ...werte] = await Promise.all([Promise.resolve().then(() => darf(profil)).then((v) => (istObj(v) ? v : null), () => null), ...namen.map((n) => sicher(() => lesen[n](basis, R, profil)))]);
   const out = { ...basis, quellenAm: { ...(istObj(basis.quellenAm) ? basis.quellenAm : {}) } };

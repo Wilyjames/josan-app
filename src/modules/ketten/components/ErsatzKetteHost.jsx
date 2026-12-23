@@ -60,7 +60,7 @@ export default function ErsatzKetteHost({
   // tâches se nomme selon la chaîne (« Aufnahme starten »…). Défaut : celui
   // de la fin de chantier, inchangé.
   oeffnenLabel = "Abschluss vorbereiten",
-  darfEingeplant = null, onWoche = null, onSchliessen = null, toast = null,
+  darfEingeplant = null, onWoche = null, onNachziehen = null, onSchliessen = null, toast = null,
   // AUD-D06-G2-006 (04.11.2026) : les déclarations de disponibilité que le Planungsassistent lit
   // déjà (state:verf) — sans elles chaque candidat restait « nicht bewertet · Quelle nicht gelesen ».
   verfuegbarGelesen = false, meldung = null,
@@ -212,6 +212,9 @@ export default function ErsatzKetteHost({
       const ort = { block: k.block, tag: k.tag, pi: k.pi };
       const nachher = (r.ergebnis && r.ergebnis.nachher) || null;
       onWoche(r.woche, { ort, nachher, uebernehmen: (w) => ersatzZelleUebernehmen(w, r.woche, ort, nachher) });
+      // 22.12.2026 (AU-8.2) : la case ne suffit pas. La réponse porte aussi ce qu'un collègue avait changé avant le geste ;
+      // l'écran resté sans lui le défaisait à l'enregistrement suivant. `woche` est la semaine partie avec le geste.
+      if (typeof onNachziehen === "function") onNachziehen(woche, r.woche);
     }
     return true;
   };

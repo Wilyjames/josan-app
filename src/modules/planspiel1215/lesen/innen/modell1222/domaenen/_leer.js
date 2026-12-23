@@ -9,7 +9,7 @@ export const LEER = Object.freeze({
   finanzen: { vertrag: ["Hier liegt kein Projekt.", "wirtschaft"], ohne_rechnung: ["Keine erbrachte Leistung ohne Rechnung gefunden.", "ergebnisse", "wirtschaft"], offen: ["Keine Zahlung wird erwartet.", "rechnreg"], ueberfaellig: ["Keine Zahlung ist überfällig.", "rechnreg"],
     bezahlt: ["Keine bezahlte Rechnung aus dieser Woche.", "rechnreg"], abgeschlossen: ["Kein Storno und keine Gutschrift aus dieser Woche.", "rechnreg"], defizit: ["Kein Minus festgestellt.", "ergebnisse", "wirtschaft"] },
   kommunikation: { ungelesen: ["Keine ungelesene Nachricht.", "post", "postfach", "vonMitarbeitern"], frage: ["Hier wartet niemand auf eine Antwort.", "post", "postfach", "unbestaetigt", "antraege", "abwesenheiten", "meldungen"], aufgabe: ["Keine Aufgabe ist offen.", "post", "antraege"],
-    erledigt: ["Nichts Erledigtes aus dieser Woche.", "post", "postfach"] },
+    erledigt: ["Hier ist nichts Erledigtes aus der letzten Zeit.", "post", "postfach", "antraege", "rueckzug"] },
   verwaltung: { empfang: ["Kein Eintritt und kein Austritt in dieser Woche.", "personen"], ungeprueft: ["Hier wartet kein Dokument auf eine Prüfung.", "verwaltung"], gueltig: ["Hier liegt kein gültiges Dokument.", "verwaltung"], bald: ["Hier läuft in den nächsten 30 Tagen nichts ab.", "verwaltung"],
     woche: ["Hier läuft in dieser Woche nichts ab.", "verwaltung"], abgelaufen: ["Hier ist kein Dokument abgelaufen.", "verwaltung"] },
   qm: { vorher: ["Keine Einweisung, Schulung oder Audit-Mappe ist offen.", "einweisungen", "schulungen", "auditmappen"], festgestellt: ["Keine neue Abweichung und kein offener Unfall.", "abweichungen", "unfaelle"], bewertet: ["Keine Abweichung wartet auf eine Maßnahme.", "abweichungen"],

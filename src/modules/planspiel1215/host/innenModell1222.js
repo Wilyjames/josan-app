@@ -28,7 +28,7 @@ export const PROFIL_ORT = Object.freeze({ fuhrpark: "fuhrpark", unterkunft: "unt
 
 /** Les signaux de la personne connectée (sa Glocke), par la lecture de W3 ; illisible : null. */
 async function signaleLesen(quellen, opt) {
-  try { const { rechte, profil, heute, kw, an, selbst } = opt; return signaleModell({ gelesen: await innenW3Quellen1222("signale", quellen, { rechte, profil, heute, kw, an, leser: opt.leser || null }), heute, kw, rechte, profil, selbst }); } catch { return null; }
+  try { const { rechte, profil, heute, kw, an, selbst } = opt; return signaleModell({ gelesen: await innenW3Quellen1222("signale", quellen, { rechte, profil, heute, kw, an, leser: opt.leser || null, merk: opt.merk || null }), heute, kw, rechte, profil, selbst }); } catch { return null; }
 }
 /** Le moteur et ses pièces (./plan1222/motor, C2-PLAN-MOTOR) : ce que la ville a déjà lu (`opt.stadt`) est repris, les écrans viennent par la même porte,
  *  sans bâtiment (rien ne revient ici). { modell, zimmer } ; illisible : null, les pièces le disent. `opt.motor` : la porte des bancs. */

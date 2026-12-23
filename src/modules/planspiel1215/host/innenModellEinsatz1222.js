@@ -82,7 +82,7 @@ async function durchfuehrungLesen(q, rechte) {
 const nachweiseLesen = async (q) => (await import("./nachweisGilt1223.js")).nachweisLesen({ weeks: q.weeks, mitarbeiter: q.mitarbeiter });
 
 /** Toutes les lectures, puis le modèle. `jeLaden`, `sperrenLaden`, `regeln` : les portes des bancs. null = rien de lisible (la vue d'hier). */
-export async function einsatzModellLesen(basis, { profil = null, heute = null, kw = null, rechte = null, an, jeLaden = innenQuellenJe, sperrenLaden = innenSperren1220, regeln = REGELN, freigabe = freigabeLesen, durchLesen = durchfuehrungLesen, nachweisLesen = nachweiseLesen, uhr = uhrVon(heute) } = {}) {
+export async function einsatzModellLesen(basis, { profil = null, heute = null, kw = null, rechte = null, an, jeLaden = innenQuellenJe, sperrenLaden = innenSperren1220, regeln = REGELN, freigabe = freigabeLesen, durchLesen = durchfuehrungLesen, merk = null, nachweisLesen = merk ? (q) => merk.w1.nachweise(q, rechte, profil) : nachweiseLesen, uhr = uhrVon(heute) } = {}) {
   const q = istObj(basis) ? basis : {};
   const je = async (domaene, ansichten) => { try { const r = await jeLaden(domaene, q, { mod: { ANSICHTEN: ansichten }, rechte, an, profil }); return istObj(r) ? r : {}; } catch { return {}; } };
   const [sp, fu, fg, un, kr, P, FR, durch, nachweise] = await Promise.all([

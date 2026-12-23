@@ -60,10 +60,18 @@ export function vertraegeAus(projekte, bild) {
 }
 /** Les heures qui restent dans le contrat, par Baustelle. Une Baustelle portée par plusieurs contrats ne se partage pas au jugé : elle est omise. */
 export function huellenAus(vertrag) {
-  const n = new Map(), aus = {}
-  for (const v of vertrag) for (const b of new Set(v.bs)) n.set(b, (n.get(b) || 0) + 1)
-  for (const v of vertrag) if (v.sollG != null && v.ist != null) for (const b of v.bs) if (n.get(b) === 1) aus[b] = { restMinuten: Math.round((v.sollG - v.ist) * 60), quelle: 'Vertrag ' + v.t }
+  const n = new Map(), aus = {}, gleich = (b) => txt(b).replace(/\s+/g, ' ').toLowerCase()   // « Probe Nord » et « probe nord  » : le même chantier
+  for (const v of vertrag) for (const b of new Set(v.bs.map(gleich))) n.set(b, (n.get(b) || 0) + 1)
+  for (const v of vertrag) if (v.sollG != null && v.ist != null) for (const b of v.bs) if (n.get(gleich(b)) === 1) aus[b] = { restMinuten: Math.round((v.sollG - v.ist) * 60), quelle: 'Vertrag ' + v.t }
   return aus
+}
+
+/** Ce que la lecture économique n'a pas pu lire (elle avale ses pannes et rend quand même une image). `plan` : 'leer' quand il n'existe encore aucune semaine.
+ *  Sans le droit aux montants, Kosten et Rechnungsausgang ne sont pas lus exprès : ce n'est pas une panne. */
+export function wirtschaftFehlt(bild, { sicht = true, plan = '' } = {}) {
+  const q = (bild && bild.quellen) || {}, fehlt = (n) => q[n] === false, ng = (n) => `${n}: nicht gelesen`, w = Number(bild && bild.wochenFehlen) || 0, leer = fehlt('Wochenplan') && plan === 'leer'
+  return [leer ? 'Wochenplan: noch keine Woche angelegt' : fehlt('Wochenplan') && ng('Wochenplan'), !fehlt('Wochenplan') && w > 0 && `${w} ${w === 1 ? 'Woche' : 'Wochen'} des Wochenplans: nicht gelesen`,
+    sicht && !leer && fehlt('Kosten') && ng('Kosten der Baustellen'), sicht && fehlt('Rechnungsausgang') && ng('Rechnungsausgang'), fehlt('Nachträge') && ng('Nachträge')].filter(Boolean)
 }
 
 const summe = (paare, ohne) => {

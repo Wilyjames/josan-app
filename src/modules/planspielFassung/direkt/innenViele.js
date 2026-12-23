@@ -37,9 +37,10 @@ export function atemNeu(ms = 12) {
 
 /**
  * Lit les sources de `domaene` une fois. → { lies(ziel, { kw }) } : le même résultat que innenLesen({ domaene, ziel }, …).
+ * `merk` : la mémoire du passage (host/leseMerk1223.js), partagée avec « bau » ; sans elle, tout est relu.
  * @param {string} domaene 'baustelle' | 'mitarbeiter'
  */
-export async function innenViele(domaene, { profil = null, heute = null, q = null, quellen = null, an = schalterAn, uhr } = {}) {
+export async function innenViele(domaene, { profil = null, heute = null, q = null, quellen = null, an = schalterAn, merk = null, uhr } = {}) {
   if (!VIELE_DOMAENEN.includes(domaene)) throw new Error('innenViele: ' + domaene)
   if (!I.innenDomaeneAn(domaene, an)) return { lies: async () => ({ art: 'aus', domaene }) }
   const mod = await I.INNEN_MODULE[domaene](), f = mod[Object.keys(mod).find((k) => /^lesenInnen/.test(k))]
@@ -48,7 +49,7 @@ export async function innenViele(domaene, { profil = null, heute = null, q = nul
     await innenListenBaustelle(domaene, await innenListenQuellen(domaene, await innenQuellenJe(domaene, basis, { mod, rechte, an, profil }), { rechte, an }), { rechte, an }), { an }),
   { basis, rechte, profil, heute, an }), { an, codes: mod.SIGNALE })
   const mitModell = innenModellAn(an)
-  const [w1, gelesen] = mitModell ? await Promise.all([W1_MODELLE[domaene](), innenW1Quellen(domaene, qq, { rechte, profil, an }).then((b) => planStandQuellen(domaene, b, { rechte, an }))]) : [null, null]
+  const [w1, gelesen] = mitModell ? await Promise.all([W1_MODELLE[domaene](), innenW1Quellen(domaene, qq, { rechte, profil, an, ...(merk ? { lesen: merk.w1 } : {}) }).then((b) => planStandQuellen(domaene, b, { rechte, an }))]) : [null, null]
   const namen = namenNachRecht(profil, { an }) ?? PLANSPIEL_PROFILE.includes(profil)
   async function lies(ziel, { kw = null } = {}) {
     const e = { art: 'innen', domaene, leser: null, anker: null, filter: null, ziel, hinweis: null }

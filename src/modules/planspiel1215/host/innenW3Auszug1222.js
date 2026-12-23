@@ -56,7 +56,7 @@ export function antraegeAuszug(roh) {
   return liste(roh.antraege).filter((a) => txt(a.id) && !a.geloescht && !PAIE_ANTRAG.test(txt(a.typ))).map((a) => {
     const r = istObj(a.schichtRef) ? a.schichtRef : null;
     return { id: txt(a.id), mitarbeiterId: txt(a.mitarbeiterId) || null, name: txt(a.name) || null, typ: txt(a.typ), status: txt(a.status), zielMitarbeiterId: txt(a.zielMitarbeiterId) || null, zielName: txt(a.zielName) || null,
-      kollegeAntwort: a.kollegeAntwort === "ja" || a.kollegeAntwort === "nein" ? a.kollegeAntwort : null, createdAt: tag(a.createdAt), anhang: !!txt(a.dateiId), einweisungBestaetigt: !!a.einweisungBestaetigt,
+      kollegeAntwort: a.kollegeAntwort === "ja" || a.kollegeAntwort === "nein" ? a.kollegeAntwort : null, createdAt: tag(a.createdAt), umgesetztAm: tag(a.umgesetztAm), anhang: !!txt(a.dateiId), einweisungBestaetigt: !!a.einweisungBestaetigt,
       schichtRef: r ? { weekTag: r.weekTag, block: r.block, tag: r.tag, pi: r.pi, datum: tag(r.datum) } : null };
   });
 }
