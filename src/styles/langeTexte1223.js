@@ -12,8 +12,8 @@ export const LANGE_TEXTE_1223_CSS = `
 .shell .content .kf-chip.kf-chip{padding-block:.1875rem;line-height:1.3;height:auto}
 .shell .content td>.kf-chip.kf-chip{border-radius:var(--r-m)}
 .shell .content .mat-verf .kf-item-h>.linkbtn{height:auto;margin:0;justify-content:flex-start;text-align:start;gap:var(--sp-2)}
-.shell .dispo-cockpit .drow>.b.w150{flex:1 1 9.375rem}
-.shell .rf-lohn-monat .drow>.b.w150{flex:0 1 26rem;width:auto}
+@media (min-width:641px){.shell .dispo-cockpit .drow>.b.w150{flex:1 1 9.375rem}}
+@media (min-width:641px){.shell .rf-lohn-monat .drow>.b.w150{flex:0 1 26rem;width:auto}}
 .shell .vw-tbl td>.linkbtn{white-space:nowrap}
 .shell .stk .sec-h .st-sortl{white-space:nowrap;flex:0 0 auto}
 .shell .sec-h>.sec-n+.sec-t:last-child{flex-basis:0}
@@ -23,9 +23,9 @@ export const LANGE_TEXTE_1223_CSS = `
 .shell .rf-komm-wa .wax-list>.wax-row{flex:0 0 auto}
 .shell .rf-komm-wa .wax-tag{white-space:nowrap;flex:0 0 auto}
 /* longs noms : la colonne du nom d'abord, les pastilles sur plusieurs lignes sans coins ovales */
-.shell .content .tbl.loehne tbody td.b:first-child{min-width:11rem}
+.shell .content .tbl.loehne:not(.tbl-karten) tbody td.b:first-child{min-width:11rem}
 .shell .content .stamm-mitarbeiter .ma-name-feld>.inp{min-width:min(24rem,60vw)}
-.shell .content tr[data-anker="fzbedarf-zeile"]>td:nth-child(2){min-width:15rem}
+@media (min-width:1025px){.shell .content .tbl.loehne tbody td.b:first-child{min-width:11rem}.shell .content tr[data-anker="fzbedarf-zeile"]>td:nth-child(2){min-width:15rem}}
 .shell .wis-rang-t,.shell .wis-rang-b{font-size:var(--fs-sm)}
 .shell .rf-komm-wa .wax-tagz>.btn-ghost{white-space:nowrap;flex:0 0 auto}
 .shell .rf-komm-wa .conf-badge{white-space:nowrap;flex:0 0 auto}
@@ -35,10 +35,9 @@ export const LANGE_TEXTE_1223_CSS = `
 .shell .stk .tbl.tbl-karten tbody td.b:first-child{min-width:12rem}
 .shell .content .kf-lt.stk.stk.stk .sec-b>.drow>.wchip.wchip{border-radius:var(--r-m)}
 .shell .content .kf-lt.stk.stk.stk .tbl-karten td>.wchip.wchip{border-radius:var(--r-m);white-space:normal}
-.shell .wb-bilanz .dayblk>.drow>.b.w150{flex:0 0 15rem;width:auto}
+@media (min-width:641px){.shell .wb-bilanz .dayblk>.drow>.b.w150{flex:0 0 15rem;width:auto}}
 .shell .content .mat-verf.mat-verf>.sec>.sec-h>.sec-t{font-size:var(--fs-md);letter-spacing:.02em}
 .shell .dz-tabelle td:first-child{white-space:nowrap}
-.shell .content .dz-tabelle .tbl>tbody>tr>td.b{overflow-wrap:anywhere}
 .shell .content .dz-tabelle .tbl>*>tr>:last-child{border-inline-start:1px solid var(--linie-weich)}
 .shell .tb-mzf .tb-mzf-neben{align-items:start}
 /* ② rien ne se touche */
@@ -58,6 +57,9 @@ export const LANGE_TEXTE_1223_CSS = `
 .shell .uk-karte>.uk-kopf+.warnrow{margin-top:var(--sp-2)}
 /* ③ tablette : une colonne au lieu de deux trop étroites, 44 px pour le doigt */
 @media (max-width:1024px){
+ .shell .content .rf-komm-wa .wax-tagz{gap:var(--sp-2)}
+ .shell .content .rf-komm-wa .wax-tagz>:is(.wax-tagn,.wax-tagst){min-width:0;flex:0 1 auto;width:auto}
+ .shell .content .rf-komm-wa .wax-tagz>.wax-tagn{flex:0 0 5.5rem}
  .shell .antrag-row>.antrag-btns{flex:1 1 100%}
  .shell .mat-mod td:nth-child(2)>.gf,.shell .mat-mod td:nth-child(6)>.gf{min-width:15rem}
  .shell .content .ki-zeile>.ki-betrag{gap:var(--sp-2);align-items:baseline}

@@ -23,7 +23,9 @@ const REF = (await import("./_signale1220Ref.json")).default;
 const { wocheKw51 } = await import("../../lesen/innen/__tests__/_domaenen-hilfe.js");
 
 const sha = (s) => (s == null ? null : crypto.createHash("sha256").update(s).digest("hex"));
-const fuer = (o) => Object.fromEntries(Object.entries(o).map(([d, v]) => [d, { sha256: sha(v.html), laenge: v.html == null ? null : v.html.length }]));
+// 23.12 : le catalogue compte un geste de plus que la référence (284, inscrit après lecture du code). Ce seul nombre, là où il est dit (trois endroits), est ramené au 283 d'alors ; tout autre octet reste comparé.
+const alsDamals = (t) => (t == null ? t : t.replace("<b>284</b><span>Gesten</span>", "<b>283</b><span>Gesten</span>").replace('Gesten<span class="pi-anz">284</span>', 'Gesten<span class="pi-anz">283</span>').replace("Alle 284 zeigen", "Alle 283 zeigen"));
+const fuer = (o) => Object.fromEntries(Object.entries(o).map(([d, v]) => [d, { sha256: sha(alsDamals(v.html)), laenge: v.html == null ? null : v.html.length }]));
 afterEach(() => { SK.schalterLeserSetzen(null); meldungenPortenSetzen(null); delete globalThis.window; });
 
 /** Une cloche doublure : { cache: { key: liste }, lesen: (key, who) → … } ; journal des appels. */

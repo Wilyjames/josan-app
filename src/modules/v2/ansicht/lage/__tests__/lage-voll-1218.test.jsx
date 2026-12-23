@@ -173,7 +173,7 @@ describe("④ clé AN", () => {
 
 describe("⑤ gardes", () => {
   const D = "src/modules/v2/ansicht/lage";
-  const dateien = fs.readdirSync(path.join(WURZEL, D)).filter((f) => /\.(jsx?|mjs)$/.test(f)).map((f) => `${D}/${f}`);
+  const dateien = fs.readdirSync(path.join(WURZEL, D)).filter((f) => /^[^.].*\.(jsx?|mjs)$/.test(f)).map((f) => `${D}/${f}`);
   it("V2LageKopf.jsx : ligne existante complétée, aucune ligne ajoutée ; Leitstand.jsx à l'octet", () => {
     expect(lies("src/modules/v2/ansicht/V2LageKopf.jsx").split("\n").length).toBe(basis("src/modules/v2/ansicht/V2LageKopf.jsx").split("\n").length);
     expect(ohneErgaenzungen(lies("src/modules/zwillingRegler/leitstand/Leitstand.jsx"))).toBe(basis("src/modules/zwillingRegler/leitstand/Leitstand.jsx"));

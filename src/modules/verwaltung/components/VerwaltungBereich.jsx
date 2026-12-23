@@ -1578,7 +1578,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
         {/* S23 — l'imputation, à côté du total : une Gruppenschulung de maison
             ne charge aucun chantier, et cela se LIT au lieu de se supposer. */}
         {euroSicht && <div className="conf-pill" data-testid="schulung-kosten-verteilung"
-          style={{ display: "inline-block", marginBottom: 10, marginLeft: 8 }}>
+          style={{ display: "inline-block", marginBottom: 10 }}>
           {tt("davon allgemein")}: {euro(allgemein)} · {tt("davon Baustellen")}: {euro(jeBaustelle)}
         </div>}
         <div className="hint">{tt("Während der Schulung (von–bis) ist der Mitarbeiter NICHT planbar — die Planung verweigert die Zuweisung mit Grund und Daten. Die Tage zählen als UP im Nachweis.")}</div>
@@ -2631,7 +2631,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                     <button className="btn-ghost sm no-print" data-anker="verwaltung-medizinisch-oeffnen" data-id={d.id} onClick={() => oeffnen(d)}>🔓 {tt("Öffnen (protokolliert)")}</button>
                     {/* n°74 : « meme dans medezinische unterlagen tout doit
                          pouvoir etre löschbar » — suppression confirmée, tracée. */}
-                    <button className="linkbtn del no-print" title={tt("Dokument löschen")}
+                    {!wacheFehler && <button className="linkbtn del no-print" title={tt("Dokument löschen")}
                       onClick={async () => {
                         // n°360 : la question DIT sur quoi elle porte. Le type
                         // et le nom ne suffisent pas — un homme peut porter
@@ -2648,7 +2648,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                         // part avec lui, et l'homme reçoit sa cloche.
                         const vorher = stempelNehmen(); try { await vw.dokumentLoeschen(d.id, { akteur, grund: String(antwortMed.text || "").trim() }); ehrlichMelden(vorher, toast, "🗑 " + tt("Dokument gelöscht")); }
                         catch (e) { toast && toast(tt(e.message), "err"); }
-                      }}>🗑</button>
+                      }}>🗑</button>}
                   </div>
                 </div>
               );

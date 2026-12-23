@@ -674,6 +674,7 @@ src/modules/tagesbericht/netzMessung.js
 src/modules/tagesbericht/netzSteuerung.js
 src/modules/tagesbericht/netzVerbindungen.js
 src/modules/tagesbericht/netzVorschlaege.js
+src/modules/tagesbericht/ohneTechnik.js
 src/modules/tagesbericht/pauseFragt.js
 src/modules/tagesbericht/profilEmpfang.js
 src/modules/tagesbericht/profilVerteilung.js

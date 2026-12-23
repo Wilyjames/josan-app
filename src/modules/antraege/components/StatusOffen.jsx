@@ -12,7 +12,7 @@ export function StatusHaken({ schichtRef, status, ok = null }) { const x = useSt
 export function StatusWort({ schichtRef, status, klasse = undefined, vor = "" }) { const x = useStatusOffen(schichtRef, status); return x ? <small className={klasse} data-anker="status-offen"> {vor ? tt(vor) + " " : ""}{tt(x.abgelehnt ? "nicht angekommen" : "wartet auf Netz")}</small> : null; }
 
 /** Heute, tous jours : ce que le serveur n'a pas pris. La référence finit par l'identité de la personne : jamais celle d'un collègue. */
-export function StatusNichtAngekommen({ meId }) {
+export default function StatusNichtAngekommen({ meId }) {
   const l = useStatusWartende().filter((y) => meId && y.abgelehnt && String(y.ref || "").endsWith(`:${meId}`));
   const zeigen = l.filter((y) => y.status === "feierabend" || !l.some((z) => z.ref === y.ref && z.status === "feierabend"));
   return zeigen.length ? <div className="mx-card" role="alert" data-anker="heute.status-abgelehnt">{zeigen.map((y) => <p key={y.ref + y.status} style={{ margin: 0 }}>

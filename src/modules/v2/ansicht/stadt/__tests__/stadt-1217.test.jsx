@@ -47,7 +47,7 @@ describe("la couche de la ville", () => {
     // fois — PLAN 1222 heute (fix:planspiel_stand_heute_1222, AUS : heuteLaden rend null) et « Im Planspiel zeigen » (planZiel, AUS : jamais « planspiel »)
     const PLAN_1222 = [["altLaden(altAn), heuteLaden(datenLaden)]).then(([gen, alt, heute]) => {", "altLaden(altAn)]).then(([gen, alt]) => {"],
       ['useState(() => (planZielDa() ? "planspiel" : "zwilling"));', 'useState("zwilling");'],
-      ['setReiter("planspiel")}>{tt("Leitwerk")}</button>', 'setReiter("planspiel")}>{tt("Planspiel")}</button>']];   // 23.12 : le nom « Leitwerk » (ordre du Chef)
+      ['{tt("Leitwerk")}</button>', '{tt("Planspiel")}</button>']];   // 7920a623274 (Chef, 23.12) : le nouveau nom, sur l'onglet
     const ohnePlan = PLAN_1222.reduce((t, [neu, alt]) => { expect(t.split(neu).length - 1, neu).toBe(1); return t.replace(neu, () => alt); }, lies(p));
     const jetzt = ohnePlan.split("\n"), vorher = basisP1(p).split("\n");
     expect(jetzt.length).toBe(vorher.length);

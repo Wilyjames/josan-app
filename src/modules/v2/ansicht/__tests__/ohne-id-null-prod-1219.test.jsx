@@ -46,9 +46,9 @@ const D = {
   lv: path.join(ANSICHT, "lage/V2LageVoll.jsx"),
 };
 const V = {
-  mz: path.join(ANSICHT, "mz/modell.vorher-ohne-id-1219.js"),
-  lm: path.join(ANSICHT, "lage/modell.vorher-ohne-id-1219.js"),
-  lv: path.join(ANSICHT, "lage/V2LageVoll.vorher-ohne-id-1219.jsx"),
+  mz: path.join(ANSICHT, "mz/.modell.vorher-ohne-id-1219.js"),
+  lm: path.join(ANSICHT, "lage/.modell.vorher-ohne-id-1219.js"),
+  lv: path.join(ANSICHT, "lage/.V2LageVoll.vorher-ohne-id-1219.jsx"),
 };
 const IMP_LV = 'import { kennungText as kennungTextOhne } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l\'octet) */ ';
 

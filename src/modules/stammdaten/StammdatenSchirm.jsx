@@ -1058,7 +1058,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         return <div className="hint" style={{marginTop:4}}>
           {tt("Vollständig")}: {F.vollstaendig} · {tt("Offen")}: {F.offen}
           {F.haeufigsterMangel?` · ${F.haeufigsterMangel.typName} (${F.haeufigsterMangel.anzahl})`:""}
-          {F.jeFunktion.length>0&&<><br/>{F.jeFunktion.map(e=>`${e.funktion}: ${e.vollstaendig}/${e.vollstaendig+e.offen}`).join(" · ")}</>}
+          {F.jeFunktion.length>0&&<><br/>{F.jeFunktion.map(e=>`${e.funktion==="ohne_funktion"?tt("ohne Funktion"):e.funktion}: ${e.vollstaendig}/${e.vollstaendig+e.offen}`).join(" · ")}</>}
         </div>;})()}</Sec>}
     {/* 01.10.2026 · S2 — L'HORIZON DE LA VORSCHAU, réglable et non caché.
         Trente jours est le DÉFAUT proposé, pas un nombre écrit dans le code :
