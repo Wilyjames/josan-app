@@ -99,7 +99,9 @@ export function hinweisArt(code) {
 /** L'identité d'une alerte : son code et ce qu'elle vise. */
 export const hinweisSchluessel = (h) => [h.code, h.gleis || h.abschnitt || h.name || h.maschine || (h.km != null ? String(h.km) : "")].join("|")
   // Deux limites non documentées de la même feuille restent deux alertes.
-  + (typeof h.feld === "string" && h.feld ? `|${h.feld}` : "");
+  + (typeof h.feld === "string" && h.feld ? `|${h.feld}` : "")
+  // Même code, même cible, autre contenu (planen(), logic.js) : chacune sa clé, donc son acquittement.
+  + (h.inhalt ? `|${h.inhalt}` : "");
 
 /** Les champs d'une voie que le planificateur peut saisir quand le PDF ne les donne pas. */
 export const KORREKTUR_FELDER = Object.freeze(["vArbeitKmh", "vZulKmh", "kmVon", "kmBis", "massnahme", "raeumzeitS"]);
@@ -975,7 +977,8 @@ function zeichnungenUebernehmen(alt, altPlan, modell, neuPlan) {
   const anlage = (m, seite) => (m.anlagen || []).find((a) => a.seite === seite) || null;
   for (const [key, z] of Object.entries(alt.zeichnungen || {})) {
     if (!z || typeof z !== "object") continue;
-    const leer = !(Array.isArray(z.referenzen) && z.referenzen.length) && !(z.versatz && Object.keys(z.versatz).length);
+    const leer = !(Array.isArray(z.referenzen) && z.referenzen.length) && !(z.versatz && Object.keys(z.versatz).length)
+      && !(Array.isArray(z.objekte) && z.objekte.length);
     if (leer) continue;
     const i = Number(key);
     const blattGleich = Boolean(altPlan.blaetter[i]) && gleicherWert(blattGeometrie(altPlan.blaetter[i]), blattGeometrie(neuPlan.blaetter[i]));

@@ -706,7 +706,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     aktiv: bereichAktiv, da, onWahl: (x) => { if (x === "liste") zurListe(); else setReiter(x); },
     zentrale: { id: "projekt", linie: "doc", titel: "Projektierung", satz: dossier ? `${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}${dossier.nummer} · ${tt(standWort(ausgabe))} · ${tt("Version")} ${dossier.version}` : tt("Aus dem Sicherungsplan werden Annäherungsstrecken, Projektierungsblätter, Stücklisten und Pläne berechnet. Die PDF-Datei wird nur in diesem Browser gelesen und nie gespeichert, das Dossier schon.") } } : null);
   return (
-    <div className="pj" data-anker="projektierung" data-zustand={dossier ? "dossier" : "liste"}>{dossier && <ProjektierungZwillingPanel bedarf={bedarf} schichten={schichten} titel={(dossier.modell && dossier.modell.kopf && (dossier.modell.kopf.baustelle || dossier.modell.kopf.titel)) || ""} />}
+    <div className="pj" data-anker="projektierung" data-zustand={dossier ? "dossier" : "liste"}>{dossier && (aktiv === "uebersicht" || aktiv === "personal") && <ProjektierungZwillingPanel bedarf={bedarf} schichten={schichten} titel={(dossier.modell && dossier.modell.kopf && (dossier.modell.kopf.baustelle || dossier.modell.kopf.titel)) || ""} />}
       {bandAn ? null : <ModulKopf anker="projektierung" ueber={tt("Sicherungsplanung")} titel="Projektierung"
         satz={dossier ? `${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}${dossier.nummer} · ${tt(standWort(ausgabe))} · ${tt("Version")} ${dossier.version}`
           : tt("Aus dem Sicherungsplan werden Annäherungsstrecken, Projektierungsblätter, Stücklisten und Pläne berechnet. Die PDF-Datei wird nur in diesem Browser gelesen und nie gespeichert, das Dossier schon.")}

@@ -151,7 +151,7 @@ export default function DossierListe({ zeilen, aktivId, onOeffnen, onLoeschen, o
             <th>{tt("Planer")}</th><th>{tt("Planprüfer")}</th><th>{tt("Geändert")}</th><th className="no-print" /></tr></thead>
             <tbody>{sicht.zeilen.map((z) => { const offen = aktivId === z.id; return (
               <tr key={z.id} data-anker={`projektierung-liste-zeile-${z.id}`}>
-                <td className="b">{z.nummer}{z.lesung > 1 && <div className="fns">{tt("Lesung")} <span className="tnum">{z.lesung}</span></div>}{z.betra && <div className="fns">{tt("Betra")} {z.betra}</div>}
+                <td className="b">{offen || !onOeffnen ? z.nummer : <button type="button" className="linkbtn" data-anker={`projektierung-liste-nummer-${z.id}`} onClick={() => onOeffnen(z)}>{z.nummer}</button>}{z.lesung > 1 && <div className="fns">{tt("Lesung")} <span className="tnum">{z.lesung}</span></div>}{z.betra && <div className="fns">{tt("Betra")} {z.betra}</div>}
                   {(bezuege.get(z.id) || OHNE_BEZUG).zu.map((b) => (
                     <div key={`zu-${b.nummer}`} className="fns" data-anker={`projektierung-liste-bezug-${z.id}`}>{tt("gehört zu")}{" "}
                       {b.id && onOeffnen ? <button className="linkbtn" data-anker={`projektierung-liste-bezug-oeffnen-${z.id}`} onClick={() => onOeffnen({ id: b.id })}>{b.nummer}</button> : <span className="tnum">{b.nummer}</span>}</div>))}

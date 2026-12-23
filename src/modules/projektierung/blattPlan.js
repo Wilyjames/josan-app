@@ -137,22 +137,19 @@ export function blattPlan(blatt, messen, optionen = {}) {
   };
   /** Le personnage de la feuille de la maison : poste avec émetteur (ZFS), debout au bord de la voie. */
   const bildEl = (art, x, y, w, h) => el.push({ t: "bild", art, x, y, w, h });
-  const person = (x, y, etikett) => {
+  /** Les lignes d'une étiquette de point d'enclenchement, la première en gras ; aucune ne dépasse `breite`. */
+  const etikettReihen = (etikett, breite) => String(etikett || "").split("\n").flatMap((z, i) =>
+    (messen(z, KLEINSTE_SCHRIFT, i === 0) > breite ? umbrechen(z, breite, KLEINSTE_SCHRIFT, i === 0, messen) : [z]).map((t) => [t, i === 0]));
+  const person = (x, y, etikett, breite = PERSON_BREITE) => {
     // Le poste de la feuille de la maison : l'homme qui porte l'émetteur (symbolBilder.js), 24 points de haut.
     bildEl("zfs", x - 12 * SYMBOL_MASS.zfs.verhaeltnis, y - 1.5, 24 * SYMBOL_MASS.zfs.verhaeltnis, 24);
     // Un nom trop long pour une ligne prend SA ligne suivante : le km écrit dessous descend d'autant,
     // il n'est jamais recouvert (« ZFS Prellbock Gleis 22G109 » puis « km 71,320 »).
-    const reihen = [];
-    for (const [i, z] of String(etikett || "").split("\n").entries()) {
-      const fett = i === 0;
-      const teile = messen(z, KLEINSTE_SCHRIFT, fett) > PERSON_BREITE ? umbrechen(z, PERSON_BREITE, KLEINSTE_SCHRIFT, fett, messen) : [z];
-      for (const t of teile) reihen.push([t, fett]);
-    }
-    for (const [i, [z, fett]] of reihen.entries()) {
+    for (const [i, [z, fett]] of etikettReihen(etikett, breite).entries()) {
       // Un fond blanc : l'étiquette reste lisible quand la première voie passe à sa hauteur.
-      const b = Math.min(PERSON_BREITE, messen(z, 5.2, fett)) + 3;
+      const b = Math.min(breite, messen(z, 5.2, fett)) + 3;
       rect(x - b / 2, y + 23.4 + i * 6, b, 5.6, { fill: "weiss", strich: 0 });
-      text(z, x, y + 28 + i * 6, { size: 5.2, anker: "m", fett, max: PERSON_BREITE, feld: "person" });
+      text(z, x, y + 28 + i * 6, { size: 5.2, anker: "m", fett, max: breite, feld: "person" });
     }
   };
   const kasten = (x, y, an) => { rect(x, y, 9, 9, { strich: 1 }); if (an) text(AN, x + 4.5, y + 7.2, { size: 8, fett: true, anker: "m" }); };
@@ -288,11 +285,14 @@ export function blattPlan(blatt, messen, optionen = {}) {
       [["links", posten[0], vonName, 1], ["rechts", posten[posten.length - 1], nachName, -1]].forEach(([seite, s, name, innen]) => {
         if (!s) return;
         const punkte = [{ vonNach: name, beginnKm: blatt[seite].beginnKm }, ...fahrwege.filter((p) => p.seite === seite)];
+        // Chaque point a sa colonne : les étiquettes se rangent côte à côte et se resserrent quand il y en a beaucoup.
+        const spalte = Math.min(PERSON_BREITE + 4, (Math.abs(posten[posten.length - 1].x - posten[0].x) / 2 - 16) / Math.max(1, punkte.length - 0.5));
+        const breite = Math.max(20, spalte - 4);
         punkte.forEach((p, k) => {
-          const x = s.x + innen * (16 + k * 34);
+          const x = s.x + innen * (16 + k * spalte);
           const etikett = `${td ? "TD" : "ZFS"}${p.vonNach ? ` ${p.vonNach}` : p.name ? ` ${p.name}` : ""}\nkm ${p.beginnKm == null ? LEER : kmText(p.beginnKm)}`;
-          if (td) { rect(x - 3, bild.oben + 6, 6, 6, { fill: "rot", strich: 0.6 }); for (const [i, z] of etikett.split("\n").entries()) text(z, x, bild.oben + 20 + i * 6, { size: 5.2, anker: "m", fett: i === 0, max: 60, feld: "person" }); }
-          else person(x, bild.oben - 4, etikett);
+          if (td) { rect(x - 3, bild.oben + 6, 6, 6, { fill: "rot", strich: 0.6 }); for (const [i, [z, fett]] of etikettReihen(etikett, breite).entries()) text(z, x, bild.oben + 20 + i * 6, { size: 5.2, anker: "m", fett, max: breite, feld: "person" }); }
+          else person(x, bild.oben - 4, etikett, breite);
         });
       });
     }
