@@ -26,6 +26,24 @@ export function zellnameFicheAn() {
 }
 const id = (x) => (x === 0 || x ? String(x).trim() : "");
 
+// TEMPO 1223 — les entrées écrites sous une fiche (`zelleFiche`) sont rares ; pourtant chaque Einsatz de chaque semaine
+// relisait TOUTES les clés de la carte (mesuré au téléphone ×4 : ≈ 1,6 s du démarrage). Pendant un passage (`ficheLauf`,
+// posé par weekEinsaetze : du code d'un seul tenant, la carte ne peut pas y changer), elles sont relevées une seule fois,
+// dans le même ordre. Hors passage : la lecture directe de la carte, comme avant.
+let LAUF = null;
+export function ficheLauf(fn) {
+  if (LAUF) return fn();
+  LAUF = new Map();
+  try { return fn(); } finally { LAUF = null; }
+}
+const EIGEN = Object.prototype.hasOwnProperty;
+function ficheKeys(karte) {
+  if (!LAUF) return Object.keys(karte);
+  let l = LAUF.get(karte);
+  if (!l) { l = []; for (const k in karte) { if (!EIGEN.call(karte, k)) continue; const e = karte[k]; if (e && typeof e === "object" && e.zelleFiche === true) l.push(k); } LAUF.set(karte, l); }
+  return l;
+}
+
 /** La clé d'écriture sous la fiche, ou null (clé AUS, pas de maId, fiche inconnue, ou même nom : la clé d'aujourd'hui). */
 export function ficheSchluessel(tag, zellName, maId, ficheName) {
   if (!zellnameFicheAn() || !id(maId) || !ficheName) return null;
@@ -58,7 +76,7 @@ export function zellEintrag(conf2, tag, zellName, maId) {
   let fiche = null;
   try {
     const praefix = `${tag}_`, zn = namensSchluessel(zellName), m = id(maId);
-    for (const kk of Object.keys(karte)) {
+    for (const kk of ficheKeys(karte)) {
       if (kk === k || !kk.startsWith(praefix)) continue;
       const e = karte[kk];
       if (e && typeof e === "object" && e.zelleFiche === true && id(e.maId) === m && namensSchluessel(e.zelle) === zn) { fiche = e; break; }
@@ -83,8 +101,9 @@ export function mitFicheEintrag(basis, conf2, tag, zellName, maId) {
   const karte = conf2 || {};
   let fiche = null;
   try {
+    const keys = ficheKeys(karte); if (!keys.length) return basis;
     const praefix = `${tag}_`, zn = namensSchluessel(zellName), m = id(maId);
-    for (const kk of Object.keys(karte)) {
+    for (const kk of keys) {
       if (!kk.startsWith(praefix)) continue;
       const e = karte[kk];
       if (e && e !== basis && typeof e === "object" && e.zelleFiche === true && id(e.maId) === m && namensSchluessel(e.zelle) === zn) { fiche = e; break; }

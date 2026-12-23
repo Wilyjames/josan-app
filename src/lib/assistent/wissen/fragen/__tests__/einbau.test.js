@@ -65,6 +65,6 @@ describe("S1-FRAGEN · Einbau", () => {
     an(); const f = formulieren(frageStellen("Lohnzettel und Zuschläge?", chefin, welt()), "de");
     const nah = formulieren(frageStellen("Nachweise irgendwas Baustelle offen", chefin, welt()), "de");
     for (const x of [f, nah]) if (x.art === "praezisierung") { expect(x.vorschlaege.length).toBeLessThanOrEqual(3); expect(x.vorschlaege.every((v) => v.ersetzen)).toBe(true); }
-    expect(frageStellen("Wer ist Bundeskanzler?", chefin, welt()).refus.code).toBe("nicht_erkannt");
+    for (const t of ["Wer ist Bundeskanzler?", "Wer hat Hunger?", "Wie groß ist Berlin?", "Hat jemand Geburtstag?"]) expect([t, (frageStellen(t, chefin, welt()).refus || {}).code]).toEqual([t, "nicht_erkannt"]);
   });
 });

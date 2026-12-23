@@ -16,7 +16,7 @@
 // ============================================================
 import { tuevWartungInfo, WARTUNG_WARNUNG, fuehrerscheinStatus, fahrzeugFuerMitarbeiterAm }
   from "../../modules/fuhrpark/logic.js";
-import { allEinsaetze, geplanteSchicht } from "../woche.js";
+import { allEinsaetzeGemerkt as allEinsaetze, geplanteSchicht } from "../woche.js";
 import { dayDate, isoDay } from "../dates.js";
 import { gleicherName } from "../format.js";
 
