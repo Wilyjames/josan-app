@@ -428,9 +428,9 @@ export default function Checkliste({
       {/* ---------------- UN SEUL DOSSIER, ET SON RAPPROCHEMENT ---------------- */}
       <div className="ckl-sek" data-anker="checkliste.abgleich">
         <div className="ckl-zeile">
-          <span className={"wchip " + (registerDa ? ABGLEICH_CHIP[abgleich.stand] || "slate" : aktenGefallen ? "red" : "slate")}>
-            {tt(registerDa ? ABGLEICH_TEXT[abgleich.stand] || abgleich.stand : aktenGefallen ? AKTEN_LESEFEHLER : AKTEN_LAEDT)}
-          </span>
+          {registerDa
+            ? <span className={"wchip " + (ABGLEICH_CHIP[abgleich.stand] || "slate")}>{tt(ABGLEICH_TEXT[abgleich.stand] || abgleich.stand)}</span>
+            : <span className={"wchip " + (aktenGefallen ? "red" : "slate")}>{tt(ohneAkteWort)}</span>}
           {abgleich.akte && <span className="ckl-akte">{abgleich.akte.nummer}</span>}
           {/* R35 : la Projekt-Nr de la Baustelle (Akte, puis plan) ; un vrai projet passe devant. */}
           {abgleichProjektText(abgleich) && (

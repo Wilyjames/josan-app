@@ -145,7 +145,7 @@ function Liste({ anker, titel, eintraege, leerText, gefallen = false, children }
     <section className="akt-sek" data-anker={anker}>
       <h4 className="akt-h4">{titel}</h4>
       {eintraege === null
-        ? <div className={"akt-hinweis" + (gefallen ? " akt-warn" : "")}>{gefallen ? tt("Konnte nicht gelesen werden.") : tt("Wird geladen — noch nichts gelesen.")}</div>
+        ? <div className="akt-hinweis">{tt(gefallen ? "Konnte nicht gelesen werden." : "Wird geladen — noch nichts gelesen.")}</div>
         : eintraege.length === 0
           ? <div className="akt-hinweis">{leerText}</div>
           : children}
@@ -193,7 +193,7 @@ export default function AkteAnsicht({
 
   const aktenDa = aktenGelesen(aktenQ), aktenFehlt = aktenGefallen(aktenQ);
   const register = useMemo(
-    () => (!aktenDa ? null : aktenRegisterAus(aktenQ.data, zaehlerQ.data)),
+    () => (!aktenDa || aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, zaehlerQ.data)),
     [aktenDa, aktenQ.data, zaehlerQ.data]);
 
   // LES PROJETS, LUS À LEUR SOURCE. Premier jet : `data.projekte` — un champ
