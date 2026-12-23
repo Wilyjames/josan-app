@@ -10,7 +10,7 @@
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
-import { LN_STATUS_META, sakraZeitraum } from "../logic.js";
+import { LN_STATUS_META, sakraZeitraum, sakraZielKey } from "../logic.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx";
 import { suiviTeile, suiviWann, suiviZeitraum, SUIVI_STIL } from "../sakraLnSuivi.js";
 
 const worte = (e) => [e.funktion, e.kunde].filter(Boolean).join(" · ");
@@ -67,7 +67,7 @@ export default function SakraLnSuivi({ laedt = false, eintraege = [], nichtMoegl
           <span className={"ln-suivi-ri ton-" + ton}><Icon d={e.status === "eingereicht" ? I.uhr : I.doc} /></span>
           <span className="ln-suivi-tx"><b className="ln-suivi-kurz">{e.baustelle || tt("Schicht")}</b>
             <small>{[suiviWann(e.dd, e.uhrzeit), worte(e)].filter(Boolean).join(" · ")}</small></span>
-          <span className={"mx-mst " + ton}>{tt(meta.label)}</span>
+          <WartetAufNetz schluessel="state:ln" id={sakraZielKey(e)} klasse="mx-mst o"><span className={"mx-mst " + ton}>{tt(meta.label)}</span></WartetAufNetz>
         </div>
         {e.status === "abgelehnt" && <div className="ln-suivi-abl"><b>{tt("Abgelehnt")}{e.motiv ? `: ${e.motiv}` : ""}</b>{e.note && <span>„{e.note}“</span>}</div>}
         {dateien(e)}

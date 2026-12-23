@@ -3653,7 +3653,7 @@ async function teilOhneStandSenden(key,e){
  *  départ. La liste disait « Eingereicht » pour une demande encore sur le téléphone. */
 export function zeileWartet(rohKey,id,liste=null){
   if(DEMO||id==null)return false;const key=echteKey(rohKey);const e=ausstandLesen()[key];if(!e||typeof e.json!=="string")return false;
-  const finde=(w)=>{const l=liste?w&&w[liste]:w;return Array.isArray(l)?l.find((x)=>x&&String(kennung(x))===String(id)):undefined;};
+  const finde=(w)=>{const l=liste?w&&w[liste]:w;return Array.isArray(l)?l.find((x)=>x&&String(kennung(x))===String(id)):!liste&&l&&typeof l==="object"?l[id]:undefined;};   // state:ln est une carte { clé: rec }
   const m=finde(lies(e.json));if(!m)return false;
   const b=basisLesen()[key];const alt=typeof b==="string"?finde(lies(b)):undefined;
   return !alt||!gleichwertig(alt,m);
