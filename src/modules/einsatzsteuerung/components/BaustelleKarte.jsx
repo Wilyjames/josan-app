@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { berlinTag, berlinZeit } from "../../../lib/dates.js";
-import { weekEinsaetzeGemerkt } from "../../../lib/woche.js";
+import { weekEinsaetzeGemerkt } from "../../../lib/weekEinsaetzeCache.js";
 import { InfoListe } from "../../gemeinsam/info/InfoZeile.jsx";
 import { ordnen } from "../../gemeinsam/info/info.js";
 import { lnBaustellenboxen } from "../../ln/management.js";
