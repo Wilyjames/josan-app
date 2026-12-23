@@ -1,4 +1,17 @@
-EN COURS · c4/direkt-abnahme3-1223 · **correction app_config 84bcfdff1c5 : BONNE pour les documents, les notifications restent (K5)** · h96 tablette : BON · h96b (95cbba9b7a7) : trois cas de manque BONS, 24 maisons et coupures à refaire (ouverture en deux temps, jugée trop tôt)
+EN COURS · c4/direkt-abnahme3-1223 @ d21ab057116 · **h96c (c8df5beecde) : rien contre la pose jusqu'ici** ; Handgriffe à 390 et coupures des sources en cours · **app_config : 84bcfdff1c5 bonne pour les documents, notifications chez K5**
+
+# h96c, c8df5beecde (23.12.2026, 08:55), direction, base inventée
+
+- 24 maisons à 1440 et 390 : 144 pièces, 108 choses, 0 erreur de page ; 21 manques d'explication connus (« Was beweist es? » et autres), pas de nouveau défaut.
+- Trois cas de manque (gruen.mjs) : 0 vert faux ; 22 maisons vertes quand tout est lu.
+- Huit Brücken (bruecken.mjs, manque simulé) : non lu, en partie, vide, caché : quatre phrases justes, sur les huit.
+- Stufen dans les 14 cas, lues dans les données de la page : chaque cas a UNE étape « jetzt ». TÜV : le rendez-vous ; Zusage : la relance ; Stelle unbesetzt : le remplaçant. **À revoir, petit** : « 2 Aufgaben sind überfällig » dit « jetzt : Aufgabe an eine Abteilung zuweisen », alors qu'elles sont déjà données. (C2, faelle)
+- « Bei wem » : TÜV et Fahrzeug sont chez Material, pas chez Fuhrpark ; c'est la Vertretung enregistrée dans la base du banc, pas un défaut.
+
+# Serveur muet 20 s à l'ouverture (server-stumm.mjs)
+
+h95, h96b et h96c : pareil, donc pas nouveau. 8 s : « Keine Verbindung zum Server » ; toujours là à 201 s, aucun appel ; « Erneut versuchen » : l'app est là en 1,4 à 1,9 s.
+**Mais après ce clic**, serveur revenu : 95cbba9b7a7 (en ligne) écrit les 9 documents et les 13 notifications ; 84bcfdff1c5 : 0 document, 13 notifications. Cause lue : app_config n'est relue que toutes les 5 minutes, même après un échec (backendFlag.js, ladeKonfig).
 
 # app_config illisible : l'app écrit toute seule (23.12.2026, 08:15)
 
@@ -19,7 +32,7 @@ L'app entière, pas le Planspiel. Base inventée. `ohne-schalter.mjs`, `schreibt
 
 Vont à un Mitarbeiter : au_fehlt et une des fz_tuev. Plusieurs appareils en même temps : pas joué.
 
-**Correction 84bcfdff1c5, direction** : 0 document, 0 au retour de la carte ; les 13 notifications restent (K5). Carte lente de 6 s : rien de plus qu'une ouverture saine. Serveur muet 20 s : essai en cours (mon premier « bon » était sans valeur, aucun appel n'était sorti).
+**Correction 84bcfdff1c5, direction** : 0 document, 0 au retour de la carte ; les 13 notifications restent (K5). Carte lente de 6 s : rien de plus qu'une ouverture saine. Serveur muet 20 s : voir plus haut.
 
 - Mémoire du navigateur vidée : pareil. Seul le premier GET échoue : rien ne s'écrit, dans les deux versions.
 - Bouton « Entwurf in das Baustellen-Postfach legen » : crée la Checkliste au nom de la personne, carte lue et en panne. « Vorbereitung anlegen » (LN) : pas joué.
