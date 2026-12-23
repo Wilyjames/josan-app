@@ -9,7 +9,7 @@ export const MA_TELEFON_APP = Object.freeze([
   ['import { useReiterOben } from "../lib/reiterOben.js"; ', ""],
   ["useReiterOben(tab);", ""],
   ['import { netzWiederLesen, geraeteKopienNachlesen } from "../lib/netzWiederLesen.js"; import { ueberholtAnschliessen, ueberholtMelden } from "../lib/ueberholtNeuLesen.js"; ', ""],   // clé netz:wieder_lesen_1223, AUS
-  ["const abNetz=netzWiederLesen(toutTick),abGeraet=geraeteKopienNachlesen(planifie),abUeberholt=ueberholtAnschliessen(toutTick);", ""],
+  ["const abNetz=netzWiederLesen(toutTick),abGeraet=geraeteKopienNachlesen(planifie),abUeberholt=ueberholtAnschliessen(()=>planifie({}));", ""],
   ["msg=ueberholtMelden(msg);", ""],   // clé fix:ueberholt_neu_lesen_1223, AUS
   ["abNetz();abGeraet();abUeberholt();", ""],
   ['import AppInstallieren from "../modules/pwa/AppInstallieren.jsx"; ', ""],   // clé app:installieren_menue_1223, AUS

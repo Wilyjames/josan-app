@@ -12,7 +12,7 @@ Deux personnes ouvrent le même Leistungsnachweis. L'une l'accepte, l'autre le r
 
 ## Clé AN
 
-Quand un tel message s'affiche, l'app relit ce qui a changé et l'écran ouvert. Le message dit « Die Ansicht wird aktualisiert. »
+Quand un tel message s'affiche, l'app relit tout, comme elle le fait déjà toutes les 30 minutes. C'est rare : seulement après un refus de ce genre. Le message dit « Die Ansicht wird aktualisiert. »
 
 ## Ce que la clé ne change pas
 
