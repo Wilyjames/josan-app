@@ -126,3 +126,17 @@ Ajouté après les lignes de MA-RECETTE :
 **Tests :** 1 590 fichiers voisins (645 verts sur 648, puis 934 sur 942 ; un des miens, réglé depuis). Rouges restants : 4 fichiers sans navigateur ici ; `r33-checkin-nur-am-schichttag`, `dossier-audit-1219`, `dossier-audit-1219-lot2`, `faehigkeiten-1213`, `modul-verhalten-f5b-app-1213`, `q1-kapitel-1-1213`, rouges aussi sur la tête sans mes lignes. Après les derniers mots, seuls 1 070 tests du Mitarbeiter rejoués. Suite entière pas jouée.
 **Écran :** 360, 390, 1440, serveur présent puis coupé ; bandes du bureau serveur coupé. Pas vus à l'écran : le texte de la liste vide et « Betrag noch nicht berechenbar ».
 **Reste :** Vorschuss et Panne à 3 touches (menus du téléphone : CSS-TELEFON).
+
+## Lot 6 : `c4/ma-sachen-suite-1223` @ f82a4e239da, tête 236f10d83c9 intégrée (PRÊT À RELIRE)
+Au bureau, une lecture tombée ne montre plus « 0 » ni « keine ». Affichage seulement : aucun calcul, droit, clé ou migration.
+**Une règle commune** dans `src/lib/planUngelesen.js` : `zahlOderStrich` (0 devient « – »), `leerSatz` (« Keine … » devient « Gerade ist nicht alles geladen. Hier kann etwas fehlen. »), `zahlenOhneNull` (tuiles du Zwilling). Sans lecture tombée, rien ne change ; un vrai nombre reste ; les phrases de recherche, de choix et de droits restent. La règle est large exprès : dès qu'une source quelconque est tombée, un 0 pourtant exact devient aussi « – ».
+1. Pièces communes : tuiles et textes vides d'App.jsx, `KpiKachel`, `ZwillingBefund`.
+2. Lohn : l'assistant ne dit plus « abschlussbereit » ni « der Monat kann abgeschlossen werden » ; il dit « nicht gelesen ». Au retour du serveur : 131 points graves au banc.
+3. Finanzen, Statistik, Kosten, Fuhrpark (plus de « im Plan » vert), Material, Unterkunft, Projektierung, Abweichungen, Abwesenheiten, Aufgaben, Berichte, Notation, Tagesberichte, Cockpit.
+4. Mitarbeiter, Anträge : la ligne dit aussi d'où vient l'entrée : « Von dir », « Vom Büro für dich », « Von der Baustelle » ; Vorschuss et Tausch « von dir gestellt am … ». La ligne commune de Z0 n'est pas montée : sur ces cartes la phrase est déjà visible sans ouvrir. Tank et Lohnabrechnung ne le disent pas encore.
+
+**Retiré de la liste :** « 0 von 23 Konten mit Push » était vrai, le serveur avait répondu.
+**Reste :** matrice des Tagesberichte (« 0 % » par personne), Cockpit « 0 geplant » et « Kette der Stunde: noch nichts fällig », « Noch kein Rechnungsausgang geladen », total de l'année dans la Kosten-Zuordnung (corrigé après la dernière mesure) ; Lage et GF-Cockpit (« Umfang: 0 Einsätze », « Noch keine Zahlen ») : pas touchés, chez S5 et S1. Heute, Plan, Team du Mitarbeiter : MA-1.
+
+**Mesure :** 38 écrans, chefin, 1440, lectures en 500, avant et après ; 11 écrans sans panne, les vrais 0 sont là ; Lohn, Fuhrpark, Aufgaben aussi à 390, rien ne déborde. Images : `captures/ma3-null/`. Autres profils pas joués en panne. La carte Lohnabrechnungen du Profil avec la phrase de MA-2 n'a pas été revue à l'écran.
+**Tests :** 65 fichiers rouges sur environ 4 000 joués, rejoués avec la tête sans mes lignes : mêmes rouges, 50 tests (navigateur absent, lignes épinglées d'autres lots). Un rouge de plus une fois, `w2-datenschicht` : fichier passager d'un autre test, vert seul. Nouveau test : `ma3-null-heisst-gelesen-1223`. Suite entière pas jouée.

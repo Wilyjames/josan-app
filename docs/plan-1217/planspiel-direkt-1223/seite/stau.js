@@ -158,7 +158,15 @@ const STAU = (() => {
   const NURZAHL = /^(?:An \d+ Stellen? geht es nicht weiter(?:, (?:\d+ warten|\d+ Sachen? (?:sind|ist) noch offen|eine wartet))?|\d+ Sachen? (?:warten|wartet|sind noch offen|ist noch offen))\.?$/, nurZahl = a => NURZAHL.test(String(a || '').trim());
   /** „Dran: Fuhrpark“, „Dran: du“, „Niemand ist genannt“ */
   const dran = o => (o.v ? 'Dran: ' + (o.v === 'Du' ? 'du' : o.v) : /[Bb]raucht deine? /.test(o.g || '') ? 'Dran: du' : 'Niemand ist genannt');
+  /* ---------- Was wird gezählt? „8 stehen still“ sagt nicht, wovon. Einerlei: „8 Schichten stehen still“ ; gemischt: „8 stehen still“ und klein darunter „6 Schichten, 2 Fahrzeuge“ ---------- */
+  const NACHU = { ln: 'Leistungsnachweis|Leistungsnachweise', bericht: 'Tagesbericht|Tagesberichte', abweichung: 'Abweichung|Abweichungen', unfall: 'Unfall|Unfälle', zuordnung: 'Kostenposten|Kostenposten', rechnung: 'Abrechnung|Abrechnungen' },
+    NACHA = { schicht: 'Schicht|Schichten', mensch: 'Person|Personen', helm: 'Person|Personen', schlaf: 'Person|Personen', wagen: 'Fahrzeug|Fahrzeuge', bus: 'Fahrzeug|Fahrzeuge', bau: 'Baustelle|Baustellen', beleg: 'Tankanfrage|Tankanfragen', brief: 'Anfrage|Anfragen', mappe: 'Dokument|Dokumente', ausweis: 'Dokument|Dokumente', paket: 'Artikel|Artikel', funk: 'Funkgerät|Funkgeräte', uhr: 'Ablauf|Abläufe', signal: 'Signal|Signale', plan: 'Projekt|Projekte', bett: 'Bett|Betten' };
+  const dingW = d => { const o = OBJ[d], q = von(d); return (/^(blatt|mappe|rechnung)$/.test(o.a) && q && NACHU[q.u]) || (/^Abwesenheit/.test(o.n || '') && 'Abwesenheit|Abwesenheiten') || (o.a === 'blatt' && /Nachweis/.test((o.q && o.q[0]) || '') && NACHU.ln) || NACHA[o.a] || 'Sache|Sachen'; };
+  /** { ein: „Schichten“ oder '' (gemischt), teile: „6 Schichten, 2 Fahrzeuge“ oder '' (einerlei) } */
+  function wovon(l) { const m = new Map(); l.forEach(d => { const w = dingW(d); m.set(w, (m.get(w) || 0) + 1); }); const t = [...m].sort((a, b) => b[1] - a[1]), w = (x, n) => x.split('|')[n === 1 ? 0 : 1]; return t.length === 1 ? { ein: w(t[0][0], t[0][1]), teile: '' } : { ein: '', teile: t.map(([x, n]) => `${tsd(n)} ${w(x, n)}`).join(', ') }; }
+  /** Der Text neben der großen Zahl: „Schichten stehen still“ ; eine Meldung und ein Hinweis nennen sich selbst */
+  const klT = (k, l) => { const t = KL[k][l.length === 1 ? 0 : 1]; if (/^(meldung|hinweis)$/.test(k)) return t; const v = wovon(l); return v.ein ? `${v.ein} ${t}` : `${t}<small>${v.teile}</small>`; };
   const wort = d => { const q = von(d), o = OBJ[d]; return !q ? '' : q.kl === 'meldung' ? (o.z === 'x' ? 'Frist vorbei' : 'nicht bestätigt') : q.kl === 'hinweis' ? 'Hinweis' : q.kl === 'termin' ? 'kommt noch' : ''; };
-  return { KL, KLR, U, von, haus, alle, einmal, raumMal, mal, malT, wer, dran, satz, sache, nurZahl, wort, gross, tsd, name: d => (von(d) ? U[von(d).u][0] : ''), hilft: d => (von(d) ? U[von(d).u][2] : '') };
+  return { KL, KLR, U, von, haus, alle, einmal, raumMal, mal, malT, wer, dran, satz, sache, nurZahl, wovon, klT, wort, gross, tsd, name: d => (von(d) ? U[von(d).u][0] : ''), hilft: d => (von(d) ? U[von(d).u][2] : '') };
 })();
 window.STAU = STAU;   // für die Proben (abnahme/test-25)
