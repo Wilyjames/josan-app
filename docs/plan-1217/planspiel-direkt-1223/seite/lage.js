@@ -5,7 +5,8 @@
 const LAGE = (() => {
   const J = () => ZUSATZ.kern.jetzt;
   /* Sätze trennen, ohne an „27.12.“ oder „48 Std. aus“ zu zerbrechen */
-  const saetze = t => String(t || '').split(/(?<=[a-zäöüßA-ZÄÖÜ)“”]{2}[.!?]) (?=[A-ZÄÖÜ„])|(?<=[a-zäöüß)“”]{2}(?<!Std|Nr|ca)[.]) (?=\d)|(?<=\d\.) (?=(?:Ohne|Dazu|Seit) )/).map(q => q.trim()).filter(Boolean);
+  const trennt = (v, n) => (/[a-zäöüßA-ZÄÖÜ)“”]{2}[.!?]$/.test(v) && /^[A-ZÄÖÜ„]/.test(n)) || (/[a-zäöüß)“”]{2}\.$/.test(v) && !/(?:Std|Nr|ca)\.$/.test(v) && /^\d/.test(n)) || (/\d\.$/.test(v) && /^(?:Ohne|Dazu|Seit) /.test(n));   /* ohne Rückblick im Muster: Den kennt ein iPhone erst ab iOS 16.4 */
+  const saetze = t => { const s = String(t || ''), aus = []; let ab = 0; for (let i = s.indexOf(' '); i >= 0; i = s.indexOf(' ', i + 1)) if (trennt(s.slice(Math.max(0, i - 4), i), s.slice(i + 1, i + 6))) { aus.push(s.slice(ab, i)); ab = i + 1; } aus.push(s.slice(ab)); return aus.map(q => q.trim()).filter(Boolean); };
   const RXF = /(^Ohne |fallen .*aus\.|fällt .*aus|in Gefahr|braucht das Team ein anderes|nicht sicher|gibt es für .* keine Rechnung|warten auf Freigabe|keine Ist-Zeit|hängen? daran|bleibt er liegen|lässt es sich nicht prüfen)/;
   const FOLGE = {
     rechnung: () => 'Solange die Rechnung fehlt, stehen diese Baustellen im Minus.',

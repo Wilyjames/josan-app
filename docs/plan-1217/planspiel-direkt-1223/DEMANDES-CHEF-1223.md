@@ -118,7 +118,7 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 
 | Ordre | Travail | Vient de |
 |---|---|---|
-| 1 | (pris : C2-PROFILE13, groupe A prêt) Ouvrir la nouvelle page aux 13 autres profils | A18 |
+| 1 | (pris : C2-PROFILE13, les 13 profils PRÊTS) Ouvrir la nouvelle page aux 13 autres profils | A18 |
 | 2 | (fait : fa177711a1f, prouvé par C2-SIM-FREI, test-32 39/39 en 1440, 390, 360) La fiche d'une Schicht se ferme quand son heure change (3 fois sur 3) | A11b |
 | 3 | (fait : C2-SIM-FREI, app 51ccf826cdd ; pas encore vu dans la vraie app) « Quelle fehlt » reste environ 15 s après le retour du réseau | B3.2 |
 | 4 | (pris : C2-STUFE4) Compter les étapes d'Abläufe qui n'écrivent rien sans fenêtre ouverte (243 au relevé du 22.12.), puis les relier : « automatique jusqu'au niveau 4 ». **PRIS : C2-STUFE4** (compté : 360 étapes aux niveaux 2 à 4, 322 sans déclencheur ; 2 lots prêts, `prets/C2-STUFE4.md` ; la suite en cours) | E5 |
@@ -128,7 +128,7 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 | 8 | (fait : C2-SIM-FREI) La crise jusqu'au Storno et au paiement | A3 L11 |
 | 9 | (fait : C2-SIM-FREI) Comparer deux choix à 30 et 90 jours | A3 L17 |
 | 10 | (pris : C2-SIM-FREI) Préférences du bureau, vue du téléphone du Mitarbeiter, trajets communs encore bons ? | A3 L12, L15 |
-| 11 | Les indicateurs de la tête de la ville : écart net, blocage principal, urgences uniques ; prévu contre réel ; exercice sur un chantier d'essai | AU 3.2 à 3.4, 9.3, 11.6 |
+| 11 | (pris : C2-PROFILE13) Les indicateurs de la tête de la ville : écart net, blocage principal, urgences uniques ; prévu contre réel ; exercice sur un chantier d'essai | AU 3.2 à 3.4, 9.3, 11.6 |
 | 12 | Rejouer les 129 lignes sans verdict de la recette du 22.12. | A11 |
 | 13 | Mots techniques de la page, titres maladroits d'Abläufe | A9 |
 | 14 | « Entscheidung anlegen » invisible pour tous ; Abläufe pour les profils hors direction ; écrans V2 du Zwilling pas relus | B1.3, B1.5, B1.7 |

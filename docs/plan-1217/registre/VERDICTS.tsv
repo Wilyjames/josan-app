@@ -320,7 +320,7 @@ lot	c4/wirtschaft-p2-1222	REMPLACÉ	C4-LOTS-VILLE : Ancienne ville. La nouvelle 
 lot	c2/plan-motor-1222	REMPLACÉ	Moteur de l'ancienne ville ; Regelkreis dans la nouvelle page (d1-fenster.js). Deux points restent à prouver là-bas : AU-3.10 et AU-9.7.	C2-REGISTRE	23.12.
 lot	c2/plan-design-1222	REMPLACÉ	Mise en page de l'ancienne ville ; remplacée par la nouvelle page et l'ordre PREMIUM du 23.12., 13:42.	C2-REGISTRE	23.12.
 lot	c2/ma-app-ein-stand-1222	REMPLACÉ	« Bei dir » calculé une fois dépend de la clé planspiel:plan_konzept_1222, éteinte exprès ; le dessin est retiré chez le Mitarbeiter (ordre du Chef, 13:06). Le reste vise l'ancienne ville.	C2-REGISTRE	23.12.
-clé	ma:netz_stumm_1223	À POSER	Compte 4 (MA-TELEFON) : fiche « an ». Le code entre avec h97 ; à allumer après la pose.	C2-REGISTRE	23.12.
+clé	ma:netz_stumm_1223	À POSER	Compte 4 (MA-TELEFON) : fiche « an ». Le code est déjà dans h96j (vérifié) : à allumer maintenant.	C2-REGISTRE	23.12.
 annonce	c4/fix-start-wiederholt-1223	À POSER	a5b38332920 est dans h97. Après la pose, allumer start_wiederholt_1223 et fix:plan_funkloch_1223 ensemble.	C2-REGISTRE	23.12.
 annonce	c4/fix-sitzung-haengt-1223	À POSER	Compte 4 (K11) : c68c2f4f2f2, clé fix:sitzung_haengt_1223, prêt pour le staging, pas encore dans h97.	C2-REGISTRE	23.12.
 annonce	c2/netz-verlauf-1223	À POSER	Serveur seul : 0d79eb77053, aucune clé (prets/C2-VITESSE-SERVEUR-3.md).	C2-REGISTRE	23.12.
@@ -386,3 +386,6 @@ lot	c2/plan-simkern-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle pa
 lot	c2/plan-profile-kopf-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
 lot	c2/planspiel-wenn-eins-p9-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
 lot	c2/vitesse-planspiel-schnell-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
+clé	fix:v2_fahrzeug_plaetze_1222	À POSER	Oubliée. Code en prod (h96j), fiche « an », sans migration : à allumer maintenant.	C2-REGISTRE	23.12.
+clé	planspiel:ressource_grund_1222	À POSER	Oubliée. Code en prod (h96j), fiche « an », sans migration, lecture seule : à allumer maintenant.	C2-REGISTRE	23.12.
+clé	verwaltung:ad4_urlaub_anteilig	À POSER	Vaut « an », le code attend « ein » : ne fait rien. Écrire « ein » après la règle corrigée (c4/app-entiere-suite-1223) et la relecture d'A6.	C2-REGISTRE	23.12.
