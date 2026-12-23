@@ -319,6 +319,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "ln:gesten_ehrlich_1121",
   "ln:in_korrektur_glocke_1130",
   "ln:mail_baustelle_1204",
+  "ln:mail_einzeln_1223",
   "ln:mail_ms_1203",
   "ln:mail_nummer_pflicht_1204",
   "ln:mail_regeln_1204",
