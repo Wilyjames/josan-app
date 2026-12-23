@@ -26,7 +26,7 @@ export function netzWiederLesen(tick, { fenster = typeof window === "undefined" 
   let timer = null, seit = null;
   // Un court repos : la file part d'abord, le réseau se stabilise, et cent téléphones ne demandent pas à la même seconde.
   const bald = () => { if (timer || !erlaubt()) return; timer = setTimeout(() => { timer = null; Promise.resolve(tick({ sichtbar: true })).catch(() => {}); }, RUHE_MS + Math.floor(zufall() * GIGUE_MS)); };
-  const blick = () => { let z = null; try { z = kanal(); } catch { return; }
+  const blick = () => { let z; try { z = kanal(); } catch { return; }
     if (!z || z.status !== "SUBSCRIBED" || !z.seit || z.seit === seit) return;
     const zurueck = seit !== null; seit = z.seit; if (zurueck) bald(); };   // le premier abonnement n'est pas un retour
   fenster.addEventListener("online", bald); const uhr = setInterval(blick, KANAL_BLICK_MS); blick();
