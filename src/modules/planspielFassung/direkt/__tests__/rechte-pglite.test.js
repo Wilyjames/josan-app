@@ -54,5 +54,6 @@ describe('planspiel_lese_sicht_1223', () => {
     const R = await sichtLesen(client, 'material', b); expect(R.geprueft).toBe(true); expect(R.sicht.ist_zeiten).toBe('zu'); expect(Object.keys(R.sicht).sort()).toEqual([...b.tabellen, ...b.schluessel].sort())
     expect(Object.entries(R.sicht).filter(([, v]) => v === 'unbekannt').map(([k]) => k), 'une table nommée par un Teil n’existe pas').toEqual([])
   })
+  it('bien plus de clés que la porte n’en prend d’un coup (60)', async () => { const k = [...Array.from({ length: 150 }, (_, i) => `state:frei${i}`), ...KEYS], r = await sicht('chefin', [], k); expect(Object.keys(r.schluessel).length).toBe(155); expect(r.schluessel['state:rechnreg']).toBe('offen'); expect(r.schluessel['state:frei7']).toBe('leer') })
   it('rejouée deux fois, inverse deux fois', async () => { await W.exec(MIG); await W.exec(MIG); expect((await sicht('chefin')).tabellen.plan_wochen).toBe('offen'); await W.exec(INV); await W.exec(INV); expect(await zahl("select count(*) n from pg_proc where proname ~ '^planspiel_(lese_sicht|zeilen_vergleich|schluessel_zu|buero_aktiv)_1223'")).toBe(0); await W.exec(MIG) })
 })
