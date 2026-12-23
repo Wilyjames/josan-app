@@ -109,7 +109,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
   const puls = setInterval(() => { stauen(); if (Z) Z.schau() }, 25)
   const einer = async (t, m) => {
     const alt = tab && !offenVon(t) && L(t.liefert).every((w) => K.werte.has(w)) ? Object.fromEntries(t.liefert.map((w) => [w, K.werte.get(w)])) : null, geaendert = alt ? tab.filter((y) => trifftTeil(t, y)) : null
-    const t1 = Date.now(), m1 = ohr.marke(), steuer = new AbortController(), ende = () => steuer.abort(abbruch.reason); if (abbruch) abbruch.addEventListener('abort', ende, { once: true })
+    const erklaert = (n) => L(t.tabellen).some((x) => trifft(x, n)), t1 = Date.now(), m1 = ohr.marke(), steuer = new AbortController(), ende = () => steuer.abort(abbruch.reason); if (abbruch) abbruch.addEventListener('abort', ende, { once: true })
     try {
       const r = (await mitFrist(Promise.resolve().then(() => t.rechne(K, { signal: steuer.signal, geaendert, alt })), t.maxMs || maxMs, steuer)) || {}
       if (zu()) { setz(t, { zustand: 'abgebrochen', ms: Date.now() - t1 }); return }
@@ -119,7 +119,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
       const leer = t.liefert.filter((w) => r[w] === undefined)
       if (leer.length) throw new Error('nicht geliefert: ' + leer.join(', '))
       // l'app a avalé une lecture dont ce Teil dépend : il n'est pas lu. La dernière bonne valeur tient, avec son heure
-      const erklaert = (n) => L(t.tabellen).some((x) => trifft(x, n)), eben = new Set(ohr.seit(m1)), tot = t.sagtSelbst === true ? [] : ohr.seit(0).filter((n) => !n.startsWith('app_state')).filter((n) => erklaert(n) || (eben.has(n) && wortFuer(n))), halt = t.sagtSelbst === 'rpc' ? tot.filter((n) => !n.startsWith('rpc:')) : tot
+      const eben = new Set(ohr.seit(m1)), tot = t.sagtSelbst === true ? [] : ohr.seit(0).filter((n) => !n.startsWith('app_state')).filter((n) => erklaert(n) || (eben.has(n) && wortFuer(n))), halt = t.sagtSelbst === 'rpc' ? tot.filter((n) => !n.startsWith('rpc:')) : tot
       for (const n of tot) gesagt.add(n)
       if (halt.length) {
         // un autre calculait au même moment : lequel des deux l'a demandée ? Il recommence tout de suite, seul, avant que rien n'en dépende
@@ -134,6 +134,9 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
     } catch (e) {
       stauen(); if (zu()) { setz(t, { zustand: 'abgebrochen', ms: Date.now() - t1 }); return }
       weg(t); if (e && e.gesperrt) for (const w of t.liefert) K.letzte.delete(w)   // das Recht ist weg: auch der alte Wert ist nicht mehr zu zeigen
+      // welche Lesung ihn gekostet hat, bleibt am Namen stehen, bis er wieder gelesen ist: Wer ihn nur „gern“ nimmt, liefert ohne ihn ; der Autopilot soll es trotzdem wissen (autopilotLesung.js)
+      const weil = e && e.gesperrt ? [] : (e && e.quellen) || [...L(e && e.kopie).map((k) => 'app_state#' + k), ...ohr.seit(m1).filter((n) => !n.startsWith('app_state') && (erklaert(n) || wortFuer(n)))]
+      for (const w of t.liefert) if (weil.length) luecken.set(w, weil); else luecken.delete(w)
       setz(t, { zustand: e && e.gesperrt ? 'gesperrt' : 'fehler', ms: Date.now() - t1, stau: m.stau, grund: String((e && e.message) || e).slice(0, 200), ...(e && e.kopie ? { kopie: e.kopie } : {}), ...(e && e.quellen ? { quellen: e.quellen } : {}) })
     } finally { if (abbruch) abbruch.removeEventListener('abort', ende) }
   }

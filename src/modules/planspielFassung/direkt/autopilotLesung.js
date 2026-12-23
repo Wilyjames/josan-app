@@ -50,10 +50,10 @@ function quellenStand(liste) {
   return { alt, fehlt }
 }
 /**
- * Ein Teil darf sich trotz gefallener Tabelle liefern (gefallen.js: erste Öffnung, oder nach fünf Minuten). Die Seite sagt dann, was fehlt ; der Autopilot aber steht darauf nicht.
- * „quellen“ sagt seine Funktionen selbst (QSTAND, oben) ; ein geerbter Name ohne eigene Quelle steht über seine Zutat in der Kette.
+ * Was in der Kette gefallen und noch nicht wieder gelesen ist (lauf.js: K.luecken), in Wörtern. Ein Bauer, der es nur „gern“ nimmt, liefert ohne es, oder mit dem letzten Wert von heute
+ * (bauer/rest.js) ; die Seite sagt es, der Autopilot aber steht darauf nicht. Von den Schlüsseln der App zählen nur seine eigenen (oben) ; „quellen“ sagt seine Funktionen selbst (QSTAND).
  */
-const unvollstaendig = (K, t, n) => (((K.luecken && K.luecken.get(n)) || []).filter((x) => !(t && t.sagtSelbst === 'rpc' && x.startsWith('rpc:'))).map((x) => wortFuer(x) || 'weitere Angaben'))
+const unvollstaendig = (K, t, n) => ((K.luecken && K.luecken.get(n)) || []).filter((x) => !(t && t.sagtSelbst === 'rpc' && x.startsWith('rpc:'))).map((x) => (x.startsWith('app_state#') ? wort(x.slice(10)) : wortFuer(x) || 'weitere Angaben')).filter(Boolean)
 /**
  * Was die Seite bekommt, NACHDEM sie die neuen Daten zeigt: AUTO.lesung(lesungFuerAutopilot(K, teile, …)). Nur Zeiten und Wörter, keine Daten.
  * `gefallen`: Name → Wörter der Lesungen, die beim Rechnen dieses Namens gefallen waren. `autopilotLesungNeu` führt sie über die Durchgänge.
