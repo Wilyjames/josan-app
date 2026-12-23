@@ -86,3 +86,34 @@ Preuve : 217 tests sur 217 sur les 11 bancs concernés, UTC et Berlin. La série
 
 **À faire par qui construit la page** : relancer `scripts/planspiel-fassung/kern-bauen.mjs`. Sans cela, le calcul fait dans la page garde les anciennes heures, sans la phrase « schon vorher offen ».
 Reste ailleurs dans l'app, non touché : `material/materialPostfach.js:41`, `material/repository.js:146` et le repli de `matBereiche.js:48` comparent encore le stock total au Mindestbestand.
+
+## Lot 4 : ce que les moteurs livrent · PRÊT · `c2/stufe4-1223` @ 36f4b60d61b
+
+**Pourquoi les Vorgänge n'avaient ni lieu ni heures.** Exprès, les écrans n'envoient au serveur qu'une référence hachée (aucun nom ne part). Personne ne la relisait. Le direct hache de nouveau ce que le lecteur a déjà sous les yeux et compare. Aucune lecture de plus, rien d'envoyé.
+
+| Vorgang | Lieu et heures |
+|---|---|
+| Neuer Auftrag, Baustellenende, Aufnahme, Nachweis läuft ab, LN abgelehnt, Sperrpause d'une Schicht | retrouvés, avec les heures à venir |
+| Fahrer fällt aus | les Schichten de cette personne ce jour-là, sans son nom |
+| Planänderung | les Baustellen de la semaine ; heures : « Die Meldung nennt nur die Woche … » |
+| Référence non reconnue | « Ort nicht eingetragen: … », rien n'est deviné |
+
+L'ordre met la semaine en cours d'abord. Sans le droit de voir le plan : pas de lieu.
+
+**Champs pour la page** (ajoutés à la fin, aucun indice ne bouge) :
+- `RE.m.folgen.e.li[i]` : [8] début de la prochaine Schicht, [9] raison si lieu ou heures manquent, [10] signalé le.
+- `RE.m.folgen.e.w[i]` : [7] lieu, [8] heures, [9] raison si heures absentes, [10] depuis.
+
+Aussi dans ce lot :
+- « Engpass: 275. » devient « Engpass: Monteur / Lokführer. », pareil pour les lignes par métier.
+- Unterkunft sans aucune maison : plus jamais « erfüllt ». La condition vaut `null`, avec `hinweis` « Es ist noch keine Unterkunft angelegt. ». **La page doit afficher `hinweis`, et le kern doit être reconstruit.**
+- Stunden ohne LV : Projektleitung, geste « Nachtrag erfassen ».
+- Niemand eingeteilt : une personne retirée un jour, puis « Änderung übertragen » : la cause vaut pour chaque jour du même bloc.
+
+Preuve : tout le Planspiel 1 049 sur 1 049, moteurs et recette 573 passés plus 11 échecs attendus d'avance, UTC et Berlin.
+Coût : **le passage s'allonge un peu**, environ 28 ms au pire sur un plan inventé (4 semaines, 60 personnes, 45 Vorgänge), dont 18 seulement s'il y a des Nachweise.
+Pas vérifié : combien des 45 vrais Vorgänge sont retrouvés, et l'affichage.
+
+Pas fait ici :
+- Lit à 400 km / 180 Min. : le code dit déjà 400 km, c'est la valeur enregistrée en production (1 500 km / 18 000 Min.) qui le remplace. À COORD2 de la changer.
+- Mandat du moteur 1, crise du moteur 4 : déjà livrés (`ziel.w.ma`, `plan.p.kr`), à montrer par C2-MOTOREN-VORNE.

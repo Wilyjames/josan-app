@@ -26,6 +26,6 @@
 .uebz .st b,.uebn .st b{font-size:15px;line-height:20px;white-space:nowrap;font-variant-numeric:tabular-nums}.uebn .st b{color:var(--txt)}
 .uebn small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .uebr{margin:var(--a3) 0}.uebr button{height:auto;min-height:44px;padding:var(--a1) 6px;line-height:16px}.uebr button b{display:block;color:var(--txt);font-variant-numeric:tabular-nums}
-.uebzur{padding:var(--a3) var(--rand) 0}.uebzur .mini{padding-left:0}.uebzur+.teil{padding-top:var(--a1)}
+.uebzur{padding:var(--a3) var(--rand) 0}.uebzur .mini{padding-left:0;min-height:36px}.uebzur+.teil{padding-top:var(--a1)}
 @media(max-width:950px){.uebers>.teil,.uebers>.tun{order:0}}
 @media(max-width:740px){.uebnav .bascule button{min-height:44px}.uebzur .mini,.uebfil{min-height:44px}}

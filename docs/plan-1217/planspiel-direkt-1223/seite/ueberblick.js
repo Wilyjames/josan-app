@@ -27,6 +27,7 @@ const UEBER = (() => {
   const fristTag = f => { const m = /^(\d\d)\.(\d\d)\.(\d{4})(?:, (\d\d:\d\d))?/.exec(f.bis || ''); return m ? { tag: `${m[3]}-${m[2]}-${m[1]}`, uhr: m[4] || '' } : null; }, sonntag = () => { const t = new Date(HEUTE() + 'T12:00:00Z').getUTCDay(); return KERN.plusTage(HEUTE(), (7 - t) % 7); };
   function stufeVon(f) {
     const s = KLAR.offen(f)[0], g = KLAR.gruppe(f), q = fristTag(f); if (g === 0 && s && s.von <= J()) return 0;
+    if (g === 1 && s && s.tag <= HEUTE()) { const so = KLAR.sorte(f); if (so === 'material' && s.von <= J()) return 0; if (so === 'unterkunft' || so === 'material') return 1; }   /* das Team arbeitet schon ohne das Gerät ; das Bett wird heute Abend gebraucht */
     if ((g === 0 && s && s.tag === HEUTE()) || (q && q.tag === HEUTE() && !(q.uhr && KERN.berlinMinuten(q.tag, q.uhr) < J()))) return 1;
     return g < 2 || f.z === 'x' || (q && q.tag <= sonntag()) ? 2 : 3;
   }
@@ -36,6 +37,7 @@ const UEBER = (() => {
     const s = KLAR.offen(f)[0], fr = KLAR.frist(f), g = KLAR.gruppe(f), q = fristTag(f), seit = /^(\d\d)\.(\d\d)\.(\d{4})$/.exec(f.f.seit || ''), st = seit && `${seit[3]}-${seit[2]}-${seit[1]}`, sT = st ? (st === HEUTE() ? 'seit heute' : `seit ${seit[1]}.${seit[2]}.`) : '';
     if (g === 0 && s && s.von <= J()) return `seit ${KLAR.uhr(s.von)} Uhr, Schicht bis ${KLAR.uhr(s.bis)} Uhr`;
     if (g === 0 && s) return `${sT ? sT + ', ' : ''}Beginn ${KLAR.tagName(s.tag)}, ${KLAR.uhr(s.von)} Uhr`;
+    if (g === 1 && s && s.von <= J() && KLAR.sorte(f) === 'material') return `seit ${KLAR.uhr(s.von)} Uhr, Schicht bis ${KLAR.uhr(s.bis)} Uhr`;
     if (fr.ue) return gross(fr.t); return q ? `${sT ? sT + ', ' : ''}${fr.t}` : sT ? `${sT}, keine Frist eingetragen` : 'keine Frist eingetragen';
   }
   /** Was passiert, wenn niemand etwas tut: ein kurzer Halbsatz. Zahlen nur aus dem Fall. */
@@ -152,8 +154,10 @@ const UEBER = (() => {
 window.UEBER = UEBER;
 /* Einhängen: Der Überblick ist die Ankunft jedes Profils ; ein Fall öffnet sich mit einem Klick, „Überblick“ (oder noch einmal „Jetzt“) führt zurück */
 { const pJ = pJetzt, fs = fallSetzen, pr = profil, ac = act; let ankunft = 0;
-  pJetzt = () => (UEBER.offen() ? UEBER.tafel() : (S.profil === 'lo' ? '' : `<div class="uebzur"><button class="mini" data-do="ueberblick">${ico('prev')}Überblick</button></div>`) + pJ());
+  /* Nach einem „Ja“ in der Simulation steht der Fall auf „Danach“: Dann ist sein Ergebnis zu sehen, nicht der Überblick. Wer den Überblick öffnet, stellt den Fall wieder auf „Jetzt“. */
+  const ergebnis = () => S.modus === 0 && hatFall() && schritt().art === 'danach' && !!NEHMEN.von(S.fall), aufJetzt = () => { if (ergebnis()) { S.t = F().j * DAU + .02; S.spielt = false; } }; UEBER.aufJetzt = aufJetzt;
+  pJetzt = () => (S.ueb && ergebnis() && (S.ueb = 0), UEBER.offen() ? UEBER.tafel() : (S.profil === 'lo' ? '' : `<div class="uebzur"><button class="mini" data-do="ueberblick">${ico('prev')}Überblick</button></div>`) + pJ());
   fallSetzen = (...a) => { const r = fs(...a); if (r !== false && !ankunft) S.ueb = 0; return r; };
   profil = p => { ankunft = 1; if (S.profil !== p) S.uebw = ''; S.ueb = 1; try { return pr(p); } finally { ankunft = 0; } };
-  act = s => { const a = s.split(':')[0]; if (s === 'modus:0' && S.modus === 0 && !S.haus && !S.live && !S.folgen && !S.auto && !S.einst) S.ueb = 1; else if (/^(stufe|fall|folgen|mfolgen|los|vonvorn|tourFall)$/.test(a) && S.modus === 0) S.ueb = 0; return ac(s); }; }
-Object.assign(ACT, { ueberblick: () => { zuF(); S.ueb = 1; S.haus = ''; S.einst = ''; S.auto = 0; S.folgen = 0; S.live = null; if (S.modus) return modus(0); kopf(); return malen({ alles: true, oben: true }); }, ueb: (n, v, w) => UEBER.auf(v, +w || 0), uebK: (n, v, w) => UEBER.kzAuf(v, +w || 0), uebD: (n, v, w) => UEBER.dranAuf(v, +w || 0), uebL: (n, v) => UEBER.lageAuf(v), uebN: (n, v) => UEBER.neuAuf(v), uebS: (n, v) => UEBER.hin(v), uebW: () => UEBER.werAuf(), uebWer: (n, v) => { zuF(); S.uebw = v || ''; tafelR(); return UEBER.hin('f'); }, uebF: n => { zuF(); modus(1); return act('fakt:' + n); } });
+  act = s => { const a = s.split(':')[0]; if (s === 'modus:0' && S.modus === 0 && !S.haus && !S.live && !S.folgen && !S.auto && !S.einst) { S.ueb = 1; UEBER.aufJetzt(); } else if (/^(stufe|fall|folgen|mfolgen|los|vonvorn|tourFall)$/.test(a) && S.modus === 0) S.ueb = 0; return ac(s); }; }
+Object.assign(ACT, { ueberblick: () => { zuF(); S.ueb = 1; S.haus = ''; S.einst = ''; S.auto = 0; S.folgen = 0; S.live = null; if (S.modus) { modus(0); if (S.ueb) return; S.ueb = 1; } UEBER.aufJetzt(); kopf(); return malen({ alles: true, oben: true }); }, ueb: (n, v, w) => UEBER.auf(v, +w || 0), uebK: (n, v, w) => UEBER.kzAuf(v, +w || 0), uebD: (n, v, w) => UEBER.dranAuf(v, +w || 0), uebL: (n, v) => UEBER.lageAuf(v), uebN: (n, v) => UEBER.neuAuf(v), uebS: (n, v) => UEBER.hin(v), uebW: () => UEBER.werAuf(), uebWer: (n, v) => { zuF(); S.uebw = v || ''; tafelR(); return UEBER.hin('f'); }, uebF: n => { zuF(); modus(1); return act('fakt:' + n); } });

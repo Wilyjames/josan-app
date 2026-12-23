@@ -39,3 +39,8 @@ Fenêtre C2-SIM-FREI, compte 2. Page : `seite/` (bus). App : branche `c2/sim-fre
 
 test-06 et test-13 (arrêt), test-07 77/78, test-09 68/71, test-10 57/60, test-15 51/54, test-20 49/50, test-21 14/16, test-23 11/15, test-24 (chemin manquant).
 Les mêmes nombres sur le bus sans mes changements ; test-04 est passé au vert. (test-12 : fichier de calcul absent de l'exemplaire, non comparé.)
+
+## Section G, lignes 2 et 3 (23.12.)
+
+- **G2, la fiche d'une Schicht se fermait quand son heure change.** Déjà corrigé dans la page (fa177711a1f), sans preuve à l'écran. Ajouté : `seite/abnahme/test-32-schicht-offen.mjs`, deux lectures comme dans l'app, fiche ouverte dans une maison ou dans la carte, une ou deux Schichten le même jour. 39/39 (1440, 390, 360). La même page sans la correction : 7/13, la fiche se ferme quatre fois sur quatre.
+- **G3, « Quelle fehlt » 15 s après le retour du réseau.** App 51ccf826cdd, branche `c2/sim-frei-1223`, sans clé. Cause : au retour, seules les clés encore en grâce étaient relues ; ce qui était déjà au bandeau attendait la relecture de 15 s. Maintenant : relu tout de suite, puis après 1,5 s, 3 s et 6 s, clés et requêtes. Une vraie panne reste au bandeau, et les essais s'arrêtent. Test `quelle-fehlt-netz-zurueck-1223.test.js` : 5 rouges sur 7 avec l'ancien code, 7/7 ; 179 tests voisins verts, UTC et Berlin. **Pas essayé dans la vraie app avec une vraie coupure.**
