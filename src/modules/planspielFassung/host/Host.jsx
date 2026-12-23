@@ -19,7 +19,7 @@ import { PORTEN } from './porten.js'
 
 const GRUND = {
   daten: 'Die Daten für die Stadt sind gerade nicht vollständig lesbar. Es wird gleich noch einmal gelesen.',
-  seite: 'Das Planspiel lädt gerade nicht. Sobald die Verbindung wieder da ist, kommt die Stadt von selbst.',
+  seite: 'Das Leitwerk lädt gerade nicht. Sobald die Verbindung wieder da ist, kommt die Stadt von selbst.',
   start: 'Die Stadt konnte nicht aufgebaut werden.',
 }
 // « Kein Netz » de l'app couvrirait le bouton de retour de la page au téléphone ; la page dit elle-même la coupure et l'heure
@@ -65,9 +65,9 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
   const rahmen = (el) => { ref.current = el; if (el && B.current) B.current.rahmenSetzen(el) }   // la page parle avant la fin de son chargement
   const zurueck = <button type="button" data-geste="planspiel-fassung-zu" onClick={() => onZu && onZu()}>{tt('Zurück zur App')}</button>
   return (
-    <div ref={dach} className="pfh" role="dialog" aria-modal="true" aria-label={tt('Planspiel')} data-anker="planspiel-fassung.host" data-phase={b.phase}>
+    <div ref={dach} className="pfh" role="dialog" aria-modal="true" aria-label={tt('Leitwerk')} data-anker="planspiel-fassung.host" data-phase={b.phase}>
       <style>{CSS}</style>
-      {b.src ? <iframe key={b.src} ref={rahmen} src={b.src} title={tt('JOSAN Planspiel')} allow="fullscreen; clipboard-write" inert={b.phase !== 'seite'} onLoad={(e) => B.current && B.current.geladen(e.currentTarget)} /> : null}
+      {b.src ? <iframe key={b.src} ref={rahmen} src={b.src} title={tt('JOSAN Leitwerk')} allow="fullscreen; clipboard-write" inert={b.phase !== 'seite'} onLoad={(e) => B.current && B.current.geladen(e.currentTarget)} /> : null}
       {b.phase === 'laden' ? <div className="pfh-mitte"><p role="status">{tt('Die Stadt wird aufgebaut …')}</p>{b.anteil > 0 ? <progress max="1" value={b.anteil} aria-label={tt('Daten der App gelesen')} /> : null}{zurueck}</div> : null}
       {b.phase === 'fehler' ? <div className="pfh-mitte"><p role="alert">{tt(GRUND[b.grund] || GRUND.start)}</p>{b.grund === 'seite' && b.stand ? <p>{tt('Letzter Stand')}: {uhrzeit(b.stand)}</p> : null}<div className="pfh-reihe"><button type="button" className="haupt" data-geste="planspiel-fassung-nochmal" onClick={() => B.current && B.current.nochmal()}>{tt('Noch einmal versuchen')}</button>{zurueck}</div></div> : null}
     </div>
