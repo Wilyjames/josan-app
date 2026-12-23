@@ -27,6 +27,7 @@ teile/b12-auto.js
 kosten.js
 kommt.js
 gelernt.js
+autopilot-wache.js
 autopilot.js
 betrieb.js
 einstell.js
@@ -48,4 +49,5 @@ teile/d1-fenster.js
 teile/d2-befehl.js
 teile/d3-act.js
 teile/d4-eingabe.js
+uebergabe.js
 ende.js
