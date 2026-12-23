@@ -513,6 +513,15 @@ const MA3_SUITE = Object.freeze({
 /** Z5 · le nouveau Mitarbeiter (23.12.) : paires exactes [aujourd'hui, avant] ; au plus une fois. */
 export const Z5_NEUER_MA = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    // Z5 (23.12, planung:absage_im_plan_1223, AUS : rien) : la case et la question du Wochenplan lisent « Kann nicht »
+    Object.freeze(["setQualis,msgs=null,setMsgs,setWaState,waState,", "setQualis,setMsgs,setWaState,waState,"]),
+    Object.freeze(["const abgesagt=useMemo(()=>absagePruefer({msgs,week,statusMap:best.statusMap,maIdVon:(n)=>(maByName(data.stammdaten,n)||{}).id}),[msgs,week,best.statusMap,data.stammdaten]);", ""]),
+    Object.freeze(["entfallen,frage,tt,weiter,abgesagt});const schutzMengeP", "entfallen,frage,tt,weiter});const schutzMengeP"]),
+    Object.freeze(["ziele,frage,tt,weiter,abgesagt});const schutzZusatzP", "ziele,frage,tt,weiter});const schutzZusatzP"]),
+    Object.freeze(["week,ziele,tt,vor,abgesagt});", "week,ziele,tt,vor});"]),
+    Object.freeze(["x.st===\"bestaetigt\"&&!abgesagt({name:clean(altName),maId:altMaId},bi,d,pi))||null:null;", "x.st===\"bestaetigt\")||null:null;"]),
+    Object.freeze(["<KannNichtMarke absage={abgesagt({name:nmC,maId:effektiveZelle(pd).maId},bi,d,pi)}/>", ""]),
+    Object.freeze([" import KannNichtMarke from \"../modules/bestaetigung/components/KannNichtMarke1223.jsx\"; import { absagePruefer } from \"../lib/planung/absageImPlan1223.js\";", ""]),
     // Z5 (23.12, ketten:ersatz_plan_senden_1223, AUS : rien) : de quoi envoyer son plan au remplaçant
     Object.freeze([" senden={nurLesen?null:{wi,hinweise,stammdaten:data.stammdaten,wochen:data.weeks,setMsgs,setWaState,waState,statusMap:best.statusMap,...(mae?{freigabenStand:vw.urlaubFreigabenStand}:{})}}", ""]),
     // Z5 (23.12, antraege:ersatz_oben_1223, AUS : rien) : la bande en haut des Anträge et le but « Ersatzkette »
