@@ -42,7 +42,7 @@ describe("① l'épreuve : mêmes heures, l'une avec trajet et logement", () => 
     const kc = K.optionKosten(b, c.r, preise()), kd = K.optionKosten(b, d.r, preise());
     expect([kc.summe, kd.summe]).toEqual([30, 370]);
     expect(kd.posten.map((p) => [p.art, p.betrag])).toEqual([["fahrt", 300], ["unterkunft", 70]]); expect(kd.posten[0].formel).toMatch(/^1 Hin- und Rückfahrt: /);
-    for (const l of [x.optionen, [...x.optionen].reverse()]) { const w = W.bewerten(b, l, { preise: preise() }, {}); expect(w.optionen.filter((o) => o.empfohlen).map((o) => o.wer)).toEqual(["Carla SA-3"]); expect(w.grund).toContain("am niedrigsten"); }
+    for (const l of [x.optionen, [...x.optionen].reverse()]) { const w = W.bewerten(b, l, { preise: preise() }, {}); expect(w.optionen.filter((o) => o.empfohlen).map((o) => o.wer)).toEqual(["Carla SA-3"]); const i = w.optionen.findIndex((o) => o.empfohlen); expect(w.grund).toBe(`Bei gleichen Stunden ist ${"ABC"[i]} (Carla SA-3) empfohlen, weil dort die Mehrkosten am niedrigsten sind.`); }
   });
   it("les prix inversés inversent la recommandation : c'est bien le coût qui décide", async () => {
     const { b, x } = await spiel([person("SA2")]), p = preise({ km: (rid) => ({ km: rid === "p14" ? 10 : 90, quelle: "gemessene Strecke" }) });
