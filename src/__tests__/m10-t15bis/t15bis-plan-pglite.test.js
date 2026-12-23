@@ -84,7 +84,7 @@ const stand = async () => J((await q(`select (select md5(string_agg(key || coale
   (select md5(string_agg(w.id::text || w.tag || coalesce(w.kopf::text, ''), '|' order by w.id)) from public.plan_wochen w) w`))[0]);
 
 beforeAll(async () => {
-  db = await basisAufbauen();
+  db = await basisAufbauen({ ohne: ["20261223649000_plan_fakten_gemerkt_1223.sql"] }); // C2-VITESSE-SERVEUR 23.12. : ce banc juge le corps d'avant 20261223649000 ; le nouveau a son banc (c2-plan-fakten-1223)
   da = (await q("select to_regprocedure('public.netz_plan_server_fakten(date)') f"))[0].f !== null;
   await db.exec(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
     as $$ select coalesce(nullif(current_setting('tb.heute', true), '')::date, (now() at time zone 'Europe/Berlin')::date) $$;`);
@@ -107,7 +107,7 @@ describe("T15-bis ⓪ rouge avant · AUS = hier à l'octet", () => {
       (select md5(string_agg(key || value::text, '|' order by key)) from public.app_config) c`)).rows[0]);
     const g = async (d) => (await d.query(`select p.prosrc s, coalesce(p.proacl::text, '') a, array_to_string(p.proconfig, ',') c, p.provolatile v, p.prosecdef d, pg_get_functiondef(p.oid) f
       from pg_proc p where p.oid = 'public.tagesbericht_netz_ereignisse_plan()'::regprocedure`)).rows[0];
-    const ohne = await basisAufbauen({ ohne: [...T15BIS_MIGRATIONEN, ...T15BIS_ABHAENGIG] });   // rot-c : sans le lot, ses dépendantes (garde P0001) ne se posent pas
+    const ohne = await basisAufbauen({ ohne: [...T15BIS_MIGRATIONEN, ...T15BIS_ABHAENGIG, "20261223649000_plan_fakten_gemerkt_1223.sql"] });   // rot-c : sans le lot, ses dépendantes (garde P0001) ne se posent pas
     try {
       HIER = { m: await m(ohne), g: await g(ohne), mh: await m(ohne, ["tagesbericht_heute"]), s: await s2(ohne) };   // AVANT l'essai clé AN ci-dessous
       expect(await code(ohne.query("select public.netz_plan_schicht_problem('{}'::jsonb)"))).toBe("42883");
@@ -115,7 +115,7 @@ describe("T15-bis ⓪ rouge avant · AUS = hier à l'octet", () => {
         on conflict (key) do update set value = public.app_config.value || excluded.value`);
       expect((await ohne.query("select public.tagesbericht_netz_ereignisse_plan() r")).rows[0].r).toEqual([]);   // rouge : clé AN, aucun fait du plan
       await ohne.exec(`update public.app_config set value = value - 'tagesbericht:netz' - '${SCHLUESSEL}' where key = 'read_from'`);
-      const frisch = await basisAufbauen();
+      const frisch = await basisAufbauen({ ohne: ["20261223649000_plan_fakten_gemerkt_1223.sql"] }); // C2-VITESSE-SERVEUR 23.12. : ce banc juge le corps d'avant 20261223649000 ; le nouveau a son banc (c2-plan-fakten-1223)
       try {
         expect(await m(frisch)).toBe(HIER.m);
         expect(await s2(frisch)).toBe(HIER.s);

@@ -97,7 +97,7 @@ const objekte = (bedarf) => [...new Set((fahrzeugBedarfQuelle(bedarf) || []).map
   .filter((b) => b && b.maId).map((b) => `${b.maId}.${b.montag.replace(/-/g, "")}`).filter((o) => ID.test(o)))].sort();
 
 beforeAll(async () => {
-  db = await basisAufbauen();
+  db = await basisAufbauen({ ohne: ["20261223649000_plan_fakten_gemerkt_1223.sql"] }); // C2-VITESSE-SERVEUR 23.12. : ce banc juge le corps d'avant 20261223649000 ; le nouveau a son banc (c2-plan-fakten-1223)
   await db.exec(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
     as $$ select coalesce(nullif(current_setting('tb.heute', true), '')::date, (now() at time zone 'Europe/Berlin')::date) $$;`);
   for (const [i, m] of MONTAGE.entries()) {

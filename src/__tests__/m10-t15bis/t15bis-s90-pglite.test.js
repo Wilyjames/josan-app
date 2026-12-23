@@ -89,7 +89,7 @@ const server = async (wochePacked, montag, unterkuenfte) => (await q("select pub
 const form = (l) => l.map((x) => J({ tag: x.tag, maId: x.maId, baustelle: x.baustelle })).sort();
 
 beforeAll(async () => {
-  db = await basisAufbauen();
+  db = await basisAufbauen({ ohne: ["20261223649000_plan_fakten_gemerkt_1223.sql"] }); // C2-VITESSE-SERVEUR 23.12. : ce banc juge le corps d'avant 20261223649000 ; le nouveau a son banc (c2-plan-fakten-1223)
   await db.exec(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
     as $$ select coalesce(nullif(current_setting('tb.heute', true), '')::date, (now() at time zone 'Europe/Berlin')::date) $$;`);
   for (const m of MONTAGE) {
