@@ -1,6 +1,10 @@
 # C4-LOTS-VILLE : les lots de la ville ramenés
 
-Branche `c4/lots-ville-1223` @ ed6c32b5d78, posée sur h97a (`reprise/c2-h97-tete-1223` 73f4a546235). `seite/`, `host/` et `dauerlauf.js` ne sont pas touchés : deux patchs, plus bas.
+**À prendre : `c4/lots-ville-h97b-1223` @ 96238e0e626.** Elle est posée droit sur `c2/h97b-rouges-1223` @ 2e084c327d2 : h97b contient déjà les lots d'avant (ed6c32b5d78) et la réparation des étiquettes ; il ne manquait que deux commits, « Ausgesetzt » et « Wieder selbst machen lassen ». `seite/` n'est pas touché : un patch, plus bas.
+
+Attention, h98 seule (`reprise/c2-h98-1223` @ dd54a2380d2) ne contient pas les lots de la ville : ils arrivent avec h97b, que COORD2 pose par-dessus.
+
+Pour mémoire : `c4/lots-ville-1223` @ 85cc62c11b4 est le même contenu sur la tête de K7 (`c4/h97-direkt-1223` @ 53a243044f3). Ne pas réunir les deux.
 
 ## Déjà réunis ici : à ne pas refaire ailleurs
 
@@ -34,12 +38,12 @@ Quand on ouvrait l'ancienne ville une deuxième fois (retour d'un autre écran),
 
 ## À faire par COORD2
 
-1. **`prets/LOTS-VILLE-hote.patch`** (dauerlauf.js, host/antrieb.js, host/sagen.js, deux fichiers de tests) : la moitié « hôte » de h96e-tete. Sans lui, la maison dit bien ce qui manque, mais ne se relit pas d'elle-même pour une seule clé. Appliqué sur cette tête : 191 tests verts (les deux fichiers du patch et `planspielFassung/host`). `K11-ausfall-host.patch` touche aussi l'hôte : poser l'un après l'autre et regarder.
+1. `prets/LOTS-VILLE-hote.patch` : **ne plus poser**, K7 l'a réuni dans 53a243044f3. À vérifier par COORD2 en fermant h97b : la part `host/` de K7 après 59a2c87a68f.
 2. `prets/LOTS-VILLE-seite-autopilot.patch` : **déjà posé** par COORD2 (d86e76c2148). Rien à faire.
 3. Clé `planspiel:ville_prognose_1222` : à allumer avec la pose (décision de COORD4, 23.12., 16:02 ; le Chef a dit de trancher).
-4. `zwilling:aussetzen_1222` et la migration `20261222180700_autopilot_aussetzen_1222.sql` (inverse à côté) : essai fini et vert, **attend le oui de COORD4**. Après deux erreurs de suite, l'action ne fait plus que proposer ; la Geschäftsführung la remet en marche. Limite : la carte « ausgesetzt » et le bouton « Wieder selbst machen lassen » sont dans l'ancienne ville. La nouvelle page ne les montre pas encore. Proposition : les porter dans `seite/autopilot.js` avant d'allumer.
-5. Clé `planspiel:ville_modi_netz_1223` : ancienne ville seulement, éteinte. Proposition : ne l'allumer que si l'ancienne ville reste en service.
-6. Page, téléphone, profil Lohn (390) : dans l'en-tête, « Letzte Lesung vollständig » passe sous « Tour » (image `profil-lohn-390.jpg`).
+4. `zwilling:aussetzen_1222` et la migration `20261222180700_autopilot_aussetzen_1222.sql` (inverse à côté) : **oui de COORD4** (23.12.). Dans l'ordre : la migration, cette branche, le patch `prets/LOTS-VILLE-seite-weiter.patch` (`autopilot.js`, `stopp-app.js`, `gesten.js` ; page à reconstruire), puis la clé. Après deux erreurs de suite, l'action ne fait plus que proposer. La nouvelle page montre alors une pièce « Ausgesetzt » dans la maison Zwilling (elle n'existe que s'il y a quelque chose), avec deux boutons : « Wieder selbst machen lassen » et « Zwilling-Steuerung öffnen ». Le premier passe par la porte du vrai Stopp : il faut aussi `planspiel:fassung_stopp_1223`, sinon seul le second se voit. L'app relit, pose la question, et n'écrit qu'au Ja. Aucun droit ne change : la même fonction du serveur, Geschäftsführung seule.
+5. Clé `planspiel:ville_modi_netz_1223` : **oui de COORD4**, tant que l'ancienne ville existe. À allumer à la pose.
+6. Téléphone, « Letzte Lesung vollständig » sous « Tour » : **réglé dans la page actuelle**. Pendant la première lecture, elle écrit « Live liest … » et non plus « Letzte Lesung » (`seite/teile/e1-direkt.js`). Rien à poser.
 7. Petit défaut de la page (`seite/`) : le titre des étapes est toujours « Weg der Stunde », même au-dessus d'étapes d'argent. Proposition : « Schritte ».
 
 ## À savoir avant de poser
@@ -66,4 +70,8 @@ Quand on ouvrait l'ancienne ville une deuxième fois (retour d'un autre écran),
 - Les 14 autres profils du bureau, même montage, 1440 et 390 : tout vert. Pas de pièce d'argent, pas de montant dans les pièces neuves, rien de « nicht gelesen », rien ne déborde. Einsatzleitung et Lohn refaits sur la tête finale. Script : `scripts/planspiel-direkt-1223/raeume-plus.mjs`.
 - À l'écran, ville-modi (ancienne ville, clé allumée) : `scripts/planspiel-ville-modi-1222/essai.mjs`, 72 contrôles verts à 1440 et 390 ; rejoué à 1440 sur la tête finale, 36 verts.
 - `aussetzen` : banc du serveur sur tout l'arbre des migrations 8 verts (UTC et Berlin) ; dans l'app montée, ancienne ville, 1440 et 390, 22 verts (`scripts/planspiel-ville-autopilot-1222/aussetzen.mjs`).
+- « Ausgesetzt » dans la nouvelle page, app montée, vraie migration, page du bus avec le patch, 1440 et 390 : `scripts/planspiel-direkt-1223/ausgesetzt.mjs`, 29 verts. Clé éteinte : rien n'est demandé au serveur, pas de pièce. Allumée : deux erreurs, l'arrêt, la carte, les deux boutons, la question, le Ja, le niveau rendu, la pièce qui part ; ensuite seules les erreurs neuves comptent. Images `wieder-selbst-*.jpg`.
+- Sur 96238e0e626 : 1582 tests verts, 5 rouges de charge, verts rejoués seuls (110 sur 110). Pièces neuves : Geschäftsführung 50, Einsatzleitung 12, Lohn 12 contrôles verts. Ancienne ville, `aussetzen.mjs` : 22 verts (sur la tête d'avant).
+- Trouvé en route et corrigé, ancienne ville aussi : si seul le journal est lu, on ne sait pas si l'action avait son propre niveau. On rend alors exactement celui d'avant, jamais plus.
+- **Pas expliqué** : dans l'essai du Stopp (`stopp-live.mjs`), le passage « Administrator » a échoué 2 fois sur 7 avec ce patch, 0 fois sur 4 sans lui. Répété seul, 10 sur 10 des deux côtés ; le patch n'a pas de code sur ce passage. Sans doute un échange de cadre pendant l'essai. À regarder si RECETTE le revoit.
 - Pas vu : le staging.
