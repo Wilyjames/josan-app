@@ -261,4 +261,6 @@ fieldset.diagnose .dg-mono{overflow-wrap:break-word;min-width:0}
 .rf-verwaltung-konto .rowbtns>.lbl>.inp{margin-top:5px}
 .rf-verwaltung-konto .rowbtns>.lbl>input.inp{min-height:44px}
 .rf-verwaltung-konto .rowbtns:has(>.lbl)>.btn-prim{min-height:44px}}
+/* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus. */
+@media(min-width:641px){.content>.rf-verwaltung-speicher{margin-bottom:var(--sp-4)}}
 `;

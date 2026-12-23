@@ -385,4 +385,7 @@ ${alle(".kf-item", "padding:12px 14px")}
 @media(min-width:641px) and (max-width:1599px){
 .shell .kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>tbody>tr>td{padding-left:8px;padding-right:8px}
 .shell .kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>tbody>tr>td.b{min-width:200px}}
+/* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus ; Notation : les boutons décollés du cadre vide. */
+@media(min-width:641px){.content>.kf-lt.rf-dispo-notation{margin-bottom:var(--sp-4)}}
+.kf-lt.rf-dispo-notation :is(.hint,.st-akt)+.empty{margin-top:10px}
 `;

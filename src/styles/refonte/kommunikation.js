@@ -307,4 +307,6 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 /* 23.12 · CSS-BUERO lot 4. Krankmeldung ohne AU : la phrase « Name · von – bis · 3 Tage ohne AU » se lit sur une ligne ; chaque
    morceau de texte tombait sur la sienne. */
 .shell [data-anker="einsatzleiter-antr-au-fehlt"] .kf-item{display:block;font-size:var(--fs-md);line-height:1.6}
+/* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus. */
+@media(min-width:641px){.content>.rf-komm.rf-komm-wa{margin-bottom:var(--sp-4)}}
 `;

@@ -219,4 +219,8 @@ ${KARTEN}${ERLOES}${TABELLEN}${KPI}${KNOEPFE}${FORM}${MONAT}${FINANZEN}${WIRTSCH
 .wis ~ .sec [data-anker="erloes-mehrfach"]>.table-scroll:first-child td>.btn{margin-left:8px}}
 /* 23.12 · CSS-BUERO lot 4. Kosten & Erlöse : la note du Kraftstoff ne colle plus à la bande de chiffres. */
 .co-finanzen .kpis:has(+.hint){margin-bottom:var(--sp-3)}
+/* 23.12 · CSS-BUERO lot 5. Rentabilität : « Kunde » et « Sortierung » à côté de leur liste ; au-dessus, le mot touchait le filet de la carte. */
+@media(min-width:641px){
+.stk .sec-h .st-sortl{flex-direction:row;align-items:center;gap:var(--sp-2)}
+.stk .sec-h .st-sortl>.jw{padding:0}}
 `;

@@ -164,4 +164,6 @@ ${R} .datum-feld .datum-anzeige{right:28px}
 /* ---- fin ANKER-css-seite-personal-zahlen ---- */
 /* 23.12 · CSS-BUERO lot 4. Dokumente & Befähigungen : les Schichten touchées par un Nachweis se touchaient entre elles. */
 .rf-personal-root .kf-item-g>.kf-chip{margin:3px 6px 3px 0}
+/* 23.12 · CSS-BUERO lot 5. Kosten : « Datum der Leistung » à la hauteur de son champ. */
+@media(min-width:641px){.rf-personal-root .kf-item-h>.fns:has(>.datum-feld){display:flex;align-items:center;gap:var(--sp-2)}}
 `;

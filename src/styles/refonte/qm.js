@@ -359,6 +359,8 @@ ${k(".dok-regeln>summary", D)}{font-size:14px;font-weight:650;color:var(--tinte)
 .shell .content>[data-anker="abweichungen.tor"]{margin-bottom:var(--sp-4)}
 .dok-wahl .lbl:not(.dok-check)>.inp{margin-top:5px}
 .shell .rf-qm-doku .dok-wahl .lbl>input.inp:not(.jw):not(.datum-feld){min-height:44px}}
+/* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus. */
+@media(min-width:641px){.shell .content>[data-anker="qmcockpit.tor"]{margin-bottom:var(--sp-4)}}
 `;
 
 export const REFONTE_QM_CSS = TOKENS + KIT + PROJEKTE + QMU + NK + AMP + VERLAUF + DOKU;
