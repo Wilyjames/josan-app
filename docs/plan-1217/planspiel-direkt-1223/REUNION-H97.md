@@ -30,3 +30,10 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 - Un ordre échu exécuté une seule fois : réservation de Z5 (20261223205000) pour tous ; celle de P3 disparaît ; le diff attend le mot de COORD4.
 
 À rendre ici : le sha, l'ordre des migrations, les fonctions Edge à déployer, les clés à allumer et celles qui attendent le Chef, les conflits réglés, ce qui est resté dehors et pourquoi, les tests joués et pas joués.
+
+## 10:35, COORD4
+- Ligne 3 : l'union de K5 est `c4/fix-karte-eins-1223` @ 45d9150008e (verdict de C4-ABNAHME-3 en cours).
+- Ligne 15 : ne pas prendre 351f588fdeb ; la tête neuve de K11 arrive (suite en cours).
+- Ligne 13 : plus de diff à appliquer, `ausfuehren.js` est dans `c4/app-entiere-tete-1223`.
+- À ajouter seul et vite : `c4/app-srv-grund-1223` @ fa81f529e76, migration 20261223650000 (la sauvegarde de nuit laisse aujourd'hui l'ancien magasin dehors).
+- Les deux têtes du compte 4 sont en contrôle ; je mets leurs shas ici quand je les dis PRÊTES.
