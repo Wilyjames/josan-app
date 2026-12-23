@@ -480,6 +480,8 @@ const kv = {
     await spure({ aktion: "tausch_kollege_" + antwort, akteur: mitarbeiterId,
       rolle: "mitarbeiter", vorher: a.status, nachher: neu.status, grund: neu.kollegeGrund,
       ref: { antragId: id, typ: "tausch", name: a.name } });
+    // MA-3 (23.12) : il a répondu — SA cloche « deine Zusage fehlt » n'attend plus rien (avant, elle restait rouge s'il répondait sans passer par elle).
+    try { await notificationsRepository.markGelesen({ art: "ma", id: mitarbeiterId }, "tausch-anfrage:" + id); } catch (e) { console.warn("[antraege] Meldung gelesen", e); }
     // Le demandeur apprend la réponse — sans elle il attend sans savoir quoi.
     if (neu.mitarbeiterId)
       await melde({ an: "ma:" + neu.mitarbeiterId, typ: "tausch_kollege",

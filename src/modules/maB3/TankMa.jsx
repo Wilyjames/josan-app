@@ -10,7 +10,7 @@ import { werkstattText } from "./werkstattText.js"; import { tasteKlick } from "
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
 import { euro } from "../../lib/format.js";
 import { useKraftstoff, useFahrzeuge } from "../kraftstoff/hooks.js";
-import { statusInfo, anfrageZeitpunkt, belegFehlt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../kraftstoff/logic.js"; import { tagAbsageAn, fahrtenAbgesagtDer, absageText } from "../kraftstoff/tagAbsage.js";   // T45.2 (AUS kraftstoff:tag_absage_grund_1119)
+import { statusInfo, anfrageZeitpunkt, belegFehlt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../kraftstoff/logic.js"; import { tagAbsageAn, fahrtenAbgesagtDer, absageText } from "../kraftstoff/tagAbsage.js"; import { WARTET_AUF_NETZ } from "../kraftstoff/offlineWartend.js";   // T45.2 (AUS kraftstoff:tag_absage_grund_1119)
 import { useMeineWoche } from "../kraftstoff/components/VerbrauchMeineWoche.jsx"; import { MeineKraftstoffWochen } from "../kraftstoff/components/KraftstoffDossier.jsx"; // M2.reste-non-fait : Wortlaut 523 ① (collé)
 import { meineWocheKacheln, kwLabel } from "../kraftstoff/meineWoche.js";
 import { tankUebersicht, anfrageTitel, anfrageBetrag, zurAnfrageScrollen } from "../kraftstoff/tankHeld.js";
@@ -49,7 +49,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   const n = u.fehlt.length; const P = tankPremiumAn();   // HOTFIX 14.12 : AUS = l'écran d'hier
   const mw = useMeineWoche({ me, name, sd });
   const kacheln = meineWocheKacheln(mw.z);
-  const pruef = anfragen.find((x) => x.status === "eingereicht");
+  const pruef = anfragen.find((x) => x.status === "eingereicht" && !x.offlineWartend);   // MA-TELEFON 23.12 : une demande encore sur le téléphone n'est pas « in Prüfung »
   const wocheLead = mw.weeksQ.isError || mw.fehler ? "Dieser Bereich konnte nicht geladen werden."
     : !mw.weeksQ.data ? "Keine Woche im Plan."
       : mw.laedt ? "Wird geladen …"
@@ -78,9 +78,9 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             {"dann tanken."}
           </h2>
           <p className="mx-hp">
-            {"Die Disposition prüft die Anfrage und sendet dir das Geld. Danach tippst du auf die Anfrage und sendest dort den Beleg (« Beleg senden »)."}
+            {"Die Disposition prüft die Anfrage und sendet dir das Geld. Danach tippst du auf die Anfrage und sendest dort den Beleg („Beleg senden“)."}
           </p>
-          {!nurLesen && <button className="mx-btn gold mx-hcta" data-a="tkNew" onClick={() => setAnsicht("neu")}>
+          {!nurLesen && <button className="mx-btn gold mx-hcta" data-anker="ma-tank-neu" data-a="tkNew" onClick={() => setAnsicht("neu")}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
             </svg>
@@ -139,7 +139,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             </h3>
           </div>
           <p className="mx-lead">
-            {"Geld wurde ausgezahlt, der Beleg fehlt noch. Tippe auf die Anfrage, fotografiere den Beleg und tippe auf « Beleg senden »."}
+            {"Geld wurde ausgezahlt, der Beleg fehlt noch. Tippe auf die Anfrage, fotografiere den Beleg und tippe auf „Beleg senden“."}
           </p>
           <div className="mx-rows">
             {u.fehlt.map(({ anfrage: a, stufe }) => (
@@ -204,7 +204,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   );
   const wochenArchiv = <MeineKraftstoffWochen me={me} name={name} karte leerZeile={P} />;   // M2.reste-non-fait : Wortlaut 523 ① — AUS kraftstoff:wochen_archiv : rend null
   const list = (
-        <section className="mx-card" id="tk-liste">
+        <section className="mx-card" id="tk-liste" data-anker="ma-tank-anfragen">
           <div className="mx-sec-h">
             <h3>
               {"Meine Anfragen"}
@@ -234,7 +234,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                           {anfrageTitel(a)}
                         </b>
                         <span className={"mx-mst " + (a.zurueckgezogen ? "" : (STATUS_KLASSE[a.status] || ""))}>
-                          {a.zurueckgezogen ? "zurückgezogen" : st.label}
+                          {a.zurueckgezogen ? "zurückgezogen" : a.offlineWartend ? "⏳ " + WARTET_AUF_NETZ : st.label}
                         </span>
                       </span>
                       <small>
@@ -282,7 +282,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
         </section>
   );
   const konto = (
-        <section className="mx-card">
+        <section className="mx-card" data-anker="ma-tank-konto">
           <div className="mx-sec-h">
             <h3>
               {"Mein Kraftstoff-Konto"}
