@@ -1,6 +1,16 @@
 # Z1-MEIN · Mein digitaler Zwilling
 
-**PRÊT POUR LA RÉUNION (réception à faire) · lot 7, le dernier** · `c4/zwilling-neu-mein-1223` @ d862a63146a · contient la base 3ad4ba9ac80, Z0 757f5d41314 (ses versions de `kern/`), Z3 26d8332e3b8, Z4 81b5c957bc4, Z5 79e65420632 · clé `zwilling:nach_planspiel_1223`, éteinte · aucune migration de moi.
+**À POSER SEULEMENT AVEC Z3 · lot 8, le dernier** · même branche @ b49211f1f65 · contient le lot 7 et Z3 ee50568a70b, dont la fiche dit encore « pas à poser ». Pour poser sans Z3 : prendre le lot 7, d862a63146a.
+- **Un choix entre plusieurs Wege s'ouvre depuis sa carte**, avec le dossier de Z3 (`EntscheidungDossier`). Il prend les cas que le calcul partagé de Z0 tient déjà : aucune lecture de plus. « Zurück » ramène à la même hauteur (395 px avant et après).
+- Seulement si `planspiel:fassung_geste_1223` est allumée ; elle est éteinte en production. Éteinte : la carte ouvre le plan, comme au lot 7 (vérifié).
+- App montée, Einsatzleiter, 360 : dossier en 0,14 et 0,15 s, rien ne déborde, « Diesen Weg nehmen » ouvre la feuille « Übernehmen ». Avant le Ja, le plan n'est pas touché ; seuls deux magasins de rappels de l'app ont changé (`state:notifv2`, `state:aufgabenerinnerung`), leur déclencheur n'est pas cherché.
+- **Pas essayé depuis ma page :** le Ja final dans cette feuille ; le dossier chez la direction.
+- Tests : UTC, `zwillingNeu`, `zwillingMa`, `planspielFassung`, `koordination`, ancres : 2191 verts et l'échec attendu. Berlin : `zwillingNeu` vert, même échec attendu.
+- Image : `z1-lot8-dossier.jpg`.
+
+---
+
+**PRÊT POUR LA RÉUNION (réception à faire) · lot 7** · `c4/zwilling-neu-mein-1223` @ d862a63146a · contient la base 3ad4ba9ac80, Z0 757f5d41314 (ses versions de `kern/`), Z3 26d8332e3b8, Z4 81b5c957bc4, Z5 79e65420632 · clé `zwilling:nach_planspiel_1223`, éteinte · aucune migration de moi.
 
 **Ce qui change, clé allumée**
 - **La réponse à un geste s'écrit à côté du bouton touché.** Si la ligne a disparu parce que c'est fait, la réponse prend sa place. Vaut pour les cartes, « Rückgängig », les groupes, les ordres un par un, les ordres « unklar » et la carte de la Lage.
