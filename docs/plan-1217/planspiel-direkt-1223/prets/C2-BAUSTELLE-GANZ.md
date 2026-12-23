@@ -78,3 +78,21 @@ Demande et LV, Nachtrag jusqu'à genehmigt, Bedarf, Wochenplan, équipe, Fahrt, 
 
 ## Reste à jouer
 Rien de prévu sur la chaîne d'une Baustelle ; la Verwaltung est jouée (AU, preuve renouvelée, contrôle).
+
+## Bandeau « Löschung unterbrochen – prüfen » (23.12., lot seul, sans clé)
+Patch : `prets/c2-kein-loeschband-eb3640bce1d.patch`, parent `reprise/c2-h97c-1223` @ 3fa9753750d (`git am` vérifié : même arbre).
+
+| Cas, relu dans le plan, les listes et les tables | Avant | Après |
+|---|---|---|
+| Partie partout | bandeau jusqu'à une main humaine | fermée seule « erledigt », une ligne au Verlauf |
+| Restée entière | bandeau, « Prüfen » refusait | fermée seule « nicht gelöscht, die Baustelle bleibt », une ligne au Verlauf |
+| À moitié | bandeau pour Administrator et GF | une ligne calme pour l'Administrator, dans « Mein Zwilling », sept réponses, « Fertig löschen » ou « Behalten » |
+| Une source n'a pas répondu | — | rien n'est conclu, relu à l'ouverture suivante ; aucun message |
+
+Décisions prises :
+- Jamais un effacement tout seul. Une suppression de moins de 15 minutes n'est pas jugée : un autre appareil efface peut-être encore.
+- Si des Chats ou des heures ont déjà été décalés, l'entrée n'est **pas** fermée seule, même si la Baustelle est encore au plan : c'est elle qui empêche un second décalage (06.11.). « Behalten » la ferme et garde cette borne tant que la Baustelle est au plan. **À savoir si tu fermes les sept de préproduction à la main.**
+- « Fertig löschen » ne marche que si la Baustelle est déjà hors du plan ; sinon l'écran dit quoi faire. Avant, il refusait toujours dans ce cas.
+- La clé `ui:kaskade_leiste_kompakt` n'est plus lue ; le repli de l'ancien bandeau et ses deux bancs sont retirés avec lui.
+
+Preuves : `loeschreste-fakten-1223` 20/20 ; 353 verts sur les bancs touchés ; joué dans l'app montée avec les vraies fonctions du serveur, 1440 et 390 (quatre entrées : deux réglées seules, deux en ligne, les deux gestes faits). Berlin pas encore passé. Deux rouges de la base h97c vus au passage : `app-kopplung` (empreinte d'AuthGate.jsx) et `beiseite-verweigert-ui-angebot` (ligne de notifications/hooks.js).
