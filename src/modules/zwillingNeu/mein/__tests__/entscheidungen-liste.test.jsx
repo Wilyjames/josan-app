@@ -15,9 +15,9 @@ describe("Entscheidungen dans Mein digitaler Zwilling", () => {
   const fall = (auf) => r(h(Fall, { e, auf, onAuf: () => {}, onNehmen: () => null, onZiel: () => {} }));
   it("Ordre du Chef, 19:40 : fermée, une ligne et un bouton court ; ouverte, tout y est (jusqu'à quand, qui décide, sinon)", () => {
     const zu = fall(false), offen = fall(true);
-    expect(zu).toContain("Musterstadt Gbf: 1 Schicht ohne Person"); expect(zu).toContain("Ansehen"); expect(zu).toContain('data-dringend=""'); expect(zu).not.toMatch(/Sonst|bis morgen|Entscheidet/);
+    expect(zu).toContain("1 Schicht ohne Person</span>"); expect(zu).toMatch(/<b>bis morgen, 07:00 Uhr<\/b><span>· Musterstadt Gbf/); expect(offen).toContain("Musterstadt Gbf: 1 Schicht ohne Person"); expect(zu).toContain("Ansehen"); expect(zu).toContain('data-dringend=""'); expect(zu).not.toMatch(/Sonst|Entscheidet/);
     for (const t of ["bis morgen, 07:00 Uhr", "8 Std. in Gefahr", "Entscheidet: Einsatzleitung", "Sonst", "Die Schicht fällt aus."]) expect(offen).toContain(t);
-    expect(ZNE_CSS).toContain("-webkit-line-clamp:2");
+    expect(ZNE_CSS).toContain(".zne-titel>small>b{flex:none");
   });
   it("rien ne s'ouvre seul ; ce qui informe est fermé en bas ; ce qui n'est pas lu se dit sur le bloc fermé", () => {
     const viele = Array.from({ length: 7 }, (_, i) => ({ ...e, id: `x${i}` })), html = r(h(Entscheidungen, { stand: { offen: viele, nichtGelesen: ["Fahrzeuge"] }, gemacht: null })), unten = html.indexOf("<details");
