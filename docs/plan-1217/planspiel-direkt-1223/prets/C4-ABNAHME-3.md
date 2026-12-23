@@ -468,3 +468,9 @@ Le banc voit 193 ou 194 sources, dont app_config et profiles laissées de côté
 - **25 sources ferment toute la ville**, avec une phrase honnête : « Die Daten für die Stadt sind gerade nicht vollständig lesbar. Es wird gleich noch einmal gelesen. » Rien de faux, mais une petite source suffit (par exemple `state:fahrgemeinschaft_probleme`, `state:wa_ohne`, `verbandbuch_lesen`). À COORD2 de dire si c'est voulu.
 - `role_permissions` : la ville garde la dernière lecture. `tabelle app_state` : pas demandée cette fois.
 - Suite : les sources pas encore jouées et les 12 rouges sont en file sur h97c (d2f77775280). Lu dans le code : la correction de COORD2 y est ; elle n'est ni dans h97a (9c343f137b7), ni dans c4/app-gesamt-1223 @ 6e865f8669b.
+
+### Suite : tous les profils (eec79b33092) et clé éteinte (6e865f8669b)
+
+- Clé allumée, eec79b33092, 360, 15 profils : 69 boutons bons, 1 rouge (Teamleiter « Nachweis öffnen », Probeheim 1700 px au-dessus, vu une fois), 4 pas jugés. Liste, 8 ouvertures : aucune carte perdue.
+- Même titre, deux nombres : « Pflichten vor dem Einsatz » 56 chez Direction et Administrator, 97 chez QM (question à Z0).
+- Clé éteinte, 6e865f8669b contre h97a (9c343f137b7), Mein Zwilling et Entscheidungen, 93 vues : bon pour le Zwilling. 81 mêmes textes ; 9 vues avec une étape de plus dans le catalogue (1392 → 1393, 39 → 40) ; 3 vues du Mitarbeiter avec la ligne neuve « Fahrgemeinschaft: du fährst › », sans la clé du Zwilling, à confirmer par COORD4.

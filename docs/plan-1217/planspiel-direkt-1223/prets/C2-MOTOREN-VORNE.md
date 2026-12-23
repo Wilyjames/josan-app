@@ -60,3 +60,30 @@ Vorschau et Autopilot ont la rangée de C2-PREMIUM-MODI : la mienne n'y montre q
 - **Tourner** : la vue, l'objet ouvert, la maison, la fenêtre et un texte commencé restaient déjà. Ce qui se perdait : l'endroit lu, dans quatre vues sur sept, parce que le texte se coupe autrement. `seite/drehen.js` garde la ligne du haut et la remet en place.
 - **Épreuve** `test-47-drehen.mjs` : 35/41 sans, 41/41 avec (deux des six rouges d'avant venaient de l'épreuve elle-même, qui touchait la barre d'outils). `test-31` 156/156 et `test-30` 8/8 à 390.
 - **Pas prouvé** : tourner un vrai iPhone ou un vrai téléphone Android ; la page dans l'app.
+
+# La question du matin, et la réponse qui dit quoi faire (même fenêtre)
+« Mein Vorschlag » décrivait (« Zuerst, was heute fehlt »). Il dit maintenant quoi, qui et jusqu'à quand. Exemples avec les données inventées :
+
+| Moteur | La question du matin | Avant | Maintenant |
+|---|---|---|---|
+| Vom Ziel her | Qu'est-ce que je dois décider maintenant ? | 18 Schritte: 2 Personen und 2 Fahrzeuge. | Frag (Person) für „Baustelle IL“, die Schicht läuft schon: jetzt gleich. Dran: Einsatzleitung. Danach folgen 17 Schritte. |
+| Geht es auf? | Qu'est-ce qui bloque la semaine ? | 2 Personen springen ein … | Prüf den Nachweis von (Person): jetzt gleich. 6 Schichten hängen davon ab. Dran: Verwaltung. |
+| Was folgt? | Qu'est-ce qui est resté en plan ? | Zuerst die überfälligen Vorgänge. | Heute noch abschließen: „Planänderung“, überfällig seit 14.12.2026. Dran: Fahrgemeinschaft. |
+| Der beste Plan | Quel plan je prends ? | 2 Personen springen ein … | Entscheide dich jetzt gleich für den besten Plan: … Dran: Einsatzleitung. |
+| Was hält es aus? | Qui ne doit pas manquer ? | Für jeden Ausfall gibt es Ersatz, frag ihn vorher. | Frag vor Di 22.12., 15:00 Uhr den Ersatz für (Person): 6 Schichten hängen daran. Dran: Einsatzleitung. |
+| Was kommt? | Qu'est-ce qui arrive en premier ? | Zuerst, was heute fehlt. | Frag (Person) für „Baustelle IL“ …: jetzt gleich. Dran: Einsatzleitung. |
+| Was kostet es? | Est-ce que ça vaut le prix ? | 2 Personen springen ein … | Entscheide jetzt gleich, ob mindestens (Betrag) für bis zu 87,9 Std. gerettete Arbeit in Ordnung sind. Dran: Geschäftsführung. |
+| Gelernt | Sur qui je peux compter ? | Kein Vorschlag ändert sich dadurch. | Ruf (Person) selbst an, bis Sa 26.12., 03:54 Uhr: … noch keine Antwort aus früheren Schichten. Dran: Einsatzleitung. |
+| Autopilot | Qu'est-ce qui attend mon oui ? | Sag zuerst zu den ältesten Ja oder Nein. | Prüf „…“: Einspruch geht nur bis 23.12.2026, 00:47 Uhr, danach läuft es von allein. Außerdem warten 119 auf dein Ja. |
+
+- **Épreuve** `test-46-wissen` 42/42 aux deux tailles : chaque proposition a une action, une personne ou un service, et un moment ; la date de « Vom Ziel her » est celle de la plaque.
+- **Pas fait** : la lecture avec les vraies données du jour. Je n'ai pas de session ouverte dans l'app et je ne me connecte pas de moi-même ; question posée à COORD2.
+- « Dran » (Einsatzleitung, Verwaltung, Fuhrpark, Geschäftsführung) est écrit par la page pour les moteurs 1, 2, 4, 5, 7 et 8 ; pour « Was folgt? » et les Fristen de « Was kommt? » il vient de l'app.
+- **« Stimmen die Schätzungen? »** : l'app livre déjà la comparaison (`teile/kosten.js`, bloc `vergleich`), rien à brancher. Il lui faut des Tankanfragen approuvées avec un Beleg lisible et un montant proposé, et des séjours terminés avec montant payé et coût estimé. L'exemplaire d'essai porte maintenant ce bloc (inventé). Combien de comparaisons il y a en vrai : pas vu.
+- **111 fonctions** : `FONCTIONS-111-1223.md`.
+
+# Deux défauts vus par C2-PLAN-ABNAHME (même fenêtre)
+- **Les plaques** (« 0 € », « 0 km », fausse « Pause ») : corrigées par SEITE en même temps que moi ; sa version est gardée.
+- **Les quatre phrases** avaient les mêmes deux défauts : corrigées ici (`motoren-wissen.js`). Sans distance connue, la proposition est de l'entrer ; sans le droit, le moteur 9 dit qu'il n'est pas visible pour ce profil.
+- **Épreuve** `test-46-wissen` 50/50 à 1440 et 390 (blocs G et H, pour les plaques et les phrases). Pas rejoué dans l'app d'essai de C2-PLAN-ABNAHME.
+- **Lire la vraie page** : `seite/abnahme/neun-saetze.mjs` reçoit une page déjà ouverte, rend plaque et phrases, noms et montants masqués avant de sortir du navigateur. COORD2 le joue.
