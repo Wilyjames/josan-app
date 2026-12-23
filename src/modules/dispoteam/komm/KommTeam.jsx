@@ -615,7 +615,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   // P047-F2 (11.11) : une cible {view:"msgs"} (App : Lage « Nachrichten beantworten », avis, cloche) mène AU MESSAGE. Depuis KOMM-12 les messages des
   //  Mitarbeiter vivent dans Team › Chats (ligne du Mitarbeiter) : s'il y en a de non lus, la cible ouvre Chats › « Ungelesen » ; sinon, comme avant
   //  (KOMM-11), Team › Anfragen. Valeur précédente, pas d'effet.
-  if (anfrAuf !== anfrAuf0) { setAnfrAuf0(anfrAuf); if (anfrAuf && msgsZielInChats(maFaeden)) { setPanel("chats"); setFilter("ungelesen"); setQ(""); setCur(""); setRechts(""); setPostFaden(null); setAnsicht("list"); }
+  // A5 (23.12) : la cloche qui NOMME son fil (fokusKonvId) vient de l'ouvrir plus haut, dans le même rendu — la liste des non-lus ne le referme plus.
+  const fokusOffen = !!fokusKonvId && ((postFaeden || []).some((x) => x && x.konvId === String(fokusKonvId)) || bsFaeden.some((x) => x.id === String(fokusKonvId) || "bs:" + x.id === String(fokusKonvId)));
+  if (anfrAuf !== anfrAuf0) { setAnfrAuf0(anfrAuf); if (fokusOffen) { /* le fil reste ouvert */ } else if (anfrAuf && msgsZielInChats(maFaeden)) { setPanel("chats"); setFilter("ungelesen"); setQ(""); setCur(""); setRechts(""); setPostFaden(null); setAnsicht("list"); }
     else if (anfrAuf && anfr) { setPanel("anfr"); setCur(""); setRechts(""); setAnfrVoll(true); setAnsicht("list"); } }
   const [meinArchiv, setMeinArchiv] = useState(null);
   const archivLaden = useCallback(() => chatArchiv.lesen().then(setMeinArchiv), []);
