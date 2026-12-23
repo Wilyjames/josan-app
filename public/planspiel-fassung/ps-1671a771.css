@@ -843,7 +843,7 @@ nb-z{white-space:nowrap}
 .wo7 b{font-weight:640}.wo7 em{font-style:normal;color:var(--rot)}
 .wo7 .alt{opacity:.62}.wo7 .alt em{color:var(--txt3);font-weight:450}
 .wo7 .alt u{background:#3a5a70}
-.t-log .log{grid-template-columns:62px 12px 1fr}.t-log .log time{white-space:nowrap}
+.t-log .log{grid-template-columns:62px 12px 1fr}.t-log .log time{white-space:nowrap}.t-log .log small{display:block;color:var(--txt2)}.t-log .log .pkt{align-self:start;margin-top:7px}
 /* Mehr dazu */
 .mehrk{width:100%;justify-content:flex-start;text-align:left;gap:11px;padding:4px 0;border-radius:var(--r1);min-height:44px}
 .mehrk .ico{color:var(--soft)}.mehrk strong small{display:block;font-weight:450;margin-top:2px}
