@@ -57,7 +57,7 @@ const QMLEIT = (() => {
     const q = alle()[i]; if (!q) return; offen = i; const ne = 'nicht eingetragen', z = (n, v, c = '') => `<div><dt>${n}</dt><dd${c ? ` class="${c}"` : ''}>${v}</dd></div>`, fremd = q.wer && q.wer !== 'qm';
     const weg = q.weg != null ? `<ol class="qmweg">${WEG.map((n, k) => `<li class="${k < q.weg ? 'fertig' : k === q.weg ? 'jetzt' : ''}">${n}</li>`).join('')}</ol>` : '';
     fenster(titel(q), `${weg}<dl class="qmd">${ort(q) || (q.weg == null && KLAR.fkt(q.t) !== q.a) ? z('Was', KLAR.fkt(q.t)) : ''}${q.wen ? z('Wer', q.p >= 0 ? `<button class="mini" data-do="haus:ma.${q.p}">${q.wen}</button>` : q.wen) : ''}${ort(q) && q.b < 0 ? '' : z('Wo', q.wo ? (q.b >= 0 ? `<button class="mini" data-do="haus:bs.${q.b}">${q.wo}</button>` : q.wo) : ne)}${q.tag && q.tag !== q.bis ? z(ort(q) ? 'Nächste Schicht' : 'Schicht', gross(tagT(q.tag))) : ''}${ort(q) && !q.seit ? '' : z(ort(q) ? 'Offen seit' : 'Seit', q.seit ? de(q.seit) : ne)}${ort(q) ? '' : z('Bis', q.bis ? `${de(q.bis)}, ${fristT(q)}` : ne, q.ue ? 'qmu' : '')}${q.w && !KLAR.fkt(q.t).startsWith(KLAR.fkt(q.w)) ? z(q.mal > 1 ? 'Wiederholt' : q.teil === 6 ? 'Es fehlt' : 'Warum', q.teil === 6 ? `<ul class="qmb">${q.w.split(' · ').map(x => `<li>${x.replace(/\d{4}-\d\d-\d\d/g, de).replace(/ — /g, ', ')}</li>`).join('')}</ul>` : KLAR.fkt(q.w), q.mal > 1 ? 'qmu' : '') : ''}${q.so ? z('Sonst', q.so) : ''}${z('Dran', q.wer === 'qm' ? 'du' : wer(q))}${z('Quelle', `${q.q}, Stand ${UM} Uhr`)}</dl>`
-      + `<div class="paar" style="margin-top:14px">${q.v ? kn('qmO:' + i, q.tun, 'next') : kn('zu', 'Schließen', 'check')}${kann() && fremd ? kn('qmN:' + i, `Bei ${wer(q)} nachfassen`, 'hand', 'neben') : ''}${kann() && q.weg == null ? kn('qmA:' + i, 'Als Abweichung festhalten', 'shield', 'neben') : ''}</div><p class="kleinp">${q.v ? `Öffnet in der App: ${q.vn}.` : `Das erledigt: ${wer(q)}. Das Fenster dazu ist für dein Profil nicht offen.`}</p>`);
+      + `<div class="paar" style="margin-top:14px">${q.v ? kn('qmO:' + i, q.tun, 'next') : kn('zu', 'Schließen', 'check')}${kn('qmWeg:' + i, 'Weg in der Stadt zeigen', 'route', 'neben')}${kann() && fremd ? kn('qmN:' + i, `Bei ${wer(q)} nachfassen`, 'hand', 'neben') : ''}${kann() && q.weg == null ? kn('qmA:' + i, 'Als Abweichung festhalten', 'shield', 'neben') : ''}</div><p class="kleinp">${q.v ? `Öffnet in der App: ${q.vn}.` : `Das erledigt: ${wer(q)}. Das Fenster dazu ist für dein Profil nicht offen.`}</p>`);
   }
   /* ---------- Gesten: Die Seite schreibt nichts, sie nennt der App den Fall ---------- */
   const klar = t => { const e = document.createElement('i'); e.innerHTML = String(t == null ? '' : t); return e.textContent.slice(0, 200); };
@@ -72,7 +72,7 @@ const QMLEIT = (() => {
     qmD: n => { const o = OBJ[n]; return o && nk({ titel: '', wo: (/^bs\.(\d+)$/.exec((WOLIEGT.get(n) || [''])[0]) || [])[1] != null ? BS[+(WOLIEGT.get(n)[0].slice(3))].n : o.a === 'schicht' ? o.n : '', tag: null, objekt: [o.n, o.u].filter(Boolean).join(', ') }); },
   });
   document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('qmmehr')) S.qmMehr = e.target.open ? 1 : 0; }, true);
-  return { da, tafel, fall, liste, alle, karte, kann, teil: n => teilV(n) };
+  return { da, titel, lz, tafel, fall, liste, alle, karte, kann, teil: n => teilV(n) };
 })();
 window.QMLEIT = QMLEIT;
 { const alt = UEBER.tafel; UEBER.tafel = () => (QMLEIT.da() ? QMLEIT.tafel() : alt()); }

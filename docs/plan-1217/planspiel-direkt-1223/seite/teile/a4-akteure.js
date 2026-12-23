@@ -27,7 +27,7 @@ function akteure() {
   stellen(true);
 }
 /* Zeit der Szene in Sekunden: dieselbe Uhr für Abspielen, Tour und Bezugsminute */
-const szZeit = () => S.bezug ? S.bezug.t : S.tour && S.tour.uz ? S.tour.uz() : S.live ? S.live.ph * 1.7 : S.modus === 0 ? (S.folgen ? S.fz || 0 : S.t - stufe() * DAU) : S.ph;
+const szZeit = () => S.qmw ? S.qmw.z /* Weg einer Sache des QM (qm-stadt.js) */ : S.bezug ? S.bezug.t : S.tour && S.tour.uz ? S.tour.uz() : S.live ? S.live.ph * 1.7 : S.modus === 0 ? (S.folgen ? S.fz || 0 : S.t - stufe() * DAU) : S.ph;
 function stellen(neu) {
   const zeit = szZeit(), qz = Math.max(0, Math.min(1, zeit / FAHRT)), kette = !S.bezug && (S.live || S.modus === 1) && AKT.length > 1; let lebt = false;
   AKT.forEach((w, i) => {

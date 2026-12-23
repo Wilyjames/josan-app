@@ -157,13 +157,13 @@ const VORAUSK = (() => {
   /** Die Karte zeigt dasselbe Risiko, ein Weg: vom Haus, das handeln muss, zur Baustelle in Gefahr ; ohne Baustelle zu den Mitarbeitern (Schein, Zusage, Antrag) ; TÜV und Versicherung: von der Zeit zum Fuhrpark. */
   function szene() { const r = wahl(S.hor); if (!r) return null; let von = HORT(r.haus), z = r.b >= 0 && O['bs.' + r.b] ? 'bs.' + r.b : 'prof.mitarbeiter'; if (!/^bs\./.test(z) && /^(tuev|vers|wagen)$/.test(r.art)) { von = 'ort.zeit'; z = HORT('fuhrpark'); } if (!O[von] || !O[z] || von === z) return null; return { o: von, c: C.gelb, w: [wegVon([von, z, r.haus === 'fuhrpark' ? 'wagen' : 'mensch', S.hor ? 'gelb' : 'rot', 'v'])], k: '0', b: {}, ziel: z, org: 'org.voraus' }; }
   const offenText = t => { const m = /^(\d+) Störungen da, (\d+) in Bearbeitung, (\d+) in Sicht(?: \(nächste (.+?)\))?/.exec(t || ''); return m ? `In der ganzen App sind ${m[1]} Punkte offen, an ${m[2]} arbeitet jemand. ${m[3]} kommen bald dazu${m[4] ? `, der nächste ${m[4]}` : ''}.` : t || ''; };
-  return { alle, liste, wahl, titel, hilfe, knopf, karten, kopf, szene, treffer, sortenW, offenText, fkt, tagD, tagN, tageT, wd };
+  return { alle, liste, wahl, titel, hilfe, knopf, karten, kopf, szene, treffer, sortenW, sorte: sorteF, tagF, offenText, fkt, tagD, tagN, tageT, wd };
 })();
 window.VORAUSK = VORAUSK;
 /* ---------- Erste Ansicht: Was kommt ---------- */
 function vKommt(K, reiter, GER) {
   const r = VORAUSK.wahl(S.hor), n = AN.zahl(), band = n && typeof anBand === 'function' ? anBand('neu', '<p>Die Karten unten rechnen mit deinen Annahmen. Fristen ändern sich dadurch nicht.</p>') : '';
-  return band + teil(`<div class="split">${zchip('vor')}<small>${VORAUSK.tagD(KOM ? KOM.heute : KERN.tagVon(ZUSATZ.kern.jetzt))} · KW ${kwNr(KOM ? KOM.heute : KERN.tagVon(ZUSATZ.kern.jetzt))}</small></div><h2>Was auf uns zukommt</h2><p id="zBekannt">Bekannt ist der Wochenplan und jede Frist mit dem Stand von ${UM} Uhr. Was danach gemeldet wird, ist noch nicht dabei. So geht es weiter, wenn niemand handelt.</p>${reiter}`) + teil(`<h3 class="vwahl">Zeitraum wählen</h3>${VORAUSK.karten()}`, 'eng')
+  return band + teil(`<div class="split">${zchip('vor')}<small>${VORAUSK.tagD(KOM ? KOM.heute : KERN.tagVon(ZUSATZ.kern.jetzt))} · KW ${kwNr(KOM ? KOM.heute : KERN.tagVon(ZUSATZ.kern.jetzt))}</small></div><h2>Was auf uns zukommt</h2><p id="zBekannt">Bekannt ist der Wochenplan und jede Frist mit dem Stand von ${UM} Uhr. Was danach gemeldet wird, ist noch nicht dabei. So geht es weiter, wenn niemand handelt.</p><!--qmv-->${reiter}`) + teil(`<h3 class="vwahl">Zeitraum wählen</h3>${VORAUSK.karten()}`, 'eng')
     + `<div class="teil eng vmehrT"><button class="mini vmehr${S.vm ? ' an' : ''}" data-do="vmehr" aria-expanded="${!!S.vm}">${S.vm ? 'Dieser Zeitraum im Einzelnen' : 'Diesen Zeitraum im Einzelnen zeigen'}${ico(S.vm ? 'close' : 'next')}</button>${S.vm ? '' : `<p class="kleinp">Trifft sie zu? ${VORAUSK.treffer()}</p>`}</div>` + (S.vm ? vEinzeln(K, '', GER) : '<div class="teil eng fuell"></div>')
     + `<div class="tun vtun">${VORAUSK.knopf(r)}${kn('modus:0', 'Zurück zu Jetzt', 'live', 'neben')}</div>`;
 }
