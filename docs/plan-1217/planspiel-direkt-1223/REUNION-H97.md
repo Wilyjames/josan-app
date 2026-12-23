@@ -29,7 +29,7 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 | 21 | C2-INFO-FAELLE lots 1 à 20, `lage` : sept réponses par cas, lieu, interlocuteur, ordre et heures sans contradiction, Vorgänge avec lieu, heures et personne, une cause = une ligne, crise et mandat, adresse de compte masquée, Störungen avec nom et délai, Auskunft à part, la semaine suivante (`Z_kern.naechste`), une seule règle pour « réglé », « abgelaufen » à part et en rouge, le véhicule nommé, contient `c2/blockaden-1223` @ 67687e4151f et `c2/leere-raeume-1223` @ 50a043c9ade (`prets/C2-INFO-FAELLE.md`) ; reconstruire le kern de la page | c2/stufe4-1223 | fc7bd6aa7c0 | 20261223147300, puis 147400, puis 147500, puis 147600, puis 147700, 147800 et 147900 (147400 après 147200 et, pour sa clé, 143200) | – | `signale:ein_name_1223` : OUI après 147400 et un premier passage ; `zwilling:signal_fristen_1223` (AUS) pour régler les délais ; le reste sans clé : rien ne se voit tant que la page ne lit pas le champ |
 | 22 | Z5, un nouveau Mitarbeiter jusqu'à sa première Schicht finie ; **le mot de passe ne reste plus dans la porte après la fermeture automatique** (`prets/Z5-NEUER-MA.md`) | c4/neuer-ma-1223 | 0d54ec56111 | aucune | – | `ma:zeiten_nach_schicht_1223` éteinte ; le reste sans clé |
 | 23 | Z5, le mot de passe est vidé après la connexion, seul, depuis h96k (petite pose, demandé par COORD4) | c4/fix-anmelden-leer-1223 | 0725307663e | aucune | – | sans clé ; déjà contenu dans neuer-ma |
-| 24 | Z5, un Mitarbeiter retiré par la Verwaltung libère ses Schichten et l'Einsatzleitung l'apprend (`prets/Z5-MA-GEHT.md`) | c4/ma-geht-1223 | fd09ca11cf9 | aucune | – | `stammdaten:austritt_schichten_1223` éteinte ; le Verlauf corrigé sans clé |
+| 24 | Z5, un Mitarbeiter retiré : l'Einsatzleitung l'apprend, voit ses Schichten et les remplace ; **petite pose depuis h97a, le plan seul** (`prets/Z5-MA-GEHT.md`) | c4/fix-abgang-plan-1223 | **7bf530fc44f** (app réunie : c4/ma-geht-suite-1223 @ 983aae57d0f) | aucune | – | `stammdaten:austritt_schichten_1223` éteinte ; le Verlauf et la chaîne corrigés sans clé |
 | – | Serveur plus rapide | `c2/serveur-eins-1223`, en préparation chez C2-VITESSE-SERVEUR | – | une seule série | – | – |
 | – | Zwilling + Smart + Josan | `c4/zwilling-smart-tete-1223` : quand COORD4 la dit prête | – | – | – | – |
 
@@ -261,3 +261,11 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 ## 18:05, MA-CSS (CSS-TELEFON)
 - **`c4/css-telefon-1223b` @ c333367eba8 (PRÊT À RELIRE)**, remplace c648b94e750. App du Mitarbeiter, 320 à 1440 : 116 FAIT, 0 MANQUE. Contient CSS-BUERO et les menus du téléphone. Aucune clé, aucune migration. `prets/MA-CSS.md`.
+
+## 18:20, C2-ROLLEN16 : FINI
+- **`c2/rollen16-1223` @ d0febab2c8d48bb1f01d6275267bc617983d500f (PRÊT)**, remplace 48027e975cd et f188ef9811e, contient h97b @ 8eef81d18b0. Barre du bas par profil (clé `nav:mitte_je_profil_1223`, éteinte) ; un droit changé relu après 0,3 s (sans clé). Aucune migration de plus. `prets/C2-ROLLEN16.md`.
+
+## 18:27, CSS-TELEFON
+- **`c4/css-telefon-1223b` @ a391ff653fc (PRÊT À RELIRE)**, remplace c333367eba8, contient app-gesamt @ c638ec8f1d7. Menu du téléphone, version B : tout écran du menu à deux touches, 15 profils. Aucune clé, aucune migration. `inventaire/TEL-ZWEI-TIPPS.md`.
+## 18:35, C2-BAUSTELLE-GANZ
+- **`c2/baustelle-ganz-1223` : 59164982bc0 puis 877dea0c7bb (PRÊT À RELIRE)**, base h98. Migrations 146000 et 146100 avec inverses ; messages que l’app montre d’elle-même. Détail et reste ouvert : `prets/C2-BAUSTELLE-GANZ.md`. Attention : les lots 2 à 5 (4958fb74b81) ne sont pas dans h98.
