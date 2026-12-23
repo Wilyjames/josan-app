@@ -32,7 +32,7 @@ import { ablehnGrund, lnAblehnText } from "../stunden/gemeldet.js"; import { lnF
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx"; import { tagesStand, absageOffen, anwesenMerken } from "../../maHeute/tagesStand.js"; import { useSonstigeAntraege } from "../../antraege/hooks.js"; import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { offeneAndereWochen } from "./andereWochen.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import { StatusHaken, StatusWort } from "../../antraege/components/StatusOffen.jsx";   // MA-1 23.12
-import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { standHalten, standWieder, zielGezeigt, zielMerken } from "../../ma-design/standHerkunft.js"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
+import { useMitHandfahrten } from "../../fahrgemeinschaft/handfahrtenHeute1223.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { standHalten, standWieder, zielGezeigt, zielMerken } from "../../ma-design/standHerkunft.js"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
 
 /** Le motif d'un bouton désactivé en vue empruntée (title) ; vide sinon. */
 const lesenGrund = (nurLesen) => (nurLesen ? tt(MA_ANSICHT_SPERRWORT) : "");
@@ -490,7 +490,7 @@ const CHAT_I = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><pat
 const FG_I = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" /><path d="M3.5 12h17" /></svg>;
 function useFg({ me, name, datum, baustelle }) {
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
-  return fgDerSchicht(fgQ.data, { maId: (me && me.id) || "", name, datum, baustelle });
+  const [fgAlle] = useMitHandfahrten(fgQ.data); return fgDerSchicht(fgAlle, { maId: (me && me.id) || "", name, datum, baustelle });
 }
 /** KOMM-12 : une personne du « Team » de la Schicht — bouton vers son chat privé (Team) quand c'est permis, sinon la ligne d'avant. */
 function TeamPerson({ an, onClick, name, children }) {
@@ -509,7 +509,7 @@ function FgSektion({ f, me, name, toast, nurLesen }) {
   return (
     <div className="mx-sd-sec mx-fg" data-anker="ma-plan-fahrgemeinschaft" data-id={fg.id}>
       <h4>{FG_I}{tt("Meine Fahrgemeinschaft")}</h4>
-      <p className="mx-hint2">{tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")}</p>
+      {fg.hand ? null : <p className="mx-hint2">{tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")}</p>}
       <div className="mx-kv2">
         <span>{tt("Rolle")}</span><b>{f.binFahrer ? tt("du fährst") : tt("du fährst mit")}</b>
         <span><Emo z="🕓" /> {tt("Abfahrt")}</span><b>{zeit || tt("noch offen")}</b>
@@ -520,13 +520,13 @@ function FgSektion({ f, me, name, toast, nurLesen }) {
       </div>
       {f.abgesagt ? <div className="mx-fg-s r">↩ {tt("Du hast abgesagt")} — {tt("Die Einsatzleitung organisiert neu.")}</div>
         : !f.binFahrer && f.zugesagt ? <div className="mx-fg-s g">✓ {tt("Bestätigt — gute Fahrt!")}</div> : null}
-      {!f.binFahrer && !f.abgesagt && (
+      {!f.binFahrer && !f.abgesagt && !fg.hand && (
         <div className="mx-fg-a">
           {!f.zugesagt && <button className="mx-btn gold" data-anker="ma-plan-fg-komme" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={los(fgKommen)}>✓ {tt("Ich komme")}</button>}
           <button className="mx-btn line" data-anker="ma-plan-fg-absage" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={los(fgAbsagen)}>↩ {tt("Kann nicht mitfahren")}</button>
         </div>
       )}
-      <button className="mx-lnk" data-anker="ma-plan-fg-problem" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={los(fgProblem)}>{tt("Problem melden")}</button>
+      {fg.hand ? <p className="mx-hint2" data-anker="ma-plan-fg-hand">{tt("Vom Büro eingetragen. Passt etwas nicht, schreib der Fahrgemeinschaft im Team.")}</p> : <button className="mx-lnk" data-anker="ma-plan-fg-problem" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={los(fgProblem)}>{tt("Problem melden")}</button>}
     </div>
   );
 }
