@@ -417,7 +417,7 @@ import { rueckRepository } from "../modules/bestaetigung/repository.js"; import 
 import { abschlussRepository } from "../modules/abschluss/repository.js";
 import MitAutoRecap from "../modules/kraftstoff/components/MitAutoRecap.jsx"; import { useLeitstand, useLeitstandBadge } from "../modules/kraftstoff/hooks.js"; import { seedeDemoKraftstoff, FUELREQ_KEY } from "../modules/kraftstoff/repository.js"; import { wocheDynamisch, besondereFahrten, schichtTag, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, belegFehlt, schichtKoordinaten } from "../modules/kraftstoff/logic.js"; import { fuelPrognoseEhrlich, anomalieBasisReicht } from "../modules/kraftstoff/prognoseVerlauf.js"; import KraftstoffWaechter from "../modules/kraftstoff/components/KraftstoffWaechter.jsx";
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
-import { useMaLnOffen } from "../modules/ln/hooks.js"; import { lnFreigabeDateien } from "../modules/ln/speicherFreigabe.js"; /* doku-d123 D-1 */ import { maZielTab, maTeamStart } from "../modules/notifications/maZiel.js"; /* E5 4b : un compte des LN manquants, Heute = Anträge */ import { lnTagGedeckt } from "../modules/ln/dossier.js"; /* R3.4 S5 : LN akzeptiert = LN */ import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from "../modules/ln/kastenNummern.js"; /* R3.3 a : dupB, Kopie ans Ende statt Umnummerierung */ import { maZielAnker, maAnkerSpringen } from "../modules/notifications/maZiel.js"; /* n°159 */
+import { useMaLnOffen } from "../modules/ln/hooks.js"; import { lnFreigabeDateien } from "../modules/ln/speicherFreigabe.js"; /* doku-d123 D-1 */ import { maZielTab, maTeamStart, glockeNeuLesen } from "../modules/notifications/maZiel.js"; /* E5 4b : un compte des LN manquants, Heute = Anträge */ import { lnTagGedeckt } from "../modules/ln/dossier.js"; /* R3.4 S5 : LN akzeptiert = LN */ import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from "../modules/ln/kastenNummern.js"; /* R3.3 a : dupB, Kopie ans Ende statt Umnummerierung */ import { maZielAnker, maAnkerSpringen } from "../modules/notifications/maZiel.js"; /* n°159 */
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../modules/ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../modules/ln/erloesSchichtRepository.js";   // QCM A1 (K1-ERLOES) : la Nr. du Rechnungsausgang posée sur la Schicht, lue par FinanzenView
 // 30.09.2026 · E3 (update 11) — `lnKey` arrive d'ICI et n'est plus réécrit en
 // bas du fichier : « lnKey écrit une seule fois » est la phrase du concept, et
@@ -5578,7 +5578,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={glockeWer} toast={props.toast} stammdaten={data&&data.stammdaten} wochen={data&&data.weeks}
-            onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}))}/>
+            onOpen={(n)=>{glockeNeuLesen(n,{abfragen:queryClient});return oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}));}}/>
           <button className="mbt" data-anker="schale-suche-oeffnen" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}><LinienIcon name="suche" size={18}/></button>
           {/* m-dup : outils déjà présents dans le pied du tiroir ☰ → masqués sur
               petit écran pour que la barre tienne sur UNE ligne (titre lisible). */}
@@ -19889,7 +19889,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
               return true;
             }catch(err){toast(...((err&&err.gehalteneMeldung)||[tt(err.message),"err"]));return false;}   /* n°97 : le toast jugé à l appel (l.19886) ; toute autre erreur : toast(tt(err.message),"err") comme avant */
           }}
-          onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;setTab(maZielTab(z));{const ts=maTeamStart(z,n);if(ts)setTeamZiel(ts);}fzZielMerken(z);maAnkerSpringen(maZielAnker(z));/* n°159 : clé AUS *//* 18.11 HF-GLOCKE-ZIEL : la cloche d'un groupe / d'Alle ouvre CE fil dans Team */   /* E5 : jamais un onglet inexistant (maZiel.js) */
+          onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;setTab(maZielTab(z));{const ts=maTeamStart(z,n);if(ts)setTeamZiel(ts);}fzZielMerken(z);maAnkerSpringen(maZielAnker(z));glockeNeuLesen(n,{abfragen:queryClient});/* n°159 : clé AUS *//* 18.11 HF-GLOCKE-ZIEL : la cloche d'un groupe / d'Alle ouvre CE fil dans Team */   /* E5 : jamais un onglet inexistant (maZiel.js) */
             // n°205 : une notification pouvait viser un `bereich` (un panneau)
             // mais JAMAIS un `modal` — or la moitie des demandes du
             // Mitarbeiter sont des modals. « Oeffnen » tombait donc dans le

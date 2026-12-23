@@ -1,4 +1,4 @@
-import { glockenFaden } from "../chat/privatFaeden.js"; import { schalterAn } from "../../data/backendFlag.js";   // NUIT-1121 : notifications:ma_ziel_unterkunft_1121 (plus bas) ======================
+import { glockenFaden } from "../chat/privatFaeden.js"; import { zustandNeuLesen } from "../../lib/leseFehler.js"; import { schalterAn } from "../../data/backendFlag.js";   // NUIT-1121 : notifications:ma_ziel_unterkunft_1121 (plus bas) ======================
 //  05.11.2026 · Lot E5 — LE LIEN PROFOND D'UNE CLOCHE DU MITARBEITER OUVRE
 //  TOUJOURS UN ONGLET QUI EXISTE.
 //  L'app du salarié a six onglets dans sa barre (App.jsx, tabbar `ma-tabbar`) et deux écrans hors barre. Le clic de
@@ -24,6 +24,14 @@ export function maZielTab(z) {
   if (z.bereich || z.modal) return "antr";
   if (z.team && typeof z.team === "object") return "chat"; if (z.view === "unterkunft" && schalterAn("notifications:ma_ziel_unterkunft_1121")) return "profil";   // 18.11 HF-GLOCKE-ZIEL : la cloche d'un groupe Team / d'Alle (sans « tab » avant 130000) → Team · NUIT-1121 : « Unterkunft zugewiesen / geändert / freigegeben » portent la forme de la Disposition ({ view }) ; le logement du Mitarbeiter est au Profil (« MEINE UNTERKUNFT »), « Heute » n'en montre rien. AUS : « heute », comme avant
   return "heute";
+}
+
+/** A5 (23.12) — le clic d'une cloche de message RELIT le fil qu'il ouvre. La cloche peut être là avant le message (temps réel coupé :
+ *  le relevé passe toutes les 20 s) : le fil s'ouvrait alors sans le message annoncé. Les deux portes existent déjà ; rien n'est écrit. */
+export function glockeNeuLesen(n, { zustand = zustandNeuLesen, abfragen = null } = {}) {
+  if (n && n.typ === "mitteilung") return void zustand(["state:msgs"]);
+  const f = glockenFaden(n);
+  if (f && abfragen) abfragen.invalidateQueries({ queryKey: ["chat", f.konvId] });
 }
 
 // 18.11 HF-GLOCKE-ZIEL : la cible de départ de Team (teamZiel.js, teamStartUnter) pour une cloche de groupe ou d'Alle —
