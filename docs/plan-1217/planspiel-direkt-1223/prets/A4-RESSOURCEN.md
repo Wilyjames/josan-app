@@ -1,6 +1,6 @@
 # A4-RESSOURCEN · Fuhrpark, Fahrgemeinschaft, Kraftstoff, Material, Unterkunft
 
-**Lots 1 à 4 PRÊTS À RÉUNIR** : @ 829d873f873. **Lot 5 (INFO-STANDARD)** : @ 6f5f9925472, grande série en cours. Branche `c4/app-a4-ressourcen-1223`, réunie avec `c4/app-entiere-tete-1223` @ 6e4abeff5d9 · **deux clés neuves, éteintes** : `ressourcen:zuweisen_ab_heute_1223` et `ressourcen:info_1223` (une fiche chacune dans `docs/schalter/`) · aucune migration.
+**Lots 1 à 4 PRÊTS À RÉUNIR** : @ 829d873f873. **Lots 5 et 6 (INFO-STANDARD) PRÊTS** : @ 48f0c874c89. Branche `c4/app-a4-ressourcen-1223`, réunie avec `c4/app-entiere-tete-1223` @ 6e4abeff5d9 · **deux clés neuves, éteintes** : `ressourcen:zuweisen_ab_heute_1223` et `ressourcen:info_1223` (une fiche chacune dans `docs/schalter/`) · aucune migration.
 
 51 défauts trouvés et corrigés (17 + 10 + 12 + 12), dont un par P1-PROJEKTE. Tableau, preuves et images : `inventaire/A4-RESSOURCEN.md`.
 
@@ -26,6 +26,8 @@
   - 2 sont rouges aussi sur la base : `n301`, `k713-1215`.
 - Après ce commit : ces tests, et le texte d'une cloche Unterkunft (« Seit 7 Tagen », 55 fichiers de tests rejoués, verts). La grande série n'a pas été relancée au commit d6ae7584831.
 - Après la réunion : Fahrgemeinschaft, Unterkunft, gemeinsam et les fichiers qui les citent, 3 009 verts, 9 fichiers rouges. Les 9 sont rouges aussi sur `c4/app-entiere-tete-1223` sans mon travail : `entete-alle-1058-c`, `n316`, `n318`, `r3638-tempo-archiv-unterkunft`, `ba01-t42`, `f2-unterkunft-entscheidung-rendu`, `k322`, `nuit1121-datum-schirm`, `r33-entscheidung`. Puis tout rejoué au commit 829d873f873 : Kraftstoff, Fuhrpark, Fahrgemeinschaft, Material, Unterkunft, 7 141 verts et 8 rouges ; zwillingRegler et 274 gardes, 4 086 verts et 3 rouges ; 7 fichiers ne se chargent pas. En plus des 8 de cette liste qui touchent ces modules : `ma-telefon-schaden-ohne-netz-1223`, `audit-schirm-rendu`, `perf-0311/unterkunft-liste`, `n301`, `k713-1215`, `kein-falsches-gruen-1219` ⑦ (`NeuInTeamQuellen.jsx`). Tous rouges aussi sur 6e4abeff5d9 sans mon travail.
+- Lot 5 au commit 6f5f9925472 : cinq modules, zwillingRegler, la ville du Planspiel et les gardes, 14 339 verts, 11 rouges, 9 fichiers qui ne se chargent pas. Tous rouges aussi sur 6e4abeff5d9 sans mon travail : ceux de la réunion, et deux bancs du Planspiel qui ne se construisent pas (`ansicht-1222-chromium`, `ville-autopilot-chromium`).
+- Lot 6 au commit 48f0c874c89 : Fuhrpark, Unterkunft et les tests qui citent les fichiers touchés, 3 363 verts, aucun rouge nouveau.
 - v2 entier, au commit 125553b22e0 : 9 029 verts, 18 rouges. 9 sont rouges aussi sur la base (`lage-desktop-1221`, `ueberwachung-r8`). 9 sont verts rejoués seuls (`c2-cles-2bis`, `registre-1217`, `perf-lauf-worker`, `zugang-c1`) : fichier temporaire disparu ou machine trop chargée.
 - Des textes attendus par des tests ont changé avec l'écran. Quatre gardes « ligne à ligne » portent un complément nommé A4 : `sget-ehrlich-1219`, `lexoffice-tab-1212`, `kein-falsches-gruen-1219`, `kein-falsches-gruen-basis-km-1219`.
 - Pas joué : la suite entière du dépôt, la vraie base. Teamleiter, Einsatzleiter et Geschäftsführung : première page de ces écrans seulement ; les autres profils pas ouverts.
@@ -34,4 +36,4 @@
 
 **Clé `ressourcen:info_1223` allumée** : une cause = une ligne, avec le jour, l'effet et un bouton ; « Alles dazu » donne les sept réponses. Une même voiture sans TÜV tenait 3 lignes, elle en tient une. Avant / après compté : inventaire, « Lot 5 ».
 
-**À trancher :** allumer `ressourcen:info_1223` après le BON ? Je le propose.
+**À trancher :** allumer `ressourcen:info_1223` après le BON ? Je le propose. Et, pour le Chef : une personne sans Führerschein enregistré peut-elle recevoir une voiture (rappel fort), ou le refus d'aujourd'hui reste-t-il ?
