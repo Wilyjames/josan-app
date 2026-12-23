@@ -95,7 +95,7 @@ Aucune clé, aucune migration, rien posé.
 |---|---|---|---|---|
 | 1 | `c4/fix-reserve-app-1223` | 6519a3b089f | L'app s'ouvre sans réseau après une mise à jour | BON de MA-RECETTE |
 | 2 | `c4/fix-schale-1223` (contient la 1) | 5283fd8afe8 | Pareil si la coupure vient dans les premières secondes | 406 verts ; vrai service worker, deux cas |
-| 3 | `c4/fix-wartet-netz-1223` (depuis 029389d24a4) | 5a819c70445 | « wartet auf Netz » ne ment plus | 846 verts, 1 rouge déjà rouge en production |
+| 3 | `c4/fix-wartet-netz-1223` (depuis 029389d24a4) | 5a819c70445 | « wartet auf Netz » ne ment plus | BON de MA-RECETTE (360 et 1440) ; 846 verts, 1 rouge déjà rouge en production |
 | tête | `c4/app-ma-tete-1223` (app-gesamt 935d8598485) | 879238b513c | Tout ce qui précède, plus chat, PSA, Urlaub, iOS 15 | 1 270 verts, 1 rouge connu ; 0 fichier manquant sans réseau |
 
 **À savoir** : la branche 2 aide à partir de la mise à jour SUIVANTE : l'ancienne version doit déjà avoir la réserve de la branche 1.
