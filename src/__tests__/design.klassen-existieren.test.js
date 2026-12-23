@@ -105,6 +105,19 @@ const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modul
 const STYLE_1221 = ["host/innenSchicht.jsx", "host/KonzeptKrise1221.jsx", "host/QuartiereTeamBlock1221.jsx", "host/planspiel.gen.js", "host/versucheWenn1222.js"]
   .map((f) => lesen("src/modules/planspiel1215/" + f)).join("") + lesen("src/modules/v2/ansicht/zeit/V2ZeitBand.jsx");
 
+// 23.12.2026 (K1) : les écrans du Planspiel posent leurs feuilles à l'exécution, chacun la sienne (plan1222, page du direct, app MA) — absentes de `css`.
+// Seules comptent les classes nommées dans un sélecteur (avant « { ») : un querySelector ne vaut pas une règle.
+const REGELN_1223 = new Set();
+const regelnLesen = (d) => {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const f = path.join(d, e.name);
+    if (e.isDirectory()) { if (e.name !== "__tests__") regelnLesen(f); continue; }
+    if (!/\.(jsx?|css)$/.test(e.name)) continue;
+    for (const m of fs.readFileSync(f, "utf8").matchAll(/([^{}`;"']*)\{/g)) if (!/=>|\bif\b|\bfunction\b|\$$|=\s*$/.test(m[1])) for (const k of m[1].matchAll(/\.([a-z][a-z0-9-]*)/g)) REGELN_1223.add(k[1]);
+  }
+};
+for (const d of ["planspiel1215/host", "planspiel1215/lesen", "planspielFassung", "zwillingMa"]) regelnLesen(path.join(SRC, "modules", d));
+
 function jsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const f = path.join(dir, e.name);
@@ -118,6 +131,8 @@ function jsx(dir) {
 // Utilitaires de mise en page fournis par le navigateur ou posés par
 // d'autres bibliothèques — hors du CSS maison, donc hors de ce contrôle.
 const FREMD = new Set(["grow", "on", "sm", "big", "wrap",
+  // 23.12.2026 (K1), relus : un simple paragraphe ou une enveloppe, sans mise en forme voulue ; le parent donne la police et la couleur
+  "pab-weg-ganz", "pab-ohne", "p22-leer", "pdg-ersatz", "pm-std", "vf-andere", "zp-leise",
   "pu-quartier-bild"]);   // ancre du <svg> : mis en forme par `.pu-quartier .pu-bild svg` (nurBild.jsx)
 
 describe("chaque classe écrite en clair existe dans la feuille de style", () => {
@@ -150,7 +165,7 @@ describe("chaque classe écrite en clair existe dans la feuille de style", () =>
         // Certains écrans portent leur propre <style> (AuthGate, fenêtres
         // d'impression) : la définition peut vivre dans le fichier lui-même.
         const re = new RegExp(`\\.${k}(?![a-z0-9-])`);
-        if (!re.test(STYLE) && !re.test(STYLE_MA) && !re.test(STYLE_1221) && !re.test(src)) fehlend.push(`${rel}: .${k}`);
+        if (!re.test(STYLE) && !re.test(STYLE_MA) && !re.test(STYLE_1221) && !REGELN_1223.has(k) && !re.test(src)) fehlend.push(`${rel}: .${k}`);
       }
     }
     expect([...new Set(fehlend)],
