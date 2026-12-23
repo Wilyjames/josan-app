@@ -61,7 +61,7 @@ export function imFach(tage, heute) {
   return gueltig.filter((t) => behalten.has(t));
 }
 
-function konfig(env = process.env) {
+export function konfig(env = process.env) {
   const c = { endpoint: env.SICHERUNG_R2_ENDPOINT, bucket: env.SICHERUNG_R2_BUCKET, schluesselId: env.SICHERUNG_R2_KEY_ID, geheim: env.SICHERUNG_R2_SECRET };
   const fehlt = Object.entries({ SICHERUNG_R2_ENDPOINT: c.endpoint, SICHERUNG_R2_BUCKET: c.bucket, SICHERUNG_R2_KEY_ID: c.schluesselId, SICHERUNG_R2_SECRET: c.geheim }).filter(([, v]) => !v).map(([k]) => k);
   if (fehlt.length) throw new Error("T18: fehlende Geheimnisse: " + fehlt.join(", "));
