@@ -4,6 +4,17 @@
 // Geburtstag, E-Mail, einladbare, Einladen, Erneut senden ; inviteMA intact). Délibéré, derrière la clé. Comme
 // _1213-konten-stamm.js : ramenés à la forme d avant (chacun exactement 1 fois), PUIS le reste est jugé octet pour octet.
 export const MA_ANLAGE_1218_STAMM_TEXT = [
+  // Z5 23.12 : le retrait par qui n'écrit pas le plan (austrittPlan1223.js)
+  { neu: "import { austrittPlanMelden, planBleibtSatz } from \"./austrittPlan1223.js\"; ",
+    alt: "", anzahl: 1 },
+  { neu: "const planDarf=darfSchreiben(\"plan\",drole,schreibRechte);",
+    alt: "", anzahl: 1 },
+  { neu: "+(planFolgen.entfernen.length&&!planDarf?\" — \"+tt(planBleibtSatz(planDarf)):\"\")",
+    alt: "", anzahl: 1 },
+  { neu: "if(!planDarf)austrittPlanMelden({maId:m&&m.id,name:m&&m.name,datum:stichtag,schichten:planFolgen.entfernen}).catch(e=>console.warn(\"[stamm] Austritt-Glocke Plan\",e));if(updateWeek&&planDarf)for(const e",
+    alt: "if(updateWeek)for(const e", anzahl: 1 },
+  { neu: "+(planDarf?\"\":\". \"+tt(planBleibtSatz(planDarf)))",
+    alt: "", anzahl: 1 },
   { neu: "return <div className=\"ma-suche\" style={{display:\"flex\",gap:8,alignItems:\"center\",flexWrap:\"wrap\",margin:\"0 0 10px\"}} onClickCapture={maAnlage?maAnlageKlick:undefined}>",
     alt: "return <div className=\"ma-suche\" style={{display:\"flex\",gap:8,alignItems:\"center\",flexWrap:\"wrap\",margin:\"0 0 10px\"}}>", anzahl: 1 },
   { neu: "{maDarf?(x=>maAnlage?<span style={{display:\"contents\"}} onClickCapture={maAnlageKlick}>{x}</span>:x)(<button className=\"btn-addp\" style={{marginTop:10}} onClick={add}>{tt(\"+ Mitarbeiter\")}</button>):null}",

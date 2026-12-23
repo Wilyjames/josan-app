@@ -51,7 +51,7 @@ import { kontenAusCache, kontenCacheBinden, kontenMerken } from "../../lib/konte
 import { maPasst } from "../../lib/maSuche.js";
 import { mitarbeiterEntfernen } from "../../lib/stammdaten.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { austrittLohnMelden } from "./austrittLohnGlocke.js";   // L8 v2 (30.11, C50)
+import { austrittPlanMelden, planBleibtSatz } from "./austrittPlan1223.js"; import { austrittLohnMelden } from "./austrittLohnGlocke.js";   // L8 v2 (30.11, C50)
 import OnboardingCheckliste from "./OnboardingCheckliste.jsx";   // F4 vague 3 (30.11, C50) : verwaltung:onboarding_checkliste_1130 (AUS)
 import { rechteGeladen, schreibListeSetzen } from "../../lib/rechte.js";
 import { rechteKatalogEinmal } from "../../lib/rechteKatalogEinmal.js";
@@ -408,7 +408,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     //  accepte quand même un juge (`gesperrt`) — le jour où un écran voudra
     //  purger autre chose que le futur, il n'aura pas à réinventer la règle.
     // ============================================================
-    const stichtag=heuteIso();const krankHinweis=await krankAmAustrittHinweis(m,stichtag);
+    const stichtag=heuteIso();const krankHinweis=await krankAmAustrittHinweis(m,stichtag);const planDarf=darfSchreiben("plan",drole,schreibRechte);
     const austrittMonate=await austrittMonatsKarte((data&&data.weeks)||[],m,stichtag);const planFolgen=austrittSchichten((data&&data.weeks)||[],
       {name:m&&m.name,maId:m&&m.id,stichtag,gesperrt:(d)=>austrittMonatGesperrt(austrittMonate,d)});
     // S34 — ET CE QUI RESTE SANS PROMESSE. Une Schicht gardée mais jamais
@@ -449,7 +449,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     // boîte, là où il ne s'interpose plus entre une question et sa conséquence.
     if(await frage({titel:tt("Mitarbeiter entfernen?"),text:m&&m.name,
       details:tt("Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben.")
-        +"\n"+`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`
+        +"\n"+`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`+(planFolgen.entfernen.length&&!planDarf?" — "+tt(planBleibtSatz(planDarf)):"")
         +"\n"+`${offeneZusagen.length} ${tt("Schichten nicht bestätigt — Lohn vorläufig")}`
         +"\n"+tt("Dieser Schritt ist unwiderruflich.")+(krankHinweis?"\n"+krankHinweis:""),
       wort:tt("LÖSCHEN")})){
@@ -461,7 +461,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       // ligne de Verlauf pour dix conséquences » parmi ses signatures
       // d'échec : `aus_schicht_entfernt` s'écrit par case, avec sa
       // Baustelle, son jour et le poste qui reste à repourvoir.
-      if(updateWeek)for(const e of planFolgen.entfernen){
+      if(!planDarf)austrittPlanMelden({maId:m&&m.id,name:m&&m.name,datum:stichtag,schichten:planFolgen.entfernen}).catch(e=>console.warn("[stamm] Austritt-Glocke Plan",e));if(updateWeek&&planDarf)for(const e of planFolgen.entfernen){
         const tag2=e.weekTag||"";
         if(!tag2)continue;
         // L'updater de `setData` peut être rejoué (React) : il ne rend donc
@@ -475,7 +475,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
             baustelle:e.baustelle,funktion:e.funktion,maId:(m&&m.id)||null}}).catch(()=>{});
       }
       austrittGesperrteMelden(planFolgen.gesperrt,m,toast);if(planFolgen.entfernen.length)
-        toast(`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`,"warn");
+        toast(`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`+(planDarf?"":". "+tt(planBleibtSatz(planDarf))),"warn");
       // S34 — le compte des promesses manquantes survit à la boîte : elle
       // disparaît au clic, l'argent qu'elle annonce, non.
       if(offeneZusagen.length)
