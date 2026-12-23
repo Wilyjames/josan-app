@@ -11,7 +11,7 @@ describe("LOT C · rev-ma-profil — la mutation par id arrive au Profil", () =>
     expect(kopf.slice(0, kopf.indexOf("}){ const data="))).toMatch(/\n\s*mutiereStammdaten=null,onProfilwahl=null,/);
   });
   it("ProfilMaquette la reçoit, à côté de setStammdaten", async () => {
-    const z = zeile("<ProfilMaquette fotos={FOTO}");
+    const z = zeile("<ProfilMaquette onTeam={zuTeam} fotos={FOTO}");
     const a = z.indexOf("<ProfilMaquette ");
     let i = a; for (; i < z.length; i++) { if (z[i] === "{") i += klammerAb(z, i).length - 1; else if (z[i] === "/" && z[i + 1] === ">") break; }
     const mut = () => {}, set = () => {};

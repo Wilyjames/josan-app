@@ -45,7 +45,7 @@ async function lauf({ start, index, tout = false, keys = ["plan:index"], tipp = 
     indexDifferenz, indexMischen, wochenBehalten, verankerRef: { current: null }, setWi: () => {}, wocheNeuVerankern: (a, b, i) => i,
     setData: (fn) => { d = fn(d); } };
   const n = Object.keys(deps);
-  const wochenTags = new Function(...n, `"use strict"; ${TAGS.trim()} return wochenTags;`)(...n.map((k) => deps[k]));
+  const wochenTags = new Function(...n, `"use strict"; ${TAGS.trim()}\n return wochenTags;`)(...n.map((k) => deps[k]));
   await new Function(...n, `"use strict"; return (async () => { ${BLOC} })();`)(...n.map((k) => deps[k]));
   return { d, gelesen, wochenTags, indexStand };
 }
