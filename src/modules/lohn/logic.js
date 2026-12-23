@@ -286,6 +286,15 @@ export const lohnZeitraum = (e, L) =>
  *  payées reçoit sa ligne : sinon il est payé par le Nachweis et invisible à
  *  la porte du Steuerberater (la leçon du n°143, encore). `grund` reste les
  *  seuls Einsätze — le DATEV sépare les Lohnarten, l'écran sépare les puces. */
+/** lohn:uez_je_tag (paie m6) — ligne PAYÉE → sa copie portant les minutes déjà faites le même jour. Clé AUS : vide.
+ *  23.12.2026 : une seule porte pour le Lohn-Monat, le Verlauf et le Monats-Detail (hier le Lohn-Monat seul la lisait :
+ *  même homme, même mois, le Verlauf disait un Brutto sans l'ÜZ du second Einsatz du jour). */
+function uezVorlaufKarte(einsaetze, gezahlt, karte) {
+  if (!lohnMineurAn(LOHN_MINEURS.UEZ_JE_TAG)) return new Map();
+  const liste = (einsaetze || []).filter(gezahlt);
+  const mit = mitUezTagesVorlauf(liste, (x) => istEinsatz(x, karte.istFuer(x)).e.net);
+  return new Map(liste.map((e, i) => [e, mit[i]]));
+}
 export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat, statusMap = null, kategorienJeMa = null, befund = null, sonderfaelle = undefined, azkAuszahlungJeMa = null, ausgleichJeMa = null } = {}) {   /* LN-ABGLEICH : `ausgleichJeMa` — Map Schlüssel → Ausgleich des wieder geöffneten Vormonats (lohnAusgleich.js#lohnAusgleich().jeMa) */   // 31.10.2026 · B-13 (K1E-17) : `azkAuszahlungJeMa` — Map Schlüssel → AZK-Geld des Monats (azkAuszahlungMonat.js), vom Aufrufer geliefert wie `kategorienJeMa` ; ohne Karte : nichts, wie bisher
   const K = normLohnKonfig(konfig);
   // Z3 : `befund` est la carte des Zeitbefunde. Quand l'appelant n'en donne
@@ -337,7 +346,8 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
   const G = lohnGruppeResolver(sd), aSicht = new Map();   // lohn:gruppe_maid_1122 — AN : la ligne suit le maId de la fiche (lohnGruppeMaId.js) ; AUS : null
   const abgelehntIst = [], doppelGemerkt = [], doppel = doppelzeilenVon(einsaetze, (e) => !!(e.date && (!monat || monthKey(e.date) === monat) && zaehltMit(e, K, statusMap)), sd);   // M3.w12b · lohn:gruppe_maid_1122 : `sd` complet (AUS : ficheSchluessel → null, rien ne change) · C2 (17.11) : unter lohn:doppelzeile_einmal_1117 die Zweitzeilen derselben Person im selben Kasten ; AUS = leer
   const gezahlt = (e) => !!(e && e.date && (!monat || monthKey(e.date) === monat) && zaehltMit(e, K, statusMap) && !doppel.has(e.id) && !konstatOffen(e, karte.istFuer(e), e.date));
-  for (const e of (lohnMineurAn(LOHN_MINEURS.UEZ_JE_TAG) ? mitUezTagesVorlauf((einsaetze || []).filter(gezahlt), (x) => istEinsatz(x, karte.istFuer(x)).e.net) : einsaetze)) {   // D1 (13.11) : sous lohn:uez_je_tag ; AUS = la boucle d'avant   // m6 (07.11) : l'ÜZ du JOUR — le Vorlauf ne compte que les Einsätze payés, au net payé
+  const uezV = uezVorlaufKarte(einsaetze, gezahlt, karte); for (const roh of einsaetze || []) { const e = uezV.get(roh) || roh;   // 23.12 : la boucle voit TOUTES les lignes ; hier elle ne recevait que les payées, et le Prüfassistent ne pouvait plus dire ni la ligne double ni la Schicht refusée avec Istzeit
+      // D1 (13.11) : sous lohn:uez_je_tag ; AUS = la boucle d'avant   // m6 (07.11) : l'ÜZ du JOUR — le Vorlauf ne compte que les Einsätze payés, au net payé
     if (!e || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue; if (e.lohnDoppelzeile || doppel.has(e.id)) { doppelGemerkt.push(e); continue; }   // C2 : die Zweitzeile wird nicht bezahlt, aber gemeldet
     if (!zaehltMit(e, K, statusMap)) { const stand = statusMap ? (statusMap.get(e.id) || {}).st : null; if ((stand === "abgelehnt" || stand === "geaendert") && refusSignalAn() && istEinsatz(e, karte.istFuer(e)).ist) abgelehntIst.push({ ...e, lohnStand: stand }); continue; }   // 17.11 : abgelehnt / geändert bleibt, wird aber gemeldet
@@ -541,7 +551,8 @@ export function maVerlauf(alles = {}) { const { einsaetze = [], sd, konfig, ist 
     if (!key || !/^[0-9]{4}-[0-9]{2}$/.test(String(m || ""))) return;
     (monateJeKey[key] || (monateJeKey[key] = new Set())).add(String(m));
   };
-  for (const e of einsaetze) {
+  const uezV = uezVorlaufKarte(einsaetze, (x) => !!(x && x.date && gleicherName(x.name, name) && zaehltMit(x, K, statusMap) && !konstatOffen(x, karte.istFuer(x), x.date)), karte);
+  for (const roh of einsaetze) { const e = uezV.get(roh) || roh;
     // n°321 : `name` vient des Stammdaten, `e.name` de la cellule du plan —
     // deux saisies, une seule question. Même autorité que `maByName`.
     if (!e || !gleicherName(e.name, name) || !e.date) continue;
@@ -684,7 +695,8 @@ export function maMonatDetail({ einsaetze = [], sd, konfig, ist = {}, name, mona
   const K = normLohnKonfig(konfig);
   const karte = karteOder(befund, { ist });   // Z3 — voir `berechneLohnMonat`
   const rows = [];
-  for (const e of einsaetze) {
+  const uezV = uezVorlaufKarte(einsaetze, (x) => !!(x && x.date && gleicherName(x.name, name) && zaehltMit(x, K, statusMap) && !konstatOffen(x, karte.istFuer(x), x.date)), karte);
+  for (const roh of einsaetze) { const e = uezV.get(roh) || roh;
     // n°321 : idem — le détail du PDF ne peut pas voir moins que le Verlauf.
     if (!e || !gleicherName(e.name, name) || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue;
@@ -1642,13 +1654,15 @@ export function csvDatev(res, sd, abschluss, { istFrei = null } = {}) {
   // ligne de l'homme porte le nombre de ses journées rattrapées, et la
   // colonne n'existe que si le fichier en porte une (en-tête d'hier sinon).
   const ntAn = nachtragAn(auswahl.rows);
-  const ntJe = new Map(auswahl.rows.map((A) => [A.name, nachtragZahl(A)]));
   let out = "Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag;"
     + (ntAn ? NACHTRAG_SPALTE + ";" : "")
     + VERMERK_SPALTEN + (auswahl.gefiltert ? ";" + FREIGABE_SPALTEN : "") + "\n";
-  for (const z of datevZeilen(res, sd, { istFrei })) {
+  // 23.12 : le compte suit la LIGNE de paie, pas le nom (deux homonymes : le second effaçait le Nachtrag du premier).
+  const paare = ntAn ? auswahl.rows.flatMap((A) => datevZeilen({ ...res, rows: [A] }, sd).map((z) => [z, nachtragZahl(A)]))
+    : datevZeilen(res, sd, { istFrei }).map((z) => [z, "0"]);
+  for (const [z, nt] of paare) {
     out += [esc(z.personalnr), esc(z.name), z.steuerklasse || "", z.monat, z.lohnart, esc(z.bezeichnung),
-      z.stunden.toFixed(2), z.betrag.toFixed(2), ...(ntAn ? [ntJe.get(z.name) || "0"] : []), vm].join(";") + fg + "\n";
+      z.stunden.toFixed(2), z.betrag.toFixed(2), ...(ntAn ? [nt] : []), vm].join(";") + fg + "\n";
   }
   return csvDeutsch(out);   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 }

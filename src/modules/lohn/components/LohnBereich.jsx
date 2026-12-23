@@ -1586,15 +1586,15 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
     [verlaufSicht, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate, befund, sonderfaelle, monatsZeile, geldMonate]
   );
   const detail = useMemo(
-    () => maMonatDetail({ einsaetze: verlaufSicht.einsaetze, sd: verlaufSicht.sd, konfig, ist, name, monat: monthKey(anker), statusMap }),
-    [verlaufSicht, konfig, ist, name, anker, statusMap]
+    () => maMonatDetail({ einsaetze: verlaufSicht.einsaetze, sd: verlaufSicht.sd, konfig, ist, name, monat: monthKey(anker), statusMap, befund }),
+    [verlaufSicht, konfig, ist, name, anker, statusMap, befund]
   );
   // 04.11.2026 · AUD-D16-G5-003 : la part « Aufstockung 8 h » se montre (Verlauf : une colonne quand elle paie ; Monats-Detail : une ligne).
   const miVerlauf = aufstockungAn(verlauf.rows); const azkVerlauf = verlauf.rows.some((g) => g && +g.azkAuszahlung), vmaVerlauf = verlauf.rows.some((g) => g && +g.vma), agVerlauf = verlauf.rows.some((g) => g && +g.ausgleich);   // paie A4
   const detailMindest = useMemo(() => { const mi = mindestJeTag(detail, { name, sonderfaelle, sd: verlaufSicht.sd }); return (mi.tage.length && +mi.eur > 0) ? mi : null; }, [detail, name, sonderfaelle, verlaufSicht]);   // audit 10.11 Lohn B1 : les lignes ENTIÈRES ({ ...e, L }) et `sd`, comme le Lohn-Monat
   const alleDetails = useMemo(
-    () => maMonatDetail({ einsaetze: verlaufSicht.einsaetze, sd: verlaufSicht.sd, konfig, ist, name, monat: null, statusMap }),
-    [verlaufSicht, konfig, ist, name, statusMap]
+    () => maMonatDetail({ einsaetze: verlaufSicht.einsaetze, sd: verlaufSicht.sd, konfig, ist, name, monat: null, statusMap, befund }),
+    [verlaufSicht, konfig, ist, name, statusMap, befund]
   );
 
   // ============================================================
