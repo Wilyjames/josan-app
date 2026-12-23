@@ -32,6 +32,7 @@ const STUNDEN = 7.5;   // 8 h moins 30 min de Pause
 const VOR = ["Alba", "Bruno", "Cleo", "Dario", "Elif", "Falk", "Gesa", "Hanno", "Ida", "Jaro", "Kira", "Lasse", "Mila", "Nico", "Oda", "Piet", "Quinn", "Romy", "Silas"];
 const NACH = ["Testmann", "Probst-Probe", "Musterfeld", "Beispiel", "Übungsberg", "Demowski", "Platzhalter", "Scheinbar", "Fantasius", "Erfunden", "Vorlage", "Attrappe", "Modellmann", "Versuch", "Skizze", "Entwurf", "Schablone", "Kulisse", "Szenario"];
 const LANG = process.env.BANK_WELT === "lang";   // le même monde, avec de longs noms de personnes et de chantiers (CSS-MESSUNG --voll)
+const NAECHSTE = process.env.BANK_WELT === "naechste";
 export const NEUE = VOR.map((v, i) => ({ id: `pa-ma-${String(i + 1).padStart(2, "0")}`, name: LANG ? `${v}-Maximiliane ${NACH[i]}-Beispielhausen` : `${v} ${NACH[i]}`, start: `Erfundene Straße ${i + 1}, Musterstadt`, tel: "", pin: "0000", setupOk: true, sprache: "de" }));
 const ALT = [{ id: "enno-sandmark", name: "Enno Sandmark" }, { id: "linus-tannreich", name: "Linus Tannreich" }, { id: "arvid-brachfeld", name: "Arvid Brachfeld" }, { id: "sverre-morgental", name: "Sverre Morgental" }, { id: "joris-fernbach", name: "Joris Fernbach" }];
 const P = [...ALT, ...NEUE];   // 24
@@ -63,12 +64,14 @@ function wocheMachen(montag, art) {
       }
       k.pers.push(z);
     });
+    // BANK_WELT=naechste : la semaine d'après a une place vide le lundi à 07:00, et l'équipe de F travaille le dimanche d'avant jusqu'à 22:00 (9 heures de repos)
+    if (NAECHSTE && b.id === "A" && art === "kommt") { const z = leereZeile(); z.perDay[0] = { ...z.perDay[0], funktion: "100 SI", gemeldet: "" }; k.pers.push(z); }
     // un besoin sans personne : le dernier jour de D, un Sicherungsposten manque (semaine en cours)
     if (b.id === "D" && art === "jetzt") { const z = leereZeile(); z.perDay[4] = { ...z.perDay[4], funktion: "100 SI", gemeldet: "" }; k.pers.push(z); }
     for (const d of b.tage) {
       k.titles[d] = b.name;
       const vorbei = plus(montag, d) < HEUTE;
-      Object.assign(k.days[d], { uhrzeit: b.u, kunde: b.kunde, anr: b.anr, pnr: b.pnr, sid: `pa-${montag.replace(/-/g, "")}-${b.id}${d}`, tp: `Treffpunkt ${b.name}`, ap: "Erfundene Bauleitung", status: art === "jetzt" && b.id === "E" && d === 2 ? "Storniert" : vorbei ? "Erfolgreich" : "" });
+      Object.assign(k.days[d], { uhrzeit: NAECHSTE && b.id === "F" && art === "jetzt" ? "14:00-22:00" : b.u, kunde: b.kunde, anr: b.anr, pnr: b.pnr, sid: `pa-${montag.replace(/-/g, "")}-${b.id}${d}`, tp: `Treffpunkt ${b.name}`, ap: "Erfundene Bauleitung", status: art === "jetzt" && b.id === "E" && d === 2 ? "Storniert" : vorbei ? "Erfolgreich" : "" });
     }
     const m = (d, name, menge, status, ort) => { if (b.tage.includes(d)) k.mat.push({ tag: d, name, menge, status, standort: ort }); };
     if (b.id === "A") { m(0, "Absperrgitter (Übung)", "10", "auf Baustelle", b.name); m(1, "Warnleuchte (Übung)", "6", "auf Baustelle", b.name); }
