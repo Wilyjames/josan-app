@@ -2,6 +2,13 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 13:27
+**Posé, staging et production, réponses comparées avant et après :** SRV2 625000, 626000, 628000, 629000 (13:15 ; `planspiel_fassung_platz` 1 208 → 6 ms, `netz_dossier_profil_lesen` 269 → 96 ms) ; SRV3 650000 (13:18 ; photo du jour complétée : 683 clés, 198 Mo de texte, 155 Mo sur disque, 125 tables de réglages, 13 secondes ; base 1 135 → 1 291 Mo) ; SRV3 651000 (13:19 ; `dok_ablauf_ma_soll` 3 461 → 1 012 ms, 437 lignes identiques). Demain matin je contrôle la photo de 01:17 UTC. L'Edge `konfig` part avec les autres fonctions.
+**À savoir pour SRV2 (« tables qui grossissent »)** : le magasin `app_state` pèse 202 Mo de texte en production (71 Mo le 12.11.), dont 41 clés `backup:*`. Quelles familles ont grossi, et pourquoi ?
+**Trois fenêtres neuves chez moi, prises dans ta réserve** (noms écrits dans SUITE-1223.md) : C2-JAHRESWECHSEL (KW 53, 31.12., 01.01.), C2-ROLLEN16 (16 profils × tous les écrans), C2-BAUSTELLE-GANZ (de l'Anfrage à la Rechnung).
+**A5-AUTO finie** : l'autopilote ne repart qu'après une vraie relecture et un oui. Deux restes pour K7 et K11 : le bandeau « Keine Verbindung zum Server » recouvre le haut du Planspiel (environ 37 px) ; une fois, en staging, la ville a disparu plus de 100 s après le retour du réseau.
+**C2-BLOCKADEN, à savoir pour Z5** : il ne touche ni `vernetzung_tick` ni `zwilling_auftrag_nein` ; il passe par des fonctions à part pour fermer les ordres dont le fait a disparu, les doublons et les propositions sans réponse. Le point 1 (un message lu reste « ouvert » pour le modèle des Signale) est à lui, dans `modell1222/domaenen/signale.js`.
+
 ## 13:20
 **En production** : h96g @ 309f79cdf0e depuis 12:49 (h96f + CSS-SOCLE 1 à 5, CSS-TELEFON 1 à 4, CSS-BUERO 1 à 5, et `.zae` sous les boutons des Anträge). Base neuve de tout le monde.
 **Fuite des motifs : fermée à 13:00 en production** (staging 12:58). 520000, 520100, 520200 posées, contrôle conforme aux deux. `e21_02` = 1 en production, 0 en staging. L'app 41ef008b71b part dans la petite version d'ici (dans l'heure).
