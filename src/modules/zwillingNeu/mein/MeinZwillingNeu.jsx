@@ -112,7 +112,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
         {!offen && !wartet && karten.length > vorn.length ? <ZnKnopf data-geste="zn-alle" onClick={() => setAlle(true)}>{tt("Alle ansehen")}{ganz ? `: ${zahl(karten.length, "Karte", "Karten")}` : ""}</ZnKnopf> : null}
         {von ? <Hinweis data-anker="zn.alt">{tt("Letzte Lesung")}: {von} {tt("Uhr")}</Hinweis> : <ZnZeit stand={mitUhr(liste && liste.stand)} />}
         <ZnUngelesen nichtGelesen={nicht} laedt={laedt} />
-        {L(liste && liste.gruppen).length > 1 ? <details className="zn-mehr" data-anker="zn.themen"><summary>{tt("Nach Thema")}</summary><ul className="zn-liste">{mitAntwort("themen", liste.gruppen, (g, i) => <ZnGruppe key={g.regel} gruppe={g} oeffnen={(z, x) => hin(z, x, wo("themen", g.regel, i))} />, meldung)}</ul></details> : null}
+        {L(liste && liste.gruppen).length > 1 ? <details className="zn-mehr" data-anker="zn.themen"><summary>{tt("Nach Thema")}</summary><ul className="zn-liste">{mitAntwort("themen", liste.gruppen, (g, i) => <ZnGruppe key={g.regel} gruppe={g} eintraege={L(liste.eintraege)} oeffnen={(z, x) => hin(z, x, wo("themen", g.regel, i))} />, meldung)}</ul></details> : null}
       </ZnAbschnitt>
       {lohn && lohn.eigen ? null : lohnTeil}
       {eilig.length && !eiligVorn ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={eilig.length}>{eiligListe}</ZnAbschnitt> : null}
