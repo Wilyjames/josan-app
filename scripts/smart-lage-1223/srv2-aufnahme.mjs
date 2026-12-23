@@ -1,9 +1,9 @@
 // SRV2-SCHNELL · 23.12.2026 — l'ouverture de la Lage dans l'app montée (base inventée), clé josan:oeffnung_buendel_1223 éteinte puis allumée, en alternance.
-//  Nombre de demandes, première ligne de la liste, texte de la liste. KARTE=<cles.tsv> BANK_TMP=<dossier> [CPU=4] [NETZ=60] [N=4] [OHNE=1 : sans la migration] node scripts/smart-lage-1223/srv2-aufnahme.mjs <profil,…> <sortie.json>
+//  Nombre de demandes, première ligne de la liste, texte de la liste. KARTE=<cles.tsv> BANK_TMP=<dossier> [CPU=4] [NETZ=60] [N=4] [KEY=une autre clé] [MIT=clés allumées dans les deux cas] [OHNE=1 : sans la migration] node scripts/smart-lage-1223/srv2-aufnahme.mjs <profil,…> <sortie.json>
 import fs from "node:fs";
 import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
-const [profile, aus] = process.argv.slice(2), N = +(process.env.N || 4), NETZ = +(process.env.NETZ || 60), CPU = +(process.env.CPU || 4), KEY = "josan:oeffnung_buendel_1223";
-const bank = await bankStarten({ karte: process.env.KARTE, dist: process.env.DIST || undefined, an: ["zwilling:nach_planspiel_1223", "josan:zwilling_eins_1223"] });
+const [profile, aus] = process.argv.slice(2), N = +(process.env.N || 4), NETZ = +(process.env.NETZ || 60), CPU = +(process.env.CPU || 4), KEY = process.env.KEY || "josan:oeffnung_buendel_1223";
+const bank = await bankStarten({ karte: process.env.KARTE, dist: process.env.DIST || undefined, an: ["zwilling:nach_planspiel_1223", "josan:zwilling_eins_1223", ...(process.env.MIT || "").split(",").filter(Boolean)] });
 if (process.env.OHNE === "1") await bank.db.query("drop function public.oeffnung_buendel_lesen(jsonb)");
 const mitte = (l) => { const s = l.filter((x) => x != null).sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; }, alles = {};
 const stellen = (an) => bank.db.query(an ? "update public.app_config set value = value || jsonb_build_object($1::text, 'an') where key = 'read_from'" : "update public.app_config set value = value - $1 where key = 'read_from'", [KEY]);

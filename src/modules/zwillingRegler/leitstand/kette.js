@@ -25,7 +25,7 @@ import { sollLvGruppen } from "../../projekte/sollLvGruppen1212.js";
 import { trackerParameter } from "../../projekte/trackerEinstellungen.js";
 import { projektFuer, projektUnklar } from "../../projekte/identitaet1222.js";
 import { GLIEDER, BEDINGUNGEN, STARTWERTE, ketteSumme, sollAbleiten, historienSoll, sollJeGlied } from "../stundenKette.js";
-import { schichtWeg, freigabeStufe } from "../kettePremium/wahrheit.js";
+import { schichtWeg, freigabeStufe } from "../kettePremium/wahrheit.js"; import { gliedWarum, warumDazu, bilanzWegnehmen } from "./lageKlar1223.js";   // LAGE KLAR 23.12 : la raison d'un maillon sans heure jugée
 import { bedingungSollKarte, eineSeiteSollAn } from "../eineSeite/sollZieleRein.js";   // HF1 ligne 13
 import { q1KonzeptAn, gesamtAbgeleitet, verlustBudget } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213) : rangs 2-4 du Soll, budgets des profils ; AUS : rien
 
@@ -104,7 +104,7 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
   let durchGelesen = false;
   const wq = !vorschau && wahr && typeof wahr === "object" ? { durch: wahr.durch || null, ist: wahr.ist || null, anwesen: wahr.anwesen || null, ln: lnGelesen ? lnState : null } : null;
   let abgeschlossen = 0;   // ligne 31 : heures freigegeben d'un mois clos (sous `wahr`, clôture lue)
-  const beurteilt = { 4: 0, 5: 0, 6: 0 };   // heures jugées (ja ou nein) par maillon — sous `wahr`
+  const warten = { 4: 0, 5: 0, 6: 0, 7: 0 }, beurteilt = { 4: 0, 5: 0, 6: 0 };   // heures jugées (ja ou nein) par maillon — sous `wahr`
   const alle = weekEinsaetze(week); const nochOffen = vorschau || ganzeWoche ? null : offenPruefer(bis);   // PLAN 1222 (fix:ein_fenster_1222) : une Schicht pas encore finie ne compte pas ; AUS : null
   for (const e of alle) if (e && (e.durchgefuehrt === true || e.konstatOffen === true)) durchGelesen = true;
   const montag = (() => { const d = dayDate(week.monday, 0); return d ? isoDay(d) : null; })();
@@ -144,7 +144,7 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
       if (w6 === "ja" && wahr.abschluss && typeof wahr.abschluss === "object" && wahr.abschluss[iso.slice(0, 7)] === "geschlossen") abgeschlossen += stunden;
       const zaehle = (nr, s, quelle) => {
         add(nr, s === "ja" || s === "offen" ? stunden : 0, quelle);
-        if (s === "offen") m.glieder[nr].offen += stunden;
+        if (s === "offen") { m.glieder[nr].offen += stunden; warten[nr] += stunden; }
         if (s === "ja" || s === "nein") beurteilt[nr] += stunden;
       };
       zaehle(4, w[4], "Durchführung, Ist-Zeiten, Anwesenheit, LN");
@@ -194,17 +194,17 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
   if (wq && messungAn() && !vorschau && Object.values(jeProjekt).some((m) => m.glieder[7])) {   // MESURE · ligne 32 : un chantier sans LV en heures reste « offen » au maillon 7
     for (const m of Object.values(jeProjekt)) if (!m.glieder[7]) { const vor = [6, 5, 4, 3].map((nr) => m.glieder[nr]).find(Boolean); const u = vor ? vor.stunden : 0; m.glieder[7] = { stunden: u, offen: u, quelle: "LV-Tracker (Abrufe der LN, nur Mengen)", stand }; }
   }
-  return { jeProjekt, einsaetze, ...(wq && wahr.abschluss && typeof wahr.abschluss === "object" && istGelesen ? { abgeschlossen } : {}) };
+  if (wq && !(beurteilt[5] > 0)) warten[7] = bilanzWegnehmen(jeProjekt); return { jeProjekt, einsaetze, warum: !wq && !vorschau ? null : { vorschau: vorschau === true, geladen: { 5: vorschau || lnGelesen, 6: vorschau || istGelesen }, stunden: warten }, ...(wq && wahr.abschluss && typeof wahr.abschluss === "object" && istGelesen ? { abgeschlossen } : {}) };
 }
 
 /** Plusieurs semaines : additionnées par projet. */
 export function wochenMessenVoll(weeks = [], opt = {}) {
   const jeProjekt = {};
   const einsaetze = [];
-  let abgeschlossen = null;   // ligne 31
+  let abgeschlossen = null, warum = null;   // ligne 31
   for (const w of weeks || []) {
     const m = wocheMessenVoll(w, opt);
-    einsaetze.push(...m.einsaetze);
+    einsaetze.push(...m.einsaetze); warum = warumDazu(warum, m.warum);
     if (m.abgeschlossen != null) abgeschlossen = (abgeschlossen || 0) + m.abgeschlossen;
     for (const [k, v] of Object.entries(m.jeProjekt)) {
       const z = (jeProjekt[k] ||= { glieder: {}, projektId: v.projektId });
@@ -216,7 +216,7 @@ export function wochenMessenVoll(weeks = [], opt = {}) {
       }
     }
   }
-  return { jeProjekt, einsaetze, ...(abgeschlossen != null ? { abgeschlossen } : {}) };
+  return { jeProjekt, einsaetze, ...(warum ? { warum } : {}), ...(abgeschlossen != null ? { abgeschlossen } : {}) };
 }
 
 // ------------------------------------------------------------
@@ -298,7 +298,7 @@ export function ketteVoll(weeks, opt = {}) {
   const schaetzen = !!(opt.historie && !opt.vorschau && messungAn());
   const jeProjekt = schaetzen ? ketteSchaetzen(m.jeProjekt, opt.historie.zeilen || []) : m.jeProjekt;
   const kette = ketteSumme(jeProjekt);
-  offenAnhaengen(kette, jeProjekt);
+  offenAnhaengen(kette, jeProjekt); if (m.warum) for (const g of kette.glieder) if (!g.gemessen && g.nr > 3) g.warum = gliedWarum(g.nr, m.warum);
   const g6 = kette.glieder.find((g) => g.nr === 6);   // ligne 31 : les heures freigegeben d'un mois clos, comme la Kette der Stunde
   if (g6 && m.abgeschlossen != null && g6.gemessen) g6.abgeschlossen = R1(m.abgeschlossen);
   return { kette, einsaetze: m.einsaetze, gemessen: new Set(kette.glieder.filter((g) => g.gemessen && !(schaetzen && istSchaetzung(g))).map((g) => g.nr)) };

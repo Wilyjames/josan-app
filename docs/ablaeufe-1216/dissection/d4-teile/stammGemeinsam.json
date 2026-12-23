@@ -942,7 +942,7 @@
     [
      998,
      1086,
-     "KUNDEN (KundenStammdaten d'App, droit darfRegelnAendern) ; BAUSTELLEN-ADRESSEN (panneau) ; SPERRREGEL radio l.1042 → dokRegelWechseln, avancement du registre ; VORSCHAU-HORIZONT l.1075-1086 : sous fix_gros1 GeduldigesFeld + geprueftSchreiben l.1081 + Verlauf regeln_geaendert, sinon setStammdaten direct l.1085 sans trace. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici."
+     "KUNDEN (KundenStammdaten d'App, droit darfRegelnAendern) ; BAUSTELLEN-ADRESSEN (panneau) ; SPERRREGEL radio l.1042 → dokRegelWechseln, avancement du registre ; VORSCHAU-HORIZONT l.1075-1086 : sous fix_gros1 GeduldigesFeld + geprueftSchreiben l.1081 + Verlauf regeln_geaendert, sinon setStammdaten direct l.1085 sans trace. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1087,
@@ -957,7 +957,7 @@
     [
      1174,
      1233,
-     "Colonne Konto : Einladen l.1186, marque nicht verknüpft / Zweitkonto, Umhängen (verwaist) l.1196, Aktivieren l.1199, Erneut senden l.1202, Reset l.1203, Löschen + KontoUmhaengen l.1204 (isAdmin) ; Einsatzbereich (EinsatzbereichFeld du module lohn) l.1208 ; Verbunden l.1211 ; × entfernen l.1212 ; + Mitarbeiter l.1217 ; barre « Alle einladbaren einladen » l.1226. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "Colonne Konto : Einladen l.1186, marque nicht verknüpft / Zweitkonto, Umhängen (verwaist) l.1196, Aktivieren l.1199, Erneut senden l.1202, Reset l.1203, Löschen + KontoUmhaengen l.1204 (isAdmin) ; Einsatzbereich (EinsatzbereichFeld du module lohn) l.1208 ; Verbunden l.1211 ; × entfernen l.1212 ; + Mitarbeiter l.1217 ; barre « Alle einladbaren einladen » l.1226. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1234,

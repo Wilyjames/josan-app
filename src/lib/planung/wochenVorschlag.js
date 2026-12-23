@@ -29,7 +29,7 @@
 import { amStueck, PAUSE } from "./inRuhe.js";
 import { kandidatenBefund, qualifikationFuer } from "../planungsAssistent.js";
 import { darfEingeplantWerden, sperrText, personDerZelle } from "../../modules/einsatzsteuerung/logic.js";
-import { ruheFuerAnfrage } from "../assistent/faktenraum.js"; import { arbzgMessung } from "../arbzg.js"; import { weekEinsaetze } from "../woche.js";
+import { ruheFuerAnfrage } from "../assistent/ruheAnfrage.js"; import { arbzgMessung } from "../arbzg.js"; import { weekEinsaetze } from "../woche.js";
 import { dayDate, isoDay } from "../dates.js"; import { markenVon } from "../tagMarken.js";
 import { clean, splitUhrzeit, namensSchluessel } from "../format.js";
 import { maByName, netMinutes } from "../lohn.js"; import { schalterAn } from "../schalterKarte.js"; import { ARBZG_STRENG } from "../arbzgSchreiben.js";

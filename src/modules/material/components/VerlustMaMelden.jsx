@@ -74,7 +74,7 @@ export function VerlustMaBlatt({ maName, maId = null, weeks = [], toast, onClose
 
   return (
     <div className="modal-bg" role="dialog" aria-modal="true" onClick={onClose}>
-      <div className="modal mat-aktion-sheet" data-anker="ma-material-verlust-blatt" onClick={(e) => e.stopPropagation()}>
+      <div className="modal mat-aktion-sheet ma-mat-sheet" data-anker="ma-material-verlust-blatt" onClick={(e) => e.stopPropagation()}>
         <div className="modal-h"><b>⚠ {tt(VERLUST_MA_TEXTE.titel)}</b><button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
         <div className="modal-b">
           <div className="hint" data-anker="ma-material-verlust-hinweis">{tt(VERLUST_MA_TEXTE.hinweis)}</div>

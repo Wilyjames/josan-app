@@ -112,7 +112,7 @@ export function TempoKarteAnsicht({ daten, heute, darf = false, porten = null, n
             </ul>
           ) : <p>{tt("Noch keine abgeschlossene Woche gespeichert — keine Zahl wird geschätzt.")}</p>}
           {monate.length && !monate[monate.length - 1].bilanzGemessen
-            ? <p className="zq7-klein" data-ehrlich="bilanz">{tt("Die Bilanz wird in der App nicht gemessen: das Tempo zählt bis zum letzten gemessenen Glied.")}</p> : null}
+            ? <p className="zq7-klein" data-ehrlich="bilanz">{tt("Die Bilanz zählt hier nicht mit: Das Tempo reicht bis zum letzten Schritt mit Stunden.")}</p> : null}
         </div>
 
         <div className="zq7-teil" data-teil="kaskade">
