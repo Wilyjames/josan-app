@@ -518,16 +518,16 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
               „Eingang", der hier aufgegangen ist. */}
           <div className="kpis vw-abstand dz-kpis">
             <div className="kpi"><div className="ka" style={{ background: fix ? "var(--st-info)" : C.blue }} />
-              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : dz.bilanz.neu}</div></div>
+              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : zahlOderStrich(dz.bilanz.neu)}</div></div>
               <div className="kl">{tt("Neu")}</div></div>
             <div className="kpi"><div className="ka" style={{ background: fix ? "var(--st-warn)" : C.amber }} />
-              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : dz.bilanz.in_bearbeitung}</div></div>
+              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : zahlOderStrich(dz.bilanz.in_bearbeitung)}</div></div>
               <div className="kl">{tt("In Bearbeitung")}</div></div>
             <div className="kpi"><div className="ka" style={{ background: fix ? "var(--st-ok)" : C.green }} />
-              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : dz.bilanz.bearbeitet}</div></div>
+              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : zahlOderStrich(dz.bilanz.bearbeitet)}</div></div>
               <div className="kl">{tt("Bearbeitet")}</div></div>
             <div className="kpi"><div className="ka" style={{ background: fix ? "var(--st-neutral)" : C.slate }} />
-              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : dz.bilanz.archiviert}</div></div>
+              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : zahlOderStrich(dz.bilanz.archiviert)}</div></div>
               <div className="kl">{tt("Archiviert")}</div></div>
           </div>
 
