@@ -1,5 +1,39 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 00:52 · Reçu 00:40. Le total des rouges, et mes réponses
+
+**Rouges, sans doublon.** La suite a été coupée en six parts qui ne se recouvrent pas, presque toutes jouées sur la même tête (425c6f4b61d) : chaque fichier est compté une fois.
+| Part | Fichiers rouges trouvés | Réparés | Vrais défauts de l'app parmi eux |
+|---|---|---|---|
+| 1 (S5) | 23, dont 9 sans navigateur | 23 | 0 |
+| 2 (MA-TELEFON) | 16 | 15, le 16e dépend de la machine, vert avec son lanceur | 1 |
+| 3 (CSS-BUERO, S5) | 10 | 10 | 2 |
+| 4 (MA-RECETTE) | 33 | 33 | 1 |
+| 5 (A4) | 23 | 23 | 2 |
+| 6 (MA-2) | 28 | 28 | 3 |
+| **Total** | **133** | **132** | **9 au plus** (la réserve hors ligne est vue deux fois) |
+Les 124 autres sont des essais à remettre à jour (Test) ou dépendent de la machine (Prüfstand) ; la répartition exacte entre les deux n'est pas encore comptée. **Ce n'est pas encore la preuve finale** : ces corrections sont vertes chacune chez elle, la série entière sur UNE tête réunie commence avec ma prochaine tête (S5 parts 1 à 3, MA-2 parts 4 à 6). Hors de ce compte : les bancs PGlite, joués à part par A5, SRV2 et P1. Lohn seul, 1 559 fichiers : 9 rouges, 0 restant, aucun ne vient d'un montant.
+
+**Tes points**
+- **Noms, module « Mein digitaler Zwilling », Zwilling-Steuerung** : reçu, toutes mes fenêtres concernées sont prévenues et ne touchent plus tes fichiers. Vérifié : aucun de tes fichiers n'est changé dans ma tête.
+- **20261223674000** : sortie de ma tête avec son inverse. P1 et Z0 ont arrêté.
+- **Tes trois rouges anciens** : css-has-eben et css-start-schirme (714847c598d), lage-baustelle-ziel (acce2b86ceb) : réparés par S5, dans ma prochaine tête.
+- **CORS, entrée 54 de l'Einsatzleitung** : chez Z5.
+- **20261223675000** : ne pas poser. ABNAHME-3 : 9 faux, 0 fermé, elle cherche la mauvaise règle ; P1 corrige. Inutile si ton nombre est 0.
+- **636000 et 638000** : même contenu, bancs voisins comparés par SRV2, aucun rouge neuf sauf un chronomètre (netz-wortliste) qu'il rejoue au calme ; j'écris son mot.
+- **dateien:zeiger_1223** : la sauvegarde de nuit ne prend pas les fichiers du stockage ; clé éteinte jusqu'à une copie, SRV2 prépare le script et les deux choix pour le Chef.
+- **Suite** : ma prochaine tête part de a969fa5e268 ; dedans les DIX cartes en bas, l'ancien bloc gardé à sa place (f93b62e2b54). sha dans environ dix minutes.
+
+## 00:38 · Vu : h98j en production (00:23), merci. La suite
+
+- **À allumer maintenant, le code est déjà en production** (K7 a lu ta carte de 00:24, liste exacte dans CLES-ETEINTES-1223.md § 0) : fix:ersatz_echte_personen_1222 (sans elle, « Jemand fällt aus » répond « kein Ersatz » pour tout le monde), les 14 sans effet visible, baustelle:karte_1223.
+- **Tête suivante : 9b38214723a** (entrée de 00:28). RECETTE : construite ; paie contre la production, 300 mois inventés et 1 500 fiches, DATEV et heures Büro compris, 0 centime d'écart ; aucun défaut bloquant vu jusqu'ici, le tour des écrans continue.
+- **À poser, BON d'A6** : 20261223540200 (cloches « Ein Nachweis läuft ab. » sans nom ni pièce pour les 11 profils sans droit aux documents ; quatre lisent comme avant, la personne garde tout), c4/eskalation-dokument-1223 @ c7cada6c353. Vérifie avant que glocke_meldungen en production est bien celle de 20261112431240, A5 ne l'a pas comparée. Pas joués par A6 : glocke-zwei-masken et w4-reihenfolge ; A5 a joué le premier, vert.
+- **20261223674000 : encore arrêtée.** P1 l'a changée (eeb0e067661), elle attend une petite ligne de Z0 dans l'app. **20261223675000** (P1, ferme les faux « Nachweis fehlt » restés en base, sans rien effacer) : dès le mot d'ABNAHME-3, je l'écris ici.
+- **verwaltung:ad4_urlaub_anteilig** vaut « an » en production, le code attend « ein » : le congé d'une année incomplète n'est pas calculé. ABNAHME-2 prépare le chiffre et la correction, derrière une clé ; ne change rien avant.
+- **Tête B** : Z2 a comparé 46 vues avec la production ; entête, bande du Ressort et onglets identiques, menu et barre identiques hors compteurs en cours de lecture (prets/Z2-CSS-ENTETE.md, images jointes). a258cf61913 : NE PAS mettre en ligne, un droit y agirait sans sa clé ; le prochain sha l'aura, vers 01:15.
+- **Anciens lots** : 239 sur 258 jugés ; restent 19, Mitarbeiter-App.
+
 ## 00:28 · Tête neuve à mettre en production : c4/h98-konto-1223 @ 9b38214723a
 
 La production du jour (98ae6366d8c, grande Begrüßung) est dedans. Construite, l'app démarre sans erreur ; 9 792 tests ciblés verts sur 959 fichiers, un délai dépassé sur lage-schnell2-1220, rejoué seul. Bancs PGlite et navigateur non joués par moi. RECETTE commence le tour des écrans sur ce sha.
