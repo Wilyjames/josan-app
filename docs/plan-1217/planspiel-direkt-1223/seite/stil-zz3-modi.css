@@ -97,6 +97,8 @@
 /* 8 · Protokoll- und Schrittzeilen */
 #tafelR.modi .log{display:grid;grid-template-columns:42px 7px minmax(0,1fr);gap:0 var(--a3);align-items:baseline;padding:var(--a2) 0;font-size:14px;line-height:20px;color:var(--txt2);border-radius:0}
 #tafelR.modi .log.oz{grid-template-columns:7px minmax(0,1fr)}
+/* Die Spalten richten sich nach dem, was in der Zeile steht: ohne Uhrzeit keine Spalte dafür, mit Uhrzeit eine. Der Text steht immer in der breiten Spalte, nie in der des Punkts (Foto vom 23.12.2026, 17:55: ein Buchstabe je Zeile). */
+:is(#tafelR,#fenster) .log:not(.prot):not(:has(>time,>.ico)){grid-template-columns:8px minmax(0,1fr)}:is(#tafelR,#fenster) .log.oz:has(>time){grid-template-columns:42px 8px minmax(0,1fr)}:is(#tafelR,#fenster) .log>span:last-child{grid-column:-2/-1;min-width:0}
 #tafelR.modi .log time{font-size:12.5px;font-weight:500;color:var(--txt3)}
 #tafelR.modi .log b{font-weight:600;color:var(--txt)}
 #tafelR.modi .log .pkt{width:7px;height:7px;align-self:start;margin-top:7px;justify-self:center}
