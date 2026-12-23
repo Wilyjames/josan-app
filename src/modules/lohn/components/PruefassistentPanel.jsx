@@ -125,7 +125,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     const vergangen = vergangeneMonate({ vormonate, statusMap, sd, heute, offenIm });
     return { zeilen, punkte, kopf, res, monat, sd, heute, offen, pruefung, gedaechtnis, vergangen, orte: gedaechtnisOrte([{ monat, zeilen, res, offen }, ...vergangen]) };
   }, [smart, vormonate, statusMap, sd, heute, offenIm, offen, pruefung, gedaechtnis, zeilen, punkte, kopf, res, monat]);
-  const luecke = nichtAllesGeladen() && blocker.gesamt === 0;   /* MA-3 23.12 : aus nicht gelesenen Daten folgt kein « abschlussbereit » */ const bereit = blocker.gesamt === 0;
+  const nichtVoll = !luecke && nichtAllesGeladen() && blocker.gesamt === 0;   /* MA-3 23.12 : aus nicht gelesenen Daten folgt kein « abschlussbereit » */ const bereit = blocker.gesamt === 0;
 
   return (
     // 05.09.2026 — `lohn-pruef` n'est qu'un ANCRAGE de territoire (`sec` reste
@@ -135,8 +135,8 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
       <div className="sec-h"><span className="sec-n">{secIkone("🔎")}</span>
         <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monthLabel(monat) || monat}` : ""}</span>
         <span className="grow" />
-        <span className={"kf-chip " + (kopf.geschlossen ? "blau" : !bereit ? "rot" : offenPunkte.length ? "orange" : "gruen")}>
-          {kopf.geschlossen ? "🔒 " + tt("geschlossen") : luecke ? "⚠ " + tt("nicht geladen") : bereit ? offenPunkte.length ? `⚠ ${offenPunkte.length} ${offenPunkte.length === 1 ? tt("Punkt offen") : tt("Punkte offen")}` : "✓ " + tt("abschlussbereit")
+        <span className={"kf-chip " + (kopf.geschlossen ? "blau" : nichtVoll ? "grau" : !bereit ? "rot" : offenPunkte.length ? "orange" : "gruen")}>
+          {kopf.geschlossen ? "🔒 " + tt("geschlossen") : luecke ? "⚠ " + tt("nicht geladen") : nichtVoll ? tt("nicht gelesen") : bereit ? offenPunkte.length ? `⚠ ${offenPunkte.length} ${offenPunkte.length === 1 ? tt("Punkt offen") : tt("Punkte offen")}` : "✓ " + tt("abschlussbereit")
             : `⚠ ${blocker.gesamt} ${blocker.gesamt === 1 ? tt("schwerer Punkt offen") : tt("schwere Punkte offen")}`}</span>
       </div>
       <div className="sec-b">
@@ -235,8 +235,8 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
           </div>}
 
         {luecke && !punkte.length ? null : !anomalien.length && !nullEuro.length
-          ? <div className="okrow" style={{ marginTop: 10 }}>✓
-            <span>{tt(offenPunkte.length ? "Keine Auffälligkeiten im Lohn." : "Keine Auffälligkeiten — der Monat kann abgeschlossen werden.")}</span></div>
+          ? <div className="okrow" style={{ marginTop: 10 }}>{nichtVoll ? "" : "✓"}
+            <span>{tt(leerSatz(offenPunkte.length ? "Keine Auffälligkeiten im Lohn." : "Keine Auffälligkeiten — der Monat kann abgeschlossen werden."))}</span></div>
           : nach !== "person" ? null : <div className="kf-liste" style={{ marginTop: 10 }}>
             {/* S08 — le taux manquant EN PREMIER : c'est le seul point qui
                 rende un euro FAUX, pas seulement douteux. Il mene la ou il se
