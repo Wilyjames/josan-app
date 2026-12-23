@@ -33,12 +33,12 @@ import { iso } from './protokoll.js'
 export const WEG_AB = 5
 /** Ce que la page prend pour dessiner la première vague ; la deuxième commence après. */
 export const BILD_MS = 900
-export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran = () => {}, gibWege = () => {}, leseFehler = { liste: () => [] }, arbeitet = () => {}, fortschritt = () => {}, inZweiZeiten = () => false, ...dauer }) {
+export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran = () => {}, gibWege = () => {}, leseFehler = { liste: () => [] }, arbeitet = () => {}, fortschritt = () => {}, inZweiZeiten = () => false, messung = (name, start, end, detail) => performance.measure(name, { start, end, detail }), ...dauer }) {
   let lebt = true, D = null, holt = null, T = [], jetzt = null, stand = null, gesagt = '', gefallen = [], lesung = null, langsam = false, namen = new Set(), kopie = new Set(), offen = []
   const gut = new Map(), zustand = new Map(), wann = new Map()   // gut : nom → dernière bonne valeur ; zustand : Teil → dernier état ; wann : Teil → dernière vraie lecture
   const ruf = (f, x) => { try { f(x) } catch (e) { console.error(e) } }
   // la durée de chaque Teil, dans les mesures du navigateur (Performance › « psf: », « psf1: » pour la première vague) : aucune donnée, seulement un nom et des ms
-  const messen = (e, vor = 'psf:') => { if (e.ms > 0) try { const n = performance.now(); performance.measure(vor + e.name, { start: Math.max(0, n - e.ms), end: n, detail: { stau: e.stau || 0 } }) } catch { /* ancien navigateur */ } }
+  const messen = (e, vor = 'psf:') => { if (e.ms > 0) try { const n = performance.now(); messung(vor + e.name, Math.max(0, n - e.ms), n, { stau: e.stau || 0 }) } catch { /* ancien navigateur */ } }
   const weg = () => kopie.has('*') || kopie.size >= WEG_AB, nennen = () => { const ng = sagen([...zustand.values()], T, wann, gut.get('RECHTE') || null, gut.get('QSTAND') || [], gefallen); return [...ng, ...offen.filter((x) => !ng.some((y) => y.was === x.was))] }
   // offen : entre les deux temps d'une ouverture, ce que la page n'a pas encore. Nommé jusqu'à la fin du second, aussi quand une lecture tombe entre-temps
   const melde = (e, t) => {

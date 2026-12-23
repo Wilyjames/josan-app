@@ -101,6 +101,16 @@ export function regelnVerschieben(gruppe) {
   return n;
 }
 
+/** C2-TEMPO 1223 : le pont ne change le dessin qu'entre 431 et 440 px. Hors de cette bande, on ne lit pas les 27 000 règles (≈ 100 ms au
+ *  téléphone, puis tout le style à refaire) ; la bande atteinte (rotation, fenêtre), `lauf` passe avant l'image. Sans matchMedia : tout de suite. */
+const BAND = `(min-width:431px) and (max-width:${PRO_MAX_BREITE}px)`;
+function imBand(win, lauf) {
+  let mq = null; try { mq = win && typeof win.matchMedia === "function" ? win.matchMedia(BAND) : null; } catch { mq = null; }
+  if (!mq || mq.matches || typeof mq.addEventListener !== "function") return true;
+  if (!win.__iphone17Band) { win.__iphone17Band = mq; mq.addEventListener("change", () => { if (mq.matches) lauf(); }); }
+  return false;
+}
+
 /** Traite chaque feuille du document pas encore vue. Rend le nombre de règles déplacées. */
 export function alleBlaetterVerschieben(doc) {
   let n = 0;
@@ -141,7 +151,7 @@ function betrifftBlatt(m) {
 function beobachten(doc, win) {
   if (doc.__iphone17Beo || !win || typeof win.MutationObserver !== "function" || !doc.documentElement) return;
   let geplant = false;
-  const lauf = () => { geplant = false; try { alleBlaetterVerschieben(doc); } catch { /* jamais jeter */ } };
+  const lauf = () => { geplant = false; try { if (imBand(win, lauf)) alleBlaetterVerschieben(doc); } catch { /* jamais jeter */ } };
   const beo = new win.MutationObserver((muts) => {
     let treffer = false;
     for (const m of muts) {
@@ -162,7 +172,7 @@ export function iphone17Einsetzen(doc = typeof document !== "undefined" ? docume
   if (doc.documentElement.hasAttribute(IPHONE17_ATTR)) return false;
   doc.documentElement.setAttribute(IPHONE17_ATTR, "");
   stilEinsetzen(doc);
-  alleBlaetterVerschieben(doc);
+  if (imBand(win, () => alleBlaetterVerschieben(doc))) alleBlaetterVerschieben(doc);
   beobachten(doc, win);
   return true;
 }

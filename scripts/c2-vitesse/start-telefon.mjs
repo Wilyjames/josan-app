@@ -41,10 +41,10 @@ await ctx.addInitScript(() => {
   window.__m = { lt: [], bilder: [], app: null, lage: null }; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__m.lt.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: "longtask", buffered: true }); } catch { /* alt */ }
   const schau = () => { const m = window.__m, t = performance.now(); if (m.app != null) return; if (m.login == null && document.querySelector("input[type=email]")) m.login = t; if (m.app == null && document.querySelector("nav")) { m.app = t; requestAnimationFrame(() => setTimeout(() => { m.appBild = performance.now(); }, 0)); }
   };
-  // le texte de la Lage : textContent (sans mise en page) toutes les 100 ms — innerText à chaque changement coûtait 5 s au banc lui-même
-  setInterval(() => { const m = window.__m, z = document.querySelector('[data-anker="lage.schirm"]'); if (!z) return; const x = z.textContent, t = performance.now(); if (x !== m.txt) { m.txt = x; m.bilder.push([Math.round(t), x.length]); } if (m.zahlen == null && z.querySelector(".zls-kacheln")) m.zahlen = t; }, 100);
+  // le texte de la Lage : textContent (sans mise en page) toutes les 100 ms, 2 s après les chiffres — innerText à chaque changement coûtait 5 s au banc lui-même
+  let n = 0; setInterval(() => { const m = window.__m; if (m.zahlen != null && ++n % 20) return; const z = document.querySelector('[data-anker="lage.schirm"]'); if (!z) return; const x = z.textContent, t = performance.now(); if (x !== m.txt) { m.txt = x; m.bilder.push([Math.round(t), x.length]); } if (m.zahlen == null && z.querySelector(".zls-kacheln")) m.zahlen = t; }, 100);
   setInterval(() => { const m = window.__m; if (m.sicht == null && m.app != null && !document.querySelector(".boot,#boot0")) requestAnimationFrame(() => { m.sicht = m.sicht || performance.now(); }); }, 50);
-  new MutationObserver(() => { if (!window.__m.gl) { window.__m.gl = 1; requestAnimationFrame(() => { window.__m.gl = 0; schau(); }); } }).observe(document, { childList: true, subtree: true });
+  const beo = new MutationObserver(() => { if (window.__m.app != null) return beo.disconnect(); if (!window.__m.gl) { window.__m.gl = 1; requestAnimationFrame(() => { window.__m.gl = 0; schau(); }); } }); beo.observe(document, { childList: true, subtree: true });
 });
 const page = await ctx.newPage(), fehler = []; page.on("pageerror", (e) => fehler.push(String(e.message).slice(0, 160))); page.on("console", (c) => { if (hat("konsole")) console.log("  >", c.text().slice(0, 200)); });
 const still = async (max, ruhe = 1500) => { const bis = Date.now() + max; while (Date.now() < bis) { if (!offen && Date.now() - letzte > ruhe) return; await warte(100); } };

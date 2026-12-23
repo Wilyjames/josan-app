@@ -566,15 +566,10 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect(e, `${d} : la phrase du refus a son bouton`).toMatch(/fuss=\{<Gesten><Knopf onClick=\{onZu\}>Schließen<\/Knopf><\/Gesten>\}><p>\{satz\}<\/p><\/Blatt>/);
       expect((e.match(/onCancel=/g) || []).length, `${d} : Échap ferme les deux`).toBe(2);
     }
-    //  23.12.2026 (h97) · la troisième oreille, le vrai Stopp par Bereich (clé planspiel:fassung_stopp_1223) : même raison, une seule feuille.
-    {
-      const e = readFileSync(join(RACINE, "modules", "planspielFassung", "stopp", "StoppEmpfang.jsx"), "utf8");
-      expect((e.match(/createPortal\(/g) || []).length, "StoppEmpfang : un seul appel").toBe(1);
-      expect(e, "StoppEmpfang : le portail est un <dialog>, Échap le ferme").toMatch(/createPortal\(\s*<dialog ref=\{ref\} className="pfs-dialog"[^\n]*onCancel=\{\(e\) => \{ e\.preventDefault\(\); zu\(\); \}\}/);
-      expect((e.match(/<\/dialog>, document\.body\)/g) || []).length, "StoppEmpfang : il vise le corps").toBe(1);
-      expect(e, "StoppEmpfang : ouvert en modal, au-dessus du cadre").toContain("d.showModal()");
-      expect(e, "StoppEmpfang : la feuille a sa croix").toContain('<Blatt titel={F.titel} unter="Aus dem Planspiel" onZu={zu}');
-    }
+    //  23.12.2026 (h96e) · la troisième oreille, le vrai Stopp d'un Bereich (planspiel:fassung_stopp_1223) : même cadre plein écran, même <dialog> dans le corps.
+    //  Une seule feuille : ses refus repartent à la page. Fermable par la croix, « Schließen » ou « Abbrechen », et Échap, sauf pendant l'écriture.
+    const stopp = readFileSync(join(RACINE, "modules", "planspielFassung", "stopp", "StoppEmpfang.jsx"), "utf8");
+    for (const [re, quoi] of [[/createPortal\(/g, "un seul appel"], [/createPortal\(\s*<dialog ref=\{ref\} className="pfs-dialog"/g, "le portail est un <dialog>"], [/<\/dialog>, document\.body\)/g, "il vise le corps"], [/d\.showModal\(\)/g, "ouvert en modal"], [/onCancel=/g, "Échap ferme"], [/<Blatt titel=[^>]*? unter="Aus dem Planspiel" onZu=\{zu\}/g, "la feuille a sa croix"], [/<Knopf onClick=\{zu\}>Schließen<\/Knopf>/g, "et son bouton"]]) expect((stopp.match(re) || []).length, `StoppEmpfang.jsx : ${quoi}`).toBe(1);
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/Hinweis.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
         "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/assistentOben1220.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/planspiel1215/host/plan1222/bild/Plaetze.jsx", "modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx", "modules/planspiel1215/host/plan1222/ville-passation/teil.js", "modules/planspielFassung/geste/GesteEmpfang.jsx", "modules/planspielFassung/regeln/EinstellenEmpfang.jsx", "modules/planspielFassung/stopp/StoppEmpfang.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/v2/ansicht/quellenUnten1221.jsx", "modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx"]);
