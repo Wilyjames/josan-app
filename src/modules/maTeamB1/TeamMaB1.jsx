@@ -48,7 +48,7 @@ import MaC2EinreichenBlatt from "../ma-einreichen/MaC2EinreichenBlatt.jsx"; impo
 import GesendetBlatt from "./GesendetBlatt.jsx"; import { fuerDichPastille } from "./fuerDichPalette.js";   // t-mateam V-08, V-07
 import { blattZiel } from "./antraegeBlatt.js";
 import { schichtZumOeffnen, bauAktiv } from "./schichtOeffnen.js";
-import NeuNachrichtBlatt from "./NeuNachrichtBlatt.jsx"; import { useTeamZurueckGeste } from "./teamZurueckGeste.js";   // rev-mateam P007-1
+import NeuNachrichtBlatt from "./NeuNachrichtBlatt.jsx"; import { useTeamZurueckGeste } from "./teamZurueckGeste.js"; import { standHalten, standWieder } from "../ma-design/standHerkunft.js";   // rev-mateam P007-1
 import { offeneAntraege } from "../../lib/smart/beifahrerMitarbeiter.js";
 
 function Zurueck({ onZurueck, tt }) {
@@ -83,6 +83,8 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const [marke, setMarke] = useState(0);
   const [fehler, setFehler] = useState("");
   const [blatt, setBlatt] = useState(false);   // FIX-TEAM n°5 : la feuille « Anträge & Belege »
+  useEffect(() => { const w = standWieder("team", null); if (!w || startKonv) return undefined; const t = setTimeout(() => { setAktiv(w.aktiv); setUnter(w.unter); setAnsicht(w.ansicht); }, 250); return () => clearTimeout(t); }, []);   // eslint-disable-line react-hooks/exhaustive-deps -- lu avant d'être réécrit dessous ; posé après les reculs d'historique de la feuille
+  useEffect(() => { standHalten("team", ansicht === "list" ? null : { ansicht, aktiv, unter }); }, [ansicht, aktiv, unter]);   // h98 : la feuille Zwilling fermée, la même conversation
 /* AUDIT2-1113 A2-ma-20 : un formulaire ouvert DEPUIS cette feuille y revient par « Zurück » (EINREICHEN_ZURUECK_EVENT). */ const ausBlatt = useRef(false); useEffect(() => { if (typeof window === "undefined") return undefined; const h = () => { if (ausBlatt.current && !nurLesen) { ausBlatt.current = false; setBlatt(true); } }; window.addEventListener(EINREICHEN_ZURUECK_EVENT, h); return () => window.removeEventListener(EINREICHEN_ZURUECK_EVENT, h); }, [nurLesen]);   const michId = (me && me.id) || null;
   const { zeilen, zahlen, privatFertig } = useTeamMaChats({ data, name, me, msgs, marke, nurLesen, glocke: glocke.list || [] });
 
