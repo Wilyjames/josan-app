@@ -212,7 +212,9 @@ describe("Lage · Mein Regelkreis (etape4/ProfilRegelkreis.jsx) et Dein Gewicht 
     expect(html).toContain('class="zp"');
     expect(html).not.toContain("zac-zahlen");
     expect((html.match(/zp-held/g) || []).length).toBe(1);
-    const nie = r(h(Z.GewichtKarte, { drole: "einsatzleiter", g: { gelesen: false, glied: "" } }));
+    const leer = () => r(h(Z.GewichtKarte, { drole: "einsatzleiter", g: { gelesen: false, glied: "" } })), LP = await import("../../../lib/ladephase.js");
+    LP._ladephaseSetzen(Date.now()); expect(leer()).toContain("wird geladen");   // 23.12.2026 : au démarrage la première lecture court encore
+    LP._ladephaseSetzen(0); const nie = leer();
     expect(nie).toContain("noch nicht gelesen");
     expect(nie).not.toMatch(/>0 ?%?</);
     sauber(html);

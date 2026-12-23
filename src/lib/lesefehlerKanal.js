@@ -10,7 +10,13 @@
 //  ihres queryKey. Gelingt eine Abfrage dieses Namens wieder und ist keine
 //  andere desselben Namens mehr gefallen, verschwindet der Eintrag.
 //  Kein Lesefehler : ein Rechte-Nein (401, 403, 42501), offline (das Band
-//  « Offline » sagt es), eine Abfrage ohne Namen.
+//  « Offline » sagt es), eine Abfrage ohne Namen, eine Frist, deren Lesung noch
+//  läuft (`laeuftNoch`, 23.12.).
+//  23.12.2026 (Chef, Prod : « ce message d'erreur est toujours là à l'ouverture ») :
+//  ein VORÜBERGEHENDER Ausfall (kein HTTP-Status, Abbruch, Client-Frist) wird unter
+//  `lesen:fehler_gnade` zuerst nach GNADE_MS einmal neu gelesen, wie bei den
+//  Schlüsseln (lib/leseFehler.js) ; fällt er wieder, steht er sofort im Band. Ein
+//  echter Ausfall (5xx, 4xx) geht wie vorher sofort ans Band.
 //  AUS : nichts geht ans Band (der Gel). Gelöscht wird immer nur, was dieser
 //  Kanal selbst gemeldet hat.
 //  Kein Modulzustand beim Anschließen, kein Import von backendFlag.js (es importiert
@@ -18,7 +24,7 @@
 //  Bank : src/__tests__/t44-i2/i2-lesefehler-kanal-benannt.test.js
 // ============================================================
 import { schalterAn } from "./schalterKarte.js";   // lecteur pur posé par backendFlag : aucun cycle queryClient ↔ backendFlag
-import { quelleFehltMelden, quelleWiederDa, quelleFehltListe } from "./kvEigen.js";
+import { quelleFehltMelden, quelleWiederDa, quelleFehltListe } from "./kvEigen.js"; import { leseFehlerVoruebergehend, GNADE_SCHALTER, GNADE_MS } from "./leseFehler.js";
 
 export const LESEFEHLER_KANAL = "fehler:lesefehler_kanal";
 export const BAND_PRAEFIX = "lesefehler:";
@@ -60,21 +66,31 @@ export function kanalAnschliessen(client) {
     const s = gefallen.get(name); if (!s || !s.delete(hash)) return;
     if (s.size === 0) { gefallen.delete(name); try { quelleWiederDa(BAND_PRAEFIX + name); } catch { /* Band fehlt */ } }
   };
+  const gnade = new Map();      // queryHash → Uhr (null : die Neulesung läuft)
+  const gnadeAn = () => { try { return schalterAn(GNADE_SCHALTER) === true && typeof client.refetchQueries === "function"; } catch { return false; } };
+  const gnadeWeg = (hash) => { const u = gnade.get(hash); if (u != null) clearTimeout(u); gnade.delete(hash); };
+  const insBand = (n, hash) => { const s = gefallen.get(n) || new Set(); s.add(hash); gefallen.set(n, s); try { quelleFehltMelden(BAND_PRAEFIX + n); } catch { /* Band fehlt */ } };
   const cache = client && typeof client.getQueryCache === "function" ? client.getQueryCache() : null;
   if (!cache || typeof cache.subscribe !== "function") return () => {};   // un client de banc (mock) sans cache : rien à écouter
   const ab = cache.subscribe((ev) => {
     const q = ev && ev.query; if (!q) return;
-    if (ev.type === "removed") { const n = lesefehlerName({ queryKey: q.queryKey, meta: q.meta }); if (n) loesen(n, q.queryHash); return; }
+    if (ev.type === "removed") { gnadeWeg(q.queryHash); const n = lesefehlerName({ queryKey: q.queryKey, meta: q.meta }); if (n) loesen(n, q.queryHash); return; }
     if (ev.type !== "updated" || !ev.action) return;
     const n = lesefehlerName({ queryKey: q.queryKey, meta: q.meta }); if (!n) return;
-    if (ev.action.type === "success") { loesen(n, q.queryHash); return; }
+    if (ev.action.type === "success") { gnadeWeg(q.queryHash); loesen(n, q.queryHash); return; }
     if (ev.action.type !== "error") return;
     const e = ev.action.error;
-    if (istAbbruch(e) || istRechteNein(e) || !online() || !lesefehlerKanalAn()) return;
-    const s = gefallen.get(n) || new Set(); s.add(q.queryHash); gefallen.set(n, s);
-    try { quelleFehltMelden(BAND_PRAEFIX + n); } catch { /* Band fehlt */ }
+    if (istAbbruch(e) || istRechteNein(e) || (e && e.laeuftNoch === true) || !online() || !lesefehlerKanalAn()) return;
+    if (gnadeAn() && leseFehlerVoruebergehend(e) && !(gefallen.get(n) || new Set()).has(q.queryHash) && gnade.get(q.queryHash) !== null) {   // null : die Neulesung selbst ist gefallen
+      if (!gnade.has(q.queryHash)) gnade.set(q.queryHash, setTimeout(() => {
+        gnade.set(q.queryHash, null);
+        Promise.resolve().then(() => client.refetchQueries({ queryKey: q.queryKey, exact: true })).catch(() => { /* der Stand entscheidet */ }).then(() => { if (gnade.get(q.queryHash) === null) gnade.delete(q.queryHash); });
+      }, GNADE_MS));
+      return;
+    }
+    insBand(n, q.queryHash);
   });
-  return ab;
+  return () => { for (const h of [...gnade.keys()]) gnadeWeg(h); ab(); };
 }
 
 /** Für die Bänke : was der Kanal ins Band gab, wieder heraus. */

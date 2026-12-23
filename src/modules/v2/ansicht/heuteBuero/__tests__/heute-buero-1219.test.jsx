@@ -27,6 +27,7 @@ import { lageFuer } from "../../../../../lib/smart/lage.js";
 import { HeuteBueroAnsicht, heuteBueroDazu, HeuteBuero } from "../HeuteBuero.jsx";
 import { offeneSchichtenHeute, wartendeAntraege, heuteBueroTeile, HEUTE_BUERO_PROFILE } from "../zaehlen.js";
 import { V2_HEUTE_BUERO, heuteBueroAn } from "../schalter.js";
+import { _ladephaseSetzen } from "../../../../../lib/ladephase.js";
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../../../../..");
 const LAGE_PFAD = join(WURZEL, "src/modules/smart/components/Lage.jsx");
@@ -138,9 +139,13 @@ describe("② AN + echte AN : Josan dit d'abord les comptes réels du jour", () 
   it("source manquante → « nicht gelesen », jamais 0 (rien relayé ; sans droit Anträge ; sans droit plan ; semaine sans aujourd'hui ; antraege absent)", () => {
     vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(JETZT);
     karte(AN);
-    // (a) rien relayé (appStand vide)
-    alsProfil("chefin");
+    // (a0) 23.12.2026 : l'app vient de s'ouvrir, la première lecture court encore
+    alsProfil("chefin"); _ladephaseSetzen(JETZT.getTime ? JETZT.getTime() : new Date(JETZT).getTime());
     let t = satzText(rendu("chefin"));
+    expect(t).toBe("Josan: Offene Schichten heute werden geladen … · Wartende Anträge werden geladen …");
+    // (a) rien relayé (appStand vide)
+    _ladephaseSetzen(0);
+    t = satzText(rendu("chefin"));
     expect(t).toBe("Josan: Offene Schichten heute nicht gelesen · Wartende Anträge nicht gelesen");
     // (b) relayé, droit plan mais pas Anträge
     appStandMelden(STAND(), { an: () => true }); alsProfil("master", { antr: false });

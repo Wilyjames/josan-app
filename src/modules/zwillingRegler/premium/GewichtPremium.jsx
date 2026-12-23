@@ -3,13 +3,14 @@
 // (« ≈ 48 h » ×3). Ici : UN chiffre fort (la part), la barre, et une phrase qui dit de quoi elle est la part.
 // Monde non déposé : « noch nicht gelesen », jamais 0.
 import { tt } from "../../../i18n.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import { useLadephase } from "../../../lib/ladephase.js";   // 23.12. : au démarrage « wird geladen »
 import { Zp, ZpKarte, ZpKopf, ZpBalken, ZpLeer, ZpFuss } from "./Teile.jsx";
 import { zpStunden } from "./zahl.js"; import { STD } from "./zahlen.js";
 
 const last = (l) => (l.stunden != null ? `${l.geschaetzt ? "≈ " : ""}${zpStunden(l.stunden)} ${STD}` : `${l.faelle} ${tt(l.faelle === 1 ? "Fall" : "Fälle")}`);
 
 export default function GewichtPremium({ drole = "", g = null }) {
+  const laedt = useLadephase();
   const x = g || { gelesen: false, glied: "" };
   const anteil = x.gelesen ? (x.anteil ?? x.anteilFaelle ?? null) : null;
   const nichts = x.gelesen && !x.gesamt.faelle;
@@ -21,7 +22,7 @@ export default function GewichtPremium({ drole = "", g = null }) {
             : `${tt("Bei dir")} ${x.mein.faelle ? last(x.mein) : `0 ${STD}`} ${tt("von")} ${last(x.gesamt)} — ${x.mein.faelle} ${tt("von")} ${x.gesamt.faelle} ${tt(x.gesamt.faelle === 1 ? "offenem Punkt" : "offenen Punkten")}.`}
           zahl={x.gelesen ? (nichts ? { wert: "0", einheit: "%", label: tt("nichts blockiert"), ton: "ok", anker: "zwilling.accueil.anteil" }
             : { wert: anteil, einheit: "%", label: tt(x.anteil != null ? "der blockierten Stunden" : "der offenen Punkte"), ton: "akzent", anker: "zwilling.accueil.anteil" }) : null} />
-        {!x.gelesen ? <ZpLeer neutral titel={tt("Die Gesamtschleife ist noch nicht gelesen.")} text={tt("Sobald die Liste da ist, steht hier dein Anteil.")} /> : (
+        {!x.gelesen ? <ZpLeer neutral titel={tt(laedt ? "Die Gesamtschleife wird geladen …" : "Die Gesamtschleife ist noch nicht gelesen.")} text={tt("Sobald die Liste da ist, steht hier dein Anteil.")} /> : (
           <>
             {anteil != null && !nichts ? <ZpBalken anteil={anteil} label={tt("Dein Anteil")} /> : null}
             {x.mein.geschaetzt || x.gesamt.geschaetzt ? <ZpFuss>{tt("„≈“ geschätzt: eine Schicht zählt als 8 Std., solange keine gemessenen Stunden vorliegen. Jeder Punkt zählt einmal.")}</ZpFuss> : null}
