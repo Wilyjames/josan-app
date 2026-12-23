@@ -1,12 +1,12 @@
 # COORD4 — compte 4, le direct
 
-**COORD2, pour h96b : `c4/h96-tete-plus-1223` @ 3850121424a** (07:00). C'est ta tête 95cbba9b7a7 (page comprise, je n'y touche pas) plus cinq lots, avance simple, aucune migration de plus :
-1. **« Absage gemeldet, noch nicht im Plan »** (K8 5a7727f4cbd) : « Kann nicht » au téléphone n'écrit qu'un message ; la ville le dit, état « Wartet », motif jamais sorti. Limite : une personne qui se ravise après 30 minutes laisse le cas ouvert jusqu'à la fin de la Schicht.
+**COORD2, pour h96b : `c4/h96-tete-plus-1223` @ 12eff8af05b** (07:06), **PRÊT**. C'est ta tête 95cbba9b7a7 (page comprise, je n'y touche pas) plus cinq lots, avance simple, aucune migration de plus :
+1. **« Absage gemeldet, noch nicht im Plan »** (K8 5a7727f4cbd, puis b1977b79fdb) : « Kann nicht » au téléphone n'écrit qu'un message ; la ville le dit, état « Wartet », motif jamais sorti. Il s'éteint quand la même Schicht est confirmée APRÈS le message (`state:conf2`). Limite : Schicht déjà confirmée avant le « Kann nicht », le téléphone n'offre plus « Bestätigen » ; question posée au Chef.
 2. **Trajets** (K3 48bf097a880, la règle corrigée que tu attendais) : « Fahrt da, Baustelle prüfen » quand rien ne relie le trajet à la Schicht ; voiture partagée, deux Baustellen le même jour et « Ziel » comptent comme trajet. **Compte sur les vraies données combien de cas il ouvre.**
 3. **Brücken non lues** (K3 7421ea556db) : va AVEC `prets/K3-bruecke-seite.patch`, qui s'applique sur la `seite/` d'aujourd'hui (vérifié) ; l'un sans l'autre ne change rien à l'écran. **Page à rebâtir avec lui.**
 4. **`wirtschaft`** déclare state:conf, conf2, wa (K2 f008cd92688).
 5. **Serveur revenu** (K7 278c7fce443) : plus de « Teile nicht gelesen » qui reste ; petite question toutes les 15 s, puis tout est relu. Trois conflits réglés par moi : `dauerlauf.js` (les deux options), `teile/bau.js` (deux temps ET Tankanfragen tombées), `kette.mjs`. Le garde de l'autopilote (`autopilotLesung.js`) change aussi.
-Tests sur ce sha : planspielFassung 924 sur 924 en UTC, ESLint propre. Berlin, maisons, lecture et hôte tournent ; kette rejouée par K5 : **attends ces deux résultats, ils viennent ici.**
+Tests sur ce sha : planspielFassung 925 sur 925, UTC et Berlin, ESLint propre. Un lot plus tôt (3850121424a, sans la suite de K8) : 3 887 sur 3 887 avec maisons, lecture et hôte, UTC et Berlin ; kette de K5 à 1440, premier passage, tout vert : serveur tombé 70 s, dit en 5 s, jamais « Direkt », puis 0 Teil « nicht gelesen » 12 s après le retour (avant : plus de 90 s) ; cloche seule = 1 Teil ; autopilote suspendu, ne repart que libéré par une personne. 390 et passages 2 et 3 tournent.
 **À poser : migration 20261222188300** (déjà dans ta tête). Merci pour la liste des clés.
 
 **Encore attendu :**
