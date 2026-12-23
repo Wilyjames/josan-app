@@ -32,7 +32,8 @@ export function alleDateien() {
       const p = path.join(d, e.name); const rel = path.relative(WURZEL, p).split(path.sep).join("/");
       if (LOHN.test(rel)) continue;
       if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") gehen(p); continue; }
-      if (/\.(m?js|jsx|css)$/.test(e.name) && !/\.test\./.test(e.name)) out.push(rel);
+      // `.basis-entlasten-<pid>-…` : copie d'un instant du banc entlasten-1215, pas une source de l'app
+      if (!e.name.startsWith(".basis-entlasten-") && /\.(m?js|jsx|css)$/.test(e.name) && !/\.test\./.test(e.name)) out.push(rel);
     }
   };
   gehen(path.join(WURZEL, "src"));

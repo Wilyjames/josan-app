@@ -4,17 +4,17 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { supabase as appKlient } from "../../../supabase.js";
+import { appSupabase } from "../../v2/kern/appTor.js";   // la même base que l'app, par la porte commune (comme JournalOrt.jsx) : l'écran se charge aussi sans navigateur
 import { hatRecht } from "../../../lib/rechte.js";
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { frage } from "../../../lib/frage.js";
 import { berlinDatum } from "../../../lib/dates.js";
-import { klartextBreit } from "../../../lib/klartextBreit.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { journalLesen, aufbewahrungSetzen, zeileLesen, personenKarte, dauerWort, ZEITRAEUME, DAUERN } from "../lesejournalZeilen1222.js";
 
 // `start` : vorbelegt (Bank ohne DOM)
-export default function Lesejournal1222({ supabase = appKlient, nav = null, mitarbeiter = null, toast = () => {}, darf = hatRecht("sonder.vollzugriff", (verlaufAkteur() || {}).drole || ""), start = null, wort = (s) => s }) {
+export default function Lesejournal1222({ supabase = appSupabase(), nav = null, mitarbeiter = null, toast = () => {}, darf = hatRecht("sonder.vollzugriff", (verlaufAkteur() || {}).drole || ""), start = null, wort = (s) => s }) {
   const [tage, setTage] = useState(7);
   const [konto, setKonto] = useState("");
   const [konten, setKonten] = useState([]);   // les comptes déjà vus dans le journal : le filtre n'en invente aucun
@@ -29,7 +29,7 @@ export default function Lesejournal1222({ supabase = appKlient, nav = null, mita
       if (weg) return;
       setStand(r); setFehler("");
       setKonten((alt) => { const m = new Map(alt); for (const z of r.zeilen) if (z.wer) m.set(z.konto, z.wer); return [...m].sort((a, b) => a[1].localeCompare(b[1], "de")); });
-    }, (e) => { if (!weg) { setStand(null); setFehler(klartextBreit((e && e.message) || "Lesejournal nicht gelesen.")); } });
+    }, (e) => { if (!weg) { setStand(null); setFehler(fehlerKlartext(e && e.message) || "Lesejournal nicht gelesen."); } });
     return () => { weg = true; };
   }, [darf, supabase, tage, konto, runde]);
   const personen = useMemo(() => personenKarte(mitarbeiter), [mitarbeiter]);
@@ -40,7 +40,7 @@ export default function Lesejournal1222({ supabase = appKlient, nav = null, mita
     if (!stand || laeuft || m === stand.monate) return;
     if (m != null && !(await frage({ titel: tt("Aufbewahrung ändern?"), text: `${tt(dauerWort(m))} ${tt("Ältere Einträge verschwinden in der nächsten Nacht. Das lässt sich nicht zurückholen.")}`, okLabel: tt("Ändern"), gefahr: true }))) return;
     setLaeuft(true);
-    try { await aufbewahrungSetzen(supabase, m); toast(tt(dauerWort(m))); setRunde((n) => n + 1); } catch (e) { toast(tt((e && e.message) || "Nicht gespeichert."), "err"); } finally { setLaeuft(false); }
+    try { await aufbewahrungSetzen(supabase, m); toast(tt(dauerWort(m))); setRunde((n) => n + 1); } catch (e) { toast(tt(fehlerKlartext(e && e.message) || "Nicht gespeichert."), "err"); } finally { setLaeuft(false); }
   };
   const dauern = stand && !DAUERN.some(([m]) => m === stand.monate) ? [...DAUERN, [stand.monate, `${stand.monate} Monate`]] : DAUERN;
 

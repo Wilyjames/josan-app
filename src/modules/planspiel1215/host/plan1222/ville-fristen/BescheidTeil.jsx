@@ -6,8 +6,7 @@ import { handgriff } from "../hand/katalog.js";
 import { echtePorten } from "../hand/porten.js";
 import { MARKEN, markenStand, markenAbonnieren, markenLaden, markeSetzen, markenTorDa } from "../../../../v2/anschluss/marken.js";
 import { v2SignalZustaendeAn } from "../../../../v2/anschluss/schalter.js";
-import { DROLE_LABEL } from "../../../../../lib/roles.js";
-import { klartextBreit } from "../../../../../lib/klartextBreit.js";
+import { DROLE_LABEL } from "../../../../../lib/roles.js"; import { fehlerKlartext } from "../../../../../lib/fehlerKlartext.js";
 import { bescheidVon, bescheidAktion, ueberfluessig } from "./bescheide.js";
 
 const name = (p) => DROLE_LABEL[p] || p;
@@ -38,7 +37,7 @@ function Zuruecknehmen({ aufgaben, wort, onFertig }) {
   const [stand, setStand] = useState("");
   const los = async () => {
     setStand("laeuft"); const p = echtePorten(), h = handgriff("aufgabe.zuweisen"); let n = 0;
-    for (const t of aufgaben) try { await h.rueck({}, { id: t.id }, p); n += 1; } catch (e) { setStand(`${n} von ${aufgaben.length} zurückgenommen. ${klartextBreit((e && e.message) || "Das hat nicht geklappt.")}`); onFertig(); return; }
+    for (const t of aufgaben) try { await h.rueck({}, { id: t.id }, p); n += 1; } catch (e) { setStand(`${n} von ${aufgaben.length} zurückgenommen. ${fehlerKlartext(e && e.message) || "Das hat nicht geklappt."}`); onFertig(); return; }
     setStand("Zurückgenommen."); onFertig();
   };
   return <><Gesten><Knopf gesperrt={stand === "laeuft" ? "Läuft gerade" : ""} onClick={los}>{wort}</Knopf></Gesten><p className="vf-leise" role="status">{stand === "laeuft" ? "Läuft …" : stand}</p></>;
@@ -56,7 +55,7 @@ export function BescheidTeil({ z, stadt, todos }) {
     import("../../../../v2/anschluss/SignalMarken.jsx").then((m) => m.torLaden()).then((ok) => (ok ? markenLaden(profil) : false)).then((ok) => { if (lebt) setDa(ok === true); }, () => { if (lebt) setDa(false); });
     return () => { lebt = false; }; }, [ich, profil]);
   const b = bescheidVon(z, { marken: ich && da ? marken : null, todos }); if (!b) return null;
-  const setzen = (art) => { setLaeuft(art); setFehler(""); markeSetzen(b.dossier, profil, art, { jetztIso: new Date().toISOString() }).then(async (r) => { if (!r.ok) { setFehler("Nicht gespeichert. Bitte noch einmal versuchen."); return; } if (await aufgabeMit(b.aufgabe, art)) stadt.bestand.lesen(); }).catch((e) => setFehler(`Dein Stand ist gespeichert, die Aufgabe nicht: ${klartextBreit((e && e.message) || "bitte noch einmal versuchen")}`)).finally(() => setLaeuft("")); };
+  const setzen = (art) => { setLaeuft(art); setFehler(""); markeSetzen(b.dossier, profil, art, { jetztIso: new Date().toISOString() }).then(async (r) => { if (!r.ok) { setFehler("Nicht gespeichert. Bitte noch einmal versuchen."); return; } if (await aufgabeMit(b.aufgabe, art)) stadt.bestand.lesen(); }).catch((e) => setFehler(`Dein Stand ist gespeichert, die Aufgabe nicht: ${fehlerKlartext(e && e.message) || "bitte noch einmal versuchen"}`)).finally(() => setLaeuft("")); };
   if (geben) return <div className="vf-bescheid"><HandUebernehmen eingebettet titel="Bescheid geben" aktionen={[{ id: "bescheid", ...bescheidAktion(z) }]} onFertig={() => stadt.bestand.lesen()} onZu={() => setGeben(false)} /></div>;
   return (
     <div className="vf-bescheid" data-vf-bescheid={b.zustand || ""}>
