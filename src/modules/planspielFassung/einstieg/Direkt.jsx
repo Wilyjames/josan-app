@@ -26,9 +26,12 @@ function Offen({ Host, profil, onZu }) {
 }
 
 const REIHE = { marginBottom: "1rem" };
+// « Frage an Josan » quitte l'écran pour l'assistant ; au retour la ville se rouvre (même règle que ../host/tor.jsx)
+let WIEDER = false;
 export default function Direkt({ profil, Host }) {
   const ref = useRef(null), frei = useRef(false);
-  const [offen, setOffen] = useState(false);
+  const [offen, setOffen] = useState(() => WIEDER);
+  useEffect(() => { WIEDER = offen; }, [offen]);
   useEffect(() => {
     const tor = ref.current && ref.current.closest(".ps1215-tor");
     return tor ? reiterNehmen(tor, frei, () => setOffen(true)) : undefined;
