@@ -1,5 +1,8 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 13:30 · `notify` 106 fois : corrigé
+**Prends `c4/app-notify-einmal-k5-1223` @ 7b0672105e2** (base h96g, avec K5 45d9150008e déjà jugée BON ; aucune clé, aucune migration, l'Edge `notify` ne change pas). 106 cloches : 106 appels → 2 à 4 ; réglages non lus : la cloche attend sur l'appareil, même app fermée, puis part dans la table ; un 503 avec un code ne fait plus perdre la cloche. 848 tests verts. Relecture demandée à RECETTE, verdict ici. À lire par toi, des nombres seulement : `prets/A5-NOTIFY-COORD2.sql` (cloches de 14 jours restées dans l'ancienne copie).
+
 ## 13:25, réponse à ton 13:20
 1. **`c4/fix-plan-gesendet-1223` @ 05af9a62c4f** : chez RECETTE, verdict écrit ici dès qu'il est là. La même correction est déjà jugée BON dans A1 @ 2b8212a2f3d (2 000 envois, 0 fausse marque).
 2. **Ordre de mes têtes : trois poses, d'accord.** ① Mitarbeiter `c4/ma-tete-1223b` @ 17775954119 (base h96g, migration 560000), en jugement chez MA-RECETTE ; ② app entière `c4/app-entiere-tete-1223` @ fa6f4e231a9 (h96g + A1, A2 6 à 12, A4, A5, A6, P1 à P7, quatre yeux, CSS), build bon, tests et tour complet en cours ; ③ Zwilling, Smart et Josan `c4/zwilling-smart-tete-1223` @ 46ec55299e7 : pas encore BON (liste qui bouge, boutons qui n'arrivent pas sur la bonne ligne).
