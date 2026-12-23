@@ -56,6 +56,8 @@ const CSS = `
 .pwb-mehr{display:none}
 @media (max-width:600px){.pwb-kurz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pwb-kurz li{min-width:0;overflow-wrap:anywhere;line-height:1.3;padding:4px 10px;border-radius:12px}.pwb-mehr{display:inline-flex}.pwb:not([data-offen]) .pwb-raster{display:none}.pwb-satz{display:none}.pwb{left:12px;right:12px;width:auto;transform:none;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:14px;max-height:62vh;gap:10px}@keyframes pwb-ein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.pwb-knoepfe{width:100%;flex-wrap:nowrap;gap:6px}.pwb-knoepfe .pwb-k{flex:1 1 auto;min-width:0;padding:8px 8px}}
 @media (pointer:coarse){.pwb-k{min-height:44px}}
+.pwb[data-still]{width:min(520px,calc(100vw - 32px));padding:8px 14px}
+.pwb[data-still] .pwb-kopf{flex-wrap:nowrap;align-items:center}
 @media print{.pwb{display:none}}
 `;
 
@@ -101,6 +103,23 @@ export function PlanWirkungInhalt({ stand, projekte }) {
   const rot = w.arbzg.neu.length > 0 || w.abdeckung.some((a) => a.fehltNach > a.fehltVor) || w.lv.zeilen.some((z) => !z.imLv && z.deltaMin > 0);
   const gut = !rot && (w.arbzg.behoben.length > 0 || w.abdeckung.some((a) => a.fehltNach < a.fehltVor));
   const titel = stand.rueckgaengig ? tt("Änderung zurückgenommen") : rot ? tt("Diese Änderung hat Folgen") : tt("Diese Änderung im Überblick");
+
+  // 23.12.2026 — sans effet (un nom de Kunde, une A-Nr.), le panneau entier couvrait les champs suivants pour dire quatre
+  // fois « unverändert ». Une ligne suffit : « Rückgängig » reste.
+  const still = !stand.rueckgaengig && !w.stunden.length && !w.arbzg.neu.length && !w.arbzg.behoben.length && !w.abdeckung.length && w.lv.gelesen && !w.lv.zeilen.length && projekte !== PROJEKTE_NICHT_GELESEN;
+  if (still) return (
+    <section className="pwb" data-still="" role="status" aria-live="polite" aria-label={tt("Wirkung dieser Änderung")} data-anker="plan-wirkung">
+      <style>{CSS}</style>
+      <div className="pwb-kopf">
+        <p className="pwb-satz" style={{ flex: "1 1 auto" }}>{tt("Keine Folgen für Stunden, Arbeitszeit, Abdeckung und LV.")}</p>
+        <div className="pwb-knoepfe">
+          <button type="button" className="pwb-k" data-art="sek" data-anker="plan-wirkung.rueckgaengig" disabled={!aktuell || weg}
+            title={!aktuell ? tt("Die Zelle wurde inzwischen erneut geändert") : undefined}
+            onClick={() => { setWeg(true); planWirkungRueckgaengig(stand); }}>↶ {tt("Rückgängig")}</button>
+          <button type="button" className="pwb-k" data-art="sek" data-anker="plan-wirkung.schliessen" onClick={planWirkungSchliessen}>{tt("Schließen")}</button>
+        </div>
+      </div>
+    </section>);
 
   const stundenZeilen = w.stunden.slice(0, 4);
   const abdeckungFehlt = w.abdeckung.reduce((s, a) => s + a.fehltNach, 0);
