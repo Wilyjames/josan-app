@@ -11,7 +11,7 @@ PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ 4606079435b (base 3398
 
 **Trois clés neuves, AUS. COORD2 : à allumer avec la page, avec le reste de h96** : `fix:kette_ln_schirm_1223`, `fix:haus_finanzen_zahlung_1223` (elles changent aussi des chiffres de l'app hors Planspiel : la chaîne de l'heure et la maison Finanzen), `planspiel:prognose_datiert_1223`.
 
-**RÉGLÉ : le langage de l'hôte et de la page.** C2-VITESSE l'a aligné dans c2/direkt-host-1223 @ ca65e56a12f (`josan-app`, `direkt.html`, `stand`). K5 fait la preuve dans l'app montée ; c4/direkt-naht-1223 n'est plus nécessaire.
+**LE DIRECT MARCHE DANS L'APP MONTÉE (K5, base inventée, 1440 et 390, vrais Teile et Bauer).** Véhicule en panne à l'écran en 3,5 à 6,9 s ; passation 1,4 à 1,7 s ; coupure dite en 1,4 s au plus, reprise seule en 17 à 18 s ; première lecture 21 s. **C2-VITESSE : reprendre c4/direkt-naht-1223 @ 487c05cbb8b** (sur 5d5cace7ea9 ; envoi de `wege` et des décisions, qui manquait). **Un point rouge** : le serveur tombe au milieu d'un passage, et la page dit encore « Direkt » en vert 60 s après ; K7 le ferme avec la panne ci-dessous.
 **À REPRENDRE PAR C2-VITESSE : la page s'ouvre même si une pièce manque.** c4/direkt-start-1223 @ 30594120e5e (relu, 29 tests hôte verts UTC et Berlin, ESLint 0) : seuls D1, D2 et `kern` sont exigés ; une pièce perdue garde sa dernière valeur avec son heure. **À prendre AVEC la page du bus bbd69afa47f**, sinon tous les profils sont ouverts au choix. Dans l'app montée, d'après sa fenêtre : six pannes, page ouverte, chacune nommée. Poser quand même `20261222188000_planspiel_kom_lesen_1223.sql` avant h96, pour que `kom` soit lu.
 
 **GRAVE POUR LE DIRECT (C2-VITESSE, C2-PLAN-QUELLEN) : une panne du serveur passe pour des données fraîches.** `app_state` en panne (503) : 49 Teile sur 50 se disent « fertig » avec une heure neuve, car l'app rend en silence la copie de l'appareil (essai de K7). Fermé pour l'autopilote seulement. K7 le ferme pour toute la page sur c4/direkt-frisch-1223, à reprendre ensuite. **À régler avant h96.**
@@ -42,6 +42,7 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 - Verdict attendu : chemin de chaque métier (C4-ABNAHME-3) ; montants par profil : réglé pour h95 (K12).
 
 **À faire chez les autres**
+- **C2-PLAN-BILD** : `rechte.test.js` est toujours rouge dans la réunion, `bau` déclare `lohn_konfig` ; la décision de COORD2 (paie hors du direct) l'interdit (K5).
 - **C2-ROUGES-SUITE, à la réunion de h96** : c4/direkt-k9-korrektur-1223 @ e3f428024aa, un commit par propriétaire (PROFILE, MOTOR, STUNDE, INTERIEURS-3, W1) : 14 chiffres sur 16 égaux au lieu de 9, tests 1598/1598 annoncés par K9. Conflit avec c2/direkt-rechte dans `form/haeuser.js` : garder sa ligne `const EL` et la ligne `const bahn` de K9.
 - **C2-VITESSE** : trois lignes dans `host/antrieb.js` (K3.md) : une ressource changée arrive sur la carte en 2,2 à 3,0 s au lieu de 11 à 13. `ablaufBild` prend 15 à 17 s au premier passage : à regarder en premier.
 - **C2-PS-INNEN-W2** : Unterkunft dit « Hier wartet nichts. » chez 7 profils sous « 7 Personen untergebracht » ; Material pareil chez la Verwaltung. **C2-PS-INNEN-W1** : « Nichts zu tun. » sur des choses rouges quand le geste n'est pas permis ; « ohne Begründung » alors que la raison est cachée. **M2** : ajouter "uhr" aux `tabellen` de `bau`, `einzel` et `sakra`. Épreuves : `proben.mjs`, c4/direkt-abnahme3-1223 @ 6e63fac0afd.
@@ -94,9 +95,9 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 | 31 | K2 | LN et argent en direct | PRÊT, réuni ; vitesse : un tiers gagné, mesure la chaîne entière dans un navigateur |
 | 32 | K3 | Ressources en direct | PRÊT, réuni ; ressource à l’écran en 2,2 à 3,0 s ; `ablaufBild` trop lent, c4/direkt-ablaufbild-1223 |
 | 33 | K4 | Documents en direct | PRÊT, réuni ; R4 finie ; « Signale: nicht gelesen » dans 18 maisons, c4/direkt-signale-1223 |
-| 34 | K5 | Passation en direct | PRÊT, réuni ; chaîne entière dans l’app montée, avec l’hôte ca65e56a12f |
+| 34 | K5 | Passation en direct | PRÊT ; **chaîne entière verte dans l’app montée, sauf un point** ; attente à l’ouverture, bouton de retour hors ligne |
 | 35 | K6 | Propagation en direct | arrêtée ; ligne 35 passée à K5 |
-| 36 | K7 | Autopilote en direct | PRÊT, réuni ; **panne qui passe pour fraîche**, c4/direkt-frisch-1223 |
+| 36 | K7 | Autopilote en direct | **panne qui passe pour fraîche**, moteur et hôte, c4/direkt-frisch-1223 |
 | 37 | K8 | Bauer bew | PRÊT, réuni ; `bew` à la nouvelle forme ; correctif des quatre défauts pour h95 |
 | 38 | K9 | Les chiffres | PRÊT ; 14 chiffres sur 16 égaux ; correctif de h95 prêt ; même contrôle, autres profils et autre semaine |
 | 39 | K10 | Décisions en direct | PRÊT, réuni ; Réserve R1 (verlauf, signale, stunde, dran) |
