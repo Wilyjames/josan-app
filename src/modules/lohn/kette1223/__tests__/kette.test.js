@@ -1,0 +1,58 @@
+// ZWILLING-LOHN 1223 — la chaîne du mois de paie : états vrais, qui est dran, ce qui bloque. Personnes et montants fictifs.
+import { describe, it, expect } from "vitest";
+import { lohnKette, monatDran, naechsterMonat, vorigerMonat, SCHRITTE } from "../kette.js";
+
+const M = "2026-11", punkt = (id, offen) => ({ id, label: id, offen });
+const zeile = (n, x = {}) => ({ name: `Muster ${n}`, maId: `m${n}`, brutto: 100 * n, auszahlung: 90 * n, ...x });
+const sd = { mitarbeiter: [1, 2].map((n) => ({ id: `m${n}`, name: `Muster ${n}` })) };
+const welt = (x = {}) => ({
+  darf: true, jePerson: true, sd, abschluss: {}, antraege: [], vorschussBeantragt: [], zeilen: [], kraftstoffOffen: [], fuhrparkOffen: [], azk: [], klaerungen: [],
+  freigaben: Object.fromEntries([1, 2].map((n) => [`${M}|m${n}`, { status: "freigegeben", brutto: 100 * n }])), exporte: [{ monat: M, typ: "DATEV", status: "aktuell" }],
+  abrechnungen: [1, 2].map((n) => ({ maId: `m${n}`, monat: M })), res: { rows: [zeile(1), zeile(2)] }, blocker: { gesamt: 0, ohneSatz: 0, anomalienHoch: 0, namen: [] },
+  offen: { bestaetigung: [], istOffen: [], istFehlt: [] }, pruefung: { punkte: ["bestaetigt", "ist", "ln", "lohnpruefung", "klaerung"].map((i) => punkt(i, 0)) }, ...x,
+});
+const je = (D, o = {}) => { const k = lohnKette(D, { monat: M, heute: "2026-12-05", ...o }); return { k, s: Object.fromEntries(k.schritte.map((v) => [v.id, v])) }; };
+
+describe("lohnKette", () => {
+  it("dix étapes, dans l'ordre ; tout est fait et clos → fertig", () => {
+    const { k } = je(welt({ abschluss: { [M]: { status: "geschlossen" } } }));
+    expect(k.schritte.map((v) => v.id)).toEqual(SCHRITTE.map((v) => v.id)); expect(k.fertig).toBe(true); expect(k.aktuell).toBe(null); expect(k.offen).toBe(0);
+  });
+  it("sans droit Lohn : rien", () => expect(lohnKette({ darf: false }, { monat: M, heute: "2026-12-05" })).toBe(null));
+  it("une Schicht non confirmée bloque la Prüfung, la Freigabe et la clôture ; la première étape à faire est nommée", () => {
+    const s0 = { maId: "m1", name: "Muster 1", datum: "2026-11-10" };
+    const { k, s } = je(welt({ freigaben: {}, exporte: [], abrechnungen: [], offen: { bestaetigung: [s0], istOffen: [], istFehlt: [] }, pruefung: { punkte: [punkt("bestaetigt", 1), punkt("lohnpruefung", 0)] } }));
+    expect(s.stunden).toMatchObject({ stand: "offen", zahl: 1, geste: { view: "unbest" }, personen: [{ name: "Muster 1", text: "1 Schicht" }] });
+    expect(s.stunden.grund).toEqual(["1 Schicht ist nicht bestätigt"]);
+    expect(s.freigabe).toMatchObject({ stand: "wartet", geste: null }); expect(s.freigabe.blockiert).toContain("Nachweise und Stunden");
+    expect(s.abschluss.stand).toBe("wartet"); expect(k.aktuell.id).toBe("stunden");
+  });
+  it("source non lue : « nicht gelesen », jamais fertig ni 0, et la suite attend", () => {
+    const { k, s } = je(welt({ antraege: null, freigaben: {} }));
+    expect(s.abwesenheit).toMatchObject({ stand: "nicht_gelesen", zahl: null }); expect(s.freigabe.stand).toBe("wartet"); expect(k.nichtGelesen).toEqual(["Urlaub und Krankheit"]); expect(k.fertig).toBe(false);
+  });
+  it("une Freigabe dont le Brutto a changé n'est plus une Freigabe", () => {
+    const { s } = je(welt({ res: { rows: [zeile(1, { brutto: 120 }), zeile(2)] } }));
+    expect(s.freigabe).toMatchObject({ stand: "offen", zahl: 1, grund: ["1 von 2 Personen sind nicht freigegeben"] });
+  });
+  it("Vorschuss : demandé, puis accordé mais pas retenu", () => {
+    expect(je(welt({ vorschussBeantragt: [{ mitarbeiterId: "m1", name: "Muster 1", betrag: 50 }] })).s.vorschuss).toMatchObject({ stand: "offen", geste: { view: "antr" }, personen: [{ betrag: 50 }] });
+    expect(je(welt({ zeilen: [{ maId: "m2", name: "Muster 2", vorschussOffen: 30 }] })).s.vorschuss).toMatchObject({ stand: "offen", geste: { lohnSeg: "abzuege" } });
+  });
+  it("les montants par personne seulement pour qui lit la paie par personne", () => {
+    const x = { kraftstoffOffen: [{ maId: "m1", maName: "Muster 1", betrag: 12 }] };
+    expect(je(welt(x)).s.abzuege.personen[0].betrag).toBe(12); expect(je(welt({ ...x, jePerson: false })).s.abzuege.personen[0]).not.toHaveProperty("betrag");
+  });
+  it("après le jour de paie, l'étape ouverte hängt", () => expect(je(welt({ freigaben: {} }), { heute: "2026-12-16" }).s.freigabe.stand).toBe("haengt"));
+  it("le mois court encore : une Schicht de demain ne doit rien, la Freigabe attend la fin du mois", () => {
+    const { s } = je(welt({ freigaben: {}, offen: { bestaetigung: [{ name: "Muster 1", datum: "2026-11-28" }], istOffen: [], istFehlt: [] }, pruefung: { punkte: [punkt("bestaetigt", 1), punkt("ln", 9)] } }), { heute: "2026-11-20" });
+    expect(s.stunden).toMatchObject({ stand: "laeuft", zahl: 0 }); expect(s.freigabe).toMatchObject({ stand: "wartet", blockiert: ["Der Monat läuft bis 30.11.2026"] });
+  });
+  it("beiMir : seulement le profil dont c'est l'étape", () => {
+    expect(je(welt({ freigaben: {} }), { profil: "lohn" }).s.freigabe.beiMir).toBe(true); expect(je(welt({ freigaben: {} }), { profil: "chefin" }).s.freigabe.beiMir).toBe(false);
+  });
+  it("les mois : bords d'année, mois dont il s'agit", () => {
+    expect(naechsterMonat("2026-12")).toBe("2027-01"); expect(vorigerMonat("2026-01")).toBe("2025-12");
+    expect(monatDran({}, "2026-12-05")).toBe("2026-11"); expect(monatDran({ "2026-11": { status: "geschlossen" } }, "2026-12-05")).toBe("2026-12"); expect(monatDran(null, "2026-12-05")).toBe("2026-11");
+  });
+});
