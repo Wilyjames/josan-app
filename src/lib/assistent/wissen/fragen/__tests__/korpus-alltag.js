@@ -482,5 +482,8 @@ export const ALLTAG = Object.freeze([
   ["qm-f1", "Was ist im QM offen?"],
   ["-", "Welche Rechnungen sind überfällig?"],
   ["-", "Welche Baustellen haben noch keine Rechnung?"],
-  ["-", "Wie viele Stunden sind diese Woche in Gefahr?"],
+  ["plan-f11", "Wie viele Stunden sind diese Woche in Gefahr?"],
+  ["fg-f2", "Welche Schichten haben noch keine Fahrt?"],
+  ["ma-f11", "Was muss ich noch bestätigen?"],
+  ["ma-f12", "Welche Belege fehlen von mir?"],
 ]);
