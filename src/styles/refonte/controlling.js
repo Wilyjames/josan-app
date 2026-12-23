@@ -236,4 +236,6 @@ ${KARTEN}${ERLOES}${TABELLEN}${KPI}${KNOEPFE}${FORM}${MONAT}${FINANZEN}${WIRTSCH
 @media(min-width:641px){
 .stk .sec-h .st-sortl{flex-direction:row;align-items:center;gap:var(--sp-2)}
 .stk .sec-h .st-sortl>.jw{padding:0}}
+/* 23.12 · CSS-BUERO : les quatre écrans de Controlling ne sautent plus au chargement (principe de .skel-lade, voir la fin de koordination.js). */
+@media(min-width:768px){.content>.stk:has(>.sec:only-child>.sec-b>.skel-karte[aria-busy="true"]){margin-bottom:100vh;margin-bottom:100svh}}
 `;
