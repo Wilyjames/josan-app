@@ -26,12 +26,10 @@ const s = (x) => String(x ?? "").trim();
  *  LA LISTE D'UN PROFIL, telle que l'app la tient déjà (kern/teile.js, aucune lecture de plus).
  *  `speicher` : le stockage du compte (« Später » y est rangé par compte, pas sous la clé nue de l'appareil).
  *  `dazu` : les Teile du direct que l'écran a lus ({ DRAN, FAELLE }) ; absents, la liste les dit « nicht gelesen ».
- *  En plus de Z0 : `gelesen`, `vertagt` (combien de faits sont mis à plus tard) et `fakten` (pour « Später »).
  */
 export function lageListe({ drole, jetzt = Date.now(), speicher, dazu = {}, stand = zustandStand() }) {
-  const teile = teileAusApp(drole, { jetzt, dazu, stand, speicher }), fakten = teile.FILES[drole].faelle;
-  const roh = teileAusApp(drole, { jetzt, stand, speicher: null }).FILES[drole].faelle;
-  return { ...wasLiegtBei({ profil: drole, teile, jetzt }), gelesen: Array.isArray(fakten), vertagt: fakten && roh ? roh.length - fakten.length : 0, fakten: fakten || [] };
+  const l = wasLiegtBei({ profil: drole, teile: teileAusApp(drole, { jetzt, dazu, stand, speicher }), jetzt });
+  return { ...l, gelesen: l.zahlen.offen !== null };
 }
 
 /** La dimension d'une chose : ce que la règle dit ; un cas que seul le Planspiel calcule est du Zwilling. */
@@ -109,8 +107,21 @@ export function knopfVon(liste, band) {
   return { gelesen: true, zahl: hier.length + band.weitere, dringend: hier.filter((x) => x.schwere === "rot").length, anderswo: band.anderswo, beifahrer: band };
 }
 
-/** « Später » : les faits d'origine que cette ligne couvre, avec leur état ; un fait qui change fait revenir la chose. */
-export function spaeterFuer(e, liste) {
-  const ids = new Set(L(e && e.ids).map(s)), f = L(liste && liste.fakten).filter((x) => ids.has(s(x.id)));
+/** « Später » : un report par fait que la ligne couvre (Z0, `eintrag.spaeter`) ; un fait qui change fait revenir la chose. */
+export function spaeterFuer(e) {
+  const f = L(e && e.spaeter).filter((x) => x && s(x.id));
   return f.length ? { ...f[0], ...(f.length > 1 ? { gleiche: f } : {}) } : null;
+}
+
+// ------------------------------------------------------------ LE MITARBEITER : la même liste (Z0), ses onglets pour écrans.
+/** Sa liste, tirée de `lageMitarbeiter()` (ce que Heute tient déjà). Ici l'écran est un onglet ; ses pièces ont leur place dans Profil. */
+export function lageListeMa({ lage, personId = null, jetzt = Date.now() }) {
+  const l = wasLiegtBei({ profil: "mitarbeiter", personId, teile: { MA: lage || null }, jetzt }), um = (e) => ({ ...e, ziel: { ...e.ziel, view: e.ziel.reiter, anker: e.ziel.reiter === "profil" ? "ma-nachweise" : null } });
+  return { ...l, eintraege: l.eintraege.map(um), vorn: l.vorn.map(um), danach: l.danach.map(um), gelesen: l.zahlen.offen !== null };
+}
+/** Sa bande : comme au bureau. Rien d'ouvert mais une source muette : elle le dit, elle ne fait pas croire que tout va bien. */
+export function bandMa(liste, tab) {
+  const b = bandVon(liste, tab), fehlt = L(liste && liste.nichtGelesen);
+  if (b.grund !== BEIFAHRER_GRUND.NICHTS || !fehlt.length) return b;
+  return { ...b, grund: null, saetze: [{ id: "ma-nicht-gelesen", regel: "", dimension: DIMENSION.KOMPASS, dimensionBekannt: true, ic: "", schwere: "info", text: "Josan konnte nicht alles lesen", ursache: null, namen: fehlt, wochentag: null, anzahl: null, aktion: null, verantwortlichLabel: null, frist: null, abschluss: null }] };
 }

@@ -26,7 +26,7 @@
 //  QUAND ELLE NE REND RIEN. Sur l'écran du Kompass, et quand il n'y a rien
 //  nulle part : `null`. Le silence est une phrase du concept.
 // ============================================================
-import { useState } from "react"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js";
+import { useState } from "react"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js"; import { useGesehen } from "../useBandMessung.js";
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // 04.11 : « 2026-11-04 » se lit « 04.11.2026 » (UI allemande)
 import { dimension, dimensionWort } from "../../../lib/smart/dimensionen.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js"; import { warumErstesAn } from "../warumErstes.js"; import { BandWarumKette } from "./WarumErstes.jsx";   // N4 13.12 · ligne 208 (zwilling:warum_erstes_1213, AUS : rien)
@@ -110,13 +110,13 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
  * @param {Function} [p.onLage]   () => void — ouvre la Lage (ou l'écran du Kompass)
  * @param {Function} [p.onDossier] (satz) => void — ouvre la page du dossier (lot F) ; sans porte, pas de bouton
  */
-export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null, onLage = null, onDossier = null, kompakt = false, anfangsAuf = false }) {
+export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null, onLage = null, onDossier = null, kompakt = false, anfangsAuf = false, onGesehen = null }) {
   const [offen, setOffen] = useState(null); const listeRef = useKeinAnschnitt(); // r363.6 : die Kante des Rollkastens schneidet keinen Knopf (O3)
   // r363.7 · MA-PLAN (Auftrag Inhaber 31.10. ~21:30Z) : `kompakt` = auf dem
   // Plan-Reiter des Mitarbeiters EINE dezente Zeile unter der Schichtkarte.
   // Antippen klappt die ganze Bande auf (Warum?, Erledigen) : nichts entfernt.
   const [auf, setAuf] = useState(!!anfangsAuf); // anfangsAuf : nur der Anfangszustand (Bank, Render ohne DOM)
-  const b = beifahrer || null;
+  const b = beifahrer || null; const sicht = b && b.gelesen && b.saetze ? (kompakt ? (auf ? null : b.saetze.slice(0, 1)) : b.saetze) : null, gesehenRef = useGesehen(sicht, onGesehen);   // S5-LAGE : §12, vu à l'écran, pas seulement posé
   if (!b) return null;
   // r363.7.2 (R56 #43 6549778142, Auflagen 1 und 4) : auch « noch nicht gelesen »
   // ist kompakt EINE Zeile ; aufgeklappt lässt sich die Bande wieder einklappen.
@@ -125,7 +125,7 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
   if (kompakt && auf) {
     return (
       <div className="jd-band-auf" data-anker="josan-band-auf">
-        <JosanBand beifahrer={b} onGehZu={onGehZu} onSpaeter={onSpaeter} onLage={onLage} onDossier={onDossier} />
+        <JosanBand beifahrer={b} onGehZu={onGehZu} onSpaeter={onSpaeter} onLage={onLage} onDossier={onDossier} onGesehen={onGesehen} />
         <button type="button" className="jd-einklappen" data-anker="josan-band-einklappen" aria-expanded="true" onClick={() => setAuf(false)}>{tt("Einklappen")} <span aria-hidden="true">‹</span></button>
       </div>
     );
@@ -135,7 +135,7 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
     const text = s0 ? String(tt(s0.text)).trim().replace(/[\s.…]+$/u, "") : tt("Josan hat die Warteschlange noch nicht gelesen.");
     const arten = s0 && s0.namen && s0.namen.length ? s0.namen.map((n) => anzeigeTag(n)) : [];
     return (
-      <section className={"jd-band jd-band-zeile no-print" + (s0 ? "" : " jd-band-stumm")} data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
+      <section ref={gesehenRef} className={"jd-band jd-band-zeile no-print" + (s0 ? "" : " jd-band-stumm")} data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
         <button type="button" className="jd-zeile-knopf" data-anker="josan-band-zeile" aria-expanded="false" onClick={() => setAuf(true)}>
           <JosanMarke /><span className="jd-zeile-text" data-anker={s0 ? undefined : "josan-nicht-gelesen"}>{s0 && s0.anderswo ? `${tt("Am dringendsten")}: ` : ""}{text}</span>
           {arten.length ? <span className="jd-zeile-art" data-anker="josan-band-art">{arten[0]}</span> : null}
@@ -158,7 +158,7 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
   if (b.grund === BEIFAHRER_GRUND.NICHTS) return null;
 
   return (
-    <section className="jd-band no-print" data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
+    <section ref={gesehenRef} className="jd-band no-print" data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
       <div className="jd-kopf" data-anker="josan-band-kopf">
         <JosanMarke /><b>{tt("Josan denkt mit")}</b>
         {b.weitere > 0 ? <span className="sm-chip" data-anker="josan-band-weitere" title={tt("Weitere Punkte auf diesem Bildschirm")}>+{b.weitere}</span> : null}

@@ -3,16 +3,16 @@ import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { wasLiegtBei } from "../../zwillingNeu/kern/liste.js";
 import { BEISPIEL_TEILE, BEISPIEL_JETZT } from "../../zwillingNeu/kern/beispiel.js";
-import { bandVon, dimensionenVon, horizonteVon, knopfVon, lageListe, spaeterFuer, zusatzVon } from "../lageListe.js";
+import { bandMa, lageListeMa, bandVon, dimensionenVon, horizonteVon, knopfVon, lageListe, spaeterFuer, zusatzVon } from "../lageListe.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js";
 import { AUFSCHUB_KEY, spaeter } from "../../../lib/smart/aufschub.js";
 import LageNeu from "../components/LageNeu.jsx";
 import JosanBand from "../components/JosanBand.jsx";
 
 const P = "einsatzleiter", jetzt = BEISPIEL_JETZT;
-const liste = { ...wasLiegtBei({ profil: P, teile: BEISPIEL_TEILE, jetzt }), gelesen: true, vertagt: 0, fakten: BEISPIEL_TEILE.FILES[P].faelle };
-const leer = { ...wasLiegtBei({ profil: "qm", teile: BEISPIEL_TEILE, jetzt }), gelesen: true, vertagt: 0, fakten: [] };
-const ungelesen = { ...wasLiegtBei({ profil: "chefin", teile: BEISPIEL_TEILE, jetzt }), gelesen: false, vertagt: 0, fakten: [] };
+const liste = { ...wasLiegtBei({ profil: P, teile: BEISPIEL_TEILE, jetzt }), gelesen: true };
+const leer = { ...wasLiegtBei({ profil: "qm", teile: BEISPIEL_TEILE, jetzt }), gelesen: true };
+const ungelesen = { ...wasLiegtBei({ profil: "chefin", teile: BEISPIEL_TEILE, jetzt }), gelesen: false };
 const malen = (l, mehr = {}) => renderToStaticMarkup(<LageNeu liste={l} jetzt={jetzt} name="Erika Beispiel" auftraege={[]} lektionen={[]} oeffnen={() => {}} {...mehr} />);
 
 describe("la bande d'un écran", () => {
@@ -58,7 +58,7 @@ describe("la Lage", () => {
     const d = Object.fromEntries(dimensionenVon(ungelesen, { auftraege: null, lektionen: undefined }).map((x) => [x.id, x.zahl]));
     expect(Object.keys(d)).toHaveLength(7);
     expect([d.kompass, d.vorschau, d.radar, d.assistent, d.erfahrung]).toEqual([null, null, null, null, null]);
-    const ohne = { ...wasLiegtBei({ profil: "fuhrpark", teile: { FILES: BEISPIEL_TEILE.FILES }, jetzt }), gelesen: true, fakten: [] }, o = Object.fromEntries(dimensionenVon(ohne).map((x) => [x.id, x.zahl]));
+    const ohne = { ...wasLiegtBei({ profil: "fuhrpark", teile: { FILES: BEISPIEL_TEILE.FILES }, jetzt }), gelesen: true }, o = Object.fromEntries(dimensionenVon(ohne).map((x) => [x.id, x.zahl]));
     expect([o.kette, o.zwilling]).toEqual([null, null]);
     expect(malen(ungelesen)).toContain("Wird gelesen"); expect(malen(ungelesen)).not.toMatch(/liegt gerade nichts/);
   });
@@ -77,16 +77,31 @@ describe("la Lage", () => {
 });
 
 describe("« Später »", () => {
-  const F = (id, rest = {}) => ({ id, regel: "aufgabe_ueberfaellig", schwere: "orange", text: id, anzahl: 1, stand: "", objekte: [], ...rest });
   const speicher = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
-  it("reporte tous les faits que la ligne couvre ; la chose quitte la Lage, la bande et le bouton J ensemble", () => {
-    const fakten = [F("a"), F("b")], l = { eintraege: [], fakten }, a = spaeterFuer({ ids: ["fall-1", "a", "b"] }, l);
-    expect(a.gleiche.map((x) => x.id)).toEqual(["a", "b"]);
-    const sp = speicher(); spaeter(sp, { aufgabe: a, wer: "Probe", jetzt: new Date(jetzt).toISOString() });
-    expect(JSON.parse(sp.getItem(AUFSCHUB_KEY)).map((x) => x.id)).toEqual(["a", "b"]);
+  it("reporte tous les faits que la ligne couvre ; la chose quitte la liste entière, et y revient le lendemain", () => {
+    const e = liste.eintraege.find((x) => x.spaeter.length > 1), sp = speicher(); spaeter(sp, { aufgabe: spaeterFuer(e), wer: "Probe", jetzt: new Date(jetzt).toISOString() });
+    const auf = JSON.parse(sp.getItem(AUFSCHUB_KEY)); expect(auf.map((x) => x.id)).toEqual(e.spaeter.map((x) => x.id));
+    const bei = (z) => wasLiegtBei({ profil: P, teile: { ...BEISPIEL_TEILE, SPAETER: auf }, jetzt: z }), r = bei(jetzt);
+    expect([...r.eintraege, ...r.danach].some((x) => x.id === e.id)).toBe(false); expect(r.vertagt.map((x) => x.id)).toContain(e.id);
+    expect(malen({ ...r, gelesen: true })).toContain("Auf später gelegt"); expect(bei(jetzt + 2 * 864e5).vertagt).toEqual([]);
   });
-  it("un fait inconnu de la liste : rien n'est écrit", () => { expect(spaeterFuer({ ids: ["weg"] }, { fakten: [] })).toBe(null); });
+  it("une phrase sans fait de la liste : rien n'est écrit", () => { expect(spaeterFuer({ ids: ["weg"] })).toBe(null); });
   it("sans état du serveur : pas lu, jamais une liste vide", () => {
     const l = lageListe({ drole: P, jetzt, speicher: null, stand: null }); expect(l.gelesen).toBe(false); expect(l.nichtGelesen.length).toBeGreaterThan(0);
+  });
+});
+
+describe("le Mitarbeiter", () => {
+  const MA = { schichten: [{ tag: "2030-01-10", von: "06:00", baustelle: "Musterstadt Nord", unbestaetigt: true }], naechste: null, horizonte: [{ kompass: { gelesen: true, punkte: [] }, nachweise: { gelesen: true, liste: [{ stueck: { name: "Ersthelfer", gueltigBis: "2030-01-02", stand: "abgelaufen" } }] } }] };
+  const ma = lageListeMa({ lage: MA, personId: "p1", jetzt });
+  it("la même liste que Z0, rangée par onglet ; ailleurs, la bande nomme la chose la plus urgente", () => {
+    const z0 = wasLiegtBei({ profil: "mitarbeiter", personId: "p1", teile: { MA: MA }, jetzt }); expect(ma.eintraege.map((e) => e.id)).toEqual(z0.eintraege.map((e) => e.id)); expect(ma.eintraege.length).toBeGreaterThan(0);
+    const tab = ma.eintraege[0].ziel.view; expect(["plan", "heute", "profil"]).toContain(tab); expect(bandMa(ma, tab).saetze[0]).toMatchObject({ id: ma.eintraege[0].id, anderswo: false, aktion: { view: tab } });
+    expect(bandMa(ma, "stunden").saetze[0]).toMatchObject({ id: ma.eintraege[0].id, anderswo: true });
+  });
+  it("rien lu, ou pas tout : elle le dit ; tout lu et rien d'ouvert : elle se tait", () => {
+    expect(bandMa(lageListeMa({ lage: null, jetzt }), "plan").gelesen).toBe(false);
+    const leerMa = { gelesen: true, eintraege: [], danach: [], nichtGelesen: ["Deine Nachweise"] }; expect(bandMa(leerMa, "plan").saetze[0]).toMatchObject({ text: "Josan konnte nicht alles lesen", namen: ["Deine Nachweise"] });
+    expect(bandMa({ ...leerMa, nichtGelesen: [] }, "plan").saetze).toEqual([]);
   });
 });

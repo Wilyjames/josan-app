@@ -88,7 +88,7 @@ function Auftraege({ auftraege, onAssistent }) {
  */
 export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen, oeffnen, onAssistent = null, alt = null, tag = null, messung = null }) {
   const [mehr, setMehr] = useState(false), [themen, setThemen] = useState(false);
-  const zeit = new Date(jetzt), vn = vorname(name), l = liste, da = l && l.eintraege.length, nochNicht = !l || !l.gelesen;
+  const zeit = new Date(jetzt), vn = vorname(name), l = liste && Array.isArray(liste.eintraege) && Array.isArray(liste.vorn) ? liste : null, da = l && l.eintraege.length, nochNicht = !l || !l.gelesen;
   const rest = da ? l.eintraege.length - l.vorn.length : 0;
   return (
     <Zn data-anker="lage.neu" className="zn lgn">
@@ -99,7 +99,7 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
             {nochNicht ? <p className="zn-hinweis" role="status">{tt("Wird gelesen …")}</p>
               : da ? <ZnListe eintraege={l.vorn} oeffnen={oeffnen} />
                 : <p className="zn-hinweis" data-leer="">{tt(l.nichtGelesen.length ? "Soweit gelesen, liegt nichts bei dir." : "Bei dir liegt gerade nichts.")}</p>}
-            {!nochNicht && l.vertagt ? <p className="zn-satz">{tt("Auf später gelegt")}: {l.vertagt}</p> : null}
+            {!nochNicht && l.vertagt.length ? <p className="zn-satz">{tt("Auf später gelegt")}: {l.vertagt.length}</p> : null}
           </ZnAbschnitt>
           {tag}
           {rest > 0 ? <ZnAbschnitt titel={tt("Nach Thema")} data-anker="lage.themen">
