@@ -8,6 +8,7 @@
 // ============================================================
 import { Suspense, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { ansichtenVon } from "../../../lib/roles.js";
 import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { berlinMinuten } from "../../v2/kern/zeit.js";
 import { berlin, montagVon } from "../../planspielFassung/direkt/kontext.js";
@@ -16,7 +17,7 @@ import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { wahlLesen } from "../../planspielFassung/geste/vertrag.js";
 import { fassungGesteAn } from "../../planspielFassung/geste/schalter.js";
 import Entscheidungen, { Fall } from "./Entscheidungen.jsx";
-import { entscheidungen, entschieden, nachricht } from "./modell.js";
+import { entscheidungen, entschieden, lueckenVon, nachricht } from "./modell.js";
 import { dossiersAus, zusammen } from "./dossiers.js";
 import { rechnerNeu, VERDECKT } from "./kosten.js";
 import { stilSetzen } from "./stil.js";
@@ -75,8 +76,8 @@ export default function EntscheidungenNeu({ profil: gegeben = null, porten = ECH
   return (
     <>
       {N.meldung}
-      <Entscheidungen stand={stand} gemacht={gemacht} dossiers={dossiers} nehmen={N.nehmen} um={B.alt && gelesen ? zeitText(gelesen) : ""} onZiel={N.ziel} />
-      {weiteres ? <details className="zne-mehr" data-anker="zne.bisher" onToggle={(ev) => { if (ev.currentTarget.open) setMehr(true); }}><summary>{tt(weiteresTitel)}</summary>{mehr ? weiteres() : null}</details> : null}
+      <Entscheidungen stand={stand} gemacht={gemacht} luecken={lueckenVon(B.ENTSCHIEDEN)} dossiers={dossiers} nehmen={N.nehmen} um={B.alt && gelesen ? zeitText(gelesen) : ""} onZiel={N.ziel} />
+      {weiteres && ansichtenVon(profil).includes("gfcockpit") ? <details className="zne-mehr" data-anker="zne.bisher" onToggle={(ev) => { if (ev.currentTarget.open) setMehr(true); }}><summary>{tt(weiteresTitel)}</summary>{mehr ? weiteres() : null}</details> : null}
       {N.blatt}
     </>
   );
