@@ -1,11 +1,12 @@
 PRÊT · Teile `folgen` (ROH, VORG), `wochenwelt` (WO, KO, FUNKNAME), `signale` (SIGNALE) + `nichtGelesen.js` · c2/direkt-signale-1223 @ 0fbbeb5693f · égalité 3/3, monde plein et monde sans cas · 23 + 23 + 70 ms
 PRÊT · la page dit « nicht gelesen » pour chaque partie manquante : `seite/abnahme/ausfall.mjs` 18/18 (1440), `ausfall-direkt.mjs` 10/10, `pruefen-direkt.mjs` 223/223 sur la page réunie du 23.12.
-FINI · les faux zéros dans tous les Teile : `direkt/gefallen.js` · c2/direkt-gefallen-1223 @ ac689297b9c (sur h96 @ 95a507a0713) · 833/833 en UTC et Berlin
+FINI · une lecture tombée n'est plus un zéro : `direkt/gefallen.js` · c2/direkt-gefallen-1223 @ 01258bfb4c8, sur h96 @ a1829afc77b · 866/866 en UTC et Berlin
 
-**Ce que l'épreuve a montré** : `scripts/planspiel-direkt-1223/ausfall-lesungen.mjs` coupe une par une les 111 lectures d'un passage. Avant : presque toutes muettes, les 74 Teile « fertig », les coûts passaient de « 6 unvollständig » à 0, `zwilling_ablauf_stufen_lesen` tombée = 1 429 zéros dans les réglages, et rien n'était relu. Après : 0 muette.
-**Ce qui change** : les clés `app_state` restent à `frisch.js` (K7). `gefallen.js` fait de même pour les tables et les fonctions serveur : la dernière bonne valeur tient 5 min avec son heure, sinon le Teil se livre et la source est nommée ; il est relu seul. `sagen.js` : une ligne par source tombée, plus une par Teil ; une source éteinte exprès se tait.
-**À reprendre par C2-ROUGES-SUITE** : réunir c2/direkt-gefallen-1223 dans h96. `direkt/__tests__/stunde.test.js:7` a un import inutilisé (eslint rouge), pas de moi.
-**À décider par K7 ou COORD2** : à la toute première ouverture, une seule clé mineure tombée (photos, Auditmappen) laisse la carte entière absente jusqu'à la relecture. Je n'ai pas changé cette règle.
+**Épreuve dans l'app montée** (`ausfall-app.mjs`, 1440 et 390, clés fassung_1223 et v2_fahrzeug_kette_1223) : 34/34. Trois sources coupées pendant que la ville est ouverte : la page nomme la source, garde l'ancienne valeur, donne son heure, revient seule en 9 à 33 s. Deux coupées dès la première ouverture : « nicht gelesen », aucun 0 en haut de la page.
+**Épreuve des lectures** (`ausfall-lesungen.mjs`) : les 111 lectures coupées une par une, 0 muette. Joué avant les deux dernières retouches (relance seule dans le même passage, `rest`), pas rejoué en entier depuis.
+**La règle** : `frisch.js` (K7) garde les clés `app_state`, `gefallen.js` les tables et les fonctions serveur. Le Teil n'est pas livré, il est relu seul. Un voisin qui calculait au même moment recommence aussitôt, seul. Une fonction absente (404) est nommée sans rien retenir. Un droit retiré efface aussi l'ancienne valeur.
+**Reste** : `zwilling_messung_lesen` tombée est nommée, mais le profil de la Leitung dit encore « keine bereit » au lieu de « 1 bereit », et `client_fehler_uebersicht` laisse un compte à 0 dans `stunde`. Cela vient des calculs de l'app, pas des Teile.
+**Risque connu** : une fonction serveur qui échoue tout le temps garde sa partie sur l'ancienne valeur, ou absente, aussi longtemps qu'elle échoue.
 
 **À poser par COORD2** : migration `20261223010000_planspiel_signale_zahlen_1223` (dans la branche, avec son inverse). Une fonction, lecture seule, réservée à Geschäftsführung et Administrator, qui rend des nombres seulement. Sans elle, les 117 signaux s'affichent, et leurs nombres disent « nicht gelesen ».
 **Pourquoi** : le script se connectait avec chaque profil et lisait la base sans droits. Une session de l'app ne voit que sa propre Glocke et ses propres faits.
