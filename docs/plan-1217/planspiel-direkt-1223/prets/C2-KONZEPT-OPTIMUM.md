@@ -6,7 +6,7 @@ PRÊT · `pruefungen` (m1), `machbarkeit` (m3), `wochenpruefung` (m4), `wirtscha
 Rien à poser avec : aucune migration, aucune clé. Tests : planspielFassung 25/25 en UTC et Berlin ; dossier plan1222 en UTC et Berlin : 1 rouge, l'inventaire généré (`node scripts/planspiel-inventar-1222/inventar.mjs`), à refaire par la réunion car le dossier `planspielFassung` du socle n'y est pas encore. Pas joué : la suite entière du dépôt, la page à l'écran.
 
 - **Livrent** : ZIEL, FRAG, KRISE · MACH, KRI, SZ, PR · ZIELERG, SCHWACH, KRISEECHT (null = rien ne dérange) · WL, WM, WIRT (null = nicht gelesen) · AM, AT, AA, AUTO · MOTL, MOTM, LERN · WERTE, MOTORENZ.
-- **Besoins** : AS (`appstand`), Q, EIN, OZ, ZIELE (`eingang`), ; ROH (`folgen`) si elle est là (`gern`, socle de h96).
+- **Besoins** : AS (`appstand`), Q, EIN, OZ, ZIELE (`eingang`) ; ROH (`folgen`) si elle est là (`gern`, socle de h96).
 - **Rejouer** : `BANK_TMP=<dossier> node scripts/planspiel-direkt-1223/gleich-optimum.mjs --ausfuhr <…/ausfuhr> --karte <CLES-CONTROLE-H94.tsv> [--leer | --ohne] [--seite <…/seite/kern/kern.js>]`
 
 ## Écarts voulus
@@ -25,4 +25,12 @@ Rien à poser avec : aucune migration, aucune clé. Tests : planspielFassung 25/
 - **Passage complet par le vrai socle** (h96 @ f032e84fca6 + `motoren` + ma branche, réunis sans conflit, 158 tests verts, monde inventé) : 10 à 14 s. Tout ce qui a ses besoins est calculé, jusqu'à MOTOREN ; le 31.12. sans véhicule et la semaine vide aussi (là sans `folgen` ni les moteurs : mon banc n'avait pas posé la session, corrigé ensuite). Pas calculés faute de livreur : `stunde` (BAU, FILES, PROFIL15) et `rest` (D1, KENN).
 - **Les plus lents** (Node, premier passage, machine chargée) : `szenen` 2,3 à 4,1 s, `einst_katalog` 1,1 à 1,5 s, `quellen` 1,1 s. **Écran figé d'un coup** : `quellen` 1,1 s, `szenen` 0,5 à 1,1 s, `einst_wirkung` 0,5 à 0,8 s ; chez moi `wochenpruefung` 0,2 s. Le but du socle est 0,1 s.
 
-EN COURS · `wochenpruefung` sous 0,1 s d'écran figé
+`wochenpruefung` : chaque calcul pris seul reste sous 0,1 s (but 40 à 77 ms, point fragile 44 ms, crise 81 ms), avec une pause entre deux ; les 0,2 s venaient du premier passage sur une machine chargée.
+
+## Contrôle R3 de la Réserve, fait
+Dates, semaines, identifiants et ‹ORT-…› en dur dans `direkt/`, sur toutes les branches `direkt-…-1223` et h96 : aucun, seulement des exemples dans des commentaires. Des noms écrits en clair ne se cherchent pas ainsi.
+
+## Recherche exhaustive du moteur
+La règle de l'horloge contre toutes les combinaisons possibles : 2 500 scènes égales ; la partie « permis perdus et lits rendus » n'a pas fini à 2 500 (limite de temps de 10 min), elle est verte avec 1 000.
+
+FINI
