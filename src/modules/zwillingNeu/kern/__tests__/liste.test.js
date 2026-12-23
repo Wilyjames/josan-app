@@ -196,6 +196,7 @@ describe("Worte, Ziele, Zeit, Schlüssel", () => {
     for (const w of Object.values(WORTE)) expect(`${w.thema} ${w.was} ${w.folge} ${w.geste}`).not.toMatch(/[;—]|Netz|Radar|Kompass|Eskalation/);
   });
   it("der Knopf öffnet die Schicht selbst", () => {
+    expect(zielVon({ regel: "nachweis_laeuft_ab", tag: "2027-01-04" }, "teamleiter").pfad).toBe("/plan/kw1-2027");   // une Schicht de la semaine prochaine n'ouvre pas la semaine en cours
     expect(zielVon({ regel: "schicht_problem", sid: "07.01-13.01.30_3_3_0", tag: "2030-01-10" }, "einsatzleiter").pfad).toMatch(/^\/plan\/kw0?2-2030\/kasten-3$/);
     expect(zielAusGeste({ ziel: "/?ort=%2Ffzzuord" }).view).toBe("fzzuord"); expect(zielAusGeste({ ziel: "https://x.invalid/?ort=//boese" })).toBe(null); expect(zielAusGeste(null)).toBe(null);
   });

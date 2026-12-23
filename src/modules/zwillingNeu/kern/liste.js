@@ -59,7 +59,7 @@ export function zielVon(f, profil) {
   const eigen = GENAUER[f.regel], view = eigen && istProfil(profil) && ansichtenVon(profil).includes(eigen) ? eigen : zielFuer(f.regel, profil) || f.ziel || "lage";
   const m = /^(\d{2})\.(\d{2})[-.].*?(\d{2})_(\d+)_\d+_\d+$/.exec(s(f.sid)), tag = isoTag(f.tag);
   let pfad = `/${view}`;
-  if (view === "plan" && m && tag) { const d = new Date(`${tag}T12:00:00`); pfad = `/plan/kw${isoWeek(d)}-${isoJahr(d)}/kasten-${m[4]}`; }
+  if (view === "plan" && tag) { const d = new Date(`${tag}T12:00:00`); pfad = `/plan/kw${isoWeek(d)}-${isoJahr(d)}${m ? `/kasten-${m[4]}` : ""}`; }   // sans Kasten connu : au moins la bonne semaine
   const reiter = reiterFuer(f.regel);
   return { view, anker: f.anker || ENTSCHEIDUNG_ANKER[f.regel] || null, reiter, ...(view === "ln" && reiter ? { unteransicht: reiter } : {}), pfad };
 }
