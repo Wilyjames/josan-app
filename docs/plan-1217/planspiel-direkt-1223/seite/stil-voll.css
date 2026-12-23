@@ -6,32 +6,32 @@
 #szene:before{background:linear-gradient(#050f1b8c 0,transparent 13%,transparent 84%,#04101da6 100%)}
 
 /* Der Knopf „Vollbild“ steht mit seinem Namen da, nicht nur als Zeichen */
-#werkzeug .wt{width:auto;padding:0 10px 0 8px;gap:7px;font-size:12.5px;font-weight:620;color:#e3f1fa}
+#werkzeug .wt{width:auto;padding:0 10px 0 8px;gap:7px;font-size:12.5px;font-weight:620;color:var(--txt)}
 #werkzeug .wt .ico{width:17px;height:17px}
 #werkzeug .wt.an{color:var(--gold);background:#f1ca7e1c}
 @media(max-width:1180px){#rahmen:not(.voll) #werkzeug .wt span{display:none}#rahmen:not(.voll) #werkzeug .wt{width:34px;padding:0}}
 
 /* ---- Vollbild: Die Stadt liegt unter allem, Kopf und Leisten schweben darüber ---- */
-#rahmen.voll{--kopf:54px;--rechts:0px;display:block;position:fixed;inset:0;height:auto;min-height:0;padding:0;overflow:hidden;background:#07131e;z-index:5}
+#rahmen.voll{--kopf:54px;--rechts:0px;display:block;position:fixed;inset:0;height:auto;min-height:0;padding:0;overflow:hidden;background:var(--p0);z-index:5}
 #rahmen.voll.tafel{--rechts:calc(clamp(330px,23vw,420px) + 24px)}
 #rahmen.voll #flaeche{position:absolute;inset:0;display:block}
 #rahmen.voll #stadt{position:absolute;inset:0;height:auto}
 #rahmen.voll header{position:absolute;left:0;right:0;top:0;height:var(--kopf);border:0;z-index:12;pointer-events:none;background:linear-gradient(#06101bf2,#06101bcc 62%,#06101b00)}
 #rahmen.voll header>*{pointer-events:none}
 #rahmen.voll header button,#rahmen.voll header a{pointer-events:auto}
-#rahmen.voll nav{background:#0a1928d9}
+#rahmen.voll nav{background:var(--p2)}
 #rahmen.voll #zband{position:absolute;z-index:11;left:4px;right:var(--rechts);top:var(--kopf);min-height:26px;background:none;border:0;padding:0 12px;pointer-events:none;text-shadow:0 1px 5px #04101d,0 0 2px #04101d}
 #rahmen.voll #zband button{pointer-events:auto;text-shadow:none}
 /* Auf der Stadt braucht der kleine Text einen ruhigen Grund */
-#rahmen.voll #zband:not(.aus):not(.da) .zb1,#rahmen.voll #zband:not(.aus):not(.da) .zb3{background:#081421db;border-radius:8px;padding:3px 9px;text-shadow:none}
+#rahmen.voll #zband:not(.aus):not(.da) .zb1,#rahmen.voll #zband:not(.aus):not(.da) .zb3{background:var(--p0);border-radius:var(--r1);padding:3px 9px;text-shadow:none}
 #rahmen.voll #zband:not(.aus):not(.da) .zb3{padding:2px 3px 2px 9px;flex:0 0 auto}
 /* nie zweizeilig: Wird es eng, kürzt sich „Kopie vom …“, das Wort „Nicht verbunden“ bleibt */
 #rahmen.voll #zband:not(.aus):not(.da){flex-wrap:nowrap}
 #rahmen.voll #zband:not(.aus):not(.da) .zb1{flex:0 1 auto;overflow:hidden}
 #rahmen.voll #zband:not(.aus):not(.da) .zb1 span{overflow:hidden;text-overflow:ellipsis}
-#rahmen.voll #zband.aus,#rahmen.voll #zband.da{left:16px;right:calc(var(--rechts) + 16px);padding:6px 12px;border-radius:10px;text-shadow:none}
-#rahmen.voll #zband.aus{background:#2a2008f2;border:1px solid #7b642f}
-#rahmen.voll #zband.da{background:#0b2927f2;border:1px solid #2e8a75}
+#rahmen.voll #zband.aus,#rahmen.voll #zband.da{left:16px;right:calc(var(--rechts) + 16px);padding:6px 12px;border-radius:var(--r1);text-shadow:none}
+#rahmen.voll #zband.aus{background:var(--p2);border:1px solid var(--haar)}
+#rahmen.voll #zband.da{background:var(--p2);border:1px solid var(--haar)}
 #rahmen.voll #zst{top:calc(var(--kopf) + 30px)}
 #rahmen.voll #werte{top:calc(var(--kopf) + 48px)}
 #rahmen.voll #legL{top:calc(var(--kopf) + 112px)}
@@ -45,11 +45,11 @@
 #rahmen.voll #tourBar{right:var(--rechts);top:calc(var(--kopf) + 34px)}
 #rahmen.voll #innen{padding-top:calc(var(--kopf) + 28px);padding-right:var(--rechts)}
 #rahmen.voll #szene:before{background:linear-gradient(transparent 78%,#04101d99 100%)}
-#rahmen.voll .vaus{color:#ffe7b8;border-color:#7b642f;background:#2a2413;font-weight:640}
+#rahmen.voll .vaus{color:#ffe7b8;border-color:var(--haar);background:var(--p2);font-weight:640}
 #rahmen.voll .vaus .ico{color:var(--gold)}
 /* Die Tafel „Details“: im Vollbild eine Karte über der Stadt, zum Auf- und Zuklappen */
 #rahmen.voll #seite{display:none}
-#rahmen.voll.tafel #seite{display:block;position:absolute;z-index:10;top:calc(var(--kopf) + 4px);right:12px;bottom:22px;width:clamp(330px,23vw,420px);border:1px solid #294052;border-radius:14px;box-shadow:0 18px 50px #000a;animation:tafelAuf .28s cubic-bezier(.2,.7,.2,1) both}
+#rahmen.voll.tafel #seite{display:block;position:absolute;z-index:10;top:calc(var(--kopf) + 4px);right:12px;bottom:22px;width:clamp(330px,23vw,420px);border:1px solid var(--haar);border-radius:var(--r2);box-shadow:0 18px 50px #000a;animation:tafelAuf .28s cubic-bezier(.2,.7,.2,1) both}
 @keyframes tafelAuf{from{opacity:0;transform:translateX(18px)}}
 #rahmen.voll.menue #leiste{display:flex;z-index:20}
 /* Breiter Bildschirm: die Zahlen rücken in die Ecke, „Nicht verbunden“ steht daneben, die Farben unten links. So bleibt das Haus der Geschäftsführung frei. */
@@ -68,7 +68,7 @@
 #rahmen.voll{--kopf:50px}#rahmen.voll.tafel{--rechts:0px}
 #rahmen.voll header{grid-template-rows:none}
 #rahmen.voll #stadt{height:auto}
-#rahmen.voll.tafel #seite{top:auto;left:0;right:0;bottom:0;width:auto;height:53dvh;border-radius:16px 16px 0 0;border-width:1px 0 0;z-index:14;padding-bottom:16px;animation-name:tafelHoch}
+#rahmen.voll.tafel #seite{top:auto;left:0;right:0;bottom:0;width:auto;height:53dvh;border-radius:var(--r3) var(--r3) 0 0;border-width:1px 0 0;z-index:14;padding-bottom:16px;animation-name:tafelHoch}
 #rahmen.voll.tafel #innen{bottom:calc(53dvh - 16px);padding-bottom:16px}
 #rahmen.voll.tafel #zeit,#rahmen.voll.tafel #meldung,#rahmen.voll.tafel #folgK{display:none}
 }
@@ -82,7 +82,7 @@
 #rahmen.voll header{height:var(--kopf);grid-template-columns:minmax(0,1fr) auto;grid-template-rows:var(--kopf);padding:0 6px;gap:6px;align-items:center}
 #rahmen.voll .marke{display:none}
 #rahmen.voll nav{grid-column:1;grid-row:1;padding:2px}
-#rahmen.voll nav button{padding:8px 1px;font-size:11.5px;gap:4px}
+#rahmen.voll nav button{padding:8px 1px;font-size:12.5px;gap:4px}
 #rahmen.voll .rechts{grid-column:2;grid-row:1}
 #rahmen.voll .rechts>:not(.vaus){display:none}
 #rahmen.voll .vaus{padding:9px}
@@ -112,7 +112,7 @@
 #rahmen.voll #werkzeug{top:calc(var(--kopf) + 4px)}
 #rahmen.voll #zeit{bottom:18px;padding:7px 12px}
 #rahmen.voll #meldung{display:none}
-#rahmen.voll.tafel #seite{top:var(--kopf);left:auto;right:8px;bottom:18px;width:min(46vw,380px);height:auto;border-width:1px;border-radius:12px}
+#rahmen.voll.tafel #seite{top:var(--kopf);left:auto;right:8px;bottom:18px;width:min(46vw,380px);height:auto;border-width:1px;border-radius:var(--r2)}
 #rahmen.voll.tafel{--rechts:calc(min(46vw,380px) + 12px)}
 #rahmen.voll.tafel #innen{bottom:0;padding-top:var(--kopf)}
 }
@@ -120,6 +120,6 @@
 #schnitt svg{pointer-events:none}#schnitt svg [data-raum],#schnitt svg [data-ding],#schnitt svg [data-do],#schnitt svg [role="button"]{pointer-events:auto}
 #raumtabs{position:relative;z-index:2}
 /* Nicht gelesen ist kein 0: kleiner und in Gelb, damit es nicht wie eine Zahl aussieht */
-.bahnz strong.ngl{font-size:12px;font-weight:620;color:#ffcf80;white-space:nowrap}
+.bahnz strong.ngl{font-size:12.5px;font-weight:620;color:#ffcf80;white-space:nowrap}
 /* Die kurze Meldung trägt die Farbe ihres Inhalts */
-#toast.x{background:#3a1d20;border-color:#ff8974;color:#ffe3dd}#toast.x .ico{color:#ff8974}#toast.w{background:#33291a;border-color:#ffcf80;color:#fff1d6}#toast.w .ico{color:#ffcf80}
+#toast.x{background:var(--p2);border-color:var(--haar);color:#ffe3dd}#toast.x .ico{color:#ff8974}#toast.w{background:var(--p2);border-color:var(--haar);color:#fff1d6}#toast.w .ico{color:#ffcf80}

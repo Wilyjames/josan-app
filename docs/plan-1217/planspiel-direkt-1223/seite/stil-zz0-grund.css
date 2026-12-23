@@ -1,0 +1,130 @@
+/* ==== GRUND: die Maße und die Bauteile für das ganze Planspiel (PREMIUM.md). Lädt nach allen alten Dateien. ====
+   Neue Teile nehmen nur diese Werte: fünf Größen, drei Rundungen, eine Linie, vier Flächen. */
+:root{
+--p0:#06101a;--p1:#0b1724;--p2:#101f2e;--p3:#17293b;--haar:#ffffff14;--licht:inset 0 1px 0 #ffffff12;
+--txt:#eef4f9;--txt2:#a9bccb;--txt3:#8299ab;
+--r1:8px;--r2:12px;--r3:18px;--a1:4px;--a2:8px;--a3:12px;--a4:16px;--a5:24px;--a6:32px;
+--hebe1:0 1px 2px #0006,0 8px 24px #0005;--hebe2:0 24px 64px #0009;--ruhig:.18s cubic-bezier(.2,.8,.2,1);
+--rand:24px; /* Abstand vom Rand einer Tafel: 24 am Rechner, 16 am Telefon */
+--base:var(--p0);--pane:var(--p1);--box:var(--p2);--line:var(--haar);--ink:var(--txt);--soft:var(--txt2)}
+@media(max-width:740px){:root{--rand:16px}}
+
+/* ---- Schrift: 22 Titel, 15 Untertitel, 14 Text, 12,5 Detail, 24 große Zahl ---- */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,.simk+h2{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.35px;color:var(--txt);text-wrap:balance}
+h3{font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.1px;color:var(--txt)}
+h4,.dkarte h4,.teil h4{font-size:12.5px;line-height:18px;font-weight:500;color:var(--txt3)}
+p,.t-kopf>p{font-size:14px;line-height:21px;color:var(--txt2);text-wrap:pretty}
+small,.kleinp{font-size:12.5px;line-height:18px;font-weight:450;color:var(--txt3);letter-spacing:0}
+b,strong{font-weight:600}
+button{transition:background-color var(--ruhig),border-color var(--ruhig),color var(--ruhig),opacity var(--ruhig),transform var(--ruhig),filter var(--ruhig)}
+button:hover{background:#ffffff0a}
+button:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--mode);outline-offset:2px}
+
+/* ---- Flächen: Karte der Stadt trägt „Glas“, die Tafel ist eine ruhige Fläche ohne Verlauf ---- */
+.glas{background:color-mix(in srgb,var(--p1) 95%,transparent);border:1px solid var(--haar);border-radius:var(--r2);box-shadow:var(--licht),var(--hebe1)}
+aside{background:var(--p1);border-left:1px solid var(--haar);scrollbar-color:#ffffff24 transparent}
+.teil,.teil.eng{padding:20px var(--rand);border-bottom:1px solid var(--haar)}
+.teil h2{margin-top:14px}.teil>p{margin-top:var(--a2)}
+.teil.halt{background:var(--p2);border-left:2px solid var(--mint)}
+
+/* ---- Knöpfe: ein voller je Tafel, höchstens zwei zweite ---- */
+.haupt,.neben,#tafelR .tun>.haupt{min-height:44px;border-radius:var(--r2);padding:0 var(--a4);font-size:14px;font-weight:600;line-height:18px;letter-spacing:-.05px}
+.haupt,.haupt:hover{color:#06151c;background:linear-gradient(#ffffff30,#ffffff00 60%) var(--mode);box-shadow:inset 0 1px 0 #ffffff59,0 1px 2px #0006}
+.haupt:hover{filter:brightness(1.06)}
+.neben{color:var(--txt);background:none;border:1px solid var(--haar)}
+.neben:hover{background:#ffffff0a;border-color:#ffffff29}
+.haupt:active,.neben:active,.knopf:active{transform:scale(.98)}
+.haupt .ico,.neben .ico{width:17px;height:17px}
+.paar{gap:var(--a2)}.paar .haupt,.paar .neben,#fenster .paar button{font-size:14px;padding:0 var(--a3)}
+.tun{padding:var(--a4) var(--rand);gap:var(--a2);background:var(--p1);border-top:1px solid var(--haar)}
+.knopf{min-height:40px;padding:0 var(--a3);border-radius:var(--r2);border:1px solid var(--haar);background:none;color:var(--txt);font-size:14px;font-weight:500}
+.mini,.zurueck,.blaett button{color:var(--txt2);border-radius:var(--r1)}
+.mini{font-size:12.5px;font-weight:500;padding:6px 0 6px var(--a2)}.mini:hover{color:var(--txt);background:none}.mini .ico{width:14px;height:14px}
+.zurJ{color:var(--mode);border:0;background:none;padding:var(--a2) 0}
+
+/* ---- Umschalter: eine Schiene, die gewählte Stelle ist gehoben (nav und .fragen, höchstens vier) ---- */
+nav,.fragen,.bascule,.haustabs,.etabs{border:1px solid var(--haar);background:var(--p0);border-radius:var(--r2);padding:3px;gap:2px}
+nav button,.fragen button,.bascule button,.haustabs button,.etabs button{min-height:36px;border:0;border-radius:9px;color:var(--txt2);font-size:12.5px;font-weight:500;background:none}
+nav button{font-size:14px;padding:0 14px}
+@media(max-width:1240px){nav button{padding:0 10px}}@media(max-width:740px){nav button{padding:0 2px;font-size:12.5px;gap:5px}}
+.haustabs{display:inline-flex;width:max-content;max-width:100%}.bascule{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+nav button:hover,.fragen button:hover,.bascule button:hover,.haustabs button:hover,.etabs button:hover{color:var(--txt);background:#ffffff08}
+nav button.an,.fragen button.an,.bascule button.an,.bascule [aria-pressed=true],.haustabs button.an,.etabs button.an,.etabs button[aria-selected=true]{color:var(--txt);background:var(--p3);box-shadow:var(--licht),0 1px 3px #0007}
+nav button.an .ico,.fragen button.an .ico,.bascule button.an .ico{color:var(--mode)}
+
+/* ---- Liste: 52 hoch, Zeichen ohne Kasten, eine feine Linie dazwischen ; gewählt = Fläche und ein Strich links ---- */
+.sym,.karte .sym,.zeile .sym{width:22px;height:22px;background:none;border-radius:0}
+.sym .ico,.zeile .sym .ico{width:20px;height:20px}
+.liste{margin:var(--a2) calc(var(--a2)*-1) 0}#fenster .liste{margin:var(--a1) calc(var(--a2)*-1) 0}
+.zeile{position:relative;min-height:52px;padding:var(--a2);gap:var(--a3);border:0;border-radius:var(--r1);line-height:20px}
+.zeile+.zeile:before{content:"";position:absolute;top:0;left:42px;right:var(--a2);height:1px;background:var(--haar)}
+.zeile strong{font-size:14px;font-weight:500;line-height:20px;color:var(--txt)}
+.zeile strong small{color:var(--txt3);line-height:18px;margin-top:1px}
+.zeile .st{font-size:12.5px;font-weight:500;gap:6px}.zeile .st .ico{color:var(--txt3)}
+.zeile.an,.raumz.an,.log.lauf.an,.wahl.an,.ez.auf{background:var(--p3);border-color:transparent;box-shadow:inset 2px 0 0 var(--mode)}
+.raumz{min-height:52px;border:0;border-radius:var(--r1);padding:var(--a2)}.raumz strong{font-size:14px;font-weight:500;line-height:20px}.raumz small{color:var(--txt3)}.raumz .z{font-size:12.5px;font-weight:500}
+.nrb{width:22px;height:22px;border-radius:50%;background:var(--p3);color:var(--txt2);font-size:12.5px;font-weight:600}
+.pl{gap:0}.pl button,.pl.zwei button{border:0;border-radius:var(--r1);min-height:52px;padding:var(--a2);font-size:14px;line-height:20px;box-shadow:0 1px 0 var(--haar)}
+
+/* ---- Eine Fläche auf der Tafel: nie ein Kasten im Kasten ---- */
+.karte,.karte.vor{margin-top:var(--a3);padding:14px var(--a4);gap:14px;border:1px solid var(--haar);border-radius:var(--r2);background:var(--p2);box-shadow:var(--licht)}
+.karte:hover,.karte.vor:hover{background:var(--p3)}
+.karte strong,.karte.vor strong{font-size:15px;line-height:20px;font-weight:600;margin-bottom:2px;color:var(--txt)}
+.karte small{color:var(--txt2)}.karte .pf{color:var(--txt3)}.karte .pf .ico{width:16px;height:16px}
+.wahl,.wahl.simw{margin-top:var(--a2);padding:14px var(--a4);border:1px solid var(--haar);border-radius:var(--r2);background:var(--p2)}
+.wahl:hover{background:var(--p3)}.wahl p,.wahl.simw p{font-size:12.5px;line-height:18px;margin-top:var(--a1)}
+.wahl .kz,.karte .kz,.karte .hinw,.wahl .hinw{border:0;background:none;padding:0}
+
+/* ---- Zustand: ein Punkt und ein Wort, kein farbiger Kasten ---- */
+.chip{padding:0;border:0;background:none;font-size:12.5px;line-height:18px;font-weight:600;gap:var(--a2)}.pkt{width:7px;height:7px}
+.hinw{padding:0;border:0;background:none;gap:10px;font-size:12.5px;line-height:18px;color:var(--txt2)}.hinw .ico{width:16px;height:16px;margin-top:1px}
+
+/* ---- Zahl: die Zahl, darunter was sie heißt ---- */
+.kz4{gap:var(--a4)}.kz,.kz4 .kz{border:0;background:none;padding:0;border-radius:0;min-width:0}
+.kz b,.kz4 .kz b,.gross{font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.4px;overflow-wrap:break-word}
+.kz b.ngl,.kz4 .kz b.ngl{font-size:14px;line-height:28px;letter-spacing:0}
+.kz small{color:var(--txt3)}
+
+/* ---- Auswahl in Pillen: ruhig, die gewählte hell ---- */
+.chips{gap:6px}.chips button,.module button,.staufil button,.efil button{min-height:34px;padding:0 var(--a3);border:1px solid var(--haar);border-radius:99px;background:none;color:var(--txt2);font-size:12.5px;font-weight:500}
+.chips.bzvar button,.bzh .chips button{padding:var(--a2) var(--a3);border-radius:var(--r2)}
+.chips button.an,.chips .an,.module button.an,.staufil button.an,.efil button.an{background:var(--p3);border-color:transparent;color:var(--txt);box-shadow:inset 0 0 0 1px var(--mode)}
+.dinge button,.dinge span,.leutez button,.stuecke button,.gitter button{border:0;border-radius:var(--r1);background:#ffffff08;font-size:12.5px;line-height:18px;font-weight:500}
+.dinge button:hover,.leutez button:hover,.stuecke button:hover,.gitter button:hover{background:var(--p3)}
+.dinge .an,.stuecke .an,.gitter .an{background:var(--p3);box-shadow:inset 2px 0 0 var(--mode)}.gitter button{min-height:52px;padding:var(--a2) var(--a3)}
+
+/* ---- Felder: 44 hoch, der Name darüber, die Hilfe darunter ---- */
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,#suche{min-height:44px;padding:0 var(--a3);border:1px solid var(--haar);border-radius:var(--r2);background:var(--p0);color:var(--txt);font:inherit;font-size:14px}
+textarea{padding:var(--a3)}input::placeholder,textarea::placeholder{color:var(--txt3)}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):hover,select:hover,textarea:hover{border-color:#ffffff29}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(--mode)}
+.haken{min-height:44px;padding:0;font-size:14px;color:var(--txt)}
+@media(max-width:740px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,#suche{font-size:16px}} /* unter 16 vergrößert das iPhone die ganze Seite */
+
+/* ---- Tabelle, Verlauf, Balken ---- */
+.tab{font-size:14px;line-height:20px}.tab td,.tab th{padding:12px var(--a2);border-bottom:1px solid var(--haar)}.tab th{font-size:12.5px;font-weight:500;color:var(--txt3)}
+.log{font-size:14px;line-height:20px;color:var(--txt2)}.log time{font-size:12.5px;font-weight:500;color:var(--txt3)}.log:first-child{color:var(--txt)}
+.balken{font-size:12.5px;line-height:18px}.balken i,.bahnz i{height:4px;background:#ffffff14}
+
+/* ---- Menü: 8 unter seinem Knopf, Zeilen von 44, der Haken rechts. Klasse .aufklapp (dazu .tt für den Gruppentitel, .an für das Gewählte) ---- */
+#ebenen,.aufklapp{padding:var(--a2);border:1px solid var(--haar);border-radius:var(--r3);background:color-mix(in srgb,var(--p1) 96%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--licht),var(--hebe2)}
+#ebenen label,#ebenen button,.aufklapp label,.aufklapp button{display:flex;align-items:center;justify-content:flex-start;gap:var(--a3);width:100%;min-height:44px;padding:0 10px;border:0;border-radius:var(--r2);font-size:14px;font-weight:450;line-height:18px;color:var(--txt);text-align:left}
+#ebenen label:hover,#ebenen button:hover,.aufklapp label:hover,.aufklapp button:hover{background:var(--p3)}
+#ebenen .tt,.aufklapp .tt{padding:var(--a3) 10px 6px;font-size:12.5px;line-height:18px;font-weight:500;letter-spacing:0;color:var(--txt3)}
+.aufklapp .an:after{content:"";width:6px;height:11px;margin:-3px 5px 0 auto;border:solid var(--mode);border-width:0 2px 2px 0;transform:rotate(45deg);flex:none}
+#ebenen button .ico,.aufklapp button .ico{color:var(--txt3)}
+
+/* ---- Fenster, und am Telefon das Blatt von unten (.feuille auf dem Fenster) ---- */
+#fenster{padding:var(--a5);border:1px solid var(--haar);border-radius:var(--r3);background:var(--p1);box-shadow:var(--licht),var(--hebe2)}
+#fenster::backdrop{background:#02080ed0}#fenster p{margin:var(--a2) 0 var(--a3)}#fenster .grp,.grp{margin:var(--a5) 0 var(--a1)}
+@media(max-width:740px){#fenster{padding:var(--a4)}
+#fenster.feuille,.feuille{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:88dvh;margin:0;overflow:auto;border-radius:var(--r3) var(--r3) 0 0;border-width:1px 0 0;padding-top:28px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.feuille:before{content:"";position:absolute;top:10px;left:calc(50% - 18px);width:36px;height:4px;border-radius:99px;background:#ffffff2e}}
+#toast,#toast.x,#toast.w{padding:var(--a3) var(--a4);border:1px solid var(--haar);border-radius:var(--r2);background:var(--p3);color:var(--txt);font-size:14px;box-shadow:var(--licht),var(--hebe2)}#toast button{color:var(--mode)}
+
+/* ---- Bewegung: 180 ms, nur Deckkraft und wenige Pixel ---- */
+@keyframes grundAuf{from{opacity:0;transform:translateY(6px)}}
+#ebenen:not([hidden]),.aufklapp:not([hidden]),#fenster[open]{animation:grundAuf .18s cubic-bezier(.2,.8,.2,1) both}
+.ruhig *,.ruhig~#fenster{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

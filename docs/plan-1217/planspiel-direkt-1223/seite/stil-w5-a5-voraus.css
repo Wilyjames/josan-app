@@ -2,27 +2,27 @@
 
 /* ---- Karten und Zeitleiste: unter dem Namen steht der letzte Tag ---- */
 .vhk-k em{text-align:right}
-.vhk-k em small{display:block;font-size:11px;font-weight:500;color:#a9bfd0;line-height:1.3}
-#zeit.zvor .marken button small{display:block;font-size:9.500px;font-weight:500;line-height:1.15;color:#8fa5b6;letter-spacing:0}
+.vhk-k em small{display:block;font-size:12.5px;font-weight:500;color:var(--txt2);line-height:1.3}
+#zeit.zvor .marken button small{display:block;font-size:9.500px;font-weight:500;line-height:1.15;color:var(--txt3);letter-spacing:0}
 #zeit.zvor .marken button.an small{color:inherit;opacity:.85}
 @media(max-width:740px){#zeit.zvor .marken button small{display:none}}
 
 /* ---- Vorhersage gegen Ist: Fenster, seine Tage, die Genauigkeit, vier Zahlen ---- */
 .fragen.zrf{margin-top:12px}
 .fragen.zrf button{min-height:48px}
-.fragen.zrf button small{font-size:11px;white-space:nowrap}
-.zfenZ{margin:9px 0 0;font-size:12.500px;line-height:1.45;color:#a9bfd0}
-.zfenZ b{color:#eef7ff;font-weight:620}
-.zGenau{margin:9px 0 0;padding:9px 11px;border-left:3px solid var(--soft);border-radius:0 9px 9px 0;background:#0b1a2a;font-size:13px;line-height:1.48;color:#c3d5e3}
-.zGenau b{color:#fff;font-weight:640}
-.zGenau.g-wenig{border-left-color:var(--gelb)}
-.zGenau.g-gemessen{border-left-color:var(--mint)}
+.fragen.zrf button small{font-size:12.5px;white-space:nowrap}
+.zfenZ{margin:9px 0 0;font-size:12.5px;line-height:1.45;color:var(--txt2)}
+.zfenZ b{color:var(--txt);font-weight:620}
+.zGenau{margin:9px 0 0;padding:9px 11px;border-left:3px solid var(--soft);border-radius:0 var(--r1) var(--r1) 0;background:var(--p2);font-size:12.5px;line-height:1.48;color:var(--txt)}
+.zGenau b{color:var(--txt);font-weight:640}
+.zGenau.g-wenig{border-left-color:var(--haar)}
+.zGenau.g-gemessen{border-left-color:var(--haar)}
 .kz4.zvier{margin-top:10px}
 .kz4.zvier .kz{min-width:0;border-left:3px solid var(--t)}
 .kz4.zvier .kz b{font-variant-numeric:tabular-nums}
-.kz4.zvier .kz b.ngl{font-size:13px;line-height:1.7}
-.kz4.zvier .kz small{display:block;line-height:1.3;color:#c3d5e3;overflow-wrap:break-word}
-.kz4.zvier .kz small span{display:block;margin-top:2px;font-size:11px;color:#8fa5b6}
+.kz4.zvier .kz b.ngl{font-size:12.5px;line-height:1.7}
+.kz4.zvier .kz small{display:block;line-height:1.3;color:var(--txt);overflow-wrap:break-word}
+.kz4.zvier .kz small span{display:block;margin-top:2px;font-size:12.5px;color:var(--txt3)}
 #zDamals{margin-top:10px}
 
 /* ---- alles Weitere zugeklappt ---- */
@@ -32,10 +32,10 @@
 
 /* ---- eine abgegebene Vorhersage: bleibt stehen, auch wenn sie abgelaufen ist ---- */
 .zab{border-left:3px solid var(--gelb)}
-.zab[data-stand="abgelaufen"]{border-left-color:var(--mint)}
+.zab[data-stand="abgelaufen"]{border-left-color:var(--haar)}
 .zab .split{align-items:baseline;gap:10px}
-.zab .split b{font-size:13px}
-.zabS{font-style:normal;font-size:11.500px;font-weight:600;color:var(--gelb);text-align:right}
+.zab .split b{font-size:12.5px}
+.zabS{font-style:normal;font-size:12.5px;font-weight:600;color:var(--gelb);text-align:right}
 .zab[data-stand="abgelaufen"] .zabS{color:var(--mint)}
 .zabT{margin-top:6px}
 .breit .tab.zabT{min-width:0;width:100%}
@@ -44,4 +44,4 @@
 .zabT .ngl{display:inline-block;line-height:1.2}
 .zabT td{vertical-align:baseline}
 .zabB{margin-top:4px}
-.zableer{margin:8px 0 0;font-size:13px;color:#c3d5e3}
+.zableer{margin:8px 0 0;font-size:12.5px;color:var(--txt)}
