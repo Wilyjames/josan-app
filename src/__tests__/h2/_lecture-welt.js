@@ -16,7 +16,7 @@ export const DB = (globalThis.__H2_LECTURE_DB ||= {
 export const uhrAm = () => new Date(Date.UTC(2026, 10, 6, 9, 0, DB.uhr++)).toISOString();
 export function dbLeeren() {
   DB.rows.clear(); DB.allers.length = 0; DB.rpc.length = 0; DB.abos.length = 0;
-  DB.lesenFaellt.clear(); DB.verborgen.clear(); DB.teile.clear(); DB.schreibenFaellt = false;
+  DB.lesenFaellt.clear(); DB.verborgen.clear(); DB.teile.clear(); DB.schreibenFaellt = false; DB.konfigFaellt = false;
 }
 const spalten = (sel, r, key) => {
   const o = {};
@@ -27,6 +27,7 @@ function abfrage(tabelle) {
   const st = { op: "select", sel: "", eq: {}, is: {}, in: null, p: null };
   const lauf = async (einzeln) => {
     await Promise.resolve();
+    if (tabelle === "app_config" && DB.konfigFaellt) return { data: null, status: 503, error: { code: "", message: "Störung (H2-Doublure)" } };
     if (tabelle !== "app_state") return { data: einzeln ? null : [], error: null, status: 200 };
     DB.allers.push({ op: st.op, sel: st.sel, eq: { ...st.eq }, p: st.p });
     if (st.op === "select") {

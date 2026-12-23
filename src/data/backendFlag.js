@@ -59,8 +59,8 @@ function ladeKonfig() {
       // R3.3 · Perf P2 : `kv_spiegel` vient dans la MÊME lecture — le
       // rapprochement à la lecture suit l'état des copies serveur
       // (quellenRegister.abgleichBeimLesen), sans aller-retour de plus.
-      const { data, error, status } = await supabase.from("app_config")
-        .select("key,value").in("key", ["read_from", "kv_spiegel", "kollision_spur", "schreib_quittung"]);   // 29.10 : + le Schalter de la Kollisions-Spur, même lecture ; 30.10 K3-GPT-S03 : + celui de la Schreib-Quittung
+      const { data, error, status } = await mitFrist(supabase.from("app_config")
+        .select("key,value").in("key", ["read_from", "kv_spiegel", "kollision_spur", "schreib_quittung"]));   // 29.10 : + le Schalter de la Kollisions-Spur, même lecture ; 30.10 K3-GPT-S03 : + celui de la Schreib-Quittung
       // n°339 — BALAYAGE DE FAMILLE : `error` n'était même pas destructuré.
       // Cette lecture repart toutes les 5 minutes ; sur une session morte
       // elle échouait en silence et l'app se rabattait sur 'kv' — la bonne
@@ -68,12 +68,12 @@ function ladeKonfig() {
       const tot = istSitzungTot(error, status); if (tot) sitzungTotMelden();
       if (error || !Array.isArray(data)) { if (!konfig) konfigSetzen(null); return tot; }   // L-REFUS-6 · T-03 (11.11) : une relecture TOMBÉE (réseau, 5xx) garde la carte déjà lue — sinon 5 min en « kv » en pleine session (lecture ET écriture changent de chemin)   // 30.10 K1-ABGEMELDET-POLL : `true` (401) arrête la relecture, cf. ./sitzungsPoll.js
       const zeile = (k) => data.find((z) => z && z.key === k);
-      konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);   schalterMerken((zeile("read_from") && zeile("read_from").value) || null); bootSchalterMerken((zeile("read_from") && zeile("read_from").value) || null);   // off-l-03 ③ : la dernière valeur LUE des interrupteurs « hors ligne » reste sur l'appareil
+      konfigGeantwortet = true; konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);   schalterMerken((zeile("read_from") && zeile("read_from").value) || null); bootSchalterMerken((zeile("read_from") && zeile("read_from").value) || null);   // off-l-03 ③ : la dernière valeur LUE des interrupteurs « hors ligne » reste sur l'appareil
       spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null); kollisionSpurSetzen(zeile("kollision_spur") ? zeile("kollision_spur").value : null); schreibQuittungTeamSetzen(zeile("schreib_quittung") ? zeile("schreib_quittung").value : null); return data;   // Vereinigung (K3-QCM-2, Nachzug auf r363.3m) : der Schalter der Schreibquittung vom Train UND das `return data` der Welle — die Boot-Lesung gibt ihre Zeilen weiter (appConfigZeilen, R5)
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
   // 30.10 K1-ABGEMELDET-POLL (Deploy 22:22Z) : sans session, ni lecture ni minuterie ; 401 ou SIGNED_OUT → arrêt ; SIGNED_IN/TOKEN_REFRESHED → reprise. Connecté : comme avant.
-  try { const lesenUndMerken = (darf) => { konfigLesung = lesen(darf); if (!ersteLesung) ersteLesung = konfigLesung; lesungMerken(konfigLesung); return konfigLesung; }; const poll = sitzungsPoll({ lesen: lesenUndMerken, ms: 5 * 60 * 1000 }); poll.starten(); } catch { /* hors navigateur */ }   // Vereinigung (K3-TRAIN-2, Auflage B/7) : der Takt der Abmeldung UND die Boot-Lesung der Welle — `konfigLesung` haelt die Zusage der Lesung, die der Takt ohnehin fuehrt, damit `appConfigZeilen` sie einmal weitergeben kann
+  try { const lesenUndMerken = (darf) => { if (lesungLaeuft) return lesungLaeuft; konfigLesung = lesen(darf); lesungBegleiten(konfigLesung); if (!ersteLesung) ersteLesung = konfigLesung; lesungMerken(konfigLesung); return konfigLesung; }; const poll = sitzungsPoll({ lesen: lesenUndMerken, ms: 5 * 60 * 1000 }); karteNochmal = () => lesenUndMerken(poll.darf); poll.starten(); } catch { /* hors navigateur */ }   // Vereinigung (K3-TRAIN-2, Auflage B/7) : der Takt der Abmeldung UND die Boot-Lesung der Welle — `konfigLesung` haelt die Zusage der Lesung, die der Takt ohnehin fuehrt, damit `appConfigZeilen` sie einmal weitergeben kann
 } /** K4-WELLE : les lignes de la lecture groupée du démarrage (read_from, kv_spiegel, kollision_spur), ou undefined (pas de mode équipe, lecture tombée) — la planung les reprend au lieu de relire read_from. */ export async function appConfigZeilen() { ladeKonfig(); const p = konfigLesung; konfigLesung = null; const z = await p; return Array.isArray(z) ? z : undefined; }   // R5 (K4-PRÜFER-W) : la lecture du démarrage sert UNE fois ; un nouvel essai de la planung relit lui-même
 
 // ---------------------------------------------------------------------------
@@ -259,7 +259,7 @@ export function dateienModus(key) {
   return w === "dual" || w === "storage" ? w : "kv";
 }
 // 28.10.2026 · EXT-33 A04 — toute nouvelle carte `read_from` passe ici : si elle diffère de la précédente, le cache TanStack est vidé (data/queryClient.js cacheQuelle).
-function konfigSetzen(neu) { konfig = neu; if (neu) letzteKarte = neu; cacheQuelle(neu); offlineSensibelSetzen(neu ? neu.offline_sensibel : null); fehlerZaehlerSetzen(neu ? neu["diag:fehler_zaehler"] : null); vernetzungKarteGekommen(neu); autopilotKarteGekommen(neu); }   // perf-0311 : la dernière carte LUE reste connue (konfigZuletzt)
+function konfigSetzen(neu) { konfig = neu; if (neu) letzteKarte = neu; cacheQuelle(neu); offlineSensibelSetzen(neu ? neu.offline_sensibel : null); fehlerZaehlerSetzen(neu ? neu["diag:fehler_zaehler"] : null); if (neu || konfigGeantwortet) automatikKarteGekommen(); vernetzungKarteGekommen(neu); autopilotKarteGekommen(neu); }   // perf-0311 : la dernière carte LUE reste connue (konfigZuletzt)
 
 /** EXT-32 (28.10.2026, audit P10/P11) — le bilan des fils de chat (boîte des
  *  Abteilungen, badge de non-lus) calculé au SERVEUR (rpc chat_faden_bilanz,
@@ -413,3 +413,31 @@ export function schalterAnGemerkt(domain) {
 } import { datesSchalterLeserSetzen } from "../lib/dates.js"; datesSchalterLeserSetzen(schalterAn); import { lohnEntscheideQuelle } from "../lib/lohnEntscheide1111.js"; lohnEntscheideQuelle(schalterAn); import { lohnGruppeQuelleSetzen } from "../modules/lohn/lohnGruppeQuelle.js"; lohnGruppeQuelleSetzen(schalterAn);   /* n°1047 (M3.w10e) : lohn:gruppe_maid_1122 lu par `schalterAn` à chaque question, comme avant ; lohnGruppeMaId.js reste hors de src/data (t40) */   import { netzTotSchalterSetzen } from "./netzTot.js"; netzTotSchalterSetzen((k) => schalterAnGemerkt(k)); import { leseRepriseSchalterSetzen } from "./leseReprise.js"; leseRepriseSchalterSetzen((k) => schalterAn(k));   /* n°202 : netz:lese_reprise_einmal_1123, lu dans la carte (AUS par défaut) */   import { speicherRaeumenSchalterSetzen } from "../lib/sitzungsmagazin.js"; speicherRaeumenSchalterSetzen((k) => schalterAnGemerkt(k));   import { ausstandVerfallSchalterSetzen } from "./ausstandVerfall.js"; ausstandVerfallSchalterSetzen((k) => schalterAnGemerkt(k));   // 11.11.2026 · ENTSCHEIDE DES INHABERS (m2/lohn-entscheide-1111) : die Schalter `lohn:entscheide_1111_*` (src/lib/lohnEntscheide1111.js, rein) lesen `read_from` über `schalterAn` — nur "an" schaltet EIN ; Fiche docs/schalter/lohn-entscheide-1111.md // G4 (PR-off-l-03 suite) : le signal « reseau mort » (src/data/netzTot.js) lit start_wache_netz_tot par la MEMOIRE DE L'APPAREIL — hors ligne la carte des interrupteurs ne se lit pas, et c'est la qu'il sert ; fiche docs/schalter/start_wache_netz_tot.md // C5 : le vide-miroirs du magasin de session lit anmeldung:speicher_voll_raeumen par la memoire de l'appareil (AUS par defaut) // G5 : les saisies hors ligne trop vieilles lisent offline:ausstand_verfall par la memoire de l'appareil (AUS par defaut)
 // HOTFIX 15.11.2026 (lenteur, profil CPU du Wochenplan : 363 ms sur 678 dans readFromKarte) — la copie de la carte se fait UNE fois par carte lue, pas à chaque question. Rendue GELÉE : personne ne peut modifier la carte d’un autre lecteur ; une nouvelle carte (konfigSetzen) donne une nouvelle copie.
 function karteKopie(k) { if (karteKopie.von !== k) { karteKopie.von = k; karteKopie.fest = Object.freeze({ ...k }); } return karteKopie.fest; }
+// 23.12.2026 · C4-ABNAHME-3 (app_config en 503) — une clé non lue n'est pas une clé éteinte : tant que la première carte
+// est attendue, aucun automate n'écrit (lib/automatikTor.js) ; l'arrivée de la carte (konfigSetzen) les relance.
+import { automatikTorLeserSetzen, automatikKarteGekommen } from "../lib/automatikTor.js"; automatikTorLeserSetzen(() => { ladeKonfig(); return konfigGeantwortet || !konfigAusstehend(); });
+/** « app_config a répondu », même sans ligne `read_from` : une réponse vide est une lecture (toutes les clés éteintes), une panne n'en est pas une. */
+let konfigGeantwortet = false; export function konfigHatGeantwortet() { return konfigGeantwortet || !!konfig; }
+// 23.12.2026 · C4-ABNAHME-3 — DIE KARTE BALD NOCH EINMAL. Fällt die erste Lesung, kam die nächste erst nach 5 min : so lange liefen die Gesten einer
+// Person über den alten Weg, und die Automaten standen still. Solange app_config noch NIE geantwortet hat, wird deshalb neu gelesen : nach 15 s, dann alle
+// 30 s, ab dem neunten Versuch alle 60 s, bis app_config antwortet ; sofort, wenn das Netz zurückkommt ; und sofort, wenn ein Schirm neu entsteht, der auf die Karte
+// wartet (« Erneut versuchen » lässt die App neu entstehen). Nie zwei Lesungen zugleich, nie nach einem 401, ohne Sitzung geht kein Request hinaus (poll.darf).
+import { automatikNachfragenSetzen } from "../lib/automatikTor.js"; automatikNachfragenSetzen(() => karteNachholen());
+let karteNochmal = null; let lesungLaeuft = null; let lesungEnde = 0; let lesung401 = false; let baldZahl = 0; let baldUhr = null; let netzHoert = false;
+/** Eine stumme Lesung hält die nächste nicht auf : nach 30 s gilt sie als gefallen. */
+function mitFrist(frage) { return frage && typeof frage.abortSignal === "function" && typeof AbortSignal !== "undefined" && AbortSignal.timeout ? frage.abortSignal(AbortSignal.timeout(30_000)) : frage; }
+function lesungBegleiten(p) {
+  if (!netzHoert && typeof window.addEventListener === "function") { netzHoert = true; window.addEventListener("online", () => { baldZahl = 0; lesungEnde = 0; karteNachholen(); }); }
+  lesungLaeuft = p; p.then((r) => r, () => undefined).then((r) => {
+    lesungLaeuft = null; lesungEnde = Date.now(); lesung401 = r === true;
+    if (konfigHatGeantwortet() || r === true || r === "aus" || baldUhr) return;
+    baldUhr = setTimeout(() => { baldUhr = null; if (!konfigHatGeantwortet() && !lesungLaeuft && karteNochmal) karteNochmal(); }, !baldZahl ? 15_000 : baldZahl < 8 ? 30_000 : 60_000); baldZahl += 1;
+  });
+}
+/** Jetzt noch einmal lesen, wenn app_config noch nie geantwortet hat (sonst nichts). Höchstens alle 3 s. */
+export function karteNachholen() {
+  if (!karteNochmal || konfigHatGeantwortet() || lesungLaeuft || lesung401 || Date.now() - lesungEnde < 3000) return;
+  if (baldUhr) { clearTimeout(baldUhr); baldUhr = null; } karteNochmal();
+}
+/** « Gefragt, und app_config hat noch nie geantwortet ». Anders als konfigAusstehend() : eine Antwort ohne Zeile read_from ist eine Antwort. */
+export function karteFehlt() { return konfigAusstehend() && !konfigHatGeantwortet(); }
