@@ -41,7 +41,7 @@ import { sakraKanalMitglieder, istKanalRolle,
   kanalSichtFuerLeser } from "./kanal.js";
 import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js"; import { zuruecknehmenAn, darfZuruecknehmen } from "./kanalRepository.js";   // T49
 import { subscribeBroadcast } from "../../data/broadcast.js";
-import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnungZuordnenMitPlan, rechnungImPlanSetzen, tagDerBox, schonZugeordnetAuf } from "./rechnungInsPlan.js";
+import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnungZuordnenMitPlan, rechnungImPlanSetzen, tagDerBox, schonZugeordnetAuf } from "./rechnungInsPlan.js"; import { reOhneLnText } from "./rechnungLnPflicht.js";   // C2-ROLLEN16 (23.12)
 
 /** Ce qui reste à faire en LN pour CE salarié — le même compte que la
  *  bilan de son écran Anträge (lnOffenFuerMa). `null` tant que rien n'est lu. */
@@ -863,7 +863,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         toast && toast(tt("Keine Berechtigung"), "err");
         return null;
       }
-      const zu = await lnMonatVerriegeltFuer(e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null, e.key);
+      const zu = await lnMonatVerriegeltFuer(e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null, e.key) || (on ? tt(reOhneLnText(e) || "") : "");
       if (zu) { toast && toast(zu, "err"); return null; }
       setHaken(e, "re", on); if (on) lnAbrechenbarErledigt([e.key, e.gedecktVon]);   // L3 v2 (3) : la RE posée éteint « abrechenbar »
       await logEreignis({ aktion: "re_gesetzt", akteur: ref.current.akteur, ref: e.key, details: { baustelle: e.title, on } });

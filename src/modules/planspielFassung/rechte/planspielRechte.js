@@ -20,11 +20,12 @@ export const UNGELESEN = "Dein Recht ist gerade nicht gelesen. Nichts wurde gesc
 /** Le profil connecté, jamais celui que la page montre. */
 export const werJetzt = () => (verlaufAkteur() || {}).drole || null;
 
-/** RECHTE.planspiel, le même objet que la page reçoit. Sans « lesen », rien d'autre ne vaut ; « tief » ne se donne à personne. */
+/** RECHTE.planspiel, le même objet que la page reçoit. Sans « lesen », rien d'autre ne vaut ; « tief » est à l'Administrator et ne se donne à personne (le serveur le refuse aussi). */
 export function planspielRechte(profil = werJetzt(), recht = hatRecht) {
   const hat = (n) => { try { return !!profil && recht(`planspiel.${n}`, profil, STANDARD[n]) === true; } catch { return false; } };
+  if (profil === "master") return { lesen: true, simulieren: true, einstellen: true, tief: true };   // l'Administrator a toujours les quatre, comme au serveur (planspiel_darf_fuer)
   const lesen = hat("lesen") && STANDARD.lesen.includes(profil);   // un Mitarbeiter garde sa version en texte
-  return { lesen, simulieren: lesen && hat("simulieren"), einstellen: lesen && hat("einstellen"), tief: lesen && profil === "master" && hat("tief") };
+  return { lesen, simulieren: lesen && hat("simulieren"), einstellen: lesen && hat("einstellen"), tief: false };
 }
 export const darfPlanspiel = (was, profil) => planspielRechte(profil)[was] === true;
 

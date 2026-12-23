@@ -20,11 +20,11 @@ describe("Vier Rechte", () => {
     for (const p of ["mitarbeiter", "sakra", null, "", "x"]) expect(planspielRechte(p), String(p)).toEqual(R(false, false, false, false));
   });
   it("der Server kennt sie: nur seine Tabelle gilt ; tief bekommt niemand außer dem Administrator", () => {
-    tisch(["verwaltung", "lesen"], ["verwaltung", "einstellen"], ["verwaltung", "tief"], ["geschaeftsfuehrung", "lesen"], ["administrator", "lesen"], ["administrator", "tief"], ["qualitaetsmanagement", "simulieren"], ["mitarbeiter", "lesen"], ["mitarbeiter", "simulieren"]);
-    expect(planspielRechte("verwaltung")).toEqual(R(true, false, true, false)); expect(planspielRechte("chefin")).toEqual(R(true, false, false, false)); expect(planspielRechte("master")).toEqual(R(true, false, false, true));
+    tisch(["verwaltung", "lesen"], ["verwaltung", "einstellen"], ["verwaltung", "tief"], ["geschaeftsfuehrung", "lesen"], ["qualitaetsmanagement", "simulieren"], ["mitarbeiter", "lesen"], ["mitarbeiter", "simulieren"]);
+    expect(planspielRechte("verwaltung")).toEqual(R(true, false, true, false)); expect(planspielRechte("chefin")).toEqual(R(true, false, false, false)); expect(planspielRechte("master"), "der Administrator hat immer alle").toEqual(R(true, true, true, true));
     expect(planspielRechte("qm"), "ohne lesen gilt nichts").toEqual(R(false, false, false, false)); expect(planspielRechte("mitarbeiter")).toEqual(R(false, false, false, false));
   });
-  it("ein Fehler beim Prüfen öffnet nichts", () => { expect(planspielRechte("master", () => { throw new Error("x"); })).toEqual(R(false, false, false, false)); });
+  it("ein Fehler beim Prüfen öffnet nichts", () => { expect(planspielRechte("chefin", () => { throw new Error("x"); })).toEqual(R(false, false, false, false)); });
 });
 
 describe("Im Moment des Handgriffs", () => {

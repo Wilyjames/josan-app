@@ -17,7 +17,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { readFromKarte } from "../../data/backendFlag.js";
-import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
+import { rechtOderStandard, serverSagtNein } from "../../lib/rechteSpeicher.js"; import { kontoProfile } from "../../lib/lohnKontoProfile.js"; import { verlaufAkteur } from "../../lib/akteurKarte.js";
 
 export const RADAR_SCHALTER = "smart.radar_lage";
 /** Les six profils du plan CH6 : le STANDARD du droit réglable
@@ -47,8 +47,9 @@ export function radarPunkte(probe) {
 /** Range la probe qui vient d'être calculée. AUS : ne fait rien (`undefined`).
  *  EIN : la réponse du serveur, ou `null` s'il a refusé (profil hors des six,
  *  réseau) — l'Akte n'en change pas, elle a déjà montré la probe. */
-export async function radarAblegen(probe, { rpc = echtesRpc, karte = null } = {}) {
+export async function radarAblegen(probe, { rpc = echtesRpc, karte = null, drole = (verlaufAkteur() || {}).drole || null } = {}) {
   if (!radarAn(karte)) return undefined;
+  if (drole && serverSagtNein([RADAR_RECHT], kontoProfile(drole))) return undefined;   // C2-ROLLEN16 (23.12) : sans le droit (Einsatzleiter …) le serveur dit 403 à chaque Audit-Probe — la demande ne part plus
   const ziel = (probe && probe.ziel) || {};
   try {
     return await rpc("audit_probe_ablegen", {
