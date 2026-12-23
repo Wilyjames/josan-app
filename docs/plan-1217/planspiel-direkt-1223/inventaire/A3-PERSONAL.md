@@ -170,3 +170,17 @@ Sans clé, puisqu'elles sont tranchées. Aucune migration.
 ## Anträge, à l'écran, avec la base neuve
 360, 390, 768, 1024, 1440, 1906, clair et sombre ; Verwaltung, Teamleitung, Einsatzleitung. Rien ne dépasse, aucune carte à côté d'une rangée de boutons, 0 erreur.
 **Pour CSS-TELEFON :** de 360 à 768, les zones tactiles de « → ablehnen » et « → genehmigen » (`.antrag-btns .linkbtn`) se recouvrent de quelques points ; un doigt peut toucher la mauvaise. L'écart de 6 est écrit dans App.jsx.
+
+## Soir du 23.12., suite (`c4/app-a3-personal-1223`, réuni avec `c4/app-gesamt-1223` @ 367ea6fcb8e)
+
+| Trouvé | Corrigé |
+|---|---|
+| La corbeille d'une pièce médicale s'affichait aussi à qui ne peut pas écrire | même garde que « Speichern » ; « Öffnen » reste |
+| Verbandbuch : « Nur Verwaltung und Lohn sehen diese Liste », faux | la phrase nomme les quatre profils qui la lisent |
+| PSA : avant la lecture des droits, la direction n'était pas reconnue (noms du serveur au lieu de ceux de l'écran) | bons noms, les mêmes trois profils que la production |
+| Stammdaten montrait « ohne_funktion », un nom de code | « ohne Funktion » |
+| Un test rouge du Verbandbuch, que j'avais classé « déjà rouge avant » | il venait de mon lot 3 (date obligatoire) ; l'écran était juste, le test est mis à jour |
+
+**Écrans relus**, 13 écrans, 14 profils, 360 à 1906 (toutes les largeurs pas pour tous) : rien ne dépasse, aucun « NaN » ni « undefined ». À 768, des boutons de l'en-tête font 40 au lieu de 44 : ligne pour CSS-TELEFON.
+
+**Grande série** : arrêtée à 8 parts sur 60 (13 417 verts, 20 fichiers avec un rouge, pas encore triés), parce que la tête changeait. À rejouer sur la version finale.
