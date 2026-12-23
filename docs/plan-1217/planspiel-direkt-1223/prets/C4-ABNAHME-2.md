@@ -2,7 +2,7 @@
 
 EN COURS · épreuves prêtes et ROUGES sur la page d'aujourd'hui · c4/direkt-abnahme2-1223 @ 92e8aae217b (base 339836e4ede)
 
-**Vu où :** la page `seite/` (V2 · 23.12.2026 01:52 · fcbe71cf) montée avec le `muster` anonyme, 1440 et 390. PAS dans l'app montée en direct : elle n'existe pas encore.
+**Vu où :** la page `seite/` (V2 · 23.12.2026 01:52 · fcbe71cf) montée avec le `muster` anonyme, 1440 et 390. **Rejoué sur la page V2 · 23.12.2026 02:03 · 446beaf5 : mêmes résultats, 2/10 et 2/8.** PAS dans l'app montée en direct : elle n'existe pas encore.
 
 ## Ce qui est faux aujourd'hui
 
@@ -10,6 +10,8 @@ EN COURS · épreuves prêtes et ROUGES sur la page d'aujourd'hui · c4/direkt-a
 |---|---|---|
 | Visite de référence, `abfahrt.mjs` | 2/10 verts (seul le témoin « tout est réuni », aux deux tailles) | Lit manquant, véhicule bloqué, trajet inconnu, et même le muster tel quel : l'équipe part, arrive, et les heures montent |
 | Übernehmen → Zusage → Abfahrt, `abfahrt-uebernahme.mjs` | 2/8 verts (seul le témoin) | Lit pas attribué, véhicule pas confirmé, trajet inconnu : le bouton donne « Abgefahren, rechtzeitig » |
+
+**À attribuer (COORD4, COORD2) :** la cause 1 est chez K8 et COORD2 ; la cause 2, `nehmen.js`, n'est nommée dans aucune ligne du contrat.
 
 Deux causes, dans deux fichiers :
 1. `seite/bezug.js` : les étapes « Abfahrt » et « Ankunft » suivent seulement l'horloge de la visite, jamais les conditions.
