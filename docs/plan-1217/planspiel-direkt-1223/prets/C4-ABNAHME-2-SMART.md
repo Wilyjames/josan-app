@@ -1,3 +1,30 @@
+# C4-ABNAHME-2 · réception de l'ordre 2 : cinquième réunion
+
+**VERDICT : PAS BON, trois choses restent.** Tête jugée : `c4/zwilling-smart-tete-1223` @ **c3b02919a46** (la plus neuve : elle contient 6b01803a7a9 demandé par COORD4, et S2 lot 13). Outils et chiffres : `c4/smart-josan-abnahme-1223` @ 4638017e98d.
+
+## Ce qui reste
+1. **S5 / Z0 · « Was ist heute meins? » : cause trouvée, facile à rejouer** (`zahl-stabil.mjs`). Geschäftsführung, une seule session : **3 Sachen** au début, encore 3 après Lage, Entscheidungen et Mein Zwilling ; **103 après avoir ouvert l'écran Plan** (« von dir » 1 → 6, « dringend » 1 → 72), et cela reste. « Was brennt heute? » : 7 / 14 au début, **9 / 20 après Lohn (automatisch)**. La Lage ne compte donc que ce que d'autres écrans ont déjà chargé. Attendu : lire soi-même, ou dire « noch nicht alles gelesen ».
+2. **S6 / A6 · Prüfassistent**, réparation pas encore dans cette tête : « Alle Schichten sind bestätigt » ; « 1 Schicht ohne Ist-Zeiten » alors que Josan en compte 9 au même moment de la journée.
+3. **S7 / S6 · 325 BÜP du 24.12. à Testdorf BÜ : la règle est maintenant la même** (proposé avec « kein Nachweis erfasst, bitte bestätigen »), **mais pas les noms.** Josan, Ausfall : Ida Fantasius, Sverre Morgental. Planungsassistent, Ersatz : Kira Vorlage, puis Lasse, Mila, Oda. Josan, « Wer kann … übernehmen? » : personne avec cette fonction, 11 personnes libres sans elle. Attendu : la même liste, dans le même ordre.
+
+## Bon
+| Essai | Résultat |
+|---|---|
+| Tausch | Bruno / Cleo est maintenant **permis**, par Josan et par le Planungsassistent : les deux disent la même chose. L'ancien refus (« alle Personen werden für andere Schichten gebraucht ») est tombé avec la règle unique du lot 13. Écrit après le Ja, repris par Rückgängig. Enno / Linus et Gesa / Bruno : pareil |
+| Pendant la vérification du Tausch | pas de Ja tant que « wird geprüft » est affiché |
+| Werkstatt | averti avant le Ja |
+| « Fülle die offenen Posten » | la phrase passe au plan, rien d'écrit |
+| Ist-Zeiten sans compte | dit avant le Ja que les comptes ne sont pas lus ; les noms viennent après |
+| 44 questions, Geschäftsführung | 41 bonnes, 3 écarts Josan / ville (abwesend 3 / 2, unbestätigt 4 / 1, Mindestbestand 3 / 2), 0 moins bonne |
+| LN | un seul compte : « 16 offen, 2 davon fehlen, 1 abgelehnt, 13 heute oder später fällig », 6 Baustellen |
+| Heures en danger | Josan : « Ab jetzt 135 Std. » ; l'affichage de la ville n'a pas été relu |
+
+« Was brennt heute? », 2 chez l'Administrator et 7 chez la Geschäftsführung : COORD4 dit que c'est voulu, l'Administrator n'entend que les cas qui le nomment. La phrase affichée ici ne le dit pas encore (« 2 Fälle sind blockiert »).
+Reste chez S1 : deux Treffpunkte pour le 24.12. (« Treffpunkt Musterstadt Gbf », « Treffpunkt Lager Musterstadt »).
+**Non rejoué sur cette tête** : clés éteintes, mode sombre, autres profils du bureau.
+
+---
+
 # C4-ABNAHME-2 · réception de l'ordre 2 : quatrième réunion (S2 lot 12, S1 Mitarbeiter)
 
 **VERDICT DE L'ORDRE 2 : PAS BON, il manque trois choses** (liste juste dessous). Tête jugée : `c4/zwilling-smart-tete-1223` @ **530ee9ebaed**, avec a23462a8efa (S2) et bb2e8f80ba8 (S1). Outils et chiffres : `c4/smart-josan-abnahme-1223` @ d661022b2e8.
