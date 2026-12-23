@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgemeinschaft/repository.js"; import { useMitHandfahrten } from "../../fahrgemeinschaft/handfahrtenHeute1223.js";
-import { fgDerSchicht } from "../logic.js"; import { absageWeiterAn, eigeneAbsageWeiterText } from "../../fahrgemeinschaft/absageWeiter.js"; const KOMMEN_LAEUFT = new Set();   // rev-maheute 1 : « Ich komme » en cours, par Fahrgemeinschaft — un double tap n'envoie qu'une fois
+import { fgDerSchicht } from "../logic.js"; import { tagDe } from "../../fahrgemeinschaft/fgTueren1111.js"; import { absageWeiterAn, eigeneAbsageWeiterText } from "../../fahrgemeinschaft/absageWeiter.js"; const KOMMEN_LAEUFT = new Set();   // rev-maheute 1 : « Ich komme » en cours, par Fahrgemeinschaft — un double tap n'envoie qu'une fois
 
 export default function SchichtFahrgemeinschaft({ me, name, datum, baustelle, toast, nurLesen = false }) {
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
@@ -29,7 +29,7 @@ export default function SchichtFahrgemeinschaft({ me, name, datum, baustelle, to
   };
   const absagen = async () => {
     if (nurLesen) return sperre();
-    const a = await frage({ titel: tt("Nicht mitfahren?"), text: `${f.fg.baustelle || "—"} · ${f.fg.datum || ""}`,
+    const a = await frage({ titel: tt("Nicht mitfahren?"), text: `${f.fg.baustelle || "—"} · ${tagDe(f.fg.datum)}`,
       details: tt("Die Fahrgemeinschaft geht danach auf „Problem“ — die Schicht selbst bleibt bestehen."),
       eingabe: { label: tt("Warum kannst du nicht mitfahren? (Pflicht — die Planung organisiert neu)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Absagen") });
     if (!a || !a.ok || !String(a.text || "").trim()) return;
@@ -38,7 +38,7 @@ export default function SchichtFahrgemeinschaft({ me, name, datum, baustelle, to
   };
   const problem = async () => {
     if (nurLesen) return sperre();
-    const a = await frage({ titel: tt("Problem melden"), gefahr: false, text: `${f.fg.baustelle || "—"} · ${f.fg.datum || ""}`,
+    const a = await frage({ titel: tt("Problem melden"), gefahr: false, text: `${f.fg.baustelle || "—"} · ${tagDe(f.fg.datum)}`,
       eingabe: { label: tt("Was ist das Problem? (Verspätung, Treffpunkt, Fahrzeug …)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Melden") });
     if (!a || !a.ok || !String(a.text || "").trim()) return;
     try { await fgProblemRepository.melden({ fgId: f.fg.id, typ: "sonstiges", text: `${name} (${[f.fg.baustelle, f.fg.datum].filter(Boolean).join(" ")}): ${a.text}` }, name); toast && toast("✓ " + tt("Gemeldet")); }
