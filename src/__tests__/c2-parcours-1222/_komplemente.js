@@ -62,6 +62,10 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["<ZeitbefundZumLn weeks={data && data.weeks} ist={props.ist} lnState={props.lnState} wi={wi} setWi={props.setWi} setSeg={setSeg} zumLn={(k) => { setSeg(\"offen\"); if (k) zuSchirm(\"ln\", \"tag:\" + k, { extra: { seg: \"offen\" }, aktuelleView: \"ln\" }); }} />", ""],
   ].map((p) => Object.freeze(p))),
   "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": Object.freeze([
+    // Z4 23.12 : les Fälle pas encore lus ne se disent plus « keine » / « alle in Ordnung »
+    Object.freeze([`titel={tt(faelle == null ? "Die Fälle sind nicht gelesen — keine Ausnahme wird geschätzt." : "Keine Ausnahme mit Handlung offen")}`, `titel={tt("Keine Ausnahme mit Handlung offen")}`]),
+    Object.freeze([`tt(faelle == null ? "nicht gelesen" : "Alle in Ordnung")`, `tt("Alle in Ordnung")`]),
+    Object.freeze([`{bedRuhig.length && faelle != null ? (`, `{bedRuhig.length ? (`]),
     ...LEITSTAND_PLATZ,
     // LAGE KLAR (23.12, défaut signalé par le Chef, sans clé) : « nicht gemessen » devient la valeur et sa raison ; fiche docs/plan-1217/planspiel-direkt-1223/prets/C2-NICHT-GELESEN.md
     ["(gliedKlar(g, std) || {}).satz || \"Für diesen Schritt gibt es in diesem Zeitraum noch keine Stunden", "\"Dieses Glied wird in diesem Zeitraum nicht gemessen — es zählt weder als Verlust noch als erfüllt"],
