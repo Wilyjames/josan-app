@@ -3,7 +3,7 @@ import { teil, DOMAENEN, PROFILE } from "../teile/bau.js";
 import { INNEN_SCHALTER } from "../../../planspiel1215/host/innen.js";
 import { SAKRA_DOMAENE } from "../../../planspiel1215/host/innenW1Modell1222.js";
 import { PROFIL_INNEN } from "../../../planspiel1215/lesen/innen/profil/index.js";
-import { buendel, jeMerken } from "../hilfe/innenLauf.js";
+import { buendel, jeMerken, mitMeldungen } from "../hilfe/innenLauf.js";
 import { kontextNeu } from "../kontext.js";
 
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -45,5 +45,19 @@ describe("planspielFassung · direkt · innenLauf", () => {
     const o = { mod: { ANSICHTEN: ["fuel"] }, rechte: ["fuel"], profil: "chefin", an: "an" };
     const [x, y] = await Promise.all([je("fuhrpark", b, o), je("fuhrpark", b, o)]); expect(x).toBe(y); expect(n).toBe(1);
     await je("fuhrpark", b, { ...o, rechte: [] }); await je("fuhrpark", b, { ...o, an: "aus" }); await je("fuhrpark", { weeks: [] }, o); await je("material", b, o); expect(n).toBe(5);
+  });
+  const glocke = (o = {}) => { const wer = []; return { wer, modul: async () => ({ innenMeldungenAn: () => o.an !== false, sitzungsWer: (p) => (p ? { art: "dispo", drole: p, kontoId: "k1" } : null), meldungenPortenLaden: async () => ({ schluessel: () => "k", imCache: () => ["alt"], lesen: async () => ["neu"] }),
+    innenMeldungenLesen: async (w, { porten }) => { wer.push(w); if (o.kaputt) return null; const P = await porten(); return P.imCache("k") || P.lesen("k", w); } }) }; };
+  it("mitMeldungen: fragt nur für das eigene Profil und Konto, liest neu statt aus dem Speicher der Glocke", async () => {
+    const g = glocke(), q = { weeks: [] }, r = await mitMeldungen({ profil: "fuhrpark" }, q, g);
+    expect(r).toEqual({ weeks: [], meldungen: ["neu"] }); expect(q).toEqual({ weeks: [] }); expect(g.wer).toEqual([{ art: "dispo", drole: "fuhrpark", kontoId: "k1" }]);
+  });
+  it("mitMeldungen: nicht gelesen, aus, ohne Profil oder schon da: die Quellen bleiben dieselben, nie eine leere Liste", async () => {
+    const q = { weeks: [] }, da = { meldungen: [] };
+    for (const [k, g] of [["chefin", glocke({ kaputt: true })], ["chefin", glocke({ an: false })], [null, glocke()]]) expect(await mitMeldungen({ profil: k }, q, g)).toBe(q);
+    expect(await mitMeldungen({ profil: "chefin" }, q, { modul: async () => { throw new Error("chunk"); } })).toBe(q); expect(await mitMeldungen({ profil: "chefin" }, da, glocke())).toBe(da); expect(await mitMeldungen({ profil: "chefin" }, null, glocke())).toBe(null);
+  });
+  it("wer die Meldungen liest, wird von ihnen geweckt", async () => {
+    for (const n of ["bau", "bs_alt", "einzel"]) expect((await import(`../teile/${n}.js`)).teil.tabellen, n).toContain("notifications");
   });
 });
