@@ -159,6 +159,7 @@ describe("23.12.2026 — la ligne de la Vorschau répond : quoi, qui, depuis qua
     expect(s.ursache).toContain("darf das Fahrzeug nicht fahren");
     expect(s.verantwortlichLabel).toBeTruthy();
     expect(s.anzahl).toBe(null);
+    expect(s.kurz).toEqual(["XX-UE 101", "seit 6 Tagen"]);
     expect(s.anzahlRoh).toBe(2);
   });
   it("un autre fait en tête change l'empreinte : la phrase reportée revient", () => {

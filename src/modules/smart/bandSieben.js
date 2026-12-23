@@ -130,13 +130,14 @@ export function bandSiebenSaetze(profil, view, welt, opt = {}) {
     const erst = weg[0];
     // 23.12 : la ligne dit LE fait le plus urgent (qui, quoi, depuis quand), plus « Fristen laufen ab » sans nom ;
     // « Später » vaut pour ce fait-là : un autre fait en tête fait revenir la phrase.
+    const wer = namenMitZeit(erst, o.jetzt ? new Date(o.jetzt) : new Date());
     const satzDazu = satz(dim, {
       anzahl: weg.length,
-      namen: [...namenMitZeit(erst, o.jetzt ? new Date(o.jetzt) : new Date()), weg.length > 1 ? `und ${weg.length - 1} weitere` : ""],
+      namen: [...wer, weg.length > 1 ? `und ${weg.length - 1} weitere` : ""],
       aktion: erst.aktion && erst.aktion.view ? erst.aktion : ziel(dim),
       schwere: weg.some((a) => a.schwere === "rot") ? "rot" : (weg.some((a) => a.schwere === "orange") ? "orange" : "info"),
     });
-    aus.push({ ...satzDazu, anzahl: null, stand: txt(erst.id) || "offen", text: titelJetzt(erst, o.jetzt ? new Date(o.jetzt) : new Date()) || satzDazu.text,
+    aus.push({ ...satzDazu, anzahl: null, kurz: wer.length > 3 ? [...wer.slice(0, 2), wer[wer.length - 1]] : wer, stand: txt(erst.id) || "offen", text: titelJetzt(erst, o.jetzt ? new Date(o.jetzt) : new Date()) || satzDazu.text,
       ursache: [txt(erst.ursache) || satzDazu.ursache, folgeVon(erst) ? `${folgeVon(erst)}.` : ""].filter(Boolean).join(" "),
       verantwortlichLabel: txt(erst.verantwortlichLabel) || null, frist: txt(erst.frist) || null, abschluss: txt(erst.abschluss) || null });
   }
