@@ -1,6 +1,6 @@
 // ============================================================
 //  JOSAN UND ZWILLING, EIN KOPF · WAS WIRD GEFRAGT? (S7-EINS, 23.12.2026, clé josan:zwilling_eins_1223). PUR.
-//  Quatre sortes de questions vont au jumeau : « Was brennt heute? », « Wer kann … einspringen? », « Was passiert, wenn … ausfällt? », et les
+//  Cinq sortes de questions vont au jumeau : « Was brennt heute? », « Was haben wir entschieden? », « Wer kann … einspringen? », « Was passiert, wenn … ausfällt? », et les
 //  questions à un chiffre (zahlen.js). Tout le reste rend null : Josan répond comme hier.
 //  Ce fichier lit seulement la phrase. Quel lieu, quelle personne, quel véhicule : nommes, contre les noms que la ville a lus.
 // ============================================================
@@ -35,16 +35,18 @@ export function tagAus(text, heute) {
 export const andereWoche = (text) => / (nachste[nrs]?|kommende[nrs]?|ubernachste[nrs]?|letzte[nrs]?|vorige[nrs]?) (woche|monat|jahr) | (kw|kalenderwoche) \d+ /.test(` ${flach(text)} `)
 
 const BRENNT = /^(was|wo) brennt( es)?( (heute|jetzt|gerade|diese woche|bei uns|bei mir|am meisten|im plan))*$|^was ist (heute |jetzt |gerade )*(am )?(dringend|dringendsten|kritisch|wichtigsten)$|^welche falle sind (heute |gerade |jetzt )*(offen|dringend)$/
+const ENTSCHIEDEN = /^was (haben wir|wurde|ist|hast du|habe ich)( in den letzten (tagen|wochen)| zuletzt| heute| diese woche)* entschieden( worden)?( und was (wurde|ist) (daraus|dabei) ?(geworden|herausgekommen)?)?$|^was (wurde|ist) aus (den|unseren|meinen) (letzten )?entscheidungen( geworden)?$|^(haben|hat) (die|unsere) (letzten? )?entscheidung(en)? (etwas )?(geholfen|gebracht|gewirkt)$/
 const SPRINGT = / (einspringen|springt ein|springen ein|aushelfen|einspringt) /, ERSATZ = /^(wer|welche[r]?|gibt es|haben wir|wen) .*\b(ersatz|ersetzen|vertreten)\b/
 const WENN = /^(?:was (?:passiert|geschieht|ist|ware|waere|wird)(?: denn)?|was wurde passieren|was machen wir|wie geht es weiter|und was) wenn (.+)$|^(?:und )?wenn (.+)$/
 const AUSFALL = / (ausfallt|ausfallen|ausfaellt|ausgefallen|fehlt|krank(?: ist| wird)?|krankmeldet|nicht kommt|nicht kommen kann|nicht da ist|absagt|kaputt(?: ist| geht)?|liegen bleibt|streikt|in die werkstatt muss) *$/
 const FULL = new Set('der die das den dem ein eine einen herr herrn frau kollege kollegin mitarbeiter mitarbeiterin person fahrzeug auto wagen transporter bus sprinter mit kennzeichen heute morgen ubermorgen am ab bis sonntag montag dienstag mittwoch donnerstag freitag samstag diese nachste woche plotzlich jetzt auch noch spontan'.split(' '))
 const PROFIL = new Set([...BUERO_PROFILE.flatMap((p) => [flach(p), flach(DROLE_LABEL[p])]), 'chefin', 'chef', 'disposition', 'dispo', 'lager', 'einsatzleiter', 'lohnburo', 'qualitatsmanagement', 'fahrgemeinschaften'].filter(Boolean))
 
-/** @returns null | { art: 'brennt' } | { art: 'einspringen', text } | { art: 'wenn', wer } | { art: 'zahl', id } ; `wer` : les mots qui nomment qui ou quoi tombe */
+/** @returns null | { art: 'brennt' } | { art: 'entschieden' } | { art: 'einspringen', text } | { art: 'wenn', wer } | { art: 'zahl', id } ; `wer` : les mots qui nomment qui ou quoi tombe */
 export function frageLesen(text) {
   const n = flach(text); if (!n) return null
   if (BRENNT.test(n)) return { art: 'brennt' }
+  if (ENTSCHIEDEN.test(n)) return { art: 'entschieden' }
   const w = WENN.exec(n)
   if (w) {
     const satz = ' ' + (w[1] || w[2]), a = AUSFALL.exec(satz); if (!a) return null

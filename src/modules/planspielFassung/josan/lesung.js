@@ -1,12 +1,12 @@
 // ============================================================
 //  JOSAN UND ZWILLING, EIN KOPF · DIE LESUNG (S7-EINS, 23.12.2026) — Josan lit la ville avec ses propres Teile (../direkt/), jamais à côté.
-//  Seulement ce que les réponses demandent : D1 (maisons), D2 (cas, semaine, profils), Z_kern (le monde du moteur). Même session, mêmes droits, même filtre
+//  Seulement ce que les réponses demandent : D1 (maisons), D2 (cas, semaine, profils), Z_kern (le monde du moteur), et LA mémoire du jumeau (Z_ged, ENTSCHIEDEN). Même session, mêmes droits, même filtre
 //  des montants que la page (ohneBetraege.js). Rien n'est écrit, ni en base ni sur l'appareil.
 //  Une lecture dure : la dernière de CETTE session part tout de suite, avec SON heure ; la neuve la remplace. Un autre compte n'en voit rien.
 // ============================================================
 export const FRISCH_MS = 60000
 /** Ce que Josan demande ; pour D2, seulement ce que ses réponses montrent (les neuf moteurs, les réglages, les 705 Abläufe restent à la ville). */
-export const WILL = Object.freeze(['D1', 'D2', 'Z_kern', 'Z_profil']), DAZU = Object.freeze({ D2: ['BAU', 'FAELLE', 'DRAN', 'STUNDEOUT', 'PROFILE'] })
+export const WILL = Object.freeze(['D1', 'D2', 'Z_kern', 'Z_profil', 'Z_ged', 'ENTSCHIEDEN']), DAZU = Object.freeze({ D2: ['BAU', 'FAELLE', 'DRAN', 'STUNDEOUT', 'PROFILE'], Z_ged: ['CONF2', 'WA'] })
 
 /** Les Teile nécessaires, besoins compris. Pour Z_kern, tout ce qu'il prend volontiers (les distances et les coûts changent un trajet, donc le plan). */
 export function teileFuer(teile, will = WILL, dazu = DAZU) {
@@ -17,8 +17,8 @@ export function teileFuer(teile, will = WILL, dazu = DAZU) {
 }
 /** Les blocs d'un passage → ce que les réponses lisent. `was` : les mots de ce qui manque. */
 export function bloeckeAus(werte, { gelesen, nichtGelesen = [], ich, filter }) {
-  const b = filter({ d1: werte.get('D1') || null, d2: werte.get('D2') || null, d3: { kern: werte.get('Z_kern') || null, profil: werte.get('Z_profil') || null } }, ich.k)
-  return { D1: b.d1, D2: b.d2, kern: b.d3.kern, liste: (b.d3.profil && b.d3.profil.liste) || [], k: ich.k, gelesen, nichtGelesen, quelle: 'direkt' }
+  const b = filter({ d1: werte.get('D1') || null, d2: werte.get('D2') || null, d3: { kern: werte.get('Z_kern') || null, profil: werte.get('Z_profil') || null, ged: werte.get('Z_ged') || null, entschieden: werte.get('ENTSCHIEDEN') || null } }, ich.k)
+  return { D1: b.d1, D2: b.d2, kern: b.d3.kern, ged: b.d3.ged || null, entschieden: b.d3.entschieden || null, liste: (b.d3.profil && b.d3.profil.liste) || [], k: ich.k, gelesen, nichtGelesen, quelle: 'direkt' }
 }
 
 const PORTEN = {
@@ -29,7 +29,7 @@ const PORTEN = {
     const [H, I, O, S] = await Promise.all([import('../host/letzte.js'), import('../direkt/ich.js'), import('../direkt/ohneBetraege.js'), import('../../../supabase.js')])
     const l = await H.letzteNeu(S.supabase).holen(); if (!l) return null
     const auf = async (t) => (typeof t === 'string' ? JSON.parse(/^\s*\{/.test(t) ? t : await H.entpacken(t)) : t), [D1, D2, d3] = await Promise.all([auf(l.d1), auf(l.d2), auf(l.d3)])
-    return bloeckeAus(new Map([['D1', D1], ['D2', D2], ['Z_kern', d3.kern], ['Z_profil', d3.profil]]), { gelesen: Date.parse(l.gelesen) || +l.gelesen || null, ich: I.ichVon(profil), filter: O.fuerProfil })
+    return bloeckeAus(new Map([['D1', D1], ['D2', D2], ['Z_kern', d3.kern], ['Z_profil', d3.profil], ['Z_ged', d3.ged], ['ENTSCHIEDEN', d3.entschieden]]), { gelesen: Date.parse(l.gelesen) || +l.gelesen || null, ich: I.ichVon(profil), filter: O.fuerProfil })
   },
   async lesen(profil) {
     const [L, C, I, O, N, S] = await Promise.all([import('../direkt/lauf.js'), import('../direkt/kontext.js'), import('../direkt/ich.js'), import('../direkt/ohneBetraege.js'), import('../direkt/nichtGelesen.js'), import('../../../supabase.js')])

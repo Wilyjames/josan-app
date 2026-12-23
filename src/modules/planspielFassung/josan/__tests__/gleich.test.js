@@ -4,6 +4,7 @@ import { FRAGEN, zahlAntwort } from '../zahlen.js'
 import { frageLesen } from '../frage.js'
 import { faelleVon } from '../stadt.js'
 import { antwortAus, wegTitel, std } from '../antwort.js'
+import { erfahrungSatz } from '../gedaechtnis.js'
 import { stadt, BILD } from './_stadt.js'
 import { werkNeu } from './_werk.js'
 
@@ -46,5 +47,9 @@ describe('les cas et le calcul sont ceux de la page', () => {
     const ids = Object.keys(B.kern.faelle); expect(ids.length).toBeGreaterThan(5); expect(Object.keys(BILD.wege).sort()).toEqual([...ids].sort())
     for (const id of ids) { const r = await rechne({ art: 'fall', id }); expect([id, r.opt.map((o) => [wegTitel(o), o.satz])]).toEqual([id, BILD.wege[id]]) }
   }, 60000)
+  it('l’expérience avec une personne : la même phrase que la ville, pour chacune', () => {
+    const l = Object.entries(BILD.erfahrung).filter(([, t]) => t); expect(l.length).toBeGreaterThan(20)
+    for (const [i, t] of l) { const m = erfahrungSatz(B.ged, +i); if (m) expect([i, t.toLowerCase().startsWith(m.toLowerCase())]).toEqual([i, true]); else expect([i, t]).toEqual([i, expect.stringMatching(/nicht geantwortet|Keine Antworten/)]) }
+  })
   it('les heures s’écrivent comme dans la page', () => { expect([std(40.45), std(7.9), std(1148.6), std(96)]).toEqual(['40,5 Std.', '7,9 Std.', '1.148,6 Std.', '96 Std.']) })
 })

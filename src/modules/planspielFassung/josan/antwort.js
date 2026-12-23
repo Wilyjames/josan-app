@@ -8,6 +8,7 @@
 import { faelleVon, fallVon, fallZurSchicht } from './stadt.js'
 import { finde, imSatz, tagAus, andereWoche, plusTage } from './frage.js'
 import { zahlAntwort } from './zahlen.js'
+import { erfahrungSatz, entschiedenAntwort } from './gedaechtnis.js'
 
 const L = (x) => (Array.isArray(x) ? x : []), ein = (l) => [...new Set(l.filter(Boolean))], T = (iso) => { const [j, m, t] = iso.split('-'); return `${t}.${m}.${j}` }
 export const std = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE') + ' Std.'
@@ -28,9 +29,9 @@ export function wegTitel(o) {
   return [p ? (p === 1 ? '1 Person springt ein' : p + ' Personen springen ein') : '', f ? (f === 1 ? '1 Fahrzeug wechselt' : f + ' Fahrzeuge wechseln') + (nf > f ? ` (in ${nf} Schichten)` : '') : ''].filter(Boolean).join(', ') || o.titel
 }
 /** Un Weg du moteur en une carte : heures, personne, véhicule, trajet, lit, Nachweis, matériel. */
-export function wegKarte(o, i, D1) {
+export function wegKarte(o, i, { D1, ged = null }) {
   const W = L(o.wahl), bes = W.flatMap((w) => L(w.bes)), NM = (p) => (L(D1.ma)[p] || {}).n || 'Name nicht gelesen', FZ = (f) => (L(D1.o)[f] || {}).n || 'Fahrzeug', fz = W.filter((w) => w.fz && w.fz.art !== 'bleibt')
-  const p = ein(bes.map((b) => (b.p >= 0 ? `${NM(b.p)} (${b.fn})` : ''))), gr = ein(bes.flatMap((b) => L(b.gr))), mat = ein(W.map((w) => MAT[w.mat])), ohneWort = (t) => String(t || '').replace(/^Fahrt nicht/, 'nicht')
+  const p = ein(bes.map((b) => (b.p >= 0 ? `${NM(b.p)} (${b.fn})` : ''))), gr = ein(bes.flatMap((b) => L(b.gr))), mat = ein(W.map((w) => MAT[w.mat])), erf = ein(W.flatMap((w) => L(w.bes).map((b) => { const t = b.p >= 0 ? erfahrungSatz(ged, b.p, w.b) : null; return t && `${NM(b.p)} ${t}` }))), ohneWort = (t) => String(t || '').replace(/^Fahrt nicht/, 'nicht')
   return { name: `Weg ${ABC[i]}: ${wegTitel(o)}`, pastille: stdM(o.ger), zeile: [
     ende(o.satz),
     p.length ? `Wer: ${viele(p)}.` : '',
@@ -39,6 +40,7 @@ export function wegKarte(o, i, D1) {
     bes.length ? `Bett: ${viele(ein(bes.map((b) => b.uk && b.uk.text))) || 'nicht gelesen'}.` : '',
     gr.length ? `Nachweis: ${ende(gr.slice(0, 2).join(' · '))}` : bes.length ? 'Nachweis: nichts offen.' : '',
     mat.length ? `Material: ${mat.join(', ')}.` : '',
+    erf.length ? `Erfahrung: ${viele(erf, 2)}.` : '',
   ].filter(Boolean).join('\n') }
 }
 /** Un Weg que l'app nomme sans le calculer. */
@@ -51,7 +53,7 @@ const fehlt = (f) => L(f.bed).filter((b) => b[2] === 'x' || b[2] === 'w').map((b
 async function wegeVon(f, b, rechne, max) {
   if (b.kern && b.kern.faelle && b.kern.faelle[f.id]) {
     const r = await rechne({ art: 'fall', id: f.id }); if (!r.gelesen) return { wege: [], grund: `Die Wege sind gerade nicht gerechnet: ${r.grund}` }
-    return { wege: r.opt.slice(0, max).map((o, i) => wegKarte(o, i, b.D1)), grund: r.opt.length ? '' : (r.ohne && r.ohne.text) || 'Kein Weg gefunden.' }
+    return { wege: r.opt.slice(0, max).map((o, i) => wegKarte(o, i, b)), grund: r.opt.length ? '' : (r.ohne && r.ohne.text) || 'Kein Weg gefunden.' }
   }
   const l = L(f.opt).slice(0, max); return { wege: l.map(handgriff), grund: l.length ? '' : L(f.oo).join(' ') || 'Für diesen Fall ist kein Weg gerechnet.' }
 }
@@ -89,7 +91,7 @@ async function einspringen(q, b, rechne, { heute, fallOffen }) {
   }
   if (!ids.length) return fertig([satz(`${wo ? wo[0].toUpperCase() + wo.slice(1) + ' ist' : 'Diese Woche ist'} keine Schicht ohne Person.`), grenze('Fällt jemand aus, frag mich: Was passiert, wenn … ausfällt?')])
   const r = await rechne({ art: 'fall', id: 'josan-schicht', ids }); if (!r.gelesen) return fertig([satz(`Den Ersatz ${wo} kann ich gerade nicht rechnen: ${ende(r.grund)}`)])
-  return fertig([satz(r.opt.length ? `Für ${zahl(ids.length, 'offene Schicht', 'offene Schichten')} ${wo} gibt es diese Wege.` : `Für ${zahl(ids.length, 'offene Schicht', 'offene Schichten')} ${wo} gibt es keinen Ersatz: ${ende((r.ohne && r.ohne.text) || 'kein Weg gefunden')}`), ...karten(r.opt.slice(0, 3).map((x, i) => wegKarte(x, i, b.D1)), WEGE), grenze(NUR_GERECHNET)], [offnen({ haus: 'g2', raum: 'Hier hakt es' }, 'Im Planspiel öffnen: Besetzt')])
+  return fertig([satz(r.opt.length ? `Für ${zahl(ids.length, 'offene Schicht', 'offene Schichten')} ${wo} gibt es diese Wege.` : `Für ${zahl(ids.length, 'offene Schicht', 'offene Schichten')} ${wo} gibt es keinen Ersatz: ${ende((r.ohne && r.ohne.text) || 'kein Weg gefunden')}`), ...karten(r.opt.slice(0, 3).map((x, i) => wegKarte(x, i, b)), WEGE), grenze(NUR_GERECHNET)], [offnen({ haus: 'g2', raum: 'Hier hakt es' }, 'Im Planspiel öffnen: Besetzt')])
 }
 
 async function wenn(q, b, rechne, { heute }) {
@@ -106,11 +108,15 @@ async function wenn(q, b, rechne, { heute }) {
   return fertig([
     satz(`Fällt ${n} aus (${zeit}), reißt das ${stdM(r.summe)} auf, in ${zahl(S.length, 'Schicht', 'Schichten')}. ${o ? `Mit dem besten Ersatz bleiben in der ganzen Woche ${stdM(o.off)} offen.` : `Dafür gibt es keinen Ersatz: ${ende((r.ohne && r.ohne.text) || 'kein Weg gefunden')}`}`),
     { text: '', block: 'zwilling_schichten', liste: S.map((s) => `${s.bn}, ${s.wann}`) },
-    ...karten(r.opt.slice(0, 3).map((x, k) => wegKarte(x, k, b.D1)), WEGE),
+    ...karten(r.opt.slice(0, 3).map((x, k) => wegKarte(x, k, b)), WEGE),
     ...(rueck ? [grenze(rueck.opt ? `Sagt auch der Ersatz ab: ${wegTitel(rueck.opt)}, ${stdM(rueck.opt.off)} bleiben offen.` : `Sagt auch der Ersatz ab, gibt es keinen zweiten: ${stdM(rueck.off)} bleiben offen.`)] : []),
     ...(L(r.ng).length ? [grenze(`Nicht gelesen: ${r.ng.join(', ')}.`)] : []), grenze(NUR_GERECHNET)], knopf)
 }
 
+function entschieden(b) {
+  const r = entschiedenAntwort(b.entschieden)
+  return fertig([satz(r.kopf), ...karten(r.karten, 'zwilling_entschieden'), ...r.nichtGelesen.map((q) => grenze(`${q.was}: ${ende(q.weil)}`))], [offnen({ haus: 'zwilling', raum: 'Gedächtnis' }, 'Im Planspiel öffnen: Gedächtnis')])
+}
 function zahlF(q, b) {
   const r = zahlAntwort(q.id, b); if (!r) return null
   const knopf = r.fall ? [offnen({ fall: r.fall }, 'Im Planspiel öffnen')] : r.haus ? [offnen({ haus: r.haus, ...(r.raum ? { raum: r.raum } : {}) }, 'Im Planspiel öffnen')] : []
@@ -124,7 +130,7 @@ function zahlF(q, b) {
  * @returns la forme que l'assistant affiche ({ art, saetze, gesten }), ou null (Josan répond comme hier)
  */
 export async function antwortAus(q, b, rechne, { heute, fallOffen = null }) {
-  const f = q.art === 'brennt' ? await brennt(b, rechne) : q.art === 'einspringen' ? await einspringen(q, b, rechne, { heute, fallOffen }) : q.art === 'wenn' ? await wenn(q, b, rechne, { heute }) : zahlF(q, b)
+  const f = q.art === 'brennt' ? await brennt(b, rechne) : q.art === 'entschieden' ? entschieden(b) : q.art === 'einspringen' ? await einspringen(q, b, rechne, { heute, fallOffen }) : q.art === 'wenn' ? await wenn(q, b, rechne, { heute }) : zahlF(q, b)
   return f && L(b.nichtGelesen).length && !b.D1 ? { ...f, saetze: [...f.saetze, grenze('Die Stadt ist gerade nicht vollständig gelesen.')] } : f
 }
 /** Le cas ouvert dans la ville, à la fin d'une réponse : Josan en parle, et un doigt y ramène. Déjà dit par la réponse : rien de plus. */

@@ -25,10 +25,13 @@ try {
   // les Wege calculés par la page elle-même (son Worker), tels qu'elle les nomme
   await R.evaluate(() => { S.profil = 'gf' })
   for (const id of Object.keys(D.d3.kern.faelle)) aus.wege[id] = await R.evaluate(async (id) => { act('fallId:' + id); for (let i = 0; i < 100; i++) { const r = window.R ? window.R.fall(id) : null; if (opts().length || (r && r.gelesen)) break; await new Promise((g) => setTimeout(g, 100)) } return opts().map((o) => [o.n, o.t]) }, id)
+  // l'expérience avec chaque personne, dans les mots de la page
+  /* global GED */
+  aus.erfahrung = await R.evaluate((l) => Object.fromEntries(l.map((i) => [i, (GED.erfahrung(+i) || {}).satz || null])), Object.keys(D.d3.ged.p))
 } finally { await b.close(); srv.close() }
 if (process.argv.includes('--schreiben')) {
   const ohneBetrag = (t) => t.replace(/-?\d[\d.]*(?:,\d+)? €/g, '1,00 €'), d1 = D.d1, d2 = D.d2, k = D.d3.kern
-  const klein = { D1: { h: d1.h, def: d1.def, bahn: d1.bahn, ma: d1.ma.map((m) => ({ n: m.n })), bs: d1.bs.map((m) => ({ n: m.n })), o: d1.o.map((o) => ({ a: o.a, n: o.n, k: o.k, f: o.f, w: o.a === 'schicht' ? (o.w || []).slice(0, 1) : [] })) }, D2: { sh: d2.sh, f: d2.f, pr: { l: { uk: { z: d2.pr.l.uk.z } } } }, kern: { ...k, tarif: {}, vertrag: {} } }
+  const klein = { D1: { h: d1.h, def: d1.def, bahn: d1.bahn, ma: d1.ma.map((m) => ({ n: m.n })), bs: d1.bs.map((m) => ({ n: m.n })), o: d1.o.map((o) => ({ a: o.a, n: o.n, k: o.k, f: o.f, w: o.a === 'schicht' ? (o.w || []).slice(0, 1) : [] })) }, D2: { sh: d2.sh, f: d2.f, pr: { l: { uk: { z: d2.pr.l.uk.z } } } }, kern: { ...k, tarif: {}, vertrag: {} }, ged: { p: Object.fromEntries(Object.entries(D.d3.ged.p).map(([i, e]) => [i, { n: e.n, zu: e.zu, g8: e.g8, dw: e.dw, bs: e.bs }])) } }
   fs.writeFileSync(path.join(ZIEL, 'stadt.b64'), zlib.deflateRawSync(ohneBetrag(JSON.stringify(klein)), { level: 9 }).toString('base64')); const { texte, ...rest } = aus
   fs.writeFileSync(path.join(ZIEL, 'stadt-bildschirm.json'), ohneBetrag(JSON.stringify({ was: 'Vom Bildschirm der Stadt gelesen (scripts/planspiel-direkt-1223/josan-gleich.mjs), Daten anonym.', ...rest, woche: Object.values(texte).join(' ') })))
 } else console.log(JSON.stringify(aus, null, 1))
