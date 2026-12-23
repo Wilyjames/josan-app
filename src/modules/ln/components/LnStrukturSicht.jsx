@@ -58,16 +58,16 @@ function TagZeile({ e, karte, start = false, zusatz = null }) {
 }
 
 /** Les jours d'une box sans LN, en puces ; une puce ouvre la carte du jour. Ce qui n'a pas encore eu lieu a sa propre ligne (S5 23.12). */
+const STAENDE = [["fehlt", "Tage ohne LN"], ["pruefen", "Noch zu prüfen"], ["kommt", "Kommen noch"]];
 function FehlTage({ tage, karte }) {
-  const kommt = tage.filter((t) => t.lnStand === "kommt");
-  return <><FehlZeile tage={tage.filter((t) => t.lnStand !== "kommt")} karte={karte} titel="Tage ohne LN" /><FehlZeile tage={kommt} karte={karte} titel="Kommen noch" /></>;
+  return <>{STAENDE.map(([st, titel]) => <FehlZeile key={st} stand={st} titel={titel} karte={karte} tage={tage.filter((t) => (t.lnStand || "fehlt") === st)} />)}</>;
 }
-function FehlZeile({ tage, karte, titel }) {
+function FehlZeile({ tage, karte, titel, stand }) {
   const [offen, setOffen] = useState("");
   if (!tage.length) return null;
   const e = tage.find((t) => t.key === offen);
   return (
-    <div className="ln-struktur-tage" data-anker="ln.struktur.fehltage" data-stand={titel === "Kommen noch" ? "kommt" : "fehlt"}>
+    <div className="ln-struktur-tage" data-anker="ln.struktur.fehltage" data-stand={stand}>
       <span className="fns">{tt(titel)}:</span>
       {tage.map((t) => (
         <button key={t.key} type="button" className={"wchip" + (t.key === offen ? " on" : "")} aria-pressed={t.key === offen}
