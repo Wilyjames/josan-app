@@ -8920,7 +8920,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // « fertig » : la bulle se ferme et le diff decide qui est prevenu.
     if(aktion==="fertig"){zwillingFertig();return;}
     if(zwillingBlase&&week&&zwillingBlase.tag===week.tag){
-      toast(tt("Zwilling läuft — erst fertig stellen"),"warn");return;}const wo9=zwillingBlase&&(data.weeks||[]).find(x=>x&&x.tag===zwillingBlase.tag);if(wo9){toast(tt("Ein Zwilling läuft noch in der Woche")+" "+weekLabel(wo9)+" — "+tt("dort zuerst fertig stellen"),"warn");return;}
+      toast(tt("Zwilling läuft — erst fertig stellen"),"warn");return;}const wo9=zwillingBlase&&(data.weeks||[]).find(x=>x&&x.tag===zwillingBlase.tag);if(wo9){toast(tt("Ein Zwilling läuft noch in")+" "+weekLabel(wo9)+" — "+tt("dort zuerst fertig stellen"),"warn");return;}
     // Le nom de la Baustelle voyage avec l ordre, pour la phrase du panneau.
     const name=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean)||"");
     // La bulle s'arme sur le perimetre du brouillon : la LIGNE de la

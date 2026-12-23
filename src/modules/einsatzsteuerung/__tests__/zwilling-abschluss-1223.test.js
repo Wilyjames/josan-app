@@ -93,7 +93,7 @@ describe("l'écran du plan", () => {
   });
   it("ne remplace pas en silence un Zwilling resté ouvert dans une autre semaine", () => {
     const t = teil("const zwillingAuftrag=", "setZwillingBlase({tag");
-    expect(t).toContain("Ein Zwilling läuft noch in der Woche");
+    expect(t).toContain("Ein Zwilling läuft noch in");
     expect(t).toContain("weekLabel(wo9)");
   });
   it("ne dit « benachrichtigt » qu'une fois les messages partis", () => {
