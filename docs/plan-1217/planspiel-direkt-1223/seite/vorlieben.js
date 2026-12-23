@@ -48,7 +48,8 @@ const VORLIEB = (() => {
   }
   /* Während der Plan neu gesucht wird, ist die Seite kurz leer und rollt nach oben. Danach steht wieder da, was du gerade geändert hast. */
   const zurueck = () => { if (!her) return; if (!R.laeuft) her = 0; /* solange noch etwas dazukommt, wächst die Seite darüber */ setTimeout(() => { const d = document.querySelector('[data-dt="vorlieben"]'); if (d) d.scrollIntoView({ block: 'start' }); }, 0); };
-  const ganz = x => { zurueck(); const n = alle().length; return `<details class="simd" data-dt="vorlieben" ${String(S.dt || '').split(',').includes('vorlieben') ? 'open' : ''}><summary><b>Vorlieben (nur bei Gleichstand)</b><span>${n ? zahl(n, 'Vorliebe', 'Vorlieben') : 'keine'}</span>${ico('next')}</summary><div>${innen(x)}</div></details>`; };
+  const KENNT = /*KERN-KENNT-VORLIEBEN*/true;   // bauen.py setzt es: Kennt der Rechner die Vorlieben ?
+  const ganz = x => { if (!KENNT) return ''; zurueck(); const n = alle().length; return `<details class="simd" data-dt="vorlieben" ${String(S.dt || '').split(',').includes('vorlieben') ? 'open' : ''}><summary><b>Vorlieben (nur bei Gleichstand)</b><span>${n ? zahl(n, 'Vorliebe', 'Vorlieben') : 'keine'}</span>${ico('next')}</summary><div>${innen(x)}</div></details>`; };
   ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(n => addEventListener(n, () => { her = 0; }, { passive: true, capture: true }));   // wer selbst rollt, wird nicht zurückgeholt
   document.addEventListener('change', x => { const k = x.target.dataset && x.target.dataset.vorl; if (k) F[k] = x.target.value; });
   const fest = () => { if (!AN.genommen.length) return false; toast('Ein Vorschlag ist übernommen. Nimm ihn zuerst zurück.'); return true; }, danach = () => { weg = ''; satz = ''; her = anwenden() ? 1 : 0; zeig(); };

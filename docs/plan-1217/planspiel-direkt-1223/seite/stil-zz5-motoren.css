@@ -58,3 +58,10 @@
 .mvda{animation:mvda 1.3s ease-out}
 @keyframes mvda{0%,40%{background:var(--p3)}100%{background:transparent}}
 #tafelR h3,#tafelR h4,#tafelR summary{scroll-margin-top:var(--a4)}
+/* ---- Was der Motor weiß, was fehlt, was er vorschlägt, seit wann (motoren-wissen.js) ---- */
+#tafelR .teil.mvw,#tafelR.modi>.teil.eng.mvw{padding-top:var(--a2);padding-bottom:calc(var(--a5) + var(--a2));border:0}
+#tafelR .mvw dl{display:grid;gap:6px;margin:0}
+#tafelR .mvw dl>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--a2)}
+#tafelR .mvw dt{font-size:12.5px;line-height:20px;color:var(--txt3)}
+#tafelR .mvw dd{margin:0;font-size:14px;line-height:20px;color:var(--txt);overflow-wrap:break-word}
+#tafelR .mvw .fe dd{color:var(--gelb,#ffd27a)}

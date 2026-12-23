@@ -72,6 +72,22 @@ App montée, monde inventé, 1440. Chaque bouton visible des vues, des moteurs, 
 | Verwaltung | 261 | 0 | 0 | aucun |
 | QM | 273 | 0 | 0 | aucun |
 | Projektmanager | 267 | 0 | 0 | aucun |
+| Fuhrpark | 257 | 0 | 0 | aucun |
+| Fahrgemeinschaft | 249 | 0 | 0 | aucun |
+| Kraftstoff | 260 | 0 | 0 | aucun |
+| Lohnbuchhaltung | 236 | 0 | 0 | aucun |
+| Materialwirtschaft | 252 | 0 | 0 | aucun |
+| Administrator | 309 | 0 | 0 | gestes permis, pas exécutés |
 | Einsatzleitung | 307 | 0 | 0 | peut simuler et ouvrir « Diese Schritte übernehmen » : voulu |
 
-« Morts » ne compte pas l'onglet ou le choix déjà actif. Pas encore vu : les 9 autres profils, 390, et le refus du serveur quand le bouton est contourné.
+« Morts » ne compte pas l'onglet ou le choix déjà actif. Pas encore vu : Teamleiter, Unterkunft, Statistiker, 390, et le refus du serveur quand le bouton est contourné.
+
+## 5. Étape 2 : les gardes du serveur, APRÈS (c2/rollen16-1223 @ f556a5bd645, clé `planspiel:rechte_1223` allumée)
+Même script, 44 fonctions d'avant plus la nouvelle `planspiel_freigabe_setzen`, 16 comptes.
+- **Soll, Abläufe, Motoren : Administrator seul, sauf une.** Les 8 fonctions qui le refusaient l'acceptent ; la Geschäftsführung y est refusée avec « Soll, Abläufe und Motoren stellt nur der Administrator ein. ».
+- **Rouge : `netz_pause_fragt_setzen`** passe encore pour la Geschäftsführung, avec l'ancienne phrase « den Netz-Motor steuert die Geschäftsführung ». C'est un réglage du moteur.
+- `planspiel_freigabe_setzen` : Administrator seul. Juste.
+- Simuler (szenario speichern, uebernehmen) et réglages simples (frist, katalog, vertretung, profil_traeger) : Administrator, Geschäftsführung, Einsatzleitung. Juste.
+- `zwilling_bereich_stopp_setzen` : Administrator et Geschäftsführung, décision de COORD2 ; la phrase du refus ne nomme que la Geschäftsführung.
+- `zwilling_f2b_zurueck` : « ALLE » dans le premier relevé était une erreur de mon script : la fonction répond par un refus (42501) au lieu de lever une erreur.
+Pas encore vu : l'écran « Wer darf was? », l'effet chez la personne sans recharger, la trace, Rückgängig, la clé éteinte.
