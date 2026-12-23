@@ -8,7 +8,7 @@
 // ============================================================
 import { Fragment, useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // BA-05 : kraftstoff:konto_verwaist_1119 (AUS)
-import { euro, tsLabel } from "../../../lib/format.js";
+import { euro, tsLabel } from "../../../lib/format.js"; import { berlinTag } from "../../../lib/dates.js";
 import { datumDe, nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
   echterVerbrauch, verbrauchAbweichung, doppelbelegSignale } from "../logic.js";
 import { doppelSignal } from "../doppelbeleg.js"; import { erinnerungRufHalter } from "../erinnerungRuf.js";
@@ -435,6 +435,12 @@ const PHASEN_UI = [
   ["abgeschlossen", "✓", "ABGESCHLOSSEN"],
 ];
 
+/** A4 23.12 : un chiffre dit sur quelle période il est compté (premier et dernier Tankbeleg). */
+function zeitraumText(strecken) {
+  const t = (strecken || []).flatMap((x) => [x.datumVon, x.datum]).filter((d) => d && !isNaN(new Date(d))).sort((a, b) => new Date(a) - new Date(b));
+  return t.length ? ` · ${datumDe(berlinTag(new Date(t[0])))} – ${datumDe(berlinTag(new Date(t[t.length - 1])))}` : "";
+}
+
 export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisEurL = null, drole, mitarbeiter = [], onLexoffice = null }) {   // onLexoffice : M3 12.12 kraftstoff:lexoffice_tab_1212 (AUS : jamais passé)
   const phasen = nachPhasen(lt.anfragen);
   const salden = saldenListe((() => { try { return schalterAn("kraftstoff:konto_verwaist_1119") === true; } catch { return false; } })() ? { ...lt, mitarbeiter } : lt);   // BA-05 (clé kraftstoff:konto_verwaist_1119, AUS = sans Stammdaten, comme avant) · INVARIANTS l.173 : le nom vient des Stammdaten, l'orphelin est dit
@@ -558,7 +564,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
             <span className="sec-t">{tt("Tatsächlicher Verbrauch — von Tank zu Tank")} ({gemessen.length})</span></div>
           <div className="sec-b">
             <div className="hint">
-              {tt("Aus dem km-Stand, den der Mitarbeiter beim Tanken einträgt. Zwischen zwei Volltankungen: gefahrene Kilometer gegen getankte Liter. Genau so rechnet ein Fahrer mit dem Heft — nur automatisch. Sprünge über 2 500 km werden übersprungen (dann fehlt ein Beleg).")}
+              {tt("Von einem Tankbeleg zum nächsten. Kilometer: der km-Stand, den der Mitarbeiter beim Tanken einträgt. Liter: geschätzt, Belegbetrag geteilt durch den eingestellten Literpreis.")} {preisEurL > 0 ? `${tt("Literpreis heute")}: ${euro(preisEurL)}.` : tt("Kein Literpreis eingestellt, darum keine Liter.")} {tt("Sprünge über 2 500 km zählen nicht (dann fehlt ein Beleg).")}
             </div>
             {gemessen.map((z) => {
               const ab = verbrauchAbweichung(z);
@@ -567,7 +573,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                   <b className="kf-saldozeile-n">{z.kennzeichen}{z.name ? " · " + z.name : ""}</b>
                   {z.istVerbrauch != null &&
                     <b className={"kf-bew-b " + (ab && ab.auffaellig ? "neg" : "pos")}>
-                      {String(z.istVerbrauch).replace(".", ",")} {tt("L/100 km")}</b>}
+                      ≈ {String(z.istVerbrauch).replace(".", ",")} {tt("L/100 km")}</b>}
                   {z.sollVerbrauch != null &&
                     <span className="fns">{tt("laut Fahrzeug")}: {String(z.sollVerbrauch).replace(".", ",")}</span>}
                   {ab && ab.auffaellig &&
@@ -578,7 +584,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                       ⚠ {z.verworfen} {tt(z.verworfen === 1 ? "Abschnitt verworfen — km-Stand prüfen" : "Abschnitte verworfen — km-Stand prüfen")}</Hinweis>}
                   <span className="fns">{z.km} {tt("km")} · {euro(z.eur)}
                     {z.eurJe100 != null ? ` · ${euro(z.eurJe100)}/100 km` : ""}</span>
-                  <span className="kf-bew-d">{z.messungen} {tt(z.messungen === 1 ? "Messung" : "Messungen")}</span>
+                  <span className="kf-bew-d">{z.messungen} {tt(z.messungen === 1 ? "Messung" : "Messungen")}{zeitraumText(z.strecken)}</span>
                 </div>
               );
             })}
