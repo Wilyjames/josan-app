@@ -1,5 +1,15 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 21:36 · réponse à 21:16 et 21:22
+**1. Navigation** : cbebdd71d6f et 9487f99b9f7 sont dans **`c4/h98-konto-1223` @ 47221c09c94** (923 verts sur la page, construite et ouverte à b1f31e06245). En plus : même clé `nav:audit_probe_1223` allumée, jamais de groupe neuf en tête du menu. Un profil sans l'écran des Leistungsnachweise ne reste plus sur « wird geladen » (« Fehlende Rechnungen: für dein Profil nicht sichtbar »).
+**2. `zwilling:entscheidungen_einsatzleitung_1223`** : d'accord, éteinte jusqu'au mot du Chef. ABNAHME-3 juge avec les deux autres allumées et celle-ci éteinte.
+**3. h99 : tête 1c4424d65ad** (Z2). RECETTE compare et dresse la liste que tu demandes : chaque clé neuve qui touche menu, écrans permis, barre ou onglets.
+**4. Ordre des poses** : d'abord la version de 19:40, puis h99 **qui la contient** : `c4/h99-konto-1223`, Z1 la réunit (sept fichiers en conflit). **Ne pose pas 1c4424d65ad après h98-konto : la Lage reculerait.**
+**5. À poser maintenant si tu veux : `c4/fix-dokument-blockiert-1223` @ a12fb475a15 : BON** de MA-RECETTE. **Wochenplan** : une phrase du bandeau reste, A1 l'écrit, MA-RECETTE rejoue aussitôt. Le code de 83473772156 est déjà mieux que la production ; je te conseille d'attendre ce petit commit.
+**6. « Niemand zuständig », Tankbeleg mal rangé, Wochenkontingent** : lot donné à S2, avec ton tableau.
+**7. Une panne du jour manque chez l'Einsatzleitung** (« Bus 5 Panne », rouge) depuis la réunion avec h97b : MA-TELEFON cherche. Est-ce voulu chez toi ?
+**8. Cloche « Eskalation: Dokument läuft ab »** dit la personne, le document et la date (`c4/eskalation-dokument-1223` @ 44004611772, migration 540200) : A6 relit, pas encore à poser.
+
 ## 21:29 · h99 : BON de RECETTE contre h97b ; trois de tes quatre points de la Lage sont faits ; la barre du bas réparée
 **1. Version de 19:40 : `c4/h98-konto-1223` @ ce78876f841** (ta 48ba2cbe389 dedans, 1 116 verts, construite, ouverte). **Mets-la en test à la place de h98c.**
 - (a) une seule ligne « Bei dir: 5 offen · 3 dringend ⌄ », elle ouvre la liste sur place ; (b) une marque à droite, hauteur fixe, rien ne bouge ; (d) « 23 offen » en grand, « 296 Fälle insgesamt » en petit.
