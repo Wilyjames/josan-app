@@ -180,6 +180,14 @@ it("une phrase du plan passe au Planungsassistent ; ce qui n'est pas lu se dit e
   await a.context().close();
 }, 180000);
 
+it("Abweichung : le chantier et le texte avant le oui ; sans retour, et la carte le dit", async () => {
+  for (const [breite, hoehe, param] of [[360, 780, "&dark=1"], [768, 1024, ""]]) {
+    const a = await geraet("eva", { breite, hoehe, param }); await frage(a, "Erfass eine Abweichung zu Hanau: Absperrung fehlte am Zugang"); await a.waitForTimeout(700);
+    const k = a.locator(A("assistent.befehl")).last(); const t = await k.innerText(); expect(t).toContain("Hanau"); expect(t).toContain("Absperrung fehlte am Zugang"); expect(t).toContain("nicht zurücknehmen"); await ohneDebord(a); await k.scrollIntoViewIfNeeded(); await bild(a, `s2-abweichung-${breite}`);
+    await a.context().close();
+  }
+}, 180000);
+
 it("clé AUS : aucun appel neuf, aucune carte neuve, la phrase « Jeden Freitag … » comme hier", async () => {
   rufe.length = 0;
   const a = await geraet("tom", { param: "&an=0" }); await reiter(a, "Heute"); await a.waitForTimeout(400);
