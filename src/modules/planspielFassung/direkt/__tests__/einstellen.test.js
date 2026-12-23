@@ -21,6 +21,11 @@ describe('direkt · einstellen', () => {
     for (const g of Object.values(E.gebaeude)) { expect(g.einstellungen.length).toBeLessThanOrEqual(6); expect(g.einstellungen.length > 0 || !!g.hinweis).toBe(true); for (const z of g.einstellungen) { expect(z.wirkung.length > 0 || !!z.wirkungHinweis, z.id).toBe(true); expect(z.text, z.id).toBeTruthy() } }
     expect(JSON.stringify(E)).not.toMatch(/undefined|\[object|NaN/)
   })
+  it('jede Zeile eines Hauses trägt ihre Kennung im Feld 18 : die Seite nennt der App genau diese Einstellung, ohne über den Namen zu suchen', async () => {
+    const { E } = await lauf(Date.UTC(2026, 11, 23, 9)), { restForm } = await import('../form/rest.js'), D2 = restForm({ D1: { b: [], m: [], p: [], f: [], w: [], s: [], fz: [], bs: [], ma: [] }, KENN: new Map(), mitarbeiter: [], heute: '2026-12-23', kw: 52, jetzt: Date.UTC(2026, 11, 23, 9), EINSTELLEN: E })
+    expect(D2.ei, JSON.stringify(D2.ng)).toBeTruthy(); let n = 0
+    for (const [h, g] of Object.entries(E.gebaeude)) g.einstellungen.forEach((z, i) => { n++; expect(D2.ei.g[h].l[i][18]).toBe(z.id); expect(D2.ei.g[h].l[i][0]).toBeTruthy() }); expect(n).toBeGreaterThan(20)
+  })
   it('Lohn hat hier keine Einstellung, und niemand rechnet eine Wirkung für ihn', async () => {
     const { K, E } = await lauf(Date.UTC(2026, 11, 23, 9)); expect(E.gebaeude.lohn).toMatchObject({ einstellungen: [], moeglich: 0 }); expect(E.gebaeude.lohn.hinweis).toBeTruthy()
     const nurLohn = K.EAUS.lohn.filter((x) => !Object.entries(K.EAUS).some(([b, l]) => b !== 'lohn' && l.some((y) => y.id === x.id))); for (const x of nurLohn) expect(K.EWIRK[x.id]).toBeUndefined()

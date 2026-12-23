@@ -26,14 +26,18 @@ export const VORHER = {
   "20260912160000_ln_und_rechnungen_prozesstabellen.sql": "20260912180000_kv_kraftstoff_fuhrpark_je_vorgang_eine_zeile.sql",
 };
 
+/** L'ordre de la production, quand il n'est pas celui des noms : 20261223213000 (h98) remplace en entier une fonction que 20261223160000 (h97b)
+ *  ne fait que compléter. Posée après, elle refuse (« corps inconnu ») ; posée avant, les deux tiennent. */
+export const NACH = { "20261223213000_zwilling_stopp_haelt.sql": ["20261223160000_planspiel_rechte_1223.sql", "20261223160100_planspiel_freigabe_1223.sql", "20261223160200_planspiel_stopp_saetze_1223.sql"] };
+export const nachher = (liste) => Object.entries(NACH).reduce((l, [vor, spaet]) => (l.includes(vor) ? l.filter((f) => !spaet.includes(f)).flatMap((f) => (f === vor ? [f, ...spaet.filter((x) => l.includes(x))] : [f])) : l), liste);
 export async function migrationsReihenfolge(dir) {
   const alle = (await readdir(dir)).filter((f) => f.endsWith(".sql")).sort();
   for (const [nach, vor] of Object.entries(VORHER)) {
     if (!alle.includes(nach) || !alle.includes(vor)) throw new Error(`migrations-bootstrap : ${nach} / ${vor} introuvable`);
   }
-  return alle
+  return nachher(alle
     .filter((f) => !Object.values(VORHER).includes(f))
-    .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
+    .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f])));
 }
 
 export const ohneSupabaseExtension = (sql) =>
