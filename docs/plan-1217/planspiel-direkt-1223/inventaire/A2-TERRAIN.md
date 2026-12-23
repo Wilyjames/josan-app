@@ -1,6 +1,6 @@
 # A2-TERRAIN : Durchführung, Zeiten, Tagesbericht, Checkliste, QM, Arbeitsunfall (23.12.2026)
 
-**25 défauts trouvés chez moi, 21 corrigés en 5 lots, 4 restants. 10 signalés à d’autres. Le bloc n'est pas fini : la liste « Pas encore regardé » est en bas.**
+**37 défauts trouvés chez moi : 35 corrigés en 12 lots, 1 livré derrière sa clé éteinte, 1 gardé tel quel (voulu). 0 restant. 12 signalés à d’autres. La liste « pas encore regardé » est vide ; ce qui n’a pas pu être prouvé ici est en bas.**
 
 Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clés de la production), base 3ad4ba9ac80. « Rouge avant » = le test échoue sur cette base et passe sur `c4/app-a2-terrain-1223`. Images : `compte4/captures/a2/`. Aucun calcul de paie touché.
 
@@ -20,17 +20,29 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 12 | Unfall au téléphone : deux dates écrites l'une sur l'autre | Vu ; rouge avant | Une seule date | FAIT, lot 3 |
 | 13 | Unfall : « Ja / Nein » larges de 14 px | Vu ; rouge avant | Boutons pleine largeur, taille du pouce | FAIT, lot 3 |
 | 14 | Unfall : « Choose File · No file chosen », en anglais | Vu ; rouge avant | « Foto hinzufügen · optional » | FAIT, lot 3 |
-| 15 | Heute du Mitarbeiter : un refus 403 du Bautagebuch pour chaque ouverture | Vu ; rouge avant | La question n'est plus posée ; ses droits ne changent pas | FAIT, lot 3 |
+| 15 | Heute du Mitarbeiter : un refus 403 du Bautagebuch pour chaque ouverture | Vu ; rouge avant | La question n'est plus posée ; ses droits ne changent pas. **Rectifié : le lot 3 ne suffisait pas (mon test employait un profil qui n'existe pas) ; vraiment corrigé au lot 6, vérifié à l'écran** | FAIT, lot 6 |
 | 16 | Verbandbuch : les boutons BG se touchaient et recouvraient le champ de date | Vu | Écart entre chaque geste | FAIT, lot 4 (vu, sans test) |
 | 17 | Ursachenanalyse : cinq champs « Warum? » identiques | Vu | « 1. Warum? » à « 5. Warum? » | FAIT, lot 4 (vu, sans test) |
-| 18 | Zeiterfassung : très longue (17 000 px au bureau, 27 000 au téléphone), état affiché deux fois | Vu | | RESTE |
-| 19 | QM : l'âge des Urlaube est « — » pour le profil QM ; la direction voit 176 | Vu | Cause pas prouvée | RESTE |
-| 20 | Audit-Kennzahlen : presque tout « nicht gemessen », et « 0 von 0 » | Vu | | RESTE |
-| 21 | Unfall : la Baustelle est à taper à la main alors que la Schicht du jour est connue | Vu | Proposer celle du jour (nouveau comportement, donc une clé) | RESTE |
+| 18 | Zeiterfassung : très longue, état affiché deux fois | Vu | Au bureau, gardé : la pastille porte l'état, la liste à côté ne porte pas de couleur (règle de la maison) ; la longueur est le vrai mois, avec ses filtres et un affichage au défilement. Chez le Sakra, le double est retiré (lot 11) | VOULU / FAIT |
+| 19 | QM : l'âge des Urlaube est « — » | Vu | Cause : le serveur cache la date de la demande aux profils sans la vue Anträge (décision du 11.11). Droit inchangé ; l'écran dit « Antragsdatum für dein Profil nicht sichtbar » | FAIT, lot 8 (sans test propre) |
+| 20 | Audit-Kennzahlen : « Quelle nicht gelesen » pour des données qui n'existent pas | Vu ; rouge avant | Trois phrases : pas encore saisi dans l'app, pas compté ici, pas lu | FAIT, lot 8 |
+| 21 | Unfall : la Baustelle est à taper alors que la Schicht du jour est connue | Vu, clé allumée et éteinte | Bouton « Heute: … », jamais rempli d'office ; clé `arbeitsunfall:baustelle_heute_1223`, ÉTEINTE | LIVRÉ, lot 10 |
 | 22 | Sakra à 360, « mein Team » : trois phrases de bureau en tête | Vu (signalé par MA-2) ; rouge avant | Retirées pour lui ; le bureau les garde | FAIT, lot 5 |
 | 23 | Trois listes déroulantes pour trois personnes | Vu ; rouge avant | Cachées sous 6 personnes, pour lui seulement | FAIT, lot 5 |
 | 24 | « Vor dem Abschluss zu erfassen 3 » pendant la Schicht | Vu ; rouge avant | « Nach der Schicht zu erfassen » ; le compte ne change pas | FAIT, lot 5 |
 | 25 | « Uhrzeit wähl… » coupé | Vu ; rouge avant | « von » et « bis » | FAIT, lot 5 |
+| 26 | Le Sakra ne trouvait plus le Bautagebuch sur Heute | Vu | Bouton remis sur Heute | FAIT, lot 6 |
+| 27 | Bautagebuch au téléphone : la feuille cachait son bouton « Speichern » | Vu | Feuille entière, Wetter qui se replie | FAIT, lot 6 |
+| 28 | QM, « Dossier schließen » demandait une exception que le serveur refuse toujours | Vu ; testé | L'écran dit ce qui manque d'abord (Wirksamkeit) | FAIT, lot 7 |
+| 29 | Audit : période de 23 jours choisie, « 118 von 118 Tagen » compté, sans explication | Vu ; rouge avant | Le calcul reste (décision du 11.11) ; l'écran dit la période comptée | FAIT, lot 8 |
+| 30 | Audit : « 2026-12-23 » dans les phrases et le paquet | Vu ; rouge avant | 23.12.2026 | FAIT, lot 8 |
+| 31 | Lohn, « Abrechnen » restait gris tant que le curseur était dans le texte | Vu | Il se libère pendant la frappe | FAIT, lot 9 |
+| 32 | Lohn : ce qui manque au formulaire ne se lisait qu'au survol | Vu | Écrit sous le bouton | FAIT, lot 9 |
+| 33 | Checkliste : 26 semaines écrites à la suite pour choisir une A-Nummer | Vu | « 13.07.2026 – 08.01.2027 · 130 Einsatztage » | FAIT, lot 9 (vu, sans test) |
+| 34 | Checkliste : « Gearbeitete Tage » pour des jours encore à venir | Lu à l'écran | « Einsatztage laut Plan » | FAIT, lot 9 (sans test) |
+| 35 | Übergabe : la première note, encore vide, parlait d'« archivieren » | Vu | « Schreib zuerst die Notiz, dann kannst du speichern. » | FAIT, lot 9 |
+| 36 | Zeiterfassung du Teamleiter : mots du bureau (demande de MA-1 et COORD4) | Vu | « Anders als geplant », « Abwesend, Grund fehlt », « Stunden für den Lohn », « trägt das Büro ein ». La colonne des heures reste : décision du 18.11 | FAIT, lot 11 |
+| 37 | Un onglet du LN-Management ne s'ouvrait pas sans Leistungsnachweis précis (demande de COORD4) | Testé | L'onglet voyage seul, depuis l'app et depuis le Planspiel | FAIT, lot 12 |
 
 **Vérifié, et juste :** déclarer un Arbeitsunfall au téléphone jusqu'au Verbandbuch de la Verwaltung, avec l'alerte BG. Präsenz : « anwesend », « abwesend » avec motif obligatoire, garde à la clôture, une Ist changée passe la carte en « Abweichung gemeldet · +1:30 ». Tagesbericht : Tag, KW, Monat, Jahr, « Tag fertig ». QM : Ursachen et Sofortmaßnahme s'enregistrent.
 
@@ -44,9 +56,12 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 - A6 : « blitz » peut aussi s'afficher dans `EntscheidungsSicht.jsx` (112, 255) : lu, pas vu.
 - MA-TELEFON : « Bitte bestätige deine Schicht » pour le 24.12. alors que le Plan dit « bestätigt ». À vérifier.
 
+- A5 : à l'ouverture de la Durchführung par la direction, l'état des cloches est relu 5 fois (`state:notifstatus`).
+- CSS-BUERO / A1 : deux bancs rouges dans la base du 23.12 matin, pas de moi : `ma-optionen-1219`, `audit-g2/g2-app-quelle` (à relire sur la nouvelle tête).
 - Zwilling (Z) : dans la QM-Übersicht, « Frist heute: Rechnung fehlt » et « Frist morgen: Rechnung fehlt » ne nomment pas le chantier.
 
 **Vu ensuite (sans correction) :** mode sombre de la Durchführung et de la QM-Übersicht, lisible. Zeiterfassung : « Freigeben » et « Stunden abrechnen » sont gris pour l'Einsatzleitung, avec la raison au survol ; les droits sont ceux d'aujourd'hui.
-**À vérifier :** clôturer une Kontrolle une demi-seconde après le dernier « anwesend » affiche encore cette personne comme « noch nicht geprüft », alors que la carte la montre « anwesend » juste après. Vu une fois ; l'avertissement est de trop, rien n'est perdu.
-
-**Pas encore regardé :** Ist « Freigeben » et « Abrechnen » avec le profil Lohn ; clôture d'une Kontrolle jusqu'au bout et réouverture ; Vertretung, Übergabe, Diktat et pièces jointes du Tagesbericht ; Bautagebuch écrit par un Sakra ; Checkliste ; Audit au-delà de l'étape 1 ; clôture d'une Abweichung ; mode sombre des autres écrans ; vitesse.
+**Regardé ensuite, et juste :** Lohn : « Freigeben » et « Stunden abrechnen » jusqu'à l'enregistrement ; Kontrolle : clôture, puis réouverture avec motif ; Abwesenheit, Vertretung et Übergabe-Notiz enregistrées ; Diktat sans micro et pièce d'un type interdit : message clair ; Checkliste : Akte créée, un point coché, Entwurf déposé ; Abweichung de l'évaluation à la clôture ; Audit : les six étapes ; Bautagebuch du Sakra visible au bureau.
+**Vitesse (machine d'essai, réseau local, app déjà ouverte) :** Durchführung 1,3 s la première fois, 0,4 s ensuite ; Lohn-Monat 2,9 s puis 0,9 s ; Tagesbericht 0,9 s ; Audit 0,4 s ; Baustellen-Postfach 1,3 s. Rien à corriger dans mon bloc.
+**Pas revu :** « noch nicht geprüft » juste après un « anwesend » suivi d'une clôture : essayé de nouveau, ne se reproduit pas.
+**Pas prouvable ici :** l'envoi d'une vraie pièce jointe (la machine d'essai n'a pas de dépôt de fichiers ; l'échec est dit clairement) ; un vrai téléphone ; la vraie base.
