@@ -93,11 +93,14 @@ it("la préparation : deux appareils disent oui en même temps, UN message part,
 it("un brouillon passe d'un appareil à l'autre et ne part qu'une fois ; le retour propose la seconde nouvelle", async () => {
   const a = await geraet("eva"); await frage(a, "Schick Max Muster eine Nachricht: Treffpunkt ist Tor Nord");
   await a.waitForSelector(A("assistent.befehl.ja")); await a.waitForTimeout(1200);
+  expect(await a.innerText(A("assistent.befehl.entwurf"))).toMatch(/Max Muster[\s\S]*Treffpunkt ist Tor Nord/);   // le nom et le texte AVANT le oui
   const b = await geraet("eva", { breite: 360, hoehe: 780 }); await reiter(b, "Aufträge");
   await b.waitForSelector(A("assistent.auftrag.annehmen")); await ohneDebord(b); await bild(b, "s2-auftraege-360");
   await b.click(A("assistent.auftrag.annehmen")); await b.waitForSelector(A("assistent.befehl.ja"));
   expect(gesendet).toHaveLength(0);
+  await b.locator(A("assistent.befehl")).scrollIntoViewIfNeeded(); await bild(b, "s2-nachricht-text-360");
   await b.click(A("assistent.befehl.ja")); await b.waitForSelector(A("assistent.befehl.zurueck"));
+  expect(gesendet[0]).toMatchObject({ an: "ma:m1", text: "Treffpunkt ist Tor Nord", titel: "Nachricht von Eva Einsatz" });
   await a.click(A("assistent.befehl.ja")); await a.waitForTimeout(800);
   expect(gesendet).toHaveLength(1);
   expect(await a.innerText(A("assistent.befehl"))).toContain("schon beantwortet");
