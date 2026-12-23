@@ -2,14 +2,14 @@
 
 Branche `c2/jahreswechsel-1223`, base `reprise/c2-h96h-1223` (de1a6de72ff). Aucune migration, aucune clé neuve. Données inventées partout.
 
-## À PRENDRE : f84f4939012 (réunie avec h97 @ 56af5fec3a1) — remplace 505204d8853 et 250ecf3908d
+## À PRENDRE : 3529a75a22f (réunie avec h97 @ 0fad5020b90) — remplace 505204d8853 et 250ecf3908d
 
 - **Le lot 2 (compte de congés) est retiré.** A3-PERSONAL corrige les mêmes points dans `urlaubJahresregeln.js`, sous trois clés. Les deux ensemble corrigeraient le report deux fois. J'aurais dû lire sa fiche avant. Tout ce qui est écrit du lot 2 plus bas ne vaut plus que comme trace.
 - Mes épreuves de congés jouées sur la version d'A3, clés allumées : décembre changé en janvier, Krank tardif, saisie négative passent. Une différence de règle : un solde négatif au 31.12. devient 0 au passage chez A3, il restait négatif chez moi. Je garde la règle d'A3 : elle ne fait perdre aucun jour à personne. Un report négatif saisi à la main reste possible.
 - **Donc avant le 01.01. : poser A3 et allumer ses clés**, sinon le compte de congés garde ses défauts de passage d'année.
 - « Woche kopieren », « Woche anlegen » et le tri des semaines de projet : déjà réparés dans h97, sa version reste. L'import Excel suit la même forme.
 - Épreuves : 1 259 fichiers voisins à Berlin, 12 952 tests, 26 rouges, les mêmes 26 sur h97 sans moi. Pas joué en UTC sur cette tête.
-- Fusion avec h97 @ 0fad5020b90 ou A3 @ 4032b698559 : deux conflits, `c2-parcours-1222/_komplemente.js` et `dossier-warum-1219.test.jsx`. Ce sont des listes : garder les deux côtés.
+- Sur 3529a75a22f : 35 fichiers de gardes en UTC, 3 rouges, les mêmes que h97 seule.
 
 ## Lot 1 : ordre des semaines, dates sans année (424db36173b)
 
