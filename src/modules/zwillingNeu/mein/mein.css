@@ -37,6 +37,5 @@
 .zn-reihen>.zn-antwort{border:0;border-radius:0;background:none}
 .zn-reihen>.zn-antwort+.zn-reihe,.zn-reihen>.zn-reihe+.zn-antwort{border-top:1px solid var(--zn-linie)}
 @container zn (max-width:34rem){.zn-reihe:has(>.zn-paar){grid-template-columns:minmax(0,1fr)}}
-/* la place d'une carte qui arrive : la hauteur d'une carte ordinaire, sans texte (« wird geladen » est dit dessous) */
-.zn-platz{min-height:9.9rem;border-style:dashed;opacity:.45}
-@container zn (max-width:34rem){.zn-platz{min-height:13rem}}
+/* la place d'une ligne qui arrive : sa hauteur, sans texte (« wird geladen » est dit dessous) */
+.zn-platz{border-style:dashed;opacity:.45}

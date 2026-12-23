@@ -5,7 +5,7 @@ import { beiDirRechnen, standSetzen, standLeeren } from "../../../zwillingMa/bei
 vi.mock("../../../zwillingMa/quellen.js", () => ({ NETZ_NICHT_LESBAR: "Abläufe: nie lesbar", maAusStamm: () => null, useZwillingQuellen: () => ({ schichten: { ok: true, daten: { faellige: [], bestaetigt: 1 } }, ln: { ok: false, grund: "42501" },
   antraege: { ok: true, daten: { alt: [{ id: "u", typ: "urlaub", status: "beantragt", von: "2030-02-01", erstellt: "2030-01-02" }], sonstige: [] } } }) }));
 const { default: MaSeiteTor } = await import("../MaSeiteTor.jsx"), { mehrBekannt } = await import("../../kern/info.js"), { InfoAntworten } = await import("../../../gemeinsam/info/InfoZeile.jsx");
-const { MeinStand } = await import("../../../zwillingMa/ZwillingMaAnsicht.jsx"), { default: MaSeite } = await import("../MaSeite.jsx"), { schichtenVon } = await import("../MaSeiteTor.jsx");
+const { MeinStand } = await import("../../../zwillingMa/ZwillingMaAnsicht.jsx"), { default: MaSeite } = await import("../MaSeite.jsx"), { ZnGrosseKarte } = await import("../../kern/Karten.jsx"), { schichtenVon } = await import("../MaSeiteTor.jsx");
 const KARTE = { "ma:zwilling_einfach_1213": "an", "ma:mein_zwilling_sichtbar_1214": "an" }, NEU = { ...KARTE, "zwilling:nach_planspiel_1223": "an" };
 const mit = (k) => { schalterLeserSetzen(() => k); return renderToStaticMarkup(<MeinStand daten={{ weeks: [], stammdaten: { mitarbeiter: [] } }} meId="ma-1" name="Erika Beispiel" />); };
 afterEach(() => { schalterLeserSetzen(null); standLeeren(); });
@@ -33,7 +33,9 @@ describe("Mein digitaler Zwilling, Mitarbeiter (Z1)", () => {
   });
   it("« Mehr dazu » nur mit dem, was man weiß; nichts mehr zu sagen: kein Knopf, die Frist bleibt in der Zeile", () => {
     const leer = bild({ stand: beiDirRechnen({ aufgaben: [{ id: "fg", g: 0, verb: "Fahrgemeinschaft: Ich komme?", sub: "Musterstadt", due: "überfällig" }] }) }); expect(leer).not.toMatch(/Mehr dazu|nicht eingetragen/); expect(leer).toContain("überfällig");
-    const mit1 = bild({ stand: beiDirRechnen({ aufgaben: [{ id: "ln", g: 0, verb: "Leistungsnachweis offen", sub: "Musterstadt", due: "überfällig", seit: "2030-01-02" }] }) }); expect(mit1).toContain("Mehr dazu");
+    const mit1 = bild({ stand: beiDirRechnen({ aufgaben: [{ id: "ln", g: 0, verb: "Leistungsnachweis offen", sub: "Musterstadt", due: "überfällig", seit: "2030-01-02" }] }) }); expect(mit1).toContain('class="zn-zeile"'); expect(mit1).not.toContain("Mehr dazu");   // la ligne se tait ; la feuille le dit
+    const blatt = (x) => renderToStaticMarkup(<ZnGrosseKarte eintrag={{ id: "ln", was: "Leistungsnachweis offen", wann: "überfällig", geste: "Öffnen", schwere: "rot", nurBekannt: true, warumDu: "", ...x }} />);
+    expect(blatt({ seit: "2030-01-02" })).toContain("Mehr dazu"); expect(blatt({})).not.toContain("Mehr dazu");
     const nur = mehrBekannt({ id: "ln", was: "x", wann: "überfällig", seit: "2030-01-02", geste: "Öffnen" }), h = renderToStaticMarkup(<InfoAntworten nur={nur} punkt={{}} />);
     expect(h).toContain("seit 02.01.2030, überfällig"); expect(h).not.toMatch(/nicht eingetragen/); expect(nur).toHaveLength(1);
   });
