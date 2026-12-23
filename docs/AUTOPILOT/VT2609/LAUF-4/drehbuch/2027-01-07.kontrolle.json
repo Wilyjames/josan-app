@@ -538,12 +538,6 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "fahrzeug_zuordnungen_beendet"
-    },
-    {
-     "profil": "verwaltung",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "zustand": "absent"
     }
    ],
    "kontrollen": [],
