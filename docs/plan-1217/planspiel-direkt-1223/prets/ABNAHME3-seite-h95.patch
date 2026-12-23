@@ -1,0 +1,21 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/stil-voll.css b/docs/plan-1217/planspiel-direkt-1223/seite/stil-voll.css
+index 0f66ef638aa..3d008bba6b0 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stil-voll.css
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-voll.css
+@@ -68,7 +68,7 @@
+ #rahmen.voll{--kopf:50px}#rahmen.voll.tafel{--rechts:0px}
+ #rahmen.voll header{grid-template-rows:none}
+ #rahmen.voll #stadt{height:auto}
+-#rahmen.voll.tafel #seite{top:auto;left:0;right:0;bottom:0;width:auto;height:53dvh;border-radius:16px 16px 0 0;border-width:1px 0 0;z-index:14;padding-bottom:16px;animation-name:tafelHoch}
++#rahmen.voll.tafel #seite{top:auto;left:0;right:0;bottom:0;width:auto;height:53dvh;border-radius:16px 16px 0 0;border-width:1px 0 0;z-index:14;padding-bottom:16px;animation-name:tafelHoch;overflow-y:auto;overscroll-behavior:contain}
+ #rahmen.voll.tafel #innen{bottom:calc(53dvh - 16px);padding-bottom:16px}
+ #rahmen.voll.tafel #zeit,#rahmen.voll.tafel #meldung,#rahmen.voll.tafel #folgK{display:none}
+ }
+@@ -117,5 +117,7 @@
+ #raumtabs{position:relative;z-index:2}
+ /* Nicht gelesen ist kein 0: kleiner und in Gelb, damit es nicht wie eine Zahl aussieht */
+ .bahnz strong.ngl{font-size:12px;font-weight:620;color:#ffcf80;white-space:nowrap}
++/* Telefon und Tablet: Die Seite ist länger als das Bild, die kurze Meldung bleibt trotzdem im Bild */
++@media(max-width:950px){#toast{position:fixed}}
+ /* Die kurze Meldung trägt die Farbe ihres Inhalts */
+ #toast.x{background:#3a1d20;border-color:#ff8974;color:#ffe3dd}#toast.x .ico{color:#ff8974}#toast.w{background:#33291a;border-color:#ffcf80;color:#fff1d6}#toast.w .ico{color:#ffcf80}
