@@ -1,7 +1,7 @@
 // ============================================================
 //  PLANSPIEL-FASSUNG, DIRECT · C2-PLAN-QUELLEN · 23.12.2026 — toute la chaîne dans un VRAI navigateur, base inventée, session réelle du banc :
 //  durée de chaque Teil, ce qui fige l'écran (longtask de Chromium), un changement vu, une coupure et le retour.
-//    BANK_TMP=<dossier> node scripts/planspiel-direkt-1223/browser.mjs --karte <CLES….tsv> [--breite 390] [--g 3] [--bremse 4] [--dist <dossier déjà bâti>]
+//    BANK_TMP=<dossier> node scripts/planspiel-direkt-1223/browser.mjs --karte <CLES….tsv> [--breite 390] [--g 3] [--bremse 4] [--latenz 80] [--fenster 0] [--dist <dossier déjà bâti>]
 // ============================================================
 import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process";
 import { appBauen, bankStarten, WURZEL } from "../planspiel-abnahme-1222/bank.mjs";
@@ -16,8 +16,8 @@ const bank = await bankStarten({ karte: arg("karte"), dist }), s = await bank.si
 if (+arg("bremse", 1) > 1) { const c = await s.ctx.newCDPSession(p); await c.send("Emulation.setCPUThrottlingRate", { rate: +arg("bremse") }); }
 const da = async (n, max = 120000) => { await p.waitForFunction((k) => window.DIREKT && window.DIREKT.passe.length >= k, n, { timeout: max }); return p.evaluate(() => ({ ...window.DIREKT.passe.at(-1), n: window.DIREKT.passe.length, lang: window.DIREKT.lang.splice(0), form: window.DIREKT.form, kette: window.DIREKT.kette })); };
 const zeig = (w, r) => { console.log(`\n${w}: ${r.ms} ms, ${r.teilweise ? "nur das Betroffene" : "ganz"}; hält an: längstes Stück ${Math.max(0, ...r.lang.map((x) => x[1]))} ms, ${r.lang.filter((x) => x[1] > 100).length} über 100 ms`); for (const e of r.bericht) if (e.zustand !== "behalten") console.log("  ", e.name.padEnd(16), e.zustand + (e.gleich ? " (wie vorher)" : ""), e.ms, "ms, Stau", e.stau ?? 0, e.grund || ""); };
-s.http4.length = 0; s.schreiben.length = 0; s.rufe.length = 0; await p.goto(new URL("/probe/scripts/planspiel-direkt-1223/probe/direkt-probe.html?g=" + arg("g", "3") + "&profil=" + arg("profil", "chefin"), p.url()).href);
-let r = await da(1); for (const f of [...r.form, ...r.kette]) console.log("KETTE", f); zeig("Erster Durchgang", r); const rufe = s.rufe.length; console.log("  Aufrufe", rufe, "Schreiben an Tabellen", s.schreiben.filter((x) => !/\/rpc\/|\/functions\//.test(x.pfad)).length, "(was die Funktionen der Datenbank schreiben, misst gleich.mjs)");
+s.http4.length = 0; s.schreiben.length = 0; s.rufe.length = 0; await p.goto(new URL("/probe/scripts/planspiel-direkt-1223/probe/direkt-probe.html?g=" + arg("g", "3") + "&latenz=" + arg("latenz", "0") + "&fenster=" + arg("fenster", "1") + "&profil=" + arg("profil", "chefin"), p.url()).href);
+let r = await da(1); for (const f of [...r.form, ...r.kette]) console.log("KETTE", f); zeig("Erster Durchgang", r); console.log("  Karte da nach", r.karte, "ms (" + r.zuerst.join(", ") + ") · Anfragen", r.anfragen); const rufe = s.rufe.length; console.log("  Aufrufe", rufe, "Schreiben an Tabellen", s.schreiben.filter((x) => !/\/rpc\/|\/functions\//.test(x.pfad)).length, "(was die Funktionen der Datenbank schreiben, misst gleich.mjs)");
 await p.evaluate(() => { for (let i = 0; i < 40; i++) window.DIREKT.d.geaendert(["app_state#state:conf2"]); }); r = await da(2); zeig("40 Änderungen auf einmal", r);
 // une vraie Absage écrite dans la base : quand chaque résultat neuf est-il là ?
 const tag = await p.evaluate(() => window.DIREKT.wert("WOCHE").tag), roh = (await bank.db.query("select value from public.app_state where key = 'state:conf2'")).rows[0].value, c = typeof roh === "string" ? JSON.parse(roh) : roh, da0 = Object.entries(c).find(([n, x]) => n.startsWith(tag + "_") && Object.values(x.schichten || {}).some((y) => y.st === "bestaetigt"));
