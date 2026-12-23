@@ -17,7 +17,7 @@ import { aufLoeschReste, loeschResteKlaeren, loeschResteStand, loeschRestBehalte
 import { loeschRestAntworten, loeschRestVorschauText } from "../lib/loeschResteText.js";
 import { Zp, ZpAktion, ZpKarte, ZpKopf, ZpListe, ZpMeldung, ZpZeile } from "../modules/zwillingRegler/premium/Teile.jsx";
 
-const CSS = ".lr-karte{margin:0 0 1rem}.lr-antworten{margin:.5rem 0 0;display:grid;grid-template-columns:max-content 1fr;gap:.25rem .75rem;font-size:.8125rem}.lr-antworten dt{color:var(--text-leise,#5b6470)}.lr-antworten dd{margin:0;overflow-wrap:anywhere}.lr-karte summary{cursor:pointer;text-decoration:underline;text-underline-offset:.2rem;font-size:.8125rem;min-height:2rem;display:inline-flex;align-items:center}"
+const CSS = ".lr-karte{margin:0 0 1rem}.lr-antworten{margin:.5rem 0 0;display:grid;grid-template-columns:max-content 1fr;gap:.25rem .75rem;font-size:var(--fs-sm)}.lr-antworten dt{color:var(--text-leise,#5b6470)}.lr-antworten dd{margin:0;overflow-wrap:anywhere}.lr-karte summary{cursor:pointer;text-decoration:underline;text-underline-offset:.2rem;font-size:var(--fs-sm);min-height:2rem;display:inline-flex;align-items:center}"
   + "@media (max-width:37.5rem){.lr-karte .zp-zeile{display:flex;flex-direction:column;align-items:stretch;gap:.625rem}.lr-karte .zp-zeile-rechts{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-start}.lr-antworten{grid-template-columns:1fr}.lr-antworten dd{margin-bottom:.375rem}}";
 
 /** `reste` : bancs. `nurLesen` : vue empruntée, les gestes sont désarmés. */

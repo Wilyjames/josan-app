@@ -53,6 +53,9 @@ export const GF_STEUERUNG_GRUPPEN = Object.freeze({
   "QUALITÄT": "qm",
 });
 
+/** Les Abteilungen dont la tuile ne lit aucun chiffre de l'année (firmenErgebnis) ; banc gf-leiste-ohne-jahr-1223. */
+export const GF_STEUERUNG_OHNE_JAHR = Object.freeze(["teamleiter", "projektmanager", "qm"]);
+
 /** Disposition et Kommunikation : jamais d'outil (ordre du propriétaire). */
 export const GF_STEUERUNG_OHNE = Object.freeze(["PLANUNG", "MATERIAL", "KRAFTSTOFF", "UNTERKUNFT & FAHRTEN", "KOMMUNIKATION"]);
 

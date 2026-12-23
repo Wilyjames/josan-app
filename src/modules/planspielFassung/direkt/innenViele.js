@@ -51,6 +51,7 @@ export async function innenViele(domaene, { profil = null, heute = null, q = nul
   { basis, rechte, profil, heute, an }), { an, codes: mod.SIGNALE })
   const mitModell = innenModellAn(an)
   const [w1, gelesen] = mitModell ? await Promise.all([W1_MODELLE[domaene](), innenW1Quellen(domaene, qq, { rechte, profil, an, ...am, ...(merk ? { lesen: merk.w1 } : {}) }).then((b) => planStandQuellen(domaene, b, { rechte, an, ...(merk ? { lesen: merk.plan } : {}) }))]) : [null, null]
+  const merkW1 = {}   // une lecture, 202 lieux : ce qui ne dépend que d'elle n'est calculé qu'une fois (_w1.js)
   const namen = namenNachRecht(profil, { an }) ?? PLANSPIEL_PROFILE.includes(profil)
   async function lies(ziel, { kw = null } = {}) {
     const e = { art: 'innen', domaene, leser: null, anker: null, filter: null, ziel, hinweis: null }
@@ -58,7 +59,7 @@ export async function innenViele(domaene, { profil = null, heute = null, q = nul
     let modell = innenSignaleSektion(domaene, innenStempel(f(qq, opt), qq), qq, { an, ma: opt.ma })
     modell = innenGrundDazu(domaene, await innenReal1220(domaene, ziel, modell, qq, { an, rechte, profil, heute, kw }), qq, { an })
     if (w1 && modell && modell.verweigert !== true) {
-      try { const M = w1.modell({ gelesen, alt: modell, heute, ...(uhr === undefined ? {} : { uhr }), kw, rechte, profil, selbst: null, ziel }); if (!M.verweigert) modell = { ...modell, modell1222: M } } catch { /* l'intérieur d'hier, comme l'hôte */ }
+      try { const M = w1.modell({ merk: merkW1, gelesen, alt: modell, heute, ...(uhr === undefined ? {} : { uhr }), kw, rechte, profil, selbst: null, ziel }); if (!M.verweigert) modell = { ...modell, modell1222: M } } catch { /* l'intérieur d'hier, comme l'hôte */ }
     }
     modell = tagesberichteDazu(domaene, belegeDazu(domaene, modell, qq, { an, ziel }), qq, { an, rechte })
     if (!modell || typeof modell !== 'object') return { art: 'fehler', domaene }
