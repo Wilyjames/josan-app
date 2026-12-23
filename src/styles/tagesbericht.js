@@ -2461,14 +2461,14 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix thead th{letter-spacing:0}
 /* Aufträge : le formulaire sur 8 colonnes de 12, Frist Tag et Uhrzeit côte à côte ; la liste sous un filet */
 .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--tbd-s5) var(--tbd-grille-gap)}
-.tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div.tb-auftrag-form>*{grid-column:1/span 8;min-width:0;max-width:none}
-.tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div.tb-auftrag-form>div:has(>label+label){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-grille-gap)}
+.tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div[class]>*{grid-column:1/span 8;min-width:0;max-width:none}
+.tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div[class]>div:has(>label+label){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-grille-gap)}
 /* Abläufe : 24 px entre les deux cartes (Vorlagen, Laufende), comme partout */
 .tb-modul[data-design] div.tb-stamm[data-anker="tagesbericht.ablauf"]{gap:var(--tbd-karten)}
 .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>header~header{margin-top:var(--tbd-s5);padding-top:var(--tbd-s6);border-top:1px solid var(--tbd-line-weich)}
 @media(max-width:1023.98px){
   .tb-modul[data-design] .tb-lernen-liste>*{flex-basis:calc((100% - var(--tbd-grille-gap)) / 2)}
-  .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div.tb-auftrag-form>*{grid-column:1/-1}
+  .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div[class]>*{grid-column:1/-1}
 }
 @media(max-width:640px){
   .tb-modul[data-design] .tb-lernen-liste>*{flex-basis:100%}
@@ -2478,7 +2478,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
   .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix :is(th,td){padding-inline:var(--tbd-s2);white-space:nowrap}
   .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe{grid-template-columns:minmax(0,1fr)}
   .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel:not(:last-child){border-right:0;border-bottom:1px solid var(--tbd-line-weich)}
-  .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div.tb-auftrag-form>div:has(>label+label){grid-template-columns:minmax(0,1fr)}
+  .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div[class]>div:has(>label+label){grid-template-columns:minmax(0,1fr)}
 }
 /* — M8 heute (HOTFIX 27.11, clé tagesbericht:design ; demande de la propriétaire : « le Tagesbericht du jour doit être
    rapidement disponible ») — bloc NEUF, aucune règle existante touchée. La carte « Heute » en tête du Cockpit (filet d'or
