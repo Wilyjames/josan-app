@@ -84,3 +84,10 @@ Les anciens bancs de l'envoi et du Tausch tenaient l'ancienne règle : leurs don
 - 248 fichiers ciblés en UTC : 4 rouges, dont 1 adapté (la nouvelle phrase, verte) et 3 déjà rouges sur h96k (`banc-spielen` ⑥, `ueberwachung-r8`, `perf-wp1-ablauf-einmal-gelesen`). 84 fichiers rejoués en Europe/Berlin : seul `perf-wp1` reste rouge.
 - Demandes de COORD2 (14:43) : `plansperre.haupt_1223` est dans `KERN_SCHALTER`. Moteur « Vom Ziel her » : un papier absent chez une personne qui a la fonction sur sa fiche ne l'écarte plus (à confirmer). `ecrans-172-1217` est vert ; `dossier-warum-1219` reste rouge à cause des lignes d'`App.jsx` du lot 1 (C2-ROUGES-SUITE le referme) ; `kern-seite` reste rouge pour `css:v2_ueberschriften_1222`, déjà à la base.
 - Suite complète : pas faite. Navigateur : rien de visible n'a changé à part des phrases, pas rejoué.
+
+## Lot 6 et décisions
+
+- Notation : la fiche dit d'où vient la perte de points, et que ce n'est pas un blocage (`9862e67f368`).
+- Décisions de COORD2 (15:48) : le Führerschein continue de bloquer ; la Notation reste, avec sa phrase.
+- Ordre de pose : `20261223135000` (déjà là), puis `152000`, puis `152100`, puis l'app h97b. La clé `plansperre.haupt_1223` ne se pose pas à la main : absente, la Sperre reste allumée. Les 160000, 160100 et 160200 ne touchent aucune de ces fonctions.
+- Suite du travail (recette du 22.12.) : `C2-SPERRE-129.md`.
