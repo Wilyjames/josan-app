@@ -11,7 +11,7 @@ import { tt } from "../../../../i18n.js";
 import { pultPorten } from "../../../zwillingRegler/vernetzung/pultPorten.js";
 import { stilSetzen } from "./PultRegler.jsx";
 import { PULT_FEHLER } from "./regeln.js";
-import { STOPP_BEREICHE, stoppAus, stoppGrund, seitText } from "./stopp.js"; import { probeAn, probeStopp } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
+import { STOPP_BEREICHE, stoppAus, stoppGrund, seitText, stoppWas, NETZ_MOTOR_SCHALTER } from "./stopp.js"; import { schalterAn } from "../../../../lib/schalterKarte.js"; import { zwillingNeuAn } from "../../../zwillingNeu/kern/schalter.js";   /* Z2 (23.12) : zwilling:nach_planspiel_1223 AN → les phrases du Stopp disent ce qui continue (AUS : à l'octet) */ import { probeAn, probeStopp } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
 
 export const STOPP_CSS = `.ps-pult .pp-stopp-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.5rem;margin-top:.5rem}
 .ps-pult .pp-stopp{display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:#101F2B;border:1px solid #1C3345;border-radius:.75rem;padding:.5rem .625rem}
@@ -58,7 +58,7 @@ export default function StoppLeiste({ pult, profil, porten = null, neuLesen, sta
   return (
     <section className="pp-regeln" data-anker="planspiel-pupitre.stopp" aria-label={tt("Stopp je Bereich")}>
       <h4>{tt("Stopp je Bereich")}</h4>
-      <p className="pp-unter">{tt("Ein Stopp hält alles im Bereich an: der Zwilling startet und erledigt dort nichts mehr. Was schon gesendet ist, bleibt nachprüfbar. Die Einstellungen bleiben gespeichert; „Wieder starten“ gibt genau den Stand von vorher zurück.")}</p>
+      <p className="pp-unter">{tt(zwillingNeuAn() ? `${stoppWas(schalterAn(NETZ_MOTOR_SCHALTER))} „Wieder starten“ gibt genau den Stand von vorher zurück.` : "Ein Stopp hält alles im Bereich an: der Zwilling startet und erledigt dort nichts mehr. Was schon gesendet ist, bleibt nachprüfbar. Die Einstellungen bleiben gespeichert; „Wieder starten“ gibt genau den Stand von vorher zurück.")}</p>
       {!stand ? <p className="pp-hinweis" role="status">{tt("Wird geladen …")}</p>
         : !stand.gelesen ? <p className="pp-hinweis">{`${tt("Stopp je Bereich")}: ${tt("nicht gemessen")}`}</p>
           : !darf ? <p className="pp-hinweis">{tt(profil === "chefin" ? "Stoppen gerade nicht möglich: der Server hat das Recht nicht bestätigt." : "Stoppen: nur die Geschäftsführung.")}</p> : (
@@ -87,7 +87,7 @@ export default function StoppLeiste({ pult, profil, porten = null, neuLesen, sta
         <div className="pp-vorschau" role="alertdialog" aria-label={tt(frage.art === "stopp" ? "Bereich stoppen" : "Bereich wieder starten")}>
           <b>{`${tt(frage.name)}: ${tt(frage.art === "stopp" ? "stoppen?" : "wieder starten?")}`}</b>
           <p className="pp-meldung">{tt(frage.art === "stopp"
-            ? "Alles in diesem Bereich steht sofort auf Stufe 0: keine neuen Starts, keine Schritte des Zwillings. Die Einstellungen bleiben gespeichert."
+            ? zwillingNeuAn() ? stoppWas(schalterAn(NETZ_MOTOR_SCHALTER)) : "Alles in diesem Bereich steht sofort auf Stufe 0: keine neuen Starts, keine Schritte des Zwillings. Die Einstellungen bleiben gespeichert."
             : "Der Bereich läuft wieder genau so, wie er vor dem Stopp eingestellt war.")}</p>{probeAn() ? <ProbeBlick probe={probeStopp(pult, frage.id, frage.art)} /> : null}
           <div className="pp-zeile2">
             <button type="button" className={`pp-knopf haupt${frage.art === "stopp" ? " stopp" : ""}`} data-geste={frage.art === "stopp" ? "pupitre-stopp-ja" : "pupitre-start-ja"} disabled={laeuft} onClick={ja}>{tt(frage.art === "stopp" ? "Ja, stoppen" : "Ja, wieder starten")}</button>

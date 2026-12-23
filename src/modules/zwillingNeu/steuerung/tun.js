@@ -62,6 +62,6 @@ export async function alles(tun, { porten: P }) {
   const offen = ids.filter((id) => n.gestoppt.has(id) !== (tun === "stopp"));
   if (offen.length) return nein(`${tun === "stopp" ? "Noch nicht angehalten" : "Noch nicht gestartet"}: ${offen.map((id) => BEREICH_NAME[id]).join(", ")}. ${fehlerText(r[ids.indexOf(offen[0])])}`);
   const rest = STOPP_BEREICHE.filter((id) => n.gestoppt.has(id));
-  return { ok: true, text: tun === "stopp" ? "Alles angehalten. Er startet und erledigt nichts mehr." : `Läuft wieder wie vorher.${rest.length ? ` Weiter angehalten: ${rest.map((id) => BEREICH_NAME[id]).join(", ")}.` : ""}` };
+  return { ok: true, text: tun === "stopp" ? "Alles angehalten." : `Läuft wieder wie vorher.${rest.length ? ` Weiter angehalten: ${rest.map((id) => BEREICH_NAME[id]).join(", ")}.` : ""}` };
 }
 export const vonAllem = (roh, id) => String((((roh || {}).gestoppt || {})[id] || {}).grund || "").includes(ALLES_MARKE);

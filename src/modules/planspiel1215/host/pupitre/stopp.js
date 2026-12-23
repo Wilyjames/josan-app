@@ -18,6 +18,13 @@ export function stoppAus(r) {
   return { gelesen: true, gestoppt: new Set(ids), seit: Object.fromEntries(ids.map((d) => [d, (r.gestoppt[d] && r.gestoppt[d].seit) || null])), darf: r.darf === true };
 }
 
+/** Ce qu'un Stopp n'arrête PAS (23.12, constat Z2) : le moteur du Netz (netz:motor_1201) et les tâches à l'heure ne lisent pas
+ *  zwilling_bereich_stopp ; ils continuent de commencer, transmettre et rappeler. Une seule phrase pour tous les écrans. */
+export const NETZ_MOTOR_SCHALTER = "netz:motor_1201";
+export const stoppWeiter = (netzMotorAn) => (netzMotorAn ? "Nicht angehalten sind die Tages-Abläufe im Netz und die festen Erinnerungen: Dort wird weiter gestartet, weitergegeben und erinnert." : "Nicht angehalten sind die festen Erinnerungen.");
+/** Ce qu'un Stopp fait, avant le « Ja ». */
+export const stoppWas = (netzMotorAn) => `Der Zwilling beginnt in diesem Bereich nichts Neues und führt keinen seiner Aufträge mehr aus. Die Einstellungen bleiben gespeichert. ${stoppWeiter(netzMotorAn)}`;
+
 /** Le Grund (facultatif, ≤ 300) : « Stopp <Bereich>: … » / « Wieder gestartet <Bereich>: … ». */
 export const stoppGrund = (art, name, grund) => `${art === "start" ? "Wieder gestartet" : "Stopp"} ${name}: ${String(grund == null ? "" : grund).trim()}`.trim().slice(0, 300);
 

@@ -6,7 +6,9 @@ import { BEREICH_VON, BEREICH_MAX, bereichPlan, einzelPlan, stufenWahl } from ".
 import { probeBereich, probeAblauf, probeStopp } from "../../planspiel1215/host/pupitre/probe.js";
 import { STOPP_BEREICHE } from "../../planspiel1215/host/pupitre/stopp.js";
 import { BEREICH_NAME, REIHENFOLGE, TUT, satzVon } from "./namen.js";
-import { tagVon } from "./zeit.js";
+import { selbstVon } from "./beginn.js";
+import { ablaufName } from "../../planspielFassung/direkt/ablaufNamen.js";
+import { tagVon, datum } from "./zeit.js";
 
 const L = (x) => (Array.isArray(x) ? x : []);
 const kappt = (n) => Math.max(0, Math.min(n, BEREICH_MAX));
@@ -23,19 +25,24 @@ export function faelleVon(woche, gruppe) {
 }
 const summe = (l) => l.reduce((n, f) => n + (Number(f.n) || 0), 0);
 
+/** Ce qu'il fait vraiment de lui-même dans un Bereich, en une phrase : « Macht 6 von 94 allein, fragt dich bei 13, schlägt 6 vor ». */
+export function tutSatz(selbst, alle) {
+  const t = [selbst[4] ? `macht ${selbst[4]} von ${alle} allein` : "", selbst[3] ? `fragt dich bei ${selbst[3]}${selbst[4] ? "" : ` von ${alle}`}` : "", selbst[2] ? `schlägt ${selbst[2]}${selbst[4] || selbst[3] ? "" : ` von ${alle}`} vor` : ""].filter(Boolean).join(", ");
+  return t ? t[0].toUpperCase() + t.slice(1) : "Er meldet hier nur";
+}
 /** Une ligne par Bereich, dans l'ordre de l'écran. */
-export function bereiche({ pult, stopp, woche } = {}) {
+export function bereiche({ pult, stopp, woche, netzMotor } = {}) {
   return REIHENFOLGE.map((id) => {
     const g = gruppeVon(pult, id); if (!g) return null;
     const gestoppt = !!(stopp && stopp.gelesen && stopp.gestoppt.has(id)), aus = g.wirkungAn === false;
-    const tut = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0 }; let ungelesen = 0;
-    for (const a of g.ablaeufe) { const t = tutVon(a), n = gestoppt ? 0 : aus && t != null ? Math.min(t, 1) : t; if (n == null) ungelesen += 1; else tut[n] += 1; }
+    const selbst = { 1: 0, 2: 0, 3: 0, 4: 0 }; let ungelesen = 0, nicht = 0;
+    for (const a of g.ablaeufe) { const n = selbstVon(a, pult.schluessel, aus); if (n == null) ungelesen += 1; else if (!n) nicht += 1; else selbst[n] += 1; }
     const stufe = Number.isInteger(g.autopilot) ? g.autopilot : null, eigene = g.ablaeufe.filter((a) => a.quelle && a.quelle !== "domaene" && a.quelle !== "standard").length;
     const faelle = faelleVon(woche, g);
     const zustand = gestoppt ? "gestoppt" : aus ? "aus" : stufe == null ? "einzeln" : "laeuft";
-    const satz = gestoppt ? "Angehalten: er startet und erledigt hier nichts" : aus ? "Er meldet hier nur: das Ausführen ist für diesen Bereich ausgeschaltet"
-      : stufe != null ? satzVon(stufe) : BEREICH_VON[id] ? "nicht gelesen" : "Wird für jeden Ablauf einzeln eingestellt";
-    return { id, name: BEREICH_NAME[id], stufe, zustand, satz, seit: gestoppt ? stopp.seit[id] : null, tut, ungelesen, eigene, ablaeufe: g.ablaeufe.length,
+    const satz = gestoppt ? "Angehalten: er beginnt hier nichts Neues" : aus ? "Er meldet hier nur: das Ausführen ist für diesen Bereich ausgeschaltet"
+      : ungelesen || (stufe == null && BEREICH_VON[id]) ? "nicht gelesen" : `${tutSatz(selbst, g.ablaeufe.length)}${id === "netz" && netzMotor ? ". Tages-Abläufe startet das Netz selbst" : ""}`;
+    return { id, name: BEREICH_NAME[id], stufe, zustand, satz, seit: gestoppt ? stopp.seit[id] : null, selbst, nicht, ungelesen, eigene, ablaeufe: g.ablaeufe.length,
       faelle: faelle ? summe(faelle) : null, einstellbar: !!BEREICH_VON[id] && stufe != null, stoppbar: STOPP_BEREICHE.includes(id) && !!(stopp && stopp.gelesen) };
   }).filter(Boolean);
 }
@@ -107,6 +114,14 @@ export function wirkungSaetze(w) {
   return s;
 }
 
+/** Le nom de bureau d'un Ablauf : la même table que le Planspiel et l'écran « Abläufe ». */
+export const nameVon = (a) => ablaufName(a.titel, a.id);
+/** Sur quoi il a agi : le nom que le serveur donne (`objekt`), sinon ce que le brouillon dit en clair. Une Kennung n'est jamais montrée. */
+export function objektVon(a) {
+  const e = (a && a.entwurf) || {}, w = [a && a.objekt, e.titel, e.name, e.thema, e.beschreibung].map((x) => (typeof x === "string" ? x.trim() : "")).find((x) => x && !/^[\w:-]*\d[\w:-]*$/.test(x)) || "";
+  const t = [e.datum, e.tag, e.deadline].find((x) => /^\d{4}-\d{2}-\d{2}/.test(String(x || "")));
+  return [w.length > 60 ? `${w.slice(0, 59)}…` : w, t ? datum(t) : ""].filter(Boolean).join(", ");
+}
 /** « Heute » : ce qui a été fait, ce qui attend, ce qui a été repris. null = pas lu. */
 export function heuteSicht(heute, pult) {
   if (!heute || !heute.zahl) return null;
@@ -115,7 +130,7 @@ export function heuteSicht(heute, pult) {
     getan: z("ausgefuehrt"), zurueck: z("rueckgaengig"), fehler: z("fehler"), wartet: heute.wartet_ja == null ? null : Number(heute.wartet_ja) || 0,
     liste: L(heute.liste).filter((a) => ["ausgefuehrt", "rueckgaengig", "fehler"].includes(a.status)).map((a) => {
       const ab = ablaufVon(pult, a.ablauf), s = ab && L(ab.schritte).find((x) => x.id === a.schritt);
-      return { id: a.id, um: a.rueckgaengig_am || a.ausgefuehrt_am, was: (s && s.text) || (ab && ab.titel) || "Schritt ohne Namen", ablauf: s && s.text && ab ? ab.titel : "", bereich: ab ? BEREICH_NAME[ab.domaene] : "", status: a.status, stufe: a.stufe, auftrag: a };
+      return { id: a.id, um: a.rueckgaengig_am || a.ausgefuehrt_am, was: (s && s.text && ablaufName(s.text, ab.id)) || (ab && nameVon(ab)) || "Schritt ohne Namen", objekt: objektVon(a), bereich: ab ? BEREICH_NAME[ab.domaene] : "", status: a.status, stufe: a.stufe, auftrag: a };
     }),
   };
 }
@@ -130,10 +145,10 @@ export function verlaufSicht(verlauf, pult) {
     const vor = v.vorher || {}, nach = v.nachher || {}, basis = { am: v.am, grund: v.grund || "", ziel: v.ziel };
     if (art === "stopp") return { ...basis, name: BEREICH_NAME[id] || id, von: vor.gestoppt ? "Angehalten" : "In Betrieb", nach: nach.gestoppt ? "Angehalten" : "In Betrieb", zurueck: neu ? { art: nach.gestoppt ? "start" : "stopp", bereich: id } : null };
     const wort = (n) => (n == null ? "wie überall" : satzVon(n)), a = art === "ablauf" ? ablaufVon(pult, id) : null, dom = VON_BEREICH[id];
-    const name = art === "bereich" ? (id === "global" ? "Alle Bereiche" : BEREICH_NAME[dom] || BEREICH_NAME[id] || (id === "zentral" ? "Zentrale" : id)) : a ? a.titel : null;
+    const name = art === "bereich" ? (id === "global" ? "Alle Bereiche" : BEREICH_NAME[dom] || BEREICH_NAME[id] || (id === "zentral" ? "Zentrale" : id)) : a ? nameVon(a) : null;
     if (!name) return null;   // une ligne du catalogue sans nom lisible : elle reste dans « Verlauf » des anciennes pages
     let zurueck = null, warum = "";
-    if (neu && art === "ablauf") { if (Number.isInteger(vor.stufe)) zurueck = { art: "ablauf", id, titel: name, von: nach.stufe, nach: vor.stufe }; else warum = "Vorher galt die Stufe des Bereichs."; }
+    if (neu && art === "ablauf") { if (Number.isInteger(vor.stufe)) zurueck = { art: "ablauf", id, titel: name, von: nach.stufe, nach: vor.stufe }; else warum = "Nicht rücknehmbar: vorher galt die Stufe des Bereichs."; }
     if (neu && art === "bereich" && dom && Number.isInteger(nach.stufe)) zurueck = { art: "bereich", domaene: dom, bereich: id, von: nach.stufe, nach: Number.isInteger(vor.stufe) ? vor.stufe : null };
     return { ...basis, name, von: art === "ablauf" && vor.stufe == null ? "wie der Bereich" : wort(vor.stufe), nach: wort(nach.stufe), zurueck, warum };
   }).filter(Boolean);

@@ -1,7 +1,7 @@
 // PLANSPIEL-FASSUNG · STOPP (L3) — le message, l'état jamais deviné, le geste après le « Ja ». Portes factices, monde inventé.
 import { describe, it, expect } from "vitest";
 import { handFensterMelden } from "../../../planspiel1215/host/plan1222/hand/fenster.js";
-import { STOPP_BEREICHE } from "../../../planspiel1215/host/pupitre/stopp.js";
+import { STOPP_BEREICHE, stoppWas } from "../../../planspiel1215/host/pupitre/stopp.js";
 import { fassungStoppAn, FASSUNG_STOPP_SCHALTER } from "../schalter.js";
 import { stoppWahl, standNachricht } from "../vertrag.js";
 import { lesen, stoppTun } from "../tun.js";
@@ -53,6 +53,10 @@ describe("Das Ja", () => {
   it("Weigerung und Fehler werden gesagt, nichts wird behauptet", async () => {
     expect(await stoppTun(welt({ weist: "42501" }).P, { bereich: "geld", tun: "stopp" })).toMatchObject({ stand: "nichts", satz: "Nur die Geschäftsführung stoppt einen Bereich. Es ist nichts geändert." });
     expect((await stoppTun(welt({ nichts: true }).P, { bereich: "geld", tun: "stopp" })).stand).toBe("nichts");
+  });
+  it("Z2: vor dem Ja steht, was weiterläuft ; die Seite bekommt denselben Satz", () => {
+    expect(stoppWas(true)).toContain("Nicht angehalten sind die Tages-Abläufe im Netz"); expect(stoppWas(false)).not.toContain("Netz"); expect(stoppWas(true)).not.toMatch(/Alles .* steht/);
+    expect(standNachricht({ an: true, darf: true, gestoppt: {} }, "r", 0, stoppWas(true)).was).toBe(stoppWas(true)); expect(standNachricht(null, "r", 0, "x")).toMatchObject({ gelesen: false });
   });
   it("die Antwort ging verloren: die neue Lesung sagt, was gilt ; ohne Lesung heißt es „nicht gelesen“", async () => {
     expect(await stoppTun(welt({ stumm: true }).P, { bereich: "geld", tun: "stopp" })).toMatchObject({ stand: "ganz", satz: "Geld: gestoppt." });
