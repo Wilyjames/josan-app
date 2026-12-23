@@ -12,11 +12,12 @@ import { alleTeile } from '../direkt/lauf.js'
 import { kontextNeu } from '../direkt/kontext.js'
 import { ichVon } from '../direkt/ich.js'
 import { josanAnschliessen } from '../josan/anschluss.js'
+import { leseFehlerListe, aufLeseFehler } from '../../../lib/leseFehler.js'
 import { zwillingEchtzeit } from '../../zwillingZustand/echtzeit.js'
 import { antriebNeu } from './antrieb.js'
 import { horchen } from './horchen.js'
 import { buehneNeu } from './buehne.js'
-import { letzteHolen } from './letzte.js'
+import { letzteNeu } from './letzte.js'
 
 const GRUND = {
   daten: 'Die Daten für die Stadt sind gerade nicht vollständig lesbar. Es wird gleich noch einmal gelesen.',
@@ -39,12 +40,12 @@ const CSS = `.pfh{position:fixed;inset:0;z-index:9000;background:#07121d;color:#
 
 /** Les pièces réelles ; les bancs donnent les leurs. */
 const PORTEN = {
-  antrieb: (o, profil) => antriebNeu({ ...o, teile: alleTeile, kontext: (alt) => kontextNeu({ sb: supabase, profil, alt }) }),
-  horcher: (o) => horchen({ ...o, sb: supabase, speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }),
+  antrieb: (o, profil) => antriebNeu({ ...o, teile: alleTeile, kontext: (alt) => kontextNeu({ sb: supabase, profil, alt }), leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler } }),
+  horcher: (o) => horchen({ ...o, speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }),
   wer: () => { try { return window.storage.kontoId() || null } catch { return null } },
   // le droit de la session, pas le profil regardé dans la page ; le serveur juge de toute façon chaque geste
   mensch: (profil) => ({ name: DROLE_LABEL[profil] || '', darf: rechtOderListe1219('sonder.zwilling_selbst_einstellen', profil, ['chefin']) === true }),
-  letzteHolen,
+  letzte: () => letzteNeu(supabase),
 }
 
 export default function FassungHost({ profil, onZu, porten = PORTEN }) {
@@ -52,7 +53,7 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
   const [b, setB] = useState({ phase: 'laden', src: null, grund: null })
   useEffect(() => { zu.current = onZu }, [onZu])
   useEffect(() => {
-    const X = B.current = buehneNeu({ antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher, letzteHolen: porten.letzteHolen, wer: porten.wer(), ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: setB, schliessen: () => zu.current && zu.current() })
+    const X = B.current = buehneNeu({ antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher, letzte: porten.letzte(), wer: porten.wer(), ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: setB, schliessen: () => zu.current && zu.current() })
     if (ref.current) X.rahmenSetzen(ref.current)
     const josanAb = josanAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })
     window.addEventListener('message', X.nachricht); X.los()

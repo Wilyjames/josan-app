@@ -1,9 +1,11 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import fs from 'node:fs'
 import vm from 'node:vm'
+import zlib from 'node:zlib'
+import { letzteNeu, codeHolen } from '../letzte.js'
 import { vonSeite, bloeckeVon, startFehlt, START_BRAUCHT, STUECKE, SEITE } from '../protokoll.js'
 import { sagen } from '../sagen.js'
-import { horchen, tabellenAufteilen, ALLES, RUHE_MS, FENSTER_MS, NETZ_MS, STUMM_MS, VOLL_MS, ZWILLING_MS } from '../horchen.js'
+import { horchen, tabellenAufteilen, ALLES, RUHE_MS, FENSTER_MS, NETZ_MS, STUMM_MS, VOLL_MS, ZWILLING_MS, KANAL_MS, ANLAUF_MS } from '../horchen.js'
 import { antriebNeu } from '../antrieb.js'
 import { WIEDER_MS } from '../../direkt/dauerlauf.js'
 import { buehneNeu, sitzungVergessen, PULS_MS, GEDULD_MS } from '../buehne.js'
@@ -37,36 +39,42 @@ describe('sagen', () => {
   })
 })
 
-function hoerWelt(tabellen = ['app_state', 'schichten', 'fahrzeuge', 'plan_wochen']) {
-  const H = {}, ziel = (x) => ({ ...x, h: {}, addEventListener(t, f) { this.h[t] = f }, removeEventListener(t) { delete this.h[t] } })
-  const kanal = { on: vi.fn((a, b, f) => { H[b.table] = f; return kanal }), subscribe: vi.fn((f) => { H.status = f; return kanal }) }, sb = { channel: vi.fn(() => kanal), removeChannel: vi.fn() }
-  const speicher = { subscribe: vi.fn((f) => { H.kv = f; return () => { H.kv = null } }) }, fenster = ziel({ navigator: { onLine: true } }), dok = ziel({ hidden: false }), wecken = vi.fn(), zustand = vi.fn()
-  const h = horchen({ tabellen, wecken, zustand, sb, speicher, fenster, dok }); return { H, h, sb, kanal, fenster, dok, wecken, zustand, was: () => wecken.mock.calls.map(([s]) => [...s].sort()) }
+function hoerWelt(tabellen = ['app_state', 'plan_wochen'], { status = 'SUBSCRIBED' } = {}) {
+  const H = { status }, ziel = (x) => ({ ...x, h: {}, addEventListener(t, f) { this.h[t] = f }, removeEventListener(t) { delete this.h[t] } }), ab = vi.fn()
+  const speicher = { subscribe: vi.fn((f) => { H.kv = (key) => f({ key }); return ab }) }, fenster = ziel({ navigator: { onLine: true } }), dok = ziel({ hidden: false }), wecken = vi.fn(), zustand = vi.fn(), zwAb = vi.fn()
+  const h = horchen({ tabellen, wecken, zustand, speicher, kanal: () => H.status && { status: H.status }, fenster, dok, zwilling: (f) => { H.zw = f; return zwAb } }); return { H, h, ab, zwAb, fenster, dok, wecken, zustand, was: () => wecken.mock.calls.map(([s]) => [...s].sort()), netz: () => zustand.mock.calls.at(-1)[0].netz, minuten: (n) => { for (let i = 0; i < n * 12; i++) vi.advanceTimersByTime(5000); vi.advanceTimersByTime(1) } }
 }
 describe('horchen', () => {
-  it('teilt die Tabellen: eigene Klingel der App, Kanal, stumm', () => { expect(tabellenAufteilen(['schichten', 'kv_zeilen', 'x', 'x'])).toEqual({ zwilling: [], speicher: ['kv_zeilen'], kanal: ['schichten'], stumm: ['kv_zeilen', 'x'] }) })
-  it('Schlüssel des Speichers: nur der erklärte Schlüssel oder seine Familie weckt ; die Uhr schlägt im Takt', () => {
-    const w = hoerWelt(['app_state#state:conf2', 'app_state#state:dt_*', 'schichten', 'uhr']); w.H.status('SUBSCRIBED'); w.H.kv({ key: 'state:fremd' }); vi.advanceTimersByTime(FENSTER_MS); expect(w.was()).toEqual([]); w.H.kv({ key: 'state:conf2' }); w.H.kv({ key: 'state:dt_7' }); vi.advanceTimersByTime(FENSTER_MS); expect(w.was()).toEqual([['app_state#state:conf2', 'app_state#state:dt_7']]); expect(w.h.stumm).toEqual([]); vi.advanceTimersByTime(NETZ_MS); expect(w.was().at(-1)).toEqual(['uhr']); w.h.stop()
+  it('teilt die Tabellen: was klingelt, was der Zwilling meldet, was stumm ist', () => { expect(tabellenAufteilen(['schichten', 'kv_zeilen', 'app_state#state:conf2', 'zwilling_soll', 'zwilling_bild', 'uhr', 'spaeter:app_state#state:x', 'x', 'x'])).toEqual({ schluessel: ['app_state#state:conf2'], zwilling: ['zwilling_soll'], stumm: ['kv_zeilen', 'schichten', 'x', 'zwilling_bild'] }) })
+  it('Schlüssel des Speichers: nur der erklärte Schlüssel oder seine Familie weckt ; die Uhr schlägt jede Minute', () => {
+    const w = hoerWelt(['app_state#state:conf2', 'app_state#plan:*', 'uhr']); w.H.kv('state:fremd'); vi.advanceTimersByTime(FENSTER_MS); expect(w.was()).toEqual([]); w.H.kv('state:conf2'); w.H.kv('plan:week:x'); vi.advanceTimersByTime(FENSTER_MS); expect(w.was()).toEqual([['app_state#plan:week:x', 'app_state#state:conf2']]); w.minuten(1); expect(w.was().at(-1)).toEqual(['uhr']); w.h.stop()
   })
-  it('300 Ereignisse in zwei Tabellen: ein einziges Wecken, sobald Ruhe ist ; eine Salve ohne Pause: spätestens nach 2 s', async () => {
-    const w = hoerWelt(); w.H.status('SUBSCRIBED'); for (let i = 0; i < 150; i++) { w.H.schichten(); w.H.fahrzeuge() } vi.advanceTimersByTime(RUHE_MS - 1); expect(w.was()).toEqual([]); vi.advanceTimersByTime(1); expect(w.was()).toEqual([['fahrzeuge', 'schichten']])
-    for (let i = 0; i < 20; i++) { w.H.schichten(); vi.advanceTimersByTime(FENSTER_MS / 20) } expect(w.was()).toHaveLength(2); w.h.stop()
+  it('300 Signale: ein einziges Wecken, sobald Ruhe ist ; eine Salve ohne Pause: spätestens nach 2 s', () => {
+    const w = hoerWelt(); for (let i = 0; i < 300; i++) w.H.kv('state:a'); vi.advanceTimersByTime(RUHE_MS - 1); expect(w.was()).toEqual([]); vi.advanceTimersByTime(1); expect(w.was()).toEqual([['app_state#state:a']]); for (let i = 0; i < 20; i++) { w.H.kv('state:b'); vi.advanceTimersByTime(FENSTER_MS / 20) } expect(w.was()).toHaveLength(2); w.h.stop()
   })
-  it('stumme Tabellen im Takt; Kanal tot: alles im Takt; Kanal zurück: alles, einmal', () => {
-    const w = hoerWelt(); w.H.status('SUBSCRIBED'); expect(w.h.stumm).toEqual(['plan_wochen']); for (let i = 0; i < STUMM_MS / NETZ_MS - 1; i++) vi.advanceTimersByTime(NETZ_MS); expect(w.was()).toEqual([]); vi.advanceTimersByTime(NETZ_MS); vi.advanceTimersByTime(5); expect(w.was()).toEqual([['plan_wochen']])
-    w.H.status('CHANNEL_ERROR', new Error('x')); expect(w.zustand.mock.calls.at(-1)[0].netz).toBe('unterbrochen'); vi.advanceTimersByTime(NETZ_MS + 5); expect(w.was().at(-1)).toEqual([ALLES]); const n = w.was().length
-    w.H.status('SUBSCRIBED'); vi.advanceTimersByTime(FENSTER_MS); expect(w.was().length).toBe(n + 1); expect(w.was().at(-1)).toEqual([ALLES]); expect(w.zustand.mock.calls.at(-1)[0].netz).toBe('live'); w.h.stop()
+  it('stumme Tabellen alle 5 Minuten, alles alle 30 Minuten', () => {
+    const w = hoerWelt(); w.minuten(STUMM_MS / NETZ_MS - 1); expect(w.was()).toEqual([]); w.minuten(1); expect(w.was()).toEqual([['plan_wochen']]); w.minuten((VOLL_MS - STUMM_MS) / NETZ_MS); expect(w.was().filter(([t]) => t === ALLES)).toHaveLength(1); w.h.stop()
+  })
+  it('der Kanal der App fällt: gesagt, alles jede Minute ; er kommt zurück: alles, einmal ; am Anfang hat er 10 s', () => {
+    const w = hoerWelt(); expect(w.netz()).toBe('live'); w.H.status = 'CHANNEL_ERROR'; vi.advanceTimersByTime(KANAL_MS); expect(w.netz()).toBe('unterbrochen'); w.minuten(1); expect(w.was()).toEqual([[ALLES]]); w.H.status = 'SUBSCRIBED'; vi.advanceTimersByTime(KANAL_MS + RUHE_MS); expect(w.netz()).toBe('live'); expect(w.was()).toHaveLength(2); w.h.stop()
+    const x = hoerWelt(['app_state'], { status: null }); expect(x.netz()).toBe('live'); vi.advanceTimersByTime(ANLAUF_MS + KANAL_MS); expect(x.netz()).toBe('unterbrochen'); x.h.stop()
+  })
+  it('verdeckt oder offline: nichts lesen, beim Zurückkommen genau einmal', () => {
+    const w = hoerWelt(); w.dok.hidden = true; w.H.kv('state:a'); vi.advanceTimersByTime(10000); expect(w.was()).toEqual([]); w.dok.hidden = false; w.dok.h.visibilitychange(); vi.advanceTimersByTime(0); expect(w.was()).toEqual([['app_state#state:a']])
+    w.fenster.navigator.onLine = false; w.fenster.h.offline(); expect(w.netz()).toBe('offline'); w.H.kv('state:a'); vi.advanceTimersByTime(FENSTER_MS); expect(w.was()).toHaveLength(1); w.fenster.navigator.onLine = true; w.fenster.h.online(); vi.advanceTimersByTime(0); expect(w.was()[1]).toEqual([ALLES]); expect(w.was()).toHaveLength(2); w.h.stop()
   })
   it('Signal des Zwillings: sofort, danach höchstens alle 30 s, und keins geht verloren (ein Durchgang weckt nie den nächsten)', () => {
-    let ruf; const weg = vi.fn(), wecken = vi.fn(), sb = { channel: () => ({ on() { return this }, subscribe() {} }), removeChannel() {} }, h = horchen({ tabellen: ['zwilling_fakten', 'zwilling_bild'], wecken, sb, fenster: null, dok: null, zwilling: (f) => { ruf = f; return weg } }); expect(h.stumm).toEqual(['zwilling_bild'])
-    const was = () => wecken.mock.calls.map(([s]) => [...s]); ruf(); vi.advanceTimersByTime(RUHE_MS + 1); expect(was()).toEqual([['zwilling_fakten']]); for (let i = 0; i < 5; i++) { ruf(); vi.advanceTimersByTime(1000) } expect(was()).toHaveLength(1); vi.advanceTimersByTime(ZWILLING_MS); expect(was()).toHaveLength(2); ruf(); h.stop(); expect(weg).toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0)
+    const w = hoerWelt(['zwilling_fakten']); w.H.zw(); vi.advanceTimersByTime(RUHE_MS + 1); expect(w.was()).toEqual([['zwilling_fakten']]); for (let i = 0; i < 5; i++) { w.H.zw(); vi.advanceTimersByTime(1000) } expect(w.was()).toHaveLength(1); vi.advanceTimersByTime(ZWILLING_MS); expect(w.was()).toHaveLength(2); w.h.stop()
   })
-  it('alle 30 Minuten einmal alles, auch wenn nichts klingelt', () => { const w = hoerWelt(['schichten', 'uhr']); w.H.status('SUBSCRIBED'); for (let i = 0; i <= VOLL_MS / NETZ_MS; i++) vi.advanceTimersByTime(NETZ_MS); expect(w.was().filter(([t]) => t === ALLES)).toHaveLength(1); w.h.stop() })
-  it('verdeckt oder offline: nichts lesen, beim Zurückkommen genau einmal', () => {
-    const w = hoerWelt(); w.H.status('SUBSCRIBED'); w.dok.hidden = true; w.H.schichten(); vi.advanceTimersByTime(10000); expect(w.was()).toEqual([]); w.dok.hidden = false; w.dok.h.visibilitychange(); vi.advanceTimersByTime(0); expect(w.was()).toEqual([['schichten']])
-    w.fenster.navigator.onLine = false; w.fenster.h.offline(); expect(w.zustand.mock.calls.at(-1)[0].netz).toBe('offline'); w.H.kv(); vi.advanceTimersByTime(FENSTER_MS); expect(w.was()).toHaveLength(1); w.fenster.navigator.onLine = true; w.fenster.h.online(); vi.advanceTimersByTime(0); expect(w.was()).toHaveLength(2); expect(w.was()[1]).toEqual([ALLES]); w.h.stop()
+  it('stop: abgemeldet, keine Uhr mehr, nichts wird mehr geweckt', () => { const w = hoerWelt(['app_state', 'zwilling_fakten']); w.H.kv('state:a'); w.H.zw(); w.h.stop(); w.h.stop(); expect(w.ab).toHaveBeenCalledTimes(1); expect(w.zwAb).toHaveBeenCalledTimes(1); expect(vi.getTimerCount()).toBe(0); expect(Object.keys(w.fenster.h)).toEqual([]) })
+})
+describe('letzte Lesung', () => {
+  const x = { gelesen: 5, d1: '{"a":"ä"}', d2: '{}', d3: '{}', nichtGelesen: [] }
+  it('legt nur eine vollständige Lesung ab, höchstens alle 5 Minuten, in der Form, die die Seite auspackt', async () => {
+    let t = 0; const rpc = vi.fn(async () => ({ data: { ok: true } })), l = letzteNeu({ rpc }, { code: async () => '0a1b2c3d', jetzt: () => t }); await l.ablegen({ ...x, nichtGelesen: [{ was: 'q' }] }); expect(rpc).not.toHaveBeenCalled(); await l.ablegen(x); await l.ablegen({ ...x, gelesen: 9 }); expect(rpc).toHaveBeenCalledTimes(1); const a = rpc.mock.calls[0][1]; expect(a.p_fassung).toBe('0a1b2c3d'); expect(zlib.inflateRawSync(Buffer.from(a.p_teile.d1, 'base64')).toString('utf8')).toBe(x.d1); t = 300000; await l.ablegen({ ...x, gelesen: 400000 }); expect(rpc).toHaveBeenCalledTimes(2)
+    expect(await letzteNeu({}, { code: async () => { throw new Error('x') } }).holen()).toBe(null)
   })
-  it('stop: Kanal zu, keine Uhr mehr, nichts wird mehr geweckt', () => { const w = hoerWelt(); w.H.status('SUBSCRIBED'); w.H.schichten(); w.h.stop(); w.h.stop(); expect(w.sb.removeChannel).toHaveBeenCalledTimes(1); expect(vi.getTimerCount()).toBe(0); expect(Object.keys(w.fenster.h)).toEqual([]) })
+  it('Code der Seite: nur aus echtem JSON (die App als Ersatzseite zählt nicht)', async () => { const r = (typ, j) => async () => ({ ok: true, headers: { get: () => typ }, json: async () => j }); expect(await codeHolen(r('application/json', { code: '0a1b2c3d' }))).toBe('0a1b2c3d'); expect(await codeHolen(r('text/html', {}))).toBe(null); expect(await codeHolen(r('application/json', { code: '<x>' }))).toBe(null) })
 })
 
 describe('antrieb', () => {
@@ -94,8 +102,8 @@ describe('antrieb', () => {
 describe('bühne', () => {
   const voll = (x = 1) => new Map([...START_BRAUCHT, ...STUECKE.map((k) => 'Z_' + k)].map((n) => [n, { n }]).concat([ ['D1', { x, t: '1.250,50 € offen' }], ['BAU', { geheim: 1 }]]))
   function welt({ letzte = null, wer = 'konto-1', k = 'gf' } = {}) {
-    const W = { bilder: [], post: [], G: null, zu: vi.fn(), holen: vi.fn(async () => letzte) }, A = W.A = { wecken: vi.fn(async () => {}), tabellen: async () => ['schichten'], stop: vi.fn() }; W.H = { zustand: () => ({ netz: W.netz || 'live' }), stop: vi.fn() }
-    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzteHolen: W.holen, ursprung: 'https://a.de', wer, ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
+    const W = { bilder: [], post: [], G: null, zu: vi.fn(), holen: vi.fn(async () => letzte), ablegen: vi.fn(async () => null) }, A = W.A = { wecken: vi.fn(async () => {}), tabellen: async () => ['schichten'], stop: vi.fn() }; W.H = { zustand: () => ({ netz: W.netz || 'live' }), stop: vi.fn() }
+    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzte: { holen: W.holen, ablegen: W.ablegen }, ursprung: 'https://a.de', wer, ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
     W.fenster = { PSBUEHNE: {}, postMessage: (d, o) => { expect(o).toBe('https://a.de'); W.post.push(d) } }; W.el = { contentWindow: W.fenster }; W.B.rahmenSetzen(W.el)
     W.von = (art, x) => W.B.nachricht({ origin: 'https://a.de', source: W.fenster, data: { ...x, von: 'josan-planspiel', art } }); W.b = () => W.bilder.at(-1); W.art = (a) => W.post.filter((d) => d.art === a); W.pass = (werte, gelesen, ng = []) => { W.G.arbeitet(true); W.G.gib({ gelesen, werte, nichtGelesen: ng, lesung: { gelesen, fehlt: [] } }); W.G.arbeitet(false) }; return W
   }
@@ -106,7 +114,7 @@ describe('bühne', () => {
     W.pass(voll(2), 60000, [{ was: 'Motoren' }]); const t = W.art('stand').at(-1); expect(Object.keys(t).filter((k) => /^d\d$/.test(k))).toEqual(['d1']); expect(t.nichtGelesen).toEqual([{ was: 'Motoren' }]); W.B.stop(); expect(W.H.stop).toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0)
   })
   it('ohne Recht auf Beträge: kein Betrag verlässt den Host, und die Lesung der Geschäftsführung wird nicht einmal geholt', async () => {
-    const W = welt({ letzte: L, k: 'ad' }); await W.B.los(); expect(W.holen).not.toHaveBeenCalled(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.pass(voll(), 5); expect(W.art('stand')).toHaveLength(1); expect(JSON.stringify(W.post)).not.toMatch(/1\.250/); expect(W.art('stand')[0].d1).toContain('••• €'); W.B.stop()
+    const W = welt({ letzte: L, k: 'ad' }); await W.B.los(); expect(W.holen).not.toHaveBeenCalled(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.pass(voll(), 5); expect(W.ablegen).not.toHaveBeenCalled(); expect(W.art('stand')).toHaveLength(1); expect(JSON.stringify(W.post)).not.toMatch(/1\.250/); expect(W.art('stand')[0].d1).toContain('••• €'); W.B.stop()
     const G = welt({ letzte: null }); await G.B.los(); G.von('bereit'); expect(G.art('stand')).toEqual([]); G.B.stop()   // dasselbe Konto, anderes Profil: nichts von vorher
   })
   it('fehlt etwas Nötiges: nichts gesendet, gesagt ; der nächste gute Durchgang öffnet doch ; fehlt es später, bleibt der Stand und nennt es', async () => {
@@ -138,7 +146,7 @@ describe('bühne', () => {
     const W = welt(); await W.B.los(); W.pass(voll(), 42000); W.B.stop(); const X = welt(); await X.B.los(); X.von('bereit'); expect(X.art('stand')[0]).toMatchObject({ quelle: 'letzte', gelesen: '1970-01-01T00:00:42.000Z' }); expect(X.A.wecken).not.toHaveBeenCalled(); X.von('gezeigt'); expect(X.A.wecken).toHaveBeenCalledTimes(1); X.B.stop(); const Y = welt({ wer: 'konto-2' }); await Y.B.los(); Y.von('bereit'); expect(Y.art('stand')).toEqual([]); Y.B.stop()
   })
   it('Übergabe: einmal mit Bewegung, nach einem Neuladen nur noch, wo sie liegt', async () => {
-    const W = welt(), d = { gelesen: 'x', nichtGelesen: [], hand: [{ id: 'v', von: 'a', nach: 'b' }] }; await W.B.los(); W.von('bereit'); W.G.gibDran({ dran: d, faelle: [] }); expect(W.art('dran').at(-1).dran.h).toHaveLength(1); W.von('bereit'); W.pass(voll(), 9); expect(W.art('dran').at(-1).dran.h).toEqual([]); W.G.gibDran({ dran: { ...d, nichtGelesen: ['Aufgaben'] }, faelle: [] }); expect(W.art('dran').at(-1).dran.h).toEqual([]); W.B.stop()
+    const W = welt(), d = { gelesen: 'x', nichtGelesen: [], hand: [{ id: 'v', von: 'a', nach: 'b' }] }; await W.B.los(); W.von('bereit'); W.G.gibDran({ dran: d, faelle: [] }); expect(W.art('dran').at(-1).dran.h).toHaveLength(1); W.G.gibWege({ um: 'x', l: [1] }); expect(W.post.at(-1)).toMatchObject({ art: 'wege', wege: { l: [1] } }); W.von('bereit'); W.pass(voll(), 9); expect(W.art('dran').at(-1).dran.h).toEqual([]); W.G.gibDran({ dran: { ...d, nichtGelesen: ['Aufgaben'] }, faelle: [] }); expect(W.art('dran').at(-1).dran.h).toEqual([]); W.B.stop()
   })
   it('zurück, neu lesen ; Seite nicht im Build oder stumm: gesagt ; ein Fehler vor dem ersten Bild: gesagt, danach redet die Seite selbst', async () => {
     const still = vi.spyOn(console, 'error').mockImplementation(() => {}), W = welt({ letzte: L }); await W.B.los(); W.B.geladen(W.el); expect(W.b().phase).toBe('laden'); W.von('zurueck'); expect(W.zu).toHaveBeenCalledTimes(1); const n = W.A.wecken.mock.calls.length; W.von('lesen'); expect(W.A.wecken.mock.calls.length).toBe(n + 1); W.von('fehler', { grund: 'x' }); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'start' }); W.von('gezeigt'); W.von('fehler', { grund: 'y' }); expect(W.b().phase).toBe('seite')
@@ -147,13 +155,17 @@ describe('bühne', () => {
 })
 
 describe('ringsum: Kopfzeilen und Service Worker', () => {
-  it('nur /planspiel-fassung/* darf gerahmt werden, und nur von uns', () => {
-    const h = lies('public/_headers'), b = h.split(/\n(?=\/)/).map((x) => x.split('\n').filter((z) => z && !z.startsWith('#'))), alle = b.find((x) => x[0] === '/*').join('\n'), ps = b.find((x) => x[0] === '/planspiel-fassung/*').join('\n')
-    expect(alle).toMatch(/frame-ancestors 'none'/); expect(alle).toMatch(/X-Frame-Options: DENY/); expect(ps).toMatch(/! Content-Security-Policy\n/); expect(ps).toMatch(/! X-Frame-Options\n/); expect(ps).toMatch(/frame-ancestors 'self'/); expect(ps).toMatch(/connect-src 'self';/); expect(h.match(/frame-ancestors 'self'/g).length).toBe(2)
+  it('nur direkt.html und stadt.html dürfen gerahmt werden, und nur von uns ; die abgelegte Seite (h95) bleibt streng', () => {
+    const h = lies('public/_headers'), b = h.split(/\n(?=\/)/).map((x) => x.split('\n').filter((z) => z && !z.startsWith('#'))), alle = b.find((x) => x[0] === '/*').join('\n')
+    expect(alle).toMatch(/frame-ancestors 'none'/); expect(alle).toMatch(/X-Frame-Options: DENY/)
+    const offen = b.filter((x) => x.some((z) => /frame-ancestors 'self'/.test(z))); expect(offen.map((x) => x[0])).toEqual(['/planspiel-fassung/direkt*', '/planspiel-fassung/stadt*'])
+    for (const x of offen.map((y) => y.join('\n'))) { expect(x).toMatch(/! Content-Security-Policy\n/); expect(x).toMatch(/! X-Frame-Options\n/); expect(x).toMatch(/connect-src 'self';/); expect(x).toMatch(/X-Frame-Options: SAMEORIGIN/) }
+    expect(h.match(/X-Frame-Options: SAMEORIGIN/g).length).toBe(2)
   })
-  it('sw.js fasst die Seite nicht an: keine Antwort, nichts abgelegt ; andere Seiten wie gestern', () => {
+  it('sw.js fasst die direkte Seite nicht an: keine Antwort, nichts abgelegt ; andere Seiten wie gestern', () => {
     const H = {}, ablage = vi.fn(), ctx = { self: { addEventListener: (t, f) => { (H[t] = H[t] || []).push(f) }, location: { origin: 'https://a.de', href: 'https://a.de/sw.js' }, registration: {}, clients: {} }, caches: { open: async () => ({ put: ablage }), match: async () => undefined, keys: async () => [] }, fetch: async () => new Response('x', { headers: { 'content-type': 'text/html' } }), URL, Response, Request, Set, Map, Promise, setTimeout, clearTimeout, console, Date }
     ctx.globalThis = ctx; vm.createContext(ctx); vm.runInContext(lies('public/sw.js'), ctx); const ruf = (p) => { const respondWith = vi.fn((x) => { Promise.resolve(x).catch(() => {}) }); for (const f of H.fetch) f({ request: { method: 'GET', url: 'https://a.de' + p, headers: { get: () => null }, mode: 'navigate' }, respondWith, waitUntil: () => {} }); return respondWith.mock.calls.length }
-    expect(ruf('/planspiel-fassung/')).toBe(0); expect(ruf('/planspiel-fassung/direkt.html?n=1')).toBe(0); expect(ruf('/planspiel-fassung/?von=laden&n=1')).toBe(0); expect(ruf('/planspiel-fassung/ps-0a1b2c3d.js')).toBe(0); expect(ruf('/mein_zwilling')).toBe(1); expect(ruf('/planspiel-fassung-laden')).toBe(1)
+    for (const p of ['direkt.html?n=1', 'direkt', 'stadt.html', 'stadt', 'direkt-0a1b2c3d.js', 'buehne-0a1b2c3d.js']) expect(ruf('/planspiel-fassung/' + p), p).toBe(0);   // die abgelegte Seite (h95) hat ihre eigenen Regeln : planspiel-fassung-1223/passage-und-seite.test.js
+    expect(ruf('/mein_zwilling')).toBe(1); expect(ruf('/planspiel-fassung-laden')).toBe(1)
   })
 })
