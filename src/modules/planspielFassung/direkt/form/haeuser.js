@@ -113,7 +113,7 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
 
   const luB = (EINZEL.luecke || {}).bs, luM = (EINZEL.luecke || {}).ma
   // Nicht einzeln gelesen (teile/einzel.js#offenLassen) : Schichten, Stunden und Personen kommen dann aus dem Plan der Woche ; die Räume bleiben leer und sagen „Nicht gelesen.“
-  const kwDa = (Object.values(BAU).find((b) => b && b.m && b.m.kw) || {}).m, planVon = (z) => (ohnePlan ? [] : leit.objekte.filter((o) => o.art === 'schicht' && (L(o.links).map(linkId).filter(Boolean).map(lk).includes(z) || bsNam.get(s(o.name).toLowerCase()) === z)))
+  const kwDa = (Object.values(BAU).find((b) => b && b.m && b.m.kw) || {}).m, planVon = (z) => (ohnePlan ? [] : leit.objekte.filter((o) => o.art === 'schicht' && !(/^ma/.test(z) && (L(o.weg)[0] || {}).zustand === 'entfaellt') && (L(o.links).map(linkId).filter(Boolean).map(lk).includes(z) || bsNam.get(s(o.name).toLowerCase()) === z)))
   const offen = (e, z) => (e && e.fehler && e.raeume ? { ...e, kw: kwDa && kwDa.kw, objekte: planVon(z) } : e || {}), leereRaeume = (e) => L(e.raeume && e.raeume.stufen).map(() => [])
   /* je Baustelle ein Haus: diese Woche, sonst die letzte Woche mit Schichten */
   const bs = BS.map((b) => {

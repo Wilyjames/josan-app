@@ -89,6 +89,10 @@ describe('planspielFassung · direkt · haeuser', () => {
     expect(D1.bs.slice(0, 2).map(n)).toEqual(voll.bs.slice(0, 2).map(n)); expect(D1.ma.map((m) => [m.n, m.h, m.b, m.sch])).toEqual(voll.ma.map((m) => [m.n, m.h, m.b, m.sch]))
     for (const x of [D1.bs[0], D1.bs[1], D1.ma[0], D1.ma[1]]) { expect(x.a).toBe('Nicht gelesen.'); expect(x.r).toHaveLength(8); expect(x.r.flat()).toEqual([]) } expect([...D1.achseBs, ...D1.achseMa].every((q) => q[2] === 'Nicht gelesen.')).toBe(true); expect(D1.achseBs).toHaveLength(8)
   })
+  it('aus dem Plan der Woche gelesen: eine abgesagte Schicht zählt nicht bei der Person, wie in ihrer eigenen Lesung', () => {
+    const w = welt(), raeume = w.EINZEL.ma.m0.achse; for (const id in w.EINZEL.ma) w.EINZEL.ma[id] = { fehler: 'Nachrichten: nicht gelesen', raeume }
+    expect(haeuserForm(w).D1.ma[0]).toMatchObject({ h: 1, sch: 1 }); for (const o of w.BAU['profil/einsatzleiter'].m.objekte) o.weg = [{ zustand: 'entfaellt' }]; expect(haeuserForm(w).D1.ma[0]).toMatchObject({ h: 0, sch: 0 })
+  })
   it('hat für jede Baustelle einen eigenen Platz, auch bei 40 in einer Woche (das Skript brach bei der elften ab) und bei 250 insgesamt', () => {
     const { D1 } = haeuserForm(welt(41)); expect(new Set(D1.bs.map((b) => b.x + ',' + b.y)).size).toBe(41)
     const viele = baustellenSetzen(Array.from({ length: 250 }, (_, i) => ({ j: i < 20 ? 1 : 0, std: i, kw: '' }))); expect(viele.every((b) => Number.isFinite(b.x) && Number.isFinite(b.y))).toBe(true); expect(new Set(viele.map((b) => b.x + ',' + b.y)).size).toBe(250)
