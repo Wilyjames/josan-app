@@ -11,9 +11,16 @@ import { fristenKatalog, BEDINGUNG_FRISTEN } from "../../../../zwillingRegler/le
 import { bedingungSollAn } from "../../../gesten/soll.js";
 import { dossierLesen } from "../../../../zwillingRegler/conceptReste/reglerReste.js";
 import { pultLesen } from "../../pupitre/pupitreDaten.js";
+import { schalterAn } from "../../../../../lib/schalterKarte.js";
+import { hatRecht } from "../../../../../lib/rechte.js";
+import { RECHTE_1223 } from "../../../../planspielFassung/regeln/tiefe.js";
 
 const LEITUNG = ["chefin", "master"];
 const nurLeitung = (f) => (o) => (LEITUNG.includes(o.profil) ? f(o) : null);
+/** S2-HANDELN (23.12.2026) — Zuständigkeit und Verteilung stellt jeder ein, der das Recht planspiel.einstellen hat (ordre du Chef, 14:53 : aussi die Einsatzleitung).
+ *  Le serveur les rend à tout le bureau et dit lui-même `darf_regeln` ; sans la clé planspiel:rechte_1223 : la direction seule, comme hier. */
+const EINSTELLER = ["master", "chefin", "einsatzleiter"];
+const werEinstellt = (f) => (o) => (LEITUNG.includes(o.profil) || (schalterAn(RECHTE_1223) === true && !!o.profil && hatRecht("planspiel.einstellen", o.profil, EINSTELLER) === true) ? f(o) : null);
 
 /** Ce que le catalogue lit. Les six premières : les mêmes fonctions que la ville. */
 export const REGLER_LESER = Object.freeze({
@@ -21,11 +28,11 @@ export const REGLER_LESER = Object.freeze({
   regler: LESER.regler,
   selbst: LESER.selbst,
   autonomie: LESER.autonomie,
-  katalog: nurLeitung(() => LESER.katalog()),
+  katalog: werEinstellt(() => LESER.katalog()),
   modelle: LESER.modelle,
   leitstand: LESER.leitstand,
   netzVerlauf: nurLeitung(() => LESER.netzVerlauf()),
-  traeger: nurLeitung(() => (nurHauptprofilAn() ? traegerLesen() : null)),
+  traeger: werEinstellt(() => (nurHauptprofilAn() ? traegerLesen() : null)),
   profilziel: () => sollZielePorten().profilLesen(),
   stufe5: nurLeitung(() => (stufe5An() ? stufe5Porten().lesen() : null)),
   pult: nurLeitung(({ profil }) => pultLesen({ profil })),
