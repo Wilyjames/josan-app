@@ -32,7 +32,8 @@ export function hindernis(w, jetzt, vor = 0) {
   if (f === 'veraltet') return { art: 'veraltet', text: `Die Daten sind ${alterMin(w, jetzt, vor)} Min. alt. Erlaubt sind weniger als ${w.regel.veraltetMin} Min.` }
   return null
 }
-const spur = (w, e) => ({ ...w, spur: [...w.spur, { nr: (w.spur.length ? w.spur[w.spur.length - 1].nr : 0) + 1, ...e }].slice(-w.regel.spurMax) })
+// « wacheSpur », pas « spur » : ce nom est celui de la porte du journal de l'app (lohn) ; ici rien n'est écrit au journal.
+const wacheSpur = (w, e) => ({ ...w, spur: [...w.spur, { nr: (w.spur.length ? w.spur[w.spur.length - 1].nr : 0) + 1, ...e }].slice(-w.regel.spurMax) })
 
 /** Ein neuer Stand. Ohne gültige, junge Lesung ist er von Anfang an ausgesetzt. */
 export function wacheNeu({ jetzt, lesung = null, fehlt = [], vor = 0, regel = {} } = {}) {
@@ -42,8 +43,8 @@ export function wacheNeu({ jetzt, lesung = null, fehlt = [], vor = 0, regel = {}
 /** Er hält an. Ein zweiter Grund überschreibt den ersten nicht, steht aber in der Spur. */
 export function aussetzen(w, { art, grund, wer = 'Autopilot' }, jetzt) {
   const e = { um: jetzt, was: 'ausgesetzt', art, grund, wer, lesung: w.lesung }
-  if (!w.laeuft) return art === w.art ? w : spur(w, e)
-  return spur({ ...w, laeuft: false, art, grund, wer, seit: jetzt, lesungBeimStopp: w.lesung }, e)
+  if (!w.laeuft) return art === w.art ? w : wacheSpur(w, e)
+  return wacheSpur({ ...w, laeuft: false, art, grund, wer, seit: jetzt, lesungBeimStopp: w.lesung }, e)
 }
 /** Die Runde der Uhr: Sind die Daten inzwischen zu alt, setzt er sich aus. Sie gibt ihn nie wieder frei. */
 export function pruefen(w, jetzt, vor = 0) {
@@ -64,14 +65,14 @@ export function lesungAn(w, { gelesen = null, fehlt = [] } = {}, jetzt, vor = 0)
   /* Lesungen kommen im Takt der Änderungen: Läuft er, steht nur in der Spur, was etwas ändert ; mehrere gleiche hintereinander sind EIN Eintrag (`mal`). */
   if (!w.laeuft || anders || !gut) {
     const e = { um: jetzt, was: neuer ? 'gelesen' : gut ? 'gleiche Kopie' : 'nicht gelesen', art: '', grund: n.fehlt.length ? `Nicht gelesen: ${n.fehlt.join(', ')}.` : '', wer: 'Lesung', lesung: n.lesung }, l = n.spur[n.spur.length - 1]
-    n = l && l.wer === 'Lesung' && l.was === e.was && l.grund === e.grund ? { ...n, spur: [...n.spur.slice(0, -1), { ...l, ...e, mal: (l.mal || 1) + 1 }] } : spur(n, e)
+    n = l && l.wer === 'Lesung' && l.was === e.was && l.grund === e.grund ? { ...n, spur: [...n.spur.slice(0, -1), { ...l, ...e, mal: (l.mal || 1) + 1 }] } : wacheSpur(n, e)
   }
   return { w: pruefen(n, jetzt, vor), neuer }
 }
 /** Ein Mensch gibt ihn frei: { wer, darf }. Beides muss stimmen, die Daten und das Recht ; sonst bleibt er ausgesetzt, und die Ablehnung steht in der Spur. */
 export function freigeben(w, { wer = '', darf = false } = {}, jetzt, vor = 0) {
   if (w.laeuft) return { w, ok: true, text: '' }
-  const nein = (text) => ({ w: spur(w, { um: jetzt, was: 'Freigabe abgelehnt', art: w.art, grund: text, wer: wer || 'unbekannt', lesung: w.lesung }), ok: false, text })
+  const nein = (text) => ({ w: wacheSpur(w, { um: jetzt, was: 'Freigabe abgelehnt', art: w.art, grund: text, wer: wer || 'unbekannt', lesung: w.lesung }), ok: false, text })
   if (!wer) return nein('Es ist nicht bekannt, wer freigibt. Nur ein angemeldeter Mensch darf das.')
   if (darf !== true) return nein('Das darfst du mit deinem Profil nicht freigeben.')
   const h = hindernis(w, jetzt, vor)
@@ -79,7 +80,7 @@ export function freigeben(w, { wer = '', darf = false } = {}, jetzt, vor = 0) {
   // auch wenn die Uhr des Geräts zurückgestellt wurde: Nach zu alten Daten braucht es eine wirklich jüngere Lesung
   if ((w.art === 'veraltet' || w.art === 'unbekannt') && istZeit(w.lesungBeimStopp) && w.lesung <= w.lesungBeimStopp) return nein('Seit der Unterbrechung gibt es keine neuere Lesung. Erst neu lesen.')
   const n = { ...w, laeuft: true, art: '', grund: '', wer, seit: jetzt, lesungBeimStopp: null }
-  return { w: spur(n, { um: jetzt, was: 'freigegeben', art: w.art, grund: `Daten ${alterMin(w, jetzt, vor)} Min. alt.`, wer, lesung: w.lesung }), ok: true, text: '' }
+  return { w: wacheSpur(n, { um: jetzt, was: 'freigegeben', art: w.art, grund: `Daten ${alterMin(w, jetzt, vor)} Min. alt.`, wer, lesung: w.lesung }), ok: true, text: '' }
 }
 /** Zum Behalten über ein Neuladen der Seite hinweg, und zurück. Ein unlesbarer Rest zählt nicht als Erlaubnis: null. */
 export const wacheText = (w) => JSON.stringify(w)

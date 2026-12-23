@@ -47,5 +47,5 @@ function projekt(k, p, eigene) {
 export function modell(ein = {}) {
   const k = kontext(ein), P = k.lies("projekte"), N = k.lies("nachtraege"), offen = liste(N).filter((n) => txt(n.id) && N_WORT[txt(n.status)]);
   const objekte = [...liste(P).filter((p) => txt(p.id)).map((p) => projekt(k, p, offen.filter((n) => txt(n.projektId) === txt(p.id)))), ...offen.map((n) => nachtragObjekt(k, n))];
-  return modellBauen(k, { frage: "Bleibt jedes Projekt im Vertrag?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
+  return modellBauen(k, { frage: "Bleibt jedes Projekt im Vertrag?", stufen: STUFEN, leer: "projektmanager", ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

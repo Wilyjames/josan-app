@@ -22,13 +22,13 @@ const offenesBett = (c) => c.bett === "braucht" || c.bett === "ungelesen";
 const LEER = Object.freeze({ leer: true });
 
 /**
- * @param einheiten [{ id, minuten, gesch, plaetze, unsicher (bool), muss (bool), segment, posten: [{ key, funktion, kandidaten, partner? }] }]
+ * @param einheiten [{ id, minuten, sockel? (minutes déjà perdues par place : la Schicht est arrêtée et l'horloge avance), gesch, plaetze, unsicher (bool), muss (bool), segment, posten: [{ key, funktion, kandidaten, partner? }] }]
  *        kandidat = { id, rang, sicher, spaet (minutes), umplan 0|1, auchPartner, bett: "nein"|"belegt"|"braucht"|"ungelesen", weg, wegUngelesen }
  * @param o.konflikt (personId, einheitA, einheitB) → bool      deux Schichten pour la même personne
  * @param o.woche    (personId, einheiten[]) → bool             la limite de la semaine tient-elle encore ?
  * @param o.betten   (Map einheitId → nombre de lits à prendre) → { suchen, frei, unsicher: Set(einheitId) }
  * @param o.bettKap  (einheit) → { gruppe, frei } | null         capacité de sa nuit et de son lieu (borne)
- * @param o.fahrzeuge (Map einheit → [personId], Set einheitId déjà à confirmer) → { je: Map einheitId → wahl | null } ; null = aucun véhicule → Schicht perdue
+ * @param o.fahrzeuge (Map einheit → [personId], Set einheitId déjà à confirmer, Map einheitId → minutes que la Schicht rend encore) → { je: Map einheitId → wahl | null } ; null = aucun véhicule → Schicht perdue
  * @param o.fahrzeugMoeglich (einheit, [personId]) → bool        sans les autres Schichten
  * @param o.fahrzeugMin (einheit, [personId] | null) → { wechsel 0|1, sicher }   le moins cher SANS les autres Schichten (null : toute équipe)
  * @returns { loesungen: [{ v, wahl: Map einheitId → [kandidat] | null, fahrzeuge, betten }], knoten, vollstaendig }
@@ -40,6 +40,8 @@ export function besteK(einheiten, o) {
   const E = [...einheiten].sort((a, b) => (b.gesch - a.gesch) || (eng(a) - eng(b)) || (b.minuten - a.minuten) || cmp(a.id, b.id));
   const ebenen = E.flatMap((e, ei) => e.posten.map((p, pi) => ({ e, ei, p, pi, letzte: pi === e.posten.length - 1 })));
 
+  // rien de ce que l'on décide maintenant ne commence avant maintenant : une Schicht arrêtée a déjà perdu ce temps, quelle que soit l'équipe
+  const sockel = (e) => e.sockel || 0, spaetVon = (e, cs) => Math.max(sockel(e), ...cs.map((c) => c.spaet || 0));
   const verlust = (e) => { const v = [...NULL_V]; v[V.VERLOREN] = e.minuten; if (e.gesch) v[V.GESCH] = e.minuten; return v; };
   const postenV = (p, c) => {
     const v = [...NULL_V];
@@ -63,7 +65,7 @@ export function besteK(einheiten, o) {
   const grenzeE = E.map((e) => {
     if (e.posten.some((p) => !p.kandidaten.length)) return verlust(e);
     const v = [...NULL_V];
-    let spaet = 0, offen = e.unsicher;
+    let spaet = sockel(e), offen = e.unsicher;
     for (const p of e.posten) {
       if (p.partner != null && p.kandidaten.some((c) => c.auchPartner)) { if (!p.kandidaten.some((c) => c.sicher)) offen = true; continue; }
       postenMin(p).forEach((n, i) => { v[i] += n; });
@@ -136,7 +138,7 @@ export function besteK(einheiten, o) {
   /** La borne d'une Schicht en cours : ses places décidées comptent pour de vrai, les autres au minimum. */
   const angefangen = (e, cs) => {
     if (cs.some((c) => c.leer)) return verlust(e);
-    let v = NULL_V, spaet = 0, offen = e.unsicher;
+    let v = NULL_V, spaet = sockel(e), offen = e.unsicher;
     e.posten.forEach((p, i) => {
       const c = cs[i];
       if (c) { v = plus(v, postenV(p, c)); spaet = Math.max(spaet, c.spaet || 0); if (!c.sicher || (offenesBett(c) && !c.zweit)) offen = true; } else v = plus(v, postenMin(p));
@@ -153,13 +155,13 @@ export function besteK(einheiten, o) {
     if (!o.fahrzeugMin || !e.fzBedarf || cs.some((c) => c.leer)) return a;
     const f = o.fahrzeugMin(e, cs.map((c) => c.id), a[V.BEDINGT] > 0);
     if (!f) return a;
-    const b = [...a]; b[V.FZ] += f.wechsel; if (!f.sicher && !b[V.BEDINGT]) b[V.BEDINGT] = e.minuten - Math.max(0, ...cs.map((c) => c.spaet || 0)) * e.plaetze;
+    const b = [...a]; b[V.FZ] += f.wechsel; if (!f.sicher && !b[V.BEDINGT]) b[V.BEDINGT] = e.minuten - spaetVon(e, cs) * e.plaetze;
     return b;
   };
   /** Le coût d'une Schicht décidée, sans lit libre/à chercher ni véhicule (jugés au bout). */
   const einheitV = (e, cs) => {
     if (cs.some((c) => c.leer)) return verlust(e);
-    let v = NULL_V, spaet = 0, offen = e.unsicher;
+    let v = NULL_V, spaet = sockel(e), offen = e.unsicher;
     e.posten.forEach((p, i) => { v = plus(v, postenV(p, cs[i])); spaet = Math.max(spaet, cs[i].spaet || 0); if (!cs[i].sicher || (offenesBett(cs[i]) && !cs[i].zweit)) offen = true; });
     const a = [...v];
     a[V.VERLOREN] += spaet * e.plaetze; if (e.gesch) a[V.GESCH] += spaet * e.plaetze;
@@ -197,16 +199,17 @@ export function besteK(einheiten, o) {
   };
 
   const blatt = () => {
-    const team = new Map(), bedingt = new Set(), brauchtBett = new Map();
+    const team = new Map(), bedingt = new Set(), brauchtBett = new Map(), nochDrin = new Map();
     for (const e of E) {
       const cs = wahl.get(e.id);
       if (cs.some((c) => c.leer)) continue;
+      nochDrin.set(e.id, e.minuten - spaetVon(e, cs) * e.plaetze);
       team.set(e, [...new Set(cs.map((c) => c.id))]);
       if (einheitV(e, cs)[V.BEDINGT]) bedingt.add(e.id);
       const n = cs.filter((c) => c.bett === "braucht" && !c.zweit).length;
       if (n) brauchtBett.set(e.id, n);
     }
-    const fz = o.fahrzeuge ? o.fahrzeuge(team, bedingt) : { je: new Map() };
+    const fz = o.fahrzeuge ? o.fahrzeuge(team, bedingt, nochDrin) : { je: new Map() };
     let v = NULL_V;
     const fertig = new Map();
     for (const e of E) {
@@ -217,7 +220,7 @@ export function besteK(einheiten, o) {
       if (leer) { v = plus(v, verlust(e)); fertig.set(e.id, null); brauchtBett.delete(e.id); continue; }
       const f = fz.je.get(e.id);
       const a = [...einheitV(e, cs)];
-      if (f) { a[V.FZ] += f.wechsel ? 1 : 0; if (!f.sicher && !a[V.BEDINGT]) a[V.BEDINGT] = e.minuten - Math.max(0, ...cs.map((c) => c.spaet || 0)) * e.plaetze; }
+      if (f) { a[V.FZ] += f.wechsel ? 1 : 0; if (!f.sicher && !a[V.BEDINGT]) a[V.BEDINGT] = e.minuten - spaetVon(e, cs) * e.plaetze; }
       v = plus(v, a);
       fertig.set(e.id, cs);
     }

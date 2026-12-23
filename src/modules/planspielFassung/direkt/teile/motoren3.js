@@ -16,20 +16,24 @@ export function bereicheAus(zeilen, { stufen, faelle, wort }) {
 }
 
 export const teil = {
-  name: 'motoren3', braucht: ['MOTTEIL', 'MOTTEIL2', 'MOTM', 'AUTO', 'MOTLES', 'WERTE', 'MOTORENZ'], liefert: ['MOTSELBST', 'MOTOREN'], tabellen: [],
+  name: 'motoren3', braucht: ['MOTTEIL', 'MOTTEIL2', 'WERTE', 'MOTORENZ'], gern: ['MOTM', 'AUTO', 'MOTLES', 'PROFIL15'], liefert: ['MOTSELBST', 'MOTOREN'], tabellen: [],
   async rechne(K) {
-    const { BEREICH_WORT } = await import('../../../planspiel1215/lesen/fiche.js'), { MOTTEIL: A, MOTTEIL2: B, MOTM, AUTO, MOTLES } = K, la = MOTM.lauf, le = la.letzter, na = la.naechster, z = MOTM.autonomie.zeilen
+    const { BEREICH_WORT } = await import('../../../planspiel1215/lesen/fiche.js'), { MOTTEIL: A, MOTTEIL2: B } = K, [MOTM, AUTO, MOTLES, PROFIL15] = teil.gern.map((n) => (K.werte.has(n) ? K.werte.get(n) : null)), zusammen = (MOTSELBST) => ({ MOTSELBST, MOTOREN: { stand: new Date(K.jetzt).toISOString(), heute: K.heute, kw: 'KW ' + K.kw, quelle: K.MOTORENZ.quelle || 'Die neun Motoren der App', motoren: [A.ziel, A.geht, A.folgen, A.plan, A.halt, B.kommt, B.kosten, B.gelernt, MOTSELBST] } })
+    // ohne das Modell des Motors: die acht anderen bleiben, dieser hat kein Ergebnis (die Seite sagt dann „nicht gelesen“)
+    if (!MOTM) return zusammen(kopfVon(K)('selbst', null))
+    const la = MOTM.lauf, le = la.letzter, na = la.naechster, z = MOTM.autonomie.zeilen
     const stufen = Object.fromEntries(MOTM.autonomie.jeStufe.map((s) => [s.n, s])), jeOrt = {}, vor = {}
     for (const x of z) { const e = jeOrt[x.ort || 'ohne'] ||= { aktionen: 0, machtSelbst: 0, schlaegtVor: 0, meldet: 0 }; e.aktionen++; if (x.stufe >= 4) e.machtSelbst++; else if (x.stufe >= 2) e.schlaegtVor++; else e.meldet++ }
     for (const v of la.schlaegtVor) (vor[v.titel] ||= { titel: v.titel, zahl: 0, braucht: v.braucht, stufe: v.stufe, zuletzt: v.zeitText }).zahl++
     const faelle = AUTO && AUTO.faelle ? AUTO.faelle.bereiche : null, matrix = AUTO && AUTO.regler ? liste(AUTO.regler.matrix) : null
-    const ng = [!MOTLES.selbst && 'Regeln der Selbstständigkeit: nicht gelesen', !faelle && 'Fälle der letzten 28 Tage: nicht gelesen', !matrix && 'Aktionen je Profil: nicht gelesen'].filter(Boolean)
+    const personen = (id) => { const q = liste(PROFIL15).find((x) => x.id === id), p = q && q.personen; return p && Array.isArray(p.traeger) ? p.traeger.length + liste(p.weitere).length : null }
+    const ng = [!(MOTLES && MOTLES.selbst) && 'Regeln der Selbstständigkeit: nicht gelesen', !faelle && 'Fälle der letzten 28 Tage: nicht gelesen', !matrix && 'Aktionen je Profil: nicht gelesen'].filter(Boolean)
     const MOTSELBST = kopfVon(K)('selbst', { satz28: MOTM.autopilot.satz, satz: MOTM.autonomie.satz, stufen: MOTM.autonomie.jeStufe,
-      regeln: liste(MOTLES.selbst).map((x) => ({ bereich: x.bereich === 'global' ? 'alles' : x.bereich === 'projekte' ? 'Projekte' : x.bereich, stufe: x.stufe, wort: stufen[x.stufe] ? stufen[x.stufe].name : null, seit: x.am ? de(berlin(Date.parse(x.am)).tag) : null, grund: x.grund })), summe28: MOTM.autonomie.summe,
+      regeln: liste(MOTLES && MOTLES.selbst).map((x) => ({ bereich: x.bereich === 'global' ? 'alles' : x.bereich === 'projekte' ? 'Projekte' : x.bereich, stufe: x.stufe, wort: stufen[x.stufe] ? stufen[x.stufe].name : null, seit: x.am ? de(berlin(Date.parse(x.am)).tag) : null, grund: x.grund })), summe28: MOTM.autonomie.summe,
       durchgang: { letzter: le ? le.zeitText : null, vor: le ? le.vor : null, betrieb: !le ? null : le.modus === 'echt' ? 'echter Betrieb' : le.modus, naechster: na ? na.zeitText : null, takt: na ? na.herkunft : null, satz: la.satz, getanImLauf: la.getan.length, schlaegtVor: la.schlaegtVor.length, vorschlaege: Object.values(vor).sort((a, b) => b.zahl - a.zahl).slice(0, 12) },
-      bereiche: bereicheAus(z, { stufen, faelle, wort: BEREICH_WORT }), jeOrt, jeProfil: (matrix || []).map((m) => ({ profil: m.profil, personen: m.konten ?? null, aktionen: m.zeilen, jeStufe: m.stufen, abwesend: m.abwesend, vertretung: m.vertretung })),
+      bereiche: bereicheAus(z, { stufen, faelle, wort: BEREICH_WORT }), jeOrt, jeProfil: (matrix || []).map((m) => ({ profil: m.profil, personen: personen(m.profil), aktionen: m.zeilen, jeStufe: m.stufen, abwesend: m.abwesend, vertretung: m.vertretung })),
       organe: MOTM.organe.organe.map((o) => ({ id: o.id, name: o.name, macht: o.macht, bausteine: o.zahl, verbunden: o.verbunden, teilweise: o.teilweise, allein: o.allein })), assistenten: MOTM.assistenten.map((a) => ({ id: a.id, name: a.name, macht: a.macht, ort: a.platz ? a.platz.id : null, organ: a.organName, meldet: a.meldet, gerade: a.gerade })),
       anschluesse: MOTM.anschluesse.zeilen.map((a) => ({ nr: a.nr, name: a.name, ziel: a.ziel, da: a.da, zahl: a.zahl, wort: a.wort, satz: a.satz })), lohn: 'Lohn bleibt außen: nur sichtbar. Der Zwilling spielt ihn nie durch und stellt ihn nie ein.', ...(ng.length ? { nichtGelesen: ng } : {}) })
-    return { MOTSELBST, MOTOREN: { stand: new Date(K.jetzt).toISOString(), heute: K.heute, kw: 'KW ' + K.kw, quelle: K.MOTORENZ.quelle || 'Die neun Motoren der App', motoren: [A.ziel, A.geht, A.folgen, A.plan, A.halt, B.kommt, B.kosten, B.gelernt, MOTSELBST] } }
+    return zusammen(MOTSELBST)
   },
 }

@@ -9,9 +9,8 @@
 //  Les règles de couverture sont celles de `fahrzeugBedarf` (planBedarf.js), sans le permis (non lu ici, dit).
 //  Fuhrpark illisible (droit ou panne) : « nicht gemessen », jamais 0.
 // ============================================================
-import { autoZeilen, fahrzeugDesMa } from "../../fuhrpark/planBedarf.js";
+import { autoZeilen, fahrzeugDesMa, plaetzeFuerTeam } from "../../fuhrpark/planBedarf.js";
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
-import { sitzplaetze } from "../../fahrgemeinschaft/logic.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -33,7 +32,7 @@ export function bedarfGedeckt(b, { fahrzeuge = [], zuordnungen = [] } = {}) {
   const voll = f && (fahrzeuge || []).find((x) => x.id === f.id);
   if (!voll || gesperrt(voll)) return false;
   if (fahrzeugNutzungssperre(voll, new Date(`${b.datum}T12:00:00`))) return false;
-  return sitzplaetze(voll) >= (b.plaetzeNoetig || 1);
+  return plaetzeFuerTeam(voll) >= (b.plaetzeNoetig || 1);
 }
 
 /**

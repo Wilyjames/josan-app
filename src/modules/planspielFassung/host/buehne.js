@@ -3,7 +3,7 @@
 //   ① la page et le premier passage partent ensemble ; ② la page dit « bereit » : elle reçoit la dernière lecture gardée, datée ;
 //   ③ puis chaque passage, en entier, dès qu'il est fini ; ④ un « puls » au moins toutes les 20 s (la page dit « Keine Nachricht » après 90 s).
 //  Un profil qui ne voit pas les montants reçoit des blocs sans montant (direkt/ohneBetraege.js) : retirés ICI, avant tout envoi.
-//  Bild (ce que Host.jsx montre) : { phase: 'laden' | 'seite' | 'fehler', src, grund }
+//  Bild (ce que Host.jsx montre) : { phase: 'laden' | 'seite' | 'fehler', src, grund, anteil }   anteil : part du premier passage déjà lue, 0 à 1
 // ============================================================
 import { nachricht, vonSeite, startFehlt, bloeckeVon, iso, SEITE, BLOECKE } from './protokoll.js'
 import { fuerProfil, siehtBetraege } from '../direkt/ohneBetraege.js'
@@ -21,7 +21,7 @@ export function buehneNeu({ antrieb, horcher, letzteHolen = async () => null, ur
   const werIch = wer ? `${wer}|${ich.k}` : null
   let lebt = true, rahmen = null, bereit = false, da = false, H = null, A = null, liest = false, pulsT = null, geduldT = null, erstT = null, runde = 0, letzte = null, jetzt = null, dran = null
   const hat = {}   // le texte de chaque bloc que la page a déjà
-  let bild = { phase: 'laden', src: null, grund: null }
+  let bild = { phase: 'laden', src: null, grund: null, anteil: 0 }
   const setz = (x) => { if (!lebt) return; bild = { ...bild, ...x }; zeige(bild) }
   const post = (art, rest) => { const f = rahmen && rahmen.contentWindow; if (!lebt || !f || !bereit) return false; f.postMessage(nachricht(art, rest), ursprung); return true }
   const puls = () => { if (pulsT !== null) abbrechen(pulsT); pulsT = lebt ? planen(puls, PULS_MS) : null; const z = H && H.zustand(); post('puls', { verbunden: !z || z.netz === 'live', laeuft: liest }) }
@@ -39,6 +39,7 @@ export function buehneNeu({ antrieb, horcher, letzteHolen = async () => null, ur
       if (bild.phase === 'fehler' && bild.grund === 'daten') setz({ phase: da ? 'seite' : 'laden', grund: null })
       senden(jetzt)
     },
+    fortschritt: (n, von) => { const a = von ? Math.floor((n / von) * 20) / 20 : 0; if (bild.phase === 'laden' && !letzte && a > bild.anteil) setz({ anteil: a }) },
     gibDran: ({ dran: d, faelle }) => dranSenden(dranSeite({ dran: d, faelle })),
     gibWege: (w) => { const s = wegeSeite(w); if (s) post('wege', { wege: s }) },   // un changement passe une fois dans la ville, avant la nouvelle lecture ; jamais répété
     arbeitet: (an) => { liest = an; puls(); if (!an && !jetzt && !letzte && bild.phase === 'laden') setz({ phase: 'fehler', grund: 'daten' }) },   // le premier passage est fini et il manque de quoi dessiner : dit, et relu tout seul

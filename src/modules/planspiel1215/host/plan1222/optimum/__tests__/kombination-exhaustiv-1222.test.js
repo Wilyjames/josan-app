@@ -98,7 +98,7 @@ function allesProbieren({ w, krank, wege, jetzt, ohneSchein = [] }) {
     const je = an.map((e) => {
       const t = wahl[E.indexOf(e)], n = e.posten.reduce((s, p) => s + p.anzahl, 0), d = e.segment.bis - e.segment.von;
       const team = [...t.map((x) => x.id), ...bleibt.filter((z) => z.engagementId === e.engagementId).map((z) => z.ressourceId)];
-      const spaet = Math.max(0, ...t.map((x) => (jetzt == null || istLos(x.id, e.engagementId) ? 0 : jetzt + (W.get(`${x.id}|${e.baustelle}`) || 0) - e.segment.von)));
+      const spaet = Math.max(jetzt == null ? 0 : jetzt - e.segment.von, 0, ...t.map((x) => (jetzt == null || istLos(x.id, e.engagementId) ? 0 : jetzt + (W.get(`${x.id}|${e.baustelle}`) || 0) - e.segment.von)));
       let offen = g.personal.verdikte.find((v) => v.engagementId === e.engagementId).zustand !== "bereit", brauchen = 0;
       for (const x of t) {
         if (istLos(x.id, e.engagementId)) continue;                          // le conducteur sans permis est déjà sur place
@@ -160,6 +160,13 @@ function allesProbieren({ w, krank, wege, jetzt, ohneSchein = [] }) {
   return [...ergebnisse.values()].sort(lex);
 }
 
+/** La même semaine, mais l'heure tombe AU MILIEU : des Schichten arrêtées ont déjà commencé, un seul véhicule peut servir à deux d'entre elles. */
+function szeneUhr(samen) {
+  const s = (samen % 2 ? szene : szenePlus)(samen), z = zufall(samen + 424242);
+  s.jetzt = min(MO, "06:30") + Math.floor(z() * 45) * 60 + Math.floor(z() * 60);
+  return s;
+}
+
 const einer = (samen, bauen = szene) => {
   const s = bauen(samen), stoerung = { ohnePersonen: s.krank, ohneFuehrerschein: s.ohneSchein || [] }, los = geloest(s);
   if (!s.krank.length && !los.length) return null;
@@ -176,7 +183,8 @@ const einer = (samen, bauen = szene) => {
     const nach = optionAnwenden(s.w, stoerung, o).personal.zuteilungen;
     for (const z of s.w.personal.zuteilungen) if (!s.krank.includes(z.ressourceId) && !los.some((l) => l.id === z.ressourceId && l.e.engagementId === z.engagementId)) expect(nach.some((y) => y.ressourceId === z.ressourceId && y.engagementId === z.engagementId && y.rolle === z.rolle), `Szene ${samen}`).toBe(true);
   }
-  return { los: los.length, optionen: r.optionen.length, moeglich: soll.length, verloren: r.optionen[0] ? r.optionen[0].kosten.verloren : null };
+  for (const o of r.optionen) for (const x of o.wahl) if (s.jetzt != null && !(x.beginn >= s.jetzt || x.segment.von >= s.jetzt)) throw new Error(`Szene ${samen}: Beginn vor jetzt`);
+  return { gestartet: r.optionen.flatMap((o) => o.wahl).filter((x) => s.jetzt != null && x.segment.von < s.jetzt).length, los: los.length, optionen: r.optionen.length, moeglich: soll.length, verloren: r.optionen[0] ? r.optionen[0].kosten.verloren : null };
 };
 
 describe("le moteur = la recherche exhaustive", () => {
@@ -185,6 +193,11 @@ describe("le moteur = la recherche exhaustive", () => {
     for (let i = b * 75 + 1; i <= b * 75 + 75; i += 1) { const x = einer(i); if (!x) continue; n += 1; if (x.moeglich > 1) mitWahl += 1; if (x.verloren > 0) knapp += 1; }
     expect(n).toBeGreaterThan(40); expect(mitWahl).toBeGreaterThan(20); expect(knapp).toBeGreaterThan(0);   // le banc n'est pas vide
   }, 60000);
+  it("120 semaines avec l'horloge au milieu de la journée : ce qui a déjà commencé a perdu ce temps, dans le classement aussi", () => {
+    let n = 0, gestartet = 0;
+    for (let i = 1; i <= (Number(process.env.OPTIMUM_SZENEN) || 120); i += 1) { const x = einer(i + (Number(process.env.OPTIMUM_AB) || 0), szeneUhr); if (!x) continue; n += 1; gestartet += x.gestartet; }
+    expect(n).toBeGreaterThan(60); expect(gestartet).toBeGreaterThan(20);
+  }, 600000);
   it("75 semaines avec des permis perdus et des lits rendus", () => {
     let n = 0, mitSchein = 0;
     for (let i = 1; i <= (Number(process.env.OPTIMUM_SZENEN) || 75); i += 1) { const x = einer(i + (Number(process.env.OPTIMUM_AB) || 0), szenePlus); if (!x) continue; n += 1; if (x.los) mitSchein += 1; }
