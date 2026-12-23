@@ -40,7 +40,7 @@ export function antriebImArbeiter(o, { profil, sitzung, aufSitzung = () => () =>
     if (d.art === 'gib') { for (const [n, w] of d.neu) werte.set(n, w); const p = { ...d.p, werte }; if (!p.erst) stand = p; return ruf('gib', p) }
     if (d.art === 'ruf') return ruf(d.name, d.x)
     if (d.art === 'fortschritt') { try { o.fortschritt && o.fortschritt(d.n, d.von) } catch (f) { console.error(f) } return }
-    if (d.art === 'mess') { try { performance.measure('psf:' + d.name, { start: Math.max(0, d.start - performance.timeOrigin), end: Math.max(0, d.ende - performance.timeOrigin) }) } catch { /* ancien navigateur */ } return }
+    if (d.art === 'mess') { try { performance.measure(d.name, { start: Math.max(0, d.start - performance.timeOrigin), end: Math.max(0, d.ende - performance.timeOrigin) }) } catch { /* ancien navigateur */ } return }
     if (d.art === 'frage') { const w = W; Promise.resolve().then(antworten[d.was] || (() => null)).catch(() => null).then((wert) => { if (lebt && W === w) schick({ art: 'antwort', id: d.id, wert }) }); return }
     if (d.art === 'tabellen') { if (tab) { if (d.fehler) tab.nein(new Error(d.fehler)); else tab.ok(d.t); tab = null } return }
     if (d.art === 'bereit') { bereit = true; wach.length = 0; if (frist !== null) abbrechen(frist); frist = null; return }

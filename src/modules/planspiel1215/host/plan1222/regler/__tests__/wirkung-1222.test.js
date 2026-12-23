@@ -123,3 +123,12 @@ describe("le chemin inverse", () => {
     expect(await wegeZumZiel("ziel.x", { katalog })).toEqual({ ziel: null, wege: [], beste: null });
   });
 });
+
+describe("zwilling_frist_wirkung : jamais demandée tant que sa clé est AUS (23.12.2026)", () => {
+  it("clé AUS : la réponse du serveur (55000), sans appel ; clé AN : l'appel", async () => {
+    const { WIRKUNG_PORTEN, FRIST_WIRKUNG_SCHALTER } = await import("../wirkung.js"), { schalterLeserSetzen } = await import("../../../../../../lib/schalterKarte.js");
+    const sql = (await import("node:fs")).readFileSync("supabase/migrations/20261222170000_plan_regler_frist_wirkung_1222.sql", "utf8"); expect(sql).toContain(`->> '${FRIST_WIRKUNG_SCHALTER}'`);
+    schalterLeserSetzen(() => ({})); expect(await WIRKUNG_PORTEN.fristWirkung({ element: "ln_3t", wert: 3 })).toEqual({ fehler: true, code: "55000" });
+    schalterLeserSetzen(null);
+  });
+});
