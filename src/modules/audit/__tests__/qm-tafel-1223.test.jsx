@@ -32,8 +32,14 @@ describe("la même liste que la ville", () => {
   });
   it("pas lu n'est pas « nichts »", () => {
     const o = (laedt) => renderToStaticMarkup(h(QmTafelSicht, { leitwerk: qmLeitwerk(null, { heute: HEUTE }), heute: HEUTE, laedt, oeffnen: () => "" }));
-    expect(o(true)).toContain("Wird gelesen"); expect(o(false)).toContain("Nicht gelesen"); expect(o(false)).not.toContain("Kein Ablauf wartet");
+    expect(o(true)).toContain("Wird noch gelesen"); expect(o(false)).toContain("Nicht gelesen"); expect(o(false)).not.toContain("Kein Ablauf wartet");
   });
+});
+
+it("à moitié lu : ni réponse, ni « rien », et le nombre dit « bisher »", () => {
+  const t = renderToStaticMarkup(h(QmTafelSicht, { leitwerk: qmLeitwerk(DATEI, { heute: HEUTE, abweichungen: [] }), heute: HEUTE, laedt: true, oeffnen: () => "" }));
+  const u = renderToStaticMarkup(h(QmTafelSicht, { leitwerk: qmLeitwerk(DATEI, { heute: HEUTE, abweichungen: [] }), heute: HEUTE, teilweise: true, oeffnen: () => "" })); expect(u).toContain("Nicht alles ist gelesen"); expect(u).toContain("Nein:");
+  expect(t).toContain("bisher 1 Fall"); expect(t).not.toContain("Nein:"); expect(t).not.toContain("Noch keine Abweichung");
 });
 
 describe("la QM-Übersicht", () => {
@@ -52,6 +58,7 @@ describe("« Als Abweichung festhalten »", () => {
   const B = [{ id: "Probeheim Strecke", name: "Probeheim Strecke" }], fall = qmLeitwerk(DATEI, { heute: HEUTE }).teile[0].faelle[0];
   it("depuis chaque cas sauf une Abweichung ; jamais le nom de la personne", () => {
     expect(zeileVon(fall, HEUTE).auch.geste).toBe("Als Abweichung festhalten"); expect(JSON.stringify(vorlageVon(fall))).not.toContain("Demowski");
+    const e = { ...fall, wer: "qm" }; expect([zeileVon(e, HEUTE).warumDu, zeileVon(e, HEUTE, "chefin").warumDu]).toEqual(["Dran bist du.", "Dran ist Qualitätsmanagement."]);
     const nk = qmLeitwerk([], { heute: HEUTE, abweichungen: [{ id: "x", titel: "Absperrung", erfasstAm: "2026-12-20T08:00:00Z", ziel: { art: "baustelle", id: "Ort 1" } }] }).teile.find((t) => t.teil === 3).faelle[0]; expect(zeileVon(nk, HEUTE).auch).toBe(undefined); expect(zeileVon(nk, HEUTE).such).toEqual(["nk:x"]);
   });
   it("la feuille est remplie ; une Baustelle inconnue est écrite, pas devinée ; un véhicule est une Sache", () => {

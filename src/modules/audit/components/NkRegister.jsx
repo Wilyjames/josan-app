@@ -849,7 +849,7 @@ const ZIEL_ART = Object.freeze([
 ]);
 
 function ErfassenPanel({ vorlage = null, baustellen, mitarbeiter, busy, onAbbrechen, onErfassen }) {
-  useEffect(() => { const e = vorlage && document.querySelector("[data-anker='nk.panel.erfassen']"); if (e) { e.style.scrollMarginTop = "5rem"; e.scrollIntoView({ block: "start" }); } }, [vorlage]);   // la feuille remplie arrive sous les yeux
+  useEffect(() => { const e = vorlage && document.querySelector("[data-anker='nk.panel.erfassen']"); if (e) { e.style.setProperty("scroll-margin-top", "5rem"); e.scrollIntoView({ block: "start" }); } }, [vorlage]);   // la feuille remplie arrive sous les yeux
   const [start] = useState(() => felderAus(vorlage, baustellen));   // A2 1223 : « Als Abweichung festhalten » arrive rempli ; rien n'est écrit avant « Erfassen »
   const [herkunft, setHerkunft] = useState(start.herkunft);
   const [zielArt, setZielArt] = useState(start.zielArt), [zielId, setZielId] = useState(start.zielId);
