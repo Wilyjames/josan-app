@@ -479,6 +479,8 @@ export const Z5_NEUER_MA = Object.freeze({
     Object.freeze(["  return(<div className=\"modal-bg fl-bg\"><style>{\".wtoast{display:none}\"}</style><div className=\"fl-card\">", "  return(<div className=\"modal-bg fl-bg\"><div className=\"fl-card\">"]),
   ]),
   "src/AuthGate.jsx": Object.freeze([
+    // d868b998900 (23.12, clé josan:oeffnung_buendel_1223, éteinte) : la lecture groupée part pendant que l'app se charge
+    Object.freeze(["import { oeffnungVorab } from \"./lib/oeffnungVorab.js\"; ", ""]), Object.freeze([" if (erg.zustand === \"ok\") oeffnungVorab(data);", ""]),
     Object.freeze(["ode: anmeldeFehler.code, message: anmeldeFehler.message })); else setPw(\"\");   // Z5 23.12 : le mot de passe ne reste pas derrière la porte — après 25 min sans geste (ou « Abmelden »), un seul appui rouvrait la session", "ode: anmeldeFehler.code, message: anmeldeFehler.message }));"]),
     Object.freeze(["deFehler) { sitzungOertlichSchliessen(); setSession(null); } if (inaktiv) setInfo(tt(\"Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.\"));   // Z5 23.12 : 25 min sans geste — la porte dit pourquoi, app restée ouverte ou rechargée", "deFehler) { sitzungOertlichSchliessen(); setSession(null); }"]),
     Object.freeze(["    const { data: neu, error } = await (async () => {", "    const { error } = await (async () => {"]),

@@ -42,7 +42,6 @@ describe("① la clé", () => {
 describe("② AUS = l'écran d'hier, à l'octet", () => {
   it("les six ajouts ramenés, StammdatenSchirm.jsx est le fichier d'avant (empreinte)", () => {
     let s = vorA3(SCHIRM);   // 23.12 : A3-PERSONAL ramené d abord
-    const knopf = 'onClick={()=>resetPw(a)}>{tt("Passwort zurücksetzen")}</button>'; expect(s.split(knopf).length - 1).toBe(1); s = s.replace(knopf, "onClick={()=>resetPw(a)}>Reset</button>");   // 23.12 : « Reset » dit en allemand
     for (const { neu } of WAS_FEHLT_1223_STAMM_TEXT) { expect(s.split(neu).length - 1, neu.slice(0, 60)).toBe(1); s = s.split(neu).join(""); }   // 23.12 : « was fehlt » (clé AUS)
     for (const r of [...ROLLEN16_STAMM_TEXT, ...P6_MAIL_1223_STAMM_TEXT, ...MA_ANLAGE_1218_STAMM_TEXT]) { expect(s.split(r.neu).length - 1, r.neu.slice(0, 60)).toBe(1); s = s.split(r.neu).join(r.alt); }   // 18.12 : le panel MA (clé AUS) ramené d abord
     for (const r of KONTEN_HOTFIX_1213_STAMM_TEXT) { expect(s.split(r.neu).length - 1, r.neu.slice(0, 60)).toBe(r.anzahl); s = s.split(r.neu).join(r.alt); }
