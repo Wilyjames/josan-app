@@ -28,5 +28,5 @@ export async function faelleLauf(w) {
   const { kontextNeu } = await import('../kontext.js'), A = await import('../teile/faelle_werkzeug.js'), B = await import('../teile/faelle_a.js'), K = kontextNeu({ sb: w.sb, jetzt: w.jetzt })
   for (const [k, v] of Object.entries(w.werte)) K.werte.set(k, v)
   for (const [k, v] of Object.entries(await A.teil.rechne(K))) K.werte.set(k, v)
-  return { K, FAELLE_A: (await B.teil.rechne(K)).FAELLE_A }
+  const { FAELLE_A: a } = await B.teil.rechne(K); return { K, FAELLE_A: a.faelle, nichtGelesen: a.nichtGelesen }
 }
