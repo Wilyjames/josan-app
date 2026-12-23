@@ -137,6 +137,8 @@ export function handschalterPlan(modell, plan, eingaben, { haus, einschaltstelle
     else if (zWahl < kmKlein || zWahl > kmGross) hinweise.push({ code: "hs_zentrale_ausserhalb_warnbereich", blatt, km: zWahl });
     const wahl = e.richtungen && ["A", "B", "beide"].includes(e.richtungen[blatt]) ? e.richtungen[blatt] : null;
     if (!wahl) hinweise.push({ code: "hs_fahrtrichtung_pruefen", blatt });
+    // Un seul sens choisi : cette page compte un poste, la feuille et le personnel gardent les deux côtés. Dit, jamais tu.
+    else if (wahl !== "beide" && !td) hinweise.push({ code: "hs_nur_eine_richtung", blatt, richtung: wahl });
     const verbindung = VERBINDUNG.includes(e.verbindung) ? e.verbindung : null;
     const eigene = [];
 
