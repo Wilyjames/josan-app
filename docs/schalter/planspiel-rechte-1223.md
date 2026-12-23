@@ -1,8 +1,8 @@
 # planspiel:rechte_1223 — « Wer darf was im Planspiel » (compte 2, 23.12.2026)
 
 **Clé** : `read_from["planspiel:rechte_1223"] = "an"` — **livrée AUS** (absente). Lue par le serveur (`planspiel_rechte_an()`) et par l'écran des droits.
-**Migration** : `20261223160000_planspiel_rechte_1223.sql`, après les migrations 149xxx. Contrat : `RECHTE-PLANSPIEL-1223.md` (bus).
-**Profil** : tous. **Retour / Rückweg** : clé absente ou ≠ "an" → le jugement d'hier. SQL : `update public.app_config set value = value - 'planspiel:rechte_1223' where key = 'read_from';` Retour complet : `supabase/rollback/20261223160000_planspiel_rechte_1223_inverse.sql`.
+**Migration** : `20261223661000_planspiel_rechte_1223.sql`, après les migrations 149xxx. Contrat : `RECHTE-PLANSPIEL-1223.md` (bus).
+**Profil** : tous. **Retour / Rückweg** : clé absente ou ≠ "an" → le jugement d'hier. SQL : `update public.app_config set value = value - 'planspiel:rechte_1223' where key = 'read_from';` Retour complet : `supabase/rollback/20261223661000_planspiel_rechte_1223_inverse.sql`.
 
 ## Les quatre droits (« Rollen & Rechte », groupe Planspiel)
 | Droit | Au départ |
@@ -22,7 +22,7 @@
 - Les marques « darf » des lectures disent la même chose que les gardes : l'écran n'ouvre pas un bouton que le serveur refuse.
 
 ## L'écran de l'Administrator
-`/planspiel_freigabe` « Planspiel: Wer darf was? » (menu de l'Administrator, sous « Stammdaten » ; migration `20261223160100_planspiel_freigabe_1223.sql`). Une ligne par profil, trois interrupteurs, effet immédiat, trace au Verlauf, « Rückgängig ». Une fois la clé allumée, seul l'Administrator ou le serveur peut l'éteindre.
+`/planspiel_freigabe` « Planspiel: Wer darf was? » (menu de l'Administrator, sous « Stammdaten » ; migration `20261223661100_planspiel_freigabe_1223.sql`). Une ligne par profil, trois interrupteurs, effet immédiat, trace au Verlauf, « Rückgängig ». Une fois la clé allumée, seul l'Administrator ou le serveur peut l'éteindre.
 
 ## Tief ou einfach
 `src/modules/planspielFassung/regeln/tiefe.json` : une seule table pour l'app et la page ; le début de la Kennung décide. Un début inconnu compte comme « tief ».

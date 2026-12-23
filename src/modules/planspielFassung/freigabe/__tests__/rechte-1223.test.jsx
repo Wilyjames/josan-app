@@ -29,7 +29,7 @@ describe("tief oder einfach", () => {
     expect(tiefeVon("ganz_neu.x")).toBe("tief"); expect(tiefeVon(null)).toBe("tief"); expect(tiefeVon("constructor.x")).toBe("tief");
   });
   it("dieselbe Teilung wie der Server", () => {
-    const sql = readFileSync(path.resolve(import.meta.dirname, "../../../../../supabase/migrations/20261223160000_planspiel_rechte_1223.sql"), "utf8");
+    const sql = readFileSync(path.resolve(import.meta.dirname, "../../../../../supabase/migrations/20261223661000_planspiel_rechte_1223.sql"), "utf8");
     expect(sql).toContain(TIEFE_SATZ.tief);
     for (const [f, g] of [["zwilling_soll_setzen", "tief"], ["zwilling_selbststaendigkeit_setzen", "tief"], ["zwilling_autonomie_setzen", "tief"], ["zwilling_ablauf_stufe_setzen", "tief"], ["zwilling_stufe5_setzen", "tief"], ["netz_steuerung_anwenden", "tief"], ["zwilling_profilziel_soll_setzen", "tief"],
       ["zwilling_frist_setzen", "einstellen"], ["zwilling_vertretung_setzen", "einstellen"], ["zwilling_profil_traeger_setzen", "einstellen"], ["zwilling_katalog_setzen", "einstellen"]]) {

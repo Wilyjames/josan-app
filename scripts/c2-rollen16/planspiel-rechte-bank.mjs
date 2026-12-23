@@ -1,4 +1,4 @@
-// RECHTE-1223 · Bank zu 20261223160000_planspiel_rechte_1223.sql : 16 Profile × jede bewachte Funktion, auf der erfundenen
+// RECHTE-1223 · Bank zu 20261223661000_planspiel_rechte_1223.sql : 16 Profile × jede bewachte Funktion, auf der erfundenen
 // Welt mit allen Migrationen (PGlite, nichts verlässt diesen Rechner). Jeder Ruf läuft in einer Transaktion, die zurückgeht.
 //   BANK_TMP=<Ordner> KARTE=<CLES-PROD.tsv> node scripts/c2-rollen16/planspiel-rechte-bank.mjs
 // Geprüft : ① Schalter AUS = vor der Migration (Kennwort und Satz je Profil und Funktion) ; ② AN : tief nur der
@@ -7,12 +7,12 @@
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 import { weltHolen, KONTEN, kartelesen } from "../planspiel-abnahme-1222/bank.mjs";
 const SUPA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../supabase");
-const HIN = fs.readFileSync(`${SUPA}/migrations/20261223160000_planspiel_rechte_1223.sql`, "utf8");
-const ZURUECK = fs.readFileSync(`${SUPA}/rollback/20261223160000_planspiel_rechte_1223_inverse.sql`, "utf8");
+const HIN = fs.readFileSync(`${SUPA}/migrations/20261223661000_planspiel_rechte_1223.sql`, "utf8");
+const ZURUECK = fs.readFileSync(`${SUPA}/rollback/20261223661000_planspiel_rechte_1223_inverse.sql`, "utf8");
 const SATZ = { tief: "Soll, Abläufe und Motoren stellt nur der Administrator ein.", einstellen: "Freigeben kann der Administrator.", simulieren: "Freigeben kann der Administrator." };
 const db = await weltHolen(); const q = async (s, p) => (await db.query(s, p)).rows;
-// die späteren Migrationen, die auf dieser stehen, zuerst zurück (in dieser Reihenfolge) : hier wird 160000 allein geprüft
-for (const n of ["20261223662000_zwilling_ja_nur_zustaendige_1223", "20261223160200_planspiel_stopp_saetze_1223"]) await db.exec(fs.readFileSync(`${SUPA}/rollback/${n}_inverse.sql`, "utf8"));
+// die späteren Migrationen, die auf dieser stehen, zuerst zurück (in dieser Reihenfolge) : hier wird 661000 allein geprüft
+for (const n of ["20261223662000_zwilling_ja_nur_zustaendige_1223", "20261223661200_planspiel_stopp_saetze_1223"]) await db.exec(fs.readFileSync(`${SUPA}/rollback/${n}_inverse.sql`, "utf8"));
 const karte = { ...(await q("select value from public.app_config where key = 'read_from'"))[0].value, ...(process.env.KARTE ? kartelesen(process.env.KARTE) : {}) };
 const schalter = (an) => db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify({ ...karte, "planspiel:rechte_1223": an ? "an" : "aus" })]);
 let rot = 0; const soll = (ok, was) => { if (!ok) rot += 1; console.log((ok ? "✓ " : "✗ ") + was); };
@@ -70,7 +70,7 @@ await db.exec("begin"); await db.query("select set_config('request.jwt.claims', 
 const spur = (await q("select von_profil from public.zwilling_regler_verlauf order by am desc, id desc limit 1"))[0]; await db.exec("rollback"); soll(spur && spur.von_profil === "qm", "im Verlauf steht das Profil, das eingestellt hat : " + JSON.stringify(spur));
 await db.exec("begin"); await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: M, role: "authenticated" })]); let wahr; try { await db.query("select public.zwilling_selbststaendigkeit_setzen(2, 'planung', 'Probe')");
   wahr = (await q("select ziel, von_profil from public.zwilling_regler_verlauf order by am desc, id desc limit 1"))[0]; } catch (e) { wahr = e.message; } await db.exec("rollback"); soll(wahr && wahr.von_profil === "master", "der Administrator schreibt wirklich, als Administrator : " + JSON.stringify(wahr));
-// der Schalter selbst (20261223160100) : nur der Administrator nimmt ihn weg ; andere Schalter bleiben der Geschäftsführung
+// der Schalter selbst (20261223661100) : nur der Administrator nimmt ihn weg ; andere Schalter bleiben der Geschäftsführung
 const C = KONTEN.find((k) => k.drole === "chefin").id, weg = "update public.app_config set value = value - 'planspiel:rechte_1223' where key = 'read_from' returning key", anderer = "update public.app_config set value = value || '{\"zz_erfunden\":\"an\"}'::jsonb where key = 'read_from' returning key";
 const cw = await alsPerson(C, weg), ca = await alsPerson(C, anderer), mw = await alsPerson(M, weg); soll(/Administrator/.test(cw.satz || "") && ca.ok && ca.wert === "read_from" && mw.ok, "der Schalter : Geschäftsführung abgelehnt, ihre anderen Schalter offen, Administrator offen");
 // ④ ohne Person

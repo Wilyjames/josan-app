@@ -1,4 +1,4 @@
--- UMKEHR von 20261223160000_planspiel_rechte_1223.sql : die Funktionen bekommen ihren Text von gestern zurück,
+-- UMKEHR von 20261223661000_planspiel_rechte_1223.sql : die Funktionen bekommen ihren Text von gestern zurück,
 -- dann gehen Auslöser, Hilfsfunktionen und die vier Rechte. Mildere Umkehr : den Schalter planspiel:rechte_1223 wegnehmen.
 do $do$
 declare

@@ -1,7 +1,7 @@
 # planspiel:alles_lesen_1223 — tout le Planspiel en lecture, pour les 15 profils du bureau (compte 2, 23.12.2026)
 
 **Clé** : `read_from["planspiel:alles_lesen_1223"] = "an"` — **livrée AUS** (absente). Lue par le serveur (`planspiel_alles_lesen()`) et par l'app (`planspielFassung/direkt/lesesicht.js`).
-**Migrations** : `20261223149100` puis, après 20261223621000, `20261223659100`. Le droit vient de `20261223160000` (C2-ROLLEN16) : sans elle, rien ne s'ouvre.
+**Migrations** : `20261223149100` puis, après 20261223621000, `20261223659100`. Le droit vient de `20261223661000` (C2-ROLLEN16) : sans elle, rien ne s'ouvre.
 **Profil** : les 13 profils du bureau hors direction. **Retour / Rückweg** : clé absente ou ≠ "an" → le jugement d'hier. SQL : `update public.app_config set value = value - 'planspiel:alles_lesen_1223' where key = 'read_from';` Retour complet : l'inverse de 659100, puis celle de 149100.
 
 - Avec la clé, le moteur du Planspiel lit comme la Geschäftsführung ; la personne garde son profil, ses boutons et ses passations. Coûts et résultats compris.

@@ -1,8 +1,8 @@
 -- =============================================================================
--- 20261223160200 · RECHTE-1223 — wer einen Bereich oder das Netz anhalten darf : der Satz beim Nein nennt beide Profile.
+-- 20261223661200 · RECHTE-1223 — wer einen Bereich oder das Netz anhalten darf : der Satz beim Nein nennt beide Profile.
 -- Das Anhalten bleibt der Geschäftsführung UND dem Administrator offen (ein Halt ist eine Sicherung) ; wieder starten : nur der Administrator (160000).
--- Kein Recht ändert sich. Schalter planspiel:rechte_1223 AUS : die Sätze von gestern. Voraussetzung : 20261223160000.
--- ZURÜCK : supabase/rollback/20261223160200_planspiel_stopp_saetze_1223_inverse.sql (vor der Umkehr von 160000)
+-- Kein Recht ändert sich. Schalter planspiel:rechte_1223 AUS : die Sätze von gestern. Voraussetzung : 20261223661000.
+-- ZURÜCK : supabase/rollback/20261223661200_planspiel_stopp_saetze_1223_inverse.sql (vor der Umkehr von 160000)
 -- =============================================================================
 create or replace function public.planspiel_stopp_garde()
 returns void language plpgsql stable security definer set search_path = ''

@@ -1,7 +1,7 @@
-// C2-ROLLEN16 · Bank zu 20261223160200 : Anhalten dürfen Geschäftsführung und Administrator, der Satz nennt beide ; AUS = gestern ; Umkehr wortgleich ; zweiter Lauf ändert nichts.
+// C2-ROLLEN16 · Bank zu 20261223661200 : Anhalten dürfen Geschäftsführung und Administrator, der Satz nennt beide ; AUS = gestern ; Umkehr wortgleich ; zweiter Lauf ändert nichts.
 //   BANK_TMP=<Ordner> KARTE=<CLES-PROD.tsv> node scripts/c2-rollen16/stopp-saetze-bank.mjs
 import fs from "node:fs"; import { weltHolen, KONTEN, kartelesen } from "../planspiel-abnahme-1222/bank.mjs";
-const N = "20261223160200_planspiel_stopp_saetze_1223", HIN = fs.readFileSync(`supabase/migrations/${N}.sql`, "utf8"), ZUR = fs.readFileSync(`supabase/rollback/${N}_inverse.sql`, "utf8"); let rot = 0;
+const N = "20261223661200_planspiel_stopp_saetze_1223", HIN = fs.readFileSync(`supabase/migrations/${N}.sql`, "utf8"), ZUR = fs.readFileSync(`supabase/rollback/${N}_inverse.sql`, "utf8"); let rot = 0;
 const soll = (ok, was) => { if (!ok) rot += 1; console.log((ok ? "✓ " : "✗ ") + was); }, db = await weltHolen(), q = async (s, p) => (await db.query(s, p)).rows;
 const karte = { ...(await q("select value from public.app_config where key='read_from'"))[0].value, ...kartelesen(process.env.KARTE), "netz:pause_fragt_1204": "an" };
 const schalter = (an) => db.query("update public.app_config set value=$1::jsonb where key='read_from'", [JSON.stringify({ ...karte, "planspiel:rechte_1223": an ? "an" : "aus" })]);
