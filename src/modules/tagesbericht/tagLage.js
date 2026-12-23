@@ -26,7 +26,7 @@ export function tagLage({ bericht, heute, gelesen, schritte = null }) {
   const fehlt = woche.filter((t) => t.zustand === "offen" && t.datum < heute), jetzt = woche.find((t) => t.datum === heute);
   const punkte = [];
   if (fehlt.length) punkte.push({ id: "tage", gruppe: "heute", anzahl: fehlt.length, einheit: fehlt.length === 1 ? "Tag" : "Tage",
-    was: fehlt.length === 1 ? "Ein Arbeitstag ohne Eintrag" : `${fehlt.length} Arbeitstage ohne Eintrag`, wen: "Dich, nur deinen eigenen Bericht", seit: fehlt[0].datum, bis: "heute und später nachtragbar, keine feste Frist",
+    was: fehlt.length === 1 ? "Ein Arbeitstag ohne Eintrag" : `${fehlt.length} Arbeitstage ohne Eintrag`, wen: "Dich, nur deinen eigenen Bericht", seit: fehlt[0].datum, bis: "ab sofort nachtragbar, keine feste Frist",
     warum: "Kein Text und kein Status wie Urlaub oder Krank eingetragen", folge: `${fehlt.length === 1 ? "Der Tag zählt" : "Die Tage zählen"} in Woche, Monat und Jahr als nicht erfasst`,
     tun: { text: `${TAGE[fehlt[0].wt]}, ${de(fehlt[0].datum)} nachtragen`, dran: "du", ziel: { tag: fehlt[0].datum } }, woher: `aus deinem Tagesbericht, ${de(ab)} bis ${de(heute)}`,
     eintraege: fehlt.map((t) => ({ id: t.datum, text: `${TAGE[t.wt]}, ${de(t.datum)}`, ziel: { tag: t.datum } })) });

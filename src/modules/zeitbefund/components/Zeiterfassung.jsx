@@ -843,7 +843,7 @@ export default function Zeiterfassung({
             </p>
           ) : null;
         })()}
-      </header>{zeitLageAn() && !maSitzung && sicht !== "sakra" && alleZeilen && <LageZuerst lage={zeitLage(alleZeilen)} onListe={(f) => { setMarken([]); setWahl({ baustelle: "", person: "", kanal: "" }); setNur(f.eintraege); setTimeout(() => { const e = document.querySelector(".ze-filter"); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 60); }} />}<ZeitbefundAbgleichPanel zeilen={alleZeilen} darf={darfFreigeben} refus={refusFreigeben} onFreigeben={rolleAus ? null : istFreigeben} sicht={sicht} />
+      </header>{zeitLageAn() && !maSitzung && sicht !== "sakra" && alleZeilen && <LageZuerst lage={zeitLage(alleZeilen, { darfFreigeben })} onListe={(f) => { setMarken([]); setWahl({ baustelle: "", person: "", kanal: "" }); setNur(f.eintraege); setTimeout(() => { const e = document.querySelector(".ze-filter"); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 60); }} />}<ZeitbefundAbgleichPanel zeilen={alleZeilen} darf={darfFreigeben} refus={refusFreigeben} onFreigeben={rolleAus ? null : istFreigeben} sicht={sicht} />
 
       {/* ============================================================
           30.09.2026 · I1 (update 16, clause 222) — CE QUE LA CLÔTURE MONTRE
