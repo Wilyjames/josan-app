@@ -7,7 +7,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 |---|---|---|---|
 | MA-1 | tête `c4/ma-tete-1223b` (h96g) | conducteur : la bonne date et « fährt nicht mit » | ses lignes MANQUE |
 | MA-2 | bouton « Sturm » hors écran, son tableau | signatures et photos sans réseau | ses lignes MANQUE |
-| MA-3 | réunis : `c4/ma-sachen-suite-1223` ; en cours : une lecture tombée ne montre plus 0 ni « keine », au bureau, affichage seulement (14:50 UTC) | dans cet ordre : Lohn, Monat et Finanzen, Fuhrpark, Material-QR, Unterkunft, Projektierung, Abweichungen, Tages- et Wochen-Übersicht, Aufgaben, Zwilling, Mein Konto | « Woher » avec la ligne commune de Z0 |
+| MA-3 | lot 6 poussé : au bureau, une lecture tombée ne montre plus 0 ni « keine » (`c4/ma-sachen-suite-1223` @ f82a4e239da) | 38 FAIT, 13 MANQUE | libre pour un nouveau lot |
 | MA-TELEFON | f37676075ce puis R11 | heure du geste « vor Ort », file d'attente au bureau | installation et vieux téléphones |
 | MA-RECETTE | verdict sur `c4/ma-tete-1223b` | les 23 écrans jamais ouverts | deuxième tour après chaque lot |
 | CSS-BUERO | ordre du Chef : cartes dans une rangée, garde-fou | 1906 et sombre, tous les profils | fenêtres ouvertes |
@@ -88,11 +88,11 @@ Un Nachweis échu ou absent n'écarte quelqu'un que si la Sperre est activée. S
 | Un nouveau Mitarbeiter, de l'invitation à sa première Schicht finie, au téléphone | Z5 (compte 4), fait : 0d54ec56111 |
 | Lectures lentes et tombées : chaque écran avec le serveur coupé, « nicht gelesen » jamais montré comme 0 | MA-3 (compte 4) : app du Mitarbeiter et points communs du bureau faits (6f2d6daaf43) ; reste par module dans prets/MA-3-SACHEN.md, lot 4 |
 | Droits : 16 profils × tous les écrans, aucun bouton vers une porte fermée, aucun 403 en console | C2-ROLLEN16 (compte 2, 13:17) |
-| Textes : mots techniques, français ou anglais restés dans l'app, umlauts, dates et nombres allemands | S2-HANDELN (compte 4), 14:10 |
+| Textes : mots techniques, français ou anglais restés dans l'app, umlauts, dates et nombres allemands | S2-HANDELN (compte 4), fait : 145d03e4cbb |
 | Clavier et lecteur d'écran au bureau : Tab, Esc, focus, noms des boutons | Z0-SOCLE (compte 4), 13:05 UTC · poussé c4/app-tastatur-1223 @ bd37980a975 |
 | Deux personnes modifient la même chose en même temps : plan, Antrag, LN, Fahrzeug | MA-TELEFON (compte 4), 13:08 UTC, fait : inventaire MA-TELEFON lignes 45 à 47, lot 3 |
 | Impressions et PDF : chaque document à l'impression A4, longues listes, pages coupées | S1 (compte 4), 13:12 UTC |
 | Changement d'année : KW 53, 31.12. et 01.01., Schicht de nuit, Urlaub reporté, clôture de décembre | C2-JAHRESWECHSEL (compte 2, 13:17) |
 | L'argent d'une Rechnung, écran par écran : payée en partie, sur plusieurs Baustellen, Gutschrift, Storno après paiement ; le même montant partout | C2-BAUSTELLE-GANZ (compte 2, 23.12., 16:22) |
 | La même journée au téléphone (390) : Einsatzleiter, puis QM ; et les gestes pas joués au bureau (envoyer le plan, répondre, clôturer) | A2 (compte 4), fait : 5143e71116b |
-| Un Mitarbeiter qui part, de la date de sortie au dernier jour, dans l'app montée : Schichten après la sortie, véhicule, logement, Material, Fahrgemeinschaft, compte fermé (sans la paie, faite par P7) | Z5 (compte 4), 14:25 UTC |
+| Un Mitarbeiter qui part, de la date de sortie au dernier jour, dans l'app montée : Schichten après la sortie, véhicule, logement, Material, Fahrgemeinschaft, compte fermé (sans la paie, faite par P7) | Z5 (compte 4), fait : fd09ca11cf9 |

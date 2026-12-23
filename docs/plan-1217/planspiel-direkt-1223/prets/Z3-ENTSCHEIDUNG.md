@@ -1,6 +1,15 @@
 # Z3-ENTSCHEIDUNG · Entscheidungen
 
-**EN COURS · lot 22** · `c4/zwilling-neu-entscheidung-1223` @ 614a7f90585, réunie avec la tête `c4/zwilling-smart-tete-1223` au lot 21. Clé `zwilling:nach_planspiel_1223`, éteinte. **À poser avant** : les migrations de Z5.
+**EN COURS · lot 23** · `c4/zwilling-neu-entscheidung-1223` @ ac8d196a718, réunie avec la tête `c4/zwilling-smart-tete-1223` au lot 21. Clé `zwilling:nach_planspiel_1223`, éteinte. **À poser avant** : les migrations de Z5.
+
+**Lot 23 (ac8d196a718), à avoir AVANT d'allumer `zwilling:entscheidungen_einsatzleitung_1223`**
+- **Défaut trouvé** : jusqu'au lot 22, l'Einsatzleitung lisait le nom d'un examen médical (« …: Bahnarzt-Untersuchung fehlt »). Le cas vient d'un fait du serveur, que la règle de la Verwaltung ne voit pas. Corrigé dans le calcul partagé, donc aussi pour la Lage et « Mein digitaler Zwilling » : « Pflichtnachweis fehlt », la date et le geste restent. En clair seulement : Administrator, Geschäftsführung, Verwaltung.
+- Dossiers écrits au bureau (texte libre) : santé, famille, salaire ou montant deviennent « geschützt ». Filtré dans la page : le serveur les envoie encore à tout profil du bureau, comme aujourd'hui.
+- La page recevait l'état entier de l'app (avec demandes et dossiers) pour sa première liste ; elle ne reçoit plus que les semaines, les noms et les véhicules.
+- **Contrôle rejouable** : `scripts/planspiel-abnahme-1222/entscheidungen-geheim.mjs`. Marques inventées dans la paie, l'IBAN, les motifs, les messages, les pièces médicales et les dossiers ; cherchées dans l'écran et dans tout ce que le calcul envoie. Einsatzleitung 0 et 0, Qualitätsmanagement 0 et 0 ; la direction en montre, donc le contrôle voit. Avec le SQL de Z5. Les autres données que l'app charge pour ce profil hors de cette page ne sont pas jugées ici.
+- À froid, rien ne saute : aucun cas ne s'ouvre seul avant la liste entière. Direction, 360, ×4 : liste à 1,4 s sans cas ouvert, puis le TÜV en retard ouvert avec son Vorschlag à 6,3 s (le Vorschlag seul venait avant vers 4,5 à 6,2 s). Liste gardée : 1,3 s.
+- « Mo 28.12. » : ce jour-là seul le véhicule change ; la ligne Fahrzeug le dit (« nur das Fahrzeug wechselt, keine neue Person »).
+- Sans Worker (repli rare) : le nom de l'examen est retiré sur cette page seulement.
 
 **Lots 19 à 22 (23.12.)**
 - Lot 19 (8b44c18ffe2), points d'ABNAHME-3 : le cas en retard est premier et ouvert ; deux Wege qui ne diffèrent que par les jours n'en font qu'un, avec le jour par personne. « Entscheidung anlegen » se voit pour Administrator, Geschäftsführung, Qualitätsmanagement (écran neuf seulement). Une étape qui attend un Ja est sous « Hängt ».
