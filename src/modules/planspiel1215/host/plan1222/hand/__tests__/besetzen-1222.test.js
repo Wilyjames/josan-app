@@ -30,7 +30,7 @@ describe("Person einplanen", () => {
   });
   it("Plan senden nach dem Einplanen : bereit, auch wenn jetzt noch niemand wartet ; allein : nein", async () => {
     const x = welt({ gesendet: true }), s = { art: "plan.senden", werte: { weekTag: "KW52" } }, stand = async (l) => (await handPlan(l, { porten: x.p })).schritte.at(-1);
-    expect(await stand([{ art: "plan.besetzen", werte: statt }, s])).toMatchObject({ stand: "bereit", satz: expect.stringContaining("Danach geht der neue Plan") }); expect((await stand([s])).stand).toBe("gesperrt");
+    expect(await stand([{ art: "plan.besetzen", werte: statt }, s])).toMatchObject({ stand: "bereit", satz: expect.stringContaining("geht an 1 Person") }); expect((await stand([s])).stand).toBe("gesperrt");
   });
   it("zurück nach dem Senden : der Satz sagt, dass der Plan noch einmal raus muss ; ohne Senden nicht", async () => {
     const x = welt(), plan = await handPlan([{ id: "a", art: "plan.besetzen", werte: statt }, { id: "b", art: "plan.senden", werte: { weekTag: "KW52" } }], { porten: x.p }), erg = await handAusfuehren(plan, { ja: true, porten: x.p });
