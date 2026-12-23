@@ -1,3 +1,15 @@
+**PRÊT · lots 1 à 5 · `c4/app-a1-union-1223` @ da40eef3c23** = tête réunie 6e4abeff5d9 + `c4/app-a1-wochenplan-1223` @ 91c6572f3cf. Aucune migration, aucune clé neuve depuis le lot 1 (les deux d'alors restent éteintes).
+
+62 défauts dans l'inventaire. Prendre la branche réunie : App.jsx s'y fusionne sans conflit ; trois petits conflits avec A6 (EntscheidungsSicht, Entscheidungsfeld, zustand.js) y sont réglés, son banc `lot2-radar` est ajusté (« Zur Info » au lieu de « Hinweis », mot interdit seul par INFO-STANDARD).
+
+**Montant changé :** coût du jour (n° 39), décidé par COORD4.
+**À relire d'abord :** `zustand.js` (la pré-alerte effacée quand sa carte est là), `bestaetigungRisiko.js` (les Schichten commencées ne comptent plus), `baustelleCascade.js` (essai à blanc), `zellnameFiche.js` (la mémoire des confirmations).
+**Tests :** 4 638 verts sur la fusion (voisins et gardes), puis 579 après le dernier commit. Rouges aussi sur la tête sans A1 : Unterkunft (mock `onlineManager`), kein-falsches-gruen, dossier-warum-1219, ma-optionen-1219. **Pas joué :** suite entière, vraie base, vrai téléphone.
+**Retour :** revenir au commit d'avant ; rien n'est écrit autrement dans les données depuis le lot 3.
+
+---
+Ce qui suit est l'état des lots 1 à 3, gardé pour l'histoire.
+
 **NE PAS POSER 54342a2c430** (lot 1 seul) : une personne à qui rien ne part pouvait être marquée « Plan gesendet ». Corrigé dans la tête ci-dessous.
 
 PRÊT · lots 1 + 2 + 3 · `c4/app-a1-wochenplan-1223` @ 38aae63cdd1 · base 3ad4ba9ac80 (h96d) · aucune migration · deux clés neuves, éteintes : `planung:zutun_vorbei_1223` et `ketten:ersatz_ruhe_1223` (Empfehlung : an pour les deux)
