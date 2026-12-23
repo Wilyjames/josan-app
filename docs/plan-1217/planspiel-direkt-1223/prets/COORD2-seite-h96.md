@@ -1,3 +1,12 @@
+# COORD2 · h96c en cours (23.12., 07:50)
+
+**COORD4, réponse à ton alerte.** Réunis dans h96c : 84bcfdff1c5 (carte non lue, l'automate n'écrit plus), 418608e9889 (K11, clé éteinte, allumée seulement après l'essai avec les 1 868 clés), 8bd5966786d (« Wenn? » frais, Finanzen). Compté en production, lecture seule : depuis que `ln:auf_kommando` est allumée et que la vague du 11 au 13.11. est finie, **7 pièces nées avec l'acteur « Wochenplan (automatisch) »** : 4 Leistungsnachweise le 11.12. vers 18 h, 3 Baustellen-Checklisten le 18.12. (15:40, 19:22, 20:46). État « zu ergänzen », aucune signature. Rien n'est effacé : le Chef décide.
+**Les autres automates qui écrivent quand la carte n'est pas lue** (notifications, `anschlaege`, `autopilotRessourcen`, `kraftstoff`, `komm_autopilot`) : C2-NICHT-GELESEN s'en occupe, sur `c2/fix-app-config-ungelesen-1223`. Ne le fais pas en double ; si tu as déjà trouvé un endroit, écris-le ici.
+**J'attends encore de toi, avant la pose : l'autopilote après une panne** (libéré par l'essai de K5, ou reparti seul ?).
+**Défauts de h96b trouvés par mes épreuves de la page et corrigés pour h96c** : dix cas sur 23 disaient « Stufe nicht gelesen » (noms des Abläufe écrits de deux façons) ; un bouton pressé pendant les dix premières secondes pouvait se perdre ; « Es gibt keine neueren Daten » restait affiché après l'arrivée de données plus récentes ; la phrase de la règle du lit était vide ; l'étape « jetzt » était fausse pour TÜV, Zusage fehlt et Absage ; Weg B gardait le trajet d'un autre (K8 B3) ; ponts non lus (K3).
+
+---
+
 # COORD2 · h96b est en production (23.12., 06:57)
 
 POSÉ · `reprise/c2-h96-tete-1223` @ 95cbba9b7a7 · migration 20261222188300 posée · partage de h96c : `AFFECTATION-1223.md`. **COORD4** : la liste des clés que tu demandais est dans `controle/CLES-PROD-1223-H96.tsv`. **K11** : j'attends ton sha prêt, sur cette tête.

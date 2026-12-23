@@ -63,8 +63,8 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
     await bild('gelernt-erfahrung-aendert-empfehlung', '#tafelR .ged-w');
     await T.tu('ged:' + K.person);
     const tf = (await T.text('#fenster')).replace(/\n/g, ' ');
-    T.pruefe('B8 Der Grund ist nachzulesen: diese Probe und die früheren Fälle der Kopie', /In dieser Probe/.test(tf) && new RegExp(`${N.um}\\s*abgesagt`).test(tf) && /Frühere Fälle aus der Kopie/.test(tf) && /3\s*Hat in dieser Probe um/.test(tf) && /Punkte? Abzug/.test(tf) && /in keinem Weg mehr vor/.test(tf) && /davon 1 in dieser Probe/.test(tf));
-    T.pruefe('B9 Der Grund einer echten Absage wird nie gezeigt', /Nicht gelesen: der Grund einer Absage/.test(tf));
+    T.pruefe('B8 Der Grund ist nachzulesen: diese Probe und die früheren Fälle der Kopie', /In dieser Probe/.test(tf) && new RegExp(`${N.um}\\s*abgesagt`).test(tf) && /Frühere Fälle aus der (Kopie|App)/.test(tf) && /3\s*Hat in dieser Probe um/.test(tf) && /Punkte? Abzug/.test(tf) && /in keinem Weg mehr vor/.test(tf) && /davon 1 in dieser Probe/.test(tf));
+    T.pruefe('B9 Der Wortlaut einer echten Absage wird nie gezeigt: Es steht da, was gelesen ist', /Nicht gelesen: der Grund einer Absage|Vom Grund einer Absage steht hier nur die Art, nie der Wortlaut/.test(tf));
     await T.p.waitForTimeout(200); const f1 = await T.bild('erfahrung-mit-grund'); T.pruefe('Bild „erfahrung-mit-grund“ ist geschrieben', !!f1);
     await T.tu('zu');
 
@@ -128,7 +128,7 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
   await T.tu('mauto:0');
   const st = () => T.js(() => AUTO.stand()), art = (s, a) => s.aktionen.filter((q) => q.s === a);
   let s = await st();
-  const U = await probeUhr(T), PL = U.plan(s.naechster), NV = PL.nv, UM_ = (n) => U.zeit(PL.um(n)), ALT = PL.alt, MORGEN = (n) => U.tag(1) + ', ' + UM_(n), FR = (n) => PL.frische(ALT(n)), G = (a, b) => a === b || (direktDa && !!a && !!b && (typeof a === 'number' ? Math.abs(a - b) <= 2 : Math.abs(U.abs(a) - U.abs(b)) <= 2)), RX = (n) => (direktDa ? '\\d+' : String(ALT(n)));   /* G: gleich, an der direkten Seite auf 2 Minuten genau */
+  const U = await probeUhr(T), PL = U.plan(s.naechster), NV = PL.nv, UM_ = (n) => U.zeit(PL.um(n)), ALT = PL.alt, MORGEN = (n) => U.tag(1) + ', ' + UM_(n), FR = (n) => PL.frische(ALT(n)), G = (a, b) => a === b || (direktDa && a != null && b != null && a !== '' && b !== '' && (typeof a === 'number' ? Math.abs(a - b) <= 2 : Math.abs(U.abs(a) - U.abs(b)) <= 2)), RX = (n) => (direktDa ? '\\d+' : String(ALT(n)));   /* G: gleich, an der direkten Seite auf 2 Minuten genau */
   T.pruefe('D1 Am Anfang: führt aus, Daten frisch (0 Min.)', s.z === 1 && s.wort === 'führt aus' && G(s.alter, 0) && s.frische === 'frisch' && s.lauf === 0 && s.letzter === null && U.abs(s.naechster) > U.t0 && U.abs(s.naechster) <= U.t0 + 60, `${s.wort}, ${s.alter} Min., ${s.frische}`);
   /* Wartet in diesen Daten gerade kein Schritt auf ein Ja, stellt die Probe zwei Schritte darauf um: So bleibt auch dieser Weg geprüft. */
   const gestellt = await T.js((n) => { const l = n > 0 ? AUTO.akt().filter((q) => !q.nimmt && !q.lohn && ['frist', 'vorschlag'].includes(q.s)).slice(-n) : []; l.forEach((a) => Object.assign(a, { art: 'ja', s: 'wartetJa', bis: null, ja: null })); return l.length; }, 2 - art(s, 'wartetJa').length); if (gestellt) s = await st();
@@ -146,7 +146,7 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
   await bild('autopilot-fuehrt-aus');
   await T.tu('apT:1'); t0 = await tafel();
   T.pruefe('D6 „Aktionen“: ausgeführt, vorgeschlagen, verzögert, blockiert, mit Grund, Verantwortlichem und Einspruch', ['ausgeführt', 'vorgeschlagen', 'verzögert', 'blockiert'].every((w) => t0.includes(w)) && (direktDa ? /Einspruch möglich bis \d\d\.\d\d\.\d{4}, \d\d:\d\d Uhr \(24 Std\.\)/.test(t0) : t0.includes(`Einspruch möglich bis ${MORGEN(1)} Uhr (24 Std.)`)) && /Verantwortlich: /.test(t0) && /Darf: /.test(t0) && /Vertretung: /.test(t0) && /Lohn ist geschlossen/.test(t0));
-  { const A = await T.js(() => { const a = ZUSATZ.ged.auto.auftraege; return { n: a.n == null ? Object.values(a.status || {}).reduce((x, y) => x + y, 0) : a.n, einspruch: (a.einspruch || []).length }; }), m = /Echte Aufträge vom \d\d\.\d\d\.\d{4} \((\d+)\)/.exec(t0), bis = (t0.match(/Einspruch möglich bis \d\d\.\d\d\.\d{4}, \d\d:\d\d Uhr(?! \()/g) || []).length;
+  { const A = await T.js(() => { const a = ZUSATZ.ged.auto.auftraege; return { n: a.n == null ? Object.values(a.status || {}).reduce((x, y) => x + y, 0) : a.n, einspruch: (a.einspruch || []).length }; }), m = /Echte Aufträge(?: vom \d\d\.\d\d\.\d{4})? \((\d+)\)/.exec(t0), bis = (t0.match(/Einspruch möglich bis \d\d\.\d\d\.\d{4}, \d\d:\d\d Uhr(?! \()/g) || []).length;
     T.pruefe('D7 Die echten Aufträge des Tages stehen gezählt da ; ist einer in der Einspruchsfrist, mit seinem echten Datum', !!m && +m[1] === A.n && (A.einspruch ? bis >= 1 : true), `${m ? m[1] : 'keine Zahl'} Aufträge, in der Frist ${A.einspruch}`); }
   await bild('autopilot-aktionen');
   await T.tu('apF:verz'); await bild('autopilot-verzoegert-einspruch', '#tafelR .ap-a'); await T.tu('apF:');
@@ -248,7 +248,7 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
   T.pruefe('D37 „Rechte“: Stufen, Bereiche, Schalter (Geld ist aus), Grenzen des Motors, Lohn', /Die Stufen/.test(t0) && /Nach Bereich/.test(t0) && /Schalter aus/.test(t0) && /Einspruchsfrist\s*24 Std\./.test(t0.replace(/\n/g, ' ')) && /höchstens 25/.test(t0) && /Lohn bleibt außen/.test(t0));
   await bild('autopilot-rechte');
   await bild('autopilot-schalter-und-grenzen', '#tafelR .teil:nth-child(4)');
-  T.pruefe('D38 Nichts wird gespeichert, keine Nachricht geht hinaus: Das steht da', await T.js(() => { act('apT:0'); return /(In diesem Entwurf wird nichts gespeichert|Das Planspiel ändert in der App nichts)\. Es geht keine Nachricht hinaus\. Lohn bleibt geschlossen/.test(document.getElementById('tafelR').innerText); }));
+  T.pruefe('D38 Nichts wird gespeichert, keine Nachricht geht hinaus: Das steht da', await T.js(() => { act('apT:0'); return /(In diesem Entwurf wird nichts gespeichert|Im Planspiel wird nichts gespeichert|Das Planspiel ändert in der App nichts)\. Es geht keine Nachricht hinaus\. Lohn bleibt geschlossen/.test(document.getElementById('tafelR').innerText); }));
   const netz = await T.fremd();
   T.pruefe('D39 Kein Zugriff auf das Netz' + (direktDa ? ' außer den Dateien der Seite' : ''), netz === 0, netz + ' Anfragen');
 });
