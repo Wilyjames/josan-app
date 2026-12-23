@@ -32,9 +32,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 // 04.09.2026 (décision C5) — le domaine « lohn_abzuege » : qui tranche une coupe.
 // 05.09.2026 (S19) — et le refus qui NOMME ce domaine, ici comme à la porte.
-import { darfLohn, rechtEntzogenText } from "../rechte.js"; import { abzugSperreVon, lohnSperreVon, LOHN_QUELLEN } from "../abzugSperre.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";
-/** Ce qui reste dû sur un Vorschuss (une coupe partielle en a déjà pris une part). */
-const offenerRest = (a) => (a && a.stand && a.stand.rest != null ? +a.stand.rest || 0 : +(a && a.betrag) || 0);
+import { darfLohn, rechtEntzogenText } from "../rechte.js"; import { abzugSperreVon, lohnSperreVon, LOHN_QUELLEN, offenerRest } from "../abzugSperre.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";
 // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : couper un salaire est l'acte le plus
 // direct de tout l'écran, et il partait au premier clic — `frage` n'était même
 // pas importé dans ce fichier (audit A1-4 et A1-5).
@@ -346,10 +344,8 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   //  Pas de mot d'irréversibilité : chaque coupe écrite porte son bouton de
   //  retour (↩ juste en dessous). Sans `eingabe`, `frage()` rend un BOOLÉEN.
   // ============================================================
-  const abziehen = async (a, extra = {}) => {
-    const sperre = lohnSperreVon({ abzug: abzugSperreVon([vq, { isError: !!az.fehler, error: az.fehler, isLoading: !!az.laedt }, fpAbzQ]), leseFehler: quelleGefallen, laedt: grundlagenLaden });   // 23.12 : sans les autres retenues ou les absences payées, le plafond est faux
-    if (sperre) { toast && toast(tt(sperre.text), sperre.art === "fehler" ? "err" : undefined); return; }
-    if (azkSperre) { toast && toast(tt(azkSperre.art === "fehler" ? "AZK-Kette nicht geladen — Abzug gesperrt, sonst wäre die Obergrenze (Brutto mit AZK-Geld) falsch. Seite neu laden." : "AZK-Kette wird geladen — Abzug gleich noch einmal starten."), "err"); return; } const teil = extra.betrag === "" || extra.betrag == null ? null : +extra.betrag;
+  const abziehen = async (a, extra = {}) => { const sperre = lohnSperreVon({ abzug: abzugSperreVon([vq, { isError: !!az.fehler, error: az.fehler, isLoading: !!az.laedt }, fpAbzQ]), leseFehler: quelleGefallen, laedt: grundlagenLaden });   // 23.12 : sans les autres retenues ou les absences payées, le plafond est faux
+    if (sperre) { toast && toast(tt(sperre.text), sperre.art === "fehler" ? "err" : undefined); return; } if (azkSperre) { toast && toast(tt(azkSperre.art === "fehler" ? "AZK-Kette nicht geladen — Abzug gesperrt, sonst wäre die Obergrenze (Brutto mit AZK-Geld) falsch. Seite neu laden." : "AZK-Kette wird geladen — Abzug gleich noch einmal starten."), "err"); return; } const teil = extra.betrag === "" || extra.betrag == null ? null : +extra.betrag;
     const ja = await frage({
       titel: tt("Vom Lohn abziehen?"),
       text: `${a.name || a.maId || "—"} · ${euro(teil == null ? offenerRest(a) : teil)}`,

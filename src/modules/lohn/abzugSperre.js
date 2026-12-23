@@ -51,3 +51,6 @@ export function lohnSperreVon({ abzug = null, leseFehler = null, azk = null, lae
   if (abzug) return abzug;
   return azk || laedt ? { art: "laedt", text: GRUNDLAGE_SPERRE_LAEDT } : null;
 }
+
+/** Ce qui reste dû sur un Vorschuss (une coupe partielle en a déjà pris une part). */
+export const offenerRest = (a) => (a && a.stand && a.stand.rest != null ? +a.stand.rest || 0 : +(a && a.betrag) || 0);

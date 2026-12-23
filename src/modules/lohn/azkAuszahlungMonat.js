@@ -18,7 +18,7 @@ import { nachweisMonat, nachweisAufteilung, ohneEigenenSollFuer, azkVormonatAuto
 import { azkEinstellungenFuer } from "./azkEinstellungenRegel.js";
 import { azkAuszahlungGilt, azkAuszahlungEinstellungen, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js";
 import { namensSchluessel } from "../../lib/format.js"; import { ausgeschiedenerStamm } from "../../lib/stammdaten.js"; import { lohnFicheSchluessel, lohnGruppeResolver } from "./lohnGruppeMaId.js"; import { nachweisFicheSicht } from "./nachweisFiche.js";   /* lohn:gruppe_maid_1122 (T3) */
-import { baustellenPersonal } from "../../lib/einsatzbereich.js";
+import { ausgetretenesPersonal, bisAustritt } from "./ausgetretenePersonal.js"; import { baustellenPersonal } from "../../lib/einsatzbereich.js";
 import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkImKontoGilt } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ①
 import { azkMonatsentscheidAm, ohneEntscheideDesMonats, monatVerschieben, aufbauAuszahlungStunden } from "./azkMonatsentscheidRegel.js";
 
@@ -100,6 +100,7 @@ export function azkAuszahlungJeMa({ monat, sd, einsaetze = [], kategorienJeMaFue
   const ausgetreten = Object.entries((sd && sd.austritte) || {})
     .filter(([id, e]) => e && e.datum && e.name && [monat, monatVerschieben(monat, -1)].includes(String(e.datum).slice(0, 7)) && ausgeschiedenerStamm(sd, id))
     .map(([id, e]) => ({ id, name: e.name, vertrag: e.vertrag || "", ausgeschieden: true }));
+  for (const ma of ausgetretenesPersonal({ sd, abMonat: monat, einsaetze })) if (!ausgetreten.some((x) => x.id === ma.id)) ausgetreten.push(ma);   // lohn:austritt_abwesenheit_1223 : fiche retirée APRÈS ce mois — sa retenue AZK du mois reste ; AUS = []
   for (const ma of [...(personal || (sd && sd.mitarbeiter) || []), ...ausgetreten]) {
     if (!ma || !ma.name) continue;
     const key = G ? lohnFicheSchluessel(sd, ma) : namensSchluessel(ma.name);   // lohn:gruppe_maid_1122 (T3) — AUS : G null, le nom ; AN, « #id » pour un homonyme
@@ -168,8 +169,8 @@ export function azkKategorienJeMaBauer({ antraege = null, schulungen = [], sd, e
     if (jeMonat.has(monat)) return jeMonat.get(monat);
     const map = new Map();
     const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
-    for (const ma of baustellenPersonal((sd && sd.mitarbeiter) || [])) {
-      const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], feiertage, einsaetze, sd, ist, befund });
+    for (const ma of [...baustellenPersonal((sd && sd.mitarbeiter) || []), ...ausgetretenesPersonal({ sd, abMonat: monat, einsaetze })]) {   // lohn:austritt_abwesenheit_1223, comme kategorienJeMaBauer
+      const kats = bisAustritt(ma, kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], feiertage, einsaetze, sd, ist, befund }));
       if (kats.length) map.set(lohnFicheSchluessel(sd, ma), kats);   // lohn:gruppe_maid_1122 (T3) : AUS = namensSchluessel(ma.name), comme kategorienJeMaBauer
     }
     jeMonat.set(monat, map);
