@@ -1,6 +1,6 @@
 # A2-TERRAIN : Durchführung, Zeiten, Tagesbericht, Checkliste, QM, Arbeitsunfall (23.12.2026)
 
-**21 défauts trouvés chez moi, 17 corrigés en 4 lots, 4 restants. 9 signalés à d’autres. Le bloc n'est pas fini : la liste « Pas encore regardé » est en bas.**
+**25 défauts trouvés chez moi, 21 corrigés en 5 lots, 4 restants. 10 signalés à d’autres. Le bloc n'est pas fini : la liste « Pas encore regardé » est en bas.**
 
 Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clés de la production), base 3ad4ba9ac80. « Rouge avant » = le test échoue sur cette base et passe sur `c4/app-a2-terrain-1223`. Images : `compte4/captures/a2/`. Aucun calcul de paie touché.
 
@@ -27,6 +27,10 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 19 | QM : l'âge des Urlaube est « — » pour le profil QM ; la direction voit 176 | Vu | Cause pas prouvée | RESTE |
 | 20 | Audit-Kennzahlen : presque tout « nicht gemessen », et « 0 von 0 » | Vu | | RESTE |
 | 21 | Unfall : la Baustelle est à taper à la main alors que la Schicht du jour est connue | Vu | Proposer celle du jour (nouveau comportement, donc une clé) | RESTE |
+| 22 | Sakra à 360, « mein Team » : trois phrases de bureau en tête | Vu (signalé par MA-2) ; rouge avant | Retirées pour lui ; le bureau les garde | FAIT, lot 5 |
+| 23 | Trois listes déroulantes pour trois personnes | Vu ; rouge avant | Cachées sous 6 personnes, pour lui seulement | FAIT, lot 5 |
+| 24 | « Vor dem Abschluss zu erfassen 3 » pendant la Schicht | Vu ; rouge avant | « Nach der Schicht zu erfassen » ; le compte ne change pas | FAIT, lot 5 |
+| 25 | « Uhrzeit wähl… » coupé | Vu ; rouge avant | « von » et « bis » | FAIT, lot 5 |
 
 **Vérifié, et juste :** déclarer un Arbeitsunfall au téléphone jusqu'au Verbandbuch de la Verwaltung, avec l'alerte BG. Präsenz : « anwesend », « abwesend » avec motif obligatoire, garde à la clôture, une Ist changée passe la carte en « Abweichung gemeldet · +1:30 ». Tagesbericht : Tag, KW, Monat, Jahr, « Tag fertig ». QM : Ursachen et Sofortmaßnahme s'enregistrent.
 
@@ -40,4 +44,9 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 - A6 : « blitz » peut aussi s'afficher dans `EntscheidungsSicht.jsx` (112, 255) : lu, pas vu.
 - MA-TELEFON : « Bitte bestätige deine Schicht » pour le 24.12. alors que le Plan dit « bestätigt ». À vérifier.
 
-**Pas encore regardé :** Ist « Freigeben » et « Abrechnen » ; clôture d'une Kontrolle jusqu'au bout et réouverture ; Abwesenheit sur une période ; Vertretung, Übergabe, Diktat et pièces jointes du Tagesbericht ; Bautagebuch écrit par un Sakra ; Checkliste ; Audit au-delà de l'étape 1 ; clôture d'une Abweichung ; Verbandbuch du côté Lohn ; mode sombre ; vitesse.
+- Zwilling (Z) : dans la QM-Übersicht, « Frist heute: Rechnung fehlt » et « Frist morgen: Rechnung fehlt » ne nomment pas le chantier.
+
+**Vu ensuite (sans correction) :** mode sombre de la Durchführung et de la QM-Übersicht, lisible. Zeiterfassung : « Freigeben » et « Stunden abrechnen » sont gris pour l'Einsatzleitung, avec la raison au survol ; les droits sont ceux d'aujourd'hui.
+**À vérifier :** clôturer une Kontrolle une demi-seconde après le dernier « anwesend » affiche encore cette personne comme « noch nicht geprüft », alors que la carte la montre « anwesend » juste après. Vu une fois ; l'avertissement est de trop, rien n'est perdu.
+
+**Pas encore regardé :** Ist « Freigeben » et « Abrechnen » avec le profil Lohn ; clôture d'une Kontrolle jusqu'au bout et réouverture ; Vertretung, Übergabe, Diktat et pièces jointes du Tagesbericht ; Bautagebuch écrit par un Sakra ; Checkliste ; Audit au-delà de l'étape 1 ; clôture d'une Abweichung ; mode sombre des autres écrans ; vitesse.

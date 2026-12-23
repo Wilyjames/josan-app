@@ -13,7 +13,7 @@ EN COURS · lot 3 · c4/zwilling-neu-steuerung-1223 @ f0b455a57b9 (fusionne la t
 Les trois rouges venaient de mes deux lignes (225 et 6130). Mes trois ajouts sont nommés mot pour mot dans `src/__tests__/zwilling-steuerung-1223/_komplemente.js`, la méthode de S5 ; les gardes comparent le fichier sans eux. Verts dans la tête commune.
 
 ## À décider ou à poser (COORD2)
-- **Un ordre déjà préparé s'exécute pendant un Stopp** : `vernetzung_tick` et `ausfuehren.js` ne relisent pas le Stopp. L'écran le dit. Quand le changement d'`ausfuehren.js` est posé, passer `AUFTRAEGE_HALTEN` à `true` dans `pupitre/stopp.js`.
+- **Un Stopp retient les ordres déjà préparés** : fait, branche `c4/stopp-haelt-auftraege-1223` @ 863d5faebaf, même clé. Contient `ausfuehren.js` et `gesten.js` de `c4/app-entiere-tete-1223`, et la branche serveur de Z5 (4afcad1ea7d). À poser avant d'allumer : 20261223205000 et 20261223213000 (délai d'Einspruch). App montée, base inventée, deux postes : 6/6 (`steuerung-direkt.mjs --teil halt`) : l'ordre échu attend, un Ja attend et le dit, un Nein est accepté, 2 h de délai rendues à la reprise, chaque ordre part une seule fois.
 - Migrations de Z5 (200000 à 210000) avant d'allumer la clé : la phrase du Steuerpult sur le Netz suppose 206000.
 - Page du Planspiel (`seite/stopp-app.js`) : sa phrase « startet und erledigt dort nichts mehr » reste fausse. Le message `stopp-stand` porte maintenant `was` par Bereich : l'afficher à la place.
 
@@ -36,6 +36,6 @@ Processeur ×4, 360. Script de réception, une prise : utile en 583 ms, plus lon
 **Reste, hors de mon écran** : sur cinq ouvertures faites 3 s après l'arrivée dans l'app, trois tombent pendant que l'app relit ses tables et refait la prévision. L'ouverture prend alors 1,6 s, 2,5 s et plus de 3 s, avec des tâches jusqu'à 1,3 s. Clé éteinte, pareil (jusqu'à 1,2 s). Une tâche de 461 ms a été suivie jusqu'à la page d'accueil : sa chaîne d'heures (`smart/components/Lage.jsx` → `StundenKette`). L'origine de celle de 1,3 s n'est pas prouvée.
 
 ## Pas joué
-La vraie base ; le service Realtime réel ; la suite entière (en cours). L'objet d'une ligne de « Heute » (Baustelle, personne, voiture) ne s'affiche que si le brouillon porte un nom : sinon il faut un champ `objekt` du serveur.
+La vraie base ; le service Realtime réel ; la suite entière jusqu'au bout : coupée à 40 minutes. Elle a montré 23 rouges ; trois étaient à moi (portail et clé du Stopp de K7, registre factice de `ablaufNamen.js`), corrigés sur la branche du Stopp. L'objet d'une ligne de « Heute » (Baustelle, personne, voiture) ne s'affiche que si le brouillon porte un nom : sinon il faut un champ `objekt` du serveur.
 Rouge de la tête, pas à moi : `audit-schirm-rendu` ⑨, l'écran `smart/RelaisVoll` n'est pas inscrit dans la liste des écrans vides.
 Captures (×2, sans la bulle) : `compte4/captures/zwilling-1223/steuerung-*` ; nouvelles : 9 (Rückgängig) et 10 (Stopp depuis le Planspiel).
