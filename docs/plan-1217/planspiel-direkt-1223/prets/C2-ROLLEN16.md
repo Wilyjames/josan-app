@@ -2,6 +2,61 @@
 
 Base `reprise/c2-h96h-1223` @ c0a636e28fb, branche `c2/rollen16-1223`. Aucun droit changé par moi : tout ce qui suit est une proposition pour COORD2 et RECHTE.
 
+## FINI · `c2/rollen16-1223` @ d0febab2c8d48bb1f01d6275267bc617983d500f
+Contient tout ce qui suit et h97b @ 8eef81d18b0.
+
+- **Barre du bas au téléphone** (clé `nav:mitte_je_profil_1223`, éteinte) : la place du milieu ouvre le premier écran de travail de neuf profils. Verlauf (Administrator), Entscheidungen (GF), Alle Aufgaben (Teamleiter), Planung (Einsatzleitung), Dokumente (Verwaltung), Material, Lohn, QM-Übersicht, Fuhrpark. Ce qui était au milieu passe en tête du menu. Images des neuf : `prets/bilder/C2-ROLLEN16-mitte-390.jpg`, `-360.jpg`.
+- **Un droit changé** se relit après 0,3 s au lieu de 2 s ; deux relectures restent espacées de 2 s. Mesuré au banc, le serveur prévenant la page : 0,4 s. **Sans clé : vaut dès la pose.** La phrase de l'écran est corrigée aussi.
+- **Tests** : 1 819 fichiers qui citent App.jsx (UTC), puis les rouges rejoués après l'inscription de mes lignes ; ceux qui restent sont les mêmes sans moi. Suite entière et vraie base : pas jouées.
+
+**Reste ouvert**
+- Lancer `prets/C2-ROLLEN16-ja-zaehlen.sql` en production après 662000, puis décider de `zwilling:ja_nur_zustaendige_1223` (COORD2).
+- Réunion avec h98 : `NetzPauseFragtKarte.jsx`, `ZwillingAuftraege.jsx` et `AntwortEmpfang.jsx` ont changé des deux côtés ; garder `sicht.zu`, `darf_entscheiden`, `meine()` et `entscheidetSatz()` (C2-REGISTRE).
+- Z1 (`zwillingNeu/mein`) doit lire `darf_entscheiden` et `entscheidet` (compte 4).
+- Le lot « Abläufe » en lecture : `.diff` à poser sur `c4/app-gesamt-1223`.
+- « Rückgängig » d'un ordre n'est pas gardé au serveur.
+- Teamleiter : Rentabilität reste à trois clics au téléphone.
+- Les propositions de droits des tables 1 et 2 ci-dessous attendent une décision.
+
+## Ja, Nein, Einspruch : seulement qui décide · PRÊT : `c2/rollen16-1223` @ 48027e975cdd1ee5e7d46c15c8d7610249c33049
+Contient h97b @ 940d76f1ef8 (conflits déjà résolus) et tous mes lots d'avant.
+
+- **Ordre de mes migrations** : 20261223160000, 160100, 160200, puis **20261223662000** (en dernier : elle change des fonctions que 462000 et 160200 réécrivent). Retour : l'ordre contraire.
+- **Clés** : `planspiel:rechte_1223` allumée à la pose · `zwilling:ja_nur_zustaendige_1223` éteinte · `fix:aufgabe_wer_kann_1223` éteinte.
+- **Qui décide** : le métier de l'Ablauf, son remplaçant, l'Einsatzleitung, la Geschäftsführung, l'Administrator. Paie d'une personne : Lohn, Geschäftsführung, Administrator. Les autres lisent « Das entscheidet: … », sans bouton.
+- **Un seul endroit au serveur** (`vernetzung_auftrag_schritt`) : Ja, Nein, Einspruch, « Vorschlag übernehmen », « Noch einmal », depuis l'app et depuis la page.
+- **Pas gardé** : « Rückgängig », et la fin d'un délai (le serveur seul).
+- **Pause du réseau** : Administrator seul, avec `planspiel:rechte_1223`. Arrêter un Bereich reste ouvert à la Geschäftsführung.
+- **Avant d'allumer** : poser 662000, puis lancer `prets/C2-ROLLEN16-ja-zaehlen.sql` (lecture seule, 60 jours, aucun nom). `ja_abgelehnt` et `nein_abgelehnt` sans cas légitime : allumer. Le compte se fait avec les droits d'aujourd'hui.
+- **Vérifié** : 1 024 jugements clé éteinte comme hier, 1 024 clé allumée ; retour mot pour mot ; app montée à 1440 et 390 (Statistiker, Fuhrpark) avant la fusion. Après la fusion : bancs du serveur et tests voisins, 8 rouges, les mêmes sur 940d76f1ef8. Pas joués : suite entière, vraie base, app montée après la fusion.
+- **À savoir** : dans « Mein Zwilling » d'aujourd'hui (`zwilling:mein_fokus_1208`), seuls les ordres des projets se montrent. Z1 (`zwillingNeu/mein`) doit lire `darf_entscheiden` et `entscheidet`, sinon il montre des boutons que le serveur refuse.
+- **Cinq Abläufe où deux listes ne disent pas le même métier** (les deux gardent le droit) : D5.ketten.baustellenende, D5.zwillingRegler.katalogVerteilungSofort, D5.ketten.neuerAuftrag, D5.ketten.auditProbe, D5.ketten.aufnahme.
+
+### « Rechnung fehlt » en tête chez qui ne peut rien y faire · FAIT (même sha, clé `fix:aufgabe_wer_kann_1223`)
+Fuhrpark, Kraftstoff, Unterkunft et Fahrgemeinschaft l'avaient comme première tâche. Elle ne va plus qu'à qui peut y répondre.
+
+### « Abläufe » en lecture, pour chaque profil du bureau
+`prets/C2-ROLLEN16-ablaeufe-auf-z4.diff`, sur `c4/app-gesamt-1223` @ f0024149cc9 (après h97b). Conflit attendu dans `sprung.js`, une ligne ; forme finale : `freigabeTitel(view) || (view === "ablaeufe" ? "Abläufe" : "")`.
+
+## INFO-STANDARD : arrivée et clics (15 profils du bureau, app montée, données inventées)
+**(a) L'écran d'arrivée** (`/lage`) dit « Schön, dass du da bist. » chez tous : pas où on en est, ni quoi faire d'abord. Le compte 4 a déjà la réponse, éteinte (`LageNeu.jsx`, « Was jetzt bei dir liegt ») : pas refait.
+
+**(b) Clics jusqu'à une fonction quotidienne.** À 1440 : un ou deux, partout où c'est mesuré. À 390, trois clics pour celles-ci :
+
+| Profil | À trois clics au téléphone |
+|---|---|
+| Fuhrpark | Fahrzeuge, Kosten, Wartung, Zuordnung (toutes) |
+| Lohn | Lohn, Lohnmonat, Durchführung, Löhne |
+| Geschäftsführung | Cockpit, Entscheidungen, Rentabilität |
+| Verwaltung | Schulungen, PSA, Urlaub |
+| Teamleiter | Aufgaben, Ziele, Rentabilität |
+| QM | QM-Cockpit, Audit-Mappe |
+| Materialwirtschaft | Verfolgung, Postfach |
+| Einsatzleitung | Zuordnung der Fahrzeuge |
+| Administrator | Verlauf |
+
+Reste à corriger, dans l'ordre : 1. la phrase d'arrivée (allumer S5) ; 2. au téléphone, la place du milieu de la barre du bas pour le premier écran quotidien du profil. Le point 2 change la barre de tout le monde : pas fait, à décider.
+
 ## Droits du Planspiel (ordre du Chef, 14:53) · PRÊT pour h97b : `c2/rollen16-1223` @ 64ea734c027e065c497835d503b5fa925ef7f963
 Base h97a 6ad2badd01c. Clé `planspiel:rechte_1223`, livrée éteinte ; COORD2 l'allume à la pose de h97b.
 
@@ -14,7 +69,7 @@ Base h97a 6ad2badd01c. Clé `planspiel:rechte_1223`, livrée éteinte ; COORD2 l
 - Images (données inventées) : `prets/bilder/C2-ROLLEN16-freigabe-1440.jpg`, `-390.jpg`.
 
 ### Constat : « Ja » et « Nein » au serveur (demandé par COORD2)
-**Un profil peut dire Ja à un ordre dont il n'est ni responsable ni remplaçant.** Sur la base inventée, les 15 profils du bureau passent `zwilling_auftrag_ja` et `zwilling_auftrag_nein` ; seul le Mitarbeiter est refusé (`auftrag-ja-bank.mjs`). La fonction ne regarde ni l'Ablauf ni son responsable. Cela existait avant moi. Côté app, l'exécution qui suit le Ja se fait avec les droits de la personne. Pas corrigé : la décision est à COORD2.
+**Un profil peut dire Ja à un ordre dont il n'est ni responsable ni remplaçant.** (Corrigé depuis, voir en haut.) Sur la base inventée, les 15 profils du bureau passent `zwilling_auftrag_ja` et `zwilling_auftrag_nein` ; seul le Mitarbeiter est refusé (`auftrag-ja-bank.mjs`). La fonction ne regarde ni l'Ablauf ni son responsable. Cela existait avant moi. Côté app, l'exécution qui suit le Ja se fait avec les droits de la personne. Pas corrigé : la décision est à COORD2.
 
 ## Comment c'est mesuré
 - App montée (vrai build), base inventée avec toutes les migrations et la RLS, clés de `CLES-PROD-1223-H96.tsv`, **droits de la production** (`supabase/baseline/rollenrechte-produktion.json`, relevé du 22.11.). Ce relevé diffère du standard des migrations sur 57 droits : un tour avec le seul standard aurait mesuré un autre monde.

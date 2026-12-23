@@ -6,9 +6,24 @@
 | Quoi | Branche et sha | Base |
 |---|---|---|
 | Serveur (631000, 632000, 633000) et photo de sauvegarde | `c4/app-srv-schnell2-1223` @ `98163d149cd` | `reprise/c2-h96g-1223` @ 309f79cdf0e |
-| Lecture groupée dans l'app | `c4/app-srv-schnell2-lage-1223` @ `a7ae4766035` | `c4/smart-josan-lage-1223` @ 3d948de04b6 (S5) |
+| Lecture groupée dans l'app (déjà réunie par S5) et droits prêtés | `c4/app-srv-schnell2-lage-1223` @ `3c6fc18b885` | `c4/smart-josan-lage-1223` @ 9758b781efa (S5) |
 
 **Avant de prendre la branche de la Lage :** elle a besoin de celle de S5 et change deux lignes de `AuthGate.jsx`, terrain de COORD2. Elle contient aussi 632000 (même fichier).
+
+## Urgent : 20261223634000, « Zur Kenntnis genommen »
+- **À prendre :** `c4/app-srv-schnell2-1223` @ `3ce1d29dbbf`, `supabase/migrations/20261223634000_kenntnis_genommen_index_recht_1223.sql`. Retour : `supabase/rollback/20261223634000_kenntnis_genommen_index_recht_1223_inverse.sql`. Elle ne dépend d'aucune autre migration de ce lot. Sans clé, sans changement dans l'app.
+- **Cause :** un index sur les alertes calcule `netz_signal_einmal_von` avec les droits de la personne qui écrit. Cette exécution lui était retirée.
+- **Correction :** l'exécution de cette seule fonction est rendue aux personnes connectées. Elle ne fait que du calcul de texte et ne lit aucune table.
+- **Contrôle « chacun ses alertes » :** il reste dans la règle de ligne de `notifications`, inchangée. Il ne peut pas être mis dans la fonction : l'index l'appelle avec deux textes, sans savoir à qui est l'alerte.
+- **Vérifié :** refus sans elle pour les neuf types ; avec elle, 15 profils et un Mitarbeiter marquent la leur, jamais celle d'un autre ; anon reste dehors ; retour exact.
+- **Avant et après la pose :** `SRV2-SCHNELL-634000-lecture.sql` (lecture seule). Elle cherche aussi d'autres index avec la même panne ; sur ma base, il n'y en a pas.
+
+## 20261223635000, Restkosten d'une Unterkunft annulée (404, R22)
+- **À prendre :** `c4/app-srv-schnell2-1223` @ `a8746a224a8`, avec son retour.
+- **Cause :** la clé `concept:v2_unterkunft_storno_1220` est allumée en production, mais la migration n'a jamais quitté `docs/plan-1217/compte3/besoins/`. L'appel est juste, c'est la migration qui manque.
+- **Ce qu'elle pose :** le SQL de compte 3 sans un mot changé, selon la décision du Chef du 20.12. : une table neuve et vide, une lecture (`ansicht.unterkunft`) et une saisie (`schreiben.unterkunft`).
+- **À savoir :** aucun écran ne saisit encore ces frais. Seul le 404 disparaît ; l'écran continue de dire « Preis nicht festgelegt ».
+- **Retour :** il s'arrête si des frais ont été saisis, pour ne rien effacer.
 
 ## Les lots
 | Migration ou clé | Ce qui change | Ordre de pose |
@@ -42,10 +57,12 @@ La liste entière ne gagne presque rien : Einsatzleiter 4 658 → 4 588, QM 3 54
 
 Égalité : 345 réponses, 15 profils, 0 différente, dont 33 refus identiques. L'ordre de `plan_wochen` n'est pas fixé aujourd'hui ; je compare donc sans l'ordre.
 
-**Reste :** environ 9 lectures viennent d'une double relecture des droits (`role_permissions`, `rechte_katalog`), 8 à 10 s après l'ouverture. Elle existe aussi clé éteinte. Pas corrigée.
-- **Cause (lue dans le code) :** les moteurs du Zwilling et du Planspiel tournent à part de l'écran et relisent chacun toute la table des droits au départ, alors que l'app vient de la lire.
-- **Proposition, sous une clé éteinte :** l'écran donne aux moteurs la table qu'il a déjà (`rechteRoh()`), avec ce qu'il leur prête déjà au départ (`geliehen`). Pas de table chez lui : ils lisent comme aujourd'hui. Quand un droit change, ils relisent au serveur comme aujourd'hui.
-- **À décider par COORD2 et Z0 :** les fichiers sont à eux (`rechner.js`, `motor.js`). Je peux le faire si on me le dit.
+**Reste :** environ 9 lectures viennent d'une double relecture des droits (`role_permissions`, `rechte_katalog`), 8 à 10 s après l'ouverture. Elle existe aussi clé éteinte.
+- **Cause :** les moteurs du Zwilling et du Planspiel tournent à part de l'écran et relisent chacun toute la table des droits au départ, alors que l'app vient de la lire.
+- **Zwilling, corrigé :** clé `zwilling:rechte_geliehen_1223` (éteinte, sans migration). La page prête au moteur la table complète qu'elle a lue au serveur et qui vaut encore ; sinon il lit comme aujourd'hui. Quand un droit change, il relit au serveur.
+  - **À prendre :** `c4/app-srv-rechte-1223` @ `605196d3d00`, déjà réuni avec `c4/app-gesamt-1223` @ 2fb51567c5a (un conflit résolu dans `rechner.js`). Travail d'origine : `c4/app-srv-schnell2-lage-1223` @ `3c6fc18b885`.
+  - **Mesuré dans l'app montée :** 3 lectures de moins à chaque ouverture. Chefin 35 → 32, Einsatzleiter 32 → 29, QM 28 → 25, même texte. **Le temps d'affichage ne change pas de façon nette.**
+- **Planspiel :** COORD2 prête déjà les droits à son moteur (h97d). Il peut rester une lecture de trop : `supabase.js` démarre aussi dans le moteur et relit la table à la connexion. Vu chez le Zwilling, pas mesuré dans le Planspiel. Patch de deux lignes : `prets/SRV2-SCHNELL-motor.patch`, à poser sur `605196d3d00`.
 
 ## 2. Les refus 403
 - `netz_cockpit_teil` : corrigé par 631000.
@@ -97,6 +114,8 @@ Les rouges restants ont été rejoués sur la base : ils y sont aussi.
 | 631000 et 632000, voisins | 412 fichiers, 6 851 tests | rouges restants : pareil sur la base |
 | 633000, voisins | 138 fichiers, 1 597 tests | 4 rouges et 1 fichier qui ne se charge pas : pareil sur la base |
 | Photo, voisins | 138 fichiers, 1 567 tests | 7 rouges : 2 venaient de moi, corrigés ; 5 pareils sur la base |
+| 634000 et 635000 | bancs 5 et 5 ; voisins de 634000 : 8 fichiers, 125 tests | verts, un banc adapté ; `vertretung-pglite` attend la liste des migrations. Voisins de 635000 pas joués |
+| Droits prêtés, voisins | 606 fichiers, 8 649 tests, puis 96 fichiers après la dernière correction | 40 rouges, tous pareils sur la base |
 | Lage, voisins | 123 fichiers, 1 308 tests | 9 rouges : 1 venait de moi, corrigé ; les autres pareils sur la base |
 
 - **Bancs existants changés :** `b6bis-wa-leser-garde` (une entrée ajoutée), `_patchStand.js` (sha d'`AuthGate.jsx`), `oeffnungsFenster.test.js` de S5 (11 essais ajoutés).

@@ -2,7 +2,7 @@
 
 ## Les trois portes selon le droit (ordre du Chef, 14:53 ; `RECHTE-PLANSPIEL-1223.md`)
 
-- **App** : `c2/antworten-1223` @ `4dab54d657f` (tête actuelle `cc471c2d37a`), fusionnée avec `reprise/c2-h97-tete-1223`. Aucune clé, aucune migration : la porte ne fait que fermer, sur ordre du Chef. Elle remplace la table provisoire `HANDELN` de C2-PROFILE13.
+- **App** : `c2/antworten-1223` @ `4dab54d657f` (tête actuelle `0e4f70da8b4`), fusionnée avec `reprise/c2-h97-tete-1223`. Aucune clé, aucune migration : la porte ne fait que fermer, sur ordre du Chef. Elle remplace la table provisoire `HANDELN` de C2-PROFILE13.
 - **Une seule source** : `src/modules/planspielFassung/rechte/planspielRechte.js`, sur `role_permissions` (temps réel). Tant que le serveur ne connaît pas les quatre droits, la table du Chef s'applique.
 - **Page** : l'état « Nur ansehen » est à C2-PREMIUM-MODI (`nur-lesen.js`, `rechte-planspiel.js`, `buehne-direkt.js`) ; `antwort-app.js` dit « Nur ansehen. Freigeben kann der Administrator. »
 
@@ -101,6 +101,22 @@ Dans D2, champ `kz` : écart net, blocage principal, urgences uniques, prévu co
 **Repris du compte 4, à l'octet** (c4/zwilling-smart-tete-1223 @ c262255b1dd) : `josan/{antwort,rechenwerk,gedaechtnis,zahlen,gefahr,frage,stadt}.js`, `lib/assistent/wissen/fragen/folgen.js` et quatre fichiers de tests avec leurs données. Si la réunion donne un conflit là : **prendre la version du compte 4**.
 Je n'ai pas fusionné leur tête : environ 65 fichiers en conflit avec la nôtre, dont `App.jsx`.
 
-**Épreuve** : `scripts/planspiel-direkt-1223/josan-stadt-live.mjs`, app montée, base inventée. Dernière version : direction et Teamleiter à 1440, 215 verts. Avant la dernière correction de texte : aussi 390 et 360, seul rouge ce texte. Fuhrpark à 1440 et clé éteinte : verts, sur une version antérieure. `pruefen-direkt` 234/234, `pruefen-antwort` 60/60.
+**Épreuve** : `scripts/planspiel-direkt-1223/josan-stadt-live.mjs`, app montée, base inventée. Dernière version : direction et Teamleiter à 1440, 215 verts. Sur la page réunie avec le bus (464c858e804) : direction et Teamleiter à 1440 et 390, 430 verts. Fuhrpark à 1440 et clé éteinte : verts, sur une version antérieure. `pruefen-antwort` 60/60 (deux lignes de l'épreuve adaptées : le bas de « Jetzt » n'est dessiné qu'au défilement). `pruefen-direkt` 230/234 sur la page réunie : « Letzte Lesung mit Datum », quatre tailles, **le même rouge sans mes changements** (bus 021cbaedcaa).
 **Pas prouvé** : un vrai téléphone, la vraie base, les autres profils, la suite entière du dépôt.
 **Vu, pas corrigé (moteur du compte 4)** : « Fällt … aus …, reißt das 0 Std. auf, in 2 Schichten » : la phrase est étrange quand la perte est nulle.
+
+## Fin (23.12.2026, soir) : `c2/antworten-1223` @ `0e4f70da8b4`
+
+Contient `c2/rattrapage-1223` @ 42378a03763 (donc h97b et h98 @ dd54a2380d2). L'app se construit ; `name-leitwerk.mjs` : rien ne reste. À prendre par fusion simple.
+
+**En plus de `c2/rattrapage-1223`** (tout le reste est la réunion de C2-REGISTRE) :
+- `direkt/teile/faelle_a.js` : « Kein passendes Fahrzeug » disait 8 Std. ; juste : 22,5 (toute l'équipe, sans la Pause, comme le Rechenkern). Défaut né de la réunion. `faelle_a.test` rouge avant, verte après ; `lage.test` suit la même règle (24 → 22,5).
+- « Leitwerk » dans dix fichiers de l'app où « Planspiel » se lisait encore (droits, Freigabe, Standardwerte, Verlauf…).
+- `scripts/planspiel-direkt-1223/kopfzahlen-live.mjs --gleich 1` : les quatre nombres de tête, les mêmes pour 15 profils.
+
+**Tests** (UTC, 611 fichiers, sur 996737a5e39) : 7463 verts, 43 rouges. Rejoués sur la réunion finale, les 36 fichiers rouges en gardent 39, dont deux corrigés ensuite (ci-dessus). **Restent 37 rouges**, 22 déjà là sur h97b ou h98 seuls :
+- Lignes épinglées, à réécrire dans les registres : `komplemente-1222` (3), `reiter-ohne-emoji`, `titel-normal-ma`, `ma-karten`, `mz-1218` (2), `dossier-warum`, `dossier-audit-3`, `wochen-vorrat`, `ma-optionen`, `modul-verhalten-f5b-app`, `k713`, `univers-nur-bild-aus`, `n301`, `aud-appjsx-queue`, `beiseite`, `ueberwachung-r8`, `keine-quelle`.
+- À lire avant la mise en ligne (peut-être un vrai défaut) : `ablaufNamen` (2 : un titre garde « MwSt, Budget je Los »), `kern-seite` (cinq clés manquent dans `schalter.js`, la page calcule alors autrement que l'app), `josan/gleich` (la phrase « … waren schon vorher offen » manque dans les données de comparaison), `css-seitenweit` (une règle de `ville-prognose/stil.js`), `praefixliste` (`josan:vorlesen1223`), `buero`, `planung` (plan-f11), `p083` (3), `fahrt`, `projekt`, `vorlieben`, `audit-schirm-rendu`, `modul-verhalten-f5b-personal`, `zwilling-d2` (attend encore « Planspiel »).
+
+**Pas fait** : l'Einsatzleitung ne peut pas encore « übernehmen » un réglage (`einst.js` rend `Z_einst: null` quand le Steuerpult n'est pas lu) : pas commencé. « Dringend » dit 5 au lieu de 4 pour les 13 profils hors direction, avec les clés alles_lesen et rechte : chez C2-PROFILE13.
+**Pas prouvé** : la suite entière du dépôt, Berlin pour toute la réunion, un vrai téléphone, la vraie base.

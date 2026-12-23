@@ -44,7 +44,7 @@ const PROBEN = (() => {
     return { zeilen, nicht, n: ids.length + aus.length + H.ohne.length };
   }
   function tafel(D, titel = 'Mit deinen Einstellungen') {
-    const E = rechne(D); if (!E) return ''; const darf = ['gf', 'ad'].includes(S.profil), mehr = darf ? `<button class="mini" data-do="einstAlle:0">${E.leer ? 'Einstellungen dazu ausprobieren' : 'Zu den Einstellungen'}${ico('next')}</button>` : '';
+    const E = rechne(D); if (!E) return ''; const mehr = RECHTP.ein() ? `<button class="mini" data-do="einstAlle:0">${E.leer ? 'Einstellungen dazu ausprobieren' : 'Zu den Einstellungen'}${ico('next')}</button>` : '';
     if (E.leer) return mehr ? teil(`<p class="kleinp">Was du unter „Einstellen“ ausprobierst, zählt hier mit.</p>${mehr}`, 'eng prbl') : '';
     return teil(`<h3>${titel}</h3>${E.zeilen.length ? `<table class="tab prbt"><thead><tr><th>${zahl(E.n, 'Probe', 'Proben')}</th><th>Heute</th><th>Probe</th></tr></thead><tbody>${E.zeilen.map(z => `<tr data-probe="${rein(z.id)}" data-gleich="${z.gleich ? 1 : 0}"><td>${z.was}${z.mehr ? `<small>${z.mehr}</small>` : ''}</td><td>${z.a}</td><td${z.gleich ? '' : ' class="anders"'}>${z.gleich ? 'bleibt so' : z.b}</td></tr>`).join('')}</tbody></table>` : ''}${E.nicht.length ? `<p class="kleinp" data-nicht="${E.nicht.length}">Wirkt nicht auf diesen Ausfall: ${E.nicht.slice(0, 6).join(', ')}${E.nicht.length > 6 ? ' und ' + (E.nicht.length - 6) + ' weitere' : ''}.</p>` : ''}<p class="kleinp">Schichten und Ersatz bleiben gleich: Eine Einstellung macht niemanden frei. Quelle: Einstellungen der App, Stand ${AN.stand} Uhr.</p>${mehr}`, 'eng');
   }

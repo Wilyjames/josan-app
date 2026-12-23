@@ -1,15 +1,26 @@
 # Z4-APP-START — l'ouverture de l'app, une seule tête (23.12.2026)
 
-Branche `c4/app-start-tete-1223` @ 04502f36727, base `reprise/c2-h96i-1223` @ 7bed6130f5b. **PAS PRÊT : la grande série de tests n'a pas encore tourné sur cette tête.** Aucune migration. Rien d'allumé.
+Branche `c4/app-start-tete-1223` @ 5f0039873b7, base `c4/app-gesamt-1223` @ 195f59fcfc4. **PAS PRÊT : la grande série tourne encore, sur 7fe8edb2b66 ; les lots suivants n'ont que leurs propres bancs.** Aucune migration. Rien d'allumé.
 Réunit : calculs du démarrage (Z4), lectures (Z5), règles de style, premier chargement du Mitarbeiter.
 
 ## Clés, dans l'ordre (COORD2 seul allume)
-1. `perf:app_tempo_1223` 2. `perf:start_lesen_1223` 3. `perf:start_motoren_1223`
-Au build : `VITE_PERF_CSS_ENTFALTEN_1223`, `VITE_PERF_VENDOR_EXPORT_1216`.
+1. `perf:app_tempo_1223` 2. `perf:start_lesen_1223` 3. `perf:start_motoren_1223` 4. `perf:ma_vorlesen_1223` 5. `perf:ma_heute_sofort_1223` (4 et 5 : Mitarbeiter seulement ; 5 demande le build `VITE_PERF_MA_LEICHT_1223` pour son gain)
+Au build : `VITE_PERF_CSS_ENTFALTEN_1223`, `VITE_PERF_VENDOR_EXPORT_1216`, `VITE_PERF_MA_LEICHT_1223`.
 - **Laisser éteinte** : `perf:app_start_spaeter_1223` (aucun gain mesurable).
 - **Le Chef d'abord** : `fix:vorwarnung_eine_zeile_1223` fait baisser les nombres du menu (Teamleiter 127 → 84), un préavis n'étant plus compté deux fois.
 
-## Mesuré (médiane, données inventées, Lage de la Geschäftsführung)
+## Mitarbeiter au téléphone (360, CPU ×4, 4G imitée, sur le sha réuni, médiane de deux séries)
+| téléphone sans carte du jour | tout éteint | tout allumé |
+|---|---|---|
+| première ouverture : **sa Schicht du jour visible** | 8,0 / 7,5 s | **1,7 / 1,5 s** |
+| première ouverture : app complète | 8,0 / 7,5 s | 5,9 / 5,7 s |
+| réouverture : app complète | 3,6 / 3,1 s | 2,8 / 2,9 s |
+
+But de 3 s : tenu pour l'essentiel (où, à quelle heure, prochaine Schicht) et à la réouverture. **Pas tenu** pour l'app complète à la première ouverture. Textes comparés éteint / allumé sur la tête réunie : Mitarbeiter 7 écrans, Direction et Verwaltung 21 adresses, pareils à l'heure près (avant la carte « Heute »).
+
+**Défaut trouvé en production, corrigé par la clé 5** : 6 h après son début, la Schicht du jour sortait de la carte ; la coque disait alors « Heute kein Einsatz. »
+
+## Mesuré avant la réunion avec app-gesamt (médiane, données inventées, Lage de la Geschäftsführung)
 | | h96g | tête, tout éteint | tête, clés et build |
 |---|---|---|---|
 | 360, CPU ×4 : app visible | 4,0 s | 3,5 s | 3,2 s |

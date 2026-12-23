@@ -43,10 +43,14 @@ Mesure : `scripts/css-messung-1223/messen.mjs` (app montée, monde inventé). Pr
 | Wochenplan à l'ordinateur | le tableau commence 2000 plus bas | remonté de 340 à 520 (lot 14), la suite demande un oui du Chef |
 | Mein Konto, onglets du haut | presque invisibles en clair, faute de mon lot 13 | corrigé (lot 15) |
 | Fenêtres du Zwilling, Material verloren, Übergabeprotokoll, questions | voile clair en sombre, dates décalées, cadres blancs, bouton coupé | corrigé (lot 15) |
+| Anfragen en sombre | « Dringend » illisible | corrigé (lot 16) |
+| Kommunikation : WhatsApp, Bestätigungen, Durchführung, Anträge, Abwesenheiten | à trois clics | réglé par la clé d'A5 `komm:reiter_sichtbar_1223` |
+| Toutes les fenêtres | contenu décalé de 6 par rapport au titre | corrigé (lot 17) |
+| « Erlauben » (Frage an Josan) en sombre | blanc | doré (lot 17) |
+| Anträge, gestes d'une demande décidée | 6 entre deux gestes | 12 (lot 17) |
 
 ## Chez d'autres
-- **CSS-SOCLE** : un champ d'heure vide est plus haut que la date (58 pour 44) et son texte est centré, partout dans l'app. Cause : `src/styles/hautDeGamme.js` ligne 146, `.shell .leer:not(.datum-feld)` (l'état « rien à montrer ») prend aussi `.zeit-feld.leer`. À écrire : `.shell .leer:not(.datum-feld):not(.zeit-feld)`. Vu dans l'Übergabeprotokoll.
-- **CSS-SOCLE** : fenêtre « Suche in der ganzen App » : les listes « Favoriten » et « Zuletzt geöffnet » touchent le bord (64 à 704, le champ 86 à 682, à 768). Donner à `.modal>.suche-merk` (`src/styles.js` vers 18862) le retrait de `.modal>.suche-treffer`, téléphone compris. Fenêtre fermée : message pas arrivé.
+- **CSS-TELEFON** (sous 768 ; au-dessus, corrigé) : fenêtre « Suche in der ganzen App » : les listes « Favoriten » et « Zuletzt geöffnet » touchent le bord (64 à 704, le champ 86 à 682, à 768). Donner à `.modal>.suche-merk` (`src/styles.js` vers 18862) le retrait de `.modal>.suche-treffer`, téléphone compris. Fenêtre fermée : message pas arrivé.
 - **A1** : « noch keine Rechnung zu den A-Nummern dieser Woche » a un gris écrit en dur (`#8894A2`, `App.jsx` vers 11210), contraste 2,89. `App.jsx` est gardé par comparaison, je n'y touche pas.
 - **CSS-SOCLE** : à l'ordinateur, un champ de texte fait 38 de haut, une liste de choix 44 : les libellés d'une rangée se décalent. Corrigé écran par écran ; une règle commune serait plus propre. De même, un libellé `.lbl` colle à son champ.
 - **Z0** : `.zvh-tag` (`verhalten/stil.js` ligne 23) : « Fahrzeug und Fahrer » sort de sa colonne (132 pour 120).
@@ -58,9 +62,11 @@ Mesure : `scripts/css-messung-1223/messen.mjs` (app montée, monde inventé). Pr
 - **S (Josan), A5 (Kommunikation)** : leurs menus propres n'ont pas encore la forme du lot 13.
 
 ## Reste à faire
-En cours : deux clics au plus dans les menus. Vu et mesuré : tous les écrans, en clair et en sombre (sombre : mesuré à 768, 1024 et 1440, regardé à 1440 et 1906). Fenêtres et formulaires : quelques-uns par écran, pas tous ceux de l'app. `ui:responsive_gesamt` reste éteinte : étudiée par CSS-SOCLE.
+- **Vu, pas corrigé** : Mein digitaler Zwilling et Rentabilität bougent encore au chargement ; initiales des Chats en clair (3,36).
+- **Pas regardé** : Safari ; un vrai écran.
+- `ui:responsive_gesamt` reste éteinte.
 
 ## Bilan du 23.12.
 - **Trouvé** : tout ce qui est dans le tableau plus haut.
-- **Corrigé** : quinze lots, tous sur `c4/app-css-buero-1223`.
-- **Reste** : les lignes de « Chez d'autres », et « Reste à faire ».
+- **Corrigé** : dix-sept lots, tous sur `c4/app-css-buero-1223`.
+- **Reste** : « Chez d'autres » et « Reste à faire ».

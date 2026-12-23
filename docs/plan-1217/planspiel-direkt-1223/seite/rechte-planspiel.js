@@ -3,10 +3,12 @@
    Knöpfe und Regler, die zu sind, blendet eine Regel aus ; derselbe Befehl von anderswo wird angehalten ; ein Satz im Kopf sagt den Grund ; Tiefes trägt ein kleines Schloss.
    Geprüft wird jeder Schritt am Server. */
 const RECHTP = (() => {
-  const SATZ = NURLESEN.satz, TIEFSATZ = 'stellt der Administrator ein', PFAD = '/planspiel_freigabe';
+  const SATZ = NURLESEN.satz, TIEFSATZ = 'Nur der Administrator', PFAD = '/planspiel_freigabe';
   const sim = () => !NURLESEN.uebernehmen(), ein = () => !NURLESEN.einstellen(), tief = () => ein() && !NURLESEN.tief();
+  /* Einfach oder tief? Der erste Teil der Kennung entscheidet, dieselbe Teilung wie in der App (regeln/tiefe.json) und am Server. Was hier nicht steht, ist tief. */
+  const EINFACH = new Set(['frist', 'vertretung', 'traeger', 'verteilung']), tiefId = id => !EINFACH.has(String(id || '').split('.')[0]);
   /* Was zu welchem Recht gehört: der Befehl allein (mit jedem Wert) oder genau mit diesem Wert. Ansehen, wählen, aufklappen und vergleichen stehen hier nicht: Das darf jeder. */
-  const SIM = ('nehmen ja rueck nzurueck antwort nweiter nbed nklar anSetz anleer anweg probeWeg geldLeer geldWeg ohnePreis kmh kp kf kb ke kette ketteAn wasWaere faelltAus wwArt wwFn wwFrist wwZu wwV wwPost wwNimm wwWeg wwGilt wwAend spAuf spWahl spWas spDazu '
+  const SIM = ('nehmen ja rueck nzurueck antwort nweiter nbed nklar anSetz anleer anweg probeWeg geldLeer geldWeg ohnePreis kmh kp kf kb ke kette ketteAn wasWaere faelltAus wwArt wwFn wwFrist wwZu wwV wwPost wwNimm wwWeg wwGilt wwAend wwTage wwTagNimm wsNimm wsWeg spAuf spWahl spWas spDazu '
     + 'zwDreh zwNach uebung uebS uebA uebG uebW inapp inappG projektVor antw antwAuf apLauf apHand apFrei apZ apJa apNein apSelbst apNeu apStoer apTag apKopie gedAb gedWeg bezugMin bezugSetz bezugFrei bezugVar bezugApp fahrtOhne sim:6 art4:2').split(' ');
   /* Felder der Motoren (motoren-vorn.js), die nur zu einem Regler führen: über den Namen, denn ihr Platz in der Liste wechselt */
   const NURPROBE = / (ändern|festlegen|setzen|proben)$/, felder = () => { try { return MOTV.FKT.flatMap((l, i) => l.flatMap((f, k) => (NURPROBE.test(f[1]) ? [f[3] || `mvz:${i}:${k}`] : []))); } catch (e) { return []; /* beim Laden gibt es die Motoren noch nicht */ } };
@@ -21,7 +23,7 @@ const RECHTP = (() => {
   function regel() { const w = wahlS(); if (w === war) return; war = w; try { if (!BLATT) { BLATT = new CSSStyleSheet(); document.adoptedStyleSheets = [...document.adoptedStyleSheets, BLATT]; } BLATT.replaceSync(w ? `:is(${w}),label:has(:is(${w})){display:none!important}` : ''); } catch (e) { /* ohne die Regel hält der Wächter unten */ } }
   /* Der eine Satz im Kopf: nur, wo sonst etwas zu tun wäre */
   function satz() {
-    const t = $('tafelR'), f = S.einst ? t.querySelector('.fkt') : null, h = t.querySelector('h2'); if ((!h && !f) || t.textContent.includes(SATZ)) return; const w = wahlS(); if (!w || !(S.einst ? !ein() : t.querySelector(w))) return;
+    const t = $('tafelR'), f = S.einst ? t.querySelector('.fkt') : null, h = t.querySelector('h2'); if ((!h && !f) || t.textContent.includes(SATZ)) return; const w = wahlS(); if (!w || !(S.einst ? !ein() : (S.modus === 2 && !sim() && [0, 1, 3].includes(S.sim)) || t.querySelector(w))) return;
     const p = document.createElement('p'); p.className = 'nurA nurA-kopf'; p.innerHTML = ico('lock') + `<span>${SATZ}</span>`; if (f) return f.before(p); let a = h; while (a.nextElementSibling && a.nextElementSibling.matches('p')) a = a.nextElementSibling; a.after(p);
   }
   /* nach einer Änderung: Was nur zum Probieren da war, geht zu */
@@ -34,7 +36,7 @@ const RECHTP = (() => {
     for (const k of ['input', 'change']) document.addEventListener(k, e => { const w = wahlS(); if (w && e.target.matches && e.target.matches(w)) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 NURLESEN.BEI.push(neuMalen); regel();
   }
-  return { an, sim, ein, tief, zu, setze, SATZ, TIEFSATZ, schloss: () => `<p class="nurA">${ico('lock')}<span>${TIEFSATZ}</span></p>`, freigabe: () => (tief() ? [['rpFrei', 'Freigabe für Profile', 0, 'lock', 'Wer darf ansehen, simulieren und einstellen?']] : []) };
+  return { an, sim, ein, tief, tiefId, zu, setze, SATZ, TIEFSATZ, schloss: () => `<p class="nurA">${ico('lock')}<span>${TIEFSATZ}</span></p>`, freigabe: () => (tief() ? [['rpFrei', 'Freigabe für Profile', 0, 'lock', 'Wer darf ansehen, simulieren und einstellen?']] : []) };
 })();
 BEW.push(() => RECHTP.an());
 window.RECHTP = RECHTP;

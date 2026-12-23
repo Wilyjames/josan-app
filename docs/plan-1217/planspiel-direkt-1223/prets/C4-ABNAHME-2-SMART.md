@@ -1,3 +1,71 @@
+# C4-ABNAHME-2 · verdict pour la production (23.12., 18:22–19:10)
+
+Clés allumées : `zwilling:nach_planspiel_1223`, `josan:zwilling_eins_1223`, `zwilling:entscheidungen_einsatzleitung_1223`. Bank monté, données inventées.
+
+| Point | Tête | Verdict |
+|---|---|---|
+| Nombres stables sans rien ouvrir | c4/app-gesamt-1223 @ 66975ecc891 (100 s) et reprise/c2-h98-1223 @ b718e821fd3 (60 s) | **BON** : Einsatzleiter 28, Lohn 11 |
+| 325 BÜP, Joris absent | 66975ecc891, 360 et 1440 (seule la clé Josan allumée) | **BON** : Kira, Lasse, Mila, Oda, des deux côtés. Pas rejoué sur b718e821fd3 |
+| « Mein digitaler Zwilling », quinze profils, 360 | b718e821fd3 | **Usage BON, un défaut de droit** (ci-dessous) |
+
+**Quinze profils** : page ouverte en 2,3 à 4,8 s, aucun débordement, aucun « KRANK », aucun montant en € ; nombre égal à 12 s d'écart chez les douze où il est écrit (Statistiker, Unterkunft et Fahrgemeinschaft n'en ont pas) ; le premier bouton de chacun ouvre un écran. La ville se charge chez la Geschäftsführung. Le total dépend des écrans déjà ouverts dans la même base (Fuhrpark 88, puis 14 dans une base neuve) : 74 cas arrivent, à ce qu'il semble, quand d'autres profils ont travaillé.
+
+**Le défaut** : Lohn, Statistiker et Fahrgemeinschaft lisent le titre d'une Abweichung que leur registre cache, dans la Lage et dans « Mein digitaler Zwilling ». Décision de COORD4 : le nombre oui, le titre non. En production h96m (4fab08e5d84), ils voient déjà ce titre en bas de l'écran Abweichungen, pas dans ces deux écrans. Chez eux, « Bewerten » ouvre un registre vide. Les autres profils n'ont pas été contrôlés là-dessus.
+
+**Non fait** : le tour court (44 questions, gestes, clés éteintes) sur 66975ecc891 et b718e821fd3 ; 768 et sombre pour « Mein digitaler Zwilling » ; les boutons après le premier.
+
+---
+
+# C4-ABNAHME-2 · Abweichung chez le Lohn : réparé (essai local, 17:42)
+
+gesamt @ 2a344601f4a + Z0 @ b814d35e9b1 + S1 @ 69becb7c880, fusion sans conflit, clés allumées, 360.
+- Tant que le QM n'a pas ouvert l'app : la Lage du Lohn et Josan ne disent rien de la maison, donc pas de contradiction.
+- Après 85 secondes chez le QM : la Lage du Lohn dit « Eine Abweichung ist noch nicht bewertet », Josan « Im ganzen Haus 1 Abweichung ist noch nicht bewertet. Dich betrifft davon keine. » **Les deux s'accordent.** Pareil chez le Statistiker.
+- Le défaut de MA-2 sur le Statistiker est donc vu : sa Lage montre bien cette ligne, sans titre ni contenu. A-t-il le droit de voir ce nombre ? Décision de COORD4.
+- Non rejoué sur cet essai : les deux points bloquants ; je le fais sur le sha poussé.
+
+---
+
+# C4-ABNAHME-2 · les sept autres profils de bureau (MA-2), revus sur l'essai local
+
+MA-2 les a joués sur eec79b33092 (360 et 1440, clés allumées) : `prets/MA-2-JOSAN-SIEBEN-PROFILE.md`. Bonnes : Administrator 38, Kraftstoff 20, Material 16, Projektmanager 15, Statistiker 15, Unterkunft 19, Fahrgemeinschaft 20 ; le reste surtout hors de leur droit. Aucune réponse vide. Ces chiffres sont ceux de MA-2.
+
+Ses quatre défauts, rejoués par moi sur l'essai local (gesamt 195f59fcfc4 + Z0 29e9e8e05e4 + S1 fd8f613109a), Statistiker, Material et Kraftstoff, 360 :
+| Défaut | Aujourd'hui | Pour |
+|---|---|---|
+| Piet Entwurf absent mais « frei » | **réparé** : 11 frei, il est sous « Abwesende » | |
+| Joris absent : 15 ou 82,5 Std. | **reste**. 82,5 dit sa période (« der nächsten vier Wochen »), 15 aussi (« bis Sonntag »). Mais 82,5 compte aussi la Schicht de ce mercredi, finie à l'heure de la question | S2 |
+| « Aufgaben überfällig » refusé | **reste** chez les trois | S1 |
+| La Lage du Statistiker montre une Abweichung que son registre cache | **pas revu par moi** : aucune ligne « Abweichung » dans sa Lage au moment de la lecture. Josan lui répond « keine Abweichung offen » | S5, droits |
+
+Aucun ne bloque la mise en ligne, sauf si COORD4 juge que la Lage du Statistiker dépasse son droit.
+
+---
+
+# C4-ABNAHME-2 · ouvrir un cas dans la ville, et S5 lots 9 à 11 (23.12., 17:18–17:35)
+
+**Ouvrir un cas depuis Josan : BON.** Geschäftsführung, 360, essai local (gesamt 195f59fcfc4 + Z0 29e9e8e05e4 + S1 fd8f613109a) :
+| Question | Bouton | Ce qui s'ouvre |
+|---|---|---|
+| Was brennt heute? | premier cas de trois (les deux autres non cliqués) | la ville sur ce cas, 4,2 s |
+| Wer kann einspringen? | le cas | la ville sur ce cas, 2,0 s |
+| Wenn Joris Fernbach ausfällt | « Joris Fernbach fällt aus » | la simulation, avec lui comme absent, « Probe, nichts wird geändert », 1,6 s |
+
+Le retour ramène chaque fois chez Josan.
+
+**S5, `c4/smart-josan-lage-1223` @ 9758b781efa, essayé seul** (clés Josan/Zwilling allumées ; Einsatzleiter, 360, processeur ×4, 60 ms par demande, deux séries de 3) :
+| | Clé `josan:oeffnung_buendel_1223` éteinte | Allumée |
+|---|---|---|
+| Première chose de la liste (médianes) | 4,0 s · 3,5 s | **2,9 s · 2,8 s** |
+| Demandes au serveur | 54 | **31** |
+
+- Le gain annoncé se confirme (environ 1 s, 23 demandes de moins). Mes temps sont plus longs que ceux de S5 : autre machine, seul l'écart compte. Les 2 secondes ne sont pas tenues, S5 l'écrit aussi.
+- Le nombre **oscille encore sur cette branche seule** (Einsatzleiter 29 ⇄ 24, Lohn « keine » ⇄ « 1 ») : elle ne contient pas Z0 29e9e8e05e4. Ne pas la mettre en ligne sans lui.
+- **Fusion** : conflits avec c4/app-gesamt-1223 @ 2a344601f4a dans `direkt/arbeiter/motor.worker.js`, `tagesbericht/__tests__/_patchStand.js`, `leitstand/fichenIndex.json` et `messung/schalterManifest.json`.
+- Non fait : la série écran après écran sur S5 (coupée à 290 s, sans résultat), la direction, S5 réuni avec Z0 et S1.
+
+---
+
 # C4-ABNAHME-2 · deuxième essai local (23.12., 17:10–17:17)
 
 Essai local, jamais poussé : gesamt @ 195f59fcfc4 + Z0 @ 29e9e8e05e4 + S1 @ fd8f613109a. **Les deux fusions passent maintenant sans conflit** (celui de `antwort.js` décrit plus bas est réglé par S1). La réception attend toujours le sha poussé qui les contient.

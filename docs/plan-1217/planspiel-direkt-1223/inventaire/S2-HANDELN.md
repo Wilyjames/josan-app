@@ -40,3 +40,11 @@ Clé du lot : `josan:zwilling_eins_1223` (AUS = hier). Base lue : `c8df5beecde`.
 | Une seule Ersatzliste pour Josan et le Planungsassistent | `assistent/handelnErsatz.js`, `planspielFassung/josan/__tests__/ersatz.test.js`, `scripts/josan-handeln-1223/ersatz-gleich.mjs` |
 | 11 h et 60 h : dits, derrière les autres, plus un refus | `lib/planung/wochenVorschlag.js` (`zeitKnapp`), `planenSmart/planung/richter.js` |
 | Textes de l'app | `scripts/texte-1223/app-texte.mjs`, `src/__tests__/texte-1223/_komplemente.js` |
+
+## Lot 15 (2a6d205c14a)
+| Quoi | Preuve |
+|---|---|
+| Décisions : même liste que l'écran, jamais un faux « nichts » | `wissen/fragen/leser/koordination.js`, `regelnVerdeckt` (`lib/entscheidungen.js`), `liste-gleich.mjs` |
+| Sans compte : dit avant le oui | migration 20261223306000, `ohne-konto-pglite.test.js`, `vor-dem-ja.mjs` |
+| Carte « wird geprüft », plus de « zulässig » | `AuftragKarte.jsx`, `planspielFassung/josan/antwort.js`, `worte-1223.test.jsx` |
+| « wenn … ausfällt » : une durée, une liste (a133db0f257) | `wissen/szenario.js`, `josan/kopf.js`, `ausfall-alle-1223.test.js`, `ausfall-alle.mjs` |

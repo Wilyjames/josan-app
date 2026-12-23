@@ -26,9 +26,13 @@ Branches `c4/app-srv-schnell-1223` (1 à 17, en production) et `c4/app-srv-schne
 | 20 | 403 de `tagesbericht_vertretungsplan` | Déjà corrigé par SRV1 | plus reproduit, 15 profils | FAIT (SRV1) |
 | 21 | `verlauf_gezielt` ralentit quand le journal grossit | 633000 | 200 000 lignes : 318 à 766 → 39 à 100 | FAIT |
 | 22 | La photo de sauvegarde recopie tous les fichiers dans `app_state` | Clé `sicherung:ohne_dateien_1223` | banc ; taille réelle à confirmer par COORD2 | FAIT |
-| 23 | Les droits sont relus deux fois, 8 à 10 s après l'ouverture (environ 9 lectures) | Cause : les deux moteurs d'arrière-plan appellent chacun `rechteLaden` au départ (`zwillingNeu/kern/rechner.js:26`, `planspielFassung/direkt/arbeiter/motor.js:28`). Proposition dans la fiche | lu dans le code, pas encore essayé | MANQUE ; fichiers de Z0 et COORD2 |
+| 23 | Les droits sont relus par les moteurs d'arrière-plan | Clé `zwilling:rechte_geliehen_1223` ; patch de deux lignes pour le Planspiel | 3 lectures de moins par ouverture ; temps d'affichage pareil | FAIT pour le Zwilling ; patch à COORD2 |
 | 24 | 40 personnes qui rouvrent sans arrêt : la lecture groupée n'aide pas | | 1 451 → 1 524 | MANQUE |
 | 25 | `app_state` : blobs `state:` aussi dans `kv_zeilen`, et `backup:okt-umschluesseln:*` | Attend les nombres de COORD2 | | MANQUE |
 | 26 | Purge des avis lus de plus de 90 jours, clé `notifications:purge_gelesen_1216` | Efface des données : décision du Chef | les avis ne ralentissent aucun appel mesuré | DÉCISION |
+| 27 | « Zur Kenntnis genommen » refusé (403) pour neuf sortes d'alertes (R16) | 634000 | rouge puis vert, 16 comptes | FAIT, à poser |
+| 28 | « Meine Signale » appelle une fonction absente (404, R22) | 635000, la migration oubliée de compte 3 | banc | FAIT, à poser |
+| 29 | « Ich komme » retiré : la cloche reste chez le conducteur | Rien : l'auteur la retire déjà par la porte de production | banc `ich-komme-zurueck` | PAS UN DÉFAUT |
+| 30 | QM-Übersicht : deux lignes pour un même Nachweis | Fait par A2-TERRAIN à l'affichage (f1ce18bfe12) | 14 → 12 cas | FAIT (A2) |
 
 **Vérifié, pas un défaut :** au banc, un Mitarbeiter recevait `state:dokumente` en entier. Cela vient du monde inventé, où les portes (`app_state_c15_schalter`) sont ouvertes. Portes fermées : aucun document. La lecture pour COORD2 demande maintenant l'état des portes en production.

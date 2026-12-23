@@ -137,10 +137,68 @@ Fichiers : `haus.js`, `teile/c1-haus.js`, `raum-lage.js`, `stil-zz2-menues.css`.
 
 - **Noms** : dessinés en dernier, entiers, sur un petit panneau de la couleur des menus. D'abord la chose choisie, puis ce qui attend. Sans place, le nom ne s'affiche pas à moitié : une phrase dit « 68 weitere Namen stehen in der Liste ».
 - **Ce qui attend** : une lumière sur le sol, rouge ou jaune, et « 6 stehen still » ou « 19 warten » à côté du numéro. Une pièce calme reste sombre. Au téléphone, le nombre reste sous le dessin.
-- **Pièce vide** : « leer » ou « nicht gelesen » à côté du numéro ; ouverte, elle dit pourquoi et qui inscrit ici. Quand l'app ne nomme personne : « Wer hier einträgt, ist in der App nicht festgelegt » (Baustelle, Sakra, Fuhrpark, Fahrgemeinschaft, Kraftstoff, Unterkunft, Finanzen, Statistiker, Zwilling dans les données inventées).
+- **Pièce vide** : « leer » ou « nicht gelesen » à côté du numéro ; ouverte, elle dit pourquoi et qui inscrit ici. Quand l'app ne nomme personne, la page dit le profil : Baustelle et Sakra → Einsatzleitung, Finanzen → Geschäftsführung, Zwilling → Administrator (décidé par COORD2 à 16:09).
 - Changé : dans la maison entière, les panneaux des pièces du fond n'ont plus leur petit texte (« Di niemand »), les meubles de devant le cachaient. Il se lit au survol, en grand et dans la liste.
 
 **Nachweise** : la liste de cinq profils est enlevée. Les papiers médicaux restent fermés à tous dans la carte, reconnus à leur nom (Psychologische Eignung …). C'est une seconde barrière : un papier médical au nom inhabituel passerait. La vraie barrière doit être la catégorie, au serveur.
 
+## Sixième lot : la revue visuelle complète (23.12., 17:20)
+66 états ouverts à 1440, 1906, 390 et 360 (264 images), plus 5 états spéciaux de la page directe à 1440 et 390 : chargement, « wird gelesen », « nicht gelesen », aucun cas, « Verbindung unterbrochen ». Données inventées. Planches avant (gauche) / après (droite) : `revue-1-ansichten.jpg`, `revue-2-fenster.jpg`, `revue-3-zustaende.jpg`, `revue-4-telefon.jpg`.
+
+Notes de 0 à 3 : la plus basse des cinq (alignement, espace, taille du texte, couleur, une seule action principale). C'est mon jugement sur les images, pas une mesure.
+
+| État | Avant | Ce qui clochait | Après |
+|---|---|---|---|
+| Aperçu, 4 onglets | 1 | aucun onglet actif ; au téléphone, coupés par la poignée | 3 |
+| En-tête | 1 | « Nicht verbunden » en vert ; les quatre vues changeaient de place | 3 |
+| Wer ist dran? | 1 | nombres au milieu du vide | 3 |
+| Im Einsatz | 1 | triangle d'alerte devant chaque personne | 3 |
+| In Gefahr | 2 | « 27.12.. » | 3 |
+| Entscheidungskarte | 1 | la date poussait son mot dans la phrase suivante | 3 |
+| Nach deinem Ja | 1 | trois valeurs à trois hauteurs ; numéro et signe décalés | 3 |
+| Was daran hängt | 1 | choix sans marge, coche collée au texte | 3 |
+| Steuerpult | 0 | moins et plus invisibles | 3 |
+| Was wäre wenn? | 1 | textes centrés de travers | 3 |
+| Ziel und Maßnahmen | 1 | texte écrasé dans une colonne étroite | 3 |
+| Josan | 2 | deux boutons principaux | 3 |
+| Ebenen, message bref | 1 | cachaient les chiffres | 3 |
+| Zwei Wege | 1 | liste au dessin du navigateur | 2 |
+| Chargement | 1 | une ligne nue | 3 |
+| Aucun cas | 0 | « läuft … » sans fin ; « Ruhig » en vert avec 7 Schichten rouges | 3 |
+| Nicht gelesen | 1 | un tiret muet, « Verlau » coupé, « Fristen wird gelesen » | 3 |
+| Téléphone, en-tête incomplet | 0 | « 14:038 nicht gelesen » | 3 |
+| Les autres états | 2 ou 3 | textes de 11 px | 3 |
+
+**Reste à 2** : « Zwei Wege », « Was wäre wenn? » et « Vorlieben » gardent un `<select>`. Il a maintenant notre dessin, mais la liste ouverte reste celle du navigateur. Le remplacer touche `zwei-wege.js`, `was-waere.js`, `spielen.js`, `vorlieben.js`, qui sont à d'autres.
+Sous 360 px de large, l'heure de l'en-tête reste à 11 px : à 12 px, elle poussait le menu hors de l'écran.
+
+Presque tout est dans un seul fichier neuf, `stil-zz9-schau.css`. Épreuves des autres touchées : `test-47-drehen` (la barre d'onglets collée en haut n'est pas un endroit du texte), et ma `test-36-innen` (la phrase de la pièce vide est maintenant dans le titre).
+
 ## Règle de la maison
 Plus de `<select>` au téléphone dans Legende et Prüfen : une rangée de boutons que le doigt fait glisser.
+
+## Le calendrier du « Verlauf » (23.12., soir), points 1 à 3
+
+- Ouvert d'office, sur ordinateur et au téléphone ; replié, il le reste sur cet appareil (`josan-ps-kal`). Fichiers : `teile/b8k-tagwahl.js`, `stil-w9-tage.css`, et une à six lignes dans `teile/b8-verlauf.js`, `teile/c3-bild.js`, `kommt.js`.
+- Mois entier, semaines (KW) à gauche, jours fériés de Rhénanie-Palatinat nommés (Fronleichnam et Allerheiligen compris), plus Heiligabend et Silvester. Aujourd'hui cerclé, jour choisi plein, jours sans entrée en retrait.
+- L'intensité compte les changements sur les chantiers, par quarts. Point rouge : une Absage ou un Notfall inscrit. Point ambre : un cas du profil, commencé ce jour-là, encore ouvert. « 14 Schichten » n'est pas affiché : le Verlauf connaît des changements, pas le nombre de Schichten du jour.
+- Bulle au survol, au focus ou à l'appui long. Glisser choisit une période (« 14. bis 18.12. ») ; au doigt : appui long puis glisser ; au clavier : Umschalt et flèches, puis Enter ; Umschalt et clic va du jour choisi au jour cliqué. La ville joue les changements de ces jours à la suite et s'arrête au dernier.
+- Mesure avec 20 139 entrées inventées : ouverture 24 ms à 1440, 12 ms à 390 ; entrer dans « Verlauf » 56 et 61 ms.
+- Épreuve `abnahme/test-26-tage.mjs` : 38/38 à 1440 et 1906, 29/29 à 390 et 360. `test-07` lisait les jours en ouvrant le calendrier : il l'ouvre maintenant seulement s'il est fermé.
+- Pour la page en production (18350d405ee) : `prets/kalender-auf-18350d405ee.patch`, essayé sur cette page ; pas essayé sur 4300cb6 ni h-zwei, absents de GitHub.
+- Planches : `captures/premium/kalender-1` à `kalender-4`.
+
+## Les listes du navigateur remplacées (23.12., soir)
+
+- Une seule pièce, `seite/wahlknopf.js` et `seite/stil-zzb-wahl.css`, pose notre bouton et notre liste sur CHAQUE `<select>` de la page : `zwei-wege.js`, `was-waere.js`, `spielen.js`, `vorlieben.js`, et aussi Simulation, Einstellen et Autopilot (`auswahl()`). Le `<select>` reste caché et garde la valeur : aucun de ces fichiers n'est modifié. Une ligne en plus dans `reihenfolge.txt`.
+- Recherche au-dessus de 10 entrées ; clavier complet ; Esc ne ferme que la liste ; la liste reste ouverte quand un calcul redessine le panneau.
+- Le texte de l'heure de lecture passe à 12 px aussi sous 360 (`stil-zz9-schau.css`).
+- Épreuve `abnahme/test-53-auswahl.mjs` : 14/14 à 1440, 12/12 à 390 et 360. `test-37-vorlieben` 24/24 sur la page directe. Planche `captures/premium/auswahl-1-vorher-nachher.jpg`.
+
+## Ce qui reste ouvert
+
+- Calendrier, point 4 : la vue « Jahr » (la période est faite).
+- Calendrier, point 6 : la même pièce dans Vorschau, Simulation et Steuerpult ; les champs de date de « Was wäre wenn? » sont encore ceux du navigateur.
+- Autre mur de boutons trouvé : « Woche wählen » (`.wochz`, `vergangen.js`, 12 boutons).
+- Carte du véhicule : une vingtaine de lignes à grouper par thème (`dingkarte.js`).
+- Au téléphone, le mois est sous le pli du panneau : il faut faire défiler pour le voir entier.

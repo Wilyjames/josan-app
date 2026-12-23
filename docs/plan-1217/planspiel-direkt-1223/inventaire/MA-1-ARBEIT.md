@@ -94,3 +94,49 @@ Images : `inventaire/ma1/lot1-avant-apres-360.jpg` (avant / après à 360, noms 
 4. **Vitesse :** Plan à 3,1 s (processeur ×4) sur h96e ; premier chargement mesuré sur h96g : 20 fichiers, 6,7 Mo compressés. Liste donnée à Z4.
 5. **CSS :** les lots de CSS-TELEFON (c648b94e750) sont dans la tête. Aucune page plus large que l'écran à 320, 390, 414, 768, 1024 et 1440 (Heute, Plan, Team, Schicht ouverte). Contrastes et tailles de texte : pas remesurés sur cette tête.
 6. **Push :** l'activation n'est pas essayée (pas possible au banc).
+
+## D20 à D23 (MA-RECETTE), 23.12. · `c4/ma-tete-1223b` @ fb899a1099f
+
+| n° | Avant | Après, vu dans l'app à 360 | État |
+|---|---|---|---|
+| D20 | sans réseau, arrivée = heure du Feierabend, 0 minute | la base reçoit 07:55 puis 16:09 (heure du toucher), 0 refus | FAIT |
+| D21 | le Plan s'ouvre en juillet | « Dein Plan konnte gerade nicht geladen werden », dernier plan connu, bouton « Andere Wochen ansehen » | FAIT |
+| D22 | confirmées redevenues « offen » | « Antwort nicht geladen », pas de « Ablehnen », pas de pastille sur Plan, Stunden « Nicht gelesen » | FAIT |
+| D23 | « Dezember 2026 · abgeschlossen » | rien de clos tant que la clôture n'est pas lue | FAIT |
+
+**En production (128bb9fb1a7), mesuré, même geste que D20 :** pas de 0 minute, mais le Feierabend est refusé au retour du réseau (« erst vor Ort melden ») et retiré de la file sans message ; `ma_checkin_status` reste vide et l'écran montre « ✓ Feierabend 16:09 ». La correction ci-dessus répare les deux. Pas mesuré : l'effet jusqu'à la paie.
+
+Image : `ma1/d21-d22-360.jpg`.
+
+## INFO-STANDARD, mes lignes · `c4/ma-info-1223` @ dd85f431bff (posé sur fb899a1099f, un seul commit, pour la suite)
+
+Réponses comptées sur les sept de l'INFO-STANDARD (Was, Wen, Wann, Warum, Folge, Was tun, Woher).
+
+| Ligne | Avant | Après | Réponses |
+|---|---|---|---|
+| Plan, semaine suivante | « KW 53: 5 Schichten warten auf deine Antwort » | + « Die erste: Mo. 28.12., 07:00. Ohne deine Antwort weiß die Einsatzleitung nicht, ob du kommst. » | 3 → 5 |
+| Plan, Ist déclaré | « Ist wird geprüft » | « Einsatzleitung prüft deine Zeit · seit Di. 22.12. » | 1 → 3 |
+| Heute, fonction | « 100 SI · A-9001 » | « Du bist Sicherungsposten (100 SI) · Auftrag A-9001 » | mêmes, mais lisibles |
+| Schicht, numéros vides | « SAP-NR. — · SHARE-ID — » | Sakra : « fehlt noch » ; Sicherungsposten : la case n'est plus là | 0 → 1 |
+| Heute, PSA | « Heute · 8 Punkte » | « Heute vor 07:00 · 8 Punkte · … · sonst fehlt dein Nachweis für diese Schicht » | 2 → 4 |
+| Zwilling, pièce qui expire | « sonst fällt deine Schicht am weg » (jour perdu, défaut trouvé en regardant) | « … am Mo 04.01. weg » | 3 → 4 |
+
+Égalité : pastille Plan 5 = « 5 Schichten » sur KW 52 = 5 sur KW 53. Touches : inchangées, une pour aller à KW 53, une pour ouvrir PSA. Aucun débordement à 360 et 390.
+Images 390 avant et après : `ma1/info-vor-nach-390.jpg`. **Pas fait :** dix lignes au hasard (six comptées), image 1440, temps d'ouverture. « fehlt noch » ne dit pas encore qui complète le numéro.
+« fällt … weg » suit encore la Sperre comme avant ; `c2/sperre-1223` change la phrase voisine de `maKette.js` : garder les deux côtés.
+
+## Une source tombe, une par une · 23.12. · `c4/ma-union-1223` @ 15ca5eec40d
+
+Téléphone neuf (mémoire vidée), un Sakra en Schicht à 10:00, 360 px, onze sources coupées l'une après l'autre ; Heute, Plan et Team comparés ligne par ligne à l'écran normal.
+
+| Source coupée | Avant | Maintenant | État |
+|---|---|---|---|
+| présence (state:anwesen) | « Ich bin vor Ort » offert à quelqu'un déjà noté par l'équipe ; « 0 von 2 » | « Nicht geladen, ob dein Team dich schon „vor Ort“ gemeldet hat. » + « Erneut laden » ; « nicht geladen » | FAIT |
+| Fahrgemeinschaft, Unterkunft | la ligne disparaît sans un mot | « Fahrgemeinschaft: nicht geladen » | FAIT |
+| Team (points ouverts), Anträge | « Offene Punkte nicht geladen » | inchangé | déjà juste |
+| Stammdaten | « Deine Daten konnten nicht geladen werden » | inchangé | déjà juste |
+| ma_checkin_status, Termine, Dokumente (coupés ensemble) | Dokumente « noch nicht bekannt » ; la bande « Unterwegs » annonce « Kein Netz » alors que le réseau est là | inchangé | MANQUE : le mot « Kein Netz » |
+| gros paquet du départ, Aushänge, chats, Ist, cloche | aucun texte faux vu ; le bandeau « Nicht alles geladen » | inchangé | rien à faire vu |
+
+D20 depuis Plan et D22 (« Schichten warten », « Wochenplan bestätigen », compte d'Einsätze) : FAIT, MA-RECETTE BON sur 1d5b303d759.
+

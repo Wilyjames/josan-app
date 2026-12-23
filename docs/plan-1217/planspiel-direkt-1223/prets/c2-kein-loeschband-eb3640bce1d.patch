@@ -1,0 +1,1396 @@
+From eb3640bce1dc0b43f708669c60b416a2d117dcd4 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Wed, 23 Dec 2026 17:27:41 +0100
+Subject: [PATCH] =?UTF-8?q?Suppression=20interrompue=20:=20plus=20de=20ban?=
+ =?UTF-8?q?deau,=20elle=20se=20r=C3=A8gle=20d'apr=C3=A8s=20les=20faits?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+L'avis « Löschung unterbrochen – prüfen » restait en haut de l'écran pour
+toujours : une intention ne se fermait que si toutes ses branches étaient
+faites, même quand il ne restait rien à faire.
+
+- lib/loeschReste.js relit le plan, les magasins et les tables (lecture
+  seule). Partie partout : fermée « erledigt ». Restée entière : fermée
+  « nicht gelöscht, die Baustelle bleibt ». Une ligne au Verlauf à chaque fois.
+- Vraiment à moitié : une ligne pour l'Administrator dans « Mein Zwilling »,
+  sept réponses, « Fertig löschen » (aperçu, question) ou « Behalten ».
+- Jamais un effacement tout seul ; une source muette ne conclut rien.
+- « Behalten » garde la borne du 06.11. tant que la Baustelle est au plan :
+  des positions déjà décalées ne se décalent pas une seconde fois.
+- « Fertig löschen » aboutit enfin quand la Baustelle est déjà hors du plan :
+  avant, le plan changé faisait toujours refuser.
+- Le repli de l'ancien bandeau (KaskadeListe, sa clé, ses deux bancs) est
+  retiré avec lui.
+
+Banc : loeschreste-fakten-1223 (20). Sans clé : c'est un défaut.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013TyqLEvK21wxoyt5WcbanX
+---
+ docs/schalter/ui-kaskade-leiste-kompakt.md    |   3 +
+ .../design.klassen-existieren.test.js         |   4 +-
+ .../kaskade-dialog-chromium.test.js           |  79 -------
+ .../kaskade-leiste-kompakt.test.jsx           |  62 ------
+ src/components/KaskadeListe.jsx               |  32 ---
+ src/components/LoeschResteKarte.jsx           |  77 +++++++
+ src/components/OfflineLeiste.jsx              |  84 ++-----
+ src/components/kaskadeLeiste.js               |  39 ----
+ src/components/kaskadeListe.css               |  18 --
+ src/components/mitLoeschResten.js             |   6 +
+ ...kade-s33-rand2-ganz-oder-gar-nicht.test.js |  13 +-
+ ...ade-ouverte-ne-repart-jamais-seule.test.js |  21 +-
+ ...ade-tour6-la-marque-de-chat-survit.test.js |   7 +-
+ .../__tests__/loeschreste-fakten-1223.test.js | 206 ++++++++++++++++++
+ ...fnahme-lief-bei-jedem-seitenaufruf.test.js |   5 +-
+ ...askade-nachholen-nur-mit-planrecht.test.js |   6 +-
+ .../r351-kaskade-nachholen-geste.test.js      |   2 +-
+ src/lib/baustelleCascade.js                   |  74 ++++++-
+ src/lib/kaskade-journal.js                    |  41 +++-
+ src/lib/loeschReste.js                        | 107 +++++++++
+ src/lib/loeschResteText.js                    |  54 +++++
+ src/modules/tagesbericht/index.js             |   4 +-
+ .../v2/ansicht/mz/__tests__/mz-1218.test.jsx  |   3 +-
+ src/modules/verlauf/aktionen.js               |   2 +-
+ .../vw05-austritt-kaskade-journal.test.js     |   2 +-
+ .../concept-reste-1213-rest.test.jsx          |   3 +-
+ 26 files changed, 614 insertions(+), 340 deletions(-)
+ delete mode 100644 src/__tests__/kaskade-leiste-1117/kaskade-dialog-chromium.test.js
+ delete mode 100644 src/__tests__/kaskade-leiste-1117/kaskade-leiste-kompakt.test.jsx
+ delete mode 100644 src/components/KaskadeListe.jsx
+ create mode 100644 src/components/LoeschResteKarte.jsx
+ delete mode 100644 src/components/kaskadeLeiste.js
+ delete mode 100644 src/components/kaskadeListe.css
+ create mode 100644 src/components/mitLoeschResten.js
+ create mode 100644 src/lib/__tests__/loeschreste-fakten-1223.test.js
+ create mode 100644 src/lib/loeschReste.js
+ create mode 100644 src/lib/loeschResteText.js
+
+diff --git a/docs/schalter/ui-kaskade-leiste-kompakt.md b/docs/schalter/ui-kaskade-leiste-kompakt.md
+index b1b570d738a..fa522a217cb 100644
+--- a/docs/schalter/ui-kaskade-leiste-kompakt.md
++++ b/docs/schalter/ui-kaskade-leiste-kompakt.md
+@@ -1,5 +1,8 @@
+ # ui:kaskade_leiste_kompakt
+ 
++> **Sans objet depuis le 23.12.2026.** Le bandeau « Löschung unterbrochen – prüfen » n'existe plus : une suppression interrompue se règle d'après les faits
++> (`src/lib/loeschReste.js`), le reste est une ligne de l'Administrator (`src/components/LoeschResteKarte.jsx`). Plus aucun code ne lit cette clé.
++
+ - **Clé** : `ui:kaskade_leiste_kompakt` (carte `app_config.read_from`) — allumée : `"an"` (`schalterAn`). Absente ou autre valeur : éteinte.
+ - **Lecteurs** : `src/components/OfflineLeiste.jsx` (la bannière) ; `src/components/KaskadeListe.jsx` (le repli) ;
+   `src/components/kaskadeLeiste.js` (la clé, la mesure du téléphone) ; `src/components/kaskadeListe.css`.
+diff --git a/src/__tests__/design.klassen-existieren.test.js b/src/__tests__/design.klassen-existieren.test.js
+index e2658ce5a0d..dfca6b7cd5f 100644
+--- a/src/__tests__/design.klassen-existieren.test.js
++++ b/src/__tests__/design.klassen-existieren.test.js
+@@ -51,8 +51,6 @@ import { JOSAN_CSS } from "../modules/fuhrpark/josanStil.js";
+ // LnZentrale importé en statique par LnManagementView.jsx:82, qui rend LnSec) — Vite la pose au chargement du module, donc absente
+ // de `css`. Lue ici comme les feuilles Team. Elle définit .lnp-mehr (le « Mehr » de LnSec.jsx:18), sous [data-lnp] seulement.
+ const LNP_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ln/lnZentralePremium.css"), "utf8");
+-// 17.11 (M6.DIAG, ui:kaskade_leiste_kompakt) : la feuille du repli de la bannière Kaskade, importée par son composant (KaskadeListe.jsx `import "./kaskadeListe.css"`) comme les feuilles Team — absente de `css`, lue ici. Elle définit .off-kaskaden et .off-kaskaden-liste ; une classe qu'elle ne définit pas reste rouge.
+-const KASKADE_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/components/kaskadeListe.css"), "utf8");
+ // Décision 118 de M10 (05.12, D45 ; suite de B1 e10ca498d1) : la feuille du board « Unbestätigt », posée en <style> par
+ // boardStilEinsetzen() au premier montage de UnbestaetigtBoard.jsx — absente de `css`, lue ici comme PW_STIL. Elle définit .ub-ic et .ub-nw.
+ import { BOARD_CSS } from "../modules/bestaetigung/boardStil.js";
+@@ -60,7 +58,7 @@ import { BOARD_CSS } from "../modules/bestaetigung/boardStil.js";
+ // (`{prem && <style>{PROJEKT_PREMIUM_CSS}</style>}`, racine `.pjp`) — absente de `css`, lue ici comme BOARD_CSS. Une classe qu'elle ne définit pas reste rouge.
+ import { PROJEKT_PREMIUM_CSS } from "../modules/projekte/projektPremium.js"; import { KONTEN_PRUEFUNG_CSS } from "../modules/stammdaten/kontenPruefungStil.js";   // Z1 HOTFIX 5 (13.12) : la feuille `khf-*` de <KontenPruefung>, posée en <style> par le composant (clé verwaltung:konten_hotfix_1213)
+ import { istPaieName } from "./_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12
+-const STYLE = KONTEN_PRUEFUNG_CSS + ZVH_CSS + PROJEKT_PREMIUM_CSS + BOARD_CSS + css + PW_STIL + SUIVI_STIL + LN_DREH_STIL + MA_CABLAGE_CSS + PROJEKT_DETAIL_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + LNP_CSS + KASKADE_CSS + FAHRZEUG_AKTE_CSS + JOSAN_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
++const STYLE = KONTEN_PRUEFUNG_CSS + ZVH_CSS + PROJEKT_PREMIUM_CSS + BOARD_CSS + css + PW_STIL + SUIVI_STIL + LN_DREH_STIL + MA_CABLAGE_CSS + PROJEKT_DETAIL_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + LNP_CSS + FAHRZEUG_AKTE_CSS + JOSAN_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+ 
+ // UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
+ // sont lus en texte ; un fichier absent de la branche compte pour vide. Posé APRÈS la ligne STYLE (qu'on ne touche pas : B1/B2/B3 la changent aussi).
+diff --git a/src/__tests__/kaskade-leiste-1117/kaskade-dialog-chromium.test.js b/src/__tests__/kaskade-leiste-1117/kaskade-dialog-chromium.test.js
+deleted file mode 100644
+index a9e252c1ca8..00000000000
+--- a/src/__tests__/kaskade-leiste-1117/kaskade-dialog-chromium.test.js
++++ /dev/null
+@@ -1,79 +0,0 @@
+-// ============================================================
+-//  18.11.2026 · ui:kaskade_leiste_kompakt — R9 staging 1b38 (M6 02:39Z) :
+-//    390 PASS (repliée « 7 Baustellen », 58 px) ;
+-//    1280 FAIL : ouverte par défaut, la liste monte à 184 px et COUVRE « Speichern » et le haut du
+-//    dialogue LN drehen (elementFromPoint = .off-kaskaden-liste) — la barre est en z-index 9800,
+-//    le voile du dialogue en 120.
+-//  Ce banc rejoue la scène dans un VRAI Chromium, avec les VRAIES règles (styles.js : .off-leiste et
+-//  .datei-vorschau-bg ; kaskadeListe.css entière) et le VRAI composant, aux DEUX largeurs :
+-//    ① sans dialogue : ouverte au bureau, repliée au téléphone (la fiche, inchangée) ;
+-//    ② un dialogue modal s'ouvre (posé hors React, comme un portail) : la liste se replie, et le
+-//       point au centre de « Speichern » est « Speichern » — rien ne le couvre ;
+-//    ③ le dialogue fermé : la liste revient à l'état de ①.
+-//  Rouge sans le correctif (1b38179e1e : ② à 1280, elementFromPoint = la liste), vert avec.
+-//  Sans Chromium seulement, le banc se tait et dit pourquoi (_buehne.js).
+-// ============================================================
+-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+-import { readFileSync } from "node:fs";
+-import { buehne } from "../corr-g3-divers-1111/_buehne.js";
+-
+-const lies = (f) => readFileSync(new URL("../../" + f, import.meta.url), "utf8");
+-const STYLES = lies("styles.js");
+-const regel = (sel) => { const m = STYLES.match(new RegExp(`\\${sel}\\{[^}]*\\}`)); if (!m) throw new Error(`règle ${sel} introuvable dans styles.js`); return m[0]; };
+-const CSS = [regel(".off-leiste"), regel(".datei-vorschau-bg"), lies("components/kaskadeListe.css")].join("\n");
+-
+-const SZENE = `
+-import { createElement as h } from "react";
+-import { createRoot } from "react-dom/client";
+-import KaskadeListe from "@src/components/KaskadeListe.jsx";
+-import { kaskadeTelefon } from "@src/components/kaskadeLeiste.js";
+-const SIEBEN = ["B07 Kaiserslautern", "B05 Darmstadt", "B01 Frankfurt", "B02 Mannheim", "B06 Nürnberg", "B03 Karlsruhe", "B04 Köln"].map((z, i) => ({ id: "baustelle_geloescht:b" + i, ziele: [z] }));
+-const puce = (k) => h("span", { key: k.id, className: "off-puce" }, k.ziele.join(", ") + " ", h("button", { className: "off-btn" }, "Prüfen"));
+-let root = null;
+-window.__start = () => { root = createRoot(document.getElementById("root")); window.__rendern(); };
+-window.__rendern = () => root.render(h("div", null,
+-  h("div", { className: "off-leiste", style: { background: "#f5b041", padding: "8px 12px" } }, h("b", null, "Löschung unterbrochen – prüfen"), h(KaskadeListe, { kaskaden: SIEBEN, kompakt: true, telefon: kaskadeTelefon(), puce })),
+-  h("div", { style: { height: "2000px" } }, "Inhalt")));
+-window.__dialog = (an) => {
+-  const alt = document.getElementById("ln-drehen"); if (alt) alt.remove();
+-  if (!an) return;
+-  const v = document.createElement("div"); v.id = "ln-drehen"; v.className = "datei-vorschau-bg"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true");
+-  v.innerHTML = '<div style="background:#fff;width:100%;height:100%;display:flex;flex-direction:column"><div style="display:flex;gap:8px"><button id="speichern">Speichern</button><button>↺90</button><button>↻90</button><button>180</button></div></div>';
+-  document.body.appendChild(v);
+-};
+-`;
+-
+-let B = null;
+-beforeAll(async () => { B = await buehne(SZENE); if (B.page) await B.page.addStyleTag({ content: CSS }); }, 120000);
+-afterAll(async () => { if (B) await B.zu(); });
+-
+-const lage = async (page) => page.evaluate(() => {
+-  const d = document.querySelector("details.off-kaskaden");
+-  const s = document.getElementById("speichern");
+-  let oben = null;
+-  if (s) { const r = s.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); oben = e === s ? "speichern" : (e ? (e.className || e.tagName) : "rien"); }
+-  return { offen: !!(d && d.open), leiste: Math.round(document.querySelector(".off-leiste").getBoundingClientRect().height), oben };
+-});
+-
+-describe("ui:kaskade_leiste_kompakt — la barre ne couvre jamais un dialogue ouvert (Chromium, 1280 et 390)", () => {
+-  for (const [breite, telefon] of [[1280, false], [390, true]]) {
+-    it(`${breite} px : ① sans dialogue ${telefon ? "repliée" : "ouverte"} ; ② dialogue ouvert → repliée et « Speichern » dégagé ; ③ fermé → comme ①`, async (ctx) => {
+-      if (!B.page) { ctx.skip(B.grund); return; }
+-      const p = B.page;
+-      await p.setViewportSize({ width: breite, height: telefon ? 844 : 800 });
+-      await p.evaluate(() => { window.__dialog(false); window.__rendern(); });
+-      await p.waitForTimeout(80);
+-      const vor = await lage(p);
+-      expect(vor.offen, "① la fiche : ouverte au bureau, repliée au téléphone").toBe(!telefon);
+-      await p.evaluate(() => window.__dialog(true));
+-      await p.waitForTimeout(120);
+-      const mit = await lage(p);
+-      expect(mit.oben, `② ${breite} px : le centre de « Speichern » (barre ${mit.leiste} px)`).toBe("speichern");
+-      expect(mit.offen, "② la liste est repliée tant que le dialogue est ouvert").toBe(false);
+-      await p.evaluate(() => window.__dialog(false));
+-      await p.waitForTimeout(120);
+-      expect((await lage(p)).offen, "③ dialogue fermé : retour à ①").toBe(!telefon);
+-      expect(B.fehler).toEqual([]);
+-    }, 60000);
+-  }
+-});
+diff --git a/src/__tests__/kaskade-leiste-1117/kaskade-leiste-kompakt.test.jsx b/src/__tests__/kaskade-leiste-1117/kaskade-leiste-kompakt.test.jsx
+deleted file mode 100644
+index a409791ae01..00000000000
+--- a/src/__tests__/kaskade-leiste-1117/kaskade-leiste-kompakt.test.jsx
++++ /dev/null
+@@ -1,62 +0,0 @@
+-// 17.11.2026 · ui:kaskade_leiste_kompakt (AUS) — la bannière « Löschung unterbrochen – prüfen » au téléphone.
+-// Constat R9 hf/1127 (staging, 390 px) : 7 puces Baustelle + 7 boutons « Prüfen » couvrent ~45 % de l'écran.
+-import { describe, it, expect } from "vitest";
+-import { readFileSync } from "node:fs";
+-import { renderToStaticMarkup } from "react-dom/server";
+-import KaskadeListe from "../../components/KaskadeListe.jsx";
+-import { KASKADE_LEISTE_KOMPAKT_SCHALTER, KASKADE_TELEFON_MEDIA, kaskadeTelefon } from "../../components/kaskadeLeiste.js";
+-
+-const SIEBEN = ["B07 Kaiserslautern", "B05 Darmstadt", "B01 Frankfurt", "B02 Mannheim", "B06 Nürnberg", "B03 Karlsruhe", "B04 Köln"]
+-  .map((z, i) => ({ id: `baustelle_geloescht:b${i}`, ziele: [z] }));
+-const puce = (k) => <span key={k.id}>{k.ziele.join(", ")} <button className="off-btn">Prüfen</button></span>;
+-const html = (p) => renderToStaticMarkup(<KaskadeListe puce={puce} {...p} />);
+-const fenster = (treffer) => ({ matchMedia: (q) => ({ matches: q === KASKADE_TELEFON_MEDIA && treffer }) });
+-const lies = (f) => readFileSync(new URL("../../" + f, import.meta.url), "utf8");
+-
+-describe("ui:kaskade_leiste_kompakt — la bannière des suppressions interrompues, repliée au téléphone", () => {
+-  it("① AUS : les puces d'hier, rien autour (témoin)", () => {
+-    const h = html({ kaskaden: SIEBEN, kompakt: false, telefon: true });
+-    expect(h).not.toContain("<details");
+-    expect(h).toBe(SIEBEN.map((k) => renderToStaticMarkup(puce(k))).join(""));
+-    expect((h.match(/Prüfen/g) || []).length).toBe(7);
+-  });
+-  it("② AN, téléphone, 7 entrées : un <details> FERMÉ qui dit « 7 Baustellen » ; les 7 boutons sont dedans, intacts", () => {
+-    const h = html({ kaskaden: SIEBEN, kompakt: true, telefon: true });
+-    expect(h).toMatch(/^<details class="off-kaskaden" data-testid="kaskade-kompakt">/);
+-    expect(h).not.toMatch(/<details[^>]* open/);
+-    expect(h).toContain('<summary class="off-btn">7 Baustellen</summary>');
+-    expect(h).toContain('<div class="off-kaskaden-liste">');
+-    expect((h.match(/Prüfen/g) || []).length).toBe(7);
+-  });
+-  it("③ AN, bureau : le <details> est OUVERT (rien de caché à qui a la place)", () => {
+-    expect(html({ kaskaden: SIEBEN, kompakt: true, telefon: false })).toMatch(/<details[^>]* open=""/);
+-  });
+-  it("④ AN, UNE seule entrée : comme avant (rien à replier)", () => {
+-    const h = html({ kaskaden: SIEBEN.slice(0, 1), kompakt: true, telefon: true });
+-    expect(h).not.toContain("<details");
+-    expect(h).toBe(renderToStaticMarkup(puce(SIEBEN[0])));
+-  });
+-  it("⑤ la mesure du téléphone : ≤ 640 px ; sans fenêtre ou sans matchMedia : non", () => {
+-    expect(KASKADE_TELEFON_MEDIA).toBe("(max-width: 640px)");
+-    expect(kaskadeTelefon(fenster(true))).toBe(true);
+-    expect(kaskadeTelefon(fenster(false))).toBe(false);
+-    expect(kaskadeTelefon(null)).toBe(false);
+-    expect(kaskadeTelefon({})).toBe(false);
+-    expect(kaskadeTelefon({ matchMedia: () => { throw new Error("x"); } })).toBe(false);
+-  });
+-  it("⑥ CSS : la hauteur est bornée au téléphone, et seulement sur .off-kaskaden (rendu sous la clé) ; styles.js non touché", () => {
+-    const css = lies("components/kaskadeListe.css");
+-    expect(css).toMatch(/@media \(max-width: 640px\)\s*\{\s*\.off-leiste \.off-kaskaden-liste \{ max-height: 25vh; overflow-y: auto;/);
+-    for (const r of css.replace(/\/\*[\s\S]*?\*\//g, "").match(/[^{}]+\{/g).map((x) => x.trim()).filter((x) => !x.startsWith("@media")))
+-      expect(r, r).toMatch(/\.off-kaskaden/);
+-    expect(lies("styles.js")).not.toContain("off-kaskaden");
+-  });
+-  it("⑦ câblage : la clé est lue par schalterAn ; la puce d'hier (bouton, désarmements, kaskadePruefen) est passée telle quelle", () => {
+-    expect(KASKADE_LEISTE_KOMPAKT_SCHALTER).toBe("ui:kaskade_leiste_kompakt");
+-    const L = lies("components/OfflineLeiste.jsx");
+-    expect(L).toContain("<KaskadeListe kaskaden={kaskaden} kompakt={schalterAn(KASKADE_LEISTE_KOMPAKT_SCHALTER) === true} telefon={kaskadeTelefon()} puce={(k) => (");
+-    expect(L).toContain('disabled={busy || nurLesen || !online} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}\n            onClick={() => { kaskadePruefen(k.id); }}>{tt("Prüfen")}</button>');
+-    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
+-    expect(lies("../docs/schalter/ui-kaskade-leiste-kompakt.md")).toContain("ui:kaskade_leiste_kompakt");
+-  });
+-});
+diff --git a/src/components/KaskadeListe.jsx b/src/components/KaskadeListe.jsx
+deleted file mode 100644
+index 3be546a3db4..00000000000
+--- a/src/components/KaskadeListe.jsx
++++ /dev/null
+@@ -1,32 +0,0 @@
+-// ============================================================
+-//  17.11.2026 · R9 hf/1127 (M6.DIAG) — LA BANNIÈRE « Löschung unterbrochen – prüfen » AU TÉLÉPHONE.
+-//  Constat (staging, 390 px) : la barre est collée en haut (`.off-leiste`, position:sticky) ; avec 7 suppressions
+-//  interrompues, une puce Baustelle + un bouton « Prüfen » par ligne couvrent ~45 % de l'écran, et le travail
+-//  dessous ne se voit plus.
+-//  Sous `read_from["ui:kaskade_leiste_kompakt"] = "an"` (clé NEUVE, AUS) et à partir de DEUX entrées : les puces
+-//  passent dans un <details> (« 7 Baustellen »), FERMÉ au téléphone (≤ 640 px), ouvert au bureau ; ouvert, la
+-//  liste est bornée en hauteur au téléphone (25vh, défilement). Une seule entrée : comme avant.
+-//  Rien d'autre ne change : mêmes boutons, même porte (`kaskadePruefen` → aperçu → question → reprise), mêmes
+-//  désarmements (busy, vue empruntée, hors ligne). AUS : les puces telles qu'hier, octet pour octet.
+-//  Fiche : docs/schalter/ui-kaskade-leiste-kompakt.md.
+-//  18.11.2026 (R9 staging 1b38, 1280 FAIL) : un dialogue modal ouvert REPLIE la liste à toute largeur et met
+-//  la barre SOUS son voile — elle ne couvre plus jamais un dialogue (voir kaskadeLeiste.js). `dialog` (banc) force l'état.
+-// ============================================================
+-import { tt } from "../i18n.js";
+-import { useKaskadeDialogOffen } from "./kaskadeLeiste.js";
+-import "./kaskadeListe.css";
+-
+-/** La liste des puces. `puce(k)` rend la puce d'hier (texte + bouton « Prüfen ») ; ce composant ne fait que l'emballer. */
+-export default function KaskadeListe({ kaskaden = [], kompakt = false, telefon = false, puce, dialog }) {
+-  const faltbar = kompakt && kaskaden.length >= 2;
+-  const beobachtet = useKaskadeDialogOffen(faltbar && dialog === undefined);
+-  const unterDialog = dialog === undefined ? beobachtet : dialog === true;
+-  const puces = kaskaden.map((k) => puce(k));
+-  if (!faltbar) return <>{puces}</>;
+-  return (
+-    <details className="off-kaskaden" open={!telefon && !unterDialog} data-testid="kaskade-kompakt" data-unter-dialog={unterDialog ? "" : undefined}>
+-      <summary className="off-btn">{`${kaskaden.length} ${tt("Baustellen")}`}</summary>
+-      <div className="off-kaskaden-liste">{puces}</div>
+-    </details>
+-  );
+-}
+diff --git a/src/components/LoeschResteKarte.jsx b/src/components/LoeschResteKarte.jsx
+new file mode 100644
+index 00000000000..50ddb6d57e6
+--- /dev/null
++++ b/src/components/LoeschResteKarte.jsx
+@@ -0,0 +1,77 @@
++// ============================================================
++//  23.12.2026 — CE QUI RESTE D'UNE SUPPRESSION VRAIMENT À MOITIÉ FAITE.
++//  Remplace le bandeau « Löschung unterbrochen – prüfen » : une ligne calme
++//  dans « Mein Zwilling » de l'Administrator, une par Baustelle, avec les sept
++//  réponses (INFO-STANDARD) et deux gestes. Rien à dire : rien n'est rendu.
++//  « Fertig löschen » passe par la même porte que le bandeau d'hier : l'aperçu
++//  (à sec, rien n'est écrit), la question, puis la reprise AVEC cet aperçu.
++// ============================================================
++import { useState, useSyncExternalStore } from "react";
++import { tt } from "../i18n.js";
++import { frage } from "../lib/frage.js";
++import { klartextBreit } from "../lib/klartextBreit.js";
++import { berlinZeit } from "../lib/dates.js";
++import { verlaufAkteur } from "../lib/verlauf.js";
++import { baustelleKaskadeWiederaufnehmen, kaskadeWiederaufnahmeVorschau } from "../lib/baustelleCascade.js";
++import { aufLoeschReste, loeschResteKlaeren, loeschResteStand, loeschRestBehalten } from "../lib/loeschReste.js";
++import { loeschRestAntworten, loeschRestVorschauText } from "../lib/loeschResteText.js";
++import { Zp, ZpAktion, ZpKarte, ZpKopf, ZpListe, ZpMeldung, ZpZeile } from "../modules/zwillingRegler/premium/Teile.jsx";
++
++const CSS = ".lr-karte{margin:0 0 1rem}.lr-antworten{margin:.5rem 0 0;display:grid;grid-template-columns:max-content 1fr;gap:.25rem .75rem;font-size:.8125rem}.lr-antworten dt{color:var(--text-leise,#5b6470)}.lr-antworten dd{margin:0;overflow-wrap:anywhere}.lr-karte summary{cursor:pointer;text-decoration:underline;text-underline-offset:.2rem;font-size:.8125rem;min-height:2rem;display:inline-flex;align-items:center}"
++  + "@media (max-width:37.5rem){.lr-karte .zp-zeile{display:flex;flex-direction:column;align-items:stretch;gap:.625rem}.lr-karte .zp-zeile-rechts{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-start}.lr-antworten{grid-template-columns:1fr}.lr-antworten dd{margin-bottom:.375rem}}";
++
++/** `reste` : bancs. `nurLesen` : vue empruntée, les gestes sont désarmés. */
++export default function LoeschResteKarte({ reste = null, akteur = undefined, nurLesen = false }) {
++  const live = useSyncExternalStore(aufLoeschReste, loeschResteStand, loeschResteStand);
++  const [laeuft, setLaeuft] = useState(false);
++  const [meldung, setMeldung] = useState(null);
++  const ich = akteur === undefined ? verlaufAkteur() : akteur;
++  const liste = reste || live;
++  if (!ich || ich.drole !== "master" || (!liste.length && !meldung)) return null;
++  const geste = async (f) => {
++    setLaeuft(true); setMeldung(null);
++    try { const m = await f(); if (m) setMeldung(m); }
++    catch (e) { setMeldung({ fehler: true, text: klartextBreit(tt((e && e.message) || "Nichts wurde gelöscht.")) }); }
++    finally { setLaeuft(false); }
++  };
++  const fertigLoeschen = (rest, a) => geste(async () => {
++    const v = await kaskadeWiederaufnahmeVorschau(rest.id);
++    if (!v || !v.erlaubt) return { fehler: true, text: rest.warum === "reste" ? tt((v && v.grund) || "Vorschau nicht möglich") : `${tt("Fertig löschen geht hier nicht, es wurde nichts gelöscht.")} ${a.rat}` };
++    const ja = await frage({ titel: `${tt("Fertig löschen")}: ${(rest.eintrag.ziele || []).join(", ")}`, gefahr: true, text: tt("Das wird noch gelöscht:"), details: loeschRestVorschauText(v), okLabel: tt("Fertig löschen") });
++    if (!ja) return null;
++    const r = await baustelleKaskadeWiederaufnehmen(rest.id, { vorschau: v });
++    await loeschResteKlaeren();
++    return r && r.kaskadeGeschlossen ? { text: tt("Löschung abgeschlossen.") } : { fehler: true, text: tt("Ein Teil ließ sich nicht löschen. Die Zeile bleibt hier stehen.") };
++  });
++  const behalten = (rest, a) => geste(async () => {
++    const ja = await frage({ titel: `${tt("Behalten")}: ${a.name}`, text: tt("Es wird nichts weiter gelöscht. Was noch da ist, bleibt, wie es jetzt ist."), details: a.folge, okLabel: tt("Behalten") });
++    if (!ja) return null;
++    return await loeschRestBehalten(rest) ? { text: tt("Behalten. Es wurde nichts gelöscht.") } : { fehler: true, text: tt("Nicht gespeichert — der Stand hat sich geändert. Bitte die Seite neu öffnen.") };
++  });
++  const zu = laeuft || nurLesen;
++  return (
++    <Zp anker="loesch-reste">
++      <style>{CSS}</style>
++      <div className="lr-karte">
++        <ZpKarte label={tt("Nicht fertig gelöscht")}>
++          <ZpKopf klein titel={tt("Nicht fertig gelöscht")} />
++          {meldung ? <ZpMeldung fehler={!!meldung.fehler}>{meldung.text}</ZpMeldung> : null}
++          <ZpListe>
++            {liste.map((rest) => {
++              const a = loeschRestAntworten(rest, berlinZeit);
++              return (
++                <ZpZeile key={rest.id} data-loeschrest={rest.id} titel={a.was} meta={`${tt("seit")} ${a.seit} · ${a.folgeKurz}`}
++                  rechts={<>
++                    <ZpAktion art={rest.warum === "reste" ? "prim" : "sek"} disabled={zu} data-geste="loeschrest-fertig" onClick={() => fertigLoeschen(rest, a)}>{tt("Fertig löschen")}</ZpAktion>
++                    <ZpAktion art={rest.warum === "reste" ? "sek" : "prim"} disabled={zu} data-geste="loeschrest-behalten" onClick={() => behalten(rest, a)}>{tt("Behalten")}</ZpAktion>
++                  </>}
++                  mehr={<details><summary>{tt("Was ist passiert, und was tun?")}</summary>
++                    <dl className="lr-antworten">{a.zeilen.map(([k, w]) => [<dt key={`${k}t`}>{k}</dt>, <dd key={`${k}d`}>{w}</dd>])}</dl></details>} />
++              );
++            })}
++          </ZpListe>
++        </ZpKarte>
++      </div>
++    </Zp>
++  );
++}
+diff --git a/src/components/OfflineLeiste.jsx b/src/components/OfflineLeiste.jsx
+index 736ae2fc152..4d99de6e1d4 100644
+--- a/src/components/OfflineLeiste.jsx
++++ b/src/components/OfflineLeiste.jsx
+@@ -22,10 +22,10 @@ import { quellenText } from "../lib/quellenText.js";   // N2 13.12 : les sources
+ // ce que la session précédente a laissé à moitié ne se rattrape que si
+ // quelqu'un le rouvre. La file d'écritures a ce bandeau depuis le n°166 ; la
+ // cascade de suppression, elle, n'avait personne. Voir `lib/kaskade-journal.js`.
+-import { offeneKaskadenHinweise, kaskadeWiederaufnahmeVorschau, baustelleKaskadeWiederaufnehmen, KASKADE_UNTERBROCHEN } from "../lib/baustelleCascade.js";   // HOTFIX 06.11.2026 (incident staging) : la barre LIT les cascades ouvertes ; la reprise n'est plus que le bouton de l'avis, après l'aperçu
++import { loeschResteKlaeren } from "../lib/loeschReste.js";   // 23.12.2026 : les suppressions interrompues se jugent sur les faits relus, hors de la barre
+ // J-LOHN-BLOCK (23.10) — la boîte au motif obligatoire et le nom de qui jette :
+ // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
+-import { frage } from "../lib/frage.js"; import { schalterAn } from "../data/backendFlag.js"; import KaskadeListe from "./KaskadeListe.jsx"; import { KASKADE_LEISTE_KOMPAKT_SCHALTER, kaskadeTelefon } from "./kaskadeLeiste.js";   /* 17.11 · ui:kaskade_leiste_kompakt (AUS) : la bannière repliée au téléphone */
++import { frage } from "../lib/frage.js";
+ import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js"; import { hotfixAnzeigeAn } from "../lib/hotfixAnzeige1214.js"; import { offPremiumStilEinsetzen } from "../styles/offPremium1214.js";   // HOTFIX 14.12 ①②
+ import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { ohneProfil } from "../lib/leseFehlerProfil.js"; import "../lib/leseFehlerGnade.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
+ 
+@@ -85,8 +85,6 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
+   // ============================================================
+   const [fremd, setFremd] = useState([]); const premium = hotfixAnzeigeAn(); if (premium) offPremiumStilEinsetzen(); const offKlasse = premium ? "off-leiste off-premium no-print" : "off-leiste no-print"; const leisteStil = (farbe) => (premium ? undefined : { background: farbe }); const [, setAkteurStand] = useState(0); useEffect(() => aufAkteur(() => setAkteurStand((n) => n + 1)), []);   // HOTFIX 14.12 ①② (hotfix:anzeige_1214 ; AUS = hier, bit pour bit) : la charte, et rien de garé sur « Profil wählen ». · ② : le profil choisi, la saisie garée revient au bandeau
+   const [busy, setBusy] = useState(false);
+-  // HOTFIX 06.11.2026 (incident staging) : les cascades ouvertes que CETTE session pourrait reprendre (lecture seule).
+-  const [kaskaden, setKaskaden] = useState([]);
+   // ============================================================
+   //  05.09.2026 · S41 — LE GESTE PARTAIT, ET PERSONNE NE DISAIT QU'IL AVAIT
+   //  ÉCHOUÉ.
+@@ -158,30 +156,20 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
+     // pont d'équipe est installé (n°98) — qu'on la rouvre.
+     ausstandBeimStart().then((r) => { if (r && r.gesendet) zaehlen(); }).catch(() => {
+       /* toujours coupé : l'événement `online` et le bouton restent là */ });
+-    // S33 bord (2), 24.09 (Abklingzeit), 27.10 (R3.2), 28.10 (R3.5.1) : d'ici
+-    // partait la reprise des cascades ouvertes — au démarrage, au retour du
+-    // réseau, à chaque relecture de l'acteur, puis au premier geste de la
+-    // session (lib/kaskadeNachholen.js).
+-    // HOTFIX 06.11.2026 (incident staging, nuit du 05 au 06.11) — PLUS RIEN NE
+-    // PART D'ICI. Sur une semaine qui portait encore les Kästen de la
+-    // Baustelle, cette reprise renumérotait ist/anwesen et vidait conf du
+-    // Kasten suivant (lib/baustelleCascade.js, « LA REPRISE NE PART PLUS
+-    // JAMAIS D'ELLE-MÊME »). La barre ne fait plus que LIRE les cascades
+-    // ouvertes (`offeneKaskadenHinweise` : aucune écriture, et rien pour une
+-    // session qui ne pourrait pas les reprendre) et montrer l'avis
+-    // « Löschung unterbrochen – prüfen » ; la reprise est le bouton de cet
+-    // avis, après l'aperçu (`kaskadePruefen`, plus bas). Une relecture de
+-    // l'acteur au même rôle ne relit pas le journal.
+-    let kaskadenFuer;
+-    const kaskadenLesen = (immer = false) => {
++    // HOTFIX 06.11.2026 (incident staging) : aucune suppression ne repart d'ici, ni au montage, ni au réseau, ni au geste.
++    // 23.12.2026 : les suppressions interrompues sont RELUES (lib/loeschReste.js) ; fermées si les faits le permettent,
++    // sinon montrées à l'Administrator dans « Mein Zwilling ». Après le chargement (la garde S1 compte les écritures des
++    // 8 premières secondes), et une fois par rôle ou retour du réseau. Sans entrée ouverte, seul le journal est lu.
++    let resteTimer = null, resteFuer;
++    const resteLesen = (immer = false) => {
+       const rolle = (verlaufAkteur() || {}).drole || null;
+-      if (!immer && rolle === kaskadenFuer) return;
+-      kaskadenFuer = rolle;
+-      offeneKaskadenHinweise().then((l) => setKaskaden(Array.isArray(l) ? l : [])).catch(() => { /* l'avis attend la prochaine lecture */ });
++      if (!immer && rolle === resteFuer) return;
++      resteFuer = rolle; clearTimeout(resteTimer);
++      resteTimer = setTimeout(() => { loeschResteKlaeren().catch((e) => console.warn("[kaskade] Löschreste nicht gelesen", e)); }, 12000);
+     };
+-    kaskadenLesen(true);
+-    const abAkteur = aufAkteur(() => { kaskadenLesen(); });
+-    const auf = () => { setOnline(true); zaehlen(); kaskadenLesen(true); };
++    resteLesen(true);
++    const abAkteur = aufAkteur(() => { resteLesen(); });
++    const auf = () => { setOnline(true); zaehlen(); resteLesen(true); };
+     const ab = () => { setOnline(false); zaehlen(); };
+     window.addEventListener("online", auf);
+     window.addEventListener("offline", ab);
+@@ -222,7 +210,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
+       try { abHorcher && abHorcher(); } catch { /* déjà libéré */ }
+       try { abAkteur && abAkteur(); } catch { /* déjà libéré */ }
+       clearInterval(timer);
+-      clearInterval(autoTimer);
++      clearInterval(autoTimer); clearTimeout(resteTimer);
+     };
+   }, []);
+   const stumm = useNetzStumm();
+@@ -246,44 +234,10 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
+         onClick={() => { teilErneutSenden().catch((e) => console.warn("[warteschlange] erneut", e)).finally(teilZaehlen); }}>
+         {tt("Erneut versuchen")}</button>
+     </div>) : null;
+-  // ============================================================
+-  //  HOTFIX 06.11.2026 (incident staging) — L'AVIS « Löschung unterbrochen –
+-  //  prüfen » ET SON BOUTON, la seule chose visible neuve (classes existantes).
+-  //  Le bouton n'écrit rien d'abord : il demande l'APERÇU
+-  //  (`kaskadeWiederaufnahmeVorschau` : le corps de la cascade tourne à sec),
+-  //  le montre dans la boîte de question, et ce n'est que sur « oui » que la
+-  //  reprise part, avec CET aperçu. Un aperçu périmé, un plan changé, une
+-  //  entrée sans empreinte, une semaine qui porte encore les Kästen : refus
+-  //  nommé par lib/baustelleCascade.js, dit ici. En vue empruntée et hors
+-  //  ligne le bouton est désarmé (a9-r06 ; la branche `tabellen` passe par
+-  //  le serveur).
+-  // ============================================================
+-  const kaskadePruefen = async (id) => {
+-    setMeldung(""); setBusy(true);
+-    try {
+-      const v = await kaskadeWiederaufnahmeVorschau(id);
+-      if (!v || !v.erlaubt) { setMeldung(tt((v && v.grund) || "Vorschau nicht möglich")); return; }
+-      const ja = await frage({ titel: tt(KASKADE_UNTERBROCHEN), gefahr: true, text: tt("Nur das Folgende wird nachgeholt:"), details: v.text, okLabel: tt("Nachholen") });
+-      if (!ja) return;
+-      const r = await baustelleKaskadeWiederaufnehmen(id, { vorschau: v });
+-      setMeldung(r && r.kaskadeGeschlossen ? tt("Löschung abgeschlossen.") : tt("Nachgeholt — die Löschung bleibt offen."));
+-    } catch (e) { setMeldung(klartextBreit(tt((e && e.message) || "Nichts wurde nachgeholt"))); } finally {
+-      setBusy(false);
+-      offeneKaskadenHinweise().then((l) => setKaskaden(Array.isArray(l) ? l : [])).catch(() => { /* l'avis attend la prochaine lecture */ });
+-    }
+-  };
+-  const kaskadeHinweis = kaskaden.length > 0 ? (
+-    <div className={offKlasse} role="alert" style={leisteStil(C.amber)}>
+-      <span className="off-punkt" />
+-      <b>{tt(KASKADE_UNTERBROCHEN)}</b>
+-      <KaskadeListe kaskaden={kaskaden} kompakt={schalterAn(KASKADE_LEISTE_KOMPAKT_SCHALTER) === true} telefon={kaskadeTelefon()} puce={(k) => (
+-        <span key={k.id}>{(k.ziele || []).join(", ")}{" "}
+-          <button className="off-btn" disabled={busy || nurLesen || !online} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
+-            onClick={() => { kaskadePruefen(k.id); }}>{tt("Prüfen")}</button>
+-        </span>)} />
+-      {meldung && <span className="off-wartend" role="status">{meldung}</span>}
+-    </div>) : null;
+-  const beiseiteKopieren = () => { const text = kopierText(beiseite); try { const p = navigator.clipboard && navigator.clipboard.writeText(text); if (p && p.then) p.then(() => setMeldung(tt("Kopiert — in eine Nachricht einfügen, damit nichts verloren geht.")), () => setMeldung(tt("Kopieren nicht möglich"))); else setMeldung(tt("Kopieren nicht möglich")); } catch { setMeldung(tt("Kopieren nicht möglich")); } }; const beiseiteHinweis = beiseite.length > 0 ? (<div className={offKlasse} role="alert" data-testid="beiseite-hinweis" style={leisteStil(C.amber)}><span className="off-punkt" /><b>{beiseite.length} {beiseite.length === 1 ? tt("Eingabe vom Server abgelehnt") : tt("Eingaben vom Server abgelehnt")}</b><span>{beiseite.map((x) => anzeigeText(x.key)).join(", ")} — {(() => { const u = abgelehntGrundAn() ? abgelehntUrsache(beiseite) : null; return u ? `${u}${/[.!?]$/.test(u) ? "" : "."} ${tt("Nicht gespeichert — sie liegt im Papierkorb dieses Geräts.")}` : tt("keine Berechtigung. Nicht gespeichert — sie liegt im Papierkorb dieses Geräts."); })()}</span><button className="off-btn" onClick={beiseiteKopieren}>{tt("Kopieren")}</button><button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of beiseite) beiseiteGesehen(x.key); teilZaehlen(); }}>{tt("Verstanden")}</button>{meldung && !kaskaden.length && <span className="off-wartend" role="status">{meldung}</span>}</div>) : null; const planRejeuZeile = planRejeu.length > 0 ? (<span className="off-wartend" role="alert"><b>{planRejeu.length === 1 ? tt("Plan-Woche nicht übernommen") : `${planRejeu.length} ${tt("Plan-Wochen nicht übernommen")}`}</b> {planRejeu.map((x) => `${tt("Woche")} ${x.tag}: ${tt(x.text)}`).join(" · ")}{planRejeu.some((x) => x.erneut) && <button className="off-btn" disabled={busy || nurLesen || !online} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { planRejeuErneut().catch((e) => console.warn("[planung] rejeu erneut", e)); }}>{tt("Erneut versuchen")}</button>}{planRejeu.some((x) => x.grund !== "netz") && <button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of planRejeu) if (x.grund !== "netz") planRejeuVerstanden(x.tag); }}>{tt("Verstanden")}</button>}</span>) : null; const planRejeuHinweis = planRejeuZeile ? (<div className={offKlasse} role="alert" style={leisteStil(C.amber)}><span className="off-punkt" />{planRejeuZeile}</div>) : null; const geraetHinweis = planGeraet.length > 0 ? (<div className={offKlasse} role="status" style={leisteStil(C.slate)}><span className="off-punkt" /><b>{tt("Keine Verbindung zum Server")}</b><span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span></div>) : null; const r35Hinweis = (fehltHinweis || sichtHinweis || teilHinweis || beiseiteHinweis) || planRejeuHinweis || geraetHinweis || kaskadeHinweis ? <>{kaskadeHinweis}{beiseiteHinweis}{teilHinweis}{fehltHinweis}{sichtHinweis}{planRejeuHinweis}{geraetHinweis}</> : null;   // K1-OFFLINE G35/G36 : la semaine rejouée refusée se DIT, en allemand ; en ligne, le plan servi par l'appareil aussi  +  Vereinigung (K3-TRAIN-2): sichtHinweis (K4-QUELLE-NOTATION) bleibt in Bedingung und Fragment  +  HOTFIX 06.11.2026 : l'avis « Löschung unterbrochen – prüfen » (kaskadeHinweis)
++  // 23.12.2026 (Chef : « Tt ces erreurs ne doivent plus etre ») — l'avis « Löschung unterbrochen – prüfen » a quitté la
++  //  barre : ce que les faits règlent se règle seul (lib/loeschReste.js) ; le reste est une ligne de l'Administrator
++  //  (components/LoeschResteKarte.jsx), avec l'aperçu et la question d'hier.
++  const beiseiteKopieren = () => { const text = kopierText(beiseite); try { const p = navigator.clipboard && navigator.clipboard.writeText(text); if (p && p.then) p.then(() => setMeldung(tt("Kopiert — in eine Nachricht einfügen, damit nichts verloren geht.")), () => setMeldung(tt("Kopieren nicht möglich"))); else setMeldung(tt("Kopieren nicht möglich")); } catch { setMeldung(tt("Kopieren nicht möglich")); } }; const beiseiteHinweis = beiseite.length > 0 ? (<div className={offKlasse} role="alert" data-testid="beiseite-hinweis" style={leisteStil(C.amber)}><span className="off-punkt" /><b>{beiseite.length} {beiseite.length === 1 ? tt("Eingabe vom Server abgelehnt") : tt("Eingaben vom Server abgelehnt")}</b><span>{beiseite.map((x) => anzeigeText(x.key)).join(", ")} — {(() => { const u = abgelehntGrundAn() ? abgelehntUrsache(beiseite) : null; return u ? `${u}${/[.!?]$/.test(u) ? "" : "."} ${tt("Nicht gespeichert — sie liegt im Papierkorb dieses Geräts.")}` : tt("keine Berechtigung. Nicht gespeichert — sie liegt im Papierkorb dieses Geräts."); })()}</span><button className="off-btn" onClick={beiseiteKopieren}>{tt("Kopieren")}</button><button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of beiseite) beiseiteGesehen(x.key); teilZaehlen(); }}>{tt("Verstanden")}</button>{meldung && <span className="off-wartend" role="status">{meldung}</span>}</div>) : null; const planRejeuZeile = planRejeu.length > 0 ? (<span className="off-wartend" role="alert"><b>{planRejeu.length === 1 ? tt("Plan-Woche nicht übernommen") : `${planRejeu.length} ${tt("Plan-Wochen nicht übernommen")}`}</b> {planRejeu.map((x) => `${tt("Woche")} ${x.tag}: ${tt(x.text)}`).join(" · ")}{planRejeu.some((x) => x.erneut) && <button className="off-btn" disabled={busy || nurLesen || !online} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { planRejeuErneut().catch((e) => console.warn("[planung] rejeu erneut", e)); }}>{tt("Erneut versuchen")}</button>}{planRejeu.some((x) => x.grund !== "netz") && <button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of planRejeu) if (x.grund !== "netz") planRejeuVerstanden(x.tag); }}>{tt("Verstanden")}</button>}</span>) : null; const planRejeuHinweis = planRejeuZeile ? (<div className={offKlasse} role="alert" style={leisteStil(C.amber)}><span className="off-punkt" />{planRejeuZeile}</div>) : null; const geraetHinweis = planGeraet.length > 0 ? (<div className={offKlasse} role="status" style={leisteStil(C.slate)}><span className="off-punkt" /><b>{tt("Keine Verbindung zum Server")}</b><span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span></div>) : null; const r35Hinweis = (fehltHinweis || sichtHinweis || teilHinweis || beiseiteHinweis) || planRejeuHinweis || geraetHinweis ? <>{beiseiteHinweis}{teilHinweis}{fehltHinweis}{sichtHinweis}{planRejeuHinweis}{geraetHinweis}</> : null;   // K1-OFFLINE G35/G36 : la semaine rejouée refusée se DIT, en allemand ; en ligne, le plan servi par l'appareil aussi  +  Vereinigung (K3-TRAIN-2): sichtHinweis (K4-QUELLE-NOTATION) bleibt in Bedingung und Fragment  +  HOTFIX 06.11.2026 : l'avis « Löschung unterbrochen – prüfen » (kaskadeHinweis)
+   if (r35Hinweis && online && !offen && !fremd.length) return r35Hinweis;   // r35 : « Quelle fehlt » et la saisie refusée passent avant le silence
+   if (online && stumm) return <NetzStummLeiste klasse={offKlasse} stil={leisteStil(C.slate)} />;   // MA-TELEFON 23.12 (clé éteinte) : gardé, et on le dit
+   if (online && !offen && !fremd.length) return null;
+diff --git a/src/components/kaskadeLeiste.js b/src/components/kaskadeLeiste.js
+deleted file mode 100644
+index 13a923aa9e4..00000000000
+--- a/src/components/kaskadeLeiste.js
++++ /dev/null
+@@ -1,39 +0,0 @@
+-import { useEffect, useState } from "react";
+-// 17.11.2026 · ui:kaskade_leiste_kompakt (AUS) — la clé et la mesure du téléphone de KaskadeListe.jsx (fichier .js : react-refresh).
+-export const KASKADE_LEISTE_KOMPAKT_SCHALTER = "ui:kaskade_leiste_kompakt";
+-export const KASKADE_TELEFON_MEDIA = "(max-width: 640px)";
+-
+-/** Au téléphone ? Sans fenêtre (banc, rendu serveur) : non. */
+-export function kaskadeTelefon(fenster = (typeof window !== "undefined" ? window : null)) {
+-  try { return !!(fenster && typeof fenster.matchMedia === "function" && fenster.matchMedia(KASKADE_TELEFON_MEDIA).matches); } catch { return false; }
+-}
+-
+-
+-// ------------------------------------------------------------
+-//  18.11.2026 · R9 staging 1b38 (M6 02:39Z) — 1280 FAIL : ouverte au bureau, la liste monte à 184 px
+-//  (4 lignes) et la barre (`.off-leiste`, sticky, z-index 9800) COUVRE le haut d'un dialogue ouvert
+-//  (LN drehen : « Speichern », voile `.datei-vorschau-bg` z-index 120).
+-//  Remède, sous la MÊME clé (rien ne change sous AUS) : tant qu'un dialogue MODAL est ouvert
+-//  (`[aria-modal="true"]` ou `<dialog open>`), la liste se REPLIE à toute largeur, et la barre passe
+-//  SOUS le voile (kaskadeListe.css, `data-unter-dialog`). Le dialogue fermé : comme avant.
+-// ------------------------------------------------------------
+-export const KASKADE_DIALOG_SELEKTOR = '[aria-modal="true"], dialog[open]';
+-
+-/** Un dialogue modal est-il ouvert dans `doc` ? Sans document, ou à la moindre erreur : non. */
+-export function kaskadeDialogOffen(doc = (typeof document !== "undefined" ? document : null)) {
+-  try { return !!(doc && typeof doc.querySelector === "function" && doc.querySelector(KASKADE_DIALOG_SELEKTOR)); } catch { return false; }
+-}
+-
+-/** Suit l'ouverture des dialogues. N'observe QUE si `aktiv` (clé allumée et liste repliable) : sinon rien n'est posé. */
+-export function useKaskadeDialogOffen(aktiv) {
+-  const [offen, setOffen] = useState(false);
+-  useEffect(() => {
+-    if (!aktiv || typeof document === "undefined" || !document.body || typeof MutationObserver === "undefined") return undefined;
+-    const pruefen = () => setOffen(kaskadeDialogOffen(document));
+-    const mo = new MutationObserver(pruefen);
+-    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-modal", "open"] });
+-    queueMicrotask(pruefen);
+-    return () => { mo.disconnect(); };
+-  }, [aktiv]);
+-  return !!aktiv && offen;
+-}
+diff --git a/src/components/kaskadeListe.css b/src/components/kaskadeListe.css
+deleted file mode 100644
+index cd86e8309c3..00000000000
+--- a/src/components/kaskadeListe.css
++++ /dev/null
+@@ -1,18 +0,0 @@
+-/* ============================================================
+-   17.11.2026 · ui:kaskade_leiste_kompakt (AUS) — la bannière « Löschung unterbrochen – prüfen », repliée.
+-   Ces règles ne touchent QUE .off-kaskaden, qui n'est rendu que sous la clé (KaskadeListe.jsx).
+-   src/styles.js non touché.
+-   ============================================================ */
+-.off-leiste .off-kaskaden { flex-basis: 100%; min-width: 0; }
+-.off-leiste .off-kaskaden:not([open]) { flex-basis: auto; }
+-.off-leiste .off-kaskaden > summary { display: inline-flex; cursor: pointer; list-style: none; }
+-.off-leiste .off-kaskaden > summary::-webkit-details-marker { display: none; }
+-.off-leiste .off-kaskaden-liste { display: flex; flex-wrap: wrap; gap: 6px 9px; margin-top: 6px; }
+-@media (max-width: 640px) {
+-  .off-leiste .off-kaskaden-liste { max-height: 25vh; overflow-y: auto; overscroll-behavior: contain; }
+-}
+-
+-/* 18.11.2026 · R9 staging 1b38 (1280 FAIL : la liste ouverte couvrait « Speichern » de LN drehen).
+-   Un dialogue modal ouvert : la liste est repliée (KaskadeListe.jsx) ET la barre passe sous tout voile
+-   de la maison (le plus bas : .mx-sheet, 21). Seulement sous la clé, seulement le temps du dialogue. */
+-.off-leiste:has(.off-kaskaden[data-unter-dialog]) { z-index: 1; }
+diff --git a/src/components/mitLoeschResten.js b/src/components/mitLoeschResten.js
+new file mode 100644
+index 00000000000..03b43db9b59
+--- /dev/null
++++ b/src/components/mitLoeschResten.js
+@@ -0,0 +1,6 @@
++// 23.12.2026 — pose la ligne « Nicht fertig gelöscht » au-dessus de « Mein Zwilling » (tagesbericht/index.js). Rien à dire : l'écran d'hier.
++import { createElement, Fragment } from "react";
++import LoeschResteKarte from "./LoeschResteKarte.jsx";
++export function mitLoeschResten(Schirm) {
++  return function MeinZwillingMitLoeschResten(props) { return createElement(Fragment, null, createElement(LoeschResteKarte), createElement(Schirm, props)); };
++}
+diff --git a/src/lib/__tests__/agenten-phase2-kaskade-s33-rand2-ganz-oder-gar-nicht.test.js b/src/lib/__tests__/agenten-phase2-kaskade-s33-rand2-ganz-oder-gar-nicht.test.js
+index c3f23a2af88..7659ad3bb33 100644
+--- a/src/lib/__tests__/agenten-phase2-kaskade-s33-rand2-ganz-oder-gar-nicht.test.js
++++ b/src/lib/__tests__/agenten-phase2-kaskade-s33-rand2-ganz-oder-gar-nicht.test.js
+@@ -287,16 +287,17 @@ describe("S33 bord (2) · la cascade coupee au milieu se rejoue entiere, une seu
+     // precedente a laisse a moitie.
+     const LEISTE = readFileSync(new URL("../../components/OfflineLeiste.jsx", import.meta.url), "utf8")
+       .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+-    expect(LEISTE, "les portes sont importees")
+-      .toMatch(/import\s*\{[^}]*offeneKaskadenHinweise[^}]*baustelleKaskadeWiederaufnehmen[^}]*\}\s*from\s*["']\.\.\/lib\/baustelleCascade\.js["']/);
++    const KARTE = readFileSync(new URL("../../components/LoeschResteKarte.jsx", import.meta.url), "utf8");   // 23.12.2026 : la ligne de l'Administrator
++    expect(KARTE, "les portes sont importees")
++      .toMatch(/import\s*\{[^}]*baustelleKaskadeWiederaufnehmen[^}]*kaskadeWiederaufnahmeVorschau[^}]*\}\s*from\s*["']\.\.\/lib\/baustelleCascade\.js["']/);
+     const effekt = (LEISTE.match(/useEffect\(\(\) => \{\s*if \(modus\(\) !== "team"\) return undefined;[\s\S]*?\}, \[\]\);/) || [""])[0];
+-    expect(effekt, "l'effet de montage LIT les cascades ouvertes — le demarrage")
+-      .toMatch(/offeneKaskadenHinweise\(\)/);
++    expect(effekt, "l'effet de montage fait RELIRE les faits — le demarrage")
++      .toMatch(/loeschResteKlaeren\(\)/);
+     expect(effekt, "et n'en rejoue aucune").not.toMatch(/Wiederaufnehm/);
+     expect(effekt, "et le retour du reseau relit l'avis")
+       .toMatch(/addEventListener\("online"/);
+-    expect(LEISTE, "la reprise part d'un clic, après l'aperçu")
+-      .toMatch(/const kaskadePruefen = async[\s\S]*?kaskadeWiederaufnahmeVorschau\([\s\S]*?frage\([\s\S]*?baustelleKaskadeWiederaufnehmen\(/);
++    expect(KARTE, "la reprise part d'un clic, après l'aperçu")
++      .toMatch(/const fertigLoeschen = \(rest, a\) => geste\(async[\s\S]*?kaskadeWiederaufnahmeVorschau\([\s\S]*?frage\([\s\S]*?baustelleKaskadeWiederaufnehmen\(/);
+   });
+ 
+   it("⑦ le journal lui-meme : une branche qui retombe PERD sa marque, et l'intention refuse de se fermer", async () => {
+diff --git a/src/lib/__tests__/hotfix-kaskade-la-cascade-ouverte-ne-repart-jamais-seule.test.js b/src/lib/__tests__/hotfix-kaskade-la-cascade-ouverte-ne-repart-jamais-seule.test.js
+index 2bc3a531a6a..775fd04a2cf 100644
+--- a/src/lib/__tests__/hotfix-kaskade-la-cascade-ouverte-ne-repart-jamais-seule.test.js
++++ b/src/lib/__tests__/hotfix-kaskade-la-cascade-ouverte-ne-repart-jamais-seule.test.js
+@@ -531,21 +531,22 @@ describe("⑤ 2 — « Löschung unterbrochen – prüfen » : l'avis, l'aperçu
+   it("⑤ SOURCE — la barre ne rejoue rien au montage, au réseau, au geste ; la reprise ne part que d'un clic après l'aperçu", () => {
+     const nu = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/\/\/[^\n]*/g, "");
+     const LEISTE = nu(readFileSync(new URL("../../components/OfflineLeiste.jsx", import.meta.url), "utf8"));
++    const KARTE = nu(readFileSync(new URL("../../components/LoeschResteKarte.jsx", import.meta.url), "utf8"));   // 23.12.2026 : l'avis a quitté la barre ; les mêmes verrous se lisent dans la ligne de l'Administrator
+     const effekt = (LEISTE.match(/useEffect\(\(\) => \{\s*if \(modus\(\) !== "team"\) return undefined;[\s\S]*?\}, \[\]\);/) || [""])[0];
+     expect(effekt, "l'effet de montage est trouvé").not.toBe("");
+     expect(effekt, "aucune reprise au montage ni au retour du réseau").not.toMatch(/Wiederaufnehm|Wiederaufnahme|kaskadenGeste|kaskadenVormerken/);
+     expect(effekt, "aucun écouteur de geste global").not.toMatch(/addEventListener\("(pointerdown|keydown)"/);
+-    expect(effekt, "l'ouverture LIT l'avis").toMatch(/offeneKaskadenHinweise\(/);
+-    const aufrufe = LEISTE.match(/baustelleKaskadeWiederaufnehmen\(/g) || [];
++    expect(effekt, "l'ouverture fait RELIRE les faits, après le chargement").toMatch(/loeschResteKlaeren\(/);
++    expect(LEISTE, "la barre n'a plus aucune porte de reprise").not.toMatch(/baustelleKaskadeWiederaufnehmen|KASKADE_UNTERBROCHEN/);
++    const aufrufe = KARTE.match(/baustelleKaskadeWiederaufnehmen\(/g) || [];
+     expect(aufrufe, "une seule porte de reprise, dans le geste de la personne").toHaveLength(1);
+-    const handler = LEISTE.slice(LEISTE.indexOf("const kaskadePruefen"), LEISTE.indexOf("baustelleKaskadeWiederaufnehmen("));
++    const handler = KARTE.slice(KARTE.indexOf("const fertigLoeschen"), KARTE.indexOf("baustelleKaskadeWiederaufnehmen("));
+     expect(handler, "l'aperçu d'abord").toMatch(/kaskadeWiederaufnahmeVorschau\(/);
+     expect(handler, "puis la question").toMatch(/frage\(/);
+-    expect(LEISTE, "le geste vient d'un bouton").toMatch(/onClick=\{\(\) => \{[^}]*kaskadePruefen\(/);
+-    expect(LEISTE, "l'avis a le mot du correctif").toMatch(/tt\(KASKADE_UNTERBROCHEN\)/);
++    expect(KARTE, "le geste vient d'un bouton").toMatch(/onClick=\{\(\) => fertigLoeschen\(/);
+     // tour 5 (relecture, MR15) : le bouton ne s'arme ni en vue empruntée ni hors ligne
+-    expect(LEISTE, "« Prüfen » désarmé pendant un geste, en vue empruntée et hors ligne")
+-      .toMatch(/disabled=\{busy \|\| nurLesen \|\| !online\}[^>]*\n?\s*onClick=\{\(\) => \{ kaskadePruefen\(/);
++    expect(KARTE, "« Fertig löschen » désarmé pendant un geste et en vue empruntée").toMatch(/const zu = laeuft \|\| nurLesen;/);
++    expect(KARTE).toMatch(/disabled=\{zu\} data-geste="loeschrest-fertig"/);
+   });
+ });
+ 
+@@ -1150,11 +1151,11 @@ describe("⑪ 1 bis — après un refus de tabellen : ni archive, ni glocke, ni
+   });
+   it("⑪ SOURCE — un « non » à la question n'est pas une reprise (MB3)", () => {
+     const nu = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/\/\/[^\n]*/g, "");
+-    const LEISTE = nu(readFileSync(new URL("../../components/OfflineLeiste.jsx", import.meta.url), "utf8"));
+-    const handler = LEISTE.slice(LEISTE.indexOf("const kaskadePruefen"), LEISTE.indexOf("baustelleKaskadeWiederaufnehmen("));
++    const KARTE = nu(readFileSync(new URL("../../components/LoeschResteKarte.jsx", import.meta.url), "utf8"));
++    const handler = KARTE.slice(KARTE.indexOf("const fertigLoeschen"), KARTE.indexOf("baustelleKaskadeWiederaufnehmen("));
+     const frageBei = handler.indexOf("frage(");
+     expect(frageBei, "la question est posée").toBeGreaterThan(-1);
+-    expect(handler, "la réponse « non » rend la main avant la reprise").toMatch(/const ja = await frage\([\s\S]*?\);\s*if \(!ja\) return;\s*const r = await $/);
++    expect(handler, "la réponse « non » rend la main avant la reprise").toMatch(/const ja = await frage\([\s\S]*?\);\s*if \(!ja\) return null;\s*const r = await $/);
+   });
+ });
+ 
+diff --git a/src/lib/__tests__/hotfix-kaskade-tour6-la-marque-de-chat-survit.test.js b/src/lib/__tests__/hotfix-kaskade-tour6-la-marque-de-chat-survit.test.js
+index dd486680da9..17fdee730c8 100644
+--- a/src/lib/__tests__/hotfix-kaskade-tour6-la-marque-de-chat-survit.test.js
++++ b/src/lib/__tests__/hotfix-kaskade-tour6-la-marque-de-chat-survit.test.js
+@@ -356,10 +356,11 @@ describe("ANGLE 2 — pas de reprise automatique ; avis ; reprise explicite", ()
+       .split("\n").filter(Boolean).filter((l) => !/^\S+:\d+:\s*(\/\/|\*)/.test(l.replace(/^(\S+?:\d+:)\s*/, "$1")));
+     const code = hits.filter((l) => !/:\s*(\/\/|\/\*|\*)/.test(l.split(":").slice(2).join(":").trimStart().slice(0, 3)));
+     const ausserhalb = code.filter((l) => !l.startsWith("src/lib/baustelleCascade.js") && !l.startsWith("src/lib/kaskade-journal.js"));
+-    expect(ausserhalb.map((l) => l.split(":")[0])).toEqual(["src/modules/verwaltung/repository.js", "src/components/OfflineLeiste.jsx", "src/components/OfflineLeiste.jsx"]);   // VW-05 part 3 (t41, 15.11.2026) : la première entrée est la PORTE de reprise du retrait d'un MA (verwaltungKaskadenWiederaufnehmen), pas un déclencheur — elle n'a AUCUN appelant hors banc (`grep -rnE "verwaltungKaskadenWiederaufnehmen" src public` ne rend que sa définition, repository.js:4092), donc ni useEffect, ni timer, ni online/visibility, ni démarrage. L'appel d'écran n'est pas posé (TROUS VW-05-REPRISE-AU-CLIC) ; les deux lignes d'OfflineLeiste restent celles du clic de la barre, et les trois clauses qui suivent les vérifient inchangées.
++    expect(ausserhalb.map((l) => l.split(":")[0])).toEqual(["src/modules/verwaltung/repository.js", "src/components/LoeschResteKarte.jsx", "src/components/LoeschResteKarte.jsx"]);   // VW-05 part 3 (t41, 15.11.2026) : la première entrée est la PORTE de reprise du retrait d'un MA (verwaltungKaskadenWiederaufnehmen), pas un déclencheur — elle n'a AUCUN appelant hors banc (`grep -rnE "verwaltungKaskadenWiederaufnehmen" src public` ne rend que sa définition, repository.js:4092), donc ni useEffect, ni timer, ni online/visibility, ni démarrage. L'appel d'écran n'est pas posé (TROUS VW-05-REPRISE-AU-CLIC) ; les deux lignes d'OfflineLeiste restent celles du clic de la barre, et les trois clauses qui suivent les vérifient inchangées.
+     const leiste = readFileSync("src/components/OfflineLeiste.jsx", "utf8");
+-    const i = leiste.indexOf("const kaskadePruefen");
+-    const block = leiste.slice(i, leiste.indexOf("const kaskadeHinweis"));
++    const karte = readFileSync("src/components/LoeschResteKarte.jsx", "utf8");   // 23.12.2026 : le clic a quitté la barre
++    const i = karte.indexOf("const fertigLoeschen");
++    const block = karte.slice(i, karte.indexOf("const behalten"));
+     expect(block.indexOf("kaskadeWiederaufnahmeVorschau(")).toBeLessThan(block.indexOf("await frage("));
+     expect(block.indexOf("await frage(")).toBeLessThan(block.indexOf("baustelleKaskadeWiederaufnehmen("));
+     expect(leiste).not.toMatch(/visibilitychange|addEventListener\("focus"/);
+diff --git a/src/lib/__tests__/loeschreste-fakten-1223.test.js b/src/lib/__tests__/loeschreste-fakten-1223.test.js
+new file mode 100644
+index 00000000000..e93466150a2
+--- /dev/null
++++ b/src/lib/__tests__/loeschreste-fakten-1223.test.js
+@@ -0,0 +1,206 @@
++// ============================================================
++//  23.12.2026 — UNE SUPPRESSION INTERROMPUE SE RÈGLE D'APRÈS LES FAITS, le
++//  bandeau « Löschung unterbrochen – prüfen » n'existe plus. Magasin en
++//  mémoire, serveur faux, aucune donnée réelle.
++//   ① partie partout → « erledigt » ; ② restée entière → « bleibt » ;
++//   ③ à moitié → une ligne, rien ne se ferme, rien ne s'efface ;
++//   ④ une source muette ne conclut rien ; ⑤ les deux gestes ; ⑥ la garde du
++//   06.11. survit à « Behalten » ; ⑦ la barre ne porte plus l'avis.
++// ============================================================
++import { beforeEach, describe, expect, it, vi } from "vitest";
++import { readFileSync } from "node:fs";
++import { createElement } from "react";
++import { renderToStaticMarkup } from "react-dom/server";
++
++let RPC = [], SERVER = {}, VORSCHAU = null;
++vi.mock("../../supabase.js", () => ({ supabase: {
++  rpc: (nom, args) => {
++    RPC.push(nom);
++    let r = { data: null, error: null };
++    if (nom === "baustelle_lohnmonate_gesperrt") r = { data: [], error: null };
++    if (nom === "app_state_probe") r = { data: "ok", error: null };
++    if (nom === "baustellen_loeschlauf_oeffnen") r = { data: "00000000-0000-4000-8000-000000001223", error: null };
++    if (nom === "baustelle_loeschen_vorschau") r = VORSCHAU || { data: SERVER[args.p_baustelle] ? { baustelle_id: "x", kasten: [], zeilen: SERVER[args.p_baustelle], details: { "a:b.c": SERVER[args.p_baustelle] } } : { baustelle_id: null, kasten: [], zeilen: 0, details: {} }, error: null };
++    if (nom === "baustelle_tabellen_loeschen") { r = { data: { zeilen: SERVER[args.p_baustelle] || 0 }, error: null }; if (!args.p_trocken) delete SERVER[args.p_baustelle]; }
++    return { then: (ok) => { ok(r); } };
++  },
++  from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
++} }));
++
++const { MEM, sGet, sSet, setDemo, setGlobalDemo, setzeSchreibBeobachter } = await import("../storage.js");
++const K = await import("../baustelleCascade.js");
++const J = await import("../kaskade-journal.js");
++const L = await import("../loeschReste.js");
++const { setVerlaufAkteur } = await import("../verlauf.js");
++const { default: Karte } = await import("../../components/LoeschResteKarte.jsx");
++
++const TAG = "05.10-11.10.26", A = "WIL-A01", B = "WIL-B02", C = "WIL-C03";
++const MASTER = { name: "Bank Master", drole: "master" };
++const block = (t) => ({ titles: [t, "", "", "", "", "", ""], days: Array(7).fill(null).map(() => ({ uhrzeit: "", kunde: "", anr: "", ln: "", lo: "", re: "", status: "" })), pers: [], mat: [] });
++const woche = (...titel) => [{ tag: TAG, monday: "2026-10-05T00:00:00.000Z", blocks: titel.map(block) }];
++const KID = J.kaskadeId(K.KASKADE_ART_BAUSTELLE, [B]);
++const SPAETER = () => Date.now() + 60 * 60 * 1000;
++const plan = (w) => K.baustellenLoeschplan(w, { baustellen: [B] });
++/** Une intention interrompue : `erledigt` = { branche: résultat }, `fehler` = { branche: [mot, angaben] }. */
++async function offen({ erledigt = {}, fehler = {}, abdruck = null, ziele = [B] } = {}) {
++  const id = J.kaskadeId(K.KASKADE_ART_BAUSTELLE, ziele);
++  await J.absichtSchreiben({ id, art: K.KASKADE_ART_BAUSTELLE, wer: "Bank", drole: "master", grund: "storniert", ziele, zweige: K.KASKADE_ZWEIGE, planAbdruck: abdruck });
++  for (const [z, e] of Object.entries(erledigt)) await J.zweigErledigt(id, z, e);
++  for (const [z, [wort, angaben]] of Object.entries(fehler)) await J.zweigGescheitert(id, z, new Error(wort), angaben || null);
++}
++const klaeren = (weeks, o = {}) => L.loeschResteKlaeren({ akteur: MASTER, weeks, jetzt: SPAETER(), ...o });
++/** Les clés écrites par `fn`, hors journal et Verlauf : un effacement s'y verrait. */
++async function geschrieben(fn) {
++  const k = []; setzeSchreibBeobachter((x) => k.push(String(x)));
++  try { await fn(); } finally { setzeSchreibBeobachter(null); }
++  return k.filter((x) => x !== J.KASKADE_JOURNAL_KEY && !x.startsWith("state:eventlog"));
++}
++const eintrag = async () => (await sGet(J.KASKADE_JOURNAL_KEY, [])).find((e) => e.id === KID);
++const verlauf = async () => (await sGet("state:eventlog", [])).filter((e) => e.aktion === "kaskade_geklaert");
++
++beforeEach(async () => {
++  setDemo(false); setGlobalDemo(false); setzeSchreibBeobachter(null);
++  for (const k of Object.keys(MEM)) delete MEM[k];
++  RPC = []; SERVER = {}; VORSCHAU = null; L._loeschResteVergessen(); setVerlaufAkteur(MASTER);
++  await sSet("state:finanzen", { rechnungen: [{ id: "r-c", baustelle: C, betrag: 70 }] });
++  await sSet("state:verwaltung", { kostenPositionen: [] }); await sSet("state:statistik", { x: 1 });
++});
++
++describe("① la Baustelle n'existe plus nulle part → erledigt, fermée seule", () => {
++  it("fermée, une ligne au Verlauf (quoi, quand, pourquoi), rien d'autre n'est écrit", async () => {
++    await offen({ erledigt: { chat: null, dateien: 0, dateiindex: 0, tabellen: 3, speicher: 4 }, abdruck: plan(woche(A, B, C)) && K.kaskadePlanAbdruck(plan(woche(A, B, C))) });
++    let r; const k = await geschrieben(async () => { r = await klaeren(woche(A, C)); });
++    expect(r.erledigt).toEqual([KID]);
++    expect(k, "aucun magasin touché").toEqual([]);
++    const e = await eintrag();
++    expect([e.offen, e.ausgang, e.beendetWeil]).toEqual([false, "erledigt", L.WEIL_ERLEDIGT]);
++    expect(e.erledigt.glocke, "une branche non faite n'est pas déclarée faite").toBeUndefined();
++    const v = await verlauf();
++    expect(v).toHaveLength(1);
++    expect(JSON.stringify(v[0])).toContain(B);
++    expect(RPC.filter((n) => /tabellen_loeschen|loeschlauf/.test(n)), "jamais un effacement").toEqual([]);
++    expect(await K.offeneKaskadenHinweise(MASTER)).toEqual([]);
++  });
++});
++
++describe("② elle est restée entière → « nicht gelöscht, die Baustelle bleibt », fermée seule", () => {
++  it("refus du serveur avant tout changement", async () => {
++    await offen({ erledigt: { chat: null, dateien: 0, dateiindex: 0 }, fehler: { tabellen: ["42501 Diese Rolle darf keinen Loeschlauf oeffnen"] } });
++    let r; const k = await geschrieben(async () => { r = await klaeren(woche(A, B, C)); });
++    expect(r.bleibt).toEqual([KID]);
++    expect(k).toEqual([]);
++    expect((await eintrag()).beendetWeil).toBe(L.WEIL_BLEIBT);
++    expect(await verlauf()).toHaveLength(1);
++  });
++});
++
++describe("③ vraiment à moitié → une ligne, rien ne se ferme seul", () => {
++  const faelle = [
++    ["elle n'est plus au plan, une facture la nomme encore", { erledigt: { speicher: 4, tabellen: 3 } }, woche(A, C), "reste", async () => sSet("state:finanzen", { rechnungen: [{ id: "r-b", baustelle: B, betrag: 1 }] })],
++    ["elle n'est plus au plan, le serveur a encore des lignes", { erledigt: { speicher: 4 } }, woche(A, C), "reste", async () => { SERVER[B] = 7; }],
++    ["le Kasten est parti sans que les heures suivent", { fehler: { tabellen: ["Netz"] } }, woche(A, C), "positionen"],
++    ["elle est au plan, le lot a déjà renuméroté (06.11.)", { erledigt: { chat: null, dateien: 0, dateiindex: 0, tabellen: 3, speicher: 9 } }, woche(A, B, C), "positionen"],
++    ["elle est au plan, des Chats ont bougé", { erledigt: { dateien: 0, dateiindex: 0 }, fehler: { chat: ["verschoben", { verschoben: 2, planAbdruck: "v1:x", tage: [TAG] }], tabellen: ["42501"] } }, woche(A, B, C), "positionen"],
++    ["elle est au plan, des fichiers sont partis", { erledigt: { chat: null, dateien: 3, dateiindex: 3 }, fehler: { tabellen: ["42501"] } }, woche(A, B, C), "stuecke"],
++  ];
++  it.each(faelle)("%s", async (_n, absicht, weeks, warum, vor) => {
++    if (vor) await vor();
++    await offen(absicht);
++    let r; const k = await geschrieben(async () => { r = await klaeren(weeks); });
++    expect(r.halb.map((h) => h.warum)).toEqual([warum]);
++    expect(k).toEqual([]);
++    expect((await eintrag()).offen).toBe(true);
++    const html = renderToStaticMarkup(createElement(Karte, { akteur: MASTER, reste: r.halb }));
++    for (const wort of [B, "Fertig löschen", "Behalten", "seit ", "Noch da", "Begonnen", "Warum", "Folge", "Was tun", "Dran: Administrator.", "Woher"]) expect(html).toContain(wort);
++    expect(html).not.toMatch(/\d{4}-\d{2}-\d{2}T|42501|undefined|null|off-leiste/);
++  });
++  it("la ligne est à l'Administrator ; sans reste, rien n'est rendu", () => {
++    const rest = { id: KID, eintrag: { ziele: [B], begonnenAm: "2026-12-23T10:00:00Z" }, lage: { kaesten: 1, wochen: [TAG] }, warum: "stuecke" };
++    expect(renderToStaticMarkup(createElement(Karte, { akteur: { drole: "chefin" }, reste: [rest] }))).toBe("");
++    expect(renderToStaticMarkup(createElement(Karte, { akteur: MASTER, reste: [] }))).toBe("");
++  });
++});
++
++describe("④ ce qu'on n'a pas lu ne conclut rien", () => {
++  const partie = { erledigt: { speicher: 4, tabellen: 3 } };
++  it("aucune semaine lue n'est pas « la Baustelle est partie »", async () => {
++    await offen(partie);
++    const r = await klaeren([]);
++    expect([r.erledigt, r.bleibt, r.halb, r.ungeprueft.length]).toEqual([[], [], [], 1]);
++    expect((await eintrag()).offen).toBe(true);
++  });
++  it("le serveur ne répond pas", async () => {
++    await offen(partie); VORSCHAU = { data: null, error: { message: "timeout" } };
++    expect((await klaeren(woche(A, C))).ungeprueft).toHaveLength(1);
++    expect((await eintrag()).offen).toBe(true);
++  });
++  it("une suppression de moins d'un quart d'heure n'est pas jugée ; sans le droit non plus", async () => {
++    await offen(partie);
++    expect((await klaeren(woche(A, C), { jetzt: Date.now() + 1000 })).ungeprueft).toHaveLength(1);
++    expect((await klaeren(woche(A, C), { akteur: { name: "E", drole: "einsatzleiter" } })).erledigt).toEqual([]);
++    expect((await eintrag()).offen).toBe(true);
++  });
++  it("le journal a bougé depuis le jugement : rien ne se ferme", async () => {
++    await offen(partie);
++    const alt = J.kaskadeEintragStand(await eintrag());
++    await J.zweigErledigt(KID, "glocke", 0);
++    expect(await J.absichtBeilegen(KID, { ausgang: "erledigt", weil: "x", stand: alt })).toBeNull();
++    expect((await eintrag()).offen).toBe(true);
++  });
++});
++
++describe("⑤ les deux gestes", () => {
++  it("« Fertig löschen » : le Kasten parti, l'aperçu puis la reprise retirent le reste et ferment", async () => {
++    await sSet("state:finanzen", { rechnungen: [{ id: "r-b", baustelle: B, betrag: 1 }, { id: "r-c", baustelle: C, betrag: 70 }] });
++    SERVER[B] = 2;
++    await offen({ erledigt: { chat: null, dateien: 0, dateiindex: 0, speicher: 4 }, abdruck: K.kaskadePlanAbdruck(plan(woche(A, B, C))) });
++    const v = await K.kaskadeWiederaufnahmeVorschau(KID, { weeks: woche(A, C), akteur: MASTER });
++    expect(v.erlaubt, v.grund).toBe(true);
++    const r = await K.baustelleKaskadeWiederaufnehmen(KID, { vorschau: v, weeks: woche(A, C), akteur: MASTER });
++    expect(r.kaskadeGeschlossen).toBe(true);
++    expect((await sGet("state:finanzen", {})).rechnungen.map((x) => x.id)).toEqual(["r-c"]);
++    expect(SERVER[B]).toBeUndefined();
++  });
++  it("« Behalten » : fermée au nom de la personne, rien d'effacé", async () => {
++    await offen({ erledigt: { chat: null, dateien: 3, dateiindex: 3 }, fehler: { tabellen: ["42501"] } });
++    const { halb } = await klaeren(woche(A, B, C));
++    let ok; const k = await geschrieben(async () => { ok = await L.loeschRestBehalten(halb[0], MASTER); });
++    expect([ok, k]).toEqual([true, []]);
++    const e = await eintrag();
++    expect([e.offen, e.ausgang, e.beendetVon, e.sperrt]).toEqual([false, "behalten", "Bank Master", undefined]);
++    expect(L.loeschResteStand()).toEqual([]);
++  });
++});
++
++describe("⑥ « Behalten » ne lève pas la garde du 06.11.", () => {
++  it("Positionen déjà décalées, la Baustelle au plan : une nouvelle suppression reste refusée ; une fois partie, plus rien ne retient", async () => {
++    await offen({ erledigt: { chat: null, dateien: 0, dateiindex: 0, tabellen: 3, speicher: 9 } });
++    const { halb } = await klaeren(woche(A, B, C));
++    await L.loeschRestBehalten(halb[0], MASTER);
++    expect((await eintrag()).sperrt).toBe(true);
++    await expect(K.baustelleSidecarsLoeschen(plan(woche(A, B, C)), { wer: "Bank", drole: "master" })).rejects.toThrow(K.KASKADE_SPEICHER_SCHON_UMGESCHRIEBEN);
++    const frei = K.baustellenLoeschplan(woche(A, C), { baustellen: [A] });
++    await expect(K.baustelleSidecarsLoeschen(frei, { wer: "Bank", drole: "master" })).resolves.toBeTruthy();
++  });
++  it("une fermée qui retient ne tombe pas de l'archive", async () => {
++    await offen({ erledigt: { speicher: 9 } });
++    await J.absichtBeilegen(KID, { ausgang: "behalten", weil: "x", stand: J.kaskadeEintragStand(await eintrag()), sperrt: true });
++    for (let i = 0; i < 25; i += 1) { await J.absichtSchreiben({ art: "probe", ziele: ["n" + i], zweige: ["a"] }); await J.zweigErledigt(J.kaskadeId("probe", ["n" + i]), "a"); await J.absichtSchliessen(J.kaskadeId("probe", ["n" + i])); }
++    expect((await J.sperrendeAbsichten()).map((e) => e.id)).toEqual([KID]);
++  });
++});
++
++describe("⑦ SOURCE — la barre ne porte plus l'avis", () => {
++  const nu = (p) => readFileSync(new URL(p, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
++  it("ni mot, ni bouton, ni reprise ; elle ne fait que demander la relecture, après le chargement", () => {
++    const leiste = nu("../../components/OfflineLeiste.jsx");
++    expect(leiste).not.toMatch(/KASKADE_UNTERBROCHEN|kaskadeHinweis|Wiederaufnahme|Wiederaufnehmen|KaskadeListe/);
++    expect(leiste).toMatch(/setTimeout\(\(\) => \{ loeschResteKlaeren\(\)[\s\S]{0,140}\}, 12000\)/);
++  });
++  it("le règlement n'appelle jamais un effacement", () => {
++    expect(nu("../loeschReste.js")).not.toMatch(/Loeschen\(|Wiederaufnehmen|sSet|\.rpc\(/);
++  });
++  it("« Mein Zwilling » porte la ligne", () => {
++    expect(nu("../../modules/tagesbericht/index.js")).toMatch(/export const MeinZwilling = mitLoeschResten\(/);
++  });
++});
+diff --git a/src/lib/__tests__/n454-die-wiederaufnahme-lief-bei-jedem-seitenaufruf.test.js b/src/lib/__tests__/n454-die-wiederaufnahme-lief-bei-jedem-seitenaufruf.test.js
+index fa7f14d5d72..651ae2fa0e1 100644
+--- a/src/lib/__tests__/n454-die-wiederaufnahme-lief-bei-jedem-seitenaufruf.test.js
++++ b/src/lib/__tests__/n454-die-wiederaufnahme-lief-bei-jedem-seitenaufruf.test.js
+@@ -424,10 +424,11 @@ describe("n°454 · la reprise d'une cascade infermable repartait à chaque ouve
+     const LEISTE = nu(readFileSync(new URL("../../components/OfflineLeiste.jsx", import.meta.url), "utf8"));
+     const effekt = (LEISTE.match(/useEffect\(\(\) => \{\s*if \(modus\(\) !== "team"\) return undefined;[\s\S]*?\}, \[\]\);/) || [""])[0];
+     expect(effekt, "l'effet de montage existe").not.toBe("");
+-    expect(effekt, "il LIT les cascades ouvertes").toMatch(/offeneKaskadenHinweise\(\)/);
++    expect(effekt, "il fait relire les faits, après la fenêtre de chargement (23.12.2026)").toMatch(/loeschResteKlaeren\(\)[\s\S]*?\}, 12000\)/);
+     expect(effekt, "il ne rejoue plus rien").not.toMatch(/Wiederaufnehm|Wiederaufnahme|kaskadenGeste|kaskadenVormerken/);
+     expect(effekt, "le retour du réseau relit l'avis").toMatch(/addEventListener\("online"/);
+-    expect(LEISTE, "la reprise ne part que du bouton de l'avis").toMatch(/onClick=\{\(\) => \{[^}]*kaskadePruefen\(/);
++    expect(LEISTE, "aucune reprise dans la barre").not.toMatch(/Wiederaufnehm/);
++    expect(nu(readFileSync(new URL("../../components/LoeschResteKarte.jsx", import.meta.url), "utf8")), "la reprise ne part que du bouton de la ligne").toMatch(/onClick=\{\(\) => fertigLoeschen\(/);
+ 
+     const MAIN = nu(readFileSync(new URL("../../main.jsx", import.meta.url), "utf8"));
+     expect(MAIN, "la fenêtre de chargement s'ouvre au démarrage").toMatch(/bewaffneLadewache\(\)/);
+diff --git a/src/lib/__tests__/r32-kaskade-nachholen-nur-mit-planrecht.test.js b/src/lib/__tests__/r32-kaskade-nachholen-nur-mit-planrecht.test.js
+index 74e80660a67..6af77bbffa3 100644
+--- a/src/lib/__tests__/r32-kaskade-nachholen-nur-mit-planrecht.test.js
++++ b/src/lib/__tests__/r32-kaskade-nachholen-nur-mit-planrecht.test.js
+@@ -46,8 +46,10 @@ describe("R3.2 · Kaskaden-Journal nur mit Plan-Recht nachspielen", () => {
+     const kern = fs.readFileSync(path.join(process.cwd(), "src/lib/baustelleCascade.js"), "utf8");
+     const hinweise = kern.slice(kern.indexOf("export async function offeneKaskadenHinweise("));
+     expect(hinweise.slice(0, hinweise.indexOf("return (await offeneKaskaden("))).toMatch(/kaskadenNachholenErlaubt\(akteur\)/);
+-    expect(src).toMatch(/aufAkteur\(\(\) => \{ kaskadenLesen\(\); \}\)/);
++    expect(src).toMatch(/aufAkteur\(\(\) => \{ resteLesen\(\); \}\)/);   // 23.12.2026 : la barre fait relire les faits (lib/loeschReste.js), qui passe par la même porte
++    expect(fs.readFileSync(path.join(process.cwd(), "src/lib/loeschReste.js"), "utf8")).toMatch(/for \(const h of await offeneKaskadenHinweise\(akteur\)\)/);
+     expect(src).not.toMatch(/baustelleKaskadenWiederaufnehmen\(/);
+-    expect(src.match(/baustelleKaskadeWiederaufnehmen\(/g)).toHaveLength(1);
++    expect(src).not.toMatch(/baustelleKaskadeWiederaufnehmen\(/);
++    expect(fs.readFileSync(path.join(process.cwd(), "src/components/LoeschResteKarte.jsx"), "utf8").match(/baustelleKaskadeWiederaufnehmen\(/g)).toHaveLength(1);
+   });
+ });
+diff --git a/src/lib/__tests__/r351-kaskade-nachholen-geste.test.js b/src/lib/__tests__/r351-kaskade-nachholen-geste.test.js
+index c3c7d0102e4..e31b1e4f88c 100644
+--- a/src/lib/__tests__/r351-kaskade-nachholen-geste.test.js
++++ b/src/lib/__tests__/r351-kaskade-nachholen-geste.test.js
+@@ -73,7 +73,7 @@ describe("R3.5.1 · Kaskaden-Reprise — seit dem Hotfix 06.11.2026 startet KEIN
+     expect(quelle, "kein Vormerken mehr").not.toMatch(/kaskadenVormerken\(/);
+     expect(quelle, "kein Geste-Horcher mehr").not.toMatch(/kaskadenGeste\(/);
+     expect(quelle, "kein globales pointerdown/keydown mehr").not.toMatch(/addEventListener\("(pointerdown|keydown)"/);
+-    expect(quelle, "die Leiste liest die offenen Kaskaden").toMatch(/offeneKaskadenHinweise\(\)/);
++    expect(quelle, "die Leiste lässt nur die Fakten nachlesen (23.12.2026, lib/loeschReste.js)").toMatch(/loeschResteKlaeren\(\)/);
+   });
+ 
+   // 28.10.2026 — v10.ladewache-echter-geste ⑦ : l'écouteur global d'alors ne
+diff --git a/src/lib/baustelleCascade.js b/src/lib/baustelleCascade.js
+index 2ce1f20f4f0..fb5dba8a31b 100644
+--- a/src/lib/baustelleCascade.js
++++ b/src/lib/baustelleCascade.js
+@@ -29,7 +29,7 @@ import { lnUmnummerierung, lnUmnummerierungText, hatStand as dokumentHatStand }
+ import { zustandSetzen, Z_ARCHIVIERT } from "./dokument/objekt.js";
+ // 05.09.2026 · S33 bord (2) / S77 bord (3) — L'ATOMICITE DE LA CASCADE.
+ import { kaskadeId, absichtSchreiben, zweigErledigt, zweigGescheitert,
+-  absichtSchliessen, kaskadeLaeuftHier, offeneKaskaden, kaskadeLesen, offeneZweige } from "./kaskade-journal.js";
++  absichtSchliessen, kaskadeLaeuftHier, offeneKaskaden, kaskadeLesen, offeneZweige, sperrendeAbsichten } from "./kaskade-journal.js";
+ 
+ export const BAUSTELLE_DELETE_AUDIT_KEY = "state:baustelle_delete_audit";
+ 
+@@ -1070,7 +1070,7 @@ export const KASKADE_CHAT_ANDERS_VERSCHOBEN = "Löschen abgebrochen: In dieser P
+ //  son index (dans le lot) n'a pas suivi. Rien d'autre ne la pose. Seule une intention
+ //  OUVERTE la porte : une fermée a toutes ses branches faites.
+ const chatMarkeVon = (eintrag) => {
+-  if (!eintrag || !eintrag.offen) return null;
++  if (!eintrag || !(eintrag.offen || eintrag.sperrt)) return null;   // 23.12 : « behalten » garde la borne (absichtBeilegen)
+   const f = (eintrag.fehler || {}).chat;
+   return f && f.angaben && f.angaben.verschoben ? f.angaben : null;
+ };
+@@ -1248,7 +1248,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
+   // ------------------------------------------------------------
+   let chatSchonVerschoben = null;
+   if (an("chat") && planTage.length) {
+-    for (const eintrag of await offeneKaskaden()) {
++    for (const eintrag of await retenantDecalage(plan)) {
+       const marke = chatMarkeVon(eintrag);
+       if (!marke) continue;
+       if (eintrag.id === kaskade) {
+@@ -1266,7 +1266,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
+       if (!tage || tage.some((t) => planTage.includes(t))) {
+         const wen = (eintrag.ziele || []).map(clean).filter(Boolean).join(", ");
+         const e = new Error(`${KASKADE_CHAT_ANDERS_VERSCHOBEN}${wen ? ` (${wen})` : ""}. `
+-          + "Erst jenes Löschen abschließen. Es wurde nichts gelöscht.");
++          + `${eintrag.offen ? "Erst jenes Löschen abschließen." : "Solange sie in dieser Planwoche steht, lässt sich hier nichts löschen."} Es wurde nichts gelöscht.`);
+         e.verweigert = true; e.chatMarke = marke; e.kaskade = eintrag.id;
+         throw e;
+       }
+@@ -1285,7 +1285,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
+   //  le geste, lui, ne le retenait pas. Sortie : l'outil d'abandon (lot séparé).
+   // ------------------------------------------------------------
+   if (!wiederaufnahme && !trocken && planTage.length) {
+-    for (const eintrag of await offeneKaskaden(KASKADE_ART_BAUSTELLE)) {
++    for (const eintrag of await retenantDecalage(plan, KASKADE_ART_BAUSTELLE)) {
+       if (!eintrag || !((eintrag.erledigt || {}).speicher || (eintrag.fehler || {}).speicher)) continue;
+       const seine = (eintrag.ziele || []).map(clean).filter(Boolean);
+       const traegt = eintrag.id === kaskade || (seine.length && baustellenLoeschplan(plan.quellWochen || [], { baustellen: seine })
+@@ -2172,7 +2172,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
+   //  la vue du serveur, une LECTURE : `baustelle_loeschen_vorschau`).
+   if (trocken) {
+     const index = fileIds.size ? await sGet(FILEINDEX_KEY, []) : [];
+-    return { trocken: true, kaskade, kaesten: (plan.refs || []).length, zweige: {
++    return { trocken: true, kaskade, kaesten: (plan.refs || []).length, reste: resteDerSpeicher(zuSchreiben, geladen), ungelesen: LESE_KEYS.filter((k) => leseFehlerFuer(k)), zweige: {
+       chat: { verschieben: chatZuege.filter((z) => z.nach).length, leeren: chatZuege.filter((z) => !z.nach).length },
+       dateien: fileIds.size,
+       dateiindex: Array.isArray(index) ? index.filter((z) => fileIds.has(indexZeileId(z))).length : 0,
+@@ -2788,11 +2788,12 @@ export function kaskadeWiederaufnahmeEntscheid(eintrag, plan) {
+   if (!eintrag || !eintrag.offen) return nein(KASKADE_WIEDERAUFNAHME_ZU);
+   if (!(eintrag.ziele || []).map(clean).filter(Boolean).length) return nein(KASKADE_WIEDERAUFNAHME_OHNE_ZIEL);
+   if (!clean(eintrag.planAbdruck)) return nein(`${KASKADE_WIEDERAUFNAHME_OHNE_PLAN}. ${neuLoeschenRat(eintrag)}`);
+-  if (!plan || kaskadePlanAbdruck(plan) !== eintrag.planAbdruck) return nein(`${KASKADE_WIEDERAUFNAHME_PLAN_GEAENDERT}. ${neuLoeschenRat(eintrag, plan)}`);
++  const nurNamen = nurNochNachName(eintrag, plan);   // 23.12 : les Kästen sont partis ET les Positionen ont suivi — plus rien à renuméroter
++  if (!plan || (!nurNamen && kaskadePlanAbdruck(plan) !== eintrag.planAbdruck)) return nein(`${KASKADE_WIEDERAUFNAHME_PLAN_GEAENDERT}. ${neuLoeschenRat(eintrag, plan)}`);
+   const offen = offeneZweige(eintrag);
+   if (!offen.length) return nein(KASKADE_WIEDERAUFNAHME_ZU);
+   const kaesten = (plan.refs || []).length;
+-  if (!kaesten) return { erlaubt: true, grund: null, nurZweige: offen, gesperrt: [], kaesten };
++  if (!kaesten) return { erlaubt: true, grund: null, nurZweige: nurNamen ? KASKADE_ZWEIGE.filter((z) => z === "speicher" || offen.includes(z)) : offen, gesperrt: [], kaesten };
+   // Tour 3 : des Kästen encore planifiés → aucune branche ne se rejoue, `tabellen` comprise.
+   const erledigt = eintrag.erledigt || {}, fehler = eintrag.fehler || {};
+   if (erledigt.speicher || fehler.speicher)
+@@ -2857,12 +2858,12 @@ export async function kaskadeWiederaufnahmeVorschau(id, { weeks = null, akteur =
+       grund: clean(eintrag.grund) || "Baustelle geloescht", drole, wiederaufnahme: true, nurZweige: entscheid.nurZweige, trocken: true });
+     const zeilen = [`${KASKADE_UNTERBROCHEN}: ${(eintrag.ziele || []).join(", ")}`];
+     for (const z of eintrag.zweige || []) {
+-      if ((eintrag.erledigt || {})[z]) zeilen.push(`· ${z}: erledigt`);
++      if ((eintrag.erledigt || {})[z] && !entscheid.nurZweige.includes(z)) zeilen.push(`· ${z}: erledigt`);
+       else if (!entscheid.nurZweige.includes(z)) zeilen.push(`· ${z}: nicht nachgeholt — ${KASKADE_WIEDERAUFNAHME_POSITIONEN}`);
+       else zeilen.push(`· ${z}: ${ZWEIG_TEXT[z] ? ZWEIG_TEXT[z](t.zweige[z]) : "nachholen"}`);
+     }
+     return { id: eintrag.id, erlaubt: true, grund: null, nurZweige: [...entscheid.nurZweige], gesperrt: [...entscheid.gesperrt],
+-      kaesten: entscheid.kaesten, zweige: t.zweige, text: zeilen.join("\n"), marke: vorschauMarke(eintrag, plan, entscheid.nurZweige) };
++      kaesten: entscheid.kaesten, zweige: t.zweige, reste: t.reste, text: zeilen.join("\n"), marke: vorschauMarke(eintrag, plan, entscheid.nurZweige) };
+   } catch (e) { return nein(clean(e && e.message) || "Vorschau nicht möglich"); }
+ }
+ 
+@@ -3211,3 +3212,56 @@ async function kaskadeTabellenProbe(plan) {
+     throw e;
+   }
+ }
++
++// ============================================================
++//  23.12.2026 — UNE SUPPRESSION INTERROMPUE SE JUGE SUR LES FAITS RELUS
++//  (lib/loeschReste.js décide et ferme ; ici : la lecture seule et les gardes).
++// ============================================================
++/** Ce qui retient un geste qui renumérote : les ouvertes, et les « behalten » dont la Baustelle est encore au plan. */
++async function retenantDecalage(plan, art = null) {
++  const zu = (await sperrendeAbsichten(art)).filter((e) => baustellenLoeschplan((plan && plan.quellWochen) || [], { baustellen: (e.ziele || []).map(clean).filter(Boolean) }).refs.length);
++  return [...(await offeneKaskaden(art)), ...zu];
++}
++/** Les Kästen sont partis du plan et le lot a renuméroté : il ne reste que des purges par nom. */
++const nurNochNachName = (eintrag, plan) => !!plan && !(plan.refs || []).length && !!(eintrag.erledigt || {}).speicher && !chatMarkeVon(eintrag);
++// Des RÉCITS (cloches, Verlauf) nomment la Baustelle partie ; ce ne sont pas ses pièces.
++const NUR_BERICHT = new Set(["state:notifv2", "state:notifstatus", "state:eventlog", "state:planungsfaelle", BAUSTELLE_DELETE_AUDIT_KEY]);
++const ohneLeeres = (v) => {
++  if (Array.isArray(v)) return v.map(ohneLeeres);
++  if (!v || typeof v !== "object") return v;
++  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ohneLeeres(x)])
++    .filter(([, x]) => !(x === null || x === undefined || (typeof x === "object" && !Object.keys(x).length))));
++};
++/** Les magasins où la cascade retirerait encore QUELQUE CHOSE (une coquille vide ajoutée n'est pas une pièce). */
++function resteDerSpeicher(zuSchreiben, geladen) {
++  const nurAdressen = (k, v) => (k === "app:stammdaten" ? (v || {}).baustellenAdr || {} : v);
++  return zuSchreiben.filter(([k, neu]) => {
++    if (NUR_BERICHT.has(k)) return false;
++    const alt = geladen.get(k) ?? null, wert = typeof neu === "function" ? neu(alt) : neu;
++    return JSON.stringify(ohneLeeres(nurAdressen(k, alt)) ?? null) !== JSON.stringify(ohneLeeres(nurAdressen(k, wert)) ?? null);
++  }).map(([k]) => k);
++}
++/** Le constat, en LECTURE SEULE : ce qui est encore là d'une suppression interrompue. `gelesen:false` : une source n'a pas
++ *  répondu, on ne conclut rien. Un index de semaines vide ou illisible n'est pas « la Baustelle est partie ». */
++export async function kaskadeRestLage(eintrag, { weeks = null, akteur = verlaufAkteur() } = {}) {
++  const ziele = ((eintrag && eintrag.ziele) || []).map(clean).filter(Boolean);
++  if (!ziele.length) return { gelesen: true, ohneNamen: true };
++  try {
++    const wochen = Array.isArray(weeks) ? weeks.filter(Boolean) : ((await planungRepository.listWeeks()) || []).length ? await wiederaufnahmeWochen(null) : [];
++    if (!wochen.length) return { gelesen: false, grund: "Planwochen nicht gelesen" };
++    const plan = baustellenLoeschplan(wochen, { baustellen: ziele });
++    const kaesten = plan.refs.length, imPlan = [...new Set(plan.refs.map((r) => norm(r.titel)))];
++    const t = await baustelleSidecarsLoeschen(plan, { wer: "Prüfung", drole: clean(akteur && akteur.drole) || null, wiederaufnahme: !kaesten, trocken: true })
++      .catch((e) => { if (!(e && (e.lohnmonate || e.lnUmnummerierung))) throw e;   // un mois clos ou une LN retient l'effacement : compté comme « il en reste », jamais comme « rien »
++        return { trocken: true, ungelesen: [], reste: ["gesperrt"], zweige: { chat: { verschieben: 1, leeren: 0 }, dateien: 1, dateiindex: 1 } }; });
++    if (!t || !t.trocken || t.ungelesen.length) return { gelesen: false, grund: "Speicher nicht gelesen" };
++    let tabellen = "ohne";
++    if (!kaesten && !(DEMO || istGlobalDemo())) {
++      const { supabase } = await import("../supabase.js").catch(() => ({}));
++      if (supabase) for (const nom of ziele) { const l = await tabellenLageNachFehler(supabase, nom); if (l === "unklar") return { gelesen: false, grund: "Server nicht gelesen" }; if (l === "steht" || tabellen === "ohne") tabellen = l; }
++    }
++    return { gelesen: true, kaesten, alleImPlan: ziele.every((z) => imPlan.includes(norm(z))), wochen: [...new Set(plan.refs.map((r) => r.weekTag))],
++      planGleich: !!eintrag.planAbdruck && kaskadePlanAbdruck(plan) === eintrag.planAbdruck, chat: t.zweige.chat.verschieben + t.zweige.chat.leeren,
++      dateien: t.zweige.dateien, dateiindex: t.zweige.dateiindex, speicher: t.reste, tabellen, chatVerschoben: !!chatMarkeVon(eintrag) };
++  } catch (e) { return { gelesen: false, grund: clean(e && e.message) || "nicht gelesen" }; }
++}
+diff --git a/src/lib/kaskade-journal.js b/src/lib/kaskade-journal.js
+index afeb9e877c3..4465deca14b 100644
+--- a/src/lib/kaskade-journal.js
++++ b/src/lib/kaskade-journal.js
+@@ -161,14 +161,14 @@ async function journalSchreiben(wandeln) {
+ /** Range la liste : les ouvertes d'abord (elles sont le sujet), puis les
+  *  KASKADE_JOURNAL_ARCHIV dernières fermées. */
+ const beschneiden = (liste) => {
+-  const offen = liste.filter((e) => e && e.offen);
++  const offen = liste.filter((e) => e && (e.offen || e.sperrt));   // 23.12 : `sperrt` garde la borne contre un second décalage (absichtBeilegen, fin du fichier)
+   // S066-4 — « LES VINGT DERNIERES » SE COMPTAIT PAR POSITION, PAS PAR DATE.
+   // `absichtSchliessen` remplace l'entree EN PLACE (l.275) : une intention
+   // ouverte depuis longtemps, puis fermee, reste a sa vieille place et tombe
+   // du bord au premier rangement — pendant que vingt fermetures plus anciennes
+   // restent. L'archive se range donc par instant de FERMETURE ; ce qui n'en a
+   // pas garde l'ordre d'arrivee, derriere.
+-  const zu = liste.filter((e) => e && !e.offen)
++  const zu = liste.filter((e) => e && !e.offen && !e.sperrt)
+     .map((e, i) => [e, i])
+     .sort((a, b) => {
+       const ta = Date.parse((a[0] && a[0].beendetAm) || "") , tb = Date.parse((b[0] && b[0].beendetAm) || "");
+@@ -510,3 +510,40 @@ function nachAnlage(a, b) {
+   return a[1] - b[1];
+ }
+ export const _beschneidenFuerBank = (liste) => beschneiden(liste);
++
++// ============================================================
++//  23.12.2026 — UNE INTENTION SE BEILEGT PAR UN CONSTAT, JAMAIS PAR FORCE.
++//  `absichtSchliessen` ne ferme que si toutes les branches sont faites : une
++//  suppression interrompue dont il ne reste RIEN à faire (la Baustelle est
++//  partie, ou elle est restée entière) gardait donc son avis pour toujours.
++//  Ici elle se ferme en DISANT son issue : `ausgang` (l'un des trois),
++//  `beendetWeil`, `beendetVon`. Les branches gardent leurs marques telles
++//  quelles : rien n'est déclaré fait qui ne l'est pas, rien n'est effacé.
++//  · `stand` : l'entrée telle qu'elle a été jugée. Si le journal a bougé
++//    entre-temps (un geste vient de repartir), rien ne se ferme.
++//  · `sperrt` : la Baustelle reste au plan alors que des Chats ou des
++//    Positionen sont déjà décalés. L'entrée fermée continue de retenir une
++//    seconde suppression (incident du 06.11.) et ne tombe pas de l'archive.
++// ============================================================
++export const KASKADE_AUSGAENGE = Object.freeze(["erledigt", "bleibt", "behalten"]);
++/** L'empreinte d'une entrée jugée. */
++export const kaskadeEintragStand = (e) => JSON.stringify([e && e.id, !!(e && e.offen), (e && e.versuche) || 0, (e && e.letzterVersuchAm) || null,
++  +(e && e.wiederaufnahmen) || 0, (e && e.zweige) || [], (e && e.erledigt) || {}, (e && e.fehler) || {}]);
++export async function absichtBeilegen(id, { ausgang = null, weil = null, wer = null, stand = null, sperrt = false } = {}) {
++  const kid = clean(id);
++  if (!kid || !KASKADE_AUSGAENGE.includes(ausgang) || !clean(weil) || !stand) return null;
++  const jetzt = new Date().toISOString();
++  return journalSchreiben((alt) => {
++    const vorhanden = alt.find((e) => e && e.id === kid && e.offen) || null;
++    if (!vorhanden || kaskadeEintragStand(vorhanden) !== stand) return [null, null];
++    const eintrag = { ...vorhanden, offen: false, beendetAm: jetzt, ausgang, beendetWeil: clean(weil), beendetVon: clean(wer) || null, ...(sperrt ? { sperrt: true } : {}) };
++    return [beschneiden(alt.map((e) => (e === vorhanden ? eintrag : e))), eintrag];
++  });
++}
++/** Les fermées qui retiennent encore (`sperrt`), sous leur id d'origine. */
++export async function sperrendeAbsichten(art = null) {
++  const a = clean(art);
++  return (await journalListe()).filter((e) => e && !e.offen && e.sperrt && (!a || e.art === a)).map((e) => ({ ...e, id: e.archivVon || e.id }));
++}
++/** Un geste de cette page joue-t-il cette cascade en ce moment ? */
++export const kaskadeLaeuftGerade = (id, jetzt = Date.now()) => { const t = hierLaufend.get(clean(id)); return t != null && t <= jetzt && jetzt - t < HIER_LAUFEND_MAX_MS; };
+diff --git a/src/lib/loeschReste.js b/src/lib/loeschReste.js
+new file mode 100644
+index 00000000000..750c10407d8
+--- /dev/null
++++ b/src/lib/loeschReste.js
+@@ -0,0 +1,107 @@
++// ============================================================
++//  23.12.2026 — UNE SUPPRESSION INTERROMPUE NE RESTE PLUS EN BANDEAU.
++//  Ordre du Chef : « Tt ces erreurs ne doivent plus etre ». Le bandeau
++//  « Löschung unterbrochen – prüfen » demandait à une personne de relire ce
++//  que l'app sait relire seule, et il ne se fermait jamais.
++//
++//  Trois issues, d'après les FAITS (`kaskadeRestLage`, lecture seule) :
++//   · erledigt — la Baustelle n'est plus au plan ni dans les tables, aucune
++//     de ses pièces ne reste : l'entrée se ferme ;
++//   · bleibt   — elle est au plan et RIEN n'a été touché : l'entrée se ferme ;
++//   · halb     — vraiment à moitié : une ligne pour l'Administrator
++//     (components/LoeschResteKarte.jsx), « Fertig löschen » ou « Behalten ».
++//  Une source qui n'a pas répondu : rien n'est conclu, on relit plus tard.
++//  JAMAIS un effacement d'ici (incident du 06.11. : les Kästen suivants
++//  avaient glissé). « bleibt » exige donc que rien n'ait bougé : si des Chats
++//  ou des Positionen sont décalés, fermer seul lèverait la garde qui empêche
++//  de décaler une seconde fois.
++// ============================================================
++import { KASKADE_CHAT_UNSICHER, kaskadeRestLage, offeneKaskadenHinweise } from "./baustelleCascade.js";
++import { absichtBeilegen, kaskadeEintragStand, kaskadeLaeuftGerade, kaskadeLesen } from "./kaskade-journal.js";
++import { logEreignis, verlaufAkteur } from "./verlauf.js";
++import { clean } from "./format.js";
++
++/** Un autre appareil efface peut-être encore : on ne juge pas une suppression de moins d'un quart d'heure. */
++export const LOESCHREST_RUHE_MS = 15 * 60 * 1000;
++export const WEIL_ERLEDIGT = "Die Baustelle ist aus Planung und Tabellen entfernt, es ist nichts mehr von ihr übrig.";
++export const WEIL_BLEIBT = "Nicht gelöscht, die Baustelle bleibt. Sie steht vollständig in der Planung, es wurde nichts verändert.";
++
++/** Rien n'est parti par cette branche : sa marque le dit (0), sinon il n'y avait rien à y prendre. */
++const unberuehrt = (marke, jetztNoch) => (marke && typeof marke.ergebnis === "number" ? marke.ergebnis === 0 : !jetztNoch);
++
++/** Le jugement, PUR : `erledigt`, `bleibt`, `halb` ou `null` (on ne sait pas). `warum` nomme ce qui est à moitié. */
++export function loeschRestUrteil(eintrag, lage) {
++  if (!eintrag || !eintrag.offen || !lage || !lage.gelesen) return { urteil: null, warum: null };
++  if (lage.ohneNamen) return { urteil: "halb", warum: "name" };
++  const da = eintrag.erledigt || {}, fiel = eintrag.fehler || {};
++  if (!lage.kaesten) {
++    // Kästen partis sans que le lot ait renuméroté : les heures de la ligne suivante peuvent être restées à l'ancienne place.
++    if (!da.speicher && !lage.planGleich) return { urteil: "halb", warum: "positionen" };
++    if (lage.chatVerschoben) return { urteil: "halb", warum: "positionen" };
++    const rest = lage.tabellen === "steht" || lage.speicher.length || lage.dateien || lage.dateiindex;
++    return rest ? { urteil: "halb", warum: "reste" } : { urteil: "erledigt", warum: null };
++  }
++  if (lage.chatVerschoben || da.speicher || fiel.speicher) return { urteil: "halb", warum: "positionen" };
++  const tl = (fiel.tabellen || {}).angaben;
++  const tabellenZu = !da.tabellen && !(tl && ((tl.geloescht || []).length || (tl.unklar || []).length));
++  // Une branche sans marque a pu être coupée au milieu : elle n'est intacte que s'il n'y avait rien à y retirer.
++  const chatZu = !!da.chat || !lage.chat || clean((fiel.chat || {}).grund).startsWith(KASKADE_CHAT_UNSICHER);
++  const ordnerZu = ["dateien", "dateiindex"].every((z) => unberuehrt(da[z], lage[z]));
++  const einName = (eintrag.ziele || []).length === 1 || !!fiel.tabellen;
++  return lage.alleImPlan && tabellenZu && chatZu && ordnerZu && einName ? { urteil: "bleibt", warum: null } : { urteil: "halb", warum: "stuecke" };
++}
++
++/** Le Kasten est resté alors que des Chats ou des Positionen ont bougé : la garde doit survivre à « Behalten ». */
++const haeltFest = (eintrag, lage) => !!(lage && lage.kaesten && ((eintrag.erledigt || {}).speicher || (eintrag.fehler || {}).speicher || lage.chatVerschoben));
++
++async function beilegen(eintrag, { ausgang, weil, akteur, vonSelbst, sperrt = false }) {
++  const wer = vonSelbst ? "JOSAN" : clean(akteur && akteur.name) || "System";
++  const zu = await absichtBeilegen(eintrag.id, { ausgang, weil, wer, stand: kaskadeEintragStand(eintrag), sperrt });
++  if (!zu) return null;
++  try {
++    await logEreignis({ domaene: "planung", aktion: "kaskade_geklaert", akteur: wer, rolle: clean(akteur && akteur.drole) || null, ref: eintrag.id,
++      vorher: "unterbrochen", nachher: ausgang === "erledigt" ? "erledigt" : "Baustelle bleibt", grund: weil,
++      details: { kaskade: eintrag.id, ziele: [...(eintrag.ziele || [])], vonSelbst: !!vonSelbst, begonnenAm: eintrag.begonnenAm || null } });
++  } catch { /* la trace ne défait pas le constat */ }
++  return zu;
++}
++
++// --- ce que la carte montre (une mémoire de page, pas un magasin) ---
++let stand = [];
++const horcher = new Set();
++export const loeschResteStand = () => stand;
++export const aufLoeschReste = (fn) => { horcher.add(fn); return () => horcher.delete(fn); };
++const melde = (neu) => { if (!neu.length && !stand.length) return; stand = neu; horcher.forEach((f) => f()); };
++
++let imFlug = null;
++/** Relit les suppressions ouvertes et règle ce que les faits règlent. Sans entrée ouverte : aucune semaine n'est lue. */
++export function loeschResteKlaeren(optionen = {}) {
++  if (!imFlug) imFlug = klaeren(optionen).finally(() => { imFlug = null; });
++  return imFlug;
++}
++async function klaeren({ akteur = verlaufAkteur(), weeks = null, jetzt = Date.now(), nurLesen = false } = {}) {
++  const raus = { erledigt: [], bleibt: [], halb: [], ungeprueft: [] };
++  for (const h of await offeneKaskadenHinweise(akteur)) {   // le droit d'abord : plan ET « Baustelle überall löschen »
++    const eintrag = await kaskadeLesen(h.id);
++    if (!eintrag || !eintrag.offen) continue;
++    const letzter = Date.parse(eintrag.letzterVersuchAm || eintrag.begonnenAm || "");
++    if (kaskadeLaeuftGerade(h.id, jetzt) || (Number.isFinite(letzter) && jetzt - letzter < LOESCHREST_RUHE_MS && letzter <= jetzt)) { raus.ungeprueft.push({ id: h.id, grund: "läuft vielleicht noch" }); continue; }
++    const lage = await kaskadeRestLage(eintrag, { weeks, akteur });
++    const { urteil, warum } = loeschRestUrteil(eintrag, lage);
++    if (!urteil) { raus.ungeprueft.push({ id: h.id, grund: lage.grund || null }); continue; }
++    if (urteil === "halb") { raus.halb.push({ id: h.id, eintrag, lage, warum, geprueftAm: new Date(jetzt).toISOString() }); continue; }
++    if (nurLesen) continue;
++    if (await beilegen(eintrag, { ausgang: urteil, weil: urteil === "erledigt" ? WEIL_ERLEDIGT : WEIL_BLEIBT, akteur, vonSelbst: true })) raus[urteil].push(h.id);
++  }
++  melde(raus.halb);
++  return raus;
++}
++
++/** « Behalten » : rien ne s'efface, l'entrée se ferme au nom de la personne. */
++export async function loeschRestBehalten(rest, akteur = verlaufAkteur()) {
++  const erlaubt = (await offeneKaskadenHinweise(akteur)).some((h) => h.id === rest.id);
++  const zu = erlaubt ? await beilegen(rest.eintrag, { ausgang: "behalten", weil: "Behalten: es wird nichts weiter gelöscht.", akteur, vonSelbst: false, sperrt: haeltFest(rest.eintrag, rest.lage) }) : null;
++  if (zu) melde(stand.filter((x) => x.id !== rest.id));
++  return !!zu;
++}
++export const _loeschResteVergessen = () => { stand = []; imFlug = null; };
+diff --git a/src/lib/loeschResteText.js b/src/lib/loeschResteText.js
+new file mode 100644
+index 00000000000..ebef641b6eb
+--- /dev/null
++++ b/src/lib/loeschResteText.js
+@@ -0,0 +1,54 @@
++// 23.12.2026 — les sept réponses d'une suppression à moitié faite (INFO-STANDARD : was, wen, seit wann, warum, Folge, was tun
++//  und wer, woher). PUR : tout vient du constat (lib/loeschReste.js). Une réponse absente se dit, jamais une case vide.
++import { tt } from "../i18n.js";
++import { klartextBreit } from "./klartextBreit.js";
++
++const mz = (n, eins, viele) => `${n} ${tt(n === 1 ? eins : viele)}`;
++const FOLGE = {
++  positionen: ["In dieser Planwoche können Chats und Stunden in der falschen Zeile stehen", "Chats oder Stunden der Zeilen darunter können in der falschen Zeile stehen. Ohne Entscheidung lässt sich in dieser Planwoche nichts löschen."],
++  reste: ["Teile von ihr stehen noch in Listen und Summen", "Was noch da ist, zählt weiter in Listen und Summen mit, obwohl die Baustelle nicht mehr geplant ist."],
++  stuecke: ["Ihr fehlen vielleicht Chats oder Dateien", "Die Baustelle steht noch in der Planung, aber Chats oder Dateien von ihr können schon fehlen."],
++  name: ["Die App weiß nicht, welche Baustelle gemeint war", "Der Name wurde damals nicht mitgespeichert. Die App kann nicht nachsehen, was noch da ist."],
++};
++const RAT = {
++  positionen: "Erst die Zeilen dieser Planwoche ansehen: stimmen Stunden und Chats, dann „Behalten“.",
++  reste: "„Fertig löschen“ zeigt zuerst, was noch gelöscht wird. „Behalten“ lässt alles, wie es ist.",
++  stuecke: "Soll sie weg, in der Einsatzplanung neu löschen. Soll sie bleiben, „Behalten“.",
++  name: "„Behalten“ schließt die Zeile, es wird nichts gelöscht.",
++};
++
++/** Le motif noté au journal, sans code du serveur : « 42501 … » n'aide personne. */
++const grundText = (roh) => klartextBreit(tt(String(roh || "").replace(/^\s*[0-9A-Z]{5}\b[\s:·-]*/, ""))).trim() || tt("Der Server hat das Löschen abgelehnt.");
++
++export function loeschRestAntworten({ eintrag = {}, lage = {}, warum = "stuecke", geprueftAm = null } = {}, zeit = String) {
++  const name = (eintrag.ziele || []).join(", ") || tt("Name nicht gespeichert");
++  const [kurz, lang] = FOLGE[warum] || FOLGE.stuecke;
++  const wo = [lage.kaesten ? `${mz(lage.kaesten, "Zeile in der Planung", "Zeilen in der Planung")}${(lage.wochen || []).length ? ` (${lage.wochen.slice(0, 2).join(", ")}${lage.wochen.length > 2 ? `, ${tt("und")} ${lage.wochen.length - 2} ${tt("weitere")}` : ""})` : ""}` : "",
++    lage.tabellen === "steht" ? tt("Einträge in den Tabellen") : "", !lage.kaesten && lage.dateien ? mz(lage.dateien, "Datei", "Dateien") : "",
++    !lage.kaesten && (lage.speicher || []).length ? mz(lage.speicher.length, "Liste nennt sie noch", "Listen nennen sie noch") : ""].filter(Boolean);
++  const grund = Object.values(eintrag.fehler || {}).map((f) => f && f.grund).filter(Boolean)[0];
++  return {
++    name, rat: tt(RAT[warum] || RAT.stuecke), was: `${name}: ${tt("Löschen wurde nicht fertig")}`, seit: eintrag.begonnenAm ? zeit(eintrag.begonnenAm) : tt("Zeit nicht gespeichert"), folgeKurz: tt(kurz), folge: tt(lang),
++    zeilen: [
++      [tt("Noch da"), wo.length ? wo.join(" · ") : tt("nichts gefunden")],
++      [tt("Begonnen"), `${eintrag.begonnenAm ? zeit(eintrag.begonnenAm) : tt("Zeit nicht gespeichert")} · ${eintrag.wer || tt("Name nicht gespeichert")}`],
++      [tt("Warum"), grund ? grundText(grund) : tt("Verbindung oder Fenster ging zu, bevor alles gelöscht war.")],
++      [tt("Folge"), tt(lang)],
++      [tt("Was tun"), `${tt(RAT[warum] || RAT.stuecke)} ${tt("Dran: Administrator.")}`],
++      [tt("Woher"), `${tt("aus dem Löschprotokoll")}${geprueftAm ? `, ${tt("nachgesehen")} ${zeit(geprueftAm)}` : ""}`],
++    ],
++  };
++}
++
++/** L'aperçu de « Fertig löschen » en mots simples : ce qui part encore, compté. */
++export function loeschRestVorschauText(v) {
++  const z = (v && v.zweige) || {}, dran = new Set((v && v.nurZweige) || []), chat = z.chat || {}, tab = z.tabellen || {};
++  const zeilen = [
++    dran.has("chat") && chat.leeren ? mz(chat.leeren, "Chat-Verlauf", "Chat-Verläufe") : "",
++    dran.has("dateien") && z.dateien ? mz(z.dateien, "Datei", "Dateien") : "",
++    dran.has("speicher") && ((v && v.reste) || []).length ? mz(v.reste.length, "Liste, in der sie noch steht", "Listen, in denen sie noch steht") : "",
++    dran.has("glocke") && (z.glocke || {}).zurueckziehen ? mz(z.glocke.zurueckziehen, "Benachrichtigung", "Benachrichtigungen") : "",
++    dran.has("tabellen") ? (tab.gelesen && !tab.verweigert ? (tab.zeilen ? mz(tab.zeilen, "Eintrag in den Tabellen", "Einträge in den Tabellen") : "") : tt("Einträge in den Tabellen: nicht gelesen")) : "",
++  ].filter(Boolean);
++  return zeilen.length ? zeilen.map((x) => `· ${x}`).join("\n") : tt("Es ist nichts mehr übrig. Nur der Vorgang wird geschlossen.");
++}
+diff --git a/src/modules/tagesbericht/index.js b/src/modules/tagesbericht/index.js
+index 233077b3acb..2f6bc47acd9 100644
+--- a/src/modules/tagesbericht/index.js
++++ b/src/modules/tagesbericht/index.js
+@@ -12,10 +12,10 @@
+ import * as meinModul from "./components/MeinTagesbericht.jsx";
+ import * as teamModul from "./components/TagesberichteTeam.jsx";
+ import * as schalterModul from "./schalter.js";
+-import MeinZwillingSchirm from "./components/MeinZwilling.jsx"; import { mitGemeinsamerListe, gemeinsamOffen } from "../zwillingRegler/conceptReste/EinZustand.jsx"; import { mitPlanspiel } from "../planspiel1215/host/PlanspielTor.jsx"; import { mitV2Mz } from "../v2/ansicht/mz/host.jsx"; import { mitAudit104 } from "../v2/audit104/HeuteZuerst.jsx"; import { useV2Verdikte } from "../v2/anschluss/EchtAnsicht.jsx"; import { tagesberichtRepository } from "./repository.js"; import { zustandAn, zustandStand, zustandAbonnieren, zustandVersion } from "../zwillingZustand/zustand.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { codeVorladenPlanen } from "../planspiel1215/host/codeVorladen1219.js"; codeVorladenPlanen(); import { rueckgabeTorSetzen } from "../v2/a53/rueckgabeLesen.js"; import { gemeinsamMeine } from "../zwillingRegler/conceptReste/gemeinsamFilter.js"; import { zieleQuelleLesen } from "./zieleQuelle.js";   // Z1 C-reste (13.12) R3 : zwilling:concept_reste_1213 (AUS : la vue d'hier) · Planspiel 1215 : concept:planspiel_1215 (AUS : la vue d'hier) · VITESSE 4 : perf:planspiel_vorladen_1219 (AUS : rien de planifié)
++import MeinZwillingSchirm from "./components/MeinZwilling.jsx"; import { mitLoeschResten } from "../../components/mitLoeschResten.js"; import { mitGemeinsamerListe, gemeinsamOffen } from "../zwillingRegler/conceptReste/EinZustand.jsx"; import { mitPlanspiel } from "../planspiel1215/host/PlanspielTor.jsx"; import { mitV2Mz } from "../v2/ansicht/mz/host.jsx"; import { mitAudit104 } from "../v2/audit104/HeuteZuerst.jsx"; import { useV2Verdikte } from "../v2/anschluss/EchtAnsicht.jsx"; import { tagesberichtRepository } from "./repository.js"; import { zustandAn, zustandStand, zustandAbonnieren, zustandVersion } from "../zwillingZustand/zustand.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { codeVorladenPlanen } from "../planspiel1215/host/codeVorladen1219.js"; codeVorladenPlanen(); import { rueckgabeTorSetzen } from "../v2/a53/rueckgabeLesen.js"; import { gemeinsamMeine } from "../zwillingRegler/conceptReste/gemeinsamFilter.js"; import { zieleQuelleLesen } from "./zieleQuelle.js";   // Z1 C-reste (13.12) R3 : zwilling:concept_reste_1213 (AUS : la vue d'hier) · Planspiel 1215 : concept:planspiel_1215 (AUS : la vue d'hier) · VITESSE 4 : perf:planspiel_vorladen_1219 (AUS : rien de planifié)
+ 
+ export const MeinTagesbericht = meinModul.MeinTagesbericht || meinModul.default;
+ export const TagesberichteTeam = teamModul.TagesberichteTeam || teamModul.default;
+-export const MeinZwilling = mitPlanspiel(mitGemeinsamerListe(mitAudit104(mitV2Mz(MeinZwillingSchirm, () => tagesberichtRepository.meinZwillingLesen(), { liste: () => (conceptResteAn() && zustandAn() ? gemeinsamMeine(gemeinsamOffen(zustandStand())) : null), abonnieren: zustandAbonnieren, version: zustandVersion }), { lesen: () => tagesberichtRepository.meinZwillingLesen(), zieleLesen: zieleQuelleLesen, gemeinsamQuelle: { liste: () => (conceptResteAn() && zustandAn() ? gemeinsamMeine(gemeinsamOffen(zustandStand())) : null) }, useVerdikte: useV2Verdikte }))); rueckgabeTorSetzen({ rpc: async (n, a) => { const { supabase } = await import("../../supabase.js"); const { data, error } = await supabase.rpc(n, a); return error || data == null ? { fehler: true } : data; }, konto: async () => { const { supabase } = await import("../../supabase.js"); const s = await supabase.auth.getSession(); return (s && s.data && s.data.session && s.data.session.user && s.data.session.user.id) || ""; } });   // A53-3 : la porte des décisions du retour, posée hors v2 (AUS : jamais appelée) · V2-MZ : concept:v2_ecran_mz_1217 (AUS : l'écran d'hier ; MeinZwilling.jsx à l'octet) · « Heute zuerst » : concept:v2_audit_10_4_1219 (AUS : l'élément d'hier, rien n'est lu ; koordination chargée à la demande)
++export const MeinZwilling = mitLoeschResten(mitPlanspiel(mitGemeinsamerListe(mitAudit104(mitV2Mz(MeinZwillingSchirm, () => tagesberichtRepository.meinZwillingLesen(), { liste: () => (conceptResteAn() && zustandAn() ? gemeinsamMeine(gemeinsamOffen(zustandStand())) : null), abonnieren: zustandAbonnieren, version: zustandVersion }), { lesen: () => tagesberichtRepository.meinZwillingLesen(), zieleLesen: zieleQuelleLesen, gemeinsamQuelle: { liste: () => (conceptResteAn() && zustandAn() ? gemeinsamMeine(gemeinsamOffen(zustandStand())) : null) }, useVerdikte: useV2Verdikte })))); rueckgabeTorSetzen({ rpc: async (n, a) => { const { supabase } = await import("../../supabase.js"); const { data, error } = await supabase.rpc(n, a); return error || data == null ? { fehler: true } : data; }, konto: async () => { const { supabase } = await import("../../supabase.js"); const s = await supabase.auth.getSession(); return (s && s.data && s.data.session && s.data.session.user && s.data.session.user.id) || ""; } });   // A53-3 : la porte des décisions du retour, posée hors v2 (AUS : jamais appelée) · V2-MZ : concept:v2_ecran_mz_1217 (AUS : l'écran d'hier ; MeinZwilling.jsx à l'octet) · « Heute zuerst » : concept:v2_audit_10_4_1219 (AUS : l'élément d'hier, rien n'est lu ; koordination chargée à la demande)
+ export * from "./schalter.js";
+ export const schalter = schalterModul;
+diff --git a/src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx b/src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx
+index 716b678f959..73e14034a12 100644
+--- a/src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx
++++ b/src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx
+@@ -278,7 +278,8 @@ describe("⑥ gardes", () => {
+     const i = "src/modules/tagesbericht/index.js";
+     const neu = lies(i).split("\n"), vor = alt(i).split("\n");
+     expect(neu.length).toBe(vor.length);
+-    const ohneHz = (z) => z.replaceAll("gemeinsamMeine(gemeinsamOffen(zustandStand()))", "gemeinsamOffen(zustandStand())").replace(' import { gemeinsamMeine } from "../zwillingRegler/conceptReste/gemeinsamFilter.js";', "").replace(' import { zieleQuelleLesen } from "./zieleQuelle.js";', "").replace(' import { mitAudit104 } from "../v2/audit104/HeuteZuerst.jsx"; import { useV2Verdikte } from "../v2/anschluss/EchtAnsicht.jsx";', "")   // RACCORD (19.12) : « Heute zuerst » (concept:v2_audit_10_4_1219)
++    const ohneHz = (z) => z.replace(' import { mitLoeschResten } from "../../components/mitLoeschResten.js";', "").replace("mitLoeschResten(mitPlanspiel(", "mitPlanspiel(").replace("useV2Verdikte })))); rueck", "useV2Verdikte }))); rueck")   // 23.12.2026 : la ligne « Nicht fertig gelöscht »
++      .replaceAll("gemeinsamMeine(gemeinsamOffen(zustandStand()))", "gemeinsamOffen(zustandStand())").replace(' import { gemeinsamMeine } from "../zwillingRegler/conceptReste/gemeinsamFilter.js";', "").replace(' import { zieleQuelleLesen } from "./zieleQuelle.js";', "").replace(' import { mitAudit104 } from "../v2/audit104/HeuteZuerst.jsx"; import { useV2Verdikte } from "../v2/anschluss/EchtAnsicht.jsx";', "")   // RACCORD (19.12) : « Heute zuerst » (concept:v2_audit_10_4_1219)
+       .replace("mitAudit104(mitV2Mz(", "mitV2Mz(")
+       .replace(', { lesen: () => tagesberichtRepository.meinZwillingLesen(), zieleLesen: zieleQuelleLesen, gemeinsamQuelle: { liste: () => (conceptResteAn() && zustandAn() ? gemeinsamOffen(zustandStand()) : null) }, useVerdikte: useV2Verdikte })', "")
+       .replace(" · « Heute zuerst » : concept:v2_audit_10_4_1219 (AUS : l'élément d'hier, rien n'est lu ; koordination chargée à la demande)", "").replace(' import { codeVorladenPlanen } from "../planspiel1215/host/codeVorladen1219.js"; codeVorladenPlanen();', "").replace(" · VITESSE 4 : perf:planspiel_vorladen_1219 (AUS : rien de planifié)", "")   // SELBST (19.12) : VITESSE 4, perf:planspiel_vorladen_1219
+diff --git a/src/modules/verlauf/aktionen.js b/src/modules/verlauf/aktionen.js
+index dba2b3ade82..7f1c9fc6def 100644
+--- a/src/modules/verlauf/aktionen.js
++++ b/src/modules/verlauf/aktionen.js
+@@ -303,7 +303,7 @@ export const AKTION_LABEL = {
+   baustellen_qr_entzogen: "Ausgabe-QR-Code der Baustelle gesperrt",
+   // 05.09.2026, S33 bord (2) : une cascade interrompue par une coupure est
+   // reprise au demarrage suivant — la reprise est un acte, elle a son nom.
+-  kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen",
++  kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen", kaskade_geklaert: "Unterbrochenes Löschen geklärt",
+   // 06.11.2026 · hotfix des cascades (baustelleCascade.js, kaskadeVerweigern) : la reprise
+   // d'une cascade refusée (droit, ou cascade ouverte qui ne repart jamais seule) est un acte.
+   kaskade_wiederaufnahme_verweigert: "Wiederaufnahme der Kaskade verweigert",
+diff --git a/src/modules/verwaltung/__tests__/vw05-austritt-kaskade-journal.test.js b/src/modules/verwaltung/__tests__/vw05-austritt-kaskade-journal.test.js
+index bb8e520aa8b..e36b6706c9e 100644
+--- a/src/modules/verwaltung/__tests__/vw05-austritt-kaskade-journal.test.js
++++ b/src/modules/verwaltung/__tests__/vw05-austritt-kaskade-journal.test.js
+@@ -185,7 +185,7 @@ describe("③b JOUÉ : une LECTURE pas sûre est une branche NON FAITE, pas une
+ 
+ describe("④ la moitié qui n'est pas à moi, nommée et mesurée", () => {
+   it("la reprise ne s'arme que pour les chantiers — le retrait attend son appairage", () => {
+-    expect(LEISTE, "l'arme existante").toContain("baustelleKaskadeWiederaufnehmen");
++    expect(LEISTE, "l'arme existante : relire les faits (23.12.2026)").toContain("loeschResteKlaeren");
+     expect(LEISTE, "et rien pour le retrait : c'est la moitié à appairer")
+       .not.toContain("verwaltungKaskadenWiederaufnehmen");
+     expect(LEISTE, "et ce fichier n'a pas été touché").not.toContain("mitarbeiter_entfernt");
+diff --git a/src/modules/zwillingRegler/__tests__/concept-reste-1213-rest.test.jsx b/src/modules/zwillingRegler/__tests__/concept-reste-1213-rest.test.jsx
+index ea0b7eed076..bc92163ed1b 100644
+--- a/src/modules/zwillingRegler/__tests__/concept-reste-1213-rest.test.jsx
++++ b/src/modules/zwillingRegler/__tests__/concept-reste-1213-rest.test.jsx
+@@ -170,7 +170,8 @@ describe("R3 — un seul état : Mein Zwilling et le Netz-Cockpit lisent aussi l
+     const T = await import("../../tagesbericht/index.js");
+     // 15.12 · concept:planspiel_1215 (montage accepté par REPRISE) : mitPlanspiel enveloppe MeinZwillingEinZustand ; clé AUS,
+     //  l'écran est celui d'hier à l'octet (banc O6 planspiel-1215-aus). L'enveloppe nomme ce qu'elle enveloppe.
+-    expect(T.MeinZwilling.name).toBe("MeinZwillingMitPlanspiel");
++    expect(T.MeinZwilling.name).toBe("MeinZwillingMitLoeschResten");   // 23.12 : la ligne « Nicht fertig gelöscht » (vide : rien) enveloppe le Planspiel
++    expect(src("tagesbericht/index.js")).toMatch(/export const MeinZwilling = mitLoeschResten\(mitPlanspiel\(mitGemeinsamerListe\(/);
+   });
+   it("Netz-Cockpit : « rien n'attend » seulement si la file unique est vide aussi", async () => {
+     await lade(true);
+-- 
+2.43.0
+

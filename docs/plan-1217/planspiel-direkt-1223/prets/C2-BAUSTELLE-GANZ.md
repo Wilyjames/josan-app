@@ -78,3 +78,74 @@ Demande et LV, Nachtrag jusqu'à genehmigt, Bedarf, Wochenplan, équipe, Fahrt, 
 
 ## Reste à jouer
 Rien de prévu sur la chaîne d'une Baustelle ; la Verwaltung est jouée (AU, preuve renouvelée, contrôle).
+
+## Bandeau « Löschung unterbrochen – prüfen » (23.12., lot seul, sans clé)
+Patch : `prets/c2-kein-loeschband-eb3640bce1d.patch`, parent `reprise/c2-h97c-1223` @ 3fa9753750d (`git am` vérifié : même arbre).
+
+| Cas, relu dans le plan, les listes et les tables | Avant | Après |
+|---|---|---|
+| Partie partout | bandeau jusqu'à une main humaine | fermée seule « erledigt », une ligne au Verlauf |
+| Restée entière | bandeau, « Prüfen » refusait | fermée seule « nicht gelöscht, die Baustelle bleibt », une ligne au Verlauf |
+| À moitié | bandeau pour Administrator et GF | une ligne calme pour l'Administrator, dans « Mein Zwilling », sept réponses, « Fertig löschen » ou « Behalten » |
+| Une source n'a pas répondu | — | rien n'est conclu, relu à l'ouverture suivante ; aucun message |
+
+Décisions prises :
+- Jamais un effacement tout seul. Une suppression de moins de 15 minutes n'est pas jugée : un autre appareil efface peut-être encore.
+- Si des Chats ou des heures ont déjà été décalés, l'entrée n'est **pas** fermée seule, même si la Baustelle est encore au plan : c'est elle qui empêche un second décalage (06.11.). « Behalten » la ferme et garde cette borne tant que la Baustelle est au plan. **À savoir si tu fermes les sept de préproduction à la main.**
+- « Fertig löschen » ne marche que si la Baustelle est déjà hors du plan ; sinon l'écran dit quoi faire. Avant, il refusait toujours dans ce cas.
+- La clé `ui:kaskade_leiste_kompakt` n'est plus lue ; le repli de l'ancien bandeau et ses deux bancs sont retirés avec lui.
+
+Preuves : `loeschreste-fakten-1223` 20/20 ; 353 verts sur les bancs touchés ; joué dans l'app montée avec les vraies fonctions du serveur, 1440 et 390 (quatre entrées : deux réglées seules, deux en ligne, les deux gestes faits). Berlin pas encore passé. Deux rouges de la base h97c vus au passage : `app-kopplung` (empreinte d'AuthGate.jsx) et `beiseite-verweigert-ui-angebot` (ligne de notifications/hooks.js).
+
+## La barre du haut, message par message (point 3)
+Dans `c2/baustelle-ganz-1223`, déjà réunie avec h97c. Fermée, la barre fait 2,5 rem, soit 40 px mesurés à 1440 et à 390.
+
+| Message | Quand, et est-ce vrai ? | Se règle seul ? | Avant | Après |
+|---|---|---|---|---|
+| Löschung unterbrochen | suppression coupée ; souvent faux, il n'y avait plus rien à faire | oui, sauf à moitié faite | toujours là | parti (lot ci-dessus) |
+| Eingabe vom Server abgelehnt | refus de droit ; vrai | non, la saisie serait perdue | plusieurs lignes | une ligne, **la première** ; « Kopieren » et « Verstanden » visibles |
+| Eingabe konnte nicht gesendet werden | refus au rejeu ; vrai | seulement si la cause disparaît | plusieurs lignes | une ligne, « Erneut versuchen » visible |
+| Plan-Woche nicht übernommen | semaine rejouée non prise ; vrai | non | plusieurs lignes | une ligne, gestes sous « Mehr » |
+| Quelle fehlt | lecture tombée en ligne ; vrai | oui, l'app relit déjà seule | ne le disait pas | une ligne, elle le dit |
+| Keine Verbindung zum Server | plan servi par l'appareil ; vrai | oui | une ligne | une ligne, la dernière |
+| Eingeschränkte Sicht | le droit du profil ; vrai, mais permanent et sans geste | non, ce n'est pas un défaut | toujours là | **plus de barre** |
+| Kein Netz / Netz antwortet nicht | hors ligne ; vrai | oui | jusqu'à 99 px au téléphone | une ligne |
+
+- Avant, plusieurs barres s'empilaient. Maintenant une seule paraît, la plus grave ; la suivante vient quand elle est réglée.
+- **À relire** : enlever « Eingeschränkte Sicht » revient sur une décision d'octobre (K4). Si tu veux la garder, dis-le, je la remets en dernière.
+- Bancs adaptés parce que la règle change : `quelle-fehlt-lesematrix`, `quelle-fehlt-recht`, `beiseite-verweigert-ui-angebot`, `dark-inline-styles`, `hotfix-anzeige-1214`. Neuf : `off-eine-zeile-1223`.
+
+## Réunion avec h97c : 7b5379294bc
+Douze conflits tranchés, 1 114 verts sur les 39 fichiers concernés. Ma branche d'avant est passée à Berlin : 17 787 verts, 6 rouges, tous de la base. La suite réunie à Berlin tourne encore.
+
+## FINI, 23.12. : les messages que l'app montre d'elle-même (point 3)
+À prendre sur h98, dans l'ordre : `59164982bc0` (migrations) puis `877dea0c7bb` (corrections). Les deux se posent sans conflit.
+
+Mesure : 241 vues, quatre profils (master, chefin, einsatzleiter, verwaltung), 1440. Quand un texte de ce genre paraît, on attend 12 s et on relit. 116 vues datent du premier passage (avant les corrections), 125 du second (une partie des corrections déjà dedans). Une vue n'a pas pu être lue (le favori du menu de master). Le tableau ne compte que ce qui est encore là après 12 s.
+
+| Message | Où, combien de vues | Vrai ? | Fait |
+|---|---|---|---|
+| Stunden im Spiel : nicht gemessen | bande de chaque module, 77 | sans objet : aucun point n'a d'heures | **supprimé** quand il n'y a pas d'heures ; un vrai 0 reste |
+| N Quellen nicht gelesen | Mein Zwilling, 4 profils | **faux** : 15 sources lues sur 15, deux se contredisent | **remplacé** : « Bitte prüfen: Wochenplan (Widerspruch), Abwesenheiten (Widerspruch) » + « Quellen zeigen » |
+| noch nicht lesbar | Assistent, une ligne par phrase | vrai | **replié** par domaine, avec sa raison quand elle est connue |
+| Dieser Bereich konnte nicht geladen werden (HTTP …) | Personal, comptes | vrai (sur le banc, la fonction manque) | **remplacé** : « Konten nicht gelesen » + « Erneut laden » |
+| Der Plan zu dieser Schicht ist nicht lesbar | Anträge, Tausch, 4 | faux mot : la Schicht n'est pas dans le plan | **remplacé** : ouvrir la semaine ; sinon refuser l'Antrag |
+| Noch nicht gemessen — keine Prognose | Kosten, Rentabilität, Fahrzeugkosten, 5 | vrai | **remplacé** : dit ce qu'il faut saisir |
+| Les barres du haut | partout | voir plus haut | **une seule, une ligne** ; « Eingeschränkte Sicht » retirée |
+| Bilanz : nicht gemessen | Lage, Cockpit, chaîne des heures | vrai, l'app ne mesure pas ce maillon | gardé : cacher le maillon ferait croire la chaîne finie |
+| nicht gemessen / nicht gelesen dans la Lage | Lage, Leitstand | vrai, état d'une donnée | gardé ; le geste est le bouton du bas de page |
+| Schichten unvollständig, unvollständig | Wochenplan, Personal, Rentabilität | vrai | gardé : « Nächste ↓ » ou la liste est à côté |
+| Ist-Zeit, Quelle : nicht gemessen | Cockpit, 3 | vrai (décision 497) | gardé : confirmer ou refuser est sur la ligne |
+| Nicht geladen, Archiv | Unterkunft | vrai | gardé : « Archiv laden » est à côté |
+| Leitfäden, Pflicht-Unterweisungen : nicht hinterlegt | Dokumentation, Schulungen | vrai, donnée absente | gardé, à saisir par la Verwaltung |
+| Lädt … | Konto, Team & Rollen | normal : la liste se lit quand on y descend | gardé |
+
+Contrôle : 132 fichiers de bancs à Berlin, puis les bancs touchés en UTC. Restent rouges sept bancs, tous rouges aussi sur h98 sans mon lot : beiseite (Hook der Glocke), ecrans-echt-1218, warum-1218, n301 ④, konten-hotfix (six ajouts), sim5-t5 (401), F5B App.jsx. `urgence-2210` tombe par dépassement de temps, avec et sans mon lot. La suite entière n'a pas été jouée sur h98.
+
+## Reste ouvert
+- **Les lots 2 à 5 (4958fb74b81) ne sont pas dans h98**, seulement dans h97b (940d76f1ef8). Ils corrigent de l'argent : une Rechnung payée comptée deux fois, une Rechnung ouverte comptée en brutto.
+- Migration 146100 : écrite, posée nulle part. 146000 est posée en préproduction et n'était pas dans h98 ; elle est dans 59164982bc0.
+- « Eingeschränkte Sicht » retirée : revient sur une décision d'octobre (K4), à relire.
+- Konto, liste des comptes en erreur : pas encore de « Erneut laden » (la ligne est dans App.jsx).
+- Pas commencé : la carte d'une Baustelle aux sept questions, les données absentes (adresse, budget, facture, prix), les plans de sécurité lus par la Baustelle, la preuve sur 11 Baustellen.
+- « Vus, non corrigés » plus haut dans cette fiche : inchangé.

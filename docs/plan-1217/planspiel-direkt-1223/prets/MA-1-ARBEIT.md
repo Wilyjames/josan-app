@@ -1,4 +1,15 @@
-PRÊT À RELIRE · troisième sha de la tête du Mitarbeiter · `c4/ma-tete-1223b` @ 5aeddfe5f8d08a7b4f1454ee69f548d0dd086d89 · base h96j @ 2be00040a3f · aucune migration nouvelle · **« prêt pour la pose » : pas encore, la série large tourne**
+PRÊT À RELIRE · réunion · `c4/ma-union-1223` @ 15ca5eec40d3f72dd766d0949ebe66f7472e85ed · base `c4/app-gesamt-1223` @ 58e6160136e · aucune migration, aucune clé · **pas encore « prêt pour la pose » : la série large tourne (5 753 fichiers)**
+
+**Dedans :** la tête du Mitarbeiter 9b95e052bd5 et le lot INFO dd85f431bff, en commits simples (pas de fusion à refaire par-dessus).
+**Vu dans l'app réunie, 360 px :** Feierabend sans réseau depuis Heute et Plan (07:55 et 16:09 en base), refus dit puis reparti, réponses pas lues, présence pas lue, phrases INFO.
+**Pas essayé :** un vrai téléphone, 320 et 1440 sur cette réunion, la file du Feierabend à la reconnexion sans recharger (demandé à MA-RECETTE).
+**Rouges connus, venus d'app-gesamt :** `ma-optionen` ④ (fusion 3697a800bd0), `audit-schirm-rendu` ⑨ (`fuhrpark/FsEintragen1223` pas déclaré).
+
+**Pour la production, D20 seul :** `c4/fix-feierabend-netz-1223` @ 1b338e7548538e5ef8626b13d89f888cefd6f673, depuis h97a (029389d24a4). MA-RECETTE : BON sur 02170ef751b ; après, deux commits sans changement d'affichage. Comptage pour COORD2 (lecture seule) : `scripts/ma-arbeit-1223/feierabend-zaehlung.sql`.
+
+---
+
+PRÊT À RELIRE · troisième sha de la tête du Mitarbeiter, D20 à D23 corrigés · `c4/ma-tete-1223b` @ fb899a1099f20488e17e81643db85db4f30568a9 (5aeddfe5f8d + 2 commits) · base h96j @ 2be00040a3f · aucune migration nouvelle · **« prêt pour la pose » : pas encore, la série large tourne**
 
 **Dedans :** les lots de MA-2 (ae3b92be617), MA-3 (6f2d6daaf43), MA-TELEFON (4cb994bd671), CSS-TELEFON (c648b94e750), et les miens.
 
@@ -8,6 +19,8 @@ PRÊT À RELIRE · troisième sha de la tête du Mitarbeiter · `c4/ma-tete-1223
 - « Ich bin vor Ort » à partir de 3 heures avant le début ; plus tôt, l'heure est dite.
 - Après « Kann nicht » : « Ich kann doch kommen ». Le conducteur lit qui ne vient plus.
 - Le Zwilling reste sur la Schicht du jour jusqu'à sa vraie fin.
+- D20 : « Feierabend » sans réseau garde l'arrivée notée par l'équipe et l'heure du toucher. Vu : 07:55 et 16:09 dans la base au retour, 0 refus.
+- D21, D22, D23 : semaine, réponses ou clôture pas lues : l'app le dit. Plus de Plan en juillet, plus de Schicht confirmée redevenue « offen », plus de mois « abgeschlossen » à tort.
 
 **À relire en priorité :** `ma-design/letzterPlan.js` (gardé sur le téléphone : jour, heure, lieu ; lié au compte ; effacé à l'Abmelden), `antraege/checkinStatus.js#vorOrtBestaetigen` (appelle `ma_status_nachmelden`, mêmes gardes serveur), `lib/planUngelesenHook.js`. Droits et paie : rien ne change.
 

@@ -10,7 +10,7 @@ const wisch = async (x, y0, y1) => { const q = (type, y) => c.send('Input.dispat
 /* Was gerade zu sehen ist: Ansicht, Gegenstand, Titel, Fenster, Text im Feld und die oberste lesbare Zeile der Tafel */
 const sehen = () => p.evaluate(() => {
   const s = document.getElementById('seite'), f = document.getElementById('fenster'), r = s.getBoundingClientRect(), T = document.getElementById('tafelR'), kopf = [...T.querySelectorAll('h1,h2')].find(e => e.getBoundingClientRect().width), fe = document.activeElement;
-  const z = [...T.querySelectorAll('p,li,dt,dd,button,h2,h3,b')].filter(e => { const q = e.getBoundingClientRect(); return q.width && q.height && e.textContent.trim().length > 3; }), a = z.find(e => e.getBoundingClientRect().top >= r.top + 24);
+  const z = [...T.querySelectorAll('p,li,dt,dd,button,h2,h3,b')].filter(e => { const q = e.getBoundingClientRect(); return q.width && q.height && e.textContent.trim().length > 3 && !e.closest('.uebnav') /* klebt oben, ist keine Stelle im Text */; }), a = z.find(e => e.getBoundingClientRect().top >= r.top + 24);
   return { modus: S.modus, motor: S.motor, ding: String(S.ding || ''), karte: S.karte, haus: String(S.haus || ''), fall: S.fall, titel: kopf ? kopf.textContent.trim() : '', fenster: f.open ? (f.querySelector('h1,h2') || f).textContent.trim().slice(0, 60) : '', text: fe && /INPUT|TEXTAREA/.test(fe.tagName) ? fe.value : '', oben: a ? a.textContent.trim().slice(0, 50) : '', roll: Math.round(s.scrollTop), hoehe: document.scrollingElement.scrollHeight - innerHeight };
 });
 const drehe = async g => { await p.setViewportSize(g); await p.waitForTimeout(1100); };

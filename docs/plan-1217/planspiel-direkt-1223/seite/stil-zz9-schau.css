@@ -1,0 +1,52 @@
+/* Durchsicht aller Ansichten (C2-PREMIUM-MENUES, prets/): Ausrichtung, Abstand, Farbe mit Sinn. Nur Aussehen. */
+/* Farbe mit Sinn: Grün heißt bestätigt. „Nicht verbunden“ ist grau. */
+#rahmen #zband .zb1 .zchip:has(.zoff){--zc:var(--txt2)}.zchip i,.zchip span{font-style:normal}
+/* Die vier Ansichten stehen immer an derselben Stelle, egal wie lang der Stand daneben ist */
+@media(min-width:951px){header>nav#modi{justify-self:start}}
+/* Eine ungerade letzte Wahl füllt die Zeile */
+#tafelR .fkt>button:last-child:nth-child(odd){grid-column:1/-1}
+/* Minus und Plus */
+#tafelR.modi .teil .neben[data-do^="dreh:"]{padding:0}#tafelR.modi .teil .neben[data-do^="dreh:"]>.ico{display:block;color:var(--txt)}
+/* „Ohne Handeln / Mit Vorschlag A“ ist eine Umschaltung, keine Hakenliste */
+#tafelR.modi .chips button[data-do^="fv:"]{justify-content:center;min-height:40px;padding:4px var(--a2);border-top:0;border-radius:var(--r1);text-align:center}
+#tafelR.modi .chips button[data-do^="fv:"].an{background:var(--p3);box-shadow:var(--licht),0 1px 3px #0007}
+#tafelR.modi .chips button[data-do^="fv:"].an:after{content:none}
+/* Zahlen in Listen stehen rechts */
+#fenster .pl button>span.st:not(.sym):not(.nrb){flex:none;margin-left:auto;font-variant-numeric:tabular-nums;color:var(--txt2)}
+/* Drei Werte nebeneinander: Beschriftung und Wert beginnen auf einer Höhe */
+#fenster .kz4.drei .kz b{font-size:20px;line-height:26px;overflow-wrap:normal;text-wrap:balance}
+#fenster :is(.anfz,.strz) dl{gap:var(--a4)}#fenster :is(.anfz,.strz) dl>div{justify-content:flex-start;gap:2px}
+/* „Was wäre wenn?“: Zeichen und Wort links auf einer Linie */
+#tafelR .wwa button{justify-content:flex-start;text-align:left;gap:10px}
+/* Auswahl wie die übrigen Felder, mit unserem Pfeil */
+.wwf select{appearance:none;padding-right:40px;border-color:var(--haar);border-radius:var(--r2);background:var(--p0) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a9bccb' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.5 8 10l3.500-3.500'/%3E%3C/svg%3E") no-repeat right 13px center/16px;text-overflow:ellipsis}
+@media(min-width:951px){
+/* Ziel und Maßnahmen: zwei mal zwei, damit kein Text in einer schmalen Spalte bricht */
+#fenster .rk4.gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--a4) 0}#fenster .rk4.gr div:nth-of-type(odd){padding-left:0;border-left:0}
+/* Meldung und Ebenen verdecken die Zahlen oben links nicht */
+#rahmen:not(.voll)>#flaeche #toast,#rahmen:not(.voll) #toast{margin-top:30px}
+#rahmen:not(.voll) #ebenen{top:102px;max-height:calc(100% - 118px)}
+}
+/* Eine lange Liste läuft unten weich aus, statt mitten in der Zeile zu enden */
+@media(min-width:741px){#fenster:not(:has(>.paar,>.tun))::after{content:"";position:sticky;bottom:-24px;display:block;height:36px;margin:-12px 0 -24px;background:linear-gradient(transparent,var(--p1));pointer-events:none}}
+#fenster .kz4.drei{margin-bottom:var(--a3)}@media(min-width:741px){#fenster .kz4.drei{grid-template-columns:auto auto auto;justify-content:space-between}#fenster .kz4.drei .kz b{white-space:nowrap}}
+@media(min-width:951px){#motoren .mvz em{line-height:28px}}
+/* Kein Text unter 12 px */
+.s,.s.neb,.s .nr,.s.g .nr,.wl,.wl.jz,.wl.nx,.wert em,.marken button,#zeit.zvor .marken button,#zeit.zvor .marken button.li,#zeit.zvor .marken button.re,#zeit.zvor .marken button small,#raumtabs em,#fenster .breit .tab th,.vkg small{font-size:12px}
+@media(max-width:740px){/* Zwei Knöpfe nebeneinander: das Wort zählt, nicht das Zeichen */
+#fenster .paar>:is(.haupt,.neben)>.ico{display:none}
+#fenster :is(.anfz,.strz) dl{display:block}#fenster :is(.anfz,.strz) dl>div{flex-direction:row;justify-content:space-between;align-items:baseline;gap:var(--a4);padding:3px 0}#fenster :is(.anfz,.strz) dd{text-align:right}
+}
+#fenster input{text-overflow:ellipsis}#fenster input::placeholder{text-overflow:ellipsis}
+/* Am Telefon steht die Uhr schon im Abspieler: Fehlt etwas, bekommt die Zahl der fehlenden Angaben den Platz */
+@media(max-width:740px){#rahmen #zband.direkt .zb2z .dz2.dzk>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* Eine Marke am Anfang der Zeitleiste ragt nicht hinaus */
+#zeit .marken button.li:only-child{visibility:hidden}
+#zband .zb2z .dles>span::before{content:none!important}
+@media(max-width:740px){#rahmen #zband .zb1~:is(.dng,.dnb){margin-left:6px}}
+@media(max-width:740px){#rahmen #zband .zb1 .zchip,#rahmen #zband .zb1 .zchip>span,#rahmen #zband .zb1 .zchip>span *{font-size:12px;letter-spacing:-.1px}}
+@media(max-width:950px) and (min-height:521px){.uebnav{top:24px}} /* unter dem Griff */
+/* Am Telefon stehen drei Werte untereinander: Wort links, Zahl rechts */
+@media(max-width:740px){#fenster .kz4.drei{display:block}#fenster .kz4.drei .kz{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:baseline;gap:var(--a4);padding:6px 0}#fenster .kz4.drei .kz b{font-size:18px;line-height:24px;white-space:nowrap}}
+/* Nummer, Zeichen und Satz einer Aufzählung auf einer Linie */
+#fenster .ueb>.log{display:grid;grid-template-columns:20px 18px minmax(0,1fr);gap:0 10px;align-items:start}#fenster .ueb>.log>time{width:auto;min-width:0;line-height:20px}#fenster .ueb>.log>:is(.ico,.sym){align-self:start;margin:1px 0 0}
