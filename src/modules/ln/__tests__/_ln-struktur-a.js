@@ -18,11 +18,6 @@ export const lmvDateien = () => ({ vue: K("LnManagementView.jsx"), eintrag: K("E
 export function lmvQuelle() { const d = lmvDateien(); return `${d.vue}\n${d.eintrag}\n${d.box}`; }
 
 const IMPORT_A = ' import { eintragKarte } from "./EintragKarte.jsx"; import { boxKarte } from "./BoxKarte.jsx";   /* M9 (03.12) LN-STRUKTUR A : les deux cartes dans leurs fichiers, telles quelles */';
-// C4 (23.12.2026) : « Keine Woche vorhanden. » seulement si le plan est lu (planUngelesen.js). Paires exactes [aujourd'hui, avant].
-const C4_NULL_1223 = [
-  ['import LnwTab from "./LnwTab.jsx"; import { keineWocheText } from "../../../lib/planUngelesen.js";', 'import LnwTab from "./LnwTab.jsx";'],
-  ["{tt(keineWocheText())}", '{tt("Keine Woche vorhanden.")}'],
-];
 // [aujourd'hui, avant A] — les imports que les cartes ont emportés
 const IMPORTE = [
   [
@@ -62,7 +57,7 @@ const koerper = (karte) => { const i = karte.indexOf("} = ctx;") + "} = ctx;".le
 /** La vue d'avant A, à l'octet. */
 export function lmvVorA(vue = lmvVorC(lmvDateien().vue), eintrag = vorM13(vorZielA2Eintrag(lmvDateien().eintrag)), box = boxVorC(lmvDateien().box)) {   // M13 format LN 04.12, décision M3 : EintragKarte sans le format de M13 (paires exactes)
   let s = vue.replace(IMPORT_A, "");
-  for (const [jetzt, vorher] of [...C4_NULL_1223, ...IMPORTE]) s = s.replace(jetzt, vorher);
+  for (const [jetzt, vorher] of IMPORTE) s = s.replace(jetzt, vorher);
   s = s.replace(/\(e\) => eintragKarte\(e, \{[^}]*\}\)/, () => `(e) => {${koerper(eintrag)}}`);
   s = s.replace(/\(box\) => boxKarte\(box, \{[^}]*\}\)/, () => `(box) => {${koerper(box)}}`);
   return s;

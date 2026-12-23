@@ -112,7 +112,12 @@ export const PAARE_C_BOX = Object.freeze([
   "        {box.needsLn && boxHatUpload(box) &&"
  ]
 ]);
+// C4 (23.12.2026) : « Keine Woche vorhanden. » seulement si le plan est lu (planUngelesen.js). Paires exactes [aujourd'hui, avant].
+const C4_NULL_1223 = [
+  ['import LnwTab from "./LnwTab.jsx"; import { keineWocheText } from "../../../lib/planUngelesen.js";', 'import LnwTab from "./LnwTab.jsx";'],
+  ["{tt(keineWocheText())}", '{tt("Keine Woche vorhanden.")}'],
+];
 /** La vue d'avant C, à l'octet. */
-export const lmvVorC = (vue) => ohne(vorM13(vorLn1208(vorParcours("src/modules/ln/components/LnManagementView.jsx", vorZielA2(vue)))), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
+export const lmvVorC = (vue) => ohne(vorM13(vorLn1208(vorParcours("src/modules/ln/components/LnManagementView.jsx", vorZielA2(ohne(vue, C4_NULL_1223, "C4 1223"))))), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
 /** BoxKarte d'avant C, à l'octet. */
 export const boxVorC = (box) => ohne(vorM13(box), PAARE_C_BOX, "BoxKarte");   // M13 format LN 04.12, décision M3 : idem
