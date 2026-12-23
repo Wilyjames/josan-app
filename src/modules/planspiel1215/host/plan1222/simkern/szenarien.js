@@ -41,11 +41,11 @@ const auftragWie = (s, tag, n = 1) => { const a = berlinTeile(s.segment.von), b 
 const zahlWort = (r) => (!r.gelesen ? r.grund : r.summe.minuten ? `${stundenText(Math.abs(r.summe.minuten))} ${r.summe.minuten > 0 ? "gehen verloren" : "kommen dazu"}.` : "Keine Stunde geht verloren.");
 
 /** Les actions d'une option posées dans la copie brute, avec l'absence et les autres faits, puis la semaine relue. → { stand, ergebnis, gruen } */
-export function nachOption(eingang, ereignisse, ergebnis, option) {
+export function nachOption(eingang, ereignisse, ergebnis, option, rechner = rechnen) {
   const mitId = liste(ereignisse).map((e, i) => ({ id: `e${i + 1}`, ...e }));
   const basis = fakten(eingang.stand, mitId, { sonntag: ergebnis.gerechnetFuer.bis });
   const n = aktionenNachspielen(basis, option.aktionen, { heute: eingang.heute });
-  const r = rechnen({ ...eingang, stand: n.stand }, [], { bis: ergebnis.gerechnetFuer.bis });
+  const r = rechner({ ...eingang, stand: n.stand }, [], { bis: ergebnis.gerechnetFuer.bis });
   return { stand: n.stand, ergebnis: r, abgelehnt: n.abgelehnt, vonHand: option.handarbeit, gruen: r.gelesen && r.lage.danach.minutenOffen <= ergebnis.lage.vorher.minutenOffen };
 }
 
@@ -61,7 +61,7 @@ const BAU = {
       { t: "05:43", satz: "Eine einzige Karte geht an die Einsatzleitung: Wirkung, Optionen, ein Knopf.", karte: { profil: "einsatzleiter", optionen: r.optionen.map((x) => x.id), beste: o ? o.id : null }, ergebnis: r },
     ];
     if (!o) return schritte;
-    const nach = nachOption(E, [krank], r, o);
+    const nach = nachOption(E, [krank], r, o, R.rechner);
     schritte.push({ t: "05:44", satz: `Nach dem Ja bewegt sich alles zusammen: ${o.aktionen.length} ${o.aktionen.length === 1 ? "Schritt" : "Schritte"} in der App${o.handarbeit.length ? `, ${o.handarbeit.length} von Hand` : ""}.`, option: o, ergebnis: r });
     schritte.push({ t: "05:52", satz: nach.gruen ? `Der Ersatz ist da: ${nach.ergebnis.lage.danach.stunden.gedeckt} gedeckt, wieder wie vor der Meldung.${nach.vonHand.length ? ` Von Hand bleibt: ${nach.vonHand.map((h) => h.text).join(" ")}` : ""}` : `Noch offen: ${nach.ergebnis.lage.danach.stunden.offen}. Die Handarbeit fehlt noch.`, gruen: nach.gruen, ergebnis: nach.ergebnis, gedaechtnis: prognoseMerken(r, o.id) });
     return schritte;
@@ -107,10 +107,10 @@ const BAU = {
     const s = B.besetzt[B.besetzt.length - 1], k = R([{ art: EREIGNIS.krank, personId: s.team[0].ressourceId, von: s.tag, bis: s.tag }]), l = R([{ art: EREIGNIS.signal, code: "ln_unterschrift_fehlt", schichtIds: [s.schichtId] }]);
     return [{ t: "krank", satz: `${zahlWort(k)} ${k.optionen[0] ? k.optionen[0].satz : ""}`.trim(), ergebnis: k }, { t: "danach", satz: `Ersatz ist da, aber die Unterschrift fehlt: ${zahlWort(l)}`, ergebnis: l }];
   },
-  "zeit.rueckblick4"(E) {
+  "zeit.rueckblick4"(E, B, W, R) {
     const da = new Set(liste(E.stand.weeks).map(montagVon)), mo = montagDes(E.heute);
     return [4, 3, 2, 1].map((n) => { const m = plusTage(mo, -7 * n); if (!da.has(m)) return { t: `Vor ${n} ${n === 1 ? "Woche" : "Wochen"}`, satz: "Nicht gelesen.", ergebnis: null };
-      const r = rechnen({ ...E, heute: m, jetzt: undefined }, []); return { t: `Vor ${n} ${n === 1 ? "Woche" : "Wochen"}`, satz: `${r.lage.vorher.stunden.gedeckt} von ${r.lage.vorher.stunden.gefordert} besetzt.`, ergebnis: r }; });
+      const r = R.rechner({ ...E, heute: m, jetzt: undefined }, []); return { t: `Vor ${n} ${n === 1 ? "Woche" : "Wochen"}`, satz: `${r.lage.vorher.stunden.gedeckt} von ${r.lage.vorher.stunden.gefordert} besetzt.`, ergebnis: r }; });
   },
   blicke(E, B, W, R) {
     const r = R([]), l = r.lage.vorher;
@@ -140,13 +140,13 @@ const BAU = {
 };
 const OHNE_FALL = new Set(["zeit.rueckblick4", "s015", "blicke", "kette.wochenplan", "netz.eskalation"]);
 
-/** → { id, titel, schreibt:false, gelesen, grund, schritte: [{ t, satz, ergebnis|null, …}] } ; `wahl` : { personId } | { altTage, neuTage } */
-export function szenarioRechnen(id, eingang, { wahl = {}, opt = {} } = {}) {
+/** → { id, titel, schreibt:false, gelesen, grund, schritte: [{ t, satz, ergebnis|null, …}] } ; `wahl` : { personId } | { altTage, neuTage } ; `rechner` : rechnen, ou le même en tranches (planspielFassung/direkt/kommt/szenen.js) */
+export function szenarioRechnen(id, eingang, { wahl = {}, opt = {}, rechner = rechnen } = {}) {
   const titel = SZENARIEN[id], kopf = { id, titel: titel || null, schreibt: false };
   if (!titel) return { ...kopf, gelesen: false, grund: "Dieses Szenario gibt es nicht.", schritte: [] };
   const B = beispieleWaehlen(eingang);
   if (!B) return { ...kopf, gelesen: false, grund: "Der Wochenplan ist nicht gelesen.", schritte: [] };
   if (!B.schicht && !OHNE_FALL.has(id)) return { ...kopf, gelesen: true, grund: KEIN_FALL, schritte: [] };
   if (wahl.personId) { const s = B.besetzt.find((x) => x.team.some((z) => z.ressourceId === String(wahl.personId))); if (s) { B.schicht = s; B.personId = String(wahl.personId); } }
-  return { ...kopf, gelesen: true, grund: null, schritte: BAU[id](eingang, B, wahl, (e, o = {}) => rechnen(eingang, e, { ...opt, ...o })) };
+  return { ...kopf, gelesen: true, grund: null, schritte: BAU[id](eingang, B, wahl, Object.assign((e, o = {}) => rechner(eingang, e, { ...opt, ...o }), { rechner })) };
 }

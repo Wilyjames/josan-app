@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement as h } from "react";
-import { lehreAus, messungAus, messungMerken, tagebuchAus, wirkung } from "../tagebuch.js";
+import { lehreAus, messungAus, messungMerken, tagebuchAus, wegMerken, wirkung } from "../tagebuch.js";
 import { objektVon } from "../objekt.js";
 import teil from "../teil.js";
 import HandGesten from "../HandGesten.jsx";
@@ -31,6 +31,14 @@ describe("hand — journal et effet réel", () => {
     expect(lehreAus([e], ["plan.ersatz", "plan.besetzen", "plan.senden"], null)).toMatchObject({ anzahl: 1, satz: expect.stringContaining("So wurde schon einmal entschieden, zuletzt am 22.12.2026.") }); expect(lehreAus([e], ["ln.anfordern"], null)).toBe(null);
   });
   it("un geste direct laisse aussi sa ligne", async () => { const w = falscheWelt(); await handAusfuehren(await handPlan([A.aufgabe], { porten: w.p }), { ja: true, porten: w.p }); expect(w.ruf.at(-1)[1]).toMatchObject({ aktion: "planspiel_geste", nachher: "ganz" }); });
+  it("le chemin choisi entre au Verlauf avec sa raison ; sans lui, la trace d'hier à l'identique ; la reprise nomme le chemin", async () => {
+    const w = falscheWelt(), weg = { titel: "Weg A: Berta Muster springt ein", grund: "Berta Muster hat frei, spart 120,50 € Fahrt." };
+    const e = await handAusfuehren(await handPlan([{ art: "plan.ersatz", werte: { weekTag: "KW52", block: 0, tag: 1, pi: 0, abwesender: "Anton Beispiel", ersatz: "Berta Muster" } }], { porten: w.p, weg }), { ja: true, porten: w.p }), z = w.ruf.at(-1)[1];
+    expect(z).toMatchObject({ aktion: "planspiel_geste", grund: "die Person hat frei, spart (Betrag) Fahrt.", details: { weg: "Weg A: die Person springt ein" } }); expect(JSON.stringify(z)).not.toMatch(/Berta|Anton|120/);
+    await handZurueck(e, { porten: w.p }); expect(w.ruf.at(-1)[1]).toMatchObject({ aktion: "planspiel_geste_zurueck", details: { weg: "Weg A: die Person springt ein" } }); expect(w.ruf.at(-1)[1]).not.toHaveProperty("grund");
+    const v = falscheWelt(); await handAusfuehren(await handPlan([A.aufgabe], { porten: v.p }), { ja: true, porten: v.p }); expect(v.ruf.at(-1)[1]).not.toHaveProperty("grund"); expect(v.ruf.at(-1)[1].details).not.toHaveProperty("weg");
+    expect(wegMerken({ titel: "Weg B", grund: "Er ist krank" })).toEqual({ titel: "Weg B", grund: "" }); expect(wegMerken(null)).toEqual({ titel: "", grund: "" });
+  });
   it("le point choisi → l'objet ; sans assez de champs : rien", () => {
     const f = () => ({ stammdaten: { mitarbeiter: [{ id: "m1", name: "Anton Beispiel" }] } });
     expect(objektVon({ wahl: "fahrzeug:f1" }, f)).toEqual({ typ: "fahrzeug", id: "f1" }); expect(objektVon({ wahl: "person:m1" }, f)).toMatchObject({ name: "Anton Beispiel" }); expect(objektVon({ wahl: "prof.fuhrpark" }, f)).toEqual({ typ: "profil", id: "fuhrpark" });

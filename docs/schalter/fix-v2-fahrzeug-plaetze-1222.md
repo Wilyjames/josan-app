@@ -1,7 +1,8 @@
 # fix:v2_fahrzeug_plaetze_1222 — Fahrzeuge: der Fahrer hat einen Platz, ein Team darf mehrere Fahrzeuge nehmen
 
 **Clé** : `read_from["fix:v2_fahrzeug_plaetze_1222"] = "an"` — **livrée AUS** (absente). Client seulement, aucune migration, aucun serveur.
-Lue par `src/modules/v2/ressourcen/plaetze1222.js`, appelé par `ressourcen/fahrzeug.js` et `ressourcen/lesen/fahrzeugeLesen.js`.
+Lue par `src/modules/v2/ressourcen/plaetze1222.js`, appelé par `ressourcen/fahrzeug.js` et `ressourcen/lesen/fahrzeugeLesen.js` et
+`fuhrpark/planBedarf.js`.
 
 **Profil** : kein eigener Bildschirm. Wirkt für Disposition, Einsatzleitung und Geschäftsführung überall, wo die V2 die Fahrzeuge prüft (Lage, Planspiel, « Wenn? », Neue Baustelle). Ein Mitarbeiter-Konto sieht nichts Neues.
 
@@ -16,6 +17,8 @@ voitures et deux conducteurs.
 
 ## Ce que fait la clé AN
 - Places du véhicule = places enregistrées **plus celle du conducteur**.
+- Le Fahrzeugbedarf du Fuhrpark (`fuhrpark/planBedarf.js`) et la ligne Fuhrpark du plan envoyé (`zwillingRegler/q3/fuhrparkMit.js`) comptent pareil :
+  la voiture d'une équipe n'est plus dite trop petite d'une place, et une voiture qui suffit est de nouveau proposée.
 - Une équipe trop grande pour un véhicule en prend plusieurs : d'abord ceux qu'elle tient, **un conducteur au permis valable par véhicule**.
 - S'il manque quelque chose, la ligne le nomme : « 5 Plätze mit Fahrerplatz für 6 Personen, 1 fehlt » ou « 2 Fahrzeuge nötig, 1 Fahrer fehlt ».
 - Un permis non lu donne « zu bestätigen », jamais « bereit ».

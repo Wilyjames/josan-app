@@ -25,7 +25,7 @@ const CSS = `${PLAN_DESIGN_CSS.slice(0, PLAN_DESIGN_CSS.length - ALTBAU_CSS.leng
 .pfg-dialog .psd-blatt{flex:1 1 auto}
 .pfg-dialog [data-eingebettet]>:is(.psd-blatt-kopf,.psd-blatt-inhalt,.psd-blatt-fuss){padding-inline:0}
 .pfg-dialog [data-eingebettet]>.psd-blatt-kopf{padding-top:0}
-.pfg-dialog [data-eingebettet] .psd-blatt-titel{font-size:1.0625rem}
+.pfg-dialog [data-eingebettet] .psd-blatt-titel{font-size:var(--fs-xl,1.0625rem)}
 .pfg-dialog [data-eingebettet]>.psd-blatt-fuss{position:sticky;bottom:0;z-index:1}
 .pfg-dialog>.psd-wurzel>.psd-blatt>.psd-blatt-inhalt{padding-bottom:0}
 .pfg-dialog .psd-blatt-inhalt>.psd-teil:last-child,.pfg-dialog .psd-blatt-inhalt>.hd-neben:last-child{padding-bottom:var(--psd-a4)}

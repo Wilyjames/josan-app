@@ -27,6 +27,11 @@ const CSS = `.pfh{position:fixed;inset:0;z-index:9000;background:#07121d;color:#
 .pfh iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#07121d}
 .pfh-mitte{position:absolute;inset:0;background:#07121d;display:grid;place-content:center;justify-items:center;gap:1rem;padding:2rem;text-align:center;font-size:1rem;line-height:1.5}
 .pfh-mitte p{margin:0;max-width:30rem}
+.pfh progress{width:14rem;height:.375rem;border:0;border-radius:1rem;overflow:hidden;background:#13283a;accent-color:#61ebc5}
+.pfh progress::-webkit-progress-bar{background:#13283a}
+.pfh progress::-webkit-progress-value{background:#61ebc5;transition:width .3s ease-out}
+.pfh progress::-moz-progress-bar{background:#61ebc5}
+@media (prefers-reduced-motion:reduce){.pfh progress::-webkit-progress-value{transition:none}}
 .pfh-reihe{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
 .pfh button{min-height:2.75rem;padding:0 1.125rem;border-radius:.75rem;border:1px solid #3a6280;background:#13283a;color:#f2f7fa;font:inherit;font-weight:700;cursor:pointer}
 .pfh button.haupt{background:#e9fbff;border-color:#e9fbff;color:#06141d}
@@ -60,7 +65,7 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
     <div className="pfh" role="dialog" aria-modal="true" aria-label={tt('Planspiel')} data-anker="planspiel-fassung.host" data-phase={b.phase}>
       <style>{CSS}</style>
       {b.src ? <iframe key={b.src} ref={rahmen} src={b.src} title={tt('JOSAN Planspiel')} allow="fullscreen; clipboard-write" inert={b.phase !== 'seite'} onLoad={(e) => B.current && B.current.geladen(e.currentTarget)} /> : null}
-      {b.phase === 'laden' ? <div className="pfh-mitte"><p role="status">{tt('Die Stadt wird aufgebaut …')}</p>{zurueck}</div> : null}
+      {b.phase === 'laden' ? <div className="pfh-mitte"><p role="status">{tt('Die Stadt wird aufgebaut …')}</p>{b.anteil > 0 ? <progress max="1" value={b.anteil} aria-label={tt('Daten der App gelesen')} /> : null}{zurueck}</div> : null}
       {b.phase === 'fehler' ? <div className="pfh-mitte"><p role="alert">{tt(GRUND[b.grund] || GRUND.start)}</p><div className="pfh-reihe"><button type="button" className="haupt" data-geste="planspiel-fassung-nochmal" onClick={() => B.current && B.current.nochmal()}>{tt('Noch einmal versuchen')}</button>{zurueck}</div></div> : null}
     </div>
   )

@@ -110,7 +110,7 @@ export function josanZu(o, je = new Map()) {
   const tag = o.art === "schicht" ? iso : (verbunden(o, je).some((x) => x.art === "schicht") || o.art === "person") && m ? iso : null, F = tag ? josanSchicht({ iso: tag }) : [];
   if (o.art === "schicht" || o.art === "baustelle") F.push("Welche Schichten haben ein Problem?");
   else if (/^anfrage:/.test(o.id)) F.push(...josanFragen({ art: "bedingung", key: "kraftstoff" }));
-  else if (/^fahrgemeinschaft:|^ohnefahrt:|^vorschlag:/.test(o.id)) F.push(...josanFragen({ art: "bedingung", key: "fahrt" }));
+  else if (/^fahrgemeinschaft:|^ohnefahrt:|^selbstfahrt:|^vorschlag:/.test(o.id)) F.push(...josanFragen({ art: "bedingung", key: "fahrt" }));
   else if (THEMA[o.art]) F.push(...josanFragen({ art: "bedingung", key: THEMA[o.art] }));
   else if (GLIED[o.art]) F.push(...josanFragen({ art: "bahnhof", nr: GLIED[o.art] }));
   else F.push(...josanFragen({ art: "gebaeude" }));

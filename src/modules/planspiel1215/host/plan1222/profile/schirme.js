@@ -13,7 +13,8 @@ import { haeltVon, liste, txt } from "./daten.js";
 const f = Object.freeze;
 /** La place dont l'écran voit cette règle. */
 export const SCHIRM_REGEL = f({ schicht_problem: "g2", fahrzeug_tuev_laeuft_ab: "bed.fahrzeug", fahrzeug_bedarf: "bed.fahrzeug", panne: "bed.fahrzeug", nachweis_laeuft_ab: "bed.person_regel", einweisung_fehlt: "bed.einweisung",
-  nk_bewertung_offen: "bed.einweisung", nk_frist_ueberschritten: "bed.einweisung", nk_wirksamkeit_offen: "bed.einweisung", bestand_niedrig: "bed.material", kraftstoff_offen: "bed.kraftstoff", beleg_fehlt: "bed.kraftstoff" });
+  nk_bewertung_offen: "bed.einweisung", nk_frist_ueberschritten: "bed.einweisung", nk_wirksamkeit_offen: "bed.einweisung", bestand_niedrig: "bed.material", kraftstoff_offen: "bed.kraftstoff", beleg_fehlt: "bed.kraftstoff",
+  unterkunft_fehlt: "bed.unterkunft", fahrt_nach_planaenderung: "bed.fahrt", ma_nicht_planbar: "bed.person_regel", fuehrerschein_laeuft_ab: "bed.person_regel", material_rueckgabe_ueberfaellig: "bed.material" });   // 23.12 : ces écrans existent aussi ; sans eux, une file muette disait « erreicht »
 const NK = /^nk_/;
 /** Les règles que la chaîne des Stunden mesure elle-même : le maillon qui les prouve. */
 /** Les Schichten du plan qui contredisent « erreicht », même à venir : aucune file ne les signale encore. */

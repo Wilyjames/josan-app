@@ -61,7 +61,7 @@ export async function baustellenKostenLesen({ weeks, rechnreg = null, heute = nu
     oder(() => T.kv("state:fuelwk", {})), oder(() => T.kv(ERLOES_SCHICHT_KEY, {})), oder(T.statistik), oder(T.arbeit)]);
   if (!weeks || !sd || !fin || !ist || !fuelwk || !erloesSchicht || !st) return null;
   const data = { weeks, stammdaten: normSd(sd) };
-  const geld = buildGeld(data, normFin(fin), { fuelwk, rechnreg: rechnreg || { rows: [] }, ist, lohnZaehlt: () => false, schichtRechnung: schichtRechnungKarte(erloesSchicht) });
+  const geld = buildGeld(data, normFin(fin), { fuelwk, rechnreg: rechnreg || { rows: [] }, ist, befund: null, lohnZaehlt: () => false, schichtRechnung: schichtRechnungKarte(erloesSchicht) });   // befund: null : les heures confirmées ne servent qu’à la paie, et ici aucune n’est calculée (lohnZaehlt toujours faux)
   const M = monateJeJahr(geld.all), J = [...M.keys()].filter((j) => !heute || j <= String(heute).slice(0, 4));
   let agregate = arbeit || {};
   const fehlend = J.filter((j) => !agregate[j]).flatMap((j) => M.get(j));   // l'année n'est pas déposée : ses mois, par la fonction serveur (sommes par Baustelle)

@@ -4,6 +4,9 @@
 **Empfehlung: an** — ordre du Chef du 23.12.2026 (la maquette corrigée devient le Planspiel de production, données en direct), une fois
 la page (h95) et les Teile du direct (h96) dans la même version.
 
+**Bedingung** : `planspiel:innen_modell_1222` = « an » aussi (déjà prévu avec h94). Sans elle, les maisons n'ont pas de modèle et la page dit que
+les données manquent. Aucune autre clé du Planspiel n'est nécessaire (mesuré dans l'app entière).
+
 **Profil** : Geschäftsführung und Administrator (droit `sonder.vollzugriff`, sinon la liste `PLANSPIEL_LEITUNG`). Les autres : rien ne change.
 **Rückweg** : `update public.app_config set value = value - 'planspiel:fassung_direkt_1223' where key = 'read_from';`
 
