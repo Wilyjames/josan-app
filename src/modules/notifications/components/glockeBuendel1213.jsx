@@ -14,7 +14,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { relZeit, relFrist } from "../logic.js";
 import { prioKlasse } from "../../../lib/aktionen.js";
-import { buendelTagWort, buendelLabel as label } from "../tagesBuendel1213.js";
+import { infoStandardAn, buendelText } from "../infoStandard1223.js"; import { buendelTagWort, buendelLabel as label } from "../tagesBuendel1213.js";
 
 const buendelLabel = (b, now) => label(b, now, tt);
 import "./glockeBuendel1213.css";
@@ -44,7 +44,7 @@ export default function BuendelZeile({ b, Zeile, now = new Date(), onOeffnen, on
             <span className="nc-bd-zahl">{b.anzahl}×</span>
             <span className="nc-bd-tag">{tt(tag)}</span>
           </span>
-          {b.text && <span className="nc-bd-x">{tt(b.text)}</span>}
+          {b.text && <span className="nc-bd-x">{(infoStandardAn() && buendelText(b.mitglieder)) || tt(b.text)}</span>}
           <span className="nc-bd-meta">
             <span>{tt("zuletzt")} {relZeit(b.created_at, now)}</span>
             {b.ungelesen > 0 && <span className="nc-bd-neu">{b.ungelesen} {tt("ungelesen")}</span>}

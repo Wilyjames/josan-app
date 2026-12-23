@@ -103,16 +103,57 @@ const WURZEL = path.resolve(__dirname, "../../../..");
 const BASIS = "b1eebe51f3";
 const DATEIEN = ["src/modules/chat/hooks.js", "src/modules/chat/components/MaChatSchichten.jsx",
   "src/modules/maTeamB1/TeamFil.jsx", "src/modules/maTeamB1/DispoFaden.jsx", "src/modules/antraege/components/SonstigeAntraegeBereich.jsx"];
+// Changées APRÈS ce lot, sans lien avec lui (A5 et SRV1, 23.12.2026 : objet d'un fil neuf, cloches) : liste fermée, par le début exact de la ligne.
+const SPAETER = [
+  "import { UmfrageKarte, UmfrageErstellen } from \"./ChatUmfrage.jsx\"; im",
+  "const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId ||",
+  "const [objekte, setObjekte] = useState(0);   // A5 (23.12) : +1 après ",
+  "const um = useUmfragen(aktiv.konvId, { aus: !aktiv.konvId || !konv.lis",
+  "const ter = useTermine(aktiv.konvId, { aus: !aktiv.konvId || !konv.lis",
+  "// A5 (23.12) : dans une conversation neuve, la bulle d'abord — le ser",
+  "const r = await mitFaden(aktiv.konvId, { anlegen: () => um.anlegen(id,",
+  "sendeSchluessel: \"umfrage:\" + id }, { nurLesen }) });",
+  "umfrageIdRef.current = null; setUmfrageNeu(false); setUmfrageFehlerTex",
+  "const ablegen = async () => { try { await spracheRepository.ablegen(ak",
+  "} };",
+  "const r = await mitFaden(aktiv.konvId, { anlegen: ablegen, senden: () ",
+  "sendeSchluessel: \"sprache:\" + id }, { nurLesen }) });",
+  "const r = await mitFaden(aktiv.konvId, { anlegen: () => ter.anlegen(id",
+  "sendeSchluessel: \"termin:\" + id }, { nurLesen }) });",
+  "terminIdRef.current = null; setTerminNeu(false); setUmfrageFehlerText(",
+  "//  DÉCIDÉ : CRÉER une Umfrage ou un Termin, Korrektur/Zurückziehen et",
+  "// A5 (23.12) : la carte d'une Umfrage / d'un Termin se touche ICI — a",
+  "// (il fallait deviner « Alle Funktionen »). Mêmes cartes, mêmes croch",
+  "import { UmfrageKarte } from \"../chat/components/ChatUmfrage.jsx\"; imp",
+  "import { TerminKarte } from \"../chat/components/ChatTermin.jsx\"; impor",
+  "&& a.um === b.um && a.ter === b.ter && a.rk.aus === b.rk.aus && a.rk.g",
+  "const TeamFilNachricht = memo(function TeamFilNachricht({ m, mine, zu,",
+  "<span className=\"mx-txt\">{m.sprache && m.sprache.id ? <SpracheInhalt m",
+  ": um ? <UmfrageKarte um={um} tt={tt} gesperrt={zu} onWaehlen={gesten.w",
+  ": ter ? <TerminKarte termin={ter} tt={tt} gesperrt={zu} onZusagen={ges",
+  "// A5 : lues seulement si le fil porte une Umfrage / un Termin (sinon ",
+  "const objektFehler = (e) => setHinweis(\"fehler:\" + (e && e.code === \"4",
+  "const um = useUmfragen(aktiv.konvId, { aus: !konv.list.some((m) => m.u",
+  "const ter = useTermine(aktiv.konvId, { aus: !konv.list.some((m) => m.t",
+  "const gesten = { waehlen: um.waehlen, schliessen: um.schliessen, zusag",
+  "return <TeamFilNachricht key={m.id} m={m} mine={mine} zu={gesperrt || ",
+  "um={m.umfrageId ? um.von(m.umfrageId) : null} ter={m.terminId ? ter.vo",
+  "import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, ",
+  "maNachrichtLaeuten(n);   // A5 : cloche à l'Einsatzleitung (glocke:ma_",
+  "const absage = (absageZurueckAn() || erledigtSiebenAn()) && istAbsageN",
+  "if (r.ok) { maNachrichtWeg([m]); problemGlockeWeg(m); }"
+];
+const MEHR = {"src/modules/maTeamB1/TeamFil.jsx": 12, "src/modules/maTeamB1/DispoFaden.jsx": 2};   // lignes ajoutées par ces lots
 describe("④ AUS à l'octet · forme des fichiers touchés (lot 2)", () => {
   it("même nombre de lignes qu'à b1eebe51f3 ; chaque ligne changée porte la clé", () => {
     try { execFileSync("git", ["cat-file", "-e", BASIS], { cwd: WURZEL, stdio: "ignore" }); } catch { return; }
     for (const d of DATEIEN) {
       const alt = execFileSync("git", ["show", `${BASIS}:${d}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 64 << 20 }).split("\n");
       const neu = fs.readFileSync(path.join(WURZEL, d), "utf8").split("\n");
-      expect(neu.length, d).toBe(alt.length);
-      const anders = neu.filter((z, i) => z !== alt[i]);
+      expect(neu.length, d).toBe(alt.length + (MEHR[d] || 0));
+      const anders = neu.filter((z) => !alt.includes(z));   // 23.12 : une ligne déplacée n'est pas une ligne changée
       expect(anders.length, d).toBeGreaterThan(0);
-      for (const z of anders) expect(/dossierAudit|dossier_audit|gefallen|Gefallen/.test(z), `${d} : ${z.slice(0, 120)}`).toBe(true);
+      for (const z of anders) expect(/dossierAudit|dossier_audit|gefallen|Gefallen/.test(z) || SPAETER.some((x) => z.trim().startsWith(x)), `${d} : ${z.slice(0, 120)}`).toBe(true);
     }
   });
 });

@@ -30,7 +30,7 @@
 //  die Glocke angekommen ist; sonst steht die Meldung nur im Chat.
 // ============================================================
 import { schreibRollen, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { schalterAn } from "../../lib/schalterKarte.js";
 
 export const MA_MELDUNG_PRAEFIX = "ma-meldung:";
 /** Eine Glocke einer Meldung (Notfall, Problem, Absage) — an ihrer Id erkannt.
@@ -54,7 +54,7 @@ export function maMeldungEmpfaenger(rechte = schreibRechteAktuell()) {
 /** Die Glocken einer Meldung, eine je Empfänger. Die Id ist abgeleitet
  *  (Meldung × Adresse): ein zweiter Versuch läutet nicht doppelt.
  *  `[]` ohne Art, ohne Meldungs-Id, ohne Text oder ohne Empfänger. */
-export function maMeldungNotifs(art, { msgId, text, rollen, sakra } = {}) {
+export function maMeldungNotifs(art, { msgId, text, rollen, sakra, von } = {}) {
   const a = MA_MELDUNG_ARTEN[art];
   const id = clean(msgId);
   const t = clean(text);
@@ -71,7 +71,7 @@ export function maMeldungNotifs(art, { msgId, text, rollen, sakra } = {}) {
     an,
     typ: a.typ,
     prioritaet: a.prioritaet,
-    titel: a.titel,
+    titel: clean(von) && schalterAn("glocke:info_standard_1223") ? `${a.titel}: ${clean(von)}` : a.titel,   // A5 (23.12) : qui appelle, dès le titre
     text: t.slice(0, 500),
     ziel: { view: "msgs" },
   }));
@@ -187,7 +187,7 @@ async function sakraNachsenden(repo, art, { msgId, text, rollen, finden, frist }
  *  nennt er ihn nicht, sucht ihn das Modul — NACH dem Notruf (s. oben).
  *  `finden`, `frist` : die Türen der Bank. `nachlauf(p)` bekommt das
  *  Versprechen der Sakra-Glocke (die App wartet nicht darauf). */
-export async function maMeldungSenden(repo, art, { msgId, text, rechte, sakra, finden, frist = SAKRA_FRIST_MS, nachlauf } = {}) {
+export async function maMeldungSenden(repo, art, { msgId, text, rechte, sakra, finden, frist = SAKRA_FRIST_MS, nachlauf, von } = {}) {
   const a = MA_MELDUNG_ARTEN[art];
   if (!repo || typeof repo.sendeAlle !== "function") return false;
   let rollen;
@@ -200,7 +200,7 @@ export async function maMeldungSenden(repo, art, { msgId, text, rechte, sakra, f
     : null;
   if (sakraGlocke && typeof nachlauf === "function") nachlauf(sakraGlocke);
   let liste;
-  try { liste = maMeldungNotifs(art, { msgId, text, rollen, sakra: suchen ? null : sakra }); }
+  try { liste = maMeldungNotifs(art, { msgId, text, rollen, sakra: suchen ? null : sakra, von }); }
   catch (e) { console.warn("[ma] Meldung", e); return false; }
   if (!liste.length) return sakraGlocke ? sakraGlocke : false;
   try { await repo.sendeAlle(liste); return true; }
