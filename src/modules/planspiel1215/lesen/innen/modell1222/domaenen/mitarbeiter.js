@@ -14,6 +14,29 @@ export const QUELLEN = Object.freeze(["mitarbeiter", "weeks", "sperren", "bestae
 export const QUELLEN_EINER = Object.freeze([...QUELLEN, "fahrgemeinschaft", "antraege", "tankanfragen", "tagesberichte", "nachrichten"]);
 const FOLGE = RAEUME.mitarbeiter.map((r) => r.id);
 
+/** Ce que l'app sait encore de la personne (host/innenPersonal1223.js) : les heures du contrat, le congé, la PSA confirmée avant la Schicht. Ces lignes
+ *  disent, elles ne jugent pas : ni elles ni un vide n'arrêtent personne. `personal` n'est pas demandé (undefined) : rien n'est ajouté. */
+const ZU = "für dein Profil nicht freigegeben", LEER = "nicht eingetragen", h1 = (x) => (Math.round(x * 10) / 10).toLocaleString("de-DE");
+export function personalDazu(K, x, u) {
+  if (!x.maId || (K.q.personal === undefined && !istObj(K.q.quellenAm))) return u;
+  const z = istGelesen(K.q, "personal") ? K.q.personal.find((y) => istObj(y) && txt(y.ma) === x.maId) || null : null, B = [], G = [], mo = K.g && K.g.von;
+  const v = z && istObj(z.vertrag) ? z.vertrag : null, soll = v && v.st === "da" ? v.je[mo] : null, n = x.einsaetze.length, plan = n ? u.stunden : 0, luecke = n > 0 && x.einsaetze.some(([s]) => s.je == null);
+  const satz = !v ? `Vertragsstunden: ${NG}` : v.st === "zu" ? `Vertragsstunden: ${ZU}` : soll == null ? `Vertragsstunden: ${LEER}`
+    : plan == null ? `${h1(soll)} Vertragsstunden diese Woche, die geplanten Stunden fehlen im Plan` : `${h1(plan)} von ${h1(soll)} Vertragsstunden diese Woche geplant${plan > soll ? `, ${h1(plan - soll)} darüber` : ""}${luecke ? ", eine Uhrzeit fehlt" : ""}`;
+  B.push({ id: "vertrag", name: satz, zustand: soll != null && plan != null ? "ok" : "ohne" });
+  if (v && v.st !== "zu" && soll == null) G.push(geste(K, "vertrag", "Vertragsstunden eintragen", { view: "loehne" }));
+  const r = z && istObj(z.urlaub) ? z.urlaub : null;
+  B.push({ id: "urlaub", name: !r || r.st === "ng" ? `Urlaub: ${NG}` : r.st === "zu" ? `Urlaub: ${ZU}` : r.st === "leer" ? `Urlaubsanspruch: ${LEER}` : `Urlaub ${r.jahr}: noch ${h1(r.rest)} von ${h1(r.anspruch)} ${r.anspruch === 1 ? "Tag" : "Tagen"}`, zustand: r && r.st === "da" ? "ok" : "ohne" });
+  if (r && r.st === "leer") G.push(geste(K, "urlaub", "Urlaubsanspruch eintragen", { view: "urlaubverw" }));
+  const psa = z && Array.isArray(z.psa) ? z.psa : null, da = psa && x.einsaetze.filter(([s, p]) => psaTag(psa, s, p));
+  if (n) B.push({ id: "psa", name: !psa ? `PSA vor der Schicht: ${NG}` : `PSA vor der Schicht: bei ${da.length} von ${zahlWort(n, "Schicht", "Schichten")} bestätigt`, zustand: psa && da.length === n ? "ok" : "ohne" });
+  const sag = (id) => B.find((b) => b.id === id).name;
+  return { ...u, bedingungen: [...u.bedingungen, ...B], gesten: [...u.gesten, ...nurEchte(G)],
+    fuenf: { ...u.fuenf, geplant: `${u.fuenf.geplant} ${sag("vertrag")}.`, beweise: n ? `${u.fuenf.beweise} ${sag("psa")}.` : u.fuenf.beweise === "Keine nötig." ? "Keine nötig: diese Woche ist keine Schicht geplant." : u.fuenf.beweise } };
+}
+/** Le jour où CETTE place a été confirmée ; null : pas de confirmation. */
+const psaTag = (psa, s, p) => { const y = psa.find((q) => q.montag === s.montag && q.bi === s.bi && q.d === s.d && q.pi === p.pi); return y ? { am: y.am } : null; };
+
 const bettVon = (K, maId) => {
   if (!istGelesen(K.q, "unterkunft")) return null;
   const u = K.q.unterkunft.find((z) => istObj(z) && txt(z.ma) === maId && ueberlapptKw(isoTag(z.von) || null, isoTag(z.bis) || null, K.g));
@@ -44,7 +67,8 @@ export function modell(opt = {}) {
       u.fuenf.fehlt = weg.length ? "Nichts: die Abwesenheit ist genehmigt." : !K.sperren ? `Abwesenheiten: ${NG}.` : "Eine Schicht, wenn Personal gebraucht wird.";
       if (!weg.length) { u.gesten = nurEchte([geste(K, "einteilen", "In eine Schicht einteilen", { view: "plan", montag: K.g.von, bereich: "plan" }), ...u.gesten]); u.fuenf.geste = gesteSatz(u.gesten); }
     }
-    return { id: x.maId ? `mitarbeiter:${x.maId}` : `person:${x.key}`, art: "person", name: x.anzeige, ...(n ? {} : { kurz: weg.length ? "abwesend" : K.sperren ? "frei" : NG }), stufe: n ? personRaum(K, x, u.bedingungen) : weg.length ? "abwesend" : "frei", ...u,
+    const raum = n ? personRaum(K, x, u.bedingungen) : weg.length ? "abwesend" : "frei", mehr = personalDazu(K, x, u);
+    return { id: x.maId ? `mitarbeiter:${x.maId}` : `person:${x.key}`, art: "person", name: x.anzeige, ...(n ? {} : { kurz: weg.length ? "abwesend" : K.sperren ? "frei" : NG }), stufe: raum, ...mehr,
       links: nurEchte([...new Set(x.einsaetze.flatMap(([s]) => [s.id, s.bauId && `baustelle:${s.bauId}`]))]) };
   }).sort((a, b) => FOLGE.indexOf(a.stufe) - FOLGE.indexOf(b.stufe) || RANG[a.zustand] - RANG[b.zustand] || a.name.localeCompare(b.name, "de"));   // l'état puis l'alphabet : aucun rang de personne
   const z = (id) => objekte.filter((o) => (id === "frei" || id === "abwesend" ? o.stufe === id : !["frei", "abwesend"].includes(o.stufe) && o.zustand === id)).length;
@@ -77,7 +101,7 @@ function eine(K, id, S, stamm, nichtGelesen, alt) {
   const mein = `mitarbeiter:${id}`, objekte = [];
   const x = personenAus(S).find((p) => p.maId === id) || { key: id, maId: id, name: "", anzeige: titel, einsaetze: [] };
   const bett = bettVon(K, id), u = personUrteil(K, x, { bett: x.einsaetze.length ? bett : undefined });
-  objekte.push({ id: mein, art: "person", name: titel, stufe: x.einsaetze.length ? personRaum(K, x, u.bedingungen) : "besetzung", ...u, links: x.einsaetze.map(([s]) => s.id) });
+  objekte.push({ id: mein, art: "person", name: titel, stufe: x.einsaetze.length ? personRaum(K, x, u.bedingungen) : "besetzung", ...personalDazu(K, x, u), links: x.einsaetze.map(([s]) => s.id) });
   for (const [s, p] of x.einsaetze) {
     // seulement SA place dans la Schicht : le manque des autres n'est pas le sien
     const o = schichtObjekt(K, { ...s, personen: [{ ...p }], soll: null, sollFehlt: [], material: [] });
@@ -87,6 +111,10 @@ function eine(K, id, S, stamm, nichtGelesen, alt) {
       const w = haltepunkt(o.bedingungen, s.vorbei);
       Object.assign(o, { stufe: schichtRaum(K, s, o.bedingungen), zustand: w ? w.zustand : "ok", grund: w ? `${w.name}.` : null, verantwortlich: w ? "Einsatzleitung" : null });
       o.fuenf = { ...o.fuenf, fehlt: o.bedingungen.filter((b) => b.zustand !== "ok").map((b) => b.name).join(" · ") || "Nichts.", geste: gesteSatz(o.gesten) };
+    }
+    if (istGelesen(K.q, "personal")) {   // la PSA de CETTE place ; pas confirmée : dit, jamais un arrêt
+      const z = K.q.personal.find((y) => istObj(y) && txt(y.ma) === id), psa = z && Array.isArray(z.psa) ? z.psa : null, t = psa && psaTag(psa, s, p);
+      o.bedingungen = [...o.bedingungen, { id: "psa", name: !psa ? `PSA vor der Schicht: ${NG}` : t ? `PSA vollständig: bestätigt${t.am ? ` am ${datum(t.am)}` : ""}` : s.vorbei ? "PSA vor der Schicht: nicht bestätigt" : "PSA vor der Schicht: noch nicht bestätigt", zustand: t ? "ok" : "ohne" }];
     }
     objekte.push(o);
   }

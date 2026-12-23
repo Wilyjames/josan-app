@@ -27,6 +27,9 @@ export function verwaltungLesenAn(an = schalterAn) {
   try { return an(VERWALTUNG_LESEN_SCHALTER) === true; } catch { return false; }
 }
 
+/** C2-ANSCHLUSS-MITTEL 23.12. : pour quelles fonctions ce papier est demandé, les cases de l'écran « Plansperre — je Funktion » (codes, aucune personne). Rien de réglé : aucun champ. */
+const fuerWen = (t) => Object.fromEntries([["verlangtFuer", t.voraussetzungFuerFunktionen], ["hinweisFuer", t.hinweisFuerFunktionen]].filter(([, l]) => Array.isArray(l) && l.length).map(([k, l]) => [k, l.map(text).filter(Boolean)]));
+
 /**
  * L'extrait de `state:verwaltung` que les lecteurs attendent, par LISTE BLANCHE. `roh` = le registre tel que le dépôt le lit.
  * JAMAIS repris : dateiId, fname, notiz, pruefung.notiz (la Personalakte), kosten, betrag, lieferant, thema, ni la remise de PSA
@@ -37,7 +40,7 @@ export function verwaltungAuszug(roh) {
   const alleTypen = liste(S.dokumentTypen).filter((t) => text(t.id) && !t.deletedAt);
   const istMed = (t) => t.kategorie === "medizinisch" || t.medizinisch === true;
   const medizinisch = new Set(alleTypen.filter(istMed).map((t) => text(t.id)));
-  const typen = alleTypen.filter((t) => !istMed(t)).map((t) => ({ id: text(t.id), name: text(t.name), pflicht: t.pflicht === true, medizinisch: false }));   // un type médical ne sort pas, ni son nom
+  const typen = alleTypen.filter((t) => !istMed(t)).map((t) => ({ id: text(t.id), name: text(t.name), pflicht: t.pflicht === true, medizinisch: false, ...fuerWen(t) }));   // un type médical ne sort pas, ni son nom
   const dokumente = liste(S.maDokumente).filter((d) => text(d.id) && !d.deletedAt && !medizinisch.has(text(d.typId))).map((d) => ({
     id: text(d.id), mitarbeiterId: text(d.mitarbeiterId), typId: text(d.typId),
     status: istObj(d.pruefung) && PRUEF_STATUS.includes(d.pruefung.status) ? d.pruefung.status : null,

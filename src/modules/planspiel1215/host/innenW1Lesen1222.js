@@ -8,6 +8,7 @@
 //   · lnDigital       la liste des documents → les Leistungsnachweise nés du plan (lib/dokument/abgeleitet.js), signés ou à signer ;
 //   · sperren         state:antraege par host/innenSperrenLesen1220.js (personne et jour, jamais le motif) ;
 //   · kontoMa         Berichte : compte → fiche (kontoZuMa), pour écrire un nom au lieu de « Konto n » ; vues « berichte » ET « stamm » ;
+//   · personal        les heures du contrat, le reste de congé, la PSA confirmée (./innenPersonal1223.js), avec les droits de l'app ;
 //   · darf            { domaine: bool } : les droits d'écrire du profil (roles.js#darfSchreiben, la surcharge des Stammdaten comprise).
 //  Une lecture tombée, refusée ou illisible → la source n'est pas posée → le modèle dit « nicht gelesen ».
 // ============================================================
@@ -23,7 +24,7 @@ export { INNEN_MODELL_SCHALTER, innenModellAn };
 
 const SCHICHT = ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren", "nachweise"];   // nachweise (23.12.) : ./nachweisGilt1223.js, la porte de planification de l'app
 /** Ce que chaque domaine reçoit en plus. */
-export const W1_QUELLEN = Object.freeze({ baustelle: [...SCHICHT, "fotos", "rechnungsdateien", "unterschriftsdokumente"], baustellen: SCHICHT, wochenplan: SCHICHT, mitarbeiter: SCHICHT, sakra: SCHICHT, projekte: [...SCHICHT, "projektStunden"], berichte: ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "kontoMa"] });
+export const W1_QUELLEN = Object.freeze({ baustelle: [...SCHICHT, "fotos", "rechnungsdateien", "unterschriftsdokumente"], baustellen: SCHICHT, wochenplan: SCHICHT, mitarbeiter: [...SCHICHT, "personal"], sakra: SCHICHT, projekte: [...SCHICHT, "projektStunden"], berichte: ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "kontoMa"] });
 /** Les droits d'écrire que les gestes des domaines demandent. */
 export const BEREICHE = Object.freeze(["plan", "bestaetigung", "durchfuehrung", "ln", "ln_anforderung", "material", "unterkunft", "fahrgemeinschaft", "antraege", "kraftstoff", "sakra", "projekte", "nachtrag", "nachtrag_entscheiden", "dateien"]);
 
@@ -124,6 +125,7 @@ export const W1_LESEN = Object.freeze({
   fotos: stuecke("fotos"), rechnungsdateien: stuecke("rechnungsdateien"), unterschriftsdokumente: stuecke("unterschriftsdokumente"),
   sperren: async (b) => sperrenNurLesen(() => import("../../../lib/storage.js").then((m) => m.sGetStand(SPERREN_KEY, null)), { weeks: b.weeks, mitarbeiter: b.mitarbeiter }),
   nachweise: async (b) => (await import("./nachweisGilt1223.js")).nachweisLesen({ weeks: b.weeks, mitarbeiter: b.mitarbeiter }),
+  personal: async (b, rechte, profil) => (await import("./innenPersonal1223.js")).personalLesen(b, rechte, profil),   // C2-ANSCHLUSS-MITTEL 23.12. : Vertragsstunden, Urlaub, PSA, chacun avec son droit
   kontoMa: async (b, rechte) => {
     if (!rechte.includes("berichte") || !rechte.includes("stamm") || !Array.isArray(b.mitarbeiter)) return null;
     const { supabase } = await import("../../../supabase.js");

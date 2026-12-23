@@ -12,7 +12,7 @@ const SCHICHT = kv("antraege conf conf2 durchfuehrung ln wa wa_ohne"), KOPF = ["
 const FUHRPARK = [...kv("fuelreq fuhrpark verwaltung"), "netz_signal_regler", "fahrzeuge"], FAHRT = kv("fahrgemeinschaft fahrgemeinschaft_probleme fahrgemeinschaft_vorschlaege fahrgemeinschaften fuhrpark verwaltung"), HAUS = kv("unterkunft unterkunft_probleme unterkunft_vertraege unterkunft_zuordnungen");
 const MATERIAL = kv("material verwaltung"), TANK = kv("fuelreq fuhrpark"), QM = [...kv("auditmappen nichtkonformitaeten verwaltung"), "arbeitsunfaelle"], ANTRAG = kv(STAMM + " antraege sonstige_antraege qualis verwaltung"), PROJEKT = kv("projekte nachtraege kundenkataloge");
 const GELD = [...kv(STAMM + " erloeszuordnung finanzen fuelreq fuelwk fuhrpark ist lohnkosten material personalakte rechnreg rechnungzuordnung statistik statistik_entscheidungen statistik_wirtschaftregeln tankbelegzuordnung unterkunft unterkunft_vertraege unterkunft_zahlungen unterkunft_zuordnungen verwaltung conf conf2 durchfuehrung"), ...PROJEKT];
-const MITARBEITER = [...SCHICHT, ...KOPF, ...WER, ...kv(STAMM + " fahrgemeinschaft fuelreq msgs sonstige_antraege unterkunft fuhrpark verwaltung")], NACHWEIS = [...kv("conf conf2 durchfuehrung ln"), ...KOPF, ...OFFEN];
+const MITARBEITER = [...SCHICHT, ...KOPF, ...WER, ...kv(STAMM + " fahrgemeinschaft fuelreq msgs sonstige_antraege unterkunft fuhrpark verwaltung psaq buero")], NACHWEIS = [...kv("conf conf2 durchfuehrung ln"), ...KOPF, ...OFFEN];
 
 /** Lieu → les tables et les clés dont SA réponse dépend, en plus du plan. Un lieu absent d'ici est toujours relu. */
 export const HAENGT_AN = {

@@ -150,7 +150,9 @@ const LADEN = {
   // `gesperrt` (23.12.) : les documents à cause desquels l'app n'einplant pas cette personne ce jour-là (./nachweisGilt1223.js) ; illisible : pas de champ
   verwaltung: async (c) => {
     const [v, N] = await Promise.all([c.verwaltung(), Promise.resolve().then(async () => (c.L.nachweise ? c.L.nachweise(c.quellen) : c.passage ? c.passage.w1.nachweise(c.quellen, c.rechte, c.profil) : (await import("./nachweisGilt1223.js")).nachweisLesen(c.quellen))).catch(() => null)]);
-    return v ? { typen: v.typen, dokumente: v.dokumente, ...(Array.isArray(N) ? { gesperrt: N.flatMap((x) => x.dok.map((dok) => ({ dok, ma: x.ma, datum: x.datum, kasten: x.bi }))) } : {}) } : null;
+    // l'interrupteur général « Plansperre » (23.12., ordre du Chef) : éteint, aucun papier n'arrête personne, et la carte le dit
+    const haupt = await import("../../verwaltung/plansperreHaupt1223.js").then((m) => m.plansperreHauptAn(), () => null);
+    return v ? { typen: v.typen, dokumente: v.dokumente, ...(haupt === false ? { sperreAus: true } : {}), ...(Array.isArray(N) ? { gesperrt: N.flatMap((x) => x.dok.map((dok) => ({ dok, ma: x.ma, datum: x.datum, kasten: x.bi }))) } : {}) } : null;
   },
   schulungen: async (c) => { const v = await c.verwaltung(); return v && Array.isArray(v.schulungen) ? v.schulungen : null; },
   personen: async (c) => A.personenAuszug(await c.stammdaten()),
