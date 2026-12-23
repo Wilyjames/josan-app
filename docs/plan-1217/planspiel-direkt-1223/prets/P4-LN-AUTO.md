@@ -33,13 +33,29 @@ select vorlage, buero, zustand, count(*) as anzahl, count(*) filter (where numme
 ```
 **`state:ln` ne peut pas dire « freigegeben »** : ses états sont hochgeladen, whatsapp, geprüft, excel, abgelehnt. C'est le dépôt papier. La Freigabe vit dans `state:dokumente`, la seule source que lit l'envoi par e-mail. Les 9 lignes sans état sont peut-être des choix « Papier / Vorbereitet » (clé finissant par `|lnart`) : à compter aussi.
 
-## Lot 2 · la facture confirmée se reprend d'un clic au Los · 82961bd24b3 · PRÊT, clé éteinte
+## Lot 2 · la facture confirmée se reprend d'un clic au Los · 82961bd24b3 et 2ea982e72fd · PRÊT, clé éteinte
 Avant : le LN-Management confirme la facture au Kasten, puis quelqu'un retape le même numéro au Los du projet. Après : à côté du LN « ohne Rechnung », un bouton « Rechnung <Nr.> übernehmen ». Seulement si une facture, et une seule, est confirmée pour ce LN ; jamais à la place d'un numéro déjà écrit ; rien sans clic.
 - Clé `projekte:abruf_rechnung_vorschlag_1223`, éteinte (fiche dans `docs/schalter/`). Aucune migration. Lexoffice n'est pas touché.
-- Fichiers : `lib/lv/lnRechnungVorschlag1223.js`, `AbrufRechnungVorschlag.jsx`, 2 lignes de `NachtragModellPanel.jsx` (P1 prévenu).
+- Fichiers : `lib/lv/lnRechnungVorschlag1223.js`, `AbrufRechnungVorschlag.jsx`, 2 lignes de `NachtragModellPanel.jsx` et 2 de `TrackerLos.jsx` (P1 prévenu).
+- L'app montée a montré que 82961bd24b3 seul ne se voit pas sur un projet ordinaire : il faut aussi 2ea982e72fd (table « Erfassung » du Los).
 
 ## Lot 3 · le Postfach ne dit plus « versendet » pour un LN non libéré · a792bec377f · PRÊT
 Un LN Büro signé par le bureau s'affichait « versendet · wartet auf Unterschrift Bauüberwacher », même jamais libéré ni envoyé, avec « Fehlende Unterschrift anfordern » comme action. Personne ne pouvait voir qu'il manquait la libération. Maintenant : « Büro unterschrieben · Freigabe fehlt », action « Prüfen und freigeben … ». Libéré sans envoi noté au document : « freigegeben · wartet auf … » ; « versendet » seulement quand le document porte l'envoi.
 - Sans clé (phrase fausse). Un ancien banc (`of1-pdf-buero-1203`) attendait la phrase fausse sur un document non envoyé : son exemple est maintenant un document envoyé.
 
 **Tests des lots 2 et 3 :** la chaîne plan → LN → signature → libération → retour → acceptation → facture, par les vraies portes de l'app, UTC et Berlin ; `src/modules/projekte` 1 188, voisins du Postfach 620, tout vert, UTC. **Pas joués :** suite entière, bancs PGlite.
+
+## Lot 4 · le Postfach guide jusqu'à la libération · f117b5e1a9c · PRÊT
+- Avant la signature du bureau, le bouton de libération d'un LN Büro est gris et dit pourquoi (avant : il refusait seulement après le clic).
+- Un LN Büro pas encore signé disait « Nächste Handlung: nichts offen ». Il dit : « Nach der Leistung im LN-Management unterschreiben, dann freigeben ». Aucun signal ni compteur de plus.
+- « Unterschrift fehlt: ln_management, auftraggeber » devient « LN-Management, Auftraggeber (Bauüberwacher) ».
+- Sans clé (phrases fausses) ; le bouton gris suit la clé déjà allumée `ln:postfach_design_1212`.
+
+## Vu dans l'app montée (build local, base PGlite inventée, clés de production, plus la clé du lot 2)
+Images avant et après : `compte4/captures/p4-ln-auto/`.
+- **Avant** : sur un LN sans Sakra, « In der App unterschreiben » est gris. **Après** : le bureau signe d'un vrai trait, la signature est en base, puis la libération s'ouvre.
+- Libérer un LN signé d'un clic : la décision `freigabe` est en base. Rien d'autre n'est parti.
+- « Rechnung RE-P-9 übernehmen » : le numéro est écrit au Los, en 1440 et en 390.
+- Signature et libération : montrées en 1440 seulement. En 390, le volet d'aperçu couvre les boutons (voir l'inventaire).
+
+**Tests du lot 4 et de 2ea982e72fd :** `src/modules/ln` et tous les lecteurs du Postfach, 2 094 tests, UTC : 1 rouge, corrigé et rejoué vert avec ses voisins (37, UTC et Berlin). Projekte, chaîne et feuilles 1 196 verts, UTC. 57 fichiers de gardes : verts, sauf `lauf4/liens.test.js`, rouge parce que son registre généré est en retard sur cinq fichiers que je n'ai pas touchés (planFolger, leseMerk1223, trois de planspielFassung/direkt). **Pas joués :** suite entière, bancs PGlite.
