@@ -61,6 +61,10 @@ const CONNUS = new Map(Object.entries({
   // passe de ohne/M2 à gruen, le geste « ohne-m2 » sort du générateur. Remplaçant au Drehbuch :
   // 2026-12-03|gf|monat-zu|…#kontrolle, PAS ENCORE REJOUÉ par le joueur du banc (dette nommée ici).
   "2026-12-04|gf|ohne-m2|notationRepository.stellungnahmeSpeichern#kontrolle": "notation (train 30 : la porte refuse le mois clos au retrait d'un nommé, bloc monat ; remplaçant monat-zu non rejoué)",
+  // 23.12.2026 (C4-GARDES) : la porte est maintenant rejouée par le Zwilling (src/lib/vernetzung/wirkung/objektTuer.js:78) ; au registre, WRONG ACTOR passe
+  // de W2 (geste système, par son nom) à W0 (appelée par une porte qui a jugé le droit). Remplaçant au Drehbuch : le même geste, « ohne-w0 »,
+  // PAS ENCORE REJOUÉ par le joueur du banc (dette nommée ici).
+  "2026-11-29|fahrgemeinschaft|ohne-w2|fahrgemeinschaftenRepository.stornoKaskade#kontrolle": "fahrgemeinschaft (23.12 : W2 → W0, remplaçant ohne-w0 non rejoué)",
   "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.belegen#kontrolle": "unterkunft (train 5)",
   "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.loeschen#kontrolle": "unterkunft (train 5)",
   "2026-12-04|unterkunft|ohne-m2|unterkunftVertragRepository.aendern#kontrolle": "unterkunft (train 5)",
