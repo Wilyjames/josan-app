@@ -115,7 +115,7 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
           {l ? <Dimensionen dimensionen={dimensionenVon(l, { auftraege, lektionen })} oeffnen={oeffnen} onAssistent={onAssistent} /> : null}
           <Auftraege auftraege={auftraege} onAssistent={onAssistent} />
           {messung}
-          {l && !nochNicht ? <ZnUngelesen nichtGelesen={l.nichtGelesen} /> : null}
+          {l && !nochNicht ? <ZnUngelesen nichtGelesen={l.nichtGelesen} laedt={l.laedt} /> : null}
         </div>
       </div>
       {alt ? <div className="lgn-alt" data-anker="lage.alles">

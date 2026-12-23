@@ -2,18 +2,19 @@
 //  S5-LAGE · 23.12.2026 — LA LISTE DE TOUTE LA COQUE, UNE SEULE FOIS : la Lage, la bande de chaque écran et le bouton J.
 //  Le calcul est celui de Z0 (kern/faelle.js, kern/teile.js), le même que useListe. Pourquoi pas le crochet lui-même : dans la coque,
 //  chaque nouvelle liste redessine toute l'app ; ici elle n'est annoncée que si quelque chose de visible a changé (`merkmal`).
+//  Le calcul est partagé avec les écrans qui prennent useListe (berechnetGeteilt) : jamais deux à la fois.
 //  La liste de l'app sort tout de suite, les cas calculés arrivent après, puis le direct. Un compte, un profil : une source.
 // ============================================================
 import { KONTO_EREIGNIS } from "./auftragRepository.js";
 import { geraeteSpeicher } from "./speicher.js";
 import { lageListe } from "./lageListe.js";
 import { zustandAbonnieren } from "../zwillingZustand/zustand.js";
-import { berechnetNeu } from "../zwillingNeu/kern/faelle.js";
+import { berechnetGeteilt } from "../zwillingNeu/kern/faelle.js";
 
 const ausDerApp = (profil) => import("../zwillingNeu/kern/anschluss.js").then((m) => m.berechnetPorten(profil));
 const WARTET = Object.freeze({ FAELLE: null, DRAN: null, gelesen: null, frisch: false, rechnet: true });
 /** Ce qui se voit d'une liste : deux listes de même `merkmal` donnent le même écran. */
-export const merkmal = (l) => JSON.stringify(l && [l.gelesen, l.zahlen, l.stand, l.hinweis, l.nichtGelesen, l.vertagt.map((e) => e.id), (l.andere || []).map((e) => e.id),
+export const merkmal = (l) => JSON.stringify(l && [l.gelesen, l.zahlen, l.stand, l.hinweis, l.nichtGelesen, l.laedt, l.vertagt.map((e) => e.id), (l.andere || []).map((e) => e.id),
   [...l.eintraege, ...l.danach].map((e) => [e.id, e.was, e.wo, e.wann, e.bis, e.anzahl, e.schwere, e.dringend, e.warumDu, e.ziel && e.ziel.pfad, e.spaeter])]);
 
 export function lageQuelle(profil, { porten = ausDerApp, speicher = geraeteSpeicher, liste = lageListe, takt = 60000 } = {}) {
@@ -27,7 +28,7 @@ export function lageQuelle(profil, { porten = ausDerApp, speicher = geraeteSpeic
     if (fenster) fenster.addEventListener(KONTO_EREIGNIS, neu);   // les « Später » du compte arrivent après la première image
     Promise.resolve(porten(profil)).then((p) => {
       if (!laeuft) return;
-      B = berechnetNeu(p); const nimm = () => { b = B.stand(); neu(); }; B.abonnieren(nimm); nimm();
+      B = berechnetGeteilt(p); const nimm = () => { b = B.stand(); neu(); }; B.abonnieren(nimm); nimm();
     }).catch((e) => { console.warn("[lage] berechnete Fälle:", String((e && e.message) || e).slice(0, 200)); b = { ...WARTET, rechnet: false }; neu(); });
     return () => { laeuft = false; weg(); clearInterval(uhr); if (fenster) fenster.removeEventListener(KONTO_EREIGNIS, neu); if (B) B.halt(); B = null; };
   }
