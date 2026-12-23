@@ -40,12 +40,26 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
   ].map((p) => Object.freeze(p))),
 });
 
+/** MA-3 · MEINE SACHEN (23.12.2026, c4/ma-sachen-1223) : corrections SANS clé des écrans du Mitarbeiter, prouvées par ma-profil/__tests__/ma-sachen-1223.
+ *  Absente (révision d'avant), une paire ne retire rien ; trouvée deux fois, elle lève. */
+export const MA3_APP = Object.freeze([
+  Object.freeze([" import MaSonstigeKurz from \"../modules/antraege/components/MaSonstigeKurz.jsx\";", ""]),
+  Object.freeze([":null}<MaSonstigeKurz me={me} mitarbeiter={data.stammdaten.mitarbeiter} onOeffnen={setBereich} leer={meine.length?null:<Empty quelle={[\"state:antraege\",\"state:sonstige_antraege\"]}>{tt(\"Noch keine Anträge.\")}</Empty>}/>", ":<Empty quelle={[\"state:antraege\",\"state:sonstige_antraege\"]}>{tt(\"Noch keine Anträge.\")}</Empty>}"]),
+  Object.freeze(["useEffect(()=>{setFehler(\"\");},[von,bis,detail,betrag]);", ""]),
+  Object.freeze(["if(zielTab===\"antr\"&&z&&(z.bereich||(z.modal&&!nurLesen)))setAntrOeffne({...z,t:Date.now()});", ""]),
+]);
+
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle) {
   let s = quelle;
   for (const [neu, alt] of PARCOURS_KOMPLEMENTE[pfad] || []) {
     const n = s.split(neu).length - 1;
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
+    s = s.replace(neu, () => alt);
+  }
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? MA3_APP : []) {
+    const n = s.split(neu).length - 1;
+    if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément MA-3 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
   return s;

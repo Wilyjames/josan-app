@@ -80,7 +80,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           <p className="mx-hp">
             {"Die Disposition prüft die Anfrage und sendet dir das Geld. Danach tippst du auf die Anfrage und sendest dort den Beleg (« Beleg senden »)."}
           </p>
-          {!nurLesen && <button className="mx-btn gold mx-hcta" data-a="tkNew" onClick={() => setAnsicht("neu")}>
+          {!nurLesen && <button className="mx-btn gold mx-hcta" data-anker="ma-tank-neu" data-a="tkNew" onClick={() => setAnsicht("neu")}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
             </svg>
@@ -204,7 +204,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   );
   const wochenArchiv = <MeineKraftstoffWochen me={me} name={name} karte leerZeile={P} />;   // M2.reste-non-fait : Wortlaut 523 ① — AUS kraftstoff:wochen_archiv : rend null
   const list = (
-        <section className="mx-card" id="tk-liste">
+        <section className="mx-card" id="tk-liste" data-anker="ma-tank-anfragen">
           <div className="mx-sec-h">
             <h3>
               {"Meine Anfragen"}
@@ -282,7 +282,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
         </section>
   );
   const konto = (
-        <section className="mx-card">
+        <section className="mx-card" data-anker="ma-tank-konto">
           <div className="mx-sec-h">
             <h3>
               {"Mein Kraftstoff-Konto"}
