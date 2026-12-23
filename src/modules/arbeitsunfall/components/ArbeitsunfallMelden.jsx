@@ -95,7 +95,7 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
             {warten.length > 0 && <div className="mx-fld" data-anker="arbeitsunfall.warteliste"><span>{tt(WARTET_LISTE_TEXT)}</span>
               {warten.map((w) => <small key={w.id} data-wartet={w.id}>⏳ {wannText(w.am)} · {w.baustelle}{w.fehler ? " — " + tt(w.fehler) : ""} <button type="button" className="chip-pick" data-verwerfen={w.id} onClick={async () => { const r = await frage({ titel: tt("Meldung verwerfen?"), text: tt("Die Unfallmeldung wurde noch NICHT gesendet. Verworfen ist sie weg."), gefahr: true, okLabel: tt("Verwerfen") }); if (!r || r.ok === false) return; await arbeitsunfallRepository.verwerfen(w.id); wartenLesen(); }}>{tt("Verwerfen")}</button></small>)}</div>}
             <label className="mx-fld"><span>{tt("Wann ist es passiert?")}<i>*</i></span>
-              <DatumZeitFeld id="au-am" value={f.am} aria-invalid={bad("au-am")} onChange={(e) => patch({ am: e.target.value })} /></label>
+              <DatumZeitFeld feldKlasse="inp mx-q-datum mx-q-zeit" id="au-am" value={f.am} aria-invalid={bad("au-am")} onChange={(e) => patch({ am: e.target.value })} /></label>
             <label className="mx-fld"><span>{tt("Baustelle (auch eine frühere)")}<i>*</i></span>
               <input id="au-bs" type="text" value={f.baustelle} aria-invalid={bad("au-bs")} onChange={(e) => patch({ baustelle: e.target.value })} /></label>
             <label className="mx-fld"><span>{tt("Was ist passiert?")}<i>*</i></span>
