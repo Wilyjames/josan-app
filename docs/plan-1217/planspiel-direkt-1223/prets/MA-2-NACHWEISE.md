@@ -1,7 +1,7 @@
 # MA-2 · Meine Nachweise : fiche du lot 1
 
 **État : PRÊT À RELIRE, pas FINI.** Branche `c4/ma-nachweise-1223` @ f1b026c1c7a15e0772708b49e3eac6335b8ea02e, base 630a1ddafe2 (h96e), avec la tête `c4/ma-tete-1223` @ 6e64e5631b2 déjà dedans. RECETTE a rejoué 29a0c612be0, pas la suite.
-Tableau : `inventaire/MA-2-NACHWEISE.md` (31 FAIT, 3 MANQUE). Image avant/après : `docs/plan-1217/compte4/captures/ma-nachweise-1223/avant-apres-360.jpg`.
+Tableau : `inventaire/MA-2-NACHWEISE.md` (36 FAIT, 5 MANQUE). Image avant/après : `docs/plan-1217/compte4/captures/ma-nachweise-1223/avant-apres-360.jpg`.
 Aucune clé, aucune migration, aucun droit changé. Paie : aucun chiffre changé.
 **Ne pas prendre d462826b148 :** mon erreur, le Plan y tombait à partir de 1024. Corrigé dans 29a0c612be0, avec un test.
 
@@ -56,3 +56,16 @@ La suite entière ; un vrai téléphone et sa caméra ; la vraie base ; la moiti
 - `c4/ma-tete-1223b` (en production avec h96i) contient déjà mes commits jusqu'à 23b4c05a867. Le reste est à reprendre un par un, pas par fusion : 4e23508e6b6, 3bf9d909303, 604d20b2a37, aebcbfae3d6, f1b026c1c7a. MA-1 s'en charge.
 - A2-TERRAIN : conflit dans `BautagebuchEintrag.jsx` et une liste de tests. CSS-TELEFON : seulement le fichier de CSS généré.
 - Caméra : MA-3 a corrigé la même chose (`ohneCode`). MA-1 garde `einfach`.
+
+# Lot 2 : signatures et photos sans réseau
+
+**État : PRÊT À RELIRE, pas FINI.** `c4/ma-nachweise-1223b` @ ae3b92be617cedb9f4a8f4d8c5f82db350095a77, base `c4/ma-tete-1223b` @ 5d6a295fe04. Deux commits : f1b026c1c7a du lot 1, repris, et celui-ci. Aucune clé, aucune migration.
+1. **Une signature faite sans réseau ne partait que si Heute était ouvert.** L'écran promettait « wird übertragen, sobald Netz da ist » ; en restant sur le document, rien après 100 s. Elle part maintenant de tous les écrans, et après une réouverture. L'envoi lui-même n'a pas changé : un passage à la fois, chaque geste vérifié. Nouveau : `src/lib/dokument/unterschriftNachsenden.js`, branché dans `main.jsx`.
+2. **Rückgabe en attente** : la phrase poussait à la rendre une deuxième fois.
+3. « Material nicht erhalten » reste simple avec la nouvelle phrase du bureau écrite par MA-3.
+
+Gardés et arrivés au retour : LN photo, Bautagebuch, Unfall, Rückgabe.
+Remis à **MA-TELEFON** : sans réseau, une PSA signée ou une réponse à une Übergabe n'est pas gardée. L'app le dit, mais la bande du haut dit au même moment « Deine Eingaben werden gespeichert ».
+
+Tests : bancs `unterschrift-nachsenden` (quatre) et `material-nach-tuer`, rouges avant, verts après pour ce qui est branché dans l'app. Voisins : 2 948 verts, puis 2 510 après la dernière retouche. Rouges restants, déjà rouges sur 5d6a295fe04 sans moi : `praefixliste` (deux), `e5-app-komplett`, `ueberwachung-r8`.
+Pas essayé : Nachweis, Verlust, Zeiten, Nachmelden et Reklamieren avec une vraie coupure ; réseau annoncé mais muet (tunnel) ; un vrai téléphone.

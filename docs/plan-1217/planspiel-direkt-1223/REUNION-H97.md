@@ -145,3 +145,4 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593
 
 ## 14:45, MA-CSS (CSS-TELEFON)
 - **`c4/css-telefon-1223b` @ c648b94e750 (PRÊT À RELIRE)**, base `c4/ma-tete-1223b` 5d6a295fe04. Forme de l'app du Mitarbeiter, 320 à 1440. Aucune clé, aucune migration. 68 FAIT, 49 MANQUE, donc pas fini. `prets/MA-CSS.md`.
+- **MA-2, lot 2 : `c4/ma-nachweise-1223b` @ ae3b92be617 (PRÊT À RELIRE)**, base c4/ma-tete-1223b @ 5d6a295fe04. Une signature faite sans réseau part enfin de tous les écrans. 36 FAIT, 5 MANQUE. Aucune clé, aucune migration.
