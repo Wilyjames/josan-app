@@ -1,6 +1,6 @@
 # S3-PROFILE : les seize profils, matin et soir (V5 §4.3, §5). État lu dans le code le 23.12.2026
 
-Base : `c8df5beecde`. Lots 1 à 5 : `c4/smart-josan-profile-1223` @ c677b247437, clé `josan:zwilling_eins_1223` (éteinte).
+Base : `c8df5beecde`. Lots 1 à 6 : `c4/smart-josan-profile-1223` @ 9ea709621c7, clé `josan:zwilling_eins_1223` (éteinte).
 **FAIT** = la ligne est à l'écran avec la clé AN, prouvée par `src/modules/smart/profil/__tests__/` (composants montés, données inventées). Depuis le lot 3, vu aussi dans l'app montée avec les clés de production (base inventée). MANQUE = n'y est pas.
 
 ## Avant ce lot (la base)
@@ -20,13 +20,13 @@ Base : `c8df5beecde`. Lots 1 à 5 : `c4/smart-josan-profile-1223` @ c677b247437,
 | Materialwirtschaft | Sorties du jour, pas prêt / nicht erhalten, retours, stock bas, besoin de la semaine suivante lu dans le Wochenplan | Sorties de demain, retours | Un Auftrag qui n'est pas encore dans le Wochenplan |
 | Fuhrpark | Bedarf, double affectation, TÜV, permis, protocoles, véhicules libres | Bedarf, protocoles, libres demain | rien |
 | Kraftstoff | Demandes urgentes, demandes, Belege, comptes en négatif (nom, jamais le montant) | Urgentes, Belege | « Une Schicht, un Tankgeld » et Belege en double : FAIT. Les écarts de consommation manquent |
-| Unterkunft | Lit manquant, entrées et sorties, lits libres | Les mêmes pour demain | Candidats sans décision : FAIT. Les cas non jugeables manquent |
+| Unterkunft | Lit manquant, entrées et sorties, lits libres | Les mêmes pour demain | Candidats sans décision et cas non jugeables : FAIT |
 | Fahrgemeinschaft | Trajets à revoir, sans trajet inscrit, départs | Sans trajet et départs de demain | rien |
 | Statistiker | Coûts sans Baustelle, heures sans LV, équipes | Coûts, demain | Befunde ouverts : FAIT. Manquent l'écart Plan/Ist et les comparaisons prêtes ; ordre « Tabelle » : `berichte` ne lui est pas ouvert |
 | LN-Management | Manquants, refusés, Rücklauf, scans, signature, factures | Manquants, demain | Leçons du client : FAIT. Vorlagen par client manquent |
 | Projektmanager | LV-Alarm, Lose, Nachträge à déposer et chez le client, heures sans LV, variantes, chaînes, Audit-Probe | Nachträge, demain | Soll/Ist par Los : FAIT (le calcul de la tuile LV du GF ; la page du projet compte en plus les LN envoyés, les deux chiffres peuvent différer) |
 | Qualitätsmanagement | Mesures en retard, efficacité, à évaluer, contrôles, Nachweise, Audit-Probe | Mesures, demain | DB-Erklärung : je n'ai trouvé aucun registre de cette déclaration dans l'app, donc pas de ligne |
-| Administrator | Droits manquants, blocages, erreurs de CET appareil, fiches doubles, documents, Posten | Erreurs, Posten, demain | Changements depuis hier, invitations, santé du serveur |
+| Administrator | Droits manquants, blocages, erreurs de CET appareil, fiches doubles, documents, Posten | Erreurs, Posten, demain | Changements depuis hier : FAIT. Manquent les invitations et la santé du serveur |
 
 ## Commun
 - FAIT : trois ordres par profil, pris dans le catalogue, l'assistant s'ouvre avec la phrase (rien ne part). « nicht gelesen » nommé quand un magasin est tombé. Une règle dont la clé est éteinte n'a pas de ligne.
