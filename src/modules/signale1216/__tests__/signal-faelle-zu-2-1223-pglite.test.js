@@ -44,6 +44,9 @@ describe("20261223147600", () => {
     for (const id of ["zu", "auf", "korb", "weg", "neuweg"]) for (const d of ALLE_PROFILE) await glocke(antragGlockenId(id, d), "antrag_neu", { an: `dispo:${d}`, am: id === "neuweg" ? "2026-12-20T08:00:00Z" : "2026-11-20T08:00:00Z" });
     expect(await eins()).toBe(2 * profile.length); expect(await lauf()).toBe(profile.length);
     const w = await zu(); expect(w["antrag:zu:gf"]).toBe("der Antrag entschieden ist"); expect(w["antrag:korb:gf"]).toBe("der Antrag gelöscht ist"); expect(w["antrag:weg:gf"]).toBe("es den Antrag nicht mehr gibt"); for (const k of Object.keys(w)) expect(k).not.toMatch(/^antrag:(auf|neuweg)|:lohn$/);
+    // jusqu'au 11.11.2026 : « antrag:<id>:<profil> », sans « p: » (relevé du 23.12. : 26 cloches de la direction). L'Antrag ouvert reste ouvert.
+    await q("delete from public.notifications"); for (const id of ["zu", "auf", "weg"]) for (const d of profile) await glocke(`antrag:${id}:${d}`, "antrag_neu", { an: `dispo:${d}`, am: "2026-11-05T08:00:00Z" });
+    expect(await eins()).toBe(profile.length); expect(await lauf()).toBe(profile.length); expect((await q("select distinct split_part(quelle_id, ':', 2) i from public.notifications where zurueckgezogen_am is null")).map((x) => x.i)).toEqual(["auf"]);
     for (const leer of ["[]", "{kaputt"]) { await q("update public.notifications set zurueckgezogen_am = null"); await kv("state:antraege", leer); expect(await lauf(), leer).toBe(0); }
   });
   it("147700 : un Notfall passé, vu par un collègue ou suivi d'un mot du bureau, se ferme ; un envoi automatique ne compte pas ; les mois anciens de la statistique", async () => {
@@ -55,7 +58,8 @@ describe("20261223147600", () => {
   });
   it("147700 : l'inverse rend 147400 et 147600, la reprise revient", async () => {
     const def = async () => (await q("select string_agg(prosrc, '|' order by proname) s from pg_proc where proname like 'signale_faelle_zu%'"))[0].s, lade = (p) => W.exec(__anwenden(() => fs.readFileSync(p, "utf8"))), V = "20261223147700_signale_faelle_genau_1223", neu = await def();
-    await lade(`supabase/rollback/${V}_inverse.sql`); expect(await def()).not.toContain("signal_antrag_sache"); await lade(`supabase/migrations/${V}.sql`); expect(await def()).toBe(neu);
+    const V8 = "20261223147800_signal_antrag_alter_name_1223", sache = async () => (await q("select public.signal_antrag_sache('antrag:x:chefin') s"))[0].s; expect(await sache()).toBe("antrag:x"); await lade(`supabase/rollback/${V8}_inverse.sql`); expect(await sache()).toBe("antrag:x:chefin");
+    await lade(`supabase/rollback/${V}_inverse.sql`); expect(await def()).not.toContain("signal_antrag_sache"); await lade(`supabase/migrations/${V}.sql`); await lade(`supabase/migrations/${V8}.sql`); expect(await def()).toBe(neu);
     for (const f of ["signale_faelle_zu_1223(timestamptz)", "signale_faelle_zu_2_1223(timestamptz)", "signal_antrag_sache(text)"]) for (const r of ["anon", "authenticated"]) expect((await q(`select has_function_privilege('${r}', 'public.${f}', 'execute') x`))[0].x).toBe(false);
   });
   it("la liste = signalErledigt.js ; personne ne l'appelle depuis l'app ; l'inverse, puis la reprise", async () => {
