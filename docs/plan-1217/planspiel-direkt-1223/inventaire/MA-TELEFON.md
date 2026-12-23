@@ -24,7 +24,7 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 18 | Team : l'en-tête prenait trois lignes pour le salut ; « Hallo » et « Guten Tag » à la même minute | Une ligne ; « Guten Tag » partout | 180 → 121 de haut | FAIT |
 | 19 | Profil sans réseau : « Nicht gespeichert: TypeError: Failed to fetch » sans avoir rien saisi | « PSA-Ausgabe: ohne Netz nicht geladen. », relu au retour | 1 vert | FAIT |
 | 20 | Protocole de véhicule : la croix pour fermer était blanche sur crème | Couleur du titre | lu à l'écran, pas revu après | FAIT |
-| 21 | Un message écrit sans réseau a dit une fois « Ein anderes Gerät war schneller — nicht gespeichert » | Une coupure pendant l'envoi n'est plus prise pour un conflit | **vu une seule fois, jamais reproduit ; le test passe aussi sur l'ancien code** | PAS PROUVÉ |
+| 21 | Un message écrit sans réseau a dit une fois « Ein anderes Gerät war schneller — nicht gespeichert » | Une coupure pendant l'envoi n'est plus prise pour un conflit | vu une seule fois ; rejoué avec une réponse perdue et avec un autre poste qui écrit pendant la coupure : jamais revenu, ancien et nouveau code | PAS PROUVÉ |
 | 22 | « Quelle fehlt … » reste environ 15 s après le retour du réseau | Chez COORD2 | vu sur les deux versions | MANQUE |
 | 23 | Une notification peut cacher le champ du chat ou des boutons pendant quelques secondes | | vu | MANQUE |
 | 24 | Feuille Urlaub : étiquettes décalées, jour répété ; Verfügbarkeit en 4 + 3 colonnes | Pour CSS-TELEFON | vu | MANQUE |
@@ -48,6 +48,7 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 41 | **Bureau : Wochenplan ouvert, coupure, un autre poste change la semaine. L'ancien plan restait affiché, sans un mot** | Au retour, l'app demande ce qui a changé et relit seulement cela | coupure de 8 s : 98 s → 6 s ; de 2 min : 103 s → 4,6 s | FAIT, clé `netz:wieder_lesen_1223` éteinte, Empfehlung: an |
 | 42 | Bureau : « Keine Verbindung zum Server » restait affiché alors que le réseau était revenu | Les semaines montrées depuis l'appareil sont relues, le bandeau part avec elles | plus de 60 s, sur l'ancien et le nouveau → 2,1 s ; image (avant) | FAIT |
 | 43 | Aucun moyen d'installer l'app une fois connecté | « App installieren » dans le menu, bureau et Mitarbeiter ; étapes iPhone, Android, ordinateur ; rien si déjà installée | 6 verts ; images 360 et 1440 ; vrai iPhone et vrai Android pas essayés | FAIT, clé `app:installieren_menue_1223` éteinte, Empfehlung: an |
+| 44 | **Fil Disposition : un message tapé pendant que le précédent part encore était effacé sans être envoyé** (vu dans un tunnel, ancien et nouveau code) | Il reste dans le champ ; si on appuie trop tôt, l'app le dit | écran : effacé ; test : 1 rouge → vert | FAIT |
 
 **Vérifié, pas de défaut** : photo de Krankmeldung, Schicht-Tausch, Tag nachmelden, Arbeitsunfall (rechargement compris), PSA, « Wochenplan bestätigen », « Kann nicht », cloche (ouvrir un message, il reste lu), tous sans réseau ; coupures de 8 s (message arrivé 0,26 s après le retour) et de 5 minutes ; pas de message en double ; Vorschuss, Gespräch, Sonstiger Antrag et Panne sans réseau, arrivés au serveur ; mode sombre sur les huit écrans.
 
