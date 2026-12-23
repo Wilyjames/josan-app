@@ -162,6 +162,8 @@ export const LESER = {
   "supabase/rollback/20261129960000_hf_b6bis_woche_gesendet_per_maid_inverse.sql": [2, "nom", "inverse : B6 par nom (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261129960100_hf_b6bis_wkarte_maid_schluessel_inverse.sql": [1, "nennt", "inverse (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261129960300_hf_b6bis_kvs_wa_paritaet_ohne_maid_inverse.sql": [1, "nennt", "inverse : la parité d'avant (JAMAIS JOUÉ D'OFFICE)"],
+  "src/modules/planspielFassung/direkt/teile/bau.js": [1, "nennt", "23.12. : la liste des clés dont le Teil dépend (quand relire) ; la valeur est lue par host/planspiel1215, classé à part"],
+  "src/modules/planspielFassung/direkt/teile/bs_alt.js": [1, "nennt", "23.12. : même liste de clés, même raison"],
   "supabase/rollback/20261130180000_hf_b6bis_kv_tabellen_lesen_maid_inverse.sql": [1, "nennt", "inverse : la porte de 20261030130400, sans fusion — rendrait « casse » la lecture par tables (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261130198600_g4fix_glocke_neues_senden_inverse.sql": [5, "nom", "inverse G4-fix : les corps de 150200 / 180100 (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261219506301_v2_erinnerung_version_server_inverse.sql": [1, "nom", "inverse de 20261219506301 (053564a1ea) : remet v2_erinnerung_sofort de 20261218520000 — l.18 même lecture de state:wa entière (JAMAIS JOUÉ D'OFFICE)"],
