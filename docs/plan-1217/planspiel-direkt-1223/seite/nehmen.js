@@ -1,8 +1,15 @@
-/* ---------- Übernehmen: Vorschlag → Prüfung direkt vor dem Ja → Anfrage wartet → Zusage oder Absage → Abfahrt → Ankunft → Stunden → Nachweis → Geld ----------
-   Alles bleibt in der Probe: Es wird nichts gespeichert und es geht nichts hinaus. Sichere Stunden gibt es erst, wenn zugesagt ist UND vor der Abfahrt nichts mehr offen ist (vorAbfahrt).
+/* ---------- Übernehmen: Vorschlag → Prüfung direkt vor dem Ja → Anfrage wartet → Zusage oder Absage → Machbarkeit → Abfahrt → Ankunft → Stunden → Nachweis → Geld ----------
+   Alles bleibt in der Probe: Es wird nichts gespeichert und es geht nichts hinaus.
+   Zwei Dinge bleiben getrennt: die ZUSAGE (die Person sagt Ja) und die MACHBARKEIT (alles ist geregelt, was der Einsatz braucht:
+   Zeiten, Qualifikation, Weg, Fahrzeug und Plätze, Material, Unterkunft). Gesichert ist eine Stunde erst, wenn sie zugesagt UND machbar ist.
+   Solange eine Bedingung offen ist, fehlt oder scheitert, ist die Abfahrt gesperrt: auf dem Bildschirm und im Code (weiter()).
+   Lösen kann das nur die Lage selbst oder eine ausdrückliche Annahme „… (Probe)“, die im Protokoll steht.
    Ein Vorschlag trägt die Fassung der Annahmen, mit der er gerechnet wurde. Ändert sich bis zum Ja etwas (eine Person, ein Fahrzeug),
    wird neu gerechnet: Der alte Vorschlag wird nicht ausgeführt, sondern gesperrt, und der neue Weg oder die Sackgasse wird erklärt.
-   AN.genommen[] = g : { e (für den Rechner), fall, i, o, kurz, titel, per[], stufe, ist[], merk (Stand davor, für „Zurücknehmen“), fest } */
+   Dasselbe gilt nach der Zusage: Ändert sich eine Bedingung (Entfernung, Bett, Fahrzeug, Person), ist die Abfahrt wieder gesperrt.
+   AN.genommen[] = g : { e (für den Rechner), fall, i, o, kurz, titel, per[], stufe, ist[], merk (Stand davor, für „Zurücknehmen“), fest,
+                         hyp { Schlüssel der Bedingung → { sig, n } : deine Annahme }, raus[] (gescheiterte Bedingungen), snap (Zustände bei der letzten Prüfung),
+                         vorJa (Prüfung vor dem Ja), vorAb (Prüfung direkt vor der Abfahrt), erg (Stunden nach der Schicht), grund { 'ab:3' → warum die Person nicht mehr einspringt } } */
 const NEHMEN = (() => {
   let V = null; const JETZT = ZUSATZ.kern.jetzt, STUFEN = ['Abfahrt', 'Ankunft auf der Baustelle', 'Gearbeitete Stunden', 'Leistungsnachweis', 'Rechnung'];
   const zeile = (z, t, x = '', k = '') => `<div class="log oz" style="--t:${TC[z] || C.soft}"><i class="pkt" style="color:${TC[z] || C.soft}"></i><span><b>${t}</b>${x ? `<br><small>${x}</small>` : ''}${k}</span></div>`;
@@ -14,34 +21,96 @@ const NEHMEN = (() => {
     if (m.size) return [...m.values()];
     return [{ p: -1, rolle: rolle || (x.f.length ? 'fp' : PKEY[(x.hand[0] || {}).profil] || 'el'), ids: x.wahl.map(s => s.id), bis: x.wahl.length ? Math.max(JETZT, Math.min(...x.wahl.map(s => s.beginn))) : JETZT, stand: 'wartet' }];
   }
-  /* Die Prüfung direkt vor dem Handeln: Zeiten, Qualifikation, Weg, Fahrzeug und Plätze, Material, Unterkunft */
+  /* ---------- Die Bedingungen eines Einsatzes: Eine Zusage ist noch keine Machbarkeit ----------
+     Zustand z : 'ok' erfüllt · 'w' offen (unbekannt oder zu bestätigen) · 'f' fehlt (nötig und nicht vergeben) · 'x' gescheitert.
+     Jede Bedingung trägt die Schichten, die an ihr hängen (ids), und wird bei jeder Anzeige mit den Werten von jetzt neu gerechnet:
+     Entfernung, Tempo, Bett-Regel, Fahrzeug und Person können sich auch nach der Zusage ändern.
+     g.hyp[key] = { sig, n } ist deine ausdrückliche Annahme dazu („… (Probe)“). Sie gilt nur, solange die Lage dieselbe ist (sig).
+     Was eine Rechnung scheitern lässt (eine Schicht ist nicht mehr zu erreichen, eine Person fällt aus), hebt keine Annahme auf. */
+  const ZW = { ok: 'erfüllt', w: 'offen', f: 'fehlt', x: 'gescheitert' }, ZF = { ok: C.mint, w: C.gelb, f: C.rot, x: C.rot }, RANG = { ok: 0, w: 1, f: 2, x: 3 };
+  const SECHS = ['Zeiten', 'Qualifikation', 'Weg', 'Fahrzeug und Plätze', 'Material', 'Unterkunft'], FOLGE = ['Zeiten', 'Person', ...SECHS.slice(1)];
+  const dauerT = m => (m < 60 ? m + ' Min.' : Math.floor(m / 60) + ' Std.' + (m % 60 ? ' ' + (m % 60) + ' Min.' : '')), uhrK = t => KERN.berlinTeile(t).uhr, wannT = t => (KERN.tagVon(t) === KERN.tagVon(JETZT) ? 'heute ' + uhrK(t) : uhrM(t)), kmT = w => Math.round(w.km).toLocaleString('de-DE') + ' km';
+  function bedingungen(o, g) {
+    const x = (o && o.x) || o; if (!x || x.statisch || !x.wahl) return Object.assign([], { reise: [] });
+    const raus = g ? g.weg : [], W = x.wahl.filter(s => !raus.includes(s.id)), alle = W.map(s => s.id), B = k => (x.bed || []).find(q => q.key === k) || {}, hyp = (g && g.hyp) || {}, l = [], reise = [];
+    const an0 = g && g.e ? g.e.an : null, spaeter = (art, i) => !!AN[art][i] && !!an0 && !(an0[art] || []).includes(+i) && !((g.fest && g.fest[art]) || []).includes(+i);
+    const antwortVon = p => { const q = g && g.per.find(y => y.p === p); return q ? q.stand : 'vor'; }, idsVon = f => W.filter(f).map(s => s.id);
+    /* eine Bedingung aufnehmen: Eine gültige Annahme hebt „offen“ und „fehlt“ auf. Passt sie nicht mehr zur Lage, gilt sie nicht mehr (alt). */
+    const dazu = c => { const h = hyp[c.key]; c.roh = c.z; c.probe = false; c.alt = false; if (h && (c.z === 'w' || c.z === 'f')) { if (c.gilt ? c.gilt(h) : h.sig === c.sig) { c.z = 'ok'; c.probe = true; if (c.probeText) c.text = c.probeText; } else c.alt = true; } c.titel = c.name + (c.wer ? ' · ' + c.wer : ''); l.push(c); return c; };
+    /* 1 · Zeiten: Ruhezeit und Wochenstunden prüft der Rechenkern, bevor er einen Weg zeigt. Ein späterer Beginn ist eine Tatsache und schon abgezogen. */
+    const sp = W.filter(s => s.beginn > s.von), lang = Math.max(0, ...W.flatMap(s => s.bes.map(q => (q.p >= 0 ? KOSTEN.fahrzeit(q.p, s.b) || 0 : 0))));
+    dazu({ key: 'zeit', name: 'Zeiten', wer: '', z: 'ok', ids: alle, sig: '', text: 'Ruhezeit und Wochenstunden sind eingehalten.' + (lang ? ' Die Fahrt zur Schicht zählt dabei nicht mit (längste: ' + dauerT(lang) + ').' : '') + (sp.length ? ' ' + zahl(sp.length, 'Schicht kann', 'Schichten können') + ' erst später beginnen: ' + sp.slice(0, 2).map(s => uhrK(s.beginn) + ' statt ' + uhrK(s.von) + ' Uhr').join(', ') + '. Diese Zeit ist in den Stunden schon abgezogen.' : '') });
+    /* 2 · Person: Fällt sie nach der Übernahme aus, rechnet der übernommene Weg noch mit ihr. Das sperrt. */
+    const pers = [...new Set(W.flatMap(s => s.bes.map(q => q.p)).filter(p => p >= 0))];
+    for (const p of pers) if (spaeter('aus', p) || spaeter('ab', p)) { const was = AN.aus[p] ? 'fällt bis Sonntag aus' : 'springt nicht mehr ein';
+      dazu({ key: 'person:' + p, name: 'Person', wer: NM(p), p, z: 'x', ids: idsVon(s => s.bes.some(q => q.p === p)), sig: '', nein: 'Schichten freigeben (Probe)', kurz: was, grund: was, text: NM(p) + ' ' + was + ': Diese Annahme kam nach der Übernahme. Der übernommene Weg rechnet noch mit dieser Person.' }); }
+    /* 3 · Qualifikation je Person: Die Verfügbarkeit klärt die Antwort der Person. Ein Nachweis, der nicht geprüft ist, bleibt auch nach der Zusage offen. */
+    for (const p of pers) {
+      const bes = W.flatMap(s => s.bes.filter(q => q.p === p)), fn = [...new Set(bes.map(q => q.fn).filter(Boolean))];
+      const gruende = [...new Set(bes.filter(q => !q.sicher).flatMap(q => (q.gr && q.gr.length ? q.gr : ['noch zu bestätigen']).flatMap(t => String(String(t).split(/noch zu bestätigen:\s*/)[1] || t).split(/;\s*/))).map(t => t.trim()).filter(Boolean))];
+      const verf = gruende.filter(t => /Verfügbarkeit/.test(t)), rest = gruende.filter(t => !/Verfügbarkeit/.test(t)), wartet = verf.length > 0 && antwortVon(p) !== 'ja', nachweis = /Nachweis/.test(rest.join(' '));
+      const c = dazu({ key: 'quali:' + p, name: 'Qualifikation', wer: NM(p), p, z: rest.length ? 'w' : 'ok', ids: idsVon(s => s.bes.some(q => q.p === p)), sig: rest.join('|'), hebel: ['ab', p], grund: nachweis ? 'Nachweis fehlt' : 'Qualifikation nicht bestätigt',
+        ja: nachweis ? 'Nachweis geprüft (Probe)' : 'Geklärt (Probe)', nein: nachweis ? 'Nachweis fehlt (Probe)' : 'Scheitert (Probe)', los: 'Annahme lösen', kurz: rest.join('; ') });
+      c.text = (fn.length ? 'Gebraucht: ' + fn.join(', ') + '. ' : '') + (rest.length ? (c.probe ? 'Angenommen (Probe): ' + rest.join('; ') + ' ist geklärt.' : 'Offen: ' + rest.join('; ') + '.') : 'Alle Nachweise gelten.') + (verf.length ? (wartet ? ' Verfügbarkeit: Sie klärt sich mit der Antwort der Person.' : ' Verfügbarkeit: mit der Zusage erklärt.') : '');
+      if (wartet) { c.wartet = true; if (c.z === 'ok') { c.z = 'w'; c.roh = 'w'; c.nurAntwort = true; c.kurz = 'Antwort fehlt'; } }
+    }
+    /* 4 · je Person und Baustelle: der Weg (Anreise), der Platz für die Fahrt und das Bett */
+    const grp = new Map(); for (const s of W) for (const q of s.bes) { if (q.p < 0) continue; const k = q.p + '|' + s.b, e = grp.get(k) || { k, p: q.p, b: s.b, bn: s.bn || 'Baustelle', S: [], fahrt: [], uk: [] }; e.S.push(s); e.fahrt.push(q.fahrt); e.uk.push(q.uk); grp.set(k, e); }
+    const regel = KOSTEN.bettRegel();
+    for (const e of grp.values()) {
+      e.S.sort((a, c) => a.beginn - c.beginn); const w = KOSTEN.strecke(e.p, e.b), wer = NM(e.p) + ' → ' + e.bn, ids = e.S.map(s => s.id), fz = w.km == null ? null : Math.round(w.km / AN.kmh * 60), hW = hyp['weg:' + e.k], n = e.S.length;
+      const sigW = w.art === 'fehlt' ? 'fehlt' : w.art === 'geschaetzt' ? 'g:' + w.km : 'fest', angen = !!hW && hW.sig === sigW && w.art === 'geschaetzt', rechnet = w.km != null && (w.art !== 'geschaetzt' || angen);
+      /* Abfahrt spätestens = Schichtbeginn minus Fahrzeit, aber nie vor jetzt. Ankunft = Abfahrt plus Fahrzeit. Wer nach dem Schichtende ankäme, erreicht die Schicht nicht mehr. */
+      const lauf = fz == null ? [] : e.S.map(s => { const ab = Math.max(JETZT, s.beginn - fz), an = ab + fz, spaet = Math.max(0, an - s.beginn), pl = Math.max(1, Math.round(s.min / Math.max(1, s.bis - s.beginn))); return { s, ab, an, spaet, zu: an >= s.bis, verlust: Math.min(s.min, spaet * pl) }; });
+      const gut = lauf.filter(q => !q.zu), zu = lauf.filter(q => q.zu), erst = gut[0] || null, grundW = { hebel: ['ab', e.p], grund: 'Fahrt nicht möglich', p: e.p, b: e.b, name: 'Weg', wer };
+      const quelle = w.km == null ? '' : kmT(w) + (w.art === 'annahme' ? ' (deine Entfernung)' : w.art === 'eigen' ? ' (aus eigener Tankanfrage)' : ' (geschätzt' + (w.n ? ' nach ' + zahl(w.n, 'Fahrt', 'Fahrten') + ' der Kollegen' : '') + ')') + ', ' + dauerT(fz) + ' Fahrt bei ' + AN.kmh + ' km/h';
+      const fahrplan = q => (q.ab <= JETZT ? 'Abfahrt sofort (' + uhrK(JETZT) + ' Uhr)' : 'Abfahrt spätestens ' + wannT(q.ab) + ' Uhr') + ', Ankunft ' + (KERN.tagVon(q.an) === KERN.tagVon(q.ab) ? uhrK(q.an) : wannT(q.an)) + ' Uhr: ' + (q.spaet ? dauerT(q.spaet) + ' nach Schichtbeginn' : 'pünktlich');
+      if (w.km == null) dazu({ ...grundW, key: 'weg:' + e.k, z: 'w', ids, sig: 'fehlt', ja: 'Kommt pünktlich an (Probe)', nein: 'Fahrt scheitert (Probe)', los: 'Annahme lösen', kurz: 'Entfernung nicht gelesen',
+        text: 'Entfernung nicht gelesen: Für diese Person und diese Baustelle gibt es keine Tankanfrage. Abfahrt und Ankunft sind nicht zu rechnen. Trage die Entfernung unter „Was kostet es?“ ein, dann wird gerechnet.', probeText: 'Entfernung nicht gelesen. Angenommen (Probe): Die Person kommt pünktlich an.' });
+      else if (!rechnet) dazu({ ...grundW, key: 'weg:' + e.k, z: 'w', ids, sig: sigW, ja: 'Mit der Schätzung rechnen (Probe)', nein: 'Fahrt scheitert (Probe)', kurz: 'Entfernung geschätzt',
+        text: 'Entfernung nur geschätzt: ' + quelle + '. Träfe das zu: ' + (erst ? fahrplan(erst) : 'keine Schicht mehr zu erreichen') + (zu.length && erst ? '; ' + zahl(zu.length, 'Schicht wäre', 'Schichten wären') + ' nicht mehr zu erreichen' : '') + '. Zu bestätigen.' });
+      else {
+        if (gut.length) { const ver = gut.reduce((a, q) => a + q.verlust, 0), c = dazu({ ...grundW, key: 'weg:' + e.k, z: 'ok', ids: gut.map(q => q.s.id), sig: sigW, spaet: new Map(gut.filter(q => q.verlust).map(q => [q.s.id, q.verlust])), verlust: ver, los: angen ? 'Schätzung nicht mehr annehmen' : '', kurz: ver ? dauerT(erst.spaet) + ' Verspätung' : '',
+            text: quelle + '. ' + fahrplan(erst) + '.' + (ver ? ' Das kostet ' + dauerT(ver) + ' Arbeit.' : '') + (gut.length > 1 ? (gut.slice(1).some(q => q.spaet) ? ' Die späteren Schichten sind einzeln gerechnet.' : ' Die ' + zahl(gut.length - 1, 'spätere Schicht', 'späteren Schichten') + ' erreicht die Person pünktlich.') : '') });
+          if (angen) { c.probe = true; c.roh = 'w'; } reise.push({ p: e.p, wer, ab: erst.ab, an: erst.an, spaet: erst.spaet, verlust: ver, quelle }); }
+        if (zu.length) dazu({ ...grundW, key: 'zuspaet:' + e.k, z: 'x', ids: zu.map(q => q.s.id), sig: '', grund: 'Schicht nicht zu erreichen', gerechnet: true, min: zu.reduce((a, q) => a + q.s.min, 0), nein: zahl(zu.length, 'Schicht', 'Schichten') + ' freigeben (Probe)', kurz: zahl(zu.length, 'Schicht', 'Schichten') + ' nicht zu erreichen',
+          text: zahl(zu.length, 'Schicht ist', 'Schichten sind') + ' nicht mehr zu erreichen (' + stdM(zu.reduce((a, q) => a + q.s.min, 0)) + '): Die Fahrt dauert ' + dauerT(fz) + ', früheste Ankunft ' + wannT(JETZT + fz) + ' Uhr. ' + (zu.length === 1 ? 'Die Schicht endet ' : 'Die erste endet ') + wannT(zu[0].s.bis) + ' Uhr.' });
+      }
+      /* der Platz: Womit fährt die Person? Der Rechenkern nennt Teamfahrzeug, Fahrgemeinschaft oder eigene Anreise. Liest er nichts davon, ist das offen. */
+      const fa = e.fahrt.map(q => (q ? q.art : 'nicht_gelesen')), ft = [...new Set(e.fahrt.map(q => (q && q.art !== 'nicht_gelesen' && q.text) || '').filter(Boolean))], ohne = fa.includes('nicht_gelesen');
+      dazu({ key: 'platz:' + e.k, name: 'Fahrzeug und Plätze', wer, p: e.p, b: e.b, z: ohne ? 'w' : 'ok', ids, sig: 'ng', hebel: ['ab', e.p], grund: 'kein Platz, keine Fahrt', ja: 'Fahrt ist geregelt (Probe)', nein: 'Kein Platz, keine Fahrt (Probe)', los: 'Annahme lösen', kurz: ohne ? 'Fahrt nicht gelesen' : '',
+        text: ohne ? 'Womit die Person fährt, ist nicht gelesen: kein Teamfahrzeug in der Schicht, kein Platz in einer Fahrgemeinschaft, keine eigene Anreise.' : ft.join(' · ') || 'Die Fahrt ist geregelt.', probeText: 'Fahrt nicht gelesen. Angenommen (Probe): Die Fahrt ist geregelt.' });
+      /* das Bett: Die App vergibt es (belegt), kennt ein freies (noch zu belegen) oder keines (suchen). Liest sie keinen Bedarf, gilt die Regel der Betriebswerte (Entfernung oder Fahrzeit). */
+      const ua = e.uk.map(u => (u ? u.art : 'nicht_noetig')), kern = ['suchen', 'nicht_gelesen', 'frei', 'belegt'].find(a => ua.includes(a)) || 'nicht_noetig', ut = (e.uk.find(u => u && u.art === kern) || {}).text || '';
+      const nachRegel = w.km != null && (w.km >= regel.km || fz >= regel.min), noetig = kern !== 'nicht_noetig' || nachRegel, unklar = kern === 'nicht_noetig' && w.km == null;
+      dazu({ key: 'uk:' + e.k, name: 'Unterkunft', wer, p: e.p, b: e.b, z: kern === 'belegt' ? 'ok' : kern === 'frei' || kern === 'nicht_gelesen' ? 'w' : kern === 'suchen' || nachRegel ? 'f' : unklar ? 'w' : 'ok', ids, sig: 'bett', naechte: noetig ? n : 0, gilt: h => (h.n || 0) >= (noetig ? n : 0), hebel: ['ab', e.p], grund: 'kein Bett',
+        ja: unklar ? 'Kein Bett nötig (Probe)' : 'Bett ist vergeben (Probe)', nein: 'Kein Bett zu bekommen (Probe)', los: unklar ? 'Annahme lösen' : 'Bett fällt weg (Probe)', kurz: noetig ? zahl(n, 'Nacht', 'Nächte') : unklar ? 'Bedarf unbekannt' : '',
+        text: kern !== 'nicht_noetig' ? (ut || 'Bett nötig') + ' · ' + zahl(n, 'Nacht', 'Nächte') + '.' : nachRegel ? 'Bett nötig für ' + zahl(n, 'Nacht', 'Nächte') + ' (' + KOSTEN.bettKurz() + (w.art === 'geschaetzt' ? '; die Entfernung ist geschätzt' : '') + '). In der App ist dafür kein Bett vergeben.'
+          : unklar ? 'Ob ein Bett nötig ist, lässt sich nicht prüfen: Die Entfernung ist nicht gelesen (Regel: ' + KOSTEN.bettKurz() + ').' : 'Kein Bett nötig: ' + kmT(w) + ' und ' + dauerT(fz) + ' Fahrt liegen unter der Grenze (' + KOSTEN.bettKurz() + ').',
+        probeText: unklar ? 'Entfernung nicht gelesen. Angenommen (Probe): Es ist kein Bett nötig.' : 'Bett nötig für ' + zahl(n, 'Nacht', 'Nächte') + '. Angenommen (Probe): Das Bett ist vergeben.' });
+    }
+    /* 5 · Fahrzeuge, die wechseln: Übergabe oder neues Fahrzeug. Fällt eines nach der Übernahme aus, sperrt das. */
+    const wagen = new Map(); for (const s of W) if (s.fz) { const e = wagen.get(s.fz.f) || { f: s.fz.f, S: [], art: new Set(), unsicher: 0, text: new Set() }; e.S.push(s); e.art.add(s.fz.art); if (s.fz.art !== 'bleibt' && !s.fz.sicher) e.unsicher++; if (s.fz.art !== 'bleibt' && s.fz.text) e.text.add(s.fz.text); wagen.set(s.fz.f, e); }
+    let fzN = 0;
+    for (const e of wagen.values()) { const aus = e.f >= 0 && spaeter('fz', e.f), wechselt = [...e.art].some(a => a !== 'bleibt'); if (!aus && !wechselt) continue; fzN++; const ueb = e.art.has('uebergabe');
+      dazu({ key: 'fz:' + e.f, name: 'Fahrzeug und Plätze', wer: e.f >= 0 ? 'Fahrzeug ' + FZN(e.f) : 'Fahrzeug nicht gelesen', f: e.f, z: aus ? 'x' : e.unsicher ? 'w' : 'ok', ids: e.S.map(s => s.id), sig: [...e.art].sort().join(',') + ':' + e.unsicher, hebel: e.f >= 0 ? ['fz', e.f] : null, grund: 'Fahrzeug fällt aus',
+        ja: ueb ? 'Übergabe bestätigt (Probe)' : 'Fahrzeug bestätigt (Probe)', nein: aus ? 'Schichten freigeben (Probe)' : 'Fahrzeug fällt aus (Probe)', los: 'Annahme lösen', kurz: aus ? 'fällt aus' : e.unsicher ? (ueb ? 'Übergabe offen' : 'noch zu bestätigen') : '',
+        text: aus ? 'Das Fahrzeug fällt aus: Diese Annahme kam nach der Übernahme. Der übernommene Weg rechnet noch mit ihm.' : ([...e.text].slice(0, 2).join(' · ') || (e.unsicher ? 'Noch zu bestätigen.' : 'Das Fahrzeug steht bereit.')) + ' · ' + zahl(e.S.length, 'Schicht', 'Schichten'),
+        probeText: ueb ? 'Angenommen (Probe): Die Übergabe ist bestätigt.' : 'Angenommen (Probe): Das Fahrzeug ist bestätigt.' }); }
+    if (!fzN && !grp.size) dazu({ key: 'fz', name: 'Fahrzeug und Plätze', wer: '', z: 'ok', ids: [], sig: '', text: 'Kein Fahrzeug wechselt.' });
+    /* 6 · Material */
+    const md = B('material').d, MT = { gut: 'in Ordnung', achtung: 'noch zu bestätigen', rot: 'blockiert' };
+    dazu({ key: 'material', name: 'Material', wer: '', z: md === 'rot' ? 'f' : md === 'achtung' ? 'w' : 'ok', ids: alle, sig: String(md), grund: 'Material fehlt', ja: 'Material ist da (Probe)', nein: 'Material fehlt (Probe)', los: 'Annahme lösen', kurz: md === 'rot' ? 'blockiert' : md === 'achtung' ? 'zu bestätigen' : '',
+      text: md ? 'Material für diese Schichten: ' + MT[md] + '.' : 'Für diese Schichten ist kein Material eingetragen.', probeText: 'Angenommen (Probe): Das Material ist da.' });
+    l.sort((a, c) => FOLGE.indexOf(a.name) - FOLGE.indexOf(c.name));
+    return Object.assign(l, { reise });
+  }
+  /* Die Prüfung direkt vor dem Handeln: dieselben Bedingungen, zu sechs Zeilen gefasst. Zustand: 'ok' erfüllt · 'w' offen · 'f' fehlt · 'x' gescheitert */
   function pruefliste(o) {
     if (o.x.statisch) return [['Handgriff der App', 'ok', 'Der Rechenkern rechnet dafür keine Stunden. Beim Ja öffnet die App den passenden Bildschirm.']];
-    const x = o.x, l = [], spaet = x.wahl.filter(s => s.beginn > s.von), B = k => x.bed.find(q => q.key === k) || {}, T = { gut: 'in Ordnung', achtung: 'noch zu bestätigen', rot: 'blockiert' };
-    l.push(['Zeiten', spaet.length ? 'w' : 'ok', 'Ruhezeit und Wochenstunden sind eingehalten.' + (spaet.length ? ' ' + zahl(spaet.length, 'Schicht kann', 'Schichten können') + ' erst später beginnen: ' + spaet.slice(0, 2).map(s => KERN.berlinTeile(s.beginn).uhr + ' statt ' + KERN.berlinTeile(s.von).uhr + ' Uhr').join(', ') + '.' : '')]);
-    const gr = [...new Set(x.wahl.flatMap(s => s.bes.flatMap(q => q.gr)))], fn = [...new Set(x.wahl.flatMap(s => s.bes.map(q => q.fn)))];
-    l.push(['Qualifikation', gr.length ? 'w' : 'ok', fn.length ? 'Gebraucht: ' + fn.join(', ') + '. ' + (gr.length ? 'Offen: ' + gr.slice(0, 3).join(', ') + '.' : 'Alle Nachweise gelten.') : 'Kein Personenwechsel.']);
-    const wege = personen(o).filter(q => q.p >= 0).map(q => { const s = x.wahl.find(y => y.id === q.ids[0]), fz = KOSTEN.fahrzeit(q.p, s.b); return { p: q.p, fz, ab: fz == null ? null : s.beginn - fz, beginn: s.beginn, art: KOSTEN.strecke(q.p, s.b).art }; }), gesch = wege.filter(q => q.art === 'geschaetzt').length;
-    l.push(['Weg', wege.some(q => q.fz == null) || gesch ? 'w' : 'ok', wege.length ? wege.slice(0, 3).map(q => NM(q.p) + ': ' + (q.fz == null ? 'Entfernung nicht gelesen' : (q.ab <= JETZT ? 'muss sofort los' : 'Abfahrt spätestens ' + uhrM(q.ab)) + (q.art === 'geschaetzt' ? ' (Entfernung geschätzt)' : q.art === 'annahme' ? ' (deine Entfernung)' : ''))).join(' · ') + (wege.length > 3 ? ' · und ' + (wege.length - 3) + ' weitere' : '') + `. Annahme: ${AN.kmh} km/h.` : 'Keine zusätzliche Fahrt.']);
-    const fz = x.wahl.filter(s => s.fz && s.fz.art !== 'bleibt');
-    l.push(['Fahrzeug und Plätze', fz.some(s => !s.fz.sicher) ? 'w' : 'ok', fz.length ? [...new Set(fz.map(s => s.fz.text || FZN(s.fz.f)))].slice(0, 2).join(' · ') : 'Kein Fahrzeug wechselt.']);
-    l.push(['Material', B('material').d === 'rot' ? 'x' : B('material').d === 'achtung' ? 'w' : 'ok', B('material').d ? 'Material für diese Schichten: ' + T[B('material').d] + '.' : 'Für diese Schichten ist kein Material eingetragen.']);
-    const uk = [...new Set(x.wahl.flatMap(s => s.bes.map(q => (q.uk && !/nicht/.test(q.uk.art) ? q.uk.text || q.uk.art : ''))).filter(Boolean))];
-    const kn7 = KOSTEN.von(x);
-    l.push(['Unterkunft', B('unterkunft').d === 'rot' ? 'x' : uk.length || kn7.naechte ? 'w' : 'ok', uk.length ? uk.slice(0, 2).join(' · ') : kn7.naechte ? 'Bett nötig für ' + zahl(kn7.naechte, 'Nacht', 'Nächte') + ' (' + KOSTEN.bettKurz() + '). In der App ist dafür kein Bett vergeben: vor der Abfahrt zu klären.' : 'Kein Bett nötig.']);
-    return l;
-  }
-  /* Eine Zusage ist keine Abfahrt. Was für diese Schichten vor der Abfahrt noch offen ist: [Punkt, Satz]. Blockiert oder noch zu bestätigen sperrt ; eine Entfernung,
-     die niemand kennt, auch. Nur ein Hinweis bleibt: ein späterer Beginn, eine geschätzte Entfernung. „Geklärt (Probe)“ löst einen Punkt, aber nie einen unbekannten Weg. */
-  const mitWahl = (o, wahl) => ({ ...o, x: { ...o.x, wahl } });
-  function vorAbfahrt(o, klar = []) {
-    if (o.x.statisch || !o.x.wahl.length) return [];
-    return pruefliste(o).filter(q => q[1] !== 'ok' && (q[0] === 'Zeiten' ? false : q[0] === 'Weg' ? o.x.wahl.some(s => s.bes.some(b => b.p >= 0 && KOSTEN.fahrzeit(b.p, s.b) == null)) : !klar.includes(q[0]))).map(q => [q[0], q[2]]);
-  }
-  const offenG = g => vorAbfahrt(mitWahl(g.o, bleibt(g)), g.klar);
-  function klaeren(gi, punkt) {
-    const g = AN.genommen[gi]; if (!g || g.verfallen || g.stufe < 1 || punkt === 'Weg' || !offenG(g).some(q => q[0] === punkt)) return;
-    g.klar = [...(g.klar || []), punkt]; PROT.neu({ art: 'annahme', titel: 'Als geklärt angenommen (Probe): ' + punkt, grund: g.kurz, fall: g.fall, wer: 'du' }); AN.geaendert(); zeig(gi);
+    const B = bedingungen(o, null), LEER = { Qualifikation: 'Kein Personenwechsel.', Weg: 'Keine zusätzliche Fahrt.', Unterkunft: 'Kein Bett nötig.' };
+    return SECHS.map(n => { const l = B.filter(c => c.name === n), bad = l.filter(c => c.z !== 'ok').sort((a, c) => RANG[c.z] - RANG[a.z]), zeig = bad.length ? bad : l;
+      return [n, bad.length ? bad[0].z : 'ok', l.length ? zeig.slice(0, 3).map(c => (c.wer && (zeig.length > 1 || n !== 'Qualifikation') ? c.wer + ': ' : '') + c.text).join(' ') + (zeig.length > 3 ? ' Und ' + (zeig.length - 3) + ' weitere.' : '') : LEER[n] || '']; });
   }
   const schritteH = o => (o.x.wahl.length ? o.x.wahl.slice(0, 24).map((s, i) => `<div class="log" style="--t:${C.lila}"><time>${i + 1}.</time>${ico(s.bes.length ? 'user' : 'car')}<span><b>${s.bn}</b> · ${zeitW(s.von, s.bis)}<br><small>${[...s.bes.map(q => NM(q.p) + ' (' + q.fn + ') springt ein'), s.fz && s.fz.art !== 'bleibt' ? 'Fahrzeug ' + FZN(s.fz.f) : ''].filter(Boolean).join(' · ')} · ${stdM(s.min)}</small></span></div>`).join('') : o.s.slice(0, 12).map((q, i) => `<div class="log" style="--t:${C.lila}"><time>${i + 1}.</time>${ico('check')}<span>${q[0]}</span></div>`).join(''));
   /* ---------- 1 · Der Vorschlag im Fenster ---------- */
@@ -52,11 +121,12 @@ const NEHMEN = (() => {
     else { if (!hatFall()) return; fall = S.fall; l = opts(); i = Math.min(S.opt, l.length - 1); kurz = 'Weg ' + ABC(i); if (GERECHNET(fall)) { f = { art: 'fall', id: fall }; r = RF(); } else { f = null; r = { gelesen: true }; } }
     if (!r) return toast('Die Rechnung läuft noch. Gleich geht es weiter.'); const o = l[i]; if (!o) return toast('Hier gibt es keinen Weg zum Übernehmen.');
     const da = AN.genommen.find(g => g.fp === o.x.fp && g.fall === fall && !g.verfallen); if (da) return zeig(AN.genommen.indexOf(da));
-    V = { f, i, o, kurz, fall, rolle: f ? '' : F().werc, fassung: AN.nr, fp: o.x.fp, wer: 'du', alt: l.filter(x => x !== o).map((x, k) => x.n + ' (' + std(x.std) + ')') }; vFenster();
+    V = { f, i, o, kurz, fall, rolle: f ? '' : F().werc, fassung: AN.nr, fp: o.x.fp, wer: 'du', alt: l.filter(x => x !== o).map((x, k) => x.n + (x.std == null ? '' : ' (' + std(x.std) + ')')) }; vFenster();
   }
+  const pzeile = q => zeile(q[1] === 'f' ? 'x' : q[1], q[0] + ' · ' + ZW[q[1]], q[2]);
   function vFenster(warte) {
-    const o = V.o, per = personen(o, V.rolle), neu = AN.nr !== V.fassung && !!V.f, st = !!o.x.statisch;
-    fenster('Das passiert nach deinem Ja', `<p><b>${V.kurz}: ${o.n}</b></p>${st ? (o.t ? `<p>${o.t}</p>` : '') : `<div class="kz4 drei"><div class="kz" style="--t:${C.mint}"><b>${std(o.std)}</b><small>möglich</small></div><div class="kz" style="--t:${C.gelb}"><b>${std(o.std)}</b><small>noch zu bestätigen</small></div><div class="kz" style="--t:${C.ink}"><b>0 Std.</b><small>sicher, bis jemand zusagt</small></div></div>`}<h3 class="grp">Geprüft direkt vor dem Ja</h3>${pruefliste(o).map(q => zeile(q[1], q[0], q[2])).join('')}<h3 class="grp">Das wird angefragt</h3><div class="ueb">${schritteH(o)}</div><h3 class="grp">Wer antworten muss</h3>${per.map(q => zeile('w', name(q), 'Antwort nötig bis ' + (q.bis <= JETZT ? 'sofort' : uhrM(q.bis)) + ' · ' + zahl(q.ids.length, 'Schicht', 'Schichten'))).join('')}<p class="kleinp">${KOSTEN.zeile(o.x)}</p>${st ? '' : `<div class="probe"><h3>Probe: Bis zum Ja ändert sich etwas</h3><p class="kleinp">So prüfst du, ob ein veralteter Vorschlag gesperrt wird.</p><div class="chips">${o.x.f.map(f => `<button data-do="probeWeg:fz:${f}" ${AN.fz[f] ? 'disabled' : ''}>${FZN(f)} fällt aus</button>`).join('')}${o.x.p.slice(0, 4).map(p => `<button data-do="probeWeg:ab:${p}" ${AN.ab[p] ? 'disabled' : ''}>${NM(p)} sagt vorher ab</button>`).join('')}</div></div>`}${neu ? `<p class="ro">Seit dem Rechnen hat sich etwas geändert (Fassung ${V.fassung} → ${AN.nr}). Vor dem Ja wird neu geprüft.</p>` : ''}${warte ? warteT('Vor dem Ja wird neu gerechnet …') : ''}<p class="hinw">${ico('info')}${ENTW} Es geht auch keine Nachricht hinaus.</p>${INAPP.knopf('inapp', V.fp)}<div class="paar" style="margin-top:14px">${kn('zu', 'Abbrechen', '', 'neben')}${kn('ja', INAPP.geht() ? 'Nur in der Probe' : 'Ja, übernehmen', 'check', INAPP.geht() ? 'neben' : 'haupt', warte ? 'disabled' : '')}</div>`);
+    const o = V.o, per = personen(o, V.rolle), neu = AN.nr !== V.fassung && !!V.f, st = !!o.x.statisch, pr = pruefliste(o), nicht = st ? [] : pr.filter(q => q[1] !== 'ok'), zuWeit = st ? 0 : bedingungen(o, null).reduce((a, c) => a + (c.gerechnet ? c.min || 0 : 0), 0);
+    fenster('Das passiert nach deinem Ja', `<p><b>${V.kurz}: ${o.n}</b></p>${st ? (o.t ? `<p>${o.t}</p>` : '') : `<div class="kz4 drei"><div class="kz" style="--t:${C.mint}"><b>${std(o.std)}</b><small>möglich</small></div><div class="kz" style="--t:${C.gelb}"><b>${std(o.std)}</b><small>noch zu bestätigen</small></div><div class="kz" style="--t:${C.ink}"><b>0 Std.</b><small>gesichert, erst mit Zusage und Machbarkeit</small></div></div><p class="kleinp" data-vorja>Eine Zusage allein sichert keine Stunde: Gesichert ist sie erst, wenn die Person zugesagt hat und der Einsatz machbar ist. ${nicht.length ? 'Vor der Abfahrt noch zu klären: ' + nicht.map(q => q[0] + ' (' + ZW[q[1]] + ')').join(', ') + '.' : 'Alle sechs Prüfungen sind erfüllt.'}${zuWeit ? ' Nach der Rechnung von jetzt sind ' + stdM(zuWeit) + ' davon nicht mehr zu erreichen.' : ''}</p>`}<h3 class="grp">Geprüft direkt vor dem Ja</h3>${pr.map(st ? q => zeile(q[1], q[0], q[2]) : pzeile).join('')}<h3 class="grp">Das wird angefragt</h3><div class="ueb">${schritteH(o)}</div><h3 class="grp">Wer antworten muss</h3>${per.map(q => zeile('w', name(q), 'Antwort nötig bis ' + (q.bis <= JETZT ? 'sofort' : uhrM(q.bis)) + ' · ' + zahl(q.ids.length, 'Schicht', 'Schichten'))).join('')}<p class="kleinp">${KOSTEN.zeile(o.x)}</p>${st ? '' : `<div class="probe"><h3>Probe: Bis zum Ja ändert sich etwas</h3><p class="kleinp">So prüfst du, ob ein veralteter Vorschlag gesperrt wird.</p><div class="chips">${o.x.f.map(f => `<button data-do="probeWeg:fz:${f}" ${AN.fz[f] ? 'disabled' : ''}>${FZN(f)} fällt aus</button>`).join('')}${o.x.p.slice(0, 4).map(p => `<button data-do="probeWeg:ab:${p}" ${AN.ab[p] ? 'disabled' : ''}>${NM(p)} sagt vorher ab</button>`).join('')}</div></div>`}${neu ? `<p class="ro">Seit dem Rechnen hat sich etwas geändert (Fassung ${V.fassung} → ${AN.nr}). Vor dem Ja wird neu geprüft.</p>` : ''}${warte ? warteT('Vor dem Ja wird neu gerechnet …') : ''}<p class="hinw">${ico('info')}${ENTW} Es geht auch keine Nachricht hinaus.</p>${INAPP.knopf('inapp', V.fp)}<div class="paar" style="margin-top:14px">${kn('zu', 'Abbrechen', '', 'neben')}${kn('ja', INAPP.geht() ? 'Nur in der Probe' : 'Ja, übernehmen', 'check', INAPP.geht() ? 'neben' : 'haupt', warte ? 'disabled' : '')}</div>`);
   }
   /* ---------- 2 · Das Ja: erst neu prüfen, dann handeln ---------- */
   function ja() {
@@ -72,35 +142,116 @@ const NEHMEN = (() => {
   }
   function ausfuehren(k, o, still) {
     const merk = { ab: { ...AN.ab }, aus: { ...AN.aus }, fz: { ...AN.fz }, gewaehlt: { ...AN.gewaehlt }, genommen: AN.genommen.slice(), S: (({ modus, sim, opt, wert, fall, t, spielt, zi, zh, zk, haus, folgen, merk }) => ({ modus, sim, opt, wert, fall, t, spielt, zi, zh, zk, haus, folgen, merk }))(S) };
-    const g = { e: V.f ? { f: V.f, an: AN.s(), rang: o.x.rang, weg: [] } : null, weg: [], fall: V.fall, i: k, o, kurz: V.kurz, titel: o.n, fp: o.x.fp, per: personen(o, V.rolle), stufe: 0, ist: [], merk, fest: { ab: [], aus: [], fz: [] }, wer: V.wer, verfallen: false,
-      kurzwort() { return this.verfallen ? 'verfallen' : this.per.some(q => q.stand === 'wartet') ? 'angefragt' : this.per.some(q => q.stand === 'nein') ? 'zum Teil zugesagt' : !this.ist.length && offenG(this).length ? 'zugesagt, Abfahrt gesperrt' : 'zugesagt'; },
-      wort() { return this.verfallen ? 'verfallen: Die Zusage kam nicht' : this.per.some(q => q.stand === 'wartet') ? 'angefragt, die Antwort fehlt noch' : this.per.some(q => q.stand === 'nein') ? 'zum Teil zugesagt' : this.ist.length ? 'zugesagt, ' + STUFEN[this.ist.length - 1] + ' gemeldet' : offenG(this).length ? 'zugesagt in der Probe, aber die Abfahrt bleibt gesperrt' : 'zugesagt in der Probe'; } };
-    PROT.neu({ art: 'vorschlag', titel: 'Gewählt: ' + V.kurz + ' · ' + o.n + ' · ' + std(o.std), grund: (o.w || []).slice(0, 2).join(' ') || 'Erster Weg des Rechenkerns.', alt: V.alt || [], fall: V.fall, wer: V.wer, personen: o.x.p });
-    PROT.neu({ art: 'pruefung', titel: 'Vor dem Ja geprüft: ' + pruefliste(o).map(q => q[0] + (q[1] === 'ok' ? ' in Ordnung' : q[1] === 'w' ? ' offen' : ' blockiert')).join(', '), fall: V.fall, wer: V.wer });
+    const g = { e: V.f ? { f: V.f, an: AN.s(), rang: o.x.rang, weg: [] } : null, weg: [], fall: V.fall, i: k, o, kurz: V.kurz, titel: o.n, fp: o.x.fp, per: personen(o, V.rolle), stufe: 0, ist: [], merk, fest: { ab: [], aus: [], fz: [] }, wer: V.wer, verfallen: false, hyp: {}, raus: [], snap: null, snapOk: false, neu: {}, grund: {}, vorJa: null, vorAb: null, erg: null,
+      kurzwort() { return this.verfallen ? 'verfallen' : this.per.some(q => q.stand === 'wartet') ? 'angefragt' : (this.per.some(q => q.stand === 'nein') ? 'zum Teil zugesagt' : 'zugesagt') + (machbar(this) || this.ist.length >= 3 ? '' : ', noch nicht machbar'); },
+      wort() { const teil = this.per.some(q => q.stand === 'nein') ? 'zum Teil zugesagt' : 'zugesagt';
+        return this.verfallen ? (this.raus.length && !this.per.some(q => q.stand === 'nein') ? 'verfallen: Der Einsatz war nicht machbar' : 'verfallen: Die Zusage kam nicht') : this.per.some(q => q.stand === 'wartet') ? 'angefragt, die Antwort fehlt noch' : this.ist.length ? teil + ', ' + ['Abfahrt gemeldet', 'Ankunft gemeldet', 'Stunden gemeldet', 'Leistungsnachweis eingegangen', 'Rechnung gestellt'][this.ist.length - 1] + ' (Probe)' : machbar(this) ? teil + ' und machbar' : teil + ', noch nicht machbar: ' + sperrKurz(lage(this)); } };
+    PROT.neu({ art: 'vorschlag', titel: 'Gewählt: ' + V.kurz + ' · ' + o.n + ' · ' + (o.std == null ? 'keine Stunden betroffen' : std(o.std)), grund: (o.w || []).slice(0, 2).join(' ') || 'Erster Weg des Rechenkerns.', alt: V.alt || [], fall: V.fall, wer: V.wer, personen: o.x.p });
+    PROT.neu({ art: 'pruefung', titel: 'Vor dem Ja geprüft: ' + (g.vorJa = pruefliste(o).map(q => [q[0], q[1]])).map(q => q[0] + ' ' + (ZW[q[1]] || 'erfüllt')).join(', '), fall: V.fall, wer: V.wer });
     g.per.forEach(q => PROT.neu({ art: 'anfrage', titel: 'Anfrage an ' + name(q) + ': wartet auf Antwort bis ' + (q.bis <= JETZT ? 'sofort' : uhrM(q.bis)), fall: V.fall, wer: V.wer }));
-    AN.genommen.push(g); if (g.fall) AN.gewaehlt[g.fall] = k; const idx = AN.genommen.length - 1; V = null; zuF(); AN.geaendert();
+    AN.genommen.push(g); g.snap = snapVon(g); if (g.fall) AN.gewaehlt[g.fall] = k; const idx = AN.genommen.length - 1; V = null; zuF(); AN.geaendert();
     if (!still) { if (g.fall) { S.modus = 0; S.merk = null; S.haus = ''; S.folgen = 0; S.fall = g.fall; const d = F().s.findIndex(q => q.art === 'danach'); if (d >= 0) S.t = d * DAU + .02; S.spielt = false; kopf(); malen({ alles: true, oben: true }); } toast(g.kurz + ' ist übernommen. ' + zahl(g.per.length, 'Anfrage wartet', 'Anfragen warten') + ' auf Antwort. ' + ENTW, ['rueck', 'Zurücknehmen']); }
     return idx;
   }
-  /* ---------- 3 · Antworten und Ausführung, in der Probe ---------- */
-  const bleibt = g => g.o.x.wahl.filter(s => !g.weg.includes(s.id)), sicherIds = () => { const s = new Set(); for (const g of AN.genommen) for (const w of bleibt(g)) if (g.per.every(q => !q.ids.includes(w.id) || q.stand === 'ja') && !vorAbfahrt(mitWahl(g.o, [w]), g.klar).length) s.add(w.id); return s; };
-  const minuten = g => { const b = bleibt(g), sicher = sicherIds(); return { alle: g.o.x.wahl.reduce((n, s) => n + s.min, 0), offen: b.filter(s => !sicher.has(s.id)).reduce((n, s) => n + s.min, 0), sicher: b.filter(s => sicher.has(s.id)).reduce((n, s) => n + s.min, 0), weg: g.o.x.wahl.filter(s => g.weg.includes(s.id)).reduce((n, s) => n + s.min, 0) }; };
+  /* ---------- 3 · Antworten, Machbarkeit und Ausführung, in der Probe ---------- */
+  const bleibt = g => g.o.x.wahl.filter(s => !g.weg.includes(s.id));
+  /* Die Lage eines übernommenen Weges: Bedingungen, was offen ist, welche Schichten zugesagt und welche gesichert (zugesagt UND machbar) sind.
+     Gemerkt wird sie nur, solange sich nichts geändert hat, wovon sie abhängt (Annahmen, Entfernungen, Tempo, Bett-Regel, Antworten, deine Annahmen zu Bedingungen). */
+  const MEMO = new WeakMap(), stempel = g => [Object.keys(AN.ab), Object.keys(AN.aus), Object.keys(AN.fz), AN.kmh, JSON.stringify(AN.geld.km), JSON.stringify(KOSTEN.bettRegel()), g.weg.length, JSON.stringify(g.hyp), g.per.map(q => q.stand).join(), g.verfallen].join('§');
+  function lage(g) {
+    const k = stempel(g), m = MEMO.get(g); if (m && m.k === k) return m.L;
+    const B = g.verfallen ? Object.assign([], { reise: [] }) : bedingungen(g.o, g), offen = B.filter(c => c.z !== 'ok').sort((a, c) => RANG[c.z] - RANG[a.z]), sperr = new Set(offen.flatMap(c => c.ids)), spaet = new Map();
+    for (const c of B) if (c.z === 'ok' && c.spaet) for (const [id, v] of c.spaet) spaet.set(id, (spaet.get(id) || 0) + v);
+    const zu = new Set(bleibt(g).filter(w => g.per.every(q => !q.ids.includes(w.id) || q.stand === 'ja')).map(w => w.id)), sicher = new Set([...zu].filter(id => !sperr.has(id)));
+    const L = { B, offen, zu, sicher, spaet, reise: B.reise || [], machbar: !offen.length, probe: B.filter(c => c.probe).length };
+    MEMO.set(g, { k, L }); return L;
+  }
+  const machbar = g => !!g && !g.verfallen && lage(g).machbar;
+  /* in einem Satz: was die Abfahrt sperrt */
+  const sperrKurz = L => (L.offen.length ? L.offen.slice(0, 2).map(c => c.name + ' ' + ZW[c.z] + (c.kurz ? ' (' + c.kurz + ')' : '')).join(', ') + (L.offen.length > 2 ? ' und ' + zahl(L.offen.length - 2, 'weitere Bedingung', 'weitere Bedingungen') : '') : 'nichts');
+  /* gesichert = zugesagt UND machbar ; zugesagt = die Person hat Ja gesagt, mehr nicht */
+  const sicherIds = () => { const s = new Set(); for (const g of AN.genommen) for (const id of lage(g).sicher) s.add(id); return s; };
+  const zugesagtIds = () => { const s = new Set(); for (const g of AN.genommen) for (const id of lage(g).zu) s.add(id); return s; };
+  /* Minuten, die eine gerechnete Verspätung kostet, je gesicherter Schicht */
+  const verlust = () => { const m = new Map(); for (const g of AN.genommen) { const L = lage(g); for (const [id, v] of L.spaet) if (L.sicher.has(id)) m.set(id, (m.get(id) || 0) + v); } return m; };
+  /* Die Stunden eines übernommenen Weges, ohne Überschneidung: alle = offen (angefragt) + zugesagt (noch nicht machbar) + sicher (gesichert, netto) + spaet (gerechnete Verspätung) + weg (verfallen).
+     zu = alles, wozu Ja gesagt ist. geleistet gibt es erst nach der Schicht (g.erg), fehl = was eine angenommene Verspätung (Probe) dabei gekostet hat. */
+  function minuten(g) {
+    const L = lage(g), b = bleibt(g), sum = l => l.reduce((n, s) => n + s.min, 0), brutto = sum(b.filter(s => L.sicher.has(s.id))), spaet = b.filter(s => L.sicher.has(s.id)).reduce((n, s) => n + Math.min(s.min, L.spaet.get(s.id) || 0), 0), zugesagt = sum(b.filter(s => L.zu.has(s.id) && !L.sicher.has(s.id)));
+    const fertig = g.ist.length >= 3 && g.erg ? g.erg : null;
+    return { alle: sum(g.o.x.wahl), offen: sum(b.filter(s => !L.zu.has(s.id))), zugesagt, sicher: brutto - spaet, spaet, weg: sum(g.o.x.wahl.filter(s => g.weg.includes(s.id))), zu: zugesagt + brutto, fehl: fertig ? fertig.fehl : 0, geleistet: fertig ? Math.max(0, fertig.plan - fertig.spaet - fertig.fehl) : null };
+  }
+  /* für die Woche (w.gen = [Schicht, gedeckte Minuten, …]): was davon nur angefragt ist, was zugesagt, aber noch nicht machbar ist, was gesichert ist und was eine gerechnete Verspätung kostet */
+  function wocheTeil(w) { const zu = zugesagtIds(), si = sicherIds(), v = verlust(); let ang = 0, nm = 0, ges = 0, ver = 0; for (const q of (w && w.gen) || []) { if (!zu.has(q[0])) ang += q[1]; else if (!si.has(q[0])) nm += q[1]; else { const x = Math.min(q[1], v.get(q[0]) || 0); ver += x; ges += q[1] - x; } } return { ang, nm, ges, ver, ohne: ang + nm + ver }; }
+  /* Die acht Bedingungen der Woche, wie sie wirklich stehen: Der Rechenkern prüft den Wochenplan; was ein übernommener Weg zusätzlich braucht (Bett, Fahrt, Fahrzeug, Material, Nachweis), kommt hier dazu.
+     Eine Bedingung wird dadurch nie besser, nur schlechter: fehlt oder scheitert etwas, ist sie rot; ist etwas offen, ist sie gelb. mehr = die Sätze dazu. */
+  const BKEY = { Person: 'person_regel', Zeiten: 'person_regel', Qualifikation: 'einweisung', Weg: 'fahrt', 'Fahrzeug und Plätze': 'fahrzeug', Material: 'material', Unterkunft: 'unterkunft' }, BR = { gut: 0, achtung: 1, rot: 2 };
+  function bedMit(bed) {
+    const je = new Map();
+    for (const g of AN.genommen) { if (g.verfallen || g.ist.length >= 3) continue; const L = lage(g); for (const c of L.offen) { const k = BKEY[c.name]; if (!k) continue; const e = je.get(k) || { d: 'achtung', mehr: [], ids: new Set() }; if (c.z !== 'w') e.d = 'rot'; e.mehr.push(g.kurz + ' · ' + c.titel + ': ' + ZW[c.z] + (c.kurz ? ' (' + c.kurz + ')' : '')); c.ids.forEach(id => e.ids.add(id)); je.set(k, e); } }
+    return (bed || []).map(q => { const e = je.get(q.key); if (!e) return q; return { ...q, d: q.d == null || BR[e.d] > BR[q.d] ? e.d : q.d, kern: q.d, mehr: e.mehr, nWeg: e.ids.size }; });
+  }
+  /* für andere Tafeln: der Stand einer übernommenen Schicht in einem Wort */
+  function standVon(id) { for (const g of AN.genommen) { if (g.verfallen || !bleibt(g).some(s => s.id === id)) continue; const L = lage(g); return L.sicher.has(id) ? { z: 'gesichert', wort: 'gesichert: zugesagt und machbar', farbe: C.mint, g } : L.zu.has(id) ? { z: 'zugesagt', wort: 'zugesagt, noch nicht machbar', farbe: C.gelb, g, grund: sperrKurz({ offen: L.offen.filter(c => c.ids.includes(id)) }) } : { z: 'angefragt', wort: 'angefragt: Die Antwort fehlt noch', farbe: C.gelb, g }; } return null; }
+  const snapVon = g => { const m = {}; for (const c of lage(g).B) m[c.key] = c.z; return m; };
+  const nachher = (g, gi, still) => { g.snap = snapVon(g); g.snapOk = machbar(g); AN.geaendert(); if (!still) zeig(gi, 1); };
   function antwort(gi, pi, jaWort) {
     const g = AN.genommen[gi], q = g && g.per[pi]; if (!q || q.stand !== 'wartet') return;
-    if (jaWort) { q.stand = 'ja'; PROT.neu({ art: 'antwort', titel: 'Zusage (Probe): ' + name(q), fall: g.fall, wer: 'du' }); }
+    if (jaWort) { q.stand = 'ja'; const L = lage(g), alleDa = g.per.every(x => x.stand !== 'wartet'); PROT.neu({ art: 'antwort', titel: 'Zusage (Probe): ' + name(q), grund: g.o.x.statisch ? '' : !alleDa ? 'Die Zusage ist da. Weitere Antworten fehlen noch.' : L.machbar ? 'Die Zusage ist da und der Einsatz ist machbar: Alle Bedingungen sind erfüllt.' : 'Die Zusage ist da. Machbar ist der Einsatz noch nicht: ' + sperrKurz(L) + '. Die Abfahrt ist gesperrt.', fall: g.fall, wer: 'du' }); }
     else { q.stand = 'nein'; g.weg = [...new Set([...g.weg, ...q.ids])]; if (g.e) g.e = { ...g.e, weg: g.weg }; if (q.p >= 0 && !AN.ab[q.p]) { AN.ab[q.p] = 1; g.fest.ab.push(q.p); } g.verfallen = g.o.x.statisch ? true : !bleibt(g).length; PROT.neu({ art: 'absage', titel: 'Absage (Probe): ' + name(q), grund: (g.verfallen ? g.kurz + ' ist verfallen. ' : 'Der Rest von ' + g.kurz + ' bleibt. ') + 'Die betroffenen Schichten werden neu gerechnet.', fall: g.fall, wer: 'du' }); }
-    if (g.per.every(x => x.stand !== 'wartet')) g.stufe = 1; AN.geaendert(); zeig(gi);
+    if (g.per.every(x => x.stand !== 'wartet')) g.stufe = 1; nachher(g, gi);
   }
-  /* Abfahrt, Ankunft, Stunden, Nachweis, Rechnung: in der Probe als geschehen annehmen ; spaet = Minuten Verspätung bei der Ankunft */
+  /* ---------- Eine ausdrückliche Annahme zu einer Bedingung: geklärt · gescheitert · Annahme lösen. Jede steht im Protokoll. ---------- */
+  function setze(g, c) { g.hyp[c.key] = { sig: c.sig, n: c.naechte || 0 }; if (g.neu) delete g.neu[c.key]; PROT.neu({ art: 'bedingung', key: c.key, ok: true, titel: 'Bedingung geklärt (Probe): ' + c.titel + ': ' + c.ja.replace(' (Probe)', ''), grund: 'Vorher: ' + ZW[c.roh] + (c.kurz ? ' (' + c.kurz + ')' : '') + '. Das ist eine Annahme, keine Buchung.', fall: g.fall, wer: 'du' }); }
+  /* Scheitert eine Bedingung, fallen ihre Schichten zurück und werden neu gerechnet. Die Person (oder das Fahrzeug) wird für diesen Ersatz nicht noch einmal vorgeschlagen. */
+  function scheitern(g, c) {
+    const ids = c.ids.filter(id => !g.weg.includes(id)), min = g.o.x.wahl.filter(s => ids.includes(s.id)).reduce((n, s) => n + s.min, 0), was = c.gerechnet || c.roh === 'x' ? c.grund : c.nein.replace(' (Probe)', '');
+    g.weg = [...new Set([...g.weg, ...ids])]; if (g.e) g.e = { ...g.e, weg: g.weg };
+    if (c.hebel) { const [art, i] = c.hebel; if (!AN[art][i]) { AN[art][i] = 1; g.fest[art].push(i); } (g.grund = g.grund || {})[art + ':' + i] = 'Einsatz nicht machbar: ' + c.grund; }
+    delete g.hyp[c.key]; if (g.neu) delete g.neu[c.key]; g.verfallen = !bleibt(g).length; g.raus.push({ key: c.key, titel: c.titel, was, n: ids.length, min, probe: !c.gerechnet && c.roh !== 'x' });
+    PROT.neu({ art: 'bedingung', key: c.key, ok: false, titel: 'Bedingung gescheitert' + (c.gerechnet || c.roh === 'x' ? '' : ' (Probe)') + ': ' + c.titel + ': ' + was, grund: zahl(ids.length, 'Schicht', 'Schichten') + ' (' + stdM(min) + ') ' + (ids.length === 1 ? 'fällt zurück und wird' : 'fallen zurück und werden') + ' neu gerechnet. ' + (g.verfallen ? g.kurz + ' ist verfallen.' : 'Der Rest von ' + g.kurz + ' bleibt.'), fall: g.fall, wer: 'du' });
+  }
+  function klaeren(gi, key, wie, still) {
+    const g = AN.genommen[gi]; if (!g || g.verfallen) return false; const c = lage(g).B.find(q => q.key === key); if (!c) return false;
+    if (wie === 'los') { if (!g.hyp[key]) return false; delete g.hyp[key]; PROT.neu({ art: 'bedingung', key, ok: false, titel: 'Annahme gelöst (Probe): ' + c.titel + ' ist wieder ' + ZW[c.roh === 'ok' ? 'w' : c.roh], grund: g.stufe >= 1 ? 'Die Abfahrt ist gesperrt, bis das geklärt ist.' : 'Das ist vor der Abfahrt zu klären.', fall: g.fall, wer: 'du' }); }
+    else if (wie === 'ok') { if (!c.ja || c.z === 'ok' || c.z === 'x' || c.nurAntwort) return false; setze(g, c); }
+    else { if (!c.nein || c.z === 'ok') return false; scheitern(g, c); }
+    nachher(g, gi, still); return true;
+  }
+  /* Alle offenen Bedingungen auf einmal als geklärt annehmen: jede einzeln im Protokoll. frei: Was eine Rechnung scheitern lässt, wird freigegeben. */
+  function alleKlaeren(gi, o = {}) {
+    const g = AN.genommen[gi]; if (!g || g.verfallen) return 0; let n = 0;
+    for (let runde = 0; runde < 4 && !g.verfallen; runde++) { const l = lage(g).offen.filter(c => (c.z === 'x' ? o.frei && c.nein : c.ja && !c.nurAntwort)); if (!l.length) break; for (const c of l) { if (g.verfallen) break; if (c.z === 'x') scheitern(g, c); else setze(g, c); n++; } }
+    if (n) nachher(g, gi, o.still); return n;
+  }
+  /* Nach jeder Änderung der Lage: Was sich an den Bedingungen geändert hat, steht im Protokoll. Wird ein machbarer Einsatz wieder unmachbar, ist die Abfahrt gesperrt. */
+  function abgleich(g) {
+    if (!g || g.verfallen || !g.snap || g.o.x.statisch) return; const L = lage(g), alt = g.snap, neu = {}; g.neu = g.neu || {};
+    for (const c of L.B) { neu[c.key] = c.z; const war = alt[c.key];
+      if (c.z !== 'ok' && (war === 'ok' || war === undefined)) { g.neu[c.key] = c.alt ? 'Deine Annahme dazu gilt nicht mehr: Die Lage hat sich seitdem geändert.' : 'Neu seit der letzten Prüfung.'; PROT.neu({ art: 'bedingung', key: c.key, ok: false, titel: 'Neu geprüft: ' + c.titel + ' ist jetzt ' + ZW[c.z] + (c.kurz ? ' (' + c.kurz + ')' : ''), grund: (c.alt ? 'Deine Annahme dazu gilt nicht mehr: Die Lage hat sich geändert. ' : '') + (g.stufe >= 1 ? 'Die Abfahrt ist gesperrt, bis das geklärt ist.' : 'Das ist vor der Abfahrt zu klären.'), fall: g.fall, wer: 'du' }); }
+      else if (c.z === 'ok' && war && war !== 'ok') { delete g.neu[c.key]; PROT.neu({ art: 'bedingung', key: c.key, ok: true, titel: 'Neu geprüft: ' + c.titel + ' ist jetzt erfüllt', grund: 'Mit den Werten von jetzt gerechnet.', fall: g.fall, wer: 'du' }); } }
+    const war = g.snapOk; g.snap = neu; g.snapOk = L.machbar;
+    if (war && !L.machbar && g.stufe >= 1 && g.ist.length < 3 && !$('fenster').open) toast(g.kurz + ': Abfahrt wieder gesperrt. ' + sperrKurz(L) + '.', ['nehmenZeig:' + AN.genommen.indexOf(g), 'Stand ansehen']);
+  }
+  /* Jede Annahme (Entfernung, Tempo, Ausfall, Betriebswert) kann eine Bedingung kippen: sofort neu prüfen, und der Schritt „Danach“ jedes Falls erzählt den neuen Stand. */
+  PROT.hoerer.push(e => { if (!e || e.art !== 'annahme') return; AN.genommen.forEach(g => abgleich(g)); if (window.FERTIG && typeof fallGleich === 'function') fallGleich(); });
+  /* Abfahrt, Ankunft, Stunden, Nachweis, Rechnung: in der Probe als geschehen annehmen. „Wie gerechnet“ nimmt Abfahrt und Ankunft aus Entfernung und Tempo ;
+     spaet = Minuten, die in der Probe dazukommen. Vor Abfahrt, Ankunft und Arbeit wird alles noch einmal geprüft: Ist der Einsatz nicht machbar, geschieht nichts. */
   function weiter(gi, spaet) {
-    const g = AN.genommen[gi]; if (!g || g.stufe < 1 || g.verfallen || g.ist.length >= STUFEN.length) return; if (!g.ist.length && offenG(g).length) return zeig(gi); const n = g.ist.length, m = minuten(g), b = bleibt(g), leute = new Set(b.flatMap(s => s.bes.map(q => q.p))).size || 1, vor = g.ist.reduce((a, x) => a + (x.spaet || 0), 0);
-    const fehl = (vor + (spaet || 0)) * leute, er = KOSTEN.erloes({ wahl: b }), satz = KOSTEN.darf() ? er.satz : null, t = [
-      () => 'Abgefahren' + (spaet ? ', ' + spaet + ' Min. später als nötig' : ', rechtzeitig'),
-      () => 'Angekommen' + (spaet ? ', ' + spaet + ' Min. nach Schichtbeginn' : ', pünktlich zum Schichtbeginn'),
-      () => 'Gearbeitet: ' + stdM(m.sicher - fehl) + ' von ' + stdM(m.sicher) + ' geplanten' + (fehl ? ' (' + stdM(fehl) + ' weniger)' : ''),
-      () => 'Leistungsnachweis über ' + stdM(m.sicher - fehl) + ' ist eingegangen',
-      () => (fehl ? 'Abweichung zur Probe: ' + stdM(fehl) + ' weniger' + (satz ? ', das sind ' + KOSTEN.zahlE(Math.round(fehl / 60 * satz * 100) / 100) + ' weniger Erlös (Preis der Funktion im Vertrag)' : er.satz ? '. Den Betrag sieht die Geschäftsführung' : '. Für diese Baustelle ist kein Vertrag mit Preis gelesen: Der Betrag fehlt') : 'Keine Abweichung zur Probe: Die Stunden stimmen') + '.'][n]();
-    g.ist.push({ t, spaet: spaet || 0 }); PROT.neu({ art: 'ausfuehrung', titel: STUFEN[n] + ' (Probe): ' + t, fall: g.fall, wer: 'du' }); zeig(gi); malen({ alles: true });
+    const g = AN.genommen[gi]; if (!g || g.stufe < 1 || g.verfallen || g.ist.length >= STUFEN.length) return false; abgleich(g);
+    const n = g.ist.length, L = lage(g), m = minuten(g), b = bleibt(g);
+    if (n < 3 && !L.machbar) { PROT.neu({ art: 'bedingung', key: 'sperre', ok: false, titel: STUFEN[n] + ' gesperrt: ' + sperrKurz(L), grund: 'Die Zusage ist da, aber der Einsatz ist noch nicht machbar. Nichts wird als geschehen angenommen.', fall: g.fall, wer: 'du' }); if ($('fenster').open) zeig(gi, 1); toast(STUFEN[n] + ' gesperrt: ' + sperrKurz(L) + '.'); return false; }
+    if (n === 0 && !g.o.x.statisch) { const pr = SECHS.map(x => x + (L.B.some(c => c.name === x && c.probe) ? ' erfüllt (Probe)' : ' erfüllt')).join(', '); g.vorAb = { text: pr + '. Gerechnet mit den Werten von jetzt' + (L.probe ? ', davon ' + zahl(L.probe, 'Annahme', 'Annahmen') + ' (Probe)' : '') + '.' };
+      PROT.neu({ art: 'bedingung', key: 'vorAbfahrt', ok: true, titel: 'Direkt vor der Abfahrt geprüft: ' + pr, grund: L.probe ? zahl(L.probe, 'Bedingung gilt', 'Bedingungen gelten') + ' nur als Annahme (Probe).' : 'Alle Bedingungen sind mit den Werten von jetzt erfüllt.', fall: g.fall, wer: 'du' }); }
+    const leute = new Set(b.flatMap(s => s.bes.map(q => q.p))).size || 1, vor = g.ist.reduce((a, x) => a + (x.spaet || 0), 0), erst = L.reise.slice().sort((a, c) => a.ab - c.ab)[0] || null, dazu = vor + (spaet || 0);
+    const E = n >= 3 && g.erg ? g.erg : { plan: m.sicher + m.spaet, spaet: m.spaet, fehl: Math.min(m.sicher, dazu * leute) }; if (n === 2) g.erg = E;
+    const ver = E.spaet + E.fehl, er = KOSTEN.erloes({ wahl: b }), satz = KOSTEN.darf() ? er.satz : null, t = [
+      () => (erst ? 'Abgefahren ' + (erst.ab <= JETZT ? 'sofort (' + uhrK(JETZT) + ' Uhr)' : wannT(erst.ab) + ' Uhr') + (erst.spaet ? ': ' + dauerT(erst.spaet) + ' zu spät für den Schichtbeginn' : ', rechtzeitig') + (spaet ? ', dazu ' + spaet + ' Min. später als nötig' : '') : 'Abgefahren' + (spaet ? ', ' + spaet + ' Min. später als nötig' : ', rechtzeitig')),
+      () => (erst ? 'Angekommen ' + wannT(erst.an + dazu) + ' Uhr: ' + (erst.spaet + dazu ? dauerT(erst.spaet + dazu) + ' nach Schichtbeginn' : 'pünktlich zum Schichtbeginn') + ' (' + erst.quelle + ')' : 'Angekommen' + (dazu ? ', ' + dazu + ' Min. nach Schichtbeginn' : ', pünktlich zum Schichtbeginn')),
+      () => 'Gearbeitet: ' + stdM(E.plan - ver) + ' von ' + stdM(E.plan) + ' geplanten' + (ver ? ' (' + stdM(ver) + ' weniger' + (E.spaet ? ', davon ' + dauerT(E.spaet) + ' durch die gerechnete Anreise' : '') + ')' : ''),
+      () => 'Leistungsnachweis über ' + stdM(E.plan - ver) + ' ist eingegangen',
+      () => (ver ? 'Abweichung zur Probe: ' + stdM(ver) + ' weniger als zugesagt' + (satz ? ', das sind ' + KOSTEN.zahlE(Math.round(ver / 60 * satz * 100) / 100) + ' weniger Erlös (Preis der Funktion im Vertrag)' : er.satz ? '. Den Betrag sieht die Geschäftsführung' : '. Für diese Baustelle ist kein Vertrag mit Preis gelesen: Der Betrag fehlt') : 'Keine Abweichung zur Probe: Die Stunden stimmen') + '.'][n]();
+    g.ist.push({ t, spaet: spaet || 0, ver: n >= 2 || (erst && erst.spaet) ? ver : 0 }); PROT.neu({ art: 'ausfuehrung', titel: STUFEN[n] + ' (Probe): ' + t, fall: g.fall, wer: 'du' }); if (typeof fallGleich === 'function') fallGleich(); zeig(gi, 1); malen({ alles: true }); return true;
   }
   function zurueck(gi) {
     const g = AN.genommen[gi == null ? AN.genommen.length - 1 : gi]; if (!g) return; const m = g.merk; $('toast').hidden = true; zuF();
@@ -108,26 +259,116 @@ const NEHMEN = (() => {
     PROT.neu({ art: 'zurueck', titel: g.kurz + ' zurückgenommen. Es gilt wieder der Stand vor der Übernahme.', fall: g.fall, wer: 'du' }); AN.geaendert(); Object.assign(S, m.S); kopf(); malen({ alles: true, oben: true }); toast('Zurückgenommen. Es gilt wieder der Stand vor der Übernahme.');
   }
   const alleZurueck = () => { if (AN.genommen.length) { const m = AN.genommen[0].merk; AN.ab = { ...m.ab }; AN.aus = { ...m.aus }; AN.fz = { ...m.fz }; AN.gewaehlt = { ...m.gewaehlt }; AN.genommen = []; } };
-  /* ---------- 4 · Der Stand einer Übernahme ---------- */
-  const kopfG = g => { const m = minuten(g); return `<div class="kz4 drei"><div class="kz" style="--t:${C.mint}"><b>${stdM(m.sicher)}</b><small>sicher (zugesagt und geklärt)</small></div><div class="kz" style="--t:${C.gelb}"><b>${stdM(m.offen)}</b><small>noch offen</small></div><div class="kz" style="--t:${m.weg ? C.rot : C.soft}"><b>${stdM(m.weg)}</b><small>verfallen</small></div></div>`; };
-  function zeig(gi) {
-    const g = AN.genommen[gi]; if (!g) return zuF(); const n = g.ist.length, offen = g.stufe >= 1 && !g.verfallen && !n ? offenG(g) : [], kann = g.stufe >= 1 && !g.verfallen && n < STUFEN.length && !offen.length, rueckfall = g.fall && g.per.some(q => q.stand === 'nein');
-    fenster('Stand der Übernahme', `<p><b>${g.kurz}: ${g.titel}</b> · ${g.wer === 'autopilot' ? 'vom Autopilot' : 'von dir'} übernommen. ${g.wort()[0].toUpperCase() + g.wort().slice(1)}.</p>${kopfG(g)}<h3 class="grp">Vorschlag und Prüfung</h3>${zeile('ok', 'Vorschlag gewählt', (g.o.w || []).slice(0, 1).join(' '))}${zeile('ok', 'Direkt vor dem Ja geprüft', 'Zeiten, Qualifikation, Weg, Fahrzeug, Material, Unterkunft')}<h3 class="grp">Anfragen</h3>${g.per.map((q, i) => zeile(q.stand === 'ja' ? 'ok' : q.stand === 'nein' ? 'x' : 'w', name(q), q.stand === 'ja' ? 'hat zugesagt (Probe)' : q.stand === 'nein' ? 'hat abgesagt (Probe)' : 'Anfrage wartet · Antwort nötig bis ' + (q.bis <= JETZT ? 'sofort' : uhrM(q.bis)), q.stand === 'wartet' ? `<div class="paar eng">${kn('antwort:' + gi + ':' + i + ':1', 'Zusage (Probe)', 'check', 'neben')}${kn('antwort:' + gi + ':' + i + ':0', 'Absage (Probe)', 'close', 'neben')}</div>` : '')).join('')}${rueckfall ? `<p class="ro">Nach der Absage sind die Schichten neu gerechnet. ${g.verfallen ? g.kurz + ' ist verfallen.' : 'Der Rest bleibt übernommen.'}</p>${kn('neuAnsehen', 'Rückfall ansehen', 'sim', 'neben')}` : ''}${offen.length ? `<h3 class="grp">Die Abfahrt bleibt gesperrt</h3><p class="kleinp">Eine Zusage ist noch keine Abfahrt. Das fehlt vor der Abfahrt:</p>${offen.map(([a, b]) => zeile('x', a, b, a === 'Weg' ? '' : `<div class="paar eng">${kn('nklar:' + gi + ':' + a, 'Geklärt (Probe)', 'check', 'neben')}</div>`)).join('')}` : ''}<h3 class="grp">Ausführung und Ergebnis</h3>${STUFEN.map((t, i) => (i < n ? zeile(g.ist[i].spaet ? 'w' : 'ok', t, g.ist[i].t) : zeile('b', t, i === n && kann ? 'als Nächstes' : !i && offen.length ? 'gesperrt, bis alles geklärt ist' : 'kommt noch', i === n && kann ? `<div class="paar eng">${kn('nweiter:' + gi + ':0', 'Wie geplant (Probe)', 'check', 'neben')}${i < 2 ? kn('nweiter:' + gi + ':30', '30 Min. später (Probe)', 'clock', 'neben') : ''}</div>` : ''))).join('')}${g.stufe < 1 ? '<p class="kleinp">Abfahrt, Ankunft, Stunden, Nachweis und Rechnung folgen erst nach den Antworten.</p>' : ''}<p class="hinw">${ico('info')}${ENTW} Zusage, Absage und Ausführung sind hier nur angenommen.</p>${g.verfallen ? '' : INAPP.knopf('inappG:' + gi, g.fp)}<div class="paar" style="margin-top:14px">${kn('nzurueck:' + gi, 'Zurücknehmen', 'undo', 'neben')}${kn('protokoll', 'Protokoll', 'memo', 'neben')}</div><div class="paar" style="margin-top:8px">${kn('zu', 'Schließen', 'check')}</div>`);
+  /* ---------- 4 · Der Stand einer Übernahme: Zusage, Machbarkeit und Stunden stehen getrennt ---------- */
+  const kz = (t, b, s, was, min) => `<div class="kz" style="--t:${t}" data-h="${was}" data-min="${min}"><b>${b}</b><small>${s}</small></div>`;
+  /* die Stunden: zugesagt · gesichert · geleistet · verfallen (und angefragt, solange eine Antwort fehlt) */
+  const kopfG = g => { const m = minuten(g), wartet = g.per.some(q => q.stand === 'wartet'), raus = m.weg + m.spaet + m.fehl;
+    return `<div class="kz4 vier" data-stunden>${wartet ? kz(C.gelb, stdM(m.offen), 'angefragt, wartet', 'angefragt', m.offen) : ''}${kz(C.ink, stdM(m.zu), 'zugesagt', 'zugesagt', m.zu)}${kz(m.sicher ? C.mint : C.soft, stdM(m.sicher), 'gesichert: zugesagt und machbar', 'gesichert', m.sicher)}${wartet ? '' : kz(m.geleistet ? C.mint : C.soft, m.geleistet == null ? '0 Std.' : stdM(m.geleistet), m.geleistet == null ? 'geleistet: erst nach der Schicht' : 'geleistet', 'geleistet', m.geleistet || 0)}${kz(raus ? C.rot : C.soft, stdM(raus), 'verfallen' + (m.spaet + m.fehl ? ', davon ' + dauerT(m.spaet + m.fehl) + ' durch Verspätung' : ''), 'verfallen', raus)}</div>`; };
+  /* die drei Zustände nebeneinander: Zusage der Person · Machbarkeit (was noch fehlt, zuerst das Bett) · Abfahrt */
+  function drei(g, L) {
+    const P = g.per, ja = P.filter(q => q.stand === 'ja').length, nein = P.filter(q => q.stand === 'nein').length, wartet = P.length - ja - nein, n = g.ist.length, uk = L.offen.filter(c => c.name === 'Unterkunft'), nae = uk.reduce((a, c) => a + (c.naechte || 0), 0), rest = L.offen.length - uk.length, naeP = L.B.filter(c => c.name === 'Unterkunft' && c.probe).reduce((a, c) => a + (c.naechte || 0), 0);
+    const A = g.verfallen ? (ja ? [nein ? 'zum Teil erhalten' : 'erhalten', nein ? C.gelb : C.mint, (P.length === 1 ? name(P[0]) + ' hat' : (nein ? ja + ' von ' : 'alle ') + P.length + ' haben') + ' zugesagt (Probe).' + ((g.raus || []).length ? ' Daran lag es nicht.' : '')] : ['entfällt', C.rot, 'Der Weg ist verfallen.']) : wartet ? [ja ? ja + ' von ' + P.length + ' erhalten' : 'wartet', C.gelb, zahl(wartet, 'Antwort fehlt', 'Antworten fehlen') + ' noch'] : nein ? ['zum Teil erhalten', C.gelb, zahl(ja, 'Zusage', 'Zusagen') + ', ' + zahl(nein, 'Absage', 'Absagen') + ' (Probe)'] : ['erhalten', C.mint, (P.length === 1 ? name(P[0]) + ' hat' : 'alle ' + P.length + ' haben') + ' zugesagt (Probe)'];
+    const M = g.verfallen ? ((g.raus || []).length ? ['Machbarkeit', 'gescheitert', C.rot, g.raus[g.raus.length - 1].titel + ': ' + g.raus[g.raus.length - 1].was] : ['Machbarkeit', 'entfällt', C.soft, 'Es gibt keine Schicht mehr in diesem Weg.'])
+      : uk.length ? ['Unterkunft', (nae ? zahl(nae, 'Nacht', 'Nächte') : 'Bedarf') + ' offen', C.rot, (uk.some(c => c.z === 'f') ? 'kein Bett vergeben' : 'noch zu bestätigen') + (rest ? ' · dazu ' + zahl(rest, 'weitere Bedingung', 'weitere Bedingungen') + ' offen' : '')]
+      : L.offen.length ? ['Machbarkeit', L.offen.length + ' offen', L.offen.some(c => c.z !== 'w') ? C.rot : C.gelb, [...new Set(L.offen.map(c => c.name + ' ' + ZW[c.z]))].slice(0, 3).join(', ')]
+      : naeP ? ['Unterkunft', zahl(naeP, 'Nacht', 'Nächte') + ' vergeben (Probe)', C.lila, 'alle anderen Bedingungen sind erfüllt']
+      : ['Machbarkeit', 'alles erfüllt', L.probe ? C.lila : C.mint, L.probe ? 'davon ' + zahl(L.probe, 'Annahme', 'Annahmen') + ' (Probe)' : 'mit den Werten von jetzt gerechnet'];
+    const erst = L.reise.slice().sort((a, c) => a.ab - c.ab)[0];
+    const D = g.verfallen ? ['entfällt', C.soft, 'Es gibt nichts mehr abzufahren.'] : n >= 3 ? ['erledigt', C.mint, STUFEN[n - 1] + ' gemeldet (Probe)'] : wartet ? ['wartet', C.gelb, 'erst nach den Antworten'] : !L.machbar ? ['gesperrt', C.rot, (n ? 'unterwegs geändert: ' : 'bis geklärt ist: ') + L.offen[0].name + (L.offen[0].kurz ? ' (' + L.offen[0].kurz + ')' : '') + (L.offen.length > 1 ? ' und ' + zahl(L.offen.length - 1, 'weitere Bedingung', 'weitere Bedingungen') : '')] : n ? [n === 1 ? 'abgefahren' : 'angekommen', C.mint, 'in der Probe gemeldet'] : ['möglich', C.mint, erst ? (erst.ab <= JETZT ? 'sofort' : 'spätestens ' + wannT(erst.ab) + ' Uhr') + (erst.spaet ? ', ' + dauerT(erst.spaet) + ' zu spät' : '') : 'alle Bedingungen sind erfüllt'];
+    const k = (titel, q, was) => `<div class="mz" style="--t:${q[1]}" data-mz="${was}"><small>${titel}</small><b>${q[0]}</b><span>${q[2]}</span></div>`;
+    return `<div class="mz3" data-drei>${k('Zusage der Person', A, 'zusage')}${k(M[0], M.slice(1), 'machbar')}${k('Abfahrt', D, 'abfahrt')}</div>`;
   }
-  /* für die Tafeln: der Stand eines übernommenen Weges in einem Block */
-  const block = g => { const gi = AN.genommen.indexOf(g), m = minuten(g); return `<div class="nblock" style="--t:${g.verfallen ? C.rot : g.per.some(q => q.stand === 'wartet') ? C.gelb : C.mint}"><div class="split"><b>${g.kurz} ist übernommen</b>${chip(g.verfallen ? 'verfallen' : g.per.some(q => q.stand === 'wartet') ? 'wartet auf Antwort' : !g.ist.length && offenG(g).length ? 'Abfahrt gesperrt' : 'zugesagt', g.verfallen ? C.rot : g.per.some(q => q.stand === 'wartet') || (!g.ist.length && offenG(g).length) ? C.gelb : C.mint)}</div><p>${g.titel}. Sicher: ${stdM(m.sicher)} · noch offen: ${stdM(m.offen)}${m.weg ? ' · verfallen: ' + stdM(m.weg) : ''}</p><div class="paar eng">${kn('nehmenZeig:' + gi, 'Stand ansehen', 'next', 'neben')}${kn('nzurueck:' + gi, 'Zurücknehmen', 'undo', 'neben')}</div></div>`; };
+  /* der Block „Machbarkeit des Einsatzes“: eine Zeile je Bedingung mit Zustand, Text und, solange sie nicht erfüllt ist, den ausdrücklichen Annahmen */
+  function machbarH(g, gi, L) {
+    const knopf = c => { const k = []; if (c.z !== 'ok' && c.z !== 'x' && c.ja && !c.nurAntwort) k.push(kn('nbed:' + gi + ':ok:' + c.key, c.ja, 'check', 'neben')); if (c.z !== 'ok' && c.nein) k.push(kn('nbed:' + gi + ':x:' + c.key, c.nein, 'close', 'neben')); if (c.probe && c.los) k.push(kn('nbed:' + gi + ':los:' + c.key, c.los, 'undo', 'neben')); return k.length ? `<div class="paar eng${k.length === 1 ? ' eins' : ''}">${k.join('')}</div>` : ''; };
+    const zl = c => { const f = c.probe ? C.lila : ZF[c.z]; return `<div class="log oz mbz" style="--t:${f}" data-bed="${c.key}" data-z="${c.z}"${c.probe ? ' data-probe="1"' : ''}><i class="pkt" style="color:${f}"></i><span><b>${c.titel}</b> <em class="mbs" style="--t:${f}">${ZW[c.z]}${c.probe ? ' (Probe)' : c.gerechnet ? ', gerechnet' : ''}</em>${c.verlust ? `<em class="mbs" style="--t:${C.gelb}">${dauerT(c.verlust)} weniger</em>` : ''}<br><small>${c.text}${g.neu && g.neu[c.key] && c.z !== 'ok' ? ' <b>' + g.neu[c.key] + '</b>' : c.alt ? ' <b>Deine Annahme dazu gilt nicht mehr: Die Lage hat sich seitdem geändert.</b>' : ''}</small>${knopf(c)}</span></div>`; };
+    const viele = L.B.length > 12, einzeln = viele ? L.B.filter(c => c.z !== 'ok' || c.probe) : L.B, gruppen = viele ? FOLGE.map(n => [n, L.B.filter(c => c.name === n && c.z === 'ok' && !c.probe).length]).filter(q => q[1]) : [];
+    const auf = L.offen.filter(c => c.z !== 'x' && c.ja && !c.nurAntwort).length, raus = g.raus || [];
+    return `<h3 class="grp">Machbarkeit des Einsatzes</h3><p class="kleinp">Die Zusage sagt nur: Die Person kommt. Machbar ist der Einsatz erst, wenn alles geregelt ist, was er braucht. Jede Zeile ist mit den Werten von jetzt gerechnet.</p>${einzeln.map(zl).join('')}${gruppen.map(q => zeile('ok', q[0], zahl(q[1], 'Bedingung', 'Bedingungen') + ' erfüllt')).join('')}${raus.map(r => `<div class="log oz mbz" style="--t:${C.rot}" data-raus="${r.key}"><i class="pkt" style="color:${C.rot}"></i><span><b>${r.titel}</b> <em class="mbs" style="--t:${C.rot}">gescheitert${r.probe ? ' (Probe)' : ''}</em><br><small>${r.was}. ${zahl(r.n, 'Schicht', 'Schichten')} (${stdM(r.min)}) ${r.n === 1 ? 'ist zurückgefallen und wird' : 'sind zurückgefallen und werden'} neu gerechnet.</small></span></div>`).join('')}${auf >= 2 && !g.verfallen ? `<div class="paar eng eins">${kn('nklar:' + gi, 'Alle ' + auf + ' offenen als geklärt annehmen (Probe)', 'check', 'neben')}</div>` : ''}`;
+  }
+  function zeig(gi, halten) {
+    const g = AN.genommen[gi]; if (!g) return zuF(); abgleich(g);
+    const n = g.ist.length, L = lage(g), st = !!g.o.x.statisch, alleDa = g.stufe >= 1, sperre = alleDa && !g.verfallen && !L.machbar && n < 3, kann = alleDa && !g.verfallen && !sperre && n < STUFEN.length, rueckfall = g.fall && (g.per.some(q => q.stand === 'nein') || (g.raus || []).length > 0), F0 = $('fenster'), oben = halten && F0.open ? F0.scrollTop : 0;
+    const vj = g.vorJa || [], vjz = vj.reduce((a, q) => (RANG[q[1]] > RANG[a] ? q[1] : a), 'ok');
+    fenster('Stand der Übernahme', `<p><b>${g.kurz}: ${g.titel}</b> · ${g.wer === 'autopilot' ? 'vom Autopilot' : 'von dir'} übernommen. ${g.wort()[0].toUpperCase() + g.wort().slice(1)}.</p>${st ? '' : drei(g, L)}${kopfG(g)}<h3 class="grp">Vorschlag und Prüfung</h3>${zeile('ok', 'Vorschlag gewählt', (g.o.w || []).slice(0, 1).join(' '))}${st || !vj.length ? zeile('ok', 'Direkt vor dem Ja geprüft', 'Zeiten, Qualifikation, Weg, Fahrzeug, Material, Unterkunft') : zeile(vjz === 'f' ? 'x' : vjz, 'Direkt vor dem Ja geprüft', vj.map(q => q[0] + ' ' + ZW[q[1]]).join(' · '))}<h3 class="grp">Anfragen</h3>${g.per.map((q, i) => zeile(q.stand === 'ja' ? 'ok' : q.stand === 'nein' ? 'x' : 'w', name(q), q.stand === 'ja' ? 'hat zugesagt (Probe)' : q.stand === 'nein' ? 'hat abgesagt (Probe)' : 'Anfrage wartet · Antwort nötig bis ' + (q.bis <= JETZT ? 'sofort' : uhrM(q.bis)), q.stand === 'wartet' ? `<div class="paar eng">${kn('antwort:' + gi + ':' + i + ':1', 'Zusage (Probe)', 'check', 'neben')}${kn('antwort:' + gi + ':' + i + ':0', 'Absage (Probe)', 'close', 'neben')}</div>` : '')).join('')}${rueckfall ? `<p class="ro">${g.per.some(q => q.stand === 'nein') ? 'Nach der Absage' : 'Weil der Einsatz so nicht machbar ist,'} sind die Schichten neu gerechnet. ${g.verfallen ? g.kurz + ' ist verfallen.' : 'Der Rest bleibt übernommen.'}</p>${kn('neuAnsehen', 'Rückfall ansehen', 'sim', 'neben')}` : ''}${st ? '' : machbarH(g, gi, L)}<h3 class="grp">Ausführung und Ergebnis</h3>${sperre ? `<div class="sperre" data-abfahrt="gesperrt">${ico('lock')}<span><b>${STUFEN[n]} gesperrt</b><small>Die Zusage ist da. Der Einsatz ist noch nicht machbar: ${L.offen.slice(0, 4).map(c => c.titel + ' (' + ZW[c.z] + (c.kurz ? ': ' + c.kurz : '') + ')').join(' · ')}${L.offen.length > 4 ? ' · und ' + (L.offen.length - 4) + ' weitere' : ''}. Kläre das oben unter „Machbarkeit des Einsatzes“.</small></span></div>` : ''}${kann && n === 0 && !st ? `<div class="sperre frei" data-abfahrt="moeglich">${ico('check')}<span><b>Abfahrt möglich</b><small>Zugesagt und machbar. Beim nächsten Schritt wird alles noch einmal mit den Werten von jetzt geprüft.</small></span></div>` : ''}${g.vorAb ? zeile(g.vorAb.text.includes('(Probe)') ? 'v' : 'ok', 'Geprüft direkt vor der Abfahrt', g.vorAb.text) : ''}${STUFEN.map((t, i) => (i < n ? zeile(g.ist[i].spaet || g.ist[i].ver ? 'w' : 'ok', t, g.ist[i].t) : zeile('b', t, sperre ? 'gesperrt, bis der Einsatz machbar ist' : i === n && kann ? 'als Nächstes' : 'kommt noch', i === n && kann ? `<div class="paar eng">${kn('nweiter:' + gi + ':0', 'Wie gerechnet (Probe)', 'check', 'neben')}${i < 2 ? kn('nweiter:' + gi + ':30', '30 Min. später (Probe)', 'clock', 'neben') : ''}</div>` : ''))).join('')}${g.stufe < 1 ? '<p class="kleinp">Abfahrt, Ankunft, Stunden, Nachweis und Rechnung folgen erst nach den Antworten.</p>' : ''}<p class="hinw">${ico('info')}${ENTW} Zusage, Absage, Annahmen zur Machbarkeit und Ausführung sind hier nur angenommen.</p>${g.verfallen ? '' : INAPP.knopf('inappG:' + gi, g.fp)}<div class="paar" style="margin-top:14px">${kn('nzurueck:' + gi, 'Zurücknehmen', 'undo', 'neben')}${kn('protokoll', 'Protokoll', 'memo', 'neben')}</div><div class="paar" style="margin-top:8px">${kn('zu', 'Schließen', 'check')}</div>`);
+    if (oben) $('fenster').scrollTop = oben;
+  }
+  /* der Stand in zwei Worten, mit Farbe: für den Block, den Schritt „Danach“ und die Tafeln */
+  const kurzVon = g => { if (g.verfallen) return ['verfallen', C.rot]; if (g.per.some(q => q.stand === 'wartet')) return ['wartet auf Antwort', C.gelb]; if (g.ist.length >= 3) return ['geleistet', C.mint]; const L = lage(g); return L.machbar ? [g.ist.length ? 'unterwegs' : 'gesichert', C.mint] : ['noch nicht machbar', L.offen.some(c => c.z !== 'w') ? C.rot : C.gelb]; };
+  /* die Werte oben links in „Dieser Fall“. Solange ein Weg übernommen ist: angefragt, zugesagt, gesichert und geleistet stehen getrennt.
+     Ohne Übernahme: Ein gerechneter Weg, dem etwas fehlt oder der scheitert, hat noch nichts gerettet („Zu retten“). null = es gelten die Werte des gewählten Weges */
+  function werteVon(id, o, i) {
+    const g = von(id);
+    if (!g || g.verfallen || g.o.x.statisch) { const M = o && o.x && !o.x.statisch ? kartenStand(o, null) : null; return M && M.wartet ? [['Weg', ABC(i), C.lila], ['Zu retten', std(o.std), C.gelb], ['Davon sicher', std(o.si), C.ink]] : null; }
+    const m = minuten(g), k = kurzVon(g), w = ['Weg', (g.kurz || '').replace(/^Weg /, '') || 'A', C.lila];
+    if (g.per.some(q => q.stand === 'wartet')) return [w, ['Angefragt', stdM(m.offen), C.gelb], ['Gesichert', stdM(m.sicher), C.ink]];
+    if (g.ist.length >= 3 && m.geleistet != null) return [w, ['Gesichert', stdM(g.erg.plan - g.erg.spaet), C.ink], ['Geleistet', stdM(m.geleistet), m.geleistet < g.erg.plan ? C.gelb : C.mint]];
+    return [w, ['Zugesagt', stdM(m.zu), C.ink], ['Gesichert', stdM(m.sicher), m.sicher && m.sicher >= m.zu - m.spaet ? C.mint : k[1]]];
+  }
+  /* die Stunden im Text des Schritts „Danach“, je nach Stand: zu retten · zugesagt · gesichert · geleistet · verfallen. '' = der Satz des gerechneten Weges gilt (Plan und Anfrage) */
+  function stundenSatz(o, g) {
+    if (!o || !o.x || o.x.statisch) return '';
+    if (!g) { const B = bedingungen(o, null); if (!B.some(c => c.z === 'f' || c.z === 'x')) return ''; const alle = o.x.wahl.reduce((a, s) => a + s.min, 0), nie = new Set(B.filter(c => c.z === 'x' && c.gerechnet).flatMap(c => c.ids)), fehl = o.x.wahl.filter(s => nie.has(s.id)).reduce((a, s) => a + s.min, 0);
+      return 'Zu retten wären ' + stdM(alle) + (fehl ? ', zu erreichen sind davon höchstens ' + stdM(alle - fehl) : '') + ' Gesichert ist davon nichts.'; }
+    if (g.per.some(q => q.stand === 'wartet')) return ''; const m = minuten(g);
+    if (g.verfallen) return 'Verfallen: ' + stdM(m.weg) + ' Gesichert ist nichts.';
+    if (g.ist.length >= 3 && m.geleistet != null) return 'Geleistet: ' + stdM(m.geleistet) + ' von ' + stdM(g.erg.plan) + ' geplanten' + (g.erg.spaet + g.erg.fehl ? ' (' + stdM(g.erg.spaet + g.erg.fehl) + ' weniger)' : '') + '.';
+    return 'Zugesagt: ' + stdM(m.zu) + ' Gesichert: ' + stdM(m.sicher) + (m.weg ? ' Verfallen: ' + stdM(m.weg) : '') + (m.spaet ? ' Davon fallen ' + dauerT(m.spaet) + ' durch die gerechnete Verspätung weg.' : '');
+  }
+  /* für die Karte und den Schritt „Danach“: Was darf die Geschichte erzählen? Nur ein zugesagter UND machbarer Weg zeigt eine Abfahrt.
+     Antwort: { t: Titel des Schritts, c: Farbe, wartet: der Weg bleibt gestrichelt am Start, wort: der Grund an der Linie, satz } · null = wie gerechnet */
+  function kartenStand(o, g) {
+    if (!o || !o.x || o.x.statisch) return null; const erst = l => l.find(c => c.z === 'f') || l.find(c => c.z === 'x') || l[0];
+    if (!g) { const B = bedingungen(o, null), bad = B.filter(c => c.z === 'f' || c.z === 'x'), off = B.filter(c => c.z === 'w'), kurzL = l => [...new Set(l.map(q => q.name + ' ' + ZW[q.z] + (q.kurz ? ' (' + q.kurz + ')' : '')))].join(', ');
+      if (bad.length) { const c = erst(bad); return { t: 'So ist dieser Weg noch nicht machbar', c: 'rot', wartet: true, machbar: false, wort: 'wartet: ' + c.name + ' ' + ZW[c.z], satz: 'Noch nicht machbar: ' + kurzL(bad) + '.' }; }
+      return off.length ? { t: 'So kann es ausgehen, wenn alles geklärt ist', c: 'gelb', wartet: false, machbar: false, wort: '', satz: 'Noch offen: ' + [...new Set(off.map(q => q.name))].join(', ') + '.' } : null; }
+    if (g.verfallen) return { t: 'Dieser Weg ist verfallen', c: 'rot', wartet: true, machbar: false, wort: 'verfallen', satz: '' };
+    if (g.per.some(q => q.stand === 'wartet')) return { t: 'Angefragt: Die Antwort fehlt noch', c: 'gelb', wartet: true, machbar: false, wort: 'wartet auf Antwort', satz: '' };
+    const L = lage(g), n = g.ist.length;
+    if (!L.machbar && n < 3) { const c = erst(L.offen); return { t: 'Zugesagt, aber noch nicht machbar', c: L.offen.some(q => q.z !== 'w') ? 'rot' : 'gelb', wartet: true, machbar: false, wort: 'wartet: ' + c.name + ' ' + ZW[c.z], satz: '' }; }
+    const spaet = L.reise.some(r => r.spaet) || g.ist.some(x => x.spaet);
+    return { t: n >= 3 ? 'So ist es in der Probe ausgegangen' : n ? STUFEN[n - 1] + ' gemeldet (Probe)' : 'Zugesagt und machbar: Die Abfahrt ist möglich', c: spaet ? 'gelb' : 'mint', wartet: false, machbar: true, wort: '', satz: '' };
+  }
+  /* für die sieben Bahnhöfe eines übernommenen Weges (min = Stunden, die der Weg an diesem Bahnhof bringt): Bahnhof 3 ist die Zusage.
+     Ab Bahnhof 4 zählt nur, was auch machbar ist, und eine Verspätung fehlt bis zur Rechnung. null = keine Änderung an der gerechneten Zeile */
+  function bahnhof(g, nr, min) {
+    if (!g || nr < 3 || !(min > 0) || g.o.x.statisch) return null; const wartet = g.per.some(q => q.stand === 'wartet'), T = typeof FLUSST !== 'undefined' ? FLUSST[nr - 1] : '', plus = '+' + stdM(min);
+    if (g.verfallen) return { a: 'x', e: 'verfallen', t: stdM(min) + (nr === 3 ? ' sind nicht zugesagt: Der Weg ist verfallen' : ' entfallen: Der Weg ist verfallen') };
+    if (nr === 3) return wartet ? { a: 'w', e: plus, t: stdM(min) + ' warten auf die Zusage' } : { a: 'ok', e: plus, t: stdM(min) + ' sind zugesagt (Probe)' };
+    if (wartet) return { a: 'w', e: 'wartet', t: stdM(min) + ' ' + T + ', sobald zugesagt ist und der Einsatz machbar ist' };
+    const L = lage(g), m = minuten(g), fertig = g.ist.length >= 3;
+    if (!L.machbar && !fertig) return { a: 'w', e: 'gesperrt', t: stdM(min) + ' ' + T + ', sobald der Einsatz machbar ist. Jetzt gesperrt: ' + sperrKurz(L) };
+    const ver = Math.min(min, m.spaet + m.fehl); if (!ver) return null;
+    return { a: 'w', e: '+' + stdM(min - ver), t: stdM(min - ver) + ' ' + T + ' (' + dauerT(ver) + ' weniger durch Verspätung)' };
+  }
+  /* die Logistik eines Weges oder Plans in Zahlen, für „Geht es auf?“ und den besten Plan: Betten, Fahrten, Ankunft, Fahrzeuge, Material, und das Urteil.
+     urteil : 'geht' (alles erfüllt) · 'vorbehalt' (etwas ist offen) · 'nein' (etwas fehlt oder scheitert) */
+  function logistik(o, g) {
+    const B = g ? lage(g).B : bedingungen(o, null), n = f => B.filter(f), sum = (l, k) => l.reduce((a, c) => a + (c[k] || 0), 0), uk = n(c => c.name === 'Unterkunft' && c.naechte), offen = n(c => c.z === 'w'), fehlt = n(c => c.z === 'f' || c.z === 'x'), weg = n(c => c.key.startsWith('weg:'));
+    return { n: B.length, offen: offen.length, fehlt: fehlt.length, probe: n(c => c.probe).length, naechte: sum(uk, 'naechte'), naechteDa: sum(uk.filter(c => c.z === 'ok'), 'naechte'), fahrten: weg.length + n(c => c.key.startsWith('zuspaet:') && !weg.some(q => q.key === 'weg:' + c.key.slice(8))).length,
+      ohneKm: weg.filter(c => c.sig === 'fehlt' && c.z !== 'ok').length, geschaetzt: weg.filter(c => c.kurz === 'Entfernung geschätzt').length, spaetMin: sum(weg.filter(c => c.z === 'ok'), 'verlust'), zuSpaet: n(c => c.key.startsWith('zuspaet:')).reduce((a, c) => a + c.ids.length, 0),
+      fahrt: n(c => c.key.startsWith('platz:') && c.z !== 'ok').length, fz: n(c => c.key.startsWith('fz:') && c.z !== 'ok').length, material: (B.find(c => c.key === 'material') || { z: 'ok' }).z, reise: B.reise || [],
+      urteil: fehlt.length ? 'nein' : offen.length ? 'vorbehalt' : 'geht', wort: fehlt.length ? 'nein: ' + zahl(fehlt.length, 'Bedingung fehlt', 'Bedingungen fehlen') : offen.length ? 'nur unter Vorbehalt: ' + offen.length + ' offen' : 'geht auf', liste: [...fehlt, ...offen] };
+  }
+  /* für die Tafeln: der Stand eines übernommenen Weges in einem Block. Zugesagt heißt noch nicht gesichert. */
+  const block = g => { const gi = AN.genommen.indexOf(g), m = minuten(g), L = lage(g), wartet = g.per.some(q => q.stand === 'wartet'), fertig = g.ist.length >= 3, q = kurzVon(g);
+    return `<div class="nblock" style="--t:${q[1]}" data-nblock="${q[0]}"><div class="split"><b>${g.kurz} ist übernommen</b>${chip(q[0], q[1])}</div><p>${g.titel}. Gesichert: ${stdM(m.sicher)}${m.zugesagt ? ' · zugesagt, noch nicht machbar: ' + stdM(m.zugesagt) : ''} · angefragt: ${stdM(m.offen)}${m.geleistet != null ? ' · geleistet: ' + stdM(m.geleistet) : ''}${m.weg + m.spaet + m.fehl ? ' · verfallen: ' + stdM(m.weg + m.spaet + m.fehl) : ''}</p>${!g.verfallen && !wartet && !L.machbar && !fertig ? `<p class="ro" data-sperre>Abfahrt gesperrt: ${sperrKurz(L)}.</p>` : ''}<div class="paar eng">${kn('nehmenZeig:' + gi, 'Stand ansehen', 'next', 'neben')}${kn('nzurueck:' + gi, 'Zurücknehmen', 'undo', 'neben')}</div></div>`; };
+  /* Legende: Zusage, Machbarkeit und Stunden bedeuten überall dasselbe */
+  LEGX.push(({ pk, li }) => `<h3 class="grp">Zusage und Machbarkeit</h3><div class="lg">${pk(C.gelb, 'Zugesagt, noch nicht machbar', 'Die Person hat Ja gesagt, aber etwas ist noch zu bestätigen. Fehlt etwas Nötiges (ein Bett, eine Fahrt, ein Nachweis), ist die Marke rot. In beiden Fällen ist die Abfahrt gesperrt.')}${pk(C.mint, 'Gesichert', 'Zugesagt und machbar: Alles ist erfüllt, was der Einsatz braucht. Erst jetzt zählen die Stunden als gedeckt.')}${pk(C.mint, 'Geleistet', 'Nach der Schicht gemeldet. Eine Verspätung ist abgezogen: bei den Stunden, im Leistungsnachweis und auf der Rechnung.')}${pk(C.rot, 'Fehlt oder gescheitert', 'Eine Bedingung ist nötig und nicht vergeben, oder sie ist nach der Rechnung nicht zu schaffen. Scheitert sie, fallen die Schichten zurück und werden neu gerechnet.')}${pk(C.lila, '… (Probe)', 'Deine ausdrückliche Annahme zu einer Bedingung, zum Beispiel „Bett ist vergeben (Probe)“. Sie steht im Protokoll und gilt nur, solange die Lage dieselbe bleibt.')}${li(C.gelb, 'stroke-dasharray="4 15"', 'wartet', 'Auf der Karte bleibt der Weg gestrichelt am Start, bis zugesagt ist und der Einsatz machbar ist. Der Grund steht an der Linie.')}</div>`);
   const von = fall => AN.genommen.find(g => g.fall === fall && !g.verfallen) || AN.genommen.find(g => g.fall === fall) || null;
   /* für den Autopilot: einen Weg eines Falls übernehmen. Dieselbe Prüfung, dasselbe Protokoll. */
   function los(fallId, i, o = {}) {
     const ger = GERECHNET(fallId), fo = ger ? null : FALLE(fallId), r = ger ? R.fall(fallId) : { gelesen: true }; if (!r) return { ok: false, grund: 'Die Rechnung läuft noch.' };
     const l = ger ? ALT(r) : ((fo && fo.f && fo.f.opt) || []).map(statO), w = l[i]; if (!w) return { ok: false, grund: 'Diesen Weg gibt es mit dem heutigen Stand nicht.' };
     if (AN.genommen.some(g => g.fall === fallId && !g.verfallen)) return { ok: false, grund: 'Für diesen Fall ist schon ein Weg übernommen.' };
-    V = { f: ger ? { art: 'fall', id: fallId } : null, i, o: w, kurz: 'Weg ' + ABC(i), fall: fallId, rolle: ger ? '' : (fo && fo.werc) || '', fassung: AN.nr, fp: w.x.fp, wer: o.wer || 'du', alt: l.filter(x => x !== w).map(x => x.n + ' (' + std(x.std) + ')') };
+    V = { f: ger ? { art: 'fall', id: fallId } : null, i, o: w, kurz: 'Weg ' + ABC(i), fall: fallId, rolle: ger ? '' : (fo && fo.werc) || '', fassung: AN.nr, fp: w.x.fp, wer: o.wer || 'du', alt: l.filter(x => x !== w).map(x => x.n + (x.std == null ? '' : ' (' + std(x.std) + ')')) };
     return { ok: true, index: ausfuehren(i, w, true) };
   }
   los.statisch = true;   /* auch Fälle ohne gerechnete Stunden (Handgriffe der App) */
-  ACT.nehmen = oeffnen; ACT.ja = ja; ACT.rueck = () => zurueck(); ACT.nzurueck = n => zurueck(n); ACT.nehmenZeig = n => zeig(n); ACT.antwort = (n, v, w, s) => antwort(n, +w, s.split(':')[3] === '1'); ACT.nweiter = (n, v, w) => weiter(n, +w); ACT.nklar = (n, v, w, s) => klaeren(n, s.split(':').slice(2).join(':'));
+  ACT.nehmen = oeffnen; ACT.ja = ja; ACT.rueck = () => zurueck(); ACT.nzurueck = n => zurueck(n); ACT.nehmenZeig = n => zeig(n); ACT.antwort = (n, v, w, s) => antwort(n, +w, s.split(':')[3] === '1'); ACT.nweiter = (n, v, w) => weiter(n, +w);
+  /* nbed:<Übernahme>:<ok|x|los>:<Schlüssel der Bedingung> · nklar:<Übernahme> */
+  ACT.nbed = (n, v, w, s) => klaeren(n, s.split(':').slice(3).join(':'), w); ACT.nklar = n => alleKlaeren(n);
   ACT.probeWeg = (n, v, w) => { AN.setze(v, +w, 1); if (V) vFenster(); };
   ACT.neuAnsehen = () => { const f = V && V.f; V = null; zuF(); S.haus = ''; S.einst = ''; if (f && f.art === 'woche') S.sim = 3; else if (f && f.art === 'bau') S.sim = 1; else S.sim = 0; S.opt = Math.max(0, rat()); if (S.modus === 2) malen({ alles: true, oben: true }); else modus(2); };
-  return { oeffnen, ja, zurueck, alleZurueck, zeig, block, von, los, sicherIds, minuten, pruefliste, vorAbfahrt, offenG, personen, antwort, weiter, STUFEN, get vorschlag() { return V; } };
+  return { oeffnen, ja, zurueck, alleZurueck, zeig, block, von, los, sicherIds, zugesagtIds, minuten, pruefliste, personen, antwort, weiter, STUFEN, bedingungen, lage, machbar, klaeren, alleKlaeren, standVon, wocheTeil, bedMit, verlust, sperrKurz, kurzVon, kartenStand, stundenSatz, werte: werteVon, bahnhof, logistik, dauerT, ZW, ZF, SECHS, get vorschlag() { return V; } };
 })();

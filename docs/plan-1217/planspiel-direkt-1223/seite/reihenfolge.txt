@@ -26,6 +26,7 @@ teile/b9-sim.js
 teile/b10-voraus.js
 teile/b11-einst.js
 teile/b12-auto.js
+teile/b13-voll.js
 kosten.js
 kommt.js
 gelernt.js
@@ -35,6 +36,7 @@ betrieb.js
 einstell.js
 nehmen.js
 in-app.js
+einst-app.js
 nachweis.js
 legende-mehr.js
 josan.js
