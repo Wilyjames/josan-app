@@ -61,6 +61,23 @@ Chacun lit INFO-STANDARD.md (sept questions par ligne, une cause = une ligne, le
 | Deux clics au plus : tous les menus du téléphone | CSS-TELEFON |
 | Le compte avant / après, module par module | RECETTE (bureau), MA-RECETTE (Mitarbeiter) |
 
+## ORDRE DU CHEF, 23.12 : ohne Sperre kein Blockieren (liste des 16 endroits : `planspiel-direkt-1223/prets/C2-SPERRE.md`)
+
+Un Nachweis échu ou absent n'écarte quelqu'un que si la Sperre est activée. Sans elle : un rappel, orange, « erneuern », jamais « gesperrt » ni « darf nicht ». **Exception : un Führerschein échu bloque toujours.** C2-SPERRE corrige le calcul ; chaque fenêtre corrige les mots et les couleurs de ses écrans, avec `sperreFrage1223.js` (`sperreAktiv`, `sperrSatz`, `erinnerungSatz`) quand la branche `c2/sperre-1223` est réunie.
+
+| N° de la liste, ou texte trouvé en plus | Fenêtre |
+|---|---|
+| 1 envoi du plan, 2 cellule et liste « frei », 5 propositions, 6 Machbarkeit : les mots à l'écran | A1 |
+| `einsatzsteuerung/components/AssistentPanel.jsx` (396, 443) et `einsatzsteuerung/logic.js` (613) : « ⛔ », « nicht planbar als » seulement si la Sperre est activée | A1 |
+| 3 Schichttausch, `antraege/components/TauschPruefung1213.jsx` (55, 110) : « Tausch gesperrt » | A3 |
+| 7 écran `PlansperreJeFunktion.jsx`, 13 prévision des échéances (`lib/vorschauAblauf.js` et ses lecteurs), 15 tuile rouge de la Verwaltung (`koordination/logic.js`) | A3, avec C2-SPERRE (lots 3 et 5) |
+| `VerwaltungBereich.jsx` (299, 795, 1266, 1667), `verwaltung/logic.js` (424), `StammdatenSchirm.jsx` (196), `regimeVorschau.js` | A3 |
+| Cloches `verwaltung/repository.js` (2669, 2695, 2699) « nicht mehr planbar », `koordination/repository.js` (2105, 2156), 16 cloches du serveur | A5 pour les mots, C2-SPERRE pour le serveur (lot 6) |
+| Fuhrpark, Fahrgemeinschaft : Führerschein échu reste un refus ; tout autre papier du conducteur, non. Führerschein absent et TÜV : la question est chez COORD2, ne rien changer avant | A4 |
+| 14 `maHeute/maKette.js` (111) « deine Schicht fällt weg » | MA-1 |
+| 8 à 12 Planspiel, ville, maisons | C2-SPERRE (compte 2) |
+| 15 (la part du Zwilling) `zwillingRegler/verhalten/personalZwilling.js`, `q2/notationFakten.js` ; liste « Was jetzt bei dir liegt », Zwilling-Steuerung, Smart, Josan | Z2, branche `c4/sperre-worte-1223` |
+
 ## Réserve (prendre la première ligne libre, écrire son nom)
 
 | Travail | Pris par |
