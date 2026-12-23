@@ -14,7 +14,7 @@
 // lecture a pu tomber en silence — le garde du verrou ne vaut que là.
 // `DEMO` est un `export let` : le lien ESM est vivant, la bascule de
 // `setDemo()` se voit ici sans relire le module.
-import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js"; import { sperrSicher, sperreUnbekanntMelden, sperreUnbekanntFehler, sperreFailClosedAn } from "../../lib/sperrLesung.js"; import { schalterAn as p30SchalterAn } from "../../data/backendFlag.js";   /* parts P1 P27/P30 (LE-a, écrites par LM) */ import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
+import { sGet, sGetStand, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js"; import { sperrSicher, sperreUnbekanntMelden, sperreUnbekanntFehler, sperreFailClosedAn } from "../../lib/sperrLesung.js"; import { schalterAn as p30SchalterAn } from "../../data/backendFlag.js";   /* parts P1 P27/P30 (LE-a, écrites par LM) */ import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 import { torWache } from "../../lib/torwache.js"; import { konfigAm, konditionDatiertAn, konditionDatieren, bueroEchtesDatum } from "./bueroDatiert.js"; export { BUERO_KONDITION_DATIERT_SCHALTER, bueroKonditionAm, bueroEchtesDatum } from "./bueroDatiert.js"; import { krankInWartezeit, absenzBezahlt } from "../../lib/vertrag.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { abwesenheitInKraft, urlaubUnbezahlt } from "../abwesenheit/regeln.js"; // L04 (M1.ba-03, AUS) + L05 (M1.ba-03b) : voir bueroDatiert.js ·// 07.11 · Wartezeit EFZG, Fixgehalt (m3/m12)
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (16 h) · DÉCISION 29 — la clôture du bureau compte SES fichiers,
@@ -1316,11 +1316,18 @@ export function bueroFixAbzugHinweis(fa) {
     tage: fa.tage.map((t) => `${String(t).slice(8, 10)}.${String(t).slice(5, 7)}.`).join(", ") };
 }
 
+/** P7-LOHN (23.12.2026) : `sGet` wirft nie — fällt die Lesung, liefert es den Ersatz, und die Photo entstand OHNE Urlaub und
+ *  Krank. Hier gilt der Satz unten wirklich : gefallene Lesung = nichts wird geschlossen. */
+async function gelesenOderWurf(key, fb) {
+  const { wert, gefallen } = await sGetStand(key, fb);
+  if (gefallen) throw new Error(tt("Anträge und Abwesenheiten sind gerade nicht lesbar — der Monat wird nicht geschlossen. Bitte erneut versuchen."));
+  return wert;
+}
 /** Die Abwesenheitstage, aus dem Magasin gelesen (die Photo beim Schließen) :
  *  dieselben Schlüssel wie der Schirm (`state:antraege`, die Schulungen aus
  *  `state:verwaltung`). Schlägt eine Lesung fehl, wird nichts geschlossen. */
 export async function bueroKategorienGelesen(eintraege, sd, monat, konfig) {
-  const [antraege, vw, ein] = await Promise.all([sGet("state:antraege", []), sGet("state:verwaltung", null), import("./bueroEinsaetze.js").then((m) => m.bueroEinsaetzeGelesen(sd))]);   // B1e (17.11) : unter lohn:buero_arbeit_vor_urlaub_1117 auch die Einsätze + das Ist ; AUS = {}
+  const [antraege, vw, ein] = await Promise.all([gelesenOderWurf("state:antraege", []), gelesenOderWurf("state:verwaltung", null), import("./bueroEinsaetze.js").then((m) => m.bueroEinsaetzeGelesen(sd))]);   // B1e (17.11) : unter lohn:buero_arbeit_vor_urlaub_1117 auch die Einsätze + das Ist ; AUS = {}
   return bueroKategorienJeMa({ sd, monat, eintraege, antraege: Array.isArray(antraege) ? antraege : [], schulungen: (vw && Array.isArray(vw.schulungen)) ? vw.schulungen : [], konfig, ...ein });
 }
 

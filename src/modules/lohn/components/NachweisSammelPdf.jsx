@@ -9,21 +9,21 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { monthLabel } from "../../../lib/dates.js";
-import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben } from "../repository.js";
-import { sammelNachweise } from "../monatsende.js";
+import { lohnRepository, LOHN_FREIGABE_QK } from "../repository.js";
+import { sammelNachweise, sammelFreigegebene } from "../monatsende.js";
 
 export default function NachweisSammelPdf({ monat, sd, einsaetze, ist = {}, befund = null, quellen = {}, toast = null }) {
   const fq = useQuery({ queryKey: LOHN_FREIGABE_QK, queryFn: () => lohnRepository.freigaben() });
   const [laeuft, setLaeuft] = useState(false);
   const freigaben = fq.data || {};
-  const anzahl = ((sd && sd.mitarbeiter) || []).filter((m) => m && m.id && istFreigegeben(freigaben, monat, m.id)).length;
+  const anzahl = sammelFreigegebene({ sd, monat, freigaben }).length;
   const los = async () => {
     setLaeuft(true);
     try {
       const liste = sammelNachweise({ sd, monat, einsaetze, ist, befund, quellen, freigaben });
       const { nachweisSammelPdfErzeugen } = await import("../nachweisSammelPdf.js");
       const datei = await nachweisSammelPdfErzeugen(liste.map((x) => x.n), { monat });
-      toast && toast(`${tt("PDF erzeugt ✓")} · ${liste.length} ${tt("Nachweise")}`);
+      toast && toast(`${tt("PDF erzeugt ✓")} · ${liste.length} ${tt("Nachweise")}${anzahl > liste.length ? ` · ${anzahl - liste.length} ${tt("ohne Baustellen-Nachweis")}` : ""}`);
       // Wie das Einzel-PDF : der Fakt nach dem Fakt (n°119), best-effort.
       for (const { ma } of liste)
         lohnRepository.nachweisErzeugt({ monat, mitarbeiterId: ma.id, name: ma.name, bereich: "baustelle", datei })
