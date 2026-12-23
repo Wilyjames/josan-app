@@ -1,6 +1,6 @@
 // C2-KONZEPT-OPTIMUM · 23.12.2026 — L'ÉGALITÉ : m1, m3, m4, m6, m8 (scripts d'origine) contre les Teile pruefungen, machbarkeit, wochenpruefung,
 // wirtschaft, autopilot, motorstand, motorwerte. Même monde INVENTÉ, même minute gelée, lecture seule.
-//   BANK_TMP=<dossier> node scripts/planspiel-direkt-1223/gleich-optimum.mjs --ausfuhr <…/planspiel-direkt-1223/ausfuhr> --karte <CLES-….tsv> [--leer]
+//   BANK_TMP=<dossier> node scripts/planspiel-direkt-1223/gleich-optimum.mjs --ausfuhr <…/planspiel-direkt-1223/ausfuhr> --karte <CLES-….tsv> [--leer] [--ohne] [--ohnefz] [--jetzt 2026-12-31T23:30:00+01:00] [--seite <kern.js>]
 import path from "node:path"; import { skriptBank } from "./skript-bank.mjs";
 const arg = (n) => { const i = process.argv.indexOf("--" + n); return i < 0 ? null : process.argv[i + 1]; }, A = path.resolve(arg("ausfuhr")), LEER = process.argv.includes("--leer"), g = globalThis;
 const B = await skriptBank({ karte: arg("karte"), huelle: path.join(A, "huelle.mjs") }), q = async (s, p) => (await B.db.query(s, p)).rows;
@@ -17,11 +17,12 @@ for (const f of ["s1", "f/g0"]) await B.skript(path.join(A, f + ".js"));
 await (await B.lade("/src/modules/v2/anschluss/QuellenBand.jsx")).zusatzAnstossen({ sofort: true });   // Fuhrpark, Material, Unterkunft : l'app les lit quand un écran du plan s'ouvre
 for (const f of ["f/kurz", "f/g3"]) await B.skript(path.join(A, f + ".js"));
 
-const D0 = Date, jetzt = Math.floor(D0.now() / 60000) * 60000 + 1000; let fest = null;
+const D0 = Date, jetzt = arg("jetzt") ? D0.parse(arg("jetzt")) : Math.floor(D0.now() / 60000) * 60000 + 1000; let fest = null;
 g.Date = class extends D0 { constructor(...a) { if (a.length || fest == null) super(...a); else super(fest); } static now() { return fest ?? D0.now(); } };
 const K = await B.kontext({ jetzt }), teil = async (n) => (await B.lade(`/src/modules/planspielFassung/direkt/teile/${n}.js`)).teil;
 g.HEUTE = K.heute; g.MONTAG = K.montag;
 if (LEER) { const s = g.AS.appStand(); g.AS.appStandMelden({ ...s, weeks: s.weeks.map((w) => ({ ...w, blocks: [] })) }, { an: () => true }); }   // le même relais que l'app : la semaine est lue, et vide
+if (process.argv.includes("--ohnefz")) g.AS.appStandTeilMelden({ fuhrpark: { fahrzeuge: [], zuordnungen: [] } }, { an: () => true });   // 0 véhicule : lu, et vide
 const EI = await B.lade("/src/modules/planspiel1215/host/plan1222/simkern/eingang.js"); g.EIN = EI.eingangAusApp({ stand: g.AS.appStand(), katalog: g.KATALOG, jetzt }); g.ZIELE = g.OZ.zieleVon(g.EIN);
 await B.skript(path.join(A, "f/a5.js"));
 for (const n of ["AS", "Q", "EIN", "OZ", "ZIELE", "ROH"]) K.werte.set(n, g[n]);
@@ -31,7 +32,7 @@ let gleich = 0, rot = 0; const erwartet = new Set(), blatt = (x) => (x && typeof
 const unter = (a, b, wo, l = []) => { if (JSON.stringify(a) === JSON.stringify(b)) return l; if (a && b && typeof a === "object" && typeof b === "object") for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) unter(a[k], b[k], `${wo}.${k}`, l); else l.push(`${wo}: ${JSON.stringify(a)?.slice(0, 90)} ≠ ${JSON.stringify(b)?.slice(0, 90)}`); return l; };
 const vergleich = (n, a, b) => { const x = J(a), y = J(b), l = unter(x, y, n), hart = l.filter((z) => !/gelesenAm/.test(z)); if (hart.length) rot++; else gleich++; console.log(`${hart.length ? "UNGLEICH" : "gleich"} · ${n} · ${blatt(y)} Werte${hart.length ? "\n    " + hart.slice(0, 12).join("\n    ") : ""}`); };
 const skript = async (n, f) => { fest = jetzt + 0; const t = performance.now(); try { await B.skript(path.join(A, `f/${n}.js`), f); } finally { fest = null; } console.log(`— ${n}.js ${Math.round(performance.now() - t)} ms`); };
-const messen = async (n) => { const t = performance.now(), r0 = B.rufe.length, r = await (await teil(n)).rechne(K); for (const [k, v] of Object.entries(r)) K.werte.set(k, v); console.log(`  Teil ${n}: ${Math.round(performance.now() - t)} ms, ${B.rufe.length - r0} Anfragen`); return r; };
+const messen = async (n) => { const t = performance.now(), r0 = B.rufe.length, T = await teil(n); fest = jetzt; let r; try { r = await T.rechne(K); } finally { fest = null; } for (const [k, v] of Object.entries(r)) K.werte.set(k, v); console.log(`  Teil ${n}: ${Math.round(performance.now() - t)} ms, ${B.rufe.length - r0} Anfragen`); return r; };
 
 await skript("m1"); const p = await messen("pruefungen"); for (const n of ["ZIEL", "FRAG", "KRISE"]) vergleich(n, g[n], p[n]);
 await skript("m3", (t) => t.replaceAll(/"‹ORT-[^"]+"/g, "null")); const m = await messen("machbarkeit"), orte = [null, ...new Set((g.AS.appStand().weeks || []).flatMap((w) => (w.blocks || []).flatMap((b) => (b.titles || []).map((t) => String(t || "").trim()))).filter(Boolean))];
