@@ -1,6 +1,6 @@
 # A1-WOCHENPLAN : défauts du Wochenplan et de l'Einsatzplanung (23.12.2026)
 
-**Lot 1 : 15 défauts trouvés, 13 corrigés, 2 restants. Le plus gênant : après un changement dans le plan, la fenêtre d'envoi était cachée en partie, champ obligatoire et boutons compris.**
+**Lots 1 et 2 : 33 défauts trouvés, 32 corrigés, 1 à décider (n° 14, un montant). Une erreur de mon lot 1 est corrigée dans le lot 2 (n° 31) : ne pas prendre 54342a2c430.**
 
 Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clés de la prod H96), base 3ad4ba9ac80, 1440 et 390 px. « Rouge avant » = le test échoue sur 3ad4ba9ac80 et passe sur la branche `c4/app-a1-wochenplan-1223`.
 
@@ -19,11 +19,35 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 11 | « Zu tun 10 » le mercredi, dont 4 de lundi et mardi, avec « Ersatz vorschlagen » | Vu | Clé `planung:zutun_vorbei_1223`, **éteinte** : « Schon vorbei (4) », replié, rien d'enlevé | Vu, clé allumée : 6 et 4 | FAIT |
 | 12 | Un « 0 » nu à côté de « Filter » ; recherche sans résultat = « — » ; « 1 fehlen » | Vus | Zéro retiré, phrases claires, « 1 fehlt » | Zéro et phrase vus ; « 1 fehlt » pas rejoué | FAIT |
 | 13 | Chercher un matériel trouvait tous les jours du chantier | Lu dans le code | Le jour qui le porte seulement | « Handlampe » : 1 Schicht | FAIT |
-| 14 | Coût du jour (« Optimierbar ») : le salaire et l'Unterkunft d'une équipe s'additionnent même quand une personne n'a pas de taux ou de loyer connu | Lu dans le code | À corriger : changer le total demande une clé | | MANQUE |
-| 15 | Un vorschlag « übernommen » s'écrit au Verlauf même si la règle a refusé une personne (`vorschlagAnwenden`) | Lu dans le code, pas encore prouvé | À prouver puis corriger | | MANQUE |
+| 14 | Coût du jour (« Optimierbar ») : le salaire et l'Unterkunft d'une équipe s'additionnent même quand une personne n'a pas de taux ou de loyer connu | Lu dans le code | Un montant affiché changerait : clé et accord du Chef d'abord. Pas touché | | À DÉCIDER |
+| 15 | Une proposition refusée par la règle s'écrit quand même « übernommen » au Verlauf, avec tous les noms | Lu dans le code ; rouge avant | Seuls les noms vraiment posés ; personne posé = rien d'écrit | Test ; pas rejoué à l'écran | FAIT |
+| 16 | « Rückgängig » après « Tag duplizieren » refuse « Der Kasten wurde inzwischen geändert » : l'app prenait sa propre ligne GSM-R pour la saisie d'un collègue | Vu à l'écran | La ligne de l'app est attendue ; toute autre saisie refuse encore | « Duplizierung zurückgenommen », vu | FAIT |
+| 17 | L'autre bouton, « ↶ Rückgängig » de la bande, n'annulait que cette ligne GSM-R : la copie restait | Vu | Il annule tout le geste | Vu | FAIT |
+| 18 | La marque « posée par l'app » du GSM-R se perd à l'enregistrement : après une relecture, le GSM-R reste commandé quand le Sakra quitte le jour | Rouge avant | La marque s'enregistre (un champ de plus, seulement sur ces lignes). Les GSM-R déjà enregistrés sans marque restent : rien n'est effacé | Vu après relecture : il part avec le Sakra | FAIT |
+| 19 | « Woche kopieren » et « + Woche » sautent à la semaine d'aujourd'hui au lieu de montrer la semaine créée | Vu : copie depuis KW 02, écran sur KW 52 ; rouge avant | L'écran montre la semaine créée | Copie : vu (KW 02). « + Woche » : test seulement | FAIT |
+| 20 | Échap ne ferme pas Sollbesetzung, Schichten, Übertragen, Duplizieren, « Ersatz vorbereiten », Schicht-Details | Lu ; « Ersatz » vu | Échap ferme, sauf depuis un champ ou sous une question | Les cinq premières vues ; Schicht-Details : test seulement | FAIT |
+| 21 | Message de suppression : « am 2026-12-25 » | Vu | « am 25.12.2026 » | Test | FAIT |
+| 22 | « Ersatz vorbereiten » propose en vert, « frei », qui finit sa nuit à 06:00 pour une Schicht de 07:00 ; le repos manquant n'apparaît qu'après le choix | Vu, 3 personnes | Clé `ketten:ersatz_ruhe_1223`, **éteinte** : « weniger als 11 Stunden Ruhe » sous le nom, rangé en dernier, personne d'enlevé | Vu, clé allumée | FAIT |
+| 23 | « frei · Quelle: die Verfügbarkeitsmeldung der Person » pour qui n'a rien déclaré | Vu ; rouge avant | « An diesem Tag im Wochenplan frei. Die Person hat nichts gemeldet. » | Vu | FAIT |
+| 24 | « Ersatz bestätigen und Kette starten » reste actif après le départ de la chaîne | Vu | Il part une fois le oui donné | Test, vu | FAIT |
+| 25 | Dans cette chaîne, un clic pendant l'enregistrement est avalé sans un mot | Vu | Boutons grisés pendant l'écriture | Test ; pas rejoué à l'écran | FAIT |
+| 26 | « 1 Konflikte », « 1 eingeplante Mitarbeiter erhalten » | Vus | Singulier | Tests | FAIT |
+| 27 | Téléphone du Mitarbeiter : pendant le chargement, « 3 Schichten warten auf deine Antwort » et les boutons « Ablehnen / Bestätigen » sur une semaine déjà confirmée, puis tout disparaît sous le doigt | Vu, relevé toutes les 150 ms ; rouge avant | « wird geladen … », sans compte ni bouton, jusqu'à la lecture | Plus vu au même relevé | FAIT |
+| 28 | Pastille rouge de l'onglet « Plan » : même faux nombre pendant le chargement | Rouge avant | Rien avant la lecture | Test | FAIT |
+| 29 | Bureau, « Wer hat nicht bestätigt » : pendant le chargement, toute l'équipe est listée et « Alle erinnern » est actif | Rouge avant | « Wird geladen … », pas de relance possible | Test ; pas rejoué à l'écran | FAIT |
+| 30 | Garde `dossier-warum-1219` rouge à cause de mon lot 1 : je ne l'avais pas vue | Essai | Liste fermée complétée | Vert | FAIT |
+| 31 | **Mon erreur du lot 1 (n° 2)** : une personne dont toutes les Schichten à venir sont retenues (Nachweis abgelaufen) restait destinataire par ses jours passés, et marquée « Plan gesendet » | Vu à l'écran ; rouge avant | Elle n'est ni destinataire ni marquée | Vu : 1 destinataire, l'autre reste « noch nicht gesendet » | FAIT |
+| 32 | Poser une Sollbesetzung de 3 : la bande « Wirkung » annonce « 11 fehlt », dont 3 le samedi et 3 le dimanche, où il n'y a aucune Schicht | Vu à l'écran ; rouge avant | La bande suit la règle qui colore la Schicht : ni jour sans Schicht, ni Schicht annulée | Vu : « 5 fehlt », comme les cinq jours du plan | FAIT |
+| 33 | « Speichern » sur une Sollbesetzung vide qui l'était déjà : « Sollbesetzung entfernt », et une ligne au Verlauf | Vu ; rouge avant | La feuille se ferme, rien ne s'écrit | Test | FAIT |
 
-**Pas des défauts, vérifié :** « 12/15 Leute bestätigt » et les heures sont les mêmes pour les 13 profils du bureau relevés au même moment ; le motif « Krank » est caché à ceux qui n'y ont pas droit ; × dans la question « Nachweis » n'envoie rien, une deuxième confirmation suit ; un Ersatz n'envoie rien tout seul.
+**Pas des défauts, vérifié :** « 12/15 Leute bestätigt » et les heures sont les mêmes pour les 13 profils du bureau relevés au même moment ; « 1/2 » au pied d'une carte = réponses reçues ; le motif « Krank » est caché à ceux qui n'y ont pas droit ; × dans la question « Nachweis » n'envoie rien ; un Ersatz n'envoie rien tout seul. Wochenbilanz recomptée à la main : 23 jours, 53 Schichten, 397:30 h, 15 personnes, somme par fonction juste. Übertragen et son retour, Schicht löschen et son retour, Rund um die Uhr, Woche kopieren : bons. PDF et Excel de la semaine : équipes, heures et statuts justes. Heure changée par le bureau : le téléphone montre l'ancienne et la nouvelle, « Bestätigung bleibt gültig ». Schicht ajoutée, envoyée, confirmée au téléphone (390 px) : bon. « Noch unsicher » et « Ablehnen » (motif obligatoire) au téléphone : bons. Sollbesetzung posée, relue après rechargement, retirée, « Rückgängig » : bons.
 
-**Pour d'autres :** profil Material, 403 sur `planbar_medizinisch` à l'ouverture du Wochenplan (SRV1-FEHLER) ; Prognose « keine sichere Lücke » alors qu'un poste est sans personne vendredi, et « Zuerst: Rechnung fehlt » pour tous les profils (Zwilling).
+Wochen-Übersicht recomptée depuis les cartes : 58 Schichten en KW 52 (60 posées, moins les 2 de la Schicht annulée), juste. Tagesübersicht : « Einsätze heute 11 » juste.
 
-**Pas encore regardé :** « Ersatz vorbereiten » (la chaîne entière), Übertragen, Tag duplizieren, Woche kopieren, Rund um die Uhr, Sollbesetzung, Zwilling d'un Kasten, PDF et Excel, Wochen-Übersicht, Wochenbilanz, Tagesübersicht, réponse du Mitarbeiter, vitesse.
+**Question 1 :** pour la même semaine, la Tagesübersicht dit « Schichten Woche (zählend) » 49 / 367:30 h et la Wochenbilanz 53 / 397:30 h. C'est voulu dans le code (la première ne compte que le confirmé, la seconde le planifié sans absents ni refus), mais seul le mot « zählend » le dit. L'écrire en clair (« nur bestätigt » / « geplant ») ? Rien changé.
+
+**Question 2 :** le PDF et l'Excel de la semaine ne portent pas le matériel. Voulu ou non ? Je n'ai rien changé.
+
+**Pour d'autres :** profil Material, 403 sur `planbar_medizinisch` (SRV1-FEHLER) ; Prognose « keine sichere Lücke » alors qu'un poste est sans personne vendredi, et « Zuerst: Rechnung fehlt » pour tous les profils (Zwilling) ; « Los Los 2 » dans la puce Projekt du plan (P1) ; carte « Meine Tauschanträge » au téléphone : ni la Schicht ni le collègue demandé n'y sont écrits, seulement le motif (MA-TELEFON, `MaSonstigeAntraege.jsx:517-536`).
+
+**Pas regardé :** Zwilling d'un Kasten ; Tausch au-delà de l'envoi de la demande (réponse du collègue, décision du bureau), déjà au programme de MA-TELEFON ; vitesse, pas mesurée.

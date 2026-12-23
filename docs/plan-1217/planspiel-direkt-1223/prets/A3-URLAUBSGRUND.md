@@ -1,10 +1,11 @@
-PRÊT · à poser seul et vite · `c4/fix-urlaubsgrund-1223` @ 9182fba9c56 · base 630a1ddafe2 (h96e) · **2 migrations** · aucune clé neuve
+PRÊT · à poser seul et vite · `c4/fix-urlaubsgrund-1223` @ 41ef008b71b · base 630a1ddafe2 (h96e) · **3 migrations** · aucune clé neuve
 
 # Le motif d'une absence n'arrive plus chez qui n'a pas le droit de le lire
 
-**À poser, dans l'ordre qu'on veut, avant ou après l'app :**
+**À poser dans cet ordre, avant ou après l'app :**
 - `20261223520000_antraege_motiv_restfelder_1223.sql` : la liste des demandes ;
-- `20261223520100_verlauf_antrag_motiv_1223.sql` : le Verlauf.
+- `20261223520100_verlauf_antrag_motiv_1223.sql` : le Verlauf ;
+- `20261223520200_verlauf_antrag_motiv_rest_1223.sql` : deux lignes du Verlauf rangées sous un autre domaine (congé annulé, absence saisie en Zeiterfassung).
 
 Leur retour est dans `supabase/rollback/`, même nom avec `_inverse`. Elles cachent, rien d'autre : aucune donnée changée, aucun droit changé. Elles agissent sous la clé `antraege:motiv_nur_entscheider`, déjà allumée en production.
 
@@ -19,7 +20,7 @@ Leur retour est dans `supabase/rollback/`, même nom avec `_inverse`. Elles cach
 | Admin, GF, Teamleiter | tout | tout | pareil : ils en ont le droit |
 | QM et les huit autres | rien | rien | rien |
 
-QM ne reçoit rien avec les clés de production. Le premier message d'A3 le nommait à tort.
+QM ne reçoit rien par la liste. Au Verlauf, rien non plus si le réglage serveur `e21_02` vaut 1 ; s'il vaut 0, il lit tous les motifs. Je ne connais pas son état en production : la lecture de contrôle le dit. Les migrations protègent dans les deux cas.
 Tout le monde garde ses propres demandes et ses propres gestes. Restent lisibles : qui, quand, quel type, quel statut.
 
 ## Les autres chemins
@@ -35,9 +36,20 @@ Tout le monde garde ses propres demandes et ses propres gestes. Restent lisibles
 
 ## Tests
 
-- Les deux migrations : 9 verts sur 9. Fuite montrée avant, masque après pour les 15 profils et les 3 portes du Verlauf, aucun champ caché perdu à l'écriture, rejouées sans effet, retour à l'octet. La lecture et l'écriture passent par le code d'aujourd'hui, inchangé dans cette branche.
+Essai complet avec l'app d'aujourd'hui, et lecture de contrôle : en tête de `A3-PERSONAL.md`.
+
+- Les deux migrations : 10 verts sur 10. Fuite montrée avant, masque après pour les 15 profils et les 3 portes du Verlauf, aucun champ caché perdu à l'écriture, rejouées sans effet, retour à l'octet. La lecture et l'écriture passent par le code d'aujourd'hui, inchangé dans cette branche.
 - App : 155 fichiers autour des absences, des demandes et des gardes, tous verts à la fin.
 - Migrations et Verlauf : 57 fichiers, 709 verts, 1 rouge, `ueberwachung-r8`, déjà rouge sur la base.
 - **Pas joué :** TZ=UTC, la suite entière sur cette branche, la vraie base, un vrai téléphone.
 
 **Contrôle après la pose :** en Einsatzleiter, ouvrir Abwesenheiten avec une demande de changement en attente : le nom et les dates, pas de motif, pas de bouton. En Verwaltung : le motif et les deux boutons.
+
+## Compter les anciens motifs dans les archives (lecture seule, pour COORD2)
+
+`A3-ARCHIV-ZAHL.sql`, dans ce dossier. Elle rend un seul nombre : les lignes du vieux journal qui portent encore le motif d'une absence. Aucun nom, aucun texte.
+
+- **0** : rien à cacher.
+- **Plus de 0** : QM peut encore ouvrir ces motifs dans les vieilles archives. J'écris alors une migration qui les cache à la lecture, sans rien effacer.
+
+Essayée sur une base inventée, 11 cas justes. Jamais jouée sur la vraie base.

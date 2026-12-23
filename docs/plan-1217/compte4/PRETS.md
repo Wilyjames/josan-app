@@ -114,7 +114,8 @@ NE PAS POSER, autre branche, attend le Chef :
 - `fix:feld_cursor_1223` : un curseur posé sans frappe n'efface plus ce qu'un collègue vient d'écrire. Le champ corrigé (`GeduldigesFeld`) sert aussi dans des écrans Lohn : seul l'affichage du champ change, aucun calcul ni fichier de paie touché.
 Épreuves et limites : planspiel-direkt-1223/prets/K11.md.
 
-## K11 · PAS ENCORE PRÊT (tests de Berlin en cours) · c4/fix-start-wiederholt-1223 @ 14443fe59c6, REMPLACE 602808c75f8 (dans h96d), ebe960cbcf7 et 351f588fdeb
+## K11 · PRÊT · c4/fix-start-wiederholt-1223 @ a5b38332920, sur h96f 97b98711216, REMPLACE 602808c75f8 (déjà en service, clé éteinte)
 Clés `start_wiederholt_1223` et `fix:plan_funkloch_1223`, à allumer ENSEMBLE, avec cette tête. Aucune migration.
-## K11 · PAS ENCORE PRÊT (tests en cours) · c4/fix-sitzung-haengt-1223 @ f76675894c2, sur 3ad4ba9ac80, clé `fix:sitzung_haengt_1223` (éteinte), aucune migration
-Le renouvellement de session suspendu est coupé et renvoyé, un seul à la fois, tous onglets compris. Fiche : docs/schalter/fix-sitzung-haengt-1223.md. Se réunit avec la première sans conflit.
+## K11 · PRÊT POUR LE STAGING · c4/fix-sitzung-haengt-1223 @ c68c2f4f2f2, sur h96f, clé `fix:sitzung_haengt_1223` (éteinte), aucune migration
+Le renouvellement de session suspendu est coupé et renvoyé, un seul à la fois, tous onglets compris. Avant la production : l'essayer en staging, deux onglets et un jeton expiré (la vraie rotation des jetons n'a pas été essayée). Fiche : docs/schalter/fix-sitzung-haengt-1223.md. Les deux branches se réunissent sans conflit.
+Pour COORD2, rouge de h96e nue, pas à moi : `praefixliste-faellt-nicht-hinter-dem-code-zurueck` (`josan-planspiel-stopp-an`, stopp/StoppEmpfang.jsx, pas inscrite aux préfixes).
