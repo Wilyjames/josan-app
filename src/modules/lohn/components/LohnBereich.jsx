@@ -1047,7 +1047,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           on déroule le tableau ensuite. C'est l'ordre du travail réel. */}
       <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
         vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen}
-        vormonatBrutto={vormonatBrutto} auszahlungBisher={resA.summe.auszahlung} onZiel={onZiel} vormonate={vormonate}
+        vormonatBrutto={vormonatBrutto} auszahlungBisher={resA.summe.auszahlung} onZiel={onZiel} drole={drole} vormonate={vormonate}
         kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} abschluss={abschlussSatz} /><VerbundenKnopf objekt={{ art: "monat", monat: mk }} welt={verbundenWelt} profil={drole} onGehZu={onZiel || null} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">€</span>

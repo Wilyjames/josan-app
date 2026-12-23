@@ -29,6 +29,10 @@ export function reOhneLnGrund(tag, karte) {
   return tag && tag.ln ? null : "Rechnungsfreigabe erst mit Leistungsnachweis (LN) des Tages.";
 }
 
+/** C2-ROLLEN16 (23.12.2026) — le même motif pour une ligne du LN-Management (`planX` : la case LN du jour ; `dokument` : la
+ *  pièce de la Dokumentenablage, que le serveur juge). L'écran offrait « RE setzen ✓ », disait « RE gesetzt ✓ », et le serveur refusait. */
+export const reOhneLnText = (e, karte) => (e && !e.dokument ? reOhneLnGrund({ ln: e.planX }, karte) : null);
+
 /** M3 AUDIT C7 (08.12.2026) — LE LN NUMÉRIQUE OU BÜRO ACCEPTÉ AU POSTFACH COUVRE SON KASTEN.
  *  R9 ne lisait que state:ln (dépôt de fichier accepté) : un LN de la Dokumentenablage (numérique, Büro, papier
  *  rattaché) accepté au Postfach (`dokumentAblage.akzeptieren`, décision « angenommen ») ne couvrait rien, et la

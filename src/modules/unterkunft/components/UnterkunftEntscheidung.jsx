@@ -65,7 +65,7 @@ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { memo, us
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { anreiseAbreise, dossierMitVorabend, angebotAnlegbar, unterkunftAusAngebot } from "../angebotZurUnterkunft.js"; import { unterkunftRepository } from "../repository.js"; import { frage } from "../../../lib/frage.js";   // M1.ba-01 12.11 · T42
 import { FALL_SEITE, FALL_GESTEN, fallGleich } from "../fallListe.js";   // perf 03.11 : la liste des cas
 import { useQuery } from "@tanstack/react-query";
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { werSchreibt } from "../../../lib/werDarf.js";
 import { tt, ttSatz } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 // 01.10.2026 : aucun écran ne rend un champ de date natif nu (banc
@@ -917,7 +917,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
 
               {!darfIchSchreiben && (
                 <footer className="uke-akt"><span className="hint" data-anker="unterkunft-entscheidung.fall.nur-lesen">
-                  {tt("Nur Lesen — dieses Profil darf im Bereich Unterkunft nicht schreiben.")}</span></footer>
+                  {tt("Nur Lesen — dieses Profil darf im Bereich Unterkunft nicht schreiben.")} {werSchreibt("unterkunft")}</span></footer>
               )}
               {darfIchSchreiben && <footer className="uke-akt">
                 {!eintrag && d.manuell && (
