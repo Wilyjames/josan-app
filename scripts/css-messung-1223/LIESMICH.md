@@ -21,4 +21,6 @@ node scripts/css-messung-1223/messen.mjs --karte /tmp/cles.tsv --aus /tmp/m     
 Résultat dans `--aus` : `TABELLE.md` (par contrôle et par écran), **`URSACHEN.md` (par élément, le plus répandu d'abord : c'est là qu'on corrige à la source)**, `ergebnis.jsonl`, `bilder/<profil>-<écran>-<largeur>-<thème>-<oben|ende>.jpg`.
 Une correction : mesurer avant dans un dossier, après dans un autre, avec `--seiten` et `--breiten` (moins d'une minute).
 
+**`kontrast_verlauf` n'est pas un défaut prouvé** : il prend la couleur la plus sombre du dégradé, souvent l'ombre au bord d'un tableau, qui n'est pas sous le texte (23.12. : 3,97 annoncé, 4,99 à 5,31 mesurés sur les pixels). Vérifier à l'image avant de corriger.
+
 Limites : le contraste sur une image ou sur un voisin en position absolue n'est pas jugé ; le sombre est posé sur la page ouverte (`data-theme`), comme le bouton de l'app ; un bandeau ou un message passager compte comme une barre fixe tant qu'il est là ; l'ouverture sans styles se mesure avec `scripts/c2-vitesse/start-schirme.mjs`. Un chiffre vert ne suffit pas : regarder l'image.
