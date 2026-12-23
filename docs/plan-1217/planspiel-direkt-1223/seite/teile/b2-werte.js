@@ -34,6 +34,16 @@ function werte() {
     const wo = RE.sh.wo, be = wo.bestaetigt === undefined ? g3erl[2] : wo.bestaetigt, g = KLAR.gefahr(), h = KLAR.summe(g), ohne = UNGELESEN.has('sh') || UNGELESEN.has('faelle');
     m = [['Bestätigt, KW ' + KWH, UNGELESEN.has('sh') || be === null ? NGW : komma(be), UNGELESEN.has('sh') || be === null ? C.gelb : C.mint, UNGELESEN.has('sh') ? '' : 'von ' + komma(wo.stunden) + ' Std.', 'bahnhoefe'], gefahrWert(g, h, ohne), ['Baustellen', AKTIV.length, C.ink, 'diese Woche', 'haus:baustelle']]; }
   const d = S.modus === 0 && !KLAR.leitung(S.profil) && !S.live ? 'haus:' + (HAUSVON[DEIN()] || ['zwilling'])[0] : 'bahnhoefe'; $('werte').innerHTML = m.map(([n, v, c, e, z]) => `<button class="wert" data-do="${z || d}" title="Antippen zeigt, was dahinter steht"><small>${n}</small><b style="color:${c || ''}">${v}</b>${e ? ` <em>${e}</em>` : ''}</button>`).join('');
-  { const W = $('werte'), Z = $('werkzeug'); while (W.children.length > 1 && W.offsetLeft + W.offsetWidth > Z.offsetLeft - 4) W.lastElementChild.remove(); }
+  zahlenPassen();
 }
+/* Wird es eng, geht zuerst der kleine Text weg (er steht weiter im Hinweis), von hinten nach vorn, erst dann eine Zahl. „In Gefahr“ und die erste Zahl bleiben immer. */
+function zahlenPassen() {
+  const W = $('werte'), Z = $('werkzeug'), l = [...W.children]; if (!l.length || !W.offsetWidth) return;
+  l.forEach(e => { e.hidden = false; const k = e.querySelector('em'); if (k) { k.hidden = false; e.title = k.textContent.trim() + '. Antippen zeigt, was dahinter steht'; } });
+  const da = () => l.filter(e => !e.hidden), eng = () => { const d = da(); return W.offsetLeft + W.offsetWidth > Z.offsetLeft - 4 || d.length > 1 && d[d.length - 1].offsetTop > d[0].offsetTop + 8 || W.scrollWidth > W.clientWidth + 1; };
+  for (const e of [...l].reverse()) { const k = e.querySelector('em'); if (!eng()) return; if (k) k.hidden = true; }
+  for (const e of l.slice(1).reverse()) { if (!eng()) break; if (e.dataset.do !== 'gefahr') e.hidden = true; }
+  for (const e of da()) { const k = e.querySelector('em'); if (k && k.hidden) { k.hidden = false; if (eng()) k.hidden = true; } }   /* ist eine Zahl weg, ist vielleicht wieder Platz für den kleinen Text */
+}
+{ let t = 0; addEventListener('resize', () => { cancelAnimationFrame(t); t = requestAnimationFrame(zahlenPassen); }); }
 const f3 = v => Math.round(v * 1000) / 1000;
