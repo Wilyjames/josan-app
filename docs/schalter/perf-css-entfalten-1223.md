@@ -10,12 +10,17 @@ Empfehlung: an
 Une règle qui finit par `:is(.a, .b)` n'a pas de tiroir : le navigateur l'essaie sur chaque élément. L'app en a plus de 500. À chaque changement de la page (un bloc arrive, une feuille se charge), toute la page est recomparée.
 
 ## Ce que fait le build
-`X :is(.a, .b)` devient `X .a, X .b`, à la même place dans la feuille, avec la même priorité. Au moindre doute (sélecteur inconnu, `${…}` dans le sélecteur), la règle reste comme elle est. Les sources ne bougent pas.
+**1. Les listes.** `X :is(.a, .b)` devient `X .a, X .b`, à la même place dans la feuille, avec la même priorité. Au moindre doute (sélecteur inconnu, `${…}` dans le sélecteur), la règle reste comme elle est. Les sources ne bougent pas.
+
+**2. Douze `:has()`.** Une règle comme `:has(*)` ou `:has(.a:not(.b))` oblige le navigateur à tout revoir dès qu'un nœud arrive, même une feuille dans `<head>`. Le build les remplace par une écriture de même sens et de même priorité (table `scripts/lib/css-has-eben.mjs`, avec la raison de chaque ligne). Un banc cherche ces formes dans toutes les sources : une nouvelle fait échouer le test.
 
 ## Mesuré (Lage, h96c, 360×780)
 | | éteint | allumé |
 |---|---|---|
 | un changement de la page, sans frein | 62 ms | 39 ms |
+| une feuille sans attribut ajoutée à `<head>`, sans frein | 70 ms | 2 ms |
 | Lage avec chiffres, processeur ×4, `perf:app_tempo_1223` an | 9,6 s | 8,5 s |
 
-**Bancs** : `src/__tests__/c2-tempo-1223/css-entfalten.test.js` ; `scripts/lib/css-entfalten.mjs`.
+Style calculé de tous les éléments, avant et après : 0 différence sur 47 pages (compte Geschäftsführung, 360, 820 et 1440 de large).
+
+**Bancs** : `src/__tests__/c2-tempo-1223/css-entfalten.test.js`, `css-has-eben.test.js` ; `scripts/lib/css-entfalten.mjs`.

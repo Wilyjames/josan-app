@@ -13,6 +13,7 @@
 // ============================================================
 import { parseAst } from "vite";
 import { fileURLToPath } from "node:url";
+import { hasEben } from "./css-has-eben.mjs";
 
 /** Coupe `s` aux caractères `zeichen` de premier niveau (hors parenthèses, crochets, guillemets, échappements). */
 export function teilen(s, zeichen) {
@@ -115,7 +116,7 @@ export function cssEntfalten(css) {
     if (x === '"' || x === "'") { let e = i + 1; while (e < n && css[e] !== x) e += css[e] === "\\" ? 2 : 1; if (e >= n) return { css, regeln: 0 }; i = e + 1; continue; }
     if (x === "{") {
       const s = css.slice(ab, i), l = s.length - s.trimStart().length, kopf = s.replace(/\/\*[\s\S]*?\*\//g, "").trim();
-      const neu = !kopf || kopf[0] === "@" || kopf.includes("\\") ? kopf : listeMitLuecken(kopf);
+      const neu = !kopf || kopf[0] === "@" || kopf.includes("\\") ? kopf : listeMitLuecken(hasEben(kopf));
       if (neu !== kopf) { regeln++; aus += s.slice(0, l) + neu; } else aus += s;
       aus += "{"; ab = ++i; continue;
     }
@@ -136,7 +137,7 @@ function gabarits(knoten, aus) {
 }
 /** Un module JS → { code, regeln } : le CSS de ses gabarits. Les `${…}` gardent leur place ; un gabarit sans règle n'est pas touché. */
 export function modulEntfalten(code) {
-  if (!/:(?:is|where)\(/.test(code)) return { code, regeln: 0 };
+  if (!/:(?:is|where|has)\(/.test(code)) return { code, regeln: 0 };
   const stellen = []; let regeln = 0;
   for (const g of gabarits(parseAst(code), [])) {
     const q = g.quasis, text = q.map((t) => code.slice(t.start, t.end)); if (text.some((t) => t.includes(LUECKE))) continue;

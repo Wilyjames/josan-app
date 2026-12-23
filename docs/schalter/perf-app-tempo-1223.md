@@ -13,6 +13,7 @@ La Lage entière (33 000 points de haut au téléphone) était montée et calcul
 ## Ce que fait la clé AN
 1. Les blocs sous les chiffres (Regelkreis, Mein Zwilling, Lage V2, Vorausblick, Ketten, Fristen, Ziele, Relais, Radar, « Mehr ») et la phrase « Josan : … » se montent dès que les chiffres sont peints, un bloc par tâche. Un premier geste (défiler, toucher, clavier), ou 9 s au plus, les fait monter sans attendre les chiffres.
 2. Le Versandtermin et la Messung partent avec la première vague de lectures (`leitstandVorziehen`, clé `perf:planspiel_schnell_1222`, déjà AN).
+3. Une feuille ou un morceau de code qui arrive dans `<head>` est ajouté nu, ses attributs aussitôt après, dans la même tâche (`src/lib/kopfLeicht1223.js`). Sans cela, chaque ajout refaisait le style de toute la page : 40 à 51 ms sans frein, contre 0,7 à 2,4 ms (avec `VITE_PERF_CSS_ENTFALTEN_1223`, qui retire l'autre cause).
 
 Rien n'est retiré : la page finie est la même, nœud pour nœud (comparée au banc).
 
