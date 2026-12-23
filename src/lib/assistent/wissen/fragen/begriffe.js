@@ -263,6 +263,13 @@ export const BEGRIFFE = Object.freeze({
   genehmigen: "genehmigen bewilligen",
   schlaeft: "=schlaft =schlafen",
   funktioniert: "funktioniert =geht =laufen",
+  umsatz: "umsatz =einnahmen =eingenommen",
+  getankt: "=getankt",
+  tankoft: "am_meisten_getankt =wer_tankt am_haufigsten_getankt",
+  defektweg: "=defekt =defekte =defektes =defekter =kaputt =kaputte =kaputtes =beschadigt =verloren =verlust =verluste =verlorengegangen",
+  projektwort: "=projekt =projekte",
+  beginnt: "=beginnt =beginnen =beginn =start =startet =starten",
+  bestandvon: "stuck_haben_wir wie_viel_haben_wir_von bestand_von",
   zurueckmuss: "musste_zuruck mussten_zuruck",
   // --- les questions de Lohn, Fuhrpark, Unterkunft, Verwaltung et LN-Management (23.12)
   wiehoch: "wie_hoch",
@@ -294,6 +301,7 @@ export const MUSTER = Object.freeze({
   "plan-f7": ["schicht unvollst !material !istzeit", "plan unvollst", "schicht nicht unvollst", "schicht fehlt unvollst", "schicht nicht treffpunkt", "schicht fehlt treffpunkt"],
   "plan-f8": ["wer freigenommen frei", "wer freigenommen frei hatgeraet", "wer freigenommen frei morgen", "wer krank", "wer krank heute", "wer krank woche", "wer imurlaub urlaub", "wer imurlaub urlaub monat", "wer imurlaub urlaub heute", "wer imurlaub urlaub morgen", "wieviel person abwesend !posten !ln !beleg !dokument !material", "wer abwesend", "wer kommt nicht woche", "wer abwesend woche", "wer urlaub woche"],
   "plan-f12": ["wieviel stunden person !ueberstunden !istzeit !zuschlag !unterplan !kunde !baustellen !fehlt !nicht !urlaub !lohn", "wieviel stunden person woche !ueberstunden !istzeit !zuschlag !unterplan !kunde !baustellen !fehlt !nicht !urlaub !lohn", "wieviel stunden person monat !ueberstunden !istzeit !zuschlag !unterplan !kunde !baustellen !fehlt !nicht !urlaub !lohn", "wieviel stunden person arbeitet !ueberstunden !istzeit !zuschlag !unterplan !kunde !baustellen !fehlt !nicht !urlaub !lohn"],
+  "plan-f13": ["wieviel schicht !person !nacht !offen !unbesetzt !fehlt !bestaetigt !unvollst !nicht !meine", "wieviel schicht monat !person !nacht !offen !unbesetzt !fehlt !bestaetigt !unvollst !nicht !meine"],
   "plan-f9": ["nacht woche !offen !fehlt !arbeitet !frei !nicht !unbesetzt !bestaetigt", "nacht wasda !offen !fehlt !arbeitet !frei !nicht !unbesetzt !bestaetigt", "nacht wasda woche !offen !fehlt !arbeitet !frei !nicht !unbesetzt !bestaetigt", "wieviel nacht", "wieviel nacht monat", "nacht person monat", "nacht person"],
   "plan-f11": ["wieviel baustellen woche !wer !bett !haus !stunden !person !posten !schicht !ln !fahrzeug !material !tank !nacht !abweichung !rechnung !beleg !fehlt !nicht !offen", "wieviel baustellen bestand !bett !haus !stunden !person !posten !schicht !ln !fahrzeug !material !abweichung !rechnung", "wieviel stunden gefahr", "wieviel stunden woche bestand !arbeitet !ueberstunden !meine !istzeit !unterplan !kunde !person !fehlt !bestaetigt !hatgeraet", "wieviel stunden woche soll !meine !istzeit !unterplan !kunde !person !fehlt !bestaetigt"],
   "plan-f10": ["schicht verschoben", "schicht verschoben woche", "wer gedreht soll", "gedreht soll", "geaendert plan !nicht !gelesen !fahrt", "geaendert plan gestern", "wer geaendert plan !gelesen !nicht"],
@@ -329,6 +337,8 @@ export const MUSTER = Object.freeze({
   "lohn-f9": ["unterschied buero", "unterschied buero lohn", "unterschied buero baustelle", "unterschied buero lohn baustelle"],
   // Material
   "mat-f7": ["mindest !wiemache !bett", "material mindest !wiemache", "wenig material !schicht !fehlt !baustelle"],
+  "mat-f8": ["material defektweg !fahrzeug", "material defektweg wer !fahrzeug"],
+  "mat-f9": ["wieviel material bestand !fehlt !mindest !kosten !hinaus", "material bestandvon"],
   "mat-f1": ["hinaus morgen", "hinaus heute meine", "hinaus heute meine braucht", "hinaus material morgen", "hinaus heute", "hinaus material", "hinaus material heute"],
   "mat-f2": ["zurueckmuss", "zurueckmuss baustelle", "zurueckmuss zurueck", "zurueckmuss zurueck baustelle", "material ueberfaellig", "ueberfaellig zurueck", "ueberfaellig zurueck material", "zurueck material nicht", "zurueck material wer"],
   "mat-f3": ["alles material", "alles material morgen", "alles material schicht", "alles material baustelle", "reicht material", "reicht material baustelle", "reicht material schicht", "fehlt material", "fehlt material schicht", "material komplett !nicht"],
@@ -345,6 +355,8 @@ export const MUSTER = Object.freeze({
   "fz-f6": ["wer faehrt fahrzeug !platz", "wer fahrzeug woche", "fahrzeug faehrt person", "fahrzeug person", "wer hatgeraet fahrzeug !frei !beleg !protokoll"],
   "fz-f7": ["fahrzeug wasist !tuev !kosten !frei !beweist !dokument !wer !faehrt !abweichung", "ereignis offen", "ereignis fahrzeug", "fahrzeug ereignis wasda"],
   // Kraftstoff
+  "fuel-f6": ["wer getankt !beleg !auffaellig !viele !antrag", "wer tankoft tank", "person getankt !beleg !auffaellig", "person getankt monat !beleg !auffaellig"],
+  "fuel-f7": ["tank beleg zupruefen", "beleg zupruefen !lohn !nicht"],
   "fuel-f1": ["tank antrag offen", "tank antrag", "tank offen", "wer tank !beleg !kosten !auffaellig !schuldet", "tank entscheidung", "tank antrag entscheidung"],
   "fuel-f2": ["wer beleg bringen", "wer beleg bringen tank", "tank beleg stehtaus", "beleg stehtaus !lohn", "beleg fehlt !lohn", "tank beleg fehlt", "wer tank beleg fehlt", "wer beleg nicht", "schuldet tank beleg"],
   "fuel-f3": ["wer schuldet", "wer schuldet beleg", "wer schuldet ln", "schuldet tank", "wer schuldet tank"],
@@ -361,11 +373,14 @@ export const MUSTER = Object.freeze({
   "unt-f7": ["haus endet !wer !person", "wann haus endet !wer !person", "haus endet woche !wer !person", "haus wann endet !wer !person"],
   "unt-f6": ["letzter aufenthalt", "aufenthalt beachten", "frueher haus", "letzter haus", "letzter haus beachten"],
   // Fahrgemeinschaft
+  "fg-f5": ["platz frei fahrzeug !nicht", "platz frei fahrzeug wer !nicht", "platz frei fahrt !nicht"],
+  "fg-f6": ["fahrt bestaetigt nicht", "fahrt bestaetigt offen"],
   "fg-f1": ["wer faehrt baustelle !fahrzeug !platz", "wer faehrt baustelle morgen !fahrzeug !platz", "wer faehrt baustelle heute !fahrzeug !platz", "wer mitwem fahrzeug morgen", "wer sitzt fahrzeug", "wer sitzt fahrzeug morgen", "wer sitzt fahrzeug heute", "wer faehrt mitwem !fahrzeug", "wer mitwem faehrt fahrt !fahrzeug", "wer faehrt vonwo", "wer faehrt morgen !fahrzeug", "wer fahrt vonwo", "wer faehrt !fahrzeug !platz !mitmir", "fahrt wasda", "fahrt wann", "fahrt heute !geaendert !nicht", "fahrt morgen !geaendert !nicht", "fahrt woche !geaendert !nicht !kilometer !spart", "fahrgemeinschaft !nicht !geaendert !zupruefen !spart !kilometer !platz", "wann faehrt fahrzeug", "faehrt fahrzeug morgen wann"],
   "fg-f2": ["wiekommt person baustelle", "wiekommt person", "wiekommt person morgen", "wiekommt person baustelle morgen", "schicht nicht fahrt !geaendert !gelesen !zupruefen", "wer morgen platz nicht", "wer platz nicht", "wer platz fahrzeug nicht", "wer nicht fahrzeug morgen", "wer nicht fahrzeug !frei !faehrt", "wer kommt nicht morgen", "wer platz !frei", "wer nicht fahrt !geaendert !zupruefen !gelesen !fahrzeug"],
   "fg-f3": ["fahrt geaendert", "fahrt zupruefen geaendert", "fahrt zupruefen geaendert plan", "fahrt geaendert plan"],
   "fg-f4": ["kilometer spart", "spart fahrt", "spart wieviel faehrt"],
   // Wirtschaft
+  "wi-f8": ["umsatz", "umsatz monat", "umsatz wieviel monat", "umsatz baustelle", "umsatz kunde"],
   "wi-f1": ["bleibt uebrig baustelle", "bleibt uebrig auftrag", "bleibt uebrig kunde", "marge !schlecht !warum", "marge auftrag !schlecht !warum"],
   "wi-f2": ["marge schlecht", "marge warum", "marge warum schlecht", "warum schlecht baustelle"],
   "wi-f3": ["vergleiche monat kosten", "vergleiche tank", "vergleiche kosten", "vergleiche tank monat", "vergleiche monat material", "vergleiche monat haus", "vergleiche monat fahrzeug", "tank monat gegen !wieviel", "kosten monat gegen !wieviel", "material monat gegen"],
@@ -374,6 +389,7 @@ export const MUSTER = Object.freeze({
   "wi-f6": ["wieviel stunden kunde", "stunden kunde !lohn"],
   "wi-f7": ["josan verhindert"],
   // Projekte
+  "pro-f6": ["projektwort endet", "projektwort endet wann auftrag", "projektwort beginnt", "projektwort beginnt wann auftrag", "projektwort endet auftrag", "projektwort beginnt auftrag"],
   "pro-f1": ["luft auftrag", "luft", "kann auftrag annehmen", "kann annehmen", "annehmen auftrag", "komplett auftrag", "komplett posten auftrag"],
   "pro-f2": ["fehlt auftrag !material !dokument !nachweis !entwurf", "fehlt fueruns !material !meine !entwurf !planbar !zurueck", "braucht auftrag !annehmen !material !vergleichbar"],
   "pro-f3": ["hinterher !ln", "hinterher baustelle !ln", "soll gegen istzeit", "soll gegen istzeit wiegeht", "soll gegen istzeit stehtwo", "soll gegen istzeit baustelle", "soll baustelle !kosten !ln !fehlt !wer !arbeitet"],
