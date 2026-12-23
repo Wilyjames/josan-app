@@ -75,3 +75,4 @@ Les autres rouges étaient des délais dépassés sous la charge : verts relanc�
 - Le but « moins de 100 ms d'écran figé » n'est pas atteint : 9 à 13 arrêts au-dessus, dans un premier passage.
 - Une source coupée se dit « nicht gelesen », et revient seule après 16 s. 0 erreur de page, 0 hôte réel, 0 écriture dans une table.
 - Après une Absage, la mise à jour partielle donne les mêmes valeurs qu'un passage neuf ; seuls changent des durées et des heures de lecture.
+- À vérifier (v2) : l’app appelle `v2_praeferenzen_lesen`, qu’aucune migration du dépôt ne crée ; 404 au banc, non vérifié en prod.

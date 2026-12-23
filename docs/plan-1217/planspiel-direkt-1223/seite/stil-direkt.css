@@ -45,3 +45,14 @@
 /* Die Stadt geht auch oben bis an den Rand: nur ein leichter Schleier unter den Zahlen, kein schwarzer Streifen */
 #rahmen.voll #stadt #szene:before{background:linear-gradient(#07131eb8 0,#07131e7a 150px,#07131e00 260px,#07131e00 76%,#04101dcc 100%)}
 }
+/* Zwei Wellen: Die alte Zahl bleibt stehen und sagt, dass die neue kommt */
+.dnach{display:flex;align-items:center;gap:9px;margin:0;padding:10px 16px;border-bottom:1px solid #24425a;background:#0c2030;color:#cfe2ff;font-size:14px;line-height:1.4}
+.dnach b{font-weight:640;color:#fff}.dnach span{font-variant-numeric:tabular-nums}
+.dnach i,#zband .dnb i{width:9px;height:9px;flex:none;border-radius:50%;border:2px solid #83baff;border-right-color:transparent;animation:dnach 1.1s linear infinite}
+#zband .dnb{display:inline-flex;align-items:center;gap:7px;color:#cfe2ff}
+#rahmen.voll #zband .dnb{background:#081421db;border-radius:8px;padding:3px 9px;white-space:nowrap;pointer-events:auto;flex:0 0 auto}
+#werte .wert.dalt b{opacity:.62}
+@keyframes dnach{to{transform:rotate(1turn)}}
+.ruhig .dnach i,.ruhig #zband .dnb i{animation:none}
+@media(prefers-reduced-motion:reduce){.dnach i,#zband .dnb i{animation:none}}
+@media(max-width:700px){#zband .dnb{min-height:32px}}
