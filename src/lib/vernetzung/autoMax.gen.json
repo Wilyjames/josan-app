@@ -3305,6 +3305,12 @@
    "gesten": 3,
    "paie": false
   },
+  "projekte.ablauf.nachtragBeantragen": {
+   "domaene": "projekte",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
   "projekte.ablauf.nachtragKreislauf": {
    "domaene": "projekte",
    "deckel": 4,

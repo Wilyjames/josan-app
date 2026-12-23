@@ -27,7 +27,7 @@ describe("V6.ln · projekte · notation · ① les clés", () => {
     const an = [VERNETZUNG_SCHALTER, AUSFUEHRER_SCHALTER, ...VOR.map(wirkungSchalter)];
     karte(an); expect(await wirkungLaden()).toEqual(VOR);
     let n = gestenAlle().length; const geladen = [...VOR];
-    for (const [d, plus] of [["ln", 47], ["projekte", 30], ["notation", 7]]) {
+    for (const [d, plus] of [["ln", 47], ["projekte", 31], ["notation", 7]]) {
       an.push(wirkungSchalter(d)); geladen.push(d); karte(an);
       expect(await wirkungLaden()).toEqual(geladen);
       expect(gestenAlle().length).toBe(n + plus); n += plus;
@@ -39,7 +39,7 @@ describe("V6.ln · projekte · notation · ① les clés", () => {
 describe("V6.ln · projekte · notation · ② ③ gestes, plafonds, couverture", () => {
   const fall = (lot, G, A, n, abl, id, grenze, stufenSoll = null) => it(`${lot} : ${n} gestes, ${abl} Abläufe, ${stufenSoll ? "plafonds de la reprise" : "tous à 1"} ; couverture exacte`, () => {
     expect(G.length).toBe(n); expect(new Set(G.map((g) => g.id)).size).toBe(n); expect(new Set(G.map((g) => g.ablauf)).size).toBe(abl);
-    expect(A.map((a) => a.id)).toEqual(lot === "V6.projekte" ? ["mehrleistungAlsNachtrag", "nachtragStatusSetzen"].map((k) => `pj.projekte.ablauf.nachtragKreislauf.${k}`) : []);   // P3 (23.12)
+    expect(A.map((a) => a.id)).toEqual(lot === "V6.projekte" ? PROJEKTE_AUSLOESER.map((a) => a.id) : []);   // P3 (23.12)
     if (stufenSoll) {   // V6.reprise : les portes ont leur exécuteur (wirkung-<dom>-reprise.test.js)
       const stufen = {}; for (const g of G) stufen[gesteDeckel(g, {})] = (stufen[gesteDeckel(g, {})] || 0) + 1;
       expect(stufen).toEqual(stufenSoll); expect(G.filter((g) => gesteDeckel(g, {}) < 4).every((g) => g.deckelGrund)).toBe(true);

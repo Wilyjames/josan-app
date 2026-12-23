@@ -3,7 +3,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 const { S } = vi.hoisted(() => ({ S: { kv: {}, trace: [], glocken: [], drole: "projektmanager", schalter: {} } }));
 vi.mock("../../lib/storage.js", async (orig) => ({ ...(await orig()),
-  sGet: async (k, d) => (k in S.kv ? structuredClone(S.kv[k]) : d), sSet: async (k, v) => { S.kv[k] = structuredClone(v); }, sSeriell: async (_k, f) => f() }));
+  sGet: async (k, d) => (k in S.kv ? structuredClone(S.kv[k]) : d), sSet: async (k, v) => { S.kv[k] = structuredClone(v); }, sSeriell: async (_k, f) => f(), leseFehlerFuer: () => (S.lesefehler ? { key: "x" } : null) }));
 vi.mock("../../lib/verlauf.js", async (orig) => ({ ...(await orig()), logEreignis: async (e) => { S.trace.push(e.aktion); } }));
 vi.mock("../../modules/notifications/repository.js", async (orig) => ({ ...(await orig()), notificationsRepository: { sendeAlle: async (l) => { S.glocken.push(...l); }, sende: async (n) => { S.glocken.push(n); }, zurueckziehenAlle: async () => {}, zurueckziehen: async () => {} } }));
 vi.mock("../../lib/akteurKarte.js", async (orig) => ({ ...(await orig()), verlaufAkteur: () => (S.drole ? { name: "Test Person", drole: S.drole } : null) }));
@@ -17,6 +17,7 @@ import { ABLAUF_DOMAENE } from "../../lib/vernetzung/domaenen.gen.js";
 import { faelligeAusfuehren, jaSagen, rueckgaengigMachen } from "../../lib/vernetzung/ausfuehren.js";
 import { nachtragTerrainRepository } from "../../modules/projekte/nachtragTerrainRepository.js";
 import { projekteRepository } from "../../modules/projekte/repository.js";
+import { projektLvStand, nachtragVorschlagAusLos } from "../../modules/projekte/lvLose.js";
 import { nachtragAusMehrleistung } from "../../modules/projekte/nachtragTerrain.js";
 
 const KEYS = ["concept:vernetzung_1217", "vernetzung:ausfuehrer_1217", "vernetzung:ereignis_1217", "vernetzung:leser_1217", "planspiel:eingestellt_real_1221",
@@ -54,8 +55,8 @@ describe("P3 · rien à vide, rien en double par une suite", () => {
     }
     expect(n).toBeGreaterThan(15); expect(s.l.filter((a) => a.geste.startsWith("pj."))).toEqual([]);
   });
-  it("brouillon vide → 1 pour les 30 gestes ; vers l'Auftraggeber : 2 (jamais écrit) ; Prüfung : au plus 3 ; paie : 1", () => {
-    const pj = gestenAlle().filter((g) => g.id.startsWith("pj.")); expect(pj.length).toBe(30);
+  it("brouillon vide → 1 pour les 31 gestes ; vers l'Auftraggeber : 2 (jamais écrit) ; Prüfung : au plus 3 ; paie : 1", () => {
+    const pj = gestenAlle().filter((g) => g.id.startsWith("pj.")); expect(pj.length).toBe(31);
     expect(pj.filter((g) => gesteDeckel(g, {}) > 1).map((g) => g.id)).toEqual([]);
     for (const k of ["freigeben", "fuerAuftraggeber"]) expect(gesteDeckel(gesteVon(`pj.bautagebuch.freigabe.${k}`), { id: "b", schluessel: "text" })).toBe(2);
     expect(gesteDeckel(gesteVon("pj.projektierung.pruefung.dossierSpeichern"), { objekt: { dossier: { id: "d" } } })).toBe(3);
@@ -124,5 +125,34 @@ describe("P3 · Nachtrag prêt → in Prüfung, après un Ja", () => {
   it("l'état a changé avant le Ja → rien n'est écrit", async () => {
     S.kv["state:nachtraege"] = [N]; const s = server(); await vernetzungLauf(s);
     S.kv["state:nachtraege"][0].status = "storniert"; await jaSagen({ ...s.l[0] }, {}, s); expect(nachtraege()[0].status).toBe("storniert");
+  });
+});
+
+describe("P3 lot 2 · LV-Alarm → brouillon de Nachtrag, après un Ja", () => {
+  const LOS = { id: "l1", projektNr: "P-1", positionen: [{ nr: "1", kurztext: "Posten", einheit: "h", preis: 10, mengeLV: 100 }], abrufe: [{ id: "a", ln: "LN1", rechnungNr: "R1", mengen: { 1: 90 } }] };
+  const P = { id: "p1", titel: "T", lose: [LOS] };
+  const ZU = { k: { nr: "R1", bestaetigt: true } };
+  const REG = { rows: [{ nr: "R1", netto: 900, status: "geschrieben" }] };
+  const legen = (p = P) => { liste.mockImplementation(async () => [p]); S.kv = { "state:mehrleistungen": [], "state:nachtraege": [], "state:projekte": [p], "state:rechnreg": REG, "state:rechnungzuordnung": ZU }; };
+  const nurLos = (s) => s.l.filter((a) => a.geste.includes("nachtragAusLos"));
+  it("attend le Ja, sans montant dans l'ordre ; puis UN Nachtrag chiffré, égal à la proposition de l'écran ; Rückgängig", async () => {
+    legen(); const s = server(); await vernetzungLauf(s); await vernetzungLauf(s);
+    expect(nurLos(s).map((a) => [a.stufe, a.status, a.entwurf])).toEqual([[3, "wartet_ja", { projektId: "p1", losId: "l1", los: "P-1", positionen: "1" }]]);
+    expect(nachtraege()).toEqual([]);
+    expect(await jaSagen({ ...nurLos(s)[0] }, {}, s)).toMatchObject({ lief: true });
+    const v = nachtragVorschlagAusLos(projektLvStand(P, { reg: REG.rows, zuordnung: ZU, nachtraege: [] }).lose[0]);
+    expect(v.betrag).toBeGreaterThan(0); expect(nachtraege()).toHaveLength(1);
+    expect(nachtraege()[0]).toMatchObject({ ref: "lv:l1", status: "erfasst", betrag: v.betrag, positionen: [{ nr: "1", menge: v.positionen[0].menge, preis: 10 }] });
+    await vernetzungLauf(s); expect(nurLos(s)).toHaveLength(1);
+    await rueckgaengigMachen({ ...nurLos(s)[0] }, {}, s); expect(nachtraege()[0].status).toBe("storniert");
+  });
+  it("Nachtrag posé à la main avant le Ja → rien de plus", async () => {
+    legen(); const s = server(); await vernetzungLauf(s); S.kv["state:nachtraege"] = [{ id: "h", projektId: "p1", ref: "lv:l1", status: "eingereicht", betrag: 1 }];
+    await jaSagen({ ...nurLos(s)[0] }, {}, s); expect(nachtraege()).toHaveLength(1);
+  });
+  it("pas d'alarme, archivé, Nachtrag-Modell, sans droit, source non lue → aucun ordre", async () => {
+    for (const p of [{ ...P, lose: [{ ...LOS, abrufe: [] }] }, { ...P, archiviert: true }, { ...P, nachtragModell: true }]) { legen(p); const s = server(); await vernetzungLauf(s); expect(nurLos(s)).toEqual([]); }
+    legen(); S.drole = "unterkunft"; let s = server(); await vernetzungLauf(s); expect(s.l).toEqual([]);
+    S.drole = "projektmanager"; S.lesefehler = true; s = server(); const r = await vernetzungLauf(s); S.lesefehler = false; expect(nurLos(s)).toEqual([]); expect(r.fehler).toBeGreaterThan(0);
   });
 });

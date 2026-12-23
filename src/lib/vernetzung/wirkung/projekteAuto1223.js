@@ -54,6 +54,7 @@ const PFLICHT = Object.freeze({
   [`${K}nachtragNachweisSetzen`]: ["json"],
   [`${K}ntAntragDatumFestschreiben`]: ["id", "tag"],
   [STATUS_GESTE]: ["id", "status"],
+  "pj.projekte.ablauf.nachtragBeantragen.nachtragAusLosBeantragen": ["projektId", "losId"],
 });
 function vollstaendig(g, ctx) {
   let e; try { e = g.entwurf(ctx); } catch { return false; }

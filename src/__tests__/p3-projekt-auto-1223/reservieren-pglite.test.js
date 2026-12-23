@@ -62,6 +62,9 @@ describe("P3 · 20261223421000 : niveaux du serveur", () => {
     await db.exec(lies(M2)); expect(await stand()).toEqual(vor);
     await q(`update public.app_config set value = value || '{"vernetzung:auto_max_1217":"an"}'`);
     await db.exec(lies(M2)); await db.exec(lies(M2)); expect(await stufen()).toEqual({ [N]: 4, [P]: 3, x: 2 });
+    const mit = await stand(); const M3 = "supabase/migrations/20261223422000_projekte_auto_los_stufe.sql"; const L = "projekte.ablauf.nachtragBeantragen";   // lot 2
+    await q("insert into public.zwilling_ablauf_kette values ($1)", [L]); await db.exec(lies(M3)); await db.exec(lies(M3)); expect((await stufen())[L]).toBe(3);
+    await db.exec(lies(M3.replace("migrations", "rollback").replace(".sql", "_inverse.sql"))); expect(await stand()).toEqual(mit);
     await db.exec(lies(I2)); expect(await stand()).toEqual(vor);
     await q("update public.zwilling_ablauf_stufe set stufe = 2, gesetzt_von = gen_random_uuid() where ablauf_id = $1", [N]);
     await db.exec(lies(M2)); expect(await stufen()).toEqual({ [N]: 2, [P]: 3, x: 2 });
