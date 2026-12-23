@@ -7,7 +7,7 @@
 //  Une cinquantaine de refus de la maison finissent ainsi. Sous la clé, un message de cette famille fait relire l'app
 //  (la relecture entière du filet des 30 minutes) ; la phrase le dit au lieu de le demander. Pas la relecture par versions :
 //  pour refuser, la porte vient de lire l'état frais, la version connue est donc déjà la dernière, et rien n'était relu.
-//  Aucun refus n'est levé, rien n'est écrit. Un message à la suite plus longue (« … und erneut wählen ») garde ses mots.
+//  Aucun refus n'est levé, rien n'est écrit. « … neu laden und erneut wählen » garde sa consigne : « … Bitte danach erneut wählen. »
 //  Banc : __tests__/ueberholt-neu-lesen-1223.test.js
 // ============================================================
 import { schalterAn } from "../data/backendFlag.js";
@@ -17,8 +17,9 @@ const erlaubt = () => { try { return !!schalterAn(SCHALTER_UEBERHOLT); } catch {
 const RUHE_MS = 300;
 
 export const istUeberholt = (t) => typeof t === "string" && /inzwischen|schneller|veraltet/i.test(t) && /neu (laden|ansehen|öffnen)/i.test(t);
+const UND_ERNEUT = /\s*[;,.—–-]\s*bitte neu laden und (erneut [a-zäöüß]+)\s*\.?$/i;   // vu au banc : la même voiture donnée par deux postes
 /** « … — bitte die Ansicht neu laden » → « …. Die Ansicht wird aktualisiert. » ; toute autre phrase, telle quelle. */
-export const ueberholtSatz = (t) => t.replace(/\s*[;,.—–-]\s*bitte (?:die (?:Ansicht|Liste|Seite) )?neu (?:laden|ansehen)\s*\.?$/i, ". Die Ansicht wird aktualisiert.");
+export const ueberholtSatz = (t) => t.replace(UND_ERNEUT, ". Die Ansicht wird aktualisiert. Bitte danach $1.").replace(/\s*[;,.—–-]\s*bitte (?:die (?:Ansicht|Liste|Seite) )?neu (?:laden|ansehen)\s*\.?$/i, ". Die Ansicht wird aktualisiert.");
 
 let lesen = null, timer = null;
 /** App.jsx : la relecture entière (`planifie({})`). Rend la fonction qui débranche. */
