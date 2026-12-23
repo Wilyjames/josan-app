@@ -12,6 +12,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { ziel, LESEN } from "./_3-schwellen-welt.js";
+vi.setConfig({ testTimeout: 60000 });   // 23.12 : le premier import des écrans dure 15 à 25 s seul (mesuré) ; à côté de la suite, 20 s ne suffisaient plus. Le délai, pas la mesure
 
 const REGLER = { "zwilling:regler_1213": "an" };
 const KEY = "n3:q2_reste_1213";
