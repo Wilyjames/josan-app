@@ -1489,7 +1489,7 @@ export default function BaustellenPostfach(props) {
                         onClick={() => dl(fid, tt("Tankbeleg"))}>
                         📎 {alle.length > 1 ? `${i + 1}/${alle.length}` : tt("öffnen")}
                       </button>))}
-                  {canTank && kannSchreiben && <button className="linkbtn" style={{ color: "var(--st-gefahr)" }} data-anker="kraftstoff-postfach-entfernen" title={tt("Tankbeleg entfernen")} onClick={() => delTankbeleg(b)}>🗑</button>}
+                  {canTank && kannSchreiben && <button aria-label={tt("Tankbeleg entfernen")} className="linkbtn" style={{ color: "var(--st-gefahr)" }} data-anker="kraftstoff-postfach-entfernen" title={tt("Tankbeleg entfernen")} onClick={() => delTankbeleg(b)}>🗑</button>}
                 </div>))
             : <div className="fns">{tt("Keine Tankbelege diesem Kasten zugeordnet.")}</div>}
         </Sec>

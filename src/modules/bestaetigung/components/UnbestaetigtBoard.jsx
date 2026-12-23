@@ -762,10 +762,10 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                   <span>{schichtLabel(e)}{nach ? ` · ${tt("vorbei")}` : ""}</span>
                   <b className={"bst-pill " + farbeFuer(st)}>{tt(ST_WORT[st] || ST_WORT.offen)}</b>
                   {st !== "bestaetigt" && <>
-                    <button className="bst-ok mini" disabled={sperre}
+                    <button aria-label={`${tt("Bestätigt")}: ${schichtLabel(e)}`} className="bst-ok mini" disabled={sperre}
                       title={nach && fehltGrund ? tt("Grund angeben") : ""}
                       onClick={() => erfasse(z.name, "schicht", "bestaetigt", sKey(e))}>✓</button>
-                    {st !== "abgelehnt" && <button className="bst-nein mini" disabled={sperrtAblehnen}
+                    {st !== "abgelehnt" && <button aria-label={`${tt("Abgelehnt")}: ${schichtLabel(e)}`} className="bst-nein mini" disabled={sperrtAblehnen}
                       title={fehltGrund ? tt("Grund angeben") : ""}
                       onClick={() => erfasse(z.name, "schicht", "abgelehnt", sKey(e))}>✕</button>}
                   </>}

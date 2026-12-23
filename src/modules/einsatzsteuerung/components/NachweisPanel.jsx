@@ -464,7 +464,7 @@ export default function NachweisPanel({
                           {/* Une ligne du plan se retire dans le plan du Kasten ;
                               seule une ligne saisie ici autrefois se retire ici. */}
                           {!ausPlan && (
-                            <button type="button" className="btn-danger nw-weg" data-anker={"nw-material-weg" + i}
+                            <button aria-label={tt("Diese Materialzeile entfernen")} type="button" className="btn-danger nw-weg" data-anker={"nw-material-weg" + i}
                               title={tt("Diese Materialzeile entfernen")}
                               onClick={() => nwAendern(() => materialEntfernen(n, m.index))}>✕</button>
                           )}

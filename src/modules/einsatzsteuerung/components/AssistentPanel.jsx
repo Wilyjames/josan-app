@@ -568,7 +568,7 @@ export default function AssistentPanel({
                             <td>{z.kw}</td>
                             <td>
                               {z.funktionKurz}
-                              <button type="button" className="btn-ghost w4a-warum"
+                              <button aria-label={tt("Wer ist ausgenommen, und warum")} type="button" className="btn-ghost w4a-warum"
                                 data-anker={`vorschau.bedarf.warum.${id}`} aria-expanded={auf}
                                 title={tt("Wer ist ausgenommen, und warum")}
                                 onClick={() => setOffen(auf ? "" : `bedarf:${id}`)}>ⓘ</button>
