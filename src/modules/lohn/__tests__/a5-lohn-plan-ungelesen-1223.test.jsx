@@ -26,5 +26,5 @@ it("le plan manquant ferme l'export et l'Abschluss ; une semaine qui n'est pas d
 });
 it("les Bestätigungen, la fiche et les taux comptent aussi ; l'écran branche la garde sur export, Freigabe et Abschluss", () => {
   for (const k of ["app:stammdaten", "state:lohnsaetze", "state:conf", "state:conf2"]) expect(LOHN_QUELLEN).toContain(k);
-  const L = readFileSync("src/modules/lohn/components/LohnBereich.jsx", "utf8"); expect(L).toContain("azk: azkSperre, planFehlt, planFrueher })"); expect(L).toContain("if (planLuecke && abzugGesperrt()) return;"); expect(L).toContain("sperre={abzugSperre}");
+  const L = readFileSync("src/modules/lohn/components/LohnBereich.jsx", "utf8"); expect(L).toContain("azk: azkSperre, planFehlt, planFrueher })"); expect(L).toContain("if (planUnvoll && abzugGesperrt()) return;"); expect(L).toContain("sperre={abzugSperre}");
 });
