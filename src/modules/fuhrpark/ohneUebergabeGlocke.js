@@ -10,14 +10,17 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../notifications/waechterTor.js";
 import { hatRecht } from "../../lib/rechte.js"; import { verlaufAkteur } from "../../lib/akteurKarte.js"; import { rechteStand } from "../../lib/rechteSpeicher.js";
 import { ohneUebergabePlan, OHNE_UEBERGABE_PRAEFIX, OHNE_UEBERGABE_TYP } from "./akteLot2.js";
+import { buendeln } from "./glockeBuendel.js";
 
 /** Envoie le lot puis retire les `fp-ohne-uebergabe:` hors soll (écart réglé,
  *  jour passé). Une cloche retirée, réémise à l'identique, reste retirée
  *  (glocke:keine_auferstehung_1064) : le texte ne change pas dans la journée. */
 export async function ohneUebergabeSenden(plan, repo = notificationsRepository) {
   if (!plan) return false;
-  if (plan.lot.length) await repo.sendeAlle(plan.lot);
-  await repo.raeumeAuf({ praefix: OHNE_UEBERGABE_PRAEFIX, typen: [OHNE_UEBERGABE_TYP], sollIds: plan.soll });
+  const { lot, soll } = plan.soll.length ? buendeln(plan, await repo.meldungenVomTyp([OHNE_UEBERGABE_TYP]),   // G14b : une cloche avec le nombre, puis une par cas neuf
+    { praefix: OHNE_UEBERGABE_PRAEFIX, titel: (n) => `${n} Fahrzeuge ohne Übergabe-Protokoll`, name: (m) => m.text.split(" — ")[0] }) : plan;
+  if (lot.length) await repo.sendeAlle(lot);
+  await repo.raeumeAuf({ praefix: OHNE_UEBERGABE_PRAEFIX, typen: [OHNE_UEBERGABE_TYP], sollIds: soll });
   return true;
 }
 
