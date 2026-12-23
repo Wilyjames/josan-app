@@ -93,5 +93,6 @@ Un Nachweis échu ou absent n'écarte quelqu'un que si la Sperre est activée. S
 | Deux personnes modifient la même chose en même temps : plan, Antrag, LN, Fahrzeug | MA-TELEFON (compte 4), 13:08 UTC, fait : inventaire MA-TELEFON lignes 45 à 47, lot 3 |
 | Impressions et PDF : chaque document à l'impression A4, longues listes, pages coupées | S1 (compte 4), 13:12 UTC |
 | Changement d'année : KW 53, 31.12. et 01.01., Schicht de nuit, Urlaub reporté, clôture de décembre | C2-JAHRESWECHSEL (compte 2, 13:17) |
+| L'argent d'une Rechnung, écran par écran : payée en partie, sur plusieurs Baustellen, Gutschrift, Storno après paiement ; le même montant partout | C2-BAUSTELLE-GANZ (compte 2, 23.12., 16:22) |
 | La même journée au téléphone (390) : Einsatzleiter, puis QM ; et les gestes pas joués au bureau (envoyer le plan, répondre, clôturer) | A2 (compte 4), fait : 5143e71116b |
 | Un Mitarbeiter qui part, de la date de sortie au dernier jour, dans l'app montée : Schichten après la sortie, véhicule, logement, Material, Fahrgemeinschaft, compte fermé (sans la paie, faite par P7) | Z5 (compte 4), 14:25 UTC |
