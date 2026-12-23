@@ -12,8 +12,8 @@ for (const k of ['f', 'e', 't', 'w', 'hl', 'ar', 'sh', 'pr', 'si', 'ab', 'ei']) 
 const erst3 = { kern: D.d3.kern, ...(D.d3.profil ? { profil: D.d3.profil } : {}) }, NICHT = ['Fälle', 'Verlauf', 'Motoren', 'Aufgaben der Profile', 'Signale', 'Abläufe', 'Einstellungen', 'Kosten'].map(was => ({ was, grund: WIRD }));
 let rot = 0, gut = 0; const ok = (n, w, m = '') => { if (w) gut++; else { rot++; console.log('NICHT ERFÜLLT: ' + n + (m ? ' · ' + String(m).slice(0, 400) : '')); } if (w && process.env.PS_LAUT) console.log('ok   ' + n + (m ? ' · ' + String(m).slice(0, 160) : '')); };
 const S = await start(path.resolve(process.env.PS_DIREKT)), b = await chromium.launch(), T0 = D.d3.kern.jetzt * 6e4;
-for (const w of [1440, 390].filter(x => !NUR || x === NUR)) {
-  const c = await b.newContext({ viewport: { width: w, height: w > 500 ? 900 : 844 }, isMobile: w < 500, hasTouch: w < 500, deviceScaleFactor: BILD ? 2 : 1 }), fehler = [];
+for (const w of NUR ? [NUR] : [1440, 390]) {
+  const c = await b.newContext({ viewport: { width: w, height: { 1906: 881, 390: 844, 360: 780 }[w] || 900 }, isMobile: w < 500, hasTouch: w < 500, deviceScaleFactor: BILD ? 2 : 1 }), fehler = [];
   const auf = async () => { const p = await c.newPage(); p.on('pageerror', e => fehler.push(e.message.slice(0, 200))); p.on('console', m => { if (m.type() === 'error') fehler.push('Konsole: ' + m.text().slice(0, 160)); });
     await p.addInitScript(t0 => { const D = Date, v = t0 - D.now(); window.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + v); } static now() { return D.now() + v; } }; }, T0 + 3000);
     await p.goto(S.url); await p.waitForFunction(() => window.POST && POST.some(m => m.art === 'bereit'), null, { timeout: 30000 }); return p; };

@@ -1,6 +1,6 @@
 # C2-UEBUNG : l'exercice complet sur un chantier d'essai (audit 11.6)
 
-Fenêtre C2-JAHRESWECHSEL. **Fait.** Tête à poser : `c2/jahreswechsel-1223` @ 3ddc8056a87 (contient 3529a75a22f, base h97 @ 0fad5020b90).
+Fenêtre C2-JAHRESWECHSEL. **Fait.** Tête à poser : `c2/jahreswechsel-1223` @ 547fee037e4 (contient 3529a75a22f, réunie avec h97c @ 4ca87019ea1). L'exercice a tourné sur la base h97 @ 0fad5020b90, avant cette réunion.
 
 ## L'exercice en dix lignes
 1. Monde inventé sur le banc (vraie app, base jetable, clés de la production H96) : chantier « Übungsheim Abzweig », client « Kunde Übung », jour J et lendemain, 08:00 à 16:00, deux personnes.
@@ -72,7 +72,7 @@ Mon avis : M3 et M4 d'abord, ils tiennent un rouge faux tous les jours.
 - Un « … Übungsheim, 13.01. zu bestätigen » vu à 20:00 dans la Lage de la Chefin, alors que c'était confirmé ; pas retrouvé le lendemain, cause inconnue.
 
 ## Tests
-`planspielFassung/direkt/__tests__` et `src/__tests__/uebung-1223` : 889 verts et 8 rouges, les mêmes en UTC et à Berlin. Les 8 rouges (1 `kern-seite`, 7 `worker-profil`) sont aussi sur h97 seule. Voisins de la sonnerie : 328 verts. La suite entière n'est pas lancée. `eslint` sur `ueberall.js` : 4 erreurs, sur des lignes que je n'ai pas touchées.
+Après la réunion avec h97c : 95 fichiers, 970 verts, 0 rouge, en UTC et à Berlin (`planspielFassung/direkt/__tests__`, `uebung-1223`, voisins de la sonnerie). Avant la réunion, 8 rouges, les mêmes que h97 seule. La suite entière n'est pas lancée. `eslint` sur `ueberall.js` : 4 erreurs, sur des lignes que je n'ai pas touchées.
 
 ## Pose
 Migration `supabase/migrations/20261223144000_absage_einmal_je_person_1223.sql` (inverse dans `supabase/rollback/`), puis l'app, puis la page reconstruite depuis ce bus. Aucune clé.
