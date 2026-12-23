@@ -42,7 +42,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   /* ---------- Der Abdruck: woran man eine Änderung erkennt ---------- */
   function abdruck() {
     const z = r => r.map(q => { const n = { ok: 0, w: 0, x: 0, s: 0 }; for (const d of q[3]) n[OBJ[d].z] = (n[OBJ[d].z] || 0) + 1; return n.ok + '.' + n.w + '.' + n.x + '.' + n.s; }).join('/');
-    const a = { fall: {}, haus: {}, ding: {}, fakt: FAKT.map((f, i) => ({ k: f.tag + '|' + f.z + '|' + f.l, l: f.l, z: f.tag + ' ' + f.z + ' Uhr', ort: ortRaus(f.b >= 0 ? 'bs.' + f.b : HORT(f.nach)) })), zahl: {} };
+    const a = { bald: BALD, fall: {}, haus: {}, ding: {}, fakt: FAKT.map((f, i) => ({ k: f.tag + '|' + f.z + '|' + f.l, l: f.l, z: f.tag + ' ' + f.z + ' Uhr', ort: ortRaus(f.b >= 0 ? 'bs.' + f.b : HORT(f.nach)) })), zahl: {} };
     for (const f of FALL) a.fall[f.id] = { n: f.karte[0], z: f.z, w: f.wer, s: f.j + '/' + f.s.length, ort: ortRaus(f.f.b >= 0 ? 'bs.' + f.f.b : oid(f.ort)) };
     for (const h in HAUS) { if (HAUS[h].modul) continue; const k = ortRaus(/^(bs|ma)\./.test(h) ? h : HAUS[h].o); a.haus[k] = (a.haus[k] || '') + h.replace(/\.\d+$/, '') + ':' + z(HAUS[h].r) + ';'; }
     OBJ.forEach((o, i) => { const w = WOLIEGT.get(i); a.ding[SL.obj[i]] = { n: o.n, u: o.u, z: o.z, ort: ortRaus(w ? (/^(bs|ma)\./.test(w[0]) ? w[0] : HAUS[w[0]].o) : ''), i: SL.obj[i] }; });
@@ -62,18 +62,20 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   const probe = () => S.modus === 2 || AN.zahl() + AN.geldZahl() > 0 || S.live || S.tour || S.bezug || S.auto || (typeof AUTO !== 'undefined' && AUTO.st && AUTO.st.lauf > 0) || Object.values(S.ein || {}).some(e => Object.keys(e).length) || (typeof EINST !== 'undefined' && EINST.P && (Object.keys(EINST.P.w).length || Object.keys(EINST.P.ausf).length || EINST.P.fest.length));
   function frei() { if (probe()) return 'probe'; const a = document.activeElement; return $('fenster').open || FING.size || performance.now() - tasten < 1200 || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox' && a.id !== 'zug') || $('welt').classList.contains('flug') ? 'hand' : ''; }
   /* ---------- Das Band ---------- */
+  /* Alles, was fehlt, ist schon unterwegs (erste Öffnung) */
+  const wird = () => M.ng.length > 0 && M.ng.every(q => q.grund === 'wird gelesen');
   const zbandAlt = zband; zband = function () {
     const b = $('zband'); if (!b) return; if (S.live && S.live.aus) { b._h = ''; return zbandAlt(); }   // die Probe „Verbindung trennen“ behält ihr eigenes Band
     const l = K.lage(M), z = zustand(), n = M.ng.length, da = NEUES && probe(), w = WAS && WAS.l.length;
     const h = `<button class="zb1" data-do="dstand" title="${l.x}"><i class="dpkt"></i><b>${l.n}</b><span>${l.s}</span></button>`
-      + (n ? `<button class="dng" data-do="dstand">${ico('warn')}${n === 1 ? M.ng[0].was + ': nicht gelesen' : n + ' Teile nicht gelesen'}</button>` : '')
+      + (n ? `<button class="dng" data-do="dstand">${ico('warn')}${wird() ? 'Der Rest wird gelesen' : n === 1 ? M.ng[0].was + ': nicht gelesen' : n + ' Teile nicht gelesen'}</button>` : '')
       + (FEHL ? `<span class="dng">${ico('warn')}Stand ${K.stand(FEHL)} konnte nicht gezeigt werden</span>` : '')
       + (da ? `<span class="dda">${ico('bell')}<b>Neue Daten sind da</b><button class="zbk" data-do="dneu">Jetzt zeigen</button></span>` : w ? `<button class="dwas" data-do="dwas">${zahl(w, 'Änderung', 'Änderungen')} ansehen</button>` : '')
       + `<button class="zb3" data-do="zstand" title="Welche Zeit sehe ich?"><small>Du siehst</small>${zchip(z.k, z.t)}</button>`;
     if (b._h !== h) { b.innerHTML = h; b._h = h; } b.className = 'direkt d-' + l.k + (da ? ' dwartet' : '');
   };
   ACT.dstand = () => { const l = K.lage(M), z = zustand(); return fenster('Woher kommen die Daten?', `<div class="dzeile d-${l.k}"><i class="dpkt"></i><span><b>${l.n}</b><small>${M.quelle === 'direkt' || l.k === 'aus' ? 'Gelesen am ' : 'Zuletzt gelesen am '}${K.tag(M.gelesen)}, ${K.uhr(M.gelesen)} Uhr</small></span></div><p>${l.x}</p>`
-    + (M.ng.length ? `<h3 class="grp">Nicht gelesen</h3>${M.ng.map(q => `<div class="dzeile d-alt"><i class="dpkt"></i><span><b>${q.was}</b><small>${[q.grund && q.grund.replace(/\.?$/, '.'), q.stand ? 'Du siehst dort den Stand von ' + K.stand(q.stand) + ' Uhr.' : 'Dort steht „nicht gelesen“.'].filter(Boolean).join(' ')}</small></span></div>`).join('')}` : '<p>Alle Teile sind gelesen.</p>')
+    + (M.ng.length ? `<h3 class="grp">${wird() ? 'Wird gerade gelesen' : 'Nicht gelesen'}</h3>${M.ng.map(q => `<div class="dzeile d-alt"><i class="dpkt"></i><span><b>${q.was}</b><small>${q.grund === 'wird gelesen' ? 'Kommt in wenigen Sekunden.' : [q.grund && q.grund.replace(/\.?$/, '.'), q.stand ? 'Du siehst dort den Stand von ' + K.stand(q.stand) + ' Uhr.' : 'Dort steht „nicht gelesen“.'].filter(Boolean).join(' ')}</small></span></div>`).join('')}` : '<p>Alle Teile sind gelesen.</p>')
     + `<p class="hinw">${ico('info')}<span>Hier wird nur gelesen. Eine Probe rechnet mit diesem Stand und ändert in der App nichts. Gerade siehst du: ${ZST[z.k]}, ${z.t}.</span></p><div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`); };
   ACT.dneu = () => { const l = []; if (AN.genommen.length) l.push(AN.genommen.length === 1 ? 'Dein übernommener Weg wird gelöst: Er war mit dem alten Stand geprüft.' : AN.genommen.length + ' übernommene Wege werden gelöst: Sie waren mit dem alten Stand geprüft.'); if (typeof AUTO !== 'undefined' && AUTO.st && AUTO.st.lauf > 0) l.push('Die Probe des Autopiloten beginnt von vorn.'); if (S.live) l.push('Die Wiedergabe endet.'); if (S.tour || S.bezug) l.push('Die Führung endet.');
     if (!l.length) return ACT.dnimm(); return fenster('Neue Daten zeigen?', `<p>Die App hat einen neueren Stand${NEUES ? ' von ' + K.stand(NEUES.gelesen) + ' Uhr' : ''}.</p>${l.map(t => `<p>${t}</p>`).join('')}${Object.keys(AN.ab).length + Object.keys(AN.aus).length + Object.keys(AN.fz).length ? '<p>Deine Annahmen bleiben und werden neu gerechnet.</p>' : ''}<div class="paar" style="margin-top:14px">${kn('zu', 'Bei meiner Probe bleiben', '', 'neben')}${kn('dnimm', 'Neue Daten zeigen', 'check')}</div>`); };
@@ -87,7 +89,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
     alterSetzen: () => alterSetzen(), frei, sicht, abdruck,
     lage: (m, neues) => { M = m; NEUES = neues; if (window.FERTIG) zband(); },
     zeig: (v, war) => { M = BUEHNE.meta(ICH); let hin = ''; if (v) { hin = stelle(v); if (typeof VOLL !== 'undefined' && VOLL.echt()) VOLL.war = true;   /* Escape führt auch nach dem Tausch hinaus */ kopf(); malen({ alles: true });
-      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (war) { const u = K.unterschied(war, abdruck()); WAS = u; if (u.hell.length || u.zahl.length) leuchten(u); } zband(); if (hin) toast(hin); wecken(); },
+      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (war && !war.bald) { /* was beim Öffnen nachkommt, ist keine Änderung */ const u = K.unterschied(war, abdruck()); WAS = u; if (u.hell.length || u.zahl.length) leuchten(u); } zband(); if (hin) toast(hin); wecken(); },
     fokus: q => { const x = q && document.querySelector(q); if (x) x.focus({ preventScroll: true }); },
     gescheitert: g => { FEHL = g; zband(); }, nachricht: d => {
       if (d.art === 'autopilot' && typeof AUTO !== 'undefined' && AUTO.lesung) { AUTO.fragen = () => { BUEHNE.anApp({ art: 'lesen' }); }; if (d.mensch) AUTO.mensch(d.mensch); if (d.lesung) AUTO.lesung(d.lesung); return; }
