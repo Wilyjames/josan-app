@@ -99,6 +99,7 @@ tasten.js
 uebergabe.js
 entschieden.js
 ueberblick.js
+josan-antwort.js
 liegt.js
 zuerst.js
 antwort-jetzt.js
@@ -113,6 +114,7 @@ empfohlen.js
 eine-antwort.js
 empfang.js
 bereiche.js
+einseite.js
 ketten-daten.js
 ketten.js
 auffaellig.js
