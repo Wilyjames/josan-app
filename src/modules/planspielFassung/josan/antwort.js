@@ -71,8 +71,9 @@ async function brennt(b, rechne) {
   for (const f of zeig) s.push(fallKarte(f, await wegeVon(f, b, rechne, 1), true))
   const rest = l.length - zeig.length
   // qui voit tout l'établissement entend deux comptes : le sien et l'ensemble (COORD4, 23.12) ; les autres, le leur
-  const dir = beiDir(l, b.k), n = (q) => { const r = q.filter((f) => f.z === 'x').length; return !q.length ? 'kein Fall' : `${zahl(q.length, 'Fall', 'Fälle')}, ${r ? `${r} davon blockiert` : 'keiner davon blockiert'}` }
-  return fertig([satz(`Bei dir: ${n(siehtGanzes(b.k) ? dir : l)}.${siehtGanzes(b.k) ? ` Im ganzen Betrieb: ${n(l)}.` : ''} Zuerst: ${ende(zeig[0].ti)}`), ...karten(s, 'zwilling_faelle'), ...(rest > 0 ? [grenze(`${zahl(rest, 'weiterer Fall steht', 'weitere Fälle stehen')} im Planspiel.`)] : []), grenze(NUR_GERECHNET)], zeig.map(fallKnopf))
+  // une seule liste de nombres après un seul titre : l'écran en fait des tuiles (antwortPremium/zahlen.js)
+  const ganz = siehtGanzes(b.k), dir = ganz ? beiDir(l, b.k) : l, n = (q, wo) => { const r = q.filter((f) => f.z === 'x').length; return `${q.length} ${wo}, ${r ? `${r} davon blockiert` : 'keiner davon blockiert'}` }
+  return fertig([satz(`Offene Fälle: ${[ganz && dir.length === l.length ? '' : n(dir, 'bei dir'), ganz ? n(l, 'im ganzen Betrieb') : ''].filter(Boolean).join(', ')}. Zuerst: ${ende(zeig[0].ti)}`), ...karten(s, 'zwilling_faelle'), ...(rest > 0 ? [grenze(`${zahl(rest, 'weiterer Fall steht', 'weitere Fälle stehen')} im Planspiel.`)] : []), grenze(NUR_GERECHNET)], zeig.map(fallKnopf))
 }
 
 const WEGE = 'zwilling_wege'

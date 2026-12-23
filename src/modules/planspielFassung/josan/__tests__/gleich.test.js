@@ -3,6 +3,7 @@ import { describe, it, expect, afterAll } from 'vitest'
 import { FRAGEN, zahlAntwort } from '../zahlen.js'
 import { frageLesen } from '../frage.js'
 import { faelleVon, beiDir } from '../stadt.js'
+import { zahlenKarte } from '../../../assistent/antwortPremium/zahlen.js'
 import { antwortAus, wegTitel, std } from '../antwort.js'
 import { erfahrungSatz } from '../gedaechtnis.js'
 import { stadt, BILD } from './_stadt.js'
@@ -42,8 +43,8 @@ describe('les cas et le calcul sont ceux de la page', () => {
   })
   it('« Was brennt heute? » : la direction et l’Administrator entendent le même ensemble, et leur part ; les autres, la leur', async () => {
     const n = BILD.faelle.gf.length, rot = BILD.faelle.gf.filter((x) => x[2] === 'x').length, kopf = async (k) => (await antwortAus({ art: 'brennt' }, { ...B, k }, rechne, { heute: HEUTE })).saetze[0].text
-    for (const k of ['gf', 'ad']) { const d = beiDir(B.D2.f.filter((f) => f.id !== 'lohn-aussen'), k).length, t = await kopf(k); expect(t).toContain(`Im ganzen Betrieb: ${n} Fälle, ${rot} davon blockiert.`); expect(t).toMatch(new RegExp(`^Bei dir: ${d || 'kein'} F`)) }
-    const el = await kopf('el'); expect(el).toMatch(new RegExp(`^Bei dir: ${BILD.faelle.el.length} Fälle, `)); expect(el).not.toMatch(/Betrieb/)
+    for (const k of ['gf', 'ad']) { const d = beiDir(B.D2.f.filter((f) => f.id !== 'lohn-aussen'), k).length, t = await kopf(k); expect(t).toContain(`${n} im ganzen Betrieb, ${rot} davon blockiert. Zuerst: `); expect(t.startsWith(d === n ? `Offene Fälle: ${n} im ganzen` : `Offene Fälle: ${d} bei dir, `)).toBe(true); expect(zahlenKarte(t).zahlen.map((x) => x.wert)).toContain(String(n)) }
+    const el = await kopf('el'); expect(el).toMatch(new RegExp(`^Offene Fälle: ${BILD.faelle.el.length} bei dir, `)); expect(el).not.toMatch(/Betrieb/)
     const a = await antwortAus({ art: 'brennt' }, B, rechne, { heute: HEUTE }); expect(a.gesten).toHaveLength(3); expect(a.gesten.every((g) => BILD.faelle.gf.some((x) => x[0] === g.ziel.fall))).toBe(true)
   }, 60000)
   it('chaque Weg de chaque cas : le même titre et les mêmes heures que ce que la page a calculé', async () => {
