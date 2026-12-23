@@ -1,11 +1,12 @@
 // L8 « Le passé » : livre VERGANGEN = { stand, wochen: [12, la plus récente d'abord] }. Pas de script d'origine : c'est un ajout. Le calcul est dans ../zeit/wochen.js.
 // Aucune requête neuve : le Leitstand lit déjà 12 semaines en arrière (plan, constats, Leistungsnachweise) ; l'histoire vient du Teil `verlauf`, s'il est là.
+import { magasin } from '../schluessel.js'
 import { berlin, kwVon } from '../kontext.js'
 import { wochenAus, stelle, BELEGT } from '../zeit/wochen.js'
 
 export const teil = {
   name: 'vergangen', braucht: ['Q'], gern: ['VERLAUF'], liefert: ['VERGANGEN'],
-  tabellen: ['plan_wochen', 'schichten', 'schicht_zeilen', 'app_state#state:ln', 'app_state#state:durchfuehrung', 'kv_zeilen'],
+  tabellen: ['plan_wochen', 'schichten', 'schicht_zeilen', ...magasin(['state:ln', 'state:durchfuehrung'])],
   async rechne(K) {
     const [W, LO, EF, { ketteAus }, { lnStand }, { dwKey, dsKey }] = await Promise.all([import('../../../../lib/woche.js'), import('../../../../lib/schichtKern.js'), import('../../../../lib/einFenster1222.js'),
       import('../../../planspiel1215/host/quellenLeser.js'), import('../../../planspiel1215/lesen/innen/modell1222/lnStand.js'), import('../../../durchfuehrung/logic.js')])
