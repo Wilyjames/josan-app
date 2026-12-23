@@ -60,9 +60,8 @@ describe("N2 · étage 2 : la coque, la feuille, les langues", () => {
   const APP = lire("legacy/App.jsx");
   const FADEN = lire("modules/navigation/NavFaden.jsx");
 
-  // 23.12 : la ligne « Du vertrittst heute … » (VertretungStreifen, rollen:vertretung_menue_1223, AUS : rien) se met entre la barre et le fil
   it("la coque monte le fil juste sous la barre du haut, sur les mots du menu", () => {
-    expect(APP).toMatch(/<\/header>\s*\{\/\*[^*]*\*\/\}\s*(<VertretungStreifen [^\n]*\/>)?<NavFaden teile=\{navFaden\} onTeil=\{fadenGeste\} onLink=\{linkKopieren\} nav=\{NAV\}(\s+favorit=\{istFavorit\(merk,ortPfad\)\} onFavorit=\{favoritGeste\})?\s*\/>/);
+    expect(APP).toMatch(/<\/header>\s*\{\/\*[^*]*\*\/\}\s*(<VertretungStreifen vertretung=\{props\.vertretung\}[^\n]*?onWechsel=\{props\.onProfilWaehlen\}\/>)?<NavFaden teile=\{navFaden\} onTeil=\{fadenGeste\} onLink=\{linkKopieren\} nav=\{NAV\}(\s+favorit=\{istFavorit\(merk,ortPfad\)\} onFavorit=\{favoritGeste\})?\s*\/>/);
     expect(APP).toMatch(/fadenBauen\(\{navg:NAVG,view,/);
   });
 
