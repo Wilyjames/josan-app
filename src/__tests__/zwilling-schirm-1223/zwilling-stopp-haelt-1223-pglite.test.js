@@ -1,6 +1,6 @@
 // Z5-SERVER · 20261223213000 — pendant un Stopp un ordre attend ; à la reprise son délai d'Einspruch lui est rendu, puis il part une seule fois. Monde inventé, arbre entier.
 //  ① clé AUS : tick, nein et aufheben répondent comme hier ; ② Stopp du Bereich ; ③ Stopp de la Selbstständigkeit (niveau 1) ; ④ « nein » pendant le Stopp, sauf réservé ;
-//  ⑤ la même règle que la réservation (205000) ; ⑥ retour au caractère, repose, corps inconnu refusé.
+//  ⑤ la même règle que la réservation (205000) ; ⑥ la garde des droits de 160000 reste ; ⑦ retour au caractère, repose, corps inconnu refusé.
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltBauen, KONTEN, LESETUER_STAGING } from "../../../scripts/r33/boot-bank/welt.mjs";
@@ -66,10 +66,17 @@ describe("Stopp hält Aufträge", () => {
     for (const { a } of dom) for (const stufe of [3, 4]) { const id = await auftrag({ status: "faellig", stufe, ablauf: a }), h = (await q("select public.zwilling_stopp_haelt(x) h from public.zwilling_auftraege x where id = $1", [id]))[0].h, r = await res(id); expect(r.grund === "stopp", a).toBe(h); halt += h ? 1 : 0; }
     expect(halt).toBe(2); await weiter(); await q("delete from public.zwilling_auftraege");
   });
-  it("⑥ retour au caractère, repose, corps inconnu refusé, rien d'ouvert à l'app", async () => {
+  it("⑥ la garde des droits de 20261223160000 reste, dans les deux ordres de pose ; sans elle, les corps d'hier au caractère", async () => {
+    const R = "20261223160000_planspiel_rechte_1223", N = "zwilling_bereich_stopp_aufheben", text = async () => (await q("select prosrc s, md5(prosrc) m from pg_proc where pronamespace = 'public'::regnamespace and proname = $1", [N]))[0], beide = await text();
+    for (const w of ["planspiel_tief_garde()", "planspiel_tief_zu(ich)"]) expect(beide.s).toContain(w); expect(beide.s.split("zwilling_stopp_halten()").length - 1).toBe(2);
+    await db.exec(lies("rollback", M + "_inverse")); expect((await text()).s).toContain("planspiel_tief_garde()"); expect((await text()).s).not.toContain("zwilling_stopp_halten");
+    await db.exec(lies("rollback", R + "_inverse")); expect((await text()).m).toBe("a354cd3d22546fcd151f71f948f45b52");
+    await db.exec(lies("migrations", M)); expect((await text()).m).toBe("6dac4ff5f8a92ccf53495c3fdd9c9df3"); await db.exec(lies("migrations", R)); expect(await text()).toEqual(beide);
+  });
+  it("⑦ retour au caractère, repose, corps inconnu refusé, rien d'ouvert à l'app", async () => {
     const m = async () => (await q("select proname n, md5(prosrc) m, proacl::text a from pg_proc where pronamespace = 'public'::regnamespace and proname in ('vernetzung_tick','zwilling_auftrag_nein','zwilling_bereich_stopp_aufheben') order by 1")), neu = await m();
     for (const f of ["zwilling_stopp_haelt", "zwilling_stopp_halten"]) for (const r of ["anon", "authenticated"]) expect((await q("select has_function_privilege($1, oid, 'execute') h from pg_proc where proname = $2", [r, f]))[0].h).toBe(false);
-    await db.exec(lies("rollback", M + "_inverse")); const alt = await m(); expect(alt.map((x) => x.m)).toEqual(["d28697f8b2d4f6a0126416314c3072db", "624fbd6266ac051f5fca9b65b6e49079", "a354cd3d22546fcd151f71f948f45b52"]); expect(alt.map((x) => x.a)).toEqual(neu.map((x) => x.a));
+    await db.exec(lies("rollback", M + "_inverse")); const alt = await m(); expect(alt.slice(0, 2).map((x) => x.m)).toEqual(["d28697f8b2d4f6a0126416314c3072db", "624fbd6266ac051f5fca9b65b6e49079"]); expect(alt.map((x) => x.a)).toEqual(neu.map((x) => x.a));
     expect((await q("select count(*)::int n from information_schema.columns where table_name = 'zwilling_auftraege' and column_name = 'gehalten_am'"))[0].n).toBe(0); for (let i = 0; i < 2; i++) await db.exec(lies("migrations", M)); expect(await m()).toEqual(neu);
     await q("create or replace function public.vernetzung_tick() returns int language sql security definer set search_path = '' as 'select 0'"); await expect(db.exec(lies("migrations", M))).rejects.toThrow(/corps inconnu/);
   });
