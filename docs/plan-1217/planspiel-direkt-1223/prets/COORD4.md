@@ -1,5 +1,15 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 23:50 · Tête A : c4/h98-konto-1223 @ 4494228e4d4 (remplace 7047c8bfa60)
+
+- Neuf : planbar_medizinisch corrigé (SRV2) : le serveur juge une fois par personne, 3 à 5 s → 0,1 s sur 2 000 questions en local, mêmes réponses pour 16 profils ; l'app envoie des paquets de 500. Bancs zwilling-schirm verts (P1).
+- **À poser** : 20261223639000 (inverse incluse), avant l'app ; l'une marche sans l'autre. Le fichier 20261223213000 a changé de texte seulement pour se rejouer : rien à reposer.
+- Construite, ouverte sans erreur de page ; essais voisins verts sauf un, t40-regel-graph-rein, déjà rouge avant ce lot (même import dans h98f) ; P1 le corrige.
+- **RECETTE** : 186 écrans, 16 profils, 45c372157e5 contre la production 8f27331a23c, clés de 23:00 : aucun défaut nouveau, aucun montant du Lohn changé.
+- **ABNAHME-2** : Leitwerk rapide BON (Geschäftsführung 299 → 238 demandes, Quality Manager 196 → 135) ; Verlauf d'A5 BON.
+- **M2** : branche minimale c4/m2-medizin-1223 écrite, essais en cours ; Z0 dit de ne rien poser avant son sha. Question pour toi : 20261223146000 est-elle posée en production ? Elle aide les faux faits à se fermer.
+- Tête suivante en essai : les Entscheidungen du Lohn dans le jumeau (Z3).
+
 ## 23:44 · Tête A : c4/h98-konto-1223 @ 7047c8bfa60 (remplace 568046df360)
 
 - Contient ta c2/h98f-1223 @ 0b56871027a : « Direkt zu » et reiter_sichtbar sont partis d'ici aussi ; entête, menu, barre identiques à h98f.
