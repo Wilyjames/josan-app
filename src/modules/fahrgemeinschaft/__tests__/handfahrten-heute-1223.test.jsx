@@ -32,6 +32,7 @@ it("même conducteur, même jour : une seule voiture, la confirmée gagne ; une 
 });
 const probe = (daten) => { const qc = new QueryClient(); if (daten) qc.setQueryData(FAHRG_QK, daten); let raus; const P = () => { raus = useMitHandfahrten([FG]); return null; };
   renderToStaticMarkup(createElement(QueryClientProvider, { client: qc }, createElement(P))); return raus; };
+it("la clé de cache est celle du bureau", () => { expect(FAHRG_QK).toEqual(["fahrgemeinschaft"]); });
 it("AUS : la liste reçue, la même, rien de lu ; AN, pas encore lu : on le sait ; AN, lu : les deux", () => {
   const lies = vi.spyOn(fahrgemeinschaftRepository, "liste");
   expect(probe([{ ...FAHRT, fahrerId: "p7", fahrerName: "Probe Sieben" }])).toEqual([[FG], true]); expect(lies).not.toHaveBeenCalled();
