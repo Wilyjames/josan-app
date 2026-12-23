@@ -329,6 +329,8 @@ const DYNAMISCHE_STELLEN = [
   //  et GROESSE_KEY (« tagesbericht:schriftgroesse ») du même fichier, dans schriftLesen() — lu, sain.
   //  Les deux noms eux-mêmes sont jugés par le cas « chaque clé que l'app écrit », pas ici.
   "modules/tagesbericht/schrift.js  key",
+  // 23.12.2026 (Z3) : la même ABLAGE de geste/vertrag.js (« josan-planspiel-geste », admise), déposée par la feuille d'une Entscheidung et prise une fois — lu, sain.
+  "modules/zwillingNeu/entscheidung/anschluss.js  ABLAGE",
   // 13.12.2026 (Z1 fusion, Q6 l.166) : q6/weitere.js `setzen(k, v)` / `nehmen(k)` ne reçoivent que PROJEKT_KEY
   //  « zwilling:projekt_vorlage » et NETZ_KEY « zwilling:netz_reiter » (sessionStorage, lus une fois puis ôtés) — lu, sain.
   "modules/zwillingRegler/q6/weitere.js  k",

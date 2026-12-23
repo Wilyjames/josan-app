@@ -1,6 +1,6 @@
 // JOSAN · Fragen des Katalogs : ICH ALS MITARBEITER (ma-f1 … ma-f10). Seulement SES données : par son maId sous la clé ma:sicht_nur_ich_1219, sinon par la règle des écrans d'hier.
 // Les calculs sont ceux de ses écrans (Heute, Stunden, Mein Urlaub, Meine Unterkunft, Meine Fahrgemeinschaft, Zur Unterschrift). Heures : des heures, jamais un montant.
-import { nextShifts, allEinsaetze, weekEinsaetze } from "../../../../woche.js";
+import { nextShifts, allEinsaetze, weekEinsaetze, bestaetigungsStand } from "../../../../woche.js";
 import { schichtModell } from "../../../../planNachricht.js";
 import { treffpunktTeile } from "../../../../treffpunkt.js";
 import { isoDay, dayDate } from "../../../../dates.js";
@@ -134,6 +134,20 @@ export const MITARBEITER = {
       const grenze = [un.length ? `${un.join(", ")}: ${NICHT_BEKANNT}.` : "", "Ablaufende Nachweise und Aushänge stehen auf « Heute »."].filter(Boolean).join(" ");
       return satz(n ? `${wann(x, tag)} (${schicht(e)}) ${n === 1 ? "ist" : "sind"} noch ${zahlWort(n, "Punkt", "Punkte")} offen.` : `${wann(x, tag)} (${schicht(e)}) fehlt dir nichts, soweit eingetragen.`, zeilen, { ziel: HEUTE, grenze });
     },
+  },
+  "ma-f11": {
+    titel: "Meine Bestätigungen", quelle: "Mein Wochenplan und meine Antworten", braucht: ["plan"],
+    leser(x) {
+      const l = ort(x, kommende(x)).map((e) => ({ e, st: bestaetigungsStand(e) }));
+      if (!l.length) return satz("Es ist keine kommende Schicht für dich geplant.", [], { ziel: PLAN });
+      if (l.every((y) => y.st === null)) return nichtGelesen("Meine Bestätigungen", "Für deine kommenden Schichten ist keine Antwort lesbar. Das heißt nicht, dass nichts offen ist.", PLAN);
+      const offen = l.filter((y) => y.st === false).map((y) => y.e);
+      return satz(offen.length ? `Du musst noch ${zahlWort(offen.length, "Schicht", "Schichten")} bestätigen.` : "Alle deine kommenden Schichten sind bestätigt.", offen.map((e) => ({ text: `${tagWort(e.iso)}: ${schicht(e)}`, ziel: zielTag(e) })), { ziel: PLAN });
+    },
+  },
+  "ma-f12": {
+    titel: "Meine Tankbelege", quelle: "Kraftstoff", braucht: [],
+    leser: () => nichtGelesen("Meine Tankbelege", "Das liest Josan hier noch nicht. Das heißt nicht, dass kein Beleg fehlt: sieh bei deinen Tankanfragen nach.", HEUTE),
   },
   "ma-f4": {
     titel: "Zum Unterschreiben", quelle: "Meine Mappe (Zur Unterschrift)", braucht: ["plan"],

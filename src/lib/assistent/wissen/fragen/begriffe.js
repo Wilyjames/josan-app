@@ -146,6 +146,7 @@ export const BEGRIFFE = Object.freeze({
   kette: "=kette =ketten chaine =chain =chains zincir lancuch =lant lanturi =ketten zincirler lancuchy =chaines",
   laeuft: "=lauft =laufen =cours en_cours =running =run =suruyor =devam trwaj =biegn in_curs deruleaz ruleaz laufende isliyor dzialaj tourn =runs",
   // --- Qualität
+  gefahr: "gefahr =risiko danger =risk zagrozen tehlike pericol",
   baustellen: "=baustellen =chantiers =sites =santiye =santiyeler =santiyemiz =budow =budowy =santiere",
   bestand: "haben_wir gibt_es insgesamt beschaftig angestellt avons_nous y_a_t_il do_we_have are_there var_mi =var =mamy =jest =avem =sunt im_betrieb",
   belegt: "=belegt =belegte =belegten occupe =occupied =dolu zajet =ocupat =ocupate",
@@ -206,7 +207,7 @@ export const MUSTER = Object.freeze({
   "plan-f7": ["schicht unvollst !material !istzeit", "plan unvollst", "schicht nicht unvollst", "schicht fehlt unvollst", "schicht nicht treffpunkt", "schicht fehlt treffpunkt"],
   "plan-f8": ["wieviel person abwesend !posten !ln !beleg !dokument !material", "wer abwesend", "wer kommt nicht woche", "wer abwesend woche", "wer urlaub woche"],
   "plan-f9": ["wieviel nacht", "wieviel nacht monat", "nacht person monat", "nacht person"],
-  "plan-f11": ["wieviel baustellen woche !wer !bett !haus !stunden !person !posten !schicht !ln !fahrzeug !material !tank !nacht !abweichung !rechnung !beleg !fehlt !nicht !offen", "wieviel baustellen bestand !bett !haus !stunden !person !posten !schicht !ln !fahrzeug !material !abweichung !rechnung", "wieviel stunden woche soll !meine !istzeit !unterplan !kunde !person !fehlt !bestaetigt"],
+  "plan-f11": ["wieviel baustellen woche !wer !bett !haus !stunden !person !posten !schicht !ln !fahrzeug !material !tank !nacht !abweichung !rechnung !beleg !fehlt !nicht !offen", "wieviel baustellen bestand !bett !haus !stunden !person !posten !schicht !ln !fahrzeug !material !abweichung !rechnung", "wieviel stunden gefahr", "wieviel stunden woche soll !meine !istzeit !unterplan !kunde !person !fehlt !bestaetigt"],
   "plan-f10": ["geaendert plan !nicht !gelesen !fahrt", "geaendert plan gestern", "wer geaendert plan !gelesen !nicht"],
   // Personen & Verwaltung
   "pers-f1": ["nachweis ablauf !fuehrerschein !tuev", "schulung ablauf nachweis", "dokument ablauf", "wer ablauf !fuehrerschein !tuev !tank !beleg"],
@@ -265,7 +266,7 @@ export const MUSTER = Object.freeze({
   "unt-f6": ["letzter aufenthalt", "aufenthalt beachten", "frueher haus", "letzter haus", "letzter haus beachten"],
   // Fahrgemeinschaft
   "fg-f1": ["wer faehrt vonwo", "wer faehrt morgen !fahrzeug", "wer fahrt vonwo", "wer faehrt !fahrzeug !platz !mitmir", "fahrt wasda", "fahrt wann", "fahrt heute !geaendert !nicht", "fahrt morgen !geaendert !nicht", "fahrt woche !geaendert !nicht !kilometer !spart", "fahrgemeinschaft !nicht !geaendert !zupruefen !spart !kilometer !platz", "wann faehrt fahrzeug", "faehrt fahrzeug morgen wann"],
-  "fg-f2": ["wer morgen platz nicht", "wer platz nicht", "wer platz fahrzeug nicht", "wer nicht fahrzeug morgen", "wer nicht fahrzeug !frei !faehrt", "wer kommt nicht morgen", "wer platz !frei", "wer nicht fahrt !geaendert !zupruefen !gelesen !fahrzeug"],
+  "fg-f2": ["schicht nicht fahrt !geaendert !gelesen !zupruefen", "wer morgen platz nicht", "wer platz nicht", "wer platz fahrzeug nicht", "wer nicht fahrzeug morgen", "wer nicht fahrzeug !frei !faehrt", "wer kommt nicht morgen", "wer platz !frei", "wer nicht fahrt !geaendert !zupruefen !gelesen !fahrzeug"],
   "fg-f3": ["fahrt geaendert", "fahrt zupruefen geaendert", "fahrt zupruefen geaendert plan", "fahrt geaendert plan"],
   "fg-f4": ["kilometer spart", "spart fahrt", "spart wieviel faehrt"],
   // Wirtschaft
@@ -316,7 +317,9 @@ export const MUSTER = Object.freeze({
   // Mitarbeiter
   "ma-f1": ["schicht meine heute", "schicht !bestaetigt !fehlt !nacht", "meine heute arbeitet", "meine arbeitet", "meine morgen arbeitet", "wann meine arbeitet", "wann meine anfang", "wo meine morgen !haus !wohnt !bett", "wo meine heute !haus !wohnt !bett", "wo arbeitet"],
   "ma-f2": ["treffpunkt", "treffpunkt meine morgen", "treffpunkt wo meine morgen"],
-  "ma-f3": ["fehlt morgen !unterschreiben", "fehlt meine !unterschreiben", "fehlt schicht", "braucht morgen", "komplett morgen", "meine morgen fehlt"],
+  "ma-f3": ["fehlt morgen !unterschreiben !beleg !tank", "fehlt meine !unterschreiben !beleg !tank", "fehlt schicht", "braucht morgen", "komplett morgen", "meine morgen fehlt"],
+  "ma-f11": ["bestaetigt meine !wiemache", "nicht bestaetigt !wiemache", "schicht bestaetigt !wiemache", "bestaetigt offen !wiemache", "bestaetigt braucht !wiemache"],
+  "ma-f12": ["beleg fehlt !wiemache", "beleg meine !wiemache", "tank beleg !wiemache", "wer schuldet beleg !wiemache"],
   "ma-f4": ["unterschreiben meine", "unterschreiben"],
   "ma-f5": ["wieviel stunden !wiemache", "stunden meine !wiemache", "stunden monat !wiemache", "stunden meine monat !wiemache", "wieviel arbeitet", "wieviel meine arbeitet monat"],
   "ma-f6": ["urlaub wieviel !wiemache", "urlaub rest !wiemache", "urlaub meine rest !wiemache"],

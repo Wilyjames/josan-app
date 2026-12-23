@@ -3,7 +3,7 @@
 // motif). À droite mes questions : ouverte depuis quand, chez qui, qui a répondu ; une question ouverte se retire.
 import { useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
-import { profilWort } from "../../../lib/assistent/staffelstab.js";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { profilWort } from "../../../lib/assistent/staffelstab.js";
 import { josanRelaisBeantworten, josanRelaisZurueckziehen, RELAIS_AUSGANG } from "../relaisRepository.js";
 import "./relaisVoll.css";
 
@@ -20,7 +20,7 @@ function Offen({ x, onGehZu, antworten }) {
   const los = async (ausgang) => {
     if (laeuft) return;
     setLaeuft(true); setFehler(null);
-    try { const r = await antworten(x.id, text, { ausgang }); if (!r.gesendet) setFehler({ art: "schon", text: r.schon }); } catch (e) { setFehler({ art: "fehler", text: e.message }); } finally { setLaeuft(false); }
+    try { const r = await antworten(x.id, text, { ausgang }); if (!r.gesendet) setFehler({ art: "schon", text: r.schon }); } catch (e) { setFehler({ art: "fehler", text: fehlerKlartext(e) }); } finally { setLaeuft(false); }
   };
   return (
     <li className="rlv-zeile" data-anker="lage.relais.wartet" data-relais={x.id}>
@@ -42,7 +42,7 @@ function Offen({ x, onGehZu, antworten }) {
 function Meine({ x, zurueck }) {
   const [laeuft, setLaeuft] = useState(false); const [fehler, setFehler] = useState(null);
   const ab = x.frueher || [];
-  const weg = async () => { if (laeuft) return; setLaeuft(true); setFehler(null); try { await zurueck(x.id); } catch (e) { setFehler(e.message); } finally { setLaeuft(false); } };
+  const weg = async () => { if (laeuft) return; setLaeuft(true); setFehler(null); try { await zurueck(x.id); } catch (e) { setFehler(fehlerKlartext(e)); } finally { setLaeuft(false); } };
   return (
     <li className="rlv-zeile" data-anker="lage.relais.meine" data-relais={x.id} data-stand={x.beantwortet_am ? x.ausgang : "offen"}>
       <span className="rlv-frage">{x.frage}</span>

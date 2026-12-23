@@ -5,6 +5,7 @@ import { fragenStellen, frageAntworten } from "../index.js";
 import { GLOSSAR_MA, MITARBEITER } from "../leser/mitarbeiter.js";
 import { stundenModule, stundenRechner } from "../../../../../modules/assistent/wissen/fragen-quellen/mitarbeiter.js";
 import { welt as W, wochen } from "./welt.js";
+import { setBestaetigungsTor } from "../../../../woche.js";
 import { mappe, quellen } from "./welt-mitarbeiter.js";
 
 const ich = { drole: null, person: { name: "Max Muster", maId: "m1" } };
@@ -21,6 +22,14 @@ describe("S1-FRAGEN · Mitarbeiter", () => {
     expect(text(frag("Was ist heute meine Schicht?"))).not.toMatch(/Ben|Anna/); expect(frag("Was ist heute meine Schicht?").antwort.ziel).toMatchObject({ tab: "plan", weekTag: "KW51", tag: 2 });
     const w = welt(); w.jetzt = "2026-12-18T05:00:00"; w.fragen = {}; expect(frag("Was ist heute meine Schicht?", ich, w).antwort.kopf).toBe("Deine Nachtschicht läuft noch bis 06:00 Uhr: Gleis Beispiel.");
     const leer = { ...welt(), maWochen: wochen().slice(0, 1) }; expect(frag("Was ist heute meine Schicht?", ich, leer).antwort.gemessen).toBe(false);
+  });
+  it("ma-f11: was ich noch bestätigen muss, nur meine kommenden Schichten; ohne Antwortstand keine Null", () => {
+    setBestaetigungsTor(null); expect(frag("Was muss ich noch bestätigen?").antwort.gemessen).toBe(false);
+    setBestaetigungsTor({ ab: "2026-01-01", conf: {}, conf2: {} });
+    try { const e = frag("Was muss ich noch bestätigen?"); expect(e.antwort.kopf).toMatch(/^Du musst noch \d+ Schichten bestätigen\.$/); expect(text(e)).not.toMatch(/Ben|Anna/); expect(e.antwort.zeilen[0].text).toContain("16.12.2026"); } finally { setBestaetigungsTor(null); }
+  });
+  it("ma-f12: fehlende Belege, nie „fehlt dir nichts“, solange sie nicht gelesen sind", () => {
+    for (const t of ["Welche Belege fehlen von mir?", "Welche Tankbelege fehlen von mir?"]) { const e = frag(t); expect([t, e.frageStand.id, e.antwort.gemessen]).toEqual([t, "ma-f12", false]); expect(text(e)).toContain("nicht gelesen"); }
   });
   it("ma-f2: der Treffpunkt der nächsten Schicht, mit der Abfahrt; fehlend wird gesagt", () => {
     const e = frag("Wo ist der Treffpunkt?"); expect(e.antwort.kopf).toBe("Heute ist der Treffpunkt: Tor Nord."); expect(text(e)).toContain("Parkplatz Süd, 05:00 Uhr");

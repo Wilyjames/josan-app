@@ -52,6 +52,25 @@ describe("die Reihenfolge und die Fälle", () => {
   it("was weit weg ist, kommt danach und bleibt gezählt", () => { const r = el(); expect(r.danach.map((e) => e.id)).toEqual(["t5", "nachweis_laeuft_ab:p8"]); expect(r.danach[0].warumDu).toBe("Du vertrittst heute Projektmanager."); });
 });
 
+// C4-ABNAHME-3, 23.12. : un Schritt disait « Deine Aufgabe » à des profils qui ne le portent pas ; la même facture manquante prenait trois des cinq places.
+describe("was man trägt und was man nur mitsieht", () => {
+  const schritt = { id: "netz:funktion_folge:fahrzeug_schaden:bus_x#2", regel: "kette_schritt_wartet", schwere: "info", text: "Fahrzeugausfall in der Einsatzplanung berücksichtigen", ursache: "Panne mit einem Fahrzeug (Ergänzung zur Kette) · Schritt 2/7", frist: "2030-01-09" };
+  const re = (i) => ({ id: `rechnung_fehlt:w|${i}`, regel: "rechnung_fehlt", schwere: "orange", text: "Rechnung fehlt", baustelle: `Musterort ${i}`, tag: "2030-01-09", frist: `2030-01-${11 + i}`, anzahl: 1 });
+  const lauf = (profil, dran, faelle = [schritt], v = {}) => wasLiegtBei({ profil, jetzt, teile: { FILES: { [profil]: { faelle } }, FAELLE: { faelle: [], nichtGelesen: [] }, DRAN: dran === null ? null : { vorgaenge: [{ id: "funktion_folge:fahrzeug_schaden:bus_x", art: "ablauf", rolle: dran, dran, fuer: null, ...v }], vertretung: {}, nichtGelesen: [] } } });
+  it("ein Schritt ist nur bei dem „Deine Aufgabe“, der ihn trägt, wie auf dem Schirm Abläufe; der Ablauf wird genannt", () => {
+    expect(lauf("einsatzleiter", "einsatzleiter").vorn[0]).toMatchObject({ warumDu: "Deine Aufgabe als Einsatzleitung.", folge: "Der Ablauf bleibt bei dir stehen.", wo: "Panne mit einem Fahrzeug", meins: true });
+    for (const p of ["material", "fuhrpark", "statistiker"]) expect(lauf(p, "einsatzleiter").vorn[0]).toMatchObject({ warumDu: `Zuständig ist Einsatzleitung. Du siehst es als ${DROLE_LABEL[p]}.`, folge: "Der Ablauf wartet auf Einsatzleitung.", meins: false });
+    expect(lauf("fuhrpark", "fuhrpark", [schritt], { rolle: "einsatzleiter", fuer: "einsatzleiter" }).vorn[0]).toMatchObject({ warumDu: "Du vertrittst heute Einsatzleitung.", meins: true });
+  });
+  it("ist der Träger nicht gelesen, wird er nicht geraten", () => { for (const d of [null, ""]) expect(lauf("material", d).vorn[0]).toMatchObject({ warumDu: "Wer dran ist: nicht gelesen.", folge: "Der Ablauf geht nicht weiter." }); });
+  it("sechs fremde Rechnungen nehmen einen Platz, die ganze Liste und die Zahlen bleiben; wer sie trägt, sieht sie einzeln", () => {
+    const l = [0, 1, 2, 3, 4, 5].map(re), r = lauf("lohn", "einsatzleiter", l), eigen = lauf("lnb", "einsatzleiter", l);
+    expect(r.vorn.length).toBe(1); expect(r.vorn[0]).toMatchObject({ was: "Fehlende Rechnungen: 6", wo: "Musterort 0 und 5 weitere Stellen", anzahl: 6, meins: false }); expect(r.vorn[0].ids.length).toBe(6);
+    expect(r.eintraege.map((e) => e.anzahl)).toEqual([1, 1, 1, 1, 1, 1]); expect(r.eintraege[0].ids.length).toBe(1); expect(r.zahlen.offen).toBe(6);
+    expect(eigen.vorn.length).toBeGreaterThan(1); expect(eigen.vorn.every((e) => e.anzahl === 1 && e.meins)).toBe(true);
+  });
+});
+
 describe("die Direktion und der Stand", () => {
   const T = { ...teile, FILES: { chefin: { faelle: teile.FILES.fuhrpark.faelle } } }, gf = (t = T) => wasLiegtBei({ profil: "chefin", teile: t, jetzt });
   it("Eilig bei anderen steht für sich, nicht unter den eigenen, und nichts steht zweimal", () => {
