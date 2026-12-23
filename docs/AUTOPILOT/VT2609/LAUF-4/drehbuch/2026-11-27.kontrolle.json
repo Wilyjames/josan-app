@@ -8503,7 +8503,8 @@
     "NOTIFICATION",
     "MISSING REASON",
     "WRONG ACTOR",
-    "IDEMPOTENCE"
+    "IDEMPOTENCE",
+    "RÜCKWEG"
    ],
    "pruefungen": [
     {
@@ -8571,6 +8572,15 @@
      "bedeutung": "Die Kennung wird beim Schreiben NEU erzeugt (uid(), randomUUID, Date.now()): ein zweiter Aufruf landet nie an derselben Stelle und legt ein Duplikat an",
      "ergebnis": "ok",
      "erwartung": "I2 nuancé par la source : l'id est neuf à chaque appel (uid(), l.55), mais la répétition qui porte la même clientRequestId rend la Mehrleistung déjà déclarée (l.53-54, schonVorhanden l.58) ; sans clientRequestId, chaque appel ajoute une Mehrleistung"
+    },
+    {
+     "porte": "nachtragTerrainRepository.mehrleistungMelden",
+     "kontrolle": "RÜCKWEG",
+     "stand": "rot",
+     "grund": "R1",
+     "bedeutung": "Kein symmetrisches Tor in diesem Repository: was das Tor setzt, lässt sich nicht zurücknehmen",
+     "ergebnis": "ok",
+     "erwartung": "R1 : aucune porte ne retire une Mehrleistung déclarée ; sa seule suite est sa reprise dans un Nachtrag par le Projektmanager (mehrleistungUebernehmen, l.67), qui n'est pas un retour"
     }
    ],
    "deckt": [
@@ -8581,6 +8591,7 @@
     "kontrolle:nachtragTerrainRepository.mehrleistungMelden|MISSING REASON",
     "kontrolle:nachtragTerrainRepository.mehrleistungMelden|WRONG ACTOR",
     "kontrolle:nachtragTerrainRepository.mehrleistungMelden|IDEMPOTENCE",
+    "kontrolle:nachtragTerrainRepository.mehrleistungMelden|RÜCKWEG",
     "tor:nachtragTerrainRepository.mehrleistungMelden"
    ],
    "banc": {

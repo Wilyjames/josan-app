@@ -177,11 +177,13 @@ describe("concept 10.5 · ④ gardes", () => {
       ['e&&["mail_versand","ms_versand","mail_unklar"].includes(e.grund)?"err":"warn"', '"warn"'],   // P6, les mêmes
       ['lnRecMitInhalt, lnSchichtBeendet } from', 'lnRecMitInhalt } from'],   // S5-LAGE 7827dea1bdf → e80f86c92b1 (l'import à part, dans LN_APP)
       ['onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}))}', 'onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}'],   // A5 lot 3 2c55740f8b4 → lot 6 71a14393ef4 (l'appel complet est dans A5_APP)
-      ['if(!automatik||nurLesen||!week||!week.tag||best.laedt)return;', 'if(nurLesen||!week||!week.tag||best.laedt)return;if(!automatik)return;'],   // C4-ABNAHME-3 83d8378b484 → 3d8cdf88660 : la même garde, déplacée ; l'écriture finale est dans vorAutomatik
+      ['color:#76828F;line-height:1.5}@media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{paddi', 'color:#76828F;line-height:1.5}@media print{body{paddi'],   // A6 druck-pdf 2a6e49d6d59 → 437c82053b0 (la Lohnabrechnung reste celle d'hier)
+      [' import ErledigtWaechter from "../modules/notifications/components/ErledigtWaechter.jsx"; import { glockenErledigt } from "../modules/notifications/erledigtSieben1223.js"; import { luAn', ' import { luAn'],   // A5 lot 12 01c36446730 → lot 13 ae4fe4fc165 (l'import final est dans A5_APP)
+      ['else if(z.view==="ln"&&z.unteransicht)setLnZiel({key:"",weekTag:z.weekTag||null,unteransicht:z.unteransicht,t:Date.now()});', ''],   // A2 lot 12 26edf5c1cde → lot 20 99ecc0dce49 (l'écriture finale est dans A2_APP)
     ];
     for (const [neu] of ZWISCHEN) expect(git("show", "HEAD:src/legacy/App.jsx").includes(neu), `écriture provisoire encore dans la tête : ${neu.slice(0, 60)}`).toBe(false);
     const ohneZwischen = (q) => ZWISCHEN.reduce((s, [neu, alt]) => { const x = s.split(neu); if (x.length > 2) throw new Error(`écriture provisoire trouvée ${x.length - 1} fois : ${neu.slice(0, 60)}`); return x.join(alt); }, q);
-    const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = ohneP7Vorhandene(A, ohneZwischen(git("show", `${rev}:${A}`))).replace(HAND_ERST, () => HAND_APP.auf);   // P7-LOHN 23.12 : sa liste fermée, à part
+    const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = ohneP7Vorhandene(A, automatikHeute(ohneZwischen(git("show", `${rev}:${A}`)))).replace(HAND_ERST, () => HAND_APP.auf);   // P7-LOHN 23.12 : sa liste fermée, à part
      
       return ohneReiterEmoji(t.includes(PARCOURS_KOMPLEMENTE[A][0][0]) ? vorParcours(A, t, { p7: false }) : t, A); };
     // 22.12 (K8, planspiel:ville_terrain_1222, AUS : DeinStandKette ne lit pas `offen`) : LE complément de MaHeute.jsx, mot pour mot ; un autre mot → l'écart reste.

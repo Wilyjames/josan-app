@@ -152,14 +152,13 @@ const SPAETER = [
   "const absage = (absageZurueckAn() || erledigtSiebenAn()) && istAbsageN",
   "if (r.ok) { maNachrichtWeg([m]); problemGlockeWeg(m); }"
 ];
-const MEHR = {"src/modules/maTeamB1/TeamFil.jsx": 12, "src/modules/maTeamB1/DispoFaden.jsx": 2};   // lignes ajoutées par ces lots
 describe("④ AUS à l'octet · forme des fichiers touchés (lot 2)", () => {
   it("même nombre de lignes qu'à b1eebe51f3 ; chaque ligne changée porte la clé", () => {
     try { execFileSync("git", ["cat-file", "-e", BASIS], { cwd: WURZEL, stdio: "ignore" }); } catch { return; }
     for (const d of DATEIEN) {
       const alt = execFileSync("git", ["show", `${BASIS}:${d}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 64 << 20 }).split("\n");
       const neu = vorGewollt(d, fs.readFileSync(path.join(WURZEL, d), "utf8")).split("\n");
-      expect(neu.length, d).toBe(alt.length + (MEHR[d] || 0));
+      expect(neu.length, d).toBe(alt.length);
       const anders = neu.filter((z) => !alt.includes(z) && !MA_TELEFON.test(z));   // 23.12 : une ligne déplacée n'est pas une ligne changée
       expect(anders.length, d).toBeGreaterThan(0);
       for (const z of anders) expect(/dossierAudit|dossier_audit|gefallen|Gefallen/.test(z) || SRV1_TEAM_ZEILEN.includes(z) || MA3_FADEN_ZEILEN.includes(z) || MA_TELEFON_SENDEN.includes(z) || SPAETER.some((x) => z.trim().startsWith(x)), `${d} : ${z.slice(0, 120)}`).toBe(true);
