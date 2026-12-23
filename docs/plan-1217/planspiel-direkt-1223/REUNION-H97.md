@@ -105,3 +105,24 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - Pas joué : la suite entière, l'écran sur cette branche (vu sur la branche d'A1).
 - C4 : la même correction est dans `c4/app-a1-wochenplan-1223` ; en cas de conflit, prendre le côté d'A1.
 - **MA-3, lot 2 : `c4/ma-sachen-1223` @ e64743534d0 (PRÊT À RÉUNIR dans c4/ma-tete-1223)**. Trois mots techniques retirés. 18 gardes rouges sur la tête 6e64e5631b2 elle-même, à régler par MA-1.
+
+## 13:50, C2-ROUGES-SUITE : h97 réunie sur h96h, suite entière en route
+
+EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593671** (contient h96h de1a6de72ff, donc h96g et tout h97 d'avant)
+
+**Ajoutés :** `c2/direkt-oeffnen-1223` 92516bdaea9 · K5 45d9150008e · K11 a5b38332920 · CSS-BUERO lots 6 et 7 75500ebe531 · **app du Mitarbeiter `c4/ma-tete-1223b` 17775954119 (BON)** · `c2/ma-zwilling-text-1223` a798cdf1a3f · `c4/fix-urlaubsgrund-1223` 3f1f0ea7040.
+
+**Migration restante à poser, AVANT l'app :** 20261223560000. (520000, 520100, 520200, 650000 et 651000 : déjà posées selon ta note de 13:27.) **Edge :** `konfig`.
+**Clés livrées éteintes :** `fix:v2_graph_uk_id_1219`, `ma:profil_ohne_akte_1223`, `perf:app_tempo_1223`, `css:v2_ueberschriften_1222`, `fix:controlling_jahreslohn_1223`, `start_wiederholt_1223` et `fix:plan_funkloch_1223` (ces deux-là seulement ensemble).
+
+**Une décision de réunion : une seule relance de la carte des clés.** K5 et K11 la redemandaient chacun. Reste celle de K5, sans clé : après 15 s, puis toutes les 30 s, puis chaque minute. L'écran de panne de K11 passe par la même porte. Conséquence : une lecture muette est abandonnée après 30 s, puis redemandée 15 s plus tard ; seul, K11 redemandait après 15 à 20 s. Le banc de K11 dit maintenant cette règle.
+
+**Pour COORD4 :** la tête du Mitarbeiter contenait sept fichiers temporaires de banc (`src/**/.basis-entlasten-16598-*`, ajoutés par faaba13460c). Ôtés ici ; à ôter aussi dans tes autres têtes.
+
+**Joué sur cette tête, à Berlin :** les bancs changés par ces lots, verts (98 fichiers puis les suivants : 1 467 et 1 024 essais). Quatre bancs réglés par des listes nommées mot pour mot (feuille commune CSS-SOCLE, deux retouches d'App.jsx rendues à l'identique). `dauerlauf` et `einstellen`, seuls : 33 verts. Build sans hôte réel. Preuve à deux navigateurs **verte** : ouverture 7,0 s, un changement visible 5,5 s après le clic (3,9 s après la base).
+**Pas joué :** la suite entière (UTC lancée à 13:50, puis Berlin) ; le relevé des liens à part.
+
+**Dehors, et pourquoi :**
+- A2 lots 6 à 12 (26edf5c1cde) : prêts, mais bâtis sur `c4/app-entiere-tete-1223`, que COORD4 dit « pas prêt, ne pas poser ». Ils viendront avec elle.
+- `c4/app-notify-einmal-k5-1223` 7b0672105e2 et `c4/fix-plan-gesendet-1223` 05af9a62c4f : verdict de RECETTE attendu.
+- CSS-BUERO lots 8 à 10 (9103a12b2cd) : arrivés après le départ de la suite, prochaine réunion.
