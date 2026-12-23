@@ -9,7 +9,7 @@ import { sucheVon, zeigen } from "./zeigen.js";
 import "./stil.css";
 
 // une adresse avec un Kasten ou un ancrage : l'app s'y pose elle-même ; `such` : la carte connaît l'objet, c'est lui qui vient sous les yeux
-const hin = (oeffnen, x, mote) => { const r = oeffnen(x.ziel, x), such = x.such || [], selbst = !such.length && !!(x.ziel && (x.ziel.anker || /\/kasten-/.test(x.ziel.pfad || ""))); zeigen(selbst ? [] : mote, { anker: selbst, such }); return r; };
+const hin = (oeffnen, x, mote) => { const r = oeffnen(x.ziel, x), such = x.such || [], anker = (x.ziel && x.ziel.anker) || null, selbst = !such.length && /\/kasten-/.test((x.ziel && x.ziel.pfad) || ""); zeigen(selbst ? [] : mote, { anker: selbst, such, sonst: anker ? [anker] : [] }); return r; };
 export const Zn = ({ children, ...p }) => <section className="zn" {...p}>{children}</section>;
 export const ZnTitel = ({ children }) => <h2 className="zn-titel">{children}</h2>;
 export const ZnAbschnitt = ({ titel, neben = null, children, ...p }) => <div className="zn-abschnitt" {...p}><h3>{titel}{neben ? <small>{neben}</small> : null}</h3>{children}</div>;

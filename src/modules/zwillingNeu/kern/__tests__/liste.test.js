@@ -183,6 +183,7 @@ describe("gesehen in der montierten App (23.12.)", () => {
     expect(e("tausch_offen:t-1").such).toEqual(["antrag:t-1"]); expect(e("tausch_offen:gesamt").such).toEqual([]);
     expect(e("abwesenheit_offen:gesamt")).toMatchObject({ such: ["einsatzleiter-antr-krank-decider"], person: null, wo: null }); expect(e("abwesenheit_offen:gesamt").ziel.pfad).toBe("/antr");
     expect(l.gruppen.find((g) => g.regel === "tausch_offen").such).toEqual(["antrag:t-1", "antrag:t-2"]); expect(zielVon({ regel: "abwesenheit_offen" }, "unterkunft").pfad).toBe("/abwesenheiten");
+    expect(liste([f("kraftstoff_offen", { id: "kraftstoff_offen:gesamt", anzahl: 3 })]).eintraege[0].such).toEqual(["kraftstoff.anfrage.wartet"]);
     const fall = wasLiegtBei({ profil: "verwaltung", jetzt, teile: { FAELLE: [{ id: "antrag-offen", sorte: "Antrag offen", titel: "Abwesenheit ohne Antwort", objekt: "abwesenheit:u-7", person: "P-1 Probe", zustaendig: "verwaltung", zustand: "offen", gesten: [{ name: "Abwesenheit entscheiden", ziel: "/?ort=%2Fabwesenheiten" }] }] } }), x = [...fall.eintraege, ...fall.danach].find((y) => y.id === "antrag-offen"); expect(x).toMatchObject({ such: ["antrag:u-7"], geste: "Abwesenheit entscheiden", ziel: { pfad: "/antr" } });
   });
   it("Geld hat keine Abfahrt: eine Rechnung von heute steht nicht vor einer Zusage für morgen und hat keine Frist heute", () => {
