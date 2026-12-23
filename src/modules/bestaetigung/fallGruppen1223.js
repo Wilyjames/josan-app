@@ -14,3 +14,8 @@ export function fallGruppen(faelle) {
   }
   return aus;
 }
+/** Le compte de l'en-tête = ce que la liste montre : « 4 » lignes, ou « 1 · 4 Schichten » quand des jours sont réunis. */
+export function fallZahl(faelle, tt = (x) => x) {
+  const n = (faelle || []).length, g = fallGruppen(faelle).length;
+  return g === n ? String(n) : `${g} · ${n} ${tt("Schichten")}`;
+}

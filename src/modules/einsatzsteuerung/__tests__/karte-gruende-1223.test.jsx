@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { confTitel, lueckenWort, warnGruende, warnTitel, warnWort } from "../karteGruende1223.js";
 import { arbzgSchluessel } from "../../../lib/format.js";
-import { fallGruppen } from "../../bestaetigung/fallGruppen1223.js";
+import { fallGruppen, fallZahl } from "../../bestaetigung/fallGruppen1223.js";
 import { abwesenheitFallText } from "../../bestaetigung/absenz.js";
 import { risikoBild } from "../../zwillingRegler/verhalten/bestaetigungRisiko.js";
 
@@ -33,6 +33,8 @@ describe("Bestätigungen : une cause, une ligne ; ce qui est passé ne se sauve 
     expect(g.map((x) => x.faelle.length)).toEqual([4, 1, 1, 1]);
     expect(g[0].tage).toEqual(["22.12.", "23.12.", "24.12.", "25.12."]);
     expect(g.flatMap((x) => x.faelle)).toHaveLength(7);
+    expect(fallZahl([f(1), f(2)])).toBe("1 · 2 Schichten");
+    expect(fallZahl([f(1)])).toBe("1");
   });
   it("les Schichten commencées sortent du compte et sont dites", () => {
     const e = (tag, von) => ({ id: `e${tag}`, tag, von, uhrzeit: `${von}-23:00` });
