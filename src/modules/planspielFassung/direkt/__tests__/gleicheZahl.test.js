@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest'
 import { gleicheZahlen } from '../pruefung/gleicheZahl.js'
 
-const jetzt = 1000 * 60000, seg = (t, bis, offen) => ({ schichtId: `w|0|${t}`, segment: { bis }, minutenOffen: offen })
+const jetzt = 1000 * 60000, seg = (t, bis, offen) => ({ schichtId: `w|0|${t}`, segment: { von: bis - 480, bis }, minutenOffen: offen })
 const sch = (t, x = {}) => ({ id: `schicht:0-${t}`, art: 'schicht', zustand: 'ok', weg: [{ zustand: 'ja' }], bedingungen: [], ...x })
 const WELT = () => ({
   BAU: { 'profil/einsatzleiter': { m: { objekte: [sch(0), sch(1, { zustand: 'blockiert', bedingungen: [{ id: 'fahrt', zustand: 'offen' }] }), sch(2, { weg: [{ zustand: 'entfaellt' }] })] } }, wochenplan: { m: { objekte: [sch(1, { zustand: 'blockiert' })] } }, fahrgemeinschaft: { m: { objekte: [{ id: 'ohnefahrt:x' }, { id: 'selbstfahrt:x' }] } } },
@@ -21,6 +21,11 @@ describe('un même chiffre, plusieurs voix', () => {
     const fehler = [['woche.schichten', (w) => { w.STUNDEOUT.woche52.schichten = 3 }], ['nachgewiesen.stunden', (w) => { w.D2.sh.b[4].j[1] = 15 }], ['gefaehrdet.schichten', (w) => { w.BAU.wochenplan.m.objekte = [] }], ['gefaehrdet.stunden', (w) => { w.D1.h.wochenplan.a = 'Nein: … (90 Std.).' }], ['fahrt.fehlt', (w) => { w.D2.pr.l.fg.z[0][1] = '46 Schichten' }]]
     for (const [id, tun] of fehler) { const w = WELT(); tun(w); expect([id, Object.values(laufen(w)).filter((z) => z.stand === 'verschieden').map((z) => z.id)]).toEqual([id, [id]]) }
     expect(laufen(WELT(), { naechste: 23 })['naechste.schichten'].stand).toBe('verschieden')
+  })
+  it('un Leistungsnachweis refusé n’arrête pas une Schicht ; une nuit commencée hier n’attend plus de Fahrt', () => {
+    const w = WELT(); w.BAU.wochenplan.m.objekte.push(sch(3, { zustand: 'blockiert', stufe: 'nachweis' })); expect(laufen(w)['gefaehrdet.schichten'].stand).toBe('gleich')
+    const o = { jetzt: 3000 * 60000 }, fahrt = (von) => { const x = WELT(); x.VORSCHLAG.woche = [{ ...seg(1, 3300, 450), segment: { von, bis: 3300 } }]; return laufen(x, o)['fahrt.fehlt'].stimmen[2][1] }
+    expect([fahrt(2700), fahrt(2900), fahrt(3100)]).toEqual([0, 1, 1])   // minute 2820 = minuit à Berlin
   })
   it('une voix absente vaut null, jamais 0', () => {
     const z = laufen({}, { naechste: null }); for (const x of Object.values(z)) { expect(x.stand).toBe('nicht gelesen'); for (const s of x.stimmen) expect([x.id, s[1]]).toEqual([x.id, null]) }
