@@ -31,7 +31,7 @@ Aushang, Dossier, Schichten depuis la Projektierung : toujours à la main, car i
 **Retour :** enlever la clé, puis les deux inverses (421000, puis 420000). Un Nachtrag déjà créé reste.
 
 ## Tests
-- **Joués, verts :** 84 avec PGlite (UTC), dont le monde entier des migrations et les vraies portes ; 118 autres (Berlin) ; build bon. Avant la fusion de h96d : 1 238 passages verts chez les voisins (Vernetzung, Nachträge, V2, page du direct, gardes des migrations), certains bancs comptés deux fois.
+- **Joués, verts :** 84 avec PGlite (UTC), dont le monde entier des migrations et les vraies portes ; 118 autres (Berlin) ; build bon. Avant la fusion de h96d : 1 742 passages verts (499 + 876 + 164 + 203) chez les voisins (Vernetzung, Nachträge, V2, page du direct, gardes des migrations), certains bancs comptés deux fois.
 - **Rouges déjà là sur la base c8df5beecde, pas de moi :** `nach-vollstaendig` (2, la 20261223120000 manque dans la liste) et `wirkung-v6-pglite` ① (705 contre 700).
 - **Pas joués :** l'app montée avec de vrais clics, staging, la grande série. **Pas de capture** : aucun écran ne change, sauf une phrase, « Keine Berechtigung für diesen Schritt. », si l'on clique sans le droit.
 - Les bancs PGlite sont hors de la suite ordinaire ; je les ai lancés avec une configuration à part, hors du dépôt.
