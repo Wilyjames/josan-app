@@ -78,7 +78,7 @@ nav button.an .ico,.fragen button.an .ico,.bascule button.an .ico{color:var(--mo
 .wahl .kz,.karte .kz,.karte .hinw,.wahl .hinw{border:0;background:none;padding:0}
 
 /* ---- Zustand: ein Punkt und ein Wort, kein farbiger Kasten ---- */
-.chip{padding:0;border:0;background:none;font-size:12.5px;line-height:18px;font-weight:600;gap:var(--a2)}.pkt{width:7px;height:7px}.zchip{padding:0;border:0;background:none;font-size:12.5px;line-height:18px;font-weight:600}
+.chip{padding:0;border:0;background:none;font-size:12.5px;line-height:18px;font-weight:600;gap:var(--a2)}.pkt{width:7px;height:7px}/* Rand unsichtbar, aber da: Die Vorhersage bleibt gestrichelt, auch an ihrem Zeichen */.zchip{padding:0;border:1px solid transparent;background:none;font-size:12.5px;line-height:18px;font-weight:600}
 .hinw{padding:0;border:0;background:none;gap:10px;font-size:12.5px;line-height:18px;color:var(--txt2)}.hinw .ico{width:16px;height:16px;margin-top:1px}
 
 /* ---- Zahl: die Zahl, darunter was sie heißt ---- */
