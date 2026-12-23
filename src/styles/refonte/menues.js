@@ -80,7 +80,7 @@ ${BAND} .zentrale-glied.an::after{content:"";position:absolute;left:12px;right:1
 .shell .main>.mainbar .mainbar-tools.mainbar-tools :is(.mbt,.nbell,.tut-anstoss):not(:focus-visible){border-color:transparent;outline-color:transparent;border-radius:12px;background:transparent;box-shadow:none;transition:background-color var(--me-ruhig),color var(--me-ruhig)}
 .shell .main>.mainbar .mainbar-tools.mainbar-tools :is(.mbt,.nbell,.tut-anstoss):not(:focus-visible):hover{background:var(--me-wahl);color:var(--tinte);transform:none}
 .shell .main>.mainbar .mainbar-tools.mainbar-tools{gap:4px}
-/* ── 8 · la barre de gauche (« .side ») : rien ici. Ordre du Chef, 23.12., 19:20 : la navigation reste comme elle était. ── */
+/* ── 8 · la barre de gauche (.side) : rien ici. Ordre du Chef, 23.12., 19:20 : la navigation reste comme elle était. ── */
 /* ── 9 · dans une fenêtre : un bouton long passe à la ligne entier, une date se met sous son libellé comme les autres champs ── */
 .frage-box>.m-actions{flex-wrap:wrap}
 /* les deux grandes fenêtres du Zwilling : le voile prenait la couleur du texte, donc clair en sombre (leurs sources sont figées par des tests) */
