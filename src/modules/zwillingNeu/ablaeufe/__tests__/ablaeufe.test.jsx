@@ -1,7 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import Ablaeufe from "../Ablaeufe.jsx";
-import { ablaeufeSicht, katalogSuchen, katalogSicht, meinSchritt } from "../sicht.js";
+import { DISPO_ALLOW } from "../../../../lib/roles.js";
+import { gesteFuer, SCHIRM_NAME } from "../gesten.js";
+import { ablaeufeSicht, gruppeVon, katalogSuchen, katalogSicht, meinSchritt } from "../sicht.js";
 import { hoeren } from "../laden.js";
 import { ablaeufeLesen } from "../../../planspiel1215/host/plan1222/ablaeufe/index.js";
 import { katalogHeute } from "../../../planspiel1215/host/plan1222/ablaeufe/katalog700.js";
@@ -14,10 +16,10 @@ const Q = { dossiers: probeDossiers(), kettenDossiers: probeKetten(), netzVerlau
 describe("Abläufe nach dem Planspiel", () => {
   it("même nombre, même étape « jetzt », mêmes noms et même état que la page du Planspiel", () => {
     const { ABLAEUFE } = ablaeufeBauen({ KH: katalogLesbar(katalogHeute()), ABL: ablaeufeLesen(Q, null, O), stufen: null, deckel: null, folgen: [], fahrzeuge: null, profilName: (f) => f, jetzt: Date.parse(`${PROBE_HEUTE}T10:00:00Z`), heute: PROBE_HEUTE, kw: 52, wort: ablaufName });
-    const s = ablaeufeSicht(Q, O);
+    const s = ablaeufeSicht(Q, O), nachId = (l) => [...l].sort((a, b) => (a[0] < b[0] ? -1 : 1));   // l'ordre, lui, est propre à l'écran
     expect(s.zahl).toBe(ABLAEUFE.zahlen.laufend);
-    expect(s.eintraege.map((e) => [e.id, e.jetzt, e.schritt, e.von, e.zustand, e.schritte.map((x) => [x.titel, x.stand === "jetzt"])]))
-      .toEqual(ABLAEUFE.laufend.map((l) => [l.vorgang, l.jetzt, l.schritt, l.von, l.zustand, l.schritte.map((x) => [x.titel, x.stand === "jetzt"])]));
+    expect(nachId(s.eintraege.map((e) => [e.id, e.jetzt, e.schritt, e.von, e.zustand, e.schritte.map((x) => [x.titel, x.stand === "jetzt"])])))
+      .toEqual(nachId(ABLAEUFE.laufend.map((l) => [l.vorgang, l.jetzt, l.schritt, l.von, l.zustand, l.schritte.map((x) => [x.titel, x.stand === "jetzt"])])));
     expect(s.haengt + s.laeuft).toBe(s.zahl);
   });
   it("où, chez qui, depuis quand, ce qui bloque", () => {
@@ -26,6 +28,32 @@ describe("Abläufe nach dem Planspiel", () => {
     expect(e.seit.text).toBe("4 Werktagen (16.12.2026)");
     expect(e.haengt[0]).toMatch(/^Schritt 1 ist fertig\./);
     expect(e.schritte.every((x) => x.wer)).toBe(true);
+  });
+  it("l'ordre : ce qui est à moi, ce qui est bloqué (le plus ancien d'abord), ce qui tourne", () => {
+    const l = ablaeufeSicht(Q, O).eintraege, g = l.map(gruppeVon), h = l.filter((e) => gruppeVon(e) === "haengt").map((e) => (e.seit && e.seit.tag) || "9999");
+    expect(g).toEqual([...g].sort((a, b) => ["mir", "haengt", "laeuft"].indexOf(a) - ["mir", "haengt", "laeuft"].indexOf(b)));
+    expect(new Set(g).size).toBe(3); expect(h).toEqual([...h].sort());
+  });
+  it("tout ce qui est bloqué a un geste ; ce qui tourne n'en montre pas", () => {
+    const l = ablaeufeSicht(Q, { ...O, profil: "chefin", darf: true }).eintraege, g = (id) => l.find((e) => e.id === id).geste;
+    for (const e of l) expect(!!e.geste).toBe(e.beiMir || e.zustand !== "gruen");
+    expect(g("v3")).toMatchObject({ art: "weitergeben" }); expect(g("v4")).toMatchObject({ art: "schirm", schirm: "todosall" });
+    expect(g("v5")).toEqual({ art: "vertretung", text: "Vertretung bestimmen" }); expect(g("k1")).toMatchObject({ text: "Ja geben oder ablehnen", schirm: "lage" });
+  });
+  it("le bouton mène à l'écran du travail ; jamais à la paie, jamais sans droit", () => {
+    const e = { jetzt: "Termin vereinbaren", name: "Fahrzeug: TÜV und Wartung", funktion: "lager_fuhrpark", profile: [], stand: "offen" };
+    expect(gesteFuer(e, "chefin")).toEqual({ art: "schirm", text: "Termin vereinbaren", schirm: "fzwartung", ort: "TÜV & Wartung" });
+    expect(gesteFuer(e, "lnb").art).toBe("detail"); expect(gesteFuer({ ...e, lohn: true }, "chefin").art).toBe("detail");
+    expect(gesteFuer({ ...e, funktion: "personal_lohn", name: "x" }, "chefin").art).toBe("detail");
+    expect(gesteFuer({ ...e, jetzt: "Den ganzen Vorgang mit allen Beteiligten abstimmen" }).text).toBe("TÜV & Wartung öffnen");
+    for (const v of Object.keys(SCHIRM_NAME)) { expect(v).not.toMatch(/lohn/); expect(DISPO_ALLOW.master).toContain(v); }
+  });
+  it("la barre distingue fait, en cours et pas encore donné ; le motif d'un blocage : seulement pour la Leitung", () => {
+    const h = renderToStaticMarkup(<Ablaeufe quellen={Q} heute={PROBE_HEUTE} darf />);
+    for (const s of ["fertig", "jetzt", "wartet", "offen"]) expect(h).toContain(`<i data-s="${s}"`);
+    const D = probeDossiers(); D.ketten.find((x) => x.kette.id === "v4").lage[0].aufgabe.blockGrund = "Werkstatt hat keinen Termin";
+    const v4 = (darf) => ablaeufeSicht({ ...Q, dossiers: D }, { ...O, darf }).eintraege.find((e) => e.id === "v4").haengt.join(" ");
+    expect(v4(true)).toContain("Blockiert: Werkstatt hat keinen Termin."); expect(v4(false)).not.toContain("Werkstatt");
   });
   it("pas lu : jamais 0, jamais « kein Ablauf »", () => {
     const s = ablaeufeSicht({ dossiers: null, kettenDossiers: null }, O);
