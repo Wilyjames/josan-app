@@ -38,5 +38,5 @@ export function unfallLage(liste, heute) {
   if (rest.length) punkte.push(punkt("offen", rest, { gruppe: "woche", bis: "", was: `${wort(rest.length)} gemeldet, noch nicht bearbeitet`, warum: "Niemand hat die Meldung als bearbeitet markiert",
     folge: "Der Eintrag im Verbandbuch bleibt ungeprüft", tun: { text: "Zur Meldung", dran: "Verwaltung oder Lohn", ziel: { id: String(rest[0].id) } }, woher: "aus dem Verbandbuch" }));
   const fertig = da.length - bg.length - rest.length;
-  return { punkte, satz: !da.length ? "Noch kein Arbeitsunfall ist gemeldet." : punkte.length ? `${fertig} von ${da.length} gemeldeten Arbeitsunfällen sind fertig bearbeitet, bei ${da.length - fertig} fehlt noch etwas.` : `Alle ${da.length} gemeldeten Arbeitsunfälle sind fertig bearbeitet.` };
+  return { punkte, satz: !da.length ? "Noch kein Arbeitsunfall ist gemeldet." : punkte.length ? `${fertig} von ${da.length} gemeldeten Arbeitsunfällen ${fertig === 1 ? "ist" : "sind"} fertig bearbeitet, bei ${da.length - fertig} fehlt noch etwas.` : `Alle ${da.length} gemeldeten Arbeitsunfälle sind fertig bearbeitet.` };
 }
