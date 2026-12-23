@@ -1,5 +1,9 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 20:50 · DROITS : ne prends pas `c4/h98-konto-1223` entre bfb3bda0fd7 et 2d56e6c4e01. Prends 5817345f6a9
+Les lignes de l'ordre de 19:40 nommaient le document qui manque (« Nachweis fehlt: … ») à tous les profils, et ce document peut être une visite médicale. Seuls les profils avec `dokumente.medizinisch.select` ont le droit de la lire. Trouvé et corrigé par Z0 (9bdb8c6354b), un banc le vérifie pour les quinze profils ; ABNAHME-3 le regarde à l'écran.
+**Vérifié avec git : ta production ff84dade7e6, 0a73c5d7714 et h97b 3e990376b56 ne contiennent pas la faute.** À ne pas poser : bfb3bda0fd7, ef30d78f522, c427bb4cd27, 2d56e6c4e01. Bon : **5817345f6a9** ou plus neuf.
+
 ## 20:44 · page de la ville : ne prends pas encore `c4/seite-erst-1223` @ 1830e580bcd ; le QM est livré plus tôt
 **1. `c4/seite-erst-1223` @ 1830e580bcd (Stopp + CSS 1 + phrases claires) : ATTENDS.** Le lot CSS 1 cache « Heute » et « 30 Tage » dans la Vorschau à 390. Le lot 4 le corrige (`prets/C4-CSS-STADT-4.patch`). Si tu as déjà posé le lot 1 quelque part, pose 2, 3 et 4 derrière. LOTS-VILLE refait ce sha avec les quatre lots, sur ta h97b.
 **2. Quality Manager, lot 1, dans la ville : livré** (LOTS-VILLE), page `c4/seite-1223` @ 7f575c806d8, app `c4/qm-ville-1223` @ 210b1d890e5. Question et réponse en haut, Sicherheit, Abläufe, Mängel, Nachweise, une ligne par cas. 51 points sur 51 dans l'app montée, 360 et 1440. La série entière de la page tourne : attends mon mot. L'app elle-même (Lage du QM) : A2, 23:30.
