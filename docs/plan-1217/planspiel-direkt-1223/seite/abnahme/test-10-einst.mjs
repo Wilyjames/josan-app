@@ -160,7 +160,7 @@ const gut = await probe('test-10', process.argv[2], async (T) => {
   await T.tu('einstZu', 300); await T.tu('raus', 300);
   // H · Das Geld rechnet mit demselben Betriebswert wie die Einstellungen (Bett-Regel)
   if (await T.js(() => BETR.da && BETR.anders.length > 0)) {
-    await T.tu('profil:gf'); await T.tu('fallId:abgesagt-offenbach'); await T.tu('modus:2'); await T.tu('sim:5'); await T.rechnet();
+    await T.tu('profil:gf'); await T.tu('fallId:~abgesagt'); await T.tu('modus:2'); await T.tu('sim:5'); await T.rechnet();
     const G0 = await T.js(() => ({ r: BETR.bett(), satz: BETR.bettSatz(), t: document.getElementById('tafelR').innerText }));
     T.pruefe('„Was kostet es?“ nennt die Bett-Regel des Standards', G0.r.km === 400 && G0.r.min === 180 && G0.satz.length > 20 && G0.t.includes(G0.satz), G0.satz);
     await T.tu('bApp', 400); await T.tu('sim:5', 300); await T.rechnet();

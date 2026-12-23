@@ -3,20 +3,22 @@
    Haken: zband() und werte() (Funktionen, werden hier umhüllt) · ACT.dstand, ACT.dneu, ACT.dnimm, ACT.dwas · BUEHNE (direkt-bauen.py setzt sie an den Anfang).
    Neues in S braucht nichts: sicht() nimmt alles mit, was sich als Text schreiben lässt. Wer eine STELLE in einer Liste merkt (Person, Baustelle, Ding), trägt sie in STELLEN ein. */
 if (typeof BUEHNE !== 'undefined' && BUEHNE) {
-  const K = DIREKTKERN, ICH = window; let M = BUEHNE.meta(ICH), VOR = null, NEUES = null, WAS = null, FEHL = null, tasten = 0, hellBis = 0, hellZahl = [];
+  const K = DIREKTKERN, ICH = window; let M = BUEHNE.meta(ICH), VOR = null, NEUES = null, WAS = null, FEHL = null, GESUCHT = null, tasten = 0, hellBis = 0, hellZahl = [];
   /* ---------- Stellen in den Listen: über den Namen wiederfinden ---------- */
   const SL = { ma: K.schluessel(MA, m => m.n), bs: K.schluessel(BS, b => b.n), obj: K.schluessel(OBJ, o => o.a + '|' + o.n + '|' + o.u), fakt: K.schluessel(FAKT, f => f.tag + '|' + f.z + '|' + f.l) };
   const WO = {}; for (const k in SL) WO[k] = new Map(SL[k].map((q, i) => [q, i]));
   const raus = (k, i) => (SL[k][+i] == null ? null : SL[k][+i]), rein = (k, s) => (s != null && WO[k].has(s) ? WO[k].get(s) : -1);
   const ortRaus = h => { const m = /^(bs|ma)\.(\d+)$/.exec(h || ''); return m ? m[1] + '=' + raus(m[1], m[2]) : h || ''; }, ortRein = h => { const m = /^(bs|ma)=([^]*)$/.exec(h || ''); if (!m) return h && (O[h] || HAUS[h]) ? h : ''; const i = rein(m[1], m[2]); return i < 0 ? '' : m[1] + '.' + i; };
   const kopie = x => { try { return JSON.parse(JSON.stringify(x)); } catch (e) { return undefined; } };
+  /* Ohne gelesene Fälle ist die Liste leer, aber niemand hat einen Fall erledigt: Das sagt die Seite, und den gesuchten Fall gibt sie an die nächste Lesung weiter. */
+  const ohneFaelle = () => (typeof UNGELESEN !== 'undefined' && UNGELESEN.has('faelle')) || M.ng.some(q => /^Fälle\b/.test(q.was));
   /* ---------- Die Ansicht mitgeben ---------- */
   const NICHT = new Set(['scale', 'ox', 'oy', 'live', 'tour', 'bezug', 'merk', 'fall', 'haus', 'ding', 'karte', 'vf', 'tag', 't', 'ein', 'opt', 'wert', 'schock', 'zi', 'zk', 'fv', 'woche', 'wo']);
   function sicht() {
     const s = {}; for (const k in S) if (!NICHT.has(k)) { const x = kopie(S[k]); if (x !== undefined) s[k] = x; }
     const f = FALLE(S.fall), d = /^(\d+):(\d+)$/.exec(S.ding || ''), rd = S.haus && HAUS[S.haus] ? HAUS[S.haus].r : null, a = document.activeElement;
     const mb = (o, k) => Object.keys(o).map(i => raus(k, i)).filter(q => q != null);
-    return { s, fall: S.fall, fallN: f ? f.karte[0] : '', stufe: f ? stufe() : 0, bei: f ? S.t - stufe() * DAU : 0, jetzt: !!f && stufe() === f.j, haus: ortRaus(S.haus), ding: d && rd && rd[d[1]] && rd[d[1]][3][d[2]] != null ? raus('obj', rd[d[1]][3][d[2]]) : null, karte: S.karte >= 0 ? raus('obj', S.karte) : null,
+    return { s, ...(!f && GESUCHT || { fall: S.fall, fallN: f ? f.karte[0] : '', stufe: f ? stufe() : 0, bei: f ? S.t - stufe() * DAU : 0, jetzt: !!f && stufe() === f.j }), haus: ortRaus(S.haus), ding: d && rd && rd[d[1]] && rd[d[1]][3][d[2]] != null ? raus('obj', rd[d[1]][3][d[2]]) : null, karte: S.karte >= 0 ? raus('obj', S.karte) : null,
       vf: S.vf >= NF - 1 ? null : raus('fakt', S.vf), merk: kopie(S.merk), kam: { an: KAM.an, hand: KAM.hand },
       an: { ab: mb(AN.ab, 'ma'), aus: mb(AN.aus, 'ma'), fz: mb(AN.fz, 'obj'), kmh: AN.kmh === TEMPO() ? null : AN.kmh, ohnePreis: AN.ohnePreis, bett: AN.geld.bett, km: Object.entries(AN.geld.km).map(([k, v]) => { const [m, b] = k.split('|'); return [raus('ma', m), raus('bs', b), v]; }), weg: AN.genommen.length, titel: AN.genommen.map(g => g.kurz + ': ' + g.titel) }, prot: kopie(PROT.l) || [],
       einst: typeof EINST !== 'undefined' && EINST.st ? { st: kopie(EINST.st), P: kopie(EINST.P) } : null,
@@ -26,7 +28,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   function stelle(v) {
     let hin = ''; Object.assign(S, v.s); const f = FALLE(v.fall);
     if (f && (S.profil === 'lo' || faelle().includes(f))) { S.fall = f.id; const n = v.jetzt ? f.j : Math.min(v.stufe, f.s.length - 1); S.t = n * DAU + Math.min(v.bei, DAU - .03); }
-    else { const l = faelle(); S.folgen = 0; if (l.length) { S.fall = l[0].id; S.t = l[0].j * DAU + .02; } if (v.fallN) hin = `„${v.fallN}“ steht nicht mehr in der Liste der offenen Fälle. Hier ist der nächste.`; }
+    else { const l = faelle(); S.folgen = 0; if (l.length) { S.fall = l[0].id; S.t = l[0].j * DAU + .02; } if (v.fallN && ohneFaelle()) { hin = `Die Fälle sind gerade nicht gelesen. Wie es mit „${v.fallN}“ steht, ist im Moment nicht bekannt.`; if (!l.length) GESUCHT = { fall: v.fall, fallN: v.fallN, stufe: v.stufe, bei: v.bei, jetzt: v.jetzt }; } else if (v.fallN) hin = `„${v.fallN}“ steht nicht mehr in der Liste der offenen Fälle.` + (l.length ? ' Hier ist der nächste.' : ''); }
     S.vf = v.vf == null || rein('fakt', v.vf) < 0 ? NF - 1 : rein('fakt', v.vf); { const i = TAGL.findIndex((q, k) => k === TAGL.length - 1 || TAGL[k + 1].i > S.vf); S.tag = i; }
     S.haus = ortRein(v.haus); if (v.haus && !S.haus) { S.nah = 0; hin = hin || 'Der Ort, den du offen hattest, steht nicht mehr im Plan.'; }
     if (S.haus) { const r = HAUS[S.haus].r; S.raum = Math.max(0, Math.min(S.raum, r.length - 1)); const d = v.ding == null ? -1 : rein('obj', v.ding); S.ding = ''; if (d >= 0) for (let i = 0; i < r.length && !S.ding; i++) { const q = (S.raum + i) % r.length, k = r[q][3].indexOf(d); if (k >= 0) { S.raum = q; S.ding = q + ':' + k; S.seite = Math.floor(k / 60); } } if (!S.ding) S.seite = Math.min(S.seite, Math.floor(Math.max(0, r[S.raum][3].length - 1) / 60)); }
@@ -43,7 +45,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   function abdruck() {
     const z = r => r.map(q => { const n = { ok: 0, w: 0, x: 0, s: 0 }; for (const d of q[3]) n[OBJ[d].z] = (n[OBJ[d].z] || 0) + 1; return n.ok + '.' + n.w + '.' + n.x + '.' + n.s; }).join('/');
     const a = { bald: BALD, fall: {}, haus: {}, ding: {}, fakt: FAKT.map((f, i) => ({ k: f.tag + '|' + f.z + '|' + f.l, l: f.l, z: f.tag + ' ' + f.z + ' Uhr', ort: ortRaus(f.b >= 0 ? 'bs.' + f.b : HORT(f.nach)) })), zahl: {} };
-    for (const f of FALL) a.fall[f.id] = { n: f.karte[0], z: f.z, w: f.wer, s: f.j + '/' + f.s.length, ort: ortRaus(f.f.b >= 0 ? 'bs.' + f.f.b : oid(f.ort)) };
+    if (ohneFaelle()) a.fall = null; else for (const f of FALL) a.fall[f.id] = { n: f.karte[0], z: f.z, w: f.wer, s: f.j + '/' + f.s.length, ort: ortRaus(f.f.b >= 0 ? 'bs.' + f.f.b : oid(f.ort)) };
     for (const h in HAUS) { if (HAUS[h].modul) continue; const k = ortRaus(/^(bs|ma)\./.test(h) ? h : HAUS[h].o); a.haus[k] = (a.haus[k] || '') + h.replace(/\.\d+$/, '') + ':' + z(HAUS[h].r) + ';'; }
     OBJ.forEach((o, i) => { const w = WOLIEGT.get(i); a.ding[SL.obj[i]] = { n: o.n, u: o.u, z: o.z, ort: ortRaus(w ? (/^(bs|ma)\./.test(w[0]) ? w[0] : HAUS[w[0]].o) : ''), i: SL.obj[i] }; });
     document.querySelectorAll('#werte .wert').forEach(w => { a.zahl[w.querySelector('small').textContent] = w.querySelector('b').textContent; }); return a;
@@ -106,7 +108,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
     alterSetzen: () => alterSetzen(), frei, sicht, abdruck: () => { const a = abdruck(); return VOR && K.nach(M.ng).length ? { ...VOR, neu: a } : a; },
     lage: (m, neues) => { const vor = K.nach(M.ng).length; M = m; NEUES = neues; if (!window.FERTIG) return; zband(); if (vor !== K.nach(m.ng).length) { werte(); tafelR(); } },
     zeig: (v, war) => { M = BUEHNE.meta(ICH); let hin = ''; if (v) { hin = stelle(v); if (typeof VOLL !== 'undefined' && VOLL.echt()) VOLL.war = true;   /* Escape führt auch nach dem Tausch hinaus */ kopf(); malen({ alles: true });
-      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (war && !war.bald) { /* was beim Öffnen nachkommt, ist keine Änderung */ const { neu, ...alt } = war, n = abdruck(), u = K.unterschied(alt, n), h = neu ? K.unterschied(neu, n) : u; VOR = alt; WAS = u; if (h.hell.length || h.zahl.length) leuchten(h); } zband(); if (hin) toast(hin); wecken(); },
+      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (war && !war.bald) { /* was beim Öffnen nachkommt, ist keine Änderung */ const { neu, ...alt } = war, n = abdruck(), u = K.unterschied(alt, n), h = neu ? K.unterschied(neu, n) : u; VOR = alt; WAS = u; if (h.hell.length || h.zahl.length) leuchten(h); } zband(); if (hin) toast(hin, null, ohneFaelle() ? 'w' : undefined); wecken(); },
     fokus: q => { const x = q && document.querySelector(q); if (x) x.focus({ preventScroll: true }); },
     gescheitert: g => { FEHL = g; zband(); }, nachricht: d => {
       if (d.art === 'autopilot' && typeof AUTO !== 'undefined' && AUTO.lesung) { AUTO.fragen = () => { BUEHNE.anApp({ art: 'lesen' }); }; if (d.mensch) AUTO.mensch(d.mensch); if (d.lesung) AUTO.lesung(d.lesung); return; }

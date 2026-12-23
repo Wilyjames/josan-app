@@ -10,7 +10,11 @@
 
 **Correctif de K8 (`prets/K8-h95.patch`, version bbc0a27a7ef) : ACCEPTÉ, à poser.** M1, M2, B1 et le vrai trou F1 corrigés, vus à 1440 et 390 (section « Correctif de K8 »).
 
-**Les quatre correctifs ensemble : BON, avec un reste à poser, `prets/ABNAHME2-bett-seite.patch`** (`bezug.js`). La page du bus porte encore la première version du correctif de K8 (section « Les quatre ensemble »).
+**h96 EN PRODUCTION (a1829afc77b, page `direkt-8e566891.js`) : BON pour la ligne 45, aucun départ ouvert à tort. Un texte faux en ligne, B3, gravité faible**, sur base inventée et avec les clés de la production (section « h96 en production »).
+
+**DERNIER CONTRÔLE AVANT LA POSE DE h96 : BON pour la ligne 45**, avec la page `direkt-8e566891.js` (tête commune c4/h96-tete-plus-1223 @ 326f3049fcc, et COORD2 @ a1829afc77b). **Ne pas poser la page de c290031bea7** (`direkt-a73887fe.js`) : elle date d'avant le correctif du lit (section « Dernier contrôle »).
+
+**Les quatre correctifs ensemble : BON.** Le reste du lit est posé par COORD2 (79c44f35715, `prets/K8-h96.patch`) ; `prets/ABNAHME2-bett-seite.patch` n'est plus à poser.
 
 **h95c en service (95445a3baf6, programme ps-f4cacc33), et h95b avant elle (d34c380c434) : M1, M2 et B1 y sont corrigés**, 44 contrôles sur 44 qui la concernent.
 
@@ -127,6 +131,34 @@ Jouées avant ces deux changements, sur f292860f022 + ce reste + M3 (V2 · 04:33
 h95b (d34c380c434) et h95c (95445a3baf6), programmes tels que servis, données inventées : 44/48 chacune. Les 4 autres contrôles ne la concernent pas : ils donnent de nouvelles données à une page ouverte, ce que h95 ne sait pas faire.
 
 **`vorab.mjs`** : dans h96, rien à recalculer, le Bauer `vorab` rend un état vide et la page le calcule elle-même à chaque lecture. Dans `muster/`, l'état préparé est plus vieux que le Rechner (`bauen.py` le dit : « ACHTUNG ») ; mes épreuves l'ont recalculé. Pour h95, il est dans les données réelles, que je ne lis pas : COORD2 doit le recalculer avant de les poser, et `bauen.py` ne doit plus dire « ACHTUNG ».
+
+### Dernier contrôle avant la pose (h96)
+Données et base inventées, clés `planspiel:fassung_direkt_1223` et `planspiel:fassung_1223` allumées, 1440 et 390. Les pages jugées seules sont rebâties depuis le bus ; leur code est identique au code servi, à l'heure et à l'empreinte près.
+
+| Page | `h95-probe` | `test-11` | `abfahrt`, `uebernahme` | App montée : `besuch-live`, `neue-daten-live` |
+|---|---|---|---|---|
+| c290031bea7, `direkt-a73887fe` | **46/48** (lit) | 129/129 | 16/16, 11/11 | 7/7 et 6/6 (tête 0e2d2991920) : le Bauer ferme lui-même |
+| **`direkt-8e566891`** (bus 493ddd14b15) | **48/48** | 129/129 | 16/16, 11/11 | **7/7 et 6/6**, sur a1829afc77b et sur 326f3049fcc |
+
+`direkt-8e566891` : `pruefen.mjs` parties 1 à 5, 0 erreur et 0 constat à 1440 et 390 ; `pruefen-direkt` 223/223.
+
+Pas fait : les vraies données, un vrai téléphone, un départ ouvert ou un lit attribué avec le vrai Bauer dans l'app montée.
+
+### h96 en production (a1829afc77b)
+Base inventée, jamais la vraie. 1440 et 390. Épreuves @ 5ce63867710.
+- App montée, `besuch-live` 7/7 et `neue-daten-live` 6/6, avec deux cartes de clés : (1) `CLES-CONTROLE-H94.tsv`, plus `planspiel:fassung_1223` et les 4 clés neuves de `PROD-SHA`, sans `concept:v2_lesejournal_1222` ; (2) la même, plus 13 clés `_1222` que cette carte ne contient pas. Dans les deux, `fassung_geste`, `fassung_einstellen` et `wenn_geld_frisch` sont éteintes.
+- Pourquoi deux cartes : aucune liste écrite sur le bus ne donne les 61 clés une à une. Le résultat est le même avec les deux.
+- Page seule, rebâtie depuis 493ddd14b15, même code que la page servie : `h95-probe` 48/48, `abfahrt` 16/16, `abfahrt-uebernahme` 11/11, `test-11` 129/129 (joué juste avant la pose).
+- Pas fait : l'adresse réelle, les vraies données, un vrai téléphone. Départ ouvert et lit attribué : faits, section suivante.
+
+### Départ ouvert et lit attribué, vrai Bauer, app montée (a1829afc77b)
+`offen-live.mjs` @ 1ae117c9d6b, monde inventé de K8 (`welt-voll.mjs`), clés de la carte (1) ci-dessus : **12/13 à 1440 et 12/13 à 390**.
+- **Vu, juste** : tout est là → l'app ouvre le départ, lit « vergeben », accord 05:48 + 192 min = arrivée 09:00 ; avant l'accord rien ne part ; les heures ne comptent qu'à l'arrivée, sans les 3 heures perdues (10 h sur 15).
+- **Vu, juste** : lit retiré dans l'app → fermé en 11 s, le moteur propose alors une autre personne ; lit rendu → rouvert en 11 à 13 s ; séjour fini avant la nuit → fermé.
+- **Vu, juste** : trajet réglé à la main au-dessus de 3 h → la personne qui a son lit part, l'autre non.
+- **ROUGE, B3 (`seite/bezug.js`, `bettWort` ligne 113 et `fahrtApp` ligne 41)** : si on choisit « Weg A sagt ab, Weg B sagt zu », la page montre pour la **deuxième** personne le trajet et le lit de la **première**. Texte vu : « Fahrzeit: geschätzt aus 160 km, 192 Min. … » et « Bett: nach der Regel der App nötig, vergeben (192 min ≥ 180 min …). Rechenkern: freies Bett im Haus, noch zu belegen. » La phrase se contredit.
+  - Gravité faible : le départ reste fermé, et le haut de la page dit juste (« Abfahrt machbar? nein »). Visible seulement si le trajet de la première personne est lu et qu'on choisit cette réponse.
+  - Remède proposé : pour `L.b`, ne pas prendre `D.bett` ni `URT.fahrt`, qui jugent le premier chemin ; lire `KA[1]` (`D.kandidaten`), sinon écrire « nicht gelesen ».
 
 ## 1. ANCIENNE page (avant 02:50), remplacée par la section 0 · Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : la fermeture est juste, « Geklärt » ne l'est pas
 
