@@ -4,7 +4,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { sachen } from "./liste.js";
 import { berlinJetzt, deTag, tagePlus } from "./zeit.js";
 
-const s = (x) => String(x ?? "").trim(), QUELLE = Object.freeze({ Lage: "aus der gemeinsamen Lage", Planspiel: "vom Planspiel aus dem Wochenplan berechnet", Aufgaben: "aus den Aufgaben", Abläufe: "aus den laufenden Abläufen" });
+const s = (x) => String(x ?? "").trim(), QUELLE = Object.freeze({ Lage: "aus der gemeinsamen Lage", Planspiel: "vom Leitwerk aus dem Wochenplan berechnet", Aufgaben: "aus den Aufgaben", Abläufe: "aus den laufenden Abläufen" });
 const uhr = (iso) => { const ms = Date.parse(iso); if (!Number.isFinite(ms)) return ""; const j = berlinJetzt(ms); return `${deTag(j.tag)}, ${j.uhr} Uhr`; };
 const gruppe = (e, heute) => (e.dringend && e.tag && e.tag < heute ? "jetzt" : e.dringend ? "heute" : e.tag && e.tag > tagePlus(heute, 7) ? "spaeter" : "woche");
 

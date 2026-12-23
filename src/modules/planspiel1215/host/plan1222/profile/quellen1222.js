@@ -21,7 +21,7 @@ import { profileModell } from "./modell.js";
 import { schirmeVon } from "./schirme.js";
 
 const sicher = (f, sonst = null) => { try { const r = f(); return r === undefined ? sonst : r; } catch { return sonst; } };
-import { istLeitung } from "./leitung.js"; export { istLeitung };
+import { istLeitung } from "./istLeitung.js"; export { istLeitung };
 /** Le même droit que la ville (host/appDaten.jsx) : la clé des noms, sinon la liste du bureau. */
 export const darfNamen = (profil) => sicher(() => namenNachRecht(profil, { an: schalterAn }) ?? PLANSPIEL_PROFILE.includes(profil), false) === true;
 /** Les fenêtres que ce profil peut ouvrir. */

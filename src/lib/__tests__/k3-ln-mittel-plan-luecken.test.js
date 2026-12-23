@@ -7,7 +7,7 @@
 //  parlait que de ce qui était né. 12-7 : pour un Kunde « LN mit Istzeiten »,
 //  aucun LN ne naît, et personne ne le disait.
 //
-//  `planLuecken(data)` relit le plan avec LA MÊME fassung que le planFolger
+//  `planUnvolln(data)` relit le plan avec LA MÊME fassung que le planFolger
 //  (`lnwPlanFassung`), sans rien écrire ; l'écran du LN-Management la montre,
 //  et la phrase du planFolger (`planFolgerSatz`) nomme aussi les sautés et
 //  les refus au lieu de se taire.
@@ -20,7 +20,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { demoData } from "../demoData.js";
 import { checklisteGrappen } from "../checkliste.js";
-import { planLuecken, planLueckeText } from "../lnwPlanEingaben.js";
+import { planUnvolln, planUnvollText } from "../lnwPlanEingaben.js";
 
 const SRC = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
 
@@ -38,21 +38,21 @@ describe("Audit 12-4 / 12-7 — les Baustellen sans Nachweis se nomment", () => 
   it("un Kunde « LN mit Istzeiten » : sa Baustelle « wartet auf Ist-Zeiten »", () => {
     const { data, ziel, gefunden } = mitIstKunde();
     expect(gefunden).toBe(true);
-    const l = planLuecken(data);
+    const l = planUnvolln(data);
     const eintrag = l.find((x) => x.baustelle === (ziel.baustelle || "?"));
     expect(eintrag).toBeTruthy();
     expect(eintrag.grund).toBe("lnw_mit_istzeiten");
-    expect(planLueckeText(eintrag.grund)).toBe("wartet auf Ist-Zeiten");
+    expect(planUnvollText(eintrag.grund)).toBe("wartet auf Ist-Zeiten");
   });
 
   it("plan non lu : null (pas « aucun manque ») ; plan lu sans manque : []", () => {
-    expect(planLuecken(null)).toBe(null);
-    expect(planLuecken({ weeks: [] })).toEqual([]);
+    expect(planUnvolln(null)).toBe(null);
+    expect(planUnvolln({ weeks: [] })).toEqual([]);
   });
 
   it("un motif de refus de la préparation se lit en mots, jamais en code nu", () => {
-    expect(planLueckeText("lnw_keine_tage")).toBe("Kein Leistungszeitraum — ohne Datum gibt es keine Zeile");
-    expect(planLueckeText("lnw_quatsch")).toBe("Kein Nachweis abgeleitet");
+    expect(planUnvollText("lnw_keine_tage")).toBe("Kein Leistungszeitraum — ohne Datum gibt es keine Zeile");
+    expect(planUnvollText("lnw_quatsch")).toBe("Kein Nachweis abgeleitet");
   });
 
   it("l'écran du LN-Management les montre, une ligne par Baustelle", async () => {

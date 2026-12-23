@@ -37,7 +37,8 @@ describe("l'ordre des deux demandes", () => {
   });
   it("② AN : les cas, puis les préavis, une fois ; un deuxième écran n'en ajoute pas, la lecture ne les attend pas", async () => {
     an(ZUSTAND_SCHALTER, Q6, VORWARNUNG_SCHALTER); zustandTorSetzen(null);
-    const p = oeffnen(); let fertig = false; p.then(() => { fertig = true; }); await vi.waitFor(() => expect(fertig).toBe(true));
+    const p = oeffnen(); let fertig = false; p.then(() => { fertig = true; }); await vi.waitFor(() => expect(fertig).toBe(true), 15000);   // 15 s : machine chargée, le premier import tarde ; l ordre exigé ne change pas
+   
     await weiter(1000); expect(ohneLeitstand()).toEqual(["Fälle", "Vorwarnung"]); await weiter(5 * VORWARNUNG_WARTE_MS); expect(ohneLeitstand()).toEqual(["Fälle", "Vorwarnung"]);
     oeffnen(); await weiter(10); await vi.waitFor(() => expect(ohneLeitstand()).toEqual(["Fälle", "Vorwarnung", "Vorwarnung"]));   // cas déjà publiés : tout de suite, comme hier
     _zustandZuruecksetzen(); const f = vi.fn(), g = vi.fn(); vorwarnungNachMeldung(f); vorwarnungNachMeldung(g); zustandTorSetzen(async () => ({})); zustandBeobachten(messung()); expect(g).not.toHaveBeenCalled(); await weiter(100); expect([f.mock.calls.length, g.mock.calls.length]).toEqual([0, 1]);   // deux écrans qui attendent : une seule demande

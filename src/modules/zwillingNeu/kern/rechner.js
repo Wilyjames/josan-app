@@ -13,9 +13,9 @@ import { medizinProfilSetzen } from "../../verwaltung/medizinUrteil.js";
 import { dauerlaufNeu } from "../../planspielFassung/direkt/dauerlauf.js";
 import { kontextNeu } from "../../planspielFassung/direkt/kontext.js";
 import { leihen } from "../../planspielFassung/host/leihe.js";
-import { istLeitung } from "../../planspiel1215/host/plan1222/profile/leitung.js";
+import { istLeitung } from "../../planspiel1215/host/plan1222/profile/istLeitung.js";
 import { teileLaden } from "./faelle.js";
-import { oeffnungsFenster, vorherHolen, VORHER_LEITUNG, VORHER_WORKER } from "./oeffnungsFenster.js";
+import { kontenEinmal, oeffnungsFenster, vorherHolen, VORHER_LEITUNG, VORHER_WORKER } from "./oeffnungsFenster.js";
 import { wocheFertig } from "../entscheidung/woche.js";
 import { ohneMedizin, schlank } from "../entscheidung/privat.js";
 import { HAEUSER, TAKT } from "./umfang.js";
@@ -32,10 +32,12 @@ function einrichten({ profil, karte, akteur, geliehen, vorrat, senden }) {
   const hoerer = new Set(); if (globalThis.window && window.storage) window.storage.subscribe = (f) => { hoerer.add(f); return () => hoerer.delete(f); };
   // le Worker a son propre client, qui n'écrit jamais dans le magasin : la lecture unique de l'ouverture (S5) s'ouvre ici aussi, 20 s, et oublie à chaque sonnette
   // `vorrat` : ce que la page vient de lire (josan:zwilling_eins_1223 seulement)
-  oeffnungsFenster(supabase, { vorrat, schreibtNie: true });
+  oeffnungsFenster(supabase, { vorrat, schreibtNie: true }); kontenEinmal(supabase);
   const rechte = () => rechteLaden(supabase).catch((e) => console.warn("[zwilling-neu] Worker: Rechte nicht gelesen", e)); let rechteDa = rechte();
   return {
     schicken, da: () => rechteDa, /** `eben` : le premier passage garde ce que la page vient de prêter ; tous les autres oublient d'abord. */ kontext: (alt, eben = false) => { if (!eben) frischEreignis(null); return kontextNeu({ sb: supabase, profil, alt }); }, karte: karteSetzen, leihe,
+    /** Schlüssel, die gleich einzeln gebraucht werden, in einer Anfrage. Fällt sie aus, liest jeder wie bisher. */
+    async vorher(keys) { oeffnungsFenster(supabase, { schreibtNie: true }); try { await window.storage.getViele([...keys]); } catch { /* einzeln */ } },
     /** Des tables ont changé : les mémoires de lecture et les droits d'abord. */
     async gehoert(tabellen) {
       for (const n of tabellen) if (n.startsWith("app_state#")) for (const f of [...hoerer]) { try { f({ key: n.slice(10) }); } catch (e) { console.error(e); } }

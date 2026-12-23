@@ -20,14 +20,14 @@
 //  (`verfallAufgehoben`), et comme lui, un rechargement la repose si la
 //  déchéance est vraiment due.
 // ============================================================
-import { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react"; import { nachAnzeige } from "../../../lib/motorReihe1223.js";
 import { useVerwaltung } from "../hooks.js";
 import { verfallJetztBuchen, verfallBetroffene } from "../uebertragVerfall.js";
 import { isoDay } from "../../../lib/dates.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { luAn, LU_SCHALTER } from "../../abwesenheit/luSchalter.js";   // P1 P39 (train 41) : AUS = la sentinelle ne fait rien (la déchéance reste bookée à l'ouverture de l'écran, comme aujourd'hui)
 
-export default function UebertragVerfallWaechter({ mitarbeiter }) {
+function UebertragVerfallWaechter({ mitarbeiter }) {   // eslint-disable-line react-refresh/only-export-components -- exporté en bas, par nachAnzeige
   const vw = useVerwaltung();
   const gesehen = useRef(new Set());
   const versucht = useRef(new Set());   // une tentative par année et par session : sans le droit, la porte se tait
@@ -46,4 +46,4 @@ export default function UebertragVerfallWaechter({ mitarbeiter }) {
   }, [vw, mitarbeiter]);
 
   return null;
-}
+} export default nachAnzeige(UebertragVerfallWaechter, "UebertragVerfallWaechter");   // Z5 23.12 · perf:start_motoren_1223 (AUS : comme hier)
