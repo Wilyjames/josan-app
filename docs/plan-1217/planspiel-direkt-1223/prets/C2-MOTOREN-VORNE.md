@@ -100,3 +100,15 @@ Vorschau et Autopilot ont la rangée de C2-PREMIUM-MODI : la mienne n'y montre q
 - Pas lu → « nicht gelesen ». En danger → « Nein, 1 Schicht: <raison> ». Zusage manquante → « noch ohne Zusage ». « Ja » seulement si rien ne reste.
 - Une Schicht déjà « gesichert » dans la Probe ne compte plus.
 - **Épreuve** : `test-46-wissen` 61/61 à 1440 et 390 (blocs K et L).
+- 07, 08, 11, 20, 27, 30 verts à 1440 et 390 sur la page d'avant la dernière réunion ; après la réunion (d6b2cd1b26d), seul 46 est rejoué : 61/61 aux deux tailles.
+
+# Pour SEITE : poser sur une page gelée (gel-2-fix, h-zwei)
+- `python3 prets/C2-MOTOREN-VORNE-wahre-zahl.py <dossier seite>` : 16 endroits dans 5 fichiers. Tout ou rien, et sans effet la deuxième fois. Puis copier `abnahme/test-46-wissen.mjs`, bâtir, le jouer.
+- Essayé sur trois états de la branche : le résultat est identique, octet pour octet, à la version de la branche. Pas essayé sur 4300cb6 ni h-zwei : ces commits ne sont pas sur GitHub.
+
+# FINI le 23.12.2026 : ce qui reste ouvert
+- Neuf phrases avec les données de production : COORD2 les lit.
+- Rien de ce soir n'a été vu dans l'app elle-même (moteur 2, « Der beste Plan ») : C2-PLAN-ABNAHME après la pose.
+- Moteur 2 pour tous les profils : l'épreuve est chez C2-UEBERBLICK.
+- `test-28` s'arrêtait à la ligne 77 (bouton `uebS` absent), aussi sans mes changements : C2-UEBERBLICK. Pas rejoué depuis.
+- Point 17 (Lohn) : attend trois réponses du Chef. Point 21 : demande un vrai téléphone.
