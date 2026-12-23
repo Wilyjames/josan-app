@@ -42,7 +42,7 @@ export const teil = {
   liefert: ['MOTTEIL'], tabellen: [],
   async rechne(K) {
     const [{ weekEinsaetze }, { statusWirkung }, { berlinTeile }, { funktionName }, { punktName }] = await Promise.all([import('../../../../lib/woche.js'), import('../../../../lib/lohn.js'), import('../../../v2/kern/zeit.js'), import('../../../planspiel1215/host/plan1222/simkern/ereignisse.js'), import('../../../planspiel1215/host/plan1222/optimum/zwillingModell.js')])
-    const [Q, ST, BAU, WO, ABL, ROH, VORG, FAELLE, V0, ZIEL, FRAG, KRISE, KE, SW, ZIELERG, MACH, SZERG] = teil.gern.map((n) => (K.werte.has(n) ? K.werte.get(n) : null))
+    const [Q, ST, BAU, ABL, ROH, VORG, FAELLE, V0, ZIEL, FRAG, KRISE, KE, SW, ZIELERG, MACH, SZERG] = teil.gern.map((n) => (K.werte.has(n) ? K.werte.get(n) : null))
     const V = V0 || {}, Z = ZIEL || {}, KR = KRISE || {}, SCHWACH = SW || {}, ng = (...l) => { const f = l.filter(([x]) => x == null).map(([, t]) => t + ': nicht gelesen'); return f.length ? { nichtGelesen: f } : {} }, mitNg = (l, ...x) => [...liste(l), ...liste(ng(...x).nichtGelesen)]
     const { maName, fzName, bauId, optVon } = namenVon({ BAU, ST, montag: K.montag }), wann = wannVon(berlinTeile), kopf = kopfVon(K)
 
