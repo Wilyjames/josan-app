@@ -109,7 +109,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer archivieren avec le même contenu rend neu:false et la pièce déjà numérotée ; le fichier déjà déposé n'est pas redéposé",
-     "quelle": "src/modules/dokumentation/repository.js:1087"
+     "quelle": "src/modules/dokumentation/repository.js:1091"
     },
     {
      "porte": "dokumentationRepository.archivieren",
@@ -119,7 +119,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_archiviert",
-     "quelle": "src/modules/dokumentation/repository.js:1138"
+     "quelle": "src/modules/dokumentation/repository.js:1142"
     },
     {
      "porte": "dokumentationRepository.archivieren",
@@ -294,7 +294,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentationen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/dokumentation/repository.js:1225"
+      "clefQuelle": "src/modules/dokumentation/repository.js:1229"
      },
      {
       "was": "état final",
@@ -331,7 +331,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentationen",
-      "clefQuelle": "src/modules/dokumentation/repository.js:1225"
+      "clefQuelle": "src/modules/dokumentation/repository.js:1229"
      },
      "endzustand": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:386) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1552) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
     }
@@ -435,7 +435,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_mit_belegen",
-     "quelle": "src/modules/dokumentation/repository.js:1466"
+     "quelle": "src/modules/dokumentation/repository.js:1470"
     },
     {
      "porte": "dokumentationRepository.archivMitBelegen",
@@ -737,7 +737,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_erstellt",
-     "quelle": "src/modules/dokumentation/repository.js:1279"
+     "quelle": "src/modules/dokumentation/repository.js:1283"
     },
     {
      "porte": "dokumentationRepository.erstellen",
@@ -1004,7 +1004,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_monat_archiviert",
-     "quelle": "src/modules/dokumentation/repository.js:1201"
+     "quelle": "src/modules/dokumentation/repository.js:1205"
     },
     {
      "porte": "dokumentationRepository.monatArchivieren",
@@ -1289,7 +1289,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "postfach_heruntergeladen",
-     "quelle": "src/modules/dokumentation/repository.js:1528"
+     "quelle": "src/modules/dokumentation/repository.js:1532"
     },
     {
      "porte": "dokumentationRepository.postfachArchiv",
@@ -1612,7 +1612,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer regelnSpeichern avec les mêmes valeurs écrit le même objet schwellen (aucune accumulation, la clé entière est remplacée) ; reposer une valeur vide («») supprime ce seuil et revient au standard (schwellen())",
-     "quelle": "src/modules/dokumentation/repository.js:938"
+     "quelle": "src/modules/dokumentation/repository.js:942"
     },
     {
      "porte": "dokumentationRepository.regelnSpeichern",
@@ -1622,7 +1622,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_regeln_geaendert",
-     "quelle": "src/modules/dokumentation/repository.js:971"
+     "quelle": "src/modules/dokumentation/repository.js:975"
     },
     {
      "porte": "dokumentationRepository.regelnSpeichern",
@@ -1694,7 +1694,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur Geschäftsführung und Administrator dürfen die Schwellen regeln",
-    "quelle": "src/modules/dokumentation/repository.js:962"
+    "quelle": "src/modules/dokumentation/repository.js:966"
    },
    "lesen": [
     {
@@ -1716,7 +1716,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur Geschäftsführung und Administrator dürfen die Schwellen regeln",
-     "quelle": "src/modules/dokumentation/repository.js:962",
+     "quelle": "src/modules/dokumentation/repository.js:966",
      "sieht": true,
      "garde": "eigen"
     }
@@ -1778,7 +1778,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentation_regeln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/dokumentation/repository.js:978"
+      "clefQuelle": "src/modules/dokumentation/repository.js:982"
      },
      {
       "was": "état final",
@@ -1817,7 +1817,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentation_regeln",
-      "clefQuelle": "src/modules/dokumentation/repository.js:978"
+      "clefQuelle": "src/modules/dokumentation/repository.js:982"
      },
      "endzustand": "regelnSpeichern écrit par un sSet() NU, sans la file sSeriell qu'archivieren emploie pour state:dokumentationen : une collision sur state:dokumentation_regeln REJETTE directement la promesse du second onglet (aucune reprise automatique sur l'état frais) ; seuls les seuils du premier onglet (lnTage:10) restent enregistrés, et le second doit relire puis réessayer lui-même pour que lnTage:14 soit pris en compte"
     }
@@ -1940,7 +1940,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer senden avec le même clientRequestId trouve la cloche glockeId déjà posée chez ce destinataire pour cette pièce et rend l'envoi déjà fait (schon:true), sans nouveau fichier déposé",
-     "quelle": "src/modules/dokumentation/repository.js:1337"
+     "quelle": "src/modules/dokumentation/repository.js:1341"
     },
     {
      "porte": "dokumentationRepository.senden",
@@ -1950,7 +1950,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_gesendet",
-     "quelle": "src/modules/dokumentation/repository.js:1408"
+     "quelle": "src/modules/dokumentation/repository.js:1412"
     },
     {
      "porte": "dokumentationRepository.senden",
