@@ -19,4 +19,9 @@ describe('planspielFassung · direkt · die Schlüssel, die ein Teil liest', () 
       'state:ln': ['faktdaten', 'profilstand', 'sakra', 'vergangen'], 'state:conf2': ['entschieden', 'zahlen'], 'plan:week:21.12-27.12.26': ['entschieden', 'kosten', 'wirtschaft'], 'state:fuelreq': ['betr', 'kosten', 'profilstand'] }
     for (const [k, namen] of Object.entries(muss)) expect(wach(teile, k), k).toEqual(expect.arrayContaining(namen))
   })
+  it('was nur der Server liest, ist auch genannt : eine Abwesenheit im Büro ändert die Vertretung, die Fälle und den Stand der App', async () => {
+    const { teile } = await alleTeile(), je = (n) => teile.find((t) => t.name === n)
+    expect(wach(teile, 'state:antraege')).toEqual(expect.arrayContaining(['appstand', 'dran', 'files', 'funk'])); expect(wach(teile, 'state:fahrgemeinschaft_vorschlaege')).toContain('appstand')
+    for (const n of ['dran', 'files', 'funk']) expect(je(n).kopieSelbst, n).toContain('state:antraege')   // die App liest den Schlüssel hier nicht: ihre Kopie macht diese Teile nicht alt
+  })
 })
