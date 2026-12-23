@@ -12,7 +12,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["kontenMerken(kontenSchl,kontenMitStand(d))", "kontenMerken(kontenSchl,d.profiles||[])"],
     ["            <td>{p.aktiv===false?tt(\"⛔ Deaktiviert\"):p.statusUnbekannt?tt(\"Stand nicht gelesen\"):p.confirmed?", "            <td>{p.aktiv===false?tt(\"⛔ Deaktiviert\"):p.confirmed?"],
     ["</div></td><td>{p.aktiv===false?tt(\"⛔ Deaktiviert\"):p.statusUnbekannt?tt(\"Stand nicht gelesen\"):p.confirmed?", "</div></td><td>{p.aktiv===false?tt(\"⛔ Deaktiviert\"):p.confirmed?"],
-    ["catch(e){if(e&&e.frist)await passwortUnsicher({frage,tt,email:acc.email,temp});else toast&&toast(e.message,\"warn\");}", "catch(e){toast&&toast(e.message,\"warn\");}"],
+    ["catch(e){if(e&&e.frist)await passwortUnsicher({frage,tt,email:acc.email,temp});else toast&&toast(e.message,\"warn\");}setBusyK(\"\");};\n  const openPw=", "catch(e){toast&&toast(e.message,\"warn\");}setBusyK(\"\");};\n  const openPw="],
     // A3-PERSONAL (23.12.2026) : une saisie refusée ne reste pas affichée comme enregistrée.
     ["    if(neu!==normalisieren(wert)&&onSpeichern)Promise.resolve(onSpeichern(neu)).then(ok=>{if(ok===false)setText(extern);},()=>{});};", "    if(neu!==normalisieren(wert))onSpeichern&&onSpeichern(neu);};"],
     // A3-PERSONAL (23.12.2026) : le motif d'une demande ne part dans la cloche que chez qui peut le lire.
@@ -51,6 +51,18 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["{parcoursAn() ? <GliedHerkunft offen={offen} setOffen={setOffen} zeitraum={zeitraum} setZeitraum={setZeitraum} glieder={kette.glieder} zeitraumName={(k) => (ZEITRAEUME.find((x) => x.key === k) || freiZeitraum(k, heute) || { label: \"anderer Zeitraum\" }).label} /> : null}", ""],
   ].map((p) => Object.freeze(p))),
 });
+
+/** A3-PERSONAL (23.12.2026) : ses compléments d'App.jsx sont arrivés en trois commits. Pour juger un commit de l'histoire, ceux qui n'y sont
+ *  pas encore se posent d'abord (la forme d'avant exigée UNE fois), comme HAND_ERST. Aucun mot hors de la liste n'est excusé. */
+const A3_MARKE = /antragGlockenMotiv|passwortUnsicher|kontoFristText|kontenMitStand|statusUnbekannt|ok===false\)setText\(extern\)/;
+export const A3_KOMPLEMENTE = PARCOURS_KOMPLEMENTE["src/legacy/App.jsx"].filter(([neu]) => A3_MARKE.test(neu));
+export function mitA3(t) {
+  for (const [neu, alt] of A3_KOMPLEMENTE) if (!t.includes(neu)) {
+    if (t.split(alt).length !== 2) throw new Error(`NON PROUVÉ : forme d'avant A3 trouvée ${t.split(alt).length - 1} fois : ${alt.slice(0, 80)}`);
+    t = t.replace(alt, () => neu);
+  }
+  return t;
+}
 
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle) {

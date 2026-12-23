@@ -24,7 +24,7 @@ function welt(p = {}) {
     abwesenheitTor: { erfassen: vi.fn(async () => ({ ok: true })) },
     vorschussHeuteSchonText: () => "", teamServer: { eingangMelden: vi.fn(async () => {}) }, EINGANG_ART: {},
     logEreignis: vi.fn(async () => {}), luAn: () => false, LU_SCHALTER: {},
-    antragGlockenEmpfaenger: () => [], antragGlockeAuch: () => [], antragGlockenId: (a, b) => a + ":" + b,
+    antragGlockenEmpfaenger: () => [], antragGlockenMotiv: () => "", antragGlockeAuch: () => [], antragGlockenId: (a, b) => a + ":" + b,
     KRANK_AU_OHNE_NETZ_GLOCKE: " · AU fehlt", KRANK_AU_OHNE_NETZ_TEXT: "AU ohne Netz",
     notificationsRepository: { sendeAlle: vi.fn(async () => {}) },
     wartetInSchlange: () => false, WARTET_TEXT: "wartet",
