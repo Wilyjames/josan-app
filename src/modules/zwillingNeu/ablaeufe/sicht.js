@@ -33,6 +33,20 @@ function ordnen(liste) {
   return liste.map((e, i) => [e, i]).sort(([a, i], [b, j]) => g(a) - g(b) || (seit(a) < seit(b) ? -1 : seit(a) > seit(b) ? 1 : i - j)).map(([e]) => e);
 }
 
+/** INFO-STANDARD : ce que la carte répond de plus, seulement d'après l'Ablauf lu. `warum` : la cause, pas le retard ; `bis` : la Frist ; `sonst` : ce qui attend derrière ;
+ *  une étape de la paie se compte, son titre ne se dit pas ici. */
+const istLohn = (s) => s.funktion === "personal_lohn" || L(s.profile).includes("lohn");
+export function antwortenVon(p, i, ohneJa) {
+  const nach = p.schritte.slice(i + 1).filter((s) => !["erledigt", "storniert"].includes(s.stand)), n = nach[0], w = n ? wer(n) : null, wo = n && !istLohn(n) ? `: ${ablaufName(n.titel)}${w ? ` (${w})` : ""}` : "";
+  const grund = p.motive.find((m) => m.text !== p.frist.text);
+  return {
+    warum: p.schritt.stand === "blockiert" && p.blockGrund && !p.lohn ? satz(`Blockiert: ${p.blockGrund}`) : grund ? satz(grund.text) : ohneJa ? "Das Ja für diesen Schritt fehlt." : null,
+    bis: p.frist.tag || p.frist.text !== "Ohne Frist" ? p.frist.text : "keine Frist eingetragen",
+    sonst: !n ? "Der Ablauf bleibt offen, es ist der letzte Schritt." : nach.length === 1 ? `1 Schritt wartet${wo}.` : `${nach.length} Schritte warten${wo ? `, zuerst${wo}` : ""}.`,
+    woher: p.kettenCode ? "aus der vorbereiteten Kette" : "aus dem Ablauf und seinen Aufgaben",
+  };
+}
+
 function eintrag(p, kontext, heute, drole, hand) {
   const i = p.schritt.position - 1, schritte = p.schritte.map((s, k) => ({ nr: s.nr, titel: ablaufName(s.titel), wer: wer(s),
     stand: s.stand === "erledigt" ? "fertig" : k === i ? "jetzt" : s.stand === "storniert" ? "storniert" : "offen", fertigAm: s.stand === "erledigt" ? de(s.erledigt) : null, frist: de(s.frist) }));
@@ -48,7 +62,7 @@ function eintrag(p, kontext, heute, drole, hand) {
   };
   // la raison écrite par la personne qui a bloqué : le texte de la tâche, déjà ouvert à la Leitung dans « Alle Aufgaben » ; jamais pour une étape de la paie
   if (p.blockGrund && e.stand === "blockiert" && !e.lohn) e.haengt = [satz(`Blockiert: ${p.blockGrund}`), ...e.haengt.slice(1)];
-  return { ...e, geste: e.beiMir || e.zustand !== "gruen" || (ohneJa && e.hand && e.hand.recht) ? gesteFuer(e, drole, !!hand) : null };
+  return { ...e, antworten: antwortenVon(p, i, ohneJa), geste: e.beiMir || e.zustand !== "gruen" || (ohneJa && e.hand && e.hand.recht) ? gesteFuer(e, drole, !!hand) : null };
 }
 
 /** @param hand (kettenCode, schritt, stand) → ce profil peut-il donner son oui à ce pas ? (handRecht.js) ; null : pas de oui d'ici.
