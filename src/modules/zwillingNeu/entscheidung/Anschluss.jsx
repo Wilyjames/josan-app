@@ -2,9 +2,10 @@
 //  ZWILLING NACH PLANSPIEL 1223 · Z3 — L'ÉCRAN BRANCHÉ : quelle.js lit, modell.js range, et « Diesen Weg nehmen » ouvre la feuille « Übernehmen »
 //  de l'app (planspielFassung/geste), celle-là même que la page du Planspiel appelle. Rien n'est écrit avant le Ja d'une personne dans cette feuille ;
 //  elle relit le plan, applique les droits, garde « Rückgängig ». La décision arrive ensuite dans la ville et ici par le direct.
+//  Deux entrées : l'écran entier (défaut), et UN dossier seul pour « Mein digitaler Zwilling » (EntscheidungDossier), avec les mêmes Wege et le même bouton.
 //  Un profil ne prend que ce qui est chez lui ; la Geschäftsführung et l'Administrator peuvent prendre partout.
 // ============================================================
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { berlinMinuten } from "../../v2/kern/zeit.js";
@@ -14,39 +15,66 @@ import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { wahlLesen } from "../../planspielFassung/geste/vertrag.js";
 import { fassungGesteAn } from "../../planspielFassung/geste/schalter.js";
 import { handAn } from "../../planspiel1215/host/plan1222/hand/fenster.js";
-import Entscheidungen from "./Entscheidungen.jsx";
+import Entscheidungen, { Fall } from "./Entscheidungen.jsx";
 import { entscheidungen, entschieden, nachricht } from "./modell.js";
+import { rechnerNeu, VERDECKT } from "./kosten.js";
+import { stilSetzen } from "./stil.js";
 import { quelleNeu } from "./quelle.js";
-import { zeitText, profilJetzt, zielOeffnen } from "./anschluss.js";
+import { geldSicht, zeitText, profilJetzt, zielOeffnen } from "./anschluss.js";
 
 const GesteBlatt = lazy(() => import("../../planspielFassung/geste/GesteEmpfang.jsx").then((m) => ({ default: m.GesteBlatt })));
 const LEITUNG = ["chefin", "master"];
-const ECHT = { quelle: quelleNeu, jetzt: () => Date.now(), handDa: () => fassungGesteAn() || handAn(schalterAn), oeffnen: zielOeffnen, Blatt: GesteBlatt };
+const ECHT = { quelle: quelleNeu, jetzt: () => Date.now(), handDa: () => fassungGesteAn() || handAn(schalterAn), oeffnen: zielOeffnen, geld: geldSicht, Blatt: GesteBlatt };
 
-export default function EntscheidungenNeu({ profil: gegeben = null, porten = ECHT, weiteres = null }) {
-  const p = useMemo(() => ({ ...ECHT, ...porten }), [porten]), [profil] = useState(() => gegeben || profilJetzt()), Q = useRef(null);
-  const [bild, setBild] = useState(null), [jetzt, setJetzt] = useState(() => p.jetzt()), [wahl, setWahl] = useState(null), [satz, setSatz] = useState(""), getan = useRef(false), [mehr, setMehr] = useState(false);
-  useEffect(() => { if (!profil) return undefined; const q = p.quelle({ profil, zeige: setBild }); Q.current = q; const t = setInterval(() => setJetzt(p.jetzt()), 60000); return () => { clearInterval(t); q.stop(); }; }, [p, profil]);
-  const B = bild || {}, wt = wochenTag(montagVon(berlin(B.gelesen && B.gelesen.FAELLE ? B.gelesen.FAELLE : jetzt).tag));   // les places « schicht:b-t » sont celles de la semaine lue
-  const stand = useMemo(() => {
-    if (!profil || B.FAELLE === null) return null; if (!B.FAELLE) return undefined;
-    const dran = new Map(B.DRAN ? B.FAELLE.faelle.map((f) => { const d = dranFuerFall(f, B.DRAN); return [f.id, d && d.profil]; }) : []);
-    return entscheidungen({ FAELLE: B.FAELLE, jetzt, profil, dran, minuteVon: berlinMinuten });
-  }, [B.FAELLE, B.DRAN, jetzt, profil]);
-  const gemacht = useMemo(() => (!profil || B.ENTSCHIEDEN === null ? null : B.ENTSCHIEDEN ? entschieden(B.ENTSCHIEDEN, { zeit: zeitText }) : undefined), [B.ENTSCHIEDEN, profil]);
+/** FAELLE, DRAN → les décisions rangées ; undefined = on lit encore, null = nicht gelesen. */
+function useStand({ FAELLE, DRAN, KOSTEN, profil, jetzt }) {
+  return useMemo(() => {
+    if (!profil || FAELLE === null) return null; if (!FAELLE) return undefined;
+    const dran = new Map(DRAN ? FAELLE.faelle.map((f) => { const d = dranFuerFall(f, DRAN); return [f.id, d && d.profil]; }) : []);
+    const kosten = KOSTEN === false ? VERDECKT : KOSTEN === undefined ? tt("wird gelesen …") : KOSTEN ? rechnerNeu(KOSTEN.welt, KOSTEN.regel) : null;
+    return entscheidungen({ FAELLE, jetzt, profil, dran, minuteVon: berlinMinuten, kosten });
+  }, [FAELLE, DRAN, KOSTEN, jetzt, profil]);
+}
+/** Le bouton « Diesen Weg nehmen » et sa feuille : la même pour l'écran entier et pour un dossier seul. */
+function useNehmen({ p, profil, gelesen, jetzt, nachJa }) {
+  const [wahl, setWahl] = useState(null), [satz, setSatz] = useState(""), getan = useRef(false), wt = wochenTag(montagVon(berlin(gelesen || jetzt).tag));   // les places « schicht:b-t » sont celles de la semaine lue
   const nehmen = (e, w) => {
     if (!p.handDa() || !(e.meine || LEITUNG.includes(profil))) return null;
-    const bauen = () => { const m = nachricht(e, w, { wochenTag: wt, stand: B.gelesen.FAELLE ? new Date(B.gelesen.FAELLE).toISOString() : "", ruf: `z${jetzt.toString(36)}${w.nr}` }); return m ? wahlLesen(m) : null; };
-    const r = bauen(); if (!r || !r.ok) return null;
+    const m = nachricht(e, w, { wochenTag: wt, stand: gelesen ? new Date(gelesen).toISOString() : "", ruf: `z${jetzt.toString(36)}${w.nr}` }), r = m ? wahlLesen(m) : null;
+    if (!r || !r.ok) return "Diesen Weg kann die App nicht selbst eintragen. Bitte im Wochenplan einteilen.";
     return () => { getan.current = false; setSatz(""); setWahl(r.wahl); };
   };
-  const zu = () => { setWahl(null); if (getan.current && Q.current) Q.current.neu(); };   // la sonnette le dirait aussi ; ici la personne attend le résultat
+  const ziel = (z) => { if (!p.oeffnen(z, wt)) setSatz(tt("Dieser Schirm ist für dein Profil nicht offen.")); };
+  const zu = () => { setWahl(null); if (getan.current) nachJa(); };   // la sonnette le dirait aussi ; ici la personne attend le résultat
+  return { nehmen, ziel, meldung: satz ? <p role="status" className="zne-ruhe" data-anker="zne.meldung">{satz}</p> : null,
+    blatt: wahl ? <Suspense fallback={null}><p.Blatt wahl={wahl} onZu={zu} onStand={(st, text) => { getan.current = true; setSatz(text || ""); }} /></Suspense> : null };
+}
+const useMinute = (p) => { const [jetzt, setJetzt] = useState(() => p.jetzt()); useEffect(() => { const t = setInterval(() => setJetzt(p.jetzt()), 60000); return () => clearInterval(t); }, [p]); return jetzt; };
+
+/**
+ * UN dossier : ce Fall avec ses Wege, ses suites et son bouton. Ne lit rien : l'écran qui l'ouvre donne FAELLE et DRAN qu'il a déjà, et leur heure.
+ * null si ce Fall n'est pas une décision, ou s'il n'est pas chez ce profil (la Geschäftsführung et l'Administrator les ouvrent tous).
+ */
+export function EntscheidungDossier({ fallId, FAELLE, DRAN = null, gelesen = null, KOSTEN = null, profil, onErledigt = () => {}, porten = ECHT }) {
+  useInsertionEffect(() => { stilSetzen(); }, []);
+  const p = useMemo(() => ({ ...ECHT, ...porten }), [porten]), jetzt = useMinute(p), [auf, setAuf] = useState(true), stand = useStand({ FAELLE, DRAN, KOSTEN: p.geld(profil) ? KOSTEN : false, profil, jetzt });
+  const N = useNehmen({ p, profil, gelesen, jetzt, nachJa: onErledigt }), e = stand && stand.offen.find((x) => x.id === fallId);
+  if (!e || !(e.meine || LEITUNG.includes(profil))) return N.meldung;
+  return <div className="zne" data-anker="entscheidung-dossier">{N.meldung}<ol className="zne-liste"><Fall e={e} auf={auf} onAuf={() => setAuf(!auf)} onNehmen={N.nehmen} onZiel={N.ziel} /></ol>{N.blatt}</div>;
+}
+
+export default function EntscheidungenNeu({ profil: gegeben = null, porten = ECHT, weiteres = null, weiteresTitel = "Bisherige Ansicht" }) {
+  const p = useMemo(() => ({ ...ECHT, ...porten }), [porten]), [profil] = useState(() => gegeben || profilJetzt()), Q = useRef(null), [bild, setBild] = useState(null), [mehr, setMehr] = useState(false), jetzt = useMinute(p);
+  useEffect(() => { if (!profil) return undefined; const q = p.quelle({ profil, zeige: setBild }); Q.current = q; return () => q.stop(); }, [p, profil]);
+  const B = bild || {}, gelesen = (B.gelesen && B.gelesen.FAELLE) || null, stand = useStand({ ...B, profil, jetzt });
+  const gemacht = useMemo(() => (!profil || B.ENTSCHIEDEN === null ? null : B.ENTSCHIEDEN ? entschieden(B.ENTSCHIEDEN, { zeit: zeitText }) : undefined), [B.ENTSCHIEDEN, profil]);
+  const N = useNehmen({ p, profil, gelesen, jetzt, nachJa: () => { if (Q.current) Q.current.neu(); } });
   return (
     <>
-      {satz ? <p role="status" className="zne-ruhe" data-anker="zne.meldung">{satz}</p> : null}
-      <Entscheidungen stand={stand} gemacht={gemacht} nehmen={nehmen} um={B.alt && B.alt.FAELLE && B.gelesen.FAELLE ? zeitText(B.gelesen.FAELLE) : ""} onZiel={(z) => { if (!p.oeffnen(z, wt)) setSatz(tt("Dieser Schirm ist für dein Profil nicht offen.")); }} />
-      {weiteres ? <details className="zne-mehr" onToggle={(ev) => { if (ev.currentTarget.open) setMehr(true); }}><summary>{tt("Eigene Entscheidungen anlegen und verfolgen")}</summary>{mehr ? weiteres() : null}</details> : null}
-      {wahl ? <Suspense fallback={null}><p.Blatt wahl={wahl} onZu={zu} onStand={(st, text) => { getan.current = true; setSatz(text || ""); }} /></Suspense> : null}
+      {N.meldung}
+      <Entscheidungen stand={stand} gemacht={gemacht} nehmen={N.nehmen} um={B.alt && B.alt.FAELLE && gelesen ? zeitText(gelesen) : ""} onZiel={N.ziel} />
+      {weiteres ? <details className="zne-mehr" data-anker="zne.bisher" onToggle={(ev) => { if (ev.currentTarget.open) setMehr(true); }}><summary>{tt(weiteresTitel)}</summary>{mehr ? weiteres() : null}</details> : null}
+      {N.blatt}
     </>
   );
 }

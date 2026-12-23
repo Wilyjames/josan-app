@@ -4,7 +4,7 @@ export const ZNE_CSS = `
 .zne *,.zne *::before{box-sizing:border-box}
 .zne :is(h2,h3,h4,p,ol,ul,dl,dd){margin:0;padding:0;list-style:none}
 .zne-teil{display:flex;flex-direction:column;gap:.625rem;min-width:0}
-.zne-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;min-width:0}
+.zne-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 .75rem;min-width:0}
 .zne-kopf h2{font-size:var(--fs-2xl);font-weight:750;line-height:1.2;letter-spacing:-.01em}
 .zne-kopf span{flex:none;font-size:var(--fs-sm);color:var(--tx-muted)}
 .zne-liste{display:flex;flex-direction:column;gap:.625rem;min-width:0}
@@ -33,6 +33,7 @@ export const ZNE_CSS = `
 .zne-werte dt{color:var(--tx-muted)}
 .zne-werte dd[data-nicht]{color:var(--tx-muted);font-style:italic}
 .zne-werte small{display:block;font-size:inherit;color:var(--st-warn)}
+.zne-werte small[data-ruhig]{color:var(--tx-muted)}
 .zne-knopf{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.5rem 1rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.75rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:650;line-height:1.2;text-align:center;cursor:pointer}
 .zne-knopf[data-art=prim]{border-color:var(--akzent);background:var(--akzent);color:var(--auf-akzent)}
 .zne-knopf[data-art=text]{align-self:flex-start;border-color:transparent;background:transparent;color:var(--akzent-tx);padding-inline:0}

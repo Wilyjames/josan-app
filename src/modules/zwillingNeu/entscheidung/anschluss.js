@@ -2,6 +2,7 @@
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { berlin } from "../../planspielFassung/direkt/kontext.js";
 import { handFenster } from "../../planspiel1215/host/plan1222/hand/fenster.js";
+import { ichVon } from "../../planspielFassung/direkt/ich.js";
 import { zielAusGeste } from "../kern/liste.js";
 
 export const zeitText = (t) => { const ms = typeof t === "number" ? t : Date.parse(t); if (!Number.isFinite(ms)) return ""; const { tag, uhr } = berlin(ms); return `${tag.split("-").reverse().join(".")}, ${uhr} Uhr`; };
@@ -12,3 +13,5 @@ export function zielOeffnen(z, wt, fenster = handFenster()) {
   const k = /kasten-(\d+)$/.exec(q.pfad || "");
   return fenster.ziel(k ? { view: q.view, weekTag: wt, bi: Number(k[1]) } : { view: q.view }) !== false;
 }
+/** Le droit aux montants d'aujourd'hui, celui de la ville. Profil inconnu : non. */
+export const geldSicht = (profil) => { try { return ichVon(profil).geld === true; } catch { return false; } };

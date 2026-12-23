@@ -3,6 +3,7 @@
 //  Le moteur (dauerlauf.js) et la sonnette (horchen.js) sont ceux du Planspiel : une décision prise là-bas change une clé, la clé sonne ici, et l'inverse.
 //  Chaque partie se montre dès qu'elle est lue. Une partie tombée garde sa dernière valeur avec SON heure ; jamais lue, elle vaut null (« nicht gelesen »).
 //  D'abord ce qui est gardé pour ce compte (la garde de Z0 et Z5, une lecture), avec son heure ; puis le calcul, une fois l'écran dessiné.
+//  Les Mehrkosten viennent en dernier, d'un second passage : l'écran ne les attend pas, et sans le droit aux montants elles ne sont pas lues du tout.
 //  Lecture seule, sauf ce rangement. Sans le droit aux montants, aucun euro ne sort d'ici (ohneBetraege.js, la règle de la ville).
 // ============================================================
 import { dauerlaufNeu } from "../../planspielFassung/direkt/dauerlauf.js";
@@ -28,28 +29,36 @@ export const TEILE = Object.freeze([
 ]);
 export const teileLaden = () => Promise.all(TEILE.map(async ([, lade]) => (await lade()).teil));
 
+/** Les entrées des Mehrkosten : le Teil « kosten » du Planspiel et le seuil où une nuit est à prévoir (Unterkunft, Regeln). */
+export async function kostenLaden() {
+  const [{ teil }, { magasin }, UR, FZ] = await Promise.all([import("../../planspielFassung/direkt/teile/kosten.js"), import("../../planspielFassung/direkt/schluessel.js"), import("../../unterkunft/repository.js"), import("../../fahrgemeinschaft/fahrzeit.js")]);
+  return [teil, { name: "bettregel", braucht: [], liefert: ["BETTREGEL"], tabellen: magasin(["state:unterkunft_entscheidung_regeln"]), rechne: async () => { const r = await UR.unterkunftEntscheidungRegelnRepository.lesen(); return { BETTREGEL: { km: Number(r.kandidatAbKm), min: Number(r.kandidatAbMinuten), fahrMinuten: FZ.fahrMinuten } }; } }];
+}
+
 /** La dernière lecture de CETTE session, pour rouvrir l'écran tout de suite. Au compte et au profil ; quelqu'un d'autre l'efface. Jamais sur le disque. */
 let SITZUNG = null;
 export const sitzungVergessen = () => { SITZUNG = null; };
 
 const kontoJetzt = () => { try { return window.storage.kontoId() || null; } catch { return null; } };
 const PORTEN = {
-  teile: teileLaden, konto: kontoJetzt, geld: (profil) => ichVon(profil).geld,
+  teile: teileLaden, kostenTeile: kostenLaden, konto: kontoJetzt, geld: (profil) => ichVon(profil).geld,
   kontext: async (profil, alt) => { const { supabase } = await import("../../../supabase.js"); return Object.assign(kontextNeu({ sb: supabase, profil, alt }), { erst: true }); },   // erst : les maisons dont les cas ont besoin, comme kern/anschluss.js
   ablage: async (profil) => (await import("../kern/anschluss.js")).berechnetPorten(profil).ablage, ruhe: nachDemBild, jetzt: () => Date.now(),
   horcher: async (o) => { const { zwillingEchtzeit } = await import("../../zwillingZustand/echtzeit.js"); return horchen({ ...o, speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }); },
 };
 
 /**
- * @param o.profil le profil de la session ; @param o.zeige ({ FAELLE, ENTSCHIEDEN, DRAN, gelesen: { [nom]: ms }, alt: { [nom]: true } }) => void
+ * @param o.profil le profil de la session ; @param o.zeige ({ FAELLE, ENTSCHIEDEN, DRAN, KOSTEN, gelesen: { [nom]: ms }, alt: { [nom]: true } }) => void
+ *   KOSTEN : false = pas le droit aux montants ; undefined = on lit encore ; null = nicht gelesen ; sinon { welt, regel }
  *   une valeur `undefined` = on lit encore ; null = nicht gelesen ; `alt` = la valeur est d'avant, son heure est à dire.
  * @returns { neu(), stop() }
  */
 export function quelleNeu({ profil, zeige, porten = PORTEN, dauer = {} }) {
-  const p = { ...PORTEN, ...(porten === PORTEN ? {} : { ablage: null, ruhe: (f) => { f(); }, ...porten }) }, konto = p.konto(), wer = konto ? `${konto}|${profil}` : null;
-  let lebt = true, D = null, H = null, geld = false; try { geld = p.geld(profil) === true; } catch { geld = false; }
+  const p = { ...PORTEN, ...(porten === PORTEN ? {} : { ablage: null, kostenTeile: null, ruhe: (f) => { f(); }, ...porten }) }, konto = p.konto(), wer = konto ? `${konto}|${profil}` : null;
+  let lebt = true, D = null, H = null, DK = null, HK = null, geld = false; try { geld = p.geld(profil) === true; } catch { geld = false; }
   if (!wer || !SITZUNG || SITZUNG.wer !== wer) SITZUNG = null;
   let B = SITZUNG ? { ...SITZUNG.bild, alt: Object.fromEntries(ZIELE.filter((n) => SITZUNG.bild[n]).map((n) => [n, true])) } : { FAELLE: undefined, ENTSCHIEDEN: undefined, DRAN: undefined, gelesen: {}, alt: {} };
+  B.KOSTEN = geld ? B.KOSTEN || undefined : false;
   let lager = null, abRuhe = null;
   const fremd = () => p.konto() !== konto;   // le compte a changé dans un autre onglet : rien de lu avant ne se montre ni ne se garde
   const setz = (x) => { if (!lebt || fremd()) return; B = { ...B, ...x }; if (wer) SITZUNG = { wer, bild: B }; zeige(B); };
@@ -75,12 +84,19 @@ export function quelleNeu({ profil, zeige, porten = PORTEN, dauer = {} }) {
     } catch { /* rien de gardé : l'écran attend le calcul */ }
   };
   gehalten();
+  const mehrkosten = async () => {
+    const teile = await p.kostenTeile(); if (!lebt) return;
+    DK = dauerlaufNeu({ gleichzeitig: 1, ruheMs: 5000, ruheMaxMs: 20000, ...dauer, teile, kontext: (alt) => p.kontext(profil, alt), fertig: (s) => { const w = s.K && s.K.werte, welt = w && w.get("KOSTENWELT"), regel = w && w.get("BETTREGEL"); setz({ KOSTEN: welt && regel ? { welt, regel } : B.KOSTEN || null }); } });
+    const h = await p.horcher({ tabellen: [...new Set(teile.flatMap((t) => t.tabellen))], wecken: (s) => (s.has(ALLES) ? DK.start() : DK.geaendert([...s])) });
+    if (!lebt) { if (h) h.stop(); return; }
+    HK = h; await DK.start();
+  };
   const los = new Promise((ok) => { abRuhe = p.ruhe(ok); }).then(async () => {
     if (!lebt) return; const teile = await p.teile(); if (!lebt) return;
     D = dauerlaufNeu({ gleichzeitig: 2, ruheMs: 2000, ruheMaxMs: 10000, ...dauer, teile, kontext: (alt) => p.kontext(profil, alt), stueck, fertig });
     const h = await p.horcher({ tabellen: [...new Set(teile.flatMap((t) => t.tabellen))], wecken: (s) => (s.has(ALLES) ? D.start() : D.geaendert([...s])) });
     if (!lebt) { if (h) h.stop(); return; }
-    H = h; await D.start();
+    H = h; await D.start(); if (geld && p.kostenTeile) mehrkosten().catch(() => setz({ KOSTEN: null }));
   }).catch((e) => { console.warn("[entscheidungen]", e); fertig({ gescheitert: true }); });
-  return { fertig: los, neu: () => (D ? D.start() : los), stop() { lebt = false; if (typeof abRuhe === "function") abRuhe(); if (H) H.stop(); if (D) D.halt(); } };
+  return { fertig: los, neu: () => (D ? D.start() : los), stop() { lebt = false; if (typeof abRuhe === "function") abRuhe(); if (H) H.stop(); if (D) D.halt(); if (HK) HK.stop(); if (DK) DK.halt(); } };
 }
