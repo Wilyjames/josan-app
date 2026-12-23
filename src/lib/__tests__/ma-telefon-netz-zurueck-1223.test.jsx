@@ -27,3 +27,7 @@ it("② l'étiquette part dès que la file est partie, sans attendre une relectu
   WartetAufNetz({ schluessel: "state:msgs", id: "a" }); expect(bild.neu).toBeUndefined(); file.wartet = false; for (const f of file.rejeu) f("state:msgs", "[]"); expect(bild.neu).toBe(false);
   expect(WartetAufNetz({ schluessel: "state:msgs", id: "a", children: "Absage gemeldet" })).toBe("Absage gemeldet"); expect(file.rejeu.size).toBe(2); bild.ab(); expect([file.rejeu.size, file.schreib.size]).toEqual([1, 1]);
 });
+it("③ Plan : un Leistungsnachweis encore sur le téléphone n'est pas « hochgeladen ✓ » (carte, feuille du jour, ancienne carte)", async () => {
+  const fs = await import("node:fs"); const aus = ["src/modules/maDesign2/plan/Plan.jsx", "src/modules/ma/MaPlan.jsx"].map((d) => fs.readFileSync(d, "utf8")).join("\n");
+  expect(aus.match(/tt\("hochgeladen ✓"\)/g)).toHaveLength(3); expect(aus.match(/<WartetAufNetz schluessel="state:ln" id=\{[^}]+\} klasse="">\{tt\("hochgeladen ✓"\)\}<\/WartetAufNetz>/g)).toHaveLength(3);
+});

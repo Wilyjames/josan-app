@@ -12,7 +12,7 @@ import MaSchichtInfo from "../../components/MaSchichtInfo.jsx";
 import { tt } from "../../i18n.js";
 import { Empty, MaBestZaehler, WeekPicker, Zeiterfassung, kvFarbe, maSichtbareKarten } from "../../legacy/App.jsx";
 import { archivAbrufen } from "../../lib/archivAbruf.js";
-import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";
+import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js"; import WartetAufNetz from "../../components/WartetAufNetz.jsx";
 import { istHM } from "../../lib/bugs947/zeit.js";
 import { DAYS, DAYS_S, dateLabel, dayDate, isoDay, isoWeek, monthKey, monthLabel, tageBis } from "../../lib/dates.js";
 import { PDF_ACCEPT, nurPdfPruefen } from "../../lib/dokument/nurPdf.js"; import { lnFotosAlsPdf, lnFotoPdfAn, LN_FOTO_ACCEPT } from "../../lib/lnPapier.js";   // P75 D9 : sous ln:foto_pdf AUS, la piece passe telle quelle
@@ -617,7 +617,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
                   {rec?(rec.st==="geprueft"?<span className="wchip green">{tt("✓ geprüft")}</span>
                     :rec.st==="abgelehnt"?<span className="wchip red">{tt("abgelehnt")}{rec.motiv?": "+rec.motiv:""}</span>
                     :rec.st==="digital"?<span className="wchip blue">{tt("digital erfasst")}</span>
-                    :<span className="wchip amber">{tt("hochgeladen ✓")}</span>):<span className="fns">{tt("fehlt")}</span>}
+                    :<span className="wchip amber"><WartetAufNetz schluessel="state:ln" id={lnKey(week.tag,e.block,d)} klasse="">{tt("hochgeladen ✓")}</WartetAufNetz></span>):<span className="fns">{tt("fehlt")}</span>}
                   {/* 04.09.2026, règle (1) — A1-14. Ce justificatif SERT À LA PAIE
                       et partait sans un mot. Mot à saisir + phrase d'irréversibilité. */}
                   {rec&&(rec.st==="hochgeladen"||rec.st==="digital")&&<button className="linkbtn" style={{color:"var(--st-gefahr)"}} {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();
