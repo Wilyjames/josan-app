@@ -1,0 +1,107 @@
+// ============================================================
+//  S3-PROFILE · 23.12.2026 — LE JOUR D'UN PROFIL : le matin « par quoi
+//  commencer », le soir « ce qui est fait, ce qui compte pour demain ». PUR.
+//
+//  LES CHOSES QUI ATTENDENT viennent de la liste commune (Z0, `wasLiegtBei`)
+//  dès que l'hôte la passe (`liste`) : même ordre, même identifiant, une chose
+//  réglée disparaît partout. Sans elle, la première chose est la première
+//  ligne de la fiche qui presse.
+//
+//  Trois états par ligne : `nicht` (pas lu, dit tel quel), `offen`, `gut`.
+//  Une règle dont la clé est éteinte ne se dit pas « nicht gelesen » : elle
+//  n'existe pas dans cette maison, la ligne ne se montre pas.
+// ============================================================
+import { PROFIL_FICHE } from "./fiche.js";
+import { RECHNER, plusTage } from "./rechner.js";
+import { SMART_KATALOG } from "../../../lib/smart/katalog.js";
+import { regelnAktiv, regelkreisLesen } from "../../../lib/entscheidungen.js";
+import { signalGewicht } from "../../../lib/hotfixChiffresC1217.js";
+import { berlinTag, anzeigeTag } from "../../../lib/dates.js";
+import { abendBericht } from "../../../lib/assistent/abend.js";
+
+const txt = (v) => String(v == null ? "" : v).trim();
+const L = (v) => (Array.isArray(v) ? v : []);
+export const ABEND_AB = 16;
+const TON = { rot: 0, gelb: 1, info: 2, ok: 3 };
+const SCHWERE = { rot: "rot", hoch: "rot", kritisch: "rot", orange: "gelb", gelb: "gelb", mittel: "gelb", warn: "gelb" };
+
+/** L'heure de Berlin : le téléphone à l'étranger ne change pas le soir de la maison. */
+export function berlinStunde(jetzt) {
+  return +new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", hourCycle: "h23" }).formatToParts(jetzt).find((x) => x.type === "hour").value;
+}
+
+/** Une ligne servie par la file : les tâches de CE profil, sinon le compte de la file entière (mêmes droits). */
+function ausRegeln(z, k, aktiv) {
+  const regeln = z.regeln.filter((r) => aktiv.has(r));
+  if (!regeln.length) return undefined;                       // règle éteinte : la ligne n'existe pas
+  const ko = k.kompass;
+  if (!ko || !ko.gelesen) return null;
+  const meine = L(ko.aufgaben).filter((a) => a && regeln.includes(txt(a.regel)));
+  if (meine.length) {
+    const punkte = z.nurZahl ? [] : [...new Set(meine.map((a) => [a.person, a.baustelle, a.tag ? anzeigeTag(a.tag) : a.frist ? `bis ${anzeigeTag(a.frist)}` : ""].map(txt).filter(Boolean).join(" · ")).filter(Boolean))];
+    const tons = meine.map((a) => SCHWERE[a.schwere] || "info");
+    return { zahl: meine.reduce((s, a) => s + signalGewicht(a.anzahl), 0), punkte, ton: tons.sort((a, b) => TON[a] - TON[b])[0],
+      mindestens: L(ko.stumm).some((x) => x && regeln.includes(txt(x.regel))),
+      aktion: meine[0].aktion && meine[0].aktion.view ? meine[0].aktion : null };
+  }
+  const kreis = regelkreisLesen(k.profil, regeln, k.welt);
+  const da = regeln.map((r) => kreis[r]).filter((x) => x && x.gemessen);
+  if (!da.length) return null;
+  // Ouvert chez un autre : la chose n'est pas à ce profil, mais dire « rien » serait faux.
+  const fremd = da.reduce((s, x) => s + (x.faelle || 0), 0);
+  if (!fremd && da.length < regeln.length) return null;       // une des sources s'est tue : zéro ne se dit pas
+  return { zahl: 0, fremd, punkte: [], ton: "ok" };
+}
+
+/** Une ligne de la fiche → ce que l'écran montre, ou `null` (sans droit, ou règle éteinte). */
+export function zeileRechnen(z, k, f, erlaubt, aktiv = regelnAktiv()) {
+  if (z.sicht && Array.isArray(erlaubt) && !erlaubt.includes(z.sicht)) return null;
+  let r;
+  try { r = z.regeln ? ausRegeln(z, k, aktiv) : RECHNER[z.rechner](k, f); } catch { r = null; }   // une source abîmée se dit « nicht gelesen »
+  if (r === undefined) return null;
+  const basis = { id: z.id, wort: z.wort, ziel: z.sicht ? { view: z.sicht } : null, stand: !!z.stand };
+  if (r === null) return { ...basis, art: "nicht", zahl: null, punkte: [], ton: "info" };
+  const offen = r.zahl > 0;
+  return { ...basis, art: offen ? "offen" : "gut", zahl: r.zahl, punkte: r.punkte, ton: offen ? r.ton : "ok", ...(r.mindestens ? { mindestens: true } : {}), ...(r.fremd ? { fremd: r.fremd } : {}),
+    ...(r.aktion ? { ziel: { view: r.aktion.view, anker: r.aktion.anker || null } } : {}),
+    ...(!offen && z.gut && !r.fremd ? { satz: z.gut } : {}) };
+}
+
+/**
+ *  LE JOUR D'UN PROFIL DE BUREAU.
+ *  @param k       ce qui a été lu (voir rechner.js), avec `welt` et `kompass`
+ *  @param opt     { jetzt, erlaubt, liste } — `liste` = ce que rend `wasLiegtBei`
+ *  @returns null (profil inconnu) ou { phase, tag, zuerst, zeilen, erledigt, bleibt, nichtGelesen, auftraege }
+ */
+export function profilTag(profil, k, { jetzt = new Date(), erlaubt = null, liste = null } = {}) {
+  const fiche = PROFIL_FICHE[txt(profil)];
+  if (!fiche || profil === "mitarbeiter") return null;
+  const zeit = jetzt instanceof Date ? jetzt : new Date(jetzt);
+  const heute = berlinTag(zeit), abend = berlinStunde(zeit) >= ABEND_AB;
+  const f = { heute, tag: abend ? plusTage(heute, 1) : heute, jetzt: zeit };
+  const welt = { ...k, profil }, aktiv = regelnAktiv();
+  const rechne = (l) => l.map((z) => zeileRechnen(z, welt, f, erlaubt, aktiv)).filter(Boolean);
+  const alle = rechne(abend ? fiche.abend : fiche.morgen);
+  // L'ordre du §5 décide entre égaux ; ce qui est rouge passe devant, ce qui n'est qu'un état vient après.
+  const rang = (z) => (z.art === "offen" && !z.stand ? TON[z.ton] : z.art === "offen" ? 4 : z.art === "gut" ? 5 : 6);
+  const zeilen = alle.map((z, i) => [z, i]).sort((a, b) => rang(a[0]) - rang(b[0]) || a[1] - b[1]).map(([z]) => z);
+  const gemeinsam = L(liste && liste.eintraege);
+  const erste = zeilen.find((z) => z.art === "offen" && !z.stand) || null;
+  const zuerst = gemeinsam.length
+    ? { id: gemeinsam[0].id, was: gemeinsam[0].was, wo: gemeinsam[0].wo, wann: gemeinsam[0].wann, folge: gemeinsam[0].folge, ziel: gemeinsam[0].ziel, ton: gemeinsam[0].dringend ? "rot" : "gelb" }
+    : null;
+  const bericht = abendBericht(k.auftraege === undefined ? null : k.auftraege, null, { jetzt: zeit.toISOString() });
+  const getan = abend ? RECHNER.heuteErledigt(welt, f) : null;
+  const katalog = new Map(SMART_KATALOG.map((e) => [e.id, e]));
+  return {
+    phase: abend ? "abend" : "morgen", tag: f.tag, zuerst, zeilen, ersteZeile: erste ? erste.id : null,
+    offen: zeilen.filter((z) => z.art === "offen" && !z.stand).length,
+    nichtGelesen: [...new Set([...zeilen.filter((z) => z.art === "nicht").map((z) => z.wort), ...L(liste && liste.nichtGelesen).map(txt)])],
+    erledigt: !abend ? null : {
+      aufgaben: getan ? getan.punkte : null,
+      auftraege: bericht.auftraegeGelesen ? bericht.getan.map((a) => txt(a.titel || a.text || a.satz)).filter(Boolean) : null,
+      wartenAufJa: bericht.auftraegeGelesen ? bericht.bleibt.length : null,
+    },
+    auftraege: fiche.auftraege.map((id) => katalog.get(id)).filter((e) => e && (!Array.isArray(erlaubt) || !e.ansicht || erlaubt.includes(e.ansicht))).map((e) => ({ id: e.id, satz: e.satz, ansicht: e.ansicht })),
+  };
+}

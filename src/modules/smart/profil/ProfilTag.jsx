@@ -1,0 +1,97 @@
+// ============================================================
+//  S3-PROFILE · 23.12.2026 — « DEIN TAG » : le matin et le soir d'un profil de
+//  bureau dans sa Lage (concept V5 §4.3 et §5). Clé josan:zwilling_eins_1223 ;
+//  AUS : rien n'est monté, « Heute zuerst » d'hier reste.
+//  Une chose d'abord, puis les lignes qui demandent un geste ; ce qui va bien,
+//  ce qui n'est pas lu et les trois ordres tiennent dessous. Un appui ouvre
+//  l'écran où cela se règle. Aucun écrit ici.
+// ============================================================
+import { useInsertionEffect, useMemo } from "react";
+import { tt } from "../../../i18n.js";
+import { profilTag } from "./tag.js";
+import { profilTagStil } from "./stil.js";
+import { useProfilQuellen } from "./quellen.js";
+import { tagKurz } from "./rechner.js";
+import { ansichtenVon } from "../../../lib/roles.js";
+import { startFrageLegen } from "../../assistent/startFrage.js";
+
+const MAX_PUNKTE = 2;
+
+function Zeile({ z, erste, onGehZu }) {
+  const geh = onGehZu && z.ziel && z.ziel.view ? () => onGehZu({ view: z.ziel.view, anker: z.ziel.anker || null }) : null;
+  const mehr = z.punkte.length - MAX_PUNKTE;
+  const inhalt = (<>
+    <span className="pt-w">
+      <b>{tt(z.wort)}</b>
+      {z.punkte.slice(0, MAX_PUNKTE).map((p) => <span key={p} className="pt-leise">{p}</span>)}
+      {mehr > 0 ? <span className="pt-leise">+{mehr} {tt("weitere")}</span> : null}
+    </span>
+    <span className="pt-n">{z.mindestens ? `${tt("mind.")} ` : ""}{z.zahl.toLocaleString("de-DE")}</span>
+  </>);
+  const cls = `pt-z pt-${z.ton}${erste ? " pt-erste" : ""}`;
+  return (
+    <li data-anker="profil.tag.zeile" data-zeile={z.id} data-art={z.art}>
+      {geh ? <button type="button" className={cls} onClick={geh}>{inhalt}</button> : <div className={cls}>{inhalt}</div>}
+    </li>);
+}
+
+/** Le rendu seul (bancs, Planspiel) : `t` = ce que rend `profilTag`. */
+export function ProfilTagAnsicht({ t, onGehZu = null, onAuftrag = null }) {
+  useInsertionEffect(() => { profilTagStil(); }, []);
+  if (!t) return null;
+  const abend = t.phase === "abend";
+  const offen = t.zeilen.filter((z) => z.art === "offen" && !z.stand), stand = t.zeilen.filter((z) => z.art === "offen" && z.stand);
+  const gut = t.zeilen.filter((z) => z.art === "gut");
+  const e = t.erledigt, z0 = t.zuerst;
+  const getan = e ? [...(e.aufgaben || []), ...(e.auftraege || [])] : [];
+  return (
+    <section className="pt" data-anker="profil.tag" data-phase={t.phase} aria-labelledby="pt-t">
+      <div className="pt-kopf">
+        <h3 id="pt-t">{tt(abend ? "Dein Abend" : "Heute zuerst")}</h3>
+        <span className="pt-leise">{abend ? `${tt("Blick auf")} ${tagKurz(t.tag)}` : tagKurz(t.tag)}</span>
+      </div>
+      {e ? (
+        <div data-anker="profil.tag.erledigt">
+          <h4>{tt("Heute erledigt")}</h4>
+          {e.aufgaben === null && e.auftraege === null ? <p className="pt-leise">{tt("nicht gelesen")}</p>
+            : getan.length ? <ul>{getan.slice(0, 5).map((s, i) => <li key={i} className="pt-leise">{s}</li>)}{getan.length > 5 ? <li className="pt-leise">+{getan.length - 5} {tt("weitere")}</li> : null}</ul>
+              : <p className="pt-leise">{tt("Heute ist noch nichts als erledigt eingetragen.")}</p>}
+          {e.wartenAufJa ? <p className="pt-leise">{tt("Aufträge an Josan, die auf dein Ja warten")}: <b>{e.wartenAufJa}</b></p> : null}
+        </div>) : null}
+      {abend && (offen.length || z0) ? <h4>{tt("Für morgen noch offen")}</h4> : null}
+      {z0 || offen.length || stand.length ? <ul>
+        {z0 ? <Zeile erste onGehZu={onGehZu} z={{ id: "zuerst", art: "offen", wort: z0.was, punkte: [[z0.wo, z0.wann].filter(Boolean).join(" · "), z0.folge].filter(Boolean), zahl: 1, ton: z0.ton, ziel: z0.ziel }} /> : null}
+        {offen.map((z) => <Zeile key={z.id} z={z} erste={!z0 && z.id === t.ersteZeile} onGehZu={onGehZu} />)}
+        {stand.map((z) => <Zeile key={z.id} z={{ ...z, ton: "ok" }} onGehZu={onGehZu} />)}
+      </ul> : null}
+      {!z0 && !offen.length && !t.nichtGelesen.length ? <p data-anker="profil.tag.nichts">{tt(abend ? "Für morgen ist nichts offen." : "Heute wartet nichts auf dich.")}</p> : null}
+      {t.nichtGelesen.length ? <p className="pt-leise" data-anker="profil.tag.nicht-gelesen">{tt("Nicht gelesen")}: {t.nichtGelesen.map((w) => tt(w)).join(" · ")}</p> : null}
+      {gut.length ? <details data-anker="profil.tag.gut">
+        <summary>{tt("Geprüft, nichts zu tun für dich")} ({gut.length})</summary>
+        <ul>{gut.map((z) => <li key={z.id} className="pt-leise">{z.satz ? tt(z.satz) : `${tt(z.wort)}: ${z.fremd ? `0 ${tt("bei dir")}, ${z.fremd} ${tt("bei anderen")}` : 0}`}</li>)}</ul>
+      </details> : null}
+      {onAuftrag && t.auftraege.length ? <div data-anker="profil.tag.auftraege">
+        <h4>{tt("Josan übernimmt für dich")}</h4>
+        <div className="pt-knoepfe">{t.auftraege.map((a) => <button key={a.id} type="button" data-auftrag={a.id} onClick={() => onAuftrag(a.satz)}>{tt(a.satz)}</button>)}</div>
+      </div> : null}
+    </section>
+  );
+}
+
+/** Dans la Lage : lit le cache, calcule, montre. `plan` : la porte de la coque qui rend le plan, les Stammdaten et les Anträge
+ *  (celle du Vorausblick ; absente : ces lignes disent « nicht gelesen »). Le monde et le Kompass viennent de `lageFuer`. */
+export default function ProfilTag({ drole, lage, plan = null, radar, jetzt, onGehZu, liste = null }) {
+  const q = useProfilQuellen({ profil: drole, an: true });
+  const { weeks, sd, antraege } = (typeof plan === "function" && plan()) || {};
+  const { welt, ketten, varianten } = lage.profilWelt || {};
+  const { kompass, auftraege } = lage;
+  const minute = Math.floor(new Date(jetzt).getTime() / 6e4), offen = kompass && kompass.gelesen ? kompass.aufgaben.length : -1;
+  const erlaubt = useMemo(() => ansichtenVon(drole), [drole]);
+  const t = useMemo(() => profilTag(drole, { ...q, welt, weeks, sd, antraege, ketten, varianten, kompass, radar,
+    auftraege: auftraege && auftraege.gelesen ? auftraege.liste : null }, { jetzt: new Date(minute * 6e4), erlaubt, liste }),
+  // la coque refait `kompass`, `ketten`… à chaque rendu : on recalcule quand le monde, le plan ou le nombre de tâches change
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  [q, welt, weeks, sd, antraege, erlaubt, drole, minute, liste, radar && radar.score, offen, Array.isArray(ketten) ? ketten.length : -1, auftraege && auftraege.offen]);
+  const auftrag = onGehZu && erlaubt.includes("assistent") ? (satz) => { startFrageLegen(satz); onGehZu({ view: "assistent", anker: null }); } : null;
+  return <ProfilTagAnsicht t={t} onGehZu={onGehZu} onAuftrag={auftrag} />;
+}
