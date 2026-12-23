@@ -123,6 +123,7 @@ export const LESER = {
   "scripts/lib/verlaufSecours.mjs": "le fichier de secours du Verlauf (hors base, hors dépôt) ; NOMME state:eventlog pour dire qu'on n'y écrit jamais — la recopie passe par R6 --aus-secours",
   "scripts/w4/archiv-suche-bank.mjs": "banc LOCAL (PGlite) de la recherche dans l'archive",
   "scripts/lenteur/1214/lage-messung.mjs": "banc LOCAL (PGlite, monde r33) de mesure du chargement de la Lage ; NOMME eventlog dans un commentaire seulement (écritures de premier démarrage du monde frais), n'y écrit jamais (V2-RACCORD, #172)",
+  "scripts/planspiel-fiche-1222/fiche-app.mjs": "banc LOCAL (monde inventé) : écarte par leur nom les écritures du journal observées de l'app ; n'y écrit jamais",
   "scripts/daten/kunde-infrago-fusion.mjs": "M3 (04.12) : NOMME state:eventlog* pour l'EXCLURE de la fusion (histoire, jamais réécrite) et le compter à l'inventaire (select) ; sa trace passe par verlauf_anhaengen (_daten.mjs)",
 };
 
