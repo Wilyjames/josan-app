@@ -31,15 +31,16 @@ const log = (s) => console.error(`[bank] ${s}`);
 const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2", ".wasm": "application/wasm", ".pdf": "application/pdf" };
 
 /** Le build de l'arbre, sur le faux hôte de staging. Refait si le commit ou les fichiers de src ont changé. */
-export function appBauen({ dist = path.join(TMP, "dist"), neu = false } = {}) {
+/** zusatz : du code ajouté à la fin de src/main.jsx dans CE build seulement (rien n'est écrit dans l'arbre) ; sert aux mesures. */
+export function appBauen({ dist = path.join(TMP, "dist"), neu = false, zusatz = "" } = {}) {
   const git = (...a) => execFileSync("git", a, { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
-  const stand = crypto.createHash("sha1").update(git("rev-parse", "HEAD:src") + git("rev-parse", "HEAD:docs/planspiel-1215") + git("diff", "HEAD", "--", "src", "docs/planspiel-1215", "index.html", "public") + git("status", "--porcelain", "--", "src", "docs/planspiel-1215")).digest("hex");
+  const stand = crypto.createHash("sha1").update(git("rev-parse", "HEAD:src") + git("rev-parse", "HEAD:docs/planspiel-1215") + git("diff", "HEAD", "--", "src", "docs/planspiel-1215", "index.html", "public") + git("status", "--porcelain", "--", "src", "docs/planspiel-1215") + zusatz).digest("hex");
   const marke = path.join(path.dirname(dist), path.basename(dist) + ".stand");
   if (!neu && fs.existsSync(path.join(dist, "index.html")) && fs.existsSync(marke) && fs.readFileSync(marke, "utf8") === stand) return dist;
   log("vite build → " + dist);
   fs.mkdirSync(path.dirname(dist), { recursive: true });
   const cfg = path.join(path.dirname(dist), path.basename(dist) + ".vite.mjs");
-  fs.writeFileSync(cfg, `import basis from ${JSON.stringify(path.join(WURZEL, "vite.config.js"))};\nexport default async (env) => { const c = typeof basis === "function" ? await basis(env) : basis; return { ...c, cacheDir: ${JSON.stringify(dist + ".cache")} }; };\n`);
+  fs.writeFileSync(cfg, `import basis from ${JSON.stringify(path.join(WURZEL, "vite.config.js"))};\nexport default async (env) => { const c = typeof basis === "function" ? await basis(env) : basis; const zusatz = ${JSON.stringify(zusatz)}; return { ...c, cacheDir: ${JSON.stringify(dist + ".cache")}, ...(zusatz ? { plugins: [...(c.plugins || []), { name: "bank-zusatz", enforce: "pre", transform: (code, id) => (/\\/src\\/main\\.jsx$/.test(id) ? { code: code + "\\n" + zusatz, map: null } : null) }] } : {}) }; };\n`);
   execFileSync("npx", ["vite", "build", "--config", cfg, "--outDir", dist, "--emptyOutDir"], { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
     env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$|^MODE$|^VITE_/.test(k))), NODE_ENV: "production",
       VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank",
@@ -72,9 +73,9 @@ export function kartelesen(datei) {
   return aus;
 }
 
-export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !dist, neueWelt = false, nachSchreiben = null, weltFertig = null } = {}) {
+export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !dist, neueWelt = false, zusatz = "", nachSchreiben = null, weltFertig = null } = {}) {
   if (!karte) throw new Error("karte : le fichier des clés de la prod manque (docs/plan-1217/controle/CLES-PROD-….tsv du bus)");
-  const DIST = bauen ? appBauen({ dist }) : path.resolve(dist);
+  const DIST = bauen ? appBauen({ dist, zusatz }) : path.resolve(dist);
   const server = http.createServer((req, res) => {
     let f = path.join(DIST, decodeURIComponent(new URL(req.url, "http://x").pathname));
     if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");

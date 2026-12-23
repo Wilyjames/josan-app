@@ -7,21 +7,10 @@
 // ============================================================
 import fs from "node:fs"; import path from "node:path";
 import { direktStarten } from "./bank-direkt.mjs"; import { weltDirekt, PERSON } from "./welt-direkt.mjs";
-import { stadtOeffnen, tip, text, zeilen, blick, finden, stand, SCHMUTZ } from "./stadt.mjs";
+import { antworten } from "./gesten-app.mjs"; import { stadtOeffnen, tip, text, zeilen, blick, finden, stand, SCHMUTZ } from "./stadt.mjs";
 const HAUS = "#innen, #seite", GRENZE = 5000, WARTEN = 20000, TMP = path.resolve(process.env.BANK_TMP || "/tmp/planspiel-abnahme"), BILD = path.join(TMP, "bilder-direkt"); fs.mkdirSync(BILD, { recursive: true });
 const bericht = [], schlaf = (ms) => new Promise((r) => setTimeout(r, ms));
 const bank = await direktStarten({ karte: process.env.KARTE, an: (process.env.AN || "").split(",").filter(Boolean), dist: process.env.DIST, bauen: !process.env.DIST, weltFertig: weltDirekt });
-
-/** Le geste du salarié : répondre à sa prochaine Schicht ouverte (elle peut être la semaine suivante). Rend l'heure de l'écriture. */
-async function antworten(ma, wort) {
-  const p = ma.page, knopf = p.locator("button").filter({ hasText: wort }).first();
-  for (let i = 0; i < 3 && !(await knopf.count()); i++) { await p.getByLabel("Nächste Woche").first().click().catch(() => {}); await schlaf(1200); }
-  if (!(await knopf.count())) return { grund: `Knopf ${wort} fehlt beim Mitarbeiter` };
-  const n = ma.schreiben.length; await knopf.scrollIntoViewIfNeeded(); await knopf.tap(); await schlaf(500);
-  // une feuille peut demander la raison ou un dernier oui
-  for (let i = 0; i < 4 && ma.schreiben.length === n; i++) { const blatt = p.locator('[role="dialog"], dialog[open]').last(); if (await blatt.count()) { const feld = blatt.locator("textarea, input[type=text]").first(); if (await feld.count()) await feld.fill("Termin (erfunden)").catch(() => {}); await blatt.locator("button").filter({ hasText: /Ablehnen|Absenden|Senden|Bestätigen|Ja|Termin|Weiter/ }).last().tap({ timeout: 2000 }).catch(() => {}); } await schlaf(700); }
-  const w = ma.schreiben.slice(n).filter((x) => !/fehler|telemetr|nutzung|praesenz|presence/i.test(x.pfad)); return w.length ? { ab: w[0].wann, wege: [...new Set(w.map((x) => x.pfad.split("/").pop()))] } : { grund: `nichts geschrieben nach ${wort}` };
-}
 
 async function lauf(breite, hoehe) {
   const aus = [], pruef = (was, ok, mehr = "", ms = null) => { aus.push({ was, ok: ok === true, mehr: ok === true ? "" : String(mehr || ok || "").slice(0, 260), ms }); };
