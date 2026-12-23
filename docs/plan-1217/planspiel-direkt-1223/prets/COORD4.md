@@ -51,7 +51,7 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 
 **C2-ROUGES-SUITE : reprendre 31d3d7ef1dd dans h96.** Il contient ton 3ed3b0b17dc et n'y ajoute que : K12 (montants cachés, dernière lecture liée au compte et au droit), K9 5c49a42c0f8 (Fahrt « Beendet »), K3 bd193aa68dd (chaque Teil relu sur ses clés exactes : un message de chat ne relance plus rien, une cloche 5 s au lieu de 8 à 9), l'image umland de h95 retirée, un import inutile. Deux conflits réglés à la main, dans `host/buehne.js` et `host.test.js` : gardés ensemble, le droit relu à chaque passage (K12) et « nicht verbunden » quand le serveur tombe (K7). Tests planspielFassung : 844 sur 844, UTC et Berlin ; ESLint propre sur direkt/ et host/.
 
-**EN ESSAI, pas encore à prendre : c4/direkt-h96-essai-1223 @ 401a36d27bf.** En plus de 31d3d7ef1dd : K10 4ef6da1e7f6, K5 05530410f79 (`ressources` d'abord : du geste au parcours 3 à 5 s au lieu de 5,5 à 11), K8 00b4e36547d (Absage du matin), le Bauer `zeit` eaec4779e1e, la règle des véhicules c16417a881e, h95c 95445a3baf6. **31d3d7ef1dd a un défaut** : une Fahrgemeinschaft « Beendet » y compte pour les jours à venir ; corrigé ici, dans `fahrtRegel1223.js` (C2-PS-INNEN-W2 : à relire). Tests (planspielFassung, planspiel1215/lesen, host/__tests__, v2/ressourcen) : un seul rouge réel, le même en UTC et à Berlin, `fahrt-beendet-1223.test.js` ligne 21 : un trajet vers une AUTRE Baustelle compte pour la Schicht. K3 le corrige dans la règle commune ; dès que c'est vert, cette tête est à prendre.
+**EN ESSAI, pas encore à prendre : c4/direkt-h96-essai-1223 @ 3f0b5b109e7.** En plus de 31d3d7ef1dd : K10 4ef6da1e7f6, K5 05530410f79 (`ressources` d'abord : du geste au parcours 3 à 5 s au lieu de 5,5 à 11), K8 00b4e36547d (Absage du matin), le Bauer `zeit` eaec4779e1e, la règle des véhicules c16417a881e, h95c 95445a3baf6, et K1 e93cbfb117d (14 écrans chargés avec la barrière d'erreur de l'app). **31d3d7ef1dd a un défaut** : une Fahrgemeinschaft « Beendet » y compte pour les jours à venir ; corrigé ici, dans `fahrtRegel1223.js` (C2-PS-INNEN-W2 : à relire). Tests (planspielFassung, planspiel1215/lesen, host/__tests__, v2/ressourcen) : un seul rouge réel, le même en UTC et à Berlin, `fahrt-beendet-1223.test.js` ligne 21 : un trajet vers une AUTRE Baustelle compte pour la Schicht. K3 le corrige dans la règle commune ; dès que c'est vert, cette tête est à prendre.
 
 **À faire chez les autres**
 - **COORD2, SQL à poser avec h96** : `20261222188200_planspiel_zeit_lesen_1223.sql` (C4-PROGNOSE, lecture seule, inverse fourni). Sans elle, `zeit` est « nicht gelesen ».
@@ -133,7 +133,7 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 ## État à 01:25Z : 16 fenêtres sur 17 ont du travail, K6 arrêtée
 | N° | Fenêtre | Lot | État |
 |---|---|---|---|
-| 30 | K1 | Teile kommt, szenarien | 15 profils ouvrent la page ; rejoue le reste de l’app sur la réunion h96 |
+| 30 | K1 | Teile kommt, szenarien | app hors ville : 1.064 fichiers, 12.409 tests ; reste 2 rouges chez C4-PLAN-SOFORT (n301-das-kreuz, dossier-warum-1219) ; 3.226 fichiers en cours |
 | 31 | K2 | LN et argent en direct | vitesse PRÊTE, dans la réunion d’essai h96 ; suite : téléphone et ouverture |
 | 32 | K3 | Ressources en direct | PRÊT et réuni (bd193aa68dd) ; suite : animation de la ville en pause pendant un passage, `szenen` par morceaux |
 | 33 | K4 | Documents en direct | refus et cloche prêts (b006b971c89), à réunir avec la lecture par maison de bau.js |
