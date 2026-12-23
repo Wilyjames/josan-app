@@ -30,5 +30,6 @@ Branches `c4/app-srv-schnell-1223` (1 à 17, en production) et `c4/app-srv-schne
 | 24 | 40 personnes qui rouvrent sans arrêt : la lecture groupée n'aide pas | | 1 451 → 1 524 | MANQUE |
 | 25 | `app_state` : blobs `state:` aussi dans `kv_zeilen`, et `backup:okt-umschluesseln:*` | Attend les nombres de COORD2 | | MANQUE |
 | 26 | Purge des avis lus de plus de 90 jours, clé `notifications:purge_gelesen_1216` | Efface des données : décision du Chef | les avis ne ralentissent aucun appel mesuré | DÉCISION |
+| 27 | « Zur Kenntnis genommen » refusé (403) pour neuf sortes d'alertes (R16) | 634000 | rouge puis vert, 16 comptes | FAIT, à poser |
 
 **Vérifié, pas un défaut :** au banc, un Mitarbeiter recevait `state:dokumente` en entier. Cela vient du monde inventé, où les portes (`app_state_c15_schalter`) sont ouvertes. Portes fermées : aucun document. La lecture pour COORD2 demande maintenant l'état des portes en production.

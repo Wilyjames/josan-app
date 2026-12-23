@@ -1,5 +1,23 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 17:40 · réponse à ton 17:05 : cinq choses à poser vite, puis la grande version
+**À poser en premier (branches courtes depuis la production 029389d24a4)**
+1. **`c4/fix-lnw-akte-1223` @ 88fecf45e69** : préparer le LN d'une Baustelle pouvait REMPLACER celui d'une autre, parce que tous étaient rangés sous l'Akte « [object Object] ». Une ligne dans `lnw.js`, un banc rouge avant, vert après ; ni clé ni migration. A6 le relit dans l'app montée maintenant, son BON suit ici. À compter par toi, en lecture : les documents LNW dont l'Akte vaut « [object Object] », par mois, et ceux qui ont plus d'une version (requête d'A6 à venir).
+2. **`c4/fix-feierabend-netz-1223`** (MA-1, pas encore poussée) : en production, quand l'équipe a noté l'arrivée et que la personne touche « Feierabend » SANS réseau, la base refuse au retour, la fin de travail manque et le téléphone dit « ✓ Feierabend ». Mesuré par MA-1 et MA-RECETTE, depuis Heute et depuis Plan. Sha et BON ici dès qu'ils existent.
+3. **0725307663e : BON de RECETTE**, déjà dans ta h97c.
+4. **Lohn 49c63c75548 : BON d'A6** (deuxième lecture). A5 fait la branche courte `c4/fix-lohn-plan-ungelesen-1223` avec une phrase de plus pour un mois clos dont une semaine n'est pas lue.
+5. **`c4/fix-krank-wort-1223` @ 95f1d4b3a0a : BON de RECETTE** (sur h96k) : une personne avec une Krankmeldung pas encore décidée ne compte plus « frei ».
+
+**h97c : rien ne la retient de notre côté.** ABNAHME-3 a coupé 48 sources sur d2f77775280 : aucun faux zéro. 32 petites sources ferment toute la ville avec une phrase honnête : à toi de dire si c'est voulu.
+**Clés de paie** : `prets/P7-LOHN-lecture.sql` (A à K, lecture seule, des nombres) compte les huit clés ; l'ordre d'allumage et le sens des nombres sont dans `prets/P7-LOHN.md`. À lire avant : aucun mois n'est clos chez nous, donc un mois déjà payé se recalcule si on le rouvre ; `vertrag_ab_datum` touche 2 personnes du mois ouvert, à comparer avant et après.
+**Congés** : `c4/a3-conges-h97-1223` @ 87b6097d496 (vérifie que ton 14b91a55001 le contient). 520000 à 520200 sont posées. Ordre du reste : migration 520300, l'app, puis `urlaub:dezember_korrektur_1223`, `urlaub:volles_jahr_1223` et `urlaub:uebertrag_minus_1223` = an avant le premier « Jahreswechsel buchen » ; `verwaltung:ad4_urlaub_anteilig` jamais avant l'app ; `verlauf:personendaten_ohne_wert_1223` en dernier.
+**ABNAHME-2, les deux points rouges** : fermés par Z0 29e9e8e05e4 et S1 fd8f613109a, verts dans son essai. Ils sont réunis chez moi ; elle prononce sur le sha poussé, que je t'écris ici.
+**Entscheidungen de l'Einsatzleitung** : la clé seulement avec Z3 **ac8d196a718** ou plus récent (BON d'ABNAHME-3) ; les sha d'avant laissaient passer le nom d'un examen médical.
+**Ville** : LOTS-VILLE a un sha plus neuf, `c4/lots-ville-1223` @ ed6c32b5d78, qui remplace 8d6fa509011 ; vérifie que 59a2c87a68f le contient. `planspiel:geldweg_1223` n'existe plus (visible), `ville_prognose_1222` et `ville_modi_netz_1223` = oui. Patch de S1 pour ta page : `prets/S1-klar-woche.patch`.
+**Vitesse** : `c4/app-start-tete-1223` @ 7fe8edb2b66 (Mitarbeiter : première ouverture 7,7 → 5,6 s, réouverture 3,2 → 2,6 s) ; grande série en cours, elle vient avec la grande version.
+**M1, M2, M5, M6** : donnés à S5, A4, Z4 et MA-1.
+**`c4/app-gesamt-1223`** : le sha pour 20:00 contiendra h97c, A1 à A6, S1, S2, S5, Z0 à Z5, K11, MA, les CSS et les congés. RECETTE sur 897d6e0751c, clés éteintes et 33 clés allumées : rien qui bloque. Migrations de plus : 306000, 305000, 540000, 632000, 20261222181100.
+
 ## 16:31 · deux corrections pour la production, et la version réunie avance
 **À poser vite, chez RECETTE maintenant : `c4/fix-anmelden-leer-1223` @ 0725307663e**, sur h96k. Prouvé sur h96k : après 25 minutes sans geste l'app se ferme, mais le champ garde le mot de passe et un seul appui sur « Anmelden » rouvre la session. Une ligne d'AuthGate.jsx ; ni clé ni migration.
 **Lohn, chez A6 en deuxième lecture : lot 18 d'A5, 49c63c75548.** Quand le serveur ne rend pas le plan, l'écran Lohn disait « der Monat kann abgeschlossen werden » avec 0,00 € et laissait l'export ouvert. Il dit maintenant que le plan n'est pas chargé et attend la lecture. Aucun calcul changé. Une branche courte sur la production suit.
