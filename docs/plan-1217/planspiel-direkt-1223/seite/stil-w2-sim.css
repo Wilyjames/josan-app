@@ -2,17 +2,17 @@
 .simk{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .simk .chip{white-space:nowrap}
 .simk time{font-size:12.5px;color:var(--txt2);white-space:nowrap;font-variant-numeric:tabular-nums}
-.simk+h2{font-size:22px;line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
+
 .simk+h2+p b{color:var(--txt);font-weight:640}
 .simz{padding-left:0;margin-top:8px;display:inline-flex;align-items:center;gap:6px}
 .simh{align-items:center;margin-bottom:2px}.simh h3{margin:0}.simh .mini{padding-right:0;white-space:nowrap}
-.wahl.simw{padding:12px 11px}
+
 .wahl.simw .split{align-items:flex-start;gap:10px}
 .wahl.simw .split .row{align-items:flex-start;min-width:0}
 .wahl.simw .split b{line-height:1.3;overflow-wrap:anywhere}
 .wahl.simw .split strong{white-space:nowrap;font-size:15px;line-height:1.3;color:var(--txt);font-variant-numeric:tabular-nums}
 .wahl.simw .split strong.leise{font-size:12.5px;font-weight:500;color:var(--txt2);padding-top:2px}
-.wahl.simw p{margin:6px 0 0;font-size:12.5px;line-height:1.4}
+.wahl.simw p{margin:6px 0 0}
 .wahl.simw p.gr{color:var(--mint);font-weight:560}.wahl.simw p.ge{font-weight:560}
 .wahl.simw p.simg{color:var(--txt);margin-top:3px}.wahl.simw p.simg b{color:var(--lila);font-weight:640}
 .wahl.simw p.ro,.wahl.simw .ro{color:var(--rot)}
@@ -42,7 +42,7 @@
 .simtun .paar{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px;margin:0}
 .simtun .paar button{padding-left:8px;padding-right:8px;font-size:12.5px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.simd>summary .ico{transition:none}}
-@media (max-width:950px){.simk+h2{font-size:22px}}
+
 /* Was das Ja wirklich tut: steht im Fenster zuerst, solange die App den letzten Schritt nicht selbst macht */
 .simapp{display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;margin:12px 0 4px;padding:13px;border-radius:var(--r2);border:1px solid var(--haar);background:var(--p2)}
 .simapp>.ico{width:20px;height:20px;color:var(--gelb);margin-top:1px}

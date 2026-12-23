@@ -8,7 +8,7 @@
 /* Der Knopf „Vollbild“ steht mit seinem Namen da, nicht nur als Zeichen */
 #werkzeug .wt{width:auto;padding:0 10px 0 8px;gap:7px;font-size:12.5px;font-weight:620;color:var(--txt)}
 #werkzeug .wt .ico{width:17px;height:17px}
-#werkzeug .wt.an{color:var(--gold);background:#f1ca7e1c}
+
 @media(max-width:1180px){#rahmen:not(.voll) #werkzeug .wt span{display:none}#rahmen:not(.voll) #werkzeug .wt{width:34px;padding:0}}
 
 /* ---- Vollbild: Die Stadt liegt unter allem, Kopf und Leisten schweben darüber ---- */
@@ -27,16 +27,16 @@
 #rahmen.voll #zband:not(.aus):not(.da) .zb3{padding:2px 3px 2px 9px;flex:0 0 auto}
 /* nie zweizeilig: Wird es eng, kürzt sich „Kopie vom …“, das Wort „Nicht verbunden“ bleibt */
 #rahmen.voll #zband:not(.aus):not(.da){flex-wrap:nowrap}
-#rahmen.voll #zband:not(.aus):not(.da) .zb1{flex:0 1 auto;overflow:hidden}
-#rahmen.voll #zband:not(.aus):not(.da) .zb1 span{overflow:hidden;text-overflow:ellipsis}
+#rahmen.voll #zband:not(.aus):not(.da) .zb1{flex:0 1 auto}
+#rahmen.voll #zband:not(.aus):not(.da) .zb1 span{text-overflow:ellipsis}
 #rahmen.voll #zband.aus,#rahmen.voll #zband.da{left:16px;right:calc(var(--rechts) + 16px);padding:6px 12px;border-radius:var(--r1);text-shadow:none}
 #rahmen.voll #zband.aus{background:var(--p2);border:1px solid var(--haar)}
 #rahmen.voll #zband.da{background:var(--p2);border:1px solid var(--haar)}
 #rahmen.voll #zst{top:calc(var(--kopf) + 30px)}
-#rahmen.voll #werte{top:calc(var(--kopf) + 48px)}
+
 #rahmen.voll #legL{top:calc(var(--kopf) + 112px)}
-#rahmen.voll #werkzeug{top:calc(var(--kopf) + 34px);right:calc(var(--rechts) + 16px)}
-#rahmen.voll #ebenen{top:calc(var(--kopf) + 84px);right:calc(var(--rechts) + 16px)}
+#rahmen.voll #werkzeug{right:calc(var(--rechts) + 16px)}
+#rahmen.voll #ebenen{right:calc(var(--rechts) + 16px)}
 #rahmen.voll #zeit{left:max(16px,calc((100% - var(--rechts) - 1240px) / 2));right:calc(var(--rechts) + max(16px,calc((100% - var(--rechts) - 1240px) / 2)));bottom:20px}
 #rahmen.voll #meldung,#rahmen.voll #toast{left:calc((100% - var(--rechts)) / 2)}
 #rahmen.voll #meldung{bottom:106px}
@@ -45,7 +45,7 @@
 #rahmen.voll #tourBar{right:var(--rechts);top:calc(var(--kopf) + 34px)}
 #rahmen.voll #innen{padding-top:calc(var(--kopf) + 28px);padding-right:var(--rechts)}
 #rahmen.voll #szene:before{background:linear-gradient(transparent 78%,#04101d99 100%)}
-#rahmen.voll .vaus{color:#ffe7b8;border-color:var(--haar);background:var(--p2);font-weight:640}
+#rahmen.voll .vaus{font-weight:640}
 #rahmen.voll .vaus .ico{color:var(--gold)}
 /* Die Tafel „Details“: im Vollbild eine Karte über der Stadt, zum Auf- und Zuklappen */
 #rahmen.voll #seite{display:none}
@@ -54,8 +54,8 @@
 #rahmen.voll.menue #leiste{display:flex;z-index:20}
 /* Breiter Bildschirm: die Zahlen rücken in die Ecke, „Nicht verbunden“ steht daneben, die Farben unten links. So bleibt das Haus der Geschäftsführung frei. */
 @media(min-width:1400px){
-#rahmen.voll #zst{top:calc(var(--kopf) + 4px)}#rahmen.voll #werte{top:calc(var(--kopf) + 22px)}
-#rahmen.voll #zband:not(.aus):not(.da) .zb1{margin-left:392px}
+#rahmen.voll #zst{top:calc(var(--kopf) + 4px)}
+
 #rahmen.voll #zband.aus,#rahmen.voll #zband.da{left:404px}
 #rahmen.voll #legL{top:auto;bottom:158px}   /* über der Zeile der Meldung: Eine lange Meldung reicht sonst bis unter die Farben */
 }
@@ -92,9 +92,9 @@
 #rahmen.voll #szene:before{background:linear-gradient(#07131e 168px,#07131e00 300px,#07131e00 76%,#04101dcc 100%)}
 #rahmen.voll.tafel #szene:before{background:linear-gradient(#07131ecc 60px,#07131e00 190px)}
 #rahmen.voll #zst{top:calc(var(--kopf) + 24px)}
-#rahmen.voll #werte{top:calc(var(--kopf) + 42px)}
-#rahmen.voll #werkzeug{top:calc(var(--kopf) + 26px);right:8px}
-#rahmen.voll #ebenen{top:calc(var(--kopf) + 130px);right:8px}
+
+#rahmen.voll #werkzeug{right:8px}
+#rahmen.voll #ebenen{right:8px}
 #rahmen.voll #zeit{left:7px;right:7px;bottom:22px}
 #rahmen.voll #meldung{bottom:94px}
 #rahmen.voll #folgK{right:8px;bottom:134px}
@@ -107,9 +107,9 @@
 @media(max-height:520px){
 #rahmen.voll{--kopf:44px}
 #rahmen.voll #zband{display:none}
-#rahmen.voll #zst{top:calc(var(--kopf) + 2px)}#rahmen.voll #werte{top:calc(var(--kopf) + 20px);padding:6px 0}
+#rahmen.voll #zst{top:calc(var(--kopf) + 2px)}#rahmen.voll #werte{padding:6px 0}
 #rahmen.voll #legL{display:none}
-#rahmen.voll #werkzeug{top:calc(var(--kopf) + 4px)}
+
 #rahmen.voll #zeit{bottom:18px;padding:7px 12px}
 #rahmen.voll #meldung{display:none}
 #rahmen.voll.tafel #seite{top:var(--kopf);left:auto;right:8px;bottom:18px;width:min(46vw,380px);height:auto;border-width:1px;border-radius:var(--r2)}
@@ -122,4 +122,4 @@
 /* Nicht gelesen ist kein 0: kleiner und in Gelb, damit es nicht wie eine Zahl aussieht */
 .bahnz strong.ngl{font-size:12.5px;font-weight:620;color:#ffcf80;white-space:nowrap}
 /* Die kurze Meldung trägt die Farbe ihres Inhalts */
-#toast.x{background:var(--p2);border-color:var(--haar);color:#ffe3dd}#toast.x .ico{color:#ff8974}#toast.w{background:var(--p2);border-color:var(--haar);color:#fff1d6}#toast.w .ico{color:#ffcf80}
+#toast.x{background:var(--p2);border-color:var(--haar);color:#ffe3dd}#toast.x .ico{color:#ff8974}#toast.w .ico{color:#ffcf80}
