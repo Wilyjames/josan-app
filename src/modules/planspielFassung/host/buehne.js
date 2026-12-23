@@ -37,7 +37,7 @@ export function buehneNeu({ antrieb, horcher, letzteHolen = async () => null, ur
     gibAusfall: (x) => { if (!lebt) return; if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: x.nichtGelesen }); if (x.weg) serverWeg = true; puls() },
     gib: (p) => {
       if (!lebt) return; serverWeg = !!p.weg   // le « puls » qui suit chaque passage (arbeitet) le dit
-      if (p.gelesen == null || startFehlt(p.werte).length) { if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: p.nichtGelesen }); return }
+      if (p.gelesen == null || startFehlt(p.werte).length) { console.warn(`[planspiel-fassung] die Stadt braucht noch: ${startFehlt(p.werte).join(', ')} · ${(p.nichtGelesen || []).map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(' · ')}`); if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: p.nichtGelesen }); return }
       const b = fuerProfil(bloeckeVon(p.werte), ich.k), { d3, ng, rang } = stueckeFuellen({ d1: b.d1, d3: b.d3, ng: p.nichtGelesen, alt: jetzt || letzte })
       b.d3 = { ...d3, profil: { ...d3.profil, ich } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
       jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang }; for (const k of BLOECKE) jetzt[k] = JSON.stringify(b[k])
