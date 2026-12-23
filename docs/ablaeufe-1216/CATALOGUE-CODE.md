@@ -17,7 +17,7 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 6019 |
+| fichiers lus | 6047 |
 | fonctions qui écrivent | 750 |
 | gestes (atteints par un écran) = Schritte | 455 |
 | tâches du système (aucun écran) | 295 |
@@ -104,7 +104,7 @@
 |  bestaetigung Repository Roh | 3. Zuruecknehmen | `src/modules/bestaetigung/repository.js:459` | `src/legacy/App.jsx:12825` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
 |  rueck Repository Roh | 1. Erfassen | `src/modules/bestaetigung/repository.js:684` | `src/legacy/App.jsx:13314` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
 |  rueck Repository Roh | 2. Verwerfen | `src/modules/bestaetigung/repository.js:924` | `src/legacy/App.jsx:3946` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
-|  rueck Repository Roh | 3. Fall Erledigt | `src/modules/bestaetigung/repository.js:952` | `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:886` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
+|  rueck Repository Roh | 3. Fall Erledigt | `src/modules/bestaetigung/repository.js:952` | `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
 |  rueck Repository Roh | 4. Zuruecknehmen | `src/modules/bestaetigung/repository.js:803` | `src/legacy/App.jsx:12825` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
 | Kv | 1. List | `src/modules/bestaetigung/repository.js:159` | `src/legacy/App.jsx:9006` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
 | Bestaetigung | 1. Vor | `src/modules/bestaetigung/repository.js:1115` | `src/legacy/App.jsx:14614` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
@@ -359,7 +359,7 @@
 | Backup | 2. Sicherung Ablegen | `src/lib/backup.js:1020` | `src/modules/diagnose/components/DiagnoseView.jsx:1091` | master | — | sonder.werksreset (fichier, `src/lib/backup.js:1045`) |
 | Backup | 3. Dashboards Zuruecksetzen | `src/lib/backup.js:1048` | `src/modules/diagnose/components/DiagnoseView.jsx:825` | master | — | sonder.werksreset (fichier, `src/lib/backup.js:1045`) |
 | Backup | 4. Backup Wiederherstellen | `src/lib/backup.js:1656` | `src/modules/diagnose/components/DiagnoseView.jsx:780` | master | — | sonder.werksreset (fichier, `src/lib/backup.js:1045`) |
-| Baustelle Cascade | 1. Verwaiste Baustellendaten Bereinigen | `src/lib/baustelleCascade.js:3033` | `src/modules/diagnose/components/DiagnoseView.jsx:988` | einsatzleiter | — | plan (fichier, `src/lib/baustelleCascade.js:135`) |
+| Baustelle Cascade | 1. Verwaiste Baustellendaten Bereinigen | `src/lib/baustelleCascade.js:3034` | `src/modules/diagnose/components/DiagnoseView.jsx:988` | einsatzleiter | — | plan (fichier, `src/lib/baustelleCascade.js:135`) |
 | Duplikation Schreiben | 1. Duplikation Schreiben | `src/lib/duplikationSchreiben.js:44` | `src/legacy/App.jsx:8605` | einsatzleiter | — | plan (chemin du fichier, `src/lib/roles.js:1096`) |
 | Files | 1. Save File | `src/lib/files.js:40` | `src/legacy/App.jsx:13858` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (chemin du fichier, `src/lib/roles.js:1338`) |
 | Files | 2. Datei Entfernen | `src/lib/files.js:195` | `src/legacy/App.jsx:13860` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (chemin du fichier, `src/lib/roles.js:1338`) |

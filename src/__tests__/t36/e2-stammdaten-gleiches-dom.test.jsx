@@ -94,6 +94,7 @@ describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => 
         ['<div class="sec-sub">Das Stundenkonto folgt dem Vertrag', '<div class="sec-sub">Inhaber 27.10.2026: das Stundenkonto folgt dem Vertrag'],
         ["nur ein abgelaufener Nachweis mit eingeschalteter Sperre sperrt.", "nur ein abgelaufener Nachweis sperrt."],   // A3 (23.12), ordre du Chef : ohne Sperre kein Blockieren
         ["Nur bei abgelaufenem Nachweis mit eingeschalteter Sperre (Standard)", "Nur bei abgelaufenem Nachweis (Standard)"],
+        ["ohne Funktion: ", "ohne_funktion: "],   // A3 (23.12) : le nom de code ne se montre pas
       ].reduce((h, [neu, alt]) => h.replace(neu, alt), html);
       if (sha(hier) !== soll.sha) writeFileSync(path.join(tmpdir(), `t36-e2-${name}.html`), html);   // l'écart se lit à côté
       expect(hier.length).toBe(soll.laenge);

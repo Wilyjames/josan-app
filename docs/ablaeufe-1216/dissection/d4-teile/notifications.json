@@ -702,7 +702,7 @@
     [
      1070,
      1233,
-     "Outils : kuerzen plafonne la liste kv (2000/8000), FRISCH (WeakSet des objets neufs), sb(), eigeneId, meldungenLotLesen lit par rpc glocke_meldungen (l.1155, lecture), lecture du lesestand avec repli, dédoublonnage des lectures en vol (Map.delete l.1181), adressenVon, istHinweis, zeileAlsMeldung qui convertit une ligne de table en avis."
+     "Outils : kuerzen plafonne la liste kv (2000/8000), FRISCH (WeakSet des objets neufs), sb(), eigeneId, meldungenLotLesen lit par rpc glocke_meldungen (l.1155, lecture), lecture du lesestand avec repli, dédoublonnage des lectures en vol (Map.delete l.1181), adressenVon, istHinweis, zeileAlsMeldung qui convertit une ligne de table en avis. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1234,
