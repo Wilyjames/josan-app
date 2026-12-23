@@ -10,6 +10,7 @@
 export const LEITSTAND = "src/modules/zwillingRegler/leitstand/Leitstand.jsx";
 
 export const LEITSTAND_ERGAENZUNGEN = Object.freeze([
+  { lot: "LAGE-KETTE", zeile: 339, neu: ", zuerst: teil === \"oben\" })", alt: " })" },   // 1d860963cfb (23.12) : la Kette de la Lage lit ses propres sources d'abord
   { lot: "S5-LAGE", zeile: 337, neu: ", teil = null } = {})", alt: " } = {})" },
   { lot: "S5-LAGE", zeile: 342, neu: " if (teil === \"oben\") return <Ansicht teil={teil} daten={daten} faelle={faelle} heute={heute} darf={darfR} neu={neu} onGehZu={kachelGehZu(onGehZu, { heute })} zeitraumStart={kachelRueckZeitraum() || undefined} />;   /* S5-LAGE 23.12 : en haut de la Lage, la Kette et ses tuiles ; « rest » : dans « Mehr zur Lage » ; null : l'écran entier */", alt: "" },
   { lot: "S5-LAGE", zeile: 343, neu: "{teil === \"rest\" && !leitstandPremiumAn() ? null : <Ansicht teil={teil} daten", alt: "<Ansicht daten" },
