@@ -31,6 +31,10 @@ describe("die Form", () => {
     expect(was).toEqual({ a: "Musterstadt: ein Helfer fällt aus", b: "Musterstadt: ein Sicherungsposten fehlt", c: "Musterstadt: zwei Helfer fallen aus", d: "Musterstadt: ein Weichenschließer / HFE fehlt" });
     expect(r.eintraege[0].warum).toBe("Verlangt ist eine Person als Sicherungsposten, eingeteilt ist niemand."); expect(r.eintraege.find((e) => e.id === "b").lage.warum).toBe("Es fehlt: 1 × Sakra."); expect(JSON.stringify([...r.eintraege, ...r.danach])).not.toMatch(/HELFER|100 SI|150 SA|WS HFE/);
   });
+  it("auch der Ort nennt keinen Code", () => {
+    const r = wasLiegtBei({ profil: "einsatzleiter", jetzt, teile: { FAELLE: { faelle: [{ id: "a", sorte: "Stelle unbesetzt", zustaendig: "einsatzleiter", zustand: "offen", baustelle: "Projekt Muster · Funktion 200 HELFER", titel: "x" }], nichtGelesen: [] } } });
+    expect(r.eintraege[0].wo).toBe("Projekt Muster · Funktion Helfer");
+  });
   it("ohne Uhrzeit wird nichts geraten", () => { expect(() => wasLiegtBei({ profil: "qm", teile })).toThrow(/jetzt/); });
 });
 

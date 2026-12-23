@@ -312,7 +312,7 @@ function gruppenVon(offen, jede, profil) {
 }
 
 /** « 200 HELFER » est un code de l'app : une carte dit « Helfer ». Ce qui est vide reste vide. */
-const ohneCode = (e) => { for (const k of ["was", "folge", "warum"]) if (e[k]) e[k] = kurzSatz(e[k]); if (e.lage) for (const k of ["wen", "warum", "folge", "versucht"]) if (e.lage[k]) e.lage[k] = kurzSatz(e.lage[k]); };
+const ohneCode = (e) => { for (const k of ["was", "wo", "folge", "warum"]) if (e[k]) e[k] = kurzSatz(e[k]); if (e.lage) for (const k of ["wen", "warum", "folge", "versucht"]) if (e.lage[k]) e.lage[k] = kurzSatz(e.lage[k]); };
 
 /** Les sept réponses que le Planspiel donne déjà avec le cas (`lage`, C2-INFO-FAELLE). Ce qu'il dit ne pas avoir (`fehlt`) reste vide ici : jamais une valeur. Pas de `lage` : null, la carte garde les siennes. */
 function lageAus(l) {
