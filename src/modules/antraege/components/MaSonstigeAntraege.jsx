@@ -88,8 +88,8 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
     else if (r.ok) toast && toast(tt(st.toast));
     else toast && toast(tt(r.fehler || "Status nicht gespeichert"), "warn");
   };
-  if (!schichten.length) return <div className="hint">{tt("Diese Woche keine eingeplanten Schichten.")}</div>;
   const anwesen = useAnwesen(me.id);   // MA-3 (23.12) : « Vor Ort » dit au Plan ou à Heute vaut ici aussi (même lecture que Heute, MA-1)
+  if (!schichten.length) return <div className="hint">{tt("Diese Woche keine eingeplanten Schichten.")}</div>;
   const andererTag = !nurLesen && schichten.some((s) => checkinTagFehler(s.dd, new Date(), { von: s.uhrzeit, bis: s.bis }));
   return (
     <div className="kf-liste">
