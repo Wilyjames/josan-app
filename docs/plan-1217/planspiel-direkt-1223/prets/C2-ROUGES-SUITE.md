@@ -1,6 +1,6 @@
 # C2-ROUGES-SUITE (ligne 4) : RÉUNION h96
 
-EN COURS · `reprise/c2-h96-direkt-1223` @ a5e64eb01ad · build factice vert, aucun hôte réel dedans · rien posé
+EN COURS · `reprise/c2-h96-direkt-1223` @ f0f9ce72ec4 · build factice vert, aucun hôte réel dedans · rien posé
 
 ## À trancher par COORD2 : la paie dans le direct
 `rechte.test.js` (C2-KONZEPT-RECHTE) reste rouge, à juste titre. Je n'y touche pas.
@@ -25,7 +25,7 @@ Conflits réglés : registres régénérés ; `simkern/index.js` garde « alle �
 `src/modules/planspielFassung` : 1 rouge en UTC et à Berlin, celui de la paie ci-dessus.
 
 ## Suite entière de h94 seule (@ b9a53bf7539, 40 parts, UTC puis Berlin)
-UTC 15/40 parts. Berlin : pas commencé.
+UTC 16/40 parts. Berlin : pas commencé.
 
 | Part | Rouge | Cause | h96 |
 |---|---|---|---|
@@ -45,6 +45,9 @@ UTC 15/40 parts. Berlin : pas commencé.
 | 13 | echt-r57-tausch | un lecteur nouveau de la date d'un Tausch | corrigé par son lot |
 | 14 | eventlog-direkt-garde | banc d'écran non classé | classé lecteur |
 | 15 | ma-weg-direkt ① | `v2/kern` entier chargé au démarrage | corrigé |
+| 16 | regles-ecran-app ×1 | tailles et motif d'absence écrits | corrigé (« Abwesenheit ») |
+| 16 | k1676 ② | codes du journal sans libellé | corrigé |
+| 16 | app-kopplung | délai de 20 s dépassé sous charge ; vert seul | pas un défaut |
 
 La comparaison avec la prod c38833ce6b3 n'est pas faite : elle vient à la fin de la suite, pour les rouges restants.
 
