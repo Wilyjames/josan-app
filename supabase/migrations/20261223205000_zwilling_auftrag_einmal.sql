@@ -2,12 +2,14 @@
 -- 20261223205000 · ZWILLING NEU (Z5-SERVER, compte 4, 23.12.2026) — UN ORDRE ÉCHU N'EST EXÉCUTÉ QUE PAR UNE SESSION.
 -- Défaut prouvé (Z1, mein/__tests__/faellig-einmal.test.jsx) : ausfuehren.js écrit d'abord dans l'app, puis marque l'ordre (zwilling_auftrag_erledigt,
 -- seul verrouillé). Deux sessions du bureau au même moment l'écrivent deux fois ; de même un « Ja » pendant qu'une autre session passe.
---   · zwilling_auftrag_reservieren(p_id, p_sekunden) : une seule session reçoit la marque (ligne verrouillée). L'autre reçoit { reserviert:false, grund } :
+--   · zwilling_auftrag_einmal_reservieren(p_id, p_sekunden) : une seule session reçoit la marque (ligne verrouillée). L'autre reçoit { reserviert:false, grund } :
 --     « laeuft » (réservé ailleurs), « schon » (plus faellig, avec son état), « stopp » (Bereich arrêté : l'ordre attend, il n'est pas perdu).
 --   · La réservation expire (120 s ; 30 à 600). Après, l'ordre se réserve à nouveau, avec « wiederholt » = vrai : l'appareil d'avant est peut-être
 --     mort APRÈS avoir écrit. Le serveur ne peut pas le savoir ; il le dit, l'app ne refait pas en silence.
---   · zwilling_auftrag_abschliessen(p_id, p_marke, p_ok, p_ergebnis) : seul le porteur de la marque conclut ; rejouable (réponse perdue en route).
+--   · zwilling_auftrag_einmal_abschliessen(p_id, p_marke, p_ok, p_ergebnis) : seul le porteur de la marque conclut ; rejouable (réponse perdue en route).
 --   · L'état reste « faellig » pendant la réservation : aucun état neuf, aucun écran ne change, zwilling_auftrag_erledigt d'hier marche encore.
+-- P3 a écrit de son côté zwilling_auftrag_reservieren(uuid) (20261223420000) : autre nom ici, mêmes colonnes reserviert_bis et reserviert_von. Une seule doit
+-- rester ; si les deux étaient posées, elles se respectent.
 -- Le client n'appelle ces fonctions que sous sa clé ; sans lui rien ne change. Droits : ceux de zwilling_auftrag_erledigt (vernetzung_ausfuehrer_an +
 -- zwilling_regler_garde), rien d'élargi. Aucune fonction d'hier redéfinie. Quatre colonnes ajoutées, vides.
 -- Inverse : supabase/rollback/20261223205000_zwilling_auftrag_einmal_inverse.sql
@@ -18,7 +20,7 @@ alter table public.zwilling_auftraege
   add column if not exists reserviert_bis timestamptz,
   add column if not exists reserviert_mal int not null default 0;
 
-create or replace function public.zwilling_auftrag_reservieren(p_id uuid, p_sekunden int default 120)
+create or replace function public.zwilling_auftrag_einmal_reservieren(p_id uuid, p_sekunden int default 120)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   ich uuid;
@@ -47,7 +49,7 @@ begin
 end;
 $$;
 
-create or replace function public.zwilling_auftrag_abschliessen(p_id uuid, p_marke uuid, p_ok boolean, p_ergebnis jsonb default null)
+create or replace function public.zwilling_auftrag_einmal_abschliessen(p_id uuid, p_marke uuid, p_ok boolean, p_ergebnis jsonb default null)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   a public.zwilling_auftraege;
@@ -65,7 +67,7 @@ begin
 end;
 $$;
 
-revoke all on function public.zwilling_auftrag_reservieren(uuid, int) from public, anon;
-revoke all on function public.zwilling_auftrag_abschliessen(uuid, uuid, boolean, jsonb) from public, anon;
-grant execute on function public.zwilling_auftrag_reservieren(uuid, int) to authenticated, service_role;
-grant execute on function public.zwilling_auftrag_abschliessen(uuid, uuid, boolean, jsonb) to authenticated, service_role;
+revoke all on function public.zwilling_auftrag_einmal_reservieren(uuid, int) from public, anon;
+revoke all on function public.zwilling_auftrag_einmal_abschliessen(uuid, uuid, boolean, jsonb) from public, anon;
+grant execute on function public.zwilling_auftrag_einmal_reservieren(uuid, int) to authenticated, service_role;
+grant execute on function public.zwilling_auftrag_einmal_abschliessen(uuid, uuid, boolean, jsonb) to authenticated, service_role;

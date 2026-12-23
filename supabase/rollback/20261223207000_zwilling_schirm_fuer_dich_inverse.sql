@@ -60,8 +60,8 @@ begin
 end;
 $$;
 
-drop function if exists public.zwilling_schirm_ablage_lesen();
-drop function if exists public.zwilling_schirm_ablegen(timestamptz, jsonb);
+drop function if exists public.zwilling_neu_berechnet_lesen();
+drop function if exists public.zwilling_neu_berechnet_ablegen(timestamptz, jsonb);
 drop function if exists public.zwilling_schirm_rechte_stand(uuid);
 delete from public.tabellen_klassen where tabelle = 'zwilling_schirm_ablage';
 drop table if exists public.zwilling_schirm_ablage;

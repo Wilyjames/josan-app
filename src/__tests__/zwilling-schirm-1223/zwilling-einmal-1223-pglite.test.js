@@ -15,7 +15,7 @@ async function ruf(drole, sql) {   // garde ce qui est écrit
   catch (e) { await db.exec("rollback"); return { code: e.code, text: e.message }; }
 }
 let nr = 0; const auftrag = async (o = {}) => (await q("insert into public.zwilling_auftraege (schluessel, geste, ablauf, stufe, status) values ($1, 'probe', $2, $3, $4) returning id", ["z5e-" + ++nr, o.ablauf ?? D1, o.stufe ?? 4, o.status ?? "faellig"]))[0].id;
-const zeile = async (id) => (await q("select * from public.zwilling_auftraege where id = $1", [id]))[0], res = (p, id, s = "") => ruf(p, `zwilling_auftrag_reservieren('${id}'${s})`), ab = (p, id, m, ok = true, e = "null") => ruf(p, `zwilling_auftrag_abschliessen('${id}', ${m ? `'${m}'` : "null"}, ${ok}, ${e})`);
+const zeile = async (id) => (await q("select * from public.zwilling_auftraege where id = $1", [id]))[0], res = (p, id, s = "") => ruf(p, `zwilling_auftrag_einmal_reservieren('${id}'${s})`), ab = (p, id, m, ok = true, e = "null") => ruf(p, `zwilling_auftrag_einmal_abschliessen('${id}', ${m ? `'${m}'` : "null"}, ${ok}, ${e})`);
 
 beforeAll(async () => {
   const w = await weltBauen({ lesetuer: LESETUER_STAGING }); db = w.db; await wocheBauen(db, { tags: w.tags, konten: KONTEN });
@@ -82,7 +82,9 @@ describe("Stopp hält auch das alte Netz an", () => {
 
 it("le retour rend l'état d'avant au caractère ; la pose se rejoue", async () => {
   const md5 = async () => (await q("select md5(prosrc) m from pg_proc where proname = 'netz_motor_stufe' and pronamespace = 'public'::regnamespace"))[0].m, sp = async () => (await q("select string_agg(column_name, ',' order by ordinal_position) s from information_schema.columns where table_schema = 'public' and table_name = 'zwilling_auftraege'"))[0].s, n = async () => (await q("select count(*)::int n from public.zwilling_auftraege"))[0].n, vor = await n();
-  const f = await q("select proname, prosecdef, proconfig::text c, has_function_privilege('anon', oid, 'execute') anon from pg_proc where proname in ('zwilling_auftrag_reservieren','zwilling_auftrag_abschliessen','zwilling_netz_stopp')"); expect(f).toHaveLength(3); for (const x of f) expect([x.prosecdef, x.c, x.anon], x.proname).toEqual([true, '{"search_path=\\"\\""}', false]);
+  const f = await q("select proname, prosecdef, proconfig::text c, has_function_privilege('anon', oid, 'execute') anon from pg_proc where proname in ('zwilling_auftrag_einmal_reservieren','zwilling_auftrag_einmal_abschliessen','zwilling_netz_stopp')"); expect(f).toHaveLength(3); for (const x of f) expect([x.prosecdef, x.c, x.anon], x.proname).toEqual([true, '{"search_path=\\"\\""}', false]);
   await db.exec(lies("rollback", S + "_inverse")); await db.exec(lies("rollback", E + "_inverse")); expect(await md5()).toBe("dc55136eb5b835ed233c55adcd90cdaa"); expect(await sp()).not.toMatch(/reserviert/); expect(await n()).toBe(vor);
+  // la réservation de P3 (420000) posée à côté : les deux se respectent, et mon retour lui laisse ses deux colonnes
+  await db.exec(lies("migrations", E)); await db.exec("create function public.zwilling_auftrag_reservieren(p_id uuid) returns int language sql as 'select 1'"); await db.exec(lies("rollback", E + "_inverse")); expect(await sp()).toMatch(/reserviert_von,reserviert_bis|reserviert_bis,reserviert_von/); expect(await sp()).not.toMatch(/marke|mal/); await db.exec("drop function public.zwilling_auftrag_reservieren(uuid)");
   for (const m of [E, S, E, S]) await db.exec(lies("migrations", m)); expect(await md5()).not.toBe("dc55136eb5b835ed233c55adcd90cdaa"); expect((await res("chefin", await auftrag())).reserviert).toBe(true);
 });
