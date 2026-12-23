@@ -2023,7 +2023,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
   //  serrure. `ohneLohnTeil` ferme cette porte pour de bon, quel que
   //  soit ce que l'appelant a lu.
   // ============================================================
-  await schreibe("app:stammdaten", ohneLohnTeil({ ...(stammdaten || {}), baustellenAdr }));
+  if (planNamen(plan).length || plan.alles) await schreibe("app:stammdaten", ohneLohnTeil({ ...(stammdaten || {}), baustellenAdr }));   // 23.12 : une LIGNE seule ne touche à aucune adresse — la réécrire quand même faisait refuser tout le lot à l'Einsatzleitung (403)
 
   // Stellungnahmen sont des dossiers de chantier. Leurs evenements de note
   // associes sont retires avec le dossier afin d'eviter une reference fantome.
@@ -2238,7 +2238,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
         const zu = data && typeof data === "object" && Array.isArray(data.gesperrt) ? data.gesperrt.map(clean).filter(Boolean) : [];
         if (zu.length) throw new Error(`Lohnmonat abgeschlossen (${zu.join(", ")}): «${nom}» (Probelauf des Servers)`);
       }
-      const { data: laufId, error: laufFehler } = await supabase.rpc("baustellen_loeschlauf_oeffnen", {
+      const { data: laufId, error: laufFehler } = !noms.length ? { data: "nur Zeile", error: null } : await supabase.rpc("baustellen_loeschlauf_oeffnen", {   // 23.12 : une LIGNE seule (sans nom) n'efface rien dans les tables — demander le passage la faisait refuser à l'Einsatzleitung, après les chats et les fichiers
         p_wer: wer || "Kaskade", p_grund: grund || null, p_kaskade_key: kaskade, p_drole: drole || null,
       });
       if (laufFehler || !laufId) throw laufFehler || new Error("kein Loeschlauf");
@@ -2292,7 +2292,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
         // constructeur Supabase ne JETTE pas pour un refus : il rend
         // `{ error }`, que ce `try` ne pouvait pas voir. Le passage de
         // suppression restait donc ouvert sans que rien ne le dise.
-        const { error: se } = (await supabase.rpc("baustellen_loeschlauf_schliessen", {
+        const { error: se } = !noms.length ? {} : (await supabase.rpc("baustellen_loeschlauf_schliessen", {
           p_lauf_id: laufId, p_kaesten: noms.length, p_vollstaendig: true, p_unvollstaendig: [],
         })) || {};
         if (se) console.warn("[cascade] loeschlauf_schliessen", se);
