@@ -551,7 +551,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk,
     offeneIstZeiten, lnState, lohnBlocker: lohnBlocker.gesamt,
     offeneKlaerungen: offeneKlaerungen.length, nachweisTage, nurBestaetigt: !!(konfig && konfig.nurBestaetigt), wochen: lnVorbereitetNurAufWunsch() ? alleWochen : null, offeneKonstate: konstatOffenAnzahl, konstatPflicht: (() => { try { return schalterAn(KONSTAT_PFLICHT_SCHALTER); } catch { return false; } })() }),   // 12.11 abschluss-ln-box : la box entière, comme l'écran 07 (AUS : c502)   // + FAUTE-A2-partiels-21 : constats ouverts (AUS abschluss.durchfuehrung_pflicht)
-  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage, konfig, alleWochen, konstatOffenAnzahl]);
+  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage, konfig, alleWochen, konstatOffenAnzahl]); const verbundenMonat = useMemo(() => ({ ...verbundenWelt, pruefung }), [verbundenWelt, pruefung]);   // S4-VERBUNDEN 23.12 : ce qui sperre, tel que l'écran le compte
 
   // BUGS-947 · S165-2 / S165-5 — LE MOIS D'AVANT EST CELUI DU CALENDRIER,
   // pas « la case précédente de la barre ». `monate` ne liste que les mois
@@ -1048,7 +1048,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
         vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen}
         vormonatBrutto={vormonatBrutto} onZiel={onZiel} vormonate={vormonate}
-        kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} abschluss={abschlussSatz} profil={drole || ""} darf={darfFreigeben} relais={relaisLohn} /><VerbundenKnopf objekt={{ art: "monat", monat: mk }} welt={verbundenWelt} profil={drole} onGehZu={onZiel || null} />
+        kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} abschluss={abschlussSatz} profil={drole || ""} darf={darfFreigeben} relais={relaisLohn} /><VerbundenKnopf objekt={{ art: "monat", monat: mk }} welt={verbundenMonat} profil={drole} onGehZu={onZiel || null} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">€</span>
           <span className="sec-t" data-anker="lohn-monat-ouvrir">{tt("LOHN-MONAT — AUTOMATISCH")}</span><span className="wchip" data-testid="abrechnung-baustelle-chip" style={{ marginLeft: 8 }} title={tt("Abrechnung Baustelle: Grundlohn + Funktionszusatz je Code, Zuschläge ÜZ/NZ/SZ/FZ auf den Grundlohn, VMA, AZK (Aufbau einbehalten, im Folgemonat ausgezahlt). Das Büro rechnet getrennt unter Lohn › Büro.")}>🛠 {tt("Abrechnung Baustelle")}</span>

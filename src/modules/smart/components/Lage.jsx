@@ -63,7 +63,7 @@ import LageKetten from "./LageKetten.jsx"; import ErneuerungVorschlaege from "..
 import { lageMorgenAbend, MORGEN_ABEND_TEXT } from "../morgenAbend.js"; import ProfilTag from "../profil/ProfilTag.jsx";   // S3-PROFILE (23.12) : josan:zwilling_eins_1223 (AUS : « Heute zuerst » d'hier)
 import { useRadarLage, radarLageLesen, radarRecht } from "../radarRepository.js"; import { r36An } from "../../zwillingRegler/r36/schalter.js"; import RadarKurzKarte from "../../zwillingRegler/r36/RadarKurzKarte.jsx";   /* Z1 raccordement 6 (13.12) : le Radar en carte courte, clé zwilling:raccord_36_1213 (AUS : la carte d'hier) */ import { readFromKarte } from "../../../data/backendFlag.js"; import { ansichtenVon } from "../../../lib/roles.js";   // AUDIT2-1113 A2-outils-06 (posé sur une ligne existante : fichier cité par numéro)
 import { useRelaisLage, relaisLageLesen, josanRelaisAn } from "../relaisRepository.js"; import RelaisVoll from "./RelaisVoll.jsx";   // SMART CH4 (12.11) : le relais dans la Lage, derrière smart.staffelstab_lage (AUS : rien)
-import { profilWort } from "../../../lib/assistent/staffelstab.js";   // SMART CH6 (12.11) : le Radar vivant, derrière smart.radar_lage (AUS : rien)
+import { profilWort } from "../../../lib/assistent/staffelstab.js"; import WarumZahl from "./WarumZahl.jsx"; import { herkunftRadar } from "../../../lib/smart/herkunftZahlen.js";   // SMART CH6 (12.11) : le Radar vivant, derrière smart.radar_lage (AUS : rien)
 import { enteteVueAn } from "../../gemeinsam/enteteModell.js";   // n°1058-c · ui:entete_alle_1123 : sous AN, plus de gros entête (lage.kopf) ; AUS : le même
 // (06.11.2026, hotfix Proprietaire : PushEinladung et PushAufsHandy ne montent plus sur l'accueil Dispo)   // 06.11. rappels-push P3 : am PC den Push aufs Handy holen (QR)
 
@@ -115,7 +115,7 @@ export function RadarKarte({ r, onGehZu }) {
           : <>
             <p data-anker="lage.radar.score">
               {tt("Radar")}: <b>{r.score} %</b>, <b>{r.luecken}</b> {tt(r.luecken === 1 ? "Lücke" : "Lücken")}
-              <span> · {r.baustellen} {tt(r.baustellen === 1 ? "Baustelle geprüft" : "Baustellen geprüft")}</span>
+              <span> · {r.baustellen} {tt(r.baustellen === 1 ? "Baustelle geprüft" : "Baustellen geprüft")}</span><WarumZahl machen={() => herkunftRadar(r)} titel="Compliance-Radar" />
             </p>
             <ul className="jd-liste lage-radar-liste">
               {r.schwaechste.map((x) => (
