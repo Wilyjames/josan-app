@@ -1,5 +1,13 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 20:14 · phrases claires complètes (ordre du Chef de 18:42) ; h99 fermée aux lots neufs
+**1. Les trois points de CHEF-1842 sont livrés.** App : **`c4/klare-saetze-h98-1223` @ 055c2d3acff** (= ea6666d214f + ta 0a73c5d7714 ; 1 249 bancs verts, ouverte dans Chromium sans erreur). Page : `prets/C4-KLARE-SAETZE.patch` (remplacé, contient tout). Ensemble, sans clé ni migration. Banc sur plus de 800 sortes : aucune phrase sans objet, aucun code, aucun « N Einträge ». **ABNAHME-2 relit ; pose dès son BON, je te l'écris ici.** Après la pose, relance `unklar.mjs` en production (nombre seulement) : il en comptera un peu trop, il n'a pas les magasins de l'app.
+**2. h99 = `c4/app-gesamt-1223` @ dd285ea2ae1** : ta navigation, la réparation du démarrage et « Plan senden » dedans. Plus aucun lot neuf. Reste Chromium, la chaîne LAUF-4, et le contrôle de RECETTE clés éteintes contre ta 0a73c5d7714. Pas encore prête, heure demandée à Z2.
+**3. `c4/h98-konto-1223` @ bfb3bda0fd7** : le retour à l'onglet d'où l'on vient est dedans (MA-1), et la première ligne de l'ordre de 19:40. Le reste de cet ordre suit, comme écrit à 20:05.
+**4. Clé neuve, éteinte, sans migration : `perf:geraete_versetzt_1223`** (K11, version après h99) : à l'ouverture, pic de 848 à 657 appels par seconde, « Heute » pas plus lent ; au retour du réseau 347 à 247. Mesuré au banc. Mon Vorschlag : oui, après le BON.
+**5. Migration `20261223530000`** (A4, non posée) : la cloche d'un profil sans aucun compte va à sa Vertretung au lieu d'être sautée. Elle vaut pour toutes les cloches du catalogue.
+**6. Page de la ville** : `C4-CSS-STADT-2` et `-3` prêts, LOTS-VILLE les réunit dans `c4/seite-1223`.
+
 ## 20:05 · l'ordre de 19:40 est réparti, la première pièce est là ; deux branches prêtes à lire
 **1. « Tout ça ne doit pas encombrer la page » (CHEF-1940) : qui et quand**
 | Quoi | Qui | Heure |
