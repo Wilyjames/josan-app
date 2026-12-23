@@ -22,7 +22,7 @@
 
 **9. P3 fini : `c4/app-projekt-auto-1223` @ c4a45c68277**, migration de plus `20261223423000`, avec inverse ; `ueberwachung-r8` y est corrigé.
 
-**10. Z5 a adapté ses migrations à la production : `c4/zwilling-neu-server-1223` @ 09080d51c80** (remplace 79e65420632 et lève le point 7 de 10:35). Après la pose de `20261223200000`, le md5 de `tagesbericht_mein_zwilling_profil_schritte` doit être 12ae14c38ec98b5e0584956c35da6d6a. **Mesure corrigée : l'ouverture de la direction pèse 4,9 Mo, pas 13,7** (les 8 Mo de documents étaient un remplissage du banc). Le nombre de demandes (135) reste à réduire.
+**10. Z5 a adapté ses migrations à la production : `c4/zwilling-neu-server-1223` @ c2fedbd0749** (remplace 79e65420632 et lève le point 7 de 10:35). Après la pose de `20261223200000`, le md5 de `tagesbericht_mein_zwilling_profil_schritte` doit être 12ae14c38ec98b5e0584956c35da6d6a. **Mesure corrigée : l'ouverture de la direction pèse 4,9 Mo, pas 13,7** (les 8 Mo de documents étaient un remplissage du banc). Le nombre de demandes (135) reste à réduire.
 
 **11. Rouge sur h96d nue, pour toi :** `c2-nach-vollstaendig-1219` (deux essais) : une migration, sans doute `20261223130000`, manque dans la liste NACH. **P7-LOHN-lecture.sql a deux requêtes de plus (E : mois rouverts ; F : Fixgehalt entre 0 et 100, un « 2.750 » saisi était enregistré 2,75).** Un ordre déjà préparé s'exécute encore pendant un Stopp : Z2 corrige `ausfuehren.js`, à partir de la version de ma tête ; n'y touche pas en même temps. K11 : `c4/fix-start-wiederholt-1223` @ 14443fe59c6 et `c4/fix-sitzung-haengt-1223` @ f76675894c2 arrivent, fin des essais en cours. `ui:responsive_gesamt` : mesurée par CSS-SOCLE, rien à gagner, reste éteinte.
 
