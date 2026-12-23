@@ -108,12 +108,12 @@
 </article>
 
 <article class="fn" id="unterkunft-auszieht-heute">
-<h4>Unterkünfte › ↩ auszieht heute (freigeben)</h4>
+<h4>Unterkünfte › ↩ zieht heute aus (freigeben)</h4>
 <dl>
 <dt>Quand</dt><dd>Un employé quitte le logement — chantier fini, mutation.</dd>
 <dt>Avant</dt><dd>Domaine <code>unterkunft</code>. La Belegung doit avoir un <code>bis</code> vide (encore ouverte).</dd>
 <dt>Étapes</dt><dd><ol>
-<li>Écran Unterkünfte, ligne de la Belegung, bouton ↩ « auszieht heute » — aucune boîte de confirmation.</li>
+<li>Bildschirm Unterkünfte, Zeile der Belegung, Knopf ↩ « zieht heute aus » — keine Rückfrage.</li>
 <li>Porte <code>unterkunftRepository.freigeben(id, belegungId, bis, akteur)</code> (<code>repository.js:485-512</code>), <code>bis</code> par défaut = aujourd'hui.</li>
 <li>Refuse si <code>ende &lt; von</code> de la Belegung (« Ende liegt vor dem Beginn »).</li>
 <li>Trace <code>aktion:"freigegeben"</code> → « Freigegeben » (<code>aktionen.js:189</code>), avant = « offen », après = la date.</li>

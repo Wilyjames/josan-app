@@ -2,7 +2,7 @@
 //  FENÊTRE P · perf:planspiel_blatt_layout_1219 — la ville (planspiel.gen.js) dans Chromium, 1280 et 390 :
 //   ① clé AUS : 40 fiches ouvertes une par une (un geste par cadre), puis le repos : l'image (canvas), le SVG, tout le
 //      conteneur et le texte de chaque fiche ont l'EMPREINTE relevée sur la base 0dcde1d995 (hotfix-planspiel-1219)
-//      (fixtures/blatt-layout-1219-aus.json, écrit par CE fichier avec BLATT_DUMP=1 sur le planspiel.gen.js de la base) ; (refaite le 21.12.2026 par BLATT_DUMP=1 sur c2/planspiel-vivant-1221 : le Kreislauf n'est plus caché dans l'app)
+//      (fixtures/blatt-layout-1219-aus.json, écrit par CE fichier avec BLATT_DUMP=1 sur le planspiel.gen.js de la base) ; (refaite le 21.12.2026 par BLATT_DUMP=1 sur c2/planspiel-vivant-1221 : le Kreislauf n'est plus caché dans l'app ; refaite le 23.12.2026 : seul « ganz » change, « Leitwerk » à la place de « Planspiel », 7920a623274, prouvé sur la page d'avant)
 //   ② clé AN, même parcours : même empreinte que AUS (la caméra suit au cadre suivant, le résultat est le même) ;
 //   ③ clé AN, 160 ouvertures d'affilée sans rendre la main (le parcours du banc sicherheit) : le texte de chaque fiche est
 //      celui d'AUS, 0 erreur, et AUCUNE mise en page forcée par la ville pendant la boucle (getBoundingClientRect compté).

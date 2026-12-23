@@ -78,7 +78,7 @@ export function beiDirRechnen({ aufgaben = null, gelesen = true, faeden = [], gl
   if (weg && weg.verb && !da.has(themaWeg(weg))) hinten.push({ id: `weg-${themaWeg(weg)}`, g: 1, verb: weg.verb, sub: weg.sub || "", due: "offen", tuer: weg.tuer || null, halt: weg.halt });
   const alle = [...vorn, ...mitte, ...hinten], zeilen = [0, 1, 2].flatMap((g) => alle.filter((z) => (z.g ?? 1) === g));
   const erst = zeilen[0] || null, bereit = Array.isArray(aufgaben) && !!gelesen && !laedt;
-  return { zeilen, anzahl: zeilen.length, bereit, nichtGelesen, ...(tueren.schicht ? { schicht: tueren.schicht } : {}),   // la porte d'UNE Schicht, pour les autres vues de la feuille
+  return { zeilen, anzahl: zeilen.length, bereit, nichtGelesen, ...(tueren.schicht ? { schicht: tueren.schicht } : {}), ...(tueren.profil ? { profil: tueren.profil } : {}),   // la porte d'UNE Schicht, pour les autres vues de la feuille
     naechste: bereit && erst ? { ...erst, halt: erst.halt || haltVon[themaAufgabe(erst.id).replace(/^(faden|weg)-/, "")] || null } : null };
 }
 

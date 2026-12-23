@@ -2,7 +2,7 @@
 // pas encore ; ② « ⏳ wartet auf Netz » qui restait 42 s alors que la file était partie.
 import { it, expect, vi, beforeEach, afterEach, describe } from "vitest";
 const ereignisse = new EventTarget(); globalThis.window = Object.assign(globalThis.window || {}, { addEventListener: ereignisse.addEventListener.bind(ereignisse), removeEventListener: ereignisse.removeEventListener.bind(ereignisse), dispatchEvent: ereignisse.dispatchEvent.bind(ereignisse) });
-const bild = {}; vi.mock("react", async (o) => ({ ...(await o()), useState: (v) => [v, (x) => { bild.neu = x; }], useEffect: (f) => { bild.ab = f(); } }));   // pas de DOM ici : les deux crochets suffisent
+const bild = {}; vi.mock("react", async (o) => ({ ...(await o()), useState: (v) => [v, (x) => { bild.neu = (bild.neu || 0) + (typeof x === "function" ? x(0) : 100); }], useRef: (v) => (bild.ref ||= { current: v }), useEffect: (f) => { bild.ab = f(); } }));   // pas de DOM ici : les trois crochets suffisent ; `ref` dure d'un dessin à l'autre (19a84b5f7ca : on compare avec ce qui est à l'écran)
 const file = { wartet: true, rejeu: new Set(), schreib: new Set() };
 vi.mock("../storage.js", async (o) => ({ ...(await o()), zeileWartet: () => file.wartet, aufRejeu: (f) => { file.rejeu.add(f); return () => file.rejeu.delete(f); }, aufSchreiben: (f) => { file.schreib.add(f); return () => file.schreib.delete(f); } }));
 const lf = await import("../leseFehler.js"); const { quelleFehltListe } = await import("../kvEigen.js"); const { default: WartetAufNetz } = await import("../../components/WartetAufNetz.jsx");
@@ -24,7 +24,7 @@ describe("① le réseau revenu qui ne passe pas encore", () => {
   it("loin de tout retour du réseau : une seule relecture, puis le bandeau (comme avant)", async () => { await vi.advanceTimersByTimeAsync(60000); lf.leseFehlerMelden(KEY, kurz()); await vi.advanceTimersByTimeAsync(3100); expect(quelleFehltListe()).toContain(KEY); });
 });
 it("② l'étiquette part dès que la file est partie, sans attendre une relecture", () => {
-  WartetAufNetz({ schluessel: "state:msgs", id: "a" }); expect(bild.neu).toBeUndefined(); file.wartet = false; for (const f of file.rejeu) f("state:msgs", "[]"); expect(bild.neu).toBe(false);
+  WartetAufNetz({ schluessel: "state:msgs", id: "a" }); expect(bild.neu).toBeUndefined(); file.wartet = false; for (const f of file.rejeu) f("state:msgs", "[]"); expect(bild.neu).toBe(1);   // un nouveau dessin, un seul
   expect(WartetAufNetz({ schluessel: "state:msgs", id: "a", children: "Absage gemeldet" })).toBe("Absage gemeldet"); expect(file.rejeu.size).toBe(2); bild.ab(); expect([file.rejeu.size, file.schreib.size]).toEqual([1, 1]);
 });
 it("③ Plan : un Leistungsnachweis encore sur le téléphone n'est pas « hochgeladen ✓ » (carte, feuille du jour, ancienne carte)", async () => {
