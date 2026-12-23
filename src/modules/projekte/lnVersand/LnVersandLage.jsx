@@ -5,11 +5,14 @@
 //  LE OUI : le bouton n'apparaît que sous la liste ouverte (LN et destinataires) ; il ne part qu'avec cette liste-là, et la
 //  fonction de bord refuse si elle a changé. Sans ce oui, aucun envoi automatique.
 // ============================================================
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { REGELN_SCHALTER } from "./lnMailRegeln1204.js";
 import { lnMarke } from "./lnMailLage.js";
+import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
+import { dokumentAblage } from "../../../lib/dokument/ablage.js";
+import { lnNummerZiehen, NUMMER_ZIEHEN_TEXT } from "../../ln/lnNummerZiehen.js";
 import { lageAusEinstellungen, laufSatz, ruecklaufSatz } from "./lnVersandLageText.js";
 import { lnMailAufruf } from "./lnVersandDaten.js";
 
@@ -50,7 +53,22 @@ function Warteliste({ l, darfSenden, laeuft, onJa, onSenden }) {
   </>);
 }
 
-export default function LnVersandLage({ d, buero, scope, darfSchreiben, darfSenden, zeige, laden, sag }) {
+/** Quels LN bloquent : chacun s'ouvre ici même (le document : Freigabe, signature) ; sans numéro, elle se tire ici. */
+const ZEIGEN = 5;
+function Blockierer({ m, laeuft, onOeffnen, onNummer }) {
+  const [alle, setAlle] = useState(false);
+  const lns = alle ? m.lns : m.lns.slice(0, ZEIGEN);
+  return (<div className="lnv-mangel" data-anker="ln-versand.blockierer">
+    {lns.map((l) => { const name = `${l.nummer || tt("LN ohne Nummer")} (${tagDe(l.tag)})`; return (
+      <span className="lnv-mangel" key={l.id}>
+        <button type="button" className="btn-ghost sm" onClick={() => onOeffnen(l.id)}>{`${tt("Öffnen")}: ${name}`}</button>
+        {m.code === "ohne_nummer" && <button type="button" className="btn-ghost sm" disabled={laeuft} onClick={() => onNummer(l.id)}>{tt(NUMMER_ZIEHEN_TEXT.knopf)}</button>}
+      </span>); })}
+    {m.lns.length > ZEIGEN && !alle && <button type="button" className="btn-ghost sm" onClick={() => setAlle(true)}>{`+ ${m.lns.length - ZEIGEN} ${tt("weitere")}`}</button>}
+  </div>);
+}
+
+export default function LnVersandLage({ onProjekt = null, akteur = "", d, buero, scope, darfSchreiben, darfSenden, zeige, laden, sag }) {
   const [r, setR] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState("");
@@ -67,6 +85,15 @@ export default function LnVersandLage({ d, buero, scope, darfSchreiben, darfSend
     const a = await lnMailAufruf(aktion, werte);
     if (a.ok) sag(tt(okText)); else setMeldung(a.meldung || tt("Nicht gesendet."));
     setR(await lesen()); await laden(); setLaeuft(false);
+  };
+  const oeffnen = (id) => { const x = phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id }); if (x && x.refus) setMeldung(tt(x.refus.text)); };
+  const nummer = async (id) => {   // la porte de l'ablage juge le droit ; un refus se dit avec sa raison
+    setLaeuft(true); setMeldung("");
+    try {
+      const x = await lnNummerZiehen({ dokumentId: id, ablage: dokumentAblage, bueroProjekte: buero, von: akteur || null });
+      if (x.refus) setMeldung(tt(x.refus.text)); else sag(`${tt(NUMMER_ZIEHEN_TEXT.gezogen)}: ${x.nummer}`);
+    } catch { setMeldung(tt("Nummer konnte nicht gezogen werden.")); }
+    setR(await lesen()); setLaeuft(false);
   };
   if (!r) return <p className="pa2-hinweis">{tt("Stand des Versands wird gelesen …")}</p>;
   return (
@@ -85,12 +112,13 @@ export default function LnVersandLage({ d, buero, scope, darfSchreiben, darfSend
         return (
           <div className="lnv-zeile" key={l.key} data-anker="ln-versand.lage-projekt">
             <div className="lnv-haupt lnv-lage-projekt"><div className="lnv-mangel"><strong>{l.name}</strong><span className={`lnv-chip ${kl}`}>{tt(st)}</span></div>
-              {l.maengel.map((m) => <div className="lnv-mangel" key={m.code} data-mangel={m.code}>
+              {l.maengel.map((m) => <Fragment key={m.code}><div className="lnv-mangel" data-mangel={m.code}>
                 <span>{tt(m.text)}</span>
                 {m.wo.ort === "versand"
                   ? <button type="button" className="btn-ghost sm" onClick={() => zeige(l.key, m.wo.reiter)}>{`${tt("Öffnen")}: ${tt(REITER_NAME[m.wo.reiter])}`}</button>
+                  : m.wo.ort === "projekt" && onProjekt ? <button type="button" className="btn-ghost sm" onClick={() => onProjekt(l.key)}>{`${tt("Öffnen")}: ${tt("Projekt, LN-Buchstabe")}`}</button>
                   : <small>{m.wo.ort.startsWith("ja") ? tt(WO[m.wo.ort]) : `${tt("Wo")}: ${tt(WO[m.wo.ort])}`}</small>}
-              </div>)}
+              </div>{Array.isArray(m.lns) && m.lns.length > 0 && <Blockierer m={m} laeuft={laeuft} onOeffnen={oeffnen} onNummer={nummer} />}</Fragment>)}
               {!darfSchreiben && sperrt.some((m) => m.wo.ort === "versand") && <small>{tt("Diese Einstellungen ändert die Leitung.")}</small>}
               {gelesen && (l.wartend.length > 0 || l.bestaetigt === false) && <Warteliste l={l} darfSenden={darfSenden} laeuft={laeuft}
                 onJa={(x) => tun("bestaetigen", { projekt_key: x.key, gesehen: x.wartend.map(lnMarke) }, "Bestätigt.")}

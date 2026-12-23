@@ -57,6 +57,19 @@ describe("Stand des Versands", () => {
       await page.close();
     }, 180000);
   }
+  it("390 : le LN qui bloque est nommé, s'ouvre, se numérote ; le projet s'ouvre sur son LN-Buchstabe", async () => {
+    const page = await oeffnen(390, "&lage=nummer"); const lage = page.locator("[data-anker='ln-versand.lage']");
+    expect(await mass(page)).toEqual({ breit: 0, klein: [] });
+    await bild(page, "lage-nummer-390");
+    await lage.getByRole("button", { name: "Öffnen: LN ohne Nummer (16.12.)" }).click();
+    expect(await page.evaluate(() => window.__phaseC())).toMatchObject({ dokumentId: "dok-x" });
+    await lage.getByRole("button", { name: "Nummer ziehen" }).click();
+    await page.waitForSelector("[data-anker='ln-versand.lage'] [role=alert]");                 // LN inventé, absent : la raison s'affiche
+    expect(await lage.locator("[role=alert]").innerText()).toContain("nicht mehr im Bestand");
+    await lage.getByRole("button", { name: "Öffnen: Projekt, LN-Buchstabe" }).click();
+    await page.waitForSelector(".pj-ln-buchst", { timeout: 30000 });
+    await page.close();
+  }, 180000);
   it("panne et droit refusé : deux phrases, jamais « keine LN »", async () => {
     for (const [f, satz] of [["netz", "Welche LN warten, konnte gerade nicht gelesen werden."], ["recht", "Den Stand der LN darf dieses Profil nicht lesen."]]) {
       const page = await oeffnen(390, `&lage=${f}`); const t = await page.locator("[data-anker='ln-versand.lage']").innerText();
