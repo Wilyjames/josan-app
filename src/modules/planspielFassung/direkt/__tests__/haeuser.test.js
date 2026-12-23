@@ -57,7 +57,8 @@ describe('planspielFassung · direkt · haeuser', () => {
   it('für ein Profil ohne Einsatzleitung: verweigert ist nicht „nicht gelesen“, die Bahnhöfe kommen aus dem Wochenplan, die Brücken sind zu', () => {
     const W = welt(), S = W.BAU['profil/einsatzleiter'].m.objekte, voll = haeuserForm(welt()).D1
     for (const k of ['profil/einsatzleiter', 'profil/chefin', 'finanzen']) W.BAU[k] = { art: 'verweigert', m: null, alt: null }
-    W.BAU.wochenplan.m.objekte = S; W.BAU.qm = { fehler: 'timeout' }
+    const SCHRITT = ['Bedarf', 'Besetzung', 'Bestätigung', 'Einsatz', 'Nachweis']   // so nennt der Wochenplan seine Schritte, mit einer Vorbereitung dazwischen
+    W.BAU.wochenplan.m.objekte = S.map((o) => { const w = SCHRITT.map((name, i) => ({ name, ...(o.weg || [])[i] })); return { ...o, weg: [...w.slice(0, 3), { name: 'Vorbereitung', zustand: 'ja' }, ...w.slice(3)] } }); W.BAU.qm = { fehler: 'timeout' }
     const { D1 } = haeuserForm(W), zahl = (b) => b.map((r) => r.map((x) => x.length))
     expect(zahl(D1.bahn)).toEqual(zahl(voll.bahn)); expect(Object.keys(D1.h).filter((h) => D1.h[h].zu).sort()).toEqual(['chefin', 'einsatzleitung', 'finanzen'])
     expect(D1.h.finanzen).toMatchObject({ a: 'Für dein Profil nicht sichtbar.', zu: 1, fehlt: 1, ng: [] }); expect(D1.h.qm.a).toBe('Nicht gelesen.'); expect(D1.h.qm.zu).toBe(undefined); expect((D1.ng || []).map((x) => x[0])).toEqual(['qm'])
