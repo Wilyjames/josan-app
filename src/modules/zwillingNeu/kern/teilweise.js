@@ -23,13 +23,15 @@ export function ohneErsatzzahl(fakten, messung) {
 /**
  * @param roh      la file du serveur, brute (zwillingZustand) ; un préavis (daten.quelle_regel) suit la chose qu'il annonce
  * @param messung  { gemessen: [regel], fakten: [{ id, regel }] } de ce navigateur ; null : rien encore
- * @returns { fakten, teilweise: [regel], offen: [regel] } — `offen` : le serveur en connaît, mais ce navigateur ne les a pas encore mesurés
+ * @returns { fakten, teilweise: [regel], offen: [regel], ohne: [regel] } — `offen` : le serveur en connaît, et ce navigateur n'a encore rien mesuré ; `ohne` : il a mesuré, mais pas
+ *   cette règle (sans le droit LN un profil n'en mesure rien, C2-UEBUNG M4) : elle ne viendra pas, l'attendre laissait « wird geladen » à l'écran pour toujours
  */
 export function eigeneSicht(profil, roh, messung) {
   const fakten = ohneErsatzzahl(roh, messung);
-  const regeln = Object.keys(GRENZE).filter((r) => GRENZE[r](profil)); if (!regeln.length) return { fakten, teilweise: [], offen: [] };
+  const regeln = Object.keys(GRENZE).filter((r) => GRENZE[r](profil)); if (!regeln.length) return { fakten, teilweise: [], offen: [], ohne: [] };
   const da = new Set(((messung && messung.fakten) || []).filter((f) => regeln.includes(f.regel)).map((f) => klein(f.id)));
   const von = (f) => (!f ? null : regeln.includes(f.regel) ? [f.regel, f.id] : f.daten && regeln.includes(f.daten.quelle_regel) ? [f.daten.quelle_regel, f.daten.quelle_fakt] : null);
   const bleibt = fakten.filter((f) => { const x = von(f); return !x || da.has(klein(x[1])); }), kennt = new Set((messung && messung.gemessen) || []);
-  return { fakten: bleibt, teilweise: regeln.filter((r) => bleibt.some((f) => f && f.regel === r)), offen: regeln.filter((r) => !kennt.has(r) && fakten.some((f) => f && f.regel === r)) };
+  const fehlt = regeln.filter((r) => !kennt.has(r) && fakten.some((f) => f && f.regel === r));
+  return { fakten: bleibt, teilweise: regeln.filter((r) => bleibt.some((f) => f && f.regel === r)), offen: messung ? [] : fehlt, ohne: messung ? fehlt : [] };
 }
