@@ -72,7 +72,7 @@ import { fuehrerscheinPruefen } from "../../fahrgemeinschaft/logic.js";
 const AUJ = new Date("2026-08-22T09:00:00");
 const MA_ID = "74mhuf0";
 const MA_NOM = "T4-MA-STORNO";
-const OU_COMPLETER = "Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen.";
+const OU_COMPLETER = "In der Akte ist keiner eingetragen. Fuhrpark oder Geschäftsführung können ihn im Fuhrpark unter „Führerscheine“ eintragen, danach geht es weiter.";
 const FAIT_ETABLI = "Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.";
 
 beforeEach(() => {

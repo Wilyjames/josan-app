@@ -49,7 +49,7 @@ describe("Fahrgemeinschaft", () => {
     expect(r.zeilen).toHaveLength(1); reich(r);
     expect(r.zeilen[0]).toMatchObject({ was: "TÜV abgelaufen", klein: "morgen", grund: "2 Personen haben an 2 Tagen keine sichere Fahrt" });
     expect(r.zeilen[0].antworten[2].t).toMatch(/gemeldet am 23\.12\./);   // Berliner Tag
-    expect(r.titel).toBe("2 Fahrgemeinschaften sind angehalten, die nächste Fahrt ist morgen");
+    expect(r.titel).toBe("2 Fahrgemeinschaften können so nicht fahren, die nächste morgen");
     expect(r.zahlen[0]).toMatchObject({ n: 2, liste: [{ text: "Übungsbau", klein: "24.12. · Fahrer Anna Übung" }, {}] });
     r.zeilen[0].knoepfe.liste[0].los(); expect(zu).toHaveBeenCalledWith("probleme");
   });

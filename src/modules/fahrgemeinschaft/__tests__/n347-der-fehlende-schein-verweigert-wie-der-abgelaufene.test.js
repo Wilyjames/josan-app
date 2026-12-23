@@ -35,7 +35,7 @@ describe("n°347 · UNIT — la porte de création sous le Wortlaut 170", () => 
     expect(() => fuehrerscheinPruefen("ma-1", { "ma-1": null }, HEUTE))
       .toThrow(/ohne Führerschein im Dossier/);
     expect(() => fuehrerscheinPruefen("ma-1", {}, HEUTE))
-      .toThrow(/Fuhrpark.*Führerschein-Datenbank.*Wortlaut 170/);
+      .toThrow(/Geschäftsführung.*Fuhrpark unter „Führerscheine“ eintragen/);
   });
 
   it("② le permis PÉRIMÉ refuse toujours, comme avant", () => {

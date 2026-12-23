@@ -7,7 +7,7 @@ export function useAusSpeicher(schluessel, an = true) {
   const abo = useCallback((los) => (an && queryClient.getQueryCache ? queryClient.getQueryCache().subscribe((e) => { if (e && e.query && JSON.stringify(e.query.queryKey) === k) los(); }) : () => {}), [k, an]);
   const lesen = useCallback(() => {
     const st = an && queryClient.getQueryState ? queryClient.getQueryState(JSON.parse(k)) : null;
-    return st && st.status === "success" && Array.isArray(st.data) ? st.data : null;
+    return st && st.status === "success" && st.data && typeof st.data === "object" ? st.data : null;
   }, [k, an]);
   return useSyncExternalStore(abo, lesen, lesen);
 }
