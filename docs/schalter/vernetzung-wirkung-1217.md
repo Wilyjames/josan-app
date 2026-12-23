@@ -135,7 +135,7 @@ Ordre de la Chefin : « tous les Abläufe reliés, paie comprise… quand on par
 1. **Gemeldete Mehrleistung d'un projet connu → Nachtrag « erfasst » à 0 €** : ce que fait le bouton « Als Nachtrag erfassen ». Niveau 4 : annoncé dans « Aufträge des Zwillings », 24 h d'Einspruch, puis exécuté. Niveau 3 : après un Ja. Niveau 2 : proposition seule. Rückgängig : Nachtrag storniert et Mehrleistung de nouveau « gemeldet », refusé dès qu'une personne y a travaillé.
 2. **Nachtrag « erfasst » avec montant et Nachweis → « in Prüfung »** : jamais seul, toujours après un Ja (niveau 3 au plus). Retour à la main : « zurück zu erfasst ».
 
-**Ne se passe jamais** : envoi hors de l'app, montant posé, einreichen, décision, facture, paie. Les suites d'un Ablauf fini laissent une ligne de journal, aucun ordre. Un brouillon incomplet ne crée aucun ordre. Freigabe pour l'Auftraggeber : proposition au plus.
+**Ne se passe jamais** : envoi hors de l'app, montant posé, einreichen, décision, facture, paie. Les suites d'un Ablauf fini laissent une ligne de journal, aucun ordre (au plus une proposition de Freigabe quand la fin nomme l'élément). Un brouillon incomplet ne crée aucun ordre. Freigabe pour l'Auftraggeber : proposition au plus.
 
 **Un seul poste exécute** : l'ordre est réservé au serveur ; sans la migration `20261223420000`, les ordres des projets restent « faellig » et rien n'est écrit.
 

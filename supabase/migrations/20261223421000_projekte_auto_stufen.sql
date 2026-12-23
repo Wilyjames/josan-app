@@ -31,9 +31,12 @@ end $kl$;
 
 do $pa$
 begin
-  if to_regclass('public.zwilling_ablauf_deckel') is null or to_regprocedure('public.vernetzung_auto_max_an()') is null
-     or not public.vernetzung_auto_max_an() then
-    raise notice 'Projekte-Automatik : AUTO-MAX absent ou AUS — aucune donnée écrite';
+  if to_regclass('public.zwilling_ablauf_deckel') is null or to_regprocedure('public.vernetzung_auto_max_an()') is null then
+    raise notice 'Projekte-Automatik : AUTO-MAX absent — aucune donnée écrite';
+    return;
+  end if;
+  if not public.vernetzung_auto_max_an() then
+    raise notice 'Projekte-Automatik : clé vernetzung:auto_max_1217 AUS — aucune donnée écrite';
     return;
   end if;
   insert into public.zwilling_projekte_auto_vorher (art, id, vorher)
@@ -50,4 +53,8 @@ begin
   update public.zwilling_ablauf_stufe s set stufe = d.deckel
     from public.zwilling_ablauf_deckel d, (values ('projekte.ablauf.nachtragKreislauf', 4), ('D2.projektierung.pruefung', 3)) v(id, deckel)
    where d.ablauf_id = v.id and s.ablauf_id = v.id and (s.stufe > d.deckel or (s.gesetzt_von is null and s.stufe < d.deckel));
+  insert into public.zwilling_ablauf_stufe (ablauf_id, stufe, quelle, gesetzt_von, gesetzt_am, grund)   -- aucune ligne : sans elle, le Bereich « projekte » (départ 2) décide
+  select v.id, v.deckel, 'eigen', null, now(), 'Projekte-Automatik (23.12.): Stufe = Grenze des Codes'
+    from (values ('projekte.ablauf.nachtragKreislauf', 4), ('D2.projektierung.pruefung', 3)) v(id, deckel) join public.zwilling_ablauf_kette k on k.ablauf_id = v.id and not k.paie
+  on conflict (ablauf_id) do nothing;
 end $pa$;

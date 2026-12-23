@@ -50,7 +50,7 @@ describe("P3 · rien à vide, rien en double par une suite", () => {
     const s = server(); let n = 0;
     for (const a of Object.keys(ABLAUF_DOMAENE)) {
       if (!folgenVon(a).some((f) => ABLAUF_DOMAENE[f.nach] === "projekte")) continue;
-      n += 1; await ereignisMelden({ art: "ablauf_ende", ref: "x", ablauf: a, objekt: { id: "n1", projektId: "p1", betreff: "B", abteilungId: "a", datum: "2026-12-23", schluessel: "k" } }, s, async () => ({}));
+      n += 1; await ereignisMelden({ art: "ablauf_ende", ref: "x", ablauf: a, objekt: { id: "n1", projektId: "p1", betreff: "B", abteilungId: "a", datum: "2026-12-23" } }, s, async () => ({}));
     }
     expect(n).toBeGreaterThan(15); expect(s.l.filter((a) => a.geste.startsWith("pj."))).toEqual([]);
   });

@@ -4,7 +4,8 @@
 //  ① projekteSichern(geste) : par-dessus le plafond réglé, quel que soit fix:autonomie_ohne_deckel_1221 :
 //     · paie → 1 (signal) ; ce que l'Auftraggeber verra → 2 (Vorschlag) ; la Prüfung à quatre yeux → au plus 3 (un Ja humain) ;
 //     · une SUITE (ctx.ereignis : un Ablauf vient de finir) → 1 : elle ne porte pas l'objet du pas suivant. Sans ce plafond :
-//       ordres vides qui échouent après 24 h, et un second Nachtrag ou une seconde Dokumentation pour la même chose ;
+//       ordres vides qui échouent après 24 h, et un second Nachtrag ou une seconde Dokumentation pour la même chose.
+//       Seule exception (SUITE_VORSCHLAG) : proposer la Freigabe quand la fin nomme elle-même l'élément ;
 //     · un brouillon vide ou incomplet → 1 : aucun ordre.
 //  ② deux Auslöser, seulement dans une session qui a le droit « nachtrag » :
 //     · Mehrleistung « gemeldet » d'un projet connu → Nachtrag « erfasst » SANS montant (= le bouton « Als Nachtrag erfassen ») ;
@@ -62,13 +63,16 @@ function vollstaendig(g, ctx) {
   return (PFLICHT[g.id] || []).every((k) => txt(e[k]) !== "");
 }
 
+/** Les suites qui peuvent faire une proposition (leur plafond fixe est 2). */
+const SUITE_VORSCHLAG = new Set(["pj.bautagebuch.freigabe.freigeben"]);
+
 /** Le geste tel qu'il est enregistré : plafonds sûrs, droit de la session, un seul poste à la fois. */
 export function projekteSichern(g) {
   if (!g) return g;
   const [max, grund] = ABLAUF_DOMAENE[g.ablauf] === "lohn" ? LOHN : FEST[g.id] || [4];
   const fest = max === 4 || (Number.isInteger(g.deckel) && g.deckel <= max) ? {} : { deckel: max, deckelGrund: grund };
   const vorher = g.deckelFuer;
-  const deckelFuer = (ctx) => ((ctx && ctx.ereignis) || !vollstaendig(g, ctx || {}) ? 1 : vorher ? vorher(ctx) : 4);
+  const deckelFuer = (ctx) => ((ctx && ctx.ereignis && !SUITE_VORSCHLAG.has(g.id)) || !vollstaendig(g, ctx || {}) ? 1 : vorher ? vorher(ctx) : 4);
   const nachtrag = g.ablauf === "projekte.ablauf.nachtragKreislauf" ? { darf: darfNachtrag } : {};
   return Object.freeze({ ...g, ...fest, deckelFuer, ...nachtrag, ...(g.ausfuehren ? { reservieren: true } : {}) });
 }
