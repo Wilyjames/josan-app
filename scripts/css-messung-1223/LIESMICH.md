@@ -27,3 +27,6 @@ Une correction : mesurer avant dans un dossier, après dans un autre, avec `--se
 **`kontrast_verlauf` n'est pas un défaut prouvé** : il prend la couleur la plus sombre du dégradé, souvent l'ombre au bord d'un tableau, qui n'est pas sous le texte (23.12. : 3,97 annoncé, 4,99 à 5,31 mesurés sur les pixels). Vérifier à l'image avant de corriger.
 
 Limites : le contraste sur une image ou sur un voisin en position absolue n'est pas jugé ; le sombre est posé sur la page ouverte (`data-theme`), comme le bouton de l'app ; un bandeau ou un message passager compte comme une barre fixe tant qu'il est là ; l'ouverture sans styles se mesure avec `scripts/c2-vitesse/start-schirme.mjs`. Un chiffre vert ne suffit pas : regarder l'image.
+
+## Deux clics au plus
+`node scripts/css-messung-1223/klicks.mjs <clés.tsv> [profils]` : pour chaque profil, les écrans permis qu'on n'atteint pas en deux clics (menu, puis onglet) depuis l'arrivée. `msgs` est l'ancien nom de `showroom`, `loehne` est fermé au QM exprès.

@@ -5,7 +5,7 @@
 //  chaque geste (état optimiste, puis la vérité du serveur).
 // ============================================================
 import { useCallback, useEffect, useRef, useState } from "react";
-import { reaktionenJeNachricht, meineReaktion, naechsteReaktion, reaktionAnwenden, reaktionenRepository, REAKTION_LANG_MS, REAKTION_TAKT_MS } from "./reaktionen.js";
+import { reaktionenJeNachricht, meineReaktion, naechsteReaktion, reaktionAnwenden, REAKTION_LANG_MS, REAKTION_TAKT_MS } from "./reaktionen.js"; import { reaktionWarten, reaktionenMitWarten, mitWartender } from "./reaktionWarten.js"; import { useWartende } from "../../lib/wartelisteHook.js";   // MA-TELEFON 23.12
 
 const LEER = Object.freeze([]);
 
@@ -22,7 +22,7 @@ export function ohneEigenes(karte) {
   return m;
 }
 
-export function useReaktionen(konvId, { aus = false, stand = 0, ichName = "", onFehler = null, nurLesen = false, repo = reaktionenRepository } = {}) {
+export function useReaktionen(konvId, { aus = false, stand = 0, ichName = "", onFehler = null, nurLesen = false, repo = reaktionenMitWarten } = {}) {
   const [stand_, setStand] = useState({ konvId: null, karte: null });   // la carte vaut pour SON fil seulement
   const roh = stand_.konvId === konvId ? stand_.karte : null;
   const karte = nurLesen ? ohneEigenes(roh) : roh;
@@ -44,7 +44,8 @@ export function useReaktionen(konvId, { aus = false, stand = 0, ichName = "", on
     const t = setInterval(holen, REAKTION_TAKT_MS);
     return () => { clearTimeout(t0); clearInterval(t); };
   }, [konvId, aus, stand, holen]);
-  const von = useCallback((id) => (karte && karte.get(id)) || LEER, [karte]);
+  const wartend = useWartende(reaktionWarten, holen);   // une réaction est partie : la vérité du serveur
+  const von = useCallback((id) => mitWartender((karte && karte.get(id)) || LEER, nurLesen ? null : wartend.find((e) => e.konvId === konvId && e.nachricht === id), ichName), [karte, wartend, konvId, nurLesen, ichName]);
   const waehlen = useCallback(async (id, emoji) => {
     setOffen(null);
     if (nurLesen) return;   // MJ-V4 : la vue empruntée ne réagit pas

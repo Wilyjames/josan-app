@@ -5,7 +5,7 @@
 import { STUFEN_TEXT } from "../../planspiel1215/host/plan1222/regler/_vertrag.js";
 
 export const BEREICH_NAME = Object.freeze({ plan: "Planung", terrain: "Mitarbeiter & Baustelle", res: "Ressourcen", ln: "Leistungsnachweise", geld: "Geld", verw: "Verwaltung",
-  komm: "Kommunikation", projekte: "Projekte", netz: "Abläufe & Netz", notation: "Bewertung", lohn: "Lohn" });
+  komm: "Kommunikation", projekte: "Projekte", netz: "Abläufe", notation: "Bewertung", lohn: "Lohn" });
 /** L'ordre de l'écran : ce que le bureau touche chaque jour d'abord. */
 export const REIHENFOLGE = Object.freeze(["plan", "terrain", "res", "ln", "geld", "verw", "komm", "projekte", "netz", "notation"]);
 export const STUFEN = Object.freeze([0, 1, 2, 3, 4]);

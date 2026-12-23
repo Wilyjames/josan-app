@@ -17,7 +17,7 @@ import { frage } from "../../../lib/frage.js"; import { vorschussSelbstGesperrt 
 import { dossierAuditGefallen } from "../../../lib/dossierAudit1219.js"; import { useSonstigeAntraege } from "../hooks.js"; import { altTauschVorschussLesen } from "../repository.js";   // P095-Q1
 import { statusLesenFuer, aktuellerStatus, checkinStatusStufe, CHECKIN_STATUS } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
 import {
-  ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,
+  ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo, dauerWort,
   antragOffen,
   // 06.09.2026 · S30 — ⑬ l'ordre d'une liste de demandes vit dans le module,
   // pas dans l'écran : la plus RÉCEMMENT déposée en tête, ici comme chez le
@@ -572,7 +572,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
                 <div key={c.id} className={"kf-item " + pi.farbe}>
                   <div className="kf-item-h"><b className="kf-item-t">{pi.ic} {maName(mitarbeiter, c.mitarbeiterId)}</b>
                     <span className="grow" /><span className="kf-chip grau">{c.baustelle || "—"}</span>
-                    <span className={"kf-chip " + pi.farbe}>{tt(pi.label)}{c.minuten > 0 ? ` +${c.minuten}′` : ""}</span></div>
+                    <span className={"kf-chip " + pi.farbe}>{tt(pi.label)}{c.minuten > 0 ? ` · ${dauerWort(c.minuten)}` : ""}</span></div>
                   <div className="kf-item-z"><span>🕒 {zeitLbl(c.am)}</span>
                     {/* Rien n'est effacé : l'heure d'origine reste lisible. */}
                     {(c.korrekturen || []).length > 0 &&

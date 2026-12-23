@@ -53,6 +53,8 @@ export const MA_FAUL = [
   // MA-TELEFON 23.12.2026 : le protocole de véhicule (panneau Fahrzeug du MA) et les preuves de groupe, que le banc ne voyait pas.
   "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
   "src/modules/chat/components/TeamGruppen.jsx",
+  // MA-TELEFON 23.12.2026 : « Zeiterfassung — mein Team » du Sakra (Plan, Schicht du jour ; « Präsenz deines Teams melden » sur Heute).
+  "src/modules/zeitbefund/components/Zeiterfassung.jsx",
 ];
 
 /** MA-TELEFON 23.12.2026 : deux OUTILS, pas des écrans. Sans jspdf, la photo d'un Leistungsnachweis prise sans réseau était refusée
@@ -60,6 +62,9 @@ export const MA_FAUL = [
 export const MA_WERKZEUG = [
   "node_modules/jspdf/dist/jspdf.es.min.js",
   "src/lib/dateiWarteIdb.js",
+  // 23.12.2026 : ce que l'app du MA demande à CHAQUE démarrage. La page le mettait au cache en passant, mais une nouvelle version installée
+  // juste avant une coupure n'avait pas encore été ouverte : tout le reste attendait dans la réserve, et l'app elle-même manquait.
+  "src/ma/MaSchlank.jsx", "src/legacy/App.jsx", "src/lib/vernetzung/pont.js", "src/lib/liesZeile.js", "src/lib/faulVorladen.js", "src/lib/dokument/maKatalog.js", "src/modules/v2/anschluss/vertretungSicht1219.js",
 ];
 
 export const MARKE = "[] /*__MA_VORRAT__*/"; export const MARKE_BUILD = "[] /*__BUILD_ASSETS__*/";   // audit2 perf P3 (10.11.2026) : la liste des fichiers /assets/ de ce build, pour le ménage du cache (public/sw.js, zuVielAssets)

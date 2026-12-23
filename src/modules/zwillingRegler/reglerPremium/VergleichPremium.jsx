@@ -25,7 +25,7 @@ import { q2An } from "../q2/schalter.js";   // Q2 (13.12) : « Neue Baustelle »
 import { NEUE_BAUSTELLE, neueBaustelleSimulieren } from "../q2/neueBaustelle.js"; import { paarText } from "../q2/neueBaustellePaar.js";
 import { q6An } from "../q6/schalter.js";   // Q6 l.136/143 : « Einstellung testen » dans le même simulateur (AUS : rien)
 import { SIM_ARTEN_Q6, EINSTELLUNG_ELEMENTE, einstellungZeilen, simulierenGemischt, PLAN_ARTEN, planAktionen, EREIGNIS_ARTEN, EREIGNIS_START, ereignisZeilen } from "../leitstand/simulator.js";
-import { FRISTEN_KATALOG } from "../leitstand/fristenWirken.js"; import { einheitWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216) : « Std. », « Werktage », « Tage » ; AUS : « h », « WT », « T » */
+import { FRISTEN_KATALOG } from "../leitstand/fristenWirken.js"; import { einheitWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216) : « Std. », « Werktage », « Tage » ; AUS : « h », « WT », « T » */ import { simulierenDarf } from "../../../lib/planspielRecht1223.js";
 
 const ARTEN_HIER = ["ausfall_personal", "plan_baustelle", "vertretung"];
 const artenHier = () => [...(q2An() ? [...SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key)), NEUE_BAUSTELLE] : SIM_ARTEN.filter((a) => ARTEN_HIER.includes(a.key))), ...(q6An() ? [...SIM_ARTEN_Q6.filter((a) => a.key === "einstellung"), GEMISCHT, EREIGNIS] : [])];
@@ -226,7 +226,7 @@ export default function VergleichPremium({ daten, P, lesen = null, neu = null })
   const beide = async () => { setLaeuft(true); try { const ra = await rechnen(a), rb = await rechnen(b); setErg(vergleichen(ra, rb)); setRoh({ A: ra, B: rb }); setGespeichertText(null); setFehlt([["A", ra], ["B", rb]].filter(([, x]) => x && x.fehler && FEHLER_GRUND[x.fehler]).map(([n, x]) => `${n}: ${tt(FEHLER_GRUND[x.fehler])}`));
       setHinweise([["A", ra], ["B", rb]].flatMap(([n, x]) => [...(x && Array.isArray(x.fehlt) ? x.fehlt.map(teilHinweis).filter(Boolean).map((t) => `${n}: ${tt(t)}`) : []), ...(x && x.paar ? [`${n}: ${paarText(x.paar)}`] : [])])); } finally { setLaeuft(false); } };
   // Q6 l.166 : un Personal- ou Baustelle-Ausfall durchgespielt → « Entwurf » avec ses Aktionen (les cases exactes, sans nom)
-  const darfPlan = q6An() && daten && daten.darf_regeln === true && P && typeof P.speichern === "function";
+  const darfPlan = q6An() && daten && simulierenDarf(daten.darf_regeln === true) && P && typeof P.speichern === "function";
   const planSpeichern = async (name, w) => {
     const r = roh[name];
     if (w.art === "neue_baustelle") { await neuSpeichern(name, w, r); return; }   // Q6 l.166, reste

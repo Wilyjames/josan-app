@@ -32,7 +32,7 @@
 //  bloc nommé ANKER-E1-WIRTSCHAFT de src/styles.js, en jetons de P0, sans
 //  une seule couleur en dur.
 // ============================================================
-import { useMemo, useState } from "react";
+import { leerSatz } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query"; import { anzeigeTag } from "../../../lib/dates.js"; import { periodenFenster } from "../logic.js"; import { BEFUND_STATUS_WORT, SZENARIO_WORT, BELEG_ART_WORT, wortAus } from "../kostenKategorien.js"; import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 import { tt } from "../../../i18n.js"; import { eingangsZeile } from "../../../lib/geld.js";   // M2 hotfix marge : les trois niveaux partent de l'encaissé de la ligne
@@ -361,7 +361,7 @@ function WirtschaftInhalt({ ctx }) {
       <section className="sec"><div className="sec-b">
         <div className="empty" data-anker="wirtschaft.leer">
           <span className="empty-ic" aria-hidden="true">🔎</span>
-          {tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}
+          {tt(leerSatz("Keine Baustellen mit Aktivität in diesem Zeitraum."))}
         </div>
       </div></section>
     </div>

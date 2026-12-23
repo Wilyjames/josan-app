@@ -80,7 +80,8 @@ describe("① objets", () => {
       expect(r, f).toBeTruthy();
       expect(r.d, f).toBe(true);
       expect(r.c, f).toEqual(['search_path=""']);
-      expect(r.a, f).toBe(false);
+      // 23.12.2026 (R16, 20261223634000) : l'index calcule netz_signal_einmal_von avec les droits de la personne qui marque SA cloche ; sans ce droit, 403
+      expect(r.a, f).toBe(f.startsWith("netz_signal_einmal_von("));
       expect(r.n, f).toBe(false);
     }
     expect((await eins("select count(*)::int n from pg_trigger where tgname = 'trg_06_netz_signal_einmal' and tgrelid = 'public.notifications'::regclass")).n).toBe(1);

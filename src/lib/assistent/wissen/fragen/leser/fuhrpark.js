@@ -4,7 +4,7 @@ import { fahrzeugFrei } from "../../../../../modules/fuhrpark/planBedarf.js";
 import { halterAbweichung } from "../../../../../modules/fuhrpark/fahrzeugAkte.js";
 import { ohneUebergabeGlocken, planEinsaetze, OHNE_UEBERGABE_PRAEFIX } from "../../../../../modules/fuhrpark/akteLot2.js";
 import { effizienzDatenJeFahrzeug } from "../../../../../modules/fuhrpark/effizienz.js";
-import { satz, zahlWort, zeitraum, inZeit, istPerson, datum, spanne, tagVon, monatWort, txt, lebt, aktive, nameVon, plusTage, euro } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, inZeit, istPerson, datum, spanne, tagVon, monatWort, txt, lebt, aktive, nameVon, plusTage, euro, naechsteSchicht } from "../werkzeug.js";
 
 const gleich = (a, b) => !!txt(a) && txt(a).toLowerCase() === txt(b).toLowerCase();
 const fzName = (v) => { const n = txt(v && (v.name || [v.marke, v.modell].filter(Boolean).join(" "))); return txt(v && v.kennzeichen) ? `${txt(v.kennzeichen)}${n ? ` (${n})` : ""}` : n || "Fahrzeug ohne Kennzeichen"; };
@@ -61,15 +61,16 @@ export const FUHRPARK = {
     },
   },
   "fz-f4": {
-    titel: "Führerscheine", quelle: "Fuhrpark (Führerscheine der Mitarbeiter)", braucht: ["fuhrpark", "stammdaten"],
+    titel: "Führerscheine", quelle: "Fuhrpark (Führerscheine der Mitarbeiter)", braucht: ["fuhrpark", "stammdaten"], gern: ["plan"],
     leser(x) {
       const ziel = { view: "fzfuehrerschein" }, z = frist(x), F = x.q.fuhrpark.fuehrerscheine;
       const alle = aktive(x).filter((m) => istPerson(x, m.name, m.id)).map((m) => ({ m, bis: (F[m.id] || {}).gueltigBis, s: fuehrerscheinStatus(F[m.id], x.jetzt) }));
       if (x.f.person && alle.length === 1) { const { m, bis, s } = alle[0]; return satz(s.status === "fehlt" ? `${m.name}: Es ist kein Führerschein eingetragen.` : `${m.name}: Der Führerschein ${s.status === "abgelaufen" ? `ist am ${datum(bis)} abgelaufen` : bis ? `gilt bis ${datum(bis)}` : "ist eingetragen, ohne Ablaufdatum"}.`, [], { ziel }); }
       const weg = alle.filter((e) => e.s.status === "abgelaufen"), bald = alle.filter((e) => (z ? e.s.status !== "fehlt" && e.s.status !== "abgelaufen" && inZeit(e.bis, z) : e.s.status === "laeuft_ab"));
+      const naechste = (e) => { const s = naechsteSchicht(x, e.m.name, e.m.id); return s ? `, nächste Schicht ${datum(s.iso)}${txt(s.baustelle) ? `, ${txt(s.baustelle)}` : ""}` : ""; };
       const ohne = alle.filter((e) => e.s.status === "fehlt").length, offen = alle.filter((e) => e.s.status !== "fehlt" && !e.bis).length, nach = (a, b) => txt(a.bis).localeCompare(txt(b.bis));
       return satz(`${bald.length ? zahlWort(bald.length, "Führerschein läuft", "Führerscheine laufen") : "Kein Führerschein läuft"} ${z ? z.wort : "in den nächsten 60 Tagen"} ab${weg.length ? `, ${weg.length} ${weg.length === 1 ? "ist" : "sind"} schon abgelaufen` : ""}.`,
-        [...weg.sort(nach).map((e) => ({ text: `${e.m.name}: abgelaufen am ${datum(e.bis)}`, ziel })), ...bald.sort(nach).map((e) => ({ text: `${e.m.name}: bis ${datum(e.bis)}`, ziel }))],
+        [...weg.sort(nach).map((e) => ({ text: `${e.m.name}: abgelaufen am ${datum(e.bis)}${naechste(e)}`, ziel })), ...bald.sort(nach).map((e) => ({ text: `${e.m.name}: bis ${datum(e.bis)}${naechste(e)}`, ziel }))],
         { ziel, ...(ohne || offen ? { grenze: [ohne && `Bei ${zahlWort(ohne, "Person", "Personen")} ist kein Führerschein eingetragen.`, offen && `Bei ${zahlWort(offen, "Person", "Personen")} fehlt das Ablaufdatum.`].filter(Boolean).join(" ") } : {}) });
     },
   },

@@ -37,6 +37,12 @@ export function namenText(zeilen, max = 2) {
   return n.length <= max + 1 ? n.join(", ").replace(/, ([^,]*)$/, " und $1") : `${n.slice(0, max).join(", ")} und ${n.length - max} weitere`;
 }
 const ortText = (zeilen) => { const o = [...new Set(zeilen.map((z) => z.baustelle).filter(Boolean))]; return o.length === 1 ? o[0] : `${o.length} Baustellen`; };
+/** Une ligne de la liste derrière le nombre : « Alba Testmann · Musterstadt Gbf · Mo 21.12., 07:00–15:00 Uhr ». */
+export const postenText = (z) => [z.name || "ohne Namen", z.baustelle, z.datum instanceof Date ? `${DAYS_S[(z.datum.getDay() + 6) % 7]} ${ZWEI(z.datum.getDate())}.${ZWEI(z.datum.getMonth() + 1)}.${z.von && z.bis ? `, ${z.von}–${z.bis} Uhr` : ""}` : ""].filter(Boolean).join(" · ");
+/** Une cause → un Punkt de la ligne commune (gemeinsam/info). `darf` faux : la cause se lit, sans bouton. */
+export const alsPunkt = (f, { darf = true } = {}) => ({ id: f.id, gruppe: f.gruppe, was: f.was, wen: f.wen, seit: f.seit, bis: f.bis, warum: f.warum, folge: f.folge, woher: f.woher, anzahl: f.anzahl, einheit: f.einheit,
+  ...(f.minuten ? { stunden: f.minuten / 60 } : {}), tun: { text: f.tun.text, dran: f.tun.dran, ziel: darf ? { fall: f } : null },
+  eintraege: (f.posten || []).map((p) => ({ id: p.id, text: p.text, ziel: p.id && f.eintraege.includes(p.id) ? { fall: f, einer: p.id } : null })) });
 const einsaetze = (n) => `${n} ${n === 1 ? "Einsatz" : "Einsätze"}`;
 
 /**
@@ -60,8 +66,8 @@ export function durchfuehrungLage({ liste = [], abwesend = () => null, statusVon
     if (!zeilen.length) return;
     const enden = zeilen.map(endeVon).filter(Boolean).sort((a, b) => a - b);
     const minuten = zeilen.reduce((n, z) => n + (Number.isFinite(+z.net) ? +z.net : 0), 0);
-    faelle.push({ id, gruppe: "woche", anzahl: zeilen.length, einheit: "Einsätze", minuten, eintraege: zeilen.map(zeilenId),
-      wen: `${namenText(zeilen)} · ${ortText(zeilen)}`, seit: enden.length ? `beendet seit ${zeitText(enden[0])}` : "Ende der Schicht nicht eingetragen", ...x(minuten) });
+    faelle.push({ id, gruppe: "woche", anzahl: zeilen.length, einheit: zeilen.length === 1 ? "Einsatz" : "Einsätze", minuten, eintraege: zeilen.map(zeilenId), posten: zeilen.map((z) => ({ id: zeilenId(z), text: postenText(z) })), bis: "zum Monatsabschluss",
+      wen: `${namenText(zeilen)} · ${ortText(zeilen)}`, seit: enden.length ? zeitText(enden[0]) : "", ...x(minuten) });
   };
   fall("krank", topf.krank, (m) => ({ was: `${einsaetze(topf.krank.length)} trotz Krankmeldung noch offen`,
     warum: "Krankmeldung angenommen, die Schicht steht noch im Plan",
@@ -93,9 +99,9 @@ export function durchfuehrungLage({ liste = [], abwesend = () => null, statusVon
   if (ohne.length) {
     const leute = ohne.flatMap((g) => g.fehlend.map((p) => ({ name: p.name, baustelle: g.baustelle })));
     const beginn = ohne.map((g) => g.beginn).filter(Boolean).sort()[0];
-    faelle.unshift({ id: "heute_ohne_anwesenheit", gruppe: "jetzt", anzahl: leute.length, einheit: "Personen", minuten: 0, eintraege: [],
+    faelle.unshift({ id: "heute_ohne_anwesenheit", gruppe: "jetzt", anzahl: leute.length, einheit: leute.length === 1 ? "Person" : "Personen", minuten: 0, eintraege: [], posten: leute.map((p, i) => ({ id: `${p.name}|${i}`, text: `${p.name || "ohne Namen"} · ${p.baustelle}` })), bis: "zum Ende der Schicht",
       ziel: { bi: ohne[0].bi, tag: ohne[0].tag }, was: `${leute.length} ${leute.length === 1 ? "Person" : "Personen"} gerade im Einsatz ohne Anwesenheit`,
-      wen: `${namenText(leute)} · ${ortText(leute)}`, seit: beginn ? `Beginn heute, ${beginn} Uhr` : "Beginn nicht eingetragen",
+      wen: `${namenText(leute)} · ${ortText(leute)}`, seit: beginn ? `seit heute, ${beginn} Uhr` : "",
       warum: "Weder Sakra noch Einsatzleitung hat sie eingetragen", folge: "Fehlt jemand, fällt es erst nach Schichtende auf",
       tun: { art: "praesenz", text: "Anwesenheit eintragen", dran: "Sakra oder Einsatzleitung" }, woher: "aus der Präsenz-Kontrolle" });
   }

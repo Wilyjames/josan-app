@@ -10,7 +10,7 @@
 //                  Mitarbeiter-Dashboard, Aufgabe zuweisen)
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import WarumZahl from "../../smart/components/WarumZahl.jsx"; import { herkunftGewinn } from "../../../lib/smart/herkunftZahlen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { stammZielFuer } from "../stammZiel.js"; /* VT2609 #26 (M1.ba-02) : la ligne vise la personne — posé sur une ligne existante, des bancs citent GfCockpit.jsx par numéro de ligne */ import { useEffektPlan, kompassNachEffekt } from "../../zwillingRegler/conceptReste/listen.js"; /* Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier */
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import WarumZahl from "../../smart/components/WarumZahl.jsx"; import { herkunftGewinn } from "../../../lib/smart/herkunftZahlen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { stammZielFuer } from "../stammZiel.js"; /* VT2609 #26 (M1.ba-02) : la ligne vise la personne — posé sur une ligne existante, des bancs citent GfCockpit.jsx par numéro de ligne */ import { useEffektPlan, kompassNachEffekt } from "../../zwillingRegler/conceptReste/listen.js"; /* Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import GfKette from "../../zwillingRegler/verhalten/GfKette.jsx"; import RessourcenKarte from "../../autopilotRessourcen/RessourcenKarte.jsx"; /* AUTO-RES (14.12) : la carte des Ressourcen chez la GF, je_bereich d'AUTO (zwilling:autopilot_1214 + autopilot:res_1214 ; AUS : rien) */   /* Z1 HF3 annexe 5 (13.12) : la chaîne et ses exceptions (zwilling:modul_verhalten_1213 + Leitstand) — AUS : rien */
 import { scrollMerken, scrollSetzen, scrollWiederherstellen } from "../../../lib/scrollRueckkehr.js";
 import { useQuery } from "@tanstack/react-query"; import { lvCockpitLesen, lvCockpitStand, LV_COCKPIT_QK } from "../../projekte/lvCockpit.js";   // lv-lose L3
@@ -304,7 +304,7 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
       // partir d'elles : cacher la mesure parce que le calcul manque, c'est
       // perdre le seul chiffre qui soit sûr.
       lohn: { summe: lohn, mitarbeiter: (mitarbeiter || []).length, stunden: [...stundenJeName.values()].reduce((s, m) => s + m, 0) / 60 },
-      ln: { offen: lnBil.ohneLn, gesamt: lnBil.gesamt, abgelehnt: lnBil.abgelehnt },
+      ln: { offen: lnBil.ohneLn, fehlen: lnBil.fehlen, kommen: lnBil.kommen, pruefen: lnBil.pruefen, gesamt: lnBil.gesamt, abgelehnt: lnBil.abgelehnt },
       material: { positionen: matK.positionen, radar: matK.radar, nachbestellen: matK.nachbestellen },
       statistiker: { gewinn: jahr && jahr.lohnFehlt ? null : kennzahlen.gewinn, plus, minus, ohneErloes },   // GF-02 : sans Lohn, pas de Gewinn
     });
@@ -326,7 +326,7 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
     //  choses du même défaut.
     // ============================================================
     const lnFehltNamen = lnListe
-      .filter((e) => (e.nachweisPflichtig ?? e.zaehlt) && e.needsLn)
+      .filter((e) => (e.nachweisPflichtig ?? e.zaehlt) && e.lnStand === "fehlt")   // S5 23.12 : « LN fehlt » = la Schicht est finie (lnZahlen1223.js)
       .map((e) => e.title);
     const welt = weltFuerKoordination({
       // `ub.badge` sans semaine n'est pas un zéro mesuré : c'est le défaut
@@ -967,7 +967,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
           {!liste.length &&
             <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
               <span className="empty-ic" aria-hidden="true">📥</span>
-              {tt("Keine Berichte.")}
+              {tt(oderLuecke("Keine Berichte."))}
             </div></LeerOderFehlerSchalter>}
           <div className="kf-liste">
             {liste.map((b) => (

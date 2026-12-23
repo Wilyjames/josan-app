@@ -25,8 +25,8 @@ export const AUTOMATIK_KOMPLEMENTE = Object.freeze({
       ""
     ],
     [
-      "font-size:9px;color:#76828F}@media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{padding:0}",
-      "font-size:9px;color:#76828F}@media print{body{padding:0}"
+      "font-size:9px;color:#76828F}@media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{padding:0}@page{margin:13mm}.k{display:table;width:100%;break-inside:auto;overflow:visible}.kd,.kh{break-inside:avoid}.kh{display:table-header-group}.kh .kn{display:inline-block;padding:.6em .95em}.tm tr{break-inside:avoid}}",
+      "font-size:9px;color:#76828F}@media print{body{padding:0}@page{margin:13mm}}"
     ],
     [
       "AutomatikTor, useAutomatikDarf } from \"../lib/automatikTor.js\"; import { ",

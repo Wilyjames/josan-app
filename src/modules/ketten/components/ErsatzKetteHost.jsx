@@ -94,9 +94,7 @@ export default function ErsatzKetteHost({
   const kontextSchluessel = JSON.stringify(sid ? { ...kontextVomAufrufer, sid } : (kontextVomAufrufer || {}));
   const kontext = useMemo(() => JSON.parse(kontextSchluessel), [kontextSchluessel]);
   // La fin de chantier n a pas de candidat : elle n en cherche aucun.
-  const kandidaten = useMemo(() => { const lage = ende ? null : kandidatenLage(befund, { verfuegbarGelesen, meldung });
-    return lage && ersatzRuheAn() ? kandidatenMitRuhe(lage, { woche, wochen: zwilling && zwilling.weeks, kontext }) : lage;   // A1 23.12 : clé ketten:ersatz_ruhe_1223 (AUS : la liste d'hier)
-  }, [ende, befund, verfuegbarGelesen, meldung, woche, zwilling, kontext]);
+  const kandidaten = useMemo(() => { const lage = ende ? null : kandidatenLage(befund, { verfuegbarGelesen, meldung }); return lage && ersatzRuheAn() ? kandidatenMitRuhe(lage, { woche, wochen: zwilling && zwilling.weeks, kontext }) : lage;   /* A1 23.12 : clé ketten:ersatz_ruhe_1223 (AUS : la liste d'hier) */  }, [ende, befund, verfuegbarGelesen, meldung, woche, zwilling, kontext]);
 
   const sag = useCallback((r) => {
     const t = refusText(r);

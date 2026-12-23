@@ -111,7 +111,7 @@ import { funktionsCode } from "./funktionen.js"; import { gsmrJeSakraZeile } fro
 import { lnwBueroWahl, mehrereBueroRefus, lnSchichtAus } from "../modules/ln/projektBuero.js"; import { lnwGabaritVariante } from "./lnwInfragoBuero.js"; import { LN_PROJEKT_FELD, LN_SCHICHT_FELD } from "../modules/ln/lnNummerKern.js";   // OF-1 (03.12, ln:projekt_buero_1203, AUS)
 import { lnwPauseDeklariertAn, lnwPauseEntscheid, LNW_PAUSE_TEXT } from "./lnwPauseDeklariert.js";   // n°723 (zeit:lnw_pause_deklariert_1122, AUS)
 import { ZU_ERGAENZEN_TEXT, zuErgaenzenEintrag } from "./dokument/objekt.js";
-import { lnBueroKopfAn, bueroKopfFuellen } from "./dokument/lnBueroKopf1212.js";   // 12.12 (ln:buero_kopf_1212, AUS) : la tête d'un LN Büro — Projekt-Nr sur chaque Blatt, `anr` remplacé
+import { lnBueroKopfAn, bueroKopfFuellen } from "./dokument/lnBueroKopf1212.js"; import { schalterAn as schalterKarteAn } from "./schalterKarte.js";   // 12.12 (ln:buero_kopf_1212, AUS) : la tête d'un LN Büro — Projekt-Nr sur chaque Blatt, `anr` remplacé
 import {
   LNW_FWD, LNW_FSG, LNW_INFRAGO, istMusterTyp, vordruckVon,
   PERIODE_STANDARD, periodizitaetFuer, rollenCodeFuer, ausfallEntscheidung, refusKunde,
@@ -677,6 +677,16 @@ const monatJahr = (periode) => {
   };
 };
 
+/** A6 (23.12.2026), clé ln:monat_je_blatt_1223, AUS par défaut : chaque feuille porte le mois de SES jours. Hier, un
+ *  Leistungszeitraum de sept mois écrivait « 07 / 08 / … / 01 » dans les six cases de chaque feuille, illisible. Le FWD
+ *  n'a que six cases (MMJJJJ) : à cheval sur deux mois, le mois du premier jour, comme sa case « Datum ». */
+export const MONAT_JE_BLATT_SCHALTER = "ln:monat_je_blatt_1223";
+const monatJeBlattAn = () => { try { return schalterKarteAn(MONAT_JE_BLATT_SCHALTER) === true; } catch { return false; } };
+function monatJeBlatt(bl, periode, nurErster) {
+  const tage = monatJeBlattAn() ? ((bl && bl.tage) || []).filter(Boolean) : [];
+  return monatJahr(tage.length ? { von: tage[0], bis: nurErster ? tage[0] : tage[tage.length - 1] } : periode);
+}
+
 /** La commande de matériel de la Baustelle, telle qu'elle s'imprime en annexe.
  *  `null` (on n'a pas regardé) et `[]` (on a regardé, il n'y a rien) restent
  *  deux choses différentes jusque dans le PDF. */
@@ -733,7 +743,6 @@ export function lnwEntwurf({
 
   const vordruck = vordruckVon(typ);
   const istFwd = vordruck === LNW_FWD;
-  const mj = monatJahr(periode);
   const zeitraumText = `${datumDeutsch(periode.von)} – ${datumDeutsch(periode.bis)}`;
   const felder = {};
   const tabellen = {};
@@ -779,7 +788,7 @@ export function lnwEntwurf({
   // --- l'en-tête de gestion, répété sur chaque feuille ---
   blaetter.forEach((bl, i) => {
     const n = i + 1;
-    const p = (s) => `b${n}_${s}`;
+    const p = (s) => `b${n}_${s}`; const mj = monatJeBlatt(bl, periode, istFwd);
     tabellen[`blatt${n}`] = bl.zeilen.map((z, k) => gsmrJeSakraZeile(z, zeileFuerTabelle(typ, z, k + 1, materialProTag)));
 
     if (istFwd) {

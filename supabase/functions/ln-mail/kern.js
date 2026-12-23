@@ -27,8 +27,8 @@ export { GRAPH_BASIS, LOGIN_BASIS, ZEITLIMIT_MS, MARKE_PROP, MARKE_KOPF, fehlerT
 import { FUNKTION_VERSION, SCHALTER, ZEITZONE, TEIL_MAX_B64, ANHANG_MAX_BYTES, TEXT_MAX, VARIABLEN, STANDARD_BETREFF, STANDARD_TEXT, emailGueltig, adressenLesen, variablenFuellen, betreffBauen, berlin, tagPlus, isoWoche, periodeFuer, periodeTagAusSchluessel, periodeVonTag, planNormal, letzterTermin, naechsterTermin, werktageZwischen } from "../../../src/modules/projekte/lnVersand/lnMailRegeln.js";
 export { FUNKTION_VERSION, SCHALTER, ZEITZONE, TEIL_MAX_B64, ANHANG_MAX_BYTES, TEXT_MAX, VARIABLEN, STANDARD_BETREFF, STANDARD_TEXT, emailGueltig, adressenLesen, variablenFuellen, betreffBauen, berlin, tagPlus, isoWoche, periodeFuer, periodeTagAusSchluessel, periodeVonTag, planNormal, letzterTermin, naechsterTermin, werktageZwischen };
 // M10-C5 (04.12) : réponses de la propriétaire D-C3-5/6/10, chacune sous sa clé AUS (règles pures, src/…/lnMailRegeln1204.js)
-import { regeln1204, lnsOhneNummer, lnsOhneSignatur, baustelleAusLns, variablenFuellenOhneLuecke, NUMMER_PFLICHT_SCHALTER, BAUSTELLE_SCHALTER, VERLAUF_SCHALTER, SIGNATUR_PFLICHT_SCHALTER, REGELN_SCHALTER } from "../../../src/modules/projekte/lnVersand/lnMailRegeln1204.js";
-export { regeln1204, lnsOhneNummer, lnsOhneSignatur, baustelleAusLns, variablenFuellenOhneLuecke, NUMMER_PFLICHT_SCHALTER, BAUSTELLE_SCHALTER, VERLAUF_SCHALTER, SIGNATUR_PFLICHT_SCHALTER, REGELN_SCHALTER };
+import { regeln1204, lnsOhneNummer, lnsOhneSignatur, einzelnTeilen, EINZELN_SCHALTER, baustelleAusLns, variablenFuellenOhneLuecke, NUMMER_PFLICHT_SCHALTER, BAUSTELLE_SCHALTER, VERLAUF_SCHALTER, SIGNATUR_PFLICHT_SCHALTER, REGELN_SCHALTER } from "../../../src/modules/projekte/lnVersand/lnMailRegeln1204.js";
+export { regeln1204, lnsOhneNummer, lnsOhneSignatur, einzelnTeilen, EINZELN_SCHALTER, baustelleAusLns, variablenFuellenOhneLuecke, NUMMER_PFLICHT_SCHALTER, BAUSTELLE_SCHALTER, VERLAUF_SCHALTER, SIGNATUR_PFLICHT_SCHALTER, REGELN_SCHALTER };
 // M3 (12.12) : les pièces jointes d'un envoi, une seule fonction pour l'envoi et la Vorschau (clé ln:versand_vorschau_voll_1212 côté réponse)
 import { anhangName, anhangListe, vorschauAufteilen, versandReihenfolge, NICHT_GRUENDE, VORSCHAU_VOLL_SCHALTER } from "../../../src/modules/projekte/lnVersand/lnVersandAnhaenge.js";
 export { anhangName, anhangListe, vorschauAufteilen, versandReihenfolge, NICHT_GRUENDE, VORSCHAU_VOLL_SCHALTER };
@@ -266,16 +266,20 @@ export function lnGehoertZuProjekt(ln, projekt, bueroProjekte = [projekt]) {
  *  { ok:true, auftrag:{ absender, empfaenger, betreff, text, lns, schluessel } } ou { ok:false, grund }. */
 export function versandVorbereiten({ projekt, global, absender, lns, periode, ich = null, firma = "", nummer = {}, textOverride = null, regeln = null }) {
   if (textOverride != null && String(textOverride).length > TEXT_MAX) return { ok: false, grund: "text_zu_lang", abgelehnt: [] };
-  const { senden, abgelehnt } = nurFreigegeben(lns);
+  const { senden: frei, abgelehnt } = nurFreigegeben(lns); let senden = frei; const halt = {};
   if (!senden.length) return { ok: false, grund: abgelehnt.length ? "nicht_freigegeben" : "nichts", abgelehnt };
   const r1204 = regeln || {};   // M10-C5 : null / AUS = hier
   if (r1204.nummerPflicht) {   // D-C3-5 (clé ln:mail_nummer_pflicht_1204) : un LN sans numéro ne part pas — rien ne part
     const ohne = lnsOhneNummer(senden);
-    if (ohne.length) return { ok: false, grund: "ohne_nummer", ohneNummer: ohne.map((l) => l.id), abgelehnt };
+    const t = r1204.einzeln ? einzelnTeilen(senden, ohne) : { gut: [] };   // clé ln:mail_einzeln_1223 : les autres partent, ceux-ci attendent et sont nommés
+    if (ohne.length && !t.gut.length) return { ok: false, grund: "ohne_nummer", ohneNummer: ohne.map((l) => l.id), abgelehnt };
+    if (ohne.length) { senden = t.gut; halt.ohneNummer = t.halt; }
   }
   if (r1204.signaturPflicht && Array.isArray(r1204.signiert)) {   // C1-D2 (clé ln:mail_signatur_pflicht_1204) : sans signature bureau, rien ne part
     const ohne = lnsOhneSignatur(senden, r1204.signiert, { pflicht: !(projekt && projekt.unterschriftVorFreigabe === false) });
-    if (ohne.length) return { ok: false, grund: "ohne_signatur", ohneSignatur: ohne.map((l) => l.id), abgelehnt };
+    const t = r1204.einzeln ? einzelnTeilen(senden, ohne) : { gut: [] };
+    if (ohne.length && !t.gut.length) return { ok: false, grund: "ohne_signatur", ohneSignatur: ohne.map((l) => l.id), ...halt, abgelehnt };
+    if (ohne.length) { senden = t.gut; halt.ohneSignatur = t.halt; }
   }
   const einst = (projekt && projekt.einstellungen) || {};
   const g = r1204.mailRegeln ? global || {} : {};   // M10-C5 D-C3-1 (clé ln:mail_regeln_1204, M40-CB) : un projet sans zuständige / Vertretung propre prend celles de « Standard (alle Projekte) » ; AUS = hier
@@ -289,7 +293,7 @@ export function versandVorbereiten({ projekt, global, absender, lns, periode, ic
   const vorlage = { betreff: txt(einst.betreff) || txt(global && global.betreff) || STANDARD_BETREFF,
     text: txt(einst.text) || txt(global && global.text) || STANDARD_TEXT };
   const sortiert = versandReihenfolge(senden);   // M3 12.12 : l'ordre partagé avec la Vorschau (lnVersandAnhaenge.js)
-  return { ok: true, abgelehnt, auftrag: {
+  return { ok: true, abgelehnt, ...halt, auftrag: {
     absender: ab.adresse, absender_grund: ab.grund, empfaenger: emp,
     betreff: betreffBauen(vorlage.betreff, werte, sortiert.map((l) => l.nummer), nummer.betreff),
     text: (r1204.baustelle ? variablenFuellenOhneLuecke : variablenFuellen)(textOverride != null && txt(textOverride) ? textOverride : vorlage.text, werte),
@@ -297,6 +301,11 @@ export function versandVorbereiten({ projekt, global, absender, lns, periode, ic
 }
 
 // ---------------------------------------------------------------- M3 AUDIT C1 (08.12.2026) : le refus « ohne_nummer » qui dit QUOI faire
+/** Clé ln:mail_einzeln_1223 : ce qui attend encore pendant que les LN en ordre sont partis. */
+export function wartetMeldung(anzahl, grund) {
+  const n = Number(anzahl) || 0, was = grund === "ohne_signatur" ? "die Unterschrift des LN-Managements" : "die Nummer (F/K/L/M)";
+  return `${n === 1 ? "1 freigegebener LN wartet noch: ihm fehlt" : `${n} freigegebene LN warten noch: ihnen fehlt`} ${was}. Die anderen LN dieses Zeitraums sind gesendet.`;
+}
 /** Le texte du refus « LN ohne Nummer » (réponse de l'Edge et cloche du LN-Management). Deux causes, deux gestes :
  *  le projet n'a pas de LN-Buchstabe → le poser, puis « Nummer ziehen » ; il en a un → le LN est né sans numéro
  *  (lettre posée après, panne du tirage) → « Nummer ziehen » dans le LN-Postfach. `anzahl` = LN bloquants. */

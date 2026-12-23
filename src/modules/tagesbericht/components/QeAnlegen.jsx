@@ -8,7 +8,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
-import { QE_TEXT, qeFehlerText, qeErgebnis } from "../qeSaisie.js";
+import { QE_TEXT, qeFehlerText, qeErgebnis } from "../qeSaisie.js"; import { tiefZu } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../../zwillingRegler/NurAnsehen.jsx";
 
 //  M9 (02.12) css-feinschliff P4 : les lignes du résultat (Aufgaben, Abläufe, Ergänzungen, Fristen) étaient collées — le reset
 //  `.tb-modul p{margin:0}` ; une colonne flex à --sp-2 les sépare, sans règle neuve (hier : sans style). Vide → aucun effet.
@@ -38,7 +38,7 @@ export default function QeAnlegen({ repo, onFertig = null } = {}) {
   return (
     <section className="tb-ablauf" aria-label={tt("Q-E anlegen")} data-anker="tagesbericht.ablauf.qe">
       <div className="tb-ablauf-aktion">
-        {fertig ? (
+        {!fertig && tiefZu() ? <NurAnsehen klasse="tb-hinweis" /> : fertig ? (
           <button type="button" className="tb-knopf" disabled title={tt(QE_TEXT.fertig)} data-qe-geste="fertig">{tt(QE_TEXT.fertig)}</button>
         ) : frage ? (
           <>

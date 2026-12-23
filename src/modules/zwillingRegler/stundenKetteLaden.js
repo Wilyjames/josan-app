@@ -8,7 +8,7 @@
 import { useEffect, useState } from "react"; import { periodeJetonAn, jetonKasse, periodeStand, periodeWert } from "../../lib/hotfixPeriode1215.js";   /* HOTFIX 15.12 hotfix:periode_jeton_1215 (R28) : AUS, rien */
 import { lesungVollstaendigAn, lesungFertig, ohneHalbeNachweise } from "../../lib/lesungVollstaendig1222.js"; import { useLesungVollstaendig } from "../../lib/useLesungVollstaendig1222.js";   // C2-PLAN-QUELLEN 1222 (fix:lesung_vollstaendig_1222, AUS : le même objet)
 import { stundenKetteAn } from "./stundenKette.js"; import { messungAn } from "./messung/schalter.js"; import { wahrheitAn, nurAbschlussStatus, zeitraum } from "./kettePremium/wahrheit.js"; import { bedingungVorlauf } from "./leitstand/fristenWirken.js";   // ligne 12
-import { isoDay, weekTagFor } from "../../lib/dates.js";
+import { isoDay, weekTagFor } from "../../lib/dates.js"; import { nurAnsehen } from "../../lib/planspielRecht1223.js";
 
 export const REFUS = Object.freeze({
   "55000": "Die Stundenkette ist gerade ausgeschaltet.",
@@ -16,7 +16,7 @@ export const REFUS = Object.freeze({
   "22023": "Dieser Wert ist nicht gültig — bitte prüfen.",
 });
 export const REFUS_SONST = "Nicht gespeichert — bitte erneut versuchen.";
-export const refusText = (r) => REFUS[String((r && r.code) || "")] || REFUS_SONST;
+export const refusText = (r) => { const c = String((r && r.code) || ""), t = REFUS[c] || REFUS_SONST; return c === "42501" ? nurAnsehen(t) : t; };
 
 async function echtesRpc(name, args) {
   const { supabase } = await import("../../supabase.js");
