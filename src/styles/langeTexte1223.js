@@ -69,5 +69,8 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .ki-zeile>.ki-betrag{gap:var(--sp-2);align-items:baseline}
  .shell .content .ef-akt>.ef-btn,.shell .content .kf-lt-akt>:is(.bst-ok,.bst-nein),.shell .content .zp-aktion{min-height:var(--tap,44px)}
 }
+/* ⑤ téléphone : les deux champs du filtre « Meine Aufgaben » étaient écrasés à 80 px ; la croix de la Verteilung à 44 */
+@media (max-width:40rem){.shell .content .aufg-filter .aufg-tf>.inp{flex:0 0 auto;width:11rem;max-width:none}}
+.zvr-kopf-zeile>.zvr-zu{min-width:var(--tap,44px);min-height:var(--tap,44px)}
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;
