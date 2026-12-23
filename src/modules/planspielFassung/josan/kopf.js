@@ -30,9 +30,11 @@ export function zwillingFragt(text, kontext) {
  * @param v ce que zwillingFragt a rendu ; `alt` : () => la réponse d'hier (si la ville ne sait pas répondre)
  * @param zeig (f) => void : la réponse sur la dernière lecture, avec son heure, pendant que la neuve arrive
  */
-export async function zwillingAntwort(v, kontext, { alt, zeig = () => {}, lesung = null, werk = null, jetzt = Date.now } = {}) {
+export async function zwillingAntwort(v, kontext, { alt, zeig = () => {}, lesung = null, werk = null, jetzt = Date.now, sofort = async (d) => (await import('./liegt.js')).liegtSofort(d) } = {}) {
   if (v.q && v.q.art === 'liegt') { try { return await (await import('./liegt.js')).liegtAntwort(kontext.drole, { zeig }) } catch { return alt() } }
   let nr = 0, M = null
+  // rien de gardé : la ville se lit en 6 à 8 s. La liste que l'app a déjà se montre tout de suite ; la lecture la remplace, jamais l'inverse
+  if (v.q && v.q.art === 'brennt' && !v.fall) sofort(kontext.drole).then((f) => { if (nr === 0) zeig(f) }, () => {})
   const bau = async (b) => {
     const { antwortAus, mitFall, mitStand } = M, rechne = (f) => (werk || M.werk).frage(b, f), heute = (b.kern && b.kern.heute) || heuteBerlin(jetzt()), stadt = v.q ? await antwortAus(v.q, b, rechne, { heute, echt: heuteBerlin(jetzt()), fallOffen: v.fall || fallNehmen(jetzt()) }) : null
     const f = await mitFall(stadt || mitWeg(alt(), v.q), v.fall, b, rechne); return stadt || v.fall ? mitStand(f, b) : f

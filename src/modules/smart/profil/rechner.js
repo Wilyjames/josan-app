@@ -25,6 +25,7 @@ import { arbeitsliste } from "../../durchfuehrung/logic.js";
 import { offeneVorschlaege } from "../../statistik/logic.js";
 import { planBedarfWoche } from "../../material/wochenRueckblick.js";
 import { schichtBereitsFreigegeben, doppelbelegSignale } from "../../kraftstoff/logic.js";
+import { plausibilitaet, plausiUmfeldAus } from "../../kraftstoff/plausibilitaet.js";
 import { lvCockpitStand } from "../../projekte/lvCockpit.js";
 import { bereichName } from "../../verlauf/bereiche.js";
 import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js";
@@ -391,6 +392,17 @@ function belegDoppelt(k) {
   }
   return mehrzahl(DOPPELT.get(l), "rot");
 }
+/** Menge ou montant hors du normal pour la distance (la règle du Leitstand, celle de « Auffälliges beim Kraftstoff »). Le montant ne sort pas ; gardé tant que la liste est la même. */
+const AUFFAELLIG = new WeakMap();
+function tankAuffaellig(k) {
+  const l = k.kraftstoff && k.kraftstoff.anfragen;
+  if (!Array.isArray(l)) return null;
+  if (!AUFFAELLIG.has(l)) {
+    const RANG = { kritisch: 0, ungewoehnlich: 1 }, urteil = (a) => plausibilitaet(a, plausiUmfeldAus(a, l, a.beleg && a.beleg.belegBetrag != null ? { belegBetrag: a.beleg.belegBetrag } : {})).stufe;
+    AUFFAELLIG.set(l, l.filter((a) => a && (a.status === "eingereicht" || a.status === "beleg_erhalten")).map((a) => [a, RANG[urteil(a)]]).filter((x) => x[1] != null).sort((a, b) => a[1] - b[1]).map(([a]) => satz(a.name, a.baustelle)));
+  }
+  return mehrzahl(AUFFAELLIG.get(l), "rot");
+}
 /** Candidats à un logement déjà inscrits, encore devant nous, sans décision. */
 function bettenKandidaten(k, f) {
   const u = k.ukRoh;
@@ -449,5 +461,5 @@ export const RECHNER = Object.freeze({
   materialRaus, fahrzeugeFrei, protokollFehlt, fahrzeugDoppelt, bettenFrei, bettenWechsel,
   abfahrten, ohnePlatz, saldenOffen, tankEilig, antraegeOffen, neueLeute, doppelteNamen, tagesWerk,
   aufgabenOhneZustaendige, heuteErledigt, nachtraegeOffen, nachtraegeWarten, losKnapp, kostenOffen,
-  kettenLaufen, variantenOffen, radar, appFehler, sollIst, befundeOffen, materialNaechsteWoche, tankDoppelt, belegDoppelt, bettenKandidaten, lektionen, bettenUnklar, seitGestern,
+  kettenLaufen, variantenOffen, radar, appFehler, sollIst, befundeOffen, materialNaechsteWoche, tankDoppelt, belegDoppelt, tankAuffaellig, bettenKandidaten, lektionen, bettenUnklar, seitGestern,
 });

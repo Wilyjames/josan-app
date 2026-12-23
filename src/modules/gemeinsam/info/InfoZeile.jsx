@@ -6,6 +6,11 @@ import { tt } from "../../../i18n.js";
 import { antworten, gruppieren, ordnen, suchen, VIELE } from "./info.js";
 import "./info.css";
 
+/** Les réponses seules, pour une carte qui a déjà son titre et son bouton. `ohne` : ce que la carte montre déjà. */
+export function InfoAntworten({ punkt: p, oeffnen = null, ohne = [], ...rest }) {
+  return <dl className="iz-antworten" {...rest}>{antworten(p).antworten.filter((x) => !ohne.includes(x.k)).map((x) => <div key={x.k}><dt>{tt(x.frage)}</dt><dd data-fehlt={x.da ? undefined : ""}>{tt(x.text)}{x.ergaenzen && x.ergaenzen.ziel && oeffnen ? <button type="button" className="iz-link" onClick={() => oeffnen(x.ergaenzen.ziel, p)}>{tt(x.ergaenzen.text || "Eintragen")}</button> : null}</dd></div>)}</dl>;
+}
+
 export function InfoZeile({ punkt: p, oeffnen = null, offen: start = false }) {
   const [offen, setOffen] = useState(start), id = useId(), a = antworten(p), tun = p.tun || {}, liste = Array.isArray(p.eintraege) ? p.eintraege.filter(Boolean) : null, geht = (ziel) => !!(ziel && oeffnen);
   return (
@@ -16,7 +21,7 @@ export function InfoZeile({ punkt: p, oeffnen = null, offen: start = false }) {
         <span className="iz-pfeil" aria-hidden="true" />
       </button>
       {offen ? <div className="iz-mehr" id={id}>
-        <dl>{a.antworten.map((x) => <div key={x.k}><dt>{tt(x.frage)}</dt><dd data-fehlt={x.da ? undefined : ""}>{tt(x.text)}{x.ergaenzen && geht(x.ergaenzen.ziel) ? <button type="button" className="iz-link" onClick={() => oeffnen(x.ergaenzen.ziel, p)}>{tt(x.ergaenzen.text || "Eintragen")}</button> : null}</dd></div>)}</dl>
+        <InfoAntworten punkt={p} oeffnen={oeffnen} />
         {tun.text && geht(tun.ziel) ? <button type="button" className="iz-tun" onClick={() => oeffnen(tun.ziel, p)}>{tt(tun.text)}</button> : null}
         {liste && liste.length ? <ul className="iz-eintraege" aria-label={tt("Dazu gehören")}>{liste.map((e, i) => <li key={e.id || i}>{geht(e.ziel) ? <button type="button" className="iz-link" onClick={() => oeffnen(e.ziel, p)}>{tt(e.text)}</button> : tt(e.text)}</li>)}</ul> : null}
       </div> : null}
