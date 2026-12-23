@@ -9,6 +9,7 @@
 //   U6  Die drei Zahlen oben sind zusammen alle Schichten, die laufen oder noch kommen (am Wochenplan nachgezählt).
 //   U7  Geld nur für Profile, die es sehen dürfen. Ohne die Zahlen der Woche steht „nicht gelesen“ mit Grund da, nie 0.
 //   U8  Kein Stück Programm im Text, nichts ragt über den Rand, am Telefon ist jede Taste mindestens 44 hoch.
+//   U10 Die Sprünge oben landen genau am Teil, auch wenn der Browser den Rest erst beim Hinkommen rechnet.
 //   U9  Die Tafel steht in höchstens 60 ms.
 // In der Ausgabe steht kein Name: nur Profil, Kachel, Anzahl.
 import { probe } from './lib.mjs';
@@ -71,6 +72,9 @@ const gut = await probe('test-28', process.argv[2], async (T) => {
   const fuss = await T.js(() => { act('ueberblick'); const u = document.querySelector('#tafelR .uebers'), l = [...u.children].filter(e => e.offsetHeight && !e.classList.contains('tun')), ende = Math.max(...l.map(e => e.offsetTop + e.offsetHeight)); return Math.round(ende - u.offsetTop - u.offsetHeight); });
   T.pruefe('U8 Nichts wird unten abgeschnitten', fuss <= 0, `${fuss} zu viel`);
   await T.js(() => UEBER.hin('w')); await T.p.waitForTimeout(700); await T.bild('woche'); await T.tu('ueb:autos:0', 300); await T.bild('fahrzeuge'); await T.tu('zu', 50);
+  /* U10: so, wie der Mensch die Seite hat (ohne die Hilfe der Probe) */
+  const spr = []; for (const k of ['f', 'b', 'w', 'n']) { await T.js(() => { document.adoptedStyleSheets = []; act('ueberblick'); }); await T.p.waitForTimeout(120); await T.js(k => document.querySelector(`[data-do="uebS:${k}"]`).click(), k); await T.p.waitForTimeout(900); spr.push(await T.js(k => { const a = document.getElementById('seite'), e = document.getElementById('ueb-' + k), n = document.querySelector('.uebnav'), d = Math.round(e.getBoundingClientRect().top - n.getBoundingClientRect().bottom), ende = a.scrollTop + a.clientHeight >= a.scrollHeight - 3; return Math.abs(d) <= 3 || ende ? '' : k + ' ' + d; }, k)); }
+  T.pruefe('U10 Fälle, Betrieb, Woche, Neu: Der Sprung landet genau dort', !spr.some(Boolean), spr.join(' ')); T.pruefe('U10 Beim Hinkommen ist der Teil da', await T.js(() => document.getElementById('ueb-n').innerText.length > 20));
   const ms = await T.js(() => { act('ueberblick'); const l = []; for (let i = 0; i < 7; i++) { const t = performance.now(); UEBER.tafel(); l.push(performance.now() - t); } return l.sort((a, b) => a - b)[3]; }); T.pruefe('U9 Die Tafel ist schnell', ms < 60, ms.toFixed(1) + ' ms');
   const fil = await T.js(() => { act('uebW'); const b = [...document.querySelectorAll('#fenster [data-do^="uebWer:"]')].slice(1).map(x => [x.dataset.do, +x.querySelector('.st').innerText]), r = b.map(([d, n]) => { act(d); return document.querySelectorAll('.uebf').length === n; }); act('uebWer:'); return r; }); T.pruefe('U5 Filter „Wer ist dran“: Zahl = Liste', fil.length > 1 && fil.every(Boolean));
 });

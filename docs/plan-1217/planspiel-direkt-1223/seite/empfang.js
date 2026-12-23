@@ -21,7 +21,7 @@ const EMPF = (() => {
     if (ALLE) return ALLE; const l = [];
     if (SI) SI.l.forEach((q, i) => l.push({ k: 's' + i, art: 0, n: klar(q[0]), g: haus(q[12]) || 'Ohne Gebäude', h: q[12], w: L(q[3]).map(c => [c, regel(c, q[4], q[0], q[12])]) }));
     if (AB) AB.k.forEach((q, i) => l.push({ k: 'a' + i, art: 1, n: klar(q[0]), g: DOM[q[1]] || 'Andere Abläufe', w: [...new Set(L(q[2]).map(s => s[1]))].map(c => [c, 0]) }));
-    const z = Z(); if (z) L(z.kat).forEach(q => { const p = L(q[7]).map(i => CODE[z.prof[i]] || '?'), f = FACH[q[11]]; l.push({ k: 'k' + q[0], art: 2, n: klar(q[1]), g: klar((z.ber[q[2]] || [])[1] || 'Ohne Bereich'), h: q[11], q, w: p.map(c => [c, regel(c, f, q[1], q[11])]) }); });
+    const z = Z(); if (z) L(z.kat).forEach(q => { const p = L(q[7]).map(i => CODE[z.prof[i]] || '?'), f = FACH[q[11]]; l.push({ k: 'k' + q[0], art: 2, n: klar(q[1]), g: klar((z.ber[q[2]] || [])[1] || 'Ohne Bereich'), h: q[11], q, w: p.map((c, i) => [c, q[12] && q[12].length === p.length && q[12][i] >= 1 && q[12][i] <= 10 ? q[12][i] : regel(c, f, q[1], q[11])]) /* die App schickt die Regel seit c2/stufe4-1223 mit (Spalte 12) ; ältere Daten: hier hergeleitet */ }); });
     NACH = new Map(l.map(x => [x.k, x])); return (ALLE = l);
   }
   const da = () => alle().filter(x => x.art < 2 || darf()), nimm = k => (alle(), NACH.get(k));
