@@ -26,7 +26,7 @@ export async function zustandLesen({ rpc = echtesRpc, an = zustandAn } = {}) {
   let d;
   try { d = await rpc("zwilling_fakten_lesen", {}); } catch (e) { refusMerken("zwilling_fakten_lesen", {}, e && e.code); return null; }
   if (!d || !Array.isArray(d.fakten)) return null;
-  const s = { fakten: d.fakten, ich: Array.isArray(d.ich) ? d.ich : [], gelesenAm: d.gelesen_am || null };
+  const s = { fakten: d.fakten, ich: Array.isArray(d.ich) ? d.ich : [], gelesenAm: d.gelesen_am || null, vertreten: Array.isArray(d.vertreten) ? d.vertreten : [] };
   zustandSetzen(s);
   return s;
 }
