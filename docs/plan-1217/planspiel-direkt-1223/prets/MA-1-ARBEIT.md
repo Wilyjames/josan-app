@@ -90,7 +90,7 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 - « Mehr dazu » du Leistungsnachweis dit la date du plus ancien (vu : 14.12. pour six ouverts, la ligne nommant le 23.12.).
 - Une Schicht demandée une fois ne se rouvre plus à chaque retour sur le Plan.
 - **Pas vu :** Stunden et Team après un geste, un vrai téléphone.
-- Nouvelle tête de `c4/h98-ma-reste-1223` : d65535c8e2590ae90d70b972dce25f4c06991b81. En plus :
+- Nouvelle tête de `c4/h98-ma-reste-1223` : 5aa0ee07861ee0d657a9ae7022c95b45f16cec01. En plus :
   - à 360, une conversation ouverte dans Team revient après la feuille, fermée ou après un geste puis Retour ; un seul Retour mène ensuite à la liste ;
   - la ligne garde son délai (« läuft in 12 Tagen ab », « läuft am 01.01. ab ») ; un titre de plus de 44 signes est coupé, jamais le délai ;
   - « Leistungsnachweise offen » ouvre la Schicht sur le Leistungsnachweis.
