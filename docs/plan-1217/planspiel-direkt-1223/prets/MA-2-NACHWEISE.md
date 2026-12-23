@@ -52,7 +52,7 @@ Unfall : la Baustelle n'est pas proposée ; A2-TERRAIN l'a fait dans son lot 10.
 
 ## Pas essayé
 La suite entière ; un vrai téléphone et sa caméra ; la vraie base ; la moitié des gestes à 1024 et 1440 ; le démarrage à froid (21 s au banc, avant comme après) ; « ungültig » vu à l'écran ; la vitesse sur le dernier commit.
-**À la réunion** (essais à 14:20) : sans conflit avec `ma-tete-1223`, `app-mail-konto-1223b`, `app-mail-ln-1223`.
+**À la réunion** (essais vers 14:10) : sans conflit avec `ma-tete-1223`, `app-mail-konto-1223b`, `app-mail-ln-1223`.
 - `c4/ma-tete-1223b` (en production avec h96i) contient déjà mes commits jusqu'à 23b4c05a867. Le reste est à reprendre un par un, pas par fusion : 4e23508e6b6, 3bf9d909303, 604d20b2a37, aebcbfae3d6, f1b026c1c7a. MA-1 s'en charge.
 - A2-TERRAIN : conflit dans `BautagebuchEintrag.jsx` et une liste de tests. CSS-TELEFON : seulement le fichier de CSS généré.
 - Caméra : MA-3 a corrigé la même chose (`ohneCode`). MA-1 garde `einfach`.
