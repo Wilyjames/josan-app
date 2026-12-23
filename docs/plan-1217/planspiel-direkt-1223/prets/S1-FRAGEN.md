@@ -1,10 +1,34 @@
 # S1-FRAGEN : le catalogue des questions (V5 §4.2) et la grammaire (§6)
 
-- Branche `c4/smart-josan-fragen-1223` @ 4c985a1e97fc410660bfa95dfdda9388e7c3f163, posée sur `c4/zwilling-smart-tete-1223` @ 08dbe20cb62
+- Branche `c4/smart-josan-fragen-1223` @ 332ad6d4f54, avec `c4/zwilling-smart-tete-1223` @ 4b0ff78be59 réunie dedans
 - Base : `reprise/c2-h96-tete-1223` @ c8df5beecde, et S7-EINS (`c4/smart-josan-eins-1223` @ b5d402101da) réunie dedans : **poser S7 d'abord**. La tête actuelle (3ad4ba9ac80), S2, S3, S5 et S6 se réunissent sans conflit (essayé avec git, pas testé).
 - Clé : `josan:zwilling_eins_1223`, créée par S7, seulement lue ici. Aucune migration, aucune clé neuve, rien de posé ni d'allumé.
 
-## Dernier lot : cinq profils de plus (4c985a1e97f)
+## Dernier lot : une réponse qui sert (INFO-STANDARD), et les demandes de COORD4 (332ad6d4f54)
+
+**Réponses de Josan.**
+- Une réponse qui montre un manque dit aussi ce qui arrive si personne n'agit, l'étape suivante, et qui est « dran » (« Du bist dran » si c'est toi). 39 questions du catalogue et 9 de la ville. La table : `wissen/fragen/folgen.js`.
+- Sept questions passent de la ville au catalogue (postes, Scheine périmés ou bientôt, Anträge, Tankanfragen, Tankbelege, QM) : la ville donnait des noms, le catalogue donne aussi la date et « depuis x jours ».
+- Le plus pressé d'abord : un Nachweis périmé avant un qui expire, un article vide avant un presque vide.
+- Preuve : `S1-SIEBEN-FRAGEN.md`. 203 réponses sur 308 avant, 250 après.
+
+**« In Gefahr ».** Même calcul que la ville, période écrite. Vu monté au même moment : 135 et 135, les six mêmes Schichten. La phrase de la maison Wochenplan dit 112,5 : elle s'arrête au dimanche, la tuile et Josan comptent aussi la Schicht du lundi 28.12. connue par un cas.
+
+**« Was brennt heute? »** « Offene Fälle: 4 bei dir, 2 davon blockiert, 14 im ganzen Betrieb, 7 davon blockiert. » J'ai écrit « davon » : avec « 2 blockiert, 4 offen », on ne savait pas si les 2 étaient dans les 4. Si tout est à toi, un seul compte. Les profils sans vue d'ensemble n'entendent que le leur. L'ordre des cas est maintenant celui de la page ; Josan suivait une ancienne règle.
+
+**Attente.** Lire la ville prend toujours 6 à 7 s dans le banc. « Was brennt heute? » montre en attendant la liste que l'app a déjà : 0,2 à 2 s, puis la réponse complète. Les questions à un nombre attendent encore, sauf si une lecture est gardée (3,3 s).
+
+**Phrases jamais vues.** Trois paquets écrits d'avance : 68 sur 117, 43 sur 65 et 33 sur 56 comprises à la première lecture, soit 58 à 66 %. Les tournures sont apprises depuis. **Une phrase vraiment neuve échoue donc encore environ quatre fois sur dix** ; Josan propose alors souvent des questions proches.
+
+**Le motif d'une absence.** « Wer arbeitet heute? » écrivait « Krank » à côté du nom. Clé allumée : « abwesend ». Clé éteinte, l'ancien mot reste, donc aussi en production.
+
+**Profils incomplets.** Kraftstoff : FAIT, « Verbrauch passt nicht zur Strecke oder zum Beleg » (vu par test, pas monté). Restent : marge des Aufträge (Geschäftsführung), écart Plan/Ist (Statistiker), Vorlagen par client (LN), invitations et santé du serveur (Administrator), Auftrag pas encore au plan (Material), échéances une par une (Verwaltung). Teamleiter et QM : pas de donnée ou pas de droit.
+
+**Les 44 questions rejouées** (efc6dd999ce) : Geschäftsführung 23 égales, Einsatzleiter 17. Quatre différences pour la direction, toutes expliquées : « nicht bestätigt » 4 contre 1 et Mindestbestand 3 contre 2 (la pièce compte autre chose, correctif chez COORD2), « In Gefahr » (voir plus haut), « Was ist heute meins? » 3 contre 2 (liste commune, étapes de Mein Zwilling).
+
+278 fichiers en UTC, puis en Europe/Berlin : 4016 verts, 8 rouges et 2 fichiers qui ne partent pas, les mêmes aux deux heures. Ces 10 fichiers rejoués seuls sur la tête 4b0ff78be59, sans mon lot (UTC) : les mêmes 10 rouges. Aucun ne vient de ce lot ; ils viennent des gardes sur App.jsx, de audit-schirm-rendu (onlineManager manque dans sa doublure), d'un navigateur absent et de regles-ecran-app
+
+## Lot d'avant : cinq profils de plus (4c985a1e97f)
 Les 44 questions d'ABNAHME, 360, clé allumée, jouées sur 578a0f6f9b7 :
 | Profil | Égales | Répondues, sans nombre à comparer | Refus de droit | Mal lues par l'outil | Non lisibles | Différentes |
 |---|---|---|---|---|---|---|
