@@ -492,7 +492,7 @@ const kv = {
     await spure({ aktion: "notenvorschlag_erstellt", ref: neu.id,
       vorher: String(offenVorher), nachher: String(alt ? offenVorher : offenVorher + 1),
       details: { mitarbeiterId, quelle: "puenktlichkeit", delta,
-        minutenVerspaetung: minuten, refId: neu.refId, erneuert: !!alt } });
+        minutenVerspaetung: minuten, refId: neu.refId, erneuert: !!alt, baustelle: neu.baustelle, datum: neu.am } });
     // La décision appartient à l'Einsatzleitung : sans cloche, la proposition
     // dormirait dans un écran que personne n'a de raison de rouvrir — et
     // « proposition puis décision » se lirait « proposition puis rien ».
@@ -602,7 +602,8 @@ const kv = {
     await spure({ aktion: "notenvorschlag_entschieden", akteur: wer || null, ref: neu.id,
       vorher: v.status, nachher: entscheidung, grund: neu.begruendung,
       details: { mitarbeiterId: neu.mitarbeiterId, quelle: neu.quelle,
-        delta: entscheidung === "angenommen" ? neu.delta : 0, refId: neu.refId } });
+        delta: entscheidung === "angenommen" ? neu.delta : 0, refId: neu.refId,
+        minutenVerspaetung: neu.minutenVerspaetung ?? null, baustelle: neu.baustelle || null, datum: neu.am || null } });
     // La question a sa réponse : elle cesse d'être posée (même règle que
     // partout dans ce module — « une notification qui reste après coup fait
     // douter de toutes les autres »).

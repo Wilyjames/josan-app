@@ -13,6 +13,8 @@ import { useQuery } from "@tanstack/react-query";
 import { stundenDe, stundenZahl, LV_QK, lvDatenLaden, pjpZahlen } from "./projektPremium.js";
 import { projektIstGemerkt } from "./logic.js";
 import { berlinTag } from "../../lib/dates.js";
+import { planWochenFehlen } from "../../lib/planUngelesen.js";
+import { usePlanUngelesen } from "../../lib/planUngelesenHook.js";
 
 const pct = (q) => (q == null ? "—" : prozent(q * 100));
 const breite = (q) => Math.min(100, Math.max(0, Math.round((q || 0) * 100)));
@@ -29,7 +31,9 @@ export function PjpZahl({ label, wert, klein = null, ton = null, titel, testid, 
 }
 
 /** Le texte et le ton de la case « Stunden » (défaut 2 : pas d'écart avant le travail, pas d'écart négatif). */
-function stundenAnzeige(h) {
+function stundenAnzeige(h, fehlt = false) {
+  // Eine Woche des Plans nicht gelesen : jede Summe daraus ist zu klein, auch eine über 0. Dann « – », nie « 0,0 / 3.600,0 Std. · Rest 3.600,0 ».
+  if (fehlt) return { wert: h && h.soll != null ? <>– <span className="pjp-von">/ {stundenDe(h.soll)}</span></> : "–", klein: tt("Wochenplan nicht gelesen"), ton: null };
   if (!h || h.soll == null) return { wert: h ? stundenDe(h.ist) : "—", klein: tt("Kein Soll gesetzt"), ton: null };
   const wert = <>{stundenZahl(h.ist)} <span className="pjp-von">/ {stundenDe(h.soll)}</span></>;
   if (h.ueber) return { wert, klein: `${pct(h.quote)} · ${tt("über Soll")} +${stundenDe(h.mehr)}`, ton: "gefahr" };
@@ -38,9 +42,9 @@ function stundenAnzeige(h) {
 }
 
 /** La carte d'un projet dans la liste (AN). `z` = les chiffres préparés par ProjekteBereich. */
-export function PjpKarte({ p, z, onOeffnen, planLaedt = false, planLaedtText = "" }) {
+export function PjpKarte({ p, z, onOeffnen, planLaedt = false, planLaedtText = "", planFehlt = false }) {
   const { stand, lv, abgerufen, nt, h, ist } = z;
-  const s = stundenAnzeige(h);
+  const s = stundenAnzeige(h, planFehlt), geldFehlt = planFehlt && !abgerufen.lv;
   const meta = [p.kunde, p.pnr && `${tt("Projekt-Nr.")} ${p.pnr}`, lv.summe != null && `${lv.positionen} ${tt(lv.positionen === 1 ? "LV-Position" : "LV-Positionen")}`].filter(Boolean);
   const quote = stand.gesamt > 0 ? abgerufen.wert / stand.gesamt : null;
   const titel = p.titel || p.pnr || "—";
@@ -61,13 +65,13 @@ export function PjpKarte({ p, z, onOeffnen, planLaedt = false, planLaedtText = "
           wert={stand.gesamt ? euro(stand.gesamt) : "—"} titel={stand.nachtrag ? `${euro(stand.basis)} + ${euro(stand.nachtrag)} ${tt("genehmigte Nachträge")}` : undefined}
           klein={!stand.gesamt ? tt("Kein Budget gesetzt") : lv.summe != null ? (stand.nachtrag ? `${tt("LV")} + ${tt("Nachträge")}` : tt("aus dem LV")) : tt("Budget (manuell)")} />
         <PjpZahl label={abgerufen.lv ? tt("Abgerufen") : tt("Verbraucht")} testid="pjp-abgerufen"
-          wert={stand.ohnePreis && !(abgerufen.wert > 0) && !abgerufen.lv ? "—" : euro(abgerufen.wert)}
-          klein={quote != null ? `${pct(quote)} ${tt(lv.summe != null ? "vom Auftragswert" : "vom Budget")}` : abgerufen.lv ? tt("LN + Rechnung") : tt("Stunden × Preis")} />
+          wert={geldFehlt ? "–" : stand.ohnePreis && !(abgerufen.wert > 0) && !abgerufen.lv ? "—" : euro(abgerufen.wert)}
+          klein={geldFehlt ? tt("Wochenplan nicht gelesen") : quote != null ? `${pct(quote)} ${tt(lv.summe != null ? "vom Auftragswert" : "vom Budget")}` : abgerufen.lv ? tt("LN + Rechnung") : tt("Stunden × Preis")} />
         <PjpZahl label={tt("Nachträge")} testid="pjp-nachtraege" ton={nt.nOffen ? "warn" : null}
           wert={euro(nt.genehmigt)} klein={nt.nOffen ? `${nt.nOffen} ${tt("offen")} · ${euro(nt.offen)}` : nt.nGenehmigt ? tt("genehmigt") : tt("keine")} />
         <PjpZahl label={tt("Stunden Ist / Soll")} testid="pjp-stunden" wert={s.wert} klein={s.klein} ton={s.ton} />
       </div>
-      {stand.gesamt > 0 && (
+      {stand.gesamt > 0 && !geldFehlt && (
         <div className="pjp-balkenzeile" title={`${euro(abgerufen.wert)} / ${euro(stand.gesamt)}`}>
           <div className="pjp-balken" data-stufe={stand.stufe} role="img" aria-label={`${pct(quote)} ${tt(lv.summe != null ? "vom Auftragswert" : "vom Budget")}`}><i style={{ width: breite(quote) + "%" }} /></div>
           <span>{tt("Rest")} {euro(stand.gesamt - abgerufen.wert)}</span>
@@ -85,8 +89,8 @@ export function PjpKarte({ p, z, onOeffnen, planLaedt = false, planLaedtText = "
 }
 
 /** Les tuiles du détail (AN) : Auftragswert · Abgerufen · Nachträge · Stunden, puis la ligne des faits secondaires. */
-export function PjpKacheln({ projekt, stand, lv, abgerufen, nt, h, verbraucht, ohnePreis }) {
-  const s = stundenAnzeige(h);
+export function PjpKacheln({ projekt, stand, lv, abgerufen, nt, h, verbraucht, ohnePreis, planFehlt = false }) {
+  const s = stundenAnzeige(h, planFehlt), geldFehlt = planFehlt && !abgerufen.lv;
   const quote = stand.gesamt > 0 ? abgerufen.wert / stand.gesamt : null;
   const budgetFeld = +((projekt && projekt.budget && projekt.budget.gesamt) || 0);
   const lvAbweichend = lv.summe != null && budgetFeld > 0 && Math.round(budgetFeld * 100) !== Math.round(lv.summe * 100);
@@ -98,18 +102,18 @@ export function PjpKacheln({ projekt, stand, lv, abgerufen, nt, h, verbraucht, o
             ? `${tt("aus dem LV")} · ${lv.lose} ${tt(lv.lose === 1 ? "Los" : "Lose")} · ${lv.positionen} ${tt("Positionen")}${stand.nachtrag ? ` · + ${euro(stand.nachtrag)} ${tt("Nachträge")}` : ""}`
             : stand.nachtrag ? `${euro(stand.basis)} + ${euro(stand.nachtrag)} ${tt("Nachträge")}` : tt("Budget (manuell)")} />
         <PjpZahl kachel label={abgerufen.lv ? tt("Abgerufen") : tt("Verbraucht")} testid="pjp-k-abgerufen"
-          wert={ohnePreis && !abgerufen.lv && !(abgerufen.wert > 0) ? "—" : euro(abgerufen.wert)}
-          klein={quote != null ? `${pct(quote)} · ${tt("Rest")} ${euro(stand.gesamt - abgerufen.wert)}` : abgerufen.lv ? tt("LN + Rechnung") : tt("Stunden × Preis")}>
-          {stand.gesamt > 0 && <div className="pjp-balken" data-stufe={stand.stufe} aria-hidden="true"><i style={{ width: breite(quote) + "%" }} /></div>}
+          wert={geldFehlt ? "–" : ohnePreis && !abgerufen.lv && !(abgerufen.wert > 0) ? "—" : euro(abgerufen.wert)}
+          klein={geldFehlt ? tt("Wochenplan nicht gelesen") : quote != null ? `${pct(quote)} · ${tt("Rest")} ${euro(stand.gesamt - abgerufen.wert)}` : abgerufen.lv ? tt("LN + Rechnung") : tt("Stunden × Preis")}>
+          {stand.gesamt > 0 && !geldFehlt && <div className="pjp-balken" data-stufe={stand.stufe} aria-hidden="true"><i style={{ width: breite(quote) + "%" }} /></div>}
         </PjpZahl>
         <PjpZahl kachel label={tt("Nachträge")} testid="pjp-k-nachtraege" ton={nt.nOffen ? "warn" : null} wert={euro(nt.genehmigt)}
           klein={`${nt.nGenehmigt} ${tt("genehmigt")}${nt.nOffen ? ` · ${nt.nOffen} ${tt("offen")}: ${euro(nt.offen)}` : ""}`} />
         <PjpZahl kachel label={tt("Stunden Ist / Soll")} testid="pjp-k-stunden" wert={s.wert} klein={s.klein} ton={s.ton}>
-          {h && h.soll ? <div className="pjp-balken" data-stufe={h.ueber ? "ueber" : h.prognoseUeber ? "warnung" : "ok"} aria-hidden="true"><i style={{ width: breite(h.quote) + "%" }} /></div> : null}
+          {h && h.soll && !planFehlt ? <div className="pjp-balken" data-stufe={h.ueber ? "ueber" : h.prognoseUeber ? "warnung" : "ok"} aria-hidden="true"><i style={{ width: breite(h.quote) + "%" }} /></div> : null}
         </PjpZahl>
       </div>
       <div className="pjp-unter">
-        {abgerufen.lv && <span>{tt("Verbraucht laut Plan")}: <b>{ohnePreis ? "—" : euro(verbraucht)}</b></span>}
+        {abgerufen.lv && <span>{tt("Verbraucht laut Plan")}: <b>{planFehlt ? "–" : ohnePreis ? "—" : euro(verbraucht)}</b></span>}
         {lvAbweichend && <span data-testid="pjp-budgetfeld">{tt("Budget-Feld")}: <b>{euro(budgetFeld)}</b> — {tt("ersetzt durch den LV-Wert")}</span>}
         {stand.standard && !abgerufen.lv && <span data-anker="projekte.budget.standardwert">{standardSatzText(stand.standard)}</span>}
         {ohnePreis && <span data-anker="projekte.budget.ohne-preis">{tt("Kein Preis hinterlegt — Budgetverbrauch nicht messbar")}</span>}
@@ -123,7 +127,7 @@ function useLvDaten() { const q = useQuery({ queryKey: LV_QK, queryFn: lvDatenLa
 
 /** La liste (AN) : une carte par projet, triée par `sortFn` (le tri de l'écran, sur les mêmes champs). */
 export function PjpListe({ projekte = [], alle = 0, weeks = [], kataloge = {}, nachtraege = [], sortFn = null, onOeffnen, planLaedt = false, planLaedtText = "" }) {
-  const lvDaten = useLvDaten();
+  const lvDaten = useLvDaten(); usePlanUngelesen(); const planFehlt = planWochenFehlen(weeks);
   const heute = berlinTag(new Date());
   const zeilen = projekte.map((p) => {
     const ist = projektIstGemerkt({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {}, heute });
@@ -132,15 +136,15 @@ export function PjpListe({ projekte = [], alle = 0, weeks = [], kataloge = {}, n
   }).sort(sortFn || (() => 0));
   return (
     <ul className="pjp-raster" data-pj-teil="projekte" data-testid="pjp-raster">
-      {zeilen.map(({ p, z }) => <PjpKarte key={p.id} p={p} z={z} onOeffnen={onOeffnen} planLaedt={planLaedt} planLaedtText={planLaedtText} />)}
+      {zeilen.map(({ p, z }) => <PjpKarte key={p.id} p={p} z={z} onOeffnen={onOeffnen} planLaedt={planLaedt} planLaedtText={planLaedtText} planFehlt={planFehlt} />)}
       {alle > 0 && !zeilen.length && <li className="pjp-leer"><b>{tt("Kein Projekt für diesen Filter.")}</b>{tt("Filter „Kunde“ zurücksetzen oder das Archiv anzeigen.")}</li>}
     </ul>
   );
 }
 
 /** Les tuiles du détail (AN), avec la lecture LV. */
-export function PjpDetailKacheln({ projekt, ist, nachtraege = [], verbraucht = 0, ohnePreis = false }) {
-  const lvDaten = useLvDaten();
+export function PjpDetailKacheln({ projekt, ist, nachtraege = [], verbraucht = 0, ohnePreis = false, weeks = [] }) {
+  const lvDaten = useLvDaten(); usePlanUngelesen();
   const z = pjpZahlen({ p: projekt, ist, nachtraege, lvDaten, heute: berlinTag(new Date()) });
-  return <PjpKacheln projekt={projekt} stand={z.stand} lv={z.lv} abgerufen={z.abgerufen} nt={z.nt} h={z.h} verbraucht={verbraucht} ohnePreis={ohnePreis} />;
+  return <PjpKacheln projekt={projekt} stand={z.stand} lv={z.lv} abgerufen={z.abgerufen} nt={z.nt} h={z.h} verbraucht={verbraucht} ohnePreis={ohnePreis} planFehlt={planWochenFehlen(weeks)} />;
 }

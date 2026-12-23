@@ -1110,7 +1110,7 @@ const _planungRepositoryRoh = {
       try { await praesenzSchreiben(tag, alt, rest, sz); praesenzFrischMerken(tag, rest); }   // K1-UMZUG-U3 : AUS = sSet(rest) wie heute ; EIN = die eigene Zeile, dann tolerant aufräumen (Dateiende)
       catch (e) { return { gesetzt: false, grund: (e && e.message) || "Präsenz nicht entfernt" }; }
       if (warUebernommen) try {
-        await logEreignis({ domaene: "plan", aktion: "plan_kasten_freigegeben", ref: tag, details: { tag } });
+        await logEreignis({ domaene: "plan", aktion: "plan_kasten_freigegeben", ref: tag, details: { tag, kasten: String((offen && offen.kasten) || "") } });
       } catch (e) { console.warn("[planung] Verlauf der Präsenz", e); }
       return { gesetzt: true };
     });
