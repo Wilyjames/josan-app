@@ -4,12 +4,16 @@
 //   · l'app montée (vraie coque, vraie connexion) dont on lit le TEXTE des écrans ;
 //   · un service Node (ce fichier avec --dienst) qui appelle les modules de l'app comme les Teile du direct (innenLesen, par REST, mêmes droits).
 //  L'app écrit en s'ouvrant (Planungs-Fälle…) : c'est pour cela que les deux partagent la base. Aucune requête hors 127.0.0.1, rien en staging ni en prod.
-//  Usage : node scripts/planspiel-direkt-1223/haus-gegen-app.mjs --karte <CLES-CONTROLE….tsv> [--aus <dossier>]      sortie 0 = tout égal
+//  Usage : node scripts/planspiel-direkt-1223/haus-gegen-app.mjs --karte <CLES-CONTROLE….tsv> [--aus <dossier>] [--versatz <Stunden>]      sortie 0 = tout égal
 //  BANK_TMP : où le build et le monde sont gardés.
 // ============================================================
 import fs from "node:fs"; import http from "node:http"; import path from "node:path"; import { spawn } from "node:child_process"; import { fileURLToPath } from "node:url";
 const HIER = path.dirname(fileURLToPath(import.meta.url)), WURZEL = path.resolve(HIER, "../.."), arg = (n) => { const i = process.argv.indexOf(n); return i < 0 ? null : process.argv[i + 1]; };
 const ruf = (port, pfad, b) => new Promise((ja, nein) => { const q = http.request({ host: "127.0.0.1", port, path: pfad, method: "POST" }, (a) => { const l = []; a.on("data", (d) => l.push(d)); a.on("end", () => { try { ja(JSON.parse(Buffer.concat(l).toString())); } catch (e) { nein(e); } }); }); q.on("error", nein); q.end(b); });
+
+/** --versatz <Stunden> : l'horloge de tout le banc avance (Node, service, navigateur), pour juger le jour comme la nuit. */
+const uhrVor = (ms) => { const D = globalThis.Date; globalThis.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + ms); } static now() { return D.now() + ms; } }; };
+const VERSATZ = (Number(arg("--versatz")) || 0) * 3600000; if (VERSATZ) uhrVor(VERSATZ);
 
 if (process.argv.includes("--dienst")) await dienst(Number(arg("--dienst"))); else await vergleich();
 
@@ -45,11 +49,11 @@ async function vergleich() {
   const bank = await bankStarten({ karte: path.resolve(karte) }), rest = new PgRest(bank.db, new Map(KONTEN.map((k) => [k.email, k])));
   const tuer = http.createServer((q, a) => { let t = ""; q.on("data", (d) => (t += d)); q.on("end", async () => { let r; try { r = await rest.behandeln(JSON.parse(t)); } catch (e) { r = { status: 500, body: JSON.stringify({ message: String(e.message) }) }; } a.end(JSON.stringify(r)); }); });
   await new Promise((r) => tuer.listen(0, "127.0.0.1", r));
-  const s = await bank.sitzung({ drole: "chefin", breite: 1440, hoehe: 1400, planspiel: false }), T = {};
+  const s = await bank.sitzung({ drole: "chefin", breite: 1440, hoehe: 1400, planspiel: false, uhr: VERSATZ ? new Date() : null }), T = {};
   const lies = async (runde) => { for (const o of ["plan", "cockpit", "unbest", "durchfuehrung", "projekte", "antr", "abwesenheiten", "ln"]) { await s.geh("/" + o); await s.page.waitForTimeout(1500); await s.ruhig(); T[o] = (await s.page.evaluate(() => (document.querySelector("main") || document.body).innerText)).replace(/\u00a0/g, " ").split("\n").map((z) => z.trim()).filter(Boolean).join("\n"); if (runde) await s.bild(path.join(AUS, o + ".png")).catch(() => {}); } };
   await lies(0); await lies(1);   // deux fois : l'app range ses Fälle au premier passage
   const datei = path.join(AUS, "haeuser.json"); fs.rmSync(datei, { force: true });
-  await new Promise((ja, nein) => spawn(process.execPath, [fileURLToPath(import.meta.url), "--dienst", String(tuer.address().port), "--datei", datei], { stdio: ["ignore", "ignore", "inherit"] }).on("exit", (c) => (c === 0 ? ja() : nein(new Error("Dienst: " + c)))));
+  await new Promise((ja, nein) => spawn(process.execPath, [fileURLToPath(import.meta.url), "--dienst", String(tuer.address().port), "--datei", datei, "--versatz", String(VERSATZ / 3600000)], { stdio: ["ignore", "ignore", "inherit"] }).on("exit", (c) => (c === 0 ? ja() : nein(new Error("Dienst: " + c)))));
   const M = JSON.parse(fs.readFileSync(datei, "utf8")), zeilen = urteile(M, T);
   fs.writeFileSync(path.join(AUS, "ergebnis.json"), JSON.stringify(zeilen, null, 1));
   for (const z of zeilen) console.log(`${z.gleich ? "✓" : "✗"} ${z.haus} · ${z.was}: Haus ${z.imHaus} · App ${z.inApp} (${z.schirm})`);
