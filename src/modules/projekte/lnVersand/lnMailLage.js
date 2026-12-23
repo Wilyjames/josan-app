@@ -50,6 +50,8 @@ const V = (reiter) => ({ ort: "versand", reiter });
 const EINZAHL = (n, eins, viele) => (n === 1 ? eins : viele.replace("{n}", String(n)));
 const mangel = (code, text, wo, sperrt = true) => ({ code, text, wo, sperrt });
 
+/** Les LN qu'un manque concerne, pour les nommer et les ouvrir (du plus récent au plus ancien). */
+const kurzLn = (lns) => lns.map((l) => ({ id: l.id, nummer: l.nummer || null, tag: l.tag })).sort((a, b) => (a.tag < b.tag ? 1 : a.tag > b.tag ? -1 : 0));
 /** Pourquoi aucune adresse ne peut envoyer : cinq causes, cinq gestes. */
 function absenderMangel(absender, wahl) {
   const alle = (Array.isArray(absender) ? absender : []).filter((a) => a && a.aktiv !== false);
@@ -94,16 +96,16 @@ export function projektLage({ projekt, global = {}, absender = [], perioden = nu
     gesendet: lns.filter((l) => l.versand === "gesendet").length, fehler: lns.filter((l) => l.versand === "fehler").length } : null;
   if (zahlen) {
     if (!lns.length) maengel.push(mangel("keine_ln", `Für dieses Projekt gibt es in den letzten ${blick} Zeiträumen keinen digitalen LN. Ein LN als Foto, Upload oder WhatsApp geht nicht per E-Mail raus.`, { ort: "ln" }));
-    else if (offen.length) maengel.push(mangel("nicht_freigegeben", EINZAHL(offen.length, "1 LN ist noch nicht freigegeben.", "{n} LN sind noch nicht freigegeben."), { ort: "ln" }, !wartend.length));
+    else if (offen.length) maengel.push({ ...mangel("nicht_freigegeben", EINZAHL(offen.length, "1 LN ist noch nicht freigegeben.", "{n} LN sind noch nicht freigegeben."), { ort: "ln" }, !wartend.length), lns: kurzLn(offen) });
     const hand = wartend.filter((l) => l.nur_hand).length;
     if (hand) maengel.push(mangel("nur_hand", EINZAHL(hand, "1 freigegebener LN hat seinen Termin verpasst und geht nur von Hand raus.", "{n} freigegebene LN haben ihren Termin verpasst und gehen nur von Hand raus."), { ort: "ja_hand" }, false));
     if (abgewiesen) maengel.push(mangel("ohne_projekt", EINZAHL(abgewiesen, "1 LN ist keinem Projekt eindeutig zugeordnet.", "{n} LN sind keinem Projekt eindeutig zugeordnet."), { ort: "ln" }, false));
     const ohneNr = regeln.nummerPflicht ? lnsOhneNummer(wartend) : [];
     if (ohneNr.length) maengel.push(txt(projekt.lnBuchstabe)
-      ? mangel("ohne_nummer", EINZAHL(ohneNr.length, "1 freigegebener LN hat keine Nummer: « Nummer ziehen ». Bis dahin wartet sein ganzer Zeitraum.", "{n} freigegebene LN haben keine Nummer: « Nummer ziehen ». Bis dahin wartet ihr ganzer Zeitraum."), { ort: "ln" })
-      : mangel("ohne_buchstabe", "Dem Projekt fehlt der LN-Buchstabe, darum haben seine LN keine Nummer. Bis dahin geht nichts raus.", { ort: "projekt" }));
+      ? { ...mangel("ohne_nummer", EINZAHL(ohneNr.length, "1 freigegebener LN hat keine Nummer. Bis dahin wartet sein ganzer Zeitraum.", "{n} freigegebene LN haben keine Nummer. Bis dahin wartet ihr ganzer Zeitraum."), { ort: "ln" }), lns: kurzLn(ohneNr) }
+      : { ...mangel("ohne_buchstabe", "Dem Projekt fehlt der LN-Buchstabe, darum haben seine LN keine Nummer. Bis dahin geht nichts raus.", { ort: "projekt" }), lns: kurzLn(ohneNr) });
     const ohneSig = regeln.signaturPflicht && Array.isArray(signiert) ? lnsOhneSignatur(wartend, signiert, { pflicht: projekt.unterschriftVorFreigabe !== false }) : [];
-    if (ohneSig.length) maengel.push(mangel("ohne_signatur", EINZAHL(ohneSig.length, "1 freigegebener LN ist vom LN-Management nicht unterschrieben. Bis dahin wartet sein ganzer Zeitraum.", "{n} freigegebene LN sind vom LN-Management nicht unterschrieben. Bis dahin wartet ihr ganzer Zeitraum."), { ort: "ln" }));
+    if (ohneSig.length) maengel.push({ ...mangel("ohne_signatur", EINZAHL(ohneSig.length, "1 freigegebener LN ist vom LN-Management nicht unterschrieben. Bis dahin wartet sein ganzer Zeitraum.", "{n} freigegebene LN sind vom LN-Management nicht unterschrieben. Bis dahin wartet ihr ganzer Zeitraum."), { ort: "ln" }), lns: kurzLn(ohneSig) });
     if (zahlen.fehler) maengel.push(mangel("fehler", EINZAHL(zahlen.fehler, "1 LN: der Versand ist fehlgeschlagen.", "{n} LN: der Versand ist fehlgeschlagen."), V("verlauf"), false));
   }
   if (!projekt.bestaetigt) maengel.push(mangel("bestaetigung", "Noch niemand hat den automatischen Versand bestätigt.", { ort: "ja" }));

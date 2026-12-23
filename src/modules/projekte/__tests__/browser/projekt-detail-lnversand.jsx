@@ -15,6 +15,7 @@ import { queryClient } from "../../../../data/queryClient.js";
 import { PROJEKTE_QK } from "../../repository.js";
 import { lnProjektBueroSetzen } from "../../../ln/projektBuero.js";
 import { lnMailSetzen, lnMailLadenErsetzen, lnMailAufrufErsetzen } from "../../lnVersand/lnVersandDaten.js";
+import { phaseCStand } from "../../../../lib/phasec.js";
 import FIX from "./lnVersandFixtur.json";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import ProjekteBereich from "../../components/ProjekteBereich.jsx";
@@ -35,9 +36,11 @@ const LAGE = { ok: true, gesendet_gesamt: 0, lauf: { am: "2026-12-21T07:13:00Z",
   empfaenger: { an: ["bauueberwachung@example.com"], cc: ["buero@example.com"], bcc: [] },
   wartend: [{ id: "a", version: 1, nummer: "K-2026-0001", tag: "2026-12-14", periode: "2026-W51" }, { id: "b", version: 1, nummer: "K-2026-0002", tag: "2026-12-15", periode: "2026-W51" }],
   maengel: [{ code: "keine_empfaenger", text: "Keine Empfänger eingetragen.", wo: { ort: "versand", reiter: "empfaenger" }, sperrt: true }, { code: "nicht_freigegeben", text: "3 LN sind noch nicht freigegeben.", wo: { ort: "ln" }, sperrt: false },
+    ...(new URLSearchParams(location.search).get("lage") === "nummer" ? [{ code: "ohne_nummer", text: "1 freigegebener LN hat keine Nummer. Bis dahin wartet sein ganzer Zeitraum.", wo: { ort: "ln" }, sperrt: true, lns: [{ id: "dok-x", nummer: null, tag: "2026-12-16" }] },
+      { code: "ohne_buchstabe", text: "Dem Projekt fehlt der LN-Buchstabe, darum haben seine LN keine Nummer. Bis dahin geht nichts raus.", wo: { ort: "projekt" }, sperrt: true }] : []),
     { code: "bestaetigung", text: "Noch niemand hat den automatischen Versand bestätigt.", wo: { ort: "ja" }, sperrt: true }].slice(new URLSearchParams(location.search).get("lage") === "bereit" ? 1 : 0),
   perioden: [{ schluessel: "2026-W51", von: "2026-12-14", zeitraum: "14.12.2026 – 20.12.2026", kw: 51, marke: "gelaufen", gesendet: 0, ln: 5, wartend: 2 }] }] };
-window.__rufe = [];
+window.__rufe = []; window.__phaseC = phaseCStand;
 lnMailAufrufErsetzen(async (aktion, werte) => (window.__rufe.push({ aktion, ...werte }), aktion === "lage")
   ? ({ netz: { ok: false, grund: "netz" }, recht: { ok: false, grund: "recht" } })[new URLSearchParams(location.search).get("lage")] || LAGE
   : aktion === "bestaetigen" ? { ok: true, anzahl: 2 }

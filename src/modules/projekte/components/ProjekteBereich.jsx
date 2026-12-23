@@ -657,7 +657,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             </div></div>}
           </div>
         </div>
-      </section>{pjListe.sichtbar && <Suspense fallback={null}><LnVersandSchirm projekte={projekte} drole={drole} akteur={akteurName} toast={toast} /></Suspense>}{pjGruppe === "dokumentation" && <Suspense fallback={null}><ProjektDokuModul projekte={projekte} weeks={weeks} nachtraege={nachtraege} drole={drole} toast={toast} /></Suspense>}{/* DOK (14.12) : l'onglet du module, monté seulement choisi */}{/* M12 (03.12) OF-2 ; hotfix 04.12 : sa PROPRE carte, hors de la section de la liste */}
+      </section>{pjListe.sichtbar && <Suspense fallback={null}><LnVersandSchirm onProjekt={(k) => { setPjSeg("projekte"); setOffenId(k); }} projekte={projekte} drole={drole} akteur={akteurName} toast={toast} /></Suspense>}{pjGruppe === "dokumentation" && <Suspense fallback={null}><ProjektDokuModul projekte={projekte} weeks={weeks} nachtraege={nachtraege} drole={drole} toast={toast} /></Suspense>}{/* DOK (14.12) : l'onglet du module, monté seulement choisi */}{/* M12 (03.12) OF-2 ; hotfix 04.12 : sa PROPRE carte, hors de la section de la liste */}
     </div>
   ); }
 

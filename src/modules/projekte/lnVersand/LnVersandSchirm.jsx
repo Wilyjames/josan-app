@@ -74,7 +74,7 @@ const ART_TEXT = { termin: "Termin", nachtrag: "Nachtrag", manuell: "Manuell", e
 const de = (iso) => (iso ? new Date(iso).toLocaleString("de-DE", { timeZone: K.ZEITZONE, dateStyle: "short", timeStyle: "short" }) : "–");
 const liste = (a) => (Array.isArray(a) ? a.join(", ") : "");
 
-export default function LnVersandSchirm({ projekte = [], drole = "", akteur = "", toast = null }) {
+export default function LnVersandSchirm({ projekte = [], drole = "", akteur = "", toast = null, onProjekt = null }) {
   const [reiter, setReiter] = useState("absender");
   const [scope, setScope] = useState("*");
   const [d, setD] = useState(null);
@@ -128,7 +128,7 @@ export default function LnVersandSchirm({ projekte = [], drole = "", akteur = ""
           <option value="*">{tt("Standard (alle Projekte)")}</option>
           {buero.map((p) => <option key={p.id} value={String(p.id)}>{p.titel || p.id}</option>)}
         </JosanWahl></label>
-      {d && <LnVersandLage d={d} buero={buero} scope={scope} darfSchreiben={darfSchreiben} darfSenden={darfSenden} laden={laden} sag={sag} zeige={(k, x) => { setScope(k); setReiter(x); if (reiterRef.current) reiterRef.current.scrollIntoView({ block: "start" }); }} />}
+      {d && <LnVersandLage onProjekt={onProjekt} akteur={akteur} d={d} buero={buero} scope={scope} darfSchreiben={darfSchreiben} darfSenden={darfSenden} laden={laden} sag={sag} zeige={(k, x) => { setScope(k); setReiter(x); if (reiterRef.current) reiterRef.current.scrollIntoView({ block: "start" }); }} />}
       <nav ref={reiterRef} className="pa2-reiter lnv-reiter" role="tablist" aria-label={tt("LN-Versand")}>
         {REITER.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={reiter === id} className={"pa2-reit" + (reiter === id ? " pa2-reit-an" : "")} onClick={() => setReiter(id)}>{tt(label)}</button>)}
       </nav>

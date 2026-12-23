@@ -34,7 +34,8 @@ describe("la cause : « gelaufen » ne veut pas dire « gesendet »", () => {
     const r = await w.ruf("lage");
     expect(r.gesendet_gesamt).toBe(0);
     const l = r.projekte.find((x) => x.key === PF.id);
-    expect(l.maengel).toContainEqual({ code: "nicht_freigegeben", text: "3 LN sind noch nicht freigegeben.", wo: { ort: "ln" }, sperrt: true });
+    expect(l.maengel).toContainEqual({ code: "nicht_freigegeben", text: "3 LN sind noch nicht freigegeben.", wo: { ort: "ln" }, sperrt: true,
+      lns: [{ id: "lnf3", nummer: "F-2026-0003", tag: "2026-12-16" }, { id: "lnf2", nummer: "F-2026-0002", tag: "2026-12-15" }, { id: "lnf1", nummer: "F-2026-0001", tag: "2026-12-14" }] });
     expect(l.perioden.slice(0, 3)).toMatchObject([{ schluessel: "2026-W51", marke: "gelaufen", gesendet: 0, ln: 3, wartend: 0 }, { marke: "gelaufen", ln: 0 }, { marke: "gelaufen", ln: 0 }]);
   });
   it("aucun LN digital : dit que photo, upload et WhatsApp ne partent pas par e-mail", async () => {
@@ -153,6 +154,16 @@ describe("les retours signés", () => {
   });
 });
 
+describe("quel LN bloque la semaine", () => {
+  it("un seul LN sans numéro arrête les autres : il est nommé, avec son jour et son id ; l'envoi le confirme", async () => {
+    um(MONTAG); await an("ln:mail_nummer_pflicht_1204"); await nur(PF);
+    await w.setzen("state:dokumente", DOKS.map((d) => (d.id === "lnf2" ? { ...d, lnNummer: null } : d)));
+    expect((await lage(PF)).maengel.find((m) => m.code === "ohne_nummer")).toMatchObject({ lns: [{ id: "lnf2", nummer: null, tag: "2026-12-15" }], text: expect.stringContaining("wartet sein ganzer Zeitraum") });
+    expect(await w.ruf("senden", { projekt_key: PF.id, tag: W51 })).toMatchObject({ ok: false, grund: "ohne_nummer" });
+    expect(w.graph.gesendet()).toEqual([]);
+  });
+});
+
 describe("lot 2 : une lecture par passage, et les LN trop anciens", () => {
   it("quatre projets, huit semaines : les documents sont lus UNE fois, par le tic comme par « lage »", async () => {
     um(MONTAG); await w.dienst();
@@ -189,4 +200,17 @@ it("la migration passe deux fois ; son inverse aussi, sans autre trace", async (
   expect((await w.q("select 1 from information_schema.columns where table_schema='public' and column_name in ('bestaetigt_am','bestaetigt_von','ergebnis_am') and table_name in ('ln_mail_einstellungen','ln_mail_uhr')")).length).toBe(0);
   await w.db.exec(mig);
   expect((await w.q("select count(*)::int n from public.ln_mail_einstellungen where bestaetigt_am is not null"))[0].n).toBe(0);
+});
+
+it("les deux requêtes de contrôle : avant (0 mail, 0 freigegeben) et après (Edge neuve vue, rien sans le oui)", async () => {
+  const fs = await import("node:fs"); const lies = async (f) => Object.fromEntries((await w.q(fs.readFileSync(`scripts/p5-mail-ln-1223/${f}`, "utf8"))).map((x) => [x.messung[0], x.wert]));
+  // les requêtes comptent depuis aujourd'hui (horloge de la base) : LN datés d'hier
+  const hier = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  await ohneJa(); await w.setzen("state:dokumente", DOKS.map((d) => ({ ...d, entscheidungen: [], zeitraum: { von: hier } })));
+  expect(await lies("1-vor-der-pose.sql")).toMatchObject({ 1: "an", 2: "0", 5: "5", 6: "0", 7: "0", 8: "0" });
+  await w.setzen("state:dokumente", DOKS.map((d) => ({ ...d, zeitraum: { von: hier } })));
+  expect(await lies("1-vor-der-pose.sql")).toMatchObject({ 6: "4", 7: "4" });
+  expect(await lies("2-nach-der-pose.sql")).toMatchObject({ 1: "true", 2: "true", 3: "0", 4: "false", 6: "0", 7: "0" });
+  await w.dienst();
+  expect(await lies("2-nach-der-pose.sql")).toMatchObject({ 3: "0", 4: "true", 6: "0", 7: "0" });
 });
