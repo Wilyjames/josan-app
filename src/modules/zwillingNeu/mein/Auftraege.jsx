@@ -10,6 +10,9 @@ import { Antwort, hier, Hinweis, Laedt, mitAntwort, Reihe, wo } from "./Reihe.js
 
 // un nombre a toujours son mot et son état : [un, plusieurs]
 const STAND = { einspruch_frist: ["Auftrag, läuft von selbst", "Aufträge, laufen von selbst"], wartet_ja: ["Auftrag wartet auf ein Ja", "Aufträge warten auf ein Ja"], vorschlag: ["Vorschlag, noch offen", "Vorschläge, noch offen"], faellig: ["Auftrag, wird gleich ausgeführt", "Aufträge, werden gleich ausgeführt"], fehler: ["Auftrag, nicht gelungen", "Aufträge, nicht gelungen"] };
+// un Bereich arrêté retient ce qui partirait seul ; Stopp pas lu : on ne promet pas « gleich »
+const HALT = ["Auftrag, angehalten, bis der Bereich wieder startet", "Aufträge, angehalten, bis der Bereich wieder startet"];
+const standWort = (g) => { const i = g.anzahl === 1 ? 0 : 1; return g.angehalten > 0 && g.angehalten >= g.anzahl ? tt(HALT[i]) : g.angehalten > 0 ? `${tt(STAND[g.status][i])}, ${tt("davon")} ${g.angehalten} ${tt("angehalten, bis der Bereich wieder startet")}` : g.angehalten === null ? `${tt(g.status === "faellig" ? ["Auftrag, bereit", "Aufträge, bereit"][i] : STAND[g.status][i])}. ${tt("Nicht gelesen, ob der Bereich gestoppt ist")}` : tt(STAND[g.status][i]); };
 const WORT = { vorschlag: ["Vorschlag", "Vorschläge"] }, wortVon = (g, n) => zahl(n, ...(WORT[g.status] || ["Auftrag", "Aufträge"]));
 const ALLE = { ja: "Alle ausführen", nein: "Alle verwerfen", stopp: "Alle stoppen" };
 const FRAGE = { ja: "Alle auf einmal ausführen? Jeder lässt sich danach einzeln rückgängig machen.", nein: "Alle verwerfen? Das gilt für das ganze Büro und lässt sich nicht zurückholen.", stopp: "Alle stoppen? Der Zwilling führt sie dann nicht aus. Das gilt für das ganze Büro." };
@@ -27,13 +30,13 @@ function Gruppe({ g, platz, meldung, mindestens, laeuft, laden, alle, einer }) {
   // la réponse : sous la ligne de l'ordre touché si la liste est ouverte, sinon sous le groupe
   const eigen = hier(meldung, platz.liste) && meldung.wo.id === g.id, inReihe = eigen && !!meldung.wo.reihe && auf && Array.isArray(zeig);
   const reihe = (a, i) => { const hin = { ...platz, reihe: wo(g.id, a.id, i) }, inhalt = a.worauf || inhaltVon(a.entwurf), seit = a.erstellt_am ? `${tt("vorgeschlagen am")} ${deTag(berlinJetzt(Date.parse(a.erstellt_am)).tag)}` : "";
-    return <Reihe key={a.id} data-auftrag={a.id} was={inhalt || `${tt("Auftrag")} ${i + 1}`} unter={[inhalt ? "" : tt("Der Zwilling hat dazu nichts weiter notiert"), seit].filter(Boolean).join(" · ")}
+    return <Reihe key={a.id} data-auftrag={a.id} was={inhalt || `${tt("Auftrag")} ${i + 1}`} unter={[inhalt ? "" : tt("Der Zwilling hat dazu nichts weiter notiert"), a.status === "fehler" && a.ergebnis && a.ergebnis.text ? tt(a.ergebnis.text) : "", seit].filter(Boolean).join(" · ")}
       knopf={EINER[a.status] ? <span className="zn-paar">{a.status === "wartet_ja" ? <ZnKnopf disabled={laeuft} data-geste="zn-ja" onClick={() => einer("ja", a, hin)}>{tt("Ja, ausführen")}</ZnKnopf> : null}<ZnKnopf disabled={laeuft} data-geste="zn-nein" onClick={() => einer("nein", a, hin)}>{tt(EINER[a.status])}</ZnKnopf></span> : null} />; };
   return (
     <li className="zn-ordnung" data-gruppe={g.id}>
       <div className="zn-gruppe">
         <b>{mindestens ? <small>{tt("mindestens")} </small> : null}{g.anzahl}</b>
-        <span>{tt(g.thema)}<small>{tt(STAND[g.status][g.anzahl === 1 ? 0 : 1])}{g.bis ? `, ${tt("ab")} ${uhrzeitBerlin(g.bis)} ${tt("Uhr")}` : ""}</small></span>
+        <span>{tt(g.thema)}<small>{standWort(g)}{g.bis && !(g.angehalten >= g.anzahl) ? `, ${tt("ab")} ${uhrzeitBerlin(g.bis)} ${tt("Uhr")}` : ""}</small></span>
         {breit ? <ZnKnopf disabled={laeuft} data-geste={`zn-alle-${g.sammel}`} onClick={fragen}>{tt(ALLE[g.sammel])}</ZnKnopf> : <ZnKnopf data-geste="zn-ansehen" onClick={oeffnen}>{tt("Ansehen")}</ZnKnopf>}
       </div>
       {frage ? <div className="zn-frage" role="group" aria-label={tt(ALLE[g.sammel])}>
