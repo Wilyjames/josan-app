@@ -15,7 +15,7 @@ describe("les clés et le message", () => {
   it("les deux clés existantes ensemble allument l'oreille, une seule non", () => {
     const an = (...k) => (x) => k.includes(x), A = "concept:v2_praeferenzen_1220"; expect(ECRANS_V2_SCHALTER).toBe("fix:planspiel_l14_ecrans_v2_1221");
     expect([vorliebenAn(an(A)), vorliebenAn(an(ECRANS_V2_SCHALTER)), vorliebenAn(an(A, ECRANS_V2_SCHALTER)), vorliebenAn(() => { throw new Error("x"); })]).toEqual([false, false, true, false]);
-    expect(handFensterMelden({ weeks: [] }, an(A))).toBe(null); const e = handFensterMelden({ weeks: [], stammdaten: sd }, an(A, ECRANS_V2_SCHALTER)); expect([].concat(e.props.children)[0].props.sd).toBe(sd); handFensterMelden(null, () => false);
+    expect(handFensterMelden({ weeks: [] }, an(A))).toBe(null); const e = handFensterMelden({ weeks: [], stammdaten: sd }, an(A, ECRANS_V2_SCHALTER), () => "einsatzleiter"); expect(handFensterMelden({ weeks: [] }, an(A, ECRANS_V2_SCHALTER), () => null)).toBe(null); expect([].concat(e.props.children)[0].props.sd).toBe(sd); handFensterMelden(null, () => false);
   });
   it("seul un message lisible passe ; Material et Projekt jamais", () => {
     expect(frageLesen(null)).toBe(null); for (const x of [{ art: "fahrt" }, { v: 2 }, { ruf: "" }, { tun: "alles" }, { tun: "merken" }, { tun: "entfernen" }, { tun: "merken", sorte: "projekt", name: "x" }, { tun: "merken", sorte: "material", name: "x" }]) expect(F(x)).toBe(null);

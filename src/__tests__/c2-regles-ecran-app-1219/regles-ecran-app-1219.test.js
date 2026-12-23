@@ -70,7 +70,7 @@ export function zeilePruefen(text, datei = "") {
   if (/<select\b/.test(t)) e.push("R-select");
   for (const m of t.match(/\b\d*\.?\d+px\b/g) || []) if (!/^(?:0*1|1\.0*)px$/.test(m)) { e.push(`R-px ${m}`); break; }
   const s = t.replace(/\bkey:\s*(["'`])[^"'`\n]*\1/g, "key:_").replace(/(["'`])\d+h\1\s*[:\]]/g, "_:").replace(/[!=]==?\s*(["'`])\d+h\1/g, "==_").replace(/(["'`])\d+h\1\s*[!=]==?/g, "_==").replace(/\bk\s*=\s*(["'`])\d+h\1/g, "k=_");
-  if (/["'`>]\s*\d+(?:[,.]\d+)?\s?h\b(?!["'`]\s*[:\]])|\$\{[^}]+\}\s?h\b|\}\s?h\s*</.test(s)) e.push("R-h");
+  if (/["'`>]\s*\d+(?:[,.]\d+)?\s?h\b(?![äöüß])(?!["'`]\s*[:\]])|\$\{[^}]+\}\s?h\b(?![äöüß])|\}\s?h\s*</.test(s)) e.push("R-h");
   if (MOTIF_TEXT.test(t) || MOTIF_KETTE.test(t)) e.push("R-motif");
   if (LOHNBETRAG.test(t) || (MA.test(datei) && /€|\bEUR\b/.test(t))) e.push("R-montant");
   if (/\{[^}]*toISOString\(\)\.slice\(0,\s*10\)[^}]*\}\s*</.test(t)) e.push("R-date");
@@ -136,6 +136,7 @@ describe("C2-REGLES-ECRAN-APP · les règles d'écran du Chef sur toute l'app, l
     expect(zeilePruefen(".x{border:1px solid}")).toEqual([]);
     expect(zeilePruefen("  const t = `${n} h`;")).toContain("R-h");
     expect(zeilePruefen("  <b>{fmtH(m)} h</b>")).toContain("R-h");
+    expect(zeilePruefen("  const t = `${n} hängen daran`;")).toEqual([]);   // « \\b » ne connaît pas l'umlaut : « hängen » n'est pas une heure
     expect(zeilePruefen('  if (k === "24h") return 1;')).toEqual([]);
     expect(zeilePruefen('  if (k === "jetzt") k = "24h";')).toEqual([]);
     expect(zeilePruefen("  <span>Krank</span>")).toContain("R-motif");

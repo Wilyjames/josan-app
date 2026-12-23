@@ -19565,7 +19565,7 @@
       "chefin"
      ],
      "gesteId": "ln.tankbelegDateiWiederherstellen",
-     "geste": "src/modules/ln/hooks.js:953",
+     "geste": "src/modules/ln/hooks.js:952",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:936",
      "rechtZeile": "src/modules/ln/managementRepository.js:1294",
      "ausloeser": {
@@ -54513,7 +54513,7 @@
   {
    "gesteId": "ln.glocke",
    "titel": "ln.glocke",
-   "geste": "supabase/functions/ln-mail/index.ts:134",
+   "geste": "supabase/functions/ln-mail/index.ts:158",
    "ablauf": "d5_ln_glocke",
    "quelle": "D5"
   },

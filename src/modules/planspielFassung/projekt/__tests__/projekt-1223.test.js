@@ -20,7 +20,7 @@ const auf = (darf, oeffnen) => (probe) => neuesProjektOeffnen(probe, { an: () =>
 describe("Schalter", () => {
   it("aus: nichts wird geladen ; nur „an“ zählt", () => {
     expect(fassungProjektAn(() => "an")).toBe(false); expect(fassungProjektAn(() => { throw new Error("x"); })).toBe(false); expect(fassungProjektAn((k) => k === FASSUNG_PROJEKT_SCHALTER)).toBe(true);
-    expect(handFensterMelden({ weeks: [] }, () => false)).toBe(null); expect(handFensterMelden({ weeks: [] }, (k) => k === FASSUNG_PROJEKT_SCHALTER)).not.toBe(null); handFensterMelden(null, () => false);
+    expect(handFensterMelden({ weeks: [] }, () => false)).toBe(null); expect(handFensterMelden({ weeks: [] }, (k) => k === FASSUNG_PROJEKT_SCHALTER, () => "einsatzleiter")).not.toBe(null); expect(handFensterMelden({ weeks: [] }, (k) => k === FASSUNG_PROJEKT_SCHALTER, () => null)).toBe(null); handFensterMelden(null, () => false);
   });
 });
 describe("Vertrag", () => {

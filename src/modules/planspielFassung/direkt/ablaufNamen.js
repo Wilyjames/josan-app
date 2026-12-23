@@ -107,6 +107,7 @@ const hat = (o, k) => Object.prototype.hasOwnProperty.call(o, k)
 export function ablaufName(titel, id = null) {
   let t = klarName(titel); if (t === 'Schliessen') t = 'Schließen'
   if (id && hat(HIER, `${id}|${t}`)) return HIER[`${id}|${t}`]
+  if (hat(FEST, titel)) return FEST[titel]   // les mots du Chef d'abord : heute/titel1223.js a sa propre phrase pour le même titre
   if (hat(FEST, t)) return FEST[t]
   t = t.replace(ZUSATZ, ''); if (hat(FEST, t)) return FEST[t]
   for (const [re, n] of WORT) t = t.replace(re, n)

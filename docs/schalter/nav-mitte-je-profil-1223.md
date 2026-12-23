@@ -8,4 +8,4 @@ Livrée éteinte. C2-ROLLEN16, 23.12.2026 (décision de COORD2).
 
 **Ne bouge pas.** Les autres profils, l'ordre du menu, l'ordinateur.
 
-**Éteinte.** La barre et le menu d'hier. La table : `src/lib/mobbarMitte1223.js`.
+**Éteinte (retour).** La barre et le menu d'hier. La table : `src/lib/mobbarMitte1223.js`.

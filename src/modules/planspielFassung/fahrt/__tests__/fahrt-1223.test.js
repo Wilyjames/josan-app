@@ -20,7 +20,7 @@ const sued = (a) => a.orte.find((o) => o.ort === ORT);
 
 describe("la clé et le message", () => {
   it("la clé de l'ancienne ville allume l'oreille, sans elle rien", () => {
-    expect(handFensterMelden({ weeks: W }, () => false)).toBe(null); const e = handFensterMelden({ weeks: W, stammdaten: { mitarbeiter: [] } }, (k) => k === FAHRT_SCHALTER);
+    expect(handFensterMelden({ weeks: W }, () => false)).toBe(null); const e = handFensterMelden({ weeks: W, stammdaten: { mitarbeiter: [] } }, (k) => k === FAHRT_SCHALTER, () => "einsatzleiter"); expect(handFensterMelden({ weeks: W }, (k) => k === FAHRT_SCHALTER, () => null)).toBe(null);   // ohne Profil, das lesen darf: nichts
     expect([].concat(e.props.children)[0].props).toMatchObject({ weeks: W, sd: { mitarbeiter: [] } }); handFensterMelden(null, () => false);
   });
   it("seul un message lisible passe", () => {
