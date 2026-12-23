@@ -1,0 +1,22 @@
+// V.1: zwei Dinge der Stadt von gestern, die gefehlt haben (wie-frueher.js): „Andere Tage prüfen“ und „Was wäre, wenn?“ mit Geld je Projekt. Nichts wird geschrieben.
+import { probe } from './lib.mjs';
+const gut = await probe('test-50-wie-frueher', process.argv[2], async T => {
+  const P = T.pruefe, ruhe = async () => { await T.p.waitForTimeout(200); await T.warte('R.laeuft===0', 90000); await T.p.waitForTimeout(400); };
+  await T.js(() => { S.ruhig = true; profil('gf'); modus(2); act('sim:6'); const t = KERN.plusTage(ZUSATZ.kern.heute, 1); AN.wenn = [{ id: 'e1', art: 'neu', bn: 'Probe Nord', v: 'A', A: { tage: [t], von: '06:00', bis: '14:30', posten: [{ funktion: '100', anzahl: 1 }], fz: 0, bett: 0 }, B: null }]; AN.geaendert(); }); await ruhe();
+  P('Der Knopf steht am Einsatz', await T.js(() => !!document.querySelector('[data-do="wwTage:e1:A"]'))); await T.klick('[data-do="wwTage:e1:A"]'); await ruhe(); await ruhe();
+  const z = await T.js(() => [...document.querySelectorAll('.atz')].map(e => [e.dataset.at, e.dataset.ok, e.innerText.replace(/\s+/g, ' ')])); if (process.env.PS_LAUT) console.log(JSON.stringify(z));
+  P('Jeder andere Tag bis Sonntag ist gerechnet, der gewählte nicht dabei', z.length === await T.js(() => ANDERETAGE.tage(AN.wenn[0].A).length) && z.length >= 3 && z.every(x => /^\d\/1$/.test(x[1])) && !z.some(x => x[0] === '2026-12-23'));
+  P('Dasselbe Ergebnis wie von Hand gerechnet', await T.js(() => { const [t, neu] = ANDERETAGE.tage(AN.wenn[0].A)[0], q = AN.wenn[0], r = WW.lese({ ...AN.s(), wenn: [{ ...q, A: { ...q.A, tage: neu } }] }); return document.querySelector(`.atz[data-at="${t}"]`).dataset.ok === (r.o.wahl.some(s => s.id === WENNWELT.schichtId(q, t)) ? '1/1' : '0/1'); }));
+  await T.hin('.att', 'start'); await T.bild('tage'); await T.klick(`[data-do="wwTagNimm:e1:A|${z[1][0]}"]`); await ruhe(); P('„Diesen Tag nehmen“ verschiebt den Einsatz, sonst nichts', await T.js(t => AN.wenn.length === 1 && AN.wenn[0].A.tage[0] === t && AN.wenn[0].A.von === '06:00' && !AN.genommen.length, z[1][0]));
+  P('Mehrere Tage: nur, was ganz in die Woche passt', await T.js(() => { const x = { ...AN.wenn[0].A, tage: [0, 1, 2].map(i => KERN.plusTage(ZUSATZ.kern.heute, 1 + i)) }; return ANDERETAGE.tage(x).every(q => q[1].length === 3 && q[1][2] <= RECHNER.stand().sonntag); }));
+  await T.js(() => { AN.wenn = []; AN.geaendert(); });
+  /* Geld */
+  P('Zahlen wie in der App: 19,5 · 2.500,00 · 2.500', await T.js(() => GELDWENN.zahlD('19,5') === 19.5 && GELDWENN.zahlD('2.500,00') === 2500 && GELDWENN.zahlD('2.500') === 2500 && GELDWENN.zahlD('') === null && Number.isNaN(GELDWENN.zahlD('viel'))));
+  P('Hotel statt Fahrten: 4 × 80 − 8 × 60 spart 160', await T.js(() => GELDWENN.rechne({ naechte: '4', preisNacht: '80', fahrten: '8', jeFahrt: '60' }).wirkung === 160)); P('Fehlt eine Angabe, wird nicht geraten', await T.js(() => /alle vier/.test(GELDWENN.rechne({ naechte: '4' }).fehler)));
+  P('Rechnung, Kosten und Erlös zusammen', await T.js(() => GELDWENN.rechne({ rechnung: '1.000', kosten: '200', erloes: '-50,5' }).wirkung === 749.5));
+  const da = await T.js(() => { const v = ZUSATZ.kern.vertrag[0], h = document.createElement('div'); h.id = 'gwprobe'; h.innerHTML = KOSTEN.projekt(v.bs[0]); document.getElementById('seite').prepend(h); document.getElementById('seite').scrollTop = 0; return h.querySelectorAll('[data-gwf]').length; }); P('Die sieben Felder stehen am Projekt', da === 7);
+  await T.p.fill('#gwprobe [data-gwf="rechnung"]', '500'); P('Die Wirkung steht sofort da', await T.js(() => document.querySelector('#gwprobe [data-wirkung]').dataset.wirkung === '500')); await T.hin('#gwprobe .gwb', 'start'); await T.bild('geld'); P('Nichts läuft über', await T.js(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await T.js(() => { document.getElementById('gwprobe').remove(); }); P('Wer keine Beträge sehen darf, sieht die Rechnung nicht', await T.js(() => { profil('el'); return KOSTEN.darf() || !/data-gwf/.test(KOSTEN.projekt(ZUSATZ.kern.vertrag[0].bs[0])); }));
+  P('Das Feld steht auch im echten Fenster „Geld im Einzelnen“', await T.js(async () => { profil('gf'); GELDWENN.st.clear(); modus(2); act('sim:5'); await new Promise(r => setTimeout(r, 1500)); return /Kein Vertrag|kein Vertrag/.test(document.getElementById('seite').innerText) || !!document.querySelector('#seite [data-gwf]'); }));
+});
+process.exit(gut ? 0 : 1);

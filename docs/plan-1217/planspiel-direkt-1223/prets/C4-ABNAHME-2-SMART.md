@@ -1,3 +1,19 @@
+# C4-ABNAHME-2 · les sept autres profils de bureau (MA-2), revus sur l'essai local
+
+MA-2 les a joués sur eec79b33092 (360 et 1440, clés allumées) : `prets/MA-2-JOSAN-SIEBEN-PROFILE.md`. Bonnes : Administrator 38, Kraftstoff 20, Material 16, Projektmanager 15, Statistiker 15, Unterkunft 19, Fahrgemeinschaft 20 ; le reste surtout hors de leur droit. Aucune réponse vide. Ces chiffres sont ceux de MA-2.
+
+Ses quatre défauts, rejoués par moi sur l'essai local (gesamt 195f59fcfc4 + Z0 29e9e8e05e4 + S1 fd8f613109a), Statistiker, Material et Kraftstoff, 360 :
+| Défaut | Aujourd'hui | Pour |
+|---|---|---|
+| Piet Entwurf absent mais « frei » | **réparé** : 11 frei, il est sous « Abwesende » | |
+| Joris absent : 15 ou 82,5 Std. | **reste**. 82,5 dit sa période (« der nächsten vier Wochen »), 15 aussi (« bis Sonntag »). Mais 82,5 compte aussi la Schicht de ce mercredi, finie à l'heure de la question | S2 |
+| « Aufgaben überfällig » refusé | **reste** chez les trois | S1 |
+| La Lage du Statistiker montre une Abweichung que son registre cache | **pas revu par moi** : aucune ligne « Abweichung » dans sa Lage au moment de la lecture. Josan lui répond « keine Abweichung offen » | S5, droits |
+
+Aucun ne bloque la mise en ligne, sauf si COORD4 juge que la Lage du Statistiker dépasse son droit.
+
+---
+
 # C4-ABNAHME-2 · ouvrir un cas dans la ville, et S5 lots 9 à 11 (23.12., 17:18–17:35)
 
 **Ouvrir un cas depuis Josan : BON.** Geschäftsführung, 360, essai local (gesamt 195f59fcfc4 + Z0 29e9e8e05e4 + S1 fd8f613109a) :
