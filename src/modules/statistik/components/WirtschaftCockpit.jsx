@@ -8,7 +8,7 @@
 //  Verwaltungsregel §B.9 se règlent ici, jamais dans le code.
 // ============================================================
 import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useRef, useState } from "react"; import { useKarteGelesen } from "../../../lib/karteGelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query"; import { useSinnMelden, statistikKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as sinnHeute } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
@@ -235,10 +235,12 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
 
   // §P — chaque alerte part en cloche à id DÉTERMINISTE : elle se
   // remplace au fil des recalculs, elle ne s'empile jamais.
+  const karteDa = useKarteGelesen();   // 23.12.2026 : app_config pas lu = clés fausses ; aucun avis ne se prépare avant la carte
   useEffect(() => {
     // n°60 : ces alarmes ouvrent `view: "rentab"` — « Rentabilität je
     // Baustelle », le premier écran du Statistiker — et ne partaient qu'à la
     // Geschäftsführung. Celui dont c'est le métier ne les recevait pas.
+    if (!karteDa) return;
     const lot = [];   // La GF tranche, le Statistiker instruit : les deux comptent. — R3.3.1 : les MÊMES avis, rassemblés…
     for (const a of alarmLotWennGelesen(alarme, qE.data, qR.data).slice(0, 12))   // mod-statistik 9 (11.11.2026) : aucun avis tant que décisions et règles ne sont pas LUES
       for (const drole of STATISTIK_ALARM_EMPFAENGER)
@@ -250,7 +252,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
           text: `[${res.ankerKey}] ` + a.text, ziel: { view: "rentab" },
         }); alarmGlockenVormerken(lot, notificationsRepository);   // …partent en UN lot, au premier geste dans l'écran (R3.5), seulement s'ils ont changé (alarmGlocken.js)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- res.ankerKey suit alarme
-  }, [alarme, qE.data, qR.data]);
+  }, [alarme, qE.data, qR.data, karteDa]);
 
   const regelnSpeichern = async () => {
     try {

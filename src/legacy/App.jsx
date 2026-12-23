@@ -583,7 +583,7 @@ import { seedeDemoLnKlaerung, klaerungRepository, KLAERUNG_QK } from "../modules
 import { lohnKlaerungRepository } from "../modules/lohn/klaerung.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
 import { seedeDemoStatistik } from "../modules/statistik/repository.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js"; import { useStatistik } from "../modules/statistik/hooks.js"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js"; import { periodeSchreiben } from "../modules/statistik/logic.js"; import { gfCockpitPeriodeAn } from "../modules/koordination/gfPeriode.js"; import { istStundenJeMitarbeiter, istVonQuelle } from "../modules/statistik/istStunden.js"; import { monatIstAn } from "../modules/statistik/monatIst.js";   /* R17 : l'Ist dans Monat & Statistik (clé AUS) */   // GF-06 (gf:cockpit_periode) : la Wochen-Übersicht ouvre la Statistik sur le Quartal
 import { seedeDemoLohn } from "../modules/lohn/repository.js";
-import { seedeDemoKoordination } from "../modules/koordination/repository.js"; import KoordinationWaechter from "../modules/koordination/components/KoordinationWaechter.jsx";
+import { seedeDemoKoordination } from "../modules/koordination/repository.js"; import KoordinationWaechter from "../modules/koordination/components/KoordinationWaechter.jsx"; import { NurMitKarte } from "../lib/karteGelesen.js";   /* 23.12.2026 : les sentinelles naissent une fois la carte des interrupteurs LUE, jamais avec des clés fausses */
 import StellungnahmeBanner from "../modules/notation/components/StellungnahmeBanner.jsx"; import { seedeDemoNotation } from "../modules/notation/repository.js"; import { useNotation } from "../modules/notation/hooks.js"; import { hinweiseFuerPersonen, hatOffeneStellungnahme, verursacherFuerBaustelle } from "../modules/notation/logic.js";
   // Inventaire 08.08 : ces deux-la existaient sans etre appelees.
 
@@ -5551,30 +5551,30 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
           {/* Sentinelle matériel : émet « Rückgabe fällig » (dernier détenteur +
               Materialwirtschaft) dès qu'un Einsatz fini a du matériel dehors —
               ids déterministes, remplace au lieu d'empiler. Rend null. */}
-          <MaterialWaechter weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}/>
+          <NurMitKarte>{()=><MaterialWaechter weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}/>}</NurMitKarte>
           {/* Sentinelle TÜV (Wortlaut 23.07) : Meldungen 2 Monate / 1 Monat /
               1 Woche vor Ablauf — Fuhrpark + Leitung, ids déterministes. */}
-          <FuhrparkWaechter data={data}/>
+          <NurMitKarte>{()=><FuhrparkWaechter data={data}/>}</NurMitKarte>
           {/* Lot 522 : un refus de la fonction `notify` (miroir push) se dit
               en toast, avec son motif, au lieu de mourir dans l'onglet réseau. */}
           <NotifyAbweisung toast={props.toast}/>
           {/* Sentinelle du Tankbeleg manquant (25.07) : la relance existait mais
               exigeait qu'un humain y pense — donc elle n'arrivait jamais quand
               tout le monde est occupé. 3 / 7 / 14 jours, ids déterministes. */}
-          <KraftstoffWaechter aktiv={kraftstoffWaechterAktiv(drole)}/>
+          <NurMitKarte>{()=><KraftstoffWaechter aktiv={kraftstoffWaechterAktiv(drole)}/>}</NurMitKarte>
           {/* Sentinelle de l AU manquante (n°112) : l app promet « Die AU
               kannst du auch spaeter nachreichen » — et personne ne la
               reclamait. 3 / 7 / 14 jours, ids deterministes PORTANT le role. */}
-          <AbwesenheitWaechter aktiv={abwesenheitWaechterAktiv(drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null,view)} antraege={props.antraege} mitarbeiter={data.stammdaten.mitarbeiter}/><UebertragVerfallWaechter mitarbeiter={data.stammdaten.mitarbeiter}/>
+          <NurMitKarte>{()=><><AbwesenheitWaechter aktiv={abwesenheitWaechterAktiv(drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null,view)} antraege={props.antraege} mitarbeiter={data.stammdaten.mitarbeiter}/><UebertragVerfallWaechter mitarbeiter={data.stammdaten.mitarbeiter}/></>}</NurMitKarte>
           {/* 01.10.2026 · Wortlaut 322 : la Pruefung de l Unterkunft tourne toute
               seule, en arriere-plan ; elle inscrit des candidats, n engage rien. */}
-          <UnterkunftWaechter aktiv={unterkunftWaechterAktiv(drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null)} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} baustellenAdr={(data.stammdaten && data.stammdaten.baustellenAdr) || null}/>
+          <NurMitKarte>{()=><UnterkunftWaechter aktiv={unterkunftWaechterAktiv(drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null)} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} baustellenAdr={(data.stammdaten && data.stammdaten.baustellenAdr) || null}/>}</NurMitKarte>
           {/* 05.09.2026 · S74 — Sentinelle de l'Aufgabe SANS REPONSE : une
               tache donnee a une Abteilung qui ne dit rien pendant 24 h
               (aucune organisation, aucun statut) escalade en `kritisch` chez
               son poseur ET chez la Geschaeftsfuehrung. Ids deterministes :
               une seule cloche par tache, quel que soit le nombre de passages. */}
-          <KoordinationWaechter/><DispoTeamKopf data={data} account={props.account} drole={drole} dispoProfiles={props.dispoProfiles} dispoMsgs={props.dispoMsgs} onListe={props.dispoMsgsAnzeigen} setDispoProfiles={props.setDispoProfiles} toast={props.toast} view={view} viewTitel={tt(label)} go={go}/>
+          <NurMitKarte>{()=><KoordinationWaechter/>}</NurMitKarte><DispoTeamKopf data={data} account={props.account} drole={drole} dispoProfiles={props.dispoProfiles} dispoMsgs={props.dispoMsgs} onListe={props.dispoMsgsAnzeigen} setDispoProfiles={props.setDispoProfiles} toast={props.toast} view={view} viewTitel={tt(label)} go={go}/>
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={glockeWer} toast={props.toast} stammdaten={data&&data.stammdaten} wochen={data&&data.weeks}

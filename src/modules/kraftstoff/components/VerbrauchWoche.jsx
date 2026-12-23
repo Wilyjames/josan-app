@@ -13,7 +13,7 @@
 //     `VerbrauchMeineWoche.jsx`, et reprend les trois cases d ici.
 //  Rien n est bloque : un depassement se voit, il ne refuse rien.
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useState } from "react"; import { useKarteGelesen } from "../../../lib/karteGelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js"; import { restAn, abweichungRahmen, abweichungGrund, alarmKw, NICHT_GEMESSEN } from "../../../lib/hotfixRest1215.js";   /* REPRISE 15.12 hotfix:rest_1215 : l'Abweichung dit sa base, sa KW et son unité ; sans Schätzung complète « nicht gemessen » (AUS : hier) */
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -242,9 +242,9 @@ export function VerbrauchAlarm({ lt, weeks = [], mitarbeiter = [], preisEurL = n
   //  que ce volet ne regarde plus, garde sa cloche tant que son fait dure.
   // ============================================================
   // 26.10.2026 · PERF WP3 : la cloche ne repart que sur un soll NEUF, un tour à la fois.
-  const [tor] = useState(() => waechterTor());
+  const [tor] = useState(() => waechterTor()); const karteDa = useKarteGelesen();   // 23.12.2026 : app_config pas lu = clés fausses ; rien ne part tout seul avant la carte
   useEffect(() => {
-    if (!wochen) return;
+    if (!wochen || !karteDa) return;
     // r7xm (12.11.2026, M2) : quand le SERVEUR mène cette famille (T40, 20261112402140,
     // read_from["kraftstoff:alarm_server"] = "an", la même valeur que lit la RPC), le navigateur
     // se tait : sinon chaque montant changé renvoyait la cloche (glocke_senden réécrit un texte
@@ -257,7 +257,7 @@ export function VerbrauchAlarm({ lt, weeks = [], mitarbeiter = [], preisEurL = n
         await notificationsRepository.raeumeAuf({ praefix: w.praefix,
           typen: [VERBRAUCH_PRUEF_TYP], sollIds: w.sollIds });
     }).catch((e) => console.warn("[kraftstoff] Wochenschätzung Cloche", e));
-  }, [wochen, tor]);
+  }, [wochen, tor, karteDa]);
   if (!alarme.length) return null;
   return (
     <div className="kfv-alarm" role="status" data-anker="kraftstoff.verbrauch-alarm">

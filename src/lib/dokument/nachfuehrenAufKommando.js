@@ -8,12 +8,12 @@
 //  crée la nouvelle version. HF14 suit : l'Akte n'est reprise qu'au clic. AUS : rien ne change.
 //  Fiche : docs/schalter/dokument-nachfuehren-auf-kommando.md.
 // ============================================================
-import { schalterAn, konfigAusstehend } from "../../data/backendFlag.js";
+import { schalterAn, karteFehlt } from "../../data/backendFlag.js";
 
 export const NACHFUEHREN_AUF_KOMMANDO_SCHALTER = "dokument:nachfuehren_auf_kommando";
 /** 23.12.2026 : carte des interrupteurs pas lue (app_config tombé) = on ne sait pas, donc rien ne se réécrit seul. */
 export function nachfuehrenAufKommandoAn() {
-  try { return schalterAn(NACHFUEHREN_AUF_KOMMANDO_SCHALTER) === true || konfigAusstehend() === true; } catch { return false; }
+  try { return schalterAn(NACHFUEHREN_AUF_KOMMANDO_SCHALTER) === true || karteFehlt() === true; } catch { return false; }
 }
 
 /** La grappe d'un passage, en clé : le bouton rejoue CETTE grappe seulement. */

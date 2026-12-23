@@ -25,7 +25,7 @@
 //
 //  Calcul : verbindung.js, meldungen.js (bancs à leur nom).
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { useKarteGelesen } from "../../../lib/karteGelesen.js";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { berlinTag, dayDate, isoDay, montagVonWeekTag } from "../../../lib/dates.js";
@@ -189,7 +189,7 @@ function Anschluss({ weeks, oeffneZiel, qualis }) {
   }, []);
   const nummern = useMemo(() => nummernImPlan(weeks), [weeks]);
   const q = useQuery({ queryKey: ["projektierung", "verbindung", nummern.join(",")], queryFn: () => lesen(nummern), staleTime: EINE_MINUTE });
-  const [tor] = useState(() => waechterTor());
+  const [tor] = useState(() => waechterTor()); const karteDa = useKarteGelesen();   // 23.12.2026 : app_config pas lu = clés fausses ; rien ne part tout seul avant la carte
   // Les destinataires suivent les droits d'écriture du Wochenplan : la sentinelle se rejoue quand ils changent.
   const adressen = meldungEmpfaenger(ALLE_PROFILE, projektierungDarf).join(",");
   // ③ L'Abgleich der Besetzung (17.11.2026) : les dossiers des Schichten des prochains jours se
@@ -223,7 +223,7 @@ function Anschluss({ weeks, oeffneZiel, qualis }) {
   useEffect(() => {
     // Jamais sur une source vide ou non lue (n°266) : un plan pas encore chargé
     // ou un index lu dans le miroir ressemblerait à « plus rien à signaler ».
-    if (!Array.isArray(weeks) || !weeks.length || !frisch) return undefined;
+    if (!Array.isArray(weeks) || !weeks.length || !frisch || !karteDa) return undefined;
     // Des Schichten à juger et leurs dossiers pas (encore) lus : on attend. Ranger maintenant
     // effacerait les avertissements de l'Abgleich, qui portent le même préfixe.
     // Sous-clé `projektierung:abgleich_melden` éteinte : aucune cloche d'Abgleich, et les rappels n'attendent pas son calcul.
@@ -246,7 +246,7 @@ function Anschluss({ weeks, oeffneZiel, qualis }) {
       });
     })().catch((e) => { if (!istVerweigerung(e)) console.warn("[projektierung] Erinnerungen", e); });
     return () => { lebt = false; };
-  }, [weeks, heute, frisch, q.data, tor, abgleich, adressen]);
+  }, [weeks, heute, frisch, q.data, tor, abgleich, adressen, karteDa]);
   return null;
 }
 

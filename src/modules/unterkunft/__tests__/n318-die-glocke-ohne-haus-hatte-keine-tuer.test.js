@@ -296,7 +296,8 @@ describe("n°318 · ÉCRAN — la troisième famille reçoit enfin sa porte", ()
     // le soll de capacité LIT les Zuordnungen : sans elles dans les
     // dépendances, une Zuordnung close ne réveillerait le balayage que par le
     // rebond d'un autre champ.
-    expect(ECRAN).toMatch(/\}, \[faelligkeiten, vertragsAlarm, unterkuenfte, zuordnungen, tag, geladen\]\);/);
+    // 23.12.2026 : karteDa (la carte des interrupteurs est lue, lib/karteGelesen.js) réveille aussi le balayage.
+    expect(ECRAN).toMatch(/\}, \[faelligkeiten, vertragsAlarm, unterkuenfte, zuordnungen, tag, karteDa, geladen\]\);/);
   });
 
   it("⑬ ENTRER puis SORTIR, dans cet ordre (n°266) — et la capacité en dernier", () => {

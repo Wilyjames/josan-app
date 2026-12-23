@@ -8,7 +8,7 @@
 //  Les rappels d'écran partent en notifications à id DÉTERMINISTE :
 //  ils se remplacent, ne s'empilent jamais (règle 19).
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useState } from "react"; import { useKarteGelesen } from "../../../lib/karteGelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js"; import { SucheAufgabenTafel } from "./UnterkunftSucheAufgaben.jsx";
 // 04.09.2026 (formatage) — `prozent` existait et cet écran ne l'appelait pas :
 // il écrivait « 7.14 % genutzt », un point là où toute la maison met une
@@ -295,6 +295,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   [zahlungen, tag]);
 
   // §11.4 — contrats : fin ET deadline de résiliation dans la fenêtre réglée.
+  const karteDa = useKarteGelesen();   // 23.12.2026 : app_config pas lu = clés fausses ; rien ne part tout seul avant la carte
   const vertragsAlarm = useMemo(() => {
     // BUGS-947 · S197-1 — UN ZÉRO RÉGLÉ EST UN RÉGLAGE, PAS UN SILENCE.
     // `+x || 60` ramenait à 60 jours tout ce qui vaut faux : le 0 que la
@@ -410,7 +411,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
     // balayage effacerait alors des avis parfaitement vivants. `geladen` dit
     // que les quatre requêtes ont ABOUTI — « ne charge plus » ne suffit pas,
     // une requête en erreur ne charge plus non plus et n'a aucune donnée.
-    if (!geladen) return;
+    if (!geladen) return; if (!karteDa) return;
     const lot = [], zahlungSoll = [], vertragSoll = [];
     for (const { z, status } of faelligkeiten) {
       if (status !== "Überfällig" && status !== "Fällig") continue;
@@ -532,7 +533,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
     // n°318 — `zuordnungen` entre dans les dépendances : le soll de capacité
     // les lit. Sans elles, une Zuordnung close ne réveillait le balayage que
     // par le rebond d'un autre champ.
-  }, [faelligkeiten, vertragsAlarm, unterkuenfte, zuordnungen, tag, geladen]);
+  }, [faelligkeiten, vertragsAlarm, unterkuenfte, zuordnungen, tag, karteDa, geladen]);
 
   return (
     <>
