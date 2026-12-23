@@ -52,12 +52,12 @@
    ]
   },
   "src/modules/projekte/components/AbrufVorschlaege.jsx": {
-   "lignes": 169,
+   "lignes": 170,
    "tranches": [
     [
      1,
-     169,
-     "Bloc monté sous la clé client projekte:ln_abruf_vorschlag_1204 : lit state:dokumente par sGetStand (lecture tombée = erreur dite, miroir gardé « veraltet »), propose des Abrufe depuis les LN freigegeben (abrufVorschlaegeFuerProjekt) et signale les écarts (abrufAbweichungen, sans écrire). « Übernehmen » (l.157-169) passe l'updater idempotent abrufHinzufuegen à la porte onLos du parent (LvLosePanel → projekteRepository.aendern) puis invalide ln-abruf-dokumente. Événement = LN freigegeben dans state:dokumente ; aujourd'hui seule la vue le détecte, rien ne pousse l'Abruf seul ; aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
+     170,
+     "Bloc monté sous la clé client projekte:ln_abruf_vorschlag_1204 : lit state:dokumente par sGetStand (lecture tombée = erreur dite, miroir gardé « veraltet »), propose des Abrufe depuis les LN freigegeben (abrufVorschlaegeFuerProjekt) et signale les écarts (abrufAbweichungen, sans écrire). « Übernehmen » (l.157-169) passe l'updater idempotent abrufHinzufuegen à la porte onLos du parent (LvLosePanel → projekteRepository.aendern) puis invalide ln-abruf-dokumente. Événement = LN freigegeben dans state:dokumente ; aujourd'hui seule la vue le détecte, rien ne pousse l'Abruf seul ; aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -642,12 +642,12 @@
    ]
   },
   "src/modules/projekte/lnVersand/lnMailRegeln1204.js": {
-   "lignes": 83,
+   "lignes": 88,
    "tranches": [
     [
      1,
-     83,
-     "Règles 1204 sous clés : nummerPflicht (LN sans numéro F/K/L/M ne part pas + cloche LN-Management), signaturPflicht (sans signature bureau ne part pas + cloche), Baustelle depuis les LN, verlauf (envoi réussi → event_log + Verlauf du LN), mailRegeln (repli Standard, cloches kein_absender/Token) ; versandSpur. Bornes serveur, pures."
+     88,
+     "Règles 1204 sous clés : nummerPflicht (LN sans numéro F/K/L/M ne part pas + cloche LN-Management), signaturPflicht (sans signature bureau ne part pas + cloche), Baustelle depuis les LN, verlauf (envoi réussi → event_log + Verlauf du LN), mailRegeln (repli Standard, cloches kein_absender/Token) ; versandSpur. Bornes serveur, pures. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -947,12 +947,12 @@
    ]
   },
   "src/modules/projekte/lnVersand/lnMailLage.js": {
-   "lignes": 158,
+   "lignes": 161,
    "tranches": [
     [
      1,
-     158,
-     "Neuf, lu en entier le 23.12 : pourquoi rien n'est parti et où le régler : manques, LN qui bloquent, oui « immer » ou « einmal » ; un Termin manqué ne part jamais seul ; aucun nom ni adresse dans le résultat d'un passage ; pur."
+     161,
+     "Neuf, lu en entier le 23.12 : pourquoi rien n'est parti et où le régler : manques, LN qui bloquent, oui « immer » ou « einmal » ; un Termin manqué ne part jamais seul ; aucun nom ni adresse dans le résultat d'un passage ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -992,7 +992,7 @@
     [
      1,
      12,
-     "Neuf, lu en entier le 23.12 : la lecture de state:dokumente partagée par la fiche du projet et la tafel ; tombée sans miroir : elle lève, tombée avec miroir : marqué ; aucune écriture."
+     "Neuf, lu en entier le 23.12 : la lecture de state:dokumente partagée par la fiche du projet et la tafel ; tombée sans miroir : elle lève, tombée avec miroir : marqué ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1007,12 +1007,12 @@
    ]
   },
   "src/modules/projekte/lage1223.js": {
-   "lignes": 200,
+   "lignes": 201,
    "tranches": [
     [
      1,
-     200,
-     "Neuf, lu en entier le 23.12 : la situation en une phrase et ses points (heures au-dessus du Soll, prévision, fonctions hors LV, Nachträge en attente, LN sans Abruf, projets sans Soll, numéros inconnus), chacun avec ses réponses et sa liste ; heures et nombres, aucun montant ; ce qui ne se sait pas est dit ; pur."
+     201,
+     "Neuf, lu en entier le 23.12 : la situation en une phrase et ses points (heures au-dessus du Soll, prévision, fonctions hors LV, Nachträge en attente, LN sans Abruf, projets sans Soll, numéros inconnus), chacun avec ses réponses et sa liste ; heures et nombres, aucun montant ; ce qui ne se sait pas est dit ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1033,6 +1033,26 @@
      1,
      19,
      "Neuf, lu en entier le 23.12 : le geste : la question dit heures et somme, ou « Kein Preis hinterlegt », puis nachtragErfassen, la porte existante ; un refus est dit ; sans oui rien ne part."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/TagLage.jsx": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Neuf, lu en entier le 23.12 : tagLage.js à l'écran ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/tagLage.js": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "Neuf, lu en entier le 23.12 : clé tagesbericht:lage_zuerst_1223 : la situation du jour ; pur."
     ]
    ]
   }

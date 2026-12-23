@@ -1132,7 +1132,7 @@ async function sb() {
  *  ne sert ici que de FILTRE ; la RLS juge côté serveur avec le jeton. */
 async function eigeneId() {
   const supabase = await sb();
-  const { data } = await supabase.auth.getSession();
+  const { data } = supabase && supabase.auth ? await supabase.auth.getSession() : {};   // A5 (23.12.2026) : sans client, pas de compte — « null », jamais une erreur de programme
   return (data && data.session && data.session.user && data.session.user.id) || null;
 }
 // 26.10.2026 (perf WP1) — LECTURE PARTAGÉE, LE TEMPS D'UNE REQUÊTE. Des

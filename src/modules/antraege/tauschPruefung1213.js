@@ -41,7 +41,7 @@ export function tauschPruefungAn(karte = null) {
 export const STUFE = Object.freeze({ OK: "ok", GESPERRT: "gesperrt", EINWEISUNG: "einweisung", ABWESEND: "abwesend", NICHT_PRUEFBAR: "nicht_pruefbar" });
 
 export const TEXT = Object.freeze({
-  planUnlesbar: "Der Plan zu dieser Schicht ist nicht lesbar — Qualifikation und Einweisung sind nicht prüfbar.",
+  planUnlesbar: "Diese Schicht ist im Wochenplan nicht zu finden — Qualifikation und Einweisung sind nicht prüfbar. Bitte die Woche im Wochenplan öffnen; steht die Schicht dort nicht mehr, den Antrag ablehnen.",
   keineFunktion: "In der Schicht ist keine Funktion eingetragen — die Qualifikation ist nicht prüfbar.",
   funktionUnbekannt: (f) => `Die Funktion „${f}“ ist im Katalog unbekannt — die Qualifikation ist nicht prüfbar.`,
   stammdatenUngelesen: "Die Stammdaten sind nicht gelesen — die Qualifikation ist nicht prüfbar.",

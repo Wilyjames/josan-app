@@ -3340,7 +3340,7 @@
      "cible": "updateWeek (case {block,tag,pi} via planErsatz.ersatzZelleUebernehmen)"
     }
    ],
-   "ecran": "PlanEdit › Ersatzkette-Fenster (src/legacy/App.jsx:12218 ; src/modules/ketten/components/ErsatzKetteHost.jsx:216)",
+   "ecran": "PlanEdit › Ersatzkette-Fenster (src/legacy/App.jsx:12218 ; src/modules/ketten/components/ErsatzKetteHost.jsx:214)",
    "bouton": null,
    "declencheur": "geste:ketten.ersatzBestaetigen",
    "suivants": [],
@@ -11401,7 +11401,7 @@
     "koordination.aufgabeEskalationMelden"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2300 (darfAufgabeZuweisen, qm exclu) + src/modules/koordination/repository.js:270 (garde GF-03)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2301 (darfAufgabeZuweisen, qm exclu) + src/modules/koordination/repository.js:270 (garde GF-03)",
    "peutAussi": [
     "master",
     "chefin",
@@ -11681,7 +11681,7 @@
     "koordination.aufgabePruefungAufheben"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen : poseur ou chefin/master)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2169 (darfAufgabePruefen : poseur ou chefin/master)",
    "peutAussi": [
     "master",
     "chefin"
@@ -11734,7 +11734,7 @@
     "koordination.aufgabeStatusSetzen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2169 (darfAufgabePruefen)",
    "peutAussi": [
     "master",
     "chefin"
@@ -11782,7 +11782,7 @@
     "koordination.aufgabeStatusSetzen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2048 (darfPruefungAufheben : sonder.pruefung_aufheben teamleiter/master, koordination_ueber)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2049 (darfPruefungAufheben : sonder.pruefung_aufheben teamleiter/master, koordination_ueber)",
    "peutAussi": [
     "master",
     "chefin"
@@ -11886,7 +11886,7 @@
     "koordination.aufgabeErinnerungZurueckziehen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen, seulement si Schalter koordination:loeschen_nur_poseur src/modules/koordination/hooks.js:105)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2169 (darfAufgabePruefen, seulement si Schalter koordination:loeschen_nur_poseur src/modules/koordination/hooks.js:105)",
    "peutAussi": [
     "master",
     "chefin",
@@ -11946,7 +11946,7 @@
     "koordination.organisationAkzeptieren"
    ],
    "profil": "fuhrpark",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2151 (darfAufgabeMelden, si rolle nommée)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2152 (darfAufgabeMelden, si rolle nommée)",
    "peutAussi": [
     "master",
     "chefin",
@@ -12055,7 +12055,7 @@
     "koordination.organisationVorschlagen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:1977 (darfOrganisationZuruecknehmen : zugewiesenVon ou chefin/master)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:1978 (darfOrganisationZuruecknehmen : zugewiesenVon ou chefin/master)",
    "peutAussi": [
     "master",
     "chefin"
@@ -12504,7 +12504,7 @@
     "koordination.aufgabeStatusSetzen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2300 (darfAufgabeZuweisen)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2301 (darfAufgabeZuweisen)",
    "peutAussi": [
     "master",
     "chefin"
@@ -12980,7 +12980,7 @@
     "koordination.aufgabeStatusSetzen"
    ],
    "profil": "chefin",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2300 (darfAufgabeZuweisen)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2301 (darfAufgabeZuweisen)",
    "peutAussi": [
     "master"
    ],
@@ -16488,6 +16488,7 @@
    "id": "ma-profil.fotoAendern",
    "titre_de": "Profilfoto ändern",
    "appels": [
+    "src/modules/ma-profil/profilWarten.js:12",
     "src/modules/ma-profil/ProfilMaquette.jsx:332",
     "src/modules/ma-profil/ProfilMaquette.jsx:335"
    ],
@@ -16513,6 +16514,7 @@
    "id": "ma-profil.fotoEntfernen",
    "titre_de": "Profilfoto entfernen",
    "appels": [
+    "src/modules/ma-profil/profilWarten.js:12",
     "src/modules/ma-profil/ProfilMaquette.jsx:342"
    ],
    "ecrit": [
@@ -18713,7 +18715,7 @@
    "declencheur": "geste:koordination.aufgabeLoeschen",
    "suivants": [],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen, facultatif si rolle nommée)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2169 (darfAufgabePruefen, facultatif si rolle nommée)",
    "peutAussi": [],
    "signaux": [],
    "doutes": "trouvé à la relecture intégrale (lot koordination3) — écriture absente de la première dissection",
@@ -24158,6 +24160,7 @@
   {
    "id": "ma-profil.nichtStoeren",
    "appels": [
+    "src/modules/ma-profil/profilWarten.js:14",
     "src/modules/ma-profil/ProfilMaquette.jsx:375"
    ],
    "raison": "Präferenz « Nicht stören » (RPC nicht_stoeren_setzen) — Zustellungseinstellung, kein Geschäftsvorgang",
@@ -26922,7 +26925,7 @@
   },
   {
    "lot": "koordination2",
-   "text": "src/modules/koordination/logic.js:2160 — darfAufgabeMelden rend true pour TOUT rôle quand la tâche n a pas de besitzerRolle (besitzerId seul) : n importe quel profil peut déclarer erledigt une tâche confiée à une personne."
+   "text": "src/modules/koordination/logic.js:2161 — darfAufgabeMelden rend true pour TOUT rôle quand la tâche n a pas de besitzerRolle (besitzerId seul) : n importe quel profil peut déclarer erledigt une tâche confiée à une personne."
   },
   {
    "lot": "koordination2",

@@ -67,7 +67,7 @@ const AUFGABE_NEU = (quelle) => paar((c) => ({ titel: txt(c.titel), besitzerRoll
   async (e, ctx) => { const t = await koordinationRepository.todoSpeichern({ ...e, quelle, zugewiesenVon: wer(ctx) }); return { id: txt(t && t.id) }; },
   async (e, ctx, ergebnis = {}) => { if (ergebnis.id) await koordinationRepository.todoLoeschen(ergebnis.id, RUECK); });
 const ARCHIV_KONV = drei((c) => ({ konvId: txt(c.konvId), drole: txt(c.drole) || null }),
-  async (e, ctx) => { await chatRepository.archivieren(e.konvId, { akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); return { konvId: e.konvId }; });
+  async (e, ctx) => { const r = await chatRepository.archivieren(e.konvId, { akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); if (r && r.fehler) throw new Error("Faden fehlt: nichts archiviert"); if (r && r.nurAnsicht) throw new Error("Diesen Faden darfst du nur ansehen: nichts archiviert"); return { konvId: e.konvId }; });
 /** C2-PLAFONDS lot 4 (23.12., clé zwilling:fenster_server_1223) : le serveur trouve le fil et l'archive ; l'app ne le lance pas elle-même (plafond 1) et sait le rouvrir. */
 const FADEN_SERVER = { entwurf: (c) => ({ konvId: txt(c.konvId), letzte: txt(c.letzte) }), deckel: 1, deckelGrund: G.SERVER,
   ausfuehren: (e) => fensterSchritt("km.mitteilungen.fadenArchivieren.fadenArchivieren", e), rueckgaengig: async (e, ctx) => { await chatRepository.reaktivieren(e.konvId, { akteur: wer(ctx) }); } };

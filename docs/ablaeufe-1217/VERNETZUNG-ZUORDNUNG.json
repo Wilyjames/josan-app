@@ -6706,7 +6706,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:58 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.psaAusgabeUnterschrift"
@@ -6718,7 +6718,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:58 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.psaAusgabeUnterschrift"
@@ -6730,7 +6730,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:58 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.psaAusgabeUnterschrift"
@@ -9814,7 +9814,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/useReaktionen.js:54 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/useReaktionen.js:55 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maImFaden"
@@ -9826,7 +9826,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/useReaktionen.js:54 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/useReaktionen.js:55 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maImFaden"
@@ -9838,7 +9838,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/useReaktionen.js:54 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/useReaktionen.js:55 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maImFaden"
@@ -9850,7 +9850,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/useReaktionen.js:54 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/useReaktionen.js:55 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V12",
    "gruppe": "D4.chat.maImFaden"
@@ -20395,7 +20395,7 @@
   },
   {
    "quelle": "D2",
-   "ref": "src/modules/projektierung/components/ProjektierungBereich.jsx:699",
+   "ref": "src/modules/projektierung/components/ProjektierungBereich.jsx:701",
    "ablauf": null,
    "gestes": [
     "projektierung.dossierSpeichern"
@@ -20994,7 +20994,7 @@
    "fall": "nie_gelesen",
    "regler": "Stufe 1–5 je Katalogzeile (zwilling_autonomie_setzen)",
    "brancher": "Im Lot 05 liest kein Verhalten die Stufe: Leitstand-Optionen und Regelkreis-Aktionen navigieren auf jeder Stufe gleich; Stufe vor option() lesen und ab 3/4 ausführen",
-   "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:430",
+   "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:431",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingRegler"
@@ -21274,7 +21274,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "Globale Stufe 5 in SelbstWahl",
    "brancher": "Stufe 5 global wählbar sobald stufe5An, wirkt aber nur auf Zeilen mit Schwelle und Grenzen (stufe5Frei); dem Nutzer sagen oder je Zeile verlangen.",
-   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:50",
+   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:51",
    "domaene": "netz",
    "lot": "V12",
    "gruppe": "zwillingRegler"
@@ -21386,7 +21386,7 @@
    "fall": "nie_gelesen",
    "regler": "STUFEN 1–5 (Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen)",
    "brancher": "Keine Edge Function und kein Cron dieses Lots liest eine Autonomiestufe; Verhalten ist fest verdrahtet (nur read_from-Schalter AN/AUS). Je Lauf die Stufe des Ablaufs lesen (z. B. ln-mail: 2 = nur Vorschau-Glocke, 4 = senden).",
-   "beleg": "supabase/functions/ln-mail/index.ts:417",
+   "beleg": "supabase/functions/ln-mail/index.ts:420",
    "domaene": "netz",
    "lot": "V6.netz.1",
    "gruppe": "Zwilling-Stufe in Server-Läufen"
@@ -34688,7 +34688,7 @@
   {
    "ablauf": "D2.ln.zeitraum",
    "nr": 1,
-   "text": "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:544) mais rien ne l'accepte seul quand le LN est déjà geprüft.",
+   "text": "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:545) mais rien ne l'accepte seul quand le LN est déjà geprüft.",
    "art": "E1 Endsignal als Ereignis",
    "ziel": null,
    "domaene": "ln",

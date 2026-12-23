@@ -491,7 +491,7 @@
     [
      1,
      30,
-     "lohnPforte: dieselbe Zähl-Pforte wie die Paie (zaehltMit mit nurBestaetigt, bisTag entfernt) für buildGeld; useLohnPforte liefert null solange Konfig/Bestätigungen nicht gelesen sind – nie eine Null-Euro-Pforte, die in state:lohnkosten abgelegt werden könnte."
+     "lohnPforte: dieselbe Zähl-Pforte wie die Paie (zaehltMit mit nurBestaetigt, bisTag entfernt) für buildGeld; useLohnPforte liefert null solange Konfig/Bestätigungen nicht gelesen sind – nie eine Null-Euro-Pforte, die in state:lohnkosten abgelegt werden könnte. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      31,

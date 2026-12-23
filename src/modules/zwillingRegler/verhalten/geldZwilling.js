@@ -135,7 +135,7 @@ export function kostenBefund({ posten = [], einsaetze = [], heute = "", von = ""
     let ton = "ok", grund;
     if (x.satz != null && x.pt > 0 && genug && med > 0 && x.satz > 2 * med) { ton = "rot"; grund = `${eur0(x.satz)} je Einsatztag — mehr als doppelt so viel wie der Schnitt (${eur0(med)})`; }
     else if (x.letzte > 0 && x.pt === 0) { ton = "orange"; grund = `Kosten laufen weiter (${eur0(x.letzte)} in 14 Tagen), aber kein Einsatztag geplant`; }
-    else if (x.pt > 0 && x.satz == null) { ton = "info"; grund = x.gem > 0 ? "Kosten ohne gemessenen Einsatztag — keine Prognose" : "Noch nicht gemessen — keine Prognose"; }
+    else if (x.pt > 0 && x.satz == null) { ton = "info"; grund = x.gem > 0 ? "Kosten ohne gemessenen Einsatztag — keine Prognose" : "Noch keine Kosten gebucht — Kosten mit dieser Baustelle erfassen, dann kommt die Prognose"; }
     else if (x.satz != null) grund = `Prognose aus ${eur0(x.satz)} je Einsatztag × ${x.pt} ${x.pt === 1 ? "geplanter Tag" : "geplante Tage"}`;
     else grund = "Kein Einsatztag geplant — keine Prognose";
     if (ton === "rot" || ton === "orange") auffaellig += 1;
@@ -199,7 +199,7 @@ export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von 
     if (pt > 0 && prog != null && prog < 0 && !z.lohnkostenFehlen) { ton = "rot"; minus += 1; grund = `Prognose: ${eur0(prog)} in 8 Wochen (${pt} ${pt === 1 ? "geplanter Tag" : "geplante Tage"})`; }
     else if (pt > 0 && erloes <= 0 && kosten > 0) { ton = "orange"; grund = "Kosten laufen, kein Erlös zugeordnet — keine Prognose"; }
     else if (pt > 0 && z.lohnkostenFehlen) { ton = "info"; grund = "Lohn nicht hinterlegt — Prognose wäre zu hoch"; }
-    else if (pt > 0 && !mt) { ton = "info"; grund = "Noch nicht gemessen — keine Prognose"; }
+    else if (pt > 0 && !mt) { ton = "info"; grund = "Noch kein Einsatztag gelaufen — die Prognose kommt nach dem ersten"; }
     else if (prog != null) grund = `Prognose ${eur0(prog)} · Marge ${prozent(progMarge)}`;
     else grund = pt ? "Keine Prognose" : "Kein Einsatztag geplant";
     return {

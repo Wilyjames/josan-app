@@ -11,6 +11,7 @@ export const KERN_SCHALTER = Object.freeze([
   'hotfix:abdeckung_1214', 'hotfix:uhrzeit_lesen_1215', 'josan:zwilling_eins_1223', 'leerstand:eine_regel', 'lohn:minuten_seit_basis_berlin', 'planung:tag_mit_personen_sichtbar_1119', 'planspiel:plan_konzept_1222',
   'standardwerte:rechnen_1223',   // C2-EINSTELLEN W8 : prix et minimum du dépôt
   'unterkunft:miete_anteilig', 'verwaltung:av02_bestandsschutz_erneuerung', 'verwaltung:pruefung_nach_aenderung',
+  'perf:start_lesen_1223', 'perf:start_nach_laden', 'perf:profil_merken_5min', 'perf:akte_nur_mit_recht',
 ])
 // Une règle qui vaut toujours dans la page, même quand l'app ne l'a pas encore allumée : un véhicule sert un engagement par instant.
 export const KERN_IMMER = Object.freeze({ 'fix:v2_fahrzeug_kette_1223': 'an' })
