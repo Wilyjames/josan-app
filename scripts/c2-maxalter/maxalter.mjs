@@ -34,7 +34,7 @@ export const BELEGE = Object.freeze({
   konzeptVeraltet: { ort: "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:954", muss: "| Périmée |", sagt: "concept 13.3 : périmée → invalider les décisions dont elle est une condition ferme" },
   echtAntraege: { ort: "src/lib/echtzeitKarte.js:154", muss: '"state:antraege"', sagt: "Abwesenheiten : relu en temps réel quand la clé change" },
   echtVerf: { ort: "src/lib/echtzeitKarte.js:266", muss: '"state:verf"', sagt: "Verfügbarkeit : relu en temps réel" },
-  echtWoche: { ort: "src/lib/echtzeitKarte.js:287", muss: '"plan:week:"', sagt: "Wochenplan : relu en temps réel" },
+  echtWoche: { ort: "src/lib/echtzeitKarte.js:288", muss: '"plan:week:"', sagt: "Wochenplan : relu en temps réel" },
   echtFuhrpark: { ort: "src/lib/echtzeitKarte.js:201", muss: '"state:fuhrpark"', sagt: "Fuhrpark : relu en temps réel" },
   fsWarnung: { ort: "src/lib/zwilling/drahtT15.js:37", muss: "nächsten 30 Tagen ab", sagt: "Führerschein : alerte 30 jours avant l'échéance" },
   vertretungNichtGelesen: { ort: "src/modules/v2/anschluss/zusatz.js:11", muss: "Vertretungsplan (Büro) : non lu", sagt: "le Vertretungsplan n'est pas lu par la V2 (sa source passe par la paie)" },
