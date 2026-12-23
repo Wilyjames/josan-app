@@ -10,5 +10,9 @@ describe("Dein Tag", () => {
     const h = html({ unterListe: true }); expect(h).toContain("Dein Tag"); expect(h).toContain("AusDemMetier"); for (const w of ["Erste Sache", "AusDerListe", "Heute zuerst"]) expect(h).not.toContain(w);
     expect(renderToStaticMarkup(<ProfilTagAnsicht unterListe t={{ ...t, zeilen: [] }} />)).not.toContain("Heute wartet nichts auf dich");
   });
+  it("sous la liste : une règle pas lue est dite par la liste, une source du métier pas lue est dite ici", () => {
+    const h = renderToStaticMarkup(<ProfilTagAnsicht unterListe t={{ ...t, nichtGelesen: ["AusRegel", "AusQuelle"], zeilen: [zeile("AusRegel", { art: "nicht", regeln: ["aufgabe_ueberfaellig"] }), zeile("AusQuelle", { art: "nicht" })] }} />);
+    expect(h).toContain("AusQuelle"); expect(h).not.toContain("AusRegel");
+  });
   it("seul, il ne change pas", () => { const h = html({}); for (const w of ["Erste Sache", "AusDerListe", "Heute zuerst"]) expect(h).toContain(w); });
 });

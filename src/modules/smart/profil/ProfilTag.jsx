@@ -42,7 +42,8 @@ function Zeile({ z, erste, onGehZu }) {
 export function ProfilTagAnsicht({ t: t0, onGehZu = null, onAuftrag = null, oben = false, unterListe = false }) {
   useInsertionEffect(() => { profilTagStil(); }, []);
   if (!t0) return null;
-  const t = unterListe ? { ...t0, zuerst: null, zeilen: t0.zeilen.filter((z) => !(z.art === "offen" && z.regeln)) } : t0;
+  const t = unterListe ? { ...t0, zuerst: null, zeilen: t0.zeilen.filter((z) => !(z.art === "offen" && z.regeln)),
+    nichtGelesen: t0.zeilen.filter((z) => z.art === "nicht" && !z.regeln).map((z) => z.wort) } : t0;   // une règle pas lue : la liste au-dessus la nomme elle-même
   const abend = t.phase === "abend";
   const offen = t.zeilen.filter((z) => z.art === "offen" && !z.stand), stand = t.zeilen.filter((z) => z.art === "offen" && z.stand);
   const gut = t.zeilen.filter((z) => z.art === "gut");
