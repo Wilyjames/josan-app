@@ -16,7 +16,7 @@ Ordre du Chef (`docs/plan-1217/planspiel-direkt-1223/INFO-STANDARD.md`) : une in
 
 ## Limites
 - Rien n'est inventé : sans plan lu, le jour seul ; sans motif, « Grund nicht eingetragen » ; une sorte non décrite n'a que « seit wann » et sa Frist.
-- 25 sortes ont une suite et un geste écrits ; les autres suivront.
+- 23 sortes sont décrites (suite, geste ou source) ; les autres suivront.
 - Le Mitarbeiter ne lit pas les noms des collègues par sa cloche.
 - Aucune lecture en plus : le panneau se sert du plan déjà chargé.
 
