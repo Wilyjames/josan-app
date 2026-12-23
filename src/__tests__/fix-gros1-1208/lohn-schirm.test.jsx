@@ -61,7 +61,10 @@ const FAELLE = [
 ];
 // Empreinte mesurée sur la base b27562e58a (mêmes fichiers de banc, fichiers d'écran d'origine), TZ UTC et Europe/Berlin.
 // A6, 23.12.2026 : ad4a853b… → a6a484db… : une seule différence, la phrase de tête du Lohn-Monat nomme aussi « 5 Leistungsnachweise fehlen », que la clôture du même écran comptait déjà.
-const ECRAN_MD5_AUS = "51d7c794182be385a23e76d1b07423a7";   // A5 23.12 : hier ad4a853b… ; seuls changent « PRÜFASSISTENT · 2026-09 » → « September 2026 » et les blancs français des aides (« ; » « : »)
+// A5 23.12 : « PRÜFASSISTENT · 2026-09 » → « September 2026 » et les blancs français des aides (« ; » « : »).
+// Réunion c4/app-gesamt-1223, 23.12 : les deux ensemble, plus les guillemets allemands d'une aide (« Außendienst » → „Außendienst“, S2). Comparé balise par
+// balise au rendu de la production h96k : ces mots seuls changent, aucun montant, aucune heure.
+const ECRAN_MD5_AUS = "06858cadfae5dced7a56bfa89e33a6ab";
 
 describe("AUS · l'écran rendu est celui d'avant, octet pour octet", () => {
   it("md5 des six rendus = la base", () => {
