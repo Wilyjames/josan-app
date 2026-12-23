@@ -149,6 +149,37 @@ it("« Erinnere mich … » : noté sur le compte après le oui, visible sur l'a
   expect((await glocken(db, "vera", "assistent_wache")).map((g) => g.text)).toEqual(["Denk an den TÜV"]);
 }, 180000);
 
+it("« Fordere die fehlenden Ist-Zeiten an » : noms et délai avant le oui, une vraie Anforderung au serveur, et le retour la retire", async () => {
+  const offene = async () => (await rpcAls(db, "eva")("team_anforderungen_lesen", { p_mit_zurueckgezogenen: false })); const zahl = async () => JSON.stringify(await offene()).split("josan-ist-").length - 1;
+  for (const [breite, hoehe, param] of [[360, 780, ""], [1440, 900, "&dark=1"]]) {
+    const a = await geraet("eva", { breite, hoehe, param }); await frage(a, "Fordere die fehlenden Ist-Zeiten an."); await a.waitForSelector(A("assistent.befehl.ja")).catch(async (e) => { throw new Error((await a.innerText(A("assistent.befehl"))) + e.message); });
+    const t = await a.innerText(A("assistent.befehl")); expect(t).toMatch(/Anna Arndt, Cem Cakir/); expect(t).toContain("Antwort bis"); await ohneDebord(a); await a.locator(A("assistent.befehl")).scrollIntoViewIfNeeded(); await bild(a, `s2-ist-anfordern-${breite}`);
+    if (breite === 360) {
+      expect(await zahl()).toBe(0); await a.click(A("assistent.befehl.ja")); await a.waitForSelector(A("assistent.befehl.zurueck")).catch(async (e) => { throw new Error((await a.innerText(A("assistent.befehl"))) + e.message); }); expect(await zahl()).toBeGreaterThan(0);
+      expect(await a.innerText(A("assistent.befehl.bericht"))).toContain("Ohne Konto in der App, nicht erreicht: Cem Cakir"); await ohneDebord(a); await bild(a, "s2-ist-gesendet-360");
+      await a.click(A("assistent.befehl.zurueck")); await a.waitForSelector(A("assistent.befehl.zurueck-bericht")); expect(await zahl()).toBe(0);
+    }
+    await a.context().close();
+  }
+}, 180000);
+
+it("la même demande en français, en turc et en polonais : la même carte, la même personne", async () => {
+  const a = await geraet("eva", { breite: 360, hoehe: 780 });
+  for (const s of ["Demande les heures réelles manquantes à Anna Arndt", "Anna Arndt'tan eksik çalışma saatlerini iste", "Poproś o brakujące godziny pracy od Anny Arndt"]) {
+    await frage(a, s); const k = a.locator(A("assistent.befehl")).last(); await k.locator(A("assistent.befehl.ja")).waitFor(); const t = await k.innerText(); expect(t, s).toContain("Anna Arndt"); expect(t, s).not.toContain("Cem Cakir"); expect(t, s).toContain("Ist-Zeiten anfordern");
+  }
+  await ohneDebord(a); await a.locator(A("assistent.befehl")).last().scrollIntoViewIfNeeded(); await bild(a, "s2-ist-polnisch-360");
+  await frage(a, "Demande les heures réelles à Cema"); await a.waitForTimeout(500); expect(await a.locator(A("assistent.befehl")).last().innerText()).toContain("„Cema“"); await bild(a, "s2-name-unbekannt-360"); expect(gesendet).toHaveLength(0);
+  await a.context().close();
+}, 180000);
+
+it("une phrase du plan passe au Planungsassistent ; ce qui n'est pas lu se dit et rien ne part", async () => {
+  const a = await geraet("eva", { breite: 768, hoehe: 1024, param: "&ist=0" }); await frage(a, "Kopiere die Woche auf die nächste"); await a.waitForSelector(A("assistent.befehl.ja")); await bild(a, "s2-woche-kopieren-768");
+  await a.click(A("assistent.befehl.ja")); await a.waitForTimeout(400); expect(await a.evaluate(() => [window.__geoeffnet, sessionStorage.getItem("josan:plan-satz")])).toEqual([{ view: "plan" }, "Kopiere die Woche auf die nächste"]);
+  await frage(a, "Weise der Verwaltung eine Aufgabe zu: Vertrag prüfen"); await a.waitForTimeout(500); expect(await a.locator(A("assistent.befehl")).last().innerText()).toContain("Es fehlt der Termin"); expect(await a.locator(A("assistent.befehl")).last().getAttribute("data-auftrag")).toBe("aufgabe-zuweisen:vorbereitet");
+  await a.context().close();
+}, 180000);
+
 it("clé AUS : aucun appel neuf, aucune carte neuve, la phrase « Jeden Freitag … » comme hier", async () => {
   rufe.length = 0;
   const a = await geraet("tom", { param: "&an=0" }); await reiter(a, "Heute"); await a.waitForTimeout(400);

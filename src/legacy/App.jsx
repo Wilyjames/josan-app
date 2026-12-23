@@ -278,7 +278,7 @@ import { useKoordination } from "../modules/koordination/hooks.js"; import { akt
 // 07.10.2026 · SMART v2, lot D3 (relais entre profils, fenêtre « Tâches manquantes ») :
 // la réponse d'un relais revient dans le fil de l'assistant par la cloche du profil.
 import { useNotifications as useSmartMeldungen } from "../modules/notifications/hooks.js";
-import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js"; import { assistentCtx, assistentCtxFuer } from "../lib/assistent/assistCtx.js"; import { lohnabrechnungenGruppen } from "../modules/lohn/lohnabrechnungen.js"; import { abrechnungenGruppenAn } from "../modules/lohn/abrechnungenGruppenSchalter.js"; import { lohnAbrechnungGlockeAus } from "../modules/lohn/abrechnungGlocke.js";   // P12 (train 41) : le groupement des Lohnabrechnungen, derriere lohn:abrechnungen_gruppen (AUS)
+import { planenSmartAn } from "../modules/planenSmart/schalter.js"; import { UnklarGruppen, IstLuecken } from "../modules/planenSmart/planung/Luecken.jsx"; /* S6-PLANEN */ import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js"; import { assistentCtx, assistentCtxFuer } from "../lib/assistent/assistCtx.js"; import { lohnabrechnungenGruppen } from "../modules/lohn/lohnabrechnungen.js"; import { abrechnungenGruppenAn } from "../modules/lohn/abrechnungenGruppenSchalter.js"; import { lohnAbrechnungGlockeAus } from "../modules/lohn/abrechnungGlocke.js";   // P12 (train 41) : le groupement des Lohnabrechnungen, derriere lohn:abrechnungen_gruppen (AUS)
 import { zustandWort } from "../modules/material/baustelleArtikelweise.js"; import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js"; import { radarWertDraussen, verlaufNoetig, VERLAUF_AUS } from "../modules/material/radarWert.js"; import { bilanzBrauchtKraftstoff, bilanz04OhneBerechtigung, BILANZ04_HINWEIS } from "../lib/bilanzKraftstoff.js";   // K3-MATERIAL 11-M1/11-K3 + QCM LOS-R1 C6 (Vereinigung, K3-TRAIN-2)
 import { faul } from "../components/FaulerBildschirm.jsx"; import { menueZentrale, zentraleZiel, gruppeSichtbareAnsichten } from "../modules/gemeinsam/zentralen.js"; import { zentraleVon } from "../modules/gemeinsam/zentralen.js"; import { darfPapierkorbLesen } from "../modules/papierkorb/logic.js"; import { secIkone } from "../modules/gemeinsam/SecIkone.jsx"; import LinienIcon from "../modules/gemeinsam/LinienIcon.jsx"; import { statusWort } from "../modules/gemeinsam/statusWort.js";   /* T27 : LA table statut → mot allemand ; collé ici, App.jsx reste zeilenneutral */
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl, dateiEntfernen, dateiDataUrlMax, DATEI_DATA_URL_MAX } from "../lib/files.js"; import { rueckmeldung, wartetInSchlange, WARTET_TEXT } from "../lib/ehrlicheRueckmeldung.js"; import { CONF2_KEY } from "../modules/bestaetigung/repository.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » — autorite unique du format */ import { PDF_ACCEPT, nurPdfPruefen } from "../lib/dokument/nurPdf.js"; import { anhangOderOhneNetz, KRANK_AU_OHNE_NETZ_TEXT, KRANK_AU_OHNE_NETZ_GLOCKE } from "../lib/files.js";   /* K1-OFFLINE 02-H3 : la Krankmeldung avec photo part aussi sans réseau */ /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
@@ -5888,7 +5888,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
             Lohn-Manager jusqu'à l'agrégateur du module. Sans lui, cette entrée
             payait la PROPOSITION du système pendant que la Zeiterfassung
             montrait le DÉCOMPTE — deux vérités pour un mois de paie. */}
-        {view==="lohnauto"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/><LohnBereich data={data} ist={props.ist} drole={drole} wer={(props.dispoProfiles&&props.account&&(props.dispoProfiles[emLow(props.account.email)]||{}).name)||tt(DROLE_LABEL[drole]||"Lohnbuchhaltung")} lnState={props.lnState} rechnreg={props.rechnreg} setRechnreg={props.setRechnreg}
+        {view==="lohnauto"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/><LohnBereich data={data} ist={props.ist} drole={drole} wer={(props.dispoProfiles&&props.account&&(props.dispoProfiles[emLow(props.account.email)]||{}).name)||tt(DROLE_LABEL[drole]||"Lohnbuchhaltung")} lnState={props.lnState} rechnreg={props.rechnreg} setRechnreg={props.setRechnreg} kontoId={(props.account&&props.account.id)||null}
           befund={props.befund} tabZiel={tabFuer(tabZiel,"lohnauto")}
           setStammdaten={props.setStammdaten} mutiereStammdaten={props.mutiereStammdaten} toast={props.toast} goto={go} onZiel={oeffneZiel} onVorschau={setLohnVorschau}/></>}
         {view==="finanzen"&&<FinanzenView {...props} updateWeek={((kastenKarte()||{}).lo_setzen_nur_schreiber!=="ein"||darfSchreiben("plan",drole,schreibRechteAktuell())||darfSchreiben("ln",drole,schreibRechteAktuell()))?props.updateWeek:null} goto={go}/>}
@@ -10509,7 +10509,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               onUebernehmen={(v)=>vorschlagAnwenden(v)}
               onAblehnen={(v)=>setVorschlagAbgelehnt(z=>ablehnungMerken(z,v,week.tag))}
               onSchliessen={()=>setFreiOpen({...freiOpen,[d]:false})}
-              bedarf={bedarfVorschau}
+              bedarf={bedarfVorschau} machbar={planenSmartAn()?{week,matrix:distQ.data||null,posten:{bi,d,funktion:zielFn,adresse:bAddr,baustelle:b.titles[d]||""},onBett:oeffneZiel?()=>oeffneZiel({view:"unterkunft"}):null}:null}
               kopfExtra={<>
               <div style={{display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}>
                 <span className={"wchip "+(hatSakra?"green":"red")}>{hatSakra?tt("⭐ Sakra ok"):tt("⚠ kein Sakra")}</span>
@@ -11334,9 +11334,9 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
            la MEME porte que « + Baustelle » (mut, puis kastenAngelegt), avec la
            meme garde du mois clos que `addForDay`. Un refus rend false : le
            panneau garde alors la phrase. */
-        if(monatSperrt(werte.d))return false;
+        if((werte.tage||[werte.d]).some((d)=>monatSperrt(d)))return false;   /* S6 : un ordre sur plusieurs jours, chaque jour passe la garde du mois */
         const idx=week.blocks.length;mut(w=>w.blocks.push(block));kastenAngelegt(idx);return true;}}
-      onKastenOeffnen={(bi)=>openKasten(bi)}
+      onDuplizieren={nurLesen?null:(bi,von,ziele)=>{const b=week.blocks[bi];if(!b)return;setDupBogen({bi,von,ziele,teile:{infos:true,team:true,material:true},modi:Object.fromEntries(ziele.map(d=>[d,zielBelegt(b,d)?"":DUP_MODUS.UEBERSCHREIBEN]))});}}   /* S6 : la même feuille que « Tag duplizieren », jours déjà choisis */ onWocheKopieren={nurLesen?null:()=>copyWeek(wi,tuerFuerName)} onKastenOeffnen={(bi)=>openKasten(bi)}
       /* Wortlaut 455, lot F (concept §3.3, V5 §7.4.3 et §7.4.4) : l'onglet
          Einstellungen reçoit la matrice LUE (null tant qu'elle ne l'est pas),
          la porte du choix de l'ordre, les réparations de la semaine (calculées
@@ -11613,7 +11613,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         est donc vraie, et c'est elle qu'on montre.
         ============================================================ */}
     {(()=>{
-      let faelle=[];const aktiv=new Set();const unklar=new Set();
+      let faelle=[];const aktiv=new Set();const unklar=new Set();const unklarFaelle=[];   /* S6-PLANEN : le même tri, avec ce qu'il faut pour nommer la donnée qui manque */
       (week.blocks||[]).forEach((b,bi)=>{if(!b)return;
         for(let d=0;d<7;d++){
           const D=(b.days&&b.days[d])||{};
@@ -11652,7 +11652,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             // Mais ca ne peut pas non plus disparaitre de l'ecran : sans ca,
             // « 0 Fall » se lirait « tout le monde est loge », alors que la
             // phrase vraie est « je ne sais pas pour quatre personnes ». G2.
-            else if(hausStufeSeau(st)==="unklar")unklar.add(m.id);});
+            else if(hausStufeSeau(st)==="unklar")unklar.add(m.id);if(hausStufeSeau(st)==="unklar")unklarFaelle.push({maId:m.id,name:m.name,start:startVon(m.name),addr:b.addr,baustelle:clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`});});
           if(!ohne.length)continue;
           faelle=fallEinordnen(faelle,{art:FALL_ART.UNTERKUNFT,
             baustelle:clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`,
@@ -11714,7 +11714,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           {tt("Schlüssel-Konflikt")}</span>))}
         {unklar.size>0&&<span className="wchip amber"
           title={`${[...unklar].map(nom).join(", ")} — ${tt("Startadresse oder Baustellen-Adresse fehlt")}`}>
-          {`${unklar.size}× ${tt("nicht beurteilbar")}`}</span>}
+          {`${unklar.size}× ${tt("nicht beurteilbar")}`}</span>}{planenSmartAn()?<UnklarGruppen faelle={unklarFaelle} onAdressen={nurLesen?null:()=>setAdrOffen(true)}/>:null}
       </div></DispoFalte>);
     })()}
     {/* ============================================================
@@ -11826,7 +11826,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           const kp=korrigiertePrognose(std,k);
           return(<span key={"k"+b.gruppe} className="wchip amber"
             title={`${korrekturText(k,tt)}${kp.aktiv?` · ${kp.roh} h → ${kp.korrigiert} h`:""}`}>
-            {kp.aktiv?`✎ ${kp.roh} h → ${kp.korrigiert} h`:`✎ ×${k.faktor}`}</span>);})}
+            {kp.aktiv?`✎ ${kp.roh} h → ${kp.korrigiert} h`:`✎ ×${k.faktor}`}</span>);})}{planenSmartAn()?<IstLuecken einsaetze={E} ist={frischGelesen("state:ist")?ist:null} nurLesen={nurLesen} maIdVon={(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}}/>:null}
       </div></DispoFalte>);
     })()}
     {/* E6 · LE BANDEAU DE SIMULATION. Il porte la MARQUE, le compte des

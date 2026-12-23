@@ -127,8 +127,14 @@ describe("lot 2 : ce qui manquait au §5", () => {
     const z = zeileRechnen(PROFIL_FICHE.verwaltung.morgen[1], { ...roh, profil: "verwaltung", heute: f.heute, kompass: { gelesen: true, stumm: [], aufgaben: [{ regel: "nachweis_laeuft_ab", schwere: "orange", frist: "2026-12-23", person: "Ada Beispiel" }] } }, f, ["dokumente"]);
     expect(z.punkte[1]).toContain("1 Schicht danach geplant");
   });
+  it("Unterkunft : ce que personne n'a pu juger, avec ce qui manque ; Administrator : depuis hier, par domaine", () => {
+    expect(r("bettenUnklar")).toMatchObject({ zahl: 2, punkte: ["Wohnort unbekannt · 2 · Bo Muster, Cem Vorlage"] });
+    expect(r("bettenUnklar", { ukLauf: { gelesen: false, bericht: [] } })).toBeNull();
+    expect(r("seitGestern").zahl).toBe(3); expect(r("seitGestern").punkte[0]).toMatch(/^Fuhrpark.* · 2$/);
+    expect(r("seitGestern", { verlauf: Object.assign([{ domaene: "ln", ts: "2026-12-23T08:00:00.000Z" }], { unvollstaendig: true }) }).mindestens).toBe(true);
+  });
   it("pas lu : null pour chacun", () => {
-    for (const n of ["befundeOffen", "bettenKandidaten", "lektionen", "materialNaechsteWoche", "tankDoppelt", "belegDoppelt", "sollIst"]) expect(r(n, { profil: "x" }), n).toBeNull();
+    for (const n of ["bettenUnklar", "seitGestern", "befundeOffen", "bettenKandidaten", "lektionen", "materialNaechsteWoche", "tankDoppelt", "belegDoppelt", "sollIst"]) expect(r(n, { profil: "x" }), n).toBeNull();
   });
   it("Mitarbeiter : la Schicht changée est nommée ; porte non chargée : rien d'affirmé", () => {
     const person = { name: "Ada Beispiel" }, w = roh.weeks[0], e = weekEinsaetze(w).find((x) => x.name === "Ada Beispiel" && x.tag === 3);
@@ -169,6 +175,9 @@ describe("droits et honnêteté", () => {
     const e = { id: "r1", regel: "rechnung_fehlt", was: "Die Rechnung fehlt", ziel: { view: "plan" } }, opt = (p) => ({ jetzt: MORGEN, erlaubt: ansichtenVon(p), liste: { eintraege: [e] } });
     const t = (p) => profilTag(p, { ...roh, welt: WELT, kompass: { gelesen: false } }, opt(p));
     expect(t("fuhrpark").zuerst).toBeNull(); expect(t("kraftstoff").zuerst).toBeNull(); expect(t("lnb").zuerst.id).toBe("r1");
+    // un préavis (frist_droht) porte maintenant un lieu : c'est `meins` de Z0 qui dit à qui il est
+    const vor = (meins) => profilTag("fuhrpark", { ...roh, welt: WELT, kompass: { gelesen: false } }, { ...opt("fuhrpark"), liste: { eintraege: [{ id: "v1", regel: "frist_droht", was: "Die Rechnung fehlt", wo: "Musterstadt", meins, ziel: { view: "plan" } }] } }).zuerst;
+    expect(vor(false)).toBeNull(); expect(vor(true).id).toBe("v1");
   });
   it("Verwaltung : les échéances en marches", () => {
     const a = (frist) => ({ regel: "nachweis_laeuft_ab", schwere: "orange", frist, person: "X" });

@@ -37,6 +37,13 @@ function ohne1058c(rel, s) {
     s = s.replace(/ import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*?\*\//, "");
   }
   if (rel.endsWith("Lage.jsx")) {
+    // S3-PROFILE et S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : « Dein Tag » n'est pas de 1058-c ; retiré aussi (paires exactes).
+    for (const [neu, alt] of [
+      ["enAbend.js\"; import ProfilTag from \"../profil/ProfilTag.jsx\";   // S3-PROFILE (23.12) : josan:zwilling_eins_1223 (AUS : « Heute zuerst » d'hier)", "enAbend.js\";"],
+      ["  ohneTag = false, vorausblick ", "  vorausblick "],
+      ["/header></>}{l.profilWelt && !ohneTag ? <ProfilTag drole={drole} lage={l} plan={vorausblick} radar={radar} jetzt={zeit} onGehZu={onGehZu} /> : null}", "/header></>}"],
+      ["      {(ma && !l.profilWelt) || (Array.isArray(warnungen) && warnungen.length) ? <MorgenAbend ma={l.profilWelt ? null : ma} onGehZu=", "      {ma || (Array.isArray(warnungen) && warnungen.length) ? <MorgenAbend ma={ma} onGehZu="],
+    ]) s = s.replace(neu, () => alt);
     // S3-PROFILE (23.12, clé josan:zwilling_eins_1223) : « Dein Tag » du profil à la place de « Heute zuerst » — pas de 1058-c : retiré aussi (paires exactes).
     s = s.replace(' import ProfilTag from "../profil/ProfilTag.jsx";   // S3-PROFILE (23.12) : josan:zwilling_eins_1223 (AUS : « Heute zuerst » d\'hier)', "");
     s = s.replace("{(ma && !l.profilWelt) || (", "{ma || ("); s = s.replace("{l.profilWelt ? <ProfilTag drole={drole} lage={l} plan={vorausblick} radar={radar} jetzt={zeit} onGehZu={onGehZu} /> : null}\n", "\n");

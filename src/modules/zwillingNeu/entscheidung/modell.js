@@ -65,7 +65,7 @@ export function nachricht(e, w, { wochenTag, stand, ruf }) {
   const offen = w.hand.map((h) => ({ profil: h.profil, text: h.text }));
   if (/Unterkunft suchen/.test(w.bett) && !offen.some((x) => x.profil === "unterkunft")) offen.push({ profil: "unterkunft", name: "Unterkunft", z: "f", titel: "Bett fehlt", text: "Für diesen Weg ist kein Bett frei.", ids: bett });
   if (w.fahrt.includes(NICHT)) offen.push({ profil: "fahrgemeinschaft", name: "Weg", z: "w", titel: "Fahrzeit nicht gelesen", text: "Ob die Person rechtzeitig ankommt, ist noch zu klären.", ids: bett });
-  for (const p of w.personen) for (const t of p.offen) offen.push({ profil: "einsatzleiter", name: "Qualifikation", z: "w", titel: `${p.name}: ${t}`, text: t });
+  for (const p of w.personen) for (const t of p.offen) offen.push({ profil: "einsatzleiter", name: "Qualifikation", z: "w", titel: `${p.name}: ${t}`, text: `${p.name}: ${t}` });
   return { kanal: "josan-planspiel", v: 1, art: "uebernehmen", ruf, titel: `${e.titel}: ${w.titel}`.slice(0, 120), grund: e.warum || "", stand,
     schichten: mit.map((s) => ({ id: id(s.objekt), bau: s.baustelle, von: s.von, personen: s.personen.map(({ name, id: pid, funktion }) => ({ name, id: pid, funktion })), fahrzeug: s.fahrzeug })),
     faelltAus: e.faelltAus, offen };

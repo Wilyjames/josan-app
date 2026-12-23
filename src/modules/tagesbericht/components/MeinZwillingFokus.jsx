@@ -209,7 +209,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
       <style>{CSS}</style>
       {kopf}{vorne}
       {kinder}
-      {zusatz}
+      {zwillingNeuAn() ? entscheidungDazu() : null}{zusatz}
       {breitStil()}
     </div>
   );
@@ -372,4 +372,5 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
 // Z1 · étape 8 (13.12) : « Meine Schritte » lit zwilling_meine_ablaeufe seul quand zwilling:alt_rueckbau_1213 et le catalogue sont AN.
 import { rueckbauAn } from "../../zwillingRegler/etape8/schalter.js";
 import { verteilungAn as katalogVerteilungAn } from "../../zwillingRegler/stand.js"; import { profileZeile } from "../../../lib/fixProfileAlle1217.js";   // C7 17.12 : fix:profile_alle_1217 (AUS : "")
+import { zwillingNeuAn } from "../../zwillingNeu/kern/schalter.js"; import { entscheidungDazu } from "../../v2/ansicht/entscheidung/EntscheidungAnlegen.jsx";   // Z3 23.12 : zwilling:nach_planspiel_1223 (AUS : null)
 function katalogAllein() { return rueckbauAn() && katalogVerteilungAn(); }
