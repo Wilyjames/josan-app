@@ -13,6 +13,7 @@ import { wirkungLaden } from "../../../lib/vernetzung/lauf.js";
 import { gesteOeffnen } from "../../planspielFassung/direkt/gesten/anschluss.js";
 import { BUERO_PROFILE } from "../../zwillingRegler/stand.js";
 import { zwillingNeuAn } from "../kern/schalter.js";
+import { fassungGesteAn } from "../../planspielFassung/geste/schalter.js";
 import { useListe } from "../kern/useListe.js";
 import { schirmLesen, spiegelnDanach, WEIL_TEXT } from "../server/schirm.js";
 import { zustandStand, zustandAbonnieren } from "../../zwillingZustand/zustand.js";
@@ -25,12 +26,15 @@ import MeinZwillingNeu, { MeinZwillingKarte } from "./MeinZwillingNeu.jsx";
 
 // le détail d'un Ablauf (Z4) apporte le catalogue : seulement au clic
 const AblaufEinzeln = faul(() => import("../ablaeufe/AblaeufeHost.jsx").then((m) => ({ default: m.AblaufEinzelnHost })));
+// le dossier d'une décision (Z3) : seulement au clic, et seulement si l'app sait inscrire le choix
+const dossierLaden = () => import("./DossierEinzeln.jsx"), DossierEinzeln = faul(dossierLaden);
 async function rpc(name, args) {
   try { const { supabase } = await import("../../../supabase.js"), { data, error } = await supabase.rpc(name, args); return error || data == null ? { fehler: true, code: String((error && error.code) || "") } : data; } catch { return { fehler: true, code: "" }; }
 }
 const PORTEN = {
   unklarLesen: () => rpc("zwilling_auftrag_unklar_lesen", {}), unklarKlaeren: (id, wie) => rpc("zwilling_auftrag_unklar_klaeren", { p_id: id, p_wie: wie }),
   ablauf: (id, zu) => <AblaufEinzeln id={id} onSchliessen={zu} />, entscheidung: () => entscheidungDazu(),
+  dossier: { an: () => fassungGesteAn(), hat: (e, profil) => dossierLaden().then((m) => m.istEntscheidung(e.id, profil)), zeigen: (id, profil, zu) => <DossierEinzeln id={id} profil={profil} onSchliessen={zu} /> },
   // gesteOeffnen refuse cette adresse (« schon da » : il est écrit pour le Planspiel) ; même geste que son repli
   seite: () => { window.history.pushState(window.history.state, "", "/mein_zwilling"); window.dispatchEvent(new PopStateEvent("popstate", { state: null })); },
   useListe, stand: zustandStand, abonnieren: zustandAbonnieren, standLesen: () => zustandNeuLesen({ an: () => true }),
@@ -125,8 +129,9 @@ export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
     return roh;
   }, [stand, standFehlt, roh]);
   const alt = gelesenAm && porten.jetzt() - Date.parse(gelesenAm) > ALT_MS ? berlinJetzt(Date.parse(gelesenAm)) : null;
+  const dossier = useMemo(() => (porten.dossier && porten.dossier.an() ? { hat: (e) => porten.dossier.hat(e, profil), zeigen: (id, zu) => porten.dossier.zeigen(id, profil, zu) } : null), [porten, profil]);
   const zeigen = porten.entscheidung ? porten.entscheidung() : null;   // droit vérifié là-bas ; null : rien
-  return <MeinZwillingNeu {...A} liste={liste} ablauf={porten.ablauf || null} entscheidungen={zeigen ? { offen: A.offeneEntscheidungen, zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />;
+  return <MeinZwillingNeu {...A} liste={liste} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { offen: A.offeneEntscheidungen, zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />;
 }
 /** Dans la Lage : la Lage montre déjà ce qui attend. La carte ne dit que ce que le Zwilling a fait, combien d'ordres attendent, et ouvre la page. */
 export function MeinZwillingKarteLive({ profil, porten = PORTEN }) {
