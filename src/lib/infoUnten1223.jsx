@@ -43,7 +43,7 @@ ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anke
 .content>${N}>.sec>.sec-b:has(>.st-period)>:is(.hint,details,.st-pausch,.st-fuelchips){order:1;flex:none}}
 @media screen and (min-width:1024px){
 .content:has(>[data-anker="lohnmonat"]){display:flex;flex-direction:column}
-.content:has(>[data-anker="lohnmonat"])>[data-anker="lohn.lohnkosten-ablage"]{order:1;margin-block:var(--sp-4)}
+.content:has(>[data-anker="lohnmonat"])>:is([data-anker="lohn.lohnkosten-ablage"],.skel-lade){order:1;margin-block:var(--sp-4)}
 .content:has(>.stamm-schirm){display:flex;flex-direction:column}
 .content:has(>.stamm-schirm)>[data-anker="stammdaten.arbzg_regelung"]{order:1;margin-top:var(--sp-4)}
 .rf-lohn-monat>.lohn-pruef>.sec-b{max-height:24rem;overflow-y:auto;scrollbar-gutter:stable}}

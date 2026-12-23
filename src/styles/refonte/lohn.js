@@ -213,4 +213,8 @@ export const REFONTE_LOHN_CSS = `
 ${PORTEES.map(bloc).join("")}${auto}${abr}${saetze}${hinweis}}
 /* 23.12 · CSS-BUERO lot 11, tablette. Prüfassistent : le montant et son « € » restent sur une ligne. */
 @media(min-width:641px) and (max-width:1024px){.shell .rf-lohn-monat .kf-zahlen .kf-zahl>b{font-size:23px;white-space:nowrap}}
+/* 23.12 · CSS-BUERO : Lohn (automatisch) et Lohn-Monat ne sautent plus au chargement (affichage seulement). Le squelette de « Lohnkosten für die
+   Statistik » prend la hauteur de la carte qui vient, pas celle d'une page : le mois, déjà là, était poussé hors de l'écran. */
+@media(min-width:768px){.content>.stk:has(>.sec:only-child>.sec-b[aria-busy="true"]){margin-bottom:100vh;margin-bottom:100svh}
+.shell .content>.skel-lade:has(~[data-anker="lohnmonat"]){box-sizing:border-box;min-height:154px;margin:12px 0}}
 `;
