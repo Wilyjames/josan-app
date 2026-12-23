@@ -4,7 +4,7 @@
 //  Les gardes restent entières : elles comparent le fichier SANS ces ajouts. Aucune ligne ajoutée (sauf ZwillingModulBand.jsx : son enveloppe, 7 lignes, retirée mot pour mot).
 //  Les autres lots du 22.12 posés sur les mêmes fichiers figés sont nommés ici aussi ; dans App.jsx, « Übernehmen » et le Lesejournal ont leur liste dans ohneReiterEmoji (à composer).
 // ============================================================
-import { LAGE_APP_PLATZ, LEITSTAND_PLATZ } from "../smart-lage-1223/_platz.js"; import { LAGE_APP } from "../smart-lage-1223/_komplemente.js";   // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : sa propre liste fermée
+import { LAGE_APP_WAHR } from "../smart-lage-1223/_wahr.js"; import { LAGE_APP_PLATZ, LEITSTAND_PLATZ } from "../smart-lage-1223/_platz.js"; import { LAGE_APP } from "../smart-lage-1223/_komplemente.js";   // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : sa propre liste fermée
 import { STEUERUNG_APP } from "../zwilling-steuerung-1223/_komplemente.js";   // Z2-STEUERUNG (23.12, zwilling:nach_planspiel_1223, AUS) : sa propre liste fermée
 import { RECHTE_COCKPIT } from "../planspiel-rechte-1223/_komplemente.js";   // RECHTE-1223 (23.12, planspiel:rechte_1223, AUS) : NetzCockpit.jsx, sa propre liste fermée
 import { LOHN_BAND } from "../zwilling-lohn-1223/_komplemente.js";   // Z1 (23.12, zwilling:nach_planspiel_1223, AUS) : le bandeau du Lohn, sa propre liste fermée
@@ -51,6 +51,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["frischDann(week,()=>dupAusfuehren(bg),(t)=>toast(tt(t),\"warn\"))", "dupAusfuehren(bg)"],
     ["<WirkungAuswahl week={week} bogen={bg} art=\"ueb\" gesperrt={(d)=>!!monatUrteil(d)}/>", ""],
     ["<WirkungAuswahl week={week} bogen={bg} art=\"dup\" gesperrt={(d)=>!!monatSperrt(d)}/>", ""],
+    ...LAGE_APP_WAHR,
     ...LAGE_APP_PLATZ,
     ...LAGE_APP,
     ...STEUERUNG_APP,
@@ -86,6 +87,10 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["zu(); standAuf(); }}", "zu(); setStandBlatt(true); }}"],
   ].map((p) => Object.freeze(p))),
   "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": Object.freeze([
+    // Z4 23.12 : les Fälle pas encore lus ne se disent plus « keine » / « alle in Ordnung »
+    Object.freeze([`titel={tt(faelle == null ? "Die Fälle sind nicht gelesen — keine Ausnahme wird geschätzt." : "Keine Ausnahme mit Handlung offen")}`, `titel={tt("Keine Ausnahme mit Handlung offen")}`]),
+    Object.freeze([`tt(faelle == null ? "nicht gelesen" : "Alle in Ordnung")`, `tt("Alle in Ordnung")`]),
+    Object.freeze([`{bedRuhig.length && faelle != null ? (`, `{bedRuhig.length ? (`]),
     ...LEITSTAND_PLATZ,
     // LAGE KLAR (23.12, défaut signalé par le Chef, sans clé) : « nicht gemessen » devient la valeur et sa raison ; fiche docs/plan-1217/planspiel-direkt-1223/prets/C2-NICHT-GELESEN.md
     ["(gliedKlar(g, std) || {}).satz || \"Für diesen Schritt gibt es in diesem Zeitraum noch keine Stunden", "\"Dieses Glied wird in diesem Zeitraum nicht gemessen — es zählt weder als Verlust noch als erfüllt"],
@@ -367,6 +372,10 @@ export const LN_APP = Object.freeze([
   Object.freeze([" import { lnSchichtBeendet } from \"../modules/ln/logic.js\";", ""]),
   Object.freeze(["if(!lnSchichtBeendet(D,dayDate(week.monday,d)))continue;", ""]),
 ]);
+// Z3 (23.12, c4/h98-nachweis-zeile-1223) : SANS clé, Kraftstoff › Adressen — un plan non lu n'est pas « Noch keine Baustellen » ; banc kraftstoff-plan-1223.
+export const Z3_KRAFT_APP = Object.freeze([
+  Object.freeze(['tt(planWochenFehlen(data.weeks)?keineWocheText():"Noch keine Baustellen — zuerst einen Einsatzplan importieren.")', 'tt("Noch keine Baustellen — zuerst einen Einsatzplan importieren.")']),
+]);
 // Z4 (23.12, c4/fix-ma-heute-6h-1223) : SANS clé, la carte « Heute » part d'hier 00:00 (la nuit qui court encore) — une Schicht commencée depuis plus de 6 h reste celle d'aujourd'hui ; banc ma-heute-6h-1223.
 export const Z4_HEUTE_APP = Object.freeze([
   Object.freeze(["zeilen:nextShifts(data,name,new Date(new Date().setHours(-18,0,0,0))).slice(0,15).map(e=>({tag:isoDay(e.start),ort:e.baustelle,zeit:e.uhrzeit,von:e.von,bis:e.bis}))", "zeilen:nextShifts(data,name).slice(0,15).map(e=>({tag:isoDay(e.start),ort:e.baustelle,zeit:e.uhrzeit}))"]),
@@ -623,6 +632,9 @@ export const Z5_NEUER_MA = Object.freeze({
   "src/AuthGate.jsx": Object.freeze([
     // CSS-TELEFON (23.12, ordre du Chef sur le téléphone) : la mention légale de la porte ne descend plus sous 12 px
     Object.freeze(["color:rgba(255,255,255,.62);font-size:max(12px,var(--fs-xs));font-weight:700", "color:rgba(255,255,255,.62);font-size:var(--fs-xs);font-weight:700"]),
+    // A1 23.12 : l'écran « Keine Verbindung zum Server » dit ce que l'appareil garde encore
+    Object.freeze(["import { geraetHaeltText } from \"./lib/geraetHaelt1223.js\"; ", ""]),
+    Object.freeze(["{geraetHaeltText() && <div role=\"status\" data-testid=\"geraet-haelt\" style={{ color: \"#8A97A6\", maxWidth: 360, fontSize: \"var(--fs-lg)\", lineHeight: 1.55 }}>{geraetHaeltText()}</div>}", ""]),
     // d868b998900 (23.12, clé josan:oeffnung_buendel_1223, éteinte) : la lecture groupée part pendant que l'app se charge
     Object.freeze(["import { oeffnungVorab } from \"./lib/oeffnungVorab.js\"; ", ""]), Object.freeze([" if (erg.zustand === \"ok\") oeffnungVorab(data);", ""]),
     Object.freeze(["ode: anmeldeFehler.code, message: anmeldeFehler.message })); else setPw(\"\");   // Z5 23.12 : le mot de passe ne reste pas derrière la porte — après 25 min sans geste (ou « Abmelden »), un seul appui rouvrait la session", "ode: anmeldeFehler.code, message: anmeldeFehler.message }));"]),
@@ -731,7 +743,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

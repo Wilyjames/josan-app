@@ -6,6 +6,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "0088a27aaafbd26d71124a43422986cae9ec566b",   // A4 : Material, les positions en fiches (ressourcen:platz_1223, AUS)
   "f70e26ae636a3bd65f23316cbdf8cbc680bcfe78",   // A4 : Material, les Baustellen de la semaine en lignes (ressourcen:platz_1223, AUS), permis par COORD4
   "305a18bc77a4e0945c2baa2e325104108949d6d9",   // Lage : la situation en une phrase (S5) ; dans App.jsx, un seul mot de plus : `plan` donné à la Lage si le profil a le Wochenplan
+  "f73658eae6d5d0eb6a3054156b02918d41eff5e3",   // S5 : Absage, « Fehlend », jamais « nichts » sans avoir lu (clé josan:zwilling_eins_1223)
   "bd817ae85e23369d8a1934401224ddde411be273",   // Un Mitarbeiter qui part : la liste de ses Schichten, « Ersatz suchen » pour chacune (suite de fd09ca11cf9)
   "050db3546bf226409cd39ff188da4df3d6460bb1",   // h97b + h98 : rouges corrigés (bancs réunis, message en clair, taille de police, style de page)
   "95821f623feade7595f788a6b0fea860bfc8b5b5",   // Material : « Senden » sans texte le dit au lieu de rester muet

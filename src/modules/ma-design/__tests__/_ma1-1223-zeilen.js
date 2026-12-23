@@ -28,6 +28,9 @@ export const MA1_HEUTE_ZEILEN = Object.freeze([
   "    ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} anwesen={q.anwesen} mutiereAnwesen={q.mutiereAnwesen} wochen={(q.data && q.data.weeks) || []} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen && zurUnterschrift.liste.length ? zuListe.length : null /* MA-1 : aucun document → on ne dit pas « Alles unterschrieben » */} zuWartet={zuWartetN}",
   "  const n = tage.reduce((s, t) => s + t.schichten.filter((x) => x.zaehlt !== false).length, 0); const ohneId = tage.some((t) => t && t.ohneId === true);   // R-MA1 (ma:sicht_nur_ich_1219) : semaine non attribuable",
   "  if (ci && (tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || \"\", maId: (me && me.id) || \"\" }), checkin: ci }) || {}).st !== \"feierabend\") {",
+  // josan:zwilling_eins_1223 : la carte « Morgen », juste sous la Schicht
+  "  onPlan = null, onDokument = null, onNichtErhalten = null, onAushaenge = null, onAbweichung = null, onJosan = null, josanHinweis = null, neuInTeam = null, kw = \"\", vorgabe = null, unterwegs = null, lageKarte = null, lage = null, abend = null }) {",
+  "  /* josan:zwilling_eins_1223 : « Morgen » dès 16 h, sous la Schicht ; AUS : null */ const morgenKarte = abend ? abend({ gelesen: !!gelesen && Array.isArray(alle), anzahl: Array.isArray(alle) ? alle.length : null }) : null; const held = v2TerrainHeld(stand || morgenKarte ? <>{heldKern}{morgenKarte}{stand}</> : heldKern, { q, name, meId, zeit, onPlan, nurLesen, antraege: antraegeH, bestaetigung: MA_BESTAETIGUNG });   // V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 — AN : « Was sich für dich geändert hat » sous l'en-tête ; AUS : `held` lui-même"
 ]);
 export const SRV1_TEAM_ZEILEN = Object.freeze([
   "  const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length });   // B.ma2 t-1 ; SRV1 (23.12) : un fil sans message n'existe pas encore au serveur (403) et n'a ni Status, ni Umfrage, ni Termin : rien n'est demandé",
@@ -168,5 +171,14 @@ export const MA1_HEUTE_PAARE = Object.freeze([
   [
     "  const n = tage.reduce((s, t) => s + t.schichten.filter((x) => x.zaehlt !== false).length, 0); const ohneId = tage.some((t) => t && t.ohneId === true);   // R-MA1 (ma:sicht_nur_ich_1219) : semaine non attribuable\n",
     "  const n = tage.reduce((s, t) => s + t.schichten.length, 0); const ohneId = tage.some((t) => t && t.ohneId === true);   // R-MA1 (ma:sicht_nur_ich_1219) : semaine non attribuable\n"
+  ],
+  // josan:zwilling_eins_1223 : la carte « Morgen », juste sous la Schicht
+  [
+    "  onPlan = null, onDokument = null, onNichtErhalten = null, onAushaenge = null, onAbweichung = null, onJosan = null, josanHinweis = null, neuInTeam = null, kw = \"\", vorgabe = null, unterwegs = null, lageKarte = null, lage = null, abend = null }) {\n",
+    "  onPlan = null, onDokument = null, onNichtErhalten = null, onAushaenge = null, onAbweichung = null, onJosan = null, josanHinweis = null, neuInTeam = null, kw = \"\", vorgabe = null, unterwegs = null, lageKarte = null, lage = null }) {\n"
+  ],
+  [
+    "  /* josan:zwilling_eins_1223 : « Morgen » dès 16 h, sous la Schicht ; AUS : null */ const morgenKarte = abend ? abend({ gelesen: !!gelesen && Array.isArray(alle), anzahl: Array.isArray(alle) ? alle.length : null }) : null; const held = v2TerrainHeld(stand || morgenKarte ? <>{heldKern}{morgenKarte}{stand}</> : heldKern, { q, name, meId, zeit, onPlan, nurLesen, antraege: antraegeH, bestaetigung: MA_BESTAETIGUNG });   // V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 — AN : « Was sich für dich geändert hat » sous l'en-tête ; AUS : `held` lui-même\n",
+    "  const held = v2TerrainHeld(stand ? <>{heldKern}{stand}</> : heldKern, { q, name, meId, zeit, onPlan, nurLesen, antraege: antraegeH, bestaetigung: MA_BESTAETIGUNG });   // V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 — AN : « Was sich für dich geändert hat » sous l'en-tête ; AUS : `held` lui-même\n"
   ]
 ]);

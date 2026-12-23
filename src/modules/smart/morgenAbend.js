@@ -38,6 +38,7 @@ export const MORGEN_ABEND_TEXT = Object.freeze({
   ZUERST: "Heute zuerst",
   NICHTS: "Heute ist nichts zuerst zu tun.",
   NICHT_GELESEN: "Die Warteschlange wurde nicht gelesen.",
+  LAEDT: "Wird geladen …",   // Z4 23.12 : les cas de ce navigateur ne sont pas encore revenus du serveur (lageEhrlich.js)
   ABEND: "Was heute erledigt ist, was offen bleibt",
 });
 
@@ -49,7 +50,7 @@ export const MORGEN_ABEND_TEXT = Object.freeze({
 export function morgenAusKompass(profil, kompass) {
   const lesungen0 = MORGEN_JE_PROFIL[txt(profil)] || [];
   if (!kompass || !kompass.gelesen || !Array.isArray(kompass.aufgaben)) {
-    return { gelesen: false, zuerst: null, lesungen: [], stumm: 0 };
+    return { gelesen: false, zuerst: null, lesungen: [], stumm: 0, ...(kompass && kompass.laedt ? { laedt: true } : {}) };
   }
   const stummRegeln = new Set((Array.isArray(kompass.stumm) ? kompass.stumm : []).map((s) => txt(s && s.regel)));
   const lesungen = lesungen0.map((l) => {

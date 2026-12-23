@@ -20,6 +20,6 @@ describe('was vorab geht, darf nicht an einem ausgeschalteten Schlüssel scheite
     for (const [n, k] of Object.entries(TOR)) { await karte(alle); expect(await ruf(n), n).not.toBe('55000'); for (const x of k) { await karte(alle.filter((y) => y !== x)); expect(await ruf(n), `${n} ohne ${x}`).toBe('55000') } }
   }, 600000)
   it('nur die verschlossenen fallen weg', () => {
-    const an = (k) => k !== 'planspiel:plan_konzept_1222', l = nurOffene(RUFE, an); expect(RUFE.length - l.length).toBe(13); expect(l.some(([, p]) => /frist_wirkung/.test(p))).toBe(false); expect(nurOffene(RUFE, () => true)).toEqual(RUFE)
+    const an = (k) => k !== 'zwilling:q6_konzept_1213', l = nurOffene(RUFE, an); expect(RUFE.length - l.length).toBe(3); expect(l.some(([, p]) => /ersatz_offene|kette_woche_spanne|vorausblick_fakten/.test(p))).toBe(false); expect(nurOffene(RUFE, () => true)).toEqual(RUFE); expect(RUFE.some(([, p]) => /frist_wirkung|regler_ziel/.test(p))).toBe(false)
   })
 })
