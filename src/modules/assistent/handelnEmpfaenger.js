@@ -8,7 +8,7 @@
 //  Un nom qui désigne deux personnes n'est pas choisi : il est dit. Une source pas lue n'est pas « personne » : elle est dite, et rien ne
 //  part. Un groupe ne se lit que par qui a l'écran correspondant dans son menu (droits d'aujourd'hui, `ansichtenVon`).
 // ============================================================
-import { kontoHandelnAn } from "./handelnKonto.js";
+import { kontoHandelnAn, laufIdNeu } from "./handelnKonto.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
 import { ansichtenVon } from "../../lib/roles.js";
 import { isoWeek, isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
@@ -241,7 +241,8 @@ async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = nul
   const erinnern = /^erinnern/.test(befehl.auftrag.id);
   const wer = txt(kontext && kontext.person && kontext.person.name);
   const titel = erinnern ? "Erinnerung" : wer ? `Nachricht von ${wer}` : "Nachricht";
-  const schritte = ziel.map((p) => ({ porte: "sende", args: { an: p.an, anName: p.name, typ: erinnern ? "erinnerung" : "mitteilung", titel, text, betreff: text }, text: `Senden an ${p.name}` }));
+  const lauf = laufIdNeu();   // la clé de la cloche : ce brouillon et cette personne
+  const schritte = ziel.map((p) => ({ porte: "sende", args: { id: `josan-nachricht:${lauf}:${p.an}`, an: p.an, anName: p.name, typ: erinnern ? "erinnerung" : "mitteilung", titel, text, betreff: text }, text: `Senden an ${p.name}` }));
   if (g.art === GRUPPE.UNBESTAETIGT && ziel.length) schritte.push({ porte: ERINNERT_TUER, args: { woche: woche.tag, namen: ziel.map((p) => p.name) }, text: "Die Erinnerung bei den Bestätigungen vermerken" });
   return {
     ...befehl, blockiert: pruefungen.some((p) => p.stand === "verweigert"),
