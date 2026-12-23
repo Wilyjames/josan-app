@@ -2205,8 +2205,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   const setDispoProfiles=(v)=>{setDispoProfilesS(v);
     if(stableJson(v)===stableJson(dispoProfiles))return false;
     return spiegelSchreiben("state:dispoprofiles",v);};
-  const setDispoMsgs=(v)=>{const alt=(frisch.current&&frisch.current.dispoMsgs)||dispoMsgs||[];const n=frischerWert(frisch,"dispoMsgs",v);setDispoMsgsS(n);dispoNachrichtenRepository.uebernehmen(alt,n).then(z=>{if(Array.isArray(z)){if(frisch.current)frisch.current.dispoMsgs=z;setDispoMsgsS(z);}}).catch(e=>{console.warn("[storage]","state:dispomsgs",e);if(!e?.bereitsGemeldet)toast(kollisionsMeldung("state:dispomsgs",schreibFehlerSatz(e,tt(schreibFehlerText(e)))),"err");});};   /* 03.11 Dispo-Team : der Unterschied, in der File des Schlüssels — nie mehr die ganze Liste aus einem alten Bild */
-  const setShowroom=(v)=>{const n=frischerWert(frisch,"showroom",v);setShowroomS(n);spiegelSchreiben("state:showroom",n);};
+  const setDispoMsgs=(v)=>{const alt=(frisch.current&&frisch.current.dispoMsgs)||dispoMsgs||[];const n=frischerWert(frisch,"dispoMsgs",v);setDispoMsgsS(n);return dispoNachrichtenRepository.uebernehmen(alt,n).then(z=>{if(Array.isArray(z)){if(frisch.current)frisch.current.dispoMsgs=z;setDispoMsgsS(z);}return true;}).catch(e=>{console.warn("[storage]","state:dispomsgs",e);if(!e?.bereitsGemeldet)toast(kollisionsMeldung("state:dispomsgs",schreibFehlerSatz(e,tt(schreibFehlerText(e)))),"err");return false;});};   /* 03.11 Dispo-Team : der Unterschied, in der File des Schlüssels — nie mehr die ganze Liste aus einem alten Bild */
+  const setShowroom=(v)=>{const n=frischerWert(frisch,"showroom",v);setShowroomS(n);return spiegelSchreiben("state:showroom",n);};
   // 12.09.2026, ordre de Proprietaire : « la selection de la taille ou de la fonte
   // ne doit agir que sur la session locale et pas influencer tout le monde qui
   // se connecte ». `app:ui` part par `sSet`, donc dans le magasin PARTAGE :
@@ -14376,7 +14376,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
   // seulement ses appelants : une septième porte ajoutée demain passerait
   // par ici sans y penser.
   const setRec=(bi,d,rec)=>{if(lnMonatStop({bi,d}))return;if(nurLesenStop({bi,d}))return;
-    if(ft3())return setLnState(p=>({...(p||lnState||{}),[lnKey(week.tag,bi,d)]:rec}));setLnState({...lnState,[lnKey(week.tag,bi,d)]:rec});};
+    if(ft3())return setLnState(p=>({...(p||lnState||{}),[lnKey(week.tag,bi,d)]:rec}));return setLnState({...lnState,[lnKey(week.tag,bi,d)]:rec});};
   const lnNotify=(r,ok,motiv)=>{const wer=(r.rec&&r.rec.wer)||r.sak||(r.team[0]&&r.team[0].name);
     const m=wer&&maByName(data.stammdaten,wer);if(!m)return;
     const L=m.sprache||"de";
@@ -14384,14 +14384,14 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
     const text=ok?`✅ ${ttFor(L,"Dein Leistungsnachweis wurde geprüft und akzeptiert")} · ${wo} — ${ttFor(L,"danke!")}`
                  :`❌ ${ttFor(L,"Dein Leistungsnachweis wurde abgelehnt")} · ${wo}${motiv?`: ${motiv}`:""} — ${ttFor(L,"bitte neu hochladen.")}`;
     const n3={id:uid(),maId:m.id,name:m.name,from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"LN-Management",topic:"ln",
-      text,ts:new Date().toISOString(),rd:true,rm:false};if(ft3())setMsgs(p=>[...(p||msgs||[]),n3]);else setMsgs([...msgs,n3]);};
+      text,ts:new Date().toISOString(),rd:true,rm:false};return ft3()?setMsgs(p=>[...(p||msgs||[]),n3]):setMsgs([...msgs,n3]);};
   // ÉCRITURE ② — « per WhatsApp erhalten ».
-  const waErhalten=(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;
-    setRec(r.bi,r.d,{st:"whatsapp",wer:(r.rec&&r.rec.wer)||"",ts:new Date().toISOString()});
+  const waErhalten=async(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;
+    if(!await erstNachAntwort(setRec(r.bi,r.d,{st:"whatsapp",wer:(r.rec&&r.rec.wer)||"",ts:new Date().toISOString()}),toast,tt("LN als per WhatsApp erhalten markiert ✓"),"state:ln"))return;
     updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln="X";});
     lnNotify(r,true);
     lnLog(r,"ln_erhalten");
-    toast(tt("LN als per WhatsApp erhalten markiert ✓"));};
+    };
   const sakraAn=(title,dd,team,sakName,ort)=>{if(anschreibenGesperrt(nurLesen)){toast(tt(lesegrund(ort)),"warn");return;}const ziel=sakName?team.filter(e=>e.name===sakName):team;
     const now=new Date().toISOString();const add=[];
     ziel.forEach(e=>{const m=maByName(data.stammdaten,e.name);if(!m)return;
@@ -14493,7 +14493,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
       updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln="";});
       toast(tt("Akzeptanz zurückgenommen — der LN ist wieder zu prüfen."));
     }catch(err){toast(err&&err.message?err.message:schreibFehlerText(err),"err");}};
-  const setStatus=(r,st)=>{
+  const setStatus=async(r,st)=>{
     // ÉCRITURE ③ — le <select> du statut. Il porte la garde AVANT les deux
     // renvois vers `akzeptanzZurueck` : reprendre une acceptation est la plus
     // lourde des écritures de cet écran.
@@ -14536,19 +14536,19 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
       ts:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||"LN"};
     // « abgelehnt » ne passe plus ici (voir le bloc S06 ci-dessus) : le motif
     // inventé et ses trois branches sont partis avec le chemin muet.
-    setRec(r.bi,r.d,rec);
+    if(!await erstNachAntwort(setRec(r.bi,r.d,rec),toast,tt("LN-Status gespeichert"),"state:ln"))return;
     updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln=(st==="geprueft"||st==="whatsapp")?"X":"";});
     if(st==="geprueft"||st==="whatsapp")lnNotify(r,true);
     if(st==="geprueft")lnLog(r,"ln_akzeptiert");
     else if(st==="whatsapp")lnLog(r,"ln_erhalten");
-    toast(tt("LN-Status gespeichert"));};
+    };
   // ÉCRITURE ④ — « ✓ geprüft ».
-  const pruefen=(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;
-    if(lnMustRead(r))return toast(ft3()?tt("Bitte zuerst den Nachweis öffnen"):"Bitte zuerst den Nachweis öffnen","warn");setRec(r.bi,r.d,{...(r.rec||{}),st:"geprueft",pruefTs:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||"LN"});
+  const pruefen=async(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;
+    if(lnMustRead(r))return toast(ft3()?tt("Bitte zuerst den Nachweis öffnen"):"Bitte zuerst den Nachweis öffnen","warn");if(!await erstNachAntwort(setRec(r.bi,r.d,{...(r.rec||{}),st:"geprueft",pruefTs:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||"LN"}),toast,tt("LN geprüft — LN-Haken gesetzt"),"state:ln"))return;
     updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln="X";});
     lnNotify(r,true);
     lnLog(r,"ln_akzeptiert");
-    toast(tt("LN geprüft — LN-Haken gesetzt"));};
+    };
   // ÉCRITURE ⑤ — « ablehnen ». La garde passe AVANT la question : on ne
   // demande pas un motif pour un geste qu'on refusera ensuite.
   const ablehnen=async(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;
@@ -14572,11 +14572,11 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
     if(!a||!a.ok)return;
     const motiv=a.text;
     const anzahl=ft3()?((r.rec&&r.rec.anzahlAblehnungen)||0)+1:lnAblehnungZaehlen(r,motiv);
-    const rec3={...(r.rec||{}),st:"abgelehnt",motiv,anzahlAblehnungen:anzahl,pruefTs:new Date().toISOString()};if(ft3()){if(await setRec(r.bi,r.d,rec3)===false)return;lnAblehnungZaehlen(r,motiv);}else setRec(r.bi,r.d,rec3);   /* n°10 (app:fix_tranche3_1208) : AN, l escalade suit l écriture tenue */
+    const rec3={...(r.rec||{}),st:"abgelehnt",motiv,anzahlAblehnungen:anzahl,pruefTs:new Date().toISOString()};if(ft3()){if(await setRec(r.bi,r.d,rec3)===false)return;lnAblehnungZaehlen(r,motiv);}else if(await setRec(r.bi,r.d,rec3)===false)return;   /* n°10 (app:fix_tranche3_1208) : AN, l escalade suit l écriture tenue */
     updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln="";});
-    lnNotify(r,false,motiv);
+    const an=lnNotify(r,false,motiv);
     lnLog(r,"ln_abgelehnt",motiv);
-    toast(tt("Abgelehnt — Uploader informiert"));};
+    if(an)erstNachAntwort(an,toast,tt("Abgelehnt — Uploader informiert"));else toast(tt("Abgelehnt"));};
   const download=async(r)=>{if(!r.rec||!r.rec.fileId)return;
     const f=await getFile(r.rec.fileId);
     if(!f)return toast(tt("Datei nicht gefunden (evtl. freigegeben)"),"err");setSeen(s=>new Set(s).add(lnKey(week.tag,r.bi,r.d)));
@@ -15365,7 +15365,7 @@ function MatTeamMsg({week,bi,title,data,msgs,setMsgs,toast}){
     team.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m)return;
       add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"material",
         text:`📦 MATERIAL · ${title} · ${ft3()?ttFor(m.sprache||"de",DAYS[+md]):DAYS[+md]}${dd?" "+dateLabel(dd):""}: ${t}`,ts:now,rd:true,rm:false});});
-    if(ft3())setMsgs(p=>[...(p||msgs||[]),...add]);else setMsgs([...msgs,...add]);setTxt("");
+    const lauf=ft3()?setMsgs(p=>[...(p||msgs||[]),...add]):setMsgs([...msgs,...add]);setTxt("");
     // 04.09.2026 : « une Mitteilung écrite au Mitarbeiter n'allumait AUCUNE
     // cloche chez lui ». La correction a été posée dans l'écran Mitteilungen
     // et pas ici — même acte, même sujet, mêmes gens : une consigne matérielle
@@ -15375,7 +15375,7 @@ function MatTeamMsg({week,bi,title,data,msgs,setMsgs,toast}){
     // renvoi ne sonne pas deux fois.
     {const glocken=add.map(o=>mitteilungNotif(o.maId,{msgId:o.id,text:o.text,thema:TOPICS.material})).filter(Boolean);
       if(glocken.length)notificationsRepository.sendeAlle(glocken).catch(e=>console.warn("[material] notification",e));}
-    if(ft3()&&!add.length)toast(tt("Kein Mitarbeiter gefunden"),"warn");else toast(ft3()?`${tt("Material-Mitteilung gesendet")}: ${add.length} MA (${tt(DAYS_S[+md])})`:`Material-Mitteilung an ${add.length} MA (${DAYS_S[+md]}) gesendet`);};
+    if(ft3()&&!add.length)toast(tt("Kein Mitarbeiter gefunden"),"warn");else erstNachAntwort(lauf,toast,ft3()?`${tt("Material-Mitteilung gesendet")}: ${add.length} MA (${tt(DAYS_S[+md])})`:`Material-Mitteilung an ${add.length} MA (${DAYS_S[+md]}) gesendet`).then(ok=>{if(!ok)setTxt(x=>x||t);});};
   if(!days.length)return null;
   return(<div className="mat-msg no-print" data-anker="material-message-equipe-jour" data-id={bi}>
     <JosanWahl className="inp tsel" value={md} onChange={e=>setMd(+e.target.value)}>
@@ -17451,7 +17451,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                   // refus tombe, le champ REVIENT à sa valeur réelle — le
                   // laisser afficher un numéro non enregistré appuyait le
                   // mensonge à l'écran, longtemps après le toast.
-                  if(setKasten(r,v))toast(v?`Rechnungs-Nr. ${v} am Kasten gespeichert`:(FIX4()?tt("Rechnungs-Nr. entfernt"):"Rechnungs-Nr. entfernt"));
+                  if(setKasten(r,v))toast(v?`Rechnungs-Nr. ${v} am Kasten eingetragen`:(FIX4()?tt("Rechnungs-Nr. entfernt"):"Rechnungs-Nr. entfernt"));
                   else e.target.value=kastenNr;}}/>
               {kastenStorno?<span className="wchip red">{tt("⚠ Nr.")} {kastenNr} {tt("STORNIERT (")}{kastenStorno.status}{tt(") — bitte ändern")}</span>
                 :reg?<span className="wchip green">
@@ -18151,11 +18151,11 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
   const resolveTo=()=>{const s=new Set(toPeople);toRoles.forEach(r=>emailsOfRole(r).forEach(e=>s.add(e)));return [...s];};
   const send=()=>{const t=txt.trim();if(!t)return toast&&toast(tt("Nachricht eingeben"),"warn");
     if(!me)return toast&&toast(tt("Kein Konto"),"warn");
-    if(team){setShowroom(q=>[...(q||[]),{id:uid(),from:account.email,fromName:meName,drole,text:t,ts:new Date().toISOString(),pinned:false,replies:[]}]);
-      setTxt("");toast&&toast(tt("An das Team gesendet"));setView("feed");return;}
+    if(team){const lauf=setShowroom(q=>[...(q||[]),{id:uid(),from:account.email,fromName:meName,drole,text:t,ts:new Date().toISOString(),pinned:false,replies:[]}]);
+      setTxt("");erstNachAntwort(lauf,toast,tt("An das Team gesendet"),"state:showroom").then(ok=>{if(!ok)setTxt(x=>x||t);});setView("feed");return;}
     const tos=resolveTo();if(!tos.length)return toast&&toast(tt("Empfänger wählen"),"warn");
-    setDispoMsgs(q=>[...(q||[]),{id:uid(),from:account.email,fromName:meName,to:tos,cc:cc.filter(e=>!tos.includes(e)),text:t,ts:new Date().toISOString(),readBy:[me]}]);
-    setTxt("");setToPeople([]);setToRoles([]);setCc([]);toast&&toast(tt("Private Nachricht gesendet"));setView("privat");};
+    const lauf=setDispoMsgs(q=>[...(q||[]),{id:uid(),from:account.email,fromName:meName,to:tos,cc:cc.filter(e=>!tos.includes(e)),text:t,ts:new Date().toISOString(),readBy:[me]}]);
+    setTxt("");setToPeople([]);setToRoles([]);setCc([]);erstNachAntwort(lauf,toast,tt("Private Nachricht gesendet"),"state:dispomsgs").then(ok=>{if(!ok)setTxt(x=>x||t);});setView("privat");};
   const recipientCount=team?0:resolveTo().length;
 
   // -------- Feed (öffentlich) : anpinnen + antworten --------

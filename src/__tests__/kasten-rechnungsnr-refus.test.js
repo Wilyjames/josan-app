@@ -40,7 +40,7 @@ const bloc = (() => {
   return SRC.slice(i, fin);
 })();
 const onBlur = (() => {
-  const i = SRC.indexOf("Rechnungs-Nr. ${v} am Kasten gespeichert");
+  const i = SRC.indexOf("Rechnungs-Nr. ${v} am Kasten eingetragen");
   expect(i, "le message de succès doit exister").toBeGreaterThan(-1);
   return SRC.slice(i - 500, i + 300);
 })();

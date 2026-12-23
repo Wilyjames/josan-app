@@ -10,7 +10,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { erstNachAntwort } from "../erstNachAntwort.js";
 import { dokumenteListeAbfrage, useVolleDokumente } from "../../../lib/dokument/listenLeser.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { pflichtListe, pflichtGeste, PFLICHT_ARTEN, kundenTypSetzen, brauchtFiche } from "../pflichtListe.js";
@@ -28,8 +28,8 @@ export default function PflichtListe({ dokumente = undefined, onZuStammdaten = u
     if (!wahl || !setStammdaten) return;
     const r = kundenTypSetzen(stammdaten, wahl.kunde, wahl.typ);
     if (r.refus) { setRefus(r.refus.text || tt("Der LNW-Typ konnte nicht gespeichert werden.")); return; }
-    setRefus(""); setStammdaten(r.stammdaten); setWahl(null);
-    toast && toast(`✓ ${wahl.kunde} · ${tt(LNW_TYP_LABEL[wahl.typ] || wahl.typ)} · ${tt("Kundenstammdaten gespeichert")}`);
+    setRefus(""); const lauf = setStammdaten(r.stammdaten); setWahl(null);
+    erstNachAntwort(lauf, toast, `✓ ${wahl.kunde} · ${tt(LNW_TYP_LABEL[wahl.typ] || wahl.typ)} · ${tt("Kundenstammdaten gespeichert")}`, "app:stammdaten");   // A1 23.12 : après la réponse du serveur
   };
   const q = useQuery({ ...dokumenteListeAbfrage(), enabled: dokumente === undefined });
   const koepfe = dokumente === undefined ? q.data : dokumente;
