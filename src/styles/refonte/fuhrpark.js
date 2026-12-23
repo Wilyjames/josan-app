@@ -175,5 +175,11 @@ ${k(".kf-lt-betraege>.kf-lt-b:first-child")}{border-left:0}
 @media (max-width:640px){
  ${k(".kf-lt-betraege>.kf-lt-b,.kf-lt-betraege>.kf-lt-b.frei")}{flex:1 1 calc(50% - 1px);border-left:0;border-top:1px solid var(--linie-weich)}
 }
+/* CSS-TELEFON 23.12 : « Bedarf · Wochenrückblick » collait au bord de la carte, la case « nur offene » flottait au-dessus de son mot */
+@media (max-width:760px){
+ .rf-fuhrpark-bedarf .sec-h>[role=tablist]{display:flex;gap:.5rem;flex:1 1 100%}
+ .rf-fuhrpark-bedarf .sec-h>[role=tablist]>button{margin:0}
+ .rf-fuhrpark-bedarf .sec-h>.lbl{display:inline-flex;flex-direction:row;align-items:center;gap:.5rem;min-height:var(--tap)}
+}
 /* ---- fin ANKER-css-seite-fuhrpark ---- */
 `;

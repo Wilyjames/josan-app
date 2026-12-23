@@ -232,6 +232,18 @@
     border-radius: var(--tp-r-pille);
   }
 
+  /* « Wirkung dieser Änderung » (Wochenplan) : trois grands boutons et quatre pastilles restaient posés sur la barre du bas et
+     cachaient le plan. Le bandeau se pose au-dessus de la barre et ne montre d'avance que ce qui alerte ; le reste sous « Einzelheiten ». */
+  html[data-tel-premium] .pwb.pwb {
+    bottom: calc(var(--t3-fuss) + var(--tp-s2) + env(safe-area-inset-bottom, 0rem));
+    padding: var(--tp-s3);
+    gap: var(--tp-s2);
+  }
+  html[data-tel-premium] .pwb:not([data-offen]) .pwb-kurz li:not([data-ton=gefahr], [data-ton=warn]) { display: none; }
+  html[data-tel-premium] .pwb:not([data-offen]) .pwb-kurz:not(:has([data-ton=gefahr], [data-ton=warn])) { display: none; }
+  /* le zéro d'une matrice reste discret, mais lisible (3,2:1 avant) */
+  html[data-tel-premium] .tb-modul[data-design] .tb-cp .tb-spiegel > table td[data-null] { color: var(--tp-leise); }
+
   /* ---- 5 · NAVIGATION : fil d'Ariane, menu latéral, recherche ------------------------------- */
   html[data-tel-premium] body:not(:has(.maapp)) .nav-faden {
     gap: var(--tp-s1);

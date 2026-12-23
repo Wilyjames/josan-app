@@ -4585,7 +4585,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    ============================================================ */
 @media(max-width:640px){
   :root{
-    --fs-3xs:11px; --fs-xxs:11.5px; --fs-xs:12px; --fs-sm:13px; --fs-md:14px;
+    --fs-3xs:12px; --fs-xxs:12px; --fs-xs:12px; --fs-sm:13px; --fs-md:14px;
   }
   /* Confirmer / refuser une Schicht, signaler un problème, ouvrir une
      rubrique, appeler les secours : au moins 44 px de haut. */
