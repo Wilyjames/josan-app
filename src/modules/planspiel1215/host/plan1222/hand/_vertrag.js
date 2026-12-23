@@ -15,6 +15,7 @@
 //
 //    <HandUebernehmen aktionen={[AKTION…]} titel? simuliertAm={ISO} erwartetStunden?={heures gagnées selon la simulation} onNeuRechnen={() => …} onFertig={(ERGEBNIS) => …} onZu? />
 //    <HandGesten objekt={{ typ, id, name?, …champs connus }} onFertig? />
+//        ( weg? = { titel, grund } : der gewählte Weg und sein Grund, im Verlauf gemerkt )
 //
 //    await handPlan(aktionen, { simuliertAm })  → PLAN     (lit seulement ; n'écrit rien)
 //    await handAusfuehren(PLAN, { ja: true })   → ERGEBNIS (relit d'abord ; un pas dont l'état a changé ne part pas)
