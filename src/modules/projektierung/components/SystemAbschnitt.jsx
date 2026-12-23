@@ -82,7 +82,7 @@ export default function SystemAbschnitt({ plan, optionen: optionenRoh, setzen, g
                     {s.warngeber.nachAufstellregel != null && s.warngeber.nachAufstellregel !== s.warngeber.gesamt ? <>{" · "}{tt("nach Aufstellregel der DB")} {s.warngeber.nachAufstellregel}</> : null}</td></tr>
                 {s.einschaltstellen.map((e) => (
                   <tr key={`${e.seite}_${e.fahrweg || ""}`}><td>{tt("Einschaltstelle")} {tt(SEITE_WORT[e.seite])}{e.fahrweg ? ` · ${e.gleis || e.fahrweg}` : ""}</td><td className="r tnum b">1</td>
-                    <td className="fns">{e.km != null ? <>km {kmText(e.km)}</> : "—"}{e.entfernungZurZentraleM != null ? <>{" · "}{tt("bis zur Zentrale")} {Math.round(e.entfernungZurZentraleM)} m</> : null}</td></tr>))}
+                    <td className="fns">{e.km != null ? <>km {kmText(e.km)}</> : "—"}{e.entfernungZurZentraleM != null ? <>{" · "}{tt(e.entfernungHoechstens ? "bis zur Zentrale höchstens" : "bis zur Zentrale")} {Math.round(e.entfernungZurZentraleM)} m</> : null}</td></tr>))}
                 {s.handschalter > 0 && <tr><td>{tt("Handschalter")}</td><td className="r tnum b">{stueck(s.handschalter)}</td><td /></tr>}
                 {s.handschalter > 0 && <tr><td>{tt("Sicherungsposten mit Handschalter (ZFS)")}</td><td className="r tnum b">{stueck(s.handschalter)}</td><td className="fns">{tt("je Einschaltstelle ein Posten")}</td></tr>}
                 {b.einschaltArt === "technisch" && <tr><td>{tt("Zugdetektoren")}</td><td className="r tnum b">{stueck(s.detektoren)}</td><td className="fns">{s.detektor || tt("Zugdetektor nicht gewählt")}</td></tr>}

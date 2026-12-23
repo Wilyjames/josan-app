@@ -661,7 +661,7 @@ export function stueckliste(blatt, profilWahl, optionen = {}) {
     const entfernungM = zentraleKm != null && istZahl(s.beginnKm) ? Math.abs(meter(s.beginnKm) - meter(zentraleKm))
       : istZahl(s.annaeherungsstreckeM) && istZahl(blatt.ausdehnungM) ? s.annaeherungsstreckeM + blatt.ausdehnungM : null;
     return {
-      seite, gleis: s.gleis ?? null, km: s.beginnKm ?? null, art: blatt.einschaltArt, entfernungZurZentraleM: entfernungM,
+      seite, gleis: s.gleis ?? null, km: s.beginnKm ?? null, art: blatt.einschaltArt, entfernungZurZentraleM: entfernungM, ...(zentraleKm == null && entfernungM != null ? { entfernungHoechstens: true } : {}),
       detektoren: technisch ? jeEin : 0, handschalter: technisch ? 0 : 1,
     };
   });

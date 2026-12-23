@@ -663,7 +663,7 @@ export function warnsystemSeiten(ctx, messen) {
         wg.nachAufstellregel != null && wg.nachAufstellregel !== wg.gesamt ? `${W.S_AUFSTELLREGEL} ${wg.nachAufstellregel}` : null,
       ].filter(Boolean).join(" · ")],
       ...(s.einschaltstellen || []).map((e) => [`${W.S_EINSCHALTSTELLE} ${e.seite === "links" ? W.LINKS : W.RECHTS}`, "1", [
-        e.km != null ? `km ${kmText(e.km)}` : null, e.entfernungZurZentraleM != null ? `${W.S_BIS_ZENTRALE} ${Math.round(e.entfernungZurZentraleM)} m` : null,
+        e.km != null ? `km ${kmText(e.km)}` : null, e.entfernungZurZentraleM != null ? `${W.S_BIS_ZENTRALE}${e.entfernungHoechstens ? " höchstens" : ""} ${Math.round(e.entfernungZurZentraleM)} m` : null,
       ].filter(Boolean).join(" · ")]),
       s.handschalter > 0 ? [W.S_HANDSCHALTER, zahl(s.handschalter), ""] : null,
       technisch ? [W.S_DETEKTOREN, zahl(s.detektoren), s.detektor || W.S_DETEKTOR_OFFEN] : null,

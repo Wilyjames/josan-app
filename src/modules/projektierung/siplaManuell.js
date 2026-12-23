@@ -396,9 +396,15 @@ export function gleisDoppeln(formular, index) {
   const kopie = { ...JSON.parse(JSON.stringify(zeilen[index])), name: "" };
   return { ...formular, gleise: [...zeilen.slice(0, index + 1), kopie, ...zeilen.slice(index + 1)] };
 }
+/** Les pas d'un chemin. Les textes du Vordruck portent un point dans leur NOM (« texte.2.14 », « abschnitt3.3.4 ») :
+ *  coupé au point, ce champ s'affichait vide et la saisie se perdait (23.12.2026). */
+export function pfadTeile(pfad) {
+  const m = /^(texte|abschnitt3)\.(\d+\.\d+)$/.exec(String(pfad));
+  return m ? [m[1], m[2]] : String(pfad).split(".");
+}
 /** Pose une valeur à un chemin (« gleise.1.unter.asa ») sans toucher l'original. */
 export function feldSetzen(formular, pfad, wert) {
-  const teile = String(pfad).split(".");
+  const teile = pfadTeile(pfad);
   const kopie = (ziel, i) => {
     const s = Array.isArray(ziel) ? Number(teile[i]) : teile[i];
     const neu = Array.isArray(ziel) ? [...ziel] : { ...(ziel || {}) };

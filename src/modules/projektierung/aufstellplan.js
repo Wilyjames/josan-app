@@ -240,7 +240,7 @@ export function blattAufstellplan(blatt, angaben = {}, kontext = {}) {
       return { geraet: x.kennung, nr: x.nr, entfernungM: d, status };
     });
     // Un relais par appareil hors portée directe : le km du relais ne se devine pas.
-    funk = { reichweiteM: reichweite, repeaterFaktor: faktor, strecken, repeater: strecken.filter((x) => x.status === "repeater").length, weitesteM: Math.max(0, ...strecken.map((x) => x.entfernungM || 0)) };
+    funk = { reichweiteM: reichweite, repeaterFaktor: faktor, strecken, repeater: strecken.filter((x) => x.status === "repeater").length, weitesteM: strecken.some((x) => x.entfernungM == null) ? null : Math.max(0, ...strecken.map((x) => x.entfernungM)) };   // 23.12. : une distance inconnue ne fait pas « 0 m »
   }
 
   // ── Nombre d'appareils contre le profil ──
