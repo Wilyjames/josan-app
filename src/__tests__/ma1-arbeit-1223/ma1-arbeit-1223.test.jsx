@@ -15,6 +15,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import MaHeute from "../../modules/ma-design/MaHeute.jsx";
 import { heuteSeed } from "../../modules/ma-design/vorschau/heuteSeed.js";
 import { tagesStand, anwesenZeile, anwesenDerSchicht, anwesenMerken, anwesenGemerkt, absageOffen } from "../../modules/maHeute/tagesStand.js";
+import { nachtLaeuft, laeuftWort } from "../../modules/maDesign2/plan/vorbei.js"; import { praesenz } from "../../modules/maDesign2/plan/planGesten.js";
 import { offeneAndereWochen } from "../../modules/maDesign2/plan/andereWochen.js";
 import { abgelehnteSchichten } from "../../lib/smart/lageMitarbeiter.js";
 import { beifahrerMitarbeiter, BEIFAHRER_TEXT } from "../../lib/smart/beifahrerMitarbeiter.js";
@@ -149,5 +150,22 @@ describe("⑨ un Mitarbeiter ne demande pas la liste du bureau (bautagebuch_list
   it("droits jamais chargés chez lui : refusé sans appel, donc sans 403 ; le bureau demande comme avant", async () => {
     expect(await frage({ drole: "mitarbeiter", maId: "a" })).toEqual(["42501", 0]);
     expect(await frage({ drole: "einsatzleiter" })).toEqual(["gelesen", 1]); expect(await frage(null)).toEqual(["gelesen", 1]);
+  });
+});
+
+describe("⑪ ⑫ la nuit après minuit, et « Feierabend » refusé alors que « Vor Ort » est affiché", () => {
+  const W = { monday: "2026-12-21T00:00:00.000Z" }, e = { id: "x", tag: 2, uhrzeit: "22:00-06:00", von: "22:00", bis: "06:00", wirk: { zaehlt: true } };
+  it("⑪ jeudi 01:30, la Nachtschicht de mercredi « läuft » ; jeudi 08:00 non ; mercredi 22:30, c'est « heute »", () => {
+    expect(nachtLaeuft(e, W, new Date(2026, 11, 24, 1, 30))).toBe(true); expect(nachtLaeuft(e, W, new Date(2026, 11, 24, 8, 0))).toBe(false);
+    expect(nachtLaeuft(e, W, new Date(2026, 11, 23, 22, 30))).toBe(false);
+    expect(laeuftWort("bestätigt", true)).toBe("läuft · bestätigt"); expect(laeuftWort("bestätigt", false)).toBe("bestätigt"); expect(laeuftWort("offen", true)).toBe("offen");
+  });
+  it("⑫ le geste qui manque est dit ; sans « Vor Ort » à l'écran, la phrase d'avant ; rien d'autre n'est écrit au serveur", async () => {
+    const lauf = async (anw) => { const worte = [], rufe = [];
+      await praesenz({ e: { ...e, baustelle: "Baustelle Nord", block: 0, pi: 0 }, s: "feierabend", week: { ...W, tag: "21.12-27.12.26" }, me: { id: "a" }, name: "Anna Probe", mutiereAnwesen: async () => {}, toast: (t) => worte.push(t), anw,
+        statusMelden: async (x) => { rufe.push(x.status); return { ok: false, fehler: "Bitte zuerst „vor Ort“ melden." }; } });
+      return [worte.join(), rufe]; };
+    expect((await lauf({ st: "vorort", ts: "2026-12-23T21:00:00.000Z", von: "sakra" }))).toEqual(["„Vor Ort“ hat dein Team gemeldet. Tippe bitte einmal selbst auf „Vor Ort“, danach auf „Feierabend“.", ["feierabend"]]);
+    expect((await lauf(null))[0]).toBe("Bitte zuerst „vor Ort“ melden.");
   });
 });

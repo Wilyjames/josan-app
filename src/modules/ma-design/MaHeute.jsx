@@ -93,10 +93,7 @@ function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null, anwes
   if (ci) {
     const p = puenktlichkeitInfo(ci.stufe);
     return <span className="mx-btn here" data-anker="heute.checkin.ok" role="status"><Ic n="check" />{tt("Vor Ort seit")} {uhr(ci.am)} · {tt(p.label)}</span>;
-  }
-  // MA-1 (23.12) : « Vor Ort » ou « Feierabend » dit au Plan vaut ici aussi — Heute ne redemande pas « Ich bin vor Ort ».
-  const st = tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || "", maId: (me && me.id) || "" }) });
-  if (st && st.st !== "unterwegs") return <span className="mx-btn here" data-anker="heute.checkin.plan" role="status"><Ic n="check" />{tt(st.st === "feierabend" ? "Feierabend" : "Vor Ort seit")} {uhr(st.ts)}</span>;
+  } const st = tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || "", maId: (me && me.id) || "" }) }); if (st && st.st !== "unterwegs") return <span className="mx-btn here" data-anker="heute.checkin.plan" role="status"><Ic n="check" />{tt(st.st === "feierabend" ? "Feierabend" : "Vor Ort seit")} {uhr(st.ts)}</span>;   /* MA-1 (23.12) : « Vor Ort » ou « Feierabend » dit au Plan vaut ici aussi — Heute ne redemande pas « Ich bin vor Ort ». */
   // viewAs (A 16:11Z) : en lecture seule, le geste est ABSENT, pas grisé (même règle que Team et Profil).
   // 11.11.2026 · zéro rouge : une Schicht d'HIER finie (vortag) garde le bouton grisé avec son motif — le refus se lit, il ne disparaît pas.
   if (nurLesen || (phase === "nach" && !schicht.vortag)) return null;

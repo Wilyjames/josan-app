@@ -1,11 +1,12 @@
 // MA-1 · 23.12.2026 — die Personen des Mitarbeiter-Rundgangs, auf der ERFUNDENEN Woche von woche.mjs (kein echter Name, kein echter Betrag).
 //  heute : Schicht heute, noch nicht bestätigt · dabei : Schicht heute, bestätigt, Mitfahrer, Unterkunft · frei : keine Schicht diese Woche
 //  ersatz : eben als Ersatz eingeplant (Freitag), Glocke dazu · geaendert : bestätigte Schicht am Donnerstag, danach neue Uhrzeit
+//  sakra : Teamleiter dieser Schicht
 //  nacht : Nachtschicht mit Unterkunft · fahrer : eigenes Fahrzeug, Tankbeleg fehlt · neu : ein ganz neues Konto ohne irgendwelche Daten
 import { MONTAG, NEUE } from "../planspiel-abnahme-1222/woche.mjs"; import { KONTEN } from "../r33/boot-bank/welt.mjs";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js"; import { wKey } from "../../src/modules/bestaetigung/logic.js";
 export const NEULING = { id: "pa-ma-neu", name: "Nele Neuling", start: "", tel: "", pin: "0000", setupOk: true, sprache: "de" };
-export const WER = { heute: NEUE[6].id, dabei: NEUE[1].id, frei: NEUE[10].id, nacht: NEUE[4].id, fahrer: "joris-fernbach", ersatz: NEUE[11].id, geaendert: NEUE[2].id, neu: NEULING.id };
+export const WER = { heute: NEUE[6].id, dabei: NEUE[1].id, frei: NEUE[10].id, nacht: NEUE[4].id, fahrer: "joris-fernbach", ersatz: NEUE[11].id, geaendert: NEUE[2].id, neu: NEULING.id, sakra: "enno-sandmark" };
 Object.values(WER).forEach((person, i) => { if (!KONTEN.some((k) => k.person === person)) KONTEN.push({ id: `00000000-0000-4000-8000-00000000a1${10 + i}`, email: `ma1-${person}@bank.test`, rolle: "Mitarbeiter", drole: "mitarbeiter", role: "mitarbeiter", person }); });
 export const ma1Welt = async (db) => {
   await db.query("select set_config('request.jwt.claims', '', false)");
