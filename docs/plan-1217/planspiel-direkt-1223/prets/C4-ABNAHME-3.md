@@ -654,3 +654,11 @@ Einsatzleitung et Verwaltung à 1440, plan seul, Ketten seules, Stammdaten seule
 
 « Bus 5 Panne: gemeldet » : absente chez l'Einsatzleitung déjà avec h97b, pas à cause de ce lot. À demander si c'est voulu.
 Non fait : Mitarbeiter, Steuerung, Leitwerk, clés éteintes, Lage après les corrections de S5.
+
+### Navigation contre la production (22:55) : BON pour les mots et l'ordre
+47221c09c94, clés H96 plus `zwilling:nach_planspiel_1223` et `josan:zwilling_eins_1223`, contre 3e990376b56.
+- Quinze profils du bureau, 1440 et 360 : menu, tiroir, onglets, barre du bas identiques mot pour mot. Mitarbeiter à 360 : barre identique.
+- Chaque entrée ouverte à 1440 : aucun écran fermé ou vide.
+- Six entrées arrivent sur un autre sous-écran : Administrator (Controlling, Qualitätsmanagement, Fuhrpark), Geschäftsführung, Teamleiter, QM (Koordination). Pas jugé : essai strict en cours.
+- Non fait : clés éteintes (en cours) ; les 27 clés allumées à 20:40.
+Outils : `navigation-gleich.mjs`, `menue-zahlen.mjs`.

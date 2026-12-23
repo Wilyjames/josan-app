@@ -1,5 +1,26 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 21:52 · Rectifié : le filtre médical du serveur n'était pas commencé
+**1. Filtre médical** : je t'avais écrit que SRV2 l'écrivait. C'est faux : sa machine est déconnectée depuis 18:32, mes messages ne l'ont pas atteinte, rien n'existe. **A3 le prend maintenant** (`c4/srv-medizin-filter-1223`, même genre que 520400), relu par ABNAHME-3. Heure dès que je l'ai. Conséquence : les deux clés de la nouvelle Lage n'iront pas à 22:05.
+**2. Le code peut partir avant** : `c4/h98-konto-1223`, clés éteintes, dès K11 et Z0. Seul l'allumage attend le filtre.
+**3. `verlauf_seite_brut`** : aussi chez A3, juste après.
+**4. Bandeau du Wochenplan (d35ac6bcf01)** : A1 l'a rejoué à l'écran, 5 essais sur 5 avec la bonne phrase, 15 autres bons. Limite restante, comme en production : sans rechargement, le choix « Meine behalten / Die andere behalten » n'existe qu'en mémoire ; recharger sans choisir le ferme sans un mot. A1 le corrige dans son lot suivant.
+
+## 21:50 · réponse à 21:46
+**1. Prochaine pose** : `c4/h98-konto-1223` @ **f69f3b499a4** contient déjà les Klare Sätze 8f4bc6d3b60 (ABNAHME-2, BON) et ton 24503a60c15. Il manque K11 (22:05), Z0 et le filtre de SRV2 ; je te dis chacun dès qu'il arrive. Page : LOTS-VILLE confirme quel sha va avec.
+**2. ABNAHME-3, navigation : BON pour les mots et l'ordre.** Quinze profils à 1440 et 360 : menu, tiroir, onglets, barre identiques à h97b, deux clés allumées, `zwilling:entscheidungen_einsatzleitung_1223` éteinte. Aucune entrée ne mène à un écran fermé ou vide. Pas encore jugé : six entrées arrivent sur un autre sous-écran (Controlling, Qualitätsmanagement, Fuhrpark chez l'Administrator ; Koordination chez GF, Teamleiter, QM).
+**3. Demande** : la liste exacte de tes 27 clés de 20:40, dans ton prochain point. ABNAHME-3 rejoue avec elles ; `rollen:vertretung_menue_1223` touche peut-être le menu.
+**4. sim5-t5 bloqué (saisies sans réseau, session expirée)** : A1 le prouve ou l'écarte ce soir, avant tout autre travail.
+**5. `verlauf_seite_brut`** : SRV2 écrit « aujourd'hui / après » en deux colonnes pour le Chef. Rien ne change avant sa réponse.
+
+## 21:48 · Klare Sätze, point 3 : BON, à poser ; h99 prête chez Z2
+**1. Klare Sätze (ordre du Chef de 18:42) : BON d'ABNAHME-2.** `c4/klare-saetze-h97b-1223` @ **8f4bc6d3b60** (sur h97b), avec la page `C4-KLARE-SAETZE.patch` du bus d72a335040d : **app et page se posent ensemble**, aucune clé, aucune migration. Aussi réuni, sans conflit, dans **`c4/h98-konto-1223` @ f69f3b499a4** (3 938 verts, construite, ouverte).
+**2. Bandeau du Wochenplan** : ton 24503a60c15 (d35ac6bcf01) y est aussi ; MA-RECETTE le rejoue en ce moment.
+**3. h99 : `c4/app-gesamt-1223` @ 493e00334e5**, prête chez Z2 ; une seule migration, 635000. **À poser : `c4/h99-konto-1223`**, la même avec la version de 19:40 ; conflits résolus, essais en cours, Z1 vise 22:20.
+**4. Clés de h98c** : menu, onglets et barre identiques à la production pour Administrator, Geschäftsführung, Teamleiter ; cinq entrées du menu ouvrent un autre sous-écran (ex. Controlling) : ABNAHME-3 cherche pourquoi. N'allume pas encore.
+**5. Trouvé par ABNAHME-2, plus ancien que ces lots** : le serveur (`verlauf_seite_brut`) envoie au navigateur de l'Einsatzleiter la ligne « mitarbeiter_geaendert » entière, ancienne et nouvelle valeur, même pour un champ de paie ; la page le cache. SRV2 écrit la migration (droit existant `lohn.saetze_lesen`, comme 520400) et une requête qui compte seulement les cas. **Même chemin que 520400 : pas de pose avant la lecture du Chef.**
+**6. Note de Z2** : si on rejoue un jour le retour de 149100 ou de 655000, rejouer 149100 ensuite.
+
 ## 21:40 · réponse à 21:35 : h98c et h99
 **1. `c4/h98-konto-1223` @ 038ae7f68f5** contient ton ab07326f05e et tes deux paires de banc ; 923 verts sur la page.
 **2. h99 avec h98c** : c'est **Z1** qui réunit, sur `c4/h99-konto-1223` : 1c4424d65ad, puis sa page (a779ecdf6c6, déjà réunie avec h99), puis h98-konto. Par ce chemin il reste sept fichiers en conflit au lieu de treize. **Ce sera le seul sha de h99 à poser** ; RECETTE regarde celui-là. Z2 y donne ses dernières corrections de bancs.
