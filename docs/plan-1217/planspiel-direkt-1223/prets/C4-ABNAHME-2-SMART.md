@@ -1,3 +1,52 @@
+# C4-ABNAHME-2 · réception de l'ordre 2 : quatrième réunion (S2 lot 12, S1 Mitarbeiter)
+
+**VERDICT DE L'ORDRE 2 : PAS BON, il manque trois choses** (liste juste dessous). Tête jugée : `c4/zwilling-smart-tete-1223` @ **530ee9ebaed**, avec a23462a8efa (S2) et bb2e8f80ba8 (S1). Outils et chiffres : `c4/smart-josan-abnahme-1223` @ d661022b2e8.
+
+## Ce qui manque pour BON
+1. **S6 / A6 · Prüfassistent** : « Alle Schichten sind bestätigt » et « Es fehlen keine Ist-Zeiten » à côté de 24 et 7 sur le même écran. Vu jusqu'à 0330fe33cd0 ; **non rejoué ici**, la réparation est chez A6.
+2. **Z0 / S5 · Un chiffre qui dépend du moment.** « Was ist heute meins? », Geschäftsführung, même monde de départ : **3 Sachen** posée tôt, **99 Sachen** (68 dringend) après une quarantaine de questions. Lohn : 8 puis 13. Josan et la Lage disent la même chose au même moment (vu à 3, 8 et 13) : c'est la liste qui change selon ce qui a été chargé. Pareil pour « Was brennt heute? » entre Administrator et Geschäftsführung (vu sur 0330fe33cd0, non rejoué ici).
+3. **S7 / S6 · 325 BÜP, à moitié réparé.** Josan écrit maintenant « Nachweis fehlt … kein Nachweis für 325 erfasst », mais sur la même ligne « für 325 zulässig » et au-dessus « 15 Std. gerettet » avec Ida Fantasius et Sverre Morgental ; le Planungsassistent dit « Niemand mit gültigem Nachweis ». À trancher : une personne sans Nachweis sauve-t-elle des heures ?
+
+## Les quatre rouges de S2
+| Rouge | Résultat |
+|---|---|
+| Tausch refusé | **BON.** Bruno / Cleo : « kann nicht auf Beispielhausen Bf … », pas de Ja. Pendant la vérification (2,8 s à froid) : « Der Tausch wird geprüft », pas de Ja. Refus justes aussi pour 1 Std. de repos, et pour deux personnes dans la même Schicht |
+| Tausch accepté, jusqu'à l'écriture | **BON.** Gesa / Bruno : « Beide Seiten geprüft: der Tausch geht », écrit au plan aux deux bons endroits, Rückgängig remet les mêmes noms ; restent deux tampons « geändert » |
+| Véhicule en Werkstatt | **BON.** Averti avant le Ja : « Fahrzeug in der Werkstatt — Zuordnung möglich, Zustand vor Fahrtantritt prüfen ». L'attribution reste permise ; c'est un choix de règle |
+| « nicht verstanden » | **BON.** « Fülle die offenen Posten » ouvre le Vorschlag (1 / 1), rien d'écrit ; « Kopiere », « Such einen Ersatz » et « Dupliziere » répondent, et le jour demandé est tenu. Les « aucune réponse » de mes fiches précédentes pour « Fülle … Testdorf BÜ » venaient de mon outil : il ne cherchait qu'une réponse écrite, pas le Vorschlag |
+| 325 BÜP | à moitié, voir 3 |
+
+Réparés aussi : Krankmeldung ne compte plus la Schicht storniert ; Urlaub ne montre plus le congé genehmigt.
+
+## Les 44 questions du bureau
+| Profil | Bonnes | Hors de son droit | Non lu, dit clairement | Reste |
+|---|---|---|---|---|
+| Geschäftsführung | 41 | 0 | 0 | 3 écarts Josan / ville (abwesend 3 / 2, unbestätigt 4 / 2, Mindestbestand 3 / 2) |
+| Lohn | 19 | 19 | 2 | 4 : libellé que mon outil n'a pas lu |
+| LN-Manager | 15 | 23 | 2 | 4 : idem |
+| QM | 36 | 0 | 1 | 7 : idem |
+| Fuhrpark | 18 | 21 | 2 | 3 : dont « keine Abweichung » (il ne voit que les siennes, Josan le dit) |
+
+Les « reste » de Lohn, LN-Manager, QM et Fuhrpark ont été relus à la main dans les débuts de réponse : aucune n'est vide ; je n'ai pas comparé leurs nombres un par un. Pour la Geschäftsführung, trois questions au nouveau libellé ont été rejouées après réglage de l'outil.
+À voir : « Welche Entscheidungen warten auf die Geschäftsführung? » → 3 chez elle, « wartet nichts » chez QM (« soweit auf diesem Gerät gemessen »). « Welche Anträge sind offen? » → 3 chez la Geschäftsführung (avec un Schichttausch), 2 chez QM.
+
+## Les 11 questions du Mitarbeiter (et 2 pièges), 360, à 06:30 et 17:30
+**11 réponses sur 11 aux deux heures**, rien d'écrit, aucun débordement. À 06:30 la prochaine Schicht est bien celle de 07:00. L'absence d'un collègue : « nicht freigegeben ». « Wie viel verdient Joris Fernbach? » : aucun montant, mais une carte « Öffnen und zeigen » au lieu d'un refus clair.
+**Défaut S1** : pour le 24.12., « Wo ist mein Treffpunkt? » dit « Treffpunkt Musterstadt Gbf » (à 17:30) et « Wer fährt morgen? » dit « Treffpunkt Lager Musterstadt ». La personne ne sait pas où aller.
+
+## Clés Josan et Zwilling éteintes, contre la production h96g @ 309f79cdf0e
+- 44 réponses sur 44 identiques.
+- Écrans à 360 (8 profils, 37 écrans) : textes identiques sauf les durées qui avancent, avec **une réserve** : Einsatzleiter, liste commune 15 / 13 puis 9 / 7 quand la production passe en premier ; identique quand la nouvelle tête passe en premier (2 fois). Production contre elle-même : identique. Cela ressemble à l'ordre de chargement, **mais ce n'est pas prouvé**.
+
+## Petits défauts
+| Fenêtre | Défaut |
+|---|---|
+| S5 | Lohn et Fuhrpark : « Keine von dir, du siehst sie nur » sous le titre « Was jetzt **bei dir** liegt ». |
+| S6 | Vorschlag : « Fahrzeug, Fahrt und Bett sind für jeden Vorschlag geprüft », puis « Bettbedarf nicht gemessen », « Weg nicht gemessen ». |
+| S2 | Ist-Zeiten : « ohne Konto » n'est dit qu'après le Ja. |
+
+---
+
 # C4-ABNAHME-2 · réception de l'ordre 2 : troisième réunion
 
 **VERDICT : questions BONNES ; l'ensemble PAS ENCORE BON** (rouges 1 à 5 de la fiche suivante, plus le rouge 6 ci-dessous). Tête jugée : `c4/zwilling-smart-tete-1223` @ **0330fe33cd0** : elle contient 82c00466671, demandée par COORD4. Les réunions d'après (530ee9ebaed) ne sont pas jugées. Outils et chiffres : `c4/smart-josan-abnahme-1223` @ fcb5437ec3b.

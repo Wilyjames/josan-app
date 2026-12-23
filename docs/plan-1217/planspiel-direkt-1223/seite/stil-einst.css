@@ -26,7 +26,7 @@
 .efam{display:block;width:100%;text-align:left;border-radius:var(--r1);padding:0 4px;margin:0 -4px}
 .efam[aria-expanded="true"]{background:var(--p3)}
 .efam:focus-visible{outline:2px solid var(--mode);outline-offset:2px}
-.efd{border-top:0;border-left:2px solid #2b4054;margin:2px 0 8px 6px;padding:2px 0 6px 12px}
+.efd{border-top:0;border-left:2px solid var(--haar);margin:2px 0 8px 6px;padding:2px 0 6px 12px}
 
 .etab.e2 .eth,.etab.e2 .etr{grid-template-columns:1fr auto}
 .ez-b3{background:var(--p2)}

@@ -1,6 +1,6 @@
 /* ---- Kosten, Grenze, Anfahrt und Stunden (kosten.js, anfahrt.js, stunden.js, teile/b9-sim.js) ---- */
 /* das Urteil einer Grenze oder eines Budgets: immer Wort + Betrag, nie nur Farbe */
-.grz{display:block;margin-top:8px;padding:8px 11px;border-radius:var(--r1);border:1px solid var(--haar);background:color-mix(in srgb,currentColor 8%,transparent);font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
+.grz{display:block;margin-top:8px;padding:8px 11px;border-radius:var(--r1);border:1px solid var(--haar);background:var(--p2);font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
 .grz.gr{color:var(--mint)}.grz.ge{color:var(--gelb)}.grz.ro{color:var(--rot)}
 .kleinp .grz{font-size:12.5px;padding:6px 10px}
 .wahl .grz{border:0;background:none;padding:0;margin-top:5px;font-size:12.5px}
@@ -18,7 +18,7 @@
 .stk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.stk span{font-size:12.5px;color:var(--txt2)}.stk b{font-size:14px;font-weight:600;color:var(--txt);font-variant-numeric:tabular-nums}
 .stk b.ge,.stw b.ge{color:var(--gelb)}.stk b.ro{color:var(--rot)}.stk b.gr{color:var(--mint)}
 .stw{padding:8px 0;border-top:1px solid var(--haar)}.stw>.anfq{margin-top:5px}.stw>p{margin:0 0 3px;font-size:12.5px;color:var(--txt);line-height:1.4}.stw>p .pkt{display:inline-block;margin-right:7px}.stw>p small{color:var(--txt2);font-size:12.5px;margin-left:7px;white-space:nowrap}
-.sts{border-top:2px solid rgba(120,160,190,.34)}.sts>p{font-weight:600}
+.sts{border-top:2px solid var(--haar)}.sts>p{font-weight:600}
 .anfq{display:block;color:var(--txt2);font-size:12.5px;line-height:1.4;margin-top:3px}
 /* die Tabelle der Ankunft: eine Zeile je Ersatz, drei Zeiten nebeneinander */
 .anft{margin-top:12px}.anft>h4,.strt+h4,.bal3l+h4{margin:0 0 2px;font-size:14px;font-weight:600;color:var(--txt)}

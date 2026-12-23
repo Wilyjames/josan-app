@@ -1,7 +1,7 @@
 /* Machbarkeit (nehmen.js): Zusage, Machbarkeit und Abfahrt stehen nebeneinander, die Stunden darunter.
    Farben wie überall: mint = erfüllt oder gesichert · gelb = offen oder angefragt · rot = fehlt, gescheitert, gesperrt · lila = Annahme (Probe) */
 .mz3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.mz{border:1px solid var(--t);border-radius:var(--r2);padding:9px 11px;background:rgba(10,22,36,.55);min-width:0}
+.mz{border:1px solid var(--t);border-radius:var(--r2);padding:9px 11px;background:var(--p2);min-width:0}
 .mz small{display:block;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--txt2)}
 .mz b{display:block;font-size:15px;line-height:1.2;color:var(--t);font-weight:640;margin:2px 0;overflow-wrap:anywhere}
 .mz span{display:block;font-size:12.5px;line-height:1.35;color:var(--txt);overflow-wrap:anywhere}
@@ -9,8 +9,8 @@
 .kz4.vier .kz{min-width:0;padding:8px 9px}.kz4.vier .kz b{font-size:15px}.kz4.vier .kz small{display:block;font-size:12.5px;line-height:1.3;overflow-wrap:anywhere}
 .mbs{display:inline-block;margin:0 6px 2px 0;padding:1px 8px;border-radius:99px;border:1px solid var(--t);color:var(--t);font-size:12.5px;font-style:normal;font-weight:500;white-space:nowrap}
 .mbz small b{color:#ffcf80;font-weight:600}
-.mb.f{border-color:var(--haar);color:#ff8974;background:rgba(255,137,116,.12)}
-.sperre.frei{border-color:var(--haar);background:rgba(97,235,197,.1)}.sperre.frei .ico{color:#61ebc5}
+.mb.f{border-color:var(--haar);color:#ff8974;background:var(--p2)}
+.sperre.frei{border-color:var(--haar);background:var(--p2)}.sperre.frei .ico{color:#61ebc5}
 .paar.eng.eins{grid-template-columns:minmax(0,1fr)}
 .wahl p.mbzl{margin-top:6px}.wahl p.mbzl .mb{margin-bottom:2px}
 .kzeile{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--haar)}.kzeile:first-of-type{border-top:0}
