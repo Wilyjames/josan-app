@@ -24,8 +24,8 @@ export function zurKarte(wurzel, karte, { fenster = globalThis.window, frist = F
     const t = Date.now(); if (!wurzel.isConnected || t - t0 > frist || (zuletzt && t - zuletzt > ruhe)) { halt(); return; }
     const el = suche(wurzel, ids); if (!el) return;
     for (let d = el.closest("details:not([open])"); d; d = d.parentElement && d.parentElement.closest("details:not([open])")) d.open = true;
-    const r = el.getBoundingClientRect(), h = fenster.innerHeight; if (zuletzt && r.top >= 0 && r.bottom <= h) return;
-    zuletzt = t; const f = flaecheVon(el); if (f) hoeheSetzen(f, Math.max(0, f.scrollTop + r.top - Math.max(0, (h - r.height) / 2)));
+    const rolle = el.closest(".zn-rolle"), b = rolle ? rolle.getBoundingClientRect() : { top: 0, bottom: fenster.innerHeight }, oben = Math.max(0, b.top), h = Math.min(fenster.innerHeight, b.bottom) - oben, r = el.getBoundingClientRect(); if (zuletzt && r.top >= oben && r.bottom <= oben + h) return;   // la liste roule dans son cadre : c'est là que la carte doit se voir
+    zuletzt = t; const f = flaecheVon(el); if (f) hoeheSetzen(f, Math.max(0, f.scrollTop + r.top - oben - Math.max(0, (h - r.height) / 2)));
   };
   for (const g of GESTEN) fenster.addEventListener(g, halt, { capture: true, passive: true });
   uhr = fenster.setInterval(schritt, 120); return halt;

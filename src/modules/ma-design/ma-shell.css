@@ -330,15 +330,14 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 /* Plan : « Du hast abgesagt … » est une phrase, pas un chiffre ; la règle générale .r (nombres à droite) la collait au bord droit (23.12.) */
 .maapp.maapp .mx-fg-s.r{text-align:start}
 /* petits téléphones (moins de 384, puis 320 à 352) : deux colonnes au lieu de quatre, mots entiers */
-/* le prénom entier dans la tête, aussi quand le bouton « Antrag stellen » prend la place (23.12.) */
 @media (max-width: 40rem) {
-  html[data-tel-premium] .maapp.maapp.maapp .mx-top :is(.ef-ma-gruss-t, .ef-gruss-name) { white-space: normal; overflow: visible; }
   html[data-tel-premium] .maapp.maapp .mx-sc .mx-pc { white-space: normal; }
 }
 @media (max-width: 24rem) {
   html[data-tel-premium] .maapp.maapp .mx-tkst:has(> span:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--tp-s2); }
 }
 @media (max-width: 22rem) {
+  html[data-tel-premium] .maapp.maapp.maapp .mx-top:has(.mx-einr) :is(.ef-ma-gruss-t, .ef-gruss-name) { white-space: normal; overflow: visible; }
   html[data-tel-premium] .maapp .mx-lage-h > small { letter-spacing: 0; text-transform: none; }
   html[data-tel-premium] .maapp .kfs .kfs-motiv.kfs-motiv { padding-inline: var(--tp-s1); }
   html[data-tel-premium] .maapp.maapp.maapp .mx-week { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--tp-s1); padding-inline: var(--tp-s3); }
