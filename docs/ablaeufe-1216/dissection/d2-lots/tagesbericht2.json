@@ -3956,10 +3956,10 @@
   {
    "id": "tagesbericht.zielbezugSetzen",
    "titre_de": "Bezug zu Ziel und Hindernis einer Tagesaufgabe setzen",
-   "fichier_ligne": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:150",
+   "fichier_ligne": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:46",
    "appels": [],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/ZielBezugWahl.jsx:153",
+    "src/modules/tagesbericht/components/ZielBezugWahl.jsx:49",
     "src/modules/tagesbericht/repository.js:668"
    ],
    "schreibt_in_lot": [
@@ -3981,7 +3981,7 @@
    "signaux": [
     {
      "type": "texte",
-     "ou": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:156",
+     "ou": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:52",
      "quoi": "« Gespeichert »",
      "devrait": false
     }
@@ -3989,7 +3989,7 @@
    "ereignis": {
     "art": "geste",
     "was": "une tâche du jour reçoit un texte",
-    "erkannt": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:161"
+    "erkannt": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:57"
    },
    "signal_aus": "compte de Bezüge dans la jauge GF (par fonction)",
    "auto": {
@@ -4009,7 +4009,7 @@
    "stufen": {
     "1": {
      "tut": "la personne choisit",
-     "pfad": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:167"
+     "pfad": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:63"
     },
     "ref": "keiner",
     "regler": "aucun"

@@ -3761,7 +3761,7 @@
    "titel_de": "Abgelehnte Schicht nachträglich bestätigen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « ↺ Ablehnung korrigieren → ✓ Doch bestätigen » — AblehnungKorrigieren src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:216 (monté dans UnbestaetigtBoard.jsx:795 et DurchfuehrungBoard.jsx:538)",
+    "was": "clic · « ↺ Ablehnung korrigieren → ✓ Doch bestätigen » — AblehnungKorrigieren src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:34 (monté dans UnbestaetigtBoard.jsx:795 et DurchfuehrungBoard.jsx:538)",
     "beleg": "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:63",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -16854,7 +16854,7 @@
     "« Später » ne laisse aucune trace : la reprise est perdue — poser une cloche persistante ou une file serveur."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
+    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
     "kette": "hérite du départ (StammdatenSchirm), sans niveau"
    },
    "paie": false,
@@ -16919,7 +16919,7 @@
     "dokumentPruefen n'a aucun niveau : brancher autopilotDarf('verw',3/4) sur les pièces sans écart."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)\",\"src/lib/autopilot/autopilot.js:57 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwillin…",
+    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)\",\"src/lib/autopilot/autopilot.js:57 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwillin…",
     "kette": "propre (domaine verw) pour chaque pas ; seul le pas « anfordern » lit le niveau ; la suite chez le MA (dépôt) n'a pas de niveau"
    },
    "paie": false,
@@ -17020,7 +17020,7 @@
     "Aucun niveau n'est lu sur ces gestes (Regler ohne Wirkung)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
+    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
     "kette": "rien ne le démarre (pflege manuelle) ; la règle changée agit sur maPlanbar sans signal"
    },
    "paie": false,
@@ -17210,7 +17210,7 @@
     "Retirer une fonction ne prévient pas l'Einsatzleitung des Schichten déjà posées."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
+    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
     "kette": "propre (domaine verw), non lu"
    },
    "paie": false,
@@ -17347,7 +17347,7 @@
     "Le 🗑 médical reste visible sans droit (VB:2634)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
+    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
     "kette": "rien ne le démarre (manuel voulu)"
    },
    "paie": false,
@@ -17563,7 +17563,7 @@
     "La saisie n'enchaîne pas le contrôle : brancher dokumentPruefen proposé juste après dokumentSpeichern."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
+    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
     "kette": "propre (domaine verw), non lu"
    },
    "paie": false,
@@ -17612,7 +17612,7 @@
     "Aucun niveau lu ; la signature et son rappel sont hors lot."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
+    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
     "kette": "la suite (signature) appartient au MA, sans niveau"
    },
    "paie": false,
@@ -17730,7 +17730,7 @@
     "Sous-seuil sans signal ni proposition de commande"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
+    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
     "kette": "propre (domaine res), non lu"
    },
    "paie": false,
@@ -17788,7 +17788,7 @@
     "Aucun niveau lu."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
+    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
     "kette": "propre (domaine verw), non lu"
    },
    "paie": false,
@@ -17825,7 +17825,7 @@
     "Aucun geste de clôture du fait Sicherheitsrisiko : il reste « offen » — brancher une fermeture chez la GF."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)\",\"supabase/migrations/20261214180000_autopilot_verwaltung_sicherheitsrisiko.sql:31 (autopilot_darf('verw', 1))\"],\"granularite…",
+    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)\",\"supabase/migrations/20261214180000_autopilot_verwaltung_sicherheitsrisiko.sql:31 (autopilot_darf('verw', 1))\"],\"granularite…",
     "kette": "la suite (GF) n'a aucun niveau ; le fait reste ouvert"
    },
    "paie": false,
@@ -17871,7 +17871,7 @@
     "Pas de cron au 01.04."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
+    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
     "kette": "rien ne le démarre côté serveur ; déclenché par l'ouverture d'une session"
    },
    "paie": false,
@@ -18000,7 +18000,7 @@
     "urlaubEinheitUmstellen n'a aucun appelant ; écriture sans h3RegisterGeprueft (urlaubEinheitSchreiben.js:80)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
+    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)\",\"supabase/migrations/2…",
     "kette": "propre (domaine verw), non lu ; le report alimente D4.verwaltung.uebertragVerfall"
    },
    "paie": false,

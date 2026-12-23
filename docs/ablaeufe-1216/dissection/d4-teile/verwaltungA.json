@@ -2507,7 +2507,7 @@
    "endSignal": "maDokumente.pruefung.status = geprueft (vw.dokumentPruefen src/modules/verwaltung/components/VerwaltungBereich.jsx:1212) → maPlanbar rend la personne planbar (src/modules/verwaltung/logic.js:288)",
    "regler": {
     "wo": [
-     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)",
      "src/lib/autopilot/autopilot.js:57 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
@@ -2680,7 +2680,7 @@
    "endSignal": null,
    "regler": {
     "wo": [
-     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
     ],
@@ -2929,7 +2929,7 @@
    "endSignal": "maDokumente écrit (vw.dokumentSpeichern src/modules/verwaltung/components/VerwaltungBereich.jsx:1145) → passe d'échéance et contrôle (D4.verwaltung.dokumentAblauf)",
    "regler": {
     "wo": [
-     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
     ],
@@ -3113,7 +3113,7 @@
    "endSignal": "app:stammdaten.mitarbeiter[].funktionen + state:verwaltung.maFunktionen (src/modules/verwaltung/funktionenRepository.js:129, :145) → funktionenVon lu par la planification",
    "regler": {
     "wo": [
-     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
     ],
@@ -3246,7 +3246,7 @@
    "endSignal": "state:verwaltung.schulungen écrit → schulungsSperren bloque la planification (src/modules/verwaltung/logic.js:741) et les Kosten vont au Statistiker",
    "regler": {
     "wo": [
-     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
     ],
@@ -3388,7 +3388,7 @@
     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1860"
    },
    "erkennung": {
-    "heute": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1869 (à l'ouverture d'une fiche) ; src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:97 (bandeau)",
+    "heute": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1869 (à l'ouverture d'une fiche) ; src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:68 (bandeau)",
     "brancher": "un job serveur au 01.01 qui passe tous les comptes (aujourd'hui fiche par fiche ou bouton)"
    },
    "signal_aus": [
@@ -3402,7 +3402,7 @@
    "endSignal": "state:verwaltung.urlaubKonto[maId].jahr = année courante (urlaubJahrUebernehmen)",
    "regler": {
     "wo": [
-     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
     ],
@@ -3446,8 +3446,8 @@
       "5": "—"
      },
      "ausfuehrung": {
-      "1": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:117",
-      "2": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:99",
+      "1": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:68",
+      "2": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:50",
       "3": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61",
       "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
       "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
@@ -3566,7 +3566,7 @@
    "endSignal": "state:verwaltung.uebertragVerfallGebucht[jahr] posé",
    "regler": {
     "wo": [
-     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
     ],
@@ -3805,7 +3805,7 @@
    "endSignal": "maDokumente (catégorie medizinisch) → planbar_medizinisch côté serveur",
    "regler": {
     "wo": [
-     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
     ],
@@ -3934,7 +3934,7 @@
    "endSignal": "psaBestellungen.status = geliefert (Bestand + Kosten) — vw.psaBestellungLiefern",
    "regler": {
     "wo": [
-     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
     ],
@@ -4197,7 +4197,7 @@
    "endSignal": "psa_ausgaben signée par le MA (psa_ausgabe_unterschreiben, Profil — hors lot)",
    "regler": {
     "wo": [
-     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
     ],
@@ -4329,7 +4329,7 @@
    "endSignal": "maDokumente du partant archivés (src/modules/verwaltung/austrittDokumente.js:55)",
    "regler": {
     "wo": [
-     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
     ],
@@ -4407,7 +4407,7 @@
    "endSignal": "zwilling_fakten ereignis:sicherheitsrisiko:* offen (migration 20261214180000:56) → panneau SicherheitsAlarm du GfCockpit",
    "regler": {
     "wo": [
-     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)",
      "supabase/migrations/20261214180000_autopilot_verwaltung_sicherheitsrisiko.sql:31 (autopilot_darf('verw', 1))"
     ],
     "granularite": "domaene"
