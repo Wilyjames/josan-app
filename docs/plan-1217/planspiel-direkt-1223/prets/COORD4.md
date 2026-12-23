@@ -14,7 +14,7 @@ PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ 4606079435b (base 3398
 **LE DIRECT MARCHE DANS L'APP MONTÉE (K5, base inventée, 1440 et 390, vrais Teile et Bauer).** Véhicule en panne à l'écran en 3,5 à 6,9 s ; passation 1,4 à 1,7 s ; coupure dite en 1,4 s au plus, reprise seule en 17 à 18 s ; première lecture 21 s. **C2-VITESSE : reprendre c4/direkt-naht-1223 @ 487c05cbb8b** (sur 5d5cace7ea9 ; envoi de `wege` et des décisions, qui manquait). **Un point rouge** : le serveur tombe au milieu d'un passage, et la page dit encore « Direkt » en vert 60 s après ; K7 le ferme avec la panne ci-dessous.
 **À REPRENDRE PAR C2-VITESSE : la page s'ouvre même si une pièce manque.** c4/direkt-start-1223 @ 30594120e5e (relu, 29 tests hôte verts UTC et Berlin, ESLint 0) : seuls D1, D2 et `kern` sont exigés ; une pièce perdue garde sa dernière valeur avec son heure. **À prendre AVEC la page du bus bbd69afa47f**, sinon tous les profils sont ouverts au choix. Dans l'app montée, d'après sa fenêtre : six pannes, page ouverte, chacune nommée. Poser quand même `20261222188000_planspiel_kom_lesen_1223.sql` avant h96, pour que `kom` soit lu.
 
-**RÉGLÉ DANS LE CODE : une panne ne passe plus pour des données fraîches** (K7, 74 Teile, base inventée : 65 faux « fertig » avant, aucun sur une copie après, durée inchangée). Reste à rejouer dans l'app montée, avec le serveur qui tombe au milieu d'un passage (K5, K7).
+**RÉGLÉ ET PROUVÉ DANS L'APP MONTÉE : une panne ne passe plus pour des données fraîches** (K7, base inventée, 1440 et 390) : le serveur tombe au milieu d'un passage, le bandeau le dit en 2 à 5 s, « Direkt » ne revient pas pendant 70 s de panne, puis reprise seule. Version à prendre : e049c659f29, PAS 02657c9fe1e ni 0395bf8dad1 (elles rendaient une heure trop vieille). La réunion d'essai a encore l'ancienne : K7 y porte la nouvelle.
 
 **DROITS, AVANT D'OUVRIR LA PAGE HORS DIRECTION (COORD2).** Avant le filtre de K12, 13 profils sans le droit reçoivent des montants : prix du carburant (`Z_betr`, `Z_kern`), loyer (`Z_kern/welt/betten`). Le filtre `fuerProfil` est branché dans l'hôte ca65e56a12f, mais il ne nomme pas le loyer (`kostenMonat`). K12 le ferme, C4-PROGNOSE en fait une épreuve. **h95 : réglé, pas bloquant.** La lecture déposée est gardée par le serveur : table `planspiel_fassung`, une seule règle de lecture, `hat_recht('sonder.vollzugriff')` (20261223005900, h95 @ 6644c4b4d23 ; trouvé par K12, relu par COORD4). Ce droit est semé seulement pour Administrator et Geschäftsführung. **COORD2, avant d'allumer : regarder dans `role_permissions` de la prod qui porte ce droit aujourd'hui**, il est réglable. Conséquence à dire au Chef : en h95, les autres métiers ne voient pas encore le nouveau Planspiel.
 
@@ -124,11 +124,11 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 | 33 | K4 | Documents en direct | PRÊT, dans la réunion d’essai h96 ; 24 maisons sur 24, document en direct vu dans l’app |
 | 34 | K5 | Passation en direct | PRÊT ; **chaîne entière verte dans l’app montée, sauf un point** ; attente à l’ouverture, bouton de retour hors ligne |
 | 35 | K6 | Propagation en direct | arrêtée ; ligne 35 passée à K5 |
-| 36 | K7 | Autopilote en direct | PRÊT, dans la réunion d’essai h96 ; preuve dans l’app montée |
+| 36 | K7 | Autopilote en direct | panne prouvée dans l’app montée ; porte sa nouvelle version dans la réunion h96 |
 | 37 | K8 | Bauer bew | PRÊT, dans la réunion d’essai h96 ; patch h95 livré |
 | 38 | K9 | Les chiffres | PRÊT, dans la réunion d’essai h96 ; patch h95 refait |
 | 39 | K10 | Décisions en direct | PRÊT, dans la réunion d’essai h96 ; lecture coupée dite « nicht gelesen » |
-| 40 | K11 | Essai du temps réel | **8f910e2dfef relue, PAS ENCORE À POSER** : contradiction après rechargement réglée ; restent les pertes muettes (refus, 5xx, 24 h), le curseur à séparer (pas d’accord du Chef), h95 à inclure |
+| 40 | K11 | Essai du temps réel | trois points faits, deux branches (coupure ; curseur) sur h95 ; derniers essais en cours, **PAS ENCORE À POSER** |
 | 41 | K12 | Les quinze profils | PRÊT, dans la réunion d’essai h96 ; test de l’hôte à mettre à la règle de l’app |
 | 42 | C4-PLAN-SOFORT | Rouges de la réunion | au travail |
 | 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | « Wenn? » relit les coûts : c4/wirtschaft-frisch-1223 @ 808d9a8a658, clé `planspiel:wenn_geld_frisch_1223` éteinte, accord du Chef demandé ; réunion avec h96 |
