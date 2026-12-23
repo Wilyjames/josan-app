@@ -16,7 +16,7 @@ const lauf = async ({ jetzt = T0, iq = IQ, q = Q, kaputt = [], wert = "a", ...o 
 describe("planspielFassung · direkt · welche Häuser eine Änderung trifft", () => {
   it("jeder Ort hat seine Liste, und jeder Name darin weckt den Teil auch wirklich", () => {
     expect(Object.keys(HAENGT_AN).sort()).toEqual([...ALLE].sort()); expect([...OHNE_TOR].filter((n) => !ALLE.includes(n))).toEqual([]);
-    const taub = [...new Set([...Object.values(HAENGT_AN).flat(), ...GLOCKE])].filter((y) => !teil.tabellen.some((x) => trifft(x, y))); expect(taub).toEqual([]);
+    const taub = [...new Set(Object.values(HAENGT_AN).flat())].filter((y) => !teil.tabellen.some((x) => trifft(x, y))); expect(taub).toEqual([]);
   });
   it("eine Zusage trifft Plan, Personen, Baustellen und Geld, nicht den Fuhrpark; ein Fahrzeug nicht den Lohn", () => {
     const z = zuLesen(ALLE, { geaendert: [conf2] }); for (const n of ["wochenplan", "mitarbeiter", "baustelle", "finanzen", "profil/chefin", "profil/einsatzleiter", "profil/lnb"]) expect(z).toContain(n);
@@ -26,9 +26,8 @@ describe("planspielFassung · direkt · welche Häuser eine Änderung trifft", (
   it("Unbekanntes liest alles: fremde Tabelle, der ganze Speicher, keine Angabe", () => {
     for (const geaendert of [["neue_tabelle"], ["app_state"], ["app_state#state:neu"], [conf2, "neue_tabelle"], null]) expect(zuLesen(ALLE, { geaendert })).toBe(null);
   });
-  it("was schlecht gelesen war, kommt wieder dran; neue Signale treffen alle Häuser mit Glocke", () => {
-    expect(zuLesen(ALLE, { geaendert: ["app_state#state:notifv2"] })).toEqual([]); expect(zuLesen(ALLE, { geaendert: [], schlecht: ["material"] })).toEqual(["material"]);
-    expect(zuLesen(ALLE, { geaendert: [], glocke: true })).toHaveLength(ALLE.length - 1);
+  it("was schlecht gelesen war, kommt wieder dran; die Glocke trifft kein Haus (Teil glocke)", () => {
+    expect(teil.tabellen.filter((x) => GLOCKE.some((y) => trifft(x, y)))).toEqual([]); expect(zuLesen(ALLE, { geaendert: ["app_state#state:notifv2"] })).toEqual([]); expect(zuLesen(ALLE, { geaendert: ["app_state#state:notifv2", "app_state#state:unterkunft"] })).toEqual(zuLesen(ALLE, { geaendert: ["app_state#state:unterkunft"] })); expect(zuLesen(ALLE, { geaendert: [], schlecht: ["material"] })).toEqual(["material"]);
   });
 });
 

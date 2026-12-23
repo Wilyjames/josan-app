@@ -1,12 +1,12 @@
 // PLANSPIEL · PLAN 1222 · profile/Massnahmen.jsx — trois mesures au plus. « Übernehmen » : la main commune (hand/) fait ce geste par les chemins
 // existants de l'app, après sa liste et un Ja. Le geste n'existe pas d'ici : le bouton le dit (Fenster, ou Aufgabe zuweisen), jamais un faux
 // « Übernehmen ». Ici rien n'est écrit. Plusieurs cas pour une mesure : on choisit d'abord lequel.
-import { lazy, Suspense, useState } from "react";
+import { Suspense, useState } from "react"; import { faul } from "../../../../../components/FaulerBildschirm.jsx";
 import { Knopf, Gesten, Laden, Liste, Zeile } from "../design/Bauteile.jsx";
 import { zuSchirm } from "../../../../suche/ziel.js";
 import { datumText } from "./daten.js";
 
-const HandGesten = lazy(() => import("../hand/HandGesten.jsx"));
+const HandGesten = faul(() => import("../hand/HandGesten.jsx"), { still: true });
 const ZEIGEN = 6;
 function Tun({ m }) {
   const [wahl, setWahl] = useState(m.faelle.length === 1 ? m.faelle[0].id : null), f = m.faelle.find((x) => x.id === wahl);

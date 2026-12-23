@@ -30,12 +30,14 @@ function schichtenOhne(schichten, person, ab, nach, bis) {
     .map((s) => ({ art: 'schicht', id: `schicht:${s.datum}|${s.kasten}`, datum: s.datum, kasten: s.kasten, haus: 'wochenplan', name: `${de(s.datum)}, ${s.baustelleName || s.baustelle}` }))
 }
 
+/** Le Beleg refusé est « fehlt » pour l'app ; seule la phrase de la maison dit qu'il y en avait un (domaenen/kraftstoff.js, tenu par le test). */
+export const ABGELEHNT = /Beleg wurde abgelehnt/
 /** @returns un document { id, schluessel, sorte, haus, raum, name, wer, lage, grund, haelt } */
 const SORTEN = {
   kraftstoff(o) {
     if (o.art !== 'beleg' || !/^anfrage:/.test(o.id)) return null
     const b = bed(o, 'beleg'), g = bed(o, 'geprueft'); if (b === undefined || (b === 'ohne' && g === undefined)) return null
-    const lage = g === 'ok' ? 'gut' : b === 'ok' && g !== undefined ? 'ungeprueft' : b === 'ok' ? 'gut' : 'fehlt'
+    const lage = g === 'ok' ? 'gut' : b === 'ok' && g !== undefined ? 'ungeprueft' : b === 'ok' ? 'gut' : ABGELEHNT.test(o.grund || '') ? 'abgelehnt' : 'fehlt'
     return { sorte: 'tankbeleg', schluessel: 'tankbeleg|' + o.id, name: 'Tankbeleg', wer: teile(o.name)[0].split(' · ')[0], lage, haelt: lage === 'gut' ? [] : [{ art: 'anfrage', id: o.id, haus: 'kraftstoff', name: 'Tankanfrage von ' + o.name.split(' · ')[0] }] }
   },
   fuhrpark(o, { objekte }) {
@@ -102,7 +104,7 @@ const FREI = { verborgen: (h) => `${h.n} weitere: für dein Profil nicht sichtba
 const WARTET = { verborgen: (h) => `${h.n} weitere: für dein Profil nicht sichtbar`, schicht: (h) => `Schicht am ${h.name}`, fahrzeug: (h) => `${h.name} darf nicht fahren`, person: (h) => `${h.name} ist nicht einplanbar${h.fuer ? ' als ' + h.fuer : ''}`, anfrage: (h) => `${h.name} ist noch offen`, stunden: (h) => `${h.name} sind noch nicht belegt` }
 export const wartetSatz = (h) => WARTET[h.art](h)
 export const freiSatz = (h) => FREI[h.art](h)
-export const dokumentSatz = (d) => `${WORT[d.sorte]}${d.sorte === 'nachweis' && d.name !== 'Nachweis' ? ` „${d.name}“` : ''}${d.wer ? (d.sorte === 'leistungsnachweis' ? ` für ${d.wer}` : ` von ${d.wer}`) : ''} ${d.lage === 'gut' ? GUT[d.sorte] : WAS[d.lage]}.`
+export const dokumentSatz = (d) => `${WORT[d.sorte]}${d.sorte === 'nachweis' && d.name !== 'Nachweis' ? ` „${d.name}“` : ''}${d.wer ? (d.sorte === 'leistungsnachweis' ? ` für ${d.wer}` : ` von ${d.wer}`) : ''} ${d.lage === 'gut' ? GUT[d.sorte] : d.sorte === 'tankbeleg' && d.lage === 'abgelehnt' ? 'ist abgelehnt, ein neuer fehlt noch' : WAS[d.lage]}.`
 
 /** Après un Leistungsnachweis accepté : où en est la Rechnung de cette Schicht (LNGELD, Teil `lnGeld` de K2). Réglée, inutile ou non lue : rien à dire. */
 export function rechnungSatz(h, geld) {

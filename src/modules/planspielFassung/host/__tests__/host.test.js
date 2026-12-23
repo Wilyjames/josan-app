@@ -1,4 +1,4 @@
-import { bandFolgen } from '../band.js'
+import { bandFolgen, bandUnten } from '../band.js'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import fs from 'node:fs'
 import vm from 'node:vm'
@@ -122,7 +122,7 @@ describe('bühne', () => {
   const L = { d1: 'a', d2: 'b', d3: '{"x":1,"profil":{"liste":[],"ich":{"k":"gf","darf":["gf"]}}}', gelesen: 11000 }, L3 = (k) => JSON.stringify({ x: 1, profil: { liste: [], ich: { k, darf: [k], geld: true, tank: true } } })
   it('Seite und Lesen starten zugleich ; „bereit“ bekommt die letzte Lesung mit ihrer Uhrzeit, dann das Direkte ; danach nur, was neu ist', async () => {
     const W = welt({ letzte: L }); await W.B.los(); expect(W.b()).toMatchObject({ phase: 'laden', src: SEITE + '?n=1' }); expect(W.A.wecken).toHaveBeenCalled(); expect(W.post).toEqual([]); W.G.fortschritt(1, 2); expect(W.b().anteil).toBe(0); W.von('bereit'); expect(W.post.map((d) => d.art)).toEqual(['puls', 'stand']); expect(W.post[1]).toEqual({ von: 'josan-app', art: 'stand', quelle: 'letzte', gelesen: '1970-01-01T00:00:11.000Z', d1: 'a', d2: 'b', d3: L3('gf'), nichtGelesen: [] })
-    W.von('gezeigt'); expect(W.b().phase).toBe('seite'); W.pass(voll(), 50000); const s = W.art('stand').at(-1); expect(s).toMatchObject({ quelle: 'direkt', gelesen: '1970-01-01T00:00:50.000Z' }); expect(JSON.stringify(s)).not.toContain('geheim'); expect(JSON.parse(s.d1)).toEqual({ x: 1, t: '1.250,50 € offen' }); expect(Object.keys(JSON.parse(s.d3)).sort()).toEqual(['betr', 'bew', 'einst', 'ged', 'kern', 'kom', 'profil']); expect(W.art('autopilot').at(-1)).toMatchObject({ lesung: { gelesen: 50000 }, mensch: { darf: true } })
+    W.von('gezeigt'); expect(W.b().phase).toBe('seite'); W.pass(voll(), 50000); const s = W.art('stand').at(-1); expect(s).toMatchObject({ quelle: 'direkt', gelesen: '1970-01-01T00:00:50.000Z' }); expect(JSON.stringify(s)).not.toContain('geheim'); expect(JSON.parse(s.d1)).toEqual({ x: 1, t: '1.250,50 € offen' }); expect(Object.keys(JSON.parse(s.d3)).sort()).toEqual(['betr', 'bew', 'einst', 'ged', 'kern', 'kom', 'profil', 'zeit']); expect(W.art('autopilot').at(-1)).toMatchObject({ lesung: { gelesen: 50000 }, mensch: { darf: true } })
     W.pass(voll(2), 60000, [{ was: 'Motoren' }]); const t = W.art('stand').at(-1); expect(Object.keys(t).filter((k) => /^d\d$/.test(k))).toEqual(['d1']); expect(t.nichtGelesen).toEqual([{ was: 'Motoren' }]); W.B.stop(); expect(W.H.stop).toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0)
   })
   it('Server weg, Netz da: die alte Lesung behält ihre Uhrzeit, der Puls sagt „nicht verbunden“ NACH dem Stand, und sagt es wieder richtig, sobald gelesen ist', async () => {
@@ -146,6 +146,10 @@ describe('bühne', () => {
   it('die hinterlegte Lesung nennt nie den, der sie hinterlegt hat ; unlesbar: nicht gezeigt', async () => {
     const W = welt({ letzte: { ...L, d3: 'kaputt' }, k: 'ad' }); await W.B.los(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.B.stop()
     let jetzt = 'admin'; const X = welt({ letzte: L, k: 'ad', wer: 'admin', werJetzt: () => jetzt }); const g = X.B.los(); jetzt = 'konto-2'; await g; X.von('bereit'); expect(X.art('stand')).toEqual([]); X.B.stop()
+  })
+  it('Regler: für das Profil geschlossen ist etwas anderes als nicht gelesen', async () => {
+    const zu = welt({ k: 'el' }); await zu.B.los(); zu.von('bereit'); zu.pass(voll().set('Z_einst', null), 5); expect(zu.art('stand')[0].nichtGelesen).toEqual([{ was: 'Regler', grund: 'für dein Profil nicht sichtbar' }]); zu.B.stop()
+    const weg = welt({ k: 'gf' }), w = voll(); w.delete('Z_einst'); await weg.B.los(); weg.von('bereit'); weg.pass(w, 5); expect(weg.art('stand')[0].nichtGelesen).toEqual([{ was: 'Regler' }]); weg.B.stop()
   })
   it('jedes Paket sagt der Seite, wer davor sitzt', async () => {
     for (const k of ['gf', 'ad', 'kr', 'el']) { const W = welt({ k }); await W.B.los(); W.von('bereit'); W.pass(voll(), 5); expect(JSON.parse(W.art('stand')[0].d3).profil.ich).toMatchObject({ k, geld: k === 'gf' || k === 'ad', tank: k !== 'el' }); W.B.stop() }
@@ -215,6 +219,10 @@ describe('Leiste der App über dem Rahmen', () => {
     let z = '9800', da = true; const stil = new Map(), el = { eigen: 1, dataset: {}, style: { setProperty: (k, v) => stil.set(k, v), removeProperty: (k) => stil.delete(k) } }, l = { getBoundingClientRect: () => ({ top: 0, bottom: 80, height: 80 }) }; let tick = null; const aus = vi.fn()
     const w = { document: { documentElement: {}, querySelectorAll: () => (da ? [l] : []) }, getComputedStyle: (x) => (x === l ? { zIndex: z, display: 'flex' } : x === el ? { zIndex: '9000' } : { fontSize: '16px' }), setInterval: (f) => { tick = f; return 7 }, clearInterval: aus }
     const ab = bandFolgen(el, w); expect(stil.get('--pfh-oben')).toBe('5rem'); expect(el.dataset.band).toBe('1'); z = '1'; tick(); expect(stil.size).toBe(0); expect(el.dataset.band).toBeUndefined(); z = '9800'; tick(); expect(stil.size).toBe(1); da = false; tick(); expect(stil.size).toBe(0); ab(); expect(aus).toHaveBeenCalledWith(7)
+  })
+  it('zwei Leisten untereinander: die Seite beginnt unter der letzten ; eine Leiste weiter unten in der App zählt nicht', () => {
+    const el = {}, lage = (...x) => { const l = x.map(([top, bottom]) => ({ getBoundingClientRect: () => ({ top, bottom, height: bottom - top }) })); return { document: { querySelectorAll: () => l }, getComputedStyle: (e) => (e === el ? { zIndex: '9000' } : { zIndex: '9800', display: 'flex' }) } }
+    expect(bandUnten(el, lage([0, 56], [56, 112]))).toBe(112); expect(bandUnten(el, lage([56, 112.4], [0, 56]))).toBe(112.4); expect(bandUnten(el, lage([0, 56], [0, 80]))).toBe(80); expect(bandUnten(el, lage([0, 56], [400, 456]))).toBe(56); expect(bandUnten(el, lage([400, 456]))).toBe(0); expect(bandUnten(el, lage())).toBe(0)
   })
 })
 

@@ -1,7 +1,7 @@
 // K4 · Teil « dokumente » et Bauer « dok » : le lieu vient de la maison, ce qui est retenu et libéré se prouve, une maison non lue ne se compare pas. Monde inventé.
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { dokumenteAus, vergleich, rechnungSatz, dokumentSatz, wartetSatz } from '../dokumente.js'
+import { dokumenteAus, vergleich, rechnungSatz, dokumentSatz, wartetSatz, ABGELEHNT } from '../dokumente.js'
 import { teil, sperrenLesen, schirmeLesen } from '../teile/dokumente.js'
 import { teil as bauer, dokBauen } from '../bauer/dok.js'
 import { teilFehler, laufen } from '../lauf.js'
@@ -74,6 +74,12 @@ describe('Dokumente: Ehrlichkeit', () => {
   it('was in einem geschlossenen Haus wartet, wird gezählt und nicht genannt', () => {
     const w = welt({ v: [dok('a', 'abgelaufen', 'ok', 'blockiert', 'blockiert')] }); w.wochenplan = { art: 'verweigert', m: null }; const [d] = dokumenteAus({ BAU: w, schichten: SCH, sperren: KEINE, ...Z }).liste
     expect(d.haelt).toHaveLength(1); expect(wartetSatz(d.haelt[0])).toBe('2 weitere: für dein Profil nicht sichtbar')
+  })
+  it('ein abgelehnter Tankbeleg heißt abgelehnt, nicht nur „fehlt“; der Satz kommt aus dem Haus Kraftstoff', async () => {
+    const haus = (await import('node:fs')).readFileSync('src/modules/planspiel1215/lesen/innen/modell1222/domaenen/kraftstoff.js', 'utf8'), satz = (haus.match(/"([^"]*abgelehnt, ein neuer fehlt)"/) || [])[1]; expect(satz).toMatch(ABGELEHNT)
+    const da = aus({ k: [anfrage('pruefung', [b('beleg', 'ok'), b('geprueft', 'offen')])] }), nein = aus({ k: [{ ...anfrage('beleg', [b('beleg', 'offen')]), grund: satz + ' seit 6 Tagen.' }] }), n = folge(da, nein)
+    expect(n[0]).toMatchObject({ lage: 'abgelehnt', satz: 'Der Tankbeleg von Alba Test ist abgelehnt, ein neuer fehlt noch.', frei: [] }); expect(n[0].wartet).toHaveLength(1)
+    expect(folge(nein, da)[0].satz).toBe('Der Tankbeleg von Alba Test ist da und noch nicht geprüft.')
   })
   it('ein angenommener Leistungsnachweis belegt seine Stunden und nennt den Stand der Rechnung', () => {
     const ln = (stufe, zustand) => ({ id: 'ln:2026-12-28:2-1', art: 'beleg', name: 'Probeheim', stufe, zustand, links: ['schicht:2026-12-28:2-1'], bedingungen: [] }), a = aus({ l: [ln('pruefung', 'offen')] }), c = aus({ l: [ln('fertig', 'ok')] })

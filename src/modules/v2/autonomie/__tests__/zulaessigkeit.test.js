@@ -190,7 +190,10 @@ describe("R33 · module désactivé / clés indisponibles : aucun nouveau geste,
     const importeure = alle(SRC).filter((f) => !f.startsWith(V2) && /v2\/autonomie/.test(readFileSync(f, "utf8")));
     // 22.12 (K7, planspiel:ville_autopilot_1222, AUS : non chargé) : deux fichiers de la ville lisent la seule table BEREICH (constante) — LISTE EXACTE
     const VILLE = ["schalter.js", "spuren.js"].map((n) => resolve(SRC, "modules/planspiel1215/host/plan1222/ville-autopilot", n));
-    expect(importeure.filter((f) => !istBanc(f)).sort()).toEqual(VILLE);
+    // 23.12 (h96, le direct) : ged.js n'importe rien du lot, il écrit le CHEMIN du fichier comme origine de la règle montrée
+    const NENNT = resolve(SRC, "modules/planspielFassung/direkt/bauer/ged.js");
+    expect([...readFileSync(NENNT, "utf8").matchAll(/pruefung: 'modules\/v2\/autonomie[^']*'/g)].map((m) => m[0])).toEqual(["pruefung: 'modules/v2/autonomie/zulaessigkeit.js'"]);
+    expect(importeure.filter((f) => !istBanc(f)).sort()).toEqual([...VILLE, NENNT]);
     for (const f of VILLE) expect([...readFileSync(f, "utf8").matchAll(/^import .*v2\/autonomie.*$/gm)].map((m) => m[0]), f).toEqual(['import { BEREICH } from "../../../../v2/autonomie/zulaessigkeit.js";']);
     // contre-épreuve : le parcours voit bien les importeurs (le banc r59 en est un), et le tri ne retire QUE des bancs
     expect(importeure.some((f) => f.endsWith("src/__tests__/c2-vsk-reste-1219/r59-stufen-echt-1219.test.jsx"))).toBe(true);

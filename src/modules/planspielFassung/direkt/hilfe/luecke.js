@@ -2,8 +2,7 @@
 //  · une maison qui dépend de la clé garde sa dernière bonne valeur, avec l'heure de SA lecture et le nom de ce qui manque ; sans valeur d'avant : « nicht gelesen » ;
 //  · les autres viennent d'être lues et le restent ; une clé que la table (orte.js) ne connaît pas touche toutes les maisons ;
 //  · une valeur d'un autre jour ou d'un autre profil n'est pas reprise : « heute » et les droits y seraient faux ;
-//  · les Signale (GLOCKE) ne retiennent pas une maison : elle est lue sans eux (innenLauf.js#mitMeldungen) et porte `ohne: ['Signale']`. Seule la maison « Signale »,
-//    qui ne vit que d'eux, garde sa dernière lecture.
+//  · les Signale ne retiennent pas une maison : elle est lue sans eux (innenLauf.js#mitMeldungen), et le Teil « glocke » le dit (`ohne: ['Signale']`).
 import { trifft } from '../lauf.js'
 import { berlin } from '../kontext.js'
 import { HAENGT_AN, GLOCKE } from './orte.js'
@@ -25,8 +24,8 @@ export const worteFuer = (keys) => [...new Set(keys.map(wortFuer))]
 const alsTabelle = (k) => 'app_state#' + k, nennt = (liste, k) => liste.some((x) => trifft(x, alsTabelle(k)) || trifft(alsTabelle(k), x))
 export const istGlocke = (k) => nennt(GLOCKE, k)
 const BEKANNT = Object.values(HAENGT_AN).flat()
-/** Les clés tombées qui retiennent CE lieu ; la cloche ne retient que la maison « Signale ». */
-export const fallenFuer = (ort, keys) => keys.filter((k) => (istGlocke(k) ? ort === 'signale' : !HAENGT_AN[ort] || !nennt(BEKANNT, k) || nennt(HAENGT_AN[ort], k)))
+/** Les clés tombées qui retiennent CE lieu ; la cloche n'en retient aucun ici (teile/glocke.js). */
+export const fallenFuer = (ort, keys) => keys.filter((k) => !istGlocke(k) && (!HAENGT_AN[ort] || !nennt(BEKANNT, k) || nennt(HAENGT_AN[ort], k)))
 
 /**
  * Ce que montre un lieu dont ces clés sont tombées. `davor` : sa réponse d'avant, `am` : quand elle a été lue ; `gilt` : même jour, même profil.
@@ -44,8 +43,8 @@ export function davorVon(K, name) {
   if (K.werte && K.werte.has(name)) return { wert: K.werte.get(name), gelesen: K.zeiten ? K.zeiten.get(name) ?? null : null }
   return (K.letzte && K.letzte.get(name)) || { wert: null, gelesen: null }
 }
-/** Les mots de ce qui manque dans BAU ou EINZEL ; vide : tout est lu. L'autopilote ne décide rien sur une maison qui montre une heure passée. */
+/** Les mots de ce qui manque dans BAU ou EINZEL ; vide : tout est lu. L'autopilote ne décide rien sur une maison qui montre une heure passée ; les Signale ne portent aucune de ses règles. */
 export function lochIn(wert) {
   const l = wert && wert.luecke ? Object.values(wert.luecke) : wert && typeof wert === 'object' ? Object.values(wert) : []
-  return [...new Set(l.flatMap((x) => (x && Array.isArray(x.fehlt) ? x.fehlt : [])))]
+  return [...new Set(l.flatMap((x) => (x && Array.isArray(x.fehlt) ? x.fehlt : [])))].filter((w) => w !== 'Signale')
 }

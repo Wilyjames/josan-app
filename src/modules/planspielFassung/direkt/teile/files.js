@@ -10,12 +10,14 @@ export const HINWEIS = 'Fälle, die auch die Lohnbuchhaltung betreffen und nicht
 
 export const teil = {
   name: 'files', braucht: [], liefert: ['FILES'],
-  tabellen: ['zwilling_fakten', 'zwilling_katalog', 'zwilling_vertretung', 'tagesbericht_fenster', 'app_config'],
+  // `state:antraege` : le serveur la lit (une absence au bureau change la Vertretung), l'app non : aucune copie de l'appareil n'est en jeu
+  tabellen: ['app_state#state:antraege', 'zwilling_fakten', 'zwilling_katalog', 'zwilling_vertretung', 'tagesbericht_fenster', 'app_config'],
+  kopieSelbst: ['state:antraege'],
   async rechne(K) {
     const [LA, ZU, AN, D, EN, RL, RS, SK, ST, Q2] = await Promise.all([import('../../../zwillingZustand/laden.js'), import('../../../zwillingZustand/zustand.js'), import('../../../planspiel1215/host/plan1222/stunde/anschluss.js'),
       import('../../../planspiel1215/host/plan1222/profile/daten.js'), import('../../../../lib/entscheidungen.js'), import('../../../../lib/roles.js'), import('../../../../lib/rechteSpeicher.js'), import('../../../../lib/schalterKarte.js'), import('../../../zwillingRegler/stand.js'), import('../../../planspiel1215/host/plan1222/profile/quellen1222.js')])
     const da = ZU.zustandStand(), alter = da && da.gelesenAm ? K.jetzt - Date.parse(da.gelesenAm) : Infinity
-    const [stand, buero, katalog] = await Promise.all([alter < JUNG_MS ? da : LA.zustandLesen({ an: () => true }), rpc(K, 'zwilling_buero_offen_lesen').catch(() => null), K.einmal('zwilling_katalog_lesen', () => rpc(K, 'zwilling_katalog_lesen'))])
+    const [stand, buero, katalog] = await Promise.all([alter < JUNG_MS ? da : LA.zustandLesen({ an: () => true }), rpc(K, 'zwilling_buero_offen_lesen').then((r) => r, () => null), K.einmal('zwilling_katalog_lesen', () => rpc(K, 'zwilling_katalog_lesen'))])
     if (!stand) throw new Error('Offene Fälle: nicht gelesen')
     const nurRecht = SK.schalterAn(EN.NUR_RECHT_SCHALTER) === true, memo = new Map()
     // les profils qui reçoivent une règle : ceux qui atteignent son écran (la règle avec laquelle l'app publie)

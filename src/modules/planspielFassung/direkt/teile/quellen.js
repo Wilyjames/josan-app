@@ -6,6 +6,7 @@
 //  · « Mein Zwilling » par sa lecture pure (zwilling_mein_zwilling_profil_lesen), sans le miroir d'avant (…_spiegeln) : la file telle que l'app l'a laissée.
 import { LEITUNG } from '../rechte.js'
 import { trifft } from '../lauf.js'
+import { direktAn } from '../schalterDirekt.js'
 import { torLaden, kurzSpur } from './woche.js'
 const kv = (...k) => k.map((x) => 'app_state#' + (/^(app|plan):/.test(x) ? x : 'state:' + x))
 const ABWESEND = kv('antraege'), VERTRETUNG = ['zwilling_profil_traeger', 'zwilling_vertretung', 'tagesbericht_fenster', 'tagesbericht_tage', ...ABWESEND]
@@ -70,7 +71,7 @@ export const teil = {
     const durch = Q.leitstand && Q.leitstand.wahr && Q.leitstand.wahr.durch
     if (durch) (await import('../../../../lib/woche.js')).setDurchfuehrung(durch)
     K.quellenSpur = `${tor.spur || '-'}|${kurzSpur(durch || null)}`
-    const IQ = I.innenQuellen(Q, { stammdatenMitarbeiter: ST.mitarbeiter || null, baustellenNamen: ST.carnet || null })
+    const IQ = I.innenQuellen(Q, { stammdatenMitarbeiter: ST.mitarbeiter || null, baustellenNamen: ST.carnet || null, an: direktAn })
     // ce qui manque, ou ne tient que par sa dernière valeur : dit avec son motif et, s'il y en a une, l'heure de cette valeur
     const gut = ['gelesen', 'leer'], stand = w.quellenHaltenAn() ? new Map(w.quellenStand().map((s) => [s.quelle, s])) : new Map()
     const QSTAND = Object.keys(w.leser).map((n) => {

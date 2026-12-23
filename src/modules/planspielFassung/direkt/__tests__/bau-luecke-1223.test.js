@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { teil, DOMAENEN, PROFILE } from '../teile/bau.js'
 import { halten } from '../teile/einzel.js'
 import { haeuserForm } from '../form/haeuser.js'
-import { fallenFuer, wortFuer, lochIn, istGlocke } from '../hilfe/luecke.js'
+import { fallenFuer, wortFuer, lochIn } from '../hilfe/luecke.js'
 import { mitMeldungen } from '../hilfe/innenLauf.js'
 import { lesungFuerAutopilot } from '../autopilotLesung.js'
 import { laufen } from '../lauf.js'
@@ -48,7 +48,7 @@ describe('ein Schlüssel fällt: nur die Häuser, die ihn lesen', () => {
     const A = K0(0); await einer(A); aus.add(k); stand = 2; const B = K0(20, A), e = await einer(B), W = B.werte.get('BAU'), tot = NAMEN.filter((n) => fallenFuer(n, [k]).length)
     expect(wortFuer(k)).not.toMatch(/state|plan:|^app/)
     if (!W) { expect(e).toMatchObject({ zustand: 'fehler', kopie: [k] }); expect(tot).toEqual(NAMEN); expect(B.letzte.get('BAU').gelesen).toBe(J); return }
-    for (const n of NAMEN) if (tot.includes(n)) expect(W[n], n).toMatchObject({ m: { stand: 1 }, seit: J, fehlt: [wortFuer(k)] }); else { expect(W[n].m.stand, n).toBe(2); expect(W[n].fehlt, n).toBeUndefined(); expect(W[n].ohne, n).toEqual(istGlocke(k) && n !== 'sakra' ? ['Signale'] : undefined) }
+    for (const n of NAMEN) if (tot.includes(n)) expect(W[n], n).toMatchObject({ m: { stand: 1 }, seit: J, fehlt: [wortFuer(k)] }); else { expect(W[n].m.stand, n).toBe(2); expect(W[n].fehlt, n).toBeUndefined() }
     expect(e.kopie || []).toEqual(tot.length ? [k] : [])
   })
   it('die Sitzung ist zu Ende: wie bisher, der ganze Teil', async () => {
@@ -83,6 +83,17 @@ describe('der Rest der Kette', () => {
   it('Signale: die Glocke ist gefallen, dann ohne ihre Kopie („Signale: nicht gelesen“)', async () => {
     const modul = async () => ({ innenMeldungenAn: () => true, sitzungsWer: () => ({}), innenMeldungenLesen: async () => ['alt'] }), q = { weeks: [] }
     expect(await mitMeldungen({ profil: 'chefin' }, q, { modul })).toEqual({ weeks: [], meldungen: ['alt'] }); leseFehlerMelden('state:notifv2', { status: 503, message: 'aus' }); expect(await mitMeldungen({ profil: 'chefin' }, q, { modul })).toBe(q)
+  })
+  it('die Glocke fällt: jedes Haus bleibt frisch und nennt die Signale; das Haus „Signale“ behält seinen Stand mit SEINER Uhr, auch über eine ganze Lesung; danach ist alles wieder da', async () => {
+    const A0 = fest.IQ; fest.IQ = { weeks: [], meldungen: ['a'] }
+    try {
+      const { teil: glocke, bauMit } = await import('../teile/glocke.js'), alle = [quelle, teil, glocke], A = K0(0); await laufen(A, alle); expect(Object.values(bauMit(A)).some((x) => x.ohne || x.fehlt)).toBe(false)
+      const tot = () => leseFehlerMelden('state:notifv2', { status: 503, message: 'aus' }), q = { ...quelle, rechne: async () => { tot(); fest.IQ = { weeks: [] }; return quelle.rechne() } }
+      stand = 2; const B = K0(20, A), b = (await laufen(B, [q, teil, glocke])).bericht.find((e) => e.name === 'glocke'), W = bauMit(B)
+      expect(b).toMatchObject({ zustand: 'fertig', kopie: ['state:notifv2'], luecke: { worte: ['Signale'], seit: J } }); expect(W.signale).toMatchObject({ m: { stand: 1 }, fehlt: ['Signale'], seit: J }); expect(W.fuhrpark).toMatchObject({ m: { stand: 2 }, ohne: ['Signale'] }); expect(lochIn(W)).toEqual([])
+      leseFehlerFrei('state:notifv2'); fest.IQ = { weeks: [], meldungen: ['a', 'b'] }; const C = K0(21, B); await laufen(C, alle, { tabellen: ['app_state#state:notifv2'] })
+      expect(Object.values(bauMit(C)).filter((x) => x.ohne || x.fehlt)).toEqual([])
+    } finally { fest.IQ = A0 }
   })
   it('Baustellen und Personen: der letzte gute Stand von heute mit seiner Uhr; ohne ihn nichts', () => {
     const wert = { bs: { a: 1 }, ma: { b: 1 } }, h = halten({ keys: ['state:msgs'], davor: { wert, gelesen: J }, heute: '2026-01-05' }); expect(h).toEqual({ ma: wert.ma, luecke: { ma: { fehlt: ['Nachrichten'], seit: J } } })
