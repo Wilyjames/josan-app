@@ -125,9 +125,9 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
         : fahrzeugBedarfQuelle(fahrzeugBedarf({ data, montage: bedarfWochen(new Date(`${tag}T12:00:00`)), mitarbeiter: (data.stammdaten && data.stammdaten.mitarbeiter) || [],
           fahrzeuge: fpD.fahrzeuge || [], zuordnungen: fpD.zuordnungen || [], fuehrerscheine: fpD.fuehrerscheine || {}, vorschlagMax: 0 }));
     }
-    if (an.rechnung_fehlt && !n3An(N3_SCHALTER.rechnungFehltAlle)) w.rechnungFehlt = rfWoche ? rechnungFehltQuelle(rechnungOffenListe(rfWoche)) : undefined;   // C2-UEBUNG M4 : la règle d’hier seulement sans la clé ; sans droit LN, un profil ne mesure rien
+    if (an.rechnung_fehlt && !n3An(N3_SCHALTER.rechnungFehltAlle)) w.rechnungFehlt = rfWoche ? rechnungFehltQuelle(rechnungOffenListe(rfWoche), tag) : undefined;   // C2-UEBUNG M4 : la règle d’hier seulement sans la clé ; sans droit LN, un profil ne mesure rien
     if (n3.fehlt) w.rechnungFehlt = !data || lnD === undefined || dokD === undefined || regD === undefined ? undefined : lnD === null ? null   // Z1 N3 HAUT 6 + storno : toutes les semaines à LN accepté
-      : rechnungFehltQuelle(rechnungFehltAlleWochen(data.weeks || [], { lnState: lnD || {}, dokumente: dokD, rechnreg: regD, heute: tag, fensterTage: rechnungFehltFenster() }));   // C2-UEBUNG M4 : sans la semaine en cours
+      : rechnungFehltQuelle(rechnungFehltAlleWochen(data.weeks || [], { lnState: lnD || {}, dokumente: dokD, rechnreg: regD, heute: tag, fensterTage: rechnungFehltFenster() }), tag);   // C2-UEBUNG M4 : sans la semaine en cours
     if (n3.ueber) w.rechnungUeberfaellig = regD === undefined || zuoD === undefined ? undefined : regD === null || zuoD === null ? null : rechnungUeberfaelligListe(regD, zuoD, tag);   // Z1 N3 HAUT 5
     if (n3.bg) w.bgAnzeigeFrist = vbD === undefined ? undefined : bgFristListe(vbD, tag);   // Z1 N3 HAUT 9
     if (n3.ohneLv) w.stundenOhneLv = !data || lvD === undefined ? undefined : lvD === null ? null : stundenOhneLvPosition(lvD.projekte, { weeks: data.weeks || [], nachtraege: lvD.nachtraege, heute: tag });   // Z1 N3 MOYEN : heures sans position au LV

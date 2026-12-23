@@ -19,7 +19,7 @@ const karteUm = (iso, tage) => {
   vi.useFakeTimers({ now: new Date(iso), toFake: ["Date"] });
   const sp = { v: null, setItem(_k, v) { this.v = v; }, getItem() { return this.v; } };
   spielen(nextShifts, isoDay, heuteKarteBauen, heuteKarteSchreiben, woche(tage), "Erika Beispiel", "konto-erika", sp);
-  return heuteKarteLesen({ konto: "konto-erika", heute: isoDay(new Date()), speicher: sp });
+  return heuteKarteLesen({ konto: "konto-erika", heute: isoDay(new Date()), uhr: iso.slice(11, 16), speicher: sp });
 };
 afterEach(() => vi.useRealTimers());
 
@@ -30,5 +30,25 @@ describe("la Schicht d'aujourd'hui reste celle d'aujourd'hui jusqu'à minuit", (
   });
   it("un vrai jour libre reste un jour libre ; celle d'hier ne devient jamais celle d'aujourd'hui", () => {
     const k = karteUm("2026-12-23T04:00:00", [[1, "22:00-23:30"], [3, "07:00-15:00"]]); expect(k.heute).toBe(null); expect(k.naechste).toMatchObject({ tag: "2026-12-24" });
+  });
+});
+
+describe("l'équipe de nuit : la Schicht commencée hier est celle d'« Heute » jusqu'à sa fin", () => {
+  const NACHT = [[2, "22:00-06:00"], [3, "22:00-06:00"], [4, "22:00-06:00"]];   // mercredi 23, jeudi 24, vendredi 25
+  it.each(["00:05", "01:00", "05:59"])("jeudi %s : celle de mercredi soir ; ensuite celle de ce soir", (h) => {
+    const k = karteUm(`2026-12-24T${h}:00`, NACHT); expect(k.heute).toMatchObject({ zeit: "22:00-06:00", tag: "2026-12-24" }); expect(k.naechste).toMatchObject({ tag: "2026-12-24", zeit: "22:00-06:00" });
+  });
+  it("la nuit d'hier sans Schicht ce soir : 01:00 la montre, 06:00 non ; ensuite le prochain jour", () => {
+    const T = [[2, "22:00-06:00"], [5, "07:00-15:00"]]; expect(karteUm("2026-12-24T01:00:00", T)).toMatchObject({ heute: { zeit: "22:00-06:00" }, naechste: { tag: "2026-12-26" } });
+    expect(karteUm("2026-12-24T06:00:00", T)).toMatchObject({ heute: null, naechste: { tag: "2026-12-26" } });
+  });
+  it("aucune autre Schicht à venir : elle s'affiche quand même ; une longue nuit commencée à 17:00 aussi", () => {
+    expect(karteUm("2026-12-24T02:00:00", [[2, "22:00-06:00"]])).toMatchObject({ heute: { zeit: "22:00-06:00" }, naechste: null }); expect(karteUm("2026-12-24T02:00:00", [[2, "17:00-03:00"]]).heute).toMatchObject({ zeit: "17:00-03:00" });
+  });
+  it("une carte posée à 01:00 et relue à 14:00 ne montre plus la nuit ; une Schicht de jour d'hier, ou finie à minuit, ne compte jamais", () => {
+    vi.useFakeTimers({ now: new Date("2026-12-24T01:00:00"), toFake: ["Date"] });
+    const k = heuteKarteBauen({ zeilen: [{ tag: "2026-12-23", ort: "O", zeit: "22:00-06:00", von: "22:00", bis: "06:00" }, { tag: "2026-12-26", ort: "P", zeit: "07:00-15:00" }], konto: "k", heute: "2026-12-24" }), sp = { getItem: () => JSON.stringify(k) };
+    expect(heuteKarteLesen({ konto: "k", heute: "2026-12-24", uhr: "01:00", speicher: sp }).heute.ort).toBe("O"); expect(heuteKarteLesen({ konto: "k", heute: "2026-12-24", uhr: "14:00", speicher: sp }).heute).toBe(null);
+    expect(karteUm("2026-12-24T01:00:00", [[2, "07:00-15:00"], [5, "07:00-15:00"]]).heute).toBe(null); expect(karteUm("2026-12-24T00:30:00", [[2, "16:00-00:00"], [5, "07:00-15:00"]]).heute).toBe(null);
   });
 });

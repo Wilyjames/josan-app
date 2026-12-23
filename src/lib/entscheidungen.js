@@ -91,7 +91,7 @@ import { DAYS, berlinTag } from "./dates.js";
 // ce droit (la matrice existante, LUE seulement) — derrière le Schalter
 // read_from["entscheidungen:nur_recht"] = "an" (app_config) ; absent = AUS,
 // la file reste celle d'avant.
-import { rechtOderStandard } from "./rechteSpeicher.js";
+import { rechtOderStandard } from "./rechteSpeicher.js"; import { AELTER_STAND } from "../modules/ln/rechnungWochen1223.js";
 import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART CH7 (12.11.) : readFromKarte pour les règles à interrupteur (fin de fichier)
 import { katalogVerteilung, katalogProfileFuerRegel, empfangsProfile } from "../modules/zwillingRegler/stand.js"; import { rueckbauAn } from "../modules/zwillingRegler/etape8/schalter.js";   // Z1 étape 8 : zwilling:alt_rueckbau_1213 (AUS = l'étape 1)   // Z1 (13.12) : le catalogue distribue (clé zwilling:katalog_verteilung_1213, AUS = rien)
 import { zustandAn, zustandFehltNoch, zustandMischen, zustandBeobachten, messungAus, zustandNurServer } from "../modules/zwillingZustand/zustand.js"; import { q2An } from "../modules/zwillingRegler/q2/schalter.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
@@ -993,8 +993,8 @@ function objektLesen(x) {
     //  Les deux sont INERTES pour les vingt et une règles d'avant : une source
     //  qui ne les écrit pas produit exactement l'entrée d'hier.
     // ------------------------------------------------------------
-    stand: text(x.stand),
-    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null, ...(Array.isArray(x.fuer) ? { fuer: x.fuer.map(text).filter(Boolean) } : null),   // SMART CH7 : `fuer` seulement si la source le nomme
+    stand: text(x.stand), satz: text(x.satz), zaehlt: Number.isInteger(x.zaehlt) && x.zaehlt > 0 ? x.zaehlt : 1,   // A2 23.12 : la phrase propre à l'objet (« KW 45: … ») et combien de cas sa ligne réunit
+    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null, ...(Array.isArray(x.fuer) ? { fuer: x.fuer.map(text).filter(Boolean) } : null), ...(x.medizinisch === true ? { medizinisch: true } : null),   // SMART CH7 : `fuer` seulement si la source le nomme
   };
 }
 
@@ -1120,6 +1120,7 @@ export function entscheidungRang(e, jetzt) {
   const x = e || {};
   const now = alsZeit(jetzt);
   let rang = 0;
+  if (x.stand === AELTER_STAND) return (RANG_IMPAKT[x.impakt] || 0) + (RANG_SCHWERE[x.schwere] || 0);   // A2 23.12 : les vieilles semaines réunies ne passent pas devant cette semaine
 
   // ① LE DÉPART PROCHE. `beginn` est l'heure de prise de poste de la Schicht ;
   //    à défaut, le jour de la Schicht. Une entrée qui ne porte ni l'un ni
@@ -1211,7 +1212,7 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
       : (einNameAn() ? lageText(r.regel, variante ? variante.text : r.text, !!variante) : variante ? variante.text : r.text),   // clé signale:ein_name_1223 : le nom du signal d'abord
     ursache: nichtGemessen
       ? "Die Quelle dieser Regel hat in diesem Durchlauf nicht geantwortet."
-      : (variante ? variante.ursache : r.ursache),
+      : ((objekt && objekt.satz) || (variante ? variante.ursache : r.ursache)),
     besitzer: r.besitzer,
     baustelle: baustelle || null,
     sid: sid || null,
@@ -1241,7 +1242,7 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
     // liste vide dirait « rien n'est touché ».
     stand: (objekt && objekt.stand) || null,
     betroffen: (objekt && objekt.betroffen) || null,
-    nichtGemessen: !!nichtGemessen, ...(objekt && Array.isArray(objekt.fuer) ? { fuer: objekt.fuer } : null),   // SMART CH7
+    nichtGemessen: !!nichtGemessen, ...(objekt && Array.isArray(objekt.fuer) ? { fuer: objekt.fuer } : null), ...(objekt && objekt.medizinisch ? { medizinisch: true } : null),   // SMART CH7
   };
 }
 
@@ -1298,7 +1299,7 @@ function roheFile(welt) {
       // leçon que `eskalationsNamen` (S74), et elle vaut pour l'identité.
       if (gesehen.has(s)) continue;
       gesehen.add(s);
-      out.push(eintrag(regelMitQuelle, { schluessel: s, o, n: 1 }));
+      out.push(eintrag(regelMitQuelle, { schluessel: s, o, n: o.zaehlt || 1 }));
     }
     if (namenlos > 0) {
       out.push(eintrag(regelMitQuelle, {
@@ -1745,7 +1746,7 @@ export const C2_REGELN = Object.freeze([
   c2({ regel: "rechnung_fehlt", schalter: C2_SCHALTER.rechnung_fehlt, quellen: ["rechnungFehlt"], auchSchalter: "business:rechnung_fehlt_alle_wochen_1213", pastilleSchalter: "business:rechnung_fehlt_alle_wochen_1213",   // Z1 N3 HAUT 6 : la clé N3 allume la règle (toutes les semaines à LN accepté) ET la compte au menu
     schwere: "orange", ic: "🧾", impakt: "geld", schicht: "plan", ziel: "plan", besitzer: "lnb", werKann: ["schreiben.ln", "schreiben.erloes_zuordnung"], werKannFuer: ["master", "chefin", "einsatzleiter", "lnb", "statistiker"],
     text: "Rechnung fehlt", abschluss: "Die Baustelle trägt eine Rechnungs-Nr. oder den RE-Haken.",
-    ursache: "Der Leistungsnachweis ist angenommen, aber die Baustelle hat weder Rechnungs-Nr. noch RE-Haken." }),
+    ursache: "Der Leistungsnachweis ist angenommen, aber die Baustelle hat weder Rechnungs-Nr. noch RE-Haken. Gibt es die Rechnung in Lexoffice schon, trag ihre Nummer am Kasten ein." }),
 ]);
 /** Compte au menu ? Une règle `pastille: false` (TB C2) jamais. */
 function mitPastille(e) { const r = e && regelVon(e.regel); if (r && r.pastille === false && r.pastilleSchalter) { try { if ((readFromKarte() || {})[r.pastilleSchalter] === "an") return true; } catch { /* carte illisible : AUS */ } } return !r || r.pastille !== false; }   // Z1 N3 (13.12) : `pastilleSchalter` AN → la règle compte au menu
