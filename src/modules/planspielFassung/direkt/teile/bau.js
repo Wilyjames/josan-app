@@ -57,7 +57,8 @@ export const teil = {
     jetzt.am = { ...(nur ? vor.am : {}), ...Object.fromEntries(orte.map(([n]) => [n, K.jetzt])) };
     const weg = !tot.length || tot[0] === "*" ? [] : orte.map(([n]) => [n, fallenFuer(n, tot)]).filter(([n, keys]) => keys.length && BAU[n].art !== "verweigert");
     for (const [n, keys] of weg) { BAU[n] = gehalten({ keys, davor: gilt ? quelle[n] : null, am: gilt && her.am ? her.am[n] : null, gilt }); jetzt.am[n] = BAU[n].seit ?? null; }
-    if (tot.some(istGlocke)) jetzt.glocke = null;   // les Signale manquent partout : relues dès que la cloche revient
+    // les Signale manquent partout : dit par chaque maison relue, et relues dès que la cloche revient
+    if (tot.some(istGlocke)) { jetzt.glocke = null; for (const [n] of orte) if (BAU[n].m && !BAU[n].fehlt && n !== "sakra") BAU[n] = { ...BAU[n], ohne: ["Signale"] }; }
     // rien de frais : le Teil échoue comme avant, avec la clé tombée pour raison (lauf.js)
     if (tot.length && NAMEN.every((n) => schlecht(BAU[n]) || !BAU[n].art)) return { BAU };
     if (tot.length && tot[0] !== "*") { const seit = NAMEN.map((n) => BAU[n].seit).filter((x) => x != null); luecke(tot, { worte: worteFuer(tot), seit: seit.length ? Math.min(...seit) : null }); }

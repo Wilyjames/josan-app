@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { teil, DOMAENEN, PROFILE } from '../teile/bau.js'
 import { halten } from '../teile/einzel.js'
 import { haeuserForm } from '../form/haeuser.js'
-import { fallenFuer, wortFuer, lochIn } from '../hilfe/luecke.js'
+import { fallenFuer, wortFuer, lochIn, istGlocke } from '../hilfe/luecke.js'
 import { mitMeldungen } from '../hilfe/innenLauf.js'
 import { lesungFuerAutopilot } from '../autopilotLesung.js'
 import { laufen } from '../lauf.js'
@@ -48,7 +48,7 @@ describe('ein Schlüssel fällt: nur die Häuser, die ihn lesen', () => {
     const A = K0(0); await einer(A); aus.add(k); stand = 2; const B = K0(20, A), e = await einer(B), W = B.werte.get('BAU'), tot = NAMEN.filter((n) => fallenFuer(n, [k]).length)
     expect(wortFuer(k)).not.toMatch(/state|plan:|^app/)
     if (!W) { expect(e).toMatchObject({ zustand: 'fehler', kopie: [k] }); expect(tot).toEqual(NAMEN); expect(B.letzte.get('BAU').gelesen).toBe(J); return }
-    for (const n of NAMEN) if (tot.includes(n)) expect(W[n], n).toMatchObject({ m: { stand: 1 }, seit: J, fehlt: [wortFuer(k)] }); else { expect(W[n].m.stand, n).toBe(2); expect(W[n].fehlt, n).toBeUndefined() }
+    for (const n of NAMEN) if (tot.includes(n)) expect(W[n], n).toMatchObject({ m: { stand: 1 }, seit: J, fehlt: [wortFuer(k)] }); else { expect(W[n].m.stand, n).toBe(2); expect(W[n].fehlt, n).toBeUndefined(); expect(W[n].ohne, n).toEqual(istGlocke(k) && n !== 'sakra' ? ['Signale'] : undefined) }
     expect(e.kopie || []).toEqual(tot.length ? [k] : [])
   })
   it('die Sitzung ist zu Ende: wie bisher, der ganze Teil', async () => {
@@ -89,11 +89,16 @@ describe('der Rest der Kette', () => {
     expect(halten({ keys: ['state:msgs'], davor: { wert: { ...wert, ...h }, gelesen: J + 9 * M }, heute: '2026-01-05' }).luecke.ma.seit).toBe(J)
     expect(halten({ keys: ['state:msgs'], davor: { wert, gelesen: J }, heute: '2026-01-06' })).toBe(null); expect(halten({ keys: ['state:msgs'], davor: { wert: null, gelesen: null }, heute: '2026-01-05' })).toBe(null)
   })
+  it('das Haus der Seite ohne Signale: frisch, und es sagt es einmal', () => {
+    const m = (o = {}) => ({ frage: 'F?', antwort: 'A.', achse: { stufen: [{ id: 's', name: 'R', text: '', leer: 'Leer.' }] }, objekte: [], inhalte: [], ...o }), ohne = ['Signale']
+    const { D1 } = haeuserForm({ BAU: { 'profil/einsatzleiter': { m: m() }, fuhrpark: { m: m(), ohne }, material: { m: m({ nichtGelesen: ['Signale: nicht gelesen'] }), ohne } }, EINZEL: { bs: {}, ma: {} }, STAMM: { baustellen: [], mitarbeiter: [] }, heute: '2026-01-05' })
+    expect(D1.h.fuhrpark).toMatchObject({ a: 'A.', ng: ['Signale'] }); expect(D1.h.material.ng).toEqual(['Signale: nicht gelesen'])
+  })
   it('das Haus der Seite: Uhr und Namen stehen im Haus, ein Verbot bleibt ein Verbot', () => {
     const m = (o = []) => ({ frage: 'F?', antwort: 'A.', achse: { stufen: [{ id: 's', name: 'R', text: '', leer: 'Leer.' }] }, objekte: o, inhalte: [] }), BAU = { 'profil/einsatzleiter': { art: 'innen', m: m() }, fuhrpark: { art: 'innen', m: m(), fehlt: ['Tankanfragen'], seit: J }, kraftstoff: { art: 'fehler', m: null, fehlt: ['Tankanfragen'] } }
     const w = { BAU, EINZEL: { bs: { a: m() }, ma: {}, luecke: { bs: { fehlt: ['Tankanfragen'], seit: J } } }, STAMM: { baustellen: [{ id: 'a', name: 'Bau A' }], mitarbeiter: [] }, SAKRA: { sakra: m(), unterkunft: m() }, sakraSeit: J, heute: '2026-01-05' }, { D1 } = haeuserForm(w)
-    expect(D1.h.fuhrpark).toMatchObject({ a: 'A.', ng: ['Tankanfragen'] }); expect(D1.h.fuhrpark.x[0]).toBe('Stand von 10:00 Uhr.'); expect(D1.h.kraftstoff).toMatchObject({ fehlt: 1, ng: ['Tankanfragen: nicht gelesen'] })
-    expect(D1.bs[0].a).toBe('Tankanfragen: nicht gelesen, Stand von 10:00 Uhr. A.'); expect(D1.h.unterkunft).toMatchObject({ ng: ['Unterkunft'] }); expect(D1.h.einsatzleitung.x).toEqual([])
-    expect(haeuserForm({ ...w, verdeckt: (t) => t === 'Tankanfragen' }).D1.h.fuhrpark).toMatchObject({ ng: [], x: ['Stand von 10:00 Uhr.', 'Tankanfragen: für dein Profil nicht sichtbar.'] })
+    expect(D1.h.fuhrpark).toMatchObject({ a: 'Tankanfragen: nicht gelesen, Stand von 10:00 Uhr. A.', ng: ['Tankanfragen'] }); expect(D1.h.kraftstoff).toMatchObject({ fehlt: 1, ng: ['Tankanfragen: nicht gelesen'] })
+    expect(D1.bs[0].a).toBe('Tankanfragen: nicht gelesen, Stand von 10:00 Uhr. A.'); expect(D1.h.unterkunft).toMatchObject({ a: 'Unterkunft: nicht gelesen, Stand von 10:00 Uhr. A.', ng: ['Unterkunft'] }); expect(D1.h.einsatzleitung.x).toEqual([])
+    expect(haeuserForm({ ...w, verdeckt: (t) => t === 'Tankanfragen' }).D1.h.fuhrpark).toMatchObject({ a: 'Stand von 10:00 Uhr. A.', ng: [], x: ['Tankanfragen: für dein Profil nicht sichtbar.'] })
   })
 })

@@ -2,7 +2,8 @@
 //  · une maison qui dépend de la clé garde sa dernière bonne valeur, avec l'heure de SA lecture et le nom de ce qui manque ; sans valeur d'avant : « nicht gelesen » ;
 //  · les autres viennent d'être lues et le restent ; une clé que la table (orte.js) ne connaît pas touche toutes les maisons ;
 //  · une valeur d'un autre jour ou d'un autre profil n'est pas reprise : « heute » et les droits y seraient faux ;
-//  · les Signale (GLOCKE) ne retiennent pas la maison : elle est lue sans eux et le dit elle-même (innenLauf.js#mitMeldungen).
+//  · les Signale (GLOCKE) ne retiennent pas une maison : elle est lue sans eux (innenLauf.js#mitMeldungen) et porte `ohne: ['Signale']`. Seule la maison « Signale »,
+//    qui ne vit que d'eux, garde sa dernière lecture.
 import { trifft } from '../lauf.js'
 import { berlin } from '../kontext.js'
 import { HAENGT_AN, GLOCKE } from './orte.js'
@@ -24,8 +25,8 @@ export const worteFuer = (keys) => [...new Set(keys.map(wortFuer))]
 const alsTabelle = (k) => 'app_state#' + k, nennt = (liste, k) => liste.some((x) => trifft(x, alsTabelle(k)) || trifft(alsTabelle(k), x))
 export const istGlocke = (k) => nennt(GLOCKE, k)
 const BEKANNT = Object.values(HAENGT_AN).flat()
-/** Les clés tombées qui touchent CE lieu (hors Signale). */
-export const fallenFuer = (ort, keys) => keys.filter((k) => !istGlocke(k) && (!HAENGT_AN[ort] || !nennt(BEKANNT, k) || nennt(HAENGT_AN[ort], k)))
+/** Les clés tombées qui retiennent CE lieu ; la cloche ne retient que la maison « Signale ». */
+export const fallenFuer = (ort, keys) => keys.filter((k) => (istGlocke(k) ? ort === 'signale' : !HAENGT_AN[ort] || !nennt(BEKANNT, k) || nennt(HAENGT_AN[ort], k)))
 
 /**
  * Ce que montre un lieu dont ces clés sont tombées. `davor` : sa réponse d'avant, `am` : quand elle a été lue ; `gilt` : même jour, même profil.
