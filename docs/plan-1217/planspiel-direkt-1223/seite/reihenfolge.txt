@@ -4,6 +4,7 @@
 !wenn-welt.js
 !rechner.js
 ungelesen.js
+nur-lesen.js
 figuren.js
 haus.js
 wege.js

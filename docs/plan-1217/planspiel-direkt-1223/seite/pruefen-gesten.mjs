@@ -20,8 +20,9 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   if (BILD) await p.screenshot({ path: path.join(BILD, `gesten-${w}-zurueck.png`) });
   await auf(); ok(N + 'beim nächsten Öffnen von vorn', (await da()).h === '');
   // 3. neue Daten in derselben Bühne verbrauchen den gemerkten Ort nicht
-  await js(o => { oeffnen(o.h, o.r); GESTEN.auf(0); }, wo); const g2 = new Date(Date.now() + 1000).toISOString(), D2 = JSON.parse(JSON.stringify(D.d1)); D2.o[0].k = 'neu'; await p.waitForTimeout(1500); await p.evaluate(m => schick(m), { art: 'stand', quelle: 'direkt', gelesen: g2, d1: pack(D2) }); await p.waitForFunction(g => POST.some(m => m.art === 'gezeigt' && m.gelesen === g), g2, { timeout: 40000 }); await p.waitForTimeout(500);
-  ok(N + 'Tausch lässt den Ort gemerkt', await js(() => !!sessionStorage.getItem('josan-planspiel-ort')) || (await js(() => document.getElementById('toast').innerText)).includes('nicht geantwortet'));
+  await js(o => { oeffnen(o.h, o.r); GESTEN.auf(0); }, wo); await p.waitForTimeout(150); { const m3 = await ruf(); await antwort(m3.nr, { ok: true }); }   /* die App antwortet wie im Betrieb: Ohne Antwort vergisst die Seite den Ort nach 4 Sekunden, und das ist richtig so */
+  const g2 = new Date(Date.now() + 1000).toISOString(), D2 = JSON.parse(JSON.stringify(D.d1)); D2.o[0].k = 'neu'; await p.waitForTimeout(1500); await p.evaluate(m => schick(m), { art: 'stand', quelle: 'direkt', gelesen: g2, d1: pack(D2) }); await p.waitForFunction(g => POST.some(m => m.art === 'gezeigt' && m.gelesen === g), g2, { timeout: 40000 }); await p.waitForTimeout(500);
+  ok(N + 'Tausch lässt den Ort gemerkt', await js(() => !!sessionStorage.getItem('josan-planspiel-ort')));
   // 4. kein Recht, keine Antwort: gesagt, nichts gemerkt
   await js(() => GESTEN.auf(0)); await p.waitForTimeout(150); m = await ruf(); await antwort(m.nr, { ok: false, grund: 'nicht_offen' }); await p.waitForTimeout(200); ok(N + 'fehlendes Recht wird gesagt', (await js(() => document.getElementById('toast').innerText)).includes('nicht offen')); ok(N + 'nichts gemerkt', await js(() => sessionStorage.getItem('josan-planspiel-ort') === null));
   await js(() => GESTEN.auf(0)); await p.waitForTimeout(4300); ok(N + 'keine Antwort wird gesagt', (await js(() => document.getElementById('toast').innerText)).includes('nicht geantwortet'));
