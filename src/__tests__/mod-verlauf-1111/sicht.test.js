@@ -45,7 +45,7 @@ describe("① la tuile « heute » compte le jour de BERLIN, et se tait hors de 
   });
   it("l'écran passe par elle et rend « — » pour l'inconnu", () => {
     expect(VUE).toContain("return heuteZahl(alle, jetzt, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }));");
-    expect(VUE).toContain('<div className="kv">{heute == null ? "—" : heute}</div>');
+    expect(VUE).toContain('<div className="kv">{heute == null ? "—" : unvollstaendig && !heute ? "–" : heute}</div>');
     expect(VUE).not.toContain("toDateString()");
   });
 });
@@ -63,7 +63,7 @@ describe("② le filtre « Bereich » garde son choix visible", () => {
     expect(bereichsWahl([], "lohn")).toEqual(["lohn"]);
   });
   it("la tuile « Bereiche » compte toujours les DONNÉES, le menu passe par la règle", () => {
-    expect(VUE).toContain('<div className="kv">{domaenen.length}</div>');
+    expect(VUE).toContain('<div className="kv">{unvollstaendig && !domaenen.length ? "–" : domaenen.length}</div>');
     expect(VUE).toContain("{bereichsWahl(domaenen, fDomaene).map((d) => <option key={d} value={d}>{dIc(d)} {dLabel(d)}</option>)}");
   });
 });
@@ -102,7 +102,7 @@ describe("④ l'écran ne tombe pas et ne ment pas sur une lecture", () => {
   it("une lecture tombée se DIT, une relecture en route aussi", () => {
     expect(VUE).toContain(".catch(() => { if (ok) { setUnvollstaendig(true); setLaedt(false); setLiest(false); } });");
     expect(VUE).not.toContain(".catch(() => setLaedt(false))");
-    expect(VUE).toContain('{liest ? tt("Wird geladen …") : tt("Keine Einträge für diese Auswahl.")}');
+    expect(VUE).toContain('{liest ? tt("Wird geladen …") : tt(unvollstaendig && !alle.length ? "Der Verlauf konnte gerade nicht gelesen werden." : "Keine Einträge für diese Auswahl.")}');
   });
   it("les deux champs de la Richtigstellung et le bouton d'archive se nomment", () => {
     expect(VUE).toContain('aria-label={tt("Was war falsch? (Pflicht)")}');

@@ -31,7 +31,7 @@
 //   · `x || {}` sur un fait : « pas lu », « lu et vide » et « lu » sont trois
 //     états, et une source absente se dit absente (`gemessen: false`).
 // ============================================================
-import { clean, slug } from "../format.js";
+import { clean, slug } from "../format.js"; import { nichtAllesGeladen } from "../planUngelesen.js";
 import {
   normalisieren, relativesDatum, RELATIV, datumAus, uhrzeitAus, kwAus, jahrAus, monatVon,
 } from "./lesehilfe.js";
@@ -946,7 +946,7 @@ export function tagesAntwort(p, welt, drole = "") {
   const drin = new Set(geplant.map((x) => x.name.toLowerCase()));
   const sd = welt && welt.data && welt.data.stammdaten ? welt.data.stammdaten : null;
   const liste = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : null;
-  const antraege = welt && Array.isArray(welt.antraege) ? welt.antraege : null;
+  const antraege = welt && Array.isArray(welt.antraege) && (welt.antraege.length || !nichtAllesGeladen("state:antraege")) ? welt.antraege : null;   // 23.12. : gefallene Lesung → « nicht gelesen », nie « keine Abwesenheit »
   const gilt = antraege === null ? null : antraege
     .filter((a) => a && ABWESENHEIT_TYP.includes(txt(a.typ)) && ABWESENHEIT_STATUS.includes(txt(a.status)) && txt(a.von))
     .filter((a) => String(a.von).slice(0, 10) <= p.datum && String(a.bis || a.von).slice(0, 10) >= p.datum);

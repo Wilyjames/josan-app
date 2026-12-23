@@ -12,7 +12,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { bestaetigungRepository, rueckRepository } from "./repository.js";
+import { bestaetigungRepository, rueckRepository, CONF_KEY, CONF2_KEY } from "./repository.js"; import { useLeseFehler } from "../../lib/leseFehlerHook.js"; import { antwortenUngelesen } from "../../lib/antwortenUngelesen.js";
 // §14.1 — l'écran n'écrit plus : il COMMANDE. Les règles (qui a le droit,
 // ce que le métier interdit, ce que l'acte entraîne, ce qu'il faut
 // rafraîchir) vivent dans la commande, une fois, pour tous ses appelants.
@@ -196,6 +196,7 @@ export function useUnbestaetigt(week, { waState } = {}) {
     enabled: !!tag,
   });
   const daten = q.data || { rueck: [], faelle: [], erinnerungen: {} };
+  const ungelesen = !!useLeseFehler([CONF_KEY, CONF2_KEY]) && antwortenUngelesen();
 
   const zeilen = useMemo(
     () => unbestaetigteZeilen(week, best.statusMap, { waState: waState || {}, erinnerungen: daten.erinnerungen }),
@@ -212,7 +213,7 @@ export function useUnbestaetigt(week, { waState } = {}) {
     const offeneRueck = daten.rueck.filter((r) => r.st === "offen");
     const offeneFaelle = daten.faelle.filter((f) => f.status === "offen");
     return {
-      laedt: q.isLoading || best.laedt,
+      laedt: q.isLoading || best.laedt || ungelesen, ungelesen,   // 23.12. : Antworten nicht gelesen → niemand « hat nicht bestätigt », niemand wird erinnert
       zeilen,                       // MA en attente (offen/pendeln/geändert)
       rueck: daten.rueck, offeneRueck,
       faelle: daten.faelle, offeneFaelle,
@@ -224,5 +225,5 @@ export function useUnbestaetigt(week, { waState } = {}) {
       refresh,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tag, zeilen, q.data, q.isLoading, best.laedt, best.statusMap]);
+  }, [tag, zeilen, q.data, q.isLoading, best.laedt, best.statusMap, ungelesen]);
 }

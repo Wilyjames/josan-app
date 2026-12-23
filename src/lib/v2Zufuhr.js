@@ -94,11 +94,12 @@ export function v2VertretungLaden() {
 export function v2BestaetigungLaden(weekTag) {
   return import("./woche.js")
     .then(async (wo) => {
-      if (wo.bestaetigungsTorLesen() != null) return true;
+      const { antwortenUngelesen } = await import("./antwortenUngelesen.js");   // die Karte steht, aber leer, weil ihre Lesung fiel : nicht « 0 bestätigt »
+      if (wo.bestaetigungsTorLesen() != null) return !antwortenUngelesen();
       if (!weekTag) return false;
       const { bestaetigungRepository } = await import("../modules/bestaetigung/repository.js");
       await bestaetigungRepository.list(weekTag);
-      return wo.bestaetigungsTorLesen() != null;
+      return wo.bestaetigungsTorLesen() != null && !antwortenUngelesen();
     })
     .catch(() => false);
 }

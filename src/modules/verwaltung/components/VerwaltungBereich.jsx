@@ -900,7 +900,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
                   <button className="linkbtn del" title={tt("Dokumenttyp löschen")} aria-label={tt("Dokumenttyp löschen")} onClick={() => loeschen(t)} data-anker="verwaltung.verwaltung.dokument-typ-loeschen">🗑</button>
                 </>}</td>
               </tr>))}
-            {!vw.dokumentTypen.length && <tr><td colSpan={5} className="fns">{tt("Noch kein Dokumenttyp — mit ＋ Typ anlegen.")}</td></tr>}
+            {!vw.dokumentTypen.length && <tr><td colSpan={5} className="fns">{tt(oderLuecke("Noch kein Dokumenttyp — mit ＋ Typ anlegen.", VERWALTUNG_KEY))}</td></tr>}
           </tbody></table>
         </div>
         {/* 04.09.2026, ronde ABC — LA CORBEILLE SE VOIT. Une pièce en corbeille
@@ -2561,14 +2561,14 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
     <div className="kf-lt">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🔒")}</span>
-          <span className="sec-t">{tt("MEDIZINISCHE UNTERLAGEN")} ({docs.length})</span>
+          <span className="sec-t">{tt("MEDIZINISCHE UNTERLAGEN")} ({zahlOderStrich(docs.length)})</span>
           <span className="grow" />
           {!form && !wacheFehler && medTypen.length > 0 && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} data-anker="verwaltung-medizinisch-hochladen"
             onClick={() => setForm({ mitarbeiterId: "", typId: "", ausgestelltAm: "", ablaufAm: "", dateiId: null, fname: null, notiz: "" })}>＋ {tt("Hochladen")}</button>}
         </div>
         <div className="sec-b">{wacheFehler && <div className="hint orange" role="status" data-testid="verwaltung-medizinisch-schreibwache-refus">🔒 {wacheFehler}</div>}
           <div className="hint">{tt("Art. 9 DSGVO — besondere Kategorie. Jeder Zugriff auf den Inhalt wird protokolliert. Der Inhalt erscheint nirgendwo sonst in der App.")}</div>
-          {medTypen.length === 0 && <div className="hint" style={{ marginTop: 8 }}>{tt("Kein medizinischer Dokumenttyp angelegt — im Menü „Dokumente & Scheine“ einen Typ der Kategorie „Medizinisch“ anlegen.")}</div>}
+          {medTypen.length === 0 && <div className="hint" style={{ marginTop: 8 }}>{tt(oderLuecke("Kein medizinischer Dokumenttyp angelegt — im Menü „Dokumente & Scheine“ einen Typ der Kategorie „Medizinisch“ anlegen.", VERWALTUNG_KEY))}</div>}
 
           {form && (
             <div className="kf-item blau" style={{ margin: "10px 0" }}>

@@ -118,7 +118,7 @@ describe("n°336 · KETTE — koordination → i18n, et retour", () => {
     // visible le jour ou quelqu'un croit l'avoir traduit.
     const einsatz = TOUTES_TUILES.find((k) => k.rolle === "einsatzleiter");
     expect(einsatz.haupt).toBe("3 Schichten");
-    expect(GF_SOURCE).toMatch(/\{c\.haupt\}/);
+    expect(GF_SOURCE).toMatch(/\{titelOhneNull\(c\.haupt\)\}/);   // 23.12. : « 0 offen » → « – offen », wenn eine Quelle gefallen ist
     expect(GF_SOURCE).not.toMatch(/\{tt\(c\.haupt\)\}/);
   });
 });

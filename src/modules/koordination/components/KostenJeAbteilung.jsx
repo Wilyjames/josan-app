@@ -22,6 +22,7 @@ import { useQuery, useQueries } from "@tanstack/react-query";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
+import { zahlOderStrich } from "../../../lib/planUngelesen.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { unterkunftRepository, unterkunftVertragRepository, unterkunftZahlungRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
@@ -93,12 +94,12 @@ export default function KostenJeAbteilung({ istErreichbar = () => false, goto = 
                   ? <button type="button" className="btn-ghost sm" data-anker={`kostenblick-abteilung.oeffnen.${z.rolle}`}
                     onClick={() => goto(z.view)}>{z.ic} {tt(z.titel)} ›</button>
                   : <span>{z.ic} {tt(z.titel)}</span>}</td>
-                <td data-betrag={z.gemessen ? z.betrag.toFixed(2) : ""}>{z.gemessen ? euro(z.betrag) : <span className="hint">{tt(NICHT_GEMESSEN)}</span>}</td>
+                <td data-betrag={z.gemessen ? z.betrag.toFixed(2) : ""}>{z.gemessen ? zahlOderStrich(euro(z.betrag)) : <span className="hint">{tt(NICHT_GEMESSEN)}</span>}</td>
               </tr>
             ))}
           </tbody>
           <tfoot><tr data-rolle="gesamt"><th>{t.vollstaendig ? tt("Gesamt") : tt("Gesamt (gemessen)")}</th>
-            <th data-betrag={t.gesamt == null ? "" : t.gesamt.toFixed(2)}>{t.gesamt == null ? tt(NICHT_GEMESSEN) : euro(t.gesamt)}</th></tr></tfoot>
+            <th data-betrag={t.gesamt == null ? "" : t.gesamt.toFixed(2)}>{t.gesamt == null ? tt(NICHT_GEMESSEN) : zahlOderStrich(euro(t.gesamt))}</th></tr></tfoot>
         </table>
         {!t.vollstaendig && <div className="hint">{tt("Nicht gemessen (kein Leserecht oder noch nicht gelesen)")}: {t.fehlend.map((x) => tt(x)).join(", ")}</div>}
         {matAn && t.zeilen.some((z) => z.grund === "geld_verborgen") && <div className="hint" data-anker="kostenblick-abteilung.geld-verborgen">{tt("Material: Mietbeträge sind für dieses Profil verborgen.")}</div>}

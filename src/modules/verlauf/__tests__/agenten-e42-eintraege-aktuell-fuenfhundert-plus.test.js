@@ -160,7 +160,7 @@ const VUE = readFileSync(new URL("../components/VerlaufView.jsx", import.meta.ur
 describe("décision 42 ④ la tuile passe par cette porte", () => {
   it("le grand chiffre n'est plus `alle.length` nu", () => {
     expect(VUE).toMatch(/import \{[^}]*eintraegeZahl[^}]*\} from "\.\.\/zaehler\.js"/);   // P070-11 : le chiffre (eintraegeZahl) et la réserve (nullVermerk) de la même porte
-    expect(VUE).toContain('<div className="kv">{eintraegeZahl(alle.length, voll)}</div>');
+    expect(VUE).toContain('<div className="kv">{unvollstaendig && !alle.length ? "–" : eintraegeZahl(alle.length, voll)}</div>');
     expect(VUE, "le nombre brut est revenu dans la tuile")
       .not.toContain('<div className="kv">{alle.length}</div>');
   });
@@ -191,7 +191,7 @@ describe("décision 42 ④ la tuile passe par cette porte", () => {
     // écran. Ce compte-là sort de `quelle` : plancher tant que l'archive
     // n'est pas dépliée, exact dès qu'elle l'est.
     expect(VUE).toContain(
-      "<b>{eintraegeZahl(gefiltert.length, voll && !mitArchiv)}</b>");
+      '<b>{unvollstaendig && !gefiltert.length ? "–" : eintraegeZahl(gefiltert.length, voll && !mitArchiv)}</b>');
     expect(VUE, "le nombre brut est resté sous la barre de filtres")
       .not.toContain("<b>{gefiltert.length}</b>");
   });

@@ -94,7 +94,7 @@ describe("B3 ③ un Bearbeitungsstand illisible ne se compte pas « Neu »", () 
 
   it("les quatre tuiles affichent « – » au lieu d'un chiffre faux", () => {
     for (const f of ["neu", "in_bearbeitung", "bearbeitet", "archiviert"])
-      expect(v).toContain(`{dz.statusUngelesen ? "–" : dz.bilanz.${f}}`);
+      expect(v).toContain(`{dz.statusUngelesen ? "–" : zahlOderStrich(dz.bilanz.${f})}`);
   });
 
   it("la tuile du document dit « Stand nicht gelesen »", () => {

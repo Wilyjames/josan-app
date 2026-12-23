@@ -79,7 +79,8 @@ describe("④ portée : dates.js, Datencenter (3 fichiers) et Dispo-Posteingang 
   const zurueck = (s) => s
     .replace(/ import \{ jahrStelle \} from "\.\.\/\.\.\/\.\.\/lib\/dates\.js";   \/\/ fix:datum_jjjj_1222 \(AUS : « 2-digit », hier\)/g, "")
     .replace("import { isoDay, heuteIso, jahrStelle } from", "import { isoDay, heuteIso } from")
-    .replace(/year: jahrStelle\(\)/g, 'year: "2-digit"');
+    .replace(/year: jahrStelle\(\)/g, 'year: "2-digit"')
+    .replace(' import { zahlOderStrich } from "../../../lib/planUngelesen.js";', "").replace(/zahlOderStrich\(((?:dossiers|dz)\.[a-z_.]+)\)/g, "$1");   // A3 23.12 : « – » statt 0 (Quelle gefallen)
   for (const p of DATEIEN) {
     it(`${p.split("/").pop()} : branché sur jahrStelle() ; sans lui, le fichier d'hier (h88) à l'octet`, () => {
       const heute = fs.readFileSync(path.join(WURZEL, p), "utf8");

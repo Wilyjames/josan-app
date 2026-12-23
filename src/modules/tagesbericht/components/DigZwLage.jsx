@@ -29,7 +29,7 @@ export function LageAus({ lage, stil = true }) {
 // ---------------------------------------------------------------- conteneurs (lectures du même cache)
 /** Übersicht : la Lage + le repli des tuiles du Cockpit sans Befund (Ungedeckt, Fristen). */
 /** L'export par défaut (audit-schirm-rendu) : sans props, il peint la Lage d'un jour sans lecture — « nicht gemessen ». */
-export default function UebersichtLage({ heute = heuteIso(), heuteDaten = [], gesehen = new Set(), gesamt = null, periode = "", gesten = {} } = {}) {
+export default function UebersichtLage({ heute = heuteIso(), heuteDaten = [], fehlerHeute = null, gesehen = new Set(), gesamt = null, periode = "", gesten = {} } = {}) {
   const vertrAn = sicher(tagesberichtVertretungAn) && sicher(tagesberichtUngedecktKachelAn);
   const { von, bis } = planZeitraum(heute);
   const vp = useVertretungsplan(von, bis, { an: vertrAn });
@@ -37,7 +37,7 @@ export default function UebersichtLage({ heute = heuteIso(), heuteDaten = [], ge
   const fristAn = sicher(tagesberichtFristenAn);
   const fw = useFristenWoche(wochenAnfang(heute), { an: fristAn });
   const fristen = fristAn && !fw.fehler && fw.daten ? (fw.daten.funktionen || []).reduce((n, f) => n + (f.termine || []).length, 0) : null;
-  return <LageAus lage={uebersichtLage({ heute: heuteDaten, gesehen, gesamt, periode, ungedeckt, fristen }, gesten)} />;
+  return <LageAus lage={uebersichtLage({ heute: heuteDaten, fehlerHeute, gesehen, gesamt, periode, ungedeckt, fristen }, gesten)} />;
 }
 
 export function StammLage({ heute }) {

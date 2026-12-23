@@ -58,7 +58,7 @@ export function profilGewicht({ profil, welt } = {}) {
   const mein = lies(() => entscheidungenFuerOhneVeroeffentlichung(profil, welt));
   const m = schleifenLast(mein);
   const g = schleifenLast([...gemessen(alle), ...gemessen(mein)]);
-  if (!g.faelle && nichtAllesGeladen()) return { gelesen: false, glied };   /* C4 23.12 : « 0 %, nichts blockiert », personne ne l'a compté */ const anteil = stundenOderNull(g.stunden != null && g.stunden > 0 ? Math.min(100, Math.round(((m.stunden || 0) / g.stunden) * 100)) : null, stundenVollstaendig([...gemessen(alle), ...gemessen(mein)], stundenVon, STUNDEN_JE_FALL));
+  if ((!g.faelle || !m.faelle) && nichtAllesGeladen()) return { gelesen: false, glied };   /* C4 23.12 : « 0 %, nichts blockiert », personne ne l'a compté */ const anteil = stundenOderNull(g.stunden != null && g.stunden > 0 ? Math.min(100, Math.round(((m.stunden || 0) / g.stunden) * 100)) : null, stundenVollstaendig([...gemessen(alle), ...gemessen(mein)], stundenVon, STUNDEN_JE_FALL));
   const anteilFaelle = g.faelle > 0 ? Math.min(100, Math.round((m.faelle / g.faelle) * 100)) : null;
   const ohne = ({ ids, ...x }) => { void ids; return x; };
   return { gelesen: true, mein: ohne(m), gesamt: ohne(g), anteil, anteilFaelle, glied };
