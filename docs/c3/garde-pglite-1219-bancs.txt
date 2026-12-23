@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 567, via une aide : 1127, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 568, via une aide : 1127, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -296,6 +296,7 @@ src/__tests__/okt-pruefen-pglite.test.js
 src/__tests__/okt-staging-reihenfolge-pglite.test.js
 src/__tests__/okt-tabellen-pglite.test.js
 src/__tests__/p26-1114/azkeinstellungen-spiegel-pglite.test.js
+src/__tests__/p3-projekt-auto-1223/reservieren-pglite.test.js
 src/__tests__/perf-0311/eventlog-archiv-pglite.test.js
 src/__tests__/perf-0311/perf-notifications-policy-pglite.test.js
 src/__tests__/perf-0311/perf-realtime-publikation-pglite.test.js
