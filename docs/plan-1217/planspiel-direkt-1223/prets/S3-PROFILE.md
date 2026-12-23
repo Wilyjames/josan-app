@@ -22,3 +22,17 @@
 - Lectures du serveur en plus que le lot 1, clé AN : leçons (Einsatzleitung, Teamleiter, LN), Befunde (Statistiker), décisions de logement (Unterkunft).
 - En cours : la grande série voisine (1 075 fichiers) sur le code final. La première, sur le lot 1, a été arrêtée en route ; elle avait aussi un rouge dans `p057-lohn-kommunikation` (bandeau push), pas encore comparé à la base.
 - Pas essayé : app montée avec les clés de production, temps réel, vitesse mesurée au ralenti.
+
+## Lot 3 · 23.12.2026 : vu dans l'app montée (base inventée, clés de la production H96)
+- Même branche @ c59d7ea2cd2. Même clé, éteinte. Aucune migration. Banc : `scripts/smart-profil-1223/mass.mjs`.
+- **Ne pas prendre les lots 1 et 2 seuls.** Défauts que seule l'app montée a montrés, corrigés ici :
+  1. Le Mitarbeiter ne voyait pas sa carte : en production, Heute passe par `MaHeuteTor`, pas par `LageMitarbeiter`. Elle est maintenant en haut de Heute.
+  2. La carte était à 1 500 px (jusqu'à 9 300 px pour la direction) : une règle de `css:neu_unten_1221` la mettait plus bas. Elle est maintenant juste sous le salut, à 379 px au téléphone.
+  3. Fuhrpark, Kraftstoff et d'autres voyaient d'abord « Die Rechnung für diese Woche fehlt », le travail du LN-Management. La première place ne prend plus que ce qui est au métier de la personne.
+  4. « Lose knapp » comptait un Los et en nommait un autre. Il nomme maintenant celui qu'il compte, avec le nombre de positions.
+  5. Les leçons étaient lues une deuxième fois, et le banc `s6-kette-erfahrung` était rouge. Elles viennent maintenant de la coque.
+- **À décider** : chez la direction et l'Administrator, le Leitstand reste devant (ordre du Chef), donc la carte est loin en bas, vers 6 000 à 9 000 px. La mettre sous le salut pour eux aussi = une condition à enlever dans `ProfilTag.jsx` (`oben`).
+- Montée et relue : les seize profils à 360 (matin ou soir, plusieurs les deux), sept à 768 ou 1440. Rien ne déborde.
+- Vitesse, processeur ×4, 360 : Einsatzleitung, carte à l'écran en 1,3 s ; direction, 2,7 s. Blocs de plus de 200 ms : oui, jusqu'à 773 ms avec la clé et 808 ms sans elle pour l'Einsatzleitung. Ils étaient déjà là ; la limite de 200 ms n'est pas tenue par la page. Direction sans la clé : pas mesurée, le navigateur s'est fermé.
+- Pas essayé : mise à jour en direct pendant qu'une autre personne agit ; mode sombre dans l'app montée (les cartes seules : oui).
+- En cours : la grande série voisine (1 075 fichiers), relancée seule sur c59d7ea2cd2. Les passages d'avant ont été arrêtés : trop de choses à la fois, la mémoire a manqué.
