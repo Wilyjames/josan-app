@@ -1,6 +1,6 @@
 # Z4-APP-START — l'ouverture de l'app, une seule tête (23.12.2026)
 
-Branche `c4/app-start-tete-1223` @ adec7c9301f, base `c4/app-gesamt-1223` @ 0fb83a07858, plus MA-TELEFON 71d20a8d5a8. **PAS PRÊT : la grande série tourne encore** : parties 1 et 2 finies sur 9d3ea72cef7, 3 à 16 sur 81ba0db6f8b. Aucune migration. Rien d'allumé.
+Branche `c4/app-start-tete-1223` @ 107bfbcb501, base `c4/app-gesamt-1223` @ 0fb83a07858, plus MA-TELEFON 71d20a8d5a8. **PAS PRÊT : la grande série tourne encore** : parties 1 et 2 finies sur 9d3ea72cef7, 3 à 16 sur 81ba0db6f8b. Les 48 fichiers rouges vus jusqu'ici, rejoués seuls : 19 rouges sur la tête, les 19 mêmes sur la base nue. Aucune migration. Rien d'allumé.
 Réunit : calculs du démarrage (Z4), lectures (Z5), règles de style, premier chargement du Mitarbeiter.
 
 ## Clés, dans l'ordre (COORD2 seul allume)
@@ -26,6 +26,8 @@ Cadre visible en 3,2 à 4,0 s, 15 à 18 blocs de plus de 200 ms, le plus long 85
 ## Ajouté le soir
 - **Styles en un vrai fichier** (`VITE_PERF_CSS_DATEI_1223`, build) : même texte à l'octet, même ordre des feuilles. Lage : 3,3 → 2,9 s (quatre essais alternés). Mitarbeiter, première ouverture complète : 6,3 à 6,5 → 5,8 à 6,1 s. Pas essayé : vrai iPhone, réseau coupé.
 - **`perf:app_start_spaeter_1223`** : sur la tête réunie elle gagne ≈ 0,3 s (2,97 → 2,69 s, six essais alternés, beaucoup de bruit). Je la conseille maintenant, en dernier.
+- **Mesure sans l'outil de profil** (il ralentit la page), neuf ouvertures alternées par côté, machine bruitée : Lage visible en 3,5 s tout éteint, 2,9 s avec quatre clés et le build. **But de 2 s pas tenu.** Le détail complet de la Lage n'arrive qu'après 9 à 11 s : c'est du calcul, pas de l'attente du serveur.
+- **Semaine découpée une fois** : quatre calculs de la Lage de plus lisent la version gardée (sans clé, même texte : Direction et Einsatzleitung comparés).
 - **À dire au Chef avant d'allumer** : les nombres du menu changent, parce qu'ils deviennent justes. Aujourd'hui le menu dit « Bestätigungen 2 » quand la liste dit 7 Fälle ; au banc, la première ouverture montre 3 points à traiter au lieu de 21 pendant 55 s. Le défaut de 55 s est aussi traité par `fix:netz_schritt_eins_1223` (Z0).
 
 ## Deux différences éteint / allumé trouvées et corrigées (b805ded06ad)
