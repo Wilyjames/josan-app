@@ -2,6 +2,8 @@
 // KOMMTBAU und SZENBAU (kommt-neu, szen-neu) legen sich, wenn sie da sind, über die Horizonte in m.kommt und die Szenarien in m.halt.
 // Pflicht sind D1 (die Plätze der Dinge), KENN (Kennung → Platz) und die Stammdatei; jeder andere Teil darf fehlen: Dann steht hier sein letzter Wert von heute
 // (die Liste „Nicht gelesen“ nennt ihn mit seiner Uhrzeit, host/sagen.js), und ohne einen solchen steht er in D2.ng. Nach Mitternacht gilt kein Wert von gestern.
+import { FOLGE_SCHALTER } from '../wegeFolge.js'
+import { schalterAn } from '../../../../lib/schalterKarte.js'
 import { berlin } from '../kontext.js'
 const GERN = ['BAU', 'VERLAUF', 'FAELLE', 'MOTOREN', 'STUNDEOUT', 'PROFILE', 'SIGNALE', 'ABLAEUFE', 'EINSTELLEN', 'KOMMTBAU', 'SZENBAU', 'DRAN', 'FRISTWERK', 'QM', 'QM2']
 export const teil = {
@@ -17,6 +19,7 @@ export const teil = {
     /* Das Leitwerk des Quality Managers (teile/qm.js). Ohne die Liste steht dort der Grund ; ein Profil, das sie nicht sehen darf, bekommt keinen Block */
     const QM = da('QM'); if (QM && !/sichtbar/.test(QM.ng || '')) { const [{ qmForm }, { finder }, { s }, { schirmName, pfad }, { menueVon }] = await Promise.all([import('../form/qm.js'), import('../form/rest.js'), import('../form/worte.js'), import('../gesten/tabelle.js'), import('../gesten/menue.js')]), m = menueVon(K.wer ?? K.profil); D2.qm = qmForm(QM, { s, ...finder(K.D1, K.IQ.mitarbeiter || []), schirm: schirmName, weg: pfad, offen: (v) => m.has(v), zwei: da('QM2') }) }
     if (da('DRAN') == null) (D2.ng ||= []).push(['wer ist dran', 'nicht gelesen: es steht das zuständige Profil da'])
+    if (schalterAn(FOLGE_SCHALTER) === true) D2.wf = 1   // die Seite empfiehlt dann wie App und Josan: zuerst der Weg ohne Hindernis (wegeFolge.js)
     if (K.erst || folgen) D2.wird = 1   // auch ohne die Ereignisse ist die Öffnung nicht zu Ende: sonst meldete die Seite ihr Kommen als Änderung ; erster Schritt einer Öffnung (oeffnen.js): die Seite sagt „wird gelesen“ statt „nicht gelesen“
     return { D2: d2Fuer(D2, K.profil) }   // Beträge nur mit dem Recht der App darauf (ich.js)
   },
