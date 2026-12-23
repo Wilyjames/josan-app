@@ -1,6 +1,6 @@
 # CSS-TELEFON : défauts vus à 360 et 390 (23.12.)
 
-Branche `c4/app-css-telefon-1223` @ 6a72eb6c4d7. Preuve commune : `css-1223/telefon-360-avant-apres-lots-1-2.jpg`. « vu » = image regardée après correction.
+Branche `c4/app-css-telefon-1223` @ 4b58fb45439. Preuves : `css-1223/telefon-360-avant-apres-lots-1-2.jpg` et `…-lot-3.jpg`. « vu » = image regardée après correction.
 
 | Écran | Défaut | Correction | État |
 |---|---|---|---|
@@ -22,12 +22,20 @@ Branche `c4/app-css-telefon-1223` @ 6a72eb6c4d7. Preuve commune : `css-1223/tele
 | MA Stunden | Soll qui barre les chiffres ; date et gabarit superposés dans « Tag nachmelden » | stunden-zeile.css, ma-b3.css | FAIT, vu |
 | MA Tank, Anträge, Profil | cartes qui se touchent, compteur illisible, icône décalée | ma-b3.css, t2-mitarbeiter.css, maPremium.js, profilStil.js | FAIT, vu sauf le compteur |
 | Chat | heure et compteur non lus en vert trop pâle | teamPremium.css | FAIT, mesuré |
+| Tous | le bouton « J » couvre « Öffnen », « Fragen », la fin des lignes | telPremium/t3-zentrale.css | FAIT, vu |
+| LN-Postfach | l'aperçu passe sous la barre du bas et couvre les boutons | lnPostfachDesign1212.css | FAIT, vu |
+| Projektierung | « Öffnen » hors écran | DossierListe.jsx, projektierung.css | FAIT, vu |
+| Fuhrpark (tuiles du Zwilling) | « Führersche-in », « Versicheru-ng » cassés | verhalten/stil.js | FAIT, vu |
+| Bestätigungen | filtre décalé vers la droite | refonte/kommunikation.js | FAIT, vu |
+| Anfragen, Übergabe-Protokolle, Abweichungen, Konto | textes trop pâles | kommRahmen.css, refonte/fuhrpark.js, komponenten.css | FAIT, couleurs relevées |
+| Kraftstoff, fenêtres à 320 | complément du libellé sur une autre ligne | belegKommentar.css | FAIT, banc vert |
+| Lage | « Schön, dass du da bist. » trop pâle sur le dégradé (4,14) | à signaler aux fenêtres de la Lage | MANQUE |
 | En-tête | « KW 52 · 21.12-27.1… » et « Leistungsnachweis|e » coupés à 360 | feuille commune, demandé à CSS-SOCLE | MANQUE |
 | Wochen-Übersicht | « Archiv » sort de l'écran à 360 | zentraleV2.js, demandé à CSS-SOCLE | MANQUE |
-| Benachrichtigungen | la croix seule sur sa ligne | styles.js, à demander à CSS-SOCLE | MANQUE |
+| Benachrichtigungen | la croix seule sur sa ligne | styles.js, demandé à CSS-SOCLE | MANQUE |
 | Tableaux | gris trop pâle sur ligne beige | attend l'avis du Chef | MANQUE |
 | Datencenter, Stammdaten | page très longue (292 000 et 63 000 de haut avec les données inventées) | à voir avec le domaine | MANQUE |
 | Wochenplan | quatre rangées de boutons par Baustelle avant le premier nom | à voir avec A1 | MANQUE |
 | « trois gros boutons collés en bas » | l'écran exact n'est pas nommé ; supposé : « Wirkung dieser Änderung » | telPremium/t3-zentrale.css | FAIT, vu ; le Chef doit confirmer que c'est bien cet écran |
 
-**Ce soir provisoire : 25 lignes, 19 corrigées (dont 1 à confirmer), 6 restantes.** Pas encore regardé : les fenêtres au-delà des 6 premières par écran, tous les écrans chez tous les profils.
+**Provisoire : 33 lignes, 26 corrigées (dont 1 à confirmer), 7 restantes.** Pas encore regardé : les fenêtres au-delà des 6 premières par écran, le bas des pages chez les autres profils.
