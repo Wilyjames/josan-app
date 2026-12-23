@@ -1,5 +1,6 @@
 // Moteurs 6 à 8 : Kommt, Kosten, Gelernt (script d'origine : ausfuhr/f/motoren2.js, et le nettoyage de « gelernt » de motoren3.js).
 import { berlin } from '../kontext.js'
+import { standSatz } from '../hilfe/luecke.js'
 import { GLIED, de, gelesen, isoAus, kopfVon, liste, mehrzahl, namenVon, objekte, ohneEuro, plus, rund, schichtenDerWoche, std, wannVon, wochenStand } from '../motoren/hilfen.js'
 
 const MAISONS = Object.freeze(['profil/einsatzleiter', 'fuhrpark', 'kraftstoff', 'antraege', 'projekte', 'berichte', 'verwaltung', 'qm', 'material', 'unterkunft', 'finanzen'])
@@ -56,7 +57,7 @@ export const teil = {
     // 6 · Was kommt auf uns zu?
     const F = fristenAus(BAU), jm = Math.floor(K.jetzt / 60000), E = await einsaetze(K, { Q, EIN, WO, index: MOTLES0 && MOTLES0.index }), tagEnde = berlinMinuten(plus(heute, 1), '00:00')
     const sch = (a, b) => { if (!E) return null; const l = E.filter((e) => e.segment.von < b && e.segment.bis > a); return { anzahl: l.length, personen: l.reduce((n, e) => n + e.posten.reduce((m, p) => m + p.anzahl, 0), 0) } }
-    const keine = !MAISONS.some((d) => gelesen(BAU, d)), fehlt = MAISONS.filter((d) => !gelesen(BAU, d)).map((d) => `Fristen in „${ortVon(d)}“: nicht gelesen`)
+    const keine = !MAISONS.some((d) => gelesen(BAU, d)), fehlt = MAISONS.filter((d) => !gelesen(BAU, d)).map((d) => `Fristen in „${ortVon(d)}“: nicht gelesen`).concat(MAISONS.filter((d) => gelesen(BAU, d) && BAU[d].seit != null).map((d) => `Fristen in „${ortVon(d)}“: ${standSatz(BAU[d].seit)}`))
     const horiz = (key, titel, bis, mehr) => {
       const l = F.filter((x) => x.frist >= heute && x.frist <= bis).sort((a, b) => a.frist.localeCompare(b.frist) || (b.stunden || 0) - (a.stunden || 0)), jeOrt = {}
       for (const x of l) jeOrt[x.ort] = (jeOrt[x.ort] || 0) + 1

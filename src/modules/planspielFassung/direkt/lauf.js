@@ -18,6 +18,8 @@
 //   . entre deux Teile le navigateur reprend la main ; ce qui bloque l'écran est mesuré (`stau`, en ms) et nommé ;
 //   . une lecture qui n'a rendu que la copie de l'appareil n'est pas une lecture (frisch.js) : le Teil est « nicht gelesen », sa dernière vraie valeur garde SON heure.
 //     Un Teil dont `tabellen` dit tout `app_state` nomme ses clés : `schluessel: ['state:conf', 'plan:week']` ;
+//     Un Teil fait de plusieurs lieux peut dire lui-même lequel est touché : `gefallen()` donne les clés tombées jusqu'ici, `luecke(keys, { worte, seit })` dit qu'il
+//     les a traitées (hilfe/luecke.js). Il est alors « fertig » avec `luecke` dans le compte rendu, et relu dès que la clé revient. Une clé tombée qu'il tait le fait échouer ;
 //   . `allein: true` : ce Teil change un état partagé de l'app (session, profil), rien ne tourne à côté de lui ;
 //   . une seule heure de lecture par passage (K.jetzt) : aucune constante de date dans un Teil.
 // ============================================================
@@ -82,7 +84,7 @@ const mitFrist = (p, ms, steuer) => { let uhr; return Promise.race([p, new Promi
  * `nur` : un Set de noms (betroffen) ; les autres gardent leur dernière valeur, avec l'heure de leur lecture (K.zeiten).
  * `tabellen` : au lieu de `nur`, les tables changées ; la suite n'est recalculée que là où un résultat a vraiment changé.
  * `gleichzeitig` : combien de Teile indépendants attendent le réseau en même temps ; `abbruch` : un AbortSignal qui arrête le passage.
- * Un Teil reçoit (K, { signal, geaendert, alt }) : le signal tombe quand son délai est passé ou le passage arrêté ; `geaendert` = les tables changées qui
+ * Un Teil reçoit (K, { signal, geaendert, alt, gefallen, luecke }) : le signal tombe quand son délai est passé ou le passage arrêté ; `geaendert` = les tables changées qui
  * le touchent et `alt` = ses propres résultats d'avant (null tous les deux si tout est à lire) : il peut alors ne relire que ce qui a changé.
  * `reihe` : Map nom → ms du passage d'avant ; à besoins égaux, les courts passent devant : la page reçoit quelque chose plus tôt.
  * `zeuge` : qui dit qu'une lecture est tombée sur la copie de l'appareil (frisch.js) ; null = ne pas demander.
@@ -94,27 +96,29 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
   const { folge, fehler, von } = ordnen(teile), bericht = [], t0 = Date.now(), offen = [...folge], laeuft = new Map(), fertig = new Set(), neuWert = new Set(), neuSpur = new Set(), tab = tabellen ? [...tabellen] : null
   const setz = (t, e) => { const z = { name: t.name, ...e }; bericht.push(z); if (melde) try { melde(z, t, K) } catch { /* l'écran ne casse pas la lecture */ } }
   // l'ancienne valeur ne passe pas pour une lecture fraîche : elle est retirée, gardée à part avec SON heure
-  const weg = (t) => { for (const w of t.liefert) neuWert.add(w); K.spuren.delete(t.name); for (const w of t.liefert) if (K.werte.has(w)) { K.letzte.set(w, { wert: K.werte.get(w), gelesen: K.zeiten.get(w) ?? null }); K.werte.delete(w); K.zeiten.delete(w) } }
+  const weg = (t, kopie = false) => { for (const w of t.liefert) neuWert.add(w); K.spuren.delete(t.name); for (const w of t.liefert) if (K.werte.has(w)) { K.letzte.set(w, { wert: K.werte.get(w), gelesen: K.zeiten.get(w) ?? null, ...(kopie ? { kopie } : {}) }); K.werte.delete(w); K.zeiten.delete(w) } else if (!kopie && K.letzte.has(w)) delete K.letzte.get(w).kopie }
   const zu = () => !!(abbruch && abbruch.aborted), Z = zeuge ? zeuge() : null
   // l'écran est-il figé ? un battement toutes les 25 ms ; le plus long silence est compté aux Teile qui tournaient
   let schlag = Date.now(); const stauen = () => { const n = Date.now(), s = n - schlag - 25; schlag = n; if (s > 0) for (const m of laeuft.values()) m.stau = Math.max(m.stau, s) }
   const puls = setInterval(() => { stauen(); if (Z) Z.schau() }, 25)
   const einer = async (t, m) => {
     const alt = tab && L(t.liefert).every((w) => K.werte.has(w)) ? Object.fromEntries(t.liefert.map((w) => [w, K.werte.get(w)])) : null, geaendert = alt ? tab.filter((y) => L(t.tabellen).some((x) => trifft(x, y))) : null
+    const gesagt = new Set(), info = { worte: [], seit: null }, gefallen = () => (Z ? Z.fuer(t, t1) : [])
+    const luecke = (keys, { worte = [], seit = null } = {}) => { for (const k of keys) gesagt.add(k); info.worte = worte; info.seit = seit }
     const t1 = Date.now(), steuer = new AbortController(), ende = () => steuer.abort(abbruch.reason); if (abbruch) abbruch.addEventListener('abort', ende, { once: true })
     try {
-      const r = (await mitFrist(Promise.resolve().then(() => t.rechne(K, { signal: steuer.signal, geaendert, alt })), t.maxMs || maxMs, steuer)) || {}
+      const r = (await mitFrist(Promise.resolve().then(() => t.rechne(K, { signal: steuer.signal, geaendert, alt, gefallen, luecke })), t.maxMs || maxMs, steuer)) || {}
       if (zu()) { setz(t, { zustand: 'abgebrochen', ms: Date.now() - t1 }); return }
-      const kopie = Z ? Z.fuer(t, t1) : []; if (kopie.length) throw kopieFehler(kopie)
+      const kopie = gefallen(); if (kopie.some((k) => k === '*' || !gesagt.has(k))) throw kopieFehler(kopie)
       const leer = t.liefert.filter((w) => r[w] === undefined)
       if (leer.length) throw new Error('nicht geliefert: ' + leer.join(', '))
       // la même chose qu'avant : l'ancien objet reste (avec l'heure de cette lecture), la suite n'a rien à refaire
       const spur = t.spur ? String(t.spur(K)) : '', selbe = !!alt && t.liefert.every((w) => gleicherWert(alt[w], r[w], t.egal || null, w)); if (K.spuren.get(t.name) !== spur) for (const w of t.liefert) neuSpur.add(w)
       K.spuren.set(t.name, spur); for (const w of t.liefert) { if (!selbe) { K.werte.set(w, r[w]); neuWert.add(w) } K.zeiten.set(w, K.jetzt); K.letzte.delete(w) }
-      stauen(); setz(t, { zustand: 'fertig', ms: Date.now() - t1, stau: m.stau, ...(selbe ? { gleich: true } : {}) })
+      stauen(); setz(t, { zustand: 'fertig', ms: Date.now() - t1, stau: m.stau, ...(selbe ? { gleich: true } : {}), ...(gesagt.size ? { kopie: [...gesagt], luecke: info } : {}) })
     } catch (e) {
       stauen(); if (zu()) { setz(t, { zustand: 'abgebrochen', ms: Date.now() - t1 }); return }
-      weg(t); setz(t, { zustand: e && e.gesperrt ? 'gesperrt' : 'fehler', ms: Date.now() - t1, stau: m.stau, grund: String((e && e.message) || e).slice(0, 200), ...(e && e.kopie ? { kopie: e.kopie } : {}) })
+      weg(t, !!(e && e.kopie)); setz(t, { zustand: e && e.gesperrt ? 'gesperrt' : 'fehler', ms: Date.now() - t1, stau: m.stau, grund: String((e && e.message) || e).slice(0, 200), ...(e && e.kopie ? { kopie: e.kopie } : {}) })
     } finally { if (abbruch) abbruch.removeEventListener('abort', ende) }
   }
   const bereit = (t) => [...L(t.braucht), ...L(t.gern)].every((b) => { const v = von.get(b); return !v || v === t || fertig.has(v) })

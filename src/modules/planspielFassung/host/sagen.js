@@ -15,6 +15,8 @@ export function sagen(bericht, teile, wann, rechte = null, qstand = []) {
     const fehlt = /Es fehlt: (.+?)\.(?: Letzter Stand|$)/.exec(x.satz), fw = fehlt ? worte(fehlt[1]) : '', g = fehlt ? (fw ? 'es fehlt: ' + fw : '') : nichtLesbar(grund.get(x.teil)).slice(NICHT_GELESEN.length).replace(/^: /, '')
     return { was: x.was, ...(g ? { grund: g } : {}), ...(wann.has(x.teil) ? { stand: iso(wann.get(x.teil)) } : {}) }
   })
+  // lu, mais avec un trou (lauf.js `luecke`) : ce qui manque, et l'heure de la plus ancienne valeur gardée
+  for (const e of b) if (e.zustand === 'fertig' && e.luecke) { const t = teile.find((x) => x.name === e.name), was = (SAGT[((t && t.liefert) || [])[0]] || ['weitere Angaben'])[0]; aus.push({ was, grund: 'es fehlt: ' + e.luecke.worte.join(', '), ...(e.luecke.seit != null ? { stand: iso(e.luecke.seit) } : {}) }) }
   for (const q of qstand) if (!aus.some((x) => x.was === q.name)) aus.push({ was: q.name, ...(/recht|gesperrt|verweigert|verborgen/.test(`${q.zustand} ${q.grund}`) ? { grund: KEIN_RECHT } : Number.isFinite(Date.parse(q.gelesenAm)) || Number.isFinite(q.gelesenAm) ? { stand: iso(new Date(q.gelesenAm).getTime()) } : {}) })
   if (rechte && rechte.geprueft === false) aus.push({ was: 'Rechte', grund: 'leere Stellen können verborgen sein' })
   if (rechte && rechte.geprueft) for (const w of new Set(berichtMitRechten(b, teile, rechte).flatMap((e) => e.nichtSichtbar || []))) aus.push({ was: w, grund: KEIN_RECHT })

@@ -74,6 +74,7 @@ export function dokumenteAus({ BAU, schichten = null, sperren = null, ansichten 
     if (zu(haus)) { nichtSichtbar.push(HAEUSER[haus]); luecke.add(haus); continue }
     if (!m || !Array.isArray(m.objekte)) { nichtGelesen.push(HAEUSER[haus]); luecke.add(haus); continue }
     for (const [re, name, schirme] of TEILE[haus]) if (L(m.nichtGelesen).some((x) => re.test(typeof x === 'string' ? x : x.name || x.text || ''))) { if (ansichten && !schirme.some((a) => ansichten.includes(a))) nichtSichtbar.push(name); else { nichtGelesen.push(name); luecke.add(haus) } }
+    if (L(BAU[haus].fehlt).length) { nichtGelesen.push(HAEUSER[haus]); luecke.add(haus) }   // l'état d'une lecture passée : montré, mais il ne prouve aucun changement
     const raum = new Map(L(m.achse && m.achse.stufen).map((s) => [s.id, s.name])), ctx = { objekte: new Map(m.objekte.map((o) => [o.id, o])), schichten, sperren, heute, sonntag }
     for (const o of m.objekte) { const d = SORTEN[haus](o, ctx); if (d) liste.push({ id: o.id, haus, raum: raum.get(o.stufe) || '', grund: o.grund || '', frist: o.frist || null, ...d }) }
   }

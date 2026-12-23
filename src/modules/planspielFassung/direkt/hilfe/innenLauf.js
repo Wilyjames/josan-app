@@ -40,15 +40,19 @@ export const merkVon = (K) => K.einmal("leseMerk", async () => (await import("..
  * UN objet pour tout le passage (`quellenVon`), sinon `jeMerken` et `leseMerk` ne reconnaîtraient plus leurs sources. Clé éteinte ou lecture
  * tombée : `quellen` lui-même (« nicht gelesen », jamais « 0 Signale »).
  */
-export async function mitMeldungen(K, quellen, { modul = () => import("../../../planspiel1215/host/innenMeldungen1220.js") } = {}) {
+export async function mitMeldungen(K, quellen, { modul = () => import("../../../planspiel1215/host/innenMeldungen1220.js"), tot = glockeTot } = {}) {
   if (!quellen || typeof quellen !== "object" || Array.isArray(quellen) || quellen.meldungen !== undefined) return quellen;
   try {
     const M = await modul(); if (!M.innenMeldungenAn()) return quellen;
     const wer = M.sitzungsWer(K.profil); if (!wer) return quellen;
     const m = await M.innenMeldungenLesen(wer, { porten: async () => ({ ...(await M.meldungenPortenLaden()), imCache: () => null }) });
+    // la lecture est tombée et l'app rend sa copie : « Signale: nicht gelesen », jamais les messages d'hier
+    if ((await tot()).length) return quellen;
     return Array.isArray(m) ? { ...quellen, meldungen: m } : quellen;
   } catch { return quellen; }
 }
+/** Les clés de la cloche dont la dernière lecture est tombée. */
+export const glockeTot = async () => { const [{ leseFehlerListe }, { istGlocke }] = await Promise.all([import("../../../../lib/leseFehler.js"), import("./luecke.js")]); return leseFehlerListe().map((f) => String(f.key)).filter(istGlocke); };
 /** IQ avec la cloche, une fois par passage pour tous les Teile. */
 export const quellenVon = (K) => { const { IQ } = K; return K.einmal("quellenMitMeldungen", () => mitMeldungen(K, IQ)); };
 

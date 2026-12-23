@@ -3,6 +3,8 @@
 // personnes de la semaine en cours. STAMM = les deux listes (stamm.json du script).
 import { innenViele, atemNeu } from '../innenViele.js'
 import { merkVon, quellenVon } from '../hilfe/innenLauf.js'
+import { berlin } from '../kontext.js'
+import { fallenFuer, worteFuer, davorVon } from '../hilfe/luecke.js'
 
 const KEYS = ['conf', 'conf2', 'durchfuehrung', 'ln', 'wa', 'wa_ohne', 'antraege', 'sonstige_antraege', 'msgs', 'fuhrpark', 'fuelreq', 'fahrgemeinschaft', 'unterkunft', 'unterkunft_zuordnungen', 'verwaltung', 'dokumente', 'datencenter', 'dateien_status', 'baustellenfotos', 'rechnungzuordnung']
 
@@ -13,6 +15,23 @@ export function zuerst(liste, schichten, montag, feld) {
   return [...liste.filter((x) => da.has(x.id)), ...liste.filter((x) => !da.has(x.id))]
 }
 
+const ORT = { bs: 'baustelle', ma: 'mitarbeiter' }
+/**
+ * Une clé est tombée : les Baustellen (ou les personnes) gardent leur dernière bonne lecture, avec son heure et le nom de ce qui manque.
+ * → { bs?, ma?, luecke } à poser sur la lecture neuve, ou null s'il n'y a rien d'avant à montrer : le Teil échoue alors comme avant.
+ */
+export function halten({ keys, davor, heute }) {
+  const aus = { luecke: {} }
+  for (const [feld, ort] of Object.entries(ORT)) {
+    const k = fallenFuer(ort, keys); if (!k.length) continue
+    if (!davor || !davor.wert || typeof davor.gelesen !== 'number') return null
+    const l = (davor.wert.luecke || {})[feld], seit = l ? l.seit : davor.gelesen
+    if (berlin(seit).tag !== heute) return null   // hier : « heute » y serait faux
+    aus[feld] = davor.wert[feld]; aus.luecke[feld] = { fehlt: worteFuer(k), seit }
+  }
+  return aus
+}
+
 export const teil = {
   name: 'einzel', braucht: ['Q', 'IQ'], liefert: ['EINZEL', 'STAMM'],
   // relevé sur le banc, requête par requête : les clés du magasin (« state:… », la sonnette du serveur les nomme), puis les tables où elles vivent
@@ -20,7 +39,7 @@ export const teil = {
   tabellen: ['uhr', ...KEYS.map((k) => 'app_state#state:' + k), 'plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'wochen_bestaetigungen', 'wochenplan_versand',
     ...['bestaetigung', 'durchfuehrung', 'antraege', 'fahrgemeinschaft', 'unterkunft', 'rechnung', 'dateien', 'kraftstoff', 'fuhrpark'].map((k) => k + '_kv_eintraege'), 'ln_kv_nachweise', 'chat_kv_nachrichten',
     'fahrzeuge', 'ausgangsdokumente', 'notifications', 'tagesbericht_tage', 'tagesbericht_eintraege', 'tagesbericht_zuordnungen'],
-  async rechne(K) {
+  async rechne(K, { gefallen = () => [], luecke = () => {} } = {}) {
     const { Q, IQ } = K
     if (!Array.isArray(IQ.baustellen)) throw new Error('Baustellen: nicht gelesen')
     if (!Array.isArray(IQ.mitarbeiter)) throw new Error('Mitarbeiter: nicht gelesen')
@@ -33,6 +52,11 @@ export const teil = {
     }
     for (const b of zuerst(IQ.baustellen, IQ.schichten, K.montag, 'baustelle')) await eins(bs, aus.bs, b.id)
     for (const m of zuerst(IQ.mitarbeiter, IQ.schichten, K.montag, 'ma')) await eins(ma, aus.ma, m.id)
-    return { EINZEL: aus, STAMM: { baustellen: IQ.baustellen, mitarbeiter: IQ.mitarbeiter } }
+    const tot = gefallen(), davor = davorVon(K, 'EINZEL'); let EINZEL = aus
+    if (tot.length && tot[0] !== '*') {
+      const h = halten({ keys: tot, davor, heute: K.heute })
+      if (h) { EINZEL = { ...aus, ...h }; const s = Object.values(h.luecke).map((x) => x.seit); luecke(tot, { worte: worteFuer(tot), seit: s.length ? Math.min(...s) : null }) }
+    }
+    return { EINZEL, STAMM: { baustellen: IQ.baustellen, mitarbeiter: IQ.mitarbeiter } }
   },
 }

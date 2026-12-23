@@ -48,7 +48,7 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
     if (!lebt) return
     const ng = nennen(); if (s.gescheitert) ng.unshift({ was: 'Neue Daten' })
     const L = lesung ? lesung(s.K || null) : null
-    for (const w of (L && L.fehlt) || []) if (!Object.values(AUTOPILOT_BRAUCHT).includes(w) && !ng.some((x) => x.was === w)) ng.push({ was: w, grund: 'keine Antwort vom Server' })
+    for (const w of (L && L.fehlt) || []) if (!Object.values(AUTOPILOT_BRAUCHT).includes(w) && !ng.some((x) => x.was === w || String(x.grund || '').includes(w))) ng.push({ was: w, grund: 'keine Antwort vom Server' })
     // pour qui cherche la cause (console) : chaque racine une fois, tant qu'elle ne change pas
     const w = [...zustand.values()].filter((e) => e.zustand === 'fehler' || e.zustand === 'gesperrt').map((e) => `${e.name}: ${e.grund}`).join(' | '); if (w !== gesagt) { gesagt = w; if (w) console.warn('[planspiel-fassung] nicht gelesen: ' + w) }
     // un passage qui n'a rien lu n'a pas d'heure à lui : celle d'avant reste
