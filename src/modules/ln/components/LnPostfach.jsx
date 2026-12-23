@@ -64,7 +64,7 @@
 //  `.lnp-`), jetons de P0, aucune couleur en dur, une colonne sous 390 px,
 //  cibles de 44 px, focus visible. Chaque texte passe par `tt()`.
 // ============================================================
-import { useBueroProjekte } from "../useBueroProjekte.js"; import { bueroVarianteLeser, bueroProjektFuerDokument, lnProjektBueroAn } from "../projektBuero.js"; import { lnQrRueckgabeVersuchen, LN_QR_TEXT } from "../lnQr.js"; /* OF-1 (03.12, AUS) : le QR du retour Büro */ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import PdfSeiten from "../../../components/PdfSeiten.jsx"; import { LnDrehKnopf } from "./LnDrehAnsicht.jsx";   // 02.11.2026 · HOTFIX : <object> PDF refusé en prod (object-src 'none')
+import { useBueroProjekte } from "../useBueroProjekte.js"; import { bueroVarianteLeser, bueroProjektFuerDokument, lnProjektBueroAn, bueroFreigabeErlaubt, FREIGABE_NACH_BUERO_TEXT } from "../projektBuero.js"; import { lnQrRueckgabeVersuchen, LN_QR_TEXT } from "../lnQr.js"; /* OF-1 (03.12, AUS) : le QR du retour Büro */ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import PdfSeiten from "../../../components/PdfSeiten.jsx"; import { LnDrehKnopf } from "./LnDrehAnsicht.jsx";   // 02.11.2026 · HOTFIX : <object> PDF refusé en prod (object-src 'none')
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import LnIkon, { mitQuelleIkon } from "./LnIkon.jsx"; import { LAGE_ROT, LAGE_AMBER, kernLage, aktZeile } from "../postfachKarte.jsx"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";   // M13 (04.12) format LN : LnIkon, les icônes du module à la place des emoji (règle 9)
 import { clean } from "../../../lib/format.js"; import "../lnPostfachBreite.css";   // 17.11 : rangée de filtres pleine largeur au bureau (LN-Management)
@@ -89,7 +89,7 @@ import {
   deckung, kwSchliessbar, kwVonIso, kwSpanneVonTag,
   ACHSEN, ACHSE_TAG, ACHSE_WOCHE, NICHT_GEMESSEN, quelleStandWort,
   LN_TRAEGER, KONTROLLE_OFFEN, KONTROLLE_ANGENOMMEN, KONTROLLE_KORREKTUR,
-  AKTION, ERWARTUNG_STAND, Z_ARCHIVIERT, EINGANG_MITARBEITER, MA_STATUS, MA_STATUS_TEXT, MA_HINWEIS_ZU, MA_HINWEIS_SIGNIERT, vonMitarbeiter, maStatusTrifft, mitarbeiterAuswahl, mitarbeiterWahl, baustellenAuswahl, offenVorAnnahme, annahmeGrund, dossierHerkunft,
+  AKTION, zoneName, ERWARTUNG_STAND, Z_ARCHIVIERT, EINGANG_MITARBEITER, MA_STATUS, MA_STATUS_TEXT, MA_HINWEIS_ZU, MA_HINWEIS_SIGNIERT, vonMitarbeiter, maStatusTrifft, mitarbeiterAuswahl, mitarbeiterWahl, baustellenAuswahl, offenVorAnnahme, annahmeGrund, dossierHerkunft,
 } from "../postfach.js";
 import { postfachRechnen, LN_ZEIGER_QK } from "../postfachLage.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_POSTFACH_KEY } from "../postfachRepository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { kwNachpruefung, BESTAETIGT_DURCH } from "../postfachRadar.js"; import { LN_EINHEIT_REGEL } from "../logic.js";   // AUD-D08-422
@@ -224,7 +224,7 @@ export default function LnPostfach({
   // LA LECTURE COMPLÈTE, CALCULÉE PAR LA MÊME COMPOSITION QUE LA FILE DU
   // COCKPIT (`postfachLage.js#postfachRechnen`). `undefined` = la requête n'a
   // pas répondu : la source reste non mesurée, jamais vide.
-  const bueroProjekte = useBueroProjekte(); /* OF-1 (ln:projekt_buero_1203) : AUS = null, rien lu */ const rechnung = useMemo(() => postfachRechnen({
+  const bueroProjekte = useBueroProjekte(); const bueroOhneUnterschrift = (d) => lnPostfachDesign1212An() && !d.freigabe && d.herkunft !== "klassisch" && !bueroFreigabeErlaubt({ dokument: d.nachweise, projekt: bueroProjektFuerDokument(d, bueroProjekte) }).ok;   /* P4 1223 : la porte refuserait, le bouton le dit avant */ /* OF-1 (ln:projekt_buero_1203) : AUS = null, rien lu */ const rechnung = useMemo(() => postfachRechnen({
     dokumente: dokQ.data === undefined ? null : (dokQ.data || []),
     lnState,
     weeks: data && Array.isArray(data.weeks) ? data.weeks : null,
@@ -667,10 +667,10 @@ export default function LnPostfach({
             <LnIkon name="eingang" />{tt("Zuordnen")}
           </button>
           <button type="button" className="btn-ghost" data-anker="ln-postfach.freigeben"
-            disabled={!rechte.freigeben.darf || laeuft || !!d.freigabe || d.herkunft === "klassisch" || d.vorlage === LNW_PAPIER_VORLAGE}
+            disabled={!rechte.freigeben.darf || laeuft || !!d.freigabe || bueroOhneUnterschrift(d) || d.herkunft === "klassisch" || d.vorlage === LNW_PAPIER_VORLAGE}
             title={!rechte.freigeben.darf ? rechtGrund("freigeben")
               : d.herkunft === "klassisch" ? tt("Ein Eintrag aus dem klassischen Ablauf wird hier nicht freigegeben.") : d.vorlage === LNW_PAPIER_VORLAGE ? tt("Ein Papier-Leistungsnachweis wird nicht zur Unterschrift freigegeben.")   /* AUD-D08-404 (04.11.2026) : le bouton ne s'ouvrait que pour échouer */
-                : d.freigabe ? tt("Diese Fassung ist bereits zur Unterschrift freigegeben.")
+                : bueroOhneUnterschrift(d) ? tt(FREIGABE_NACH_BUERO_TEXT) : d.freigabe ? tt("Diese Fassung ist bereits zur Unterschrift freigegeben.")
                   : tt("Die Fassung ist geprüft und darf zur Unterschrift hinausgehen.")}
             onClick={() => d.dokumentId && mitPorte(
               async () => { const bp = bueroProjektFuerDokument(d, bueroProjekte); const r = await dokumentAblage.freigeben(d.dokumentId, bp ? { von: wer, bueroProjekt: bp } : { von: wer }); await zurUnterschriftMelden(r, { data }); return r; }, "Bereit zur Unterschrift")}>   {/* AUD E6 ③ (05.11.2026) : la libération sonne chez les destinataires de la Fassung */}
@@ -780,7 +780,7 @@ export default function LnPostfach({
   const korrekturGrund = (d) => {
     const zone = d.lageTeile.find((t) => t.code === "zone_offen");
     if (zone && zone.zonen && zone.zonen.length) {
-      return `${tt("Es fehlt die Unterschrift")}: ${zone.zonen.join(", ")}`;
+      return `${tt("Es fehlt die Unterschrift")}: ${zone.zonen.map((z) => tt(zoneName(z))).join(", ")}`;
     }
     if (d.offenePflicht.length) {
       return `${tt("Pflichtangaben fehlen")}: ${d.offenePflicht.join(", ")}`;

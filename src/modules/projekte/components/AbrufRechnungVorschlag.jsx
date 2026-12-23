@@ -5,17 +5,19 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
 import { RECHNUNG_QK, rechnungRepository } from "../../ln/rechnungRepository.js";
-import { abrufRechnungVorschlagAn, rechnungFuerAbruf, rechnungUebernehmen } from "../../../lib/lv/lnRechnungVorschlag1223.js";
+import { abrufRechnungVorschlagAn, projektZumLos, rechnungFuerAbruf, rechnungUebernehmen } from "../../../lib/lv/lnRechnungVorschlag1223.js";
 
-export default function AbrufRechnungVorschlag({ a, projektId, onLos }) {
-  return abrufRechnungVorschlagAn() && a && a.ln && projektId ? <Vorschlag a={a} projektId={projektId} onLos={onLos} /> : null;
+/** `projektId`, ou `losId` seul (l'écran du Los ne connaît pas son projet) : le projet est alors celui qui porte ce Los, s'il est le seul. */
+export default function AbrufRechnungVorschlag({ a, projektId = "", losId = "", onLos }) {
+  return abrufRechnungVorschlagAn() && a && a.ln && !a.rechnungNr && (projektId || losId) ? <Vorschlag a={a} projektId={projektId} losId={losId} onLos={onLos} /> : null;
 }
 
-function Vorschlag({ a, projektId, onLos }) {
+function Vorschlag({ a, projektId, losId, onLos }) {
   const doks = useQuery({ queryKey: ["projekte", "abruf-rechnung-dokumente"], queryFn: () => sGet("state:dokumente", []) });
   const zu = useQuery({ queryKey: RECHNUNG_QK, queryFn: () => rechnungRepository.list() });
+  const pj = useQuery({ queryKey: ["projekte", "abruf-rechnung-projekte"], queryFn: () => sGet("state:projekte", []), enabled: !projektId });
   const [laeuft, setLaeuft] = useState(false);
-  const nr = rechnungFuerAbruf(a, { dokumente: doks.data, zuordnung: zu.data, projektId });
+  const nr = rechnungFuerAbruf(a, { dokumente: doks.data, zuordnung: zu.data, projektId: projektId || projektZumLos(pj.data, losId) });
   if (!nr) return null;
   return (
     <button type="button" className="btn-ghost sm" data-testid={`lv-rechnung-uebernehmen-${a.ln}`} style={{ minHeight: 44 }} disabled={laeuft}

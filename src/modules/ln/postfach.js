@@ -450,6 +450,9 @@ function kastenDaten(idx, key) {
   return idx.get(txt(key)) || null;
 }
 
+/** Le nom court d'une zone, pour une phrase (P4-LN-AUTO, 23.12.2026 : l'écran disait « ln_management, auftraggeber »). Une zone inconnue garde son identifiant. */
+const ZONE_NAME = Object.freeze({ ln_management: "LN-Management", sakra: "Sakra", auftraggeber: "Auftraggeber (Bauüberwacher)" });
+export const zoneName = (z) => ZONE_NAME[txt(z)] || txt(z);
 /** Le libellé d'une zone de signature dans la table du modèle, ou `null`. */
 function zonenLabel(modell, zone, variante = null) {
   const liste = zonenListeFuer(modell, variante) || [];
@@ -756,6 +759,10 @@ export function naechsteAktion(dossier) {
   }
   if (dossier.freigabe && dossier.zustand !== Z_GESENDET) {
     return { code: AKTION.EMPFAENGER_WAEHLEN, ...AKTION_TABELLE[AKTION.EMPFAENGER_WAEHLEN] };
+  }
+  // P4-LN-AUTO : un LN Büro né du plan attend le bureau. Code NICHTS gardé (ni file ni signal de plus), mais la ligne ne dit plus « nichts offen ».
+  if (dossier.bueroStand === null && (dossier.zustand === Z_ENTWURF || dossier.zustand === Z_ZU_ERGAENZEN)) {
+    return { ...nichts, text: "Nach der Leistung im LN-Management unterschreiben, dann freigeben", besitzer: "lnb" };
   }
   return nichts;
 }
@@ -1486,7 +1493,7 @@ export function offenVorAnnahme(d) {
   const out = [];
   if (!v || !v.gemessen) out.push("Vollständigkeit nicht gemessen");
   else {
-    for (const z of v.offenImApp || []) out.push(`Unterschrift fehlt: ${z}`);
+    for (const z of v.offenImApp || []) out.push(`Unterschrift fehlt: ${zoneName(z)}`);
     if (!(d.nachweise && d.nachweise.papier)) {
       for (const z of v.papierZonen || []) out.push(`Papierpflicht ohne Papier-Rückgabe: ${z}`);
     }
