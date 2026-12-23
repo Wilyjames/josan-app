@@ -7,6 +7,7 @@
 
 import { direktAn } from "../schalterDirekt.js";
 import { zeugeNeu, kopieFehler } from "../frisch.js";
+import { leseAnsichten } from "../../../planspiel1215/host/serverSicht1223.js";
 
 /** Combien d'intérieurs à la fois : au-delà de 8 le gain est faible (mesuré), et l'app doit garder des requêtes pour ses propres écrans. */
 export const GLEICHZEITIG = 8;
@@ -50,7 +51,7 @@ export const glockeLesen = (K, modul = () => import("../../../planspiel1215/host
  */
 export const vorlesen = (K) => K.einmal("vorlesen", async () => {
   const [{ innenModellAn }, { W1_QUELLEN }, { planStandAn, PLAN_STAND_ORTE }, { ansichtenVon }, listen, listeBs, merk] = await Promise.all([import("../../../../lib/planspielInnenModell1222.js"), import("../../../planspiel1215/host/innenW1Lesen1222.js"), import("../../../planspiel1215/host/planStand1222.js"), import("../../../../lib/roles.js"), import("../../../planspiel1215/host/innenListen1220.js"), import("../../../planspiel1215/host/innenListenBaustelle1220.js"), merkVon(K)]);
-  const { IQ, profil } = K, rechte = ansichtenVon(profil) || [], still = (p) => { Promise.resolve(p).catch(() => {}); };
+  const { IQ, profil } = K, rechte = leseAnsichten(ansichtenVon(profil) || [], IQ), still = (p) => { Promise.resolve(p).catch(() => {}); };
   if (!IQ || !Array.isArray(IQ.weeks) || !["plan", "ln", "berichte", "projekte"].some((v) => rechte.includes(v))) return;
   // les listes que l'hôte ajoute ensuite, par ses propres fonctions : la fenêtre de lecture du passage ne renvoie pas la même requête une seconde fois
   still(listen.innenListenQuellen("mitarbeiter", IQ, { rechte, an: direktAn })); still(listeBs.innenListenBaustelle("baustelle", IQ, { rechte, an: direktAn }));

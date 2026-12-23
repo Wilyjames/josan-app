@@ -8,6 +8,7 @@
 // ============================================================
 import { direktAn } from './schalterDirekt.js'
 import { ansichtenVon } from '../../../lib/roles.js'
+import { leseAnsichten } from '../../planspiel1215/host/serverSicht1223.js'
 import { innenModellAn } from '../../../lib/planspielInnenModell1222.js'
 import * as I from '../../planspiel1215/host/innen.js'
 import { PLANSPIEL_PROFILE } from '../../planspiel1215/host/schalter.js'
@@ -45,7 +46,7 @@ export async function innenViele(domaene, { profil = null, heute = null, q = nul
   if (!VIELE_DOMAENEN.includes(domaene)) throw new Error('innenViele: ' + domaene)
   if (!I.innenDomaeneAn(domaene, an)) return { lies: async () => ({ art: 'aus', domaene }) }
   const am = jetzt ? { jetzt } : {}, mod = await I.INNEN_MODULE[domaene](), f = mod[Object.keys(mod).find((k) => /^lesenInnen/.test(k))]
-  const rechte = ansichtenVon(profil) || [], basis = quellen || I.innenQuellen(q || {}, { an })
+  const basis = quellen || I.innenQuellen(q || {}, { an }), rechte = leseAnsichten(ansichtenVon(profil) || [], basis)
   const qq = innenSignaleQuellen(domaene, await innenHalten(domaene, async () => innenBauMaterial1220(domaene,
     await innenListenBaustelle(domaene, await innenListenQuellen(domaene, await innenQuellenJe(domaene, basis, { mod, rechte, an, profil, ...am }), { rechte, an, ...am }), { rechte, an, ...am }), { an }),
   { basis, rechte, profil, heute, an }), { an, codes: mod.SIGNALE })

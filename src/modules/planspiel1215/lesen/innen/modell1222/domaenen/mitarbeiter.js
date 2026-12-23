@@ -30,7 +30,7 @@ export function personalDazu(K, x, u) {
   B.push({ id: "urlaub", name: !r || r.st === "ng" ? `Urlaub: ${NG}` : r.st === "zu" ? `Urlaub: ${ZU}` : r.st === "leer" ? `Urlaubsanspruch: ${LEER}` : `Urlaub ${r.jahr}: noch ${h1(r.rest)} von ${h1(r.anspruch)} ${r.anspruch === 1 ? "Tag" : "Tagen"}`, zustand: r && r.st === "da" ? "ok" : "ohne" });
   if (r && r.st === "leer") G.push(geste(K, "urlaub", "Urlaubsanspruch eintragen", { view: "urlaubverw" }));
   const psa = z && Array.isArray(z.psa) ? z.psa : null, da = psa && x.einsaetze.filter(([s, p]) => psaTag(psa, s, p));
-  if (n) B.push({ id: "psa", name: !psa ? `PSA vor der Schicht: ${NG}` : `PSA vor der Schicht: bei ${da.length} von ${zahlWort(n, "Schicht", "Schichten")} bestätigt`, zustand: psa && da.length === n ? "ok" : "ohne" });
+  if (n) B.push({ id: "psa", name: !psa ? `PSA vor der Schicht: ${z && z.psaZu ? ZU : NG}` : `PSA vor der Schicht: bei ${da.length} von ${zahlWort(n, "Schicht", "Schichten")} bestätigt`, zustand: psa && da.length === n ? "ok" : "ohne" });
   const sag = (id) => B.find((b) => b.id === id).name;
   return { ...u, bedingungen: [...u.bedingungen, ...B], gesten: [...u.gesten, ...nurEchte(G)],
     fuenf: { ...u.fuenf, geplant: `${u.fuenf.geplant} ${sag("vertrag")}.`, beweise: n ? `${u.fuenf.beweise} ${sag("psa")}.` : u.fuenf.beweise === "Keine nötig." ? "Keine nötig: diese Woche ist keine Schicht geplant." : u.fuenf.beweise } };
@@ -132,7 +132,7 @@ function eine(K, id, S, stamm, nichtGelesen, alt) {
     }
     if (istGelesen(K.q, "personal")) {   // la PSA de CETTE place ; pas confirmée : dit, jamais un arrêt
       const z = K.q.personal.find((y) => istObj(y) && txt(y.ma) === id), psa = z && Array.isArray(z.psa) ? z.psa : null, t = psa && psaTag(psa, s, p);
-      o.bedingungen = [...o.bedingungen, { id: "psa", name: !psa ? `PSA vor der Schicht: ${NG}` : t ? `PSA vollständig: bestätigt${t.am ? ` am ${datum(t.am)}` : ""}` : s.vorbei ? "PSA vor der Schicht: nicht bestätigt" : "PSA vor der Schicht: noch nicht bestätigt", zustand: t ? "ok" : "ohne" }];
+      o.bedingungen = [...o.bedingungen, { id: "psa", name: !psa ? `PSA vor der Schicht: ${z && z.psaZu ? ZU : NG}` : t ? `PSA vollständig: bestätigt${t.am ? ` am ${datum(t.am)}` : ""}` : s.vorbei ? "PSA vor der Schicht: nicht bestätigt" : "PSA vor der Schicht: noch nicht bestätigt", zustand: t ? "ok" : "ohne" }];
     }
     objekte.push(o);
   }

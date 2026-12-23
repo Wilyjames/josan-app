@@ -125,7 +125,7 @@ export const FELDER = [
   { lot: 4, name: "Auftraggeber", soll: (W) => W.vertraege.map((x) => [x.titel, `Auftraggeber: ${x.ag}`]) },
   { lot: 4, name: "Vergabe-Nummer und Maßnahme", soll: (W) => W.vertraege.map((x) => [x.titel, `Vergabe ${x.nr}, Maßnahme ${x.was}`]) },
   { lot: 4, name: "Bestellnummer des Loses", soll: (W) => W.vertraege.map((x) => [x.titel, `Bestellung ${x.best}`]) },
-  { lot: 4, name: "Kosten ohne Baustelle in einer Karte", soll: (W) => W.kosten.map((x) => [null, new RegExp(`Kosten ohne Baustelle".*${x},`)]) },
+  { lot: 4, name: "Kosten ohne Baustelle in einer Karte", soll: (W) => W.kosten.map((x) => [null, new RegExp(`Kosten ohne Baustelle".*${x}[",]`)]) },
   { lot: 4, name: "Punkte der Bewertung", soll: (W) => W.noten.map((x) => [`Bewertung – ${x.wer}`, new RegExp(`−${x.punkte} Punkte: [^"]* am ${x.am}`)]) },
   { lot: 4, name: "Stellungnahme liegt vor oder fehlt", soll: (W) => W.faelle.map((x) => [x.betreff, new RegExp(`${x.wer}: Note [^"]*Stellungnahme ${x.da ? "liegt vor" : "fehlt"}`)]) },
   { lot: 5, name: "Entfernung zur geplanten Baustelle, mit ihrer Herkunft", soll: (W) => (W.plan || []).map(([wer, ort]) => [wer, new RegExp(`Fahrt nach ${ort}: [\\d.,]+ km einfach, (aus der Tankanfrage|in der App gemessen|auf der Karte gemessen|nur geschätzt)|Fahrt nach ${ort}: (Adresse|Entfernung)`)]) },

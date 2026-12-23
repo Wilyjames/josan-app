@@ -11,6 +11,7 @@
 //  pas posée → « nicht gelesen » (jamais 0). Une source dont le profil n'a pas l'écran n'est pas lue.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
+import { feldZu, sichtWort } from "./serverSicht1223.js";
 import { darfInnen, baustellenIndex, isoTag } from "../lesen/innen/_innen.js";
 import { kwGrenzen, kwVon } from "../lesen/innen/kw.js";
 import * as A from "./innenW3Auszug1222.js";
@@ -172,7 +173,7 @@ const LADEN = {
   einweisungen: async (c) => (Array.isArray(c.quellen.weeks) ? (await c.plan()).einweisungen() : null),
   unfaelle: async (c) => (await c.L.qm()).unfaelle({ rechte: c.rechte }),
   auditmappen: async (c) => (await c.L.qm()).auditmappen({ rechte: c.rechte }),
-  noten: async () => (await import("./innenRueck1223.js")).notenLesen(),   // C2-ANSCHLUSS-MITTEL : les notes et Stellungnahmen, avec l'écran « Notation »
+  noten: async (c) => (await import("./innenRueck1223.js")).notenLesen({ basis: c.quellen }),   // C2-ANSCHLUSS-MITTEL : les notes et Stellungnahmen, avec l'écran « Notation »
   async konten(c) {
     const [konten, sd] = await Promise.all([c.L.konten(), c.stammdaten()]);
     if (!konten || !sd || !Array.isArray(sd.mitarbeiter)) return null;
@@ -230,6 +231,8 @@ export async function innenW3Quellen1222(domaene, quellen, { rechte = null, prof
   if (namen.includes("meldungen") && tag) { const F = await import("../../../lib/feiertageLand.js").catch(() => null), j = +tag.slice(0, 4); if (F) neu.feiertage = [j - 1, j, j + 1].flatMap((x) => F.feiertageLand(x, "RP")); }
   if (namen.includes("meldungen") && an(SIGNAL_FRISTEN_SCHALTER) === true) { const l = await import("../../zwillingRegler/leitstand/fristenWirken.js").then((F) => F.fristenGelesen()).catch(() => null); if (Array.isArray(l)) neu.signalFristen = l; }   // les délais que l'Administrator a posés ; non lus : le standard
   if (domaene === "signale" && neu.meldungen && an(EIN_NAME_SCHALTER) === true) { const l = await Promise.resolve().then(() => L.selbstErledigt(jetzt)).catch(() => null); if (Array.isArray(l)) neu.selbstErledigt = l.filter((m) => berlinTag(m.zurueckgezogen_am) === berlinTag(new Date(jetzt))); }
+  // le serveur donne la Verwaltung « en partie » : sans ses coûts, la liste est plus courte que la vraie, et la carte le dit (C2-ANSCHLUSS-MITTEL)
+  if (Array.isArray(neu.kostenOffen) && ["teil", "zu"].includes(sichtWort(quellen, "state:verwaltung")) && feldZu(quellen, "state:verwaltung", await Promise.resolve().then(() => L.schluessel("state:verwaltung")).catch(() => null), "kostenPositionen")) neu.kostenTeil = true;
   const darf = await rechteKarte(profil).catch(() => null);
   // sans le droit de les traiter, l'écran ne rend que ses propres Abweichungen (lib/audit/nichtkonformitaeten.js#nkSichtbarFuer) : la maison le dit
   const teilweise = neu.abweichungen && darf && darf.nichtkonformitaet === false && darf.nichtkonformitaet_massnahme === false ? ["abweichungen"] : [];
