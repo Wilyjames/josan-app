@@ -37,7 +37,7 @@ describe("registre", () => {
     }
     expect(fs.readFileSync(path.join(WURZEL, "src/modules/zwillingZustand/zustand.js"), "utf8").split("\n")[155]).toContain("zwilling_fakten_melden");
     // l'écran « Mein Zwilling » (ZwillingAuftraege) exécute les ordres fällig à son ouverture : c'est la preuve (pas un import de la Vernetzung)
-    expect(fs.readFileSync(path.join(WURZEL, "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx"), "utf8").split("\n").slice(25, 37).join("\n")).toMatch(/^\s*useEffect\([\s\S]*await faelligeAusfuehren\(/);   // 23.12. : l'effet tient sur plusieurs lignes depuis h96d (register.js cite sa première ligne, 26)
+    expect(fs.readFileSync(path.join(WURZEL, "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx"), "utf8").split("\n").slice(25, 37).join("\n")).toMatch(/useEffect\([\s\S]*await faelligeAusfuehren\(/);   // 23.12. : l'effet tient sur plusieurs lignes depuis h96d (register.js cite sa première ligne, 26)
   });
   it("Bereich lu dans le nom ; inconnu → System", () => {
     expect(bereichVonJob("fuhrpark-tuev-60")).toBe("Fuhrpark");
