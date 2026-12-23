@@ -12,13 +12,13 @@
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euroTausend as euro, clean, gleicherName } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
-import { heuteIso } from "../../../lib/dates.js";
+import { heuteIso, monthLabel } from "../../../lib/dates.js";
 import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZeilenAus, lohnBlocker,
   pruefPunkte, pruefGruppen, beifahrerKopf, pruefGedaechtnis } from "../pruefassistent.js";
 // 07.10.2026 · SMART v2 §7.5 — le signe de la couche : la phrase de tête est
 // celle de Josan, et elle le porte.
 import { JosanMarke } from "../../smart/components/JosanBand.jsx";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import { lageSichtErlaubt } from "../../smart/lageTuer.js";
 import { useLohnPruefMelden } from "../../zwillingZustand/lohnPruefung.js";   // Z1 13.12 · ligne 155 (ordre de la propriétaire) : type d'anomalie + rôles vers la file, rien d'individuel ; clé zwilling:lohn_pruefung_1213
 // 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
 // `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
@@ -36,10 +36,12 @@ const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
 const verantwortlichWort = (r) => (r === "mitarbeiter" ? "Mitarbeiter" : (DROLE_LABEL[r] || r));
 
 export default function PruefassistentPanel({ res, monat, vorschuesse = [],
-  kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, vormonate = null,
+  kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, drole = null, vormonate = null,
   // Clause 419 ④ : les semaines payees au-dela du seuil sur leur estimation
   // (`verbrauchPruefPunkte`), deja sous la forme d une anomalie « mittel ».
   kraftstoffVerbrauch = [], konstatOffen = 0, bstStand = null, abschluss = null, auszahlungBisher = null }) {   // R35 W2′ : le mois clos (abschlussRepository.fuerMonat)
+  // C2-ROLLEN16 (23.12) : une ligne ne s'ouvre que vers un écran du menu (le Teamleiter lisait « Stundenlöhne … nicht freigegeben »).
+  const offen = (z) => !!onZiel && (!z.view || !drole || lageSichtErlaubt(drole, z.view));
   const [erklaertFuer, setErklaertFuer] = useState(null);
   // §7.5.3 — « au choix d'un onglet » : par cause, ou par personne.
   const [nach, setNach] = useState("ursache");
@@ -108,10 +110,10 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     // retenues carburant ne sont pas relus : l'écran le dit (`ohneAbzuege`).
     const vergangen = vormonate.filter((v) => v && v.res).map((v) => ({
       monat: v.monat,
-      anomalien: lohnAnomalien(lohnZeilenAus({ res: v.res, vorschuesse: [], kraftstoff: [], statusMap, sd }), null, heuteIso()),
+      anomalien: pruefPunkte(lohnAnomalien(lohnZeilenAus({ res: v.res, vorschuesse: [], kraftstoff: [], statusMap, sd }), null, heuteIso()), v.res),
     }));
-    return pruefGedaechtnis([{ monat, anomalien }, ...vergangen]);
-  }, [vormonate, monat, anomalien, statusMap, sd]);
+    return pruefGedaechtnis([{ monat, anomalien: punkte }, ...vergangen]);   // A5 (23.12) : les Punkte de l écran, « Kein Stundensatz » compris — il revenait chaque mois et la mémoire disait « Nichts wiederholt sich »
+  }, [vormonate, monat, punkte, statusMap, sd]);
   const bereit = blocker.gesamt === 0;
 
   return (
@@ -120,7 +122,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     // panneau et le repli des tuiles de chiffres à 360 px.
     <section data-anker="lohn-pruefassistent" className="sec lohn-pruef">
       <div className="sec-h"><span className="sec-n">{secIkone("🔎")}</span>
-        <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monat}` : ""}</span>
+        <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monthLabel(monat)}` : ""}</span>
         <span className="grow" />
         <span className={"kf-chip " + (kopf.geschlossen ? "blau" : bereit ? "gruen" : "rot")}>
           {kopf.geschlossen ? "🔒 " + tt("geschlossen") : bereit ? "✓ " + tt("abschlussbereit")
@@ -205,7 +207,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                 <div key={g.key} className={"kf-item " + (g.blockiert ? "rot" : "orange")}
                   data-anker="lohn-pruef-ursache" data-ursache={g.key}>
                   <div className="kf-item-h">
-                    {g.ziel && onZiel
+                    {g.ziel && offen(g.ziel)
                       ? <button type="button" className="kf-item-z kf-item-z-klick" title={tt("Zur Stelle springen")}
                         onClick={() => onZiel(g.ziel)}>{inhalt}<span className="grow" />
                         <span className="kf-spring no-print" aria-hidden="true">›</span></button>
@@ -244,7 +246,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                       abandonnait le Lohnbuero devant 66 lignes : le nom etait
                       la (`z.name`) et ne montait pas. Meme forme que les
                       regles ⑨/⑩, qui portent deja `lohnSeg` ET `name`. */}
-                  {onZiel
+                  {offen({ view: "loehne" })
                     ? <button type="button" className="kf-item-z kf-item-z-klick"
                       title={tt("Zur Stelle springen")}
                       onClick={() => onZiel({ view: "loehne", name: z.name })}>
@@ -278,7 +280,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                       {tt(a.schwere === "hoch" ? "prüfen" : "ansehen")}</span>
                     <span>{tt(a.text)}</span>
                   </>;
-                  if (!a.ziel || !onZiel) return <div key={i} className="kf-item-z">{inhalt}</div>;
+                  if (!a.ziel || !offen(a.ziel)) return <div key={i} className="kf-item-z">{inhalt}</div>;
                   return (
                     <button key={i} type="button" className="kf-item-z kf-item-z-klick"
                       title={tt("Zur Stelle springen")}
@@ -326,7 +328,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                   <div key={w.name + w.typ} className="kf-item" data-anker="lohn-pruef-wiederholt">
                     <div className="kf-item-h"><b className="kf-item-t">👤 {w.name}</b><span className="grow" />
                       <span className="kf-chip grau">{w.monate.length} / {gedaechtnis.monateGelesen}</span></div>
-                    <div className="fns">{tt(w.satz)} · {w.monate.join(", ")}</div>
+                    <div className="fns">{tt(w.satz)} · {w.monate.map(monthLabel).join(", ")}</div>
                   </div>))}
               </div>
               : <div className="fns">{tt("Nichts wiederholt sich in den gelesenen Monaten.")}</div>}

@@ -12,7 +12,7 @@
 // ============================================================
 import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
 import { useMemo, useState, useEffect, useRef } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
+import { KAT_LABEL, datevOhneKontoText } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import GeldZwillingPanel from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
 import { useQuery } from "@tanstack/react-query"; import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js";   // Z1 N3 (13.12)
 import { queryClient } from "../../../data/queryClient.js"; import { mieteNichtGemessen, materialAusCache, MIETE_NICHT_GEMESSEN_TITEL, MIETE_NICHT_GEMESSEN_TEXT } from "../mieteNichtGemessen.js";   // audit 05.12 D4 (M11) : affichage seulement
@@ -1025,7 +1025,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
     { label: tt("Kosten"), wert: exU(summeRow.kosten) },
     { label: tt("Gewinn"), wert: exU(summeRow.gewinn), farbe: summeRow.gewinn == null && sicht.lohnUnbekannt ? FARBEN.amber : summeRow.gewinn < 0 ? FARBEN.red : FARBEN.green,
       sub: (summeRow.marge == null ? "" : `${tt("Marge")} ${prozent(summeRow.marge)}`) + (summeRow.zuKassieren != null ? ` · ${tt("Noch zu kassieren")} ${exEuro(summeRow.zuKassieren)}` : "") },
-    { label: tt("Baustellen im Minus"), wert: String(summeRow.defizitaer || 0),
+    { label: tt("Baustellen im Minus"), wert: String(summeRow.defizitaer || 0), sub: summeRow.erloesFehlt ? `${summeRow.erloesFehlt} ${tt("ohne Erlös, nicht bewertbar")}` : "",   // A6 23.12 : « 3 im Minus » au-dessus de 6 lignes négatives — les lignes sans Erlös ne sont pas jugées, le document le dit
       farbe: summeRow.defizitaer ? FARBEN.red : FARBEN.green },
   ];
   const pauschalHinweis = res.pauschal.gesamt > 0
@@ -1229,8 +1229,8 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
       const lebendeNr = registerNummern((ctx.rechnreg && ctx.rechnreg.rows) || []);
       const saetze = extfSaetze({ regRows, manuelle, usedNr: lebendeNr, ausgaben, positionen }); const g = periodeGrenzen();   // EXT-06b · X1 : EXTF 700 complet, en-tête et comptes depuis les réglages
       if (!saetze.length) { ctx.toast && ctx.toast(tt("Keine Buchungen im Zeitraum.")); return; } const p = buchungsstapelExtf(saetze, ctx.st.einstellungen && ctx.st.einstellungen.datev, { von: g.von, bis: g.bis, bezeichnung: "Josan " + res.ankerKey });
-      if (!p.ok) { ctx.toast && ctx.toast(tt("DATEV-Export gesperrt") + ": " + [...p.kopfFehlt, ...p.fehler].join(" · ") + " — " + tt("bitte die DATEV-Einstellungen ergänzen."), "err"); return; } csvDownload(p.text, `DATEV_Buchungen_${res.ankerKey}.csv`);
-      const oh = p.ohneKonto.map((o) => `${o.kategorie} (${o.anzahl})`).join(", "); ctx.toast && ctx.toast("✓ " + tt("DATEV-Buchungen exportiert") + " (" + p.zeilen.length + ")" + (oh ? " — " + tt("ohne Konto, nicht im Stapel") + ": " + oh : ""), oh ? "warn" : undefined);
+      if (!p.ok) { ctx.toast && ctx.toast(tt("DATEV-Export gesperrt") + ": " + [...p.kopfFehlt, ...p.fehler].join(" · ") + " — " + tt("bitte die DATEV-Einstellungen ergänzen."), "err"); return; } const oh = datevOhneKontoText(p.ohneKonto, tt);
+      if (!p.zeilen.length) { ctx.toast && ctx.toast(tt("Keine DATEV-Datei: Für diese Buchungen ist kein Konto hinterlegt") + ": " + oh, "err"); return; } csvDownload(p.text, `DATEV_Buchungen_${res.ankerKey}.csv`); ctx.toast && ctx.toast("✓ " + tt("DATEV-Buchungen exportiert") + " (" + p.zeilen.length + ")" + (oh ? " — " + tt("ohne Konto, nicht im Stapel") + ": " + oh : ""), oh ? "warn" : undefined);
     } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen"), "err"); }
   };
 

@@ -1,0 +1,63 @@
+// C2-STUFE4 (23.12.2026) — une seule règle pour « réglé », les mêmes mots dans la Lage et la cloche. DONNÉES INVENTÉES.
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { erledigt, schichtVorbei, einsatzTag, vonSelbstSatz, SCHICHT_VORBEI, OHNE_SCHLUSS } from "../signalErledigt.js";
+import { bekannterName, istAuskunft, signalName } from "../signalName.js";
+import { einNameAn, lageText, regelName, glockeOffen, signalZeile, EIN_NAME_SCHALTER } from "../einName1223.js";
+import { entscheidungen, ENTSCHEIDUNG_REGELN } from "../../../lib/entscheidungen.js";
+import { gruppiere } from "../../notifications/logic.js";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
+
+const T = "2026-12-23", L = "2026-12-22T08:00:00Z", m = (typ, o = {}) => ({ id: "x", typ, prioritaet: "wichtig", created_at: "2026-12-10T08:00:00Z", ...o });
+const woche = (tag) => ({ weekTag: "21.12-27.12.26", block: 0, tag });
+describe("réglé", () => {
+  it("lire n'est pas régler : une Störung lue reste ; une Auskunft ou une info lue est finie", () => {
+    expect(erledigt(m("antrag_neu"), { tag: T })).toBe(false); expect(erledigt(m("antrag_neu", { gelesen_am: L }), { tag: T })).toBe(false);
+    expect(istAuskunft("kraftstoff_freigabe")).toBe(true); expect(erledigt(m("kraftstoff_freigabe"), { tag: T })).toBe(false); expect(erledigt(m("kraftstoff_freigabe", { gelesen_am: L }), { tag: T })).toBe(true);
+    expect(erledigt(m("antrag_neu", { gelesen_am: L, prioritaet: "info" }), { tag: T })).toBe(true);
+  });
+  it("l'accusé et le retrait règlent ; « kritisch » lu ne suffit pas", () => {
+    for (const k of ["bestaetigt_am", "zurueckgezogen_am"]) expect(erledigt(m("ma_notfall", { prioritaet: "kritisch", [k]: L }), { tag: T })).toBe(true);
+    for (const t of ["ma_notfall", "schicht_problem", "kraftstoff_freigabe"]) expect(erledigt(m(t, { prioritaet: "kritisch", gelesen_am: L }), { tag: T })).toBe(false);
+  });
+  it("la Schicht passée règle ce qui la préparait, jamais un Notfall ni une date illisible", () => {
+    expect(einsatzTag(woche(1))).toBe("2026-12-22"); expect(schichtVorbei(m("schicht_zuweisung", { ziel: woche(1) }), T)).toBe(true); expect(schichtVorbei(m("schicht_zuweisung", { ziel: woche(2) }), T)).toBe(false);
+    expect(schichtVorbei(m("ma_notfall", { ziel: woche(1) }), T)).toBe(false); expect(schichtVorbei(m("schicht_zuweisung", { ziel: { weekTag: "quatsch" } }), T)).toBe(false); expect(schichtVorbei(m("schicht_zuweisung"), T)).toBe(false);
+  });
+  it("les listes : des sortes connues, à faire, sans doublon", () => {
+    const l = [...SCHICHT_VORBEI, ...OHNE_SCHLUSS]; expect(new Set(l).size).toBe(l.length);
+    for (const t of l) { expect(bekannterName(t), t).toBeTruthy(); expect(istAuskunft(t), t).toBe(false); expect(t).not.toMatch(/lohn|unfall|notfall|sicherheit/); }
+  });
+  it("la trace dit l'heure de Berlin et la raison ; un geste d'une personne ou un rangement n'en a pas", () => {
+    const z = "2026-12-23T13:27:00Z";
+    expect(vonSelbstSatz(m("schicht_zuweisung", { zurueckgezogen_am: z, daten: { zurueck_grund: "vorbei", zurueck_weil: "die Schicht vorbei ist" } }))).toBe("Erledigt, von selbst, um 14:27 Uhr, weil die Schicht vorbei ist");
+    expect(vonSelbstSatz(m("nachweis_eingereicht", { zurueckgezogen_am: z, daten: { zurueck_grund: "erledigt" } }))).toBe("Erledigt, von selbst, um 14:27 Uhr, weil der Nachweis in der Akte liegt");
+    for (const d of [undefined, { zurueck_grund: "info_abgelegt" }]) expect(vonSelbstSatz(m("antrag_neu", { zurueckgezogen_am: z, daten: d }))).toBe(null);
+  });
+});
+
+describe("clé signale:ein_name_1223", () => {
+  let vorher; beforeEach(() => { vorher = _readFromFuerBank({}); }); afterEach(() => { _readFromFuerBank({}); });
+  const an = () => _readFromFuerBank({ [EIN_NAME_SCHALTER]: "an" });
+  const welt = { schichtProblem: [{ id: "a", name: "Banc" }] };
+  it("AUS : la Lage et la cloche d'hier", () => {
+    void vorher; expect(einNameAn()).toBe(false); expect(signalZeile(m("antrag_neu", { titel: "Neu: Banc" }))).toBe(null);
+    const r = ENTSCHEIDUNG_REGELN.find((x) => x.regel === "schicht_problem"), e = entscheidungen({ ...welt, [r.quellen[0]]: [{ id: "a", name: "Banc" }] }).find((x) => x.regel === "schicht_problem"); expect(e.text).toBe(r.text);
+    expect(gruppiere([m("antrag_neu", { gelesen_am: L })]).zuErledigen).toHaveLength(0); expect(gruppiere([m("kraftstoff_freigabe")]).zuErledigen).toHaveLength(1);
+  });
+  it("AN, Lage : chaque règle dit d'abord le nom du signal ; la paie garde ses mots", () => {
+    an();
+    for (const r of ENTSCHEIDUNG_REGELN) {
+      const e = entscheidungen({ [r.quellen[0]]: [{ id: "a", name: "Banc" }] }).find((x) => x.regel === r.regel), name = regelName(r.regel); if (!e) continue;
+      if (/^(nachweis|fahrzeug_tuev|fuehrerschein)_laeuft_ab$/.test(r.regel)) { expect(e.text).toBe(r.text); continue; }   // deux états : la Lage a déjà une phrase pour chacun
+      if (name) expect(e.text.startsWith(name), `${r.regel}: ${e.text}`).toBe(true); else { expect(r.regel).toMatch(/lohn|monat/); expect(e.text).toBe(r.text); }
+    }
+    expect(lageText("schicht_problem", "Schicht auf Problem-Status — Ursache klären")).toBe("Problem auf der Baustelle — Ursache klären");
+  });
+  it("AN, cloche : une Störung lue reste à faire, une Auskunft est à part, un nom sous le titre", () => {
+    an();
+    const g = gruppiere([m("antrag_neu", { id: "1", gelesen_am: L }), m("kraftstoff_freigabe", { id: "2" }), m("ma_notfall", { id: "3", prioritaet: "kritisch", gelesen_am: L }), m("schicht_zuweisung", { id: "4", ziel: { weekTag: "07.12-13.12.26", tag: 1 } })]);
+    expect(g.zuErledigen.map((x) => x.id).sort()).toEqual(["1", "3"]); expect(g.infos.map((x) => x.id).sort()).toEqual(["2", "4"]);
+    expect(glockeOffen(m("antrag_neu", { bestaetigt_am: L }), "wichtig")).toBe(false);
+    expect(signalZeile(m("antrag_neu", { titel: "Neu: Banc" }))).toBe(signalName("antrag_neu")); expect(signalZeile(m("antrag_neu", { titel: signalName("antrag_neu") }))).toBe(null); expect(signalZeile(m("lohn_klaerung", { titel: "Banc" }))).toBe(null);
+  });
+});

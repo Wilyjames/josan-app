@@ -283,6 +283,7 @@ const HOTES = {
 const SANS_PROP = new Set([
   "fuhrpark/FahrzeugProtokollSheet", "ln/RechnungAbgleich",
   "statistik/WirtschaftCockpit", "todo/Kalender",
+  "notifications/AndereProfile",   // C2-EINSTELLEN K1 (23.12) : `stand` vient de son hook ; clé AUS, jamais monté ; peint dans notifications/__tests__/c2-andere-profile-1223
 ]);
 
 /** `DiagnoseView` touche `window` à l'import (supabase.js) : hors portée d'un
@@ -535,7 +536,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
     //  devient blanc, il tombe dans cette liste et ce banc rougit : c'est la
     //  seule façon qu'a un rendu hors ligne de voir un écran s'éteindre.
     const VIDE_PAR_DESSEIN = [
-      "projekte/HerkunftKopie", "projekte/NichtZugeordnet", "projekte/ProjektUnklar",   // V2 §5.4 (22.12, concept:v2_identitaet_1222) : pas une copie, rien de non attribué, pas d'ambiguïté → null ; peints nourris : projekte/__tests__/identitaet-1222
+      "projekte/HerkunftKopie", "projekte/NichtZugeordnet", "projekte/ProjektUnklar", "projekte/ProjektAuftrag" /* 23.12 : ohne Projekt `if (!id) return null` */,   // V2 §5.4 (22.12, concept:v2_identitaet_1222) : pas une copie, rien de non attribué, pas d'ambiguïté → null ; peints nourris : projekte/__tests__/identitaet-1222
       "einsatzsteuerung/UnterkunftStand1222", "ln/ZeitbefundZumLn",   // V2 §4.2 (22.12, concept:v2_parcours_1222) : aucun besoin de lit, clé AUS ou rien en attente → null ; peints nourris : v2/modell/__tests__/parcours-verlaengert-1222
       "fuhrpark/GleichzeitigFrage", /* FUHRPARK-GLEICHZEITIG (18.12, fix:fuhrpark_gleichzeitig_1218) : sans conflit `return null` — rien à demander ; peinte nourrie dans src/modules/fuhrpark/__tests__/gleichzeitig-1218 */ "kraftstoff/GeldAutopilotKarte", /* AUTO-GELD (14.12) : rien sous AUS autopilot:geld_1214 / zwilling:autopilot_1214 ; la vue PEINT dans src/__tests__/auto-geld-1214/geld-autopilot-karte.test.jsx */ "audit/NkFoto1214", "einsatzsteuerung/PlanUnterkunftHinweis", "tagesbericht/KommAutopilotKarte", /* FUSION POSE 3 (14.12, ordre DOK) : NkFoto1214 rien sans référence nkf- ni clé zwilling:uploads_verbunden (peint : ultra-uploads-1214/abweichung-foto l.94) ; PlanUnterkunftHinweis rien sous AUS concept:plan_unterkunft_1214 ou sans Einsatz sans Unterkunft (peint via PlanSendenKnopf : manque-1214/manque-312-282) ; KommAutopilotKarte rien avant la réponse de kommHeuteLesen ni sous AUS autopilot:komm_1214 (peinte : tagesbericht/__tests__/komm-autopilot-karte-1214) */
       "notifications/glockeBuendel1213", "tagesbericht/AutopilotKarte", "tagesbericht/AutopilotNurTitel", /* Z1 AUTO-1214 : sans autopilote ni étape paie/geld, `return null` (peintes : tagesbericht/__tests__/autopilot-cockpit-1214, autopilot-mz-nur-titel-1214) */ "antraege/EinreichenImpakt1213", /* Z1 N3 (13.12) : rendus nus, rien à peindre — BuendelZeile sans paquet ni ligne `return null` (peint : src/__tests__/n3-q2-1213/1-glocken-buendel.test.jsx), EinreichenImpakt sans Antrag ni impact (peint : src/__tests__/n3-q2-1213/6-einreichen-impakt.test.jsx) */
@@ -709,7 +710,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // refus. Sa contrepartie la monte et mesure le toast (phrase, motif,
       // statut, silence après démontage) :
       // modules/notifications/__tests__/lot522-notify-abweisung-gerendert.
-      "notifications/NotifyAbweisung", "notifications/PushErreichbarkeit", /* train 25 · 07.11.2026 (A.t24, m1 de C.rel-t25) : notif-bout-en-bout D1 — sans chiffres (démo, fonction non posée, pas de droit) la ligne « 📵 N Mitarbeiter ohne verbundenes Handy » ne peint rien et la cloche reste telle quelle (PushErreichbarkeit.jsx:15-17) ; peinte nourrie dans src/__tests__/notif-bout-en-bout/d1-telefon-nicht-verbunden.test.jsx */ "notifications/PushAufsHandy", // rappels-push P3 (06.11.2026) : `null` sans réponse du serveur (push_abdeckung) ou sur un téléphone — jamais sur un doute ; il PEINT nourri (src/__tests__/rappels-push/push-aufs-handy.test.jsx ④)
+      "notifications/ErledigtWaechter", "notifications/GlockeReich", /* A5 23.12 : une sentinelle, et la ligne d'une cloche — clés éteintes, rien ; peinte dans notifications/__tests__/a5-info-standard-1223 */ "notifications/NotifyAbweisung", "notifications/PushErreichbarkeit", /* train 25 · 07.11.2026 (A.t24, m1 de C.rel-t25) : notif-bout-en-bout D1 — sans chiffres (démo, fonction non posée, pas de droit) la ligne « 📵 N Mitarbeiter ohne verbundenes Handy » ne peint rien et la cloche reste telle quelle (PushErreichbarkeit.jsx:15-17) ; peinte nourrie dans src/__tests__/notif-bout-en-bout/d1-telefon-nicht-verbunden.test.jsx */ "notifications/PushAufsHandy", // rappels-push P3 (06.11.2026) : `null` sans réponse du serveur (push_abdeckung) ou sur un téléphone — jamais sur un doute ; il PEINT nourri (src/__tests__/rappels-push/push-aufs-handy.test.jsx ④)
       // 22.10.2026 · X18 (ABW-X18-DST-01), arrivé par la fusion d'intégration
       // de la ligne Istzeiten — `if (!umstellungsNacht(montag)) return null` :
       // la règle du changement d'heure ne parle que la semaine qui porte la

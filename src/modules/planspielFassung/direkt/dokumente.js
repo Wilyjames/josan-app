@@ -53,8 +53,8 @@ const SORTEN = {
     const g = bed(o, 'geprueft'), aus = !quali && bed(o, 'gueltig') === 'blockiert', woche = !quali && bed(o, 'woche') === 'blockiert'
     const lage = g === 'blockiert' ? 'abgelehnt' : aus ? 'abgelaufen' : g !== 'ok' ? 'ungeprueft' : o.stufe === 'gueltig' || quali ? 'gut' : 'bald'
     // un exemplaire neuf, pas encore contrôlé, à la place d'un exemplaire échu : la maison ne montre plus que le neuf, mais les Schichten attendent toujours
-    const ersatz = lage === 'ungeprueft' && !!sperren && sperren.ersatz.has(o.id.slice(9)), voll = aus || lage === 'abgelehnt' || ersatz
-    const haelt = person && (voll || woche) ? schichtenOhne(schichten, person, heute, voll ? null : isoVon(o.frist), sonntag) : []
+    const ersatz = lage === 'ungeprueft' && !!sperren && sperren.ersatz.has(o.id.slice(9)), voll = aus || lage === 'abgelehnt' || ersatz   // 23.12. : une Schicht n'est tenue que si la porte la refuse (`woche`)
+    const haelt = person && (woche || ersatz) ? schichtenOhne(schichten, person, heute, voll ? null : isoVon(o.frist), sonntag) : []
     // la porte de planification de l'app (maPlanbar) : tant que CE document ne compte pas, la personne n'est pas einplanbar
     const sperre = sperren && lage !== 'gut' && L(sperren.tor.get(person)).find((x) => 'dokument:' + x.dokumentId === o.id)
     if (sperre) haelt.push({ art: 'person', id: 'mitarbeiter:' + person, haus: 'mitarbeiter', name: wer, fuer: sperre.fuer || '' })

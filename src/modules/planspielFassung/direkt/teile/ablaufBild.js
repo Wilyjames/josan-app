@@ -11,7 +11,7 @@ export const teil = {
     const nichtGelesen = []
     const [stufen, fahrzeuge] = await Promise.all([
       // sans acteur connu, la porte de l'app l'attend 15 s : ici le serveur juge tout de suite, un refus se dit
-      (verlaufAkteur() ? LR.leserAufruf('zwilling_ablauf_stufen_lesen', {}) : K.sb.rpc('zwilling_ablauf_stufen_lesen', {}).then((r) => { if (r.error) throw r.error; return r.data })).then((d) => Object.fromEntries(Object.entries(d.stufen).map(([k, v]) => [k, v.stufe]))).catch(() => { nichtGelesen.push('Stufen der Abläufe'); return null }),
+      (verlaufAkteur() ? LR.leserAufruf('zwilling_ablauf_stufen_lesen', {}) : !K.sb ? Promise.reject(new Error('keine Verbindung')) : K.sb.rpc('zwilling_ablauf_stufen_lesen', {}).then((r) => { if (r.error) throw r.error; return r.data })).then((d) => Object.fromEntries(Object.entries(d.stufen).map(([k, v]) => [k, v.stufe]))).catch(() => { nichtGelesen.push('Stufen der Abläufe'); return null }),
       (K.ABL.punkte || []).some((p) => uuidTeil(p.id)) ? K.einmal('innen:fuhrpark', () => innenLeser(K).then((lesen) => lesen({ domaene: 'fuhrpark', ziel: null }))).then((r) => r.modell.modell1222.objekte.filter((o) => o.art === 'fahrzeug')).catch(() => { nichtGelesen.push('Fahrzeuge der Vorgänge'); return null }) : null,
     ])
     if (!K.ABL.punkte) nichtGelesen.push('Laufende Abläufe')

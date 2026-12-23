@@ -66,7 +66,7 @@ import { unnoetigeFahrzeuge, fahrzeugEmpfehlung, effizienzDatenJeFahrzeug, effiz
 // par type) — on la LIT, on ne la recopie pas.
 import { sitzplaetze } from "../../fahrgemeinschaft/logic.js";
 import { useFuhrpark } from "../hooks.js"; import TeamFahrzeugeAnsicht from "./TeamFahrzeugeAnsicht.jsx";   // 13.11 (chef-39 …wam1) : l'écran fzteam voyage dans CE chunk — pas de fichier neuf (borne sw.js 140)
-import { darfFuhrparkSchreiben } from "../../../lib/roles.js";
+import { darfFuhrparkSchreiben } from "../../../lib/roles.js"; import { werSchreibt } from "../../../lib/werDarf.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { fzDeepLink } from "../../../lib/qr.js";
 import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
@@ -2063,7 +2063,7 @@ function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim(
           620 px la ligne devient une carte nommee (`data-l`), au bureau rien
           ne change. */}
       <div className="table-scroll tbl-karten" style={{marginTop:10}}><table className="tbl"><thead><tr><th>{tt("Fahrzeug")}</th><th>{tt("Versicherungsnummer")}</th><th>{tt("Zeitraum")}</th><th className="r">{tt("Beitrag")}</th><th className="r">{tt("Bis Januar")}</th><th>{tt("Status")}</th><th/></tr></thead><tbody>
-        {lf.liste.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id} data-fuhrpark-key={v.id}><td className="b" data-l={tt("Fahrzeug")}><LinienIcon name="auto" size={16} className="zeile-ic" /> {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className={"kf-chip "+(auditFix1208An()?versicherungStatusFarbe(v.status):"gruen")}>{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={()=>setForm({...v})}>{fzI("✎", { allein: true })}</button> <button className="linkbtn del" data-anker="fuhrpark-versicherung-loeschen" data-id={v.id} onClick={()=>loeschen(v)}>{fz4I("🗑", { allein: true })}</button></td></tr>;})}
+        {lf.liste.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id} data-fuhrpark-key={v.id}><td className="b" data-l={tt("Fahrzeug")}><LinienIcon name="auto" size={16} className="zeile-ic" /> {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className={"kf-chip "+(auditFix1208An()?versicherungStatusFarbe(v.status):"gruen")}>{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button aria-label={tt("Bearbeiten")} className="linkbtn" onClick={()=>setForm({...v})}>{fzI("✎", { allein: true })}</button> <button aria-label={tt("Löschen")} className="linkbtn del" data-anker="fuhrpark-versicherung-loeschen" data-id={v.id} onClick={()=>loeschen(v)}>{fz4I("🗑", { allein: true })}</button></td></tr>;})}
       </tbody></table></div>
     </div>
   </section>;
@@ -2338,7 +2338,7 @@ export default function FuhrparkBereich(p) { return p.view === "fzteam" ? <TeamF
   return (
     <div>{kopf}
       <div className="hint" style={{ marginBottom: 8 }}>
-        {fzI("👁")}{tt("Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern.")}
+        {fzI("👁")}{tt("Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern.")} {werSchreibt("fuhrpark", schreibRechte)}
       </div>
       <NurLesenKontext.Provider value={true}><fieldset disabled title={tt("Nur-Lese-Zugriff: Ändern ist für dein Profil gesperrt")} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
         {inhalt}

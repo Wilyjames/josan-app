@@ -6,6 +6,7 @@
 //  Facturable = seulement ce qui serait tenu ET prouvé : dit au conditionnel, jamais ajouté aux coûts ni compté comme acquis.
 // ============================================================
 import { gehoertZuProjekt, preisVon } from "../../../../projekte/logic.js";
+import { funktionStandard } from "../../../../standardwerte/katalog.js";
 import { projektLvStand } from "../../../../projekte/lvLose.js";
 import { sollLvGruppen } from "../../../../projekte/sollLvGruppen1212.js";
 import { dauerVon } from "../../wennEinsModell1222.js";
@@ -42,8 +43,8 @@ export function leistungVon(b, r, q) {
     if (P.length !== 1) return { ...leer, grund: P.length ? "Gehört zu mehreren Projekten, kein Preis zuzuordnen" : "Kein Projekt mit dieser Baustelle" };
     const p = P[0], C = new Map();
     for (const t of teile) { const c = C.get(t.code) || { ja: 0, nein: 0 }; c[t.haelt ? "ja" : "nein"] += t.min; C.set(t.code, c); }
-    const zeilen = [...C].map(([code, c]) => { const { preis, position } = preisUndPosition(p, Q, code), std = r2(c.ja / 60), weg = r2(c.nein / 60);
-      return { code, stunden: std, verloren: weg, preis, betrag: preis ? r2(std * preis) : null, betragVerloren: preis ? r2(weg * preis) : null, position, reicht: null }; });
+    const zeilen = [...C].map(([code, c]) => { const { preis: eigen, position } = preisUndPosition(p, Q, code), ersatz = !eigen && Q.standard ? funktionStandard(p) : null, preis = ersatz || eigen, std = r2(c.ja / 60), weg = r2(c.nein / 60);
+      return { code, stunden: std, verloren: weg, preis, betrag: preis ? r2(std * preis) : null, betragVerloren: preis ? r2(weg * preis) : null, position, reicht: null, ...(ersatz ? { standard: true } : null) }; });
     // plusieurs fonctions partagent une position (LV_GRUPPEN) : le volume restant se compare à leur SOMME ; ce qui est abgerufen sans facture confirmée est déjà promis
     for (const z of zeilen) if (z.position) z.reicht = r2(z.position.rest - z.position.offen) >= r2(zeilen.filter((y) => y.position && y.position.nr === z.position.nr).reduce((n, y) => n + y.stunden, 0));
     const s = (f) => (zeilen.every((z) => z[f] != null) ? r2(zeilen.reduce((n, z) => n + z[f], 0)) : null);

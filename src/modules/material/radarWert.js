@@ -13,7 +13,7 @@
  *  règle que le Wächter (`MaterialWaechter.jsx`) et la QR-Verfolgung.
  *  Arrondi au centime comme `inventarKennzahlen().wert`. */
 export function radarWertDraussen(radar = [], inventar = []) {
-  const preis = new Map((inventar || []).map((a) => [String(a && a.id), +(a && a.preis) || 0]));
+  const preis = new Map((inventar || []).map((a) => [String(a && a.id), +(a && (a.preis || a.preisStandard)) || 0]));
   const summe = (radar || []).reduce((s, r) => {
     const offen = Math.max(0, (+(r && r.menge) || 0) - (+(r && r.inPruefung) || 0));
     return s + offen * (preis.get(String(r && r.artikelId)) || 0);

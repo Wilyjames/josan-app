@@ -13,6 +13,7 @@
 //  AUS (absent, toute autre valeur, carte illisible) : rien ne change, au
 //  jour près — la fonction rend `urlaubsAnspruchStandard(ma)` tel quel.
 //
+//  23.12.2026 : la règle ci-dessous est bornée par le minimum légal, voir `anspruchAnteilig`.
 //  EIN, pour l'année affichée (celle de `now`) :
 //   · année d'Eintritt : droit × (mois complets de l'Eintritt au 31.12) / 12 ;
 //   · année d'Austritt : droit × (mois complets du 01.01 à l'Austritt) / 12 ;
@@ -44,6 +45,9 @@
 // ============================================================
 import { readFromKarte } from "../../data/backendFlag.js";
 import { urlaubsAnspruchStandard } from "../../lib/vertrag.js";
+import { arbeitstageAnzahl } from "../../lib/arbeitstage.js";
+import { URLAUB_MINIMUM_WOCHEN } from "../../lib/urlaubRegel.js";
+import { heuteIso } from "../../lib/dates.js";
 
 export const AD4_SCHALTER = "verwaltung:ad4_urlaub_anteilig";
 
@@ -92,14 +96,49 @@ export function anteilRunden(x) {
   return Math.round(genau * 100) / 100;
 }
 
-/** Le droit annuel au prorata pour l'année de `now`. Rend `standard` inchangé
- *  quand il est `null`, quand l'année n'est ni celle de l'Eintritt ni celle de
- *  l'Austritt, ou quand le contrat couvre les 12 mois. */
+// ---- 23.12.2026 (A3-PERSONAL, décision du 23.12) : JAMAIS SOUS LE MINIMUM LÉGAL. -------------------------------------------
+//  Le minimum légal (§ 3 BUrlG : quatre semaines, 20 jours à 5 jours par semaine) ne se réduit en douzièmes que dans les trois
+//  cas du § 5 Abs. 1 BUrlG :
+//   a) Eintritt après le 30.06 : les six mois d'attente (§ 4) ne sont pas remplis dans l'année ;
+//   b) Austritt avant six mois de contrat, ou juste à leur fin (le droit entier naît APRÈS les six mois, § 4 ; relu par A6) ;
+//   c) Austritt dans la première moitié de l'année, l'attente remplie.
+//  Dans les autres années d'Eintritt ou d'Austritt, seule la part du contrat AU-DESSUS du minimum se réduit :
+//  24 jours, Eintritt 15.03 → 20 + 4 × 9/12 = 23 (hier : 18). Dans les trois cas : le droit entier au prorata, comme avant, sans
+//  descendre sous les douzièmes du minimum comptés en mois de CONTRAT (15.03 → 14.08 = cinq mois, avril–juillet = quatre).
+const tagNr = (d) => Date.UTC(d.j, d.m - 1, d.t) / 864e5;
+/** Le dernier jour du k-ième mois de contrat commencé le `d` (15.03 → 14.04 ; 31.01 → fin février). */
+const monatsEnde = (d, k) => { const m0 = d.m - 1 + k, j = d.j + Math.floor(m0 / 12), m = (m0 % 12) + 1; const lt = letzterTag(j, m); return Date.UTC(j, m - 1, Math.min(d.t, lt + 1)) / 864e5 - 1; };
+const vertragsMonate = (von, bisNr) => { let k = 0; while (k < 1200 && monatsEnde(von, k + 1) <= bisNr) k++; return k; };
+
+/** Cas du § 5 Abs. 1 BUrlG pour cette année : `null` (minimum entier dû), ou le nombre de mois de contrat à compter. */
+export function teilurlaubMonate(eintritt, austritt, jahr) {
+  const ein = tagLesen(eintritt), aus = tagLesen(austritt);
+  const ende = aus && aus.j === jahr ? aus : { j: jahr, m: 12, t: 31 };
+  const seitJan = vertragsMonate({ j: jahr, m: 1, t: 1 }, tagNr(ende));
+  const kurz = !!ein && !!aus && aus.j === jahr && tagNr(aus) <= monatsEnde(ein, 6);   // b : auch genau sechs Monate, der volle Anspruch entsteht erst NACH der Wartezeit (§ 4)
+  if (ein && ein.j === jahr) return kurz || ein.m > 6 ? vertragsMonate(ein, tagNr(ende)) : null;          // a, b
+  if (!aus || aus.j !== jahr) return null;
+  if (kurz) return vertragsMonate(ein, tagNr(aus)) - vertragsMonate(ein, tagNr({ j: jahr - 1, m: 12, t: 31 }));   // b, commencé l'an passé
+  return aus.m <= 6 ? seitJan : null;                                                                       // c
+}
+
+/** Quatre semaines de la personne, dans ses jours de décompte ; jamais plus que son droit. */
+function minimumTage(standard, ma, jahr) {
+  const heute = heuteIso(), ende = `${jahr}-12-31`;
+  return Math.min(+standard, URLAUB_MINIMUM_WOCHEN * arbeitstageAnzahl(ma, ende < heute ? ende : heute));
+}
+
+/** Le droit annuel au prorata pour `jahr`. Rend `standard` inchangé quand il est `null`, quand l'année n'est ni celle de
+ *  l'Eintritt ni celle de l'Austritt, ou quand le contrat couvre les 12 mois. */
 export function anspruchAnteilig(standard, ma, jahr) {
   if (standard == null) return standard;
-  const n = volleMonate(ma && ma.eintritt, ma && ma.austritt, jahr);
+  const ein = ma && ma.eintritt, e = tagLesen(ein), a = tagLesen(ma && ma.austritt);
+  const aus = e && a && tagNr(a) < tagNr(e) ? null : ma && ma.austritt;   // Rückkehr : das alte Austrittsdatum vor dem neuen Eintritt zählt nicht
+  const n = volleMonate(ein, aus, jahr);
   if (n == null || n >= 12) return standard;
-  return anteilRunden((+standard * n) / 12);
+  const min = minimumTage(standard, ma, jahr), teil = teilurlaubMonate(ein, aus, jahr);
+  if (teil == null) return anteilRunden(min + ((+standard - min) * n) / 12);
+  return anteilRunden(Math.max((+standard * n) / 12, (min * teil) / 12));
 }
 
 const jahrVon = (now) => {

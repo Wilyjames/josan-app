@@ -26,7 +26,7 @@ import {
 import { montagVon } from "../../../modules/zwillingRegler/stundenKetteLaden.js";
 import { kontrolleAn, ART, befundZeile, traegerText, ursacheText, sortieren, profilName } from "../../../modules/zwillingRegler/etape6/kontrolle.js";
 import { abdeckung4Wochen } from "../../../modules/zwillingRegler/etape6/vorausblick.js";
-import { bedarfsprognose } from "../../bedarfsprognose.js";
+import { bedarfsprognose } from "../../bedarfsprognose.js"; import { nichtLesbar } from "../../nichtLesbar1223.js";
 import { reglerAn, STUFEN } from "../../../modules/zwillingRegler/etape7/stand.js";
 import { fokusEintraege, fristStatus } from "../../../modules/tagesbericht/meinZwillingFokus.js";
 import { meinZwillingAn } from "../../../modules/tagesbericht/schalter.js";
@@ -182,7 +182,7 @@ export function leseVorausblick(p, welt) {
   });
   const grenzen = [
     !kontrolleGelesen ? "Die Ablauf-Kontrolle ist nicht gelesen." : "",
-    !prognoseGelesen ? "Die Vorschau der nächsten vier Wochen ist nicht gelesen." : "",
+    !prognoseGelesen ? (nichtLesbar(abdeckung) ? `Die Vorschau der nächsten vier Wochen: ${nichtLesbar(abdeckung).kurz}.` : "Die Vorschau der nächsten vier Wochen ist nicht gelesen.") : "",
     abdeckung.stand === "teilweise" ? (teilweiseText(abdeckung) || "Die Vorschau ist nur teilweise gemessen (nicht alle Quellen sind auf diesem Gerät geladen).") : "",
   ].filter(Boolean).join(" ");
   if (p.ueberblick) {

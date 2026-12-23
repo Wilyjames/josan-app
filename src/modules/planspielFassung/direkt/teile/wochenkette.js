@@ -3,8 +3,9 @@
 //  Aucun droit élargi : c'est le lecteur de l'app (einsatzModellLesen) avec les écrans de CE profil ; une étape ou une condition dont la source lui est
 //  fermée y est déjà « nicht gelesen », elle devient ici `zu`. Ne sortent que : chantier, jour, heures, étapes, conditions. Aucune personne, aucun geste.
 //  L'Einsatzleitung ouverte à ce profil → LEIT = { schichten: null } : on lit la maison.
+import { zeitVon } from '../kopf/rechnen.js'
 const ZU = /^nicht gelesen/i
-const schmal = (o) => ({ id: o.id, art: 'schicht', name: o.name, stufe: null, zustand: o.zustand, grund: null, frist: null, stunden: o.stunden, unter: o.unter, kurz: o.unter ? String(o.unter).split(',')[0] : null,
+const schmal = (o) => ({ id: o.id, art: 'schicht', name: o.name, stufe: null, zustand: o.zustand, grund: null, frist: null, stunden: o.stunden, unter: o.unter, zeit: zeitVon(o), kurz: o.unter ? String(o.unter).split(',')[0] : null,
   links: (o.links || []).filter((l) => /^baustelle:/.test(l)), weg: (o.weg || []).map((w) => ({ name: w.name, text: w.text, zustand: w.zustand })),
   bedingungen: (o.bedingungen || []).map((b) => ({ id: b.id, titel: b.titel, name: b.name, text: b.text, wer: b.wer, zustand: b.zustand, ...(ZU.test(b.text || '') ? { zu: true } : {}) })) })
 

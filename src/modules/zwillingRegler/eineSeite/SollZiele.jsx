@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { PROFIL_REGELKREISE } from "../etape4/profilRegelkreis.js";
 import { BEDINGUNGEN } from "../stundenKette.js";
-import { sollZielePorten, profilSollKarte, bedingungSollKarte, faelleLesen, stundenLesen, profilSollNeu } from "./sollZiele.js"; import { duSatz, glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216, hotfix:glossar_1216) ; AUS : tel quel */ import { chiffresC1217An, deZahl } from "../../../lib/hotfixChiffresC1217.js";
+import { sollHerkunftText, istStandard, sollZielePorten, profilSollKarte, bedingungSollKarte, faelleLesen, stundenLesen, profilSollNeu } from "./sollZiele.js"; import { duSatz, glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216, hotfix:glossar_1216) ; AUS : tel quel */ import { chiffresC1217An, deZahl } from "../../../lib/hotfixChiffresC1217.js";
 
 const zahl = (x) => String(Math.round(Number(x) * 10) / 10).replace(".", ",");
 const faelleText = (n) => (Number(n) === 0 ? tt("kein offener Fall") : `${n} ${tt(Number(n) === 1 ? "offener Fall" : "offene Fälle")}`);
@@ -125,8 +125,8 @@ export default function SollZiele({ daten, melden = () => {}, porten = null, sta
               const s = pSoll.get(`${profil}:${z.id}`) || null;
               return (
                 <Zeile key={z.id} id={`p:${z.id}`} text={tt(z.text)} soll={s ? s.wert : null} darf={darf} laeuft={laeuft}
-                  attr={{ "data-sz-ziel": z.id, "data-herkunft": s ? "leitung" : "start" }}
-                  unter={<>{tt("Soll")}: <b>{s && s.wert > 0 ? `${tt("höchstens")} ${faelleText(s.wert)}` : faelleText(0)}</b> · {s ? tt("von der Leitung") : tt("Startwert")}{z.regeln.length ? "" : ` · ${tt("noch nicht messbar")}`}</>}
+                  attr={{ "data-sz-ziel": z.id, "data-herkunft": !s ? "start" : istStandard(s) ? "standard" : "leitung" }}
+                  unter={<>{tt("Soll")}: <b>{s && s.wert > 0 ? `${tt("höchstens")} ${faelleText(s.wert)}` : faelleText(0)}</b> · {tt(sollHerkunftText(s))}{z.regeln.length ? "" : ` · ${tt("noch nicht messbar")}`}</>}
                   wert={eingabe[`p:${z.id}`]} setWert={setWert} lesen={faelleLesen}
                   speichern={(w) => zielSetzen(z, w)} zurueck={() => zielSetzen(z, null)} />
               );

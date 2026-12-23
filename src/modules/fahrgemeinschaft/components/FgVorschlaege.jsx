@@ -13,7 +13,7 @@ import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../
 import { euro, gleicherName } from "../../../lib/format.js";
 import { geocode, hav, geoCacheVorladen } from "../../../lib/geo.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
-import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler, ersparnisAnzeige } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
+import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler, berlinUhr, ersparnisAnzeige } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
 import { notificationsRepository } from "../../notifications/repository.js"; import RessourcenAutopilot from "../../autopilotRessourcen/RessourcenAutopilot.jsx"; import { fgAnalyseHand, fgLage, fgAdressenGeladen } from "../../autopilotRessourcen/haende.js";   /* AUTO-RES 14.12 : l'analyse du lendemain lancée seule, autopilot:res_1214 + zwilling:autopilot_1214, niveau ≥ 4 (AUS : rien de monté) */
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js"; import { analyseMarke, analyseGiltFuer, tagDe } from "../fgTueren1111.js";   // audit 11.11.2026
 // n°64 : un Treffpunkt peut être un lien de carte très long — texte d'un côté,
@@ -361,6 +361,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     <label className="lbl">{tt("Abfahrt")}
                       <input className="inp w-zeit num" placeholder={tt("Abfahrt")}
                         value={bestForm.abfahrtZeit} onChange={(e) => setBestForm({ ...bestForm, abfahrtZeit: e.target.value })} /></label>
+                    {!String(bestForm.abfahrtZeit || "").trim() && <span className="fns" data-anker="fg.abfahrt-offen">{tt("Fahrzeit nicht bekannt. Bitte die Abfahrt eintragen.")}{v.uhrzeit ? ` ${tt("Schichtbeginn")}: ${v.uhrzeit}` : ""}</span>}
                     <button className="btn-prim fp-einst-btn" data-anker="fg.bestaetigen" onClick={() => bestaetigen(v)}>✓ {tt("Bestätigen")}</button>
                     <button className="btn-ghost sm" onClick={() => setBestForm(null)}>{tt("Abbrechen")}</button>
                   </>
@@ -368,7 +369,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     <button className="btn-dark" data-anker="fg.vorschlag-bestaetigen" disabled={!!v.simulation}
                       title={v.simulation ? tt("enthält unbestätigte Schichten — Simulation, nicht bestätigbar (§4)") : ""}
                       onClick={() => setBestForm({ vorschlagId: v.id,
-                      treffpunkt: v.treffpunkt || v.unterkunftName || "", abfahrtZeit: v.abfahrtEmpfohlen || v.uhrzeit || "" })}>
+                      treffpunkt: v.treffpunkt || v.unterkunftName || "", abfahrtZeit: v.abfahrtEmpfohlen || "" })}>
                       ✓ {tt("Bestätigen")} ({1 + (v.mitfahrer || []).length} 👥)</button>
                     <button className="btn-ghost sm" data-anker="fg.vorschlag-ablehnen" onClick={() => ablehnen(v)}>✗ {tt("Ablehnen (mit Grund)")}</button>
                   </>}
@@ -432,7 +433,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                 <div className="uk-kopf">
                   <b className="uk-name">🚗 {f.baustelle}</b>
                   <span className={"wchip " + (STATUS_FARBE[f.status] || "slate")}>{tt(f.status)}</span>
-                  <span className="wchip slate">🕓 {f.abfahrtZeit || f.uhrzeit || "—"}</span>
+                  <span className="wchip slate">🕓 {f.abfahrtZeit || f.abfahrtEmpfohlen || tt("Abfahrt offen")}</span>
                   <span className="wchip slate" data-anker="fg.entschieden.besetzung">
                     {nichtDabei.length ? `${anBord}/${anBord + nichtDabei.length}` : anBord} 👥</span>
                   {!!nichtDabei.length &&
@@ -557,7 +558,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                       même carte obéirait à deux règles de droit.
                      ============================================================ */}
                   {darfIchSchreiben && f.status === "Bestätigt" && !f.durchgefuehrt &&
-                    <button className="btn-ghost sm" data-geste="durchgefuehrt" disabled={!!fgDurchfuehrungFehler(f, berlinTag(new Date()))} title={fgDurchfuehrungFehler(f, berlinTag(new Date())) ? tt(fgDurchfuehrungFehler(f, berlinTag(new Date()))) : undefined} onClick={async () => { if (durchVerrou.current.has(f.id)) return; durchVerrou.current.add(f.id);
+                    <button className="btn-ghost sm" data-geste="durchgefuehrt" disabled={!!fgDurchfuehrungFehler(f, berlinTag(new Date()), berlinUhr())} title={fgDurchfuehrungFehler(f, berlinTag(new Date()), berlinUhr()) ? tt(fgDurchfuehrungFehler(f, berlinTag(new Date()), berlinUhr())) : undefined} onClick={async () => { if (durchVerrou.current.has(f.id)) return; durchVerrou.current.add(f.id);
                       try {
                         // §15 : le statut de la Schicht borne la réalité de l'économie.
                         // BUGS-947 S132-4 : le `find` prenait la PREMIERE ligne du
@@ -585,7 +586,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                         if (!t1 || !t1.ok) return;
                         const treff = t1.text;
                         const t2 = await frage({ gefahr: false, titel: tt("Neue Abfahrtszeit?"),
-                          eingabe: { label: tt("Abfahrtszeit"), vorgabe: f.abfahrtZeit || f.uhrzeit || "" },
+                          eingabe: { label: tt("Abfahrtszeit"), vorgabe: f.abfahrtZeit || f.abfahrtEmpfohlen || "" },
                           okLabel: tt("Ändern") });
                         if (!t2 || !t2.ok) return;
                         const zeit = t2.text;

@@ -1,7 +1,9 @@
 // Script d'origine : ausfuhr/f/stunde.js. Le chemin de l'heure pour la page : sept gares, huit conditions, les semaines autour.
 // Un seul calcul des heures dans la ville : la semaine en cours EST l'état commun (STUNDE) ; les autres semaines passent par le même standBauen.
+import { nachmessen } from '../hilfe/nachmessen.js'
 import { schichtenAus } from '../pruefung/zahlen.js'
 import { kwVon } from '../kontext.js'
+import { schichtenSchmal } from '../kopf/rechnen.js'
 const VOR = 4, NACH = 2   // semaines montrées avant et après celle de K.montag
 const r1 = (x) => (x == null ? null : Math.round(x * 10) / 10)
 const plus = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10)
@@ -61,7 +63,7 @@ export const teil = {
   async rechne(K, { alt = null, welle = false } = {}) {
     const [B, EF, D, W, LO, { DROLE_LABEL }] = await Promise.all([import('../../../planspiel1215/host/plan1222/stunde/stand.js'), import('../../../../lib/einFenster1222.js'), import('../../../planspiel1215/host/plan1222/profile/daten.js'),
       import('../../../../lib/woche.js'), import('../../../../lib/schichtKern.js'), import('../../../../lib/roles.js')])
-    const { STUNDE, BAU, Q } = K, S = STUNDE, jetzt = new Date(K.jetzt), f = K.FILES[K.profil] || K.FILES.chefin || {}
+    const { STUNDE, BAU, Q } = K, S = STUNDE, jetzt = new Date(K.jetzt), fp = K.FILES[K.profil] ? K.profil : 'chefin', f = (await nachmessen(K))(K.FILES[fp] || {}, fp)
     if (!S || !S.fenster) throw new Error(((S && S.nichtGelesen && S.nichtGelesen[0]) || {}).text || 'Wochenplan nicht gelesen')
     // l'app n'ouvre pas l'Einsatzleitung à ce profil : les Schichten de la semaine, lues avec ses droits, viennent de LEIT (C2-KONZEPT-RECHTE)
     const elHaus = BAU['profil/einsatzleiter'], nurPlan = !!elHaus && elHaus.art === 'verweigert', LEIT = nurPlan && K.werte.has('LEIT') ? K.werte.get('LEIT') : null, haus = nurPlan ? { m: { objekte: LEIT && LEIT.schichten } } : elHaus, el = haus && haus.m && Array.isArray(haus.m.objekte) ? haus.m.objekte.filter((o) => o.art === 'schicht' && ((o.weg || [])[0] || {}).zustand !== 'entfaellt') : null   // une Schicht annulée n'est pas à faire : elle ne compte et n'attend nulle part
@@ -137,6 +139,7 @@ export const teil = {
       legende: { soll: 'was bis jetzt fertig sein sollte, aus bekannten Fristen', ist: 'was die App wirklich gelesen hat', unterwegs: 'noch nicht abgeschlossen, aber noch nicht verloren', fenster: andere ? fenster : 'Montag bis jetzt, nur Schichten, deren Zeit vorbei ist' },
       engpass: engpassVon(S), summe: ohneBlatt ? { stunden: 0, verloren: 0, unterwegs: 0 } : { stunden: S.summe.stunden, verloren: S.summe.verlust, unterwegs: S.summe.offen },
       woche52: { schichten: el.filter((o) => ((o.weg || [])[0] || {}).zustand !== 'entfaellt').length, stunden: summeStd(el), einsaetze: S.schichten.length, bestaetigt: r1(bestaetigt) },   // le nom vient de la page (rest.mjs) ; c'est la semaine de K.montag
+      schichten: schichtenSchmal(el, { tagVon, ohneJa }),   // G11 : jede Schicht der Woche einmal, für die Zahlen im Kopf (kopf/rechnen.js)
       wochen, bahnhoefe, bedingungen, nichtGelesen: (S.nichtGelesen || []).map((x) => x.text).filter((t) => !(ohneBlatt && /^„/.test(t)) && !(/^„Nachgewiesen“/.test(t) && bahnhoefe[4].jetzt.istQuelle === 'Leistungsnachweise')) } }
   },
 }

@@ -4,6 +4,7 @@
 import { berlin } from '../kontext.js'
 import { LEITUNG, NICHT_SICHTBAR } from '../rechte.js'
 import { klar } from '../einst/klar.js'
+import { regelVon } from '../einst/regelZeile.js'
 import { STELL_ZAHLEN } from '../einst/stellZahlen.gen.js'
 import { HERKUNFT, GRUPPEN, ARTEN, STUFEN, PROFIL_HAUS, BEDINGUNG_HAUS, GLIED_HAUS, DOMAENE_HAUS, MODUL_HAUS, BEREICH_HAUS, BEREICH_NAME, KATALOG_HAUS, FAMILIEN, FAMILIE_REGELN } from '../einst/tabellen.js'
 
@@ -71,10 +72,12 @@ function auftraegeBauen(A, ablaeufe) {
     entschieden: A.entschieden, ausgefuehrt: A.ausgefuehrt, einspruchBis: zeit(A.einspruch && A.einspruch.bis) }
 }
 const AUTOPILOT = new Set(['zwilling:autopilot_1214', 'netz:motor_1201', 'netz:stufen_1201', 'netz:stufe3_vorschlag_1204', 'vernetzung:ausfuehrer_1217', 'concept:v2_ein_ausfuehrer_1219'])
-function schluesselBauen(rf) {
+/* Die Schalter hinter den sieben Verbindungen des Zwillings (Konzept 1213, Kapitel 7). Fehlt einer, ist er null: nicht gesetzt. */
+const ANSCHLUSS = ['zwilling:ein_zustand_1213', 'zwilling:alle_sinne_1213', 'zwilling:raccord_36_1213', 'zwilling:regler_1213', 'concept:v2_ein_ausfuehrer_1219', 'josan:wissen_voll_1213', 'josan:voll_handeln_1213']
+export function schluesselBauen(rf) {
   if (!rf) return null
   const w = Object.values(rf), an = (x) => x === 'an' || x === 'ein', aus = Object.keys(rf).filter((k) => rf[k] === 'aus').sort()
-  return { n: w.length, an: w.filter(an).length, aus: aus.length, andere: w.filter((x) => !an(x) && x !== 'aus').length, ausListe: aus, autopilot: Object.keys(rf).filter((k) => k.startsWith('autopilot:') || AUTOPILOT.has(k)).sort().map((k) => [k, rf[k]]) }
+  return { n: w.length, an: w.filter(an).length, aus: aus.length, andere: w.filter((x) => !an(x) && x !== 'aus').length, ausListe: aus, autopilot: Object.keys(rf).filter((k) => k.startsWith('autopilot:') || AUTOPILOT.has(k)).sort().map((k) => [k, rf[k]]), anschluss: ANSCHLUSS.map((k) => [k, rf[k] ?? null]) }
 }
 
 /** Ce que l'app ne lit que pour la direction (regler/lesen.js, quellen.js) : pour un autre profil ce n'est pas une panne. */
@@ -108,7 +111,8 @@ export const teil = {
     // chaque tâche du catalogue : qui la reçoit, et combien le Zwilling en fait seul
     const kat = (await K.inScheiben((K.RQ.katalog && K.RQ.katalog.zeilen) || [], (z) => {
       const v = G.reglerNach(K.RKAT, `verteilung.${z.id}`), a = G.reglerNach(K.RKAT, `autonomie.${z.id}`); if (!v || !a) return null
-      return [z.id, klar(z.e), BEREICHE.indexOf(z.d), ARTK.indexOf(z.art), a.heute.wert ?? null, (a.grenzen || {}).max ?? null, hkNr(a.heute), String(v.heute.text || '').split(',').map((t) => t.trim()).filter(Boolean).map(PROFN), hkNr(v.heute), a.darf.ja ? 1 : 0, AUSL(z.a || ''), KATALOG_HAUS[z.m || ''] || BEREICH_HAUS[z.d] || '']
+      const haus = KATALOG_HAUS[z.m || ''] || BEREICH_HAUS[z.d] || ''
+      return [z.id, klar(z.e), BEREICHE.indexOf(z.d), ARTK.indexOf(z.art), a.heute.wert ?? null, (a.grenzen || {}).max ?? null, hkNr(a.heute), String(v.heute.text || '').split(',').map((t) => t.trim()).filter(Boolean).map(PROFN), hkNr(v.heute), a.darf.ja ? 1 : 0, AUSL(z.a || ''), haus, (Array.isArray(v.heute.wert) ? v.heute.wert : []).map((p) => regelVon(p, haus, z.e))]   // 12 : la règle de chaque profil, dans l'ordre de la colonne 7
     })).filter(Boolean)
     const alle = [...ablaeufe.values()].map((x) => x.a), { pult, jeFam } = P.domaenen ? pultBauen(P, alle, GRUND, LAEUFT) : { pult: null, jeFam: [] }; for (const l of Object.values(pult ? pult.schritte : {})) for (const q of l) if (q[0]) q[0] = klar(q[0])
     return { Z_einst: {

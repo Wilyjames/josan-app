@@ -16,6 +16,8 @@ import { gemeinsam } from './gemeinsam.js'
 
 /** Lectures que le schéma dit VOLATILE pour une autre raison qu'une écriture. */
 export const LIEST_AUCH = Object.freeze({ netz_zwilling_verlauf: 'nur wegen gen_random_uuid (Pseudonyme je Lesung), 20261204200010' })
+/** So weist sich der Rechner des Planspiels beim Server aus : « alles lesen » gilt nur für seine Anfragen (planspiel_alles_lesen, 20261223149100). Eine Kopfzeile, die der Server schon durchlässt. */
+export const WER_FRAGT = 'josan-planspiel'
 const RUFE = new Set([...LESE_RUFE, ...Object.keys(LIEST_AUCH)])
 /** Une demande qui ne change rien au serveur ? */
 export function istLesen(url, methode = 'GET', koerper = null) {
@@ -39,7 +41,7 @@ let unterwegs = null
 export const unterwegsVergessen = () => { if (unterwegs) unterwegs.vergessen() }
 export function createClient(url, key, opts = {}) {
   const g = opts.global || {}; unterwegs = gemeinsam(g.fetch || ((...x) => globalThis.fetch(...x))); const V = VORRAT.dieser = vorratNeu({ hole: unterwegs, an: () => VORRAT.an() })
-  const sb = echt(url, key, { ...opts, auth: undefined, accessToken: () => jeton(), global: { ...g, fetch: nurLesen(V.fetch) } })
+  const sb = echt(url, key, { ...opts, auth: undefined, accessToken: () => jeton(), global: { ...g, headers: { ...g.headers, 'X-Client-Info': WER_FRAGT }, fetch: nurLesen(V.fetch) } })
   const nein = async () => ({ data: { session: null, user: null }, error: new Error('Der Planspiel-Worker meldet niemanden an oder ab.') })
   const auth = {
     getSession: async () => { await jeton(); return { data: { session: sitzungJetzt() }, error: null } }, getUser: async () => { await jeton(); const s = sitzungJetzt(); return { data: { user: s ? s.user : null }, error: null } },

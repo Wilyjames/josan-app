@@ -97,7 +97,7 @@ export function glockeHorcherSetzen(qc = queryClient) {
   try { if (sw && typeof sw.addEventListener === "function") sw.addEventListener("message", hoere); } catch { /* pas de worker */ }
   // notif-bout-en-bout A5 : les cloches gardées sans réseau repartent — une
   // fois au montage, puis à chaque retour du réseau.
-  const nachholen = () => { glockenNachholen().catch((e) => console.warn("[notifications] Glocken nachholen", e)); };
+  const nachholen = (e) => { glockenNachholen({ sofort: !!(e && e.type === "online") }).catch((e) => console.warn("[notifications] Glocken nachholen", e)); };
   const fenster = typeof window !== "undefined" && window && typeof window.addEventListener === "function" ? window : null;
   try { if (fenster) fenster.addEventListener("online", nachholen); } catch { /* pas de fenêtre */ }
   nachholen();

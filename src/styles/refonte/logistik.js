@@ -124,4 +124,11 @@ ${l(".fg-kpi", FG)}{border-radius:16px}
 @media(min-width:641px){.shell .content>.rf-log.rf-log-fg{margin-bottom:var(--sp-4)}}
 /* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus. */
 @media(min-width:641px){.shell .content>.rf-log.rf-log-uk{margin-bottom:var(--sp-4)}}
+/* 23.12 · CSS-BUERO (scène pleine). « Bedarf dieser und nächster Woche » : titres collés au bord de la carte, lien « Umkreis 30 km » en bleu du navigateur
+   et sur deux lignes ; la légende et les groupes par chantier se touchaient. */
+.shell .rf-log-uk [data-anker="unterkunft.wochenbedarf"]{padding:var(--sp-4)}
+.shell .rf-log-uk [data-anker="unterkunft.wochenbedarf"]>h3{margin:0 0 var(--sp-3)}
+.shell .rf-log-uk [data-anker="unterkunft.wochenbedarf.umkreis"]{color:var(--akzent-tx);font-weight:600;white-space:nowrap;text-underline-offset:3px}
+.shell .rf-log-uk .ukb-legende{margin:var(--sp-2) 0 var(--sp-3)}
+.shell .rf-log-uk .sec:has(.ukb-gruppe)+.sec{margin-top:var(--sp-3)}
 `;
