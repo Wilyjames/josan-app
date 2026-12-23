@@ -23,7 +23,7 @@ describe("Direkt zu", () => {
     for (const l of Object.values(ZIELE)) { expect(new Set(l.map((x) => x.id)).size).toBe(l.length); for (const x of l) { expect(x.wort).not.toMatch(/Netz|;|—/); expect(x.weg.length).toBeGreaterThan(1); } }
     expect(await p.evaluate((w) => w.every((x) => { try { document.querySelector(x); return true; } catch { return false; } }), Object.values(ZIELE).flat().flatMap((x) => x.weg))).toBe(true);
     expect(zieleFuer({ id: "tagesbericht", ...g("ziele", "cockpit") }).map((x) => x.id)).toEqual(["ziel", "entwicklung"]);
-    for (const z of [{ id: "qualitaet", ...g("abweichungen") }, { id: "lohn", ...g("lohn") }, null]) expect(zieleFuer(z)).toEqual([]);
+    for (const z of [{ id: "qualitaet", ...g("abweichungen") }, { id: "unbekannt", ...g("lohn") }, null]) expect(zieleFuer(z)).toEqual([]);
   });
   it("onglet, puis panneau qui arrive plus tard ; chaque pas une seule fois ; un pas absent est sauté", async () => {
     const r = await p.evaluate(async () => { const a = neu('<button role="tab" id="a" aria-selected="false">A</button>');

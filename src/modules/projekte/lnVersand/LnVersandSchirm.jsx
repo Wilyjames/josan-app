@@ -130,7 +130,7 @@ export default function LnVersandSchirm({ projekte = [], drole = "", akteur = ""
         </JosanWahl></label>
       {d && <LnVersandLage onProjekt={onProjekt} akteur={akteur} d={d} buero={buero} scope={scope} darfSchreiben={darfSchreiben} darfSenden={darfSenden} laden={laden} sag={sag} zeige={(k, x) => { setScope(k); setReiter(x); if (reiterRef.current) reiterRef.current.scrollIntoView({ block: "start" }); }} />}
       <nav ref={reiterRef} className="pa2-reiter lnv-reiter" role="tablist" aria-label={tt("LN-Versand")}>
-        {REITER.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={reiter === id} className={"pa2-reit" + (reiter === id ? " pa2-reit-an" : "")} onClick={() => setReiter(id)}>{tt(label)}</button>)}
+        {REITER.map(([id, label]) => <button key={id} type="button" role="tab" data-reiter={id} aria-selected={reiter === id} className={"pa2-reit" + (reiter === id ? " pa2-reit-an" : "")} onClick={() => setReiter(id)}>{tt(label)}</button>)}
       </nav>
       {fehler && <div className="lnv-meldung" role="alert" title={fehlerCode ? `${tt("Technischer Code")}: ${fehlerCode}` : undefined}><span className="lnv-meldung-t">{fehler}</span>{fehler === tt("Einstellungen konnten nicht geladen werden.") && <span className="pa2-hinweis">{tt("Bitte später erneut öffnen. Bleibt es so, die Verwaltung informieren.")}</span>}</div>}
       {!d && !fehler && <p className="pa2-hinweis">{tt("Wird geladen …")}</p>}
