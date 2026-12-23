@@ -84,11 +84,8 @@ describe("AN — une source non lue ou incomplète ne compte JAMAIS « 0 einsetz
     const p = bedarfsprognose(welt());
     expect(zeile(p)).toEqual({ bedarf: 2, k: 0, u: 4, nach: {} });
     expect(p.zeilen[0].detail.unsicher.map((x) => x.grund)).toEqual([UNSICHER.NACHWEIS_OFFEN, UNSICHER.NACHWEIS_OFFEN]);
-    const b = ablauf(welt());
-    expect(b.titel).toMatch(/^KW \d\d: noch nicht sicher besetzt — 4 Personen-Tage offen$/);
-    expect(b.zeilen[0]).toMatchObject({ ton: "orange", wer: "Gebraucht: 2 Schichttage", was: "Verfügbar: 0 Personen-Tage" });
-    expect(b.zeilen[0].grund).toBe("nicht sicher besetzt: 4 Personen-Tage noch offen (Nachweis noch nicht geprüft 4)");
-    expect(b.zahlen.map((z) => [z.n, z.text])).toEqual([[0, "Schichttage ohne Person"], ["0 von 1", "Wochen mit Lücken"], [0, "Personen ohne Rückmeldung zur Verfügbarkeit"]]);
+    // R8 (23.12.2026) : tant que la réponse est en route, l'écran ne montre plus de nombre (« 4 Personen-Tage offen »), il dit qu'il charge
+    expect(ablauf(welt())).toMatchObject({ titel: "Abdeckung der nächsten Wochen: wird geladen …", zahlen: [], zeilen: [] });
   });
   it("le serveur répond « planbar » → la même prévision compte les 4 Personentage einsetzbar", async () => {
     karte(true); medizinRpcSetzen(async (fr) => fr.map(() => ({ planbar: true, gruende: [] }))); medizinProfilSetzen("dispo");

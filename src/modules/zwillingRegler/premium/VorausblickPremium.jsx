@@ -11,7 +11,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";
 import { NICHT_GEMESSEN, ZU_WENIG_VERLAUF } from "../etape6/vorausblick.js";
-import { abwesenheitKacheln, ABW_HINWEIS } from "../q2/abwesenheitPrognose.js";   // Z1 · Q2 (13.12) : d.abwesenheit n'existe que clé zwilling:q2_konzept_1213 AN
+import { nichtLesbar, gross } from "../../../lib/nichtLesbar1223.js"; import { abwesenheitKacheln, ABW_HINWEIS } from "../q2/abwesenheitPrognose.js";   // Z1 · Q2 (13.12) : d.abwesenheit n'existe que clé zwilling:q2_konzept_1213 AN
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpLeer, ZpFehler, ZpAktion } from "./Teile.jsx"; import { nennerAn, deckungFuss, fehlenWort } from "../../../lib/hotfixAbdeckungNenner1215.js"; import { ressourcenAn, deckungWort1215, deckungFuss1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";   // hotfix:chiffres_ressourcen_1215 R2
 
 const ZEIGEN = 4;
@@ -24,7 +24,7 @@ export default function VorausblickPremium({ d }) {
   const ab = d && !d.fehler ? d.abdeckung : null;
   const ap = d && !d.fehler ? d.ablauf : null;
   const gemessen = ab && ab.stand !== NICHT_GEMESSEN;
-  const wochen = gemessen ? ab.wochen : [];
+  const wochen = gemessen ? ab.wochen : [], ohne = nichtLesbar(ab);   // R8 (23.12.2026)
   const fehlend = ab && Array.isArray(ab.fehlend) ? ab.fehlend : [];
   const schlimmste = wochen.reduce((m, w) => (w.defizit > 0 && (!m || w.defizit > m.defizit) ? w : m), null);
   const held = !gemessen ? null
@@ -41,7 +41,7 @@ export default function VorausblickPremium({ d }) {
         {d && d.fehler ? <ZpFehler titel="Der Vorausblick konnte nicht berechnet werden." text={tt("Sobald Plan und Nachweise geladen sind, wird neu gerechnet.")} /> : null}
         {ab ? (
           <ZpAbschnitt titel={tt("Deckung je KW")} anker="zwilling.vorausblick.abdeckung">
-            {!gemessen ? <ZpLeer ungemessen titel={tt("Nicht gemessen")} text={tt("Der Wochenplan ist nicht geladen.")} />
+            {!gemessen ? <ZpLeer ungemessen titel={tt(ohne ? gross(ohne.kurz) : "Nicht gemessen")} text={tt(ohne ? ohne.satz : "Der Wochenplan ist nicht geladen.")} />
               : !wochen.length ? <ZpLeer neutral titel={tt("Kein Bedarf in den nächsten 4 Wochen geplant.")} /> : (
                 <ZpZahlen label={tt("Deckung je KW")}>
                   {wochen.map((w) => (

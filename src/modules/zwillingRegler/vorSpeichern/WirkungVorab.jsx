@@ -67,7 +67,7 @@ export function wirkungVorab(week, bi, d, schnell = false) {   // FIX-VITESSE 12
 }
 
 const CSS = `
-.zvs{margin:var(--sp-1,.25rem) 0 0;padding:.4rem .6rem;border:1px solid var(--linie-weich);border-radius:.6rem;background:color-mix(in oklab,var(--akzent) 4%,var(--flaeche));color:var(--tinte);font-size:var(--fs-sm);line-height:1.4;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.zvs{grid-column:1/-1;margin:var(--sp-1,.25rem) 0 0;padding:.4rem .6rem;border:1px solid var(--linie-weich);border-radius:.6rem;background:color-mix(in oklab,var(--akzent) 4%,var(--flaeche));color:var(--tinte);font-size:var(--fs-sm);line-height:1.4;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
 .zvs-marke{display:block;font-size:var(--fs-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--akzent-tx)}
 .zvs ul{margin:.2rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.1rem}
 .zvs li[data-ton=ok]{color:var(--st-ok)}

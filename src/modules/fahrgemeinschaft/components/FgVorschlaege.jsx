@@ -13,7 +13,7 @@ import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../
 import { euro, gleicherName } from "../../../lib/format.js";
 import { geocode, hav, geoCacheVorladen } from "../../../lib/geo.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
-import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler, ersparnisAnzeige } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
+import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler, berlinUhr, ersparnisAnzeige } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
 import { notificationsRepository } from "../../notifications/repository.js"; import RessourcenAutopilot from "../../autopilotRessourcen/RessourcenAutopilot.jsx"; import { fgAnalyseHand, fgLage, fgAdressenGeladen } from "../../autopilotRessourcen/haende.js";   /* AUTO-RES 14.12 : l'analyse du lendemain lancée seule, autopilot:res_1214 + zwilling:autopilot_1214, niveau ≥ 4 (AUS : rien de monté) */
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js"; import { analyseMarke, analyseGiltFuer, tagDe } from "../fgTueren1111.js";   // audit 11.11.2026
 // n°64 : un Treffpunkt peut être un lien de carte très long — texte d'un côté,
@@ -558,7 +558,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                       même carte obéirait à deux règles de droit.
                      ============================================================ */}
                   {darfIchSchreiben && f.status === "Bestätigt" && !f.durchgefuehrt &&
-                    <button className="btn-ghost sm" data-geste="durchgefuehrt" disabled={!!fgDurchfuehrungFehler(f, berlinTag(new Date()))} title={fgDurchfuehrungFehler(f, berlinTag(new Date())) ? tt(fgDurchfuehrungFehler(f, berlinTag(new Date()))) : undefined} onClick={async () => { if (durchVerrou.current.has(f.id)) return; durchVerrou.current.add(f.id);
+                    <button className="btn-ghost sm" data-geste="durchgefuehrt" disabled={!!fgDurchfuehrungFehler(f, berlinTag(new Date()), berlinUhr())} title={fgDurchfuehrungFehler(f, berlinTag(new Date()), berlinUhr()) ? tt(fgDurchfuehrungFehler(f, berlinTag(new Date()), berlinUhr())) : undefined} onClick={async () => { if (durchVerrou.current.has(f.id)) return; durchVerrou.current.add(f.id);
                       try {
                         // §15 : le statut de la Schicht borne la réalité de l'économie.
                         // BUGS-947 S132-4 : le `find` prenait la PREMIERE ligne du

@@ -194,7 +194,7 @@ function altesNeinNeuGefragt(week, e, E) {
 // ------------------------------------------------------------
 //  Agrégats / projections
 // ------------------------------------------------------------
-export const FARBE = { bestaetigt: "gruen", pendeln: "orange", geaendert: "orange", abgelehnt: "rot", offen: "orange" };   // QCM K07.12 : « orange, comme la description » — le rouge reste au refus
+export const FARBE = { bestaetigt: "gruen", pendeln: "orange", geaendert: "orange", abgelehnt: "rot", offen: "orange", abwesend: "blau" };   // QCM K07.12 : « orange, comme la description » — le rouge reste au refus
 export const farbeFuer = (st) => FARBE[st] || FARBE.offen;   // un état inconnu porte le MOT « offen » (UnbestaetigtBoard.jsx:737) — donc sa couleur
 
 // n°320 : ce que le salarié doit confirmer. Une espace surnuméraire et sa
@@ -340,12 +340,12 @@ export function eigeneSchichtenVon(alle, maId, an = nurIchAn()) {
  *  bestätigt (règle verte : SEUL le vert compte dans les heures bestätigt —
  *  les totaux existants computeWeek/Lohn ne lisent PAS conf et restent
  *  strictement inchangés). */
-export function wochenBilanz(week, statusMap) {
+export function wochenBilanz(week, statusMap, ausser = null) {   // A1 23.12 : `ausser(e)` = absence accordée, la Schicht n'attend ni ne compte de réponse
   const proName = new Map();
   let minuten = 0;
   if (!week) return { gruen: 0, gesamt: 0, minuten: 0 };
   for (const e of weekEinsaetze(week)) {
-    if (!e.wirk.zaehlt && !e.unbestaetigt) continue;
+    if ((!e.wirk.zaehlt && !e.unbestaetigt) || (ausser && ausser(e))) continue;
     const st = (statusMap.get(e.id) || { st: "offen" }).st;
     // « wochenBilanz compte un homme deux fois — "1 von 2 bestätigt" quand
     // aucun salarié n'est vert » (02.09.2026, agents). Quinze lignes plus
@@ -410,7 +410,7 @@ export function zaehlungVon(week, name, statusMap) {
  *  homme, casse comprise, sont un seul homme), son `{n,m}` et ses états.
  *  Part de `zaehlende(week)` — sans nom, elle rend tout ce qui compte — donc
  *  la règle n'est pas réécrite une fois de plus. */
-export function standProPerson(week, statusMap) {
+export function standProPerson(week, statusMap, ausser = null) {   // A1 23.12 (décision : « krank ne compte plus bestätigt ») : absence accordée → « abwesend », hors du {n,m} ; un refus reste un refus
   const pro = new Map();
   for (const e of zaehlende(week)) {
     if (!e.name || istKeinName(e.name)) continue; // W3 : une remarque de la Dispo n'a pas de « Stand »
@@ -418,6 +418,7 @@ export function standProPerson(week, statusMap) {
     if (!pro.has(k)) pro.set(k, { name: e.name, schluessel: k, stati: [], n: 0, m: 0 });
     const p = pro.get(k);
     const st = ((statusMap && statusMap.get(e.id)) || { st: "offen" }).st;
+    if (ausser && st !== "abgelehnt" && ausser(e)) { p.stati.push("abwesend"); continue; }
     p.stati.push(st); p.m += 1; if (st === "bestaetigt") p.n += 1;
   }
   return [...pro.values()];
@@ -433,6 +434,7 @@ export const STAND_WORT = {
   geaendert: "neu zu bestätigen",
   abgelehnt: "abgelehnt",
   offen: "offen",
+  abwesend: "abwesend",
 };
 
 // ------------------------------------------------------------

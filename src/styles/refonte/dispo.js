@@ -407,4 +407,6 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan .k2-team .wchip.kontingent-marke{font-size:var(--t-klein);line-height:1.3;padding:4px 8px;border-radius:var(--r-s);white-space:normal}
 .dispo-plan .k2-team span.k2-in-uk{display:inline-block;width:auto;max-width:100%;box-sizing:border-box}
 .dispo-plan .k2-team span.k2-in-uk:empty{display:none}}
+/* 23.12 · CSS-BUERO (scène pleine). « Frei geworden » : la note prenait la ligne, le nom et le chantier tombaient à 12 signes de large ; elle passe dessous. */
+@media (min-width:431px){.dispo-plan .pa2-frei .pa2-zeile>.pa2-was{flex-basis:min(100%,24rem)}}
 `;

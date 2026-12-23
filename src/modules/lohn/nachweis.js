@@ -1055,7 +1055,7 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
     // tait comme le panneau, et pour la même raison.
     const vAuf = !lnAbgleichGilt(sd, "azkFolgemonatAb", monatDavor(monat)) ? 0 : (jAufbau && jAufbau.monat === monatDavor(monat) ? jAufbau.h : azkVormonatAufbauFuer({ monat, name, sd, einsaetze: eig, kategorienVon, bereich, sollStunden, ist, befund: bf, azkKorrekturen, azkEinstellungen })); if (hand && hand.azkVormonat != null || startpunkte.has(monat)) jBez = lnAbgleichGilt(sd, "azkFolgemonatAb", monat) ? Math.max(0, saldo) : 0; const n = nachweisMonat({ monat, name, sd, einsaetze: eig, azkVormonatAufbau: vAuf, azkBezahlbar: jBez,
       kategorien: kategorienVon(monat), azkVormonat: saldo, sollStunden, ist, befund: bf, azkKorrekturen, azkEinstellungen,
-      ohneEigenenSoll: ohneEigenenSollFuer(bereich, sollStunden) }); jAufbau = { monat, h: R(n.azk.einbehalten != null ? n.azk.einbehalten : (n.azk.aufbau || 0)) }; jBez = n.azk.folgemonat ? R(n.azk.bezahlbar || 0) : 0; const sollWort = n.azk.sollQuelle === "azk-einstellung" ? "(AZK-Einstellung)" : "(Vertrag)";   // K1-AZK
+      ohneEigenenSoll: ohneEigenenSollFuer(bereich, sollStunden) }); jAufbau = { monat, h: R(n.azk.einbehalten != null ? n.azk.einbehalten : (n.azk.aufbau || 0)) }; jBez = n.azk.folgemonat ? R(n.azk.bezahlbar || 0) : 0; const sollWort = n.azk.sollQuelle === "azk-einstellung" ? "(AZK-Einstellung)" : n.azk.sollQuelle === "standard-referenz" ? "(Standard-Referenz)" : "(Vertrag)";   // K1-AZK
     // Mois non tenu : azk immobile (n°227) — aucun aufbau/abbau à pousser.
     if (n.azk.aufbau > 0) {
       out.push({ datum: monat, monat, art: "aufbau", stunden: n.azk.aufbau, richtung: "+",

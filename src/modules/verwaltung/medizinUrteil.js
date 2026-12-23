@@ -23,7 +23,7 @@
 //  Module-feuille : il n’importe que des feuilles (rechteSpeicher.js, refusVorab1218.js) ; le client
 //  Supabase se charge à la demande (le banc injecte le sien).
 // ============================================================
-import { rechtOderStandard, serverSagtNein } from "../../lib/rechteSpeicher.js"; import { kontoProfile } from "../../lib/lohnKontoProfile.js";
+import { rechtOderStandard, serverSagtNein, liveRollen } from "../../lib/rechteSpeicher.js"; import { kontoProfile } from "../../lib/lohnKontoProfile.js";
 import { gleicherName } from "../../lib/format.js";
 import { REGEL, vorabRpc } from "../../lib/refusVorab1218.js";
 
@@ -86,7 +86,7 @@ export function medizinProfilSetzen(drole) {
   const p = drole == null || drole === "" ? null : String(drole);
   if (p === PROFIL) return;
   PROFIL = p; SERVER_URTEIL = false;
-  CACHE.clear(); FEHLER.clear(); OFFEN.clear(); IM_FLUG.clear();
+  CACHE.clear(); FEHLER.clear(); OFFEN.clear(); IM_FLUG.clear(); VERWEIGERT = false;
   // posé pendant le rendu de la racine : les abonnés l'apprennent au tour suivant, jamais pendant ce rendu
   Promise.resolve().then(melden);
 }
@@ -99,6 +99,19 @@ export function medizinVerdeckt() {
   return !rechtOderStandard(MEDIZIN_RECHT, PROFIL, ["master", "chefin", "verwaltung"]);
 }
 
+/** R6/R8 (23.12.2026) : qui peut DEMANDER le oui / non — la liste même de planbar_medizinisch_berechtigt (20261106120500). */
+const FRAGE_RECHTE = ["plan.anlegen", "schreiben.plan", "lohn.write", "schreiben.lohn", "sonder.lohnsperren_baustelle", MEDIZIN_RECHT];
+let VERWEIGERT = false;             // le serveur a répondu « pas le droit » à ce profil
+/** Ce profil n'aura JAMAIS de réponse : la table des droits lue le dit, ou le serveur l'a dit. Alors on ne demande plus. */
+export function medizinGesperrt() {
+  if (!medizinVerdeckt()) return false;
+  if (VERWEIGERT) return true;
+  const live = FRAGE_RECHTE.map(liveRollen);
+  return live.every(Array.isArray) && !live.some((l) => l.includes(PROFIL));
+}
+/** Pourquoi un jugement manque encore : « gesperrt » (jamais lisible), « laedt » (en route), « fehler » ; null = rien ne manque. */
+export const medizinLage = () => (!medizinVerdeckt() ? null : medizinGesperrt() ? "gesperrt" : medizinOffen() ? "laedt" : FEHLER.size ? "fehler" : null);
+
 /** Le banc (ou un hôte) remplace l'appel réseau ; `null` rétablit Supabase. */
 export function medizinRpcSetzen(fn) { RPC = typeof fn === "function" ? fn : null; }
 
@@ -108,7 +121,7 @@ function melden() { STAND += 1; for (const h of [...HOERER]) { try { h(); } catc
 
 /** Remise à zéro (bancs). */
 export function medizinZuruecksetzen() {
-  PROFIL = null; SERVER_URTEIL = false; RPC = null; CACHE.clear(); FEHLER.clear(); OFFEN.clear(); UNTERWEGS.clear(); IM_FLUG.clear(); GEPLANT = false; melden();
+  PROFIL = null; SERVER_URTEIL = false; RPC = null; VERWEIGERT = false; CACHE.clear(); FEHLER.clear(); OFFEN.clear(); UNTERWEGS.clear(); IM_FLUG.clear(); GEPLANT = false; melden();
 }
 
 /** L'horizon que le serveur accepte (planbar_medizinisch_fenster) : la paie du
@@ -138,6 +151,7 @@ const schluessel = (maId, datum) => `${maId}|${datum}`;   // tour 3 : le régime
 export function urteilLesen({ maId, datum } = {}) {
   const id = String(maId == null ? "" : maId).trim();
   if (!id || !datum) return { urteil: null, stand: "ohne" };
+  if (medizinGesperrt()) return { urteil: null, stand: "fehler" };
   const f = medizinFenster();
   if (datum < f.von || datum > f.bis) return { urteil: null, stand: "ausserhalb" };
   const k = schluessel(id, datum);
@@ -179,7 +193,7 @@ function senden() {
   if (!OFFEN.size) return null;
   const paket = [...OFFEN.entries()].slice(0, 2000);
   for (const [k] of paket) { OFFEN.delete(k); IM_FLUG.add(k); }
-  const fragen = paket.map(([, v]) => v);
+  const fragen = paket.map(([, v]) => v), profil = PROFIL;
   const lauf = (async () => {
     try {
       const antworten = await rufen(fragen);
@@ -197,7 +211,7 @@ function senden() {
       });
     } catch (e) {
       console.warn("[medizinUrteil] planbar_medizinisch", e && (e.message || e));
-      const zeit = Date.now();
+      const zeit = Date.now(); if (e && String(e.code) === "42501" && PROFIL === profil) VERWEIGERT = true;
       for (const [k] of paket) FEHLER.set(k, zeit);
     } finally {
       for (const [k] of paket) IM_FLUG.delete(k);
@@ -237,7 +251,7 @@ export const medizinServerUrteil = () => SERVER_URTEIL;
  *  second résultat qui compte. Hors profil masqué : une seule fois. */
 export async function medizinVorab(fn) {
   if (!medizinVerdeckt()) return fn();
-  fn();
+  const erst = fn(); if (!medizinOffen() && !UNTERWEGS.size) return erst;   // rien demandé : déjà jugé
   await medizinAbwarten();
   return fn();
 }

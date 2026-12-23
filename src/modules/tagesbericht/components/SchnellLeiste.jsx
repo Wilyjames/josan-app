@@ -21,7 +21,7 @@ import { tagesberichtDesignAn } from "../schalter.js";
 const standMuster = () => { try { return tagesberichtDesignAn() === true ? "{x} von {n} Aufgaben" : "{x} von {n} Themen"; } catch { return "{x} von {n} Themen"; } };
 
 export default function SchnellLeiste({ stand, standText, um = null, x = 0, n = 0, konflikt = false, onFertig, onNeuLaden, naechster = null, onNaechster,
-  nie = false, auto = false }) {
+  nie = false, auto = false, bleibtOffen = false }) {
   // FIX9 (nit TB.2) : un jour jamais enregistré ne dit pas « ✓ Gespeichert »
   // M8 heute (`auto`, posé par TagEditor sous la clé design, sa saisie, vue Tag) : l'enregistrement AUTOMATIQUE se dit
   //  (« ✓ Automatisch gespeichert ») ; absent : le texte d'hier
@@ -36,6 +36,9 @@ export default function SchnellLeiste({ stand, standText, um = null, x = 0, n = 
           <button type="button" className="tb-knopf" onClick={onNeuLaden}>{tt("Neu laden")}</button>
         </div>
       ) : null}
+      {/* A2-TERRAIN 1223 : « Tag fertig » enregistre ; un jour sans texte reste pourtant « offen » (tagErfasst) — on le dit */}
+      {bleibtOffen && stand === "gespeichert" ? <p className="tb-hinweis" role="status" data-anker="tagesbericht.schnell.bleibt-offen">
+        {tt("Gespeichert, aber der Tag bleibt offen: Schreib noch einen Satz, was du getan hast oder was ansteht.")}</p> : null}
       <span className="tb-schnell-stand tb-gespeichert" role="status" aria-live="polite" data-stand={stand}>{teile.join(" · ")}</span>
       {konflikt ? null : (
         // FIX9 (M3-4 n°7) : pendant le 40001, « Neu laden » est le seul geste — aucun « Tag fertig » désactivé n'alourdit la barre

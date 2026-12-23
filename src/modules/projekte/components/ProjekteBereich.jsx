@@ -794,11 +794,11 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           <div className="uk-fakten">
             {projekt.pnr && <span>{tt("Projekt-Nr.")} {projekt.pnr}</span>}
             {(projekt.anrs || []).map((a) => <span key={"a" + a}>{tt("A-Nr")} {a}
-              {darfProjekt && <button className="edp-del no-print pj-weg"
+              {darfProjekt && <button aria-label={`${tt("Entfernen")}: ${a}`} className="edp-del no-print pj-weg"
                 onClick={() => zuordnungEntfernen("A-Nr", a,
                   (p) => ({ anrs: (p.anrs || []).filter((x) => x !== a) }))}>{tt("×")}</button>}</span>)}
             {(projekt.baustellen || []).map((n) => <span key={"b" + n}>{n}
-              {darfProjekt && <button className="edp-del no-print pj-weg"
+              {darfProjekt && <button aria-label={`${tt("Entfernen")}: ${n}`} className="edp-del no-print pj-weg"
                 onClick={() => zuordnungEntfernen("Baustelle", n,
                   (p) => ({ baustellen: (p.baustellen || []).filter((x) => x !== n) }))}>{tt("×")}</button>}</span>)}
             {!(projekt.pnr || (projekt.anrs || []).length || (projekt.baustellen || []).length) &&

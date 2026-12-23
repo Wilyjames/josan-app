@@ -91,7 +91,7 @@ export function facettenOptionen(week, projekte, tt = (x) => x) {
     const out = [];
   for (const { projekt, lose, ohneLos } of nachProjekt.values()) {
     out.push({ wert: `p:${projekt.id}`, text: `${titelVon(projekt)} · ${tt("alle Lose")}` });
-    for (const l of lose.values()) out.push({ wert: `l:${projekt.id}:${l.id}`, text: `${titelVon(projekt)} · ${tt("Los")} ${clean(l.titel || l.projektNr)}` });
+    for (const l of lose.values()) out.push({ wert: `l:${projekt.id}:${l.id}`, text: `${titelVon(projekt)} · ${losName(l, tt)}` });
     if (ohneLos) out.push({ wert: `o:${projekt.id}`, text: `${titelVon(projekt)} · ${tt("ohne Los")}` });
   }
   if (ohne) out.push({ wert: "k:", text: tt("ohne Projekt") });
@@ -99,12 +99,14 @@ export function facettenOptionen(week, projekte, tt = (x) => x) {
   return out;
 }
 
+/** Un Los déjà nommé « Los 2 » ne se dit pas « Los Los 2 » (A1, 23.12.2026). */
+function losName(l, tt) { const n = clean(l.titel || l.projektNr); return /^los\b/i.test(n) ? n : `${tt("Los")} ${n}`; }
 const titelVon = (p) => clean(p.titel || p.pnr || p.id);
 
 /** Le texte de la pastille ; « mehrdeutig » liste les Lose possibles (E3). */
 export function chipText(r, projekte = [], tt = (x) => x) {
   if (!r) return "";
-  const los = (l) => `${tt("Los")} ${clean(l.titel || l.projektNr)}`;
+  const los = (l) => losName(l, tt);
   if (r.art === "los") return `📁 ${titelVon(r.projekt)} · ${los(r.los)}`;
   if (r.art === "ohne_los") return `📁 ${titelVon(r.projekt)} · ${tt("ohne Los")}`;
   if (r.art === "mehrdeutig") {

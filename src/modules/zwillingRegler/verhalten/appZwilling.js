@@ -14,7 +14,7 @@
 //               les heures sont celles de la Schicht au plan (une Schicht ne compte qu'une fois).
 //   · finanzen et cockpit réutilisent wirtschaftBefund (geldZwilling.js) et kettenBefund (leitungZwilling.js).
 // ============================================================
-import { tauschImpakt } from "../etape5/impakt.js";
+import { tauschImpakt } from "../etape5/impakt.js"; import { nichtLesbar } from "../../../lib/nichtLesbar1223.js";
 import { funktionsSchluessel } from "../../../lib/funktionen.js";
 import { zusatzZusammenfassen, weekEinsaetze } from "../../../lib/woche.js";
 import { gleicherName } from "../../../lib/format.js"; import { anzeigeTag } from "../../../lib/dates.js";
@@ -36,6 +36,7 @@ export const QUELLE_WORT = Object.freeze({ weeks: "Plan", maDokumente: "Nachweis
 
 /** `abdeckung` = abdeckung4Wochen(bedarfsprognose(...)) ; `oeffnen(w)` ouvre la semaine dans le plan (facultatif). */
 export function abdeckungBefund({ abdeckung = null, oeffnen = null } = {}) { if (hfAbdeckungAn()) return abdeckungBefund1214({ abdeckung, oeffnen }, { QUELLE_WORT, ORDNUNG });   // hotfix:abdeckung_1214
+  const ohneZahl = nichtLesbar(abdeckung); if (ohneZahl) { const t = `Abdeckung der nächsten Wochen: ${ohneZahl.kurz}`; return { titel: t, ruhig: true, ruhigText: t, ruhigSub: ohneZahl.satz, zahlen: [], zeilen: [] }; }   // R8/R13 (23.12.2026)
   if (!abdeckung || abdeckung.stand === "nicht_gemessen" || !Array.isArray(abdeckung.wochen)) {
     return { titel: "Abdeckung der nächsten Wochen: nicht gemessen", ruhig: true, ruhigText: "Abdeckung der nächsten Wochen: nicht gemessen", ruhigSub: "Der Plan der kommenden Wochen ist nicht gelesen — nichts wird angenommen.", zahlen: [], zeilen: [] };
   }

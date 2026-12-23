@@ -45,3 +45,13 @@ export const wortAus = (tabelle, schluessel) => (tabelle && Object.prototype.has
 /** mod-statistik 9b — le mot d'une liste de décisions VIDE : « aucune » seulement quand la liste a été LUE ; une lecture en échec le dit (avant : « Noch keine Entscheidung » sur une panne de lecture). */
 export const entscheidungenLeerWort = (q) => (q && q.isError && q.data === undefined ? "Entscheidungen nicht gelesen — die Liste konnte nicht geladen werden."
   : q && q.data === undefined ? "Entscheidungen werden geladen …" : "Noch keine Entscheidung. Steht eine Baustelle auf Rot, ist eine Entscheidung Pflicht.");
+
+/** A6 · 23.12.2026 — les écritures DATEV restées sans compte, dites avec les mots des réglages (« erloes », « kraftstoff »
+ *  étaient des clés internes). Une dépense saisie avec son propre mot (« Material », « Sonstiges ») n'est pas la catégorie du
+ *  même nom : elle est nommée comme telle, sinon « Material » semblerait sans compte alors que le compte est réglé. */
+export function datevOhneKontoText(ohneKonto, tt = (s) => s) {
+  return (ohneKonto || []).map((o) => {
+    const k = o.kategorie, wort = k === "erloes" ? tt("Erlöse (Rechnungen)") : KAT_LABEL[k] ? tt(KAT_LABEL[k]) : k === "—" ? tt("ohne Kategorie") : `${tt("Ausgabe")} „${k}“`;
+    return `${wort} (${o.anzahl})`;
+  }).join(", ");
+}

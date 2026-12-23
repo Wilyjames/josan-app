@@ -215,7 +215,7 @@ import {
   // 11.09.2026 (pupitre) — le semis v3 dérive les exemplaires par fonction du
   // Prüfungsschein générique : il lit les fonctions d'un homme et leur clef.
   funktionenVon, funktionsSchluessel, istVoraussetzung,
-  jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken, urlaubOpVeraltet, urlaubOpMerkenNr } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
+  jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { jahresregelFelder, uebertragNachDezember, uebertragMinusAn } from "./urlaubJahresregeln.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken, urlaubOpVeraltet, urlaubOpMerkenNr } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { notificationsRepository } from "../notifications/repository.js"; import { anforderungErledigen, anforderungErledigtAn } from "./anforderungGlocke.js"; import { q2An } from "../zwillingRegler/q2/schalter.js"; import { anforderungErfuellen } from "../zwillingRegler/q2/anforderungErfuellt.js";   /* Z1 Q2 6.V2 */ import { pruefungGlockeErledigen, pruefungGlockeErledigtAn } from "./pruefungGlocke.js"; import { lesungOhneSpiegelMelden } from "./leseFehlerUrteil.js"; import { entferntGlockeErledigen, wiederhergestelltGlockeAn } from "./wiederhergestelltGlocke.js"; import { nichtPlanbarRueckzugAn, nichtPlanbarNachPruefung } from "./nichtPlanbarRueckzug.js";   // M10-B4 (04.12) : clé AUS verwaltung:nicht_planbar_rueckzug_1204
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
@@ -2032,7 +2032,7 @@ const kv = {
     // compte 2026 genommen 4 + poche {2027:6} ; à l'ouverture de 2027 le
     // compte porte genommen 6, solde 18, et la poche 2026 garde ses 4.
     const zielJahr = konto.jahr || new Date().getFullYear();
-    const jw = luAn(LU_SCHALTER.JAHRESWECHSEL); const ueb = jahresUebergang(bisher, zielJahr, jw ? { standard: konto.standard ?? null, belegtDurch: konto.belegtDurch ?? null } : {}); const hinweisNeu = jw ? uebertragHinweisSetzen(bisher, zielJahr, konto.uebertragHinweisAm) : null;   // P1 P37 (AN) · 18-H1 : le passage calcule aussi le report du reste de l'an passé (`standard` = droit du contrat, `belegtDurch` = jours repris) ; QCM U2 : l'avertissement du compte. AUS : `gewechselt` et `hinweisNeu` restent vides, la porte d'aujourd'hui
+    const jw = luAn(LU_SCHALTER.JAHRESWECHSEL); const ueb = jahresUebergang(bisher, zielJahr, jw ? { standard: konto.standard ?? null, belegtDurch: konto.belegtDurch ?? null, vollesJahr: konto.vollesJahr ?? null } : {}); const hinweisNeu = jw ? uebertragHinweisSetzen(bisher, zielJahr, konto.uebertragHinweisAm) : null;   // P1 P37 (AN) · 18-H1 : le passage calcule aussi le report du reste de l'an passé (`standard` = droit du contrat, `belegtDurch` = jours repris) ; QCM U2 : l'avertissement du compte. AUS : `gewechselt` et `hinweisNeu` restent vides, la porte d'aujourd'hui
     // ------------------------------------------------------------
     //  03.09.2026 — LE FORMULAIRE ÉCRIT DÉSORMAIS SA DIFFÉRENCE, PAS SON
     //  CHIFFRE (défaut mesuré le 03.09, R04 · transversal/concurrence).
@@ -2063,7 +2063,7 @@ const kv = {
       if (!basis) return saisie;
       const b = zahlOderNull(basis[name]);
       if (b == null || (ueb.gewechselt && saisie !== b)) return saisie;   // A3 23.12 : `basis` ist das ALTE Jahr — eine getippte Zahl gilt fürs neue, sie wird nicht auf den Übertrag addiert
-      return Math.max(0, (+frisch || 0) + (saisie - b));
+      return Math.max(name === "uebertrag" && uebertragMinusAn() ? -Infinity : 0, (+frisch || 0) + (saisie - b));
     };
     // ------------------------------------------------------------
     //  17.10.2026 (BUGS-947 · train 4, D1) — LA SAISIE DEJA APPLIQUEE NE
@@ -2105,8 +2105,8 @@ const kv = {
       && zielErreicht("uebertrag", bisher.uebertrag)) return { ...bisher };
     const k = {
       ...bisher,
-      ...(ueb.uebernommen || ueb.gewechselt ? { genommenJahre: ueb.konto.genommenJahre, ...(ueb.gewechselt && ueb.konto.uebertragJahre ? { uebertragJahre: ueb.konto.uebertragJahre } : {}) } : {}),
-      anspruch: anspruchStandard ? "" : feld("anspruch", bisher.anspruch),
+      ...(ueb.uebernommen || ueb.gewechselt ? { genommenJahre: ueb.konto.genommenJahre, ...(ueb.gewechselt && ueb.konto.uebertragJahre ? { uebertragJahre: ueb.konto.uebertragJahre } : {}), ...jahresregelFelder(ueb, bisher) } : {}),
+      anspruch: anspruchStandard ? "" : feld("anspruch", (ueb.gewechselt ? ueb.konto : bisher).anspruch),
       // Le compteur repris prime sur la saisie : ces jours-là ONT été pris, la
       // fiche du nouvel an ne peut pas les remettre à zéro sans mentir.
       genommen: ueb.uebernommen && !(ueb.gewechselt && basis && +basis.jahr === +zielJahr)   // A3 23.12 (R12) : das Formular zeigte schon die Werte des neuen Jahres (`basis.jahr`) — dann gilt die getippte Zahl
@@ -2232,7 +2232,7 @@ const kv = {
       ...konto,
       jahr: jahrKonto,
       genommen: (+konto.genommen || 0) + eigene,
-      ...(Object.keys(fremdeJahre).length ? { genommenJahre: fremdeJahre } : {}),
+      ...(Object.keys(fremdeJahre).length ? { genommenJahre: fremdeJahre } : {}), ...uebertragNachDezember(konto, tageListe, -1, halbW),
       gebuchteAntraege: gebucht,
       ...herkunftFelder(akteur), ...einheitBeiErsterBuchung(konto, ma, tage > 0),   /* T44 P1 P54 (d2) · M5 5bcw : le compte VIDE qui profite de l exception fige SON unite DANS LA MEME ecriture — sinon sa 2e demande se relit en lun-ven, et deux unites se retrouvent sur un compte. Remplacement sur place : ce fichier est cite par numero de ligne (4122) */
     };
@@ -2244,7 +2244,7 @@ const kv = {
       ref: { mitarbeiterId: maId, antragId: antragId || null, von, bis },
       vorher: String(+konto.genommen || 0), nachher: String(neu.genommen),
       details: { mitarbeiterId: maId, antragId: antragId || null, von, bis,
-        tage, jahr: jahrKonto, jeJahr } });
+        tage, jahr: jahrKonto, jeJahr, ...(neu.uebertrag !== konto.uebertrag ? { uebertragAlt: +konto.uebertrag || 0, uebertragNeu: neu.uebertrag } : {}) } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { tage, konto: neu, schonGedeckt: tage === 0, kontoNeu: !((S.urlaubKonto || {})[maId]) };   // BA06-B5 (12.11) : le compte vient d'être CRÉÉ (sans Anspruch) — l'écran le dit au lieu de « vom Konto abgezogen »
   },
@@ -2819,7 +2819,7 @@ const kv = {
     const neu = {
       ...konto,
       genommen: Math.max(0, (+konto.genommen || 0) - Math.max(0, plan.zurueck - fremdZurueck)),
-      ...(Object.keys(fremdeJahre).length ? { genommenJahre: fremdeJahre } : {}),
+      ...(Object.keys(fremdeJahre).length ? { genommenJahre: fremdeJahre } : {}), ...uebertragNachDezember(konto, wirksameUrlaubstage(eintrag).filter((t) => !umgebucht.has(t)), 1, halbZ),   // A3 23.12 : Dezember nach dem Wechsel korrigiert auch den Übertrag
       gebuchteAntraege: gebucht,
       ...herkunftFelder(akteur),
     };
@@ -2865,7 +2865,7 @@ const kv = {
       vorher: String(+konto.genommen || 0), nachher: String(neu.genommen),
       grund: clean(grund),
       details: { mitarbeiterId: maId, antragId: antragId || null, tage: plan.zurueck,
-        jahr: jahrKonto, jeJahr: jeJahrZurueck,
+        jahr: jahrKonto, jeJahr: jeJahrZurueck, ...(neu.uebertrag !== konto.uebertrag ? { uebertragAlt: +konto.uebertrag || 0, uebertragNeu: neu.uebertrag } : {}),
         freigabe: f && f.status === "offen" ? "hinfaellig" : null } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { tage: plan.zurueck, konto: neu };
