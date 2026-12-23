@@ -33,10 +33,10 @@ export function unfallLage(liste, heute) {
     punkte.push(punkt("bg", bg, { gruppe: frist && frist <= heute ? "heute" : "woche", bisZeit: frist, bis: vorbei ? `überfällig seit ${de(frist)}` : frist ? de(frist) : "",
       was: `${wort(bg.length)} ohne Entscheidung zur BG-Unfallanzeige`, warum: "Die Person war danach arbeitsunfähig, niemand hat die Anzeige eingetragen oder als nicht nötig vermerkt",
       folge: vorbei ? `${vorbei < bg.length ? `Bei ${vorbei} von ${bg.length} ist die` : "Die"} gesetzliche Frist von drei Tagen${vorbei < bg.length ? "" : " ist"} vorbei` : "Die gesetzliche Frist von drei Tagen läuft ab",
-      tun: { text: "Zur Meldung und entscheiden", dran: "Verwaltung", ziel: { id: String(bg[0].id) } }, woher: "aus dem Verbandbuch" }));
+      tun: { text: "Zur Meldung und entscheiden", dran: "Verwaltung oder Lohn", ziel: { id: String(bg[0].id) } }, woher: "aus dem Verbandbuch" }));
   }
   if (rest.length) punkte.push(punkt("offen", rest, { gruppe: "woche", bis: "", was: `${wort(rest.length)} gemeldet, noch nicht bearbeitet`, warum: "Niemand hat die Meldung als bearbeitet markiert",
-    folge: "Der Eintrag im Verbandbuch bleibt ungeprüft", tun: { text: "Zur Meldung", dran: "Verwaltung", ziel: { id: String(rest[0].id) } }, woher: "aus dem Verbandbuch" }));
+    folge: "Der Eintrag im Verbandbuch bleibt ungeprüft", tun: { text: "Zur Meldung", dran: "Verwaltung oder Lohn", ziel: { id: String(rest[0].id) } }, woher: "aus dem Verbandbuch" }));
   const fertig = da.length - bg.length - rest.length;
   return { punkte, satz: !da.length ? "Noch kein Arbeitsunfall ist gemeldet." : punkte.length ? `${fertig} von ${da.length} gemeldeten Arbeitsunfällen sind fertig bearbeitet, bei ${da.length - fertig} fehlt noch etwas.` : `Alle ${da.length} gemeldeten Arbeitsunfälle sind fertig bearbeitet.` };
 }
