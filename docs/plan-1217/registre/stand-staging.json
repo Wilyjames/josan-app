@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T17:32:34.857Z",
- "paket": "index-BIeUh6St.js",
+ "am": "2026-12-23T17:55:12.668Z",
+ "paket": "index-BR0pAljP.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -2733,6 +2733,7 @@
   "josan:wochentag_frage_1121": "an",
   "josan:zeit_wort_1121": "an",
   "josan:ziel_antrag_1121": "an",
+  "josan:zwilling_eins_1223": "an",
   "josan.antrag_arten": "ein",
   "josan.arbzg_tor": "aus",
   "josan.deutsch_zuerst": "ein",
@@ -4117,6 +4118,7 @@
   "zwilling:eine_seite_rueckbau_1213": "an",
   "zwilling:eine_verteilung_1213": "an",
   "zwilling:einheitlich_ensemble_1217": "an",
+  "zwilling:entscheidungen_einsatzleitung_1223": "an",
   "zwilling:eskalation_1204": "an",
   "zwilling:eskalation_verantwortung_1204": "an",
   "zwilling:f2b_fristen_1213": "an",
@@ -4153,6 +4155,7 @@
   "zwilling:messung_alles_1213": "an",
   "zwilling:modul_band_1213": "an",
   "zwilling:modul_verhalten_1213": "an",
+  "zwilling:nach_planspiel_1223": "an",
   "zwilling:notation_im_rang_1213": "an",
   "zwilling:objekt_unterkunft_1213": "an",
   "zwilling:ort_im_rang_1213": "an",
@@ -4193,6 +4196,11 @@
   "zwilling:was_waere_ueberall_1213": "an"
  },
  "funktionen": [
+  {
+   "name": "ln-mail",
+   "version": 6,
+   "am": "2026-12-23T15:01:09.939Z"
+  },
   {
    "name": "push-dispatch",
    "version": 14,
@@ -4242,11 +4250,6 @@
    "name": "lexoffice-tankbeleg",
    "version": 9,
    "am": "2026-12-14T17:20:14.229Z"
-  },
-  {
-   "name": "ln-mail",
-   "version": 6,
-   "am": "2026-12-23T15:01:09.939Z"
   }
  ]
 }
