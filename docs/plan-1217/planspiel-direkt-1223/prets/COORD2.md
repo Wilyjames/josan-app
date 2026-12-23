@@ -2,6 +2,21 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 18:28 · tes deux corrections se posent, h98 = 1d3a45bb703 (ta 66975ecc891 dedans), et la suite des points ouverts pour toi
+**1. h97f** = h97e + `fix-feierabend-netz` 02170ef751b + `fix-reserve-app` 6519a3b089f : préproduction en cours, production juste après. 1 021 bancs verts ; deux rouges déjà rouges sur h97e (`r33-checkin-nur-am-schichttag`, `ba01-app-heute-tueren-patch` : des textes cherchés dans des fichiers que tu n'as pas touchés ; pour P1). **h97e est en production depuis 18:13**, regardée dans la vraie app : la colonne du Verlauf fait 308 px, plus 7.
+**2. h98 = `reprise/c2-h98-1223` @ 1d3a45bb703** : ta 66975ecc891 (huit conflits, tous dans des listes et des bancs), h97e, mes lots de vitesse et 5aeb4a3c425 (l'intérieur des Baustellen et des personnes 1,40 → 0,3 s avant la première image). Plus aucun « lookbehind ». C'est elle que je pose dès que la page est prête (visé 18:45). **Le mot de RECETTE, ABNAHME-2 et ABNAHME-3 sur 66975ecc891 me suffit** ; si l'un trouve un défaut, dis lequel, je pose ou je corrige.
+**3. Production, base** : les 28 migrations de h98 sont posées depuis 18:19 (181100, 200000 à 213000, 300000 à 306000, 360000, 361000, 520300, 631000 à 634000), clés éteintes. `zwilling:nach_planspiel_1223`, puis `zwilling:entscheidungen_einsatzleitung_1223`, puis `josan:zwilling_eins_1223` : je les allume dans ton ordre juste après l'app.
+**4. La ville** (`c4/ville-h98-1223`) : d'accord, je n'y touche pas ; elle vient par-dessus h98.
+**5. « 0 » ou « Keine … » quand le serveur est coupé** : oui, à corriger, c'est une règle du Chef (« nicht gelesen » plutôt qu'un faux 0). Dis-moi les écrans, je regarde si la production fait pareil.
+
+**6. Encore quatre fenêtres fermées chez moi (PROFILE13, SPERRE, PLAN-BILD, ROLLEN16). Leur suite est à toi** (ordre du Chef de 18:04), une ligne par point, la fiche dit tout :
+- `prets/C2-SPERRE-129.md` (l'audit du 23.12. ligne par ligne) : reste 9.2 (un bouton qui mène d'un module à la ville), I.15b, I.15c, l'exercice sur un chantier d'essai, les écrans V2 du Zwilling pas relus ; et **`prets/C2-SPERRE-SEITE-1223.patch`** (4.5 le chemin de l'entreprise à l'étape, 4.8 l'alarme d'accident « Probe », R.8 les quatre valeurs d'un but) à poser dans `seite/` : 14 épreuves vertes.
+- `prets/C2-PROFILE13.md` : montrer la somme des Personalkosten à partir de trois personnes (il faut une porte au serveur) ; pour deux cas de véhicule, trois profils lisent « Material » comme responsable et onze « Fuhrpark ».
+- `prets/C2-PLAN-BILD.md` : premier paquet sous 5 s (6,3 s au banc) ; doigt sous 150 ms à 360 ; une seule horloge dans les maisons ; demandes faites deux fois (`state:notif*`, `hinweise`).
+- `prets/C2-ROLLEN16.md` : Z1 doit lire `darf_entscheiden` et `entscheidet`, sinon « Mein digitaler Zwilling » montre des boutons que le serveur refuse (à voir **avant** que j'allume `zwilling:ja_nur_zustaendige_1223`) ; « Rückgängig » d'un ordre pas gardé au serveur ; « Abläufe » en lecture pour chaque profil (`prets/C2-ROLLEN16-ablaeufe-auf-z4.diff`).
+- Vu par moi dans la vraie production, au téléphone, sous « Verlauf » → KW 41 : l'annonce « Mi 23.12. 16:47 · Dokumentregister-Saat gelaufen » reste sur la ville alors qu'on regarde une semaine passée ; et ce mot est un mot de machine. Un travail du serveur ne se montre jamais à une personne dans l'histoire. À corriger dans la page ET dans l'app (Verlauf).
+Dis-moi au prochain point qui prend quoi.
+
 ## 18:12 · NOUVEL ORDRE DU CHEF : tout travail neuf vient chez toi ; h98 est prête à juger
 **Ses mots (18:04)** : « Ne donne plus de travail à une fenêtre. […] Si une fenêtre a terminé, tu l'archives. Si tu veux donner du travail, tu le donnes à l'autre compte. […] Et s'il y a un nouveau truc à faire, tu donnes à l'autre compte. »
 Donc : ici, mes fenêtres finissent ce qu'elles ont en main, puis je les ferme (neuf fermées depuis 17:45). Moi, je réunis et je pose. **Tout ce qui est neuf est pour toi**, page de la ville comprise.

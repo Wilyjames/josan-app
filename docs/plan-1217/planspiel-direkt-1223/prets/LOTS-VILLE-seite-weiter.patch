@@ -1,0 +1,66 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/autopilot.js b/docs/plan-1217/planspiel-direkt-1223/seite/autopilot.js
+index 2c2e7e57bad..74851ce0409 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/autopilot.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/autopilot.js
+@@ -413,6 +413,18 @@ const AUTO = (() => {
+   return api;
+ })();
+ window.AUTO = AUTO;
++/* Ausgesetzt (zwilling:aussetzen_1222): Nach zwei Fehlern hintereinander schlägt der Zwilling diese eine Aktion nur noch vor. „Wieder selbst machen lassen“ gibt ihr die Stufe von davor zurück.
++   Die Seite schreibt nichts: Sie nennt der App die Aktion (stopp-app.js), die App liest neu und fragt nach. Nur für die Geschäftsführung, wie der echte Stopp ; ohne eindeutige Aktion gibt es den Knopf nicht. */
++const WIEDER = (() => {
++  const roh = t => String(t).replace(/&lt;/g, '<').replace(/&amp;/g, '&');
++  function was(d) {
++    const o = OBJ[d]; if (!o || !o.q || !/^Vom Server angehalten/.test(o.q[2] || '') || S.profil !== 'gf') return null;
++    try { if (!STOPPAPP.da()) return null; const l = EINST.Z.kat.filter(x => roh(x[1]) === roh(o.n)); return l.length === 1 ? l[0][0] : null; } catch (e) { return null; }
++  }
++  const karte = d => (was(d) ? `<div class="dinge ohne"><button data-do="apWieder:${d}" style="--t:${C.mint}">${ico('hand')}<b class="gtext">Wieder selbst machen lassen<small>gleich hier, die App fragt nach</small></b></button></div>` : '');
++  ACT.apWieder = d => { const x = was(+d); if (x) STOPPAPP.weiter(x); else toast('Das geht gerade nur in der App, in der Zwilling-Steuerung.'); };
++  return { was, karte, hat: d => !!was(d) };
++})();
+ {
+   const neu = f => (...a) => { f(...a); tafelR(); };
+   ACT.apT = neu(n => { AUTO.st.tab = n; AUTO.st.meld = ''; $('seite').scrollTop = 0; }); ACT.apF = neu((n, v) => { AUTO.st.filter = v || ''; });
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/gesten.js b/docs/plan-1217/planspiel-direkt-1223/seite/gesten.js
+index 2f2f99411d9..cacafb18e68 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/gesten.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/gesten.js
+@@ -55,7 +55,7 @@ const GESTEN = (() => {
+   }
+   function karte(d) {
+     const o = OBJ[d], z = Z(), l = ziele(d), w = grund(d);
+-    if (o.h.length && l) { const da = l.filter(i => i != null && offenZ(i)), zu = o.h.filter((t, i) => l[i] != null && !offenZ(l[i])), wo = [...new Set(l.filter(i => i != null && !offenZ(i)).map(i => z.z[i][1]))], suche = da.some(i => !z.z[i][2]); return `<h4>Handgriffe</h4>${da.length ? `<div class="dinge ohne">${o.h.map((t, i) => (l[i] == null || !offenZ(l[i]) ? '' : knopf(`geste:${d}:${i}`, t, l[i], C.mint))).join('')}</div>` : ''}${zu.length ? `<p class="kleinp">${da.length ? 'Nicht bei dir' : 'Das macht ein anderes Profil'}: ${zu.join(', ')} (${wo.map(w => '„' + w + '“').join(', ')}).</p>` : ''}${suche ? `<p class="kleinp">Steht das Fenster nicht schon richtig, suchst du dort: ${o.n}.</p>` : ''}`; }
++    if (o.h.length && l) { const da = l.filter(i => i != null && offenZ(i)), zu = o.h.filter((t, i) => l[i] != null && !offenZ(l[i])), wo = [...new Set(l.filter(i => i != null && !offenZ(i)).map(i => z.z[i][1]))], suche = da.some(i => !z.z[i][2]); return `<h4>Handgriffe</h4>${WIEDER.karte(d)}${da.length ? `<div class="dinge ohne">${o.h.map((t, i) => (l[i] == null || !offenZ(l[i]) ? '' : knopf(`geste:${d}:${i}`, t, l[i], C.mint))).join('')}</div>` : ''}${zu.length ? `<p class="kleinp">${da.length || WIEDER.hat(d) ? 'Nicht bei dir' : 'Das macht ein anderes Profil'}: ${zu.join(', ')} (${wo.map(w => '„' + w + '“').join(', ')}).</p>` : ''}${suche ? `<p class="kleinp">Steht das Fenster nicht schon richtig, suchst du dort: ${o.n}.</p>` : ''}`; }
+     if (o.h.length) return null;
+     const g = w ? w[0] : eigen(d);
+     return `<h4>Handgriffe</h4><p class="kleinp">${g}</p>${w && offenZ(w[1]) ? `<div class="dinge ohne">${knopf('gschau:' + d, 'In der App ansehen', w[1], C.soft)}</div>` : ''}`;
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/stopp-app.js b/docs/plan-1217/planspiel-direkt-1223/seite/stopp-app.js
+index 9ae3cbf320a..b92cb71a446 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stopp-app.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stopp-app.js
+@@ -29,11 +29,17 @@ const STOPPAPP = (() => {
+     L = { ruf: m.ruf, id, stand: 'fragt' }; clearTimeout(uhrL); uhrL = setTimeout(() => { if (L && L.ruf === m.ruf && L.stand === 'fragt') { L.stand = 'still'; toast('Die App antwortet nicht. Es ist nichts geändert.'); } }, 5000);
+     parent.postMessage(m, location.origin);
+   }
++  /* Eine einzelne Aktion, die der Server nach zwei Fehlern ausgesetzt hat: Die App liest neu, fragt nach und stellt die Stufe von davor ein (stopp/weiter.js in josan-app) */
++  function weiter(aktion) {
++    if (!da()) return toast('Das geht nur in der App.'); const m = { kanal: KANAL, v: 1, art: 'weiter', ruf: neuRuf(), aktion };
++    L = { ruf: m.ruf, id: aktion, stand: 'fragt', weiter: true }; clearTimeout(uhrL); uhrL = setTimeout(() => { if (L && L.ruf === m.ruf && L.stand === 'fragt') { L.stand = 'still'; toast('Die App antwortet nicht. Es ist nichts geändert.'); } }, 5000);
++    parent.postMessage(m, location.origin);
++  }
+   window.addEventListener('message', e => {
+     const d = e.data; if (e.origin !== location.origin || e.source !== window.parent || !d || d.kanal !== KANAL) return;
+     if (d.art === 'stopp-stand') return stand(d);
+     if (d.art !== 'stand' || !L || d.ruf !== L.ruf) return;
+-    L.stand = String(d.stand); clearTimeout(uhrL); toast(rein(d.satz)); if (L.stand === 'ganz') PROT.neu({ art: 'ausfuehrung', titel: 'In der App: ' + rein(d.satz), wer: 'du' });
++    L.stand = String(d.stand); clearTimeout(uhrL); toast(rein(d.satz)); if (L.stand === 'ganz') { PROT.neu({ art: 'ausfuehrung', titel: 'In der App: ' + rein(d.satz), wer: 'du' }); if (L.weiter && AUTO.fragen) AUTO.fragen(); }   /* Stufen melden sich nicht von selbst: gleich neu lesen */
+   });
+   const zustandT = b => (b.gestoppt ? 'gestoppt' + (zeit(b.seit) ? ' · seit ' + zeit(b.seit) : '') : 'läuft');
+   const lohn = '<div class="wahl stz"><div><b>Lohn</b><small>macht immer ein Mensch</small></div><small>kein Stopp nötig</small></div>';
+@@ -54,5 +60,5 @@ const STOPPAPP = (() => {
+   }
+   ACT.stopp = (n, id, tun) => senden(id, tun);
+   ACT.stoppLesen = () => { lesen(); malenT(); };
+-  return { block, hinweis, gestoppt, lesen, senden, seit: b => zeit(b.seit), get stand() { return Z; }, get fehlt() { return fehlt; }, get letzte() { return L; } };
++  return { block, hinweis, gestoppt, lesen, senden, weiter, da, seit: b => zeit(b.seit), get stand() { return Z; }, get fehlt() { return fehlt; }, get letzte() { return L; } };
+ })();
