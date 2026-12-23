@@ -87,6 +87,13 @@ export const COMMITS_APP_1223 = Object.freeze([
   "654f9addb7daf040da7eadfcb5e739ff0789ce52",   // C4-ABNAHME-3 : la photo hebdomadaire du bilan attend elle aussi les réglages
   "3d8cdf8866024fe09e89d820da9556e97bf8c17b",   // Porte des automates : la garde vient après celles d'hier ; bancs voisins complétés, aucun affaibli
   "83d8378b48477606a1167bb2bca975e4b12e49b7",   // app_config pas lue : aucun automate n'écrit, et il repart seul dès que la carte arrive (C4-ABNAHME-3)
+  "6ec12354964050819c1b39e4286e245dbf2f6610",   // Z5 : Anträge : was heute und morgen Ersatz braucht, steht oben und öffnet die Ersatzkette
+  "e9c12c3fde2800b2b29f50cdc8f0fe9293df0ca7",   // Z5 : Krank gemeldet : « Heute » le dit et ne demande plus rien pour la Schicht
+  "ad223be0fac552d635f9e509dcbdf8bac27076f3",   // Z5 : Gardes : les ajouts d'App.jsx retirés en premier, la lecture de la case nommée
+  "2fdf0e11afc1835078fe6666cff97962e29ad29f",   // Z5 : Ersatzkette : le remplaçant reçoit son plan, puis il peut confirmer
+  "a99802c6f462f9623780405583a9c4c674b4bcb3",   // Z5 : « Neue Fahrt » du bureau (reprise de aa73685ded6) réunie avec la branche ; les passagers d'une Fahrt saisie à la main apprennent aussi
+  "f69f1683e7c04a097957cd9aa3973748edfbafbe",   // Z5 : Wochenplan : la case lit « Kann nicht », la question « Bestätigte Schicht ändern? » aussi
+  "ce928b453d589d339c71d1686eccf3b4804b915a",   // Z5 : Wochenplan : la carte de la semaine dit aussi « kann nicht »
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
