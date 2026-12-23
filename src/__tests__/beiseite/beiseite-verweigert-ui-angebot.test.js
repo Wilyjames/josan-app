@@ -246,6 +246,6 @@ describe("③ beiseitegelegt — der Nutzer sieht es, und die Eingabe bleibt kop
     expect(LEISTE).toContain("beiseiteGelegteSchreibungen");
     expect(LEISTE).toContain('data-testid="beiseite-hinweis"');
     expect(LEISTE).toContain('tt("Kopieren")');
-    expect(LEISTE).toMatch(/const r35Hinweis = \(fehltHinweis \|\| sichtHinweis \|\| teilHinweis \|\| beiseiteHinweis\)/);   // K4-NOTATION-BAU 30.10.2026 (ROT 6531963988) : ein VIERTER Hinweis (« Eingeschränkte Sicht ») hebt das Band ebenso — die Zusage ist unverändert, nur die Bedingung zählt ihn mit
+    expect(LEISTE).toMatch(/const r35Hinweis = beiseiteHinweis \|\| /);   // 23.12.2026 : ein Band auf einmal — die abgelehnte Eingabe steht ZUERST, sie wäre sonst verloren
   });
 });

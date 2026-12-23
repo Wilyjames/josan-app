@@ -66,7 +66,7 @@ describe('planspielFassung · direkt · Lesefenster', () => {
   it('ohne Client geschieht nichts', () => { const f = leseFensterAuf(null); f.vergessen(); f.zu(); expect(f.stand()).toEqual({ netz: 0, geteilt: 0 }) })
 })
 describe('planspielFassung · direkt · Worker: eine Frage unterwegs', () => {
-  const warten = () => { const los = [], rufe = [], g = gemeinsam((u, o) => { rufe.push(u); return new Promise((ja, nein) => los.push({ ja: (t, s = 200) => ja(new Response(t, { status: s, headers: { 'content-range': '0-1/2' } })), nein })) }); return { g, los, rufe } }, takt = () => new Promise((r) => setTimeout(r, 0))
+  const warten = () => { const los = [], rufe = [], g = gemeinsam((u) => { rufe.push(u); return new Promise((ja, nein) => los.push({ ja: (t, s = 200) => ja(new Response(t, { status: s, headers: { 'content-range': '0-1/2' } })), nein })) }); return { g, los, rufe } }, takt = () => new Promise((r) => setTimeout(r, 0))
   it('zwei gleiche Fragen zur selben Zeit: eine geht hinaus, jeder hat seine Antwort ; danach wird neu gefragt', async () => {
     const { g, los, rufe } = warten(), a = g('x', { headers: kopf }), b = g('x', { headers: { ...kopf } }), c = g('x', { headers: { authorization: 'Bearer b' } }); await takt(); expect(rufe).toHaveLength(2); los[0].ja('[7]'); los[1].ja('[8]')
     expect(await (await a).json()).toEqual([7]); const zwei = await b; expect(zwei.headers.get('content-range')).toBe('0-1/2'); expect(await zwei.json()).toEqual([7]); expect(await (await c).json()).toEqual([8]); g('x', { headers: kopf }); await takt(); expect(rufe).toHaveLength(3)

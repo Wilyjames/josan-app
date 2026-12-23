@@ -23,6 +23,13 @@ describe('direkt · hintergrund', () => {
   it('ein verlassener Durchgang beendet den Worker sofort', async () => {
     const da = mit(null), s = new AbortController(), p = szenenImHintergrund(EIN(), { signal: s.signal }); s.abort(new Error('beendet')); await expect(p).rejects.toThrow('beendet'); expect(da[0].terminate).toHaveBeenCalled()
   })
+  it('Szenen: ein Lauf je Plan ; der nächste Durchgang nimmt ihn auf, ein neuer Plan beendet ihn, ein verlassener Durchgang auch', async () => {
+    const da = mit(null), E = (stand, jetzt = 600) => ({ EIN: { stand, heute: '2027-01-05', jetzt } }), A = { n: 1 }, B = { n: 2 }, wert = { a: { r: 1 } }
+    const p = teil.danach(E(A)); expect(da).toHaveLength(1); const q = teil.rechne(E(A, 605)); expect(da).toHaveLength(1); da[0].onmessage({ data: { nr: 1, wert } }); await p; expect(await q).toEqual({ SZERG: wert })
+    expect(teil.danach(E(A, 610))).toBe(null); expect(teil.danach(E(A, 616))).not.toBe(null); expect(da).toHaveLength(2)   // nach einer Viertelstunde neu
+    const s = new AbortController(), b = teil.danach(E(B), { signal: s.signal }); await ruhe(); expect(da).toHaveLength(3); expect(da[1].terminate).toHaveBeenCalled(); expect(da[2].terminate).not.toHaveBeenCalled()
+    s.abort(new Error('zu')); await expect(b).rejects.toThrow('zu'); expect(da[2].terminate).toHaveBeenCalled(); expect(teil.danach(E(A, 612))).toBe(null)
+  })
   it('daneben: beginnt, sobald seine Angaben da sind, und nimmt keinem anderen Teil den Platz', async () => {
     const los = [], frei = {}, T = (name, braucht, mehr = {}) => ({ name, braucht, liefert: [name.toUpperCase()], tabellen: [], async rechne() { los.push(name); await new Promise((r) => { frei[name] = r }); return { [name.toUpperCase()]: 1 } }, ...mehr })
     const p = laufen(kontextNeu({ jetzt: 1 }), [T('a', []), T('b', []), T('c', []), T('w', ['A'], { daneben: true })], { gleichzeitig: 1, reihe: new Map([['w', 9000]]), atmen: ruhe })

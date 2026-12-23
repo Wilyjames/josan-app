@@ -1,12 +1,13 @@
 // LOT C (11.11.2026) — le socle des bancs « fautes d'App.jsx » : ils EXÉCUTENT les vraies
 // lignes de src/legacy/App.jsx (trouvées par leur contenu, jamais par leur numéro).
 // LOTC_APP=<fichier> : jouer le même banc contre une autre version (preuve « rouge avant »).
+import { ohneStart } from "../c2-reiter-emoji-1222/_komplemente.js";   // Z4 23.12 : compléments nommés du calcul au démarrage (perf:app_start_spaeter_1223), retirés avant de lire
 import { readFileSync } from "node:fs";
 import { quelle } from "../_quelle.js";
 import process from "node:process";
 
 const pfad = process.env.LOTC_APP || new URL("../../legacy/App.jsx", import.meta.url);
-export const APP = (process.env.LOTC_APP ? readFileSync(pfad, "utf8") : quelle()).split("\n");   // T36 : App.jsx + écrans sortis (src/__tests__/_quelle.js)
+export const APP = ohneStart((process.env.LOTC_APP ? readFileSync(pfad, "utf8") : quelle()), "src/legacy/App.jsx").split("\n");   // T36 : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 /** L'index (0-basé) de l'UNIQUE ligne qui contient `stueck`. */
 export function zeileNr(stueck, ab = 0) {
