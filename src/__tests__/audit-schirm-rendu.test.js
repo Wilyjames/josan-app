@@ -793,6 +793,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // rend `null` sans Schicht dont le statut courant est « abgelehnt » — le sac de ce banc n'en a pas. Il PEINT nourri :
       // modules/bestaetigung/__tests__/hotfix-1011-ablehnung-korrigieren.
       "bestaetigung/AblehnungKorrigieren",
+      "antraege/StatusOffen", // MA-1 (23.12) D20 : rien tant qu'aucun « Vor Ort » / « Feierabend » n'est refusé sur ce téléphone ; peint nourri dans ma1-arbeit-1223/ma1-feierabend-netz-1223
       // 10.11.2026 · KOMM-12 ⑨ (Proprietaire : anniversaires dans « Alle Mitarbeiter ») : `chat/GeburtstagKarte` rend `null` sans
       // anniversaire du jour (team_alle_geburtstage_heute) — le sac de ce banc n'en a pas. Il PEINT nourri : chat/__tests__/geburtstag-feier.
       "chat/GeburtstagKarte", ...["projekte/NachtragZahlung", "projekte/NachtragNachweis"].filter((x) => Object.keys(SOURCES).some((p) => nomDe(p) === x)),   /* T41 · PN-07 / PN-08 (C3b, 14.11) : montés seulement sous read_from["projekte:nachtrag_zahlung"] = "an" ; sans Nachtrag (sac de ce banc) → `return null`, NachtragZahlung aussi hors « abgerechnet ». Leur porte et leur montage sous l interrupteur sont bancés dans projekte/__tests__/pn07-zahlungseingang et pn08-nachweis-am-nachtrag (rendu nourri : pas encore banc). Attendus seulement si le fichier existe. */
