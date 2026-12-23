@@ -237,7 +237,7 @@
     [
      187,
      310,
-     "BerichtFormular : choix Tag/Woche, date ramenée au lundi, titre/texte/baustelle/sid ; pièce jointe prepFile+saveFile (l.212, file:<uid>) avant l'envoi ; bouton « Senden » l.303. Aucune autre écriture."
+     "BerichtFormular : choix Tag/Woche, date ramenée au lundi, titre/texte/baustelle/sid ; pièce jointe prepFile+saveFile (l.212, file:<uid>) avant l'envoi ; bouton « Senden » l.303. Aucune autre écriture. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      311,
@@ -287,7 +287,7 @@
     [
      1,
      119,
-     "Table AKTION_LABEL code → libellé allemand (K-1676), tenue par le balayage du dépôt ; codes Antrag, Assistent, aufgabe_organisation_*, backup, Excel-Import, Funktion/Kombination. Pure, aucune écriture."
+     "Table AKTION_LABEL code → libellé allemand (K-1676), tenue par le balayage du dépôt ; codes Antrag, Assistent, aufgabe_organisation_*, backup, Excel-Import, Funktion/Kombination. Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      120,

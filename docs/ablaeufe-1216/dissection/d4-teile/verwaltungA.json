@@ -542,7 +542,7 @@
     [
      1,
      159,
-     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      160,
@@ -617,7 +617,7 @@
     [
      1736,
      1792,
-     "UrlaubTab : gardes urlaubVorlageSetzen et urlaubkonto/urlaubSpeichern l.1742 ; lit state:antraege, state:buero, app:stammdaten (faits) ; belegtParMa ; vorlageWaehlen : saveFile l.1787 puis vw.urlaubVorlageSetzen l.1788. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "UrlaubTab : gardes urlaubVorlageSetzen et urlaubkonto/urlaubSpeichern l.1742 ; lit state:antraege, state:buero, app:stammdaten (faits) ; belegtParMa ; vorlageWaehlen : saveFile l.1787 puis vw.urlaubVorlageSetzen l.1788. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1793,
@@ -632,12 +632,12 @@
     [
      1907,
      2035,
-     "Rendu Vorlage (ouvrir, entfernen l.1932, 📤 l.1934) ; dossier Urlaub par MA (Anspruch, Genommen effectif, Übertrag, Rest, attente Jahreswechsel), « erneut übernehmen » l.2008-2013 ; Anträge du MA en lecture seule (aucune décision ici). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Rendu Vorlage (ouvrir, entfernen l.1932, 📤 l.1934) ; dossier Urlaub par MA (Anspruch, Genommen effectif, Übertrag, Rest, attente Jahreswechsel), « erneut übernehmen » l.2008-2013 ; Anträge du MA en lecture seule (aucune décision ici). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2036,
      2133,
-     "LeseFehlerHinweis des faits ; UrlaubJahreswechselKnopf l.2040 ; tableau des comptes : édition ZahlFeld, Kontojahr, Hinweis U2, ✓ Speichern l.2101, ✎ l.2125 ; lecture repliée urlaubKontoAnzeige sans écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "LeseFehlerHinweis des faits ; UrlaubJahreswechselKnopf l.2040 ; tableau des comptes : édition ZahlFeld, Kontojahr, Hinweis U2, ✓ Speichern l.2101, ✎ l.2125 ; lecture repliée urlaubKontoAnzeige sans écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2134,
@@ -727,7 +727,7 @@
     [
      1,
      35,
-     "Module pur (miroir des règles serveur P5) ; imports dont einTagEineKategorie/arbeitsTageVon de ../lohn/nachweis.js (paie, non lu) ; tageBis avec cache des minuits (20 000 entrées). Aucune I/O."
+     "Module pur (miroir des règles serveur P5) ; imports dont einTagEineKategorie/arbeitsTageVon de ../lohn/nachweis.js (paie, non lu) ; tageBis avec cache des minuits (20 000 entrées). Aucune I/O. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      36,
@@ -782,7 +782,7 @@
     [
      884,
      999,
-     "Urlaub : urlaubRest (Anspruch saisi ou du contrat, report effectif, genommen effectif n°235), urlaubRestAnzeige ({wert, unbekannt}), urlaubKontoAnzeige (replie la poche en lecture, jamais d'écriture), urlaubAnspruchAnzeige. Pur."
+     "Urlaub : urlaubRest (Anspruch saisi ou du contrat, report effectif, genommen effectif n°235), urlaubRestAnzeige ({wert, unbekannt}), urlaubKontoAnzeige (replie la poche en lecture, jamais d'écriture), urlaubAnspruchAnzeige. Pur. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1000,
@@ -797,12 +797,12 @@
     [
      1230,
      1328,
-     "neueUrlaubstage (aucun jour compté deux fois), urlaubStornoPlan (transfert des jours couverts par un autre Antrag), jahreVonTagen (coupe au 31.12), jahresUebergang (poche de l'année visée, réversible ; sous JAHRESWECHSEL délégué à jahreswechsel.js). Pur ; l.1251 « delete » ne touche qu'une copie locale."
+     "neueUrlaubstage (aucun jour compté deux fois), urlaubStornoPlan (transfert des jours couverts par un autre Antrag), jahreVonTagen (coupe au 31.12), jahresUebergang (poche de l'année visée, réversible ; sous JAHRESWECHSEL délégué à jahreswechsel.js). Pur ; l.1251 « delete » ne touche qu'une copie locale. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1329,
      1355,
-     "uebertragVerfaelltAm (01.04), uebertragGueltig (année du report, avertissement U2 sous clé), uebertragWirksam (seule la part non consommée meurt), urlaubFehler (nombre, ≥ 0, année 2000–2100). Pur."
+     "uebertragVerfaelltAm (01.04), uebertragGueltig (année du report, avertissement U2 sous clé), uebertragWirksam (seule la part non consommée meurt), urlaubFehler (nombre, ≥ 0, année 2000–2100). Pur. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1356,

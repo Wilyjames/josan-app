@@ -267,16 +267,16 @@
    ]
   },
   "src/modules/gemeinsam/hfTexte1214.js": {
-   "lignes": 132,
+   "lignes": 136,
    "tranches": [
     [
      1,
-     89,
-     "Hotfix texte 14.12 : liste NIE et PAIE_ZONE (jamais réécrits), knotenNeu réécrit les nœuds texte (« h » → « Std. », « im Regler ») en gardant l'original dans un WeakMap/WeakRef, zurueck rend l'original, vorDruck/nachDruck autour de l'impression ; écriture DOM seulement."
+     93,
+     "Hotfix texte 14.12 : liste NIE et PAIE_ZONE (jamais réécrits), knotenNeu réécrit les nœuds texte (« h » → « Std. », « im Regler ») en gardant l'original dans un WeakMap/WeakRef, zurueck rend l'original, vorDruck/nachDruck autour de l'impression ; écriture DOM seulement. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     90,
-     132,
+     94,
+     136,
      "starten/stoppen : un MutationObserver unique, attribut html[data-hf-texte-1214], écouteurs beforeprint/afterprint ; hfTexteMelden(view) appelé par ZentraleBand à chaque rendu, passage complet en sortant d'une vue de paie ; aucune donnée persistée."
     ]
    ]
@@ -292,7 +292,7 @@
     [
      81,
      131,
-     "blattBreite (largeur bornée par la fenêtre, ZEILE_ZUGABE 60) et zeileZeigen (scrollTop de la feuille seule) ; aucune écriture."
+     "blattBreite (largeur bornée par la fenêtre, ZEILE_ZUGABE 60) et zeileZeigen (scrollTop de la feuille seule) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

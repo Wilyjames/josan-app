@@ -2712,7 +2712,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UkProbleme.jsx:40",
+        "datei": "src/modules/unterkunft/components/UkProbleme.jsx:41",
         "komponente": "UkProbleme",
         "knopf_de": "▶ Übernehmen"
       },
@@ -2763,7 +2763,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UkProbleme.jsx:30",
+        "datei": "src/modules/unterkunft/components/UkProbleme.jsx:31",
         "komponente": "UkProbleme",
         "knopf_de": "✓ Erledigt"
       },
@@ -3619,8 +3619,8 @@
     },
     {
       "fundstellen": [
-        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:214",
-        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:224"
+        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:220",
+        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:230"
       ],
       "raison": "Set local de sélection (gewaehlt) : cocher/décocher une personne, puis vider ce qui a été attribué. État d'écran, aucune écriture."
     },

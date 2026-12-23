@@ -372,26 +372,26 @@
    ]
   },
   "src/modules/antraege/components/MaSonstigeAntraege.jsx": {
-   "lignes": 564,
+   "lignes": 570,
    "tranches": [
     [
      1,
-     138,
-     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     144,
+     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     139,
-     350,
+     145,
+     356,
      "AntragBlock : formulaire Tausch (Schicht de N..N+2 via tauschSchichten, collègue du Baustellen-Personal, motif obligatoire) ou Vorschuss (montant) + document facultatif (anhangOderOhneNetz) ; stellen() (l.226) ÉCRIT via sa.antragStellen (l.244, id du brouillon stable = idempotence) ; refus du magasin affiché sous le bouton ; hors ligne : « wartet in der Schlange ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     351,
-     450,
+     357,
+     456,
      "Écran MaSonstigeAntraege : mes demandes, Tausch qui m'attendent (statut kollege) ; kollegeAntwort (l.386) — « nein » exige un motif (frage) — ÉCRIT via sa.tauschKollegeAntwort (l.412) ; tauschZurueckziehen (l.431) avec motif obligatoire ÉCRIT via sa.tauschZurueckziehen (l.442)."
     ],
     [
-     451,
-     564,
+     457,
+     570,
      "Rendu par ansicht : Check-in, « SCHICHT-TAUSCH BEANTRAGEN », « TAUSCH-ANFRAGEN AN MICH » (boutons « Ich tausche mit dir » / « Geht bei mir nicht » l.493-496, enveloppés par MaTauschZusage sous n3:q2_reste_1213), « VORSCHUSS BEANTRAGEN », liste « MEINE … » avec statut, coupe de Vorschuss lue (vorschussAbzugText), motif entfallen, et « ↩ Zurückziehen » d'un Tausch kollege/beantragt (l.549). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -672,7 +672,7 @@
     [
      1,
      22,
-     "Compose le PDF paysage du Verbandbuch (lib/export) et le télécharge ; aucune écriture en base."
+     "Compose le PDF paysage du Verbandbuch (lib/export) et le télécharge ; aucune écriture en base. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -958,8 +958,8 @@
    "titre_de": "Antrag stellen (Schichttausch oder Vorschuss)",
    "appels": [
     "src/modules/antraege/repository.js:415",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:246",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:331",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:252",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:337",
     "src/modules/antraege/aktionen.js:36"
    ],
    "ecrit": [
@@ -968,7 +968,7 @@
      "cible": "state:sonstige_antraege"
     }
    ],
-   "ecran": "MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:461)",
+   "ecran": "MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:467)",
    "bouton": "Antrag senden",
    "declencheur": "clic",
    "suivants": [
@@ -1007,8 +1007,8 @@
    "titre_de": "Eigenen Schichttausch zurückziehen",
    "appels": [
     "src/modules/antraege/repository.js:1085",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:446",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:554",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:452",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:560",
     "src/modules/antraege/hooks.js:63"
    ],
    "ecrit": [
@@ -1017,7 +1017,7 @@
      "cible": "state:sonstige_antraege"
     }
    ],
-   "ecran": "MA-App › Anträge › Meine Tauschanträge (src/modules/antraege/components/MaSonstigeAntraege.jsx:550)",
+   "ecran": "MA-App › Anträge › Meine Tauschanträge (src/modules/antraege/components/MaSonstigeAntraege.jsx:556)",
    "bouton": "↩ Zurückziehen",
    "declencheur": "clic",
    "suivants": [],
@@ -1051,7 +1051,7 @@
    "titre_de": "Schichttausch als Kollege zusagen oder ablehnen",
    "appels": [
     "src/modules/antraege/repository.js:479",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:416",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:422",
     "src/modules/anforderungen/components/MaFuerDich.jsx:86",
     "src/modules/anforderungen/tauschAntragRoute.js:44",
     "src/modules/antraege/hooks.js:54"
@@ -1062,7 +1062,7 @@
      "cible": "state:sonstige_antraege"
     }
    ],
-   "ecran": "MA-App › Anträge › Tausch-Anfragen an mich (src/modules/antraege/components/MaSonstigeAntraege.jsx:475) ; Heute › Für dich (src/modules/anforderungen/components/MaFuerDich.jsx:111)",
+   "ecran": "MA-App › Anträge › Tausch-Anfragen an mich (src/modules/antraege/components/MaSonstigeAntraege.jsx:481) ; Heute › Für dich (src/modules/anforderungen/components/MaFuerDich.jsx:111)",
    "bouton": "Ich tausche mit dir / Geht bei mir nicht (Annehmen / Ablehnen)",
    "declencheur": "clic",
    "suivants": [
@@ -1550,7 +1550,7 @@
     "src/modules/antraege/repository.js:1603",
     "src/modules/antraege/repository.js:1626",
     "src/modules/antraege/components/MaSonstigeAntraege.jsx:77",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:120",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:126",
     "src/modules/antraege/hooks.js:46"
    ],
    "ecrit": [
@@ -1563,7 +1563,7 @@
      "cible": "notationRepository.puenktlichkeitBuchen (notenVorschlag Pünktlichkeit)"
     }
    ],
-   "ecran": "MA-App › Anträge › Check-in (src/modules/antraege/components/MaSonstigeAntraege.jsx:453)",
+   "ecran": "MA-App › Anträge › Check-in (src/modules/antraege/components/MaSonstigeAntraege.jsx:459)",
    "bouton": "📍 Ich bin vor Ort",
    "declencheur": "clic",
    "suivants": [
@@ -1589,7 +1589,7 @@
    "appels": [
     "src/modules/antraege/checkinStatus.js:73",
     "src/modules/antraege/components/MaSonstigeAntraege.jsx:61",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:124"
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:130"
    ],
    "ecrit": [
     {
@@ -1597,7 +1597,7 @@
      "cible": "ma_status_melden (table ma_checkin_status)"
     }
    ],
-   "ecran": "MA-App › Anträge › Check-in › Dein Status (src/modules/antraege/components/MaSonstigeAntraege.jsx:115)",
+   "ecran": "MA-App › Anträge › Check-in › Dein Status (src/modules/antraege/components/MaSonstigeAntraege.jsx:121)",
    "bouton": "🚗 Unterwegs / 🟢 Vor Ort / 🏁 Feierabend",
    "declencheur": "clic",
    "suivants": [],
@@ -2243,7 +2243,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Mitarbeiter ouvre « Schicht-Tausch beantragen »",
-    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:461"
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:467"
    },
    "erkennung": {
     "heute": null,
@@ -2309,7 +2309,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung (nicht gelesen)",
       "2": "Regler ohne Wirkung (nicht gelesen)",
-      "3": "Regler ohne Wirkung (nicht gelesen ; aujourd'hui geste humain src/modules/antraege/components/MaSonstigeAntraege.jsx:246)",
+      "3": "Regler ohne Wirkung (nicht gelesen ; aujourd'hui geste humain src/modules/antraege/components/MaSonstigeAntraege.jsx:252)",
       "4": "Regler ohne Wirkung (nicht gelesen)",
       "5": "Regler ohne Wirkung (nicht gelesen)"
      }
@@ -2395,7 +2395,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:137), schonEingeplantAmTag (src/modules/antraege/logic.js:781)",
+      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:131), schonEingeplantAmTag (src/modules/antraege/logic.js:781)",
       "schwelle": "collègue déjà planifié ce jour ou non qualifié → Absage proposée ; sinon rien de seul",
       "sichtbar": "cloche tausch_kollege au demandeur",
       "zurueck": "tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1376)"
@@ -2489,7 +2489,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:137), couverture einreichenImpakt (src/modules/antraege/einreichenImpakt1213.js:88), kollegeAntwort = ja",
+      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:131), couverture einreichenImpakt (src/modules/antraege/einreichenImpakt1213.js:88), kollegeAntwort = ja",
       "schwelle": "stufe OK, couverture qui ne baisse pas, Schicht à venir",
       "sichtbar": "cloche antrag_entschieden au MA, Verlauf antrag_genehmigt",
       "zurueck": "genehmigungZuruecknehmen (src/modules/antraege/repository.js:971)"
@@ -2711,7 +2711,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Mitarbeiter ouvre « Vorschuss beantragen »",
-    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:507"
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:513"
    },
    "erkennung": {
     "heute": "src/modules/antraege/repository.js:439 (cloche antrag_neu)",
@@ -2778,7 +2778,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "formulaire Vorschuss du Mitarbeiter",
-    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:513"
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:519"
    },
    "erkennung": {
     "heute": null,

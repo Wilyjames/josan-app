@@ -187,6 +187,7 @@ src/modules/ln/vorabUrteil.js
 src/modules/ln/zeitbefundLn1214.js
 src/modules/ln/zeitbefundLnRegel1214.js
 src/modules/ln/zeitbefundZumLn1222.js
+src/modules/ln/zielZeigen.js
 src/modules/ln/zurUnterschrift.js
 src/modules/notation/antwortIdentitaet.js
 src/modules/notation/components/MaStellungnahme.jsx
@@ -248,6 +249,7 @@ src/modules/projekte/eingabe.js
 src/modules/projekte/einsatzProjekt.js
 src/modules/projekte/export.js
 src/modules/projekte/feldWert.js
+src/modules/projekte/handlungsbedarf.js
 src/modules/projekte/identitaet1222.js
 src/modules/projekte/kandidatenGruppen.js
 src/modules/projekte/kontrolleEntwurf.js

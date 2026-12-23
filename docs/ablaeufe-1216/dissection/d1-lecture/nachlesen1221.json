@@ -197,12 +197,12 @@
    ]
   },
   "src/modules/maHeute/tagesStand.js": {
-   "lignes": 53,
+   "lignes": 63,
    "tranches": [
     [
      1,
-     53,
-     "Neuf, lu en entier le 23.12 : réunit Check-in et présence en un seul état du jour ; le Check-in l'emporte sur rien ou sur un « unterwegs » plus ancien ; retrouve une Absage encore ouverte ; ne garde en mémoire que la dernière présence du même compte ; aucune écriture."
+     63,
+     "Neuf, lu en entier le 23.12 : réunit Check-in et présence en un seul état du jour ; le Check-in l'emporte sur rien ou sur un « unterwegs » plus ancien ; retrouve une Absage encore ouverte ; ne garde en mémoire que la dernière présence du même compte ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }

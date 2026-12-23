@@ -92,7 +92,7 @@
     [
      1,
      200,
-     "Modèle Nachtrag 1203 (projekte:nachtrag_modell_1203 ET projekt.nachtragModell) PUR en centimes : statuts Entwurf/Beantragt/Genehmigt/Abgelehnt/Storniert, n° NT-<Los>-NNN (D10), modellParameter dont nachfassenTage = projet, sinon Frist du Regler q1FristWirkt(« relance », « nachtrag », 14) (l.79, zwilling:q1_konzept_1213) — un réglage réellement lu, mais seulement pour marquer « überfällig/nachfassen » à l'écran ; modellRegister (prix figé dès Beantragt, alterTage, ueberfaellig) ; preiseFixFuer ; modellLn (statuts LN : leer, LN fehlt, doppelt, RE fehlt, bezahlt, RE offen) ; modellHandlung (JETZT / NACHFASSEN / EINPLANEN / BEOBACHTEN)."
+     "Modèle Nachtrag 1203 (projekte:nachtrag_modell_1203 ET projekt.nachtragModell) PUR en centimes : statuts Entwurf/Beantragt/Genehmigt/Abgelehnt/Storniert, n° NT-<Los>-NNN (D10), modellParameter dont nachfassenTage = projet, sinon Frist du Regler q1FristWirkt(« relance », « nachtrag », 14) (l.79, zwilling:q1_konzept_1213) — un réglage réellement lu, mais seulement pour marquer « überfällig/nachfassen » à l'écran ; modellRegister (prix figé dès Beantragt, alterTage, ueberfaellig) ; preiseFixFuer ; modellLn (statuts LN : leer, LN fehlt, doppelt, RE fehlt, bezahlt, RE offen) ; modellHandlung (JETZT / NACHFASSEN / EINPLANEN / BEOBACHTEN). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      201,
@@ -147,7 +147,7 @@
     [
      1,
      153,
-     "Les quatre portes du terrain, sous la clé (sinon TERRAIN_AUS) et torWache : mehrleistungMelden (l.46 : sSeriell/sSet state:mehrleistungen, dédoublonnage clientRequestId, Verlauf mehrleistung_gemeldet, cloche sendeAlle l.40 → dispo:projektmanager) ; mehrleistungUebernehmen (l.67 : droit nachtrag seul, statut uebernommen + nachtragId, refus si déjà relié à un autre Nachtrag, Verlauf, aucune cloche) ; nachtragNachweisErgaenzen (l.90 : union des Nachweise sur state:nachtraege, Verlauf nachtrag_nachweis_ergaenzt, aucune cloche) ; mehrleistungBestaetigen (l.115 : une fois, Verlauf + cloche mehrleistung_bestaetigt). Aucun niveau d'autonomie lu ; invalidation ['projekte']. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Les quatre portes du terrain, sous la clé (sinon TERRAIN_AUS) et torWache : mehrleistungMelden (l.46 : sSeriell/sSet state:mehrleistungen, dédoublonnage clientRequestId, Verlauf mehrleistung_gemeldet, cloche sendeAlle l.40 → dispo:projektmanager) ; mehrleistungUebernehmen (l.67 : droit nachtrag seul, statut uebernommen + nachtragId, refus si déjà relié à un autre Nachtrag, Verlauf, aucune cloche) ; nachtragNachweisErgaenzen (l.90 : union des Nachweise sur state:nachtraege, Verlauf nachtrag_nachweis_ergaenzt, aucune cloche) ; mehrleistungBestaetigen (l.115 : une fois, Verlauf + cloche mehrleistung_bestaetigt). Aucun niveau d'autonomie lu ; invalidation ['projekte']. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -262,12 +262,12 @@
    ]
   },
   "src/modules/projekte/qmFreigabe.js": {
-   "lignes": 211,
+   "lignes": 213,
    "tranches": [
     [
      1,
-     211,
-     "Porte de la QM-Freigabe des modèles (state:qm_freigaben, seriellesRepository + torWache('qm_freigabe') l.210-211) : freigabeErteilen (l.143 : seule la version suivie KONTROLLE_INTERNE_VERSION, second appui sans réécriture, sSet l.154, Verlauf qm_freigabe_erteilt l.124 via spure, cloches info dispo:chefin/teamleiter/qm sauf l'auteur l.160-168) ; freigabeZurueckziehen (l.174 : motif obligatoire, delete de la clé, sSet l.189, Verlauf, cloches wichtig) ; cloches en tâche de fond ordonnée (imHintergrund, l.129-131, échec avalé). Les Kontrollbögen déjà préparés ne sont pas touchés : la nouvelle version vient de « Kontrollbogen vorbereiten » (nachfuehren). Aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     213,
+     "Porte de la QM-Freigabe des modèles (state:qm_freigaben, seriellesRepository + torWache('qm_freigabe') l.210-211) : freigabeErteilen (l.143 : seule la version suivie KONTROLLE_INTERNE_VERSION, second appui sans réécriture, sSet l.154, Verlauf qm_freigabe_erteilt l.124 via spure, cloches info dispo:chefin/teamleiter/qm sauf l'auteur l.160-168) ; freigabeZurueckziehen (l.174 : motif obligatoire, delete de la clé, sSet l.189, Verlauf, cloches wichtig) ; cloches en tâche de fond ordonnée (imHintergrund, l.129-131, échec avalé). Les Kontrollbögen déjà préparés ne sont pas touchés : la nouvelle version vient de « Kontrollbogen vorbereiten » (nachfuehren). Aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -699,7 +699,7 @@
   {
    "id": "projekte.nachtragNachweisErgaenzen",
    "titre_de": "LN / Einsätze / Belege dem Nachtrag beifügen (nur ergänzen)",
-   "fichier_ligne": "src/modules/projekte/nachtragTerrainRepository.js:109",
+   "fichier_ligne": "src/modules/projekte/nachtragTerrainRepository.js:90",
    "appels": [
     "src/modules/projekte/nachtragTerrainRepository.js:112",
     "src/modules/projekte/nachtragTerrainRepository.js:123",
@@ -792,7 +792,7 @@
   {
    "id": "projekte.mehrleistungBestaetigen",
    "titre_de": "Mehrleistung auf dem Nachtrag bestätigen (einmal)",
-   "fichier_ligne": "src/modules/projekte/nachtragTerrainRepository.js:134",
+   "fichier_ligne": "src/modules/projekte/nachtragTerrainRepository.js:115",
    "appels": [
     "src/modules/projekte/nachtragTerrainRepository.js:137",
     "src/modules/projekte/nachtragTerrainRepository.js:144",
@@ -854,7 +854,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/projekte/nachtrag.js:376 (nachtragNachweis : lnIds)",
-      "src/modules/projekte/nachtragTerrainRepository.js:141 (déjà confirmé ?)"
+      "src/modules/projekte/nachtragTerrainRepository.js:122 (déjà confirmé ?)"
      ],
      "schwelle": "au moins un lnId joint dont le LN est accepté/unterschrieben par le client et qui porte la Menge de la Mehrleistung ; confirmation posée une fois",
      "sichtbar": "« Mehrleistung bestätigt (Zwilling, LN …) » sur la carte + cloche au projektmanager",
@@ -890,9 +890,9 @@
   {
    "id": "projekte.qmFreigabeErteilen",
    "titre_de": "QM-Freigabe einer Vorlage (Kontrollbogen) erteilen",
-   "fichier_ligne": "src/modules/projekte/qmFreigabe.js:143",
+   "fichier_ligne": "src/modules/projekte/qmFreigabe.js:145",
    "appels": [
-    "src/modules/projekte/qmFreigabe.js:154",
+    "src/modules/projekte/qmFreigabe.js:156",
     "src/modules/projekte/qmFreigabe.js:124",
     "src/modules/projekte/qmFreigabe.js:129"
    ],
@@ -916,7 +916,7 @@
     "projekte.kontrolleNachfuehrenAuto"
    ],
    "profil": "qm",
-   "droit": "src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm) ; porte src/modules/projekte/qmFreigabe.js:211 (torWache('qm_freigabe'))",
+   "droit": "src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm) ; porte src/modules/projekte/qmFreigabe.js:213 (torWache('qm_freigabe'))",
    "peutAussi": [
     "master",
     "chefin",
@@ -925,19 +925,19 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/qmFreigabe.js:155",
+     "ou": "src/modules/projekte/qmFreigabe.js:157",
      "quoi": "qm_freigabe_erteilt (Version · Datum · Person)",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/qmFreigabe.js:162",
+     "ou": "src/modules/projekte/qmFreigabe.js:164",
      "quoi": "QM-Freigabe erteilt (info) aux trois profils",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/qmFreigabe.js:160",
+     "ou": "src/modules/projekte/qmFreigabe.js:162",
      "quoi": "die Einsatzleitung, die die Kontrollbögen vorbereitet, erfährt nicht, dass der Mangel qm_freigabe behoben ist",
      "devrait": true
     }
@@ -949,7 +949,7 @@
     "erkannt": null,
     "brancher": "comparer QM_VORLAGEN (qmFreigabe.js:52) et state:qm_freigaben à chaque déploiement / lecture : cloche « Vorlage Version x wartet auf QM-Freigabe » au qm"
    },
-   "signal_aus": "Verlauf qm_freigabe_erteilt (src/modules/projekte/qmFreigabe.js:155) + cloches qm_freigabe (src/modules/projekte/qmFreigabe.js:162)",
+   "signal_aus": "Verlauf qm_freigabe_erteilt (src/modules/projekte/qmFreigabe.js:157) + cloches qm_freigabe (src/modules/projekte/qmFreigabe.js:164)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -960,14 +960,14 @@
      ],
      "schwelle": "la version libérée ≠ version suivie, ET le modèle de cette version a passé ses bancs (contrôle documentaire du déploiement) ; jamais pour un modèle inconnu (vorlageVon l.83)",
      "sichtbar": "cloche « QM-Freigabe erteilt (Zwilling) » au qm et à la chefin + Verlauf",
-     "zurueck": "freigabeZurueckziehen avec motif (src/modules/projekte/qmFreigabe.js:174)",
+     "zurueck": "freigabeZurueckziehen avec motif (src/modules/projekte/qmFreigabe.js:176)",
      "brancher": "Wächter de version au chargement qui sonne le qm (niveau 1) ; libération automatique seulement à niveau ≥ 4 — domaine konformitaet"
     }
    },
    "stufen": {
     "1": {
      "tut": "Aucun signal tant que personne ne libère ; après le geste, cloche info aux trois profils",
-     "pfad": "src/modules/projekte/qmFreigabe.js:162"
+     "pfad": "src/modules/projekte/qmFreigabe.js:164"
     },
     "2": {
      "tut": "Proposer la libération de la nouvelle version au qm",
@@ -992,14 +992,14 @@
   {
    "id": "projekte.qmFreigabeZurueckziehen",
    "titre_de": "QM-Freigabe einer Vorlage zurückziehen (mit Grund)",
-   "fichier_ligne": "src/modules/projekte/qmFreigabe.js:174",
+   "fichier_ligne": "src/modules/projekte/qmFreigabe.js:176",
    "appels": [
-    "src/modules/projekte/qmFreigabe.js:189"
+    "src/modules/projekte/qmFreigabe.js:191"
    ],
    "autres_lieux": [
     "src/modules/phasec/PhaseCSchirme.jsx:832",
-    "src/modules/projekte/qmFreigabe.js:190",
-    "src/modules/projekte/qmFreigabe.js:198"
+    "src/modules/projekte/qmFreigabe.js:192",
+    "src/modules/projekte/qmFreigabe.js:200"
    ],
    "ecrit": [
     {
@@ -1011,12 +1011,12 @@
      "cible": "qm_freigabe (wichtig) → dispo:chefin, dispo:teamleiter, dispo:qm sauf l'auteur"
     }
    ],
-   "ecran": "PhaseCSchirme src/modules/phasec/PhaseCSchirme.jsx:1060",
+   "ecran": "PhaseCSchirme src/modules/phasec/PhaseCSchirme.jsx:1057",
    "bouton": "« Freigabe zurückziehen » (Grund obligatoire)",
    "declencheur": "clic",
    "suivants": [],
    "profil": "qm",
-   "droit": "src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm) ; porte src/modules/projekte/qmFreigabe.js:211 (torWache('qm_freigabe'))",
+   "droit": "src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm) ; porte src/modules/projekte/qmFreigabe.js:213 (torWache('qm_freigabe'))",
    "peutAussi": [
     "master",
     "chefin",
@@ -1025,13 +1025,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/qmFreigabe.js:190",
+     "ou": "src/modules/projekte/qmFreigabe.js:192",
      "quoi": "qm_freigabe_zurueckgezogen avec motif",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/qmFreigabe.js:198",
+     "ou": "src/modules/projekte/qmFreigabe.js:200",
      "quoi": "QM-Freigabe zurückgezogen (wichtig)",
      "devrait": false
     }
@@ -1043,7 +1043,7 @@
     "erkannt": "src/modules/phasec/PhaseCSchirme.jsx:832 (saisie)",
     "brancher": ""
    },
-   "signal_aus": "Verlauf qm_freigabe_zurueckgezogen + cloches wichtig (src/modules/projekte/qmFreigabe.js:198)",
+   "signal_aus": "Verlauf qm_freigabe_zurueckgezogen + cloches wichtig (src/modules/projekte/qmFreigabe.js:200)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -1054,14 +1054,14 @@
      ],
      "schwelle": "la version libérée n'est plus la version suivie (falsche_freigabe) — retrait de ménage, motif « Version abgelöst »",
      "sichtbar": "cloche wichtig + Verlauf avec motif",
-     "zurueck": "freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
+     "zurueck": "freigabeErteilen (src/modules/projekte/qmFreigabe.js:145)",
      "brancher": "à niveau ≥ 4, le Wächter de version retire la libération périmée ; un retrait pour défaut reste humain (motif libre)"
     }
    },
    "stufen": {
     "1": {
      "tut": "Cloche wichtig après le retrait humain",
-     "pfad": "src/modules/projekte/qmFreigabe.js:198"
+     "pfad": "src/modules/projekte/qmFreigabe.js:200"
     },
     "2": {
      "tut": "Proposer le retrait d'une libération périmée",
@@ -2565,13 +2565,6 @@
     "src/modules/projekte/nachtragTerrainRepository.js:103"
    ],
    "raison": "Retour de projekte.mehrleistungAlsNachtrag par « Rückgängig » d'un ordre du Zwilling (lib/vernetzung/wirkung/projekteAuto1223.js, clé vernetzung:wirkung_projekte_1217, AUS) : la Mehrleistung redevient « gemeldet » ; aucun bouton propre"
-  },
-  {
-   "id": "projekte.tech.vertragsdatenPorte",
-   "appels": [
-    "src/modules/projekte/vertragsdaten.js:97"
-   ],
-   "raison": "Porte vertragsdatenSpeichern (projekt_auftrag) ; geste neuf chez l'appelant ProjektAuftrag.jsx, sous planspiel:konzept_auftrag_daten_1222 (AUS), pas encore rangé dans un Ablauf"
   }
  ],
  "lectures": [
@@ -3066,7 +3059,7 @@
    ],
    "endSignal": {
     "was": "state:qm_freigaben + cloches qm_freigabe (chefin, teamleiter, qm)",
-    "beleg": "src/modules/projekte/qmFreigabe.js:162",
+    "beleg": "src/modules/projekte/qmFreigabe.js:164",
     "soll": ""
    }
   },
@@ -3288,7 +3281,7 @@
   },
   {
    "was": "QM-Freigabe : seule la version suivie se libère ; retrait avec motif",
-   "beleg": "src/modules/projekte/qmFreigabe.js:146, 175"
+   "beleg": "src/modules/projekte/qmFreigabe.js:148, 175"
   },
   {
    "was": "Checkliste : heure et personne posées par la porte (jamais par l'écran), reprise sans effacer l'aller",
