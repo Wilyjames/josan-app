@@ -1400,7 +1400,7 @@ function PostfachTab({ fp, toast, drole = "", akteur = "" }) {
               <div key={f.id} className="kf-item" data-fuhrpark-key={f.id}>
                 <div className="kf-item-h fp-postfach-kopf"><b className="kf-item-t"><LinienIcon name="auto" size={16} className="zeile-ic" /> {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
                   <span className="grow" />
-                  <span className={"kf-chip " + (n ? "blau" : "grau")}>{n} {tt("Dokument(e)")}</span>
+                  <span className={"kf-chip " + (n ? "blau" : "grau")}>{n} {tt(n === 1 ? "Dokument" : "Dokumente")}</span>
                   {/* n°406 : la SEULE porte vers les documents du véhicule —
                       elle n'écrit rien, elle ne doit donc pas être gardée
                       comme une écriture (Wortlaut 23 : « il VOIT TOUT »). */}

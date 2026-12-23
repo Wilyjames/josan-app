@@ -339,13 +339,13 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                       ? <span className="kf-chip grau" data-anker="material-baustelle-nur-plan">{planListeFuer(planListe, g.baustelle).length} {tt("Artikel geplant · noch nichts draußen")}</span>
                       : <span className={"kf-chip " + (g.positionenOffen ? "orange" : "gruen")} data-anker="material-baustelle-offen-mengen"
                         title={((g.mengenJeEinheit || []).length > 1) ? tt("Mehrere Einheiten — jede für sich; eine Summe wäre erfunden") : undefined}>
-                        {g.positionenOffen} {tt("Position(en) offen")}{mengenWort(g) ? ` · ${mengenWort(g)}` : ""}</span>}
+                        {g.positionenOffen} {tt(g.positionenOffen === 1 ? "Position offen" : "Positionen offen")}{mengenWort(g) ? ` · ${mengenWort(g)}` : ""}</span>}
                     {g.ueberfaellig > 0 && <span className="kf-chip rot">⚠ {g.ueberfaellig} {tt("überfällig")}</span>}
                     <span data-anker="material-baustelle-bilanz-chips" style={{ display: "contents" }}>
                       {bil.zaehler.zuGeben > 0 && <span className="kf-chip blau">↗ {bil.zaehler.zuGeben} {tt("zu geben")}</span>}
                       {bil.zaehler.fehlt > 0 && <span className="kf-chip rot">✖ {bil.zaehler.fehlt} {tt("fehlt")}</span>}
                       {bil.zaehler.defekt > 0 && <span className="kf-chip orange">🔧 {bil.zaehler.defekt} {tt("defekt")}</span>}
-                      {bil.zaehler.probleme > 0 && <span className="kf-chip orange">❗ {bil.zaehler.probleme} {tt("Problem(e)")}</span>}
+                      {bil.zaehler.probleme > 0 && <span className="kf-chip orange">❗ {bil.zaehler.probleme} {tt(bil.zaehler.probleme === 1 ? "Problem" : "Probleme")}</span>}
                     </span>
                     {g.aeltesteTage != null && <span className="kf-chip grau">{tt("seit")} {seitTageText(g.aeltesteTage)}</span>}
                     {g.personen.length > 0 && <span className="fns">👷 {g.personen.join(", ")}</span>}

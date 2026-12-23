@@ -466,7 +466,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                         <span className="hint">
                           {d.kostenQuelle === "regel"
                             ? tt("geschätzt: Entfernung × Fahrtregel (noch keine Tank-Anfrage)")
-                            : `${tt("aus bisherigen Tank-Anfragen")}: ${d.tankTage} ${tt("Tag(e)")}`}
+                            : `${tt("aus bisherigen Tank-Anfragen")}: ${d.tankTage} ${tt(+d.tankTage === 1 ? "Tag" : "Tage")}`}
                         </span>
                       </>
                       : <span className="hint">{tt("kein Tank-Verlauf für diese Strecke")}</span>}
