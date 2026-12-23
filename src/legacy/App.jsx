@@ -405,7 +405,7 @@ import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWa
 import { useAbweichungenWelt } from "../modules/audit/hooks.js";
 import NachfassMarke from "../modules/audit/components/NachfassMarke.jsx"; import { useNachfassRegarde } from "../modules/audit/nachfassRegarde.js"; const MaNkErklaerungen=faul(()=>import("../modules/audit/components/MaNkErklaerungen.jsx")); // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
 import { startpunktGeaendertNotif, startpunktMeldungAn } from "../modules/notifications/startpunktMeldung.js"; import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js"; import { zuweisungStill } from "../modules/einsatzsteuerung/planStille.js"; import { uhrzeitAenderungNotif } from "../modules/notifications/uhrzeitGlocke.js"; // 24.10 hotfix : la planification est SILENCIEUSE — l'avis d'affectation part du bouton, pas du geste qui ecrit (import pose sur une ligne existante, App.jsx est cite par numero de ligne)
-import { sicheresZiel, empfaengerMaAdresse } from "../modules/notifications/logic.js"; import { glockeWegAn, glockeOeffnen, glockeNachWechsel, glockeNachWechselMerken } from "../modules/notifications/glockeWeg.js"; import { maMeldungSenden } from "../modules/notifications/maMeldung.js"; import { anrufHref } from "../lib/kontakt.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // W1-g 30.10 (Audit 01-B2) : Notfall, Problem, Absage läuten Glocke und Push
+import { sicheresZiel, empfaengerMaAdresse } from "../modules/notifications/logic.js"; import { glockeWegAn, glockeOeffnen, glockeNachWechsel, glockeNachWechselMerken } from "../modules/notifications/glockeWeg.js"; import { useVertretungHeute, mitVertretung } from "../modules/vertretung/vertretungHeute.js"; import VertretungStreifen from "../modules/vertretung/VertretungStreifen.jsx"; import { maMeldungSenden } from "../modules/notifications/maMeldung.js"; import { anrufHref } from "../lib/kontakt.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // W1-g 30.10 (Audit 01-B2) : Notfall, Problem, Absage läuten Glocke und Push
 import { useBestaetigung, useUnbestaetigt } from "../modules/bestaetigung/hooks.js"; import SchichtBestaetigung from "../modules/bestaetigung/components/SchichtBestaetigung.jsx"; import GanzeWocheLeiste from "../modules/bestaetigung/components/GanzeWocheLeiste.jsx"; import UnbestaetigtBoard from "../modules/bestaetigung/components/UnbestaetigtBoard.jsx"; import BestaetigungsStand from "../modules/bestaetigung/components/BestaetigungsStand.jsx"; import { seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/repository.js"; import { sKey as bstKey, wKey, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz, zaehlungVon, unbestaetigteVon, uhrzeitMarke } from "../modules/bestaetigung/logic.js"; import { schnappschuss as bstSchnappschuss } from "../lib/woche.js"; import { antwortFehlerMeldung } from "../modules/bestaetigung/kollisionGehalten.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
 // 03.09.2026 (14 h) — le §3.4 relu du SNAPSHOT, pour la garde de `tauschAnwenden`.
 // `index.js` n'en réexporte pas encore la variante « ausSnap » (renvoi « offen ») :
@@ -1209,7 +1209,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // rôles. Après la page d'accueil (login), une PAGE DE CHOIX DU PROFIL s'affiche
   // pour ces comptes ; le choix est mémorisé pour la session (pas de re-demande
   // à chaque navigation). « Profil wechseln » (Mein Konto) y revient.
-  const droleList=useMemo(()=>droleListe(account),[account]);
+  const droleListEigen=useMemo(()=>droleListe(account),[account]);const vertretungHeute=useVertretungHeute(account,droleListEigen);const droleList=useMemo(()=>mitVertretung(droleListEigen,vertretungHeute),[droleListEigen,vertretungHeute]);
   const droleKey=account&&account.email?("josan_drole:"+emLow(account.email)):"josan_drole";
   // Choisit un profil → entre dans l'app avec ce rôle (et le mémorise).
   const chooseDrole=(d)=>{if(!droleList.includes(d))return;
@@ -1256,7 +1256,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // salarié — et la coquille dispo ne se dessine de toute façon pas sans
       // `data` (l.~3261). L'effet repasse quand `data` arrive.
       if(!data)return;
-      const ein=profilEinstieg({droleList,akte:eigeneFiche,gemerkt:rem,kontoDrole:account.drole,keinProfil:KEIN_PROFIL});
+      const ein=profilEinstieg({droleList:droleListEigen,akte:eigeneFiche,gemerkt:rem,kontoDrole:account.drole,keinProfil:KEIN_PROFIL});
       // Plusieurs mondes + aucun choix mémorisé → page de choix du profil.
       if(ein.ziel==="wahl"){setScreen("profilwahl");routedRef.current=true;return;}
       // Sa propre fiche (choix mémorisé, ou seul monde qui soit le sien).
@@ -3282,7 +3282,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         écran servait le trousseau de l'Administrator ; il sert désormais
         KEIN_PROFIL — 0 vue, l'écran « Mein Konto » et KEIN_PROFIL_TEXT. */}
     {screen==="dispo"&&!viewAsMa&&data&&<Dispo {...shared} drole={session?.drole||KEIN_PROFIL} account={account}
-      droleList={droleList} onProfilWaehlen={chooseDrole} onProfilwahl={(droleList.length>1||eigeneFiche)?zurProfilwahl:null} eigeneAkte={akteDesKontos}
+      droleList={droleList} onProfilWaehlen={chooseDrole} vertretung={vertretungHeute} onProfilwahl={(droleList.length>1||eigeneFiche)?zurProfilwahl:null} eigeneAkte={akteDesKontos}
       dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} dpEintragRef={dpEintragRef}
       dispoMsgs={dispoMsgs} setDispoMsgs={setDispoMsgs} dispoMsgsAnzeigen={setDispoMsgsS} showroom={showroom} setShowroom={setShowroom}
       updateWeek={updateWeek} addWeek={addWeek} copyWeek={copyWeek}
@@ -5590,7 +5590,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
       {/* Clause 407, lots N1 et N2 : le fil d'Ariane, toujours sous le titre, et
           « Link kopieren » au bout de sa ligne (dans la barre du haut il la
           faisait déborder à 1024 px, mesuré au navigateur). */}
-      <NavFaden teile={navFaden} onTeil={fadenGeste} onLink={linkKopieren} nav={NAV}
+      <VertretungStreifen vertretung={props.vertretung} drole={drole} eigenes={props.account&&(props.droleList||[]).includes(props.account.drole)?props.account.drole:(props.droleList||[])[0]} onWechsel={props.onProfilWaehlen}/><NavFaden teile={navFaden} onTeil={fadenGeste} onLink={linkKopieren} nav={NAV}
         favorit={istFavorit(merk,ortPfad)} onFavorit={favoritGeste}/>
       {/* n°281 : `fin` porte les factures SAISIES A LA MAIN — sans lui la loupe
           ne relit qu'une des deux portes par lesquelles l'argent entre. */}

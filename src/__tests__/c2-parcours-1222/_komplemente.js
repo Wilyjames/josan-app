@@ -10,7 +10,12 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     [" import { glockeWegAn, glockeOeffnen, glockeNachWechsel, glockeNachWechselMerken } from \"../modules/notifications/glockeWeg.js\";", ""],
     ["onOpen={glockeKlick} droles={props.droleList} onAnderes={(n,p)=>{if(n)glockeNachWechselMerken(p,n);props.onProfilWaehlen(p);}}/>", "onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:\"dispo\",drole}))}/>"],
     ["const glockeKlick=(n)=>glockeWegAn()?glockeOeffnen(n,{drole,menu:allow,droles:props.droleList,hauptprofil:props.account&&props.account.drole,name:(v)=>NAVG.flatMap(g=>g[1]).find(x=>x[0]===v)?.[1]},{oeffne:oeffneZiel,wechsle:props.onProfilWaehlen,toast:props.toast,frage,tt}):oeffneZiel(sicheresZiel(n,{art:\"dispo\",drole,menu:allow}));useEffect(()=>{const n=glockeNachWechsel(drole);if(n)glockeKlick(n);},[drole]);", ""],
-    ["onProfilWaehlen={chooseDrole} ", ""],
+    ["onProfilWaehlen={chooseDrole} vertretung={vertretungHeute} ", ""],
+    // K3 (rollen:vertretung_menue_1223, AUS : la liste du compte, le même tableau) : le profil remplacé aujourd'hui.
+    [" import { useVertretungHeute, mitVertretung } from \"../modules/vertretung/vertretungHeute.js\"; import VertretungStreifen from \"../modules/vertretung/VertretungStreifen.jsx\";", ""],
+    ["const droleListEigen=useMemo(()=>droleListe(account),[account]);const vertretungHeute=useVertretungHeute(account,droleListEigen);const droleList=useMemo(()=>mitVertretung(droleListEigen,vertretungHeute),[droleListEigen,vertretungHeute]);", "const droleList=useMemo(()=>droleListe(account),[account]);"],
+    ["droleList:droleListEigen,akte", "droleList,akte"],
+    ["<VertretungStreifen vertretung={props.vertretung} drole={drole} eigenes={props.account&&(props.droleList||[]).includes(props.account.drole)?props.account.drole:(props.droleList||[])[0]} onWechsel={props.onProfilWaehlen}/>", ""],
     // A3-PERSONAL (23.12.2026) : le motif d'une demande ne part dans la cloche que chez qui peut le lire.
     ["import { antragGlockenMotiv, antragGlockenEmpfaenger, antragGlockeAuch,", "import { antragGlockenEmpfaenger, antragGlockeAuch,"],
     ["+antragGlockenMotiv(an,typ,payload.grund)+glockeNz,", "+(payload.grund?` — ${payload.grund}`:\"\")+glockeNz,"],
