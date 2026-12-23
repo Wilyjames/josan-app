@@ -541,7 +541,7 @@ import { NACHTRAG_SPALTE, mindestJeTag, mindestZeile } from "../modules/lohn/log
 //  l'importe en dur pour `seedeDemoLohn`, et tout ce qui passe par lui entre
 //  dans le morceau de démarrage (rapport E2, « ce qui reste ouvert » n°6).
 // ------------------------------------------------------------
-import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js"; import { lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge } from "../modules/lohn/lohnGruppeMaId.js"; import { grundlageFragen, FREIGEGEBEN_SPALTE } from "../modules/lohn/grundlageFreigabe.js"; import { useLohnMonatQuellen, lohnMonatArgumente } from "../modules/lohn/lohnMonatQuelle.js"; import { useGrundlageAusgleich, grundlageAusgleichArgument } from "../modules/lohn/grundlageAusgleich.js"; import { istKeinName } from "../lib/dispo/wocheErsetzenPlan.js";   // 04.11.2026 · AUD-D16-G5-012/-013
+import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js"; import { lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge } from "../modules/lohn/lohnGruppeMaId.js"; import { grundlageFragen, FREIGEGEBEN_SPALTE } from "../modules/lohn/grundlageFreigabe.js"; import { MonatInfo, EingangInfo } from "../modules/statistik/components/ZahlenInfo.jsx"; import { useLohnMonatQuellen, lohnMonatArgumente } from "../modules/lohn/lohnMonatQuelle.js"; import { useGrundlageAusgleich, grundlageAusgleichArgument } from "../modules/lohn/grundlageAusgleich.js"; import { istKeinName } from "../lib/dispo/wocheErsetzenPlan.js";   // 04.11.2026 · AUD-D16-G5-012/-013
 import { useLohnSonderfaelle } from "../modules/lohn/hooks.js";
 import { LOHN_KONFIG_KEY, LOHN_KONDITIONEN_KEY } from "../modules/lohn/repository.js";
 import { konditionenAnwenden, lohnMotorNachziehen } from "../modules/lohn/konditionen.js"; import { StundensatzAbweichungen } from "../modules/lohn/components/StundensatzMatrix.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // Inhaber 30.10.2026 : Abweichungen alte Matrix ↔ Stundenlöhne, nur lesend
@@ -12612,7 +12612,7 @@ function MonatView({data,drole,toast,goto,
         <button title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")} aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")} onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>
       :<><div className="mp"><span className="mp-l">{tt("Gesamt — alle geladenen Wochen")}</span></div>{gfCockpitPeriodeAn()&&quartalLabel(data)&&<span className="fns" data-anker="monat.gesamt-zeitraum">{quartalLabel(data)}</span>}</>}
     </div>
-    <div className="kpis big">
+    <MonatInfo zeitraum={mode==="quartal"?tt("Alle geladenen Wochen"):monthLabel(mk)} liste={list} plan={mode==="quartal"?monatsQuelle:monatsQuelle.filter(e=>monthKey(e.date)===mk)} agg={agg} istVon={monatIstAn()?istVonQuelle(befund,ist):null} drole={drole} goto={goto} lohn={kannLohn?()=>goto("lohnauto",{tab:"monat",monat:mk}):null}><div className="kpis big">
       <Kpi l={(n=>n>0?`${tt("Einsätze")} (+${n} ${tt("noch nicht konstatiert")})`:"Einsätze")((mode==="quartal"?monatsQuelle:monatsQuelle.filter(e=>monthKey(e.date)===mk)).filter(e=>!e.wirk.zaehlt).length)} v={agg.count} c={C.prim}/>
       <Kpi l="Netto-Stunden" v={fmtH(agg.net)} c={C.prim}/>
       <span data-testid="monat-lohn-im-lohn" style={{display:"contents"}}><Kpi l="Lohnsumme" v={kannLohn?tt("im Lohn →"):tt("im Lohn")} c={C.primDeep} ic={I.wallet} onOpen={kannLohn?()=>goto("lohnauto",{tab:"monat",monat:mk}):undefined}/></span>
@@ -12621,7 +12621,7 @@ function MonatView({data,drole,toast,goto,
       <Kpi l="Kritisch" v={agg.kritisch} c={agg.kritisch?C.red:C.slate}/>
       <Kpi l="Auto-Einsätze" v={agg.autoN}/>
       <Kpi l="Doppel (Gemeldet)" v={agg.doppel} c={agg.doppel?C.amber:C.slate}/>
-    </div>
+    </div></MonatInfo>
     <div className="cock-cols">
       <Sec n="MA" t={`Mitarbeiter (${agg.maN}) — Stunden`}>
         <div className="table-scroll"><table className={istH?"tbl monat-ist":"tbl"}>
@@ -17356,12 +17356,12 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       return(<>
       <Sec n="🏗" t={`EINGEGANGEN JE BAUSTELLE · ${label.toUpperCase()}`}
         sub="Alles beginnt bei der Baustelle — je Baustelle, was eingegangen ist (netto), Tag für Tag. Kosten und Gewinn je Baustelle rechnet die Statistik (Rentabilität je Baustelle), mit allen Kosten. Erlös zuordnen: AUTOMATISCH — Rechnungs-Nr. am Kasten (aus der Excel gelesen oder hier eingetragen) holt die Beträge aus der stillen Rechnungsausgang-Datenbank. Oder MANUELL — Nr. + Betrag für den Einsatzzeitraum. Verteilung pro-rata der Netto-Stunden je Tag; was eine Baustelle verbraucht, wird für die anderen abgezogen.">
-        <div className="kpis">
+        <EingangInfo zeitraum={label} zeilen={()=>rowsB.map(r=>({...r,rechnr:clean((((data.weeks[r.wi]||{}).blocks||[])[r.bi]||{}).rechnr||"")}))} eingegangen={sum.ein} registerDa={!!(rechnreg&&rechnreg.stand)} drole={drole} goto={goto}><div className="kpis">
           <Kpi l="Baustellen in der Periode" v={new Set(rowsB.map(r=>clean(r.title).toLowerCase())).size} c={C.prim}/>
           <Kpi l="Wocheneinsätze mit Zahlungseingang" v={rowsB.length-offenB.length} c={C.green}/>
           <Kpi l="Wocheneinsätze ohne Zahlungseingang" v={offenB.length} c={offenB.length?C.amber:C.green}/>
           <Kpi l="Eingegangen (netto)" v={euro(sum.ein)} c={C.green}/>
-        </div>
+        </div></EingangInfo>
         {/* ------------------------------------------------------------
             12.08 · DEFAUT n°83 — LA FACTURE QUI NE TROUVAIT PAS SON CHANTIER
             DISPARAISSAIT SANS UN MOT.

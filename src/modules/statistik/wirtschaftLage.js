@@ -24,16 +24,18 @@ const tagVon = (d) => { if (!d) return ""; const s = String(d); if (/^\d{4}-\d{2
 const zahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 const erster = (l) => l.map((x) => x.tag).filter(Boolean).sort()[0] || "";
 
-/** Die gezählten Schichten je Baustelle, nach derselben Regel wie `rentabilitaetJeBaustelle` (`row.anzahl`). */
+/** Die Schichten je Baustelle : `zaehlt` nach derselben Regel wie `rentabilitaetJeBaustelle` (`row.anzahl`), `offen` nach der von
+ *  `einsatzKennzahlenJeBaustelle`. Eine unbestätigte Schicht zählt oft noch nicht : sie fehlt in den Kosten, nicht hier. */
 export function schichtenJeBaustelle({ einsaetze = [], periode, anker, lohnBy = {} }) {
   const by = new Map();
   for (const e of einsaetze || []) {
     if (!e || !inPeriode(e.date, periode, anker)) continue;
     const ohneStunden = e.net != null && !(+e.net > 0) && !(+(lohnBy || {})[e.id] > 0);
-    if (!(e.wirk && e.wirk.zaehlt) || ohneStunden) continue;
+    const zaehlt = !!(e.wirk && e.wirk.zaehlt) && !ohneStunden, offen = !!(e.unbestaetigt || e.lohnZaehltNicht);
+    if (!zaehlt && !offen) continue;
     const k = schl(e.baustelle); if (!k) continue;
     if (!by.has(k)) by.set(k, []);
-    by.get(k).push({ id: e.id, name: clean(e.name), tag: tagVon(e.date), offen: !!(e.unbestaetigt || e.lohnZaehltNicht) });
+    by.get(k).push({ id: e.id, name: clean(e.name), tag: tagVon(e.date), zaehlt, offen });
   }
   return by;
 }
@@ -44,7 +46,7 @@ export function schichtenJeBaustelle({ einsaetze = [], periode, anker, lohnBy = 
  */
 export function wirtschaftLage({ rows = [], schichten = new Map(), heute, zeitraum = "", regeln = null, doppel = [], kosten = [],
   nichtZugeordnet = 0, forderungen = [], echterKraftstoff = null, entscheidungenGelesen = true } = {}) {
-  const R = wirtschaftRegelnMitStandard(regeln), S = (r) => schichten.get(schl(r.baustelle)) || [];
+  const R = wirtschaftRegelnMitStandard(regeln), A = (r) => schichten.get(schl(r.baustelle)) || [], S = (r) => A(r).filter((x) => x.zaehlt);
   const bis = (l) => l.filter((x) => !x.tag || x.tag <= heute), nach = (l) => l.filter((x) => x.tag && x.tag > heute);
   const faelle = [];
   const fall = (f) => { if (f.liste.length) faelle.push(f); };
@@ -107,7 +109,7 @@ export function wirtschaftLage({ rows = [], schichten = new Map(), heute, zeitra
       tun: { wort: "Kosten ansehen", view: "statzuord" }, dran: "Statistik", woher: "aus allen erfassten Kosten, alle Zeiträume" });
   }
   { // 7 · nicht bestätigt (nur bis heute : eine geplante Schicht kann noch niemand bestätigen)
-    let alle = 0, geplant = 0; const l = rows.map((r) => { const s = bis(S(r)), o = s.filter((x) => x.offen); alle += s.length; geplant += nach(S(r)).length;
+    let alle = 0, geplant = 0; const l = rows.map((r) => { const s = bis(A(r)), o = s.filter((x) => x.offen); alle += s.length; geplant += nach(A(r)).filter((x) => x.offen).length;
       return { baustelle: r.baustelle, anzahl: o.length, tag: erster(o), text: `${o.length} von ${zahl(s.length, "Schicht", "Schichten")} nicht bestätigt, älteste vom ${anzeigeTag(erster(o)) || "nicht eingetragen"}` }; }).filter((x) => x.anzahl).sort((a, b) => b.anzahl - a.anzahl);
     const n = l.reduce((s, x) => s + x.anzahl, 0);
     fall({ typ: "bestaetigung", gruppe: "unsicher", liste: l, betrag: 0, anzahl: n,
@@ -126,7 +128,7 @@ export function wirtschaftLage({ rows = [], schichten = new Map(), heute, zeitra
 
   const n = rows.length, ohne = rows.filter((r) => r.anzahl > 0 && !(r.erloes > 0)).length, mit = rows.filter((r) => r.erloes > 0);
   const minus = mit.filter((r) => r.gewinn < 0).length, plus = mit.length - minus;
-  const alleS = [...schichten.values()].flat(), g = nach(alleS), letzte = g.map((x) => x.tag).sort().pop();
+  const alleS = [...schichten.values()].flat().filter((x) => x.zaehlt), g = nach(alleS), letzte = g.map((x) => x.tag).sort().pop();
   return { faelle,
     satz: !n ? `${zeitraum}: keine Baustelle mit Schichten oder Kosten.`
       : `${zeitraum}: ${plus} von ${zahl(n, "Baustelle", "Baustellen")} im Plus, ${minus} im Minus, ${ohne} ohne Rechnung. Ergebnis zusammen ${euro(R2(rows.reduce((s, r) => s + (+r.gewinn || 0), 0)))}.`,

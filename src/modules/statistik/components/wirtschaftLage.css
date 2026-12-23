@@ -4,26 +4,32 @@
 .shell .wl .wl-stand{margin-top:var(--sp-1);font-size:var(--fs-sm);line-height:1.45;color:var(--tx-muted)}
 .shell .wl .wl-gruppe{margin:var(--sp-4) 0 var(--sp-1);font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted)}
 .shell .wl .wl-fall{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--sp-3);align-items:center;border-top:1px solid var(--linie-weich)}
-.shell .wl .wl-kopf,.shell .wl li>button{border:0;background:none;padding:var(--sp-2) 0;min-height:var(--tap,2.75rem);text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.shell .wl .wl-kopf,.shell .wl li>*{border:0;background:none;padding:var(--sp-2) 0;min-height:var(--tap,2.75rem);text-align:left;font:inherit;color:inherit;min-width:0}
+.shell .wl .wl-kopf,.shell .wl li>button{cursor:pointer}
 .shell .wl .wl-kopf{display:grid;gap:var(--sp-1);align-content:center}
 .shell .wl .wl-kopf b{font-size:var(--fs-md);font-weight:600;line-height:1.35;overflow-wrap:anywhere;color:var(--tinte)}
 .shell .wl .wl-kopf span,.shell .wl .wl-dran{font-size:var(--fs-sm);line-height:1.4;color:var(--tx-muted)}
 .shell .wl .wl-kopf:hover b{text-decoration:underline;text-underline-offset:.2em}
 .shell .wl .wl-kopf:focus-visible,.shell .wl li>button:focus-visible{outline:.125rem solid var(--fokus);outline-offset:.125rem}
 .shell .wl .wl-mehr{grid-column:1/-1;padding:0 0 var(--sp-3)}
-.shell .wl dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--sp-1) var(--sp-3);margin:0 0 var(--sp-2);font-size:var(--fs-sm);line-height:1.45}
+.shell .wl .wl-mehr dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--sp-1) var(--sp-3);margin:0 0 var(--sp-2);font-size:var(--fs-sm);line-height:1.45}
 .shell .wl dt{color:var(--tx-muted)}
 .shell .wl dd{margin:0;color:var(--tinte)}
+.shell .wl .wl-zahlen{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5,1.5rem);margin:var(--sp-3) 0 0}
+.shell .wl .wl-zahlen>div{display:flex;flex-direction:column-reverse}
+.shell .wl .wl-zahlen dt{font-size:var(--fs-sm)}
+.shell .wl .wl-zahlen dd{margin:0;font-size:var(--fs-lg);font-weight:600;font-variant-numeric:tabular-nums}
+.shell .wl .wl-zahlen small{font-size:var(--fs-sm);font-weight:400;color:var(--tx-muted)}
 .shell .wl ul{list-style:none;margin:0;padding:0;max-height:min(24rem,60vh);overflow-y:auto}
 .shell .wl li{border-top:1px solid var(--linie-weich)}
-.shell .wl li>button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(7rem,auto);gap:var(--sp-3);align-items:center;width:100%;font-size:var(--fs-sm)}
+.shell .wl li>*{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(7rem,auto);gap:var(--sp-3);align-items:center;width:100%;font-size:var(--fs-sm)}
 .shell .wl .wl-zahl{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 @media (max-width:620px){
  .shell .wl .wl-fall{grid-template-columns:minmax(0,1fr)}
  .shell .wl .wl-tun{justify-self:start;margin-bottom:var(--sp-2)}
  .shell .wl .wl-dran{padding-bottom:var(--sp-2)}
- .shell .wl dl{grid-template-columns:minmax(0,1fr)}
+ .shell .wl .wl-mehr dl{grid-template-columns:minmax(0,1fr)}
  .shell .wl dd{margin-bottom:var(--sp-1)}
- .shell .wl li>button{grid-template-columns:minmax(0,1fr) auto;gap:0 var(--sp-3)}
- .shell .wl li>button>span:not(.wl-zahl){grid-column:1/-1;grid-row:2;color:var(--tx-muted)}
+ .shell .wl li>*{grid-template-columns:minmax(0,1fr) auto;gap:0 var(--sp-3)}
+ .shell .wl li>*>span:not(.wl-zahl){grid-column:1/-1;grid-row:2;color:var(--tx-muted)}
 }
