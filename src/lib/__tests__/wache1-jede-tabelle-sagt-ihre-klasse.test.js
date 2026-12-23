@@ -126,6 +126,8 @@ const SPAETER_KLASSIERT = Object.freeze({
   // · 21.12 (C2-ROUGES-SUITE) : créées par 20261219680000 (posée, D6) et 20261219691900, sans classe ; classées par une migration NEUVE
   v2_lektion: "20261221090000_klassen_nachtrag_1219.sql",
   zwilling_ueberwachung_luecke: "20261221090000_klassen_nachtrag_1219.sql",
+  // · 23.12 (C4-PLAN-SOFORT) : créée par 20261222188100 (posée en staging et en prod, sans classe) ; classée par une migration NEUVE
+  planspiel_prognose_datiert: "20261222188300_planspiel_prognose_datiert_klasse_1223.sql",
 });
 
 /** Les tables nées après la photographie de masse : celles dont la classe ne
