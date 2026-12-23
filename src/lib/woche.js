@@ -1,6 +1,6 @@
 import { clean, gleicherName, namensSchluessel, isX, splitUhrzeit, parseHM, slug } from "./format.js"; import { abwesenheitInKraft } from "../modules/abwesenheit/regeln.js";
 import { effektiveZelle, schnappschuss, weekEinsaetzeKern, fingerprint, normZeit, normOrt, normFeld, gleicherFingerprint } from "./schichtKern.js"; export { effektiveZelle, schnappschuss, fingerprint, normZeit, normOrt, normFeld, gleicherFingerprint };   // L9 SCHICHT-KERN (21.12) : module neutre, réexport à l'identique
-import { revDate, dayDate, isoDay, berlinTag, berlinTagPlus, tagStart } from "./dates.js"; import { zellEintrag, zellnameFicheAn, mitFicheEintrag } from "../modules/bestaetigung/zellnameFiche.js";
+import { revDate, dayDate, isoDay, berlinTag, berlinTagPlus, tagStart } from "./dates.js"; import { zellEintrag, zellnameFicheAn, mitFicheEintrag, ficheLauf } from "../modules/bestaetigung/zellnameFiche.js";
 import { netMinutes, statusWirkung, maByName, isSakraFn } from "./lohn.js";
 import { psaFor, safeFor } from "./psa.js";
 // F1 (28.09.2026) : l'identité d'une Schicht, et update 15 : les Box d'un ATWS.
@@ -779,7 +779,7 @@ export function zeileUnvollstaendig(pd){return !!clean(pd&&pd.funktion)&&!effekt
 // (module neutre, sans paie) ; ce qui vit ICI (netMinutes de la paie, porte de confirmation, constat) lui est injecté : même résultat.
 const WOCHE_UMGEBUNG=Object.freeze({netMinutes:(a,b,c,d)=>netMinutes(a,b,c,d),statusWirkung:(s)=>statusWirkung(s),effektiveZelle,durchfuehrungStatus,istBestandGeschuetzt,torBestaetigt,
   tor:()=>TOR,durchfuehrungGeladen:()=>DURCHFUEHRUNG_GELADEN,nichtDurchgefuehrt:NICHT_DURCHGEFUEHRT,nichtBestaetigt:NICHT_BESTAETIGT,pflichtAb:BESTAETIGUNG_PFLICHT_AB});
-export function weekEinsaetze(week){return weekEinsaetzeKern(week,WOCHE_UMGEBUNG);}
+export function weekEinsaetze(week){return ficheLauf(()=>weekEinsaetzeKern(week,WOCHE_UMGEBUNG));}
 // ============================================================
 //  HOTFIX 19.11.2026 · « planung:tag_mit_personen_sichtbar_1119 » — LES
 //  EINSÄTZE QUE L'ÉCRAN MONTRE (Lage « Heute im Einsatz », Cockpit).

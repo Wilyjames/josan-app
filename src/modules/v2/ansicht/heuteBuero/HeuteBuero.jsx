@@ -14,7 +14,7 @@ import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
 import { useLeser } from "../../anschluss/leserHook.js";
 import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
 import { fuerProfil, offeneSchichtenHeute, wartendeAntraege, heuteBueroTeile } from "./zaehlen.js";
-import { lageDesktopStilDazu } from "../lage/desktop1221.jsx";   // C2-LAGE-DESKTOP (css:v2_lage_desktop_1221, AUS : null)
+import { useNachZahlen } from "../../../../hooks/useNachZahlen.js"; import { lageDesktopStilDazu } from "../lage/desktop1221.jsx";   // C2-LAGE-DESKTOP (css:v2_lage_desktop_1221, AUS : null)
 
 /** La vue (pure pour les bancs). */
 export function HeuteBueroAnsicht({ schichten = null, antraege = null, laedt = false }) {
@@ -30,8 +30,8 @@ export function HeuteBueroAnsicht({ schichten = null, antraege = null, laedt = f
 export function HeuteBuero() {
   const stand = useAppStand();
   const leser = useLeser();
-  const heute = heuteIso(), laedt = useLadephase();
-  const schichten = useMemo(() => { if (!stand) return null; try { return offeneSchichtenHeute(v2LageFuerLeser(stand, { heute, leser }), heute); } catch { return null; } }, [stand, leser, heute]);
+  const heute = heuteIso(), ladephase = useLadephase(); const dran = useNachZahlen(), laedt = ladephase || !dran;   // perf:app_tempo_1223 : la phrase se compte après les chiffres (AUS : tout de suite) ; en attendant elle dit qu'elle charge, pas « nicht gelesen »
+  const schichten = useMemo(() => { if (!stand || !dran) return null; try { return offeneSchichtenHeute(v2LageFuerLeser(stand, { heute, leser }), heute); } catch { return null; } }, [stand, leser, heute, dran]);
   const antraege = useMemo(() => { try { return wartendeAntraege(stand, leser); } catch { return null; } }, [stand, leser]);
   return <HeuteBueroAnsicht schichten={schichten} antraege={antraege} laedt={laedt} />;
 }
