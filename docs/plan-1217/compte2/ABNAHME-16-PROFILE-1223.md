@@ -62,3 +62,16 @@ Aucun réglage n'est ouvert aujourd'hui à un profil du bureau hors direction ; 
 
 Un bouton fermé porte « Nur ansehen. Freigeben kann der Administrator. ». Un bouton qui ne fait rien et ne dit rien est rouge.
 Attention : `planspiel.simulieren` ne donne pas le droit du geste dans l'app. Une Einsatzleitung qui clique « Übernehmen » sur une absence doit lire pourquoi c'est refusé, pas « gespeichert ».
+
+## 4. h96l (a265c4b333c) : boutons morts et gestes sans droit, étape 1
+App montée, monde inventé, 1440. Chaque bouton visible des vues, des moteurs, de l'Autopilot, de trois cas et de plusieurs maisons est pressé une fois (`knoepfe16.mjs`). Le saut vers un autre écran de l'app est noté, pas suivi. La liste n'est pas finie : une ligne n'apparaît ici que lorsque je l'ai vue.
+
+| Profil | Boutons pressés | Morts | Erreurs | Geste envoyé à l'app |
+|---|---|---|---|---|
+| LN-Management | 604 | 0 | 0 | aucun ; « Nur ansehen. Freigeben kann der Administrator. » |
+| Verwaltung | 261 | 0 | 0 | aucun |
+| QM | 273 | 0 | 0 | aucun |
+| Projektmanager | 267 | 0 | 0 | aucun |
+| Einsatzleitung | 307 | 0 | 0 | peut simuler et ouvrir « Diese Schritte übernehmen » : voulu |
+
+« Morts » ne compte pas l'onglet ou le choix déjà actif. Pas encore vu : les 9 autres profils, 390, et le refus du serveur quand le bouton est contourné.
