@@ -29,7 +29,7 @@
 //  vrac) et `rueckgabeEntscheiden` (la seule porte qui décharge un homme du
 //  matériel qu'il porte).
 // ============================================================
-import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { uebergabeTuerAn, uebergabeTuerSenden } from "./uebergabeTuer.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(rgPruefungGlocke(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
+import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag, versionVergessen } from "../../lib/storage.js"; import { uebergabeTuerAn, uebergabeTuerSenden } from "./uebergabeTuer.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(rgPruefungGlocke(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
 import { entwurfVeraltet } from "./entwurfVeraltet.js";   // MT-05 · P064-02, sous clé AUS
 import { bestandStrengFehler } from "./bestandStreng.js"; import { torWache } from "../../lib/torwache.js"; import "./schreibZeile.js"; import "./stueckJuge.js";   // K1-UMZUG-U4 : state:material meldet sich beim KERN an (Schalter schreib_zeile.material, Standard AUS)
 import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-01 (12.11) : interrupteur material.fiche_fassung (fin du fichier)
@@ -1381,7 +1381,7 @@ const kv = {
     // juge « encore ouverte » sous le verrou du serveur ; une remise déjà répondue JETTE, rien n'est dit « dokumentiert ».
     const tuer = !DEMO && istTeamModus() && await uebergabeTuerAn()
       ? await uebergabeTuerSenden({ id, neu, dazu: [rueck, zurueckAufQuelle].filter(Boolean), audit: audit[audit.length - 1] }) : null;
-    if (!(tuer && tuer.gesendet)) await sSet(MATERIAL_KEY, { ...S,
+    if (tuer && tuer.gesendet) nachTuerFrisch(); else await sSet(MATERIAL_KEY, { ...S,
       bewegungen: [...S.bewegungen.map((b) => (b.id === id ? neu : b)),
         ...(rueck ? [rueck] : []), ...(zurueckAufQuelle ? [zurueckAufQuelle] : [])], audit });
     const artikel = S.inventar.find((a)=>a.id===alt.artikelId);
@@ -1905,7 +1905,7 @@ const kv = {
       nachher: { status: "Rückgabe in Prüfung" }, ts: neu.createdAt,
       daten: { ...neu, artikelName: artikel.name, einheit: artikel.einheit || "Stück" },
     }];
-    const tuer = !DEMO && istTeamModus() ? await rueckgabeTuerSenden({ rueckgabe: neu, audit: audit[audit.length - 1] }) : null; const wartet = !!(tuer && tuer.netz) && ausstehendMerken(neu, audit[audit.length - 1]); if (!(tuer && tuer.gesendet) && !wartet) await sSet(MATERIAL_KEY, { ...S, rueckgaben: [...S.rueckgaben, neu], audit });   // K1-BAU-MAT3 (M2) : Netzfehler → eigene Ausstandsliste, nie der ganze Schlüssel ;   // K1-MATERIAL-FIX 31.10 (Teil A, #43 6541398645) : la porte étroite (20261031151000) n'écrit que CETTE Rückgabe sur la valeur du serveur ; porte absente ou réseau coupé : le chemin d'avant (clé entière, file)
+    const tuer = !DEMO && istTeamModus() ? await rueckgabeTuerSenden({ rueckgabe: neu, audit: audit[audit.length - 1] }) : null; if (tuer && tuer.gesendet) nachTuerFrisch(); const wartet = !!(tuer && tuer.netz) && ausstehendMerken(neu, audit[audit.length - 1]); if (!(tuer && tuer.gesendet) && !wartet) await sSet(MATERIAL_KEY, { ...S, rueckgaben: [...S.rueckgaben, neu], audit });   // K1-BAU-MAT3 (M2) : Netzfehler → eigene Ausstandsliste, nie der ganze Schlüssel ;   // K1-MATERIAL-FIX 31.10 (Teil A, #43 6541398645) : la porte étroite (20261031151000) n'écrit que CETTE Rückgabe sur la valeur du serveur ; porte absente ou réseau coupé : le chemin d'avant (clé entière, file)
     // 11.09.2026 — « l'app doit être programmée de telle sorte que TOUT soit
     // documentable ». Le dépôt d'une Rückgabe était l'une des trois écritures
     // de ce module qui n'atteignaient que l'`audit` INTERNE : la décision
@@ -2692,7 +2692,7 @@ const kv = {
       artikel: artikel.name, baustelle: eintrag.baustelle, menge: m, wer: eintrag.wer, grund: eintrag.grund, ts,
       vorher: { bestand: bestandVorher }, nachher: { bestand: bestandNachher }, daten: { ...eintrag } };
     const tuer = !DEMO && istTeamModus() ? await verlustTuerSenden({ eintrag, audit: auditZeile }) : null; if (tuer && tuer.gesendet && clean(tuer.id)) eintrag.id = clean(tuer.id);   // APP-AUDIT MAT 28.11 : la porte écrit SON id ('vn-…') — le Verlauf (ref) et verlustMaEntscheiden({ verlustId }) le reprennent
-    if (!(tuer && tuer.gesendet)) await sSet(MATERIAL_KEY, { ...S,
+    if (tuer && tuer.gesendet) nachTuerFrisch(); else await sSet(MATERIAL_KEY, { ...S,
       inventar: S.inventar.map((x) => (x.id === artikelId ? { ...x, bestand: bestandNachher } : x)),
       verlusteNachtraeglich: [...(S.verlusteNachtraeglich || []), eintrag], audit: [...S.audit, auditZeile] });
     await logEreignis({ domaene: "material", aktion: "material_verlust_nachtraeglich", akteur: clean(wer) || "Material",
@@ -3764,3 +3764,7 @@ export const materialZuordnungTor = seriellesRepository(MATERIAL_KEY, namenZuord
   akteur: (wer) => akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null, fassungWeiter: materialFassungWeiter,
   neuLesen: () => queryClient.invalidateQueries({ queryKey: ["material"] }),
 }), { wache: torWache("material") });
+
+/** MA-2 (23.12.2026) — die enge Tür hat am Server geschrieben, nicht `sSet` : die gelesene Kopie (storage.js, PERF-0311 ②,
+ *  bis 15 s ohne Rundweg) ist damit alt. Ohne diesen Satz stand eine beantwortete Übergabe weiter « zu bestätigen ». */
+function nachTuerFrisch() { try { versionVergessen(MATERIAL_KEY, false); } catch { /* die nächste Lesung entscheidet */ } }

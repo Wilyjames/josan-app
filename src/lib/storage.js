@@ -1552,7 +1552,7 @@ async function ausstandSendenIntern(){
       // S085-4 : on retient CE qu'on envoie, pour ne retirer de la file que
       // cela — et pas une saisie arrivee entre-temps.
       const gesendetJson=o[key].json;
-      const r=await seriellSchreiben(key,async()=>{await teilVorlesen(key);const jetzt=ausstandLesen()[key];if(!jetzt||jetzt.json!==gesendetJson)return UEBERHOLT;{const t=teilUmfangPruefen(key,false);if(t)return t;}/* H2-ter · 4 */return o[key].entfernen&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,o[key].json,o[key].erw&&o[key].erw.v!=null?o[key].erw:null,o[key].entfernen.ids,o[key].entfernen.grund):SCHRUMPF_SCHLUESSEL.test(key)&&typeof window.storage.dokSetzen==="function"?await dokumenteNachspielen(key,o[key].json,o[key].erw,o[key].fb):await window.storage.set(key,o[key].json,o[key].erw);});if(r===UEBERHOLT)continue;if(r===TEIL_GEPARKT){zurueckgehalten++;continue;}if(r===TEIL_FUSION){if((await teilFusion(key))==="gesendet")gesendet++;else zurueckgehalten++;continue;}/* H2-ter · 4 : garée, ou décidée → fusion à trois voies sur la part lue, jamais un CAS de la part sur la valeur entière */   // r35 : la part d'abord (fin du fichier). R3.4 (Kraftstoff zu langsam) : `sSet` dépose AVANT le réseau ; le rejeu qui tombe pendant voyait ce dépôt et le RENVOYAIT (même valeur, même version → 2e PATCH à 0 ligne / PT409, puis fusion et 3e écriture). Jugé À SON TOUR dans la file de la clé, APRÈS la lecture de la part et juste avant l'envoi : ce que l'écriture vivante a déjà envoyé (ou remplacé) n'est plus à nous.
+      const r=await seriellSchreiben(key,async()=>{await teilVorlesen(key);const jetzt=ausstandLesen()[key];if(!jetzt||jetzt.json!==gesendetJson)return UEBERHOLT;{const t=teilUmfangPruefen(key,false);if(t)return t;}/* H2-ter · 4 */if(await teilOhneStandSenden(key,jetzt))return TEIL_VEREINT;/* MA-TELEFON 23.12 : jamais lue ici → ajoutée à la part du serveur (fin du fichier) */return o[key].entfernen&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,o[key].json,o[key].erw&&o[key].erw.v!=null?o[key].erw:null,o[key].entfernen.ids,o[key].entfernen.grund):SCHRUMPF_SCHLUESSEL.test(key)&&typeof window.storage.dokSetzen==="function"?await dokumenteNachspielen(key,o[key].json,o[key].erw,o[key].fb):await window.storage.set(key,o[key].json,o[key].erw);});if(r===UEBERHOLT)continue;if(r===TEIL_VEREINT){gesendet++;continue;}if(r===TEIL_GEPARKT){zurueckgehalten++;continue;}if(r===TEIL_FUSION){if((await teilFusion(key))==="gesendet")gesendet++;else zurueckgehalten++;continue;}/* H2-ter · 4 : garée, ou décidée → fusion à trois voies sur la part lue, jamais un CAS de la part sur la valeur entière */   // r35 : la part d'abord (fin du fichier). R3.4 (Kraftstoff zu langsam) : `sSet` dépose AVANT le réseau ; le rejeu qui tombe pendant voyait ce dépôt et le RENVOYAIT (même valeur, même version → 2e PATCH à 0 ligne / PT409, puis fusion et 3e écriture). Jugé À SON TOUR dans la file de la clé, APRÈS la lecture de la part et juste avant l'envoi : ce que l'écriture vivante a déjà envoyé (ou remplacé) n'est plus à nous.
       // S50 (05.09) — le rejeu qui PASSE fait avancer la version du serveur.
       // Sans ce souvenir, une seconde saisie hors ligne sur la même clef
       // repartirait avec l'attente d'AVANT le rejeu et se ferait refuser pour
@@ -3600,3 +3600,69 @@ function serverGewonnenNeuLesen(key){
 /** K11 23.12.2026 (fix:plan_funkloch_1223) : ce que `schreibungVormerken` avait déposé pendant que la page était cachée est arrivé
  *  par l'écriture elle-même → le dépôt s'efface, SEULEMENT s'il porte encore cette valeur. Sinon « 1 wartet auf dein OK » resterait à tort. */
 export function vormerkungErledigt(rohKey,val){if(DEMO||!istTeamModus())return;try{ausstandErledigt(echteKey(rohKey),JSON.stringify(val));}catch(e){console.warn("[storage] Vormerkung",e);}}
+// ============================================================
+//  MA-TELEFON · 23.12.2026 — UNE SAISIE FAITE SANS RÉSEAU SUR UN DOSSIER QUE CE TÉLÉPHONE N'A JAMAIS LU.
+//  Mesuré sur l'app montée (Mitarbeiter, 360, réseau coupé, « Ich bin vor Ort ») : `state:sonstige_antraege` et
+//  `state:notation` n'avaient pas encore été lus ; la file gardait donc « rien + mon entrée », sans version de départ (`erw`).
+//  Au retour du réseau, le serveur y voyait le RETRAIT de tout le reste : 403 (« ne se retire pas ici »), puis
+//  « keine Berechtigung » au bandeau pour toujours — et, là où l'on peut retirer ses propres lignes (state:antraege),
+//  elles auraient disparu. Ici : la part du serveur, PLUS ce qui a été saisi. Rien n'y est jamais retiré.
+//  Seulement les clés lues « en part », et seulement sans version de départ ; tout le reste part comme avant.
+//  Banc : src/lib/__tests__/ma-telefon-ohne-stand-1223-pglite.test.js.
+// ============================================================
+const TEIL_VEREINT=Symbol("teil-vereint");
+/** PURE. Le serveur plus ma saisie ; `null` = ne se tranche pas ici (listes sans numéro qui diffèrent). `ersetzt` : les chemins où ma valeur a remplacé la sienne. */
+export function ohneStandVereinigen(meins,server,ersetzt=[],pfad=""){
+  if(meins===undefined||meins===null)return{wert:server};
+  if(server===undefined||server===null||gleichwertig(meins,server))return{wert:meins};
+  if(istObjekt(meins)&&istObjekt(server)&&!(zeitAtom(meins)&&zeitAtom(server))){
+    const wert={...server};
+    for(const k of Object.keys(meins)){const r=ohneStandVereinigen(meins[k],server[k],ersetzt,pfad?pfad+"."+k:k);if(!r)return null;if(r.wert!==undefined)wert[k]=r.wert;}
+    return{wert};
+  }
+  if(Array.isArray(meins)&&Array.isArray(server)){
+    if(!meins.length)return{wert:server};if(!server.length)return{wert:meins};
+    const k=elementSchluessel(meins,server);if(!zeilenListe(meins,k)||!zeilenListe(server,k))return null;
+    const m=new Map(meins.map((e)=>[String(k(e)),e]));const wert=[];
+    for(const s of server){const id=String(k(s));if(!m.has(id)){wert.push(s);continue;}const r=ohneStandVereinigen(m.get(id),s,ersetzt,`${pfad}[${id}]`);if(!r)return null;wert.push(r.wert);m.delete(id);}
+    return{wert:[...wert,...m.values()]};
+  }
+  ersetzt.push(pfad||"(ganz)");return{wert:meins};
+}
+/** Dans la file de la clé, la part déjà relue. VRAI = réglé ici (envoyé, ou déjà arrivé). */
+async function teilOhneStandSenden(key,e){
+  if(!e||e.entschieden||e.entfernen||h2Geparkt(e)||(e.erw&&e.erw.da)||typeof e.json!=="string")return false;
+  if(!eigenSchluesselLokal(key)||!teilSchluessel(key)||h2Positionell(key)||ZAEHLER_SCHLUESSEL.has(key)||istEventlogFamilie(key)||basisLesen()[key]!==undefined)return false;
+  for(let n=0;n<3;n++){
+    const g=await window.storage.get(key);if(!g||g.value==null)return false;   // rien au serveur : l'envoi d'avant
+    const server=lies(g.value),ersetzt=[];const z=ohneStandVereinigen(lies(e.json),server,ersetzt);
+    if(!z||!istObjekt(server)&&!Array.isArray(server))return false;
+    if(ersetzt.length&&!ueberschriebenMerken(key,{json:typeof g.value==="string"?g.value:JSON.stringify(g.value),seite:"server",pfade:ersetzt.slice(0,200)}))return false;
+    const json=JSON.stringify(z.wert);let v=g.version==null?null:g.version;
+    if(!gleichwertig(z.wert,server)){
+      try{const r=await window.storage.set(key,json,{da:true,v});v=r&&r.version!=null?r.version:null;}
+      catch(f){if(istKollision(f)&&n<2)continue;throw f;}
+    }
+    versionen.set(key,{da:true,v});nachKollision.delete(key);memUnsicher.delete(key);MEM[key]=z.wert;memVersion.set(key,v);spiegelStandMerken(key,versionen.get(key));spiegel(key,json);
+    sitzungWiederDa();ausstandErledigt(key,e.json);rejeuMelden(key,json);meldeSchreiben(key);
+    return true;
+  }
+  return false;
+}
+/** MA-TELEFON 23.12.2026 — CETTE ligne (id) d'une liste attend-elle encore d'être envoyée ? Neuve ou changée par rapport à la lecture de
+ *  départ. La liste disait « Eingereicht » pour une demande encore sur le téléphone. */
+export function zeileWartet(rohKey,id,liste=null){
+  if(DEMO||id==null)return false;const key=echteKey(rohKey);const e=ausstandLesen()[key];if(!e||typeof e.json!=="string")return false;
+  const finde=(w)=>{const l=liste?w&&w[liste]:w;return Array.isArray(l)?l.find((x)=>x&&String(kennung(x))===String(id)):!liste&&l&&typeof l==="object"?l[id]:undefined;};   // state:ln est une carte { clé: rec }
+  const m=finde(lies(e.json));if(!m)return false;
+  const b=basisLesen()[key];const alt=typeof b==="string"?finde(lies(b)):undefined;
+  return !alt||!gleichwertig(alt,m);
+}
+/** MA-TELEFON 23.12.2026 — les lignes NEUVES d'une sous-liste (« anfragen » de state:fuelreq) encore dans la file : leurs `feld`, joints par
+ *  « | » (texte stable, fait pour useSyncExternalStore). La file est durable : la marque survit à un rechargement. */
+export function neueInDerSchlange(rohKey,liste,feld){
+  if(DEMO)return "";const key=echteKey(rohKey);const e=ausstandLesen()[key];if(!e||typeof e.json!=="string")return "";
+  const felder=(w)=>((w&&Array.isArray(w[liste]))?w[liste]:[]).map((x)=>x&&x[feld]).filter(Boolean).map(String);
+  const b=basisLesen()[key];const alt=new Set(typeof b==="string"?felder(lies(b)):[]);
+  return felder(lies(e.json)).filter((x)=>!alt.has(x)).join("|");
+}
