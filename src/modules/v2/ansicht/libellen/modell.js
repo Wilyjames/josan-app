@@ -6,7 +6,7 @@
 //  jamais 0. PUR (l0 messung seulement). Recette : R53 (43/176 → 24 %, 133 offen ; file commune à part), R54 (sept
 //  justificatifs sans montant → total inconnu, sous-total et zéros identifiables).
 // ============================================================
-import { messwert, anteil, summe } from "../../l0/messung.js"; import { euroSatz } from "../../../../lib/format.js";
+import { messwert, anteil, summe } from "../../l0/messung.js"; import { euroSatz } from "../../../../lib/format.js"; import { nichtLesbar } from "../../../../lib/nichtLesbar1223.js";
 
 const ganz = (n) => Number.isInteger(n) && n >= 0;
 const de = (x, st = 1) => Number(x).toLocaleString("de-DE", { minimumFractionDigits: st === 2 ? 2 : 0, maximumFractionDigits: st });
@@ -80,7 +80,7 @@ export function mzLibell({ eigene = null, gemeinsam = null, vollstaendig = true 
 export function deckungAusAbdeckung(abdeckung) {
   if (!abdeckung || abdeckung.rechnet === true) return null;
   const wochen = Array.isArray(abdeckung.wochen) ? abdeckung.wochen.filter((w) => w && Number.isFinite(Number(w.defizit))) : [];
-  if (!wochen.length) return { libell: deckungLibell({}), woche: null };
+  if (!wochen.length) return { libell: nichtLesbar(abdeckung) ? { ...deckungLibell({}), zahl: nichtLesbar(abdeckung).kurz } : deckungLibell({}), woche: null };
   const w = wochen.find((x) => Number(x.defizit) > 0) || wochen[0];
   const unsicher = Number.isFinite(Number(w.unsicher)) ? Math.round(Number(w.unsicher)) : null;
   return { libell: deckungLibell({ personentageFehlen: Math.max(0, Math.round(Number(w.defizit))), kw: Number(w.kw) || null, unsicher }), woche: w };
