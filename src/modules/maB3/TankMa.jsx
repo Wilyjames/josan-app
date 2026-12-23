@@ -9,7 +9,7 @@ import useKaNummern from "./useKaNummern.js";
 import { werkstattText } from "./werkstattText.js"; import { tasteKlick } from "./tasteKlick.js";
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
 import { euro } from "../../lib/format.js";
-import { useKraftstoff, useFahrzeuge } from "../kraftstoff/hooks.js";
+import { useKraftstoff, useFahrzeuge } from "../kraftstoff/hooks.js"; import { FUELREQ_KEY } from "../kraftstoff/repository.js"; import { NichtGeladen } from "../ma-design/NichtGeladen.jsx"; import { STRICH } from "../ma-design/nichtGeladenStand.js";   // MA-3 23.12 : nicht geladen ≠ 0
 import { statusInfo, anfrageZeitpunkt, belegFehlt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../kraftstoff/logic.js"; import { tagAbsageAn, fahrtenAbgesagtDer, absageText } from "../kraftstoff/tagAbsage.js"; import { WARTET_AUF_NETZ } from "../kraftstoff/offlineWartend.js";   // T45.2 (AUS kraftstoff:tag_absage_grund_1119)
 import { useMeineWoche } from "../kraftstoff/components/VerbrauchMeineWoche.jsx"; import { MeineKraftstoffWochen } from "../kraftstoff/components/KraftstoffDossier.jsx"; // M2.reste-non-fait : Wortlaut 523 ① (collé)
 import { meineWocheKacheln, kwLabel } from "../kraftstoff/meineWoche.js";
@@ -45,6 +45,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   const fz = useFahrzeuge();
   const laedt = kf.laedt;
   const anfragen = useKaNummern(kf.anfragen || []);
+  const fehlt = !!kf.gefallen && !anfragen.length && !(kf.bewegungen || []).length;   // MA-3 23.12
   const u = tankUebersicht({ anfragen, saldo: kf.saldo, jetzt: new Date() });
   const n = u.fehlt.length; const P = tankPremiumAn();   // HOTFIX 14.12 : AUS = l'écran d'hier
   const mw = useMeineWoche({ me, name, sd });
@@ -93,7 +94,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           <div className="mx-hst c3">
             <button data-a="tkJump" data-v="pruef" onClick={() => setAnsicht("liste")}>
               <b>
-                {laedt ? "…" : u.inPruefung}
+                {laedt ? "…" : fehlt ? STRICH : u.inPruefung}
               </b>
               <small>
                 {"in Prüfung"}
@@ -104,7 +105,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             </button>
             <button className={n ? "warn" : ""} data-a="tf" data-v="tank" onClick={() => (n ? beleg(u.fehlt[0].anfrage.id) : setAnsicht("liste"))}>
               <b>
-                {laedt ? "…" : n}
+                {laedt ? "…" : fehlt ? STRICH : n}
               </b>
               <small>
                 {n === 1 ? "Beleg offen" : "Belege offen"}
@@ -115,7 +116,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             </button>
             <button data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
               <b className={u.saldo < 0 ? "neg" : ""}>
-                {laedt ? "…" : minus(euro(u.saldo))}
+                {laedt ? "…" : fehlt ? STRICH : minus(euro(u.saldo))}
               </b>
               <small>
                 {"Mein Konto"}
@@ -210,9 +211,10 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               {"Meine Anfragen"}
             </h3>
             <small className={P ? "tkp-badge" : undefined}>
-              {anfragen.length}
+              {fehlt ? STRICH : anfragen.length}
             </small>
           </div>
+          {fehlt && <NichtGeladen was="tank" quelle={FUELREQ_KEY} />}
           <div className="mx-tkl">
             {anfragen.map((a) => {
               const st = statusInfo(a.status);
@@ -281,7 +283,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </p>
         </section>
   );
-  const konto = (
+  const konto = !fehlt && (
         <section className="mx-card" data-anker="ma-tank-konto">
           <div className="mx-sec-h">
             <h3>
@@ -355,7 +357,8 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
       </div>
       {blatt && (
         <Blatt onClose={() => setBlatt(null)}>
-          {blatt.art === "konto" && <TankBlattKonto saldo={u.saldo} bewegungen={kf.bewegungen || []} lohnabzuege={kf.lohnabzuege || []} saldoSatz={P && u.saldo > 0 ? TANK_GUTHABEN_SATZ : null}
+          {blatt.art === "konto" && fehlt && <NichtGeladen was="tank" quelle={FUELREQ_KEY} className="mx-nichtgeladen mx-ng-blatt" />}
+          {blatt.art === "konto" && !fehlt && <TankBlattKonto saldo={u.saldo} bewegungen={kf.bewegungen || []} lohnabzuege={kf.lohnabzuege || []} saldoSatz={P && u.saldo > 0 ? TANK_GUTHABEN_SATZ : null}
             onClose={() => setBlatt(null)} onTeam={() => { setBlatt(null); onTeam && onTeam("kraftstoff"); }} />}
           {blatt.art === "det" && anfragen.find((x) => x.id === blatt.id) && <TankBlattDetail anfrage={anfragen.find((x) => x.id === blatt.id)} fahrzeug={((fz && fz.fahrzeuge) || []).find((f) => f.id === (anfragen.find((x) => x.id === blatt.id) || {}).fahrzeugId) || null}
             onClose={() => setBlatt(null)} onTeam={() => fadenOeffnen(blatt.id)}

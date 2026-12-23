@@ -6,7 +6,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../i18n.js";
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
-import { useMaterial } from "../material/hooks.js"; import VerlustMaMelden from "../material/components/VerlustMaMelden.jsx";
+import { useMaterial } from "../material/hooks.js"; import VerlustMaMelden from "../material/components/VerlustMaMelden.jsx"; import { MATERIAL_KEY } from "../material/repository.js"; import { NichtGeladen } from "../ma-design/NichtGeladen.jsx"; import { STRICH } from "../ma-design/nichtGeladenStand.js";   // MA-3 23.12 : nicht geladen ≠ 0
 import { kartenPuces } from "../material/maKartenPuces.js";
 import { artOeffnenId } from "./materialZiel.js";
 import { meinMaterialOhneUnterwegs, meinVerlauf, matArtikelCode, matEinheitCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../material/logic.js";
@@ -77,6 +77,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   // Einzel-QR : hält die Person genau EINE nummerierte Einheit dieser Position, trägt die Karte « M-XXXXXX-007 » (matEinheitCode, Autorität des Etiketts).
   const einheitVon = (m) => { const nrn = new Set(bewegungen.filter((b) => b.typ === "ausgabe" && b.einheitNr != null && b.artikelId === m.artikelId && (clean(b.baustelle) || "—") === m.baustelle
     && clean(b.empfaenger).toLowerCase() === clean(maName).toLowerCase()).map((b) => Number(b.einheitNr))); return nrn.size === 1 ? [...nrn][0] : null; };
+  const fehlt = !!mat.gefallen && !bewegungen.length;   // MA-3 23.12
   const artikelVon = (id) => inventar.find((x) => x.id === id) || null;
   if (alt) return (
     <div>
@@ -115,7 +116,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           <div className="mx-hst c4" data-anker="ma-material-stand">
             <button data-a="mtJump" data-v="bei" onClick={() => springe("mt-bei")}>
               <b>
-                {mein.length}
+                {fehlt ? STRICH : mein.length}
               </b>
               <small>
                 {"offene Positionen"}
@@ -126,7 +127,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             </button>
             <button data-a="mtJump" data-v="bei" onClick={() => springe("mt-bei")}>
               <b>
-                {gesamt}
+                {fehlt ? STRICH : gesamt}
               </b>
               <small>
                 {"Teile bei dir"}
@@ -137,7 +138,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             </button>
             <button data-a="mtBs" data-v="bs" onClick={() => setBlatt("bs")}>
               <b>
-                {baustellenAnzahl}
+                {fehlt ? STRICH : baustellenAnzahl}
               </b>
               <small>
                 {"Baustellen"}
@@ -148,7 +149,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             </button>
             <button data-a="mtPr" data-v="pr" onClick={() => setBlatt("pr")}>
               <b>
-                {pruefung.length}
+                {fehlt ? STRICH : pruefung.length}
               </b>
               <small>
                 {"in Prüfung"}
@@ -252,13 +253,13 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
         <section className="mx-card" id="mt-bei" data-anker="ma-material-bei-mir">
           <div className="mx-sec-h">
             <h3>
-              {"Noch bei mir (" + mein.length + ")"}
+              {fehlt ? "Noch bei mir" : "Noch bei mir (" + mein.length + ")"}
             </h3>
             {/* MA-2 (23.12.2026) : « Verlust melden » war in Prod an (material.ma_verlust_melden), stand aber nur im alten Schirm. Schlüssel aus oder Nur-Ansicht : nichts. */}
             <VerlustMaMelden maName={maName} maId={maId} weeks={weeks} toast={toast} nurLesen={nurLesen} />
           </div>
           {/* 09.11 MA-DESIGN-2c (Proprietaire en prod : « carte creuse ») : rien chez le MA → un état vide soigné, pas une carte creuse. */}
-          {!mein.length ? (
+          {fehlt ? <NichtGeladen was="material" quelle={MATERIAL_KEY} /> : !mein.length ? (
             <div className="mxb3-leer" data-anker="ma-material-leer">
               <span className="mx-tic" aria-hidden="true">
                 <svg className="mx-i" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" /><path d="m3 8 9 5 9-5M12 13v8" /></svg>

@@ -1,0 +1,95 @@
+// ============================================================
+//  23.12.2026 · MA-3 — EINE WOCHE, DIE NICHT GELESEN WURDE, IST KEINE FREIE WOCHE.
+//
+//  Gemessen (Bank, 360 px) : fällt nur das Lesen der Wochen, lässt der Start die
+//  gefallene Woche still weg, und die App sagt « Heute frei · Erhol dich gut. »,
+//  « keine Einsätze », « 0:00 h » — einem Menschen, der um 07:00 Schicht hat.
+//
+//  Hier steht, WELCHE Wochen zuletzt nicht gelesen werden konnten. Gemeldet und
+//  gelöscht wird nur in data/repositories/planung.js (`readWeek`, `wochenLesen`).
+//  Eine gemeldete Woche wird von selbst neu gelesen (15 s, 60 s, dann alle
+//  180 s, nur bei Netz) ; gelingt es, verschwindet die Meldung.
+//  Eigener Stand, nicht lib/leseFehler.js : dort löscht die gelungene Lesung der
+//  KV-Kopie den Ausfall, auch wenn die Woche selbst weiter nicht kommt.
+// ============================================================
+import { useSyncExternalStore } from "react";
+import { zustandNeuLesen, leseFehlerFuer, aufLeseFehler } from "./leseFehler.js";
+import { montagVonWeekTag, berlinTag, berlinTagPlus } from "./dates.js";
+
+export const PLAN_NACHLESEN_MS = Object.freeze([15000, 60000, 180000]);
+export const PLAN_UNGELESEN_TEXT = "Dein Plan konnte gerade nicht geladen werden. Du kannst trotzdem eine Schicht haben. Tippe auf „Erneut laden“ oder frag die Disposition.";
+
+const OFFEN = new Set();   // die Wochen (Tag), die nicht gelesen werden konnten
+const HOERER = new Set();
+let stand = 0, versuch = 0, uhr = null, heuteFehlte = false;
+const sagen = () => { stand += 1; for (const f of [...HOERER]) { try { f(); } catch { /* ein Hörer bricht nichts */ } } };
+const online = () => { try { return typeof navigator === "undefined" || navigator.onLine !== false; } catch { return true; } };
+
+/** Eine Uhr für alle Wochen zusammen : ein langsamer Server bekommt nicht siebzehn Versuche auf einmal. */
+function planen() {
+  if (uhr || !OFFEN.size) return;
+  uhr = setTimeout(async () => {
+    versuch += 1;
+    if (online()) { try { await planNeuLesen(); } catch { /* der Stand entscheidet */ } }
+    uhr = null; planen();
+  }, PLAN_NACHLESEN_MS[Math.min(versuch, PLAN_NACHLESEN_MS.length - 1)]);
+  if (uhr && typeof uhr.unref === "function") uhr.unref();   // nur Node (Bänke) : der Lauf wartet nicht darauf
+}
+
+export function wocheUngelesenMelden(tag) {
+  if (!tag || OFFEN.has(tag)) return;
+  OFFEN.add(tag);
+  if (traegt(montagVonWeekTag(tag), berlinTag(new Date()))) heuteFehlte = true;
+  planen(); sagen();
+}
+export function wocheGelesen(tag) {
+  if (!OFFEN.delete(tag)) return;
+  if (!OFFEN.size) { versuch = 0; if (uhr) clearTimeout(uhr); uhr = null; }
+  sagen();
+}
+export const wochenUngelesen = () => [...OFFEN];
+
+const traegt = (montag, tag) => { const m = montag && berlinTag(montag); return !!(m && tag && tag >= m && tag <= berlinTagPlus(m, 6)); };
+
+/** Fehlt der Plan für diesen Tag, WEIL er nicht gelesen wurde ? Hält der Schirm
+ *  die Woche noch (früher gelesen), ist sie da : dann nein. */
+export function planTagUngelesen(weeks, datum = new Date()) {
+  const tag = berlinTag(datum);
+  if (!tag || (weeks || []).some((w) => w && traegt(w.monday, tag))) return false;
+  return !!leseFehlerFuer(["plan:index"]) || wochenUngelesen().some((t) => traegt(montagVonWeekTag(t), tag));
+}
+/** Die Frage der Schirme, BEVOR sie « frei » oder « keine Einsätze » sagen : fehlt der Plan dieses Tages, oder fehlen die
+ *  Bestätigungen (ohne sie bleibt eine Schicht unsichtbar) ? Nur fragen, wenn keine Schicht zu sehen ist. */
+const BESTAETIGUNG = ["state:conf", "state:conf2"];
+export const freiUngewiss = (weeks, datum = new Date()) => planTagUngelesen(weeks, datum) || !!leseFehlerFuer(BESTAETIGUNG);
+/** Fehlt irgendeine Woche zwischen den beiden Tagen (Summen, Monate) ? */
+export function planZeitraumUngelesen(weeks, von, bis) {
+  if (leseFehlerFuer(["plan:index"]) && !(weeks || []).length) return true;
+  const a = berlinTag(von), z = berlinTag(bis);
+  return wochenUngelesen().some((t) => {
+    if ((weeks || []).some((w) => w && w.tag === t)) return false;
+    const m = berlinTag(montagVonWeekTag(t));
+    return !!m && (!z || m <= z) && (!a || berlinTagPlus(m, 6) >= a);
+  });
+}
+
+/** Fehlte beim Start die Woche von heute, steht der Schirm auf irgendeiner anderen (der ältesten). Kommt sie nach,
+ *  gehört er zu ihr zurück (lib/ladeplan.js#wocheNeuVerankern). */
+export const heuteFehlteImPlan = () => heuteFehlte;
+
+/** « Erneut laden ». */
+export function planNeuLesen() {
+  const jetzt = Date.now(), weit = (t) => Math.abs((montagVonWeekTag(t) || new Date(0)).getTime() + 3 * 86400000 - jetzt);
+  const keys = wochenUngelesen().sort((a, b) => weit(a) - weit(b)).map((t) => "plan:week:" + t);   // diese Woche zuerst
+  if (leseFehlerFuer(["plan:index"])) keys.push("plan:index");
+  for (const k of BESTAETIGUNG) if (leseFehlerFuer([k])) keys.push(k);
+  return keys.length ? zustandNeuLesen(keys) : Promise.resolve(true);
+}
+
+const abonnieren = (f) => { HOERER.add(f); const ab = aufLeseFehler(f); return () => { HOERER.delete(f); ab(); }; };
+const lesen = () => stand + (leseFehlerFuer(["plan:index"]) ? 0.5 : 0) + (leseFehlerFuer(BESTAETIGUNG) ? 0.25 : 0);
+/** Zeichnet neu, wenn sich der Stand ändert. */
+export function usePlanUngelesen() { return useSyncExternalStore(abonnieren, lesen, lesen); }
+
+/** Für die Bänke. */
+export function _planUngelesenVergessen() { if (uhr) clearTimeout(uhr); uhr = null; versuch = 0; heuteFehlte = false; OFFEN.clear(); sagen(); }
