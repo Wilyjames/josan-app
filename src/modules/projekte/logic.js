@@ -21,7 +21,7 @@ import { keinMaterialAusgang } from "../material/logic.js";
 // PN-19 : interrupteur de la correction des périodes — AUS tant qu'il n'est pas allumé.
 import { schalterAn } from "../../data/backendFlag.js";
 export const PN19_SCHALTER = "projekte:ist_korrektur_perioden";
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { clean, euro, zahlAusDe, namensSchluessel } from "../../lib/format.js";
 // n°114 : la règle « seul un Nachtrag accordé compte » vit déjà là — on la
 // réutilise plutôt que d'en écrire une seconde qui divergerait un jour.
@@ -625,7 +625,7 @@ function baustellenRegisterRoh({ weeks = [] } = {}) {   // revue 11.11 (PJ2) : l
       namen: [...c.namen.keys()],
       anrs: [...c.anrs].sort(), pnrs: [...c.pnrs].sort(),
       shareIds: [...c.shareIds].sort(), saps: [...c.saps].sort(),
-      schichten: c.schichten, wochen: [...c.wochen].sort(),
+      schichten: c.schichten, wochen: [...c.wochen].sort((a, b) => (+montagVonWeekTag(a) || 0) - (+montagVonWeekTag(b) || 0) || String(a).localeCompare(String(b))),   // P1 23.12 : dans le temps — en texte, « 02.11 » passait avant « 31.08 »
     });
   }
   return [...jeKunde.entries()].map(([kunde, eintraege]) => ({

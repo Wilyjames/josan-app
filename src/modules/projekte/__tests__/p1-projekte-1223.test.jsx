@@ -15,6 +15,17 @@ import { nachtragModell } from "../nachtragModell.js";
 import { BUDGET_BESTELLT_SCHALTER } from "../trackerSchalter1204.js";
 import * as zentrale from "../alarmZentrale.js";
 import { projektDokument } from "../export.js";
+import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
+import { nachtragAutorGlocke } from "../nachtragAutor.js";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "../../../data/queryClient.js";
+import ProjektDokumentation from "../components/ProjektDokumentation.jsx";
+import { PROJEKT_DOKU_QK } from "../projektDokuRepository.js";
+import LvDbPanel from "../components/LvDbPanel.jsx";
+import NachtragModellPanel from "../components/NachtragModellPanel.jsx";
+import MehrleistungenListe from "../components/MehrleistungenListe.jsx";
+import { MEHRLEISTUNG_QK } from "../nachtragTerrain.js";
+import { zoneDazu, zonenNorm } from "../projektDoku1214.js";
 import { mengeDe } from "../trackerDaten.js";
 
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); _resetDemo(); });
@@ -96,5 +107,71 @@ describe("données de base corrigées (clé, AUS)", () => {
     await expect(R.aendern(p.id, stammdatenPatch(start, { ...start, titel: "" }), "PM")).rejects.toThrow(/Titel oder Projekt-Nr/);
     setVerlaufAkteur({ drole: "teamleiter", name: "TL (erfunden)" });
     await expect(R.aendern(p.id, stammdatenPatch(start, { ...start, titel: "X" }), "TL")).rejects.toThrow();
+  });
+});
+
+describe("circuit d'un Nachtrag : ce que l'app répond", () => {
+  const geh = async (betrag, letzter, notiz) => {
+    setVerlaufAkteur({ drole: "chefin", name: "GF (erfunden)" });
+    const p = await R.anlegen({ titel: "P (erfunden)", kunde: "K" }, "GF (erfunden)");
+    const n = await R.nachtragErfassen({ projektId: p.id, typ: "frei", betreff: "2026-07-13 · M · N — x", betrag }, "GF (erfunden)");
+    let r; for (const status of letzter === "storniert" ? ["pruefung", letzter] : ["pruefung", "eingereicht", letzter]) r = await nachtragEinreichen({ nachtrag: n, status, akteur: "GF (erfunden)", drole: "chefin", notiz: status === letzter ? notiz : "" });
+    return r.auswirkungen.find((a) => a.was === "erloes").text;
+  };
+  it.each([[200, "genehmigt", "", /zählt jetzt als Erlös/], [0, "genehmigt", "Preis folgt", /Ohne Betrag/], [200, "abgelehnt", "zu teuer", /^Abgelehnt/], [200, "storniert", "Irrtum", /^Storniert/]])("%s € → %s", async (b, s, g, soll) => {
+    expect(await geh(b, s, g)).toMatch(soll);
+  });
+  it("la cloche de l'auteur porte la date allemande", () => {
+    _readFromFuerBank({ "projekte:nachtrag_autor_glocke_1130": "an" });
+    expect(nachtragAutorGlocke({ id: "n", nr: "N-1", betreff: "2026-07-13 · M · N — x", betrag: 5, eingereichtKonto: "k" }, "genehmigt").text).toMatch(/^13\.07\.2026 · M/);
+  });
+});
+
+describe("Dokumentation : les zones de signature", () => {
+  it("une zone ajoutée prend un identifiant libre, même après une suppression", () => {
+    const z = zoneDazu([{ zone: "k1", funktion: "A" }, { zone: "k3", funktion: "C" }], "Neu");
+    expect(z.map((x) => x.zone)).toEqual(["k1", "k3", "k4"]); expect(new Set(z.map((x) => x.zone)).size).toBe(3);
+    expect(zonenNorm(z).map((x) => x.zone)).toEqual(["k1", "k3", "k4"]); expect(zoneDazu(null, "A")).toEqual([{ zone: "k1", funktion: "A" }]);
+  });
+  it("lecture tombée : la panne se dit, et rien n'affirme « Noch keine Dokumentation »", async () => {
+    const pj = { id: "p-doku", titel: "P (erfunden)", lose: [{ id: "l1", projektNr: "M-1", titel: "Los 1", positionen: [], abrufe: [] }] }, qk = [...PROJEKT_DOKU_QK, pj.id];
+    queryClient.setQueryDefaults(qk, { retryOnMount: false });
+    await queryClient.fetchQuery({ queryKey: qk, queryFn: () => { throw new Error("Netz weg (erfunden)"); }, retry: false }).catch(() => null);
+    const html = renderToStaticMarkup(<QueryClientProvider client={queryClient}><ProjektDokumentation projekt={pj} drole="chefin" /></QueryClientProvider>);
+    queryClient.setQueryDefaults(qk, {}); queryClient.clear();
+    expect(html).toContain("konnte nicht geladen werden"); expect(html).toContain("Erneut versuchen"); expect(html).not.toContain("pd-noch-nichts"); expect(html).not.toContain("pd-erzeugen");
+  });
+});
+
+describe("Mehrleistungen vom Einsatz", () => {
+  it("lecture tombée : la panne se dit ; lue et vide : rien", async () => {
+    _readFromFuerBank({ "projekte:nachtrag_terrain_1208": "an" });
+    const zeige = () => renderToStaticMarkup(<QueryClientProvider client={queryClient}><MehrleistungenListe projekt={{ id: "p1", titel: "P" }} /></QueryClientProvider>);
+    queryClient.setQueryDefaults(MEHRLEISTUNG_QK, { retryOnMount: false });
+    await queryClient.fetchQuery({ queryKey: MEHRLEISTUNG_QK, queryFn: () => { throw new Error("Netz weg (erfunden)"); }, retry: false }).catch(() => null);
+    expect(zeige()).toContain("konnten nicht gelesen werden");
+    queryClient.setQueryDefaults(MEHRLEISTUNG_QK, {}); queryClient.clear(); queryClient.setQueryData(MEHRLEISTUNG_QK, []); expect(zeige()).toBe(""); queryClient.clear();
+  });
+});
+
+describe("LV einstellen", () => {
+  it("registre des Rechnungen non lu : ni « Ist 0 » ni Nachtrag aus LV, la panne se dit", async () => {
+    _readFromFuerBank({ "projekte:lv_db_1208": "an" }); const qk = ["projekte", "lv-rechnungen"];
+    const pj = { id: "p1", titel: "P", lose: [{ id: "l1", projektNr: "M-1", titel: "Los 1", abrufe: [], positionen: [{ nr: "01.01.0010", kurztext: "[h] Einsatz", einheit: "h", preis: 10, mengeLV: 100 }] }] };
+    const zeige = () => renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvDbPanel projekt={pj} darf darfNachtrag /></QueryClientProvider>);
+    queryClient.setQueryData(qk, { reg: [], zuordnung: {}, nachtraege: [] }); expect(zeige()).toContain("lvdb-positionen");
+    queryClient.clear(); queryClient.setQueryDefaults(qk, { retryOnMount: false });
+    await queryClient.fetchQuery({ queryKey: qk, queryFn: () => { throw new Error("Netz weg (erfunden)"); }, retry: false }).catch(() => null);
+    const html = zeige(); queryClient.setQueryDefaults(qk, {}); queryClient.clear();
+    expect(html).toContain("LV-Abrechnung nicht gelesen"); expect(html).not.toContain("lvdb-positionen");
+  });
+  it("vue Nachtrag-Modell : même règle, ni montants ni « OK » sur des Rechnungen non lues", async () => {
+    const qk = ["projekte", "lv-rechnungen"], pj = { id: "p1", titel: "P", lose: [{ id: "l1", kurz: "Los 1", projektNr: "X1", abrufe: [], positionen: [{ nr: "01.01.0010", kurztext: "[h] Einsatz", einheit: "h", preis: 10, mengeLV: 100 }] }] };
+    const zeige = () => renderToStaticMarkup(<QueryClientProvider client={queryClient}><NachtragModellPanel projekt={pj} darf darfNachtrag drole="projektmanager" /></QueryClientProvider>);
+    queryClient.setQueryData(qk, { reg: [], zuordnung: {}, nachtraege: [] }); expect(zeige()).toContain("nm-cockpit-register");
+    queryClient.clear(); queryClient.setQueryDefaults(qk, { retryOnMount: false });
+    await queryClient.fetchQuery({ queryKey: qk, queryFn: () => { throw new Error("Netz weg (erfunden)"); }, retry: false }).catch(() => null);
+    const html = zeige(); queryClient.setQueryDefaults(qk, {}); queryClient.clear();
+    expect(html).toContain("nicht gelesen"); expect(html).not.toContain("nm-cockpit-register");
   });
 });
