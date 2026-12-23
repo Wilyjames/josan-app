@@ -41,7 +41,7 @@ it("la suite : envoyée à l'accord, retirée au retrait (même une Fahrt déjà
   expect(doch.map((g) => g.an)).toEqual(["ma:p2", "ma:p3", "ma:p2", "ma:p3"]);
   expect(doch[0]).toMatchObject({ titel: "Deine Fahrt heute, 07:00: Der Fahrer fährt doch", text: "Probe Gbf: Probe Eins fährt." });
   // « → offen » : rien n'est décidé, on ne promet rien ; même cloche, remplacée ensuite par la réponse
-  glocke.sende.mockClear(); await fahrerAbwesendFolge("ab", { ...KRANK, status: "offen" }, { liste: nachTageskontrolle, glocke });
+  glocke.sende.mockClear(); await fahrerAbwesendFolge("ab", { ...KRANK, status: "eingereicht" }, { liste: nachTageskontrolle, glocke });
   expect(glocke.sende.mock.calls[0][0]).toMatchObject({ id: doch[0].id, titel: "Deine Fahrt heute, 07:00: Fahrer noch offen", text: "Probe Gbf: Ob Probe Eins fährt, wird noch geprüft. Du bekommst Bescheid." });
   // confirmée de nouveau (MA-RECETTE) : mêmes cloches, mais un instant neuf, sinon le serveur ne les rouvre pas ; « fährt doch » se retire
   glocke.sende.mockClear(); glocke.zurueckziehenAlle.mockClear(); vi.setSystemTime(new Date(`${H}T05:18:00+01:00`));
@@ -62,7 +62,7 @@ it("le contrôle du jour : l'absent sort de la liste ; AUS : la même liste", as
   expect(await ohneAbwesende(l, "2026-12-26")).toEqual(l);
 });
 it("rouverte puis refusée, annulée ou effacée : la réponse part ; jamais rouverte, ou encore ouverte : rien", () => {
-  const auf = { ...KRANK, status: "offen", entscheidGrund: "Verklickt" };
+  const auf = { ...KRANK, status: "eingereicht", entscheidGrund: "Verklickt" };
   expect(["abgelehnt", "storniert"].map((status) => fahrerNachWiederoeffnen(auf, { ...auf, status }))).toEqual([true, true]); expect(fahrerNachWiederoeffnen(auf, null)).toBe(true);
   expect(fahrerNachWiederoeffnen(auf, { ...auf, status: "genehmigt" })).toBe(false); expect(fahrerNachWiederoeffnen(auf, auf)).toBe(false);
   expect(fahrerNachWiederoeffnen({ ...auf, entscheidGrund: "" }, { ...auf, status: "abgelehnt" })).toBe(false); expect(fahrerNachWiederoeffnen(null, KRANK)).toBe(false);

@@ -8,6 +8,7 @@ import { sGet } from "../../lib/storage.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { heuteIso, berlinDatum } from "../../lib/dates.js";
 import { buildAbsences, isAbsent } from "../../lib/woche.js";
+import { abwesenheitUnentschieden } from "../abwesenheit/logic.js";
 import { fgFahrerFehltGlockenId } from "./glocken.js";
 
 export const FAHRER_ABWESEND_SCHALTER = "fahrgemeinschaft:fahrer_abwesend_1223";
@@ -58,9 +59,10 @@ export const fahrerFehltLaut = (glocken, datum, fahrer) => (glocken || []).some(
 
 const fgListe = async () => { const s = await sGet("state:fahrgemeinschaften", null); return (s && s.fahrgemeinschaften) || []; };
 const port = async () => (await import("../notifications/repository.js")).notificationsRepository;
-const NOCH_OFFEN = ["offen", "in_pruefung", "rueckfrage"];
+// « → offen » écrit « eingereicht » dans l'app (MA-RECETTE, 23.12) : le juge des absences décide, pas une seconde liste.
+const nochOffen = (status) => abwesenheitUnentschieden(status) || clean(status) === "offen";
 /** Rouverte puis refusée, annulée ou effacée : aucun accord ne change, mais le passager attend encore la réponse. */
-export const fahrerNachWiederoeffnen = (vorher, nachher) => !!vorher && NOCH_OFFEN.includes(clean(vorher.status)) && !!clean(vorher.entscheidGrund)
+export const fahrerNachWiederoeffnen = (vorher, nachher) => !!vorher && nochOffen(vorher.status) && !!clean(vorher.entscheidGrund)
   && (!nachher || ["abgelehnt", "storniert"].includes(clean(nachher.status)));
 /** À l'accord d'une absence (« an ») ou à son retrait (« ab »). Ne jette jamais : la décision est déjà écrite. */
 export async function fahrerAbwesendFolge(uebergang, a, { sage = () => {}, liste = null, glocke = null } = {}) {
@@ -71,7 +73,7 @@ export async function fahrerAbwesendFolge(uebergang, a, { sage = () => {}, liste
     if (!l.length) return { gemeldet: 0 };
     if (uebergang === "ab") {
       await n.zurueckziehenAlle(l.map((g) => g.id));
-      for (const g of fahrerDochGlocken(a, alle, undefined, undefined, NOCH_OFFEN.includes(clean(a.status)))) await n.sende(g);
+      for (const g of fahrerDochGlocken(a, alle, undefined, undefined, nochOffen(a.status))) await n.sende(g);
       return { zurueck: l.length };
     }
     const doch = fahrerDochGlocken(a, alle).map((g) => g.id); if (doch.length) await n.zurueckziehenAlle(doch);   // le « fährt doch » d'avant ne vaut plus
