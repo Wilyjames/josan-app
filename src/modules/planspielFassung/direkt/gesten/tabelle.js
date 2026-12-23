@@ -29,11 +29,13 @@ const NACH_SCHIRM = {
   dokumente: ['Dokumente öffnen', 'Dokument prüfen', 'Neuen Nachweis hinterlegen', 'Nachweis ansehen', 'Dokumentfassung archivieren'], datencenter: ['Datei prüfen', 'Datei ansehen', 'Alle Dateien ansehen', 'Dokument einem Ziel zuordnen'], schulungen: ['Schulung eintragen'],
   projekte: ['Projekte öffnen', 'Projekt öffnen', 'Projekt ansehen', 'Im Projekt ansehen', 'Projektdaten ergänzen', 'Vertragswert eintragen', 'Baustelle einem Projekt zuordnen', 'Nachtrag für Mehrstunden erfassen', 'Nachtrag erfassen', 'Nachtrag einreichen', 'Nachtrag prüfen', 'Nachtrag genehmigen', 'Nachtrag überarbeiten', 'Nachtrag abrechnen'],
   finanzen: ['Finanzen öffnen', 'Rechnung im Rechnungsausgang öffnen'], statzuord: ['Manuell zuordnen', 'Vorschlag übernehmen'], defizit: ['Defizit ansehen und entscheiden'], rentab: ['Kosten der Baustelle öffnen'],
-  qmcockpit: ['QM-Übersicht öffnen'], abweichungen: ['Abweichung öffnen', 'Abweichung bewerten', 'Abweichung wieder öffnen', 'Ursachen festhalten', 'Maßnahme als erledigt melden', 'Wirksamkeit prüfen', 'Befund bearbeiten'], auditmappe: ['Audit-Mappe vorbereiten'], berichte: ['Tagesberichte ansehen', 'An den Tagesbericht erinnern'],
+  qmcockpit: ['QM-Übersicht öffnen'], abweichungen: ['Abweichung öffnen', 'Abweichung bewerten', 'Abweichung wieder öffnen', 'Ursachen festhalten', 'Maßnahme als erledigt melden', 'Wirksamkeit prüfen', 'Befund bearbeiten'], auditmappe: ['Audit-Mappe vorbereiten'], berichte: ['Tagesberichte ansehen'], tagesberichte_team: ['An den Tagesbericht erinnern'],
   mein_zwilling: ['In „Mein Zwilling“ entscheiden', 'Nächster Schritt', 'Vom Netz gestarteten Schritt als erledigt melden'], stamm: ['Rechte setzen', 'Recht je Konto geben'], lage: ['In „Abläufe“ klären', 'Lage öffnen', 'An der Stelle öffnen'],
 }
 const VON_NAME = new Map(Object.entries(NACH_SCHIRM).flatMap(([v, l]) => l.map((n) => [n, v])))
 export const NAMEN = Object.freeze([...VON_NAME.keys()])
+/** Hier gilt die Tabelle auch gegen die Adresse des Modells: „Berichte“ sagt selbst, dass die täglichen Berichte der Büros woanders stehen (C4-ABNAHME-3, G1). */
+export const TABELLE_ZUERST = Object.freeze(['An den Tagesbericht erinnern'])
 
 /** Der Bildschirm eines Gebäudes, zuletzt der einer Art. „lage“ öffnet jedes Profil. */
 const HAUS = { einsatzleitung: 'plan', wochenplan: 'plan', baustelle: 'plan', teamleiter: 'plan', mitarbeiter: 'bestaetigungen', sakra: 'plan', berichte: 'ln', projektmanager: 'projekte', projekte: 'projekte', antraege: 'antr', fuhrpark: 'fzliste', fahrgemeinschaft: 'fahrgemeinschaft', kraftstoff: 'fuel', unterkunft: 'unterkunft', material: 'material', verwaltung: 'dokumente', qm: 'qmcockpit', kommunikation: 'showroom', finanzen: 'finanzen', statistiker: 'finanzen', chefin: 'lage', signale: 'lage', administrator: 'diagnose', zwilling: 'mein_zwilling' }
