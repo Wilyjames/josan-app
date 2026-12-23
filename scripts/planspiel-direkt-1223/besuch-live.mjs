@@ -3,7 +3,7 @@
 // Je Entfernung bekommt die einspringende Person eine Tankanfrage zu dieser Baustelle ; gelesen wird, was der Bauer daraus macht und was die Seite sagt.
 import fs from "node:fs"; import path from "node:path";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, warte = (ms) => new Promise((r) => setTimeout(r, ms)), breite = +arg("breite", "1440");
-const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_direkt_1223", "planspiel:fassung_1223"], dist: arg("dist"), bauen: false }), db = bank.db; db.parsers[1082] = (x) => x;
+const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223"], dist: arg("dist"), bauen: false }), db = bank.db; db.parsers[1082] = (x) => x;
 let rot = 0, zahl = 0; const ok = (n, w, d = "") => { zahl++; if (!w) rot++; console.log(`${w ? "GRÜN" : "ROT "} ${breite} ${n}${d ? " · " + d : ""}`); return w; };
 const hol = async (k) => { const v = (await db.query("select value from app_state where key=$1", [k])).rows[0].value; return typeof v === "string" ? JSON.parse(v) : v; };
 const setz = async (k, v) => { await db.query("update app_state set value=$2, version=version+1 where key=$1", [k, JSON.stringify(v)]); await db.query("select public.kv_spiegel_angleichen($1, true)", [k.replace("state:", "")]).catch(() => {}); };

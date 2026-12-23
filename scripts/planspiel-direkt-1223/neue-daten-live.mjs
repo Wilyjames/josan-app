@@ -2,7 +2,7 @@
 //   BANK_TMP=<d> node scripts/planspiel-direkt-1223/neue-daten-live.mjs --dist <dist mit planspiel-fassung/> --karte <CLES.tsv> [--breite 1440|390] [--bilder d]
 import fs from "node:fs"; import path from "node:path";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, warte = (ms) => new Promise((r) => setTimeout(r, ms)), breite = +arg("breite", "1440");
-const { bankStarten } = await import(path.resolve("scripts/planspiel-abnahme-1222/bank.mjs")), bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_direkt_1223", "planspiel:fassung_1223"], dist: arg("dist"), bauen: false }), db = bank.db; db.parsers[1082] = (x) => x;
+const { bankStarten } = await import(path.resolve("scripts/planspiel-abnahme-1222/bank.mjs")), bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223"], dist: arg("dist"), bauen: false }), db = bank.db; db.parsers[1082] = (x) => x;
 let rot = 0, zahl = 0; const ok = (n, w, d = "") => { zahl++; if (!w) rot++; console.log(`${w ? "GRÜN" : "ROT "} ${breite} ${n}${d ? " · " + d : ""}`); return w; };
 const s = await bank.sitzung({ drole: "chefin", breite, planspiel: false, skala: arg("bilder") ? 2 : 1 }), p = s.page;
 const bis = async (f, max) => { const t = Date.now(); while (Date.now() - t < max) { const x = await f().catch(() => null); if (x) return x; await warte(100); } return null; };
