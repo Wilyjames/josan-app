@@ -61,3 +61,5 @@
 .ap-s span{color:#93acbf;flex-shrink:0}
 .ap-s b{font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere}
 .ap-log span,.teil .log span{min-width:0;overflow-wrap:anywhere}
+/* echter Stopp je Bereich (stopp-app.js) */
+.stz{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px}.stz>div{min-width:0}.stz b,.stz small{display:block}.stz>button{flex:0 0 auto;width:auto;min-height:44px;padding:0 14px;white-space:nowrap}.stz.aus{border-color:color-mix(in srgb,#ff6b5e 55%,#31475b)}.stz.aus b+small{color:#ffb3ab}
