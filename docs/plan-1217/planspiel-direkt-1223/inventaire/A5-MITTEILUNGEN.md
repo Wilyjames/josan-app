@@ -18,6 +18,10 @@
 | Double cloche | app montée : Baustelle, Abteilung, groupe, Alle, Mitteilung | rien à corriger | une ligne par personne | FAIT |
 | Lien d'un push | app montée : adresse `/?notif=` | rien à corriger | bon écran, bureau et Mitarbeiter ; vrai téléphone non essayé | FAIT |
 | Message Mitarbeiter → Disposition : aucune cloche au bureau | app montée : 0 cloche | décision de Proprietaire | | MANQUE |
+| Réglages non lus : un appel à `notify` par cloche (106 en une minute) | banc : 106 cloches = 106 appels, deux onglets = 212 ; app montée 390 : 9 à 32 appels selon le profil | cbada1bce1c, `notifications/spiegelSammler.js` ; réunie avec K5 : 7b0672105e2 | banc : 2 à 4 appels, chaque cloche une fois ; app montée : 2 à 4, avec K5 0 pendant la panne | FAIT |
+| Serveur en 503 avec un code : la cloche était perdue | banc : 50 cloches, 0 arrivée | cbada1bce1c, `warteschlange.js` | banc : gardées, 50 arrivées une fois au retour | FAIT |
+| Fahrgemeinschaft, « Doch nicht mitfahren » : 403 en retirant la cloche du conducteur (vu par MA-3) | message de MA-3, pas encore rejoué | | | MANQUE |
+| Abwesenheiten : les conflits partent un par un (`glocke_senden`) | app montée : 8 appels pour 8 cloches | | | MANQUE |
 | Baustellen-Postfach, réglages, vitesse | pas encore regardés | | | MANQUE |
 
 ## Vu ailleurs, pas à moi
