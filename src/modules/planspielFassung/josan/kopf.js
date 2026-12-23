@@ -31,7 +31,7 @@ export async function zwillingAntwort(v, kontext, { alt, zeig = () => {}, lesung
   if (v.q && v.q.art === 'liegt') { try { return await (await import('./liegt.js')).liegtAntwort(kontext.drole, { zeig }) } catch { return alt() } }
   let nr = 0, M = null
   const bau = async (b) => {
-    const { antwortAus, mitFall, mitStand } = M, rechne = (f) => (werk || M.werk).frage(b, f), heute = (b.kern && b.kern.heute) || heuteBerlin(jetzt()), stadt = v.q ? await antwortAus(v.q, b, rechne, { heute, fallOffen: v.fall || fallNehmen(jetzt()) }) : null
+    const { antwortAus, mitFall, mitStand } = M, rechne = (f) => (werk || M.werk).frage(b, f), heute = (b.kern && b.kern.heute) || heuteBerlin(jetzt()), stadt = v.q ? await antwortAus(v.q, b, rechne, { heute, echt: heuteBerlin(jetzt()), fallOffen: v.fall || fallNehmen(jetzt()) }) : null
     const f = await mitFall(stadt || alt(), v.fall, b, rechne); return stadt || v.fall ? mitStand(f, b) : f
   }
   try {

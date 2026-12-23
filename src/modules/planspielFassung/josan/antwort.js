@@ -94,7 +94,7 @@ async function einspringen(q, b, rechne, { heute, fallOffen }) {
   return fertig([satz(r.opt.length ? `Für ${zahl(ids.length, 'offene Schicht', 'offene Schichten')} ${wo} gibt es diese Wege.` : `Für ${zahl(ids.length, 'offene Schicht', 'offene Schichten')} ${wo} gibt es keinen Ersatz: ${ende((r.ohne && r.ohne.text) || 'kein Weg gefunden')}`), ...karten(r.opt.slice(0, 3).map((x, i) => wegKarte(x, i, b)), WEGE), grenze(NUR_GERECHNET)], [offnen({ haus: 'g2', raum: 'Hier hakt es' }, 'Im Planspiel öffnen: Besetzt')])
 }
 
-async function wenn(q, b, rechne, { heute }) {
+async function wenn(q, b, rechne, { heute, echt = heute }) {
   if (andereWoche(q.wer)) return null
   if (!b.D1 || !b.kern) return fertig([satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann den Ausfall nicht spielen.')])
   const wagen = b.D1.o.flatMap((x, i) => (x && x.a === 'wagen' && L(b.kern.f).includes(i) ? [i] : [])), p = finde(q.wer, b.D1.ma.map((m) => m.n)), w = p ? null : finde(q.wer, wagen.map((i) => b.D1.o[i].n)), g = p || w; if (!g) return null
@@ -102,7 +102,7 @@ async function wenn(q, b, rechne, { heute }) {
   if (g.mehrere) return { sprache: 'de', art: 'praezisierung', saetze: [satz(`${g.mehrere.length} ${p ? 'Personen' : 'Fahrzeuge'} passen zu „${q.wer}“.`), { text: 'Wen meinst du?' }], gesten: [], vorschlaege: ein(g.mehrere.map(name)).slice(0, 6).map((n) => ({ text: n, frage: `Was passiert, wenn ${n} ausfällt?` })) }
   const wie = p ? 'person' : 'fahrzeug', i = p ? g.i : wagen[g.i], n = name(g.i), sonntag = plusTage(heute, (7 - new Date(heute + 'T12:00:00Z').getUTCDay()) % 7), r = await rechne({ art: 'punkt', wie, i })
   if (!r.gelesen) return fertig([satz(`Den Ausfall von ${n} kann ich gerade nicht rechnen: ${ende(r.grund)}`)])
-  const zeit = heute === sonntag ? `heute, ${T(heute)}` : `von heute bis Sonntag, ${T(sonntag)}`, knopf = [offnen({ ausfall: { wie, name: n } }, `Im Planspiel öffnen: ${n} fällt aus`)], S = L(r.schichten), o = r.opt[0]
+  const zeit = heute !== echt ? (heute === sonntag ? `am ${T(heute)}` : `vom ${T(heute)} bis Sonntag, ${T(sonntag)}`) : heute === sonntag ? `heute, ${T(heute)}` : `von heute bis Sonntag, ${T(sonntag)}`, knopf = [offnen({ ausfall: { wie, name: n } }, `Im Planspiel öffnen: ${n} fällt aus`)], S = L(r.schichten), o = r.opt[0]
   if (!S.length) return fertig([satz(`Fällt ${n} aus (${zeit}), wird dadurch keine Schicht offen.`), grenze(NUR_GERECHNET)], knopf)
   const rueck = o && o.p.length ? r.rueck : o && o.f.length ? r.rueckFz : null
   return fertig([
@@ -126,11 +126,11 @@ function zahlF(q, b) {
 
 /**
  * @param q ce que frage.js#frageLesen a lu ; `b` : lesung.js#bloeckeAus ; `rechne` : (question) => Promise<résultat du moteur>
- * @param o.heute « JJJJ-MM-TT » (Berlin) ; `o.fallOffen` : { id, titel } apporté par la page, ou null
+ * @param o.heute « JJJJ-MM-TT » (Berlin), le jour de la lecture ; `o.echt` : aujourd'hui (une lecture gardée d'hier ne dit pas « heute ») ; `o.fallOffen` : { id, titel } apporté par la page, ou null
  * @returns la forme que l'assistant affiche ({ art, saetze, gesten }), ou null (Josan répond comme hier)
  */
-export async function antwortAus(q, b, rechne, { heute, fallOffen = null }) {
-  const f = q.art === 'brennt' ? await brennt(b, rechne) : q.art === 'entschieden' ? entschieden(b) : q.art === 'einspringen' ? await einspringen(q, b, rechne, { heute, fallOffen }) : q.art === 'wenn' ? await wenn(q, b, rechne, { heute }) : zahlF(q, b)
+export async function antwortAus(q, b, rechne, { heute, echt = heute, fallOffen = null }) {
+  const f = q.art === 'brennt' ? await brennt(b, rechne) : q.art === 'entschieden' ? entschieden(b) : q.art === 'einspringen' ? await einspringen(q, b, rechne, { heute, fallOffen }) : q.art === 'wenn' ? await wenn(q, b, rechne, { heute, echt }) : zahlF(q, b)
   return f && L(b.nichtGelesen).length && !b.D1 ? { ...f, saetze: [...f.saetze, grenze('Die Stadt ist gerade nicht vollständig gelesen.')] } : f
 }
 /** Le cas ouvert dans la ville, à la fin d'une réponse : Josan en parle, et un doigt y ramène. Déjà dit par la réponse : rien de plus. */

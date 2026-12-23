@@ -45,3 +45,13 @@ describe('le cas ouvert et l’heure', () => {
   })
   it('l’heure de la lecture, une ancienne se nomme', () => { expect(mitStand(alt, B).saetze.at(-1).text).toBe('Gelesen 22.12.2026 14:03 Uhr.'); expect(mitStand(alt, { ...B, quelle: 'letzte' }).saetze.at(-1).text).toBe('Stand 22.12.2026 14:03 Uhr. Ich lese gerade neu.') })
 })
+
+describe('une lecture gardée d’hier ne dit pas « heute »', () => {
+  const b = { D1: { ma: [{ n: 'Mia Beispiel' }], o: [] }, kern: { f: [] } }, r = async () => ({ gelesen: true, schichten: [{ bn: 'Baustelle X', wann: 'Di' }], summe: 8, opt: [], ohne: { text: 'keiner frei' } }), q = { art: 'wenn', wer: 'mia beispiel' }
+  const kopf = async (o) => (await antwortAus(q, b, r, o)).saetze[0].text
+  it('même jour : « von heute » ; lecture d’hier : sa date', async () => {
+    expect(await kopf({ heute: '2026-12-22', echt: '2026-12-22' })).toContain('(von heute bis Sonntag, 27.12.2026)')
+    const alt = await kopf({ heute: '2026-12-22', echt: '2026-12-23' }); expect(alt).toContain('(vom 22.12.2026 bis Sonntag, 27.12.2026)'); expect(alt).not.toContain('heute')
+    expect(await kopf({ heute: '2026-12-27', echt: '2026-12-28' })).toContain('(am 27.12.2026)')
+  })
+})
