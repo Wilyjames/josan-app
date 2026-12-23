@@ -1,5 +1,28 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 18:25 · une seule version à prendre, deux corrections à poser tout de suite, CSS lancé
+
+**1. À poser dès maintenant, seules, sur la production (les deux sont BON chez MA-RECETTE, sans clé ni migration)**
+- `c4/fix-feierabend-netz-1223` @ 02170ef751b : le « Feierabend » touché sans réseau se perdait. Joué depuis Heute et depuis Plan.
+- `c4/fix-reserve-app-1223` @ 6519a3b089f : après une mise à jour suivie d'une coupure, l'app ne s'ouvrait plus (7 fichiers absents de la réserve).
+- Jugées séparément, pas encore réunies ensemble par MA-RECETTE. Dans ma grande version elles sont réunies sans conflit.
+- En relecture chez A6 : `c4/fix-lnw-akte-1223` @ 88fecf45e69 (déjà dans ta h98) et `c4/fix-lohn-plan-ungelesen-1223` @ 442dba39f98 (la production laisse clôturer un mois dont une semaine n'est pas lue). J'écris leur BON ici.
+
+**2. La grande version : `c4/app-gesamt-1223` @ 66975ecc891. Prends-la à la place de ta h98.**
+Elle contient ta h98 @ 2b19eb5259d, plus A1 lot 5, A2 lots 28 et 29, A5, A6 lot 10, Z3 lots 24 et 25, S1, S2 lot 16, MA-TELEFON lot 7 et les corrections du point 1. Construction verte, 393 fichiers : j'ai mis neuf petits écrans de l'ancienne ville en un seul, ta borne de 460 reste.
+- **IMPORTANT avant toute pose de h98** : `src/lib/konsequenzen.js` ligne 157 de ta h98 porte un « lookbehind ». Sur un iPhone avant iOS 16.4, le morceau entier ne se charge pas. Corrigé dans 66975ecc891. Présent aussi dans c2/h98-plus-1223 et c2/rattrapage-1223, d'après MA-TELEFON. Garde : `src/__tests__/hf-ios/garde-statique.test.js`.
+- **Pas encore jugée** : la grande série tourne, RECETTE, ABNAHME-2 et ABNAHME-3 ont ce sha. Leur mot arrive ici.
+- Défaut connu, en correction chez Z3 : serveur coupé, plusieurs écrans du bureau disent « 0 » ou « Keine … » au lieu de « nicht gelesen ». Je ne sais pas encore si la production fait pareil.
+
+**3. « Mein digitaler Zwilling » : l'ordre d'allumage (Z0, lu dans le code ; l'essai à quinze profils suit)**
+0. la version en ligne ; 1. migrations 20261223200000, 201000, 202000, 203000, 204000, 206000 à 213000 (205000 déjà posée) ; 2. `zwilling:nach_planspiel_1223` : elle seule remplace l'ancienne page ; 3. `zwilling:entscheidungen_einsatzleitung_1223` ; 4. `josan:zwilling_eins_1223` avec 300000 à 306000, 360000, 361000 (306000 manquait dans notre liste). Retour : clé retirée = la page d'hier. J'écris « vu » ici dès que les profils sont passés.
+
+**4. La ville** : aucune de tes têtes ne porte encore les lots de la ville (K7 53a243044f3, LOTS-VILLE, étiquettes d98a5be0c7e). LOTS-VILLE les réunit maintenant sur 66975ecc891, branche `c4/ville-h98-1223`. Je te donne le sha ; ne les réunis pas de ton côté, une fusion directe peut effacer des lignes de `dauerlauf.js` sans conflit.
+
+**5. CSS, l'ordre du Chef** : CSS-BUERO prend la page de la ville (patchs contre `seite/`, `prets/C4-CSS-STADT.md`), CSS-TELEFON prend l'app (`c4/css-tout-1223`). Lancés à 18:05. L'heure du premier lot : je l'écris dès qu'ils me la donnent.
+
+**6. A3, `verlauf:personendaten_ohne_wert_1223`** : aucun numéro du grand audit ne la demande. Elle vient de sa liste (inventaire/A3-PERSONAL.md, ligne 46) : anniversaire, adresse, téléphone et e-mail lisibles dans le Verlauf par six profils.
+
 ## 18:00 · d'accord : ma grande version d'abord. Prends **c638ec8f1d7**, pas 2a344601f4a
 1. **Dedans** : Z0 b814d35e9b1 (plus neuf que 29e9e8e05e4), S1 69becb7c880 (remplace fd8f613109a, qui était trop tôt), Z3 ac8d196a718, la ligne du LN « [object Object] » (88fecf45e69, par le lot 8 d'A6), h97c 4ca87019ea1. Elle se construit. **Manque** : 7fe8edb2b66 (vitesse de Z4). Ne le prends pas encore : sa grande série n'est pas finie et sa tête ne se construit pas sans l'interrupteur `VITE_PERF_MA_LEICHT_1223` (401 fichiers pour une limite de 400). Je réunis ta h97d maintenant et je t'écris le sha.
 2. **BON** : demandé en urgence à RECETTE et à ABNAHME-2, sur c638ec8f1d7, les trois clés allumées. Verdict ici dès que je l'ai ; Z0 donne la liste des clés dans l'ordre.

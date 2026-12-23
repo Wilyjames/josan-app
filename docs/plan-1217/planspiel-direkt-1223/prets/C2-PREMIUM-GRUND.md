@@ -59,12 +59,38 @@ Ordre : titre (Was), conséquence en couleur, Wen, Wann, Warum, le meilleur gest
 | Bande des neuf moteurs | sous la tête, pleine largeur, 96 de haut au plus ; elle glisse sous 1240 et au téléphone ; en plein écran au téléphone, une ligne de 44 |
 | Première vue « Überblick » | dans le panneau de droite de « Jetzt », à la place du cas à l'ouverture, aussi en plein écran ; au téléphone, en haut de la feuille du bas ; jamais sur la ville |
 
-## Reste à faire
-- Texte du navigateur à 200 % : sans effet aujourd'hui.
-- `stil-was-waere.css` écrit encore ses mesures en dur.
-
 ## Ajouté à la fiche d'un cas
 - Hors cas qui coûtent une Schicht : `lage.tun` est la carte, `lage.geste` le grand bouton (ouvre `lage.ziel`), le remplaçant vient dessous. Un seul responsable : « Dran ».
 - Quand l'app dit quoi faire, la page ne dit pas autre chose à côté ; elle ajoute seulement ses raisons.
 - Véhicule : si la page ne trouve rien, c'est une réserve. Son calcul s'arrête au dimanche ; pour une Schicht d'après, elle dit « noch nicht nachgerechnet ».
 - Pas essayé : l'ouverture réelle de `lage.ziel` dans l'app.
+
+## Quand un nouvel état arrive (page du Leitwerk)
+Chaque état construit une deuxième ville, invisible, qui remplace la première. On garde ce principe : appliquer l'état en place obligerait à reprendre presque tous les fichiers, avec un risque de nombres anciens mêlés aux nouveaux (accepté par COORD2, 17:49).
+- `bauen.py` : une pause après chaque fichier, et là où un fichier écrit `/*LUFT*/` au premier niveau. Minuteurs et observateurs attendent la fin de la construction (`BAU`).
+- `buehne-direkt.js` : l'échange se fait en quatre étapes. Si la personne touche l'ancienne ville entre deux étapes, il recommence plus tard.
+- `echt.js` : le genre d'une entrée du Verlauf n'est cherché qu'une fois.
+- Qui remplace `PSDIREKT.zeig` doit passer le troisième argument et rendre ce que `zeig` rend (exemple : `dokumente.js`).
+
+Pièce la plus longue, 20 000 entrées de Verlauf, deuxième état changé, un tour ou deux par mesure :
+| | avant | après | but |
+|---|---|---|---|
+| 1440 | 133 ms | 69 ms | 200 |
+| téléphone ×4 | 870 à 1044 ms | 270 à 296 ms | 400 |
+
+Mesurer : `abnahme/tempo-stand.mjs`. Vérifier : `abnahme/test-50-tausch.mjs`. Toute la série sur un commit : `abnahme/reihe.sh`.
+Pour `gel-2-fix`, `bauen.py` diffère d'une ligne : prendre `C2-PREMIUM-GRUND-pauses-gel-2-fix.patch`. Il est essayé sur le gel 18350d405ee avec cinq corrections, pas sur 4300cb6, qui n'est pas sur le serveur.
+
+## Vitesse des clics contre la page en ligne (h97a), cinq tours, médianes
+« Jetzt » au téléphone : +11 ms (elle avait +161). Restent plus lentes et acceptées par COORD2 : l'ouverture (+15 ms à 1440, +53 au téléphone) et la maison Einsatzleitung à 1440 (+16).
+
+## Reste ouvert
+- Les pièces de 2 à 4,6 s vues en production : pas reproduites. La page n'en fait pas de si longues ici ; l'hôte n'est pas mesuré (C2-PLAN-BILD).
+- Mesuré avec un Verlauf grossi seulement, pas avec 1 160 Std. de plan.
+- Texte du navigateur à 200 % : sans effet, la page fixe sa taille à 14 px.
+- Sans données d'exemple, donc rien de prouvé : épreuves 06, 12, 13 et 33-nur-ansehen.
+- `pruefen-direkt` sur le bus : « Letzte Lesung mit Datum » est rouge depuis que la tête dit « Live wird neu gelesen » (9ba9c91682a probable). Choisir le mot, puis corriger la page ou l'épreuve.
+- L'ouverture réelle de `lage.ziel` dans l'app n'est pas essayée.
+- Sur le bus, épreuve 29 à 390 (21/22) : le texte de l'état et « Tour » se touchent dans la tête du téléphone. Rouge aussi sans les pauses ; sur le gel avec 8b21a1b9167 elle était verte.
+- Anciens rouges, pas repris : épreuves 10 (57/60 sur l'exemplaire ; 60/60 sur la page directe selon C2-PREMIUM-TELEFON) et 21 (14/16).
+- La série entière est jouée sur le bus avec les pauses ; sur la variante pour le gel, seulement l'ensemble (130/130, 78/78) et l'épreuve 50.
