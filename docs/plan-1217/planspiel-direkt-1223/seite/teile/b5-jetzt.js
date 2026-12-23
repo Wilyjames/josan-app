@@ -3,7 +3,7 @@
    Was man erst erklären müsste (Regelkreis, die sieben Organe, alle Folgen, Einstellungen), liegt vollständig unter „Mehr dazu“. */
 const ZF = { x: C.rot, w: C.gelb, ok: C.mint, s: C.soft }, mini = (d, t) => `<button class="mini" data-do="${d}">${t}${ico('next')}</button>`;
 /* Regelkreis eines Profils: Soll, Ist, Abweichung, Stellgröße */
-const rkBlock = (pr, cl = 'eng') => pr && pr.rk && pr.rk.s.length ? teil(`<div class="split"><h3>Regelkreis: ${PN[S.profil]}</h3>${mini('regelkreis', 'Ansehen')}</div><div class="rk4">${pr.rk.s.map(q => `<button data-do="regelkreis" class="${q[3] === 'spaet' ? 'sp' : ''}"><small>${q[0]}</small><b>${q[1]}</b></button>`).join('')}</div><p class="kleinp">${pr.rk.satz}</p>`, cl) : '';
+const rkBlock = (pr, cl = 'eng') => pr && pr.rk && pr.rk.s.length ? teil(`<div class="split"><h3>Regelkreis: ${PN[S.profil]}</h3>${mini('regelkreis', 'Ansehen')}</div><div class="rk4">${pr.rk.s.map(q => `<button data-do="regelkreis" class="${q[3] === 'spaet' ? 'sp' : ''}"><small>${q[0]}</small><b>${String(q[1]).replace(/ F(all|älle)(?= |$)/, '')}</b></button>`).join('')}</div><p class="kleinp">${pr.rk.satz}</p>`, cl) : '';
 /* Eine Zeile der Liste: Zeichen, Titel, darunter wann oder wer ; antippen öffnet den Fall */
 const fallZeile = f => { const c = f.z === 'x' ? C.rot : C.gelb, k = KLAR.karte(f), g = KLAR.gruppe(f); return `<button class="zeile folge" data-do="fallId:${f.id}" style="--t:${c}">${sym(icV(oid(f.ort)), c)}<strong>${KLAR.titel(f)}<small>${g < 2 ? k[1] : `${f.wer}, ${KLAR.frist(f).t}`}</small></strong><span class="st">${ico('next')}</span></button>`; };
 /* Die Woche in sieben Säulen: wie viele Schichten, wie viele davon in Gefahr. Antippen zeigt die Schichten des Tages. */
@@ -43,6 +43,8 @@ const lohnTafel = pr => teil(chip('Nur sichtbar', C.soft) + '<h2>Lohn bleibt au�
 function pJetzt() {
   const l = faelle(), pr = RE.pr.l[S.profil], ohne = UNGELESEN.has('faelle');
   if (S.profil === 'lo') return lohnTafel(pr);
+  /* Kein Fall, aber im eigenen Haus wartet etwas: Dann steht genau das da, mit dem Weg dorthin */
+  const of = l.length || ohne ? null : ohneFall(S.profil); if (of) return teil(chip(of.k === 'steht' ? 'Steht still' : 'Wartet', of.k === 'steht' ? C.rot : C.gelb) + `<h2>${of.t}</h2><p>${of.x}</p>`) + wocheTeil() + (rkBlock(pr, 'eng fuell') || '<div class="fuell"></div>') + `<div class="tun">${of.h ? kn('haus:' + of.h, HAUS[of.h].n + ' öffnen', 'arrow') + kn('modus:3', 'Was auf uns zukommt', 'future', 'neben') : kn('modus:3', 'Was auf uns zukommt', 'future')}</div>`;
   if (!l.length) return teil(chip(ohne ? (BALD ? 'Wird gelesen' : 'Nicht gelesen') : 'Ruhig', ohne ? C.gelb : C.mint) + `<h2>${KEINT[0]}</h2><p>${KEINT[1]}</p>`) + wocheTeil() + (rkBlock(pr, 'eng fuell') || '<div class="fuell"></div>') + `<div class="tun">${kn('modus:3', 'Was auf uns zukommt', 'future')}</div>`;
   const f = F(), s = schritt(), st = stufe(), i = Math.max(0, l.indexOf(f)), gN = NEHMEN.von(S.fall), k = KLAR.karte(f), zo = f.f.b >= 0 ? 'bs.' + f.f.b : oid(f.ort), jetzt = s.art === 'jetzt', echtS = s.art === 'echt', sch = KLAR.schild(f), m = KLAR.mittel(f), g = KLAR.gruppe(f), log = KLAR.log(f), naechste = l.length > 1 ? [...l.slice(i + 1), ...l.slice(0, i)].slice(0, 3) : [], fr = KLAR.frist(f);
   const blatt = `<span class="blaett"><button data-do="fall:-1" aria-label="Voriger Fall">${ico('prev')}</button><button class="bl" data-do="faelle" title="Alle offenen Fälle als Liste">${i + 1} von ${l.length}</button><button data-do="fall:1" aria-label="Nächster Fall">${ico('next')}</button></span>`;
