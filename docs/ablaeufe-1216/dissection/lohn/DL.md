@@ -2,7 +2,7 @@
 
 Relevé dans le CODE, lu ligne par ligne (registre `lohn/registre-lecture.json`, contrôle `scripts/lecture/registre-pruefen.mjs`). Rassemblé par `lohn/zusammenfuehren.mjs`. Exception de la Geschäftsführung : la paie est LUE, aucune ligne de code n'est modifiée.
 
-Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54064 lignes.
+Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54083 lignes.
 
 ## Zählung
 
@@ -725,26 +725,26 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54064 lignes.
 
 - Ereignis (app_eingabe): Lohnbuchhaltung hebt die Markierung auf. — `src/modules/lohn/hooks.js:84`
 - Erkennung heute: —
-- Signal: keins (`—`) · Endsignal: Verlauf lohn_sonderfall_aufgehoben (`src/modules/lohn/sonderfall.js:130`)
+- Signal: keins (`—`) · Endsignal: Verlauf lohn_sonderfall_aufgehoben (`src/modules/lohn/sonderfall.js:131`)
 - weiter: — · von: —
-- weiter (Soll): Glocke an MA — Wie beim Setzen (sonderfall.js:101) den Mitarbeiter informieren.
+- weiter (Soll): Glocke an MA — Wie beim Setzen (sonderfall.js:102) den Mitarbeiter informieren.
 - Verkettung der Stufe: keine (`—`) · Altkatalog: —
 
 | # | Geste | Profil | Regler | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `lohn.sonderfallAufheben`<br><sub>Schlüssel löschen, Motor-Flag, Verlauf – ohne Glocke an MA · src/modules/lohn/sonderfall.js:127</sub> | lohn<br><sub>auch chefin, master</sub><br><sub>src/modules/lohn/sonderfall.js:144</sub> | keiner / keine<br><sub>src/modules/lohn/sonderfall.js:115</sub><br>Schutz S-monat-zu | Regler ohne Wirkung: kein Hinweis, auch nicht an den Mitarbeiter (Asymmetrie zu setzen).<br><sub>—</sub> | Regler ohne Wirkung: kein Vorschlag.<br><sub>—</sub> | Regler ohne Wirkung: keine Ausführung nach Ja.<br><sub>—</sub> | Regler ohne Wirkung: Geldgeste.<br><sub>—</sub> | Regler ohne Wirkung: kein Lernen; anzuschließen wäre eine Auswertung der Rücknahmen/Korrekturen im Verlauf (domaene lohn), um Vorschläge zu gewichten.<br><sub>—</sub> |
+| 1 | `lohn.sonderfallAufheben`<br><sub>Schlüssel löschen, Motor-Flag, Verlauf – ohne Glocke an MA · src/modules/lohn/sonderfall.js:128</sub> | lohn<br><sub>auch chefin, master</sub><br><sub>src/modules/lohn/sonderfall.js:145</sub> | keiner / keine<br><sub>src/modules/lohn/sonderfall.js:116</sub><br>Schutz S-monat-zu | Regler ohne Wirkung: kein Hinweis, auch nicht an den Mitarbeiter (Asymmetrie zu setzen).<br><sub>—</sub> | Regler ohne Wirkung: kein Vorschlag.<br><sub>—</sub> | Regler ohne Wirkung: keine Ausführung nach Ja.<br><sub>—</sub> | Regler ohne Wirkung: Geldgeste.<br><sub>—</sub> | Regler ohne Wirkung: kein Lernen; anzuschließen wäre eine Auswertung der Rücknahmen/Korrekturen im Verlauf (domaene lohn), um Vorschläge zu gewichten.<br><sub>—</sub> |
 
 ### `DL.lohn.sonderfallSetzen` — Sonderfall des 8-h-Mindestbodens für einen Tag setzen
 
 - Ereignis (app_eingabe): Lohnbuchhaltung markiert einen Tag als Sonderfall (Grund Pflicht). — `src/modules/lohn/hooks.js:79`
 - Erkennung heute: —
-- Signal: keins (`—`) · Endsignal: Glocke lohn_sonderfall (`src/modules/lohn/sonderfall.js:101`)
+- Signal: keins (`—`) · Endsignal: Glocke lohn_sonderfall (`src/modules/lohn/sonderfall.js:102`)
 - weiter: — · von: —
 - Verkettung der Stufe: keine (`—`) · Altkatalog: —
 
 | # | Geste | Profil | Regler | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `lohn.sonderfallSetzen`<br><sub>state:lohnsonderfall schreiben, Motor-Flag, Verlauf, Glocke an MA (nur mit maId) · src/modules/lohn/sonderfall.js:83</sub> | lohn<br><sub>auch chefin, master</sub><br><sub>src/modules/lohn/sonderfall.js:144</sub> | keiner / keine<br><sub>src/modules/lohn/sonderfall.js:72</sub><br>Schutz S-monat-zu | Regler ohne Wirkung: kein Zwilling-Fakt.<br><sub>—</sub> | Regler ohne Wirkung: kein Vorschlag.<br><sub>—</sub> | Regler ohne Wirkung: keine Ausführung nach Ja.<br><sub>—</sub> | Regler ohne Wirkung: Geldgeste mit Pflichtgrund.<br><sub>—</sub> | Regler ohne Wirkung: kein Lernen; anzuschließen wäre eine Auswertung der Rücknahmen/Korrekturen im Verlauf (domaene lohn), um Vorschläge zu gewichten.<br><sub>—</sub> |
+| 1 | `lohn.sonderfallSetzen`<br><sub>state:lohnsonderfall schreiben, Motor-Flag, Verlauf, Glocke an MA (nur mit maId) · src/modules/lohn/sonderfall.js:84</sub> | lohn<br><sub>auch chefin, master</sub><br><sub>src/modules/lohn/sonderfall.js:145</sub> | keiner / keine<br><sub>src/modules/lohn/sonderfall.js:73</sub><br>Schutz S-monat-zu | Regler ohne Wirkung: kein Zwilling-Fakt.<br><sub>—</sub> | Regler ohne Wirkung: kein Vorschlag.<br><sub>—</sub> | Regler ohne Wirkung: keine Ausführung nach Ja.<br><sub>—</sub> | Regler ohne Wirkung: Geldgeste mit Pflichtgrund.<br><sub>—</sub> | Regler ohne Wirkung: kein Lernen; anzuschließen wäre eine Auswertung der Rücknahmen/Korrekturen im Verlauf (domaene lohn), um Vorschläge zu gewichten.<br><sub>—</sub> |
 
 ### `DL.lohn.stundenAbrechnen` — Stunden eines Zeitbefunds abrechnen (Abrechnungseintrag)
 
@@ -1084,7 +1084,7 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54064 lignes.
 | S-katalog-paie-ablauf | garde_1 | 1 | `src/lib/zwilling/katalog.js:153` | SCHUTZ_ABLAUF monatsabschluss_lohn (und urlaub_antrag) tragen ‚paie‘: jede Stufe höchstens Niveau 1, Aktion ‚vorbereiten‘ (katalog.js:232). | Deckel je Ablauf als Regler ‚Paie-Obergrenze‘ (Standard 1 = heute); Stufe 2 = Vorschlag am Lohn-Schirm, Stufe 3 = Freigabe nach Ja über sammelFreigeben(nur), 4/5 nur mit Inhaberfreigabe. |
 | S-katalog-paie-funktion | garde_1 | 1 | `src/lib/zwilling/katalog.js:154` | SCHUTZ_FUNKTION personal_lohn ‚paie‘: jede Katalog-Stufe der Funktion Personal/Lohn in allen 53 Modellen auf Niveau 1 gedeckelt. | Regler je Funktion personal_lohn mit Standard 1; pro Ablauf überschreibbar (z. B. Stundenzettel-Glocke Stufe 4 erlaubt, Freigabe max. 3). |
 | S-zwilling-geschuetzt-lohn_pruefung | garde_1 | 1 | `supabase/migrations/20261213050000_zwilling_ein_zustand.sql:80` | Server-Funktion zwilling_geschuetzt nimmt lohn_pruefung (und lohn_ist_abweichung, monat_nicht_abschliessbar …) aus: Fakt nur an seine Titulare, ohne katalog_id; Client sendet nur Code+Rolle+Hash (lohnPruefung.js:31). | Regler ‚Lohn-Fakten verketten‘ (Standard aus = heute): an → Fakt darf eine katalog_id tragen und damit einen Ablauf starten. |
-| S-monat-zu | lohn_0 | 0 | `src/modules/lohn/repository.js:477` | monatZu (abschlussRepository.istGeschlossen) sperrt Freigabe (src/modules/lohn/repository.js:588), Rücknahme (src/modules/lohn/repository.js:662), VMA (src/modules/lohn/repository.js:759), Kondition (src/modules/lohn/repository.js:881), Sonderfall (sonderfall.js:76), Urlaubskürzung (urlaubKuerzungRepository.js:28) und Zuschlagssätze (zuschlagSaetze.js:150) – für jeden, auch den Menschen. | Kein Autonomieregler: bleibt Deckel 0 für Zwilling und Mensch; einziger Ausweg ‚Monat wieder öffnen‘ (Menschengeste). |
+| S-monat-zu | lohn_0 | 0 | `src/modules/lohn/repository.js:477` | monatZu (abschlussRepository.istGeschlossen) sperrt Freigabe (src/modules/lohn/repository.js:588), Rücknahme (src/modules/lohn/repository.js:662), VMA (src/modules/lohn/repository.js:759), Kondition (src/modules/lohn/repository.js:881), Sonderfall (sonderfall.js:77), Urlaubskürzung (urlaubKuerzungRepository.js:28) und Zuschlagssätze (zuschlagSaetze.js:150) – für jeden, auch den Menschen. | Kein Autonomieregler: bleibt Deckel 0 für Zwilling und Mensch; einziger Ausweg ‚Monat wieder öffnen‘ (Menschengeste). |
 | S-freigabe-sperren | lohn_0 | 0 | `src/modules/lohn/repository.js:596` | Dokument- (src/modules/lohn/repository.js:596), Klärungs- (src/modules/lohn/repository.js:602) und ohne-Satz-Sperre (src/modules/lohn/repository.js:608) verbieten die Freigabe eines Mitarbeiters; Sammelfreigabe gleich (src/modules/lohn/sammelfreigabe.js:132-137). | Bleibt harte Bedingung; als Regler nur die Frage, ob der Zwilling bei Wegfall aller Sperren informieren (1) oder vorschlagen (2) darf. |
 | S-urlaubkuerzung-mensch | garde_2 | 2 | `src/modules/lohn/urlaubKuerzung.js:51` | kuerzungTage = 0 ohne Entscheidung ‚anwenden‘: die App kürzt nie selbst, B5 ist nur Vorschlag; Schalter lohn:urlaub_kuerzung_entscheidung AUS sperrt die Tür (urlaubKuerzungRepository.js:20). | Regler Urlaubskürzung mit Standard 2 (Vorschlag); 3 wäre ‚nach Ja eintragen‘, 4/5 ausgeschlossen (Inhaberregel). |
 | S-db-buero-monat-freigabe | lohn_0 | 0 | `supabase/migrations/20260912170000_lohn_buero_prozesstabellen.sql:806` | Trigger buero_monat_offen (:779) und buero_freigabe_frei (:806) verweigern Büro-Stunden in geschlossenem Monat bzw. nach Lohn-Freigabe – nur auf den noch ungenutzten Tabellen (read_from lohn/buero = kv). | Kein Regler; wird erst mit der Tabellen-Umschaltung wirksam. |
@@ -1142,7 +1142,7 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54064 lignes.
 - `DL.lohn.monatsgrundlagenKorrigieren` AZK-Vormonat, AZK-Korrektur, AZK-Einstellungen, Buero-Zeiten, Sonderfaelle in offenem Monat korrigieren — kein Anschluss im Code: Endsignal als Ereignis eines Folge-Ablaufs registrieren
 - `DL.lohn.rechnungsausgangImport` Rechnungsausgang monatlich importieren (Lohn/Büro) — DL.lohn.monatAbschluss: Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2791) braucht das Register. ; frist_cron Monatsanfang: Erinnerung an lohn, wenn der Rechnungsausgang des Vormonats fehlt.
 - `DL.lohn.sonderfaelleUmhaengen` Sonderfälle und namensbasierte Freigaben nach Umbenennung umhängen (Demo-Rückfall) — kein Anschluss im Code: Endsignal als Ereignis eines Folge-Ablaufs registrieren
-- `DL.lohn.sonderfallAufheben` Sonderfall eines Tages aufheben (Grund Pflicht) — Glocke an MA: Wie beim Setzen (sonderfall.js:101) den Mitarbeiter informieren.
+- `DL.lohn.sonderfallAufheben` Sonderfall eines Tages aufheben (Grund Pflicht) — Glocke an MA: Wie beim Setzen (sonderfall.js:102) den Mitarbeiter informieren.
 - `DL.lohn.sonderfallSetzen` Sonderfall des 8-h-Mindestbodens für einen Tag setzen — kein Anschluss im Code: Endsignal als Ereignis eines Folge-Ablaufs registrieren
 - `DL.lohn.stundenAbrechnen` Stunden eines Zeitbefunds abrechnen (Abrechnungseintrag) — DL.lohn.monatAbschluss: Offene Zeitbefunde ohne Abrechnung als Abschlusshindernis melden.
 - `DL.lohn.uezUmwandeln` Falsch angelegte ÜZ-Wochentagsregel in ÜZ nach 8 h umwandeln — kein Anschluss im Code: Endsignal als Ereignis eines Folge-Ablaufs registrieren
@@ -1292,7 +1292,7 @@ Nicht berührt durch diesen Perimeter (andere Dissektionen): abwesenheit_ersatz,
 - Lot 5: sammelFreigeben (src/modules/lohn/sammelfreigabe.js:195) prüft den Monat nur VOR dem Schreiben; die Einzeltür (src/modules/lohn/repository.js:627) prüft auch danach und setzt zurück (freigabeNachAbschlussZurueck). Rennen Sammel-Freigabe ↔ Monatsschließung bleibt offen.
 - Lot 5: assistenten.js:388 sagt ‚NON BRANCHÉ‘ für lohnPruefKonstate, aber PruefassistentPanel.jsx:101 ruft useLohnPruefMelden – der Kommentar ist veraltet; der Sinn ist verdrahtet (unter zwilling:lohn_pruefung_1213).
 - Lot 5: Die Zwilling-Meldung der Lohnprüfung entsteht nur, wenn jemand den Prüfassistent-Schirm öffnet; ohne Schirm keine Erkennung.
-- Lot 5: sonderfall.aufheben und urlaubKuerzung.zuruecknehmen senden keine Glocke an den Mitarbeiter, ihre Gegenstücke schon (sonderfall.js:101, urlaubKuerzungRepository.js:51).
+- Lot 5: sonderfall.aufheben und urlaubKuerzung.zuruecknehmen senden keine Glocke an den Mitarbeiter, ihre Gegenstücke schon (sonderfall.js:102, urlaubKuerzungRepository.js:51).
 - Lot 5: konfigSetzen ändert geldwirksame Regeln (Ausfall-Zuschläge, nur bestätigt) ohne Glocke, VMA und Konditionen mit Glocke an chefin/lohn.
 - Lot 5: zuschlagSatzEintragen (zuschlagSaetze.js:207) sendet keine Glocke, obwohl vmaRegelSetzen für dieselbe Art Regel chefin/lohn benachrichtigt.
 - Lot 5: vertragVerlaufNachtragen hat keinen Aufrufer außerhalb der Tests; der Ablauf existiert nur als Werkzeug.

@@ -2558,16 +2558,16 @@
    ]
   },
   "src/modules/lohn/lohnGruppeMaId.js": {
-   "lignes": 227,
+   "lignes": 245,
    "tranches": [
     [
      1,
-     104,
-     "Kopf (Lohnzeile folgt der Fiche statt dem Namen, Schalter lohn:gruppe_maid_1122 AUS Standard) und lohnGruppeMaIdAn, fichenMitNamen (Lebende vor Austritten), sicht/OHNE_FICHE/merke (WeakMap der Sichten), lohnGruppeResolver (einsatz(e) → Schlüssel/sd/e nach maId, Homonym ohne maId als '?name' ohne Satz), lohnStammZeile. Rein; Schalter ist fachlich, kein Autonomieregler."
+     122,
+     "Kopf (Lohnzeile folgt der Fiche statt dem Namen, Schalter lohn:gruppe_maid_1122 AUS Standard) und lohnGruppeMaIdAn, fichenMitNamen (Lebende vor Austritten), sicht/OHNE_FICHE/merke (WeakMap der Sichten), lohnGruppeResolver (einsatz(e) → Schlüssel/sd/e nach maId, Homonym ohne maId als '?name' ohne Satz), lohnStammZeile. Rein; Schalter ist fachlich, kein Autonomieregler. · Relu 24.12 : namenIndex : les noms de la liste se lisent une fois dans un index gardé avec sa liste, vérifié (fiches, noms, ids) avant chaque lecture ; fichenMitNamen rend les mêmes ids, dans le même ordre ; rien d'écrit."
     ],
     [
-     105,
-     227,
+     123,
+     245,
      "Schlüsselhelfer für Legacy-Karte und Exporte: lohnKarteSchluessel, lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge, lohnFicheSchluessel, lohnZeileSchluessel, lohnZeileFreigabeId ('?name' ohne Freigabe), lohnZeileAnzeigeKey, lohnSonderfallName; lohnSonderfallNameSchreiben verweigert das Schreiben eines Sonderfalls bei unlesbaren Stammdaten oder Homonym ohne maId (Fehlertexte SONDERFALL_STAMM_FEHLT/FICHE_FEHLT). Nur Schutz gegen Fehlzuordnung, keine eigene Schreibstelle."
     ]
    ]
@@ -3083,22 +3083,22 @@
    ]
   },
   "src/modules/lohn/sonderfall.js": {
-   "lignes": 145,
+   "lignes": 146,
    "tranches": [
     [
      1,
-     64,
-     "Kopf Sonderfall des 8-h-Mindestbodens, Magazin state:lohnsonderfall, Fehlertexte, karteLesen setzt setLohnSonderfaelle im Lohnmotor, lokale Kopie von monatZu über abschlussRepository.istGeschlossen (Z.57-63)."
-    ],
-    [
      65,
-     110,
-     "setzen: Name+Tag Pflicht, Grund Pflicht, Monat-zu-Sperre, Schlüssel über lohnSonderfallNameSchreiben (Schalter lohn:gruppe_maid_1122), schreibt state:lohnsonderfall (Z.83), Verlauf lohn_sonderfall_gesetzt, Glocke ma:<id> nur wenn maId mitgegeben (Z.99) – App-Eingabe Profil lohn."
+     "Kopf Sonderfall des 8-h-Mindestbodens, Magazin state:lohnsonderfall, Fehlertexte, karteLesen setzt setLohnSonderfaelle im Lohnmotor, lokale Kopie von monatZu über abschlussRepository.istGeschlossen (Z.58-64)."
     ],
     [
+     66,
      111,
-     145,
-     "aufheben: Pflichtgrund, Monat zu, löscht Schlüssel (Z.126-127), Verlauf lohn_sonderfall_aufgehoben, aber KEINE Glocke an den Mitarbeiter (Asymmetrie zu setzen); sonderfallRepository mit torWache('lohn')."
+     "setzen: Name+Tag Pflicht, Grund Pflicht, Monat-zu-Sperre, Schlüssel über lohnSonderfallNameSchreiben (Schalter lohn:gruppe_maid_1122), schreibt state:lohnsonderfall (Z.84), Verlauf lohn_sonderfall_gesetzt, Glocke ma:<id> nur wenn maId mitgegeben (Z.100) – App-Eingabe Profil lohn. · Relu 24.12 : la date de la cloche s'écrit à l'allemande (berlinDatum) ; règle et écriture inchangées."
+    ],
+    [
+     112,
+     146,
+     "aufheben: Pflichtgrund, Monat zu, löscht Schlüssel (Z.127-128), Verlauf lohn_sonderfall_aufgehoben, aber KEINE Glocke an den Mitarbeiter (Asymmetrie zu setzen); sonderfallRepository mit torWache('lohn')."
     ]
    ]
   },
