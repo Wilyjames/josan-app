@@ -136,9 +136,10 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 |---|---|---|---|
 | Charger `geteilt-ma` avec l'app (mon idée, 24 rechargements de chaque côté) | 3,4 s | 3,4 s | aucun gain, retiré, rien livré |
 | `perf:start_lesen_1223` (tête Z4 c2b27bca75d, 20 de chaque côté) | 3,8 s | 3,9 s | aucun gain visible ici |
-| Les quatre réglages de build ensemble (même tête, 8 de chaque côté, machine calme) | 2,9 à 3,6 s | 2,8 à 3,1 s | un peu plus vite ; les quatre derniers à 2,8 à 2,9 s |
+| Les quatre réglages de build | — | — | **pas mesuré** : mesure retirée, voir dessous |
 
+- **Correction (24.12., 00:10) :** le paquet « avec les quatre réglages » était identique à l'octet au paquet sans : `appBauen` (bank.mjs) efface les variables VITE_ de l'environnement. Le gain annoncé (2,8 à 3,1 s) était faux. À refaire avec des paquets dont les fichiers diffèrent vraiment.
 - Les quatre réglages, tous AUS par défaut : `VITE_PERF_CSS_DATEI_1223`, `VITE_PERF_CSS_ENTFALTEN_1223`, `VITE_PERF_MA_LEICHT_1223`, `VITE_PERF_VENDOR_EXPORT_1216`. Pas mesurés un par un.
-- Sans attente réseau, machine calme : 2,5 à 2,9 s, déjà sans eux.
+- Sans attente réseau, machine calme : 2,5 à 2,9 s.
 - Environ 2 des 2,9 s sont du calcul du navigateur ; poser la feuille de style de l'app en prend le plus gros morceau d'un seul tenant (0,34 s dans un profil).
 - **Pas essayé :** un vrai téléphone, un premier chargement sans rien en mémoire, un vrai réseau vers le vrai serveur.
