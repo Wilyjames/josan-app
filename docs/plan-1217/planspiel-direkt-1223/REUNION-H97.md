@@ -350,4 +350,4 @@ Edge : `ln-mail` change aussi, à poser après 150200.
 - `c4/app-css-buero-1223` @ b3fe9d72945 (PRÊT), base `c4/app-gesamt-1223` @ 83ebbf8eac0. Remplace 9dd0f065cac. Aucune clé, aucune migration, navigation intacte.
 - 23.12, C4-CSS-TOUT, lot 2 : `c4/css-tout-1223` @ 5ed679b3262 (longs noms, 768 et 1440 ; app-gesamt @ 725577be7f3 et h98 dedans ; navigation inchangée). Détail : prets/C4-CSS-TOUT.md
 ## C4-CSS-BUERO, lot 19
-- `c4/app-css-buero-1223` @ a799a2fa987 (PRÊT), base `c4/app-gesamt-1223` @ f5824bffbae. Remplace b3fe9d72945. Clé neuve éteinte `css:info_unten_1223`, aucune migration.
+- `c4/app-css-buero-1223` @ ea4f4c271bf (PRÊT), base `c4/app-gesamt-1223` @ f5824bffbae. Remplace b3fe9d72945. Clé neuve éteinte `css:info_unten_1223`, aucune migration.
