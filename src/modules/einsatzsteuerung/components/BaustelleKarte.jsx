@@ -16,7 +16,8 @@ import { kastenStand, useAbgleichStand } from "../../projektierung/abgleichStand
 import { sprungAnfordern } from "../../projektierung/sprung.js";
 import { zuSchirm } from "../../suche/ziel.js";
 import { letzterVersand } from "../planSenden.js";
-import { baustelleKarte, baustelleKarteAn } from "../baustelleKarte1223.js";
+import { baustelleKarte } from "../baustelleKarte1223.js";
+import { baustelleKarteAn } from "../baustelleSchalter1223.js";
 
 const ZUERST = 3, EINE_MINUTE = 60000;
 const katalogeLesen = async () => (await import("../../projekte/repository.js")).projekteRepository.kataloge();
