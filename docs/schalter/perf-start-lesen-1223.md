@@ -19,7 +19,9 @@
 | Einsatzleiter, AN | 90 | 3 | 3,4 Mo | 0,1 kB |
 
 Première ouverture d'un appareil nu : les documents descendent une fois en entier, avec ou sans la clé. Les répétitions qui restent suivent une écriture ou un canal qui se branche.
-Le temps n'est pas annoncé : la base du banc répond une demande à la fois, la vraie en parallèle. En prod, le poids des têtes était de 2,2 Mo le 15.11 (`kopfBasisGeraet.js`) ; pas remesuré.
+- `src/lib/einsatzWelt.js` : une carte relue au même contenu ne relance plus le calcul des semaines. À l'ouverture, la carte des confirmations (442 kB au banc) arrivait deux fois, identique. Une lecture tombée puis réussie compte toujours comme un changement.
+
+**Temps** (téléphone 360, processeur ×4, 24 passages chacun, en alternance) : les chiffres de la Lage à 22,7 s (AUS) et 22,3 s (AN), de 18 à 32 s. **Pas de gain de temps prouvé, pas de perte.** La base du banc répond une demande à la fois, la vraie en parallèle ; le volume compte surtout sur un réseau lent, pas mesuré. En prod, le poids des têtes était de 2,2 Mo le 15.11 (`kopfBasisGeraet.js`) ; pas remesuré.
 
 **Les 8 Mo de documents annoncés le 23.12 au matin étaient faux** : le monde du banc met 8 Mo de « xxxx » dans un champ qu'aucun vrai document ne porte. Le script de mesure le corrige.
 

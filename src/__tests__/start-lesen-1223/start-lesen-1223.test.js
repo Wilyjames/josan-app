@@ -2,6 +2,7 @@
 //  ① clé AUS : `dokumente_koepfe_stand_seit` part sans argument, comme hier ; clé AN : le « depuis » arrive au serveur ;
 //  ② la fenêtre partage une lecture du démarrage dont le nom ne suit pas la règle, et ne l'ouvre qu'une fois ;
 //  ③ une écriture des moteurs (tables du Zwilling) laisse le plan lu, oublie le reste ; toute autre écriture oublie tout ;
+//  ⑥ une carte relue au même contenu ne relance pas le calcul des semaines ; un vrai changement, oui ;
 //  ④ un canal temps réel qui se branche vide la fenêtre ; ⑤ après son temps, l'app lit comme hier et le client d'origine est rendu.  DONNÉES INVENTÉES.
 import { describe, it, expect, vi, beforeEach } from "vitest";
 const h = vi.hoisted(() => ({ rufe: [], antwort: null }));
@@ -11,7 +12,7 @@ import { _kopfStandVergessen } from "../../lib/dokument/kopfStand.js";
 import { perfStartLeserSetzen } from "../../lib/imLeerlauf.js";
 import { startFensterAuf, _startFensterVergessen, START_FENSTER_MS, START_LESER, START_NUR_ZWILLING, START_LESEN_SCHALTER } from "../../lib/startLesen1223.js";
 import { kanalStatusLeser, kanalRegisterLeeren } from "../../lib/kanalstatus.js";
-import { istTeamModus } from "../../lib/storage.js";
+import { istTeamModus } from "../../lib/storage.js"; import { einsatzWeltGeaendert, einsatzWeltStand, einsatzWeltWert } from "../../lib/einsatzWelt.js"; import { weltFehlerFrageSetzen } from "../../lib/weltGuete1222.js";
 vi.mock("../../lib/storage.js", async (o) => ({ ...(await o()), istTeamModus: () => true, DEMO: false, kontoAktuell: () => "konto-a", ausstehendeSchreibungen: () => [] }));
 
 const U = "https://bank.invalid/rest/v1/", J = { method: "POST", headers: { authorization: "Bearer a" } };
@@ -47,5 +48,13 @@ describe("perf:start_lesen_1223", () => {
   it("⑤ passé son temps : le client d'origine, chaque lecture repart", async () => {
     const { c, l, echt } = client(); let zu = null, ms = 0; startFensterAuf(c, { uhr: (fn, t) => { zu = fn; ms = t; } }); expect(ms).toBe(START_FENSTER_MS); expect(c.rest.fetch).not.toBe(echt);
     await plan(c); zu(); zu(); expect(c.rest.fetch).toBe(echt); await plan(c); await plan(c); expect(l).toHaveLength(3); kanalStatusLeser("app_state_rt", () => {})("SUBSCRIBED");
+  });
+  it("⑥ même contenu, objet neuf : AUS on recalcule comme hier, AN non ; un vrai changement ou une carte changée en place : toujours", () => {
+    const k = () => ({ a: { st: "bestaetigt" }, b: { st: "offen" } }), bewegt = (x) => { const v = einsatzWeltStand(); einsatzWeltGeaendert("banc:conf2", x); return einsatzWeltStand() !== v; };
+    perfStartLeserSetzen(() => false); expect([bewegt(k()), bewegt(k())]).toEqual([true, true]);
+    perfStartLeserSetzen((n) => n === START_LESEN_SCHALTER); const m = k(); expect([bewegt(k()), bewegt(k()), bewegt(m)]).toEqual([true, false, false]); expect(einsatzWeltWert("banc:conf2")).toBe(m);
+    m.a.st = "abgelehnt"; expect(bewegt(JSON.parse(JSON.stringify(m)))).toBe(true); expect(bewegt({ ...k(), c: 1 })).toBe(true); expect(bewegt(null)).toBe(true); expect(bewegt(k())).toBe(true);
+    let faellt = true; weltFehlerFrageSetzen(() => faellt); const c = (x) => { const v = einsatzWeltStand(); einsatzWeltGeaendert("tor:conf2", x); return einsatzWeltStand() !== v; }; expect([c({}), c({})]).toEqual([true, false]); faellt = false; expect([c({}), c({})]).toEqual([true, false]);   // tombée, puis vraiment lue
+    weltFehlerFrageSetzen(null); perfStartLeserSetzen(null);
   });
 });
