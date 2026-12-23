@@ -796,3 +796,26 @@ Stammdaten seules coupées, 1440, Verwaltung et Direction, `/dokumente` : « Nam
 
 ### Mitarbeiter, tête réunie 0894e3259ee, deux clés, contre 3e990376b56 (01:05) : BON
 360, six onglets : tous les boutons sont là, aucune erreur, rien ne déborde. Plan, Stunden, Team, Tank, Material : mêmes mots. Heute dit en plus « Dein Team hat dich um … vor Ort gemeldet » et la Schicht de demain.
+
+### M1, M2, M4, M5 rejoués, Z0, c4/m2-medizin-1223 @ 459495a0c19 (24.12., 00:35) : BON
+Clés de production, données inventées, filtre 672000 posé pour M1/M2.
+
+| Essai | Avant | 459495a0c19 |
+|---|---|---|
+| M1/M2, tout le monde a un document valable : lignes médicales dans la Lage, Teamleiter et Einsatzleitung | 12 | **0** |
+| M2, faux faits dans la base commune, après Verwaltung, Teamleiter, Einsatzleitung et QM | 12 | **0** |
+| M4, « Mitarbeiter nicht planbar », après Teamleiter, Einsatzleitung | 24 | **1**, le vrai |
+| M5, avec en plus la migration 20261223674000 de P1 : alertes médicales en trop | 6 | **0** ; nom lu « Pflichtuntersuchung » |
+
+- Les vrais manques restent annoncés : 24 faits médicaux vrais, publiés par la Verwaltung, et les 32 faits sur les documents ordinaires.
+- **Ordre de pose : Z0 d'abord dans l'app, puis 20261223674000.** Un onglet resté ouvert sur l'ancienne version compterait encore de travers.
+- **Anciens faux faits** : d'après Z0, ils ne partent que si le compte qui les a publiés rouvre l'app. Pas rejoué ; le nettoyage de P1 reste utile.
+- Non fait : l'enregistrement d'une Schulung ou d'un congé, à l'écran, par un profil sans le droit.
+
+### Suite de 459495a0c19 et 20261223674000 (24.12., 01:40) : BON
+- **Une Einsatzleitung ne ferme pas un vrai cas** : file remplie par Geschäftsführung et Verwaltung (161 faits, vrais manques médicaux compris) ; Teamleiter, Einsatzleitung, QM, LN-Beauftragte et Lohn l'ouvrent chacun seul : 0 fermé, 0 nouveau, 0 changé.
+- **Enregistrer sans le droit, masque posé** : Lohn, page Urlaub, « bearbeiten », « Speichern » : seul `urlaubKonto` change ; les vrais noms des types et les 31 documents restent. « Pflichtuntersuchung » n'entre jamais dans la base.
+- QM ouvre Dokumente, Schulungen, Urlaub sans aucun bouton pour écrire ; rien ne s'écrit. Teamleiter et Einsatzleitung n'ont pas d'écran pour créer une Schulung ; « Genehmigen » sur un Antrag n'a rien écrit dans state:verwaltung.
+
+### Nettoyage des faux faits, P1, 20261223675000 @ eeb0e067661 (24.12., 01:55) : PAS BON (sans effet)
+Faits publiés par l'app d'avant (bf239b6ab6f), Teamleiter seul : 15 sur le type médical d'essai, dont 9 faux. Après la migration : 0 fermé. Elle vise `pflicht_vor_einsatz` ; les faux portent `nachweis_laeuft_ab`. Aucun vrai cas fermé (manquant, expiré, non contrôlé, refusé, corbeille). Chez P1.

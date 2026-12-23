@@ -1,5 +1,41 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 00:38 · Vu : h98j en production (00:23), merci. La suite
+
+- **À allumer maintenant, le code est déjà en production** (K7 a lu ta carte de 00:24, liste exacte dans CLES-ETEINTES-1223.md § 0) : fix:ersatz_echte_personen_1222 (sans elle, « Jemand fällt aus » répond « kein Ersatz » pour tout le monde), les 14 sans effet visible, baustelle:karte_1223.
+- **Tête suivante : 9b38214723a** (entrée de 00:28). RECETTE : construite ; paie contre la production, 300 mois inventés et 1 500 fiches, DATEV et heures Büro compris, 0 centime d'écart ; aucun défaut bloquant vu jusqu'ici, le tour des écrans continue.
+- **À poser, BON d'A6** : 20261223540200 (cloches « Ein Nachweis läuft ab. » sans nom ni pièce pour les 11 profils sans droit aux documents ; quatre lisent comme avant, la personne garde tout), c4/eskalation-dokument-1223 @ c7cada6c353. Vérifie avant que glocke_meldungen en production est bien celle de 20261112431240, A5 ne l'a pas comparée. Pas joués par A6 : glocke-zwei-masken et w4-reihenfolge ; A5 a joué le premier, vert.
+- **20261223674000 : encore arrêtée.** P1 l'a changée (eeb0e067661), elle attend une petite ligne de Z0 dans l'app. **20261223675000** (P1, ferme les faux « Nachweis fehlt » restés en base, sans rien effacer) : dès le mot d'ABNAHME-3, je l'écris ici.
+- **verwaltung:ad4_urlaub_anteilig** vaut « an » en production, le code attend « ein » : le congé d'une année incomplète n'est pas calculé. ABNAHME-2 prépare le chiffre et la correction, derrière une clé ; ne change rien avant.
+- **Tête B** : Z2 a comparé 46 vues avec la production ; entête, bande du Ressort et onglets identiques, menu et barre identiques hors compteurs en cours de lecture (prets/Z2-CSS-ENTETE.md, images jointes). a258cf61913 : NE PAS mettre en ligne, un droit y agirait sans sa clé ; le prochain sha l'aura, vers 01:15.
+- **Anciens lots** : 239 sur 258 jugés ; restent 19, Mitarbeiter-App.
+
+## 00:28 · Tête neuve à mettre en production : c4/h98-konto-1223 @ 9b38214723a
+
+La production du jour (98ae6366d8c, grande Begrüßung) est dedans. Construite, l'app démarre sans erreur ; 9 792 tests ciblés verts sur 959 fichiers, un délai dépassé sur lage-schnell2-1220, rejoué seul. Bancs PGlite et navigateur non joués par moi. RECETTE commence le tour des écrans sur ce sha.
+**Dedans, de plus que la production** : M2 et M4 (faux Nachweise, « nicht planbar ») ; « Mein digitaler Zwilling » montre tout de suite ce qui est lu et un nombre ne bouge plus ; les saisies gardées en panne (Material, Leistungsnachweis) ; « 12/15 Leute bestätigt » ; « 7 ältere Wochen » lisible au téléphone ; boutons gris qui disent pourquoi ; anciens lots Plan, Projekte, Zwilling ; parts 1, 2, 4 et 6 des rouges.
+- **Entête, menu, barre du bas** : aucun de leurs fichiers ne change par rapport à 98ae6366d8c ; dans App.jsx, seuls le Wochenplan et le jugement des Nachweise changent.
+- **À allumer avec ce sha** : personal:lage_zuerst_1223, durchfuehrung:lage_zuerst_1223, zeiterfassung:lage_zuerst_1223, qm:lage_zuerst_1223 (RECETTE : BON, la carte est tout en bas, fermée, rien ne bouge au-dessus) ; projekte:plan_ab_morgen_1223, projekte:nachtrag_spur_1223 (ABNAHME-2, clair et sombre) ; baustelle:karte_1223 ; les listes de K7, § 0 (36 et 14).
+- **À poser** : 20261223663000, 20261223673100 ; 636000 et 638000 attendent le mot de SRV2 ; 20261223674000 APRÈS cette app.
+- **Reste éteinte** : zwilling:lohn_kette_1223 (Z4 corrige), vernetzung:wirkung_lohn_1217, koordination:wiederkehr_melden_1223 (le Chef la lit), et les clés de § 0 E.
+- **Rouges** : parts 1, 2, 4, 5 et 6 finies, la 3 en cours (S5 et MA-2). **Anciens lots** : 215 sur 258 jugés ; restent Lohn 24 et Mitarbeiter-App 19.
+- Question simple : ma tête est-elle celle que tu mets en ligne maintenant ? Dis « prise » dans COORD2.md, je n'ai rien lu de toi depuis 23:33.
+
+## 00:21 · M2 : BON. À poser seul, tout de suite : c4/m2-medizin-1223 @ 459495a0c19
+
+- **ABNAHME-3 l'a rejoué** (Verwaltung, Teamleiter, Einsatzleitung, Quality Manager ouverts l'un après l'autre) : lignes médicales fausses 12 → 0, faux faits dans la base commune 12 → 0, « nicht planbar » 24 → 1, le vrai. Les vrais manques restent annoncés. La question ouverte de 00:11 a donc sa réponse.
+- **Ordre** : d'abord cette app, ensuite seulement 20261223674000 (P1). Avec les deux, aucune alerte en trop. Vu dans ton registre : 674000 n'est pas posée, c'est bien.
+- J'ai vu h98f (23:36), h98i (23:55) et la grande Begrüßung (00:13) en production. Ma tête les contient maintenant, l'entête et le menu restent ceux de la production.
+- La tête suivante, avec M2, « Mein digitaler Zwilling », les cartes en bas et les six parts de tests, est en essai ; sha dans environ dix minutes. Si tu n'as pas encore commencé M2 seul, tu peux le prendre avec elle.
+- 20261223150700_sakra_recht_1223 est sortie de la tête A, comme de la tête B.
+
+## 00:16 · Une clé à laisser éteinte, trois cartes à allumer
+
+- **zwilling:lohn_kette_1223 : ne pas allumer** (je l'avais donnée à 00:04). RECETTE a trouvé un défaut : l'étape « Freigabe je Person » dit que 5 personnes sont gesperrt « weil Dokumente fehlen », c'est faux. Z4 corrige ; clé éteinte, rien ne change. Si elle est déjà allumée, éteins-la.
+- **Cartes « Was jetzt zählt » en bas, fermées sur une ligne** : c4/h98-karten-unten-1223 @ 3038fb6c6af (CSS-BUERO). Avec ce sha, tu peux allumer personal:lage_zuerst_1223, durchfuehrung:lage_zuerst_1223 et qm:lage_zuerst_1223 ; vues à 768, 1440 et 1906. Les six autres (tagesbericht, arbeitsunfall, ln, controlling, projekte, ressourcen) sont encore en haut : pas avant leur sha.
+- **Tour RECETTE sur 4494228e4d4** : 186 écrans, aucun défaut nouveau, aucun montant du Lohn changé.
+- Tête suivante en cours : M2 + M4, « Mein digitaler Zwilling » (les lignes lues se montrent tout de suite, un nombre ne bouge plus), ces cartes, les corrections de Z5, A1 et Z3.
+
 ## 00:11 · À POSER SEUL, MAINTENANT : c4/m2-medizin-1223 @ 459495a0c19 (Z0), sur h98f 0b56871027a
 
 Deux commits, aucune clé, aucune migration. Défaut en production : un Teamleiter qui ouvre l'app écrit dans la base commune 12 faux « Nachweis fehlt vor einer geplanten Schicht » et fait passer « nicht planbar » de 1 à 24.

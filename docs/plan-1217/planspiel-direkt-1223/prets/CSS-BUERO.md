@@ -1,5 +1,24 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
+## PRÊT, lot 23 (les cartes des clés tout en bas, ordre du Chef de 23:05) : `c4/h98-karten-unten-1223` @ f93b62e2b54
+Base : `c4/h98-konto-1223` @ 9b38214723a, réunie. Aucune clé neuve, aucune migration, aucun calcul touché.
+
+Une seule pièce, `src/modules/gemeinsam/GanzUnten.jsx` : la carte est après tout le reste, même après « Josan denkt mit », fermée sur une ligne ; un clic l'ouvre. Clé éteinte : la page d'aujourd'hui.
+
+| Clé | Ce qui est en bas | Ce qui revient ou reste comme aujourd'hui |
+|---|---|---|
+| `personal:` | Dokumente, Medizinisch, Schulungen, PSA, Urlaub, Abwesenheiten, Stammdaten, System-Health | tout le reste |
+| `durchfuehrung:`, `zeiterfassung:`, `tagesbericht:`, `arbeitsunfall:`, `ln:` | leur carte | tout le reste |
+| `qm:` | « Läuft alles so, wie es soll? », aussi dans « Mein digitaler Zwilling » du QM | les nombres du haut, les phases, les espaces, la bande du Zwilling, « Was jetzt bei dir liegt » |
+| `controlling:` | la carte, et les phrases de Kosten-Inventar et Kosten-Zuordnung | « Wirtschafts-Alarme » et toutes les tuiles |
+| `projekte:` | « Lage der Projekte », « Lage der Projektierung » | la carte du Zwilling et « Heute zu tun » |
+| `ressourcen:` | la version riche de chaque carte du Zwilling, l'état des voitures, la liste par personne sans Unterkunft | les cartes du Zwilling, les cartes des voitures, les listes |
+
+**Reste sur place** : avec `projekte:`, une phrase d'aide dans la fiche d'un Leistungsnachweis sans heures (« Dieser Nachweis nennt keine Stunden … »). Ce n'est pas une carte de la page.
+**Vu à l'écran**, clés allumées : à 1440 toutes ces cartes, sauf Zeiterfassung (même pièce que Durchführung) ; à 768 et 1906 Durchführung, Abwesenheiten, QM-Übersicht, Personal et System-Health ; à 390 Durchführung, Projekte et Unterkunft. Le sombre n'a pas été vu : mon essai était resté en clair.
+**Tests** : 761 fichiers, 10 572 verts, 4 rouges, les mêmes sur 9b38214723a : `gesten-und-lesungen` (A7), `regles-ecran-app-1219`, `train11`, `band-handeln-1213`. **Pas joué** : la suite entière, `scripts/planspiel-direkt-1223/qm-gesten.mjs` (il doit maintenant ouvrir la carte d'abord).
+Images : `bilder-css-buero/karten-unten-1.jpg`, `karten-unten-2.jpg` (monde inventé).
+
 ## PRÊT, lot 22 (ce qui saute encore au chargement) : `c4/app-css-buero-1223` @ b9c19b9046b (contient les lots 1 à 21)
 Base : `c4/next-tout-1223` @ f21b0020aca. Aucune clé de plus, aucune migration, aucun calcul touché. Tous les écrans du bureau de la Geschäftsführung mesurés (66), scène pleine, à 768, 1440 et 1906, `css:info_unten_1223` éteinte.
 

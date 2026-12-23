@@ -57,3 +57,4 @@ Clé du lot : `josan:zwilling_eins_1223` (AUS = hier). Base lue : `c8df5beecde`.
 | Année, semaine et date dans le calendrier de la page | `c4/s2-kalender-1223`, `test-55-kalender` |
 | Cartes courtes : l’essentiel et un bouton en haut, le reste fermé | `c4/s2-karte-1223`, `test-56-karte-kurz` |
 | « Der Zwilling » : chaque cas nomme son profil ; Tankbeleg bien rangé ; une seule question pour le Wochenkontingent ; Vertretung couverte muette | `c4/s2-zwilling-zustaendig-1223`, `c4/s2-tankbeleg-1223`, `20261223307000`, `motor-zustaendig-1223`, `kontingent-alle-1223`, `vertretung-gedeckt-pglite`, `test-57-tankbeleg` |
+| Panneaux et fenêtres du Leitwerk courts au téléphone | `c4/s2-tafeln-1223`, `test-58-kurz` |

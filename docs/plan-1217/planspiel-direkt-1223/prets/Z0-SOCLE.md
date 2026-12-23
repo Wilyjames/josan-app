@@ -249,3 +249,14 @@ Contient `c4/h98-konto-1223` @ f69f3b499a4 et A2 c6ba7a3a31e (semaines groupées
 
 ## Remplacé par 8f32a15a38c159c4776ab32bdfcf1d20eaccfbd6 (même branche)
 Contient h98-konto @ f9fe83f0c0d. En plus : droit médical lu à un seul endroit (banc w4 vert) ; « dran » dit la même personne que « Zuständig ist ». Tests larges : 6955 verts, les 6 mêmes rouges que la base. Banc dans l'app : fait sur 53acefb20d0, pas refait ici.
+
+## M2 + M4 seuls, pour la production : 459495a0c19a8b465eb150264a458f7eb96005db (branche `c4/m2-medizin-1223`, sur 0b56871027a)
+- **Règle** : sans `dokumente.medizinisch.select`, un type médical (ou sans Kategorie) n'est pas jugé sur ce poste : ni ligne, ni compte, ni démarche, ni fait. « Nicht planbar » n'est mesuré que si le serveur a répondu pour tous.
+- **Banc, clés de production H96, documents médicaux valables** : Teamleiter avant 12 lignes, 12 faux faits, « nicht planbar » 24 ; après 0, 0 et 1. Un vrai manque publié par la Verwaltung reste ouvert après l'Einsatzleitung et le Teamleiter.
+- **Anciens faux faits** : la Verwaltung seule ne les ferme pas ; un compte qui les a publiés les retire en rouvrant l'app corrigée. Le nettoyage de P1 se joue APRÈS la pose de l'app.
+- **Tests** : 11286 verts, 28 rouges, les 28 aussi rouges sur 0b56871027a. L'essai ④ de SRV2 (0d7ea6224ee) échoue parfois, aussi sur sa propre branche : il dépend de quelques millisecondes.
+
+## La suite : 813a37622a9259f3676f2a35c97aa41da9c93860 (branche `c4/h98-zeile-1223`)
+Contient M2 + M4 et h98-konto @ 951edcbcf66. En plus : pastille « Koordination » qui suit l'état commun ; « Führerschein ungültig · zu erledigen bis 04.01. » ; « Fehlende Rechnungen, nicht gelesen » dans « Nach Thema » ; un poste qui ne lit pas le médical ne note pas le catalogue des types.
+- **Tests** : 3797 verts, 3 rouges et un fichier qui ne se charge pas, tous aussi rouges sur h98-konto ; ensuite, zwillingNeu 432 verts et le paquet de Nachweise 52 verts.
+- **Pas fait** : suite entière, Safari, vrai téléphone, vraie base.

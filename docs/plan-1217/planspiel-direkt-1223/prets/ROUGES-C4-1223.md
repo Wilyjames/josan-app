@@ -94,3 +94,51 @@ Les trois « corrigé dans… » et `t40` : vus verts en réunissant app-gardes,
 | `leser-anker-poser` (1) | artefact pas régénéré ; bouge à chaque réunion | régénéré, **à refaire après la dernière réunion** |
 | `chiffres-lage-1215` (4), `zahlen-1215` (6), `netz-t11-1204-aus`, `profil-verteilung-1207-aus` (2), `zwilling-katalog-1204-aus`, `hint-err-warn-paie` (2), `leitstand-ergaenzungen-1218`, `rueckkehr-1219`, `krise-selbst-1217`, `agenten-szenario-doppelrolle` | déjà réglés dans la tête 4494228e4d4 | leur version gardée |
 | `parcours-015-1111/garde-p015` (1) | la machine, pas l'app : vert sous `scripts/profils-1111/lanceur-sur.sh` | rien à corriger |
+
+## MA-2, part 6/6 sur 425c6f4b61d : `c4/rouges-6-1223` @ 999dee351f1 (réunie avec h98-konto 951edcbcf66)
+**Trouvés 28 fichiers · réparés 28 · restants 0.** Rejoués sur cette tête avec leurs voisins : 47 fichiers, 537 tests, tous verts.
+Réserve hors ligne du téléphone, mesurée sur un vrai build de cette tête : 39 fichiers, 5,56 Mo compressés, aucun paquet du bureau. Une seule façon de faire : celle d'A4.
+
+1856 fichiers joués en huit morceaux (heure de Berlin) : 16 818 verts, 31 rouges, 32 sautés ; 28 fichiers à corriger. Navigateur : `PLAYWRIGHT_BROWSERS_PATH` vers le Chromium de la machine. La part entière n'a pas été rejouée sur la nouvelle tête.
+
+| Banc | Cause | État |
+|---|---|---|
+| `start-ma-leicht` | **défaut de l'app** : la réserve hors ligne du téléphone prenait deux gros morceaux du bureau (7,7 → 5,55 Mo) | corrigé ; même ligne que A4, une seule gardée |
+| `audit-knopf-ohne-grund` (hors part) | **défaut de l'app** : dix boutons gris sans dire pourquoi (Anträge, Führerschein, Ersatz, Lage, Projekt, Adressen ×2, Standardwerte, Los, Bestätigung), puis ceux de la Plansperre et du Lohn-Monat | corrigé, chacun dit sa raison |
+| `m4-rejeu-des-presumes`, `banc-spielen` (hors part) | **défaut de l'app** : la reprise des réglages (`backendFlag.js`) lisait `window` sans vérifier ; erreur hors des essais | corrigé |
+| `ecrans-echt-1218`, `lot5-bas-du-fichier` | textes figés de Leitstand et du menu | version de la tête reprise |
+| `reiter-ohne-emoji-1222` | garde : les imports ajoutés à App.jsx pas nommés | version de la tête reprise |
+| `agenten-fix-a9-ronde8` | texte figé : les deux boutons ont maintenant un nom lu à voix haute | version de la tête reprise |
+| `kacheln-1214-chromium` (4) | texte figé : LAGE KLAR (d898b1f2907) n'écrit plus « Nichts zu öffnen » sur la tuile ; la raison reste au survol | corrigé |
+| `p72-d1-20` ④ | le banc jouait la journée sans réglages lus ; une cloche attend alors dans la file de l'appareil (bc3e603810f) | corrigé, réglages posés |
+| `p057-lohn-kommunikation` ③ | la permission des notifications dépendait de la version de Chromium | corrigé, posée dans le banc |
+| `uebersicht-ecrit-sans-garde` ③, `schirme-nach-abbildung`, `f10g-pendeln-wort`, `vt10f-g8`, `zwilling-signal-regler-1204` | textes figés ; l'app fait la même chose | corrigés |
+| `importe-aufgeloest` | un fichier n'existe qu'après le build (`bueroTeile.gebaut.js`) | corrigé, exception nommée |
+| `wochen-vorrat` ⑤ | délai dépassé : l'aide relisait App.jsx une fois par couche | corrigé : 25 s → 2 s |
+| `c8-kaskade-im-gate-sweep` ③ | délai de 20 s trop court pour le balayage entier | délai de 120 s |
+| `kontrollen` ①⑦, `invarianten-register`, `recette60/pruefen`, `luecken-v8`, `ablaeufe-v2-1216`, `d1-dissection`, `d2-banc` | relevés de lignes périmés | refaits ; les fichiers neufs ont été lus en entier (hors paie). **À refaire si la tête bouge encore** |
+| `k713-1215`, `n91`, `sim5-t5` | déjà donnés | verts avec la tête |
+| `faden-360-im-browser`, `univers-capture-1220` | le navigateur demandé n'est pas sur la machine | verts avec `PLAYWRIGHT_BROWSERS_PATH` |
+| `verw-c-sondes.rouge` (hors part) | rouge voulu : demande son lanceur | rien à corriger |
+
+Vus rouges sur ma branche, corrigés ailleurs : `ma-optionen-1219` (rouges-1, rouges-5), `d5-abdeckung` et `katalog-banc` (rouges-4). `dlohn-banc` : le relevé de paie a deux lignes de retard sur `lohn/abzugSperre.js` ; je n'y ai pas touché.
+À la fin de la réunion, dans l'ordre : `d1-registre.mjs`, `d1-nachlesen.mjs` (0 manque), `rassembler.mjs`, `recalage-par-motif.mjs --ecrire`, `kontrollen.mjs`, puis le catalogue.
+
+## Part 3/6 (CSS-BUERO, puis S5) : `c4/rouges-3-1223` @ 714847c598d, h98-konto 9b38214723a réuni
+Morceaux 17 à 24 sur 48, joués par S5 sur un arbre d'essai (h98-konto 4494228e4d4 + rouges 1 à 4) : **16 914 tests, 16 880 verts, 5 rouges, 29 sautés**, et un fichier qui ne démarrait pas. 5 fichiers rouges en tout, corrigés. Ce compte n'inclut pas les cinq bancs déjà réparés par CSS-BUERO. La part entière n'a pas été rejouée sur la tête finale.
+- `css-has-eben` (1) : **vrai défaut**, une règle `:has()` chère dans ma-shell.css faisait recalculer toute la page du Mitarbeiter ; réécrite, mêmes largeurs à 360, 768, 1440. Et « @supports » n'est pas une règle : version de P1.
+- `regles-ecran-app-1219` (1) : **vrai écart**, 2px dans zwillingNeu/kern/stil.css ; mis en rem. Venu avec la tête : le « h » d'un tracé SVG dans LageGruss.jsx était pris pour une heure ; le banc sait maintenant faire la différence.
+- `p095-f1-au-fehlt-entsperrt` (ne démarrait pas) : ouvrir l'AU ferme aussi sa cloche ; le banc le vérifie.
+- `cycles-scenes-1219` (2) : version de P1 reprise. `praefixliste` (1) : version de MA-2 reprise.
+- Reste de la part 1 : `blatt-layout` et `ouverture` : deux corrections du mot « Leitwerk » se contredisaient ; 84fbe525a86 n'en garde qu'une.
+
+## Part 3/6 (CSS-BUERO), arrêtée sur ordre : `c4/rouges-3-1223` @ 89d75ee0f87
+Joués : les morceaux 17, 18 et 19 sur 48 (696 fichiers), 5 rouges, tous des bancs dépassés, corrigés. **Pas joués : 20 à 24 sur 48.**
+
+| Banc | Cause | État |
+|---|---|---|
+| `css-start-schirme-1222` | lisait la valeur d'un attribut (« auditmappe.laedt ») comme une classe | corrigé |
+| `francais-sichtbar` | trois lignes connues ont changé d'un mot ; liste refaite par son outil, 3910 → 3897 | corrigé |
+| `keine-quelle-1221` | trois lignes de LAGE KLAR (d898b1f2907) pas reconnues | corrigé |
+| `autopilot-1214-interface` | cherchait `konfigSetzen` à un numéro de ligne fixe | corrigé |
+| `audit-1011-m11-ocr-dev` | `maVorrat()` prend une liste depuis 26548733537 | corrigé |
