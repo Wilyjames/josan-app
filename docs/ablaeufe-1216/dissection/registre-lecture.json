@@ -1062,12 +1062,12 @@
    ]
   },
   "src/modules/ln/components/LnStrukturSicht.jsx": {
-   "lignes": 222,
+   "lignes": 223,
    "tranches": [
     [
      1,
-     222,
-     "Les quatre sous-onglets de ln:struktur_1203 (pruefen, fehlend, re, entscheidungen) : range les MÊMES cartes (karte/boxKarte de la vue) — file « Zu prüfen » par Baustelle → jour (zuPruefenFile), envois MA, retours signés, Eingang du Postfach replié et lu à l'ouverture, Klärungen tardives, « Womit anfangen » ; « Fehlend » : boxes sans LN avec jours en puces et bouton « Fehlende anmahnen » (onAnmahnen, grisé sans droit) ; « RE setzen » ; « Entscheidungen » ; ErledigtHuelle pour ce qui est réglé ; KontaktZu. Aucune écriture propre ; « jamais Nichts zu prüfen » tant que le Postfach n'est pas lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     223,
+     "Les quatre sous-onglets de ln:struktur_1203 (pruefen, fehlend, re, entscheidungen) : range les MÊMES cartes (karte/boxKarte de la vue) — file « Zu prüfen » par Baustelle → jour (zuPruefenFile), envois MA, retours signés, Eingang du Postfach replié et lu à l'ouverture, Klärungen tardives, « Womit anfangen » ; « Fehlend » : boxes sans LN avec jours en puces et bouton « Fehlende anmahnen » (onAnmahnen, grisé sans droit) ; « RE setzen » ; « Entscheidungen » ; ErledigtHuelle pour ce qui est réglé ; KontaktZu. Aucune écriture propre ; « jamais Nichts zu prüfen » tant que le Postfach n'est pas lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Relu 23.12 : LnLage au-dessus de la liste sous ln:lage_zuerst_1223 ; aucune écriture."
     ]
    ]
   },
@@ -3927,12 +3927,12 @@
    ]
   },
   "src/modules/projekte/vertragsdaten.js": {
-   "lignes": 101,
+   "lignes": 102,
    "tranches": [
     [
      1,
-     101,
-     "Neuf, lu en entier le 23.12 : art (4 valeurs) et priorité (1 à 99) du contrat, une ligne par projet dans projekt_auftrag ; vide = « nicht hinterlegt » ; valeur hors concept refusée ici et en base ; refus traduits, ne lève jamais ; une écriture (upsert, l.97)."
+     102,
+     "Neuf, lu en entier le 23.12 : art (4 valeurs) et priorité (1 à 99) du contrat, une ligne par projet dans projekt_auftrag ; vide = « nicht hinterlegt » ; valeur hors concept refusée ici et en base ; refus traduits, ne lève jamais ; une écriture (upsert, l.97). · Relu 23.12 : après l'enregistrement, pontEnde annonce la fin de « Projekt aufsetzen » (l'id du projet seulement ; clé éteinte : rien)."
     ]
    ]
   },
@@ -8803,6 +8803,36 @@
      1,
      42,
      "Lu en entier le 23.12 : pur. nachWochen garde une ligne par Kasten pour cette semaine et la précédente, réunit les plus anciennes par Baustelle (celles d'avant le 01.11 à part) ; zaehlt garde le nombre de Kästen. Identifiant réduit aux signes que le serveur accepte ; sans jour lisible la ligne reste seule. wocheKurz lit le début de la phrase."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnLage.jsx": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ln/lnLage1223.js": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     68,
+     "Lu en entier le 23.12 : pur : range la semaine déjà lue par cause (fehlt par Sakra, abgelehnt, à décider, Eingang sans jour, RE-Haken manquant) ; heures du plan, illisibles = null ; liste pas lue = null ; Postfach pas lu : dit."
+    ]
+   ]
+  },
+  "src/modules/ln/lnTage1223.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Lu en entier le 23.12 : pur : les jours sans LN de la Wochenbilanz comptés par lnStandVon et dits par la phrase de lnZahlen1223."
     ]
    ]
   }

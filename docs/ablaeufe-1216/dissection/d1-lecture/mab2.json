@@ -211,7 +211,7 @@
     [
      1,
      61,
-     "Fahrgemeinschaft dans la carte de Schicht (profil mitarbeiter / fahrgemeinschaft) : lit fahrgemeinschaftenRepository.liste, fgDerSchicht ; boutons « Ich komme » → ÉCRITURE empfangBestaetigen l.27 (anti double tap KOMMEN_LAEUFT), « Kann nicht mitfahren » → frage avec motif obligatoire puis mitfahrtAbsagen l.36, « Problem » → fgProblemRepository.melden(typ sonstiges) l.44 ; en nurLesen boutons grisés + toast MA_ANSICHT_SPERRWORT (garde locale l.23-24). Toutes les écritures citées dans D1. absagen/problem n'ont pas de garde anti double tap (deux frage successives possibles mais modales)."
+     "Fahrgemeinschaft dans la carte de Schicht (profil mitarbeiter / fahrgemeinschaft) : lit fahrgemeinschaftenRepository.liste, fgDerSchicht ; boutons « Ich komme » → ÉCRITURE empfangBestaetigen l.27 (anti double tap KOMMEN_LAEUFT), « Kann nicht mitfahren » → frage avec motif obligatoire puis mitfahrtAbsagen l.36, « Problem » → fgProblemRepository.melden(typ sonstiges) l.44 ; en nurLesen boutons grisés + toast MA_ANSICHT_SPERRWORT (garde locale l.23-24). Toutes les écritures citées dans D1. absagen/problem n'ont pas de garde anti double tap (deux frage successives possibles mais modales). · Nachgelesen 23.12 (Diff seit 425c6f4b61d): la date de la Fahrgemeinschaft s'écrit à l'allemande dans les phrases (tagDe). Texte seul."
     ]
    ],
    "lignes": 61

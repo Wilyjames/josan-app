@@ -297,12 +297,12 @@
    ]
   },
   "src/modules/durchfuehrung/lageZuerst.js": {
-   "lignes": 130,
+   "lignes": 131,
    "tranches": [
     [
      1,
-     130,
-     "Neuf, lu en entier le 23.12 : clé durchfuehrung:lage_zuerst_1223 (AUS) : range chaque Einsatz ouvert dans une seule cause, nomme la suite pour la paie sans rien calculer en euros ; un mois clos ne va jamais dans le geste en lot ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     131,
+     "Neuf, lu en entier le 23.12 : clé durchfuehrung:lage_zuerst_1223 (AUS) : range chaque Einsatz ouvert dans une seule cause, nomme la suite pour la paie sans rien calculer en euros ; un mois clos ne va jamais dans le geste en lot ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): les heures doublées avec Krank ne comptent que les Schichten confirmées ; singulier et pluriel accordés. Pur."
     ]
    ]
   },
@@ -493,6 +493,16 @@
      1,
      62,
      "Neu, gelesen 23.12 : « Mein digitaler Zwilling » fermé sans geste ramène à l'écran d'origine, à la même hauteur ; un geste marque l'entrée de Heute pour que le Retour la passe ; standHalten et standWieder gardent la semaine et la conversation en mémoire de page (3 s après le retour) ; zielMerken : une cible s'ouvre une fois. Historique du navigateur et mémoire seulement : rien au serveur, rien au magasin."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/components/KannNichtMarke1223.jsx": {
+   "lignes": 13,
+   "tranches": [
+    [
+     1,
+     13,
+     "Neu, gelesen 23.12 : planung:absage_im_plan_1223 (AUS : rien) : la case du Wochenplan dit « kann nicht » avec l'heure du message, l'icône seule sur la carte ; le motif n'y est pas montré. Affichage seul, aucune écriture."
     ]
    ]
   }

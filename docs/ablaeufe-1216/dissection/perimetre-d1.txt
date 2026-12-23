@@ -57,6 +57,7 @@ src/modules/bestaetigung/components/AblehnungKorrigieren.jsx
 src/modules/bestaetigung/components/BestaetigungsStand.jsx
 src/modules/bestaetigung/components/ErinnerungVermerk.jsx
 src/modules/bestaetigung/components/GanzeWocheLeiste.jsx
+src/modules/bestaetigung/components/KannNichtMarke1223.jsx
 src/modules/bestaetigung/components/RueckzugHinweis.jsx
 src/modules/bestaetigung/components/SchichtBestaetigung.jsx
 src/modules/bestaetigung/components/UnbestaetigtBoard.jsx
@@ -154,7 +155,6 @@ src/modules/dispoteam/komm/kommAudio.js
 src/modules/dispoteam/komm/kommIcons.js
 src/modules/dispoteam/komm/kommMenue.js
 src/modules/dispoteam/komm/kommNachStunden.js
-src/modules/dispoteam/komm/kommReiter1223.js
 src/modules/dispoteam/komm/kommRubriken.js
 src/modules/dispoteam/komm/kommTeile.jsx
 src/modules/dispoteam/komm/langDruck.js
