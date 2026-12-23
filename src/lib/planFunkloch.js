@@ -143,3 +143,13 @@ export async function mitFunkloch(tag, wert, schreiben, { sagen = null, beginnt 
     }
   } finally { const h = gehalten.get(t); if (h) { gehalten.delete(t); if (!behalten) vergessen(h.fach); } }
 }
+
+/** A1 23.12 : les cases que `meins` avait changées, chacune avec la valeur enregistrée (planAbgelehntZurueck.js). */
+export function funklochStellen(gespeichert, meins) {
+  const w = (o, p) => p.split(".").reduce((x, t) => (x == null ? x : x[t]), o);
+  return liste(planZusammenfuehren(meins, gespeichert, meins).uebernommen.map((p) => (p.startsWith("blocks.+") ? "Kasten" : `${stelle(gespeichert, p)}: ${wert(w(gespeichert, p))} statt ${wert(w(meins, p))}`)));
+}
+/** A1 23.12 : un conflit resté sans choix quand la page s'est fermée, ou dont la place n'existe plus. */
+export function konfliktOhneWahlText(woche, konflikte) {
+  return `Noch jemand hat dieselbe Stelle geändert, und die Auswahl blieb offen. ${liste(konflikte.map((k) => `${k.anker && k.anker.name ? [k.anker.name, TAGE[konfliktOrt(k.pfad).d]].filter(Boolean).join(", ") : stelle(woche, k.pfad)}: deine Eingabe ${wert(k.meins)} wurde nicht übernommen, gespeichert ist ${wert(k.server)}`))}. Bitte im Wochenplan prüfen.`;
+}
