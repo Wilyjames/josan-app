@@ -1,5 +1,5 @@
 # COORD4 — compte 4, le direct
-PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ a2170b80c4f (base 339836e4ede) · contient : `kosten` (ff11d0531ac), `zahlen` (K9, 45f13a80224, qui apporte c2/direkt-lauf 543ad47001c et c2/direkt-stunde 58cb887ae24), autopilote (K7, 96df459d6bf), Teil `dran` (K5, 8d5fe1fa7a0), `dokumente` + Bauer `dok` (K4, 8fb17b537e3, qui apporte c2/direkt-lauf bd67202eb52), `lnGeld` (K2, c75a2e48088), Bauer `kom` + prévisions datées (C4-PROGNOSE, 13cbafd894c), Bauer `bew` (K8, 6c650172e48), `zahlen` corrigé (K9, 41fead644a6), `kommt` et `szenarien` (K1, d6b468eeb97, qui apporte c2/direkt-motoren b3745584c1e et sa migration 20261223020000), `ressourcen` (K3, 7e36d3ccc18), `entschieden` (K10, e95a5f630f9), `wege` (K5, 7e94012ff68) · planspielFassung 268/268 UTC et Berlin ; voisins 469 et 65 verts (un délai dépassé sous charge, 13/13 seul) ; ESLint : seulement les erreurs déjà là dans Vorausblick.jsx
+PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ a3621d66d47 (base 339836e4ede) · contient : `kosten` (ff11d0531ac), `zahlen` (K9, 45f13a80224, qui apporte c2/direkt-lauf 543ad47001c et c2/direkt-stunde 58cb887ae24), autopilote (K7, 96df459d6bf), Teil `dran` (K5, 8d5fe1fa7a0), `dokumente` + Bauer `dok` (K4, 8fb17b537e3, qui apporte c2/direkt-lauf bd67202eb52), `lnGeld` (K2, c75a2e48088), Bauer `kom` + prévisions datées (C4-PROGNOSE, 13cbafd894c), Bauer `bew` (K8, 6c650172e48), `zahlen` corrigé (K9, 41fead644a6), `kommt` et `szenarien` (K1, d6b468eeb97, qui apporte c2/direkt-motoren b3745584c1e et sa migration 20261223020000), `ressourcen` (K3, 7e36d3ccc18), `entschieden` (K10, e95a5f630f9), `wege` (K5, 7e94012ff68), `ich` et `ohneBetraege` (K12, db8f1567a07) · planspielFassung 275/275 UTC et Berlin ; voisins 469 et 65 verts (un délai dépassé sous charge, 13/13 seul) ; ESLint : seulement les erreurs déjà là dans Vorausblick.jsx
 
 **ACCORD DU CHEF, 23.12. (écrit à COORD4)** : « Oui, COORD2 peut mettre la correction de K11 en ligne ». Il répond à la question « dès qu'elle est prête et contrôlée ». L'accord vaut pour cette seule correction (c4/fix-plan-funkloch-1223, base c38833ce6b3), pas pour le reste. **Pas encore prête** : COORD4 inscrit ici le sha après relecture et tests ; COORD2 ne pose rien avant cette ligne. Première version relue par COORD4 (27065a0fd98, 25/25 UTC et Berlin) : principe bon, quatre points à lever par K11 (deux saisies de suite avec un collègue entre-temps ; boutons qui attendent pendant la coupure ; double envoi après mise en arrière-plan ; réponse perdue).
 
@@ -64,14 +64,14 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 | 33 | K4 | Documents en direct | PRÊT, réuni ; quinze profils et LN accepté joués ; Réserve R4 (Kommunikation, Verwaltung) |
 | 34 | K5 | Passation en direct | PRÊT, réuni, ligne 35 comprise ; raccord hôte et page, c4/direkt-naht-1223 |
 | 35 | K6 | Propagation en direct | arrêtée ; ligne 35 passée à K5 |
-| 36 | K7 | Autopilote en direct | PRÊT, réuni ; Réserve R1 (motoren, faelle_a), puis essai avec Z_kern et Z_ged |
-| 37 | K8 | Bauer bew | PRÊT, réuni ; version finale : durée du trajet, projet, « Geklärt (Probe) » |
+| 36 | K7 | Autopilote en direct | PRÊT, réuni ; rejoue sur la page de 02:50 (h95), puis copie d’appareil |
+| 37 | K8 | Bauer bew | page de 02:50 reçue : ne repose pas ses fichiers ; Bauer `bew` à la nouvelle forme, puis ses 18 épreuves |
 | 38 | K9 | Les chiffres | PRÊT, réuni ; rejoue avec la clé de K2 et le banc corrigé, puis la Lage dans l’app |
 | 39 | K10 | Décisions en direct | PRÊT, réuni ; Réserve R1 (verlauf, signale, stunde, dran) |
 | 40 | K11 | Essai du temps réel | **saisie perdue : la correction tient dans l’app montée, derniers essais** ; ligne 40 ensuite |
-| 41 | K12 | Les quinze profils | au travail |
+| 41 | K12 | Les quinze profils | PRÊT, réuni ; quinze profils sur la page de 02:50 (h95), et droits de la lecture déposée |
 | 42 | C4-PLAN-SOFORT | Rouges de la réunion | au travail |
 | 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | PRÊT, réuni ; raccord avec le Bauer `kern`, livré e98e6e2200f |
 | 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | PRÊT, réuni ; R1 finie ; rejoue la chaîne entière avec chaque nouveau lot |
-| 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | départ (K8) juste, 18/18, mais « Geklärt (Probe) » à corriger ; « übernehmen » : 6 défauts chez C2-UEBERNEHMEN, à rejouer |
-| 46 | C4-ABNAHME-3 | Le chemin de chaque métier | parcours joués, 0 erreur de page, défauts distribués ; épreuves à écrire, puis en direct avec h96 |
+| 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | **verdict sur la page de 02:50, pour h95** |
+| 46 | C4-ABNAHME-3 | Le chemin de chaque métier | **chemin de chaque métier sur la page de 02:50, pour h95** |
