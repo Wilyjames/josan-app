@@ -293,7 +293,7 @@ describe("SOURCE · l'écran appelle les portes et porte ses ancres", () => {
     expect(quelle).toContain("registerRepository.vorschlagBestaetigen(");
     expect(quelle).toContain("registerRepository.vorschlagVerwerfen(");
     expect(quelle).toMatch(/eingabe: \{ label: tt\("Grund \(Pflicht\)"\), pflicht: true/);
-    expect(quelle).toContain("vorschlaegeErzeugen(");
+    expect(quelle).toContain("vorschlaegeSuchen(");
     expect(quelle).toContain("textFuerEintraege(");
     expect(quelle).toContain("dokumenteSuchen(");
   });
