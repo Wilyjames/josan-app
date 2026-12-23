@@ -1,5 +1,8 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 22:29 · Ne pas poser 9b86b752af5 : Klare Sätze 0a140bc6686 est PAS BON
+ABNAHME-2 : trois vrais gestes d'une personne sortent du Verlauf avec les lignes de machine (« Akte anlegen », document rattaché à la main, feuille d'une Projektierung), et un nom de Baustelle faux dans un cas rare. **La tête `c4/h98-konto-1223` contient ce lot** (depuis a00a6f5b780) ; A5 corrige dessus tout de suite. 8f4bc6d3b60, dans ton h98d, reste BON. Je te donne la tête corrigée ici.
+
 ## 22:29 · Migrations : ne rien poser depuis `c4/app-gesamt-next-1223`
 - `c4/app-gesamt-next-1223` @ 084f3df40cb porte encore deux mauvais fichiers : la 20261223**652000** de P1 (numéro déjà pris en production) et l'ancienne 20261223**635000** (sans la classe de la table). a8746a224a8 porte aussi l'ancienne 635000 (P1).
 - **La bonne 635000 est celle de h99, 493e00334e5.** Vérifié : la même est dans `c4/next-tout-1223` @ aff0a2baf50, sans 652000 de P1. C'est désormais la seule branche de la version d'après.
