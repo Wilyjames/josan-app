@@ -39,3 +39,20 @@ describe('danach nur das Ende', () => {
   })
   it('zwei zugleich: die zweite wartet und liest nur das Ende', async () => { const T = tafel(3000, 20), S = verlaufSpeicherNeu(), o = { lesen: T.lesen, wer: 'k', jetzt: J }, [a, b] = await Promise.all([S.lesen(o), S.lesen(o)]); expect(b.liste).toBe(a.liste); expect(T.rufe.filter(([, x]) => x === null)).toHaveLength(2) })
 })
+describe('beim Öffnen zwei Wochen, weiter zurück erst auf Wunsch', () => {
+  const ab = J - 14 * TAG, soll = (T, von) => T.zeilen.filter((e) => von === null || e.ts >= iso(von)).sort((a, b) => (a.ts < b.ts ? 1 : a.ts > b.ts ? -1 : 0)).map((e) => e.id)
+  it('nur der gewünschte Zeitraum wird gelesen, ohne Loch, und `seit` sagt, ab wann', async () => {
+    const T = tafel(8000, 60), S = verlaufSpeicherNeu(), r = await S.lesen({ lesen: T.lesen, wer: 'k', jetzt: J, ab }); expect(ids(r)).toEqual(soll(T, ab)); expect(r.seit).toBe(ab); expect(T.rufe.every(([von]) => von !== null && von >= iso(ab))).toBe(true)
+  })
+  it('eine ältere Woche: nur sie wird gelesen, der Rest bleibt ; noch einmal dieselbe: DIESELBE Liste ; alles: bis zum Anfang', async () => {
+    const T = tafel(8000, 60), S = verlaufSpeicherNeu(), o = (a) => ({ lesen: T.lesen, wer: 'k', jetzt: J, ab: a }), alt = J - 25 * TAG; await S.lesen(o(ab)); T.rufe = []
+    const b = await S.lesen(o(alt)); expect(ids(b)).toEqual(soll(T, alt)); expect(b.seit).toBe(alt); expect(T.rufe.every(([, bis]) => bis !== null && bis <= iso(ab))).toBe(true)
+    const c = await S.lesen(o(ab)); expect(c.liste).toBe(b.liste); expect(c.seit).toBe(alt)   // wer weiter gelesen hat, verliert es nicht
+    const d = await S.lesen(o(null)); expect(ids(d)).toEqual(soll(T, null)); expect(d.seit).toBe(null)
+  })
+  it('davor steht nichts mehr: der Verlauf ist ganz ; eine gefallene Lesung sagt es und lässt den alten Stand', async () => {
+    const T = tafel(900, 10), S = verlaufSpeicherNeu(), o = (a) => ({ lesen: T.lesen, wer: 'k', jetzt: J, ab: a }), a = await S.lesen(o(ab)); expect(a.seit).toBe(ab)
+    T.faellt = (von, bis) => bis !== null; await expect(S.lesen(o(J - 30 * TAG))).rejects.toThrow(); T.faellt = null
+    const b = await S.lesen(o(J - 30 * TAG)); expect(b.seit).toBe(null); expect(b.liste).toBe(a.liste)
+  })
+})

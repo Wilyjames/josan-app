@@ -32,8 +32,9 @@ function verlaufTeil(V, D1, KENN, { bsI, maI }, kw, jetzt) {
   EV.forEach((x, n) => { if (/schicht_bestaetigt/.test(x.art) && x.objekt) jeSchicht.set(x.objekt, n); if (/woche_bestaetigt/.test(x.art) && x.kw === kw) jePerson.set(maI(x.person || x.wer, x.personId), n) })
   const ja = D1.bahn[2][2].map((i) => Math.max(jeSchicht.get(IDV[i]) ?? -1, ...D1.o[i].l.filter((x) => typeof x === 'string' && x.startsWith('ma.')).map((x) => jePerson.get(+x.slice(3)) ?? -1)))
   /* Stelle 10 einer Zeile, wenn Personen im Plan bewegt wurden: [tausch | raus | rein …, Tage der Schichten, die Person davor, was das noch ändert] */
+  /* vs: bis hierher zurück (ms) ist der Verlauf gelesen ; fehlt es, ist er ganz da. Mehr holt die Seite mit { art:'lesen', verlaufAb } */
   /* kor: 1 = diese App liefert zu einer Korrektur beide Werte ; ohne sie sagt die Seite „noch nicht“ statt 0 */
-  return { kor: 1, e, t: T.l, w: W.l, hl: HL.l, ar: AR.l, t0, zs: ja.filter((k) => k >= 0).sort((a, b) => a - b), za: ja.length }
+  return { kor: 1, e, t: T.l, w: W.l, hl: HL.l, ar: AR.l, t0, vs: V.seit || null, zs: ja.filter((k) => k >= 0).sort((a, b) => a - b), za: ja.length }
 }
 
 /* ---------- Fälle ---------- */
@@ -127,7 +128,7 @@ function ablaeufe(S) {
 }
 function einstellen(S) {
   const g = {}; for (const [h, x] of Object.entries(S.gebaeude)) g[h] = { m: x.moeglich ?? null, h: s(x.hinweis), l: x.einstellungen.map((q) => [s(q.name), s(q.satz), s(q.gruppe), q.form, q.wert, s(q.text), s(q.einheit), q.min, q.max, q.schritt, (q.optionen || []).map((y) => [y.wert, s(y.text), y.gesperrt ? 1 : 0]), s(q.herkunft), s(q.seit), q.empfohlen ?? null, q.darf ? 1 : 0, s(q.warumNicht), (q.wirkung || []).map((y) => [y.wert, s(y.text), s(y.satz), (y.saetze || []).map(s), y.stunden ? y.stunden.differenz : null]), s(q.wirkungHinweis)]) }
-  return { z: S.zahlen, st: S.stufen, g }
+  return { z: S.zahlen, st: S.stufen, g, ...(S.offen ? { o: 1 } : {}) }
 }
 
 /**
@@ -144,7 +145,7 @@ export function restForm({ D1, KENN, mitarbeiter, heute, kw, jetzt, BAU = null, 
   /* K1 rechnet die drei Horizonte (KOMMTBAU: h1, heute, h7, hUhr) und die Szenarien (SZENBAU: s, sUhr) von jetzt an neu: beide legen sich über das, was in den Häusern steht */
   if (kommtH && m.kommt && m.kommt.k) { const von = { '1h': kommtH.h1, heute: kommtH.heute, 7: kommtH.h7 }; for (const h of m.kommt.k.h) Object.assign(h, von[h.k]); if (kommtH.hUhr) m.kommt.k.hUhr = kommtH.hUhr }
   if (haltS && m.halt && m.halt.h) { m.halt.h.s = haltS.s; if (haltS.sUhr) m.halt.h.sUhr = haltS.sUhr }
-  const D2 = { f, ...(v.kor ? { kor: 1 } : {}), e: v.e, t: v.t, w: v.w, hl: v.hl, ar: v.ar, t0: v.t0, zs: v.zs, za: v.za, m, um: s(MOTOREN && MOTOREN.quelle), sh: teil('stunde', STUNDE, () => stunde(STUNDE, KENN)), pr: teil('profile', PROFILE, () => profile(PROFILE)), si: teil('signale', SIGNALE, () => signale(SIGNALE)), ab: teil('ablaeufe', ABLAEUFE, () => ablaeufe(ABLAEUFE)), ei: teil('einstellen', EINSTELLEN, () => einstellen(EINSTELLEN)) }
+  const D2 = { f, ...(v.kor ? { kor: 1 } : {}), e: v.e, t: v.t, w: v.w, hl: v.hl, ar: v.ar, t0: v.t0, ...(v.vs ? { vs: v.vs } : {}), zs: v.zs, za: v.za, m, um: s(MOTOREN && MOTOREN.quelle), sh: teil('stunde', STUNDE, () => stunde(STUNDE, KENN)), pr: teil('profile', PROFILE, () => profile(PROFILE)), si: teil('signale', SIGNALE, () => signale(SIGNALE)), ab: teil('ablaeufe', ABLAEUFE, () => ablaeufe(ABLAEUFE)), ei: teil('einstellen', EINSTELLEN, () => einstellen(EINSTELLEN)) }
   /* G11: die Zahlen im Kopf der Stadt, eine Rechnung für alle, die sie zeigen */
   D2.kz = STUNDE && STUNDE.schichten ? teil('kopfzahlen', 1, () => kopfForm({ schichten: STUNDE.schichten, faelle: faelle || null, heute, uhr: berlin(jetzt).uhr, KENN }, { s, bsI: F.bsI, ROLLE })) : null   // ohne die Woche sagt es schon „stunde“
   if (VERLAUF && VERLAUF.abgeschnitten) ng.push(['verlauf', 'nur die letzten Einträge gelesen'])

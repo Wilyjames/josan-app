@@ -6,6 +6,7 @@
 //  Un profil qui ne voit pas les montants reçoit des blocs sans montant (direkt/ohneBetraege.js) : retirés ICI, avant tout envoi.
 //  Bild (ce que Host.jsx montre) : { phase: 'laden' | 'seite' | 'fehler', src, grund, anteil }   anteil : part du premier passage déjà lue, 0 à 1
 // ============================================================
+import { nameVon, OHNE_FRAGE } from '../direkt/nachfrage.js'
 import { nachricht, vonSeite, startFehlt, oeffnetOhnePlan, bloeckeVon, iso, SEITE, BLOECKE } from './protokoll.js'
 import { stueckeFuellen } from './stuecke.js'
 import { WIEDER, WIRD } from '../direkt/oeffnen.js'
@@ -38,7 +39,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   const werIch = () => { if (!wer) return null; const { geld, tank } = ichVonSeite(ich.k); return `${wer}|${ich.k}|${geld}|${tank}${rechte ? '|' + JSON.stringify(rechte()) : ''}` }
   const mitR = (d3) => (rechte ? { ...d3, planspielRechte: rechte() } : d3)
   const fremd = () => { if (!wer) return false; let k; try { k = werJetzt() } catch { k = null } return k !== wer }
-  let lebt = true, rahmen = null, bereit = false, da = false, H = null, A = null, liest = false, pulsT = null, geduldT = null, erstT = null, runde = 0, letzte = null, misch = null, jetzt = null, dran = null, serverWeg = false, gutAm = 0, antwortAm = 0, frage = null, wiederT = null
+  let lebt = true, kannNicht = false, rahmen = null, bereit = false, da = false, H = null, A = null, liest = false, pulsT = null, geduldT = null, erstT = null, runde = 0, letzte = null, misch = null, jetzt = null, dran = null, serverWeg = false, gutAm = 0, antwortAm = 0, frage = null, wiederT = null
   let recht = werIch()
   const hat = {}   // le texte de chaque bloc que la page a déjà
   let bild = { phase: 'laden', src: null, grund: null, anteil: 0 }
@@ -130,9 +131,9 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
     nachricht(e) {
       const d = lebt ? vonSeite(e, { ursprung, fenster: rahmen && rahmen.contentWindow }) : null; if (!d) return
       if (d.art === 'bereit') { bereit = true; if (geduldT !== null) { abbrechen(geduldT); geduldT = null } for (const k of BLOECKE) delete hat[k]; puls(); senden(jetzt || misch || letzte) }
-      else if (d.art === 'gezeigt') { da = true; if (bild.phase !== 'seite') setz({ phase: 'seite', grund: null }); lesen() }
+      else if (d.art === 'gezeigt') { da = true; if (bild.phase !== 'seite') setz({ phase: 'seite', grund: null }); lesen(); if (!d.fragt && !kannNicht) { kannNicht = true; A.wecken(new Set(OHNE_FRAGE)) } }   // une page d'avant ne sait pas demander : tout est lu pour elle, comme avant
       else if (d.art === 'fehler') { console.error('[planspiel-fassung] ' + String(d.grund || '').slice(0, 200)); if (!da) setz({ phase: 'fehler', grund: 'start' }) }   // une page déjà montrée garde l'ancienne lecture et le dit elle-même
-      else if (d.art === 'lesen') A.wecken()
+      else if (d.art === 'lesen') { const n = nameVon(d); if (n) A.wecken(new Set(n)); else A.wecken() }   // avec un vœu : seulement ce Teil (direkt/nachfrage.js)
       else if (d.art === 'zurueck') schliessen()
     },
     /** L'iframe a fini de charger. La page n'est pas dans ce build : le serveur rend l'app elle-même, elle s'ouvrirait dans son propre cadre. */

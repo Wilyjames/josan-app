@@ -135,7 +135,7 @@ describe('bühne', () => {
     const W = { bilder: [], post: [], G: null, zu: vi.fn(), holen: vi.fn(async () => letzte), ablegen: vi.fn(async () => null) }, A = W.A = { wecken: vi.fn(async () => {}), tabellen: async () => ['schichten'], stop: vi.fn() }; W.H = { zustand: () => ({ netz: W.netz || 'live' }), stop: vi.fn() }
     W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzte: { holen: W.holen, ablegen: W.ablegen }, ursprung: 'https://a.de', wer, ...(werJetzt ? { werJetzt } : {}), ...(lebt ? { lebt } : {}), ...(netzDa ? { netzDa } : {}), ...(rechte ? { rechte } : {}), ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
     W.fenster = { PSBUEHNE: {}, postMessage: (d, o) => { expect(o).toBe('https://a.de'); W.post.push(d) } }; W.el = { contentWindow: W.fenster }; W.B.rahmenSetzen(W.el)
-    W.von = (art, x) => W.B.nachricht({ origin: 'https://a.de', source: W.fenster, data: { ...x, von: 'josan-planspiel', art } }); W.b = () => W.bilder.at(-1); W.art = (a) => W.post.filter((d) => d.art === a); W.pass = (werte, gelesen, ng = []) => { W.G.arbeitet(true); W.G.gib({ gelesen, werte, nichtGelesen: ng, lesung: { gelesen, fehlt: [] } }); W.G.arbeitet(false) }; return W
+    W.von = (art, x) => W.B.nachricht({ origin: 'https://a.de', source: W.fenster, data: { fragt: 1, ...x, von: 'josan-planspiel', art } }); W.b = () => W.bilder.at(-1); W.art = (a) => W.post.filter((d) => d.art === a); W.pass = (werte, gelesen, ng = []) => { W.G.arbeitet(true); W.G.gib({ gelesen, werte, nichtGelesen: ng, lesung: { gelesen, fehlt: [] } }); W.G.arbeitet(false) }; return W
   }
   const L3 = (k, geld = true, tank = geld) => JSON.stringify({ x: 1, profil: { liste: [], ich: { k, darf: [k], geld, tank } } }), L = { d1: 'a', d2: 'b', d3: L3('gf'), gelesen: 11000 }
   it('wer was darf, reist mit den Daten: schon in der Stadt von vorher, und immer nach dem Stand von jetzt', async () => {
@@ -159,6 +159,10 @@ describe('bühne', () => {
       const lauf = async (form) => { const W = welt({ k, wer: `${k} ${name} ${form}` }); await W.B.los(); W.von('bereit'); const M = new Werte(); for (const [i, m] of [erst, dann].entries()) { if (form) for (const n of [...M.keys()]) if (!m.has(n)) M.delete(n); if (form) for (const [n, w] of m) M.set(n, auspacke(packe(n, w))); W.pass(form ? M : m, 50000 + i, m === dann ? [{ was: 'Motoren' }] : []) } W.B.stop(); return W.art('stand') }
       const alt = await lauf(false), neu = await lauf(true); expect(neu, `${k} ${name}`).toEqual(alt); expect(alt).toHaveLength(2)
     }
+  })
+  it('die Seite bittet um eine ältere Woche oder die Wirkung: nur dieser Teil ; ohne Wunsch: alles neu ; eine Seite, die nicht bitten kann, bekommt einmal alles', async () => {
+    const W = welt(); await W.B.los(); W.von('bereit'); W.pass(voll(), 5); W.von('gezeigt'); W.A.wecken.mockClear(); W.von('lesen', { verlaufAb: '2026-12-01' }); W.von('lesen', { wirkung: 1 }); W.von('lesen'); expect(W.A.wecken.mock.calls).toEqual([[new Set(['verlauf-ab:2026-12-01'])], [new Set(['einst-wirkung'])], []])
+    W.von('gezeigt'); expect(W.A.wecken).toHaveBeenCalledTimes(3); W.von('gezeigt', { fragt: undefined }); W.von('gezeigt', { fragt: undefined }); expect(W.A.wecken).toHaveBeenCalledTimes(4); expect(W.A.wecken.mock.calls[3]).toEqual([new Set(['verlauf-ab:', 'einst-wirkung'])])
   })
   it('Server weg, Netz da: die alte Lesung behält ihre Uhrzeit, der Puls sagt „nicht verbunden“ NACH dem Stand, und sagt es wieder richtig, sobald gelesen ist', async () => {
     const W = welt(); await W.B.los(); W.von('bereit'); W.pass(voll(), 50000); W.von('gezeigt'); expect(W.art('puls').at(-1).verbunden).toBe(true)

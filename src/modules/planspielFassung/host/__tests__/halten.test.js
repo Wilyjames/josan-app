@@ -19,7 +19,7 @@ function welt({ warten = true } = {}) {
   const auf = async (wer = 'k1', profil = 'chefin') => {
     const M = H.nehmen({ schluessel: wer && `${wer}|${profil}`, antrieb, horcher }), S = { post: [] }, f = { PSBUEHNE: {}, postMessage: (d) => S.post.push(d) }
     S.B = buehneNeu({ antrieb: M.antrieb, horcher: M.horcher, letzte: null, ursprung: 'https://a.de', wer, ich: { k: 'gf', darf: ['gf'] }, zeige: (b) => { S.bild = b } }); S.B.rahmenSetzen({ contentWindow: f })
-    const von = (art) => S.B.nachricht({ origin: 'https://a.de', source: f, data: { von: 'josan-planspiel', art } }); await S.B.los(); await ruhe(); S.zeigen = async () => { von('bereit'); von('gezeigt'); await ruhe() }; S.staende = () => S.post.filter((d) => d.art === 'stand'); return S
+    const von = (art) => S.B.nachricht({ origin: 'https://a.de', source: f, data: { von: 'josan-planspiel', art, fragt: 1 } }); await S.B.los(); await ruhe(); S.zeigen = async () => { von('bereit'); von('gezeigt'); await ruhe() }; S.staende = () => S.post.filter((d) => d.art === 'stand'); return S
   }
   return { H, motoren, pass, auf }
 }
