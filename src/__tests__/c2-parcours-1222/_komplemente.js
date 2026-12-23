@@ -182,7 +182,7 @@ export const SPERRE_APP = Object.freeze([
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
-  Object.freeze(["{openBi===bi&&schalterAn(\"baustelle:karte_1223\")&&<BaustelleKarte week={week} bi={bi} data={data} drole={drole} statusMap={best.statusMap} statusLaedt={best.laedt} nichtGesendet={mae&&vw.urlaubFreigabenStand!==\"laedt\"?nichtGesendet:null} ausser={planAusser} waState={waState} lnState={lnState} oeffneZiel={oeffneZiel} tagZeigen={()=>setKastenTag(null)} zusatzOeffnen={(d)=>setZDetail({bi,d})} toast={toast}/>}", ""]),
+  Object.freeze(["{openBi===bi&&schalterAn(\"baustelle:karte_1223\")&&<BaustelleKarte week={week} bi={bi} data={data} drole={drole} statusMap={best.statusMap} statusLaedt={best.laedt} nichtGesendet={mae&&vw.urlaubFreigabenStand!==\"laedt\"?nichtGesendet:null} ausser={planAusser} waState={waState} lnState={lnState} rechnreg={rechnreg} oeffneZiel={oeffneZiel} tagZeigen={()=>setKastenTag(null)} zusatzOeffnen={(d)=>setZDetail({bi,d})} toast={toast}/>}", ""]),
   Object.freeze(["data-tag-i={d} className=\"k2-day\"", "className=\"k2-day\""]),
   Object.freeze(["const BaustelleKarte=faul(()=>import(\"../modules/einsatzsteuerung/components/BaustelleKarte.jsx\"));", ""]),
   Object.freeze(["warnGruende, warnTitel, warnWort, lueckenWort, confTitel } from \"../modules/einsatzsteuerung/karteGruende1223.js\"; import { ", ""]),

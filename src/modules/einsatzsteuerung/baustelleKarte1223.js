@@ -16,6 +16,8 @@ import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 import { einsatzAusKasten, einsatzProjektLos } from "../projekte/einsatzProjekt.js";
 import { fnCode, preisVon } from "../projekte/logic.js";
 import { lnVorhanden } from "../ln/logic.js";
+import { isRegStorno, istGutschrift } from "../../lib/geld.js";
+import { anrsDerZeile } from "../../lib/bugs947/wochenGeld.js";
 import { schalterAn } from "../../data/backendFlag.js";
 
 export const BAUSTELLE_KARTE_SCHALTER = "baustelle:karte_1223";
@@ -62,12 +64,13 @@ function gruppeVon(s, heute, uhr) {
  *   einsaetze       weekEinsaetze(week) ; statusMap : id → { st } (null = pas lu) ;
  *   nichtGesendet   Map id → grund ; wocheGesendet : la semaine est-elle déjà partie une fois ; ausser(e) : ce que l'envoi écarte ;
  *   box             la boîte LN de cette Baustelle (lnBaustellenboxen), null = aucune, undefined = pas montrée à ce profil ;
+ *   rechnungen      les lignes du Rechnungsausgang (state:rechnreg) ;
  *   adressen        stammdaten.baustellenAdr ;
  *   projekte        liste, null = pas lue, undefined = pas montrée à ce profil ; kataloge : idem ;
  *   sipla           rendu de tafel() pour cette semaine, null = pas lu, undefined = pas montré ; abgleich(d) → { stand, schichten }|null
  * @returns {{satz:string, punkte:Array, gut:string, ungelesen:string[]}}
  */
-export function baustelleKarte({ week, bi, heute, uhr = "", einsaetze = [], statusMap = null, nichtGesendet = null, wocheGesendet = false, ausser = null, box, adressen = null, projekte, kataloge, sipla, abgleich = null }) {
+export function baustelleKarte({ week, bi, heute, uhr = "", einsaetze = [], statusMap = null, nichtGesendet = null, wocheGesendet = false, ausser = null, box, rechnungen = [], adressen = null, projekte, kataloge, sipla, abgleich = null }) {
   const b = week && week.blocks && week.blocks[bi], alle = schichtenDerBaustelle(week, bi);
   if (!b || !alle.length) return { satz: "In dieser Woche ist hier noch kein Tag geplant.", punkte: [], gut: "", ungelesen: [] };
   const mitStand = (x) => alle.filter((s) => standDerSchicht(s, heute, uhr) === x), kommt = mitStand("kommt"), vorbei = mitStand("vorbei"), fertig = mitStand("fertig"), kommend = new Set(kommt.map((s) => s.d));
@@ -146,8 +149,10 @@ export function baustelleKarte({ week, bi, heute, uhr = "", einsaetze = [], stat
     else {
       gut.push("die Leistungsnachweise sind da");
       const re = kommt.length || fertig.length || !box.needsRe || clean(b.rechnr) ? [] : vorbei.filter((s) => tage.has(s.d));
-      if (re.length) punkt("rechnung", re, { was: "Die Rechnung fehlt", gruppe: "woche", seit: re[re.length - 1].text, bis: "", warum: "Die Nachweise sind da, eine Rechnungsnummer ist nicht eingetragen.", folge: `${schicht(re.length)} ${re.length === 1 ? "bleibt" : "bleiben"} unbezahlt, solange keine Rechnung geschrieben ist.`,
-        tun: { text: "Rechnungsnummer eintragen", dran: "Buchhaltung", ziel: { art: "feld", feld: "kasten-rechnr" } }, woher: "Rechnungsnummer und Häkchen „RE“ im Wochenplan." });
+      const anrs = new Set(re.map((s) => clean(b.days[s.d].anr)).filter(Boolean)), da = re.length > 0 && rechnungen.some((x) => x && !isRegStorno(x.status) && !istGutschrift(x) && anrsDerZeile(x).some((a) => anrs.has(a)));
+      if (re.length) punkt("rechnung", re, { was: da ? "Die Rechnung ist hier nicht eingetragen" : "Die Rechnung fehlt", gruppe: "woche", seit: re[re.length - 1].text, bis: "", warum: da ? "Im Rechnungsausgang steht eine Rechnung mit dieser A-Nummer, an der Baustelle fehlt die Rechnungsnummer." : "Die Nachweise sind da, eine Rechnung mit dieser A-Nummer kennt die App nicht.",
+        folge: da ? "Die Baustelle gilt in allen Auswertungen weiter als nicht berechnet." : `Für ${schicht(re.length)} kommt kein Geld, solange keine Rechnung geschrieben ist.`,
+        tun: { text: "Rechnungsnummer eintragen", dran: "Buchhaltung", ziel: { art: "feld", feld: "kasten-rechnr" } }, woher: "Rechnungsnummer und Häkchen „RE“ im Wochenplan, Rechnungsausgang." });
       else if (!kommt.length && !fertig.length) gut.push("die Rechnung ist eingetragen");
     }
   }

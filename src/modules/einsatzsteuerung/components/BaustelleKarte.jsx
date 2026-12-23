@@ -41,7 +41,7 @@ function zumSenden() {
 
 export default function BaustelleKarte(props) { return baustelleKarteAn() && props.week && props.bi != null ? <Karte {...props} /> : null; }
 
-function Karte({ week, bi, data, drole, statusMap = null, statusLaedt = false, nichtGesendet = null, ausser = null, waState = null, lnState = null, oeffneZiel = null, tagZeigen = null, zusatzOeffnen = null, toast = null }) {
+function Karte({ week, bi, data, drole, statusMap = null, statusLaedt = false, nichtGesendet = null, ausser = null, waState = null, lnState = null, rechnreg = null, oeffneZiel = null, tagZeigen = null, zusatzOeffnen = null, toast = null }) {
   const [alle, setAlle] = useState(false), sd = (data && data.stammdaten) || null;
   const mitProjekt = rechteDienst.darf("projekte", drole), mitSipla = projektierungModulAn() && projektierungDarf(drole);
   const pq = useQuery({ queryKey: WOCHENPLAN_PROJEKTE_QK, queryFn: wochenplanProjekteLesen, enabled: mitProjekt, staleTime: EINE_MINUTE });
@@ -58,8 +58,8 @@ function Karte({ week, bi, data, drole, statusMap = null, statusLaedt = false, n
   const box = useMemo(() => lnBaustellenboxen(week, lnState || {}, sd).find((x) => x.bi === bi) || null, [week, lnState, sd, bi]);
   const wocheGesendet = !!letzterVersand(week, waState);
   const projekte = !mitProjekt ? undefined : pq.isSuccess && Array.isArray(pq.data) ? pq.data : null, kataloge = useMemo(() => (!mitProjekt ? undefined : kq.isSuccess ? kq.data || {} : null), [mitProjekt, kq.isSuccess, kq.data]);
-  const k = useMemo(() => baustelleKarte({ week, bi, heute, uhr, einsaetze: weekEinsaetzeGemerkt(week), statusMap: statusLaedt ? null : statusMap, nichtGesendet, wocheGesendet, ausser, box, adressen: sd && sd.baustellenAdr, projekte, kataloge, sipla,
-    abgleich: mitSipla ? (d) => kastenStand(abgleich, `${week.tag}|${bi}|${d}`) : null }), [week, bi, heute, uhr, statusLaedt, statusMap, nichtGesendet, wocheGesendet, ausser, box, sd, projekte, kataloge, sipla, mitSipla, abgleich]);
+  const k = useMemo(() => baustelleKarte({ week, bi, heute, uhr, einsaetze: weekEinsaetzeGemerkt(week), statusMap: statusLaedt ? null : statusMap, nichtGesendet, wocheGesendet, ausser, box, rechnungen: (rechnreg && rechnreg.rows) || [], adressen: sd && sd.baustellenAdr, projekte, kataloge, sipla,
+    abgleich: mitSipla ? (d) => kastenStand(abgleich, `${week.tag}|${bi}|${d}`) : null }), [week, bi, heute, uhr, statusLaedt, statusMap, nichtGesendet, wocheGesendet, ausser, box, rechnreg, sd, projekte, kataloge, sipla, mitSipla, abgleich]);
   const laedt = (mitProjekt && (pq.isLoading || kq.isLoading)) || (mitSipla && (sq.isLoading || tq.isLoading)) || statusLaedt;
   const reihe = ordnen(k.punkte), mehr = reihe.length - ZUERST;
   const oeffnen = (z) => {

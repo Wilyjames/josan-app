@@ -61,6 +61,8 @@ describe("la carte de la Baustelle", () => {
     const p = lauf(w, { box }).punkte; expect(p.map((x) => x.id)).toEqual(["ln"]); expect(p[0].eintraege.map((e) => e.text)).toEqual(["Di 22.12.2026: kein angenommener Nachweis"]);
     const w2 = woche({ 0: voll() }), b2 = { needsLn: false, needsRe: true, zaehlendTage: [0], tage: [{ d: 0, lnStatus: "akzeptiert" }] };
     expect(ids(lauf(w2, { box: b2 }))).toEqual(["rechnung"]);
+    const reg = (x) => lauf(w2, { box: b2, rechnungen: [{ nr: "R-1", anr: "A-1", ...x }] }).punkte[0].was;
+    expect([reg({}), reg({ anr: "A-2" }), reg({ status: "storniert" })]).toEqual(["Die Rechnung ist hier nicht eingetragen", "Die Rechnung fehlt", "Die Rechnung fehlt"]);
     expect(ids(lauf({ ...w2, blocks: [{ ...w2.blocks[0], rechnr: "R-1" }] }, { box: b2 }))).toEqual([]);
   });
   it("les plans de sécurité : absent, hors validité, Entwurf, valable", () => {
