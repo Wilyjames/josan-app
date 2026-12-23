@@ -43,7 +43,7 @@
 //  Fichier NEUF : logic.js, repository.js et VerwaltungBereich.jsx sont cités
 //  par numéro de ligne ; les appels changent sur leur ligne, sans en ajouter.
 // ============================================================
-import { readFromKarte } from "../../data/backendFlag.js";
+import { readFromKarte } from "../../lib/schalterKarte.js";   // 23.12 : la même carte, sans le client Supabase (l'edge lit aussi cette règle)
 import { urlaubsAnspruchStandard } from "../../lib/vertrag.js";
 import { arbeitstageAnzahl } from "../../lib/arbeitstage.js";
 import { URLAUB_MINIMUM_WOCHEN } from "../../lib/urlaubRegel.js";

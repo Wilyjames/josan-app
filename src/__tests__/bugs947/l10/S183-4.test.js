@@ -61,7 +61,7 @@ describe("S183-4 · la Kontrolle retrouve son Einsatzzeitraum", () => {
   });
 
   it("l'ecran lit le jour avec `berlinTag`, et plus avec `clean`", () => {
-    expect(SCHIRM_SRC).toContain('import { berlinTag } from "../../lib/dates.js"');
+    expect(SCHIRM_SRC).toMatch(/import \{[^}]*\bberlinTag\b[^}]*\} from "\.\.\/\.\.\/lib\/dates\.js"/);   // 23.12 : la même ligne importe aussi anzeigeTag et isoDay
     expect(SCHIRM_SRC).toContain(".map((e) => berlinTag(e.datum))");
     expect(SCHIRM_SRC).not.toContain("clean(e.datum)");
   });

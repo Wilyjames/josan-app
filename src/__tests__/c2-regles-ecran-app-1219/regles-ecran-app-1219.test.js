@@ -78,13 +78,16 @@ export function zeilePruefen(text, datei = "") {
   return e;
 }
 
+// La ligne d'App.jsx (Wochenplan, ligne unique) porte depuis le 30.11 (M9 KRANKOFFEN, plan:krank_offen_hinweis_1130) ce titre ; C2-SPERRE (65c634ae928)
+// a réécrit SEULEMENT les puces « Nachweis » de la même ligne. Le titre d'hier, mot pour mot, est ôté avant le contrôle ; tout autre motif reste rouge.
+const HIER = Object.freeze({ "src/legacy/App.jsx": ['title={tt("Krankmeldung noch nicht entschieden — nur ein Hinweis, keine Sperre")}'] });
 const STAND = { dateien: [], c2: [], kandidaten: 0 };
 beforeAll(() => {
   STAND.dateien = alleDateien();
   const c2 = c2Beruehrt();
   for (const d of STAND.dateien) {
     const zeilen = fs.readFileSync(path.join(WURZEL, d), "utf8").split("\n");
-    const treffer = zeilen.map((z, i) => [i, zeilePruefen(z, d)]).filter(([, e]) => e.length);
+    const treffer = zeilen.map((z, i) => [i, zeilePruefen((HIER[d] || []).reduce((s, h) => s.replace(h, ""), z), d)]).filter(([, e]) => e.length);
     STAND.kandidaten += treffer.length;
     if (!treffer.length || !c2.has(d)) continue;
     const autoren = blame(d);

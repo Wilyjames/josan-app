@@ -536,8 +536,10 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
     //  devient blanc, il tombe dans cette liste et ce banc rougit : c'est la
     //  seule façon qu'a un rendu hors ligne de voir un écran s'éteindre.
     const VIDE_PAR_DESSEIN = [
+  "antraege/StatusOffen",   // MA-1 23.12. : rien qui attende, rien de refusé → null ; peint nourri : __tests__/ma1-arbeit-1223/ma1-feierabend-netz-1223
 
   "statistik/InfoLage",   // A6 23.12. : ohne Lesart keine Karte, die bisherigen Kacheln bleiben
+      "fuhrpark/FsEintragen1223",   // A4 (23.12) : sans personne, sans profil ou sans le droit « Führerscheine pflegen » → null
       "durchfuehrung/LageZuerst",   // A2-TERRAIN (23.12, durchfuehrung:lage_zuerst_1223) : sans Lage lue → null ; peint nourri : durchfuehrung/__tests__/a2-terrain-1223-lage-zuerst
       "smart/RelaisVoll",   // S2-HANDELN (23.12, josan:zwilling_eins_1223) : `r` undefined = éteint → null ; pas lu et liste vide se DISENT ; peint nourri : josan-handeln-1223/relais-rendu.test.jsx
       "diagnose/SystemLage", "verwaltung/PersonalLage",   // A3 INFO-STANDARD (23.12, personal:lage_zuerst_1223) : clé AUS → rien rendu
