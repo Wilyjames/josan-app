@@ -1,0 +1,35 @@
+PRÊT · **c2/rattrapage-1223 @ bed7a81c2cd** · base 3ad4ba9ac80 (h96d) · 4 commits · aucune migration · rien dans `public/`
+
+# C2-REGISTRE : ce qui avait vraiment été oublié
+
+| Commit | Ce que la personne voit | Clé à allumer |
+|---|---|---|
+| b2b2b79941c | Zwilling, « Karte und Abhängigkeiten » : deux Unterkünfte du même nom restent deux points (avant : fondues en un seul) | `fix:v2_graph_uk_id_1219` |
+| 6b097bb1845 | Téléphone du Sakra : la phrase du Sakra-Kanal dit aussi BÜPs, Geschäftsführung, Administrator et Teamleitung | aucune, texte seul |
+| ccd724c11ad, bed7a81c2cd | Mitarbeiter dont le compte n'a pas d'Akte : l'app dit de prévenir la Disposition, et il peut changer son mot de passe | `ma:profil_ohne_akte_1223` |
+
+**Tests joués** (UTC et Berlin) : `v2/ansicht/zwilling` et `c2-cles-2bis` ; `ma-profil`, `maTeamB2`, `rappels-1114`, et tous les bancs qui lisent ProfilMaquette, profilHilfen ou maSakraAnsicht (415 verts, 0 rouge, 6 sautés). ESLint : aucune erreur nouvelle ; ReelModi.jsx en garde 2 anciennes.
+**Pas joué** : suite entière, app montée, téléphone. Un seul banc changé pour laisser passer le lot : `titel-normal-ma-1222` reçoit deux compléments exacts dans sa liste fermée.
+
+## À allumer : le code est déjà en production
+`perf:planspiel_karte_ruhe_1222`, `fix:lesung_vollstaendig_1222`, `fix:planspiel_klingel_1222`. À confirmer par COORD2 : `planspiel:inventar_1222` (change un peu la recherche de l'ancienne ville). Leurs bancs sont verts sur la tête (43/43, UTC).
+
+## Fonctions Edge à poser (le code est prêt depuis novembre, les migrations sont posées)
+| Fonction | Pourquoi |
+|---|---|
+| `konfig` | le serveur ne refuse pas encore les clés verrouillées ; seule l'app les protège |
+| `kartenlink` | un compte désactivé peut encore l'appeler tant que son jeton vaut |
+| `notify` | un avis rejoué peut se doubler ; `notify:id_stabil` est allumée mais sans effet |
+| `push-dispatch` | un lien de notification avec « & », « + » ou « # » s'ouvre mal |
+
+Bancs verts en UTC et Berlin (s2-edge, t23, t24, l6, gesperrte-schalter). Pas joué : les bancs PGlite exclus, un appel réel. Lu d'après les dates de pose de `stand-prod.json`, pas sur le serveur.
+`assistent-ki` et `backfill` : un commentaire ou un numéro de version, rien à poser.
+
+## À vérifier par COORD2 dans la base (je n'y ai pas accès)
+- Neuf migrations de la tête sont notées posées à la main, mais absentes de `schema_migrations` : confirmer, puis inscrire les numéros. La moins sûre : `20261219506321`, dont la pose en production n'est écrite nulle part mot pour mot.
+- Le droit `ln.sakra_aendern` est-il donné à quelqu'un ? Sinon la clé `ln:sakra_aendern`, allumée, ne sert à personne.
+- Le masque du numéro de permis (`20261113432600`) n'agit qu'après l'appel de `fuhrpark_fs_anwenden()` : aucune trace de cet appel.
+
+## Questions au Chef
+1. Einplanung au-delà de +15 % du contrat : bloquer, ou seulement avertir comme aujourd'hui ? (`planung:vertrag_kontingent_sperre_1119`)
+2. Quatre messages d'erreur du Mitarbeiter en « Sie » : l'app lui dit « du » partout. Garder « du » ? (`bestaetigung:gehalten_sie_1122`)

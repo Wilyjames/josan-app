@@ -1,0 +1,11 @@
+# P3-PROJEKT-AUTO · défauts trouvés (branche `c4/app-projekt-auto-1223` @ 70ffe8f138b)
+
+| Nr | Défaut | Preuve avant | Correction | Preuve après | État |
+|---|---|---|---|---|---|
+| 1 | Aucun déclencheur pour les projets | relevé avec les clés de production : 0 sur 38 | deux déclencheurs, `projekteAuto1223.js` | `projekt-auto.test.js` | FAIT |
+| 2 | Le réglage « sans plafond » ignoré pour une partie des gestes (l'indice du tableau pris pour la clé) | plafonds 2 et 4 mélangés dans le relevé | lu à l'enregistrement ; Auftraggeber 2, Prüfung 3, paie 1 | même banc | FAIT |
+| 3 | Ordres vides, qui échouent après 24 h | `dossierSpeichern` à 4 sans dossier | brouillon incomplet → aucun ordre | même banc | FAIT |
+| 4 | Second Nachtrag ou seconde Dokumentation par une suite | l'objet reçu porte déjà projet et titre | une suite ne crée plus d'ordre, au plus une proposition de Freigabe | même banc | FAIT |
+| 5 | Mehrleistung reprise sans être marquée ; Rückgängig incomplet | l'ancien geste n'écrit que le Nachtrag | marquée, puis rouverte au retour | même banc | FAIT |
+| 6 | Deux postes exécutent le même ordre | lecture du code ; vu aussi par Z1 | réservation au serveur, 20261223420000 | `reservieren-pglite`, `welt-pglite` | FAIT, projets seulement |
+| 7 | Un poste sans le droit fait échouer l'ordre pour tous | lecture du code | l'ordre attend un poste qui a le droit | `projekt-auto.test.js` | FAIT, projets seulement |
