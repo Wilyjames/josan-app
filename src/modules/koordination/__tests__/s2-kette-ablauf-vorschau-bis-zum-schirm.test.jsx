@@ -241,7 +241,9 @@ describe("③ l'écran nomme les vacations, il ne se contente pas de les compter
 describe("④ le tableau du §2 entre dans l'assistant, et nulle part ailleurs", () => {
   const prognose = bedarfsprognose({
     weeks: [woche()], sd: SD, verf: {}, antraege: [], schulungen: [],
-    maDokumente: [], dokumentTypen: [], qualis: QUALIS, projekte: [], jetzt: JETZT,
+    // 23.12.2026 (ohne Sperre kein Blockieren) : le titre échu ne crée un déficit que par une Sperre activée.
+    maDokumente: [{ id: "d-a", mitarbeiterId: "m-a", typId: "t-sa", ablaufAm: ABLAUF, pruefung: { status: "geprueft" } }],
+    dokumentTypen: [{ id: "t-sa", name: "Sakra-Schein", kategorie: "schein", voraussetzungFuerFunktionen: ["150"] }], qualis: QUALIS, projekte: [], jetzt: JETZT,
   });
   const rendern = (props) => renderToStaticMarkup(
     <AssistentPanel tag={0} baustelle="Musterstadt" kandidaten={[]} vorschlaege={[]} {...props} />);
