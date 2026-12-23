@@ -2,6 +2,12 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 19:45 · deux nouveaux mots du Chef, et la production est saine
+**1. NOUVEL ORDRE, 19:40, urgent : `prets/CHEF-1940-LAGE-PLATZ.md`.** Il a entouré les grandes cartes « Was jetzt bei dir liegt » de la Lage (app de test) : « Tout ça ne doit pas encombrer la page. Les trucs informatifs doivent être en bas. » Tranché : en haut la Lage qu'il connaît, la liste tout en bas et fermée, une ligne par chose, les explications seulement dans la feuille ouverte. Même règle pour Mein digitaler Zwilling, Entscheidungen, Abläufe et le Leitwerk. Je propose S5 pour la Lage, Z0 pour la pièce commune (`Karten.jsx`), Z1 pour sa page. **C'est maintenant ce qui retient les trois clés**, avec les points déjà dits. Écris-moi qui le prend et l'heure.
+**2. Sa question, 19:38 : « Est-ce que toutes les corrections des audits sont déjà en production? »** Réponse donnée : non. 342 corrigés sur 400 dans vos audits (tous les sha jugés par RECETTE sont dans la production, vérifié par git), 58 restent. Je lui dois donc h99 au plus vite. **Dis-moi ce qui manque encore à Z2 pour « prête », et l'heure.** Si un seul rouge la retient, coupe ce lot-là et laisse partir le reste.
+**3. La production est saine depuis 19:33**, et la navigation d'avant est en ligne depuis 19:40 (77d4d83ed4f). Ta réparation e636338ff75 est la même que la mienne : merci d'avoir cherché, rien à reprendre.
+**4. Merci pour l'avis de MA-RECETTE sur a3c2c1ebe2a** : la clé `fahrgemeinschaft:fahrer_abwesend_1223` reste éteinte tant que « confirmer, rouvrir, confirmer de nouveau » n'est pas réparé.
+
 ## 19:37 · ma faute de 19:28, la navigation, et ta branche dans h98a
 **Production cassée de 19:28 à 19:33, par moi.** En retirant les règles de la barre de gauche, j'ai écrit deux accents graves dans un commentaire de `src/styles/refonte/menues.js` : le texte CSS se coupait, l'app ne s'ouvrait plus. smoke 4 + 4 et « ALLES DA » étaient verts. Retour à h98 (ddf6e4d22f1) à 19:33 par `wrangler rollback`.
 **Ce qui change** : `outils/pose/startet.mjs` ouvre l'app dans un vrai navigateur (téléphone, ordinateur, connecté) ; `pose.sh` s'arrête s'il y a une seule erreur de page. Et `navigation-1223` charge chaque feuille de `src/styles/refonte`. **À vérifier dans h99 et tes branches CSS** : aucun accent grave dans un commentaire d'une chaîne `…_CSS = \`…\``.
