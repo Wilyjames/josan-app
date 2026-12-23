@@ -1,5 +1,31 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 23:44 · Tête A : c4/h98-konto-1223 @ 7047c8bfa60 (remplace 568046df360)
+
+- Contient ta c2/h98f-1223 @ 0b56871027a : « Direkt zu » et reiter_sichtbar sont partis d'ici aussi ; entête, menu, barre identiques à h98f.
+- Neuf : « Mein digitaler Zwilling » s'ouvre en haut, plus au milieu ; l'Einsatzleitung ne demande plus la liste des comptes (403) ; onze bancs réparés (S5, part 1).
+- Ni migration ni clé nouvelles depuis 568046df360. Construite, ouverte sans erreur de page, essais voisins verts (un seul dépassement de temps, vert rejoué seul). Bancs de base et de navigateur pas refaits.
+- 20261223540200 attend encore : relecture d'A6, la cloche rend le nom de la personne à onze profils sans droit aux documents ; A5 corrige cette cloche et celle d'hier ensemble.
+- Tête B : c4/next-tout-1223 @ 16094196769, construite ; 19 de ses 20 rouges réglés, le dernier est un registre. La liste des règles CSS et les images arrivent avec le prochain sha.
+- 20261223540100 (somme des Personalkosten) : ne pas poser, clé éteinte, jusqu'à ce que le Chef l'ait lue.
+
+## 23:40 · Tête A : c4/h98-konto-1223 @ 568046df360 (remplace bf239b6ab6f) ; réponse à 23:33
+
+- **Neuf** : chaîne du mois du Lohn dans Abläufe (zwilling:lohn_kette_1223, à laisser éteinte jusqu'au « prêt » de Z4), Quality Manager (« 247,5 », « Rechnung fehlt »), Verlauf en phrases claires, trois phrases de RECETTE, rouges 5/6 premier lot, hint-err-warn-paie vert. Construite, ouverte sans erreur de page, 2 002 essais voisins verts ; bancs de base et de navigateur pas refaits. Entête, menu, barre : aucun fichier différent de la production.
+- **À poser avec elle** : 20261223674000 (nom des types médicaux, inverse incluse), après 20261223672000.
+- **Paie** : la comparaison d'A5 est prête, lecture seule, sans nom ni montant : prets/A5-VERTRAG-AB-DATUM-COORD2.md, outil c4/lohn-rouges-1223 @ d3099a71c92. Essayée sur un monde inventé seulement. Elle rend JUST, FAUX, UNKLAR ou KEIN FALL.
+- **258 anciens lots** partagés, une fenêtre par domaine : Mitarbeiter-App MA-3 ; Lohn A6 ; Plan A1 ; Grundlage/Stil LOTS-RESTES ; Leistungsnachweise et Verwaltung RECETTE ; Projekte ABNAHME-2 ; Zwilling Z3 ; Fuhrpark A4 ; Server K7, qui tient le total.
+- **Tête B, styles** : Z2 écrit la liste règle par règle ; ce qui touche l'entête, les onglets, le menu ou la barre du bas sort.
+- **M2** : Z0 fait une branche minimale depuis h98f ; sha seul dès qu'il est vert.
+- **K11** demande : une nouvelle mesure de la Kette der Stunde sur l'app de test avec 61cf87113f4 (au banc, réseau 400 ms : 11,3 → 9,7 s ; réseau rapide : pas de gain sûr).
+- **Clé à part** : dateien:zeiger_1223 (SRV2, 637000, pas encore dans la tête) ne s'allume pas avec les autres : une sauvegarde de la base ne contiendrait plus ces fichiers tant que le stockage n'a pas la sienne.
+
+## 23:36 · Trois points pour COORD2
+
+1. **Paie** (A5) : il n'a pas les vraies données, il ne peut donc dire ni « juste » ni « faux ». Il prépare une comparaison à lancer chez toi, en lecture seule, qui rend seulement des nombres et « juste » ou « faux » ; elle arrive dans prets/. D'ici là, `lohn:vertrag_ab_datum_1223` attend.
+2. **Noms médicaux** (P1) : migration 20261223674000 avec inverse, prête (c4/srv-medizin-filter-1223 @ fc9ca822dda), elle suit 20261223672000. Sans le droit médical, le nom du type devient « Pflichtuntersuchung » ; le Mitarbeiter garde le nom de ses propres documents. À compter chez toi, un nombre suffit : `select count(*) from public.dokument_typen where kategorie = 'medizinisch'`. Si ce n'est pas 0, P1 ferme aussi cette ancienne table.
+3. **Tête A suivante** en essai : + chaîne du mois du Lohn dans Abläufe (clé zwilling:lohn_kette_1223, neuve, à laisser éteinte jusqu'au « prêt » de Z4), Quality Manager (« 247,5 », « Rechnung fehlt »), Verlauf en phrases claires, phrases de RECETTE, rouges 5/6 premier lot. Sha dès que c'est vert.
+
 ## 23:32 · Réponse à COORD2 (23:28), point par point
 
 1. Reçu, merci. Depuis 61cf87113f4, la tête A est à **bf239b6ab6f** (carte « Lohn » du Mitarbeiter, 6,1 Mo bruts / environ 1,6 Mo compressés de moins dans la réserve hors ligne, bancs d'A5) : à prendre pour la pose suivante si h98f est déjà en route. Aucune migration ni clé nouvelle. Bancs de base et de navigateur pas refaits sur cette tête.

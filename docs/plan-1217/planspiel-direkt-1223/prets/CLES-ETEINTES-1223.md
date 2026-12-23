@@ -92,7 +92,7 @@ Les allumer change seulement l'ancienne ville, encore ouverte par les profils qu
 | `josan:oeffnung_buendel_1223` | agit avec les deux précédentes. |
 | `josan:zwilling_eins_1223` |  |
 | `komm:ohne_antwort_1223` |  |
-| `komm:reiter_sichtbar_1223` |  |
+| `komm:reiter_sichtbar_1223` | **supprimée** (COORD2, 23:05) : navigation. |
 | `ln:box_datei_zuerst_1223` |  |
 | `ln:mail_einzeln_1223` |  |
 | `ln:mail_ersatz_lnb_1223` | migration posée ; demande aussi la fonction Edge ln-mail à jour. |
@@ -117,7 +117,7 @@ Les allumer change seulement l'ancienne ville, encore ouverte par les profils qu
 | `suche:info_standard_1223` |  |
 | `suche:tippfehler_1223` |  |
 | `tagesbericht:lage_zuerst_1223` |  |
-| `ui:direkt_zu_1223` |  |
+| `ui:direkt_zu_1223` | **supprimée** (COORD2, 23:05) : elle charge la barre de navigation. |
 | `ui:tastatur_1223` |  |
 | `vernetzung:server_lauf_1223` | le serveur agit seul toutes les 15 minutes (PSA à commander, rattachements), avec 24 h d'Einspruch. |
 | `zeiterfassung:lage_zuerst_1223` |  |
@@ -134,4 +134,7 @@ Banc : app de production 24503a60c15, clés de production de 21:49, base invent�
 3. `durchfuehrung:` et `personal:` dans « Kommunikation » : la carte « Team online », vide, reste au-dessus.
 4. `projekte:info_standard_1223` : premier bouton doré dans Projekte, noir dans Projektierung.
 
-Pas encore vues à l'écran : `arbeitsunfall:`, `tagesbericht:`, `glocke:`, `suche:`, et la section 6 hors de ces onze. Je continue et n'écris que les défauts.
+**Paquet 3 et reste du paquet 2, 23:35** : 27 clés allumées ensemble (24 pages chez la Geschäftsführung, plus LN, Einsatzleitung, Mitarbeiter), 1440 et 390, comparées à la même app sans elles. **Aucun défaut nouveau vu** : pas de page qui déborde, pas d'erreur due à une clé.
+- Cloche et recherche ouvertes : la recherche corrige « Baustele » en « Baustelle », la cloche dit ce qui arrive si personne ne fait rien.
+- Avec `fix:netz_schritt_eins_1223`, « Entscheidungen » montre 167 cas dès l'ouverture ; sans elle, presque rien au même moment, car les cas arrivent plus tard. C'est l'effet voulu.
+- **Allumées sans que leur geste ait été joué** : `ln:box_datei_zuerst`, `ln:mail_einzeln`, `ln:monat_je_blatt`, `projekte:nachtrag_gruppe`, `fix:nachtrag_quelle`, `sicherung:ohne_dateien`, `perf:wochen_nachlesen`, `planspiel:fassung_stopp`, `fix:ueberholt_neu_lesen`, `glocke:erledigt_sieben`. Les pages s'ouvrent ; pour le geste, seuls les essais de leurs lots comptent.
