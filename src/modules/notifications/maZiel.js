@@ -31,7 +31,7 @@ export function maZielTab(z) {
  *  le relevé passe toutes les 20 s) : le fil s'ouvrait alors sans le message annoncé. Les deux portes existent déjà ; rien n'est écrit. */
 export function glockeNeuLesen(n, { zustand = zustandNeuLesen, abfragen = null } = {}) {
   postfachZielMerken(n && n.ziel);   // A5 : « Foto hinzugefügt » ouvre SA Baustelle, plus la première de la semaine
-  if (n && n.typ === "mitteilung") return void zustand(["state:msgs"]);
+  if (n && (n.typ === "mitteilung" || String(n.id || "").startsWith("ma-nachricht:"))) return void zustand(["state:msgs"]);
   const f = glockenFaden(n);
   if (f && abfragen) abfragen.invalidateQueries({ queryKey: ["chat", f.konvId] });
 }
