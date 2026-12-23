@@ -122,7 +122,7 @@ Aucune clé, aucune migration, rien posé.
 
 ## Ordre du Chef de 19:40 sur les écrans du Mitarbeiter (23.12.2026, 20:40)
 
-`c4/ma-platz-ecrans-1223` @ 4cc6d44037a, réuni avec `c4/app-gesamt-next-1223` @ a16ea1150f7. Clé neuve `ma:platz_1223`, **éteinte**, Empfehlung: an, fiche `docs/schalter/ma-platz-1223.md`. Aucune migration, aucun droit changé. Images avant et après : `compte4/captures/ma-platz-1223/vorher-nachher-360.png`.
+`c4/ma-platz-ecrans-1223` @ 732688279a4, réuni avec `c4/app-gesamt-next-1223` @ a16ea1150f7. Clé neuve `ma:platz_1223`, **éteinte**, Empfehlung: an, fiche `docs/schalter/ma-platz-1223.md`. Aucune migration, aucun droit changé. Images avant et après : `compte4/captures/ma-platz-1223/vorher-nachher-360.png`.
 
 | Écran (360 × 780) | Hauteur avant → après | Ce qui change |
 |---|---|---|
@@ -136,3 +136,21 @@ Aucune clé, aucune migration, rien posé.
 **Sans clé** : « Einsatzleitung prüft deine Zeit · seit heute » à 1 px du bord dans la carte du Plan → passe à la ligne, 14 px (texte posé à la main dans la page pour la mesure).
 **Gardé** : l'ordre « Alles zur Schicht », « Diese Woche » (propriétaire, 11.11.) ; tous les maillons visibles (14.12.) ; menu et barre du bas.
 **Tests** : 4 124, dont 4 101 verts et 12 rouges, déjà rouges sans ce lot (les 12 rejoués sur la base), série faite avant la dernière réunion ; après elle : 618 verts, 1 rouge connu, et les cinq écrans s'ouvrent. Pas joué : les tests de navigateur du dépôt, un vrai téléphone, la suite entière.
+
+## Cloche : le document qui bloque d'abord (23.12.2026, soir)
+
+`c4/fix-dokument-blockiert-1223` @ a12fb475a15, posé sur `reprise/c2-h97b-1223` @ 3e990376b56. Ni clé, ni migration, ni avis réécrit.
+
+- **Cause** : dans « 2× Dein Dokument ist abgelaufen », les deux avis ont la même priorité ; la ligne montrait le plus récent.
+- **Après** : l'avis « nicht mehr planbar » passe devant, avec le nom du document, puis « Bitte lade das neue Dokument in deiner Personalakte hoch. ». Plusieurs bloquants : jusqu'à trois noms. Déplié, le bloquant est le premier. Seul, son avis dit aussi le geste.
+- **Au bureau** : même ordre, sans la phrase pour le Mitarbeiter.
+- **Preuve** : vraie cloche au banc, 360 px, deux avis inventés ; image avant et après `compte4/captures/ma-platz-1223/glocke-dokument-360.png`. 8 723 tests verts, 4 rouges, les mêmes sur la base. Pas joué : tests de navigateur et de base du dépôt, vrai téléphone.
+
+## h98 : trois restes de l'Einsatzleitung (23.12.2026, soir)
+
+`c4/h98-einsatz-reste-1223` @ cb1e4660b92, posé sur `c4/h98-konto-1223` @ 3e63cb19465 (déjà réuni). Ni clé, ni migration, ni droit élargi. Contient mes points 6, 7 et 8 de `c4/app-ma-punkte-1223`. Le point 9 n'y est pas.
+
+- **« Mehr dazu »** : une ligne sans réponse ne s'affiche plus. 14 feuilles ouvertes au banc : 18 fois « nicht eingetragen » avant, 0 après.
+- **« Schritt öffnen »** : au Retour du téléphone, la liste revenait par le haut. Maintenant la carte touchée est à l'écran, avec le Retour du téléphone comme avec le bouton « Zurück ». Vu chez la Verwaltung et la LNB.
+- **« TÜV », « Führerschein », « Fahrzeug »** : sans le droit d'écrire, le bouton dit « Ansehen » et la feuille nomme le Fuhrpark.
+- **Preuve** : image `compte4/captures/h98-einsatz-1223/mehr-dazu-390.png`. Tests des dossiers touchés et de leurs gardes : 2 464 verts, 0 rouge. Pas joué : toute la série du dépôt, vrai téléphone.
