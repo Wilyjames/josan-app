@@ -108,3 +108,30 @@ Méthode que je propose :
 4. Montants : `ich.geld` suit `planspiel.lesen`, une fois l'essai « aucune paie d'une personne » vert pour les 13.
 5. Preuve : même semaine, mêmes nombres que la Geschäftsführung pour les 13, et chaque écriture toujours refusée.
 Tant que le droit de C2-ROLLEN16 n'est pas en base, ces migrations n'ouvrent rien.
+
+# Étape 2, tout lire : `c2/h96l-1223` @ 2e42b325217 (PRÊT, clé éteinte), base h97a 029389d24a4
+Contient aussi « la ville s'ouvre toujours » (115c24d5239), qui demande la page du bus 75f6d7d0434 ou plus récente.
+**Migrations** : `20261223149100`, puis `20261223659100`. La seconde doit passer après `20261223621000`, qui réécrit `app_state_lesbar` : son numéro est donc hors de ma plage. L'ordre avec `20261223160000` (C2-ROLLEN16) est libre, mais sans elle rien ne s'ouvre. Inverses écrites.
+**Clé** : `planspiel:alles_lesen_1223` (`docs/schalter/planspiel-alles-lesen-1223.md`), après les migrations et l'app.
+
+| Ouvert, au Planspiel seulement | Reste fermé |
+|---|---|
+| 28 lectures (Steuerpult, Eskalation, Stufe je Signal, Verlauf, Zeit…) | Paie et coût d'une personne |
+| Tables Kraftstoff-Wochen, Ist-Zeiten, Mail-Einstellungen der LN | Somme des salaires par Baustelle |
+| Clés fuhrpark, material, unterkunft_probleme, fuelwk | Verbandbuch, pièces médicales |
+| Coûts et Erlös par projet | Motif et jour de demande d'une absence |
+| Montants Kraftstoff pour l'Einsatzleitung | Notes des personnes (`state:notation`) |
+
+**Pièces médicales** : la barrière est la catégorie, au serveur ; une pièce sans catégorie compte comme médicale. Le Planspiel reçoit seulement « planbar » ou « fehlt / abgelaufen / ungeprüft », sans type ni date. Pas de « gültig bis » : la décision du 06.11 l'interdit, je l'ai gardée.
+
+**Vérifié**, base inventée, clés de production :
+- Serveur 837/837 : clé éteinte = réponses d'hier ; allumée, les 13 profils lisent ; Mitarbeiter et sans compte refusés ; aucune écriture ouverte ; inverse au caractère près.
+- App à 1440, 13 profils : chaque objet de la ville est le même que chez la Geschäftsführung. Deux exceptions : les Störungen (chacun a sa liste) et le jour où une absence a été demandée.
+- `state:durchfuehrung`, `state:conf`, `state:conf2` refusées une à une (Fuhrpark, Lohn) : la ville s'ouvre, 6/6.
+- Tests UTC : 8 775 verts, 2 rouges, les mêmes sur la base nue. Planspiel en heure de Berlin : 1 235 verts.
+
+**Pas vérifié** : 390 avec la clé allumée ; la vraie base ; la durée de `planbar_medizinisch` en production (une question par personne et par jour, 23 jours).
+
+**Ouverture au banc** (ms, plusieurs bancs en parallèle) : statistiker 5905, teamleiter 5791, einsatzleiter 4800, unterkunft 5301, fahrgemeinschaft 4965, projektmanager 6428, kraftstoff 7468, verwaltung 9350, material 9225, lnb 6662, qm 6224, fuhrpark 7494, lohn 9459. La cible de 6 s n'est pas tenue partout.
+
+**Reste** : la somme des salaires par Baustelle, avec « Personalkosten nicht einzeln gezeigt ». D'ici là, les coûts sont dits incomplets.
