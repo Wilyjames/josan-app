@@ -140,3 +140,8 @@ Téléphone neuf (mémoire vidée), un Sakra en Schicht à 10:00, 360 px, onze s
 
 D20 depuis Plan et D22 (« Schichten warten », « Wochenplan bestätigen », compte d'Einsätze) : FAIT, MA-RECETTE BON sur 1d5b303d759.
 
+## Largeurs, reprise du 23.12., 21:10 (tête d65535c8e25, monde inventé, 16:09)
+
+Heute, Plan, Stunden, Team et une Schicht ouverte, pour un Mitarbeiter et un Sakra, à 320, 414, 768, 1024 et 1440 : rien ne déborde, aucun mot coupé (mesuré). Regardé en image pour le Sakra : les cinq écrans à 320, Heute et Plan à 1440, la Schicht à 768 et 1440, Heute à 768.
+Un défaut vu : sous « Feierabend », le bouton de message tombait seul, collé à 768. Corrigé dans 5aa0ee07861, revu à 320, 360, 768 (images) et 1440 (mesure), pendant et après la Schicht.
+MANQUE encore : semaine vide et nuit après minuit aux autres largeurs, ouverture (3,1 s), P6, Push, un vrai téléphone.
