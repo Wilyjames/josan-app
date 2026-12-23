@@ -7,8 +7,9 @@ export const LAGE_APP_PLATZ = Object.freeze([
 export const LEITSTAND_PLATZ = Object.freeze([
   Object.freeze([" offenStart = null, teil = null }) {", " offenStart = null }) {"]),
   Object.freeze(["  const schonOben = teil === \"rest\" && zeitraum === zeitraumHotfix(zeitraumStart, heute) /* la Kette et ses tuiles sont en haut de la Lage ; un autre Zeitraum choisi ici les montre ici */; const bedRuhig =", "  const bedRuhig ="]),
-  Object.freeze(["      {teil === \"oben\" ? null : <><Held auge={", "      <Held auge={"]),
-  Object.freeze([" }} /></>}{kopf && !schonOben ? <KetteKopf ", " }} />{kopf ? <KetteKopf "]),
+  Object.freeze(["      {teil === \"oben\" ? null : <Held auge=", "      <Held auge="]),
+  Object.freeze(["/>} />}{teil === \"oben\" ? null : <WocheNachspielen zeitraum={", "/>} /><WocheNachspielen zeitraum={"]),
+  Object.freeze([" }} />}{kopf && !schonOben ? <KetteKopf ", " }} />{kopf ? <KetteKopf "]),
   Object.freeze(["      {schonOben ? null : <ul className=", "      <ul className="]),
   Object.freeze(["  </ul>}{teil === \"oben\" ? null : <EntlastenFalte id=\"", "  </ul><EntlastenFalte id=\""]),
   Object.freeze(["null}</EntlastenFalte>}</Huelle>", "null}</EntlastenFalte></Huelle>"]),

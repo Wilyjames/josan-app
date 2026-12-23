@@ -125,7 +125,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
 
   return (
     <Huelle>
-      {teil === "oben" ? null : <><Held auge={`${tt("Leitstand")} · ${tt("Gesamter Regelkreis")}`} anker="zwilling.leitstand.held"
+      {teil === "oben" ? null : <Held auge={`${tt("Leitstand")} · ${tt("Gesamter Regelkreis")}`} anker="zwilling.leitstand.held"
         satz={ph ? ph.satz : h.art === "engpass" && h.unterSoll != null ? <>„{tt(h.eng.label)}“ {tt("liegt am weitesten unter seinem Soll")}: {"\u2212\u00a0"}{hotfixAnzeigeAn() ? satzEnde(std(h.unterSoll)) : <>{std(h.unterSoll)}.</>}</>
           : h.art === "engpass" ? <>„{tt(h.eng.label)}“ {tt("verliert die meisten Stunden")}: − {hotfixAnzeigeAn() ? satzEnde(std(h.eng.verlust)) : <>{std(h.eng.verlust)}.</>}</>
           : h.art === "ok" && h.nachSoll ? tt("Kein Glied liegt unter seinem Soll.")
@@ -135,7 +135,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
         zahl={ph ? ph.zahl : h.anteil == null ? null : anteil(h.anteil)} zahlText={ph ? ph.zahlText : h.offen > 0 ? tt("nachgewiesen am Ende der Kette") : tt("bis zum Ende der Kette")}
         zahlFuss={ph ? [ph.fuss, `${tt("Stand")} ${tt(frischeText(f))}`].join(" · ") : lesbarAn() && h.anteil != null ? <>{[basisText(h.anteil * basis, basis, kwText(r.fenster ? r.fenster.montag : null)), `${tt("Stand")} ${tt(frischeText(f))}`].filter(Boolean).join(" · ")}{lageRahmen(r, basis) ? <small data-lesbar="rahmen" style={{ display: "block", maxWidth: "24rem" }}>{lageRahmen(r, basis)}</small> : null}</> : `${tt("Stand")} ${tt(frischeText(f))}`} fussTon={f.stufe === "veraltet" ? "gefahr" : null}
         chips={q6An() ? <Zeitregler wert={zeitraum} heute={heute} zu={vorwocheZu(zeitraum, heute)} setzen={(k) => { setZeitraum(k); setOffen(null); }} />   /* Q6 15.6 : le curseur libre */
-          : <Filter label="Zeitraum" wert={zeitraum} setzen={(k) => { setZeitraum(k); setOffen(null); }} optionen={ZEITRAEUME.map((z) => [z.key, z.label])} />} /><WocheNachspielen zeitraum={zeitraum} heute={heute} daten={daten} kette={kette} zu={vorwocheZu(zeitraum, heute)} waehlen={(k) => { setZeitraum(k); setOffen(null); }} /></>}{kopf && !schonOben ? <KetteKopf kette={kette} soll={soll} basis={basis} offen={offen} setOffen={setOffen} detail={gliedAuf} leer={r.leer} ganz={r.ganz} onGehZu={onGehZu} /> : null}
+          : <Filter label="Zeitraum" wert={zeitraum} setzen={(k) => { setZeitraum(k); setOffen(null); }} optionen={ZEITRAEUME.map((z) => [z.key, z.label])} />} />}{teil === "oben" ? null : <WocheNachspielen zeitraum={zeitraum} heute={heute} daten={daten} kette={kette} zu={vorwocheZu(zeitraum, heute)} waehlen={(k) => { setZeitraum(k); setOffen(null); }} />}{kopf && !schonOben ? <KetteKopf kette={kette} soll={soll} basis={basis} offen={offen} setOffen={setOffen} detail={gliedAuf} leer={r.leer} ganz={r.ganz} onGehZu={onGehZu} /> : null}
 
       {schonOben ? null : <ul className="zpl-zahlen zls-kacheln" aria-label={tt("Zustand")}>
         {kacheln.filter((k) => !(r.leer && k.wert == null)).map((k) => hfTexteAn() ? <Kennzahl key={k.key} anker={k.key} {...kachelWorte(k)} ton={k.wert == null && hotfixAnzeigeAn() ? null : k.ton === "gefahr" ? "gefahr" : k.ton === "ok" ? "ok" : null} ziel={kachelZiel(k, { kette, aus, bedOffen, onGehZu, oeffnen: setOffen })} /> : <Kennzahl key={k.key} anker={k.key} label={k.titel} ton={k.wert == null && hotfixAnzeigeAn() ? null : k.ton === "gefahr" ? "gefahr" : k.ton === "ok" ? "ok" : null}
