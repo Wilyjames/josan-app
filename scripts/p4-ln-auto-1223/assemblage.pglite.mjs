@@ -43,10 +43,10 @@ assert.equal(post(), 0); assert.deepEqual(w.graph.gesendet(), []);
 const l = await lage(); assert.ok(l.maengel.some((m) => m.code === "bestaetigung")); assert.deepEqual(l.wartend.map((x) => x.nummer), [frei.lnNummer]);
 schritt(3, "libéré, sans Ja : trois passages, un Termin compris, 0 e-mail ; « LN-Versand » montre " + l.wartend[0].nummer + " pour " + l.empfaenger.an.join(", "));
 
-const ja = await w.ruf("bestaetigen", { projekt_key: projekt.id, gesehen: l.wartend.map((x) => `${x.id}:${x.version}`) });
+const ja = await w.ruf("bestaetigen", { projekt_key: projekt.id, art: "immer", gesehen: l.wartend.map((x) => `${x.id}:${x.version}`), stand: l.stand });
 assert.equal(ja.ok, true); assert.equal(post(), 0);
 assert.deepEqual(code(await box()), ["was", "an", "termin", "von_selbst"]);
-schritt(4, "Ja dans « LN-Versand » : accepté, rien ne part au clic ; la boîte d'une Freigabe suivante avertit maintenant du départ sans question");
+schritt(4, "« Ja, auch künftig » dans « LN-Versand » : accepté, rien ne part au clic ; la boîte d'une Freigabe suivante avertit maintenant du départ sans question");
 
 jetzt = "2026-07-06T07:05:00Z"; await w.dienst(); jetzt = "2026-07-06T07:15:00Z"; await w.dienst(); jetzt = "2026-07-13T07:05:00Z"; await w.dienst();
 assert.equal(post(), 1); const m = w.graph.postfach[0].message;

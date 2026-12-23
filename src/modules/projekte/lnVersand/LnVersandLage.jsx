@@ -3,7 +3,8 @@
 //  Lu par la fonction de bord (ln-mail, action « lage » : le code même de l'envoi). Elle ne répond pas → l'écran le DIT et
 //  montre les seuls réglages lus ici ; panne, droit refusé et « rien » restent trois phrases différentes.
 //  LE OUI : le bouton n'apparaît que sous la liste ouverte (LN et destinataires) ; il ne part qu'avec cette liste-là, et la
-//  fonction de bord refuse si elle a changé. Sans ce oui, aucun envoi automatique.
+//  fonction de bord refuse si elle a changé, réglages compris. Sans ce oui, aucun envoi automatique. Deux oui, dits avant le
+//  clic : « für diese Woche » (les LN de cette liste) et « auch künftig ». Un réglage changé fait tomber le oui (en base).
 // ============================================================
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -45,9 +46,13 @@ function Warteliste({ l, darfSenden, laeuft, onJa, onSenden }) {
           {darfSenden && l.bereit && <button type="button" className="btn-ghost sm" disabled={laeuft} onClick={() => onSenden(l, p)}>{tt("Jetzt versenden")}</button>}
         </div>))}</div>}
       <p className="pa2-hinweis">{`${tt("Empfänger")}: ${l.empfaenger.an.join(", ") || "–"}${l.empfaenger.cc.length ? ` · CC: ${l.empfaenger.cc.join(", ")}` : ""}${l.empfaenger.bcc.length ? ` · BCC: ${l.empfaenger.bcc.join(", ")}` : ""}`}</p>
+      <p className="pa2-hinweis">{`${tt("Absender")}: ${l.absender.zustaendig || "–"}${l.absender.vertretung ? ` · ${tt("Vertretung")}: ${l.absender.vertretung}` : ""}`}</p>
+      {l.naechster && <p className="pa2-hinweis">{`${tt("Nächster Termin")}: ${tagDe(l.naechster.tag)} ${l.naechster.uhrzeit}`}</p>}
       {l.bestaetigt === false && darfSenden && (l.bereit
-        ? <><p className="pa2-hinweis">{`${tt("Mit der Bestätigung sendet die App freigegebene LN dieses Projekts künftig von selbst.")} ${wochen.length ? wann : ""}`}</p>
-          <div className="lnv-fuss"><button type="button" className="btn-prim" disabled={laeuft} data-anker="ln-versand.bestaetigen" onClick={() => onJa(l)}>{tt("Gesehen, automatisch senden")}</button></div></>
+        ? <>{l.einmal > 0 && <><p className="pa2-hinweis">{`${tt("Ja für diese Woche")}: ${l.einmal === 1 ? tt("nur der LN dieser Liste geht raus.") : tt("nur die LN dieser Liste gehen raus.")} ${wann} ${tt("Für jeden weiteren LN fragt die App wieder.")}`}</p>
+            <div className="lnv-fuss"><button type="button" className="btn-prim" disabled={laeuft} data-anker="ln-versand.bestaetigen" onClick={() => onJa(l, "einmal")}>{`${tt("Ja für diese Woche")} (${l.einmal} LN)`}</button></div></>}
+          <p className="pa2-hinweis">{`${tt("Ja, auch künftig")}: ${tt("auch jeder spätere freigegebene LN dieses Projekts geht ohne neue Frage raus.")} ${tt("Ändern sich Empfänger, Absender oder Termin, fragt die App neu.")}`}</p>
+          <div className="lnv-fuss"><button type="button" className="btn-ghost" disabled={laeuft} data-anker="ln-versand.bestaetigen-immer" onClick={() => onJa(l, "immer")}>{tt("Ja, auch künftig")}</button></div></>
         : <p className="pa2-hinweis">{tt("Bestätigen geht erst, wenn die fehlenden Einstellungen ergänzt sind.")}</p>)}
     </div>}
   </>);
@@ -119,9 +124,10 @@ export default function LnVersandLage({ onProjekt = null, akteur = "", d, buero,
                   : m.wo.ort === "projekt" && onProjekt ? <button type="button" className="btn-ghost sm" onClick={() => onProjekt(l.key)}>{`${tt("Öffnen")}: ${tt("Projekt, LN-Buchstabe")}`}</button>
                   : <small>{m.wo.ort.startsWith("ja") ? tt(WO[m.wo.ort]) : `${tt("Wo")}: ${tt(WO[m.wo.ort])}`}</small>}
               </div>{Array.isArray(m.lns) && m.lns.length > 0 && <Blockierer m={m} laeuft={laeuft} onOeffnen={oeffnen} onNummer={nummer} />}</Fragment>)}
+              {l.bestaetigt === true && l.ja && <small data-anker="ln-versand.ja-stand">{l.ja === "immer" ? tt("Bestätigt, auch künftig: jeder freigegebene LN geht ohne neue Frage raus. Anhalten: Zeitplan › pausieren.") : tt("Bestätigt nur für die LN dieser Liste. Danach fragt die App wieder.")}</small>}
               {!darfSchreiben && sperrt.some((m) => m.wo.ort === "versand") && <small>{tt("Diese Einstellungen ändert die Leitung.")}</small>}
               {gelesen && (l.wartend.length > 0 || l.bestaetigt === false) && <Warteliste l={l} darfSenden={darfSenden} laeuft={laeuft}
-                onJa={(x) => tun("bestaetigen", { projekt_key: x.key, gesehen: x.wartend.map(lnMarke) }, "Bestätigt.")}
+                onJa={(x, art) => tun("bestaetigen", { projekt_key: x.key, art, gesehen: x.wartend.map(lnMarke), stand: x.stand }, art === "immer" ? "Bestätigt, auch künftig." : "Bestätigt für diese Liste.")}
                 onSenden={(x, p) => tun("senden", { projekt_key: x.key, tag: p.von }, "Versand ausgelöst.")} />}
             </div>
           </div>);

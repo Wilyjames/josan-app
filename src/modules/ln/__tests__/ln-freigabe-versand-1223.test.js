@@ -21,6 +21,8 @@ describe("versandAussicht", () => {
   it("oui pas encore donné : rien ne part seul ; oui donné : averti", () => {
     expect(codes(lies({ einstellungen: [G, { ...P, bestaetigt_am: null }] }))).toEqual(["was", "an", "ja_fehlt", "termin"]);
     expect(codes(lies({ einstellungen: [G, { ...P, bestaetigt_am: "2026-12-22T08:00:00Z" }] }))).toContain("von_selbst");
+    // oui « pour cette liste » : un LN libéré après n'en fait pas partie
+    expect(codes(lies({ einstellungen: [G, { ...P, bestaetigt_am: "2026-12-22T08:00:00Z", bestaetigt_lns: ["d0:1"] }] }))).toEqual(["was", "an", "ja_fehlt", "termin"]);
   });
   it("sans adresse propre : les destinataires standard ; aucun : c'est dit", () => {
     expect(wert(lies({ einstellungen: [G, { ...P, an: [] }] }), "an")).toBe("alle@beispiel.test");

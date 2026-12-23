@@ -40,9 +40,10 @@ export function versandAussicht({ dokument = null, einstellungen = null, projekt
   const plan = planNormal({ ...(global.plan || {}), ...(p.plan || {}) });
   const t = naechsterTermin(plan, jetzt);
   if (!t) { an("hand", tt("Der Versand ist pausiert oder nur von Hand: ohne „Jetzt versenden“ geht nichts hinaus.")); return zeilen; }
-  if (p.bestaetigt_am === null) an("ja_fehlt", tt("Von selbst geht nichts hinaus: zuerst muss eine Person in „LN-Versand“ Ja sagen."));
+  const ohneJa = p.bestaetigt_am === null || Array.isArray(p.bestaetigt_lns);   // un oui « pour cette liste » ne couvre pas un LN libéré après lui
+  if (ohneJa) an("ja_fehlt", tt("Von selbst geht nichts hinaus: zuerst muss eine Person in „LN-Versand“ Ja sagen."));
   an("termin", tt("Nächster Versandtermin"), `${WT[new Date(`${t.tag}T12:00:00Z`).getUTCDay()]} ${tagDe(t.tag)}, ${t.uhrzeit}`);
-  if (p.bestaetigt_am !== null) an("von_selbst", plan.nachtrag === "sofort"
+  if (!ohneJa) an("von_selbst", plan.nachtrag === "sofort"
     ? tt("Achtung: der Leistungsnachweis kann ohne weitere Rückfrage hinausgehen, auch schon in wenigen Minuten.")
     : tt("Achtung: der Leistungsnachweis kann zu diesem Termin ohne weitere Rückfrage hinausgehen."));
   return zeilen;

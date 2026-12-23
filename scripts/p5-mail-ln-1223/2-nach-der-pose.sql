@@ -1,9 +1,9 @@
 -- P5-MAIL-LN · APRÈS la pose (migration PUIS Edge ln-mail). Lecture seule, nombres et codes seulement.
 -- À jouer 15 minutes après l'Edge : un passage de la tâche doit avoir eu lieu.
-select '1 Spalten für das Ja vorhanden' as messung, (count(*) = 2)::text as wert from information_schema.columns
-  where table_schema = 'public' and table_name = 'ln_mail_einstellungen' and column_name in ('bestaetigt_am', 'bestaetigt_von')
+select '1 Spalten für das Ja vorhanden' as messung, (count(*) = 4)::text as wert from information_schema.columns
+  where table_schema = 'public' and table_name = 'ln_mail_einstellungen' and column_name in ('bestaetigt_am', 'bestaetigt_von', 'bestaetigt_lns', 'bestaetigt_weg')
 union all select '2 neue Funktionen nur für den Dienst', bool_and(not has_function_privilege('authenticated', f, 'execute') and not has_function_privilege('anon', f, 'execute') and has_function_privilege('service_role', f, 'execute'))::text
-  from unnest(array['public.ln_mail_bestaetigen(text,uuid)', 'public.ln_mail_lauf_ergebnis(jsonb)']) f
+  from unnest(array['public.ln_mail_bestaetigen(text,uuid,text,text[])', 'public.ln_mail_ja_staende()', 'public.ln_mail_lauf_ergebnis(jsonb)']) f
 union all select '3 Projekte mit Ja', count(*) filter (where bestaetigt_am is not null)::text from public.ln_mail_einstellungen
 union all select '4 Edge neu (Ergebnis der letzten 20 Minuten)', coalesce((select (ergebnis_am > now() - interval '20 minutes')::text from public.ln_mail_uhr where id = 1), 'false')
 union all select '5 Ergebnis des letzten Durchgangs', coalesce((select ergebnis::text from public.ln_mail_uhr where id = 1), 'noch keins')
