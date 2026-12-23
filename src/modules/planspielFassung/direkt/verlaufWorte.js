@@ -14,6 +14,8 @@ const GESCHLOSSEN = /antrag|abwesenheit|krank|urlaub|vorschuss|lohn|gehalt|künd
 const aufgabe = (t) => (!istKlartext(t) ? '' : GESCHLOSSEN.test(t) ? 'eine Aufgabe aus einem geschlossenen Bereich' : `„${S(t)}“`)
 export const FELD = Object.freeze({ name: 'Name', vorname: 'Vorname', nachname: 'Nachname', telefon: 'Telefonnummer', tel: 'Telefonnummer', handy: 'Telefonnummer', email: 'E-Mail-Adresse', mail: 'E-Mail-Adresse', adresse: 'Adresse', strasse: 'Adresse', plz: 'Adresse', ort: 'Adresse', funktion: 'Funktion', funktionen: 'Funktionen', planKontingentH: 'Stunden der Planung', kontingentH: 'Stunden der Planung', einsatzbereich: 'Einsatzbereich', bueroArbeitstage: 'Arbeitstage', arbeitstage: 'Arbeitstage', eintritt: 'Eintritt', austritt: 'Austritt', geburtsdatum: 'Geburtsdatum', geburtstag: 'Geburtsdatum', aktiv: 'aktiv oder nicht', status: 'Stand', sprache: 'Sprache', qualifikationen: 'Qualifikationen', fuehrerschein: 'Führerschein', notiz: 'Notiz', bemerkung: 'Notiz', pause: 'Pause', personalnummer: 'Personalnummer', persNr: 'Personalnummer', preis: 'Preis', bestand: 'Bestand', mindest: 'Mindestbestand', kategorie: 'Art', einheit: 'Einheit', standort: 'Standort', verbrauch: 'Verbrauch', tuevBis: 'TÜV', versicherungBis: 'Versicherung', kennzeichen: 'Kennzeichen', plaetze: 'Plätze', betten: 'Betten', kostenMonat: 'Kosten', fahrer: 'Fahrer', mitfahrer: 'Mitfahrer', fahrzeugId: 'Fahrzeug', datum: 'Tag', baustelle: 'Baustelle', abfahrtZeit: 'Abfahrt', abfahrtOrt: 'Ort der Abfahrt', treffpunkt: 'Treffpunkt', titel: 'Titel', deadline: 'Frist', prioritaet: 'Dringlichkeit', beschreibung: 'Beschreibung', auftraggeber: 'Auftraggeber', von: 'Beginn', bis: 'Ende', beginn: 'Beginn', ende: 'Ende' })
 const LOHNFELD = /lohn|gehalt|steuer|bank|iban|kasse|sozial|tarif|zuschlag|vorschuss/i
+/** Un champ de la paie, ou un champ que cette liste ne connaît pas : sans nom ni sujet pour qui ne lit pas la paie. */
+export const lohnfeld = (d) => { const f = S(d && d.feld); return LOHNFELD.test(f) || !FELD[f] }
 const feldWort = (f) => (LOHNFELD.test(f) ? 'Angaben für den Lohn' : FELD[f] || '')
 const MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
 const monat = (v) => { const m = /^(\d{4})-(\d\d)$/.exec(S(v)); return m && MON[+m[2] - 1] ? `${MON[+m[2] - 1]} ${m[1]}` : '' }
@@ -29,7 +31,7 @@ const F = 'Fahrgemeinschaft', JE = Object.freeze({
   unterkunft: { angelegt: 'Neue Unterkunft', geaendert: 'Unterkunft geändert', geloescht: 'Unterkunft gelöscht', belegt: 'Bett belegt', freigegeben: 'Bett wieder frei', tag_gesetzt: 'Übernachtung eingetragen', tag_entfernt: 'Übernachtung entfernt', regeln_geaendert: 'Regeln der Unterkunft geändert' },
 })
 /** Un libellé sans parenthèses de service ni tirets. */
-export const wortKlar = (akt, wort, dom = '') => (JE[dom] && JE[dom][akt]) || WORT[akt] || S(wort).replace(/_/g, ' ').replace(/ \((Dispo-Nachricht|Dubletten|Fehler|Sicherung|Ausgangswert)[^)]*\)/g, '').replace(/ [—–] /g, ', ')
+export const wortKlar = (akt, wort, dom = '') => (JE[dom] && JE[dom][akt]) || WORT[akt] || S(wort).startsWith('Antrag: ') && S(wort).replace(': ', ' ') || S(wort).replace(/_/g, ' ').replace(/ \((Dispo-Nachricht|Dubletten|Fehler|Sicherung|Ausgangswert)[^)]*\)/g, '').replace(/ [—–] /g, ', ').replace(/: /g, ', ')
 
 /** Les magasins déjà ouverts à cette personne → numéro → { was, p, wer, bs, tag, sonder, kette }. Un magasin absent ne donne rien. */
 export function sachenAus(k = {}) {
@@ -97,7 +99,7 @@ const ZU = /^(antraege|abwesenheit|sonstige_antraege|notation|urlaub)$/
  * Les parties d'une phrase : { wort, was, wer, bs, tag, woche, extra, zu }. `person` : le nom de la personne de la ligne (déjà permis ici) ; `akteur` : qui l'a fait.
  * `zu` : domaine fermé, la phrase entière est donnée. Sans rien à nommer, `leer` : la phrase le dira avec des mots.
  */
-export function teileVon({ akt, dom, d: d0, ref, vorher, nachher, wort, person, akteur, sache, bewertung = {}, ketteWort = (c) => c, schrittWort = (c) => c }) {
+export function teileVon({ akt, dom, d: d0, ref, vorher, nachher, wort, person, akteur, sache, bewertung = {}, darfLohn = false, ketteWort = (c) => c, schrittWort = (c) => c }) {
   const d = { ...(ref && typeof ref === 'object' ? ref : {}), ...d0 }, w = wortKlar(akt, wort, dom), o = { wort: w }
   if (dom === 'notation' && /^notenvorschlag_(erstellt|entschieden)$/.test(akt)) return { satz: bewertungSatz(akt, d, nachher, bewertung), zu: true }
   if (ZU.test(dom) || /^vertrag_kontingent/.test(akt)) return { wort: w, was: 'der Inhalt bleibt geschlossen', zu: true }
@@ -105,7 +107,10 @@ export function teileVon({ akt, dom, d: d0, ref, vorher, nachher, wort, person, 
   if (sache) { if (sache.was) o.was = sache.was; if (sache.bs) o.bs = sache.bs; if (sache.tag) o.tag = sache.tag; if (sache.woche) o.woche = sache.woche; if (sache.wer) o.wer = sache.wer; if (sache.p) o.p = sache.p }
   if (dom === 'kraftstoff' && sache && !sache.was) o.vor = sache.sonder ? 'Sonderfahrt' : 'Fahrt'
   if (/^kette_/.test(akt)) { const c = d.kette || (sache && sache.kette); o.was = [c && ketteWort(c), d.schritt && schrittWort(d.schritt)].filter(istKlartext).join(', Schritt „') + (c && d.schritt && istKlartext(schrittWort(d.schritt)) && istKlartext(ketteWort(c)) ? '“' : '') }
-  if (akt === 'mitarbeiter_geaendert') { o.was = feldWort(S(d.feld)) || 'ein Feld der Personalakte'; return o }
+  if (akt === 'mitarbeiter_geaendert') {
+    if (LOHNFELD.test(S(d.feld))) return darfLohn ? { wort: w, was: 'Angaben für den Lohn', wer: person || '' } : { wort: w, was: 'der Inhalt bleibt geschlossen', zu: true }
+    return { wort: w, was: feldWort(S(d.feld)) || 'ein Feld der Personalakte' }
+  }
   if (/^(baustelle_umbenannt|bestaetigungen_umbenannt)$/.test(akt) && istKlartext(vorher) && istKlartext(nachher)) { o.was = `${S(vorher)} heißt jetzt ${S(nachher)}`; return o }
   if (!o.was) o.was = eigeneSache(dom, d, akt)
   if (/^papierkorb_/.test(akt)) o.was = `aus dem Bereich „${PAPIERKORB[d.domaene] || 'Büro'}“`
@@ -119,7 +124,7 @@ export function teileVon({ akt, dom, d: d0, ref, vorher, nachher, wort, person, 
   if (/^ln_kw_/.test(akt) && S(String(d.kw ?? ''))) o.was = kwWort(d.kw)
   if (akt === 'baustelle_geloescht' && L(d.geloescht).some(istKlartext)) o.was = L(d.geloescht).filter(istKlartext).slice(0, 3).join(', ')
   if (akt === 'bestaetigung_erinnert' && +d.anzahl > 0) o.was = +d.anzahl === 1 ? 'eine Person' : `${+d.anzahl} Personen`
-  const f = d.feld ? [d.feld] : L(d.felder), fw = [...new Set(f.map((x) => (typeof x === 'string' ? feldWort(x) : '')).filter(Boolean))]; if (fw.length) o.extra = (/geaendert$/.test(akt) ? '' : 'geändert: ') + fw.slice(0, 4).join(', ')
+  const f = d.feld ? [d.feld] : L(d.felder), fw0 = f.map((x) => (typeof x === 'string' && (darfLohn || !LOHNFELD.test(x)) ? feldWort(x) : '')), fw = [...new Set(fw0.filter(Boolean))]; if (fw.length) o.extra = (/geaendert$/.test(akt) ? '' : 'geändert: ') + fw.slice(0, 4).join(', ')
   if (akt === 'tankbeleg_geprueft' || akt === 'tankbeleg_teil_geprueft') o.extra = d.korrektur || d.kontoKorrektur ? 'der Betrag wurde berichtigt' : 'der Beleg stimmt'
   if (person && !o.wer) o.wer = person
   if (o.wer && akteur && S(o.wer).toLowerCase() === S(akteur).toLowerCase() && (o.was || o.bs || o.vor)) delete o.wer   // la même personne est déjà nommée comme celle qui l'a fait
@@ -132,13 +137,15 @@ export const NICHTS = { person: 'wessen Zugang, steht nicht im Verlauf', sache: 
 
 /** Une personne répond : son nom d'abord. */
 const ANTWORT = { schicht_bestaetigt: 'hat zugesagt', schicht_abgelehnt: 'hat abgesagt', woche_bestaetigt: 'hat die ganze Woche zugesagt', schicht_pendeln: 'pendelt und braucht kein Bett' }
+const OHNE_BS = 'Baustelle steht nicht im Verlauf'
 /** Les parties → la phrase. `wann` : le jour ou la semaine, déjà en mots. */
 export function satzAus(o, { akt, dom, wo, wann, extra, person, kopfPerson }) {
   if (o.satz) return o.satz
   if (o.zu) return `${o.wort}: ${o.was}`
   const ort = wo || o.bs || '', a = ANTWORT[akt], n = a && (person || kopfPerson)
   if (akt === 'plan_kasten_uebernommen' && kopfPerson) return ort ? `${kopfPerson} plant jetzt ${[ort, wann].filter(Boolean).join(', ')}` : `${kopfPerson} plant jetzt${wann ? ' die ' + wann : ': Baustelle steht nicht im Verlauf'}`
-  if (akt === 'plan_kasten_freigegeben') return ort ? `${[ort, wann].filter(Boolean).join(', ')}: Planung abgegeben` : `Planung abgegeben: ${wann || 'Woche steht nicht im Verlauf'}`
+  if (akt === 'plan_kasten_freigegeben') return ort ? `${[ort, wann].filter(Boolean).join(', ')}: Planung abgegeben` : `Planung abgegeben: ${[OHNE_BS, wann].filter(Boolean).join(', ')}`
+  if (akt === 'personenzeile_geloescht' && !ort) return `${o.wort}: ${[OHNE_BS, wann].filter(Boolean).join(', ')}`
   const fahrt = o.vor ? [o.vor === 'Fahrt' && ort ? `Fahrt nach ${ort}` : o.vor] : [ort], teile = [n ? '' : o.was, n ? '' : o.wer, ...fahrt, wann, o.mo, extra, o.extra].filter((x, i, l) => x && l.indexOf(x) === i)
   return `${n ? `${n} ${a}` : o.wort}: ${teile.length ? teile.join(', ') : NICHTS[dom === 'zugaenge' ? 'person' : 'sache']}`
 }

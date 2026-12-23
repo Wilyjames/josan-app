@@ -5,10 +5,10 @@ import { ohneAdresse } from '../ohneAdresse.js'
 import { berlin, kwVon } from '../kontext.js'
 import { korrekturAus } from '../korrektur.js'
 import { tagAusText } from '../zeit/daten.js'
-import { ansichtOffen } from '../../../../lib/rechteSpeicher.js'
+import { ansichtOffen, rechtOderStandard } from '../../../../lib/rechteSpeicher.js'
 import { echteEreignisse, istEinteilung, tagWort } from '../klareSaetze.js'
 import { abgeleiteteSid } from '../../../../lib/schichtId.js'
-import { NUR_TECHNIK, sachenAus, sacheVon, satzAus, teileVon } from '../verlaufWorte.js'
+import { lohnfeld, NUR_TECHNIK, sachenAus, sacheVon, satzAus, teileVon } from '../verlaufWorte.js'
 export const NACH = { bestaetigung: 'einsatzleitung', plan: 'wochenplan', planung: 'wochenplan', durchfuehrung: 'baustelle', ln: 'berichte', kraftstoff: 'kraftstoff', koordination: 'signale', stammdaten: 'mitarbeiter', antraege: 'antraege', notation: 'mitarbeiter', zeitbefund: 'lohn', notifications: 'signale', chat: 'kommunikation', app: 'kommunikation', zugaenge: 'administrator', dateien: 'verwaltung', unterkunft: 'unterkunft', statistik: 'lohn', system: 'administrator', smart: 'zwilling', dossier: 'zwilling' }
 const GLEIS = { bestaetigung: 'g3', plan: 'g2', planung: 'g2', durchfuehrung: 'g4', ln: 'g5', zeitbefund: 'g6' }
 const VON = { mitarbeiter: 'mitarbeiter', einsatzleiter: 'einsatzleitung', administrator: 'administrator', kraftstoff: 'kraftstoff', ln_manager: 'berichte', projektmanager: 'projektmanager', chefin: 'chefin', material: 'material', verwaltung: 'verwaltung', fuhrpark: 'fuhrpark' }
@@ -19,6 +19,8 @@ const istLohn = (dom, akt) => LOHN.has(dom) || /^lohn/.test(dom) || akt === 'loh
 const ERSATZ = { schicht_bestaetigt: 'Schicht bestätigt', schicht_abgelehnt: 'Schicht abgelehnt', schicht_pendeln: 'Schicht beantwortet: pendelt', plan_woche_ersetzt: 'Woche im Plan ersetzt', plan_material_zugeordnet: 'Material im Plan zugeordnet', vertrag_kontingent_freigabe: 'Stundenkontingent freigegeben', vertrag_kontingent_freigabe_zurueck: 'Freigabe des Stundenkontingents zurückgenommen', ausstand_automatisch_beiseitegelegt: 'Ausstehende Änderung beiseitegelegt' }
 const zahl = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`
 const klein = (n) => String(n || '').toLowerCase().replace(/\s+/g, ' ').trim()
+/** Les domaines où `ref` est le numéro d'UNE chose (dans plan, c'est la semaine ; dans stammdaten, une personne). */
+const MERKT = /^(kraftstoff|fuhrpark|material|koordination|kette|ketten|statistik|audit|dossier|projekte)$/
 const TAG_ISO = /^\d{4}-\d\d-\d\d$/   // certaines lignes rangent un jour là où d'autres rangent une semaine
 /** Le jour d'une date écrite ; une heure complète se lit à l'heure de Berlin. */
 const tagVon = (v) => (/^\d{4}-\d\d-\d\dT/.test(v || '') ? berlin(v).tag : tagAusText(v))
@@ -27,11 +29,11 @@ const plus = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).to
 export function montagAusTag(t) { const m = /^(\d\d)\.(\d\d)-(\d\d)\.(\d\d)\.(\d\d)$/.exec(t || ''); return m ? `${2000 + +m[5] - (m[2] === '12' && m[4] === '01' ? 1 : 0)}-${m[2]}-${m[1]}` : null }
 
 /** Rein: die Einträge (aufsteigend) → { ereignisse, tage, zaehl … }. `welt`: wochen (Leitstand), mitarbeiter, montag; `mod`: aktionWort, berlinZeit, kwVon. */
-export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, heute, zusage, sachen, ketteWort, schrittWort, darfBewertung = false }, { aktionWort, berlinZeit, kwVon }) {
+export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, heute, zusage, sachen, ketteWort, schrittWort, darfBewertung = false, darfLohn = false }, { aktionWort, berlinZeit, kwVon }) {
   const WO = new Map(wochen.map((w) => [w.tag, w])), MA = new Map(mitarbeiter.map((m) => [String(m.id), m.name || m.n])), nach = new Map([...MA].map(([i, n]) => [klein(n), i])), idVon = (n) => nach.get(klein(n)) || null
   const kw = (t) => { const m = montagAusTag(t); return m ? 'KW ' + kwVon(m) : t }
   const bsVon = (t, b) => { const k = (((WO.get(t) || {}).blocks) || [])[b], n = k && (Array.isArray(k.titles) ? k.titles.find(Boolean) : k.titles); return n ? String(typeof n === 'object' ? n.name || n.t || '' : n).trim() : null }
-  const zeilen = [], tage = {}, zaehl = { art: {}, nach: {}, profil: {} }, plus1 = (o, k) => { o[k] = (o[k] || 0) + 1 }, neuW = new Map(), jahr = (heute || montag || '').slice(0, 4), je = new Map(), kastenVon = new Map()   // je : ce qu'une autre ligne du même numéro a déjà nommé ; kastenVon : quelle Baustelle quelqu'un a prise en main
+  const zeilen = [], tage = {}, zaehl = { art: {}, nach: {}, profil: {} }, plus1 = (o, k) => { o[k] = (o[k] || 0) + 1 }, neuW = new Map(), jahr = (heute || montag || '').slice(0, 4), je = new Map()   // je : le NOM de la chose, dit par une autre ligne du même numéro ; jamais une Baustelle, un jour ou une personne (ABNAHME-2, 23.12. : une Baustelle fausse et un nom à côté de la paie)
   const tw = (iso) => tagWort(iso, jahr)
   let ORT = null; const ortVon = (sid) => { if (!ORT) { ORT = new Map(); for (const w of wochen) (w.blocks || []).forEach((k, b) => { for (let i = 0; i < 7; i++) { const s = ((k.days || [])[i] || {}).sid; if (s) ORT.set(s, [w.tag, b, i]); ORT.set(abgeleiteteSid(w.tag, b, i), [w.tag, b, i]) } }) } return ORT.get(sid) || null }   // le numéro d'une Schicht → sa case, seulement quand une ligne le demande
   for (const z of eintraege) {
@@ -60,12 +62,12 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, 
       if (akt === 'unterkunft_entscheidung_festgehalten' && d.von) wann = d.bis ? `${tw(d.von)} bis ${tw(d.bis)}` : `ab ${tw(d.von)}`
       const person = pid ? MA.get(String(pid)) || null : null
       if (person && akt !== 'mitarbeiter_geaendert') e.person = person
-      if (pid) e.personId = pid
+      if (pid && !(akt === 'mitarbeiter_geaendert' && !darfLohn && lohnfeld(d))) e.personId = pid
       e.wer = glocke ? null : ohneAdresse(z.akteur); if (glocke) e.geschuetzt = true
       if (!istEinteilung(dom, akt)) {
-        const nr = typeof ref === 'string' && ref ? `${dom}:${ref}` : null, kasten = `${z.akteur}|${woche}`; if (akt === 'plan_kasten_uebernommen' && wo) kastenVon.set(kasten, wo); if (akt === 'plan_kasten_freigegeben' && !wo) { wo = kastenVon.get(kasten) || null; kastenVon.delete(kasten) }
-        const t0 = teileVon({ akt, dom, d, ref, vorher: z.vorher, nachher: z.nachher, wort, person: glocke || !pid ? null : person, akteur: z.akteur, sache: sacheVon(sachen, dom, ref, d) || (nr && je.get(nr)) || null, ketteWort, schrittWort, bewertung: { darf: darfBewertung, name: darfBewertung ? MA.get(String(d.mitarbeiterId)) || null : null, wo, wann: wann || (tagVon(d.datum) ? tw(tagVon(d.datum)) : null) } })
-        if (nr && !t0.zu) je.set(nr, { ...je.get(nr), ...Object.fromEntries([['was', dom === 'kette' || dom === 'stammdaten' ? '' : t0.was], ['wer', person], ['bs', wo || t0.bs], ['tag', tag || t0.tag], ['kette', d.kette]].filter((x) => x[1])) })
+        const nr = typeof ref === 'string' && ref && MERKT.test(dom) ? `${dom}:${ref}` : null
+        const t0 = teileVon({ akt, dom, d, ref, vorher: z.vorher, nachher: z.nachher, wort, person: glocke || !pid ? null : person, akteur: z.akteur, sache: sacheVon(sachen, dom, ref, d) || (nr && je.get(nr)) || null, ketteWort, schrittWort, darfLohn, bewertung: { darf: darfBewertung, name: darfBewertung ? MA.get(String(d.mitarbeiterId)) || null : null, wo, wann: wann || (tagVon(d.datum) ? tw(tagVon(d.datum)) : null) } })
+        if (nr && !t0.zu) { const m = Object.fromEntries([['was', dom === 'kette' || dom === 'ketten' ? '' : t0.was], ['kette', d.kette]].filter((x) => x[1])); if (Object.keys(m).length) je.set(nr, { ...je.get(nr), ...m }) }
         const w = wann || (t0.tag ? tw(t0.tag) : t0.von ? tw(t0.von) + (t0.bis && t0.bis !== t0.von ? ` bis ${tw(t0.bis)}` : '') : t0.woche ? kw(t0.woche) : null)
         e.text = satzAus(t0, { akt, dom, wo, wann: w, extra, person, kopfPerson: glocke ? null : z.akteur })
         if (!wo && t0.bs) wo = t0.bs; if (!tag && t0.tag && dom === 'kraftstoff') e.tag = t0.tag
@@ -99,6 +101,6 @@ export const teil = {
   async rechne(K) {
     const [{ aktionWort }, { ketteName }, { SCHRITT_WORT }] = await Promise.all([import('../../../planspiel1215/lesen/fil.js'), import('../../../tagesbericht/zwillingKetteFusion.js'), import('../../../ketten/wortlaut.js')]), { liste, abgeschnitten } = K.VERLAUFROH, berlinZeit = (t) => ({ datum: berlin(t).tag })   // dieselbe Uhr wie fil.js#berlinZeit, einmal je Minute gefragt
     const l = (K.Q.leitstand || {}).weeks, zusage = K.werte.has('WOCHE') ? await zusagen(l, K.montag) : undefined   // WOCHE : la porte des confirmations de la semaine est posée
-    return { VERLAUF: { stand: new Date(K.jetzt).toISOString(), quelle: 'Verlauf der App', abgeschnitten: !!abgeschnitten, ...verlaufForm([...liste].reverse(), { wochen: l || [], mitarbeiter: K.IQ.stammdatenMitarbeiter || K.ST.mitarbeiter || [], montag: K.montag, heute: K.heute, zusage, sachen: K.werte.has('SACHEN') ? sachenAus(K.SACHEN) : null, ketteWort: ketteName, schrittWort: (c) => SCHRITT_WORT['kette.schritt.' + c] || '', darfBewertung: ansichtOffen('notation', K.wer ?? K.profil) === true }, { aktionWort, berlinZeit, kwVon }) } }
+    return { VERLAUF: { stand: new Date(K.jetzt).toISOString(), quelle: 'Verlauf der App', abgeschnitten: !!abgeschnitten, ...verlaufForm([...liste].reverse(), { wochen: l || [], mitarbeiter: K.IQ.stammdatenMitarbeiter || K.ST.mitarbeiter || [], montag: K.montag, heute: K.heute, zusage, sachen: K.werte.has('SACHEN') ? sachenAus(K.SACHEN) : null, ketteWort: ketteName, schrittWort: (c) => SCHRITT_WORT['kette.schritt.' + c] || '', darfBewertung: ansichtOffen('notation', K.wer ?? K.profil) === true, darfLohn: rechtOderStandard('lohn.betraege_lesen', K.wer ?? K.profil, []) }, { aktionWort, berlinZeit, kwVon }) } }
   },
 }
