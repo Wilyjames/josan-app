@@ -71,6 +71,7 @@ Le tour des 180 vues a été refait sur les trois lots, sans régression vue : a
 
 ## Images pour le Chef
 `ma-1223/planche-360-avant-apres.jpg` : cinq corrections, avant en haut, après en bas, données inventées.
+`ma-1223/planche-tete-360-avant-apres.jpg` : cinq corrections sur la tête réunie 17775954119, données inventées.
 
 ## Comparaison avec les tableaux des fenêtres (13:25)
 Un écran nommé ici n'a pas de ligne dans le tableau de sa fenêtre. Je l'ai ouvert, mais elle ne l'a pas jugé sur ses largeurs.
