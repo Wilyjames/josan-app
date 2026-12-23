@@ -1,4 +1,6 @@
-EN COURS · Rouges de la réunion (ligne 42) · liste finale de Berlin faite sur a558e538c1f (dans h96b) ; contrôle de h96c @ 7159756ce8d en cours
+FINI · ligne 42 et Réserve R2 · Rouges de la réunion (ligne 42) · liste finale de Berlin faite sur a558e538c1f (dans h96b) ; h96c @ 7159756ce8d contrôlée
+
+**h96c @ 7159756ce8d, Berlin** (pas la suite entière : 941 fichiers, dont tous ceux qui ont eu un vrai rouge de la réunion) : 10 515 tests verts, 1 rouge sous la charge, l'écran Krise de c2-recette-pose-n-1219-chromium, vert 3 fois sur 3 rejoué seul. Registre des liens 11/11. **La suite entière de h96c reste à C2-ROUGES-SUITE.**
 
 **Rien à réunir de c4/direkt-sofort-h96b-1223 après a558e538c1f** : mon dernier commit (52d9997f94a, listes b6bis et k436) corrige ce que h96c a déjà corrigé de son côté. Gardez votre version.
 
@@ -57,3 +59,19 @@ Les autres rouges étaient des délais dépassés sous la charge : verts relanc�
 **Réglé** : lauf4/liens.test.js dépassait 10 minutes, parce que le code a grandi et que le calcul relisait tout pour chaque nom. Le calcul est environ deux fois plus rapide, résultat identique (même empreinte, 8538 liens). Le test passe en 6 minutes. Relevé régénéré : à refaire si src change encore.
 
 **À savoir** : les tailles de la ville passées aux paliers communs (votre 743a83aca5d) changent un peu l'écran, par exemple .875rem (14) devient --fs-md (13). La maquette n'est pas encore validée : à COORD2 de dire si c'est voulu.
+
+## Réserve R2 : un passage complet, h96c @ 7159756ce8d
+`browser.mjs`, Chromium à 1440, base inventée, clés de la production (CLES-PROD-1223-H96), deux mesures sur le même build. Temps du banc, pas ceux de la prod.
+
+| | mesure 1 | mesure 2 |
+|---|---|---|
+| Passage complet | 14,1 s | 12,2 s |
+| Carte montrée | 5,3 s | 4,6 s |
+| Une Absage, tout à jour | 8,2 s | 7,3 s |
+| Plus long arrêt de l'écran | 377 ms | 233 ms |
+
+**Les trois plus lents** : `bau` 3,4 à 3,9 s ; `appstand` et `quellen` 2,5 à 2,9 s chacun, en même temps, au départ. Ensuite `szenen` 2,1 à 2,5 s, `einst_wirkung` 1,6 à 2,1 s.
+- `quellen` et `appstand` retardent la carte ; `bau` retarde la fin. Après une Absage, `bau` reste le plus lent (2,3 à 2,7 s).
+- Le but « moins de 100 ms d'écran figé » n'est pas atteint : 9 à 13 arrêts au-dessus, dans un premier passage.
+- Une source coupée se dit « nicht gelesen », et revient seule après 16 s. 0 erreur de page, 0 hôte réel, 0 écriture dans une table.
+- Après une Absage, la mise à jour partielle donne les mêmes valeurs qu'un passage neuf ; seuls changent des durées et des heures de lecture.

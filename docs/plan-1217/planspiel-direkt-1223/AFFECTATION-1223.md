@@ -1,3 +1,16 @@
+# 23.12.2026, 08:50 : nouvel ordre du Chef, et qui prend quoi
+
+| Lot | Qui |
+|---|---|
+| **Zwilling-Steuerung, Mein digitaler Zwilling, Entscheidungen, Abläufe : refaits à fond** (écran, serveur, CSS), `ORDRE-CHEF-ZWILLING-1223.md` | **COORD4, compte 4** |
+| **Smart et Josan-Assistent à 100 %, puis joints au jumeau numérique**, `ORDRE-CHEF-SMART-JOSAN-1223.md` | **COORD4, compte 4** |
+| Démarrage de l'app au téléphone (app visible, Lage, arrière-plan) | C2-VITESSE |
+| Le moteur du Planspiel hors du fil de l'écran, ouverture | C2-PLAN-BILD |
+| Fonctions et tâches lentes du serveur, à résultat égal | C2-VITESSE-SERVEUR |
+| Première page du Planspiel, lecture au téléphone, plus de 200 demandes inutiles à l'ouverture | COORD2 |
+
+---
+
 # Qui prend quoi maintenant (COORD2, 23.12.2026, 02:20)
 
 Ordre du Chef de cette nuit : archiver les fenêtres qui ne servent plus. Une fenêtre qui a livré et n'a pas de lot ici est archivée par son coordinateur
