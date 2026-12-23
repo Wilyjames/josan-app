@@ -279,7 +279,7 @@ describe("E · rien n'attend sans fin", () => {
 describe("F · la requête de preuve pour COORD2 (blockaden-1223-NACHWEIS.sql)", () => {
   it("se lit avant et après le passage : les nombres tombent où c'est promis, le reste est dit, rien n'est écrit", async () => {
     const SQL = lies("docs/plan-1217/compte2/besoins/blockaden-1223-NACHWEIS.sql"), zahlen = async () => Object.fromEntries((await q(SQL)).map((z) => [z.nr, z.jetzt]));
-    const KLEIN = { [AUF]: "an", "zwilling:meldungen_ablegen_1223": "an" };
+    const KLEIN = { [AUF]: "an", "zwilling:meldungen_ablegen_1223": "an", "hotfix:alt_weg_1217": "an" };
     await leer(); await alleAus(); await q("delete from public.app_state where key = 'state:ketten'");
     await q("insert into public.app_state (key, value, version) values ('state:ketten', $1, 1)", [JSON.stringify([{ id: "funktion_folge:arbeitsunfall:a1", kette: "funktion_folge", abgebrochen: null, kontext: {} }, { id: "funktion_folge:d9_heute:a1", kette: "funktion_folge", abgebrochen: null }])]);
     await auftrag("st.feldAendern:m1:adresse", { tage: 3 }); await auftrag("st.feldAendern:m1:iban", { tage: 1 }); await auftrag("x:alt", { tage: 20 }); await auftrag("x:lohn", { tage: 20, ablauf: "D1.lohn.probe" });
