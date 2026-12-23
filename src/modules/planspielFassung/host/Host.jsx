@@ -29,7 +29,7 @@ const GRUND = {
 // « Kein Netz » de l'app couvrirait le bouton de retour de la page au téléphone ; la page dit elle-même la coupure et l'heure
 const CSS = `.pfh{position:fixed;inset:0;z-index:9000;background:#07121d;color:#dbe7f0;font-family:var(--jf)}
 .pfh iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#07121d}
-.pfh-mitte{position:absolute;inset:0;background:#07121d;display:grid;place-content:center;justify-items:center;gap:1rem;padding:2rem;text-align:center;font-size:1rem;line-height:1.5}
+.pfh-mitte{position:absolute;inset:0;background:#07121d;display:grid;place-content:center;justify-items:center;gap:1rem;padding:2rem;text-align:center;font-size:var(--fs-lg,1rem);line-height:1.5}
 .pfh-mitte p{margin:0;max-width:30rem}
 .pfh progress{width:14rem;height:.375rem;border:0;border-radius:1rem;overflow:hidden;background:#13283a;accent-color:#61ebc5}
 .pfh progress::-webkit-progress-bar{background:#13283a}

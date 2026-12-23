@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest'
 import { gehtAn, deckungVon, listenJeProfil, regelAusId } from '../profile/publikum.js'
 import { ersteFaelle, fristLesen, beteiligt, CODES } from '../profile/ersterFall.js'
 import { wochenTag } from '../profile/woche.js'
-import { objektFinder, personenVon, funktionenSatz } from '../teile/profil.js'
+import { objektFinder, personenVon, funktionenSatz, gliedName } from '../teile/profil.js'
 import { ordnen, laufen, teilFehler } from '../lauf.js'
 import { kontextNeu } from '../kontext.js'
 import * as funk from '../teile/funk.js'
@@ -87,4 +87,16 @@ describe('Form und Ausfall', () => {
     const { bericht } = await laufen(K, [{ name: 'amont', braucht: [], liefert: ['Q'], tabellen: [], rechne: async () => ({ Q: {} }) }, funk.teil, netzv.teil])
     const z = Object.fromEntries(bericht.map((x) => [x.name, x])); expect(z.funk.zustand).toBe('fehler'); expect(z.funk.grund).toMatch(/permission denied/); expect(z.netzv.zustand).toBe('fehler'); expect(K.werte.has('FUNK')).toBe(false)
   })
+})
+
+describe('Bauer profil: wer ist da', () => {
+  const lauf = (profil) => { const K = kontextNeu({ jetzt: Date.UTC(2030, 0, 2, 9), profil }); K.werte.set('FAELLE', []); return bauer.teil.rechne(K) }
+  it('liefert das angemeldete Profil ; ein unbekanntes ist ein Fehler, nie die Stadt der Geschäftsführung', async () => {
+    expect((await lauf('qm')).Z_profil.ich).toEqual({ k: 'qm', darf: ['qm'], geld: false, tank: true }); expect((await lauf('chefin')).Z_profil.ich.k).toBe('gf')
+    for (const p of ['unbekannt', null, 'toString']) await expect(lauf(p)).rejects.toThrow('keine Stadt')
+  })
+})
+it('ein Bahnhof der laufenden Woche sagt „bis jetzt“, eine ganze Woche nicht', () => {
+  const m = '2030-01-07'
+  expect([gliedName('Geplant', { montag: m }, m), gliedName('Geplant', { montag: '2030-01-14' }, m), gliedName('Geplant', { montag: m, vorschau: true }, m), gliedName('Geplant', null, m)]).toEqual(['Geplant bis jetzt', 'Geplant', 'Geplant', 'Geplant'])
 })

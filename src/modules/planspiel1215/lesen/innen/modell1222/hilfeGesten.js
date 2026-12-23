@@ -27,6 +27,20 @@ export function fensterDazu(M, { domaene, ziel = null } = {}, rechte = null) {
   return neu ? { ...M, objekte } : M;
 }
 
+/** Une chose ouverte n'est jamais « Nichts zu tun » (C4-ABNAHME-3, M4d) : le geste n'est pas à ce profil, on dit à qui c'est. */
+export function dranSagen(M) {
+  if (!M || !Array.isArray(M.objekte)) return M;
+  let neu = false;
+  const objekte = M.objekte.map((o) => {
+    if (!["blockiert", "offen"].includes(o.zustand) || !o.fuenf) return o;
+    const g = String(o.fuenf.geste || ""), tat = (o.gesten || []).find((x) => x && x.ziel);
+    if (g ? !/nichts zu tun/i.test(g) : !!tat) return o;
+    neu = true; const wer = String(o.verantwortlich || "").trim();
+    return { ...o, fuenf: { ...o.fuenf, geste: tat ? tat.name : `${wer ? `Dran ist: ${wer}. ` : ""}Dein Profil hat hier keinen Handgriff.` } };
+  });
+  return neu ? { ...M, objekte } : M;
+}
+
 /** « System » : les erreurs répétées de l'app (Diagnose, 14 jours) dans la pièce Umsetzung de la Werkstatt ; pas lues : rien d'inventé, la pièce reste telle quelle. */
 export function systemDazu(M, fehler, rechte = null) {
   if (!M || !M.achse || !Number.isInteger(fehler) || !M.achse.stufen.some((s) => s.id === "umsetzung") || M.objekte.some((o) => o.id === "system:fehler")) return M;

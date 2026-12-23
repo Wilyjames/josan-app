@@ -42,12 +42,12 @@
    ]
   },
   "src/modules/projekte/lvWaechterSinn1214.js": {
-   "lignes": 57,
+   "lignes": 102,
    "tranches": [
     [
      1,
-     57,
-     "Sens « lv_waechter » du jumeau (concept:lv_waechter_1214, AUS = null) : relit les cloches lv-alarm calculées (lvAlarme ou lvAlarmeTracker), en fait un constat par Los/étape (id los:<hash>:<stufe>, katalog_id 639043d34e, frist +7 j, schwere orange si kritisch, inhaber projektmanager/chefin). Remonté par useSinnMelden dans LvWaechter.jsx:31. Pas d'écriture directe ici (l'écriture du constat est dans zwillingZustand/assistenten)."
+     102,
+     "Sens « lv_waechter » du jumeau (concept:lv_waechter_1214, AUS = null) : relit les cloches lv-alarm calculées (lvAlarme ou lvAlarmeTracker), en fait un constat par Los/étape (id los:<hash>:<stufe>, katalog_id 639043d34e, frist +7 j, schwere orange si kritisch, inhaber projektmanager/chefin). Remonté par useSinnMelden dans LvWaechter.jsx:31. Pas d'écriture directe ici (l'écriture du constat est dans zwillingZustand/assistenten). · Relu 23.12 (diff depuis 4709fdffb8d) : concept:v2_lv_ursache_reichweite_1222 : lvUrsacheKonstate réunit les alarmes d'une même cause (un Los, ou le total s'il sonne seul) en UN constat, avec le nombre d'alarmes et la portée ; schwere orange ou info, frist = Heute + FRIST_TAGE ; appelé par lvWaechterAusCockpit clé AN seulement. PUR, aucune écriture."
     ]
    ]
   },

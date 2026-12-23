@@ -12,7 +12,7 @@ import { codeAus, fassungLesen, fassungAusfuehren } from "./laden.js";
 
 const FLAECHE = { minHeight: "100vh", display: "grid", placeItems: "center", background: C.paper, color: C.ink, padding: "1.5rem", boxSizing: "border-box" };
 const KARTE = { maxWidth: "30rem", background: C.card, border: `1px solid ${C.line}`, borderRadius: "1rem", padding: "1.5rem", textAlign: "center" };
-const SATZ = { margin: 0, fontSize: "1.0625rem", lineHeight: 1.45 };
+const SATZ = { margin: 0, fontSize: "var(--fs-xl,1.125rem)", lineHeight: 1.45 };
 const REIHE = { display: "flex", flexWrap: "wrap", gap: ".75rem", justifyContent: "center", marginTop: "1.25rem" };
 const KNOPF = { minHeight: "2.75rem", padding: "0 1.125rem", borderRadius: ".75rem", border: `1px solid ${C.line}`, background: C.card, color: C.ink, font: "inherit", fontWeight: 600, cursor: "pointer" };
 const KNOPF_HAUPT = { ...KNOPF, background: C.shell, borderColor: C.shell, color: C.card };

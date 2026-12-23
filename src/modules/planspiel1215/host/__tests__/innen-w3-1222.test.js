@@ -40,6 +40,7 @@ const P = { id: "p1", titel: "Projekt Probe", kunde: "Musterkunde", baustellen: 
 const bildW = (kosten, projekte) => wirtschaftBild({ projekte, nachtraege: [{ id: "n1", projektId: "p1", betrag: 40, status: "eingereicht" }], kataloge: {}, weeks: [], heute: "2026-12-22", registerGelesen: kosten, forderungen: [],
   lvDaten: { reg: [], zuordnung: {}, nachtraege: [] }, jahre: kosten ? [{ jahr: "2026", zeilen: [zeileW("Probebaustelle Nord", 100, 50)] }] : null });
 const leser = (mehr = {}) => ({
+  nachweise: vi.fn(async () => null),   // die Sperre der Planung: hier nicht gelesen
   schluessel: vi.fn(async (k, leer) => KEYS[k] ?? leer),
   statistik: vi.fn(async () => ({ rent: { zeilen: [zeile("Probebaustelle Nord"), zeile("Probebaustelle Süd", { lohnkostenFehlen: true }), zeile("Dritte", { gewinn: 10 }), zeile("—")] }, rechnungen: [], kostenListe: [{ id: "k1", bezeichnung: "Werkzeug", betrag: 9, datum: "2026-12-01", status: "vorschlag", vorschlag: { baustelle: "Probebaustelle Nord" } }, { id: "k2", bezeichnung: "Lohnkosten Büro", status: "vorschlag" }, { id: "k3", bezeichnung: "Miete", status: "bestaetigt" }] })),
   projekte: vi.fn(async () => ({ projekte: [P], nachtraege: [{ id: "n1", projektId: "p1", betreff: "Mehrstunden", betrag: 40, status: "eingereicht", ts: "2026-12-10T08:00:00Z" }], kataloge: {}, weeks: [] })),

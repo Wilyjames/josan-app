@@ -2,7 +2,8 @@
 //  C2-KONZEPT-RECHTE · 23.12.2026 — LE PASSAGE DU DIRECT, SOUS CHAQUE PROFIL. Monde INVENTÉ (PGlite, toutes les migrations, RLS), aucun réseau.
 //  Joue tous les Teile et Bauer présents (direkt/teile, direkt/bauer) avec la session du profil et dit : fertig / verborgen / fehler, ce qui est
 //  caché, les fonctions refusées, les accès à une source de paie, et CE QUI A ÉCRIT (la base compte ses transactions : une lecture n'en ouvre aucune).
-//    node scripts/planspiel-direkt-1223/profile.mjs [--profile chefin,fuhrpark] [--karte CLES.tsv] [--json sortie.json] [--welt monde.tar]
+//    node scripts/planspiel-direkt-1223/profile.mjs [--profile chefin,fuhrpark] [--karte CLES.tsv] [--json sortie.json] [--welt monde.tar] [--pakete dossier]
+//  --pakete : écrit d1, d2, d3 de chaque profil, tels que l'hôte les enverrait (pour ouvrir la page avec).
 //  Un profil = un processus : les caches de l'app ne passent pas d'un compte à l'autre.
 // ============================================================
 import { spawnSync } from 'node:child_process'
@@ -26,7 +27,7 @@ if (!arg('ein')) {
   }
   const aus = []
   for (const p of (arg('profile') || ALLE.join(',')).split(',')) {
-    const r = spawnSync(process.execPath, [ICH, '--ein', p, '--welt', welt], { encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, TZ: 'Europe/Berlin' } }), z = r.stdout.split('\n').find((l) => l.startsWith('ERGEBNIS '))
+    const r = spawnSync(process.execPath, [ICH, '--ein', p, '--welt', welt, ...(arg('pakete') ? ['--pakete', path.resolve(arg('pakete'))] : [])], { encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, TZ: 'Europe/Berlin' } }), z = r.stdout.split('\n').find((l) => l.startsWith('ERGEBNIS '))
     if (!z) { console.log(p, 'KEIN ERGEBNIS', r.stderr.slice(-600)); aus.push({ profil: p, zustand: 'kein Ergebnis' }); continue }
     const e = JSON.parse(z.slice(9)); aus.push(e); const je = (s) => e.bericht.filter((b) => b.zustand === s)
     console.log(`${p.padEnd(17)} fertig ${je('fertig').length} · verborgen ${je('verborgen').length} · aus ${je('aus').length} · fehler ${je('fehler').length} · ausgelassen ${je('ausgelassen').length} · ${e.ms} ms · Paie ${e.paie.length ? e.paie.join(' + ') : 'keine'} · schreibt: ${Object.keys(e.schreibt).join(', ') || 'nichts'}`)
@@ -64,5 +65,6 @@ for (const x of rufe) { if (x.schreibt) schreibt[x.weg] = (schreibt[x.weg] || 0)
 const { fuerProfil } = await lade(D + 'ohneBetraege.js').catch(() => ({})), { ichVon } = await lade(D + 'ich.js').catch(() => ({})), d3 = {}; for (const [n, w] of K.werte) if (/^Z_[a-z]+$/.test(n)) d3[n.slice(2)] = w
 const roh = { d1: K.werte.get('D1'), d2: K.werte.get('D2'), d3 }, euro = (x) => (JSON.stringify(x || null).match(/\d\s?€/g) || []).length, sauber = fuerProfil && ichVon && roh.d1 && roh.d2 ? fuerProfil(roh, ichVon(konto.drole).k) : null
 const paket = { fehlt: ['D1', 'D2', 'Z_kern', 'Z_kom', 'Z_ged', 'Z_betr', 'Z_bew', 'Z_einst'].filter((n) => !K.werte.has(n)), euroRoh: euro(roh), euroGesendet: sauber ? euro(sauber) : null, ng: Object.fromEntries(Object.entries((roh.d1 || {}).h || {}).filter(([, h]) => (h.ng || []).length).map(([k, h]) => [k, h.ng])) }
+if (arg('pakete') && sauber) { const z = path.join(arg('pakete'), konto.drole); fs.mkdirSync(z, { recursive: true }); for (const k of ['d1', 'd2', 'd3']) fs.writeFileSync(path.join(z, k + '.json'), JSON.stringify(sauber[k])) }
 console.log('ERGEBNIS ' + JSON.stringify({ paket, profil: konto.drole, ms: r.ms, bericht: r.bericht, rechte: r.rechte, formfehler: [...fehler, ...r.fehler], rufe: rufe.length, abgelehnt: [...new Set(rufe.filter((x) => x.status >= 400).map((x) => x.weg))], schreibt, paie: [...paie] }))
 process.exit(0)
