@@ -1,0 +1,40 @@
+/* ---------- In der App übernehmen: von der Probe zum wahren Schritt ----------
+   Die Seite schreibt nichts. Sie sagt der App nur, WELCHER Weg gewählt ist (Schicht, Person, Funktion, Fahrzeug, Grund); die App liest alles neu,
+   öffnet ihre Liste „Übernehmen“, und ein Mensch sagt dort Ja. Das Ergebnis zeigt die Stadt mit dem nächsten Durchgang der echten Daten.
+   Vertrag beider Seiten: src/modules/planspielFassung/geste/vertrag.js (josan-app). Ohne die Marke der App (Schalter aus) gibt es den Knopf nicht. */
+const INAPP = (() => {
+  const KANAL = 'josan-planspiel', MARKE = 'josan-planspiel-geste-an', ABLAGE = 'josan-planspiel-geste', ROLLE = Object.fromEntries(Object.entries(PKEY).map(([k, v]) => [v, k])), ZU = ['lohn', 'master', 'mitarbeiter', 'sakra'];
+  let L = null, uhr = 0;   /* L = die letzte Frage an die App: { ruf, fp, stand, satz } */
+  const imRahmen = () => { try { return window.parent !== window && window.parent.location.origin === location.origin; } catch (e) { return false; } };
+  const rein = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const geht = () => { try { return /^https?:$/.test(location.protocol) && sessionStorage.getItem(MARKE) === '1'; } catch (e) { return false; } };
+  /* Was der gewählte Weg sagt, Schicht für Schicht. g = schon in der Probe übernommen: abgesagte Schichten bleiben weg. */
+  function botschaft(o, kurz, fall, rolle, weg = []) {
+    const K = ZUSATZ.kern, x = o.x, w = x.wahl.filter(s => !weg.includes(s.id)), iso = d => /^\d{4}-\d\d-\d\d$/.test(d || ''), sonntag = (() => { const d = new Date(K.heute + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + (7 - d.getUTCDay()) % 7); return d.toISOString().slice(0, 10); })();
+    const aus = ((K.faelle[fall] || {}).ev || []).filter(e => e.art === 'ausfall' && iso(e.von) && iso(e.bis)).map(e => ({ i: K.p[+e.personId.slice(1)], von: e.von, bis: e.bis })).concat(Object.keys(AN.aus).filter(i => AN.aus[i]).map(i => ({ i: +i, von: K.heute, bis: sonntag })));
+    /* was die App gleich selbst einträgt, wird keine Aufgabe; Bett und Mitfahrt stehen nur beim Menschen, nicht in der Handarbeit des Kerns */
+    const offen = x.hand.filter(h => !/^Im Wochenplan (eintragen|austauschen):/.test(h.text)).map(h => ({ profil: h.profil, text: h.text })), dazu = (profil, text) => { if (!offen.some(q => q.text === text)) offen.push({ profil, text }); };
+    for (const s of w) for (const q of s.bes) { if (q.p < 0) continue; if (q.uk && q.uk.art === 'frei') dazu('unterkunft', 'Bett für ' + NM(q.p) + ' (' + s.bn + ')' + (q.uk.text ? ': ' + q.uk.text : '')); if (q.fahrt && q.fahrt.art === 'fahrgemeinschaft') dazu('fahrgemeinschaft', 'Mitfahrt für ' + NM(q.p) + ' (' + s.bn + ')' + (q.fahrt.text ? ': ' + q.fahrt.text : '')); } if (x.statisch) { const p = ROLLE[rolle] || rolle; if (p) offen.push({ profil: p, text: o.n + (o.t ? '. ' + o.t : '') }); }
+    return { kanal: KANAL, v: 1, art: 'uebernehmen', ruf: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), titel: kurz + ': ' + o.n, grund: (o.w || []).slice(0, 2).join(' '), stand: new Date(K.jetzt * 60000).toISOString(),
+      schichten: w.map(s => ({ id: s.id, bau: s.bn, von: s.beginn, personen: s.bes.filter(q => q.p >= 0).map(q => ({ name: NM(q.p), funktion: q.fn })), fahrzeug: s.fz && s.fz.art !== 'bleibt' && s.fz.f >= 0 && s.fz.fahrer >= 0 ? { name: FZN(s.fz.f), fahrer: NM(s.fz.fahrer) } : null })).filter(s => s.personen.length || s.fahrzeug),
+      faelltAus: aus.filter(a => a.i >= 0 && MA[a.i]).map(a => ({ name: NM(a.i), von: a.von, bis: a.bis })), offen: offen.filter(q => q.profil && q.text && !ZU.includes(q.profil)) };
+  }
+  function senden(m, fp) {
+    if (!m.schichten.length && !m.offen.length) return toast('Dieser Weg hat keinen Schritt, den die App machen kann.');
+    if (!imRahmen()) { try { sessionStorage.setItem(ABLAGE, JSON.stringify({ am: Date.now(), geste: m })); } catch (e) { return toast('Der Weg konnte nicht an die App gegeben werden.'); } location.href = '/?ort=%2Fmein_zwilling'; return; }
+    L = { ruf: m.ruf, fp, stand: 'fragt', satz: 'Die App wird gefragt …' }; clearTimeout(uhr); uhr = setTimeout(() => { if (L && L.ruf === m.ruf && L.stand === 'fragt') { L.stand = 'still'; L.satz = 'Die App antwortet nicht. Es ist nichts passiert.'; zeigen(); } }, 5000);
+    parent.postMessage(m, location.origin); zeigen(true);
+  }
+  function zeigen(leise) { const e = document.querySelector('[data-inapp]'); if (e) e.innerHTML = satz(); if (!leise && L) toast(rein(L.satz)); }
+  const satz = () => (L ? ico('info') + rein(L.satz) : '');
+  window.addEventListener('message', e => {
+    const d = e.data; if (e.origin !== location.origin || e.source !== window.parent || !d || d.kanal !== KANAL || d.art !== 'stand' || !L || d.ruf !== L.ruf) return;
+    L.stand = String(d.stand); L.satz = String(d.satz || ''); clearTimeout(uhr); zeigen();
+    if (['ganz', 'teilweise', 'zurueck'].includes(L.stand)) PROT.neu({ art: L.stand === 'zurueck' ? 'zurueck' : 'ausfuehrung', titel: 'In der App: ' + rein(L.satz), wer: 'du' });
+  });
+  /* Der Knopf für die beiden Fenster; ruf = der Befehl dahinter */
+  const knopf = (ruf, fp) => (geht() ? `<div class="paar" style="margin-top:14px">${kn(ruf, 'In der App übernehmen', 'next')}</div><p class="kleinp" data-inapp role="status">${L && L.fp === fp ? satz() : 'Die App öffnet ihre Liste mit diesem Weg. Erst dein Ja dort ändert etwas.'}</p>` : '');
+  ACT.inapp = () => { const V = NEHMEN.vorschlag; if (V) senden(botschaft(V.o, V.kurz, V.fall, V.rolle), V.fp); };
+  ACT.inappG = n => { const g = AN.genommen[n]; if (g) senden(botschaft(g.o, g.kurz, g.fall, (g.per[0] || {}).rolle, g.weg), g.fp); };
+  return { geht, knopf, botschaft, get letzte() { return L; } };
+})();

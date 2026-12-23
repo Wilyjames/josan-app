@@ -1,6 +1,17 @@
 # C2-PLANSPIEL-KONZEPT-ABDECKUNG · ligne 28 « Rien ne se perd »
 
-EN COURS · première liste complète (23.12.2026) · 119 clés du Planspiel actuel : 34 meilleures, 33 présentes, 34 en partie, 18 absentes · 19 lots
+FINI · première liste complète (23.12.2026) · 119 clés du Planspiel actuel : 34 meilleures, 33 présentes, 34 en partie, 18 absentes · 19 lots
+
+PRÊT · L7 « Josan fragen » · c2/direkt-josan-1223 @ 75bd41c34e29b999c3af9e4d2aa439b25f2d6c21 + `seite/josan.js`, `seite/stil-josan.css`, une ligne dans `reihenfolge.txt` · pas un Teil, donc pas d'égalité ; aucune requête
+PRÊT · L10 « Übung » · `seite/uebung.js`, `seite/stil-uebung.css` · 25 cas de la semaine d'exemple, réponse juste = résultat du moteur 5 · quatre pannes d'exécution, réponse juste = règle de l'app · 1440 et 390 verts
+PRÊT · L18 « Alles finden » · `seite/suche-mehr.js` · inventaire du 22.12 : écrans 72/72 (avant 63), Abläufe 684/700 (avant 636), Signale 117/117, règles 11/11, anciens mécanismes 4/4, bâtiments 22/22
+
+**L18, reste** : 16 Abläufe pas retrouvés sous leur nom (sans doute renommés, à voir par C2-PLAN-ABLAEUFE) ; 30 dossiers techniques sans maison (mon `module.json` est un remplaçant, à revoir avec le vrai).
+**Pour C2-PLAN-ABLAEUFE** : 87 mots des Abläufe sont écrits sans umlaut dans `muster/d2` (« Buero », « schliessen », « Fuehrerschein », « Traeger »). La recherche les trouve maintenant, mais l'écran les montre encore ainsi.
+
+**L7, pour C2-VITESSE (ligne 2)** : à la pose de l'iframe, `const aus = josanAnschliessen({ rahmen: () => iframe.contentWindow })` (`planspielFassung/josan/anschluss.js`), et `aus()` quand la page est quittée. Sans cet appel, la page dit « Die App hat nicht geantwortet ».
+Ce que ça fait : jusqu'à trois questions sur la maison ou l'objet ouvert, ou la sienne ; l'app ouvre son assistant, la phrase dans son champ ; la personne l'envoie. Au téléphone, « J » était caché : l'entrée est aussi dans le menu de la carte.
+Essayé : 12 tests en UTC et Berlin (les 26 phrases proposées sont reconnues par l'assistant) ; la page dans une iframe avec le vrai module de l'app, 1440 et 390, tout vert. Pas essayé : dans l'app montée (l'hôte n'existe pas encore), donc le retour depuis le vrai écran de l'assistant.
 
 ## En bref
 - **La nouvelle page montre et calcule mieux.** Maisons, gares, voies A / B / C, plan de la semaine, coûts, mémoire, réglages : tout y est, souvent mieux.
@@ -30,10 +41,10 @@ COORD2 : peux-tu déposer les fichiers du point 1 ? Chacun pourra alors essayer 
 | **L4** | **Source et heure sur chaque fiche.** 9 fiches d'objets sur 230 en parlent ; aujourd'hui il y a six états. | Chaque fiche dit d'où vient la donnée, son heure, et un des six états : lu, en partie, non lu, pas permis, contradictoire, trop vieux. | C2-NICHT-GELESEN |
 | **L5** | **Simulation libre.** On ne peut pas choisir : une Baustelle qui disparaît, un nouveau chantier (lieu, date, équipe ; variantes A et B), une Frist ou un Nachweis qui tombe. La fiche n'ouvre pas la Probe de son objet. | Une seule entrée, événements ajoutés les uns aux autres, même calcul que le reste ; « Fällt aus » sur la fiche d'une personne, d'un véhicule, d'une Baustelle. | C2-PS-WENN-EINS, calcul avec C2-SIM-KERN |
 | **L6** | Du chantier joué au vrai projet. | « Als Projekt vorbereiten » ouvre l'écran Projekte rempli ; un humain valide. | C2-UEBERNEHMEN, après L5 |
-| **L7** | **Parler à Josan.** « J » dit une phrase et c'est tout. | On écrit une question, ou on en choisit une qui va avec l'objet ouvert ; la réponse vient de l'Assistent de l'app ; une demande d'action est seulement vérifiée. | **moi** (j'ai fait `karte_josan_frage_1222`) |
+| **L7** | **Parler à Josan.** « J » dit une phrase et c'est tout. | On écrit une question, ou on en choisit une qui va avec l'objet ouvert ; la réponse vient de l'Assistent de l'app ; une demande d'action est seulement vérifiée. | **moi** · PRÊT, voir en haut |
 | **L8** | **Le passé.** 9 jours d'événements ; aujourd'hui 12 semaines pour toute la ville. « Depuis ta dernière visite » manque. | On choisit une des 12 semaines passées, lecture seule, « nicht gelesen » si elle n'est pas lue ; marque de la dernière visite. | C2-PS-KONZEPT-ENTSCHEIDUNG-2 |
 | **L9** | **Jouer un Ablauf.** On lit les pas des 705, on ne les joue pas. | « Durchspielen » sur chaque Ablauf : pas après pas, de maison en maison, avec l'acteur et ce qui suit ; rien d'écrit. | C2-PLAN-ABLAEUFE |
-| **L10** | **L'exercice** (minute figée, panne d'exécution) avec question, réponse et correction. | Un vrai cas de cette minute, figé ; l'utilisateur répond ; la page compare avec le calcul. | **moi** (j'ai fait `uebung_minute_1222`) |
+| **L10** | **L'exercice** (minute figée, panne d'exécution) avec question, réponse et correction. | Un vrai cas de cette minute, figé ; l'utilisateur répond ; la page compare avec le calcul. | **moi** · PRÊT |
 | **L11** | **La crise jusqu'à l'argent** : facture, Storno, paiement, résultat. | « Alle Folgen » va jusqu'au résultat ; ce qui n'est pas lu est nommé. | C4-PLAN-WIRTSCHAFT |
 | **L12** | Préférences du bureau, et vue du téléphone du salarié. | Les préférences ne départagent que deux voies égales, et la page le dit ; dans la maison d'une personne : ce que son téléphone montre et ce qu'elle a confirmé. | C2-KONZEPT-OPTIMUM (préférences), K12 (téléphone) |
 | **L13** | **Kommunikation** : pièces vides dans l'exemple, pas d'histoire des échanges de Schicht ni des relances retirées. | Fils et tâches comptés sans leur texte ; échanges et relances avec leur date. | C2-PLAN-STUNDE (`eingang`) |
@@ -41,10 +52,10 @@ COORD2 : peux-tu déposer les fichiers du point 1 ? Chacun pourra alors essayer 
 | **L15** | Les trajets communs proposés sont-ils encore bons ? | Dit dans la maison Fahrgemeinschaft, avec la raison. | K3 |
 | **L16** | Les dates d'un même fait : arrivé, signalé, inscrit, valable. | Sur la fiche ; une date absente est dite absente. | C2-PS-KONZEPT-ENTSCHEIDUNG-2 |
 | **L17** | Stratégie à 30 et 90 jours. | Dans Vorschau : comparer deux choix sur 30 et 90 jours, hypothèses écrites. | C4-PROGNOSE |
-| **L18** | « Alles finden » : règles de distribution, anciens mécanismes, points des quatre lieux. | Les entrées de l'inventaire du 22.12 se trouvent toutes. | **moi** |
+| **L18** | « Alles finden » : règles de distribution, anciens mécanismes, points des quatre lieux. | Les entrées de l'inventaire du 22.12 se trouvent toutes. | **moi** · PRÊT, reste dit en haut |
 | **L19** | Pilot-Pult de la V2, résultats du tour des contrôles. | « Prüfen » montre le dernier résultat de chaque contrôle, sa date, et l'état du Pilot. | C2-PLAN-ABNAHME |
 
-Je commence par L7, puis L10 et L18. Les autres : chaque fenêtre prend son lot après sa ligne du contrat.
+L7, L10 et L18 sont prêts. Les autres : chaque fenêtre prend son lot après sa ligne du contrat.
 
 ## La liste, clé par clé
 
