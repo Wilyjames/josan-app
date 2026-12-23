@@ -5,7 +5,7 @@
 //   ③ les semaines suivantes qui attendent sont nommées ;  ④ « Kann nicht » laisse une trace, et elle tombe quand c'est réglé ;
 //   ⑤ une pièce valable aujourd'hui n'« ist » pas « abgelaufen » ;  ⑥ « Treffpunkt » une seule fois ;
 //   ⑦ « Ich komme? » : une voiture de 07:00 n'attend pas « heute Abend » ;  ⑧ sans document, pas de « Alles unterschrieben » ;
-//   ⑨ bautagebuch_liste ne part pas avant que les droits soient connus ;  ⑩ une date de question en TT.MM.JJJJ.
+//   ⑨ un Mitarbeiter ne demande pas bautagebuch_liste ;  ⑩ une date de question en TT.MM.JJJJ.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
@@ -140,14 +140,14 @@ describe("⑥ ⑦ ⑧ ⑩ les mots de Heute et des questions", () => {
   });
 });
 
-describe("⑨ bautagebuch_liste attend les droits", () => {
+describe("⑨ un Mitarbeiter ne demande pas la liste du bureau (bautagebuch_liste)", () => {
   afterEach(() => _refusVorabSetzen(null));
-  it("droits pas encore lus : aucun appel ; droits lus et « non » : refusé sans appel, donc sans 403", async () => {
-    let gelesen = false, rufe = 0; const pausen = [];
-    _refusVorabSetzen({ an: () => true, akteur: () => ({ drole: "mitarbeiter", maId: "a" }), karte: () => ({ "doku:bautagebuch": "an" }), rollen: () => ["einsatzleiter"], geladen: () => gelesen,
-      schlafen: async (ms) => { pausen.push(ms); if (pausen.length === 2) gelesen = true; } });
-    await expect(vorabRuf("bautagebuch_liste", REGEL.BAUTAGEBUCH, async () => { rufe += 1; return []; }, { warten: true })).rejects.toMatchObject({ code: "42501" });
-    expect(rufe).toBe(0); expect(pausen.length).toBe(2);
-    expect(lies("../../modules/bautagebuch/repository.js")).toMatch(/vorabRuf\("bautagebuch_liste"[^\n]*\{ warten: true \}\)/);
+  const frage = async (akteur) => { let rufe = 0;
+    _refusVorabSetzen({ an: () => true, akteur: () => akteur, karte: () => ({ "doku:bautagebuch": "an" }), rollen: () => null, geladen: () => false });
+    const r = await vorabRuf("bautagebuch_liste", REGEL.BAUTAGEBUCH, async () => { rufe += 1; return []; }).then(() => "gelesen", (e) => e.code);
+    return [r, rufe]; };
+  it("droits jamais chargés chez lui : refusé sans appel, donc sans 403 ; le bureau demande comme avant", async () => {
+    expect(await frage({ drole: "mitarbeiter", maId: "a" })).toEqual(["42501", 0]);
+    expect(await frage({ drole: "einsatzleiter" })).toEqual(["gelesen", 1]); expect(await frage(null)).toEqual(["gelesen", 1]);
   });
 });
