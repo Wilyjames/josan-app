@@ -187,7 +187,8 @@ Réunion d'ESSAI, locale, jamais poussée : h96 @ f0f9ce72ec4 + hôte c2/direkt-
 
 - **D11 · Unterkunft, pièce 3 : « Wer heute Nacht untergebracht ist. 9 »**, alors que 6 lits y sont occupés (7 personnes dans la maison, et l'en-tête dit bien 7). Les 3 logements entiers sont comptés avec les lits. Même famille que D10 : un compte de pièce mélange deux sortes de choses → `bau` (C2-PLAN-BILD).
 - D12 · Unterkunft, pièce 2 : « Der Bedarf steht fest, das Bett fehlt » au-dessus de deux lits LIBRES. La phrase dit le contraire de ce qui est montré → `bau` (C2-PLAN-BILD).
-- D13 · Fuhrpark, même famille que D10 et D11 : la pièce 4 affiche « 8 » en rouge pour 2 véhicules et 6 permis dessinés en vert (rien à y faire) ; la pièce 5 affiche « 2 » pour un seul véhicule en panne (le véhicule, puis sa panne). Proposition pour les trois maisons : ne compter que ce qui attend un geste → `bau` (C2-PLAN-BILD).
+- D13 · Fuhrpark, même famille que D10 et D11 : la pièce 4 affiche « 8 » en rouge pour 2 véhicules et 6 permis tous valables aujourd'hui ; la pièce 5 affiche « 2 » pour un seul véhicule en panne (le véhicule, puis sa panne). Proposition pour les trois maisons : ne compter que ce qui attend un geste → `bau` (C2-PLAN-BILD).
+- D14, à décider · Fuhrpark, pièce 4 : un permis de la base inventée expire dans 12 jours, la pièce le montre comme les autres, sans le dire. Pour un véhicule, elle annonce le TÜV qui approche (« TÜV bis 30.12.2026 »). Ne pas montrer la date d'un permis est voulu (`modell1222/domaenen/fuhrpark.js`) ; dire « läuft bald ab » sans date resterait possible → C2-PLAN-BILD.
 
 ## Défauts fermés
 - D1 · onglets de pièces couverts par l'ombre : corrigé par C2-PLAN-DESIGN, vérifié ici.
