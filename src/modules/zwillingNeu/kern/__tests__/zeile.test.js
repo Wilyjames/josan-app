@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buendeln, chromiumOeffnen } from "../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
-import { kurzGeste, kurzTag, kurzTitel, ortVon } from "../zeile.js";
+import { kurzGeste, kurzTag, kurzTitel, ohneTag, ortVon } from "../zeile.js";
 
 const EINGANG = `
 import { createElement as h } from "react";
@@ -23,6 +23,11 @@ describe("eine Zeile je Sache", () => {
     expect(kurzTitel({ was: "Testdorf BÜ: ein Sicherungsposten fehlt" })).toBe("Testdorf BÜ: Sicherungsposten fehlt"); expect(kurzTitel({ was: "Testdorf BÜ: ein Sicherungsposten fehlt", wo: "Testdorf BÜ" })).toBe("Sicherungsposten fehlt"); expect(kurzTitel({ was: "Testdorf BÜ: kein nutzbares Fahrzeug im Team", wo: "Testdorf BÜ" })).toBe("Kein nutzbares Fahrzeug im Team"); expect(kurzTitel({ was: "Lang", kurz: "Kurz" })).toBe("Kurz"); expect(kurzTitel({ was: "Eine Schicht hat keine Besetzung" })).toBe("Schicht ohne Besetzung"); expect(kurzTitel({ was: "Einer Person fehlt etwas" })).toBe("Einer Person fehlt etwas");
     expect(kurzGeste("Material-Position der Woche bearbeiten")).toBe("Bearbeiten"); expect(kurzGeste("Status der Aufgabe setzen")).toBe("Status setzen"); expect(kurzGeste("Bestätigung nachfassen")).toBe("Nachfassen");
     expect(ortVon({ was: "Nord: niemand eingeteilt", wo: "Nord" })).toBe(null);
+  });
+  it("der Tag steht nur einmal; ein anderer Tag bleibt im Titel", () => {
+    expect(ohneTag("Mo 28.12.2026 um 07:00 Uhr fehlt ein Fahrzeug", "bis Mo 28.12.2026, 07:00 Uhr")).toBe("Fahrzeug fehlt"); expect(ohneTag("Morgen um 07:00 Uhr fehlt ein Fahrzeug", "bis morgen, 07:00 Uhr")).toBe("Fahrzeug fehlt");
+    expect(ohneTag("Sicherungsposten fehlt am Fr 25.12.2026", "bis Fr 25.12.2026, 06:00 Uhr")).toBe("Sicherungsposten fehlt");
+    for (const [t, b] of [["Mo 28.12.2026 um 07:00 Uhr fehlt ein Fahrzeug", "bis heute, 07:00 Uhr"], ["Sicherungsposten fehlt am Fr 25.12.2026", ""], ["Bett fehlt", "bis morgen"]]) expect(ohneTag(t, b)).toBe(t);
   });
   it("44 bis 56 px, fünf Zeilen, dann alle; nichts Erklärendes auf der Seite", async () => {
     expect(C.grund || "").toBe(""); expect(p.fehler).toEqual([]);

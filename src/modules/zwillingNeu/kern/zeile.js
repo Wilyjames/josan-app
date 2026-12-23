@@ -32,5 +32,11 @@ export function kurzTitel(e) {
   const ohneOrt = wo && was.startsWith(`${wo}: `) ? gross(was.slice(wo.length + 2)) : was;
   return ohneOrt.replace(/^Ein(?:e|en|er)? (?=[A-ZÄÖÜ])/, (m) => (m === "Einer " ? m : "")).replace(/: ein(?:e|en|er)? (?=[A-ZÄÖÜ])/, ": ");
 }
+/** Le jour du titre s'en va quand `tag` (la seconde ligne) dit le même : « Mo 28.12.2026 um 07:00 Uhr fehlt ein Fahrzeug » → « Fahrzeug fehlt ». Un autre jour reste. */
+export function ohneTag(titel, tag) {
+  const t = s(titel), da = (x) => s(tag).toLowerCase().includes(x.toLowerCase());
+  const a = /^(\S+(?: \d\d\.\d\d\.\d{4})?) um (\d\d:\d\d) Uhr fehlt (?:ein(?:e|en)? )?(.+)$/.exec(t); if (a && da(a[1]) && da(a[2])) return `${gross(a[3])} fehlt`;
+  const b = /^(.+) am ([A-Z][a-z] \d\d\.\d\d\.\d{4})$/.exec(t); return b && da(b[2]) ? b[1] : t;
+}
 /** Le lieu, sauf si le titre le dit déjà. */
 export const ortVon = (e) => (e.wo && !s(e.was).includes(e.wo) ? e.wo : null);
