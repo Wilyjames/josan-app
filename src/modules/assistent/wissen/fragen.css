@@ -1,5 +1,3 @@
 /* JOSAN · le fil des questions (S1-FRAGEN, josan:zwilling_eins_1223 ; chargé seulement avec la clé). Une réponse hors de l'écran n'est ni mesurée ni peinte : un long fil ne freine plus la suivante. */
 .ja-gross .ja-faden>.ja-wechsel:not(:nth-last-child(-n+2)){content-visibility:auto;contain-intrinsic-size:auto 24rem}
 .ja-gross .ja-faden>.ja-wechsel,.maapp .ja .ja-faden>.ja-wechsel{scroll-margin-top:5rem}
-/* Au téléphone, le bouton « J » se pose au-dessus de la ligne de saisie : il couvrait « Fragen » (S5-LAGE). Il reste là, avec son nombre. */
-@media (max-width:40rem){html[data-tel-premium] body:not(:has(.maapp)):has(.ja-gross .ja-eingabe) .jd-knopf.jd-knopf{bottom:calc(var(--t3-pille-unten) + 4.5rem)}}

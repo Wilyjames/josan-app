@@ -43,7 +43,7 @@ export const ENTLASTEN_CSS = `
 .ef-gruss-t{margin:0;font-family:var(--jf);font-size:clamp(2.15rem,1.4rem + 2.4vw,2.9rem);font-weight:800;line-height:1.08;letter-spacing:-.025em;color:var(--tinte);overflow-wrap:anywhere}
 .ef-gruss-name{color:var(--akzent-tx)}
 .ef-gruss-tag{font-size:clamp(1rem,.9rem + .35vw,1.2rem);font-weight:650;color:var(--tx-body,var(--tinte));font-variant-numeric:tabular-nums}
-.ef-gruss-satz{margin:0;font-size:var(--fs-md,1rem);font-weight:500;color:var(--tx-muted)}
+.ef-gruss-satz{margin:0;font-size:var(--fs-md,1rem);font-weight:500;color:var(--tx-body,var(--tinte))}
 .ef-ma-gruss{display:flex;flex-direction:column;gap:.1rem}.ef-ma-sep{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.ef-ma-gruss-t{font-size:var(--fs-md,1rem);font-weight:750;color:var(--tinte)}.ef-ma-gruss-tag{font-weight:600}
 @media (max-width:40rem){
  .ef>.ef-kopf.ef-kopf{flex-wrap:wrap;row-gap:.2rem}
