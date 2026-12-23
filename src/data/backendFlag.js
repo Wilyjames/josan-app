@@ -383,7 +383,7 @@ export function konfigZuletzt() { return letzteKarte; }
 //  `schalterAnGemerkt` la rend quand la carte n'a pas pu être lue. Le serveur reste la source : chaque
 //  lecture réussie réécrit (ou efface) la mémoire. Aucun autre interrupteur ne change de lecture.
 // ============================================================
-export const GEMERKTE_SCHALTER = Object.freeze(["start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache", "ma:heute_block_1219"]);   // + MSK.A (19.12) : lu par la coque MA AVANT la carte (ma/maSchale.js heuteBlockAn)   // C5 : lu sur l'ECRAN DE CONNEXION, avant toute carte du serveur
+export const GEMERKTE_SCHALTER = Object.freeze(["start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache", "ma:heute_block_1219", "start_wiederholt_1223"]);   // + MSK.A (19.12) : lu par la coque MA AVANT la carte (ma/maSchale.js heuteBlockAn)   // C5 : lu sur l'ECRAN DE CONNEXION, avant toute carte du serveur
 const GEMERKT_KEY = "v2:schalter_gemerkt";
 export function schalterMerken(karte) {
   try {
@@ -420,7 +420,7 @@ import { automatikTorLeserSetzen, automatikKarteGekommen } from "../lib/automati
 let konfigGeantwortet = false; export function konfigHatGeantwortet() { return konfigGeantwortet || !!konfig; }
 // 23.12.2026 · C4-ABNAHME-3 — DIE KARTE BALD NOCH EINMAL. Fällt die erste Lesung, kam die nächste erst nach 5 min : so lange liefen die Gesten einer
 // Person über den alten Weg, und die Automaten standen still. Solange app_config noch NIE geantwortet hat, wird deshalb neu gelesen : nach 15 s, dann alle
-// 30 s (höchstens achtmal, danach der Takt von 5 min) ; sofort, wenn das Netz zurückkommt ; und sofort, wenn ein Schirm neu entsteht, der auf die Karte
+// 30 s, ab dem neunten Versuch alle 60 s, bis app_config antwortet ; sofort, wenn das Netz zurückkommt ; und sofort, wenn ein Schirm neu entsteht, der auf die Karte
 // wartet (« Erneut versuchen » lässt die App neu entstehen). Nie zwei Lesungen zugleich, nie nach einem 401, ohne Sitzung geht kein Request hinaus (poll.darf).
 import { automatikNachfragenSetzen } from "../lib/automatikTor.js"; automatikNachfragenSetzen(() => karteNachholen());
 let karteNochmal = null; let lesungLaeuft = null; let lesungEnde = 0; let lesung401 = false; let baldZahl = 0; let baldUhr = null; let netzHoert = false;
@@ -430,8 +430,8 @@ function lesungBegleiten(p) {
   if (!netzHoert && typeof window.addEventListener === "function") { netzHoert = true; window.addEventListener("online", () => { baldZahl = 0; lesungEnde = 0; karteNachholen(); }); }
   lesungLaeuft = p; p.then((r) => r, () => undefined).then((r) => {
     lesungLaeuft = null; lesungEnde = Date.now(); lesung401 = r === true;
-    if (konfigHatGeantwortet() || r === true || r === "aus" || baldUhr || baldZahl >= 8) return;
-    baldUhr = setTimeout(() => { baldUhr = null; if (!konfigHatGeantwortet() && !lesungLaeuft && karteNochmal) karteNochmal(); }, baldZahl ? 30_000 : 15_000); baldZahl += 1;
+    if (konfigHatGeantwortet() || r === true || r === "aus" || baldUhr) return;
+    baldUhr = setTimeout(() => { baldUhr = null; if (!konfigHatGeantwortet() && !lesungLaeuft && karteNochmal) karteNochmal(); }, !baldZahl ? 15_000 : baldZahl < 8 ? 30_000 : 60_000); baldZahl += 1;
   });
 }
 /** Jetzt noch einmal lesen, wenn app_config noch nie geantwortet hat (sonst nichts). Höchstens alle 3 s. */

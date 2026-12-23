@@ -56,10 +56,10 @@ describe("Glocken ohne Schalterkarte", () => {
   it("ohne jede Lesung (Demo, Bank, Server) : wie vorher", async () => {
     delete globalThis.storage; const fn = vi.fn(); expect(M.karte.automatikDarf()).toBe(true); expect(M.flag.karteFehlt()).toBe(false); expect(await M.tor.waechterTor().lauf("s", fn)).toBe(true); expect(fn).toHaveBeenCalled();
   });
-  it("nach einer gefallenen ersten Lesung : nach 15 s, dann alle 30 s, höchstens achtmal, danach der Takt von 5 min ; nach einer Antwort keine mehr", async () => {
+  it("nach einer gefallenen ersten Lesung : nach 15 s, dann alle 30 s, ab dem neunten Versuch alle 60 s ; nach einer Antwort keine mehr", async () => {
     M.flag.schalterAn("x"); await ruhe(100); expect(gefragt).toBe(1); await ruhe(14000); expect(gefragt).toBe(1); await ruhe(1500); expect(gefragt).toBe(2); await ruhe(30000); expect(gefragt).toBe(3);
-    await ruhe(4 * MIN5 - 45600); expect(gefragt).toBeGreaterThanOrEqual(1 + 8 + 3); expect(gefragt).toBeLessThanOrEqual(1 + 8 + 4);
-    antwort = zeilen({}); await ruhe(MIN5); const n = gefragt; await ruhe(MIN5 - 1000); expect(gefragt).toBeLessThanOrEqual(n + 1);
+    await ruhe(6 * 30000); expect(gefragt).toBe(9); await ruhe(20 * 60000); expect(gefragt).toBeGreaterThanOrEqual(9 + 20); expect(gefragt).toBeLessThanOrEqual(9 + 20 + 5);   // auch eine lange Störung : höchstens 60 s nach ihrem Ende ist die Karte da
+    antwort = zeilen({}); await ruhe(60000); expect(M.flag.karteFehlt()).toBe(false); const n = gefragt; await ruhe(MIN5 - 61000); expect(gefragt).toBeLessThanOrEqual(n + 1);
   });
   it("« Erneut versuchen » (die App entsteht neu) und « online » fragen sofort, nie zwei Lesungen zugleich", async () => {
     let netz = null; vi.stubGlobal("addEventListener", (a, f) => { if (a === "online") netz = f; }); M.flag.schalterAn("x"); await ruhe(5000); expect(gefragt).toBe(1);
@@ -67,6 +67,9 @@ describe("Glocken ohne Schalterkarte", () => {
     await act(async () => wurzel.render(<Schale key="a" />)); await ruhe(100); expect(gefragt).toBe(2);
     await act(async () => wurzel.render(<Schale key="b" />)); netz(); await ruhe(20000); expect(gefragt).toBe(2); los(PANNE); await ruhe(100);
     netz(); await ruhe(100); expect(gefragt).toBe(3); antwort = zeilen({}); netz(); await ruhe(100); expect(gefragt).toBe(4); expect(M.karte.automatikDarf()).toBe(true); netz(); await ruhe(100); expect(gefragt).toBe(4);
+  });
+  it("AuthGate : der Klick auf « Erneut versuchen » und die Wiederholung von K11 (beide zählen `versuch`) fragen die Karte noch einmal", () => {
+    const q = fs.readFileSync(new URL("../../../AuthGate.jsx", import.meta.url), "utf8"); expect(q).toMatch(/useEffect\(\(\) => \{ if \(versuch\) karteNachholen\(\);/); expect(q).toMatch(/setZustand\("laedt"\); setVersuch\(\(n\) => n \+ 1\); \}\}/); expect(q).toMatch(/profil: \(\) => setVersuch\(\(n\) => n \+ 1\)/);
   });
   it("401 : kein früher Versuch", async () => { antwort = { data: null, error: { message: "JWT expired", code: "PGRST301" }, status: 401 }; M.flag.schalterAn("x"); await ruhe(120000); M.flag.karteNachholen(); await ruhe(100); expect(gefragt).toBe(1); });
   it("App.jsx : jeder Wächter der Büro-Schale steht im AutomatikTor", () => {
