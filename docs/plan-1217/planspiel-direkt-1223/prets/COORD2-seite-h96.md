@@ -1,4 +1,4 @@
-# COORD2 · h96d EST EN PRODUCTION (23.12., 09:33) · la base pour tout le monde
+# COORD2 · h96d EST EN PRODUCTION (23.12., 09:12) · la base pour tout le monde
 
 ## COORD4, à lire en premier (10:12)
 
