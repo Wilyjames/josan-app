@@ -12,7 +12,7 @@
 //  n'existe pas dans cette maison, la ligne ne se montre pas.
 // ============================================================
 import { PROFIL_FICHE } from "./fiche.js";
-import { RECHNER, plusTage } from "./rechner.js";
+import { RECHNER, plusTage, schichtenNach } from "./rechner.js";
 import { SMART_KATALOG } from "../../../lib/smart/katalog.js";
 import { regelnAktiv, regelkreisLesen, regelVon } from "../../../lib/entscheidungen.js";
 import { signalGewicht } from "../../../lib/hotfixChiffresC1217.js";
@@ -38,6 +38,9 @@ function stufen(z, meine, k) {
   return [["heute oder schon abgelaufen", n[0]], ["in 7 Tagen", n[1]], ["danach", n[2]], ["ohne Datum", n[3]]].filter((x) => x[1]).map(([w, x]) => `${x} ${w}`).join(" · ").split("\n").filter(Boolean);
 }
 
+/** « 2 Schichten danach » : l'échéance touche un travail déjà planifié (V5 §5, Verwaltung). */
+function danach(weeks, a) { const n = schichtenNach(weeks, a.person, a.frist); return n ? `${n} ${n === 1 ? "Schicht" : "Schichten"} danach geplant` : ""; }
+
 /** Une ligne servie par la file : les tâches de CE profil, sinon le compte de la file entière (mêmes droits). */
 function ausRegeln(z, k, aktiv) {
   const regeln = z.regeln.filter((r) => aktiv.has(r));
@@ -46,7 +49,7 @@ function ausRegeln(z, k, aktiv) {
   if (!ko || !ko.gelesen) return null;
   const meine = L(ko.aufgaben).filter((a) => a && regeln.includes(txt(a.regel)));
   if (meine.length) {
-    const punkte = z.nurZahl ? [] : [...stufen(z, meine, k), ...new Set(meine.map((a) => [a.person, a.baustelle, a.tag ? anzeigeTag(a.tag) : a.frist ? `bis ${anzeigeTag(a.frist)}` : ""].map(txt).filter(Boolean).join(" · ")).filter(Boolean))];
+    const punkte = z.nurZahl ? [] : [...stufen(z, meine, k), ...new Set(meine.map((a) => [a.person, a.baustelle, a.tag ? anzeigeTag(a.tag) : a.frist ? `bis ${anzeigeTag(a.frist)}` : "", z.stufen ? danach(k.weeks, a) : ""].map(txt).filter(Boolean).join(" · ")).filter(Boolean))];
     const tons = meine.map((a) => SCHWERE[a.schwere] || "info");
     return { zahl: meine.reduce((s, a) => s + signalGewicht(a.anzahl), 0), punkte, ton: tons.sort((a, b) => TON[a] - TON[b])[0],
       mindestens: L(ko.stumm).some((x) => x && regeln.includes(txt(x.regel))),
@@ -104,17 +107,17 @@ export function profilTag(profil, k, { jetzt = new Date(), erlaubt = null, liste
   if (treffer >= 0) { const [z] = zeilen.splice(treffer, 1); zeilen.unshift({ ...z, folge: txt(g0.folge) || null, ...(g0.ziel && g0.ziel.view ? { ziel: g0.ziel } : {}) }); }
   const erste = zeilen.find((z) => z.art === "offen" && !z.stand) || null;
   const zuerst = g0 && treffer < 0
-    ? { id: gemeinsam[0].id, was: gemeinsam[0].was, wo: gemeinsam[0].wo || gemeinsam[0].warum || null, wann: gemeinsam[0].wann, folge: gemeinsam[0].folge, ziel: gemeinsam[0].ziel, ton: gemeinsam[0].dringend ? "rot" : "gelb" }
+    ? { id: gemeinsam[0].id, was: gemeinsam[0].was, wo: gemeinsam[0].wo, wann: gemeinsam[0].wann, folge: gemeinsam[0].folge, ziel: gemeinsam[0].ziel, ton: gemeinsam[0].dringend ? "rot" : "gelb" }
     : null;
   const bericht = abendBericht(k.auftraege === undefined ? null : k.auftraege, null, { jetzt: zeit.toISOString() });
-  const getan = abend ? RECHNER.heuteErledigt(welt, f) : null;
+  const getan = abend ? RECHNER.heuteErledigt(welt, f) : null, werk = abend ? RECHNER.tagesWerk(welt, f) : null;
   const katalog = new Map(SMART_KATALOG.map((e) => [e.id, e]));
   return {
     phase: abend ? "abend" : "morgen", tag: f.tag, zuerst, zeilen, ersteZeile: erste ? erste.id : null,
     offen: zeilen.filter((z) => z.art === "offen" && !z.stand).length,
     nichtGelesen: [...new Set([...zeilen.filter((z) => z.art === "nicht").map((z) => z.wort), ...L(liste && liste.nichtGelesen).map(txt)])],
     erledigt: !abend ? null : {
-      aufgaben: getan ? getan.punkte : null,
+      aufgaben: getan || werk ? [...L(werk && werk.punkte), ...L(getan && getan.punkte)] : null,
       auftraege: bericht.auftraegeGelesen ? bericht.getan.map((a) => txt(a.titel || a.text || a.satz)).filter(Boolean) : null,
       wartenAufJa: bericht.auftraegeGelesen ? bericht.bleibt.length : null,
     },

@@ -2,13 +2,17 @@
 // trois métiers seulement demandent en plus LEUR registre (mêmes clés de cache que leurs écrans, une lecture partagée).
 // Rien n'est demandé quand la clé est éteinte. Pas lu : la donnée reste absente, la ligne dit « nicht gelesen ».
 import { useSyncExternalStore, useMemo, useRef } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { DURCH_QK } from "../../durchfuehrung/logic.js";
+import { useQueryClient } from "@tanstack/react-query";
 import { UNTERKUNFT_QK } from "../../unterkunft/repository.js";
-import { UK_ENTSCHEIDUNG_ROH_QK } from "../../unterkunft/entscheidungRoh.js";
-import { LV_COCKPIT_QK, lvCockpitLesen, lvCockpitStand } from "../../projekte/lvCockpit.js";
+import { lvCockpitStand } from "../../projekte/lvCockpit.js";
 import { leseFehlerFuer, leseFehlerListe, aufLeseFehler } from "../../../lib/leseFehler.js";
 import { ladeDiagnose, getFehler } from "../../diagnose/errorLog.js";
+import { useLv } from "./lesen/lv.js";
+import { useStatistik } from "./lesen/statistik.js";
+import { useDurch } from "./lesen/durch.js";
+import { useTodos } from "./lesen/todos.js";
+import { useBefunde } from "./lesen/befunde.js";
+import { useUkRoh } from "./lesen/ukRoh.js";
 
 /** Les caches lus au passage : nom → clé. */
 export const CACHES = Object.freeze({
@@ -50,12 +54,12 @@ export function useProfilQuellen({ profil, an }) {
   };
   const tot = useSyncExternalStore(aufLeseFehler, () => leseFehlerListe().map((x) => x.key).join("|"), () => "");
   const cache = useSyncExternalStore((cb) => qc.getQueryCache().subscribe(cb), lesen, lesen);
-  const lv = daten(useQuery({ queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen, enabled: an && liest("lv", profil) }));
-  const st = daten(useQuery({ queryKey: ["statistik", "uebersicht"], queryFn: async () => (await import("../../statistik/hooks.js")).statistikDatenLaden(), enabled: an && liest("statistik", profil) }));
-  const durch = daten(useQuery({ queryKey: DURCH_QK, queryFn: async () => (await import("../../durchfuehrung/repository.js")).durchfuehrungRepository.list(), enabled: an && liest("durch", profil) }));
-  useQuery({ queryKey: ["koordination", "uebersicht"], queryFn: async () => (await import("../../todo/repository.js")).todoRepository.uebersicht(), enabled: an && liest("todos", profil) });
-  const befunde = daten(useQuery({ queryKey: ["statistik", "befunde"], queryFn: async () => (await import("../../statistik/befunde.js")).befundRepository.liste(), enabled: an && liest("befunde", profil) }));
-  const ukRoh = daten(useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, queryFn: async () => (await import("../../unterkunft/repository.js")).unterkunftEntscheidungRepository.beides(), enabled: an && liest("ukRoh", profil) }));
+  const lv = daten(useLv(an && liest("lv", profil)));
+  const st = daten(useStatistik(an && liest("statistik", profil)));
+  const durch = daten(useDurch(an && liest("durch", profil)));
+  useTodos(an && liest("todos", profil));
+  const befunde = daten(useBefunde(an && liest("befunde", profil)));
+  const ukRoh = daten(useUkRoh(an && liest("ukRoh", profil)));
   return useMemo(() => {
     const t = cache.todos;
     let fehler = null;

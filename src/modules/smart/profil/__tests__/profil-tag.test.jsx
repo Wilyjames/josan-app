@@ -4,7 +4,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { profilTag, zeileRechnen, berlinStunde } from "../tag.js";
 import { PROFIL_FICHE, FICHE_PROFILE } from "../fiche.js";
-import { RECHNER } from "../rechner.js";
+import { RECHNER, schichtenNach } from "../rechner.js";
 import { ohneTote } from "../quellen.js";
 import { ProfilTagAnsicht } from "../ProfilTag.jsx";
 import { DROLE_LABEL, ansichtenVon } from "../../../../lib/roles.js";
@@ -113,6 +113,19 @@ describe("lot 2 : ce qui manquait au §5", () => {
     expect(r("sollIst").zahl).toBe(0);
     const p = { id: "p9", titel: "Auftrag LV", lose: [{ id: "l1", projektNr: "7", lv: [], positionen: [{ nr: "1", kurztext: "Std", mengeLV: 100, preis: 10 }] }] };
     const e = r("sollIst", { ...roh, projekte: { projekte: [p], nachtraege: [], reg: [], zuordnung: {} } }); expect(e.punkte).toEqual(["Auftrag LV · Los 7 · noch 100 % übrig"]);
+  });
+  it("le soir, ce que le métier a fait dans son écran : des comptes, ni nom ni montant", () => {
+    const h = "2026-12-23T09:00:00.000Z", g = "2026-12-22T09:00:00.000Z";
+    const k = { ...roh, profil: "material", material: { inventar: [], bewegungen: [{ typ: "ausgabe", ts: h, empfaenger: "Bo Muster" }, { typ: "ausgabe", ts: h }, { typ: "rueckgabe", ts: h }, { typ: "ausgabe", ts: g }] } };
+    expect(r("tagesWerk", k).punkte).toEqual(["2 Ausgaben eingetragen", "1 Rückgabe eingetragen"]);
+    expect(r("tagesWerk", { ...roh, profil: "kraftstoff", kraftstoff: { anfragen: [], bewegungen: [{ typ: "auszahlung", createdAt: h, betrag: 41 }] } }).punkte).toEqual(["1 Tankgeld-Auszahlung eingetragen"]);
+    expect(r("tagesWerk", { profil: "fuhrpark" })).toBeNull(); expect(r("tagesWerk", { ...roh, profil: "qm" })).toBeUndefined();
+    expect(profilTag("material", { ...k, welt: WELT, kompass: { gelesen: false }, auftraege: [] }, { jetzt: ABEND, erlaubt: ansichtenVon("material") }).erledigt.aufgaben).toContain("2 Ausgaben eingetragen");
+  });
+  it("Verwaltung : une pièce qui expire avant une Schicht planifiée le dit", () => {
+    expect(schichtenNach(roh.weeks, "Ada Beispiel", "2026-12-22")).toBe(3); expect(schichtenNach(roh.weeks, "Ada Beispiel", "2026-12-24")).toBe(0); expect(schichtenNach(undefined, "Ada Beispiel", "2026-12-22")).toBeNull();
+    const z = zeileRechnen(PROFIL_FICHE.verwaltung.morgen[1], { ...roh, profil: "verwaltung", heute: f.heute, kompass: { gelesen: true, stumm: [], aufgaben: [{ regel: "nachweis_laeuft_ab", schwere: "orange", frist: "2026-12-23", person: "Ada Beispiel" }] } }, f, ["dokumente"]);
+    expect(z.punkte[1]).toContain("1 Schicht danach geplant");
   });
   it("pas lu : null pour chacun", () => {
     for (const n of ["befundeOffen", "bettenKandidaten", "lektionen", "materialNaechsteWoche", "tankDoppelt", "belegDoppelt", "sollIst"]) expect(r(n, { profil: "x" }), n).toBeNull();
