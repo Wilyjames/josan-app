@@ -109,6 +109,13 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
     expect([...bild.matchAll(/leserAufruf\('(\w+)'/g)].map((m) => m[1])).toEqual(["zwilling_ablauf_stufen_lesen"]);
     for (const t of [ged, bild]) expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN|\.(insert|update|upsert|delete)\(/);
   });
+  it("Zwilling neu : la Steuerung lit des tables et défait ; seul « Mein digitaler Zwilling » dit Ja ou Nein ; aucun ne pose d'ordre", () => {
+    const liest = (f) => fs.readFileSync(path.join(RACINE, "src/modules/zwillingNeu", f), "utf8"), aus = (t) => [...new Set([...t.matchAll(/lib\/vernetzung\/([\w./]+)/g)].map((m) => m[1]).filter((x) => /\.js$/.test(x)))].sort();
+    const beginn = liest("steuerung/beginn.js"), host = liest("steuerung/Host.jsx"), mein = liest("mein/MeinZwillingTor.jsx");
+    expect([...beginn.matchAll(/^import .*lib\/vernetzung\/([\w.]+)/gm)].map((m) => m[1])).toEqual(["ereignisse.gen.js", "luecken.gen.js"]);
+    expect(aus(host)).toEqual(["ausfuehren.js", "gesten.js", "lauf.js"]); expect(host).not.toMatch(/stufeHandeln|auftragAusfuehren|faelligeAusfuehren|vernetzungLauf|jaSagen|neinSagen|AUFTRAG_PORTEN/);
+    expect(aus(mein)).toEqual(["ausfuehren.js", "gesten.js", "lauf.js"]); expect(mein).not.toMatch(/stufeHandeln|AUFTRAG_PORTEN\.(?!lesen)\w+/);
+  });
   it("domaenen.gen.js est à jour (généré par script)", () => {
     expect(() => execFileSync("node", ["scripts/vernetzung/domaenen-bauen.mjs", "--check"], { cwd: RACINE, encoding: "utf8" })).not.toThrow();
   });

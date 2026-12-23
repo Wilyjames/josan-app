@@ -19,22 +19,9 @@ const OFFEN = ["vorschlag", "wartet_ja", "einspruch_frist", "faellig", "ausgefue
 
 /** `porten` : bancs ; sinon le vrai serveur. */
 export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN }) {
-  const [liste, setListe] = useState(null);
-  const [meldung, setMeldung] = useState(null);
-  const [laeuft, setLaeuft] = useState(false);
+  const [liste, setListe] = useState(null); const [meldung, setMeldung] = useState(null); const [laeuft, setLaeuft] = useState(false);
   const lesen = async () => { const l = await porten.lesen({ p_status: OFFEN }); setListe(Array.isArray(l) ? l : { fehler: true }); };
-  useEffect(() => {
-    let weg = false;
-    const zeigen = async () => { const l = await porten.lesen({ p_status: OFFEN }); if (!weg) setListe(Array.isArray(l) ? l : { fehler: true }); };
-    (async () => {
-      await zeigen();
-      const frisch = vernetzungLaufAm() > 0 && Date.now() - vernetzungLaufAm() < TAKT_MS; let neu = 0;
-      if (!frisch) { await wirkungLaden(); const r = await vernetzungLauf(porten); neu = (r && r.neu) || 0; }
-      const f = await faelligeAusfuehren({}, porten);
-      if (!weg && (neu || (f && f.gelesen))) await zeigen();
-    })();
-    return () => { weg = true; };
-  }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { let weg = false; const zeigen = async () => { const l = await porten.lesen({ p_status: OFFEN }); if (!weg) setListe(Array.isArray(l) ? l : { fehler: true }); }; (async () => { await zeigen(); const frisch = vernetzungLaufAm() > 0 && Date.now() - vernetzungLaufAm() < TAKT_MS; let neu = 0; if (!frisch) { await wirkungLaden(); const r = await vernetzungLauf(porten); neu = (r && r.neu) || 0; } const f = await faelligeAusfuehren({}, porten); if (!weg && (neu || (f && f.gelesen))) await zeigen(); })(); return () => { weg = true; }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const tun = async (f, gut) => {
     setLaeuft(true);
     try { const r = await f(); setMeldung(r && r.lief ? { ton: "ok", text: gut } : { ton: "fehler", text: "Nicht ausgeführt — bitte erneut versuchen." }); await lesen(); } finally { setLaeuft(false); }
