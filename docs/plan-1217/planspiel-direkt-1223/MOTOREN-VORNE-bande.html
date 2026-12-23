@@ -1,0 +1,23 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Muster: Die neun Motoren</title><style>
+:root{--p0:#06101a;--p1:#0b1724;--p2:#101f2e;--haar:#ffffff14;--txt:#eef4f9;--txt2:#a9bccb;--txt3:#8299ab;--rot:#ff6b6b;--gelb:#f3c14b;--mint:#4fd1a5;--lila:#a99cff}
+*{box-sizing:border-box}body{margin:0;background:var(--p0);color:var(--txt);font-family:Inter,system-ui,"Segoe UI",Roboto,"Liberation Sans",Arial,sans-serif}
+.kopf{height:64px;border-bottom:1px solid var(--haar);display:flex;align-items:center;padding:0 24px;font:600 15px/20px inherit;font-size:15px;font-weight:600}
+.band{display:grid;grid-template-columns:repeat(9,minmax(160px,1fr));background:var(--p1);border-bottom:1px solid var(--haar);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.pl{all:unset;box-sizing:border-box;cursor:pointer;height:96px;display:grid;grid-template-rows:18px 28px 36px;align-content:start;padding:6px 12px;border-right:1px solid var(--haar);border-top:2px solid transparent;scroll-snap-align:start;transition:background .18s}
+.pl:last-child{border-right:0}.pl:hover{background:var(--p2)}.pl:focus-visible{outline:2px solid #6fd3ff;outline-offset:-2px}
+.pl.ruft{border-top-color:var(--t)}.n{display:flex;align-items:center;gap:6px;font-size:12.5px;line-height:18px;color:var(--txt2);white-space:nowrap}.n i{width:7px;height:7px;border-radius:50%;background:var(--t);flex:none}.n em{margin-left:auto;font-style:normal;color:var(--txt3);display:none}
+.z{font-size:24px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.z span{font-size:14px;font-weight:500;color:var(--txt2);margin-left:5px}
+.s{font-size:12.5px;line-height:18px;color:var(--txt);height:36px;overflow:hidden}
+@media(min-width:1800px){.n em{display:block}}
+@media(max-width:740px){.band{grid-template-columns:repeat(9,164px)}.kopf{padding:0 16px}}
+</style><div class="kopf">JOSAN Planspiel</div><div class="band" role="group" aria-label="Die neun Motoren">
+<button class="pl ruft" style="--t:var(--rot)"><div class="n"><i></i>Vom Ziel her<em>ruft dich</em></div><div class="z">213,5<span>Std.</span></div><div class="s">zu retten, entscheide bis heute 14 Uhr</div></button>
+<button class="pl ruft" style="--t:var(--gelb)"><div class="n"><i></i>Geht es auf?<em>ruft dich</em></div><div class="z">10<span>offen</span></div><div class="s">zuerst Nachweis Sakra klären</div></button>
+<button class="pl ruft" style="--t:var(--gelb)"><div class="n"><i></i>Was folgt daraus?<em>ruft dich</em></div><div class="z">45<span>Vorgänge</span></div><div class="s">zuerst 7 Fahrer, die ausfallen</div></button>
+<button class="pl ruft" style="--t:var(--rot)"><div class="n"><i></i>Bester Plan<em>ruft dich</em></div><div class="z">2<span>Personen</span></div><div class="s">und 2 Fahrzeuge, dann fehlen 8 Std.</div></button>
+<button class="pl" style="--t:var(--mint)"><div class="n"><i></i>Was hält sie aus?<em>ruhig</em></div><div class="z">22<span>von 33</span></div><div class="s">Ausfällen reißen Schichten auf</div></button>
+<button class="pl" style="--t:var(--mint)"><div class="n"><i></i>Was kommt?<em>ruhig</em></div><div class="z">8<span>Tage</span></div><div class="s">dann laufen 69 Prüfungsscheine ab</div></button>
+<button class="pl" style="--t:var(--txt3)"><div class="n"><i></i>Was kostet es?<em>fehlt</em></div><div class="z">811<span>km</span></div><div class="s">in 6 Fahrten für den Plan, 2 Preise fehlen</div></button>
+<button class="pl" style="--t:var(--mint)"><div class="n"><i></i>Gelernt<em>ruhig</em></div><div class="z">17<span>Personen</span></div><div class="s">sagen oft ab oder antworten spät</div></button>
+<button class="pl ruft" style="--t:var(--gelb)"><div class="n"><i></i>Autopilot<em>ruft dich</em></div><div class="z">121<span>warten</span></div><div class="s">auf dein Ja</div></button>
+</div></html>

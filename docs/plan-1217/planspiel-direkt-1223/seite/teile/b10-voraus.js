@@ -4,7 +4,7 @@
    und „Vorhersage gegen Ist“ (Motor 6). Eine festgehaltene Vorhersage wird nie geändert ; was nie nachgerechnet werden konnte, heißt so, nie 0. */
 function pVoraus() {
   const K = RE.m.kommt.k, t = S.vk ? 1 : 0, GER = DATUM + ', ' + RE.m.kommt.um + ' Uhr';
-  const reiter = `<div class="vkt" role="tablist">${['Was kommt', 'Vorhersage gegen Ist'].map((n, i) => `<button role="tab" aria-selected="${t === i}" class="${t === i ? 'an' : ''}" data-do="vk:${i}">${n}</button>`).join('')}</div>`;
+  const reiter = `<div class="bahn vkt" role="tablist">${[['Überblick', !t && !S.vm], ['Einzeln', !t && !!S.vm], ['Trifft sie zu?', !!t], ['Kosten', false]].map(([n, an], i) => `<button role="tab" aria-selected="${an}" class="${an ? 'an' : ''}" data-do="vsicht:${i}">${n}</button>`).join('')}</div>`;
   return t ? vIst(K, reiter) : vKommt(K, reiter, GER);
 }
 /* ---------- VORAUSK: je Zeitraum die Risiken in klaren Sätzen ----------
@@ -162,8 +162,8 @@ window.VORAUSK = VORAUSK;
 /* ---------- Erste Ansicht: Was kommt ---------- */
 function vKommt(K, reiter, GER) {
   const r = VORAUSK.wahl(S.hor), n = AN.zahl(), band = n && typeof anBand === 'function' ? anBand('neu', '<p>Die Karten unten rechnen mit deinen Annahmen. Fristen ändern sich dadurch nicht.</p>') : '';
-  return band + teil(`<div class="split">${zchip('vor')}<small>${VORAUSK.tagD(KOM ? KOM.heute : KERN.tagVon(ZUSATZ.kern.jetzt))} · KW ${kwNr(KOM ? KOM.heute : KERN.tagVon(ZUSATZ.kern.jetzt))}</small></div><h2>Was auf uns zukommt</h2><p id="zBekannt">Bekannt ist der Wochenplan und jede Frist mit dem Stand von ${UM} Uhr. Was danach gemeldet wird, ist noch nicht dabei. So geht es weiter, wenn niemand handelt.</p>`) + teil(`<h3 class="vwahl">Zeitraum wählen</h3>${VORAUSK.karten()}`, 'eng')
-    + `<div class="teil eng vmehrT"><button class="mini vmehr${S.vm ? ' an' : ''}" data-do="vmehr" aria-expanded="${!!S.vm}">Mehr zur Vorhersage${ico(S.vm ? 'close' : 'next')}</button>${S.vm ? '' : `<p class="kleinp">Trifft sie zu? ${VORAUSK.treffer()}</p>`}</div>` + (S.vm ? vEinzeln(K, reiter, GER) : '<div class="teil eng fuell"></div>')
+  return band + teil(`<div class="split">${zchip('vor')}<small>${VORAUSK.tagD(KOM ? KOM.heute : KERN.tagVon(ZUSATZ.kern.jetzt))} · KW ${kwNr(KOM ? KOM.heute : KERN.tagVon(ZUSATZ.kern.jetzt))}</small></div><h2>Was auf uns zukommt</h2><p id="zBekannt">Bekannt ist der Wochenplan und jede Frist mit dem Stand von ${UM} Uhr. Was danach gemeldet wird, ist noch nicht dabei. So geht es weiter, wenn niemand handelt.</p>${reiter}`) + teil(`<h3 class="vwahl">Zeitraum wählen</h3>${VORAUSK.karten()}`, 'eng')
+    + `<div class="teil eng vmehrT"><button class="mini vmehr${S.vm ? ' an' : ''}" data-do="vmehr" aria-expanded="${!!S.vm}">${S.vm ? 'Dieser Zeitraum im Einzelnen' : 'Diesen Zeitraum im Einzelnen zeigen'}${ico(S.vm ? 'close' : 'next')}</button>${S.vm ? '' : `<p class="kleinp">Trifft sie zu? ${VORAUSK.treffer()}</p>`}</div>` + (S.vm ? vEinzeln(K, '', GER) : '<div class="teil eng fuell"></div>')
     + `<div class="tun vtun">${VORAUSK.knopf(r)}${kn('modus:0', 'Zurück zu Jetzt', 'live', 'neben')}</div>`;
 }
 /* ---------- Hinter „Mehr“: derselbe Zeitraum im Einzelnen (bestätigter Stand, Stunden je Bahnhof, Grundlage) ---------- */

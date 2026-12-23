@@ -47,7 +47,7 @@ const UEBUNG = (() => {
     ACT.uebW = () => { if (!U || !U.g) return; U.k++; U.a = {}; U.g = 0; zeig(); };
     /* Wird noch gerechnet, geht es von allein weiter, solange das Fenster offen ist. */
     R.hoerer.push(() => { if (WARTET && !$('fenster').open) WARTET = 0; if (WARTET && R.basis({ art: 'halt' })) return start(1); const x = U && U.g && $('fenster').open && document.querySelector('.ueb-f') && U.l[U.k]; if (x && x.art && !x.ers && ersatz(x)) { const o = $('fenster').scrollTop; zeig(); $('fenster').scrollTop = o; } });
-    const kopf1 = kopf; kopf = () => { kopf1(); $('ebenen').insertAdjacentHTML('beforeend', `<button data-do="uebung">${ico('sim')}Übung</button>`); }; kopf();
+    const kopf1 = kopf; kopf = () => { kopf1(); $('ebAn').insertAdjacentHTML('beforeend', `<button data-do="uebung">${ico('sim')}Übung</button>`); }; kopf();
     window.UEBUNG = UEBUNG;   /* für die Prüfung von außen */
   });
   return { faelleAus, reif, get jetzt() { return U; } };
