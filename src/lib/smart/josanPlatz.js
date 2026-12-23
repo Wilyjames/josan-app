@@ -14,7 +14,8 @@ export function platzFinden({ x, y, d, k = KLEIN, vw, ziel }) {
   if (frei(x + d / 2, y + d / 2, d / 2)) return { klein: false, dx: 0, dy: 0, mass: 1 };
   const unten = y + d - k / 2, legen = (r, rand, h) => { const cx = vw - rand - r, cy = unten - h; return cy > 140 && frei(cx, cy, r) ? { klein: true, dx: Math.round(cx - k / 2 - (x + d - k)), dy: h ? -h : 0, mass: r / (k / 2) } : null; };
   for (let h = 0; h <= 480; h += 8) { const p = legen(k / 2, RAND, h) || legen(k * MINI / 2, 1, h); if (p) return p; }   // d'abord à sa hauteur, même un peu plus petit (24) ; sinon plus haut
-  return { klein: true, dx: Math.round(vw - 1 - k * MINI / 2 - k / 2 - (x + d - k)), dy: 0, mass: MINI };
+  let g = 0; while (g < k * MINI && ![-.8, 0, .8].some((q) => ziel(vw - 1 - g, unten + q * k * MINI / 2))) g++;   // keine freie Stelle : er schaut halb aus dem Rand, so weit die Marge reicht (mindestens die Hälfte)
+  return { klein: true, dx: Math.round(vw - Math.max(g - 1, k * MINI / 2) + k * MINI / 2 - k / 2 - (x + d - k)), dy: 0, mass: MINI };
 }
 
 /** Ref-Rückruf für den Knopf : meldet sich beim Einhängen an und beim Aushängen (null) wieder ab. */

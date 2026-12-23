@@ -14,7 +14,7 @@ describe("platzFinden : où poser le rond", () => {
     const p = platzFinden({ ...HEIM, ziel: kasten([307, 838, 1413, 894]) }), [cx] = mitte(p); expect(p).toMatchObject({ klein: true, dy: 0, mass: MINI }); expect(cx - KLEIN * MINI / 2).toBeGreaterThan(1413); expect(cx + KLEIN * MINI / 2).toBeLessThanOrEqual(1440);
   });
   it("une ligne qui va jusqu'au bord : il monte jusqu'à la première place libre", () => {
-    const p = platzFinden({ ...HEIM, ziel: kasten([300, 820, 1440, 900]) }), [, cy] = mitte(p); expect(p.klein).toBe(true); expect(cy + KLEIN / 2).toBeLessThan(820);
+    const p = platzFinden({ ...HEIM, ziel: kasten([300, 820, 1440, 900]) }), [, cy] = mitte(p); expect(p.klein).toBe(true); expect(cy + (KLEIN * p.mass) / 2).toBeLessThanOrEqual(820);
   });
   it("aucune place libre : il reste petit au bord, jamais perdu hors de l'écran", () => expect(platzFinden({ ...HEIM, ziel: () => ({}) })).toMatchObject({ klein: true, dy: 0 }));
 });
