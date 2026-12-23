@@ -139,7 +139,9 @@ const APP = quelle()
 //  pas — ce qu'il garde, c'est qu'elle annonce ce qui part ET ce qui reste,
 //  dans les six langues. Les deux etats anterieurs sont gardes en refus plus
 //  bas : une phrase ne retombe pas en arriere sans qu'on le voie.
-const SATZ = "Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben.";
+// A3-PERSONAL 23.12.2026 : « Nachweise … bleiben » était faux — les Nachweise (state:qualis) et les Abwesenheiten sont
+//  archivés avec lui ; ce qui reste, ce sont les Leistungsnachweise.
+const SATZ = "Der Eintrag und sein Stundenlohn verschwinden. Seine Dokumente, Nachweise und Abwesenheiten werden archiviert (im Verlauf nachlesbar). Geleistete Schichten, Leistungsnachweise und der Verlauf bleiben.";
 
 /** App.jsx porte PLUSIEURS `const del=async(i)=>` (règles de Zuschlag, etc.).
  *  On désigne le nôtre par son CONTENU — « Mitarbeiter entfernen? » — jamais
@@ -181,7 +183,8 @@ describe("n°168 · KETTE — l'écran appelle la règle, et dit ce qu'elle fait
     const del = maDel();
     expect(del).toContain(SATZ);
     // la 2e phrase taisait le sort des documents (n°430)
-    expect(del).not.toMatch(/Der Eintrag und sein Stundenlohn verschwinden./);
+    expect(del).not.toMatch(/Der Eintrag und sein Stundenlohn verschwinden\. (?!Seine Dokumente, Nachweise)/);
+    expect(del, "les Nachweise partent aussi").not.toContain("Schichten, Nachweise und der Verlauf bleiben");
     // la 1re ne parlait que des Stammdaten
     expect(del).not.toMatch(/Der Eintrag verschwindet aus den Stammdaten\./);
   });

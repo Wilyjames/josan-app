@@ -13441,7 +13441,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // Korrektur. Sans motif, le compte garde son verrou dur (« Monat wieder
     // öffnen ») — la décision ne peut donc plus partir sans que le compte suive.
     // `tor.unveraendert` : un second clic sur un état déjà posé ne fait rien.
-    toast((status==="genehmigt"?"Antrag genehmigt":status==="in_pruefung"?"Antrag in Prüfung":status==="rueckfrage"?"Rückfrage — wartet auf den Mitarbeiter":status==="abgelehnt"?"Antrag abgelehnt":status==="storniert"?stornoSatz:"Antrag wieder offen")+(status!=="storniert"&&stornoSatz!=="Antrag storniert"?" — "+stornoSatz.replace("Antrag storniert — ",""):""));
+    toast((status==="genehmigt"?(a&&a.typ==="krank"?"Krankmeldung bestätigt":"Antrag genehmigt"):status==="in_pruefung"?"Antrag in Prüfung":status==="rueckfrage"?"Rückfrage — wartet auf den Mitarbeiter":status==="abgelehnt"?"Antrag abgelehnt":status==="storniert"?stornoSatz:"Antrag wieder offen")+(status!=="storniert"&&stornoSatz!=="Antrag storniert"?" — "+stornoSatz.replace("Antrag storniert — ",""):""));
     // Bloc 2 (mission 48) : validation/refus TRACÉS — qui, rôle, ancien→nouveau
     // statut, entité concernée, documents. L'acteur/rôle viennent de la session.
     if(a)logEreignis({domaene:"antraege",aktion:"antrag_"+status,
