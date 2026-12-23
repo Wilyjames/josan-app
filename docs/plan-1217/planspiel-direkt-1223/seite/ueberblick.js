@@ -159,11 +159,13 @@ const UEBER = (() => {
     if (!BUERO()) return ''; const A = lage(), r = KLAR.leitung(S.profil) ? [] : uebrige(), kopf = KLAR.leitung(S.profil) || S.profil === 'el' ? '' : A ? `<p>${A.ok.length} von ${zahl(A.n, 'Schicht', 'Schichten')} ${A.ok.length === 1 ? 'ist' : 'sind'} sicher.</p>${balken(A)}` : `<p class="kleinp">${OHNEPLAN}</p>`; if (!r.length && !kopf) return ''; const o = ordne(r), w = S.profil === 'lo' ? 'fallId' : 'uebR';
     return teil(`<div class="split"><h2 class="uebh">Im ganzen Betrieb</h2><small>${r.length ? zahl(r.length, 'weiterer Fall', 'weitere Fälle') : ''}</small></div>${kopf}${[0, 1, 2, 3].map(i => stufeT(o, i, w, 'g')).join('')}`, 'eng uebt uebfi" id="ueb-g');
   }
+  /* Am Telefon steht der dringendste Fall mit Namen schon im ersten Bild, am Rechner steht er ohnehin gleich darunter (Stil: .uebeins) */
+  const zuerstK = (l, p) => { if (!l.length) return ''; const m = KLAR.leitung(p) ? l : l.filter(f => f.werc === p), f = ordne(m.length ? m : l)[0].f; return `<button class="uebeins" data-do="fallId:${f.id}"><span><b>${titel(f)}</b><small>${zeitVon(f)}</small></span>${ico('next')}</button>`; };
   function kopfT(l) {
     const p = S.profil, ohneF = UNGELESEN.has('faelle'), A = lage(), mein = l.filter(f => f.werc === p), chipT = chip(ohneF ? 'Fälle ' + NGW : l.some(f => stufeVon(f) === 0) ? 'Es brennt' : l.length ? 'Es wartet Arbeit' : 'Ruhig', ohneF ? C.gelb : l.some(f => stufeVon(f) === 0) ? C.rot : l.length ? C.gelb : C.mint);
     if (KLAR.leitung(p) || p === 'el') {
       if (!A) return teil(`${chipT}<h2>Wie viele Schichten sicher sind, ist ${NGW}</h2><p>${OHNEPLAN} Die Fälle darunter gelten trotzdem.</p>`, 't-kopf uebkopf'); const h = A.rot.filter(s => s.tag <= HEUTE()).length;
-      return teil(`${chipT}<h2>${A.n ? `${A.ok.length} von ${zahl(A.n, 'Schicht', 'Schichten')} ${A.ok.length === 1 ? 'ist' : 'sind'} sicher${h ? `, ${h} ${h === 1 ? 'braucht' : 'brauchen'} heute noch eine Lösung` : ''}` : 'Diese Woche kommt keine Schicht mehr'}</h2>${ohneF ? '<p>Die Fälle sind nicht gelesen: Es können mehr in Gefahr sein.</p>' : ''}${balken(A)}`, 't-kopf uebkopf');
+      return teil(`${chipT}<h2>${A.n ? `${A.ok.length} von ${zahl(A.n, 'Schicht', 'Schichten')} ${A.ok.length === 1 ? 'ist' : 'sind'} sicher${h ? `, ${h} ${h === 1 ? 'braucht' : 'brauchen'} heute noch eine Lösung` : ''}` : 'Diese Woche kommt keine Schicht mehr'}</h2>${ohneF ? '<p>Die Fälle sind nicht gelesen: Es können mehr in Gefahr sein.</p>' : ''}${zuerstK(l, p)}${balken(A)}`, 't-kopf uebkopf');
     }
     /* Kein eigener Fall, aber im eigenen Haus wartet etwas: Das steht oben, nicht der Fall eines anderen */
     const eig = mein.length || ohneF ? null : ZUERST.eigen(p); if (eig) return teil(`${chip('Es wartet Arbeit', C.gelb)}<h2>${eig.t}: ${tsd(eig.n)}</h2><p>${KLAR.fkt(eig.erst)}${eig.dran && eig.dran !== p ? `, dran: ${eig.werT || PN[eig.dran]}` : ''}.${(n => (n ? ` Dazu ${zahl(n, 'Fall', 'Fälle')}, bei denen andere dran sind.` : ''))(l.filter(f => !(eig.fl || []).includes(f)).length)}</p>`, 't-kopf uebkopf');
@@ -194,8 +196,8 @@ const UEBER = (() => {
 window.UEBER = UEBER;
 /* Auf der Karte steht dieselbe Stufe wie in der Liste */
 KLAR.schild = f => [UEBER.name(f), ['rot', 'gelb', f.z === 'x' ? 'rot' : 'gelb', 'gelb'][UEBER.stufe(f)]];
-/* Auch die Pfeile „1 von 24“ und „Als Nächstes“ gehen in der Reihenfolge der App. Ohne ihre Lage bleibt die alte. */
-{ const alt = KLAR.nach; let platz = null; KLAR.nach = (a, b) => { if (!FALL.some(f => f.f.lage)) return alt(a, b); platz = platz || new Map(UEBER.ordne(FALL).map((q, i) => [q.f, i])); return platz.get(a) - platz.get(b); }; if (FALL.some(f => f.f.lage)) for (const k in FAELLE) delete FAELLE[k]; }
+/* Auch die Pfeile „1 von 24“ und „Als Nächstes“ gehen in der Reihenfolge der Liste: Der erste Fall dort ist „1 von 24“. */
+{ let platz = null, war = []; KLAR.nach = (a, b) => { if (!platz || war.length !== FALL.length || FALL.some((f, i) => f.f.lage !== war[i])) { war = FALL.map(f => f.f.lage); platz = new Map(UEBER.ordne(FALL).map((q, i) => [q.f, i])); } return platz.get(a) - platz.get(b); }; for (const k in FAELLE) delete FAELLE[k]; }
 /* Einhängen: Der Überblick ist die Ankunft jedes Profils ; ein Fall öffnet sich mit einem Klick, „Überblick“ (oder noch einmal „Jetzt“) führt zurück */
 { const pJ = pJetzt, fs = fallSetzen, pr = profil, ac = act; let ankunft = 0;
   /* Nach einem „Ja“ in der Simulation steht der Fall auf „Danach“: Dann ist sein Ergebnis zu sehen, nicht der Überblick. Wer den Überblick öffnet, stellt den Fall wieder auf „Jetzt“. */
