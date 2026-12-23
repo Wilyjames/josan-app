@@ -88,7 +88,7 @@ export async function statusMelden({ ref, status, startIso = null, baustelle = n
 export async function vorOrtBestaetigen({ ref, am }) {
   if (DEMO) return { ok: true, demo: true };
   if (!ref || !am) return { ok: false, fehler: "Status nicht gespeichert" };
-  let fehler = null;
+  let fehler;
   try {
     const { supabase } = await import("../../supabase.js");
     const { error } = await supabase.rpc("ma_status_nachmelden", { p_ref: ref, p_status: "vor_ort", p_am: am });
