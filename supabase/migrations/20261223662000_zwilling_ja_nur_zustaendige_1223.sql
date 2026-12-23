@@ -7,7 +7,7 @@
 --   Ausführen, Rückgängig und der Server selbst (Frist abgelaufen, Aufräumen) bleiben wie gestern.
 -- Unbekannter Ablauf : Einsatzleitung, Geschäftsführung, Administrator.
 -- Dazu : die Pause des Netzes (netz_pause_fragt_setzen) stellt nur der Administrator ein (planspiel:rechte_1223), wie das Fortsetzen.
--- Schalter AUS : dieselben Antworten wie gestern. Voraussetzung : 20261223160200. NUR GESCHRIEBEN : COORD2 setzt sie.
+-- Schalter AUS : dieselben Antworten wie gestern. Voraussetzung : 20261223661200. NUR GESCHRIEBEN : COORD2 setzt sie.
 -- ZURÜCK : supabase/rollback/20261223662000_zwilling_ja_nur_zustaendige_1223_inverse.sql · BANK : scripts/c2-rollen16/ja-zustaendig-bank.mjs
 -- =============================================================================
 

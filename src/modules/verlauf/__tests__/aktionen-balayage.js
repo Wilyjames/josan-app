@@ -233,8 +233,8 @@ export function aktionenBalayen(wurzel) {
     }
   }
   // RECHTE-1223 : le serveur écrit lui-même « planspiel_freigabe_geaendert » (planspiel_freigabe_setzen). Lu dans SA migration, nommée en dur.
-  const freigabe = path.resolve(wurzel, "../supabase/migrations/20261223160100_planspiel_freigabe_1223.sql");
-  if (fs.existsSync(freigabe)) for (const m of fs.readFileSync(freigabe, "utf8").matchAll(/p_aktion => '([^']+)'/g)) codes.set(m[1], new Set([...(codes.get(m[1]) || []), "supabase/migrations/20261223160100_planspiel_freigabe_1223.sql"]));
+  const freigabe = path.resolve(wurzel, "../supabase/migrations/20261223661100_planspiel_freigabe_1223.sql");
+  if (fs.existsSync(freigabe)) for (const m of fs.readFileSync(freigabe, "utf8").matchAll(/p_aktion => '([^']+)'/g)) codes.set(m[1], new Set([...(codes.get(m[1]) || []), "supabase/migrations/20261223661100_planspiel_freigabe_1223.sql"]));
   // 04.11.2026 · AUD-D01-G1-009 — LA PORTE SERVEUR : `admin-accounts`.
   // Les gestes de compte (domaine `zugaenge`) ne sont plus tracés par le
   // client : l'Edge Function `supabase/functions/admin-accounts/index.ts` pose

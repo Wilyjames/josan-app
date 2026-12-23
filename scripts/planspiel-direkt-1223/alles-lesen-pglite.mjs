@@ -1,6 +1,6 @@
 // C2-PROFILE13 · 23.12.2026 — « alles lesen », Teil 1 (20261223149100) auf der erfundenen Datenbank : Schalter aus = gestern ; an = alle 15 Profile lesen ;
 // ohne das Recht, als Mitarbeiter, ohne Konto = zu ; kein Schreibweg geht auf ; Umkehr = Zeichen für Zeichen der Stand von vorher.
-//   node scripts/planspiel-direkt-1223/alles-lesen-pglite.mjs <CLES-PROD.tsv> <20261223160000….sql>
+//   node scripts/planspiel-direkt-1223/alles-lesen-pglite.mjs <CLES-PROD.tsv> <20261223661000….sql>
 import fs from "node:fs"; import { bankStarten, KONTEN } from "../planspiel-abnahme-1222/bank.mjs"; import { rechtePosen } from "./rechte-matrix.mjs";
 const [, , karte, rechteSql] = process.argv, SQL = "supabase/migrations/20261223149100_planspiel_alles_lesen_1_1223.sql", SQL2 = "supabase/migrations/20261223659100_planspiel_alles_lesen_schluessel_1223.sql", INV2 = SQL2.replace("migrations", "rollback").replace(".sql", "_inverse.sql"), INV = "supabase/rollback/20261223149100_planspiel_alles_lesen_1_1223_inverse.sql", KEY = "planspiel:alles_lesen_1223";
 const bank = await bankStarten({ karte, dist: "/tmp" }), db = bank.db; let gut = 0; const rot = []; const ok = (w, b, m = "") => { if (b) gut++; else { rot.push(w); console.log("ROT  " + w, m); } };
