@@ -1,0 +1,74 @@
+// A2-TERRAIN · 23.12.2026 — « Läuft alles so, wie es soll? » dans l'app : mêmes cas, mêmes nombres, même ordre que la fonction ; « Als Abweichung festhalten » arrive rempli et n'écrit rien. Données inventées.
+import { describe, it, expect, afterEach, vi } from "vitest";
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
+import { NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";
+import { gesteOeffnen, gestenAnschliessen } from "../../planspielFassung/direkt/gesten/anschluss.js";
+import { felderAus, QM_AN_MARKE, vorlageLegen, vorlageSehen, vorlageWeg } from "../abweichungVorlage.js";
+import NkRegister from "../components/NkRegister.jsx";
+import QmUebersicht from "../components/QmUebersicht.jsx";
+import { QmTafelSicht } from "../components/QmTafel.jsx";
+import { qmInfoAn, QM_INFO_SCHALTER } from "../qmInfo.js";
+import { qmLeitwerk } from "../qmLeitwerk.js";
+import { qmLage } from "../qmLage.js";
+import { vorlageVon, zeileVon } from "../qmTafel.js";
+
+const fehlt = vi.hoisted(() => ({ noch: false }));
+vi.mock("../../zwillingZustand/zustand.js", async (orig) => ({ ...(await orig()), zustandFehltNoch: (ids) => (fehlt.noch && ids.length > 0 ? "unterwegs" : false) }));
+const HEUTE = "2026-12-23", f = (id, regel, x = {}) => ({ id, regel, schwere: "orange", text: "Text", objekte: [], besitzer: "verwaltung", ziel: "lage", ...x });
+const DATEI = [f("1", "pflicht_vor_einsatz", { person: "Falk Demowski", baustelle: "Probeheim Strecke", tag: "2026-12-24", schwere: "rot" }), ...[1, 2, 3, 4].map((i) => f(`r${i}`, "ln_fehlt", { baustelle: `Ort ${i}`, tag: `2026-12-2${i - 1}`, frist: `2026-12-2${i}` }))];
+const mit = (el, abw = []) => { const c = new QueryClient(); c.setQueryData(NK_QK, abw); return renderToStaticMarkup(h(QueryClientProvider, { client: c }, el)); };
+const NK = { nkBewertungOffen: [{ id: "nk-1", titel: "Absperrung unvollständig (Übung)" }] }, AN = { "qm:nk_bewertung_offen": "an" };
+afterEach(() => { _readFromFuerBank({}); fehlt.noch = false; vorlageWeg(); });
+
+describe("la même liste que la ville", () => {
+  const q = qmLeitwerk(DATEI, { heute: HEUTE, abweichungen: [] }), html = renderToStaticMarkup(h(QmTafelSicht, { leitwerk: q, heute: HEUTE, oeffnen: () => "" }));
+  it("la question, la réponse, chaque nombre, et l'ordre de la fonction", () => {
+    expect(html).toContain("Läuft alles so, wie es soll?"); expect(html).toContain(q.satz);
+    for (const t of q.teile) { const s = html.split(`qm.teil.${t.teil}`)[1].split("qm.teil.")[0], ids = [...s.matchAll(/data-eintrag="([^"]+)"/g)].map((m) => m[1]); expect(ids).toEqual(t.faelle.slice(0, ids.length).map((x) => x.id)); if (t.zahl) expect(s).toContain(`<small>${t.zahl}`); else expect(s).toContain(t.leer); }
+    expect(html).toContain("Alle zeigen");
+  });
+  it("pas lu n'est pas « nichts »", () => {
+    const o = (laedt) => renderToStaticMarkup(h(QmTafelSicht, { leitwerk: qmLeitwerk(null, { heute: HEUTE }), heute: HEUTE, laedt, oeffnen: () => "" }));
+    expect(o(true)).toContain("Wird gelesen"); expect(o(false)).toContain("Nicht gelesen"); expect(o(false)).not.toContain("Kein Ablauf wartet");
+  });
+});
+
+describe("la QM-Übersicht", () => {
+  const ue = () => mit(h(QmUebersicht, { welt: NK, profil: "qm" }));
+  it("livrée AUS ; AN : la question en haut, les phases et les espaces dessous, fermés", () => {
+    _readFromFuerBank(AN); expect(qmInfoAn()).toBe(false); expect(ue()).not.toContain("qm.tafel"); expect(ue()).not.toContain("qm.weitere");
+    _readFromFuerBank({ ...AN, [QM_INFO_SCHALTER]: "an" }); const t = ue(); expect(t.indexOf("qm.tafel")).toBeGreaterThan(0); expect(t.indexOf("qm.tafel")).toBeLessThan(t.indexOf("qm.weitere")); expect(t).toMatch(/<details class="qmu-rest" data-anker="qm.weitere">/); expect(t).toContain("qm.phasen"); expect(t).not.toContain("qm.summe");
+  });
+  it("ce qui vient d'être mesuré est déjà là, et jamais deux fois", () => {
+    _readFromFuerBank(AN); const raum = () => qmLage(NK, { profil: "qm" }).raeume.find((r) => r.code === "abweichungen").offen;
+    expect(raum()).toBe(1); fehlt.noch = true; expect(raum()).toBe(1);
+  });
+});
+
+describe("« Als Abweichung festhalten »", () => {
+  const B = [{ id: "Probeheim Strecke", name: "Probeheim Strecke" }], fall = qmLeitwerk(DATEI, { heute: HEUTE }).teile[0].faelle[0];
+  it("depuis chaque cas sauf une Abweichung ; jamais le nom de la personne", () => {
+    expect(zeileVon(fall, HEUTE).auch.geste).toBe("Als Abweichung festhalten"); expect(JSON.stringify(vorlageVon(fall))).not.toContain("Demowski");
+    const nk = qmLeitwerk([], { heute: HEUTE, abweichungen: [{ id: "x", titel: "Absperrung", erfasstAm: "2026-12-20T08:00:00Z", ziel: { art: "baustelle", id: "Ort 1" } }] }).teile.find((t) => t.teil === 3).faelle[0]; expect(zeileVon(nk, HEUTE).auch).toBe(undefined); expect(zeileVon(nk, HEUTE).such).toEqual(["nk:x"]);
+  });
+  it("la feuille est remplie ; une Baustelle inconnue est écrite, pas devinée ; un véhicule est une Sache", () => {
+    expect(felderAus(vorlageLegen(vorlageVon(fall)), B)).toMatchObject({ herkunft: "meldung", zielArt: "baustelle", zielId: "Probeheim Strecke", titel: "Nachweis fehlt vor der Schicht", beschreibung: "Tag: Do 24.12.2026. Gesehen in: QM-Übersicht." });
+    expect(felderAus(vorlageLegen({ titel: "X", baustelle: "Fremd" }), B)).toMatchObject({ zielArt: "sache", zielId: "Fremd" });
+    expect(felderAus(vorlageLegen({ titel: "TÜV läuft ab", objekt: "Bus 5" }), B)).toMatchObject({ zielArt: "sache", zielId: "Bus 5" }); expect(vorlageLegen({ baustelle: "ohne Titel" })).toBe(null);
+  });
+  it("le registre s'ouvre sur la feuille remplie ; sans demande, il s'ouvre comme hier", () => {
+    const reg = () => mit(h(NkRegister, { drole: "qm", baustellen: B, mitarbeiter: [] })); expect(reg()).not.toContain("nk.panel.erfassen");
+    vorlageLegen(vorlageVon(fall)); const t = reg(); expect(t).toContain("nk.panel.erfassen"); expect(t).toContain('value="Nachweis fehlt vor der Schicht"');
+  });
+  it("la ville : le champ `qm` remplit la feuille ; un message vide n'ouvre rien ; la marque suit la clé", () => {
+    const ziel = vi.fn(() => true), hand = () => ({ weeks: [], ziel });
+    expect(gesteOeffnen({ pfad: "/abweichungen", qm: { tun: "abweichung", titel: "TÜV läuft ab", objekt: "Bus 5" } }, {}, hand)).toBe(""); expect(vorlageSehen()).toMatchObject({ titel: "TÜV läuft ab", objekt: "Bus 5" }); expect(ziel).toHaveBeenCalledTimes(1);
+    expect(gesteOeffnen({ pfad: "/abweichungen", qm: { tun: "abweichung" } }, {}, hand)).toBe("ziel_ungueltig"); expect(ziel).toHaveBeenCalledTimes(1);
+    const m = new Map(), fenster = { sessionStorage: { setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) }, addEventListener() {}, removeEventListener() {} };
+    gestenAnschliessen({ rahmen: () => null, fenster }); expect(m.has(QM_AN_MARKE)).toBe(false);
+    _readFromFuerBank({ [QM_INFO_SCHALTER]: "an" }); gestenAnschliessen({ rahmen: () => null, fenster }); expect(m.get(QM_AN_MARKE)).toBe("1");
+  });
+});

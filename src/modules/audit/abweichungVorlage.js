@@ -1,0 +1,28 @@
+// A2-TERRAIN · 23.12.2026 (ordre du Chef de 18:59) — « Als Abweichung festhalten » : la feuille « Abweichung erfassen » arrive déjà remplie, de l'app ou de la ville.
+// Une boîte pour UNE feuille : la dernière demande gagne, et le registre la vide en l'ouvrant. Rien n'est écrit ici : l'écriture reste le bouton « Erfassen » de la feuille, avec ses droits.
+import { isoTag, tagWort } from "../zwillingNeu/kern/zeit.js";
+
+const s = (x) => String(x ?? "").replace(/\s+/g, " ").trim(), glatt = (x) => s(x).toLowerCase();
+/** La ville demande à sessionStorage si l'app sait lire son champ `qm` (QM-FORM.md, point 3). */
+export const QM_AN_MARKE = "josan-planspiel-qm-an";
+export const QM_REGISTER = "abweichungen";
+let VORLAGE = null;
+
+/** { titel, baustelle, tag, objekt, quelle } — des textes courts, rien d'autre. Sans titre : rien. */
+export function vorlageLegen(v) {
+  const x = v && typeof v === "object" ? v : {}, titel = s(x.titel).slice(0, 200);
+  VORLAGE = titel ? { titel, baustelle: s(x.baustelle).slice(0, 200), tag: isoTag(x.tag), objekt: s(x.objekt).slice(0, 200), quelle: s(x.quelle).slice(0, 80), regel: s(x.regel) } : null;
+  return VORLAGE;
+}
+export const vorlageSehen = () => VORLAGE;
+export const vorlageWeg = () => { VORLAGE = null; };
+
+/** Ce que la feuille montre au départ. La Baustelle n'est choisie que si la liste la connaît ; sinon la chose est écrite, jamais une Baustelle devinée. */
+export function felderAus(v, baustellen = []) {
+  if (!v) return { herkunft: "", zielArt: "baustelle", zielId: "", titel: "", beschreibung: "" };
+  const b = v.baustelle && baustellen.find((x) => x && x.id && glatt(x.name || x.id) === glatt(v.baustelle)), sache = v.objekt || v.baustelle;
+  return {
+    herkunft: v.regel === "kontrolle_offen" ? "kontrolle" : "meldung", zielArt: b || !sache ? "baustelle" : "sache", zielId: b ? b.id : sache || "", titel: v.titel,
+    beschreibung: [v.tag ? `Tag: ${tagWort(v.tag)}.` : "", b && v.objekt ? `Betrifft: ${v.objekt}.` : "", v.quelle ? `Gesehen in: ${v.quelle}.` : ""].filter(Boolean).join(" "),
+  };
+}

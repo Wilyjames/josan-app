@@ -39,6 +39,7 @@ export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null }) {
       </div>
       {e.teile ? <ul className="zn-teile" aria-label={tt("Wen es trifft")}>{e.teile.map((x) => <li key={x.id}><span><strong>{x.dokument}</strong>{x.person ? <small>{x.person}</small> : null}</span>{tunTeil ? <ZnKnopf aria-label={[tt(x.geste), x.dokument, x.person].filter(Boolean).join(": ")} onClick={() => tunTeil(x)}>{kurzGeste(tt(x.geste))}</ZnKnopf> : null}</li>)}</ul> : null}
       <ZnKnopf haupt onClick={tun}>{tt(e.geste)}</ZnKnopf>
+      {e.auch && tunTeil ? <ZnKnopf onClick={() => tunTeil(e.auch)}>{tt(e.auch.geste)}</ZnKnopf> : null}
       {mehr && !(nur && !nur.length) ? <InfoAntworten id={id} nur={nur} punkt={punktVon(e)} ohne={["folge"]} /> : null}
     </div>
   );
