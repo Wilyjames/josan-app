@@ -87,7 +87,7 @@ export function wegMitarbeiter({ person, q, k, jetzt, alle = undefined }) {
   const ablauf = ablaufVon({ person: { name, maId }, q, k, jetzt }), blk = e ? ((e.woche.blocks || [])[e.block] || {}) : {};
   const wer = { person: { name, maId }, weeks: q.weeks, sd: q.sd || null, jetzt }, frage = (f, x) => { try { return typeof f === "function" ? f(x) : undefined; } catch { return undefined; } };
   const unterschreiben = frage(q.unterschriften, wer), aushaenge = frage(q.aushaenge, { ...wer, sakra: sakraEinsaetze(eins, person).length > 0 });
-  const kette = maKette({ schicht, fahrt, heute,
+  const kette = maKette({ schicht, fahrt, heute, jetzt,
     fahrzeug: fz === undefined ? undefined : fz ? { kennzeichen: fz.kennzeichen || "" } : null, fuehrerschein: fs,
     unterkunft: uk === undefined ? undefined : uk ? { name: (uk.unterkunft && uk.unterkunft.name) || "", bis: uk.belegung && uk.belegung.bis } : null,
     material: e ? (Array.isArray(blk.mat) ? blk.mat : []).filter((m) => m && +m.tag === e.tag && txt(m.name)).map((m) => ({ name: m.name, menge: Number(m.menge) || null })) : [],
