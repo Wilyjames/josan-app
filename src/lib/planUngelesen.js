@@ -79,6 +79,8 @@ export function planUngeleseneKw(weeks, von, bis) {
   const l = wochenUngelesen().filter((t) => !(weeks || []).some((w) => w && w.tag === t)).map((t) => ({ t, d: montagVonWeekTag(t) })).filter((x) => x.d && berlinTag(x.d) <= z && berlinTagPlus(berlinTag(x.d), 6) >= a).sort((x, y) => x.d - y.d);
   return l.slice(0, 3).map((x) => `KW ${isoWeek(x.d)} (${x.t})`).join(", ") + (l.length > 3 ? ` und ${l.length - 3} weitere` : "");
 }
+/** Die Wochen für eine Vorschau ab heute, oder `null`, wenn eine davon nicht gelesen wurde : die Rechner sagen dann selbst « nicht gemessen ». */
+export const wochenGelesen = (weeks, tage = 35) => (planZeitraumUngelesen(weeks, new Date(), berlinTagPlus(berlinTag(new Date()), tage)) ? null : weeks);
 
 /** Fehlen dem Schirm Wochen, WEIL sie nicht gelesen wurden (Büro) ? Eine Woche, die er noch hält, fehlt nicht. */
 const fehlend = (weeks) => wochenUngelesen().filter((t) => !(weeks || []).some((w) => w && w.tag === t));

@@ -20,7 +20,7 @@ import { mitNachweisErinnerungen } from "../datencenter/deckungLage.js";
 export function radarQuellenFuerSchale({ drole, verwaltung, stammdaten, weeks, qualis, jetzt = new Date() } = {}) {
   const aus = {};
   const vw = verwaltung || {};
-  if (vw.laedt || !Array.isArray(vw.maDokumente) || !Array.isArray(vw.dokumentTypen) || !stammdaten) return aus;
+  if (vw.laedt || (vw.lesefehler && !vw.dokumentTypen?.length) || !Array.isArray(vw.maDokumente) || !Array.isArray(vw.dokumentTypen) || !stammdaten) return aus;
   if (brauchtQuelle(drole, ["maNichtPlanbar"]))
     aus.maNichtPlanbar = nichtPlanbar(stammdaten.mitarbeiter || [], vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, jetzt, stammdaten).length;
   if (brauchtQuelle(drole, ["nachweisLaeuftAb"]) && Array.isArray(qualis)) {
