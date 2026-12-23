@@ -58,12 +58,13 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
   useLayoutEffect(() => { if (zurueck.current === null) return; hoeheSetzen(flaecheVon(wurzel.current), einzeln ? 0 : zurueck.current); if (!einzeln) zurueck.current = null; }, [einzeln]);
   const [alle, setAlle] = useState(false), [mehrOffen, setMehrOffen] = useState(false);
   // `karten` : la même liste, ce qui est à un autre et se répète en une ligne ; `vorlaeufig` sans carte : le premier calcul court, rien n'est encore sûr
-  const eintraege = L(liste && liste.eintraege), karten = (liste && liste.karten) || eintraege, vorn = L(liste && liste.vorn), danach = L(liste && liste.danach), nicht = L(liste && liste.nichtGelesen), laedt = L(liste && liste.laedt), eilig = L(liste && liste.andere), zeig = alle ? karten : vorn, wartet = !!(liste && liste.vorlaeufig) && !zeig.length && karten.length > 0, neben = tt(jeProfil && !leitung ? "für dich" : "im ganzen Büro");
+  const eintraege = L(liste && liste.eintraege), karten = (liste && liste.karten) || eintraege, vorn = L(liste && liste.vorn), danach = L(liste && liste.danach), nicht = L(liste && liste.nichtGelesen), laedt = L(liste && liste.laedt), eilig = L(liste && liste.andere), zeig = alle ? karten : vorn, wartet = !!liste && !zeig.length && eintraege.length > 0, ganz = !wartet && !laedt.length && !(liste && liste.vorlaeufig),   // `ganz` : tout est arrivé ; avant, un total bougerait sous les yeux (7, puis 103) : pas de total
+    neben = tt(jeProfil && !leitung ? "für dich" : "im ganzen Büro");
   return (
     <div ref={wurzel} className="zn-wurzel">
     {einzeln ? <div data-anker={einzeln.art === "dossier" ? "zn.dossier" : "zn.ablauf"}>{(einzeln.art === "dossier" ? dossier.zeigen : ablauf)(einzeln.id, () => setEinzeln(null))}</div> : null}
     <Zn data-schirm="mein" data-anker="mein-zwilling-neu" hidden={!!einzeln}>
-      <ZnAbschnitt data-anker="zn.jetzt" titel={<ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>} neben={!wartet && karten.length > zeig.length ? `${zeig.length} ${tt("von")} ${karten.length} ${tt("Karten")}` : null}>
+      <ZnAbschnitt data-anker="zn.jetzt" titel={<ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>} neben={ganz && karten.length > zeig.length ? `${zeig.length} ${tt("von")} ${karten.length} ${tt("Karten")}` : null}>
         {liste && liste.hinweis ? <Hinweis data-anker="zn.vertretung">{tt(liste.hinweis)}</Hinweis> : null}
         {unklar && (unklar.zeilen.length || hier(meldung, "unklar")) ? <Unklar unklar={unklar} meldung={meldung} laeuft={laeuft} onKlaeren={onKlaeren} onZiel={hin} /> : null}
         {!unklar && hier(meldung, "unklar") ? <Antwort meldung={meldung} /> : null}
@@ -71,7 +72,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
         {!liste ? <Laedt /> : wartet ? <Hinweis role="status" data-anker="zn.wartet">{tt("Deine Fälle werden geladen …")}</Hinweis> : eintraege.length ? <Jetzt eintraege={zeig} oeffnen={oeffnen} meldung={meldung} />
           : <Hinweis data-anker="zn.nichts">{tt(laedt.length > 0 ? "Bisher liegt nichts bei dir. Weitere Fälle werden noch gelesen …" : nicht.length ? "Nichts offen, soweit gelesen." : unklar && unklar.zeilen.length ? "Sonst liegt gerade nichts bei dir." : "Gerade liegt nichts bei dir.")}</Hinweis>}
         {!alle && !wartet && liste ? <ZnNeue neue={liste.neue} zeigen={liste.neueZeigen} /> : null}
-        {!alle && !wartet && karten.length > vorn.length ? <ZnKnopf data-geste="zn-alle" onClick={() => setAlle(true)}>{tt("Alle ansehen")}: {zahl(eintraege.length, "Fall", "Fälle")}</ZnKnopf> : null}
+        {!alle && !wartet && karten.length > vorn.length ? <ZnKnopf data-geste="zn-alle" onClick={() => setAlle(true)}>{tt("Alle ansehen")}{ganz ? `: ${zahl(eintraege.length, "Fall", "Fälle")}` : ""}</ZnKnopf> : null}
         {von ? <Hinweis data-anker="zn.alt">{tt("Letzte Lesung")}: {von} {tt("Uhr")}</Hinweis> : <ZnZeit stand={mitUhr(liste && liste.stand)} />}
         <ZnUngelesen nichtGelesen={nicht} laedt={laedt} />
         {L(liste && liste.gruppen).length > 1 ? <details className="zn-mehr" data-anker="zn.themen"><summary>{tt("Nach Thema")}</summary><ul className="zn-liste">{mitAntwort("themen", liste.gruppen, (g, i) => <ZnGruppe key={g.regel} gruppe={g} oeffnen={(z, x) => hin(z, x, wo("themen", g.regel, i))} />, meldung)}</ul></details> : null}
