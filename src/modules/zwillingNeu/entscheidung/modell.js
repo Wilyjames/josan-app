@@ -8,7 +8,7 @@
 // ============================================================
 import { ort, PROFILE } from "../../planspielFassung/geste/vertrag.js";
 import { berlin } from "../../planspielFassung/direkt/kontext.js";
-import { fallsWort, fkt, satz, fristWort, gruppeVon, klar, mittelVon, schichtenVon, tageVon, verlustVon, wegTitel, zeitraumVon, zieleVon } from "./worte.js";
+import { bedingungVon, fallsWort, fkt, satz, fristWort, gruppeVon, klar, mittelVon, schichtenVon, tageVon, verlustVon, wegTitel, zeitraumVon, zieleVon } from "./worte.js";
 
 export const NICHT = "nicht gelesen";
 const L = (x) => (Array.isArray(x) ? x : []), txt = (x) => (x == null ? "" : String(x)).trim(), eins = (l) => [...new Set(l.filter(Boolean))];
@@ -81,12 +81,15 @@ export function nachricht(e, w, { wochenTag, stand, ruf }) {
     faelltAus: e.faelltAus, offen };
 }
 
+/** Pourquoi on ne sait pas si quelqu'un d'autre décide aujourd'hui (direkt/dran.js, hand) : dit, jamais tu. */
+const VERTRETUNG = Object.freeze({ "Abwesenheit für dieses Profil nicht sichtbar": "Vertretung nicht gelesen" });
 const ORT_PROFIL = Object.freeze({ einsatzleitung: "einsatzleiter", berichte: "lnb" });
 const AUTO = /Fahrzeug|TÜV|Panne/;
 function wegAus(o, i, kosten, auto, heute) {
   const f = lesen(o), geld = typeof kosten === "function" ? kosten(f.schichten) : null, zeile = (l) => (l.length ? l.join("; ") : f.ganz ? "" : NICHT);
   const hand = L(o.handarbeit).map((h) => ({ text: txt(h && h.text), profil: ORT_PROFIL[h && h.ort] || txt(h && h.ort) })).filter((h) => h.text && PROFILE.includes(h.profil) && !/^Im Wochenplan (eintragen|austauschen):/.test(h.text));
-  return { nr: i + 1, titel: wegTitel(o.titel, f.personen, [...new Map(f.schichten.filter((s) => s.fahrzeug).map((s) => [s.fahrzeug.name, s.fahrzeug])).values()], auto), zeitraum: heute ? tageVon(f.schichten.filter((s) => s.von != null).map((s) => berlin(s.von * 60000).tag), heute) : "", gerettet: o.gerettet ?? null, sicher: o.sicher ?? null, zuKlaeren: o.gerettet != null && o.sicher != null ? Math.max(0, Math.round((o.gerettet - o.sicher) * 10) / 10) : null,
+  const ohneBett = f.betten.some((b) => /Unterkunft suchen/.test(b)), offen = eins(f.personen.filter((p) => !p.sicher).flatMap((p) => (p.offen.length ? p.offen.flatMap((x) => x.split(/;\s*/)).filter(Boolean) : ["Zusage"])));
+  return { nr: i + 1, huerde: ohneBett ? 2 : offen.length ? 1 : 0, bedingung: bedingungVon(ohneBett, offen), offen, titel: wegTitel(o.titel, f.personen, [...new Map(f.schichten.filter((s) => s.fahrzeug).map((s) => [s.fahrzeug.name, s.fahrzeug])).values()], auto), zeitraum: heute ? tageVon(f.schichten.filter((s) => s.von != null).map((s) => berlin(s.von * 60000).tag), heute) : "", gerettet: o.gerettet ?? null, sicher: o.sicher ?? null, zuKlaeren: o.gerettet != null && o.sicher != null ? Math.max(0, Math.round((o.gerettet - o.sicher) * 10) / 10) : null,
     personen: f.personen, fahrzeug: zeile(f.fahrzeuge), fahrt: zeile(f.fahrten), bett: zeile(f.betten), kosten: typeof kosten === "string" ? kosten : geld ? geld.zahl : NICHT, kostenDazu: geld ? geld.dazu : "",
     schichten: f.schichten, hand, warum: L(o.warum).map(txt).filter(Boolean), neben: eins(L(o.nebenwirkungen).map((n) => `${fkt(n.text)}${n.stunden ? ` (${std(n.stunden)})` : ""}`)) };
 }
@@ -103,10 +106,11 @@ export function entscheidungAus(f, { jetzt, profil = null, liegtBei = null, kost
   const wer = txt(liegtBei && liegtBei.profil) || txt(f.zustaendig), fuer = txt(liegtBei && liegtBei.fuer), folgen = L(f.folgen).map((x) => ({ text: fkt(x.was), stunden: x.stunden ?? null, zustand: txt(x.zustand) })).filter((x) => x.text);
   const bisMin = f.fristMin ?? null, ohne = f.ohneOption, tag = (/^\d\d\.\d\d\.\d{4}/.exec(txt(f.frist)) || [])[0];   // le jour est déjà dit par l'échéance : pas une seconde fois dans le titre
   const vorbei = bisMin != null && bisMin <= jetzt, sch = schichtenVon(f, { min: jetzt, minuteVon }), k = klar(f, sch, { min: jetzt, heute }), alt = fkt(f.titel);
-  return { id: txt(f.id), sucht: f.sucht === true, sorte: txt(f.sorte), titel: k.titel || (tag ? alt.replace(` am ${tag}`, "") : alt), was: k.was || satz(f.was), warum: satz(f.ursache), mittel: mittelVon(f), verlust: heute ? verlustVon(f.stunden, zeitraumVon(f, { minuteVon }, heute), wege) : "", gruppe: gruppeVon(f, sch), beginn: sch.length ? sch[0].von : null, bisWort: heute && fristWort(f.fristIso, { heute, vorbei }) || (txt(f.frist) ? `${vorbei ? "überfällig seit" : "bis"} ${txt(f.frist)}` : "ohne Frist"), wo: txt(f.baustelle), bis: txt(f.frist), bisIso: txt(f.fristIso), bisMin, vorbei, dringend: bisMin != null && bisMin - jetzt < TAG,
-    stunden: f.stunden ?? null, profil: wer, profilName: `${PROFIL_NAME[wer] || NICHT}${fuer ? ` (vertritt ${PROFIL_NAME[fuer] || fuer})` : ""}`, meine: !!profil && wer === profil, folgen, folge: folgen.find((x) => SCHLIMM.has(x.zustand)) || folgen[0] || null,
+  return { id: txt(f.id), sucht: f.sucht === true, sorte: txt(f.sorte), titel: k.titel || (tag ? alt.replace(` am ${tag}`, "") : alt), was: k.was || satz(f.was), warum: satz(f.ursache), mittel: mittelVon(f), verlust: heute ? verlustVon(f.stunden, zeitraumVon(f, { minuteVon }, heute)) : "", gruppe: gruppeVon(f, sch), beginn: sch.length ? sch[0].von : null, bisWort: heute && fristWort(f.fristIso, { heute, vorbei }) || (txt(f.frist) ? `${vorbei ? "überfällig seit" : "bis"} ${txt(f.frist)}` : "ohne Frist"), wo: txt(f.baustelle), bis: txt(f.frist), bisIso: txt(f.fristIso), bisMin, vorbei, dringend: bisMin != null && bisMin - jetzt < TAG,
+    stunden: f.stunden ?? null, profil: wer, profilName: `${PROFIL_NAME[wer] || NICHT}${fuer ? ` (vertritt ${PROFIL_NAME[fuer] || fuer})` : liegtBei && liegtBei.offen ? ` (${VERTRETUNG[txt(liegtBei.offen)] || txt(liegtBei.offen)})` : ""}`, profilKurz: PROFIL_NAME[wer] || NICHT, meine: !!profil && wer === profil, folgen, folge: folgen.find((x) => SCHLIMM.has(x.zustand)) || folgen[0] || null,
     faelltAus: L(f.rechnung && f.rechnung.ev).filter((x) => x.art === "ausfall" && f.person && String(x.personId) === String(f.personId)).map((x) => ({ name: txt(f.person), id: txt(x.personId), von: x.von, bis: x.bis })),
-    wege: wege.sort((a, b) => (b.gerettet ?? -1) - (a.gerettet ?? -1) || a.nr - b.nr), raus, ohneWeg: wege.length ? null : { text: ohne && ohne.text === NICHT ? "Die Wege sind nicht gelesen." : wagen || "Die App findet keinen möglichen Weg.", gruende: eins([...L(Array.isArray(ohne) ? ohne : ohne && ohne.gruende).map(fkt), ...raus.filter((r, i) => r.grund !== wagen || raus.findIndex((x) => x.grund === wagen) === i).map((r) => (r.grund === wagen ? `${r.titel}, aber ohne Fahrzeug.` : `${r.titel}: ${r.grund}`))]) },
+    // sans obstacle d'abord, puis ce qui reste à vérifier, puis ce qui demande encore un lit ; à égalité, ce qui sauve le plus
+    wege: wege.sort((a, b) => a.huerde - b.huerde || (b.gerettet ?? -1) - (a.gerettet ?? -1) || a.nr - b.nr), raus, ohneWeg: wege.length ? null : { text: ohne && ohne.text === NICHT ? "Die Wege sind nicht gelesen." : wagen || "Die App findet keinen möglichen Weg.", gruende: eins([...L(Array.isArray(ohne) ? ohne : ohne && ohne.gruende).map(fkt), ...raus.filter((r, i) => r.grund !== wagen || raus.findIndex((x) => x.grund === wagen) === i).map((r) => (r.grund === wagen ? `${r.titel}, aber ohne Fahrzeug.` : `${r.titel}: ${r.grund}`))]) },
     ziel: L(f.gesten).find((g) => g && g.ziel) || null, ziele: zieleVon(f, griffe, wege.length > 0, wege.length > 0 && wege[0].schichten.some((s) => s.fahrzeug), auto), vorschlag: fallsWort(f), weitere: txt(f.weitere) };
 }
 
