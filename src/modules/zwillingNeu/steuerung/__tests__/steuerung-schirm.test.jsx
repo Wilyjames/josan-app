@@ -1,0 +1,12 @@
+import { describe, it, expect } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import Steuerung from "../Steuerung.jsx";
+import { daten, JETZT } from "./beispiel.js";
+const html = (d, mehr = {}) => renderToStaticMarkup(<Steuerung d={d} jetzt={JETZT} kannZurueck={() => true} {...mehr} />);
+describe("Zwilling-Steuerung : l'écran", () => {
+  it("l'arrêt vient avant tout le reste, et l'état est dit", () => { const h = html(daten()); expect(h).toContain("Dein Zwilling arbeitet"); expect(h.indexOf("Alles anhalten")).toBeLessThan(h.indexOf("Planung")); expect(h).toContain("4 warten auf dein Ja"); });
+  it("Stopp non lu : ne dit pas qu'il travaille", () => { const h = html(daten({ stopp: null })); expect(h).not.toContain("Dein Zwilling arbeitet"); expect(h).toContain("nicht gelesen"); expect(h).not.toContain("Alles anhalten"); });
+  it("sans le droit : ni arrêt ni retour", () => { const h = html(daten({ darf: false })); expect(h).not.toContain("Alles anhalten"); expect(h).not.toContain("Rückgängig"); });
+  it("lecture tombée ou profil non ouvert : dit", () => { expect(html({ fehler: true, code: "" })).toContain("hier nicht bekannt"); expect(html({ fehler: true, code: "42501" })).toContain("für dein Profil nicht offen"); });
+  it("jamais de <select>", () => expect(html(daten())).not.toContain("<select"));
+});

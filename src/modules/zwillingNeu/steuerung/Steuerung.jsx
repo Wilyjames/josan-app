@@ -1,0 +1,174 @@
+// ============================================================
+//  Z2-STEUERUNG — « ZWILLING-STEUERUNG » : ce que le Zwilling a le droit de faire seul, par Bereich, en phrases ; l'effet sur la semaine
+//  AVANT d'enregistrer ; l'arrêt immédiat ; ce qui s'est passé aujourd'hui ; les derniers réglages avec leur retour.
+//  Rendu : `d` = les données de lesen.js (null = on lit). Les gestes viennent de l'hôte (Host.jsx) ; rien n'est écrit sans un « Ja ».
+// ============================================================
+import { useInsertionEffect, useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { stilSetzen } from "./stil.js";
+import { STUFEN, FOLGE, TUT, TUT_KURZ, satzVon } from "./namen.js";
+import { bereiche, planFuer, wirkung, wirkungSaetze, wahlFuer, heuteSicht, verlaufSicht, tutVon, gruppeVon } from "./modell.js";
+import { grundOk } from "../../planspiel1215/host/pupitre/regeln.js";
+import { wann, uhrVon, datum } from "./zeit.js";
+
+const zahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
+function Knopf({ art = "sek", children, ...rest }) { return <button type="button" className="zst-knopf" data-art={art} {...rest}>{children}</button>; }
+const Mass = ({ n }) => <span className="zst-mass" aria-hidden="true">{[1, 2, 3, 4].map((i) => <i key={i} data-an={Number.isInteger(n) && n >= i ? "" : undefined} />)}</span>;
+
+/** Le choix d'un niveau et son effet, pour un Bereich ou pour un seul Ablauf. */
+function Wahl({ d, ziel, jetzt, vorher = null, stufen, darf, laeuft, onUebernehmen }) {
+  const [nach, setNach] = useState(null), [grund, setGrund] = useState("");
+  const plan = useMemo(() => planFuer(d, ziel, nach), [d, ziel, nach]);
+  const w = useMemo(() => wirkung(d, plan), [d, plan]), saetze = wirkungSaetze(w), braucht = !!ziel.ablauf;
+  const zu = () => { setNach(null); setGrund(""); };
+  return (
+    <>
+      <fieldset className="zst-wahl" aria-label={tt("Was er allein darf")}>
+        {stufen.map((n) => (
+          <label key={n}><input type="radio" name={`zst-${ziel.bereich || ziel.ablauf}`} checked={(nach ?? jetzt) === n} disabled={!darf || laeuft} onChange={() => setNach(n === jetzt ? null : n)} />
+            <span data-stufe={n}>{tt(satzVon(n))}{n === jetzt ? <em>{tt("gilt jetzt")}</em> : n === vorher ? <em>{tt("galt vorher")}</em> : null}</span></label>
+        ))}
+      </fieldset>
+      {!darf ? <p className="zst-leise">{tt("Einstellen kann das nur die Geschäftsführung.")}</p> : null}
+      {plan ? (
+        <>
+          <div className="zst-folge" data-anker="zst.wirkung" role="status">
+            {plan.art === "start" ? <p>{tt("Der Bereich läuft wieder.")}</p> : saetze.map((s) => <p key={s}>{tt(s)}</p>)}
+            <small>{tt(FOLGE[nach])} {plan.art === "start" || plan.art === "stopp" ? "" : tt("Das gilt für neue Fälle.")}</small>
+          </div>
+          {braucht ? <label className="zst-feld">{tt("Warum? (steht im Verlauf)")}<input className="zst-eingabe" value={grund} maxLength={280} disabled={laeuft} onChange={(e) => setGrund(e.target.value)} /></label> : null}
+          <div className="zst-paar">
+            <Knopf art={plan.art === "stopp" ? "stoppja" : "prim"} data-geste="zst-uebernehmen" disabled={laeuft || (braucht && !grundOk(grund))} onClick={async () => { if (await onUebernehmen(plan, grund)) zu(); }}>{tt(plan.art === "stopp" ? "Bereich anhalten" : "Übernehmen")}</Knopf>
+            <Knopf disabled={laeuft} onClick={zu}>{tt("Abbrechen")}</Knopf>
+          </div>
+        </>
+      ) : null}
+    </>
+  );
+}
+
+const MEHR = 12;
+/** Pourquoi le niveau s'arrête là : la raison de l'app, sans son numéro de Stufe. */
+const grundVon = (a) => { const g = (a.schritte.find((s) => s.deckel === a.deckel && s.grund) || {}).grund; return g ? `${g.replace(/:?\s*höchstens Stufe \d.*$/, "")}.` : "Ein Mensch entscheidet."; };
+/** Les Abläufe d'un Bereich, un par un. */
+function Einzelne({ d, bereich, steht, ...rest }) {
+  const [such, setSuch] = useState(""), [offen, setOffen] = useState(null), [mehr, setMehr] = useState(MEHR);
+  const alle = [...gruppeVon(d.pult, bereich).ablaeufe].sort((x, y) => y.deckel - x.deckel), q = such.trim().toLocaleLowerCase("de"), liste = q ? alle.filter((a) => a.titel.toLocaleLowerCase("de").includes(q)) : alle;
+  return (
+    <>
+      {alle.length > MEHR ? <input className="zst-eingabe" type="search" value={such} placeholder={tt("Ablauf suchen")} aria-label={tt("Ablauf suchen")} onChange={(e) => { setSuch(e.target.value); setMehr(MEHR); }} /> : null}
+      <ul className="zst-innen">
+        {liste.slice(0, mehr).map((a) => {
+          const n = tutVon(a), auf = offen === a.id;
+          return (
+            <li key={a.id}>
+              <button type="button" className="zst-zeile" aria-expanded={auf} data-ablauf={a.id} onClick={() => setOffen(auf ? null : a.id)}><b>{tt(a.titel)}</b><small>{n == null ? tt("nicht gelesen") : `${steht ? `${tt("Steht still, eingestellt")}: ` : ""}${tt(TUT[n])}`}</small><Mass n={steht ? 0 : n} /></button>
+              {auf ? <div className="zst-auf"><Wahl d={d} ziel={{ ablauf: a.id }} jetzt={Number.isInteger(a.stufe) ? Math.min(a.stufe, a.deckel) : null} stufen={wahlFuer(d.pult, a.id)} {...rest} />
+                {a.deckel < 4 ? <p className="zst-leise">{tt("Mehr geht hier nicht:")} {tt(grundVon(a))}</p> : null}</div> : null}
+            </li>
+          );
+        })}
+        {!liste.length ? <li className="zst-reihe">{tt("Kein Ablauf mit diesem Namen.")}</li> : null}
+      </ul>
+      {liste.length > mehr ? <Knopf art="text" onClick={() => setMehr(mehr + 40)}>{tt("Weitere zeigen")} ({liste.length - mehr})</Knopf> : null}
+    </>
+  );
+}
+
+function Bereich({ b, d, jetzt, ...rest }) {
+  const [auf, setAuf] = useState(false), [einzeln, setEinzeln] = useState(false), steht = b.zustand === "gestoppt";
+  const teile = [4, 3, 2, 1, 0].filter((n) => b.tut[n]).map((n) => `${b.tut[n]} ${tt(TUT_KURZ[n])}`), kann = b.einstellbar ? STUFEN.filter((n) => n || b.stoppbar) : steht || !b.stoppbar ? [] : [0];
+  return (
+    <li>
+      <button type="button" className="zst-zeile" aria-expanded={auf} data-bereich={b.id} data-steht={steht ? "" : undefined} onClick={() => setAuf(!auf)}>
+        <b>{tt(b.name)}</b><small>{tt(b.satz)}{steht && b.seit ? ` · ${tt("seit")} ${wann(b.seit, jetzt)}` : ""}</small><Mass n={steht ? 0 : b.zustand === "aus" ? 1 : b.stufe} />
+      </button>
+      {auf ? (
+        <div className="zst-auf">
+          <p className="zst-leise">{b.faelle == null ? tt("Fälle dieser Woche: nicht gelesen") : `${tt("Diese Woche")}: ${zahl(b.faelle, tt("Fall"), tt("Fälle"))}`}</p>
+          {kann.length ? <Wahl d={d} ziel={{ bereich: b.id }} vorher={steht ? b.stufe : null} jetzt={steht ? 0 : b.stufe != null ? Math.min(b.stufe, 4) : null} stufen={kann} {...rest} />
+            : steht && rest.darf ? <div className="zst-paar"><Knopf art="prim" disabled={rest.laeuft} onClick={() => rest.onUebernehmen({ art: "start", bereich: b.id }, "")}>{tt("Wieder starten")}</Knopf></div> : null}
+          <p className="zst-leise">{tt("So arbeiten seine")} {zahl(b.ablaeufe, tt("Ablauf"), tt("Abläufe"))}: {teile.join(", ")}{b.ungelesen ? `${teile.length ? ", " : ""}${b.ungelesen} ${tt("nicht gelesen")}` : ""}.{b.eigene && b.einstellbar ? ` ${zahl(b.eigene, tt("ist einzeln eingestellt und bleibt so"), tt("sind einzeln eingestellt und bleiben so"))}.` : ""}</p>
+          <Knopf art="text" aria-expanded={einzeln} data-geste="zst-einzeln" onClick={() => setEinzeln(!einzeln)}>{tt(einzeln ? "Einzelne Abläufe schließen" : "Einzelne Abläufe einstellen")}</Knopf>
+          {einzeln ? <Einzelne d={d} bereich={b.id} steht={steht} {...rest} /> : null}
+        </div>
+      ) : null}
+    </li>
+  );
+}
+
+function Lage({ liste, h, stopp, darf, laeuft, onAlles, meinsAuf }) {
+  const [frage, setFrage] = useState(false), stehen = liste.filter((b) => b.zustand === "gestoppt").length, alle = stehen > 0 && stehen === liste.length;
+  const kannStopp = darf && stopp.gelesen;
+  const satz = !h ? tt("Was er heute getan hat, ist gerade nicht gelesen.")
+    : `${tt("Heute")}: ${zahl(h.getan, tt("Schritt erledigt"), tt("Schritte erledigt"))}${h.wartet == null ? "" : h.wartet ? `, ${h.wartet} ${tt(h.wartet === 1 ? "wartet auf dein Ja" : "warten auf dein Ja")}` : `, ${tt("nichts wartet auf dich")}`}.`;
+  return (
+    <section className="zst-lage" data-steht={alle ? "" : undefined} data-anker="zst.lage">
+      <div>
+        <h2>{tt(!stopp.gelesen ? "Ob dein Zwilling arbeitet, ist nicht gelesen" : alle ? "Dein Zwilling steht still" : stehen ? `Dein Zwilling arbeitet, ${zahl(stehen, "Bereich steht", "Bereiche stehen")} still` : "Dein Zwilling arbeitet")}</h2>
+        <p>{frage ? tt("Alle Bereiche stehen sofort still. Er startet und erledigt nichts mehr, bis du ihn wieder startest. Die Einstellungen bleiben.") : satz}</p>
+      </div>
+      <div className="zst-paar">
+        {!kannStopp ? (stopp.gelesen ? null : <p className="zst-leise">{tt("Anhalten geht erst, wenn der Stand gelesen ist.")}</p>)
+          : frage ? <><Knopf art="stoppja" data-geste="zst-alles-ja" disabled={laeuft} onClick={async () => { await onAlles("stopp"); setFrage(false); }}>{tt("Ja, alles anhalten")}</Knopf><Knopf disabled={laeuft} onClick={() => setFrage(false)}>{tt("Abbrechen")}</Knopf></>
+            : <>{alle ? null : <Knopf art="stopp" data-geste="zst-alles" disabled={laeuft} onClick={() => setFrage(true)}>{tt("Alles anhalten")}</Knopf>}
+              {stopp.vonAllem ? <Knopf art="prim" data-geste="zst-alles-start" disabled={laeuft} onClick={() => onAlles("start")}>{tt("Wieder starten wie vorher")}</Knopf> : null}</>}
+        {h && h.wartet && meinsAuf && !frage ? <Knopf data-geste="zst-wartet" onClick={meinsAuf}>{tt("Was auf mich wartet")}</Knopf> : null}
+      </div>
+    </section>
+  );
+}
+
+function Heute({ h, darf, laeuft, kannZurueck, onAuftragZurueck }) {
+  const [alle, setAlle] = useState(false), l = h ? (alle ? h.liste : h.liste.slice(0, 5)) : [];
+  return (
+    <section className="zst-teil" data-anker="zst.heute">
+      <h2>{tt("Heute passiert")}</h2>
+      {!h ? <p className="zst-nicht">{tt("Nicht gelesen. Es kann also etwas passiert sein, das hier fehlt.")}</p> : !h.liste.length ? <p className="zst-leise">{tt("Heute hat er noch nichts allein erledigt.")}</p> : (
+        <ul className="zst-karte">{l.map((x) => (
+          <li key={x.id} className="zst-reihe"><div><b>{tt(x.was)}</b><small>{[uhrVon(x.um), tt(x.bereich), x.status === "rueckgaengig" ? tt("zurückgenommen") : x.status === "fehler" ? tt("hat nicht geklappt") : tt(x.stufe >= 4 ? "allein" : "nach einem Ja")].filter(Boolean).join(" · ")}</small></div>
+            {x.status === "ausgefuehrt" && darf && kannZurueck(x.auftrag) ? <Knopf disabled={laeuft} data-geste="zst-auftrag-zurueck" onClick={() => onAuftragZurueck(x.auftrag)}>{tt("Rückgängig")}</Knopf> : null}</li>))}</ul>)}
+      {h && h.liste.length > l.length ? <Knopf art="text" onClick={() => setAlle(true)}>{tt("Alle von heute")} ({h.liste.length})</Knopf> : null}
+    </section>
+  );
+}
+
+function Zuletzt({ v, jetzt, darf, laeuft, onZurueck }) {
+  const [alle, setAlle] = useState(false), l = v ? (alle ? v : v.slice(0, 4)) : [];
+  return (
+    <section className="zst-teil" data-anker="zst.zuletzt">
+      <h2>{tt("Zuletzt umgestellt")}</h2>
+      {!v ? <p className="zst-nicht">{tt("Nicht gelesen.")}</p> : !v.length ? <p className="zst-leise">{tt("Noch nichts umgestellt.")}</p> : (
+        <ul className="zst-karte">{l.map((x) => (
+          <li key={`${x.am}${x.ziel}`} className="zst-reihe"><div><b>{tt(x.name)}</b><small>{tt(x.nach)}</small><small>{tt("vorher")}: {tt(x.von)}</small><small>{wann(x.am, jetzt)}{x.warum ? ` · ${tt(x.warum)}` : ""}</small></div>
+            {x.zurueck && darf ? <Knopf disabled={laeuft} data-geste="zst-zurueck" onClick={() => onZurueck(x.zurueck)}>{tt("Rückgängig")}</Knopf> : null}</li>))}</ul>)}
+      {v && v.length > l.length ? <Knopf art="text" onClick={() => setAlle(true)}>{tt("Alle zeigen")} ({v.length})</Knopf> : null}
+    </section>
+  );
+}
+
+export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, onUebernehmen, onAlles, onZurueck, onAuftragZurueck, onNeu, kannZurueck = () => false, meinsAuf = null, onMehr = null }) {
+  useInsertionEffect(() => { stilSetzen(); }, []);
+  const liste = useMemo(() => (d && !d.fehler ? bereiche(d) : []), [d]), h = useMemo(() => (d && !d.fehler ? heuteSicht(d.heute, d.pult) : null), [d]), v = useMemo(() => (d && !d.fehler ? verlaufSicht(d.verlauf, d.pult) : null), [d]);
+  if (!d) return <div className="zst"><p className="zst-lage" role="status">{tt("Wird gelesen …")}</p></div>;
+  if (d.fehler) return <div className="zst"><div className="zst-lage"><p role="alert">{tt(d.code === "42501" ? "Diese Seite ist für dein Profil nicht offen." : "Die Steuerung ist gerade nicht gelesen. Ob dein Zwilling arbeitet, ist hier nicht bekannt.")}</p>{d.code === "42501" ? null : <Knopf onClick={onNeu}>{tt("Noch einmal lesen")}</Knopf>}</div>{onMehr ? <Knopf art="text" onClick={onMehr}>{tt("Alle weiteren Einstellungen")}</Knopf> : null}</div>;
+  const darf = d.darf === true;
+  return (
+    <div className="zst" data-anker="zwilling-steuerung">
+      <Lage liste={liste.filter((b) => b.stoppbar || !d.stopp.gelesen)} h={h} stopp={d.stopp} darf={darf} laeuft={laeuft} onAlles={onAlles} meinsAuf={meinsAuf} />
+      {meldung ? <p className="zst-meldung" data-fehler={meldung.ok ? undefined : ""} role={meldung.ok ? "status" : "alert"}>{tt(meldung.text)}{meldung.zurueck ? <Knopf art="text" disabled={laeuft} data-geste="zst-eben-zurueck" onClick={() => onZurueck(meldung.zurueck)}>{tt("Rückgängig")}</Knopf> : null}</p> : null}
+      <div className="zst-raster">
+        <section className="zst-teil" data-anker="zst.bereiche">
+          <h2>{tt("Was er allein darf")}</h2>
+          <ul className="zst-karte">{liste.map((b) => <Bereich key={b.id} b={b} d={d} jetzt={jetzt} darf={darf} laeuft={laeuft} onUebernehmen={onUebernehmen} />)}</ul>
+        </section>
+        <div className="zst-spalte">
+          <Heute h={h} darf={darf} laeuft={laeuft} kannZurueck={kannZurueck} onAuftragZurueck={onAuftragZurueck} />
+          <Zuletzt v={v} jetzt={jetzt} darf={darf} laeuft={laeuft} onZurueck={onZurueck} />
+        </div>
+      </div>
+      <p className="zst-leise">{d.gelesenAm ? `${tt("Gelesen")}: ${wann(d.gelesenAm, jetzt)} ${tt("Uhr")}. ` : ""}{d.woche && d.woche.von ? `${tt("Diese Woche zählt ab")} ${datum(d.woche.von)}.` : ""}</p>
+      {onMehr ? <Knopf art="text" data-geste="zst-mehr" onClick={onMehr}>{tt("Alle weiteren Einstellungen: Ziele, Fristen, Vertretung")}</Knopf> : null}
+    </div>
+  );
+}
