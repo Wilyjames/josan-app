@@ -26,11 +26,15 @@ const JOSAN = (() => {
   const teil = () => {
     if (zu(S.haus)) return `<h3 class="grp">Josan fragen</h3><p>Zum Lohn beantwortet Josan hier keine Fragen.</p>`;
     LISTE = fragen(S.haus, offenesDing());
-    return `<h3 class="grp">Josan fragen${S.haus && HAUS[S.haus] ? ': ' + HAUS[S.haus].n : ''}</h3><div class="pl">${LISTE.map((f, i) => `<button data-do="josanFrage:${i}">${sym('chat', C.mint)}<span>${f}</span>${ico('next')}</button>`).join('')}</div><div class="josan-feld"><input id="josanText" type="text" maxlength="300" placeholder="Eigene Frage …" aria-label="Eigene Frage an Josan" autocomplete="off"><button class="haupt" data-do="josanFrage:eigen">Fragen</button></div><p class="hinw">${ico('info')}Die App öffnet Josan, deine Frage steht schon im Feld. Du liest sie und schickst sie ab.</p><p id="josanSagt" role="status"></p>`;
+    return `<h3 class="grp">Josan fragen${S.haus && HAUS[S.haus] ? ': ' + HAUS[S.haus].n : ''}</h3><div class="pl">${LISTE.map((f, i) => `<button data-do="josanFrage:${i}">${sym('chat', C.mint)}<span>${f}</span>${ico('next')}</button>`).join('')}</div><div class="josan-feld"><input id="josanText" type="text" maxlength="300" placeholder="Eigene Frage …" aria-label="Eigene Frage an Josan" autocomplete="off"><button class="neben" data-do="josanFrage:eigen">Fragen</button></div><p class="hinw">${ico('info')}${typeof JOSANHIER !== 'undefined' && JOSANHIER.da() ? 'Josan antwortet hier, mit Quelle und Uhrzeit. Was die Stadt nicht weiß, öffnet er in der App.' : 'Die App öffnet Josan, deine Frage steht schon im Feld. Du liest sie und schickst sie ab.'}</p><p id="josanSagt" role="status"></p>`;
   };
   const sagt = t => { const e = $('josanSagt'); if (e) e.textContent = t; else toast(t); };
+  /* Zuerst antwortet die Stadt selbst (josan-antwort.js), im selben Fenster. Nur was hier keiner weiß, geht in den Assistenten. */
   function schicken(text) {
     const t = String(text || '').replace(/\s+/g, ' ').trim(); if (!t) return sagt('Schreib zuerst eine Frage.');
+    if (typeof JOSANHIER !== 'undefined' && JOSANHIER.nimm(t, offenerFall(), inApp)) return; inApp(t);
+  }
+  function inApp(t) {
     if (parent === window) return sagt('Josan antwortet in der App. Diese Seite ist ohne die App geöffnet.');
     clearTimeout(WART); const nr = ++NR; sagt('Josan wird geöffnet …');
     WART = setTimeout(() => { if (nr === NR) sagt('Die App hat nicht geantwortet. Deine Frage wurde nicht gestellt.'); }, 3000);
@@ -61,5 +65,5 @@ const JOSAN = (() => {
     ACT.josanFrage = (n, v) => schicken(v === 'eigen' ? ($('josanText') || {}).value : LISTE[n]);
     document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'josanText' && !e.isComposing) { e.preventDefault(); schicken(e.target.value); } });
   });
-  return { fragen, alle: [...new Set([...Object.values(B).flat(), ...ALLG])] };
+  return { fragen, schicken, ziel, alle: [...new Set([...Object.values(B).flat(), ...ALLG])] };
 })();

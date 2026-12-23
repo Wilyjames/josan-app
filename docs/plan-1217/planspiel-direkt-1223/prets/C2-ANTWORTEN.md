@@ -2,7 +2,7 @@
 
 ## Les trois portes selon le droit (ordre du Chef, 14:53 ; `RECHTE-PLANSPIEL-1223.md`)
 
-- **App** : `c2/antworten-1223` @ `4dab54d657f` (tête actuelle `1b51af0d0f6`), fusionnée avec `reprise/c2-h97-tete-1223`. Aucune clé, aucune migration : la porte ne fait que fermer, sur ordre du Chef. Elle remplace la table provisoire `HANDELN` de C2-PROFILE13.
+- **App** : `c2/antworten-1223` @ `4dab54d657f` (tête actuelle `cc471c2d37a`), fusionnée avec `reprise/c2-h97-tete-1223`. Aucune clé, aucune migration : la porte ne fait que fermer, sur ordre du Chef. Elle remplace la table provisoire `HANDELN` de C2-PROFILE13.
 - **Une seule source** : `src/modules/planspielFassung/rechte/planspielRechte.js`, sur `role_permissions` (temps réel). Tant que le serveur ne connaît pas les quatre droits, la table du Chef s'applique.
 - **Page** : l'état « Nur ansehen » est à C2-PREMIUM-MODI (`nur-lesen.js`, `rechte-planspiel.js`, `buehne-direkt.js`) ; `antwort-app.js` dit « Nur ansehen. Freigeben kann der Administrator. »
 
@@ -87,3 +87,20 @@ Dans D2, champ `kz` : écart net, blocage principal, urgences uniques, prévu co
 - Durchführung pas saisie = « nicht eingetragen », jamais une perte.
 
 **Épreuves** : `kopfzahlen.test.js` (9) ; `scripts/planspiel-direkt-1223/kopfzahlen-live.mjs` dans l'app montée : nombres recomptés depuis les Schichten affichées, vert pour chefin. Cette épreuve a trouvé un défaut, corrigé (l'heure des Schichten n'était pas lue). **Pas éprouvé** : les autres profils, à qui la page ne s'ouvre pas encore au banc ; le mouvement « 3 de plus qu'hier » n'existe pas dans la donnée.
+
+## Ligne 15 · Josan répond dans la ville (23.12.2026)
+
+- App `c2/antworten-1223` @ `cc471c2d37a` ; page : `josan-antwort.js`, `stil-zz8-josan.css`, une ligne dans `josan.js`. Clé `planspiel:josan_antwort_1223`, **livrée AUS**, conseil : an. Aucune migration, aucune écriture.
+- **Ce que le Chef voit** : il pose sa question dans « Josan fragen ». La réponse vient dans la même fenêtre, avec sa source et l'heure ; un bouton ouvre le cas, la maison, le Bahnhof ou l'Ausfall simulé. Ce que la ville ne sait pas ouvre l'assistant, la phrase dans le champ, comme hier.
+- **Vitesse** au banc : 0,25 à 0,95 s, ville déjà ouverte. Avant (fiche S7) : 6 à 11 s, parce que Josan relisait tout.
+- **Même nombre** : « Was brennt? » est la liste de la Tafel (même ordre, mêmes heures) ; les autres nombres sont ceux des tuiles. Un premier essai disait 7,5 Std. pour un cas que la ville comptait 22,5 : corrigé.
+- **Somme partielle** : tuile « In Gefahr », « Größte Ursache », « Dringend » et Josan disent « mindestens » et nomment ce que le profil ne lit pas (Teamleiter 45,5 Std., direction 120,5).
+- **Phrases** : 21 des 26 questions que la page propose reçoivent une réponse en ville (9 au premier essai). 30 phrases écrites par moi : 22 au premier essai, 28 après avoir ajouté les tournures manquées ; le premier chiffre est le plus honnête pour des phrases neuves.
+- **Restent à l'assistant** : permis de conduire, point de rendez-vous, lits libres, matériel au Lager, à racheter, « Was liegt bei mir? ».
+
+**Repris du compte 4, à l'octet** (c4/zwilling-smart-tete-1223 @ c262255b1dd) : `josan/{antwort,rechenwerk,gedaechtnis,zahlen,gefahr,frage,stadt}.js`, `lib/assistent/wissen/fragen/folgen.js` et quatre fichiers de tests avec leurs données. Si la réunion donne un conflit là : **prendre la version du compte 4**.
+Je n'ai pas fusionné leur tête : environ 65 fichiers en conflit avec la nôtre, dont `App.jsx`.
+
+**Épreuve** : `scripts/planspiel-direkt-1223/josan-stadt-live.mjs`, app montée, base inventée. Dernière version : direction et Teamleiter à 1440, 215 verts. Sur la page réunie avec le bus (464c858e804) : direction et Teamleiter à 1440 et 390, 430 verts. Fuhrpark à 1440 et clé éteinte : verts, sur une version antérieure. `pruefen-antwort` 60/60 (deux lignes de l'épreuve adaptées : le bas de « Jetzt » n'est dessiné qu'au défilement). `pruefen-direkt` 230/234 sur la page réunie : « Letzte Lesung mit Datum », quatre tailles, **le même rouge sans mes changements** (bus 021cbaedcaa).
+**Pas prouvé** : un vrai téléphone, la vraie base, les autres profils, la suite entière du dépôt.
+**Vu, pas corrigé (moteur du compte 4)** : « Fällt … aus …, reißt das 0 Std. auf, in 2 Schichten » : la phrase est étrange quand la perte est nulle.

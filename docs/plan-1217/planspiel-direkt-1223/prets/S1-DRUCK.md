@@ -40,3 +40,15 @@ Tous les fichiers qui nomment App.jsx (1052 demandés, 1016 joués, UTC), joués
 Export, Dokumente, Dokumentation, Audit, Fuhrpark, Arbeitsunfall, Statistik, Wochenplan, Komponenten et styles : 3956 verts, 7 rouges, en UTC et à Berlin. Les 7 mêmes rouges existent sur la base sans moi (rejoués) : `c-stat-01` (5), `archivieren-kollision` (1), `ma-telefon-schaden-ohne-netz` (1) ; `c-stat-04` et `c-stat-09` ne démarrent pas, là non plus. Grande série pas jouée.
 
 Images : `S1-druck-plan-vorher.jpg`, `S1-druck-plan-nachher.jpg`. Rejouer : `scripts/druck-1223.mjs`.
+
+## Suite et fin : @ 4513d747fdd (deux commits de plus, sur 8c59751c809)
+
+| Avant | Maintenant |
+|---|---|
+| « Rechenweg drucken » (Projektierung) imprimait toute la page | le calcul choisi seulement, deux pages, avec « Sicherungsplan … · Projektierung Version … » en tête (`lib/export/nurDrucken.js`) |
+| Plan imprimé depuis un téléphone : une page blanche à la fin | trois pages, même texte à 360, 390, 768 et 1440 |
+
+- Vues « Übersicht », « Detail » et « Tag » du Plan (« Tag » n'existe qu'au téléphone) : imprimées avant ce correctif, justes, rien d'autre à changer.
+- Tests : Projektierung, export, styles et ceux qui nomment ces fichiers : 2609 verts, UTC et Berlin. `audit-schirm-rendu` ne démarre pas ici, pareil sans mes changements.
+- Vu : le Plan dans l'app montée (monde inventé). Le Rechenweg avec son composant et la grande feuille de style, pas dans l'app montée. Pas essayé sur un vrai iPhone.
+- Images : `compte4/captures/zwilling-1223/S1-druck-rechenweg.png`, `S1-druck-plan-telefon.jpg`.

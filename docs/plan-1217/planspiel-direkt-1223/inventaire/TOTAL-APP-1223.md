@@ -193,3 +193,18 @@ Reste : pendant que les Nachweise se chargent, le bureau peut encore voir « 32 
 - **R20 (petit)** : Wochenplan « 435:00 h geplant », Tagesübersicht « 397:30 geplant », même semaine, même mot.
 - **Nombres qui changent sans clé** : Lage « 37,5 von 37,5 » → « 37,5 von 60 Std. Lücke » ; « 1 Person fehlt » ; « LN fehlt » 16 → 3 ; Aufstockung 8 h montrée à part dans le Lohn-Monat, Brutto identique.
 - **Pas vérifié** : perte des chats à l'écran (banc seulement), clavier, Kaution, « Einzug am », cloches qui se ferment, règles lohn: et planspiel: allumées, vraie préproduction, vitesse, fonctions Edge.
+
+## Version réunie `c4/app-gesamt-1223` (17:20), contre h96m 4fab08e5d84
+| Tête | Verdict |
+|---|---|
+| eec79b33092 | rien vu qui bloque : 186 vues, 0 trop large, aucun refus nouveau, Lohn identique |
+| 897d6e0751c (f5180ac5a03 dedans) | rien vu qui bloque, clés éteintes et avec 33 clés neuves allumées au banc ; effacer une ligne, effacer une Baustelle, envoyer le plan, mot de passe vidé : rejoués, bons |
+| 0725307663e (mot de passe vidé) | BON à l'écran, par « Abmelden » |
+| 95f1d4b3a0a (« Krank » / « frei ») | BON : 12 frei → 11 ; sans droit on lit « abwesend » |
+
+**Nombres qui changent sans clé** : « LN fehlt » 16 → 6 (Schichten finies seulement, monte dans la journée) ; Kosten-Zuordnung 18 → 6 propositions, 7 → 19 rangées (logement vide en Gemeinkosten) ; Durchführung « genau wie geplant » 9 → 5 ; Wochenplan « unvollständig » 19 → 18 ; Nachweise avant une Schicht 4/30 → 2/15 ; Fuhrpark 5 → 2 Fahrer (3 autres nommés à part) ; Unterkunft « prüfen » 6 → 2 ; cockpit « 12/15 » → « 13/15 Leute » ; Fahrgemeinschaft Probleme 1 → 2.
+
+**Se voit sans clé** : au téléphone, le menu s'ouvre du bas et montre toutes les entrées (49 → 97) ; dates allemandes partout (22.12.2026).
+
+- **R21 (petit)** : clé `ui:tastatur_1223` allumée, une question garde bien le focus et le rend, mais le panneau de la cloche non : Tab part derrière lui.
+- **R22 (petit, clés neuves allumées seulement)** : « Meine Signale » d'Unterkunft et Verwaltung appelle `v2_unterkunft_storno_rest_lesen`, qui n'existe pas au serveur (404). L'écran le supporte.
