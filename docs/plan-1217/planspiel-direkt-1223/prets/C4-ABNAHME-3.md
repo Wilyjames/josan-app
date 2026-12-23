@@ -4,12 +4,22 @@ EN COURS · c4/direkt-abnahme3-1223 · **correction app_config 84bcfdff1c5 : BON
 
 L'app entière, pas le Planspiel. Base inventée. `ohne-schalter.mjs`, `schreibt-in-der-panne.mjs` (deux mondes neufs, appels et toutes les tables avant et après), `checkliste-knopf.mjs`.
 
-| Écrit seulement dans la panne | 95cbba9b7a7 | 84bcfdff1c5 |
+Écrit **seulement** quand app_config tombe (comparé à six ouvertures saines ; état de state:notifv2 et de toutes les tables avant et après) :
+
+| Profil (95cbba9b7a7, en ligne) | Documents | Notifications neuves |
 |---|---|---|
-| Direction : documents (3 LNW-FWD, 6 Checklisten) | 9 | 0, et 0 au retour de la carte |
-| Direction : notifications | 13 (10 aufgabe_eskaliert, 2 lv_alarm, 1 au_fehlt à un Mitarbeiter) | 13 |
-| Einsatzleiter | 0 document, 16 notifications (10 aufgabe_eskaliert, 5 fz_tuev, 1 au_fehlt) | pas joué |
-| Mitarbeiter, écran d'accueil | rien | pas joué |
+| Direction | 9 (3 LNW-FWD, 6 Checklisten) | 13 : aufgabe_eskaliert 10, lv_alarm 2, au_fehlt 1 |
+| Administrator | 9 | 13 : les mêmes |
+| Projektmanager | 0 | 21 : aufgabe_eskaliert 10, fz_tuev 5, material_bestand_niedrig 3, material_rueckgabe_faellig 1, lv_alarm 2 |
+| Verwaltung | 0 | 20 : aufgabe_eskaliert 10, fz_tuev 5, material_bestand_niedrig 3, material_rueckgabe_faellig 1, au_fehlt 1 |
+| QM | 0 | 19 : aufgabe_eskaliert 10, fz_tuev 5, material_bestand_niedrig 3, material_rueckgabe_faellig 1 |
+| Einsatzleiter | 0 | 16 : aufgabe_eskaliert 10, fz_tuev 5, au_fehlt 1 |
+| Fuhrpark | 0 | 14 : aufgabe_eskaliert 10, material_bestand_niedrig 3, material_rueckgabe_faellig 1 |
+| Mitarbeiter (écran d'accueil seulement) | 0 | 0 |
+
+Vont à un Mitarbeiter : au_fehlt et une des fz_tuev. Plusieurs appareils en même temps : pas joué.
+
+**Correction 84bcfdff1c5, direction** : 0 document, 0 au retour de la carte ; les 13 notifications restent (K5). Carte lente de 6 s : rien de plus qu'une ouverture saine. Serveur muet 20 s : essai en cours (mon premier « bon » était sans valeur, aucun appel n'était sorti).
 
 - Mémoire du navigateur vidée : pareil. Seul le premier GET échoue : rien ne s'écrit, dans les deux versions.
 - Bouton « Entwurf in das Baustellen-Postfach legen » : crée la Checkliste au nom de la personne, carte lue et en panne. « Vorbereitung anlegen » (LN) : pas joué.
