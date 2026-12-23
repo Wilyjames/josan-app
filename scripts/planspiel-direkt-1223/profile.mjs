@@ -51,7 +51,7 @@ const antworten = async (url, init = {}) => {
   return new Response([204, 304].includes(a.status) ? null : a.body, { status: a.status, headers: { 'content-type': 'application/json', ...(a.headers || {}) } })
 }
 globalThis.fetch = (url, init) => { const p = kette.then(() => antworten(url, init)); kette = p.catch(() => {}); return p }   // l'un après l'autre : sinon une écriture serait attribuée au voisin
-await import(pathToFileURL(path.join(path.dirname(ICH), 'huelle.mjs')).href)
+await import(pathToFileURL(path.join(path.dirname(ICH), 'profile-huelle.mjs')).href)
 const { createServer } = await import('vite'), vite = await createServer({ root: WURZEL, logLevel: 'silent', mode: 'development', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', optimizeDeps: { noDiscovery: true } })
 const D = '/src/modules/planspielFassung/direkt/', lade = (p) => vite.ssrLoadModule(p), { supabase } = await lade('/src/supabase.js')
 const [{ alleTeile }, { kontextNeu }, { laufenMitRechten }, F] = [await lade(D + 'lauf.js'), await lade(D + 'kontext.js'), await lade(D + 'rechte.js'), await lade('/src/data/backendFlag.js')]

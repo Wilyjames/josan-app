@@ -55,10 +55,10 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, he
   const dinge = (m, h) => zimmer(m, h, true).map((r) => r.d)
 
   /* Die Häuser */
-  const H = {}, def = {}, ng = [], geschlossen = []
+  const H = {}, def = {}, ng = []
   for (const h of Object.keys(HAUS_LISTE)) {
     const a = HAUS_LISTE[h], m = modell(h), st = m ? L(m.achse.stufen) : []
-    if (!m && zu(h)) { geschlossen.push(h); H[h] = { r: a.r.map(([n]) => ({ n, t: '', l: ZU, d: [], i: null })), q: '', a: ZU, kw: '', x: [], ng: [], fehlt: 1, zu: 1 }; def[h] = { ...a }; continue }
+    if (!m && zu(h)) { H[h] = { r: a.r.map(([n]) => ({ n, t: '', l: ZU, d: [], i: null })), q: '', a: ZU, kw: '', x: [], ng: [], fehlt: 1, zu: 1 }; def[h] = { ...a }; continue }
     if (!m) { ng.push([h, `${a.n}: nicht gelesen`]); H[h] = { r: a.r.map(([n]) => ({ n, t: '', l: NICHT, d: [], i: null })), q: '', a: NICHT, kw: '', x: [], ng: [`${a.n}: nicht gelesen`], fehlt: 1 }; def[h] = { ...a }; continue }
     H[h] = { r: zimmer(m, h), q: s(m.frage), a: txt(m.antwort), kw: s(m.kw), x: L(m.hinweise).map(s).slice(0, 6), ng: L(m.nichtGelesen).map((x) => txt(x) || s(x && x.name)).filter(Boolean) }
     def[h] = { ...a, r: st.length === a.r.length ? a.r : st.map((q) => [s((q.raum && q.raum.name) || q.name), MOEBEL[(q.raum && q.raum.moebel) || q.moebel] || 'buero']) }
@@ -115,5 +115,5 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, he
   const fz = H.fuhrpark.r.flatMap((r, ri) => r.d.map((i) => [i, ri])).filter(([i]) => /wagen|bus/.test(O[i].a)).map(([i, r], k) => ({ i, r, k }))
   for (let i = 0; i < N.length; i++) N[i] = N[i].replace(/^Bildschirm (\w+)$/, (_, x) => FENSTER[x] || x)
   const inh = L((modell('zwilling') || {}).inhalte), bauStand = [inh.filter((x) => x.stand === 'gebaut' && ['ablauf', 'signal', 'geste', 'schirm', 'haus'].includes(x.art)).length, inh.filter((x) => x.stand === 'noch nicht gebaut').map((x) => s(x.name))]
-  return { D1: { bauStand, o: O, n: N, h: H, def, bs, ma, fz, achseBs, achseMa, bahn, bruecke, ...(ng.length ? { ng } : {}), ...(geschlossen.length ? { zu: geschlossen, zuText: ZU } : {}) }, KENN }
+  return { D1: { bauStand, o: O, n: N, h: H, def, bs, ma, fz, achseBs, achseMa, bahn, bruecke, ...(ng.length ? { ng } : {}) }, KENN }
 }

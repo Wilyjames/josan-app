@@ -55,7 +55,7 @@ describe('planspielFassung · direkt · haeuser', () => {
     for (const k of ['profil/einsatzleiter', 'profil/chefin', 'finanzen']) W.BAU[k] = { art: 'verweigert', m: null, alt: null }
     W.BAU.wochenplan.m.objekte = S; W.BAU.qm = { fehler: 'timeout' }
     const { D1 } = haeuserForm(W), zahl = (b) => b.map((r) => r.map((x) => x.length))
-    expect(zahl(D1.bahn)).toEqual(zahl(voll.bahn)); expect(D1.zu).toEqual(expect.arrayContaining(['einsatzleitung', 'chefin', 'finanzen'])); expect(D1.zu).toHaveLength(3); expect(D1.zuText).toBe('Für dein Profil nicht sichtbar.')
+    expect(zahl(D1.bahn)).toEqual(zahl(voll.bahn)); expect(Object.keys(D1.h).filter((h) => D1.h[h].zu).sort()).toEqual(['chefin', 'einsatzleitung', 'finanzen'])
     expect(D1.h.finanzen).toMatchObject({ a: 'Für dein Profil nicht sichtbar.', zu: 1, fehlt: 1, ng: [] }); expect(D1.h.qm.a).toBe('Nicht gelesen.'); expect(D1.h.qm.zu).toBe(undefined); expect((D1.ng || []).map((x) => x[0])).toEqual(['qm'])
     for (const b of Object.values(D1.bruecke)) expect(b).toEqual({ r: [[], [], []], x: 0, zu: 1 })
   })
