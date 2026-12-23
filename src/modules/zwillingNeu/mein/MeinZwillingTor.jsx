@@ -36,7 +36,6 @@ const PORTEN = {
 /** Une file plus vieille que cela dit son heure. */
 const ALT_MS = 6 * 60 * 1000;
 const GRUND = { nicht_offen: "Dieser Bildschirm ist für dein Profil nicht offen.", schon_da: "Du bist schon auf diesem Bildschirm." };
-const KOMMT = new Set(["Laufende Abläufe", "Aufgaben", "Berechnete Fälle der Woche"]);
 
 const OHNE = new Set(["PGRST202", "42883", "55000"]);
 /** Les ordres : la lecture unique de Z5 ; pas encore posée ou éteinte : les deux lectures d'aujourd'hui, à la même forme. */
@@ -91,10 +90,10 @@ export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
     Promise.resolve().then(() => (!da || porten.stand() ? true : porten.standLesen())).then((x) => { if (da && !x) setStandFehlt(true); }, () => { if (da) setStandFehlt(true); });
     return () => { da = false; };
   }, [porten]);
-  // tant que la file n'est ni lue ni tombée : « wird gelesen », jamais « nichts offen ». Ce qui se calcule encore n'est pas dit « nicht gelesen ».
+  // tant que la file n'est ni lue ni tombée : « wird gelesen », jamais « nichts offen ». Ce qui est encore en route : `laedt`, dit « wird geladen » par le socle.
   const liste = useMemo(() => {
     if (!stand && !standFehlt && !roh.eintraege.length) return null;
-    return roh.stand && roh.stand.rechnet && roh.stand.gelesen == null ? { ...roh, kommtNoch: true, nichtGelesen: roh.nichtGelesen.filter((w) => !KOMMT.has(w)) } : roh;
+    return roh;
   }, [stand, standFehlt, roh]);
   const alt = gelesenAm && porten.jetzt() - Date.parse(gelesenAm) > ALT_MS ? berlinJetzt(Date.parse(gelesenAm)) : null;
   const zeigen = porten.entscheidung ? porten.entscheidung() : null;   // droit vérifié là-bas ; null : rien

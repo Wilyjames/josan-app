@@ -1,7 +1,7 @@
 // ============================================================
 //  ZWILLING NEU · Z1 — « MEIN DIGITALER ZWILLING » : ce qui attend cette personne (cinq au plus), ce que le Zwilling a fait aujourd'hui
 //  (« Rückgängig »), ce qui vient. Rendu PUR sur les pièces du socle (kern/Karten.jsx) ; rien n'est lu ni écrit ici.
-//  `liste` = kern/useListe.js ; null = on lit encore ; `kommtNoch` = les cas calculés arrivent. `vorschlaege`, `getan` = auftraege.js ;
+//  `liste` = kern/useListe.js ; null = on lit encore ; `laedt` = ce qui arrive encore. `vorschlaege`, `getan` = auftraege.js ;
 //  undefined = on lit encore, null = nicht gelesen (`weil` dit pourquoi). `getan` = { zeilen, andere, mehr } ; andere null = le serveur ne range
 //  pas encore par personne : ce sont les ordres de tout le bureau, et l'écran le dit.
 // ============================================================
@@ -46,7 +46,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
   const wurzel = useRef(null), zurueck = useRef(null);
   useLayoutEffect(() => { if (zurueck.current === null) return; const f = flaecheVon(wurzel.current); if (f) f.scrollTop = einzeln ? 0 : zurueck.current; if (!einzeln) zurueck.current = null; }, [einzeln]);
   const [alle, setAlle] = useState(false), [mehrOffen, setMehrOffen] = useState(false);
-  const eintraege = L(liste && liste.eintraege), vorn = L(liste && liste.vorn), danach = L(liste && liste.danach), nicht = L(liste && liste.nichtGelesen), zeig = alle ? eintraege : vorn, neben = tt(jeProfil && !leitung ? "für dich" : "im ganzen Büro");
+  const eintraege = L(liste && liste.eintraege), vorn = L(liste && liste.vorn), danach = L(liste && liste.danach), nicht = L(liste && liste.nichtGelesen), laedt = L(liste && liste.laedt), zeig = alle ? eintraege : vorn, neben = tt(jeProfil && !leitung ? "für dich" : "im ganzen Büro");
   return (
     <div ref={wurzel} className="zn-wurzel">
     {einzeln ? <div data-anker="zn.ablauf">{ablauf(einzeln, () => setEinzeln(null))}</div> : null}
@@ -55,10 +55,10 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
         {meldung ? <Hinweis role={meldung.fehler ? "alert" : "status"}>{tt(meldung.text)}</Hinweis> : null}
         {liste && liste.hinweis ? <Hinweis data-anker="zn.vertretung">{tt(liste.hinweis)}</Hinweis> : null}
         {!liste ? <Laedt /> : eintraege.length ? <Jetzt eintraege={zeig} oeffnen={oeffnen} />
-          : <Hinweis data-anker="zn.nichts">{tt(liste.kommtNoch ? "Bisher liegt nichts bei dir. Weitere Fälle werden noch gelesen …" : nicht.length ? "Nichts offen, soweit gelesen." : "Gerade liegt nichts bei dir.")}</Hinweis>}
+          : <Hinweis data-anker="zn.nichts">{tt(laedt.length > 0 ? "Bisher liegt nichts bei dir. Weitere Fälle werden noch gelesen …" : nicht.length ? "Nichts offen, soweit gelesen." : "Gerade liegt nichts bei dir.")}</Hinweis>}
         {!alle && eintraege.length > vorn.length ? <ZnKnopf data-geste="zn-alle" onClick={() => setAlle(true)}>{tt("Alle ansehen")} ({eintraege.length})</ZnKnopf> : null}
         {von ? <Hinweis data-anker="zn.alt">{tt("Letzte Lesung")}: {von} {tt("Uhr")}</Hinweis> : <ZnZeit stand={liste && liste.stand} />}
-        <ZnUngelesen nichtGelesen={nicht} />
+        <ZnUngelesen nichtGelesen={nicht} laedt={laedt} />
         {L(liste && liste.gruppen).length > 1 ? <details className="zn-mehr" data-anker="zn.themen"><summary>{tt("Nach Thema")}</summary><ZnGruppen gruppen={liste.gruppen} oeffnen={onZiel} /></details> : null}
       </ZnAbschnitt>
       <ZnAndere andere={liste && liste.andere} oeffnen={onZiel} />
@@ -68,7 +68,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
         </ZnAbschnitt>
         <ZnAbschnitt data-anker="zn.danach" titel={tt("Was als Nächstes kommt")}>
           {!liste ? <Laedt /> : danach.length ? <ul className="zn-reihen">{danach.slice(0, 5).map((d) => <Reihe key={d.id} data-danach={d.id} was={tt(d.was)} unter={[d.wo, d.wann || (d.bis ? `${tt("bis")} ${d.bis}` : "")].filter(Boolean).join(" · ")} knopf={<ZnKnopf onClick={() => oeffnen(d.ziel, d)}>{tt(d.geste)}</ZnKnopf>} />)}</ul>
-            : <Hinweis>{tt(nicht.length || liste.kommtNoch ? "Nichts geplant, soweit gelesen." : "Es ist nichts weiter geplant.")}</Hinweis>}
+            : <Hinweis>{tt(nicht.length || laedt.length > 0 ? "Nichts geplant, soweit gelesen." : "Es ist nichts weiter geplant.")}</Hinweis>}
         </ZnAbschnitt>
       </div>
       <ZnAbschnitt data-anker="zn.vorschlaege" titel={tt("Vorschläge des Zwillings")} neben={neben}>

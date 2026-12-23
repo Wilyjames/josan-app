@@ -38,8 +38,8 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     expect(h).toContain("für dich"); expect(h).not.toContain("im ganzen Büro"); expect(h).toContain("Für dich heute noch nichts."); expect(h).toContain("Für andere im Büro"); expect(h).toContain("3 weitere von heute"); expect(h).toContain("für dein Profil nicht sichtbar");
   });
   it("rechnet noch: kein « nichts liegt bei dir »; Vertretung und « Eilig bei anderen » werden gezeigt", () => {
-    const l = { ...LISTE, eintraege: [], vorn: [], nichtGelesen: [], kommtNoch: true, hinweis: "Heute vertritt dich Büro.", andere: LISTE.vorn.slice(0, 1) }, h = bild({ liste: l });
-    expect(h).toContain("Weitere Fälle werden noch gelesen"); expect(h).not.toContain("Gerade liegt nichts bei dir."); expect(h).toContain("Heute vertritt dich Büro."); expect(h).toContain("Eilig bei anderen");
+    const l = { ...LISTE, eintraege: [], vorn: [], nichtGelesen: ["Aufgaben"], laedt: ["Aufgaben"], hinweis: "Heute vertritt dich Büro.", andere: LISTE.vorn.slice(0, 1) }, h = bild({ liste: l });
+    expect(h).toContain("Weitere Fälle werden noch gelesen"); expect(h).toContain("Wird geladen …"); expect(h).not.toContain("Nicht gelesen"); expect(h).not.toContain("Gerade liegt nichts bei dir."); expect(h).toContain("Heute vertritt dich Büro."); expect(h).toContain("Eilig bei anderen");
   });
   it("was nur mitgesehen wird, steht unter eigenem Titel, nach dem Eigenen", () => {
     const [a, b] = LISTE.vorn, h = bild({ liste: { ...LISTE, vorn: [{ ...a, meins: false }, { ...b, meins: true }] } }), i = h.indexOf("zuständig sind andere");
