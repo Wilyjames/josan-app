@@ -266,7 +266,7 @@
     [
      39,
      91,
-     "BandPremium: Modul-Band mit Zahlen (Punkte, Stunden im Spiel ausser bei schutz lohn, nicht gemessen), Gesten nur Navigation (go zu view/anker, 'Zuerst'), Liste, Was-waere-wenn (simAbsichtSetzen -> sessionStorage), je Fall BandReste/ZpWarum, AbwesenheitErsatz bei regel ausfall, VerbundenKnopf, BandFaden. Lohn-Schutz: s.schutz==='lohn' blendet Stunden und Objekte aus. Keine DB-Schreibung, keine Stufe."
+     "BandPremium: Modul-Band mit Zahlen (Punkte, Stunden im Spiel ausser bei schutz lohn, nicht gemessen), Gesten nur Navigation (go zu view/anker, 'Zuerst'), Liste, Was-waere-wenn (simAbsichtSetzen -> sessionStorage), je Fall BandReste/ZpWarum, AbwesenheitErsatz bei regel ausfall, VerbundenKnopf, BandFaden. Lohn-Schutz: s.schutz==='lohn' blendet Stunden und Objekte aus. Keine DB-Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -856,12 +856,12 @@
    ]
   },
   "src/modules/zwillingRegler/q2/ZieleDesTages.jsx": {
-   "lignes": 82,
+   "lignes": 83,
    "tranches": [
     [
      1,
-     82,
-     "ZieleDesTages (q2 6.A3, Tagesbericht): Ziele mit Abweichung und naechste Aktionen des Hauptprofils (zieleDesTages), Knopf 'In Geplant uebernehmen' gibt eine Zeile an den Host (onInGeplant -> TagEditor geplantZusatz), nur fuer heutigen Tag mit Thema. Keine eigene DB-Schreibung, keine Stufe."
+     83,
+     "ZieleDesTages (q2 6.A3, Tagesbericht): Ziele mit Abweichung und naechste Aktionen des Hauptprofils (zieleDesTages), Knopf 'In Geplant uebernehmen' gibt eine Zeile an den Host (onInGeplant -> TagEditor geplantZusatz), nur fuer heutigen Tag mit Thema. Keine eigene DB-Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

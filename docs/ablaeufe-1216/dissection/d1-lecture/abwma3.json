@@ -7,7 +7,7 @@
     [
      1,
      200,
-     "En-tête T36 (corps sorti d'App.jsx), imports (Bestätigung, LN, durchfuehrung, notifications, abschluss, Zeiterfassung importée d'App.jsx), composant MaPlan (onglet « Plan » du profil mitarbeiter ; garde nurLesen → gesperrt/sperrHinweis avec MA_ANSICHT_SPERRWORT). upLn (l.87-101) : dépôt LN = lnFotosAlsPdf/nurPdfPruefen/prepFile + saveFile (l.96, fichier) puis setLnState sous rueckmeldung 'state:ln' (l.99, une meta par jour du Leistungszeitraum) et lnPlanVerbinden (l.100, cloche ln_eingereicht sous zwilling:uploads_verbunden_1214). saveIst (l.153-197) : mois clos (abschlussRepository.istGeschlossen, course 800 ms) → frage avec motif obligatoire, cloche notificationsRepository.sende an dispo:lohn typ lohn_klaerung (l.171) + logEreignis ist_korrektur_nach_abschluss (l.175) ; sinon setIst 'state:ist' (l.183) + logEreignis ist_gemeldet (l.185) + cloche dispo:einsatzleiter ist_abweichung hors tolérance (l.191). Bug : si ersterGesperrterMonat rejette (l.95), l'exception sort du onChange sans toast et lnForm reste ouvert."
+     "En-tête T36 (corps sorti d'App.jsx), imports (Bestätigung, LN, durchfuehrung, notifications, abschluss, Zeiterfassung importée d'App.jsx), composant MaPlan (onglet « Plan » du profil mitarbeiter ; garde nurLesen → gesperrt/sperrHinweis avec MA_ANSICHT_SPERRWORT). upLn (l.87-101) : dépôt LN = lnFotosAlsPdf/nurPdfPruefen/prepFile + saveFile (l.96, fichier) puis setLnState sous rueckmeldung 'state:ln' (l.99, une meta par jour du Leistungszeitraum) et lnPlanVerbinden (l.100, cloche ln_eingereicht sous zwilling:uploads_verbunden_1214). saveIst (l.153-197) : mois clos (abschlussRepository.istGeschlossen, course 800 ms) → frage avec motif obligatoire, cloche notificationsRepository.sende an dispo:lohn typ lohn_klaerung (l.171) + logEreignis ist_korrektur_nach_abschluss (l.175) ; sinon setIst 'state:ist' (l.183) + logEreignis ist_gemeldet (l.185) + cloche dispo:einsatzleiter ist_abweichung hors tolérance (l.191). Bug : si ersterGesperrterMonat rejette (l.95), l'exception sort du onChange sans toast et lnForm reste ouvert. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      201,
@@ -17,7 +17,7 @@
     [
      320,
      439,
-     "Bouton push : état notif lu par getPushStatus (import dynamique de push.js, l.330). askNotif (l.342-354) : actif → pushProbeSenden test (l.343) ; sinon frage puis subscribeToPush (l.351, abonnement push serveur) et notification de test (l.352). Rendu : MQ2.plan → composant Plan (maDesign2) qui reçoit tous les setters/gestes (zuWoche = setWi + archivAbrufen, lecture différée du catalogue) ; sinon WeekPicker, MaWocheKalender (naechsteAktion, bouton « Wochenplan bestätigen » → wocheOk), vue Sakra Zeiterfassung (sicht sakra, sans saetzeCent), carte « NÄCHSTE SCHICHT » (tageBis, MaTreffpunkt, PSA à préparer), MaErinnerungen : téléchargement .ics (l.436, downloadText local). Incohérence l.357 : la branche onAktion « akt.art==='geaendert' » est morte (naechsteAktion ne rend plus 'geaendert', le cas update rend 'bestaetigen'), et l'art 'vorbei' n'affiche pas la prochaine Schicht."
+     "Bouton push : état notif lu par getPushStatus (import dynamique de push.js, l.330). askNotif (l.342-354) : actif → pushProbeSenden test (l.343) ; sinon frage puis subscribeToPush (l.351, abonnement push serveur) et notification de test (l.352). Rendu : MQ2.plan → composant Plan (maDesign2) qui reçoit tous les setters/gestes (zuWoche = setWi + archivAbrufen, lecture différée du catalogue) ; sinon WeekPicker, MaWocheKalender (naechsteAktion, bouton « Wochenplan bestätigen » → wocheOk), vue Sakra Zeiterfassung (sicht sakra, sans saetzeCent), carte « NÄCHSTE SCHICHT » (tageBis, MaTreffpunkt, PSA à préparer), MaErinnerungen : téléchargement .ics (l.436, downloadText local). Incohérence l.357 : la branche onAktion « akt.art==='geaendert' » est morte (naechsteAktion ne rend plus 'geaendert', le cas update rend 'bestaetigen'), et l'art 'vorbei' n'affiche pas la prochaine Schicht. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      440,
@@ -37,22 +37,22 @@
    ]
   },
   "src/modules/ma/MeineUnterschriften.jsx": {
-   "lignes": 39,
+   "lignes": 37,
    "tranches": [
     [
      1,
-     39,
-     "Section « MEINE UNTERSCHRIFTEN » du Profil mitarbeiter : liste pure (meineUnterschriften, interrupteur ma.psa_unterschrift_streng lu par schalterAn) des documents signés et confirmations PSA, bouton « Ansehen » → onOeffnen(id) (lecture), et monte PsaAusgabeUnterschreiben (l.21). Aucune écriture propre. Défaut : PsaAusgabeUnterschreiben est monté sans prop toast, donc la signature réussie ne produit aucun toast de confirmation."
+     37,
+     "Section « MEINE UNTERSCHRIFTEN » du Profil mitarbeiter : liste pure (meineUnterschriften, interrupteur ma.psa_unterschrift_streng lu par schalterAn) des documents signés et confirmations PSA, bouton « Ansehen » → onOeffnen(id) (lecture), et monte PsaAusgabeUnterschreiben (l.21). Aucune écriture propre. Défaut : PsaAusgabeUnterschreiben est monté sans prop toast, donc la signature réussie ne produit aucun toast de confirmation. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/ma/PsaAusgabeUnterschreiben.jsx": {
-   "lignes": 52,
+   "lignes": 62,
    "tranches": [
     [
      1,
-     52,
-     "Composant « PSA erhalten — bitte unterschreiben » sous psa:ausgabe_signatur_1130 (psaAusgabeAn) : lit les remises (ausgabenLesen), filtre les miennes non signées par maId (meineOffenenAusgaben), bouton « Erhalt bestätigen und unterschreiben » → ausgabeUnterschreiben(id) (l.32, RPC psa_ausgabe_unterschreiben, serveur pose heure et compte), puis mise à jour locale unterschrieben_am. Profil mitarbeiter (sa propre fiche). Aucune cloche vers Verwaltung après signature ; sans person.maId la liste est vide."
+     62,
+     "Composant « PSA erhalten — bitte unterschreiben » sous psa:ausgabe_signatur_1130 (psaAusgabeAn) : lit les remises (ausgabenLesen), filtre les miennes non signées par maId (meineOffenenAusgaben), bouton « Erhalt bestätigen und unterschreiben » → ausgabeUnterschreiben(id) (l.32, RPC psa_ausgabe_unterschreiben, serveur pose heure et compte), puis mise à jour locale unterschrieben_am. Profil mitarbeiter (sa propre fiche). Aucune cloche vers Verwaltung après signature ; sans person.maId la liste est vide. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

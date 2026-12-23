@@ -77,7 +77,7 @@
     [
      1,
      300,
-     "Imports (dont maByName de src/lib/lohn.js, non ouvert — paie) ; useMaLnOffen et useSakraLn lisent state:ln (lnRepository.list l.52, l.61) ; einreichen du Mitarbeiter (nurPdfPruefen, saveFile, lnRepository.einreichen l.108, puis lnAnfrageGlockeNachUpload qui fait tomber la cloche « bitte hochladen ») et entfernen avec motif (l.125) ; useLnManagement lit verlauf, fuelreq, rechnungzuordnung, tankbelegzuordnung, lnanfrage, finanzen, erloeszuordnung (l.165-177) ; melde() envoie une cloche (l.155) ; setHaken/hakenZurueck écrivent le plan via updateWeek (week.blocks[bi].days[d].ln/re) ; notifySakra = cloche ln_akzeptiert à ma:<id> ; baueMitteilungen construit des Mitteilungen topic ln aux Sakras de l'équipe."
+     "Imports (dont maByName de src/lib/lohn.js, non ouvert — paie) ; useMaLnOffen et useSakraLn lisent state:ln (lnRepository.list l.52, l.61) ; einreichen du Mitarbeiter (nurPdfPruefen, saveFile, lnRepository.einreichen l.108, puis lnAnfrageGlockeNachUpload qui fait tomber la cloche « bitte hochladen ») et entfernen avec motif (l.125) ; useLnManagement lit verlauf, fuelreq, rechnungzuordnung, tankbelegzuordnung, lnanfrage, finanzen, erloeszuordnung (l.165-177) ; melde() envoie une cloche (l.155) ; setHaken/hakenZurueck écrivent le plan via updateWeek (week.blocks[bi].days[d].ln/re) ; notifySakra = cloche ln_akzeptiert à ma:<id> ; baueMitteilungen construit des Mitteilungen topic ln aux Sakras de l'équipe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -337,12 +337,12 @@
    ]
   },
   "src/modules/ln/lnProjektPostfach.js": {
-   "lignes": 136,
+   "lignes": 137,
    "tranches": [
     [
      1,
-     136,
-     "LN de projets Büro à part (même clé) : projektKaesten (Kästen appartenant à un projet Büro via gehoertZuProjekt), istProjektLn, projektTeilen (lecture sans eux + comptes refaits ; abschlussDeck garde tout), PROJEKT_ZUSTAND (vorbereitet → buero → freigegeben → versendet → unterschrieben → akzeptiert) et projektZustand, projektGruppen par projet et KW. Lu, jamais écrit : une machine d'états lisible par le jumeau (unterschrieben = à prüfen)."
+     137,
+     "LN de projets Büro à part (même clé) : projektKaesten (Kästen appartenant à un projet Büro via gehoertZuProjekt), istProjektLn, projektTeilen (lecture sans eux + comptes refaits ; abschlussDeck garde tout), PROJEKT_ZUSTAND (vorbereitet → buero → freigegeben → versendet → unterschrieben → akzeptiert) et projektZustand, projektGruppen par projet et KW. Lu, jamais écrit : une machine d'états lisible par le jumeau (unterschrieben = à prüfen). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -397,7 +397,7 @@
    ]
   },
   "src/modules/ln/logic.js": {
-   "lignes": 677,
+   "lignes": 688,
    "tranches": [
     [
      1,
@@ -411,8 +411,8 @@
     ],
     [
      601,
-     677,
-     "Fin de lnNichtMoeglich (horizon 7 jours, instant ab où le LN devient possible), lnNaechsterWechsel (prochain recalcul), lnBilanz (offen = angefordert + abgelehnt), lnOffenFuerMa (un seul compte des LN manquants pour Heute et Anträge), lnTagAkzeptiertGedeckt (couverture d'un jour par un LN accepté d'un autre jour de la box, lu par la clôture sous ln:vorbereitet_nur_auf_wunsch). Aucune écriture, aucun signal."
+     688,
+     "Fin de lnNichtMoeglich (horizon 7 jours, instant ab où le LN devient possible), lnNaechsterWechsel (prochain recalcul), lnBilanz (offen = angefordert + abgelehnt), lnOffenFuerMa (un seul compte des LN manquants pour Heute et Anträge), lnTagAkzeptiertGedeckt (couverture d'un jour par un LN accepté d'un autre jour de la box, lu par la clôture sous ln:vorbereitet_nur_auf_wunsch). Aucune écriture, aucun signal. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -432,7 +432,7 @@
     [
      1,
      300,
-     "Logique pure du LN-Management (imports statusWirkung/isSakraFn/maByName de src/lib/lohn.js et weekEinsaetze de src/lib/woche.js : paie, non ouverts) : ABLEHNUNG_GRUENDE (7 motifs) et grundLabel, parseAnsprechpartner, rangOf, lnManagementListe (un jour par Baustellen-Tag : rec propre ou couvrant, box confirmée plus récente que le rec l'emporte sauf refus, LN dérivé du plan 516, verdachtFalschZugeordnet si la Baustelle du rec diffère, needsLn/needsRe, nachweisPflichtig = tout sauf Storniert), dateienVonEintrag, ungeleseneDateien (décider exige d'avoir ouvert toutes les pièces)."
+     "Logique pure du LN-Management (imports statusWirkung/isSakraFn/maByName de src/lib/lohn.js et weekEinsaetze de src/lib/woche.js : paie, non ouverts) : ABLEHNUNG_GRUENDE (7 motifs) et grundLabel, parseAnsprechpartner, rangOf, lnManagementListe (un jour par Baustellen-Tag : rec propre ou couvrant, box confirmée plus récente que le rec l'emporte sauf refus, LN dérivé du plan 516, verdachtFalschZugeordnet si la Baustelle du rec diffère, needsLn/needsRe, nachweisPflichtig = tout sauf Storniert), dateienVonEintrag, ungeleseneDateien (décider exige d'avoir ouvert toutes les pièces). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -537,7 +537,7 @@
      "cible": "dispo:lnb ln-eingereicht:<key> (src/modules/ln/repository.js:401)"
     }
    ],
-   "ecran": "SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:37 (useSakraLn)",
+   "ecran": "SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:40 (useSakraLn)",
    "bouton": "« Hochladen » (PDF/Foto)",
    "declencheur": "clic",
    "profil": "mitarbeiter",
@@ -605,7 +605,7 @@
      "cible": "state:ln rec retiré via lnRepository.entfernen (lot ln3), cloche ln-eingereicht retirée (repository.js:353)"
     }
    ],
-   "ecran": "SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:37",
+   "ecran": "SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:40",
    "bouton": "« Entfernen » + Grund",
    "declencheur": "clic",
    "profil": "mitarbeiter",
@@ -1173,7 +1173,7 @@
    "stufen": {
     "1": {
      "tut": "lnb accepte le Vorschlag ; cloche « abrechenbar » (sous clé)",
-     "pfad": "src/modules/ln/abrechenbarGlocke.js:43"
+     "pfad": "src/modules/ln/abrechenbarGlocke.js:46"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -1992,7 +1992,7 @@
    "ereignis": {
     "art": "db",
     "was": "LN accepté sans Rechnungsnummer (cloche abrechenbar)",
-    "erkannt": "src/modules/ln/abrechenbarGlocke.js:43 (sous clé)",
+    "erkannt": "src/modules/ln/abrechenbarGlocke.js:46 (sous clé)",
     "brancher": "—"
    },
    "signal_aus": "Verlauf re_gesetzt + cloche abrechenbar retirée",
