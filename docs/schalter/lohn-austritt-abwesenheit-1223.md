@@ -2,7 +2,9 @@
 
 **Position par défaut : AUS.** Clé CLIENT seule (aucune migration). Seul le texte `"an"` allume.
 
-> **NE PAS ALLUMER** avant la relecture de RECETTE sur le nouveau sha (23.12.2026). Le premier état (3ac2557ec0e) payait à tort un Krank des quatre premières semaines : le registre gardait l'entrée, mais `ausgeschiedenerStamm` et `lohnStamm` ne la rendaient pas (640 € de trop dans l'exemple de RECETTE). Corrigé depuis, banc ④.
+> Relu par RECETTE sur 0f0be5e8904 : bon. Le Chef décide de l'allumage. Le premier état (3ac2557ec0e) payait à tort un Krank des quatre premières semaines : le registre gardait l'entrée, mais `ausgeschiedenerStamm` et `lohnStamm` ne la rendaient pas (640 € de trop dans l'exemple de RECETTE). Corrigé depuis, banc ④.
+
+> **S'allume ENSEMBLE avec `lohn:nach_austritt_unbezahlt_1223`, jamais celle-ci seule** (RECETTE, 23.12.2026).
 
 ## Pour le Chef
 Une personne dont on retire la fiche garde l'Urlaub, le Krank et le Feiertag payés de son dernier mois ; et si la fiche est retirée après la fin du mois, les heures mises au compte AZK ne sont plus payées deux fois.
