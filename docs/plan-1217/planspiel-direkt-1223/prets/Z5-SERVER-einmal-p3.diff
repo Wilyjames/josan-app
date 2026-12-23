@@ -20,7 +20,7 @@
  });
  const EFFEKT = Object.freeze({ 2: "vorschlag", 3: "wartet_ja", 4: "einspruch_frist" });
  const flach = (o) => (o && typeof o === "object" && !Array.isArray(o)
-@@ -77,18 +79,28 @@
+@@ -77,18 +79,30 @@
    return { ...o, stufe5 };
  }
  
@@ -37,13 +37,15 @@
 -  if (g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3 : l'ordre reste « faellig » pour une session qui a le droit
 -  if (g.reservieren) { const v = typeof porten.reservieren === "function" ? await porten.reservieren({ p_id: auftrag.id }) : null; if (!v || v.fehler) return { lief: false, grund: "vergeben", code: v ? v.code : "" }; }   // P3 : deux postes ouverts → un seul exécute ; migration absente → rien
 +  if (g && g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3 : l'ordre reste « faellig » pour une session qui a le droit ; AVANT de réserver
-+  const res = einmalAn() && typeof porten.reservieren === "function" ? await porten.reservieren({ p_id: auftrag.id }) : null;
++  const pflicht = !!(g && g.reservieren);   // P3 : ce geste ne s'exécute JAMAIS sans réservation, même clé éteinte
++  const res = (pflicht || einmalAn()) && typeof porten.reservieren === "function" ? await porten.reservieren({ p_id: auftrag.id }) : null;
 +  if (res && res.fehler && !OHNE_MIGRATION.includes(res.code)) return { lief: false, grund: "server", code: res.code };
 +  if (res && !res.fehler && !res.reserviert) return { lief: false, grund: res.grund };
 +  const marke = res && !res.fehler ? res.marke : null;
++  if (pflicht && !marke) return { lief: false, grund: "vergeben", code: res ? res.code : "" };   // migration absente : l'ordre reste « faellig »
 +  const melden = (p_ok, p_ergebnis) => (marke ? porten.abschliessen({ p_id: auftrag.id, p_marke: marke, p_ok, p_ergebnis }) : porten.erledigt({ p_id: auftrag.id, p_ok, p_ergebnis }));
-+  // un appareil l'avait pris et n'a rien dit : il a peut-être déjà écrit. Pas une seconde fois tout seul : une personne regarde.
-+  if (marke && res.wiederholt) { await melden(false, { fehler: "unklar" }); return { lief: false, grund: "unklar" }; }
++  // un appareil l'avait pris et n'a rien dit : il a peut-être déjà écrit. Pas une seconde fois tout seul : une personne regarde. `wiederholbar` : le geste supporte d'être répété.
++  if (marke && res.wiederholt && !(g && g.wiederholbar)) { await melden(false, { fehler: "unklar" }); return { lief: false, grund: "unklar" }; }
 +  if (!g || !g.ausfuehren) { await melden(false, { fehler: "ohne_ausfuehrer" }); return { lief: false, grund: "ohne_ausfuehrer" }; }
    let ergebnis;
    try { ergebnis = await alsZwilling(() => g.ausfuehren(auftrag.entwurf || {}, ctx)); }   // LOT 56 : ce que fait le Zwilling ne repasse pas par le pont
@@ -54,7 +56,7 @@
    if (r && !r.fehler) endeMelden(auftrag, porten);   // V7 : clé vernetzung:ereignis_1217 AUS → rien
    return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
  }
-@@ -163,6 +175,6 @@
+@@ -163,6 +177,6 @@
    const l = await porten.lesen({ p_status: ["faellig"] });
    if (!Array.isArray(l)) return { gelesen: 0, ausgefuehrt: 0, fehler: 0 };
    let ok = 0; let ko = 0;

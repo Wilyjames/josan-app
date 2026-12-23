@@ -1,3 +1,31 @@
+PRÊT · socle 6b · c4/zwilling-neu-socle-1223 @ f93accf3e61 · contient h96d @ 3ad4ba9ac80 · clé éteinte
+Et un correctif à part, à poser APRÈS la branche de C2-PLAN-BILD (c2/direkt-oeffnen-1223) : `prets/Z0-eingang-worker.patch`.
+
+**Pas recalculé pour rien** (`kern/faelle.js`)
+- Tous les écrans ouverts partagent un seul calcul par compte et profil.
+- Un résultat entier de moins de 5 minutes, sans changement signalé : montré tel quel, aucun calcul. Écran caché, ou personne ne regarde : le changement est noté, rien n'est calculé.
+- Quitter l'écran et revenir : résultat complet en 0,2 à 0,3 s, aucun blocage de plus de 200 ms (vu dans l'app construite, trois profils).
+- Limite : pour un résultat gardé au serveur, un changement arrivé AVANT l'ouverture n'est pas signalé. Il peut donc rester jusqu'à 5 minutes, avec son heure affichée.
+- Un autre compte se connecte pendant le calcul : rien n'est montré ni rangé.
+
+**Rangement de Z5 essayé dans l'app montée** (c4/zwilling-neu-server-1223 @ 3d36f8139eb réuni avec le socle, clé allumée au banc seulement, monde inventé) : Einsatzleitung, première ouverture 7,6 s et 56 demandes ; nouvelle session ensuite : tout est là en 0,5 s, 1 demande, aucun calcul. Un autre compte (Fuhrpark) ne reçoit pas ce résultat et calcule le sien. **À poser ensemble** : la migration 20261223207000 de Z5 avant d'allumer la clé.
+**Couleurs** : quatre teintes claires un peu plus foncées (demande de CSS-SOCLE), contraste 4,6 au moins sur leur propre teinte.
+
+**« Wird geladen … »** : `liste.laedt` donne ce qui est encore en route. À passer à la carte : `<ZnUngelesen nichtGelesen={l.nichtGelesen} laedt={l.laedt} />`. Sans `laedt`, rien ne change pour l'écran.
+
+**Blocages** (`eingang` et `faelle_a` en morceaux ; 360, processeur ×4, 3 essais ; la machine varie beaucoup d'un essai à l'autre)
+| | h96d, 1 essai | socle 6 | avec le Worker de C2 et mon correctif |
+|---|---|---|---|
+| recherche dans `eingang` | 499 à 666 ms | 346 à 654 ms | hors de l'écran |
+| plus long bloc de `faelle_a` | 487 à 490 ms | 210 à 234 ms | 270 à 330 ms d'ordinaire, une fois 657 |
+**PAS TENU : 200 ms.** Un appel du moteur dans `faelle_a` ne se coupe pas de l'extérieur : il faut le moteur entier dans le Worker (étape 2 de C2). D'autres blocs, 200 à 370 ms, viennent de l'ancienne page qui se redessine quand `appstand` dépose l'état.
+**PAS TENU : une lecture par écran.** Un premier calcul fait encore 54 à 89 demandes ; un retour dans les 5 minutes, aucun calcul.
+
+**Même résultat** : `faelle_a` et `eingang` de h96d contre les découpés, 20 cas, égaux au caractère (avant la dernière coupe de `faelle_a`) ; après elle, et avec le Worker : FAELLE et DRAN de deux profils dans l'app, égaux hors heures posées par le banc.
+**Tests** : kern et planspielFassung 979/979 en UTC. Suite complète : en cours sur e96d44d20c4 (seules les quatre couleurs ont changé depuis).
+
+---
+
 PRÊT · socle 5 · c4/zwilling-neu-socle-1223 @ 5671be67b37 · retours de S5, Z1 et Z2 · clé éteinte
 
 **Changé** : les « Später » se lisent là où le Kompass les garde (par compte si `smart.auftragsbuch_server` est allumé) et la liste se refait quand ils arrivent ; dix événements du serveur ont leurs mots (« Schicht ohne Besetzung », panne, Sperrpause…), et une Schicht vide passe devant une signature à heure égale ; « Bis » et « pourquoi toi » sur deux lignes ; `onClick` écrit sur le bouton (garde audit-gesten vert).

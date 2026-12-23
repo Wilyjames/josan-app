@@ -2,7 +2,7 @@
 
 **PRÊT, lot 1** · c4/zwilling-neu-server-1223 @ d9e0bf87425 · base reprise/c2-h96-tete-1223 @ c8df5beecde · clé `zwilling:nach_planspiel_1223` (AUS : 55000, l'app d'hier) · **rien n'est posé, COORD2 seul pose** · mesuré seulement sur la base inventée, pas sur la vraie.
 
-**PRÊT, lots 2 et 3** · @ a4702cc0d5d, base 3ad4ba9ac80 (réservation d'un ordre, Stopp du Netz, « für dich », FAELLE et DRAN par compte, `pult`, le signal en direct) : tout est dans `prets/Z5-SERVER.md`, avec l'appel exact pour COORD2.
+**PRÊT, lots 2 à 6** · @ 79e65420632, base 3ad4ba9ac80 (réservation d'un ordre, Stopp du Netz, « für dich », FAELLE et DRAN par compte, `pult`, le signal en direct) : tout est dans `prets/Z5-SERVER.md`, avec l'appel exact pour COORD2.
 
 ## Pour Z1 à Z4 : comment lire
 ```js
@@ -66,6 +66,8 @@ Refaire : `scripts/zwilling-neu-1223/lese-spur.mjs` (requêtes), `messen.mjs` (d
 - Deux bancs voisins complétés : `ausfuehrer-v5` (mon inverse passe avant le sien) et `netz-steuerung-1201` (la ligne du Stopp est connue, le reste du corps reste comparé).
 - Rouges aussi sur la base, pas à moi : garde-ausfuehrung-ma, reseau-n1-eine-hand ③, ja-veraltet-1220, wirkung-paie, netz-echt-schutz (C), netz-motor-2 ⓪, netz-motor-3 ⓪, mehrere-auftraege-1220, netz-echt-alles ⑩.
 - Lot 3, 46 bancs des tables qui sonnent maintenant : aucun rouge dû à mon lot ; 13 essais y sont rouges, les mêmes que sur 3ad4ba9ac80 sans lui.
+- Lot 4 (210000, pour Z4) : `ablaeufe` passe de 157 à 309 ms au grand volume, dont 110 pour `netz_dossier_profil_lesen`, que l'écran demandait à part ; le banc des écrans est à 8/8, UTC et Berlin.
+- Lots 5 et 6 : ordre « unklar » (211000) et la Lage (212000). `zwilling-einmal-1223` 9/9, banc des écrans 9/9, en UTC et à Berlin.
 - **Pas essayé** : la vraie base, staging, le vrai canal en direct, le diff d'`ausfuehren.js` dans l'app montée.
 
 ## Reste

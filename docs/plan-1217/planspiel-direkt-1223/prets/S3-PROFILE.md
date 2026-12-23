@@ -36,3 +36,16 @@
 - Vitesse, processeur ×4, 360 : Einsatzleitung, carte à l'écran en 1,3 s ; direction, 2,7 s. Blocs de plus de 200 ms : oui, jusqu'à 773 ms avec la clé et 808 ms sans elle pour l'Einsatzleitung. Ils étaient déjà là ; la limite de 200 ms n'est pas tenue par la page. Direction sans la clé : pas mesurée, le navigateur s'est fermé.
 - Pas essayé : mise à jour en direct pendant qu'une autre personne agit ; mode sombre dans l'app montée (les cartes seules : oui).
 - En cours : la grande série voisine (1 075 fichiers), relancée seule sur c59d7ea2cd2. Les passages d'avant ont été arrêtés : trop de choses à la fois, la mémoire a manqué.
+
+## Lots 4 et 5 · 23.12.2026
+- Même branche @ c677b247437, **la seule à prendre**. Même clé, éteinte. Aucune migration.
+- Lot 4 : le soir, Material, Fuhrpark et Kraftstoff voient ce qui a été fait aujourd'hui dans leur écran, en nombres. Verwaltung : combien de Schichten déjà planifiées tombent après une pièce qui expire. La base inventée n'a ni l'un ni l'autre : ces textes sont vus aux essais, pas dans l'app montée.
+- Lot 5 : **régression des lots 1 à 4, active même clé éteinte, corrigée** : mes six lectures dans un seul fichier faisaient relire plus d'écrans à chaque changement en direct. Une lecture par fichier (`profil/lesen/`) ; `echtzeitKarte.js` est de nouveau celle de la base, à l'octet.
+- `LageMitarbeiter.jsx` est revenu à la base (deux bancs lisaient sa ligne). La carte vit dans `MaHeuteTor`.
+- **Grande série voisine sur le lot 3 (c59d7ea2cd2), complète : 10 937 verts, 14 rouges dans 8 fichiers.** Tri, chaque fichier rejoué à part sur mon code et, sauf mention, sur la base :
+  - de moi, corrigés : `push-einladung`, `d5-push-einladung`, `lesungen-gebuendelt` ;
+  - déjà rouges sur la base : les deux `p057-lohn-kommunikation` (bandeau push) ;
+  - verts rejoués à part, des deux côtés : `d1-premium-1213` (limite de 20 s), `lage-schnell4-1221-chromium` (page tombée), `e2-stammdaten-gleiches-dom` (6 rouges dans la série, cause non trouvée).
+- La même série tourne de nouveau sur c677b247437.
+- App montée, 360, soir, sombre (thème de l'app) : dix profils, rien ne déborde.
+- La page de la Lage est maintenant celle de S5 (`c4/smart-josan-lage-1223`) : « Dein Tag » y vient sous la liste commune. La question de la place chez la direction (lot 3) se juge dans sa page.

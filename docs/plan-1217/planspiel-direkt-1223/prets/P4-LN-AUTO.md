@@ -2,7 +2,7 @@
 
 **ORDRE DE POSE : P5-MAIL-LN lot 1 (migration `20261223440000`, Edge `ln-mail`, app) AVANT le lot 1 d'ici.** Le lot 1 rend la libération possible à nouveau. Avec l'ancienne Edge, un LN libéré dans un projet bien réglé partirait seul au prochain Termin (lundi 28.12., 08:00 par défaut).
 
-## Lot 1 · un LN Büro peut de nouveau être signé puis libéré · 22af77487d9 · PRÊT
+## Lot 1 · un LN Büro peut de nouveau être signé puis libéré · 22af77487d9 · à prendre AVEC le lot 5, jamais seul
 **Pourquoi rien n'arrivait à « freigegeben », prouvé sur la base inventée :**
 1. Signer (LN-Management) était refusé tant qu'une Pflichtangabe est ouverte et que le LN n'est pas libéré ; libérer était refusé tant que le bureau n'a pas signé. Aucun des deux gestes ne pouvait être le premier.
 2. Depuis l'écran du document, libérer était refusé s'il n'y a pas de Sakra au plan, alors qu'un LN Büro n'a pas de signature de Sakra : le Bauüberwacher signe le PDF reçu par e-mail.
@@ -59,3 +59,14 @@ Images avant et après : `compte4/captures/p4-ln-auto/`.
 - Signature et libération : montrées en 1440 seulement. En 390, le volet d'aperçu couvre les boutons (voir l'inventaire).
 
 **Tests du lot 4 et de 2ea982e72fd :** `src/modules/ln` et tous les lecteurs du Postfach, 2 094 tests, UTC : 1 rouge, corrigé et rejoué vert avec ses voisins (37, UTC et Berlin). Projekte, chaîne et feuilles 1 196 verts, UTC. 28 fichiers de gardes : verts, sauf `lauf4/liens.test.js`, rouge parce que son registre généré est en retard sur cinq fichiers que je n'ai pas touchés (planFolger, leseMerk1223, trois de planspielFassung/direkt). **Pas joués :** suite entière, bancs PGlite.
+
+## Lot 5 · les deux points de COORD4 · b797267b28a · PRÊT
+Il remplace la règle du lot 1 : prendre la tête de la branche, pas 22af77487d9 seul.
+1. **Sakra** n'est plus une Pflichtangabe d'un LN Büro et n'est plus écrite comme manquante. La fiche n'est pas réécrite, elle est lue autrement ; un LN ordinaire garde sa règle.
+2. **Tout autre trou** ferme la signature du bureau. La personne le remplit, ou le confirme un par un avec sa raison (« Offen lassen und bestätigen »). Son nom et sa raison sont écrits au Verlauf. C'est la quittance qui existait déjà, montrée sur l'écran du document.
+3. **Avant de libérer** (document et Postfach), la boîte dit le numéro et la période, les destinataires, le prochain Termin, et si le LN partira sans autre question. « Abbrechen » n'écrit rien. Réglages illisibles : c'est dit. Avec P5 posé, elle dit que rien ne part avant le Ja dans « LN-Versand ».
+- Sans clé, sans migration, aucune donnée touchée.
+- **Vu dans l'app montée, en 1440 et en 390** : trou confirmé, signature, « Nein » puis « Ja », tout est en base. Images `5-…` dans `compte4/captures/p4-ln-auto/`.
+- **Tests :** nouveaux bancs verts, UTC et Berlin. Voisins sur l'état final : 162 fichiers, 2 631 tests verts, UTC. **Pas joués :** suite entière, bancs PGlite, assemblage avec la branche de P5.
+- **Reste :** le chiffre du menu « Postfach » est compté par le serveur, qui compte encore Sakra pour un LN Büro. Il faudrait une migration ; pas écrite.
+- La boîte ne s'ouvre pas quand le Zwilling libère un LN : là, c'est le « Ja » du Zwilling qui vaut.
