@@ -1,0 +1,21 @@
+// MA-TELEFON 23.12.2026 — après une coupure, l'écran relit ce qui a changé (clé netz:wieder_lesen_1223, AUS).
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { netzWiederLesen } from "../netzWiederLesen.js";
+
+const fenster = () => { const h = new Set(); return { addEventListener: (n, f) => n === "online" && h.add(f), removeEventListener: (n, f) => h.delete(f), online: () => [...h].forEach((f) => f()), n: () => h.size }; };
+beforeEach(() => vi.useFakeTimers()); afterEach(() => vi.useRealTimers());
+const auf = (o = {}) => { const f = fenster(), tick = vi.fn(async () => ({})); let z = { status: "SUBSCRIBED", seit: "t1" }; const ab = netzWiederLesen(tick, { fenster: f, an: () => true, zufall: () => 1, kanal: () => z, ...o }); return { f, tick, ab, kanal: (n) => { z = n; } }; };
+
+describe("Retour du réseau", () => {
+  it("① clé AUS : aucune lecture de plus", async () => { const s = auf({ an: () => false }); s.f.online(); s.kanal({ status: "SUBSCRIBED", seit: "t2" }); await vi.advanceTimersByTimeAsync(60000); expect(s.tick).not.toHaveBeenCalled(); s.ab(); });
+  it("② `online` : un seul tour en moins de 3,1 s, même si l'événement vient trois fois", async () => { const s = auf(); s.f.online(); s.f.online(); s.f.online(); await vi.advanceTimersByTimeAsync(3100); expect(s.tick).toHaveBeenCalledTimes(1); expect(s.tick).toHaveBeenCalledWith({ sichtbar: true }); await vi.advanceTimersByTimeAsync(60000); expect(s.tick).toHaveBeenCalledTimes(1); s.ab(); });
+  it("③ le canal revenu d'un trou relit ; le premier abonnement et un canal resté mort, non", async () => {
+    const s = auf(); await vi.advanceTimersByTimeAsync(20000); expect(s.tick).not.toHaveBeenCalled();
+    s.kanal({ status: "CHANNEL_ERROR", seit: "t2" }); await vi.advanceTimersByTimeAsync(20000); expect(s.tick).not.toHaveBeenCalled();
+    s.kanal({ status: "SUBSCRIBED", seit: "t3" }); await vi.advanceTimersByTimeAsync(9000); expect(s.tick).toHaveBeenCalledTimes(1); s.ab();
+  });
+  it("④ débranché : plus rien ; un tour qui tombe ne casse rien", async () => { const s = auf(); s.f.online(); s.ab(); await vi.advanceTimersByTimeAsync(60000); expect(s.tick).not.toHaveBeenCalled(); expect(s.f.n()).toBe(0);
+    const f = fenster(), ab = netzWiederLesen(async () => { throw new Error("weg"); }, { fenster: f, an: () => true, kanal: () => null }); f.online(); await vi.advanceTimersByTimeAsync(4000); ab(); });
+  it("⑤ App.jsx le branche sur le tour des versions et le débranche", () => { const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8"); expect(app).toContain("const abNetz=netzWiederLesen(toutTick);"); expect(app).toContain("abNetz();"); });
+});
