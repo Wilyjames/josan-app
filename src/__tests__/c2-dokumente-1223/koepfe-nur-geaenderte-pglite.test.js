@@ -1,5 +1,5 @@
 // C2-VITESSE-SERVEUR (23.12.2026) — 20261223646000 : seules les fiches changées refont leur en-tête. LES LIGNES, LE STAND ET LA TRACE DES RETRAITS SONT LES MÊMES.
-//  La même suite d.écritures est jouée deux fois depuis la même base,
+//  La même suite d’écritures est jouée deux fois depuis la même base,
 //  avec la fonction d'hier puis avec celle du jour, et tout est comparé après CHAQUE écriture. Fiches ajoutées, retirées, changées, mélangées ;
 //  id absent, nombre, en double ; liste vide, pas une liste, illisible, nulle ; version sans changement de texte. DONNÉES INVENTÉES.
 import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";
