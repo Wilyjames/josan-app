@@ -23,7 +23,7 @@ const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);
 const BASIS = lies("supabase/migrations/20261208021500_zwilling_mein_profil_schritte.sql");
 const sub = (k) => KONTEN[k].sub;
-const ohneMZF = (s) => s.split("\n").filter((l) => !l.includes("-- lot MZF")).join("\n");
+const ohneMZF = (s) => s.split("\n").filter((l) => !l.includes("-- lot MZF") && !l.includes("-- Z5 1223")).join("\n");
 const prosrc = (text, fn) => { const i = text.indexOf(`create or replace function public.${fn}(`); const a = text.indexOf("as $$", i) + 5; return text.slice(a, text.indexOf("\n$$;", a) + 1); };
 const FN = "tagesbericht_mein_zwilling_profil_schritte";
 const KOERPER = `select prosrc r from pg_proc where oid = 'public.${FN}(uuid,text[])'::regprocedure`;
@@ -95,6 +95,7 @@ describe("② clé AUS = la réponse d'avant", () => {
       expect(ids(mit[val].st), String(val)).toEqual(["folge_1", "folge_2", "folge_3:teil_1", "folge_3:teil_2"]);
     }
     await H.ohne(CLE);
+    await W.exec(lies("supabase/rollback/20261223200000_zwilling_schirm_socle_inverse.sql"));   // Z5 1223 : le lot suivant se retire d'abord (il ajoute une ligne à ce corps)
     await W.exec(INV);   // le corps de 20261208021500
     expect((await H.eins(KOERPER)).r).toBe(prosrc(BASIS, FN));
     const vorher = { st: await H.als("statistiker", LESEN), fp: await H.als("fuhrpark", LESEN) };
