@@ -51,7 +51,7 @@ const haltVon = { bestaetigen: "schicht", unterschreiben: "dokumente", nachweise
 /**
  * @param aufgaben  la liste de Heute [{ id, g, verb, zahl, sub, due, tuer }] ; null = pas lue
  * @param faeden    les fils ouverts qui l'attendent, lui ; `oeffnen(ziel)` ouvre l'écran d'un fil
- * @param glieder   les maillons de maKette ; `tueren` { chat, profil }
+ * @param glieder   les maillons de maKette ; `tueren` { chat, profil, schicht }
  * @param weg       { verb, sub, halt, tuer } : l'action du chemin, seulement si personne d'autre ne porte son sujet
  * @param offen     les sources pas encore lues, en mots ; `laedt` : une lecture court encore
  * @returns { zeilen, anzahl, naechste, bereit, nichtGelesen } — zeilen dans l'ordre où l'on agit
@@ -73,7 +73,7 @@ export function beiDirRechnen({ aufgaben = null, gelesen = true, faeden = [], gl
   for (const [t, l] of gruppen) {
     const w = WORT[t] || [l[0].titel, l[0].titel, 1], f0 = l[0], ziel = f0.geste && f0.geste.ziel;
     da.add(t);
-    hinten.push({ id: `faden-${t}`, g: w[2], verb: l.length > 1 ? w[1] : w[0], zahl: l.length > 1 ? l.length : null, sub: f0.detail || "", due: "offen", tuer: ziel && oeffnen ? () => oeffnen(ziel) : null });
+    hinten.push({ id: `faden-${t}`, g: w[2], verb: l.length > 1 ? w[1] : w[0], zahl: l.length > 1 ? l.length : null, sub: f0.detail || "", due: "offen", tuer: ziel && ziel.schicht && tueren.schicht ? () => tueren.schicht(ziel.schicht) : ziel && oeffnen ? () => oeffnen(ziel) : null });
   }
   if (weg && weg.verb && !da.has(themaWeg(weg))) hinten.push({ id: `weg-${themaWeg(weg)}`, g: 1, verb: weg.verb, sub: weg.sub || "", due: "offen", tuer: weg.tuer || null, halt: weg.halt });
   const alle = [...vorn, ...mitte, ...hinten], zeilen = [0, 1, 2].flatMap((g) => alle.filter((z) => (z.g ?? 1) === g));

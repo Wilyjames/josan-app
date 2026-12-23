@@ -48,7 +48,7 @@ export function modell(opt = {}) {
   objekte.sort((a, b) => FOLGE.indexOf(a.stufe) - FOLGE.indexOf(b.stufe) || nachDringlichkeit(a, b));
   const ohne = objekte.filter((o) => o.stufe === "ohne_sakra").length, offen = objekte.filter((o) => o.stufe === "nachweis"), ungelesen = offen.filter((o) => o.zustand === "ohne").length, n = offen.length - ungelesen;
   return modellBauen({ frage: FRAGE, ...bau, kw: K.g ? K.g.kw : null, objekte, nichtGelesen,
-    antwort: !lebt.length ? null : `${ohne ? `${zahlWort(ohne, "kommende Schicht", "kommende Schichten")} ohne Sakra` : "Jede kommende Schicht hat einen Sakra"}, ${n ? `${zahlWort(n, "Nachweis", "Nachweise")} offen` : ungelesen ? `Nachweise: ${NG}` : "kein Nachweis offen"}.`,
+    antwort: !lebt.length ? null : `${ohne ? `${zahlWort(ohne, "kommende Schicht", "kommende Schichten")} ohne Sakra` : "Jede kommende Schicht hat einen Sakra"}, ${n ? `${zahlWort(n, "Leistungsnachweis fehlt oder gilt", "Leistungsnachweise fehlen oder gelten")} nicht` : ungelesen ? `Nachweise: ${NG}` : "kein Leistungsnachweis fehlt"}.`,
     leer: lebt.length ? null : `Keine Schicht in der ${K.kwText}.` });
 }
 export default modell;

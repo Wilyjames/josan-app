@@ -14,8 +14,8 @@ import "./mein.css";
 const L = (x) => (Array.isArray(x) ? x : []), VORN = 5;
 /** Échap dans la petite feuille ne ferme qu'elle, pas la page derrière. */
 const nurDasBlatt = (x) => { if (x.key === "Escape" && x.target.closest && x.target.closest(".zn-blatt")) x.stopPropagation(); };
-/** Une ligne de Heute → une carte. « offen » n'apprend rien : il ne s'écrit pas. Le détail (`sub`) se lit dans la feuille, pas sur la ligne. */
-const karte = (z) => ({ id: z.id, was: `${z.zahl ? `${z.zahl} ` : ""}${tt(z.verb)}`, wo: null, wann: z.due && z.due !== "offen" ? tt(z.due) : null, seit: isoTag(z.seit) || null, folge: null, bis: null, warumDu: z.sub || "", nurBekannt: true, schwere: z.g === 0 ? "rot" : "orange", geste: z.knopf || (z.tuer ? "Jetzt erledigen" : "Auf „Heute“ ansehen"), ziel: z });
+/** Une ligne de Heute → une carte. « offen » n'apprend rien : le jour prend sa place, s'il est connu. Le détail (`sub`) se lit dans la feuille, pas sur la ligne. */
+const karte = (z) => { const tag = /^(\d\d\.\d\d\.)(?:\d{4})?(?: · |$)/.exec(z.sub || ""); return { id: z.id, was: `${z.zahl ? `${z.zahl} ` : ""}${tt(z.verb)}`, wo: null, wann: z.due && z.due !== "offen" ? tt(z.due) : tag ? tag[1] : null, seit: isoTag(z.seit) || null, folge: null, bis: null, warumDu: z.sub || "", nurBekannt: true, schwere: z.g === 0 ? "rot" : "orange", geste: z.knopf || (z.tuer ? "Jetzt erledigen" : "Auf „Heute“ ansehen"), ziel: z }; };
 
 /**
  * @param stand      { zeilen, bereit, nichtGelesen } de Heute ; null = Heute n'a pas encore calculé ; `zuLange` : toujours rien après 20 s, l'ancienne vue s'ouvre d'elle-même

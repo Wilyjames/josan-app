@@ -23,7 +23,7 @@ import { meinZwillingProfilLesen } from "../../zwillingRegler/q2/meinZwillingPro
 import { PLANSPIEL_LEITUNG } from "./schalter.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */
 import { ablaufGesten, ablaufRepository } from "../../tagesbericht/ablaufRepository.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import { RECHTE_1223 } from "../../planspielFassung/regeln/tiefe.js";
 import { ABLAEUFE_SCHLUESSEL } from "../lesen/ablaeufe.js";
 import { LESER_PLUS, readFromKarte } from "./quellenLeser.js"; import { haltendeLeser } from "./plan1222/quellen/halten.js"; import { warumNull } from "./plan1222/quellen/warum.js";   // C2-PLAN-QUELLEN 1222 (fix:planspiel_quellen_halten_1222, AUS : chaque lecture telle quelle)
 
@@ -82,7 +82,8 @@ export function rechteAus(quellen = {}, profil = null) {
     reglerRegeln: !!(q.regler && q.regler.darf_regeln === true),
     selbstDarf: !!(q.selbst && q.selbst.darf === true),
     autonomieDarf: !!(q.autonomie && q.autonomie.darf_autonomie === true),   // zwilling_autonomie_lesen : Geschäftsführung seule
-    netzLeitung: rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG),
+    netzLeitung: rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) && !(schalterAn(RECHTE_1223) && !(q.soll && q.soll.darf_regeln === true)),   // RECHTE-1223 : le réseau est « tief », comme le Soll
+    ...(schalterAn(RECHTE_1223) ? { serverUrteil1223: true } : {}),
   };
 }
 
