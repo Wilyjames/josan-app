@@ -22,7 +22,7 @@ Une branche peut être « réunie » et ses lignes effacées quand même. `inven
 | Branche | sha | Ce qu'elle apporte | Proposition |
 |---|---|---|---|
 | `c4/app-start-lesen-1223` | 262b53c7361 | ouverture : une même lecture ne part qu'une fois ; clé `perf:start_lesen_1223`, éteinte (Z5-START-LESEN) | Z2, avec la tête de Z4 (`ficheLauf` vient de Z4) |
-| `c4/ma-geht-1223` | fd09ca11cf9 | un Mitarbeiter qui part : ses Schichten ne restent plus à son nom sans qu'on le sache (Z5-MA-GEHT) | Z2, dans app-gesamt |
+| `c4/ma-geht-suite-1223` (fd09ca11cf9 et neuer-ma sont déjà dans app-gesamt) | 983aae57d0f | un Mitarbeiter qui part : ses Schichten ne restent plus à son nom sans qu'on le sache (Z5-MA-GEHT) | Z2, dans app-gesamt |
 | `c4/neuer-ma-1223` | 0d54ec56111 | un nouveau Mitarbeiter, de l'invitation à sa première Schicht (Z5-NEUER-MA) | Z2, dans app-gesamt |
 
 ## Au travail, ou avancé après sa réunion : à réunir (de nouveau) avec ce sha : 24
