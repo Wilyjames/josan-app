@@ -1016,7 +1016,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast, drole = "" }) {   // REV-F
               <td className="fns" data-l={tt("Gültig bis")}>{f?.gueltigBis ? fuehrerscheinDatumLabel(f.gueltigBis) : "—"}</td>
               <td data-l={tt("Status")}><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
               <td data-l={tt("Privatauto")} title={tt("Eigenes Auto des Mitarbeiters — nicht das zugeordnete Firmenfahrzeug")}>{f?.privatAuto ? <span className="kf-chip gruen">{fzI("🚙")}{tt("privat")}</span> : <span className="fns">—</span>}</td>
-              <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={() => setEdit({ maId: m.id, nummer: f?.nummer || "", klasse: f?.klasse || "B", gueltigBis: f?.gueltigBis || "", privatAuto: !!f?.privatAuto })}>{fzI("✎", { allein: true })}</button></td>
+              <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" aria-label={`${tt("Führerschein bearbeiten")}: ${m.name || ""}`} title={tt("Führerschein bearbeiten")} onClick={() => setEdit({ maId: m.id, nummer: f?.nummer || "", klasse: f?.klasse || "B", gueltigBis: f?.gueltigBis || "", privatAuto: !!f?.privatAuto })}>{fzI("✎", { allein: true })}</button></td>
             </tr>);
           })}</tbody></table></div>
       </div>
@@ -1188,7 +1188,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
                   {/* n°406 : montrer le document est une LECTURE ; le
                       supprimer, juste à côté, reste une écriture gardée. */}
                   <LeseKnopf className="linkbtn no-print" onClick={() => oeffnen(d)}>{fzI("👁")}{tt("Öffnen")}</LeseKnopf>
-                  <button className="linkbtn no-print" data-anker="fuhrpark-postfach-loeschen" data-id={d.id} onClick={() => loeschen(d)}>{fzI("🗑", { allein: true })}</button>
+                  <button className="linkbtn no-print" data-anker="fuhrpark-postfach-loeschen" aria-label={tt("Löschen")} title={tt("Löschen")} data-id={d.id} onClick={() => loeschen(d)}>{fzI("🗑", { allein: true })}</button>
                 </div>
                 {d.wer && <div className="fns"><LinienIcon name="person" size={16} className="zeile-ic" /> {d.wer}</div>}
               </div>
@@ -1854,8 +1854,8 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" })
                   <span className="kf-chip grau">{fzI("📅")}{tagLbl(e.datum)}</span>
                   {e.kosten > 0 && <span className="kf-chip blau">{euro(e.kosten)}</span>}
                   {e.dateiId && <button className="linkbtn no-print" onClick={() => anhangOeffnen(e)}>{fzI("📎")}{tt("Anhang")}</button>}{e.fotoId && <button className="linkbtn no-print" data-anker="fuhrpark-panne-foto" onClick={() => ansicht.oeffnen(e.fotoId, `${tt("Foto der Panne")} · ${e.meldungVon || ""}`)}>{fzI("📷")}{tt("Foto")}</button>}{/* BA-05 terrain (12.11, geste 2) : la photo du MA */}
-                  <button className="linkbtn no-print" onClick={() => setForm({ ...e, kosten: e.kosten })}>{fzI("✎", { allein: true })}</button>
-                  <button className="linkbtn no-print" data-anker="fuhrpark.fuhrpark.ereignis-loeschen" onClick={() => loeschen(e)}>{fz4I("🗑", { allein: true })}</button>
+                  <button className="linkbtn no-print" aria-label={tt("Bearbeiten")} title={tt("Bearbeiten")} onClick={() => setForm({ ...e, kosten: e.kosten })}>{fzI("✎", { allein: true })}</button>
+                  <button className="linkbtn no-print" aria-label={tt("Löschen")} title={tt("Löschen")} data-anker="fuhrpark.fuhrpark.ereignis-loeschen" onClick={() => loeschen(e)}>{fz4I("🗑", { allein: true })}</button>
                 </div>
                 <div className="kf-item-g">{e.beschreibung}</div>{auditFix1208An() && (e.schadenArt || e.zeitpunkt || e.ort || e.spaetGrund) && <SchadenAngabenZeile e={e} />}{bgAn && <BussgeldZeileTeil e={e} fp={fp} toast={toast} akteur={akteur} />}
                 {/* Wortlaut 23.07 — cycle PANNE : MA meldet → Manager schätzt die
