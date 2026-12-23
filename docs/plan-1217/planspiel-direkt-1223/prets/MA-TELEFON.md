@@ -145,3 +145,12 @@ Aucune clé, aucune migration, rien posé.
 - **Après** : l'avis « nicht mehr planbar » passe devant, avec le nom du document, puis « Bitte lade das neue Dokument in deiner Personalakte hoch. ». Plusieurs bloquants : jusqu'à trois noms. Déplié, le bloquant est le premier. Seul, son avis dit aussi le geste.
 - **Au bureau** : même ordre, sans la phrase pour le Mitarbeiter.
 - **Preuve** : vraie cloche au banc, 360 px, deux avis inventés ; image avant et après `compte4/captures/ma-platz-1223/glocke-dokument-360.png`. 8 723 tests verts, 4 rouges, les mêmes sur la base. Pas joué : tests de navigateur et de base du dépôt, vrai téléphone.
+
+## h98 : trois restes de l'Einsatzleitung (23.12.2026, soir)
+
+`c4/h98-einsatz-reste-1223` @ cb1e4660b92, posé sur `c4/h98-konto-1223` @ 3e63cb19465 (déjà réuni). Ni clé, ni migration, ni droit élargi. Contient mes points 6, 7 et 8 de `c4/app-ma-punkte-1223`. Le point 9 n'y est pas.
+
+- **« Mehr dazu »** : une ligne sans réponse ne s'affiche plus. 14 feuilles ouvertes au banc : 18 fois « nicht eingetragen » avant, 0 après.
+- **« Schritt öffnen »** : au Retour du téléphone, la liste revenait par le haut. Maintenant la carte touchée est à l'écran, avec le Retour du téléphone comme avec le bouton « Zurück ». Vu chez la Verwaltung et la LNB.
+- **« TÜV », « Führerschein », « Fahrzeug »** : sans le droit d'écrire, le bouton dit « Ansehen » et la feuille nomme le Fuhrpark.
+- **Preuve** : image `compte4/captures/h98-einsatz-1223/mehr-dazu-390.png`. Tests des dossiers touchés et de leurs gardes : 2 464 verts, 0 rouge. Pas joué : toute la série du dépôt, vrai téléphone.
