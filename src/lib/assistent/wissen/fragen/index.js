@@ -17,6 +17,7 @@ import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
 import { erkennen, naechste } from "./erkennen.js";
 import { LESER } from "./leser/index.js";
 import { txt, liste, zeitpunkt, sehenKann } from "./werkzeug.js";
+import { wasJetzt } from "./folgen.js";
 
 /** Une lecture vaut une minute ; après, la question la redemande. */
 export const FRISCH_MS = 60000;
@@ -112,7 +113,8 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   const x = { f, welt, kontext, drole: kontext && kontext.drole, person: (kontext && kontext.person) || null, q, weeks: weeksVon(welt) || [], sd, leute: liste(sd.mitarbeiter), jetzt, heute: berlinTag(jetzt), menu: menuVon(kontext && kontext.drole) };
   let a;
   try { a = L.leser(x); } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
-  return huelle(deutsch(a), stand || jetzt.toISOString());
+  const jetztKarten = wasJetzt(f.id, a, x.drole);
+  return huelle({ ...deutsch(a), ...(jetztKarten.length ? { jetzt: jetztKarten } : {}) }, stand || jetzt.toISOString());
 }
 
 /** Rien n'est sûr : les questions les plus proches, à toucher, seulement celles que ce profil peut poser ; aucune : null (le refus d'hier). */

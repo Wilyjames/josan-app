@@ -33,7 +33,8 @@ export const MATERIAL = {
     leser(x) {
       const B = x.q.material.bewegungen, inv = inventar(x).filter((a) => istArtikel(x, artName(a))).map((a) => ({ ...a, name: artName(a), verfuegbar: artikelStand(a, B).imLager })), mit = inv.filter((a) => a.mindest != null && a.mindest !== "").length;
       if (!mit) return satz("Im Lager ist für keinen Artikel ein Mindestbestand eingetragen. Ob etwas knapp ist, lässt sich so nicht sagen.", [], { ziel: MAT });
-      const l = materialBefund({ inventar: inv, bewegungen: B, heute: x.heute }).zeilen.filter((z) => z.tag === "jetzt"), wo = `Heute im ganzen Lager: ${l.length ? zahlWort(l.length, "Artikel liegt", "Artikel liegen") : "Kein Artikel liegt"} unter dem Mindestbestand`;
+      const je = new Map(inv.map((a) => [a.name, +a.mindest > 0 ? a.verfuegbar / a.mindest : 1])), anteil = (z) => je.get(z.wer) ?? 1;   // le plus vide d'abord
+      const l = materialBefund({ inventar: inv, bewegungen: B, heute: x.heute }).zeilen.filter((z) => z.tag === "jetzt").sort((a, b) => anteil(a) - anteil(b)), wo = `Heute im ganzen Lager: ${l.length ? zahlWort(l.length, "Artikel liegt", "Artikel liegen") : "Kein Artikel liegt"} unter dem Mindestbestand`;
       return satz(`${wo}.`, l.map((z) => ({ text: `${z.wer}: ${z.was}, ${z.grund}`, ziel: MAT })), { ziel: MAT, grenze: `Geprüft: ${zahlWort(mit, "Artikel", "Artikel")} mit eingetragenem Mindestbestand.` });
     },
   },

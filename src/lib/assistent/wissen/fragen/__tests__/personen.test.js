@@ -9,7 +9,7 @@ const text = (e) => [e.antwort.kopf, ...e.antwort.zeilen.map((z) => z.text), e.a
 describe("S1-FRAGEN · Personen", () => {
   it("pers-f1: Nachweise in der genannten Frist", () => {
     expect(text(frag("Welche Nachweise laufen in 7 Tagen ab?"))).toContain("Max Muster: Sipo-Schein, bis 20.12.2026 (noch 4 Tage)");
-    expect(frag("Welche Nachweise laufen in 2 Tagen ab?").antwort.kopf).toContain("Kein Nachweis läuft in den nächsten 2 Tagen ab, 1 ist schon abgelaufen");
+    expect(frag("Welche Nachweise laufen in 2 Tagen ab?").antwort.kopf).toContain("1 Nachweis ist schon abgelaufen. Kein Nachweis läuft in den nächsten 2 Tagen ab.");
   });
   it("pers-f2: nicht planbar und warum, ohne Gesundheit", () => {
     const e = frag("Wer ist nicht planbar, und warum?");
