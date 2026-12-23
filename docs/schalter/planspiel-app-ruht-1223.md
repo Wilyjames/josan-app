@@ -10,7 +10,8 @@ Elle rattrape en une seule fois :
 
 1. à la fermeture de la ville ;
 2. tout de suite quand la ville demande quelque chose à l'app (« In der App übernehmen », Stopp, réglages, « Frage an Josan »), tant qu'une fenêtre de l'app est ouverte, ou quand le réseau part ou revient ;
-3. sinon au plus toutes les 30 secondes, et seulement si personne n'a cliqué depuis quelques secondes.
+3. tout de suite quand une cloche rouge arrive : kritisch et pas encore quittiert, Absage, Notfall, Unfall, Krank, Stopp ;
+4. sinon après 15 secondes si personne ne clique, et au plus tard après 30 secondes même si l'on clique sans arrêt.
 
 La lecture de la ville, ses sonnettes et sa pastille « Direkt » ne passent pas par là. Un clic dans l'app est servi tout de suite, toujours.
 
