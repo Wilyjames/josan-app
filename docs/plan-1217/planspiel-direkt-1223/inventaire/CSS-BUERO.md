@@ -33,6 +33,7 @@ Mesure : `scripts/css-messung-1223/messen.mjs` (app montée, monde inventé). Pr
 | Ziele, Abweichungen (formulaires) | cases et noms mêlés ; doubles cadres | corrigé (lot 9) |
 | Kraftstoff, Fahrzeugpostfach, TÜV, Alle Aufgaben | or sur or en sombre, date à la ligne, champs inégaux | corrigé (lot 8) |
 | Urlaub « bearbeiten », Kombinationen, Material-QR | champ recouvert, Kürzel coupé, bouton sur deux lignes | corrigé (lot 10) |
+| Bestätigungen, Auto ↔ Mitarbeiter, Material-QR, Lohn (tablette) | élément collé au bord, montant coupé de son « € » | corrigé (lot 11) |
 
 ## Chez d'autres
 - **CSS-SOCLE** : un champ d'heure vide est plus haut que la date (58 pour 44) et son texte est centré, partout dans l'app. Cause : `src/styles/hautDeGamme.js` ligne 146, `.shell .leer:not(.datum-feld)` (l'état « rien à montrer ») prend aussi `.zeit-feld.leer`. À écrire : `.shell .leer:not(.datum-feld):not(.zeit-feld)`. Vu dans l'Übergabeprotokoll.
@@ -46,9 +47,9 @@ Mesure : `scripts/css-messung-1223/messen.mjs` (app montée, monde inventé). Pr
 - **CSS-SOCLE** : la page saute encore au chargement à 768 : Aufgaben 0,95, Koordination 0,78, Durchführung 0,23.
 
 ## Reste à faire
-Les fenêtres pas encore ouvertes, un regard sur 768 et 1024 là où seule la mesure est passée. `ui:responsive_gesamt` reste éteinte : pas étudiée ici.
+Les fenêtres pas encore ouvertes, dont les formulaires de Dokumente et de Projekte ; le sombre à 768, 1024 et 1440, vu sur une partie des écrans. `ui:responsive_gesamt` reste éteinte : étudiée par CSS-SOCLE.
 
 ## Bilan du 23.12.
 - **Trouvé** : tout ce qui est dans le tableau plus haut.
-- **Corrigé** : dix lots, tous sur `c4/app-css-buero-1223`.
+- **Corrigé** : onze lots, tous sur `c4/app-css-buero-1223`.
 - **Reste** : les lignes de « Chez d'autres », et « Reste à faire ».
