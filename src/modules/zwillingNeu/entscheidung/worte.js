@@ -41,7 +41,7 @@ export function klar(f, l, { min, heute }) {
     case "Stelle unbesetzt": { const m = /: (eine|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\d+) (.+?) (fehlt|fehlen|fällt|fallen) /.exec(alt); if (!m) return { titel: "", was: "" };
       const eine = m[1] === "eine", wer = m[2] === "Stellen" ? "Stellen" : m[2]; return { titel: `${B}: ${eine ? wer : `${m[1]} ${wer}`} ${m[3]} ${T}${/^f[aä]ll/.test(m[3]) ? " aus" : ""}`, was: "" }; }
     case "Zusage abgelehnt": return { titel: n === 1 && /eine Schicht abgelehnt/.test(alt) ? `${B}: Schicht ${T} abgelehnt` : "", was: "" };
-    case "Kein passendes Fahrzeug": return { titel: `${B}: ${gross(tagName(s.tag, heute))} um ${s.uhr} Uhr fehlt ein Fahrzeug`, was: `Im Team gibt es kein Auto, das fahren darf, oder niemanden, der es fahren darf.${std ? ` Ohne Lösung fallen ${std} aus.` : ""}` };
+    case "Kein passendes Fahrzeug": return { titel: `${B}: ${gross(tagName(s.tag, heute))} um ${s.uhr} Uhr fehlt ein Fahrzeug`, was: `Im Team gibt es kein Auto, das fahren darf, oder niemanden, der es fahren darf.` };
     default: return { titel: "", was: "" };
   }
 }
@@ -52,12 +52,37 @@ export function fristWort(iso, { heute, vorbei }) {
   if (vorbei) return `überfällig seit ${m[1] === heute && m[2] ? `${m[2]} Uhr` : deTag(m[1])}`;
   return `bis ${tagName(m[1], heute)}${m[2] ? `, ${m[2]} Uhr` : ""}`;
 }
-/** Le titre d'un Weg : qui vient, ou quel véhicule roule à la place. */
-export function wegTitel(titel, personen, fahrzeuge) {
-  const da = personen.map((p) => p.name).filter(Boolean), t = fkt(titel);
-  if (t && !/^\d+ Person(en)? spring|^Neu einteilen$/.test(t)) return t;
-  if (da.length) return `${da.length > 2 ? `${da.slice(0, 2).join(", ")} und ${da.length - 2} weitere` : und(da)} ${da.length === 1 ? "springt ein" : "springen ein"}`;
-  return fahrzeuge.length === 1 ? `${fahrzeuge[0]} fährt stattdessen` : t || "Neu einteilen";
+const ohneKlammer = (n) => txt(n).replace(/ \([^)]*\)$/, "");
+/** Le titre d'un Weg : qui vient et quel véhicule roule. `auto` : le problème est un véhicule, il passe donc en premier. `fahrzeuge` : [{ name, fahrer }]. */
+export function wegTitel(titel, personen, fahrzeuge, auto = false) {
+  const da = personen.map((p) => p.name).filter(Boolean), t = fkt(titel), fz = fahrzeuge.filter((f) => f && f.name);
+  if (t && !/^\d+ (Person|Fahrzeug|Bett)|^(Neu einteilen|Nacharbeiten)$/.test(t)) return t;
+  const wer = da.length ? `${da.length > 2 ? `${da.slice(0, 2).join(", ")} und ${da.length - 2} weitere` : und(da)} ${da.length === 1 ? "springt ein" : "springen ein"}` : "";
+  const wagen = fz.length === 1 ? (auto ? `${ohneKlammer(fz[0].name)} nehmen${fz[0].fahrer ? `, ${fz[0].fahrer} fährt` : ""}` : `${ohneKlammer(fz[0].name)} kommt dazu`) : fz.length ? (auto ? `${fz.length} andere Fahrzeuge nehmen` : `${fz.length} Fahrzeuge kommen dazu`) : "";
+  return (auto ? [wagen, wer] : [wer, wagen]).filter(Boolean).join(", ") || t || "Neu einteilen";
+}
+/**
+ * Ce qui se perd si rien n'est fait : « 22,5 Std., morgen ». Le Fall compte parfois une seule personne (« 7,5 Std. dieser Stelle »), un Weg toute l'équipe :
+ * ce qu'un Weg peut sauver est perdu sans lui, le plus grand des deux est donc le vrai. Sans jours connus : "", jamais un nombre d'heures seul.
+ */
+export function verlustVon(stunden, zeitraum, wege) {
+  const w = wege.filter((x) => x.gerettet != null).sort((a, b) => b.gerettet - a.gerettet)[0], [h, z] = w && w.zeitraum && w.gerettet > (stunden ?? 0) ? [w.gerettet, w.zeitraum] : [stunden, zeitraum];
+  return h && z ? `${zahl(h)} Std., ${z}` : "";
+}
+/** Les jours d'un nombre d'heures : « heute und morgen », « heute bis Fr 25.12.2026 ». */
+export const tageVon = (tage, heute) => (tage.length ? tageWort(tage.map((tag) => ({ tag })), heute) : "");
+/** Les jours des Schichten d'un Fall, finies ou non : ses heures les comptent toutes. */
+export function zeitraumVon(f, o, heute) {
+  const m = /^(\d+) Schichten, zuerst: /.exec(txt(f && f.stundenText)), l = schichtenVon(f, { ...o, min: -Infinity });
+  if (!l.length) return ""; const n = m ? Number(m[1]) : L(f && f.objekte).filter((x) => /^schicht:/.test(txt(x))).length;
+  return n > new Set(l.map((x) => x.von)).size ? `${n} Schichten ab ${tagName(l[0].tag, heute)}` : tageVon(l.map((x) => x.tag), heute);
 }
 /** Le verbe du bouton, celui de la page. */
 export const griffWort = (name) => (/^(Schicht besetzen|Fehlende Person einteilen|Ersatz einteilen)$/.test(txt(name)) ? "Selbst einteilen" : txt(name));
+
+const MITTEL = [["Personal", /^Person einsatzbereit$/], ["Fahrzeug", /^Fahrzeug und Fahrer$/], ["Unterkunft", /^Unterkunft$/], ["Material", /^Material$/]];
+const KURZ = [[/^niemand abwesend, Nachweise der Personen nicht gelesen$/, "niemand abwesend, Nachweise nicht gelesen"], [/^kein Fahrzeug zugeordnet$/, "keins zugeordnet"], [/^keine Unterkunft eingetragen$/, "kein Bett eingetragen"], [/^kein Material eingetragen$/, "keins eingetragen"], [/ohne Lagerartikel$/, "nicht im Lager gefunden"]];
+/** L'état des moyens de la Schicht (Fall.bedingungen), en mots : [{ name, text, zu }] ; zu = quelque chose y manque. Une condition absente du Fall n'est pas inventée. */
+export function mittelVon(f) {
+  return MITTEL.flatMap(([name, r]) => { const b = L(f && f.bedingungen).find((x) => x && r.test(txt(x.titel)) && txt(x.text)); if (!b) return []; const k = KURZ.find(([q]) => q.test(txt(b.text))); return [{ name, text: k ? k[1] : fkt(b.text), zu: b.zustand === "fehlt" || b.zustand === "blockiert" || b.zustand === "offen" }]; });
+}

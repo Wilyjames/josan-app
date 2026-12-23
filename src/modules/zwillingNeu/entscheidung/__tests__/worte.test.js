@@ -1,7 +1,7 @@
 // Les mots d'un cas : où, quand, ce qui manque ; jamais un code, jamais un nombre deviné. Données inventées.
 import { describe, it, expect } from "vitest";
 import { berlinMinuten as b } from "../../../v2/kern/zeit.js";
-import { fkt, satz, fristWort, griffWort, gruppeVon, klar, schichtenVon, wegTitel } from "../worte.js";
+import { fkt, satz, fristWort, griffWort, gruppeVon, klar, mittelVon, tageVon, verlustVon, zeitraumVon, schichtenVon, wegTitel } from "../worte.js";
 const heute = "2026-12-23", min = b(heute, "09:30"), o = { min, minuteVon: b }, F = (sorte, was, extra = {}) => ({ sorte, baustelle: "Hafen", titel: "Hafen: x", folgen: was.map(([t, stunden]) => ({ was: t, stunden })), ...extra });
 const wort = (f) => klar(f, schichtenVon(f, o), { min, heute });
 describe("les mots d'un cas", () => {
@@ -18,6 +18,16 @@ describe("les mots d'un cas", () => {
   });
   it("illisible : le texte de l'app reste", () => { expect(wort(F("Niemand eingeteilt", [["Im Wochenplan steht keine Person.", 8]]))).toEqual({ titel: "", was: "" }); expect(wort(F("Unterkunft", []))).toEqual({ titel: "", was: "" }); });
   it("une Schicht de nuit court encore après minuit", () => { expect(schichtenVon(F("Niemand eingeteilt", [["Hafen, Di 22.12.2026, 22:00–10:00 Uhr: findet so nicht statt", 12]]), o)).toHaveLength(1); });
+  it("l'état des moyens, en mots ; absent n'est pas inventé", () => {
+    expect(mittelVon({ bedingungen: [{ titel: "Material", text: "kein Material eingetragen", zustand: "kein" }, { titel: "Person einsatzbereit", text: "1 von 2 abwesend", zustand: "fehlt" }, { titel: "Kraftstoff", text: "keine Tankanfrage", zustand: "kein" }, { titel: "Unterkunft", text: "nicht gelesen", zustand: "ng" }] })).toEqual([{ name: "Personal", text: "1 von 2 abwesend", zu: true }, { name: "Unterkunft", text: "nicht gelesen", zu: false }, { name: "Material", text: "keins eingetragen", zu: false }]);
+    expect(mittelVon({})).toEqual([]);
+  });
+  it("des heures disent leurs jours", () => {
+    expect([tageVon(["2026-12-24", heute], heute), tageVon([], heute)]).toEqual(["heute und morgen", ""]);
+    expect(zeitraumVon({ folgen: [], stundenText: "3 Schichten, zuerst: Hafen, Mi 23.12.2026, 07:00–15:00 Uhr" }, o, heute)).toBe("3 Schichten ab heute");
+    expect(zeitraumVon(F("Niemand eingeteilt", [["Hafen, Di 22.12.2026, 06:00–18:00 Uhr: x", 10], ["Hafen, Mi 23.12.2026, 06:00–18:00 Uhr: x", 10]]), o, heute)).toBe("Di 22.12.2026 und heute");
+  });
+  it("ce qui se perd n'est jamais moins que ce qu'un Weg sauve, ni un nombre sans jours", () => { expect([verlustVon(8, "morgen", [{ gerettet: 22.5, zeitraum: "morgen" }]), verlustVon(67.5, "3 Schichten ab heute", [{ gerettet: 45, zeitraum: "morgen" }]), verlustVon(15, "", []), verlustVon(null, "heute", [])]).toEqual(["22,5 Std., morgen", "67,5 Std., 3 Schichten ab heute", "", ""]); });
   it("ce qui coûte une Schicht d'abord", () => { expect([gruppeVon({ sorte: "TÜV abgelaufen" }, []), gruppeVon({ sorte: "TÜV abgelaufen" }, [{}]), gruppeVon({ sorte: "Antrag offen" }, [{}])]).toEqual([1, 0, 1]); });
   it("un code seul devient un mot ; une seule Schicht nommée suffit", () => {
     expect([fkt("Nachweis für 200 noch nicht geprüft"), fkt("Schicht (100) bleiben 100 Personen"), satz("Verlangt ist eine 200 HELFER, die Person ist abwesend.")]).toEqual(["Nachweis für Helfer noch nicht geprüft", "Schicht (Sicherungsposten) bleiben 100 Personen", "Verlangt ist eine Person als Helfer, die Person ist abwesend."]);
@@ -25,7 +35,7 @@ describe("les mots d'un cas", () => {
   });
   it("l'échéance, le titre d'un Weg, le bouton", () => {
     expect([fristWort("2026-12-23T06:00", { heute, vorbei: true }), fristWort("2026-12-20", { heute, vorbei: true }), fristWort("2026-12-24T07:00", { heute, vorbei: false }), fristWort("", { heute })]).toEqual(["überfällig seit 06:00 Uhr", "überfällig seit 20.12.2026", "bis morgen, 07:00 Uhr", ""]);
-    expect([wegTitel("1 Person springt ein", [{ name: "Tom Beispiel" }], []), wegTitel("Neu einteilen", [], ["B-JO 123"]), wegTitel("Jan Probe übernimmt, mit Fahrzeug", [{ name: "Jan Probe" }], [])]).toEqual(["Tom Beispiel springt ein", "B-JO 123 fährt stattdessen", "Jan Probe übernimmt, mit Fahrzeug"]);
+    expect([wegTitel("1 Person springt ein", [{ name: "Tom Beispiel" }], []), wegTitel("1 Fahrzeug wechselt", [], [{ name: "B-JO 123 · Bus (Hof)", fahrer: "Tom Beispiel" }], true), wegTitel("1 Person springt ein, 1 Fahrzeug wechselt, 1 Bett nötig", [{ name: "Mia Muster" }], [{ name: "B-JO 123" }]), wegTitel("Jan Probe übernimmt, mit Fahrzeug", [{ name: "Jan Probe" }], [])]).toEqual(["Tom Beispiel springt ein", "B-JO 123 · Bus nehmen, Tom Beispiel fährt", "Mia Muster springt ein, B-JO 123 kommt dazu", "Jan Probe übernimmt, mit Fahrzeug"]);
     expect([griffWort("Schicht besetzen"), griffWort("Fahrzeug zuordnen"), fkt("Verlangt: 2 × 275 MO LF, 40,250 BE")]).toEqual(["Selbst einteilen", "Fahrzeug zuordnen", "Verlangt: 2 × Monteur / Lokführer, 40,250 BE"]);
   });
 });

@@ -26,19 +26,27 @@ export const ZNE_CSS = `
 .zne-satz{color:var(--tx-body)}
 .zne-weg{display:flex;flex-direction:column;gap:.5rem;min-width:0;padding:.75rem;border:1px solid var(--linie);border-radius:.75rem;background:var(--grund)}
 .zne-weg[data-erst]{border-color:var(--akzent)}
-.zne-weg-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
+.zne .zne-vorschlag{display:flex;flex-direction:column;gap:.125rem;padding:.625rem .75rem;border-radius:.75rem;background:var(--grund)}
+.zne-vorschlag small{font-size:var(--fs-sm);color:var(--tx-muted)}
+.zne-vorschlag span{color:var(--st-ok);font-weight:650}
+.zne-vorschlag span[data-nicht]{color:var(--tx-muted)}
+.zne-weg-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.125rem .75rem}
 .zne-weg-kopf h4{font-size:var(--fs-md);font-weight:700;line-height:1.3}
-.zne-weg-kopf b{flex:none;color:var(--st-ok);white-space:nowrap}
+.zne-weg-kopf b{color:var(--st-ok)}
 .zne-weg-kopf b[data-nicht]{color:var(--tx-muted);font-weight:600}
 .zne-werte{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.125rem .75rem;font-size:var(--fs-sm);line-height:1.35}
 .zne-werte dt{color:var(--tx-muted)}
 .zne-werte dd[data-nicht]{color:var(--tx-muted);font-style:italic}
+.zne-werte dd[data-zu]{color:var(--st-warn);font-weight:650}
 .zne-werte small{display:block;font-size:inherit;color:var(--st-warn)}
 .zne-werte small[data-ruhig]{color:var(--tx-muted)}
 .zne-knopf{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.5rem 1rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.75rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:650;line-height:1.2;text-align:center;cursor:pointer}
 .zne-knopf[data-art=prim]{border-color:var(--akzent);background:var(--akzent);color:var(--auf-akzent)}
 .zne-knopf[data-art=text]{align-self:flex-start;border-color:transparent;background:transparent;color:var(--akzent-tx);padding-inline:0}
 .zne :is(.zne-knopf,.zne-zeile,summary):focus-visible{outline:.125rem solid var(--fokus);outline-offset:.125rem}
+.zne-klappen{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.zne-klappen>details{min-width:0}
+.zne-klappen>details[open]{flex:1 0 100%}
 .zne-mehr>summary{display:flex;align-items:center;min-height:2.75rem;color:var(--akzent-tx);font-weight:650;cursor:pointer}
 .zne-mehr>:not(summary)+*{margin-top:.5rem}
 .zne-mehr li+li{margin-top:.375rem}
