@@ -70,6 +70,7 @@ ablauf-spiel.js
 bezug.js
 dokumente.js
 gesten.js
+zeit-neu.js
 vergangen.js
 faktdaten.js
 teile/c6-legende.js
@@ -82,6 +83,7 @@ tasten.js
 uebergabe.js
 entschieden.js
 ueberblick.js
+antwort-jetzt.js
 direkt-kern.js
 neuer-stand.js
 teile/e1-direkt.js

@@ -57,5 +57,4 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 
 **Lohnabrechnungen non lues montrées comme « noch keine »** : déjà corrigé chez P7 et MA-3 (`c4/ma-sachen-1223b`), pas refait ici.
 **Poids à l'ouverture**, ancien et nouveau : 26 demandes au serveur dans les deux, 0,1 % de code en plus.
-
-**Pas encore essayé** : les secondes en 4G avec un processeur lent.
+**Ouverture en 4G, processeur 4 fois plus lent** (6 essais chacun, ordre alterné) : 17,8 s sur l'ancien, 17,2 s sur le nouveau ; passer de Heute à Plan : 1,9 s contre 1,7 s. Mon travail ne ralentit rien. Les secondes elles-mêmes sont trop hautes : le banc sert du code non compressé. La vitesse d'ouverture est chez Z4.
