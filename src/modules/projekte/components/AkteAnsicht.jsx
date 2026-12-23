@@ -77,7 +77,7 @@ import { nachweisPaketVorbereiten } from "../../datencenter/nachweisPaketVorbere
 import { verbundenFuer } from "../../../lib/smart/verbunden.js";
 // AUD-D18-003 (04.11.2026) : les LN de la Baustelle (« Leistungsnachweise je KW ») — même clé que useSakraLn, cache partagé.
 import { lnRepository } from "../../ln/repository.js";
-import VerbundenPanel from "../../smart/components/VerbundenPanel.jsx";
+import VerbundenPanel from "../../smart/components/VerbundenPanel.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";   // S4-VERBUNDEN 23.12
 // 02.10.2026 · SMART v1 §6 — la fin de chantier, par la même porte que l absence.
 import ErsatzKetteHost from "../../ketten/components/ErsatzKetteHost.jsx";
 import { KETTE_BAUSTELLENENDE } from "../../../lib/ketten/baustellenende.js";
@@ -876,8 +876,8 @@ export default function AkteAnsicht({
           ============================================================ */}
       <section className="akt-sek" data-anker="akte.verbunden-schirm">
         <h4 className="akt-h4">{tt("Verbunden")}</h4>
-        <VerbundenPanel ergebnis={verbunden} />
-        {!mehrQuellen && <button type="button" className="btn-ghost sm" data-anker="akte.verbunden-mehr"
+        {zwillingEinsAn() ? <VerbundenKnopf an objekt={{ art: "baustelle", name: clean(kasten && kasten.title), key: clean(baustelleKey), anr: clean(((kasten && kasten.anrs) || [])[0]) }} welt={verbundenWelt} profil={clean(drole)} /> : <VerbundenPanel ergebnis={verbunden} />}
+        {!mehrQuellen && !zwillingEinsAn() && <button type="button" className="btn-ghost sm" data-anker="akte.verbunden-mehr"
           onClick={() => setMehrQuellen(true)}>{tt("Weitere Quellen lesen (Unterkünfte, Lektionen)")}</button>}
       </section>
 

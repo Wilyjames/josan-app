@@ -77,7 +77,7 @@ import { planBildBlob } from "../lib/planBild.js";
 // à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
 // monde qu'il a MESURÉ, et une source non lue reste absente plutôt que vide.
 import { verbundenFuer } from "../lib/smart/verbunden.js" ; import * as ZwVh from "../modules/zwillingRegler/f5bAppHosts.js";   /* Z1 F5b (13.12) : les comportements du ch. 6 sur les écrans d'App.jsx, clé zwilling:modul_verhalten_1213 (AUS : rien rendu, rien lu) */
-import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx" ; import ZwillingModulBand from "../modules/zwillingRegler/etape5/ZwillingModulBand.jsx";   /* Z1 étape 5 (13.12) : la bande Zwilling sur chaque écran, clé zwilling:modul_band_1213 (AUS : rien rendu) */
+import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx" ; import VerbundenVolet from "../modules/smart/components/VerbundenVolet.jsx"; import { verbundenHostSetzen } from "../modules/smart/verbundenHost.js"; import { zwillingEinsAn } from "../modules/planspielFassung/josan/schalter.js"; import ZwillingModulBand from "../modules/zwillingRegler/etape5/ZwillingModulBand.jsx";   /* Z1 étape 5 (13.12) : la bande Zwilling sur chaque écran, clé zwilling:modul_band_1213 (AUS : rien rendu) */
 import { urlaubsAnspruchStandard, vertragsAnspruch } from "../lib/vertrag.js"; import { urlaubAnspruchAusFiche, urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from "../modules/verwaltung/urlaubSaisieFest.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailGleich, mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from "../modules/verwaltung/einladung.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZugaengeLesen } from "../modules/verwaltung/zugaengeLesen.js"; import { urlaubMaKonto } from "../modules/verwaltung/urlaubMaAnzeige.js";   /* T41 VW-18 */
@@ -4761,7 +4761,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     // la REGLE (`z.name`), jamais devine ici.
     if(z.view==="loehne"&&z.name)setSatzZiel({name:z.name,t:Date.now()});if(z.view&&z.tab)setTabZiel(tabZielFuer(z.view,z,allow));
     // Wortlaut 454 : un dossier passé par la cloche (le relais) s'ouvre lui-même.
-    if(z.dossierId){setDossierStapel(null);setSmartDossier(z.dossierId);}};
+    if(z.dossierId){setDossierStapel(null);setSmartDossier(z.dossierId);}};useEffect(()=>{verbundenHostSetzen({file:menueWelt,weeks:data.weeks,stammdaten:data.stammdaten,antraege,unterweisungen:props.qualis,drole,allow,view,oeffne:oeffneZiel});});   /* S4-VERBUNDEN 23.12 : la porte du volet « Verbunden », rien n est lu */
   // ============================================================
   //  07.10.2026 · CLAUSE 407, LOT N1 — CHAQUE ENDROIT A UNE ADRESSE.
   //  (docs/KONZEPT-NAVIGATION-2026-10-07.md §3.1 ; clause 417 : 1A, 2B.)
@@ -12245,7 +12245,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             <button type="button" className="linkbtn" aria-expanded={vbSid===D.sid}
               title={tt("Was mit dieser Schicht verbunden ist")}
               onClick={()=>setVbSid(s=>s===D.sid?null:D.sid)}>🔗 {tt("Verbunden")}</button></div>}
-          {D.sid&&vbSid===D.sid&&<VerbundenPanel
+          {D.sid&&vbSid===D.sid&&zwillingEinsAn()&&<VerbundenVolet objekt={{art:"schicht",sid:D.sid}} welt={{weeks:data.weeks,stammdaten:data.stammdaten,conf,conf2,lnState,zeitbefunde}} profil={drole} vorGeh={()=>{setZDetail(null);setVbSid(null);}}/>}{D.sid&&vbSid===D.sid&&!zwillingEinsAn()&&<VerbundenPanel
             ergebnis={verbundenFuer({art:"schicht",sid:D.sid},
               {weeks:data.weeks,stammdaten:data.stammdaten,conf,conf2,lnState,zeitbefunde,antraege,jetzt:ft3Heute(ft3())},
               {profil:drole})}

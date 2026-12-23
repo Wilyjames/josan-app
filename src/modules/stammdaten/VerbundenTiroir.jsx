@@ -17,7 +17,14 @@ import { useLohnabzuege } from "../kraftstoff/hooks.js";
 import { weltMitAbzuegen } from "./verbundenWelt.js";
 import { ZwillingKnopf } from "../zwillingMa/Einstieg.jsx";   // M3 08.12 : la fiche « Zwilling » du MA (zwilling:ma_erweitert_1208 ; AUS : null)
 
-export default function VerbundenTiroir({ name, welt, profil, maId = "" }) {
+import VerbundenVolet from "../smart/components/VerbundenVolet.jsx"; import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
+
+// S4-VERBUNDEN 23.12 : sous josan:zwilling_eins_1223, le volet neuf (il ne lit pas les Lohnabzüge) ; AUS : celui d'hier.
+export default function VerbundenTiroir(p) {
+  return zwillingEinsAn() ? <><VerbundenVolet objekt={{ art: "person", name: p.name }} welt={p.welt} profil={p.profil} /><ZwillingKnopf maId={p.maId || ""} welt={p.welt} profil={p.profil} /></> : <TiroirVonGestern {...p} />;
+}
+
+function TiroirVonGestern({ name, welt, profil, maId = "" }) {
   const vb = useLohnabzuege({});
   const w = useMemo(() => weltMitAbzuegen(welt, vb), [welt, vb]);
   const ergebnis = useMemo(() => verbundenFuer({ art: "person", name }, w, { profil }), [name, w, profil]);
