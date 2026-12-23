@@ -1,0 +1,99 @@
+// Script d'origine : ausfuhr/f/stunde.js. Le chemin de l'heure pour la page : sept gares, huit conditions, les semaines autour.
+// Un seul calcul des heures dans la ville : la semaine en cours EST l'état commun (STUNDE) ; les autres semaines passent par le même standBauen.
+import { kwVon } from '../kontext.js'
+const VOR = 4, NACH = 2   // semaines montrées avant et après celle de K.montag
+const r1 = (x) => (x == null ? null : Math.round(x * 10) / 10)
+const plus = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10)
+const de = (iso) => (iso ? String(iso).slice(0, 10).split('-').reverse().join('.') : null)
+/** Gare → bâtiment et profil responsable ; condition → bâtiment et profil. Ce sont les places de la page, pas des données. */
+const BAHN = [['Beauftragt', 'projektmanager', 'projektmanager'], ['Geplant', 'wochenplan', 'einsatzleiter'], ['Bestätigt', 'einsatzleitung', 'einsatzleiter'], ['Durchgeführt', 'einsatzleitung', 'einsatzleiter'],
+  ['Nachgewiesen', 'berichte', 'lnb'], ['Freigegeben', 'lohn', 'lohn'], ['Bilanz', 'finanzen', 'projektmanager']]
+const BED = [['person_regel', 'verwaltung', 'verwaltung'], ['einweisung', 'qm', 'qm'], ['fahrzeug', 'fuhrpark', 'fuhrpark'], ['fahrt', 'fahrgemeinschaft', 'fahrgemeinschaft'],
+  ['unterkunft', 'unterkunft', 'unterkunft'], ['material', 'material', 'material'], ['kraftstoff', 'kraftstoff', 'kraftstoff'], ['system', 'administrator', 'master']]
+const WEG = { ja: 'erledigt', offen: 'offen', ng: 'nicht gelesen', nein: 'fehlt' }
+const WORT = { ok: 'in Ordnung', offen: 'offen', fehlt: 'fehlt', kein: 'nichts eingetragen', nichtGelesen: 'nicht gelesen' }
+const haeufig = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([text, zahl]) => ({ text, zahl }))
+const summeStd = (l) => r1(l.reduce((s, o) => s + (o.stunden || 0), 0))
+const kwText = (montag) => 'KW ' + kwVon(montag)
+const engpassVon = (s) => { if (!s.engpass) return null; const g = s.glieder.find((x) => x.key === s.engpass.key) || {}; return { bahnhof: 'g' + g.nr, name: s.engpass.label || g.label, stunden: r1(s.engpass.stunden) } }
+
+/** Une semaine de la bande. Une semaine à venir n'a encore rien perdu : ce qui manque y est « unterwegs », sans Engpass. */
+export function wocheZeile(montag, s) {
+  const v = s.fenster.vorschau === true, z = (g) => {
+    const q = g.messung || {}, ng = q.nichtGelesen || null
+    return { id: 'g' + g.nr, name: g.label, soll: ng ? null : r1(q.soll), ist: ng ? null : r1(q.ist), fehlt: ng ? null : !v && q.abstandStunden > 0 ? r1(q.abstandStunden) : 0,
+      unterwegs: v && !ng ? r1((g.offenStunden || 0) + (g.verlustStunden || 0)) : r1(g.offenStunden), verloren: v ? 0 : r1(g.verlustStunden), nichtGelesen: ng }
+  }
+  return { kw: kwText(montag), montag: de(montag), sonntag: de(plus(montag, 6)), fenster: s.fenster.text, bis: de(s.fenster.bis), geplant: true, einsaetze: s.schichten.length,
+    summe: { stunden: r1(s.summe.stunden), verloren: v ? 0 : r1(s.summe.verlust), unterwegs: v ? r1((s.summe.offen || 0) + (s.summe.verlust || 0)) : r1(s.summe.offen) }, engpass: v ? null : engpassVon(s), bahnhoefe: s.glieder.map(z) }
+}
+const ohnePlan = (montag, text) => ({ kw: kwText(montag), montag: de(montag), sonntag: de(plus(montag, 6)), geplant: false, fenster: null, text })
+
+export const teil = {
+  name: 'stunde', braucht: ['Q', 'STUNDE', 'CONF2', 'WA', 'BAU', 'FILES', 'PROFIL15', 'MOTTEIL2'], liefert: ['STUNDEOUT'],
+  tabellen: [],   // aucune à lui : plan, confirmations, Durchführung, LN passent par Q, STUNDE et BAU
+  async rechne(K) {
+    const [B, EF, D] = await Promise.all([import('../../../planspiel1215/host/plan1222/stunde/stand.js'), import('../../../../lib/einFenster1222.js'), import('../../../planspiel1215/host/plan1222/profile/daten.js')])
+    const { STUNDE, BAU, Q } = K, S = STUNDE, jetzt = new Date(K.jetzt), f = K.FILES[K.profil] || K.FILES.chefin || {}
+    if (!S || !S.fenster) throw new Error(((S && S.nichtGelesen && S.nichtGelesen[0]) || {}).text || 'Wochenplan nicht gelesen')
+    const haus = BAU['profil/einsatzleiter'], el = haus && haus.m && Array.isArray(haus.m.objekte) ? haus.m.objekte.filter((o) => o.art === 'schicht') : null
+    if (!el) throw new Error('Einsatzleitung nicht gelesen')
+    const T = (x) => (x == null ? 'nicht gelesen' : D.stdText(r1(x))), PN = new Map(K.PROFIL15.map((p) => [p.id, p]))
+    const wer = (p) => ({ profil: p, name: (PN.get(p) || {}).name || p, personen: ((PN.get(p) || {}).personen || {}).traeger || [] })
+
+    // ── les semaines : celles d'avant, celle-ci, les suivantes ──
+    const da = new Set(((Q.leitstand || {}).weeks || []).map((w) => EF.montagDer(w))), gefallen = new Set((Q.leitstand || {}).wochenGefallen || [])
+    // les positions que le Leitstand sait rejouer ; une semaine rendue pour une autre est refusée, jamais montrée
+    const lage = (montag, i) => (i === 0 ? 'woche' : i > 0 ? 'naechste' : i === -1 ? 'vorwoche' : 'woche:' + montag)
+    // le Leitstand ne connaît que la prochaine semaine : la suivante est la « prochaine » d'un jour plus tard (un plan à venir ne dépend pas du jour)
+    const stand = (montag, i) => { EF._uhrSetzen(() => jetzt)
+      try { const s = B.standBauen({ daten: Q.leitstand, faelle: f.faelle, faelleAm: f.am, regelStand: f.regelStand, bestaetigungen: true, wirdGelesen: [], heute: i > 1 ? plus(K.heute, 7 * (i - 1)) : K.heute, jetzt, zeitraum: lage(montag, i), conf2: K.CONF2, wa: K.WA }); return s && s.fenster && s.fenster.montag === montag ? s : null } finally { EF._uhrSetzen(null) } }
+    const wochen = []
+    for (let i = -VOR; i <= NACH; i += 1) {
+      const m = plus(K.montag, 7 * i)
+      if (i === 0 && S.fenster.montag === m) { wochen.push(wocheZeile(m, S)); continue }
+      if (gefallen.has(m)) { wochen.push(ohnePlan(m, 'Wochenplan nicht gelesen.')); continue }
+      if (!da.has(m)) { wochen.push(ohnePlan(m, i > 0 ? 'Noch kein Wochenplan in der App.' : 'Kein Wochenplan in der App.')); continue }
+      const s = stand(m, i)
+      wochen.push(!s ? ohnePlan(m, i > 0 ? 'Plan da, Stunden noch nicht gerechnet.' : 'Stunden nicht gelesen.') : s.schichten.length ? wocheZeile(m, s) : ohnePlan(m, i > 0 ? 'Noch kein Wochenplan in der App.' : 'Kein Wochenplan in der App.'))
+    }
+
+    // ── toute la semaine en cours, Schicht par Schicht ──
+    const tagVon = (o) => { const m = /-(\d+)$/.exec(o.id); return m ? plus(K.montag, Number(m[1])) : null }
+    const bisHeute = (o) => { const t = tagVon(o); return !!t && t <= K.heute }, zahl = (l) => ({ schichten: l.length, stunden: summeStd(l), objekte: l.map((o) => o.id) })
+    const horizont = K.MOTTEIL2.kommt.ergebnis.horizonte.find((h) => h.key === '7') || {}, PRG = new Map((horizont.prognose || []).map((p) => [p.bahnhof, p]))
+    // le lundi, l'état commun montre la semaine d'avant, entière : chaque gare le dit
+    const andere = S.fenster.montag !== K.montag, fenster = andere ? `${kwText(S.fenster.montag)}, ganze Woche` : 'Montag bis jetzt', vor = andere ? `${kwText(S.fenster.montag)}: ` : ''
+    const bahnhoefe = BAHN.map(([n, ort, profil], i) => {
+      const nr = i + 1, g = S.glieder[i], q = g.messung || {}, ng = q.nichtGelesen || null, fehlt = q.abstandStunden > 0, je = {}, gruende = {}, wartet = []
+      for (const o of el) {
+        const w = (o.weg || [])[i] || {}, e = (je[WEG[w.zustand] || w.zustand || 'nicht gelesen'] ||= { schichten: 0, stunden: 0 }); e.schichten += 1; e.stunden = r1(e.stunden + (o.stunden || 0))
+        if (w.zustand === 'offen' || w.zustand === 'nein') { wartet.push(o); gruende[w.text] = (gruende[w.text] || 0) + 1 }
+      }
+      const satz = vor + (ng ? `${n}: nicht gelesen (${ng}).` : nr === 1 ? `${T(q.ist)} sind beauftragt, ein Soll gibt es hier nicht.` : fehlt ? `${D.zahlText(r1(q.ist))} von ${T(q.soll)} erreicht, ${T(q.abstandStunden)} fehlen.` : q.soll === 0 ? 'Hier ist bis jetzt nichts fällig.' : `${D.zahlText(r1(q.ist))} von ${T(q.soll)} erreicht.`)
+      const p = PRG.get('g' + nr), t = g.totzeit
+      return { id: 'g' + nr, nr, name: n, ort, verantwortlich: wer(profil), satz, engpass: (S.engpass && g.key === S.engpass.key) || undefined,
+        jetzt: { fenster, soll: ng ? null : r1(q.soll), sollHerkunft: q.sollHerkunft ? q.sollHerkunft.text : null, ist: ng ? null : r1(q.ist), istQuelle: q.istQuelle || null, fehlt: ng ? null : fehlt ? r1(q.abstandStunden) : 0, unterwegs: r1(g.offenStunden), verloren: r1(g.verlustStunden), nichtGelesen: ng },
+        wartezeit: t ? { text: t.text || null, medianTage: t.medianStunden != null ? r1(t.medianStunden / 24) : null, wartend: t.wartend ?? null } : null,
+        woche: je, wartetFaellig: zahl(wartet.filter(bisHeute)), wartetWoche: zahl(wartet), gruende: haeufig(gruende), prognose7: p ? { wert: p.wert, spanne: p.spanne, satz: p.satz } : null }
+    })
+    const bedingungen = BED.map(([k, ort, profil]) => {
+      const s = S.bedingungen.find((x) => x.key === k) || {}, q = s.messung || {}, inStd = !q.einheit || q.einheit === 'h', je = { ok: 0, offen: 0, fehlt: 0, kein: 0, nichtGelesen: 0 }, betroffen = [], texte = {}
+      for (const o of el) {
+        const b = (o.bedingungen || []).find((x) => x.id === (k === 'person_regel' ? 'person' : k)); if (!b) { je.nichtGelesen += 1; continue }
+        const a = b.zustand === 'ok' ? 'ok' : b.zustand === 'offen' ? 'offen' : b.zustand === 'blockiert' ? 'fehlt' : /nicht gelesen/i.test(b.text || '') ? 'nichtGelesen' : 'kein'
+        je[a] += 1; texte[b.text] = (texte[b.text] || 0) + 1
+        if (a === 'offen' || a === 'fehlt') betroffen.push({ objekt: o.id, baustelle: o.name, tag: de(tagVon(o)), stunden: o.stunden, stand: a, text: b.text })
+      }
+      return { id: 'bed.' + k, name: s.label || k, ort, verantwortlich: wer(profil),
+        satz: q.nichtGelesen ? (/^noch nicht geprüft/.test(q.nichtGelesen) ? `${s.label}: noch nicht geprüft.` : `${s.label}: nicht gelesen (${q.nichtGelesen}).`) : s.faelle ? `${s.faelle} ${s.faelle === 1 ? 'Fall' : 'Fälle'} offen${inStd ? `, ${T(q.ist)} betroffen` : ''}.` : 'Kein offener Fall.',
+        faelle: s.faelle ?? null, stundenBetroffen: !q.nichtGelesen && inStd ? r1(q.ist) : null, nichtGelesen: q.nichtGelesen || null, woche: je,
+        wocheText: Object.entries(je).filter(([, n]) => n).map(([a, n]) => `${n} ${WORT[a]}`).join(', '), betroffen, texte: haeufig(texte) }
+    })
+    return { STUNDEOUT: { stand: jetzt.toISOString(), gerechnetFuer: jetzt.toISOString(), heute: K.heute, kw: 'KW ' + K.kw,
+      legende: { soll: 'was bis jetzt fertig sein sollte, aus bekannten Fristen', ist: 'was die App wirklich gelesen hat', unterwegs: 'noch nicht abgeschlossen, aber noch nicht verloren', fenster: andere ? fenster : 'Montag bis jetzt, nur Schichten, deren Zeit vorbei ist' },
+      engpass: engpassVon(S), summe: { stunden: S.summe.stunden, verloren: S.summe.verlust, unterwegs: S.summe.offen },
+      woche52: { schichten: el.length, stunden: summeStd(el), einsaetze: S.schichten.length },   // le nom vient de la page (rest.mjs) ; c'est la semaine de K.montag
+      wochen, bahnhoefe, bedingungen, nichtGelesen: (S.nichtGelesen || []).map((x) => x.text) } }
+  },
+}
