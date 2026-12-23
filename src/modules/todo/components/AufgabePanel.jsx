@@ -44,7 +44,7 @@
 //  LES ANCRES. Chaque zone et chaque geste porte son `data-anker`, pour que
 //  le registre des pages (F7) puisse les citer sans deviner une position.
 // ============================================================
-import { zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useCallback, useMemo, useState } from "react";
+import { zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -538,7 +538,7 @@ export default function AufgabePanel({
               title={tt("Dieser Filter bleibt auf diesem Gerät gespeichert.")}
             >
               <span>{tt(f.label)}</span>
-              <span className="aufg-f-z">{zahlOderStrich(zaehler[f.id])}</span>
+              <span className="aufg-f-z">{zahlOderStrich(zaehler[f.id], QUELLE.aufgaben)}</span>
             </button>
           )
           : (
