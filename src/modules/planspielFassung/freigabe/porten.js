@@ -5,6 +5,8 @@ export const SCHALTER = Object.freeze([
   { id: "simulieren", name: "Simulieren und übernehmen", satz: "Probiert alles aus und übernimmt ein Ergebnis." },
   { id: "einstellen", name: "Einstellen", satz: "Ändert Fristen, Vertretungen und Zuständigkeiten." },
 ]);
+/** Die vierte Spalte : zu sehen, nie umzulegen (der Server weist es ebenso ab). */
+export const TIEF = Object.freeze({ name: "Tiefe Einstellungen", satz: "Ändert Soll, Abläufe und Motoren.", wer: "Nur Administrator" });
 export const FEST = "Soll, Abläufe und Motoren stellt nur der Administrator ein.";
 const drei = (w) => ({ lesen: !!(w && w.lesen), simulieren: !!(w && w.simulieren), einstellen: !!(w && w.einstellen) });
 export const gleich = (a, b) => SCHALTER.every((s) => drei(a)[s.id] === drei(b)[s.id]);

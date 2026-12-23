@@ -5,7 +5,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { rechteAbonnieren, rechteLaden } from "../../../lib/rechte.js";
 import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { FREIGABE_TITEL } from "./schalter.js";
-import { SCHALTER, FEST, umlegen, unterschied, zurueckMoeglich, wann, dieApp, freigabeLesen, freigabeSetzen } from "./porten.js";
+import { SCHALTER, TIEF, FEST, umlegen, unterschied, zurueckMoeglich, wann, dieApp, freigabeLesen, freigabeSetzen } from "./porten.js";
 import { STIL } from "./stil.js";
 
 const profilName = (p) => DROLE_LABEL[p] || "Unbekanntes Profil";
@@ -43,15 +43,15 @@ export default function PlanspielFreigabe({ supabase = null, tt = (s) => s, star
       {!stand && !fehler && <p className="pfg-unter" role="status">{tt("Die Freigaben werden gelesen …")}</p>}
       {stand && <>
         <div className="pfg-tafel">
-          <div className="pfg-kopf" aria-hidden="true"><span>{tt("Profil")}</span>{SCHALTER.map((s) => <span key={s.id} title={tt(s.satz)}>{tt(s.name)}</span>)}</div>
+          <div className="pfg-kopf" aria-hidden="true"><span>{tt("Profil")}</span>{SCHALTER.map((s) => <span key={s.id} title={tt(s.satz)}>{tt(s.name)}</span>)}<span title={tt(TIEF.satz)}>{tt(TIEF.name)}</span></div>
           {stand.profile.map((p) => (
             <div key={p.profil} className="pfg-zeile" role="group" aria-label={tt(profilName(p.profil))} aria-busy={laeuft === p.profil} data-profil={p.profil}>
               <div className="pfg-wer"><b>{tt(profilName(p.profil))}</b><span>{tt(kontenSatz(p.konten))}</span></div>
               {p.profil === "master" ? <span className="pfg-immer">{tt("Darf immer alles.")}</span>
-                : SCHALTER.map((s) => (
+                : <>{SCHALTER.map((s) => (
                   <button key={s.id} type="button" role="switch" className="pfg-schalter" aria-checked={p.werte[s.id]} aria-label={`${tt(profilName(p.profil))}: ${tt(s.name)}`} title={tt(s.satz)}
                     data-schalter={s.id} disabled={!!laeuft} onClick={() => setzen(p.profil, umlegen(p.werte, s.id, !p.werte[s.id]), p.werte)}>
-                    <i aria-hidden="true" /><span className="pfg-name">{tt(s.name)}</span></button>))}
+                    <i aria-hidden="true" /><span className="pfg-name">{tt(s.name)}</span></button>))}<span className="pfg-tief" title={tt(TIEF.satz)}><span className="pfg-name">{tt(TIEF.name)}</span><span>{tt(TIEF.wer)}</span></span></>}
             </div>))}
           <p className="pfg-fest" data-anker="planspiel.freigabe.fest">{tt(FEST)}</p>
         </div>

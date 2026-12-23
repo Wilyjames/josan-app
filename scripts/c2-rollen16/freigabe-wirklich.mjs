@@ -14,6 +14,7 @@ for (const breite of [1440, 390]) {
   await s.geh("/planspiel_freigabe"); await T(".pfg-zeile").first().waitFor({ timeout: 20000 }); await s.ruhig(8000, 600);
   soll((await T(".pfg-zeile").count()) === 15 && (await T(".pfg [role=switch]").count()) === 42, `${breite} : 15 Profile, 14 × 3 Schalter, der Administrator ohne Schalter`);
   soll((await T(".pfg-fest").innerText()) === "Soll, Abläufe und Motoren stellt nur der Administrator ein.", `${breite} : der feste Satz`);
+  soll((await T(".pfg-tief").count()) === 14 && /Tiefe Einstellungen/.test(await T(".pfg").innerText()), `${breite} : die vierte Spalte steht da und ist nicht umzulegen`);
   soll(await P.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && [...document.querySelectorAll(".pfg *")].every((e) => e.getBoundingClientRect().right <= innerWidth + 1)), `${breite} : nichts ragt hinaus`);
   await s.bild(path.join(aus, `freigabe-${breite}.jpg`));
   const q = (id) => T(`.pfg-zeile[data-profil=qm] [data-schalter=${id}]`);
@@ -28,8 +29,15 @@ for (const breite of [1440, 390]) {
   await T(".pfg-verlauf li button").first().click(); await P.waitForTimeout(300); await s.ruhig(8000, 600); await q("lesen").click(); await P.waitForTimeout(300); await s.ruhig(8000, 600);
   d = await darf("qm"); soll(d.l && !d.s && !d.e, `${breite} : wieder wie am Anfang`);
   const k = s.konsole.filter((x) => !/Failed to load resource/.test(x)), h = s.http4.filter((x) => /planspiel_freigabe|rechte_setzen/.test(x)); soll(!k.length && !h.length, `${breite} : kein Fehler der Seite ${k.concat(h).slice(0, 3).join(" | ")}`);
+  if (breite === 1440) { await s.geh("/stamm"); const tuer = T('[data-anker="stammdaten.planspiel_freigabe"]'); await tuer.waitFor({ timeout: 30000 }); await tuer.click(); await T(".pfg-zeile").first().waitFor({ timeout: 20000 }); soll(true, "aus den Stammdaten : ein Klick"); }
   await s.zu();
 }
+{ // aus der Seite des Planspiels : dieselbe Nachricht wie ihr Knopf « Freigabe für Profile »
+  const s = await bank.sitzung({ drole: "master", breite: 1440 }), P = s.page; await P.locator("iframe").first().waitFor({ timeout: 60000 }); await s.ruhig(15000, 800);
+  const f = await (await P.locator("iframe").first().elementHandle()).contentFrame();
+  const antwort = await f.evaluate(() => new Promise((gut) => { addEventListener("message", (e) => { if (e.data && e.data.art === "geste-antwort") gut(JSON.stringify(e.data)); }); setTimeout(() => gut("keine Antwort"), 8000); parent.postMessage({ art: "geste-oeffnen", nr: 1, pfad: "/planspiel_freigabe" }, location.origin); })).catch(() => "Seite schon zu");
+  const da = await P.locator(".pfg-zeile").first().waitFor({ timeout: 20000 }).then(() => true, () => false);
+  soll(da, `aus der Seite des Planspiels : ein Klick (${antwort})`); await s.zu(); }
 for (const drole of ["chefin", "einsatzleiter"]) { const s = await bank.sitzung({ drole, breite: 1440, planspiel: false }); await s.geh("/planspiel_freigabe"); await s.ruhig(8000, 600);
   soll(!(await s.page.locator(".pfg").count()) && !(await s.page.locator('[data-anker="menue-eintrag-planspiel_freigabe"]').count()), `${drole} : weder Menü noch Ansicht`); await s.zu(); }
 await bank.kartePosen(["planspiel:rechte_1223"].slice(1)); const s = await bank.sitzung({ drole: "master", breite: 1440, planspiel: false });

@@ -5,7 +5,7 @@ export const STIL = `
 .pfg p{margin:0}
 .pfg .pfg-unter{margin:.25rem 0 1.25rem;color:var(--tx-muted);font-size:var(--fs-sm);line-height:1.3125rem;max-width:40rem}
 .pfg-tafel{background:var(--flaeche);border:1px solid var(--linie);border-radius:1.125rem;overflow:clip}
-.pfg-kopf,.pfg-zeile{display:grid;grid-template-columns:minmax(11rem,1.3fr) repeat(3,minmax(7rem,1fr));gap:.75rem;align-items:center;padding:0 1.25rem}
+.pfg-kopf,.pfg-zeile{display:grid;grid-template-columns:minmax(11rem,1.3fr) repeat(4,minmax(7rem,1fr));gap:.75rem;align-items:center;padding:0 1.25rem}
 .pfg-kopf{position:sticky;top:3.5rem;z-index:2;background:var(--flaeche);border-bottom:1px solid var(--linie);min-height:3.25rem;color:var(--tx-muted);font-size:var(--fs-xs);line-height:1.125rem;font-weight:600}
 .pfg-zeile{min-height:3.5rem;border-top:1px solid var(--linie-weich,var(--linie))}
 .pfg-kopf+.pfg-zeile{border-top:0}
@@ -20,7 +20,8 @@ export const STIL = `
 .pfg-schalter[aria-checked=true] i{background:#1f8a5b}
 .pfg-schalter[aria-checked=true] i::after{transform:translateX(1.125rem)}
 .pfg-schalter:focus-visible,.pfg button:focus-visible{outline:2px solid var(--akzent);outline-offset:3px;border-radius:.5rem}
-.pfg-schalter .pfg-name{display:none}
+.pfg .pfg-name{display:none}
+.pfg-tief{color:var(--tx-muted);font-size:var(--fs-sm);line-height:1.3125rem}
 .pfg-fest{padding:1rem 1.25rem;border-top:1px solid var(--linie);color:var(--tx-muted);font-size:var(--fs-sm);line-height:1.3125rem}
 .pfg-meldung{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;min-height:3.25rem;margin:0 0 1rem;padding:.25rem 1.25rem;border-radius:.75rem;background:var(--flaeche);border:1px solid var(--linie);font-size:var(--fs-sm);line-height:1.3125rem}
 .pfg-unten{position:sticky;bottom:1rem;z-index:3}
@@ -37,7 +38,8 @@ export const STIL = `
 .pfg-zeile:first-of-type{border-top:0}
 .pfg-immer{grid-column:auto}
 .pfg-schalter{width:100%;justify-content:space-between;flex-direction:row-reverse}
-.pfg-schalter .pfg-name{display:inline}
+.pfg .pfg-name{display:inline}
+.pfg-tief{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:2.75rem}
 .pfg-fest,.pfg-meldung{padding-inline:1rem}
 .pfg-unten{bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
 }
