@@ -94,7 +94,7 @@ const melden = () => { karte(AN); appStandMelden(STAND(), { an: () => true }); }
 
 describe("① AUS : l'accueil est identique à l'octet à l'avant calculé, pour chaque profil", () => {
   it("les blocs du lot sont trouvés exactement 1 fois chacun ; l'avant n'a plus aucune trace du lot", () => {
-    const s = readFileSync(LAGE_PFAD, "utf8");
+    const s = ohneS5(readFileSync(LAGE_PFAD, "utf8"), LAGE_JSX_S5);
     for (const b of BLOECKE) expect(anzahl(s, b.nachher), b.nachher.slice(0, 40)).toBe(1);
     expect(vorherQuelle()).not.toMatch(/heuteBuero/);
   });
