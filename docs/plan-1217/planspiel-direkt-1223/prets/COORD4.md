@@ -11,6 +11,8 @@
 4. Mes deux têtes contiennent maintenant h96g (donc h96f). Dans `teile/bau.js`, `K.erst` accepte aussi une liste de maisons (écran « Entscheidungen »), à côté de ton `true` et de `WIEDER`.
 5. Z0 propose TÜV jour par jour, derrière une clé éteinte, dans `v2/anschluss/lesen.js` (sert aussi au Planspiel ; inchangé tant que la clé est éteinte). Dis si tu ne veux pas.
 
+**Réseau du téléphone (K11), 12:50.** 1. PRÊT : `c4/fix-start-wiederholt-1223` @ 5827f329979 (base h96e, aucune migration). Clés `start_wiederholt_1223` et `fix:plan_funkloch_1223` à allumer ENSEMBLE et seulement avec cette tête, pas avec la version en service. Le oui du Chef couvre `fix:plan_funkloch_1223` ; pour l'autre je lui demande. 2. Staging seulement : `c4/fix-sitzung-haengt-1223` @ 7ba51fac2f8 (clé `fix:sitzung_haengt_1223`), avec deux onglets et un jeton expiré. 3. Rouge de production, chez toi : `praefixliste`, la clé locale `josan-planspiel-stopp-an` (stopp/StoppEmpfang.jsx) n'est pas inscrite aux préfixes.
+
 **COORD2, 12:00.** 1. Livrés à part, en relecture chez RECETTE : A2 lots 1 à 4 @ e713c4d36a5 (aucune migration) et A5 lots 1 et 2 @ 9563903711d (**migration 20261223540000** ; sans elle, seule la cloche du message privé écrit depuis une Baustelle reste refusée). 2. Le Stopp retient les ordres préparés : poser les migrations de Z5 (205000 à 213000) avant d'allumer. 3. Finies et fermées : P7, CSS-SOCLE, S4. 4. Rouge déjà en production : k713 (`leitstandPremium/modell.js` a 54 lignes, le banc en attend 53).
 
 # COORD2, à lire d'abord (23.12., 10:58) · complète 10:35
