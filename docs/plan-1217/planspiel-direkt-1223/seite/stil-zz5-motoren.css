@@ -14,7 +14,7 @@
 #motoren .pkt{flex:none;background:var(--t);color:var(--t)}
 #motoren .mvs{margin-left:auto;font-style:normal;color:var(--txt3);white-space:nowrap}
 #motoren [data-z=ruft] .mvs{color:var(--t)}
-#motoren .mvz{height:28px;line-height:28px;display:flex;align-items:baseline;gap:4px;font-size:14px;color:var(--txt2);white-space:nowrap;font-variant-numeric:tabular-nums}
+#motoren .mvz{height:28px;line-height:18px;display:flex;align-items:baseline;gap:4px;font-size:14px;color:var(--txt2);white-space:nowrap;font-variant-numeric:tabular-nums}
 #motoren .mvz b{color:var(--txt);font-weight:600;font-size:24px;line-height:28px;letter-spacing:-.3px}
 #motoren .mvz em{font-style:normal;color:var(--txt3)}
 #motoren .mvt{color:var(--txt);overflow-wrap:break-word}
@@ -28,12 +28,13 @@
 @media(min-width:951px) and (max-width:1500px){#motoren button{padding:var(--a2) 10px}}
 /* Schmaler: Die Schilder behalten ihre Breite, das Band lässt sich mit dem Finger schieben. Das angeschnittene Schild zeigt, dass es weitergeht. */
 @media(max-width:1240px){#motoren{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}#motoren::-webkit-scrollbar{display:none}#motoren button{flex:0 0 160px;scroll-snap-align:start}}
-@media(max-width:740px){#motoren button{flex-basis:168px}}
+/* Hand (bis 950, Platz und Lage bestimmt stil-zz4-telefon.css): eine Zeile, Name und Zahl. Was die Zahl heißt, liest die Stimme, und die Ansicht zeigt es. */
+@media(max-width:950px){#rahmen>#motoren button{flex:0 0 auto;flex-direction:row;height:43px;font-size:14px}#rahmen>#motoren .mvn b{font-size:14px}#rahmen>#motoren .mvz{height:20px;line-height:20px}#rahmen>#motoren .mvz b{font-size:15px;line-height:20px;letter-spacing:0}}
 /* Vollbild: Das Band liegt unter dem Kopf über der Stadt, alles darunter rückt um seine Höhe nach (--kopf). Am Telefon steht dort nur Name und Zahl, damit die Stadt Platz behält. */
 #rahmen.voll{--mvk:54px;--mvh:98px;--kopf:calc(var(--mvk) + var(--mvh))}
 #rahmen.voll header{height:var(--mvk)}
 #rahmen.voll>#motoren{position:absolute;left:0;right:0;top:var(--mvk);height:var(--mvh);overflow-y:hidden;z-index:12;background:color-mix(in srgb,var(--p1) 94%,transparent);border-top:1px solid var(--haar)}
-@media(max-width:740px),(max-height:520px){
+@media(min-width:951px) and (max-height:520px){
 #rahmen.voll{--mvk:52px;--mvh:44px}
 #rahmen.voll header{grid-template-rows:var(--mvk)}
 #rahmen.voll>#motoren{display:flex;overflow-x:auto}

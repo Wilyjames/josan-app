@@ -20,7 +20,7 @@ const inAnsicht = (T, i) => T.js(i => {
   if (i === 4) { const a = z(/(\d+) (?:Ausfälle reißen|Ausfall reißt) Schichten auf/), b = z(/(\d+) Ausfälle geprüft/); return a && b ? [a[0] + ' von ' + b[0]] : null; }
   if (i === 6) { const m = z(/Der beste Plan der Woche.*?([\d.]+,\d\d) €/); return m ? [Math.round(+m[0].replace(/\./g, '').replace(',', '.')).toLocaleString('de-DE') + ' €'] : null; }
   if (i === 7) return z(/(\d+ Personen) haben zuletzt/);
-  if (i === 8) return z(/(\d+) ?warte(?:t|n) auf dein Ja/);
+  if (i === 8) return z(/(\d+)warten auf dein Ja/) /* die Kachel: Zahl und Wort ohne Lücke */;
   return null;
 }, i);
 /* Vorschau: der Punkt des Schildes steht in einem der fünf Zeiträume */
@@ -31,7 +31,7 @@ await probe('test-27', null, async T => {
   T.pruefe('A1 Neun Schilder stehen beim Öffnen da, jedes mit Namen', A0.n === 9 && A0.namen);
   await fertig(T); const S1 = await schilder(T); console.log(S1.map(q => `   ${q.n}: ${/€/.test(q.t) ? '(Betrag)' : q.t} · ${q.s}`).join('\n'));
   T.pruefe('A2 Jedes Schild trägt ein Ergebnis und einen Zustand', S1.every(q => q.t.length > 3 && /^(ruft dich|ruhig|rechnet|fehlt)$/.test(q.s)));
-  const eng = await T.js(() => [...document.querySelectorAll('#motoren button, #motoren .mvn, #motoren .mvz, #motoren .mvt')].filter(e => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1).length);
+  const eng = await T.js(() => [...document.querySelectorAll('#motoren button, #motoren .mvn, #motoren .mvz, #motoren .mvt')].filter(e => getComputedStyle(e).clipPath === 'none' /* nur für die Stimme: nicht gemeint */ && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1)).length);
   T.pruefe('A3 Kein Text ist abgeschnitten', eng === 0, eng + ' Stellen');
   const stadt = await T.js(() => { const r = document.getElementById('stadt').getBoundingClientRect(), b = document.getElementById('motoren').getBoundingClientRect(); return { h: Math.min(innerHeight, r.bottom) - r.top, b: b.height, quer: document.documentElement.scrollWidth - innerWidth }; });
   T.pruefe('A4 Die Stadt bleibt sichtbar, die Seite wird nicht breiter', stadt.h >= (T.klein ? 380 : 560) && stadt.b <= 115 && stadt.quer <= 0, JSON.stringify(stadt));
