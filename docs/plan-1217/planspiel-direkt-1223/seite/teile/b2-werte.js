@@ -12,11 +12,13 @@ function profilWerte(p) { const l = faelleVon(p), of = l.length || UNGELESEN.has
 /* Der Zeitraum steht neben der Zahl: ab jetzt, bis zum letzten Tag der Woche. Josan sagt dieselbe Zahl mit demselben Zeitraum (src/modules/planspielFassung/josan/gefahr.js).
    „In Gefahr“ zählt der Wochenplan UND die Fälle. Fehlen die Fälle, ist die Zahl nur ein Teil: beim Öffnen „wird gelesen“, nach einem Ausfall „mindestens“.
    Ist nichts in Gefahr, aber jemand hat noch nicht zugesagt, steht das da (gelb) und nicht „nichts“. */
+/* Was dieses Profil nicht liest und eine Schicht noch aufhalten kann (REST.kz, gerechnet in der App): Dann ist jede Summe nur ein Teil, und die Seite nennt, was fehlt. */
+const kopfFehlt = () => { const l = ((REST.kz || {}).luecke || {}).ng; return (Array.isArray(l) ? l : []).map(x => (typeof x === 'string' ? x : x.name)); };
 function gefahrWert(g, h, ohne) {
   const n = zahl(g.length, 'Schicht', 'Schichten');
   const ab = 'In Gefahr ab jetzt';
-  if (ohne && (BALD || !g.length)) return [ab, NGW, C.gelb, '', 'gefahr'];
-  if (g.length) return [ab, (ohne ? 'mind. ' : '') + komma(h) + ' Std.', C.rot, n, 'gefahr'];
+  if ((ohne && (BALD || !g.length)) || (!g.length && kopfFehlt().length)) return [ab, NGW, C.gelb, '', 'gefahr'];
+  if (g.length) return [ab, (ohne || kopfFehlt().length ? 'mind. ' : '') + komma(h) + ' Std.', C.rot, n, 'gefahr'];
   const z = KLAR.wartet(); return z.length ? ['Zusage fehlt', KLAR.hs(KLAR.summe(z)) || zahl(z.length, 'Schicht', 'Schichten'), C.gelb, zahl(z.length, 'Schicht', 'Schichten'), 'gefahr'] : [ab, 'nichts', C.mint, '', 'gefahr'];
 }
 /* Zu eng? Am Telefon haben die Zahlen eine eigene Zeile (dann bricht sie um), sonst stoßen sie an die Werkzeuge. */
