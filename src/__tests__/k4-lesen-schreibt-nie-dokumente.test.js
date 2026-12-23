@@ -85,7 +85,6 @@ async function laden({ demo }) {
     data: (await import("../lib/demoData.js")).demoData(),
   };
   M.R.setRechteZeilen(null);
-  if (!demo) (await import("../data/backendFlag.js"))._readFromFuerBank({});   // 23.12 · C4-ABNAHME-3 : la carte est LUE (vide) — jamais lue, aucun automate n'écrit (c4-abnahme3-1223)
 }
 
 /** Prod-Abzug 85caef48e, wörtlich : alle Zeilen mit plan.write oder schreiben.dateien. */

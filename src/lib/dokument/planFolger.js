@@ -213,7 +213,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
     offen: [], vorgabe: { standard: [], name: [] },
     // R3.4 : ce que la dérivation voyait autrement, sans changement du plan depuis (rien d'écrit).
     gehalten: 0, ohneKommando: 0, akte: { angelegt: [], uebernommen: 0, offen: [] } };
-  if (!ablage || typeof ablage.nachfuehren !== "function") return { ...bilanz, nichtGemessen: true }; if (!(typeof aufKommando === "boolean" && typeof nachKommando === "boolean") && einstellungenFehlen(freigabe)) return { ...bilanz, ohneEinstellungen: true, nichtGemessen: true };
+  if (!ablage || typeof ablage.nachfuehren !== "function") return { ...bilanz, nichtGemessen: true };
   const nurAufKommando = await planFolgerAufKommando({ schalter: aufKommando }); const geste = freigabe instanceof Set && freigabe.size > 0; const haltNachKommando = !geste && (typeof nachKommando === "boolean" ? nachKommando : nachfuehrenAufKommandoAn()); let gruppeJetzt = "";   // 17.11 · dokument:nachfuehren_auf_kommando : AN, une pièce existante n'est plus réécrite par le passage, elle attend le clic (geste = la liste des chaînes libérées par ce clic)
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
   if (!weeks || !weeks.length) return { ...bilanz, nichtGemessen: true }; const lnArtKarte = await lnArtKarteLesen(); const bp = bueroProjekte !== undefined ? bueroProjekte : await bueroProjekteLesen(); if (Array.isArray(bp) && bp.length) data = { ...data, bueroProjekte: bp };   // OF-1 : AUS = rien lu, `data` inchangé   // HOTFIX LN-PAPIER (AN) : une lecture par passage
@@ -460,7 +460,7 @@ function planFolgerDiag(art) {
   catch { /* un journal muet ne change rien au passage */ }
 }
 export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", anlass = null, kopf = () => sKopf("state:dokumente"), lager = geraetLager(), darf = darfPlanFolgen, rechteFrist = PLANFOLGER_RECHTE_FRIST_MS, freigabe = null, nurGruppe = null, nachKommando = null } = {}) {
-  if (einstellungenFehlen(freigabe)) return { ...leereBilanz(), ohneEinstellungen: true, nichtGemessen: true }; if (!DEMO && istTeamModus() && !(await rechteDa(rechteFrist))) { planFolgerDiag("ohneRechte"); return { ...leereBilanz(), ohneRecht: true, nichtGemessen: true }; }
+  if (!DEMO && istTeamModus() && !(await rechteDa(rechteFrist))) { planFolgerDiag("ohneRechte"); return { ...leereBilanz(), ohneRecht: true, nichtGemessen: true }; }
   if (!darf(String(wer || "").split("|")[0])) return { ...leereBilanz(), ohneRecht: true };
   // 04.11.2026 · AUD-D08-406 — l'hôte (App.jsx) ne passe que le plan et les Stammdaten : les absences
   // (Präsenz « abwesend », Urlaub/Krank genehmigt) se lisent ici, pour que la dérivation ne mette pas une
@@ -579,10 +579,3 @@ async function lnArtKarteLesen() {
   if (!lnVorbereitetNurAufWunsch()) return null;
   try { return lnArtKarteAus(await lnArtSGet("state:ln", {})); } catch { return {}; }
 } /** HF14 (17.11.2026) · `dokument:akte_mit_checkliste` = "an" (clé neuve, AUS) : l'Akte de la grappe naît avec la Checkliste préparée par le plan. Fiche : docs/schalter/dokument-akte-mit-checkliste.md. */ export const AKTE_MIT_CHECKLISTE_SCHALTER = "dokument:akte_mit_checkliste"; export const AKTE_MIT_CHECKLISTE_GRUND = "Akte mit der Checkliste aus dem Wochenplan angelegt"; async function akteMitChecklisteAn() { try { const { schalterAn } = await import("../../data/backendFlag.js"); return !!schalterAn(AKTE_MIT_CHECKLISTE_SCHALTER); } catch { return false; } } async function aktenStandard() { const [{ aktenRepository }, { akteFuerGruppe }] = await Promise.all([import("../../modules/projekte/repository.js"), import("../akte.js")]); return { lesen: () => aktenRepository.lesen(), finden: akteFuerGruppe, konsolidieren: ({ gruppe, kunde, grund }) => aktenRepository.konsolidieren({ gruppe, kunde }, { grund }) }; } /** 17.11.2026 · « Nach Plan aktualisieren » — LE GESTE de la personne sur UNE pièce marquée (dokument:nachfuehren_auf_kommando) : le même passage, pour SA grappe et SA chaîne seulement, écrit par la même porte (`nachfuehren`, droit de la personne), trace à son nom ; pas de naissance, l'Akte reprise ici (HF14). */ export async function nachPlanAktualisieren(data, { ablage, von = "Disposition", wer = "", kette = "", gruppe = "", darf = undefined, rechteFrist = undefined } = {}) { const k = String(kette || "").trim(); if (!k || !ablage) return { refus: { code: "keine_kette" }, geschrieben: 0 }; const b = await planFolgenAufGeraet(data, { ablage, von, wer, anlass: "geste", lager: null, freigabe: new Set([k]), nurGruppe: String(gruppe || "") || null, ...(darf ? { darf } : {}), ...(rechteFrist != null ? { rechteFrist } : {}) }); const neu = [...((b.ln && b.ln.neue_version) || []), ...((b.checkliste && b.checkliste.neue_version) || [])]; const refus = [...((b.ln && b.ln.refus) || []), ...((b.checkliste && b.checkliste.refus) || [])]; return { bilanz: b, geschrieben: neu.length, refus, ohneRecht: !!b.ohneRecht }; }
-// 23.12.2026 · C4-ABNAHME-3 — LES RÉGLAGES PAS ENCORE LUS (app_config en 503) NE SONT PAS DES RÉGLAGES ÉTEINTS.
-// `ln:auf_kommando` et `dokument:nachfuehren_auf_kommando` RETIENNENT des documents quand elles sont allumées : lues
-// comme éteintes, elles laissaient naître LN et Checklisten. Sans carte, le passage ne mesure rien et n'écrit rien ;
-// le clic d'une personne (`freigabe`, les chaînes qu'elle libère) passe toujours. Le passage repart avec la carte (App.jsx).
-// Un appelant qui donne lui-même les deux réglages (`aufKommando`, `nachKommando`) ne les attend pas.
-import { automatikDarf } from "../automatikTor.js";
-function einstellungenFehlen(freigabe) { return !(freigabe instanceof Set && freigabe.size > 0) && !automatikDarf(); }

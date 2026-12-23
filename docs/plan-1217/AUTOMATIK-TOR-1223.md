@@ -4,7 +4,7 @@ Branche `c2/fix-app-config-ungelesen-1223`, base 95cbba9b7a7. Alerte de C4-ABNAH
 
 ## Le défaut
 `app_config` répond 503 au démarrage. Toutes les clés paraissent éteintes. Or deux clés allumées RETIENNENT des documents :
-`ln:auf_kommando` et `dokument:nachfuehren_auf_kommando`. Lues comme éteintes, l'automate du Wochenplan (`lib/dokument/planFolger.js`)
+`ln:auf_kommando` et `dokument:nachfuehren_auf_kommando`. Lues comme éteintes, l'automate du Wochenplan (`lib/dokument/planFolger.js`, fermé par COORD4 @ 84bcfdff1c5)
 posait LN et Checklisten. Les sentinelles envoyaient aussi leurs cloches, au nom de la personne connectée.
 
 ## La règle
@@ -12,7 +12,7 @@ Une clé non lue n'est pas une clé éteinte. Tant que la première lecture n'a 
 Le geste d'une personne passe toujours. Dès que la carte est lue, l'automate repart seul, sans rechargement.
 Une carte déjà lue garde ses valeurs quand une relecture tombe.
 
-Une réponse sans la ligne `read_from` compte comme « pas lue » : on ne sait pas, donc on n'écrit pas.
+Une réponse sans la ligne `read_from` est une lecture : les clés sont alors vraiment éteintes (`konfigHatGeantwortet()`).
 En démo et dans un banc sans lecture, rien ne change.
 
 ## Où

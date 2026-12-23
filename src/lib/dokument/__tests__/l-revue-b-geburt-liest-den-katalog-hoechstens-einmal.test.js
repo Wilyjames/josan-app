@@ -62,7 +62,6 @@ async function aufbauen() {
   vi.spyOn(console, "info").mockImplementation(() => {});
   const S = await import("../../storage.js");
   S.setDemo(false);
-  (await import("../../../data/backendFlag.js"))._readFromFuerBank({});   // 23.12 · C4-ABNAHME-3 : la carte est LUE (vide) — jamais lue, aucun automate n'écrit (c4-abnahme3-1223)
   return S;
 }
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); RPC.stand = null; });

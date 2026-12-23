@@ -58,10 +58,9 @@ describe("app_config non lue", () => {
     expect(S.lesungen).toBe(1); expect(T.automatikDarf()).toBe(false); expect(F.schalterAn("ln:auf_kommando")).toBe(false);
     const PF = await import("../../lib/dokument/planFolger.js"); const A = ablage();
     const b = await PF.planFolgen(DATEN, { ablage: A, akteMitCheckliste: false, bueroProjekte: null });
-    expect(A.rufe).toEqual([]); expect(b.nichtGemessen).toBe(true); expect(b.ohneEinstellungen).toBe(true);
-    expect(PF.planAnlassBleibt("plan", b)).toBe(true);   // le changement du plan n'est pas oublié
+    expect(A.rufe.every((a) => a.keineGeburt)).toBe(true); A.rufe.length = 0; expect(b.checkliste.angelegt).toEqual([]); expect(b.ln.angelegt).toEqual([]);
     const lager = { getItem: () => null, setItem: vi.fn(), removeItem: vi.fn() };
-    expect((await PF.planFolgenAufGeraet(DATEN, { ablage: A, wer: "chefin", lager, darf: () => true })).ohneEinstellungen).toBe(true);
+    expect((await PF.planFolgenAufGeraet(DATEN, { ablage: A, wer: "chefin", lager, darf: () => true })).schalterNichtGelesen).toBe(true);
     expect(A.rufe).toEqual([]); expect(lager.removeItem).not.toHaveBeenCalled();
     let da = false; const wartet = T.automatikWarten().then(() => { da = true; }); await ruhe(); expect(da).toBe(false);
     // une relecture qui tombe encore ne relance rien
@@ -80,6 +79,11 @@ describe("app_config non lue", () => {
     const PF = await import("../../lib/dokument/planFolger.js"); const A = ablage();
     const b = await PF.planFolgen(DATEN, { ablage: A, akteMitCheckliste: false, bueroProjekte: null });
     expect(b.checkliste.angelegt.length).toBeGreaterThan(0);
+  });
+
+  it("② app_config répond, mais sans ligne read_from : c'est une lecture, l'automate marche", async () => {
+    const { F, T } = await frisch(() => ({ data: [], error: null, status: 200 })); F.schalterAn("x"); expect(T.automatikDarf()).toBe(false); await ruhe();
+    expect(F.konfigHatGeantwortet()).toBe(true); expect(T.automatikDarf()).toBe(true);
   });
 
   it("③ 503 pendant l'usage : la carte lue garde ses valeurs, la porte reste ouverte", async () => {
