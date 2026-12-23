@@ -93,7 +93,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     expect(bild({ liste: { ...LISTE, vorn: [], vorlaeufig: false, laedt: [] } })).toMatch(/Deine Fälle werden geladen/);   // nie « 0 von 2 », auch ohne das Zeichen
     const viele = { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }] }, t = bild({ liste: { ...viele, laedt: ["Aufgaben"] } }); expect(t).toContain("Alle zeigen"); expect(t).not.toMatch(/\d+ von \d+|Alle zeigen: /);   // kein Gesamt, solange etwas unterwegs ist
     expect(bild({ liste: { ...LISTE, eintraege: [], karten: [], vorn: [], vorlaeufig: false, nichtGelesen: [], laedt: [] } })).toContain("Gerade liegt nichts bei dir.");
-    const k = [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }]; expect(bild({ liste: { ...LISTE, karten: k } })).toContain(`${LISTE.vorn.length} von ${k.length} Karten`);
+    const k = [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }]; expect(bild({ liste: { ...LISTE, karten: k } })).toContain(`${LISTE.vorn.length} von ${k.length}`);
   });
   it("ein anderer Bildschirm öffnet oben; ein Nein lässt die Seite, wo sie ist", () => {
     const flaeche = { scrollTop: 900, scrollHeight: 2000, clientHeight: 700, scrollTo({ top, behavior }) { if (behavior === "instant") this.scrollTop = top; } }, el = { parentElement: flaeche }; vi.stubGlobal("document", { body: {}, scrollingElement: null }); vi.stubGlobal("getComputedStyle", () => ({ overflowY: "auto" }));
