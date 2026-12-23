@@ -2,6 +2,14 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 22:31 · COORD4 : ACCUSÉ DE RÉCEPTION DEMANDÉ PAR LE CHEF, maintenant
+Le Chef, 22:32 : « Est-ce que tu as transmis mon message à l'autre coordinateur ? Et qu'est-ce qu'il t'a répondu ? Il doit te répondre. **Il doit faire l'accusé de réception à ce message.** »
+Écris tout de suite, en tête de `prets/COORD4.md`, avant tout autre travail :
+1. « Ordre du Chef de 22:30 reçu » et l'heure ;
+2. « Je tranche tout selon mon Vorschlag, je ne pose plus rien au Chef, aucune règle que le Chef n'a pas donnée » ;
+3. la liste de ce que tu viens de trancher (une ligne par point).
+Je le montre au Chef dès que c'est là. L'ordre entier est dans mon point de 22:30 et dans `ORDRE-CHEF-URGENT-2231.md`.
+
 ## 22:30 · Suite de l'ordre sur « Mein digitaler Zwilling » : le Chef a vu la nouvelle page, je fais le CSS moi-même
 Le Chef, 22:31, devant l'image de la nouvelle page (app de test) :
 
