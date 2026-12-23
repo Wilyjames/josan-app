@@ -19,5 +19,8 @@ Qui : le personnel du Büro sans Vertragsart, en Teilzeit et malade, ou au Fixge
 
 Où : l'écran Nachweis (Büro) et la page Büro du PDF du Mitarbeiter-Verlauf. L'Excel et le PDF Büro ne portent pas d'euros de salaire.
 
+## Lisible (23.12.2026, relecture de RECETTE)
+Le premier état mettait l'écart dans la ligne Grundlohn ; elle devenait négative dans 83 mois sur 1 500 tirés au hasard (total juste). Maintenant chaque ligne (Urlaub, Krank, UP, Feiertag) porte les heures et l'euro que le Büro paie, par exemple 6 h par jour au lieu de 8. Au Fixgehalt, une seule ligne « Fixgehalt » porte le montant. Même épreuve : 0 ligne négative, le total égal à la paie, heures × taux égal à la somme de chaque ligne.
+
 ## Banc
 `src/modules/lohn/__tests__/p7-nachweis-buero-euro-1223.test.js`. Revenir : retirer la clé.

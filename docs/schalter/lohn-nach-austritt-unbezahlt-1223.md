@@ -2,7 +2,9 @@
 
 **Position par défaut : AUS.** Clé CLIENT seule (aucune migration). Seul le texte `"an"` allume.
 
-> **NE PAS ALLUMER** avant la relecture de RECETTE et l'accord du Chef.
+> Relu par RECETTE sur 0f0be5e8904 : bon. Le Chef décide de l'allumage.
+
+> **S'allume ENSEMBLE avec `lohn:austritt_abwesenheit_1223`** ; l'autre ne s'allume jamais seule (RECETTE, 23.12.2026).
 
 ## Pour le Chef
 Une personne de chantier dont l'Urlaub ou le Krank accordé dépasse sa date de sortie n'est plus payée après cette date.
@@ -21,7 +23,7 @@ Dans l'app, le bouton « Entfernen » du chantier retire la fiche ; il ne pose p
 ## Ce qu'elle change
 - `kategorienAusDaten` : plus aucun Urlaub, Krank, Schulung ni Feiertag après la sortie, le jour de la sortie reste payé. Toutes les surfaces la lisent (Lohn-Monat, Verlauf, Nachweis, AZK, DATEV, Firmenkosten).
 - Ne change pas : un travail fait après la sortie, un jour Büro validé, une personne sans date de sortie, un mois clos (sa photo fait foi).
-- Limite, à trancher par le Chef : la loi garde le Krank au-delà de la sortie quand l'employeur a licencié À CAUSE de la maladie (EFZG § 8). L'app ne connaît pas la raison d'une sortie ; ce cas se paie à la main.
+- Limite, à trancher par le Chef : la loi garde le Krank au-delà de la sortie quand l'employeur a licencié À CAUSE de la maladie (EFZG § 8). L'app ne connaît pas la raison d'une sortie ; ce cas se paie à la main. À la sortie, l'app affiche un Hinweis si la personne est krank ce jour-là (sans clé, `krankAmAustritt.js`).
 
 ## Avant et après (données inventées, 16,00 €/h, clés de la production)
 Trois jours travaillés, sortie le 10.12, absence accordée du 10.12 au 18.12.

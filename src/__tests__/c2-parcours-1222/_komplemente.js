@@ -50,7 +50,7 @@ export const P7_KOMPLEMENTE = Object.freeze({
     ["if(lebt){setVomServer(r);setLohnGefragt(true);}}).catch(()=>{if(lebt)setLohnGefragt(true);});", "if(lebt)setVomServer(r);}).catch(()=>{});"],
     ["abrechnungenUngelesen({gefragt:lohnGefragt,vomServer,anzahl:meine.length})?tt(ABRECHNUNGEN_UNGELESEN_TEXT):", ""],
     ["vertragWechsel, vertragsart } from \"../lib/vertrag.js\"; import { vertragAbFragen } from \"../modules/lohn/vertragAbFrage.js\"; import { vertragNochBis } from \"../modules/lohn/vertragAbDatum.js\";", "vertragWechsel } from \"../lib/vertrag.js\";"],
-    ["onChange={async e=>{const v3=e.target.value,alt3=m.vertrag;const vab=await vertragAbFragen({ma:m,neuLabel:(vertragsart(v3)||{}).label,heute:ft3Heute(ft3()),frage});if(!vab.ab){if(vab.fehler)toast(vab.fehler,\"warn\");return;}if(!ft3())journal(\"vertragsart_geaendert\",{mitarbeiter:m.name},m.vertrag,v3);", "onChange={e=>{const v3=e.target.value,alt3=m.vertrag;if(!ft3())journal(\"vertragsart_geaendert\",{mitarbeiter:m.name},m.vertrag,e.target.value);"],
+    ["onChange={async e=>{const v3=e.target.value,alt3=m.vertrag;const vab=await vertragAbFragen({ma:m,neuLabel:(vertragsart(v3)||{}).label,heute:ft3Heute(ft3()),frage});if(!vab.ab){if(vab.fehler)frage({titel:tt(\"Vertrag nicht geändert\"),text:vab.fehler,okLabel:tt(\"OK\")});return;}if(!ft3())journal(\"vertragsart_geaendert\",{mitarbeiter:m.name},m.vertrag,v3);", "onChange={e=>{const v3=e.target.value,alt3=m.vertrag;if(!ft3())journal(\"vertragsart_geaendert\",{mitarbeiter:m.name},m.vertrag,e.target.value);"],
     ["vertragWechsel(m,v3,vab.ab)", "vertragWechsel(m,e.target.value,ft3Heute(ft3()))"],
     ["{(()=>{const nb=vertragNochBis(m,heuteIso());return nb?<small className=\"hint\">{tt(\"bis\")} {nb.text}: {(vertragsart(nb.vertrag)||{}).label||nb.vertrag}</small>:null;})()}", ""],
   ].map((p) => Object.freeze(p))),
@@ -62,7 +62,8 @@ export const P7_KOMPLEMENTE = Object.freeze({
   ].map((p) => Object.freeze(p))),
 });
 /** Une révision d'avant ou au milieu du lot P7 : les ajouts présents (une fois) sont retirés, les absents ignorés. */
-export const ohneP7Vorhandene = (pfad, quelle) => (P7_KOMPLEMENTE[pfad] || []).reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, quelle);
+const P7_ERST = ['if(vab.fehler)toast(vab.fehler,"warn");return;}', 'if(vab.fehler)frage({titel:tt("Vertrag nicht geändert"),text:vab.fehler,okLabel:tt("OK")});return;}'];   // la PREMIÈRE écriture (lot 7), corrigée au lot 17
+export const ohneP7Vorhandene = (pfad, quelle) => (P7_KOMPLEMENTE[pfad] || []).reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, quelle.replace(P7_ERST[0], () => P7_ERST[1]));
 
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.

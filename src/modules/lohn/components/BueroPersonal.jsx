@@ -38,7 +38,7 @@ import {
   DISPO_VERZEICHNIS_KEY, FICHE_RECHT_FEHLT, KONDITION_RECHT_FEHLT, DATEV_PNR_RECHT_FEHLT, EMAIL_RECHT_FEHLT, darfBueroLoeschen, darfBueroWiederherstellen, bueroPersonLoeschen, bueroPersonWiederherstellen, LOESCH_GRUND_FEHLT, WIEDERHERSTELLEN_RECHT_FEHLT,
 } from "../bueroPersonal.js";
 // 11.11.2026 · revue complète lohn (P-1, P-2) — les règles pures de cet écran.
-import { konfigStand, konditionenSperre, fehlerText, KONDITIONEN_LESEFEHLER } from "./bueroPersonalSchirm.js";
+import { krankAmAustrittHinweis } from "../krankAmAustritt.js"; import { konfigStand, konditionenSperre, fehlerText, KONDITIONEN_LESEFEHLER } from "./bueroPersonalSchirm.js";
 import ArbeitstageKaesten from "./ArbeitstageKaesten.jsx";   /* T44 · P1 P54 (d2) (c) : les cases « jours de travail », M6 rv0j */
 import { ficheFelderMitTagen, arbeitstageText } from "../arbeitstageFeld.js";
 import { urlaubRegelTageAn } from "../../../lib/arbeitstage.js";
@@ -138,7 +138,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
         }
         const kr = konditionen && kGeaendert() ? await bueroMitFrist(bueroKonditionenSetzen({ maId: fiche.id, k: kWerte(),
           ab: form.eintritt && (form.eintritt > heute || !start.stundenlohn || !!start.stundenlohnAb) ? form.eintritt : heute, akteur: wer, drole, schreibRechte }), tt(BUERO_LOHNSATZ_FRIST)) : null;   // K3-FIX-BUERO (ii) : galt heute noch kein Satz, gilt der erste ab dem Eintritt (die Tür schiebt ihn auf den ersten offenen Monat)
-        toast && toast(`✓ ${form.name} · ${tt("gespeichert")}${giltAb(kr && kr.gueltigAb, heute)}`);
+        toast && toast(`✓ ${form.name} · ${tt("gespeichert")}${giltAb(kr && kr.gueltigAb, heute)}`); if (fiche && form.austritt && form.austritt !== start.austritt) { const kh = await krankAmAustrittHinweis(fiche, form.austritt); if (kh && toast) toast(kh, "warn"); }
       }
       // R355 : die Liste wird im finally aufgefrischt — auch im Fehlerfall (#25 6477110335)
       setOffen(null);
@@ -152,7 +152,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
     try {
       const r = await bueroMitFrist(bueroFicheAendern({ sd, maId: fiche.id, felder: { austritt: datum }, mutiere, drole, schreibRechte }), tt(BUERO_FICHE_FRIST));
       if (!r.ok) { setFehler(r.fehler); toast && toast(r.fehler, "warn"); return; }
-      toast && toast(`✓ ${fiche.name} · ${tt("Austritt")} ${tag(datum)}`);
+      toast && toast(`✓ ${fiche.name} · ${tt("Austritt")} ${tag(datum)}`); const kh = await krankAmAustrittHinweis(fiche, datum); if (kh && toast) toast(kh, "warn");
       setOffen(null);
     } catch (e) { const t = fehlerText(e); setFehler(t); toast && toast(t, "warn"); }   // P-2 : un rejet de la porte ne se tait plus
     finally { setLaeuft(false); try { qc.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ } }

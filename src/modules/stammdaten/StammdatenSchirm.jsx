@@ -55,7 +55,7 @@ import { austrittLohnMelden } from "./austrittLohnGlocke.js";   // L8 v2 (30.11,
 import OnboardingCheckliste from "./OnboardingCheckliste.jsx";   // F4 vague 3 (30.11, C50) : verwaltung:onboarding_checkliste_1130 (AUS)
 import { rechteGeladen, schreibListeSetzen } from "../../lib/rechte.js";
 import { rechteKatalogEinmal } from "../../lib/rechteKatalogEinmal.js";
-import { sGet, schreibFehlerText } from "../../lib/storage.js";
+import { sGet, schreibFehlerText } from "../../lib/storage.js"; import { krankAmAustrittHinweis } from "../lohn/krankAmAustritt.js";
 import { stammNeueFiche } from "../verwaltung/neueFiche.js";
 import { schalterAn as stammSchalterAn } from "../../data/backendFlag.js";
 import { FIX_GROS1, kaskadeFehlerText, schichtenMitFunktion } from "../../lib/fixGros1.js"; import { geprueftSchreiben } from "../lohn/stammdatenRueckleser.js";   // gros-1 (08.12) : interrupteur read_from["stamm:fix_gros1_1208"], AUS = comme avant
@@ -408,7 +408,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     //  accepte quand même un juge (`gesperrt`) — le jour où un écran voudra
     //  purger autre chose que le futur, il n'aura pas à réinventer la règle.
     // ============================================================
-    const stichtag=heuteIso();
+    const stichtag=heuteIso();const krankHinweis=await krankAmAustrittHinweis(m,stichtag);
     const austrittMonate=await austrittMonatsKarte((data&&data.weeks)||[],m,stichtag);const planFolgen=austrittSchichten((data&&data.weeks)||[],
       {name:m&&m.name,maId:m&&m.id,stichtag,gesperrt:(d)=>austrittMonatGesperrt(austrittMonate,d)});
     // S34 — ET CE QUI RESTE SANS PROMESSE. Une Schicht gardée mais jamais
@@ -451,7 +451,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       details:tt("Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben.")
         +"\n"+`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`
         +"\n"+`${offeneZusagen.length} ${tt("Schichten nicht bestätigt — Lohn vorläufig")}`
-        +"\n"+tt("Dieser Schritt ist unwiderruflich."),
+        +"\n"+tt("Dieser Schritt ist unwiderruflich.")+(krankHinweis?"\n"+krankHinweis:""),
       wort:tt("LÖSCHEN")})){
       try{await verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(),(m&&m.name)||null,"Austritt",{nurPruefen:true}); // T6-U · cascade ⑯ (décision de Proprietaire, 23.10) : la cascade est DEMANDÉE avant que l'homme ne soit retiré — un séjour qui touche un mois clos refuse, le motif nomme le mois et passe par le catch ci-dessous comme tout refus d'écriture ; rien n'est fait
         await mitarbeiterSchreiben(frisch=>{const fi=(frisch.mitarbeiter||[]).findIndex(x=>x&&x.id===m.id);

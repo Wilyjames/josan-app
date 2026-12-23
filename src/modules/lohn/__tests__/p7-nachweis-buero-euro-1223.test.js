@@ -52,6 +52,13 @@ describe("le total du document", () => {
     const x = fall({ vertrag: "vollzeit_168", antraege: urlaub });
     expect(x.n).toBe(x.roh);
   });
+  it("AN : jamais de ligne négative, chaque ligne dit les heures et l'euro que le Büro paie (Soll 6 h, Minijob, Fixgehalt)", () => {
+    _readFromFuerBank({ ...maison, "lohn:nachweis_eigene_zeilen_1114": "an", "lohn:nachweis_buero_euro_1223": "an" });
+    const zeile = (x) => { const lk = fall(x).n.lohnkosten; return { eigen: !!lk.eigeneZeilen, g: lk.grundlohn.summe, u: lk.kategorien.urlaub && [lk.kategorien.urlaub.stunden, lk.kategorien.urlaub.summe], ges: lk.gesamt }; };
+    expect(zeile({ vertrag: "vollzeit_168", antraege: urlaub, bkonfig: { b1: { modus: "stunden", stundenTag: 6 } } })).toEqual({ eigen: true, g: 0, u: [30, 600], ges: 760 });   // hier : -200 € en Grundlohn
+    expect(fall({ vertrag: "vollzeit_168", antraege: urlaub, bkonfig: { b1: { modus: "fix", fixgehalt: 500 } } }).n.lohnkosten).toMatchObject({ eigeneZeilen: false, bueroFix: true, gesamt: 500, grundlohn: { summe: 500 } });
+    expect(fall({ vertrag: "vollzeit_168", antraege: urlaub, abschluesse: { [MONAT]: { schnappschuss: { lohn: { jeMitarbeiter: [{ maId: "b1", stunden: 8, betrag: 700, abwesenheitStunden: 40 }] } } } } }).n.lohnkosten).toMatchObject({ eigeneZeilen: false, gesamt: 700, grundlohn: { summe: 700 } });
+  });
   it("mois Büro clos : la photo fait foi", () => {
     schalte(true);
     const x = fall({ antraege: urlaub, abschluesse: { [MONAT]: { schnappschuss: { lohn: { jeMitarbeiter: [{ maId: "b1", stunden: 48, betrag: 900 }] } } } } });
