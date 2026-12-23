@@ -14,6 +14,17 @@ non lue. Une réponse du serveur (droit, session morte, trop de demandes) n'est 
 **Gardée sur l'appareil** : comme `start_wache_netz_tot`, la dernière valeur lue reste dans `v2:schalter_gemerkt` (la carte n'est pas lisible à ce moment). Un
 appareil ne connaît donc la clé qu'après une ouverture réussie depuis qu'elle est allumée. Rien à constater côté serveur.
 
+**Essayé à l'écran** (23.12, banc à base inventée, clés de la prod, 1440 et 390 ; serveur muet à l'ouverture, appareil sans profil retenu) :
+- profil non lu, serveur muet encore 20 s puis de retour : clé « an », l'app s'ouvre seule 14,3 s après le retour ; clé absente, l'écran reste (70 s attendues) ;
+- page cachée 50 s, ou navigateur hors ligne 40 s, serveur revenu : aucune demande ; dès la page visible ou « online », l'app s'ouvre en 3,9 à 5,3 s ;
+- les boutons restent, l'écran ne clignote pas, aucune déconnexion.
+
+**Ce que la clé ne règle pas** : l'écran « Die Sitzung ließ sich noch nicht laden » (jeton expiré, renouvellement sans réponse). Si la connexion casse ou si la
+réponse arrive tard, l'app s'ouvre seule en moins de 1,5 s, avec ou SANS la clé. Si la requête reste suspendue sans fin, ni la clé ni « Erneut versuchen » n'aident :
+la bibliothèque de session partage la même demande en cours ; seul un rechargement de la page ouvre l'app. C'est déjà le cas aujourd'hui, à traiter à part.
+
+**Pas essayé** : vrai téléphone, vraie base, deux onglets, cadence de 30 s et 60 s à l'écran (tests seulement).
+
 **Rückweg** : « aus » ou absente → l'écran d'hier. Un appareil resté sans serveur garde « an » jusqu'à sa prochaine lecture réussie de la carte.
 
 **Empfehlung: an**
