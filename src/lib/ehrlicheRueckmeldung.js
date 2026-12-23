@@ -40,3 +40,9 @@ export async function rueckmeldung(zusage, keys) {
 export function erfolgsText(text, r) {
   return r && r.wartet ? WARTET_TEXT : text;
 }
+
+/** MA-TELEFON 23.12.2026 — la confirmation d'un geste DÉJÀ écrit : son texte, ou celui de l'attente si une de ses clés est encore dans
+ *  la file du téléphone (« Abweichung gemeldet. Die Qualitätsstelle sieht sie. » s'affichait sans réseau). */
+export function wortOderWartet(text, keys, wartetText = WARTET_TEXT) {
+  return wartetInSchlange(keys) ? wartetText : text;
+}

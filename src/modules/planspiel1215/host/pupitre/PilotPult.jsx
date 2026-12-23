@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { REIHENFOLGE, REIHENFOLGE_SATZ } from "./pilotReihenfolge.js";
 import { schalterAn } from "../../../../lib/schalterKarte.js"; const standWort = () => { try { return schalterAn("fix:keine_quelle_1221") === true ? "keine Quelle" : "nicht gelesen"; } catch { return "nicht gelesen"; } };   // fix:keine_quelle_1221 (lib/keineQuelle1221.js ; liste d'imports fermée) : AUS « nicht gelesen »
+import { losStandLesenAn, losStandLesen, losStandTexte, losStandText, HINWEIS_AN } from "./losStandLesen1222.js";   /* C2 22.12 : Stand der Lose lu (planspiel:konzept_auftrag_daten_1222 ; AUS : à l'octet) */
 //  FIX 1221 (K-PS-FIX-PROD, compte 3) : V2_HOSTS ne nomme pas ce fichier, et aucun hôte inscrit ne rend V2Pilot de façon
 //  synchrone (pilotHost.jsx le charge à la demande) → l'import de v2 est retiré. « Phasen und Ablauf » : « nicht verfügbar »
 //  (BLOQUÉ, cause : pas d'hôte inscrit vers ansicht/pilot/V2Pilot.jsx). PILOT_SICHT : la constante pure de V2Pilot.jsx:27, recopiée.
@@ -48,13 +49,21 @@ export function PilotPhasen() {
   const g = an ? (m || ecransV2) : null;
   if (!an) return <PilotNichtVerfuegbar />;
   if (!g) return <p className="pp-hinweis" data-v2-laedt="">{tt("wird geladen …")}</p>;
-  return <g.V2Pilot />;
+  return <g.V2Pilot {...(losStandLesenAn() ? { losNurLesen: true } : {})} />;   // C2 22.12 : jamais d'écriture depuis le Planspiel → « Stand der Lose » sans bouton (AUS : aucune prop, à l'octet)
 }
 
 const REITER = [["reihenfolge", "Reihenfolge L0–L7"], ["phasen", "Phasen und Ablauf"]];
 
 export default function PilotPult({ profil = null, Pilot = PilotPhasen, start = "reihenfolge" }) {
   const [reiter, setReiter] = useState(start);
+  const losAn = losStandLesenAn();
+  const [losKarte, setLosKarte] = useState(null);
+  useEffect(() => {
+    if (!losAn || !PILOT_SICHT.includes(profil)) return undefined;
+    let lebt = true;
+    losStandLesen().then((z) => { if (lebt) setLosKarte(losStandTexte(z)); }, () => {});
+    return () => { lebt = false; };
+  }, [losAn, profil]);
   if (!PILOT_SICHT.includes(profil)) return null;
   return (
     <div className="pp-pilot" data-anker="planspiel-pilot-pult" style={{ marginTop: "1rem", paddingTop: ".75rem", borderTop: "1px solid #1C3345" }}>
@@ -69,13 +78,13 @@ export default function PilotPult({ profil = null, Pilot = PilotPhasen, start = 
           <ol className="pp-liste">
             {REIHENFOLGE.map((l) => (
               <li key={l.los} className="pp-zeile" data-los={l.los}>
-                <div className="pp-kopf"><b>{`${l.los} · ${tt(l.name)}`}</b><span className="pp-meta">{`${tt("Stand")}: ${tt(standWort())}`}</span></div>
+                <div className="pp-kopf"><b>{`${l.los} · ${tt(l.name)}`}</b><span className="pp-meta">{`${tt("Stand")}: ${tt(losAn ? losStandText(losKarte, l.los) : standWort())}`}</span></div>
                 <div className="pp-meta"><span><b>{tt("Lieferung")}:</b> {tt(l.liefert)}</span></div>
                 <div className="pp-meta"><span><b>{tt("Prüfen vor dem Ausweiten")}:</b> {tt(l.pruefen)}</span></div>
               </li>
             ))}
           </ol>
-          <p className="pp-hinweis">{tt("Ob ein Los fertig ist, steht hier nicht: dafür gibt es keine gelesene Quelle. Den Stand der Schalter zeigt „Phasen und Ablauf“.")}</p>
+          <p className="pp-hinweis">{tt(losAn ? HINWEIS_AN : "Ob ein Los fertig ist, steht hier nicht: dafür gibt es keine gelesene Quelle. Den Stand der Schalter zeigt „Phasen und Ablauf“.")}</p>
         </div>
       ) : (
         <div data-pilot-teil="phasen">

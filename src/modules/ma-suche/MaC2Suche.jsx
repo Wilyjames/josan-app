@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react"; import { useRueckT
 import { tt } from "../../i18n.js";
 import { useMaterial } from "../material/hooks.js";
 import { maSuchTreffer } from "../../components/MaSearch.jsx"; import { aktivIndex, schritt, zeigen } from "./auswahl.js";
+import { bereichTreffer, karteZeigen } from "./bereiche.js";   // MA-3 (23.12)
 import "../ma-einreichen/ma-c2-host.css";
 
 const X = "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z";
@@ -57,7 +58,8 @@ export function C2SucheBlatt({ q, onQ, results, aktiv, onAktiv, onWahl, onClose,
   );
 }
 
-export default function MaC2Suche({ data, name, antraege = [], onNavigate, onClose, meId = null }) {
+export default function MaC2Suche({ data, name, antraege = [], onNavigate: weiter, onClose, meId = null }) {
+  const onNavigate = (tab, ziel) => { if (weiter) weiter(tab, ziel); if (ziel && ziel.karte) karteZeigen(ziel.karte); };   // MA-3 : un résultat du Profil mène à SA carte
   const material = useMaterial();
   const [q, setQ] = useState("");
   const [sel, setSel] = useState({ q: "", i: 0 });
@@ -71,7 +73,7 @@ export default function MaC2Suche({ data, name, antraege = [], onNavigate, onClo
   const query = String(q || "").toLowerCase().trim();
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   const results = useMemo(
-    () => maSuchTreffer({ q, weeks, name, antraege, meId, material: { inventar: material.inventar, bewegungen: material.bewegungen } }),
+    () => [...bereichTreffer(q).map((x) => ({ art: tt("In der App"), titel: tt(x.titel), sub: tt(x.sub), tab: x.tab, ziel: x.ziel })), ...maSuchTreffer({ q, weeks, name, antraege, meId, material: { inventar: material.inventar, bewegungen: material.bewegungen } })],
     [q, weeks, name, antraege, meId, material.inventar, material.bewegungen]);
   const aktiv = sel.q === query ? aktivIndex(sel.i, results.length) : 0;
   useEffect(() => { if (results.length && typeof document !== "undefined") zeigen(document, aktiv); }, [aktiv, results.length]);   const setAktiv = (fn) => setSel({ q: query, i: typeof fn === "function" ? fn(aktiv) : fn });

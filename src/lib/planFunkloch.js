@@ -18,7 +18,7 @@
 //  serveur → la saisie reste et se réessaie à la lecture suivante ; refus définitif (droit, mois clos, Plansperre) ou plus
 //  de 24 h → le bandeau nomme les valeurs, et seulement alors l'appareil les oublie.
 // ============================================================
-import { schalterAn } from "../data/backendFlag.js";
+import { konfigAusstehend, schalterAn } from "../data/backendFlag.js";
 import { istNetzAusfall } from "./netzAusfall.js"; import { konfliktOrt, planZusammenfuehren } from "./planMerge.js";
 
 export const PLAN_FUNKLOCH_SCHALTER = "fix:plan_funkloch_1223";
@@ -44,7 +44,8 @@ const laeuft = new Set();
 /** Après un rechargement : la semaine `tag` vient d'être lue au serveur. Rend « gesendet », « strittig », « abgelehnt », « alt »,
  *  « wartet » (gardée, réessayée à la prochaine lecture) ou null (rien à faire). */
 export async function funklochNachholen(tag) {
-  const t = String(tag); if (!planFunklochAn() || !anschluss || !anschluss.nachholen || gehalten.has(t) || laeuft.has(t)) return null;
+  if (!planFunklochAn()) { aufKarteWarten(); return null; }
+  const t = String(tag); if (!anschluss || !anschluss.nachholen || gehalten.has(t) || laeuft.has(t)) return null;
   const konto = anschluss.konto() || null, o = ablage();
   const meine = Object.keys(o).filter((f) => o[f] && o[f].tag === t && o[f].konto === konto).sort((x, y) => o[x].am - o[y].am);
   if (!meine.length) return null;
@@ -86,7 +87,16 @@ export function funklochBleibtText(art, basis, meins, grund = "") {
   return `Deine Eingabe aus der Unterbrechung wurde nicht gesendet (${was}). ${art === "alt" ? "Sie ist älter als 24 Stunden." : grund} Bitte im Wochenplan prüfen und bei Bedarf neu eintragen.`.replace(/ {2,}/g, " ");
 }
 /** Le plan vient d'être lu au serveur : tout ce que l'appareil garde encore, une semaine après l'autre, après le rendu. */
-export function funklochAlleNachholen() { if (!planFunklochAn()) return; const tags = [...new Set(Object.values(ablage()).map((e) => e && e.tag).filter(Boolean))]; if (tags.length) setTimeout(async () => { for (const t of tags) await funklochNachholen(t); }, 0); }
+export function funklochAlleNachholen() { if (!planFunklochAn()) { aufKarteWarten(); return; } const tags = [...new Set(Object.values(ablage()).map((e) => e && e.tag).filter(Boolean))]; if (tags.length) setTimeout(async () => { for (const t of tags) await funklochNachholen(t); }, 0); }
+
+/** Le plan peut être lu AVANT les interrupteurs (écran de panne à l'ouverture, app_config tombée) : la clé paraît alors éteinte.
+ *  S'il reste une saisie sur l'appareil et qu'aucune carte n'est là, on repasse dès qu'elle arrive. Carte lue et clé éteinte : fini. */
+let kartenUhr = null;
+function aufKarteWarten() {
+  if (kartenUhr || !Object.keys(ablage()).length) return;
+  try { if (!konfigAusstehend()) return; } catch { return; }
+  kartenUhr = setTimeout(() => { kartenUhr = null; funklochAlleNachholen(); }, 3000);
+}
 
 /** Tenue au retour du réseau, ou après `ms` : sans événement « online » (Wi-Fi sans Internet), on réessaie quand même. */
 export function netzAbwarten(ms = 5000, fenster = typeof window !== "undefined" ? window : null) {

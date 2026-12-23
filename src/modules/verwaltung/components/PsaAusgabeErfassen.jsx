@@ -12,7 +12,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { clean } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
-import { psaAusgabeAn, ausgabeFehler, ausgabenLesen, ausgabeAnlegen, ausgabeFehlerText, maKennung } from "../psaAusgabe.js"; import { psaAusgabeSchreibrecht } from "../psaAusgabe.js";   // M9 (30.11) : le bouton « Ausgabe » seulement avec psa.write (hier : pour tout lecteur de l'écran PSA) · M9 (30.11) : sans ausgabeZeile, remplacée par ausgabeZeileMitStorno (hier : importée)
+import { psaAusgabeAn, ausgabeFehler, ausgabenLesen, ausgabeAnlegen, ausgabeFehlerText, ausgabeLeseText, maKennung } from "../psaAusgabe.js"; import { psaAusgabeSchreibrecht } from "../psaAusgabe.js";   // M9 (30.11) : le bouton « Ausgabe » seulement avec psa.write (hier : pour tout lecteur de l'écran PSA) · M9 (30.11) : sans ausgabeZeile, remplacée par ausgabeZeileMitStorno (hier : importée)
 import { ausgabeZeileMitStorno } from "../psaAusgabe.js"; import { psaStornoAn, stornoGrundFehler, stornoFehlerText, ausgabeStornieren, bestandVon, zurueckOffen, bestandBuchenSicher, ausgabeMitBestandAnlegen, stornoMitBestand } from "../psaAusgabeBestand.js"; import { verwaltungRepository } from "../repository.js"; import { useSchreibWache } from "./schreibWache.js"; import { frage } from "../../../lib/frage.js";   // M9 (30.11) : storno + sortie de stock (psa:ausgabe_storno_bestand_1201), imports statiques (aucun chunk neuf)
 
 const neuerRuf = () => "psa-ausgabe-" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
@@ -31,7 +31,7 @@ export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toa
   useEffect(() => {
     if (!offen || start) return undefined;
     let weg = false;
-    lesen().then((z) => { if (!weg) setZeilen(z); }, (e) => { if (!weg) setFehler(ausgabeFehlerText(e)); });
+    lesen().then((z) => { if (!weg) setZeilen(z); }, (e) => { if (!weg) setFehler(ausgabeLeseText(e)); });
     return () => { weg = true; };
   }, [offen, start, lesen]);
   const namen = useMemo(() => new Map((mitarbeiter || []).filter((m) => m && m.id).map((m) => [maKennung(m.id), clean(m.name) || m.id])), [mitarbeiter]);
