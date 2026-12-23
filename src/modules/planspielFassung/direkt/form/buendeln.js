@@ -13,6 +13,9 @@ const geste = (o) => L(o.gesten).map((g) => g.name).join('|')
 const OHNE_FRIST = 'Für diese Art Meldung ist keine Frist festgelegt', OHNE_DATUM = 'Das Eingangsdatum fehlt, darum gibt es keine Frist'
 /** Ein Fahrzeug wird immer genannt, auch in einer Sammelzeile (die ersten drei). */
 const wen = (l) => { const w = l.filter((o) => FZ(o)).map((o) => hinten(o.name).replace(/, (seit|bis) .*$/, '')).filter(Boolean); return w.length ? `: ${w.slice(0, 3).join(', ')}${w.length > 3 ? ` und ${w.length - 3} weitere` : ''}` : '' }
+/** Unbestätigte Schichten : eine Zeile mit der Summe, nicht eine Aufgabe je Baustelle. */
+const WARTEN = /^(\d+) Schicht(?:en warten| wartet) auf eine Bestätigung/
+const wartenGrund = (l) => (l.every((o) => WARTEN.test(o.grund || '')) ? `${l.reduce((n, o) => n + +WARTEN.exec(o.grund)[1], 0)} Schichten warten auf eine Bestätigung` : null)
 /** Mehrere Fristen einer Art : der Satz nennt die früheste, nicht die erste der Liste. */
 const ablaufGrund = (l) => {
   const x = l.map((o) => /^(Abgelaufen seit|Schon abgelaufen|Gilt noch bis)(?: (\d\d\.\d\d\.\d{4}))?/.exec(o.grund || '')); if (!x.every(Boolean)) return null
@@ -22,8 +25,8 @@ const ablaufGrund = (l) => {
 const FZ = (o) => L(o.links).map((x) => (typeof x === 'string' ? x : (x && (x.id || x.ziel)) || '')).find((x) => x.startsWith('fahrzeug:'))
 const ART = {
   statistiker: { von: (o) => /^kosten:/.test(o.id), ursache: (o) => ohneBetrag(o.grund), name: (n) => `${n} Kosten ohne Baustelle`, grund: (l) => ohneBetrag(l[0].grund), zeile: (o) => [o.name, o.grund] },
-  signale: { von: (o) => /^signal:/.test(o.id), ursache: (o) => vorn(o.name), name: (n, l) => `${n} × ${vorn(l[0].name)}${wen(l)}`, zeile: (o) => [hinten(o.name) || o.name, o.grund],
-    grund: (l) => { const ab = ablaufGrund(l); if (ab) return ab; const seit = l.map((o) => +((/seit (\d+) Tag/.exec(o.grund || '') || [])[1] || 0)), m = Math.max(...seit); return m ? `Die älteste ist seit ${m === 1 ? '1 Tag' : `${m} Tagen`} ${l[0].stufe === 'ueberfaellig' ? 'überfällig' : 'offen'}` : l[0].grund } },
+  signale: { von: (o) => /^signal:/.test(o.id), ursache: (o) => vorn(o.name), name: (n, l) => (WARTEN.test(l[0].grund || '') ? `${n} Baustellen: ${vorn(l[0].name)}` : `${n} × ${vorn(l[0].name)}${wen(l)}`), zeile: (o) => [hinten(o.name) || o.name, o.grund],
+    grund: (l) => { const ab = ablaufGrund(l) || wartenGrund(l); if (ab) return ab; const seit = l.map((o) => +((/seit (\d+) Tag/.exec(o.grund || '') || [])[1] || 0)), m = Math.max(...seit); return m ? `Die älteste ist seit ${m === 1 ? '1 Tag' : `${m} Tagen`} ${l[0].stufe === 'ueberfaellig' ? 'überfällig' : 'offen'}` : l[0].grund } },
 }
 /** Ohne Frist : der Satz, der sagt warum. */
 const mitFristGrund = (o) => (o.stufe !== 'ohne_frist' || o.frist || !/^signal:/.test(o.id) ? o : { ...o, grund: [o.grund, /Ohne Datum/.test(o.grund || '') ? OHNE_DATUM : OHNE_FRIST].filter(Boolean).join('. ') + '.' })
@@ -75,6 +78,7 @@ export function buendeln(objekte, haus) {
   for (const o of alle) if (haus !== 'signale' || o.stufe !== 'auskunft') { const k = A.von(o) ? [o.stufe, o.zustand, A.ursache(o), geste(o)].join('||') : `id:${o.id}`; if (!je.has(k)) je.set(k, []); je.get(k).push(o) }
   return [...[...je.values()].map((l) => {
     if (l.length === 1) return mitFristGrund(l[0])
+    if (/^Neue Nachricht/.test(l[0].name)) l.sort((a, b) => String(b.eingang || '').localeCompare(String(a.eingang || '')))   // die neueste zuerst
     const [o] = l, wer = [...new Set(l.map((x) => x.verantwortlich).filter(Boolean))], fristen = l.map((x) => x.frist).filter(Boolean).sort((a, b) => String(iso(a)).localeCompare(String(iso(b)))), bed = new Map()
     for (const x of l) for (const b of L(x.bedingungen)) { const alt = bed.get(b.id); if (!alt || RANG[b.zustand] < RANG[alt.zustand]) bed.set(b.id, b) }
     return mitFristGrund({ ...o, name: A.name(l.length, l), titel: null, unter: null, grund: A.grund(l), verantwortlich: wer.length > 1 ? `${wer.slice(0, 2).join(', ')}${wer.length > 2 ? ` und ${wer.length - 2} weitere` : ''}` : wer[0] || null, frist: fristen[0] || null,

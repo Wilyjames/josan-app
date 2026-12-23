@@ -1,6 +1,6 @@
 // C2-STUFE4 (23.12.2026) — une seule règle pour « réglé », les mêmes mots dans la Lage et la cloche. DONNÉES INVENTÉES.
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { absageVon, notfallVon, erledigt, schichtVorbei, einsatzTag, vonSelbstSatz, SCHICHT_VORBEI, OHNE_SCHLUSS } from "../signalErledigt.js";
+import { nurNochAuskunft, unbestaetigtVon, absageVon, notfallVon, erledigt, schichtVorbei, einsatzTag, vonSelbstSatz, SCHICHT_VORBEI, OHNE_SCHLUSS } from "../signalErledigt.js";
 import { bekannterName, istAuskunft, signalName } from "../signalName.js";
 import { einNameAn, lageText, regelName, glockeOffen, signalZeile, EIN_NAME_SCHALTER } from "../einName1223.js";
 import { entscheidungen, ENTSCHEIDUNG_REGELN } from "../../../lib/entscheidungen.js";
@@ -30,6 +30,10 @@ describe("réglé", () => {
     expect(erledigt(a("✋ ABSAGE · Banc · Di 22.12.: x"), { tag: T })).toBe(true); expect(erledigt(a("✋ ABSAGE · Banc · Mi 23.12.: x", { gelesen_am: L }), { tag: T })).toBe(false);
     expect(notfallVon(m("ma_notfall", { text: "🚨 NOTFALL-STANDORT von Muster A: https://x" }))).toBe("Muster A"); expect(notfallVon(m("ma_notfall", { text: "Hilfe" }))).toBe(null);
     expect(erledigt(m("chat_nachricht"), { tag: T })).toBe(false); expect(erledigt(m("chat_nachricht", { gelesen_am: L }), { tag: T })).toBe(true);
+  });
+  it("après 30 jours, un Ziel gemeldet n'est plus une tâche ; des Schichten non confirmées se comptent", () => {
+    const z = (d) => m("ziel_rueckmeldung", { created_at: `${d}T08:00:00Z` }); expect(nurNochAuskunft(z("2026-11-22"), T)).toBe(true); expect(nurNochAuskunft(z("2026-11-23"), T)).toBe(false); expect(nurNochAuskunft(m("antrag_neu", { created_at: "2026-01-01T08:00:00Z" }), T)).toBe(false);
+    expect(unbestaetigtVon(m("statistik_daten_unvollstaendig", { text: "[2026-11] Banc: Datenqualität 40 % — 5 Schichten nicht bestätigt — Lohn vorläufig." }))).toEqual({ zahl: 5, baustelle: "Banc" }); expect(unbestaetigtVon(m("statistik_daten_unvollstaendig", { text: "[2026-11] Banc: Datenqualität 40 % — Angaben fehlen." }))).toBe(null);
   });
   it("les listes : des sortes connues, à faire, sans doublon", () => {
     const l = [...SCHICHT_VORBEI, ...OHNE_SCHLUSS]; expect(new Set(l).size).toBe(l.length);

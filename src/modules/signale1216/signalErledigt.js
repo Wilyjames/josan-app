@@ -46,6 +46,14 @@ export function absageVon(m) {
 }
 /** Qui a envoyé un Notfall-Standort : son nom, écrit par l'app en tête du texte. */
 export const notfallVon = (m) => (txt(m && m.typ) === "ma_notfall" && (/NOTFALL-STANDORT von (.+?): /.exec(txt(m.text)) || [])[1]) || null;
+/** Après 30 jours, ces sortes ne sont plus une tâche en retard mais une Auskunft (COORD2, 23.12.) : le fait reste dans sa maison. */
+const NACH_30 = new Set(["ln_unterwegs_reexamen", "ziel_rueckmeldung"]);
+export function nurNochAuskunft(m, tag = berlinTag(new Date())) { const d = new Date(m && m.created_at); return NACH_30.has(txt(m && m.typ)) && !Number.isNaN(d.getTime()) && !!tag && berlinTag(d) < plus(tag, -30); }
+/** « Daten für die Statistik unvollständig » parce que des Schichten ne sont pas confirmées : combien, et où (« [2026-11] Chantier: Datenqualität … — 5 Schichten nicht bestätigt … »). */
+export function unbestaetigtVon(m) {
+  const t = txt(m && m.typ) === "statistik_daten_unvollstaendig" ? txt(m.text) : "", n = /(\d+) Schichten nicht bestätigt/.exec(t);
+  return n ? { zahl: +n[1], baustelle: (/^(?:\[[^\]]*\]\s*)?(.*?): Datenqualität/.exec(t) || [])[1] || "" } : null;
+}
 /** La Schicht que la Meldung préparait est passée (`tag` : le jour civil de Berlin). */
 export function schichtVorbei(m, tag = berlinTag(new Date())) {
   const t = VORBEI.has(txt(m && m.typ)) ? einsatzTag(m.ziel) : (absageVon(m) || {}).tag;
@@ -57,7 +65,7 @@ export function erledigt(m, { tag } = {}) {
   if (m.bestaetigt_am || m.zurueckgezogen_am || schichtVorbei(m, tag)) return true;
   if (!m.gelesen_am || prio(m) === "kritisch") return false;
   const t = txt(m.typ);
-  return nurInfo(m) || istAuskunft(t) || OHNE.has(t) || (!bekannterName(t) && prio(m) !== "");
+  return nurInfo(m) || nurNochAuskunft(m, tag) || istAuskunft(t) || OHNE.has(t) || (!bekannterName(t) && prio(m) !== "");
 }
 
 // ---- La trace : « erledigt, von selbst, um HH:MM, weil … » ----------------------------------------------------------------------
