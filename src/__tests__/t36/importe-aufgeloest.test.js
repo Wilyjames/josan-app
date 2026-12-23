@@ -37,6 +37,9 @@ export function relativeImporte(src, datei = "") {
   return out;
 }
 
+// le seul module fabriqué par le build (scripts/lib/ma-leicht.mjs, resolveId et load) : il n'existe jamais sur le disque
+const GEBAUT = { "src/legacy/bueroTor.jsx ./bueroTeile.gebaut.js": "scripts/lib/ma-leicht.mjs" };
+
 describe("T36 · imports relatifs résolus (statiques et import())", () => {
   it("le banc voit bien un import() dynamique (témoin)", () => {
     expect(relativeImporte('function f(){ import("../x/y.js").then(()=>{}); }')).toEqual([{ spec: "../x/y.js", zeile: 1 }]);
@@ -49,9 +52,8 @@ describe("T36 · imports relatifs résolus (statiques et import())", () => {
     expect(DATEIEN.length).toBeGreaterThan(50);
     const fehlt = [];
     for (const f of DATEIEN) for (const { spec, zeile } of relativeImporte(readFileSync(path.join(WURZEL, f), "utf8"), f))
-      if (!gibt(path.resolve(WURZEL, path.dirname(f), spec.split("?")[0]))) fehlt.push(`${f}:${zeile} ${spec}`);
-    // Z4 (23.12, perf:ma_leicht_1223) : fichier VIRTUEL, écrit par scripts/lib/ma-leicht.mjs au build ; bueroTor.jsx n'entre dans l'app que sous cette clé
-    expect(readFileSync(path.join(WURZEL, "scripts/lib/ma-leicht.mjs"), "utf8")).toContain('resolveId(q) { return q.endsWith("/bueroTeile.gebaut.js")');
-    expect(fehlt).toEqual(["src/legacy/bueroTor.jsx:15 ./bueroTeile.gebaut.js"]);
+      if (!gibt(path.resolve(WURZEL, path.dirname(f), spec.split("?")[0])) && !GEBAUT[`${f} ${spec}`]) fehlt.push(`${f}:${zeile} ${spec}`);
+    expect(fehlt).toEqual([]);
+    for (const [k, baut] of Object.entries(GEBAUT)) expect(readFileSync(path.join(WURZEL, baut), "utf8"), k).toContain(k.split("/").pop());   // l'exception tombe avec son fabricant
   }, 120000);   // 23.12 : 12 à 17 s mesurées seul, plus de 20 s à côté d'une autre série ; le délai, pas la mesure
 });

@@ -304,9 +304,9 @@
     {
       "id": "maDesign2.schichtBestaetigen",
       "titre_de": "Schicht bestätigen",
-      "appels": ["src/modules/maDesign2/plan/Plan.jsx:478", "src/modules/maDesign2/plan/Plan.jsx:776", "src/modules/ma/MaPlan.jsx:282"],
+      "appels": ["src/modules/maDesign2/plan/Plan.jsx:479", "src/modules/maDesign2/plan/Plan.jsx:776", "src/modules/ma/MaPlan.jsx:282"],
       "ecrit": [{"art": "kv", "cible": "state:conf2 (useBestaetigung.antworten)"}],
-      "ecran": "Plan · Karte / Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:382",
+      "ecran": "Plan · Karte / Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:383",
       "bouton": "Bestätigen",
       "declencheur": "clic",
       "suivants": [],
@@ -319,9 +319,9 @@
     {
       "id": "maDesign2.schichtUnsicher",
       "titre_de": "Schicht: noch unsicher",
-      "appels": ["src/modules/maDesign2/plan/Plan.jsx:477", "src/modules/maDesign2/plan/Plan.jsx:775"],
+      "appels": ["src/modules/maDesign2/plan/Plan.jsx:478", "src/modules/maDesign2/plan/Plan.jsx:775"],
       "ecrit": [{"art": "kv", "cible": "state:conf2 (pendeln)"}],
-      "ecran": "Plan · Karte / Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:382",
+      "ecran": "Plan · Karte / Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:383",
       "bouton": "Noch unsicher",
       "declencheur": "clic",
       "suivants": ["maDesign2.schichtBestaetigen", "maDesign2.schichtAblehnen"],
@@ -334,9 +334,9 @@
     {
       "id": "maDesign2.schichtAblehnen",
       "titre_de": "Schicht ablehnen (mit Grund)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:107", "src/modules/maDesign2/plan/Plan.jsx:476", "src/modules/maDesign2/plan/Plan.jsx:774", "src/modules/ma/MaPlan.jsx:284"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:107", "src/modules/maDesign2/plan/Plan.jsx:477", "src/modules/maDesign2/plan/Plan.jsx:774", "src/modules/ma/MaPlan.jsx:284"],
       "ecrit": [{"art": "kv", "cible": "state:conf2 (abgelehnt)"}, {"art": "kv", "cible": "state:msgs (✕ ABGELEHNT)"}],
-      "ecran": "Plan · Karte / Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:382",
+      "ecran": "Plan · Karte / Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:383",
       "bouton": "✕ Ablehnen",
       "declencheur": "clic",
       "suivants": ["einsatz.schichtUmplanen"],
@@ -349,9 +349,9 @@
     {
       "id": "maDesign2.wochenplanBestaetigen",
       "titre_de": "Wochenplan bestätigen",
-      "appels": ["src/modules/maDesign2/plan/Plan.jsx:237", "src/modules/ma/MaPlan.jsx:303"],
+      "appels": ["src/modules/maDesign2/plan/Plan.jsx:238", "src/modules/ma/MaPlan.jsx:303"],
       "ecrit": [{"art": "kv", "cible": "state:conf2 (best.wocheBestaetigen)"}],
-      "ecran": "Plan · bandeau « N Schichten warten auf deine Antwort » — src/modules/maDesign2/plan/Plan.jsx:230",
+      "ecran": "Plan · bandeau « N Schichten warten auf deine Antwort » — src/modules/maDesign2/plan/Plan.jsx:231",
       "bouton": "✓✓ Wochenplan bestätigen",
       "declencheur": "clic",
       "suivants": [],
@@ -366,7 +366,7 @@
       "titre_de": "Kann nicht — Einsatzleitung informieren",
       "appels": ["src/modules/maDesign2/plan/planGesten.js:62", "src/modules/maDesign2/plan/Plan.jsx:768"],
       "ecrit": [{"art": "kv", "cible": "state:msgs (✋ ABSAGE)"}],
-      "ecran": "Plan · Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:535",
+      "ecran": "Plan · Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:534",
       "bouton": "Kann nicht — Einsatzleitung informieren",
       "declencheur": "clic",
       "suivants": ["einsatz.schichtUmplanen"],
@@ -499,7 +499,7 @@
     {
       "id": "maDesign2.fgIchKomme",
       "titre_de": "Fahrgemeinschaft: Ich komme (Plan)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:167", "src/modules/maDesign2/plan/Plan.jsx:526"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:167", "src/modules/maDesign2/plan/Plan.jsx:525"],
       "ecrit": [{"art": "repository", "cible": "fahrgemeinschaftenRepository.empfangBestaetigen (state:fahrgemeinschaften)"}],
       "ecran": "Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:501",
       "bouton": "✓ Ich komme",
@@ -514,7 +514,7 @@
     {
       "id": "maDesign2.fgMitfahrtAbsagen",
       "titre_de": "Fahrgemeinschaft: Kann nicht mitfahren (Plan)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:175", "src/modules/maDesign2/plan/Plan.jsx:527"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:175", "src/modules/maDesign2/plan/Plan.jsx:526"],
       "ecrit": [{"art": "repository", "cible": "fahrgemeinschaftenRepository.mitfahrtAbsagen"}],
       "ecran": "Plan · Schichtblatt · Meine Fahrgemeinschaft — src/modules/maDesign2/plan/Plan.jsx:501",
       "bouton": "↩ Kann nicht mitfahren",
@@ -529,7 +529,7 @@
     {
       "id": "maDesign2.fgProblemMelden",
       "titre_de": "Fahrgemeinschaft: Problem melden (Plan)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:182", "src/modules/maDesign2/plan/Plan.jsx:530"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:182", "src/modules/maDesign2/plan/Plan.jsx:529"],
       "ecrit": [{"art": "repository", "cible": "fgProblemRepository.melden (state:fahrgemeinschaft_probleme)"}],
       "ecran": "Plan · Schichtblatt · Meine Fahrgemeinschaft — src/modules/maDesign2/plan/Plan.jsx:501",
       "bouton": "Problem melden",
@@ -574,7 +574,7 @@
     {
       "id": "maTeamB1.privatChatOeffnen",
       "titre_de": "Privat schreiben (Direkt-Chat öffnen)",
-      "appels": ["src/modules/maTeamB1/TeamMaB1.jsx:133"],
+      "appels": ["src/modules/maTeamB1/TeamMaB1.jsx:135"],
       "ecrit": [{"art": "rpc", "cible": "direkt_konversation_oeffnen (konversationen)"}],
       "ecran": "Team · Fil Baustelle (TeamFil) — src/modules/maTeamB1/TeamFil.jsx:152",
       "bouton": "Privat schreiben",
@@ -901,9 +901,9 @@
     {"id": "maHeute.teamGruppenCacheInvalidieren", "appels": ["src/modules/maHeute/aufgabenQuellen.js:88"], "raison": "invalidation de cache react-query"},
     {"id": "maTeamB1.filAlsGelesen", "appels": ["src/modules/maTeamB1/TeamFil.jsx:101"], "raison": "quittance de lecture automatique à l'ouverture du fil (chatRepository.alsGelesen) — état lu/non-lu"},
     {"id": "maTeamB1.dispoQuittung", "appels": ["src/modules/maTeamB1/DispoFaden.jsx:42"], "raison": "quittance de lecture automatique (rm:true dans state:msgs) à l'ouverture du fil Dispo"},
-    {"id": "maTeamB1.glockeGelesen", "appels": ["src/modules/maTeamB1/DispoFaden.jsx:48", "src/modules/maTeamB1/dispoFaden.js:105", "src/modules/maTeamB1/maChatGlocke.js:37", "src/modules/maTeamB1/TeamMaB1.jsx:183"], "raison": "solde des cloches lues (notificationsRepository.markGelesen) — état lu/non-lu"},
+    {"id": "maTeamB1.glockeGelesen", "appels": ["src/modules/maTeamB1/DispoFaden.jsx:48", "src/modules/maTeamB1/dispoFaden.js:105", "src/modules/maTeamB1/maChatGlocke.js:37", "src/modules/maTeamB1/TeamMaB1.jsx:185"], "raison": "solde des cloches lues (notificationsRepository.markGelesen) — état lu/non-lu"},
     {"id": "maTeamB2.sakraKanalGelesen", "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:112"], "raison": "quittance de lecture automatique du canal Sakra"},
-    {"id": "maTeamB1.pushEinschalten", "appels": ["src/modules/maTeamB1/teamPush.js:150", "src/modules/maDesign2/plan/Plan.jsx:293"], "raison": "abonnement push de l'appareil (préférence ; subscribeToPush / askNotif MaPlan.jsx:342) + notification de test"},
+    {"id": "maTeamB1.pushEinschalten", "appels": ["src/modules/maTeamB1/teamPush.js:150", "src/modules/maDesign2/plan/Plan.jsx:294"], "raison": "abonnement push de l'appareil (préférence ; subscribeToPush / askNotif MaPlan.jsx:342) + notification de test"},
     {"id": "maDesign2.paletteVersen", "appels": ["src/modules/maDesign2/paletteVersen.js:88"], "raison": "démo DEV (monde palette) versé dans le magasin"},
     {"id": "maB3.seedPalette", "appels": ["src/modules/maB3/seedPalette.maB3.js:38"], "raison": "démo DEV (semis maB3Palette)"},
     {"id": "maTeamB1.werkzeugMessung", "appels": ["src/modules/maTeamB1/werkzeug/ma-jetons-werte.cjs:35", "src/modules/maTeamB1/werkzeug/tap-team.cjs:223"], "raison": "outillage de mesure (fichiers JSON locaux, hors app)"}
@@ -912,7 +912,7 @@
     {"appels": ["src/modules/maB3/TankBlattBeleg.jsx:160", "src/modules/maDesign2/stunden/kontoErklaerung.js:85", "src/modules/maHeute/checkin.js:19", "src/modules/maHeute/components/SchichtFahrgemeinschaft.jsx:28", "src/modules/maHeute/teamRest.js:39", "src/modules/maTeamB1/TeamFuerDich.jsx:46", "src/modules/maTeamB1/useTeamFuerDich.js:69"], "raison": "Set.delete / delete d'objet local (verrou, sélection, état d'écran)"},
     {"appels": ["src/modules/maDesign2/stunden/stundenNachFiche.js:30"], "raison": "Map.delete d'un forçage de banc"},
     {"appels": ["src/modules/maHeute/autopilotTerrain.js:49", "src/modules/maHeute/autopilotTerrain.js:75"], "raison": "RPC de lecture (autopilot_terrain_1214_heute, _meldung_gf_lesen)"},
-    {"appels": ["src/modules/maHeute/components/NeuInTeamQuellen.jsx:25", "src/modules/maTeamB1/useTeamMaChats.js:35", "src/modules/maTeamB1/teamLeser.js:36", "src/modules/maTeamB1/TeamMaB1.jsx:118"], "raison": "lecture (chatRepository.nachrichten, anforderungenRepository.fuerDich, chatRepository.schichtKonvId = select konversationen)"},
+    {"appels": ["src/modules/maHeute/components/NeuInTeamQuellen.jsx:25", "src/modules/maTeamB1/useTeamMaChats.js:35", "src/modules/maTeamB1/teamLeser.js:36", "src/modules/maTeamB1/TeamMaB1.jsx:120"], "raison": "lecture (chatRepository.nachrichten, anforderungenRepository.fuerDich, chatRepository.schichtKonvId = select konversationen)"},
     {"appels": ["src/modules/maTeamB1/TeamFil.jsx:5", "src/modules/maTeamB1/teamLeser.js:4"], "raison": "commentaire"}
   ],
   "ecrans": [

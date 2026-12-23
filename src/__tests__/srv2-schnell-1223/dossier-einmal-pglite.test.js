@@ -43,7 +43,7 @@ const alle = async () => (await q("select md5(string_agg(pg_get_functiondef(p.oi
 const formen = async () => q("select p.proname, p.provolatile, p.prosecdef, p.proconfig, p.proacl::text acl, pg_get_function_result(p.oid) r from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('netz_dossier_profil_lesen','netz_dossier_folge_mit','netz_verteilung_lohn_funktion','netz_profil_empfang_an','netz_dossier_profil_an','netz_teile_abdruck','netz_teile_lohn_darf') order by 1");
 
 beforeAll(async () => {
-  db = (await weltBauen({ log: () => {} })).db; await db.exec(INV);
+  db = (await weltBauen({ log: () => {} })).db; await db.exec(lies("supabase/rollback/20261223638000_dossier_lohn_einmal_1223_inverse.sql")); await db.exec(INV);   // 638000 est posée après : son retour d'abord
   BASIS = (await q("select value from public.app_config where key = 'read_from'"))[0].value;
   await db.exec("alter table public.tagesbericht_ablaeufe disable trigger user");
   for (const id of new Set(KATALOG.flatMap((a) => (a.schritte || []).map((s) => s.funktion_id).filter(Boolean)))) await q("insert into public.tagesbericht_funktionen (id, name, position) values ($1, $2, 1) on conflict do nothing", [id, `Funktion ${id}`]);

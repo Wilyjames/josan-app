@@ -223,7 +223,8 @@ describe("④ rendu statique 390 / 1280 (file://, http(s) aborté) : texte visib
   it("AN : 0 Kennung à 390 et 1280 ; AUS : la Kennung est visible (contre-épreuve)", async () => {
     const { chromium } = await import("playwright");
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ohne-id-null-prod-"));
-    const browser = await chromium.launch();
+    const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));   // 23.12 : le Chromium de la machine d'abord
+    const browser = await chromium.launch(PFAD ? { executablePath: PFAD } : {});
     try {
       const ergebnis = {};
       for (const [name, wert] of [["an", "an"], ["aus", undefined]]) {
