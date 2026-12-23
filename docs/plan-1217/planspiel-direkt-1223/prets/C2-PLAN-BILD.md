@@ -1,6 +1,6 @@
 # C2-PLAN-BILD · ligne 5 · Teile `bau`, `bsplan`, `bs_alt`
 
-## PRÊT : la première ouverture en deux temps · c2/direkt-oeffnen-1223 @ cb1fd18f312 (contient la tête de h96 @ a1829afc77b et les calculs de K2)
+## PRÊT : la première ouverture en deux temps · c2/direkt-oeffnen-1223 @ c642a48f4ae (contient la tête de h96 @ a1829afc77b et les calculs de K2)
 Partage avec C2-VITESSE, accepté par COORD2 : à elle ce qui suit un changement (`wellen.js`), à moi l'ouverture sans lecture d'avant.
 
 Dans l'app montée, monde inventé, médiane de 3. « Maintenant » : clés de la production plus `planspiel:fassung_1223` et `fix:v2_fahrzeug_kette_1223`, rien d'autre.
@@ -14,6 +14,18 @@ Dans l'app montée, monde inventé, médiane de 3. « Maintenant » : clés de l
 
 Les trois premières colonnes viennent d'autres bases et la mesure de K2 avait en plus `planspiel:innen_modell_1222` : l'ordre de grandeur est sûr, pas le dixième.
 Zusage d'un autre écran → visible (`direkt-beweis.mjs`, un essai) : 8,3 s, contre 14,9 s avant. La limite de 5 s n'est pas tenue ; la suite est chez C2-VITESSE.
+
+**Rouvrir avec la dernière lecture** (le cas de la production). Processeur du banc freiné 2,5 fois pour s'approcher des durées de COORD2 ; deux réouvertures par version :
+
+| Clic → | h96 en ligne @ a1829afc77b | avec ce lot |
+|---|---|---|
+| la ville, avec la dernière lecture | 1,9 à 2,1 s | 1,9 s |
+| « Direkt » | **32,0 à 32,9 s** | **23,7 s** |
+| dont `szenen` | 12,6 s | 6,9 s |
+| `profilstand` · `motorenlesen` · `wochenpruefung` | 5,6 · 5,2 · 5,9 s | 2,8 · 2,7 · 1,5 s |
+
+Ici le gain vient des calculs de K2. Les deux temps ne jouent pas : ils servent seulement quand aucune lecture n'est rangée. Ce qui tient encore : tout se calcule sur un seul fil, et `szenen` ne part qu'à 15,6 s, après la chaîne `quellen` → `bau` → Fälle.
+Deux suites possibles : montrer les maisons fraîches vers 8 s aussi à la réouverture, le reste gardant l'ancienne lecture avec son heure ; calculer `szenen` dans un Worker (essai de K2 dans `probe.js`).
 
 - **D'abord** : Plan, Mitarbeiter, Baustellen, Fuhrpark, Fahrten, Unterkunft, Material, Kraftstoff, LN, Verwaltung, QM, Anträge, Kommunikation, Sakra. **Ensuite** : Finanzen, Projekte, Geschäftsführung, Statistik, Werkstatt, Fälle, Motoren et le reste.
 - Ce qui manque est dit « wird gelesen », jamais 0. Ce premier état n'est ni rangé en base, ni gardé pour la réouverture, ni donné à l'autopilote.
