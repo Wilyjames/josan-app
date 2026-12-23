@@ -103,8 +103,6 @@ clé	planspiel:plan_konzept_1222	CHEF	Attend son oui (liste de COORD2, 23.12.). 
 clé	planspiel:innen_modell_1222	CHEF	Attend son oui (liste de COORD2, 23.12.). On verrait : les nouveaux intérieurs de l'ancienne ville (la nouvelle page l'allume pour elle seule).	C2-REGISTRE	23.12.
 clé	planspiel:wenn_eins_1222	CHEF	Attend son oui (liste de COORD2, 23.12.). On verrait : le « Was wäre, wenn? » unique de l'ancienne ville.	C2-REGISTRE	23.12.
 clé	planspiel:baustelle_weg_1222	CHEF	Attend son oui (liste de COORD2, 23.12.). On verrait : la question « Eine Baustelle fällt weg ».	C2-REGISTRE	23.12.
-clé	planspiel:fassung_geste_1223	CHEF	Attend son oui (liste de COORD2, 23.12.). On verrait : des gestes de la page qui écrivent dans l'app.	C2-REGISTRE	23.12.
-clé	planspiel:fassung_einstellen_1223	CHEF	Attend son oui (liste de COORD2, 23.12.). On verrait : des réglages faits depuis la page.	C2-REGISTRE	23.12.
 clé	planspiel:ville_terrain_namen_1222	CHEF	Ajoute une plaque sur la carte ; sa fiche dit « après VALIDÉ », mot pas encore donné (maquette-1222/ATTENTE-VALIDATION.md).	C2-REGISTRE	23.12.
 clé	planspiel:zugang_1222	CHEF	Sans effet sans planspiel:plan_konzept_1222 (zugang/teil.js l.29), qui attend son oui. À allumer ensemble.	C2-REGISTRE	23.12.
 clé	planspiel:fiche_sechs_gesten_1222	CHEF	Prérequis planspiel:innen_modell_1222 et wenn_eins_1222 (fiche), qui attendent son oui. À allumer ensemble.	C2-REGISTRE	23.12.
@@ -288,7 +286,6 @@ clé	fix:plan_funkloch_1223	À POSER	À ALLUMER, oui du Chef donné. Staging d'a
 clé	planspiel:wenn_geld_frisch_1223	CHEF	Attend son oui ; sans effet seule : « Wenn? » (planspiel:wenn_eins_1222) est éteint (prets/C4-PLAN-WIRTSCHAFT.md l.15).	C2-REGISTRE	23.12.
 annonce	c2/rattrapage-1223	À POSER	Réunion H97, ligne 1.	C2-REGISTRE	23.12.
 annonce	c4/controlling-jahreslohn-h96d-1223	À POSER	Manquait dans la liste H97 : ajouté, ligne 16. À réunir clé éteinte ; l'allumage attend le oui du Chef.	C2-REGISTRE	23.12.
-annonce	c4/app-srv-fehler-1223	À POSER	Réunion H97, ligne 2.	C2-REGISTRE	23.12.
 annonce	c4/app-mail-ln-1223	À POSER	Réunion H97, ligne 6.	C2-REGISTRE	23.12.
 annonce	c4/app-mail-konto-1223	À POSER	Réunion H97, ligne 8.	C2-REGISTRE	23.12.
 annonce	c4/app-projekt-auto-1223	À POSER	Réunion H97, ligne 11.	C2-REGISTRE	23.12.
@@ -299,3 +296,21 @@ annonce	c2/fix-app-config-ungelesen-1223	À POSER	Réunion H97, ligne 3.	C2-REGI
 annonce	c4/app-entiere-tete-1223	À POSER	Compte 4 : la tête qui réunit ses lots P1 à P6 et SRV1 ; ils entrent un par un par la réunion H97 (lignes 2 et 6 à 11). Ordre de pose des LN par e-mail : prets/COORD4.md point 2.	C2-REGISTRE	23.12.
 annonce	c4/app-css-socle-1223	À POSER	Compte 4 : annoncé dans prets/CSS-SOCLE.md, pas encore dans la réunion H97 ; signalé à COORD2 et COORD4.	C2-REGISTRE	23.12.
 annonce	c4/app-lohn-1223	À POSER	Compte 4 : annoncé dans prets/P7-LOHN.md, pas encore dans la réunion H97 ; signalé à COORD2 et COORD4. Ses clés de paie restent éteintes : le Chef les décide lui-même.	C2-REGISTRE	23.12.
+annonce	c4/app-srv-fehler-1223	POSÉE	Dans h96e, en production (c0b0532272a), migration 20261223600000 posée.	C2-REGISTRE	23.12.
+lot	c4/fix-stunde-tor-1222	REMPLACÉ	La variable fautive n'existe plus : stunde/anschluss.js lit « da = tor() » dans la tête (l.81).	C2-REGISTRE	23.12.
+lot	c2/ps-konzept-daten-1222	À POSER	Oublié pour de vrai (Art des Auftrags, Vertragspriorität, Stand der Lose ; le Chef, 20.12. : « Ça vient du contrat. »). Repris dans c2/rattrapage-1223 @ f60d3fe8bc0, migration renumérotée 20261223180000, clé planspiel:konzept_auftrag_daten_1222.	C2-REGISTRE	23.12.
+clé	planspiel:fassung_stopp_1223	À POSER	Décidé oui (ENTSCHIEDEN-C2-1223.md) ; à allumer après les migrations 205000 à 213000 de Z5.	C2-REGISTRE	23.12.
+annonce	c4/fix-urlaubsgrund-1223	À POSER	41ef008b71b est dans h96h (de1a6de72ff) ; ses trois migrations sont posées depuis 13:00 (prets/COORD2.md).	C2-REGISTRE	23.12.
+annonce	c4/app-srv-grund-1223	POSÉE	650000 et 651000 posées vers 13:18 (prets/COORD2.md). Reste l'Edge konfig.	C2-REGISTRE	23.12.
+annonce	c4/app-ln-auto-1223	À POSER	7ece663f0a6, BON. Ordre exact dans prets/COORD4.md point 1, avant lundi 28.12., 08:00. Ne pas poser 20261223420000.	C2-REGISTRE	23.12.
+annonce	c4/app-css-buero-1223	À POSER	Lots 1 à 5 en production ; les suivants à prendre dans la prochaine version.	C2-REGISTRE	23.12.
+annonce	c4/ma-arbeit-1223	À POSER	Compte 4 : entre par la tête Mitarbeiter c4/ma-tete-1223b @ 17775954119, jugée BON.	C2-REGISTRE	23.12.
+annonce	c4/app-ln-wer-1223	À POSER	Compte 4 : contient LN par mail et nomme la personne qui dit oui ; avec 20261223462000 (prets/COORD4.md).	C2-REGISTRE	23.12.
+annonce	c4/app-a1-wochenplan-1223	À POSER	Compte 4 : entre par c4/app-entiere-tete-1223 quand COORD4 la dit BON.	C2-REGISTRE	23.12.
+annonce	c4/app-a2-terrain-1223	À POSER	Compte 4 : entre par c4/app-entiere-tete-1223 quand COORD4 la dit BON.	C2-REGISTRE	23.12.
+annonce	c4/app-a3-personal-1223	À POSER	Compte 4 : entre par c4/app-entiere-tete-1223 quand COORD4 la dit BON.	C2-REGISTRE	23.12.
+annonce	c4/app-a6-leitung-1223	À POSER	Compte 4 : entre par c4/app-entiere-tete-1223 quand COORD4 la dit BON.	C2-REGISTRE	23.12.
+clé	planspiel:fassung_geste_1223	À POSER	Décidé oui le 23.12. (ENTSCHIEDEN-C2-1223.md) : à allumer, staging puis production.	C2-REGISTRE	23.12.
+clé	planspiel:fassung_einstellen_1223	À POSER	Décidé oui le 23.12. (ENTSCHIEDEN-C2-1223.md) : à allumer, staging puis production.	C2-REGISTRE	23.12.
+lot	c2/ps-konzept-daten-stadt-1222	REMPLACÉ	Lié à l'ancienne ville (plan_konzept_1222, éteinte exprès). La mémoire des refus (AU-6.8) et la commande dans les deux sens (AU-6.20) existent dans la nouvelle page, en production (prets/K10.md). La partie Projekte (Art, Priorität, Lose) est reprise dans c2/rattrapage-1223.	C2-REGISTRE	23.12.
+clé	bestaetigung:gehalten_sie_1122	ABANDONNÉ	La production dit déjà « du », ce que COORD2 a confirmé (13:33). Allumer la clé mettrait « Sie ».	C2-REGISTRE	23.12.

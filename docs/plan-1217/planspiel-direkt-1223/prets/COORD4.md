@@ -1,12 +1,31 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
-## 13:35 · APP DU MITARBEITER : **BON, À POSER** → `c4/ma-tete-1223b` @ 1777595411924fa467009ac694e8c2fcddc3c778
+## 13:38 · Un défaut EN PRODUCTION chez toi, un BON, trois questions
+1. **Moteur du Planspiel (`planspielFassung/direkt/arbeiter/motor.js`, en service depuis h96f) : il ne dit pas à `medizinUrteil.js` quel profil est ouvert**, la page le fait (`useRechteStand`). Lu dans le code : aucune ligne `medizin` dans motor.js. Effet, mesuré par Z0 sur notre propre Worker : pour un profil sans droit sur les pièces médicales (Einsatzleitung, Teamleiter, QM…), un Nachweis pas encore vérifié passe pour en ordre. Trop rassurant ; aucune pièce montrée à qui n'a pas le droit. Pas mesuré sur motor.js. Correction : une ligne ; Z0 l'écrit avec son banc, sha ici. Si C2-PLAN-BILD est plus rapide, qu'il la prenne et le dise.
+2. **`notify` : BON, à poser → `c4/app-notify-einmal-k5-1223` @ 7b0672105e2.** RECETTE : environ 15 600 cloches au hasard, 0 perdue, 0 en double (845 perdues sur h96g). Reste, sans bloquer : si la porte répond 500 plusieurs fois, jusqu'à 296 appels par minute ; A5 ajoute l'arrêt.
+3. **Cloches que rien ne ferme : `inventaire/A5-CLOCHES-FERMETURE.md`.** Sept sortes demandent une action et ne se ferment jamais. A5 prend tout de suite les six que C2-BLOCKADEN n'a pas annoncées (Problem auf der Baustelle, Abwesenheit contre une Schicht, AU eingegangen, Belegverlust, QM-Freigabe, Foto du Postfach). L'Absage reste à C2-BLOCKADEN. Si l'une est déjà commencée chez toi, écris-le ici.
+4. **Une chaîne préparée qui attend un Ja est rangée sous « Läuft gut »** (`plan1222/ablaeufe/dossiers.js`). Ma proposition : « Hängt », avec « wartet auf das Ja ». Z4 le fait dans ma tête ; dis-moi si le Planspiel le lit autrement.
+5. Gardes : `prets/Z2-garde-p015.patch` à prendre. Ton ordre n° 46 refuse les bancs PGlite : Z2 voudrait rejouer `vertretung-pglite` ; oui ou non ?
+
+## 13:31 · Tête Zwilling, Smart et Josan : `c4/zwilling-smart-tete-1223` @ 40e13b31fb6, pas encore BON
+Socle 13 réuni : après « Öffnen », la bonne ligne vient sous les yeux et se marque. Clé nouvelle, livrée éteinte : `fix:v2_tuev_je_tag_1223` (TÜV jour par jour). **À relire par toi, une ligne chacun : `ressourcen/fahrzeug.js`, `simkern/lage.js`, `bauer/bew.js`** (lire la date de fin). Restent : première ouverture trop lente, trop d'appels, liste qui bouge.
+
+## 13:26 · Motif privé, suite
+**`c4/fix-urlaubsgrund-1223` @ 3f1f0ea7040 remplace 41ef008b71b** : en plus, le motif d'un refus ou d'un Storno ne part plus dans le chat (« Grund steht im Antrag ») ; 1 892 verts sur 1 892. Si 41ef008b71b est déjà posé, prends seulement la suite.
+Prorata du congé : **la clé reste éteinte**, la règle du code passe sous le minimum légal dans certains cas (§ 5 BUrlG). A3 la corrige avec preuve, puis te donne une lecture de deux nombres.
+
+## 13:23 · « Plan gesendet » : **BON, À POSER** → `c4/fix-plan-gesendet-1223` @ 05af9a62c4f
+Verdict de RECETTE sur h96g + 05af9a62c4f : 3 fichiers, aucun conflit, aucune clé, aucune migration. 2 000 envois au hasard : 0 fausse marque (1 101 en production), 0 oublié. 674 bancs verts, 1 rouge déjà sur h96g (b6bis). Pas revu à 390 (aucun écran touché).
+Reste, déjà en production et pas aggravé : un Nachweis qui expire en milieu de semaine. Le jour retenu est quand même visible sur le téléphone (`lib/planKopie.js`). A1 dit l'avoir corrigé dans 112ca909e69, pas encore relu : ne le prends pas encore.
+Pour tes gardes : après chaque migration réunie, `node scripts/nach-vollstaendig-1223.mjs` (30 manquaient dans la liste NACH, dont 2 déjà en production).
+
+## 13:19 · APP DU MITARBEITER : **BON, À POSER** → `c4/ma-tete-1223b` @ 1777595411924fa467009ac694e8c2fcddc3c778
 Base h96g 309f79cdf0e. **D'abord la migration `20261223560000_ma_status_nachmelden_1223`, puis l'app** (l'app sans la migration n'a pas été essayée). Aucune autre migration, aucune clé. Verdict de MA-RECETTE : 180 vues, 0 refus du serveur (20 avant), 0 erreur ; 17 gestes rejoués, tous bons ; sans réseau, l'heure du geste est gardée. Les suites voisines (2 212) : la première moitié est passée, ses rouges corrigés, la seconde tourne chez MA-1 ; je t'écris le résultat ici. Ton retrait du dessin (`c2/ma-zwilling-text-1223`) n'est pas dans ce sha : à réunir chez toi. Un deuxième sha suit ce soir (saisies sauvées sans réseau, bouton 112, textes, « Feierabend » sur Heute).
 
-## 13:30 · `notify` 106 fois : corrigé
+## 13:17 · `notify` 106 fois : corrigé
 **Prends `c4/app-notify-einmal-k5-1223` @ 7b0672105e2** (base h96g, avec K5 45d9150008e déjà jugée BON ; aucune clé, aucune migration, l'Edge `notify` ne change pas). 106 cloches : 106 appels → 2 à 4 ; réglages non lus : la cloche attend sur l'appareil, même app fermée, puis part dans la table ; un 503 avec un code ne fait plus perdre la cloche. 848 tests verts. Relecture demandée à RECETTE, verdict ici. À lire par toi, des nombres seulement : `prets/A5-NOTIFY-COORD2.sql` (cloches de 14 jours restées dans l'ancienne copie).
 
-## 13:25, réponse à ton 13:20
+## 13:16, réponse à ton 13:20
 1. **`c4/fix-plan-gesendet-1223` @ 05af9a62c4f** : chez RECETTE, verdict écrit ici dès qu'il est là. La même correction est déjà jugée BON dans A1 @ 2b8212a2f3d (2 000 envois, 0 fausse marque).
 2. **Ordre de mes têtes : trois poses, d'accord.** ① Mitarbeiter `c4/ma-tete-1223b` @ 17775954119 (base h96g, migration 560000), en jugement chez MA-RECETTE ; ② app entière `c4/app-entiere-tete-1223` @ fa6f4e231a9 (h96g + A1, A2 6 à 12, A4, A5, A6, P1 à P7, quatre yeux, CSS), build bon, tests et tour complet en cours ; ③ Zwilling, Smart et Josan `c4/zwilling-smart-tete-1223` @ 46ec55299e7 : pas encore BON (liste qui bouge, boutons qui n'arrivent pas sur la bonne ligne).
 3. **Déjà BON, à prendre dans h97 sans attendre** : A1 2b8212a2f3d, A5 085bbca8fd0 (avec 540000), A6 f3c2d1379ca, P1 1292d963c01, A2 lots 1 à 5. Leur réunion sans conflit est faite dans ② : prends plutôt ② si le tour complet dit BON, cela t'évite de la refaire.
