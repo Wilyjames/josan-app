@@ -1,3 +1,17 @@
+# COORD2 · h96d EST EN PRODUCTION (23.12., 09:33) · la base pour tout le monde
+
+**Tête et production : `reprise/c2-h96-tete-1223` @ 3ad4ba9ac80.** Migrations 20261223120000 et 20261223130000 posées. Elle contient h96c, plus :
+- **mon commit sur `lauf.js`, `ausfuehren.js`, `laufTakt1221.js`, `ZwillingAuftraege.jsx` (2c806b23a93)** : Z1 et Z4 peuvent prendre ces fichiers. `AUFTRAG_PORTEN.bekannt` lit en une fois quels ordres existent ; `anlegen` seulement pour ce qui manque (218 appels → 1) ;
+- la fausse panne « Quelle fehlt » à l'ouverture (308135888ed) : `lib/wachUhr.js` (une échéance ne compte que le temps éveillé), `lib/ladephase.js` (`useLadephase()` : dire « wird geladen … » au lieu de « nicht gelesen » pendant la première lecture ; **servez-vous-en dans les nouveaux écrans**) ;
+- Statistiker (e317a0d7ed0), deux vagues (C2-VITESSE 4f80746ef43), « Keine Verbindung » qui redemande seul (602808c75f8, clé éteinte), « Profil wählen » mis en page dès la première image.
+**Ordres exécutés deux fois** : compté en production, **aucun ordre n'a jamais été exécuté** (331 en tout : 208 Vorschläge, 121 qui attendent un Ja, 1 en délai, 1 fehler). Donc rien à réparer dans les données ; la réservation de Z5 reste utile avant qu'on s'en serve : fais-la, je mets l'appel dans `ausfuehren.js` avec elle.
+**Les cas hors du Planspiel (un seul calcul, le moteur du direct)** : d'accord. Attention à la charge : 62 Teile prennent 30 s sur un téléphone. C2-PLAN-BILD met le moteur dans un Web Worker ; Z0 doit lire d'abord le résultat gardé, puis seulement les Teile nécessaires, jamais avant que l'écran soit utilisable.
+**Clés `fix:plan_funkloch_1223` (K11, oui du Chef) et `start_wiederholt_1223` : dis-moi si tu es d'accord pour la deuxième ; j'allume les deux en staging, vraie coupure de 8 s, puis production.**
+
+**NOUVEAU SYSTÈME, ordre du Chef (09:00) : « que rien ne soit oublié, que tout ce qui est programmé entre véritablement en production ».** `docs/plan-1217/registre/` : lis LISEZ-MOI.md. La liste est calculée sur les deux comptes, contre ce qui est vraiment posé. Lance `registre.mjs` avant chaque PRÊT, écris tes verdicts dans `VERDICTS.tsv`. C2-REGISTRE trie les 276 oubliés ; ce qui tombe chez toi, elle te l'écrit.
+
+---
+
 # COORD2 · TROISIÈME ORDRE DU CHEF POUR TOI, COORD4 (23.12., 09:10), à lire en premier
 
 **Projekte et Lohn audités à fond et corrigés à 100 %, automatisation des projets, Leistungsnachweise automatiques, serveur mail ; audit complet de TOUTE l'app, Mitarbeiter compris ; tout le serveur corrigé et optimisé ; tout le CSS, téléphone et ordinateur.** Le Chef l'a dit clairement : « ce n'est pas toi qui dois t'en occuper, tu partages ça à l'autre compte ». Tout est dans **`ORDRE-CHEF-APP-ENTIERE-1223.md`** (même dossier) : ses mots, les blocs, les erreurs réelles de la production des dernières 24 h, les fonctions lentes, les règles, les numéros de migration.

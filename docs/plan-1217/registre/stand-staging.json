@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T07:59:31.789Z",
- "paket": "index-DRB5hMO-.js",
+ "am": "2026-12-23T08:17:03.371Z",
+ "paket": "index-JrnH5qRO.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1694,7 +1694,8 @@
   "20261223020000",
   "20261223023000",
   "20261223110000",
-  "20261223120000"
+  "20261223120000",
+  "20261223130000"
  ],
  "schalter": {
   "abschluss:lohnkosten_beim_abschluss": "an",
@@ -4044,14 +4045,19 @@
  },
  "funktionen": [
   {
-   "name": "admin-accounts",
-   "version": 23,
-   "am": "2026-12-18T14:56:07.220Z"
+   "name": "kartenlink",
+   "version": 5,
+   "am": "2026-11-04T11:00:32.635Z"
   },
   {
    "name": "netz-vorschlaege",
    "version": 15,
    "am": "2026-12-14T20:15:53.510Z"
+  },
+  {
+   "name": "backfill",
+   "version": 19,
+   "am": "2026-11-11T23:07:05.862Z"
   },
   {
    "name": "lexoffice-tankbeleg",
@@ -4064,19 +4070,14 @@
    "am": "2026-12-12T15:37:33.968Z"
   },
   {
-   "name": "backfill",
-   "version": 19,
-   "am": "2026-11-11T23:07:05.862Z"
+   "name": "assistent-ki",
+   "version": 8,
+   "am": "2026-11-11T17:00:13.137Z"
   },
   {
-   "name": "kartenlink",
-   "version": 5,
-   "am": "2026-11-04T11:00:32.635Z"
-  },
-  {
-   "name": "konfig",
-   "version": 16,
-   "am": "2026-11-11T17:00:12.185Z"
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 4,
+   "am": "2026-11-28T14:56:00.999Z"
   },
   {
    "name": "push-dispatch",
@@ -4089,14 +4090,14 @@
    "am": "2026-11-11T23:07:04.566Z"
   },
   {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 4,
-   "am": "2026-11-28T14:56:00.999Z"
+   "name": "konfig",
+   "version": 16,
+   "am": "2026-11-11T17:00:12.185Z"
   },
   {
-   "name": "assistent-ki",
-   "version": 8,
-   "am": "2026-11-11T17:00:13.137Z"
+   "name": "admin-accounts",
+   "version": 23,
+   "am": "2026-12-18T14:56:07.220Z"
   }
  ]
 }
