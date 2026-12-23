@@ -8,7 +8,7 @@
 //  AUS (défaut) : le jour du clic, comme hier. Fiche : docs/schalter/lohn-vertrag-ab-datum-1223.md
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { maVertragAm } from "../../lib/vertrag.js";
+import { maVertragAm, vertragMitVolumen } from "../../lib/vertrag.js";
 import { istGeringfuegig } from "../../lib/lnOptimierung.js";
 
 export const VERTRAG_AB_DATUM_SCHALTER = "lohn:vertrag_ab_datum_1223";
@@ -38,3 +38,35 @@ export function vertragNochBis(ma, heute) {
 export const minijobSchonAmErsten = (ma, monat) => !vertragAbDatumAn() || istGeringfuegig(maVertragAm(ma, `${monat}-01`));
 /** Der Vertrag, der den Feiertag beurteilt : AN der des TAGES, AUS der übergebene (Monatsende). */
 export const maAmFeiertag = (ma, iso, monatsende) => (vertragAbDatumAn() ? maVertragAm(ma, iso) : monatsende);
+
+// ============================================================
+//  A6 · 23.12.2026 — lohn:vertrag_anteilig_1223 : UN CONTRAT QUI CHANGE EN PLEIN MOIS. Entscheid (ordre du Chef du 23.12.,
+//  22:43 ; prets/CHEF-2243-LOHN-UND-ALLES.md, point tranché par COORD4) : le Soll du mois se partage selon les jours de
+//  travail de chaque contrat. Jours de travail = lundi à vendredi, Feiertage compris (un Feiertag payé compte aussi au Ist).
+//  AUS (défaut) : le Soll du contrat de fin de mois pour le mois entier. Fiche : docs/schalter/lohn-vertrag-anteilig-1223.md
+// ============================================================
+export const VERTRAG_ANTEILIG_SCHALTER = "lohn:vertrag_anteilig_1223";
+/** Erster Monat der Regel. Davor nie : ein schon geschlossener Monat behielte sein Geld, der Folgemonat zahlte aber weniger aus dem AZK. */
+export const VERTRAG_ANTEILIG_AB = "2027-01";
+export const vertragAnteiligAn = () => { try { return schalterAn(VERTRAG_ANTEILIG_SCHALTER) === true; } catch { return false; } };
+
+/** Die Verträge eines Monats mit ihren Arbeitstagen : `[{ vertrag, label, stunden, tage, von, bis }]` ; ein einziger ohne Wechsel. */
+export function vertragsAbschnitte(ma, monat, sd) {
+  if (!/^\d{4}-\d{2}$/.test(String(monat || ""))) return [];
+  const [j, m] = monat.split("-").map(Number), letzter = new Date(Date.UTC(j, m, 0)).getUTCDate(), aus = [];
+  for (let d = 1; d <= letzter; d++) {
+    const iso = `${monat}-${String(d).padStart(2, "0")}`, da = maVertragAm(ma, iso), id = String((da && da.vertrag) || ""), wt = new Date(Date.UTC(j, m - 1, d)).getUTCDay();
+    let a = aus[aus.length - 1];
+    if (!a || a.vertrag !== id) { const v = vertragMitVolumen(da, sd); a = { vertrag: id, label: v ? v.label : "", stunden: v ? v.stunden : null, tage: 0, von: iso, bis: iso }; aus.push(a); }
+    a.bis = iso; if (wt >= 1 && wt <= 5) a.tage += 1;
+  }
+  return aus;
+}
+/** Der Vertrag des Monats : AN mit geteiltem Soll, wenn er im Monat wechselt. Sonst (AUS, kein Wechsel, dasselbe Soll, oder ein
+ *  Abschnitt ohne bekanntes Soll) der übergebene Vertrag vom Monatsende, unverändert. */
+export function vertragDesMonats(ma, monat, sd, monatsende) {
+  if (!vertragAnteiligAn() || !(String(monat || "") >= VERTRAG_ANTEILIG_AB) || !monatsende || !((ma && ma.vertragVerlauf) || []).length) return monatsende;
+  const teile = vertragsAbschnitte(ma, monat, sd), tage = teile.reduce((s, t) => s + t.tage, 0);
+  if (teile.length < 2 || !tage || teile.some((t) => !(+t.stunden > 0)) || teile.every((t) => +t.stunden === +teile[0].stunden)) return monatsende;
+  return { ...monatsende, stunden: Math.round((teile.reduce((s, t) => s + t.stunden * t.tage, 0) / tage) * 100) / 100, sollQuelle: "vertrag-anteilig", anteile: teile };
+}

@@ -1256,6 +1256,7 @@ src/__tests__/srv2-schnell-1223/lesbar-plan-behalten-pglite.test.js
 src/__tests__/srv2-schnell-1223/rollen-einmal-pglite.test.js
 src/__tests__/srv2-schnell-1223/schutz-faecher-pglite.test.js
 src/__tests__/srv2-schnell-1223/verlauf-hp-plan-pglite.test.js
+src/__tests__/srv2-schnell-1223/verlauf-seite-brut.test.js
 src/__tests__/srv2-schnell2-1223/cockpit-ohne-403.test.js
 src/__tests__/srv2-schnell2-1223/kenntnis-genommen.test.js
 src/__tests__/srv2-schnell2-1223/oeffnung-buendel.test.js

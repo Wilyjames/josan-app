@@ -2,33 +2,54 @@
 //  Relu dès qu'un magasin de la paie change, ici ou sur un autre appareil ; pendant ce temps le dernier état reste, avec son heure.
 import { useCallback, useEffect, useState } from "react";
 import { berlinTag } from "../../../lib/dates.js";
-import { kontoAktuell } from "../../../lib/storage.js";
+import { aufSchreiben, kontoAktuell } from "../../../lib/storage.js";
 
-const FRISCH_MS = 5 * 60000, GEHOERT = /(^|:)(lohnfreigabe|lohnklaerung|lohnkonditionen|monatsabschluss|lohnexporte|lohn|sonstige_antraege|antraege|conf|conf2|ist|fuelreq|lohnabzug_fuhrpark|zeitbefunde|azkkorrektur|azkeinstellungen)$/;
+const FRISCH_MS = 5 * 60000, GEHOERT = /(^|:)(lohnfreigabe|lohnklaerung|lohnkonditionen|lohnkonfig|lohnsaetze|lohnsonderfall|monatsabschluss|lohnexporte|lohn|sonstige_antraege|antraege|verwaltung|stammdaten|conf|conf2|ist|anwesen|durchfuehrung|nachweis|ln|fuelreq|fuhrpark|lohnabzug_fuhrpark|zeitbefunde|azkkorrektur|azkeinstellungen)$|^plan:week:/;
 const wer = (profil) => { let k = ""; try { k = kontoAktuell() || ""; } catch { /* hors de l'app */ } return `${k}|${profil}`; };
 let GEMERKT = null, LAEUFT = null;
-export const _lohnVergessen = () => { GEMERKT = null; LAEUFT = null; };
+/** Un magasin de la paie a changé : ce qui est gardé est vieux, même si aucun écran ne le montre (la personne libère dans « Lohn », puis revient). */
+const HOERER = new Set(); let hoert = false;
+export function lohnGeaendert(c) {
+  const k = c && typeof c === "object" ? c.key : c; if (k && !GEHOERT.test(String(k))) return false;
+  if (GEMERKT) GEMERKT.alt = true;
+  if (LAEUFT) LAEUFT.alt = true;   // changé pendant la lecture : son résultat est déjà vieux
+  for (const f of HOERER) f(); return true;
+}
+/** Une fois : les écritures de cet appareil (aufSchreiben) et celles des autres (subscribe). */
+function hoeren() {
+  if (hoert) return; hoert = true;
+  aufSchreiben(lohnGeaendert);
+  const sp = typeof window === "undefined" ? null : window.storage; if (sp && typeof sp.subscribe === "function") sp.subscribe(lohnGeaendert);
+}
+export const _lohnVergessen = () => { GEMERKT = null; LAEUFT = null; HOERER.clear(); };
 export async function lohnMonatLaden(profil) {
   const w = wer(profil);
-  if (LAEUFT && LAEUFT.wer === w) return LAEUFT.p;
+  hoeren();
+  if (LAEUFT && LAEUFT.wer === w && !LAEUFT.alt) return LAEUFT.p;
   const p = (async () => {
     const [{ lohnKetteLesen }, { lohnKette }] = await Promise.all([import("../../lohn/kette1223/lesen.js"), import("../../lohn/kette1223/kette.js")]);
     const heute = berlinTag(new Date()), D = await lohnKetteLesen({ profil, heute });
-    return { kette: D.darf ? lohnKette(D, { monat: D.monat, heute, profil }) : null, am: Date.now() };
+    return { D, kette: D.darf ? lohnKette(D, { monat: D.monat, heute, profil }) : null, am: Date.now() };
   })();
-  LAEUFT = { wer: w, p };
-  try { const r = await p; if (wer(profil) === w) GEMERKT = { wer: w, ...r }; return r; } finally { if (LAEUFT && LAEUFT.p === p) LAEUFT = null; }
+  const lauf = LAEUFT = { wer: w, p, alt: false };
+  try { const r = await p; if (wer(profil) === w && (LAEUFT === lauf || !LAEUFT)) GEMERKT = { wer: w, ...r, alt: lauf.alt }; return r; } finally { if (LAEUFT === lauf) LAEUFT = null; }
+}
+/** Pour un autre bloc de la même page (les Entscheidungen de Z3) : la même lecture, { D, kette, am } ; une seule fois calculée. */
+export function lohnMonatGeteilt(profil) {
+  const g = GEMERKT && GEMERKT.wer === wer(profil) && !GEMERKT.alt && Date.now() - GEMERKT.am < FRISCH_MS ? GEMERKT : null;
+  return g ? Promise.resolve(g) : lohnMonatLaden(profil);
 }
 /** @returns { kette, am, laedt, fehler, neu } ; `bereit` : la liste de l'écran est là, la paie passe après elle */
-export function useLohnMonat(profil, { an, bereit, laden = lohnMonatLaden, speicher = typeof window === "undefined" ? null : window.storage } = {}) {
+export function useLohnMonat(profil, { an, bereit, laden = lohnMonatLaden } = {}) {
   const [z, setZ] = useState(() => (GEMERKT && GEMERKT.wer === wer(profil) ? { ...GEMERKT, laedt: false } : { kette: null, am: null, laedt: true, fehler: false }));
   const neu = useCallback(async () => { setZ((x) => ({ ...x, laedt: true })); try { const r = await laden(profil); setZ({ ...r, laedt: false, fehler: false }); } catch (e) { console.warn("[lohn-kette]", String((e && e.message) || e).slice(0, 160)); setZ((x) => ({ ...x, laedt: false, fehler: true })); } }, [profil, laden]);
   useEffect(() => {
     if (!an || !bereit) return undefined;
-    let t = null; const alt = !(GEMERKT && GEMERKT.wer === wer(profil) && Date.now() - GEMERKT.am < FRISCH_MS);
-    if (alt) t = setTimeout(neu, 0);
-    const ab = speicher && typeof speicher.subscribe === "function" ? speicher.subscribe((c) => { if (c && c.key && !GEHOERT.test(String(c.key))) return; clearTimeout(t); t = setTimeout(neu, 1500); }) : null;
-    return () => { clearTimeout(t); if (typeof ab === "function") ab(); };
-  }, [an, bereit, profil, neu, speicher]);
+    let t = null; const frisch = GEMERKT && GEMERKT.wer === wer(profil) && !GEMERKT.alt && Date.now() - GEMERKT.am < FRISCH_MS;
+    if (!frisch) t = setTimeout(neu, 0);
+    const auf = () => { clearTimeout(t); t = setTimeout(neu, 1500); };   // plusieurs écritures de suite : une seule lecture
+    HOERER.add(auf);
+    return () => { clearTimeout(t); HOERER.delete(auf); };
+  }, [an, bereit, profil, neu]);
   return { ...z, neu };
 }

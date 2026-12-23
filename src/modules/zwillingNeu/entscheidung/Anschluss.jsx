@@ -9,6 +9,7 @@
 import { Suspense, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ansichtenVon } from "../../../lib/roles.js";
+import { NUR_SUIVI_ROLLEN } from "../../lohn/rechte.js";
 import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { berlinMinuten } from "../../v2/kern/zeit.js";
 import { berlin, montagVon } from "../../planspielFassung/direkt/kontext.js";
@@ -26,6 +27,8 @@ import { ohneMedizin } from "./privat.js";
 import { geldSicht, imMeinZwilling, uebergeben, zeitText, profilJetzt, zielOeffnen } from "./anschluss.js";
 
 const GesteBlatt = faul(() => import("../../planspielFassung/geste/GesteEmpfang.jsx").then((m) => ({ default: m.GesteBlatt })));
+/** La paie : lue seulement pour qui a l'écran Lohn dans son menu (LohnTeil juge encore), et au toucher : le calcul du mois bloque un téléphone lent jusqu'à 0,7 s. */
+const LohnTeil = faul(() => import("./lohn/LohnTeil.jsx"));
 const LEITUNG = ["chefin", "master"];
 const ECHT = { quelle: quelleNeu, jetzt: () => Date.now(), handDa: () => fassungGesteAn(), hier: imMeinZwilling, uebergeben, oeffnen: zielOeffnen, geld: geldSicht, Blatt: GesteBlatt };
 
@@ -49,8 +52,9 @@ function useNehmen({ p, profil, gelesen, jetzt, nachJa }) {
     return () => { getan.current = false; setSatz(""); if (p.hier()) setWahl(r.wahl); else if (!p.uebergeben(m)) setSatz(tt("Die Liste ließ sich nicht öffnen. Bitte noch einmal versuchen.")); };
   };
   const ziel = (z) => { if (!p.oeffnen(z, wt)) setSatz(tt("Dieser Schirm ist für dein Profil nicht offen.")); };
+  const lohn = (z, goto) => { if ((goto ? goto(z.view, z) : p.oeffnen({ ziel: `/?ort=%2F${z.view}` }, wt)) === false) setSatz(tt("Dieser Schirm ist für dein Profil nicht offen.")); };
   const zu = () => { setWahl(null); if (getan.current) nachJa(); };   // la sonnette le dirait aussi ; ici la personne attend le résultat
-  return { nehmen, ziel, meldung: satz ? <p role="status" className="zne-ruhe" data-anker="zne.meldung">{satz}</p> : null,
+  return { nehmen, ziel, lohn, meldung: satz ? <p role="status" className="zne-ruhe" data-anker="zne.meldung">{satz}</p> : null,
     blatt: wahl ? <Suspense fallback={null}><p.Blatt wahl={wahl} onZu={zu} onStand={(st, text) => { getan.current = true; setSatz(text || ""); }} /></Suspense> : null };
 }
 const useMinute = (p) => { const [jetzt, setJetzt] = useState(() => p.jetzt()); useEffect(() => { const t = setInterval(() => setJetzt(p.jetzt()), 60000); return () => clearInterval(t); }, [p]); return jetzt; };
@@ -67,8 +71,8 @@ export function EntscheidungDossier({ fallId, FAELLE, DRAN = null, gelesen = nul
   return <div className="zne" data-anker="entscheidung-dossier">{N.meldung}<ol className="zne-liste"><Fall e={e} auf={auf} onAuf={() => setAuf(!auf)} onNehmen={N.nehmen} onZiel={N.ziel} /></ol>{N.blatt}</div>;
 }
 
-export default function EntscheidungenNeu({ profil: gegeben = null, porten = ECHT, weiteres = null, weiteresTitel = "Bisherige Ansicht" }) {
-  const p = useMemo(() => ({ ...ECHT, ...porten }), [porten]), [profil] = useState(() => gegeben || profilJetzt()), Q = useRef(null), [bild, setBild] = useState(null), [mehr, setMehr] = useState(false), jetzt = useMinute(p);
+export default function EntscheidungenNeu({ profil: gegeben = null, porten = ECHT, weiteres = null, weiteresTitel = "Bisherige Ansicht", goto = null }) {
+  const p = useMemo(() => ({ ...ECHT, ...porten }), [porten]), [profil] = useState(() => gegeben || profilJetzt()), Q = useRef(null), [bild, setBild] = useState(null), [mehr, setMehr] = useState(false), [lohn, setLohn] = useState(false), jetzt = useMinute(p);
   useEffect(() => { if (!profil) return undefined; const q = p.quelle({ profil, zeige: setBild }); Q.current = q; return () => q.stop(); }, [p, profil]);
   const B = bild || {}, gelesen = B.gelesen || null, stand = useStand({ ...B, profil, jetzt });
   const dossiers = useMemo(() => dossiersAus(B.DOSSIERS, { zeit: zeitText }), [B.DOSSIERS]);
@@ -78,6 +82,7 @@ export default function EntscheidungenNeu({ profil: gegeben = null, porten = ECH
     <>
       {N.meldung}
       <Entscheidungen stand={stand} gemacht={gemacht} luecken={lueckenVon(B.ENTSCHIEDEN)} dossiers={dossiers} nehmen={N.nehmen} um={B.alt && gelesen ? zeitText(gelesen) : ""} standUm={gelesen ? zeitText(gelesen) : ""} onZiel={N.ziel} />
+      {ansichtenVon(profil).includes("lohnauto") && !NUR_SUIVI_ROLLEN.includes(profil) ? <details className="zne-mehr" data-anker="zne.lohn-auf" onToggle={(ev) => { if (ev.currentTarget.open) setLohn(true); }}><summary>{tt("Entscheidungen im Lohn")}</summary>{lohn ? <Suspense fallback={<p className="zne-ruhe" role="status">{tt("Wird gelesen …")}</p>}><LohnTeil profil={profil} onZiel={(z) => N.lohn(z, goto)} /></Suspense> : null}</details> : null}
       {weiteres && ansichtenVon(profil).includes("gfcockpit") ? <details className="zne-mehr" data-anker="zne.bisher" onToggle={(ev) => { if (ev.currentTarget.open) setMehr(true); }}><summary>{tt(weiteresTitel)}</summary>{mehr ? weiteres() : null}</details> : null}
       {N.blatt}
     </>
