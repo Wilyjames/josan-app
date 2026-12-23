@@ -202,7 +202,6 @@
   "src/__tests__/c2-patchs-sql/r33-ereignis-frist-tor-pglite.test.js",
   "src/__tests__/c2-pglite-berlin-1219/bascules-berlin-pglite.test.js",
   "src/__tests__/c2-plafonds-1223/alarm-vertretung-pglite.test.js",
-  "src/__tests__/c2-plafonds-1223/fenster-server-pglite.test.js",
   "src/__tests__/c2-plafonds-1223/plafonds-pglite.test.js",
   "src/__tests__/c2-relecture-m/relecture-migrations-m-pglite.test.js",
   "src/__tests__/c2-relecture-pose-l/relecture-pose-l-pglite.test.js",
