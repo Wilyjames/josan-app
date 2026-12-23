@@ -12,6 +12,7 @@ import { palettePastille } from "./paletteKopf.js";
 import { tt } from "../../i18n.js"; import { lesbarAn, maLageGelesen } from "../../lib/lesbarErledigt1215.js";
 import { startNaechste, startKw } from "../../lib/smart/startseite.js";
 import MaHeute from "./MaHeute.jsx";
+import { StatusNichtAngekommen } from "../antraege/components/StatusOffen.jsx";   // MA-1 23.12 : une fin de travail refusée se dit
 import DeineLageKarte from "./DeineLage.jsx";
 import { deineLageSetzen } from "./deineLageQuelle.js";
 import UnterwegsLeiste from "../../components/UnterwegsLeiste.jsx";
@@ -31,7 +32,7 @@ function MaHeuteMitTeam(props) {
   const bereit = usePaletteSaatBereit();
   const neuInTeam = useNeuInTeamDaten(props.q, props.name);
   if (!bereit) return <div className="mx-page" data-anker="ma-heute.saat" aria-busy="true"><div className="mx-skel" aria-label={tt("Wird geladen")}><i /><i /><i /></div></div>;
-  return <MaHeute {...props} neuInTeam={neuInTeam} />;
+  return <MaHeute {...props} neuInTeam={neuInTeam} unterwegs={<>{props.unterwegs}<StatusNichtAngekommen meId={(props.q && props.q.me && props.q.me.id) || ""} /></>} />;
 }
 
 

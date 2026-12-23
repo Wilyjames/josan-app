@@ -60,47 +60,38 @@ export async function wartendeStatusSenden() {
 }
 if (typeof window !== "undefined" && window.addEventListener) { window.addEventListener("online", () => { setTimeout(wartendeStatusSenden, 1500); }); setTimeout(wartendeStatusSenden, 4000); }
 
-/** `wartet: true` = pas de réseau : gardé sur le téléphone, part tout seul. */
-export async function statusMelden({ ref, status, startIso = null, baustelle = null, getippt = null }) {
+/** Le motif du serveur, en mots pour la personne ; « » quand il n'en a pas. */
+export const fehlerWort = (m) => FEHLER[Object.keys(FEHLER).find((x) => String(m || "").includes(x))] || "";
+const ERST = "erst vor Ort melden";
+
+/** `wartet: true` = pas de réseau : gardé sur le téléphone, part tout seul.
+ *  MA-1 (D20) : `vorOrtAm` = l'arrivée déjà à l'écran (souvent notée par l'équipe). Si le serveur ne l'a pas, « Feierabend » la porte d'abord, à
+ *  CETTE heure, jamais « maintenant » ; sans réseau les deux gestes attendent, dans l'ordre. `bleibt: true` = refusé, mais gardé et dit à l'écran. */
+export async function statusMelden({ ref, status, startIso = null, baustelle = null, vorOrtAm = null }) {
   const s = CHECKIN_STATUS.find((x) => x.key === status);
   if (!s) return { ok: false, fehler: "Status unbekannt" };
   if (DEMO) return { ok: true, demo: true };   // V-21 (11.11.2026) : en démo, la confirmation seule — plus de toast « Demo » sous « Ich bin vor Ort » (chemin prod inchangé)
-  const am = getippt || new Date().toISOString();   // getippt (D20) : l'heure de la touche, quand un autre envoi passe avant
-  const warten = async (err) => { try { const { supabase } = await import("../../supabase.js"); if (netzFehlt(err) && statusParken({ konto: await kontoVon(supabase), ref, status, am })) return { ok: true, wartet: true }; } catch { /* le mot d'échec ci-dessous */ } return null; };
+  const am = new Date().toISOString(), ende = status === "feierabend";
+  const parken = async (supabase, abgelehnt = null) => { const konto = await kontoVon(supabase); return (!ende || !vorOrtAm || statusParken({ konto, ref, status: "vorort", am: vorOrtAm })) && statusParken({ konto, ref, status, am, abgelehnt }); };
+  const warten = async (err) => { try { const { supabase } = await import("../../supabase.js"); if (netzFehlt(err) && await parken(supabase)) return { ok: true, wartet: true }; } catch { /* le mot d'échec ci-dessous */ } return null; };
   try {
     const { supabase } = await import("../../supabase.js");
     await wartendeStatusSenden();   // l'ordre : un « vor Ort » qui attend passe avant « Feierabend » (hors ligne : rien ne part, le geste se gare ci-dessous)
-    const { data, error } = await supabase.rpc("ma_status_melden",
+    let { data, error } = await supabase.rpc("ma_status_melden",
       { p_ref: ref, p_status: s.api, p_start: startIso || null, p_baustelle: baustelle || null });
+    const nachgereicht = !!error && ende && !!vorOrtAm && String(error.message || "").includes(ERST);
+    if (nachgereicht) {
+      ({ error } = await supabase.rpc("ma_status_nachmelden", { p_ref: ref, p_status: "vor_ort", p_am: vorOrtAm }));
+      if (!error) ({ data, error } = await supabase.rpc("ma_status_nachmelden", { p_ref: ref, p_status: s.api, p_am: am }));
+    }
     if (error) {
       const w = await warten(error); if (w) return w;
-      const m = String(error.message || "");
-      const k = Object.keys(FEHLER).find((x) => m.includes(x));
-      return { ok: false, fehler: k ? FEHLER[k] : "Status nicht gespeichert" };
+      const m = String(error.message || ""), nein = ["22023", "42501"].includes(String(error.code));
+      const bleibt = ende && !(m.includes(ERST) && !vorOrtAm) && await parken(supabase, nein ? m || "abgelehnt" : null);
+      return { ok: false, fehler: fehlerWort(m) || "Status nicht gespeichert", ...(bleibt ? { bleibt: true } : {}) };
     }
-    return { ok: true, zeile: data };
+    return { ok: true, zeile: data, ...(nachgereicht ? { vorOrtAm } : {}) };
   } catch (e) { return (await warten(e)) || { ok: false, fehler: "Status nicht gespeichert" }; }
-}
-
-/** MA-1 (23.12) : « Vor Ort » a été noté par l'équipe ; en touchant « Feierabend » la personne le confirme, à CETTE heure (ma_status_nachmelden :
- *  mêmes gardes que ma_status_melden, le premier geste garde son heure). MA-RECETTE D20 : jamais « maintenant » à la place — sans réseau, l'heure de
- *  l'équipe attend sur le téléphone, avant le « Feierabend » qui la suit ; tout autre refus se dit, et rien n'est écrit. */
-export async function vorOrtBestaetigen({ ref, am }) {
-  if (DEMO) return { ok: true, demo: true };
-  if (!ref || !am) return { ok: false, fehler: "Status nicht gespeichert" };
-  let fehler;
-  try {
-    const { supabase } = await import("../../supabase.js");
-    const { error } = await supabase.rpc("ma_status_nachmelden", { p_ref: ref, p_status: "vor_ort", p_am: am });
-    if (!error) return { ok: true };
-    fehler = error;
-  } catch (e) { fehler = e; }
-  try {
-    const { supabase } = await import("../../supabase.js");
-    if (netzFehlt(fehler) && statusParken({ konto: await kontoVon(supabase), ref, status: "vorort", am })) return { ok: true, wartet: true };
-  } catch { /* le refus ci-dessous */ }
-  const m = String((fehler && fehler.message) || ""), k = Object.keys(FEHLER).find((x) => m.includes(x));
-  return { ok: false, fehler: k ? FEHLER[k] : "Status nicht gespeichert" };
 }
 
 export async function statusLesen(seit = null) {

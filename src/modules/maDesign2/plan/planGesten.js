@@ -116,10 +116,13 @@ async function praesenzSenden({ e, s, week, me, name, mutiereAnwesen, toast, sta
   let r;
   try {
     r = await statusMelden({ ref: checkinRef(week, e, me && me.id), status: s,
-      startIso: dd && (e.von || abZeit(e.uhrzeit)) ? schichtStartIso(dd, e.von || abZeit(e.uhrzeit)) : null, baustelle: e.baustelle || null });   // AUDIT2-1113 A2-ma-04 : « ab 09:00 » → 09:00 ; sans heure, rien n'est mesuré
+      startIso: dd && (e.von || abZeit(e.uhrzeit)) ? schichtStartIso(dd, e.von || abZeit(e.uhrzeit)) : null, baustelle: e.baustelle || null, ...(s === "feierabend" && anw && anw.st === "vorort" && anw.ts ? { vorOrtAm: anw.ts } : {}) });   // AUDIT2-1113 A2-ma-04 : « ab 09:00 » → 09:00 ; sans heure, rien n'est mesuré
   } catch (err) { r = { ok: false, fehler: err && err.message }; } if (erstServer && !(r && !r.ok && r.fehler === ERST_VOR_ORT)) schreibe();
   // MA-1 (23.12) : « Vor Ort » est déjà à l'écran (le Sakra l'a posé), le serveur n'a pas le sien : dire le geste qui manque.
-  if (r && r.wartet) toast(tt("Kein Netz — wird automatisch gesendet, sobald Netz da ist."));
+  // D20 (MA-RECETTE) : l'arrivée notée par l'équipe part avec « Feierabend », à son heure ; un geste refusé reste sur le téléphone et se dit.
+  if (r && r.wartet) return toast(tt("Kein Netz — wird automatisch gesendet, sobald Netz da ist."));
+  if (r && r.vorOrtAm) return toast(`${tt("Feierabend gemeldet. Vor Ort laut Team seit")} ${statusUhr(r.vorOrtAm)}.`);
+  if (r && r.bleibt) return toast(`${tt("Dein Feierabend ist noch nicht angekommen und bleibt auf deinem Telefon.")} ${tt(r.fehler || "")}`.trim(), "warn");
   if (r && !r.ok && r.fehler !== "Demo") toast(tt(r.fehler === ERST_VOR_ORT && s === "feierabend" && anw && anw.st === "vorort" ? "„Vor Ort“ hat dein Team gemeldet. Tippe bitte einmal selbst auf „Vor Ort“, danach auf „Feierabend“." : r.fehler || "Status nicht gespeichert"), "warn"); }
 
 /** AUDIT A1 (30.11.2026) : la présence de CETTE personne sur sa case — sous zeitbefund:anwesen_folgt_person_1121, l'entrée qui nomme l'ancien occupant d'un poste réattribué est tue (même règle que le Zeitbefund, `anwesenGehoertZu`) ; l'écho local d'une Meldung Sakra (`von: "sakra"`, que la relecture du serveur remplace) reste lu. */ export function anwesenVon(anwesen, e) { const roh = anwesen && e ? anwesen[e.id] : undefined; if (roh && typeof roh === "object" && roh.von === "sakra") return roh; return anwesenGehoertZu(roh, e) ? roh : undefined; }   /** Sakra meldet sein Team (PR-04) — gleiche Schlüssel wie die Präsenz-Kontrolle. */

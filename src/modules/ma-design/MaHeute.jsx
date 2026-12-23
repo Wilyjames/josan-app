@@ -32,7 +32,7 @@ import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js"; import { zeitB
 import { useMaBaustellen, useSchichtUnread } from "../chat/hooks.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
 import { puenktlichkeitInfo, checkinTagFehler } from "../antraege/logic.js";
-import { checkinAusfuehren } from "../maHeute/checkin.js"; import { tagesStand, anwesenZeile, anwesenMerken } from "../maHeute/tagesStand.js"; import FeierabendHeute from "./FeierabendHeute.jsx"; import { vorOrtZuFrueh } from "../maHeute/vorOrtAb.js"; import { AntwortenFehlen, PlanFehlt } from "./PlanFehlt.jsx"; import { antwortenUngelesen } from "../../lib/antwortenUngelesen.js"; import { useLetzterPlan } from "./letzterPlan.js"; import { useFreiUngewiss } from "./nichtGeladenStand.js";   // MA-1 23.12
+import { checkinAusfuehren } from "../maHeute/checkin.js"; import { tagesStand, anwesenZeile, anwesenMerken } from "../maHeute/tagesStand.js"; import FeierabendHeute from "./FeierabendHeute.jsx"; import { StatusHaken, StatusWort } from "../antraege/components/StatusOffen.jsx"; import { vorOrtZuFrueh } from "../maHeute/vorOrtAb.js"; import { AntwortenFehlen, PlanFehlt } from "./PlanFehlt.jsx"; import { antwortenUngelesen } from "../../lib/antwortenUngelesen.js"; import { useLetzterPlan } from "./letzterPlan.js"; import { useFreiUngewiss } from "./nichtGeladenStand.js";   // MA-1 23.12
 import { anschlaegeRepository, ANSCHLAEGE_QK, LESUNGEN_QK } from "../anschlaege/repository.js";
 import { aushaengeZuBestaetigen, alleAnschlaege } from "../anschlaege/logic.js";
 import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
@@ -93,7 +93,7 @@ function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null, anwes
   if (ci && (tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || "", maId: (me && me.id) || "" }), checkin: ci }) || {}).st !== "feierabend") {
     const p = puenktlichkeitInfo(ci.stufe);
     return <span className="mx-btn here" data-anker="heute.checkin.ok" role="status"><Ic n="check" />{tt("Vor Ort seit")} {uhr(ci.am)} · {tt(p.label)}</span>;
-  } const st = tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || "", maId: (me && me.id) || "" }) }); if (st && st.st !== "unterwegs") return <span className="mx-btn here" data-anker="heute.checkin.plan" role="status"><Ic n="check" />{tt(st.st === "feierabend" ? "Feierabend" : "Vor Ort seit")} {uhr(st.ts)}</span>;   /* MA-1 (23.12) : « Vor Ort » ou « Feierabend » dit au Plan vaut ici aussi — Heute ne redemande pas « Ich bin vor Ort ». */
+  } const st = tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || "", maId: (me && me.id) || "" }) }); if (st && st.st !== "unterwegs") return <span className="mx-btn here" data-anker="heute.checkin.plan" role="status"><StatusHaken schichtRef={schicht.ref} status={st.st} ok={<Ic n="check" />} />{tt(st.st === "feierabend" ? "Feierabend" : "Vor Ort seit")} {uhr(st.ts)}<StatusWort schichtRef={schicht.ref} status={st.st} /></span>;   /* MA-1 (23.12) : « Vor Ort » ou « Feierabend » dit au Plan vaut ici aussi — Heute ne redemande pas « Ich bin vor Ort ». */
   // viewAs (A 16:11Z) : en lecture seule, le geste est ABSENT, pas grisé (même règle que Team et Profil).
   // 11.11.2026 · zéro rouge : une Schicht d'HIER finie (vortag) garde le bouton grisé avec son motif — le refus se lit, il ne disparaît pas.
   if (nurLesen || (phase === "nach" && !schicht.vortag)) return null;
