@@ -24,6 +24,8 @@ Donc : ces points sont décidés, plus personne n'attend le Chef dessus. Les fen
 | Unterkunft le même jour, avec choix de la date | oui |
 | Prorata du congé (entrée, sortie) | oui, mais la règle est d'abord corrigée : jamais sous le minimum légal (§ 5 BUrlG) ; clé éteinte jusque-là |
 | « Tutorial » et « Diese Seite erklären » | une seule entrée : « Diese Seite erklären » |
+| « Ich bin vor Ort » : à partir de quand | 3 heures avant le début ; plus tôt, la carte dit l'heure de début |
+| Congé : maladie de décembre déclarée après le passage d'année | corrige aussi le report |
 | Coût du jour incomplet | « unvollständig », jamais montré comme un total |
 | Matériel dans le PDF et l'Excel de la semaine | oui |
 | Handschalter à un seul sens | reste à 2 personnes, l'écart est dit |
