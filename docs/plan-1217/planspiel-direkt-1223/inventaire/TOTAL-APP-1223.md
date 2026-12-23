@@ -208,3 +208,16 @@ Reste : pendant que les Nachweise se chargent, le bureau peut encore voir « 32 
 
 - **R21 (petit)** : clé `ui:tastatur_1223` allumée, une question garde bien le focus et le rend, mais le panneau de la cloche non : Tab part derrière lui.
 - **R22 (petit, clés neuves allumées seulement)** : « Meine Signale » d'Unterkunft et Verwaltung appelle `v2_unterkunft_storno_rest_lesen`, qui n'existe pas au serveur (404). L'écran le supporte.
+
+## Tête pour la production du soir : c638ec8f1d7, contre h97c 4ca87019ea1 (18:45)
+**BON au banc**, clés éteintes et clés neuves allumées ensemble. 186 vues chaque fois, 0 trop large, aucun nouveau genre de refus.
+
+- **Lohn** : Lohn-Monat, août à décembre, ligne par ligne : heures et montants identiques, clés éteintes et allumées. Confirmer des Einsätze met à jour le mois sans recharger (vu clés allumées).
+- **Migration à vérifier avant de poser** : 20261223205000 a changé de contenu sous le même numéro (nouvelle fonction `zwilling_stopp_haelt`). Là où elle est déjà posée, elle ne se rejoue pas.
+- **R16 réparé** par 20261223634000 : trois sortes d'alertes, 403 avant, 200 après (appel au serveur, pas le bouton).
+- **R18 réparé** : « TÜV eines Fahrzeugs ist abgelaufen », et l'effet dit « nicht bekannt ».
+- **R23 (à décider par le Chef)** : « Rechnung fehlt » 6 → 79 cas sans clé, envoyés au serveur. Une Baustelle dont chaque jour a son LN accepté compte comme acceptée (A2 lot 22) : les semaines passées sans numéro de facture, sur 90 jours, apparaissent. « Gewicht » du LN-Management 16 → 88 cas, total 30 → 102 (Lage). Une facture faite dans Lexoffice sans numéro dans le Kasten sortira aussi. Le texte dit encore « dieser Woche » : faux pour ces cas.
+- **Autres nombres qui changent sans clé** : Entscheidungen et « Offene Aufgaben » 9 → 7 ; Lage 14 → 12 ; LN « Zu prüfen » 4 → 3, Postfach +11 → +8, Eingang 2 → 1, « LN der Woche versendet » 28 → 24, pastille 29 → 23, tâches 19 → 17 ; Unterkunft « prüfen » 4 → 2, « Angaben fehlen » 9 → 11.
+- **Avec les clés neuves** : Konflikte 9 → 5 (4 « Schon vorbei ») ; Unterkunft « im Bedarf » 32 → 13 ; Durchführung « Alle offenen » 12 → 10 ; « STEUERUNG » en bas de page se remplit quand on y descend.
+- **Gestes rejoués** : plan envoyé, ligne effacée, mot de passe vidé (clés éteintes) ; Baustelle effacée, serveur non puis oui (clés allumées).
+- **Pas vérifié** : vraie préproduction, fonctions Edge et mails, vitesse, chaque clé seule, Lohn après confirmation clés éteintes, chaque écart LN un par un.

@@ -76,5 +76,9 @@ Image avant/après à 360 : `docs/plan-1217/compte4/captures/ma-nachweise-1223/a
 | 48 | Meldungen envoyées | quand, qui est dran, ce qui compte en attendant | 390 pour une Nachmeldung ; phrase de la Reklamation par test seulement | FAIT |
 | 49 | Liste des Leistungsnachweise (lignes de MA-RECETTE) | « Angefordert » → qui attend, depuis quand, quoi faire ; refus sans raison → « keinen Grund eingetragen », à qui demander ; « Nicht möglich » → la cause sans ouvrir. L'app n'a pas d'échéance | 360, 390, 1440 ; refus sans raison par test seulement (37d1325646d) | FAIT |
 | 50 | Meine Dokumente, Lohnabrechnungen | « keine Datei » → ce que ça veut dire, à qui demander ; Abrechnung → à qui poser une question. Heures payées pas ajoutées : ce serait toucher à la paie | Dokumente 360, 390, 1440 ; Abrechnung pas vue, mon monde n'en a pas (37d1325646d) | FAIT |
+| 51 | Heute, permis à montrer (M6) | après le début de la Schicht : « bevor du wieder fährst » au lieu de « sonst fällt deine Fahrt weg » | 360 à 06:20 et 12:00 (997b3f596a1) | FAIT |
+| 52 | Zeiten erfassen, sans réseau, app rouverte sans réseau | arrive au serveur après 1 s ; rien à corriger | 360, vraie coupure | FAIT |
+| 53 | Bautagebuch, même épreuve | ne partait que si la Schicht était rouverte ; part de tout écran | 360, vraie coupure (997b3f596a1) | FAIT |
+| 54 | Material erhalten, même épreuve | la réponse était refusée (403) puis perdue ; elle attend et arrive, 4 fois sur 4 | 360, vraie coupure (997b3f596a1) | FAIT |
 
-**Compte : 50 lignes, 47 FAIT, 3 MANQUE** (9 : CSS-TELEFON, 34 : Z4, 40 : corrigé par MA-TELEFON dans c4/app-ma-1223 @ 6a78920921f, à revoir après la réunion).
+**Compte : 54 lignes, 51 FAIT, 3 MANQUE** (9 : CSS-TELEFON, 34 : Z4, 40 : corrigé par MA-TELEFON dans c4/app-ma-1223 @ 6a78920921f, à revoir après la réunion).

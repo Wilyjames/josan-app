@@ -1,0 +1,47 @@
+/* Rundgang (rundgang.js): dunkel ringsum, eine Karte mit einem Satz, eine Einladung */
+#rgLicht{position:fixed;inset:0;z-index:60;pointer-events:none}
+#rgLicht svg{display:block}#rgLicht path{fill:#040a119e}#rgLicht.mild path{fill:#040a1166}
+#rgLicht path.rand.rand{fill:none;stroke:color-mix(in srgb,var(--mode) 70%,transparent);stroke-width:1.5}
+#rgKarte{position:fixed;z-index:61;box-sizing:border-box;padding:var(--a4) var(--a5) var(--a4);border:1px solid var(--haar);border-radius:var(--r3);background:var(--p1);box-shadow:var(--licht),var(--hebe2);color:var(--txt);touch-action:pan-y}
+#rgLicht[hidden],#rgKarte[hidden]{display:none}
+#rgKarte .rgo{display:flex;align-items:center;justify-content:space-between;height:24px;margin:-2px 0 2px}
+#rgKarte .rgo small{font-size:12.5px;line-height:18px;color:var(--txt2);font-variant-numeric:tabular-nums}
+#rgKarte.steht .rgo small{color:var(--gelb)}
+#rgKarte h2{margin:0;font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.3px;text-wrap:balance}
+#rgKarte p{margin:var(--a1) 0 0;font-size:14px;line-height:21px;color:var(--txt2);text-wrap:pretty}
+#rgKarte p b{color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums}
+#rgKarte button{display:inline-flex;align-items:center;justify-content:center;gap:var(--a2);min-width:44px;height:44px;padding:0;border:0;border-radius:var(--r2);background:none;color:var(--txt);font-size:14px;font-weight:600;cursor:pointer;transition:background var(--ruhig),scale var(--ruhig)}
+#rgKarte button:hover{background:var(--p3)}#rgKarte button:active{scale:.97}#rgKarte button:disabled{opacity:.35;cursor:default;background:none}
+#rgKarte button:focus-visible,#rgEin button:focus-visible{outline:2px solid var(--mode);outline-offset:-2px}
+#rgKarte .ico{width:18px;height:18px}
+#rgKarte .rgz{margin-right:-12px;color:var(--txt2)}
+#rgKarte .rgu{display:flex;align-items:center;gap:var(--a1);margin-top:var(--a3)}
+#rgKarte .rgp{flex:1;display:flex;gap:4px;margin-right:var(--a3)}
+#rgKarte .rgp i{flex:1;height:3px;border-radius:2px;background:#ffffff24;overflow:hidden}
+#rgKarte .rgp b{display:block;height:100%;width:0;background:var(--mode)}#rgKarte .rgp .war b{width:100%}
+#rgKarte .rgu .rgw{padding:0 var(--a4);background:var(--mode);color:#06101a;box-shadow:inset 0 1px 0 #ffffff40}
+#rgKarte .rgu .rgw:hover{background:color-mix(in srgb,var(--mode) 88%,#fff)}
+#rgKarte .rgm{list-style:none;margin:var(--a3) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px var(--a2)}
+#rgKarte .rgm li{padding:6px var(--a2);border-radius:var(--r1);transition:background var(--ruhig)}
+#rgKarte .rgm li.an{background:var(--p3)}
+#rgKarte .rgm b{display:block;font-size:12.5px;line-height:18px;font-weight:600}#rgKarte .rgm span{display:block;font-size:12.5px;line-height:18px;color:var(--txt2)}
+#rahmen.mitrund :is(#folgK,#hinweis,#meldung){display:none}
+#fenster .rgstart{display:flex;align-items:center;justify-content:center;gap:var(--a2);width:100%;margin-top:var(--a4)}
+#fenster .rgsatz{margin:var(--a2) 0 0}#fenster .rgmehr{margin:var(--a5) 0 var(--a2);font-size:15px;line-height:20px;font-weight:600}
+/* die Einladung: rechts unter den Werkzeugen, am Telefon unter den Zahlen */
+#rgEin{position:absolute;z-index:8;right:16px;top:74px;display:flex;align-items:center;height:44px;border:1px solid var(--haar);border-radius:var(--r2);background:color-mix(in srgb,var(--p1) 96%,transparent);box-shadow:var(--licht),var(--hebe1);animation:rgein .2s ease-out}
+#rgEin button{display:flex;align-items:center;gap:var(--a2);height:44px;min-width:44px;justify-content:center;padding:0 var(--a1) 0 var(--a4);border:0;background:none;color:var(--txt);font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer}
+#rgEin button+button{padding:0;color:var(--txt2)}#rgEin .ico{width:17px;height:17px;flex:none}#rgEin button:first-child .ico{color:var(--mint)}
+@keyframes rgein{from{opacity:0;translate:0 -4px}}
+#rahmen.voll #rgEin{top:calc(var(--kopf) + 74px)}
+@media(max-width:950px){
+#rgKarte{padding:var(--a3) var(--a4)}
+#rgKarte h2{font-size:18px;line-height:24px}
+#rgKarte .rgm{grid-template-columns:minmax(0,1fr);gap:0;margin-top:var(--a2)}
+#rgKarte .rgm li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:var(--a2);padding:1px 6px}
+#rgKarte .rgm span{line-height:16px}#rgKarte .rgm b{line-height:16px}
+#rgKarte .rgu{margin-top:var(--a2)}
+#rgEin{right:8px;left:auto;top:100px}}
+@media(max-height:520px){#rgKarte .rgm{display:none}#rgKarte h2{font-size:15px;line-height:20px}}
+@media(prefers-reduced-motion:reduce){#rgKarte button,#rgKarte .rgm li{transition:none}#rgEin{animation:none}}
+#rahmen.ruhig :is(#rgKarte button,#rgKarte li,#rgEin){transition:none;animation:none}

@@ -1,7 +1,7 @@
 /* Echte Daten der App → Häuser, Fälle, Verlauf und Motoren der Stadt. Reine Umformung, nichts Erfundenes. */
 /* OP: Die Schichten der Woche sind nicht gelesen (App: form/haeuser.js, ohnePlan). Dann sagt jeder leere Raum, der von ihnen lebt, „Nicht gelesen.“, nie „keine Schicht“. */
 const OP = DATEN.ohnePlan ? 'Nicht gelesen.' : '';
-const OBJ = DATEN.o, NAM = DATEN.n, BS = DATEN.bs, MA = DATEN.ma, RE = REST, EVT = REST.e || [], HAUS = {};
+const OBJ = DATEN.o, NAM = DATEN.n, BS = DATEN.bs, MA = DATEN.ma, RE = REST, EVT = (REST.e || []).filter(e => !/saat/i.test(REST.ar[e[6]] || '')) /* was die App nur für sich tut, ist keine Nachricht für Menschen */, HAUS = {};
 /* Eine stornierte oder ausgefallene Schicht zählt an keinem Bahnhof (wie im Wochenplan) ; sie steht weiter in der Einsatzleitung. Neuere Daten bringen sie hier gar nicht mehr mit. */
 DATEN.bahn.forEach(r => r.forEach((l, i) => { r[i] = l.filter(d => !(OBJ[d].a === 'schicht' && /^(storniert|Ausfall)$/.test((OBJ[d].w[0] || [])[1]))); }));
 /* Freigegeben: Hat die App die Freigaben nicht gelesen, steht das da und keine 0 */
@@ -110,6 +110,7 @@ const SAMMEL = (k, n) => { const u = [...new Set(k.filter(Boolean))], ab = u.map
 /* Eine Person steht in einem Raum nur einmal, auch wenn sie dort mehrere Schichten hat */
 const GLEICH = new Map(); { const RGF = { x: 3, w: 2, b: 1, ok: 0, s: -1 }; for (const h in HAUS) HAUS[h].r.forEach(r => { const m = new Map(); r[3].forEach(d => { const o = OBJ[d]; if (o.a !== 'mensch' && o.a !== 'helm') return; const k = o.n; if (/^abwesend/.test(o.k) && o.z === 'ok') o.z = 's'; m.has(k) ? m.get(k).push(d) : m.set(k, [d]); }); const weg = new Set(); m.forEach(l => { if (l.length < 2) return; const o = OBJ[l[0]], z = l.map(d => OBJ[d].z).sort((a, b) => RGF[b] - RGF[a])[0], lk = [...new Set(l.flatMap(d => OBJ[d].l))], n = neu(o.a, o.n, o.u, z, { ...o, z, l: lk, k: SAMMEL(l.map(d => OBJ[d].k), l.length) }); l.forEach(d => { GLEICH.set(d, n); weg.add(d); }); r[3][r[3].indexOf(l[0])] = n; weg.delete(l[0]); }); if (weg.size) r[3] = r[3].filter(d => !weg.has(d)); }); }
 /* Jetzt stehen alle Räume fest: der Satz jedes Gebäudes, das zählt (stau.js). zs = der gezählte Teil, danach steht, was nicht gelesen ist. */
+/*LUFT*/
 for (const h in HAUS) if (HAUS[h].a.startsWith(ZSATZ)) { HAUS[h].zs = STAU.satz(h) || 'Heute wartet hier nichts.'; HAUS[h].a = HAUS[h].zs + HAUS[h].a.slice(ZSATZ.length); }
 /* Vorschuss ist Lohn: Die Stadt zählt ihn nicht mit, das Modul „Anträge“ schon. Das steht da, sonst passen die beiden Zahlen nicht zusammen. */
 for (const h of ['antraege', 'mod.antraege']) if (HAUS[h]) HAUS[h].a = `${HAUS[h].a || ''} Ohne Vorschuss: Den zeigt nur das Modul „Anträge“.`.trim();
@@ -120,17 +121,21 @@ for (const h in HAUS) { if (/^bed\./.test(h)) HAUS[h].r[0][5] = HAUS[h].r[2][5] 
 const ZR = (r, d) => r[9] || OBJ[d].z;
 const WOLIEGT = new Map(); for (const h in HAUS) if (!/^(g\d|bed\.|mod\.|ort\.|netz|kat)/.test(h)) HAUS[h].r.forEach((r, i) => r[3].forEach((d, k) => { if (!WOLIEGT.has(d)) WOLIEGT.set(d, [h, i, k]); })); for (const h of ['netz', 'kat', 'ort.fenster', 'ort.zeit', 'ort.umsetzung']) HAUS[h].r.forEach((r, i) => r[3].forEach((d, k) => { if (!WOLIEGT.has(d)) WOLIEGT.set(d, [h, i, k]); }));
 GLEICH.forEach((n, d) => { if (WOLIEGT.has(n)) WOLIEGT.set(d, WOLIEGT.get(n)); });
+/*LUFT*/
 /* ---------- Verlauf: alle Einträge mit Weg ---------- */
 const HORT = h => /^(bs|ma)\./.test(h) ? h : HAUS[h] ? HAUS[h].o : P[h] || 'zw.tuerme';
-const ARTF = a => /bestaetigt|abgelehnt|pendeln/.test(a) ? 'brief' : /tank|kraftstoff|anfrage|archiviert/.test(a) ? 'beleg' : /fahrzeug|uebernahme/.test(a) ? 'wagen' : /unterkunft/.test(a) ? 'schluessel' : /material/.test(a) ? 'paket' : /nachricht|notification|push/.test(a) ? 'brief' : /passwort|zugang|konto/.test(a) ? 'schluessel' : /mitarbeiter/.test(a) ? 'mensch' : /noten/.test(a) ? 'mappe' : 'blatt';
+/* 20 000 Einträge haben nur wenige Dutzend Arten: Jede Antwort wird einmal gesucht und dann gemerkt */
+const MERKE = f => { const m = new Map(); return a => { let q = m.get(a); if (q === undefined) m.set(a, q = f(a)); return q; }; };
+const ARTF = MERKE(a => /bestaetigt|abgelehnt|pendeln/.test(a) ? 'brief' : /tank|kraftstoff|anfrage|archiviert/.test(a) ? 'beleg' : /fahrzeug|uebernahme/.test(a) ? 'wagen' : /unterkunft/.test(a) ? 'schluessel' : /material/.test(a) ? 'paket' : /nachricht|notification|push/.test(a) ? 'brief' : /passwort|zugang|konto/.test(a) ? 'schluessel' : /mitarbeiter/.test(a) ? 'mensch' : /noten/.test(a) ? 'mappe' : 'blatt');
 const ARTC = (a, t) => /abgelehnt|entfernt|fehlt/.test(a + t) ? 'rot' : /bestaetigt|angenommen|eingereicht|gemeldet|gebucht|gesetzt|freigegeben|zugewiesen/.test(a) ? 'mint' : /erinnert|geaendert|uebertragen/.test(a) ? 'gelb' : 'blau';
 /* Ein leerer oder nicht gelesener Verlauf hat EINE Zeile, die genau das sagt (leer: 1). Sie zählt nirgends mit: Gezählt wird NE. */
 const NE = EVT.length, FAKT = EVT.map((e, i) => { const a = RE.ar[e[6]], von = RE.hl[e[1]], nach = RE.hl[e[2]], t = evT[i]; return { i, z: t.hour + ':' + t.minute, tag: t.weekday.slice(0, 2) + ' ' + t.day + '.' + t.month + '.', l: RE.t[e[3]], wer: RE.w[e[4]] || '', von, nach, b: e[5], a, d: e[7], m: e[8], fig: ARTF(a), c: ARTC(a, RE.t[e[3]]) }; });
 if (!NE) { EVT.push([0]); FAKT.push({ i: 0, leer: 1, z: '', tag: 'Verlauf', l: UNGELESEN.has('verlauf') ? 'Der Verlauf ist nicht gelesen.' : 'Im Verlauf steht noch kein Eintrag.', wer: '', von: 'zwilling', nach: 'zwilling', b: -1, a: '', d: -1, m: -1, fig: 'blatt', c: 'gelb' }); }
 const zeitF = f => f.leer ? 'kein Eintrag' : f.tag + ' ' + f.z + ' Uhr';
 const TAGL = []; FAKT.forEach(f => { const q = TAGL[TAGL.length - 1]; if (q && q.t === f.tag) q.n++; else TAGL.push({ t: f.tag, i: f.i, n: f.leer ? 0 : 1 }); });
-const zaehl = (x) => { let n = 0; return FAKT.map(f => (x.test(f.a) ? ++n : n)); }, ZK = { zu: zaehl(/schicht_bestaetigt|woche_bestaetigt/), ab: zaehl(/schicht_abgelehnt/), pl: zaehl(/^(plan|schicht_(entfernt|zugewiesen|empfaenger)|aus_schicht|aenderung)/), be: zaehl(/tankbeleg_eingereicht|anfrage_eingereicht/) };
+const zaehl = (x) => { let n = 0; const ja = MERKE(a => x.test(a)); return FAKT.map(f => (ja(f.a) ? ++n : n)); }, ZK = { zu: zaehl(/schicht_bestaetigt|woche_bestaetigt/), ab: zaehl(/schicht_abgelehnt/), pl: zaehl(/^(plan|schicht_(entfernt|zugewiesen|empfaenger)|aus_schicht|aenderung)/), be: zaehl(/tankbeleg_eingereicht|anfrage_eingereicht/) };
 const zugesagt = i => RE.za - RE.zs.filter(k => k > i).length; /* zugesagte Schichten der Woche nach Eintrag i */
+/*LUFT*/
 /* ---------- Fälle: erst was passiert ist, dann jetzt, dann was noch nicht passiert ist ---------- */
 const NAMEORT = c => c.startsWith('bs.') ? BS[+c.slice(3)].n : /^g\d$/.test(c) ? BHF[c].n : c === 'bs' ? 'Baustellen' : PN[c] || 'Der Zwilling', HVON = { el: 'einsatzleitung', mi: 'mitarbeiter', sa: 'sakra', ln: 'berichte', pm: 'projektmanager', tl: 'teamleiter', fp: 'fuhrpark', fg: 'fahrgemeinschaft', kr: 'kraftstoff', uk: 'unterkunft', ma: 'material', vw: 'verwaltung', qm: 'qm', st: 'finanzen', gf: 'chefin', rs: 'signale', ad: 'administrator', ko: 'kommunikation', zw: 'zwilling' };
 const FOLGF = { mi: 'mensch', fp: 'wagen', fg: 'bus', uk: 'schluessel', ma: 'paket', ln: 'blatt', st: 'rechnung', sa: 'helm', el: 'blatt', gf: 'mappe', pm: 'mappe', qm: 'schild', vw: 'mappe', kr: 'beleg', ad: 'schluessel', tl: 'mappe', lo: 'blatt' };

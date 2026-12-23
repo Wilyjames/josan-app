@@ -2,6 +2,22 @@
 
 Base `reprise/c2-h96h-1223` @ c0a636e28fb, branche `c2/rollen16-1223`. Aucun droit changé par moi : tout ce qui suit est une proposition pour COORD2 et RECHTE.
 
+## FINI · `c2/rollen16-1223` @ d0febab2c8d48bb1f01d6275267bc617983d500f
+Contient tout ce qui suit et h97b @ 8eef81d18b0.
+
+- **Barre du bas au téléphone** (clé `nav:mitte_je_profil_1223`, éteinte) : la place du milieu ouvre le premier écran de travail de neuf profils. Verlauf (Administrator), Entscheidungen (GF), Alle Aufgaben (Teamleiter), Planung (Einsatzleitung), Dokumente (Verwaltung), Material, Lohn, QM-Übersicht, Fuhrpark. Ce qui était au milieu passe en tête du menu. Images des neuf : `prets/bilder/C2-ROLLEN16-mitte-390.jpg`, `-360.jpg`.
+- **Un droit changé** se relit après 0,3 s au lieu de 2 s ; deux relectures restent espacées de 2 s. Mesuré au banc, le serveur prévenant la page : 0,4 s. **Sans clé : vaut dès la pose.** La phrase de l'écran est corrigée aussi.
+- **Tests** : 1 819 fichiers qui citent App.jsx (UTC), puis les rouges rejoués après l'inscription de mes lignes ; ceux qui restent sont les mêmes sans moi. Suite entière et vraie base : pas jouées.
+
+**Reste ouvert**
+- Lancer `prets/C2-ROLLEN16-ja-zaehlen.sql` en production après 662000, puis décider de `zwilling:ja_nur_zustaendige_1223` (COORD2).
+- Réunion avec h98 : `NetzPauseFragtKarte.jsx`, `ZwillingAuftraege.jsx` et `AntwortEmpfang.jsx` ont changé des deux côtés ; garder `sicht.zu`, `darf_entscheiden`, `meine()` et `entscheidetSatz()` (C2-REGISTRE).
+- Z1 (`zwillingNeu/mein`) doit lire `darf_entscheiden` et `entscheidet` (compte 4).
+- Le lot « Abläufe » en lecture : `.diff` à poser sur `c4/app-gesamt-1223`.
+- « Rückgängig » d'un ordre n'est pas gardé au serveur.
+- Teamleiter : Rentabilität reste à trois clics au téléphone.
+- Les propositions de droits des tables 1 et 2 ci-dessous attendent une décision.
+
 ## Ja, Nein, Einspruch : seulement qui décide · PRÊT : `c2/rollen16-1223` @ 48027e975cdd1ee5e7d46c15c8d7610249c33049
 Contient h97b @ 940d76f1ef8 (conflits déjà résolus) et tous mes lots d'avant.
 

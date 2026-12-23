@@ -122,4 +122,6 @@ ketten.js
 auffaellig.js
 blatt.js
 drehen.js
+rundgang.js
+wahlknopf.js
 ende.js

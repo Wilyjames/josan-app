@@ -21,8 +21,9 @@ Compté dans l'app montée à 360, monde inventé, menu de chaque profil. Une to
 | lnb | 18 | 5 | 0 | quartal, bilanz, postfach, datencenter, todos |
 | qm | 69 | 47 | 0 | entscheidungen, gfcockpit, berichte, todosall, ziele, ueberwachung, todos, cockpit, quartal, bilanz, postfach, datencenter, notation, wa, unbest, durchfuehrung, antr, abwesenheiten, lohn, lohnmonat, monat, finanzen, statzuord, statkosten, defizit, auditmappe, abweichungen, schulungen, urlaubverw, bestaetigungen, kosten, psakleidung, medizinisch, matverfolgung, fzzuord, fzprotokoll, fzpostfach, fzfuehrerschein, fzadac, fzwartung, fzereignis, fzfahrten, fzversicherung, fzkosten, verlauf, speicher, diagnose |
 
-**À trancher par le Chef : A ou B.** Image : `css-1223/tel-menue-a-b.jpg`.
-- **A**, `c4/css-telefon-1223b` : le menu montre seulement les Zentralen. C'est sa règle du 03.11. (« rien que les Zentralen ont le droit d'y être »).
-- **B**, `c4/css-telefon-zwei-tipps-1223` @ 7f4a5949f39 : sous chaque Zentrale, ses écrans en deux colonnes de texte. C'est son ordre du 23.12. (deux touches au plus). Le menu devient plus long à faire défiler, surtout pour la Geschäftsführung (70 écrans).
-Aucun droit ne change : B montre des lignes qui étaient déjà dans la page, cachées par une règle de style. Rien n'est ôté.
-**Recommandation : B**, au téléphone seulement ; l'ordinateur garde les Zentralen.
+**Tranché (COORD4, 17:31) : version B.** Livrée dans `c4/css-telefon-1223b` @ a391ff653fc (la branche `c4/css-telefon-zwei-tipps-1223` porte le même commit).
+- En haut du menu : toutes les Zentralen, une par rangée. Dessous : leurs écrans, deux par rangée, sous le nom de la Zentrale.
+- **Recompté le 23.12. à 18:25, 15 profils, à 360 : 0 ligne cachée, donc 0 écran du menu à trois touches.**
+- Vérifié à 360 et 390, clair et sombre (chefin aussi à 414), pour chefin, lohn, teamleiter, einsatzleiter et unterkunft : aucun mot coupé, rien qui déborde, tout à 44 au moins.
+- Les lignes montrées étaient déjà dans la page, cachées par une règle de style. Aucun droit ne change, rien n'est ôté. L'ordinateur garde les Zentralen seules.
+- Image : `css-1223/tel-menue-b-fertig.jpg` ; l'ancien état : `css-1223/tel-menue-a-b.jpg`.

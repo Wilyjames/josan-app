@@ -125,3 +125,18 @@ Réponses comptées sur les sept de l'INFO-STANDARD (Was, Wen, Wann, Warum, Folg
 Images 390 avant et après : `ma1/info-vor-nach-390.jpg`. **Pas fait :** dix lignes au hasard (six comptées), image 1440, temps d'ouverture. « fehlt noch » ne dit pas encore qui complète le numéro.
 « fällt … weg » suit encore la Sperre comme avant ; `c2/sperre-1223` change la phrase voisine de `maKette.js` : garder les deux côtés.
 
+## Une source tombe, une par une · 23.12. · `c4/ma-union-1223` @ 15ca5eec40d
+
+Téléphone neuf (mémoire vidée), un Sakra en Schicht à 10:00, 360 px, onze sources coupées l'une après l'autre ; Heute, Plan et Team comparés ligne par ligne à l'écran normal.
+
+| Source coupée | Avant | Maintenant | État |
+|---|---|---|---|
+| présence (state:anwesen) | « Ich bin vor Ort » offert à quelqu'un déjà noté par l'équipe ; « 0 von 2 » | « Nicht geladen, ob dein Team dich schon „vor Ort“ gemeldet hat. » + « Erneut laden » ; « nicht geladen » | FAIT |
+| Fahrgemeinschaft, Unterkunft | la ligne disparaît sans un mot | « Fahrgemeinschaft: nicht geladen » | FAIT |
+| Team (points ouverts), Anträge | « Offene Punkte nicht geladen » | inchangé | déjà juste |
+| Stammdaten | « Deine Daten konnten nicht geladen werden » | inchangé | déjà juste |
+| ma_checkin_status, Termine, Dokumente (coupés ensemble) | Dokumente « noch nicht bekannt » ; la bande « Unterwegs » annonce « Kein Netz » alors que le réseau est là | inchangé | MANQUE : le mot « Kein Netz » |
+| gros paquet du départ, Aushänge, chats, Ist, cloche | aucun texte faux vu ; le bandeau « Nicht alles geladen » | inchangé | rien à faire vu |
+
+D20 depuis Plan et D22 (« Schichten warten », « Wochenplan bestätigen », compte d'Einsätze) : FAIT, MA-RECETTE BON sur 1d5b303d759.
+

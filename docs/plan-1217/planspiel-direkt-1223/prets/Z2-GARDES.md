@@ -17,7 +17,7 @@ Après chaque réunion qui apporte une migration : `node scripts/nach-vollstaend
 
 ## Encore rouge, aussi en production
 - `dossier-warum-1219` ④ : 36 lignes de `src/styles.js` (lots CSS-SOCLE 1, 3, 4, 5). Rouge aussi sur h96h (c0a636e28fb). Le banc compare à la branche d'essai, restée à h93c. À trancher par CSS-BUERO ou COORD2 : nommer ces lignes, ou avancer la branche d'essai.
-- `p057-lohn-kommunikation` ③ : le bandeau « Benachrichtigungen » n'apparaît pas. Cause non cherchée.
+- `p057-lohn-kommunikation` ③ : cause trouvée. La construction du banc n'avait pas de clé Push : l'app répondait « kein_schluessel » et cachait le bandeau à raison. Pas un défaut de l'app. Déjà corrigé dans les deux bancs (35495254f41, clé factice) ; pas rejoué ici, le banc passe par PGlite.
 - `garde-p015` « LE CAS RÉEL » : voir dessous.
 
 ## garde-p015 : ce qu'elle exige, et la correction proposée
@@ -37,7 +37,7 @@ Proposition : `Z2-garde-p015.patch` (à côté). Le banc lance lui-même un enfa
 |---|---|---|
 | `garde-p015` | rouge | veut son lanceur ; correction proposée ci-dessus, COORD2 |
 | `dossier-warum-1219` ④ | rouge | lignes de style des lots CSS ; COORD2 |
-| `p057-lohn-kommunikation` ③ | rouge | cause non cherchée |
+| `p057-lohn-kommunikation` ③ | rouge | la construction du banc sans clé Push ; corrigé dans 35495254f41 |
 | `verw-c-sondes`, `dossier-audit-1219-lot2` | rouge | liés à l'environnement, pas à nos lots |
 | `worker-profil` (7 cas) | absent ; rouge sur h96k 58eb38969ba | le faux supabase du test n'a pas de `rest.url`, que `motor.js:32` lit ; COORD2 |
 | `r355` | variables de staging absentes ici | pas un défaut de l'app |
@@ -54,3 +54,19 @@ Proposition : `Z2-garde-p015.patch` (à côté). Le banc lance lui-même un enfa
 - `lohn-schirm` : empreinte refaite. Comparé balise par balise à la production h96k : « 5 Leistungsnachweise fehlen », le mois en toutes lettres et la ponctuation allemande des aides. Aucun montant, aucune heure.
 - `ma-optionen` juge chaque commit de l'histoire. Une nouvelle fusion en conflit dans App.jsx se nomme dans `src/__tests__/c2-parcours-1222/_commitsApp1223.js`.
 - En cours : la série complète des bancs à listes nommées, lauf4 et modules, sur 3e0e8c03de1.
+
+## 23.12, 18:15 UTC : la réunion c638ec8f1d7, puis `c4/app-gesamt-1223` @ 367ea6fcb8e
+- Construction verte. Dissection : 734 fichiers sur 734 lus. Chaîne lauf4 jouée en entier, balayage des portes, couverture de la loi, catalogues, pont et V8 refaits.
+- `ereignisse` : le banc attendait deux points pour une chose et son préavis ; A1 a voulu un seul. Banc aligné, raison écrite.
+- `dossier-warum-1219` ④ : App.jsx et `AssistentFrage.jsx` sont comparés en entier au point de départ, après retrait des ajouts nommés. Vert, les lignes de `styles.js` aussi.
+- `ueberwachung-r8`, `prognose-basen-1220`, `entete-alle-1058-c`, `dossier-audit-1219-lot2` : ajouts de A1, A3 et A6 nommés mot pour mot.
+- `entete-alle-1058-c`, Lage : le délai de 20 s tombait sur la préparation des fichiers, pas sur l'écran. La Lage dépend de 1383 fichiers (production : 996). La préparation se fait avant le chronomètre.
+- En cours : la série complète, 1902 bancs en treize tranches.
+
+## 23.12, 19:35 UTC : h98 réunie, `c4/app-gesamt-1223` @ 35c9666cbdb
+- Six tranches de la série sur treize sont jouées (853 fichiers de bancs, tous les bancs à listes nommées compris). Chaque rouge est expliqué et corrigé ; rejoués seuls, ces bancs sont verts.
+- Ajouts voulus, nommés mot pour mot : « Leitwerk » à la place de « Planspiel » (ordre du Chef), la condition de Mein Zwilling, les droits de ReglerSeite, la règle CSS du Faden, six lignes de la porte de connexion, trois fusions et deux commits d'App.jsx.
+- Au démarrage : 0,35 Mo de moins (brut). La mesure du repos d'une Schicht demandée et la lecture d'une date n'emmènent plus la connaissance de Josan.
+- Les bancs qui posent une copie provisoire dans `src` lui donnent un nom qui commence par un point. Avant, un balayage joué au même moment tombait dessus.
+- Quatre balayages entiers de l'app ont un délai de 90 s, écrit avec la mesure (22 à 38 s quand quatre bancs tournent).
+- Pas encore fait sur cette tête : la chaîne lauf4 et les tranches 7 à 13.
