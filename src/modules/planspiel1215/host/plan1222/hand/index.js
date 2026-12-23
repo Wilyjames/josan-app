@@ -10,6 +10,7 @@ import { echtePorten } from "./porten.js";
 import { txt, isoVon, HandNein } from "./form.js";
 import { messungJetzt, wegMerken } from "./tagebuch.js";
 import { villeFristenAn } from "../ville-fristen/schalter.js"; import { aenderungenVon, accordVon, wasGeht, lageErgaenzen } from "../ville-fristen/accord.js"; import { planFrisch } from "../ville-fristen/planFrisch.js";   // VILLE-FRISTEN 22.12 (planspiel:ville_fristen_1222 ; AUS : la relecture d'avant, à l'identique) — §14.3, §16.8
+import { villePassationAn } from "../ville-passation/schalter.js"; import { fallVon } from "../ville-passation/fall.js";   // K5 22.12 (planspiel:ville_passation_1222 ; AUS : la ligne du Verlauf d'avant)
 
 export { handAn, handFensterMelden } from "./fenster.js";
 export { ART, STAND, WERTE, PLAN_KONZEPT_SCHALTER } from "./_vertrag.js";
@@ -161,7 +162,7 @@ export function postenVon(s) { const w = (s && s.aktion && s.aktion.werte) || {}
 /** Une ligne au Verlauf par « Übernehmen » (chaque geste de l'app a déjà la sienne) : ni nom de personne touchée, ni montant. */
 async function spur(p, aktion, plan, erg) {
   const wer = p.wer(), weg = plan.weg ? wegMerken(plan.weg, erg.schritte) : null;
-  try { await p.verlauf({ domaene: "system", aktion, akteur: wer.name, rolle: p.profilName(wer.drole), ref: plan.planId || plan.id, vorher: null, nachher: erg.stand, ...(weg && weg.grund && !/zurueck/.test(aktion) ? { grund: weg.grund } : null), details: { ...(weg && weg.titel ? { weg: weg.titel } : null), simuliertAm: plan.simuliertAm || null, ...(plan.titel ? { titel: plan.titel.slice(0, 120) } : null), ...(Number.isFinite(plan.erwartetStunden) ? { erwartetStunden: plan.erwartetStunden } : null), ...(plan.messung ? { messung: plan.messung } : null), schritte: erg.schritte.map((s) => ({ art: s.art, stand: s.stand, ...(villePrognoseAn() && postenVon(s) ? { posten: postenVon(s) } : null) })) } }); }
+  try { await p.verlauf({ domaene: "system", aktion, akteur: wer.name, rolle: p.profilName(wer.drole), ref: plan.planId || plan.id, vorher: null, nachher: erg.stand, ...(weg && weg.grund && !/zurueck/.test(aktion) ? { grund: weg.grund } : null), details: { ...(weg && weg.titel ? { weg: weg.titel } : null), simuliertAm: plan.simuliertAm || null, ...(plan.titel ? { titel: plan.titel.slice(0, 120) } : null), ...(Number.isFinite(plan.erwartetStunden) ? { erwartetStunden: plan.erwartetStunden } : null), ...(plan.messung ? { messung: plan.messung } : null), schritte: erg.schritte.map((s) => { const fall = villePassationAn() ? fallVon(s.aktion) : null; return { art: s.art, stand: s.stand, ...(villePrognoseAn() && postenVon(s) ? { posten: postenVon(s) } : null), ...(fall ? { fall } : null) }; }) } }); }
   catch (e) { console.warn("[hand] Verlauf", e && e.message); }
 }
 
