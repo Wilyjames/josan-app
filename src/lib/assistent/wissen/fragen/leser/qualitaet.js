@@ -6,6 +6,7 @@ import { ketteFuer, MAILLON_STAND } from "../../../../audit/auditMappe.js";
 import { baustellenAusWochen, wochenBefunde } from "../../../../../modules/audit/mappeQuellen.js";
 import { DB_ANFORDERUNGEN, DB_STAND } from "../../../../audit/db-anforderungen.js";
 import { lektionenFuerLage } from "../../../../../modules/erfahrung/lageQuellen.js";
+import { regelkreisLesen } from "../../../../entscheidungen.js";
 import { satz, zahlWort, zeitraum, inZeit, istOrt, datum, txt, liste, einmal, plusTage, nichtGelesen, wochenJeBaustelle } from "../werkzeug.js";
 
 const ABW = { view: "abweichungen" }, QM = { view: "qmcockpit" }, MAPPE = { view: "auditmappe" };
@@ -21,7 +22,17 @@ function register(x) {
 }
 /** Dieses Profil sieht nur, was es selbst betrifft (nkSichtbarFuer) : dann heißt „keine“ nicht, dass es keine gibt. */
 const nurEigene = (x) => !nkSichtbarFuer([{ id: "fremd", status: "erfasst" }], { drole: x.drole, person: x.person, schreibRechte: (x.kontext && x.kontext.schreibRechte) || null }).length;
-const eigene = (x, a) => (a.gemessen && nurEigene(x) ? { ...a, kopf: `Für dich sichtbar: ${a.kopf}`, grenze: [a.grenze, "Du siehst nur Abweichungen, die dich betreffen. Das ganze Register führt das Qualitätsmanagement."].filter(Boolean).join(" ") } : a);
+/** Was die Lage dieses Profils zählt (dieselbe Regel, dieselbe Welt) : die Zahl im ganzen Haus, ohne Inhalt. null : nicht gemessen oder nicht erlaubt. */
+const HAUS = { "qm-f1": ["nk_bewertung_offen", "Abweichung ist", "Abweichungen sind", "noch nicht bewertet"], "qm-f2": ["nk_frist_ueberschritten", "Abweichung ist", "Abweichungen sind", "über der Frist"], "qm-f4": ["nk_wirksamkeit_offen", "Abweichung wartet", "Abweichungen warten", "auf die Prüfung der Wirksamkeit"] };
+function imHaus(x, id) {
+  if (!HAUS[id] || !x.welt.file) return null; const [regel, ein, viele, was] = HAUS[id]; let r; try { r = regelkreisLesen(x.drole, [regel], x.welt.file)[regel]; } catch { r = null; }
+  return r && r.gemessen && r.faelle > 0 ? `${zahlWort(r.faelle, ein, viele)} ${was}` : null;
+}
+function eigene(x, a, id) {
+  if (!a.gemessen || !nurEigene(x)) return a;
+  const eng = x.f.baustelle || x.f.auftrag || x.f.person || x.f.zeit.genannt, haus = eng ? null : imHaus(x, id), leer = !(a.zeilen || []).length;
+  return { ...a, kopf: haus && leer ? `Im ganzen Haus: ${haus}. Dich betrifft davon keine.` : `Für dich sichtbar: ${a.kopf}`, grenze: [a.grenze, haus && !leer ? `Im ganzen Haus: ${haus}.` : "", "Du siehst nur Abweichungen, die dich betreffen. Das ganze Register führt das Qualitätsmanagement."].filter(Boolean).join(" ") };
+}
 const passt = (x) => (k) => istOrt(x, k.ort) && (!x.f.auftrag || klein(k.ort).includes(klein(x.f.auftrag)));
 const ungelesen = (titel) => nichtGelesen(titel, "Das Register der Abweichungen konnte gerade nicht gelesen werden. Das ist keine Null.", ABW);
 const wo = (x) => (x.f.baustelle || x.f.auftrag ? ` auf ${x.f.baustelle || x.f.auftrag}` : "");
@@ -133,4 +144,4 @@ export const QUALITAET = {
     },
   },
 };
-for (const id of ["qm-f1", "qm-f2", "qm-f3", "qm-f4"]) { const L = QUALITAET[id], lesen = L.leser; L.leser = (x) => eigene(x, lesen.call(L, x)); }
+for (const id of ["qm-f1", "qm-f2", "qm-f3", "qm-f4"]) { const L = QUALITAET[id], lesen = L.leser; L.leser = (x) => eigene(x, lesen.call(L, x), id); }
