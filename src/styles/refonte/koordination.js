@@ -220,5 +220,14 @@ export const REFONTE_KOORDINATION_CSS = `
 @media (max-width:640px){
  .shell .ko-schirm .kf-lt-betraege>.kf-lt-b,.shell .ko-schirm .kpis>.kpi,.shell .aufg ~ .kf-lt .kf-lt-betraege>.kf-lt-b{flex-basis:calc(50% - 1px)}
 }
+/* CSS-TELEFON 23.12 : « ‹ Zeitraum › » ne se sépare plus à la ligne ; les quatre gestes de la Steuerung en deux colonnes égales */
+.shell .content .aufg-z-meta svg{display:inline-block;vertical-align:-.15em;margin-right:.25rem}
+@media (max-width:620px){
+ .shell [data-anker="kostenblick-abteilung"] .row>.seg{flex:1 1 100%}
+ .shell [data-anker="kostenblick-abteilung"] .row>b{flex:1 1 0;min-width:0;text-align:center;font-size:var(--fs-sm)}
+ .shell [data-anker="kostenblick-abteilung"] .row>.btn-ghost{flex:none}
+ .shell .content .gf-leiste-gesten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.75rem}
+ .shell .content .gf-leiste-gesten>.btn{width:100%;margin:0;padding-inline:.5rem;justify-content:center;text-align:center;white-space:normal}
+}
 /* ---- fin ANKER-css-seite-koordination ---- */
 `;
