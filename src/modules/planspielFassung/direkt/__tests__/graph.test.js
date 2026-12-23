@@ -5,6 +5,10 @@ const w = vi.hoisted(() => ({ conf2: {}, wa: {}, gefallen: null, listen: [], fil
 vi.mock('../../../../lib/storage.js', async (o) => ({ ...(await o()), sGetStand: async (k) => (w.gefallen && w.gefallen.test(k) ? { wert: { alt: 1 }, gefallen: 'netz' } : { wert: k === 'state:conf2' ? w.conf2 : k === 'state:wa' ? w.wa : null, gefallen: null }), sGet: async (k, fb) => fb }))
 vi.mock('../../../bestaetigung/repository.js', async () => { const { setBestaetigungsTor } = await import('../../../../lib/woche.js'); return { bestaetigungRepository: { list: async (tag) => { w.listen.push([tag, w.conf2]); setBestaetigungsTor({ conf: {}, conf2: w.conf2 }) } } } })
 vi.mock('../../../zwillingZustand/laden.js', () => ({ zustandNeuLesen: async () => w.file }))
+const z = vi.hoisted(() => ({ rufe: 0, porten: null, stand: { weeks: [], fuhrpark: { fahrzeuge: [] }, material: { inventar: [] }, unterkuenfte: [] } }))
+vi.mock('../../../../lib/v2Zufuhr.js', () => ({ v2ZusatzLaden: async (o) => { z.rufe += 1; z.opt = o } }))
+vi.mock('../../../v2/anschluss/appStand.js', async (o) => ({ ...(await o()), appStand: () => z.stand }))
+vi.mock('../../../planspiel1215/host/plan1222/dinge/laden.js', async (o) => { const m = await o(); return { ...m, dingeLaden: (a, p) => { z.porten = p; return m.dingeLaden(a, p) } } })
 import { teil, frisch, wochenTag } from '../teile/graph.js'
 import { kontextNeu } from '../kontext.js'
 import { laufen } from '../lauf.js'
@@ -27,6 +31,10 @@ describe('Teil graph', () => {
   })
   it('fällt die Lesung der Antworten aus, gilt die alte Kopie des Geräts nicht: null und „Bestätigungen nicht gelesen“', async () => {
     w.gefallen = /conf2/; const { K } = await lauf(Date.UTC(2026, 5, 3, 9), { leitstand: { weeks: [] } }); expect(K.CONF2).toBe(null); expect(w.listen).toEqual([]); expect(K.STUNDE.nichtGelesen[0].text).toBe('Bestätigungen nicht gelesen')
+  })
+  it('Fahrzeuge, Material und Unterkünfte werden bei jedem Durchgang gelesen; eine ausgefallene Quelle fehlt nur in unserer Kopie', async () => {
+    z.rufe = 0; await lauf(Date.UTC(2026, 5, 3, 9)); expect(z.rufe).toBe(1); expect(z.opt.sofort).toBe(true); expect(z.porten.appStand()).toBe(z.stand)
+    w.gefallen = /fuhrpark/; await lauf(Date.UTC(2026, 5, 3, 10)); expect(z.rufe).toBe(2); expect(z.porten.appStand()).toMatchObject({ fuhrpark: null, material: z.stand.material, unterkuenfte: [] }); expect(z.stand.fuhrpark).toEqual({ fahrzeuge: [] })
   })
   it('die Helfer', async () => {
     expect(await frisch({ sGetStand: async () => { throw new Error('x') } }, 'k')).toEqual({ da: false, wert: null }); expect(await frisch({ sGetStand: async () => ({ wert: null, gefallen: null }) }, 'k')).toEqual({ da: true, wert: null })
