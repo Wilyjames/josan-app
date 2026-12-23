@@ -783,7 +783,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // vide-par-dessein-fg-nourrie ; HeuteHeld encore dans
       // maHeute/__tests__/ma-cablage-checkin et ma-cablage-held-unterschrift ; ChatStatus dans chat/__tests__/ma-chat-status-ui.
       "maHeute/DeinStand", "maHeute/FuerDichPlatz", "maHeute/HeuteHeld", "maHeute/SchichtFahrgemeinschaft",
-      "anforderungen/MaFuerDich", "chat/ChatStatus", "chat/MaGesendet", "chat/WartendeBlasen", /* MA-TELEFON 23.12 : les messages encore sur le téléphone — aucun ici ; nourri par useWartende */ "maHeute/TeamRestZaehler",   /* nuit 1121 (M8.ma) : `return null` TOUJOURS — un compteur sans dessin (reste de la pastille Team, sous team:pastille_vollstaendig_1121) ; il COMPTE nourri : src/__tests__/nuit-1121-ma/team-pastille-vollstaendig */
+      "anforderungen/MaFuerDich", "chat/ChatStatus", "chat/MaGesendet", "chat/WartendeBlasen", /* MA-TELEFON 23.12 : les messages encore sur le téléphone — aucun ici ; nourri par useWartende */ "material/UebergabeWartet", /* MA-TELEFON 23.12 : une réponse en attente — le sac n'en a pas ; peints nourris dans leurs tests */ "maHeute/TeamRestZaehler",   /* nuit 1121 (M8.ma) : `return null` TOUJOURS — un compteur sans dessin (reste de la pastille Team, sous team:pastille_vollstaendig_1121) ; il COMPTE nourri : src/__tests__/nuit-1121-ma/team-pastille-vollstaendig */
       // 09.11.2026 · G1 (Proprietaire : « Lohn/Büro importe le Rechnungsausgang chaque mois ») : `lohn/RechnungsausgangImport`
       // rend `null` sans `setRechnreg` ou sans le droit rechnung.register.import — le sac de ce banc n'a ni l'un ni l'autre.
       // Il PEINT nourri (profil Lohn, registre) : modules/lohn/__tests__/g1-rechnungsausgang-import ④.

@@ -12,7 +12,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { berlinTag } from "../../../lib/dates.js";
-import { anhangOderOhneNetz } from "../../../lib/files.js";
+import { anhangOderOhneNetz } from "../../../lib/files.js"; import { WARTET_TEXT, wartetInSchlange } from "../../../lib/ehrlicheRueckmeldung.js";   // MA-TELEFON 23.12
 import { queryClient } from "../../../data/queryClient.js";
 import { materialRepository } from "../repository.js";
 import { normName, meinMaterial } from "../logic.js";
@@ -64,7 +64,7 @@ export function VerlustMaBlatt({ maName, maId = null, weeks = [], toast, onClose
       await materialRepository.verlustMaMelden({ artikelId, baustelle: bsAnzeige, menge, grund, feststellungsDatum: feststellung || heute,
         fotoId, fotoName: foto ? foto.name : null, wer: maName, maId, clientRequestId: ruf });
       queryClient.invalidateQueries({ queryKey: ["material"] });
-      const wort = "✓ " + tt(VERLUST_MA_TEXTE.gesendet) + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "");
+      const wort = (wartetInSchlange("state:material") ? "⏳ " + tt(WARTET_TEXT) : "✓ " + tt(VERLUST_MA_TEXTE.gesendet)) + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "");
       setErfolg(wort);
       if (toast) { toast(wort, ohneNetz ? "warn" : undefined); onClose && onClose(); }
     } catch (e) { setFehler(klartextBreit(tt(e.message))); }
