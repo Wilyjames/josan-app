@@ -41,6 +41,11 @@ describe('Z_kern.naechste: die Woche danach', () => {
     const { naechste: { kern }, eo } = await bauen(zwei(plan2)); expect(Object.keys(eo).length).toBeGreaterThan(0); expect(kern.eo).toEqual({}); expect(Object.keys(kern.faelle)).toEqual(['n']); expect(kern.faelle.n.ev[0]).toMatchObject({ art: 'ausfall', bis: SO2 }); expect(kern.f).toContain(5)
     expect(faelleDanach([{ id: 'x', sorte: 'TÜV abgelaufen', objekt: 'fahrzeug:F1', objekte: ['schicht:0-1'], rechnung: { ids: ['alt'] } }])).toEqual([{ id: 'x', sorte: 'TÜV abgelaufen', objekt: 'fahrzeug:F1', objekte: [], rechnung: null }]); expect(Object.keys(ohneSchichten(KENN))).toEqual(['fahrzeug:F1'])
   })
+  it('wer am Sonntag bis 22 Uhr arbeitet, wird für Montag 6 Uhr nicht vorgeschlagen: der Sonntag davor steht in der nächsten Woche', async () => {
+    const wer = async (sonntag) => { const st = zwei([kasten('Ost', [[0, '06:00-14:00']], [['SIPO', 'p3'], ['SAKRA', 'p4']])]); st.weeks[0].blocks = sonntag ? [kasten('Nord', [[6, '14:00-22:00']], [['SIPO', 'p5'], ['SAKRA', 'p6']])] : []
+      const n = (await bauen(st)).naechste; expect(n.schichten).toBe(1); return { schichten: n.kern.welt.engagements.length, wege: seite(n.kern, 'p3').optionen.length } }
+    expect(await wer(false)).toEqual({ schichten: 1, wege: 3 }); expect(await wer(true)).toEqual({ schichten: 2, wege: 2 })
+  })
   it('nie geplant und nicht gelesen sind zweierlei; eine leere Woche wird nie als „alles in Ordnung“ gerechnet', async () => {
     const index = vi.spyOn(planungRepository, 'listWeeks'); const grund = async () => { const n = (await bauen(zwei(null))).naechste; expect(n.kern).toBe(null); return n.grund }
     index.mockResolvedValue([TAG]); expect(await grund()).toBe('Für die nächste Woche gibt es noch keinen Plan.'); index.mockResolvedValue([TAG, TAG2]); expect(await grund()).toBe('Die nächste Woche ist nicht gelesen.'); index.mockRejectedValue(new Error('weg')); expect(await grund()).toBe('Die nächste Woche ist nicht gelesen.')
