@@ -1,11 +1,11 @@
-// Weitere Räume der Häuser Finanzen, Statistik, Zwilling und Geschäftsführung (form/raeumePlus.js). Drei Schlüssel, die es schon gibt: planspiel:wirtschaft_1222 (Weg des Geldes, Geplant und
-// erreicht) und planspiel:ville_prognose_1222 (Was eingetroffen ist, Versprochen und gehalten),
+// Weitere Räume der Häuser Finanzen, Statistik, Zwilling und Geschäftsführung (form/raeumePlus.js). Die Schlüssel: planspiel:wirtschaft_1222 und planspiel:geldweg_1223 zusammen (Weg des Geldes,
+// Geplant und erreicht), planspiel:ville_prognose_1222 (Was eingetroffen ist, Versprochen und gehalten),
 // planspiel:ville_passation_1222 (Entschieden, Eilt). AUS: kein Raum, keine Lesung. LECTURE SEULE.
 // Beträge nur mit dem Recht darauf (betraegeSicht) ; der Plan nur mit dem Recht auf den Plan. Keine Lohn-Angabe wird hier gelesen.
 // PLUS = { finanzen?, statistiker?, zwilling?, chefin? } : je Haus { stufen, objekte }, von bauer/haeuser.js angehängt. Als `gern` : die Stadt öffnet, ohne darauf zu warten.
 import { magasin } from '../schluessel.js'
 import { schalterAn } from '../../../../lib/schalterKarte.js'
-import { wirtschaftAn } from '../../../planspiel1215/host/wirtschaft1222.js'
+import { geldwegAn } from '../../../planspiel1215/host/wirtschaft1222.js'
 import { villePrognoseAn } from '../../../planspiel1215/host/plan1222/ville-prognose/schalter.js'
 import { villePassationAn } from '../../../planspiel1215/host/plan1222/ville-passation/schalter.js'
 import { schritteRaum, eilRaum, geldRaum, wirkungRaum, eingetroffenRaum, versprochenRaum, zusammen } from '../form/raeumePlus.js'
@@ -24,7 +24,7 @@ export const teil = {
 }
 
 async function geld(K, da, baustellen, an, PLUS) {
-  if (!wirtschaftAn(an)) return
+  if (!geldwegAn(an)) return
   const { betraegeSicht } = await import('../../../planspiel1215/host/wirtschaftGeld1222.js')
   if (betraegeSicht(K.profil).darf !== true) return
   const { geldwegLesen, TUEREN } = await import('../../../planspiel1215/host/plan1222/wirtschaft/geldwegLesen.js'), W = da('WIRT')
