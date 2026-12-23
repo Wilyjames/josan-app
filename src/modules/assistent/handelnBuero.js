@@ -10,68 +10,18 @@ import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, wocheFinden } from "./handelnEmpfaenger.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
 import { vollBefehl } from "../../lib/assistent/wissen/vollHandeln.js";
-import { ansichtenVon, darfSchreiben, DROLE_LABEL } from "../../lib/roles.js";
-import { zeitpunkt } from "../../lib/assistent/wacheSatz.js";
+import { ansichtenVon, DROLE_LABEL } from "../../lib/roles.js";
 import { satzAufDeutsch } from "../../lib/assistent/handelnSprachen.js";
-import { isoWeek, isoDay, dayDate, berlinTag, berlinTagPlus, anzeigeTag } from "../../lib/dates.js";
+import { isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { maByName } from "../../lib/lohn.js";
+import { txt, klein, nurZeichen, rufNeu, VERLAUF, homonym, ICH, NICHT_GELESEN, nein, RUECKNAHME, darf, abteilungIm, TAGWORT, tagLesen, kwIm, kwVon, sdVon, maVon, wochenLesen, orteIm, unbekannt, unbekanntText, wochenWort, stand, periodeLesen, nachrichten } from "./handelnBueroHilfe.js";
+import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js";
+export { abteilungIm, periodeLesen } from "./handelnBueroHilfe.js";
 
-const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
-const klein = (v) => txt(v).toLowerCase();
-const nurZeichen = (v) => klein(v).replace(/[^a-z0-9äöü]+/g, "");
-/** Une carte, un geste : le double envoi de la même carte est reconnu par la porte. */
-const rufNeu = () => `josan-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-const VERLAUF = "Den Vorgang im Verlauf eintragen";
-const homonym = (l) => `Mehrere Personen heißen so: ${l.join(", ")}. Bitte Vor- und Nachnamen nennen.`;
-const ICH = /^(?:bitte\s+)?(?:erinner\S*|sag\S*|frag\S*)\s+(?:mich|mir)\b/iu;
-const NICHT_GELESEN = "Das ist gerade nicht gelesen. Es wird nichts gesendet.";
 export const BUERO_TUER = Object.freeze({ BITTEN: "bittenStellen", LN: "lnAnmahnen", AUFGABE: "aufgabeAnlegen", FRIST: "aufgabeFrist", FRAGEN: "abteilungFragen", FAHRZEUG: "fahrzeugPeriode", PLAN: "planSatz" });
 /** Porte de l'aller → porte du retour (auftragLauf.js, WIDERRUF). */
-export const BUERO_ZURUECK = Object.freeze({ bittenStellen: "bittenZurueck", lnAnmahnen: "lnAnmahnenZurueck", aufgabeAnlegen: "aufgabeWeg", aufgabeFrist: "aufgabeFristZurueck", abteilungFragen: "abteilungFragenZurueck", fahrzeugPeriode: "fahrzeugPeriodeWeg" });
-
-// ---- les petits lecteurs de phrase ------------------------------------------
-const ABTEILUNG = Object.freeze([
-  ["lohn", /\blohn(?:buchhaltung|büro|abteilung)?\b/iu], ["verwaltung", /\bverwaltung\b/iu], ["einsatzleiter", /\beinsatzleit(?:ung|er)\b|\bdispo(?:sition)?\b/iu], ["fuhrpark", /\bfuhrpark(?:abteilung)?\b/iu],
-  ["kraftstoff", /\bkraftstoff(?:abteilung)?\b|\btankstelle\b/iu], ["material", /\bmaterial(?:wirtschaft|abteilung)?\b|\blager\b/iu], ["lnb", /\bln-?management\b|\bln-?abteilung\b/iu], ["projektmanager", /\bprojektmanage(?:r|ment)\b/iu],
-  ["unterkunft", /\bunterkunft(?:sabteilung)?\b/iu], ["fahrgemeinschaft", /\bfahrgemeinschaft(?:en)?\b/iu], ["qm", /\bqualitäts?management\b|\bqualitaetsmanagement\b|\bqm\b/iu], ["statistiker", /\bstatistik(?:er)?\b/iu],
-  ["teamleiter", /\bteamleit(?:er|ung)\b/iu], ["chefin", /\bgeschäftsführung\b|\bgeschaeftsfuehrung\b|\bchef(?:in)?\b/iu]]);
-/** Le service nommé, un seul ; deux services dans la tête de phrase : aucun. */
-export function abteilungIm(kopf) {
-  const l = ABTEILUNG.filter(([, re]) => re.test(kopf)).map(([p]) => p);
-  return l.length === 1 ? l[0] : null;
-}
-const TAGWORT = "(?:heute|morgen|übermorgen|(?:nächsten?\\s+|kommenden?\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{2,4})?)";
-/** Un jour dit, en ISO, jamais passé ; sinon `null`. */
-export function tagLesen(wort, jetzt = new Date()) {
-  const z = zeitpunkt(`${txt(wort)} um 23:59`, jetzt);
-  return z.am ? berlinTag(new Date(z.am)) : null;
-}
-const kwIm = (s) => { const m = /\bkw\s*(\d{1,2})\b/iu.exec(s); return m ? Number(m[1]) : null; };
-const kwVon = (w) => { const d = dayDate(w && w.monday, 0); return d ? isoWeek(d) : null; };
-const sdVon = (welt) => (welt && welt.data && welt.data.stammdaten) || null;
-const maVon = (welt) => { const s = sdVon(welt); return s && Array.isArray(s.mitarbeiter) ? s.mitarbeiter : []; };
-/** La KW dite ; sinon cette semaine et la précédente. `null` : la semaine demandée n'est pas dans l'app. */
-function wochenLesen(satz, welt, jetzt) {
-  const kw = kwIm(satz); if (kw != null) { const w = wocheFinden(welt, { kw }, jetzt); return w ? [w] : null; }
-  const l = [wocheFinden(welt, { kw: isoWeek(new Date(jetzt.getTime() - 7 * 864e5)) }, jetzt), wocheFinden(welt, {}, jetzt)].filter(Boolean);
-  return l.length ? l : null;
-}
-const orteIm = (welt) => [...new Set(((welt && welt.data && welt.data.weeks) || []).flatMap((w) => ((w && w.blocks) || []).flatMap((b) => (b && b.titles) || [])).map(txt).filter(Boolean))].sort((a, b) => b.length - a.length);
-const KEIN_NAME = /^(?:kw|woche|diese\w*|letzte\w*|heute|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|mitarbeiter\w*|person\w*|leuten?|team|kolleg\w*|baustellen?|alle\w*|fahrer\w*|ist|zeiten|kunden?)$/iu;
-/** Un nom dit après « von / bei / für » que l'app ne connaît pas. Sans ce mot, la demande partait à tout le monde. */
-function unbekannt(satz, welt) {
-  const k = klein(satz); const orte = orteIm(welt).filter((x) => k.includes(klein(x))).map(klein); const leute = maVon(welt).flatMap((m) => klein(m && m.name).split(/[\s-]+/u));
-  for (const m of satz.matchAll(/(?:^|\s)(?:von|bei|für)\s+(?:(?:der|dem|den|die)\s+)?(?:(?:Baustelle|Herrn?|Frau)\s+)?(\p{Lu}[\p{L}'’]+)/gu)) { const w = klein(m[1]); if (!KEIN_NAME.test(w) && !leute.includes(w) && !orte.some((x) => x.includes(w))) return m[1]; }
-  return null;
-}
-const unbekanntText = (w) => `Josan findet „${w}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.`;
-const wochenWort = (l) => [...new Set(l.map((w) => `KW ${kwVon(w)}`))].join(", ");
-async function stand(schluessel) {
-  const { sGetStand } = await import("../../lib/storage.js");
-  const x = await sGetStand(schluessel, null);
-  return x && !x.gefallen && x.wert && typeof x.wert === "object" ? x.wert : null;
-}
+export const BUERO_ZURUECK = Object.freeze({ bittenStellen: "bittenZurueck", lnAnmahnen: "lnAnmahnenZurueck", aufgabeAnlegen: "aufgabeWeg", aufgabeFrist: "aufgabeFristZurueck", abteilungFragen: "abteilungFragenZurueck", fahrzeugPeriode: "fahrzeugPeriodeWeg", ...MEHR_ZURUECK });
 
 // ---- les gestes --------------------------------------------------------------
 /** Demandes par personne : le moteur de S6 (`bittenBauen`), la porte des Anforderungen. */
@@ -170,19 +120,6 @@ async function fragenLesen(o) {
   return { zeilen: [["An", DROLE_LABEL[an]], ["Frage", satz]], schritt: { porte: BUERO_TUER.FRAGEN, args: { an, frage: satz, profil: o.kontext.drole }, text: `Die Frage an ${DROLE_LABEL[an]} senden; die Antwort kommt zu dir zurück` } };
 }
 
-const PERIODE = new RegExp(`\\bvo[nm]\\s+(${TAGWORT})\\s+bis\\s+(?:zum\\s+)?(${TAGWORT})`, "iu");
-const EIN_TAG = new RegExp(`\\b(?:am\\s+|für\\s+)?(${TAGWORT})`, "iu");
-/** La période dite : un jour, « von … bis … », une KW, « nächste Woche ». Toujours bornée : le conducteur courant ne change pas. */
-export function periodeLesen(satz, jetzt = new Date()) {
-  const p = PERIODE.exec(satz); if (p) { const von = tagLesen(p[1], jetzt); let bis = tagLesen(p[2], jetzt); if (von && bis && bis < von && !/\d/.test(p[2])) bis = berlinTagPlus(bis, 7); return von && bis && bis >= von ? { von, bis } : null; }
-  const heute = berlinTag(jetzt); const kw = kwIm(satz); const naechste = /\bnächste[rn]?\s+woche\b/iu.test(satz);
-  if (kw != null || naechste || /\bdiese[rn]?\s+woche\b/iu.test(satz)) {
-    let mo = heute; while (new Date(`${mo}T12:00:00Z`).getUTCDay() !== 1) mo = berlinTagPlus(mo, -1);
-    if (naechste) mo = berlinTagPlus(mo, 7); if (kw != null) { let n = 0; while (isoWeek(new Date(`${mo}T12:00:00Z`)) !== kw && n < 53) { mo = berlinTagPlus(mo, 7); n += 1; } if (n >= 53) return null; }
-    return { von: mo < heute ? heute : mo, bis: berlinTagPlus(mo, 6) };
-  }
-  const e = EIN_TAG.exec(satz); const t = e ? tagLesen(e[1], jetzt) : null; return t ? { von: t, bis: t } : null;
-}
 async function fahrzeugLesen(o) {
   const q = o.welt && o.welt.wissen ? o.welt.wissen.r_fuhrpark : null; if (!q || !Array.isArray(q.fahrzeuge)) return { halt: "Die Fahrzeuge sind nicht gelesen. Es wird nichts geändert." };
   const s = nurZeichen(o.satz); const f = q.fahrzeuge.filter((x) => x && !x.deletedAt && nurZeichen(x.kennzeichen).length >= 4 && s.includes(nurZeichen(x.kennzeichen))); const { personen, mehrdeutig } = personenImSatz(o.satz, maVon(o.welt)); const wann = periodeLesen(o.satz, o.jetzt);
@@ -194,20 +131,6 @@ async function fahrzeugLesen(o) {
   const nein = fuehrerscheinSperrTextFuerZeitraum((q.fuehrerscheine || {})[personen[0].maId], personen[0].name, wann.von, wann.bis) || fahrzeugNutzungssperre(f[0], new Date(wann.von)) || fahrzeugNutzungssperre(f[0], new Date(wann.bis)) || zuordnungPeriodeFehler({ mitarbeiterId: personen[0].maId, von: wann.von, bis: wann.bis, fahrzeugId: f[0].id, zuordnungen: q.zuordnungen });
   if (nein) return { halt: nein, zeilen };
   return { zeilen, schritt: { porte: BUERO_TUER.FAHRZEUG, args: { fahrzeugId: f[0].id, mitarbeiterId: personen[0].maId, mitarbeiterName: personen[0].name, zeitVon: wann.von, bis: wann.bis, ruf: rufNeu(), profil: o.kontext.drole, schreibRechte: (sdVon(o.welt) || {}).schreibrechte || null }, text: `${personen[0].name} für diesen Zeitraum als Fahrer eintragen` } };
-}
-
-// ---- des nouvelles, une par personne (la cloche ; le retour propose une seconde nouvelle) ----
-/** leute : [{ maId, name, text }]. Sans adresse sûre : nommé, et rien ne lui part. */
-function nachrichten(leute, { kontext, welt, erinnern = false, zeilen, mitText = true }) {
-  const wer = txt(kontext.person && kontext.person.name); const titel = erinnern ? "Erinnerung" : wer ? `Nachricht von ${wer}` : "Nachricht"; const da = new Map(); const ohne = [];
-  for (const p of leute) {
-    const gleich = maVon(welt).filter((m) => m && klein(m.name) === klein(p.name)); const id = txt(p.maId) || (gleich.length === 1 ? txt(gleich[0].id) : "");
-    if (!id) { if (!ohne.includes(p.name)) ohne.push(p.name || "ohne Namen"); } else if (!da.has(id)) da.set(id, { ...p, id });
-  }
-  const ziel = [...da.values()]; const offen = ohne.length ? [`Bekommt nichts, weil keine eindeutige Person gefunden ist: ${ohne.join(", ")}`] : [];
-  if (!ziel.length) return { halt: "Empfänger unbekannt: niemand bekäme die Nachricht.", zeilen, offen };
-  return { offen, zeilen: [...zeilen, ...(mitText ? [[ziel.length === 1 ? "An" : `An (${ziel.length})`, ziel.map((p) => p.name).join(", ")], ["Text", ziel[0].text]] : ziel.map((p) => [p.name, p.text]))],
-    schritte: ziel.map((p) => ({ porte: "sende", args: { an: `ma:${p.id}`, anName: p.name, typ: erinnern ? "erinnerung" : "mitteilung", titel, text: p.text, betreff: p.text }, text: `Senden an ${p.name}` })) };
 }
 
 async function rueckgabeLesen(o) {
@@ -238,8 +161,6 @@ async function besatzungLesen(o) {
 }
 
 const PLAN_WAS = [[/^(?:bitte\s+)?(?:kopier|übernimm)\S*\b.*\b(?:woche|kw)\b/iu, "Woche kopieren"], [/^(?:bitte\s+)?(?:kopier|duplizier)/iu, "Tag kopieren"], [/^(?:bitte\s+)?(?:füll|besetz)\S*\b.*\b(?:posten|offene|woche|kw|lücken)\b/iu, "Offene Posten füllen"], [/^(?:bitte\s+)?(?:such|find)\S*\b.*\bersatz\b/iu, "Ersatz suchen"]];
-/** L'écran le permet aussi : le même droit d'écriture que ses boutons (la porte et le serveur jugent encore après). */
-const darf = (bereiche, kontext) => (bereiche || []).some((b) => { try { return darfSchreiben(b, kontext.drole, kontext.schreibRechte || undefined); } catch { return false; } });
 const planWas = (s) => (PLAN_WAS.find(([re]) => re.test(s)) || [])[1] || null;
 
 /** `auftrag` : la ligne du catalogue d'autonomie (vollHandeln.js) ; `ansichten` : l'un de ces écrans doit être dans le menu du profil ; `recht` : et l'un de ces droits d'écriture. */
@@ -253,6 +174,7 @@ const GESTEN = Object.freeze([
   { id: "fahrzeug", titel: "Fahrzeug zuweisen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzzuord", "fzliste"], recht: ["fuhrpark"], re: /^(?:bitte\s+)?(?:weise|gib|teile)\b.*\b(?:fahrzeug|auto|wagen|transporter|bus)\b/iu, lesen: fahrzeugLesen },
   { id: "rueckgabe", titel: "Rückgabe anmahnen", auftrag: "erinnern", ansichten: ["matverfolgung", "material"], recht: ["material"], re: /^(?:bitte\s+)?(?:mahne|erinnere|fordere)\b.*\brückgaben?\b/iu, lesen: rueckgabeLesen },
   { id: "besatzung", titel: "Besatzung informieren", auftrag: "nachricht-senden", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], re: /^(?:bitte\s+)?(?:informiere?|benachrichtige?|schick\S*|sag\S*)\b.*\b(?:besatzung|mitfahrern?|fahrgemeinschaft)\b/iu, lesen: besatzungLesen },
+  ...GESTEN_MEHR,
 ]);
 
 /** Sans nom, ces gestes écrivent à toutes les personnes concernées : un nom pas reconnu y arrête l'ordre. */
@@ -269,11 +191,11 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
     return { titel: "Im Plan vorbereiten", fehlt: [], lesart: { roh: satz }, wartetAufJa: true, pruefungen: [], entwurf: { art: "plan-satz", zeilen: [["Was", was], ["Satz", satz], ...(w ? [["Woche", `KW ${kwVon(w)}`]] : [])] },
       auftrag: { id: "oeffnen", titel: "Im Plan vorbereiten", stufe: STUFE.ZEIGEN, schritte: [{ porte: BUERO_TUER.PLAN, args: { satz, weekTag: w ? w.tag : null }, text: t }], vorschau: [t, VERLAUF] } };
   }
-  const g = GESTEN.find((x) => x.re.test(satz) && (!x.passt || x.passt(satz))); if (!g) return null;
+  const g = GESTEN.find((x) => x.re.test(satz) && (!x.passt || x.passt(satz, welt))); if (!g) return null;
   const schirm = (g.ansichten || []).find((a) => menue.includes(a)) || null;
-  const platz = `${g.titel}: Empfänger und Text stehen auf der Karte`;
-  const b = { titel: g.titel, fehlt: [], lesart: { roh: satz }, buero: { id: g.id, satz, unklar: (d && d.unklar[0]) || (EMPFAENGER.has(g.id) ? unbekannt(satz, welt) : null), fremd: (!!g.ansichten && !schirm) || (!!g.recht && !darf(g.recht, kontext)) }, wartetAufJa: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [],
-    auftrag: { id: g.auftrag, titel: g.titel, stufe: STUFE.AUSFUEHREN, schritte: [{ porte: "", args: {}, text: platz }], vorschau: [platz, VERLAUF] } };
+  const platz = `${g.titel}: was passiert, steht auf der Karte`;
+  const b = { titel: g.titel, fehlt: [], lesart: { roh: satz }, buero: { id: g.id, satz, unklar: (d && d.unklar[0]) || ((EMPFAENGER.has(g.id) || g.alle) ? unbekannt(satz, welt) : null), fremd: (!!g.ansichten && !schirm) || (!!g.recht && !darf(g.recht, kontext)) }, wartetAufJa: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [],
+    auftrag: { id: g.auftrag, titel: g.titel, stufe: g.stufe || STUFE.AUSFUEHREN, schritte: [{ porte: "", args: {}, text: platz }], vorschau: [platz, VERLAUF] } };
   const v = vollBefehl(b, { welt, schirm });
   return { ...v, blockiert: true, entwurf: b.entwurf, pruefungen: [...(v.pruefungen || []).filter((p) => p.art === "autonomie"), { art: "buero", stand: "offen", text: "Josan liest nach …" }] };
 }
@@ -294,14 +216,12 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   if (r.halt || !schritte.length) return { ...befehl, blockiert: true, entwurf, pruefungen };
   return { ...befehl, blockiert: false, entwurf, pruefungen, auftrag: { ...befehl.auftrag, schritte, vorschau: [...schritte.map((x) => x.text), VERLAUF] } };
 }
-const STANDARD_LESEN = Object.freeze({
+const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR,
   ist: () => stand("state:ist"), ln: () => stand("state:ln"),
   todos: async (drole) => { const { koordinationRepository } = await import("../koordination/repository.js"); const s = await koordinationRepository.uebersicht({ drole }); return s && !s.leseFehler && Array.isArray(s.todos) ? s.todos : null; },
 });
 
 // ---- les portes ---------------------------------------------------------------
-const nein = (code, text) => ({ ok: false, refus: { code, text } });
-const RUECKNAHME = "Über Josan zurückgenommen";
 /** AUS : `tueren` lui-même. Chaque porte est l'écriture que l'écran du module fait déjà. */
 export function mitBueroTueren(tueren) {
   if (!tueren || typeof tueren !== "object" || !kontoHandelnAn()) return tueren;
@@ -310,7 +230,7 @@ export function mitBueroTueren(tueren) {
   const koord = async () => (await import("../koordination/repository.js")).koordinationRepository;
   const fuhr = async () => (await import("../fuhrpark/repository.js")).fuhrparkRepository;
   return {
-    ...tueren,
+    ...tueren, ...mehrTueren(),
     [BUERO_TUER.BITTEN]: async ({ bitten: l = [] } = {}) => {
       const { bittenSenden } = await import("../planenSmart/gemeinsam/bitte.js"); const repo = await anf(); const neu = [];
       const r = await bittenSenden(l, async (a) => { const x = await repo.stellen(a); if (!(x && x.neu === false)) neu.push(a.id); return x; });

@@ -28,6 +28,7 @@ const S = Object.freeze({
     kopier: "(?:copiez?|recopiez?|dupliquez?)", woche: "semaine", fuellen: "(?:remplis(?:sez)?|pourvois|completez?)", posten: "postes?(?: (?:libres?|ouverts?|vacants?))?", ersatz: "(?:cherchez?|trouvez?)(?: un)? remplacante?",
     erinnere: "(?:rappelle-moi|rappelez-moi|fais-moi penser)", vorText: "(?:de |d'|que |a |au |qu'|le |la )", sag: "(?:dis-moi|dites-moi|previens-moi|prevenez-moi|avertis-moi|informe-moi) (?:quand|des que|si|lorsque) ",
     da: "arrivee?|recue?|la|disponible", bestaetigt: "confirmee?|repondu", nicht: "pas (?:encore )?(?:confirme\\w*|repondu)|sans confirmation", tuev: "controle technique|tuv", unter: "(?:sous|en dessous d[eu]) (?:le |la |du )?(?:stock )?(?:minimum|minimal)|minimum|en rupture", ablauf: "expire(?:nt)?|perimee?s?|arrive a echeance", nachweis: "certificats?|attestations?|justificatifs?|documents?",
+    eintragen: "(?:enregistrez?|saisis(?:sez)?|notez?|ajoutez?|creez?|inscris|inscrivez|declarez?|signalez?|planifiez?)", ablehnen: "(?:refusez?|declinez?|rejetez?)", vorbereiten: "(?:preparez?|traitez?)", weil: "(?:car|parce que|motif|raison)", dok: "documents?", protokoll: "proces-verba(?:l|ux)(?: de remise)?|protocoles?(?: de remise)?", werkstatt: "(?:rendez-vous (?:a l'atelier|au garage|de revision)|atelier|garage|revision|entretien)", abw: "ecarts?|non-conformites?|anomalies?", tank: "(?:demandes?|decision).*(?:carburant|essence|plein)", urlaub: "conges?|vacances", krank: "arrets? maladie|maladie|arret de travail", nichtErhalten: "(?:materiel|equipement).*(?:non recu|pas recu)",
   },
   en: {
     tage: ["mondays?", "tuesdays?", "wednesdays?", "thursdays?", "fridays?", "saturdays?", "sundays?"], heute: "today", morgen: "tomorrow", ueber: "(?:the )?day after tomorrow", jeder: "every|each",
@@ -41,6 +42,7 @@ const S = Object.freeze({
     kopier: "(?:copy|duplicate)", woche: "week", fuellen: "fill", posten: "(?:open |vacant |free )?(?:positions?|posts?|slots?|gaps?)", ersatz: "(?:find|look for|search for|get)(?: a)? (?:replacement|substitute)",
     erinnere: "remind me", vorText: "(?:to |about |that |of )", sag: "(?:tell me|let me know|notify me|inform me|alert me) (?:when|if|as soon as|once) ",
     da: "arrives?|arrived|in|there|received|here", bestaetigt: "confirm(?:s|ed)?|replied|answered", nicht: "(?:not|haven't|hasn't) (?:yet )?(?:confirm\\w*|replied|answered)|unconfirmed", tuev: "tuv|mot|(?:vehicle |technical )?inspection", unter: "(?:below|under) (?:the )?(?:minimum(?: stock)?)|low(?: on stock)?|minimum", ablauf: "expires?|expiring|expired|runs? out", nachweis: "certificates?|qualifications?|proofs?|documents?",
+    eintragen: "(?:record|enter|log|add|create|report|register|book|schedule)", ablehnen: "(?:decline|refuse|reject)", vorbereiten: "(?:prepare|handle|process)", weil: "(?:because|reason|as)", dok: "documents?", protokoll: "(?:handover )?(?:protocols?|handover reports?)", werkstatt: "(?:workshop|garage|service|maintenance)(?: appointment)?", abw: "deviations?|non-?conformit(?:y|ies)|defects?", tank: "(?:fuel|petrol).*requests?|requests?.*(?:fuel|petrol)", urlaub: "(?:holidays?|vacations?|leave)(?: request)?", krank: "sick(?:ness)?(?: ?(?:note|leave|report))?", nichtErhalten: "(?:material|equipment).*not received|(?:missing|undelivered) (?:material|equipment)",
   },
   tr: {
     tage: ["pazartesi", "sali", "carsamba", "persembe", "cuma(?!rt)", "cumartesi", "pazar(?!t)"], heute: "bugun", morgen: "yarin", ueber: "obur gun|yarindan sonra", jeder: "her", hinten: true,
@@ -53,6 +55,7 @@ const S = Object.freeze({
     kopier: "kopyala\\w*", woche: "hafta\\w*", fuellen: "doldur\\w*", posten: "(?:bos |acik )?(?:pozisyon|posta|yer|kadro)\\w*", ersatz: "yerine (?:birini |yedek )?(?:bul|ara)\\w*|yedek (?:bul|ara)\\w*",
     ich: "bana|beni", erinnere: "hatirlat\\w*", vorText: "(?!)", sag: "(?:bana )?(?:haber ver\\w*|bildir\\w*|soyle\\w*)",
     da: "gelince|geldiginde|gelirse|ulasinca", bestaetigt: "onayla\\w*|teyit\\w*|cevapla\\w*", nicht: "onaylamayan\\w*|onay vermeyen\\w*|teyit etmeyen\\w*", tuev: "tuv\\w*|(?:arac )?muayene\\w*", unter: "minimum\\w*|asgari\\w*|azal\\w*", ablauf: "(?:suresi )?(?:dol\\w+|bit\\w+)", nachweis: "sertifika\\w*|belge\\w*|ehliyet\\w*",
+    eintragen: "(?:kaydet\\w*|ekle\\w*|gir|olustur\\w*|planla\\w*|bildir\\w*)", ablehnen: "(?:reddet\\w*)", vorbereiten: "(?:hazirla\\w*|isle\\w*)", weil: "(?:cunku|neden|sebep)", dok: "belge\\w*|evrak\\w*", protokoll: "(?:teslim )?(?:tutanak|tutanag|protokol)\\w*", werkstatt: "(?:servis|tamir\\w*|bakim)(?: randevu\\w*)?", abw: "sapma\\w*|uygunsuzlu\\w*", tank: "yakit (?:talep|talebi|istek|istegi)\\w*", urlaub: "izin\\w*|izni\\w*", krank: "hastalik\\w*(?: raporu\\w*)?|rapor\\w*", nichtErhalten: "(?:teslim )?alinmayan malzeme\\w*",
   },
   pl: {
     tage: ["poniedzial\\w+", "wtor(?:ek|ku|ku|ki)", "srod[aey]", "czwart(?:ek|ku|ki)", "piat(?:ek|ku|ki)", "sobot[aey]", "niedziel[aei]"], heute: "dzis(?:iaj)?", morgen: "jutro", ueber: "pojutrze", jeder: "kazd\\w+|co",
@@ -65,6 +68,7 @@ const S = Object.freeze({
     kopier: "(?:skopiuj|kopiuj|zduplikuj|powiel)", woche: "ty(?:dzien|godni\\w*)", fuellen: "(?:wypelnij|obsadz|uzupelnij)", posten: "(?:wolne |otwarte |nieobsadzone )?(?:stanowisk\\w*|miejsc\\w*|posterunk\\w*)", ersatz: "(?:znajdz|szukaj|poszukaj) (?:zastepstw\\w*|zastepc\\w*)",
     erinnere: "przypomnij mi", vorText: "(?:o |ze |zeby |aby )", sag: "(?:powiedz mi|daj (?:mi )?znac|powiadom mnie|poinformuj mnie),? (?:gdy|kiedy|jak|jesli) ",
     da: "przyjdzie|dotrze|wplynie|dotarl\\w*|bedzie", bestaetigt: "potwierdzi\\w*|odpowie", nicht: "nie (?:potwierdzi\\w*|odpowiedzi\\w*)", tuev: "tuv|przeglad\\w*(?: techniczn\\w+)?|badani\\w+ techniczn\\w+", unter: "(?:ponizej )?minimum|ponizej minimaln\\w+(?: stanu)?|minimaln\\w+ stan\\w*", ablauf: "wygas\\w+|straci waznosc|konczy sie|skonczy sie", nachweis: "certyfikat\\w*|zaswiadczeni\\w*|uprawnieni\\w*|dokument\\w*",
+    eintragen: "(?:wpisz|zapisz|dodaj|zarejestruj|zglos|utworz|zaplanuj|umow)", ablehnen: "(?:odrzuc|odmow)", vorbereiten: "(?:przygotuj|rozpatrz|obsluz)", weil: "(?:bo|poniewaz|powod)", dok: "dokument\\w*", protokoll: "protok\\w*(?: przekazania| zdawczo-odbiorcz\\w*)?", werkstatt: "(?:warsztat\\w*|serwis\\w*|przeglad\\w*)", abw: "odchyleni\\w*|niezgodnos\\w*|usterk\\w*", tank: "(?:wnios\\w*|prosb\\w*|decyzj\\w*).*(?:paliw\\w*|tankowan\\w*)", urlaub: "urlop\\w*", krank: "zwolnieni\\w*(?: lekarski\\w*)?|chorob\\w*|l4", nichtErhalten: "nieotrzyman\\w* (?:materia\\w*|sprze\\w*)",
   },
   ro: {
     tage: ["luni", "marti", "miercuri", "joi", "vineri", "sambata", "duminica"], heute: "azi|astazi", morgen: "maine", ueber: "poimaine", jeder: "fiecare",
@@ -77,6 +81,7 @@ const S = Object.freeze({
     kopier: "(?:copiaza|duplica)", woche: "saptaman\\w*", fuellen: "(?:ocupa|completeaza|umple)", posten: "post(?:uri|urile)\\w*(?: (?:libere|deschise|vacante))?", ersatz: "(?:gaseste|cauta)(?: un)? inlocuitor\\w*",
     erinnere: "(?:aminteste-mi|adu-mi aminte)", vorText: "(?:de |ca |sa |despre )", sag: "(?:spune-mi|zi-mi|anunta-ma|da-mi de stire|informeaza-ma),? (?:cand|daca|imediat ce) ",
     da: "soseste|vine|ajunge|sosit\\w*|venit\\w*", bestaetigt: "confirma\\w*|raspuns\\w*|raspunde", nicht: "nu (?:au|a) (?:confirmat|raspuns)|neconfirmat\\w*", tuev: "tuv|itp\\w*|inspecti\\w*(?: tehnic\\w+)?", unter: "(?:sub )?(?:stocul |stoc )?minim\\w*", ablauf: "expira\\w*", nachweis: "certificat\\w*|adeverint\\w*|atestat\\w*|document\\w*",
+    eintragen: "(?:inregistreaza|adauga|noteaza|introdu|raporteaza|creeaza|programeaza)", ablehnen: "(?:refuza|respinge)", vorbereiten: "(?:pregateste|proceseaza|trateaza)", weil: "(?:pentru ca|deoarece|motiv\\w*)", dok: "document\\w*", protokoll: "proces\\w*[- ]verbal\\w*|protocol\\w*", werkstatt: "(?:service\\w*|atelier\\w*|revizi\\w*)", abw: "abater\\w*|neconformit\\w*|defect\\w*", tank: "(?:cerer\\w*|deciz\\w*).*(?:combustibil|carburant|alimentare)\\w*", urlaub: "concedi\\w*", krank: "(?:concedi\\w* )?medical\\w*|boala", nichtErhalten: "material\\w*.*neprimit\\w*",
   },
 });
 
@@ -206,9 +211,22 @@ function lesen(s, L, namen, orte) {
   if (fz) { b.weg(fz.v); b.nimm(L.fahrzeug); const x = offen(b); return { satz: `Weise ${x.wer.join(", ")} das Fahrzeug ${x.kz} zu, ${zeiten(b, L).zeit}` }; }
   const bes = passt(b, L, L.sagen, L.besatzung);
   if (bes) { b.weg(bes.v); b.weg(bes.o); const x = offen(b); const z = zeiten(b, L); return { satz: `Informiere die Besatzung von ${x.ziel} ${z.zeit}${text ? `: ${text}` : ""}`, unklar: x.ziel ? [] : reste(b, L).filter((w) => w.length > 2) }; }
-  for (const [q, de] of [[L.beleg, "Fordere die fehlenden Tankbelege"], [L.rueck, "Mahne die Rückgabe"], [L.ist, "Fordere die fehlenden Ist-Zeiten"], [L.ln, "Mahne die fehlenden Leistungsnachweise"]]) {
+  b = neu(); const nz = passt(b, L, L.ablehnen, L.aufgabe);
+  if (nz) {
+    b.weg(nz.v); b.weg(nz.o); let grund = text; const w = b.find(L.weil); if (!grund && w) { grund = txt(b.o.slice(w.index + w[0].length)); b = blatt(b.o.slice(0, w.index)); }
+    return { satz: `Lehn die Aufgabe ${txt(b.o).replace(/^(?:la|le|the|sarcina)\s+/iu, "").replace(/["„“”»«,]/gu, "")} ab${grund ? `: ${grund}` : ""}` };
+  }
+  b = neu(); const ab = passt(b, L, L.eintragen, L.abw); if (ab) { b.weg(ab.v); b.weg(ab.o); return { satz: `Erfass eine Abweichung zu ${offen(b).ort.join(", ")}${text ? `: ${text}` : ""}` }; }
+  b = neu(); const kr = passt(b, L, L.eintragen, L.krank); if (kr) { b.weg(kr.v); b.weg(kr.o); const x = offen(b); return { satz: `Trag eine Krankmeldung für ${x.wer.join(", ")} ein, ${zeiten(b, L).zeit}` }; }
+  b = neu(); const we = passt(b, L, L.eintragen, L.werkstatt); if (we) { b.weg(we.v); b.weg(we.o); const x = offen(b); return { satz: `Lege einen Werkstatt-Termin für ${x.kz} ${zeiten(b, L, { uhr: true }).zeit} an${text ? `: ${text}` : ""}` }; }
+  for (const [q, de] of [[L.tank, "Bereite die Entscheidung über eine Tankanfrage"], [L.nichtErhalten, "Bearbeite eine Meldung über nicht erhaltenes Material"], [L.urlaub, "Bereite die Genehmigung eines Urlaubs"]]) {
+    b = neu(); const x = passt(b, L, L.vorbereiten, q); if (x) { const w = offen(b).wer.join(", "); return { satz: q === L.nichtErhalten ? de : `${de} ${w ? `von ${w} ` : ""}vor` }; }
+  }
+  for (const [q, de] of [[L.beleg, "Fordere die fehlenden Tankbelege"], [L.rueck, "Mahne die Rückgabe"], [L.ist, "Fordere die fehlenden Ist-Zeiten"], [L.ln, "Mahne die fehlenden Leistungsnachweise"], [L.protokoll, "Fordere die fehlenden Protokolle"], [L.dok, "Fordere das Dokument"]]) {
     b = neu(); const x = passt(b, L, L.fordern, q); if (!x) continue;
-    b.weg(x.v); b.nimm(q); const w = offen(b); const z = zeiten(b, L); return { satz: `${de} an ${w.ziel} ${z.zeit}`, unklar: reste(b, L).filter((y) => y.length > 2) };
+    b.weg(x.v); b.nimm(q); const w = offen(b); const z = zeiten(b, L);
+    if (q === L.dok) return { satz: `${de} ${reste(b, L).join(" ")}${w.wer.length ? ` von ${w.wer.join(", ")}` : ""} an` };   // le nom du document reste celui de l'app
+    return { satz: `${de} an ${w.ziel} ${z.zeit}`, unklar: reste(b, L).filter((y) => y.length > 2) };
   }
   return null;
 }

@@ -99,7 +99,52 @@ const SAETZE = [
   ["fr", "Dis-moi quand les gants sont sous le minimum", "Sag mir, wenn gants unter dem Mindestbestand ist"],
   ["tr", "Eldiven minimum altına düşünce haber ver", "Sag mir, wenn Eldiven unter dem Mindestbestand ist"],
   ["pl", "Powiedz mi, gdy rękawice będą poniżej minimum", "Sag mir, wenn rękawice unter dem Mindestbestand ist"],
-  ["ro", "Spune-mi când mănușile scad sub minim", "Sag mir, wenn mănușile unter dem Mindestbestand ist"]
+  ["ro", "Spune-mi când mănușile scad sub minim", "Sag mir, wenn mănușile unter dem Mindestbestand ist"],
+  ["fr", "Refuse la tâche Vertrag prüfen : le document manque", "Lehn die Aufgabe Vertrag prüfen ab: le document manque"],
+  ["en", "Decline the task Vertrag prüfen because the document is missing", "Lehn die Aufgabe Vertrag prüfen ab: the document is missing"],
+  ["tr", "Vertrag prüfen görevini reddet: belge eksik", "Lehn die Aufgabe Vertrag prüfen ab: belge eksik"],
+  ["pl", "Odrzuć zadanie Vertrag prüfen: brakuje dokumentu", "Lehn die Aufgabe Vertrag prüfen ab: brakuje dokumentu"],
+  ["ro", "Refuză sarcina Vertrag prüfen: lipsește documentul", "Lehn die Aufgabe Vertrag prüfen ab: lipsește documentul"],
+  ["fr", "Enregistre un écart à Hanau Nord : barrière manquante", "Erfass eine Abweichung zu Hanau Nord: barrière manquante"],
+  ["en", "Record a deviation at Hanau Nord: barrier missing", "Erfass eine Abweichung zu Hanau Nord: barrier missing"],
+  ["tr", "Hanau Nord için bir sapma kaydet: bariyer eksik", "Erfass eine Abweichung zu Hanau Nord: bariyer eksik"],
+  ["pl", "Zgłoś niezgodność na Hanau Nord: brak barierki", "Erfass eine Abweichung zu Hanau Nord: brak barierki"],
+  ["ro", "Înregistrează o abatere la Hanau Nord: lipsește bariera", "Erfass eine Abweichung zu Hanau Nord: lipsește bariera"],
+  ["fr", "Enregistre un arrêt maladie pour Max Muster du lundi au vendredi", "Trag eine Krankmeldung für Max Muster ein, von Montag bis Freitag"],
+  ["en", "Enter sick leave for Max Muster from Monday to Friday", "Trag eine Krankmeldung für Max Muster ein, von Montag bis Freitag"],
+  ["tr", "Max Muster için pazartesiden cumaya kadar hastalık raporu gir", "Trag eine Krankmeldung für Max Muster ein, von Montag bis Freitag"],
+  ["pl", "Wpisz zwolnienie lekarskie dla Max Muster od poniedziałku do piątku", "Trag eine Krankmeldung für Max Muster ein, von Montag bis Freitag"],
+  ["ro", "Înregistrează concediu medical pentru Max Muster de luni până vineri", "Trag eine Krankmeldung für Max Muster ein, von Montag bis Freitag"],
+  ["fr", "Ajoute un rendez-vous au garage pour B-AB 123 le 12.01.2027 à 8 h : révision", "Lege einen Werkstatt-Termin für B-AB 123 um 8:00 Uhr am 12.01.2027 an: révision"],
+  ["en", "Book a workshop appointment for B-AB 123 on 12.01.2027 at 8:00: inspection", "Lege einen Werkstatt-Termin für B-AB 123 um 8:00 Uhr am 12.01.2027 an: inspection"],
+  ["tr", "B-AB 123 için 12.01.2027 saat 8 servis randevusu ekle: bakım", "Lege einen Werkstatt-Termin für B-AB 123 um 8:00 Uhr am 12.01.2027 an: bakım"],
+  ["pl", "Umów serwis dla B-AB 123 na 12.01.2027 o 8: przegląd", "Lege einen Werkstatt-Termin für B-AB 123 um 8:00 Uhr am 12.01.2027 an: przegląd"],
+  ["ro", "Programează service pentru B-AB 123 pe 12.01.2027 la ora 8: revizie", "Lege einen Werkstatt-Termin für B-AB 123 um 8:00 Uhr am 12.01.2027 an: revizie"],
+  ["fr", "Prépare la décision sur une demande de carburant", "Bereite die Entscheidung über eine Tankanfrage vor"],
+  ["en", "Prepare the decision on a fuel request", "Bereite die Entscheidung über eine Tankanfrage vor"],
+  ["tr", "Yakıt talebini hazırla", "Bereite die Entscheidung über eine Tankanfrage vor"],
+  ["pl", "Przygotuj decyzję o wniosku na paliwo", "Bereite die Entscheidung über eine Tankanfrage vor"],
+  ["ro", "Pregătește decizia pentru o cerere de combustibil", "Bereite die Entscheidung über eine Tankanfrage vor"],
+  ["fr", "Prépare le congé de Max Muster", "Bereite die Genehmigung eines Urlaubs von Max Muster vor"],
+  ["en", "Prepare the holiday request of Max Muster", "Bereite die Genehmigung eines Urlaubs von Max Muster vor"],
+  ["tr", "Max Muster izin talebini hazırla", "Bereite die Genehmigung eines Urlaubs von Max Muster vor"],
+  ["pl", "Przygotuj urlop Max Muster", "Bereite die Genehmigung eines Urlaubs von Max Muster vor"],
+  ["ro", "Pregătește concediul lui Max Muster", "Bereite die Genehmigung eines Urlaubs von Max Muster vor"],
+  ["fr", "Traite un signalement de matériel non reçu", "Bearbeite eine Meldung über nicht erhaltenes Material"],
+  ["en", "Handle a report about material not received", "Bearbeite eine Meldung über nicht erhaltenes Material"],
+  ["tr", "Alınmayan malzeme bildirimini işle", "Bearbeite eine Meldung über nicht erhaltenes Material"],
+  ["pl", "Rozpatrz zgłoszenie o nieotrzymanym materiale", "Bearbeite eine Meldung über nicht erhaltenes Material"],
+  ["ro", "Procesează raportul despre material neprimit", "Bearbeite eine Meldung über nicht erhaltenes Material"],
+  ["fr", "Demande les procès-verbaux manquants", "Fordere die fehlenden Protokolle an"],
+  ["en", "Request the missing handover reports", "Fordere die fehlenden Protokolle an"],
+  ["tr", "Eksik tutanakları iste", "Fordere die fehlenden Protokolle an"],
+  ["pl", "Poproś o brakujące protokoły", "Fordere die fehlenden Protokolle an"],
+  ["ro", "Cere procesele-verbale lipsă", "Fordere die fehlenden Protokolle an"],
+  ["fr", "Demande le document Personalausweis de Max Muster", "Fordere das Dokument Personalausweis von Max Muster an"],
+  ["en", "Request the document Personalausweis from Max Muster", "Fordere das Dokument Personalausweis von Max Muster an"],
+  ["tr", "Max Muster'ten Personalausweis belgesini iste", "Fordere das Dokument Personalausweis von Max Muster an"],
+  ["pl", "Poproś o dokument Personalausweis od Max Muster", "Fordere das Dokument Personalausweis von Max Muster an"],
+  ["ro", "Cere documentul Personalausweis de la Max Muster", "Fordere das Dokument Personalausweis von Max Muster an"]
 ];
 const MA = [{ id: "m1", name: "Max Muster" }, { id: "m2", name: "Anna Arndt" }, { id: "m3", name: "Cem Cakir" }]; const tage = (f) => Array.from({ length: 7 }, (_, d) => f(d));
 const kasten = (titel, name, maId, tag) => ({ titles: tage((d) => (d === tag ? titel : "")), days: tage((d) => (d === tag ? { uhrzeit: "06:00-14:00", anr: "A-1" } : {})), pers: [{ perDay: tage((d) => (d === tag ? { gemeldet: name, maId, funktion: "SA" } : {})) }] });
@@ -139,6 +184,11 @@ describe("les vraies cartes", () => {
     const week = { tag: "KW51", monday: "2026-12-14", blocks: WELT.data.weeks[0].blocks }; const o = { week, stammdaten: WELT.data.stammdaten };
     expect(satzLesen(satzAufDeutsch("Copie la semaine 51 dans la semaine 52", O).satz, o)).toEqual({ art: "woche_kopieren" }); expect(satzLesen(satzAufDeutsch("Copy the week to the next one", O).satz, o)).toEqual({ art: "woche_kopieren" });
     expect(satzLesen(satzAufDeutsch("Obsadź wolne stanowiska w piątek", O).satz, o)).toMatchObject({ art: "fuellen", tage: [4] }); expect(satzLesen(satzAufDeutsch("Cuma günü Max Muster yerine birini bul", O).satz, o)).toMatchObject({ art: "ersatz", tage: [4] });
+  });
+  it("refus, écart et atelier : la carte lit la phrase rendue", async () => {
+    expect((await karte("Record a deviation at Hanau Nord: barrier missing")).entwurf.zeilen).toEqual([["Baustelle", "Hanau Nord"], ["Abweichung", "barrier missing"]]);
+    const w = { ...WELT, wissen: { r_fuhrpark: { fahrzeuge: [{ id: "f", kennzeichen: "B-AB 123" }], zuordnungen: [] } } }; const b = bueroBefehl("Umów serwis dla B-AB 123 na 12.01.2027 o 8: przegląd", { welt: w, kontext: M, jetzt: JETZT });
+    expect((await bueroLesen(b, { welt: w, kontext: M, jetzt: JETZT })).entwurf.zeilen).toEqual([["Fahrzeug", "B-AB 123"], ["Tag", "12.01.2027"], ["Was", "przegląd, 08:00 Uhr"]]);
   });
   it("les veilles et les rappels", () => {
     const w = (s) => wacheBefehl(s, { baustellen: O.orte, stammdaten: WELT.data.stammdaten, jetzt: JETZT }).auftrag.schritte[0].args;
