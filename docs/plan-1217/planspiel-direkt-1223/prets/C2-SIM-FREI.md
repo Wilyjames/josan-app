@@ -44,3 +44,16 @@ Les mêmes nombres sur le bus sans mes changements ; test-04 est passé au vert.
 
 - **G2, la fiche d'une Schicht se fermait quand son heure change.** Déjà corrigé dans la page (fa177711a1f), sans preuve à l'écran. Ajouté : `seite/abnahme/test-32-schicht-offen.mjs`, deux lectures comme dans l'app, fiche ouverte dans une maison ou dans la carte, une ou deux Schichten le même jour. 39/39 (1440, 390, 360). La même page sans la correction : 7/13, la fiche se ferme quatre fois sur quatre.
 - **G3, « Quelle fehlt » 15 s après le retour du réseau.** App 51ccf826cdd, branche `c2/sim-frei-1223`, sans clé. Cause : au retour, seules les clés encore en grâce étaient relues ; ce qui était déjà au bandeau attendait la relecture de 15 s. Maintenant : relu tout de suite, puis après 1,5 s, 3 s et 6 s, clés et requêtes. Une vraie panne reste au bandeau, et les essais s'arrêtent. Test `quelle-fehlt-netz-zurueck-1223.test.js` : 5 rouges sur 7 avec l'ancien code, 7/7 ; 179 tests voisins verts, UTC et Berlin. **Pas essayé dans la vraie app avec une vraie coupure.**
+
+## Section G, ligne 10 (23.12.)
+
+- **Vue du téléphone** (L12) : la maison d'une personne montre ce que son téléphone lui dit. `seite/handy.js`, test-33-handy 12/12 en 1440, 390, 360.
+- **« Passen die Vorschläge für gemeinsame Fahrten noch? »** (L15) : maison Fahrgemeinschaft. Page `seite/fahrt-noch.js`, app 0536d6b9f1e, clé existante `planspiel:fahrt_analyse_1222`. La page n'écrit rien. test-34-fahrt 19/19.
+- **« Vorlieben (nur bei Gleichstand) »** (L12, concept 7.3) : Simulation › Der beste Plan. Un véhicule ou une personne, partout ou pour une Baustelle.
+  - Moteur : app 4219c892dc6, tout dernier critère. Sans préférence, réponses identiques sur 26 questions. Sur l'exemplaire, 6 véhicules sur 21 changent le plan et les heures sauvées restent les mêmes.
+  - D'abord dans la Probe, rien n'est écrit. « In der App speichern » et « In der App löschen » (demandé deux fois) passent par les fonctions du lot 22. App 65deb3c9173, clés existantes `concept:v2_praeferenzen_1220` et `fix:planspiel_l14_ecrans_v2_1221` : **la même mise en ligne l'allume si les deux sont « an »**.
+  - Droit « Nur ansehen » respecté : ni enregistrer ni supprimer.
+  - Matériel : sans effet, le plan n'en choisit pas. Projekte : manuel. Une préférence pour un seul Einsatz est montrée « ohne Wirkung ».
+  - `seite/kern/kern.js` a été reconstruit depuis l'app 4219c892dc6.
+  - test-37-vorlieben 24/24 ; app 135 tests verts (UTC et Berlin).
+- **Pas prouvé** : rien de la ligne 10 n'a été essayé dans la vraie app. Les fonctions `v2_praeferenz*` ne sont pas dans les migrations du dépôt (seulement `compte3/besoins/concept_v2_praeferenzen_1220.sql`) : à vérifier en production. Si elles manquent, la page le dit en allemand et la préférence reste dans la Probe.

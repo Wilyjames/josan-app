@@ -14,8 +14,9 @@ PRÊT · la ligne riche commune (INFO-STANDARD) · c4/info-zeile-1223 @ fc44a761
 
 ---
 
-PRÊT · socle 18 · c4/zwilling-neu-socle-1223 @ 0441c14b78b · contient la tête be920bc6da0 · sous `zwilling:nach_planspiel_1223`
+PRÊT · socle 19 · c4/zwilling-neu-socle-1223 @ 19b83e1bde9 · contient la tête be920bc6da0 · sous `zwilling:nach_planspiel_1223`
 
+- **19** : contient la tête 3515e49cfbc et z1-info a576f070e4e (conflit dans `kern/rechner.js`, les deux côtés gardés). `kern/zuwachs.js` : « 4 neue seit 15:36 Uhr: Schichten ohne Besetzung » en haut de Mein Zwilling, une demi-heure (vu au banc, chefin 360, après l'écran Plan). La Lage neuve ne le montre pas encore : `zuwachs.sieh(wer, liste)`. « Lager fast leer » dit quel article (`lib/c2Quellen.js`, sous la clé).
 - **18, INFO-STANDARD sur « Was jetzt bei dir liegt »** : chaque carte (Mein Zwilling, Lage neuve, Mitarbeiter) a « Mehr dazu » : wen, seit wann / bis wann, warum, was tun und wer dran ist, woher. `kern/info.js` traduit la carte. Compté au banc, 20 cartes : chefin (10) 5 à 7 réponses sur 7, einsatzleiter (5) 5 à 6, fuhrpark (5) 6 à 7. Rien ne déborde à 360.
 - Ce qui manque le plus : le début (« Beginn nicht eingetragen »), que les cas calculés ne portent pas ; puis les personnes d'un Schichttausch.
 - TÜV : dépassé « ist abgelaufen », à venir « läuft bald ab » ; carte dépassée « Überfällig seit ». L'ancienne Lage garde son texte (lib/entscheidungen.js), pas touché.

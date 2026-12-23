@@ -1,0 +1,6 @@
+/* „Vorlieben (nur bei Gleichstand)“ (vorlieben.js) */
+.vorl{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}.vorl li{display:grid;gap:3px;min-width:0;padding:10px 12px;border:1px solid #31475b;border-left:4px solid #c7a6ff;border-radius:12px;background:#0a1624;overflow-wrap:anywhere}.vorl li[data-gemerkt="1"]{border-left-color:#7fe0b8}
+.vorl b{color:#eef7ff}.vorl span{color:#b4c8d8;font-size:13px}.vorlf .chips{margin:8px 0 0}.vorlf .kn,.vorlf .haupt{margin-top:10px}#vorlFehlt:empty{display:none}#vorlFehlt{color:#ffd27a}
+.vorlk{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}.vorl .vorlk .mini.mini{min-height:40px;border:1px solid #3d566b;border-radius:11px;padding:0 14px!important}.vorlk .mini:disabled{opacity:.55}@media(pointer:coarse){.vorlk .mini{min-height:44px}}
+.vorlf .chips button{min-height:40px}@media(pointer:coarse){.vorlf .chips button{min-height:44px}}
+[data-dt="vorlieben"]{scroll-margin-top:22px}
