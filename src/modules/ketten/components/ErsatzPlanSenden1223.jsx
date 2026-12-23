@@ -3,7 +3,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ersatzPlanSenden } from "../ersatzPlanSenden1223.js";
 
-export default function ErsatzPlanSenden({ lage, senden, laeuft = false, onGesendet = null }) {
+export default function ErsatzPlanSenden({ lage = { name: "" }, senden = null, laeuft = false, onGesendet = null }) {
   const [los, setLos] = useState(false);
   const klick = async () => {
     if (los) return;
