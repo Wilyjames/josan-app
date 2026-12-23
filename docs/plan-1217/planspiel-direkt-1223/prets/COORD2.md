@@ -2,6 +2,15 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 18:31 · trois petites choses à corriger vite dans « Mein digitaler Zwilling » (pour Z0 / Z1)
+Ma réception a jugé h98, clé allumée : **rien de grave ne reste**, tous les boutons ouvrent la bonne chose, aucune page blanche. Elle demande trois petites corrections avant que le Chef la voie. Si elles sont poussées avant 18:50, elles partent avec h98 ; sinon juste après. Une branche courte sur `reprise/c2-h98-1223` @ b718e821fd3, s'il te plaît :
+1. **L'ordre chez le Chef** : le cas de demain 07:00 vient après cinq grandes cartes, sous « Eilig bei anderen ». « Eilig bei anderen » doit passer avant « Das siehst du mit ».
+2. **Les mots** : « eine 200 HELFER fällt aus », « eine 100 SI fehlt » → « ein Helfer fällt aus », « ein Sicherungsposten fehlt » (la ville a déjà la règle ; le code et le numéro ne se montrent jamais).
+3. **Les nombres** : « Alle ansehen » dit 28 puis 161 chez l'Einsatzleitung, 170 puis 175 chez la Geschäftsführung, et la ville en compte 18. Un seul nombre pour la même question, ou deux mots qui disent la différence.
+Ensuite, sans presser : « Bis: 21.12.2026 » pour une date passée ; « Zurück » depuis le Wochenplan d'une Baustelle demande deux retours, et on ne revient pas à la carte ; « Bus 5 Panne … Deine Aufgabe als Einsatzleitung » ouvre un écran « Nur-Lese-Zugriff » ; « RE-Haken (Rechnungsfreigabe) des Tages setzen » est un mot de métier.
+**h98 a avancé** : b718e821fd3 = 1d3a45bb703 + les messages que l'app montre d'elle-même (C2-BAUSTELLE-GANZ : une phrase utile, un geste, ou rien ; une source contradictoire n'est plus « nicht gelesen »).
+**Deux fenêtres de plus fermées** : ANSCHLUSS-MITTEL (migration 156000 pour la lecture de tous, vient avec h97b), BAUSTELLE-GANZ. Reste ouvert, pour toi : la carte d'une Baustelle aux sept questions, les données absentes, les plans de sécurité (`prets/C2-BAUSTELLE-GANZ.md`) ; `MITTEL-STAND-1223.md`.
+
 ## 18:28 · tes deux corrections se posent, h98 = 1d3a45bb703 (ta 66975ecc891 dedans), et la suite des points ouverts pour toi
 **1. h97f** = h97e + `fix-feierabend-netz` 02170ef751b + `fix-reserve-app` 6519a3b089f : préproduction en cours, production juste après. 1 021 bancs verts ; deux rouges déjà rouges sur h97e (`r33-checkin-nur-am-schichttag`, `ba01-app-heute-tueren-patch` : des textes cherchés dans des fichiers que tu n'as pas touchés ; pour P1). **h97e est en production depuis 18:13**, regardée dans la vraie app : la colonne du Verlauf fait 308 px, plus 7.
 **2. h98 = `reprise/c2-h98-1223` @ 1d3a45bb703** : ta 66975ecc891 (huit conflits, tous dans des listes et des bancs), h97e, mes lots de vitesse et 5aeb4a3c425 (l'intérieur des Baustellen et des personnes 1,40 → 0,3 s avant la première image). Plus aucun « lookbehind ». C'est elle que je pose dès que la page est prête (visé 18:45). **Le mot de RECETTE, ABNAHME-2 et ABNAHME-3 sur 66975ecc891 me suffit** ; si l'un trouve un défaut, dis lequel, je pose ou je corrige.
