@@ -175,6 +175,9 @@ describe("droits et honnêteté", () => {
     const e = { id: "r1", regel: "rechnung_fehlt", was: "Die Rechnung fehlt", ziel: { view: "plan" } }, opt = (p) => ({ jetzt: MORGEN, erlaubt: ansichtenVon(p), liste: { eintraege: [e] } });
     const t = (p) => profilTag(p, { ...roh, welt: WELT, kompass: { gelesen: false } }, opt(p));
     expect(t("fuhrpark").zuerst).toBeNull(); expect(t("kraftstoff").zuerst).toBeNull(); expect(t("lnb").zuerst.id).toBe("r1");
+    // un préavis (frist_droht) porte maintenant un lieu : c'est `meins` de Z0 qui dit à qui il est
+    const vor = (meins) => profilTag("fuhrpark", { ...roh, welt: WELT, kompass: { gelesen: false } }, { ...opt("fuhrpark"), liste: { eintraege: [{ id: "v1", regel: "frist_droht", was: "Die Rechnung fehlt", wo: "Musterstadt", meins, ziel: { view: "plan" } }] } }).zuerst;
+    expect(vor(false)).toBeNull(); expect(vor(true).id).toBe("v1");
   });
   it("Verwaltung : les échéances en marches", () => {
     const a = (frist) => ({ regel: "nachweis_laeuft_ab", schwere: "orange", frist, person: "X" });
