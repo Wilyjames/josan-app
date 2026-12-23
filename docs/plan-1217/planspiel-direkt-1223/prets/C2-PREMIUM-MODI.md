@@ -78,3 +78,12 @@ Pas repassées sur cette tête, rouges sur a02630669df : 06, 12, 13, 21 (A3, A16
 - Vertes aussi, 1440 et 390 : 07, 15, 23-stadt, 28, 28-menues, 33-handy, 33-nur-ansehen, 38-rechte, 40-faden.
 - Pas vérifiables ici : 06 et 12, les données d'exemple n'ont pas `ZUSATZ.bew`. Même arrêt avant le Rundgang. L'épreuve 50 démarre les quatre visites d'avant, sans plus. `pruefen-direkt.mjs` pas relancé.
 - Planche : `captures/premium/modi-7-rundgang.jpg`.
+
+## Reste ouvert à la fermeture (23.12.)
+- Rundgang : à parcourir une fois dans l'app, à travers la page directe ; `pruefen-direkt.mjs` à relancer.
+- Épreuves 06 et 12 : à passer avec des données qui portent `ZUSATZ.bew`.
+- 07, 23-stadt, 28, 33-handy, 33-nur-ansehen, 38-rechte, 40-faden : vertes juste avant la dernière fusion, pas repassées après.
+- Épreuve 09, points M3 : à adapter par C2-SIM-FREI.
+- Champ 18 (clé du réglage pour l'Einsatzleitung) : chez C2-ANTWORTEN.
+- Vieilles règles de style remplacées : à retirer.
+- Nom « Leitwerk » : les textes du Rundgang ne nomment nulle part « Planspiel », rien à changer là.
