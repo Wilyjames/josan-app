@@ -1,5 +1,5 @@
 // ============================================================
-//  S4-VERBUNDEN · 23.12.2026 — « AUDIT-PROBE » DANS LE GROUPE SMART (V5 §15, réponse 2). PUR.
+//  S4-VERBUNDEN · 23.12.2026 — « AUDIT-PROBE », UNE VUE À ELLE (V5 §15, réponse 2). PUR.
 //
 //  Avant : l'entrée ouvrait l'Audit-MAPPE (un autre écran), et trois des six profils qui ont le droit sur la probe ne la
 //  voyaient pas. Ici : une vue à elle, « auditprobe », offerte à qui a DÉJÀ le droit `sonder.smart_radar` — le droit que le
@@ -17,12 +17,13 @@ export function auditProbeMenue(menu, drole) {
   return Array.isArray(menu) && menu.length && !menu.includes(AUDIT_PROBE_ANSICHT) && auditProbeAn(drole) ? [...menu, AUDIT_PROBE_ANSICHT] : menu;
 }
 
-/** Le menu peint : l'entrée dans le groupe SMART, à la place de celle qui menait à la Mappe. */
+/** Le menu peint. Ordre du propriétaire (23.12, 19:20) : le menu et la barre du bas du téléphone ne changent pas. L'entrée « Audit-Probe »
+ *  d'hier (elle menait à la Mappe) garde sa place et son nom et ouvre l'écran neuf ; qui ne l'avait pas n'en reçoit pas : son chemin est le
+ *  Compliance-Radar de la Lage. Jamais de groupe neuf : posé en tête, il prenait la deuxième place de la barre du bas. */
 export function auditProbeNav(nav, allow, icon) {
   if (!Array.isArray(nav) || !Array.isArray(allow) || !allow.includes(AUDIT_PROBE_ANSICHT)) return nav;
-  const eintrag = [AUDIT_PROBE_ANSICHT, AUDIT_PROBE_TITEL, icon];
-  const i = nav.findIndex((g) => g[0] === "SMART");
-  if (i < 0) return [["SMART", [eintrag]], ...nav];
-  return nav.map((g, j) => (j === i ? [g[0], [...g[1].filter((x) => x[0] !== "auditmappe" && x[0] !== AUDIT_PROBE_ANSICHT), eintrag]] : g));
+  const alt = (x) => Array.isArray(x) && x[0] === "auditmappe" && x[1] === AUDIT_PROBE_TITEL;
+  if (!nav.some((g) => g[1].some(alt))) return nav;
+  return nav.map((g) => (g[1].some(alt) ? [g[0], g[1].map((x) => (alt(x) ? [AUDIT_PROBE_ANSICHT, AUDIT_PROBE_TITEL, icon] : x))] : g));
 }
 export const auditProbeTitel = (view) => (view === AUDIT_PROBE_ANSICHT ? AUDIT_PROBE_TITEL : null);
