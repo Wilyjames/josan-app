@@ -7,7 +7,8 @@
 ## Ce que fait la clé AN
 - Chaque heure, une cloche du bureau de plus de 14 jours qui ne fait qu'informer est retirée : réponses au Wochenplan, Tankfreigabe, protocole de véhicule, attribution d'un logement, Antrag tranché, statistique. 5 000 par passage.
 - Retirée, jamais effacée ; la raison est gardée (`daten.zurueck_grund = "info_abgelegt"`).
-- Jamais : une cloche kritisch, la paie, un Mitarbeiter, une sorte qui demande un geste (Absage, Nachweis reçu, Bewertung).
+- Avec la migration 20261223143200 : une Bewertung tranchée, un Nachweis repris dans l'Akte et une Absage d'un jour passé sont retirés aussi, sans attendre 14 jours (raison « erledigt » ou « vorbei »).
+- Jamais : une cloche kritisch, la paie, un Mitarbeiter, une Absage, un Nachweis ou une Bewertung qui attend encore un geste.
 
 **Rückweg** : « aus » ou absente → plus rien n'est retiré ; ce qui l'a été reste retiré. Inverse dans `supabase/rollback/`.
 
