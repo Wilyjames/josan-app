@@ -5,8 +5,9 @@
 //  Deux entrées : l'écran entier (défaut), et UN dossier seul pour « Mein digitaler Zwilling » (EntscheidungDossier), avec les mêmes Wege et le même bouton.
 //  Un profil ne prend que ce qui est chez lui ; la Geschäftsführung et l'Administrator peuvent prendre partout.
 // ============================================================
-import { lazy, Suspense, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { berlinMinuten } from "../../v2/kern/zeit.js";
 import { berlin, montagVon } from "../../planspielFassung/direkt/kontext.js";
@@ -22,7 +23,7 @@ import { stilSetzen } from "./stil.js";
 import { quelleNeu } from "./quelle.js";
 import { geldSicht, zeitText, profilJetzt, zielOeffnen } from "./anschluss.js";
 
-const GesteBlatt = lazy(() => import("../../planspielFassung/geste/GesteEmpfang.jsx").then((m) => ({ default: m.GesteBlatt })));
+const GesteBlatt = faul(() => import("../../planspielFassung/geste/GesteEmpfang.jsx").then((m) => ({ default: m.GesteBlatt })));
 const LEITUNG = ["chefin", "master"];
 const ECHT = { quelle: quelleNeu, jetzt: () => Date.now(), handDa: () => fassungGesteAn() || handAn(schalterAn), oeffnen: zielOeffnen, geld: geldSicht, Blatt: GesteBlatt };
 
