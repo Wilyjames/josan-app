@@ -67,3 +67,7 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 - La preuve pour le Chef, cause par cause, et la requête unique qui la vérifie : `C2-BLOCKADEN-NACHWEIS.md`.
 - Le premier passage des ordres échus à l'ouverture de l'app : `bb5d0aeea23`.
 - « Zuordnungsvorschläge suchen » au serveur : pas construit, un nombre est à lire d'abord : `C2-ZUORDNUNG-SUCHEN.md`.
+
+## « Das macht: … » (COORD2 16:29, point 2)
+Chaque étape du catalogue dit maintenant qui en répond, dans l'app et dans les données du Planspiel. Aucune migration, aucune clé, aucun droit changé. Détails et deux patchs à poser : `C2-WER-MACHT-ES.md`.
+Joué en UTC et en Berlin : `c2-plafonds-1223`, `c2-blockaden-1223`, `plan1222`, `planspielFassung`. Restent rouges, avec ou sans ce lot : `ansicht-1222-chromium`, `ville-autopilot-chromium` ; et, joués en UTC seulement, `ablaeufe-v2-1216`, `dossier-warum-1219`, `ueberwachung-r8`.
