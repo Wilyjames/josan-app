@@ -2,6 +2,7 @@
 // elles arrivent, avec leurs étapes : erhalten → zugeordnet → geprüft → angenommen. PUR ; source : host/innenW1Lesen1222.js (lecture du Datencenter).
 // Les pièces de la semaine une à une (au plus EINZELN par sorte), le reste et les autres semaines comptés dans un paquet, jamais tus.
 import { geste, gesteSatz, nurEchte, datum, isoTag, txt, istObj, istGelesen, zahlWort } from "./_w1.js";
+import { freiText } from "./_hilfeW2.js";
 
 export const EINZELN = 12;
 export const STUECK_QUELLEN = Object.freeze(["fotos", "rechnungsdateien", "unterschriftsdokumente"]);
@@ -14,7 +15,7 @@ function einzeln(K, sorte, z, S) {
   const { art, ein, wer } = SORTE[sorte], fertig = zu(z) && z.datei, p = prueft(z), am = isoTag(z.am), tag = am ? datum(am) : null, offenUnbekannt = z.datei && !fertig && p == null;
   const stand = !z.datei ? "Die Datei fehlt." : z.urteil === "nein" ? "Geprüft und abgelehnt." : fertig ? null : z.wartet === "unterschrift" ? "Gesendet, die Unterschrift fehlt." : offenUnbekannt ? "Erhalten, der Prüfstand wurde nicht gelesen." : p ? "Geprüft, die Annahme fehlt." : z.stand === "in_bearbeitung" ? "Wird gerade geprüft." : "Erhalten, noch nicht geprüft.";
   const gesten = nurEchte([fertig ? geste(K, "datei", "Datei ansehen", { view: "datencenter" }) : geste(K, "datei_pruefen", "Datei prüfen", { view: "datencenter", bereich: "dateien" })]);
-  const B = [{ id: "erhalten", name: z.datei ? `Erhalten${tag ? ` am ${tag}` : ""}` : "Erhalten: die Datei fehlt", zustand: z.datei ? "ok" : "offen" }, { id: "zugeordnet", name: "Zugeordnet: diese Baustelle", zustand: "ok" },
+  const B = [{ id: "erhalten", name: z.datei ? `Erhalten${tag ? ` am ${tag}` : ""}${freiText(z.dateiname) ? `: ${freiText(z.dateiname)}` : ""}` : "Erhalten: die Datei fehlt", zustand: z.datei ? "ok" : "offen" }, { id: "zugeordnet", name: "Zugeordnet: diese Baustelle", zustand: "ok" },
     { id: "geprueft", name: `Geprüft: ${p == null ? "nicht gelesen" : p ? "ja" : "noch nicht"}`, zustand: p == null ? "ohne" : p ? "ok" : "offen" },
     ...(z.urteil == null ? [] : [{ id: "angenommen", name: `Angenommen: ${z.urteil === "ja" ? "ja" : z.urteil === "nein" ? "abgelehnt" : "noch nicht"}`, zustand: z.urteil === "ja" ? "ok" : "offen" }])];
   return { id: `stueck:${z.id}`, art, name: tag ? `${ein} ${tag}` : ein, titel: [ein, txt(z.titel), tag && `vom ${tag}`].filter(Boolean).join(" "), kurz: !z.datei ? "Datei fehlt" : z.urteil === "nein" ? "abgelehnt" : fertig ? (z.urteil === "ja" ? "angenommen" : "geprüft") : z.wartet === "unterschrift" ? "Unterschrift fehlt" : offenUnbekannt ? "Stand fehlt" : p ? "Annahme fehlt" : "zu prüfen",
