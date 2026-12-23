@@ -23,12 +23,12 @@ let C, p;
 beforeAll(async () => { C = await chromiumOeffnen(); if (C.grund) return; p = await C.seite((await buendeln(EINGANG)).replace(/(\{\}|import_meta\w*(?:\$\d+)?)\.env\b/g, UMGEBUNG)); await p.waitForFunction(() => !!window.__auf || !!window.__buendelFehler); }, 120000);
 afterAll(async () => { if (C && C.browser) await C.browser.close(); });
 const auf = async (profil, extra) => { await p.evaluate(([a, b]) => window.__auf(a, b), [profil, extra]); await p.waitForSelector(".zne"); };
-const zeile = (id) => p.click(`[data-fall="${id}"] .zne-zeile`);
+const zeile = async (id) => { const z = p.locator(`[data-fall="${id}"] .zne-zeile`); if ((await z.getAttribute("aria-expanded")) !== "true") await z.click(); };
 const NEHMEN = "[data-geste=zne-nehmen]", text = () => p.innerText(".zne");
 describe("l'écran branché", () => {
   it("le bouton ouvre la feuille avec le Weg choisi ; après le Ja on relit ; sans Ja, non", async (ctx) => {
     if (C.grund) return ctx.skip();
-    await auf("einsatzleiter"); expect(await p.locator("[data-anker='zne.kein-weg']").innerText()).toMatch(/klären mit Fuhrpark/); await zeile("posten-nordhafen"); await p.click(NEHMEN); await p.click("#zu"); expect(await p.evaluate(() => window.__z.neu)).toBe(0);
+    await auf("einsatzleiter"); await zeile("tuev-bjo789"); expect(await p.locator("[data-anker='zne.kein-weg']").innerText()).toMatch(/klären mit Fuhrpark/); await zeile("posten-nordhafen"); await p.click(NEHMEN); await p.click("#zu"); expect(await p.evaluate(() => window.__z.neu)).toBe(0);
     await p.click(NEHMEN); expect(await p.evaluate(() => window.__z.wahl.schichten[0])).toMatchObject({ id: `${WOCHE}|3|3`, bau: "Nordhafen" });
     await p.click("#ja"); await p.waitForSelector("text=Erledigt."); expect(await p.evaluate(() => window.__z.neu)).toBe(1); expect(await p.locator("[role=dialog]").count()).toBe(0);
   }, 60000);
@@ -39,7 +39,9 @@ describe("l'écran branché", () => {
   }, 60000);
   it("la clé du geste AUS : aucun bouton qui écrit, le Weg se lit et mène à l'écran", async (ctx) => {
     if (C.grund) return ctx.skip();
-    await p.evaluate(() => { window.__hand = false; }); await auf("chefin"); await zeile("posten-nordhafen"); expect(await p.locator(NEHMEN).count()).toBe(0); expect(await text()).toMatch(/Diesen Weg trägst du selbst ein/); expect(await p.locator("[data-geste=zne-oeffnen]").first().innerText()).toBe("Schicht besetzen"); await p.evaluate(() => { delete window.__hand; });
+    await p.evaluate(() => { window.__hand = false; }); await auf("chefin"); await zeile("posten-nordhafen"); expect(await p.locator(NEHMEN).count()).toBe(0); expect(await text()).toMatch(/Such dir einen Weg aus und trag ihn selbst ein/); expect(await p.locator("[data-geste=zne-oeffnen]").first().innerText()).toBe("Selbst einteilen");
+    // la raison, puis l'endroit, puis les Wege
+    const y = (s) => p.locator(s).first().evaluate((e) => e.getBoundingClientRect().top); expect(await y("[data-anker='zne.von-hand']")).toBeLessThan(await y("[data-geste=zne-oeffnen]")); expect(await y("[data-geste=zne-oeffnen]")).toBeLessThan(await y(".zne-weg")); await p.evaluate(() => { delete window.__hand; });
   }, 60000);
   it("décidée ailleurs, elle disparaît ici", async (ctx) => {
     if (C.grund) return ctx.skip();
@@ -47,7 +49,7 @@ describe("l'écran branché", () => {
   }, 60000);
   it("un autre profil lit sans pouvoir décider à la place ; la Geschäftsführung peut", async (ctx) => {
     if (C.grund) return ctx.skip();
-    await auf("fuhrpark"); await p.click('[data-fall="posten-nordhafen"] .zne-zeile'); expect(await p.locator(NEHMEN).count()).toBe(0); expect(await text()).toMatch(/Entscheidet: Einsatzleitung/);
+    await auf("fuhrpark"); await zeile("posten-nordhafen"); expect(await p.locator(NEHMEN).count()).toBe(0); expect(await text()).toMatch(/Entscheidet: Einsatzleitung/); expect(await text()).toMatch(/Das entscheidet Einsatzleitung/); expect(await p.locator("[data-geste=zne-oeffnen]").count()).toBe(0);
     await auf("chefin"); await zeile("posten-nordhafen"); expect(await p.locator(NEHMEN).count()).toBeGreaterThan(0);
   }, 60000);
   it("un dossier seul, pour « Mein digitaler Zwilling » : le même Weg et le même bouton, chez celui qui décide seulement", async (ctx) => {
