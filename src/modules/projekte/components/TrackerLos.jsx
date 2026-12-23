@@ -23,7 +23,7 @@ const KPI = [
   ["status", "Budget-Status", (k) => <St s={k.status} />], ["lnBezahlt", "LN bezahlt", (k) => String(k.lnBezahlt)],
   ["reOffenNetto", "RE offen netto", (k) => euro(k.reOffenNetto)], ["restNachOffenenRE", "Rest n. off. RE", (k) => euro(k.restNachOffenenRE)],
   ["posAlarm", "Pos. Alarm", (k) => String(k.posAlarm)], ["posAchtung", "Pos. Achtung", (k) => String(k.posAchtung)],
-  ["ntVorschlagEur", "NT-Vorschlag", (k) => euro(k.ntVorschlagEur)], ["letzterBezahlterLN", "Letzter bez. LN", (k) => (k.letzterBezahlterLN ? tagDe(k.letzterBezahlterLN) : "0")],
+  ["ntVorschlagEur", "NT-Vorschlag", (k) => euro(k.ntVorschlagEur)], ["letzterBezahlterLN", "Letzter bez. LN", (k) => (k.letzterBezahlterLN ? tagDe(k.letzterBezahlterLN) : "–")],
   ["monateAbStart", "Monate ab Start", (k) => mengeDe(k.monateAbStart, 1)], ["reOffenAnzahl", "RE offen (Anz.)", (k) => String(k.reOffenAnzahl)],
 ];
 // NM 14.12 (projekte:nachtrag_premium_1213) : en-têtes COURTS du tableau des positions (le libellé entier reste en title et pour
