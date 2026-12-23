@@ -44,20 +44,20 @@ export function wahlLesen(roh) {
     schichten.push({ id: s.id, ...o, bau: text(s.bau), von: Number.isFinite(s.von) ? s.von : null, personen, bleiben: Array.isArray(s.bleiben) ? s.bleiben.map((x) => text(x)).filter(Boolean) : null, fahrzeug: f });
   }
   const faelltAus = liste(roh.faelltAus).filter((x) => x && text(x.name) && TAG.test(x.von) && TAG.test(x.bis)).map((x) => ({ name: text(x.name), id: text(x.id), von: x.von, bis: x.bis }));
-  if (Array.isArray(roh.offen) && roh.offen.length > MAX_OFFEN) return nein(`Zu viele offene Punkte auf einmal (${roh.offen.length}). Bitte einen kleineren Weg wählen.`);   // jamais une moitié en silence
+  if (Array.isArray(roh.offen) && roh.offen.length > MAX_OFFEN) return nein(`Zu viele offene Punkte auf einmal (${roh.offen.length}). Bitte einen kleineren Vorschlag wählen.`);   // jamais une moitié en silence
   const offen = liste(roh.offen, MAX_OFFEN).filter((x) => x && PROFILE.includes(x.profil) && text(x.text)).map((x) => {
     const hand = !["w", "f", "x"].includes(x.z), z = hand ? (x.profil === "unterkunft" ? "f" : "w") : x.z;
     return { profil: x.profil, text: text(x.text, 500), z, hand, name: text(x.name, 60), titel: text(x.titel, 160), ids: Array.isArray(x.ids) ? x.ids.filter((i) => ort(i)) : null, sperrt: z === "x" || (z === "f" && SPERRT.includes(x.profil)) };
   });
-  if (!schichten.length && !offen.length) return nein("Dieser Weg hat keinen Schritt, den die App machen kann.");
-  return { ok: true, wahl: { ruf, titel: text(roh.titel, 120) || "Weg aus dem Planspiel", grund: text(roh.grund, 400), stand: text(roh.stand, 60), schichten, faelltAus, offen } };
+  if (!schichten.length && !offen.length) return nein("Dieser Vorschlag hat keinen Schritt, den die App machen kann.");
+  return { ok: true, wahl: { ruf, titel: text(roh.titel, 120) || "Vorschlag aus dem Planspiel", grund: text(roh.grund, 400), stand: text(roh.stand, 60), schichten, faelltAus, offen } };
 }
 /** Le message d'une page pleine, gardé dans sessionStorage : pris UNE fois, et seulement s'il est récent (dix minutes). Le trouver dit toujours ce qu'il en est. */
 export function ablageNehmen(sp, jetzt = Date.now()) {
   let t; try { t = sp.getItem(ABLAGE); if (t) sp.removeItem(ABLAGE); } catch { return null; }
   if (!t) return null;
   let o; try { o = JSON.parse(t); } catch { return nein("Die Übernahme aus dem Planspiel ist nicht lesbar."); }
-  if (!o || !(jetzt - o.am >= 0 && jetzt - o.am < ALT_NACH_MS)) return nein("Die Übernahme aus dem Planspiel ist älter als zehn Minuten. Bitte wähle den Weg dort noch einmal.");
+  if (!o || !(jetzt - o.am >= 0 && jetzt - o.am < ALT_NACH_MS)) return nein("Die Übernahme aus dem Planspiel ist älter als zehn Minuten. Bitte wähle den Vorschlag dort noch einmal.");
   return wahlLesen(o.geste);
 }
 /** Vient-il de NOTRE page, dans un cadre de cette fenêtre ? Même origine, et le chemin de la page. */

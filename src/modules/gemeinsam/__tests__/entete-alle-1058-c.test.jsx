@@ -10,7 +10,7 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { lmvVorA, lmvQuelle } from "../../ln/__tests__/_ln-struktur-a.js"; import { lmvVorC } from "../../ln/__tests__/_ln-struktur-c.js";   // M9 (03.12) LN-STRUKTUR A : la vue est en trois fichiers (vue + EintragKarte + BoxKarte)
-
+import { ohneVerbunden } from "../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js";
 const AN = { "ui:entete_alle_1123": "an" };
 const md5 = (s) => createHash("md5").update(s, "utf8").digest("hex");
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
@@ -22,7 +22,7 @@ const BASIS_MD5 = {   // git show de1b1cdadb:<fichier> | md5sum
   "../../mitteilungen/components/MitteilungenZentrale.jsx": "730ec5c363e8cf220d74acdbc738fc90",
 };
 /** Retire exactement les ajouts de n°1058-c ; ce qui reste doit être la base. */
-function ohne1058c(rel, s) {
+function ohne1058c(rel, s) { s = ohneVerbunden(s, rel.replace(/^(\.\.\/)+/, "src/modules/"));   // S4-VERBUNDEN (23.12) : ses compléments (liste fermée) ne sont pas de 1058-c
   if (rel.endsWith("LnManagementView.jsx")) {
     s = s.replace(/ {2}const lnBandAn = enteteVueAn\("ln"\);[^\n]*/, "");   // posée sur la ligne vide d'hier : LnManagementView a un nombre de lignes figé (hf15/hf16)
     s = s.replace(', LN_BEREICHE } from "../lnBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */', ' } from "../lnBereiche.js";');
@@ -37,6 +37,22 @@ function ohne1058c(rel, s) {
     s = s.replace(/ import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*?\*\//, "");
   }
   if (rel.endsWith("Lage.jsx")) {
+    // S2-HANDELN (23.12, josan:zwilling_eins_1223, AUS : RelaisKarte comme hier) : le relais des deux côtés n'est pas de 1058-c ; retiré aussi (paires exactes).
+    for (const [neu, alt] of [
+      ["relaisLageLesen, josanRelaisAn } from \"../relaisRepository.js\"; import RelaisVoll from \"./RelaisVoll.jsx\";", "relaisLageLesen } from \"../relaisRepository.js\";"],
+      ["{josanRelaisAn() ? <RelaisVoll r={relais} onGehZu={onGehZu} /> : <RelaisKarte r={relais} />}", "<RelaisKarte r={relais} />"],
+    ]) s = s.replace(neu, () => alt);
+    // S3-PROFILE et S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : « Dein Tag » n'est pas de 1058-c ; retiré aussi (paires exactes).
+    for (const [neu, alt] of [
+      ["enAbend.js\"; import ProfilTag from \"../profil/ProfilTag.jsx\";   // S3-PROFILE (23.12) : josan:zwilling_eins_1223 (AUS : « Heute zuerst » d'hier)", "enAbend.js\";"],
+      ["  ohneTag = false, vorausblick ", "  vorausblick "],
+      ["/header></>}{l.profilWelt && !ohneTag ? <ProfilTag drole={drole} lage={l} plan={vorausblick} radar={radar} jetzt={zeit} onGehZu={onGehZu} /> : null}", "/header></>}"],
+      ["      {(ma && !l.profilWelt) || (Array.isArray(warnungen) && warnungen.length) ? <MorgenAbend ma={l.profilWelt ? null : ma} onGehZu=", "      {ma || (Array.isArray(warnungen) && warnungen.length) ? <MorgenAbend ma={ma} onGehZu="],
+    ]) s = s.replace(neu, () => alt);
+    // S3-PROFILE (23.12, clé josan:zwilling_eins_1223) : « Dein Tag » du profil à la place de « Heute zuerst » — pas de 1058-c : retiré aussi (paires exactes).
+    s = s.replace(' import ProfilTag from "../profil/ProfilTag.jsx";   // S3-PROFILE (23.12) : josan:zwilling_eins_1223 (AUS : « Heute zuerst » d\'hier)', "");
+    s = s.replace("{(ma && !l.profilWelt) || (", "{ma || ("); s = s.replace("{l.profilWelt ? <ProfilTag drole={drole} lage={l} plan={vorausblick} radar={radar} jetzt={zeit} onGehZu={onGehZu} /> : null}\n", "\n");
+    s = s.replace("<MorgenAbend ma={l.profilWelt ? null : ma} ", "<MorgenAbend ma={ma} ");
     // N4 (13.12, clé zwilling:warum_erstes_1213, ligne 208) : « Seit wann » sur la Herkunft des comptes de la file — pas de 1058-c : retiré (paires exactes).
     s = s.replace(' import { warumErstesAn, erstesDerDimension, DIM_FILE } from "../warumErstes.js"; import { zustandStand } from "../../zwillingZustand/zustand.js";   // N4 13.12 · ligne 208', ""); s = s.replace(' import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";', ""); s = s.replace("(ruhig === null ? zeilen.filter((z) => !z.fertig).length : ruhig ? 0 : 1) + ungelesenVon(zeilen).length;", "ruhig === null ? zeilen.filter((z) => !z.fertig).length : ruhig ? 0 : 1;"); s = s.replace(' : ungelesenVon(zeilen).length ? <span className="sx-pille" data-anker="start.erledigen.ungelesen" title={tt(ungelesenText(ungelesenVon(zeilen)))}>{tt(NICHT_GELESEN)}</span>', ""); s = s.replace(" || (lesbarAn() && (ungelesenVon(zeilen).length || !(k && k.gelesen)))", ""); s = s.replace(' import EntlastenFalte, { EntlastenGruppe, EntlastenGruss } from "../../../components/EntlastenFalte.jsx";', "").replace("<EntlastenGruss name={vn} jetzt={zeit} />", "null").replace(/<\/?EntlastenGruppe>|<EntlastenFalte id="lage\.[a-z-]+" titel=\{tt\("[^"]+"\)\}>|<\/EntlastenFalte>/g, "");   /* hotfix:entlasten_1215 (15.12) : plis et salut, pas de 1058-c — retirés (paires exactes) */
     s = s.replace(" {...(warumErstesAn() && DIM_FILE.includes(d.id) ? { erstes: () => erstesDerDimension(d.id, (zustandStand() || {}).fakten) } : {})} />", " />");

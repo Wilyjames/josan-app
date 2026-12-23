@@ -25,6 +25,8 @@ export const START_BRAUCHT = Object.freeze(['D1', 'D2', 'Z_kern'])
 /** Les pièces dont la page se passe : à leur place elle dit « nicht gelesen » (seite/ungelesen.js). Leur nom vient de SAGT (direkt/nichtGelesen.js). */
 export const STUECKE = Object.freeze(['kom', 'ged', 'betr', 'bew', 'einst', 'profil', 'zeit'])
 export const startFehlt = (werte) => START_BRAUCHT.filter((n) => !werte.has(n))
+/** Ce que `bloeckeVon` prend d'une livraison ; rien d'autre ne quitte le Worker (direkt/arbeiter/motor.js). */
+export const BRAUCHT = (n) => n === 'D1' || n === 'D2' || n === 'ENTSCHIEDEN' || /^Z_[a-z]+$/.test(n)
 /** Les livraisons des Bauer (Map) → les trois blocs. 'Z_kern' → d3.kern. Le reste (BAU, Q, …) ne sort jamais. */
 export function bloeckeVon(werte) {
   const d3 = {}; for (const [n, w] of werte) if (/^Z_[a-z]+$/.test(n)) d3[n.slice(2)] = w

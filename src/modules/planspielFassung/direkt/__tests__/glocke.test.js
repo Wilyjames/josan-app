@@ -2,14 +2,16 @@ import { describe, it, expect } from "vitest";
 import { teil as bau } from "../teile/bau.js";
 import { teil, bauMit } from "../teile/glocke.js";
 import { kontextNeu } from "../kontext.js";
+import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { leseFehlerMelden, _leseFehlerVergessen } from "../../../../lib/leseFehler.js";
 import { laufen, alleTeile, betroffen } from "../lauf.js";
 
 // eine Stadt aus Papier: nur Fuhrpark zeigt, wie viele Meldungen da sind; jede Lesung wird gezählt
-const stadt = () => {
+const stadt = (jetzt = Date.UTC(2026, 11, 30, 9)) => {
   const L = { n: 0, meldungen: [{ id: "a" }], fz: "in Ordnung" };
   const innenLesen = async (ref, o) => { L.n++; const m = o.quellen.meldungen, z = ref.domaene === "fuhrpark" ? (m ? m.length : "nicht gelesen") : null;
     return { art: "innen", modell: { titel: ref.domaene, stand: { kw: "2026-W53", gelesenAm: { x: L.n } }, objekte: [], nichtGelesen: [], ablaeufe: [], signale: z, links: [], modell1222: { titel: ref.domaene, zustand: L.fz, objekte: [], signale: z } } }; };
-  const K = (alt) => { const k = kontextNeu({ jetzt: Date.UTC(2026, 11, 30, 9), profil: "chefin", alt }); if (!alt) { k.werte.set("I", { innenLesen }); k.werte.set("Q", {}); k.werte.set("IQ", { weeks: [] }); }
+  const K = (alt) => { const k = kontextNeu({ jetzt, profil: "chefin", alt }); if (!alt) { k.werte.set("I", { innenLesen }); k.werte.set("Q", {}); k.werte.set("IQ", { weeks: [] }); }
     k.einmal("quellenMitMeldungen", async () => (L.meldungen ? { ...k.IQ, meldungen: L.meldungen } : k.IQ)); k.einmal("leseMerk", async () => null); return k; };
   const haus = { name: "haus", braucht: ["BAU"], gern: ["GLOCKE"], liefert: ["ZAHL"], tabellen: [], rechne: async (k) => ({ ZAHL: bauMit(k).fuhrpark.m.signale }) }, fall = { name: "fall", braucht: ["BAU"], liefert: ["FALL"], tabellen: [], rechne: async (k) => ({ FALL: k.BAU.fuhrpark.m.zustand }) };
   return { L, K, teile: [{ ...bau, braucht: [] }, { ...teil, braucht: ["BAU"] }, haus, fall] };
@@ -42,6 +44,13 @@ describe("planspielFassung · direkt · glocke", () => {
     const W = stadt(), a = W.K(null); await laufen(a, W.teile, { zeuge: null }); W.L.fz = "steht"; const b = W.K(a); await laufen(b, W.teile, { tabellen: ["app_state#state:ln"], zeuge: null });
     expect(b.BAU.fuhrpark).toBe(a.BAU.fuhrpark); expect(b.BAU.wochenplan).not.toBe(a.BAU.wochenplan); W.L.fz = "in Ordnung"; W.L.meldungen = [{ id: "a" }, { id: "b" }];
     const c = W.K(b), r = await laufen(c, W.teile, { tabellen: G, zeuge: null }); expect(c.BAU).toBe(b.BAU); expect(c.GLOCKE.fuhrpark.m.signale).toBe(2); expect(lief(r)).not.toContain("bau");
+  });
+  it("Tankanfragen nicht gelesen, dann kommt nur eine Meldung: die Kostenhäuser sagen weiter „nicht gelesen“, die Meldung zählt, und das Nachlesen holt sie zurück", async () => {
+    _leseFehlerVergessen(); schalterLeserSetzen(() => ({ "fix:planspiel_innen_quellen_1220": "an" })); try { const W = stadt(Date.UTC(2026, 0, 5, 9)), a = W.K(null), I = a.werte.get("I"), roh = I.innenLesen; let aus = true;
+    a.werte.set("I", { innenLesen: async (ref, o) => { if (aus && ref.domaene === "kraftstoff") leseFehlerMelden("state:fuelreq", { status: 503 }); const r = await roh(ref, o); if (["finanzen", "fuhrpark"].includes(ref.domaene)) r.modell.modell1222.signale = (o.quellen.meldungen || []).length; return r; } });
+    const r1 = await laufen(a, W.teile), nicht = { fehler: "Tankanfragen: nicht gelesen" }; expect(a.BAU.finanzen).toEqual(nicht); expect(r1.bericht.find((e) => e.name === "bau").luecke).toEqual(["state:fuelreq"]);
+    W.L.meldungen = [{ id: "a" }, { id: "b" }]; const b = W.K(a), r2 = await laufen(b, W.teile, { tabellen: G }); expect(lief(r2)).toEqual(["glocke", "haus"]); expect(bauMit(b).finanzen).toEqual(nicht); expect(b.ZAHL).toBe(2);
+    aus = false; _leseFehlerVergessen(); const c = W.K(b); await laufen(c, W.teile, { tabellen: ["app_state#state:fuelreq"] }); expect(bauMit(c).finanzen.m.signale).toBe(2); } finally { schalterLeserSetzen(null); _leseFehlerVergessen(); }
   });
   it("die Klingel der Glocke weckt nur, wer sie nennt; kein Teil nennt den ganzen Speicher, sonst weckte ihn jeder Schlüssel", async () => {
     const { teile } = await alleTeile(), w = betroffen(teile, G); for (const n of ["glocke", "haeuser", "profil"]) expect(w).toContain(n); for (const n of ["bau", "einzel", "faelle", "kosten", "wirtschaft", "szenen", "profilstand", "sakra"]) expect(w).not.toContain(n);

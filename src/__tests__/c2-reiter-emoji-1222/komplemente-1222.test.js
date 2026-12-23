@@ -10,7 +10,7 @@
 // ============================================================
 import { LESEJOURNAL_APP } from "../c2-konzept-rechte-1222/_komplementeLesejournal.js";
 import { vorParcours } from "../c2-parcours-1222/_komplemente.js";   // concept:v2_parcours_1222 : ses compléments nommés
-import { describe, it, expect } from "vitest";
+import { ohneVerbunden } from "../smart-verbunden-1223/_komplementeVerbunden.js"; import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
@@ -95,7 +95,7 @@ describe("④ PLAN 22.12 — les deux compléments de « Übernehmen » dans App
 
 describe("⑤ hotfix h93c (AU-8.2) : la 2e liste fermée, six compléments d'App.jsx", () => {
   const p = "src/legacy/App.jsx";
-  const t = lies(p);
+  const t = ohneVerbunden(lies(p), p);   // S4-VERBUNDEN 23.12 : sa liste fermée se défait d'abord
   const L = AU82_HOTE[p];
   const ZEILEN = [96, 377, 2411, 3062, 6936, 12232];
   it("un seul hôte, six compléments ; chacun est une insertion pure, présente UNE fois dans le fichier d'aujourd'hui", () => {

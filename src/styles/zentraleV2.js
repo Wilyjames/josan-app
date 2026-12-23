@@ -182,8 +182,8 @@ ${kopf("::after")}{content:none;display:none}
   .shell .zentrale .zentrale-titel{font-size:var(--fs-xl)}
   .shell .zentrale .zentrale-glieder{margin:0 -16px;padding:0 16px 2px}
   .shell .zentrale .zentrale-glied{min-height:44px}
-  .shell .plan-toolbar:has(>.conf-pill){display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
-  .shell .plan-toolbar:has(>.conf-pill)>:is(.btn-dark,.conf-pill,.addweek){grid-column:1/-1}
+  .shell .plan-toolbar:has(>.conf-pill){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
+  .shell .plan-toolbar:has(>.conf-pill)>:is(.btn-dark,.conf-pill,.addweek,.fsearch-bar){grid-column:1/-1;max-width:100%}
   .shell .plan-toolbar:has(>.conf-pill)>:is(.btn-dark,.btn-ghost){width:auto;min-height:48px;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;white-space:normal;line-height:1.25;border-radius:14px}
   .shell .plan-toolbar:has(>.conf-pill)>.btn-ghost{font-size:var(--fs-sm);padding:6px 12px;background:var(--flaeche);border:1px solid var(--linie);box-shadow:none}
   .shell .plan-toolbar:has(>.conf-pill)>.conf-pill{min-height:48px;margin:0;display:flex;align-items:center;justify-content:center;border-radius:14px;box-shadow:none}

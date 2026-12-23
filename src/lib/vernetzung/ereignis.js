@@ -20,6 +20,7 @@ import { FOLGEN_V8, ENDE_V8, KETTENENDE } from "./luecken.gen.js";   // V8 · so
 import { ereignisAn, lueckenAn } from "./leser.js";
 import { gestenAlle } from "./gesten.js";
 import { stufeHandeln, AUFTRAG_PORTEN } from "./ausfuehren.js";
+import { vorabRpc, REGEL } from "../refusVorab1218.js";
 import { laufQuellen, wirkungAn } from "./lauf.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -28,7 +29,7 @@ const einfach = (o) => (o && typeof o === "object" && !Array.isArray(o) ? Object
 async function rpc(name, args) {
   try {
     const { supabase } = await import("../../supabase.js");
-    const { data, error } = await supabase.rpc(name, args);
+    const { data, error } = await vorabRpc(name, REGEL.BUERO, () => supabase.rpc(name, args));   // SRV1 : le journal est une porte du bureau (zwilling_regler_garde)
     if (error) return { fehler: true, code: String(error.code || "") };
     return data == null ? { fehler: true, code: "" } : data;
   } catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
