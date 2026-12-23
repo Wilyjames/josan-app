@@ -701,7 +701,7 @@ export function inventarZahlFehler(feld, wert) {
 /** Validation d'un article d'inventaire (miroir des règles du repository). */
 export function inventarArtikelFehler(a) {
   const x = a || {};
-  if (!String(x.name || "").trim()) return "Name ist Pflicht";
+  if (!String(x.name || "").trim()) return "Bezeichnung ist Pflicht";
   return inventarZahlFehler("bestand", x.bestand)
     || inventarZahlFehler("mindest", x.mindest)
     || inventarZahlFehler("preis", x.preis)
