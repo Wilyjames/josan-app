@@ -43,7 +43,7 @@ describe("Schadenmeldung ohne Netz", () => {
     await expect(schadenWarten.sendenOderWarten(M)).rejects.toThrow("Failed to fetch");
   });
   it("das Datum steht nicht mehr doppelt : die Klassen der Palette", () => {
-    for (const p of ["../components/SchadenMelden.jsx", "../../arbeitsunfall/components/ArbeitsunfallMelden.jsx"]) expect(readFileSync(new URL(p, import.meta.url), "utf8")).toContain('feldKlasse="inp mx-q-datum mx-q-zeit"');
+    for (const p of ["../components/SchadenMelden.jsx", "../../arbeitsunfall/components/ArbeitsunfallMelden.jsx"]) expect(readFileSync(new URL(p, import.meta.url), "utf8")).toMatch(/feldKlasse="(inp mx-q-datum mx-q-zeit|mx-c2-dat)"/);   // mx-c2-dat : la classe des Anträge, choisie par A2-TERRAIN lot 3
     expect(readFileSync(new URL("../../zeitMeldung/ZeitMeldung.jsx", import.meta.url), "utf8")).toContain('<DatumFeld className="mx-q-datum"');
   });
 });
