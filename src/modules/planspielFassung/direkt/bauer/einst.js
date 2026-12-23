@@ -79,7 +79,7 @@ export const teil = {
   name: 'einst', braucht: ['RKAT', 'RQ', 'PULT'], liefert: ['Z_einst'], tabellen: ['app_config'],
   async rechne(K) {
     const G = await import('../../../planspiel1215/host/plan1222/regler/index.js'), P = K.PULT, regler = K.RKAT.regler, nichtGelesen = [...(K.RKAT.nichtGelesen || []), ...(P.nichtGelesen || [])]
-    let rf = null; try { rf = ((await K.alle('app_config', 'key,value', (q) => q.eq('key', 'read_from')))[0] || {}).value || null } catch { rf = null }
+    let rf; try { rf = ((await K.alle('app_config', 'key,value', (q) => q.eq('key', 'read_from')))[0] || {}).value || null } catch { rf = null }
     if (!rf) nichtGelesen.push({ quelle: 'schluessel', text: 'Schalter der App: nicht gelesen' })
     const SZ = tabelle(), OPT = tabelle(), EIN = tabelle(), LAEUFT = tabelle(), GRUND = tabelle(), PROFN = tabelle(), AUSL = tabelle(), DOML = P.domaenen.map((g) => g.id)
     const ablaeufe = new Map(P.domaenen.flatMap((g) => g.ablaeufe.map((a) => [a.id, { dom: g.id, a }])))
