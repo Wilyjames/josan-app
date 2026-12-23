@@ -334,3 +334,17 @@ Outil : `node scripts/planspiel-direkt-wege-1223/seite-bauen.mjs <bus>/docs/plan
 D2, D4, D5 et D6 peuvent venir de l'exemplaire autant que du programme : je les rejoue avec le Bauer `haeuser` avant de les compter comme défauts du direct.
 
 **Non fait :** le direct sur le monde inventé, dans l'app montée ; les gestes jusqu'au bout ; toutes les choses d'une pièce. Partage avec K12 : lui les profils et les droits, moi les lieux et les gestes.
+
+## Réception de l'ordre 1 (Zwilling), en cours · 23.12.2026
+
+360 × 780, base inventée, clé `zwilling:nach_planspiel_1223` allumée.
+
+| Tête | Verdict | Pourquoi |
+|---|---|---|
+| 82c00466671 | pas à poser clé allumée | la liste change dans 7 ouvertures sur 8 ; Direction voit 2, 7 puis 103 ; premier Vorschlag sans dire qu'il manque un lit ; boutons rejoués pour Direction (6 sur 7) et Einsatzleiter seulement |
+| 93e6b82d1a0 | mieux, pas encore à poser clé allumée | aucun bouton des 15 profils vers un écran fermé (bon) ; faux zéro « 0 von 2 Fällen » et « 0 von 13 Fällen » avant les cartes ; 2 ouvertures sur 8 où une carte montrée disparaît ; 19 boutons ouvrent la page sans la chose nommée dans la vue |
+
+Envoyé : 19 boutons et liste à Z0, faux zéro et total qui bouge à Z1.
+Limite : quelques cartes ne nomment rien, ou n'étaient plus là au moment du clic ; elles ne sont ni bonnes ni mauvaises.
+
+Non fait : TÜV et premier Weg avec les lots 13 à 15 de Z3 ; clé éteinte contre la production ; 16 profils aux trois largeurs (en cours) ; temps avant et après ; liste sur la tête plus récente (en attente) ; h96c : gestes à 390 jusqu'au bout et coupures de sources.
