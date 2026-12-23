@@ -9,6 +9,8 @@ import { tonVon } from "./ton.js";
 import { bisKopf } from "./zeit.js";
 import { sucheVon, zeigen } from "./zeigen.js";
 import { kurzGeste, kurzTag, kurzTitel, ortVon } from "./zeile.js";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
+import { bildVon } from "./bild.js";
 import "./stil.css";
 
 // une adresse avec un Kasten ou un ancrage : l'app s'y pose elle-même ; `such` : la carte connaît l'objet, c'est lui qui vient sous les yeux
@@ -66,6 +68,7 @@ export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
   const [auf, setAuf] = useState(false), tunTeil = (x) => hin(oeffnen, x, sucheVon(x)), tun = () => tunTeil(e), tag = tt(kurzTag(e)), wo = e.wo && !kurzTitel(e).includes(e.wo) ? e.wo : "", titel = tt(kurzTitel(e));
   return (
     <li className="zn-zeile" data-ton={tonVon(e)} data-eintrag={e.id}>
+      <i className="zn-symbol" aria-hidden="true"><LinienIcon name={bildVon(e)} size={18} /></i>
       <button type="button" className="zn-zeile-text" aria-haspopup="dialog" onClick={() => setAuf(true)}><strong>{titel}</strong>{tag || wo ? <small>{tag ? <b>{tag}</b> : null}{wo ? <span>{tag ? "· " : ""}{wo}</span> : null}</small> : null}</button>
       {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : <ZnKnopf haupt={erste} aria-label={[`${tt(e.geste)}: ${titel}`, tag, wo].filter(Boolean).join(" · ")} onClick={tun}>{kurzGeste(tt(e.geste))}</ZnKnopf>}
       {auf ? <ZnBlatt eintrag={e} tun={tun} tunTeil={tunTeil} onZu={() => setAuf(false)} /> : null}
