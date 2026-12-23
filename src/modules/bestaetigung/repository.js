@@ -1073,7 +1073,7 @@ const _rueckRepositoryRoh = {
         if (error) console.error("[abwesenheit] planungs_faelle", error);
       } catch (e) { console.error("[abwesenheit] planungs_faelle", e); }
     }
-    for (const n of notifs) await melde(n);
+    try { await notificationsRepository.sendeAlle(notifs); } catch (e) { console.warn("[bestaetigung] notifications", e); }   // A5 (23.12) : un appel pour toutes, plus un par cloche ; tombé faute de réseau, le lot attend sur l'appareil
     try {
       queryClient.invalidateQueries({ queryKey: ["bestaetigung", week.tag] });
       queryClient.invalidateQueries({ queryKey: ["unbestaetigt", week.tag] });
