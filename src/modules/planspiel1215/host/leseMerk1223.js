@@ -6,12 +6,14 @@
 //  · Ce qui dépend du plan est rangé par l'objet « weeks » reçu : un autre plan, une autre réponse. Lecture seule, rien n'est modifié.
 import { W1_LESEN } from "./innenW1Lesen1222.js";
 import { W3_LESER } from "./innenW3Lesen1222.js";
+import { PLAN_STAND_LESEN } from "./planStand1222.js";
 import { innenModellAn } from "../../../lib/planspielInnenModell1222.js";
 
-/** `wirtschaftGemerkt` garde son bilan toute la journée : dans un écran, un choix ; en direct, un chiffre qui ne bouge plus. Ici, il est relu à chaque passage. */
-const W3_FRISCH = Object.freeze({ ...W3_LESER, wirtschaft: async (o) => (await (await import("./wirtschaftLesen1222.js")).wirtschaftGemerkt({ ...o, neu: true })).bild });
+/** `wirtschaftGemerkt` garde son bilan toute la journée : dans un écran, un choix ; en direct, un chiffre qui ne bouge plus. Ici, il est relu à chaque passage,
+ *  et `wirtschaft` (facultatif) est la lecture que les autres Teile du passage font déjà : un seul bilan pour tous. */
+const frisch = (wirtschaft) => ({ ...W3_LESER, wirtschaft: async (o) => { const w = wirtschaft ? await wirtschaft(o) : await (await import("./wirtschaftLesen1222.js")).wirtschaftGemerkt({ ...o, neu: true }); return (w && w.bild) || null; } });
 
-export function leseMerkNeu({ w1 = W1_LESEN, w3 = W3_FRISCH } = {}) {
+export function leseMerkNeu({ w1 = W1_LESEN, wirtschaft = null, w3 = frisch(wirtschaft), plan = PLAN_STAND_LESEN } = {}) {
   const m = new Map(), nummern = new WeakMap(); let n = 0;
   const nr = (o) => { if (!o || typeof o !== "object") return String(o); if (!nummern.has(o)) nummern.set(o, ++n); return `#${nummern.get(o)}`; };
   const einmal = (name, f) => {
@@ -26,6 +28,8 @@ export function leseMerkNeu({ w1 = W1_LESEN, w3 = W3_FRISCH } = {}) {
     haus: (ref, o, f) => einmal(`haus|${wort([ref, o.kw ?? null, o.profil ?? null, o.heute ?? null, innenModellAn(o.an)])}|${nr(o.quellen)}|${nr(o.q)}`, f),
     /** Les lectures de W1 (Baustelle, Mitarbeiter, Wochenplan …) : (basis, rechte, profil). */
     w1: merken("w1", w1, ([b, rechte, profil]) => `${nr(b && b.weeks)}|${nr(b && b.mitarbeiter)}|${wort([rechte, profil])}`),
+    /** « Plan envoyé ou non » et les constats datés : la même réponse pour toutes les maisons qui montrent ce plan. */
+    plan: merken("plan", plan, ([b]) => `${nr(b && b.weeks)}|${nr(b && b.mitarbeiter)}`),
     /** Celles de W3 (Statistik, Projekte, Verwaltung, Datencenter …). `qm` rend une table de lectures : elles sont gardées une à une. */
     w3: Object.freeze({ ...merken("w3", w3, wort), ...(w3.qm ? { qm: async () => merken("qm", await w3.qm(), wort) } : {}) }),
   });

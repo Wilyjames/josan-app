@@ -230,4 +230,14 @@ describe("le goulot expliqué, l'origine, les garde-fous", () => {
     expect(g.schaetzung).toBeTruthy(); expect(g.schaetzung.ist).toBeGreaterThanOrEqual(g.schaetzung.von); expect(g.schaetzung.text).toContain("geschätzt");
     expect(M.standPruefen(s)).toEqual([]);
   });
+  it("`gemerkt` (plusieurs profils d'un même passage) : le même état et les mêmes objectifs, au caractère près, quelle que soit la file", async () => {
+    const M = await lade(PROD), Z = await import("../ziele.js"), d = daten();
+    const merk = new Map(); let rechnet = 0; const gemerkt = (n, fn) => { if (!merk.has(n)) { rechnet += 1; merk.set(n, fn()); } return merk.get(n); };
+    const bau = (faelle, zeitraum, o) => { const s = M.standBauen({ daten: d, faelle, heute: HEUTE, jetzt: JETZT, zeitraum, conf2: {}, wa: {}, ...o });
+      return JSON.stringify([s, Z.zieleDesProfils({ profil: "fuhrpark", daten: d, faelle, heute: HEUTE, jetzt: JETZT, ...o })]); };
+    const faelle = [FAELLE, null, [], FAELLE.slice(0, 1)], zeiten = [null, "vorwoche", "naechste"];
+    for (const z of zeiten) for (const f of faelle) expect(bau(f, z, { gemerkt })).toBe(bau(f, z, {}));
+    const n = rechnet; for (const z of zeiten) bau(FAELLE, z, { gemerkt }); expect(rechnet).toBe(n);
+    expect(bau(FAELLE, null, {})).not.toBe(bau(null, null, {}));   // la file change bien l'état : la comparaison n'est pas vide
+  });
 });
