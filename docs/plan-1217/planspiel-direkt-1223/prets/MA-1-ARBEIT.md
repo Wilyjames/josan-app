@@ -43,3 +43,15 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 
 **Pas joué :** la suite entière, un vrai téléphone, la vraie base, la réunion avec les autres branches du Mitarbeiter (CSS-TELEFON, MA-TELEFON, A2 touchent des écrans voisins).
 **Retour :** revenir au commit d'avant.
+
+## Mein digitaler Zwilling, Mitarbeiter (demande COORD4, 18:17Z)
+
+- `c4/h98-ma-punkte-1223` @ f2761bfd111855aa6f0b0d0336747836e908dde3, posé sur `c4/h98-konto-1223` @ 8ddc9af5d72. Aucune clé, App.jsx non touché.
+- « Jetzt erledigen » de la Fahrgemeinschaft arrive sur sa carte (avant : 2223 px plus bas) et y reste ; Verfügbarkeit et Nachweise aussi. Vu à 320 et 1440 px ; Fahrgemeinschaft aussi à 360.
+- « Mehr dazu » : seulement le connu, sinon pas de bouton. « Was das Büro für dich macht » : « Gerade ist nichts in Arbeit. » quand tout ce qu'il peut lire est lu. Vu à 360.
+- **Pas vu à l'écran :** une ligne « überfällig » avec un début connu (banc seulement).
+- **À prendre aussi dans h98 :** les deux derniers commits de `c4/fix-feierabend-netz-1223` (1b338e75485), sinon audit-schirm-rendu garde 2 rouges.
+
+## Bande « Unterwegs »
+
+- `c4/ma-unterwegs-wort-1223` @ f94a818cffb1142c049c0c0cedb811296418ad4b, un commit de plus sur la branche ci-dessus. Lecture tombée avec du réseau : plus de « Kein Netz ». Vu avant et après à 360 px, 113 bancs verts.

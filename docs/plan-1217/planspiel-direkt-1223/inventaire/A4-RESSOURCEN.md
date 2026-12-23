@@ -295,3 +295,29 @@ Images : `a4/tel-fahrer-vorher-390.jpg`, `a4/tel-fahrer-nachher-390.jpg`, `a4/te
 - « Auto ↔ Mitarbeiter » et les propositions de voiture libre ne montrent pas encore « noch nicht zurück ».
 
 Images : `a4/austritt-glocke-390.jpg`, `a4/austritt-rueckgabe-390.jpg`.
+
+## Lots 11 et 12 (23.12., 126a09275b0 et a364c14583d)
+
+**1. Une voiture pas encore rendue ne se dit plus libre.** « noch nicht zurück: Linus Tannreich » dans la Fahrzeugliste et « Auto ↔ Mitarbeiter », vu à 1440 et 390. Dans le Fahrzeugbedarf et chez le Zwilling, elle passe en dernier avec cette raison : prouvé par test, pas à l'écran.
+
+**2. « Ist zurück, ohne Protokoll ».** Une personne partie ne signe plus. Le Fuhrpark peut dire que la voiture et la clé sont là, après une question. La mention et la cloche tombent, qui l'a dit et quand reste écrit. Même droit que le Protokoll. Joué au banc à 390.
+
+**3. Une voiture au nom de quelqu'un sans période de Zuordnung.** Son départ laisse maintenant une trace sur la fiche. La mention s'affiche et la cloche tombe comme pour les autres. Prouvé par test.
+
+**4. Cloche quand personne n'a le profil Fuhrpark.**
+- Titulaire absent : la Vertretung recevait déjà sa copie. Rien à changer.
+- Aucun compte : la Vertretung était sautée, l'Administrator seul recevait. Corrigé dans `zwilling_glocke_ziele`, une condition, migration **20261223530000 avec son retour, pas posée** (COORD2).
+- Prouvé au banc : sans compte, Material la reçoit ; sans Vertretung, l'Administrator ; le retour rend le corps d'hier, même empreinte.
+- La règle vaut pour toutes les cloches rattachées au catalogue, pas seulement celle-ci.
+
+**5. Material : un manque se dit une fois** (clé `ressourcen:info_1223`). « Fehlt 8 Stück · Testdorf BÜ · ab 25.12. » reste dans la Materialprüfung. La carte du dessus ne le répète plus, elle dit où regarder et garde le nombre.
+
+**6. « Material » ou « Fuhrpark » responsable, dans le Planspiel.**
+- Cause : ce jour-là le Fuhrpark est absent au banc, Material le remplace. La direction, Material et Fuhrpark ont le droit de voir cette absence, les autres non.
+- Le bon mot est « Fuhrpark ». Pour qui voit l'absence : « Materialwirtschaft (für Fuhrpark) ». La page l'écrit déjà ainsi quand une passation arrive en direct, mais pas à l'ouverture.
+- Fait côté app : le cas porte maintenant `fuer`. Aucun droit ne change.
+- **Reste, page du compte 2** : dans `fallBau`, remplacer `wer: PN[f.wer] || 'Der Zwilling'` par `wer: (PN[f.wer] || 'Der Zwilling') + (f.fuer && PN[f.fuer] ? ' (für ' + PN[f.fuer] + ')' : '')`. Avant cela, rien ne change à l'écran.
+
+**7. « Verbrauch speichern » bloqué** : déjà gris, curseur interdit, chez Einsatzleiter et Kraftstoff. Rien à corriger.
+
+Images : `a4/austritt-zuordnung-390.jpg`, `a4/austritt-ist-zurueck-390.jpg`.
