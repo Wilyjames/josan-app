@@ -1,0 +1,172 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-50-tausch.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-50-tausch.mjs
+new file mode 100644
+index 00000000000..abe4497f1d7
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-50-tausch.mjs
+@@ -0,0 +1,28 @@
++/* Abnahme 50 · Ein neuer Stand löst den alten ab, ohne den Bildschirm anzuhalten und ohne etwas zu verlieren (COORD2, 23.12.2026, 17:32).
++   Der Tausch läuft in kurzen Schritten (buehne-direkt.js). Geprüft: Haus, Ansicht und Zoom bleiben ; ein Griff mitten im Tausch geht nicht verloren ; ein Klick während des Aufbaus antwortet sofort ; kein langes Stück.
++     PS_DIREKT=<ordner-oeffentlich> PS_APP_DATEN=<daten.json> [PS_NUR=1440|390] node abnahme/test-50-tausch.mjs */
++import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { createRequire } from 'node:module'; import { start } from '../direkt-pruefstand.mjs';
++const { chromium } = createRequire(import.meta.url)('playwright'), ORT = process.env.PS_DIREKT, NUR = +(process.env.PS_NUR || 0); if (!ORT || !process.env.PS_APP_DATEN) { console.log('test-50-tausch: PS_DIREKT und PS_APP_DATEN fehlen'); process.exit(2); }
++const P = JSON.parse(fs.readFileSync(process.env.PS_APP_DATEN, 'utf8')), aus = t => { const s = String(t).trim(); return JSON.parse(s[0] === '{' ? s : zlib.inflateRawSync(Buffer.from(s, 'base64')).toString('utf8')); }, ein = o => zlib.deflateRawSync(Buffer.from(JSON.stringify(o)), { level: 1 }).toString('base64');
++const pakete = [0, 1, 2, 3].map(n => { const d2 = aus(P.d2); d2.um = (d2.um || '') + ' '.repeat(n); return { d1: P.d1, d2: ein(d2), d3: P.d3 }; });
++const b = await chromium.launch(), srv = await start(path.resolve(ORT)); let schlecht = 0;
++for (const [w, h] of [[1440, 900], [390, 844], ...(NUR === 360 ? [[360, 780]] : []), ...(NUR === 1906 ? [[1906, 881]] : [])].filter(g => !NUR || g[0] === NUR)) {
++  const p = await b.newPage({ viewport: { width: w, height: h }, isMobile: w < 700, hasTouch: w < 700 }), rot = []; let n = 0; p.on('pageerror', e => rot.push('Fehler der Seite: ' + String(e.message).slice(0, 160)));
++  const ok = (was, wahr, m = '') => { n++; if (!wahr) rot.push(was + (m === '' ? '' : ' (' + m + ')')); };
++  await p.goto(srv.url); await p.waitForFunction(() => POST.some(m => m.art === 'bereit')); await p.evaluate(l => { window.PAKETE = l; }, pakete);
++  const schick = async i => p.evaluate(i => window.schick({ art: 'stand', gelesen: new Date().toISOString(), ...PAKETE[i] }), i), gezeigt = k => p.waitForFunction(k => POST.filter(m => m.art === 'gezeigt').length >= k, k, { timeout: 60000 }), vorn = async () => { for (const f of p.frames()) if (/stadt\.html$/.test(f.url())) try { if (await f.evaluate(() => window.frameElement.className === '' && window.FERTIG === 1)) return f; } catch (e) { /* er geht gerade */ } return null; };
++  await schick(0); await gezeigt(1); await p.waitForTimeout(4600);   // die Bühne tauscht frühestens nach 4 s wieder
++  let f = await vorn(); await f.evaluate(() => { act('haus:kraftstoff'); }); await p.waitForTimeout(900);
++  const bild = () => f.evaluate(() => ({ haus: S.haus, modus: S.modus, profil: S.profil, zoom: Math.round(S.zoom * 100) })), vor = await bild();
++  await schick(1); await gezeigt(2); await p.waitForTimeout(500); f = await vorn(); const nach = await bild(); ok('Haus, Ansicht, Profil und Zoom bleiben beim Tausch', JSON.stringify(vor) === JSON.stringify(nach), JSON.stringify([vor, nach]));
++  /* Während des Aufbaus klickt jemand: Die alte Seite antwortet, und der Klick ist nach dem Tausch noch da */
++  await p.waitForTimeout(4600); await f.evaluate(() => { act('raus'); }); await p.waitForTimeout(700); await schick(2); await p.waitForTimeout(120);
++  const ms = await f.evaluate(async () => { const t = performance.now(); parent.PSBUEHNE.beruehrt = Date.now(); act('modus:3'); await new Promise(r => requestAnimationFrame(r)); return Math.round(performance.now() - t); }); ok('Ein Klick während des Aufbaus antwortet in weniger als 250 ms', ms < 250, ms + ' ms');
++  await gezeigt(3); await p.waitForTimeout(400); f = await vorn(); ok('Der Klick während des Aufbaus gilt nach dem Tausch', (await bild()).modus === 3);
++  /* Ein Griff genau zwischen zwei Schritten: Die alte Seite wird nach dem Holen der Ansicht noch einmal angefasst */
++  await p.waitForTimeout(4600); await f.evaluate(() => { const A = PSDIREKT, alt = A.abdruck; let einmal = 1; A.abdruck = () => { const r = alt(); if (einmal) { einmal = 0; setTimeout(() => { parent.PSBUEHNE.beruehrt = Date.now() + 1; act('modus:1'); }, 0); } return r; }; });
++  await schick(3); await gezeigt(4); await p.waitForTimeout(400); f = await vorn(); ok('Ein Griff mitten im Tausch geht nicht verloren', (await bild()).modus === 1, 'Ansicht ' + (await bild()).modus);
++  ok('Am Ende steht genau eine Stadt', (await p.evaluate(() => { const g = d => [...d.querySelectorAll('iframe')].flatMap(x => { try { return [x.src, ...g(x.contentDocument)]; } catch (e) { return []; } }); return g(document).filter(s => /stadt\.html/.test(s)).length; })) === 1);
++  if (rot.length) schlecht = 1; console.log(`test-50 ${w}: ${n - rot.filter(r => !/^Fehler der/.test(r)).length}/${n} ${rot.length ? 'FEHLER ' + JSON.stringify(rot) : 'in Ordnung'}`); await p.close();
++}
++srv.zu(); await b.close(); process.exit(schlecht);
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/bauen.py b/docs/plan-1217/planspiel-direkt-1223/seite/bauen.py
+index 03b32de4562..833726a36fc 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/bauen.py
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/bauen.py
+@@ -12,9 +12,15 @@ REIHE=[z.strip() for z in r('reihenfolge.txt').split('\n') if z.strip() and not
+ KERNQ=[z.strip()[1:].strip() for z in r('reihenfolge.txt').split('\n') if z.startswith('!') and os.path.exists(D+z.strip()[1:].strip())]
+ REIHE=[f for f in REIHE if not f.startswith('!')]
+ # Die Seite baut sich unsichtbar auf, während die alte davor bedient wird: beide teilen sich einen Faden. Darum gibt der Aufbau ihn zwischen den großen Stücken frei (Klicks und Bilder gehen vor).
+-# Nur VOR den Dateien, die beim Laden schon einen Zeitgeber stellen (dokumente.js, gesten.js …), und einmal ganz am Ende: die Reihenfolge des Aufbaus bleibt.
++# Nach JEDER Datei eine Pause, und dort, wo eine Datei auf oberster Ebene /*LUFT*/ schreibt. Damit dabei kein Zeitgeber und kein Beobachter auf eine halb gebaute Seite trifft (eine spätere Datei wäre noch nicht da), hält BAU sie bis zum Ende des Aufbaus fest
++# und lässt sie dann in ihrer Reihenfolge laufen. Ein Takt (setInterval) lässt seine Schläge bis dahin aus. Wer window.setTimeout schreibt, geht daran vorbei.
+ ATME="let ATEM=performance.now();const atme=()=>performance.now()-ATEM<8?null:new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();ATEM=performance.now();r()};c.port2.postMessage(0)});"
+-LUFT='\nawait atme();\n'; LUFTNACH={'wege.js','umlaute.js','echt.js','klar.js','stand.js','teile/a4-akteure.js','teile/b10-voraus.js','kosten.js','teile/c1-haus.js'}
++ATME+="""
++const BAU={da:false,l:[],weg:new Set()},spaet=f=>(...a)=>{if(BAU.da)return f(...a);BAU.l.push([0,()=>f(...a)])};
++const setTimeout=(f,ms,...a)=>{const id=window.setTimeout(()=>{if(BAU.da)return f(...a);BAU.l.push([id,()=>f(...a)])},ms);return id},clearTimeout=id=>{if(!BAU.da)BAU.weg.add(id);window.clearTimeout(id)},setInterval=(f,ms,...a)=>window.setInterval(()=>{if(BAU.da)f(...a)},ms);
++const requestAnimationFrame=f=>window.requestAnimationFrame(spaet(f)),[MutationObserver,ResizeObserver,IntersectionObserver]=['MutationObserver','ResizeObserver','IntersectionObserver'].map(n=>window[n]&&class extends window[n]{constructor(f,o){super(spaet(f),o)}});"""
++LUFT='\nawait atme();\n'
++FERTIG="BAU.da=true;for(const[id,f]of BAU.l.splice(0))if(!BAU.weg.has(id))window.setTimeout(f,0);BAU.weg.clear();"
+ CSS=''.join(r(f[len(D):]) for f in sorted(glob.glob(D+'stil-*.css')) if not f.endswith('stil-neu.css'))
+ ZUS={os.path.basename(f)[7:-5]:json.loads(open(f,encoding='utf-8').read()) for f in sorted(glob.glob(D+'echt/bau/zusatz-*.json'))}
+ if 'vorab' in ZUS:
+@@ -32,8 +38,8 @@ const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,
+ for(let ende=0;!ende;){ende=hole(1);const art=hole(2);if(!art){bit=0;voll=0;let k=b[pos]|b[pos+1]<<8;pos+=4;platz(k);while(k--)aus[n++]=b[pos++];continue}let L,D;if(art===1){const l=[];for(let i=0;i<288;i++)l.push(i<144?8:i<256?9:i<280?7:8);L=baum(l);D=baum(Array(30).fill(5))}else{const hl=hole(5)+257,hd=hole(5)+1,hc=hole(4)+4,c=Array(19).fill(0);for(let i=0;i<hc;i++)c[RF[i]]=hole(3);const C=baum(c),l=[];while(l.length<hl+hd){const s=lies(C);if(s<16)l.push(s);else{const v=s===16?l[l.length-1]:0;let k=s===16?3+hole(2):s===17?3+hole(3):11+hole(7);while(k--)l.push(v)}}L=baum(l.slice(0,hl));D=baum(l.slice(hl))}for(;;){const s=lies(L);if(s<256){platz(1);aus[n++]=s}else if(s===256)break;else{const k=LB[s-257]+hole(LE[s-257]),d=lies(D),w=DB[d]+hole(DE[d]);platz(k);for(let i=0;i<k;i++,n++)aus[n]=aus[n-w]}}}return new TextDecoder().decode(aus.subarray(0,n))};
+ const holen=async t=>{const b=Uint8Array.from(atob(t),c=>c.charCodeAt(0));let x='';try{x=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}catch(e){x=''}return JSON.parse(x||auspacken(b))};''',
+  "let DATEN,REST,ZUSATZ;try{[DATEN,REST,ZUSATZ]=await Promise.all(['d1','d2','d3'].map(i=>holen(document.getElementById(i).textContent.trim())))}catch(e){document.getElementById('laden').textContent='Dieser Browser ist zu alt für den Entwurf. Bitte öffne die Datei in einem aktuellen Chrome, Edge, Firefox oder Safari.';return}",
+- 'const STADT='+json.dumps(st,ensure_ascii=False)+';','const MODULE='+r('module.json')+';',f"const UM='{UM}',DATUM='{DATUM}',KWH={KWH};",'const VERSION="@@VERSION@@";',f"const LOGO='data:image/png;base64,{b('logo-gold.png')}';",ATME,*[r(f)+(LUFT if f in LUFTNACH else '') for f in REIHE],
+- "leute();$('laden').remove();"+LUFT+"profil('gf');Object.assign(window,{RE,"+','.join(GLOB)+'});window.FERTIG=1;','})();'])
++ 'const STADT='+json.dumps(st,ensure_ascii=False)+';','const MODULE='+r('module.json')+';',f"const UM='{UM}',DATUM='{DATUM}',KWH={KWH};",'const VERSION="@@VERSION@@";',f"const LOGO='data:image/png;base64,{b('logo-gold.png')}';",ATME,*[r(f).replace('/*LUFT*/',LUFT)+LUFT for f in REIHE],
++ "leute();$('laden').remove();"+LUFT+"profil('gf');Object.assign(window,{RE,"+','.join(GLOB)+'});window.FERTIG=1;'+FERTIG,'})();'])
+ kq='\n'.join(r(f) for f in KERNQ)
+ js=js.replace('/*KERN-KENNT-VORLIEBEN*/true','true' if 'vorlieben' in kq else 'false') # kennt der Rechner sie nicht, zeigt die Seite sie nicht an: Ein Feld ohne Wirkung hilft niemandem
+ h=f'''<!DOCTYPE html>
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/buehne-direkt.js b/docs/plan-1217/planspiel-direkt-1223/seite/buehne-direkt.js
+index 68bbf17cd31..7d1aa74d828 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/buehne-direkt.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/buehne-direkt.js
+@@ -21,13 +21,21 @@
+   }
+   /* Das Alter für den Autopiloten nennt die App selbst (die älteste Lesung der ganzen Kette). Nur wenn sie dazu schweigt, gilt die Uhrzeit dieser Lesung: nie vorschnell jünger. */
+   let schweigt = 0; const ersatz = r => { if (auto) return; if (schweigt === 2) return r.api.alterSetzen(); if (!schweigt) { schweigt = 1; setTimeout(() => { schweigt = 2; if (!auto && jetzt) jetzt.api.alterSetzen(); }, 5000); } };
++  /* Der Tausch in vier kurzen Schritten: Ansicht holen, neu hinstellen, vergleichen, umschalten. Dazwischen ist der Faden frei.
++     Fasst jemand die alte Seite währenddessen an, gilt die geholte Ansicht nicht mehr: Dann beginnt der Tausch später von vorn, und nichts geht verloren. */
++  let tauscht = 0;
+   function tausche() {
+-    const a = jetzt, n = neu; let sicht = null, war = null;
+-    if (a) { try { sicht = a.api.sicht(); war = a.api.abdruck(); } catch (e) { console.error('Planspiel: Ansicht nicht übernommen', e); } }
+-    neu = null; jetzt = n; vorab = null; clearTimeout(n.frist); const fokus = a && document.activeElement === a.el;
++    if (tauscht) return; const a = jetzt, n = neu; let sicht = null, war = null, rest = null;
+     /* Eine Kopie, im neuen Rahmen gemacht: Ein Gegenstand aus dem alten hielte den ganzen alten Rahmen im Speicher, und der seinen Vorgänger. */
+-    const drueben = x => (x == null ? x : n.el.contentWindow.JSON.parse(JSON.stringify(x)));
+-    try { n.api.zeig(drueben(sicht), drueben(war)); } catch (e) { console.error('Planspiel: Ansicht nicht übernommen', e); }
++    const drueben = x => (x == null ? x : n.el.contentWindow.JSON.parse(JSON.stringify(x))), fehl = e => console.error('Planspiel: Ansicht nicht übernommen', e);
++    const holen = () => { try { sicht = a.api.sicht(); war = a.api.abdruck(); } catch (e) { fehl(e); } }, hin = () => { try { rest = n.api.zeig(drueben(sicht), drueben(war), 1); } catch (e) { fehl(e); } }, neues = () => { try { if (rest) rest(); } catch (e) { fehl(e); } };
++    if (!a) { hin(); neues(); return um(a, n, sicht); }
++    const marke = window.PSBUEHNE.beruehrt, gilt = () => neu === n && jetzt === a && window.PSBUEHNE.beruehrt === marke && (zwang || !a.api.frei());
++    const l = [holen, hin, neues, () => um(a, n, sicht)], geh = () => { if (!gilt()) { tauscht = 0; return schau(); } const f = l.shift(); if (!l.length) tauscht = 0; f(); if (l.length) setTimeout(geh, 0); };
++    tauscht = 1; geh();
++  }
++  function um(a, n, sicht) {
++    neu = null; jetzt = n; vorab = null; clearTimeout(n.frist); const fokus = a && document.activeElement === a.el;
+     n.el.className = ''; n.el.removeAttribute('aria-hidden'); n.el.removeAttribute('tabindex'); if (offen === n.p) offen = null; zuletzt = Date.now(); zwang = 0; sag('');
+     if (fokus || !a) n.el.contentWindow.focus(); if (fokus && sicht) n.api.fokus(sicht.fokus);
+     if (a) { a.el.className = 'geht'; setTimeout(() => weg(a), SAUM); }
+@@ -36,7 +44,7 @@
+   }
+   /* Eine Runde: Was ist zu tun? */
+   function schau() {
+-    clearTimeout(uhr); if (!offen && !neu) return;
++    clearTimeout(uhr); if (tauscht) { uhr = setTimeout(schau, 250); return; } if (!offen && !neu) return;
+     if (!jetzt) { if (!neu) lade(offen); return; }                               // der erste Aufbau läuft immer zu Ende
+     if (neu && neu.p !== offen && !(vorab && vorab.p === neu.p)) { const r = neu; neu = null; weg(r); }   // unterwegs ist Neueres gekommen ; was gerade zur Entscheidung vorliegt, bleibt
+     const f = zwang ? '' : jetzt.api.frei();
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/dokumente.js b/docs/plan-1217/planspiel-direkt-1223/seite/dokumente.js
+index 061f3206da4..a3ed322ec5e 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/dokumente.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/dokumente.js
+@@ -22,7 +22,7 @@ const DOK = (() => {
+     if (l.length) setTimeout(() => toast(E(l.length === 1 ? l[0].t : l.length + ' Dokumente sind neu angekommen.'), ['dokumente', 'Ansehen']), spaeter || 0); return l.length;
+   }
+   /* In der Bühne baut sich die Seite mit jeder Lesung neu auf: gemeldet wird erst, wenn sie zu sehen ist, und nur, was die alte Seite noch nicht gesagt hat. */
+-  if (typeof BUEHNE !== 'undefined' && BUEHNE) setTimeout(() => { const A = window.PSDIREKT; if (!A) return; const alt = A.zeig; A.zeig = (v, war) => { alt(v, war); if (!v || !v.s || !Array.isArray(v.s.dokGesagt)) return; gesagt = new Set(v.s.dokGesagt); melden($('toast').hidden ? 0 : 6600); }; }, 0);
++  if (typeof BUEHNE !== 'undefined' && BUEHNE) setTimeout(() => { const A = window.PSDIREKT; if (!A) return; const alt = A.zeig; A.zeig = (v, war, teil) => { const weiter = alt(v, war, teil); if (!v || !v.s || !Array.isArray(v.s.dokGesagt)) return weiter; gesagt = new Set(v.s.dokGesagt); const sagen = () => melden($('toast').hidden ? 0 : 6600); if (!teil) return sagen(); return () => { if (weiter) weiter(); sagen(); }; }; }, 0);
+   return { karte, zeig, setzen, da: () => !!Z };
+ })();
+ { const alt = karteDing; karteDing = (d, wo) => { const h = alt(d, wo), x = DOK.karte(d), i = h.indexOf('<h4>Gehört zusammen'), j = i < 0 ? h.indexOf('<h4>Handgriffe') : i; return !x ? h : j < 0 ? h + x : h.slice(0, j) + x + h.slice(j); }; }
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/echt.js b/docs/plan-1217/planspiel-direkt-1223/seite/echt.js
+index a3076765861..e6711f755ad 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/echt.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/echt.js
+@@ -110,6 +110,7 @@ const SAMMEL = (k, n) => { const u = [...new Set(k.filter(Boolean))], ab = u.map
+ /* Eine Person steht in einem Raum nur einmal, auch wenn sie dort mehrere Schichten hat */
+ const GLEICH = new Map(); { const RGF = { x: 3, w: 2, b: 1, ok: 0, s: -1 }; for (const h in HAUS) HAUS[h].r.forEach(r => { const m = new Map(); r[3].forEach(d => { const o = OBJ[d]; if (o.a !== 'mensch' && o.a !== 'helm') return; const k = o.n; if (/^abwesend/.test(o.k) && o.z === 'ok') o.z = 's'; m.has(k) ? m.get(k).push(d) : m.set(k, [d]); }); const weg = new Set(); m.forEach(l => { if (l.length < 2) return; const o = OBJ[l[0]], z = l.map(d => OBJ[d].z).sort((a, b) => RGF[b] - RGF[a])[0], lk = [...new Set(l.flatMap(d => OBJ[d].l))], n = neu(o.a, o.n, o.u, z, { ...o, z, l: lk, k: SAMMEL(l.map(d => OBJ[d].k), l.length) }); l.forEach(d => { GLEICH.set(d, n); weg.add(d); }); r[3][r[3].indexOf(l[0])] = n; weg.delete(l[0]); }); if (weg.size) r[3] = r[3].filter(d => !weg.has(d)); }); }
+ /* Jetzt stehen alle Räume fest: der Satz jedes Gebäudes, das zählt (stau.js). zs = der gezählte Teil, danach steht, was nicht gelesen ist. */
++/*LUFT*/
+ for (const h in HAUS) if (HAUS[h].a.startsWith(ZSATZ)) { HAUS[h].zs = STAU.satz(h) || 'Heute wartet hier nichts.'; HAUS[h].a = HAUS[h].zs + HAUS[h].a.slice(ZSATZ.length); }
+ /* Vorschuss ist Lohn: Die Stadt zählt ihn nicht mit, das Modul „Anträge“ schon. Das steht da, sonst passen die beiden Zahlen nicht zusammen. */
+ for (const h of ['antraege', 'mod.antraege']) if (HAUS[h]) HAUS[h].a = `${HAUS[h].a || ''} Ohne Vorschuss: Den zeigt nur das Modul „Anträge“.`.trim();
+@@ -120,17 +121,21 @@ for (const h in HAUS) { if (/^bed\./.test(h)) HAUS[h].r[0][5] = HAUS[h].r[2][5]
+ const ZR = (r, d) => r[9] || OBJ[d].z;
+ const WOLIEGT = new Map(); for (const h in HAUS) if (!/^(g\d|bed\.|mod\.|ort\.|netz|kat)/.test(h)) HAUS[h].r.forEach((r, i) => r[3].forEach((d, k) => { if (!WOLIEGT.has(d)) WOLIEGT.set(d, [h, i, k]); })); for (const h of ['netz', 'kat', 'ort.fenster', 'ort.zeit', 'ort.umsetzung']) HAUS[h].r.forEach((r, i) => r[3].forEach((d, k) => { if (!WOLIEGT.has(d)) WOLIEGT.set(d, [h, i, k]); }));
+ GLEICH.forEach((n, d) => { if (WOLIEGT.has(n)) WOLIEGT.set(d, WOLIEGT.get(n)); });
++/*LUFT*/
+ /* ---------- Verlauf: alle Einträge mit Weg ---------- */
+ const HORT = h => /^(bs|ma)\./.test(h) ? h : HAUS[h] ? HAUS[h].o : P[h] || 'zw.tuerme';
+-const ARTF = a => /bestaetigt|abgelehnt|pendeln/.test(a) ? 'brief' : /tank|kraftstoff|anfrage|archiviert/.test(a) ? 'beleg' : /fahrzeug|uebernahme/.test(a) ? 'wagen' : /unterkunft/.test(a) ? 'schluessel' : /material/.test(a) ? 'paket' : /nachricht|notification|push/.test(a) ? 'brief' : /passwort|zugang|konto/.test(a) ? 'schluessel' : /mitarbeiter/.test(a) ? 'mensch' : /noten/.test(a) ? 'mappe' : 'blatt';
++/* 20 000 Einträge haben nur wenige Dutzend Arten: Jede Antwort wird einmal gesucht und dann gemerkt */
++const MERKE = f => { const m = new Map(); return a => { let q = m.get(a); if (q === undefined) m.set(a, q = f(a)); return q; }; };
++const ARTF = MERKE(a => /bestaetigt|abgelehnt|pendeln/.test(a) ? 'brief' : /tank|kraftstoff|anfrage|archiviert/.test(a) ? 'beleg' : /fahrzeug|uebernahme/.test(a) ? 'wagen' : /unterkunft/.test(a) ? 'schluessel' : /material/.test(a) ? 'paket' : /nachricht|notification|push/.test(a) ? 'brief' : /passwort|zugang|konto/.test(a) ? 'schluessel' : /mitarbeiter/.test(a) ? 'mensch' : /noten/.test(a) ? 'mappe' : 'blatt');
+ const ARTC = (a, t) => /abgelehnt|entfernt|fehlt/.test(a + t) ? 'rot' : /bestaetigt|angenommen|eingereicht|gemeldet|gebucht|gesetzt|freigegeben|zugewiesen/.test(a) ? 'mint' : /erinnert|geaendert|uebertragen/.test(a) ? 'gelb' : 'blau';
+ /* Ein leerer oder nicht gelesener Verlauf hat EINE Zeile, die genau das sagt (leer: 1). Sie zählt nirgends mit: Gezählt wird NE. */
+ const NE = EVT.length, FAKT = EVT.map((e, i) => { const a = RE.ar[e[6]], von = RE.hl[e[1]], nach = RE.hl[e[2]], t = evT[i]; return { i, z: t.hour + ':' + t.minute, tag: t.weekday.slice(0, 2) + ' ' + t.day + '.' + t.month + '.', l: RE.t[e[3]], wer: RE.w[e[4]] || '', von, nach, b: e[5], a, d: e[7], m: e[8], fig: ARTF(a), c: ARTC(a, RE.t[e[3]]) }; });
+ if (!NE) { EVT.push([0]); FAKT.push({ i: 0, leer: 1, z: '', tag: 'Verlauf', l: UNGELESEN.has('verlauf') ? 'Der Verlauf ist nicht gelesen.' : 'Im Verlauf steht noch kein Eintrag.', wer: '', von: 'zwilling', nach: 'zwilling', b: -1, a: '', d: -1, m: -1, fig: 'blatt', c: 'gelb' }); }
+ const zeitF = f => f.leer ? 'kein Eintrag' : f.tag + ' ' + f.z + ' Uhr';
+ const TAGL = []; FAKT.forEach(f => { const q = TAGL[TAGL.length - 1]; if (q && q.t === f.tag) q.n++; else TAGL.push({ t: f.tag, i: f.i, n: f.leer ? 0 : 1 }); });
+-const zaehl = (x) => { let n = 0; return FAKT.map(f => (x.test(f.a) ? ++n : n)); }, ZK = { zu: zaehl(/schicht_bestaetigt|woche_bestaetigt/), ab: zaehl(/schicht_abgelehnt/), pl: zaehl(/^(plan|schicht_(entfernt|zugewiesen|empfaenger)|aus_schicht|aenderung)/), be: zaehl(/tankbeleg_eingereicht|anfrage_eingereicht/) };
++const zaehl = (x) => { let n = 0; const ja = MERKE(a => x.test(a)); return FAKT.map(f => (ja(f.a) ? ++n : n)); }, ZK = { zu: zaehl(/schicht_bestaetigt|woche_bestaetigt/), ab: zaehl(/schicht_abgelehnt/), pl: zaehl(/^(plan|schicht_(entfernt|zugewiesen|empfaenger)|aus_schicht|aenderung)/), be: zaehl(/tankbeleg_eingereicht|anfrage_eingereicht/) };
+ const zugesagt = i => RE.za - RE.zs.filter(k => k > i).length; /* zugesagte Schichten der Woche nach Eintrag i */
++/*LUFT*/
+ /* ---------- Fälle: erst was passiert ist, dann jetzt, dann was noch nicht passiert ist ---------- */
+ const NAMEORT = c => c.startsWith('bs.') ? BS[+c.slice(3)].n : /^g\d$/.test(c) ? BHF[c].n : c === 'bs' ? 'Baustellen' : PN[c] || 'Der Zwilling', HVON = { el: 'einsatzleitung', mi: 'mitarbeiter', sa: 'sakra', ln: 'berichte', pm: 'projektmanager', tl: 'teamleiter', fp: 'fuhrpark', fg: 'fahrgemeinschaft', kr: 'kraftstoff', uk: 'unterkunft', ma: 'material', vw: 'verwaltung', qm: 'qm', st: 'finanzen', gf: 'chefin', rs: 'signale', ad: 'administrator', ko: 'kommunikation', zw: 'zwilling' };
+ const FOLGF = { mi: 'mensch', fp: 'wagen', fg: 'bus', uk: 'schluessel', ma: 'paket', ln: 'blatt', st: 'rechnung', sa: 'helm', el: 'blatt', gf: 'mappe', pm: 'mappe', qm: 'schild', vw: 'mappe', kr: 'beleg', ad: 'schluessel', tl: 'mappe', lo: 'blatt' };
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/teile/e1-direkt.js b/docs/plan-1217/planspiel-direkt-1223/seite/teile/e1-direkt.js
+index 9b16b4e53a2..2c732c08fc6 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/teile/e1-direkt.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/teile/e1-direkt.js
+@@ -146,8 +146,9 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
+     /* Nach der zweiten Welle vergleicht „Was sich geändert hat“ mit dem Stand VOR der Änderung ; leuchten soll nur, was jetzt neu ist (neu). */
+     alterSetzen: () => alterSetzen(), frei, arbeitet, sicht, gegen: (a, fertig) => NEUERSTAND.gegen(a, fertig), abdruck: () => { const a = abdruck(), o = WAS && !WAS.gesehen ? WAS.l : []; return VOR && K.nach(M.ng).length ? { ...leicht(VOR), offen: WAS && WAS.gesehen ? [] : VOR.offen, neu: leicht(a) } : { ...leicht(a), offen: o }; },
+     lage: (m, neues) => { const vor = K.nach(M.ng).length; LAUFT = m.laeuft ? LAUFT || Date.now() : 0; M = m; NEUES = neues; if (!window.FERTIG) return; if (window.frameElement && window.frameElement.className === '') LESUNG.nimm(M, fehlt()); if (!neues) NEUERSTAND.weg(); if (ersatz && getrennt()) alterSetzen(); zband(); if (vor !== K.nach(m.ng).length) { werte(); tafelR(); } },
+-    zeig: (v, war) => { M = BUEHNE.meta(ICH); LESUNG.nimm(M, fehlt()); let hin = ''; if (v) { hin = stelle(v); if (v.nachUpdate) { if (S.voll) wiederVoll(); hin = hin || 'Die App wurde aktualisiert. Du bist wieder dort, wo du warst.'; } if (typeof VOLL !== 'undefined' && VOLL.echt()) VOLL.war = true;   /* Escape führt auch nach dem Tausch hinaus */ kopf(); malen({ alles: true });
+-      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (!war || war.bald) WAS = seitBesuch(); /* was beim Öffnen nachkommt, ist keine Änderung */ else { const { neu: neuL, ...altL } = war, neu = schwer(neuL), alt = schwer(altL), n = abdruck(), u = vergleich(alt, n), h = neu ? vergleich(neu, n) : u; VOR = alt; WAS = { ...u, l: zusammen(u.l, alt.offen) }; if (h.hell.length || h.zahl.length) leuchten(h); } zband(); if (hin) toast(hin, null, ohneFaelle() ? 'w' : undefined); wecken(); },
++    /* teil: Die Bühne holt den zweiten Schritt (Was ist neu?) später, damit dazwischen ein Klick durchkommt */
++    zeig: (v, war, teil) => { M = BUEHNE.meta(ICH); LESUNG.nimm(M, fehlt()); let hin = ''; if (v) { hin = stelle(v); if (v.nachUpdate) { if (S.voll) wiederVoll(); hin = hin || 'Die App wurde aktualisiert. Du bist wieder dort, wo du warst.'; } if (typeof VOLL !== 'undefined' && VOLL.echt()) VOLL.war = true;   /* Escape führt auch nach dem Tausch hinaus */ kopf(); malen({ alles: true });
++      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } const weiter = () => { if (!war || war.bald) WAS = seitBesuch(); /* was beim Öffnen nachkommt, ist keine Änderung */ else { const { neu: neuL, ...altL } = war, neu = schwer(neuL), alt = schwer(altL), n = abdruck(), u = vergleich(alt, n), h = neu ? vergleich(neu, n) : u; VOR = alt; WAS = { ...u, l: zusammen(u.l, alt.offen) }; if (h.hell.length || h.zahl.length) leuchten(h); } zband(); if (hin) toast(hin, null, ohneFaelle() ? 'w' : undefined); wecken(); }; if (teil) return weiter; weiter(); },
+     fokus: q => { const x = q && document.querySelector(q); if (x) x.focus({ preventScroll: true }); },
+     gescheitert: g => { FEHL = g; zband(); }, nachricht: d => {
+       if (d.art === 'autopilot' && typeof AUTO !== 'undefined' && AUTO.lesung) { if (d.lesung) ersatz = false; AUTO.fragen = () => { BUEHNE.anApp({ art: 'lesen' }); }; if (d.mensch) AUTO.mensch(d.mensch); if (d.lesung) AUTO.lesung(d.lesung); return; }
