@@ -90,7 +90,7 @@ describe("« + Woche » et « Woche kopieren » montrent la semaine créée", ()
     const st = { data: { weeks, stammdaten: {} }, wi }; const verankerRef = { current: weeks };
     const setWi = (x) => { st.wi = typeof x === "function" ? x(st.wi) : x; };
     const umfeld = { setData: (f) => { st.data = f(st.data); }, setWi, verankerRef, frisch: { current: { weeks } }, jahrFrei: { current: montag }, kastenKarte: () => ({}), JAHR_MIN: 2000, JAHR_MAX: 2099,
-      weekTagFor: () => tag, normSd: (x) => x, persistAll: async () => {}, toast: () => {}, tt: (x) => x };
+      weekTagFor: () => tag, normSd: (x) => x, persistAll: async () => {}, toast: () => {}, tt: (x) => x, wocheNichtGelesen: () => false, WOCHE_NICHT_GELADEN_TEXT: "" };
     const koerper = stueck("const addWeek=(mondayStr)=>{", 'return created?"ok":"existiert";};');
     new Function(...Object.keys(umfeld), `${koerper} return addWeek(${JSON.stringify(montag)});`)(...Object.values(umfeld));
     const effekt = stueck("const nach=(data&&data.weeks)||null;const vor=verankerRef.current;", "setWi(i=>wocheNeuVerankern(vor,nach,i));");
