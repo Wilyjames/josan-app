@@ -28,10 +28,14 @@ function auskunft(l) {
     auch: l.map((o) => o.id), mitglieder: arten.map(([name, z, id]) => [name, z === 1 ? '1 Meldung' : `${z} Meldungen`, null, id]) }
 }
 
+/** Was der Server heute geschlossen hat, weil der Fall gelöst ist : eine Zeile, zugeklappt ; geöffnet jede Meldung mit Uhrzeit und Grund. Zählt nicht als Auskunft. */
+const vonSelbst = (l) => ({ ...l[0], name: l.length === 1 ? '1 Meldung hat sich heute von selbst erledigt' : `${l.length} Meldungen haben sich heute von selbst erledigt`, titel: null, unter: null, zustand: 'ok', grund: 'Der Fall ist gelöst. Niemand muss etwas tun.', verantwortlich: null, frist: null, links: [], bedingungen: [], gesten: [], fuenf: null,
+  auch: l.map((o) => o.id), mitglieder: l.map((o) => [o.name, o.grund, null, o.id]) })
+
 /** @returns die Objekte des Hauses ; gleiche Ursache in derselben Stufe zu einer Zeile mit `auch: [id]` und `mitglieder: [[Name, Grund, Frist, Kennung]]` */
 export function buendeln(objekte, haus) {
   const A = ART[haus] || ART.signale, alle = L(objekte)   // dieselbe Meldung steht auch bei der Geschäftsführung, beim Administrator, beim Teamleiter : auch dort eine Zeile
-  const wissen = haus === 'signale' ? alle.filter((o) => o.stufe === 'auskunft') : [], je = new Map()
+  const abseits = haus === 'signale' ? alle.filter((o) => o.stufe === 'auskunft') : [], wissen = abseits.filter((o) => o.zustand !== 'ok'), selbst = abseits.filter((o) => o.zustand === 'ok'), je = new Map()
   for (const o of alle) if (haus !== 'signale' || o.stufe !== 'auskunft') { const k = A.von(o) ? [o.stufe, o.zustand, A.ursache(o), geste(o)].join('||') : `id:${o.id}`; if (!je.has(k)) je.set(k, []); je.get(k).push(o) }
   return [...[...je.values()].map((l) => {
     if (l.length === 1) return mitFristGrund(l[0])
@@ -39,5 +43,5 @@ export function buendeln(objekte, haus) {
     for (const x of l) for (const b of L(x.bedingungen)) { const alt = bed.get(b.id); if (!alt || RANG[b.zustand] < RANG[alt.zustand]) bed.set(b.id, b) }
     return mitFristGrund({ ...o, name: A.name(l.length, l), titel: null, unter: null, grund: A.grund(l), verantwortlich: wer.length > 1 ? `${wer.slice(0, 2).join(', ')}${wer.length > 2 ? ` und ${wer.length - 2} weitere` : ''}` : wer[0] || null, frist: fristen[0] || null,
       links: [...new Set(l.flatMap((x) => L(x.links)))], bedingungen: [...bed.values()], fuenf: { ...(o.fuenf || {}), getan: null, beweise: null }, auch: l.map((x) => x.id), mitglieder: l.map((x) => [...A.zeile(x), x.frist || null, x.id]) })
-  }), ...(wissen.length ? [auskunft(wissen)] : [])]
+  }), ...(wissen.length ? [auskunft(wissen)] : []), ...(selbst.length ? [vonSelbst(selbst)] : [])]
 }

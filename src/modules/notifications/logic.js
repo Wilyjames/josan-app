@@ -14,6 +14,7 @@
 import { tt } from "../../i18n.js";
 import { DISPO_ALLOW, ansichtenVon, startAnsicht } from "../../lib/roles.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
+import { einNameAn, glockeOffen } from "../signale1216/einName1223.js";   // clé signale:ein_name_1223
 import { stichtagAccuseKnopfAn } from "./stichtag.js";   // P100 b3-2 : l'accusé fabriqué par le compteur du 01.11
 import { schichtZiele } from "./schichtGruppe.js";   // K11 ziel partiel (22.11) : les Schichten que l'hôte recevra, une par une
 import { schalterAn } from "../../data/backendFlag.js";   // P100 m-S3b : l'interrupteur glocke:erinnerung_homonym_refus ; et ⑥ sim5-postfach (41) : l'interrupteur du repli sous nurAnsicht (POSTFACH_OHNE_ZIEL_SCHALTER, plus bas)
@@ -227,7 +228,7 @@ export function sicheresZiel(n, who) {
  *  wichtig tant que non lue. Les 'info' ne bloquent jamais. */
 export function istOffen(n) {
   if (!n) return false;
-  const p = prioNorm(n.prioritaet); // n°344 : `hoch` est entendu comme `wichtig`
+  const p = prioNorm(n.prioritaet); if (einNameAn()) return glockeOffen(n, p); // n°344 : `hoch` est entendu comme `wichtig` · clé signale:ein_name_1223 : réglé = réglé dans les données
   if (p === "kritisch") return !n.bestaetigt_am;
   if (p === "wichtig") return !n.gelesen_am;
   return false;

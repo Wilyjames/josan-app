@@ -34,6 +34,22 @@ describe("la cloche et la maison comptent pareil", () => {
       { id: "hinweis:0_0", typ: "baustellen_hinweis", titel: "Baustellen-Hinweis", created_at: null, ziel: { view: "plan" } }, { id: "x", typ: "sonstiges_neu", titel: "Lohn geändert", created_at: null }] } });
     expect(m.objekte.map((o) => [o.id, o.name, o.stufe])).toEqual([["signal:hinweis:0_0", "Baustellen-Hinweis", "ohne_frist"]]);
   });
+  it("la Schicht est passée, ou le serveur a fermé : jamais « überfällig » ; la trace dit l'heure et la raison", () => {
+    const alt = "2026-12-01T08:00:00Z", z = "2026-12-23T13:27:00Z", ziel = (tag) => ({ weekTag: "21.12-27.12.26", block: 0, tag });
+    const m = modell({ profil: "chefin", heute: "2026-12-23", rechte: ["plan"], gelesen: { meldungen: [M("s1", "schicht_zuweisung", alt, { prioritaet: "wichtig", ziel: ziel(1) }), M("s2", "schicht_zuweisung", alt, { prioritaet: "wichtig", ziel: ziel(3) })],
+      selbstErledigt: [M("e1", "nachweis_eingereicht", alt, { zurueckgezogen_am: z, daten: { zurueck_grund: "erledigt" } }), M("e2", "antrag_neu", alt, { zurueckgezogen_am: z, daten: { zurueck_grund: "info_abgelegt" } })] } });
+    expect(m.objekte.map((o) => [o.id, o.stufe, o.zustand]).sort()).toEqual([["signal:e1", "auskunft", "ok"], ["signal:s2", "heute", "offen"]]);
+    expect(m.objekte.find((o) => o.id === "signal:e1").grund).toBe("Erledigt, von selbst, um 14:27 Uhr, weil der Nachweis in der Akte liegt");
+  });
+  it("lire n'est pas régler : une Störung lue reste, une « info » lue est finie, l'accusé pour « kritisch » ; une info ne bloque jamais ; priorité inconnue : rien n'est caché", () => {
+    const alt = "2026-12-01T08:00:00Z", x = "2026-12-02T08:00:00Z";
+    const m = modell({ profil: "chefin", heute: "2026-12-23", rechte: ["plan"], gelesen: { meldungen: [
+      M("w1", "ln_fehlt", alt, { prioritaet: "wichtig", gelesen_am: x }), M("i1", "tausch_offen", alt, { prioritaet: "info", gelesen_am: x }),
+      M("k1", "fz_panne", alt, { prioritaet: "kritisch", gelesen_am: x }), M("i2", "ln_fehlt", alt, { prioritaet: "info" }),
+      M("w2", "tausch_offen", alt, { prioritaet: "wichtig" }), M("o1", "ist_abweichung", alt, { gelesen_am: x })] } });
+    const nach = Object.fromEntries(m.objekte.map((o) => [o.id, o.zustand]));
+    expect(nach).toEqual({ "signal:w1": "blockiert", "signal:k1": "blockiert", "signal:i2": "offen", "signal:w2": "blockiert", "signal:o1": "blockiert" });
+  });
 });
 
 describe("chaque Meldung a un nom, jamais un code (C2-STUFE4, 23.12)", () => {

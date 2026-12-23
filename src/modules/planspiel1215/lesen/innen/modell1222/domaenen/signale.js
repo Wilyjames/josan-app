@@ -6,7 +6,7 @@ import { signalVon, neuVon, BUERO } from "../../../../../signale1216/signalPlan.
 import { WEITERE, VIEW_GESTE, familienName, einordnung, PLAN_KLASSE } from "../../../../../signale1216/signalStandard.js";
 import { EINFACH as NAME } from "../../../../../signale1216/signalName.js";
 import { istPaie } from "../../signale.js";
-import { isoDay, montagVonWeekTag } from "../../../../../../lib/dates.js";
+import { erledigt, nurInfo, einsatzTag, vonSelbstSatz } from "../../../../../signale1216/signalErledigt.js"; export { erledigt, einsatzTag };
 import { txt, liste, istObj, isoTag, deDatum, tageBis, tagPlus, kontext, objekt, bedingung, modellBauen } from "./_w3.js";
 
 /** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
@@ -45,6 +45,8 @@ export function freieMeldung(m) {
   const heikel = /unfall|mediz|krank/i.test(`${t} ${titel}`), titelOk = titel && !heikel && !/^[a-z0-9]+(_[a-z0-9]+)+$/.test(titel);
   return { typ: `frei:${t}`, name: W ? W.name : titelOk ? titel : heikel ? "Meldung" : familienName(t), an: [], view: W ? W.view : "", haus: W ? W.haus : null };
 }
+/** TÜV et ADAC : le véhicule que la Meldung nomme en tête de son texte (« WI-AB 123 — TÜV läuft ab … ») ; rien d'autre n'en est lu. */
+const fahrzeugWort = (m) => { if (!/^(fz_tuev|fahrzeug_tuev|fz_adac)$/.test(txt(m.typ))) return ""; const t = txt(m.text).split(" — "); return t.length > 1 && t[0].length <= 40 ? t[0] : ""; };
 const wochentag = (iso) => new Date(`${iso}T12:00:00Z`).getUTCDay();
 /** Le jour dû : n jours ouvrés (la règle du moteur : lundi à vendredi, sans les jours fériés passés par l'hôte) après l'arrivée, ou les
  *  heures du délai ; null sans délai. */
@@ -57,11 +59,6 @@ export function faelligAm(erstellt, frist, feiertage = null) {
   let t = start, n = frist.wt;
   while (n > 0) { t = tagPlus(t, 1); if (wochentag(t) !== 0 && wochentag(t) !== 6 && !frei.includes(t)) n -= 1; }
   return t;
-}
-/** Le jour de la Schicht dont parle la Meldung (semaine « 23.11-29.11.26 » et jour 0 à 6 de son adresse) ; sans le jour, la fin de la semaine ; null si elle n'en dit rien. */
-export function einsatzTag(z) {
-  const w = [z.weekTag, z.tag].find((x) => typeof x === "string" && /^\d/.test(x) && x.includes("-")), mo = w ? isoDay(montagVonWeekTag(w)) : isoTag(z.montag), nr = typeof z.tag === "number" ? z.tag : typeof z.d === "number" ? z.d : null;
-  return mo ? tagPlus(mo, nr != null && nr >= 0 && nr <= 6 ? nr : 6) : isoTag(z.datum) || null;
 }
 /** Le jour dû d'une Meldung selon le délai de signalStandard.js ; ce que son adresse ne dit pas se compte depuis son arrivée. */
 export function faelligNach(m, mass, feiertage = null) {
@@ -82,30 +79,30 @@ export function modell(ein = {}) {
   const gruppen = new Map();
   const abw = { offen: { ids: [], erste: null, faellig: null }, auskunft: { ids: [], erste: null, faellig: null } };
   for (const m of liste(M)) {
-    if (!txt(m.id) || m.bestaetigt_am) continue;
+    if (!txt(m.id) || erledigt(m, { tag: k.tag })) continue;   // une seule règle, signalErledigt.js : lire n'est pas régler
     const s = planTyp(m.typ) || freieMeldung(m);
     if (!s) continue;
-    const E = einordnung(txt(m.typ), /^frei:/.test(s.typ) ? null : s, k.q.signalFristen), { auskunft } = E;
-    if (ABWESEND.test(s.typ) || ABWESEND.test(txt(m.typ))) { const a = abw[auskunft ? "auskunft" : "offen"], d = isoTag(m.created_at), f = faelligNach(m, E.mass, k.q.feiertage); a.ids.push(`signal:${txt(m.id)}`); if (d && (!a.erste || d < a.erste)) a.erste = d; if (f && (!a.faellig || f < a.faellig)) a.faellig = f; continue; }
+    const E = einordnung(txt(m.typ), /^frei:/.test(s.typ) ? null : s, k.q.signalFristen), { auskunft } = E, info = nurInfo(m), mass = info ? null : E.mass;
+    if (ABWESEND.test(s.typ) || ABWESEND.test(txt(m.typ))) { const a = abw[auskunft ? "auskunft" : "offen"], d = isoTag(m.created_at), f = faelligNach(m, mass, k.q.feiertage); a.ids.push(`signal:${txt(m.id)}`); if (d && (!a.erste || d < a.erste)) a.erste = d; if (f && (!a.faellig || f < a.faellig)) a.faellig = f; continue; }
     const z = istObj(m.ziel) ? m.ziel : {}, o = istObj(z.objekt) ? z.objekt : z, bauName = txt(z.baustelleKey) || (txt(o.art) === "baustelle" ? txt(o.id) : "");
     const maId = txt(z.maId) || (txt(o.art) === "person" ? txt(o.id) : "") || (/^ma:(.+)$/.exec(txt(m.an)) || [])[1] || "";
     // la même alarme sur la même chose ne fait qu'un objet : c'est la plus ancienne qui fixe l'échéance
-    const key = `${s.typ}|${bauName}|${maId}|${txt(z.wi)}|${bauName || maId ? "" : txt(m.id)}`, faellig = faelligNach(m, E.mass, k.q.feiertage);
+    const key = `${s.typ}|${bauName}|${maId}|${txt(z.wi)}|${bauName || maId ? "" : txt(m.id)}`, faellig = faelligNach(m, mass, k.q.feiertage);
     const g = gruppen.get(key);
-    if (!g) gruppen.set(key, { m, s, E, auskunft, bauName, maId, faellig, ids: [txt(m.id)], n: 1, neu: m.gelesen_am ? 0 : 1, view: txt(z.view) || txt(s.view) });
-    else { g.ids.push(txt(m.id)); g.n += 1; if (!m.gelesen_am) g.neu += 1; if (txt(m.created_at) < txt(g.m.created_at)) g.m = m; if (faellig && (!g.faellig || faellig < g.faellig)) g.faellig = faellig; }
+    if (!g) gruppen.set(key, { m, s, E, info, auskunft, bauName, maId, faellig, ids: [txt(m.id)], n: 1, neu: m.gelesen_am ? 0 : 1, view: txt(z.view) || txt(s.view) });
+    else { g.ids.push(txt(m.id)); g.n += 1; if (!m.gelesen_am) g.neu += 1; g.info = g.info && info; if (txt(m.created_at) < txt(g.m.created_at)) { g.m = m; g.s = s; g.E = E; } if (faellig && (!g.faellig || faellig < g.faellig)) g.faellig = faellig; }
   }
-  const objekte = [...gruppen.values()].map(({ m, s, E, auskunft, bauName, maId, faellig, ids, n, neu, view }) => {
+  const objekte = [...gruppen.values()].map(({ m, s, E, info, auskunft, bauName, maId, faellig, ids, n, neu, view }) => {
     const rest = tageBis(k.tag, faellig), stufe = auskunft ? "auskunft" : stufeVon(rest);
     const wer = maId ? k.wer(maId) : null, idx = bauName ? k.bau(bauName) || (liste(k.q.baustellen).some((b) => txt(b && b.id) === bauName) ? `baustelle:${bauName}` : null) : null;
     const ort = idx ? txt((liste(k.q.baustellen).find((b) => `baustelle:${txt(b && b.id)}` === idx) || {}).name) : "", an = /^dispo:(.+)$/.exec(txt(m.an));
     const wem = (an && PROFIL_WORT[an[1]]) || PROFIL_WORT[liste(s.an).find((p) => BUERO.includes(p))] || (maId ? wer || "Mitarbeiter" : HAUS_WEM[s.haus] || "wer die Meldung bekommen hat"), seit = tageBis(m.created_at, k.tag);
     return { auch: ids.map((x) => `signal:${x}`), ...objekt({
-      id: `signal:${txt(m.id)}`, art: "signal", name: [NAME[s.typ] || txt(s.name), ort || wer].filter(Boolean).join(" – "), stufe, zustand: auskunft ? "ohne" : stufe === "ueberfaellig" ? "blockiert" : "offen",
+      id: `signal:${txt(m.id)}`, art: "signal", name: [NAME[s.typ] || txt(s.name), ort || wer || fahrzeugWort(m)].filter(Boolean).join(" – "), stufe, zustand: auskunft ? "ohne" : stufe === "ueberfaellig" ? "blockiert" : "offen",
       grund: [auskunft ? NUR_WISSEN : stufe === "ueberfaellig" ? spaetWort(rest) : stufe === "heute" ? `Heute fällig${E.mass.uhr ? ` bis ${E.mass.uhr}:00 Uhr` : E.klasse === "sofort" ? ", sofort" : ""}` : seit > 0 ? `Offen seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}` : isoTag(m.created_at) ? "Heute eingegangen" : "Ohne Datum", n > 1 && `${n} Meldungen dazu`],
       verantwortlich: wem, frist: faellig, links: [idx, wer && `mitarbeiter:${maId}`],
       bedingungen: [bedingung("gelesen", "Gelesen", neu === 0), !auskunft && bedingung("erledigt", "Erledigt", stufe === "ueberfaellig" ? "blockiert" : false)],
-      fuenf: { geplant: auskunft ? null : E.wort ? [`Zu erledigen ${E.wort}${E.standard ? " (Standard)" : ""}`, E.grund.replace(/\.$/, "")] : fristWort(E.mass) && `Zu erledigen ${fristWort(E.mass)}`, getan: [deDatum(m.created_at) && `Gemeldet am ${deDatum(m.created_at)}`, neu === 0 && "gelesen"], fehlt: auskunft ? "Nichts" : "Bearbeitung" },
+      fuenf: { geplant: auskunft ? null : info ? "Zu lesen, ohne Frist" : E.wort ? [`Zu erledigen ${E.wort}${E.standard ? " (Standard)" : ""}`, E.grund.replace(/\.$/, "")] : fristWort(E.mass) && `Zu erledigen ${fristWort(E.mass)}`, getan: [deDatum(m.created_at) && `Gemeldet am ${deDatum(m.created_at)}`, neu === 0 && "gelesen"], fehlt: auskunft ? "Nichts" : "Bearbeitung" },
       gesten: [view && k.geste("oeffnen", VIEW_GESTE[view] || "An der Stelle öffnen", view)],
     }) };
   });
@@ -116,6 +113,13 @@ export function modell(ein = {}) {
       grund: wissen ? [NUR_WISSEN, n > 1 && `${n} Meldungen dazu`] : [stufe === "ueberfaellig" && spaetWort(rest), stufe === "heute" && "Heute fällig", warten], verantwortlich: "Einsatzleitung", frist: wissen ? null : a.faellig,
       fuenf: { getan: a.erste ? `Älteste Meldung vom ${deDatum(a.erste)}` : null, fehlt: wissen ? "Nichts" : "Bearbeitung" }, gesten: [k.geste("abwesenheit", "Abwesenheiten öffnen", "abwesenheiten")],
     }) });
+  }
+  // ce que le serveur a fermé aujourd'hui parce que l'affaire est réglée : la trace, à côté du chemin, avec l'heure et la raison
+  for (const m of liste(k.q.selbstErledigt)) {
+    const satz = vonSelbstSatz(m), s = satz && (planTyp(m.typ) || freieMeldung(m));
+    if (!s || !txt(m.id)) continue;
+    objekte.push(objekt({ id: `signal:${txt(m.id)}`, art: "signal", name: ABWESEND.test(txt(m.typ)) ? "Abwesenheit" : [NAME[s.typ] || txt(s.name), fahrzeugWort(m)].filter(Boolean).join(" – "), stufe: "auskunft", zustand: "ok", grund: [satz], verantwortlich: null, frist: null,
+      fuenf: { getan: [deDatum(m.created_at) && `Gemeldet am ${deDatum(m.created_at)}`, satz], fehlt: "Nichts" }, gesten: [] }));
   }
   return modellBauen(k, { frage: "Was braucht heute eine Hand?", stufen: STUFEN, leer: "signale", ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

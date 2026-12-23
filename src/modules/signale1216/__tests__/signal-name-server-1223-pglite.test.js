@@ -36,6 +36,8 @@ describe("20261223147300 Sammelmeldung", () => {
   });
   it("personne ne lit la liste ni ne lance l'envoi depuis l'app ; l'inverse rend le corps d'avant, la reprise le nouveau", async () => {
     for (const f of ["signal_namen_1223()", "signale_v2_digest_zustellen()"]) for (const r of ["anon", "authenticated"]) expect((await q(`select has_function_privilege('${r}', 'public.${f}', 'execute') x`))[0].x).toBe(false);
+    await W.exec("create or replace function cron.unschedule(job_name text) returns boolean language sql as $f$ with d as (delete from cron.job where jobname = job_name returning 1) select exists (select 1 from d) $f$");
+    await W.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261223147400_signale_erledigt_1223_inverse.sql", "utf8")));   // 147400, posée après, part d'abord
     const neu = await def(); await W.exec(__anwenden(() => fs.readFileSync(R, "utf8"))); const alt = await def();
     expect(alt).toMatch(/string_agg\(k \|\| ' × ' \|\| t, ', ' order by t\)/); expect((await q("select 1 from pg_proc where proname = 'signal_namen_1223'")).length).toBe(0);
     await W.exec(__anwenden(() => fs.readFileSync(M, "utf8"))); expect(await def()).toBe(neu); await W.exec(__anwenden(() => fs.readFileSync(M, "utf8"))); expect(await def()).toBe(neu);

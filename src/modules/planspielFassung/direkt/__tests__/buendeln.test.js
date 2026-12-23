@@ -32,6 +32,13 @@ describe('buendeln', () => {
     const a = b.find((x) => x.stufe === 'auskunft'); expect(a).toMatchObject({ name: '600 Auskünfte', zustand: 'ohne', frist: null }); expect(a.mitglieder.map((x) => x.slice(0, 2))).toEqual([['Tankfreigabe erteilt', '599 Meldungen'], ['Rechte geändert', '1 Meldung']])
     expect(a.auch).toHaveLength(8); expect(ding(a, 'signale', (x) => x).m).toHaveLength(2)
   })
+  it('was der Server geschlossen hat, steht in einer eigenen Zeile, nicht bei den Auskünften; TÜV nennt sein Fahrzeug', () => {
+    const selbstErledigt = ['a', 'b'].map((id) => meldung('e' + id, 'schicht_zuweisung', '2026-12-20', { zurueckgezogen_am: '2027-01-05T08:27:00Z', daten: { zurueck_grund: 'vorbei', zurueck_weil: 'die Schicht vorbei ist' } }))
+    const M = [meldung('k', 'kraftstoff_freigabe', '2027-01-04'), meldung('t', 'fz_tuev', '2027-01-04', { text: 'WI-BN 123 — TÜV läuft ab (01.02.2027).' })]
+    const o = signale({ gelesen: { meldungen: M, selbstErledigt, baustellen: [], mitarbeiter: [] }, heute: '2027-01-05', profil: 'chefin', rechte: ['antr'] }).objekte, b = buendeln(o, 'signale')
+    expect(b.map((x) => x.name)).toEqual(expect.arrayContaining(['1 Auskunft', '2 Meldungen haben sich heute von selbst erledigt', 'TÜV wird fällig – WI-BN 123'])); expect(b).toHaveLength(3)
+    expect(b.find((x) => x.zustand === 'ok').mitglieder[0].slice(1, 2)).toEqual(['Erledigt, von selbst, um 09:27 Uhr, weil die Schicht vorbei ist'])
+  })
   it('auch bei der Geschäftsführung ist dieselbe Meldung eine Zeile', () => {
     const M = Array.from({ length: 40 }, (_, i) => meldung('s' + i, 'antrag_neu', '2026-12-30', { ziel: { view: 'antr', maId: 'm' + i } }))
     const o = chefin({ gelesen: { meldungen: M, baustellen: [], mitarbeiter: [] }, heute: '2027-01-05', profil: 'chefin', rechte: ['antr'] }).objekte, b = buendeln(o, 'chefin')
