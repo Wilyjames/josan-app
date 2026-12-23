@@ -34,11 +34,11 @@ describe("la même liste que la ville", () => {
     for (const t of q.teile) { const s = html.split(`qm.teil.${t.teil}`)[1].split("qm.teil.")[0], ids = [...s.matchAll(/data-eintrag="([^"]+)"/g)].map((m) => m[1]); expect(ids).toEqual(t.faelle.slice(0, ids.length).map((x) => x.id)); if (t.zahl) expect(s).toContain(`<small>${t.zahl} F`); else expect(s).toContain(t.leer); }
     expect(html).toContain("Alle zeigen");
   });
-  it("premier écran court : la première partie qui a des cas est ouverte, les autres fermées, chacune avec son nombre", () => {
-    const zu = html.split("<details").slice(1); expect(zu.length).toBe(q.teile.length - 1); expect(html).not.toMatch(/<details[^>]* open/);
-    expect(html.split("<details")[0]).toContain("qm.teil.1"); for (const x of zu) expect(x).toMatch(/<summary><span>[^<]+<\/span><small>(\d+ F|nichts offen)/);
+  it("carte ouverte : la première partie qui a des cas est ouverte, les autres fermées, chacune avec son nombre", () => {
+    const innen = (x) => x.slice(x.indexOf("gu-innen")).split("<details"), zu = innen(html).slice(1); expect(zu.length).toBe(q.teile.length - 1); expect(html).not.toMatch(/<details[^>]* open/);
+    expect(innen(html)[0]).toContain("qm.teil.1"); for (const x of zu) expect(x).toMatch(/<summary><span>[^<]+<\/span><small>(\d+ F|nichts offen)/);
     const ohne = renderToStaticMarkup(h(QmTafelSicht, { leitwerk: qmLeitwerk(VIEL.slice(1), { heute: HEUTE, abweichungen: [] }), heute: HEUTE, oeffnen: () => "" }));
-    expect(ohne.split("<details")[0]).toContain("qm.teil.2"); expect([...ohne.split("<details")[0].matchAll(/data-eintrag/g)].length).toBe(5);
+    expect(innen(ohne)[0]).toContain("qm.teil.2"); expect([...innen(ohne)[0].matchAll(/data-eintrag/g)].length).toBe(5);
   });
   it("pas lu n'est pas « nichts »", () => {
     const o = (laedt) => renderToStaticMarkup(h(QmTafelSicht, { leitwerk: qmLeitwerk(null, { heute: HEUTE }), heute: HEUTE, laedt, oeffnen: () => "" }));
@@ -84,20 +84,21 @@ describe("le nom d'un document médical ne sort pas chez le QM (ABNAHME-2)", () 
 });
 
 it("la feuille « nachfassen » vit dans .zn : elle y prend son fond et ses couleurs", () => {
-  const t = renderToStaticMarkup(h(QmTafelSicht, { leitwerk: qmLeitwerk(DATEI, { heute: HEUTE, abweichungen: [] }), heute: HEUTE, blatt: h("i", null, "BLATT"), oeffnen: () => "" })); expect(t).toMatch(/^<section class="zn"[^]*BLATT<\/i><\/section>$/);
+  const t = renderToStaticMarkup(h(QmTafelSicht, { leitwerk: qmLeitwerk(DATEI, { heute: HEUTE, abweichungen: [] }), heute: HEUTE, blatt: h("i", null, "BLATT"), oeffnen: () => "" })); expect(t).toMatch(/<section class="zn"[^]*BLATT<\/i><\/section><\/div><\/details>$/);
 });
 
 describe("la QM-Übersicht", () => {
   const ue = () => mit(h(QmUebersicht, { welt: NK, profil: "qm" }));
-  it("livrée AUS ; AN : la question en haut, les phases et les espaces dessous, fermés", () => {
-    _readFromFuerBank(AN); expect(qmInfoAn()).toBe(false); expect(ue()).not.toContain("qm.tafel"); expect(ue()).not.toContain("qm.weitere");
-    _readFromFuerBank({ ...AN, [QM_INFO_SCHALTER]: "an" }); const t = ue(); expect(t.indexOf("qm.tafel")).toBeGreaterThan(0); expect(t.indexOf("qm.tafel")).toBeLessThan(t.indexOf("qm.weitere")); expect(t).toMatch(/<details class="qmu-rest" data-anker="qm.weitere">/); expect(t).toContain("qm.phasen"); expect(t).not.toContain("qm.summe");
+  // Ordre du Chef, 23.12, 23:05 : la carte de la clé est tout en bas, fermée sur une ligne ; le reste de la page ne bouge pas.
+  const KARTE = /<details class="gu" data-anker="qm\.ganz-unten">[^]*<\/details>(?=<\/div>$)/;
+  it("livrée AUS ; AN : la même page au signe près, et la question tout en bas, fermée", () => {
+    _readFromFuerBank(AN); expect(qmInfoAn()).toBe(false); const heute = ue(); expect(heute).not.toContain("qm.tafel"); expect(heute).toContain("qm.summe");
+    _readFromFuerBank({ ...AN, [QM_INFO_SCHALTER]: "an" }); const t = ue(); expect(t).toMatch(KARTE); expect(t).toContain("qm.tafel"); expect(t.replace(KARTE, "")).toBe(heute);
+    expect(t).toMatch(/<summary class="gu-kopf"><b>Läuft alles so, wie es soll\?<\/b><span>[^<]+<\/span><\/summary>/);
   });
-  it("sous la réponse tout est fermé : demandes des autres avec leur nombre, Kennzahlen ; sans la clé, ouvert comme aujourd'hui", () => {
-    const an = [{ id: "a1", maName: "Falk Demowski", status: "offen", createdAt: "2026-12-22T09:00:00Z" }], schirm = (x) => mit(h(QmUebersicht, { welt: NK, profil: "qm", parcours: true, antraege: [], ...x }));
-    _readFromFuerBank({ ...AN, [QM_INFO_SCHALTER]: "an" }); const t = schirm({ anfragen: an }); for (const x of ["qm.weitere", "qm.antraege", "qm.kennzahlen-zu"]) expect(t).toContain(`<details class="qmu-rest" data-anker="${x}">`);
-    expect(t).toMatch(/Anträge, die andere entscheiden: 1 offen/); expect(schirm({ anfragen: null })).toMatch(/entscheiden: wird gelesen/); expect(t.match(/data-anker="qm.nachfassen"/g).length).toBe(1);
-    _readFromFuerBank(AN); expect(schirm({ anfragen: an })).not.toMatch(/qm.antraege|qm.kennzahlen-zu/);
+  it("les demandes des autres et les Kennzahlen restent ouvertes, comme aujourd'hui", () => {
+    const an = [{ id: "a1", maName: "Falk Demowski", status: "offen", createdAt: "2026-12-22T09:00:00Z" }], schirm = (x) => mit(h(QmUebersicht, { welt: NK, profil: "qm", parcours: true, antraege: [], anfragen: an, ...x }));
+    _readFromFuerBank(AN); const heute = schirm(); _readFromFuerBank({ ...AN, [QM_INFO_SCHALTER]: "an" }); expect(schirm().replace(KARTE, "")).toBe(heute); expect(heute.match(/data-anker="qm.nachfassen"/g).length).toBe(1);
   });
   it("ce qui vient d'être mesuré est déjà là, et jamais deux fois", () => {
     _readFromFuerBank(AN); const raum = () => qmLage(NK, { profil: "qm" }).raeume.find((r) => r.code === "abweichungen").offen;
@@ -147,8 +148,7 @@ describe("« Bei … nachfassen »", () => {
   it("la feuille demande un Ja et dit le dernier rappel", () => { const b = nachfassBlatt(fall, "2026-12-22T13:05:00Z"); expect(b).toMatchObject({ was: "Bei Verwaltung nachfassen?", geste: "Jetzt erinnern" }); expect(b.warumDu).toContain("Zuletzt erinnert am 22.12.2026, 14:05 Uhr."); expect(nachfassBlatt(fall, "").warumDu).not.toContain("Zuletzt"); });
 });
 
-it("aucune bande « ruhig » d'un autre calcul au-dessus de la réponse ; sans la clé, la bande d'aujourd'hui", () => {
+it("la bande du Zwilling reste celle d'aujourd'hui, avec ou sans la clé", () => {
   const b = () => mit(h(ZwillingModulBand, { view: "qmcockpit", drole: "qm", an: true }));
-  _readFromFuerBank({}); expect(b()).not.toBe(""); _readFromFuerBank({ [QM_INFO_SCHALTER]: "an" }); expect(b()).toBe("");
-  expect(mit(h(ZwillingModulBand, { view: "durchfuehrung", drole: "qm", an: true }))).not.toBe("");
+  _readFromFuerBank({}); const heute = b(); expect(heute).not.toBe(""); _readFromFuerBank({ [QM_INFO_SCHALTER]: "an" }); expect(b()).toBe(heute);
 });
