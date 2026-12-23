@@ -5,7 +5,7 @@ import path from "node:path";
 const { bankStarten } = await import(process.cwd() + "/scripts/planspiel-abnahme-1222/bank.mjs"), drole = process.env.PROFIL || "chefin"; let rot = 0;
 const bank = await bankStarten({ karte: process.env.KARTE, an: [], dist: path.resolve(process.argv[2]) });
 for (const [weg, soll] of [["zeit", 31000], ["netz", 5000], ["klick", 5000]]) {
-  const s = await bank.sitzung({ drole, breite: 1440 }), p = s.page || s.p; await s.ruhig(10000);
+  const s = await bank.sitzung({ drole, breite: 1440, planspiel: false }), p = s.page || s.p; await s.ruhig(10000);
   let zu = true, karte = null, ab = 0;
   await s.ctx.route((u) => u.host === "bank.supabase.co" && (/\/app_config$/.test(u.pathname) || (weg === "klick" && /\/rest\/v1\//.test(u.pathname))), async (r) => {
     if (zu && r.request().method() !== "OPTIONS") { if (/app_config/.test(r.request().url())) ab += 1; return r.fulfill({ status: 503, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: '{"message":"Störung (Probe)"}' }); }
