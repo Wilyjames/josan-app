@@ -1,6 +1,6 @@
 # A2-TERRAIN : Durchführung, Zeiten, Tagesbericht, Checkliste, QM, Arbeitsunfall (23.12.2026)
 
-**21 défauts trouvés chez moi, 17 corrigés en 4 lots, 4 restants. 11 signalés à d'autres. Le bloc n'est pas fini : la liste « Pas encore regardé » est en bas.**
+**21 défauts trouvés chez moi, 17 corrigés en 4 lots, 4 restants. 9 signalés à d’autres. Le bloc n'est pas fini : la liste « Pas encore regardé » est en bas.**
 
 Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clés de la production), base 3ad4ba9ac80. « Rouge avant » = le test échoue sur cette base et passe sur `c4/app-a2-terrain-1223`. Images : `compte4/captures/a2/`. Aucun calcul de paie touché.
 
