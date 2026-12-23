@@ -146,11 +146,14 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   };
   const roh = K.optionen.length ? K.optionen.map((o, i) => optionBauen(o, i + 1)) : nachB ? [optionBauen(null, 1)] : [];
   const optionen = roh.filter((o) => o.minutenGerettet > 0).map((o, i) => ({ ...o, rang: i + 1, id: `option-${i + 1}` }));
+  // le juge nomme quelqu'un par son Kürzel ou, sans Kürzel, par son identifiant : à l'écran, le nom ; inconnu = « eine Person », jamais l'identifiant
+  const rufname = liste(A.welt.personal && A.welt.personal.ressourcen).map((r) => [String((r.eigenschaften && r.eigenschaften.anzeige) || r.id), alt.namen.get(r.id) || "eine Person"]);
+  const mitNamen = (t) => { let s = String(t); for (const [kurz, name] of rufname) if (s.includes(kurz)) for (const vor of [": ", "; "]) s = s.split(`${vor}${kurz} (`).join(`${vor}${name} (`); return s; };
     // le pourquoi : les heures d'ici (sans Pause), puis le critère qui a séparé deux options quand ce n'est pas une affaire d'heures
   optionen.forEach((o, i) => {
     const x = o._o, b = optionen[i === 0 ? 1 : 0], k = o._k; delete o._k; if (!opt.roh) delete o._o; if (!x) return;
     o.warum = [`${stundenText(o.minutenGerettet)} werden frei${o.minutenOffen ? `; ${stundenText(o.minutenOffen)} bleiben offen` : ""}.`];
-    if (o.minutenGerettet > o.minutenSicher) o.warum.push(`Davon ${stundenText(o.minutenGerettet - o.minutenSicher)} erst nach Bestätigung${k.length ? `: ${k.slice(0, 3).join("; ")}` : ""}.`);
+    if (o.minutenGerettet > o.minutenSicher) o.warum.push(`Davon ${stundenText(o.minutenGerettet - o.minutenSicher)} erst nach Bestätigung${k.length ? `: ${k.slice(0, 3).map(mitNamen).join("; ")}` : ""}.`);
     if (!b) return;
     const wer = i === 0 ? "Option 2" : "Option 1", m = o.minutenGerettet - b.minutenGerettet, s = o.minutenSicher - b.minutenSicher;
     if (m) o.warum.push(`Gegen ${wer}: ${stundenText(Math.abs(m))} ${m > 0 ? "mehr" : "weniger"} gerettet.`);
