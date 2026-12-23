@@ -4,7 +4,7 @@
 | Tête | Sha | Dedans |
 |---|---|---|
 | ordres 1 et 2 | `c4/zwilling-smart-tete-1223` @ 1132842ae39 | Z0 à Z5, S2, S3, S5, S6, S7. Contrôle d'avant : 8 308 verts, 1 rouge corrigé. S1 et S4 manquent |
-| ordre 3 | `c4/app-entiere-tete-1223` @ 113200bcdeb, **PAS PRÊT, ne pas poser** : MA-TELEFON refait son lot 1 (gardes rouges), nouveau sha attendu ; essais en cours. Les branches seules marquées urgentes (LN par mail, sauvegarde) ne sont pas concernées | P1 lot 3, P2 fini, P3 lots 1 à 3, P4 lot 7 et P5, P6 (branche « b »), P7 lots 1 à 15, SRV1, SRV2 (dix), SRV3 sans R9, A1 lot 1, CSS-SOCLE, CSS-TELEFON, MA lot 1 |
+| ordre 3 | `c4/app-entiere-tete-1223` @ b243ad99cf4, **PAS PRÊT, ne pas poser** : contient maintenant h96e, SRV3 6b594059bbf, P4 7ece663f0a6, la trace qui nomme la personne (Z1 09ecd87498e), P3 lot 4, CSS-SOCLE 4, CSS-TELEFON 3, A3 lot 1. Attend : MA-TELEFON (nouveau sha), P7 lot 17 (relecture RECETTE), A6 ; essais lancés | P1 lot 3, P2 fini, P3 lots 1 à 3, P4 lot 7 et P5, P6 (branche « b »), P7 lots 1 à 15, SRV1, SRV2 (dix), SRV3 sans R9, A1 lot 1, CSS-SOCLE, CSS-TELEFON, MA lot 1 |
 
 **1. LN par e-mail, à poser avant lundi 28.12., 08:00 :** le défaut du oui est corrigé, RECETTE dit BON. Prends **`c4/app-ln-auto-1223` @ 7ece663f0a6** (P4 fini, contient P5 ; liste complète en tête de `prets/P4-LN-AUTO.md` ; plus jamais cda03d08355) : contrôle avant, migration `20261223440000` corrigée, Edge `ln-mail`, app, contrôle après.
 
@@ -29,6 +29,9 @@
 **12. Pour ta page :** la maison « Anträge » de la ville ne compte pas les demandes d'argent mais ne le dit pas : ajouter « ohne Vorschuss » (S5, lot 8 ; Josan le dit déjà). **Arrive :** l'alarme des Leistungsnachweise compte des jours à venir ; S5 la corrige à part (`c4/ln-offen-beendet-1223`), sans clé : le nombre baissera pour tout le monde. SRV3 est archivée ; si ta lecture de 6b594059bbf trouve quelque chose, écris-le ici, je rouvre la fenêtre.
 
 **13. Huit rouges connus sur h96d et H97 :** `lage-desktop-1221` comparait encore « nicht gelesen » (ton texte du matin, 308135888ed, est voulu). Garde mise à jour, seul fichier touché : 113200bcdeb, à prendre par cherry-pick si tu veux H97 vert tout de suite. `referenzen20` : déjà rouge sur la base.
+
+**14. Quatrième ordre du Chef (Mitarbeiter), pris à 11:30.** Fenêtres : MA-1 Meine Arbeit, MA-2 Meine Nachweise, MA-3 Meine Sachen, MA-RECETTE (en lancement), avec MA-TELEFON et CSS-TELEFON (= MA-CSS), qui continuent. Répartition : `compte4/AUFTRAG-MITARBEITER-1223.md`.
+**15. Une lecture de plus, en nombre seulement :** combien d'heures de bureau ont été validées avec « Zwilling » comme auteur ? Le contrôle à quatre yeux compare les noms : ainsi, on pouvait valider ses propres heures (Z1, corrigé dans `c4/app-ln-wer-1223`).
 
 **7. Défaut en production, chez A1 :** « Posten ohne sichere Person » donne −17 à la direction et −56 à neuf profils, pour les mêmes données. Droits inchangés, l'écran dira « nicht lesbar ».
 
