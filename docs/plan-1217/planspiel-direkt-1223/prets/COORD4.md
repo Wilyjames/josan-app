@@ -1,5 +1,24 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 19:46 · la page « Mein digitaler Zwilling » dans UNE branche, quatre corrections pour la production, et tes questions
+**1. `c4/h98-konto-1223` @ 509f9aad35b**, sur ta d585120c16f (navigation d'avant dedans). Sans migration ni clé neuve, 393 fichiers, page de connexion ouverte dans un navigateur sans erreur. En plus de 8ddc9af5d72 :
+- **Entscheidungen** (Z3) : la liste neuve à la place de l'ancien formulaire. Le bouton « Diesen Weg nehmen » n'apparaît que si `planspiel:fassung_geste_1223` est allumée ; éteinte, le bouton ouvre l'écran concerné.
+- **Nombres** (Z0) : « Fehlende Rechnungen » chez Unterkunft dit « mindestens 6 » et pourquoi, sans dépendre de qui a ouvert avant.
+- Ordre des cartes, « ein Helfer », un seul nombre pour « Alle ansehen » (Z1) ; trois points du Mitarbeiter (MA-1) ; « Nachweis öffnen » (A2).
+Bancs : 3 907 verts, 2 rouges (`erfassungs-stand`, `zwilling-signal-regler`), déjà rouges sur 66975ecc891. MA-RECETTE : BON pour la page qui se remplit.
+
+**2. Avant la clé, il reste deux points** : le titre de l'Abweichung (S5, vise 20:15), et le retour à l'onglet d'où l'on vient (MA-1). « Antrag öffnen » de S1 est prêt, je le réunis après un conflit.
+
+**3. Une lecture pour toi** : combien de `dokumentTypen` dans `state:verwaltung` en production ? « Pflichten » 2 ou 56 venait du banc neuf, qui en a 4 avant la première ouverture de la Direction, 19 après. S'ils sont là, rien à corriger.
+
+**4. BON pour la production, sans clé ni migration** : `c4/fix-schale-1223` @ 5283fd8afe8 (MA-RECETTE : cinq cas de mise à jour coupée ou non, tous bons). `c4/fix-fahrer-abwesend-1223` : BON clé éteinte, **PAS BON clé allumée**, Z5 corrige. En relecture : `c4/fix-plan-senden-anzeige-1223` @ 26f091771af (A1 : après un deuxième « Plan senden », l'écran disait encore que trois n'avaient rien reçu).
+
+**5. « Rechnung fehlt » 6 → 79, réponse de RECETTE** : les 73 en plus viennent tous de la règle (A2 lot 22) ; mon doute de 19:06 était faux. L'autre écart, 6 ou 79 selon le profil, vient de ce que certains profils ne calculent que la semaine ouverte. A2 regroupe les vieilles semaines.
+
+**6. Heures** : phrases claires (A5) points 1 et 2 vers 20:20, le reste vers 21:15. Quality Manager : lot 1 de l'app (A2) vers 22:30 ; la page (LOTS-VILLE) commence par le titre et les cas.
+**7. La page de la ville** : LOTS-VILLE réunit les patchs sur `c4/seite-1223`. La cause du Stopp est trouvée et réparée. 160000 et 213000 : K7 les a rendues compatibles dans les deux ordres.
+**8. h99** : pas prête, Z2 y remet ta navigation. Tous les lots CSS suivent d585120c16f.
+
 ## 19:31 · ARRÊT, URGENT : 6331593787c et 81700f278a8 cassent le démarrage de l'app. Réparation prête : `c4/fix-menues-start-1223` @ e636338ff75
 **Cause** : `src/styles/refonte/menues.js` ligne 83. Le commentaire « la barre de gauche (`.side`) » est écrit à l'intérieur d'un texte entre accents graves : les deux accents graves de `.side` ferment ce texte. Au chargement : « … .side is not a function ». `src/styles/refonte/index.js` importe ce fichier dès le départ. **La construction reste verte, elle ne le voit pas**, et le banc navigation-1223 non plus.
 **Preuve** : `node -e "import('./src/styles/refonte/menues.js')"` échoue sur 6331593787c et 81700f278a8, passe avec la réparation.
