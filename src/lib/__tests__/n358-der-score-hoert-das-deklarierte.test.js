@@ -36,13 +36,13 @@ describe("n°358 · UNIT — le déclaré pèse, étage par étage", () => {
     const p = meldungPrioritaet({ prioritaet: "wichtig" }, HEUTE);
     expect(p.stufe).toBe("hoch");
     expect(p.punkte).toBeGreaterThanOrEqual(PRIO_REGELN_STANDARD.hochAb);
-    expect(p.gruende).toContain("wichtig deklariert");
+    expect(p.gruende).toContain("als wichtig gemeldet");
   });
 
   it("② un kritisch déclaré, seul, atteint l'étage kritisch", () => {
     const p = meldungPrioritaet({ prioritaet: "kritisch" }, HEUTE);
     expect(p.stufe).toBe("kritisch");
-    expect(p.gruende).toContain("kritisch deklariert");
+    expect(p.gruende).toContain("als kritisch gemeldet");
   });
 
   it("③ hoch déclaré compte comme wichtig — Wortlaut 173, une seule table", () => {
@@ -96,6 +96,6 @@ describe("n°358 · KETTE — l'en-tête replié hérite du pire", () => {
   it("⑨ le barème des tâches ne bouge pas — sa meldung ne déclare rien", () => {
     const t = { betragCt: 5000, deadline: "2026-08-26", createdAt: "2026-08-01" };
     const avant = aufgabePrioritaet(t, HEUTE);
-    expect(avant.gruende.some((g) => g.includes("deklariert"))).toBe(false);
+    expect(avant.gruende.some((g) => g.includes("gemeldet"))).toBe(false);
   });
 });
