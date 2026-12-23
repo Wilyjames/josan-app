@@ -4,7 +4,7 @@
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
 import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, markeSetzen, markenVon, tagNurMitPersonen, tagMitPersonenSichtbarAn } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
-import { toastHinzu } from "../lib/toastOhneDoppel.js"; import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
+import { toastHinzu } from "../lib/toastOhneDoppel.js"; import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { warnGruende, warnTitel, warnWort, lueckenWort, confTitel } from "../modules/einsatzsteuerung/karteGruende1223.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js"; import { reiterEmoji } from "../lib/ohneEmoji1222.js";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS, uebPostenFuer } from "../lib/aenderungUebertragen.js"; import { planRtLesungAnwendbar } from "../lib/planRtLesung.js";   /* M10-P (06.12, mission 21 pts 1-2, oui de principe M3 06:00Z ; clés planung:rt_lesefehler_behalten_1206 et planung:uebertragen_material_index_1206, AUS = hier) */ import WirkungAuswahl from "../modules/zwillingRegler/vorSpeichern/WirkungAuswahl.jsx"; import { frischDann } from "../modules/zwillingRegler/vorSpeichern/wirkungAuswahl1222.js";
 import { zeilenBilden, spurenAnlegen, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js"; import { tagesDeckung, rundUmDieUhrAn, zuLinieFrei } from "../lib/hotfixRundUmDieUhr1215.js"; import RundDeckung1215 from "../modules/wochenplan/RundDeckung1215.jsx";   /* hotfix:rund_um_die_uhr_1215 : AUS, tagesDeckung d aujourd hui (schichtSpuren.js) à l octet */ import { abgelehntZeile, refusGlockeMsgsAn } from "../modules/ma/abgelehntZeile.js";   /* n°234 (M8 nuit 21.11) : ma:refus_glocke_msgs_1121 (AUS) — le refus par la cloche (MA › onEntscheidung) écrit au fil la même ligne que la carte (MaPlan) */
@@ -6544,7 +6544,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
         maId:effektiveZelle(pd).maId,   // n155 : l identifiant voyage avec le nom
         farbe:bestVon?bestVon(bi,d,pi):null,ng:ngVon?ngVon(bi,d,pi):null, /* LAUF 4 · D1 : nicht gesendet */ /* T7 23.10 (Proprietaire : « ça doit être bien visuel ») : le jeton 🏠 du jour, règle unique du parent (ukVon) */ sperre:sperreVon&&effektiveZelle(pd).name?sperreVon(pd,dayDate(week.monday,d)):null,uk:ukVon&&effektiveZelle(pd).name?ukVon(effektiveZelle(pd).name,dayDate(week.monday,d),b.addr,clean(b.titles&&b.titles[d])):null}));
     const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
-    const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd,t.maId).length:0)||arbzgHinweise(arbzg,t.nm,d).length));
+    const warn=warnGruende(team,dd,d,{qualis,arbzg});
     // Wortlaut 374/375 : ce qui manque à la Schicht, NOMMÉ (lib/schichtVollstaendig.js).
     const luecken=schichtLuecken(b,d);
     const kv0=markenVon(D).kopiertVon;
@@ -6697,7 +6697,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
                     cette carte-là qui affiche encore « AUSFALL · UNBEZAHLT ». */}
                 {/* 15.11 : marque « corrigé » retirée (ordre du propriétaire) */}
                 {c.luecken.length>0&&<span className="wm-marke" data-anker="wochenplan.luecken"
-                  aria-label={tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", ")}>{c.luecken.length}<small>{tt("fehlt")}</small></span>}
+                  aria-label={tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", ")}>{lueckenWort(c.luecken,tt).zahl}<small>{lueckenWort(c.luecken,tt).wort}</small></span>}
                 {/* Wortlaut 374 : « dupliquer completement toutes ls infos du
                     baustellekasten pour le jour suivant ». */}
                 {onDuplizieren&&<button type="button" className="wm-dup" data-anker="wochenplan.duplizieren"
@@ -6730,8 +6730,8 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
               <div className="wm-foot" data-anker="wochenplan.fuss">
                 <span className="wm-ticks"><span className={"wm-tick"+(c.ln?" on":"")}>LN</span><span className={"wm-tick"+(c.re?" on":"")}>RE</span><span className={"wm-tick"+(c.lo?" on":"")}>LO</span></span>
                 {/* Wortlaut 418 : l'alerte descend au pied, l'heure garde sa ligne. */}
-                {c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
-                <span className={"wm-conf"+(c.names&&c.confd===c.names?" done":"")} title={tt("bestätigt")}>{c.names&&c.confd===c.names?"✓ ":""}{c.confd}/{c.names}</span>
+                {c.warn.length>0&&<span className="wm-warn" title={warnTitel(c.warn,tt)}>⚠<small>{" "}{tt(warnWort(c.warn))}</small></span>}
+                <span className={"wm-conf"+(c.names&&c.confd===c.names?" done":"")} title={confTitel(c.team,tt)}>{c.names&&c.confd===c.names?"✓ ":""}{c.confd}/{c.names}</span>
               </div>
             </div>);
   // Wortlaut 402 : le sommaire des lignes et les deux sauts, sans long défilement.
