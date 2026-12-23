@@ -68,3 +68,8 @@
 - QM, DB-Erklärung : aucun registre trouvé dans l'app.
 - Administrator, invitations et santé du serveur : elles demandent un appel de plus aux fonctions du serveur ; non fait.
 - Pas essayé : mise à jour en direct à deux personnes.
+
+## Retouche · 23.12.2026, après le socle 7 de Z0
+- Même branche @ 804b52e078b, **la version à prendre**. Même clé, éteinte.
+- Le socle 7 donne un lieu à `frist_droht`. Mon filtre d'avant l'aurait alors laissé passer chez tous les métiers. La première place suit maintenant le champ `meins` de Z0.
+- Joué : profil 69 sur 69. App montée à 360, fusion d'essai avec Z0 757f5d41314 (pas poussée) : Fuhrpark, LN-Management et QM n'ont en tête que leur travail.
