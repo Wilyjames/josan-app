@@ -22,7 +22,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tt, ttSatz } from "../../i18n.js"; import { fehlerKlartext } from "../../lib/fehlerKlartext.js"; import { linkAussenOeffnen } from "../../lib/dateiAusgabe.js";   // MOBIL-B : lien externe mesuré, avec repli
 import { kontoOhneAkteMelden } from "../diagnose/kontoOhneAkte.js";   // T44 · 42 C10 : l'avis Diagnose, ÉTEINT
 import { supabase } from "../../supabase.js";
-import { sGet, sSet, schreibFehlerText } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
+import { sGet, schreibFehlerText } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { compressImage, prepFile, getFile, dateiEntfernen, downloadDataUrl, anhangOderOhneNetz } from "../../lib/files.js";
 import { dokumentAbgelaufen, nachweisDateiErlaubt, NACHWEIS_DATEI_TEXT, nachweisPruefung, NACHWEIS_OHNE_NETZ_TEXT, DATEI_NACHGEREICHT_TEXT, DATEI_NACHREICHEN_OHNE_NETZ_TEXT } from "./nachweisStand.js"; import { angeforderteKarten } from "./anforderungKarte.js"; import { nachweisEingangMelden } from "./nachweisEingangGlocke.js"; import { dateiNachreichenMoeglich, nachreichenZiel } from "./nachweisStand.js";   // M9 L5 (30.11) · C40 étape 2 · M9 L5-v2 : ma:nachreichen_unklar_1130
 import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js"; import { normalTitel } from "../../lib/titelV2_1222.js";   // css:v2_titel_normal_ma_1222 (AUS : t tel quel)
@@ -34,11 +34,11 @@ import { qualisVon, qualisMit, qualisOhne, QUALIS_UNGELESEN_TEXT } from "../../l
 import { eigeneUnterweisungen } from "../../lib/eigene-unterweisungen.js"; import { nachweisSatz, unterweisungSatz } from "../ma/infoSatz.js";
 import { UNTERWEISUNG_QUELLE, unterweisungenAusAblage } from "../../lib/unterweisung-zeilen.js";
 import { treffpunktTeile } from "../../lib/treffpunkt.js";
-import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../lohn/meineAbrechnungen.js"; import { NichtGeladen } from "../ma-design/NichtGeladen.jsx"; import { lohnStand, verfNichtGeladen } from "../ma-design/nichtGeladenStand.js";   // MA-3 (23.12) : nicht geladen ≠ nichts da
+import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../lohn/meineAbrechnungen.js"; import PanneSofort from "./PanneSofort.jsx"; import { NichtGeladen } from "../ma-design/NichtGeladen.jsx"; import { lohnStand, verfNichtGeladen } from "../ma-design/nichtGeladenStand.js";   // MA-3 (23.12) : nicht geladen ≠ nichts da
 import { meineDokumente, DOK_UNLESBAR } from "./meineDokumente.js";   // E7 433050 (K3 04-1) : SES pièces avec fichier, sous read_from[ma:meine_dokumente] AUS
 import { SCHRIFTEN, SCHRIFT_STUFEN, stufeVerschieben, normUi, lokaleAnzeigeLoeschen } from "../../lib/ui-schrift.js";
 import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../notifications/push.js";
-import { nichtStoerenLesen, nichtStoerenSetzen, nichtStoerenToast } from "../notifications/nichtStoeren.js";
+import { nichtStoerenLesen, nichtStoerenSetzen, nichtStoerenToast } from "../notifications/nichtStoeren.js"; import { profilWarten, profilFotoSetzen, nichtStoerenOderWarten } from "./profilWarten.js";   // MA-TELEFON 23.12 : sans réseau, les deux attendent
 import { notificationsRepository } from "../notifications/repository.js";
 import { useFuhrpark } from "../fuhrpark/hooks.js";
 import { meinFahrzeug, maTuevChip, maAdacText, meineFahrzeugProtokolle } from "../fuhrpark/logic.js";
@@ -221,7 +221,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     if (viewAs || !meId) return undefined;
     let lebt = true;
     getPushStatus().then((s) => { if (lebt) setPush(s); }).catch(() => { if (lebt) setPush("unsupported"); });
-    nichtStoerenLesen().then((r) => { if (lebt) setNs(r); }, () => {});
+    nichtStoerenLesen().then((r) => { if (lebt) setNs(r); if (r) profilWarten.wartende().then((w) => { const e = w.find((x) => x.id === "nicht-stoeren" && !x.fehler); if (lebt && e) setNs({ ...r, an: e.an === true }); }, () => {}); }, () => {});
     Promise.all([notificationsRepository.meldungenVomTyp(profilGlockenTypen()), typeof notificationsRepository.list === "function" ? Promise.resolve().then(() => notificationsRepository.list({ art: "ma", id: meId })).catch(() => null) : null, sGet(UNTERWEISUNG_QUELLE, null).catch(() => null)])   // REV 1111 P006-F3/F4 : l'état lu vient de SA cloche (list), le type réclamé du catalogue
       .then(([l, eigene, verw]) => { if (lebt) { setGlocken(glockenMitStand(l, eigene, verw, meId)); setVerwMa(verw && typeof verw === "object" ? { verw, eigene: Array.isArray(eigene) ? eigene : [] } : null); } }, () => {});
     return () => { lebt = false; };
@@ -256,7 +256,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   //  Clé `ma:startpunkt_meldung`, AUS. Toute lecture ratée vaut AUS.
   // ------------------------------------------------------------
   const startpunktMelden = () => startpunktMeldungSenden({ ma: me, zeit: new Date().toISOString(), karte: kastenKarte, senden: (avis) => notificationsRepository.sendeAlle(avis) });
-  const nichtsGeaendert = () => (nurLesen ? sperrHinweis() : toast(tt(NICHTS_GEAENDERT_TEXT)));   // MA-3 : « Speichern » répond toujours, même sans changement
+  const nichtsGeaendert = () => (nurLesen ? sperrHinweis() : profilWarten.wartende().then((w) => w.some((x) => !x.fehler), () => false).then((foto) => toast(tt(foto ? WARTET_TEXT : wortOderWartet(NICHTS_GEAENDERT_TEXT, "app:stammdaten")))));   // MA-3 : « Speichern » répond toujours, même sans changement · MA-TELEFON : ce qui attend sur le téléphone n'est pas « schon so gespeichert »
   const saveStart = () => { const v = clean(refA.current ? refA.current.value : ""); if (v === (me.start || "")) return nichtsGeaendert(); speichern({ start: v }, "Startpunkt aktualisiert — Stammdaten angepasst ✓", () => feld(refA, me.start || ""), startpunktMelden); };
   // P010-3 : une saisie non vide qui n'est pas un numéro (6 à 15 chiffres, E.164) est refusée, rien n'est écrit ; vider reste possible.
   const telUngueltig = (roh, v) => String(roh || "").trim() !== "" && (v.length < 6 || v.length > 15);
@@ -329,17 +329,17 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     //  illisible » : les deux pas ont leur propre phrase. AUS : le catch unique.
     if (p57aAn()) {
       let d; try { d = await compressImage(f, 256, 0.85); } catch { toast(tt("Foto konnte nicht verarbeitet werden"), "err"); e.target.value = ""; return; }
-      try { await sSet("foto:" + me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt(wortOderWartet("Profilfoto gespeichert", "foto:" + me.id))); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); }
+      try { const rF = await profilFotoSetzen(me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt(rF && rF.wartet ? WARTET_TEXT : wortOderWartet("Profilfoto gespeichert", "foto:" + me.id))); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); }
       e.target.value = ""; return;
     }
-    try { const d = await compressImage(f, 256, 0.85); await sSet("foto:" + me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt(wortOderWartet("Profilfoto gespeichert", "foto:" + me.id))); }
+    try { const d = await compressImage(f, 256, 0.85); const rF = await profilFotoSetzen(me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt(rF && rF.wartet ? WARTET_TEXT : wortOderWartet("Profilfoto gespeichert", "foto:" + me.id))); }
     catch { toast(tt("Foto konnte nicht verarbeitet werden"), "err"); }
     e.target.value = "";
   };
   const fotoWeg = async () => {
     if (nurLesen) return sperrHinweis();
     if (!await frage({ titel: tt("Profilfoto entfernen?"), text: me.name || "", details: tt("Das Bild wird endgültig gelöscht. Ein neues Foto kann jederzeit hochgeladen werden."), gefahr: true, okLabel: tt("Ja, entfernen") })) return;
-    try { await sSet("foto:" + me.id, null); delete fotos[me.id]; setBump((b) => b + 1); toast(tt("Profilfoto entfernt")); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); }
+    try { const rF = await profilFotoSetzen(me.id, null); delete fotos[me.id]; setBump((b) => b + 1); toast(tt(rF && rF.wartet ? WARTET_TEXT : "Profilfoto entfernt")); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); }
   };
   // ---------- Passwort, Push, Nicht stören (NO-02) ----------
   const savePassword = async () => {
@@ -372,8 +372,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   };
   const nsUmschalten = async () => {
     if (viewAs || !ns) return;
-    const r = await Promise.resolve().then(() => nichtStoerenSetzen(!ns.an)).catch(() => ({ ok: false }));   // REV 1111 : une panne réseau se dit (plus de promesse rejetée sans écoute)
-    if (r.ok) { setNs({ ...ns, an: r.an }); toast(tt(nichtStoerenToast(r.an))); } else toast(tt("Speichern fehlgeschlagen"), "warn");
+    const r = await Promise.resolve().then(() => nichtStoerenOderWarten(!ns.an, nichtStoerenSetzen)).catch(() => ({ ok: false }));   // REV 1111 : une panne réseau se dit (plus de promesse rejetée sans écoute)
+    if (r.wartet) { setNs({ ...ns, an: r.an }); toast(tt(WARTET_TEXT)); } else if (r.ok) { setNs({ ...ns, an: r.an }); toast(tt(nichtStoerenToast(r.an))); } else toast(tt("Speichern fehlgeschlagen"), "warn");
   };
   // ---------- Fahrzeug (FZ-01 … FZ-04), comme MaFahrzeugPanel ----------
   const meins = (meinFahrzeug(fp, { id: me.id, name: me.name }) || {}).fahrzeug || null;
@@ -518,7 +518,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </span>
           <span className="mx-tx">
             <b>{monthLabel(l.monat)}{lohnNeuFuer(glocken, l, k, lohnNeu, me.id) ? <>{" "}<i className="nw">{tt("neu")}</i></> : null}</b>
-            <small>{l.ts ? tt("bereitgestellt am") + " " + anzeigeTag(String(l.ts)) : l.fname}</small>{k === 0 ? <small className="mx-prof-sm">{tt("Stimmt etwas nicht? Frag die Lohnbuchhaltung im Team.")}</small> : null}{l.fileId ? null : <span className="mx-mst p" data-wert="ohne-datei" style={{ whiteSpace: "normal", display: "inline-block" }}>{tt("Datei nicht mehr vorhanden")}</span>}
+            <small>{l.ts ? tt("bereitgestellt am") + " " + anzeigeTag(String(l.ts)) : l.fname}</small>{k === 0 ? <small className="mx-prof-sm">{tt("Stimmt etwas nicht? Frag die Lohnbuchhaltung im Team.")}</small> : null}{l.fileId ? null : <span className="mx-mst p" data-wert="ohne-datei">{tt("Datei nicht mehr vorhanden")}</span>}
           </span>
           {l.fileId ? <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button> : null}{!l.fileId && onTeam && !viewAs && !nurLesen ? <button className="mx-mini" data-anker="ma-lohn-nachfragen" onClick={() => onTeam("lohn")}>{tt("Nachfragen")}</button> : null}
           {l.fileId ? <button className="mx-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button> : null}   {/* REV 1111 : Datei freigegeben (fileId leer) → keine toten Knöpfe */}
@@ -535,7 +535,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           <b>{d.name}</b>
           <small>{[d.ausgestellt ? tt("ausgestellt am") + " " + anzeigeTag(d.ausgestellt) : "", d.ablauf ? tt(dokumentAbgelaufen(d.ablauf) ? "abgelaufen am" : "gültig bis") + " " + anzeigeTag(d.ablauf) : ""].filter(Boolean).join(" · ") || d.fname}</small>{d.fileId ? null : <small className="mx-prof-sm">{tt("Die Verwaltung hat hier nur die Daten eingetragen. Brauchst du die Datei, frag sie im Team.")}</small>}
         </span>
-        {d.fileId ? <button className="mx-mini" onClick={() => maAnsehen(d.fileId, d.fname || d.name)}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei" style={{ whiteSpace: "normal", display: "inline-block" }}>{tt("keine Datei")}</span>}
+        {d.fileId ? <button className="mx-mini" onClick={() => maAnsehen(d.fileId, d.fname || d.name)}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei">{tt("keine Datei")}</span>}
       </div>)}
     </div>) : !viewAs && meineDok === DOK_UNLESBAR ? <div className="mx-none" data-wert="unlesbar">{tt("Deine Dokumente von der Verwaltung konnten gerade nicht gelesen werden — es können also welche da sein.")}</div> : null;
   const sDaten = (
@@ -785,7 +785,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </> : <>
             <div className="mx-none">{tt("Dir ist gerade kein Fahrzeug zugeordnet.")}</div>
             {meineFahrzeugProtokolle(fp, { id: me.id, name: me.name }).length ? <p className="mx-hint2">{tt("Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.")}</p> : null}
-          </>}{!fp.laedt && !fp.fehler && <MeineProtokolle fp={fp} me={me} toast={toast} />}{!fp.laedt && !fp.fehler && <SchadenMelden fp={fp} fahrgemeinschaften={fgQ.data || []} fahrten={handQ.data || []} me={{ id: me.id, name: me.name }} toast={toast} nurLesen={nurLesen} />}{/* T02 (12.11) : tout véhicule utilisé, rien sans l'interrupteur */}
+          </>}{!nurLesen && <PanneSofort bereit={!fp.laedt && !fp.fehler} fahrzeug={meins} los={panneMelden} />}{!fp.laedt && !fp.fehler && <MeineProtokolle fp={fp} me={me} toast={toast} />}{!fp.laedt && !fp.fehler && <SchadenMelden fp={fp} fahrgemeinschaften={fgQ.data || []} fahrten={handQ.data || []} me={{ id: me.id, name: me.name }} toast={toast} nurLesen={nurLesen} />}{/* T02 (12.11) : tout véhicule utilisé, rien sans l'interrupteur */}
         {anfrage ? <div className="mx-prof-add">
           <label className="mx-fld">
             {tt("Welches Fahrzeug? (optional)")}

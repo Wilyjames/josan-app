@@ -42,6 +42,17 @@ describe("Direkt zu", () => {
   it("la ligne ouverte laisse sa place à sa liste : l'endroit est quand même montré", async () => {
     expect(await p.evaluate(async () => { document.body.style.height = "9000px"; const x = document.createElement("div"); x.style.cssText = "position:absolute;top:4000px"; x.innerHTML = '<button id="z" aria-expanded="false">Zeile</button>'; document.body.append(x); x.firstElementChild.addEventListener("click", () => { x.innerHTML = "<ul><li>Liste</li></ul>"; }); return [await d.springe(["#z"], { takt: 10 }), scrollY > 3000]; })).toEqual([true, true]);
   });
+  it("A4 · un volet du Material (ancre + classe « on ») est un onglet ; un endroit de la page est montré, jamais touché", async () => {
+    expect(await p.evaluate(async () => { const v = neu('<button id="v" data-anker="mat-volet-abgleich">Lager-Abgleich</button>'); v.addEventListener("click", () => { v.className = "on"; });
+      neu('<section id="s" data-anker="fuhrpark-zuordnen-sofort">Fahrer</section>'); const a = await d.springe(["#v"], { takt: 10 }), b = await d.springe(["#v"], { takt: 10 }), c = await d.springe(["#v", "#s"], { takt: 10 }); return [a, b, c, klicks]; })).toEqual([true, true, true, ["v"]]);
+    expect(await p.evaluate(async () => { document.body.style.height = "9000px"; const s = document.querySelector("#s"); s.style.cssText = "position:absolute;top:3000px"; setTimeout(() => scrollTo(0, 0), 60); setTimeout(() => { s.style.top = "4000px"; }, 120);
+      const da = await d.springe(["#s"], { takt: 30 }); return [da, Math.abs(s.getBoundingClientRect().top - innerHeight / 6) < 9]; })).toEqual([true, true]);   // la page remonte, la carte descend : l'endroit reste montré
+    expect(await p.evaluate(async () => { setTimeout(() => { document.dispatchEvent(new Event("wheel")); scrollTo(0, 0); }, 60); await d.springe(["#s"], { takt: 30 }); return scrollY; })).toBe(0);   // la personne a pris la main
+    expect(await p.evaluate(async () => { scrollTo(0, 0); const k = document.createElement("div"); k.style.cssText = "position:absolute;top:2000px;height:50px;overflow:auto"; k.innerHTML = '<section id="i">in der Karte</section><div style="height:40px"></div>'; document.body.append(k);
+      await d.springe(["#i"], { takt: 10 }); return Math.abs(document.querySelector("#i").getBoundingClientRect().top - innerHeight / 6) < 60; })).toBe(true);   // une boîte qui déborde d'un rien n'arrête pas le chemin
+    expect(zieleFuer({ id: "kraftstoff", ...g("eingang") }).map((x) => x.id)).toEqual(["anfragen", "ausgabe"]);
+    expect(zieleFuer({ id: "fuhrpark", ...g("fzliste") })).toEqual([]);
+  });
   it("jamais un geste ; introuvable ou personne partie : faux, sans rien toucher", async () => {
     expect(await p.evaluate(async () => { neu('<button id="b">Speichern</button>'); return [await d.springe(["#a", "#b"], { takt: 10 }), await d.springe(["#x"], { takt: 5, frist: 40 }), await d.springe(["#b"], { ab: () => true }), klicks.length]; })).toEqual([false, false, false, 0]);
   });

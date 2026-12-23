@@ -30,8 +30,8 @@ describe("Zeichen und Zahlen", () => {
     expect(winAnsiText("▲ 5,00 €")).toBe("5,00 €");
   });
   it("Prozent mit Tausenderpunkt, kleine Werte wie bisher", () => {
-    expect(prozent(-1689508)).toBe("-1.689.508 %");
-    expect(prozent(-1234.56)).toBe("-1.234,6 %");
+    expect(prozent(-1689508)).toBe("< -999 %"); expect(prozent(-999)).toBe("-999 %"); expect(prozent(1689508)).toBe("1.689.508 %");   // 23.12. : unter -999 % sagt die Marge nichts mehr, der Betrag steht daneben
+    expect(prozent(1234.56)).toBe("1.234,6 %");
     expect(prozent(1000)).toBe("1.000 %");
     expect(prozent(-770.83)).toBe("-770,8 %");
     expect(prozent(4.28)).toBe("4,3 %");

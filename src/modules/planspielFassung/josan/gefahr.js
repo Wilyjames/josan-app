@@ -53,8 +53,10 @@ export const uhr = (m) => berlinTeile(m).uhr
 const WT = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], T = (iso) => { const [j, m, t] = iso.split('-'); return `${t}.${m}.${j}` }, wt = (iso) => new Date(iso + 'T12:00:00Z').getUTCDay()
 const gross = (t) => t.charAt(0).toUpperCase() + t.slice(1)
 const komma = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE'), zahl = (n, e, v) => `${n} ${n === 1 ? e : v}`
-/** « bis Sonntag, 27.12.2026 » : la fin de la semaine jouée, ou le dernier jour touché s'il est plus loin. */
-export function bisTag(heute, l = []) { const so = plusTage(heute, (7 - wt(heute)) % 7), z = l.map((s) => s.tag).sort().pop() || so, t = z > so ? z : so; return `${WT[wt(t)]}, ${T(t)}` }
+/** Le dimanche de cette semaine (lundi à dimanche) : UNE semaine, celle du Wochenplan. Un cas peut nommer une Schicht du lundi suivant : elle n'est pas « diese Woche » (ABNAHME-2 : 180 au lieu de 157,5). */
+export const sonntagVon = (heute) => plusTage(heute, (7 - wt(heute)) % 7)
+/** « bis Sonntag, 27.12.2026 » : la fin de cette semaine. */
+export function bisTag(heute) { const t = sonntagVon(heute); return `${WT[wt(t)]}, ${T(t)}` }
 /** Une cause = une ligne : même Baustelle, même cause. La perte de la prochaine d'abord. */
 export function gruppen(l, heute) {
   const m = new Map(); for (const s of l) { const k = s.bn + '|' + s.grund; if (!m.has(k)) m.set(k, []); m.get(k).push(s) }
@@ -63,10 +65,12 @@ export function gruppen(l, heute) {
 }
 /** La réponse de « Wie viele Stunden sind in Gefahr? ». Cas non lus : « mindestens », jamais une somme entière. */
 export function gefahrZahl(b) {
-  const l = gefahrVon(b); if (!l) return { zahl: null, grund: 'nicht gelesen' }
-  const ohne = !(b.D2 && Array.isArray(b.D2.f)), bis = bisTag(b.kern.heute, l), h = summe(l), n = zahl(l.length, 'Schicht', 'Schichten')
+  const alle = gefahrVon(b); if (!alle) return { zahl: null, grund: 'nicht gelesen' }
+  const so = sonntagVon(b.kern.heute), l = alle.filter((s) => s.tag <= so), spaeter = alle.filter((s) => s.tag > so), sh = summe(spaeter)   // eine Nacht, die am Sonntag beginnt, gehört noch zu dieser Woche
+  const danach = spaeter.length ? ` Nicht mitgezählt, weil erst nächste Woche: ${zahl(spaeter.length, 'Schicht', 'Schichten')}${sh == null ? '' : ` mit ${komma(sh)} Std.`}.` : ''
+  const ohne = !(b.D2 && Array.isArray(b.D2.f)), bis = bisTag(b.kern.heute), h = summe(l), n = zahl(l.length, 'Schicht', 'Schichten')
   if (ohne && !l.length) return { zahl: null, grund: 'nicht gelesen: die Fälle' }
-  if (!l.length) return { zahl: 0, satz: `Von jetzt bis ${bis} ist keine Stunde in Gefahr.`, dinge: [] }
+  if (!l.length) return { zahl: 0, satz: `Von jetzt bis ${bis} ist keine Stunde in Gefahr.`, dinge: [], ...(danach ? { regel: danach.trim() } : {}) }
   const satz = h == null ? `${n} ${l.length === 1 ? 'ist' : 'sind'} ab jetzt bis ${bis} in Gefahr. Wie viele Stunden das sind, ist nicht gelesen.` : `${ohne ? 'Mindestens in Gefahr' : 'In Gefahr'}, ab jetzt bis ${bis}: ${komma(h)} Std. Arbeit, ${n}.`
-  return { zahl: h == null ? l.length : h, satz, dinge: [], karten: gruppen(l, b.kern.heute), regel: 'Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten. Was schon vorbei ist, zählt nicht mit.', ...(ohne ? { fehlt: ['die Fälle'] } : {}) }
+  return { zahl: h == null ? l.length : h, satz, dinge: [], karten: gruppen(l, b.kern.heute), regel: 'Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten. Was schon vorbei ist, zählt nicht mit.' + danach, ...(ohne ? { fehlt: ['die Fälle'] } : {}) }
 }

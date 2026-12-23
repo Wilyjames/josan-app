@@ -23,7 +23,7 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { baustelle
 import { useSonstigeAntraege } from "../hooks.js"; import { tauschSchichten } from "../tauschSchichten.js"; import { antragWorum } from "../sonstigeKurz.js"; import { heuteIso } from "../../../lib/dates.js"; import { auditFix1208An } from "../../ma/auditFix1208.js";   // ma-audit-fix-1208 : B2 (N, N+1, N+2, dès aujourd'hui), CONFORT 6 (clé)
 import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
-  schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef, vorschussAbzugText,
+  schichtStartIso, puenktlichkeitInfo, dauerWort, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef, vorschussAbzugText,
 } from "../logic.js";
 import { tagesStand, anwesenDerSchicht } from "../../maHeute/tagesStand.js"; import { useAnwesen } from "../../maHeute/useAnwesen.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, eigeneStatusLesen } from "../checkinStatus.js"; import { tauschPruefungAn } from "../tauschPruefung1213.js"; import { MaTauschZusage } from "./TauschPruefung1213.jsx";   // N3 Q2 (13.12)   // 07.11. ma-checkin-ns (c)
 
@@ -105,7 +105,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
             <div className="kf-item-h"><b className="kf-item-t">{tt(DAYS[s.tag])} · {s.baustelle || "—"}</b>
               <span className="grow" /><span className="kf-chip grau">{s.uhrzeit || "—"}</span></div>
             {planOrt && <div className="checkin-ok">{tt(planOrt.st === "feierabend" ? "Feierabend gemeldet" : "Vor Ort gemeldet")}{planOrt.ts ? " · " + tagLbl(planOrt.ts) : ""}</div>}
-            {ci && done && <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {tagLbl(ci.am)}{ci.minuten > 0 ? ` (+${ci.minuten}′)` : ""}</div>}
+            {ci && done && <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {tagLbl(ci.am)}{ci.minuten > 0 ? ` · ${dauerWort(ci.minuten)} zu spät` : ""}</div>}
             {(() => {
               // 07.11.2026 · ma-checkin-ns (c) — « Dein Status ». Règle de mise en page
               // (maquette v22, responsive) : le bouton principal « 📍 Ich bin vor Ort »

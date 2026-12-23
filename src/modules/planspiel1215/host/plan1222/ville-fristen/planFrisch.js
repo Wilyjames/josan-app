@@ -1,5 +1,5 @@
 // ============================================================
-//  VILLE-FRISTEN 22.12 (AU-8.2, clé planspiel:ville_fristen_1222 AN seulement) — LA FENÊTRE AU JOUR DU SERVEUR AVANT D'ÉCRIRE LE PLAN.
+//  VILLE-FRISTEN 22.12 (AU-8.2 ; depuis le 23.12 sans clé, décision COORD4 : c'est une correction) — LA FENÊTRE AU JOUR DU SERVEUR AVANT D'ÉCRIRE LE PLAN.
 //  Mesuré dans l'app montée : un collègue passe la Schicht de 07:00 à 09:00, la carte le montre, nouveau Ja ; le geste écrit juste,
 //  puis l'app enregistre sa fenêtre restée à 07:00 et défait le collègue. La carte promettait 09:00.
 //  Donc : la semaine relue est d'abord posée dans la fenêtre, par updateWeek (la file de l'app voit « rien de neuf » et n'écrit pas).

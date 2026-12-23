@@ -22,7 +22,7 @@ import { klartextBreit } from "../../lib/klartextBreit.js";
 import SignaturPad from "../../components/SignaturPad.jsx";
 import ZahlFeld from "../../components/ZahlFeld.jsx";
 import { auditFix1208An } from "./auditFix1208.js";   // AUDIT 08.12 (C4, clé fuhrpark:audit_fix_1208)
-import { fuehrerscheinSperrGrund, fuehrerscheinSperreHinweis } from "./logic.js";
+import { fuehrerscheinSperrGrund, fuehrerscheinSperreHinweis } from "./logic.js"; import FsEintragen1223 from "./components/FsEintragen1223.jsx";
 import { laufendePeriodeDesFahrers, fuehrerscheinStatus, fuehrerscheinSperre, letztesProtokoll, tuevSperrGrund, protokollFehler, protokollZuordnungMeldung } from "./logic.js";
 import { uebernahmeStatusSperre, rueckgabeFremdSperre, startArtFuer } from "./qrSperren.js";   // AUDIT 08.12 (G2, G3)
 import { protokollDatumAn, protokollZeitFehler, lokalNachIso, isoNachLokal, NACHTRAG_AB_MIN } from "./protokollZeit.js";
@@ -48,7 +48,7 @@ function Kreuz({ checked, onChange, children, name, anker }) {
   );
 }
 
-export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose }) {
+export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose, fsRolle = "" }) {
   josanStil();
   const letzte = letztesProtokoll(fp.protokolle, fahrzeug.id);
   const [art, setArt] = useState(() => startArtFuer(letzte, fahrzeug, { maId: maVorgabe && maVorgabe.id, rolle }));   // AUDIT 08.12 (G3)
@@ -147,7 +147,7 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
           {(statusSperre || rueckSperre) && <div className="okrow warte" data-anker="fuhrpark-protokoll-sperre">{fzI("⛔")}<span><b>{tt(statusSperre || rueckSperre)}</b></span></div>}
           {uebernahme && (ma || maName) && fuehrerscheinSperre(fs) && (auditFix1208An()
             ? (() => { const sp = fuehrerscheinSperre(fs); const g = fuehrerscheinSperrGrund(fsAkte);   // C4 (clé) : le motif et sa date, comme la feuille Fuhrpark — et quoi faire
-              return <div className="okrow warte" data-anker="jf-fuehrerschein-sperre">{fzI("🪪")}<span>{tt("Führerschein")}: <b>{tt(g ? g.wort : sp.grund)}{g && g.datum ? " " + g.datum : ""}</b> — {tt("Übernahme nicht möglich")} · {tt(fuehrerscheinSperreHinweis(sp, selbst))}</span></div>; })()
+              return <div className="okrow warte" data-anker="jf-fuehrerschein-sperre">{fzI("🪪")}<span>{tt("Führerschein")}: <b>{tt(g ? g.wort : sp.grund)}{g && g.datum ? " " + g.datum : ""}</b> — {tt("Übernahme nicht möglich")} · {tt(fuehrerscheinSperreHinweis(sp, selbst))}</span>{sp.art === "fehlt" && !selbst && fsRolle && <FsEintragen1223 fp={fp} maId={ma?.id} name={ma?.name} akte={fsAkte} drole={fsRolle} toast={toast} />}</div>; })()
             : <div className="okrow warte">{fzI("🪪")}<span>{tt("Führerschein")}: <b>{tt(fs.label)}</b> — {tt("Übernahme nicht möglich")}</span></div>)}
 
           <section className="jf-ab"><h4>1 {ABSCHNITT_1.titel}</h4>

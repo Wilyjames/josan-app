@@ -9,6 +9,8 @@ Teil. Ziel aus INFO-STANDARD: höchstens zwei Klicks.
 - Ein Klick öffnet den Reiter UND den geschlossenen Teil und zeigt die Stelle. Nichts wird entfernt oder verschoben.
 - Die Reihe drückt nur Reiter, Klappen und Listen, nie eine Handlung (« Speichern », « Senden »).
 - Sie zeigt nur Wege, deren Reiter die Person schon hat.
+- Kraftstoff, Material und Fuhrpark (A4-RESSOURCEN, 23.12.2026) haben ihre Wege: Belege zuordnen, an eine Baustelle ausgeben, Fahrer wechseln …
+  Im Fuhrpark führt der Klick zu einer Stelle weiter unten auf der Seite: Sie wird gezeigt, nie gedrückt.
 
 ## Schalter
 - `app_config.read_from["ui:direkt_zu_1223"] = "an"` → AN. Fehlt oder anderer Wert → AUS (Standard): keine Reihe.

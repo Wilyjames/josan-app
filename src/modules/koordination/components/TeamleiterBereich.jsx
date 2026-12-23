@@ -11,7 +11,7 @@
 //    · ziele         — Tages-/Wochenziele (« erreicht ? ») + anlegen
 //    · ueberwachung  — Überwachung der zugewiesenen Aufgaben (Organisation)
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { KoordZwillingPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import ZieleZwillingPanel from "../../zwillingRegler/verhalten/ZieleZwilling.jsx";
@@ -41,7 +41,7 @@ import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweic
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js"; import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js"; import { pflichtVorEinsatzFuerSchale } from "../../datencenter/deckungLage.js";   // P016-F2
 import { nichtPlanbar } from "../../verwaltung/logic.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js"; import { nurUeberfaellige, anfragenLage, aufgabeUnterKreuz, aufgabeUnterDazu, aufgabeDateiDazu } from "../schirmRegeln.js";   // 11.11.2026 · mod-koordination 11-13
-import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js";
+import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js"; import { lnZahlenSatz } from "../../ln/lnZahlen1223.js";
 import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
 import {
   KOORD_ROLLEN, TODO_PRIO, TODO_STATUS, TODO_QUELLE, abteilungIc,
@@ -129,7 +129,7 @@ export function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen, w
     // lignes obligées au Nachweis, le prédicat exact de `mgmtBilanz` — et on
     // en remonte les NOMS ; `eskalationsNamen` déduplique par chantier.
     const lnFehlt = lnListe
-      .filter((e) => (e.nachweisPflichtig ?? e.zaehlt) && e.needsLn)
+      .filter((e) => (e.nachweisPflichtig ?? e.zaehlt) && e.lnStand === "fehlt")   // S5 23.12 : « LN fehlt » = la Schicht est finie (lnZahlen1223.js)
       .map((e) => e.title);
     const todosUeberfaellig = (ko.todos || []).filter((t) => istUeberfaellig(t)).length;
     // 29.09.2026 · D4 — §7.3, ligne 8 : « le radar compte les überfällig,
@@ -144,7 +144,7 @@ export function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen, w
       // n°334 : le fait transporté est un nombre d'HOMMES bloqués, pas de
       // papiers périmés — `npl` est la liste rendue par `nichtPlanbar`.
       maNichtPlanbar: npl.map((x) => ({ title: x.name, person: x.name, id: x.id })),   // 066-F3 : la liste NOMMÉE, comme le Cockpit GF
-      lnOffen: lnBil.ohneLn, lnAbgelehnt,
+      lnOffen: lnBil.fehlen + lnBil.pruefen, lnSatz: lnZahlenSatz(lnBil), lnAbgelehnt,
       todosUeberfaellig, todosBlockiert, nachweisLaeuftAb: Array.isArray(qualis) && Array.isArray(weeks) ? vorschauQuelle(ablaufVorschau({ weeks, sd: einstellungen || null, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, qualis, jetzt: new Date() })) : undefined, pflichtVorEinsatz: Array.isArray(weeks) ? pflichtVorEinsatzFuerSchale({ verwaltung: { maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen }, mitarbeiter, weeks, stammdaten: einstellungen || null, jetzt: new Date() }) : undefined,   // P016-F2 : les deux sources que le GfCockpit mesure déjà (mêmes fonctions) ; sans `weeks`/`qualis`, la clé reste ABSENTE (« nicht gemessen »)
       // S-075 : les Schichten marquées « Problem » de la semaine affichée.
       problemSchichten: week ? problemSchichten(week) : [],
@@ -310,7 +310,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
         {!zeigen.length &&
           <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
             <span className="empty-ic" aria-hidden="true">📥</span>
-            {tt("Keine Berichte.")}
+            {tt(oderLuecke("Keine Berichte."))}
           </div></LeerOderFehlerSchalter>}
         <div className="kf-liste koo-liste">
           {/* Proprietaire, 14 h 30 : « le Bericht doit être ouvrable et cliquable » —
@@ -448,7 +448,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
             {anfragenAlleBeantwortet
               ? <div className="okrow">✓ <span>{tt("Alle Anfragen sind beantwortet — nichts offen.")}</span></div>
               : lage !== "offen" ? <div className="warnrow koo-warn" data-anker="koord-anfragen-ungelesen">{tt("Kraftstoff")} · {tt("LN offen")}: {lage === "laedt" ? tt("Wird geladen …") : tt("nicht gemessen")}</div> : <div className="warnrow koo-warn">
-                  {tt("Nicht alle Anfragen beantwortet")}: {kz.kraftstoffOffen} {tt("Kraftstoff")} · {kz.lnOffen} {tt("LN offen diese Woche")}</div>}
+                  {tt("Nicht alle Anfragen beantwortet")}: {kz.kraftstoffOffen} {tt("Kraftstoff")} · {tt("LN diese Woche")}: {kz.lnSatz || `0 ${tt("fehlen")}`}</div>}
           </div>
         </div>
       </section>

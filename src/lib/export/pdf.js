@@ -416,6 +416,12 @@ export async function baueDokument(dok) {
           const a = AUSR[block.ausrichtung[d.column.index]];
           if (a) d.cell.styles.halign = a;
         },
+        // 23.12.2026 : la suite d'un tableau sur une autre page dit encore de quoi il parle (Audit-Mappe : quelle Baustelle).
+        didDrawPage: (d) => {
+          if (!block.titel || d.pageNumber < 2) return;
+          doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(...rgb(FARBEN.ink));
+          doc.text(einzeilig(doc, `${block.titel} (Fortsetzung)`, contentW, 8, 6.5), M, marginTopCont - 4);
+        },
       });
       y = (doc.lastAutoTable ? doc.lastAutoTable.finalY : y) + 16;
     }

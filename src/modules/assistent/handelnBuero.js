@@ -32,7 +32,7 @@ async function bitten(art, personen, { satz, welt, jetzt, zeilen: vorher, leer, 
   if (!nur.length) return { halt: leer, zeilen };
   const { bittenBauen, BITTE } = await import("../planenSmart/gemeinsam/bitte.js");
   // Qui n'a pas de compte ne reçoit rien : dit AVANT le oui (push_erreichbarkeit, droit du plan). Pas lu : dit aussi, et le serveur juge à l'envoi.
-  const keins = lesen && lesen.ohneKonto ? await lesen.ohneKonto().catch(() => null) : null; const ohne = Array.isArray(keins) ? nur.filter((p) => txt(p.maId) && keins.includes(txt(p.maId))) : []; const ohneText = ohne.length ? `Ohne Konto in der App, bitte selbst ansprechen: ${ohne.map((p) => p.name).join(", ")}` : "";
+  const keins = lesen && lesen.ohneKonto ? await lesen.ohneKonto(nur.map((p) => txt(p.maId)).filter(Boolean)).catch(() => null) : null; const ohne = Array.isArray(keins) ? nur.filter((p) => txt(p.maId) && keins.includes(txt(p.maId))) : []; const ohneText = ohne.length ? `Ohne Konto in der App, bitte selbst ansprechen: ${ohne.map((p) => p.name).join(", ")}` : "";
   if (ohne.length === nur.length) return { halt: `${ohneText}. Es wird nichts gesendet.`, zeilen };
   const b = bittenBauen({ art, personen: nur.filter((p) => !ohne.includes(p)), jetztMs: jetzt.getTime() });
   const an = b.bitten.map((x) => x.name);
@@ -203,7 +203,7 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
   const b = { titel: g.titel, fehlt: [], lesart: { roh: satz }, buero: { id: g.id, satz, unklar: (d && d.unklar[0]) || ((EMPFAENGER.has(g.id) || g.alle) ? unbekannt(satz, welt) : null), fremd: (!!g.ansichten && !schirm) || (!!g.recht && !darf(g.recht, kontext)) }, wartetAufJa: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [],
     auftrag: { id: g.auftrag, titel: g.titel, stufe: g.stufe || STUFE.AUSFUEHREN, schritte: [{ porte: "", args: {}, text: platz }], vorschau: [platz, VERLAUF] } };
   const v = vollBefehl(b, { welt, schirm });
-  return { ...v, blockiert: true, entwurf: b.entwurf, pruefungen: [...(v.pruefungen || []).filter((p) => p.art === "autonomie"), { art: "buero", stand: "offen", text: "Josan liest nach …" }] };
+  return { ...v, blockiert: true, entwurf: b.entwurf, pruefungen: [...(v.pruefungen || []).filter((p) => p.art === "autonomie"), { art: "buero", stand: "offen", laeuft: true, text: "Josan liest nach …" }] };
 }
 
 /** Deuxième passe : ce qui manque, chez qui ; l'ordre s'ouvre au oui. Rien n'est écrit. `lesen` : bancs. */
@@ -223,7 +223,9 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   return { ...befehl, blockiert: false, entwurf, pruefungen, auftrag: { ...befehl.auftrag, schritte, vorschau: [...schritte.map((x) => x.text), VERLAUF] } };
 }
 const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE,
-  ohneKonto: async () => { const { erreichbarkeitLesen } = await import("../notifications/erreichbarkeit.js"); const d = await erreichbarkeitLesen(); return d && d.aktiv > 0 && Array.isArray(d.ohne_konto) ? d.ohne_konto.map((x) => txt(x && x.ma)) : null; },
+  ohneKonto: async (ids = []) => {   // d'abord la règle de l'envoi lui-même (20261223306000), pour qui a le droit d'envoyer ; sinon la lecture d'hier, avec le droit du plan
+    try { const [{ supabase }, { DEMO }] = await Promise.all([import("../../supabase.js"), import("../../lib/storage.js")]); if (DEMO) return null; const { data, error } = await supabase.rpc("team_anforderung_ohne_konto", { p_an: ids.slice(0, 200).map((x) => `ma:${x}`) }); if (!error && Array.isArray(data) && ids.length <= 200) return data.map((x) => txt(x).replace(/^ma:/, "")); } catch { /* la lecture d'hier suit */ }
+    const { erreichbarkeitLesen } = await import("../notifications/erreichbarkeit.js"); const d = await erreichbarkeitLesen(); return d && d.aktiv > 0 && Array.isArray(d.ohne_konto) ? d.ohne_konto.map((x) => txt(x && x.ma)) : null; },
   ist: () => stand("state:ist"), anwesen: () => stand("state:anwesen", {}), durchfuehrung: () => stand("state:durchfuehrung", {}), ln: () => stand("state:ln"),
   todos: async (drole) => { const { koordinationRepository } = await import("../koordination/repository.js"); const s = await koordinationRepository.uebersicht({ drole }); return s && !s.leseFehler && Array.isArray(s.todos) ? s.todos : null; },
 });

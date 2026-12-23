@@ -25,8 +25,8 @@ export const AUTOMATIK_KOMPLEMENTE = Object.freeze({
       ""
     ],
     [
-      "font-size:9px;color:#76828F}@media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{padding:0}",
-      "font-size:9px;color:#76828F}@media print{body{padding:0}"
+      "font-size:9px;color:#76828F}@media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{padding:0}@page{margin:13mm}.k{display:table;width:100%;break-inside:auto;overflow:visible}.kd,.kh{break-inside:avoid}.kh{display:table-header-group}.kh .kn{display:inline-block;padding:.6em .95em}.tm tr{break-inside:avoid}}",
+      "font-size:9px;color:#76828F}@media print{body{padding:0}@page{margin:13mm}}"
     ],
     [
       "AutomatikTor, useAutomatikDarf } from \"../lib/automatikTor.js\"; import { ",
@@ -380,7 +380,8 @@ export function vorAutomatik(pfad, quelle) {
   if (n.every((x) => x === 0)) return quelle;
   let s = quelle;
   for (const [neu, alt] of l) {
-    if (neu.startsWith("<ErledigtWaechter ") && !s.includes(neu)) continue;
+    // deux ajouts d'autres lots, plus jeunes que la porte : absents d'une révision d'avant, ils ne retirent rien (la tête, elle, les porte : vérifié par les hôtes)
+    if ((neu.startsWith("<ErledigtWaechter ") || neu.startsWith("font-size:9px;color:#76828F}@media print{")) && !s.includes(neu)) continue;
     if (s.split(neu).length !== 2) throw new Error(`NON PROUVÉ : ${pfad} : complément de la porte des automates trouvé ${s.split(neu).length - 1} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }

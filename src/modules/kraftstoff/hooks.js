@@ -9,14 +9,14 @@ import { useMemo, useSyncExternalStore } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { planungRepository, wochenLesen } from "../../data/repositories/planung.js";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";
 import { dayDate, today0 } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 import { kraftstoffRepository, kraftstoffKorrektur, kraftstoffAusnahme, FUELREQ_KEY } from "./repository.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { useLeseFehler } from "../../lib/leseFehlerHook.js";   // Z1 audit-fix 13.12 : Leitstand lu / non lu (modèle fuhrpark/hooks.js leseFehler)
 import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
-import { sGet, DEMO, aufSchreiben, neueInDerSchlange } from "../../lib/storage.js"; import { wochenPrognose, zuLoesendeOrte, kmSchluessel } from "./wochenPrognose.js"; import { tankbelegAnforderungSchliessen } from "./anforderungSchliessen.js";
+import { sGet, DEMO, aufRejeu, aufSchreiben, neueInDerSchlange } from "../../lib/storage.js"; import { wochenPrognose, zuLoesendeOrte, kmSchluessel } from "./wochenPrognose.js"; import { tankbelegAnforderungSchliessen } from "./anforderungSchliessen.js";
 import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
 import { fremderEinsatz } from "../maHeute/nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
 import { wochenStatus, selbstAntwortErlaubt } from "../bestaetigung/logic.js";
@@ -43,7 +43,7 @@ export function useKraftstoff(me) {
   });
   const daten = q.data || { anfragen: [], bewegungen: [], saldo: 0, chats: [], lohnabzuege: [] }; const gefallen = !!useLeseFehler(FUELREQ_KEY);   // MA-3 23.12 : nicht gelesen ≠ 0,00 €
   const wartendN = useSyncExternalStore(wartendAbonnieren, wartendVersion, wartendVersion);   // BA-05 : une demande mise en file hors ligne redessine TOUTES les listes
-  const schlange = useSyncExternalStore(aufSchreiben, () => neueInDerSchlange("state:fuelreq", "anfragen", "clientRequestId"), () => "");   // MA-TELEFON 23.12 : ce que la file garde vraiment
+  const schlange = useSyncExternalStore((h) => { const a = aufSchreiben(h), b = aufRejeu(h); return () => { a(); b(); }; }, () => neueInDerSchlange("state:fuelreq", "anfragen", "clientRequestId"), () => "");   // MA-TELEFON 23.12 : ce que la file garde vraiment
 
   return useMemo(() => {
     const refresh = () =>

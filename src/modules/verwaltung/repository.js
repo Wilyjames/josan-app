@@ -4036,7 +4036,7 @@ async function austrittAbsicht(mitarbeiterId, akteur, grund, mitarbeiterName) {
     if (!J) return null;
     const id = J.kaskadeId(KASKADE_ART_AUSTRITT, [mitarbeiterId]);
     await J.absichtSchreiben({ id, art: KASKADE_ART_AUSTRITT,
-      wer: clean(akteur) || clean((verlaufAkteur() || {}).name) || null,
+      wer: clean(akteur && typeof akteur === "object" ? akteur.name : akteur) || clean((verlaufAkteur() || {}).name) || null,
       drole: (verlaufAkteur() || {}).rolle || null,
       grund: clean(grund) || null, ziele: [mitarbeiterId], zweige: AUSTRITT_ZWEIGE,
       details: { name: clean(mitarbeiterName) || null } });
