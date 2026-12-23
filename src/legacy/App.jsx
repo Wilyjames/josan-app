@@ -6933,7 +6933,7 @@ const VU_KANDIDATEN=10;
 export { ISTZEIT_PFLICHT_AB }; export { MA, Stammdaten }; export { Empty, MaBestZaehler, WeekPicker, Zeiterfassung, maSichtbareKarten }; export { rechteGesten, BaustellenAdressenPanel, BueroPersonal, FunktionsListe, I, KundenStammdaten, LohnSaetze, Sec, StammTextFeld, ZertPflege, austrittGesperrteMelden, austrittMonatGesperrt, austrittMonatsKarte, demoAdmin, kvFarbe, meldeZugangEntzug }; /* eslint-disable-line react-refresh/only-export-components -- T36 : lues par modules/stammdaten/StammdatenSchirm.jsx */   // r35 : les deux écrans se rendent dans les bancs (viewAsMa = MA-Sitzung, Q4 Import) — déclarations intactes (^function …, bancs de source)
 function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,mutiereStammdaten,setIst,setAnwesen,setPsaq,setQualis,setMsgs,setWaState,waState,
   // W5 (30.09.2026, clause 241 ②) — ce que la fusion n'a pas tranché.
-  planKonflikte,setPlanKonflikte,wocheNachziehen=null,oeffneZiel=null,setWi,
+  planKonflikte,setPlanKonflikte,wocheNachziehen=null,oeffneZiel=null,
   // I1 (update 16) — la carte des Befunds, avec le décompte du Lohn-Manager.
   // `null` quand l'hôte ne la passe pas : `karteOder` en fabrique alors une
   // sur le seul magasin qu'on a, et `magazine` le DIT — ce n'est pas un repli
@@ -6942,7 +6942,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // SMART §2.4 — le volet « Verbunden » d'une Schicht lit la Bestätigung
   // (conf2) et les Ist-Zeiten (zeitbefunde) ; `null` = pas lus, et le volet
   // l'écrit « nicht gelesen », jamais « rien ».
-  conf2=null,zeitbefunde=null,
+  conf2=null,zeitbefunde=null,setWi,
   // Wortlaut 474 : la bande « Josan denkt mit » que la coque descend dans la
   // rangee des depliants au telephone (null au bureau : elle reste en tete).
   josanBand=null,josanBandZahl=null,account=null}){
