@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { lohnFaelle, lohnSicht, wechselImMonat } from "../lohn/faelle.js";
 import { ausKette, SCHRITT } from "../lohn/ausKette.js";
+import { lohnLesen, lohnMonatAus } from "../lohn/quelle.js";
+import { lohnKette } from "../../../lohn/kette1223/kette.js";
 import LohnEntscheidungen from "../lohn/LohnEntscheidungen.jsx";
 import { abschlussPruefung, abweichungZumSchnappschuss } from "../../../abschluss/logic.js";
 import { lohnAnomalien, PRUEF_URSACHE, pruefPunkte } from "../../../lohn/pruefassistent.js";
@@ -16,7 +18,7 @@ const art = (r) => r.faelle.map((f) => f.art), eins = (r, a) => r.faelle.find((f
 describe("Lohn: ein Monat, seine Entscheidungen", () => {
   it("alles gelesen und erledigt : bereit, mit einem Weg", () => {
     const r = voll(); expect(r).toMatchObject({ name: "Januar 2030", stand: "bereit", nichtGelesen: [] });
-    expect(r.faelle).toHaveLength(1); expect(r.faelle[0]).toMatchObject({ titel: "Januar 2030 kann abgeschlossen werden", geste: { ziel: { view: "lohnmonat", monat: "2030-01" } } });
+    expect(r.faelle).toHaveLength(1); expect(r.faelle[0]).toMatchObject({ titel: "Januar 2030 kann abgeschlossen werden", geste: { ziel: { view: "lohnauto", tab: "monat", monat: "2030-01" } } });
   });
   it("eine fehlende Quelle ist nie « bereit » und wird genannt", () => {
     for (const [k, wort] of [["satz", "Stand des Abschlusses"], ["pruefung", "Prüfung des Monats"], ["punkte", "Prüfung der Personen"], ["vorschuesse", "Vorschüsse"]]) { const r = voll({ [k]: null }); expect([k, r.stand, r.nichtGelesen]).toEqual([k, null, [wort]]); expect(r.faelle).toEqual([]); }
@@ -28,7 +30,7 @@ describe("Lohn: ein Monat, seine Entscheidungen", () => {
     const pruefung = abschlussPruefung({ monat: "2030-01", offeneIstZeiten: 2, offeneBelege: 1, offeneKlaerungen: 1 }), r = voll({ pruefung });
     expect(art(r)).toEqual(["abschluss", "ist", "belege", "klaerung"]); expect(r.stand).toBe("blockiert"); expect(r.faelle[0].geschehen).toBe("3 Punkte sind noch offen.");
     expect(eins(r, "ist")).toMatchObject({ titel: "2 Ist-Zeiten weichen ab und sind nicht entschieden", sonst: pruefung.punkte.find((p) => p.id === "ist").hinweis, geste: { ziel: { view: "cockpit" } } });
-    expect(eins(r, "klaerung")).toMatchObject({ titel: "1 Lohn-Klärung ist offen", geste: { ziel: { view: "lohnauto", seg: "klaerung" } } });
+    expect(eins(r, "klaerung")).toMatchObject({ titel: "1 Lohn-Klärung ist offen", geste: { ziel: { view: "lohnauto", tab: "klaerung" } } });
   });
   it("der Prüfassistent : eine Zeile je Ursache, das Ziel der Regel, keine Sache zweimal", () => {
     const z = (name, von, bis) => ({ maId: name, name, stunden: 20, schichten: [{ datum: "2030-01-09", baustelle: "Musterstadt", stunden: 15, von, bis, weekTag: "07.01-13.01.30", block: 0, tag: 2, bestaetigt: false }], vorschussOffen: 90 });
@@ -76,10 +78,10 @@ describe("Lohn: wer es sieht", () => {
 });
 
 describe("Lohn: aus der Kette von Z4", () => {
-  const st = (id, stand, x = {}) => ({ id, name: `S ${id}`, stand, zahl: null, dran: "lohn", grund: "", blockiert: false, geste: { text: "Öffnen", view: "lohnauto", anker: `lohn.${id}` }, personen: [], ...x }), k = (schritte, x = {}) => ({ monat: "2030-01", schritte, nichtGelesen: [], ...x }), aus = (l, o) => ausKette(k(l), { heute: "2030-02-03", ...o });
+  const st = (id, stand, x = {}) => ({ id, name: `S ${id}`, stand, zahl: null, dran: "lohn", grund: [], blockiert: [], geste: { text: "Öffnen", view: "lohnauto", lohnSeg: "monat", anker: `lohn.${id}` }, personen: [], ...x }), k = (schritte, x = {}) => ({ monat: "2030-01", schritte, nichtGelesen: [], ...x }), aus = (l, o) => ausKette(k(l), { heute: "2030-02-03", ...o });
   it("offen und hängt sind Entscheidungen ; fertig und wartet nicht", () => {
-    const r = aus([st("stunden", "offen", { zahl: 3, grund: "3 Schichten ohne Freigabe", personen: [{ name: "Alba Test" }, "Zoe Muster"] }), st("abzuege", "fertig"), st("pruefung", "haengt", { blockiert: true }), st("abschluss", "wartet"), st("datev", "wartet")]);
-    expect(r.faelle.map((f) => [f.art, f.titel])).toEqual([["pruefung", "S pruefung: hängt"], ["stunden", "S stunden: 3 offen"]]); expect(r.stand).toBe("blockiert"); expect(r.faelle[1]).toMatchObject({ geschehen: "3 Schichten ohne Freigabe.", wer: "Alba Test und Zoe Muster", sonst: "Januar 2030 bleibt offen.", geste: { ziel: { view: "lohnauto", anker: "lohn.stunden", monat: "2030-01" } } });
+    const r = aus([st("stunden", "offen", { zahl: 3, grund: ["3 Schichten ohne Freigabe"], personen: [{ name: "Alba Test" }, "Zoe Muster"] }), st("abzuege", "fertig"), st("pruefung", "haengt", {}), st("abschluss", "wartet", { blockiert: ["Freigabe je Person"] }), st("datev", "wartet")]);
+    expect(r.faelle.map((f) => [f.art, f.titel])).toEqual([["pruefung", "S pruefung: hängt"], ["stunden", "S stunden: 3 offen"], ["abschluss", "Januar 2030 kann noch nicht abgeschlossen werden"]]); expect(r.stand).toBe("blockiert"); expect(r.faelle[1]).toMatchObject({ geschehen: "3 Schichten ohne Freigabe.", wer: "Alba Test und Zoe Muster", sonst: "Januar 2030 bleibt offen.", geste: { ziel: { view: "lohnauto", tab: "monat", anker: "lohn.stunden", monat: "2030-01" } } });
   });
   it("nicht gelesen wird genannt, nie « bereit », nie 0", () => {
     const r = aus([st("stunden", "nicht_gelesen"), st("abschluss", "offen")]); expect(r).toMatchObject({ stand: null, nichtGelesen: ["S stunden"] }); expect(JSON.stringify(r)).not.toMatch(/: 0 offen/); expect(aus([st("abschluss", "offen")]).stand).toBe("bereit"); expect(aus([st("abschluss", "nicht_gelesen")]).stand).toBe(null);
@@ -88,5 +90,24 @@ describe("Lohn: aus der Kette von Z4", () => {
     expect(ausKette({ darf: false })).toBe(null); expect(ausKette(null)).toBe(null); expect(aus([st("abschluss", "offen")], { heute: "2030-01-20" })).toMatchObject({ stand: "offen", faelle: [] });
     const mehr = voll({ satz: { status: "geschlossen" }, exporte: { anzahl: 0 } }).faelle; expect(aus([st("abschluss", "fertig")], { mehr })).toMatchObject({ stand: "geschlossen", faelle: [{ art: "export" }] });
     expect(Object.keys(SCHRITT)).toEqual(["stunden", "abwesenheit", "abzuege", "vorschuss", "azk", "pruefung", "freigabe", "abschluss", "datev", "abrechnung"]);
+  });
+});
+
+describe("Lohn: was gelesen wurde → der Monat", () => {
+  const heute = "2030-02-03", D = (x = {}) => ({ darf: true, jePerson: true, monat: "2030-01", sd: { mitarbeiter: [] }, abschluss: {}, antraege: [], freigaben: {}, exporte: [], abrechnungen: [], konditionen: [], klaerungen: [], vorschussBeantragt: [], vorschuesseOffen: [], kraftstoffOffen: [], fuhrparkOffen: [], azk: [], abweichung: null,
+    res: { rows: [{ maId: "m1", name: "Alba Test", brutto: 400, abzuege: 80, auszahlung: 320, ohneSatz: 0 }] }, zeilen: [{ maId: "m1", name: "Alba Test", vorschussOffen: 500 }], anomalien: [], blocker: { gesamt: 1, anomalienHoch: 1, ohneSatz: 0, namen: ["Alba Test"] }, pruefung: abschlussPruefung({ monat: "2030-01", lohnBlocker: 1 }), offen: { bestaetigung: [], istOffen: [], istFehlt: [] }, ...x });
+  const M = (x) => { const d = D(x); return lohnMonatAus(d, lohnKette(d, { monat: d.monat, heute, profil: "lohn" }), heute); };
+  it("Vorschuss : Brutto weniger schon Abgezogenes ist die Grenze ; eine Zeile, nicht zwei", () => {
+    const v = M().faelle.filter((f) => f.art === "vorschuss"); expect(v).toHaveLength(1); expect(v[0].geschehen).toMatch(/höchstens 320,00\s€/);
+    const o = M({ zeilen: [], vorschuesseOffen: [{ id: "a9", typ: "vorschuss", status: "genehmigt", name: "Kim Probe", betrag: 90, abzugFaellig: "2030-01-15" }] }).faelle.find((f) => f.art === "vorschuss"); expect(o.geschehen).toMatch(/Kim Probe.*90,00.*keinen Lohn/);
+  });
+  it("ohne Recht auf den Lohn je Person kein Betrag", () => { expect(JSON.stringify(M({ jePerson: false }))).not.toMatch(/€/); });
+  it("abgeschlossen und verändert : Export neu ; nichts gelesen : genannt, nie bereit", () => {
+    const abschluss = { "2030-01": { status: "geschlossen", geschlossenAm: "2030-02-02T09:00:00Z" } }, r = M({ abschluss, abweichung: { auffaellig: true, damals: 300, jetzt: 400 }, exporte: [{ monat: "2030-01", typ: "DATEV", status: "aktuell", ts: "2030-02-02T10:00:00Z" }] });
+    expect(r.stand).toBe("geschlossen"); expect(r.faelle.find((f) => f.art === "export")).toMatchObject({ titel: "Januar 2030: Export neu erstellen", sonst: "Die letzte Datei vom 02.02.2030 kann den alten Stand zeigen." });
+    const leer = M({ res: null, zeilen: null, anomalien: null, blocker: null, pruefung: null, offen: null, azk: null, konditionen: null }); expect(leer.stand).not.toBe("bereit"); expect(leer.nichtGelesen).toEqual(expect.arrayContaining(["Nachweise und Stunden", "Prüfung", "Verträge und Stundenlöhne"]));
+  });
+  it("ohne Recht wird nichts gelesen ; eine Panne ist « nicht gelesen »", async () => {
+    let n = 0; const kette = async () => { n += 1; throw new Error("weg"); }; expect(await lohnLesen({ profil: "qm", porten: { kette } })).toBe(undefined); expect(n).toBe(0); expect(await lohnLesen({ profil: "lohn", porten: { kette } })).toBe(null); expect(n).toBe(1);
   });
 });
