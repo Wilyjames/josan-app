@@ -406,14 +406,16 @@ export const K11_APP = Object.freeze([
   Object.freeze([" import { wochenVorleser } from \"../lib/wochenNachlesen1223.js\";", ""]),
   Object.freeze(["const vorleser=wochenVorleser(wochenTags,{lesen:l=>wochenLesen(l,{basis:false,werfen:true}),tippt:inTipparbeit});   // K11 23.12 : beaucoup de semaines = par vagues (clé perf:wochen_nachlesen_1223)", ""]),
   Object.freeze(["const losAm=await vorleser(tag);", "const losAm=Date.now();"]),
+]);
+
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
-  const ma3 = (MA3_SUITE[pfad] || []).reduce((t, [neu, alt]) => (t.split(neu).length === 2 ? t.replace(neu, () => alt) : t), quelle);
   for (const [neu, alt] of Z5_NEUER_MA[pfad] || []) {
     const n = quelle.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément Z5 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     quelle = quelle.replace(neu, () => alt);
   }
+  const ma3 = (MA3_SUITE[pfad] || []).reduce((t, [neu, alt]) => (t.split(neu).length === 2 ? t.replace(neu, () => alt) : t), quelle);
   let s = vorAutomatik(pfad, ma3);
   if (pfad === "src/styles.js") {   // CSS-SOCLE (23.12) : lignes entières de CSS_STYLES, une fois chacune ou absentes (fichier d'avant)
     const z = s.split("\n");
