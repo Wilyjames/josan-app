@@ -1,0 +1,61 @@
+// C4-ABNAHME-3 · 23.12.2026 — VIER ÉPREUVES qui disent quand un défaut de prets/C4-ABNAHME-3.md est réparé. Sortie 0 = vert, 1 = rouge, 2 = pas de verdict.
+// Hors de __tests__ exprès : une épreuve rouge n'arrête aucune chaîne. Rien n'est écrit, tout est inventé.
+//   node scripts/planspiel-direkt-wege-1223/proben.mjs M1 <CLES….tsv> <bus>     Material fehlt → die Einsatzleitung sagt es auch
+//   node scripts/planspiel-direkt-wege-1223/proben.mjs M2 <CLES….tsv> <bus>     nur die Uhr rückt vor → die Stadt folgt
+//   node scripts/planspiel-direkt-wege-1223/proben.mjs M3 <bus>                 ein Raum nicht gelesen → der Satz oben sagt es
+//   node scripts/planspiel-direkt-wege-1223/proben.mjs D1 <bus>                 jeder Raumreiter lässt sich anklicken (1440, 1280, 390)
+// <bus> = la racine d'un dépôt sur reprise/plan-1217. M1 et M2 se lancent dans un dépôt où les branches du direct sont réunies ; M3 et D1 n'ont besoin que du bus.
+import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { fileURLToPath } from "node:url"; import { createRequire } from "node:module"; import { execFileSync } from "node:child_process";
+process.on("uncaughtException", (e) => { console.log("  " + String(e.stack || e).split("\n").slice(0, 3).join(" ")); console.log("KEIN URTEIL"); process.exit(2); });
+const [was, ...arg] = process.argv.slice(2), HIER = path.dirname(fileURLToPath(import.meta.url));
+const ende = (rot, zeilen) => { for (const z of zeilen) console.log("  " + z); console.log(`${was}: ${rot === null ? "KEIN URTEIL" : rot ? "ROT" : "GRÜN"}`); process.exit(rot === null ? 2 : rot ? 1 : 0); };
+const tagUm = (h) => { const t = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date()), z = new Date(`${t}T12:00:00Z`), off = +new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", hourCycle: "h23" }).format(z) - 12; return `${t}T${h}+0${off}:00`; };
+
+async function motor() {
+  const [karte, bus] = arg; if (!bus) ende(null, ["Aufruf: proben.mjs " + was + " <CLES….tsv> <bus>"]);
+  const M = await import("./bank-daten.mjs"); M.uhrStellen(tagUm(was === "M2" ? "02:30:00" : "10:00:00"));
+  const B = await M.oeffnen({ karte, bus: path.resolve(bus, "docs/plan-1217/planspiel-direkt-1223") });
+  const da = new Set(B.teile.map((t) => t.name)), fehlt = ["bau", "einzel", "haeuser"].filter((n) => !da.has(n)); if (fehlt.length) ende(null, ["In diesem Stand fehlen die Teile: " + fehlt.join(", ")]);
+  return { M, B };
+}
+const raum = (D1, haus) => (D1.h[haus] && (D1.h[haus].r || [])).flatMap((r) => r.d).map((i) => D1.o[i]);
+
+if (was === "M1") {
+  const { B } = await motor(), K = B.kontextNeu({ sb: B.sb, jetzt: Date.now(), profil: "chefin" }); await B.laufen(K, B.teile); const D1 = K.werte.get("D1"); if (!D1) ende(null, ["D1 nicht geliefert"]);
+  // les Schichten que le Wochenplan retient pour du Material, et la même Schicht chez l'Einsatzleitung
+  const offen = [...new Map(raum(D1, "wochenplan").filter((o) => o.a === "schicht" && o.b.some((b) => /^Material/.test(b[0]) && /^(w|x)$/.test(b[1]))).map((o) => [o.n + o.u, o])).values()], bei = raum(D1, "einsatzleitung"), zeilen = []; let rot = 0, n = 0;
+  for (const o of offen) { const tag = (/^\d\d\.\d\d\.\d{4}/.exec(o.u) || [])[0], uhr = (/\d\d:\d\d–\d\d:\d\d/.exec(o.u) || [])[0], e = bei.find((x) => x.a === "schicht" && x.n === o.n && x.u.includes(tag) && (!uhr || JSON.stringify(x.q).includes(uhr))); if (!e) continue; n += 1;
+    const sagt = e.z !== "ok" && /material|lager/i.test(e.g + (e.q ? e.q[3] : "")), gut = sagt || (e.z !== "ok" && !/nichts, was gelesen/.test(e.q[3]) && /material|lager/i.test(JSON.stringify(e.q))); if (!gut) rot += 1; zeilen.push(`${o.n} ${tag}: Wochenplan „${o.b.find((b) => /^Material/.test(b[0]))[0]}“ · Einsatzleitung ${e.z}, fehlt: „${e.q[3]}“ ${gut ? "gut" : "← sagt es nicht"}`); }
+  await B.zu(); ende(n ? rot > 0 : null, n ? zeilen : ["Keine Schicht mit offenem Material in beiden Häusern"]);
+}
+if (was === "M2") {
+  // die Nacht von gestern 22:00 bis heute 06:00 : um 02:30 läuft sie, um 10:00 ist sie vorbei. Dazwischen ändert sich keine Tabelle.
+  const { M, B } = await motor(), lauf = async (K, nur) => { await B.laufen(K, B.teile, nur ? { nur } : {}); return K; }, neu = (alt) => B.kontextNeu({ sb: B.sb, jetzt: Date.now(), profil: "chefin", ...(alt ? { alt } : {}) });
+  const K1 = await lauf(neu()), text = (K) => { const h = K.werte.get("D1").h; return Object.fromEntries(["einsatzleitung", "wochenplan", "mitarbeiter", "sakra", "berichte"].map((k) => [k, h[k].a + " | " + h[k].r.map((r) => r.n + " " + r.d.length).join(", ")])); }, nacht = text(K1);
+  M.uhrStellen(tagUm("10:00:00")); const nur = B.betroffen(B.teile, ["uhr"]), K2 = await lauf(neu(K1), nur), uhr = text(K2), ganz = text(await lauf(neu()));
+  await B.zu(); const zeilen = [], anders = Object.keys(ganz).filter((k) => ganz[k] !== nacht[k]), alt = Object.keys(ganz).filter((k) => ganz[k] !== uhr[k]);
+  for (const k of alt) zeilen.push(`${k}: nach der Uhr „${uhr[k].slice(0, 110)}“ · richtig wäre „${ganz[k].slice(0, 110)}“`);
+  ende(anders.length ? alt.length > 0 : null, zeilen.length ? zeilen : [anders.length ? "Alle Häuser folgen der Uhr: " + anders.join(", ") : "Zwischen Nacht und Tag ändert sich in dieser Welt nichts"]);
+}
+if (was === "M3" || was === "D1") {
+  const [bus] = arg; if (!bus) ende(null, [`Aufruf: proben.mjs ${was} <bus>`]); const wurzel = path.resolve(bus, "docs/plan-1217"), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "probe-")), datei = path.join(tmp, "muster.html");
+  const daten = path.join(tmp, "daten"), seite = (...x) => execFileSync("node", [path.join(HIER, "seite-bauen.mjs"), wurzel, tmp, ...x], { stdio: "ignore" });
+  seite(); let HAUS1 = null;
+  if (was === "M3") {
+    // l'exemplaire anonyme, avec deux pièces vides rendues « nicht gelesen », comme le Bauer « haeuser » les livre
+    fs.mkdirSync(daten); for (const n of ["d1", "d2"]) fs.copyFileSync(path.join(tmp, "muster-daten", n + ".json"), path.join(daten, n + ".json"));
+    const d3 = JSON.parse(fs.readFileSync(path.join(tmp, "muster-daten", "d3.json"))), pf = path.join(tmp, "echt/bau/zusatz-profil.json"); if (!d3.profil) d3.profil = JSON.parse(fs.readFileSync(pf)); fs.writeFileSync(path.join(daten, "d3.json"), JSON.stringify(d3));
+    const d1 = JSON.parse(fs.readFileSync(path.join(daten, "d1.json"))); HAUS1 = Object.keys(d1.h).filter((k) => !d1.h[k].a && d1.h[k].r.filter((r) => !r.d.length).length >= 2).slice(0, 3);
+    for (const k of HAUS1) for (const r of d1.h[k].r.filter((x) => !x.d.length).slice(0, 2)) r.l = "Konten: nicht gelesen."; fs.writeFileSync(path.join(daten, "d1.json"), JSON.stringify(d1)); seite(daten); }
+  const b = await createRequire(import.meta.url)("playwright").chromium.launch(), zeilen = []; let rot = 0, n = 0;
+  for (const w of was === "M3" ? [1440] : [1440, 1280, 390]) {
+    const p = await b.newPage({ viewport: { width: w, height: w > 500 ? 900 : 844 } }); await p.goto("file://" + datei); if (!(await p.waitForFunction(() => window.FERTIG === 1, null, { timeout: 30000 }).then(() => true, () => false))) { await b.close(); ende(null, ["Die Seite startet nicht"]); }
+    const haeuser = HAUS1 || await p.evaluate(() => Object.keys(HAUS).filter((k) => !/^(bs|ma|mod|bed|ort|g\d)/.test(k) && HAUS[k].r.length > 1)); let zu = 0, alle = 0;
+    for (const k of haeuser) {
+      await p.evaluate((x) => { S.ruhig = true; act("haus:" + x); }, k); await p.waitForTimeout(350);
+      if (was === "M3") { n += 1; const t = await p.evaluate(() => document.querySelector("#innenKopf .antw").innerText.trim()); const gut = /nicht gelesen/i.test(t); if (!gut) rot += 1; zeilen.push(`${k}: 2 Räume „Konten: nicht gelesen.“ · oben steht „${t}“ ${gut ? "gut" : "← sagt es nicht"}`); continue; }
+      const r = await p.evaluate(() => [...document.querySelectorAll("#raumtabs [data-raum]")].map((e) => { const q = e.getBoundingClientRect(), t = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2); return e.contains(t); })); alle += r.length; zu += r.filter((x) => !x).length; }
+    if (was === "D1") { n += alle; rot += zu; zeilen.push(`${w}: ${zu} von ${alle} Reitern verdeckt (${haeuser.length} Häuser)`); } await p.close(); }
+  await b.close(); fs.rmSync(tmp, { recursive: true, force: true }); ende(n ? rot > 0 : null, zeilen);
+}
+ende(null, ["Unbekannt. M1, M2, M3 oder D1"]);
