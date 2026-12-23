@@ -1,5 +1,19 @@
 # C2-PLAN-EINSTELLEN (ligne 17)
 
+PRÊT · ligne 18 : `einst_pult` (PULT), Bauer `einst` (Z_einst) · c2/direkt-einstellen-1223 @ 44af49fab06 · égalité 73600/73600 (lignes 17 et 18 ensemble) · 13 + 206 ms
+
+EN COURS · L1 « Régler pour de vrai »
+
+- **Migration à poser : `20261223023000_planspiel_regler_zahlen_1223.sql`** + inverse. Une fonction de lecture, direction seule, aucun texte d'Auftrag : horloges, limites du Netz, niveaux posés à la main avec leur raison, nombres d'Aufträge. Raison : ces tables sont fermées à toute session, et `zwilling_auftraege_lesen` s'arrête à 200. Sans elle : ces parts valent null et sont dites « nicht gelesen » ; le reste se livre.
+- Le script Python est rejoué tel quel sur le même monde. À nombre égal d'Aufträge il laissait l'ordre au hasard ; ici l'ordre est par nom. Sans aucun Auftrag il tombe ; le Bauer rend 0.
+- Écarts voulus : dates à l'heure de Berlin toute l'année (le script ajoutait toujours une heure) ; `stand` = heure de la lecture ; champ `nichtGelesen`.
+- « Ne relire que ce qui change » : un réglage changé refait ces Teile (≈ 2,5 s sur le banc avec les effets), une clé changée refait Z_einst. Z_einst est renvoyé entier (505 Ko).
+- `ausfuhr` écrivait `pult.json` avec plus de champs (vorgaenge, versionen, autonomie …) : Z_einst ne les lit pas, PULT ne les porte pas.
+- Le masquage du bus avait pris « weiss » pour un lieu dans `klar.py` ; corrigé ici.
+- 253 réglages sur 1.095 n'ont pas de maison, comme avec le script d'origine.
+
+## Ligne 17
+
 PRÊT · `einst_katalog`, `einst_auswahl`, `einst_wirkung`, `einstellen` · c2/direkt-einstellen-1223 @ 6de5892ba71 · égalité 15061/15061 · 1367 ms
 
 - **Livrent** RKAT et RQ (catalogue et ses lectures), EAUS (réglages par maison), EWIRK (effets), EINSTELLEN (forme de `einstellen.json`, lue par `rest.mjs` → `ei`).
