@@ -24,4 +24,8 @@ describe("Entscheidungen dans Mein digitaler Zwilling", () => {
     expect(html).not.toContain('aria-expanded="true"'); expect((html.match(/data-fall=/g) || []).length).toBe(5); expect(html).toContain("Alle zeigen (7)");
     expect(unten).toBeGreaterThan(html.lastIndexOf("data-fall=")); expect(html.slice(0, unten)).not.toContain("nicht gelesen"); expect(/<summary>([^<]*)</.exec(html.slice(unten))[1]).toBe("Entschieden · 2 nicht gelesen");
   });
+  it("der Tag steht vorn und einmal; ein anderer Tag bleibt im Titel; offen steht der ganze Titel", () => {
+    const x = { ...e, tag: "Sa 26.12.", titel: "Übungstal: Schicht am Sa 26.12.2026 abgelehnt, frei bis So 27.12.2026" }, zeile = (auf) => r(h(Fall, { e: x, auf, onAuf: () => {}, onNehmen: () => null, onZiel: () => {} })).replace(/<[^>]+>/g, "");
+    expect(zeile(false)).toContain("Sa 26.12. · Übungstal: Schicht abgelehnt, frei bis So 27.12.2026"); expect(zeile(true)).toContain(x.titel); expect(ZNE_CSS).toContain(".zne-tag{white-space:nowrap");
+  });
 });
