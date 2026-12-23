@@ -2210,4 +2210,4 @@ function fzGegenteilWeg(fahrzeug, neuMaId, altMaId, bis) {
   catch (e) { console.warn("[fuhrpark] Gegenteil-Glocke", e); }
 }
 import { gleichzeitigAn, gleichzeitigeFelder, gleichzeitigFehler, wertNorm } from "./gleichzeitig.js"; import { panneWerkstattAn, fahrzeugeNachPanne, fahrzeugeNachReparatur } from "./panneWerkstatt1213.js";   // Z1 N3 (13.12) — import en bas (aucune ligne citée ne bouge)
-import { fix403Tor } from "../../lib/fix403.js";   // ROUGES 403 (18.12) — import en bas (aucune ligne citée ne bouge)
+import { fix403Tor } from "../../lib/fix403.js"; import "./schadenWarten.js"; /* MA-TELEFON 23.12 : le rejeu écoute dès que le Fuhrpark est chargé */   // ROUGES 403 (18.12) — import en bas (aucune ligne citée ne bouge)

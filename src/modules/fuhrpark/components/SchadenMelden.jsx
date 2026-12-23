@@ -4,11 +4,11 @@
 //  MEIN FAHRZEUG du profil. Rien sans l'interrupteur fuhrpark:schaden_jedes_fahrzeug.
 //  La règle vit dans schadenMelden.js ; la porte la rejuge.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useRef, useState } from "react"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useRef, useState } from "react"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-B BAS) : plus de datetime-local natif
 import { clean } from "../../../lib/format.js";
 import { queryClient } from "../../../data/queryClient.js";
-import { fuhrparkRepository } from "../repository.js";
+import { schadenMeldenOderWarten, schadenWartende, schadenVerwerfen, aufSchadenWarten, SCHADEN_WARTET_TEXT } from "../schadenWarten.js";
 import { fotosVorbereiten, fotosAblegen, FZ_FOTO_OHNE_NETZ_TEXT, fotoWartetZusatz } from "../fotoAnhang.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { auditFix1208An } from "../auditFix1208.js";
@@ -28,6 +28,9 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
   // un `clientRequestId` gardé d'un essai à l'autre (la porte le connaît : un essai rejoué rend la même Meldung).
   const [fotoPrep, setFotoPrep] = useState(false); const lauf = useRef(false); const rufRef = useRef(null);
   const [quittung, setQuittung] = useState("");   // C3 (clé) : ce qui est parti reste lisible après la fermeture
+  // MA-TELEFON 23.12 : ce qui attend le réseau reste écrit ici jusqu'à son arrivée.
+  const [wartend, setWartend] = useState([]);
+  useEffect(() => { let da = true; const holen = () => { schadenWartende().then((l) => da && setWartend(l)).catch(() => {}); }; holen(); const ab = aufSchadenWarten(holen); return () => { da = false; ab(); }; }, []);
   if (!schadenJedesFahrzeugAn({ an }) || nurLesen) return null;
   const genutzt = genutzteFahrzeuge({ fp, fahrgemeinschaften, fahrten: schadenHandfahrtAn() ? fahrten : [], ma: me });   // NUIT 21.11 (n°178) : sous clé, les Fahrten saisies à la main comptent
   const liste = (fp.fahrzeuge || []).filter((f) => genutzt.includes(f.id));
@@ -35,7 +38,8 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
   const zp = zeit ? new Date(zeit) : new Date(jetzt);
   const alt = jetzt - zp.getTime() > SCHADEN_MAX_TAGE * 86400000;
   const verletztHinweis = unfallVerletztHinweis(art, { arbeitsunfallAn: (() => { try { return schalterAn(ARBEITSUNFALL_SCHALTER) === true; } catch { return false; } })() });   // C35 : null hors Unfall ou AUS
-  if (!offen) return <>{auditFix1208An() && quittung && <p className="mx-hint2" role="status" data-anker="fuhrpark-schaden-quittung">{quittung}</p>}<button type="button" className="mx-btn line" data-anker="fuhrpark-schaden-melden-ma" onClick={() => { const t = Date.now(); setJetzt(t); setZeit(lokal(new Date(t))); setQuittung(""); setOffen(true); }}>{fzI("⚠")}{tt(SCHADEN_TEXTE.knopf)}</button></>;
+  const warteListe = wartend.map((w) => <p key={w.clientRequestId} className="mx-hint2" role="status" data-anker="fuhrpark-schaden-wartet">⏳ {tt(SCHADEN_ART_WORT[w.art] || "Meldung")} · {[w.kennzeichen, w.zeitpunkt && new Date(w.zeitpunkt).toLocaleString("de-DE", { timeZone: "Europe/Berlin", dateStyle: "short", timeStyle: "short" })].filter(Boolean).join(" · ")} — {w.fehler ? klartextBreit(tt(w.fehler)) : tt("wartet auf Netz")}{w.fehler && <> <button type="button" className="chip-pick" onClick={() => { schadenVerwerfen(w.clientRequestId); }}>{tt("Entfernen")}</button></>}</p>);
+  if (!offen) return <>{warteListe}{auditFix1208An() && quittung && <p className="mx-hint2" role="status" data-anker="fuhrpark-schaden-quittung">{quittung}</p>}<button type="button" className="mx-btn line" data-anker="fuhrpark-schaden-melden-ma" onClick={() => { const t = Date.now(); setJetzt(t); setZeit(lokal(new Date(t))); setQuittung(""); setOffen(true); }}>{fzI("⚠")}{tt(SCHADEN_TEXTE.knopf)}</button></>;
   const senden = async () => {
     if (busy || lauf.current) return;
     if (fotoPrep) { setFehler(tt("Foto wird vorbereitet … bitte kurz warten")); return; }
@@ -45,9 +49,10 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
     setBusy(true); setFehler("");
     try {
       const fa = foto ? await fotosAblegen([foto], `Schaden-${fzId}`) : { ids: [], ohneNetz: false };
-      const r = await fuhrparkRepository.schadenMelden({ fahrzeugId: fzId, maId: me.id, maName: me.name, art, beschreibung: text,
+      const r = await schadenMeldenOderWarten({ kennzeichen: (liste.find((x) => x.id === fzId) || {}).kennzeichen || null, fahrzeugId: fzId, maId: me.id, maName: me.name, art, beschreibung: text,
         zeitpunkt: zp.toISOString(), ort, spaetGrund: alt ? spaet : null, ...(fa.ids[0] ? { fotoId: fa.ids[0] } : {}), clientRequestId: rufRef.current });
       rufRef.current = null;
+      if (r && r.wartet) { toast && toast(tt(SCHADEN_WARTET_TEXT) + (fa.ohneNetz ? " · " + tt(FZ_FOTO_OHNE_NETZ_TEXT) : "") + (verletztHinweis ? " · " + tt(verletztHinweis) : ""), "warn"); setOffen(false); setText(""); setSpaet(""); setOrt(""); setFoto(null); return; }
       queryClient.invalidateQueries({ queryKey: ["fuhrpark"] });
       toast && toast(fz4Toast("✓", tt(`${SCHADEN_ART_WORT[art]} gemeldet — der Fuhrpark wurde benachrichtigt`) + (fa.ohneNetz ? " · " + tt(FZ_FOTO_OHNE_NETZ_TEXT) : "") + (r && r.monatGeschlossen ? " · " + tt(SCHADEN_TEXTE.monatZu) : "") + fotoWartetZusatz(fa, tt) + (verletztHinweis ? " · " + tt(verletztHinweis) : "")), fa.wartend ? "warn" : (fa.ohneNetz || (r && r.monatGeschlossen)) ? "warn" : undefined);   // audit L6 : la photo qui attend le réseau se dit, en warn   // NUIT 21.11 (n°179) : sous clé, le mois clos se dit
       setQuittung(`${tt(SCHADEN_ART_WORT[art])} ${tt("gemeldet")} · ${(liste.find((x) => x.id === fzId) || {}).kennzeichen || ""} · ${zp.toLocaleString("de-DE", { timeZone: "Europe/Berlin", dateStyle: "short", timeStyle: "short" })}` + (r && r.monatGeschlossen ? " · " + tt(SCHADEN_TEXTE.monatZu) : ""));
@@ -68,7 +73,7 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
         </div>
         {verletztHinweis && <p className="mx-hint2" role="note" data-anker="fuhrpark-unfall-verletzt">{tt(verletztHinweis)}</p>}
         <label className="mx-fld">{tt("Wann? (darf in der Vergangenheit liegen)")}
-          <DatumZeitFeld max={lokal(new Date(jetzt))} value={zeit} onChange={(e) => setZeit(e.target.value)} /></label>
+          <DatumZeitFeld feldKlasse="inp mx-q-datum mx-q-zeit" max={lokal(new Date(jetzt))} value={zeit} onChange={(e) => setZeit(e.target.value)} /></label>
         {alt && <label className="mx-fld">{tt("Warum erst jetzt? (Pflicht, älter als 7 Tage)")}<input className="mx-inp2" value={spaet} onChange={(e) => setSpaet(e.target.value)} /></label>}
         <label className="mx-fld">{tt("Wo? (optional)")}<input className="mx-inp2" value={ort} onChange={(e) => setOrt(e.target.value)} /></label>
         <label className="mx-fld">{tt(SCHADEN_TEXTE.beschreibungPflicht)}<textarea className="mx-inp2" rows={3} value={text} onChange={(e) => setText(e.target.value)} /></label>
