@@ -13,7 +13,7 @@ describe("4 · Kontrollen", () => {
   it("lundi de la semaine", () => { expect([montagVon(HEUTE), montagVon("2026-12-27"), montagVon("2026-12-21")]).toEqual(["2026-12-21", "2026-12-21", "2026-12-21"]); });
   it("les Baustellen où l'on travaille, avec leurs jours finis sans Kontrolle ; rien pour un jour à venir ni pour un chantier quitté", () => {
     const t = k(); expect(t).toMatchObject({ teil: 4, gelesen: true, zahl: 2, ue: 0 }); expect(t.faelle.map((f) => [f.wo, f.stueck, f.seit, f.tag])).toEqual([["Ort A", 4, "2026-12-14", "2026-12-24"], ["Ort C", 1, "2026-12-21", null]]);
-    expect(t.faelle[0]).toMatchObject({ art: "Noch keine Kontrolle", warum: "4 Schicht-Tage ohne Kontrolle. Seit KW 51 ist keine Kontrolle eingetragen." });
+    expect(t.faelle[0]).toMatchObject({ art: "Keine Kontrolle eingetragen", warum: "4 Schicht-Tage ohne Kontrolle. Seit KW 51 ist keine Kontrolle eingetragen." });
   });
   it("une Kontrolle compte dès qu'elle est confirmée ou que son document est fini ; un Entwurf, non", () => {
     expect(k({ elkontrolle: { "21.12-27.12.26|0|0": { status: "bestaetigt" } } }).faelle.find((f) => f.wo === "Ort A")).toMatchObject({ stueck: 1, seit: "2026-12-22", letzte: "2026-12-21", art: "Seit der letzten Kontrolle gearbeitet" });
@@ -24,14 +24,18 @@ describe("4 · Kontrollen", () => {
     expect(qmKontrollen({ weeks: [W("21.12-27.12.26", new Date(2026, 11, 21), [kasten("Ort S", [0], { tag: { status: "Storniert (bezahlt)" } })])], elkontrolle: {}, dokumente: [], heute: HEUTE }).zahl).toBe(0);
     for (const o of [{ weeks: null }, { elkontrolle: null }, { dokumente: null }]) expect(k(o)).toMatchObject({ gelesen: false, zahl: null, faelle: null });
   });
-  it("la ligne de l'app : un bouton, sans date de retard inventée", () => { expect(zeileVon(k().faelle[0], HEUTE)).toMatchObject({ was: "Noch keine Kontrolle", wo: "Ort A", geste: "Kontrolle vorbereiten", bis: null, dringend: false }); });
+  it("la même fenêtre que la ville : une semaine plus vieille que 26 semaines ne change rien, quel que soit celui qui la lit", () => {
+    const uralt = W("01.06-07.06.26", new Date(2026, 5, 1), [kasten("Ort A", [0, 1, 2])]), q = (weeks) => ({ weeks, wochenFehlend: 0, lnState: {}, durchfuehrung: {}, elkontrolle: {}, nks: [], qualis: null, dokumente: [] });
+    expect(k({ weeks: [uralt, ALT, NEU] })).toEqual(k()); expect(qmAudit({ quellen: q([uralt, ALT, NEU]), heute: HEUTE })).toEqual(qmAudit({ quellen: q([ALT, NEU]), heute: HEUTE }));
+  });
+  it("la ligne de l'app : un bouton, sans date de retard inventée", () => { expect(zeileVon(k().faelle[0], HEUTE)).toMatchObject({ was: "Keine Kontrolle eingetragen", wo: "Ort A", geste: "Kontrolle vorbereiten", bis: null, dringend: false }); });
 });
 
 describe("6 · Audit", () => {
   const quellen = { weeks: [ALT, NEU], wochenFehlend: 0, lnState: {}, durchfuehrung: {}, elkontrolle: {}, nks: [], qualis: null, dokumente: [] };
   it("seulement les Baustellen de cette semaine ; ce qui manque est nommé avec les mots de la Audit-Mappe ; ce qui n'est pas mesuré n'est pas « fehlt »", () => {
     const t = qmAudit({ quellen, heute: HEUTE }); expect(t.gelesen).toBe(true); expect(t.faelle.map((f) => f.wo)).toEqual(["Ort A", "Ort C"]); const a = t.faelle.find((f) => f.wo === "Ort A");
-    expect(a.warum).toContain("Leistungsnachweis"); expect(a.warum).toContain("Baustellenkontrolle"); expect(a.warum).not.toContain("PSA"); expect(a.stueck).toBe(a.warum.split(" · ").length);
+    expect(a.warum).toContain("Leistungsnachweis"); expect(a.warum).toContain("Baustellenkontrolle"); expect(a.warum).not.toContain("PSA"); expect(a.warum).toMatch(/^Seit KW 51: /); expect(a.stueck).toBe(a.warum.split(" · ").length);
   });
   it("pas lu", () => { expect(qmAudit({ quellen: null, heute: HEUTE })).toMatchObject({ gelesen: false, zahl: null }); expect(qmAudit({ quellen: { ...quellen, weeks: null }, heute: HEUTE }).gelesen).toBe(false); });
 });

@@ -16,12 +16,15 @@ import { useAbweichungenWelt } from "../hooks.js";
 import { qmLeitwerk } from "../qmLeitwerk.js";
 import { mappeQuellenLaden } from "../mappeQuellen.js";
 import { qmAudit, qmKontrollen, qmWoche } from "../qmTeile2.js";
+import { qmStundenOhneLn } from "../qmStunden.js";
 import { nachfassSehen, nachfassWeg, vorlageLegen } from "../abweichungVorlage.js";
 import QmNachfassen from "./QmNachfassen.jsx";
 import { kannNachfassen, zeilenVon } from "../qmTafel.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 
 const WARTEN_MS = 20 * 1000;
+/** « Stunden ohne Leistungsnachweis » vient des mêmes sources que les parties 4 et 6 ; la même règle et la même ligne que la ville (qmZwei.js). */
+const mitStunden = (w, quellen, heute) => { if (!quellen) return w; const st = qmStundenOhneLn({ ...quellen, heute }); return { ...w, gelesen: w.gelesen || st.wert !== null, zahlen: [...(w.zahlen || [{ name: "Abweichungen", wert: null, einheit: "", vorwoche: null, leer: "nicht gelesen" }]), st] }; };
 
 /** Pur (bancs, scènes) : `leitwerk` = ce que rend qmLeitwerk. `laedt` : d'autres cas arrivent encore ; avant la fin, ni « rien » ni « Ja », et un nombre dit « bisher » ; un « Nein » trouvé reste vrai, il se dit tout de suite.
  *  Premier écran court (Chef, 19:40) : la réponse et les cinq premières lignes de la première partie qui a des cas ; les autres parties sont fermées dessous, avec leur nombre. */
@@ -70,7 +73,7 @@ export default function QmTafel({ welt = null, profil = "qm", jetzt = Date.now }
   const q = useMemo(() => qmLeitwerk(file, { heute, abweichungen }), [file, heute, abweichungen]);
   // parties 4 et 6 : les semaines, les Kontrollen et les Nachweise que la Audit-Mappe lit déjà (même mémoire) ; seulement quand la première liste est là, elle passe avant
   const mappe = useQuery({ queryKey: ["audit", "mappe-quellen"], queryFn: mappeQuellenLaden, enabled: !laedt || zuLange, staleTime: 10 * 60 * 1000 }), quellen = mappe.data || null;
-  const spaeter = useMemo(() => ({ laedt: !quellen && !mappe.isError, teile: [qmKontrollen({ ...(quellen || {}), heute }), qmAudit({ quellen, heute }), qmWoche({ abweichungen, heute })] }), [quellen, mappe.isError, abweichungen, heute]);
+  const spaeter = useMemo(() => ({ laedt: !quellen && !mappe.isError, teile: [qmKontrollen({ ...(quellen || {}), heute }), qmAudit({ quellen, heute }), mitStunden(qmWoche({ abweichungen, heute }), quellen, heute)] }), [quellen, mappe.isError, abweichungen, heute]);
   const darf = darfSchreiben("nachfassen", profil, schreibRechteAktuell()), fertig = !laedt || zuLange;
   // la ville a demandé « Nachfassen » pour un cas : on le cherche dans cette liste, une fois qu'elle est là
   useEffect(() => {
