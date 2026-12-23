@@ -1,5 +1,28 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
+## PRÊT, lot 14 (pages qui sautent, haut du Wochenplan) : `c4/app-css-buero-1223` @ 34dded1ba53 (contient les lots 1 à 13)
+Base : h96l @ a265c4b333c. Trois feuilles : `dispo.js`, `koordination.js`, `qm.js`. Aucune clé, aucune migration, aucun code d'écran.
+
+1. **Les pages ne sautent plus au chargement** (dès 768). Mesure du navigateur, 0 = rien ne bouge, au-delà de 0,1 on le voit :
+
+| Écran | 768 avant → après | 1440 | 1906 |
+|---|---|---|---|
+| Koordination (Lage) | 0,85 → 0 | 0,64 → 0 | 0,36 → 0 |
+| GF-Cockpit | 0,59 → 0 | 0,52 → 0 | 0,05 → 0 |
+| Projekte | 0,45 → 0,07 | 0,29 → 0,04 | 0,12 → 0,03 |
+| Aufgaben | 0,33 → 0 | sous 0,05 → 0 | sous 0,05 → 0 |
+| Auditmappe | 0,58 → 0,06 | 0,35 → 0,07 | 0,20 → 0,11 |
+
+   Ce qui se charge garde un écran de place, comme `.skel-lade` le fait déjà. GF-Cockpit : la carte « Ressourcen » tombait tout en haut après coup ; elle est maintenant avec les autres cartes du Zwilling, sous le métier.
+2. **Le Wochenplan commence plus haut** (dès 1024) : tableau à 1615 au lieu de 2014 (1440), 1449 au lieu de 1969 (1906), 1974 au lieu de 2317 (1024). Les bandeaux restent dans l'ordre voulu par le Chef ; les petits se mettent à deux ou quatre par ligne. L'assistant au repos est plus court : le vendredi et « Frei geworden » se voient en faisant défiler sa liste.
+
+**Question au Chef** : pour aller plus loin, il faudrait mettre Matrix, Reihenfolge, Optimierbar, Unterkunft, Plan/Ist et Zwilling **sous** le tableau. Ses ordres ont fixé leur place, donc je n'y touche pas sans son oui.
+
+**Images** : `buero-wochenplan-1440-avant-apres.jpg`, `buero-wochenplan-1906-avant-apres.jpg`.
+**Tests** sur ce sha : 162 fichiers, 2455 verts. Écartés de cette liste, rouges aussi sur h96l sans mes lots : `audit-schirm-rendu`, `neu-unten-1221`, `app-kopplung`, `mz-1218` (`App.jsx` a changé, leur empreinte non ; et un faux module de test incomplet).
+**Pas réglé** : Mein digitaler Zwilling à 768 (0,26), Wochenplan à 1906 (0,09 à 0,24 selon l'essai).
+**Pas joué** : la suite entière, Safari, un vrai écran.
+
 ## PRÊT, lot 13 (les menus du bureau) : `c4/app-css-buero-1223` @ f892328c37e (contient les lots 1 à 12)
 Base : `reprise/c2-h96l-1223` @ a265c4b333c, réunie dans ma branche. Un conflit dans `scripts/planspiel-abnahme-1222/bank.mjs`, résolu : les deux côtés gardés. Aucune migration, aucune clé, aucune donnée.
 Une feuille neuve, `src/styles/refonte/menues.js`, à partir de 768 seulement. **La forme change, aucune fonction ni aucun texte n'est ôté.** Au Chef de dire si c'est beau.

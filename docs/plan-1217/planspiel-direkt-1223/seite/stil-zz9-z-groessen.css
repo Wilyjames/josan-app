@@ -10,7 +10,7 @@
 @media(min-width:951px) and (max-width:1010px){#zband .zchip i.lw{display:none}#zband .zchip .kw{display:inline}}
 /* In der App (Live, Stand, Menü und Pfeil im Kopf) steht mehr in der Zeile als in der Kopie:
    das schmalste Telefon rückt an die Ränder, quer und bei 200 % tragen „Live“, die Uhrzeit und der Punkt den Stand ; alles andere liest die Stimme, und ein Tipp zeigt es */
-@media(max-width:344px) and (min-height:521px){#rahmen header{padding:0 0 0 var(--a1)}#rahmen #zband.direkt .zb1{padding:0 2px}}
+@media(max-width:344px) and (min-height:521px){#rahmen header{padding:0 0 0 var(--a3)}#rahmen #zband.direkt .zb1{padding:0 2px}#rahmen .rechts .knopf,#rahmen .rechts .rund{min-width:40px;width:40px}}
 @media(max-width:950px) and (max-height:520px){#rahmen:not(.voll) #zband.direkt:not(.aus):not(.da){flex-shrink:0}}
 @media(max-width:830px) and (max-height:520px){#rahmen .rechts .tour{padding:0}#rahmen .rechts .tour .kurz{display:none}#rahmen:not(.voll) header>nav button{padding:0 7px}
 #rahmen #zband.direkt .zb2z .dz1 .dles,#rahmen #zband .zb1 .zchip:is(.k-probe,.k-vor)>span:not(.dz1):not(.dz2){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
