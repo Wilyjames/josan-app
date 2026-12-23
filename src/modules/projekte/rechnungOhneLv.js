@@ -5,6 +5,7 @@
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
 import { isRegStorno, istGutschrift } from "../../lib/geld.js";
+import { isoDay } from "../../lib/dates.js";
 
 const k = (x) => clean(x).toLowerCase();
 
@@ -14,7 +15,7 @@ export function rechnungenOhneLv(projekt, reg = []) {
   if (!anrs.size) return [];
   const imLv = new Set(((projekt && projekt.lose) || []).filter(Boolean).flatMap((l) => l.abrufe || []).map((a) => k(a && a.rechnungNr)).filter(Boolean));
   return (Array.isArray(reg) ? reg : []).filter((r) => r && k(r.nr) && !imLv.has(k(r.nr)) && !isRegStorno(r.status) && !istGutschrift(r)
-    && String(r.anr || "").split(/[,;/]+/).some((a) => anrs.has(k(a)))).map((r) => ({ nr: clean(r.nr), netto: r.netto ?? null }));
+    && String(r.anr || "").split(/[,;/]+/).some((a) => anrs.has(k(a)))).map((r) => ({ nr: clean(r.nr), netto: r.netto ?? null, ...(r.bis || r.von ? { datum: isoDay(new Date(r.bis || r.von)) } : {}) }));
 }
 
 /** La ligne « Rechnung » du Handlungsbedarf quand aucune facture du LV n'est ouverte : null = tout est payé, la phrase d'hier. */
@@ -22,9 +23,15 @@ export function rechnungHinweis(lz) {
   const L = (lz && lz.ohneLv) || [];
   if (L.length) {
     const r = L[0], betrag = r.netto != null && Number.isFinite(+r.netto) ? ` · ${euro(+r.netto)} netto` : "";
-    return { zeile1: `Rechnung ${r.nr} steht im Rechnungsausgang`, badge: "nicht im LV",
+    return { zeile1: `Rechnung ${r.nr} steht im Rechnungsausgang`, badge: "nicht im LV", erfassen: { rechnungNr: r.nr, datum: r.datum || "" },
       zeile2: `Beim Leistungsnachweis im LV eintragen${betrag}${L.length > 1 ? ` · +${L.length - 1} weitere` : ""}` };
   }
   if (((lz && lz.ln) || []).some((x) => clean(x && x.rechnungNr))) return null;
   return { zeile1: "Keine offenen Rechnungen", badge: "noch keine", zeile2: "Im LV ist noch keine Rechnung eingetragen" };
+}
+
+/** Ref : fait venir UNE fois à l'écran la saisie ouverte depuis « Rechnung … nicht im LV ». */
+export function insBild(el) {
+  if (!el || !el.scrollIntoView || el.dataset.gezeigt) return;
+  el.dataset.gezeigt = "1"; el.scrollIntoView({ block: "center" });
 }
