@@ -78,11 +78,10 @@ export function zeilePruefen(text, datei = "") {
   return e;
 }
 
-// 22.12 : le catalogue des papiers (planspiel:plan_konzept_1222) nomme trois SORTES de documents, jamais l'absence d'une personne.
-// Liste fermée, au mot : une autre ligne, ou un autre texte sur ces lignes, rougit.
-const PAPIER_DATEI = "src/modules/planspiel1215/host/plan1222/belege/wege.js";
-const PAPIER_NAMEN = ['"AU-Bescheinigung (mit Krankmeldung)"', '"Dokument zum Urlaubsantrag"', '"Urlaubsantrag-Vorlage"'];
-const ohnePapier = (z, d) => (d === PAPIER_DATEI ? PAPIER_NAMEN.reduce((t, n) => t.split(n).join('"Papier"'), z) : z);
+// 23.12 : la table des SORTES de signaux du direct (planspielFassung/direkt/teile/signale.js) nomme « Krankmeldung » comme une sorte, jamais
+// l'absence d'une personne. Liste fermée, au mot : tout autre texte de la ligne reste contrôlé.
+const SIGNAL_DATEI = "src/modules/planspielFassung/direkt/teile/signale.js", SIGNAL_SORTE = "{ krank: 'Krankmeldung', ausfall: 'Ausfall',";
+const ohneSorte = (z, d) => (d === SIGNAL_DATEI ? z.split(SIGNAL_SORTE).join("{") : z);
 
 const STAND = { dateien: [], c2: [], kandidaten: 0 };
 beforeAll(() => {
@@ -90,7 +89,7 @@ beforeAll(() => {
   const c2 = c2Beruehrt();
   for (const d of STAND.dateien) {
     const zeilen = fs.readFileSync(path.join(WURZEL, d), "utf8").split("\n");
-    const treffer = zeilen.map((z, i) => [i, zeilePruefen(ohnePapier(z, d), d)]).filter(([, e]) => e.length);
+    const treffer = zeilen.map((z, i) => [i, zeilePruefen(ohneSorte(z, d), d)]).filter(([, e]) => e.length);
     STAND.kandidaten += treffer.length;
     if (!treffer.length || !c2.has(d)) continue;
     const autoren = blame(d);
@@ -109,9 +108,8 @@ describe("C2-REGLES-ECRAN-APP · les règles d'écran du Chef sur toute l'app, l
     expect(STAND.c2).toEqual([]);
   });
 
-  it("les trois sortes de papiers excusées existent encore, une fois chacune", () => {
-    const q = fs.readFileSync(path.join(WURZEL, PAPIER_DATEI), "utf8");
-    for (const n of PAPIER_NAMEN) expect(q.split(n).length, n).toBe(2);
+  it("la sorte de signal excusée existe encore, une fois", () => {
+    expect(fs.readFileSync(path.join(WURZEL, SIGNAL_DATEI), "utf8").split(SIGNAL_SORTE)).toHaveLength(2);
   });
 
   it("le patch du compte 1 (besoins/I162) existe et ne touche ni la paie ni un fichier épinglé", () => {

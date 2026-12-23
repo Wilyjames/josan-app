@@ -99,6 +99,7 @@ export const LESER = {
   "scripts/c2-nicht-gelesen/weltKomplett.mjs": [1, "nom", "22.12 : monde inventé du banc, écrit des clés par nom ; ne lit pas"],
   "src/modules/planspiel1215/host/plan1222/ville-module-planung/inventar.js": [1, "nennt", "22.12 : liste des sources du module (nom allemand et clé) ; ne lit pas la valeur"],
   "src/modules/planspiel1215/lesen/klingel.js": [1, "nennt", "22.12 : liste des clés dont un changement fait relire la Lage ; ne lit pas la valeur"],
+  "src/modules/planspielFassung/direkt/teile/graph.js": [1, "nennt", "23.12 (direct, Teil graph) : lit state:wa entière et la passe telle quelle à standBauen (plan1222/stunde, totzeit.js classé)"],
   // ---- scripts --------------------------------------------------------------------------------------------
   "scripts/rechte/zurueck-auf-27-10.mjs": [1, "nennt", "liste"],
   "scripts/v10/balayage/excel-import-zuruecknehmen.mjs": [3, "nom", "SIDECAR_MAP_KEYS : retire « <tag>_… » ET « <tag>#… » (L1 30.11, l.229) : la clé « # » part avec la semaine retirée, plus orpheline (hier : limite signalée) ; ne lit pas la valeur — M9, fusion b6bis-l1-garde"],

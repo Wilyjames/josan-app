@@ -32,7 +32,7 @@ function dateien(dir, re) {
     const f = path.join(dir, e.name);
     if (lohnEcarte(f)) return [];
     if (e.isDirectory()) return e.name === "__tests__" || e.name === "node_modules" ? [] : dateien(f, re);
-    return re.test(e.name) ? [f] : [];
+    return re.test(e.name) && !e.name.startsWith(".") ? [f] : [];   // « .basis-… » : copie d'un instant d'un autre banc, pas une source
   }).filter((f) => !PAIE(rel(f)));
 }
 const ohneKommentare = (s) => String(s).replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:\\"'`])\/\/[^\n]*/g, "$1");
@@ -82,27 +82,6 @@ const DRUCK = (x) => /druck|Druck|print|Print|pdf|Pdf/.test(x);
 const SCHRIFT_ERLAUBT = [
   { datei: "index.css", grund: "feuille morte du gabarit Vite : chargée nulle part (le banc le vérifie ci-dessous)" },
 ];
-// LA VILLE 1222 (22.12.2026) : ses tailles viennent des dessins, écrites en rem, toutes derrière une clé AUS. Les passer aux paliers --fs-* change ce
-// qu'on voit : rien ne bouge à l'écran avant le « VALIDÉ » du Chef. Liste FERMÉE : par fichier, chaque taille dans l'ordre. Une de plus, une de moins
-// ou une autre valeur = rouge.
-const STADT_1222 = Object.freeze({
-  "modules/planspiel1215/host/WennEinsHand1222.jsx": ".875rem .8125rem",
-  "modules/planspiel1215/host/WennEinsHeute1222.jsx": "1.25rem .875rem .8125rem",
-  "modules/planspiel1215/host/WennEinsMontag1222.jsx": ".75rem 1.25rem .875rem .875rem 1.125rem .8125rem",
-  "modules/planspiel1215/host/WennEinsOptionen1222.jsx": ".875rem .75rem .75rem .9375rem .8125rem .75rem .75rem .8125rem .75rem .875rem",
-  "modules/planspiel1215/host/einstellen/einfach1222/stil.js": "1rem",
-  "modules/planspiel1215/host/plan1222/ablaeufe/ansicht/ablaeufe.css": "1rem",
-  "modules/planspiel1215/host/plan1222/ville-chiffres/ansicht.js": ".9375rem",
-  "modules/planspiel1215/host/plan1222/ville-chiffres/ansicht2.js": ".875rem",
-  "modules/planspiel1215/host/plan1222/ville-entscheidungen/malen.js": "1.25rem .875rem .75rem .8125rem 1.25rem",
-  "modules/planspiel1215/host/plan1222/ville-fristen/stil.js": "1rem",
-  "modules/planspiel1215/host/plan1222/ville-modi/stil.js": ".875rem 1.125rem .9375rem .8125rem 1.375rem .8125rem .875rem .8125rem .75rem .8125rem .8125rem .8125rem .8125rem .8125rem",
-  "modules/planspiel1215/host/plan1222/ville-passation/stil.js": ".9375rem 1.0625rem 1rem .875rem .8125rem .875rem .875rem .8125rem .8125rem",
-  "modules/planspiel1215/host/plan1222/ville-propagation/stil.js": ".875rem .9375rem .875rem .8125rem .8125rem .875rem .875rem .875rem .875rem .75rem",
-  "modules/planspiel1215/lesen/innen/modell1222/bild/stil.js": ".5625rem",
-  "modules/planspiel1215/host/plan1222/wirtschaft/Mehrkosten.jsx": ".8125rem .75rem .875rem .8125rem 1rem",
-  "modules/planspiel1215/host/plan1222/zugang/teil.js": "0.71875rem",
-});
 const schriftErlaubt = (datei, stelle) => SCHRIFT_ERLAUBT.some((x) => x.datei === datei && (!x.stelle || stelle.includes(x.stelle)));
 
 // ------------------------------------------------------------
@@ -165,9 +144,7 @@ describe("② aucune taille de police hors de l'échelle --fs-* (rem, pt, raccou
     const fautes = [];
     for (const f of dateien(SRC, /\.(js|jsx|css)$/)) {
       const x = rel(f);
-      const l = schriftFehler(fs.readFileSync(f, "utf8"), { druck: DRUCK(x) });
-      if (l.length && STADT_1222[x] === l.map((z) => z.stelle.replace("font-size:", "")).join(" ")) continue;
-      for (const z of l) if (!schriftErlaubt(x, z.stelle)) fautes.push(`${x}:${z.zeile} ${z.stelle}`);
+      for (const z of schriftFehler(fs.readFileSync(f, "utf8"), { druck: DRUCK(x) })) if (!schriftErlaubt(x, z.stelle)) fautes.push(`${x}:${z.zeile} ${z.stelle}`);
     }
     expect(fautes, "une taille hors de l'échelle : prendre le palier var(--fs-*) le plus proche").toEqual([]);
   });
@@ -176,9 +153,6 @@ describe("② aucune taille de police hors de l'échelle --fs-* (rem, pt, raccou
       const treffer = schriftFehler(fs.readFileSync(path.join(SRC, x.datei), "utf8")).filter((z) => z.stelle.includes(x.stelle));
       expect(treffer.length, `${x.datei} « ${x.stelle} » : plus rien à excuser — retirer l'exception`).toBe(1);
     }
-  });
-  it("STADT_1222 : chaque fichier nommé porte encore exactement ses tailles, sinon la ligne se retire", () => {
-    for (const [datei, erwartet] of Object.entries(STADT_1222)) expect(schriftFehler(fs.readFileSync(path.join(SRC, datei), "utf8")).map((z) => z.stelle.replace("font-size:", "")).join(" "), datei).toBe(erwartet);
   });
   it("index.css est bien une feuille morte (chargée nulle part) — sinon son exception tombe", () => {
     const lecteurs = dateien(SRC, /\.(js|jsx|html)$/).filter((f) => /import\s+["'][^"']*index\.css["']|href=["'][^"']*index\.css/.test(fs.readFileSync(f, "utf8")));
