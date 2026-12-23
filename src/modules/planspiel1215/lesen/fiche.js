@@ -241,7 +241,7 @@ function profilEigenes(Q, p, nicht, viewer) {
   A.push({ titel: "Vertretung", wert: gesetzt, eintraege: [
     ...(vg && vg[p] ? [{ text: nameProfil(Q, vg[p]) || NICHT_GELESEN, ziel: `prof.${vg[p]}`, extra: "eingestellt" }] : []),
     ...(vv ? [{ text: nameProfil(Q, vv) || NICHT_GELESEN, ziel: `prof.${vv}`, extra: "Vorschlag der App" }] : []),
-  ], hinweis: "Einstellen kann nur die Geschäftsführung oder der Administrator." });
+  ], hinweis: Q.rechte1223 === true ? "Einstellen können Administrator, Geschäftsführung und Einsatzleitung." : "Einstellen kann nur die Geschäftsführung oder der Administrator." });
   if (LEITUNG.includes(viewer)) {
     const t = Q.traeger && Q.traeger[p];
     A.push({ titel: "Getragen von", wert: !Q.traeger ? NICHT_GELESEN : Array.isArray(t) && t.length ? `${t.length}` : "niemand", eintraege: Array.isArray(t) ? t.map((n) => ({ text: String(n) })) : [] });

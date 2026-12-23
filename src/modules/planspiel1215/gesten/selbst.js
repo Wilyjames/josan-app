@@ -11,6 +11,7 @@
 import { selbstPorten, SELBST_BEREICHE, SELBST_STUFEN, SELBST_TEXT, vorschauSatz } from "../../zwillingRegler/selbst/selbst.js";
 import { stufe5An } from "../../zwillingRegler/stufe5/stand.js";
 import { darfRegeln, lokalNein } from "./rechte.js";
+import { nurAnsehen } from "../../../lib/planspielRecht1223.js";
 
 export const ID = "selbst";
 export const RECHT = "selbstDarf";
@@ -49,7 +50,7 @@ export function probe(eingabe = {}, quellen = {}) {
 
 /** Ja : selbstPorten().setzen, avec les arguments de SelbstWahl.jsx (global : { stufe } ; Bereich : { stufe, bereich }). */
 export async function ja(eingabe = {}, { profil, rechte, porten = null, lesen = null } = {}) {
-  if (!darf(profil, rechte)) return lokalNein("42501", SELBST_TEXT.nurGf);
+  if (!darf(profil, rechte)) return lokalNein("42501", nurAnsehen(SELBST_TEXT.nurGf));
   const nein = pruefen(eingabe, lesen);
   if (nein) return lokalNein("22023", nein);
   const P = porten || selbstPorten();

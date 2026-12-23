@@ -10,10 +10,11 @@ import { stufe5Porten, stufe5An } from "../../../../zwillingRegler/stufe5/stand.
 import { fristenKatalog, BEDINGUNG_FRISTEN } from "../../../../zwillingRegler/leitstand/fristenWirken.js";
 import { bedingungSollAn } from "../../../gesten/soll.js";
 import { dossierLesen } from "../../../../zwillingRegler/conceptReste/reglerReste.js";
+import { lesenDarf } from "../../../../../lib/planspielRecht1223.js";
 import { pultLesen } from "../../pupitre/pupitreDaten.js";
 
 const LEITUNG = ["chefin", "master"];
-const nurLeitung = (f) => (o) => (LEITUNG.includes(o.profil) ? f(o) : null);
+const nurLeitung = (f) => (o) => (lesenDarf(LEITUNG.includes(o.profil)) ? f(o) : null);
 
 /** Ce que le catalogue lit. Les six premières : les mêmes fonctions que la ville. */
 export const REGLER_LESER = Object.freeze({

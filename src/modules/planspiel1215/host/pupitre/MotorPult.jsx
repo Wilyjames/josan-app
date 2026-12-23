@@ -16,7 +16,7 @@ import { steuerungRepository } from "../../../tagesbericht/netzVorschlaege.js";
 import * as netzGeste from "../../gesten/netzSteuerung.js";
 import { pultPorten } from "../../../zwillingRegler/vernetzung/pultPorten.js";
 import { stilSetzen } from "./PultRegler.jsx";
-import { PULT_FEHLER, grundOk, darfRegeln, rueckGrund } from "./regeln.js"; import { probeAn, probeKetten } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
+import { nurAnsehen } from "../../../../lib/planspielRecht1223.js"; import { pultFehler, grundOk, darfRegeln, rueckGrund } from "./regeln.js"; import { probeAn, probeKetten } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
 import { KETTE_MAX, NETZ_MAX, EINSPRUCH_MIN, EINSPRUCH_MAX, kettenZeilen, kettePlan, kettenMaximumPlan, kettenProjekteOffen, kettenAnwenden, kettenRueckPlan, netzStand, entwurfSetzen, netzMaximumEntwurf, entwurfZeilen } from "./motor.js";
 
 const SEITE = 12;
@@ -48,9 +48,9 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen, ohneP
   const ketten = useMemo(() => (einz ? kettenZeilen(pult, undefined, true, true) : ohneProjekte === true ? kettenZeilen(pult, undefined, true) : kettenZeilen(pult)), [pult, ohneProjekte, einz]);
   const gesperrt = useMemo(() => (einz ? new Set(ketten.filter((z) => z.projekte > 0).map((z) => z.id)) : null), [ketten, einz]);
   const zeilen = useMemo(() => entwurfZeilen(verlauf, entwurf, stand), [verlauf, entwurf, stand]);
-  if (!darf) return <section className="pp-regeln" data-anker="planspiel-pupitre.motor"><h4>{tt("Motor einstellen")}</h4><p className="pp-hinweis">{tt(profil === "chefin" ? "Einstellen gerade nicht möglich: der Server hat das Recht nicht bestätigt (Ketten-Regler aus oder nicht gelesen)." : "Einstellen: nur die Geschäftsführung.")}</p></section>;
+  if (!darf) return <section className="pp-regeln" data-anker="planspiel-pupitre.motor"><h4>{tt("Motor einstellen")}</h4><p className="pp-hinweis">{tt(nurAnsehen(profil === "chefin" ? "Einstellen gerade nicht möglich: der Server hat das Recht nicht bestätigt (Ketten-Regler aus oder nicht gelesen)." : "Einstellen: nur die Geschäftsführung."))}</p></section>;
   const busy = !!laeuft;
-  const fehlerText = (code) => tt(PULT_FEHLER[code] || "Nicht gespeichert — bitte erneut versuchen.");
+  const fehlerText = (code) => tt(pultFehler(code) || "Nicht gespeichert — bitte erneut versuchen.");
   const danach = async () => { if (P.fertig) await P.fertig(); await neuLesen(); };
 
   const kettenLauf = async (plan, g, rueck = false) => {

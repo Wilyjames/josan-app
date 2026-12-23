@@ -21,7 +21,7 @@ import { stufe5Porten, refus5Text } from "../../../../zwillingRegler/stufe5/stan
 import { pultPorten } from "../../../../zwillingRegler/vernetzung/pultPorten.js";
 import { globalSetzen, leererEntwurf } from "../../../../tagesbericht/netzSteuerung.js";
 import { werteVon } from "../../../../../lib/zwilling/reglerSimulation.js";
-import { PULT_FEHLER } from "../../pupitre/regeln.js";
+import { pultFehler } from "../../pupitre/regeln.js";
 
 /** Les portes réelles ; les bancs en remplacent autant qu'ils veulent (`porten`). */
 export const PORTEN = Object.freeze({
@@ -86,7 +86,7 @@ const TUN = {
   },
 };
 const NEIN = { soll: soll.neinText, frist: fristen.neinText, vertretung: vertretung.neinText, selbst: selbst.neinText, autonomie: autonomie.neinText, netz: netz.neinText,
-  traeger: verteilungNein, verteilung: verteilungNein, profilziel: reglerNein, schwelle: refus5Text, ablauf: (r) => PULT_FEHLER[r && r.code] || TEXT.nichtGespeichert };
+  traeger: verteilungNein, verteilung: verteilungNein, profilziel: reglerNein, schwelle: refus5Text, ablauf: (r) => pultFehler(r && r.code) || TEXT.nichtGespeichert };
 const BED_NEIN = "Für diese Bedingung gibt es noch keine Messung. Ohne Messung gibt es kein Ziel.";
 const neinText = (art, r) => { try { return (r && r.lokal && r.text) || NEIN[art](r) || TEXT.nichtGespeichert; } catch { return TEXT.nichtGespeichert; } };
 

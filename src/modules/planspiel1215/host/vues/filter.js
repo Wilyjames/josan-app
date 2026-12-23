@@ -7,6 +7,7 @@
 //  Rien n'est inventé : ce qu'aucun lecteur ne donne reste « nicht gemessen », jamais 0. Lohn : visible, jamais réglable.
 // ============================================================
 import { VUES_LEITUNG } from "./schalter.js";
+import { NUR_ANSEHEN, planspielRechteAn } from "../../../../lib/planspielRecht1223.js";
 
 const ROT = new Set(["rot", "gefahr", "blockiert", "kritisch"]);
 const ORANGE = new Set(["orange", "warn", "verspaetet", "verspätet", "offen", "spaet"]);
@@ -52,6 +53,7 @@ export function ausnahmenFiltern(lesen = {}) {
 
 /** Le droit de régler : profil de la Leitung ET droit serveur (le serveur gagne toujours). → { darf, grund } */
 export function regelnDarf(profil, serverDarf) {
+  if (planspielRechteAn()) return serverDarf === true ? { darf: true, grund: null } : { darf: false, grund: NUR_ANSEHEN };
   if (!VUES_LEITUNG.includes(profil)) return { darf: false, grund: "Nur Geschäftsführung und Administrator stellen ein. Du siehst alles." };
   if (serverDarf !== true) return { darf: false, grund: "Der Server gibt dir dieses Recht gerade nicht." };
   return { darf: true, grund: null };

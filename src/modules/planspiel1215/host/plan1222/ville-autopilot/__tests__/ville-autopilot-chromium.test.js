@@ -51,7 +51,7 @@ describe("K7 · l'autopilote dans Chromium", () => {
     expect(fehler).toEqual([]); await p.close();
   }, 60000);
   it("sans le droit : pas de bouton ; un refus du serveur se dit ; la sortie mène au Gedächtnis", async () => {
-    const a = await seite(1440, { OHNE: true }); await a.p.evaluate(() => document.querySelector('[data-oid="stufe:k_hoch"]').click()); expect(await a.p.textContent(".el-fiche")).toMatch(/nur die Geschäftsführung/); expect(await a.p.locator('[data-geste="autopilot-stufe"]').count()).toBe(0); await a.p.close();
+    const a = await seite(1440, { OHNE: true }); await a.p.evaluate(() => document.querySelector('[data-oid="stufe:k_hoch"]').click()); expect(await a.p.textContent(".el-fiche")).toMatch(/Nur ansehen\. Freigeben kann der Administrator\./); expect(await a.p.locator('[data-geste="autopilot-stufe"]').count()).toBe(0); await a.p.close();
     const { p } = await seite(1440, { NEIN: "Noch zu wenig Verlauf." }); await p.evaluate(() => document.querySelector('[data-oid="stufe:k_hoch"]').click()); await p.click('[data-geste="autopilot-stufe"]'); await p.waitForSelector(".va-meldung[data-fehler]"); expect(await p.textContent(".va-meldung")).toMatch(/Noch zu wenig Verlauf/); expect(await p.locator('[data-geste="autopilot-zurueck"]').count()).toBe(0);
     await p.evaluate(() => document.querySelector(".gb-tor[data-aus]").click()); expect(await p.evaluate(() => window.ziele)).toEqual(["org.gedaechtnis"]); await p.close();
   }, 60000);
