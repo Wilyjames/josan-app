@@ -727,7 +727,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     ziel: "fzwartung", besitzer: "fuhrpark",
     text: "TÜV eines Fahrzeugs läuft ab",
     get ursache() { const n = fuhrparkHorizontTage(); return `Der TÜV eines Fahrzeugs im Einsatz ist abgelaufen oder läuft ${n === 1 ? "bis morgen" : `in den nächsten ${n} Tagen`} ab.`; },   // HF2 Q1 #65 : l'avance qui agit (AUS : 30, le texte d'hier à l'octet)
-    textJeStand: {
+    textJeStand: { abgelaufen: { text: "TÜV eines Fahrzeugs ist abgelaufen", ursache: "Das Fahrzeug ist noch im Einsatz, und kein neues TÜV-Datum ist eingetragen." },
       unbekannt: {
         text: "TÜV-Datum eines Fahrzeugs fehlt",
         ursache: "Für ein Fahrzeug im Einsatz ist kein lesbares TÜV-Datum eingetragen: ob es fahren darf, ist nicht bekannt.",

@@ -137,7 +137,7 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
       <section className={"jd-band jd-band-zeile no-print" + (s0 ? "" : " jd-band-stumm")} data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
         <button type="button" className="jd-zeile-knopf" data-anker="josan-band-zeile" aria-expanded="false" onClick={() => setAuf(true)}>
           <JosanMarke /><span className="jd-zeile-text" data-anker={s0 ? undefined : "josan-nicht-gelesen"}>{text}</span>
-          {arten.length ? <span className="jd-zeile-art" data-anker="josan-band-art">{arten[0]}</span> : null}
+          {arten.length ? <span className="jd-zeile-art" data-anker="josan-band-art">{arten.slice(0, s0.band7 ? 3 : 1).join(" · ")}</span> : null}
           {mehr > 0 ? <span className="sm-chip" data-anker="josan-band-weitere">+{mehr}</span> : null}
           <span className="warn-zeile-pfeil" aria-hidden="true">›</span>
         </button>

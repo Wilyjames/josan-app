@@ -14,6 +14,7 @@
 import { describe, it, expect } from "vitest";
 import { beifahrerFuer, BEIFAHRER_MAX } from "../../../lib/smart/beifahrer.js";
 import { DIMENSION_IDS } from "../../../lib/smart/dimensionen.js";
+import { ENTSCHEIDUNG_REGELN } from "../../../lib/entscheidungen.js";
 import { ALLE_PROFILE, ansichtenVon } from "../../../lib/roles.js";
 import {
   SMART_BAND_SIEBEN, bandSiebenAn, bandSiebenSaetze, bandSiebenMischen, BAND_SIEBEN_TEXT,
@@ -86,7 +87,9 @@ describe("fin du chantier : les sept dimensions parlent", () => {
   it("la marque d'une phrase est sa dimension, et chacune a « Warum ? » et un id pour « Später »", () => {
     for (const s of bandSiebenSaetze("teamleiter", "cockpit", WELT, { jetzt: JETZT, aufschuebe: [], erlaubt: ansichtenVon("teamleiter"), quellen: QUELLEN }).saetze) {
       expect(s.id).toBe(`band7:${s.dimension}`);
-      expect(s.text).toBe(BAND_SIEBEN_TEXT[s.dimension].text);
+      // 23.12 : Vorschau et Radar disent le fait lui-même (la phrase de sa règle), plus une phrase sans nom
+      if (["vorschau", "radar"].includes(s.dimension)) expect(ENTSCHEIDUNG_REGELN.flatMap((r) => [r.text, ...Object.values(r.textJeStand || {}).map((v) => v.text)])).toContain(s.text);
+      else expect(s.text).toBe(BAND_SIEBEN_TEXT[s.dimension].text);
       expect(s.ursache).toBeTruthy();
       expect(s.dimensionBekannt).toBe(true);
       expect(s.text).not.toMatch(/\d/);
@@ -143,5 +146,23 @@ describe("chaque profil de bureau (les quinze)", () => {
       expect(m.saetze.length).toBeLessThanOrEqual(BEIFAHRER_MAX);
       for (const s of m.saetze) expect(DIMENSION_IDS).toContain(s.dimension);
     }
+  });
+});
+
+describe("23.12.2026 — la ligne de la Vorschau répond : quoi, qui, depuis quand, et sinon", () => {
+  const welt = { ...WELT, fahrzeugTuevLaeuftAb: [{ id: "fz1", name: "XX-UE 101", stand: "abgelaufen", frist: "2026-11-06" }, { id: "fz2", name: "XX-UE 102", stand: "dringend", frist: "2026-11-20" }] };
+  const vorschau = (w) => bandSiebenSaetze("fuhrpark", "cockpit", w, { jetzt: JETZT, aufschuebe: [], erlaubt: ansichtenVon("fuhrpark"), quellen: {} }).saetze.find((x) => x.dimension === "vorschau");
+  it("nomme le véhicule, le temps passé et la suite, et compte le reste", () => {
+    const s = vorschau(welt);
+    expect(s.text).toBe("TÜV eines Fahrzeugs ist abgelaufen");
+    expect(s.namen).toEqual(["XX-UE 101", "seit 6 Tagen", "und 1 weitere"]);
+    expect(s.ursache).toContain("darf das Fahrzeug nicht fahren");
+    expect(s.verantwortlichLabel).toBeTruthy();
+    expect(s.anzahl).toBe(null);
+    expect(s.anzahlRoh).toBe(2);
+  });
+  it("un autre fait en tête change l'empreinte : la phrase reportée revient", () => {
+    const eins = vorschau(welt), zwei = vorschau({ ...welt, fahrzeugTuevLaeuftAb: [...welt.fahrzeugTuevLaeuftAb].map((f, i) => ({ ...f, id: `neu${i}` })) });
+    expect(eins.stand).not.toBe(zwei.stand);
   });
 });
