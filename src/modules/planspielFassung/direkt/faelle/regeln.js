@@ -41,6 +41,23 @@ export function offeneSchichten(welt, wk, heute, tagVon) {
   }
   const nach = (a, b) => a.von - b.von || String(a.id).localeCompare(String(b.id)); return { niemand: niemand.sort(nach), posten: posten.sort(nach) }
 }
+/** Une Schicht est pressante si elle commence dans les 24 heures : elle passe avant une plus lourde de plus tard. Rend une fonction de tri (la plus proche d'abord), 0 quand aucune ne presse. */
+export const eiligZuerst = (min, von) => (a, b) => { const e = (x) => { const t = von(x).filter((v) => v > min && v <= min + 1440); return t.length ? Math.min(...t) : Infinity }, x = e(a), y = e(b); return x === y ? 0 : x - y }
+/**
+ * Les Schichten pas encore finies où une personne eingeteilt est abwesend (K8, 23.12.). Une personne absente reste dans les `zuteilungen` ; seules les `sperren` de sa
+ * ressource le disent, et `offeneSchichten` la compte donc présente. fehlt : par fonction, ce qui tombe à cause de l'absence ; une place jamais prise reste à « posten ».
+ */
+export function abwesendeSchichten(welt, wk, min, tagVon) {
+  const sperren = new Map((welt.personal.ressourcen || []).map((x) => [String(x.id), ((x.eigenschaften || {}).sperren) || []])), je = new Map(), aus = []
+  for (const z of welt.personal.zuteilungen) { if (!je.has(z.engagementId)) je.set(z.engagementId, []); je.get(z.engagementId).push(z) }
+  for (const e of welt.engagements) {
+    if (!String(e.engagementId).startsWith(wk + '|') || e.segment.bis <= min) continue
+    const plan = je.get(e.engagementId) || [], weg = plan.filter((z) => (sperren.get(String(z.ressourceId)) || []).some((s) => s.von < e.segment.bis && s.bis > e.segment.von)); if (!weg.length) continue
+    const fehlt = [...new Set(weg.map((z) => z.rolle))].map((funktion) => { const da = plan.filter((z) => z.rolle === funktion && !weg.includes(z)).length, w = weg.filter((z) => z.rolle === funktion).length, p = (e.posten || []).find((q) => q.funktion === funktion), soll = p ? p.anzahl : da + w; return { funktion, soll, ist: Math.max(da, soll - w) } }).filter((f) => f.ist < f.soll)
+    if (fehlt.length) aus.push({ id: e.engagementId, baustelle: e.baustelle, tag: tagVon(e.segment.von), von: e.segment.von, dauer: e.segment.bis - e.segment.von, da: plan.length, fehlt })
+  }
+  return aus.sort((a, b) => a.von - b.von || String(a.id).localeCompare(String(b.id)))
+}
 /** Réunit les Schichten d'un même chantier (deux Kästen du même nom = un seul chantier) ; d'abord celui qui a le plus d'heures en danger, puis le plus proche. */
 export function jeBaustelle(liste) {
   const m = new Map(); for (const x of liste) { if (!m.has(x.baustelle)) m.set(x.baustelle, []); m.get(x.baustelle).push(x) }
@@ -57,6 +74,7 @@ export const zusagenOffen = (objekte) => objekte.filter((x) => x.stufe === 'best
 /**
  * Les personnes qui ont REFUSÉ une Schicht à venir. « blockiert » ne suffit pas : une absence bloque aussi. Le refus et ses jours sont dits par la
  * condition « Bestätigt: abgelehnt am … » de la maison Mitarbeiter. laeufe : les jours refusés, réunis en suites [von, bis].
+ * D'abord une Schicht des prochaines 24 heures, puis le plus d'heures : un seul cas sort par sorte.
  */
 export function absagen(objekte, wk, eng, tagVon, min) {
   const aus = []
@@ -68,7 +86,8 @@ export function absagen(objekte, wk, eng, tagVon, min) {
     for (const t of tage) { const l = laeufe[laeufe.length - 1]; if (l && plusTage(l[1], 1) === t) l[1] = t; else laeufe.push([t, t]) }
     aus.push({ o, ids, tage, laeufe, stunden: o.stunden != null ? Math.round((o.stunden / alle.length) * ids.length * 10) / 10 : null })
   }
-  return aus.sort((a, b) => (b.stunden || 0) - (a.stunden || 0) || a.tage[0].localeCompare(b.tage[0]) || String(a.o.id).localeCompare(String(b.o.id)))
+  const eilig = eiligZuerst(min, (x) => x.ids.map((i) => eng.get(i).segment.von))
+  return aus.sort((a, b) => eilig(a, b) || (b.stunden || 0) - (a.stunden || 0) || a.tage[0].localeCompare(b.tage[0]) || String(a.o.id).localeCompare(String(b.o.id)))
 }
 /** Les véhicules dont le TÜV est passé : { o, fz, bis }. */
 export const tuevAbgelaufen = (objekte) => objekte.map((o) => ({ o, fz: String(o.id).replace(/^fahrzeug:/, ''), bis: ((/abgelaufen am (\d\d\.\d\d\.\d{4})/.exec(((o.bedingungen || []).find((b) => b.id === 'tuev' && b.zustand === 'blockiert') || {}).name || '') || [])[1] || '') })).filter((x) => /^fahrzeug:/.test(x.o.id) && x.bis).map((x) => ({ ...x, bis: vonDe(x.bis) }))
