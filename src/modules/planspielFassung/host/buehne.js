@@ -10,6 +10,7 @@ import { nachricht, vonSeite, startFehlt, bloeckeVon, iso, SEITE, BLOECKE } from
 import { stueckeFuellen } from './stuecke.js'
 import { fuerProfil, siehtBetraege } from '../direkt/ohneBetraege.js'
 import { dranSeite } from '../direkt/dranSeite.js'
+import { wegeSeite } from '../direkt/teile/wege.js'
 
 export const PULS_MS = 20000, GEDULD_MS = 45000, ERST_BILD_MS = 5000
 
@@ -20,20 +21,22 @@ export const sitzungVergessen = () => { SITZUNG = null }
 /** @param o.ich  { k, darf } (direkt/ich.js) : le profil connecté dans la langue de la page */
 export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, wer = null, ich, mensch = null, zeige, schliessen = () => {}, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
   const werIch = wer ? `${wer}|${ich.k}` : null
-  let lebt = true, rahmen = null, bereit = false, da = false, H = null, A = null, liest = false, pulsT = null, geduldT = null, erstT = null, runde = 0, letzte = null, jetzt = null, dran = null
+  let lebt = true, rahmen = null, bereit = false, da = false, H = null, A = null, liest = false, pulsT = null, geduldT = null, erstT = null, runde = 0, letzte = null, jetzt = null, dran = null, serverWeg = false
   const hat = {}   // le texte de chaque bloc que la page a déjà
   let bild = { phase: 'laden', src: null, grund: null, anteil: 0 }
   const setz = (x) => { if (!lebt) return; bild = { ...bild, ...x }; zeige(bild) }
   const post = (art, rest) => { const f = rahmen && rahmen.contentWindow; if (!lebt || !f || !bereit) return false; f.postMessage(nachricht(art, rest), ursprung); return true }
-  const puls = () => { if (pulsT !== null) abbrechen(pulsT); pulsT = lebt ? planen(puls, PULS_MS) : null; const z = H && H.zustand(); post('puls', { verbunden: !z || z.netz === 'live', laeuft: liest }) }
+  const puls = () => { if (pulsT !== null) abbrechen(pulsT); pulsT = lebt ? planen(puls, PULS_MS) : null; const z = H && H.zustand(); post('puls', { verbunden: !serverWeg && (!z || z.netz === 'live'), laeuft: liest }) }
   const senden = (x) => {
     if (!x || !bereit) return; const b = {}; for (const k of BLOECKE) if (hat[k] !== x[k]) { b[k] = x[k]; hat[k] = x[k] }
     post('stand', { gelesen: iso(x.gelesen), quelle: x.quelle, ...b, nichtGelesen: x.nichtGelesen }); if (x.quelle === 'direkt') post('autopilot', { lesung: x.lesung, mensch }); if (dran) post('dran', { dran })
   }
   const dranSenden = (d) => { if (!d) return; dran = { ...d, h: [] }; post('dran', { dran: d }) }   // une passation se montre une fois ; après un rechargement, seulement chez qui c'est
   A = antrieb({
+    // le serveur ne répond plus alors que le réseau est là : l'ancienne lecture garde son heure, et la page dit « Verbindung unterbrochen » (puls), pas « Direkt »
+    gibAusfall: (x) => { if (!lebt) return; if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: x.nichtGelesen }); if (x.weg) serverWeg = true; puls() },
     gib: (p) => {
-      if (!lebt) return
+      if (!lebt) return; serverWeg = !!p.weg   // le « puls » qui suit chaque passage (arbeitet) le dit
       if (p.gelesen == null || startFehlt(p.werte).length) { console.warn(`[planspiel-fassung] die Stadt braucht noch: ${startFehlt(p.werte).join(', ')} · ${(p.nichtGelesen || []).map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(' · ')}`); if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: p.nichtGelesen }); return }
       const b = fuerProfil(bloeckeVon(p.werte), ich.k), { d3, ng, rang } = stueckeFuellen({ d1: b.d1, d3: { ...b.d3, profil: p.werte.has('Z_profil') ? b.d3.profil : null },   // fuerProfil pose toujours un `profil` : non lu, il reste nommé
         ng: p.nichtGelesen, alt: jetzt || letzte })
@@ -45,7 +48,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
       senden(jetzt); if (ablage && siehtBetraege(ich.k)) ablage.ablegen(jetzt).catch(() => {})
     },
     fortschritt: (n, von) => { const a = von ? Math.floor((n / von) * 20) / 20 : 0; if (bild.phase === 'laden' && !letzte && a > bild.anteil) setz({ anteil: a }) },
-    gibWege: (wege) => post('wege', { wege }),   // avant le « stand » : la page retient l'échange pendant le parcours
+    gibWege: (w) => { const wege = wegeSeite(w); if (wege) post('wege', { wege }) },   // une fois, avant le « stand » : la page retient l'échange pendant le parcours ; jamais répété
     gibDran: ({ dran: d, faelle }) => dranSenden(dranSeite({ dran: d, faelle })),
     arbeitet: (an) => { liest = an; puls(); if (!an && !jetzt && !letzte && bild.phase === 'laden') setz({ phase: 'fehler', grund: 'daten' }) },   // le premier passage est fini et il manque de quoi dessiner : dit, et relu tout seul
   })

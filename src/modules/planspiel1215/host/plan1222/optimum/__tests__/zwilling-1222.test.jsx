@@ -29,6 +29,11 @@ describe("M.4 : la meilleure combinaison, cherchée seule", () => {
     expect(r.ueberblick).toMatch(/^15 Std\. sind offen\. Der beste Weg rettet 15 Std\./);
     expect(JSON.stringify(e)).toBe(avant);
   });
+  it("une absence après la fin de la semaine n'y entre pas", () => {
+    const seg = (von) => ({ von, bis: von + 480 }), p = { id: "p1", eigenschaften: { sperren: [{ von: 0, bis: 99999 }] } };
+    const welt = { personal: { ressourcen: [p], zuteilungen: [{ engagementId: "a", ressourceId: "p1", segment: seg(1000) }, { engagementId: "b", ressourceId: "p1", segment: seg(12000) }] } };
+    expect(schonAusgefallen(welt, 0, 10000).map((x) => x.schichtId)).toEqual(["a"]); expect(schonAusgefallen(welt, 0).map((x) => x.schichtId)).toEqual(["a", "b"]);
+  });
   it("sans plan : « nicht gelesen », aucun chiffre", () => {
     for (const f of [vorschlagen, heuteLesen, zieleVon]) expect(f({ stand: null, heute: MO })).toMatchObject({ gelesen: false, grund: expect.stringMatching(/nicht gelesen/) });
     expect(schwachLauf({ stand: null, heute: MO }).lauf).toBe(null);

@@ -426,7 +426,7 @@
    ],
    "endSignal": {
     "was": "notification Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
-    "beleg": "src/modules/bestaetigung/repository.js:1076",
+    "beleg": "src/modules/bestaetigung/repository.js:1077",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -7706,7 +7706,7 @@
    ],
    "endSignal": {
     "was": "cloche info typ dokumentation au destinataire interne",
-    "beleg": "src/modules/dokumentation/repository.js:1440"
+    "beleg": "src/modules/dokumentation/repository.js:1444"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7741,7 +7741,7 @@
    ],
    "endSignal": {
     "was": "Verlauf dokumentation_monat_archiviert (archiviert, neu, unveraendert, fehler)",
-    "beleg": "src/modules/dokumentation/repository.js:1276"
+    "beleg": "src/modules/dokumentation/repository.js:1280"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7774,7 +7774,7 @@
    ],
    "endSignal": {
     "was": "KV doku_regeln.schwellen écrit + spure",
-    "beleg": "src/modules/dokumentation/repository.js:978"
+    "beleg": "src/modules/dokumentation/repository.js:982"
    },
    "weiter": [],
    "suite_hors": [],

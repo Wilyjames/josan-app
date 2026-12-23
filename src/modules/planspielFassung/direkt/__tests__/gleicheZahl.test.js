@@ -31,3 +31,8 @@ describe('un même chiffre, plusieurs voix', () => {
     const z = laufen({}, { naechste: null }); for (const x of Object.values(z)) { expect(x.stand).toBe('nicht gelesen'); for (const s of x.stimmen) expect([x.id, s[1]]).toEqual([x.id, null]) }
   })
 })
+
+it('eine vergangene Schicht und eine nicht gelesene Quelle zählen nicht mit', () => {
+  const w = WELT(); w.BAU['profil/einsatzleiter'].m.objekte.push(sch(4, { zustand: 'blockiert' })); w.VORSCHLAG.woche.push(seg(4, 900, 0)); expect(laufen(w)['gefaehrdet.schichten'].stand).toBe('gleich')
+  w.BAU.finanzen = { m: { objekte: [], nichtGelesen: ['Rechnungsausgang'] } }; w.D1.o = [{ k: 'zu' }]; const z = laufen(w); expect(z['rechnungen.offen'].stimmen[1][1]).toBe(null); expect(z['betten.belegt'].stimmen[1][1]).toBe(null)
+})

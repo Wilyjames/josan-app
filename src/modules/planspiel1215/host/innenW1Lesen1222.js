@@ -21,7 +21,7 @@ import { kontoZuMa } from "./innenQuellen1220.js";
 
 export { INNEN_MODELL_SCHALTER, innenModellAn };
 
-const SCHICHT = ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren"];
+const SCHICHT = ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren", "nachweise"];   // nachweise (23.12.) : ./nachweisGilt1223.js, la porte de planification de l'app
 /** Ce que chaque domaine reçoit en plus. */
 export const W1_QUELLEN = Object.freeze({ baustelle: [...SCHICHT, "fotos", "rechnungsdateien", "unterschriftsdokumente"], baustellen: SCHICHT, wochenplan: SCHICHT, mitarbeiter: SCHICHT, sakra: SCHICHT, projekte: [...SCHICHT, "projektStunden"], berichte: ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "kontoMa"] });
 /** Les droits d'écrire que les gestes des domaines demandent. */
@@ -70,8 +70,8 @@ export function lnStaendeFlach(weeks, roh, { mitMotiv = false, zaehltNicht = () 
   for (const [key, rec] of Object.entries(roh)) {
     const m = /^(.*)\|(\d+)\|([0-6])$/.exec(key), montag = m ? montage.get(m[1]) : null;
     if (!montag || !istObj(rec) || !t(rec.st) || zaehltNicht(rec)) continue;
-    const z = istObj(rec.zeitraum) ? rec.zeitraum : {}, motiv = mitMotiv && t(rec.st) === "abgelehnt" ? t(rec.motiv) : "";
-    aus.push({ montag, bi: +m[2], d: +m[3], st: t(rec.st), von: isoTag(z.von) || null, bis: isoTag(z.bis) || null, am: isoTag(rec.pruefTs || rec.ts) || null, ...(motiv ? { motiv } : {}) });
+    const z = istObj(rec.zeitraum) ? rec.zeitraum : {}, abgelehnt = t(rec.st) === "abgelehnt", motiv = mitMotiv && abgelehnt ? t(rec.motiv) : "";
+    aus.push({ montag, bi: +m[2], d: +m[3], st: t(rec.st), von: isoTag(z.von) || null, bis: isoTag(z.bis) || null, am: isoTag(rec.pruefTs || rec.ts) || null, ...(motiv ? { motiv } : {}), ...(abgelehnt && !mitMotiv ? { motivZu: true } : {}) });   // motivZu : la raison n'est pas pour ce profil, ce n'est pas « ohne Begründung »
   }
   return aus;
 }
@@ -123,6 +123,7 @@ export const W1_LESEN = Object.freeze({
   },
   fotos: stuecke("fotos"), rechnungsdateien: stuecke("rechnungsdateien"), unterschriftsdokumente: stuecke("unterschriftsdokumente"),
   sperren: async (b) => sperrenNurLesen(() => import("../../../lib/storage.js").then((m) => m.sGetStand(SPERREN_KEY, null)), { weeks: b.weeks, mitarbeiter: b.mitarbeiter }),
+  nachweise: async (b) => (await import("./nachweisGilt1223.js")).nachweisLesen({ weeks: b.weeks, mitarbeiter: b.mitarbeiter }),
   kontoMa: async (b, rechte) => {
     if (!rechte.includes("berichte") || !rechte.includes("stamm") || !Array.isArray(b.mitarbeiter)) return null;
     const { supabase } = await import("../../../supabase.js");
@@ -141,11 +142,11 @@ export async function innenW1Quellen(domaene, basis, { rechte = null, profil = n
   if (!innenModellAn(an) || !Object.prototype.hasOwnProperty.call(W1_QUELLEN, domaene) || !istObj(basis)) return basis;
   const R = Array.isArray(rechte) ? rechte : [];
   if (!["plan", "ln", "berichte", "projekte"].some((v) => R.includes(v))) return basis;
-  const namen = W1_QUELLEN[domaene].filter((n) => !Array.isArray(basis[n]) && (n === "kontoMa" || Array.isArray(basis.weeks)));
+  const namen = W1_QUELLEN[domaene].filter((n) => typeof lesen[n] === "function" && !Array.isArray(basis[n]) && (n === "kontoMa" || Array.isArray(basis.weeks)));
   const sicher = (f) => Promise.resolve().then(f).then((v) => (Array.isArray(v) ? v : null), () => null);
   const [d, ...werte] = await Promise.all([Promise.resolve().then(() => darf(profil)).then((v) => (istObj(v) ? v : null), () => null), ...namen.map((n) => sicher(() => lesen[n](basis, R, profil)))]);
   const out = { ...basis, quellenAm: { ...(istObj(basis.quellenAm) ? basis.quellenAm : {}) } };
   if (d) out.darf = { ...d, ...(istObj(basis.darf) ? basis.darf : {}) };
-  namen.forEach((n, i) => { if (werte[i]) { out[n] = werte[i]; out.quellenAm[n] = jetzt(); } });
+  namen.forEach((n, i) => { if (werte[i]) { out[n] = werte[i]; out.quellenAm[n] = jetzt(); } else if (n === "nachweise") out.nachweise = null; });   // demandée et pas lue : le modèle le dit
   return out;
 }

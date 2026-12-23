@@ -147,7 +147,11 @@ const LADEN = {
     return A.unbestaetigtAuszug(R.unbestaetigteZeilen(w, status, { waState: wa, erinnerungen: erinner || {}, jetzt: new Date(c.jetzt) }), alt, K.weekEinsaetzeOhnePaie(w));
   },
   rueckzug: async (c) => c.L.rueckzug(+new Date(c.jetzt)),
-  verwaltung: async (c) => { const v = await c.verwaltung(); return v ? { typen: v.typen, dokumente: v.dokumente } : null; },
+  // `gesperrt` (23.12.) : les documents à cause desquels l'app n'einplant pas cette personne ce jour-là (./nachweisGilt1223.js) ; illisible : pas de champ
+  verwaltung: async (c) => {
+    const [v, N] = await Promise.all([c.verwaltung(), Promise.resolve().then(async () => (c.L.nachweise ? c.L.nachweise(c.quellen) : c.passage ? c.passage.w1.nachweise(c.quellen, c.rechte, c.profil) : (await import("./nachweisGilt1223.js")).nachweisLesen(c.quellen))).catch(() => null)]);
+    return v ? { typen: v.typen, dokumente: v.dokumente, ...(Array.isArray(N) ? { gesperrt: N.flatMap((x) => x.dok.map((dok) => ({ dok, ma: x.ma, datum: x.datum, kasten: x.bi }))) } : {}) } : null;
+  },
   schulungen: async (c) => { const v = await c.verwaltung(); return v && Array.isArray(v.schulungen) ? v.schulungen : null; },
   personen: async (c) => A.personenAuszug(await c.stammdaten()),
   async abweichungen(c) {
@@ -163,13 +167,13 @@ const LADEN = {
     return A.kontenAuszug((await import("../../stammdaten/kontenHotfix1213.js")).kontenPruefung({ konten, mitarbeiter: sd.mitarbeiter, heute: c.tag }));
   },
   async projekte(c) {
-    const w = await c.projekte(); if (!w) return null;
-    const rechnen = async () => {
-      const [lvDaten, V] = await Promise.all([Promise.resolve().then(() => c.L.lvDaten()).catch(() => null), import("./projektVertrag1223.js")]);
-      const von = V.projektVertrag(w, { lvDaten, heute: c.tag });   // les chiffres de l'écran Projekte (Auftragswert du LV, abgerufen, Stunden Ist / Soll)
+    const [w, lvDaten, V] = await Promise.all([c.projekte(), Promise.resolve().then(() => c.L.lvDaten()).catch(() => null), import("./projektVertrag1223.js")]);
+    if (!w) return null;
+    const rechnen = () => {   // les chiffres de l'écran Projekte (Auftragswert du LV, abgerufen, Stunden Ist / Soll)
+      const von = V.projektVertrag(w, { lvDaten, heute: c.tag });
       return A.projekteAuszug(w.projekte, (p) => { const v = von(p); return v ? { ...v, stunden: v.stundenIst } : null; });
     };
-    return c.passage ? c.passage.einmal(`projekte|${c.passage.nr(w)}|${c.tag}`, rechnen) : rechnen();
+    return c.passage ? c.passage.einmal(`projekte|${c.passage.nr(w)}|${c.passage.nr(lvDaten)}|${c.tag}`, rechnen) : rechnen();
   },
   nachtraege: async (c) => { const w = await c.projekte(); return w ? A.nachtraegeAuszug(w.nachtraege, A.projekteAuszug(w.projekte, () => null)) : null; },
   // H.4 : les pièces reçues, par la lecture du Datencenter ; seulement les catégories du bâtiment ouvert
@@ -213,5 +217,7 @@ export async function innenW3Quellen1222(domaene, quellen, { rechte = null, prof
   if (Array.isArray(quellen.weeks)) { const p = await c.plan().catch(() => null); if (p && Array.isArray(p.schichten)) neu.schichten = p.schichten; }
   if (namen.includes("meldungen") && tag) { const F = await import("../../../lib/feiertageLand.js").catch(() => null), j = +tag.slice(0, 4); if (F) neu.feiertage = [j - 1, j, j + 1].flatMap((x) => F.feiertageLand(x, "RP")); }
   const darf = await rechteKarte(profil).catch(() => null);
-  return { ...out, ...neu, ...(darf ? { darf } : {}) };
+  // sans le droit de les traiter, l'écran ne rend que ses propres Abweichungen (lib/audit/nichtkonformitaeten.js#nkSichtbarFuer) : la maison le dit
+  const teilweise = neu.abweichungen && darf && darf.nichtkonformitaet === false && darf.nichtkonformitaet_massnahme === false ? ["abweichungen"] : [];
+  return { ...out, ...neu, ...(darf ? { darf } : {}), ...(teilweise.length ? { teilweise } : {}) };
 }

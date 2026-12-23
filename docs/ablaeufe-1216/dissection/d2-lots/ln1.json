@@ -745,6 +745,36 @@
      "lnEskalationZiel : la cible de la cloche d'escalade LN abgelehnt suit le menu du destinataire (ansichtenVon) : ln si au menu, sinon todos pour l'Einsatzleitung, projekte ou todos pour le Projektmanager. Pur, aucun droit modifié."
     ]
    ]
+  },
+  "src/modules/ln/components/ZeitbefundZumLn.jsx": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Neu, lu 23.12 : Ligne « Vor dem Versand freigeben » du LN-Management (concept:v2_parcours_1222 ET concept:zeitbefund_ln_1214, AUS : null) : ouvre la semaine et la Präsenz du cas, puis le chemin de retour vers le même LN ; « Zeitbefund nicht gelesen » si la lecture manque. État local seulement, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ln/ketteLnSchirm1223.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Neu, lu 23.12 : fix:kette_ln_schirm_1223 (AUS) : wochenMitLnSchirm pose ou retire la croix LN de chaque jour d'après lnManagementListe, sur une COPIE des semaines ; une semaine illisible reste telle quelle. PUR, rien n'est écrit."
+    ]
+   ]
+  },
+  "src/modules/ln/zeitbefundZumLn1222.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Neu, lu 23.12 : PUR : zeitbefundFaelle complète les cas de lnZeitbefundOffenQuelle par la première Schicht en attente (semaine, LN, nombre) ; undefined et null restent « pas lu » et « refusé » ; fallStand : offen, frei ou nicht_gelesen. Le statut seul, aucune heure."
+    ]
+   ]
   }
  },
  "gestes": [

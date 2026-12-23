@@ -13,7 +13,7 @@ const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ?
 let rot = 0; const ok = (n, w, m = "") => { if (!w) rot++; console.log(w ? "ok  " : "ROT ", n, typeof m === "string" ? m : JSON.stringify(m).slice(0, 500)); };
 
 for (const breite of arg("breiten", "1440,390").split(",").map(Number)) {
-  const bank = await bankStarten({ karte: arg("karte"), dist: arg("dist"), an: ["planspiel:fassung_direkt_1223", "planspiel:innen_modell_1222", "planspiel:plan_konzept_1222"] }), { db } = bank;
+  const bank = await bankStarten({ karte: arg("karte"), dist: arg("dist"), an: ["planspiel:fassung_1223", "planspiel:innen_modell_1222", "planspiel:plan_konzept_1222"] }), { db } = bank;
   // le collègue
   const rest = new PgRest(db, new Map(KONTEN.map((k) => [k.email, k])));
   const srv = http.createServer((q, a) => { let b = ""; q.on("data", (x) => (b += x)); q.on("end", async () => { let r; try { r = await rest.behandeln({ method: q.method, url: "https://bank.supabase.co" + q.url, headers: q.headers, body: b || null }); } catch (e) { r = { status: 500, body: JSON.stringify({ message: String(e.message) }) }; } a.writeHead(r.status, { "content-type": "application/json", ...(r.headers || {}) }); a.end([204, 304].includes(r.status) ? undefined : r.body); }); });
