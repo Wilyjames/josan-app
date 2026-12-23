@@ -93,7 +93,7 @@ export const teil = {
       vorschlaege: summe('n'), entschieden: summe('entschieden'), ausgefuehrt: aus, arten: (A || []).map((x) => ({ status: x.status, stufe: x.stufe, zahl: x.n, seit: tag(x.von), bis: tag(x.bis) })), wochenGemessen: pg.wochen, vergleich: pg.gares.map((g) => ({ bahnhof: 'g' + g.nr, satz: g.satz })),
       geloest: { zahl: X ? X.zahl : null, mitteTage: X ? rund(X.mitte_tage) : null, jeArt: liste(X && X.je_regel).map((x) => ({ name: wort(x.regel), zahl: x.n })) }, einstellungenGeaendert: (R || []).map((x) => ({ art: x.art, zahl: x.n, zuletzt: tag(x.zuletzt) })),
       entscheidungenGespeichert: N, entscheidungenText: N == null ? 'Gemeinsame Entscheidungen: nicht gelesen.' : N ? `${mehrzahl(N, 'gemeinsame Entscheidung ist', 'gemeinsame Entscheidungen sind')} gespeichert.` : 'Keine gemeinsame Entscheidung ist gespeichert (Geschichte einer Entscheidung: leer).', stufen: LERN.beweisStufen(null).stufen.map((s, i) => ({ nr: i, wort: s.wort, weiss: s.weiss })), ...(ng.length ? { nichtGelesen: ng } : {}) })
-    const aus = { kommt, kosten, gelernt }
-    return { MOTTEIL2: darf ? aus : ohneEuro(aus) }
+    const drei = { kommt, kosten, gelernt }
+    return { MOTTEIL2: darf ? drei : ohneEuro(drei) }
   },
 }
