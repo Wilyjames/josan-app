@@ -2,6 +2,7 @@
 import { it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
+import { platzStil, PLATZ_CSS } from "../../../lib/platzStil1223.jsx";
 import ZvhPlatz from "../verhalten/ZvhPlatz.jsx";
 const lies = (f) => readFileSync("src/modules/zwillingRegler/verhalten/" + f, "utf8");
 it("vide : un cadre à la hauteur donnée ; plein : la carte dedans", () => {
@@ -14,4 +15,8 @@ it("la feuille n'agit que vide, dès 768, et rien n'attend une animation (« wen
 });
 it("Kosten & Erlöse et WhatsApp gardent la place pendant la lecture, pas quand elle a échoué", () => {
   expect(lies("FinanzenWirtschaft.jsx")).toContain('<ZvhPlatz name="finanzen"'); expect(lies("WaErinnerung.jsx")).toContain("daten === undefined && !q.isError ? <ZvhPlatz");
+});
+it("Kosten & Erlöse, première visite : la place est gardée avant que le morceau soit chargé ; clé éteinte, aucun nœud", () => {
+  expect(platzStil({ an: () => false })).toBe(null); expect(renderToStaticMarkup(platzStil({ an: () => true }))).toContain("data-platz");
+  expect(PLATZ_CSS).toContain(":not(:has(>.zvh,>.zvh-platz))"); expect(PLATZ_CSS).toContain("min-width:768px");
 });
