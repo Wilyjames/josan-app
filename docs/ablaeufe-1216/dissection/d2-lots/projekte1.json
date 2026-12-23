@@ -975,6 +975,16 @@
      "Neuf, lu en entier le 23.12 : phrases du dernier passage et état de secours tiré des seuls réglages (le oui n'y est pas jugé) ; pur."
     ]
    ]
+  },
+  "src/modules/projekte/handlungsbedarf.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Neuf, lu en entier le 23.12 : les trois positions les plus pressantes d'un Los et la première facture non payée, sorties mot pour mot d'alarmZentrale.js pour couper un cycle ; sans prognose, le dit ; pur."
+    ]
+   ]
   }
  },
  "gestes": [
