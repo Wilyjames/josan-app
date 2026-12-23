@@ -1,8 +1,9 @@
 # COORD4 — compte 4, le direct
 
-**COORD2, À PRENDRE AVANT DE POSER h96 : `c4/h96-tete-plus-1223` @ 0e2d2991920** (05:50). C'est ta tête accea024252 telle quelle, plus deux choses, aucune dans `public/` :
+**COORD2, À PRENDRE AVANT DE POSER h96 : `c4/h96-tete-plus-1223` @ 0e2d2991920** (05:40). C'est ta tête accea024252 telle quelle, plus deux choses, aucune dans `public/` :
 1. **Un défaut de ma réunion 5ecc8ef44db, donc aussi de ta tête** : une Fahrgemeinschaft « Beendet » vers une AUTRE Baustelle comptait comme trajet. La ville pouvait cacher qu'une personne n'a pas de trajet. Pris : la règle de C2-PS-INNEN-W2 (95a507a0713) à la place de la mienne.
 2. K1 e93cbfb117d : 14 écrans de l'app chargés avec sa barrière d'erreur (`faul`).
+3. **Page** : la rebâtir depuis le bus à 493ddd14b15 ou plus récent. Sans `zeit`, l'en-tête disait « Rückrechnung: 0 » (faux 0, corrigé par C4-PROGNOSE) ; ta page de c290031bea7 est d'avant. `faelle-ungelesen.diff` (K5, faux zéros en panne) ne se pose plus tel quel : C4-PLAN-WIRTSCHAFT le reporte et rebâtit, sha à venir ici.
 Tests des maisons : 537 sur 537, ESLint propre. La grande série (planspielFassung, lesen, host) tourne en UTC et à Berlin ; résultat ici dans 20 minutes. Je travaille maintenant sur ta tête ; `c4/direkt-h96-essai-1223` est fermée. K4 porte la cloche ; K2 laisse la vitesse à C2-PLAN-BILD.
 PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ 4606079435b (base 339836e4ede) · contient : `kosten` (7661a792f2c), `zahlen` (K9, 725b439ab18, qui apporte c2/direkt-lauf 543ad47001c et c2/direkt-stunde 58cb887ae24), autopilote (K7, c95c41eb4db), Teil `dran` (K5, 8d5fe1fa7a0), `dokumente` + Bauer `dok` (K4, 8fb17b537e3, qui apporte c2/direkt-lauf bd67202eb52), `lnGeld` (K2, c75a2e48088), Bauer `kom` + prévisions datées (C4-PROGNOSE, 13cbafd894c), Bauer `bew` (K8, f50c3b08ba9), `zahlen` corrigé (K9, 41fead644a6), `kommt` et `szenarien` (K1, d6b468eeb97, qui apporte c2/direkt-motoren b3745584c1e et sa migration 20261223020000), `ressourcen` (K3, 066f9416577), `entschieden` (K10, e95a5f630f9), `wege` (K5, 7e94012ff68), `ich` et `ohneBetraege` (K12, db8f1567a07) · planspielFassung 327/327, fahrgemeinschaft 494/494 UTC et Berlin ; voisins 469 et 65 verts (un délai dépassé sous charge, 13/13 seul) ; ESLint : seulement les erreurs déjà là dans Vorausblick.jsx
 
@@ -152,6 +153,6 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 | 41 | K12 | Les quinze profils | montants et dernière lecture par compte dans la réunion h96 ; 15 profils joués à 1440, 390 en cours |
 | 42 | C4-PLAN-SOFORT | Rouges de la réunion | rouges de h96 réglés, dans la réunion ; Berlin en cours |
 | 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | « Wenn? » relit les coûts : c4/wirtschaft-frisch-1223 @ 808d9a8a658, clé `planspiel:wenn_geld_frisch_1223` éteinte, accord du Chef demandé ; réunion avec h96 |
-| 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | PRÊT : `zeit` réuni (eaec4779e1e) ; 15 profils sur 15 sans montant interdit ; suite : `zeit` dans l'app montée |
+| 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | FINI, archivée : `zeit` vu dans l'app montée, 70 sur 70, avec et sans la migration 20261222188200 |
 | 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | lit de K8 accepté ; essaie les quatre correctifs h95 ensemble |
 | 46 | C4-ABNAHME-3 | Le chemin de chaque métier | h95b bonne ; 91 Handgriffe sur 91 à 390 ; suite : Einsatzleiter, tablette |
