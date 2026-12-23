@@ -48,6 +48,8 @@ Morceaux 1 à 4 sur 8 joués (8 555 tests) ; 5 à 8 en cours. Aucun défaut de l
 
 ## Part 5/6 (A4), sur 425c6f4b61d : 1 857 fichiers, 18 129 tests verts, 27 rouges dans 23 fichiers
 
+**Trouvés 23 fichiers · réparés 23 (19 verts sur ma tête, 4 dans app-gardes et bancs-rouges) · restants 0**, une fois ces branches réunies.
+
 Corrections : `c4/rouges-5-1223` @ 16f7368c0a5, posée sur h99-konto (8cfcc14bd57). Tous rejoués.
 
 | Banc | Cause | État |
