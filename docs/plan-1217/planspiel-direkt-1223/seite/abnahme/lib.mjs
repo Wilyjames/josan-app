@@ -22,7 +22,7 @@ async function oeffneDirekt(p) {
   await p.addInitScript(t0 => { const D = Date, v = t0 - D.now(); window.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + v); } static now() { return D.now() + v; } }; }, ms + 3000);
   let r = null;
   const suche = async () => { for (let i = 0; i < 900; i++) { for (const f of p.frames()) { if (!/\/stadt\.html$/.test(f.url().split('?')[0])) continue; try { if (await f.evaluate(() => window.FERTIG === 1 && window.frameElement.className === '')) return (r = f); } catch (e) { /* der alte Rahmen geht gerade */ } } await p.waitForTimeout(100); } throw new Error('die direkte Seite ist nicht aufgegangen'); };
-  const auf = async () => { await p.waitForFunction(() => window.POST && POST.some(m => m.art === 'bereit'), null, { timeout: 30000 }); await p.evaluate(m => schick(m), { art: 'stand', gelesen, quelle: 'direkt', d1: P.d1, d2: P.d2, d3: P.d3 }); return suche(); };
+  const auf = async () => { await p.waitForFunction(() => window.POST && POST.some(m => m.art === 'bereit'), null, { timeout: 30000 }); await p.evaluate(m => schick(m), { art: 'stand', gelesen, quelle: 'direkt', d1: P.d1, d2: P.d2, d3: P.d3, nichtGelesen: [] }); return suche(); };
   await p.goto(SERVER.url); await auf();
   return new Proxy(p, { get(t, k) {
     if (k === 'reload') return async () => { await t.reload(); await auf(); };

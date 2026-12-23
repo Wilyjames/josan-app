@@ -5,10 +5,10 @@
 (() => {
   const K = DIREKTKERN, SEITE = 'stadt.html', PAUSE = 4000, GEDULD = 30000, SAUM = 260;
   const herkunft = location.origin, app = window.parent !== window ? window.parent : null, text = document.getElementById('buehneText');
-  let bl = null, meta = { gelesen: null, quelle: 'letzte', verbunden: true, laeuft: false, ng: [], puls: null }, jetzt = null, neu = null, offen = null, zuletzt = 0, zwang = 0, uhr = 0, auto = null, dran = null;
+  let bl = null, meta = { gelesen: null, quelle: 'letzte', verbunden: true, laeuft: false, takt: '', ng: [], puls: null }, jetzt = null, neu = null, offen = null, zuletzt = 0, zwang = 0, uhr = 0, auto = null, dran = null, vorab = null;   // vorab { p, fertig }: eine Lesung, die schon aufgebaut wird, damit „Was ist neu?“ (neuer-stand.js) sie prüfen kann ; getauscht wird sie erst mit einem Ja
   const anApp = m => { if (app) app.postMessage({ von: 'josan-planspiel', ...m }, herkunft); };
   const sag = t => { if (text) { text.textContent = t; text.hidden = !t; } };
-  const melde = () => { if (jetzt && jetzt.api) jetzt.api.lage({ ...jetzt.meta, verbunden: meta.verbunden, laeuft: meta.laeuft, puls: meta.puls }, offen ? { gelesen: offen.meta.gelesen } : null); };
+  const melde = () => { if (jetzt && jetzt.api) jetzt.api.lage({ ...jetzt.meta, verbunden: meta.verbunden, laeuft: meta.laeuft, takt: meta.takt, puls: meta.puls }, offen ? { gelesen: offen.meta.gelesen } : null); };
   function weg(r) { clearTimeout(r.frist); r.el.remove(); }
   function lade(p) {
     const el = document.createElement('iframe'); el.title = 'JOSAN Planspiel'; el.setAttribute('allow', 'fullscreen; clipboard-write'); el.className = 'kommt'; el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1;
@@ -16,7 +16,7 @@
     el.src = SEITE; document.body.appendChild(el);
   }
   function kaputt(el, grund) {
-    if (!neu || neu.el !== el) return; const r = neu; neu = null; weg(r); console.error('Planspiel, direkte Daten: ' + grund); if (offen === r.p) offen = null; zwang = 0;
+    if (!neu || neu.el !== el) return; const r = neu; neu = null; weg(r); console.error('Planspiel, direkte Daten: ' + grund); if (offen === r.p) offen = null; zwang = 0; { const v = vorab; if (v && v.p === r.p) { vorab = null; v.fertig(null); } }
     if (jetzt) { jetzt.api.gescheitert(r.meta.gelesen); melde(); } else sag('Die Daten konnten nicht angezeigt werden. Bitte lade das Planspiel noch einmal.'); anApp({ art: 'fehler', gelesen: r.meta.gelesen, grund: String(grund).slice(0, 200) });
   }
   /* Das Alter für den Autopiloten nennt die App selbst (die älteste Lesung der ganzen Kette). Nur wenn sie dazu schweigt, gilt die Uhrzeit dieser Lesung: nie vorschnell jünger. */
@@ -24,7 +24,7 @@
   function tausche() {
     const a = jetzt, n = neu; let sicht = null, war = null;
     if (a) { try { sicht = a.api.sicht(); war = a.api.abdruck(); } catch (e) { console.error('Planspiel: Ansicht nicht übernommen', e); } }
-    neu = null; jetzt = n; clearTimeout(n.frist); const fokus = a && document.activeElement === a.el;
+    neu = null; jetzt = n; vorab = null; clearTimeout(n.frist); const fokus = a && document.activeElement === a.el;
     /* Eine Kopie, im neuen Rahmen gemacht: Ein Gegenstand aus dem alten hielte den ganzen alten Rahmen im Speicher, und der seinen Vorgänger. */
     const drueben = x => (x == null ? x : n.el.contentWindow.JSON.parse(JSON.stringify(x)));
     try { n.api.zeig(drueben(sicht), drueben(war)); } catch (e) { console.error('Planspiel: Ansicht nicht übernommen', e); }
@@ -38,10 +38,10 @@
   function schau() {
     clearTimeout(uhr); if (!offen && !neu) return;
     if (!jetzt) { if (!neu) lade(offen); return; }                               // der erste Aufbau läuft immer zu Ende
-    if (neu && neu.p !== offen) { const r = neu; neu = null; weg(r); }           // unterwegs ist Neueres gekommen
+    if (neu && neu.p !== offen && !(vorab && vorab.p === neu.p)) { const r = neu; neu = null; weg(r); }   // unterwegs ist Neueres gekommen ; was gerade zur Entscheidung vorliegt, bleibt
     const f = zwang ? '' : jetzt.api.frei();
     if (neu && neu.api) { if (!f) return tausche(); }
-    else if (!neu && offen && !f && (zwang || Date.now() - zuletzt >= PAUSE)) lade(offen);
+    else if (!neu && offen && ((vorab && vorab.p === offen) || (!f && (zwang || Date.now() - zuletzt >= PAUSE)))) lade(offen);
     uhr = setTimeout(schau, 250);
   }
   let nr = 0;
@@ -50,22 +50,28 @@
     if (jetzt && e.source === jetzt.el.contentWindow) { if (app) app.postMessage(e.data, herkunft); return; }   // was die Seite ihrem parent sagt, meint die App: unverändert weiter
     if (!app || e.source !== app) return; const m = K.nachricht(e.data); if (!m) { if (jetzt && e.data && !(e.data.von === 'josan-app' && /^(stand|puls)$/.test(e.data.art))) jetzt.el.contentWindow.postMessage(e.data, herkunft); return; }
     meta.puls = Date.now();
-    if (m.art === 'puls') { meta.verbunden = m.verbunden; meta.laeuft = m.laeuft; if (jetzt && !offen && m.gelesen && K.ms(m.gelesen) >= K.ms(jetzt.meta.gelesen)) { jetzt.meta.gelesen = m.gelesen; if (m.ng) jetzt.meta.ng = m.ng; } return melde(); }
+    if (m.art === 'puls') { meta.verbunden = m.verbunden; meta.laeuft = m.laeuft; meta.takt = m.takt; if (jetzt && !offen && m.gelesen && K.ms(m.gelesen) >= K.ms(jetzt.meta.gelesen)) { jetzt.meta.gelesen = m.gelesen; if (m.ng) jetzt.meta.ng = m.ng; } return melde(); }
     if (m.art === 'andere') { if (m.d.art === 'dran') { if (!m.d.dran) return; dran = m.d; } if (m.d.art === 'autopilot') { auto = m.d; if (offen) return; }   /* die Zeit einer Lesung gilt erst, wenn sie zu sehen ist */ if (jetzt) { jetzt.api.nachricht(m.d); jetzt.el.contentWindow.postMessage(m.d, herkunft); } return; }
     const vor = offen || jetzt && jetzt.p; if (vor && K.ms(m.gelesen) < K.ms(vor.meta.gelesen)) return;       // eine ältere Lesung überholt nie eine neuere
     const b = { ...(bl || {}), ...m.b }; if (!K.BLOECKE.every(k => b[k])) { if (!jetzt) sag('Es fehlt noch ein Teil der Daten …'); return; }
     bl = b; meta.verbunden = true; meta.laeuft = false; const p = { nr: ++nr, b, meta: { gelesen: m.gelesen, quelle: m.quelle, ng: m.ng } };
-    if (jetzt && K.gleich(jetzt.p.b, b)) { offen = null; jetzt.p.b = b; jetzt.p.meta = p.meta; jetzt.meta = p.meta; melde(); if (auto) jetzt.api.nachricht(auto); else ersatz(jetzt); anApp({ art: 'gezeigt', gelesen: m.gelesen, ms: 0 }); return schau(); }
+    if (jetzt && K.gleich(jetzt.p.b, b)) { offen = null; vorab = null; jetzt.p.b = b; jetzt.p.meta = p.meta; jetzt.meta = p.meta; melde(); if (auto) jetzt.api.nachricht(auto); else ersatz(jetzt); anApp({ art: 'gezeigt', gelesen: m.gelesen, ms: 0 }); return schau(); }
     offen = p; melde(); schau();
   });
   const von = w => [neu, jetzt].find(r => r && r.el.contentWindow === w);
   window.PSBUEHNE = {
     block: (w, k) => von(w).p.b[k], meta: w => von(w).meta,
-    bereit: (w, api) => { const r = von(w); if (!r) return; r.api = api; if (r === neu) { if (!jetzt || zwang) tausche(); else schau(); } },
+    bereit: (w, api) => { const r = von(w); if (!r) return; r.api = api; clearTimeout(r.frist);   /* sie hat geantwortet: Ab jetzt darf sie warten, solange der Mensch überlegt oder ein Fenster offen ist */
+       if (r === neu) { if (!jetzt || zwang) return tausche(); if (vorab && vorab.p === r.p) vorab.fertig(api, r.meta); schau(); } },
     kaputt: (w, g) => { const r = von(w); if (r && r === neu) kaputt(r.el, g && g.message ? g.message : g); },
-    nimm: () => { zwang = 1; schau(); }, anApp, get offen() { return offen; },
+    nimm: () => { zwang = 1; schau(); }, anApp,
+    beruehrt: 0, arbeitet: () => (jetzt && jetzt.api && jetzt.api.arbeitet ? jetzt.api.arbeitet() : ''),   // die App fragt vor einem Neuladen für eine neue Fassung (teile/e1-direkt.js)
+    /* den wartenden Stand unsichtbar aufbauen, ohne zu tauschen: fertig(api, meta), oder fertig(null), wenn er nicht aufzubauen ist ; lassen() räumt ihn wieder weg */
+    vorbereiten: fertig => { if (!offen) return fertig(null); vorab = { p: offen, fertig }; if (neu && neu.p === offen && neu.api) return fertig(neu.api, neu.meta); schau(); },
+    lassen: () => { const v = vorab; vorab = null; if (v && neu && neu.p === v.p) { const r = neu; neu = null; weg(r); } schau(); }, get offen() { return offen; },
   };
-  setInterval(melde, 5000);
+  /* Stand der ganze Browser still (langsames Gerät, zugeklappter Rechner), konnte die App nichts sagen: Diese Zeit zählt nicht als ihr Schweigen. */
+  let takt = Date.now(); setInterval(() => { const n = Date.now(), zu = n - takt - 5000; takt = n; if (zu > 2500 && meta.puls != null) meta.puls = Math.min(n, meta.puls + zu); melde(); }, 5000);
   if (!app) return sag('Bitte öffne das Planspiel in der App.');
   anApp({ art: 'bereit' });
 })();

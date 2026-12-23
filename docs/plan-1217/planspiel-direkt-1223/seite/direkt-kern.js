@@ -2,13 +2,13 @@
    Nachricht der App an die Bühne (postMessage, gleiche Herkunft), Fassung 1:
      { von:'josan-app', art:'stand', gelesen: ISO-Zeit der Lesung, quelle:'direkt' | 'letzte', d1, d2, d3, nichtGelesen:[{ was, grund?, stand?: ISO, ausser?: [Haus] }] }   grund 'wird nachgerechnet' = alte Zahl, die zweite Welle bringt die neue
         d1, d2, d3: Objekt, JSON-Text oder gepackt (base64) ; fehlt ein Block, gilt der vorige weiter.
-     { von:'josan-app', art:'puls', verbunden: true | false, laeuft?: true, gelesen?: ISO, nichtGelesen? }   mindestens alle 30 Sekunden
-     { von:'josan-app', art:'autopilot', lesung:{ gelesen: ms, fehlt:[…] }, mensch:{ name, darf } }   (K7) wird nach jedem Tausch wieder angelegt
+     { von:'josan-app', art:'puls', verbunden: true | false, laeuft?: true, netz?: 'live' | 'minute' | 'weg', gelesen?: ISO, nichtGelesen? }   mindestens alle 30 Sekunden ; netz 'minute' = der schnelle Kanal ist zu, die App liest jede Minute alles
+     { von:'josan-app', art:'autopilot', lesung:{ gelesen: ms, fehlt:[…], da:{ Quelle: ms }, um: ms, ganz }, mensch:{ name, darf } }   (K7) wird nach jedem Tausch wieder angelegt
      { von:'josan-app', art:'dran', dran: { um, f, h } }   (K5, dranSeite) wird nach jedem Tausch ohne Weg (h) wieder angelegt
      Jede andere art geht unverändert an die Seite weiter (Ereignis „ps-app“).
    Nachricht der Seite an die App: { von:'josan-planspiel', art:'bereit' | 'gezeigt' | 'fehler' | 'zurueck' | 'lesen' (bitte vollständig neu lesen), gelesen? } */
 const DIREKTKERN = (() => {
-  const STUMM = 90000, BLOECKE = ['d1', 'd2', 'd3'];
+  const STUMM = 90000, ARBEIT = 300000, BLOECKE = ['d1', 'd2', 'd3'];
   const FU = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }), FT = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' });
   const ms = t => { const n = typeof t === 'number' ? t : typeof t === 'string' ? Date.parse(t) : NaN; return Number.isFinite(n) ? n : null; };
   const uhr = t => (ms(t) == null ? '' : FU.format(ms(t))), tag = t => (ms(t) == null ? '' : FT.format(ms(t)));
@@ -16,25 +16,30 @@ const DIREKTKERN = (() => {
   const stand = (t, jetzt = Date.now()) => (ms(t) == null ? 'nicht gelesen' : (tag(t) === tag(jetzt) ? '' : tag(t) + ', ') + uhr(t));
   const text = b => (b == null ? null : typeof b === 'string' ? (b.trim() || null) : JSON.stringify(b));
   const liste = l => (Array.isArray(l) ? l.filter(q => q && q.was).map(q => ({ was: String(q.was).slice(0, 80), grund: q.grund ? String(q.grund).slice(0, 200) : '', stand: ms(q.stand) == null ? null : q.stand, ...(Array.isArray(q.ausser) ? { ausser: q.ausser.filter(k => typeof k === 'string').slice(0, 60) } : {}) })) : null);
+  /* Eine Liste, die nicht da ist, ist nie eine leere Liste: Ohne sie weiß niemand, was gelesen ist, und das steht dann im Band (Durchsicht 05, Seite 10). */
+  const OHNELISTE = () => [{ was: 'Liste der Quellen', grund: 'Die App hat nicht mitgeschickt, was gelesen ist', stand: null }];
   /* Zwei Wellen (C2-VITESSE): Was die Änderung vielleicht berührt und noch die alte Zahl trägt, heißt „wird nachgerechnet“. Das ist nicht „nicht gelesen“. ausser: Häuser, die schon neu sind. */
   const NACH = 'wird nachgerechnet', nach = l => (l || []).filter(q => q.grund === NACH), ohneNach = l => (l || []).filter(q => q.grund !== NACH);
   function nachricht(d) {
     if (!d || typeof d !== 'object' || d.von !== 'josan-app' || typeof d.art !== 'string') return null;
-    if (d.art === 'puls') return { art: 'puls', verbunden: d.verbunden !== false, laeuft: !!d.laeuft, gelesen: ms(d.gelesen) == null ? null : d.gelesen, ng: liste(d.nichtGelesen) };
+    if (d.art === 'puls') return { art: 'puls', verbunden: d.verbunden !== false, laeuft: !!d.laeuft, takt: d.netz === 'minute' ? 'minute' : '', gelesen: ms(d.gelesen) == null ? null : d.gelesen, ng: liste(d.nichtGelesen) };
     if (d.art !== 'stand') return { art: 'andere', d };
     if (ms(d.gelesen) == null) return null;                     // ohne Uhrzeit der Lesung wird nichts gezeigt
     const b = {}; for (const k of BLOECKE) { const t = text(d[k]); if (t) b[k] = t; }
-    return { art: 'stand', gelesen: d.gelesen, quelle: d.quelle === 'letzte' ? 'letzte' : 'direkt', b, ng: liste(d.nichtGelesen) || [] };
+    return { art: 'stand', gelesen: d.gelesen, quelle: d.quelle === 'letzte' ? 'letzte' : 'direkt', b, ng: liste(d.nichtGelesen) || OHNELISTE() };
   }
   /* Zwei Lesungen, in denen nur die Uhr weiterlief, sind dieselbe: Dann wechselt nur die Uhrzeit im Band. */
   const ohneUhr = t => (t || '').replace(/"(stand|jetzt|um|gelesen|ms)":("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?)/g, '"$1":0');
   const gleich = (a, b) => BLOECKE.every(k => a[k] === b[k] || ohneUhr(a[k]) === ohneUhr(b[k]));
-  /* Was das Band sagt. m = { gelesen, quelle, verbunden, laeuft, puls (ms der letzten Nachricht) } */
+  /* Was das Band sagt. m = { gelesen, quelle, verbunden, laeuft, takt, puls (ms der letzten Nachricht) }
+     Verbindung und Lesen sind zwei Dinge. „Verbindung unterbrochen“ steht nur da, wenn niemand antwortet: Die App sagt es selbst (kein Netz, der Server schweigt), oder sie schweigt, obwohl sie nichts zu tun hatte.
+     Hat sie zuletzt gesagt „ich lese“, darf sie länger still sein (ARBEIT): Auf einem langsamen Gerät rechnet sie am Stück und kommt nicht zum Reden. */
   function lage(m, jetzt = Date.now()) {
     const s = 'Stand ' + stand(m.gelesen, jetzt);
     if (m.verbunden === false) return { k: 'aus', n: 'Verbindung unterbrochen', s: 'Letzter ' + s, x: 'Neueres kann fehlen. Sobald die Verbindung wieder da ist, liest die App alles neu.' };
-    if (m.puls != null && jetzt - m.puls > STUMM) return { k: 'aus', n: 'Keine Nachricht von der App', s: 'Letzter ' + s, x: 'Seit ' + Math.floor((jetzt - m.puls) / 60000) + ' Min. ist nichts angekommen. Neueres kann fehlen.' };
-    if (m.quelle === 'letzte') return { k: 'alt', n: 'Letzte Lesung', s: s + (m.laeuft ? ' · liest gerade neu' : ''), x: m.laeuft ? 'Die App liest gerade neu.' : 'Die neue Lesung ist noch nicht da.' };
+    if (m.puls != null && jetzt - m.puls > (m.laeuft ? ARBEIT : STUMM)) return { k: 'aus', n: 'Verbindung unterbrochen', s: 'Letzter ' + s, x: 'Seit ' + Math.floor((jetzt - m.puls) / 60000) + ' Min. kommt von der App keine Antwort. Neueres kann fehlen.' };
+    if (m.quelle === 'letzte') return { k: 'alt', n: 'Letzte Lesung', s, x: m.laeuft ? 'Die App liest gerade neu. Bis dahin siehst du die letzte Lesung.' : 'Die neue Lesung ist noch nicht da.' };
+    if (m.takt === 'minute') return { k: 'direkt', n: 'Direkt', s, takt: 'minute', x: 'Die schnelle Meldung bei jeder Änderung steht gerade nicht bereit. Darum liest die App jede Minute alles neu: Neues steht spätestens nach einer Minute hier.' };
     return { k: 'direkt', n: 'Direkt', s, x: 'Jede Änderung in der App erscheint hier von selbst.' };
   }
   /* fall: null heißt „nicht gelesen“: Dann ist kein Fall neu oder weg.
@@ -56,5 +61,5 @@ const DIREKTKERN = (() => {
   /* Den gleichen Platz in der neuen Lesung finden: Personen, Baustellen und Dinge haben nur eine Stelle in der Liste, und die kann sich verschieben. */
   const SCH = /^schicht\|/, UHRZ = /, \d\d:\d\d(–\d\d:\d\d)?/, weich = k => String(k).replace(/#\d+$/, '').replace(UHRZ, '');
   function schluessel(l, f) { const n = new Map(); return l.map(q => { const k = f(q), i = n.get(k) || 0; n.set(k, i + 1); return k + (i ? '#' + i : ''); }); }
-  return { NACH, nach, ohneNach, BLOECKE, STUMM, ms, uhr, tag, stand, nachricht, gleich, lage, unterschied, schluessel, weich };
+  return { NACH, nach, ohneNach, BLOECKE, STUMM, ARBEIT, ms, uhr, tag, stand, nachricht, gleich, lage, unterschied, schluessel, weich };
 })();

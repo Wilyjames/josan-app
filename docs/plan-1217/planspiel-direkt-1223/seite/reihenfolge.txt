@@ -29,6 +29,8 @@ teile/b11-einst.js
 teile/b12-auto.js
 teile/b13-voll.js
 kosten.js
+anfahrt.js
+stunden.js
 kommt.js
 gelernt.js
 autopilot-wache.js
@@ -36,6 +38,7 @@ autopilot.js
 betrieb.js
 einstell.js
 nehmen.js
+krise.js
 in-app.js
 einst-app.js
 stopp-app.js
@@ -50,6 +53,8 @@ teile/c3-bild.js
 teile/c4-fenster.js
 bald.js
 teile/c5-tour.js
+teile/c7-zahlen.js
+teile/c8-lesung.js
 ablauf-spiel.js
 bezug.js
 dokumente.js
@@ -65,6 +70,7 @@ teile/d4-eingabe.js
 uebergabe.js
 entschieden.js
 direkt-kern.js
+neuer-stand.js
 teile/e1-direkt.js
 weg.js
 ende.js
