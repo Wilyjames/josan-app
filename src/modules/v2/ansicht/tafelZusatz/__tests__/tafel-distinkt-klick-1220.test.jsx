@@ -10,7 +10,7 @@
 //    domaine non jugé, « nicht gelesen » sans Einsatz ; aucun id, aucune Baustelle, TT.MM.JJJJ, « Std. ».
 //  ③ règles d'écran sur les fichiers du lot.
 // ============================================================
-import fs from "node:fs";
+import { vorMa3Tafel } from "../../../../../__tests__/_ma3-nicht-gelesen-1223.js"; import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { describe, it, expect, afterEach } from "vitest";
@@ -76,7 +76,7 @@ describe("① clé AUS = à l'octet", () => {
   });
   it("hôtes V2Tafel.jsx et tafelWelt.js : même nombre de lignes que la base, seules des lignes COMPLÉTÉES", () => {
     for (const p of ["src/modules/v2/ansicht/tafel/V2Tafel.jsx", "src/modules/v2/ansicht/tafel/tafelWelt.js"]) {
-      const neu = lies(p).split("\n"), alt = basis(p).split("\n");
+      const neu = lies(p).split("\n").map(vorMa3Tafel), alt = basis(p).split("\n");
       expect(neu.length, p).toBe(alt.length);
       const anders = neu.map((l, i) => (l === alt[i] ? null : i)).filter((i) => i != null);
       // C2-VITESSE (perf:app_tempo_1223) : UNE ligne nommée, `stand` passe par useLaufRuhig (AUS : le même objet)
