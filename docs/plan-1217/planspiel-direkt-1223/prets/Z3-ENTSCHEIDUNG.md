@@ -1,6 +1,19 @@
 # Z3-ENTSCHEIDUNG · Entscheidungen
 
-**EN COURS · lot 23** · `c4/zwilling-neu-entscheidung-1223` @ ac8d196a718, réunie avec la tête `c4/zwilling-smart-tete-1223` au lot 21. Clé `zwilling:nach_planspiel_1223`, éteinte. **À poser avant** : les migrations de Z5.
+**EN COURS · lot 25** · `c4/zwilling-neu-entscheidung-1223` @ 8db5eb6bf8e, réunie avec la base neuve `c4/app-gesamt-1223` (2a344601f4a). Clé `zwilling:nach_planspiel_1223`, éteinte. **À poser avant** : les migrations de Z5.
+
+**Lot 25 (8db5eb6bf8e), le contrôle des secrets chez les autres profils**
+- `ROLLEN=statistiker,teamleiter,… node scripts/planspiel-abnahme-1222/entscheidungen-geheim.mjs` lit Entscheidungen, « Mein digitaler Zwilling » et la Lage, 40 éléments dépliés au plus par écran.
+- Entscheidungen existe chez l'Einsatzleitung (avec sa clé), le Qualitätsmanagement et la direction ; Statistiker, Teamleiter, Fuhrpark, Unterkunft, LN-Management, Verwaltung et Lohn arrivent sur la Lage. Rien n'a été élargi.
+- Aucune marque inventée, à l'écran ni dans les envois du calcul, chez Einsatzleitung, QM, Statistiker, Teamleiter, Fuhrpark, Unterkunft, LN-Management, Lohn. La Verwaltung lit le nom des Nachweise médicaux, c'est son travail, et rien d'autre de marqué.
+- « Krankmeldung » et « Krankheit » dans la Lage : des phrases générales (« Krankmeldung bestätigen / ablehnen », « Krankheit wird nicht vorhergesagt »), aucune personne nommée.
+- Pas jugé : les autres données que l'app charge pour ces profils ; la Lage de la direction (le script s'est arrêté à ma limite de temps).
+
+**Lot 24 (e02c4e3cabb), la première ouverture ne demande plus deux fois la même chose**
+- Direction, au banc : 98 demandes au lot 23, 69 maintenant ; doublons 7 → 0. Aussi 0 doublon chez l'Einsatzleitung (47 demandes) et le QM (53). Deuxième ouverture (direction, avec le reste de l'app) : 48 → 39.
+- Vitesse : pas de différence nette (360, ×4, quatre premières ouvertures : liste 1,2 à 1,6 s, Vorschlag 5,3 à 6,0 s, contre 1,1 à 1,7 s et 5,1 à 6,0 s). Un blocage de 204 ms vu une fois en huit ouvertures (lot 23 : 207 et 203 ms). Montants et nombre de Wege inchangés.
+- Reste : `lohnkosten_je_baustelle` part 6 fois, une par mois ; il faudrait une fonction du serveur qui prend plusieurs mois.
+- Tests `zwillingNeu` et `planspielFassung` : 1 470 réussis, 1 rouge déjà rouge sur la base neuve (`steuerung.test.js` attend « Abläufe & Netz », la page h97c dit « Abläufe » ; à Z2). Grande série et suite complète pas rejouées sur la base neuve.
 
 **Lot 23 (ac8d196a718), à avoir AVANT d'allumer `zwilling:entscheidungen_einsatzleitung_1223`**
 - **Défaut trouvé** : jusqu'au lot 22, l'Einsatzleitung lisait le nom d'un examen médical (« …: Bahnarzt-Untersuchung fehlt »). Le cas vient d'un fait du serveur, que la règle de la Verwaltung ne voit pas. Corrigé dans le calcul partagé, donc aussi pour la Lage et « Mein digitaler Zwilling » : « Pflichtnachweis fehlt », la date et le geste restent. En clair seulement : Administrator, Geschäftsführung, Verwaltung.
