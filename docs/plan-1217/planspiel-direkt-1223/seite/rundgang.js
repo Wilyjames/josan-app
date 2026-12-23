@@ -16,13 +16,13 @@ const RUND = (() => {
       s: () => { const d = UEBER.dienst(); return (d ? (d.l.length ? `Jetzt arbeiten laut Plan <b>${zahl(d.l.length, 'Person', 'Personen')}</b> auf ${zahl(d.orte, 'Baustelle', 'Baustellen')}.` : 'Gerade läuft laut Plan <b>keine Schicht</b>.') : ngl('Die Schichten')) + ` Jedes Haus ist ein Bereich. Du stehst hier: ${PN[S.profil]}.`; } },
     { t: 'Der Weg der Stunde, 1 bis 7', d: 9, mild: 1, an: () => ansicht(0), hell: () => [1, 2, 3, 4, 5, 6, 7].flatMap(n => el(`#schilder [data-ort="g${n}"]`)), kam: () => [['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7'], 0],
       s: () => { const g = (RE.pr || {}).eng, k = g && g.bahnhof, da = !UNGELESEN.has('sh') && k && g.stunden > 0 && HAUS[k]; return 'Jede Arbeitsstunde geht diesen Weg: vom Auftrag bis zur Bilanz.' + (UNGELESEN.has('sh') ? ' ' + ngl('Die Stunden') : da ? ` Am meisten fehlt gerade bei ${k[1]} ${BHF7[k[1] - 1]}: <b>${hs(g.stunden)}</b>` : ' Gerade fehlt nirgends eine Stunde.'); } },
-    { t: 'Das brennt', d: 9, an: () => ansicht(0, { ueb: 1, uebw: '' }), oben: '#ueb-f', hell: () => { const f = el('#ueb-f')[0]; return f ? [[f.querySelector('.split'), f.querySelector('.uebf') || f]] : [el('#tafelR>.teil')[0]]; },
+    { t: 'Das brennt', d: 9, an: () => ansicht(0, { ueb: 1, uebw: '' }), oben: '#ueb-f', obenK: '#ueb-f .uebf', hell: () => { const f = el('#ueb-f')[0]; return f ? [[f.querySelector('.split'), f.querySelector('.uebf') || f]] : [el('#tafelR>.teil')[0]]; },
       s: () => { const A = UEBER.lage(), n = A && A.rot.length; return (!A || (UNGELESEN.has('faelle') && !n) ? ngl('Die Fälle') : n ? `<b>${zahl(n, 'Schicht ist', 'Schichten sind')} in Gefahr</b>, ${hs(KLAR.summe(A.rot))}` : 'Gerade ist <b>keine Schicht</b> in Gefahr.') + (el('#ueb-f')[0] ? ' Jede Zeile sagt, was fehlt, warum, wer dran ist und bis wann.' : ' Bei dir steht nur, was deinen Bereich angeht.'); } },
     { t: 'Neun Motoren rechnen mit', d: 12, an: () => ansicht(0), hell: () => el('#motoren'), motoren: 1,
       s: () => { const n = MOTV.stand.filter(q => q && q.s === 'ruft').length; return `${n ? `<b>${n} von 9</b> rufen dich gerade.` : 'Gerade ruft dich <b>keiner</b>.'} Jeder beantwortet eine Frage:`; } },
     { t: 'Simulation: erst probieren', d: 9, an: () => ansicht(2, { sim: 3, wert: 0 }), hell: () => [el('#tafelR .mvk')[0] || el('#tafelR>.teil')[0], el('#tafelR>.tun')[0]],
       s: () => { const w = R.woche(), k = w && w.gelesen && KOMB()[0]; return (!w ? 'Der beste Plan wird gerade gerechnet.' : !w.gelesen ? 'Der Wochenplan ist nicht gelesen.' : k ? `Dieser Plan rettet ${k.anf && k.anf.wartet ? 'bis zu ' : ''}<b>${std(k.std)}</b>` : 'Gerade ist <b>kein Plan</b> nötig.') + ' Probieren ändert nichts. ' + (NURLESEN.uebernehmen() ? 'Übernehmen kann der Administrator und jeder, dem er es freigibt.' : 'Erst „Übernehmen“ und dein Ja machen ernst.'); } },
-    { t: 'Verlauf: was war', d: 8, an: () => ansicht(1, { verl: 0, kal: 1, kalM: '' }), oben: '.vtag', hell: () => [el('#tafelR .vtag')[0] || el('#tafelR>.teil')[0]],
+    { t: 'Verlauf: was war', d: 8, an: () => ansicht(1, { verl: 0, kal: 1, kalM: '' }), oben: '.vtag', obenK: '.vkg', untenK: '.vkg button:not(:disabled)', hell: () => [el('#tafelR .vtag')[0] || el('#tafelR>.teil')[0]],
       s: () => (UNGELESEN.has('verlauf') || !NE ? 'Der Verlauf ist nicht gelesen.' : `An <b>${zahl(TAGL.length, 'Tag', 'Tagen')}</b> steht hier etwas.`) + ' Tippe im Kalender auf einen Tag und sieh, was sich geändert hat.' },
     { t: 'Vorschau: was kommt', d: 8, an: () => ansicht(3, { hor: 2, vk: 0 }), hell: () => [el('#tafelR>.teil')[0]],
       s: () => { const n = UNGELESEN.has('kommt') ? null : VORAUSK.liste(2).length; return (n == null ? ngl('Die Fristen') : n ? `In den nächsten 7 Tagen: <b>${zahl(n, 'Punkt', 'Punkte')}</b>.` : 'In den nächsten 7 Tagen: <b>nichts</b>.') + ' So siehst du eine Frist, bevor sie brennt.'; } },
@@ -36,11 +36,13 @@ const RUND = (() => {
   const vereint = l => { const r = l.filter(Boolean).map(e => e.getBoundingClientRect()); return { l: Math.min(...r.map(q => q.left)), t: Math.min(...r.map(q => q.top)), r: Math.max(...r.map(q => q.right)), b: Math.max(...r.map(q => q.bottom)), e: l.find(Boolean) }; };
   /* Was hell bleibt, als Rechtecke, beschnitten auf das, was man wirklich sieht (die Tafel rollt, ihr Fuß liegt darüber) */
   function felder() {
-    const x = TR.l[TR.i], lu = x.luft || 0, se = $('seite'), sr = se.getBoundingClientRect(), kopfL = haft(), fuss = el('#tafelR>.tun>button,#tafelR>.tun>.paar').map(e => e.closest('.tun'))[0], ft = fuss ? vereint([...fuss.children].filter(e => e.getClientRects().length)).t - 8 : innerHeight; let l = []; try { l = x.hell().filter(Boolean); } catch (e) { l = []; }
+    const x = TR.l[TR.i], lu = x.luft || 0, se = $('seite'), sr = se.getBoundingClientRect(), kopfL = haft(), fuss = el('#tafelR>.tun>button,#tafelR>.tun>.paar').map(e => e.closest('.tun'))[0], ft = fussAb(); let l = []; try { l = x.hell().filter(Boolean); } catch (e) { l = []; }
     return l.map(e => vereint(Array.isArray(e) ? e : [e])).map(q => { const p = q.e && se.contains(q.e), f = fuss && fuss.contains(q.e); return { l: Math.max(q.l, p ? sr.left : 0) - (p ? 0 : 5 + lu), r: Math.min(q.r, p ? sr.right : innerWidth) + (p ? 0 : 5 + lu), t: Math.max(q.t, p ? (f ? sr.top : kopfL) : 0) - (p ? 0 : 4 + lu), b: Math.min(q.b, p ? sr.bottom : innerHeight, p && !f ? ft : innerHeight) + (p ? 0 : 4 + lu) }; }).filter(q => q.r - q.l > 8 && q.b - q.t > 8);
   }
+  /* oberer Rand der Knöpfe, die unten in der Tafel stehen bleiben */
+  const fussAb = () => { const klebt = el('#tafelR .tun,#tafelR .tun>*').filter(e => getComputedStyle(e).position === 'sticky'), fuss = el('#tafelR>.tun>button,#tafelR>.tun>.paar').map(e => e.closest('.tun'))[0]; return klebt.length ? vereint(klebt).t - 8 : fuss ? vereint([...fuss.children].filter(e => e.getClientRects().length)).t - 8 : innerHeight; };
   /* unterer Rand dessen, was oben in der Tafel haften bleibt, wenn sie rollt */
-  const haft = () => { const se = $('seite'), t = se.getBoundingClientRect().top; return se.scrollTop < 2 ? t : Math.max(t, ...[...document.querySelectorAll('#tafelR>*,#tafelR .uebnav')].filter(e => getComputedStyle(e).position === 'sticky' && !e.matches('.tun')).map(e => e.getBoundingClientRect()).filter(q => q.height && q.top < t + 40).map(q => q.bottom)); };
+  const haft = () => { const se = $('seite'), t = se.getBoundingClientRect().top; return se.scrollTop < 2 ? t : Math.max(t, ...[...document.querySelectorAll('#griff,#tafelR>*,#tafelR .uebnav')].filter(e => getComputedStyle(e).position === 'sticky' && !e.matches('.tun')).map(e => e.getBoundingClientRect()).filter(q => q.height && q.top < t + 40).map(q => q.bottom)); };
   let zuletzt = '';
   const ueber = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
   function stelle() {
@@ -80,7 +82,7 @@ const RUND = (() => {
   function geh(i, weich = true) {
     const T = TR; T.i = i; T.t = 0; T.aus2 = 0; MI = -1; zuletzt = ''; FEST++; try { T.l[i].an(); } finally { FEST--; } S.spielt = false; takt(); if (typeof BLATT !== 'undefined' && BLATT.an()) BLATT.setze('halb');
     const war = karte.contains(document.activeElement) && document.activeElement.dataset.do; zeichne(); if (war) { const b = karte.querySelector(`[data-do="${war}"]:not(:disabled)`) || karte.querySelector('.rgw'); b.focus({ preventScroll: true }); }
-    $('seite').scrollTop = 0; if (T.l[i].oben) { const e = el('#tafelR ' + T.l[i].oben)[0]; if (e) $('seite').scrollTop += e.getBoundingClientRect().top - $('seite').getBoundingClientRect().top - (innerWidth <= 950 ? 28 : 12); if (e) { const u = haft() - e.getBoundingClientRect().top; if (u > 0) $('seite').scrollTop -= u; } }
+    $('seite').scrollTop = 0; if (T.l[i].oben) { const e = (innerWidth <= 950 && T.l[i].obenK && el('#tafelR ' + T.l[i].obenK)[0]) || el('#tafelR ' + T.l[i].oben)[0];   /* am Telefon ist wenig Platz: die erste Zeile selbst, im Kalender die Tage */ if (e) $('seite').scrollTop += e.getBoundingClientRect().top - $('seite').getBoundingClientRect().top - (innerWidth <= 950 ? 28 : 12); if (e) { const u = haft() - e.getBoundingClientRect().top; if (u > 0) $('seite').scrollTop -= u; const g = innerWidth <= 950 && T.l[i].untenK && el('#tafelR ' + T.l[i].untenK).pop(), v = g ? g.getBoundingClientRect().bottom + 6 - fussAb() : 0; if (v > 0) $('seite').scrollTop += v; } }
     stelle(); flieg(weich); stelle(); wecken();
   }
   let uhr = 0; const nachsehen = () => { if (an()) stelle(); };
@@ -121,6 +123,6 @@ const RUND = (() => {
   }
   ACT.rgWeg = () => weg(); { const m = modus; modus = (...a) => { weg(); return m(...a); }; const h = innen; innen = (...a) => { if (S.haus) weg(); return h(...a); }; }
   const warte = () => (window.FERTIG ? setTimeout(laden, 1600) : setTimeout(warte, 300)); warte();
-  return { an, start, STATIONEN, FRAGE, DAUER, felder, laden, schluessel: SCHL };
+  return { an, start, STATIONEN, FRAGE, DAUER, felder, laden, schluessel: SCHL, namen: PN };
 })();
 window.RUND = RUND;
