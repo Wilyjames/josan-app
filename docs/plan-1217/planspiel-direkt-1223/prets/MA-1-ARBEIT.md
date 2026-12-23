@@ -81,3 +81,12 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 ## Deux restes de MA-RECETTE (réunion 15ca5eec40d jugée BON)
 
 - `c4/ma-plan-px-1223` @ 1f61ff82422edda3c77fad0e4981759a5c5136bd : « Leistungsnachweise offen » ouvre la Schicht sur son Leistungsnachweis (avant : tout en haut ; vu à 360) ; « Einsatzleitung prüft deine Zeit · seit heute » passe à la ligne au lieu de toucher le bord (vu à 320, 360, 1440).
+
+## Zwilling, trois restes de plus (COORD4, 20:29)
+
+- `c4/h98-ma-reste-1223` @ 624f0cf1932f9c19f166a637bbae4d31534563c0, un commit sur `c4/h98-konto-1223` @ 2d56e6c4e01.
+- Ouvert depuis Plan, un geste, puis Retour : on revient au Plan, même semaine, même hauteur. Vu à 360 (Fahrgemeinschaft et Leistungsnachweis).
+- **Défaut trouvé en route, dans 2d56e6c4e01 :** après avoir ouvert puis fermé la petite feuille d'une ligne, le bouton de la ligne ouvrait le Plan puis revenait aussitôt à Heute. Corrigé, revu.
+- « Mehr dazu » du Leistungsnachweis dit la date du plus ancien (vu : 14.12. pour six ouverts, la ligne nommant le 23.12.).
+- Une Schicht demandée une fois ne se rouvre plus à chaque retour sur le Plan.
+- **Pas vu :** Stunden et Team après un geste, un vrai téléphone.
