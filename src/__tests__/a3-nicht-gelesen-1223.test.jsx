@@ -33,7 +33,7 @@ describe("Plansperre", () => {
   it("gelesen: der Satz mit der Zahl", () => { expect(text(<PlansperreHaupt />)).toMatch(/0 Personen/); });
   it.each(["state:personalakte", "app:stammdaten"])("%s gefallen: keine Zahl", (k) => {
     faellt(k); const t = text(<PlansperreHaupt />);
-    expect(t).toMatch(/Gerade nicht gelesen/); expect(t).not.toMatch(/0 Personen/);
+    expect(t).toMatch(/gerade nicht geladen/); expect(t).not.toMatch(/0 Personen/);
   });
 });
 

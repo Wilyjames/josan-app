@@ -13,11 +13,6 @@ import { hauptSatz, personen, sperrendeTypen } from "../plansperreSatz1223.js";
 import { plansperreHauptAn, PLANSPERRE_HAUPT_SCHALTER } from "../plansperreHaupt1223.js";
 import { plansperreHauptSetzen, HAUPT_FEHLER } from "../plansperreHauptSetzen1223.js";
 import { sperrVorschau } from "../plansperreLage.js";
-import { VERWALTUNG_KEY, PERSONALAKTE_KEY } from "../repository.js";
-import { useLeseFehler } from "../../../lib/leseFehlerHook.js";
-import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
-
-const QUELLEN = [VERWALTUNG_KEY, PERSONALAKTE_KEY, "app:stammdaten"];
 
 const TAGE = 30;
 
@@ -36,8 +31,8 @@ export default function PlansperreHaupt({ typen = [], mitarbeiter = [], maDokume
     if (laeuft || !darf) return;
     const neu = !an;
     const ja = await frage(neu
-      ? { titel: tt("Plansperre einschalten?"), text: gefallen ? tt("Wie viele Personen heute gesperrt werden, ist gerade nicht gelesen.") : `${tt("Heute werden gesperrt")}: ${personen(heute.gesperrt.length)}.`,
-        details: !gefallen && heute.gesperrt.length ? `${heute.gesperrt.slice(0, 12).join(", ")}${heute.gesperrt.length > 12 ? " …" : ""}` : "", gefahr: true, okLabel: tt("Einschalten") }
+      ? { titel: tt("Plansperre einschalten?"), text: `${tt("Heute werden gesperrt")}: ${personen(heute.gesperrt.length)}.`,
+        details: heute.gesperrt.length ? `${heute.gesperrt.slice(0, 12).join(", ")}${heute.gesperrt.length > 12 ? " …" : ""}` : "", gefahr: true, okLabel: tt("Einschalten") }
       : { titel: tt("Plansperre ausschalten?"), text: tt("Danach sperrt kein Nachweis mehr jemanden: weder im Wochenplan noch beim Senden. Abgelaufene Nachweise bleiben als Erinnerung sichtbar."),
         gefahr: true, okLabel: tt("Ausschalten") });
     if (ja !== true) return;

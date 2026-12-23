@@ -155,4 +155,5 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "5fc134cab03bc3699f185e70efc82059b66ad24a",   // LOTS-RESTES : « nicht gelesen » (A3)
   "59bcc8b81506bf02f50be8f92ef6181048c8fca3",   // LOTS-RESTES : « nicht gelesen » (A3)
   "bc6e82bf3f25f00e5c34bd37dfb21be4de52b6e5",   // Réunion h99-konto : une seule ligne en conflit (Lage), les deux côtés gardés : vorausblick (h98f) et teil (l'ordre du Chef, 19:40)
+  "fe480e37d7faae0cccaf431ebcd2122fa0b35e1b",   // LOTS-RESTES : réunion avec la tête fraîche de Z2
 ]);

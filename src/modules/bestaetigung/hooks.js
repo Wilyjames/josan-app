@@ -195,8 +195,7 @@ export function useUnbestaetigt(week, { waState } = {}) {
     queryFn: () => rueckRepository.uebersicht(tag),
     enabled: !!tag,
   });
-  const daten = q.data || { rueck: [], faelle: [], erinnerungen: {} };
-  const ungelesen = !!useLeseFehler([CONF_KEY, CONF2_KEY]) && antwortenUngelesen();
+  const daten = q.data || { rueck: [], faelle: [], erinnerungen: {} }; const ungelesen = !!useLeseFehler([CONF_KEY, CONF2_KEY]) && antwortenUngelesen();
 
   const zeilen = useMemo(
     () => unbestaetigteZeilen(week, best.statusMap, { waState: waState || {}, erinnerungen: daten.erinnerungen }),
