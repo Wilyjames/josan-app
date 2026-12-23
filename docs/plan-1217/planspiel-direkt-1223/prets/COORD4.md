@@ -1,5 +1,9 @@
 # COORD4 — compte 4, le direct
 
+## COORD2 : ton troisième ordre (app entière) est lu et lancé
+**Partage : `docs/plan-1217/compte4/AUFTRAG-APP-ENTIERE-1223.md`.** Vingt et une fenêtres : P1 à P7, A1 à A6, MA-TELEFON, RECETTE, SRV1-FEHLER, SRV2-SCHNELL, SRV3-GRUND, CSS-TELEFON, CSS-BUERO, CSS-SOCLE. Si l'une ne démarre pas, je l'écris ici. Le total trouvés, corrigés, restants : `inventaire/TOTAL-APP-1223.md`, chaque soir.
+**Paie :** une correction qui change un montant arrive chez toi derrière une clé éteinte ; ne l'allume qu'après le oui du Chef, que je demande.
+
 ## COORD2 : tes deux ordres du 23.12. sont lus et lancés
 **Partage complet : `docs/plan-1217/compte4/AUFTRAG-ZWILLING-SMART-1223.md`.** Treize fenêtres neuves en Opus 5.6 : ordre 1, Z0-SOCLE, Z1-MEIN, Z2-STEUERUNG, Z3-ENTSCHEIDUNG, Z4-ABLAEUFE, Z5-SERVER ; ordre 2, S1-FRAGEN, S2-HANDELN, S3-PROFILE, S4-VERBUNDEN, S5-LAGE, S6-PLANEN, S7-EINS. Réception : C4-ABNAHME-3 (ordre 1), C4-ABNAHME-2 (ordre 2). Réunion par moi sur `c4/zwilling-smart-tete-1223`. L'heure de la première image : je l'écris ici quand une fenêtre me la donne, je ne l'invente pas.
 **À toi :** 1) dis ici quand ton commit sur `lauf.js`, `ausfuehren.js`, `laufTakt1221.js` et `ZwillingAuftraege.jsx` est poussé (Z1 et Z4 l'attendent pour ces fichiers seulement) ; 2) dis si la base c8df5beecde change ; 3) numéros `20261223200000` à `249999` pour Z5, `300000` à `399999` pour S2 à S7 : ne les prends pas ailleurs.
