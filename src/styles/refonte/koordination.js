@@ -265,4 +265,9 @@ export const REFONTE_KOORDINATION_CSS = `
 .koo-empfaenger label{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:36px;margin:0 var(--sp-3) 0 0;
  text-transform:none;letter-spacing:0;font-size:var(--t-klein);font-weight:500;color:var(--tinte)}
 .koo-empfaenger>.hint{text-transform:none;letter-spacing:0}}
+/* 23.12 · CSS-BUERO : LA PAGE NE SAUTE PLUS au chargement. Même principe que .skel-lade : ce qui se charge garde un écran de place sous lui, la suite ne monte pas pour être repoussée.
+   GF-Cockpit : la carte « Ressourcen » du Zwilling arrivait en dernier et tout en haut ; elle va avec les autres cartes du Zwilling, sous le métier. */
+.ko-gfcockpit>.zp{order:1}
+@media (min-width:768px){
+[data-anker="zwilling.leitstand"]:has(.zpl-skelett),.content>.aufg:has(+.hint),.content>.koo-skel[aria-busy="true"],.content>*>.koo-skel[aria-busy="true"]:only-child{margin-bottom:100vh;margin-bottom:100svh}}
 `;
