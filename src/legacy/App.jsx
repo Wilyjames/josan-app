@@ -12346,7 +12346,7 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
   // n°116 : STORNIERT = STORNIERT PARTOUT. Les listes lisaient les données
   // BRUTES : un Schicht storniert restait visible et CONTREDISAIT le compteur
   // (qui, lui, l'excluait déjà). Ici, listes et compteurs voient la même chose.
-  const E=useMemo(()=>weekEinsaetze(week).filter(e=>geplanteSchicht(e)&&!abwP(e)),[week,abwP]),SZ=useMemo(()=>schichtZahlen(week,abwP),[week,abwP]);
+  const E=useMemo(()=>weekEinsaetze(week).filter(e=>geplanteSchicht(e)&&!abwP(e)),[week,abwP]);
   const EB=useMemo(()=>E.map(e=>({...e,name:e.ab||e.gm})),[E]);
   // Les jours : un Schicht STORNIERT sort des listes (n°55 : l'Ausfall reste
   // dû — il doit son LN et sa Rechnung, il reste donc listé).

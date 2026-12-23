@@ -17,7 +17,7 @@ import { FENSTER as VORAB_FENSTER, BUENDEL, BUENDEL_SCHALTER, buendelRufe, vorab
 
 export const OEFFNEN_MS = 20000;
 /** Namen, die nicht nach Lesen klingen und doch nur lesen (der Test liest es im SQL nach). */
-export const NUR_LESEN = Object.freeze(["tagesbericht_vorrat_ruhe", "audit_probe_lage", "verlauf_nutzung", "verlauf_seite_brut", "planspiel_fassung_fakten_meine_1223", "zwilling_glocke_ziele", "planbar_medizinisch", "n3_traeger_ohne_recht"]);
+export const NUR_LESEN = Object.freeze(["tagesbericht_vorrat_ruhe", "audit_probe_lage", "verlauf_nutzung", "verlauf_seite_brut", "planspiel_fassung_fakten_meine_1223", "zwilling_glocke_ziele", "planbar_medizinisch", "n3_traeger_ohne_recht", "planspiel_fassung_fakten"]);
 /** Schreiben, aber nie in den Speicher der App oder in den Plan : die vier Türen bleiben richtig, alles andere wird vergessen. */
 export const SCHREIBT_ANDERSWO = Object.freeze([...SCHREIBT_NUR_AUFTRAG, "zwilling_fakten_melden", "zwilling_neu_berechnet_ablegen", "zwilling_messung_stunden_setzen"]);
 /** Hängen von keiner Tabelle ab, die SCHREIBT_ANDERSWO ändert (auch das liest der Test im SQL nach). */
@@ -172,6 +172,25 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
   try { const { data } = sb.auth.onAuthStateChange((_e, s) => { const id = (s && s.user && s.user.id) || null; if (wer !== undefined && id !== wer) vergessen(); wer = id; }); abKonto = () => data.subscription.unsubscribe(); } catch { /* ein Client ohne Anmeldung (Bank) */ }
   const stumm = aufFrischEreignis(vergessen); rest.fetch = lesen; nehmen(vorrat);
   return { stand: () => ({ ...z }), leihgabe: () => (zu ? null : leihgabe()), nehmen, zu() { if (zu) return; zu = true; stumm(); if (abKonto) abKonto(); merk.clear(); if (rest.fetch === lesen) rest.fetch = echt; } };
+}
+
+/** Nur im Worker : die Liste der Konten (Edge-Funktion, geht nicht durch die Tür der Tabellen) fragen beim ersten Lauf vier Leser. Dieselbe Frage derselben Sitzung geht einmal
+ *  hinaus ; ein Fehler wird nie aufgehoben, ein Echtzeit-Ereignis oder ein neuer Lauf vergisst. Jeder andere Auftrag an diese Funktion geht unverändert hinaus. → { zu() } */
+export function kontenEinmal(sb, { jetzt = Date.now } = {}) {
+  const echt = sb && sb.fetch; if (typeof echt !== "function") return { zu() {} };
+  const merk = new Map(), stumm = aufFrischEreignis(() => merk.clear());
+  // die Anmeldung kommt erst hinter dieser Tür dazu : wechselt die Sitzung, gilt nichts mehr
+  let ab = null; try { ab = sb.auth.onAuthStateChange((ereignis) => { if (ereignis !== "TOKEN_REFRESHED" && ereignis !== "INITIAL_SESSION") merk.clear(); }).data.subscription; } catch { /* Bank ohne Anmeldung */ }
+  const f = async (u, o = {}) => {
+    const url = String((u && u.url) || u || ""), wer = sitzungVon(o.headers);
+    if (!/\/functions\/v1\/admin-accounts$/.test(url) || String(o.method || "").toUpperCase() !== "POST" || o.body !== '{"action":"list"}' || wer == null) return echt(u, o);
+    let e = merk.get(wer); if (!e || jetzt() - e.seit > FENSTER_MS) {
+      const n = { seit: jetzt(), p: null }, weg = () => { if (merk.get(wer) === n) merk.delete(wer); }; merk.set(wer, n); e = n;
+      n.p = Promise.resolve(echt(u, { ...o, signal: undefined })).then(async (r) => { const a = { text: await r.text(), status: r.status, statusText: r.statusText, headers: [...r.headers] }; if (!r.ok) weg(); return a; }, (x) => { weg(); throw x; });
+    }
+    return antwortAus(await e.p);
+  };
+  sb.fetch = f; return { zu() { stumm(); if (ab) ab.unsubscribe(); merk.clear(); if (sb.fetch === f) sb.fetch = echt; } };
 }
 
 /** Beim Öffnen ; nach 20 Sekunden ist alles wieder wie vorher. Zweimal rufen verlängert nichts. */
