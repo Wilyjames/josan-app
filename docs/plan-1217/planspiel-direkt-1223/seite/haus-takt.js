@@ -10,7 +10,7 @@ const HAUSTAKT = (() => {
   function neu() {
     svg = $('schnitt').querySelector('svg'); t = ende = 0; neuer = false; if (!svg || !svg.pauseAnimations) { svg = null; return; }
     svg.querySelectorAll('animate,animateMotion,animateTransform,set').forEach(e => { ende = Math.max(ende, sek(e.getAttribute('begin')) + sek(e.getAttribute('dur'))); }); if (!ende) { svg = null; return; }
-    svg.pauseAnimations(); if (steht()) t = ende; svg.setCurrentTime(t); if (t < ende) wecken();
+    svg.pauseAnimations(); if (steht()) t = ende; if (t) svg.setCurrentTime(t); /* frisch eingesetzt steht die Uhr schon auf 0 ; das Setzen kostet eine ganze Berechnung */ if (t < ende) wecken();
   }
   const alt = innen; innen = (...a) => {
     const v = laeuft() ? svg : null, w = wo, h = INN.h; alt(...a); wo = S.haus ? bild() : ''; if (!S.haus || S.haus !== h) halt = false;
