@@ -667,7 +667,7 @@ export default function LnManagementView(props) {
         pruefHilfe={<LnPruefPanel liste={mgmt.liste || []} alleWochen={mgmt.alleWochenListe || mgmt.liste || []} />}
         postfach={(aus) => <LnPostfach data={data} week={week} stammdaten={data && data.stammdaten} mutiereStammdaten={props.mutiereStammdaten} lnState={props.lnState != null ? props.lnState : null} drole={drole} akteur={akteur} schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null} toast={toast} sichtAnfang="eingang" ausschliessenDateien={aus} />}
         andereWochen={fehltAndereWochen.length > 0 ? <div className="warn-gross" role="alert"><LinienIcon name="alert" size={16} className="warn-ic" /> {fehltAndereWochen.length} {tt("Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.")}<div className="hint" style={{ marginTop: 4 }}>{[...new Set(fehltAndereWochen.map((x) => x.weekTag))].slice(0, 6).join(" · ")}</div></div> : null}
-        planLuecken={<LnPlanLuecken data={data} />}
+        planUnvolln={<LnPlanLuecken data={data} />}
         menage={menageSichtbar(drole, (data.stammdaten && data.stammdaten.schreibrechte) || null) ? <LnMenagePanel akteur={akteur} toast={toast} /> : null} />}
 
       {/* ---------- File par Baustellenbox : LN sur Leistungszeitraum (P4-Korr) ---------- */}
