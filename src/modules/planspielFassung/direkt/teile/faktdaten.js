@@ -1,5 +1,6 @@
 // L16 « Les dates d'un même fait » : livre FAKTDATEN = { stand, d: { kennung: [Passiert, Gemeldet, Eingetragen, Gültig, …] }, ng }. Le calcul est dans ../zeit/daten.js.
 // Chaque clé est lue par la porte de l'app (sGetStand) ; une lecture tombée laisse sa source dans `ng`, jamais une date vide à la place.
+import { magasin } from '../schluessel.js'
 import { berlin } from '../kontext.js'
 import { datenAus, tagAusText } from '../zeit/daten.js'
 
@@ -7,7 +8,7 @@ const L = (v) => (Array.isArray(v) ? v : [])
 const KEYS = { antraege: 'state:antraege', sonstige: 'state:sonstige_antraege', verwaltung: 'state:verwaltung', fuhrpark: 'state:fuhrpark', kraftstoff: 'state:fuelreq', unterkunft: 'state:unterkunft', material: 'state:material', abweichungen: 'state:nichtkonformitaeten', rechnreg: 'state:rechnreg' }
 export const teil = {
   name: 'faktdaten', braucht: ['Q'], gern: ['VERLAUF'], liefert: ['FAKTDATEN'],
-  tabellen: [...Object.values(KEYS).map((k) => 'app_state#' + k), 'plan_wochen', 'schichten', 'app_state#state:ln', 'app_state#state:durchfuehrung', 'kv_zeilen', 'projekte'],
+  tabellen: [...magasin([...Object.values(KEYS), 'state:ln', 'state:durchfuehrung']), 'plan_wochen', 'schichten', 'projekte'],
   async rechne(K) {
     const [SG, W, EF, V, { dwKey, dsKey }, ZT] = await Promise.all([import('../../../../lib/storage.js'), import('../../../../lib/woche.js'), import('../../../../lib/einFenster1222.js'), import('../../../verwaltung/logic.js'),
       import('../../../durchfuehrung/logic.js'), import('../../../v2/kern/zeit.js')])

@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const ruf = vi.hoisted(() => ({ n: 0, kaputt: false, wert: {} }))
 vi.mock('../../../../lib/storage.js', async (orig) => ({ ...(await orig()), sGetStand: async (key, leer) => { ruf.n++; return ruf.kaputt ? { gefallen: true, wert: null } : { wert: ruf.wert[key] ?? leer } } }))
 vi.mock('../../../../lib/schalterKarte.js', async (orig) => ({ ...(await orig()), schalterAn: () => true }))
+const gesehen = vi.hoisted(() => [])
+vi.mock('../../../planspiel1215/lesen/innen/modell1222/domaenen/mitarbeiter.js', async (orig) => { const m = await orig(); return { ...m, modell: (o) => { gesehen.push(o); return m.modell(o) } } })
 import { innenLesen } from '../../../planspiel1215/host/innen.js'
 import { basis, HEUTE } from '../../../planspiel1215/lesen/innen/modell1222/__tests__/_szene.js'
 import { innenViele } from '../innenViele.js'
@@ -44,4 +46,8 @@ describe('planspielFassung · direkt · einzel', () => {
     const l = [{ id: 'a' }, { id: 'b' }, { id: 'c' }], s = [{ datum: '2026-12-21', baustelle: 'c' }, { datum: '2026-12-28', baustelle: 'b' }]
     expect(zuerst(l, s, '2026-12-21', 'baustelle').map((x) => x.id)).toEqual(['c', 'a', 'b']); expect(zuerst(l, null, '2026-12-21', 'baustelle')).toEqual(l)
   })
+  it('folgt der Uhr der Lesung, nicht der Uhr des Geräts, und rechnet neu, wenn nur die Zeit vergeht', async () => {
+    expect(teil.tabellen).toContain('uhr'); gesehen.length = 0; const k = kontextNeu({ jetzt: Date.parse(HEUTE + 'T05:07:00Z') }); k.werte.set('Q', {}); k.werte.set('IQ', roh()); await teil.rechne(k)
+    expect(gesehen.length).toBeGreaterThan(10); expect(new Set(gesehen.map((x) => `${x.heute} ${x.uhr}`))).toEqual(new Set([`${HEUTE} 06:07`])); expect(new Set(Object.values(gesehen[0].gelesen.quellenAm))).toEqual(new Set([HEUTE + 'T05:07:00.000Z']))
+  }, 60000)
 })
