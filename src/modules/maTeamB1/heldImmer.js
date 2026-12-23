@@ -14,11 +14,11 @@ export function naechsteSchicht(schichten = [], heute = new Date()) {
 }
 
 /** La carte sans Einsatz aujourd'hui. */
-export function heldOhneEinsatz(naechste, heute = new Date(), ungewiss = false) {
+export function heldOhneEinsatz(naechste, heute = new Date(), ungewiss = null) {
   const wann = naechste ? new Date(naechste.datum).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", timeZone: "Europe/Berlin" }) : "";
   return { keinEinsatz: true, konvId: null, zeit: "", titel: ungewiss ? "Plan nicht geladen" : "Heute kein Einsatz",
     datum: heute.toLocaleDateString("de-DE", { weekday: "long", day: "2-digit", month: "2-digit", timeZone: "Europe/Berlin" }),
-    ort: ungewiss ? "Du kannst trotzdem eine Schicht haben. Frag die Disposition." : naechste ? `Nächster Einsatz: ${wann}${naechste.uhrzeit ? " · " + naechste.uhrzeit : ""} · ${naechste.baustelle || ""}`.replace(/ · $/, "") : "Kein Einsatz geplant" };
+    ort: ungewiss ? ungewiss.letzter || "Du kannst trotzdem eine Schicht haben. Frag die Disposition." : naechste ? `Nächster Einsatz: ${wann}${naechste.uhrzeit ? " · " + naechste.uhrzeit : ""} · ${naechste.baustelle || ""}`.replace(/ · $/, "") : "Kein Einsatz geplant" };
 }
 
 /** Le pied de la carte, toujours présent : { zahl, text, warn }. */
