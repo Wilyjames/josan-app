@@ -287,12 +287,12 @@
    ]
   },
   "src/modules/assistent/lernenRepository.js": {
-   "lignes": 92,
+   "lignes": 94,
    "tranches": [
     [
      1,
-     92,
-     "Sous josan.lernen (l.22) : RPC supabase (echtesRpc l.28) josan_rueckmeldung_lesen (l.40, loquet 10 min sur 42501 l.54-56), josan_rueckmeldung_setzen (l.66 — ÉCRITURE de l'avis sur le compte), josan_rueckmeldung_zuruecksetzen (l.75 — ÉCRITURE « Rückgängig ») ; beispieleOrdnen (l.87) descend les familles refusées ≥ 3 fois. Garde serveur josan_lernen_garde : profil = celui du compte (migration 20261112420500 l.81-98)."
+     94,
+     "Sous josan.lernen (l.22) : RPC supabase (echtesRpc l.28) josan_rueckmeldung_lesen (l.40, loquet 10 min sur 42501 l.54-56), josan_rueckmeldung_setzen (l.66 — ÉCRITURE de l'avis sur le compte), josan_rueckmeldung_zuruecksetzen (l.75 — ÉCRITURE « Rückgängig ») ; beispieleOrdnen (l.87) descend les familles refusées ≥ 3 fois. Garde serveur josan_lernen_garde : profil = celui du compte (migration 20261112420500 l.81-98). · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1363,8 +1363,8 @@
    "appels": [
     "src/modules/assistent/components/AssistentFrage.jsx:681",
     "src/modules/assistent/components/AssistentFrage.jsx:690",
-    "src/modules/assistent/lernenRepository.js:28",
-    "src/modules/assistent/lernenRepository.js:66"
+    "src/modules/assistent/lernenRepository.js:29",
+    "src/modules/assistent/lernenRepository.js:68"
    ],
    "ecrit": [
     {
@@ -1405,7 +1405,7 @@
    "titre_de": "Gelernte Ablehnungen zurücksetzen",
    "appels": [
     "src/modules/assistent/components/AssistentFrage.jsx:693",
-    "src/modules/assistent/lernenRepository.js:75"
+    "src/modules/assistent/lernenRepository.js:77"
    ],
    "ecrit": [
     {
@@ -2457,7 +2457,7 @@
       "daten": "question corrigée juste après la réponse (korrigierteFrage src/modules/assistent/fadenRegeln.js:37) ou relance immédiate de la même famille",
       "schwelle": "correction ou reformulation dans la minute = « nicht hilfreich » implicite",
       "sichtbar": "« Weniger davon, weil du 3× Nein gesagt hast » (AssistentFrage.jsx:908)",
-      "zurueck": "lernenZuruecksetzen src/modules/assistent/lernenRepository.js:72"
+      "zurueck": "lernenZuruecksetzen src/modules/assistent/lernenRepository.js:74"
      },
      "stufen": {
       "1": "Indicateur de l'appareil",
@@ -2471,7 +2471,7 @@
       "2": "src/modules/assistent/components/RueckmeldungLeiste.jsx:31",
       "3": "src/modules/assistent/components/AssistentFrage.jsx:681",
       "4": "Regler ohne Wirkung — aucun avis implicite",
-      "5": "src/modules/assistent/lernenRepository.js:87"
+      "5": "src/modules/assistent/lernenRepository.js:89"
      }
     },
     {
@@ -2517,7 +2517,7 @@
     {
      "art": "rpc",
      "typ": "josan_rueckmeldung_setzen",
-     "ou": "src/modules/assistent/lernenRepository.js:66",
+     "ou": "src/modules/assistent/lernenRepository.js:68",
      "soll": false
     }
    ],
@@ -2525,7 +2525,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/modules/assistent/lernenRepository.js:22 (josan.lernen)"
+     "src/modules/assistent/lernenRepository.js:23 (josan.lernen)"
     ],
     "granularite": "aucun"
    },
@@ -3083,7 +3083,7 @@
   },
   {
    "appels": [
-    "src/modules/assistent/lernenRepository.js:40"
+    "src/modules/assistent/lernenRepository.js:42"
    ],
    "raison": "RPC josan_rueckmeldung_lesen : lecture du stand appris."
   }
