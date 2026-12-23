@@ -126,6 +126,7 @@ ketten.js
 qm-leitwerk.js
 qm-stadt.js
 auffaellig.js
+kurz.js
 blatt.js
 drehen.js
 rundgang.js

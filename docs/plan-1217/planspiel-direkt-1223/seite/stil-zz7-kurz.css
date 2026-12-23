@@ -1,0 +1,8 @@
+/* Kurz am Telefon (kurz.js): eine geschlossene Zeile je Thema */
+@media(max-width:700px){
+.kuz>summary :is(h2,h3){flex:1;min-width:0;margin:0!important;padding:0;border:0;font-size:14px;line-height:20px;font-weight:560;color:var(--txt);letter-spacing:0;text-transform:none}
+.kuz>summary>span{display:inline-flex;align-items:center;gap:6px;flex:none;max-width:45%}.kuz>summary .pkt{width:7px;height:7px;border-radius:50%;background:var(--t);color:var(--t);box-shadow:none;flex:none}
+.stuecke>.kuz{grid-column:1/-1}.stuecke>.kuz>div{display:grid;grid-template-columns:inherit;gap:inherit}
+#tafelR .teil:has(>.kuz:only-child){padding-block:3px}#tafelR .teil:has(>.kuz:only-child)>.kuz{border:0}#tafelR .kuzz{padding-bottom:0;border-bottom:0}
+.kuzh>div>.teil{padding-inline:0}.stau section>.kuz{border:0;margin-left:22px}.kuzt{width:100%;min-height:44px;margin-top:var(--a2)}
+}
