@@ -30,7 +30,7 @@ const NACH_SCHIRM = {
   projekte: ['Projekte öffnen', 'Projekt öffnen', 'Projekt ansehen', 'Im Projekt ansehen', 'Projektdaten ergänzen', 'Vertragswert eintragen', 'Baustelle einem Projekt zuordnen', 'Nachtrag für Mehrstunden erfassen', 'Nachtrag erfassen', 'Nachtrag einreichen', 'Nachtrag prüfen', 'Nachtrag genehmigen', 'Nachtrag überarbeiten', 'Nachtrag abrechnen'],
   finanzen: ['Finanzen öffnen', 'Rechnung im Rechnungsausgang öffnen'], statzuord: ['Manuell zuordnen', 'Vorschlag übernehmen'], defizit: ['Defizit ansehen und entscheiden'], rentab: ['Kosten der Baustelle öffnen'],
   qmcockpit: ['QM-Übersicht öffnen'], abweichungen: ['Abweichung öffnen', 'Abweichung bewerten', 'Abweichung wieder öffnen', 'Ursachen festhalten', 'Maßnahme als erledigt melden', 'Wirksamkeit prüfen', 'Befund bearbeiten'], auditmappe: ['Audit-Mappe vorbereiten'], berichte: ['Tagesberichte ansehen', 'An den Tagesbericht erinnern'],
-  mein_zwilling: ['In „Mein Zwilling“ entscheiden', 'In „Abläufe“ klären', 'Nächster Schritt', 'Vom Netz gestarteten Schritt als erledigt melden'], stamm: ['Rechte setzen', 'Recht je Konto geben'], lage: ['Lage öffnen', 'An der Stelle öffnen'],
+  mein_zwilling: ['In „Mein Zwilling“ entscheiden', 'Nächster Schritt', 'Vom Netz gestarteten Schritt als erledigt melden'], stamm: ['Rechte setzen', 'Recht je Konto geben'], lage: ['In „Abläufe“ klären', 'Lage öffnen', 'An der Stelle öffnen'],
 }
 const VON_NAME = new Map(Object.entries(NACH_SCHIRM).flatMap(([v, l]) => l.map((n) => [n, v])))
 export const NAMEN = Object.freeze([...VON_NAME.keys()])
@@ -42,10 +42,13 @@ const ART = { schicht: 'plan', baustelle: 'plan', person: 'bestaetigungen', fahr
 const GEMISCHT = new Set(['einsatzleitung', 'baustelle', 'mitarbeiter', 'sakra', 'teamleiter', 'chefin'])
 /** Bildschirm für einen Namen; ohne Eintrag nach „… öffnen“, dann nach Ding und Haus. Nie leer. */
 export function schirmFuer(name, o = {}, h = '') {
-  const n = String(name || '').replace(/\.$/, ''); if (VON_NAME.has(n)) return VON_NAME.get(n)
+  const n = String(name || '').replace(/\.$/, ''); if (/^In „Abläufe“/.test(n)) return schauSchirm(o, h); if (VON_NAME.has(n)) return VON_NAME.get(n)
   const m = /^(?:In „)?(.+?)(?:“ klären| öffnen)$/.exec(n), v = m && Object.keys(SCHIRM).find((k) => SCHIRM[k] === m[1]); return v || schauSchirm(o, h)
 }
+/* Meldungen und Abläufe gehören dem, der dran ist: sein Fenster. „Mein Zwilling“ wäre der Ort, an dem man schon steht. */
+const WER = [[/einsatzleitung|teamleit/i, 'plan'], [/fuhrpark/i, 'fzliste'], [/unterkunft/i, 'unterkunft'], [/fahrgemeinschaft/i, 'fahrgemeinschaft'], [/material/i, 'material'], [/kraftstoff/i, 'fuel'], [/leistungsnachweis|^ln/i, 'ln'], [/verwaltung/i, 'dokumente'], [/projekt/i, 'projekte'], [/qualit/i, 'qmcockpit'], [/statisti/i, 'finanzen'], [/administrat/i, 'diagnose']]
 export function schauSchirm(o = {}, h = '') {
+  if (o.art === 'signal' || o.art === 'ablauf') { const w = WER.find(([re]) => re.test(String(o.verantwortlich || '').split(',')[0].trim())); if (w) return w[1]; if (h === 'zwilling') return 'lage' }
   if (/^abwesen/.test(o.id || '')) return 'abwesenheiten'
   if (/^fuehrerschein/.test(o.id || '')) return 'fzfuehrerschein'
   return (GEMISCHT.has(h) && ART[o.art]) || HAUS[h] || ART[o.art] || 'lage'

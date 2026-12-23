@@ -29,6 +29,9 @@ describe('planspielFassung · direkt · gesten', () => {
     expect(Z.o[0].map((i) => Z.z[i][0])).toEqual(['/unterkunft', '/unterkunft', '/fzliste']); expect(pfadAus('https://fremd.example/plan')).toBe(''); expect(pfadAus('//fremd/plan')).not.toMatch(/fremd/)
     expect(schirmFuer('Völlig unbekannt')).toBe('lage'); expect(schirmName('gibtsnicht')).toBe('Bildschirm der App')
   })
+  it('kennt auch die Handgriffe der Musterseite und der Fälle, die im Modell von heute nicht vorkommen', () => {
+    for (const n of ['Unterschrift einholen', 'Bett zuweisen', 'Belegung ändern', 'Datei prüfen', 'Tankbeleg nachfordern', 'Dokument einem Ziel zuordnen', 'Ist-Zeiten bestätigen', 'Nächster Schritt', 'Recht je Konto geben']) expect(NAMEN, n).toContain(n)
+  })
   it('zwei Dinge der App hinter einem Ding der Seite: verschiedene Kästen → der Wochenplan der Woche, nie ein falscher Kasten', () => {
     const s = (bi) => ({ id: `schicht:${MO}:${bi}-1`, art: 'schicht', gesten: [g('Schicht besetzen', zu('plan', { montag: MO, objekt: { art: 'kasten', bi } }))] })
     expect(ziel(form([s(1), s(2)]), 0)).toEqual(['/plan/kw10-2026', 'Wochenplan', 0]); expect(ziel(form([s(1), s(1)]), 0)[0]).toBe('/plan/kw10-2026/kasten-1')
@@ -38,6 +41,11 @@ describe('planspielFassung · direkt · gesten', () => {
     expect(Z.o).toEqual({}); expect(Z.w[0][0]).toBe('Den Eintrag im Wochenplan ergänzen.'); expect([0, 1, 2].map((i) => Z.z[Z.w[i][1]][0])).toEqual(['/plan/kw10-2026', '/dokumente', '/abwesenheiten'])
     for (const zustand of ['ok', 'ohne', 'offen', 'blockiert', undefined]) for (const art of ['person', 'signal', 'ablauf', 'material']) expect(grund({ id: 'x', art, zustand, fuenf: {} }).length).toBeGreaterThan(10)
     expect(grund({ id: 'x', art: 'person', zustand: 'offen', verantwortlich: 'Einsatzleitung', ...f('Nichts zu tun.', 'Die Bestätigung.') })).toBe('Die App hat hier keinen eigenen Handgriff. Dran ist: Einsatzleitung. Offen: Die Bestätigung.')
+  })
+  it('ein Ablauf führt zum Fenster seines Schritts, eine Meldung zu dem, der dran ist, nie dorthin, wo man schon steht', () => {
+    const a = { id: 'ablauf:funktion_folge:ersatz:x_1:2', art: 'ablauf', h: 'zwilling', zustand: 'offen', verantwortlich: 'Verwaltung', fuenf: { fehlt: 'Nachweise prüfen' } }, D = { D1: { o: [{ h: [] }, { h: [] }, { h: ['In „Abläufe“ klären'] }] }, montag: MO, DINGE: [a, { id: 'voraus:x', art: 'signal', h: 'zwilling', zustand: 'offen', verantwortlich: 'Fuhrpark' }, { ...a, gesten: [g('In „Abläufe“ klären', null)] }].map((o) => [{ o, h: o.h }]) }
+    const Z = gestenForm({ ...D, schritt: (x, nr) => (x === 'ersatz' && nr === 2 ? '/schulungen' : '') }); expect([Z.w[0][1], Z.w[1][1], Z.o[2][0]].map((i) => Z.z[i][0])).toEqual(['/schulungen', '/fzliste', '/schulungen']); expect(Z.w[0][0]).toBe('Der Ablauf wartet auf: Nachweise prüfen. Dran ist: Verwaltung.')
+    const Z2 = gestenForm(D); expect([Z2.w[0][1], Z2.o[2][0]].map((i) => Z2.z[i][0])).toEqual(['/dokumente', '/dokumente']); expect(gesteOeffnen({ pfad: '/mein_zwilling' }, {}, () => null)).toBe('schon_da')
   })
   it('die App öffnet über ihre eigene Tür: diesen Leistungsnachweis, diesen Kasten; ein fehlendes Recht wird gesagt', () => {
     const rufe = [], hand = (nein) => () => ({ weeks: [{ tag: 'T10', monday: new Date(2026, 2, 2) }], ziel: (z) => { rufe.push(z); return nein ? false : undefined } })

@@ -14,6 +14,7 @@ export const ANTWORT = 'geste-antwort'
 /** Ouvre l'écran. '' = ouvert ; sinon la raison. */
 export function gesteOeffnen({ pfad, ln }, fenster, hand = handFenster) {
   const a = typeof pfad === 'string' ? adresseLesen(pfad) : null; if (!a) return 'ziel_ungueltig'
+  if (a.view === 'mein_zwilling') return 'schon_da'   // le Planspiel vit dans cet écran : l'ouvrir ne montrerait rien
   // d'abord la porte de l'app (oeffneZiel) : elle vise la ligne d'un Leistungsnachweis, ce que l'adresse ne sait pas, et elle dit un refus de droit
   const f = hand(), w = f && Array.isArray(f.weeks) && a.kw ? f.weeks.find((x) => x && kwSegment(x.monday) === a.kw) : null, o = a.objekt
   if (f && typeof f.ziel === 'function' && (w || !a.kw) && (!o || o.art === 'kasten')) {
