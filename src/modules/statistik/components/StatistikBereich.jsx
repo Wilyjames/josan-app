@@ -2141,7 +2141,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // Konzept 07.08 §M : le tableau de pilotage COIFFE la rentabilité —
   // rouges d'abord, Ursachen/Entscheidungen/Simulation par Baustelle.
   if (view === "rentab")    return (<>{suchKopf}
-    <WirtschaftCockpit ctx={ctx} />
+    <WirtschaftCockpit ctx={ctx} goto={goto} />
     <RentabilitaetTab ctx={ctx} goto={goto} />
   </>);
   if (view === "statkosten") return <>{suchKopf}<KostenTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} /></>;

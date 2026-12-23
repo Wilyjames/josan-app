@@ -12,7 +12,7 @@ import { useEffect, useMemo, useRef, useState } from "react"; import { useAutoma
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query"; import { useSinnMelden, statistikKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as sinnHeute } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
-import { fuenfMaengelAn } from "../../../lib/fuenfMaengel.js";   // M9 (01.12) : ui:fuenf_maengel_1201 — le clic souris sur la puce Status déplie la ligne (hier : rien)
+import WirtschaftLage from "./WirtschaftLage.jsx"; import { controllingInfoAn, wirtschaftLageOderNull } from "../wirtschaftLage.js"; import { fuenfMaengelAn } from "../../../lib/fuenfMaengel.js";   // M9 (01.12) : ui:fuenf_maengel_1201 — le clic souris sur la puce Status déplie la ligne (hier : rien)
 // BUGS-947 L13 : l'analyseur de nombres allemands vient de `lib/format.js`
 // depuis l'unification — un seul endroit décide ce que vaut « 1.150,50 ».
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
@@ -68,7 +68,7 @@ export function kraftstoffModusWort(info) {
   return tt(KRAFTSTOFF_MODUS_WORT[info.modus]);
 }
 
-export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurzelMarke("data-rf-pilotage", unterSecKind); /* M3 11.11 PR-verw-l-06 : remplace :has(> .sec tr[data-baustelle]) */
+export default function WirtschaftCockpit({ ctx, goto = null }) { const pilotMarke = useWurzelMarke("data-rf-pilotage", unterSecKind); /* M3 11.11 PR-verw-l-06 : remplace :has(> .sec tr[data-baustelle]) */
   // 23.09.2026 : la surcharge des Stammdaten descend aussi, sinon l ecran juge
   // sur le standard pendant que la porte (torWache) juge sur la surcharge.
   const { rentab, toast, drole, schreibRechte = null } = ctx;   // drole : le profil, pour les droits (§14.2)
@@ -226,7 +226,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
       .reduce((sum, r) => sum + r.anzahl, 0);
     return wirtschaftsAlarme({ rows: pilot.rows, regeln, nichtZugeordnet,
       offeneStundenText: ohneErloes > 0
-        ? `${ohneErloes} ${tt("Schichten geleistet, aber ohne LN/Rechnung nicht fakturierbar")} (${res.ankerKey}).`
+        ? `${ohneErloes} ${tt("Schichten geleistet oder geplant, ohne LN/Rechnung nicht fakturierbar")} (${res.ankerKey}).`
         : "" });
   }, [pilot.rows, regeln, res.pauschal, res.ankerKey]);
   // §E — deux positions qui semblent être le MÊME coût : alerte, jamais
@@ -331,7 +331,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
   /* 04.09.2026 (16 h 45), Proprietaire : « ▸ Öffnen ne marche pas ». Il MARCHAIT — il ouvrait la ligne du Pilotage
      deux blocs plus bas, hors de l'écran, sans un mot : pour l'œil, rien. Une ouverture qui n'est pas vue n'est
      pas une ouverture. La ligne visée défile au centre, prend le focus et un halo d'une seconde (.tr-fokus). */
-  const [springe, setSpringe] = useState(null);
+  const [springe, setSpringe] = useState(null); const infoAn = controllingInfoAn(), lage = useMemo(() => (!infoAn ? null : wirtschaftLageOderNull({ rows: pilot.rows, heute: sinnHeute(), zeitraum, regeln, doppel, kosten: ctx.st.alleKosten, entscheidungenGelesen: Array.isArray(qE.data), nichtZugeordnet: res.pauschal.nichtZugeordnet, forderungen: geld.forderungen, echterKraftstoff: ctx.st.echterKraftstoff, einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker, lohnBy: geld.lohnBy })), [infoAn, qE.data, pilot.rows, zeitraum, regeln, doppel, ctx.st.alleKosten, ctx.st.echterKraftstoff, res.pauschal, geld, ctx.periode, ctx.anker]);   // A6 (23.12.) INFO-STANDARD
   const alarmOeffnen = (name) => { const b = alarmZiel(name); if (b) { setOffenRow(b); setSpringe((s) => ({ b, n: (s ? s.n : 0) + 1 })); } };
   useEffect(() => {
     if (!springe || typeof document === "undefined") return;
@@ -349,7 +349,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
   return (
     <div className="kf-lt stk" onPointerDownCapture={alarmGlockenGeste} onKeyDownCapture={alarmGlockenGeste}>
       {/* ---------- §P : les alertes, d'abord ---------- */}
-      {(alarme.length > 0 || doppel.length > 0) &&
+      {lage && <WirtschaftLage lage={lage} drole={drole} goto={goto} oeffnen={alarmOeffnen} />}{!lage && (alarme.length > 0 || doppel.length > 0) &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
             <span className="sec-t">{tt("WIRTSCHAFTS-ALARME")} · {zeitraum} ({alarme.length + doppel.length})</span></div>
