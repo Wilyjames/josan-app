@@ -8,7 +8,7 @@ import { sGet } from "../../lib/storage.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { heuteIso, berlinDatum } from "../../lib/dates.js";
 import { buildAbsences, isAbsent } from "../../lib/woche.js";
-import { fgFahrerFehltGlockenId } from "./glocken.js";
+import { fgFahrerFehltGlockenId } from "./glocken.js"; import { mitHandfahrten } from "./handfahrten1223.js";
 
 export const FAHRER_ABWESEND_SCHALTER = "fahrgemeinschaft:fahrer_abwesend_1223";
 export const fahrerAbwesendAn = () => { try { return schalterAn(FAHRER_ABWESEND_SCHALTER) === true; } catch { return false; } };
@@ -17,43 +17,66 @@ const ist = (p, a) => !!p && (clean(p.maId) && clean(a.maId) ? clean(p.maId) ===
 /** Le même id que le contrôle du jour (repository.js, aktualitaetPruefen) : un passager n'est prévenu qu'une fois. */
 const mitfahrerId = (fg, m) => `fg-ausfall:${fg.id}:${m.maId}`;
 
-/** Les trajets confirmés, d'aujourd'hui à la fin de l'absence, que la personne absente devait conduire. */
-export function fahrtenOhneFahrer(a, liste, heute = heuteIso(), staende = ["Bestätigt"]) {
+/** Les trajets confirmés (« Problem » : le contrôle du jour est déjà passé), d'aujourd'hui à la fin de l'absence, que la personne absente devait conduire. */
+export function fahrtenOhneFahrer(a, liste, heute = heuteIso()) {
   const von = tag(a && a.von), bis = tag(a && a.bis) || von;
   if (!von) return [];
-  return (Array.isArray(liste) ? liste : []).filter((fg) => fg && staende.includes(fg.status) && !fg.durchgefuehrt && !fg.fahrerFehlt && ist(fg.fahrer, a)
+  return (Array.isArray(liste) ? liste : []).filter((fg) => fg && ["Bestätigt", "Problem"].includes(fg.status) && !fg.durchgefuehrt && !fg.fahrerFehlt && ist(fg.fahrer, a)
     && tag(fg.datum) >= heute && tag(fg.datum) >= von && tag(fg.datum) <= bis).sort((x, y) => tag(x.datum).localeCompare(tag(y.datum)));
 }
 
 const wann = (fg, heute) => `${tag(fg.datum) === heute ? "heute" : berlinDatum(tag(fg.datum))}${clean(fg.abfahrtZeit) ? `, ${clean(fg.abfahrtZeit)}` : ""}`;
 /** Les cloches, pures : une à la Dispo Fahrgemeinschaft par jour, une par passager. */
-export function fahrerAbwesendGlocken(a, liste, heute = heuteIso(), staende = undefined) {
-  const fgs = fahrtenOhneFahrer(a, liste, heute, staende), raus = [], maId = clean(a && a.maId), fahrer = clean(a && a.name) || "Der Fahrer";
+export function fahrerAbwesendGlocken(a, liste, heute = heuteIso(), seit = new Date().toISOString()) {   // `seit` : retirée puis confirmée de nouveau, la même cloche re-sonne (glocke:keine_auferstehung_1064)
+  const fgs = fahrtenOhneFahrer(a, liste, heute), raus = [], maId = clean(a && a.maId), fahrer = clean(a && a.name) || "Der Fahrer";
   for (const t of [...new Set(fgs.map((fg) => tag(fg.datum)))]) {
     const l = fgs.filter((fg) => tag(fg.datum) === t), leute = l.flatMap((fg) => fg.mitfahrer || []).filter((m) => m && !ist(m, a));
     raus.push({ id: fgFahrerFehltGlockenId(maId || fahrer, t), an: "dispo:fahrgemeinschaft", typ: "fahrgemeinschaft_fahrer_fehlt",
       prioritaet: t === heute ? "kritisch" : "wichtig", titel: `Fahrer fällt aus: ${wann(l[0], heute)}`,
       text: `${fahrer} fährt nicht: ${l.map((fg) => fg.baustelle || "—").join(", ")}. `
         + (leute.length ? `Ohne Fahrt: ${leute.map((m) => clean(m.name)).filter(Boolean).join(", ")}. Bitte neuen Fahrer setzen.` : "Es fährt niemand mit."),
-      ziel: { view: "fahrgemeinschaft" } });
+      ziel: { view: "fahrgemeinschaft" }, seit });
   }
   for (const fg of fgs) for (const m of fg.mitfahrer || []) if (m && clean(m.maId) && !ist(m, a))
     raus.push({ id: mitfahrerId(fg, m), an: "ma:" + m.maId, typ: "fahrgemeinschaft_fahrer_ausgefallen", prioritaet: tag(fg.datum) === heute ? "kritisch" : "wichtig",
       titel: `Deine Fahrt ${wann(fg, heute)}: Fahrer fällt aus`,
-      text: `${fg.baustelle || "Deine Schicht"}: ${fahrer} fährt nicht. Du bekommst Bescheid, sobald ein neuer Fahrer feststeht.`, ziel: { view: "plan" } });
+      text: `${fg.baustelle || "Deine Schicht"}: ${fahrer} fährt nicht. Du bekommst Bescheid, sobald ein neuer Fahrer feststeht.`, ziel: { view: "plan" }, seit, fahrtTag: tag(fg.datum), fahrerWeg: fahrer });
   return raus;
 }
+const dochId = (fg, m) => `fg-faehrt-doch:${fg.id}:${m.maId}`;
+/** L'accord est retiré. Le passager a pu lire la première cloche, ou la recevoir sur son téléphone : on lui dit où cela en est.
+ *  « → offen » : rien n'est décidé, on ne promet pas que le conducteur roule. Refusée ou annulée : il roule. */
+export function fahrerDochGlocken(a, liste, heute = heuteIso(), seit = new Date().toISOString(), offen = false) {
+  const fahrer = clean(a && a.name) || "Der Fahrer";
+  return fahrtenOhneFahrer(a, liste, heute).flatMap((fg) => (fg.mitfahrer || []).filter((m) => m && clean(m.maId) && !ist(m, a)).map((m) => ({
+    id: dochId(fg, m), an: "ma:" + m.maId, typ: "fahrgemeinschaft_fahrer_ausgefallen", prioritaet: tag(fg.datum) === heute ? "kritisch" : "wichtig",
+    titel: `Deine Fahrt ${wann(fg, heute)}: ${offen ? "Fahrer noch offen" : "Der Fahrer fährt doch"}`, text: `${fg.baustelle || "Deine Schicht"}: ${offen ? `Ob ${fahrer} fährt, wird noch geprüft. Du bekommst Bescheid.` : `${fahrer} fährt.`}`, ziel: { view: "plan" }, seit })));
+}
+/** Le Plan du passager : ce conducteur, ce jour-là, est-il annoncé absent par une cloche encore debout ? */
+export const fahrerFehltLaut = (glocken, datum, fahrer) => (glocken || []).some((g) => g && g.fahrerWeg && clean(g.fahrtTag) === tag(datum)
+  && (fahrer || []).some((n) => gleicherName(n, g.fahrerWeg)));
 
-const fgListe = async () => { const s = await sGet("state:fahrgemeinschaften", null); return (s && s.fahrgemeinschaften) || []; };
+/** Les deux registres : les Fahrgemeinschaften confirmées et les Fahrten saisies au bureau (« Neue Fahrt »). */
+const fgListe = async () => { const [s, h] = await Promise.all([sGet("state:fahrgemeinschaften", null), sGet("state:fahrgemeinschaft", null).catch(() => null)]);
+  return mitHandfahrten((s && s.fahrgemeinschaften) || [], (h && h.fahrten) || []); };
 const port = async () => (await import("../notifications/repository.js")).notificationsRepository;
+const NOCH_OFFEN = ["offen", "in_pruefung", "rueckfrage"];
+/** Rouverte puis refusée, annulée ou effacée : aucun accord ne change, mais le passager attend encore la réponse. */
+export const fahrerNachWiederoeffnen = (vorher, nachher) => !!vorher && NOCH_OFFEN.includes(clean(vorher.status)) && !!clean(vorher.entscheidGrund)
+  && (!nachher || ["abgelehnt", "storniert"].includes(clean(nachher.status)));
 /** À l'accord d'une absence (« an ») ou à son retrait (« ab »). Ne jette jamais : la décision est déjà écrite. */
 export async function fahrerAbwesendFolge(uebergang, a, { sage = () => {}, liste = null, glocke = null } = {}) {
   if (!fahrerAbwesendAn() || !a || !uebergang) return null;
   try {
-    const l = fahrerAbwesendGlocken(a, liste || await fgListe(), heuteIso(), uebergang === "ab" ? ["Bestätigt", "Problem"] : undefined),   // « Problem » : le contrôle du jour est déjà passé
+    const alle = liste || await fgListe(), l = fahrerAbwesendGlocken(a, alle),
       n = glocke || await port();
     if (!l.length) return { gemeldet: 0 };
-    if (uebergang === "ab") { await n.zurueckziehenAlle(l.map((g) => g.id)); return { zurueck: l.length }; }
+    if (uebergang === "ab") {
+      await n.zurueckziehenAlle(l.map((g) => g.id));
+      for (const g of fahrerDochGlocken(a, alle, undefined, undefined, NOCH_OFFEN.includes(clean(a.status)))) await n.sende(g);
+      return { zurueck: l.length };
+    }
+    const doch = fahrerDochGlocken(a, alle).map((g) => g.id); if (doch.length) await n.zurueckziehenAlle(doch);   // le « fährt doch » d'avant ne vaut plus
     for (const g of l) await n.sende(g);
     const m = new Set(l.map((g) => g.an).filter((x) => x.startsWith("ma:"))).size;
     if (m) sage(`⚠ ${clean(a.name)} war Fahrer: ${m === 1 ? "1 Mitfahrer" : `${m} Mitfahrer`} ohne Fahrt. Die Fahrgemeinschaft weiß Bescheid.`, "warn");

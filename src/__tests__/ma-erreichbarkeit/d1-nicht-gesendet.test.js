@@ -73,7 +73,7 @@ describe("D1 ③ l'écran : la marque sur chaque Schicht, et le bouton qui dit �
     expect(APP).toMatch(/<NichtGesendetMarke grund=\{ngS\}\/>/);
   });
   it("la carte de la grille de semaine porte la même marque", () => {
-    expect(APP).toMatch(/ngVon=\{mae\?\(bi,d,pi\)=>nichtGesendet\.get\(/);   // D5 (39) : recalé sur la forme sous la clé mae:client
+    expect(APP).toMatch(/ngVon=\{mae(\|\|abgesagt\.gibt)?\?\(bi,d,pi\)=>(abgesagt\.zelle\(bi,d,pi\)\|\|mae&&)?nichtGesendet\.get\(/);   // D5 (39) : recalé sur la forme sous la clé mae:client ; Z5 23.12 : une Absage reçue passe avant (planung:absage_im_plan_1223)
     expect(APP).toMatch(/<NichtGesendetMarke grund=\{t\.ng\}\/>/);
   });
   it("le bouton, quand la semaine a déjà été envoyée, dit qu'il ne renvoie qu'aux nicht Gesendeten", () => {

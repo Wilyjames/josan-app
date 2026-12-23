@@ -94,6 +94,13 @@ export const COMMITS_APP_1223 = Object.freeze([
   "80909030e0e1a04f28aaf6fef54e11a7aca047a7",   // Lage : l'ordre du Chef (19:40), la Lage connue en haut, « Bei dir » en une ligne
   "127e0e8d7196328c91378a72383e6f450e3c0d12",   // Ersatzkette : le remplaçant reçoit son plan, puis il peut confirmer
   "834737721563579851ad9c17c41fe7160ed052e1",   // Wochenplan : une saisie faite pendant une panne du serveur (5xx) reste gardée, se dit et repart
+  "6ec12354964050819c1b39e4286e245dbf2f6610",   // Z5 : Anträge : was heute und morgen Ersatz braucht, steht oben und öffnet die Ersatzkette
+  "e9c12c3fde2800b2b29f50cdc8f0fe9293df0ca7",   // Z5 : Krank gemeldet : « Heute » le dit et ne demande plus rien pour la Schicht
+  "ad223be0fac552d635f9e509dcbdf8bac27076f3",   // Z5 : Gardes : les ajouts d'App.jsx retirés en premier, la lecture de la case nommée
+  "2fdf0e11afc1835078fe6666cff97962e29ad29f",   // Z5 : Ersatzkette : le remplaçant reçoit son plan, puis il peut confirmer
+  "a99802c6f462f9623780405583a9c4c674b4bcb3",   // Z5 : « Neue Fahrt » du bureau (reprise de aa73685ded6) réunie avec la branche ; les passagers d'une Fahrt saisie à la main apprennent aussi
+  "f69f1683e7c04a097957cd9aa3973748edfbafbe",   // Z5 : Wochenplan : la case lit « Kann nicht », la question « Bestätigte Schicht ändern? » aussi
+  "ce928b453d589d339c71d1686eccf3b4804b915a",   // Z5 : Wochenplan : la carte de la semaine dit aussi « kann nicht »
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
@@ -125,4 +132,5 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "a649d35658a51f88ce680bf7f3c42a4055803017",   // Réunion : ma-tete-1223b @ 128bb9fb1a7 (Mitarbeiter)
   "b41e29191f72cd4a516dd3c9277b312d0f4ba04c",   // Réunion : app-a1-wochenplan @ 3c14b340e21
   "0889cb951f4030b9c2ac8ce8849c2155006d90cd",   // Réunion : a5-mitteilungen @ 01c36446730
+  "8f82d759e4cb34d7904a237a6220f65824fee10c",   // Z5 : c4/app-gesamt-1223 @ f5824bffbae dans krank-morgen (« Dein Stand » : l'absence confirmée et la Krankmeldung en attente)
 ]);
