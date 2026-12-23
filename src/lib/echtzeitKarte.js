@@ -367,6 +367,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "lohn:ist_freigabe",
   "lohn:krank_kette_feiertag_1117",
   "lohn:ln_versionen_marke_1117",
+  "lohn:monat",
   "lohn:monat_export_geldspalten_1117",
   "lohn:monat_geteilt",
   "lohn:monat_liste_lueckenlos_1118",
