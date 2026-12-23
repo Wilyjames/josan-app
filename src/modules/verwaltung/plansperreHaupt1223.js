@@ -11,8 +11,12 @@ import { readFromKarte } from "../../lib/schalterKarte.js";
 
 export const PLANSPERRE_HAUPT_SCHALTER = "plansperre.haupt_1223";
 export function plansperreHauptAn() {
-  try { return readFromKarte()[PLANSPERRE_HAUPT_SCHALTER] !== "aus"; } catch { return true; }
+  try { const k = readFromKarte(); return gemerkt && gemerkt.karte === k ? gemerkt.an : k[PLANSPERRE_HAUPT_SCHALTER] !== "aus"; } catch { return true; }
 }
+/** Après le geste réussi (plansperreHauptSetzen1223.js) : ce navigateur suit tout de suite, sans attendre la prochaine lecture
+ *  de la carte (5 minutes). Dès qu'une carte neuve arrive, elle seule compte. */
+let gemerkt = null;
+export function plansperreHauptMerken(an) { try { gemerkt = { karte: readFromKarte(), an: !!an }; } catch { gemerkt = null; } }
 
 /** Interrupteur général AUS : le verdict de `maPlanbar` devient « planbar » ; ce qui aurait fermé reste lisible en
  *  Hinweise. EIN, ou une question d'essai (`opt.trotzHaupt`, l'écran qui compte « qui serait bloqué ») : le MÊME objet. */

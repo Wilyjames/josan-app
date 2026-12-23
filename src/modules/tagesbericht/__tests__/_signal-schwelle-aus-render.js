@@ -33,7 +33,10 @@ export const VERLAUF = Object.freeze({
 const REGLAGE_VERSIONEN = { liste: [], ablaeufe: M.map((m) => ({ id: m.id, version: 1 })) };
 
 const mit = (karte, f) => { schalterLeserSetzen(() => karte); try { return f(); } finally { schalterLeserSetzen(null); } };
-export const cockpit = (karte, drole) => mit(karte, () => renderToStaticMarkup(createElement(AblaufVerwaltung, { ich: { name: "Leitung", drole }, repo: {}, gesten: {}, stamm: {}, start: START, jetzt: JETZT })));
+// Jahreswechsel (8dbed0ad4d3, 23.12.2026, sans clé) : une échéance s'écrit avec son année. Une paire, mot pour mot, une fois au plus ; le reste se compare à la base.
+const JAHR = ["(seit 30.11.2026).", "(seit 30.11.)."];
+const ohneJahr = (h) => { if (h.split(JAHR[0]).length > 2) throw new Error("NON PROUVÉ : l'échéance avec l'année est là plusieurs fois"); return h.replace(JAHR[0], JAHR[1]); };
+export const cockpit = (karte, drole) => mit(karte, () => ohneJahr(renderToStaticMarkup(createElement(AblaufVerwaltung, { ich: { name: "Leitung", drole }, repo: {}, gesten: {}, stamm: {}, start: START, jetzt: JETZT }))));
 export const steuerung = (karte) => mit(karte, () => renderToStaticMarkup(createElement(NetzVorschlaege, { darfEntscheiden: true, modelle: M, start: VORSCHLAEGE, startStand: { lauf: "x" }, jetzt: JETZT })));
 
 /** La carte du lot R ouverte (start : verlauf + versions déjà lus) ; avec un brouillon `entwurf` tendu avant le rendu. null si

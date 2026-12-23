@@ -30,7 +30,7 @@ import { nextShifts, weekEinsaetze } from "../../../lib/woche.js";
 import { schichtModell } from "../../../lib/planNachricht.js";
 import { isoDay } from "../../../lib/dates.js";
 import { ZU_ART } from "../../../lib/sakra-mappe.js";
-import { fgDerSchicht, heuteSchichten } from "../logic.js"; import { schichtZuEnde } from "../../maDesign2/plan/vorbei.js";
+import { fgDerSchicht, heuteSchichten } from "../logic.js"; import { schichtZuEnde } from "../../maDesign2/plan/vorbei.js"; import { ohneAbwesenheit } from "../ohneAbwesenheit.js";
 import { maKette, naechsterSchritt, ersteOffene, STAND_WORT, NICHT_BEKANNT } from "../maKette.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { meinFahrzeug, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
@@ -117,7 +117,7 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   if (!daten || !Array.isArray(daten.weeks)) schicht = undefined;
   else {
     // MA-1 (23.12) : la Schicht d'aujourd'hui jusqu'à sa vraie fin, la nuit comprise (avant : dès 6 h après le début, « Stand für » passait à demain).
-    e = (eigeneEinsaetze(nextShifts(daten, name, new Date(zeit.getTime() - 18 * 36e5)) || [], meId) || []).find((x) => x && x.start instanceof Date && !schichtZuEnde(x, { monday: x.monday }, zeit)) || null;
+    e = ohneAbwesenheit(eigeneEinsaetze(nextShifts(daten, name, new Date(zeit.getTime() - 18 * 36e5)) || [], meId) || [], q.abs, name).find((x) => x && x.start instanceof Date && !schichtZuEnde(x, { monday: x.monday }, zeit)) || null;
     // La carte du Plan (schichtModell) : qui conduit (« du », ou le collègue) et le matériel de la Schicht ce jour-là.
     const woche = e ? daten.weeks.find((w) => w && w.tag === e.weekTag) || null : null;
     let sm = null;
@@ -151,7 +151,7 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   const monat = hz.find((h) => h && h.id === "monat") || null;
   const nw = monat && monat.nachweise;
   const ablauf = nw && nw.gelesen ? (nw.liste || []).map((dd) => ({ name: dd.stueck && dd.stueck.name, bis: dd.stueck && dd.stueck.gueltigBis,
-    schichtTage: (dd.schichten || []).map((x) => x && (/^\d{4}-/.test(String(x.tag || "")) ? x.tag : x.datum instanceof Date ? isoDay(x.datum) : x.datum)).filter(Boolean) })) : undefined;
+    schichtTage: (dd.schichten || []).map((x) => x && (/^\d{4}-/.test(String(x.tag || "")) ? x.tag : x.datum instanceof Date ? isoDay(x.datum) : x.datum)).filter(Boolean), sperrt: !!dd.stueck && dd.stueck.quelle === "maDokument" })) : undefined;   // `sperrt` : la porte du plan ferme (vorschauAblauf) ; un Schein libre ne ferme rien
   // Le permis qui expire alors qu'il ne conduit pas : une pièce comme les autres.
   if (Array.isArray(ablauf) && fuehrerschein && fuehrerschein.status === "laeuft_ab" && !(schicht && schicht.duFaehrst) && fsRoh && fsRoh.gueltigBis)
     ablauf.push({ name: "Führerschein", bis: fsRoh.gueltigBis, schichtTage: [] });

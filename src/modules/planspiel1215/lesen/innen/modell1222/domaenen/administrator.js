@@ -27,5 +27,5 @@ export function modell(ein = {}) {
       [bedingung("akte", "Personalakte aktiv", true), bedingung("konto", "Konto vorhanden", false)], "Zugang", [g("einladen", "Mitarbeiter einladen", "einladen")], [`mitarbeiter:${txt(p.id)}`])),
   ] : [];
   for (const w of S.nichtGelesen) k.fehlt(w);
-  return modellBauen(k, { frage: "Kann jeder arbeiten, der es soll?", stufen: STUFEN, leer: "administrator", ausgang: AUSGANG, orte: INHALT_ORT, objekte: [...objekte, ...S.objekte.map((x) => ({ ...x, stufe: "signal" }))] });
+  return modellBauen(k, { frage: "Kann jeder arbeiten, der es soll?", stufen: STUFEN, leer: "administrator", ausgang: AUSGANG, orte: INHALT_ORT, objekte: [...objekte, ...S.objekte.filter((x) => x.stufe !== "auskunft").map((x) => ({ ...x, stufe: "signal" }))] });
 }

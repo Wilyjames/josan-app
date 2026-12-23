@@ -46,7 +46,7 @@ let leser = null;
 const VOR_PROFIL = new Set();
 let ohneProfil = () => false;
 const profilFehlt = () => { try { return !!ohneProfil(); } catch { return false; } };
-const insBand = (k) => { if (!online() || VON_UNS_IM_BAND.has(k)) return; VON_UNS_IM_BAND.add(k); try { quelleFehltMelden(k); } catch { /* Band fehlt */ } nachlesenPlanen(k); };
+const insBand = (k) => { if (!online() || VON_UNS_IM_BAND.has(k)) return; VON_UNS_IM_BAND.add(k); try { quelleFehltMelden(k); } catch { /* Band fehlt */ } nachlesenPlanen(k); leseFehlerNetzRundePlanen(); };
 
 // ============================================================
 //  HOTFIX 13.11.2026 (Prod, Telefon, Mitarbeiter, Plan) — « QUELLE FEHLT :
@@ -86,6 +86,42 @@ function schirmNachziehen(k) {
   nachziehUhr = setTimeout(() => { nachziehUhr = null; const keys = [...NACHZIEHEN]; NACHZIEHEN.clear(); zustandNeuLesen(keys); }, 200);
 }
 const nachlesenVergessen = (k) => { const e = NACHLESEN.get(k); if (e && e.uhr) clearTimeout(e.uhr); NACHLESEN.delete(k); };
+// ============================================================
+//  23.12.2026 (Chef, Telefon) — « QUELLE FEHLT » STAND NOCH ~15 S, NACHDEM DAS NETZ ZURÜCK WAR.
+//  Das Ereignis « online » kommt, bevor das Netz wirklich trägt : die erste Lesung fällt, der
+//  Schlüssel steht im Band, und das Nachlesen oben wartet 15 s. Geweckt wurde nur die Gnade.
+//  DIE REGEL : kommt das Netz zurück, wird alles, was im Band steht, sofort neu gelesen ; was in den
+//  30 s danach noch fällt, nach 1,5 s, 3 s und 6 s. Danach gilt wieder nur das Nachlesen oben.
+//  Alle Schlüssel in EINER Runde. Ohne « online » ändert sich nichts ; was weiter fällt, bleibt im Band.
+//  Die Abfragen (lib/lesefehlerKanal.js) machen über `leseFehlerNetzMitmachen` mit.
+//  Bank : src/__tests__/quelle-fehlt-netz-zurueck-1223.test.js
+// ============================================================
+export const NETZ_RUNDEN_MS = Object.freeze([1500, 3000, 6000]);
+export const NETZ_FENSTER_MS = 30000;
+const NETZ_MIT = new Set();    // { offen: () => bool, lesen: () => Promise }
+const RUNDE = { bis: 0, n: 0, uhr: null, laeuft: false };
+const mitOffen = (m) => { try { return !!m.offen(); } catch { return false; } };
+/** Ein zweiter Melder (die Abfragen) liest in denselben Runden mit ; gibt die Abmeldung zurück. */
+export function leseFehlerNetzMitmachen(m) { NETZ_MIT.add(m); return () => NETZ_MIT.delete(m); }
+/** Etwas steht neu im Band : im Fenster nach « online » bald wieder lesen, sonst nichts. */
+export function leseFehlerNetzRundePlanen() {
+  if (RUNDE.uhr || RUNDE.laeuft || Date.now() >= RUNDE.bis || RUNDE.n >= NETZ_RUNDEN_MS.length) return;
+  RUNDE.uhr = setTimeout(() => { RUNDE.uhr = null; netzRunde(); }, NETZ_RUNDEN_MS[RUNDE.n++]);
+}
+async function netzRunde() {
+  if (RUNDE.laeuft || !online()) return;
+  const ziel = [...VON_UNS_IM_BAND], mit = [...NETZ_MIT].filter(mitOffen);
+  if (!ziel.length && !mit.length) return;
+  RUNDE.laeuft = true;
+  try { await Promise.allSettled([ziel.length ? leseFehlerErneut(ziel) : null, ...mit.map(async (m) => m.lesen())]); } finally { RUNDE.laeuft = false; }
+  if (VON_UNS_IM_BAND.size || [...NETZ_MIT].some(mitOffen)) leseFehlerNetzRundePlanen();
+}
+/** Das Netz ist zurück (« online », verdrahtet in lib/leseFehlerGnade.js). */
+export function leseFehlerNetzZurueck() {
+  if (RUNDE.uhr) clearTimeout(RUNDE.uhr);
+  RUNDE.uhr = null; RUNDE.n = 0; RUNDE.bis = Date.now() + NETZ_FENSTER_MS;
+  return netzRunde();
+}
 /** lib/leseFehlerProfil.js setzt hier « kein Profil, aber eines erwartet » ein (kein Importkreis über verlauf.js). */
 export function leseFehlerProfilFrageSetzen(fn) { ohneProfil = typeof fn === "function" ? fn : () => false; }
 /** Die Ausfälle, die vor dem Profil gemerkt und noch nicht ans Band gegeben wurden. */
@@ -236,5 +272,6 @@ export function _leseFehlerVergessen() {
   for (const k of [...NACHLESEN.keys()]) nachlesenVergessen(k);   // HOTFIX 13.11
   for (const k of VON_UNS_IM_BAND) { try { quelleWiederDa(k); } catch { /* */ } }
   for (const k of [...GNADE.keys()]) gnadeAus(k); GNADE_NACHLESEN.clear();
+  if (RUNDE.uhr) clearTimeout(RUNDE.uhr); Object.assign(RUNDE, { bis: 0, n: 0, uhr: null, laeuft: false });
   VON_UNS_IM_BAND.clear(); VOR_PROFIL.clear(); FEHLER.clear(); melden();
 }

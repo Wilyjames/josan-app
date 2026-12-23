@@ -541,22 +541,22 @@
    ]
   },
   "src/modules/lohn/components/PruefassistentPanel.jsx": {
-   "lignes": 384,
+   "lignes": 386,
    "tranches": [
     [
      1,
-     129,
-     "Prüfassistent: lohnZeilenAus (Vorschüsse, Kraftstoff, statusMap), lohnAnomalien mit heute, lohnSimulation, vormonatVergleich, lohnBlocker (schwere + ohne Satz), pruefPunkte; useLohnPruefMelden(punkte, monat) (Z.101) meldet unter zwilling:lohn_pruefung_1213 nur Ursachen-Typ und Rollen als Sinn lohn_pruefung an die Zwillings-Warteschlange = einziges Zwillings-Signal dieses Lots (Stufe 1 Informieren). beifahrerKopf mit Abschluss-Stand, pruefGedaechtnis aus Vormonaten. Kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
+     131,
+     "Prüfassistent: lohnZeilenAus (Vorschüsse, Kraftstoff, statusMap), lohnAnomalien mit heute, lohnSimulation, vormonatVergleich, lohnBlocker (schwere + ohne Satz), pruefPunkte; useLohnPruefMelden(punkte, monat) (Z.101) meldet unter zwilling:lohn_pruefung_1213 nur Ursachen-Typ und Rollen als Sinn lohn_pruefung an die Zwillings-Warteschlange = einziges Zwillings-Signal dieses Lots (Stufe 1 Informieren). beifahrerKopf mit Abschluss-Stand, pruefGedaechtnis aus Vormonaten. Kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     130,
-     235,
-     "Kopf: geschlossen / abschlussbereit / n schwere Punkte; Satz des Assistenten (nicht abschließbar → nur erzwungen Trotzdem schließen); Kacheln Brutto, Stunden, Null-Euro-Schicht, Vorschüsse/Kraftstoff offen, Auszahlung, Vormonat, Ausfall; Hinweise Konstat offen/unbestätigt/zwei Richter; Gruppen nach Ursache mit Zuständig-Rollen und Sprung onZiel. Nur Anzeige, nichts wird automatisch geändert (Z.148). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
+     132,
+     237,
+     "Kopf: geschlossen / abschlussbereit / n schwere Punkte; Satz des Assistenten (nicht abschließbar → nur erzwungen Trotzdem schließen); Kacheln Brutto, Stunden, Null-Euro-Schicht, Vorschüsse/Kraftstoff offen, Auszahlung, Vormonat, Ausfall; Hinweise Konstat offen/unbestätigt/zwei Richter; Gruppen nach Ursache mit Zuständig-Rollen und Sprung onZiel. Nur Anzeige, nichts wird automatisch geändert (Z.148). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     236,
-     384,
-     "Nach Person: Null-Euro-Schichten zuerst mit Sprung zu Stundenlöhne, Anomalien je Person mit Sprung, Erklärung des Betrags (Durchschnittssatz), Gedächtnis wiederholter Punkte (3 Monate), gemischte Monate Büro/Baustelle. Nur Lesen, kein Schreiben; Abschluss bleibt Klick des Lohns. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     238,
+     386,
+     "Nach Person: Null-Euro-Schichten zuerst mit Sprung zu Stundenlöhne, Anomalien je Person mit Sprung, Erklärung des Betrags (Durchschnittssatz), Gedächtnis wiederholter Punkte (3 Monate), gemischte Monate Büro/Baustelle. Nur Lesen, kein Schreiben; Abschluss bleibt Klick des Lohns. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -686,7 +686,7 @@
     [
      1001,
      1110,
-     "pdf (erzeugePremiumPdf, exportSpur pdf Z.1010) und excel (erzeugePremiumExcel, exportSpur excel Z.1038) nur freigegebene Zeilen, mit Abzugssperre und (unter FIX_GROS1) Abweichungsfrage; Render-Beginn: PruefassistentPanel (Z.1048) und VerbundenKnopf, Monatsleiste mit benannten Pfeilen (monatNachbarn unter FIX_GROS1). Nur Klick-Gesten, kein Signal. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
+     "pdf (erzeugePremiumPdf, exportSpur pdf Z.1010) und excel (erzeugePremiumExcel, exportSpur excel Z.1038) nur freigegebene Zeilen, mit Abzugssperre und (unter FIX_GROS1) Abweichungsfrage; Render-Beginn: PruefassistentPanel (Z.1048) und VerbundenKnopf, Monatsleiste mit benannten Pfeilen (monatNachbarn unter FIX_GROS1). Nur Klick-Gesten, kein Signal. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1111,

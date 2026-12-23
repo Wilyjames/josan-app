@@ -441,7 +441,7 @@
       "id": "S.tausch.freigabe_false",
       "art": "garde_aus",
       "deckel": 3,
-      "beleg": "src/modules/autopilotPlanung/tauschAuto.js:21",
+      "beleg": "src/modules/autopilotPlanung/tauschAuto.js:23",
       "text_de": "Tausch nie automatisch, nur Knopf (Entscheidung der Eigentuemerin 11.08)",
       "als_regler_de": "Regler 'Tausch automatisch eintragen' an/aus, Default aus"
     },

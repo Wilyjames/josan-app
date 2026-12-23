@@ -203,13 +203,13 @@ GÉNÉRÉ par `scripts/vernetzung/luecken-bauen.mjs` depuis `VERNETZUNG-ZUORDNUN
 | D2.ln.mahnen | 1 | E1 Endsignal als Ereignis | Deux chemins de relance parallèles (Mitteilung ici, réclamation lnanfrage en ln1) sans lien : la Mitteilung ne s'éteint pas au dépôt. |
 | D2.ln.postfachWoche | 1 | E1 Endsignal als Ereignis | La confirmation des Erwartungen reste manuelle alors que le plan les porte (zu_bestaetigen). |
 | D2.ln.postfachWoche | 2 | E1 Endsignal als Ereignis | Une Ausnahme ne prévient personne (devrait : chefin). |
-| D2.ln.pruefung | 1 | E1 Endsignal als Ereignis | L'escalade du refus ouvre une entrée Koordination pour l'einsatzleiter (src/modules/ln/managementRepository.js:301) : changement de profil sans Ablauf de suite dans ce lot (module koordination). |
+| D2.ln.pruefung | 1 | E1 Endsignal als Ereignis | L'escalade du refus ouvre une entrée Koordination pour l'einsatzleiter (src/modules/ln/managementRepository.js:303) : changement de profil sans Ablauf de suite dans ce lot (module koordination). |
 | D2.ln.pruefung | 2 | E3 Glocke/Signal fehlt | Aucune règle n'accepte seule un LN conforme : la cloche ln-eingereicht attend un clic. |
 | D2.ln.pruefung | 3 | E1 Endsignal als Ereignis | ln.lnNeuZuordnen et ln.lnEntkoppeln ne préviennent pas l'Einsatzleitung ni la facturation. |
 | D2.ln.rechnung | 1 | E3 Glocke/Signal fehlt | Aucune suite automatique de la Rechnung vers le Zahlungseingang ; la cloche abrechenbar est AUS par défaut (clé ln:abrechenbar_glocke_1130). |
 | D2.ln.rechnungBestaetigen | 1 | E2 Server-Takt | Kein Auslöser beim Import des Rechnungsausgangs: die Vorschläge und die Kästen « Rechnung fehlt » erscheinen erst, wenn der Bildschirm im Browser geöffnet wird; einen Wächter nach dem Import mit Glocke an lnb anschließen |
 | D2.ln.rechnungBestaetigen | 2 | E3 Glocke/Signal fehlt | La cloche rechnung_zugeordnet ne lance rien chez chefin/projektmanager (info seulement) ; le Zahlungseingang reste un geste manuel sans événement (aucun lien Lexoffice/banque). |
-| D2.ln.selbstHochladen | 1 | E1 Endsignal als Ereignis | Les boxes sœurs refusées (uebersprungen, src/modules/ln/managementRepository.js:1645) ne sont dites à personne. |
+| D2.ln.selbstHochladen | 1 | E1 Endsignal als Ereignis | Les boxes sœurs refusées (uebersprungen, src/modules/ln/managementRepository.js:1647) ne sont dites à personne. |
 | D2.ln.tankbeleg | 1 | E3 Glocke/Signal fehlt | Aucun weiter : la Freigabe n'enchaîne pas vers les coûts du chantier autrement que par la cloche au Kraftstoff. |
 | D2.ln.unterschrift | 1 | E3 Glocke/Signal fehlt | Le retour signé n'ouvre pas d'Ablauf de contrôle côté lnb par un signal : la règle ln_ruecklauf_zu_pruefen n'existe que dans la file ; brancher une cloche lnb au dépôt de la signature (rueckmeldung, postfach.js:556). |
 | D2.ln.zahlungseingang | 1 | E1 Endsignal als Ereignis | Saisie manuelle d'une information déjà présente dans le registre importé. |

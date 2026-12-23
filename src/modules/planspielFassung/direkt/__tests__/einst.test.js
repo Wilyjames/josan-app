@@ -14,9 +14,9 @@ const PULT_ROH = { schluessel: { wirkung: { plan: true, geld: false } }, summe: 
 const ZAHLEN = { netz: { einstellungen: { werte: { stufe_max: 3, einspruch_stunden: 24 }, version: 5, geaendert_am: '2026-07-01T22:30:00Z', grund: 'x' }, stufenZeilen: 0, uhr: { an_seit: '2026-12-01T01:16:00Z' } }, selbst: [{ bereich: 'global', stufe: 4, grund: 'Start', am: '2026-12-14T19:30:00Z' }], uhr: { an_seit: '2026-12-14T22:03:00Z' },
   auftraege: { status: [{ status: 'vorschlag', n: 2, von: '2026-12-21T09:00:00+00:00', bis: '2026-12-22T09:00:00+00:00' }], stufe: [], geste: [], ablauf: [{ ablauf: 'D4.bank.eins', n: 2 }], ablaufStatus: [{ ablauf: 'D4.bank.eins', status: 'vorschlag', stufe: 2, n: 2 }], entschieden: 0, ausgefuehrt: 0, einspruch: { bis: null } } }
 const sb = (rpc, karte = { 'a:b_1': 'an', 'autopilot:geld_1214': 'aus', c: 7 }) => ({ rpc: async () => rpc, from: () => { const q = { select: () => q, eq: () => q, order: () => q, range: async () => (karte ? { data: [{ key: 'read_from', value: karte }] } : { error: { message: 'kaputt' } }) }; return q } })
-async function lauf(client, aendern = (q) => q) {
-  const RQ = aendern({ ...probeQuellen(), pult: PULT_ROH }), K = kontextNeu({ sb: client, jetzt: Date.UTC(2027, 0, 1, 9) })
-  const r = await laufen(K, [einst, pult, { name: 'kat', braucht: [], liefert: ['RKAT', 'RQ'], tabellen: [], rechne: async () => ({ RQ, RKAT: reglerKatalog({ quellen: RQ, profil: 'chefin', rechte: RECHTE_ALLE }) }) }]); return { r, Z: K.werte.get('Z_einst') }
+async function lauf(client, aendern = (q) => q, profil = 'chefin') {
+  const RQ = aendern({ ...probeQuellen(), pult: PULT_ROH }), K = kontextNeu({ sb: client, jetzt: Date.UTC(2027, 0, 1, 9), profil })
+  const r = await laufen(K, [einst, pult, { name: 'kat', braucht: [], liefert: ['RKAT', 'RQ'], tabellen: [], rechne: async () => ({ RQ, RKAT: reglerKatalog({ quellen: RQ, profil, rechte: RECHTE_ALLE }) }) }]); return { r, Z: K.werte.get('Z_einst') }
 }
 describe('direkt · alle Einstellungen', () => {
   it('jede Einstellung hat 22 Felder, einen Zustand und einen Text ; die Zeit kommt aus der Lesung', async () => {
@@ -30,10 +30,14 @@ describe('direkt · alle Einstellungen', () => {
     expect((await lauf(sb({ error: { code: '42501' } }))).Z.nichtGelesen.some((x) => x.text.endsWith('für dein Profil nicht sichtbar'))).toBe(true)
   })
   it('das Steuerpult nicht gelesen: der Teil sagt es, Z_einst wird ausgelassen', async () => { const { r, Z } = await lauf(sb({ data: ZAHLEN }), (q) => ({ ...q, pult: null })); expect(Z).toBeUndefined(); expect(r.bericht.find((e) => e.name === 'einst_pult').grund).toMatch(/nicht gelesen/) })
-  it('ohne Recht auf das Steuerpult: der Block ist da und leer, sonst käme die ganze Stadt nie an; die Leitung bekommt einen Fehler, kein leeres Blatt', async () => {
-    const f = (profil) => einst.rechne({ ...kontextNeu({ sb: sb({ data: ZAHLEN }), profil }), werte: new Map(), profil })
-    expect(await f('fuhrpark')).toEqual({ Z_einst: null }); await expect(f('chefin')).rejects.toThrow('nicht gelesen')
+  it('ein Profil ohne Leitung: die Einstellungen kommen, was nur die Leitung liest heißt „nicht sichtbar“, nie „fehlt“ und nie 0', async () => {
+    const zu = { pult: null, katalog: null, traeger: null, stufe5: null, dossier: null, netzVerlauf: null, autonomie: null }, ruf = [], client = sb({ data: ZAHLEN }), rpc = client.rpc; client.rpc = (n) => { ruf.push(n); return rpc(n) }
+    const { r, Z } = await lauf(client, (q) => ({ ...q, ...zu }), 'fuhrpark'); expect(r.bericht.filter((e) => e.zustand !== 'fertig')).toEqual([]); expect(Z.r.length).toBeGreaterThan(20)
+    for (const k of ['pult', 'netz', 'selbst', 'uhr', 'auf']) expect(Z[k], k).toBeNull(); expect(ruf).toEqual([])   // aucune lecture tentée au-delà du droit
+    const t = Z.nichtGelesen.map((x) => x.text); expect(t.length).toBeGreaterThan(5); expect(t.filter((x) => /nicht gelesen/.test(x))).toEqual([]); expect(new Set(t).size).toBe(t.length)
+    const ohne = Z.r.filter((x) => x[7] === 'für dein Profil nicht sichtbar'); expect(ohne.length).toBeGreaterThan(0); for (const x of ohne) expect(Z.zust[x[17]]).not.toBe('fehlt'); expect(Z.r.filter((x) => Z.zust[x[17]] === 'fehlt' && x[7] === 'nicht gelesen')).toEqual([])
   })
+  it('eine Panne bleibt eine Panne, auch ohne Leitung', async () => { const { Z } = await lauf(sb({ data: ZAHLEN }), (q) => ({ ...q, pult: null, soll: null }), 'fuhrpark'); expect(Z.nichtGelesen.map((x) => x.text)).toContain('Ziele der Stunden: nicht gelesen') })
   it('Haus einer Einstellung ; Datum und Uhrzeit in Berliner Zeit', () => {
     const abl = new Map([['D4.fuhrpark.x', { dom: 'res' }], ['q.unbekannt.y', { dom: 'geld' }]]); expect(['prof.lnb', 'bed.fahrt', 'g4', 'abl.D4.fuhrpark.x', 'abl.q.unbekannt.y', 'soll', 'kat.a', 'zz'].map((o) => hausVon([o], abl))).toEqual(['berichte', 'fahrgemeinschaft', 'baustelle', 'fuhrpark', 'finanzen', 'chefin', 'zwilling', ''])
     expect(datum('2026-12-31T23:30:00Z')).toBe('01.01.2027'); expect(datum(null)).toBe(0); expect(zeit('2026-07-01T10:00:00Z')).toBe('01.07.2026, 12:00'); expect(zeit(null)).toBe('')

@@ -107,12 +107,12 @@
    ]
   },
   "src/modules/notifications/components/NotificationBell.jsx": {
-   "lignes": 332,
+   "lignes": 339,
    "tranches": [
     [
      1,
      108,
-     "Cloche unifiée Dispo/MA : darfAufraeumen (l.40-41) = profil Dispo + darfSchreiben('meldungen') ; useNotifications fournit les portes d'écriture ; quittiert=false en vue empruntée ou Postfach étranger (l.60) ; animation d'arrivée (neueAnkuenfte), titre d'onglet et setAppBadge (l.97-105) — affichage navigateur, pas d'écriture métier."
+     "Cloche unifiée Dispo/MA : darfAufraeumen (l.40-41) = profil Dispo + darfSchreiben('meldungen') ; useNotifications fournit les portes d'écriture ; quittiert=false en vue empruntée ou Postfach étranger (l.60) ; animation d'arrivée (neueAnkuenfte), titre d'onglet et setAppBadge (l.97-105) — affichage navigateur, pas d'écriture métier. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      109,
@@ -126,8 +126,8 @@
     ],
     [
      263,
-     332,
-     "Rendu : bouton cloche (refresh + glockeVollFaellig), carte d'arrivée 9 s, panneau avec PostfachWahl, PushErreichbarkeit (Dispo seule), contexte AnrufStammdaten (null pour MA) et NotificationCenter ; onAufgeraeumt seulement si quittiert && darfAufraeumen(who) (l.325). Aucune écriture directe."
+     339,
+     "Rendu : bouton cloche (refresh + glockeVollFaellig), carte d'arrivée 9 s, panneau avec PostfachWahl, PushErreichbarkeit (Dispo seule), contexte AnrufStammdaten (null pour MA) et NotificationCenter ; onAufgeraeumt seulement si quittiert && darfAufraeumen(who) (l.325). Aucune écriture directe. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -137,12 +137,12 @@
     [
      1,
      135,
-     "alsMeldung projette une cloche en fait §11 ; Ruecknahme (l.71-134) : boutons « Als ungelesen markieren », « Quittung zurücknehmen » (avec frage gefahr) et « Grund der Ablehnung korrigieren », motif Pflicht, montés seulement si onKorrigieren existe (pas en vue empruntée). Les écritures passent par onKorrigieren de la cloche. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "alsMeldung projette une cloche en fait §11 ; Ruecknahme (l.71-134) : boutons « Als ungelesen markieren », « Quittung zurücknehmen » (avec frage gefahr) et « Grund der Ablehnung korrigieren », motif Pflicht, montés seulement si onKorrigieren existe (pas en vue empruntée). Les écritures passent par onKorrigieren de la cloche. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      136,
      330,
-     "KontaktOeffnen (ouvre le fil, pas d'écriture), AnrufMelder (lien tel:), Anhaenge lit file:<id> au clic (getFile, lecture) ; Eintrag : ligne de cloche, actions de aktionenFuer (bestaetigen/ablehnen avec champ motif, snooze 3 h et 24 h) envoyées à onAktion ; indication E3 hochgeholt. Aucune écriture directe. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "KontaktOeffnen (ouvre le fil, pas d'écriture), AnrufMelder (lien tel:), Anhaenge lit file:<id> au clic (getFile, lecture) ; Eintrag : ligne de cloche, actions de aktionenFuer (bestaetigen/ablehnen avec champ motif, snooze 3 h et 24 h) envoyées à onAktion ; indication E3 hochgeholt. Aucune écriture directe. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      331,
@@ -152,7 +152,7 @@
     [
      475,
      554,
-     "Rendu des sections : squelette de chargement, LeseFehlerHinweis si la liste n'a pas été lue, « Als Nächstes » (naechsteAktion), Zu erledigen groupé ou non, Infos paginées par 20, Archiv repliable (E3). Affichage seul, aucune écriture. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Rendu des sections : squelette de chargement, LeseFehlerHinweis si la liste n'a pas été lue, « Als Nächstes » (naechsteAktion), Zu erledigen groupé ou non, Infos paginées par 20, Archiv repliable (E3). Affichage seul, aucune écriture. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -347,26 +347,26 @@
    ]
   },
   "src/modules/notifications/logic.js": {
-   "lignes": 883,
+   "lignes": 889,
    "tranches": [
     [
      1,
-     269,
-     "Logique pure de la cloche : prioNorm (hoch→wichtig), istDispoZiel contre DISPO_ALLOW (src/lib/roles.js), konto:<id> (Q21), passtZuWho (master voit toutes les adresses Dispo valides), zielErreichbar/sicheresZiel replient la vue sur un écran autorisé, nochGeplant (sichtbar_ab), wirdGeliefert filtre l'affichage Lohn (DISPO_AUFGABE_TYPEN l.201), istOffen (kritisch sans bestaetigt_am / wichtig non lue), gruppiere. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     275,
+     "Logique pure de la cloche : prioNorm (hoch→wichtig), istDispoZiel contre DISPO_ALLOW (src/lib/roles.js), konto:<id> (Q21), passtZuWho (master voit toutes les adresses Dispo valides), zielErreichbar/sicheresZiel replient la vue sur un écran autorisé, nochGeplant (sichtbar_ab), wirdGeliefert filtre l'affichage Lohn (DISPO_AUFGABE_TYPEN l.201), istOffen (kritisch sans bestaetigt_am / wichtig non lue), gruppiere. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     270,
-     462,
+     276,
+     468,
      "Registre typ→Handlungen (schicht_zuweisung/aenderung Bestätigen/Ablehnen, beleg_fehlt, bestaetigung_offen « Erinnerung senden » nav unbest, assistent_relais antworten, tagesbericht_*) ; schichtVergangen désarme Bestätigen/Ablehnen d'une Schicht passée ; erinnerungMarkieren pose nichtErinnerbar sur la copie (pas d'écriture) ; aktionenFuer ajoute l'accusé §5 kritisch, le snooze, et sous nurAnsicht ne garde que nav. Aucune écriture."
     ],
     [
-     463,
-     662,
+     469,
+     668,
      "filterePeriode, zaehleUngelesen (badge), ergaenzeOffene, relZeit/relFrist ; hinweiseZuNotifications transforme state:hinweise en cloches info en lecture seule ; wendeStatusAn applique le journal g/b/ag ; tieflinkLesen lit ?notif= et retire le paramètre d'un objet URL local (url.searchParams.delete l.630, pas une écriture) ; tieflinkMeldung, kvVerschwundeneIds. Aucune écriture."
     ],
     [
-     663,
-     883,
+     669,
+     889,
      "registerTyp (tankbeleg_fehlt côté MA → beleg_fehlt), SCHICHT_OHNE_ZIEL « Im Plan öffnen », clés notifications:postfach_ohne_ziel_kein_plan et notifications:schicht_ziel_teil_1122 (AUS), KAUTION_LOHN_ENTSCHEID (clé unterkunft:kaution_lohn_entscheid_1130 : Vorschlag annehmen/Ablehnen dans la cloche Lohn, aucun Abzug posé), hinweisMitBaustelle, empfaengerMaAdresse (clé glocke:erinnerung_homonym_refus). Pure, aucune écriture."
     ]
    ]
@@ -1689,7 +1689,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)",
-     "src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
+     "src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
      "src/modules/notifications/repository.js:2219"
     ],
     "granularite": "domaene"
@@ -1869,7 +1869,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)",
-     "src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
+     "src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
      "src/modules/notifications/repository.js:2219"
     ],
     "granularite": "domaene"
@@ -1958,7 +1958,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)",
-     "src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
+     "src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
      "src/modules/notifications/repository.js:2219"
     ],
     "granularite": "domaene"
@@ -2118,7 +2118,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)",
-     "src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
+     "src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
      "src/modules/notifications/repository.js:2219"
     ],
     "granularite": "domaene"
@@ -2336,7 +2336,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)",
-     "src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
+     "src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
      "src/modules/notifications/repository.js:2219"
     ],
     "granularite": "domaene"
@@ -2425,7 +2425,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)",
-     "src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
+     "src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
      "src/modules/notifications/repository.js:2219"
     ],
     "granularite": "domaene"
@@ -2568,7 +2568,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)",
-     "src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
+     "src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
      "src/modules/notifications/repository.js:2219"
     ],
     "granularite": "domaene"
@@ -2841,7 +2841,7 @@
  "nonEcritures": [
   {
    "appels": [
-    "src/modules/notifications/logic.js:642"
+    "src/modules/notifications/logic.js:648"
    ],
    "raison": "url.searchParams.delete sur un objet URL local dans tieflinkLesen (fonction pure) ; l'adresse réelle est réécrite par replaceState dans NotificationBell.jsx:142 (navigation, pas une donnée)."
   },

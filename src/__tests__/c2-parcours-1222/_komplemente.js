@@ -14,6 +14,24 @@ import { ASSISTENT_FRAGE } from "../smart-assistent-1223/_komplemente.gen.js";  
 import { vorAutomatik } from "../c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates, sa propre liste fermée
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    // C2-EINSTELLEN W8 (standardwerte:rechnen_1223, AUS : aucun champ *Standard, budgetStandard rend 0) : un prix, un minimum ou un budget absent prend le Standardwert, marqué.
+    ["<td className=\"r mono\">{a.mindest??(a.mindestStandard?`${a.mindestStandard} (Standardwert)`:\"–\")}</td>", "<td className=\"r mono\">{a.mindest??\"–\"}</td>"],
+    ["<td className=\"r mono\">{a.preis?euro(a.preis):a.preisStandard?`${euro(a.preisStandard)} (Standardwert)`:\"–\"}</td>", "<td className=\"r mono\">{a.preis?euro(a.preis):\"–\"}</td>"],
+    ["  const budgetStd=+sd.fuelBudget?0:budgetStandard(monthSum,selM),budget=+sd.fuelBudget||budgetStd;", "  const budget=+sd.fuelBudget||0;"],
+    ["l={budget?`Budget ${euro(budget)}${budgetStd?\" (Standardwert)\":\"\"}`:\"Budget (Parameter)\"}", "l={budget?`Budget ${euro(budget)}`:\"Budget (Parameter)\"}"],
+    ["t+=`\\n${tt(\"Budget\")}${budgetStd?` (${tt(\"Standardwert\")})`:\"\"} ${euro(budget)}:", "t+=`\\n${tt(\"Budget\")} ${euro(budget)}:"],
+    [" import { budgetStandard } from \"../modules/standardwerte/katalog.js\"; import { useStandardwerte } from \"../modules/standardwerte/repository.js\";", ""],
+    ["const stdWerte=useStandardwerte(),inventar=useMemo(()=>lagerInventar(mat.inventar,verlauf,{bewegungen:mat.bewegungen}),[mat.inventar,mat.bewegungen,verlauf,stdWerte]);", "const inventar=useMemo(()=>lagerInventar(mat.inventar,verlauf,{bewegungen:mat.bewegungen}),[mat.inventar,mat.bewegungen,verlauf]);"],
+    // C2-EINSTELLEN K2 (23.12.2026, glocke:weg_ehrlich_1223, AUS : sicheresZiel) : la cloche ouvre la chose dont elle parle ; le menu réel (lot 3 d'A5).
+    [" import { glockeWegAn, glockeOeffnen, glockeNachWechsel, glockeNachWechselMerken } from \"../modules/notifications/glockeWeg.js\";", ""],
+    ["onOpen={glockeKlick} droles={props.droleList} onAnderes={(n,p)=>{if(n)glockeNachWechselMerken(p,n);props.onProfilWaehlen(p);}}/>", "onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:\"dispo\",drole}))}/>"],
+    ["const glockeKlick=(n)=>glockeWegAn()?glockeOeffnen(n,{drole,menu:allow,droles:props.droleList,hauptprofil:props.account&&props.account.drole,name:(v)=>NAVG.flatMap(g=>g[1]).find(x=>x[0]===v)?.[1]},{oeffne:oeffneZiel,wechsle:props.onProfilWaehlen,toast:props.toast,frage,tt}):(glockeNeuLesen(n,{abfragen:queryClient}),oeffneZiel(sicheresZiel(n,{art:\"dispo\",drole,menu:allow})));useEffect(()=>{const n=glockeNachWechsel(drole);if(n)glockeKlick(n);},[drole]);", ""],
+    ["onProfilWaehlen={chooseDrole} vertretung={vertretungHeute} ", ""],
+    // K3 (rollen:vertretung_menue_1223, AUS : la liste du compte, le même tableau) : le profil remplacé aujourd'hui.
+    [" import { useVertretungHeute, mitVertretung } from \"../modules/vertretung/vertretungHeute.js\"; import VertretungStreifen from \"../modules/vertretung/VertretungStreifen.jsx\";", ""],
+    ["const droleListEigen=useMemo(()=>droleListe(account),[account]);const vertretungHeute=useVertretungHeute(account,droleListEigen);const droleList=useMemo(()=>mitVertretung(droleListEigen,vertretungHeute),[droleListEigen,vertretungHeute]);", "const droleList=useMemo(()=>droleListe(account),[account]);"],
+    ["droleList:droleListEigen,akte", "droleList,akte"],
+    ["<VertretungStreifen vertretung={props.vertretung} drole={drole} eigenes={props.account&&(props.droleList||[]).includes(props.account.drole)?props.account.drole:(props.droleList||[])[0]} onWechsel={props.onProfilWaehlen}/>", ""],
     [" import WirkungAuswahl from \"../modules/zwillingRegler/vorSpeichern/WirkungAuswahl.jsx\"; import { frischDann } from \"../modules/zwillingRegler/vorSpeichern/wirkungAuswahl1222.js\";", ""],
     ["frischDann(week,()=>uebAusfuehren(bg),(t)=>toast(tt(t),\"warn\"))", "uebAusfuehren(bg)"],
     ["frischDann(week,()=>dupAusfuehren(bg),(t)=>toast(tt(t),\"warn\"))", "dupAusfuehren(bg)"],
@@ -185,6 +203,21 @@ export const SPERRE_APP = Object.freeze([
   Object.freeze(["amber\" data-anker=\"plan-nachweis-erinnerung\" title={nachweisMarke(exp,[]).titel}>{tt(\"Nachweis abgelaufen\")}</span>}{/* 23.12 : ce candidat a passé la porte — un rappel, jamais du rouge */", "red\" title={exp.join(\", \")}>{tt(\"⚠ Zert.\")}</span>"]),
   Object.freeze(["(()=>{const nm=nmw?nachweisMarke(exp,tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion,nmw,clean(pd.zweitfunktion),nachtEnde(bi,d)).gruende):null;return nm?<span className={\"wchip \"+nm.klasse} data-anker={nm.gesperrt?\"plan-nachweis-gesperrt\":\"plan-nachweis-erinnerung\"} title={nm.titel}>{tt(nm.wort)}</span>:null;})()/* 23.12 (ordre du Chef) : rouge seulement si une Sperre activée ferme CETTE fonction ce jour-là */", "exp.length>0&&<span className=\"wchip red\" title={exp.join(\", \")}>⚠ {tt(\"Zert. abgelaufen\")}</span>"]),
 ]);
+
+/** C2-ROLLEN16 (23.12) : l'alerte « Nachweis » mène à un écran du menu — une ligne d'App.jsx, retirée mot pour mot. */
+export const ROLLEN16_APP = Object.freeze([
+  // nav:mitte_je_profil_1223 (AUS : la barre et le menu d'hier) : la place du milieu au téléphone
+  Object.freeze([" import { mitteFuer, verdraengt } from \"../lib/mobbarMitte1223.js\";", ""]),
+  Object.freeze([" const mitte=mitteFuer(drole);   // nav:mitte_je_profil_1223", ""]),
+  Object.freeze(["{aktuell:view,mitte,\n", "{aktuell:view,\n"]),
+  Object.freeze([",mitte]); const menueVorn=useMemo(()=>{if(!mobbarSchmal||!mitte)return[];const o={aktuell:\"lage\",anzahl:2};return verdraengt(mobbarAnsichten(NAVS,nutzung,o),mobbarAnsichten(NAVS,nutzung,{...o,mitte}));},[NAVS,nutzung,mobbarSchmal,mitte]);   // nav:mitte_je_profil_1223", "]);"]),
+  Object.freeze(["{menueVorn.map(([id,lbl,ic])=><button key={\"vorn-\"+id} type=\"button\" className=\"tut-tor no-print\" style={{order:0}} data-anker={\"menue-vorn-\"+id} onClick={()=>{if(go(id))setMenuOpen(false);}}>{ic}<span>{tt(ohneKlammer(lbl).name)}</span></button>)}", ""]),
+  Object.freeze(["import{useProjektierungSchalter}from\"../modules/projektierung/schalter.js\";const PlanspielFreigabe=faul(()=>import(\"../modules/planspielFassung/freigabe/PlanspielFreigabe.jsx\"));import FreigabeTuer from \"../modules/planspielFassung/freigabe/FreigabeTuer.jsx\";import{menueMitFreigabe as projektierungMenue,navMitFreigabe as projektierungNav}from\"../modules/planspielFassung/freigabe/schalter.js\";", "import{useProjektierungSchalter,projektierungMenue,projektierungNav}from\"../modules/projektierung/schalter.js\";"]),   // écran /planspiel_freigabe (planspiel:rechte_1223)
+  Object.freeze(["{view===\"planspiel_freigabe\"&&<PlanspielFreigabe tt={tt}/>}{view===\"stamm\"&&<FreigabeTuer drole={drole} onZiel={oeffneZiel} tt={tt}/>}", ""]),
+  Object.freeze(["qq.ausDokument&&ansichtenVon(drole).includes(\"dokumente\")?\"dokumente\":\"stamm\"", "qq.ausDokument?\"dokumente\":\"stamm\""]),
+  Object.freeze(["   /* C2-ROLLEN16 23.12. : wer die Dokumente nicht öffnen darf (Einsatzleitung), kommt zur Person in den Stammdaten */", ""]),
+]);
+
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
@@ -350,6 +383,11 @@ export const A3_APP = Object.freeze([
 ]);
 // A6-LEITUNG (23.12, c4/app-a6-leitung-1223) : corrections SANS clé de Trend, Monat & Statistik, Kosten & Erlöse et Wochenbilanz, prouvées par a6-leitung-1223/.
 // Même règle que A1 : absente, rien ; deux fois, elle lève.
+// RECHTE-1223 (23.12, clé planspiel:rechte_1223, AUS : les mêmes menus) : la vue « Wer darf was? », sa porte sous « Stammdaten », le menu qui la porte.
+export const RECHTE_APP = Object.freeze([
+  Object.freeze(["import{useProjektierungSchalter}from\"../modules/projektierung/schalter.js\";const PlanspielFreigabe=faul(()=>import(\"../modules/planspielFassung/freigabe/PlanspielFreigabe.jsx\"));import FreigabeTuer from \"../modules/planspielFassung/freigabe/FreigabeTuer.jsx\";import{menueMitFreigabe as projektierungMenue,navMitFreigabe as projektierungNav}from\"../modules/planspielFassung/freigabe/schalter.js\";", "import{useProjektierungSchalter,projektierungMenue,projektierungNav}from\"../modules/projektierung/schalter.js\";"]),
+  Object.freeze(["{view===\"planspiel_freigabe\"&&<PlanspielFreigabe tt={tt}/>}{view===\"stamm\"&&<FreigabeTuer drole={drole} onZiel={oeffneZiel} tt={tt}/>}", ""]),
+]);
 export const A6_APP = Object.freeze([
   Object.freeze(["if(!t)return toast(tt(\"Bitte zuerst die Nachricht schreiben.\"),\"warn\");", "if(!t)return;"]),
   Object.freeze(["uroTausend, prozent, fmtH, stunde", "uroTausend, fmtH, stunde"]),
@@ -401,11 +439,56 @@ export const A6_APP = Object.freeze([
   Object.freeze(["        <EingangInfo zeitraum={label} zeilen={()=>rowsB.map(r=>({...r,rechnr:clean((((data.weeks[r.wi]||{}).blocks||[])[r.bi]||{}).rechnr||\"\")}))} eingegangen={sum.ein} registerDa={!!(rechnreg&&rechnreg.stand)} drole={drole} goto={goto}><div className=\"kpis\">", "        <div className=\"kpis\">"]),
   Object.freeze(["        </div></EingangInfo>", "        </div>"]),
 ]);
+// C2-JAHRESWECHSEL (23.12, c2/jahreswechsel-1223) : corrections SANS clé des dates et des semaines autour du 31.12., prouvées par jahreswechsel-1223/.
+// Même règle que A1 : absente, rien ; deux fois, elle lève.
+export const C2_JAHRESWECHSEL_APP = Object.freeze([
+  Object.freeze(["eekTag, nachWoche, jahrOhneAngabe, week", "eekTag, week"]),
+  Object.freeze(["nd,today0());verankerRef.current=nd.weeks;setWi(", "nd,today0());setWi("]),
+  Object.freeze(["la plus proche", "celle du lundi"]),
+  Object.freeze(["jahrOhneAngabe(Number(m[1]),Number(m[2]),week&&week.monday);   // C2 23.12 : « 02.01. » in der KW 53 ist 2027, nicht der (geschlossene) Januar 2026", "(()=>{const mo=week&&week.monday?revDate(week.monday):null;return mo?mo.getFullYear():null;})();"]),
+  Object.freeze(["nachWoche(b.tag,a.tag", "String(montagVonWeekTag(b.tag)||b.tag).localeCompare(String(montagVonWeekTag(a.tag)||a.tag)"]),
+  Object.freeze(["berlinDatum(mon)+\" – \"+berlinDatum(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+6,12", "mon.toLocaleDateString(activeLocale())+\" – \"+new Date(mon.getTime()+6*86400000).toLocaleDateString(activeLocale("]),
+  Object.freeze(["    +\"<div class=foot>Erstellt am \"+berlinDatum(now)+\" · Josan-Bahnbetrieb · D", "    +\"<div class=foot>Erstellt am \"+now+\" · Josan-Bahnbetrieb · D"]),
+]);
 /** La PREMIÈRE écriture de deux mots (lot 1), réécrite au lot 3 : seulement dans les commits d'avant. */
 const A6_ERST = Object.freeze([
   Object.freeze(["l=\"Wocheneinsätze mit Erlös\"", "l=\"mit Erlös\""]),
   Object.freeze(["l=\"Wocheneinsätze noch ohne Erlös\"", "l=\"noch ohne Erlös\""]),
 ]);
+/** C2-SPERRE (23.12.2026), sans clé, prouvé par c2-sperre-1223 : hors App.jsx (App.jsx : SPERRE_APP), [aujourd'hui, avant]. */
+export const SPERRE_1223 = Object.freeze({
+  "src/modules/zwillingRegler/verhalten/AppZwilling.jsx": Object.freeze([Object.freeze([" maFunktionen: (vw && vw.maFunktionen) || null,", ""])]),
+  "src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx": Object.freeze([Object.freeze([" maFunktionen: (vw && vw.maFunktionen) || null,", ""])]),
+});
+
+/** 23.12.2026 (C2-BAUSTELLE-GANZ) : A-Nr. / Projekt-Nr. füllt leere Felder, Marken « Übertragen » vidées, Abwesenheiten für « Dein Stand » — nos fragments exacts d'App.jsx, retirés avant de comparer à la base. */
+export const BAUSTELLE_GANZ_APP = Object.freeze([
+  ["erledigteMarken, ", ""],
+  ["{ planAusProjekt } from \"../modules/projekte/planFelder1223.js\"; import ", ""],
+  ["/* 23.12.2026 : alle anderen geplanten Tage haben es, die Marke « geändert » ist erledigt */ const uebMk=`${week.tag}|${bi}|${von}`,uebAlt=uebGeaendert.current.get(uebMk);const uebWeg=uebAlt&&uebZielTage(week.blocks[bi],von,\"alle\").every(d=>ziele.includes(d))?erledigteMarken(uebAlt,posten,vorher||week.blocks[bi]):[];uebWeg.forEach(x=>uebAlt.delete(x)); ", ""],
+  [",marken:uebWeg.length?[uebMk,uebWeg]:null", ""],
+  ["marken){const m=uebGeaendert.current.get(u.marken[0])||new Set();u.marken[1].forEach(x=>m.add(x));uebGeaendert.current.set(u.marken[0],m);} if(u.", ""],
+  ["/* 23.12.2026 : A-Nr. / Projekt-Nr. saisie, les champs vides viennent du projet (planFelder1223.js) */ const setNummer=async(bi,d,f,v)=>{await setDay(bi,d,f,v);if(nurLesen||!clean(v))return;const tg=week.blocks[bi]&&week.blocks[bi].days[d];await planAusProjekt({tag:tg,feld:f,wert:v,tt,melden:(t)=>toast(t),schreiben:(neu)=>{mut(w=>{const D=w.blocks[bi]&&w.blocks[bi].days[d];if(!D||clean(D[f])!==clean(v))return;for(const k of Object.keys(neu))if(!clean(D[k]))D[k]=neu[k];});Object.keys(neu).forEach(k=>uebMerken(bi,d,\"info:\"+k));}});}; ", ""],
+  ["(v)=>setNummer(bi,d,\"a", "(v)=>setDay(bi,d,\"a"],
+  ["(v)=>setNummer(bi,d,\"p", "(v)=>setDay(bi,d,\"p"],
+  ["olve(setNummer(zDetail", "olve(setDay(zDetail"],
+  ["oUnread,abs,istSakra", "oUnread,istSakra"],
+  [" import { useRechnregEineQuelle } from \"../modules/ln/useRechnregEineQuelle1213.js\";", ""],
+  ["const regZ=useRechnregEineQuelle(rechnreg);/* 23.12.2026 : Zahlungseingang aus dem LN-Management zählt auch hier */", ""],
+  ["fuelwk,rechnreg:regZ,ist", "fuelwk,rechnreg,ist"],
+  ["fuelwk,regZ,ist", "fuelwk,rechnreg,ist"],
+  ["nr?(((regZ&&regZ.rows)", "nr?(((rechnreg&&rechnreg.rows)"],
+  ["const rows=((regZ&&regZ.rows)", "const rows=((rechnreg&&rechnreg.rows)"],
+  ["},[regZ,selM]", "},[rechnreg,selM]"],
+  ["regRows=((regZ&&regZ.rows)", "regRows=((rechnreg&&rechnreg.rows)"],
+  ["regAll={};((regZ&&regZ.rows)", "regAll={};((rechnreg&&rechnreg.rows)"],
+  ["const regBez=useRechnregEineQuelle(rechnreg);", ""],
+  ["rechnreg:regBez,anrs", "rechnreg,anrs"],
+  [".filter(x=>!istGutschrift(x)).filter(x=>(x.anr", ".filter(x=>(x.anr"],
+  ["{+v0.eingNetto>0?euro(v0.eingNetto):`${euro(v0.netto)} ${tt(\"netto, offen\")}`}", "{euro(v0.eingNetto)}"],
+  ["if(z.view===\"projekte\"&&z.projektId)import(\"../modules/projekte/projektZiel1223.js\").then((m)=>m.projektZielMerken(z.projektId),()=>{});", ""],
+]);
+
 /** A5 : la PREMIÈRE écriture du lot 3, complétée au lot 6 (glockeNeuLesen) — pour lire chaque commit à part. */
 const A5_ERST = Object.freeze([
   Object.freeze(['onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}))}', 'onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}']),
@@ -483,10 +566,15 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...K11_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);
+  }
+  for (const [neu, alt] of SPERRE_1223[pfad] || []) {
+    const n = s.split(neu).length - 1;
+    if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément C2-SPERRE trouvé ${n} fois : ${neu.slice(0, 80)}`);
+    s = s.replace(neu, () => alt);
   }
   return s;
 }

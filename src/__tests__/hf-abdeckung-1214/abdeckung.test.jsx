@@ -237,11 +237,14 @@ describe("la cause réelle — registre qualis sans SI/SA/MO, preuves au dossier
     expect(je(p)["100"]).toMatchObject({ k: 0 });
     expect(je(p)["100"].nach).toEqual({ nachweis: 4 });   // la porte des pièces les exclut (ungeprüft / abgelaufen), comme avant
   });
-  it("AN : un titre EXPIRÉ au registre, sans Prüfung valable, reste une exclusion datée", () => {
+  it("AN : un titre EXPIRÉ au registre n'exclut que si une Sperre est activée (ordre du Chef, 23.12.2026)", () => {
     karte(true);
     const w = prodWelt();
     const p = bedarfsprognose({ ...w, maDokumente: [], qualis: [{ id: "x", maId: "m-c", name: "Sicherungsposten", ablauf: "2026-01-31" }] });
-    expect(p.zeilen.find((z) => z.funktion === "100").detail.nachGrund).toEqual({ schein_abgelaufen: 2 });
+    expect(p.zeilen.find((z) => z.funktion === "100").detail.nachGrund).toEqual({});
+    const zu = bedarfsprognose({ ...w, dokumentTypen: [{ id: "t-si", name: "SiPo", kategorie: "schein", voraussetzungFuerFunktionen: ["100"] }],
+      maDokumente: [{ id: "d", mitarbeiterId: "m-c", typId: "t-si", ablaufAm: "2026-01-31", pruefung: { status: "geprueft" } }], qualis: [] });
+    expect(zu.zeilen.find((z) => z.funktion === "100").detail.nachGrund).toEqual({ nachweis: 2 });
   });
   it("machbarkeit (Projekt-Machbarkeit) : même défaut AUS, même correctif AN", () => {
     const w = prodWelt();
