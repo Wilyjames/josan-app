@@ -117,7 +117,7 @@ export function TankMaAktionen({ anfrage: a, me, toast, onFertig, repo = maNacht
   };
   const zurueckziehen = async () => {
     const d = await frage({ titel: tt("Anfrage zurückziehen?"), text: tt("Sie bleibt in der Liste als « zurückgezogen »."), gefahr: true,
-      eingabe: { label: tt("Grund (freiwillig)") }, okLabel: tt("Zurückziehen") });
+      eingabe: { label: tt("Grund") }, okLabel: tt("Zurückziehen") });
     if (!d || !d.ok) return;
     await tun(() => repo.anfrageZurueckziehen({ anfrageId: a.id, maId, grund: d.text }), "Anfrage zurückgezogen");
   };

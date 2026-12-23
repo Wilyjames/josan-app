@@ -16,7 +16,7 @@ import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { uid } from "../../../lib/format.js";
 import { DAYS, dateLabel, isoDay, monthKey } from "../../../lib/dates.js";
-import { maMeldungSenden } from "../../notifications/maMeldung.js";
+import { maMeldungSenden } from "../../notifications/maMeldung.js"; import { absageGlockenIds } from "../../notifications/absageZurueck1124.js"; import { DOCH_KOPF } from "../../maHeute/tagesStand.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { durchfuehrungRepository } from "../../durchfuehrung/repository.js";
@@ -34,6 +34,20 @@ const jetzt = () => new Date().toISOString();
 const tagDeutsch = (iso) => String(iso || "").replace(/^(\d{4})-(\d{2})-(\d{2}).*$/, "$3.$2.$1");
 
 /** « ✋ Kann nicht — Einsatzleitung informieren » (PL-14). */
+/** MA-1 (23.12, décision COORD4 sur délégation du Chef) : « Ich kann doch kommen » après une Absage. Un message de plus et sa cloche ; l'Absage reste
+ *  dans le fil, sa cloche est retirée si le serveur le permet. Le plan ne bouge pas : la Einsatzleitung décide si un Ersatz est déjà là. */
+export async function dochKommen({ e, dd, name, me, absage, setMsgs, toast }) {
+  const tag = `${e.baustelle} · ${tt(DAYS[e.tag])}${dd ? " " + dateLabel(dd) : ""}`;
+  const a = await frage({ titel: tt("Ich kann doch kommen"), text: tag, details: tt("Die Einsatzleitung liest es sofort. Hat sie schon Ersatz gefunden, meldet sie sich."), gefahr: false, okLabel: tt("Melden") });
+  if (!a || (typeof a === "object" && !a.ok)) return;
+  const m = { id: uid(), maId: me && me.id, name, from: "ma", topic: "allgemein", text: `${DOCH_KOPF}${tag}: ${tt("Ich kann doch kommen.")}`, ts: jetzt(), rd: false, rm: true };
+  let urteil; try { urteil = await setMsgs((p) => [...(p || []), m]); } catch { urteil = false; }
+  if (urteil === false) return toast(tt("NICHT gespeichert — bitte erneut tippen"), "err");
+  const ok = await maMeldungSenden(notificationsRepository, "doch", { msgId: m.id, text: m.text });
+  if (absage) { try { await notificationsRepository.zurueckziehenAlle(absageGlockenIds(absage)); } catch { /* la cloche reste : le message neuf dit le contraire */ } }
+  if (wartetInSchlange("state:msgs")) return toast(tt("Kein Netz — deine Nachricht liegt auf dem Telefon und geht von allein raus. Ruf im Zweifel bitte an."), "warn");
+  ok ? toast(tt("Gemeldet — die Einsatzleitung weiß, dass du kommen kannst")) : toast(tt("Im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
+}
 export async function kannNicht({ e, dd, name, me, setMsgs, toast }, vorgabe = "") {
   const a = await frage({ titel: tt("Kann nicht — Einsatzleitung informieren"),
     text: `${e.baustelle} · ${tt(DAYS[e.tag])}${dd ? " " + dateLabel(dd) : ""}`,

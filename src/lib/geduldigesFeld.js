@@ -197,3 +197,7 @@ export function tippfolge(extern, wort, opt = {}) {
   if (abschluss) z = feldSchritt(z, { art: abschluss }, opt);
   return { zustand: z, waehrendDerFrappe };
 }
+
+/** K11 23.12.2026 · fix:feld_cursor_1223 — Hält das Feld seinen Text gegen einen Wert von außen ? Un curseur posé n'est pas une frappe :
+ *  sous AN, seul un champ où l'on a TAPÉ garde son texte. AUS : tout champ au focus (et la sortie renvoyait l'ancien texte). */
+export function feldHaelt(z, hatFokus, an) { return !!hatFokus && (!an || !!(z && z.getippt)); }

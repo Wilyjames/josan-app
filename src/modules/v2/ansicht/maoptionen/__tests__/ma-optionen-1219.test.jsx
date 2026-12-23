@@ -170,7 +170,9 @@ describe("concept 10.5 · ④ gardes", () => {
     const HAND_ERST = HAND_APP.auf.replace("wocheFertig:props.wocheFertig,", "");
     // 23.12 (feuilles du bureau) : des retouches faites puis rendues à l'identique (049bdae7342 ; ae1f0fa9d84 puis e8082671003). Mot pour mot,
     // une seule fois, sinon l'écart reste.
-    const HIN_UND_ZURUECK = [['<div key={vi} className="fns" style={{opacity:.85}}>→ {tt(v.text)}</div>))}', '<div key={vi} className="fns">→ {tt(v.text)}</div>))}'],
+    const HIN_UND_ZURUECK = [['lnRecMitInhalt, lnSchichtBeendet }', 'lnRecMitInhalt }'],   // MA : la première écriture de l'import, mise à part par e80f86c92b1
+      ['onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}))}', 'onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}'],   // A5 lot 3, avant que le lot 6 (71a14393ef4) complète la même ligne
+      ['<div key={vi} className="fns" style={{opacity:.85}}>→ {tt(v.text)}</div>))}', '<div key={vi} className="fns">→ {tt(v.text)}</div>))}'],
       [':<span style={{color:"var(--tx-muted)"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}', ':<span style={{color:"#8894A2"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}'],
       // P6 (0b99c101d6e, rendu par ed85b34fd10) : la phrase de la Testadresse et la couleur du message d'erreur
       [': result?.delivery==="nicht_gesendet_testadresse"?tt("Konto angelegt, keine E-Mail gesendet (Test-Adresse)"):tt("Einladung gesendet"));   /* P6 23.12 */', ': tt("Einladung gesendet"));'],
