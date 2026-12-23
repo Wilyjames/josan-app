@@ -410,13 +410,8 @@ export default function Lage({
   const zuTun = nOffen > 0;
   const entwuerfe = handelnAn() && l.auftraege && l.auftraege.gelesen ? wartendeEntwuerfe(l.auftraege.liste) : null;   // G2
   const ma = lageMorgenAbend(drole, l, { jetzt: jetzt ? String(jetzt) : zeit.toISOString() });   // SMART CH11 : null quand smart.morgen_abend est AUS
-  const mitLeitstand = drole === "chefin" || drole === "master", raster = (heute || zeilen.length) ? (
-        <div className={"sx-raster" + (heute && zeilen.length ? "" : " sx-raster-eins")}>
-          {heute ? <Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} /> : null}
-          {zeilen.length ? <Erledigen zeilen={zeilen} onGehZu={onGehZu} {...(wahr ? { ruhig } : {})} /> : null}
-        </div>
-      ) : null;
-  // Chef, 23.12., 19:40 (josan:zwilling_eins_1223 ; `teil` null = l'écran d'hier, entier) : « oben » = la Kette der Stunde et ses tuiles, ou les tuiles du jour ; « rest » = tout le reste, dans « Mehr zur Lage ».
+  const mitLeitstand = drole === "chefin" || drole === "master", raster = (heute || zeilen.length) ? <div className={"sx-raster" + (heute && zeilen.length ? "" : " sx-raster-eins")}>{heute ? <Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} /> : null}{zeilen.length ? <Erledigen zeilen={zeilen} onGehZu={onGehZu} {...(wahr ? { ruhig } : {})} /> : null}</div> : null;
+  // Chef, 23.12., 19:40 (josan:zwilling_eins_1223) — `teil` null : l'écran d'hier, entier ; « oben » : la Kette der Stunde et ses tuiles, ou les tuiles du jour ; « rest » : tout le reste, dans « Mehr zur Lage »
   if (teil === "oben") return <section className="lage start-seite sx" data-anker="lage.schirm">{mitLeitstand && leitstandAn() ? <Leitstand teil="oben" faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf drole={drole} onGehZu={onGehZu} /> : mitLeitstand && stundenKetteAn() ? <StundenKette faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf onGehZu={onGehZu} /> : raster}</section>;
   const obenSchon = teil === "rest" && !(mitLeitstand && (leitstandAn() || stundenKetteAn()));
   return (

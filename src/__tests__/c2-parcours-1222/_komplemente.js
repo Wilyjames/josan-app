@@ -4,7 +4,7 @@
 //  Les gardes restent entières : elles comparent le fichier SANS ces ajouts. Aucune ligne ajoutée (sauf ZwillingModulBand.jsx : son enveloppe, 7 lignes, retirée mot pour mot).
 //  Les autres lots du 22.12 posés sur les mêmes fichiers figés sont nommés ici aussi ; dans App.jsx, « Übernehmen » et le Lesejournal ont leur liste dans ohneReiterEmoji (à composer).
 // ============================================================
-import { LAGE_APP_PLATZ } from "../smart-lage-1223/_platz.js"; import { LAGE_APP } from "../smart-lage-1223/_komplemente.js";   // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : sa propre liste fermée
+import { LAGE_APP_PLATZ, LEITSTAND_PLATZ } from "../smart-lage-1223/_platz.js"; import { LAGE_APP } from "../smart-lage-1223/_komplemente.js";   // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : sa propre liste fermée
 import { STEUERUNG_APP } from "../zwilling-steuerung-1223/_komplemente.js";   // Z2-STEUERUNG (23.12, zwilling:nach_planspiel_1223, AUS) : sa propre liste fermée
 import { RECHTE_COCKPIT } from "../planspiel-rechte-1223/_komplemente.js";   // RECHTE-1223 (23.12, planspiel:rechte_1223, AUS) : NetzCockpit.jsx, sa propre liste fermée
 import { PLANEN_KOMPLEMENTE_APP } from "../../modules/planenSmart/__tests__/_komplemente.js";   // S6-PLANEN 23.12, mêmes règles
@@ -44,6 +44,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["<ZeitbefundZumLn weeks={data && data.weeks} ist={props.ist} lnState={props.lnState} wi={wi} setWi={props.setWi} setSeg={setSeg} zumLn={(k) => { setSeg(\"offen\"); if (k) zuSchirm(\"ln\", \"tag:\" + k, { extra: { seg: \"offen\" }, aktuelleView: \"ln\" }); }} />", ""],
   ].map((p) => Object.freeze(p))),
   "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": Object.freeze([
+    ...LEITSTAND_PLATZ,
     // LAGE KLAR (23.12, défaut signalé par le Chef, sans clé) : « nicht gemessen » devient la valeur et sa raison ; fiche docs/plan-1217/planspiel-direkt-1223/prets/C2-NICHT-GELESEN.md
     ["(gliedKlar(g, std) || {}).satz || \"Für diesen Schritt gibt es in diesem Zeitraum noch keine Stunden", "\"Dieses Glied wird in diesem Zeitraum nicht gemessen — es zählt weder als Verlust noch als erfüllt"],
     ["lässt sich setzen, sobald hier die ersten Stunden stehen", "erst, wenn dieses Glied gemessen wird"],
