@@ -318,5 +318,5 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
    Le conseil sous « Auswirkungen » était à 3,96 (opacité dans la balise) : encre pleine. */
 .rf-komm-antr .sec-b:has(>.antrag-row .zp-impakt[open]){max-height:none}
 .rf-komm-antr .antrag-row .ln-panel>.fns{color:var(--tx-body)}
-@media (min-width:1021px){.rf-komm-antr .antrag-btns:has(>.zp-impakt[open]){flex-basis:min(56%,44rem)}}
+@media (min-width:1021px){.rf-komm-antr .antrag-btns:has(>:is(.zp-impakt[open],.zae)){flex-basis:min(56%,44rem)}}
 `;
