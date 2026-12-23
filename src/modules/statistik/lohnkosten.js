@@ -63,7 +63,7 @@ import { sGet, sSet, DEMO, istTeamModus, istVerweigert, istGlobalDemo } from "..
 import { rechteGeladen, rechteAbonnieren, liveRollen, serverSagtNein } from "../../lib/rechteSpeicher.js";
 import { torWache, mitWache } from "../../lib/torwache.js"; import { tt } from "../../i18n.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
-import { sortiereRentabilitaet, periodenKey } from "./logic.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004 · ST-12 (41) : periodenKey, voir fin de fichier
+import { sortiereRentabilitaet, periodenKey } from "./logic.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js"; import { personalkostenSummeAn } from "./personalkostenSumme1223.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004 · ST-12 (41) : periodenKey, voir fin de fichier
 
 export const LOHNKOSTEN_KEY = "state:lohnkosten";
 export const LOHNKOSTEN_QK = ["lohnkosten"];
@@ -81,11 +81,12 @@ export function normLohnkosten(roh) {
     if (!chantiers || typeof chantiers !== "object") continue;
     const p = {};
     for (const [b, v] of Object.entries(chantiers)) {
-      if (b === "_ts") continue;
+      if (b === "_ts" || b === "_koepfe") continue;
       const n = Number(v);
       if (Number.isFinite(n)) p[clean(b)] = Math.round(n);
     }
     if (typeof chantiers._ts === "string") p._ts = chantiers._ts;
+    if (chantiers._koepfe && typeof chantiers._koepfe === "object" && !Array.isArray(chantiers._koepfe)) p._koepfe = Object.fromEntries(Object.entries(chantiers._koepfe).filter(([, n]) => Number.isInteger(n) && n >= 0));   // A5 23.12 : gelesen und beim nächsten Schreiben erhalten
     out[clean(periode)] = p;
   }
   return out;
@@ -153,12 +154,14 @@ export function agregatVon(zeilen, seaue = null) {
     if (!c) continue;
     out[SEAU + art] = (out[SEAU + art] || 0) + c;
   }
+  // A5 23.12 (planspiel:personalkosten_summe_1223, AUS : dieselbe Ablage wie gestern) : wie viele bezahlte Personen je Baustelle, nie wer. Zwei Zeilen derselben Baustelle : die größere Zahl, nie die Summe.
+  if (personalkostenSummeAn()) { const koepfe = {}; for (const z of zeilen || []) { const b = clean(z && z.baustelle); if (b && Number.isInteger(z.bezahltePersonen)) koepfe[b] = Math.max(koepfe[b] || 0, z.bezahltePersonen); } if (Object.keys(koepfe).length) out._koepfe = koepfe; }
   return out;
 }
 
 /** Deux agrégats disent-ils la même chose ? (le `_ts` ne compte pas) */
 export function gleich(a, b) {
-  const sec = (o) => Object.entries(o || {}).filter(([k]) => k !== "_ts")
+  const sec = (o) => Object.entries(o || {}).filter(([k]) => k !== "_ts").map(([k, v]) => [k, k === "_koepfe" ? JSON.stringify(Object.entries(v || {}).sort(([x], [y]) => x.localeCompare(y))) : v])
     .sort(([x], [y]) => x.localeCompare(y));
   const A = sec(a), B = sec(b);
   if (A.length !== B.length) return false;
@@ -193,9 +196,9 @@ const _lohnkostenRepositoryRoh = {
     try {
       await logEreignis({ domaene: "statistik", aktion: "lohnkosten_hinterlegt", ref: p,
         vorher: alt[p] ? "vorhanden" : null, nachher: "aktualisiert",
-        details: { periode: p, baustellen: Object.keys(agregat).length } });
+        details: { periode: p, baustellen: Object.keys(agregat).filter((k) => k !== "_koepfe").length } });
     } catch (e) { console.warn("[lohnkosten] Verlauf", e); }
-    return { geschrieben: true, periode: p, baustellen: Object.keys(agregat).length };
+    return { geschrieben: true, periode: p, baustellen: Object.keys(agregat).filter((k) => k !== "_koepfe").length };
   },
 };
 // 17.09.2026 — domaine `kosten` (Kosten-Zuordnung), celui de l'ecran qui

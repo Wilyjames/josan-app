@@ -5,24 +5,31 @@
 //       Fristen, Vertretung, Zuständigkeiten → planspiel.einstellen, déjà dit par le serveur (darf_regeln) ; Szenarien → planspiel.simulieren.
 //  Le serveur juge ; ici on évite seulement un bouton qu'il refuserait. Là où sa lecture porte sa propre marque, c'est elle qui compte.
 // ============================================================
-import { schalterAn } from "./schalterKarte.js";   // le lecteur pur, posé par backendFlag.js : les règles (eskalationKette, rejeuReglage …) restent sans réseau ni écran
-import { hatRecht } from "./rechte.js";
+// Imports légers seulement (les morceaux du Planspiel l'embarquent) : hatRecht vient de la porte où lib/rechte.js le dépose.
+import { schalterAn } from "./schalterKarte.js";
+import { appTorTeil } from "../modules/v2/kern/appTor.js";
+import { liveRollen, ROLLE_ZU_DROLE } from "./rechteSpeicher.js";
 import { kontoProfile } from "./lohnKontoProfile.js";
 import { verlaufAkteur } from "./akteurKarte.js";
+import { PLANSPIEL_RECHTE_SCHALTER, NUR_ANSEHEN } from "./planspielRechtRein1223.js";
 
-export const PLANSPIEL_RECHTE_SCHALTER = "planspiel:rechte_1223";
-export const NUR_ANSEHEN = "Nur ansehen. Freigeben kann der Administrator.";
+export { PLANSPIEL_RECHTE_SCHALTER, NUR_ANSEHEN };
+const BUERO = Object.freeze(Object.values(ROLLE_ZU_DROLE).filter((p) => p !== "mitarbeiter"));
 const SIMULIEREN = Object.freeze(["master", "chefin", "einsatzleiter"]);
 
 export function planspielRechteAn() { try { return schalterAn(PLANSPIEL_RECHTE_SCHALTER) === true; } catch { return false; } }
 
 /** Les profils du compte, comme le serveur les compte ; hors session : le profil de l'onglet (hatRecht). */
 function meine() { try { const a = verlaufAkteur(); return a && a.drole ? kontoProfile(a.drole) : undefined; } catch { return undefined; } }
-const recht = (name, standard) => { try { return hatRecht(name, meine(), standard) === true; } catch { return false; } };
+/** lib/rechte.js pas chargé (scène, banc léger) : la même table, pour les profils du compte ; personne de connu = fermé. */
+const ohneTor = (name, profile, standard) => (profile || []).some((p) => (liveRollen(name) || standard).includes(p));
+const recht = (name, standard) => { try { const f = appTorTeil("hatRecht") || ohneTor; return f(name, meine(), standard) === true; } catch { return false; } };
 
 export const tiefRecht = () => recht("planspiel.tief", ["master"]);
 /** Soll, Abläufe, moteurs. `gestern` : ce que l'écran croyait hier. */
 export const tiefDarf = (gestern) => (planspielRechteAn() ? tiefRecht() : gestern);
+/** Lire toute la page du Planspiel : le bureau entier ; ce que la base ne donne pas reste « nicht gelesen ». */
+export const lesenDarf = (gestern) => (planspielRechteAn() ? recht("planspiel.lesen", BUERO) : gestern);
 /** Reprendre ou garder un Szenario. */
 export const simulierenDarf = (gestern) => (planspielRechteAn() ? recht("planspiel.lesen", SIMULIEREN) && recht("planspiel.simulieren", SIMULIEREN) : gestern);
 /** Le texte d'un refus ou d'une lecture seule : hier, ou la phrase commune. */

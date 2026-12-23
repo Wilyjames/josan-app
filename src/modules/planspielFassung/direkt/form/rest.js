@@ -17,7 +17,7 @@ const txt = (a) => (a || []).map((q) => s(typeof q === 'string' ? q : q.text)), 
 const liste = (leerIst = 0) => { const l = [], M = new Map(); return { l, i: (v) => { if (leerIst && !v) return -1; let i = M.get(v); if (i == null) { i = l.length; l.push(v); M.set(v, i) } return i } } }
 
 /** Namen und Kennungen → Index: Baustelle, Person, Ding (`KENN`: Kennung → [[Haus, Raum, Ding] …]). */
-function finder(D1, mitarbeiter) {
+export function finder(D1, mitarbeiter) {
   const bsN = new Map(), maN = new Map(), maId = new Map(); D1.bs.forEach((b, i) => bsN.set(b.n.toLowerCase(), i)); D1.ma.forEach((m, i) => maN.set(m.n.toLowerCase(), i)); mitarbeiter.forEach((m, i) => maId.set(m.id, i))
   const lang = [...bsN.entries()].filter(([n]) => n).sort((x, y) => y[0].length - x[0].length)
   return { bsI: (n) => n == null ? -1 : bsN.get(s(n).toLowerCase()) ?? -1, maI: (n, id) => id && maId.has(id) ? maId.get(id) : n ? maN.get(s(n).toLowerCase()) ?? -1 : -1, bsIm: (t) => { const u = t.toLowerCase(), x = lang.find(([n]) => u.includes(n)); return x ? x[1] : -1 } }
@@ -127,7 +127,7 @@ function ablaeufe(S) {
   return { z: S.zahlen, be: Object.entries(S.bereiche).map(([k, v]) => [k, s(typeof v === 'string' ? v : v.name)]), k: S.katalog.map((q) => [s(q.n), q.b, q.s.map(([a, p, m]) => (ROLLE[m] ? [s(a), ROLLE[p] || 'zw', ROLLE[m]] : [s(a), ROLLE[p] || 'zw'])), q.f || [], q.st ?? null, q.dk ?? null, q.l ? 1 : 0]), m: S.modelle.map((q) => [s(q.name), s((q.platz || {}).zeile), (q.platz || {}).bahnhof || (q.platz || {}).bruecke || '', q.schritte.map((y) => [s(y.titel), ort(y.ort, -1), s(y.frist), s(y.endet), s(y.stufeText)])]), l: S.laufend.map((q) => [s(q.name), platz.get(q.id) ?? -1, q.schritt, q.von, s(q.seit), (q.motive || []).map(s), s((q.traeger || {}).text), q.schritte.map((y) => [s(y.titel), ort(y.ort, -1), s(y.stand), s(y.frist)])]), f: S.folgen.map((q) => [q[0], q[1], s(q[2])]) }
 }
 function einstellen(S) {
-  const g = {}; for (const [h, x] of Object.entries(S.gebaeude)) g[h] = { m: x.moeglich ?? null, h: s(x.hinweis), l: x.einstellungen.map((q) => [s(q.name), s(q.satz), s(q.gruppe), q.form, q.wert, s(q.text), s(q.einheit), q.min, q.max, q.schritt, (q.optionen || []).map((y) => [y.wert, s(y.text), y.gesperrt ? 1 : 0]), s(q.herkunft), s(q.seit), q.empfohlen ?? null, q.darf ? 1 : 0, s(q.warumNicht), (q.wirkung || []).map((y) => [y.wert, s(y.text), s(y.satz), (y.saetze || []).map(s), y.stunden ? y.stunden.differenz : null]), s(q.wirkungHinweis)]) }
+  const g = {}; for (const [h, x] of Object.entries(S.gebaeude)) g[h] = { m: x.moeglich ?? null, h: s(x.hinweis), l: x.einstellungen.map((q) => [s(q.name), s(q.satz), s(q.gruppe), q.form, q.wert, s(q.text), s(q.einheit), q.min, q.max, q.schritt, (q.optionen || []).map((y) => [y.wert, s(y.text), y.gesperrt ? 1 : 0]), s(q.herkunft), s(q.seit), q.empfohlen ?? null, q.darf ? 1 : 0, s(q.warumNicht), (q.wirkung || []).map((y) => [y.wert, s(y.text), s(y.satz), (y.saetze || []).map(s), y.stunden ? y.stunden.differenz : null]), s(q.wirkungHinweis), q.id || '']) }   // 18 : la clé du réglage ; la page la rend telle quelle à l'app (einst-app.js), sans chercher par le nom
   return { z: S.zahlen, st: S.stufen, g, ...(S.offen ? { o: 1 } : {}) }
 }
 

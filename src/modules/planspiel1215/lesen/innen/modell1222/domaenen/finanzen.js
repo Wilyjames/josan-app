@@ -48,6 +48,8 @@ export function rechnungObjekt(k, r) {
 }
 
 /** Une Baustelle au résultat lu (l'écran « Rentabilität », sa période : l'année en cours ; un projet, lui, compte toutes ses années : la période est écrite à côté de chaque montant). Null si elle n'a ni défaut ni facture manquante. */
+/** A5 23.12 : la somme du travail est là, mais elle ne porte que sur une ou deux personnes : le serveur ne la donne pas. */
+const kostenWort = (x) => (!x.kostenFehlen ? null : x.nichtEinzeln ? "Personalkosten: nicht einzeln gezeigt" : KOSTEN_FEHLEN);
 export function ergebnisObjekt(k, e, { stufe = null, alle = false } = {}) {
   // l'écran « Rentabilität » : « ohne erfassten Erlös — kein Defizit, sondern eine fehlende Rechnung »
   const minus = !e.erloesFehlt && (e.urteil === "defizit" || e.urteil === "defizit_vermutet");
@@ -60,13 +62,13 @@ export function ergebnisObjekt(k, e, { stufe = null, alle = false } = {}) {
   return objekt({
     id: `ergebnis:${bid ? bid.slice(10) : txt(e.baustelle)}`, art: "baustelle", name: txt(e.baustelle), stufe: s,
     zustand: minus && e.urteil === "defizit" ? "blockiert" : minus || e.erloesFehlt || e.kostenFehlen ? "offen" : e.urteil === "kein_defizit" ? "ok" : "ohne",
-    grund: minus ? [`${e.urteil === "defizit" ? "Defizit bestätigt" : "Defizit vermutet"}${euro(e.gewinn) ? `: ${euro(e.gewinn)}${jahr ? ` (${jahr})` : ""}` : ""}`, e.erloesFehlt && "Rechnung fehlt noch", e.kostenFehlen && KOSTEN_FEHLEN, ...nochOffen]
-      : e.erloesFehlt ? ["Leistung erbracht, noch keine Rechnung", euro(e.kosten) && `Kosten bisher ${euro(e.kosten)}`, e.kostenFehlen && KOSTEN_FEHLEN] : e.kostenFehlen ? KOSTEN_FEHLEN : e.urteil === "kein_defizit" ? "Kein Defizit" : "Ergebnis unbekannt",
+    grund: minus ? [`${e.urteil === "defizit" ? "Defizit bestätigt" : "Defizit vermutet"}${euro(e.gewinn) ? `: ${euro(e.gewinn)}${jahr ? ` (${jahr})` : ""}` : ""}`, e.erloesFehlt && "Rechnung fehlt noch", kostenWort(e), ...nochOffen]
+      : e.erloesFehlt ? ["Leistung erbracht, noch keine Rechnung", euro(e.kosten) && `Kosten bisher ${euro(e.kosten)}`, kostenWort(e)] : e.kostenFehlen ? kostenWort(e) : e.urteil === "kein_defizit" ? "Kein Defizit" : "Ergebnis unbekannt",
     verantwortlich: e.erloesFehlt ? "Statistik und Rechnung" : minus ? "Geschäftsführung" : null, links: [bid],
     bedingungen: [bedingung("erloes", "Rechnung vorhanden", e.erloesFehlt == null ? null : !e.erloesFehlt), bedingung("kosten", "Kosten vollständig", e.kostenFehlen == null ? null : e.kostenFehlen ? false : ohneOrt ? null : true),
       bedingung("ergebnis", "Ergebnis nicht im Minus", e.erloesFehlt ? null : e.urteil === "kein_defizit" ? true : e.urteil === "defizit" ? "blockiert" : minus ? false : null)],
     fuenf: { geplant: euro(e.erloes) ? `Erlös ${euro(e.erloes)}` : null, getan: euro(e.kosten) ? `Kosten ${euro(e.kosten)}` : null, beweise: zeitraum ? `Rentabilität je Baustelle, ${zeitraum}` : "Rentabilität je Baustelle",
-      fehlt: [e.erloesFehlt && "Rechnung", e.kostenFehlen && "vollständige Kosten", minus && "Entscheidung zum Defizit"].filter(Boolean) },
+      fehlt: [e.erloesFehlt && "Rechnung", e.kostenFehlen && !e.nichtEinzeln && "vollständige Kosten", minus && "Entscheidung zum Defizit"].filter(Boolean) },
     gesten: [e.erloesFehlt && k.geste("rechnung", "Leistung abrechnen", "ln", { bereich: "ln" }), minus && k.geste("defizit", "Defizit ansehen und entscheiden", "defizit"), (minus || e.kostenFehlen) && k.geste("ergebnis", "Kosten der Baustelle öffnen", "rentab")],
   });
 }
@@ -82,7 +84,7 @@ export function wirtschaftObjekt(k, p) {
   return objekt({
     id: `projekt:${txt(p.id)}`, art: "projekt", name: txt(p.titel) || "Projekt", stufe: minus ? "defizit" : "vertrag", zustand,
     grund: [minus && [p.urteil === "defizit" ? "Defizit bestätigt" : "Defizit vermutet", e(p.gewinn) && `${e(p.gewinn)}${p.jahr ? ` (${p.jahr})` : ""}`].filter(Boolean).join(": "), v.quote != null ? `${prozent(v.quote)} des Vertrags verbraucht` : ohneWert ? "Kein Vertragswert eingetragen" : v.stufe === "ohne_preis" ? "Für die geleisteten Stunden fehlt ein Preis" : "Verbrauch nicht gelesen",
-      vor && `voraussichtlich ${stundenText(v.prognose)} statt ${stundenText(v.stundenSoll)}`, ueber && (n ? "Nachtrag läuft" : "kein Nachtrag gestellt"), p.geteilt && "Baustelle gehört zu mehreren Projekten, Kosten nicht zuzuordnen", p.erloesFehlt && "Rechnung fehlt noch", p.kostenFehlen && KOSTEN_FEHLEN],
+      vor && `voraussichtlich ${stundenText(v.prognose)} statt ${stundenText(v.stundenSoll)}`, ueber && (n ? "Nachtrag läuft" : "kein Nachtrag gestellt"), p.geteilt && "Baustelle gehört zu mehreren Projekten, Kosten nicht zuzuordnen", p.erloesFehlt && "Rechnung fehlt noch", kostenWort(p)],
     verantwortlich: zustand === "ok" ? null : minus ? "Geschäftsführung" : "Projektleitung", frist: isoTag(p.bis) || null, stunden: typeof v.stundenIst === "number" ? v.stundenIst : null, links: liste(p.baustellen).map((b) => k.bau(b)),
     bedingungen: [bedingung("vertrag", "Vertragswert eingetragen", v.gesamt == null ? null : v.gesamt > 0), bedingung("rahmen", "Verbrauch im Vertrag", v.quote == null ? null : ueber ? (n ? false : "blockiert") : true), bedingung("tempo", "Voraussichtliche Stunden im Rahmen", v.prognose == null ? null : !(v.prognose > v.stundenSoll)),
       bedingung("stunden", "Stunden im geplanten Rahmen", v.stundenSoll > 0 && v.stundenIst != null ? v.stundenIst <= v.stundenSoll : null), bedingung("rechnung", "Rechnung vorhanden", p.gebucht ? !p.erloesFehlt : null), bedingung("kosten", "Kosten vollständig", p.gebucht ? !p.kostenFehlen && !p.geteilt : null),
@@ -90,7 +92,7 @@ export function wirtschaftObjekt(k, p) {
     fuenf: { geplant: [e(v.lv) && `Leistungsverzeichnis ${e(v.lv)}`, v.gesamt > 0 && e(v.gesamt) && `Vertrag ${e(v.gesamt)}`, v.stundenSoll > 0 && `${stundenText(v.stundenSoll)} geplant`],
       getan: [e(v.verbraucht) && `Verbraucht ${e(v.verbraucht)}`, typeof v.stundenIst === "number" && `${stundenText(v.stundenIst)} geleistet`, e(p.kosten) && `Kosten ${e(p.kosten)}${p.jahr ? ` (${p.jahr})` : ""}`, e(p.erloes) && `Erlös ${e(p.erloes)}${p.jahr ? ` (${p.jahr})` : ""}`],
       beweise: p.gebucht ? ["Wochenplan, Rechnungen und Kosten", p.jahr].filter(Boolean).join(" ") : typeof v.stundenIst === "number" ? "Wochenplan" : null,
-      fehlt: [ueber && !n && "Nachtrag", n > 0 && (e(nt.betrag) ? `Genehmigung ${n === 1 ? "des Nachtrags" : "der Nachträge"}: der Vertrag wächst dann um ${e(nt.betrag)}` : `Genehmigung ${n === 1 ? "des Nachtrags" : "der Nachträge"}`), ohneWert && "Vertragswert", p.erloesFehlt && "Rechnung", p.kostenFehlen && "vollständige Kosten"].filter(Boolean) },
+      fehlt: [ueber && !n && "Nachtrag", n > 0 && (e(nt.betrag) ? `Genehmigung ${n === 1 ? "des Nachtrags" : "der Nachträge"}: der Vertrag wächst dann um ${e(nt.betrag)}` : `Genehmigung ${n === 1 ? "des Nachtrags" : "der Nachträge"}`), ohneWert && "Vertragswert", p.erloesFehlt && "Rechnung", p.kostenFehlen && !p.nichtEinzeln && "vollständige Kosten"].filter(Boolean) },
     gesten: [minus && k.geste("defizit", "Defizit ansehen und entscheiden", "defizit"), ueber && !n && k.geste("nachtrag", "Nachtrag erfassen", "projekte", { bereich: "nachtrag" }), n > 0 && k.geste("entscheiden", "Nachtrag entscheiden", "projekte", { bereich: "nachtrag_entscheiden" }),
       p.erloesFehlt && k.geste("rechnung", "Leistung abrechnen", "ln", { bereich: "ln" }), zustand !== "ok" && k.geste("projekt", "Projekt öffnen", "projekte")],
   });

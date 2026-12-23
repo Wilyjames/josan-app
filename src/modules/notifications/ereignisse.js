@@ -2002,7 +2002,7 @@ export function entscheidungVertagtNotif(besitzer, { id, text = null, bis = null
     typ: "entscheidung_vertagt",
     prioritaet: "wichtig",
     titel: "Entscheidung vertagt — sie bleibt offen",
-    text: `„${entscheidungText(text)}“ kommt am ${datum || "—"} zurück`
+    text: `„${entscheidungText(text)}“ kommt am ${tagDe(datum) || datum || "—"} zurück`
       + (hand ? ` — vertagt von ${hand}` : "")
       + (motiv ? `: ${motiv}` : "."),
     ziel: { view: clean(view) || "koord" },

@@ -29,8 +29,8 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
   ]),
   "src/legacy/App.jsx": Object.freeze([
     // C2-EINSTELLEN W8 (standardwerte:rechnen_1223, AUS : aucun champ *Standard, budgetStandard rend 0) : un prix, un minimum ou un budget absent prend le Standardwert, marqué.
-    ["<td className=\"r mono\">{a.mindest??(a.mindestStandard?`${a.mindestStandard} (Standardwert)`:\"–\")}</td>", "<td className=\"r mono\">{a.mindest??\"–\"}</td>"],
-    ["<td className=\"r mono\">{a.preis?euro(a.preis):a.preisStandard?`${euro(a.preisStandard)} (Standardwert)`:\"–\"}</td>", "<td className=\"r mono\">{a.preis?euro(a.preis):\"–\"}</td>"],
+    ["{a.mindest??(a.mindestStandard?`${a.mindestStandard} (Standardwert)`:\"–\")}</td>", "{a.mindest??\"–\"}</td>"],
+    ["{a.preis?euro(a.preis):a.preisStandard?`${euro(a.preisStandard)} (Standardwert)`:\"–\"}</td>", "{a.preis?euro(a.preis):\"–\"}</td>"],
     ["  const budgetStd=+sd.fuelBudget?0:budgetStandard(monthSum,selM),budget=+sd.fuelBudget||budgetStd;", "  const budget=+sd.fuelBudget||0;"],
     ["l={budget?`Budget ${euro(budget)}${budgetStd?\" (Standardwert)\":\"\"}`:\"Budget (Parameter)\"}", "l={budget?`Budget ${euro(budget)}`:\"Budget (Parameter)\"}"],
     ["t+=`\\n${tt(\"Budget\")}${budgetStd?` (${tt(\"Standardwert\")})`:\"\"} ${euro(budget)}:", "t+=`\\n${tt(\"Budget\")} ${euro(budget)}:"],
@@ -264,6 +264,10 @@ export const A1_APP = Object.freeze([
   Object.freeze(["if(add.length){erstNachAntwort(setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add)),toast,ft3()?`${tt(\"Nachricht gesendet\")}: ${sakName||add.length+\" \"+tt(\"Teammitglieder\")}`:`Nachricht an ${sakName||add.length+\" Teammitglieder\"} gesendet`);}", "if(add.length){setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));toast(ft3()?`${tt(\"Nachricht gesendet\")}: ${sakName||add.length+\" \"+tt(\"Teammitglieder\")}`:`Nachricht an ${sakName||add.length+\" Teammitglieder\"} gesendet`);}"]),
   Object.freeze(["    const lauf=setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt(\"Kein Mitarbeiter gefunden\"),\"warn\");else erstNachAntwort(lauf,toast,ft3()?`${add.length} ${tt(\"Erinnerung(en) gesendet\")}`:`${add.length} Erinnerung(en) gesendet`);};", "    setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt(\"Kein Mitarbeiter gefunden\"),\"warn\");else toast(ft3()?`${add.length} ${tt(\"Erinnerung(en) gesendet\")}`:`${add.length} Erinnerung(en) gesendet`);};"]),
   Object.freeze([" import { erstNachAntwort } from \"../modules/ln/erstNachAntwort.js\";", ""]),
+  Object.freeze([" import { baustelleKarteAn } from \"../modules/einsatzsteuerung/baustelleSchalter1223.js\";", ""]),
+  Object.freeze(["{openBi===bi&&baustelleKarteAn()&&<BaustelleKarte week={week} bi={bi} data={data} drole={drole} statusMap={best.statusMap} statusLaedt={best.laedt} nichtGesendet={mae&&vw.urlaubFreigabenStand!==\"laedt\"?nichtGesendet:null} ausser={planAusser} waState={waState} lnState={lnState} rechnreg={rechnreg} oeffneZiel={oeffneZiel} tagZeigen={()=>setKastenTag(null)} zusatzOeffnen={(d)=>setZDetail({bi,d})} toast={toast}/>}", ""]),
+  Object.freeze(["data-tag-i={d} className=\"k2-day\"", "className=\"k2-day\""]),
+  Object.freeze(["const BaustelleKarte=faul(()=>import(\"../modules/einsatzsteuerung/components/BaustelleKarte.jsx\"));", ""]),
   Object.freeze(["warnGruende, warnTitel, warnWort, lueckenWort, confTitel } from \"../modules/einsatzsteuerung/karteGruende1223.js\"; import { ", ""]),
   Object.freeze(["import { useVorausNachholen } from \"../modules/zwillingRegler/q2/vorausNachholen1223.js\"; import { prognoseArt } from \"../modules/zwillingRegler/q2/bandPrognose.js\"; ", ""]),
   Object.freeze(["nachGsmrAbgleich, kastenForm as form } from \"../modules/rueckgaengig/gsmrGleich.js\"; import { useBogenEscape } from \"../modules/einsatzsteuerung/bogenEscape1223.js\"; import { ", ""]),
@@ -372,12 +376,6 @@ export const Z4_HEUTE_APP = Object.freeze([
 const Z4_HEUTE_ERST = Object.freeze([Object.freeze(["zeilen:nextShifts(data,name,new Date(new Date().setHours(0,0,0,0))).slice(0,15)", "zeilen:nextShifts(data,name).slice(0,15)"])]);
 // Z5 (23.12, c4/ma-geht-1223) : la bande des Schichten d'une personne partie (stammdaten:austritt_schichten_1223, AUS : null) ; bancs austritt-plan-1223.
 export const Z5_AUS_APP = Object.freeze([
-  Object.freeze(["heuteQuellen={{antraege,data,me,", "heuteQuellen={{data,me,"]),   // Z5 (23.12) : Heute relit une absence confirmée tout de suite
-  // Z5 (23.12, antraege:ersatz_oben_1223, AUS : rien) : la bande en haut des Anträge et le but « Ersatzkette »
-  Object.freeze([",{ErsatzOben} from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", " from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";"]),
-  Object.freeze(["weekTag:z.weekTag||null,ersatz:z.ersatz||null,t:Date.now()", "weekTag:z.weekTag||null,t:Date.now()"]),
-  Object.freeze(["week&&week.blocks[planZiel.bi]){openKasten(planZiel.bi);const ez=planZiel.ersatz;if(ez&&!nurLesen&&week.tag===planZiel.weekTag&&(week.blocks[planZiel.bi].pers||[])[ez.pi])setErsatzKette({bi:planZiel.bi,pi:ez.pi,d:ez.d});}", "week&&week.blocks[planZiel.bi])openKasten(planZiel.bi);"]),
-  Object.freeze(["<ErsatzOben antraege={antraege.filter(sees)} einsaetze={gemerkt(data,\"antraege.ersatz\",(d=data)=>allEinsaetze(d))} wochen={data&&data.weeks} oeffneZiel={oeffneZiel}/>", ""]),
   Object.freeze(["conf2=null,zeitbefunde=null,setWi,", "conf2=null,zeitbefunde=null,"]),
   Object.freeze([" import AustrittPlanBand from \"../modules/stammdaten/AustrittPlanBand.jsx\";", ""]),
   Object.freeze(["{!nurLesen&&<AustrittPlanBand sd={data&&data.stammdaten} weeks={data&&data.weeks} updateWeek={updateWeek} toast={toast} onErsatz={(s)=>{const i=data.weeks.findIndex(w=>w&&w.tag===s.weekTag);if(i<0)return;setWi(i);setErsatzKette({bi:s.block,pi:s.pi,d:s.tag});}}/>}", ""]),
@@ -598,6 +596,27 @@ export const Z5_NEUER_MA = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
     // Z5 (23.12, ketten:ersatz_plan_senden_1223, AUS : rien) : de quoi envoyer son plan au remplaçant
     Object.freeze([" senden={nurLesen?null:{wi,hinweise,stammdaten:data.stammdaten,wochen:data.weeks,setMsgs,setWaState,waState,statusMap:best.statusMap,...(mae?{freigabenStand:vw.urlaubFreigabenStand}:{})}}", ""]),
+    // Z5 (23.12, planung:absage_im_plan_1223, AUS : rien) : la case et la question du Wochenplan lisent « Kann nicht »
+    Object.freeze(["bestVon={(bi,d,pi)=>abgesagt.zelle(bi,d,pi)?\"rot\":best.farbeVonId(", "bestVon={(bi,d,pi)=>best.farbeVonId("]),
+    Object.freeze(["ngVon={mae||abgesagt.gibt?(bi,d,pi)=>abgesagt.zelle(bi,d,pi)||mae&&nichtGesendet.get(", "ngVon={mae?(bi,d,pi)=>nichtGesendet.get("]),
+    Object.freeze(["const bstFarbe=abgesagt.zelle(bi,d,pi)?\"rot\":best.farbeVonId(", "const bstFarbe=best.farbeVonId("]),
+    Object.freeze(["bestaetigt:!abgesagt.zelle(bi,d,pi)&&best.farbeVonId(", "bestaetigt:best.farbeVonId("]),
+    Object.freeze(["setQualis,msgs=null,setMsgs,setWaState,waState,", "setQualis,setMsgs,setWaState,waState,"]),
+    Object.freeze(["const abgesagt=useMemo(()=>absagePruefer({msgs,week,statusMap:best.statusMap,maIdVon:(n)=>(maByName(data.stammdaten,n)||{}).id}),[msgs,week,best.statusMap,data.stammdaten]);", ""]),
+    Object.freeze(["entfallen,frage,tt,weiter,abgesagt});const schutzMengeP", "entfallen,frage,tt,weiter});const schutzMengeP"]),
+    Object.freeze(["ziele,frage,tt,weiter,abgesagt});const schutzZusatzP", "ziele,frage,tt,weiter});const schutzZusatzP"]),
+    Object.freeze(["week,ziele,tt,vor,abgesagt});", "week,ziele,tt,vor});"]),
+    Object.freeze(["x.st===\"bestaetigt\"&&!abgesagt({name:clean(altName),maId:altMaId},bi,d,pi))||null:null;", "x.st===\"bestaetigt\")||null:null;"]),
+    Object.freeze(["<KannNichtMarke absage={abgesagt({name:nmC,maId:effektiveZelle(pd).maId},bi,d,pi)}/>", ""]),
+    Object.freeze([" import KannNichtMarke from \"../modules/bestaetigung/components/KannNichtMarke1223.jsx\"; import { absagePruefer } from \"../lib/planung/absageImPlan1223.js\";", ""]),
+    // Z5 (23.12, ketten:ersatz_plan_senden_1223, AUS : rien) : de quoi envoyer son plan au remplaçant
+    // Z5 (23.12, antraege:ersatz_oben_1223, AUS : rien) : la bande en haut des Anträge et le but « Ersatzkette »
+    Object.freeze([",{ErsatzOben} from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", " from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";"]),
+    Object.freeze(["weekTag:z.weekTag||null,ersatz:z.ersatz||null,t:Date.now()", "weekTag:z.weekTag||null,t:Date.now()"]),
+    Object.freeze(["week&&week.blocks[planZiel.bi]){openKasten(planZiel.bi);const ez=planZiel.ersatz;if(ez&&!nurLesen&&week.tag===planZiel.weekTag&&(week.blocks[planZiel.bi].pers||[])[ez.pi])setErsatzKette({bi:planZiel.bi,pi:ez.pi,d:ez.d});}", "week&&week.blocks[planZiel.bi])openKasten(planZiel.bi);"]),
+    Object.freeze(["<ErsatzOben antraege={antraege.filter(sees)} einsaetze={gemerkt(data,\"antraege.ersatz\",(d=data)=>allEinsaetze(d))} wochen={data&&data.weeks} oeffneZiel={oeffneZiel}/>", ""]),
+    Object.freeze(["mappe:maMappe,onDokument:setMaDokId,ist,antraege,", "mappe:maMappe,onDokument:setMaDokId,ist,"]),   // Z5 (23.12) : Heute relit une absence confirmée tout de suite
+    Object.freeze(["heuteQuellen={{antraege,data,me,", "heuteQuellen={{data,me,"]),   // Z5 (23.12) : sa première écriture (e9c12c3fde2), pour lire chaque commit à part
     Object.freeze(["mappe:maMappe,onDokument:setMaDokId,ist,", "mappe:maMappe,onDokument:setMaDokId,"]),
     Object.freeze(["<button data-anker=\"mitarbeiter-erstlogin\" className=\"fl-cta\" onClick={()=>{const roh=String(nfTel||\"\").trim(),nt=normTel(nfTel);if(roh&&(nt.length<6||nt.length>15))return toast(tt(\"Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567\"),\"warn\");/* Z5 23.12 : un numéro illisible se dit et reste dans le champ ; il partait vide, sous « Profil eingerichtet ✓ » */save();}}>", "<button data-anker=\"mitarbeiter-erstlogin\" className=\"fl-cta\" onClick={save}>"]),
     Object.freeze(["  return(<div className=\"modal-bg fl-bg\"><style>{\".wtoast{display:none}\"}</style><div className=\"fl-card\">", "  return(<div className=\"modal-bg fl-bg\"><div className=\"fl-card\">"]),

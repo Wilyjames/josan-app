@@ -580,6 +580,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "bautagebuch/BautagebuchKnopf",      // T48 · 12.11.2026 : `if (!ein || nurLesen || !schicht || !schicht.binSakra) return null` — AUS, ou pas le Sakra de cette Schicht : pas de bouton
       "bautagebuch/BautagebuchHeute",      // A2 · 23.12.2026 : `if (!q || !q.data …) return null` — sans données, clé AUS ou pas le Sakra du jour : rien ; peint dans bautagebuch/__tests__/a2-terrain-1223-heute-knopf
       "bestaetigung/GanzeWocheLeiste",     // `if (!sammel && !neu) return null`
+      "bestaetigung/KannNichtMarke1223",    // 23.12.2026 : `if (!absage) return null` — sans « Kann nicht » reçu (ou clé planung:absage_im_plan_1223 AUS) : rien
       // 24.10.2026 · TRAIN 9 rueckzug-sagt-sich-dem-ma — le bandeau « Deine
       // Bestätigung wurde zurückgestellt » : sans statut pendeln motivé
       // (`rueckzugGrund` rend null), rien à dire. Il PEINT dès que la
@@ -718,6 +719,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // 08.10.2026 · lot G (FG §20) — l'indicateur d'une Schicht sans plan de
       // covoiturage se tait (`KEIN_PLAN`) : un « 0 voiture » affirmerait un
       // plan qui n'existe pas. Il peint dès qu'une Schicht a son plan.
+  "fahrgemeinschaft/FahrerImPlan1223",   // Z5 23.12 : enveloppe du nom du conducteur ; sans contenu passé, rien
       "fahrgemeinschaft/FgSchichtIndikator", "dispoteam/DispoTeamKopf", "dispoteam/DispoTeamLeiste", // Dispo-Team (03.11.2026) : `if (!email) return null` (DispoTeamKopf.jsx l.37, DispoTeamLeiste.jsx l.23) — ohne angemeldete Dispo-Person kein Team, und die Leiste nur auf einem Schirm der Kommunikation-Zentrale ; ein leerer Stapel hiesse « niemand da ». Beide MALEN genährt (modules/dispoteam/__tests__/dispoteam-schirme-gerendert). Auf die Zeile einer Nachbarin gesetzt : keine zitierte Zeile rückt.
       // 08.10.2026 · lot 522 : la sentinelle du refus de `notify` rend null
       // par dessein ; sa voix est un toast, posé quand `notifyForm.js` émet le
