@@ -40,7 +40,7 @@
 import { useInsertionEffect, useState } from "react"; import { zieleStilEinsetzen } from "../zieleStil.js";   // 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien)
 import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js"; import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";
 import StartIcon from "./StartIcon.jsx";
-import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
+import { werEntscheidet } from "../../../lib/nurSehen.js"; import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
 import Kompass from "../../../components/Kompass.jsx";
 import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js";
 import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
@@ -460,7 +460,7 @@ export default function Lage({
                   <span className={"sx-tun-ic sx-ton-" + ton}><i className="sx-dot" aria-hidden="true" /></span>
                   <span className="sx-tun-text">
                     <b className="sx-tun-verb">{tt(g.text)}</b>
-                    {namen ? <span className="sx-tun-sub"><span>{namen}{g.zahl > 1 ? ` · +${g.zahl - 1}` : ""}</span></span> : null}
+                    {namen ? <span className="sx-tun-sub"><span>{namen}{g.zahl > 1 ? ` · +${g.zahl - 1}` : ""}</span></span> : null}{e.nurSehen ? <span className="sx-tun-sub"><span>{werEntscheidet(e, tt).slice(3)}</span></span> : null}
                   </span>
                   <b className="sx-tun-n start-kachel-n">{g.zahl}</b>
                   <StartIcon name="rechts" className="sx-chevron" groesse={18} />
