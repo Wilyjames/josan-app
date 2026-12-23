@@ -81,3 +81,16 @@ Corrections : `c4/rouges-5-1223` @ 16f7368c0a5, posée sur h99-konto (8cfcc14bd5
 | `chiffres-ressourcen-1215-chromium`, `ziele-porte-1219-chromium`, `team-ecran-1219-chromium` (2), `terrain-1218-chromium` | la machine chargée pendant la série | verts rejoués seuls |
 
 Les trois « corrigé dans… » et `t40` : vus verts en réunissant app-gardes, bancs-rouges, rouges-1 et ma branche dans un arbre d'essai, jamais poussé. Pas joué : la part 5/6 entière sur la nouvelle tête.
+
+## MA-TELEFON, part 2/6 sur 425c6f4b61d : `c4/rouges-2-1223` @ 6f2093f7352 (réunie avec h98-konto 4494228e4d4)
+1857 fichiers joués, 18 273 verts, 27 rouges dans 16 fichiers. Après : tout vert, sauf `garde-p015` (la machine, verte avec son lanceur).
+
+| Banc | Cause | État |
+|---|---|---|
+| `hf-beleg/stellvertretend-dialog-1214-chromium` (2) | **défaut de l'app** : dans « Beleg stellvertretend hochladen », les dates étaient 4 px plus bas que le montant, le Liter seul dessous (règle `.datum-feld` des fenêtres, menues.js) | corrigé dans BelegStellvertretend.jsx : deux champs par ligne |
+| `n2-faden` (1) | garde : la ligne « Du vertrittst heute … » entre la barre et le fil | nommée |
+| `einmal-1219` (1) | garde : `lib/lohnKontoProfile.js` arrive par roles.js ; droits seulement, aucun montant | exception par adresse exacte |
+| `ma-optionen-1219` (1) | garde : six commits d'App.jsx pas nommés, MaHeute.jsx intact | nommés |
+| `leser-anker-poser` (1) | artefact pas régénéré ; bouge à chaque réunion | régénéré, **à refaire après la dernière réunion** |
+| `chiffres-lage-1215` (4), `zahlen-1215` (6), `netz-t11-1204-aus`, `profil-verteilung-1207-aus` (2), `zwilling-katalog-1204-aus`, `hint-err-warn-paie` (2), `leitstand-ergaenzungen-1218`, `rueckkehr-1219`, `krise-selbst-1217`, `agenten-szenario-doppelrolle` | déjà réglés dans la tête 4494228e4d4 | leur version gardée |
+| `parcours-015-1111/garde-p015` (1) | la machine, pas l'app : vert sous `scripts/profils-1111/lanceur-sur.sh` | rien à corriger |
