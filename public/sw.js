@@ -69,7 +69,7 @@ async function alteSeitenWeg() {
     const kern = new Set(KERN.map((u) => new URL(u, self.location.origin).href));
     const weg = eintraege.filter((r) => {
       const u = new URL(r.url);
-      return !kern.has(u.origin + u.pathname) && !/\.[a-z0-9]{2,5}$/i.test(u.pathname);
+      return !kern.has(u.origin + u.pathname) && (!/\.[a-z0-9]{2,5}$/i.test(u.pathname) || u.pathname.startsWith("/planspiel-fassung/"));   // 23.12.2026 PLANSPIEL-FASSUNG : les fichiers de cette page portent l'empreinte de LEUR version ; MAX_ASSETS ne compte que /assets/, ils s'entasseraient à chaque version
     });
     await Promise.all(weg.map((r) => c.delete(r)));
     return weg.length;
@@ -296,7 +296,12 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
 // « Impressum » et « App installieren » (liens du pied de l'écran de connexion, même onglet) sont des fichiers
 // HTML à eux : copiés là, ils remplaçaient l'app hors ligne jusqu'au retour du réseau. Liste = les .html de
 // public/ (banc src/__tests__/zero-pr-off-f-01/eigene-seiten-liste.test.js : elle suit le dossier).
-const EIGENE_SEITEN = new Set(["/datenschutz", "/datenschutz.html", "/impressum", "/impressum.html", "/download", "/download/", "/download/index.html"]);
+const EIGENE_SEITEN = new Set(["/datenschutz", "/datenschutz.html", "/impressum", "/impressum.html", "/download", "/download/", "/download/index.html", "/planspiel-fassung", "/planspiel-fassung/", "/planspiel-fassung/index.html"]);
+// 23.12.2026 · PLANSPIEL-FASSUNG — la page statique « /planspiel-fassung/ » (public/planspiel-fassung/) ATTEND LE RÉSEAU.
+// Pour toute page, un réseau plus lent que NETZ_FRIST_MS rend la coquille (« /index.html ») : sous cette adresse-ci, la coquille
+// démarrerait l'app à la place de la page (le chemin retombe sur l'accueil), et le paquet de données remis à l'onglet resterait
+// sans lecteur. Ces chemins n'ont donc PAS de repli à l'échéance ; réseau tombé : leur propre copie d'abord, la coquille ensuite.
+const SEITEN_OHNE_FRIST = new Set(["/planspiel-fassung", "/planspiel-fassung/", "/planspiel-fassung/index.html"]);
 
 // Savoir de quel build vient le Service Worker actif — utile le jour où un
 // poste se comporte autrement que les autres. `postMessage("build?")`.
@@ -564,8 +569,9 @@ self.addEventListener("fetch", (e) => {
     e.waitUntil(netz.then(() => {}, () => {})); // le worker vit tant que le réseau travaille : la copie se rafraîchit
     e.respondWith(new Promise((fertig) => {
       let erledigt = false;
+      const ohneFrist = SEITEN_OHNE_FRIST.has(url.pathname);   // 23.12.2026 PLANSPIEL-FASSUNG : cette page attend le réseau (voir SEITEN_OHNE_FRIST)
       const timer = setTimeout(() => {
-        if (erledigt) return;
+        if (erledigt || ohneFrist) return;
         ausCache().then((r) => { if (r && !erledigt) { erledigt = true; fertig(r); } }, () => {});
       }, NETZ_FRIST_MS);
       netz.then((res) => {
@@ -575,7 +581,7 @@ self.addEventListener("fetch", (e) => {
         clearTimeout(timer);
         if (erledigt) return;
         erledigt = true;
-        ausCache().then(fertig, () => fertig(undefined));
+        (ohneFrist ? caches.match(req, { ignoreSearch: true }).then((r) => (r ? sauber(r) : ausCache()), () => ausCache()) : ausCache()).then(fertig, () => fertig(undefined));
       });
     }));
     return;

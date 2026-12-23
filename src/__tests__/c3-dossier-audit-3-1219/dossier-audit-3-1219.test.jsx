@@ -110,7 +110,9 @@ describe("③ gardes", () => {
     // fix:planspiel_stand_heute_1222 (AUS : heuteLaden rend null, rien n'est posé) : LISTE FERMÉE des trois compléments de PlanspielTor.jsx ; tout autre écart reste rouge.
     const TOR_HEUTE = [['import { heuteLaden } from "./plan1222/heute/platz.js"; ', ""], [", heuteLaden(datenLaden)]).then(([gen, alt, heute]) => {", "]).then(([gen, alt]) => {"],
       [" if (heute && !app.heute) app.heute = heute;   // PLAN 1222 (fix:planspiel_stand_heute_1222 ; AUS : null, rien)", ""]];
-    const ohneHeute = (t, f) => (f.endsWith("/PlanspielTor.jsx") ? TOR_HEUTE.reduce((x, [neu, alt]) => { expect(x.split(neu).length, neu).toBe(2); return x.replace(neu, alt); }, t) : t);
+    // planspiel:fassung_1223 (ordre du Chef 23.12. ; AUS : le bouton rend null) : LISTE FERMÉE des deux compléments de PlanspielTor.jsx ; tout autre écart reste rouge.
+    const TOR_FASSUNG = [[" import { FassungKnopf } from \"./fassungKnopf1223.jsx\";   /* FASSUNG 1223 (planspiel:fassung_1223 ; AUS : null, rien) */", ""], ["<FassungKnopf profil={profil} />{/* FASSUNG 1223 */}", ""]];
+    const ohneHeute = (t, f) => (f.endsWith("/PlanspielTor.jsx") ? [...TOR_HEUTE, ...TOR_FASSUNG].reduce((x, [neu, alt]) => { expect(x.split(neu).length, neu).toBe(2); return x.replace(neu, alt); }, t) : t);
     expect(out.split("\n").filter(Boolean).filter((f) => ohneHeute(ohneReiterEmoji(lies(f), f), f) !== amBasis(f)).join("\n")).toBe("");
     const s = lies("src/lib/dossierAudit3_1219.js");
     expect(s).not.toMatch(/\(\?<[!=]|\d+px|lohn/i);

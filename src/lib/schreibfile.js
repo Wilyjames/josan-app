@@ -120,7 +120,7 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
   //  attente » est conservée, et rien ne se sérialise entre clés différentes :
   //  deux modules qui écrivent chacun le sien ne s'attendent pas.
   // ============================================================
-  const laeuft = new Map();   // clé → promesse de l'écriture en vol
+  const laeuft = new Map(); const haelt = new Map();   // clé → promesse de l'écriture en vol · K11 23.12 : clé → { p, an, los } — tenue dès que l'écriture n'attend plus que le réseau
 
   /** Écrit MAINTENANT ce qui attend sous cette clé. Ne lève jamais.
    *  Rend `true` si une valeur est partie (ou partira au tour d'après, une
@@ -137,8 +137,9 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
     // ne se fait pas manger par la fin de celle-ci. Cette frappe-là garde son
     // repos de 400 ms (banc ⑨ du 05.09) : la garde ne la précipite pas.
     wartend.delete(k);
+    const frei = belegen && planFunklochAn() ? haltOffen() : null; if (frei) haelt.set(k, frei); else haelt.delete(k);   // K11 23.12 : l'attente du réseau rend la main à `fertig`
     const vol = (async () => {
-      try { await (belegen ? mitFunkloch(k, wert, schreiben, { sagen: (e) => { try { if (aufFehler) aufFehler(e, k, wert); } catch { /* la voix ne casse rien */ } } }) : schreiben(k, wert)); }   // K11 23.12 : seule la file du plan passe `belegen` ; clé AUS = l'appel d'hier
+      try { await (belegen ? mitFunkloch(k, wert, schreiben, { beginnt: () => frei && frei.los(), sagen: (e) => { try { if (aufFehler) aufFehler(e, k, wert); } catch { /* la voix ne casse rien */ } } }) : schreiben(k, wert)); }   // K11 23.12 : seule la file du plan passe `belegen` ; clé AUS = l'appel d'hier
       catch (e) { if (aufFehler) { try { aufFehler(e, k, wert); } catch { /* la voix ne casse rien */ } } }
     })();
     laeuft.set(k, vol); imFlug.set(k, wert);
@@ -150,7 +151,7 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
     /** Poser une valeur : elle partira après le repos, ou au premier souffle. */
     plane(schluessel, wert) {
       const k = String(schluessel);
-      wartend.set(k, wert); halten(k);
+      wartend.set(k, wert); halten(k); if (belegen) funklochAblegen(k, wert);   /* K11 23.12 : pendant l'attente, la plus neuve aussi est sur l'appareil (page tuée sans dernier souffle) */
       stoppen(k);
       minuteure.set(k, setTimeout(() => { jetztSchreiben(k); }, verzoegerung));
     },
@@ -174,7 +175,7 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
       const k = String(schluessel);
       await new Promise((r) => setTimeout(r, 0));
       for (let i = 0; i < maxRunden; i++) {
-        if (laeuft.has(k)) { try { await laeuft.get(k); } catch { /* la voix a déjà parlé */ } continue; }
+        if (laeuft.has(k)) { const h = haelt.get(k); try { await (h ? Promise.race([laeuft.get(k), h.p]) : laeuft.get(k)); } catch { /* la voix a déjà parlé */ } if (h && h.an && laeuft.has(k)) return true; continue; }
         if (wartend.has(k)) { await new Promise((r) => setTimeout(r, verzoegerung)); continue; }
         return true;
       }
@@ -188,4 +189,5 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
     offenerWert(schluessel) { return wartend.get(String(schluessel)); },
   };
 }
-import { mitFunkloch } from "./planFunkloch.js";   // import en bas : les lignes du haut sont citées par numéro
+import { funklochAblegen, mitFunkloch, planFunklochAn } from "./planFunkloch.js";   // import en bas : les lignes du haut sont citées par numéro
+function haltOffen() { const h = { an: false }; h.p = new Promise((r) => { h.los = () => { h.an = true; r(); }; }); return h; }

@@ -6,6 +6,8 @@ vi.mock("../../data/backendFlag.js", async (echt) => ({ ...(await echt()), schal
 import { schreibFile } from "../schreibfile.js";
 import { funklochNachholen, funklochStreitText, gehalteneBasis, planFunklochAnschliessen } from "../planFunkloch.js";
 import { planZusammenfuehren } from "../planMerge.js";
+import { antwortUmbasieren } from "../planAntwortUebernehmen.js";
+import { planBestaetigungTuer, planSchreibGemeldet, tauschPlanWeiter } from "../../modules/assistent/planBestaetigt.js";
 import { packWeek, unpackWeek, emptyBlock } from "../woche.js";
 
 const TAG = "21.12-27.12.26", klon = (x) => JSON.parse(JSON.stringify(x));
@@ -39,6 +41,32 @@ describe("Wochenplan : saisie pendant une coupure", () => {
     f.spuelen(null, { letzterAtem: true }); expect(dateien).toHaveLength(1); expect(dateien[0].blocks[0].days[3].uhrzeit).toBe("09:00-17:00");
     f.plane(TAG, mit(start(), (d) => { d.uhrzeit = "09:00-17:00"; d.kunde = "Kunde Neu"; })); await vi.advanceTimersByTimeAsync(1000); netz = true; await vi.advanceTimersByTimeAsync(12000);
     expect(server.blocks[0].days[3]).toMatchObject({ uhrzeit: "09:00-17:00", kunde: "Kunde Neu" });
+  });
+  it("DEUX saisies de suite, un collègue change un autre champ entre les deux : les trois restent (le chemin de l'app, antwortUmbasieren compris)", async () => {
+    let f; const echt = async (tag, w) => { const r = await schreiben(tag, w); antwortUmbasieren(tag, w, r.woche, f); return r; };
+    f = schreibFile({ schreiben: echt, belegen: () => () => {}, verzoegerung: 400, aufFehler: (e) => fehler.push(e.message) });
+    netz = false; const eins = mit(start(), (d) => { d.uhrzeit = "09:00-17:00"; }); f.plane(TAG, eins); await vi.advanceTimersByTimeAsync(1000);
+    f.plane(TAG, mit(eins, (d) => { d.kunde = "Kunde Neu"; })); await vi.advanceTimersByTimeAsync(1000);
+    server = mit(server, (d) => { d.tp = "Tor Zwei"; }); netz = true; await vi.advanceTimersByTimeAsync(12000);
+    expect(server.blocks[0].days[3]).toMatchObject({ uhrzeit: "09:00-17:00", kunde: "Kunde Neu", tp: "Tor Zwei" }); expect(konflikte).toEqual([]);
+  });
+  it("réponse perdue après une écriture réussie : le nouvel essai ne trouve ni doublon ni conflit avec moi-même", async () => {
+    let n = 0; const f = schreibFile({ schreiben: async (t, w) => { const r = await schreiben(t, w); n += 1; if (n === 1) throw new TypeError("Failed to fetch"); return r; }, belegen: () => () => {}, aufFehler: (e) => fehler.push(e.message) });
+    f.plane(TAG, mit(start(), (d) => { d.uhrzeit = "09:00-17:00"; })); await vi.advanceTimersByTimeAsync(9000);
+    expect(n).toBe(2); expect(konflikte).toEqual([]); expect(server.blocks).toHaveLength(1); expect(server.blocks[0].days[3].uhrzeit).toBe("09:00-17:00");
+  });
+  it("un bouton ou une carte qui attend la fin reprend la main dès que l'écriture n'attend plus que le réseau ; l'échange se confirme, comme hors ligne avant", async () => {
+    const f = datei(), tuer = planBestaetigungTuer({ fertig: f.fertig, ausstehend: () => [] }), seit = tuer.marke(); netz = false; f.plane(TAG, mit(start(), (d) => { d.uhrzeit = "09:00-17:00"; }));
+    let frei = null, karteFertig = null; f.fertig(TAG).then((x) => { frei = x; }); tuer.warten(TAG, seit).then((x) => { karteFertig = x; }); await vi.advanceTimersByTimeAsync(1500);
+    expect(frei).toBe(true); expect(karteFertig.refus.code).toBe("wartet_auf_verbindung"); expect(tauschPlanWeiter(karteFertig, TAG, () => [])).toBe(true);
+    netz = true; await vi.advanceTimersByTimeAsync(6000); planSchreibGemeldet(TAG, null, { gespeichert: true }); expect(await Promise.race([tuer.warten(TAG, seit), vi.advanceTimersByTimeAsync(2000).then(() => "hängt")])).toEqual({ ok: true });
+  });
+  it("au retour le serveur répond 503 : l'écriture attend encore ; aucune base de confiance : la saisie est déposée pour l'accord", async () => {
+    let n = 0; const tuer = async (t, w) => { n += 1; if (n === 1) throw new TypeError("Failed to fetch"); if (n < 4) { const e = new Error("Service Unavailable"); e.status = 503; throw e; } return schreiben(t, w); };
+    const deponiert = []; planFunklochAnschliessen({ basis: () => (basis ? klon(basis) : null), konto: () => konto, packen: packWeek, endgueltig: (e) => e.code === "42501", ohneBasis: (t, w) => deponiert.push(w.blocks[0].days[3].uhrzeit) });
+    const f = schreibFile({ schreiben: tuer, belegen: () => () => {}, aufFehler: (e) => fehler.push(e.message) }); f.plane(TAG, mit(start(), (d) => { d.uhrzeit = "09:00-17:00"; })); await vi.advanceTimersByTimeAsync(60000);
+    expect(server.blocks[0].days[3].uhrzeit).toBe("09:00-17:00"); basis = null; netz = false; const g = datei(); g.plane(TAG, mit(server, (d) => { d.uhrzeit = "10:00-18:00"; })); await vi.advanceTimersByTimeAsync(1000);
+    expect(deponiert).toEqual(["10:00-18:00"]); expect(g.schreibtGerade(TAG)).toBe(false);
   });
   it("un refus du serveur ou un autre compte : jamais rejoué", async () => {
     const nein = vi.fn(async () => { const e = new Error("Keine Berechtigung"); e.code = "42501"; throw e; }), f = schreibFile({ schreiben: nein, belegen: () => () => {}, aufFehler: (e) => fehler.push(e.message) });
