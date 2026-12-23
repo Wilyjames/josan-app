@@ -21,10 +21,12 @@ export function warnGruende(team, dd, d, { qualis = null, arbzg = null } = {}) {
 }
 /** Le mot à côté du signe. */
 export const warnWort = (g) => [...new Set((g || []).map((x) => (x.art === "zeit" ? "Arbeitszeit" : "Nachweis")))].join(" + ");
+/** Le papier du rappel est-il CELUI que la porte ferme ? Alors ⛔ le dit déjà : pas « kein Sperrgrund » à côté (A3, vu à l'écran le 23.12.). */
+const selbstGesperrt = (x) => x.art === "nachweis" && !!x.sperre && x.sperre.includes(`${x.text.replace(/ abgelaufen$/, "")} (`);
 /** Au toucher : qui et quoi, et ce que ça change. */
 export function warnTitel(g, tt = id) {
-  const arten = new Set((g || []).map((x) => x.art));
-  return [(g || []).map((x) => `${x.name}: ${tt(x.text)}`).join(" · "),
+  const offen = (g || []).filter((x) => !selbstGesperrt(x)), arten = new Set(offen.map((x) => x.art));
+  return [offen.map((x) => `${x.name}: ${tt(x.text)}`).join(" · "),
     // Ces papiers (state:qualis) ne portent aucune Sperre : un rappel. Ce qui ferme (⛔) dit son propre papier — pas celui-ci (vu : « SiPo » accusé, c'était l'Aufsicht-Schein).
     arten.has("nachweis") ? tt("Erinnerung: erneuern, kein Sperrgrund") : "",
     ...new Map((g || []).filter((x) => x.sperre).map((x) => [x.name, `${x.sperre.startsWith("⛔") ? "" : "⛔ "}${x.sperre.includes(x.name) ? "" : `${x.name}: `}${x.sperre}`])).values(),

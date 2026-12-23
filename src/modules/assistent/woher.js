@@ -24,6 +24,7 @@
 import { FRAGEN, ansichtFuerFrage } from "../../lib/assistent/faktenraum.js";
 import { QUELLE_LABEL } from "../../lib/assistent/formulierung.js";
 import { HERKUNFT_STAND, HERKUNFT_GRUND } from "../../lib/smart/herkunft.js";
+import { DROLE_LABEL } from "../../lib/roles.js";
 import { JOSAN_SCHALTER, josanSchalterAn } from "./josanSchalter.js";
 
 /** La nature de cette provenance (hors du registre `HERKUNFT_ART`, qui
@@ -46,6 +47,9 @@ export function hatZahl(f) {
   });
 }
 
+/** Des cases de l'aiguillage, pas des filtres de la personne (MA-2 : « absicht: liste », « katalog: fg-f1 »). */
+const INNEN = new Set(["absicht", "katalog"]);
+
 const wertText = (v) => {
   if (v == null || v === "") return null;
   if (v instanceof Date) return Number.isNaN(v.getTime()) ? null : v.toISOString().slice(0, 10);
@@ -57,11 +61,12 @@ const wertText = (v) => {
 function filterVon(e, kontext) {
   const filter = [];
   for (const [k, v] of Object.entries((e && e.parameter) || {})) {
+    if (INNEN.has(k)) continue;
     const w = wertText(v);
     if (w) filter.push({ feld: k, wert: w });
   }
   const rolle = kontext && (kontext.drole || (kontext.person ? "mitarbeiter" : null));
-  filter.push({ feld: "profil", wert: rolle || "mitarbeiter" });
+  filter.push({ feld: "profil", wert: rolle || "mitarbeiter", text: DROLE_LABEL[rolle] || "Mitarbeiter" });   // `text` : le nom que la personne lit
   return filter;
 }
 
@@ -92,6 +97,10 @@ export function woherVon(e, f, { welt = null, kontext = null, zeit = null } = {}
   const quellen = namen.map((q) => ({
     name: QUELLE_LABEL[q] || q, schluessel: q, gelesen: !stumm.has(q), zahl: null, zeit: zeitIso,
   }));
+  // une réponse d'un domaine ou du catalogue nomme sa source elle-même (« Quelle: Fuhrpark, gelesen … ») : c'est elle, jamais « Keine Quelle »
+  const a = e && e.antwort;
+  const quelle = a && a.quelle ? (a.katalog ? String(a.quelle).replace(/, gelesen .*$/, "") : a.titel) : null;   // comme la ligne « Quelle: … » (formulierung.js) : jamais le nom d'un fichier
+  if (!quellen.length && quelle) quellen.push({ name: quelle, schluessel: "antwort", gelesen: a.gemessen !== false, zahl: null, zeit: zeitIso });
   const gelesen = quellen.filter((q) => q.gelesen).length;
   const stand = !quellen.length ? HERKUNFT_STAND.NICHT_GEMESSEN
     : gelesen === quellen.length ? HERKUNFT_STAND.GEMESSEN

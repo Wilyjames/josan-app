@@ -23,7 +23,7 @@ describe("V-20 · la ligne LN ouvre la Schicht concernée", () => {
     const onSchicht = vi.fn(); const onPlan = vi.fn();
     const z = heuteBasis({ lnFehlt: ln, onPlan, onSchicht }).find((x) => x.id === "ln");
     z.tuer();
-    expect(onSchicht).toHaveBeenCalledWith({ weekTag: "2026-W45", block: 3, tag: 2 });
+    expect(onSchicht).toHaveBeenCalledWith({ weekTag: "2026-W45", block: 3, tag: 2, abschnitt: "ln" });
     expect(onPlan).not.toHaveBeenCalled();
   });
   it("sans Kasten connu (ancienne forme) ou sans onSchicht : le Plan, comme avant", () => {

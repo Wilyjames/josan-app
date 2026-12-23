@@ -7,7 +7,7 @@
 //  Hors ligne : la dernière lecture reste, datée ; une réponse restée sur le téléphone est dite « wartet auf Senden ».
 //  Vue empruntée (nurLesen) : rien.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import PlatzZu from "../../../ma-design/PlatzZu.jsx"; import { useEffect, useMemo, useState } from "react";
 import { useOnline } from "./netz.js";
 import { useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../../i18n.js";
@@ -48,10 +48,11 @@ function useAntwortWartet() {
 }
 
 /** La vue (pure, testable) : la carte pour une `sicht` de maModell. */
-export function TerrainMaKarte({ sicht, kopie = false, onZiel = null, onPlan = null, onErneut = null }) {
+export function TerrainMaKarte({ sicht, kopie = false, onZiel = null, onPlan = null, onErneut = null, platz = false }) {
   const [hinweis, setHinweis] = useState(null);
   if (!sicht) return null; if (!Array.isArray(sicht.meldungen)) sicht = { ...sicht, zustand: "nicht_gelesen", meldungen: [], weitere: 0, leer: false };   // RECETTE-AN 18.12 : sans `meldungen` lues → « nicht gelesen », jamais un plantage
   const stand = sicht.standMs != null ? uhrText(sicht.standMs) : "";
+  if (platz && sicht.leer && sicht.online && !sicht.weitere) return <PlatzZu titel={MA_TEXTE.leer} anker="v2.terrain.ma-zu"><TerrainMaKarte sicht={sicht} kopie={kopie} onZiel={onZiel} onPlan={onPlan} /></PlatzZu>;   // ma:platz_1223 : rien de changé, une ligne
   return (
     <section className="v2e v2t" aria-label={tt(MA_TEXTE.titel)} data-anker="v2.terrain.ma" data-zustand={sicht.zustand} data-online={sicht.online ? "ja" : "nein"}>
       <V2Stil /><style>{V2T_CSS}</style>
@@ -87,14 +88,14 @@ export function TerrainMaKarte({ sicht, kopie = false, onZiel = null, onPlan = n
   );
 }
 
-function MaKopie({ zeit, onPlan }) {
+function MaKopie({ zeit, onPlan, platz = false }) {
   const online = useOnline();
   const heute = isoDay(zeit);
   const sicht = useMemo(() => datenWahl({ an: () => false, fiktiv: () => maSicht({ schichten: maFiktiv(heute), online, jetztMs: zeit.getTime() }) }).daten, [heute, online, zeit]);
-  return <TerrainMaKarte sicht={sicht} kopie onPlan={onPlan} />;
+  return <TerrainMaKarte sicht={sicht} kopie onPlan={onPlan} platz={platz} />;
 }
 
-function MaEcht({ q, name, meId, zeit, onPlan, antraege, bestaetigung = null }) {
+function MaEcht({ q, name, meId, zeit, onPlan, antraege, bestaetigung = null, platz = false }) {
   const online = useOnline();
   const lokal = useAntwortWartet();
   const qc = useQueryClient();
@@ -114,13 +115,13 @@ function MaEcht({ q, name, meId, zeit, onPlan, antraege, bestaetigung = null }) 
     }),
   }).daten, [w0, w1, b0, b1, name, meId, antraege, gelesen, online, lokal, standMs, zeit]);   // RECETTE-AN 18.12 : `.daten`, comme MaKopie (l'enveloppe de datenWahl faisait planter Heute)   // eslint-disable-line react-hooks/exhaustive-deps
   const onZiel = q && q.onSchicht ? (z) => q.onSchicht(z) : null;
-  return <TerrainMaKarte sicht={sicht} onZiel={onZiel} onPlan={onPlan} onErneut={() => { b0.refresh(); b1.refresh(); }} />;
+  return <TerrainMaKarte sicht={sicht} onZiel={onZiel} onPlan={onPlan} onErneut={() => { b0.refresh(); b1.refresh(); }} platz={platz} />;
 }
 
 /** Le contenu monté sous l'en-tête de Heute. */
-export function V2TerrainMa({ q, name = "", meId = "", zeit = new Date(), onPlan = null, antraege = null, bestaetigung = null }) {
+export function V2TerrainMa({ q, name = "", meId = "", zeit = new Date(), onPlan = null, antraege = null, bestaetigung = null, platz = false }) {
   const z = zeit instanceof Date && !isNaN(zeit) ? zeit : new Date();
-  return v2EchteDatenAn() ? <MaEcht q={q} name={name} meId={meId} zeit={z} onPlan={onPlan} antraege={antraege} bestaetigung={bestaetigung} /> : <MaKopie zeit={z} onPlan={onPlan} />;
+  return v2EchteDatenAn() ? <MaEcht q={q} name={name} meId={meId} zeit={z} onPlan={onPlan} antraege={antraege} bestaetigung={bestaetigung} platz={platz} /> : <MaKopie zeit={z} onPlan={onPlan} platz={platz} />;
 }
 
 /** Le relais de l'hôte (MaHeute.jsx, ligne `held` complétée). Clé AUS ou vue empruntée : `el` lui-même, inchangé. */

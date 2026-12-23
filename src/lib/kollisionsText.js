@@ -54,7 +54,7 @@ const FESTE_SCHLUESSEL = {
   "state:abschluss": "Monatsabschluss",
   "state:durchfuehrung": "Durchführung",
   "state:fuhrpark": "Fuhrpark",
-  "state:unterkunft": "Unterkunft",
+  "state:unterkunft": "Unterkunft", "state:unterkunft_zuordnungen": "Unterkunft · Zuordnungen", "state:unterkunft_vertraege": "Unterkunft · Verträge", "state:unterkunft_zahlungen": "Unterkunft · Zahlungen", "state:unterkunft_entscheidungen": "Unterkunft · Entscheidungen", "state:nichtkonformitaeten": "Abweichungen", "state:auditmappen": "Audit-Mappe",   // A6 23.12 : « Weitere Daten » ne disait pas quelle saisie était refusée
   "state:material": "Material",
   // S067-1 : `saat.js` ecrit `state:personalakte` ; une collision sur cette
   // clef montrait la clef brute a qui n'ecrit pas de code.

@@ -8,6 +8,7 @@ export const quellen = () => ({
     ],
     zuordnungen: [{ id: "z1", unterkunftId: "u2", baustelle: "Gleis Beispiel", von: "2026-12-14", bis: "2026-12-20", geplant: 1, tatsaechlich: 0 }],
     regeln: { bedarfAbStufe: "fern" },
+    vertraege: [{ id: "v1", unterkunftId: "u1", von: "2026-10-01", bis: "2026-12-22", status: "Aktiv" }],
   },
   unterkunftPruefung: {
     entscheidungen: [

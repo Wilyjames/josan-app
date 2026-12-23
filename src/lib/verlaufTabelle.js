@@ -138,9 +138,9 @@ export async function tabelleAnhaengen(eintraege) { if (verlaufGanzAus()) return
   LESEN_IM_FLUG.clear(); LARGE_IM_FLUG.clear();   // AUD-D04-G2-004 : une lecture partie avant cette écriture ne sert personne après (dès l'appel, et encore à la réponse)
   const liste = (Array.isArray(eintraege) ? eintraege : [eintraege]).map(zeileAusEintrag);
   const supabase = await sb();
-  const { data, error } = await supabase.rpc("verlauf_anhaengen", { p_eintraege: liste });
+  const { data, error, status } = await supabase.rpc("verlauf_anhaengen", { p_eintraege: liste });
   LESEN_IM_FLUG.clear(); LARGE_IM_FLUG.clear();   // W1 : les lectures larges en vol aussi
-  if (error) throw Object.assign(new Error("verlauf_anhaengen : " + (error.message || error.code)), { cause: error });
+  if (error) throw Object.assign(new Error("verlauf_anhaengen : " + (error.message || error.code)), { cause: error, ...(Number(status) >= 500 ? { serverWeg: true } : {}) });   // A6 23.12 : le serveur ne répond pas (5xx), ce n'est pas un refus
   for (const fn of TABELLE_HORCHER) { try { fn(liste); } catch { /* un lecteur ne bloque pas l'écriture */ } }
   if (data && Number(data.konflikt) > 0) console.warn("[verlauf] " + data.konflikt + " Eintrag/Einträge mit schon vergebener id und anderem Inhalt : als Konflikt abgelegt, nichts verworfen (K1-UMZUG-U1)");
   return data || { neu: 0, bereits: 0 };

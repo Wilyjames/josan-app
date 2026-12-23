@@ -4,6 +4,7 @@
 // « Neue Anfrage » ouvre l'assistant dans la feuille palette (TankBlattNeu, avec ✕) et « Beleg senden » la feuille
 // palette du Beleg (TankBlattBeleg) ; « liste » ne remplace plus la page par MeineAnfragen : elle mène à la liste
 // palette « Meine Anfragen » de cette page (#tk-liste). Banc : __tests__/tank-senden-palette.test.jsx.
+import { maPlatzAn } from "../../lib/maPlatz1223.js"; import PlatzZu from "../ma-design/PlatzZu.jsx";
 import { useEffect, useState } from "react";
 import useKaNummern from "./useKaNummern.js";
 import { werkstattText } from "./werkstattText.js"; import { tasteKlick } from "./tasteKlick.js";
@@ -37,7 +38,7 @@ const kmText = (a) => (a.kmBerechnet != null && Number.isFinite(+a.kmBerechnet) 
 const minus = (t) => String(t).replace(/^-/, "\u2212");
 
 export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false, onTeam, onGlocke, onProfil, onZuSchichten = null, glockeZahl = 0 }) {
-  const buero = useBuero();
+  const buero = useBuero(), platz = !buero && maPlatzAn();   // ma:platz_1223
   const t04 = !nurLesen && nachtraeglichAn(); const korr = !nurLesen && korrekturAn();
   const [ansicht, setAnsicht] = useState("bild");
   const [blatt, setBlatt] = useState(null);   // { art: "konto" } | { art: "det", id } | { art: "beleg", id }
@@ -73,14 +74,14 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           <div className="mx-k">
             {"Kraftstoff"}
           </div>
-          <h2>
+          {platz ? null : <><h2>
             {"Erst anfragen,"}
             <br />
             {"dann tanken."}
           </h2>
           <p className="mx-hp">
             {"Die Disposition prüft die Anfrage und sendet dir das Geld. Danach tippst du auf die Anfrage und sendest dort den Beleg („Beleg senden“)."}
-          </p>
+          </p></>}
           {!nurLesen && <button className="mx-btn gold mx-hcta" data-anker="ma-tank-neu" data-a="tkNew" onClick={() => setAnsicht("neu")}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
@@ -350,9 +351,10 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           <>
             {hero}
             {warn}
-            {P ? konto : <>{woche}{wochenArchiv}</>}
-            {list}
+            {platz ? list : null}{P ? konto : <>{woche}{wochenArchiv}</>}
+            {platz ? null : list}
             {P ? <>{woche}{wochenArchiv}</> : konto}
+            {platz ? <PlatzZu titel="So geht es: erst anfragen, dann tanken" anker="ma-tank-so-gehts" text="Die Disposition prüft die Anfrage und sendet dir das Geld. Danach tippst du auf die Anfrage und sendest dort den Beleg („Beleg senden“)." /> : null}
             <div style={{ height: "6px" }} />
           </>
         )}

@@ -11,6 +11,11 @@ describe("S1-FRAGEN · Fahrt", () => {
   it("fg-f1: wer morgen von wo fährt", () => {
     const e = frag("Wer fährt morgen von wo?"); expect(e.antwort.kopf).toBe("Donnerstag, 17.12.2026: 1 Fahrt ist eingetragen."); expect(text(e)).toContain("Abfahrt 05:15 Uhr, von Tor Nord, dabei: Anna Musterfrau");
   });
+  it("fg-f1: dieselbe Fahrt in beiden Listen zählt einmal, eine andere Uhrzeit ist eine andere Fahrt", () => {
+    const mit = (hand) => { const w = welt(), f = w.fragen.fahrtListe; return { ...w, fragen: { fahrtListe: { ...f, wert: { ...f.wert, hand } } } }; };
+    const h = { id: "h1", datum: "2026-12-17", baustelle: "Bahnhof Muster", fahrerId: "m1", fahrerName: "Max Muster", abfahrtZeit: "05:15", mitfahrer: [] };
+    expect(frag("Wer fährt morgen von wo?", mit([h])).antwort.kopf).toContain("1 Fahrt ist"); expect(frag("Wer fährt morgen von wo?", mit([{ ...h, abfahrtZeit: "14:00" }])).antwort.kopf).toContain("2 Fahrten sind");
+  });
   it("fg-f2: wer keinen Platz hat", () => {
     expect(text(frag("Wer hat morgen keinen Platz im Auto?"))).toContain("Beispiel Ben: Gleis Beispiel");
   });
