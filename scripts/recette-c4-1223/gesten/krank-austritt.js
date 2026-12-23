@@ -1,0 +1,6 @@
+for (const b of [1440, 390]) { const s = await neu("k" + b, "chefin", b), p = s.page; p.setDefaultTimeout(5000); await s.geh("/stamm"); await p.waitForTimeout(3000); await s.ruhig(3000);
+  await p.getByRole("button", { name: "Mitarbeiter", exact: true }).filter({ visible: true }).first().click(); await p.waitForTimeout(2000);
+  for (const n of (b === 1440 ? ["Dario Beispiel", "Alba Testmann", "Piet Entwurf"] : ["Dario Beispiel"])) { 
+    const ok = await p.evaluate((n) => { const el = document.querySelector('tr[data-ma="' + n + '"]'); if (!el) return "keine Zeile"; const k = [...el.querySelectorAll("button")].filter((x) => x.innerText.trim() === "×").pop(); if (!k) return "kein ×"; k.click(); return "ok"; }, n);
+    await p.waitForTimeout(2500); const d = p.locator("[role=dialog],[role=alertdialog]").filter({ visible: true }).last(); log(b, n, ok, "|", (await d.count()) ? (await d.innerText()).replace(/\s+/g, " ").slice(0, 900) : "kein Dialog"); await p.screenshot({ path: "kr-" + b + ".png" });
+    if (await d.count()) { const ab = d.getByRole("button", { name: /Abbrechen/i }).first(); if (await ab.count()) await ab.click(); else await p.keyboard.press("Escape"); } await p.waitForTimeout(700); } }

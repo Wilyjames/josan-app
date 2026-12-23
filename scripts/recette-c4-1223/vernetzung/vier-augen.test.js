@@ -1,0 +1,12 @@
+import { it, vi } from "vitest"; import fs from "node:fs";
+vi.mock("../leser.js", async (orig) => ({ ...(await orig()), ausfuehrerAn: () => true }));
+import { MEM, setDemo, sSet, sGet } from "../../storage.js"; import { akteurLeserSetzen } from "../../akteurKarte.js";
+import { _bancGestenLeeren, gesteRegistrieren } from "../gesten.js"; import { LOHN_REPRISE } from "../wirkung/paieReprise.js";
+import { faelligeAusfuehren, jaSagen } from "../ausfuehren.js"; import { BUERO_KEY } from "../../../modules/lohn/buero.js";
+const P = "lo.DL.lohn.bueroStundenPruefen.bueroPruefen", M = "lo.DL.lohn.bueroStundenPruefen.bueroMonatPruefen";
+it("probe", async () => { const o = []; let sitzung = { name: "Anna Beispiel", drole: "lohn" }; akteurLeserSetzen(() => sitzung); _bancGestenLeeren(); for (const id of [P, M]) gesteRegistrieren({ id, bereich: "lohn", einspruchStunden: 0, ...LOHN_REPRISE[id] });
+  const lauf = async (titel, geste, entwurf, wer, weg) => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); await sSet(BUERO_KEY, [{ id: "b1", maId: "m1", name: "Büro Person", datum: "2026-12-21", stunden: 8, akteur: "Anna Beispiel", ts: "2026-12-21T10:00:00Z" }]); sitzung = { name: wer, drole: "lohn" };
+    const f = []; const porten = { ja: async () => ({ id: "a", geste, entwurf, stufe: 3, status: "faellig" }), jaVersion: async () => ({ id: "a", geste, entwurf, stufe: 3, status: "faellig" }), erledigt: async (x) => { f.push(x); return { status: x.p_ok ? "ausgefuehrt" : "fehler" }; }, lesen: async () => [{ id: "a", geste, entwurf, stufe: 3, status: "faellig" }] };
+    const r = weg ? await faelligeAusfuehren({}, porten) : await jaSagen({ id: "a", geste, entwurf, status: "wartet_ja" }, {}, porten); const e = (await sGet(BUERO_KEY, []))[0]; o.push(`${titel}: ${JSON.stringify(r)} | geprüft: ${e.geprueft ? e.geprueft.von : "nein"}`); };
+  await lauf("eigene Stunden, Ja", P, { id: "b1", rolle: "lohn" }, "Anna Beispiel"); await lauf("fremde Stunden, Ja", P, { id: "b1", rolle: "lohn" }, "Bernd Probe"); await lauf("Monat, eigene, Ja", M, { monat: "2026-12" }, "Anna Beispiel"); await lauf("Ja gegeben, Seite zu, später nachgeholt", P, { id: "b1", rolle: "lohn" }, "Anna Beispiel", true);
+  fs.writeFileSync(process.env.PROBE, o.join("\n") + "\n"); akteurLeserSetzen(null); });

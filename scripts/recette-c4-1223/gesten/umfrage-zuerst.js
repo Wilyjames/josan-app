@@ -1,0 +1,12 @@
+const geh = async (s) => { const p = s.page; p.setDefaultTimeout(5000); await p.locator("[data-a='ma-tab-chat'],[data-anker='ma-tab-chat']").first().tap().catch(() => p.locator("button:visible").filter({ hasText: /^Team/ }).first().tap()); await p.waitForTimeout(800); };
+const auf = async (s, t) => { const p = s.page, l = p.locator("button.mx-trow", { hasText: t }).first(); await l.scrollIntoViewIfNeeded(); await l.tap(); await p.waitForTimeout(700); await p.locator("[aria-label='Alle Funktionen']:visible").first().tap(); await p.waitForTimeout(1500); };
+const karte = (s) => s.page.evaluate(() => [...document.querySelectorAll("[data-anker='ma-chat.umfrage']")].map((e) => e.innerText.replace(/\s+/g, " ").slice(0, 120)));
+const ruf = (s, v = 0) => s.rufe.slice(v).filter((x) => /ma_chat/.test(x[1])).map((x) => x[1].split("/").pop());
+const s = await neu("ma", "mitarbeiter", 390), p = s.page; await geh(s); await auf(s, "21.12. – 25.12.");
+await p.locator("[data-anker='ma-chat.anhaengen']").tap(); await p.locator("[data-anker='ma-chat.anhaengen.umfrage']").tap();
+await p.locator("[data-anker='ma-chat.umfrage.frage']").fill("Wann fahren wir los?"); const inp = p.locator(".umf-form-zeile input"); await inp.nth(0).fill("06:00"); await inp.nth(1).fill("06:30");
+await p.locator(".umf-form button", { hasText: /senden|erstellen|anlegen/i }).first().tap(); await p.waitForTimeout(2000); log("1 Umfrage posée :", await karte(s), s.http4, ruf(s));
+const t = await neu("ma2", "mitarbeiter", 390); await geh(t); await auf(t, "28.12. – 01.01."); log("2 fil neuf, refus :", t.http4.filter((x) => /ma_chat/.test(x)).map((x) => x.slice(0, 90)), "appels", ruf(t));
+await t.page.evaluate(() => history.back()); await t.page.waitForTimeout(600); if (!(await t.page.locator("button.mx-trow:visible").count())) await t.page.locator("[aria-label='Zurück']:visible").first().tap().catch(() => {}); await t.page.waitForTimeout(500); await geh(t);
+if (!(await t.page.locator("button.mx-trow:visible").count())) log("liste absente", (await t.page.evaluate(() => document.body.innerText)).slice(0, 300));
+const n = t.rufe.length; await auf(t, "21.12. – 25.12."); log("3 fil de l'Umfrage :", await karte(t), "appels", ruf(t, n)); await t.bild(`/tmp/claude-0/s/626725422917/scratchpad/bild/chat-${process.argv.includes("4801") ? "avant" : "apres"}-390.jpg`);

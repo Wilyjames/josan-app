@@ -22,7 +22,7 @@ for (const p of prof.length ? prof : PROFILE) for (const b of breiten) { if (p =
   let s = p === "mitarbeiter" ? MA : [...new Set(["", ...(DISPO_ALLOW[p] || []), "tagesberichte_team", "mein_zwilling", "projektierung"])].filter((v) => ALLE || nur.length || v === "" || (p === "chefin" ? !heim[v] || heim[v] === "chefin" : heim[v] === p) || (p === "master" && !DISPO_ALLOW.chefin.includes(v)));
   if (nur.length) s = s.filter((x) => nur.includes(x || "start")); for (let i = 0; i < s.length; i += 10) pakete.push({ p, b, s: s.slice(i, i + 10) }); }
 pakete.sort((x, y) => y.s.length - x.s.length);
-const strom = fs.createWriteStream(path.join(AUS, `teil-${TEIL}.jsonl`)); const bank = await bankStarten({ karte: KARTE, dist: DIST, bauen: false, an: liste(arg("an")) });
+const strom = fs.createWriteStream(path.join(AUS, `teil-${TEIL}.jsonl`)); const bank = await bankStarten({ karte: KARTE, dist: DIST, bauen: false, an: liste(arg("an")) }); await bank.db.query("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify({ notifications: "tables", "notifications:kv": "aus", "chat:bilanz": "server" })]);   // comme en production (voir offen.mjs)
 for (const { p, b, s: seiten } of pakete.filter((_, i) => i % N === Number(TEIL))) {
   let s; try { s = await bank.sitzung({ drole: p, breite: b, planspiel: false, ruhig: 300 }); } catch (e) { strom.write(JSON.stringify({ p, b, seite: "ANMELDUNG", fehler: String(e).slice(0, 200) }) + "\n"); continue; }
   for (const seite of seiten) { const n0 = s.http4.length, k0 = s.konsole.length, w0 = s.schreiben.length, name = seite || "start"; let fehler;
