@@ -1,7 +1,8 @@
 # C2-ROUGES-SUITE (ligne 4) : RÉUNION h96
 
 EN COURS · **`reprise/c2-h96-direkt-1223` @ 8c9ac8ed55188889e411521c540b403a95fd7519** = la tête de COORD2 (`reprise/c2-h96-tete-1223` @ 9b12a1519aa) et quatre petites choses, plus bas · build vert, aucun hôte réel dedans · rien posé par moi
-État 05:57 : contrôle court vert (1 633 tests de planspielFassung, diagnose, tests/ablaeufe-1216 et maisons, UTC). Preuve à deux navigateurs, juste avant les deux derniers commits (registres et diagnostic) : ouverture 18,3 s, rien « nicht gelesen », Zusage à la base en 1,1 s, dans l'autre navigateur en 13,0 s. La suite entière part sur ce sha, UTC puis Berlin.
+État 06:31 : COORD2 pose a1829afc77b. Suite entière sur ce sha : UTC, 7 parts sur 40, 17 078 verts, 1 rouge, r355 ⑧, dû à mon poste (adresses factices absentes), pas un défaut. Berlin après.
+Contrôle court d'avant : 1 633 tests verts (UTC), preuve à deux navigateurs verte.
 
 ## En plus de la tête de COORD2
 1. **Protection de K12, un trou fermé** : quand le serveur tombe pendant qu'un autre compte s'est connecté, `gibAusfall` (host/buehne.js) relit maintenant aussi le compte avant d'envoyer quoi que ce soit.
