@@ -142,4 +142,7 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "6690c0f5be756e76f419a0b939532eb69f7f34fd",   // LOTS-RESTES : Réunion : la carte de la Baustelle (A1, baustelle:karte_1223, éteinte)
   "492d3c4ee39e2f875a549a79ba676aa8e7529c7c",   // LOTS-RESTES : Réunion : une panne ouverte redevient un cas (MA-TELEFON)
   "d0121adca68c35622c0eee3a1576c66952392561",   // LOTS-RESTES : Réunion avec c4/app-gesamt-1223 (h98) : paires gardées des deux côtés, registres refaits
+  "897fc1d5585955f6cbb7b23d0dcd710c75f3662b",   // LOTS-RESTES : « nicht gelesen » (A3)
+  "5fc134cab03bc3699f185e70efc82059b66ad24a",   // LOTS-RESTES : « nicht gelesen » (A3)
+  "59bcc8b81506bf02f50be8f92ef6181048c8fca3",   // LOTS-RESTES : « nicht gelesen » (A3)
 ]);
