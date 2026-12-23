@@ -1,6 +1,6 @@
 # C2-PROFILE13 · la nouvelle page du Planspiel pour les 13 autres profils (23.12.2026)
 
-Branche `c2/profile13-1223` @ 21dba1e5885, base `reprise/c2-h96h-1223` c0a636e28fb. Page : `seite/` sur le bus (gesten.js, klar.js, b2-werte.js, b9-sim.js, a3-karte.js).
+Branche `c2/profile13-1223` @ 4f5b385371a, base `reprise/c2-h96h-1223` c0a636e28fb. Page : `seite/` sur le bus (gesten.js, klar.js, stau.js, a2-szene.js, a3-karte.js, b2-werte.js, b4-meldung.js, b5-jetzt.js, b9-sim.js), bus 5025afe9e17 ou plus récent.
 
 ## Poser, dans cet ordre
 1. La migration `20261223149000_planspiel_fassung_alle_profile_1223.sql` (inverse à côté). Sans elle, la page s'ouvre mais la lecture gardée d'un profil est refusée.
@@ -13,6 +13,9 @@ L'ancienne ville reste par « Bisherige Ansicht ». Le Mitarbeiter n'a jamais la
 - Les lectures que le serveur refuserait ne partent plus (7 à 8 refus 403 par ouverture avant, 0 maintenant).
 - Un geste vers un écran hors du menu du profil n'est plus un bouton : la page dit qui le fait.
 - Sans droit, la question médicale de la Planung ne part plus (clé existante `fix:refus_vorab_1218`) ; la réponse à l'écran est la même.
+- QM : la lecture d'équipe des Tagesberichte, réservée à la direction, ne part plus (même clé).
+- Un profil sans Fall voit ce qui attend dans sa maison. La page disait à l'Unterkunft « wartet hier nichts auf dich » alors que 7 choses attendaient. Titre, tuile, bande et carte disent maintenant la même chose, et son bâtiment est devant (avant : la paie).
+- Trois causes d'arrêt ont leur vrai nom : Adresse, Aufenthalt, Fahrt.
 - « Dein Platz » manquait au téléphone quand le chemin prenait la place (Verwaltung) : corrigé.
 
 ## Groupe A, mesuré dans l'app montée, base inventée, clés du relevé H96, deux courses en parallèle
@@ -33,14 +36,38 @@ Chaque écran cible a été ouvert une fois, avec retour dans la ville. Tous les
 Rouge du teamleiter : l'écran Rentabilität demande `lohnkosten_je_baustelle` et reçoit 403. Ce n'est pas la ville ; déjà pris par C2-ROLLEN16 (D3).
 Montants : aucun, sauf ceux des Tankanfragen pour le teamleiter, comme prévu.
 
+## Groupes B et C, même mesure
+| Profil | Taille | Ouverte | Tout lu | Rouverte | Boutons / écrans | Résultat |
+|---|---|---|---|---|---|---|
+| unterkunft | 1440 | 4,7 s | 14,7 s | 0,5 s | 239 / 6 | vert |
+| unterkunft | 390 | 4,6 s | 13,9 s | 0,5 s | 239 / 6 | vert |
+| fahrgemeinschaft | 1440 | 3,8 s | 9,9 s | 0,6 s | 262 / 8 | vert |
+| fahrgemeinschaft | 390 | 3,6 s | 9,2 s | 1,0 s | 262 / 8 | vert |
+| fuhrpark | 1440 | 3,9 s | 9,8 s | 1,2 s | 243 / 11 | vert |
+| fuhrpark | 390 | 3,8 s | 9,2 s | 0,6 s | 243 / 11 | vert |
+| kraftstoff | 1440 | 5,9 s | 14,4 s | 1,0 s | 176 / 8 | vert |
+| kraftstoff | 390 | 4,0 s | 12,4 s | 0,6 s | 176 / 8 | vert |
+| lohn | 1440 | 3,6 s | 10,2 s | 1,0 s | 149 / 6 | vert |
+| lohn | 390 | 3,6 s | 9,9 s | 0,5 s | 149 / 6 | vert |
+| statistiker | 1440 | 3,9 s | 10,4 s | 0,5 s | 177 / 6 | vert |
+| statistiker | 390 | 4,0 s | 10,3 s | 0,7 s | 177 / 6 | vert |
+| material | 1440 | 3,9 s | 10,3 s | 0,7 s | 136 / 3 | vert |
+| material | 390 | 3,8 s | 10,3 s | 0,6 s | 136 / 3 | vert |
+| qm | 1440 | 3,7 s | 10,6 s | 0,4 s | 398 / 25 | vert |
+| qm | 390 | 3,6 s | 8,0 s | 0,5 s | 398 / 25 | vert |
+
+Montants : les Tankanfragen seulement pour kraftstoff, lohn, qm ; aucun pour les autres.
+
 ## Tests
 - PGlite, règles de la table : 21/21 (à lancer à part, hors de la suite ordinaire). `planspiel1215/host` : 3 109 verts en UTC.
-- `planspielFassung` en UTC : 1 030 verts, 1 rouge, `kern-seite.test.js` (« css:v2_ueberschriften_1222 » absente de la liste). Mon lot n'y touche pas ; pas rejoué sur la base nue.
+- `planspielFassung` en UTC : 1 030 verts, 1 rouge, `kern-seite.test.js` (« css:v2_ueberschriften_1222 » absente de la liste). Déjà rouge sur la base nue c0a636e28fb, donc pas de ce lot.
 - Refus vorab et medizinUrteil : 22 fichiers, UTC et Berlin, verts après la correction du banc T40.
+- Tagesbericht et refus vorab : 32 fichiers, 661 verts, UTC et Berlin.
+- `pruefen-direkt.mjs` sur la page rebâtie : 234/234.
 
 ## Pas prouvé
 - Rien n'est mesuré en vraie production ni sur un vrai téléphone.
-- La suite entière et Berlin sur tout `planspielFassung` : pas joués. `pruefen-direkt.mjs` sur la page rebâtie : pas encore passé.
+- La suite entière et Berlin sur tout `planspielFassung` : pas joués.
 - Après le geste vers le Wochenplan, il faut deux « Zurück » pour revenir dans la ville (dit à C2-PLAN-BILD).
 - Le banc répond 404 à `v2_praeferenzen_lesen` et `v2_unterkunft_storno_rest_lesen` : absentes des migrations du dépôt, à vérifier en production.
 - Vu en passant, pas touché : quand un profil sans droit ouvre la Planung, la sentinelle peut noter « niemand ist mehr planbar » dans `state:sentinelle` (vu au banc avec projektmanager).
@@ -49,5 +76,10 @@ Montants : aucun, sauf ceux des Tankanfragen pour le teamleiter, comme prévu.
 - La clé accepte une liste de profils, pour allumer profil par profil.
 - Les montants restent cachés au Statistiker et au Teamleiter (`sonder.gewinn_sehen`).
 
-## Suite
-Groupe B (unterkunft, fahrgemeinschaft, fuhrpark, kraftstoff), puis C (lohn, statistiker, material, qm).
+## État
+Les 13 profils sont jugés. La clé peut être `an`. Le seul rouge qui reste est chez le teamleiter (écran Rentabilität).
+
+## Section G, ligne 11 : les nombres de la tête, joués pour les autres profils
+App réunie en local (`c2/profile13-1223` 4f5b385371a + `c2/antworten-1223` 7a1e30f5c43, non poussée), page du bus, base inventée, 1440. `kopfzahlen-live.mjs` est vert pour chaque profil, mais il ne compare pas les profils entre eux.
+**Défaut trouvé** : chefin et einsatzleiter lisent 202,5 Std. offen ; teamleiter, projektmanager, statistiker, lnb et unterkunft lisent 45 pour la même semaine. Vérifié pour le teamleiter : Person et Fahrzeug sont « nicht gelesen » sur les 22 Schichten, et le calcul les compte comme rien. Il faut « mindestens » et le nom de ce qui manque. Signalé à C2-ANTWORTEN et C2-UEBERBLICK, pas corrigé par moi.
+Fusion des deux branches : trois conflits, tous dans des fichiers générés (`garde-pglite-1219-bancs.txt`, `pglite-ausschluss-1219.json`, `fichenIndex.json`) ; les régénérer après la fusion.
