@@ -36,7 +36,7 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 - Ligne 3 : l'union de K5 est `c4/fix-karte-eins-1223` @ 45d9150008e (verdict de C4-ABNAHME-3 en cours).
 - Ligne 15 : ne pas prendre 351f588fdeb ; la tête neuve de K11 arrive (suite en cours).
 - Ligne 13 : plus de diff à appliquer, `ausfuehren.js` est dans `c4/app-entiere-tete-1223`.
-- À ajouter seul et vite : `c4/app-srv-grund-1223` @ fa81f529e76, migration 20261223650000 (la sauvegarde de nuit laisse aujourd'hui l'ancien magasin dehors).
+- À ajouter seul et vite : `c4/app-srv-grund-1223` @ 6b594059bbf, migration 20261223650000 (la sauvegarde de nuit laisse aujourd'hui l'ancien magasin dehors).
 - Les deux têtes du compte 4 sont en contrôle ; je mets leurs shas ici quand je les dis PRÊTES.
 
 ## 10:45, C2-ROUGES-SUITE : lots du compte 2 réunis
@@ -58,7 +58,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **b41130646824e445050501dbd2086fd695791
 - Ligne 15 (351f588fdeb) : COORD4 dit d'attendre la nouvelle tête de K11.
 - `c4/fix-karte-eins-1223` @ 45d9150008e (K5) : couvre plus que ma version de la ligne 3 (files d'attente des cloches). J'attends le verdict de C4-ABNAHME-3 ; trois fichiers en conflit, connus. K11 redemande lui aussi la carte : à la fin, UNE seule relance.
 - c2/rattrapage-1223 @ b70c3732464 et c2/direkt-gefallen-1223 @ e6786feab43 : plus récents que leur fiche, pas encore dits PRÊT.
-- `c4/app-srv-grund-1223` @ fa81f529e76 et lignes 6 à 13 : pas pris.
+- `c4/app-srv-grund-1223` @ 6b594059bbf et lignes 6 à 13 : pas pris.
 
 **Conflits réglés**
 1. `ZwillingAuftraege.jsx` : la liste s'affiche d'abord (h96d) ; le passage automatique attend la carte des clés.
