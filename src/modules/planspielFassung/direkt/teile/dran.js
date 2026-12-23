@@ -1,0 +1,15 @@
+// K5 · « Passation en direct »: bei wem jeder laufende Vorgang gerade liegt. Liest nur die Abläufe, die Aufgaben und die Vertretung,
+// damit eine Übergabe in der Stadt steht, ohne auf die großen Lesungen zu warten. Nur lesen.
+import { dranBauen } from '../dran.js'
+export const teil = {
+  name: 'dran', braucht: [], liefert: ['DRAN'],
+  tabellen: ['app_state', 'kv_zeilen', 'zwilling_vertretung', 'tagesbericht_fenster'],
+  async rechne(K) {
+    const [{ LESER }, { koordinationRepository }] = await Promise.all([import('../../../planspiel1215/host/quellen.js'), import('../../../koordination/repository.js')])
+    const o = { profil: K.profil, heute: K.heute }, still = (f) => Promise.resolve().then(f).then((r) => (r && !r.fehler && !r.leseFehler ? r : null), () => null)
+    const [d, u, regler, meinZwilling] = await Promise.all([still(() => LESER.dossiers(o)), still(() => koordinationRepository.uebersicht()), still(() => LESER.regler(o)), still(() => LESER.meinZwilling(o))])
+    const DRAN = dranBauen({ ketten: d && d.ketten, aufgaben: u && u.todos, regler, meinZwilling, profil: K.profil, heute: K.heute, gelesen: new Date(K.jetzt).toISOString() })
+    if (DRAN.nichtGelesen.includes('Laufende Abläufe') && DRAN.nichtGelesen.includes('Aufgaben')) throw new Error('Abläufe und Aufgaben nicht gelesen')
+    return { DRAN }
+  },
+}
