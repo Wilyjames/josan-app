@@ -1,3 +1,23 @@
+# PRÊT · S2-HANDELN · lot 20, « Der Zwilling » : qui agit, Tankbeleg, une seule question (23.12.2026, soir)
+
+App : `c4/s2-zwilling-zustaendig-1223` @ `6bff6743cfc`, deux commits sur `c4/app-gesamt-1223` @ `493e00334e5`. Page : `c4/s2-tankbeleg-1223` @ `e8797640654`, un commit sur `c4/seite-1223` @ `f91dd7371ac` ; le même en patch : `prets/S2-HANDELN-tankbeleg-seite.diff`.
+
+- **« Niemand zuständig »** : quand la ligne ne dit pas qui agit, le profil vient du catalogue. Rechnung fehlt → LN-Management ; Stunden ohne LV-Position → Projektmanager ; Schicht nicht bestätigt → Einsatzleitung ; Träger ohne Recht, Vertretung ohne Recht → Administrator ; Tankbeleg fehlt → Kraftstoff. Le passage du Zwilling en retard, freiné ou non parti → Administrator. Seul le nom affiché change, aucun droit. Sans clé.
+- **Le banc** `motor-zustaendig-1223` rougit si une règle du catalogue ou un événement n'a pas de profil.
+- **« Vertretung ohne Recht »** se tait quand l'horloge `fix:vertretung_recht_1217` donnerait ce droit à la personne. Le Hauptträger sans droit sonne toujours. Clé éteinte : comme hier.
+- **« Tankbeleg fehlt »** : la page range ces cas sous « Tankbeleg fehlt », plus sous « Wartet auf eine Prüfung ».
+- **Wochenkontingent** : une seule question, « Personen: 79 · Stunden je Woche: 40 ». 40 est la valeur que l'app suppose déjà sans contrat (ou `zielStunden`). Rien ne s'écrit sans le Ja ; une fiche changée entre-temps reste comme elle est ; « Rückgängig » retire exactement ce que ce Ja a écrit.
+
+**COORD2, à poser** : `20261223307000_josan_vertretung_gedeckt_1223` (retour joint, essayée sur PGlite, après `20261223305000` et `20261223306000`). **À allumer** : `zwilling:kontingent_einmal_1223` (fiche dans `docs/schalter`), sans migration.
+
+**À décider, COORD2** : deux noms diffèrent de ta liste, j'ai suivi le catalogue. Rechnung fehlt : LN-Management (toi : Verwaltung). Auffälligkeit im Dokument : Teamleiter (toi : Administrator). Pour changer : la ligne `besitzer` dans `lib/entscheidungen.js`, puis `BESITZER_BAUEN=1` sur le banc. À vérifier avant : si `besitzer` décide aussi qui reçoit la Glocke.
+
+- **Preuve** : bancs neufs verts, dont la migration (clé éteinte, allumée, six cas où elle doit encore sonner, retour, rejeu) ; `motor`, `planspiel1215/lesen`, `planspielFassung`, `zwillingNeu`, `vernetzung`, `stammdaten` joués ; page : `test-57-tankbeleg` (neuve) 2 sur 2 à 390 et 1440 ; l'app se bâtit.
+- **Rouges d'avant ce lot, inchangés** : `pont-projekte` (22 au lieu de 21), `referenzen20.gen.json` pas à jour, `test-25-stellen` D1 à 390 (« blockiert » dans 7 Tafeln).
+- **Pas fait** : la suite entière du dépôt ; un essai à l'écran de la question unique ; la vraie base, donc le compte des 18 cas après la pose n'est pas vérifié.
+
+---
+
 # PRÊT · S2-HANDELN · lot 19, les cartes ouvertes au toucher sont courtes (23.12.2026, soir)
 
 Branche `c4/s2-karte-1223` @ `1c258e2a93b`, un seul commit sur `c4/seite-1223` @ `eee04b0055c`. Le même en patch : `prets/S2-HANDELN-karte-seite.diff`. Ni clé ni migration, l'app ne change pas. Ordre du Chef de 19:40.

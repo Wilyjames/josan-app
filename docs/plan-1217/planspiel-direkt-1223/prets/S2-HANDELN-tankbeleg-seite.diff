@@ -1,0 +1,27 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-57-tankbeleg.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-57-tankbeleg.mjs
+new file mode 100644
+index 00000000000..e62d90a534a
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-57-tankbeleg.mjs
+@@ -0,0 +1,9 @@
++// Abnahme 57 · „Zur Betankung wurde kein Beleg nachgereicht“ ist ein fehlender Tankbeleg und keine Prüfung (COORD2, 23.12.2026: 19 Fälle). Alles ERFUNDEN.
++import { probe } from './lib.mjs';
++await probe('test-57-tankbeleg', process.argv[2], async (T) => {
++  await T.rechnet();
++  const r = await T.js(() => { const sag = (g, v, n = 'Probe') => { OBJ.push({ a: 'uhr', n, g, k: '', z: 'w', v }); return STAU.von(OBJ.length - 1).u; };
++    return { titel: sag('Tankbeleg fehlt', 'Kraftstoff'), satz: sag('Zur Betankung wurde kein Beleg nachgereicht.', 'Kraftstoff'), da: sag('Ein Beleg wurde nachgereicht', 'Kraftstoff'), pruef: sag('Der Tankbeleg ist noch nicht geprüft', 'Kraftstoff'), auff: sag('Auffälligkeit im Dokument', 'Teamleiter'), wer: STAU.wer([OBJ.length - 5, OBJ.length - 4]), name: STAU.name(OBJ.length - 4) }; });
++  T.pruefe('1 Der fehlende Beleg steht unter „Tankbeleg fehlt“, bei Kraftstoff', r.titel === 'beleg' && r.satz === 'beleg' && r.name === 'Tankbeleg fehlt' && r.wer.startsWith('Kraftstoff'), JSON.stringify(r));
++  T.pruefe('2 Was wirklich auf eine Prüfung wartet, bleibt dort', r.da === 'pruefen' && r.pruef === 'pruefen' && r.auff === 'pruefen', JSON.stringify(r));
++});
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/stau.js b/docs/plan-1217/planspiel-direkt-1223/seite/stau.js
+index 8823f94d1d6..eb2b78df6e2 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stau.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stau.js
+@@ -76,6 +76,7 @@ const STAU = (() => {
+     ['niemand', o => /^(signal|uhr)$/.test(o.a) && !o.v],
+     ['ablauf', (o, t) => o.a === 'uhr' && (o.z === 'x' || /Frist abgelaufen/.test(t))],
+     ['recht', (o, t) => /ohne Recht|Recht für den Ablauf/.test(t)],
++    ['beleg', (o, t) => /Tankbeleg fehlt|[Kk]ein (Tankb|B)eleg nachgereicht/.test(t)],   // vor „pruefen“: „kein Beleg nachgereicht“ wartet auf keine Prüfung, der Beleg fehlt (COORD2, 23.12.: 19 Fälle)
+     ['pruefen', (o, t) => /[Nn]och nicht geprüft|Prüfung (fehlt|unklar|durch)|warten? auf (die )?Prüfung|Rücklauf liegt vor|Zu klären|nachgereicht|Auffälligkeit|Erhalten, Prüfung/.test(t)],
+     ['ja', (o, t) => o.a === 'brief' || /nicht entschieden|Anfrage wartet auf|auf die Entscheidung|die Antwort fehlt/.test(t)],
+     ['bett', (o, t) => /Unterkunft ist noch nicht gefunden|ohne Unterkunft|kein Haus und kein Bett dafür/.test(t)],
