@@ -26,6 +26,15 @@ export function personFinden(sd, { name, id }) {
   return p.length === 1 ? { name: txt(p[0].name), maId: txt(p[0].id) } : { nein: p.length ? `Es gibt ${p.length} Personen mit dem Namen ${name}.` : `${name} steht nicht in den Stammdaten.` };
 }
 
+/** « Halle Nord, Do 24.12. · Bett fehlt: 6 Nächte » : la Baustelle, le jour et la chose. « Weg C: 1 Person springt ein: 1 Punkt klären » ne disait rien à qui reçoit
+ *  l'Aufgabe, et deux Schichten différentes avaient le même titre : la deuxième était refusée (« Diese Aufgabe ist schon offen », vu en Staging le 23.12.2026). */
+function aufgabeTitel(wahl, wochen, eigen, n) {
+  const ids = new Set(eigen.flatMap((o) => o.ids || [])), gemeint = wahl.schichten.filter((s) => ids.has(s.id)), l = gemeint.length ? gemeint : wahl.schichten, erste = l[0];
+  if (!erste) return `${wahl.titel}: ${n === 1 ? "1 Punkt" : `${n} Punkte`} klären`;
+  const w = wochen.get(erste.weekTag), tag = w ? datum(tagIso(w.monday, erste.tag)).slice(0, 6) : "", wo = `${erste.bau || "Schicht"}, ${TAGE[erste.tag].slice(0, 2)}${tag ? ` ${tag}` : ""}${l.length > 1 ? ` und ${l.length === 2 ? "1 weitere Schicht" : `${l.length - 1} weitere Schichten`}` : ""}`;
+  return (n === 1 ? `${wo} · ${txt(eigen[0].titel || eigen[0].text).replace(/\s*\([^()]*→[^()]*\)\s*$/, "")}` : `${wo}: ${n} Punkte klären`).slice(0, 160);
+}
+
 export async function uebersetzen(wahl, p) {
   const f = p.fenster();
   if (!f || !f.stammdaten || !(f.stammdaten.mitarbeiter || []).length || !(f.weeks || []).length || typeof f.updateWeek !== "function") return { nichtGelesen: "Der Wochenplan und die Stammdaten sind hier noch nicht geladen.", aktionen: [], selbst: [], punkte: [], haelt: [] };
@@ -79,8 +88,8 @@ export async function uebersetzen(wahl, p) {
   // une Aufgabe pour ce que quelqu'un doit faire ; « noch zu bestätigen » est dit, sans charger personne (sauf le lit : il faut l'attribuer)
   const zuTun = wahl.offen.filter((x) => x.hand || x.z === "f" || (x.z === "w" && x.profil === "unterkunft"));
   for (const profil of new Set(zuTun.map((x) => x.profil))) {
-    const l = [...new Set(zuTun.filter((x) => x.profil === profil).map((x) => (x.titel && x.titel !== x.text ? `${x.titel}. ${x.text}` : x.text)))];
-    aktionen.push({ art: ART.aufgabe, objekt: { typ: "aufgabe", id: profil }, werte: { besitzerRolle: profil, titel: `${wahl.titel}: ${l.length === 1 ? "1 Punkt" : `${l.length} Punkte`} klären`, beschreibung: `Aus dem Planspiel.\n${l.map((t) => `- ${t}`).join("\n")}`, prioritaet: "wichtig", ...(frist ? { deadline: frist } : {}) }, basis: {} });
+    const eigen = zuTun.filter((x) => x.profil === profil), l = [...new Set(eigen.map((x) => (x.titel && x.titel !== x.text ? `${x.titel}. ${x.text}` : x.text)))];
+    aktionen.push({ art: ART.aufgabe, objekt: { typ: "aufgabe", id: profil }, werte: { besitzerRolle: profil, titel: aufgabeTitel(wahl, wochen, eigen, l.length), beschreibung: `Aus dem Planspiel.\n${l.map((t) => `- ${t}`).join("\n")}`, prioritaet: "wichtig", ...(frist ? { deadline: frist } : {}) }, basis: {} });
   }
   aktionen.forEach((a, i) => { a.id = `f${i + 1}`; });
   return { aktionen, selbst, punkte, haelt: fertig.length ? [...new Set([...sperre].filter(([t]) => fertig.some((x) => x.weekTag === t)).flatMap(([, l]) => l))] : [] };
