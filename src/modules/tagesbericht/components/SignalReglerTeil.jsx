@@ -14,7 +14,7 @@ import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) porte visuelle 6 : les icônes au trait du design system
-import { reglerRepository } from "../zwillingSignalRegler.js"; import { tiefZu } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../../zwillingRegler/NurAnsehen.jsx";
+import { reglerRepository } from "../zwillingSignalRegler.js"; import { tiefZu, nurAnsehen } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../../zwillingRegler/NurAnsehen.jsx";
 import { reglerKatalog, geltenderRegler, reglerAenderung, reglerVergleich, reglerText, reglerZeilen, reglerFehler, reglerVersionZeilen,
   reglerName, reglerStandText, REGLER_TEXT as T, REGLER_PRIO, REGLER_GESPERRT } from "../signalRegler.js";
 
@@ -40,7 +40,7 @@ export default function SignalReglerTeil({ repo = reglerRepository, start = null
   const lesen = async () => {
     let a;
     try { a = await repo.lesen(); } catch { a = null; }
-    if (a && istFehler(a)) { const f = reglerFehler(a); if (f.gesperrt) setGesperrt(f.text); setAntwort(null); return; }
+    if (a && istFehler(a)) { const f = reglerFehler(a); if (f.gesperrt) setGesperrt(nurAnsehen(f.text)); setAntwort(null); return; }
     setAntwort(antwortOk(a) ? a : null);
   };
   const oeffnen = async () => {
@@ -77,9 +77,9 @@ export default function SignalReglerTeil({ repo = reglerRepository, start = null
   const leeren = () => { setSim(null); setGrund(""); setTage(null); setPrio(""); };
   const fehler = async (res) => {
     const f = reglerFehler(res);
-    if (f.gesperrt) setGesperrt(f.text);
+    if (f.gesperrt) setGesperrt(nurAnsehen(f.text));
     if (f.neuLaden) { setSim(null); await lesen(); }
-    setMeldung({ fehler: true, text: tt(f.text) });
+    setMeldung({ fehler: true, text: tt(f.gesperrt ? nurAnsehen(f.text) : f.text) });
   };
   // ÜBERNEHMEN : le seul geste qui écrit
   const uebernehmen = async () => {

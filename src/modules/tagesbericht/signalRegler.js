@@ -18,7 +18,7 @@
 //  CE FICHIER EST PUR : ni React, ni I/O, ni horloge. Des nombres, aucun nom de personne, aucune donnée de paie.
 // ============================================================
 
-import { nurAnsehen } from "../../lib/planspielRecht1223.js"; const txt = (v) => (v == null ? "" : String(v).trim());
+const txt = (v) => (v == null ? "" : String(v).trim());
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 const liste = (x) => (Array.isArray(x) ? x.filter(istObj) : []);
 const ganz = (x) => Number.isInteger(x);
@@ -204,7 +204,7 @@ export function reglerZeilen(r) {
 /** La réponse d'erreur d'un dépôt ({ fehler, code }) en mots ; { text, gesperrt, neuLaden }. PT409 arrive en 40001 (fehlerAus). */
 export function reglerFehler(r) {
   const code = txt(r && r.code); const f = txt(r && r.fehler);
-  if (code === "42501") return { text: nurAnsehen(REGLER_TEXT.kein_recht), gesperrt: true, neuLaden: false };
+  if (code === "42501") return { text: REGLER_TEXT.kein_recht, gesperrt: true, neuLaden: false };
   if (code === "PT409" || code === "40001") return { text: REGLER_TEXT.konflikt, gesperrt: false, neuLaden: true };
   if (code === "55000" && (r.simulation === true || /Simulation/.test(f))) return { text: "Ohne aktuelle Simulation keine Übernahme — bitte erneut „Simulieren“.", gesperrt: false, neuLaden: false };
   if (code === "55000") return { text: REGLER_TEXT.aus, gesperrt: true, neuLaden: false };

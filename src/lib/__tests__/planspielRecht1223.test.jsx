@@ -13,7 +13,7 @@ import { refus5Text } from "../../modules/zwillingRegler/stufe5/stand.js";
 import { fehlerText } from "../../modules/zwillingNeu/steuerung/tun.js";
 import { rechteAus } from "../../modules/zwillingNeu/steuerung/lesen.js";
 import { steuerungFehler } from "../../modules/tagesbericht/netzSteuerung.js";
-import { reglerFehler } from "../../modules/tagesbericht/signalRegler.js";
+import { kanalFehler } from "../../modules/tagesbericht/signalKanal.js";
 import { rueckFehlerText, RUECK_NUR_GF } from "../../modules/v2/ansicht/selbst/faelle.js";
 import Steuerung from "../../modules/zwillingNeu/steuerung/Steuerung.jsx";
 import { daten, JETZT } from "../../modules/zwillingNeu/steuerung/__tests__/beispiel.js";
@@ -41,7 +41,7 @@ describe("le droit", () => {
     als("mitarbeiter"); expect(simulierenDarf(true)).toBe(false);
   });
   it("un refus se dit partout avec la même phrase ; les autres refus ne changent pas", () => {
-    const f = [laden.refusText, ls.refusText, sk.refusText, e7.refusText, refus5Text, fehlerText, (r) => steuerungFehler(r).text, (r) => reglerFehler(r).text, (r) => rueckFehlerText(r, "x")];
+    const f = [laden.refusText, ls.refusText, sk.refusText, e7.refusText, refus5Text, fehlerText, (r) => steuerungFehler(r).text, (r) => kanalFehler(r).text, (r) => rueckFehlerText(r, "x")];
     const nein = { fehler: "nein", code: "42501" }, anders = { fehler: "nein", code: "22023" };
     const hier = f.map((g) => g(nein)), hierAnders = f.map((g) => g(anders));
     expect(hier).not.toContain(NUR_ANSEHEN); expect(hier).toContain(RUECK_NUR_GF);
