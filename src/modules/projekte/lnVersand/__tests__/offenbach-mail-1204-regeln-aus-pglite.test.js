@@ -46,20 +46,24 @@ const schalten = (wert) => (wert === undefined
   ? w.q("update public.app_config set value = value - $1 where key = 'read_from'", [SCHALTER])
   : w.q("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify({ [SCHALTER]: wert })]));
 const ohneIds = (r) => JSON.parse(JSON.stringify(r, (k, v) => (["versand_id", "reprise"].includes(k) ? (v == null ? v : "<id>") : v)));
+// P5 23.12 (corrections sans clé, écarts VOULUS avec la prod d'alors, retirés des deux côtés) : trois champs de plus dans « eingang »,
+// le résultat du passage gardé (ln_mail_lauf_ergebnis), et la cloche « fehlt » qui ne dit plus « versendet » quand rien n'est parti.
+const ohneP5 = (r) => { if (r && r.eingang) for (const k of ["ohne_pdf", "boxen", "fehler"]) delete r.eingang[k]; return r; };
+const P5_TEXT = ["für diese KW wurde noch nichts versendet", "versendet wurden nur die freigegebenen"];
 
 /** Tout ce que l'edge a fait, sans ids ni horodatages (séquences non annulées par le rollback). */
 async function spur(antworten) {
   return {
-    antworten: antworten.map(ohneIds),
+    antworten: antworten.map(ohneIds).map(ohneP5),
     post: w.graph.postfach.map((x) => ({ von: x.absender, s: x.message.subject, t: x.message.body.content, an: x.message.toRecipients,
       cc: x.message.ccRecipients, bcc: x.message.bccRecipients, f: x.message.attachments.map((a) => a.name) })),
     graph: w.graph.anrufe.map((a) => `${a.m} ${a.host}${a.pfad}`),
     // ordre total (le décor trie par rôle seulement : à rôle égal, l'ordre de lecture n'est pas fixé)
-    glocken: (await w.glocken()).map((g) => JSON.stringify({ ...g, zurueckgezogen_am: g.zurueckgezogen_am ? "<zeit>" : null })).sort(),
+    glocken: (await w.glocken()).map((g) => JSON.stringify({ ...g, text: String(g.text).replace(P5_TEXT[0], P5_TEXT[1]), zurueckgezogen_am: g.zurueckgezogen_am ? "<zeit>" : null })).sort(),
     versand: (await w.versand()).map(({ projekt_key, periode_schluessel, art, grund, absender, empfaenger_anzahl, empfaenger_hash, status, versuche, fehler }) =>
       ({ projekt_key, periode_schluessel, art, grund, absender, empfaenger_anzahl, empfaenger_hash, status, versuche, fehler })),
     adressen: await w.q("select adresse, testmail_status from public.ln_mail_absender order by adresse"),
-    rpcs: [...w.rpcs],
+    rpcs: w.rpcs.filter((x) => !["ln_mail_lauf_ergebnis", "ln_mail_lns"].includes(x))   /* P5 lot 2 : une lecture des LN par passage, au lieu d'une par projet et par semaine */,
   };
 }
 
