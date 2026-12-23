@@ -92,6 +92,9 @@ const BASIS_VB = {
   "aus|aus|dreiKaesten|": ["50f58c6a0c7c211d", "8dd5696b666cfbed", "931eedd889639300"],
 };
 // LAGE KLAR 23.12 (sans clé, défaut signalé par le Chef) : les empreintes de la Lage sont relevées à nouveau, « nicht gemessen » y est devenu la valeur et sa raison.
+// h98 (conceptReste/FadenPremium.jsx, 23.12) : un seul sélecteur CSS a changé, [aujourd'hui, avant] ; tout autre octet reste comparé.
+const FADEN = [".zp-raster.zp-raster[data-drei]:has(.zfp-offen)>:where(.zp-abschnitt,.zp-karte){grid-column:auto}", ".zp-raster.zp-raster[data-drei]:has(.zfp-offen)>*{grid-column:auto}"];
+const ohneFadenCss = (s) => s.split(FADEN[0]).join(FADEN[1]);
 const BASIS_LAGE = {
   "prod|null": "3c033ebd8140b69e", "prod|3": "f1b3e531b848a4ce", "prod|4": "6f653a107baf73f6",
   "kopfAus|null": "830d5da636c2e887", "kopfAus|3": "64de7ebe06563e57", "kopfAus|4": "1f9befdb851d1efb",
@@ -268,7 +271,7 @@ describe("③ R51 · clé AN : « 69 Std. zu prüfen », jamais une perte défin
 describe("④ R51 · AUS : la Lage d'aujourd'hui, à l'octet", () => {
   it("clé absente, « aus », « AN », vide : HTML identique à la base, fermé et maillons 3 / 4 ouverts, frise AN et AUS, lesbar AN", async () => {
     for (const [nom, extra] of Object.entries(LAGE_VARIANTEN)) for (const offen of [null, 3, 4]) for (const v of AUS_WERTE) {
-      const html = ohneKetteCss(await lage(mit({ ...W.PROD, ...extra }, PRUEFEN, v), offen)), k = `${nom}|${offen}`;
+      const html = ohneFadenCss(ohneKetteCss(await lage(mit({ ...W.PROD, ...extra }, PRUEFEN, v), offen))), k = `${nom}|${offen}`;
       if (k in BASIS_LAGE_K8912) {
         expect(html).toContain('data-lesbar="rahmen"');
         expect(sha(html), `${k} · ${v} (base + K8/9/12 + E8)`).toBe(BASIS_LAGE_K8C[k]);
