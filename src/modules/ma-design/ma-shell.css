@@ -321,3 +321,5 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
   html[data-tel-premium] .maapp .mx-sd-sec h4 small { font-size: var(--mx-fs-xs); }
   html[data-tel-premium] .maapp .mc-frise li { font-size: var(--mx-fs-xs); }
 }
+/* 23.12 : « Fahrgemeinschaft … fährt » sur deux lignes (nuit, 320) : la marge négative de la cible mordait sur la ligne d'après ; la place revient en dedans. */
+.maapp .mx-hero .mx-meta .mx-hm.mx-hm { padding-block: calc((var(--mx-ziel) - 1.45em) / 2); text-align: start; }

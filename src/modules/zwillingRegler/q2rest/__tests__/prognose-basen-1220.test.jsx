@@ -140,7 +140,7 @@ describe("③ clé AUS = l'octet de la prod 437ee538df", () => {
     expect(prod(KARTE).length).toBeGreaterThan(5000);
     expect(aktuell(KARTE)).toBe(prod(KARTE));
   });
-  it("Vorausblick.jsx = la prod + cinq éditions nommées (dossierGelesen, deux imports, un « {null} » clé AUS, une carte de plus clé AUS)", () => {
+  it("Vorausblick.jsx = la prod + six éditions nommées (maFunktionen, dossierGelesen, deux imports, un « {null} » clé AUS, une carte de plus clé AUS)", () => {
     const a = 'import { prognoseIstAn } from "../../q2rest/prognoseIst.js"; import PrognoseIstKarte from "../../q2rest/PrognoseIstKarte.jsx";';
     const b = "<>{karte}<PrognoseIstKarte v={vg} /></>";
     const p = prod(VORAUS);
@@ -157,7 +157,9 @@ describe("③ clé AUS = l'octet de la prod 437ee538df", () => {
     // C2 23.12 (C2-BAUSTELLE-GANZ) : ein nicht gelesenes Personaldossier zählt nicht als leer — ein Import, eine Bedingung
     const c2 = (x) => { expect(x).toContain(' import { dossierGelesen } from "../../../verwaltung/dossierGelesen.js";'); expect(x).toContain("abl = q && q.vw && !dossierGelesen(vw) ? null : vorschau({ weeks");
       return x.replace(' import { dossierGelesen } from "../../../verwaltung/dossierGelesen.js";', "").replace("abl = q && q.vw && !dossierGelesen(vw) ? null : vorschau({ weeks", "abl = vorschau({ weeks"); };
-    expect(c2(aktuell(VORAUS))).toBe(mitR8);
+    // MA-TELEFON 23.12 (R24) : la Lage compte avec les fonctions du personnel, comme la carte du Wochenplan
+    const r24 = (x) => { const neu = " maFunktionen: vw.maFunktionen || null,", rem = "   // R24 : les fonctions du personnel, comme la carte du Wochenplan"; expect(x.split(neu)).toHaveLength(2); return x.replace(neu, "").replace(rem, ""); };
+    expect(c2(r24(aktuell(VORAUS)))).toBe(mitR8);
   });
   it("bildschirme.js = la prod + le paramètre « einheit » (défaut « Std. ») : aucune autre ligne ne change", () => {
     const p = prod(MOTOR);
