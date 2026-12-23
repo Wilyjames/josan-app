@@ -837,7 +837,7 @@ export default function Zeiterfassung({
           // seulement au survol : au téléphone, un title ne se lit pas.
           const ailleurs = [nachweisKnopf ? wo("nachweis") : "", wo("lnw"),
             onMonatAbschliessen ? "" : ABSCHLUSS_OHNE_ZIEL].filter(Boolean);
-          return ailleurs.length ? (
+          return ailleurs.length && !rolleAus ? (   // MA-TELEFON 23.12 : les boutons cachés au Sakra n'ont plus de phrase qui les explique
             <p className="ze-wo" data-anker="ze-wo">
               {ailleurs.map((t) => <span key={t}>{tt(t)}</span>)}
             </p>
