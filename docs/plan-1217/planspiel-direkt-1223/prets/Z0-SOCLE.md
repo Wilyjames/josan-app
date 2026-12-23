@@ -237,3 +237,12 @@ Mesuré au banc à 360 × 780 (avant 07bb8ea76f3, après 8b85b739729), base inve
 
 Les mots du premier écran montent, car plus de choses y tiennent. La Lage garde ici son ancien ordre : le haut, « Bei dir » et la liste fermée en bas sont chez S5.
 Pas fait : suite complète, Safari, vrai téléphone, page Mitarbeiter (feuille sur feuille). La correction du droit médical est testée (15 profils), pas revue au banc.
+
+## Un sha pour ABNAHME-3 : 53acefb20d0965883f4a0509f34cdfda336fe843 (branche `c4/h98-zeile-1223`)
+Contient `c4/h98-konto-1223` @ f69f3b499a4 et A2 c6ba7a3a31e (semaines groupées).
+- **Noms de documents** (`kern/nachweisName.js`, une seule règle, aussi pour Entscheidungen) : à la publication, un nom médical devient « medizinisch », pour `pflicht_vor_einsatz` et `nachweis_laeuft_ab`. Avec `dokumente.medizinisch.select`, le poste lit le nom dans ses propres données. Id, cause et fermeture ne changent pas. Limite : un fait déjà publié garde l'ancien nom au serveur jusqu'à sa prochaine publication ; la lecture le cache.
+- **La ligne** : le jour n'est jamais coupé, à Mein Zwilling comme à Entscheidungen ; bouton d'un ou deux mots sur une ligne ; « Das entscheidet: … » de S5 gardé.
+- **Fehlende Rechnungen** : règle M4 seule. Personne n'a mesuré : « nicht gelesen » dans « Mehr zu dieser Seite ». Le correctif de Z1 (a7ea80f8b12) sur l'ancienne règle est remplacé.
+- **Banc, profils l'un après l'autre** : unterkunft, lohn (« nicht gelesen »), chefin 73, unterkunft 73, lohn 73 ; et lnb, unterkunft, lohn, einsatzleiter, verwaltung : 73 partout. Lignes de 52 px, boutons de 44 px.
+- **Tests** : 6848 verts, 6 rouges, tous aussi rouges sur f69f3b499a4 : `chiffres-lage-1215` (4) et `k713-1215` (1), « clé éteinte = identique à l'octet » ; `rueckkehr-1219` (1), MeinZwillingNeu.jsx importe le moteur Rückkehr. Pour k713, premier rouge : d90ce8d8c9b, la réunion de 3e990376b56.
+- **Pas fait** : suite entière, Safari, vrai téléphone, vraie base.
