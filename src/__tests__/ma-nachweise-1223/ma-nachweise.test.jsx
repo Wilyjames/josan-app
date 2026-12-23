@@ -110,3 +110,10 @@ describe("⑥ ⑦", () => {
   });
   it("le Sakra a le Bautagebuch sur sa Schicht", () => expect(quelle("src/modules/maDesign2/plan/Plan.jsx")).toMatch(/binSakra && geplant \? <BautagebuchKnopf/));
 });
+
+describe("⑨ « Meine Dokumente » : ein vergangener Tag heißt « abgelaufen am »", () => {
+  it("der letzte Tag gilt noch, der Tag danach nicht mehr, ohne Datum nichts", () => {
+    const j = new Date("2026-12-23T10:00:00Z"), f = nachweisStand.dokumentAbgelaufen;
+    expect([f("2026-12-22", j), f("2026-12-23", j), f("2027-01-01", j), f("", j), f(null, j)]).toEqual([true, false, false, false, false]);
+  });
+});

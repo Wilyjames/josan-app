@@ -32,6 +32,8 @@ export const NACHWEIS_OHNE_NETZ_TEXT = "Nachweis gespeichert — er wird gesende
 export const DATEI_NACHGEREICHT_TEXT = "Datei nachgereicht";
 export const DATEI_NACHREICHEN_OHNE_NETZ_TEXT = "Ohne Netz kann die Datei nicht hochgeladen werden — bitte mit Netz noch einmal.";
 
+/** MA-2 (23.12.2026) — « Meine Dokumente » schrieb « gültig bis » auch bei einem Tag, der vorbei ist. Der letzte Tag selbst gilt noch. */
+export const dokumentAbgelaufen = (ablauf, jetzt = new Date()) => { const t = String(ablauf || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(t) && t < jetzt.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }); };
 /** Le contrôle de la Verwaltung pour UNE ligne de « Meine Nachweise ».
  *  `verw` : state:verwaltung tel que le Mitarbeiter le lit (null = pas lu) ;
  *  `glocken` : ses cloches (motif d'un refus). Rend null quand on ne sait pas. */
