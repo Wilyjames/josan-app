@@ -107,6 +107,33 @@ export function vergleichen(app, seite, { gelesenApp = null, gelesenSeite = null
   })
 }
 
+// Wochenplan et Einsatzleitung nomment la même Schicht autrement : « schicht:2026-12-21:0-0 » et « schicht:0-0 » (comme `merke` de bauen.mjs)
+const einId = (id) => String(id).replace(/^schicht:\d{4}-\d\d-\d\d:(\d+-\d+)$/, 'schicht:$1')
+export const BRUECKEN = Object.freeze(['person', 'einweisung', 'fahrzeug', 'fahrt', 'unterkunft', 'material', 'kraftstoff', 'system'])
+/**
+ * Les nombres écrits sur la carte : « blockiert » de chaque bâtiment (a3-karte#zahlHaus) et « wartet » de chaque pont.
+ * `haeuser` : { [haus]: { ort, modell } } (modell = l'écran de la maison dans l'app : objekte, achse.stufen) ; `d1` : h, o, def, bruecke.
+ * Un objet sans étape (stufe null) a sa propre maison (personne, chantier) : il n'est pas compté ici.
+ * Côté app : chaque objet une fois, par sa Kennung, dans toutes les maisons du même bâtiment.
+ */
+export function kartenZahlen(d1, haeuser) {
+  const rot = new Map(), seite = new Map(), aus = []
+  for (const [h, { ort, modell }] of Object.entries(haeuser)) {
+    if (!modell) continue
+    if (!rot.has(ort)) rot.set(ort, { ids: new Set(), haeuser: [], ohneRaum: 0 })
+    const z = rot.get(ort), raeume = new Set(L(modell.achse && modell.achse.stufen).map((q) => q.id)); z.haeuser.push(h)
+    for (const o of L(modell.objekte)) if (o.zustand === 'blockiert' && o.stufe != null) { z.ids.add(einId(o.id)); if (!raeume.has(o.stufe)) z.ohneRaum += 1 }
+    const H = d1.h && d1.h[h]; if (H) seite.set(ort, Math.max(seite.get(ort) || 0, h === 'finanzen' && ort === 'prof.chefin' ? 0 : L(H.r).reduce((n, r) => n + L(r.d).filter((i) => d1.o[i].z === 'x').length, 0)))
+  }
+  for (const [ort, z] of rot) aus.push({ id: `haus.${ort}`, haeuser: z.haeuser, app: z.ids.size, seite: seite.has(ort) ? seite.get(ort) : null, ohneRaum: z.ohneRaum, stand: !seite.has(ort) ? 'nicht gelesen' : seite.get(ort) === z.ids.size ? 'gleich' : 'abweichung' })
+  const el = haeuser.einsatzleitung && haeuser.einsatzleitung.modell
+  if (el) for (const b of BRUECKEN) {
+    const app = L(el.objekte).filter((o) => o.art === 'schicht' && L(o.bedingungen).some((x) => x.id === b && (x.zustand === 'offen' || x.zustand === 'blockiert'))).length, q = d1.bruecke && d1.bruecke[b === 'person' ? 'person_regel' : b], s = q ? L(q.r[1]).length : null
+    aus.push({ id: `bruecke.${b}`, app, seite: s, stand: s == null ? 'nicht gelesen' : s === app ? 'gleich' : 'abweichung' })
+  }
+  return aus
+}
+
 /** Lage et Wochenplan se tiennent : gefordert = Stunden des Plans + Stunden der offenen Posten. Le reste est rendu Schicht par Schicht. */
 export function lageGegenPlan(schichten, woche) {
   const p = new Map(schichten.map((s) => [s.id, s.minuten])), zeilen = []

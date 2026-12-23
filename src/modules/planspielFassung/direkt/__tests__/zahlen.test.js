@@ -1,6 +1,6 @@
 // Une épreuve par chiffre (contrat 1223, ligne 38). Données INVENTÉES.
 import { describe, it, expect } from 'vitest'
-import { ZAHLEN_LISTE, schichtenAus, zahlenApp, zahlenSeite, vergleichen, geldAus, lageGegenPlan } from '../pruefung/zahlen.js'
+import { ZAHLEN_LISTE, schichtenAus, zahlenApp, zahlenSeite, vergleichen, geldAus, lageGegenPlan, kartenZahlen } from '../pruefung/zahlen.js'
 import { teil } from '../teile/zahlen.js'
 import { teilFehler } from '../lauf.js'
 
@@ -45,6 +45,18 @@ describe('règles', () => {
     const s = schichtenAus(PLAN), w = (id, minuten) => ({ schichtId: `21.12-27.12.26|${id}`, minuten })
     expect(lageGegenPlan(s, [w('0|0', 1350), w('1|1', 930), w('3|3', 450)])).toEqual({ zeilen: [{ id: '0-0', offenePosten: 450 }], minuten: 450, stimmt: true })
     expect(lageGegenPlan(s, [w('0|0', 900), w('1|1', 930)]).stimmt).toBe(false)
+  })
+  it('la carte : deux maisons dans un bâtiment, chaque objet une fois ; un objet sans pièce est nommé', () => {
+    const m = (ids, stufe = 'a') => ({ achse: { stufen: [{ id: 'a' }] }, objekte: ids.map((id) => ({ id, art: 'beleg', stufe, zustand: 'blockiert' })) }), d1 = { o: [{ z: 'x' }, { z: 'x' }, { z: 'ok' }], h: { eins: { r: [{ d: [0, 2] }] }, zwei: { r: [{ d: [1] }] }, drei: { r: [{ d: [] }] } } }
+    const [a, b] = kartenZahlen(d1, { eins: { ort: 'p', modell: m(['x']) }, zwei: { ort: 'p', modell: m(['y']) }, drei: { ort: 'q', modell: m(['z'], 'weg') } })
+    expect(kartenZahlen(d1, { drei: { ort: 'q', modell: m(['z'], null) } })[0]).toMatchObject({ app: 0, stand: 'gleich' })
+    expect(kartenZahlen(d1, { eins: { ort: 'p', modell: m(['schicht:0-0']) }, zwei: { ort: 'p', modell: m(['schicht:2026-12-21:0-0']) } })[0].app).toBe(1)
+    expect(a).toMatchObject({ app: 2, seite: 1, stand: 'abweichung', ohneRaum: 0 }); expect(b).toMatchObject({ app: 1, seite: 0, stand: 'abweichung', ohneRaum: 1 })
+  })
+  it('les ponts : une Schicht qui attend compte une fois, un pont absent n’est pas 0', () => {
+    const el = { objekte: [{ id: '1', art: 'schicht', bedingungen: [{ id: 'fahrzeug', zustand: 'blockiert' }, { id: 'person', zustand: 'offen' }] }, { id: '2', art: 'schicht', bedingungen: [{ id: 'fahrzeug', zustand: 'ok' }] }] }
+    const z = Object.fromEntries(kartenZahlen({ bruecke: { fahrzeug: { r: [[], [7], []] }, person_regel: { r: [[], [], []] } } }, { einsatzleitung: { ort: 'e', modell: el } }).map((x) => [x.id, x]))
+    expect(z['bruecke.fahrzeug'].stand).toBe('gleich'); expect(z['bruecke.person']).toMatchObject({ app: 1, seite: 0, stand: 'abweichung' }); expect(z['bruecke.material']).toMatchObject({ seite: null, stand: 'nicht gelesen' })
   })
   it('le Teil a la bonne forme', () => { expect(teilFehler(teil)).toEqual([]) })
 })

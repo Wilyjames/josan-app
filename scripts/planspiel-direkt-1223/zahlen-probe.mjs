@@ -1,6 +1,6 @@
 // L'épreuve des chiffres (contrat 1223, ligne 38) : sur le monde inventé, à la même minute gelée, chaque compteur de la page face à sa source.
 //  Le côté « page » suit les scripts d'origine (s2, s3, f/g3, f/stunde) et les formules de bauer/bauen.mjs et de seite/teile ; le côté « app » vient du Teil `zahlen`.
-//   node scripts/planspiel-direkt-1223/zahlen-probe.mjs --ausfuhr <bus>/docs/plan-1217/planspiel-direkt-1223/ausfuhr --welt <welt.tar> --karte <CLES.tsv> [--jetzt 2026-12-23T10:00:00Z] [--konstat] [--korrigiert]
+//   node scripts/planspiel-direkt-1223/zahlen-probe.mjs --ausfuhr <bus>/docs/plan-1217/planspiel-direkt-1223/ausfuhr --welt <welt.tar> --karte <CLES.tsv> [--jetzt 2026-12-23T10:00:00Z] [--konstat] [--korrigiert] [--muster <d1.json>]
 //  --korrigiert : --konstat, plus les quatre règles proposées aux fenêtres propriétaires (annulées dehors, heures par personne, nenner compté, passé hors de « Gefährdet »).
 //  --konstat : pose d'abord les constats de Durchführung lus par `quellen` (la correction proposée). Lecture seule, PGlite, aucun réseau.
 import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
@@ -49,4 +49,11 @@ const seite = P.zahlenSeite({ d1: { bahn, bs }, d2: { sh, m: { kosten: { c: { g:
 const T = P.vergleichen(Z.werte, seite, { gelesenApp: Z.gelesen, gelesenSeite: K.jetzt });
 console.log(`\nStand ${K.heute} ${K.uhr} · Teil zahlen ${ms} ms · nicht gelesen: ${Z.nichtGelesen.join(", ") || "nichts"}${konstat ? " · mit Konstaten" : ""}`);
 for (const z of T) console.log([z.stand.padEnd(18), z.name.padEnd(30), "Seite", String(z.seite).padStart(8), "App", String(z.app).padStart(8), z.einheit, z.abstand ? `Abstand ${z.abstand}` : "", z.grund || ""].join(" "));
+// la carte : pièces et ponts comme bauer/bauen.mjs (zimmer, bruecke) ; bâtiment de chaque maison : D1.def[haus].o (muster)
+const MU = arg("muster"); if (MU) {
+  const DEF = JSON.parse(fs.readFileSync(MU, "utf8")).def, AUSN = { einsatzleitung: "profil/einsatzleiter", projektmanager: "profil/projektmanager", statistiker: "profil/statistiker", chefin: "profil/chefin", administrator: "profil/master", teamleiter: "profil/teamleiter" }, haeuser = {}, o = [], h = {};
+  for (const [n, d] of Object.entries(DEF)) { const m = n === "sakra" ? null : (g.BAU[AUSN[n] || n] || {}).m; haeuser[n] = { ort: d.o, modell: m || null }; if (m) h[n] = { r: ((m.achse && m.achse.stufen) || []).map((q) => ({ d: (m.objekte || []).filter((x) => x.stufe === q.id).map((x) => o.push({ z: x.zustand === "blockiert" ? "x" : "" }) - 1) })) }; }
+  const bruecke = Object.fromEntries(P.BRUECKEN.map((b) => [b === "person" ? "person_regel" : b, { r: [[], EL.filter((x) => (x.bedingungen || []).some((y) => y.id === b && (y.zustand === "offen" || y.zustand === "blockiert"))).map((x) => x.id), []] }]));
+  for (const z of P.kartenZahlen({ o, h, bruecke }, haeuser)) console.log([z.stand.padEnd(18), z.id.padEnd(26), "Seite", String(z.seite).padStart(4), "App", String(z.app).padStart(4), z.haeuser ? z.haeuser.join("+") : "", z.ohneRaum ? `ohne Raum ${z.ohneRaum}` : ""].join(" "));
+}
 console.log("Lage gegen Plan:", JSON.stringify(Z.plan)); console.log("HTTP-Fehler", JSON.stringify(boese), "· Schreibversuche (abgelehnt)", schreiben.length, JSON.stringify(Object.entries(schreiben.reduce((a, x) => ((a[x] = (a[x] || 0) + 1), a), {}))), "· gleich", T.filter((z) => z.stand === "gleich").length, "von", T.length); process.exit(0);
