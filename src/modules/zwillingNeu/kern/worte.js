@@ -52,6 +52,13 @@ export const WORTE = Object.freeze({
   kette_schritt_wartet: w("Schritte in Abläufen", "Ein Schritt wartet auf dich", "Der Ablauf bleibt bei dir stehen.", "Schritt öffnen"),
   frist_droht: w("Nahe Fristen", "Eine Frist läuft bald ab", "Danach ist die Sache überfällig.", "Öffnen"),
   traeger_ohne_recht: w("Fehlende Rechte", "Eine Person kann ihren Schritt nicht öffnen", "Kommt der Schritt zu ihr, bleibt er liegen.", "Rechte öffnen"),
+  // ce que les assistants de l'app publient dans la même file (zwillingZustand/assistenten.js)
+  besetzung_abweichung: w("Besetzung weicht ab", "Die Besetzung passt nicht zum Auftrag", "Auf der Baustelle sind zu viele oder zu wenige Personen.", "Plan öffnen"),
+  fahrgemeinschaft_problem: w("Probleme mit der Fahrt", "Eine Fahrgemeinschaft hat ein Problem", "Das Team kommt vielleicht nicht an.", "Fahrt öffnen"),
+  kraftstoff_plausibilitaet: w("Tankbelege zu prüfen", "Ein Tankvorgang wirkt ungewöhnlich", "Eine falsche Ausgabe bleibt unbemerkt.", "Tankvorgang öffnen"),
+  ln_pruefscore: w("Leistungsnachweise mit Fragen", "Ein Leistungsnachweis hat offene Fragen", "Die Rechnung für diese Stunden wartet.", "Leistungsnachweis öffnen"),
+  statistik_massnahme: w("Maßnahmen aus der Statistik", "Eine Maßnahme ist fällig", "Die Zahlen verbessern sich nicht.", "Maßnahme öffnen"),
+  unterkunft_leerstand: w("Leere Unterkünfte", "Eine Unterkunft steht leer", "Sie kostet weiter Miete.", "Unterkunft öffnen"),
   lohn_ist_abweichung: w("Lohn", "Im Lohn ist etwas zu klären", null, "Lohn öffnen"),
   lohn_abrechnung_ungesehen: w("Lohn", "Im Lohn ist etwas anzusehen", null, "Öffnen"),
   lohn_pruefung: w("Lohn", "Im Lohn ist etwas zu prüfen", null, "Lohn öffnen"),
@@ -59,7 +66,11 @@ export const WORTE = Object.freeze({
   anforderung_ueberfaellig_bestaetigung: ANFORDERUNG, anforderung_ueberfaellig_ln: ANFORDERUNG, anforderung_ueberfaellig_kraftstoff: ANFORDERUNG,
   anforderung_ueberfaellig_verfuegbarkeit: ANFORDERUNG, anforderung_ueberfaellig_anschlaege: ANFORDERUNG, anforderung_ueberfaellig_checkliste: ANFORDERUNG,
 });
-const LEER = w(null, null, null, "Öffnen");
+const LEER = w("Weitere Hinweise", null, null, "Öffnen");
+/** Ces règles n'ont pas de phrase à elles : le titre du fait dit déjà de quoi il s'agit (l'étape, l'échéance). */
+export const EIGENER_TEXT = new Set(["kette_schritt_wartet", "frist_droht"]);
+/** Un titre de l'app, lisible : la partie après « — » et les points de liaison partent au deuxième niveau (`warum`). */
+export const kurzText = (t) => String(t || "").split(/\s+—\s+/)[0].replace(/\s+·\s+/g, ", ").trim();
 export const wortVon = (regel) => (Object.prototype.hasOwnProperty.call(WORTE, regel) ? WORTE[regel] : LEER);
 
 /** Un cas du Planspiel (sa sorte) → la règle de la Lage qui dit la même chose, et s'il en porte TOUS les faits (`alle`) ou un seul. Sans ligne ici : un cas que seul le Planspiel calcule. */
@@ -69,4 +80,12 @@ export const SORTE = Object.freeze({
   "Schicht nicht beendet": ["schicht_offen", true], Planänderung: ["planaenderung", true], "Rolle ohne Recht": ["traeger_ohne_recht", true], Lohn: ["lohn_ist_abweichung", true],
   "TÜV abgelaufen": ["fahrzeug_tuev_laeuft_ab", false], "Fahrzeug benötigt": ["fahrzeug_bedarf", false], "Pflicht vor dem Einsatz": ["pflicht_vor_einsatz", false], "Nachweis abgelaufen": ["nachweis_laeuft_ab", false],
   "Material nicht bereit": ["material_nicht_bereit", false], Unterkunft: ["unterkunft_fehlt", false], "Stunden ohne LV-Position": ["stunden_ohne_lv", false], "Aufgabe überfällig": ["aufgabe_ueberfaellig", false],
+});
+
+/** Une sorte du Planspiel qui n'est pas lue ne manque qu'à qui la porte : le Fuhrpark n'attend pas les Tankanfragen. Sans ligne ici : dite à tous. */
+const el = ["einsatzleiter"], fp = ["fuhrpark"], vw = ["verwaltung"], lnb = ["lnb"], kr = ["kraftstoff"];
+export const SORTE_BEI = Object.freeze({
+  "Niemand eingeteilt": el, "Stelle unbesetzt": el, "Zusage fehlt": el, "Zusage abgelehnt": el, "Absage gemeldet": el, "Schicht nicht beendet": el, Planänderung: el, "Kein passendes Fahrzeug": fp, "Fahrzeug benötigt": fp, "TÜV abgelaufen": fp, "Panne oder Schaden": fp,
+  "Pflicht vor dem Einsatz": vw, "Nachweis abgelaufen": vw, "Antrag offen": vw, "Dokument-Auffälligkeit": [...vw, "qm"], "Leistungsnachweis fehlt": lnb, "Leistungsnachweis zu prüfen": lnb, "Rechnung fehlt": [...lnb, ...vw], "Tankbeleg fehlt": kr, "Tankanfrage offen": kr,
+  Unterkunft: ["unterkunft"], "Material nicht bereit": ["material"], "Stunden ohne LV-Position": ["projektmanager"], "Aufgabe überfällig": ["teamleiter"], "Rolle ohne Recht": ["master"], Lohn: ["lohn"],
 });
