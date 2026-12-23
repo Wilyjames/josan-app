@@ -15358,7 +15358,7 @@ function MatTeamMsg({week,bi,title,data,msgs,setMsgs,toast}){
   const[txt,setTxt]=useState("");
   useEffect(()=>{if(days.length&&!days.includes(+md))setMd(days[0]);},[days.join("|")]);
   const team=[...new Set(E.filter(x=>x.tag===+md).map(x=>x.name))]; const [teamFeld,teamPh,teamTitel]=usePasstPlatzhalter(`An das Team des Tages (${team.length} MA${team.length?": "+team.map(n=>n.split(" ")[0]).join(", "):""}) …`,`An das Team (${team.length} MA) …`);/* r363.6 (O1) : im schmalen Feld die Kurzform, die Namen im title */
-  const send=()=>{const t=clean(txt);if(!t)return;
+  const send=()=>{const t=clean(txt);if(!t)return toast(tt("Bitte zuerst die Nachricht schreiben."),"warn");
     if(!team.length)return toast(tt("An diesem Tag war niemand auf der Baustelle"),"warn");
     const dd=dayDate(week.monday,+md);
     const now=new Date().toISOString();const add=[];
