@@ -51,3 +51,18 @@ Aucun des 20 gestes de (b) n'est branché. Deux sont couverts par les pas relev�
 - Voisins, UTC et Berlin : `src/modules/zwillingRegler`, `ueberwachung-r8`, `dossier-warum-1219` (1 797 verts, 2 rouges) et 35 fichiers qui lisent les migrations ou le moteur (615 verts). Build réussi.
 - Les deux rouges sont là avant ce lot : une ligne citée de `ZwillingAuftraege.jsx` (le compte 4 l'a corrigée dans sa tête) et des fichiers épinglés, dont `styles.js`.
 - Pas joués : suite entière, l'app montée dans un navigateur, la vraie base.
+
+## 7. Lot 2 : deux choses que personne n'avait sur la page (demande de 15:08)
+
+| Point | Migration, dans l'ordre | Clé (AUS) | Proposition |
+|---|---|---|---|
+| 4.8 Arbeitsunfall, alarme directe à la Geschäftsführung | 20261223158100, après 140000 et 141000 | `zwilling:unfall_alarm_1223` | allumer |
+| 9.6 titulaire absent : ses cloches passent, puis reviennent | 20261223158200, après 158100 | `zwilling:vertretung_lauf_1223` | allumer |
+
+- **Où l'écran le dit** : dans la cloche de l'app et du téléphone. Je n'ai pas touché la page de la ville. Elle montre déjà qui agit à la place de qui (`direkt/dran.js`) ; si « Arbeitsunfall : nicht gemessen » y reste, c'est une lecture de la ville, pas l'alarme.
+- **Ce qui passait déjà** : les faits du Zwilling (`zwilling_vertreten_von`). Je n'ai pas refait cette partie.
+- **À décider, pas fait** : la Vertretung voit la cloche, mais pas toujours l'écran derrière. `zwilling_vertretung_rechte_erteilen()` donne ces droits pour la journée ; aucune tâche ne l'appelle. C'est un élargissement de droits : je ne l'ai pas branché.
+- **Nouvelle tâche** : `zwilling-vertretung`, toutes les 15 minutes, inscrite dans `register.js`.
+- **Limite** : seules les cloches adressées au profil passent. Un message adressé à la personne elle-même reste chez elle.
+- **Essais** : banc PGlite, 8 essais pour ce lot, 12 en tout, UTC et Berlin. Pas essayés : pg_cron, le téléphone qui sonne, la vraie base.
+- Voisins : 113 fichiers, UTC et Berlin, les deux mêmes rouges qu'avant ce lot. Deux autres fichiers étaient rouges à Berlin sous charge et sont verts joués seuls (208 essais). Bancs PGlite de l'accident, de la suppléance et de Blockaden : 44 verts.
