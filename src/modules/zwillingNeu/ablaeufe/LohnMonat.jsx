@@ -10,6 +10,7 @@ import { Zn, ZnKnopf, ZnStand } from "../kern/Karten.jsx";
 import { zeigen } from "../kern/zeigen.js";
 import { lohnSegmentMerken } from "../../lohn/lohnSegmentMerken.js";
 import { lohnMonatWuenschen } from "../../lohn/monatWunsch1223.js";
+import { useLohnAuftraege } from "./lohnAuftraege.js";
 import LohnTeil from "../entscheidung/lohn/LohnTeil.jsx";
 import "./ablaeufe.css";
 import "./lohnMonat.css";
@@ -38,6 +39,15 @@ function Personen({ s }) {
   </div>;
 }
 
+/** Ce que le Zwilling a préparé pour cette étape : qui et combien, puis Ja ou Nein. */
+function Vorbereitet({ A, schritt }) {
+  const l = (A.liste || []).filter((x) => x.schritt === schritt), m = A.meldung && A.meldung.schritt === schritt ? A.meldung : null;
+  return <>{l.map((x) => <div key={x.auftrag.id} className="abn-lohn-ja" data-auftrag={x.auftrag.id}>
+    <p className="abn-klein">{tt("Der Zwilling hat vorbereitet")}</p><p className="abn-satz"><b>{tt(x.was)}</b></p><p className="abn-satz">{x.worauf}</p>
+    <div className="abn-reihe"><ZnKnopf haupt disabled={!!A.laeuft} data-geste="lohn-ja" onClick={() => A.antworten(true, x)}>{tt(A.laeuft === x.auftrag.id ? "Wird ausgeführt …" : "Ja, ausführen")}</ZnKnopf><ZnKnopf disabled={!!A.laeuft} data-geste="lohn-nein" onClick={() => A.antworten(false, x)}>{tt("Nein")}</ZnKnopf></div>
+  </div>)}{m ? <p className="abn-satz" data-meldung={m.fehler ? "fehler" : "gut"} role={m.fehler ? "alert" : "status"}>{tt(m.text)}</p> : null}</>;
+}
+
 /** En haut de « Mein Zwilling » (profil Lohn) : où en est le mois, en deux lignes ; la place est tenue pendant la lecture. */
 export function LohnKarte({ z, onOeffnen }) {
   const k = z.kette, a = k && k.aktuell, nr = a ? k.schritte.indexOf(a) + 1 : 0;
@@ -59,7 +69,7 @@ export const LohnBlatt = (p) => <div className="abn-rahmen"><Zn className="zn ab
 
 /** @param oeffneSchirm(vue) la porte de navigation de l'app ; `darfSehen(vue)` : l'écran est-il dans le menu de cette personne ? */
 export function LohnDetail({ z, zurueck, onZurueck, oeffneSchirm, darfSehen, entscheidungen = null }) {
-  const k = z.kette;
+  const k = z.kette, A = useLohnAuftraege(k && k.monat, { am: z.am, neu: z.neu });
   if (!k) return null;
   const hin = (g) => { if (g.lohnSeg) { lohnSegmentMerken(g.lohnSeg); lohnMonatWuenschen(k.monat); } oeffneSchirm(g.view); if (g.anker) zeigen([], { stelle: g.anker }); };
   const erster = k.aktuell && k.aktuell.id;
@@ -67,6 +77,7 @@ export function LohnDetail({ z, zurueck, onZurueck, oeffneSchirm, darfSehen, ent
     <ZnKnopf data-art="text" data-geste="abn-zurueck" onClick={onZurueck}>‹ {tt(zurueck)}</ZnKnopf>
     <div><h2>{k.name}</h2><p className="abn-klein">{k.geschlossen ? tt("Der Monat ist abgeschlossen") : `${tt("Gehalt am")} ${k.bis.split("-").reverse().join(".")}`} · {tt("Stand von")} {uhr(z.am)} {tt("Uhr")}{z.laedt ? `, ${tt("wird aktualisiert …")}` : z.fehler ? `, ${tt("nicht aktualisiert")}` : ""}</p></div>
     <span className="abn-weg" role="img" aria-label={`${k.schritte.filter((s) => s.stand === "fertig").length} ${tt("von")} ${k.schritte.length} ${tt("Schritten fertig")}`}>{k.schritte.map((s) => <i key={s.id} data-s={s.stand === "fertig" ? "fertig" : s.stand === "offen" || s.stand === "haengt" ? "jetzt" : "offen"} />)}</span>
+    {A.liste === null ? <p className="zn-hinweis" role="alert">{tt("Vorbereitete Aufträge des Zwillings: nicht gelesen")}</p> : null}
     {entscheidungen}
     <ol className="abn-schritte abn-kasten" data-anker="abn.lohn">
       {k.schritte.map((s, i) => <li key={s.id} className="abn-schritt" data-schritt={s.id} data-s={s.stand === "fertig" ? "fertig" : s.id === erster ? "jetzt" : "offen"}>
@@ -77,6 +88,7 @@ export function LohnDetail({ z, zurueck, onZurueck, oeffneSchirm, darfSehen, ent
           {s.blockiert.length ? <p className="abn-satz">{k.laeuft ? tt(s.blockiert[0]) : <><b>{tt("Wartet auf")}:</b> {s.blockiert.map((b) => tt(b)).join(", ")}</>}</p> : null}
           {s.stand === "offen" || s.stand === "haengt" ? <p className="abn-klein">{tt("Dran")}: {s.beiMir ? tt("du") : wer(s.dran)}</p> : null}
           <Personen s={s} />
+          <Vorbereitet A={A} schritt={s.id} />
           {s.geste && darfSehen(s.geste.view) ? <ZnKnopf haupt={s.id === erster} data-geste={`lohn-${s.id}`} data-schirm={s.geste.view} onClick={() => hin(s.geste)}>{tt(s.geste.text)}</ZnKnopf> : null}
         </div>
       </li>)}

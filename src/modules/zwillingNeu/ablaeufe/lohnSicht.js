@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { berlinTag } from "../../../lib/dates.js";
 import { aufSchreiben, kontoAktuell } from "../../../lib/storage.js";
+import { medizinAbonnieren } from "../../verwaltung/medizinUrteil.js";
 
 const FRISCH_MS = 5 * 60000, GEHOERT = /(^|:)(lohnfreigabe|lohnklaerung|lohnkonditionen|lohnkonfig|lohnsaetze|lohnsonderfall|monatsabschluss|lohnexporte|lohn|sonstige_antraege|antraege|verwaltung|stammdaten|conf|conf2|ist|anwesen|durchfuehrung|nachweis|ln|fuelreq|fuhrpark|lohnabzug_fuhrpark|zeitbefunde|azkkorrektur|azkeinstellungen)$|^plan:week:/;
 const wer = (profil) => { let k = ""; try { k = kontoAktuell() || ""; } catch { /* hors de l'app */ } return `${k}|${profil}`; };
@@ -19,6 +20,8 @@ export function lohnGeaendert(c) {
 function hoeren() {
   if (hoert) return; hoert = true;
   aufSchreiben(lohnGeaendert);
+  // la réponse du serveur sur les documents médicaux arrive après le jugement : qui était « nicht geprüft » se rejuge
+  medizinAbonnieren(() => { const D = GEMERKT && GEMERKT.D; if (D && D.ungeprueft && D.ungeprueft.size) lohnGeaendert(); });
   const sp = typeof window === "undefined" ? null : window.storage; if (sp && typeof sp.subscribe === "function") sp.subscribe(lohnGeaendert);
 }
 export const _lohnVergessen = () => { GEMERKT = null; LAEUFT = null; HOERER.clear(); };
