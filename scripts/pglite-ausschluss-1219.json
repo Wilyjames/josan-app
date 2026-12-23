@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1730,
+ "anzahl": 1731,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -1669,6 +1669,7 @@
   "src/modules/v2/propagation/__tests__/ereignisse-r10-pglite.test.js",
   "src/modules/v2/propagation/__tests__/erinnerung-antwort-1222-pglite.test.js",
   "src/modules/v2/propagation/__tests__/erinnerung-empfaenger-1222-pglite.test.js",
+  "src/modules/v2/propagation/__tests__/erinnerung-lauf-schnell-1223-pglite.test.js",
   "src/modules/v2/propagation/__tests__/erinnerung-sofort-l3-pglite.test.js",
   "src/modules/v2/propagation/__tests__/sicht-audit-1220-pglite.test.js",
   "src/modules/v2/recette/__tests__/einstellung-1218-pglite.test.js",
