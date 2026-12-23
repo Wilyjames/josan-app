@@ -164,10 +164,11 @@ const RANG = { gefahr: 2, warn: 1 };
  * @returns { verb, sub, knopf?, tuer?, quelle: "kette"|"fuerdich", glied? } | null
  */
 export function naechsterSchritt(kette, jetzt = null, tueren = {}) {
-  if (jetzt && jetzt.verb && jetzt.g === 0) return { ...jetzt, quelle: "fuerdich" };   // AU-4.2c : une ligne « Dringend » passe devant la chaîne
+  const faehrtNicht = ((kette && kette.glieder) || []).some((g) => g.id === "fahrt" && g.stand === "gefahr" && g.aktion);   // MA-2 23.12 : sans Führerschein ou sans voiture permise, il ne part pas ; la PSA vient après
+  if (!faehrtNicht && jetzt && jetzt.verb && jetzt.g === 0) return { ...jetzt, quelle: "fuerdich" };   // AU-4.2c : une ligne « Dringend » passe devant la chaîne
   const kandidaten = ((kette && kette.glieder) || []).filter((g) => g.aktion && RANG[g.stand]);
   let best = null;
-  for (const g of kandidaten) if (!best || RANG[g.stand] > RANG[best.stand]) best = g;
+  for (const g of kandidaten) if (!best || RANG[g.stand] > RANG[best.stand] || (faehrtNicht && g.id === "fahrt")) best = g;
   if (best) {
     const a = best.aktion;
     const tuer = a.ziel === "chat" ? tueren.chat || null : tueren.profil ? () => tueren.profil(a.ziel) : null;
