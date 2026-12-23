@@ -7,6 +7,7 @@ import { NAMEN, SCHIRM, schirmFuer, schirmName } from '../gesten/tabelle.js'
 import { ANTWORT, GESTE, gesteOeffnen, gestenAnschliessen } from '../gesten/anschluss.js'
 import { teil } from '../bauer/gesten.js'
 import { teilFehler } from '../lauf.js'
+import { schalterLeserSetzen } from '../../../../lib/schalterKarte.js'
 
 const MO = '2026-03-02', zu = (view, mehr = {}) => linkAdresse(adresseBauen({ view, ...mehr })), g = (name, ziel) => ({ name, ziel })
 const form = (...dinge) => gestenForm({ montag: MO, DINGE: dinge.map((l) => [].concat(l).map((o) => ({ o, h: o.h || 'wochenplan' }))), D1: { o: dinge.map((l) => ({ h: ([].concat(l)[0].gesten || []).map((x) => x.name) })) } })
@@ -30,6 +31,14 @@ describe('planspielFassung · direkt · gesten', () => {
     const zuBei = async (profil) => new Set((await teil.rechne({ ...D, profil })).Z_gesten.z.filter((q) => q[4]).map((q) => adresseLesen(q[0]).view))
     for (const p of ['chefin', 'master']) expect([...(await zuBei(p))]).toEqual([])
     const el = await zuBei('einsatzleiter'), qm = await zuBei('qm'); expect(el.has('ln') && el.has('finanzen')).toBe(true); expect(el.has('plan') || el.has('mein_zwilling')).toBe(false); expect(qm.has('tagesbericht_stand')).toBe(false); expect(qm.has('tagesberichte_team')).toBe(true)
+  })
+  it('die Zwilling-Steuerung ist offen, wo das Menü der App sie hat: Leitung, mit ihrem Schalter', async () => {
+    const D = { montag: MO, D1: { o: [{ h: ['Zwilling-Steuerung öffnen'] }] }, DINGE: [[{ o: { id: 'ausgesetzt:x', art: 'ablauf', gesten: [{ name: 'Zwilling-Steuerung öffnen' }] }, h: 'zwilling' }]] }
+    const q = async (profil) => { const Z = (await teil.rechne({ ...D, profil })).Z_gesten; return Z.z[Z.o[0][0]] }
+    try {
+      schalterLeserSetzen(() => ({ 'zwilling:regler_1213': 'an' })); for (const p of ['chefin', 'master']) expect((await q(p)).slice(0, 2).concat((await q(p))[4] || 0), p).toEqual(['/zwilling_regler', 'Zwilling-Steuerung', 0]); expect((await q('einsatzleiter'))[4]).toBe(1)
+      schalterLeserSetzen(() => ({})); expect((await q('chefin'))[4]).toBe(1)
+    } finally { schalterLeserSetzen(null) }
   })
   it('an den Tagesbericht erinnert man im Stand der Tagesberichte, nicht in „Berichte“, auch wenn das Modell dorthin zeigt', () => {
     const Z = form({ id: 'x', art: 'person', gesten: [g('An den Tagesbericht erinnern', zu('berichte')), g('Tagesberichte ansehen', zu('berichte')), g('Personalakte ansehen', zu('bestaetigungen'))] })
