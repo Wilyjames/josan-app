@@ -29,10 +29,12 @@ export function wegTitel(o) {
   const nf = L(o.wahl).filter((s) => s.fz && s.fz.art !== 'bleibt').length, p = L(o.p).length, f = L(o.f).length
   return [p ? (p === 1 ? '1 Person springt ein' : p + ' Personen springen ein') : '', f ? (f === 1 ? '1 Fahrzeug wechselt' : f + ' Fahrzeuge wechseln') + (nf > f ? ` (in ${nf} Schichten)` : '') : ''].filter(Boolean).join(', ') || o.titel
 }
+/** « für 200 zulässig, noch zu bestätigen: kein Nachweis … » se contredit : la raison seule, jamais « zulässig » (COORD4, 23.12 ; la même règle que wochenVorschlag.js). */
+const ohneUrteil = (t) => String(t || '').replace(/^für [^,;]+ zulässig, noch zu bestätigen: /u, '').replace(/^(für [^,;]+) zulässig, /u, '$1 ').replace(/^zulässig, aber die Schicht/u, 'Die Schicht')
 /** Un Weg du moteur en une carte : heures, personne, véhicule, trajet, lit, Nachweis, matériel. */
 export function wegKarte(o, i, { D1, ged = null }) {
   const W = L(o.wahl), bes = W.flatMap((w) => L(w.bes)), NM = (p) => (L(D1.ma)[p] || {}).n || 'Name nicht gelesen', FZ = (f) => (L(D1.o)[f] || {}).n || 'Fahrzeug', fz = W.filter((w) => w.fz && w.fz.art !== 'bleibt')
-  const p = ein(bes.map((b) => (b.p >= 0 ? `${NM(b.p)} (${b.fn})` : ''))), gr0 = ein(bes.flatMap((b) => L(b.gr))), ohneN = gr0.filter((t) => /kein Nachweis für|Nachweis für .* abgelaufen/.test(t)), gr = [...ohneN, ...gr0.filter((t) => !ohneN.includes(t))], mat = ein(W.map((w) => MAT[w.mat])), erf = ein(W.flatMap((w) => L(w.bes).map((b) => { const t = b.p >= 0 ? erfahrungSatz(ged, b.p, w.b) : null; return t && `${NM(b.p)} ${t}` }))), ohneWort = (t) => String(t || '').replace(/^Fahrt nicht/, 'nicht')
+  const p = ein(bes.map((b) => (b.p >= 0 ? `${NM(b.p)} (${b.fn})` : ''))), gr0 = ein(bes.flatMap((b) => L(b.gr)).map(ohneUrteil)), ohneN = gr0.filter((t) => /kein Nachweis für|Nachweis für .* abgelaufen/.test(t)), gr = [...ohneN, ...gr0.filter((t) => !ohneN.includes(t))], mat = ein(W.map((w) => MAT[w.mat])), erf = ein(W.flatMap((w) => L(w.bes).map((b) => { const t = b.p >= 0 ? erfahrungSatz(ged, b.p, w.b) : null; return t && `${NM(b.p)} ${t}` }))), ohneWort = (t) => String(t || '').replace(/^Fahrt nicht/, 'nicht')
   return { name: `Weg ${ABC[i]}: ${wegTitel(o)}`, pastille: stdM(o.ger), zeile: [
     ende(o.satz),
     p.length ? `Wer: ${viele(p)}.` : '',
@@ -139,14 +141,15 @@ async function wenn(q, b, rechne, { heute, echt = heute, liste }) {
     { text: '', block: 'zwilling_schichten', liste: S.map((s) => `${s.bn}, ${s.wann}`) },
     ...karten(plan.stellen.map((s) => ersatzKarte(s)), LISTE),
     ...(L(r.ng).length ? [grenze(`Nicht gelesen: ${r.ng.join(', ')}.`)] : []), grenze(NUR_GERECHNET)], knopf)
-  // le moteur compte toute la semaine ; ce qui est déjà passé ne se sauve plus : même filtre que la ville (fin après maintenant)
-  const w0 = await rechne({ art: 'woche' }), vorbei = w0 && w0.gelesen !== false && Array.isArray(w0.woche) ? w0.woche.filter((s) => !(s.bis > b.kern.jetzt)).reduce((m, s) => m + s.off, 0) : null, bleibt = (off) => (vorbei == null ? 'eine nicht gelesene Zahl von Stunden' : stdM(Math.max(0, off - vorbei)))
+  // le moteur rend ce qui reste ouvert dans TOUTE la semaine : ce n'est ni l'heure « in Gefahr » (tuile de la ville) ni cet Ausfall. On ne dit donc que la part de CET Ausfall, la semaine d'avant ôtée (ABNAHME-2 : trois nombres pour une semaine)
+  const w0 = await rechne({ art: 'woche' }), vorher = w0 && w0.gelesen !== false && Array.isArray(w0.woche) ? w0.woche.reduce((m, s) => m + s.off, 0) : null
+  const rest = (off) => { if (vorher == null) return 'Wie viel davon offen bleibt, ist gerade nicht gelesen.'; const m = Math.max(0, off - vorher); return m ? `Davon bleiben ${stdM(m)} offen.` : 'Davon bleibt nichts offen.' }
   const rueck = o && o.p.length ? r.rueck : o && o.f.length ? r.rueckFz : null
   return fertig([
-    satz(`Fällt ${n} aus (${zeit}), reißt das ${stdM(r.summe)} auf, in ${zahl(S.length, 'Schicht', 'Schichten')}. ${o ? `${vorbei == null ? 'Wie viel danach offen bleibt, ist gerade nicht gelesen.' : `Mit dem besten Ersatz bleiben ab jetzt bis Sonntag ${bleibt(o.off)} offen.`}` : `Dafür gibt es keinen Ersatz: ${ende((r.ohne && r.ohne.text) || 'kein Weg gefunden')}`}`),
+    satz(`Fällt ${n} aus (${zeit}), reißt das ${stdM(r.summe)} auf, in ${zahl(S.length, 'Schicht', 'Schichten')}. ${o ? `Mit dem besten Ersatz: ${rest(o.off)}` : `Dafür gibt es keinen Ersatz: ${ende((r.ohne && r.ohne.text) || 'kein Weg gefunden')}`}`),
     { text: '', block: 'zwilling_schichten', liste: S.map((s) => `${s.bn}, ${s.wann}`) },
     ...karten(r.opt.slice(0, 3).map((x, k) => wegKarte(x, k, b)), WEGE),
-    ...(rueck ? [grenze(rueck.opt ? `Sagt auch der Ersatz ab: ${wegTitel(rueck.opt)}, ${bleibt(rueck.opt.off)} bleiben ab jetzt bis Sonntag offen.` : `Sagt auch der Ersatz ab, gibt es keinen zweiten: ${bleibt(rueck.off)} bleiben ab jetzt bis Sonntag offen.`)] : []),
+    ...(rueck ? [grenze(rueck.opt ? `Sagt auch der Ersatz ab: ${wegTitel(rueck.opt)}. ${rest(rueck.opt.off)}` : `Sagt auch der Ersatz ab, gibt es keinen zweiten. ${rest(rueck.off)}`)] : []),
     ...(p && liste ? [grenze(LISTE_UNGELESEN)] : []), ...(L(r.ng).length ? [grenze(`Nicht gelesen: ${r.ng.join(', ')}.`)] : []), grenze(NUR_GERECHNET)], knopf)
 }
 

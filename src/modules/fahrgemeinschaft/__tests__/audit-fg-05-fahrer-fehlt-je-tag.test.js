@@ -12,7 +12,7 @@
 //  Le partage d'id avec la cascade « Mitarbeiter entfernt » (S63, bord 3 :
 //  ne pas sonner deux fois) reste — pour le MÊME jour.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";   vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-08-10T09:00:00+01:00") });   // Z5 23.12 : le jour du départ ; un trajet d'un jour passé ne se réécrit plus
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { fahrgemeinschaftenRepository, _fgGlockenRuhe } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";

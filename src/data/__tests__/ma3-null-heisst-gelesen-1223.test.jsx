@@ -1,0 +1,37 @@
+// MA-3 · 23.12.2026 — EINE Regel für alle Schirme : nicht gelesen ist nicht « 0 » und nicht « keine ».
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { zahlOderStrich, leerSatz, zahlenOhneNull, LUECKE_TEXT } from "../../lib/planUngelesen.js";
+import { leseFehlerMelden, _leseFehlerVergessen } from "../../lib/leseFehler.js";
+import KpiKachel from "../../components/KpiKachel.jsx";
+import { berichteLibell } from "../../modules/v2/ansicht/libellen/modell.js";
+
+beforeEach(() => _leseFehlerVergessen()); afterEach(() => _leseFehlerVergessen());
+const panne = () => leseFehlerMelden("state:fuhrpark", new Error("statement timeout"));
+const kachel = (v) => renderToStaticMarkup(<KpiKachel l="Fahrzeuge" v={v} />);
+
+describe("alles gelesen : nichts ändert sich", () => {
+  it("0 bleibt 0, « Keine … » bleibt stehen", () => {
+    expect(["0", 0, "0,00 €", "0 h", 12].map((v) => zahlOderStrich(v))).toEqual(["0", 0, "0,00 €", "0 h", 12]);
+    expect(leerSatz("Keine Einsätze in diesem Monat.")).toBe("Keine Einsätze in diesem Monat.");
+    expect(kachel(0)).toContain(">0</div>");
+    expect(berichteLibell({ erfasst: 0, gesamt: 12 }).satz).toBe("0 von 12 Berichtstagen erfasst");
+  });
+});
+describe("eine Lesung ist gefallen", () => {
+  beforeEach(panne);
+  it("jede Form der Null wird ein Strich, jede echte Zahl bleibt", () => {
+    expect([0, "0", "0,00 €", "0,00\u00a0€", "0 h", "0 %", "0 Std.", "0:00 h"].map((v) => zahlOderStrich(v))).toEqual(Array(8).fill("–"));
+    expect([7, "12,50 €", "100 %", "0,5 h", "10", "", null, "0 / 12"].map((v) => zahlOderStrich(v))).toEqual([7, "12,50 €", "100 %", "0,5 h", "10", "", null, "0 / 12"]);
+    expect(kachel(0)).toContain(">–</div>"); expect(kachel(3)).toContain(">3</div>");
+  });
+  it("« keine », « nichts », « alle » werden zur Lücke ; Suche, Auswahl und Rechte nicht", () => {
+    for (const t of ["Keine Einsätze in diesem Monat.", "Noch keine Lohnabrechnungen hochgeladen.", "Keine Baustelle im Minus im gewählten Zeitraum", "Alle Kostenpositionen sind zugeordnet", "Q4 2026: keine Schicht im Plan"]) expect(leerSatz(t), t).toBe(LUECKE_TEXT);
+    for (const t of ["Keine Baustelle passt zur Suche.", "Kein Mitarbeiter ausgewählt.", "🔒 Lohnabrechnungen sind für dein Profil nicht sichtbar.", "Bitte einen Monat wählen."]) expect(leerSatz(t), t).toBe(t);
+  });
+  it("Zahl und Wort daneben", () => {
+    expect(zahlenOhneNull([{ n: "0 Std.", text: "kein Engpass", ton: "ok" }, { n: 0, text: "offen", ton: "ok" }, { n: 4, text: "offen", ton: "orange" }]))
+      .toEqual([{ n: "–", text: "nicht gelesen", ton: "info" }, { n: "–", text: "offen", ton: "info" }, { n: 4, text: "offen", ton: "orange" }]);
+    expect(berichteLibell({ erfasst: 0, gesamt: 12 }).zahl).toBe("nicht gemessen");
+  });
+});

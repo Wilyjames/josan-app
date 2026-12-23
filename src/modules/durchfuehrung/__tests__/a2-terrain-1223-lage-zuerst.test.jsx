@@ -3,7 +3,9 @@ import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
-import { durchfuehrungLage, heuteLaufend, endeVon, namenText, lageZuerstAn, LAGE_ZUERST_SCHALTER } from "../lageZuerst.js";
+import { durchfuehrungLage, heuteLaufend, endeVon, namenText, alsPunkt, lageZuerstAn, LAGE_ZUERST_SCHALTER } from "../lageZuerst.js";
+import { InfoZeile } from "../../gemeinsam/info/InfoZeile.jsx";
+import { zaehlen } from "../../gemeinsam/info/info.js";
 import LageZuerst from "../components/LageZuerst.jsx";
 
 const D = (t) => new Date(2026, 11, 21 + t);
@@ -24,7 +26,7 @@ describe("Durchführung : was jetzt zählt", () => {
     expect(l.satz).toBe("1 von 8 beendeten Einsätzen dieser Woche sind festgestellt, 7 fehlen noch.");
   });
   it("die sieben Antworten stehen in jeder Zeile", () => {
-    for (const f of lage().faelle) for (const k of ["was", "wen", "seit", "warum", "folge", "woher"]) expect(String(f[k]).length, `${f.id}.${k}`).toBeGreaterThan(8);
+    for (const f of lage().faelle) { expect(zaehlen(alsPunkt(f)), f.id).toBe(7); expect(alsPunkt(f).eintraege).toHaveLength(f.anzahl); }
     expect(lage().faelle.find((f) => f.id === "abgelehnt").warum).toContain("„Termin“");
     expect(lage({ statusVon: () => ({ st: "abgelehnt" }) }).faelle.find((f) => f.id === "abgelehnt").warum).toBe("Absage ohne eingetragenen Grund");
   });
@@ -44,8 +46,8 @@ describe("Durchführung : was jetzt zählt", () => {
     expect(namenText([{ name: "A" }, { name: "A" }, { name: "B" }])).toBe("A und B"); expect(namenText("ABCDE".split("").map((name) => ({ name })))).toBe("A, B und 3 weitere");
   });
   it("ohne Schreibrecht : Listen ja, feststellen nein", () => {
-    const t = renderToStaticMarkup(h(LageZuerst, { lage: lage(), darf: false }));
-    expect(t).toContain("Liste zeigen"); expect(t).not.toContain("Alle 3 als durchgeführt bestätigen");
-    expect(renderToStaticMarkup(h(LageZuerst, { lage: lage(), darf: true }))).toContain("Alle 3 als durchgeführt bestätigen");
+    const t = renderToStaticMarkup(h(LageZuerst, { lage: lage(), darf: false })); expect(t).toContain("7 fehlen noch"); expect(t.match(/iz-zeile/g)).toHaveLength(5);
+    const rest = lage().faelle[0], auf = (darf) => renderToStaticMarkup(h(InfoZeile, { punkt: alsPunkt(rest, { darf }), oeffnen: () => {}, offen: true })), knopf = 'class="iz-tun"';
+    expect(auf(true)).toContain(knopf); expect(auf(false)).not.toContain(knopf); expect(auf(false)).toContain("Alba Testmann · Musterstadt Gbf · Mo 21.12., 07:00–15:00 Uhr");
   });
 });

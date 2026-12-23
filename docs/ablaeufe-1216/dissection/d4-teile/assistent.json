@@ -127,12 +127,12 @@
    ]
   },
   "src/modules/assistent/components/AuftragKarte.jsx": {
-   "lignes": 131,
+   "lignes": 147,
    "tranches": [
     [
      1,
-     131,
-     "Carte d'un ordre dans le fil : aperçu (vorschau l.88), brouillon et contrôles (l.76-85), boutons « Ja, ausführen » (masqué si blockiert l.93), « Nein » (l.97), compte rendu par étape (Bericht l.22), aperçu du retour rueckgaengigPlan et « Ja, rückgängig machen » (l.111-117) ; aucune porte ouverte ici."
+     147,
+     "Carte d'un ordre dans le fil : aperçu (vorschau l.88), brouillon et contrôles (l.76-85), boutons « Ja, ausführen » (masqué si blockiert l.93), « Nein » (l.97), compte rendu par étape (Bericht l.22), aperçu du retour rueckgaengigPlan et « Ja, rückgängig machen » (l.111-117) ; aucune porte ouverte ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -352,7 +352,7 @@
     [
      1,
      154,
-     "Chaîne CSS de la part B (fil, réponse, AuftragKarte, Aufträge, préparations serveur, Favoriten, téléphone) préfixée body[data-ap=1213] (P l.10) ; constante pure, aucune logique ni écriture."
+     "Chaîne CSS de la part B (fil, réponse, AuftragKarte, Aufträge, préparations serveur, Favoriten, téléphone) préfixée body[data-ap=1213] (P l.10) ; constante pure, aucune logique ni écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

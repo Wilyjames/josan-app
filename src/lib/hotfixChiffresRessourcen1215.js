@@ -203,7 +203,7 @@ export function wirtschaftBefund1215(b, mitErloes, alle) {
     if (!b || !ressourcenAn() || mitErloes > 0 || !(alle > 0)) return b;
     return { ...b, titel: `Prognose der nächsten 8 Wochen: ${NICHT_GEMESSEN} — kein Erlös erfasst (${de(alle)} ${mehr(alle, "Baustelle", "Baustellen")})`,
       zahlen: [
-        { n: "–", text: `Gewinn gemessen — ${NICHT_GEMESSEN}, kein Erlös`, ton: "info" },
+        { n: "–", text: `${(b.zahlen && b.zahlen[0] && b.zahlen[0].text) || "Gewinn bis heute"} — ${NICHT_GEMESSEN}, kein Erlös`, ton: "info" },
         { n: "–", text: `Prognose 8 Wochen — ${NICHT_GEMESSEN}`, ton: "info" },
         { n: "–", text: `Prognose im Minus — ${NICHT_GEMESSEN}`, ton: "info" },
       ] };

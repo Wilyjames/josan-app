@@ -13,7 +13,7 @@ import { Held, Teil, Marke, Leer, Skelett, Filter, Suche } from "../premium/leit
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { useNetzStufen, NETZ_TEXT, QUELLE_TEXT } from "../leitstand/NetzStufe.jsx";   // fix2 : une seule échelle (zwilling:leitstand_voll_1213 ; AUS : null)
 import { naechsteStufe, stufenVerteilung } from "./modell.js";
-import { Stufe5Zeile } from "../stufe5/Stufe5Zeile.jsx"; import { useStufe5, stufe5Frei } from "../stufe5/useStufe5.js"; import { STUFE5_MARKE } from "../stufe5/stand.js"; import { chiffresReglerAn, verlaufNichtGemessen, autonomieHeld, stufe5LegendeKlar } from "../../../lib/hotfixChiffresRegler1215.js";   // hotfix:chiffres_regler_1215 (AUS : rien) ; Z1 A5 (13.12) : zwilling:stufe5_1213 (AUS : la marche 5 verrouillée comme hier)
+import { Stufe5Zeile } from "../stufe5/Stufe5Zeile.jsx"; import { useStufe5, stufe5Frei } from "../stufe5/useStufe5.js"; import { STUFE5_MARKE } from "../stufe5/stand.js"; import { chiffresReglerAn, verlaufNichtGemessen, autonomieHeld, stufe5LegendeKlar } from "../../../lib/hotfixChiffresRegler1215.js"; import NurAnsehen from "../NurAnsehen.jsx";   // hotfix:chiffres_regler_1215 (AUS : rien) ; Z1 A5 (13.12) : zwilling:stufe5_1213 (AUS : la marche 5 verrouillée comme hier)
 
 const SEITE = 30;
 const norm = (s) => String(s || "").toLocaleLowerCase("de").normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -81,7 +81,7 @@ export default function AutonomiePremium({ P, melden, start = null }) {
         text={tt("Alles beginnt bei Stufe 1 oder 2. Höher geht es erst mit gemessenem Verlauf; Lohn bleibt bei 1. Nichts läuft von allein ohne diese Einstellung.")}
         zahl={held ? tt(held.zahl) : String(vert.bereit)} zahlText={tt(held ? held.zahlText : vert.bereit === 1 ? "Zeile bereit für mehr" : "Zeilen bereit für mehr")} zahlFuss={held ? tt(held.zahlFuss) : `${vert.gesamt} ${tt("Zeilen im Katalog")}`} />
       <section className="zpl-karte" aria-label={tt("Verteilung")}>
-        <Teil auge="Verteilung" titel={tt("Die fünf Stufen")} />
+        <Teil auge="Verteilung" titel={tt("Die fünf Stufen")} /><NurAnsehen darf={darf} />
         <div className="zr-verteilung" role="img" aria-label={[1, 2, 3, 4].map((n) => `${tt("Stufe")} ${n}: ${vert.je[n]}`).join(", ")}>
           {[1, 2, 3, 4].map((n) => (vert.je[n] ? <i key={n} className={`zr-v${n}`} style={{ width: breite(n) }} /> : null))}
         </div>

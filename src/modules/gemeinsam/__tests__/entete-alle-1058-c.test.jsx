@@ -4,7 +4,7 @@
 //        Lage ne rend plus son gros entête (header lage.kopf : date, KW, salut, phrase, « Aktualisiert ») ; il n'a aucun bouton.
 //  AUS : les trois fichiers, une fois les ajouts de n°1058-c retirés, sont ceux de la base de1b1cdadb, octet pour octet (md5).
 //  ROUGE sur de1b1cdadb (AN rend encore le gros entête ; aucune annonce), VERT avec le correctif. Données inventées.
-import { describe, it, expect, vi, afterEach } from "vitest";
+import { describe, it, expect, vi, afterEach, beforeAll } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { readFileSync } from "node:fs";
@@ -18,7 +18,7 @@ const BASIS_MD5 = {   // git show de1b1cdadb:<fichier> | md5sum
   "../../ln/components/LnManagementView.jsx": "e7ef29dd76b1adf761fa23ac444d59ca",
   "../../ln/components/LnZentrale.jsx": "82ec49f933bcbd2025b9cacff5f7ac7e",
   "../../smart/components/Lage.jsx": "b8f67b2bf9ee4b1d5da9e0d821485ea4",   // K-ROUGES-R7D (20.12, REPLI entlasten-1215 : 601 → 600 lignes) : md5 mis à jour — l'import heuteBueroDazu du bas replié sur la ligne existante de c3oxUtc, aucun autre octet ; avant : cffaa03f8d6904cc36f4ef9229d744da · K-HEUTE-BUERO (19.12.2026, relecture K-REVUE-5 D2) : md5 mis à jour — l.432 enveloppée par heuteBueroDazu + 1 import en bas (concept:v2_heute_buero_1219, AUS : élément tel quel) ; avant : 1d196a3b3866385da5baef5b7355eef6
-  "../../projektierung/components/ProjektierungBereich.jsx": "ce974d34c03d7f5abb8a90c6e25af1c2",   // APP-1223 (23.12.2026, P2-PROJEKTIERUNG) : md5 mis à jour — dossier et quatre yeux (app-1223-dossier-schirm), aucun octet de 1058-c touché (avant : 972eae110fb9ace0929b7c9291efcc35) · audit modA (08.12) : md5 mis à jour — la liste illisible et les réglages non lus se disent (hier : 03ed5cd1521eb58380a26be2bcd58718) · M9 (01.12) : md5 mis à jour — pdfZeigen rejoint l'import existant de ../ergebnis.js, réserve M3 (5) du lot g-2 (hier : 8e386b624b57939f37105e2ad6697253, avant : 838f0681319effa71a000c406dfe4445, base de1b1cdadb)
+  "../../projektierung/components/ProjektierungBereich.jsx": "972eae110fb9ace0929b7c9291efcc35",   // réunion c4/app-gesamt-1223 : P2-PROJEKTIERUNG (dossier et quatre yeux) est nommé mot pour mot dans _komplementeNach1058c.js, l'empreinte d'avant tient · audit modA (08.12) : md5 mis à jour — la liste illisible et les réglages non lus se disent (hier : 03ed5cd1521eb58380a26be2bcd58718) · M9 (01.12) : md5 mis à jour — pdfZeigen rejoint l'import existant de ../ergebnis.js, réserve M3 (5) du lot g-2 (hier : 8e386b624b57939f37105e2ad6697253, avant : 838f0681319effa71a000c406dfe4445, base de1b1cdadb)
   "../../mitteilungen/components/MitteilungenZentrale.jsx": "730ec5c363e8cf220d74acdbc738fc90",
 };
 /** Retire exactement les ajouts de n°1058-c ; ce qui reste doit être la base. */
@@ -161,6 +161,9 @@ async function lageHtml(karte) {
 }
 
 describe("n°1058-c · Lage", () => {
+  // 23.12 (réunion c638ec8f1d7) : l'écran et ses 1383 fichiers se préparent une fois AVANT le chronomètre (production 630a1ddafe2 : 996). Le délai du test
+  // jugeait la machine (import à froid, 20,0 s seul sur la machine), jamais l'entête : mêmes mesures, même délai pour elles.
+  beforeAll(async () => { await import("../../smart/components/Lage.jsx"); await import("../../../lib/smart/lage.js"); }, 120000);
   it("AUS : le gros entête est là (lage.kopf)", async () => {
     expect(await lageHtml({})).toContain('data-anker="lage.kopf"');
   });

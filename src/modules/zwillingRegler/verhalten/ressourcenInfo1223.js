@@ -100,7 +100,7 @@ export function fahrgemeinschaftInfo(b, { fahrgemeinschaften = [], probleme = nu
     const wer = [fg.fahrer, ...(fg.mitfahrer || [])].filter(Boolean).map((p) => p.name || "eine Person");
     const cas = (probleme || []).filter((p) => p && p.fgId === fg.id && p.status === "offen").sort((x, y) => String(x.ts || "").localeCompare(String(y.ts || "")));
     const warum = zl.klein === "Problem offen" ? eigene(cas.map((p) => p.text)).join(" · ") || (probleme ? "Grund nicht eingetragen" : "Grund noch nicht gelesen") : zl.grund;
-    const auto = zl.klein === "Problem offen" && cas.length && cas.every((p) => p.typ === "fahrzeug_problem") && fg.fahrzeugId ? `${fg.fahrzeugId}|${warum}` : "";
+    const auto = fg.fahrzeugId && (zl.klein === "Fahrzeug gesperrt" || (zl.klein === "Problem offen" && cas.length && cas.every((p) => p.typ === "fahrzeug_problem"))) ? `${fg.fahrzeugId}|${warum}` : "";
     if (auto && auf.has(auto)) { auf.get(auto).fahrten.push({ fg, wer }); continue; }
     const eintrag = { zl, warum, cas, fahrten: [{ fg, wer }] };
     if (auto) auf.set(auto, eintrag);
@@ -112,7 +112,7 @@ export function fahrgemeinschaftInfo(b, { fahrgemeinschaften = [], probleme = nu
     e.fahrten.sort((x, y) => x.fg.datum.localeCompare(y.fg.datum));
     const erste = e.fahrten[0].fg, letzte = e.fahrten[e.fahrten.length - 1].fg, wer = eigene(e.fahrten.flatMap((f) => f.wer)), ts = e.cas[0] && e.cas[0].ts;
     const istProblem = e.zl.klein === "Problem offen", ohneGrund = istProblem && !!probleme && !e.cas.length;
-    if (istProblem) for (const f of e.fahrten) problem.add(f.fg.id);
+    if (istProblem || e.zl.klein === "Fahrzeug gesperrt") for (const f of e.fahrten) problem.add(f.fg.id);
     const folge = istProblem || e.zl.ton === "rot" ? `${z(wer.length, "Person hat", "Personen haben")} ${e.fahrten.length > 1 ? `an ${e.fahrten.length} Tagen` : `am ${kurzTag(erste.datum)}`} keine sichere Fahrt` : "Ein Platz bleibt leer, die Fahrt findet statt";
     const ziel = istProblem ? "probleme" : "vorschlaege";
     return { ...e.zl, tag: kurzTag(erste.datum), klein: wann(erste.datum, heute), wer: aufzaehlen(eigene(e.fahrten.map((f) => f.fg.baustelle)), 2) || "Fahrgemeinschaft", was: e.warum, grund: folge, warum: null,
@@ -120,7 +120,7 @@ export function fahrgemeinschaftInfo(b, { fahrgemeinschaften = [], probleme = nu
       antworten: antworten({ Was: `Fahrgemeinschaft nach ${aufzaehlen(eigene(e.fahrten.map((f) => f.fg.baustelle)), 2)} ${istProblem ? "ist angehalten" : "passt nicht mehr"}`, Wen: `Fahrer ${e.fahrten[0].wer[0] || "—"}${wer.length > 1 ? `, mit ${aufzaehlen(wer.filter((w) => w !== e.fahrten[0].wer[0]))}` : ""}`,
         "Seit wann, bis wann": [ts ? `gemeldet am ${kurzTag(berlin(ts))}` : "", `Fahrt am ${kurzTag(erste.datum)}${letzte.datum !== erste.datum ? ` bis ${kurzTag(letzte.datum)}` : ""} (${wann(erste.datum, heute)})`].filter(Boolean).join(", "),
         Warum: e.warum, "Wenn nichts geschieht": folge, "Was tun": `${ohneGrund ? "Grund unter „Probleme“ eintragen, dann " : ""}${istProblem ? "den Fall klären und die Fahrgemeinschaft wieder aktivieren oder beenden" : e.zl.warum && /Vorschlag aus/.test(e.zl.warum.join(" ")) ? "den neuen Vorschlag annehmen" : "Gruppe neu zusammensetzen"} · dran: Fahrgemeinschaft`,
-        Woher: istProblem && e.cas.length ? "Reiter „Probleme“" : "Vergleich mit dem Wochenplan und den Absagen" }) };
+        Woher: istProblem && e.cas.length ? "Reiter „Probleme“" : e.zl.klein === "Fahrzeug gesperrt" ? "Fahrzeugakte im Fuhrpark (TÜV-Datum, Status)" : "Vergleich mit dem Wochenplan und den Absagen" }) };
   });
   const naechste = fahrgemeinschaften.filter((f) => f && problem.has(f.id)).map((f) => f.datum).sort()[0] || "";
   const zeile = (f) => ({ key: f.id, text: f.baustelle || "Fahrgemeinschaft", klein: `${kurzTag(f.datum)} · Fahrer ${(f.fahrer && f.fahrer.name) || "eine Person"}` });
@@ -129,8 +129,8 @@ export function fahrgemeinschaftInfo(b, { fahrgemeinschaften = [], probleme = nu
   const text = { "offene Vorschläge": "Vorschläge in 14 Tagen, noch nicht entschieden", "km sparbar": "km weniger mit diesen Vorschlägen (geschätzt)" };
   const zahlen = (b.zahlen || []).map((k, i) => ({ ...k, text: text[k.text] || k.text, ...(i === 0 ? nurGleich(k.n, neu) : i === 1 ? nurGleich(k.n, offen) : {}) }));
   const mitVorschlag = fertig.some((x) => String(x.key).startsWith("v|"));
-  if (problem.size) zahlen.unshift({ n: problem.size, text: "Fahrgemeinschaften angehalten", ton: "orange", ...nurGleich(problem.size, fahrgemeinschaften.filter((f) => f && problem.has(f.id))) });
-  return { ...b, ...(/offenes Problem/.test(b.titel) ? { titel: `${z(problem.size, "Fahrgemeinschaft ist", "Fahrgemeinschaften sind")} angehalten, die nächste Fahrt ist ${wann(naechste, heute)}` } : {}), sub: "Die nächsten 14 Tage. Was eine Fahrt gefährdet, steht zuerst.", zahlen: zahlen.filter((k) => k.n), zeilen: fertig, aktion: mitVorschlag ? b.aktion : null };
+  if (problem.size) zahlen.unshift({ n: problem.size, text: "Fahrgemeinschaften können so nicht fahren", ton: "orange", ...nurGleich(problem.size, fahrgemeinschaften.filter((f) => f && problem.has(f.id))) });
+  return { ...b, ...(/offenes Problem/.test(b.titel) ? { titel: `${z(problem.size, "Fahrgemeinschaft kann", "Fahrgemeinschaften können")} so nicht fahren, die nächste ${wann(naechste, heute)}` } : {}), sub: "Die nächsten 14 Tage. Was eine Fahrt gefährdet, steht zuerst.", zahlen: zahlen.filter((k) => k.n), zeilen: fertig, aktion: mitVorschlag ? b.aktion : null };
 }
 const berlin = (ts) => { try { return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date(ts)); } catch { return ""; } };
 

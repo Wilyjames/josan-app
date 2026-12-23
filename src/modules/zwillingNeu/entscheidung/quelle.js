@@ -6,7 +6,7 @@
 //   ③ les Mehrkosten : en dernier. Sans le droit aux montants, elles ne sont pas lues du tout.
 //   ④ les dossiers du bureau : une lecture du serveur (server/schirm.js), refaite quand « entschieden » bouge.
 //  Une décision prise dans le Planspiel change une clé, la clé sonne ici, et l'inverse. Une partie tombée garde sa dernière valeur ; jamais lue, elle vaut null.
-//  Lecture seule. Sans le droit aux montants, aucun euro ne sort d'ici (ohneBetraege.js, la règle de la ville).
+//  Lecture seule. Sans le droit aux montants, aucun euro ne sort d'ici (ohneBetraege.js, la règle de la ville) ; le nom d'un examen médical non plus (privat.js).
 // ============================================================
 import { dauerlaufNeu } from "../../planspielFassung/direkt/dauerlauf.js";
 import { horchen, ALLES } from "../../planspielFassung/host/horchen.js";
@@ -18,6 +18,7 @@ import { schirmLesen } from "../server/schirm.js";
 import { schnellNeu } from "./schnell.js";
 import { ausgangLaden, kostenLaden, lade, NACH } from "./laden.js";
 import { gruppeNeu } from "./arbeiter.js";
+import { dossiersOhne, ohneMedizin } from "./privat.js";
 
 /** Ce qui a été décidé : petit, donc ici. Le reste (laden.js) va au Worker. */
 export const entschiedenLaden = () => lade([import("../../planspielFassung/direkt/teile/entschieden.js")]);
@@ -45,7 +46,7 @@ export function quelleNeu({ profil, zeige, porten = {}, dauer = {} }) {
   let lebt = true, geld = false, R = null, E = null, S = null; try { geld = p.geld(profil) === true; } catch { geld = false; }
   if (!wer || !SITZUNG || SITZUNG.wer !== wer) SITZUNG = null;
   let B = { FAELLE: undefined, DRAN: undefined, ENTSCHIEDEN: undefined, KOSTEN: geld ? undefined : false, DOSSIERS: undefined, gelesen: null, alt: false, ...(SITZUNG ? SITZUNG.bild : {}) };
-  const ohne = (v) => (geld ? v : texteOhne(v));
+  const ohne = (v) => ohneMedizin(geld ? v : texteOhne(v), profil);
   // le compte a changé dans un autre onglet : rien de lu avant ne se montre ni ne se garde
   const setz = (x) => { if (!lebt || p.konto() !== konto) return; B = { ...B, ...x }; if (wer) SITZUNG = { wer, bild: { ENTSCHIEDEN: B.ENTSCHIEDEN || undefined, KOSTEN: B.KOSTEN || (geld ? undefined : false) } }; zeige(B); };
   /** Un petit moteur de plus, pour des Teile à nous. `gib(werte, stand)` à la fin de chaque passage. */
@@ -59,7 +60,7 @@ export function quelleNeu({ profil, zeige, porten = {}, dauer = {} }) {
   };
   const gesperrt = (s, n) => (s.nichtGelesen || []).some((x) => x.zustand === "gesperrt" && x.liefert.includes(n));   // le droit retiré emporte aussi l'ancienne valeur
   const melde = (e) => console.warn("[entscheidungen]", String((e && e.message) || e).slice(0, 200));
-  let dran = null; const dossiers = () => (dran ||= Promise.resolve().then(p.dossiers).then((r) => setz({ DOSSIERS: ohne(r) }), melde).finally(() => { dran = null; }));
+  let dran = null; const dossiers = () => (dran ||= Promise.resolve().then(p.dossiers).then((r) => setz({ DOSSIERS: dossiersOhne(ohne(r), profil) }), melde).finally(() => { dran = null; }));
   const gibEntschieden = (w, s) => { dossiers(); const v = w.get("ENTSCHIEDEN"); setz({ ENTSCHIEDEN: v ? ohne(v) : gesperrt(s, "ENTSCHIEDEN") ? null : B.ENTSCHIEDEN || null }); };
   const gibKosten = (w) => { const welt = w.get("KOSTENWELT"), regel = w.get("BETTREGEL"); setz({ KOSTEN: welt && regel ? { welt, regel } : B.KOSTEN || null }); };
 

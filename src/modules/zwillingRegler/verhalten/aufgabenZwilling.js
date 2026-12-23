@@ -207,7 +207,7 @@ export function tagesFakten({ week = null, lnState = undefined, datum = "", ist 
   if (lnState != null && typeof lnState === "object") { try { liste = lnManagementListe(week, lnState); } catch { liste = null; } }
   const lnGelesen = Array.isArray(liste);
   let lnDa = 0, lnFehlt = 0;
-  for (const k of liste || []) { if (!k || !k.zaehlt || isoDay(k.dd) !== tag) continue; if (k.needsLn) lnFehlt++; else lnDa++; }
+  for (const k of liste || []) { if (!k || !k.zaehlt || isoDay(k.dd) !== tag) continue; if (k.lnStand === "fehlt") lnFehlt++; else if (k.lnStand !== "kommt") lnDa++; }   // S5 23.12 : was erst kommt, fehlt nicht (ln/lnZahlen1223.js)
   return {
     gemessen: true, tag, schichten: amTag.length, personen: new Set(amTag.map((e) => e.maId || e.name)).size,
     baustellen: [...baustellen.values()].map((x) => ({ name: x.name, schichten: x.schichten, durch: x.durch })).sort((a, b) => b.schichten - a.schichten || a.name.localeCompare(b.name)),

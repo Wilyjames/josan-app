@@ -5,7 +5,7 @@ import { arbeiterNeu } from "../arbeiter.js";
 const sitzung = { access_token: "a", refresh_token: "GEHEIM", user: { id: "u" } }, ruhe = () => new Promise((ok) => setTimeout(ok, 0));
 function welt({ wirft = false, karten = [{ a: "an" }] } = {}) {
   const W = { post: [], zu: 0, postMessage(x) { this.post.push(x); }, terminate() { this.zu += 1; } }; let i = 0;
-  const A = arbeiterNeu({ profil: "qm", sitzung: async () => sitzung, karte: () => karten[Math.min(i++, karten.length - 1)], neu: () => { if (wirft) throw new Error("alt"); return W; } });
+  const A = arbeiterNeu({ profil: "qm", sitzung: async () => sitzung, vorrat: () => [["n", 1, "w"]], karte: () => karten[Math.min(i++, karten.length - 1)], neu: () => { if (wirft) throw new Error("alt"); return W; } });
   return { W, A, sag: (data) => W.onmessage({ data }) };
 }
 describe("der Worker der Liste", () => {
@@ -14,7 +14,7 @@ describe("der Worker der Liste", () => {
     expect(W.post[0]).toMatchObject({ art: "start", nur: "liste", profil: "qm", sitzung: { access_token: "a" }, karte: { a: "an" } }); expect(JSON.stringify(W.post)).not.toContain("GEHEIM");
     sag({ art: "tabellen", t: ["schichten"] }); sag({ art: "bereit" }); expect(await A.bereit).toEqual(["schichten"]);
     const da = [], D = A.lauf({ fertig: (r) => da.push(["fertig", r.K.jetzt, r.K.werte.get("FAELLE"), r.K.werte.get("DRAN"), r.nichtGelesen]), stueck: (x) => da.push(["stueck", x.werte.AS.appStand(), x.gelesen]) });
-    await D.start(true); expect(W.post.at(-1)).toEqual({ art: "los", schon: true }); D.geaendert(new Set(["schichten"])); expect(W.post.slice(-2)).toEqual([{ art: "karte", karte: { a: "aus" } }, { art: "geaendert", tabellen: ["schichten"] }]);
+    await D.start(true); expect(W.post.at(-1)).toEqual({ art: "los", schon: true, vorrat: [["n", 1, "w"]] }); D.geaendert(new Set(["schichten"])); expect(W.post.slice(-2)).toEqual([{ art: "karte", karte: { a: "aus" } }, { art: "geaendert", tabellen: ["schichten"] }]);
     sag({ art: "stueck", stand: { weeks: [] }, gelesen: 4 }); sag({ art: "fertig", FAELLE: { faelle: [] }, DRAN: null, jetzt: 5, nichtGelesen: [1] }); expect(da).toEqual([["stueck", { weeks: [] }, 4], ["fertig", 5, { faelle: [] }, null, [1]]]);
     sag({ art: "frage", was: "sitzung", id: 7 }); await ruhe(); expect(W.post.at(-1)).toMatchObject({ art: "antwort", id: 7, wert: { access_token: "a" } }); expect(JSON.stringify(W.post)).not.toContain("GEHEIM");
     D.halt(); expect(W.zu).toBe(1); A.weg(); expect(W.zu).toBe(1);

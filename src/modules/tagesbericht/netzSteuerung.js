@@ -15,7 +15,7 @@
 //  CE FICHIER EST PUR : ni React, ni I/O, ni horloge. Ids et nombres, aucun nom de personne.
 // ============================================================
 import { AKTIONEN, PALIER_NAMEN, werteVon, elementSchutz } from "../../lib/zwilling/reglerSimulation.js";
-import { leserAn, netzGrenzeMax } from "../../lib/vernetzung/leser.js";   // VERNETZUNG V2 (17.12), clé vernetzung:leser_1217
+import { leserAn, netzGrenzeMax } from "../../lib/vernetzung/leser.js"; import { nurAnsehen } from "../../lib/planspielRecht1223.js";   // VERNETZUNG V2 (17.12), clé vernetzung:leser_1217
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
@@ -49,7 +49,7 @@ export const STEUERUNG_TEXT = Object.freeze({
 /** La réponse d'erreur d'un dépôt ({ fehler, code }) en mots ; { text, gesperrt, neuLaden }. */
 export function steuerungFehler(r) {
   const code = txt(r && r.code); const f = txt(r && r.fehler);
-  if (code === "42501") return { text: STEUERUNG_TEXT.kein_recht, gesperrt: true, neuLaden: false };
+  if (code === "42501") return { text: nurAnsehen(STEUERUNG_TEXT.kein_recht), gesperrt: true, neuLaden: false };
   if (code === "PT409" && /Stand des Netzes/.test(f)) return { text: STEUERUNG_TEXT.stand_neu, gesperrt: false, neuLaden: true };   // M9 (01.12) netz-steuerung-4 (2) ; netz-steuerung-5 : testé AVANT le PT409 générique, sinon jamais atteint (hier : après lui, texte stand_neu jamais affiché)
   if (code === "PT409") return { text: STEUERUNG_TEXT.konflikt, gesperrt: false, neuLaden: true };
   if (code === "55000" && (/hebt/.test(f) || (r && r.hebt === true))) return { text: STEUERUNG_TEXT.zurueck_simulieren, gesperrt: false, neuLaden: false, zurueckSimulieren: true };   // M9 (01.12) netz-steuerung-4 (3) (hier : sans) ; M9 (02.12) netz-cockpit-1202 r2 : + r.hebt (fehlerAus ne rend pas le message du serveur ; hier : /hebt/ seul, jamais vrai par un dépôt)

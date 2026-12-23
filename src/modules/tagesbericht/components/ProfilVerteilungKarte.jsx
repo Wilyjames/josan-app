@@ -13,7 +13,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { istFehler } from "../repository.js"; import { berlinTag } from "../../../lib/dates.js"; import { frage } from "../../../lib/frage.js"; import { auditFix1208An } from "../auditFix1208.js";   // M3 audit-fix 08.12 (24)
-import { VERTEILUNG_STIL as S, VerteilungChevron as Chevron } from "../verteilungStil.jsx";
+import { VERTEILUNG_STIL as S, VerteilungChevron as Chevron } from "../verteilungStil.jsx"; import { tiefZu } from "../../../lib/planspielRecht1223.js";
 import { PROFIL_VERTEILUNG_TEXT as T, profilVerteilungRepository, profilVerteilungGrund, profilVerteilungZiel,
   profilVerteilungGruppen } from "../profilVerteilung.js";
 
@@ -27,7 +27,7 @@ const ZUSTAND = Object.freeze({ schon: "schon so", gesperrt: "gesperrt", nicht_a
 export default function ProfilVerteilungKarte({ repo = profilVerteilungRepository } = {}) {
   const [lesung, setLesung] = useState(null);      // null = repliée ; { fehler } = nicht gelesen ; sinon la lecture du serveur
   const [laeuft, setLaeuft] = useState(false);
-  const [meldung, setMeldung] = useState(null);    // { text, fehler? }
+  const nurSehen = tiefZu(), [meldung, setMeldung] = useState(null);    // { text, fehler? }
   const [auf, setAuf] = useState(() => new Set());
 
   const laden = async (text = null) => {
@@ -131,10 +131,10 @@ export default function ProfilVerteilungKarte({ repo = profilVerteilungRepositor
               {hinweise.map((h) => <p key={h.id} className="tb-hinweis" style={S.muted}>{h.text}</p>)}
             </section>
           ) : null}
-          <p className="tb-hinweis" style={S.muted}>{tt(T.leitung)}</p>
+          <p className="tb-hinweis" style={S.muted}>{tt(nurSehen || T.leitung)}</p>
           <div style={S.gesten}>
-            <button type="button" className="tb-knopf-prim" style={S.knopf} disabled={laeuft || !anwendbar} title={!anwendbar ? tt(T.nichts) : undefined}
-              data-profil-verteilung-geste="uebernehmen" onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt(T.uebernehmen)} ({anwendbar})</button>
+            {nurSehen ? null : <button type="button" className="tb-knopf-prim" style={S.knopf} disabled={laeuft || !anwendbar} title={!anwendbar ? tt(T.nichts) : undefined}
+              data-profil-verteilung-geste="uebernehmen" onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt(T.uebernehmen)} ({anwendbar})</button>}
           </div>
           {versionen.length ? (
             <section style={{ ...S.teil, display: "grid" }} data-profil-verteilung="versionen">
@@ -144,7 +144,7 @@ export default function ProfilVerteilungKarte({ repo = profilVerteilungRepositor
                   <li key={v.version} style={S.versionZeile} data-profil-verteilung-version={v.version} data-gilt={v.gilt === true ? "ja" : "nein"}>
                     <p style={{ ...S.versionText, margin: 0 }}><span style={S.zeileKopf}>{tt("Version")} {v.version}</span>
                       <span style={S.zeileMeta}>{v.art === "zurueck" ? `${tt("zurückgenommen")}: ${tt("Version")} ${v.zurueck_auf}` : `${v.anzahl} ${tt("Schritte")} · ${v.ablaeufe} ${tt("Abläufe")}`} · {datumBerlin(v.geaendert_am)}</span></p>
-                    {v.zuruecknehmbar === true ? <button type="button" className="tb-knopf" style={S.knopf} disabled={laeuft} data-profil-verteilung-geste="zurueck"
+                    {v.zuruecknehmbar === true && !nurSehen ? <button type="button" className="tb-knopf" style={S.knopf} disabled={laeuft} data-profil-verteilung-geste="zurueck"
                       onClick={() => zurueck(v.version)}><LinienIcon name="zurueck" size={18} />{tt(T.zurueck)}</button> : null}
                   </li>
                 ))}

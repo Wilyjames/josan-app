@@ -7,17 +7,17 @@
     [
      1,
      63,
-     "Écran Speicher sorti d'App.jsx : lnState/antraege/lohn/qualis en props ; vollzugriff = istAdmin (roles.js:832, master/chefin). messen() lit state:fileindex (sGet l.55) et getFile de chaque id pour sommer les tailles — lecture seule, aucune écriture."
+     "Écran Speicher sorti d'App.jsx : lnState/antraege/lohn/qualis en props ; vollzugriff = istAdmin (roles.js:832, master/chefin). messen() lit state:fileindex (sGet l.55) et getFile de chaque id pour sommer les tailles — lecture seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      64,
      105,
-     "Trois gestes d'écriture : freigebenWoche (l.64) supprime les binaires LN d'une semaine via lnWocheFreigeben/dateiEntfernen (lib/files.js:195 → sSet file:<id> null + state:fileindex) puis marque freigegeben dans state:ln par setLnState (App.jsx:1988 spiegelSchreiben) ; freigebenAU (l.77) efface les AU et pose freigegeben dans state:antraege ; freigebenLohn (l.83) idem sur state:lohn (paie) ; freigebenAlle (l.90) fait les trois via alleUploadsFreigeben. Aucune garde darfSchreiben : seul l'accès à la vue (roles.js:356 lnb, 222/223) et istAdmin pour AU/Lohn. Aucun Verlauf ni cloche."
+     "Trois gestes d'écriture : freigebenWoche (l.64) supprime les binaires LN d'une semaine via lnWocheFreigeben/dateiEntfernen (lib/files.js:195 → sSet file:<id> null + state:fileindex) puis marque freigegeben dans state:ln par setLnState (App.jsx:1988 spiegelSchreiben) ; freigebenAU (l.77) efface les AU et pose freigegeben dans state:antraege ; freigebenLohn (l.83) idem sur state:lohn (paie) ; freigebenAlle (l.90) fait les trois via alleUploadsFreigeben. Aucune garde darfSchreiben : seul l'accès à la vue (roles.js:356 lnb, 222/223) et istAdmin pour AU/Lohn. Aucun Verlauf ni cloche. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
      164,
-     "clearCache (l.107) efface localStorage hors clés d'appareil (wirdVomCacheGeleert) puis location.reload — technique, la base n'est pas touchée. Rendu : KPI, liste des semaines LN avec « Dateien freigeben » (l.143), blocs AU/Lohn réservés à vollzugriff (l.147), boutons « Alle empfangenen Uploads löschen » (l.160) et « App-Cache leeren » (l.161)."
+     "clearCache (l.107) efface localStorage hors clés d'appareil (wirdVomCacheGeleert) puis location.reload — technique, la base n'est pas touchée. Rendu : KPI, liste des semaines LN avec « Dateien freigeben » (l.143), blocs AU/Lohn réservés à vollzugriff (l.147), boutons « Alle empfangenen Uploads löschen » (l.160) et « App-Cache leeren » (l.161). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

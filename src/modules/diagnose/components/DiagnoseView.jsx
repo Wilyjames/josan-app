@@ -464,7 +464,7 @@ export default function DiagnoseView(props) {
     const dokAblauf = dokListe.filter((d) => d.status !== "abgelaufen").length;
     const dokAbgelaufen = dokListe.filter((d) => d.status === "abgelaufen").length;
     const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
-    const lnOffen = arbeitsliste(lnListe).filter((e) => e.needsLn).length;
+    const lnOffen = arbeitsliste(lnListe).filter((e) => e.lnStand === "fehlt").length;
     const antraegeOffen = (antraege || []).filter((a) => a.status === "eingereicht").length;
     return anomalienKarten({
       belegeFehlen, dokAblauf, dokAbgelaufen, lnOffen,

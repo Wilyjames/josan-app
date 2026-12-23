@@ -24,7 +24,7 @@
 //  Bank : src/__tests__/t44-i2/i2-lesefehler-kanal-benannt.test.js
 // ============================================================
 import { schalterAn } from "./schalterKarte.js";   // lecteur pur posé par backendFlag : aucun cycle queryClient ↔ backendFlag
-import { quelleFehltMelden, quelleWiederDa, quelleFehltListe } from "./kvEigen.js"; import { leseFehlerVoruebergehend, GNADE_SCHALTER, GNADE_MS } from "./leseFehler.js";
+import { quelleFehltMelden, quelleWiederDa, quelleFehltListe } from "./kvEigen.js"; import { leseFehlerVoruebergehend, netzGeradeZurueck, GNADE_SCHALTER, GNADE_MS } from "./leseFehler.js";
 
 export const LESEFEHLER_KANAL = "fehler:lesefehler_kanal";
 export const BAND_PRAEFIX = "lesefehler:";
@@ -81,8 +81,8 @@ export function kanalAnschliessen(client) {
     if (ev.action.type !== "error") return;
     const e = ev.action.error;
     if (istAbbruch(e) || istRechteNein(e) || (e && e.laeuftNoch === true) || !online() || !lesefehlerKanalAn()) return;
-    if (gnadeAn() && leseFehlerVoruebergehend(e) && !(gefallen.get(n) || new Set()).has(q.queryHash) && gnade.get(q.queryHash) !== null) {   // null : die Neulesung selbst ist gefallen
-      if (!gnade.has(q.queryHash)) gnade.set(q.queryHash, setTimeout(() => {
+    if (gnadeAn() && leseFehlerVoruebergehend(e) && !(gefallen.get(n) || new Set()).has(q.queryHash) && (gnade.get(q.queryHash) !== null || netzGeradeZurueck())) {   // null : die Neulesung selbst ist gefallen
+      if (gnade.get(q.queryHash) == null) gnade.set(q.queryHash, setTimeout(() => {
         gnade.set(q.queryHash, null);
         Promise.resolve().then(() => client.refetchQueries({ queryKey: q.queryKey, exact: true })).catch(() => { /* der Stand entscheidet */ }).then(() => { if (gnade.get(q.queryHash) === null) gnade.delete(q.queryHash); });
       }, GNADE_MS));
