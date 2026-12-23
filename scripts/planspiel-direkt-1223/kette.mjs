@@ -2,7 +2,7 @@
 // base → sonnette → hôte → moteur (vrais Teile et vrais Bauer) → page. Aucun exemplaire, aucun hôte réel ; la clé n'est allumée qu'ici.
 // Le collègue change une tâche (Passation) et met un véhicule en panne (Propagation) ; puis coupure, reprise, et serveur tombé au milieu d'un passage. Une largeur
 // par appel : la panne reste en base, un second véhicule peut n'avoir aucune Schicht. window.__lauf (bericht des passages) n'existe que si on le pose soi-même dans antrieb.js.
-//   BANK_TMP=<d> node scripts/planspiel-direkt-1223/kette.mjs --dist <dist avec planspiel-fassung/> --karte <CLES.tsv> --huelle <bus>/…/ausfuhr/huelle.mjs [--breiten 1440 | 390] [--bilder d]     rc 0 = tout vert
+//   BANK_TMP=<d> node scripts/planspiel-direkt-1223/kette.mjs --dist <dist avec planspiel-fassung/> --karte <CLES.tsv> --huelle <bus>/…/ausfuhr/huelle.mjs [--breiten 1440 | 390] [--nur propagation] [--bilder d]     rc 0 = tout vert
 import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { AsyncLocalStorage } from "node:async_hooks";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }; process.env.TZ = "Europe/Berlin"; const FAKE = "https://bank.supabase.co", TOT = "http://127.0.0.1:9";
 Object.assign(process.env, { VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank", VITE_SUPABASE_URL_PRODUKTION: TOT, VITE_SUPABASE_KEY_PRODUKTION: "bidon", VITE_SUPABASE_URL: TOT, VITE_SUPABASE_KEY: "bidon" });
@@ -59,6 +59,10 @@ try {
     const fz = (await B.tu(() => F.uebersicht())).fahrzeuge.find((f) => f.mitarbeiterId && f.status === "verfuegbar"); if (!fz) ok("un véhicule en service", false); else {
       g = await geste(() => F.panneMelden({ fahrzeugId: fz.id, maId: fz.mitarbeiterId, maName: "Übung", beschreibung: "Übung", clientRequestId: `k${breite}` + stamp })); x = await danach(g, "wege", (q) => q.w > 0); ok("propagation : l'hôte envoie le parcours", !!x, x ? `${x.t - g.t} ms` : `rien · sonnettes ${g.k.join(", ")}`);
       toast = x && (await bis(async () => { const q = await sagt(); return /→/.test(q.toast) && q.toast; }, 15000)); const msW = Date.now() - g.t; await bild("propagation"); ok("propagation : dite à l'écran de la ville", !!toast, toast ? `${msW} ms · « ${toast.slice(0, 160)} »` : "rien"); x = await danach(g, "stand"); ok("puis la nouvelle lecture entière", !!x, x ? `${x.t - g.t} ms · blocs ${x.b.join(", ")}` : "rien"); }
+    if (arg("nur") === "propagation") {   // les durées par Teil (mesures « psf: » de l'hôte), depuis la sonnette jusqu'au parcours, puis jusqu'au stand
+      const w = (await post()).slice(g.n).find((q) => q.art === "wege"), st = (await post()).slice(g.n).find((q) => q.art === "stand"), m = await p.evaluate(() => performance.getEntriesByType("measure").filter((q) => q.name.startsWith("psf:")).map((q) => ({ n: q.name.slice(4), a: performance.timeOrigin + q.startTime, e: performance.timeOrigin + q.startTime + q.duration })));
+      const l = m.filter((q) => q.e > g.t && q.a < (st ? st.t : Date.now())).sort((a, b) => a.a - b.a); console.log("     MESSUNG", JSON.stringify({ wege: w && w.t - g.t, stand: st && st.t - g.t, teile: l.map((q) => [q.n, Math.round(q.a - g.t), Math.round(q.e - g.t)]) })); await s.zu(); continue;
+    }
     await s.ruhig(20000); await warte(5000);
     // ④ coupure, dite ; puis reprise
     const vor = (await sagt()).alles, letztes = (await post()).filter((q) => q.art === "stand").at(-1); s.stoerung = (pf) => /^\/rest\//.test(pf); await s.ctx.setOffline(true); let t = Date.now(); const tAus = t; const kopf = (a) => (a.match(/[^.·]{0,60}(Verbindung|offline|Offline|unterbrochen|Keine Nachricht|kein Netz)[^.]{0,120}/) || [])[0];

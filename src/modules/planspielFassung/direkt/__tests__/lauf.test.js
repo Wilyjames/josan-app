@@ -4,6 +4,10 @@ import { kontextNeu, montagVon, kwVon, berlin } from '../kontext.js'
 const T = (name, braucht, liefert, tabellen, fn) => ({ name, braucht, liefert, tabellen, rechne: fn || (async () => Object.fromEntries(liefert.map((w) => [w, name]))) })
 const teile = () => [T('c', ['B'], ['C'], []), T('a', [], ['A'], ['ta']), T('b', ['A'], ['B'], ['tb']), T('x', [], ['X'], ['tx'])]
 describe('planspielFassung · direkt · lauf', () => {
+  it('ein eiliger Teil kommt vor den kurzen, auch wenn er der längste ist ; ohne „eilig“ wartet er bis zuletzt', async () => {
+    const folge = async (eilig) => { const l = [], T = (name, mehr) => ({ name, braucht: [], liefert: [name.toUpperCase()], tabellen: ['a'], async rechne() { l.push(name); return { [name.toUpperCase()]: 1 } }, ...mehr }); await laufen(kontextNeu({}), [T('kurz1'), T('lang', eilig ? { eilig: true } : {}), T('kurz2')], { reihe: new Map([['kurz1', 5], ['kurz2', 6], ['lang', 900]]), atmen: null }); return l }
+    expect(await folge(true)).toEqual(['lang', 'kurz1', 'kurz2']); expect(await folge(false)).toEqual(['kurz1', 'kurz2', 'lang'])
+  })
   it('rechnet in der Reihenfolge des Bedarfs, nicht der Dateien', () => {
     const { folge, fehler } = ordnen(teile()); expect(fehler).toEqual([]); const n = folge.map((t) => t.name); expect(n.indexOf('a')).toBeLessThan(n.indexOf('b')); expect(n.indexOf('b')).toBeLessThan(n.indexOf('c'))
   })

@@ -4,7 +4,7 @@
 import { RESSOURCEN_TABELLEN } from '../ressourcen.js'
 export const RESS_HAEUSER = Object.freeze(['fuhrpark', 'fahrgemeinschaft', 'unterkunft', 'material', 'kraftstoff', 'mitarbeiter', 'baustelle', 'profil/einsatzleiter'])
 export const teil = {
-  name: 'ressourcen', braucht: ['Q', 'I', 'IQ'], liefert: ['RESS'], tabellen: RESSOURCEN_TABELLEN,
+  name: 'ressourcen', eilig: true, braucht: ['Q', 'I', 'IQ'], liefert: ['RESS'], tabellen: RESSOURCEN_TABELLEN,
   async rechne(K) {
     const eins = async (k) => {
       const t = Date.now(), [domaene, ziel = null] = k.split('/')

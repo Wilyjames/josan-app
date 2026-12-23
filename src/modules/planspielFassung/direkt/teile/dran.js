@@ -2,7 +2,7 @@
 // damit eine Übergabe in der Stadt steht, ohne auf die großen Lesungen zu warten. Nur lesen.
 import { dranBauen, uebergaben } from '../dran.js'
 export const teil = {
-  name: 'dran', braucht: [], liefert: ['DRAN'],
+  name: 'dran', eilig: true, braucht: [], liefert: ['DRAN'],
   tabellen: ['app_state', 'kv_zeilen', 'zwilling_vertretung', 'tagesbericht_fenster'],
   async rechne(K) {
     const [{ LESER }, { koordinationRepository }, { leseFehlerFuer }] = await Promise.all([import('../../../planspiel1215/host/quellen.js'), import('../../../koordination/repository.js'), import('../../../../lib/leseFehler.js')])

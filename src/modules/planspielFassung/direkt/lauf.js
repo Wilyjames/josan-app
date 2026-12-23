@@ -82,6 +82,7 @@ const mitFrist = (p, ms, steuer) => { let uhr; return Promise.race([p, new Promi
  * Un Teil reçoit (K, { signal, geaendert, alt }) : le signal tombe quand son délai est passé ou le passage arrêté ; `geaendert` = les tables changées qui
  * le touchent et `alt` = ses propres résultats d'avant (null tous les deux si tout est à lire) : il peut alors ne relire que ce qui a changé.
  * `reihe` : Map nom → ms du passage d'avant ; à besoins égaux, les courts passent devant : la page reçoit quelque chose plus tôt.
+ * Un Teil `eilig: true` (un geste d'un collègue à montrer tout de suite) passe avant les courts : sinon, plus long qu'eux, il attend toute la file.
  * Rend le compte rendu : par Teil { name, zustand, ms, stau, grund }, zustand = 'fertig' | 'fehler' | 'gesperrt' (pas le droit) |
  * 'ausgelassen' (il lui manque un résultat) | 'behalten' | 'abgebrochen'.
  */
@@ -126,7 +127,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
       if (zu()) { for (const t of offen.splice(0)) setz(t, { zustand: 'abgebrochen', ms: 0 }); break }
       while (laeuft.size < Math.max(1, gleichzeitig) && ![...laeuft.values()].some((m) => m.allein)) {
         // un cercle ne bloque pas la chaîne : sans rien de prêt ni en route, le premier est pris, et il lui manquera son besoin
-        const da = offen.filter((x) => bereit(x) && !(x.allein && laeuft.size)), t = (reihe && da.length > 1 ? da.sort((a, b) => (reihe.get(a.name) ?? 0) - (reihe.get(b.name) ?? 0)) : da)[0] || (!laeuft.size ? offen[0] : null)
+        const da = offen.filter((x) => bereit(x) && !(x.allein && laeuft.size)), t = (reihe && da.length > 1 ? da.sort((a, b) => !!b.eilig - !!a.eilig || (reihe.get(a.name) ?? 0) - (reihe.get(b.name) ?? 0)) : da)[0] || (!laeuft.size ? offen[0] : null)
         if (!t) break; nehmen(t)
       }
       if (laeuft.size) await Promise.race([...laeuft.values()].map((m) => m.p))
