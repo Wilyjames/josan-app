@@ -1,7 +1,7 @@
 // MA-TELEFON 23.12.2026 — après une coupure, l'écran relit ce qui a changé (clé netz:wieder_lesen_1223, AUS).
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { netzWiederLesen } from "../netzWiederLesen.js";
+import { netzWiederLesen, geraeteKopienNachlesen } from "../netzWiederLesen.js";
 
 const fenster = () => { const h = new Set(); return { addEventListener: (n, f) => n === "online" && h.add(f), removeEventListener: (n, f) => h.delete(f), online: () => [...h].forEach((f) => f()), n: () => h.size }; };
 beforeEach(() => vi.useFakeTimers()); afterEach(() => vi.useRealTimers());
@@ -17,5 +17,15 @@ describe("Retour du réseau", () => {
   });
   it("④ débranché : plus rien ; un tour qui tombe ne casse rien", async () => { const s = auf(); s.f.online(); s.ab(); await vi.advanceTimersByTimeAsync(60000); expect(s.tick).not.toHaveBeenCalled(); expect(s.f.n()).toBe(0);
     const f = fenster(), ab = netzWiederLesen(async () => { throw new Error("weg"); }, { fenster: f, an: () => true, kanal: () => null }); f.online(); await vi.advanceTimersByTimeAsync(4000); ab(); });
-  it("⑤ App.jsx le branche sur le tour des versions et le débranche", () => { const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8"); expect(app).toContain("const abNetz=netzWiederLesen(toutTick);"); expect(app).toContain("abNetz();"); });
+  it("⑤ App.jsx le branche sur le tour des versions et le débranche", () => { const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8"); expect(app).toContain("const abNetz=netzWiederLesen(toutTick),abGeraet=geraeteKopienNachlesen(planifie);"); expect(app).toContain("abNetz();abGeraet();"); });
+});
+
+describe("Semaines montrées depuis l'appareil", () => {
+  it("⑥ relues au retour, puis toutes les 20 s tant qu'une manque ; jamais hors ligne, plus rien quand tout est là", async () => {
+    const f = fenster(); f.navigator = { onLine: false }; let tags = ["a", "b"]; const relesen = vi.fn(); const ab = geraeteKopienNachlesen(relesen, { fenster: f, geraet: () => tags });
+    await vi.advanceTimersByTimeAsync(15000); expect(relesen).not.toHaveBeenCalled();
+    f.navigator.onLine = true; f.online(); await vi.advanceTimersByTimeAsync(1600); expect(relesen.mock.calls.map((c) => c[0].key)).toEqual(["plan:week:a", "plan:week:b"]);
+    tags = ["b"]; await vi.advanceTimersByTimeAsync(20000); expect(relesen).toHaveBeenCalledTimes(3); tags = []; await vi.advanceTimersByTimeAsync(60000); expect(relesen).toHaveBeenCalledTimes(3);
+    ab(); tags = ["c"]; f.online(); await vi.advanceTimersByTimeAsync(60000); expect(relesen).toHaveBeenCalledTimes(3);
+  });
 });

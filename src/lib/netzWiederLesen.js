@@ -13,7 +13,7 @@
 //  Banc : __tests__/netz-wieder-lesen-1223.test.js
 // ============================================================
 import { schalterAn } from "../data/backendFlag.js";
-import { kanalZustand } from "./kanalstatus.js";
+import { kanalZustand } from "./kanalstatus.js"; import { planAusGeraet } from "../data/repositories/planung.js";
 
 export const SCHALTER_NETZ_WIEDER_LESEN = "netz:wieder_lesen_1223";
 export const RUHE_MS = 1500, GIGUE_MS = 1500, KANAL_BLICK_MS = 5000;
@@ -30,5 +30,22 @@ export function netzWiederLesen(tick, { fenster = typeof window === "undefined" 
     if (!z || z.status !== "SUBSCRIBED" || !z.seit || z.seit === seit) return;
     const zurueck = seit !== null; seit = z.seit; if (zurueck) bald(); };   // le premier abonnement n'est pas un retour
   fenster.addEventListener("online", bald); const uhr = setInterval(blick, KANAL_BLICK_MS); blick();
+  return () => { fenster.removeEventListener("online", bald); clearInterval(uhr); if (timer) clearTimeout(timer); timer = null; };
+}
+
+// ============================================================
+//  SANS CLÉ — LE BANDEAU « Keine Verbindung zum Server » RESTAIT APRÈS LE RETOUR DU RÉSEAU (mesuré : plus de 60 s, ancien
+//  code compris). Il dit qu'une semaine affichée vient de la copie de l'appareil (`planAusGeraet`), ce qui est vrai tant que
+//  personne ne la relit ; et au retour, personne ne la relisait. `relesen(clé)` : le chemin des annonces temps réel
+//  (App.jsx, `planifie`), qui met l'écran à jour, garde la saisie en cours, et retire la marque quand le serveur a répondu.
+//  Une relecture tombée est refaite toutes les 20 s, seulement en ligne et tant qu'une semaine manque.
+// ============================================================
+export const GERAET_NOCHMAL_MS = 20000;
+export function geraeteKopienNachlesen(relesen, { fenster = typeof window === "undefined" ? null : window, geraet = planAusGeraet } = {}) {
+  if (!fenster || typeof fenster.addEventListener !== "function") return () => {};
+  let timer = null;
+  const los = () => { if (fenster.navigator && fenster.navigator.onLine === false) return; for (const tag of geraet()) relesen({ key: "plan:week:" + tag }); };
+  const bald = () => { if (!timer) timer = setTimeout(() => { timer = null; los(); }, RUHE_MS); };
+  fenster.addEventListener("online", bald); const uhr = setInterval(los, GERAET_NOCHMAL_MS);
   return () => { fenster.removeEventListener("online", bald); clearInterval(uhr); if (timer) clearTimeout(timer); timer = null; };
 }

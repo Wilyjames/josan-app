@@ -8,9 +8,9 @@ export const MA_TELEFON_APP = Object.freeze([
   ['import WartetAufNetz from "../components/WartetAufNetz.jsx"; import { zeitraumZusatz } from "../modules/abwesenheit/zeitraumZusatz.js"; ', ""],
   ['import { useReiterOben } from "../lib/reiterOben.js"; ', ""],
   ["useReiterOben(tab);", ""],
-  ['import { netzWiederLesen } from "../lib/netzWiederLesen.js"; ', ""],   // clé netz:wieder_lesen_1223, AUS
-  ["const abNetz=netzWiederLesen(toutTick);", ""],
-  ["abNetz();", ""],
+  ['import { netzWiederLesen, geraeteKopienNachlesen } from "../lib/netzWiederLesen.js"; ', ""],   // clé netz:wieder_lesen_1223, AUS
+  ["const abNetz=netzWiederLesen(toutTick),abGeraet=geraeteKopienNachlesen(planifie);", ""],
+  ["abNetz();abGeraet();", ""],
   ['{zeitraumZusatz(a)}{a.fileId?tt(" · 📎 AU"):""}', '{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:""}{a.fileId?tt("· 📎 AU"):""}'],
   ['<WartetAufNetz schluessel="state:antraege" id={a.id}><span className={"st-chip "+a.status} data-anker="ma-antrag-status">{statusWort(a.status)}</span></WartetAufNetz>',
     '<span className={"st-chip "+a.status} data-anker="ma-antrag-status">{statusWort(a.status)}</span>'],
