@@ -1,5 +1,31 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
+## PRÊT, lot 22 (ce qui saute encore au chargement) : `c4/app-css-buero-1223` @ b9c19b9046b (contient les lots 1 à 21)
+Base : `c4/next-tout-1223` @ f21b0020aca. Aucune clé de plus, aucune migration, aucun calcul touché. Tous les écrans du bureau de la Geschäftsführung mesurés (66), scène pleine, à 768, 1440 et 1906, `css:info_unten_1223` éteinte.
+
+| Écran | 768 avant → après | 1440 | 1906 |
+|---|---|---|---|
+| Kosten & Erlöse | 0,54 → 0,02 | 0,29 → 0,00 | 0,18 → 0,03 |
+| Mein digitaler Zwilling | 0,54 → 0,05 | 0,37 → moins de 0,05 | 0,47 → moins de 0,05 |
+| Unterkunft | 0,52 → 0,05 | 0,47 → moins de 0,05 | 0,43 → 0,07 |
+| Durchführung | 0,52 → 0,05 | 0,23 → 0,10 | 0,36 → 0,14 |
+| Lage | 0,20 → moins de 0,05 | 0,12 → moins de 0,05 | 0,20 → moins de 0,05 |
+| Material | 0,15 → moins de 0,1 | 0,16 → moins de 0,1 | 0,15 → moins de 0,1 |
+| WhatsApp | 0,15 → moins de 0,1 | 0,16 → 0,10 | 0,15 → 0,09 |
+| Wirtschaft | moins de 0,05 | moins de 0,05 | moins de 0,05 |
+
+**Comment** : la carte du Zwilling de Kosten & Erlöse et de WhatsApp a sa place gardée pendant la lecture (`ZvhPlatz.jsx`) ; si elle ne vient pas, la place se rend après huit secondes. Pour les autres écrans, ce qui suit attend plus bas tant que la lecture court. Avec `css:info_unten_1223` allumée, la carte « neu · V2 » de Fahrgemeinschaft passe sous les propositions.
+
+**Encore 0,1 ou plus, avec la cause**
+- Assistent 0,33 (768 : 0,76) : la page descend seule jusqu'au champ de saisie à l'ouverture. C'est le choix de l'écran, pas de la feuille : à Smart de dire.
+- Lohn (automatisch) 0,15 (1906 : 0,27) : le Prüfassistent trouve un point de plus après coup, sa phrase prend une ligne. Clé allumée : 0,02.
+- Wochenplan 0,12 (1906 : 0,27) : les bandeaux arrivent un par un au-dessus du tableau.
+- Tagesberichte · Team 0,12 (768 : 0,33) : l'en-tête est posé une image après l'écran.
+- Abweichungen 0,16 (768 : 0,21) : l'écran est court, la bande du bas remonte. Notation 0,19 et Aufgaben 0,12 à 768, Fahrgemeinschaft 0,16 à 768 (0,00 à 1440 clé allumée), Datencenter 0,12 à 1906.
+- Environ 0,10 sur les écrans à semaine (Durchführung, WhatsApp, Bestätigungen, Notation, Wochenbilanz) : l'en-tête passe d'une à deux lignes en venant d'un écran sans semaine. Navigation, je n'y touche pas.
+
+**Tests** : 102 fichiers, 1391 verts, 6 rouges, les mêmes sur 7a288d54bcb : `chiffres-zwilling-1215` (cinq), `libellen-1218`. `AppZwilling.jsx` et `f5bAppHosts.js`, figés, ne sont pas touchés. **Pas joué** : la suite entière, Safari, un vrai écran.
+
 ## PRÊT, lot 21 (réunion avec la version d'après) : `c4/app-css-buero-1223` @ 7a288d54bcb (contient les lots 1 à 20)
 Base : `c4/next-tout-1223` @ f21b0020aca, qui contient déjà le lot 20. En plus : WhatsApp à 1024, « bestätigt » passait sous « Tag zurücknehmen », il se lit en entier. CSS critique refait. Aucune clé de plus, aucune migration.
 **Tests** : 58 fichiers sur la première réunion (aff0a2baf50), puis 10 fichiers sur l'état final. Cinq rouges, les mêmes sur aff0a2baf50 sans mes lignes : `agenten-szenario-doppelrolle` ①, `n447`, `n2-faden`, `hint-err-warn-paie` (deux). Planungsassistent et liens « Weiter unten » réessayés dans l'app montée. **Pas joué** : la suite entière, Safari, un vrai écran.
