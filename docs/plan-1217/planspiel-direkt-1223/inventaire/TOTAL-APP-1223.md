@@ -166,3 +166,15 @@ Comparée à fa6f4e231a9, les deux tours faits à la même heure (14:03 et 14:12
 | Unterkunft, Fahrgemeinschaft : Deckung (A1 c54c1ca01eb, pas encore dans la tête) | « 33 von 35 nicht sicher » | « nicht lesbar für dein Profil », et plus de question refusée au serveur | 1440, 390 |
 
 Reste : pendant que les Nachweise se chargent, le bureau peut encore voir « 32 von 35 » au lieu de « 5 von 35 » (une ouverture sur quatre à 14:12, machine chargée ; vu aussi avant).
+
+## Après 6e4abeff5d9 (15:00)
+| Quoi | Avant | Après | Verdict |
+|---|---|---|---|
+| A4 86deff3feb5, cloche « kritisch » cachée (base h96i) | « TÜV ist ABGELAUFEN » pas montré | montré | BON ; 805 bancs verts ; se fusionne sans conflit sur 6e4abeff5d9 |
+| A3 6d70863682f, règles de l'année, clés allumées au banc | – | un report négatif (−3) est gardé, dit « im Voraus genommen », Rest 21 ; l'état de décembre est gardé au changement d'année | BON pour ces deux règles |
+
+- **R16 (grave, ouvert)** : « Zur Kenntnis genommen » est refusé (403) pour neuf genres de cloche : fz_tuev, fz_fuehrerschein, fz_bedarf, material_rueckgabe_faellig, material_bestand_niedrig, material_nicht_erhalten, kraftstoff_anfrage, tankbeleg_mahnung, tankbeleg_fehlt. Un index de la table appelle une fonction retirée aux comptes normaux (migration 20261204200600). Vu dans le banc seulement ; COORD2 doit le confirmer en production.
+- **Pas prouvé** : la règle « volles Jahr » d'A3 à l'écran. La fiche inventée n'a pas de droit contractuel connu, l'app laisse donc 12 comme prévu.
+- **INFO-STANDARD, état « avant »** : voir `INFO-STANDARD-AVANT-1223.md`. 2,2 réponses sur 7 en moyenne ; dans 10 modules sur 18 des fonctions sont à trois clics.
+- **R17 (moyen, ouvert)** : au bureau, « Kommunikation » ouvre le chat en plein écran et cache les onglets. Durchführung, Abwesenheiten et WhatsApp demandent trois clics. Pas mesuré sur h96i.
+- **R18 (petit, ouvert)** : Entscheidungen écrit « TÜV läuft ab » pour un TÜV fini depuis six jours, et la case AUSWIRKUNG reste vide sur les cartes.

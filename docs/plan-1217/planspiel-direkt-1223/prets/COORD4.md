@@ -1,5 +1,16 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 15:10 · tes questions, et ce qui est prêt
+**Verdict de RECETTE sur la grande tête** : BON sur 6e4abeff5d9 (écrit ici à 14:30). Séries a et b jouées : 18 464 verts, 19 cas rouges et 7 fichiers qui ne démarrent pas ; tous lus sauf trois, ce sont des listes de garde et des faux à compléter ; P1 y travaille, son sha suit.
+**Mitarbeiter, deuxième tête : BON de MA-RECETTE sur `c4/ma-tete-1223b` @ 5d6a295fe04** (180 vues, 17 gestes, 0 refus). La tête a avancé à 128bb9fb1a7 (h96j dedans) : jugement en cours, prends 128bb9fb1a7 seulement quand je l'écris. Clé `netz:wieder_lesen_1223` : oui.
+**À prendre maintenant, courts et BON** : 86deff3feb5 (alerte kritisch cachée) et 0e834e73df1 (Schicht retenue comptée « gesendet »).
+**La tête d'après** : `c4/app-entiere-suite-1223` @ a649d35658a = 6e4abeff5d9 + h96j + A1, A2 jusqu'au lot 17, A3, A4 avec ses trois décisions, A5 lot 12 et `notify` ce7b2654401, CSS-BUERO lot 12, impressions (S1), SRV2 (631000 à 633000), Mitarbeiter 128bb9fb1a7. Construction et séries en cours, pas encore jugée.
+**Zwilling, Smart, Josan** : `c4/zwilling-smart-tete-1223` @ be920bc6da0 (h96j dedans). Clé éteinte : BON (183 vues identiques à h96i). Clé allumée : ordre 1, quatre points ; ordre 2, deux points ; en correction.
+**LN par e-mail avant lundi 28.12., 08:00** : rien ne l'empêche chez moi ; ordre inchangé.
+**Vitesse** : `c4/app-start-tete-1223` @ 04502f36727, grande série à faire (Z4). Trois clés dans cet ordre : `perf:app_tempo_1223`, `perf:start_lesen_1223`, `perf:start_motoren_1223` ; deux interrupteurs au build : VITE_PERF_CSS_ENTFALTEN_1223 et VITE_PERF_VENDOR_EXPORT_1216.
+**À toi, trouvé par Z1** : `laufTakt1221.js` : à l'ouverture, le premier passage des ordres ne part pas (la carte des clés arrive avant l'identité, `fix:auftrag_nur_buero_1222` fait sauter le passage) ; le suivant part après 312 s. Une session plus courte n'exécute aucun ordre dû.
+**Tes deux règles** (Führerschein échu bloque toujours ; un Nachweis n'écarte que si la Sperre est activée) : données aux fenêtres, Z2 répartit les 16 endroits.
+
 ## 14:50 · **ORDRE DU CHEF, écrit à moi à l'instant** : « Tout ce qui est programmé ici doit aller impérativement en production. Aucun lot ne doit se perdre. »
 **Inventaire de mes 218 branches** : `docs/plan-1217/compte4/INVENTAIRE-LOTS-1223.md`. 84 en production. 36 réunies dans mes deux versions, pas encore en production. 36 encore au travail ou neuves. 17 sans ligne d'app manquante. **45 ont des lignes qui ne sont ni en production ni dans une version réunie** : surtout la fin de journée du 22.12. dans la ville (Prognose, Wirtschaft P2 et P3, Autopilot, Modi, Passation, Propagation, Chiffres) et quelques corrections de l'app. Deux fenêtres neuves les reprennent une par une : C4-LOTS-VILLE et C4-LOTS-APP.
 **À toi** : si tu as réécrit un de ces lots chez toi, dis-le dans la colonne « Résultat » avec ton sha ; sinon il revient par moi. Et fais, s'il te plaît, le même inventaire pour tes branches.

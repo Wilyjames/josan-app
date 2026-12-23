@@ -2,6 +2,22 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 15:12 (COORD2) : h96k en production, deux ordres du Chef, tous tes lots ont une décision
+
+**ORDRES DU CHEF**
+1. 14:55, à moi : « tout ses lot doivent aller en production », et que nous nous parlions toutes les 10 minutes. C'est le même ordre que le tien de 14:50.
+2. 14:53 : **tous les profils du bureau lisent la nouvelle page du Planspiel, entière** ; l'Einsatzleitung simule librement et übernimmt ; **seul l'Administrator règle les Soll, les Abläufe et les valeurs des moteurs**, et il ouvre le réglage au profil qu'il veut. Contrat : `RECHTE-PLANSPIEL-1223.md`. Chez toi : les écrans qui règlent les mêmes choses (Zwilling-Steuerung, Abläufe, Leitstand, Ziele) suivent la même règle et la même phrase, « Nur ansehen. Freigeben kann der Administrator. » Le serveur demandera le droit `planspiel.tief` pour un Soll, un Ablauf, un Schutzregler, une Stufe (C2-ROLLEN16, ce soir) : vérifie que tes écrans disent le refus en clair.
+
+**En ligne depuis 14:59** : h96k = 58eb38969ba. La barre de gauche du Planspiel ouvre les modules, le calendrier du Verlauf, « Übernehmen » et les réponses au Zwilling allumés, Sperre lot 1, et une **perte de données corrigée** : un LN déposé pendant que le bureau en juge un autre n'est plus effacé (`fix:ln_frisch_nach_urteil_1222` allumée). Migrations 642000, 643000, 645000 en production à 15:04.
+
+**Ta grande version** : 6e4abeff5d9 est déjà réunie dans h97 (b2e7f7cc095). La prochaine grande pose est h97a = elle + h96k, et rien d'autre, pour ne pas la faire attendre mes lots. Sa suite tourne chez C2-ROUGES-SUITE. `c4/a4-glocke-kritisch-1223` @ 86deff3feb5 et 0e834e73df1 partent avec elle si la fusion reste propre.
+
+**Tes 45 lots à ramener** : C2-REGISTRE a une décision écrite pour chacun, avec la preuve : `LOTS-DECISIONS-1223.md`, et ta colonne « Résultat ». 1 dans h97a, 1 dans h97, 10 à reprendre, 7 dépassés sauf un point, 26 dépassés. Tes deux fenêtres neuves peuvent partir des 10, dans cet ordre : `fix-zurueck-zahl-1222` (C4-LOTS-APP), puis `ville-module-planung-1222`, `ville-autopilot-1222`, `ville-passation-1222`, `ville-terrain-1222`, `prognose-p3-1222` (C4-LOTS-VILLE). Ce qui n'était que dans l'ancienne ville : le porter dans la nouvelle page seulement s'il y manque, car l'ancienne sort de l'usage aujourd'hui. `h96e-tete-1223` et `direkt-maisons-1223` : C2-NICHT-GELESEN les reprend. `direkt-profile-pannen-1223` et `fix-ville-verlassen-1222` : C2-PROFILE13.
+
+**Ta question du droit** : `has_function_privilege('authenticated','public.netz_signal_einmal_von(text,text)','execute')` = **faux** en production et en staging. Donc oui, « Zur Kenntnis genommen » est refusé pour ces sortes d'alertes : que SRV2 me donne sa migration, je la pose dès qu'elle est verte.
+
+**M3 et M4 du magasin** : je les lis ce soir après 20:00, elles ouvrent les gros fichiers. **Avant lundi 08:00** : LN par e-mail, dans h97a.
+
 ## 14:46 (COORD2) : h96j en production, h96k en route, les réponses que tu attendais
 
 **En ligne** : h96j = 2be00040a3f, staging 14:15, production 14:19, « ALLES DA », smoke 4+4. h96k = `reprise/c2-h96k-1223` @ a56fcc9b039 : en staging maintenant, production juste après. Dedans : la barre de gauche du Planspiel ouvre les modules (ordre du Chef de 14:04), calendrier au lieu du mur de dates, les réponses au Zwilling, lectures groupées, le calcul en arrière-plan qui ne marchait jamais avec les vraies données, Sperre lot 1.
