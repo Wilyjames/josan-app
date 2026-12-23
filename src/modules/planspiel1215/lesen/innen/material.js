@@ -22,7 +22,7 @@ import {
   NICHT_GELESEN, leerWort, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, baustellenIndex,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
 } from "./_innen.js";
-import { mitKw, standTag } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
+import { artikelStand, bewegungenJeArtikel } from "../../../material/logic.js"; import { mitKw, standTag } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
 
 export const DOMAENE = "material";
 export const INNEN_MATERIAL_SCHALTER = "planspiel:innen_material_1218";
@@ -101,19 +101,21 @@ function lesenInnenMaterialOhneKw(quellen = {}, { profil = null, heute = null, r
   const zuBaustelle = (von, name, art) => { const b = txt(name) && bauId ? bauId(name) : null; if (b) links.push({ von, nach: `baustelle:${b}`, art }); };
   const zuMa = (von, maId, art, name) => { if (!txt(maId) || !sicht(maId)) return; links.push({ von, nach: `mitarbeiter:${txt(maId)}`, art }); N.add(maId, name); };
   const artikelIds = new Set();
-  const unterMindest = [];
+  const unterMindest = [], teilVon = U && Array.isArray(U.bewegungen) ? bewegungenJeArtikel(U.bewegungen) : null;
 
   for (const a of liste(U && U.inventar)) {
     if (!istObj(a) || !txt(a.id) || a.geloescht) continue;
     const id = `artikel:${txt(a.id)}`;
     artikelIds.add(txt(a.id));
     const bestand = zahl(a.bestand), mindest = zahl(a.mindest);
-    const niedrig = typeof bestand === "number" && typeof mindest === "number" && bestand < mindest;
+    // A4 23.12 (COORD2) : le LIBRE au Lager contre le Mindestbestand, comme l'écran Material (artikelStand) — jamais le total. Mouvements pas lus : rien n'est affirmé.
+    const frei = typeof bestand === "number" && teilVon ? artikelStand(a, teilVon(a.id)).imLager : NICHT_GELESEN;
+    const niedrig = typeof frei === "number" && typeof mindest === "number" && frei < mindest;
     objekte.push({ id, art: "artikel", titel: txt(a.name) || "Artikel",
       zustand: niedrig ? "niedrig" : typeof bestand === "number" ? "vorhanden" : NICHT_GELESEN,
       zustandText: niedrig ? "unter Mindestbestand" : typeof bestand === "number" ? "vorrätig" : leer(bestand, a, "bestand"),
       stand: txt(a.updatedAt || a.createdAt) || NICHT_GELESEN,
-      werte: { kategorie: leer(txt(a.kategorie), a, "kategorie"), bestand: leer(bestand, a, "bestand"), mindest: leer(mindest, a, "mindest"), einheit: leer(txt(a.einheit), a, "einheit") },
+      werte: { kategorie: leer(txt(a.kategorie), a, "kategorie"), bestand: leer(bestand, a, "bestand"), frei, mindest: leer(mindest, a, "mindest"), einheit: leer(txt(a.einheit), a, "einheit") },
       innen: null });
     if (niedrig) unterMindest.push(id);
   }
