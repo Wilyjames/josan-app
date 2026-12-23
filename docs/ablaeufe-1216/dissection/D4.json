@@ -13268,8 +13268,8 @@
    "appels": [
     "src/modules/assistent/components/AssistentFrage.jsx:681",
     "src/modules/assistent/components/AssistentFrage.jsx:690",
-    "src/modules/assistent/lernenRepository.js:28",
-    "src/modules/assistent/lernenRepository.js:66"
+    "src/modules/assistent/lernenRepository.js:29",
+    "src/modules/assistent/lernenRepository.js:68"
    ],
    "ecrit": [
     {
@@ -13311,7 +13311,7 @@
    "titre_de": "Gelernte Ablehnungen zurücksetzen",
    "appels": [
     "src/modules/assistent/components/AssistentFrage.jsx:693",
-    "src/modules/assistent/lernenRepository.js:75"
+    "src/modules/assistent/lernenRepository.js:77"
    ],
    "ecrit": [
     {
@@ -31329,7 +31329,7 @@
       "daten": "question corrigée juste après la réponse (korrigierteFrage src/modules/assistent/fadenRegeln.js:37) ou relance immédiate de la même famille",
       "schwelle": "correction ou reformulation dans la minute = « nicht hilfreich » implicite",
       "sichtbar": "« Weniger davon, weil du 3× Nein gesagt hast » (AssistentFrage.jsx:908)",
-      "zurueck": "lernenZuruecksetzen src/modules/assistent/lernenRepository.js:72"
+      "zurueck": "lernenZuruecksetzen src/modules/assistent/lernenRepository.js:74"
      },
      "stufen": {
       "1": "Indicateur de l'appareil",
@@ -31343,7 +31343,7 @@
       "2": "src/modules/assistent/components/RueckmeldungLeiste.jsx:31",
       "3": "src/modules/assistent/components/AssistentFrage.jsx:681",
       "4": "Regler ohne Wirkung — aucun avis implicite",
-      "5": "src/modules/assistent/lernenRepository.js:87"
+      "5": "src/modules/assistent/lernenRepository.js:89"
      }
     },
     {
@@ -31389,7 +31389,7 @@
     {
      "art": "rpc",
      "typ": "josan_rueckmeldung_setzen",
-     "ou": "src/modules/assistent/lernenRepository.js:66",
+     "ou": "src/modules/assistent/lernenRepository.js:68",
      "soll": false
     }
    ],
@@ -31397,7 +31397,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/modules/assistent/lernenRepository.js:22 (josan.lernen)"
+     "src/modules/assistent/lernenRepository.js:23 (josan.lernen)"
     ],
     "granularite": "aucun"
    },
@@ -35977,18 +35977,18 @@
   },
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:181"
+    "src/modules/verwaltung/medizinUrteil.js:182"
    ],
    "raison": "RPC planbar_medizinisch de LECTURE (rend un oui/non par personne et jour), aucune écriture serveur",
    "lot": "verwaltungB"
   },
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:117",
-    "src/modules/verwaltung/medizinUrteil.js:189",
-    "src/modules/verwaltung/medizinUrteil.js:203",
-    "src/modules/verwaltung/medizinUrteil.js:211",
-    "src/modules/verwaltung/medizinUrteil.js:216"
+    "src/modules/verwaltung/medizinUrteil.js:118",
+    "src/modules/verwaltung/medizinUrteil.js:190",
+    "src/modules/verwaltung/medizinUrteil.js:204",
+    "src/modules/verwaltung/medizinUrteil.js:212",
+    "src/modules/verwaltung/medizinUrteil.js:217"
    ],
    "raison": "Set/Map.delete en mémoire (abonnés, file d'attente, cache des réponses) — pas une écriture",
    "lot": "verwaltungB"
@@ -36525,7 +36525,7 @@
   },
   {
    "appels": [
-    "src/modules/assistent/lernenRepository.js:40"
+    "src/modules/assistent/lernenRepository.js:42"
    ],
    "raison": "RPC josan_rueckmeldung_lesen : lecture du stand appris.",
    "lot": "assistent"

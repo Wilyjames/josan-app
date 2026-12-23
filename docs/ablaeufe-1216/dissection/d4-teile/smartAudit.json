@@ -187,12 +187,12 @@
     [
      101,
      218,
-     "NachfassTankanfragen : lit regardJe('tankanfrage') (state:nachfassen), filtre les Tankanfragen ouvertes attendant « haus » par antwortLage, tri par Werkstunden ; relancer l.139-161 : ÉCRITURE nachfassenRepository.nachfassen l.143 (state:nachfassen) puis nachfassGlockeLaeuten l.147 (cloches qm_nachfass) ; bouton « Nachfassen » rendu seulement si darfSchreiben('nachfassen') (l.121, l.197). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "NachfassTankanfragen : lit regardJe('tankanfrage') (state:nachfassen), filtre les Tankanfragen ouvertes attendant « haus » par antwortLage, tri par Werkstunden ; relancer l.139-161 : ÉCRITURE nachfassenRepository.nachfassen l.143 (state:nachfassen) puis nachfassGlockeLaeuten l.147 (cloches qm_nachfass) ; bouton « Nachfassen » rendu seulement si darfSchreiben('nachfassen') (l.121, l.197). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      219,
      320,
-     "NachfassUrlaub : même patron sur les Urlaubsanträge non décidés (abwesenheitUnentschieden, art antrag) ; ÉCRITURE nachfassenRepository.nachfassen l.270 + nachfassGlockeLaeuten l.272 ; bouton gardé par darfSchreiben l.253/305. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "NachfassUrlaub : même patron sur les Urlaubsanträge non décidés (abwesenheitUnentschieden, art antrag) ; ÉCRITURE nachfassenRepository.nachfassen l.270 + nachfassGlockeLaeuten l.272 ; bouton gardé par darfSchreiben l.253/305. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      321,
@@ -902,17 +902,17 @@
    ]
   },
   "src/modules/smart/components/KatalogSchirm.jsx": {
-   "lignes": 148,
+   "lignes": 164,
    "tranches": [
     [
      1,
      52,
-     "En-tête écran « Was kann ich dich fragen? » : phrases venues de katalog.js seul, droits jugés par katalogFuer sur roles.js, l'interdit reste visible grisé avec ses porteurs ; profilWort et passt (recherche sans casse ni accent)."
+     "En-tête écran « Was kann ich dich fragen? » : phrases venues de katalog.js seul, droits jugés par katalogFuer sur roles.js, l'interdit reste visible grisé avec ses porteurs ; profilWort et passt (recherche sans casse ni accent). · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      53,
-     148,
-     "KatalogSchirm : recherche, case « auch zeigen, was mein Profil nicht darf », domaines en <details> fermés (M13) ouverts par une recherche ; bouton phrase seulement si onFrage, « Öffnen » si zeigt.anker, « noch nicht lesbar » via katalogLesbar (Z1). Aucune écriture."
+     164,
+     "KatalogSchirm : recherche, case « auch zeigen, was mein Profil nicht darf », domaines en <details> fermés (M13) ouverts par une recherche ; bouton phrase seulement si onFrage, « Öffnen » si zeigt.anker, « noch nicht lesbar » via katalogLesbar (Z1). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -967,7 +967,7 @@
     [
      1,
      69,
-     "En-tête Lage (lot B, r363.8, lage-real) et imports : Kompass, Herkunft, radarRepository (useRadarLage), relaisRepository (useRelaisLage), zwillingRegler (StundenKette, Regelkreis, Vorausblick, AblaufKontrolle), morgenAbend ; interrupteurs smart.* et zwilling:* tous AUS par défaut. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "En-tête Lage (lot B, r363.8, lage-real) et imports : Kompass, Herkunft, radarRepository (useRadarLage), relaisRepository (useRelaisLage), zwillingRegler (StundenKette, Regelkreis, Vorausblick, AblaufKontrolle), morgenAbend ; interrupteurs smart.* et zwilling:* tous AUS par défaut. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      70,
@@ -982,7 +982,7 @@
     [
      204,
      290,
-     "Heute (plan du jour : Leute, Baustellen, Schichten, unbestätigt) avec porte Tagesplan ; Erledigen : une ligne par porte avec compte, « Alles erledigt » seulement si tout est lu (zwilling:katalog_verteilung_1213), ungelesen dit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Heute (plan du jour : Leute, Baustellen, Schichten, unbestätigt) avec porte Tagesplan ; Erledigen : une ligne par porte avec compte, « Alles erledigt » seulement si tout est lu (zwilling:katalog_verteilung_1213), ungelesen dit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      291,
@@ -992,7 +992,7 @@
     [
      358,
      445,
-     "Lage : charge radar et relais (lecture), calcule ouvert/ruhig, en-tête du jour, Leitstand ou StundenKette pour chefin/master, Regelkreis, Mein Zwilling, MorgenAbend, Heute + Erledigen ; tout est rendu et renvoi. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Lage : charge radar et relais (lecture), calcule ouvert/ruhig, en-tête du jour, Leitstand ou StundenKette pour chefin/master, Regelkreis, Mein Zwilling, MorgenAbend, Heute + Erledigen ; tout est rendu et renvoi. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      446,
