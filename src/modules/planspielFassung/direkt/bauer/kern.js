@@ -33,6 +33,7 @@ export const teil = {
     const faelle = kernFaelle({ faelle: K.werte.has('FAELLE') ? K.werte.get('FAELLE') : null, welt: roh.welt, wk: roh.wk, heute: K.heute, sonntag: zeit.plusTage(K.montag, 6), jetzt, tagVon: zeit.tagVon })
     const mitSchalter = { ...roh, nichtGelesen: [...roh.nichtGelesen, ...(T.gefallen ? ['Entfernungen'] : []), ...(V.gefallen ? ['Verträge'] : [])], welt: { ...roh.welt, schalter: kernSchalter(karte.readFromKarte()) } }
     return { Z_kern: kernWelt(mitSchalter, { heute: K.heute, jetzt, wk: roh.wk, haeuser: K.D1, kennung: K.KENN, stamm: K.IQ.mitarbeiter, anfragen: tank && tank.anfragen, projekte, karten: wirt && wirt.bild ? wirt.bild.projekte : null,
-      tarif: { verbrauch: zahl(sd.verbrauch), preis: zahl(sd.preis), toleranz: tol.wegToleranzWert((tank && tank.verbrauchRegeln) || {}) }, kosten, faelle: (k) => faelleKurz(faelle, k) }) }
+      tarif: { verbrauch: zahl(sd.verbrauch), preis: zahl(sd.preis), toleranz: tol.wegToleranzWert((tank && tank.verbrauchRegeln) || {}) },
+      kosten: K.werte.has('KOSTENWELT') ? K.werte.get('KOSTENWELT') : null, faelle: (k) => faelleKurz(faelle, k) }) }
   },
 }
