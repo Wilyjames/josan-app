@@ -172,8 +172,8 @@ function zstat(v) {
 }
 let ZREIHEN = null;
 function zreihen() {
-  if (ZREIHEN) return ZREIHEN; if (!ZEITD || !KOM || !kernDa()) return (ZREIHEN = []);
-  const mh = KOM.montagHeute, l = [], P = ZEITD.plan && ZEITD.plan.wochen.filter(q => q[0] < mh), I = P && ZEITD.ist && ZEITD.ist.wochen.filter(q => q[0] < mh && q[5] && q[2] / q[5] >= IST_AB), TK = ZEITD.tank && tankWochen();   // ohne Wochenplan ist nicht messbar, ob genug Ist-Zeiten da sind
+  if (ZREIHEN) return ZREIHEN; if (!KOM || !kernDa()) return (ZREIHEN = []); const ZD = ZEITD || {};   // ohne Messreihen bleiben die Wochen, die die App selbst festgehalten hat
+  const mh = KOM.montagHeute, l = [], P = ZD.plan && ZD.plan.wochen.filter(q => q[0] < mh), I = P && ZD.ist && ZD.ist.wochen.filter(q => q[0] < mh && q[5] && q[2] / q[5] >= IST_AB), TK = ZD.tank && tankWochen();   // ohne Wochenplan ist nicht messbar, ob genug Ist-Zeiten da sind
   const beleg = (M, N, was) => M ? { nach: (W, T) => znach(M, W, T), zeilenN: W => (N || {})[W] || 0, was, spaetVoll: Object.keys(M).filter(W => W < mh && (N || {})[W] && M[W][0] === N[W]).length } : { was };
   if (P) l.push(Object.assign({ id: 'plan', n: 'Geplante Stunden', q: 'Wochenplan der Kopie: Personen mal Dauer der Schicht', e: 'Std.', geld: false, wochen: P.map(q => [q[0], q[1]]) }, beleg(ZEITD.plan.nach, ZEITD.plan.zeilen, ['Schicht', 'Schichten'])));
   if (I) l.push(Object.assign({ id: 'ist', n: 'Gemeldete Ist-Stunden', q: 'Ist-Zeiten der Mitarbeiter, von Beginn bis Ende, ohne Pause', e: 'Std.', geld: false, wochen: I.map(q => [q[0], q[1]]) }, beleg(ZEITD.ist.nach, ZEITD.ist.zeilen, ['Meldung', 'Meldungen'])));
