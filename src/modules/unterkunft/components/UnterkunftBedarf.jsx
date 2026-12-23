@@ -114,8 +114,8 @@ function HausVorschlaege({ g, unterkuenfte, zuordnungen, gewaehlt, darf, zuweise
         <span className="ukb-unter">{tt("freie Betten")} {datumDe(von)}–{datumDe(bis)}</span>
         <Link href={naeheSuchLink(adresse)} titel="Öffnet eine Kartensuche rund um die Baustelle (nur ein Link, nichts wird gesendet)">🔎 {tt("Unterkünfte in der Nähe suchen")}</Link>
       </div>
-      {waehlbar && darf && <label className="ukb-schalter"><span>{tt("Einzug am")}</span>
-        <DatumFeld className="inp" value={von} min={vonPlan} max={bis} aria-label={tt("Einzug am")} onChange={(e) => setTag(e.target.value)} /></label>}
+      {waehlbar && darf && <label className="ukb-naehe-kopf"><span>{tt("Einzug am")}</span>
+        <DatumFeld className="inp" style={{ maxWidth: "12rem" }} value={von} min={vonPlan} max={bis} aria-label={tt("Einzug am")} onChange={(e) => setTag(e.target.value)} /></label>}
       {ohne.length > 0 && <div className="ukb-unter" role="status">{ohne.map((p) => p.name).join(", ")}: {tt("ab diesem Tag keine Schicht mehr hier, wird nicht zugewiesen")}</div>}
       {vorschlaege.length === 0 ? <div className="ukb-leer">{tt("Noch kein Haus im Adressbuch.")}</div> : vorschlaege.map((h) => (
         <div key={h.id} className="ukb-haus" data-haus={h.id}>
