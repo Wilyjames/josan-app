@@ -257,6 +257,7 @@ export const LN_APP = Object.freeze([
 ]);
 // Z5 (23.12, c4/ma-geht-1223) : la bande des Schichten d'une personne partie (stammdaten:austritt_schichten_1223, AUS : null) ; bancs austritt-plan-1223.
 export const Z5_AUS_APP = Object.freeze([
+  Object.freeze(["heuteQuellen={{antraege,data,me,", "heuteQuellen={{data,me,"]),   // Z5 (23.12) : Heute relit une absence confirmée tout de suite
   // Z5 (23.12, antraege:ersatz_oben_1223, AUS : rien) : la bande en haut des Anträge et le but « Ersatzkette »
   Object.freeze([",{ErsatzOben} from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", " from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";"]),
   Object.freeze(["weekTag:z.weekTag||null,ersatz:z.ersatz||null,t:Date.now()", "weekTag:z.weekTag||null,t:Date.now()"]),
