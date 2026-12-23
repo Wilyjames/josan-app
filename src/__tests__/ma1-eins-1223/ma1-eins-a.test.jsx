@@ -1,13 +1,15 @@
-// MA-1 · 23.12.2026 — josan:zwilling_eins_1223 chez le Mitarbeiter, commit A : un papier encore valable n'est pas « abgelaufen » (la Vorschau le juge au jour de
-// la SCHICHT, l'écran parle d'AUJOURD'HUI ; le dernier jour est encore valable), et la carte « Morgen » attend sa bonne place. DONNÉES INVENTÉES.
+// MA-1 · 23.12.2026 — josan:zwilling_eins_1223 chez le Mitarbeiter, un papier encore valable n'est pas « abgelaufen » (la Vorschau le juge au jour de
+// la SCHICHT, l'écran parle d'AUJOURD'HUI ; le dernier jour est encore valable).
+// Commit B : la carte « Morgen » sous la Schicht, et « alles bereit » seulement quand rien ne manque. DONNÉES INVENTÉES.
 import { describe, it, expect, vi, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { mitarbeiterListe } from "../../modules/zwillingNeu/kern/listeMitarbeiter.js";
 import { nachweisKurz } from "../../modules/zwillingNeu/kern/nachweisWort.js";
 import { verbundenEins } from "../../lib/smart/verbundenEins.js";
 import { verbundenFuer } from "../../lib/smart/verbunden.js";
 vi.mock("../../modules/planspielFassung/josan/schalter.js", async (orig) => ({ ...(await orig()), zwillingEinsAn: () => true }));
-const { default: MaAbend } = await import("../../modules/smart/profil/MaAbend.jsx");
+const { default: MaAbend, MaAbendAnsicht, MaAbendKarte } = await import("../../modules/smart/profil/MaAbend.jsx");
 afterEach(() => vi.useRealTimers());
 
 const HEUTE = "2026-12-23";
@@ -43,8 +45,23 @@ describe("un papier encore valable n'est pas « abgelaufen »", () => {
 });
 
 describe("la carte « Morgen »", () => {
-  it("ne se montre pas encore chez le Mitarbeiter", () => {
-    const h = renderToStaticMarkup(<MaAbend lage={null} data={null} person={{ name: "Anna Muster", maId: "m1" }} jetzt={new Date("2026-12-23T16:30:00Z")} />);
-    expect(h).not.toContain("profil.ma.abend");
+  const ABEND = new Date("2026-12-23T16:30:00Z"), a = { gelesen: true, tag: "2026-12-24", schichten: [{ baustelle: "Musterstadt", uhrzeit: "07:00-15:00", treffpunkt: "Tor 1", unbestaetigt: false }], tun: [], kompassGelesen: true };
+  const h = (offen) => renderToStaticMarkup(<MaAbendAnsicht a={a} offen={offen} />);
+  it("ne se montre plus au-dessus de Heute, mais dans sa carte à elle", () => {
+    const p = { lage: null, data: null, person: { name: "Anna Muster", maId: "m1" }, jetzt: ABEND };
+    expect(renderToStaticMarkup(<MaAbend {...p} />)).not.toContain("profil.ma.abend"); expect(renderToStaticMarkup(<MaAbendKarte {...p} />)).toContain("profil.ma.abend");
+    expect(renderToStaticMarkup(<MaAbendKarte {...p} jetzt={new Date("2026-12-23T14:30:00Z")} />)).toBe("");
+  });
+  it("« Für morgen ist alles bereit. » seulement quand la liste de Heute est lue et vide", () => {
+    expect(h({ gelesen: true, anzahl: 0 })).toContain("alles bereit");
+    for (const o of [{ gelesen: true, anzahl: 1 }, { gelesen: false, anzahl: 0 }, { gelesen: false, anzahl: null }, null]) { expect(h(o)).not.toContain("alles bereit"); expect(h(o)).toContain("Musterstadt"); }
+  });
+  it("le mot « Treffpunkt » une seule fois, sans l'adresse du lien", () => {
+    const x = renderToStaticMarkup(<MaAbendAnsicht a={{ ...a, schichten: [{ ...a.schichten[0], treffpunkt: "Treffpunkt Musterstadt Gbf https://maps.example/x" }] }} />).replace(/<[^>]*>/g, "");
+    expect(x.match(/Treffpunkt/g)).toHaveLength(1); expect(x).toContain("Musterstadt Gbf"); expect(x).not.toContain("https");
+  });
+  it("sa place : juste sous la Schicht, avant « Dein Stand » (au téléphone comme au bureau : `held`)", () => {
+    const q = readFileSync(new URL("../../modules/ma-design/MaHeute.jsx", import.meta.url), "utf8");
+    expect(q).toMatch(/stand \|\| morgenKarte \? <>\{heldKern\}\{morgenKarte\}\{stand\}<\/> : heldKern/);
   });
 });

@@ -110,6 +110,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
         </div>
         {!alle && !wartet && liste ? <ZnNeue neue={liste.neue} zeigen={liste.neueZeigen} /> : null}
       </div>}
+      {vorne && eilig.length ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={eilig.length}>{eiligListe}</ZnAbschnitt> : null}
       <div className="zn-fach">
       <Zu data-anker="zn.getan" bild="check" titel={tt("Was der Zwilling heute getan hat")} zahl={getan === undefined ? "" : getan === null ? tt(NICHT) : getan.zeilen.length ? zahl(getan.zeilen.length, "Schritt", "Schritte") : tt("noch nichts")}>
         <Hinweis>{neben}</Hinweis>
