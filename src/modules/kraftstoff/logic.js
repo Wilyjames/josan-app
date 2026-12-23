@@ -1646,7 +1646,7 @@ export function tankbelegeLeitstand({ anfragen = [], zuordnung = {}, kaesten = [
       note: z ? (z.note || "") : "",
       // Wortlaut 24.07 : la Zuordnung affiche QUI l'a faite et QUAND.
       herkunft: herkunftText(z),
-      autoKey: auto ? auto.key : (vorschlag ? vorschlag.baustelleKey : null), autoBaustelle: auto ? auto.baustelle : (vorschlag ? vorschlag.baustelle || "" : ""),
+      autoKey: auto ? auto.key : (vorschlag ? vorschlag.baustelleKey : null), autoBaustelle: auto ? auto.baustelle : (vorschlag ? vorschlag.baustelle || "" : ""), ...(status === "auto" && auto && !(String(a.schichtId || "").startsWith(auto.key.replace("|", "_") + "_")) ? { ausZiel: true } : {}),   // A4 23.12 : rattaché par le but du trajet, pas par une Schicht
       datum: anfrageZeitpunkt(a),   // R3.4 K2 : le jour de la Schicht, pas celui du dépôt
       automatisch: status === "manuell" && !!z && (z.modus === "automatisch" || z.automatisch === true),   // R3.4 K3 : rangée sans geste humain (dépôt qui reprend les Baustellen de la demande) ; EXT-02b K3 : et la reconnaissance de la machine, une fois libérée — la source reste la machine
       status, baustelleKey, baustelle,

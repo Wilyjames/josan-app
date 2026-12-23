@@ -27,7 +27,7 @@ import { adresseZerlegen } from "../../lib/baustellen-adresse.js";
 import { kwAus, kwVon, kwSchluessel, kwVerschieben, kwLabel, zahlDe, datumDe, einheitFuer } from "../gemeinsam/modulNavigation.js";
 import { planImKw, kwTage, einsatzAdresse } from "./kwBelegung.js";
 import { maHausStatus, maUnterkunftAm, koepfeAm, belegungAm, hausKonfliktSatz, bettKonfliktSatz } from "./logic.js";
-import { tt } from "../../i18n.js"; import { heuteIso } from "../../lib/dates.js";
+import { tt } from "../../i18n.js"; import { heuteIso } from "../../lib/dates.js"; import { abHeute } from "../../lib/abHeute1223.js";
 
 export const BEDARF_STATUS = Object.freeze({
   offen: "Offen — braucht ein Bett",
@@ -125,8 +125,8 @@ export function ukBedarf({ kw, weeks = [], unterkuenfte = [], mitarbeiter = [], 
   const personen = planImKw(weeks, k).map((p) => (abTag ? { ...p, tage: p.tage.filter((t) => t >= abTag) } : p)).filter((p) => !abTag || p.tage.length).map((p) => {
     const ma = maVon(p.name);
     const bAdr = adresseLage(einsatzAdresse(p.kastenAdr, baustellenAdr, p.baustelle));
-    const st = new Set(); const haeuser = new Map(); let andere = false;
-    for (const t of p.tage) {
+    const st = new Set(); const haeuser = new Map(); let andere = false; const urteilVon = abHeute({ von: p.tage[0] || "", bis: p.tage[p.tage.length - 1] || "" }).von;   // ressourcen:zuweisen_ab_heute_1223 : un lit pris aujourd'hui couvre les jours qui restent (AUS : toute la semaine)
+    for (const t of p.tage.filter((x) => x >= urteilVon)) {
       const r = maHausStatus({ maStart: (ma && ma.start) || "", baustellenAdr: bAdr.adresse, unterkuenfte, maIdOderName: p.name,
         datum: t, baustelle: p.baustelle, regeln });
       st.add(r.stufe);

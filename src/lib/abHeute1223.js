@@ -5,7 +5,7 @@
 //  propose alors le mauvais conducteur. AN : une période qui a commencé commence aujourd'hui. Une période entièrement
 //  passée (inscription après coup, voulue) et une période future restent telles quelles. AUS : l'objet reçu, tel quel.
 // ============================================================
-import { schalterAn } from "../data/backendFlag.js";
+import { schalterAn } from "./schalterKarte.js";   // le lecteur pur : ce fichier est lu par des règles sans appareil
 import { heuteIso } from "./dates.js";
 
 export const AB_HEUTE_SCHALTER = "ressourcen:zuweisen_ab_heute_1223";

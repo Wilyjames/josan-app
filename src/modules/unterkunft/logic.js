@@ -2268,6 +2268,7 @@ export function unterkunftZusammenlegung(unterkuenfte = [], zuordnungen = [],
         ersparnisMonat: ersparnis,
         text: `${a.u.name}: ${a.score.tatsaechlich}/${a.score.kapazitaet} · ${z.u.name}: ${z.score.tatsaechlich}/${z.score.kapazitaet}`
           + (km != null ? ` · ${km} km` : "")
+          + (unterkunftPasstZuBaustelle(a.u, z.u.baustelle) ? "" : ` · verschiedene Baustellen: ${clean(a.u.baustelle)}, ${clean(z.u.baustelle)}`)   // A4 23.12 : deux maisons voisines pour deux chantiers — se dit avant de décider
           + ` — ${koepfe} Mitarbeiter passen in ${z.u.name}`
           + (ersparnis > 0 ? ` (spart ${euro(ersparnis)}/Monat)` : "") });
     }

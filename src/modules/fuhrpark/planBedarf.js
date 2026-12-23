@@ -25,7 +25,7 @@ import { dayDate, isoDay, isoWeek, revDate } from "../../lib/dates.js";
 import { fahrzeugFuerMitarbeiterAm, mitarbeiterFuerFahrzeugAm, fahrzeugNutzungssperre, fuehrerscheinSperreFuerZeitraum, tuevInfo, fuehrerscheinStatus, fahrtenJeFahrzeug } from "./logic.js";
 import { fahrzeugEmpfehlung } from "./effizienz.js";
 import { sitzplaetze } from "../fahrgemeinschaft/logic.js";
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { abHeute } from "../../lib/abHeute1223.js";
 import { mitFahrerPlatz } from "../v2/ressourcen/plaetze1222.js";   // fix:v2_fahrzeug_plaetze_1222 (AUS : la valeur d'avant)
 import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 
@@ -146,7 +146,7 @@ export function fahrzeugBedarf({ data, montage = [], mitarbeiter = [], fahrzeuge
     b.tage.sort((x, y) => x.datum.localeCompare(y.datum));
     const von = b.tage[0].datum, bis = b.tage[b.tage.length - 1].datum;
     const plaetzeNoetig = Math.max(...b.tage.map((t) => t.plaetzeNoetig));
-    const motive = new Set();
+    const motive = new Set(); const urteilVon = abHeute({ von, bis }).von;   // ressourcen:zuweisen_ab_heute_1223 : ce qui commence aujourd'hui couvre les jours qui restent (AUS : toute la semaine)
     let fz = null;
     if (!b.bekannt) motive.add("unbekannt");
     for (const t of b.tage) {
@@ -154,16 +154,16 @@ export function fahrzeugBedarf({ data, montage = [], mitarbeiter = [], fahrzeuge
       const voll = f && (fahrzeuge || []).find((x) => x.id === f.id);
       t.fahrzeugId = f ? f.id : null;
       t.motive = [];   // A4 23.12 : les motifs de CE jour — un lecteur qui commence en milieu de semaine ne juge plus les jours passés
-      if (!voll) { t.motive.push("kein_fahrzeug"); motive.add("kein_fahrzeug"); continue; }
-      fz = fz || voll;
+      if (!voll) { t.motive.push("kein_fahrzeug"); if (t.datum >= urteilVon) motive.add("kein_fahrzeug"); continue; }
+      if (t.datum >= urteilVon) fz = fz || voll;
       if (gesperrt(voll)) t.motive.push("fahrzeug_gesperrt");
       if (fahrzeugNutzungssperre(voll, new Date(`${t.datum}T12:00:00`))) t.motive.push("tuev");
       if (plaetzeFuerTeam(voll) < t.plaetzeNoetig) t.motive.push("plaetze");
-      for (const m of t.motive) motive.add(m);
+      if (t.datum >= urteilVon) for (const m of t.motive) motive.add(m);
     }
     const fs = b.maId ? (fuehrerscheine || {})[b.maId] : null;
     if (b.bekannt) for (const t of b.tage) if (fuehrerscheinSperreFuerZeitraum(fs || null, `${t.datum}T00:00:00`, `${t.datum}T23:59:59`)) t.motive.push("fuehrerschein");
-    if (b.bekannt && fuehrerscheinSperreFuerZeitraum(fs || null, `${von}T00:00:00`, `${bis}T23:59:59`)) motive.add("fuehrerschein");
+    if (b.bekannt && fuehrerscheinSperreFuerZeitraum(fs || null, `${urteilVon}T00:00:00`, `${bis}T23:59:59`)) motive.add("fuehrerschein");
     const reihe = Object.keys(BEDARF_MOTIVE).filter((m) => motive.has(m));
     const eintrag = {
       montag: b.montag, kw: isoWeek(new Date(`${b.montag}T12:00:00`)), maId: b.maId, name: b.name,
@@ -174,7 +174,7 @@ export function fahrzeugBedarf({ data, montage = [], mitarbeiter = [], fahrzeuge
     };
     eintrag.schluessel = bedarfSchluessel(eintrag);
     const brauchtFahrzeug = reihe.some((m) => m === "kein_fahrzeug" || m === "fahrzeug_gesperrt" || m === "tuev" || m === "plaetze");
-    eintrag.vorschlaege = brauchtFahrzeug ? fahrzeugVorschlaege({ bedarf: eintrag, fahrzeuge, zuordnungen, max: vorschlagMax }) : [];
+    eintrag.vorschlaege = brauchtFahrzeug ? fahrzeugVorschlaege({ bedarf: urteilVon === von ? eintrag : { ...eintrag, von: urteilVon }, fahrzeuge, zuordnungen, max: vorschlagMax }) : [];
     out.push(eintrag);
   }
   return out.sort((a, b) => a.montag.localeCompare(b.montag) || (a.status === b.status ? 0 : a.status === "offen" ? -1 : 1) || a.von.localeCompare(b.von) || a.name.localeCompare(b.name));

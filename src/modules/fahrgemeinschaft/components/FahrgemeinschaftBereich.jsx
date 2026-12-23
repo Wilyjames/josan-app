@@ -365,7 +365,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                   motif, et la décision revient à celui qui la lit. */}
               {ohneSchicht.get(f.id) &&
                 <div className="warn-gross" style={{ marginBottom: 8 }} role="alert">
-                  🚫 <b>{tt("Schicht findet nicht statt")}</b> —{" "}
+                  🚫 <b>{tt("Passt nicht zum Plan")}</b> —{" "}
                   {ohneSchicht.get(f.id).wirkung === "aufloesen"
                     ? tt("niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.")
                     : `${ohneSchicht.get(f.id).weg.map((p) => p.name).join(", ")} — `

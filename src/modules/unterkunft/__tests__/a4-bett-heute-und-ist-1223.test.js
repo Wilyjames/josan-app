@@ -18,6 +18,10 @@ describe("Bett ab heute", () => {
   it("fehlt das Bett an einem kommenden Tag, bleibt der Fall offen", () => {
     expect(fall("2026-12-26", "2026-12-23").vorhandeneUnterkunft).toBeNull();
   });
+  it("und der Fall sagt, wo sie schläft und ab wann nicht mehr", () => {
+    expect(fall("2026-12-26", "2026-12-23").teilBett).toEqual({ name: "Haus Probe", tageMitBett: 3, tage: 8, ohneAb: "2026-12-28" });
+    expect(fall("", "2026-12-23").teilBett).toBeUndefined();
+  });
   it("ein ganz vergangener Einsatz: seine Tage wie bisher", () => {
     expect(fall("", "2026-12-23", [woche("2026-08-03")]).vorhandeneUnterkunft).toBeNull();
   });
