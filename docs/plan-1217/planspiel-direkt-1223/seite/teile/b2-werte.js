@@ -50,7 +50,13 @@ function werte() {
   zahlenPassen();
 }
 /* Wird es eng, geht zuerst der kleine Text weg (er steht weiter im Hinweis), von hinten nach vorn, erst dann eine Zahl. „In Gefahr“ und die erste Zahl bleiben immer. */
+/* Gemessen wird nur, wenn sich Zahlen oder Platz geändert haben: Messen kostet bei jedem Klick eine ganze Berechnung der Seite */
+const ZP = new Map(), zpWo = () => [innerWidth, innerHeight, $('rahmen').className, !!S.voll && VOLL.offen(), !!S.blp, $('werkzeug').childElementCount, document.fonts.status, $('werte').innerHTML].join('|');
 function zahlenPassen() {
+  const wo = zpWo(), W = $('werte'); alt = ZP.get(wo); if (alt) { [...W.children].forEach((e, i) => { const k = e.querySelector('em'); e.hidden = alt[i][0]; if (k) { k.hidden = alt[i][1]; e.title = alt[i][2]; } }); return; }
+  zahlenMessen(); if (!W.offsetWidth) return; if (ZP.size > 40) ZP.clear(); ZP.set(wo, [...W.children].map(e => { const k = e.querySelector('em'); return [e.hidden, !!k && k.hidden, e.title]; }));
+}
+function zahlenMessen() {
   const W = $('werte'), Z = $('werkzeug'), l = [...W.children]; if (!l.length || !W.offsetWidth) return;
   l.forEach(e => { e.hidden = false; const k = e.querySelector('em'); if (k) { k.hidden = false; e.title = k.textContent.trim() + '. Antippen zeigt, was dahinter steht'; } });
   const da = () => l.filter(e => !e.hidden), eng = () => { const d = da(); return werteEng(W, Z) || d.length > 1 && d[d.length - 1].offsetTop > d[0].offsetTop + 8 || W.scrollWidth > W.clientWidth + 1; };
