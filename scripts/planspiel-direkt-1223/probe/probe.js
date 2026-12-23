@@ -13,5 +13,6 @@ await supabase.auth.getSession(); await leseReadFrom();
 setVerlaufAkteur({ name: "Bank", drole: profil }); setRechteProfil(profil); await rechteLaden(supabase);
 const { teile, fehler } = await alleTeile(), passe = [];
 const d = dauerlaufNeu({ teile, gleichzeitig: +(new URLSearchParams(location.search).get("g") || 3), kontext: async (alt) => kontextNeu({ sb: supabase, profil, alt }),
+  stueck: (x) => { if (window.DIREKT && window.DIREKT.stuecke) window.DIREKT.stuecke.push([x.name, Math.round(performance.now() - window.DIREKT.t0)]); },
   fertig: (s) => { passe.push({ ms: s.ms, teilweise: s.teilweise, bericht: s.bericht, nichtGelesen: s.nichtGelesen, werte: [...s.K.werte.keys()] }); document.getElementById("stand").textContent = `fertig ${passe.length}`; } });
 window.DIREKT = { d, passe, lang, form: fehler, kette: ordnen(teile).fehler, wert: (n) => d.stand().K.werte.get(n) }; await d.start();
