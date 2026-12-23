@@ -55,7 +55,8 @@ export async function probe(test, datei, lauf) {
       id: async (d) => { const m = /^(.*:)~([\w-]+)$/.exec(d); if (!m) return d; const id = await p.evaluate((a) => ((faelle().find(f => f.id.startsWith(a)) || FALL.find(f => f.id.startsWith(a)) || {}).id || ''), m[2]); if (!id) throw new Error('In diesen Daten gibt es keinen Fall der Art „' + m[2] + '“'); return m[1] + id; },
       js: (f, a) => p.evaluate(f, a),
       warte: (f, ms = 30000) => p.waitForFunction(alsFn(f), null, { timeout: ms }),
-      bild: async (name) => { const f = path.join(aus, `${test}-${w}-${String(++nn).padStart(2, '0')}-${name}.png`); await p.screenshot({ path: f }); return f; },
+      /* Am Telefon steht die Fassungszeile am Ende der Seite. Für die Beweisbilder liegt sie fest unten: Jedes Bild trägt seine Fassung. */
+      bild: async (name) => { if (w < 700) await p.evaluate(() => { const e = document.getElementById('fassung'); if (e) e.style.position = 'fixed'; }); const f = path.join(aus, `${test}-${w}-${String(++nn).padStart(2, '0')}-${name}.png`); await p.screenshot({ path: f }); return f; },
       pruefe: (was, wahr, mehr = '') => { ok.push([!!wahr, was, mehr]); if (!wahr) { fehler.push('NICHT ERFÜLLT: ' + was + (mehr ? ' (' + mehr + ')' : '')); if (process.env.PS_LAUT) console.log('!! ' + was + (mehr ? ' (' + mehr + ')' : '')); } },
       text: (sel) => p.evaluate((s) => { const e = document.querySelector(s); return e ? e.innerText : ''; }, sel),
       rechnet: async (ms = 120000) => { await p.waitForFunction(alsFn('R.laeuft===0'), null, { timeout: ms }); await p.waitForTimeout(350); },
@@ -99,7 +100,7 @@ export async function bezugKern(T, weg, um, N) {
     RECHNER.los({ kern: K, bs: BS.map(b => b.n), ma: MA.map(m => m.n) });
     const q = KERN.rechnen({ heute: K.heute, jetzt: KERN.berlinMinuten(TAG, um), gruppen: null, huellen: K.huellen, ln: null, katalog: null, stand: { weeks: [{ tag: 'x' }], ...(weg === 'B' ? { fremdPlus: [A] } : {}) }, wege: (p, en) => (en.engagementId === id ? { minuten: N, km: null, quelle: 'Probe' } : null) },
       [{ art: 'ausfall', personId: P(D.aus), von: TAG, bis: TAG }], { anzahl: 3 });
-    if (!q.gelesen || !q.optionen.length) return { fehlt: q.grund || 'kein Weg' };
+    if (!q.gelesen || !q.optionen.length) return { fehlt: q.grund || 'kein Vorschlag' };
     const o = q.optionen.find(x => x.schritte[0].personId === wer) || q.optionen[0], w = o._o.wahl.find(x => x.engagementId === id), b = w && w.besetzung.find(x => x.neu); if (!w || !b) return { fehlt: 'Die Schicht steht nicht im Weg' };
     return { wer: o.schritte[0].personId === wer, minuten: N, ankunft: b.fahrt.ankunft == null ? null : KERN.berlinTeile(b.fahrt.ankunft).uhr, spaet: w.beginn - e.segment.von, gerettet: o.minutenGerettet, verloren: D.zeit.minuten - o.minutenGerettet, gedeckt: o.lage.minutenGedeckt };
   }, [weg, um, N]);

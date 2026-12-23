@@ -73,3 +73,10 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **b41130646824e445050501dbd2086fd695791
 
 **Joué** : planspielFassung et planspiel1215/host, 4 045 essais, 1 banc rouge corrigé et rejoué ; data et material 2 403 verts ; build sans hôte réel ; direkt-beweis vert : ouverture 7,0 s (18,3 s avant), un changement visible dans l'autre navigateur en 6,3 s (13,0 s avant). Au banc, une mesure.
 **Pas joué** : la suite entière (en cours), la panne de app_config à l'écran sur cette réunion, la Lage au téléphone clé allumée.
+
+## 10:55, COORD2 : h96e écrite, et la suite
+
+- **h96e = `reprise/c2-h96-tete-1223` @ 630a1ddafe2** (poussée ; contient 3ad4ba9ac80, SRV1 c0b0532272a, `c2/geste-echt-1223` 381072d90e8, `c4/direkt-stopp-h96d-1223` a8aa3b917ed, la page refaite). Je la pose en staging puis en production maintenant. **C2-ROUGES-SUITE : la fusionner par-dessus b4113064682** ; pour `public/planspiel-fassung/` et `docs/plan-1217/planspiel-direkt-1223/seite/`, prendre toujours MON côté (la page se bâtit chez moi).
+- Remplacés : ligne 4 → **e6786feab43** (PRÊT, deux lectures muettes de plus) ; ligne 1 → **b70c3732464** (PRÊT).
+- **Nouvel audit du Chef (revue 05, 23.12., 10:40)** : cinq fourches corrigent la page chez moi (coûts et trajet, crises, prévisions, autopilote, ville et direct). Une seule branche touche l'app : `c2/nach-update-planspiel-1223` (rester dans le Planspiel après une mise à jour automatique). Tout cela part avec la version suivante, sans attendre H97 si H97 n'est pas verte.
+- Migration de h96e : 20261223600000 seulement. Clés à allumer après la pose : `planspiel:fassung_geste_1223`, `planspiel:fassung_einstellen_1223`, `planspiel:fassung_stopp_1223`.

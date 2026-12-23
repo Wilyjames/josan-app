@@ -26,13 +26,13 @@ const INAPP = (() => {
     const bett = B.some(c => c.name === 'Unterkunft'); for (const h of x.hand || []) if (!/^Im Wochenplan (eintragen|austauschen):/.test(h.text) && !(bett && /^Unterkunft suchen/.test(h.text))) offen.push({ profil: h.profil, text: h.text });
     for (const s of w) for (const q of s.bes) if (q.p >= 0 && q.fahrt && q.fahrt.art === 'fahrgemeinschaft') { const t = 'Mitfahrt für ' + NM(q.p) + ' (' + s.bn + ')' + (q.fahrt.text ? ': ' + q.fahrt.text : ''); if (!offen.some(y => y.text === t)) offen.push({ profil: 'fahrgemeinschaft', text: t }); }
     if (x.statisch) { const p = ROLLE[rolle] || rolle; if (p) offen.push({ profil: p, text: o.n + (o.t ? '. ' + o.t : '') }); }
-    return { kanal: KANAL, v: 1, art: 'uebernehmen', ruf: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), titel: kurz + ': ' + o.n, grund: (o.w || []).slice(0, 2).join(' '), stand: new Date(K.jetzt * 60000).toISOString(),
+    return { kanal: KANAL, v: 1, art: 'uebernehmen', ruf: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), titel: kurz + ': ' + ((x.p || []).length === 1 && !(x.f || []).length ? NM(x.p[0]) + ' springt ein' : o.n) + (new Set(w.map(s => s.bn)).size === 1 && w[0].bn ? ' (' + w[0].bn + ')' : ''), grund: (o.w || []).slice(0, 2).join(' '), stand: new Date(K.jetzt * 60000).toISOString(),
       schichten: w.map(s => ({ id: s.id, bau: s.bn, von: s.beginn, personen: s.bes.filter(q => q.p >= 0).map(q => ({ name: NM(q.p), funktion: q.fn })), fahrzeug: s.fz && s.fz.art !== 'bleibt' && s.fz.f >= 0 && s.fz.fahrer >= 0 ? { name: FZN(s.fz.f), fahrer: NM(s.fz.fahrer) } : null })).filter(s => s.personen.length || s.fahrzeug),
       faelltAus: aus.filter(a => a.i >= 0 && MA[a.i]).map(a => ({ name: NM(a.i), von: a.von, bis: a.bis })), offen: offen.filter(q => q.profil && q.text && !ZU.includes(q.profil)) };
   }
   function senden(m, fp) {
-    if (!m.schichten.length && !m.offen.length) return toast('Dieser Weg hat keinen Schritt, den die App machen kann.');
-    if (!imRahmen()) { try { sessionStorage.setItem(ABLAGE, JSON.stringify({ am: Date.now(), geste: m })); } catch (e) { return toast('Der Weg konnte nicht an die App gegeben werden.'); } location.href = '/?ort=%2Fmein_zwilling'; return; }
+    if (!m.schichten.length && !m.offen.length) return toast('Dieser Vorschlag hat keinen Schritt, den die App machen kann.');
+    if (!imRahmen()) { try { sessionStorage.setItem(ABLAGE, JSON.stringify({ am: Date.now(), geste: m })); } catch (e) { return toast('Der Vorschlag konnte nicht an die App gegeben werden.'); } location.href = '/?ort=%2Fmein_zwilling'; return; }
     L = { ruf: m.ruf, fp, stand: 'fragt', satz: 'Die App wird gefragt …' }; clearTimeout(uhr); uhr = setTimeout(() => { if (L && L.ruf === m.ruf && L.stand === 'fragt') { L.stand = 'still'; L.satz = 'Die App antwortet nicht. Es ist nichts passiert.'; zeigen(); } }, 5000);
     parent.postMessage(m, location.origin); zeigen(true);
   }
@@ -41,10 +41,16 @@ const INAPP = (() => {
   window.addEventListener('message', e => {
     const d = e.data; if (e.origin !== location.origin || e.source !== window.parent || !d || d.kanal !== KANAL || d.art !== 'stand' || !L || d.ruf !== L.ruf) return;
     L.stand = String(d.stand); L.satz = String(d.satz || ''); clearTimeout(uhr); zeigen();
-    if (['ganz', 'teilweise', 'zurueck'].includes(L.stand)) PROT.neu({ art: L.stand === 'zurueck' ? 'zurueck' : 'ausfuehrung', titel: 'In der App: ' + rein(L.satz), wer: 'du' });
+    if (['ganz', 'teilweise', 'zurueck'].includes(L.stand)) { PROT.neu({ art: L.stand === 'zurueck' ? 'zurueck' : 'ausfuehrung', titel: 'In der App: ' + rein(L.satz), wer: 'du' }); heim(); }
   });
+  /* Die App hat wirklich etwas geändert: Die Probe dieses Weges ist vorbei. Fenster zu und zurück auf „Jetzt“, sonst wartet der neue Stand, bis jemand von Hand „Jetzt zeigen“ drückt,
+     und die Stadt zeigt den Fall weiter, den die App schon gelöst hat (im Staging gesehen am 23.12.2026: 168 Sekunden lang). Eigene Annahmen bleiben; dann steht oben „Neue Daten sind da“. */
+  function heim() {
+    zuF(); if (S.modus === 2) modus(0); const wartet = AN.zahl() + AN.geldZahl() > 0;
+    toast('In der App: ' + rein(L.satz) + (wartet ? ' Du hast noch eigene Annahmen. Mit „Jetzt zeigen“ siehst du den neuen Stand.' : ' Die Stadt zeigt es, sobald der neue Stand gelesen ist.'));
+  }
   /* Der Knopf für die beiden Fenster; ruf = der Befehl dahinter */
-  const knopf = (ruf, fp) => (geht() ? `<div class="paar" style="margin-top:14px">${kn(ruf, 'In der App übernehmen', 'next')}</div><p class="kleinp" data-inapp role="status">${L && L.fp === fp ? satz() : 'Die App öffnet ihre Liste mit diesem Weg. Erst dein Ja dort ändert etwas.'}</p>` : '');
+  const knopf = (ruf, fp) => (geht() ? `<div class="paar" style="margin-top:14px">${kn(ruf, 'In der App übernehmen', 'next')}</div><p class="kleinp" data-inapp role="status">${L && L.fp === fp ? satz() : 'Die App öffnet ihre Liste mit diesem Vorschlag. Erst dein Ja dort ändert etwas.'}</p>` : '');
   ACT.inapp = () => { const V = NEHMEN.vorschlag; if (V) senden(botschaft(V.o, V.kurz, V.fall, V.rolle), V.fp); };
   ACT.inappG = n => { const g = AN.genommen[n]; if (g) senden(botschaft(g.o, g.kurz, g.fall, (g.per[0] || {}).rolle, g.weg, g), g.fp); };
   return { geht, knopf, botschaft, get letzte() { return L; } };
