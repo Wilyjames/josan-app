@@ -53,6 +53,17 @@ export function stundenEinmal(liste) {
   return je.size ? R1([...je.values()].reduce((a, b) => a + b, 0)) : null;
 }
 
+const IST_REGEL = "lohn_ist_abweichung", MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+/** C2-BLOCKADEN (23.12.2026) : 234 fois le même constat d'heures = UNE ligne pour la Lohnbuchhaltung, avec les mois et le nombre ; ni nom, ni heures, ni montant. Rien n'est fermé. */
+export function istStundenEins(offen) {
+  const alle = offen.filter((f) => f.quelle === "kompass" && txt(f.regel) === IST_REGEL); if (alle.length < 2) return offen;
+  const mon = alle.map((f) => { const d = obj(f.daten) ? txt(f.daten.tag) : "", m = /(20\d\d)-(0[1-9]|1[0-2])-\d\d/.exec(d || txt(f.id)); return m ? `${m[1]}-${m[2]}` : null; });
+  const w = mon.includes(null) ? [] : [...new Set(mon)].sort().map((m) => MONATE[Number(m.slice(5)) - 1]), wann = w.length ? ` ${w.length > 1 ? `${w.slice(0, -1).join(", ")} und ` : ""}${w.at(-1)}` : "";
+  const erst = [...alle].sort((a, b) => txt(a.erste_am).localeCompare(txt(b.erste_am)))[0], titel = `Ist-Stunden${wann} prüfen`, anzahl = alle.reduce((s, f) => s + (obj(f.daten) && Number.isInteger(f.daten.anzahl) && f.daten.anzahl > 0 ? f.daten.anzahl : 1), 0);
+  const eins = { ...erst, id: `kompass:${IST_REGEL}:alle`, titel, objekt_art: null, objekt_ref: null, frist: null, schwere: alle.some((f) => f.schwere === "rot") ? "rot" : erst.schwere, daten: { text: titel, anzahl, handelt: "lohn", ziel: obj(erst.daten) ? erst.daten.ziel : undefined } };
+  return [...offen.filter((f) => !alle.includes(f)), eins];
+}
+
 const RANG = { rot: 0, orange: 1, info: 2 };
 const isoTag = (v) => (/^\d{4}-\d{2}-\d{2}/.test(txt(v)) ? txt(v).slice(0, 10) : null);
 const wannText = (n) => (n == null ? null : n < 0 ? `seit ${mehrzahl(-n, "Tag", "Tagen")} überfällig` : n === 0 ? "heute" : n === 1 ? "morgen" : `in ${n} Tagen`);
@@ -92,7 +103,7 @@ export function stoerungenModell(stand, { jetzt, namen = false, profilNamen = nu
   };
   const fertig = (x) => { const tage = x.frist ? tageZwischen(heute, x.frist) : null; return { ereignis: null, seit: null, stunden: null, geschaetzt: false, objekt: null, neu: false, ...x, tage, fristText: x.frist ? datumDe(x.frist) : null, schirm: schirmVon(x.ziel, x.platz && x.platz.id, ansichten) }; };
 
-  const ausFile = offen.filter((f) => f.quelle !== "netz" && !schirmGilt(regelVon(f))
+  const ausFile = istStundenEins(offen).filter((f) => f.quelle !== "netz" && !schirmGilt(regelVon(f))
     && !(txt(f.herkunft) === "vorausblick" && obj(f.daten) && ids.has(txt(f.daten.quelle_fakt)))).map((f) => {   // « Frist morgen : … » répète un constat déjà dans la file
     const d = obj(f.daten) ? f.daten : {}, vor = txt(f.herkunft) === "vorausblick", ev = f.quelle === "ereignis" ? EREIGNIS[txt(f.herkunft)] : null;
     const p = platzVon(vor ? { ...f, herkunft: txt(d.quelle_regel), regel: txt(d.quelle_regel) } : f);
