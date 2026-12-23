@@ -213,4 +213,7 @@
     padding-bottom: calc(var(--tp-s4) + env(safe-area-inset-bottom, 0rem));
     border-top: 1px solid var(--tp-linie-leise);
   }
+
+  /* Stunden : le solde du compte garde sa ligne, il se resserre avec l'écran */
+  html[data-tel-premium] .maapp .mx-kpi.mx-kpi.mx-kpi b.mx-q-saldo { font-size: clamp(1.05rem, 4.7vw, 1.1875rem); }
 }
