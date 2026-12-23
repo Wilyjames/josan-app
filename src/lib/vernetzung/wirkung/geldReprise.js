@@ -45,8 +45,10 @@ const ZURUECKSETZEN = drei((c) => ({ kostenIds: txt(c.kostenIds), drole: rolle(c
 const ZEITRAUM = paar((c) => ({ nr: txt(c.nr), von: txt(c.von), bis: txt(c.bis), drole: rolle(c) }),
   async (e, ctx) => { await statistikRepository.rechnungZeitraumSetzen({ nr: e.nr, von: e.von, bis: e.bis, akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); return { nr: e.nr }; },
   async (e, ctx) => { await statistikRepository.rechnungZeitraumZuruecksetzen({ nr: e.nr, akteur: wer(ctx), drole: e.drole, grund: RUECK }); });
-const DOSSIER_ZURUECK = async (e, ctx) => { await dossierRepository.wiederOeffnen({ id: e.id, grund: RUECK, wer: wer(ctx), rolle: e.rolle }); };
-const WB_ANNEHMEN = drei((c) => ({ id: txt(c.id), rolle: rolle(c) }), async (e, ctx) => { await woerterbuchRepository.annehmen({ id: e.id, wer: wer(ctx), rolle: e.rolle }); return { id: e.id }; });
+/** Dossiers und Wörterbuch werfen nicht, sie antworten `{ refus }` : ein Nein ist nie „erledigt" (A2, 23.12 ; wie lnReprise). */
+function pruefen(r) { if (r && r.refus) throw new Error(r.refus.text || r.refus.code || "refus"); return r; }
+const DOSSIER_ZURUECK = async (e, ctx) => { pruefen(await dossierRepository.wiederOeffnen({ id: e.id, grund: RUECK, wer: wer(ctx), rolle: e.rolle })); };
+const WB_ANNEHMEN = drei((c) => ({ id: txt(c.id), rolle: rolle(c) }), async (e, ctx) => { pruefen(await woerterbuchRepository.annehmen({ id: e.id, wer: wer(ctx), rolle: e.rolle })); return { id: e.id }; });
 
 export const GELD_REPRISE = Object.freeze({
   // ---------- Statistik ----------
@@ -94,13 +96,13 @@ export const GELD_REPRISE = Object.freeze({
   "gd.smart.dossierFall.dossierAnlegen": nur(G.OBJEKT, 2),
   "gd.smart.dossierFall.app.dossierAnlegen": nur(G.OBJEKT, 2),
   "gd.smart.dossierFall.dossierAufschieben": paar((c) => ({ id: txt(c.id), bis: txt(c.bis), rolle: rolle(c) }),
-    async (e, ctx) => { await dossierRepository.aufschieben({ id: e.id, bis: e.bis, grund: grundVon(ctx), wer: wer(ctx), rolle: e.rolle }); return { id: e.id }; }, DOSSIER_ZURUECK),
+    async (e, ctx) => { pruefen(await dossierRepository.aufschieben({ id: e.id, bis: e.bis, grund: grundVon(ctx), wer: wer(ctx), rolle: e.rolle })); return { id: e.id }; }, DOSSIER_ZURUECK),
   ...Object.fromEntries(["dossierEntscheiden", "app.dossierEntscheiden"].map((k) => [`gd.smart.dossierFall.${k}`, paar((c) => ({ id: txt(c.id), text: txt(c.text), rolle: rolle(c) }),
-    async (e, ctx) => { if (!e.text) throw new Error("Text der Entscheidung fehlt"); await dossierRepository.entscheiden({ id: e.id, text: e.text, erledigen: true, wer: wer(ctx), rolle: e.rolle }); return { id: e.id }; }, DOSSIER_ZURUECK)])),
+    async (e, ctx) => { if (!e.text) throw new Error("Text der Entscheidung fehlt"); pruefen(await dossierRepository.entscheiden({ id: e.id, text: e.text, erledigen: true, wer: wer(ctx), rolle: e.rolle })); return { id: e.id }; }, DOSSIER_ZURUECK)])),
   "gd.smart.dossierFall.dossierLoesungBestaetigen": paar((c) => ({ id: txt(c.id), rolle: rolle(c) }),
-    async (e, ctx) => { await dossierRepository.loesungBestaetigen({ id: e.id, wer: wer(ctx), rolle: e.rolle }); return { id: e.id }; }, DOSSIER_ZURUECK),
+    async (e, ctx) => { pruefen(await dossierRepository.loesungBestaetigen({ id: e.id, wer: wer(ctx), rolle: e.rolle })); return { id: e.id }; }, DOSSIER_ZURUECK),
   "gd.smart.dossierFall.dossierWiederOeffnen": drei((c) => ({ id: txt(c.id), rolle: rolle(c) }),
-    async (e, ctx) => { await dossierRepository.wiederOeffnen({ id: e.id, grund: grundVon(ctx), wer: wer(ctx), rolle: e.rolle }); return { id: e.id }; }),
+    async (e, ctx) => { pruefen(await dossierRepository.wiederOeffnen({ id: e.id, grund: grundVon(ctx), wer: wer(ctx), rolle: e.rolle })); return { id: e.id }; }),
   "gd.smart.bilanzWochenbild.bilanzWochenbild": nur(G.ANSICHT),
   "gd.smart.kiSchalter.kiSetzen": nur(G.REGLER),
   "gd.smart.relaisFrage.relaisStellen": nur(G.REGLER),

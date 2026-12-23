@@ -1,7 +1,7 @@
 // ============================================================
 //  HOTFIX 15.11 · LENTEUR (LN-Management) — LE BANDEAU « BAUSTELLEN OHNE
 //  LEISTUNGSNACHWEIS » NE BLOQUE PLUS L'OUVERTURE DE L'ÉCRAN.
-//  Profil du banc : planLuecken = 333 ms dans le premier rendu (la fassung du
+//  Profil du banc : planUnvolln = 333 ms dans le premier rendu (la fassung du
 //  planFolger rejouée pour chaque grappe du plan). Le bandeau est un avis : il
 //  se calcule au repos, après le premier affichage. Données de démonstration.
 // ============================================================
@@ -44,6 +44,6 @@ describe("s15 · LN-Management : les trous du plan se calculent après l'afficha
   it("③ le calcul attend le repos par la porte de la maison, et reste mémorisé", () => {
     const q = readFileSync(new URL("../../modules/ln/components/LnPlanLuecken.jsx", import.meta.url), "utf8");
     expect(q).toContain("useEffect(() => (bereit ? undefined : imLeerlauf(() => setBereit(true))), [bereit]);");
-    expect(q).toContain("useMemo(() => (bereit ? planLuecken({ weeks, stammdaten }) : null), [bereit, weeks, stammdaten]);");
+    expect(q).toContain("useMemo(() => (bereit ? planUnvolln({ weeks, stammdaten }) : null), [bereit, weeks, stammdaten]);");
   });
 });
