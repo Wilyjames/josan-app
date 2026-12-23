@@ -94,7 +94,7 @@ import { DAYS, berlinTag } from "./dates.js";
 import { rechtOderStandard } from "./rechteSpeicher.js";
 import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART CH7 (12.11.) : readFromKarte pour les règles à interrupteur (fin de fichier)
 import { katalogVerteilung, katalogProfileFuerRegel, empfangsProfile } from "../modules/zwillingRegler/stand.js"; import { rueckbauAn } from "../modules/zwillingRegler/etape8/schalter.js";   // Z1 étape 8 : zwilling:alt_rueckbau_1213 (AUS = l'étape 1)   // Z1 (13.12) : le catalogue distribue (clé zwilling:katalog_verteilung_1213, AUS = rien)
-import { zustandAn, zustandMischen, zustandBeobachten, messungAus, zustandNurServer } from "../modules/zwillingZustand/zustand.js"; import { q2An } from "../modules/zwillingRegler/q2/schalter.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
+import { zustandAn, zustandFehltNoch, zustandMischen, zustandBeobachten, messungAus, zustandNurServer } from "../modules/zwillingZustand/zustand.js"; import { q2An } from "../modules/zwillingRegler/q2/schalter.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
 export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
 const nurRechtAn = () => { try { return schalterAn(NUR_RECHT_SCHALTER); } catch { return false; } };
 
@@ -727,7 +727,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     ziel: "fzwartung", besitzer: "fuhrpark",
     text: "TÜV eines Fahrzeugs läuft ab",
     get ursache() { const n = fuhrparkHorizontTage(); return `Der TÜV eines Fahrzeugs im Einsatz ist abgelaufen oder läuft ${n === 1 ? "bis morgen" : `in den nächsten ${n} Tagen`} ab.`; },   // HF2 Q1 #65 : l'avance qui agit (AUS : 30, le texte d'hier à l'octet)
-    textJeStand: {
+    textJeStand: { abgelaufen: { text: "TÜV eines Fahrzeugs ist abgelaufen", ursache: "Das Fahrzeug ist noch im Einsatz, und kein neues TÜV-Datum ist eingetragen." },
       unbekannt: {
         text: "TÜV-Datum eines Fahrzeugs fehlt",
         ursache: "Für ein Fahrzeug im Einsatz ist kein lesbares TÜV-Datum eingetragen: ob es fahren darf, ist nicht bekannt.",
@@ -1055,8 +1055,8 @@ const BERLIN_FMT = new Intl.DateTimeFormat("en-CA", {
   year: "numeric", month: "2-digit", day: "2-digit",
   hour: "2-digit", minute: "2-digit", second: "2-digit",
 });
-/** Le decalage de Berlin, en millisecondes, a l instant donne. */
-function berlinVersatz(ms) {
+/** Le decalage de Berlin, en millisecondes, a l instant donne. */ const VERSATZ = new Map();   // C2-TEMPO 1223 : il ne change qu'a une heure pleine UTC ; une lecture d'Intl par heure, pas par ligne
+function berlinVersatz(ms) { if (!(ms >= 0 && Number.isInteger(ms))) return versatzLesen(ms); const h = Math.floor(ms / 3600000); let v = VERSATZ.get(h); if (v === undefined) { if (VERSATZ.size > 5000) VERSATZ.clear(); VERSATZ.set(h, v = versatzLesen(h * 3600000)); } return v - (ms % 1000); } function versatzLesen(ms) {
   const p = {};
   for (const x of BERLIN_FMT.formatToParts(new Date(ms))) if (x.type !== "literal") p[x.type] = x.value;
   // Certaines versions d ICU ecrivent minuit « 24 » : le modulo le ramene.
@@ -1389,7 +1389,10 @@ function zustandInhaber(regel) {
 
 export { entscheidungenFuerLokal as entscheidungenFuerOhneVeroeffentlichung }; function entscheidungenFuerLokal(profil, welt, nurRechtEin = nurRechtAn()) {   // Z1 5b (13.12) : la file d'un profil SANS publication au serveur — l'aperçu d'impact compare un monde SUPPOSÉ, jamais mesuré
   const p = text(profil);
-  const alle = entscheidungen(welt);
+  return verteilt(p, entscheidungen(welt), nurRechtEin);
+}
+/** Ce qui, parmi ces faits, va à ce profil (le même chemin pour la file et pour `regelnVerdeckt`). */
+function verteilt(p, alle, nurRechtEin) {
   if (!istProfil(p)) return [];
   const erreichbar = new Set(ansichtenVon(p));
   const kat = katalogVerteilung();   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 — AUS ou rien lu : null, le chemin d'hier à l'octet
@@ -1400,6 +1403,12 @@ export { entscheidungenFuerLokal as entscheidungenFuerOhneVeroeffentlichung }; f
       return ziel === e.ziel ? e : { ...e, ziel };
     })
     .filter((e) => erreichbar.has(e.ziel) && regelDarf(regelVon(e.regel), p, nurRechtEin) && (!Array.isArray(e.fuer) || e.fuer.includes(p)));   // SMART CH7 : un fait nommé `fuer` ne va qu'à ces profils
+}
+
+/** Les règles d'un Besitzer dont les faits n'arrivent JAMAIS chez ce profil (droit ou écran manquant). Josan s'en sert pour ne pas dire « nichts » à qui ne peut pas voir. Pure, aucun droit changé. */
+export function regelnVerdeckt(profil, besitzer, nurRechtEin = nurRechtAn()) {
+  const p = text(profil);
+  return regelnMitSchalter().filter((r) => r.besitzer === besitzer && !verteilt(p, [{ regel: r.regel, ziel: r.ziel }], nurRechtEin).length).map((r) => r.regel);
 }
 
 /** Z1 · ÉTAPE 1 (13.12.2026) — LA FILE QUAND LE CATALOGUE DISTRIBUE (clé AN, état lu).
@@ -1822,3 +1831,18 @@ export const Q2_REGELN = Object.freeze([
     ursache: "Ein Mitarbeiter hat über „Problem melden“ ein Problem gemeldet; die Meldung ist noch ungelesen. Die Schicht ist die, auf der ihn der Plan an diesem Tag führt." }),
 ]);
 import { fuhrparkHorizontTage } from "./vorschau/fuhrpark.js"; import { ZB_LN_REGELN } from "../modules/ln/zeitbefundLnRegel1214.js";   /* MANQUE n°282 (14.12) : concept:zeitbefund_ln_1214 — import en bas (aucune ligne décalée) */   // HF2 Q1 #65 (zwilling:q1_konzept_1213 + fristen_wirken_1213) — import en bas (aucune ligne décalée)
+/** P1 (23.12.2026) — les sources demandées et pas encore arrivées (useC2Quellen) : un champ de service du monde, pas une source.
+ *  Sans lui, « rien trouvé » et « pas encore lu » se ressemblaient : la bande d'un écran disait « 0, ruhig » pendant la lecture. */
+export const WIRD_GELESEN = "wirdGelesen";
+/** Une règle active de cet écran attend-elle encore sa source ? */
+export function schirmLaedt(view, welt) {
+  const l = welt && Array.isArray(welt[WIRD_GELESEN]) ? welt[WIRD_GELESEN] : [];
+  return l.length > 0 && regelnMitSchalter().some((r) => r.ziel === view && (r.quellen || []).some((q) => l.includes(q)));
+}
+/** Des points de cet écran, mesurés ici, manquent-ils encore à la file du serveur (la seule affichée) ? → false | "unterwegs" | "fehler". */
+export function schirmUnterwegs(profil, view, welt) {
+  if (!zustandAn() || !q2An()) return false;
+  return zustandFehltNoch(entscheidungenFuerLokal(profil, welt).filter((e) => e && e.ziel === view && !e.nichtGemessen).map((e) => e.id));
+}
+/** S3-PROFILE (23.12) : les codes des règles ACTIVES (la table, plus celles dont la clé est « an ») — une règle éteinte n'est pas « nicht gelesen ». */
+export const regelnAktiv = () => new Set(regelnMitSchalter().map((r) => r.regel));

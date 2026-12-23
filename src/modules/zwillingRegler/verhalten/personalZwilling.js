@@ -103,7 +103,7 @@ export function nachweisZeilen({ art = "dokumente", mitarbeiter = [], maDokument
     zeilen.push({
       key: med ? `nw|${x.m.id}|vorsorge|${zeilen.length}` : `nw|${k}`, tag: tagKurz(erste.datum), klein: n1(x.schichten.length, "Schicht", "Schichten"),
       wer: x.m.name || "Person", was: med ? "Vorsorge" : (g.typName || (x.typ && x.typ.name) || "Nachweis"),
-      grund, ton, art: art2, maId: x.m.id, datum: erste.datum, anzahl: x.schichten.length,
+      grund, ton, art: art2, maId: x.m.id, datum: erste.datum, anzahl: x.schichten.length, typId: med ? "" : (g.typId || ""), ablaufAm: g.ablaufAm || "", betroffen: x.schichten, verdeckt: !med && (!x.typ || !!x.typ.maskiert || !String(x.typ.kategorie || "").trim()),   // A3 23.12 : für personalLage.js, nicht gezeichnet
       warum: [
         "Geprüft wie bei der Einplanung, zum Tag der Schicht und für ihre Funktion.",
         `${erste.funktion ? `Funktion ${erste.funktion}` : "Ohne Funktion im Plan"}${erste.baustelle ? ` · ${erste.baustelle}` : ""}`,
@@ -118,7 +118,7 @@ const TITEL = Object.freeze({
   dokumente: { ja: (n) => `${n1(n, "Schicht hängt", "Schichten hängen")} an Nachweisen, die bis dahin nicht gelten`, nein: "Jeder Nachweis gilt bis zu den geplanten Schichten" },
   stamm: { ja: (n) => `${n1(n, "Schicht hängt", "Schichten hängen")} an Nachweisen, die bis dahin nicht gelten`, nein: "Jeder Nachweis gilt bis zu den geplanten Schichten" },
   psa: { ja: (n) => `${n1(n, "Schicht ohne", "Schichten ohne")} gültige PSA-Quittung`, nein: "Jede geplante Schicht hat ihre PSA-Quittung" },
-  medizinisch: { ja: (n) => `Vorsorge vor ${n1(n, "geplanter Schicht", "geplanten Schichten")} fällig`, nein: "Keine Vorsorge vor einer geplanten Schicht fällig" },
+  medizinisch: { ja: (n) => `Vorsorge vor ${n1(n, "geplanter Schicht", "geplanten Schichten")} fällig`, nein: "Keine Schicht durch fehlende Vorsorge gesperrt" },
 });
 
 /** Le Befund des Nachweise contre le plan. `oeffnen(maId)` : la porte de l'écran pour ouvrir la personne (facultatif). */
@@ -139,7 +139,7 @@ export function nachweisBefund(daten = {}) {
       : "Jeder Nachweis gegen den Tag seiner Schicht und deren Funktion — dieselbe Prüfung wie bei der Einplanung.",
     zahlen: [
       { n: gefaehrdet, text: "Schichten gefährdet", ton: gefaehrdet ? "rot" : "ok" },
-      { n: personen, text: "Personen betroffen", ton: personen ? "orange" : "ok" },
+      { n: personen, text: personen === 1 ? "Person betroffen" : "Personen betroffen", ton: personen ? "orange" : "ok" },
       { n: pruef, text: "Kontrolle offen", ton: pruef ? "orange" : "ok" },
     ],
     zeilen,
@@ -176,7 +176,7 @@ export function psaBefund(daten = {}) {
     zahlen: [
       { n: gefaehrdet, text: "Schichten gefährdet", ton: gefaehrdet ? "rot" : "ok" },
       { n: lager.length, text: "Artikel unter Mindest", ton: lager.some((z) => z.ton === "rot") ? "rot" : lager.length ? "orange" : "ok" },
-      { n: offen.length, text: "Bestellungen offen", ton: offen.length ? "orange" : "ok" },
+      { n: offen.length, text: offen.length === 1 ? "Bestellung offen" : "Bestellungen offen", ton: offen.length ? "orange" : "ok" },
     ],
     zeilen,
     listeLabel: "PSA vor der Schicht",
@@ -218,13 +218,13 @@ export function unterweisungBefund({ mitarbeiter = [], schulungen = [], schichte
       if (bis === "9999-12-31") continue;
       const nach = sch.filter((s) => s.datum > bis);
       if (!nach.length) continue;
-      zeilen.push({ key: `uw|${m.id}|${thema}`, tag: tagKurz(nach[0].datum), klein: n1(nach.length, "Schicht", "Schichten"), wer: m.name || "Person", was: thema, ton: "rot", art: "ablauf", datum: nach[0].datum, anzahl: nach.length, maId: m.id,
+      zeilen.push({ key: `uw|${m.id}|${thema}`, tag: tagKurz(nach[0].datum), klein: n1(nach.length, "Schicht", "Schichten"), wer: m.name || "Person", was: thema, ton: "orange", art: "ablauf", datum: nach[0].datum, anzahl: nach.length, maId: m.id,
         grund: `${bis < heute ? "abgelaufen seit" : "gilt nur bis"} ${kurz(bis)} — Schicht ${tagKurz(nach[0].datum)}`,
-        warum: ["Ohne gültige Unterweisung keine Schicht: Bedingung vor dem ersten Einsatz danach.", `${nach[0].funktion ? `Funktion ${nach[0].funktion}` : "Ohne Funktion im Plan"}${nach[0].baustelle ? ` · ${nach[0].baustelle}` : ""}`, nach.length > 1 ? `Danach ${n1(nach.length - 1, "weitere Schicht", "weitere Schichten")}` : ""].filter(Boolean) });
+        warum: ["Die Unterweisung ist vor dieser Schicht zu erneuern. Gesperrt ist die Person dadurch nicht.", `${nach[0].funktion ? `Funktion ${nach[0].funktion}` : "Ohne Funktion im Plan"}${nach[0].baustelle ? ` · ${nach[0].baustelle}` : ""}`, nach.length > 1 ? `Danach ${n1(nach.length - 1, "weitere Schicht", "weitere Schichten")}` : ""].filter(Boolean) });
     }
   }
-  zeilen.sort((a, b) => (a.ton === b.ton ? 0 : a.ton === "rot" ? -1 : 1) || (a.datum < b.datum ? -1 : a.datum > b.datum ? 1 : 0));
-  const rot = zeilen.filter((z) => z.ton === "rot");
+  zeilen.sort((a, b) => (a.art === b.art ? 0 : a.art === "ablauf" ? -1 : 1) || (a.datum < b.datum ? -1 : a.datum > b.datum ? 1 : 0));
+  const rot = zeilen.filter((z) => z.art === "ablauf");   // 23.12 : aucune Sperre ne tient à une Unterweisung ; à renouveler, donc orange, jamais rouge
   const gefaehrdet = rot.reduce((s, z) => s + z.anzahl, 0);
   return {
     titel: rot.length ? `${n1(gefaehrdet, "Schicht", "Schichten")} nach dem Ende einer Unterweisung geplant` : ohne ? `${n1(ohne, "Person", "Personen")} im Plan ohne erfasste Unterweisung` : "Jede Unterweisung gilt bis zu den geplanten Schichten",
@@ -233,8 +233,8 @@ export function unterweisungBefund({ mitarbeiter = [], schulungen = [], schichte
     ruhigSub: "Ein Katalog der Pflicht-Unterweisungen ist nicht hinterlegt — fehlende Themen werden nicht gemessen.",
     sub: "Erfasste Unterweisungen gegen den Tag der Schicht. Ein Katalog der Pflicht-Unterweisungen ist nicht hinterlegt — welches Thema fehlt, wird nicht gemessen.",
     zahlen: [
-      { n: gefaehrdet, text: "Schichten gefährdet", ton: gefaehrdet ? "rot" : "ok" },
-      { n: new Set(rot.map((z) => z.maId)).size, text: "Personen betroffen", ton: rot.length ? "rot" : "ok" },
+      { n: gefaehrdet, text: "Schichten danach geplant", ton: gefaehrdet ? "orange" : "ok" },
+      { n: new Set(rot.map((z) => z.maId)).size, text: new Set(rot.map((z) => z.maId)).size === 1 ? "Person betroffen" : "Personen betroffen", ton: rot.length ? "orange" : "ok" },
       { n: ohne, text: "ohne Eintrag", ton: ohne ? "orange" : "ok" },
     ],
     zeilen,
@@ -356,7 +356,7 @@ export function stammBefund(daten = {}) {
     return { key: `auf|${e.id || e.name}`, tag: kurz(e.eintritt), klein: "Eintritt", wer: e.name, was: "Aufnahme",
       grund: `${offen.length ? `${n1(offen.length, "Schritt", "Schritte")} offen${e.naechster ? `, als Nächstes: ${e.naechster.label}` : ""}` : "Schritte nicht gelesen"}${erste ? ` — erste Schicht ${tagKurz(erste.datum)}` : ""}`,
       warum: [...e.schritte.map((s) => `${s.label}: ${s.erledigt === true ? "erledigt" : s.erledigt === false ? "offen" : "nicht gelesen"}`), ungelesen.length ? "Konto, Profil und Rechte liest dieser Abgleich nicht — nicht gemessen." : ""].filter(Boolean),
-      ton: erste && offen.length ? "rot" : "orange", art: "aufnahme" };
+      ton: erste && offen.length ? "rot" : "orange", art: "aufnahme", maId: e.id || "", offen: offen.map((s) => s.label), erste: erste || null };
   });
   // Austritt : ce qui porte encore une personne partie, après son jour de départ (austrittSchichten).
   const aus = [];
@@ -368,7 +368,7 @@ export function stammBefund(daten = {}) {
     if (!neu.length) continue;
     aus.push({ key: `aus|${id}`, tag: kurz(e.datum), klein: "Austritt", wer: e.name || "Person", was: n1(neu.length, "Schicht", "Schichten"),
       grund: `${n1(neu.length, "Schicht", "Schichten")} neu zu besetzen — erste ${tagKurz(neu[0].datum)}`,
-      warum: neu.slice(0, 6).map((x) => `${tagKurz(x.datum)} · ${x.funktion || "ohne Funktion"} · ${x.baustelle}`), ton: "rot", art: "austritt", anzahl: neu.length });
+      warum: neu.slice(0, 6).map((x) => `${tagKurz(x.datum)} · ${x.funktion || "ohne Funktion"} · ${x.baustelle}`), ton: "rot", art: "austritt", anzahl: neu.length, schichten: neu });
   }
   const zeilen = [...aus, ...nw.filter((z) => z.ton === "rot"), ...auf.filter((z) => z.ton === "rot"), ...auf.filter((z) => z.ton !== "rot"), ...nw.filter((z) => z.ton !== "rot")];
   const gefaehrdet = nw.filter((z) => z.ton === "rot").reduce((s, z) => s + z.anzahl, 0);

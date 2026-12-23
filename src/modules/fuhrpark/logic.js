@@ -395,6 +395,16 @@ export function mitarbeiterFuerFahrzeugAm(zuordnungen, fahrzeugId, dateIso) {
   return cands[0];
 }
 
+/** A4 23.12 — « Zuordnen » depuis le plan écrit une période BORNÉE : le conducteur permanent ne bouge pas (n°330), et
+ *  trois écrans disaient « niemand zugeordnet » ou « frei » d'une voiture attribuée ce jour-là. La période en cours qui
+ *  nomme quelqu'un d'autre que le permanent, ou `null` : un fait à côté du permanent, jamais à sa place. */
+export function befristetZugeordnet(zuordnungen, fahrzeug, heuteIso) {
+  if (!fahrzeug) return null;
+  const z = mitarbeiterFuerFahrzeugAm(zuordnungen, fahrzeug.id, heuteIso);
+  return z && z.bis && z.mitarbeiterId && z.mitarbeiterId !== fahrzeug.mitarbeiterId
+    ? { maId: z.mitarbeiterId, name: z.mitarbeiterName || "", bis: dtag(z.bis) } : null;
+}
+
 /** DÉFAUT n°330 — la carte disait « personne » ET « depuis le 22.08 ».
  *  `mitarbeiterFuerFahrzeugAm` rend N'IMPORTE QUELLE période couvrant le jour,
  *  y compris une période BORNÉE (von→bis) qui, par construction, ne rend
@@ -875,7 +885,7 @@ export function fuehrerscheinSperre(st) {
     return { art: "abgelaufen", grund: "Führerschein abgelaufen",
       hinweis: "Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen." };
   return { art: "fehlt", grund: "Kein Führerschein erfasst",
-    hinweis: "Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen." };
+    hinweis: "In der Akte ist keiner eingetragen. Fuhrpark oder Geschäftsführung können ihn im Fuhrpark unter „Führerscheine“ eintragen, danach geht es weiter." };
 } /** REV-FUHRPARK 2 (11.11.2026, P009-07) : la consigne de `sp.hinweis` est pour le FUHRPARK ; le Mitarbeiter qui signe lui-même (`selbst`) ne peut pas l'exécuter — il lit à qui s'adresser. Le refus ne change pas. */ export function fuehrerscheinSperreHinweis(sp, selbst = false) { if (!sp) return ""; if (!selbst) return sp.hinweis; return sp.art === "abgelaufen" ? "Fahren ist nicht erlaubt — melde dich beim Fuhrpark und zeige dort deinen neuen Führerschein." : "Melde dich beim Fuhrpark — dein Führerschein muss dort erst eingetragen werden."; } export const FS_PFLEGE_REFUS = "Keine Berechtigung — Führerscheine pflegt der Fuhrpark";   // REV-FUHRPARK 12 (P069-02) : la phrase du serveur
 
 // ---------- S48 (05.09.2026) — LE REFUS DU PERMIS DIT SA DATE, LISIBLE ----------

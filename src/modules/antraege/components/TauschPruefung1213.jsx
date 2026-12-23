@@ -17,7 +17,7 @@ const CSS = `
 .tpr::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--tpr-ton,var(--st-info))}
 .tpr[data-stufe=ok]{--tpr-ton:var(--st-ok);--tpr-fl:var(--st-ok-fl)}
 .tpr[data-stufe=gesperrt]{--tpr-ton:var(--st-gefahr);--tpr-fl:var(--st-gefahr-fl)}
-.tpr[data-stufe=einweisung]{--tpr-ton:var(--st-warn);--tpr-fl:var(--st-warn-fl)}
+.tpr[data-stufe=einweisung],.tpr[data-stufe=abwesend]{--tpr-ton:var(--st-warn);--tpr-fl:var(--st-warn-fl)}
 .tpr[data-stufe=nicht_pruefbar],.tpr[data-stufe=laedt]{--tpr-ton:var(--st-info);--tpr-fl:var(--st-info-fl)}
 .tpr-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 14px 8px 16px;background:linear-gradient(110deg,color-mix(in oklab,var(--tpr-fl,var(--st-info-fl)) 85%,transparent),transparent 70%)}
 .tpr-ikon{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:999px;background:var(--tpr-ton);color:var(--flaeche)}
@@ -54,6 +54,7 @@ const KOPF = {
   [STUFE.OK]: { satz: "Qualifikation geprüft — der Tausch kann genehmigt werden", pille: "Geprüft", ikon: "✓" },
   [STUFE.GESPERRT]: { satz: "Tausch gesperrt — der Kollege kann diese Schicht nicht übernehmen", pille: "Gesperrt", ikon: "✕" },
   [STUFE.EINWEISUNG]: { satz: "Einweisung bestätigen, bevor der Tausch genehmigt wird", pille: "Einweisung offen", ikon: "!" },
+  [STUFE.ABWESEND]: { satz: "Der Kollege ist an diesem Tag abwesend — bitte vor dem Genehmigen klären", pille: "Abwesend", ikon: "!" },
   [STUFE.NICHT_PRUEFBAR]: { satz: "Nicht vollständig prüfbar — bitte selbst prüfen", pille: "Nicht prüfbar", ikon: "?" },
 };
 

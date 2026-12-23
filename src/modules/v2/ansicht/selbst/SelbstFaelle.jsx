@@ -18,7 +18,7 @@ import { libellDazu } from "../libellen/LibellZeile.jsx";   // LOT 5 : libellé 
 import { V2S_CSS } from "./stil.js";
 import { selbstRueckVersionAn, INZWISCHEN_GEAENDERT } from "../../../../lib/zweiTabs1218/schalter.js";   // RACCORD C1 §1 (fix:selbst_rueckgaengig_1218)
 import { stempelEinzeln } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
-import { faelleListeAn } from "./faelleListe1220.js"; import { FaelleListe1220 } from "./FaelleListe1220.jsx";   /* LOT 7 (concept:v2_selbst_faelle_liste_1220, §14.7) : AUS = rien monté, rien lu */
+import { faelleListeAn } from "./faelleListe1220.js"; import { FaelleListe1220 } from "./FaelleListe1220.jsx";   /* LOT 7 (concept:v2_selbst_faelle_liste_1220, §14.7) : AUS = rien monté, rien lu */ import { nurAnsehen } from "../../../../lib/planspielRecht1223.js";
 
 /** Le client serveur de l'app, chargé au premier appel (comme selbstPorten de la page) ; injecté dans la brique pure porten.js. */
 export async function echtesRpc(name, args) {
@@ -73,7 +73,7 @@ function Inhalt({ porten, nurLesen }) {
     setLaeuft(z.bereich); setMeldung(null);
     try {
       const r = await P.setzen({ stufe: plan.stufe, bereich: plan.bereich });
-      if (!r || r.fehler) { setMeldung({ fehler: true, text: r && r.code === "42501" ? "Nur die Geschäftsführung kann einen Bereich stoppen." : "Nicht gespeichert — bitte erneut versuchen." }); return; }
+      if (!r || r.fehler) { setMeldung({ fehler: true, text: r && r.code === "42501" ? nurAnsehen("Nur die Geschäftsführung kann einen Bereich stoppen.") : "Nicht gespeichert — bitte erneut versuchen." }); return; }
       if (plan.art === "stopp") {
         const vorher = Number.isInteger(r.vorher) ? r.vorher : plan.vorher ?? null;
         setMeldung({ text: `${z.name}: gestoppt. Keine neuen Starts; was schon gesendet ist, bleibt nachprüfbar.`, rueck: { bereich: z.bereich, stufe: vorher, name: z.name, ...(selbstRueckVersionAn() && Number.isInteger(r.version) ? { version: r.version } : {}) } });   // RACCORD C1 §1 : la version écrite par CE Stopp
@@ -84,7 +84,7 @@ function Inhalt({ porten, nurLesen }) {
   // RACCORD C1 §1 (fix:selbst_rueckgaengig_1218) : le retour envoie la version que le Stopp a écrite ; un autre réglage
   // depuis (autre onglet) → 40001 → « Inzwischen geändert — bitte neu laden. », rien d'écrit, la page relue. AUS : comme hier.
   const zuruecknehmen = async (r) => {
-    if (!m.darf) { setMeldung({ fehler: true, text: RUECK_NUR_GF }); return; }   // A44 : sans le droit lu, aucun appel (le bouton n'est d'ailleurs pas montré)
+    if (!m.darf) { setMeldung({ fehler: true, text: nurAnsehen(RUECK_NUR_GF) }); return; }   // A44 : sans le droit lu, aucun appel (le bouton n'est d'ailleurs pas montré)
     setLaeuft(r.bereich); setMeldung(null);
     try {
       const a = await P.zuruecknehmen({ stufe: r.stufe, bereich: r.bereich, version: r.version });
@@ -127,7 +127,7 @@ function Inhalt({ porten, nurLesen }) {
 
         {stempelEinzeln({ quelle: "Fälle je Bereich", gelesen: !!m.gelesen })}
         {!m.gelesen ? <p className="v2e-leise" data-v2s-nicht-gelesen="">{tt("Die Fälle je Bereich sind noch nicht lesbar — überall „nicht gemessen“, nie 0.")}</p> : null}
-        {!m.darf ? <p className="v2e-leise" data-nur-gf="">{tt("Nur die Geschäftsführung kann einen Bereich stoppen.")}</p> : null}
+        {!m.darf ? <p className="v2e-leise" data-nur-gf="">{tt(nurAnsehen("Nur die Geschäftsführung kann einen Bereich stoppen."))}</p> : null}
 
         <div data-v2s-kopfzeile="" aria-hidden="true"><span>{tt("Bereich · Stufe")}</span>{SPALTEN.map((sp) => <span key={sp.key}>{tt(sp.titel)}</span>)}<span /></div>
         <ul data-v2s-liste="" data-tabelle="selbst-faelle" ref={listeRef} tabIndex={-1} aria-label={tt("Fälle je Bereich")}>

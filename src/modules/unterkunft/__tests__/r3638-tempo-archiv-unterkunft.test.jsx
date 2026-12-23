@@ -52,9 +52,10 @@ vi.mock("@tanstack/react-query", () => {
     invalidateQueries: () => {}, setQueryData: () => {}, getQueryData: () => undefined,
     refetchQueries: async () => {}, removeQueries: () => {}, cancelQueries: async () => {},
   });
-  class QueryClient { invalidateQueries() {} setQueryData() {} getQueryData() { return undefined; } }
+  class QueryClient { getQueryCache() { return { subscribe: () => () => {} }; }  invalidateQueries() {} setQueryData() {} getQueryData() { return undefined; } }
   const QueryClientProvider = ({ children }) => children;
-  return { useQuery, useQueryClient, QueryClient, QueryClientProvider };
+  const onlineManager = { isOnline: () => true, subscribe: () => () => {} };   // 23.12 : data/queryClient.js les lit au chargement (reprise après une coupure)
+  return { onlineManager, useQuery, useQueryClient, QueryClient, QueryClientProvider };
 });
 
 vi.setConfig({ testTimeout: 120000 });   // die Maschine ist unter Last : das erste Rendern lädt viele Module

@@ -9,6 +9,7 @@
 //  der Schirm schon rechnet (`bilanz`, `boxBilanz`) — nichts Neues gezählt.
 // ============================================================
 import { tt } from "../../../i18n.js";
+import { lnOffenSatz } from "../lnZahlen1223.js";
 
 // 04.11.2026 · AUD-D08-410 (Business-Audit) — TROIS « zu prüfen » (4 / 1 / 2) ET
 // DEUX « komplett » (0/10, 0/37) SUR LE MÊME ÉCRAN. Ce n'étaient pas des erreurs
@@ -34,7 +35,7 @@ export default function LnKopf({ wocheTag = "", bilanz = {}, boxBilanz = {}, zuP
         <h2 className="ln-kopf-titel">{tt("Leistungsnachweise")}</h2>
         <p className="ln-kopf-satz">
           {laedt ? tt("Stand wird geladen …") : ohneLn || zuPruefen || ohneRe
-            ? [ohneLn ? `${ohneLn} ${tt(ohneLn === 1 ? "Schicht ohne LN" : "Schichten ohne LN")}` : "", zuPruefen ? `${zuPruefen} ${tt(zuPruefen === 1 ? "Rückgabe zu prüfen" : "Rückgaben zu prüfen")}` : "", ohneRe ? `${ohneRe} ${tt(ohneRe === 1 ? "Schicht ohne RE" : "Schichten ohne RE")}` : "",   /* REV-LN 1111 · D4 : le singulier */
+            ? [ohneLn ? `${ohneLn} ${tt(ohneLn === 1 ? "Schicht ohne LN" : "Schichten ohne LN")}${lnOffenSatz(bilanz).replace(/^[^:]*/, "")}` : "", zuPruefen ? `${zuPruefen} ${tt(zuPruefen === 1 ? "Rückgabe zu prüfen" : "Rückgaben zu prüfen")}` : "", ohneRe ? `${ohneRe} ${tt(ohneRe === 1 ? "Schicht ohne RE" : "Schichten ohne RE")}` : "",   /* REV-LN 1111 · D4 : le singulier */
               `${komplett}/${gesamt} ${tt("Tage komplett")}`].filter(Boolean).join(" · ")
             : tt("Alles erledigt in dieser Woche.")}
         </p>

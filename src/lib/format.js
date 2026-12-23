@@ -212,8 +212,8 @@ export const euroOderStrich=(v)=>(v==null||v==="")?"—":euro(v);
 // ============================================================
 export const prozent=(n)=>{
   if(n==null||isNaN(+n))return "—";
-  const r=Math.round(Number(n)*10)/10;
-  return `${(Number.isInteger(r)?String(r):r.toFixed(1).replace(".",","))} %`;
+  const r=Math.round(Number(n)*10)/10;if(r<-999)return "< -999 %";   // A6 (23.12.) : 1 € Erlös gegen 15.950 € Kosten gab « Marge -1.595.002 % » ; darunter sagt nur noch der Betrag daneben etwas
+  return `${(Number.isInteger(r)?String(r):r.toFixed(1).replace(".",",")).replace(/\B(?=(\d{3})+(?!\d))/g,(m,_g,i,t)=>{const k=t.indexOf(",");return k<0||i<k?".":"";})} %`;   // A6 (23.12.) : « -1.689.508 % », Tausenderpunkt wie bei euro()
 };
 // ============================================================
 //  04.09.2026, ronde « formatage » — LES HEURES ÉCHAPPAIENT ENCORE AU

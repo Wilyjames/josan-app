@@ -94,9 +94,10 @@ describe("WP1 · le démarrage ne sonne que pour une session Dispo qui écrit «
     expect(ablaufBootErlaubt({ role: "dispo", drole: "verwaltung" }, { schreibrechte: { meldungen: ["master"] } })).toBe(false);
   });
 
+  // 23.12 (83d8378b484, C4-ABNAHME-3) : `!automatik` devant — tant que les réglages ne sont pas lus, aucun automate n'écrit.
   it("l'effet de démarrage d'App.jsx passe par cette garde (et App.jsx garde son nombre de lignes)", () => {
     const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
-    expect(APP).toMatch(/if\(ablaufGemeldetRef\.current\|\|!session\|\|!data\|\|!ablaufBootErlaubt\(session,data\.stammdaten\)\)return;/);
+    expect(APP).toMatch(/if\(!automatik\|\|ablaufGemeldetRef\.current\|\|!session\|\|!data\|\|!ablaufBootErlaubt\(session,data\.stammdaten\)\)return;/);
     expect(APP).toMatch(/ablaufGemeldetRef\.current=true;\s*\n\s*ablaufAmBootMelden\(data\.stammdaten\)/);
   });
 });

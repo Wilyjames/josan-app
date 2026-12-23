@@ -17,7 +17,7 @@ import { frage } from "../../lib/frage.js"; import { anmahnenFreigegeben } from 
 import { sGet } from "../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../lib/dokument/listenLeser.js";
 import { maByName } from "../../lib/lohn.js"; import { lnEinreicherName } from "./einreicher.js"; import { lnAbrechenbarMelden, lnAbrechenbarErledigt } from "./abrechenbarGlocke.js";   /* L3 v2 (3) : ln:abrechenbar_glocke_1130 (AUS) */   // NUIT 30.11 · L3 (C10) : la décision revient à l'émetteur du dépôt
 import { dateLabel, DAYS, dayDate, isoDay } from "../../lib/dates.js";
-import { tt, ttFor } from "../../i18n.js";
+import { tt, ttFor } from "../../i18n.js"; import { lnNachUrteil } from "./lnFrischNachUrteil.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { lnRepository } from "./repository.js";
@@ -231,7 +231,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
   const ergebnis = useMemo(() => {   // Z1 F5b Fähigkeit 9 (13.12) : rendu après le relais de la bande (fin du hook)
     const sakraId = (name) => { const m = maByName(ref.current.sd || { mitarbeiter: [] }, name); return m ? m.id : null; };
     const sakraSprache = (name) => { const m = maByName(ref.current.sd || { mitarbeiter: [] }, name); return (m && m.sprache) || "de"; };
-    const sync = (ln) => { if (ref.current.setLnState) ref.current.setLnState(ln); };
+    const sync = (ln) => { lnNachUrteil(ref.current.setLnState, ln, () => sGet("state:ln", null)); };   // AU-10.C8 : la carte d'aujourd'hui, jamais celle d'avant les sonneries
     const setHaken = (e, feld, on) => {
       const { updateWeek: uw, wi: w } = ref.current;
       if (uw) uw(w, (ww) => { ww.blocks[e.bi].days[e.d][feld] = on ? "X" : ""; });
@@ -246,7 +246,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     };
     // Attribution Rechnung au Kasten + haken RE sur les jours zählenden du bloc
     // (« le RE se coche sur le chantier ») — même écriture que FinanzenView/LNView v1.
-    const setRechnung = (e, nr, reOn) => { if (reOn) lnAbrechenbarErledigt([e.key, e.gedecktVon, ...(e.tage || []).map((d) => `${week.tag}|${e.bi}|${d}`)]);   // L3 v2 (3)
+    const setRechnung = (e, nr, reOn) => { if (reOn) lnAbrechenbarErledigt([e.key, e.gedecktVon, ...[0, 1, 2, 3, 4, 5, 6].map((d) => `${week.tag}|${e.bi}|${d}`)]);   // L3 v2 (3)
       const { updateWeek: uw, wi: w } = ref.current;
       if (!uw) return;
       uw(w, (ww) => {
@@ -895,7 +895,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // lisait donc « Sakra angeschrieben » tout court, impossible a rapprocher
     // de quoi que ce soit. On enregistre ce que le geste a REELLEMENT couvert.
     const anmahnen = async () => {
-      const offen = arbeitsliste(liste).filter((e) => e.needsLn);
+      const offen = arbeitsliste(liste).filter((e) => e.needsLn && e.lnStand !== "kommt" && e.lnStand !== "pruefen");   // S5 23.12 : seulement ce qui manque vraiment — ni une Schicht à venir, ni un Nachweis déjà reçu (lnZahlen1223.js)
       const { msgs: M, setMsgs: setM } = ref.current;
       const alle = [], orte = [], empf = [];
       for (const e of offen) {

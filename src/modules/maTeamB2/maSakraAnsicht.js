@@ -7,7 +7,10 @@
 import { kanalSichtFuerLeser, KANAL_ROLLEN } from "../ln/kanal.js";
 import { tagPille, uhrzeit } from "./maGruppeAnsicht.js";
 
-export const SAKRA_HINWEIS = "Sakra-Kanal: LN-Management schreibt hier allen Sakras.";
+// P106 (14.11., repris le 23.12.2026) : la même phrase que l'ancien écran (chat/maKanaele/kanaele.js) et que celui du LN — Sakras ET
+// BÜPs, et la direction écrit aussi. « Du bist Sakra … » est ajouté plus bas, avec la Baustelle.
+export const SAKRA_HINWEIS = "Sakra-Kanal: der gemeinsame Kanal des LN-Managements mit allen, die einen Leistungsnachweis tragen — Sakras und BÜPs. "
+  + "Geschäftsführung, Administrator und Teamleitung sind Mitglieder und schreiben hier ebenfalls.";
 
 /** Le libellé du rôle de l'auteur ; « Sakra » pour un Sakra, rien si inconnu. */
 export const rolleLabel = (r) => (r === "sakra" ? "Sakra" : ((KANAL_ROLLEN.find((x) => x.drole === r) || {}).label || ""));

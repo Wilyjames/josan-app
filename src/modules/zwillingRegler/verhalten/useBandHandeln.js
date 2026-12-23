@@ -5,13 +5,14 @@
 //  la seule main (eineHandLesen) n'est lue que pour un fait qui a une écriture et un inverse ; puis l'action part une fois,
 //  au Verlauf, avec « Rückgängig ». Übung / démo / harnais : jamais.
 // ============================================================
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js";
 import { bandKontextAbonnieren, bandKontextStand } from "./bandKontext.js";
 import { schalterAn } from "../../../data/backendFlag.js";
 import { DEMO, istGlobalDemo } from "../../../lib/storage.js";
 import { harnischOhneNetz, demoWeltOhneNetz } from "../../../lib/demoWeltNetz.js";
 import { eineHandLesen } from "../../../lib/ketten/eineHand.js";
 import { logEreignis, verlaufListeGezielt } from "../../../lib/verlauf.js";
+import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { BAND_HANDELN_SCHALTER, BAND_HANDELN_VERLAUF, BAND_HANDLUNGEN, bandHandelnPruefen, bandHandelnAusfuehren } from "./bandHandeln.js";
 
 export function bandHandelnAn() {
@@ -35,7 +36,7 @@ async function verlaufHat(schluessel) {
  * Pas d'écriture du module pour ce fait, domaine interdit, Übung, clé éteinte : null SANS aucun appel (ni seule main, ni Verlauf).
  */
 export async function bandHandelnLauf({ an = bandHandelnAn(), bandAn = false, uebung = bandHandelnUebung(), view = "", schutz = null,
-  fakt = null, profil = "", handlungen = BAND_HANDLUNGEN, lesen = eineHandLesen, verlauf = logEreignis, hat = verlaufHat, ctx = {} } = {}) {
+  fakt = null, profil = "", handlungen = BAND_HANDLUNGEN, lesen = eineHandLesen, verlauf = logEreignis, hat = verlaufHat, person = () => (verlaufAkteur() || {}).name || "", ctx = {} } = {}) {
   if (!an || !bandAn || !fakt) return null;
   const basis = { an, bandAn, uebung, view, schutz, fakt, handlungen };
   const vorab = bandHandelnPruefen({ ...basis, hand: { an: true, kette: {} } });
@@ -44,13 +45,13 @@ export async function bandHandelnLauf({ an = bandHandelnAn(), bandAn = false, ue
   try { hand = await lesen(); } catch { hand = null; }
   const p = bandHandelnPruefen({ ...basis, hand });
   if (!p.darf) return null;
-  const r = await bandHandelnAusfuehren(p, { view, fakt, verlauf, verlaufHat: hat, rolle: profil, ctx });
+  const r = await bandHandelnAusfuehren(p, { view, fakt, verlauf, verlaufHat: hat, person, rolle: profil, ctx });
   return r.lief ? { text: (p.handlung && p.handlung.text) || fakt.text || "", grenze: (p.handlung && p.handlung.grenze) || "", rueckgaengig: r.rueckgaengig, pruefung: p, schluessel: r.schluessel } : null;
 }
 
 /** → null | { text, rueckgaengig } (seulement quand une action est partie seule sur cet écran). AUS : null, aucun effet. */
 export function useBandHandeln({ bandAn = false, view = "", schutz = null, fakt = null, profil = "" } = {}) {
-  const an = bandHandelnAn();
+  const automatik = useAutomatikDarf(); const an = bandHandelnAn() && automatik;
   const [erg, setErg] = useState(null);
   const id = fakt && fakt.id;
   const kontext = useSyncExternalStore(bandKontextAbonnieren, bandKontextStand, bandKontextStand);   // l'écran du module inscrit ses entrées : on rejuge

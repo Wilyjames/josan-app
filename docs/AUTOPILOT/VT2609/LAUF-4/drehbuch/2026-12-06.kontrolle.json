@@ -12,9 +12,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1135)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1139)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1135",
+   "torOrt": "src/modules/dokumentation/repository.js:1139",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -87,7 +87,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -95,7 +95,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1148",
+     "zeile": "src/modules/dokumentation/repository.js:1152",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -105,7 +105,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1232",
+     "zeile": "src/modules/dokumentation/repository.js:1236",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer archivieren avec le même contenu rend neu:false et la pièce déjà numérotée ; le fichier déjà déposé n'est pas redéposé",
@@ -115,7 +115,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1231",
+     "zeile": "src/modules/dokumentation/repository.js:1235",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_archiviert",
@@ -170,9 +170,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1135)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1139)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1135",
+   "torOrt": "src/modules/dokumentation/repository.js:1139",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -220,7 +220,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -266,9 +266,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1135)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1139)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1135",
+   "torOrt": "src/modules/dokumentation/repository.js:1139",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -324,7 +324,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1225",
+     "zeile": "src/modules/dokumentation/repository.js:1229",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -364,9 +364,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1475)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1479)",
    "tor": "dokumentationRepository.archivMitBelegen",
-   "torOrt": "src/modules/dokumentation/repository.js:1475",
+   "torOrt": "src/modules/dokumentation/repository.js:1479",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -423,7 +423,7 @@
      "porte": "dokumentationRepository.archivMitBelegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -431,7 +431,7 @@
      "porte": "dokumentationRepository.archivMitBelegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1512",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_mit_belegen",
@@ -514,9 +514,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1475)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1479)",
    "tor": "dokumentationRepository.archivMitBelegen",
-   "torOrt": "src/modules/dokumentation/repository.js:1475",
+   "torOrt": "src/modules/dokumentation/repository.js:1479",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -557,7 +557,7 @@
      "porte": "dokumentationRepository.archivMitBelegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -603,9 +603,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1475)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1479)",
    "tor": "dokumentationRepository.archivMitBelegen",
-   "torOrt": "src/modules/dokumentation/repository.js:1475",
+   "torOrt": "src/modules/dokumentation/repository.js:1479",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -678,9 +678,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1286)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1290)",
    "tor": "dokumentationRepository.erstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:1286",
+   "torOrt": "src/modules/dokumentation/repository.js:1290",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
@@ -725,7 +725,7 @@
      "porte": "dokumentationRepository.erstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -733,7 +733,7 @@
      "porte": "dokumentationRepository.erstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1324",
+     "zeile": "src/modules/dokumentation/repository.js:1328",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_erstellt",
@@ -806,9 +806,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1286)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1290)",
    "tor": "dokumentationRepository.erstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:1286",
+   "torOrt": "src/modules/dokumentation/repository.js:1290",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
@@ -838,7 +838,7 @@
      "porte": "dokumentationRepository.erstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur die eigene Abteilung — {rolle} dokumentiert nicht {abteilung}",
@@ -882,9 +882,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1286)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1290)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1286",
+   "torOrt": "src/modules/dokumentation/repository.js:1290",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
@@ -947,9 +947,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1249)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1253)",
    "tor": "dokumentationRepository.monatArchivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1249",
+   "torOrt": "src/modules/dokumentation/repository.js:1253",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Inhaber",
@@ -992,7 +992,7 @@
      "porte": "dokumentationRepository.monatArchivieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1000,7 +1000,7 @@
      "porte": "dokumentationRepository.monatArchivieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1276",
+     "zeile": "src/modules/dokumentation/repository.js:1280",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_monat_archiviert",
@@ -1084,9 +1084,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1249)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1253)",
    "tor": "dokumentationRepository.monatArchivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1249",
+   "torOrt": "src/modules/dokumentation/repository.js:1253",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Inhaber",
@@ -1113,7 +1113,7 @@
      "porte": "dokumentationRepository.monatArchivieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -1159,9 +1159,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1249)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1253)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1249",
+   "torOrt": "src/modules/dokumentation/repository.js:1253",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Inhaber",
@@ -1221,9 +1221,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1526)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1530)",
    "tor": "dokumentationRepository.postfachArchiv",
-   "torOrt": "src/modules/dokumentation/repository.js:1526",
+   "torOrt": "src/modules/dokumentation/repository.js:1530",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -1277,7 +1277,7 @@
      "porte": "dokumentationRepository.postfachArchiv",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1285,7 +1285,7 @@
      "porte": "dokumentationRepository.postfachArchiv",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1573",
+     "zeile": "src/modules/dokumentation/repository.js:1577",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "postfach_heruntergeladen",
@@ -1368,9 +1368,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1526)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1530)",
    "tor": "dokumentationRepository.postfachArchiv",
-   "torOrt": "src/modules/dokumentation/repository.js:1526",
+   "torOrt": "src/modules/dokumentation/repository.js:1530",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -1408,7 +1408,7 @@
      "porte": "dokumentationRepository.postfachArchiv",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -1454,9 +1454,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1526)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1530)",
    "tor": "dokumentationRepository.postfachArchiv",
-   "torOrt": "src/modules/dokumentation/repository.js:1526",
+   "torOrt": "src/modules/dokumentation/repository.js:1530",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -1526,9 +1526,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:960)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:964)",
    "tor": "dokumentationRepository.regelnSpeichern",
-   "torOrt": "src/modules/dokumentation/repository.js:960",
+   "torOrt": "src/modules/dokumentation/repository.js:964",
    "eingabe": {
     "schwellen": {
      "lnTage": 10
@@ -1590,7 +1590,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1598,7 +1598,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:976",
+     "zeile": "src/modules/dokumentation/repository.js:980",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1608,7 +1608,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:976",
+     "zeile": "src/modules/dokumentation/repository.js:980",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer regelnSpeichern avec les mêmes valeurs écrit le même objet schwellen (aucune accumulation, la clé entière est remplacée) ; reposer une valeur vide («») supprime ce seuil et revient au standard (schwellen())",
@@ -1618,7 +1618,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:981",
+     "zeile": "src/modules/dokumentation/repository.js:985",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_regeln_geaendert",
@@ -1673,9 +1673,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:960)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:964)",
    "tor": "dokumentationRepository.regelnSpeichern",
-   "torOrt": "src/modules/dokumentation/repository.js:960",
+   "torOrt": "src/modules/dokumentation/repository.js:964",
    "eingabe": {
     "schwellen": {
      "lnTage": 10
@@ -1712,7 +1712,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur Geschäftsführung und Administrator dürfen die Schwellen regeln",
@@ -1756,9 +1756,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:960)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:964)",
    "tor": "dokumentationRepository.regelnSpeichern",
-   "torOrt": "src/modules/dokumentation/repository.js:960",
+   "torOrt": "src/modules/dokumentation/repository.js:964",
    "eingabe": {
     "schwellen": {
      "lnTage": 14
@@ -1808,7 +1808,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:978",
+     "zeile": "src/modules/dokumentation/repository.js:982",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.",
@@ -1850,9 +1850,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1353)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1357)",
    "tor": "dokumentationRepository.senden",
-   "torOrt": "src/modules/dokumentation/repository.js:1353",
+   "torOrt": "src/modules/dokumentation/repository.js:1357",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -1918,7 +1918,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1926,7 +1926,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1387",
+     "zeile": "src/modules/dokumentation/repository.js:1391",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1936,7 +1936,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1385",
+     "zeile": "src/modules/dokumentation/repository.js:1389",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer senden avec le même clientRequestId trouve la cloche glockeId déjà posée chez ce destinataire pour cette pièce et rend l'envoi déjà fait (schon:true), sans nouveau fichier déposé",
@@ -1946,7 +1946,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1453",
+     "zeile": "src/modules/dokumentation/repository.js:1457",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_gesendet",
@@ -1956,7 +1956,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1382",
+     "zeile": "src/modules/dokumentation/repository.js:1386",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2003,9 +2003,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1353)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1357)",
    "tor": "dokumentationRepository.senden",
-   "torOrt": "src/modules/dokumentation/repository.js:1353",
+   "torOrt": "src/modules/dokumentation/repository.js:1357",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -2046,7 +2046,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur die eigene Abteilung — {rolle} dokumentiert nicht {abteilung}",
@@ -2090,9 +2090,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1353)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1357)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1353",
+   "torOrt": "src/modules/dokumentation/repository.js:1357",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -2519,9 +2519,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:145)",
    "tor": "qmFreigabeRepository.freigabeErteilen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:143",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:145",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
@@ -2587,7 +2587,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:211",
+     "zeile": "src/modules/projekte/qmFreigabe.js:213",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2595,7 +2595,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:152",
+     "zeile": "src/modules/projekte/qmFreigabe.js:154",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2605,7 +2605,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:154",
+     "zeile": "src/modules/projekte/qmFreigabe.js:156",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la libération de la même version rejouée n'écrit rien : la porte relit la libération posée et rend « unveraendert » avec elle (ni seconde ligne, ni seconde cloche)",
@@ -2615,7 +2615,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:155",
+     "zeile": "src/modules/projekte/qmFreigabe.js:157",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "qm_freigabe_erteilt",
@@ -2625,7 +2625,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:162",
+     "zeile": "src/modules/projekte/qmFreigabe.js:164",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2664,7 +2664,7 @@
     "anker": [
      "kontrolle.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:387 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:389 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    }
   },
   {
@@ -2676,9 +2676,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:145)",
    "tor": "qmFreigabeRepository.freigabeErteilen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:143",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:145",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
@@ -2713,7 +2713,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:211",
+     "zeile": "src/modules/projekte/qmFreigabe.js:213",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben",
@@ -2738,7 +2738,7 @@
     "anker": [
      "kontrolle.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:387 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:389 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
@@ -2760,9 +2760,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:145)",
    "tor": "qmFreigabeRepository.freigabeErteilen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:143",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:145",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
@@ -2779,7 +2779,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:qm_freigaben",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/qmFreigabe.js:154"
+      "clefQuelle": "src/modules/projekte/qmFreigabe.js:156"
      },
      {
       "was": "état final",
@@ -2809,14 +2809,14 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:154",
+     "zeile": "src/modules/projekte/qmFreigabe.js:156",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:qm_freigaben",
-      "clefQuelle": "src/modules/projekte/qmFreigabe.js:154"
+      "clefQuelle": "src/modules/projekte/qmFreigabe.js:156"
      },
      "endzustand": "la porte relit les libérations après la collision, y trouve celle du premier onglet et rend « unveraendert » : une seule libération (celle du QM), une seule ligne, un seul jeu de cloches"
     }
@@ -2837,7 +2837,7 @@
     "anker": [
      "kontrolle.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:387 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:389 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
@@ -3235,9 +3235,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1135)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1139)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1135",
+   "torOrt": "src/modules/dokumentation/repository.js:1139",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -3285,7 +3285,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3327,9 +3327,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1475)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1479)",
    "tor": "dokumentationRepository.archivMitBelegen",
-   "torOrt": "src/modules/dokumentation/repository.js:1475",
+   "torOrt": "src/modules/dokumentation/repository.js:1479",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -3370,7 +3370,7 @@
      "porte": "dokumentationRepository.archivMitBelegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3412,9 +3412,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1286)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1290)",
    "tor": "dokumentationRepository.erstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:1286",
+   "torOrt": "src/modules/dokumentation/repository.js:1290",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
@@ -3444,7 +3444,7 @@
      "porte": "dokumentationRepository.erstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3486,9 +3486,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1249)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1253)",
    "tor": "dokumentationRepository.monatArchivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1249",
+   "torOrt": "src/modules/dokumentation/repository.js:1253",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Einsatzleitung",
@@ -3515,7 +3515,7 @@
      "porte": "dokumentationRepository.monatArchivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3557,9 +3557,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1526)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1530)",
    "tor": "dokumentationRepository.postfachArchiv",
-   "torOrt": "src/modules/dokumentation/repository.js:1526",
+   "torOrt": "src/modules/dokumentation/repository.js:1530",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -3597,7 +3597,7 @@
      "porte": "dokumentationRepository.postfachArchiv",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3639,9 +3639,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:960)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:964)",
    "tor": "dokumentationRepository.regelnSpeichern",
-   "torOrt": "src/modules/dokumentation/repository.js:960",
+   "torOrt": "src/modules/dokumentation/repository.js:964",
    "eingabe": {
     "schwellen": {
      "lnTage": 10
@@ -3678,7 +3678,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3720,9 +3720,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1353)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1357)",
    "tor": "dokumentationRepository.senden",
-   "torOrt": "src/modules/dokumentation/repository.js:1353",
+   "torOrt": "src/modules/dokumentation/repository.js:1357",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -3763,7 +3763,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1612",
+     "zeile": "src/modules/dokumentation/repository.js:1616",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -4460,9 +4460,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:145)",
    "tor": "qmFreigabeRepository.freigabeErteilen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:143",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:145",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
@@ -4497,7 +4497,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:211",
+     "zeile": "src/modules/projekte/qmFreigabe.js:213",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben",
@@ -4522,7 +4522,7 @@
     "anker": [
      "kontrolle.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:387 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:389 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|qm_freigabe|qm#kontrolle"
@@ -4542,9 +4542,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:176)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:176",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
@@ -4579,7 +4579,7 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:211",
+     "zeile": "src/modules/projekte/qmFreigabe.js:213",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben",
@@ -4604,7 +4604,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:393 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:395 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|qm_freigabe|qm#kontrolle"
@@ -4678,9 +4678,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1135)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1139)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1135",
+   "torOrt": "src/modules/dokumentation/repository.js:1139",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -4760,9 +4760,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1475)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1479)",
    "tor": "dokumentationRepository.archivMitBelegen",
-   "torOrt": "src/modules/dokumentation/repository.js:1475",
+   "torOrt": "src/modules/dokumentation/repository.js:1479",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -4835,9 +4835,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1286)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1290)",
    "tor": "dokumentationRepository.erstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:1286",
+   "torOrt": "src/modules/dokumentation/repository.js:1290",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "monat",
@@ -4898,9 +4898,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1249)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1253)",
    "tor": "dokumentationRepository.monatArchivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1249",
+   "torOrt": "src/modules/dokumentation/repository.js:1253",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Inhaber",
@@ -4959,9 +4959,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1526)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1530)",
    "tor": "dokumentationRepository.postfachArchiv",
-   "torOrt": "src/modules/dokumentation/repository.js:1526",
+   "torOrt": "src/modules/dokumentation/repository.js:1530",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -5031,9 +5031,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:960)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:964)",
    "tor": "dokumentationRepository.regelnSpeichern",
-   "torOrt": "src/modules/dokumentation/repository.js:960",
+   "torOrt": "src/modules/dokumentation/repository.js:964",
    "eingabe": {
     "schwellen": {
      "lnTage": 10
@@ -5102,9 +5102,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1353)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1357)",
    "tor": "dokumentationRepository.senden",
-   "torOrt": "src/modules/dokumentation/repository.js:1353",
+   "torOrt": "src/modules/dokumentation/repository.js:1357",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -5254,9 +5254,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:145)",
    "tor": "qmFreigabeRepository.freigabeErteilen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:143",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:145",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
@@ -5311,7 +5311,7 @@
     "anker": [
      "kontrolle.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:387 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:389 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
@@ -5401,9 +5401,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:176)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:176",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
@@ -5458,7 +5458,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:393 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:395 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    }
   },
   {
@@ -5627,9 +5627,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:176)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:176",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "",
@@ -5646,7 +5646,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht: warum wird die QM-Freigabe zurückgezogen?",
-    "quelle": "src/modules/projekte/qmFreigabe.js:175"
+    "quelle": "src/modules/projekte/qmFreigabe.js:177"
    },
    "lesen": [
     {
@@ -5664,11 +5664,11 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:175",
+     "zeile": "src/modules/projekte/qmFreigabe.js:177",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht: warum wird die QM-Freigabe zurückgezogen?",
-     "quelle": "src/modules/projekte/qmFreigabe.js:175"
+     "quelle": "src/modules/projekte/qmFreigabe.js:177"
     }
    ],
    "deckt": [
@@ -5687,7 +5687,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:393 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:395 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    }
   },
   {
@@ -5699,9 +5699,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:176)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:176",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
@@ -5767,7 +5767,7 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:211",
+     "zeile": "src/modules/projekte/qmFreigabe.js:213",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5775,7 +5775,7 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:186",
+     "zeile": "src/modules/projekte/qmFreigabe.js:188",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -5795,7 +5795,7 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:190",
+     "zeile": "src/modules/projekte/qmFreigabe.js:192",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "qm_freigabe_zurueckgezogen",
@@ -5805,7 +5805,7 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:198",
+     "zeile": "src/modules/projekte/qmFreigabe.js:200",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -5854,7 +5854,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:393 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:395 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle",
@@ -5875,9 +5875,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:176)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:176",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
@@ -5912,7 +5912,7 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:211",
+     "zeile": "src/modules/projekte/qmFreigabe.js:213",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben",
@@ -5937,7 +5937,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:393 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:395 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle"
@@ -5959,9 +5959,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:176)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:176",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "second onglet, même retrait",
@@ -5978,7 +5978,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:qm_freigaben",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/qmFreigabe.js:189"
+      "clefQuelle": "src/modules/projekte/qmFreigabe.js:191"
      },
      {
       "was": "état final",
@@ -6008,14 +6008,14 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:189",
+     "zeile": "src/modules/projekte/qmFreigabe.js:191",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:qm_freigaben",
-      "clefQuelle": "src/modules/projekte/qmFreigabe.js:189"
+      "clefQuelle": "src/modules/projekte/qmFreigabe.js:191"
      },
      "endzustand": "la porte relit les libérations après la collision, n'y trouve plus rien et rend « unveraendert » : la libération est retirée une seule fois, avec le motif du premier onglet"
     }
@@ -6036,7 +6036,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:393 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:395 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle"
@@ -6051,9 +6051,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1135)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1139)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1135",
+   "torOrt": "src/modules/dokumentation/repository.js:1139",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -6138,9 +6138,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1286)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1290)",
    "tor": "dokumentationRepository.erstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:1286",
+   "torOrt": "src/modules/dokumentation/repository.js:1290",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
@@ -6207,9 +6207,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:960)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:964)",
    "tor": "dokumentationRepository.regelnSpeichern",
-   "torOrt": "src/modules/dokumentation/repository.js:960",
+   "torOrt": "src/modules/dokumentation/repository.js:964",
    "eingabe": {
     "schwellen": {
      "lnTage": 10
@@ -6283,9 +6283,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1353)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1357)",
    "tor": "dokumentationRepository.senden",
-   "torOrt": "src/modules/dokumentation/repository.js:1353",
+   "torOrt": "src/modules/dokumentation/repository.js:1357",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {

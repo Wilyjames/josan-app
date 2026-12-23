@@ -24,6 +24,13 @@ describe('planspielFassung · direkt · gesten', () => {
     expect(ziel(Z, 0, 0)).toEqual(['/plan/kw10-2026/kasten-3', 'Wochenplan', 1]); expect(ziel(Z, 0, 1)).toEqual(['/ln/kw10-2026', 'Leistungsnachweise', 1, [MO, 3, 1]]); expect(ziel(Z, 0, 2)[2]).toBe(0)
     expect(stelle({ id: 'schicht:3-1' }, MO)).toEqual({ montag: MO, bi: 3, d: 1 }); expect(stelle({ id: 'schicht:2026-02-23:3-1' }, MO).montag).toBe('2026-02-23')
   })
+  it('ein Bildschirm, den das Profil nicht im Menü hat, ist als geschlossen gekennzeichnet ; die Leitung hat alle', async () => {
+    const id = `schicht:${MO}:3-1`, D = { montag: MO, DINGE: [[{ o: { id, art: 'schicht', gesten: [g('Schicht besetzen', zu('plan', { montag: MO })), g('Leistungsnachweis anfordern', zu('ln', { montag: MO })), g('Tankbeleg prüfen', zu('fuel'))] }, h: 'wochenplan' }]], D1: { o: [{ h: ['Schicht besetzen', 'Leistungsnachweis anfordern', 'Tankbeleg prüfen'] }] } }
+    const Z = gestenForm({ ...D, offen: (v) => v === 'plan' }); expect(ziel(Z, 0, 0)).toHaveLength(3); expect(ziel(Z, 0, 1)).toEqual(['/ln/kw10-2026', 'Leistungsnachweise', 1, [MO, 3, 1], 1]); expect(ziel(Z, 0, 2)).toEqual(['/fuel/kw10-2026', 'Kraftstoff', 0, 0, 1])
+    const zuBei = async (profil) => new Set((await teil.rechne({ ...D, profil })).Z_gesten.z.filter((q) => q[4]).map((q) => adresseLesen(q[0]).view))
+    for (const p of ['chefin', 'master']) expect([...(await zuBei(p))]).toEqual([])
+    const el = await zuBei('einsatzleiter'), qm = await zuBei('qm'); expect(el.has('ln') && el.has('finanzen')).toBe(true); expect(el.has('plan') || el.has('mein_zwilling')).toBe(false); expect(qm.has('tagesbericht_stand')).toBe(false); expect(qm.has('tagesberichte_team')).toBe(true)
+  })
   it('an den Tagesbericht erinnert man im Stand der Tagesberichte, nicht in „Berichte“, auch wenn das Modell dorthin zeigt', () => {
     const Z = form({ id: 'x', art: 'person', gesten: [g('An den Tagesbericht erinnern', zu('berichte')), g('Tagesberichte ansehen', zu('berichte')), g('Personalakte ansehen', zu('bestaetigungen'))] })
     expect([0, 1, 2].map((j) => ziel(Z, 0, j).slice(0, 2))).toEqual([['/tagesbericht_stand', 'Tagesbericht · Stand'], ['/tagesberichte_team', 'Tagesberichte Team'], ['/bestaetigungen', 'Bestätigungen']])

@@ -62,6 +62,7 @@ export default function ZieleDesTages({ drole = "", welt = null, bericht = null,
             <li key={a.id} className="tb-auftrag-karte tb-auftrag-karte--vertretung" data-aktion={a.id}>
               <p className="tb-auftrag-titel">{`${i + 1}. `}{tt(a.text)}</p>
               <p className="tb-auftrag-meta">
+                {a.ort ? <span>{a.ort}</span> : null}
                 {faelleText(a.anzahl) ? <span>{faelleText(a.anzahl)}</span> : null}
                 {stundenText(a.stunden, a.geschaetzt) ? <span>{stundenText(a.stunden, a.geschaetzt)}</span> : null}
               </p>
@@ -76,7 +77,7 @@ export default function ZieleDesTages({ drole = "", welt = null, bericht = null,
           ))}
         </ul>
       ) : null}
-      {z.aktionen.length && !z.uebernehmbar ? <p className="tb-hinweis">{tt(z.themaId ? "Für einen künftigen Tag wird nichts in Geplant übernommen." : "Heute ist dir keine Aufgabe zugeordnet — die Schritte stehen hier nur zur Ansicht.")}</p> : null}
+      {z.aktionen.length && !z.uebernehmbar ? <p className="tb-hinweis">{tt(z.themaId ? "Für einen künftigen Tag wird nichts in Geplant übernommen." : "In deinem Tagesbericht gibt es heute kein Aufgabenfeld — die Schritte lassen sich deshalb nicht dorthin übernehmen.")}</p> : null}
     </section>
   );
 }

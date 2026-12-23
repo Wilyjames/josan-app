@@ -9,14 +9,15 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { darfSchreiben } from "../../../lib/roles.js";
-import { getFile, downloadDataUrl } from "../../../lib/files.js";
-import { ukProblemeListe, unterkunftProblemErledigen, unterkunftProblemUebernehmen, UK_PROBLEM_QK } from "../repository.js"; import { LeereListeOderFehler, leereListeAn } from "../../gemeinsam/LeereListeOderFehler.jsx";   // T44 I4
+import { getFile, downloadDataUrl } from "../../../lib/files.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";
+import { ukProblemeListe, unterkunftProblemErledigen, unterkunftProblemUebernehmen, UK_PROBLEM_QK, UK_PROBLEM_KEY } from "../repository.js"; import { LeereListeOderFehler, leereListeAn } from "../../gemeinsam/LeereListeOderFehler.jsx";   // T44 I4
 
 const tagDe = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
 
 export default function UkProbleme({ toast, akteur, drole = "verwaltung", schreibRechte = null, probleme: vorgegeben = null }) {
   const q = useQuery({ queryKey: UK_PROBLEM_QK, queryFn: () => ukProblemeListe(), enabled: !vorgegeben });
   const probleme = vorgegeben || (q.isSuccess && Array.isArray(q.data) ? q.data : []);
+  const lf = useLeseFehler(UK_PROBLEM_KEY), ungelesen = !vorgegeben && !probleme.length && (!q.isSuccess || !!lf);   // A4 23.12 : « 0 offen » au-dessus de « konnte nicht geladen werden »
   const [alleZeigen, setAlleZeigen] = useState(false);
   const darf = darfSchreiben("unterkunft", drole, schreibRechte);
   const offen = probleme.filter((p) => p && p.status !== "erledigt");   // T03 : offen ET in Bearbeitung restent à traiter
@@ -50,7 +51,7 @@ export default function UkProbleme({ toast, akteur, drole = "verwaltung", schrei
   return (
     <section className="sec" data-anker="unterkunft.gemeldete-probleme">
       <div className="sec-h"><span className="sec-n">⚠</span>
-        <span className="sec-t">{tt("GEMELDETE PROBLEME")} ({offen.length} {tt("offen")})</span></div>
+        <span className="sec-t">{tt("GEMELDETE PROBLEME")} ({ungelesen ? tt("nicht gelesen") : `${offen.length} ${tt("offen")}`})</span></div>
       <div className="sec-b">
         {q.isError && !vorgegeben && !leereListeAn() && <div className="hint" role="alert">{tt("Die gemeldeten Probleme konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")}</div>}
         <div className="hint">{tt("Jede Meldung bleibt offen, bis jemand antwortet: Übernehmen (in Bearbeitung), dann Erledigt mit Antwort. Jeder Schritt geht an den Mitarbeiter und in den Verlauf.")}</div>
@@ -63,7 +64,7 @@ export default function UkProbleme({ toast, akteur, drole = "verwaltung", schrei
             {darf && p.status === "offen" && <button className="linkbtn no-print" data-anker="unterkunft.problem-uebernehmen" data-id={p.id} onClick={() => uebernehmen(p)}>▶ {tt("Übernehmen")}</button>}
             {darf && <button className="linkbtn no-print" data-anker="unterkunft.problem-erledigen" data-id={p.id} onClick={() => erledigen(p)}>✓ {tt("Erledigt")}</button>}
           </div>))}
-        {!offen.length && <LeereListeOderFehler fehler={q.isError && !vorgegeben} onErneut={() => q.refetch()}><div className="empty"><span className="empty-ic" aria-hidden="true">✓</span>{tt("Kein offenes Problem.")}</div></LeereListeOderFehler>}   {/* T44 I4 : AN + lecture tombée → « Erneut laden », jamais « Kein offenes Problem. » */}
+        {!offen.length && <LeereListeOderFehler quelle={vorgegeben ? null : UK_PROBLEM_KEY} fehler={q.isError && !vorgegeben} onErneut={() => q.refetch()}><div className="empty"><span className="empty-ic" aria-hidden="true">✓</span>{tt("Kein offenes Problem.")}</div></LeereListeOderFehler>}   {/* T44 I4 : AN + lecture tombée → « Erneut laden », jamais « Kein offenes Problem. » */}
         {erledigt.length > 0 && <>
           <div className="ln-panel-t" style={{ marginTop: 12 }}>{tt("Erledigt")} ({erledigt.length})</div>
           {(alleZeigen ? erledigt : erledigt.slice(0, 8)).map((p) => (

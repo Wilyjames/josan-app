@@ -16,7 +16,7 @@ import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
 import { einstufungRepository } from "../netzVorschlaege.js";
 import { steuerungFehler, SCHUTZ_TEXT } from "../netzSteuerung.js";
-import { umbrechbar, schutzListeTitel } from "./NetzSchutzListe.jsx";
+import { umbrechbar, schutzListeTitel } from "./NetzSchutzListe.jsx"; import { tiefZu } from "../../../lib/planspielRecht1223.js";
 
 /** Les catégories, dans l'ordre du serveur (la plus stricte d'abord), « frei » en dernier. */
 export const EINSTUFUNG_KATEGORIEN = Object.freeze([
@@ -99,7 +99,7 @@ export default function NetzSchutzEinstufung({ modelle = [], repo = einstufungRe
       </div>
       {offen ? (
         <div id={id}>
-          <p className="tb-hinweis">{tt(EINSTUFUNG_TEXT.hinweis)}</p>
+          <p className="tb-hinweis">{tt(tiefZu() || EINSTUFUNG_TEXT.hinweis)}</p>
           <div aria-live="polite" aria-atomic="true">{fehler ? <p className="tb-fehler">{fehler}</p> : null}</div>
           {fehler ? <button type="button" className="tb-knopf" onClick={() => { setFehler(null); laden(); }}>{tt("Erneut laden")}</button> : null}
           {!daten && !fehler ? <p className="tb-hinweis">{tt("Liste wird geladen …")}</p> : null}
@@ -118,7 +118,7 @@ export default function NetzSchutzEinstufung({ modelle = [], repo = einstufungRe
                   {!istFrei && z.vorher ? ` · ${tt(EINSTUFUNG_TEXT.veraltet)} (${tt(kategorieText(z.vorher))})` : ""}
                   {z.schutz_jetzt ? ` · ${tt(EINSTUFUNG_TEXT.schutz_jetzt)}: ${tt(SCHUTZ_TEXT[z.schutz_jetzt] || z.schutz_jetzt)}` : ""}
                 </div>
-                {e.text ? <p className="tb-hinweis">{e.text}</p> : (
+                {e.text ? <p className="tb-hinweis">{e.text}</p> : tiefZu() ? null : (
                   <>
                     <label className="tb-feld">
                       <span className="tb-feld-label">{tt("Kategorie")}</span>{/* M9 (02.12) css-feinschliff P4 : libellé de champ, secondaire (hier : span nu, 14 px) */}

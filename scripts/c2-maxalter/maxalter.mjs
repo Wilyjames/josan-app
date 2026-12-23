@@ -22,6 +22,8 @@ export const ZIEL = "docs/v2-1216/quellen/maxalter.gen.json";
 
 const MIN = 1, STD = 60 * MIN, TAG = 24 * STD;
 
+// 23.12 : la carte temps réel est GÉNÉRÉE, ses lignes bougent à chaque clé ajoutée ; sa ligne se cherche, l'ancre exacte reste exigée plus bas.
+const karteOrt = (muss) => `src/lib/echtzeitKarte.js:${readFileSync(new URL("../../src/lib/echtzeitKarte.js", import.meta.url), "utf8").split("\n").findIndex((l) => l.includes(muss + ":")) + 1}`;
 // Les preuves : chaque fichier:ligne doit contenir `muss` (vérifié à chaque génération et à chaque --check).
 export const BELEGE = Object.freeze({
   regelkreis: { ort: "src/modules/zwillingRegler/conceptReste/frische.js:22", muss: "REGELKREIS_FRISCH_MIN = 30", sagt: "la file se relit toutes les minutes ; au-delà de 30 Min. l'Ist n'est plus sûr" },
@@ -32,14 +34,14 @@ export const BELEGE = Object.freeze({
   konzept7: { ort: "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:933", muss: "| 7 jours |", sagt: "concept 13.1 : planning complet, repos, hébergement, stock, effectifs" },
   konzeptAkt: { ort: "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:937", muss: "Les actes réels retrouvent obligatoirement l’état présent", sagt: "concept 13.1 : un acte réel relit l'état présent avant d'agir" },
   konzeptVeraltet: { ort: "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:954", muss: "| Périmée |", sagt: "concept 13.3 : périmée → invalider les décisions dont elle est une condition ferme" },
-  echtAntraege: { ort: "src/lib/echtzeitKarte.js:155", muss: '"state:antraege"', sagt: "Abwesenheiten : relu en temps réel quand la clé change" },
-  echtVerf: { ort: "src/lib/echtzeitKarte.js:267", muss: '"state:verf"', sagt: "Verfügbarkeit : relu en temps réel" },
-  echtWoche: { ort: "src/lib/echtzeitKarte.js:288", muss: '"plan:week:"', sagt: "Wochenplan : relu en temps réel" },
-  echtFuhrpark: { ort: "src/lib/echtzeitKarte.js:202", muss: '"state:fuhrpark"', sagt: "Fuhrpark : relu en temps réel" },
+  echtAntraege: { ort: karteOrt('"state:antraege"'), muss: '"state:antraege"', sagt: "Abwesenheiten : relu en temps réel quand la clé change" },
+  echtVerf: { ort: karteOrt('"state:verf"'), muss: '"state:verf"', sagt: "Verfügbarkeit : relu en temps réel" },
+  echtWoche: { ort: karteOrt('"plan:week:"'), muss: '"plan:week:"', sagt: "Wochenplan : relu en temps réel" },
+  echtFuhrpark: { ort: karteOrt('"state:fuhrpark"'), muss: '"state:fuhrpark"', sagt: "Fuhrpark : relu en temps réel" },
   fsWarnung: { ort: "src/lib/zwilling/drahtT15.js:37", muss: "nächsten 30 Tagen ab", sagt: "Führerschein : alerte 30 jours avant l'échéance" },
   vertretungNichtGelesen: { ort: "src/modules/v2/anschluss/zusatz.js:11", muss: "Vertretungsplan (Büro) : non lu", sagt: "le Vertretungsplan n'est pas lu par la V2 (sa source passe par la paie)" },
   schulungRelais: { ort: "src/modules/v2/anschluss/quellen.js:17", muss: "Daten noch nicht im Relais", sagt: "Schulungen : données pas encore dans le relais" },
-  zeitStempel: { ort: "src/modules/v2/anschluss/appStand.js:26", muss: "alt[k] !== neu[k]", sagt: "l'heure de lecture n'avance que si la RÉFÉRENCE change" },
+  zeitStempel: { ort: "src/modules/v2/anschluss/appStand.js:27", muss: "alt[k] !== neu[k]", sagt: "l'heure de lecture n'avance que si la RÉFÉRENCE change" },
   neuLesen: { ort: "src/modules/v2/anschluss/zusatz.js:22",   /* :21 → :22 : ligne d'import ajoutée par d1c4f8e6b4 (RACCORD C1 n° 27) */ muss: "NEU_LESEN_MS = 5 * 60 * 1000", sagt: "Fuhrpark, Material, Unterkünfte, Katalog : relus au plus toutes les 5 Min." },
 });
 

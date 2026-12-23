@@ -1123,7 +1123,7 @@ export function lohnStamm(sd,name){
   const aus=ausgeschiedenerStamm(sd,name);
   if(!aus||!aus.id)return null;
   const ma={id:aus.id,name:aus.name,personalnr:aus.personalnr,datevPersonalnr:aus.datevPersonalnr,
-    steuerklasse:aus.steuerklasse,vertrag:aus.vertrag,...(aus.vertragVerlauf?{vertragVerlauf:aus.vertragVerlauf}:{})};   // L-B4 (lot lohn-buero) : le contrat daté du registre
+    steuerklasse:aus.steuerklasse,vertrag:aus.vertrag,...(aus.vertragVerlauf?{vertragVerlauf:aus.vertragVerlauf}:{}),...(aus.eintritt?{eintritt:aus.eintritt}:{})};   // L-B4 (lot lohn-buero) : le contrat daté du registre
   const mitSatz=aus.satz?{...(sd||{}),loehne:{...((sd&&sd.loehne)||{}),[aus.id]:aus.satz}}:(sd||{});
   return{ma,sd:mitSatz,ausgeschieden:true};}
 // E2b : `datum` (facultatif) est le JOUR que l'appelant chiffre. Absent, le
@@ -1252,7 +1252,7 @@ export function kategorienLohn(sd,ma,kategorien=[]){
   // le taux de la DERNIÈRE journée comptée, celui qui vaut encore à la fin du
   // mois ; l'euro, lui, se calcule journée par journée.
   let satz=grundlohnAm(sd,ma&&ma.id);
-  const je={};let stunden=0,betrag=0;
+  const je={},ohneGeld={};let stunden=0,betrag=0;
   for(const k of kategorien||[]){
     const z=zeitKategorie(k&&k.kuerzel);if(!z)continue;
     const std=+(k.stunden)||0;if(!std)continue;
@@ -1260,8 +1260,9 @@ export function kategorienLohn(sd,ma,kategorien=[]){
     const grundK=k&&k.datum?grundlohnAm(sd,ma&&ma.id,k.datum):grundlohnAm(sd,ma&&ma.id);const satzK=z.id==="urlaub"&&k&&Number.isFinite(+k.satz)&&+k.satz>0?Math.max(+k.satz,grundK):grundK;   // 27.10.2026 (R3.2, F1) : le taux des 13 semaines, quand l'option l'a posé sur la ligne · R3.3 : jamais sous le Grundlohn DU JOUR (hausse pendant le congé)
     const rec=je[z.id]||(je[z.id]={kuerzel:z.kuerzel,stunden:0,bezahlt:bez,satz:bez?satzK:0,summe:0});
     rec.stunden=R2(rec.stunden+std);
-    if(bez){rec.satz=satzK;satz=satzK;rec.summe=R2(rec.summe+std*satzK);stunden=R2(stunden+std);betrag=R2(betrag+std*satzK);}
+    if(bez){rec.satz=satzK;satz=satzK;rec.summe=R2(rec.summe+std*satzK);stunden=R2(stunden+std);betrag=R2(betrag+std*satzK);}else ohneGeld[z.id]=R2((ohneGeld[z.id]||0)+std);
   }
+  for(const id of Object.keys(ohneGeld))if(je[id].summe>0){je[id].stundenUnbezahlt=ohneGeld[id];je[id].bezahlt=true;}   // P7-LOHN 23.12 : une catégorie en partie payée (Krank à cheval sur la Wartezeit) dit ses heures sans argent ; `bezahlt` ne dépend plus du premier jour (affichage : aucun total ne bouge)
   return{stunden,betrag,satz,je};}
 
 // ============================================================
@@ -1489,7 +1490,7 @@ function pauseFuerSchicht(von,bis,brutto,datum,quelle){
 //  commencent avant (ordre : jour, début, id). L'ÜZ du jour tombe ainsi sur ses dernières heures, une seule fois.
 //  Sans ce champ (appelant pas encore branché), le calcul reste celui d'un Einsatz seul.
 // ============================================================
-const _uezTag=(e)=>{const d=e&&e.date;if(d instanceof Date&&!isNaN(d))return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;const s=String(d||"").slice(0,10);return/^\d{4}-\d{2}-\d{2}$/.test(s)?s:"";};
+export const _uezTag=(e)=>{const d=e&&e.date;if(d instanceof Date&&!isNaN(d))return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;const s=String(d||"").slice(0,10);return/^\d{4}-\d{2}-\d{2}$/.test(s)?s:"";};
 export function mitUezTagesVorlauf(einsaetze,netVon=null){   // `netVon(e)` : le net PAYÉ (Ist, abrechnung) quand l'appelant le connaît
   const liste=(einsaetze||[]).map((e,i)=>({e,i,tag:_uezTag(e),wer:String((e&&(e.maId||e.name))||"").trim().toLowerCase(),ab:parseHM(e&&e.von)}));
   const ord=[...liste].sort((x,y)=>x.wer<y.wer?-1:x.wer>y.wer?1:x.tag<y.tag?-1:x.tag>y.tag?1:((x.ab??0)-(y.ab??0))||String((x.e&&x.e.id)||"").localeCompare(String((y.e&&y.e.id)||""))||x.i-y.i);

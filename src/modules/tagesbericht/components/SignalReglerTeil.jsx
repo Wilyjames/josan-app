@@ -14,7 +14,7 @@ import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) porte visuelle 6 : les icônes au trait du design system
-import { reglerRepository } from "../zwillingSignalRegler.js";
+import { reglerRepository } from "../zwillingSignalRegler.js"; import { tiefZu } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../../zwillingRegler/NurAnsehen.jsx";
 import { reglerKatalog, geltenderRegler, reglerAenderung, reglerVergleich, reglerText, reglerZeilen, reglerFehler, reglerVersionZeilen,
   reglerName, reglerStandText, REGLER_TEXT as T, REGLER_PRIO, REGLER_GESPERRT } from "../signalRegler.js";
 
@@ -28,7 +28,7 @@ export default function SignalReglerTeil({ repo = reglerRepository, start = null
   const [auf, setAuf] = useState(() => !!start);
   const [antwort, setAntwort] = useState(() => (start ? start.antwort || null : undefined));   // undefined : pas lu ; null : nicht gelesen
   const [lage, setLage] = useState(() => (start ? start.lage || null : null));
-  const [gesperrt, setGesperrt] = useState(null);
+  const [gesperrt, setGesperrt] = useState(null), nurSehen = tiefZu();
   const [signal, setSignal] = useState("");
   const [tage, setTage] = useState(null);    // null : les paliers en vigueur ; sinon les chaînes saisies
   const [prio, setPrio] = useState("");      // "" : la priorité en vigueur
@@ -160,7 +160,7 @@ export default function SignalReglerTeil({ repo = reglerRepository, start = null
                   onChange={(e) => setGrund(e.target.value)} data-regler-grund="" /></label>
               {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.grund_fehlt)}</p> : null}
               <div style={S.knoepfe}>
-                {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regler-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Einstellung passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt("Übernehmen")}</button>}
+                {gesperrt || nurSehen ? <NurAnsehen klasse="tb-hinweis" /> : <button type="button" className="tb-knopf-prim" style={S.gross} data-regler-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Einstellung passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt("Übernehmen")}</button>}
                 <button type="button" className="tb-knopf" style={S.gross} data-regler-geste="verwerfen" disabled={laeuft} onClick={verwerfen}><LinienIcon name="kreuz" size={18} />{tt("Verwerfen")}</button>
               </div>
             </div>
@@ -172,7 +172,7 @@ export default function SignalReglerTeil({ repo = reglerRepository, start = null
                 {vZeilen.slice(0, 10).map((v) => (
                   <li key={v.version} style={S.versionZeile} data-regler-version={v.version}>
                     <span style={S.versionText}><span style={S.stark}>{v.version}</span> · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
-                    {v.kannZurueck && !gesperrt ? <button type="button" className="tb-knopf" style={S.leise} data-regler-geste="zuruecksetzen"
+                    {v.kannZurueck && !gesperrt && !nurSehen ? <button type="button" className="tb-knopf" style={S.leise} data-regler-geste="zuruecksetzen"
                       disabled={laeuft} onClick={() => zuruecksetzen(v.version)}><LinienIcon name="zurueck" size={18} />{tt("Zurücksetzen")}</button> : null}
                   </li>
                 ))}

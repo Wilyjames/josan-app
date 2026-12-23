@@ -65,7 +65,7 @@ describe("AUD-D03-G1-001/002 · Urlaubskonto", () => {
   it("Übertrag : le report EFFECTIF (0 après Verfall) et ce qui est tombé, quand", () => {
     // audit2 restes R5 (10.11.2026) : le report EFFECTIF n'est plus un 0 en dur mais `uebertragWirksam` — la MÊME valeur que Rest compte : 0 après Verfall tant que rien n'a été pris, daté, avant le 01.04 (le cas de AUD-D03-G1-001), la part prise sinon.
     expect(V).toContain("{(+k.uebertrag > 0 && !uebGueltig) ? uebWirk : (+k.uebertrag || 0)}");
-    expect(V).toContain("const uebWirk = uebertragWirksam(k, now, belegt); const uebTot = (+k.uebertrag > 0 ? +k.uebertrag : 0) - uebWirk;");
+    expect(V).toContain("const uebWirk = uebertragWirksam(k, now, belegt); const uebTot = +k.uebertrag > 0 ? +k.uebertrag - uebWirk : 0;");
     expect(uebertragWirksam({ jahr: 2026, anspruch: 24, genommen: 5, uebertrag: 1 }, new Date("2026-04-02T09:00:00")), "report brut 1, rien de daté : 0 après Verfall").toBe(0);
     expect(V).toContain("{uebTot} {tt(uebTot === 1 ? \"Tag\" : \"Tage\")}");
     expect(V).toContain('data-testid="urlaub-uebertrag-verfallen"');

@@ -57,7 +57,7 @@ export async function uebergabeTuerSenden({ id, neu, dazu = [], audit = null, cl
     const unsere = bereits && neu && new RegExp("annahme\\s+" + String(neu.annahme || "") + "\\b").test(String(error.details || error.detail || ""));
     if (bereits && netzZuvor && unsere) return { gesendet: true, wiederholt: true, version: null };
     const f = new Error(bereits ? BEREITS_BEANTWORTET_TEXT : (error.message || "Antwort abgelehnt"));
-    f.code = error.code; f.status = status; f.bereitsBeantwortet = bereits;
+    f.code = error.code; f.status = status; f.bereitsBeantwortet = bereits; f.gleicheAntwort = !!(bereits && unsere);   // MA-TELEFON 23.12 : le rejeu d'une réponse gardée sans réseau
     throw f;
   }
   const f = new Error(NETZ_TEXT); f.netz = true;

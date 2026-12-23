@@ -40,14 +40,14 @@ describe("n°378 · chaque export laisse qui et quand", () => {
     expect(bezugText({
       domaene: "lohn", aktion: "export datev",
       ref: { modul: "Lohn-Monat", monat: "2026-08", datei: "Josan_DATEV_Lohn_2026-08.csv", mitarbeiter: 7 },
-    })).toBe("modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 7");
+    })).toBe("Modul: Lohn-Monat · Monat: 2026-08 · Datei: Josan_DATEV_Lohn_2026-08.csv · Mitarbeiter: 7");
   });
 
   it("② l'export d'UN homme nomme l'homme, pas seulement la période", () => {
     expect(bezugText({
       domaene: "lohn", aktion: "export csv",
       ref: { modul: "Mitarbeiter-Verlauf", mitarbeiter: "P-R01-VOLLZEIT", zeitraum: "2026-08" },
-    })).toBe("modul: Mitarbeiter-Verlauf · mitarbeiter: P-R01-VOLLZEIT · zeitraum: 2026-08");
+    })).toBe("Modul: Mitarbeiter-Verlauf · Mitarbeiter: P-R01-VOLLZEIT · Zeitraum: 2026-08");
   });
 
   it("③ le témoin est écrit APRÈS la sortie du fichier, et ne peut pas la retenir", () => {
@@ -60,7 +60,7 @@ describe("n°378 · chaque export laisse qui et quand", () => {
   it("④ LES SEPT PORTES : chaque export qui se déclare réussi a laissé sa trace", () => {
     const portes = LIGNES
       .map((l, i) => ({ i, l }))
-      .filter(({ l }) => /toast\(tt\("[^"]*(exportiert|Export erstellt)"\)\)/.test(l));
+      .filter(({ l }) => /(?:toast\(|exportGesagt\(toast, )tt\("[^"]*(exportiert|Export erstellt)"\)[,)]/.test(l));
     expect(portes.length).toBe(7);
     const muettes = portes.filter(({ i }) =>
       !LIGNES.slice(Math.max(0, i - 5), i).some((l) => /exportSpur\(/.test(l)));

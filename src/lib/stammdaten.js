@@ -1,5 +1,6 @@
 import { clean, gleicherName } from "./format.js";
 import { isoDay, revDate } from "./dates.js";
+import { schalterAn } from "./schalterKarte.js";
 
 export const KUNDEN_STANDARD = ["InfraGo", "Fwd", "DB Bahnbau", "Spitzke", "Leonhard Weiss", "Sonstige"];
 
@@ -167,6 +168,11 @@ export function verwaisteLohnsaetze(sd) {
 //  N'EST PLUS PARTI.
 // ============================================================
 
+/** P7-LOHN (23.12.2026) : le dernier mois d'un sorti compte ses absences (../modules/lohn/ausgetretenePersonal.js). AUS par
+ *  défaut. AN, le registre garde aussi l'entrée (Wartezeit du Krank) et le côté Büro (jamais payé au chantier). */
+export const AUSTRITT_ABWESENHEIT_SCHALTER = "lohn:austritt_abwesenheit_1223";
+export const austrittAbwesenheitAn = () => { try { return schalterAn(AUSTRITT_ABWESENHEIT_SCHALTER) === true; } catch { return false; } };
+
 /** Le registre des départs :
  *  `{ <id>: { name, datum, personalnr, steuerklasse, vertrag, satz } }`. */
 export const austritte = (sd) => (sd && sd.austritte) || {};
@@ -185,7 +191,7 @@ export function ausgeschiedenerStamm(sd, idOderName) {
   const bau = (id, e) => (e && e.datum
     ? { id, name: clean(e.name), datum: e.datum,
       personalnr: e.personalnr || "", datevPersonalnr: e.datevPersonalnr || "", steuerklasse: e.steuerklasse ?? "",
-      vertrag: e.vertrag || "", satz: e.satz || null, ...(Array.isArray(e.vertragVerlauf) && e.vertragVerlauf.length ? { vertragVerlauf: e.vertragVerlauf } : {}) }
+      vertrag: e.vertrag || "", satz: e.satz || null, ...(Array.isArray(e.vertragVerlauf) && e.vertragVerlauf.length ? { vertragVerlauf: e.vertragVerlauf } : {}), ...(e.eintritt && austrittAbwesenheitAn() ? { eintritt: e.eintritt } : {}) }   // P7-LOHN : sans l'entrée, un Krank des quatre premières semaines passait pour payé
     : null);
   const direkt = reg[k];
   if (direkt && direkt.datum) return bau(k, direkt);
@@ -255,7 +261,8 @@ export function mitarbeiterEntfernen(sd, index, austrittDatum) {
     neu.austritte = { ...austritte(sd), [weg.id]: {
       name: clean(weg.name), datum,
       personalnr: weg.personalnr || "", datevPersonalnr: weg.datevPersonalnr || "", steuerklasse: weg.steuerklasse ?? "",
-      vertrag: weg.vertrag || "", satz, ...(Array.isArray(weg.vertragVerlauf) && weg.vertragVerlauf.length ? { vertragVerlauf: weg.vertragVerlauf } : {}) } };   // L-B4 : le contrat daté part avec lui
+      vertrag: weg.vertrag || "", satz, ...(Array.isArray(weg.vertragVerlauf) && weg.vertragVerlauf.length ? { vertragVerlauf: weg.vertragVerlauf } : {}),
+      ...(austrittAbwesenheitAn() ? { ...(weg.eintritt ? { eintritt: weg.eintritt } : {}), ...(weg.einsatzbereich === "buero" ? { einsatzbereich: "buero" } : {}) } : {}) } };   // L-B4 : le contrat daté part avec lui
   }
   return neu;
 }

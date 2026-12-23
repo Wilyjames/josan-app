@@ -43,7 +43,7 @@ describe("S8 · KETTE ① — la question, la phrase, la cloche à Malik", () =>
     const texte = f.saetze.map((s) => s.text).join("\n");
     expect(texte).toMatch(/Adel Muster: Funktion und Nachweise passen/);
     expect(texte).toMatch(/Stefan Beispiel: zwischen dieser und der benachbarten Schicht liegen nur 7 Stunden Ruhe/);
-    expect(texte).toMatch(/Ion Muster: ein Pflichtnachweis ist am gefragten Tag abgelaufen oder fehlt/);
+    expect(texte).toMatch(/Ion Muster: ein Nachweis für diese Funktion ist an diesem Tag abgelaufen\. Gesperrt ist die Person nicht\./);   // 23.12 : la porte du plan le laisse passer, aucune Sperre activée
     expect(texte).toMatch(/Malik Beispiel: Funktion passt; Verfügbarkeit nicht angegeben/);
     expect(texte).toMatch(/Gerda Beispiel: nicht einplanbar \(Urlaub genehmigt\)/);
     expect(texte).toMatch(/Adel Muster ist der vorgeschlagene Kandidat nach den aktuell vorliegenden Daten/);

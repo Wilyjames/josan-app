@@ -93,6 +93,8 @@ const SPEICHER_SATZ = {
   zu_gross: "Das Dossier ist zu groß und wurde nicht gespeichert.",
   nicht_gefunden: "Dieses Dossier gibt es im Speicher nicht mehr.",
   dossier_unlesbar: "Das gespeicherte Dossier ist nicht lesbar.",
+  vier_augen: "Der Server hat abgelehnt: Wer an der Planung mitgearbeitet hat, darf die Planprüfung nicht durchführen.",
+  vier_augen_regel: "Der Server hat abgelehnt: Ein geprüfter Plan wird nur in einer neuen Version geändert, geprüft wird nur, was zur Planprüfung gegeben wurde.",
   akteur_fehlt: "Ohne den Namen des Bearbeiters wird nichts in das Dossier eingetragen.",
 };
 const SPEICHER_UNBEKANNT = "Das Dossier wurde nicht gespeichert.";
@@ -167,7 +169,7 @@ import { einweisungSeiten } from "../einweisungPdf.js";
 import { einweisungenFuerSchichten } from "../einweisung.js";
 import { lfBerechnen } from "../lfAusPlan.js";
 import { weitereListenVon } from "../bedarfGesamt.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { pontEnde } from "../../../lib/vernetzung/pontHoerer.js";   // LOT 60 (vernetzung:pont_1218)
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { frage } from "../../../lib/frage.js"; import { dossierZurNummer } from "../verbindung.js"; import { speicherFehlerVon } from "../speicherFehler.js"; import { pontEnde } from "../../../lib/vernetzung/pontHoerer.js";   // LOT 60 (vernetzung:pont_1218)
 const jetzt = () => new Date().toISOString();
 const KEIN_HAUS = Object.freeze({});
 
@@ -204,12 +206,19 @@ function LageplanAbschnitt(props) {
 }
 
 export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: akteurName, drole, firma, updateWeek, qualis, heute, verf, antraege }) {
-  const [dossier, setDossierRoh] = useState(null);
+  const [dossier, setDossierState] = useState(null);
+  // Le dossier d'à présent : un geste qui a attendu (envoi d'un fichier, enregistrement) part de lui, jamais de celui d'avant.
+  const dossierJetzt = useRef(null);
+  function setDossierRoh(d) { dossierJetzt.current = d; setDossierState(d); }
   const [haus, setHaus] = useState(KEIN_HAUS);
   const [liste, setListe] = useState([]); const [listeNichtGelesen, setListeNichtGelesen] = useState(false);   // audit modA 08.12 : une liste illisible ne se lit plus « Noch keine Projektierung gespeichert. »
-  const [speicher, setSpeicher] = useState({ fehler: null, stand: null });
+  const [speicher, setSpeicherState] = useState({ fehler: null, stand: null });
+  const speicherFehler = useRef(null);   // le même refus, lisible après un await
+  function setSpeicher(s) { speicherFehler.current = s.fehler; setSpeicherState(s); }
+  const [pruefMeldung, setPruefMeldung] = useState(null);   // une Planprüfung non enregistrée : le dossier est resté « zur Prüfung »
+  const pruefungLaeuft = useRef(false);
   const [manuell, setManuell] = useState(null);
-  const [hausVersion, setHausVersion] = useState(0); const [hausNichtGelesen, setHausNichtGelesen] = useState(false);   // audit modA 08.12 : réglages de la maison illisibles → l'écran le dit
+  const [hausVersion, setHausVersion] = useState(0); const [hausNichtGelesen, setHausNichtGelesen] = useState(false); const [hausGelesen, setHausGelesen] = useState(false);   // audit modA 08.12 : réglages de la maison illisibles → l'écran le dit
   const [vorlage, setVorlage] = useState(null);
   const [reiter, setReiter] = useState("uebersicht");
   const [fokusGleis, setFokusGleis] = useState(null);   // la voie à montrer en arrivant sur « Prüfen und freigeben »
@@ -268,48 +277,88 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         const gemerkt = !sprung && !l.fehler ? (l.eintraege || []).find((e) => e.id === letzteProjektierung.lesen()) : null;
         const zielId = sprung ? sprung.id : gemerkt ? gemerkt.id : null;
         const d = zielId ? await projektierungRepository.laden(zielId) : null;
-        if (lebt && d && !d.fehler && d.dossier) { stand.current = d.stand; setSpeicher({ fehler: null, stand: d.stand }); setDossierRoh(d.dossier); }
-        if (!r.fehler && r.werte && Object.keys(r.werte).length) setHaus(r.werte);
-        if (!r.fehler && r.version != null) setHausVersion(r.version);
-        setHausNichtGelesen(!!r.fehler || r.frisch === false);
+        if (!lebt) return;
+        hausUebernehmen(r);
+        if (d && !d.fehler && d.dossier) { stand.current = d.stand; setSpeicher({ fehler: null, stand: d.stand }); setDossierRoh(d.dossier); await lageplanSeiteLaden(d.dossier); }
+        else if (d && d.fehler && toast) toast(tt(SPEICHER_SATZ[d.fehler] || SPEICHER_UNBEKANNT));
       } catch { if (lebt) { setListeNichtGelesen(true); setHausNichtGelesen(true); } /* sans stockage, l'écran calcule quand même — et ne dit plus « aucune » */ }
     })();
     return () => { lebt = false; };
-  }, []);
+  }, []);   // eslint-disable-line react-hooks/exhaustive-deps -- une seule fois, au montage
 
   // Le dossier ouvert est retenu le temps de la session : on y revient après un détour par le Wochenplan.
   const offenId = dossier ? dossier.id : null;
   useEffect(() => { if (offenId) letzteProjektierung.merken(offenId); }, [offenId]);
 
-  /** Le dossier change : il se montre tout de suite et s'enregistre à la suite des précédents. */
+  function hausUebernehmen(r) {
+    if (!r.fehler && r.werte && Object.keys(r.werte).length) setHaus(r.werte);
+    if (!r.fehler && r.version != null) setHausVersion(r.version);
+    const gelesen = !r.fehler && r.frisch !== false;
+    setHausNichtGelesen(!gelesen); setHausGelesen(gelesen);
+  }
+  /** Les Rechenregeln de la maison n'ont pas pu être lues : on réessaie, sans recharger la page. */
+  async function hausNeuLesen() {
+    try { hausUebernehmen(await projektierungRepository.regelwerkLesen()); } catch { setHausNichtGelesen(true); setHausGelesen(false); }
+  }
+
+  /** La page gardée du Lageplan se charge d'elle-même : le fichier n'a pas à être re-choisi. Sans clé, rien n'est lu. */
+  async function lageplanSeiteLaden(d) {
+    if (!lageplanBehaltenAn() || !d || !d.lageplanDatei) return;
+    const g = await lageplanHolen(d.lageplanDatei);
+    const jetztOffen = dossierJetzt.current;
+    if (!jetztOffen || jetztOffen.id !== d.id) return;
+    if (g.fehler) { if (toast) toast(tt(LAGEPLAN_ABLAGE_TEXT[g.fehler])); return; }
+    setDatei(new File([g.bytes], g.name, { type: "application/pdf" })); setLesung({ unklar: 0, seitenzahl: g.seitenzahl }); setAuszug(true);
+  }
+
+  /** Quitter un dossier dont la dernière saisie n'est pas enregistrée : la question d'abord. */
+  async function darfVerlassen() {
+    await kette.current;
+    if (!dossierJetzt.current || !speicherFehler.current) return true;
+    return frage({ titel: tt("Nicht gespeicherte Eingaben verwerfen?"), gefahr: true, okLabel: tt("Verwerfen"),
+      text: tt("Die letzten Eingaben in diesem Dossier sind nicht gespeichert. Beim Verlassen gehen sie verloren."),
+      details: tt(SPEICHER_SATZ[speicherFehler.current] || SPEICHER_UNBEKANNT) });
+  }
+
+  /** Le dossier change : il se montre tout de suite et s'enregistre à la suite des précédents.
+   *  Exception : une Planprüfung ne se montre « geprüft » qu'une fois enregistrée (le serveur juge les quatre yeux). */
   function setDossier(neu) {
-    setDossierRoh(neu);
-    if (!neu) return;
+    if (!neu) { setDossierRoh(neu); return; }
+    const vorher = dossierJetzt.current;
+    if (pruefungLaeuft.current) { if (toast) toast(tt("Die Planprüfung wird gerade gespeichert. Bitte einen Moment warten.")); return; }
+    const kontrolle = neu.zustand === ZUSTAND.GEPRUEFT && Boolean(vorher) && vorher.id === neu.id && vorher.zustand === ZUSTAND.ZUR_PRUEFUNG;
+    if (kontrolle) pruefungLaeuft.current = true; else setDossierRoh(neu);
+    setPruefMeldung(null);
     kette.current = kette.current.then(async () => {
+      let fehler = null;
       try {
         const r = await projektierungRepository.speichern({ dossier: neu, stand: stand.current, akteur, rolle: drole || null });
-        if (r.fehler) { setSpeicher({ fehler: r.fehler, stand: stand.current }); return; }
-        stand.current = r.stand;
-        setSpeicher({ fehler: null, stand: r.stand });
-        if (!r.unveraendert) listeLaden();
-      } catch { setSpeicher({ fehler: "nicht_frisch_gelesen", stand: stand.current }); }
+        if (r.fehler) fehler = r.fehler;
+        else {
+          stand.current = r.stand;
+          setSpeicher({ fehler: null, stand: r.stand });
+          if (kontrolle) setDossierRoh(neu);
+          if (!r.unveraendert) listeLaden();
+        }
+      } catch (e) { fehler = speicherFehlerVon(e); }
+      if (kontrolle) pruefungLaeuft.current = false;
+      if (!fehler) return;
+      // Une Planprüfung refusée laisse à l'écran ce qui est rangé : rien n'est perdu, rien n'est « geprüft ».
+      if (kontrolle) { setPruefMeldung(fehler); if (toast) toast(`${tt("Die Planprüfung wurde nicht gespeichert.")} ${tt(SPEICHER_SATZ[fehler] || SPEICHER_UNBEKANNT)}`); }
+      else setSpeicher({ fehler, stand: stand.current });
     });
   }
 
   async function oeffnen(id) {
-    await kette.current;
+    if (!await darfVerlassen()) return;
     try {
       const r = await projektierungRepository.laden(id);
       if (r.fehler) { if (toast) toast(tt(SPEICHER_SATZ[r.fehler] || SPEICHER_UNBEKANNT)); listeLaden(); return; }
       stand.current = r.stand;
       setSpeicher({ fehler: null, stand: r.stand });
+      setPruefMeldung(null);
       setDossierRoh(r.dossier); setDatei(null); setLesung(null); setAuszug(false);
-      // La page gardée se charge d'elle-même : le fichier n'a pas à être re-choisi. Sans clé, rien n'est lu.
-      if (lageplanBehaltenAn() && r.dossier && r.dossier.lageplanDatei) {
-        const g = await lageplanHolen(r.dossier.lageplanDatei);
-        if (g.fehler) { if (toast) toast(tt(LAGEPLAN_ABLAGE_TEXT[g.fehler])); }
-        else if (stand.current === r.stand) { setDatei(new File([g.bytes], g.name, { type: "application/pdf" })); setLesung({ unklar: 0, seitenzahl: g.seitenzahl }); setAuszug(true); }
-      }
+      await lageplanSeiteLaden(r.dossier);
     } catch { if (toast) toast(tt(SPEICHER_SATZ.nicht_frisch_gelesen)); }
   }
   /** Garde la page du Lageplan (celle qu'on regarde, et celles des dessins) au magasin de fichiers ; le dossier n'en porte que le renvoi. */
@@ -320,7 +369,10 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       const seiten = [...new Set([...lageplanSeitenVon(dossier, dossier.modell), ...(Number.isInteger(seite) ? [seite] : [])])];
       const r = await lageplanBehalten({ pdfLib: await import("pdf-lib"), planBytes: await datei.arrayBuffer(), dossier, seiten, zeit: jetzt() });
       if (r.fehler) { if (toast) toast(tt(LAGEPLAN_ABLAGE_TEXT[r.fehler])); return; }
-      const d = lageplanDateiSetzen(dossier, { zeiger: r.zeiger, akteur, zeit: jetzt() });
+      // L'envoi a pris du temps : ce qui a été saisi pendant ce temps reste, et un autre dossier ouvert entre-temps ne reçoit rien.
+      const offen = dossierJetzt.current;
+      if (!offen || offen.id !== dossier.id) { if (toast) toast(tt("Das Dossier wurde inzwischen geschlossen: Die Lageplan-Seite ist nicht zugeordnet.")); return; }
+      const d = lageplanDateiSetzen(offen, { zeiger: r.zeiger, akteur, zeit: jetzt() });
       if (d.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[d.fehler] || REFUS_SATZ[d.fehler] || hinweisText(d.fehler))); return; }
       setDossier(d.dossier);
       if (toast) toast(tt("Die Lageplan-Seite ist mit der Projektierung gespeichert.")); pontEnde("D2.projektierung.planLesen", String(d.dossier.id || ""));   // LOT 60 : le pont (clé AUS : rien)
@@ -328,7 +380,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   }
   async function lageplanSeiteEntfernen() {
     if (!dossier || !dossier.lageplanDatei || behaltenLaeuft) return;
-    const d = lageplanDateiSetzen(dossier, { zeiger: null, akteur, zeit: jetzt() });
+    const d = lageplanDateiSetzen(dossierJetzt.current, { zeiger: null, akteur, zeit: jetzt() });
     if (d.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[d.fehler] || REFUS_SATZ[d.fehler] || hinweisText(d.fehler))); return; }
     setDossier(d.dossier);
     // Seul le renvoi part : le fichier reste au magasin (lageplanAblage.js).
@@ -339,7 +391,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
 
   /** Un réglage du dossier. Rend `false` quand le dossier refuse (borne d'une règle, pas d'acteur). */
   function setzen(feld, wert) {
-    const r = optionSetzen(dossier, { feld, wert, akteur, zeit: jetzt() });
+    const r = optionSetzen(dossierJetzt.current, { feld, wert, akteur, zeit: jetzt() });
     if (r.fehler) { if (toast) toast(tt(REFUS_SATZ[r.fehler] || hinweisText(r.fehler))); return false; }
     setDossier(r.dossier);
     return true;
@@ -351,7 +403,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
    */
   function angabenFertig(modell, wahl) {
     const lesungAlt = dossier.modell && dossier.modell.lesung;
-    const r = modellErsetzen(dossier, { modell: lesungAlt ? { ...modell, lesung: lesungAlt } : modell, akteur, zeit: jetzt() });
+    const r = modellErsetzen(dossierJetzt.current, { modell: lesungAlt ? { ...modell, lesung: lesungAlt } : modell, akteur, zeit: jetzt() });
     if (r.fehler) { if (toast) toast(tt(REFUS_SATZ[r.fehler] || DOSSIER_FEHLER_SATZ[r.fehler] || hinweisText(r.fehler))); return; }
     let d = r.dossier;
     for (const [feld, wert] of Object.entries(wahl || {})) { const o = optionSetzen(d, { feld, wert, akteur, zeit: jetzt() }); if (!o.fehler) d = o.dossier; }
@@ -362,15 +414,15 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
 
   /** Une ligne du cadre des signatures de la feuille : Firma, Name, Datum, Unterschrift (clé `projektierung:unterschriften`). */
   function unterschrift(rolle, werte) {
-    const r = unterschriftSetzen(dossier, { rolle, werte, akteur, zeit: jetzt() });
+    const r = unterschriftSetzen(dossierJetzt.current, { rolle, werte, akteur, zeit: jetzt() });
     if (r.fehler) { if (toast) toast(tt(REFUS_SATZ[r.fehler] || DOSSIER_FEHLER_SATZ[r.fehler] || hinweisText(r.fehler))); return false; }
-    if (r.dossier !== dossier) setDossier(r.dossier);
+    if (r.dossier !== dossierJetzt.current) setDossier(r.dossier);
     return true;
   }
 
   /** Une saisie à la main sur une feuille (champ « en noir ») ; `undefined` rend la valeur du système. */
   function blattWert(blatt, feld, wert) {
-    const r = blattWertSetzen(dossier, { blatt, feld, wert, akteur, zeit: jetzt() });
+    const r = blattWertSetzen(dossierJetzt.current, { blatt, feld, wert, akteur, zeit: jetzt() });
     if (r.fehler) { if (toast) toast(tt(REFUS_SATZ[r.fehler] || DOSSIER_FEHLER_SATZ[r.fehler] || hinweisText(r.fehler))); return false; }
     setDossier(r.dossier);
     return true;
@@ -392,7 +444,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   }
 
   async function dateiLesen(f) {
-    if (!f) return;
+    if (!f || !await darfVerlassen()) return;
     setLiest(true);
     try {
       const pdfjs = await pdfjsLaden();
@@ -401,40 +453,54 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       const modell = siplaModell(seiten, { mitLesung: true, ...(lesungErweitertAn() ? { erweitert: true } : {}) });
       const neu = { id: dossierIdNeu(), modell, datei: { name: f.name }, akteur, zeit: jetzt() };
       // Le même numéro est déjà là : la nouvelle lecture reprend ce qui vaut encore. Sinon le modèle choisi, sinon un dossier neuf.
-      const frueher = modell.kopf && modell.kopf.nummer ? liste.find((e) => e.nummer === modell.kopf.nummer) : null;
+      // La liste est relue ici : un dossier créé entre-temps (autre poste), ou une liste jamais lue, ne fait pas naître un doublon.
+      let bekannte = liste; let listeOffen = true;
+      try { const l = await projektierungRepository.auflisten(); if (!l.fehler && l.frisch !== false) { bekannte = l.eintraege || []; listeOffen = false; setListe(bekannte); setListeNichtGelesen(false); } } catch { /* la liste d'avant, et l'écran le dit */ }
+      const frueher = modell.kopf && modell.kopf.nummer ? dossierZurNummer(bekannte, modell.kopf.nummer).eintrag : null;
       const altes = frueher ? await projektierungRepository.laden(frueher.id) : null;
+      // Le dossier existe mais ne se charge pas : en créer un second, vide, ferait croire que tout est à refaire.
+      if (altes && altes.fehler && !(altes.fehler === "nicht_gefunden" && altes.frisch !== false)) {
+        if (toast) toast(`${tt("Zu diesem Sicherungsplan gibt es schon ein Dossier. Es konnte nicht geladen werden, darum wird kein zweites angelegt. Bitte erneut versuchen.")} ${tt(SPEICHER_SATZ[altes.fehler] || SPEICHER_UNBEKANNT)}`);
+        return;
+      }
+      if (listeOffen && toast) toast(tt("Die Liste der Projektierungen konnte nicht gelesen werden. Ob es zu diesem Sicherungsplan schon ein Dossier gibt, ist nicht geprüft."));
       const r = altes && !altes.fehler && altes.dossier ? neueLesungUebernehmen(altes.dossier, neu, { haus }) : vorlage ? alsVorlageUebernehmen(vorlage, neu) : dossierAnlegen(neu);
       // Le document de prolongation (132.0118V18) n'est pas un plan : il le dit, et la saisie à la main ne s'ouvre pas.
       const verlaengerung = r.fehler && (modell.hinweise || []).find((h) => h.code === "sipla_verlaengerung");
       if (verlaengerung) { if (toast) toast(tt(hinweisText(verlaengerung))); return; }
       if (r.fehler) {
         if (toast) toast(tt(r.fehler === "akteur_fehlt" ? REFUS_SATZ.akteur_fehlt : DOSSIER_FEHLER_SATZ[r.fehler] || "Diese Datei ist kein Sicherungsplan nach Vordruck 132.0118V10."));
-        setManuell({ start: modell });   // la lecture n'a pas suffi : la saisie à la main s'ouvre, pré-remplie
+        setManuell({ start: modell, datei: f, nr: dossierIdNeu() });   // la lecture n'a pas suffi : la saisie à la main s'ouvre, pré-remplie
         return;
       }
       setVorlage(null);
       await kette.current;
-      stand.current = null;
+      stand.current = null; setSpeicher({ fehler: null, stand: null });
       setDatei(f); setAuszug(false);
       setDossier(r.dossier);
       setLesung({ unklar: unklareKaestchen.length, seitenzahl: seiten.length });
-    } catch {
-      if (toast) toast(tt("Die Datei konnte nicht gelesen werden. Der Sicherungsplan lässt sich von Hand erfassen."));
-      setManuell({ start: null });
+    } catch (e) {
+      if (toast) toast(tt(e && e.name === "PasswordException" ? "Die PDF-Datei ist mit einem Kennwort geschützt und kann nicht gelesen werden. Bitte eine Fassung ohne Kennwort wählen oder von Hand erfassen."
+        : "Die Datei konnte nicht gelesen werden. Der Sicherungsplan lässt sich von Hand erfassen."));
+      setManuell({ start: null, datei: f, nr: dossierIdNeu() });
     } finally { setLiest(false); }
   }
 
   // Un dossier né autrement que d'un PDF (saisie à la main, import) : même entrée, même enregistrement.
-  async function dossierUebernehmen(d) {
-    await kette.current; stand.current = null;
+  // `f` : le PDF qui appartient à CE dossier ; celui d'un plan ouvert avant ne reste jamais attaché au nouveau.
+  async function dossierUebernehmen(d, f = null) {
+    if (!await darfVerlassen()) return;
+    stand.current = null; setSpeicher({ fehler: null, stand: null });
+    setDatei(f && typeof f.arrayBuffer === "function" ? f : null); setAuszug(false);
     setDossier(d); setLesung({ unklar: 0, seitenzahl: 0 }); setManuell(null); setReiter("uebersicht");
   }
   async function manuellFertig(modell, wahl) {
-    const r = dossierAnlegen({ id: dossierIdNeu(), modell, datei: datei ? { name: datei.name } : null, akteur, zeit: jetzt() });
+    const eigene = manuell && manuell.datei ? manuell.datei : null;
+    const r = dossierAnlegen({ id: dossierIdNeu(), modell, datei: eigene ? { name: eigene.name } : null, akteur, zeit: jetzt() });
     if (r.fehler) { if (toast) toast(tt(REFUS_SATZ[r.fehler] || hinweisText(r.fehler))); return; }
     let d = r.dossier;
     for (const [feld, wert] of Object.entries(wahl || {})) { const o = optionSetzen(d, { feld, wert, akteur, zeit: jetzt() }); if (!o.fehler) d = o.dossier; }
-    await dossierUebernehmen(d);
+    await dossierUebernehmen(d, eigene);
   }
 
   // L'écriture vers le Wochenplan passe par le chemin de la maison (`updateWeek`), jamais à côté.
@@ -489,10 +555,10 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   // Les parties du dossier PDF que d'autres fichiers fabriquent.
   const zusatzTeile = useMemo(() => {
     if (!plan || !m) return [];
-    const teile = [{ titel: "Streckenband", seiten: async (pdfLib) => (await streckenbandPdf(pdfLib, m, plan, { planKmAbsteigend: optionen.planKmAbsteigend === true, zentraleKm: optionen.zentraleKm, status: ausgabe })).bytes }];
+    const teile = [{ titel: "Streckenband", seiten: async (pdfLib) => (await streckenbandPdf(pdfLib, m, plan, { planKmAbsteigend: optionen.planKmAbsteigend === true, zentraleKm: optionen.zentraleKm, kettenBeginnKm: (optionen.aufbau || {}).kettenBeginnKm, status: ausgabe })).bytes }];
     if (mitSystem) {
       const p = protokolleVon(m, plan, optionen.aufbau, { haus, optionen }).protokolle;
-      if (p.length) teile.push({ titel: "Protokolle des Warnsystems", seiten: async (pdfLib) => (await protokollePdf(pdfLib, p, { firma })).bytes });
+      if (p.length) teile.push({ titel: "Protokolle des Warnsystems", seiten: async (pdfLib) => (await protokollePdf(pdfLib, p, { firma, status: ausgabe })).bytes });
     }
     const liste = schichten && schichten.schichten && schichten.schichten.length ? einweisungenFuerSchichten(dossier, plan, m, schichten.schichten, { haus, status: ausgabe }).filter((e) => e && !e.fehler) : [];
     if (liste.length) teile.push({ titel: "Einweisungen der Schichten", seiten: async (pdfLib) => (await einweisungSeiten(pdfLib, liste, { firma })).bytes });
@@ -509,7 +575,11 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   }
 
   // Le besoin du dossier, en lignes de matériel des Schichten : le chemin de la maison (`updateWeek`), une semaine à la fois.
+  const gemeldetFuer = useRef(null);
   function lagerMelden(meldung) {
+    // Un double clic, avant que le Wochenplan soit repeint : la même demande ne part pas deux fois.
+    if (gemeldetFuer.current === weeks) return;
+    gemeldetFuer.current = weeks;
     const jeWoche = new Map();
     for (const z of (meldung && meldung.zeilen) || []) {
       const ziel = z.wochenTag != null ? z.wochenTag : z.wi;
@@ -570,7 +640,9 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   // Le cas « Lf » (clé lf_abschnitt1, lfAbschnitt1.js) : le plan « Auf- und Abbau Lf-Signale » lui-même ne demande aucune Projektierung.
   const lfAn = lfAbschnitt1An();
   const lfOhne = Boolean(dossier && plan && !faNur && lfAn && istLfAufAbbau(m));
-  const zusatz = !plan ? {} : {
+  // A6 (23.12.) : l'import crée un dossier neuf, il ne demande donc aucun plan ouvert (sinon : pas de premier dossier par fichier).
+  const austausch = () => <AustauschAbschnitt {...gemeinsam} akteur={akteur} vorhandeneIds={liste.map((e) => e.id)} onImport={dossierUebernehmen} />;
+  const zusatz = !plan ? { austausch } : {
     ...(lfOhne ? { lf_ohne: () => <LfOhneProjektierung nummer={dossier.nummer} /> } : {}),
     ...(faNur === FA_FALL.AUF_ABBAU ? { fa_ohne: () => <FaOhneProjektierung nummer={dossier.nummer} bezug={planBezug(liste, dossier.id)} onPlanOeffnen={oeffnen} /> } : {}),
     pruefliste: () => <PrueflisteAbschnitt {...eingabe} planKmAbsteigend={optionen.planKmAbsteigend === true} akteur={akteur ? akteur.name : undefined} />,
@@ -580,7 +652,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     blatt: () => <>{blattTabelle}<BlattEingabenAbschnitt plan={plan} nurLesen={gesperrt} onBlattWert={blattWert} /></>,
     betra: () => <BetraAbschnitt {...eingabe} />,
     handschalter: () => <HandschalterAbschnitt {...eingabe} einschaltstellenMax={hsEinschaltMax} ausschaltstellen={optionen.ausschaltstellen} />,
-    ...(mitSystem ? { aufbau: () => <AufbauAbschnitt {...eingabe} /> } : {}),
+    ...(mitSystem ? { aufbau: () => <AufbauAbschnitt {...eingabe} status={ausgabe} /> } : {}),
     akustik: () => <AkustikAbschnitt {...eingabe} />,
     lf: () => (lfAn ? <LfAbschnitt1 key={dossier.id} {...eingabe} heute={heute} akteurName={akteur ? akteur.name : undefined} /> : <LfAbschnitt key={dossier.id} {...eingabe} />),
     streckenband: () => <StreckenbandAbschnitt {...gemeinsam} />,
@@ -595,7 +667,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     pdf: () => <DossierPdfKnopf dossier={dossier} plan={plan} modell={m} datei={datei} firma={firma} haus={haus} toast={toast} onPdf={pdfAblegen}
       zusatzTeile={zusatzTeile} bedarf={bedarf || undefined} lf={ersteLf ? { plan: ersteLf.plan } : undefined} />,
     ...(vorgaengerDossier ? { versionen: () => <VersionVergleich alt={vorgaengerDossier} neu={dossier} haus={haus} /> } : {}),
-    austausch: () => <AustauschAbschnitt {...gemeinsam} akteur={akteur} vorhandeneIds={liste.map((e) => e.id)} onImport={dossierUebernehmen} />,
+    austausch,
     ...(unterschriftenAn() ? { unterschrift: () => <UnterschriftenAbschnitt dossier={dossier} blatt={blattOptionen(dossier, { firma: firma || "", haus })} heute={heute} onUnterschrift={unterschrift} onZiel={setReiter} /> } : {}),
   };
   const fest = { uebersicht: true, funktionen: true, abgleich: true, personal: Boolean(plan) && Boolean(dossier), tabelle: Boolean(plan), lffrei: true, hausregeln: true, dossier: Boolean(dossier), angaben: Boolean(dossier) && Boolean(plan) && hinweisBearbeitenAn(), regeln: Boolean(plan), system: mitSystem, weitere: Boolean(plan), lageplan: Boolean(plan) && plan.blaetter.length > 0 };
@@ -624,7 +696,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     setReiter(z.reiter);
   }
   const eintrag = dossier ? liste.find((e) => e.id === dossier.id) || null : null;
-  async function zurListe() { letzteProjektierung.merken(null); await kette.current; stand.current = null; setDossierRoh(null); setDatei(null); setLesung(null); setAuszug(false); setReiter("uebersicht"); listeLaden(); }
+  async function zurListe() { if (!await darfVerlassen()) return; letzteProjektierung.merken(null); stand.current = null; setSpeicher({ fehler: null, stand: null }); setPruefMeldung(null); setDossierRoh(null); setDatei(null); setLesung(null); setAuszug(false); setReiter("uebersicht"); listeLaden(); }
 
   const wochenplanTafel = <WochenplanTafel data={data} heute={heute} eintraege={liste} onOeffnen={oeffnen} oeffneZiel={oeffneZiel} geoeffnetId={dossier ? dossier.id : undefined} />;
   // n°1058-c · ui:entete_alle_1123 (AUS : rien n'est annoncé, l'écran d'hier) : sous AN, plus de ModulKopf ni de Schritte ; la bande du
@@ -636,7 +708,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     aktiv: bereichAktiv, da, onWahl: (x) => { if (x === "liste") zurListe(); else setReiter(x); },
     zentrale: { id: "projekt", linie: "doc", titel: "Projektierung", satz: dossier ? `${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}${dossier.nummer} · ${tt(standWort(ausgabe))} · ${tt("Version")} ${dossier.version}` : tt("Aus dem Sicherungsplan werden Annäherungsstrecken, Projektierungsblätter, Stücklisten und Pläne berechnet. Die PDF-Datei wird nur in diesem Browser gelesen und nie gespeichert, das Dossier schon.") } } : null);
   return (
-    <div className="pj" data-anker="projektierung" data-zustand={dossier ? "dossier" : "liste"}>{dossier && <ProjektierungZwillingPanel bedarf={bedarf} schichten={schichten} titel={(dossier.modell && dossier.modell.kopf && (dossier.modell.kopf.baustelle || dossier.modell.kopf.titel)) || ""} />}
+    <div className="pj" data-anker="projektierung" data-zustand={dossier ? "dossier" : "liste"}>
       {bandAn ? null : <ModulKopf anker="projektierung" ueber={tt("Sicherungsplanung")} titel="Projektierung"
         satz={dossier ? `${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}${dossier.nummer} · ${tt(standWort(ausgabe))} · ${tt("Version")} ${dossier.version}`
           : tt("Aus dem Sicherungsplan werden Annäherungsstrecken, Projektierungsblätter, Stücklisten und Pläne berechnet. Die PDF-Datei wird nur in diesem Browser gelesen und nie gespeichert, das Dossier schon.")}
@@ -653,6 +725,14 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         <button type="button" className="pj-knopf zurueck" data-anker="projektierung-telefon-zur-liste" onClick={zurListe}>{tt("Alle Projektierungen")}</button>
         <span className="pj-telefon-nummer tnum">{dossier.nummer}</span>
       </div>}
+      {/* Une saisie non enregistrée se dit sur TOUS les écrans du dossier, avec le geste qui la sauve. */}
+      {dossier && speicher.fehler && <div className="pj-meldung no-print" role="alert" data-anker="projektierung-speicher-meldung">
+        <span className="pj-achtung">{tt("nicht gespeichert")}</span>{" "}{tt(SPEICHER_SATZ[speicher.fehler] || SPEICHER_UNBEKANNT)}{" "}
+        {speicher.fehler === "konflikt"
+          ? <button type="button" className="linkbtn" data-anker="projektierung-neu-laden" onClick={() => oeffnen(dossier.id)}>{tt("Gespeicherte Fassung öffnen")}</button>
+          : <button type="button" className="linkbtn" data-anker="projektierung-erneut-speichern" onClick={() => setDossier(dossierJetzt.current)}>{tt("Erneut speichern")}</button>}</div>}
+      {dossier && pruefMeldung && <div className="pj-meldung no-print" role="alert" data-anker="projektierung-pruefung-abgelehnt">
+        <span className="pj-achtung">{tt("Die Planprüfung wurde nicht gespeichert.")}</span>{" "}{tt(SPEICHER_SATZ[pruefMeldung] || SPEICHER_UNBEKANNT)}</div>}
       {bandAn ? null : <>{!faZiel && <Schritte schritte={schrittListe} werkzeuge={werkzeugBereich} aktiv={bereichAktiv} stand={schrittStand} onWahl={zumBereich} />}</>}
       {!faZiel && bereichAktiv === "werkzeuge" && aktiv !== "funktionen" && <div className="pj-pfad no-print" data-anker="projektierung-pfad">
         <button type="button" className="pj-knopf zurueck" data-anker="projektierung-pfad-funktionen" onClick={() => setReiter("funktionen")}>{tt("Alle Funktionen")}</button>
@@ -663,7 +743,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         gibt={(k) => (k !== "angaben" || hinweisBearbeitenAn()) && (k !== "unterschrift" || unterschriftenAn()) && (k !== "fa1" || faAbschnitt1An() || faNurAbschnitt1An())} onListe={() => setReiter("uebersicht")} liest={liest}
         onLesen={() => { if (!liest && dateiFeld.current) dateiFeld.current.click(); }} />}
 
-      {manuell && <ManuellErfassung start={manuell.start} onFertig={manuellFertig} onAbbruch={() => setManuell(null)} />}
+      {manuell && <ManuellErfassung key={manuell.nr} start={manuell.start} onFertig={manuellFertig} onAbbruch={() => setManuell(null)} />}
 
       {/* L'écran des équipes et du matériel déduits du Sicherungsplan. */}
       {aktiv === "personal" && dossier && bedarf && <PersonalMaterialSeite dossier={dossier} bedarf={bedarf} onZiel={setReiter} onPdf={bedarfPdfLaden} />}
@@ -690,7 +770,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       {/* Sans dossier : ce qu'on attend, les Projektierungen enregistrées, puis la planification à contrôler. */}
       {aktiv === "uebersicht" && !dossier && !akteur && <div className="pj-meldung" data-anker="projektierung-ohne-akteur"><span className="pj-achtung">{tt("muss korrigiert werden")}</span>{" "}{tt(REFUS_SATZ.akteur_fehlt)}</div>}
       {/* Baustein 5 (17.11.2026) : « Heute zu tun », en tête de l'accueil, derrière sa clé (éteinte). */}
-      {aktiv === "uebersicht" && !dossier && !manuell && heuteZuTunAn() && <HeuteZuTun data={data} eintraege={liste} ohneDossiers={liste.length === 0} heute={heute}
+      {aktiv === "uebersicht" && !dossier && !manuell && heuteZuTunAn() && <HeuteZuTun data={data} eintraege={liste} ohneDossiers={liste.length === 0 && !listeNichtGelesen} nichtGelesen={listeNichtGelesen} heute={heute}
         onOeffnen={oeffnen} oeffneZiel={oeffneZiel} onLesen={() => { if (!liest && dateiFeld.current) dateiFeld.current.click(); }} />}
       {aktiv === "uebersicht" && !dossier && !manuell && <section className={"sec pj-ablage" + (zieht ? " zieht" : "")} data-anker="projektierung-start"
         onDragOver={(e) => { e.preventDefault(); if (!zieht) setZieht(true); }} onDragLeave={() => setZieht(false)}
@@ -699,7 +779,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         <span className="pj-ablage-satz">{tt("Das Ergebnis erscheint sofort auf einer Seite: Zeichnung, Personal, Material, Kontrolle des Wochenplans – und die Projektierung als PDF zum Herunterladen.")}</span>
         <div className="pj-start-gesten no-print">
           <button type="button" className="btn-prim pj-haupt" data-anker="projektierung-start-lesen" disabled={liest} title={liest ? tt("Der Sicherungsplan wird gerade gelesen.") : ""} onClick={() => { if (!liest && dateiFeld.current) dateiFeld.current.click(); }}>{tt("Datei wählen")}</button>
-          <button type="button" className="pj-knopf" data-anker="projektierung-manuell-oeffnen" onClick={() => setManuell({ start: null })}>{tt("Kein PDF? Von Hand erfassen")}</button>
+          <button type="button" className="pj-knopf" data-anker="projektierung-manuell-oeffnen" onClick={() => setManuell({ start: null, datei: null, nr: dossierIdNeu() })}>{tt("Kein PDF? Von Hand erfassen")}</button>
         </div>
         <ol className="pj-ablauf" aria-label={tt("So geht es")}>
           <li><b>1</b>{tt("PDF ablegen")}</li><li><b>2</b>{tt("Ergebnis ansehen")}</li><li><b>3</b>{tt("PDF herunterladen")}</li>
@@ -722,7 +802,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       {((aktiv === "uebersicht" && !dossier && liste.length > 0) || aktiv === "abgleich") && <BesetzungAbgleich weeks={weeks} eintraege={liste} qualis={qualis} heute={heute} oeffneZiel={oeffneZiel} onOeffnen={oeffnen} data={data} verf={verf} antraege={antraege} updateWeek={updateWeek} drole={drole} toast={toast} onErgebnis={heuteZuTunAn() ? abgleichErgebnisSetzen : undefined} />}
       {aktiv === "uebersicht" && !dossier && wochenplanTafel}
 
-      {modus === "sipla" && dossier && zusatz[aktiv] && zusatz[aktiv]()}
+      {modus === "sipla" && (dossier || aktiv === "austausch") && zusatz[aktiv] && zusatz[aktiv]()}
 
       {aktiv === "hausregeln" && <RegelwerkEditor haus={haus} darfAendern={Boolean(akteur)}
         onSpeichern={async (neu, grund) => {
@@ -766,9 +846,9 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         </div>
       </section>}
 
-      {modus === "sipla" && aktiv === "dossier" && dossier && <DossierAblauf key={dossier.id} dossier={dossier} akteur={akteur} haus={haus} onDossier={setDossier} toast={toast} firma={firma} datei={datei}
+      {modus === "sipla" && aktiv === "dossier" && dossier && <DossierAblauf key={dossier.id} dossier={dossier} akteur={akteur} haus={haus} onDossier={setDossier} toast={toast} firma={firma} datei={datei} hausGelesen={hausGelesen} onHausNeuLesen={hausNeuLesen}
         zielVon={bearbeitenAn ? zielVon : undefined} onHinweisZiel={bearbeitenAn ? hinweisOeffnen : undefined} fokusGleis={bearbeitenAn ? fokusGleis : undefined} onAngaben={bearbeitenAn ? () => setReiter(ANGABEN_REITER) : undefined} />}
-      {modus === "sipla" && aktiv === ANGABEN_REITER && dossier && bearbeitenAn && <ManuellErfassung key={`${dossier.id}#${dossier.version}`} bearbeiten start={dossier.modell}
+      {modus === "sipla" && aktiv === ANGABEN_REITER && dossier && bearbeitenAn && <ManuellErfassung key={`${dossier.id}#${dossier.version}`} bearbeiten start={m}
         nurLesen={gesperrt || istBeispiel(dossier)} onFertig={angabenFertig} onAbbruch={() => setReiter("dossier")} />}
 
       {modus === "sipla" && aktiv === "regeln" && plan && <section className="sec" data-anker="projektierung-regeln">
@@ -819,9 +899,11 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
 
       {modus === "sipla" && aktiv === "lageplan" && plan && plan.blaetter.length > 0 && <LageplanAbschnitt modell={m} plan={plan} optionen={optionen} datei={datei} onDatei={planDateiWaehlen} anlagen={m.anlagen} seitenzahl={lesung ? lesung.seitenzahl : 0}
         behalten={lageplanBehaltenAn() ? { zeiger: dossier.lageplanDatei || null, ausAuszug: auszug, laeuft: behaltenLaeuft, onBehalten: lageplanSeiteBehalten, onEntfernen: lageplanSeiteEntfernen } : null}
-        blaetter={plan.blaetter} zeichnungen={zeichnungen} onZeichnungen={(z) => { const r = zeichnungenSetzen(dossier, { zeichnungen: z, akteur, zeit: jetzt() }); if (r.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[r.fehler] || REFUS_SATZ[r.fehler] || hinweisText(r.fehler))); } else setDossier(r.dossier); }} nurLesen={gesperrt} />}
+        blaetter={plan.blaetter} zeichnungen={zeichnungen} onZeichnungen={(z) => { const r = zeichnungenSetzen(dossierJetzt.current, { zeichnungen: z, akteur, zeit: jetzt() }); if (r.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[r.fehler] || REFUS_SATZ[r.fehler] || hinweisText(r.fehler))); } else setDossier(r.dossier); }} nurLesen={gesperrt} />}
 
       {modus === "lf" && (lfAn ? <LfAbschnitt1Frei toast={toast} firma={firma} akteurName={akteur ? akteur.name : undefined} /> : <LfBereich toast={toast} firma={firma} />)}
+      {/* Après le résultat : au téléphone, ce panneau tenait tout le premier écran. */}
+      {dossier && (aktiv === "uebersicht" || aktiv === "personal") && <ProjektierungZwillingPanel bedarf={bedarf} schichten={schichten} titel={(dossier.modell && dossier.modell.kopf && (dossier.modell.kopf.baustelle || dossier.modell.kopf.titel)) || ""} />}
     </div>
   );
 }

@@ -47,7 +47,7 @@
 // ============================================================
 import { useEffect, useId, useRef, useState } from "react";
 import { tt } from "../i18n.js";
-import { feldStart, feldSchritt, vorschlaegeFiltern, istEinsetzen } from "../lib/geduldigesFeld.js";
+import { feldStart, feldSchritt, feldHaelt, vorschlaegeFiltern, istEinsetzen } from "../lib/geduldigesFeld.js";
 import { useEntwurfSicherung } from "../hooks/useEntwurfSicherung.js";
 
 export default function GeduldigesFeld({
@@ -76,7 +76,7 @@ export default function GeduldigesFeld({
 
   // La valeur venue d'ailleurs n'entre que hors frappe (règle du 24.07).
   useEffect(() => {
-    setZustand((z) => (z.extern === extern ? z : feldSchritt(z, { art: "aussen", wert: extern, hatFokus: hatFokus.current || entwurf != null })));
+    setZustand((z) => (z.extern === extern ? z : feldSchritt(z, { art: "aussen", wert: extern, hatFokus: feldHaelt(z, hatFokus.current) || entwurf != null })));
   }, [extern, entwurf]);
 
   // Un pas de la mécanique, et ce qui en SORT : une écriture neuve part au

@@ -1,0 +1,42 @@
+/* ZWILLING NEU · Mein digitaler Zwilling (Z1) : seulement ce que le style commun (kern/stil.css) n'a pas. Pas de px sauf 1px. */
+.zn[data-schirm=mein]{gap:1.25rem}
+.zn-reihen{margin:0;padding:0;list-style:none;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);min-width:0}
+.zn-reihe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.375rem .75rem;align-items:center;min-width:0;padding:.625rem .75rem}
+.zn-reihe+.zn-reihe{border-top:1px solid var(--zn-linie)}
+.zn-reihe strong{display:block;font-size:var(--fs-md);font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.zn-reihe small{display:block;font-size:var(--fs-sm);color:var(--zn-leise);overflow-wrap:anywhere}
+.zn-mehr{min-width:0}
+.zn-mehr>summary{display:flex;align-items:center;min-height:2.75rem;font-size:var(--fs-md);font-weight:600;color:var(--zn-blau);cursor:pointer}
+.zn-mehr>div{display:flex;flex-direction:column;gap:.5rem;min-width:0;padding-top:.25rem}
+@container zn (min-width:64rem){.zn-zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:start}}
+@container zn (max-width:63.99rem){.zn-zwei{display:contents}}
+/* Le bouton « Bisherige Ansicht » (la ville d'hier, einstieg/Direkt.jsx) passe sous l'écran : la première chose utile vient avant. Rien n'est retiré. */
+.ps1215-tor:has(>.zn-wurzel){display:flex;flex-direction:column}
+.ps1215-tor:has(>.zn-wurzel)>[data-anker="planspiel-1215.fassung"]{order:9;margin:1rem 0 0!important}
+/* Un groupe d'ordres : sa ligne, la question avant le geste commun, puis les ordres un par un. */
+.zn-ordnung{display:flex;flex-direction:column;gap:.375rem;min-width:0}
+.zn-ordnung .zn-gruppe>b>small{display:block;font-size:var(--fs-sm);font-weight:600;color:var(--zn-leise)}
+.zn-frage{display:flex;flex-direction:column;gap:.5rem;padding:.75rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche)}
+.zn-frage p{margin:0;font-size:var(--fs-md);line-height:1.4}
+.zn-link{align-self:flex-start;min-height:2.75rem;padding:0;border:0;background:none;font:inherit;font-size:var(--fs-md);font-weight:600;color:var(--zn-blau);cursor:pointer}
+.zn[data-schirm=ma]{gap:1.25rem}
+.zn[data-schirm=ma] .zn-satz:empty{display:none}
+/* La feuille du Mitarbeiter remet tous ses boutons à nu : ceux d'ici gardent leur cadre. */
+.zn[data-schirm=ma] .zn-knopf.zn-knopf{border:1px solid var(--zn-linie);font-weight:600}
+.zn[data-schirm=ma] .zn-knopf.zn-knopf:not([data-art=haupt]){background:var(--zn-flaeche)}
+.zn[data-schirm=ma] .zn-knopf.zn-knopf[data-art=haupt]{border-color:var(--zn-knopf)}
+.zn-zwischen{margin:.25rem 0 0;font-size:var(--fs-sm);font-weight:600;color:var(--zn-leise)}
+/* Le bouton rond de Josan flotte en bas à droite du téléphone : les boutons larges lui laissent la place. */
+@container zn (max-width:34rem){.zn[data-schirm=mein] :is(.zn-karte,.zn-gruppe)>.zn-knopf{width:calc(100% - 3.25rem)}}
+.zn-wurzel{min-width:0}
+.zn[hidden]{display:none}
+.zn-unklar{grid-template-columns:minmax(0,1fr)}
+.zn-paar{display:flex;flex-wrap:wrap;gap:.5rem}
+.zn-link.zn-inline{align-self:auto}
+.zn-antwort{list-style:none;scroll-margin:5.5rem 0;padding:.5rem .75rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);font-weight:600}
+.zn-reihen>.zn-antwort{border:0;border-radius:0;background:none}
+.zn-reihen>.zn-antwort+.zn-reihe,.zn-reihen>.zn-reihe+.zn-antwort{border-top:1px solid var(--zn-linie)}
+@container zn (max-width:34rem){.zn-reihe:has(>.zn-paar){grid-template-columns:minmax(0,1fr)}}
+/* la place d'une carte qui arrive : la hauteur d'une carte ordinaire, sans texte (« wird geladen » est dit dessous) */
+.zn-platz{min-height:9.9rem;border-style:dashed;opacity:.45}
+@container zn (max-width:34rem){.zn-platz{min-height:13rem}}

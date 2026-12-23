@@ -241,7 +241,7 @@ describe("③ Rückgabe-Notiz (clé AN)", async () => {
     D.rg = { zu_schreiben: [{ funktion_id: "verw", funktion: "Verwaltung", tage: ["2026-11-23"], rueckgabe: null }], an_mich: [] };
     const leer = renderToStaticMarkup(<UebergabeNotiz />);
     expect(leer).toMatch(/data-anker="tagesbericht\.rueckgabe\.speichern"[^>]*disabled=""/);
-    expect(leer).toContain("Rückgabe: Text fehlt (zum Entfernen archivieren)");
+    expect(leer).toContain("Schreib zuerst die Notiz, dann kannst du speichern.");
   });
   it("NON-FUITE : aucun nom, aucune fenêtre, aucun statut dans la partie Rückgabe", () => {
     karte(RG_AN);

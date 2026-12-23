@@ -1,6 +1,6 @@
 import { clean, gleicherName, namensSchluessel, isX, splitUhrzeit, parseHM, slug } from "./format.js"; import { abwesenheitInKraft } from "../modules/abwesenheit/regeln.js";
 import { effektiveZelle, schnappschuss, weekEinsaetzeKern, fingerprint, normZeit, normOrt, normFeld, gleicherFingerprint } from "./schichtKern.js"; export { effektiveZelle, schnappschuss, fingerprint, normZeit, normOrt, normFeld, gleicherFingerprint };   // L9 SCHICHT-KERN (21.12) : module neutre, réexport à l'identique
-import { revDate, dayDate, isoDay, berlinTag, berlinTagPlus, tagStart } from "./dates.js"; import { zellEintrag, zellnameFicheAn, mitFicheEintrag } from "../modules/bestaetigung/zellnameFiche.js";
+import { revDate, dayDate, isoDay, berlinTag, berlinTagPlus, tagStart } from "./dates.js"; import { zellEintrag, zellnameFicheAn, mitFicheEintrag, ficheLauf } from "../modules/bestaetigung/zellnameFiche.js";
 import { netMinutes, statusWirkung, maByName, isSakraFn } from "./lohn.js";
 import { psaFor, safeFor } from "./psa.js";
 // F1 (28.09.2026) : l'identité d'une Schicht, et update 15 : les Box d'un ATWS.
@@ -29,7 +29,7 @@ import { nachweisNormalisieren, lnwTagNormalisieren, buchstabeVon } from "./nach
 // meme champ auraient diverge au premier mot ajoute — c'est l'histoire que ce
 // fichier raconte lui-meme a propos du Zusatz. `zusatz.js` n'importe rien de
 // `woche.js` (son en-tete le promet) : aucun cycle.
-import { kastenEigentumNormalisieren } from "../modules/einsatzsteuerung/zusatz.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js";
+import { kastenEigentumNormalisieren } from "../modules/einsatzsteuerung/zusatz.js"; import { einsatzWeltGeaendert, einsatzWeltKarte } from "./einsatzWelt.js";
 export { neueSid, sidFuer, abgeleiteteSid, istAbgeleiteteSid, schichtSchluessel, schluesselTeile,
   schichtVonSchluessel, schluesselVonSchicht, sidIndex, blockMitNeuenSids, wocheMitNeuenSids } from "./schichtId.js";
 export { istAtws, boxenZahl, matNormalisieren, matAnzeige, ATWS_ID_PRAEFIX, ATWS_KATEGORIE } from "./atws.js";
@@ -74,7 +74,7 @@ let TOR=null; // null = porte débranchée (le test unitaire choisit son monde)
  *  ne rafraîchir que conf OU conf2) ; `null` débranche. */
 /** Hotfix Plan senden (07.11) : la porte telle qu'elle est branchée (lecture seule). */
 export const bestaetigungsTorLesen=()=>TOR;
-export function setBestaetigungsTor(t){TOR=t?{...(TOR||{}),...t}:null;einsatzWeltGeaendert("tor",!!TOR);einsatzWeltGeaendert("tor:conf",TOR&&TOR.conf);einsatzWeltGeaendert("tor:conf2",TOR&&TOR.conf2);einsatzWeltGeaendert("tor:ab",TOR&&TOR.ab);}
+export function setBestaetigungsTor(t){TOR=t?{...(TOR||{}),...t}:null;einsatzWeltGeaendert("tor",!!TOR);einsatzWeltKarte("tor:conf",TOR&&TOR.conf);einsatzWeltKarte("tor:conf2",TOR&&TOR.conf2);einsatzWeltGeaendert("tor:ab",TOR&&TOR.ab);}
 // §3.4 : l'empreinte porte la FONCTION. Elle est nommée dans la phrase du
 // concept (« date/heure/Baustelle/fonction/durée/départ ») et elle manquait :
 // passer un Mitarbeiter de Sicherungsposten à Bahnübergangsposten changeait
@@ -108,7 +108,7 @@ function torBestaetigt(weekTag,e,monday,tagPflichtig){   // l-woche 3 : `tagPfli
   // HF 19.11 (homonym-lesen) : sous A22 (ma:homonym_kein_namensrueckfall), l'entrée neuve vit sous
   // « <tag>_<maId> » — la porte la lit maId d'abord (lib/wochenEintrag.js). AUS : la clé par le nom, seule.
   const a22=a22LesenAn();
-  const wk=a22?mitFicheEintrag(wochenEintragFusion(TOR.conf2||{},weekTag,e.name,e.maId,true),TOR.conf2||{},weekTag,e.name,e.maId):zellnameFicheAn()?zellEintrag(TOR.conf2||{},weekTag,e.name,e.maId):(TOR.conf2||{})[`${weekTag}_${namensSchluessel(e.name)}`]; // CONF2-2 (21.11) : AUS = la clé d'aujourd'hui ; AN : + l'entrée sous la fiche (bestaetigung:zellname_fiche_1121) · HF 19.11 (A22 AN) : maId d'abord, avant CONF2-2
+  const wk=a22?mitFicheEintrag(wochenEintragFusion(TOR.conf2||{},weekTag,e.name,e.maId,true),TOR.conf2||{},weekTag,e.name,e.maId,true):zellnameFicheAn()?zellEintrag(TOR.conf2||{},weekTag,e.name,e.maId):(TOR.conf2||{})[`${weekTag}_${namensSchluessel(e.name)}`]; // CONF2-2 (21.11) : AUS = la clé d'aujourd'hui ; AN : + l'entrée sous la fiche (bestaetigung:zellname_fiche_1121) · HF 19.11 (A22 AN) : maId d'abord, avant CONF2-2
   const proSchicht=(wk&&wk.schichten)||{};
   const per=proSchicht[`b${e.block}:t${e.tag}:p${e.pi}`]||proSchicht[`b${e.block}:t${e.tag}`]||null;
   const legacyVal=a22?wochenEintrag(TOR.conf||{},weekTag,e.name,e.maId,true):(TOR.conf||{})[`${weekTag}_${namensSchluessel(e.name)}`];
@@ -480,11 +480,11 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
       //  du chantier ou pas ». SEUL « taeglich » s'ecrit : l'absence EST la
       //  regle du concept (Vorhaltung, le sejour), et une semaine ancienne
       //  garde exactement son volume. Meme doctrine que `boxen`.
-      const rg=m.regel==="taeglich"?"taeglich":null;
-      if(m.artikelId||m.empfaengerId||m.empfaenger||m.einheit||bx!=null||rg)a.push(m.artikelId||"",m.empfaengerId||"",m.empfaenger||"");
-      if(m.einheit||bx!=null||rg)a.push(m.einheit||"");
-      if(bx!=null||rg)a.push(bx!=null?bx:"");
-      if(rg)a.push(rg);return a;}),
+      const rg=m.regel==="taeglich"?"taeglich":null;const au=typeof m.auto==="string"&&m.auto.trim()?m.auto.trim():null;   // A1 23.12.2026 : index 11 = `auto` (la ligne GSM-R que l'app a posée, et pour quelle Sakra) ; absent sur toute autre ligne, qui garde son volume exact
+      if(m.artikelId||m.empfaengerId||m.empfaenger||m.einheit||bx!=null||rg||au)a.push(m.artikelId||"",m.empfaengerId||"",m.empfaenger||"");
+      if(m.einheit||bx!=null||rg||au)a.push(m.einheit||"");
+      if(bx!=null||rg||au)a.push(bx!=null?bx:"");
+      if(rg||au)a.push(rg||"");if(au)a.push(au);return a;}),
     // S1 (29.09.2026, clause 231) — LE NACHWEIS DU KASTEN, clé `n`.
     //
     // POURQUOI UNE CLÉ ET PAS UN INDEX. Le bloc compact est un OBJET
@@ -613,7 +613,7 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
       //  16.10.2026 : la regle n'est RESTITUEE que si elle a ete enregistree,
       //  et seul « taeglich » existe au stockage — l'absence est la Vorhaltung
       //  du concept, pas un champ.
-      if(a.length>10&&a[10]==="taeglich")m.regel="taeglich";
+      if(a.length>10&&a[10]==="taeglich")m.regel="taeglich";if(a.length>11&&typeof a[11]==="string"&&a[11])m.auto=a[11];
       return m;}),
     // S1 : le Nachweis du Kasten n'est RESTITUÉ que s'il a été enregistré. Un
     // Kasten ancien n'a donc pas de champ `nachweis` du tout, et se lit « zu
@@ -779,7 +779,7 @@ export function zeileUnvollstaendig(pd){return !!clean(pd&&pd.funktion)&&!effekt
 // (module neutre, sans paie) ; ce qui vit ICI (netMinutes de la paie, porte de confirmation, constat) lui est injecté : même résultat.
 const WOCHE_UMGEBUNG=Object.freeze({netMinutes:(a,b,c,d)=>netMinutes(a,b,c,d),statusWirkung:(s)=>statusWirkung(s),effektiveZelle,durchfuehrungStatus,istBestandGeschuetzt,torBestaetigt,
   tor:()=>TOR,durchfuehrungGeladen:()=>DURCHFUEHRUNG_GELADEN,nichtDurchgefuehrt:NICHT_DURCHGEFUEHRT,nichtBestaetigt:NICHT_BESTAETIGT,pflichtAb:BESTAETIGUNG_PFLICHT_AB});
-export function weekEinsaetze(week){return weekEinsaetzeKern(week,WOCHE_UMGEBUNG);}
+export function weekEinsaetze(week){return ficheLauf(()=>weekEinsaetzeKern(week,WOCHE_UMGEBUNG));}
 // ============================================================
 //  HOTFIX 19.11.2026 · « planung:tag_mit_personen_sichtbar_1119 » — LES
 //  EINSÄTZE QUE L'ÉCRAN MONTRE (Lage « Heute im Einsatz », Cockpit).
@@ -1033,7 +1033,7 @@ export function ruheVerstoesse(data,fromD,toD){
   const out=[];const byName={};
   // Une Schicht pas encore confirmée reste PLANIFIÉE : le repos entre deux
   // gardes se juge sur le plan, pas sur la paie — la sécurité n'attend pas.
-  allEinsaetze(data).forEach(e=>{if(!geplanteSchicht(e)||!e.monday)return;
+  allEinsaetzeGemerkt(data).forEach(e=>{if(!geplanteSchicht(e)||!e.monday)return;
     const d=dayDate(e.monday,e.tag);if(!d)return;
     const a=parseHM(e.von||""),b=parseHM(e.bis||"");if(a==null||b==null)return;
     // 02.09.2026 — décision de Proprietaire, les 245 : LE JOUR SUIVANT SE CALCULE

@@ -12,7 +12,7 @@
 //  « quand il y a le Ausfallschicht ça coupe toujours », budget 80/100 %) ;
 //  l'homme erfasst → eingereicht → genehmigt/abgelehnt → abgerechnet.
 // ============================================================
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";
 // n°260 : la question « du matériel sort-il ce jour-là ? » a UNE seule réponse
 // dans la maison — celle du module Material, sous son nom métier. On l'importe
 // plutôt que d'en réécrire une variante qui divergerait (le voisin `dateien`
@@ -21,7 +21,7 @@ import { keinMaterialAusgang } from "../material/logic.js";
 // PN-19 : interrupteur de la correction des périodes — AUS tant qu'il n'est pas allumé.
 import { schalterAn } from "../../data/backendFlag.js";
 export const PN19_SCHALTER = "projekte:ist_korrektur_perioden";
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { clean, euro, zahlAusDe, namensSchluessel } from "../../lib/format.js";
 // n°114 : la règle « seul un Nachtrag accordé compte » vit déjà là — on la
 // réutilise plutôt que d'en écrire une seconde qui divergerait un jour.
@@ -50,7 +50,7 @@ export const NACHTRAG_TYP = {
 export const BEHINDERUNG_NT_SCHALTER = "n3:q2_reste_1213";
 export const behinderungNachtragAn = () => { try { return readFromKarte()[BEHINDERUNG_NT_SCHALTER] === "an"; } catch { return false; } };
 
-const R2 = (x) => Math.round((+x || 0) * 100) / 100; export const zahlDe = (x) => String(R2(x)).replace(".", ","); // W3 · 27.10 : « 335,6 h » — la donnée reste un nombre, seul le texte parle allemand
+const R2 = (x) => Math.round((+x || 0) * 100) / 100; export const zahlDe = (x) => R2(x).toLocaleString("de-DE", { maximumFractionDigits: 2 }); // W3 · 27.10 : « 335,6 h » — la donnée reste un nombre, seul le texte parle allemand
 
 /* ------------------------------------------------------------
  *  BUGS-947 · n°319 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,
@@ -414,7 +414,7 @@ export function budgetStand(projekt, ist, nachtraege = []) {
 export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene = [], bautagebuch = null } = {}) {   // N3 6.T7 : `bautagebuch` = les entrées lues (bautagebuch_liste), lues seulement clé AN
   if (!projekt || !ist) return [];
   const g24 = schalterAn(NACHTRAG_G24_SCHALTER); const eigene = (vorhandene || []).filter((n) => n.projektId === projekt.id && n.status !== "abgelehnt" && !(g24 && n.status === "storniert"));   // G24 n°669 : sous AN, un Nachtrag storniert ne bloque plus son candidat (des heures saisies par erreur puis stornées reviennent) ; AUS = la ligne d'avant
-  const schon = new Set(eigene.map((n) => n.ref).filter(Boolean));
+  const schon = new Set(eigene.flatMap((n) => [n.ref, ...(Array.isArray(n.refs) ? n.refs : [])]).filter(Boolean));   // G 16 : `refs` = les Schichten d'un Nachtrag de groupe (nachtragGruppe1223.js)
   // PJ-02 (07.11.2026) : les Nachträge saisis AVANT la ref stable portent l'ancienne ref (rang de ligne).
   // Elle bloque encore son candidat tant que la ligne n'a pas bougé (`alt`), et, si elle a bougé,
   // par l'objet que le Nachtrag a gardé (date · chantier · nom — le début de son Betreff).
@@ -625,7 +625,7 @@ function baustellenRegisterRoh({ weeks = [] } = {}) {   // revue 11.11 (PJ2) : l
       namen: [...c.namen.keys()],
       anrs: [...c.anrs].sort(), pnrs: [...c.pnrs].sort(),
       shareIds: [...c.shareIds].sort(), saps: [...c.saps].sort(),
-      schichten: c.schichten, wochen: [...c.wochen].sort(),
+      schichten: c.schichten, wochen: [...c.wochen].sort((a, b) => (+montagVonWeekTag(a) || 0) - (+montagVonWeekTag(b) || 0) || String(a).localeCompare(String(b))),   // P1 23.12 : dans le temps — en texte, « 02.11 » passait avant « 31.08 »
     });
   }
   return [...jeKunde.entries()].map(([kunde, eintraege]) => ({

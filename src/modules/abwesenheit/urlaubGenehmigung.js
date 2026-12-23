@@ -62,8 +62,8 @@ export function vorschauZeile(v) {
   if (v.art === "schonGebucht") return "Bereits vom Konto abgezogen";
   if (v.art === "nichtGelesen") return "Rest nicht gelesen — die Bürotage konnten nicht geladen werden";   // N4 (13.12) : useUrlaubVorschau, lecture de state:buero tombée
   const folge = v.folgejahr > 0 ? ` (+${v.folgejahr} außerhalb ${v.jahr || "des Kontojahres"})` : "";
-  if (v.vorher == null) return `${v.tage} Urlaubstag(e)${folge} · Rest unbekannt (kein Anspruch hinterlegt)`;
-  return `Rest ${v.vorher} → ${v.nachher} (−${v.tage} Tag(e))${folge}${v.insMinus ? " · ⚠ Konto geht ins Minus" : ""}`;
+  if (v.vorher == null) return `${v.tage} ${v.tage === 1 ? "Urlaubstag" : "Urlaubstage"}${folge} · Rest unbekannt (kein Anspruch hinterlegt)`;
+  return `Rest ${v.vorher} → ${v.nachher} (−${v.tage} ${v.tage === 1 ? "Tag" : "Tage"})${folge}${v.insMinus ? " · ⚠ Konto geht ins Minus" : ""}`;
 }
 
 /** 02-K3 : der Text der Rückfrage „Antrag genehmigen?“. */

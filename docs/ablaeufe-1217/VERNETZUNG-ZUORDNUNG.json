@@ -6706,7 +6706,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:47 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.psaAusgabeUnterschrift"
@@ -6718,7 +6718,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:47 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.psaAusgabeUnterschrift"
@@ -6730,7 +6730,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:47 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.psaAusgabeUnterschrift"
@@ -9670,7 +9670,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/MaChatSchichten.jsx:526 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/MaChatSchichten.jsx:527 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maSchreibt"
@@ -9682,7 +9682,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/MaChatSchichten.jsx:526 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/MaChatSchichten.jsx:527 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maSchreibt"
@@ -9694,7 +9694,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/MaChatSchichten.jsx:526 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/MaChatSchichten.jsx:527 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maSchreibt"
@@ -9706,7 +9706,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/MaChatSchichten.jsx:526 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/MaChatSchichten.jsx:527 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V12",
    "gruppe": "D4.chat.maSchreibt"
@@ -9910,7 +9910,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/MaChatSchichten.jsx:462 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/MaChatSchichten.jsx:463 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maKorrigiert"
@@ -9922,7 +9922,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/MaChatSchichten.jsx:462 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/MaChatSchichten.jsx:463 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maKorrigiert"
@@ -9934,7 +9934,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/MaChatSchichten.jsx:462 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/MaChatSchichten.jsx:463 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maKorrigiert"
@@ -9946,7 +9946,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/MaChatSchichten.jsx:462 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/MaChatSchichten.jsx:463 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V12",
    "gruppe": "D4.chat.maKorrigiert"
@@ -9958,7 +9958,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/MaChatSchichten.jsx:484 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/MaChatSchichten.jsx:485 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maKorrigiert"
@@ -9970,7 +9970,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/MaChatSchichten.jsx:484 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/MaChatSchichten.jsx:485 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maKorrigiert"
@@ -9982,7 +9982,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/MaChatSchichten.jsx:484 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/MaChatSchichten.jsx:485 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maKorrigiert"
@@ -9994,7 +9994,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/MaChatSchichten.jsx:484 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/MaChatSchichten.jsx:485 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V12",
    "gruppe": "D4.chat.maKorrigiert"
@@ -10438,7 +10438,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:96 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.1",
    "gruppe": "D4.chat.alleKanal"
@@ -10450,7 +10450,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:96 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.1",
    "gruppe": "D4.chat.alleKanal"
@@ -10462,7 +10462,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:96 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.1",
    "gruppe": "D4.chat.alleKanal"
@@ -10474,7 +10474,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:96 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V12",
    "gruppe": "D4.chat.alleKanal"
@@ -10486,7 +10486,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/teamRechte.js:76 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/teamRechte.js:79 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.1",
    "gruppe": "D4.chat.alleModeration"
@@ -10498,7 +10498,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/teamRechte.js:76 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/teamRechte.js:79 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.1",
    "gruppe": "D4.chat.alleModeration"
@@ -10510,7 +10510,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/teamRechte.js:76 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/teamRechte.js:79 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.1",
    "gruppe": "D4.chat.alleModeration"
@@ -10522,7 +10522,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/teamRechte.js:76 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/teamRechte.js:79 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V12",
    "gruppe": "D4.chat.alleModeration"
@@ -20395,7 +20395,7 @@
   },
   {
    "quelle": "D2",
-   "ref": "src/modules/projektierung/components/ProjektierungBereich.jsx:639",
+   "ref": "src/modules/projektierung/components/ProjektierungBereich.jsx:699",
    "ablauf": null,
    "gestes": [
     "projektierung.dossierSpeichern"
@@ -20442,7 +20442,7 @@
   },
   {
    "quelle": "D2",
-   "ref": "src/modules/projektierung/wochenplanBindung.js:40",
+   "ref": "src/modules/projektierung/wochenplanBindung.js:41",
    "ablauf": null,
    "gestes": [
     "D2.projektierung.tafelAufgaben"
@@ -21288,7 +21288,7 @@
    "fall": "nie_gelesen",
    "regler": "Autonomie-Stufe der Ereignis-Abläufe (ausfall, neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf, ln_abgelehnt, planaenderung)",
    "brancher": "Client meldet nur das Ereignis; die Stufe muss im Server-Ablauf gelesen werden und Schritt 2–4 (Vorschlag, nach Ja, selbst) auslösen.",
-   "beleg": "src/modules/zwillingZustand/laden.js:55",
+   "beleg": "src/modules/zwillingZustand/laden.js:63",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingZustand"
@@ -21946,7 +21946,7 @@
    "fall": "nie_gelesen",
    "regler": "Frist eines Klaerungsfalls",
    "brancher": "Die Frist wird nur als 'ueberfaellig' angezeigt; kein Code erinnert. Als Regler: Stufe 1 = Glocke bei Ablauf an die Einsatzleitung.",
-   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:277",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:279",
    "domaene": "lohn",
    "lot": "V11",
    "gruppe": "lohn"
@@ -22044,7 +22044,7 @@
    "fall": "nie_gelesen",
    "regler": "Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen",
    "brancher": "lohnKlaerungRepository liest keinen Regler; ein Anschluss wäre ein Leser vor anlegen/fragen, der nur Stufe 1–2 zulässt.",
-   "beleg": "src/modules/lohn/klaerung.js:765",
+   "beleg": "src/modules/lohn/klaerung.js:767",
    "domaene": "lohn",
    "lot": "V11",
    "gruppe": "lohn"
@@ -29696,7 +29696,7 @@
    "quelle": "D2",
    "id": "D2.projekte1.49",
    "was": "Nachtrag : droit nachtrag (erfassen) / nachtrag_entscheiden (genehmigt/abgelehnt) séparés",
-   "beleg": "src/lib/roles.js:1139-1140 ; src/modules/projekte/repository.js:755",
+   "beleg": "src/lib/roles.js:1139-1140 ; src/modules/projekte/repository.js:759",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -29786,7 +29786,7 @@
    "quelle": "D2",
    "id": "D2.projekte1.58",
    "was": "Import LV / LV DB : rien de saisi n'est perdu à la fusion ; contrôle au centime",
-   "beleg": "src/modules/projekte/lvImport.js:102 ; src/modules/projekte/lvDb.js:192",
+   "beleg": "src/modules/projekte/lvImport.js:102 ; src/modules/projekte/lvDb.js:193",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -29816,7 +29816,7 @@
    "quelle": "D2",
    "id": "D2.projekte2.61",
    "was": "Une cause = un Nachtrag vivant (rouvrir un abgelehnt dont la cause est re-réclamée est refusé)",
-   "beleg": "src/modules/projekte/repository.js:701-702",
+   "beleg": "src/modules/projekte/repository.js:705-702",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -29826,7 +29826,7 @@
    "quelle": "D2",
    "id": "D2.projekte2.62",
    "was": "abgerechnet exige la Rechnungs-Nr. ; Menge genehmigt ≥ 0 par position",
-   "beleg": "src/modules/projekte/repository.js:705 ; src/modules/projekte/trackerStatus.js:146-158",
+   "beleg": "src/modules/projekte/repository.js:709 ; src/modules/projekte/trackerStatus.js:146-158",
    "art": "stufe",
    "standard": 0,
    "paie": false,
@@ -29876,7 +29876,7 @@
    "quelle": "D2",
    "id": "D2.projekte2.67",
    "was": "QM-Freigabe : seule la version suivie se libère ; retrait avec motif",
-   "beleg": "src/modules/projekte/qmFreigabe.js:146, 175",
+   "beleg": "src/modules/projekte/qmFreigabe.js:148, 175",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -32868,7 +32868,7 @@
   {
    "quelle": "DL",
    "id": "DL.lohn_monat_zu",
-   "was": "monatVerriegelt verweigert Anlegen (unter lohn:klaerung_monat_real auch ohne Monat, src/modules/lohn/klaerung.js:481), Verwerfen und Rücknahmen in geschlossenem Monat.",
+   "was": "monatVerriegelt verweigert Anlegen (unter lohn:klaerung_monat_real auch ohne Monat, src/modules/lohn/klaerung.js:483), Verwerfen und Rücknahmen in geschlossenem Monat.",
    "beleg": "src/modules/lohn/klaerung.js:455",
    "art": "stufe",
    "standard": 0,
@@ -36408,7 +36408,7 @@
   {
    "ablauf": "D4.phasec.akteUndCheckliste",
    "nr": 2,
-   "text": "Le suivi du plan n'existe que si l'écran est ouvert (src/modules/phasec/PhaseCSchirme.jsx:436).",
+   "text": "Le suivi du plan n'existe que si l'écran est ouvert (src/modules/phasec/PhaseCSchirme.jsx:437).",
    "art": "E2 Server-Takt",
    "ziel": null,
    "domaene": "terrain",
@@ -40038,7 +40038,7 @@
   {
    "ablauf": "DL.lohn.rechnungsausgangImport",
    "nr": 1,
-   "text": "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2790) braucht das Register.",
+   "text": "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2791) braucht das Register.",
    "art": "E1 Endsignal als Ereignis",
    "ziel": "DL.lohn.monatAbschluss",
    "domaene": "lohn",
@@ -41241,6 +41241,7 @@
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
+    "src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js",
     "src/modules/tagesbericht/netzVorschlaege.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
@@ -41684,6 +41685,7 @@
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
+    "src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/tagesbericht/profilVerteilungV3.json",
     "src/modules/tagesbericht/zwillingLernenKomplett.js",

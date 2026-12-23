@@ -8,7 +8,7 @@
 //    · Artikel     — grille QR, Ausgeben / Zurücknehmen, étiquettes.
 //  Accès : Admin, Teamleiter, Chef, Einsatzplaner, Material-Manager.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-a · ui:entete_alle_1123 */ import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { nichtAllesGeladen, oderLuecke } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-a · ui:entete_alle_1123 */ import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";   // §17.20 : la barre de recherche de la maison (décision « a » de A, 09.11)
 import { tt } from "../../../i18n.js"; import MaterialZwillingPanel from "../../zwillingRegler/verhalten/MaterialZwilling.jsx"; /* Z1 F5b (13.12) : Rückgaben am Baustellenende, clé zwilling:modul_verhalten_1213 (AUS : rien) */ import { uebergabeWort } from "../ausgabeArtWort.js"; import { keinFalscherNullAn } from "../../../lib/keinFalscherNull.js"; import NichtGelesenZustand from "../../../components/NichtGelesenZustand.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // HOTFIX ausgabe-art (Inhaber 13.11.) : Persönlich / Abgelegt + Ort im Verlauf
 import { frage } from "../../../lib/frage.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
@@ -18,7 +18,7 @@ import { frage } from "../../../lib/frage.js"; import Hinweis from "../../../com
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js"; import { baustellenQrAn } from "../baustellenQr.js"; import { QrDoppelte, QrCodeAendern, QrVerlauf } from "./MaterialQrCodes.jsx"; import { bsQrTokenAusText, BS_QR_AUS } from "../baustellenQrLogik.js";   // Meldung 11 : Ausgabe-QR je Baustelle
 import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
-import { berlinDatum, berlinZeit, berlinTag } from "../../../lib/dates.js"; import { abschlussRepository } from "../../abschluss/repository.js";
+import { berlinDatum, berlinZeit, berlinTag, heuteIso } from "../../../lib/dates.js"; import { abschlussRepository } from "../../abschluss/repository.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js"; import { dateiFuerAnsicht } from "../../../lib/dateiGemerkt.js";   // 18.11 lenteur : pièce AFFICHÉE au montage (perf:datei_ansicht_merken, AUS = getFile tel quel)
 import ContactActions from "../../../components/ContactActions.jsx";
@@ -48,7 +48,7 @@ import {
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
 import MaterialVorschlaege from "./MaterialVorschlaege.jsx";
-import MaterialBaustellen from "./MaterialBaustellen.jsx";
+import MaterialBaustellen from "./MaterialBaustellen.jsx"; import { echtzeitOrdnen, ECHTZEIT_SCHRITT } from "../echtzeitOrdnung.js";
 import { zustandWort } from "../baustelleArtikelweise.js"; import { einheitenAufBaustelle } from "../baustellenSicht.js";
 import KpiKachel from "../../../components/KpiKachel.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // 11.11 · revue c-material : « 5,5 » d'un article au mètre devenait 55 dans un champ numérique natif (AUD-D09-301)
 import { verfolgungKpiKacheln, mengeKachel, einheitenWort } from "../verfolgungKpis.js"; import { useBerlinJetzt } from "../hooks.js";
@@ -155,16 +155,18 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // — sans elles, `materialPlanStatus` ne peut pas le dire.
   const echtzeit = useMemo(() => echtzeitUebersicht({ inventar, bewegungen, weeks, rueckgaben }),
     [inventar, bewegungen, weeks, rueckgaben]);
-  const [echtzeitStatus, setEchtzeitStatus] = useState("");
+  const [echtzeitStatus, setEchtzeitStatus] = useState(""), [echtzeitBis, setEchtzeitBis] = useState(ECHTZEIT_SCHRITT);   // A4 23.12 : le réel d'abord, puis « Weitere zeigen »
+  const echtzeitZeilen = useMemo(() => ((echtzeitStatus === "storniert" || echtzeitStatus === "fehlgeschlagen") ? echtzeitHistorie({ inventar, bewegungen }) : echtzeitOrdnen(echtzeit, heuteIso()))
+    .filter((r) => !echtzeitStatus || r.status === echtzeitStatus), [echtzeit, echtzeitStatus, inventar, bewegungen]);
   // Bloc 22 : « le matériel retourne AUTOMATIQUEMENT au Lager » — une
   // Übergabe jamais répondue depuis 14 jours est verbuchée fehlgeschlagen
   // (retour documenté, l'Ausgabe reste visible). Une seule fois par id.
-  const fehlschlagGebucht = useRef(new Set()); const qrRufe = useRef(new Map()); // 27.10.2026 · audit n°7 — les envois en vol du réglage QR (`qrKategorieRuf`)
+  const fehlschlagGebucht = useRef(new Set()); const qrRufe = useRef(new Map()); const automatik = useAutomatikDarf(); // 23.12.2026 : app_config pas lue = la clé de la veille ne retient plus, la veille attend · 27.10.2026 · audit n°7 — les envois en vol du réglage QR (`qrKategorieRuf`)
   useEffect(() => {
     // MT-03 · E2 : la veille écrit au nom du « System ». Sous sa clé (fehlschlagWache.js, AUS),
     // seul un rôle qui a le droit d'écrire le Material la déclenche (un Teamleiter en lecture seule n'écrit
     // plus le Fehlschlag). AUS = l'écran d'aujourd'hui ; retirer un droit ne se fait pas sans interrupteur.
-    if (wacheAussetzen(darfIchSchreiben)) return;
+    if (!automatik) return; if (wacheAussetzen(darfIchSchreiben)) return;
     for (const b of fehlgeschlageneKandidaten(bewegungen, new Date(), 14)) {
       if (fehlschlagGebucht.current.has(b.id)) continue;
       fehlschlagGebucht.current.add(b.id);
@@ -191,7 +193,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           toast && toast(`${tt("Fehlschlag-Rückbuchung")} ${tt("fehlgeschlagen")}: ${err.message}`, "err");
         });
     }
-  }, [bewegungen]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [bewegungen, automatik]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Bloc 20 : qui est PLANIFIÉ sur une Baustelle — le destinataire normal
   // du transfert ; un autre nom exige un Grund.
@@ -648,7 +650,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
         if (z.ausnahmen.some((a) => a.art !== "defekt" && a.art !== "transfer")) offenGeblieben += 1;
       }
       toast && toast("✓ " + gebucht + " " + tt("Rückgabe(n) gebucht")
-        + (offenGeblieben ? " — " + offenGeblieben + " " + tt("Position(en) bleiben offen") : ""));
+        + (offenGeblieben ? " — " + offenGeblieben + " " + tt(offenGeblieben === 1 ? "Position bleibt offen" : "Positionen bleiben offen") : ""));
       setSammelOrt(null); setSammelAus({});
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setSammelBusy(false);
@@ -877,7 +879,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                 <th>{tt("Standort")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th>
                 <th>{tt("Letzte Bewegung")}</th><th>{tt("Datum")}</th><th>{tt("Status")}</th>
               </tr></thead><tbody>
-                {((echtzeitStatus === "storniert" || echtzeitStatus === "fehlgeschlagen") ? echtzeitHistorie({ inventar, bewegungen }) : echtzeit).filter((r) => !echtzeitStatus || r.status === echtzeitStatus).slice(0, 200).map((r, i) => ( /* BA-05 · RETEST l.218 : l'histoire annulée, à part */
+                {echtzeitZeilen.slice(0, echtzeitBis).map((r, i) => ( /* BA-05 · RETEST l.218 : l'histoire annulée, à part */
                   <tr key={i}>
                     <td className="b" data-l={tt("Material")}>📦 {r.material}</td><td className="r tnum" data-l={tt("Menge")}>{r.menge}</td>
                     <td data-l={tt("Standort")}>{r.standort}</td><td data-l={tt("Baustelle")}>{r.baustelle}</td><td data-l={tt("Empfänger")}>{r.empfaenger}</td>
@@ -890,6 +892,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                 {!echtzeit.length && <tr><td colSpan={8} className="fns mat-leer">{tt("Kein Material erfasst.")}</td></tr>}
               </tbody></table>
             </div>
+            {echtzeitZeilen.length > echtzeitBis && <button type="button" className="btn-ghost sm no-print" data-anker="material.echtzeit.mehr" onClick={() => setEchtzeitBis((n) => n + ECHTZEIT_SCHRITT * 2)}>
+              {tt("Weitere zeigen")} ({echtzeitBis} {tt("von")} {echtzeitZeilen.length})</button>}
           </div>
         </section>
         {/* 05.09.2026, ronde PREMIUM — cette ligne OUVRE un onglet : c'est
@@ -1018,7 +1022,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               </div>
             )}
             {!offen.length
-              ? <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Alles zurück im Lager — nichts offen.")}</span></div>
+              ? <div className="okrow" style={{ marginTop: 8 }}>{nichtAllesGeladen() ? "" : "✓"} <span>{tt(oderLuecke("Alles zurück im Lager — nichts offen."))}</span></div>
               : <div className="kf-liste" style={{ marginTop: 10 }}>
                   {offen.map((o) => {
                     const a = artById.get(o.artikelId);

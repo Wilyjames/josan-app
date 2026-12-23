@@ -94,3 +94,8 @@ export function abschnittFinden(wurzel, titel, uebersetzen = tt) {
   }
   return null;
 }
+
+//  23.12.2026 — un compte sans fiche : quoi faire, et le mot de passe reste modifiable. Clé livrée AUS : le texte nu
+//  d'aujourd'hui. Écran : modules/ma-profil/ProfilOhneAkte.jsx. Fiche : docs/schalter/ma-profil-ohne-akte-1223.md
+export const MA_PROFIL_OHNE_AKTE_SCHALTER = "ma:profil_ohne_akte_1223";
+export function ohneAkteHilfeAn() { try { return schalterAn(MA_PROFIL_OHNE_AKTE_SCHALTER) === true; } catch { return false; } }

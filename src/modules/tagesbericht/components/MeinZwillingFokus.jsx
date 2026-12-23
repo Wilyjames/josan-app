@@ -14,7 +14,7 @@
 //  Les gestes : ceux d'hier (passés par MeinZwilling.jsx ; netz_schritt_erledigt). Styles : CE composant (préfixe tb-mzf-,
 //  jetons --tbd-*), rendus avec lui, donc seulement sous la clé.
 // ============================================================
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"; import { ProjektAuftraege } from "../../zwillingRegler/vernetzung/ZwillingAuftraege.jsx";
 import { tt } from "../../../i18n.js"; import { lesbarAn, mzRuheTitel, mzRuheSatz, ohneAbo } from "../../../lib/lesbarErledigt1215.js"; import { zustandAn, zustandStand, zustandVersion, zustandAbonnieren } from "../../zwillingZustand/zustand.js"; import { conceptResteAn } from "../../zwillingRegler/conceptReste/schalter.js"; import { gemeinsamOffen } from "../../zwillingRegler/conceptReste/EinZustand.jsx"; import { gemeinsamZahlMeine } from "../../zwillingRegler/conceptReste/gemeinsamFilter.js";
 import { ERLEDIGT_LABEL, weitergebenText } from "../ablauf.js";
 import StartIcon from "../../smart/components/StartIcon.jsx";
@@ -209,7 +209,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
       <style>{CSS}</style>
       {kopf}{vorne}
       {kinder}
-      {zusatz}
+      {zusatz}{titel !== "Was bei dir liegt" ? <ProjektAuftraege /> : null}{/* P3 (23.12) : sans cette carte, personne ne peut dire Ja, Nein ou Einspruch ici ; les ordres des projets seulement ; pas dans la Lage (MZ_TITEL_LAGE) ; clé vernetzung:wirkung_projekte_1217 AUS : rien */}
       {breitStil()}
     </div>
   );

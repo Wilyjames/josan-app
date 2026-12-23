@@ -188,6 +188,7 @@ export function zuordnungStatusInfo(status) {
     case "bestaetigt": return { farbe: "gruen",  label: "bestätigt" };
     case "manuell":    return { farbe: "blau",   label: "manuell zugeordnet" };
     case "abgelehnt":  return { farbe: "orange", label: "abgelehnt (pauschal)" };
+    case "gemeinkosten": return { farbe: "grau", label: "Gemeinkosten, keine Entscheidung nötig" };   // A6 (23.12.)
     case "automatisch": return { farbe: "gruen", label: "automatisch zugeordnet" };   // R3.4 S3
     case "vorschlag":
     default:           return { farbe: "grau",   label: "Vorschlag offen" };
@@ -1253,11 +1254,16 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
     pauschalItems, nichtUmgelegtCt, offenCt, satzJe };
 }
 
+/** A6 (23.12.2026) : die Quelle in Worten, nie der Schlüssel aus dem Code (« [material_ausgabe] »). */
+export const KOSTEN_QUELLE_WORT = { material_ausgabe: "Material-Ausgabe", material_defekt: "Material-Defekt", material_miete: "Mietmaterial", material_verlust: "Material-Verlust",
+  kraftstoff_anfrage: "Kraftstoff-Anfrage", kraftstoff_belegdifferenz: "Belegdifferenz Kraftstoff", kraftstoff_postfach: "Kraftstoff-Postfach", kraftstoff_rueckzahlung: "Kraftstoff-Rückzahlung",
+  fuhrpark_ereignis: "Fuhrpark-Ereignis", fuhrpark_kosten: "Fuhrpark-Kosten", fuhrpark_versicherung: "Kfz-Versicherung", unterkunft: "Unterkunft", schulung: "Schulung" };
+export const kostenQuelleWort = (q) => { const k = clean(q); return KOSTEN_QUELLE_WORT[k] || (/^[a-z]+(?:_[a-z]+)*$/.test(k) ? k.split("_").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("-") : k); };   // S2 : une quelle inconnue se lit aussi en mots
 export function kostenPositionLabel(kp) {
   if (!kp) return "—";
   // Regel 4 : une position DÉRIVÉE dit d'où elle vient — sa source fait
   // partie de son nom dans la file de validation.
-  const quelle = kp.abgeleitet && clean(kp.quelle) ? ` [${clean(kp.quelle)}]` : "";
+  const quelle = kp.abgeleitet && clean(kp.quelle) ? ` [${kostenQuelleWort(kp.quelle)}]` : "";
   if (kp.bezeichnung) return clean(kp.bezeichnung) + quelle;
   if (kp.kategorie === "frei") return (clean(kp.kategorieFrei) || "Freie Kategorie") + quelle;
   return (kp.kategorie || "Kosten") + quelle;
@@ -1788,18 +1794,21 @@ const CSV_SEAU_WORT = {
 /** R3.3 — les seaux « ohne Baustelle » comme LIGNES d'export, aux colonnes de
  *  la Rentabilität : la Summe les contient, les lignes doivent les porter
  *  (CSV, PDF et Excel lisent ce même helper). */
+/** A6 (23.12.2026) — « Sonstige » der Summe samt Gemeinkosten ohne Baustelle : die Spalten der Summe ergeben ihre Kosten. */
+export const sonstigeMitSeauen = (summe) => eur2(rundCt(+((summe || {}).sonstige) || 0) + seauExportZeilen({ summe }).reduce((s, z) => s + rundCt(z.sonstige), 0));
+const rundCt = (x) => Math.round((+x || 0) * 100);
 export function seauExportZeilen(res) {
   return ((res && res.summe && res.summe.seaue) || []).map((x) => {
     const b = +x.betrag || 0;
     return { baustelle: CSV_SEAU_WORT[x.art] || x.art, art: x.art, erloes: 0,
-      lohn: CSV_LOHN_SEAUE.has(x.art) ? b : 0, kraftstoff: 0, material: 0, unterkunft: 0, sonstige: 0,
+      lohn: CSV_LOHN_SEAUE.has(x.art) ? b : 0, kraftstoff: 0, material: 0, unterkunft: 0, sonstige: CSV_LOHN_SEAUE.has(x.art) ? 0 : b,   // A6 (23.12.) : Gemeinkosten standen nur in « Kosten », die Spalten ergaben die Summe nicht
       pauschalUmlage: 0, kosten: b, gewinn: -b, marge: null };
   });
 }
 export const LOHN_UNBEKANNT_EXPORT_SCHALTER = "statistik.lohn_unbekannt_export"; export function lohnUnbekanntExportAn() { try { return statSchalterAn(LOHN_UNBEKANNT_EXPORT_SCHALTER); } catch { return false; } } export function rentabilitaetExportSicht(res, { lohnUnbekannt = false, ohneSatz = 0 } = {}) { if (!res || !lohnUnbekanntExportAn()) return { res, hinweis: null, lohnUnbekannt: false }; const leer = { lohn: null, kosten: null, gewinn: null, marge: null, lohnUnbekannt: true }; const betroffen = (res.zeilen || []).filter((z) => z && (lohnUnbekannt || z.lohnFehlt)); const zeilen = (res.zeilen || []).map((z) => (z && (lohnUnbekannt || z.lohnFehlt) ? { ...z, ...leer } : z)); const summe = betroffen.length && res.summe ? { ...res.summe, ...leer } : res.summe; const teile = []; if (lohnUnbekannt) teile.push("Lohn unbekannt: Für diesen Zeitraum liegen keine Lohnkosten vor. Lohn, Kosten, Gewinn und Marge bleiben leer — ohne Lohn wären Gewinn und Marge zu hoch."); else if (betroffen.length) teile.push(`Lohn unbekannt für ${betroffen.length} Baustelle(n): ${betroffen.map((z) => z.baustelle).join(", ")}. Dort und in der Summe bleiben Lohn, Kosten, Gewinn und Marge leer.`); if (!lohnUnbekannt && +ohneSatz > 0) teile.push(`${+ohneSatz} Mitarbeiter ohne Lohnsatz: Ihre Stunden zählen mit 0 € — Lohn und Kosten sind zu niedrig, Gewinn und Marge zu hoch.`); return { res: { ...res, zeilen, summe }, hinweis: teile.length ? teile.join(" ") : null, lohnUnbekannt: betroffen.length > 0 }; }   /* GF-10 (G15, source d59681812b) : UN LOHN INCONNU N'EST PAS ZÉRO dans les fichiers — sous statistik.lohn_unbekannt_export, la vue d'export laisse vides Lohn, Kosten, Gewinn et Marge là où le Lohn manque, et dit pourquoi ; AUS : le fichier d'avant, à l'octet. Le CSV de la Rentabilité — mêmes colonnes que l'écran, total compris. */
 export const OHNE_LOHN_WORT = "(ohne Lohn)"; export function rentabilitaetCsv(res, { ohneLohn = false, hinweis = null } = {}) {   // mod-statistik 15 (11.11.2026) : profil sans Lohn (ni taux ni agrégat) — les en-têtes le DISENT, le fichier ne présente plus Kosten, Gewinn et Marge comme complets
   const o = ohneLohn ? " " + OHNE_LOHN_WORT : ""; const kopf = ["Baustelle", "Kunde", "Erloes", ohneLohn ? "Lohn (nicht sichtbar)" : "Lohn", "Kraftstoff", "Material",
-    "Unterkunft", "Sonstige", "Pauschal-Umlage", "Kosten" + o, "Gewinn" + o, "Marge%" + o];
+    "Unterkunft", "Sonstige", "Pauschal-Umlage", "Kosten" + o, "Gewinn mit Plan" + o, "Marge%" + o];
   const zeile = (r, name) => [name, r.kunde || "", r.erloes, r.lohnUnbekannt ? "unbekannt" : r.lohn, r.kraftstoff,   // GF-10 : lohnUnbekannt ne vient que de la vue d'export (EIN)
     r.material, r.unterkunft || 0, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn,
     r.marge == null ? "" : r.marge].map(csvFeld).join(";");
@@ -1810,7 +1819,7 @@ export const OHNE_LOHN_WORT = "(ohne Lohn)"; export function rentabilitaetCsv(re
     [z.baustelle, "", z.erloes, z.lohn, z.kraftstoff, z.material, z.unterkunft, z.sonstige, z.pauschalUmlage,
       z.kosten, z.gewinn, ""].map(csvFeld).join(";"));
   // La somme du fichier est celle de l'écran — sinon l'export ne se vérifie pas.
-  const summe = res && res.summe ? [zeile({ ...res.summe, kunde: "" }, "Summe")] : [];
+  const summe = res && res.summe ? [zeile({ ...res.summe, sonstige: sonstigeMitSeauen(res.summe), kunde: "" }, "Summe")] : [];
   return rentabilitaetCsvMitVma(res, [kopf.join(";"), ...zeilen, ...seauZeilen, ...summe], ohneLohn).concat(hinweis ? [["Hinweis", hinweis].map(csvFeld).join(";")] : []).join("\r\n") + "\r\n";   // GF-10 : sans hinweis (AUS), le fichier d'avant
 }
 

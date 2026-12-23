@@ -32,14 +32,17 @@ export default function DatevPnrUebernahme({ sd, setStammdaten, gesperrt = false
   const [text, setText] = useState(textAnfang);
   const [wahl, setWahl] = useState({});
   const [haken, setHaken] = useState({});        // { [nr]: true|false } — Abweichung vom Vorschlag
-  const [ergebnis, setErgebnis] = useState(null);
+  const [ergebnis, setErgebnis] = useState(null); const [fehler, setFehler] = useState("");
   const vorschau = useMemo(() => pnrVorschau(sd, text, { wahl }), [sd, text, wahl]);
   if (sperre) return null;
   const an = (z) => ANKREUZBAR.includes(z.status) && (haken[z.nr] ?? z.an);
   const zeilen = vorschau.map((z) => ({ ...z, an: an(z) }));
   const n = zeilen.filter((z) => z.an).length;
   const uebernehmen = () => {
-    setErgebnis(uebernahmeAusfuehren({ sd, zeilen, gesperrt, drole, setStammdaten, journal })); setHaken({});
+    const r = uebernahmeAusfuehren({ sd, zeilen, gesperrt, drole, setStammdaten, journal });
+    if (!r.fertig) { setErgebnis(r); setHaken({}); return; }
+    setErgebnis(null); setFehler("");
+    r.fertig.then((ok) => { if (ok) { setErgebnis(r); setHaken({}); } else setFehler(tt("Nicht gespeichert — der Server hat die Änderung nicht übernommen. Bitte neu laden und erneut versuchen.")); });
   };
   const zuruecksetzen = () => { setText(""); setWahl({}); setHaken({}); setErgebnis(null); };
   return (
@@ -56,6 +59,7 @@ export default function DatevPnrUebernahme({ sd, setStammdaten, gesperrt = false
               placeholder={"Nachname, Vorname;123"} onChange={(e) => { setText(e.target.value); setErgebnis(null); }} />
           </label>
           <div className="hint" role="note">{tt("Nichts wird geschrieben, bevor du „Übernehmen“ drückst — und dann nur die angekreuzten Zeilen. Zeilen ohne eindeutige Person werden nie übernommen.")}</div>
+          {fehler && <div className="hint rot" role="alert" data-testid="pnr-uebernahme-fehler">{fehler}</div>}
           {zeilen.length > 0 && (
             <div className="table-scroll"><table className="tbl tbl-karten loehne" data-testid="pnr-uebernahme-tabelle">
               <thead><tr>

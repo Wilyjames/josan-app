@@ -12,7 +12,7 @@ const lies = (p) => fs.readFileSync(p, "utf8");
 describe("Z1 audit-fix 13.12 — Material, Projektierung, listes natives", () => {
   it("useMaterial rend gelesen / fehler", () => {
     const s = lies("src/modules/material/hooks.js");
-    expect(s).toMatch(/laedt: q\.isLoading, gelesen: q\.data !== undefined, fehler: !!q\.isError && q\.data === undefined,/);
+    expect(s).toMatch(/laedt: q\.isLoading, gelesen: q\.data !== undefined && !ungelesen, fehler: \(!!q\.isError && q\.data === undefined\) \|\| ungelesen,/);
   });
   it("MaterialModulKopf : non lu → « Inventar nicht gelesen » et LeseFehlerHinweis, plus « 0 Artikel im Inventar »", () => {
     const s = lies("src/modules/material/components/MaterialModulKopf.jsx");

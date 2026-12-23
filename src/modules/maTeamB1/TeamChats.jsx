@@ -6,7 +6,8 @@
 //  pied du héros, bouton flottant) : team-b1.css, écrit à la main, jetons MA seulement.
 //  Aucune feuille de team.html. Données : chatsZeilen.js (inchangé) ; comportements : props.
 // ============================================================
-import { useState } from "react"; import { useWurzelMarke } from "../gemeinsam/wurzelMarke.js";
+import { abteilungWofuer } from "../ma-design/infoSatz.js";
+import SchnellMelden from "./SchnellMelden.jsx"; import { useState } from "react"; import { useWurzelMarke } from "../gemeinsam/wurzelMarke.js";
 import "./team-b1.css";
 import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
 import { ABTEILUNG_IKONEN, ABTEILUNG_IKONE_LEER } from "../../lib/abteilungIkonen.js";
@@ -22,7 +23,7 @@ import { fadenFarben } from "./fadenFarbe.js";   // MA-13 (Proprietaire : « mul
 const SUCHE = "M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5Zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z";
 const ZURUECK = "M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6 4.6-4.6Z";
 // FIX-TEAM 09.11 (passe sombre) : groupe et Brett lisent la table partagée — --tx-muted / --mx-avatar-neu devenaient pâles en sombre (2,5 / 2,1:1)
-const AB = { bau: "var(--mx-team-bau)", alle: "var(--mx-team-alle)", gruppe: ABTEILUNG_IKONE_LEER.farbe, unterweisung: "var(--mx-team-unterweisung)", sakra: "var(--mx-team-sakra)", brett: ABTEILUNG_IKONEN.brett.farbe };
+const AB = { direkt: "var(--mx-team-alle)", bau: "var(--mx-team-bau)", alle: "var(--mx-team-alle)", gruppe: ABTEILUNG_IKONE_LEER.farbe, unterweisung: "var(--mx-team-unterweisung)", sakra: "var(--mx-team-sakra)", brett: ABTEILUNG_IKONEN.brett.farbe };
 
 const WAEHLE = (
   <div className="mx-tempty">
@@ -85,7 +86,7 @@ function Zeile({ r, onOeffne, heute = false }) {
 
 export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {}, held = null, pushAus = false, nurLesen = false, tab = "list",
   onOeffne = () => {}, onTab = () => {}, onCheckin = () => {}, onNeu = () => {}, onAntraege = () => {}, onEinschalten = () => {}, onSpaeter = () => {},
-  breit = false, rechts = null, antraegeOffen = 0, vb = null }) { const dkMarke = useWurzelMarke("data-mx-team-dk", null, ".maapp"); /* M3 12.11 PR-verw-l-06 : .maapp:has(.mx-team-dk)>:not(…) → .maapp[data-mx-team-dk]>:not(…) */
+  breit = false, rechts = null, antraegeOffen = 0, vb = null, einreichen = null, onBlatt = null }) { const dkMarke = useWurzelMarke("data-mx-team-dk", null, ".maapp"); /* M3 12.11 PR-verw-l-06 : .maapp:has(.mx-team-dk)>:not(…) → .maapp[data-mx-team-dk]>:not(…) */
   const z = { chats: 0, fuerDich: 0, mitteilungen: 0, archiviert: 0, ...zahlen };
   // FIX-TEAM 09.11 · AUDIT DE PARITÉ G2 (A 00:35Z) : la recherche de l'ancien MaChat (TeamSuche + teamHeld.trifft) —
   // Baustelle, Kolleg:in ou Abteilung ; elle filtre les fils ET l'annuaire, l'état vide le dit.
@@ -150,6 +151,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
             )}
           </div>
         )}
+        {!nurLesen && <SchnellMelden einreichen={einreichen} onBlatt={onBlatt} />}
         {/* FIX-TEAM 09.11 (APRÈS-A, A 00:17Z) : le bandeau Benachrichtigungen reste, discret, SOUS la carte verte */}
         {pushAus && (
           <div className="mx-team-push" role="status">
@@ -179,7 +181,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
             {verzeichnis.map((r) => (
               <button type="button" key={r.id} className="mx-row" data-a="w-open" data-v={r.id} data-verz="1" onClick={() => onOeffne(r)} style={{ "--c": r.farbe }}>
                 <span className="mx-cav" data-ikone={r.motiv} style={{ "--c": r.farbe }}><I d={r.ikone || IKONE.gruppe} /></span>
-                <span className="mx-tx"><b>{r.titel}</b><small>{r.art === "dispo" ? "Einsatzplan, Schichten, Verfügbarkeit" : "Direkt an die Abteilung"}</small></span>
+                <span className="mx-tx"><b>{r.titel}</b><small>{r.art === "dispo" ? "Einsatzplan, Schichten, Verfügbarkeit" : abteilungWofuer(r.schluessel)}</small></span>
                 {r.ungelesen > 0 && <i className="mx-ub">{r.ungelesen}</i>}
               </button>
             ))}

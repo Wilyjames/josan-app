@@ -393,8 +393,8 @@ const _roh = {
   async mitarbeiterEntfernt(maId, akteur = null) {
     if (!maId) return { fahrten: 0, alsFahrer: 0, alsMitfahrer: 0 };
     const alt = await _roh.liste(); const h3Nein = h3ListeSicher(FAHRG_KEY); if (h3Nein) return h3Nein;   // H3 · tour 4 : la liste elle-même (monateZu.js, fin)
-    const erIst = (m) => !!(m && m.maId && m.maId === maId);
-    const zu = await h3MonateZu(alt.filter((f) => f && (f.fahrerId === maId || (f.mitfahrer || []).some(erIst))).map(monatVonFahrt)); const betroffen = alt.filter((f) => f && !zu.has(monatVonFahrt(f))   // H3 · tour 3 : un mois clos (ou passé et illisible) reste de l'histoire (monateZu.js)
+    const erIst = (m) => !!(m && m.maId && m.maId === maId); const heute = berlinTag(new Date()), offen = (f) => !!f && !(f.datum && f.datum < heute);   // Z5 23.12 : un trajet déjà fait est un fait ; un départ ne dit pas après coup « Fahrer fehlt »
+    const zu = await h3MonateZu(alt.filter((f) => offen(f) && (f.fahrerId === maId || (f.mitfahrer || []).some(erIst))).map(monatVonFahrt)); const betroffen = alt.filter((f) => offen(f) && !zu.has(monatVonFahrt(f))   // H3 · tour 3 : un mois clos (ou passé et illisible) reste de l'histoire (monateZu.js)
       && (f.fahrerId === maId || (f.mitfahrer || []).some(erIst)));
     if (!betroffen.length) return { fahrten: 0, alsFahrer: 0, alsMitfahrer: 0 };
     const jetzt = new Date().toISOString();
@@ -567,7 +567,7 @@ import { notificationsRepository } from "../notifications/repository.js"; import
 // fonctions (n°266).
 import { slugig, fgAbgelehntGlockenId, fgAbgelehntGlockenIds, fgProblemGlockenId,
   fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds, fgFahrerFehltGlockenId, fgStornoGlockenId, fgVorschlagGlockenIds, fgVorschlagNochOffen } from "./glocken.js"; import { mitfahrerZurueckId } from "../notifications/mitfahrerZurueck.js"; import { fgRetraitsNachWechsel, fgEntferntMerken, fgEmpfangWeg } from "./retraits1121.js"; export const FG_VORSCHLAG_GLOCKE_WEG_SCHALTER = "fahrgemeinschaft:vorschlag_glocke_weg_1121"; function vorschlagGlockeWeg() { try { return schalterAn(FG_VORSCHLAG_GLOCKE_WEG_SCHALTER) === true; } catch { return false; } }   // NUIT 21.11 (n°188) : Schalter neuf, Standard AUS (= hier) ; fiche docs/schalter/fahrgemeinschaft-vorschlag-glocke-weg-1121.md
-import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler } from "./logic.js"; import { tagDe, werPruefen, ohnePrivatadressen, simulationPruefen, entscheidungsRejeu, fgIstDabei, FG_NICHT_DABEI } from "./fgTueren1111.js";   // audit du domaine 11.11.2026
+import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler, berlinUhr } from "./logic.js"; import { tagDe, werPruefen, ohnePrivatadressen, simulationPruefen, entscheidungsRejeu, fgIstDabei, FG_NICHT_DABEI } from "./fgTueren1111.js";   // audit du domaine 11.11.2026
 
 // ------------------------------------------------------------
 //  BUGS-947 · 16.10.2026 — LE JOUR D UN EINSATZ EST CELUI DE BERLIN.
@@ -1045,7 +1045,7 @@ const _fahrgemeinschaften = {
     const alt = await _fahrgemeinschaften.liste(); const h3Nein = h3ListeSicher(FAHRGN_KEY); if (h3Nein) return h3Nein;   // H3 · tour 4 : idem
     const erIst = (p) => !!(p && p.maId && p.maId === maId);
     // Un trajet clos (Beendet) ou refusé est de l'HISTOIRE : on n'y touche pas.
-    const lebt = (fg) => fg && fg.status !== "Beendet" && fg.status !== "Abgelehnt";
+    const heute = berlinTag(new Date()), lebt = (fg) => fg && fg.status !== "Beendet" && fg.status !== "Abgelehnt" && !(fg.datum && fg.datum < heute);   // Z5 23.12 : jour passé = fait
     const zu = await h3MonateZu(alt.filter((fg) => lebt(fg) && (erIst(fg.fahrer) || (fg.mitfahrer || []).some(erIst))).map(monatVonFahrt)); const betroffen = alt.filter((fg) => lebt(fg) && !zu.has(monatVonFahrt(fg))   // H3 · tour 3 : idem
       && (erIst(fg.fahrer) || (fg.mitfahrer || []).some(erIst)));
     if (!betroffen.length) return { fahrten: 0, alsFahrer: 0, alsMitfahrer: 0 };
@@ -1222,7 +1222,7 @@ const _fahrgemeinschaften = {
     // vendredi se marquait « durchgeführt » le mercredi, et son économie
     // passait en « BESTÄTIGT REAL » (simulation s.174 ACHTUNG). Même règle que
     // Check-in/Ist : le jour même (Europe/Berlin) ou après.
-    if (ja) { const fehler = fgDurchfuehrungFehler(fg, berlinTag(new Date())); if (fehler) throw new Error(fehler); }
+    if (ja) { const fehler = fgDurchfuehrungFehler(fg, berlinTag(new Date()), berlinUhr()); if (fehler) throw new Error(fehler); }
     // §15 / règle 16 : une Ausfallschicht ou un Storno ne produit JAMAIS
     // d'économie réelle — l'écran fournit le statut de la Schicht.
     if (ja && schichtStatus != null && !fgWirksam({ ...fg, status: "Bestätigt" }, schichtStatus))

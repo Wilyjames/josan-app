@@ -84,7 +84,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const [fehler, setFehler] = useState("");
   const [blatt, setBlatt] = useState(false);   // FIX-TEAM n°5 : la feuille « Anträge & Belege »
 /* AUDIT2-1113 A2-ma-20 : un formulaire ouvert DEPUIS cette feuille y revient par « Zurück » (EINREICHEN_ZURUECK_EVENT). */ const ausBlatt = useRef(false); useEffect(() => { if (typeof window === "undefined") return undefined; const h = () => { if (ausBlatt.current && !nurLesen) { ausBlatt.current = false; setBlatt(true); } }; window.addEventListener(EINREICHEN_ZURUECK_EVENT, h); return () => window.removeEventListener(EINREICHEN_ZURUECK_EVENT, h); }, [nurLesen]);   const michId = (me && me.id) || null;
-  const { zeilen, zahlen } = useTeamMaChats({ data, name, me, msgs, marke, nurLesen, glocke: glocke.list || [] });
+  const { zeilen, zahlen, privatFertig } = useTeamMaChats({ data, name, me, msgs, marke, nurLesen, glocke: glocke.list || [] });
 
   const { held, checkin, offen } = useTeamMaHeld({ data, name, me, nurLesen, toast, eigeneLesung: false });   // rev-mateam : le chiffre vient de Für dich (fd), une lecture
   const pz = usePaletteTeam();   // monde palette : les compteurs de team.png (Für dich 14, Mitteilungen 20) ; null en production
@@ -98,6 +98,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   // B1-r8 : le retour à la liste invalide CIBLÉ les deux lectures de l'écran (Alle Mitarbeiter, groupes) — la clé change aussi (marke), mais Heute lit « team-gruppen-meine » sous une autre clé
   /* AUDIT2-1113 (Team) : au téléphone le fil cache la liste où vit l'alerte — l'échec de « Privat schreiben » se dit aussi par toast, */ /* et le retour à la liste efface l'alerte périmée. */ const sagFehler = useCallback((m) => { setFehler(m); if (typeof toast === "function") toast(m, "err"); }, [toast]); const zurueck = useCallback(() => { setFehler(""); setAktiv(null); setVoll(false); setAnsicht("list"); setMarke((m) => m + 1); qc.invalidateQueries({ queryKey: ["team-alle"] }); qc.invalidateQueries({ queryKey: ["team-gruppen-meine"] }); }, [qc]); useTeamZurueckGeste(ansicht !== "list" && !breit && !nurLesen, zurueck);   // rev-mateam P007-1 : Retour ferme le sous-écran
 
+  const fadenStart = useRef(startAbteilung && (startAbteilung.konvId || startAbteilung.dispo) ? startAbteilung : null);   // A5 : la cloche « Neue Nachricht » nomme SON fil
   const oeffne = useCallback(async (z) => {
     setFehler("");
     if (z.art === "alle") return setAnsicht("alle");
@@ -107,6 +108,8 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     if (u) return setAnsicht(u.ansicht);
     if (z.art === "dispo") return setAnsicht("dispo");   // M4 : le fil MA ↔ Dispo (sendDispo de prod)
     if (z.art === "abt") { setAktiv({ art: "abteilung", konvId: z.konvId, abteilung: { id: z.schluessel, label: z.titel }, archiviert: false }); return setAnsicht("fil"); }   // AUDIT2-1113 A2-ma-11 : un fil d'Abteilung classé par le bureau s'écrit encore (chat/logic.js konvArchiviert : null pour une Abteilung ; senden le rouvre)
+    if (z.art === "faden") { fadenStart.current = z; setMarke((m) => m + 1); return; }   // A5 : un fil nommé par une cloche ; l'effet plus bas l'ouvre dès que sa ligne est lue
+    if (z.art === "direkt") { setAktiv({ art: "direkt", konvId: z.konvId, schicht: z.schicht || null, partner: { name: z.partner }, archiviert: !!(z.schicht && z.schicht.archiviert) }); return setAnsicht("fil"); }   // A5 : une conversation privée de la liste
     if (z.art === "bau") {
       // R7 : le fil d'une Baustelle s'ouvre par schichtKonvId (en mode tables, l'id logique ne désigne aucune conversation)
       // FIX-TEAM 09.11 : l'id du fil vient de z.konvId (la ligne porte id « bau:… ») ; le titre de la ligne pour le héros
@@ -141,6 +144,17 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   // V-18 : venu de Heute pour un groupe / le Brett, le sous-écran s'ouvre une fois au montage (même chemin que le tap sur sa ligne)
   const startUnterRef = useRef(startUnter); useEffect(() => { if (startUnter) startUnterRef.current = startUnter; }, [startAbteilung]);   // eslint-disable-line react-hooks/exhaustive-deps -- 18.11 HF-GLOCKE-ZIEL : une cible venue de la cloche alors que Team est déjà ouvert s'applique aussi
   useEffect(() => { const u = startUnterRef.current; if (!u) return; if (u.art === "alle") { startUnterRef.current = null; standardOffen.current = true; setAnsicht("alle"); return; } startUnterRef.current = null; standardOffen.current = true; setUnter(u); setAnsicht("unter"); }, [startAbteilung]);   // pas le chantier d'office non plus
+  // A5 (23.12) : la cloche d'un message ouvre CE fil, celle d'une Mitteilung le fil de la Disposition — aussi quand Team est déjà ouvert.
+  useEffect(() => { if (startAbteilung && (startAbteilung.konvId || startAbteilung.dispo)) fadenStart.current = startAbteilung; }, [startAbteilung]);
+  useEffect(() => {
+    const s = fadenStart.current; if (!s) return;
+    standardOffen.current = true;
+    if (s.dispo) { fadenStart.current = null; oeffne({ art: "dispo" }); return; }
+    const z = zeilen.find((x) => x.konvId === s.konvId || (x.fragmente || []).includes(s.konvId));
+    if (!z && !(privatFertig && String(s.konvId).startsWith("d_"))) return;   // pas encore lu ; un fil inconnu laisse la liste
+    fadenStart.current = null;
+    oeffne(z || { art: "direkt", konvId: s.konvId, partner: s.von });   // le collègue n'est plus sur ce chantier : le fil existe quand même
+  }, [zeilen, privatFertig, startAbteilung, marke, oeffne]);
   useEffect(() => {
     const z = standardFaden(held, breit, zeilen);
     if (!z || standardOffen.current || ansicht !== "list" || aktiv) return;
@@ -192,7 +206,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
 ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if (z.art === "formular") { if (einreichen) einreichen(z.formular); return; }
     zurAbteilung(z);
   }, [nurLesen, einreichen, zurAbteilung]);
-  const blattEl = blatt && !nurLesen ? <MaC2EinreichenBlatt nurLesen={nurLesen} onClose={() => setBlatt(false)} onWahl={wahl} /> : null;
+  const blattEl = blatt && !nurLesen ? <MaC2EinreichenBlatt nurLesen={nurLesen} onClose={() => setBlatt(false)} onWahl={wahl} plan={{ data, name, maId: (me && me.id) || "" }} start={blatt === "unfall" ? "unfall" : "menu"} /> : null;
   const neuEl = neuBlatt && !nurLesen ? <NeuNachrichtBlatt zeilen={zeilen} onClose={() => setNeuBlatt(false)} onWahl={(z) => { setNeuBlatt(false); oeffne(z); }} /> : null;
   // FIX-TEAM 09.11 (A 01:32Z, finesse bureau) : au bureau, Für dich / Gesendet gardent le fil ouvert dans le volet droit
   const filOffen = !!aktiv && (ansicht === "fil" || (breit && (ansicht === "todo" || ansicht === "sent")));
@@ -235,7 +249,7 @@ ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if
     <TeamChats zeilen={zeilen} mitteilungen={mitteilungsListe} tab={ansicht === "bell" ? "bell" : ansicht === "archiv" ? "archive" : "list"} zahlen={kopf.zahlen} held={pz ? held : heldMitFuerDich(held, fd.daten)} nurLesen={nurLesen}
       pushAus={push.pushAus} onEinschalten={push.onEinschalten} onSpaeter={push.onSpaeter}
       onOeffne={oeffne} onTab={tab} onCheckin={checkin} onNeu={neu} vb={vb}
-      onAntraege={antraege} breit={breit} rechts={fil || dispo || unterEl} antraegeOffen={(offeneAntraege(hostAntraege, { id: me && me.id, name }) || []).length} />
+      onAntraege={antraege} einreichen={einreichen} onBlatt={setBlatt} breit={breit} rechts={fil || dispo || unterEl} antraegeOffen={(offeneAntraege(hostAntraege, { id: me && me.id, name }) || []).length} />
     {blattEl}{neuEl}
   </>);
 }

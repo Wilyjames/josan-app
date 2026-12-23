@@ -29,13 +29,13 @@ describe("AUD-D19-G1-009 · Verlauf, ligne « Bezug »", () => {
   });
   it("une clé technique « art:id:… » cède la place au sujet de `details`", () => {
     expect(bezugText({ ref: "zuweisung:m04:23", details: { name: "E. Muster", baustelle: "Musterstadt" } }))
-      .toBe("name: E. Muster · baustelle: Musterstadt");
+      .toBe("Name: E. Muster · Baustelle: Musterstadt");
     // sans sujet, la clé reste : rien n'est caché sans remplaçant
-    expect(bezugText({ ref: "zuweisung:m04:23" })).toBe("zuweisung:m04:23");
+    expect(bezugText({ ref: "zuweisung:m04:23" })).toBe("Zuweisung: m04:23");
   });
   it("n°136 tient : une semaine rangée sous `tag` reste telle quelle, la recherche trouve toujours", () => {
     const ref = { tag: "10.08-16.08.26", name: "Danel", schichtKey: "k1" };
-    expect(bezugText({ ref })).toBe("tag: 10.08-16.08.26 · name: Danel · schichtKey: k1");
+    expect(bezugText({ ref })).toBe("Tag: 10.08-16.08.26 · Name: Danel · Schicht-Schlüssel: k1");
     expect(verlaufSuchen([{ id: "1", ref: { bi: 6, tag: 3 }, aktion: "x" }], { text: "Kasten 7" })).toHaveLength(1);
   });
 });

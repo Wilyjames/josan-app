@@ -12,8 +12,8 @@ import { ARBEITSUNFALL_SCHALTER } from "../arbeitsunfall/logic.js";
 import ArbeitsunfallMelden from "../arbeitsunfall/components/ArbeitsunfallMelden.jsx";   // T01 (12.11) : derrière read_from["ma:arbeitsunfall"]
 
 
-export default function MaC2EinreichenBlatt({ nurLesen = false, onWahl, onClose }) {
-  const [ansicht, setAnsicht] = useState("menu"); const zu = useRueckTaste(true, onClose);   // PR-ma-f-03 : le Retour ferme la feuille
+export default function MaC2EinreichenBlatt({ nurLesen = false, onWahl, onClose, plan = null, start = "menu" }) {
+  const [ansicht, setAnsicht] = useState(start === "unfall" && !schalterAn(ARBEITSUNFALL_SCHALTER) ? "problem" : start); const zu = useRueckTaste(true, onClose);   // PR-ma-f-03 : le Retour ferme la feuille
   const unfallAn = !nurLesen && schalterAn(ARBEITSUNFALL_SCHALTER);
   const onAktion = ({ a, v }) => {
     if (a === "w-sheetx" || a === "hintergrund") { if (onClose) zu(); return; }
@@ -28,6 +28,6 @@ export default function MaC2EinreichenBlatt({ nurLesen = false, onWahl, onClose 
       if (e && onWahl) onWahl(e);
     }
   };
-  const blatt = <div className="ma-c2-hote ma-c2-fix" data-hotfix1217={schalterAn("hotfix:antraege_css_1217") ? "an" : undefined} data-anker="ma-einreichen.blatt">{ansicht === "unfall" && unfallAn ? <ArbeitsunfallMelden onZurueck={() => setAnsicht("problem")} onClose={onClose} /> : ansicht === "problem" ? <C2ProblemWahl onAktion={onAktion} nurLesen={nurLesen} mitUnfall={unfallAn} /> : <C2Menu onAktion={onAktion} nurLesen={nurLesen} />}</div>;
+  const blatt = <div className="ma-c2-hote ma-c2-fix" data-hotfix1217={schalterAn("hotfix:antraege_css_1217") ? "an" : undefined} data-anker="ma-einreichen.blatt">{ansicht === "unfall" && unfallAn ? <ArbeitsunfallMelden onZurueck={() => setAnsicht("problem")} onClose={onClose} plan={plan} /> : ansicht === "problem" ? <C2ProblemWahl onAktion={onAktion} nurLesen={nurLesen} mitUnfall={unfallAn} /> : <C2Menu onAktion={onAktion} nurLesen={nurLesen} />}</div>;
   return blatt;
 }

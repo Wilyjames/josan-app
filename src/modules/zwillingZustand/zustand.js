@@ -25,7 +25,7 @@ let VERSION = 0;
 const HOERER = new Set();
 export function zustandSetzen(neu) {
   STAND = neu && Array.isArray(neu.fakten) ? Object.freeze({ fakten: neu.fakten, ich: Array.isArray(neu.ich) ? neu.ich : [], gelesenAm: neu.gelesenAm || null }) : null;
-  VERSION += 1;
+  VERSION += 1; if (GEMELDET && !wartend) { MELDUNG = "ruhig"; GEMELDET = false; }   // P1 23.12 : relu après notre publication
   HOERER.forEach((f) => { try { f(); } catch { /* rien */ } });
 }
 export const zustandStand = () => STAND;
@@ -45,18 +45,18 @@ export function faktAlsEintrag(f, erreichbar) {
     ic: d.ic || (f.quelle === "netz" ? "kette" : f.quelle === "ereignis" ? "blitz" : "info"),
     impakt: null,
     text: String(f.titel || d.text || ""),
-    ursache: d.ursache || (f.quelle === "netz" ? `${d.name || "Ablauf"}${d.nr ? ` · Schritt ${d.nr}${d.anzahl ? `/${d.anzahl}` : ""}` : ""}` : f.quelle === "ereignis" ? "Ereignis — betrifft dich" : "Gemeldet im gemeinsamen Zustand"),
+    ursache: d.ursache || (f.quelle === "netz" ? `${d.name || "Ablauf"}${d.nr ? ` · Schritt ${d.nr}${d.anzahl ? `/${d.anzahl}` : ""}` : ""}` : f.quelle === "ereignis" ? "Ereignis — betrifft dich" : f.titel && d.text && d.text !== f.titel ? String(d.text) : "Gemeldet im gemeinsamen Zustand"),
     besitzer: null,
     baustelle: d.baustelle || null, sid: d.sid || null, tag: d.tag || null, wochentag: d.wochentag || null, beginn: d.beginn || null,
     frist,
     beleg: { schicht: null, quelle: `zustand:${f.quelle}`, autor: null, zeit: f.erste_am || null },
     ziel,
     anker: d.anker || null,
-    anzahl: typeof d.anzahl === "number" ? d.anzahl : null,
+    anzahl: typeof d.anzahl === "number" && !(f.quelle === "netz" && netzSchrittEinsAn()) ? d.anzahl : null,   // netz : `anzahl` = les pas de l'Ablauf (« Schritt 2/7 »), pas des cas
     objekte: Array.isArray(d.objekte) ? d.objekte : [],
     person: d.person || null, grund: null, stand: d.stand || null, betroffen: null,
     nichtGemessen: false,
-    zwillingVia: "zustand", zustandQuelle: f.quelle, zustandNeu: f.neu === true,
+    zwillingVia: "zustand", zustandQuelle: f.quelle, zustandNeu: f.neu === true, ...(d.quelle_fakt ? { quelleFakt: String(d.quelle_fakt), quelleRegel: String(d.quelle_regel || "") } : null),   // 23.12 : une pré-alerte nomme le fait dont l'échéance approche
   };
 }
 
@@ -73,7 +73,7 @@ export function zustandMischen(profil, liste, erreichbar, stand = STAND) {
     if (f.quelle === "kompass" && !erreichbar.has("lage") && !(f.daten && erreichbar.has(f.daten.ziel))) continue;
     plus.push(faktAlsEintrag(lokal ? { ...f, id: lokal } : f, erreichbar));
   }
-  return plus.length ? [...liste, ...plus] : liste;
+  return einzeilig(plus.length ? ohneDoppelteWarnung([...liste, ...plus]) : liste, stand.fakten);
 }
 
 /** Z1 · Q2 ligne 140 (13.12.2026, clé zwilling:q2_konzept_1213, avec zwilling:ein_zustand_1213) — UNE SEULE FILE : celle du
@@ -94,7 +94,7 @@ export function zustandNurServer(profil, erreichbar, stand = STAND) {
     gesehen.add(id);
     raus.push(faktAlsEintrag(lokal ? { ...f, id: lokal } : f, erreichbar));
   }
-  return raus;
+  return ohneDoppelteWarnung(einzeilig(raus, stand.fakten));
 }
 
 /** Ce que ce navigateur a mesuré, prêt à publier : les règles dont une source a répondu, et leurs faits ouverts. */
@@ -136,8 +136,8 @@ export function zustandBeobachten(messung, { jetzt = Date.now(), planen = (f, ms
   if (!messung || !messung.gemessen.length) return false;
   GEMESSEN = messung; const a = abdruck(messung);
   if (a === letzterAbdruck && !(pulsAn() && letzteZeit > 0 && jetzt - letzteZeit >= PULS_MS)) return false;   // K-R8 : AUS → comme hier
-  wartend = messung;
-  const warte = Math.max(0, letzteZeit + MELDEN_MS - jetzt);
+  wartend = messung; MELDUNG = "unterwegs"; GEMELDET = false; const eilt = gewachsen(messung);   // Z0 23.12 (en bas) : ce que le serveur ne connaît pas encore part en secondes, pas après une minute
+  const warte = eilt ? Math.max(SOFORT_RUHE_MS, letzteZeit + SOFORT_ABSTAND_MS - jetzt) : Math.max(0, letzteZeit + MELDEN_MS - jetzt); if (eilt && sofortPlanen(warte, jetzt, planen)) return true;
   if (!zustandBeobachten.geplant) {
     zustandBeobachten.geplant = true;
     planen(() => { zustandBeobachten.geplant = false; zustandJetztMelden(); }, warte);
@@ -154,12 +154,12 @@ export async function zustandJetztMelden() {
   letzteZeit = Date.now();
   try {
     const r = await tor("zwilling_fakten_melden", { p_quelle: "kompass", p_herkunft: m.gemessen, p_fakten: m.fakten });
-    letzterAbdruck = a;
+    letzterAbdruck = a; GEMELDET = true; GEMELDET_IDS = kennung(m); vorwarnungLos();
     return r;
-  } catch { return null; }
+  } catch { MELDUNG = "fehler"; abgleichFehler(); nochEinmal(m); return null; }
 }
 /** Bancs : remet la publication à zéro. */
-export function _zustandZuruecksetzen() { letzterAbdruck = ""; letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMESSEN = null; }
+export function _zustandZuruecksetzen() { letzterAbdruck = ""; letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMELDET_IDS = null; ABGLEICH = null; sofortNr += 1; sofortBis = Infinity; sofortZahl = 0; GEMESSEN = null; MELDUNG = "ruhig"; GEMELDET = false; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
 // K-R8 (C3, 19.12) — le pouls (utilisé par zustandBeobachten, plus haut) : sous concept:v2_ueberwachung_server_1219 AN, une mesure INCHANGÉE est republiée au plus toutes les 30 min,
 // pour que le gardien serveur (20261219691900) distingue « ohne Messung » d'une situation stable. AUS : seulement quand la mesure change, comme hier.
 export const PULS_MS = 30 * 60 * 1000;
@@ -169,3 +169,66 @@ const pulsAn = () => { try { return schalterAn(UEBERWACHUNG_SERVER_SCHALTER) ===
 let GEMESSEN = null;   // la dernière mesure de ce navigateur (rien n'en sort de plus : lue par gemesseneRegeln)
 /** PLAN 1222 — les règles dont une source a répondu ici → { [regel]: nombre de faits ouverts } ; null = rien de mesuré. Une règle absente n'est PAS « 0 ». */
 export const gemesseneRegeln = () => (GEMESSEN ? Object.fromEntries(GEMESSEN.gemessen.map((r) => [r, GEMESSEN.fakten.filter((f) => f.regel === r).length])) : null); export const messungJetzt = () => GEMESSEN; export const messungLeihen = (m) => { GEMESSEN = m || null; };   /* der Planspiel-Worker misst nicht selbst: die Seite leiht ihm ihre letzte Messung (planspielFassung/host/leihe.js) */
+// P1 (23.12.2026) — R5. Une mesure neuve attend jusqu'à une minute avant de partir, puis la file du serveur est relue. Entre les deux, cette file
+// ne connaît pas encore ce que ce navigateur vient de mesurer : un écran qui la lit seule (zustandNurServer) disait « 0, ruhig ».
+let MELDUNG = "ruhig", GEMELDET = false;   // "ruhig" | "unterwegs" (mesuré, pas encore revenu du serveur) | "fehler" (la publication est tombée)
+/** Parmi ces identifiants mesurés ici, l'un manque-t-il encore à la file du serveur ? → false | "unterwegs" | "fehler". */
+export function zustandFehltNoch(ids, stand = STAND) {
+  if (MELDUNG === "ruhig" || !stand) return false;
+  const da = new Set(stand.fakten.filter((f) => f && f.id).map((f) => String(f.id).replace(/^kompass:/, "").toLowerCase()));
+  return ids.some((id) => !da.has(String(id).toLowerCase())) && MELDUNG;
+}
+// Z5 23.12 (fix:vorwarnung_eine_zeile_1223) — les préavis attendent que les cas soient publiés : avant eux, le serveur n'en voit aucun et n'en crée aucun.
+import { einzeilig, vorwarnungEineZeileAn } from "./vorwarnung1223.js";
+export const VORWARNUNG_WARTE_MS = 30 * 1000;   // personne ne publie (rien de mesuré) : ils partent quand même, d'autres ont pu publier
+let gemeldet = false, vorwarnung = null, vorwarnUhr = null;
+/** `melden` : la porte des préavis. AUS, ou sans état commun : tout de suite, comme hier. AN : après la première publication réussie, une fois. */
+export function vorwarnungNachMeldung(melden) {
+  if (!vorwarnungEineZeileAn() || !zustandAn() || gemeldet) { melden(); return; }
+  vorwarnung = melden;
+  if (!vorwarnUhr) vorwarnUhr = setTimeout(() => { vorwarnUhr = null; if (vorwarnung) vorwarnung(); }, VORWARNUNG_WARTE_MS);   // reste rangé : une publication plus tardive les relance
+}
+/** Le menu garde ses nombres en mémoire (App.jsx, fileZaehler) : sans cette dépendance, il montrait l'ancienne file jusqu'au prochain changement d'autre chose. AUS : 0, donc comme hier. */
+export const zustandVersionMenue = () => (vorwarnungEineZeileAn() ? VERSION : 0);
+function vorwarnungLos() { gemeldet = true; if (vorwarnUhr) { clearTimeout(vorwarnUhr); vorwarnUhr = null; } const f = vorwarnung; vorwarnung = null; if (f) f(); }
+/** Une publication tombée est refaite après MELDEN_MS, même si rien n'a été recalculé entre-temps. */
+function nochEinmal(m) {
+  if (!vorwarnungEineZeileAn()) return;
+  if (!wartend) wartend = m;
+  if (!zustandBeobachten.geplant) { zustandBeobachten.geplant = true; setTimeout(() => { zustandBeobachten.geplant = false; zustandJetztMelden(); }, MELDEN_MS); }
+}
+/** Z5 23.12 (AUS par défaut ; fiche docs/schalter/fix-netz-schritt-eins-1223.md) — un pas d'un Ablauf compte pour UN cas. AUS : pour autant que l'Ablauf a de pas, comme hier. */
+export const NETZ_EINS_SCHALTER = "fix:netz_schritt_eins_1223";
+const netzSchrittEinsAn = () => { try { return schalterAn(NETZ_EINS_SCHALTER) === true; } catch { return false; } };
+// Z0 23.12 (clé zwilling:nach_planspiel_1223, AUS : comme hier) — UN NOMBRE NE DÉPEND PAS DU MOMENT. Au démarrage ce navigateur mesure une centaine de cas en
+// quelques secondes ; il en publiait deux, puis attendait une minute : « 3 Sachen », puis 99. Une mesure qui a GRANDI (règle ou fait que le serveur n'a pas) part
+// dès que les sources se taisent ; jusqu'à la relecture, `abgleichStand()` le dit et la liste l'écrit. Le reste (un fait parti, un texte changé) garde sa minute.
+export const SOFORT_RUHE_MS = 2000, SOFORT_ABSTAND_MS = 5000, SOFORT_MAX = 30;
+let GEMELDET_IDS = null, ABGLEICH = null, sofortNr = 0, sofortBis = Infinity, sofortZahl = 0;   // ABGLEICH : null = à jour, "laeuft", "fehler"
+const sofortAn = () => { try { return schalterAn("zwilling:nach_planspiel_1223") === true; } catch { return false; } };
+const kennung = (m) => new Set([...m.gemessen.map((r) => `r:${r}`), ...m.fakten.map((f) => f.id)]);
+function gewachsen(m) {
+  if (!sofortAn() || !tor || !tor.liestNach) return false;
+  if (GEMELDET_IDS && ![...kennung(m)].some((k) => !GEMELDET_IDS.has(k))) return false;
+  if (!m.fakten.some((f) => !GEMELDET_IDS || !GEMELDET_IDS.has(f.id))) return false;   // une règle de plus, sans cas : rien à montrer de plus
+  ABGLEICH = "laeuft"; return sofortZahl < SOFORT_MAX;
+}
+/** Chaque nouvelle mesure repousse un peu l'envoi (les sources arrivent l'une après l'autre), jamais au-delà de SOFORT_ABSTAND_MS après la première. */
+function sofortPlanen(warte, jetzt, planen) {
+  if (sofortBis === Infinity) sofortBis = Math.max(jetzt, letzteZeit) + SOFORT_ABSTAND_MS;
+  const nr = ++sofortNr;
+  planen(() => { if (nr !== sofortNr) return; sofortBis = Infinity; sofortZahl += 1; zustandJetztMelden(); }, Math.max(0, Math.min(warte, sofortBis - jetzt)));
+  return true;
+}
+function abgleichFehler() { if (ABGLEICH) { ABGLEICH = "fehler"; VERSION += 1; HOERER.forEach((f) => { try { f(); } catch { /* rien */ } }); } }
+/** La file a été relue APRÈS la publication (laden.js) : elle contient ce que ce navigateur a mesuré, sauf s'il a déjà mesuré autre chose. */
+export function abgleichGelesen() { if (ABGLEICH && !wartend) { ABGLEICH = null; VERSION += 1; HOERER.forEach((f) => { try { f(); } catch { /* rien */ } }); } }
+export const abgleichStand = () => ABGLEICH;
+
+/** 23.12.2026 — UNE CAUSE, UNE LIGNE. « Frist heute: Rechnung fehlt » (pré-alerte du serveur) répète le fait qu'elle surveille,
+ *  sans dire le chantier ; la carte du fait dit déjà le jour et « heute ». Le fait est dans la file → la pré-alerte s'efface.
+ *  Il n'y est pas (droit, autre source) → elle reste. */
+export function ohneDoppelteWarnung(liste) {
+  const da = new Set(liste.map((e) => String(e.id).toLowerCase()));
+  return liste.filter((e) => !e.quelleFakt || !(da.has(e.quelleFakt.toLowerCase()) || da.has(e.quelleFakt.replace(/^kompass:/, "").toLowerCase())));
+}

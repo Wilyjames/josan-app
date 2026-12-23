@@ -9,7 +9,7 @@ vi.mock('../../../bestaetigung/repository.js', () => ({ bestaetigungRepository: 
 vi.mock('../../../../lib/woche.js', () => ({ bestaetigungsTorLesen: () => z.tor, setDurchfuehrung: (d) => { z.durch = d } }))
 vi.mock('../../../v2/kern/appTor.js', () => { const T = {}; return { appTorTeil: (n) => T[n] ?? null, appTorSetzen: (o) => Object.assign(T, o) } })
 vi.mock('../../../../lib/v2Zufuhr.js', () => ({ v2WocheLaden: async () => z.plan, v2VertretungLaden: async () => z.vertretung, v2ZusatzLaden: async () => { z.zusatz++; if (z.app) z.app = { ...z.app, material: 'M', fuhrpark: 'F' } } }))
-vi.mock('../../../../lib/storage.js', async (echt) => ({ ...(await echt()), sGetStand: async (k) => ({ gefallen: k === z.gefallen, wert: {} }) }))
+vi.mock('../../../../lib/storage.js', async (echt) => ({ ...(await echt()), sGetStand: async (k) => ({ gefallen: k === z.gefallen, wert: k === 'state:durchfuehrung' ? z.durchDa : {} }) }))
 vi.mock('../../../v2/anschluss/wocheSelbst1221.js', () => ({ wocheSelbstMelden: (p) => { z.app = { ...z.app, weeks: p.weeks }; return true } }))
 vi.mock('../../../v2/anschluss/appStand.js', () => ({ appStand: () => z.app, appStandTeilMelden: (t) => z.gemeldet.push(t) }))
 vi.mock('../../../planspiel1215/host/quellen.js', () => ({ LESER: { soll: async () => 1, leitstand: async () => { throw new Error('der schreibende Weg') }, meinZwilling: async () => { throw new Error('der schreibende Weg') } }, quellenLesen: async ({ leser }) => { const o = {}; for (const [n, f] of Object.entries(leser)) o[n] = n in z.quellen ? z.quellen[n] : await f({ profil: 'chefin', heute: '2026-01-05' }); return o } }))

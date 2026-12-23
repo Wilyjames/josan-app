@@ -17,6 +17,7 @@ import { projekteRepository } from "../repository.js";
 import { NACHTRAG_KEY } from "../logic.js";
 import { projektLvStand, nachtragMindestMenge } from "../lvLose.js";
 import { schreibGeste } from "../eingabe.js";
+import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { leseFehlerFuer } from "../../../lib/leseFehler.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de <select> natif (10.12)
 import { klartextBreit } from "../../../lib/klartextBreit.js";   // I1 (10.12) : AUS = le texte d'hier
 import { premiumAn, mengeDe } from "../projektPremium.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";   /* M3 HOTFIX 08.12 premium : la tuile d'icône du titre et « 30.000 », AN seulement */ import { lvDbAn, lvJsonLesen, lvDbVorschau, lvDbAnwenden, gNummerFehler, losGNummer, lvSuche, mitLvText, aufmassUeberSoll, ntBerechnen, ntAusLv, ntFreigabeOffen, VERTRAG_FELDER } from "../lvDb.js";
@@ -40,6 +41,7 @@ function Panel({ projekt, darf = false, darfNachtrag = false, akteur = null, toa
   } });
   const daten = q.data || { reg: [], zuordnung: {}, nachtraege: [] };
   const stand = useMemo(() => projektLvStand(projekt, daten), [projekt, daten]);
+  const ungelesen = q.isError || !!leseFehlerFuer(["state:rechnreg", RECHNUNG_ZUORDNUNG_KEY, NACHTRAG_KEY]);
   const melde = (t, art) => { if (toast) toast(t, art); };
   const speichern = (patch) => schreibGeste(() => projekteRepository.aendern(projekt.id, patch, akteur), toast);
   return (
@@ -48,7 +50,9 @@ function Panel({ projekt, darf = false, darfNachtrag = false, akteur = null, toa
       <div className="sec-b">
         <Stammdaten projekt={projekt} darf={darf} speichern={speichern} />
         {darf && <Import projekt={projekt} speichern={speichern} melde={melde} />}
-        {stand && <NachtragAusLv projekt={projekt} stand={stand} nachtraege={daten.nachtraege} darf={darfNachtrag} akteur={akteur} melde={melde} onFertig={() => q.refetch && q.refetch()} />}
+        {/* P1 (23.12.2026) : registre, confirmations ou Nachträge non lus → « Ist 0 · Rest voll » serait faux, et un Nachtrag en naîtrait. */}
+        {ungelesen ? <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("LV-Abrechnung nicht gelesen — Ist und Rest sind unbekannt, ein Nachtrag aus dem LV ist gerade nicht möglich.")} />
+          : stand && <NachtragAusLv projekt={projekt} stand={stand} nachtraege={daten.nachtraege} darf={darfNachtrag} akteur={akteur} melde={melde} onFertig={() => q.refetch && q.refetch()} />}
       </div>
     </section>
   );

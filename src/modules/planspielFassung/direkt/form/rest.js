@@ -23,12 +23,13 @@ function finder(D1, mitarbeiter) {
 /* ---------- Verlauf ---------- */
 function verlaufTeil(V, D1, KENN, { bsI, maI }, kw, jetzt) {
   const EV = V.ereignisse, T = liste(), W = liste(1), HL = liste(), AR = liste(), t0 = EV.length ? Date.parse(EV[0].t) : jetzt
-  const e = EV.map((x) => { const o = x.objekt && KENN[x.objekt]; return [Math.round((Date.parse(x.t) - t0) / 1000), HL.i(x.von), HL.i(x.nach), T.i(s(x.text)), W.i(s(x.wer)), bsI(x.baustelle), AR.i(ohnePunkt(x.art)), o ? o[0][2] : -1, maI(x.person, x.personId)] })
+  const e = EV.map((x) => { const o = x.objekt && KENN[x.objekt]; return [Math.round((Date.parse(x.t) - t0) / 1000), HL.i(x.von), HL.i(x.nach), T.i(s(x.text)), W.i(s(x.wer)), bsI(x.baustelle), AR.i(ohnePunkt(x.art)), o ? o[0][2] : -1, maI(x.person, x.personId), ...(x.korrektur ? [[s(x.korrektur.was), s(x.korrektur.alt), s(x.korrektur.neu), x.korrektur.spaet]] : [])] })
   /* Zusagen der Woche: Welcher Eintrag hat die Schicht dorthin gebracht? Der letzte zur Schicht selbst oder zur ganzen Woche einer ihrer Personen. */
   const IDV = {}, jeSchicht = new Map(), jePerson = new Map(); for (const [id, l] of Object.entries(KENN)) if (/^schicht:\d+-\d+$/.test(id)) for (const [h, , i] of l) if (h === 'einsatzleitung') IDV[i] = id
   EV.forEach((x, n) => { if (/schicht_bestaetigt/.test(x.art) && x.objekt) jeSchicht.set(x.objekt, n); if (/woche_bestaetigt/.test(x.art) && x.kw === kw) jePerson.set(maI(x.person || x.wer, x.personId), n) })
   const ja = D1.bahn[2][2].map((i) => Math.max(jeSchicht.get(IDV[i]) ?? -1, ...D1.o[i].l.filter((x) => typeof x === 'string' && x.startsWith('ma.')).map((x) => jePerson.get(+x.slice(3)) ?? -1)))
-  return { e, t: T.l, w: W.l, hl: HL.l, ar: AR.l, t0, zs: ja.filter((k) => k >= 0).sort((a, b) => a - b), za: ja.length }
+  /* kor: 1 = diese App liefert zu einer Korrektur beide Werte ; ohne sie sagt die Seite „noch nicht“ statt 0 */
+  return { kor: 1, e, t: T.l, w: W.l, hl: HL.l, ar: AR.l, t0, zs: ja.filter((k) => k >= 0).sort((a, b) => a - b), za: ja.length }
 }
 
 /* ---------- Fälle ---------- */
@@ -50,7 +51,7 @@ function faelleTeil(F, EV, KENN, { bsI, maI }, DRAN) {
     const ab = x.ablauf && x.ablauf.name ? { n: s(x.ablauf.name), a: s(x.ablauf.art), j: x.ablauf.schritt, v: x.ablauf.von, s: (x.ablauf.schritte || []).map((q) => [s(q.titel), ort(q.ort, b), q.stand, s(q.frist), s(q.ende), ROLLE[q.profil] || 'zw', q.stufe ?? null, q.ort]) } : null
     const fo = (x.folgen || []).map((q) => [ort(q.ort, b), s(q.was), q.stunden ?? null, FZ[q.zustand] || 'w', q.ort, q.objekt && KENN[q.objekt] ? KENN[q.objekt][0][2] : -1])
     const wer = beiWem(x, DRAN), pr = new Set(['gf', wer, ROLLE[x.zustaendig], ...fo.map((q) => q[0]).filter((q) => q !== 'gf'), ...(ab ? ab.s.map((q) => q[5]) : [])].filter((q) => q && !/^(g\d|bs)/.test(q)))
-    return { id: x.id, n: s(x.sorte), ti: s(x.titel), x: s(x.was), u: s(x.ursache), haus: x.ort === 'baustelle' && b >= 0 ? 'bs.' + b : x.ort, ort: ort(x.ort, b), b, ob: ob.slice(0, 40), ro, st: x.stunden ?? null, stt: s(x.stundenText), bis: s(x.frist), wer: wer || 'zw', seit: s(x.seitDe || x.seitText || ''), z: x.zustand === 'geschlossen' ? 's' : zc(x.zustand), sig: s(x.signal), bed: (x.bedingungen || []).map((q) => [s(q.titel), s(q.text), zc(q.zustand)]), fo, er, opt: (x.optionen || []).slice(0, 4).map(option), oo: x.ohneOption ? (x.ohneOption.gruende || []).map(s) : [], g: (x.gesten || []).map((q) => s(typeof q === 'string' ? q : q.name)).filter(Boolean), ev, ab, bh: x.bahnhof || '', br: x.bruecke ? x.bruecke.replace('bed.', '') : '', p: [...pr], lt: (x.personen || []).map((q) => [s(q.name), s(q.stand || String(q.nachweis || '').split(' – ')[0]), q.stunden, maI(q.name)]), wt: s(x.weitere || ''), pn: x.person ? [s(x.person), maI(x.person, x.personId)] : null }
+    return { id: x.id, n: s(x.sorte), ti: s(x.titel), x: s(x.was), u: s(x.ursache), haus: x.ort === 'baustelle' && b >= 0 ? 'bs.' + b : x.ort, ort: ort(x.ort, b), b, ob: ob.slice(0, 40), ro, st: x.stunden ?? null, stt: s(x.stundenText), bis: s(x.frist), wer: wer || 'zw', seit: s(x.seitDe || x.seitText || ''), z: x.zustand === 'geschlossen' ? 's' : zc(x.zustand), sig: s(x.signal), bed: (x.bedingungen || []).map((q) => [s(q.titel), s(q.text), zc(q.zustand)]), fo, er, opt: (x.optionen || []).slice(0, 4).map(option), oo: x.ohneOption ? (x.ohneOption.gruende || []).map(s) : [], g: (x.gesten || []).map((q) => s(typeof q === 'string' ? q : q.name)).filter(Boolean), ev, ab, bh: x.bahnhof || '', br: x.bruecke ? x.bruecke.replace('bed.', '') : '', p: [...pr], lt: (x.personen || []).map((q) => [s(q.name), s(q.stand || String(q.nachweis || '').split(' – ')[0]), q.stunden, maI(q.name)]), li: (x.eintraege || []).map((q) => { const o = q.objekt && KENN[q.objekt]; return [s(q.name), s(q.neben), zc(q.zustand), o ? o[0][2] : -1] }), wt: s(x.weitere || ''), pn: x.person ? [s(x.person), maI(x.person, x.personId)] : null }
   })
 }
 
@@ -131,7 +132,7 @@ export function restForm({ D1, KENN, mitarbeiter, heute, kw, jetzt, BAU = null, 
   /* K1 rechnet die drei Horizonte (KOMMTBAU: h1, heute, h7, hUhr) und die Szenarien (SZENBAU: s, sUhr) von jetzt an neu: beide legen sich über das, was in den Häusern steht */
   if (kommtH && m.kommt && m.kommt.k) { const von = { '1h': kommtH.h1, heute: kommtH.heute, 7: kommtH.h7 }; for (const h of m.kommt.k.h) Object.assign(h, von[h.k]); if (kommtH.hUhr) m.kommt.k.hUhr = kommtH.hUhr }
   if (haltS && m.halt && m.halt.h) { m.halt.h.s = haltS.s; if (haltS.sUhr) m.halt.h.sUhr = haltS.sUhr }
-  const D2 = { f, e: v.e, t: v.t, w: v.w, hl: v.hl, ar: v.ar, t0: v.t0, zs: v.zs, za: v.za, m, um: s(MOTOREN && MOTOREN.quelle), sh: teil('stunde', STUNDE, () => stunde(STUNDE, KENN)), pr: teil('profile', PROFILE, () => profile(PROFILE)), si: teil('signale', SIGNALE, () => signale(SIGNALE)), ab: teil('ablaeufe', ABLAEUFE, () => ablaeufe(ABLAEUFE)), ei: teil('einstellen', EINSTELLEN, () => einstellen(EINSTELLEN)) }
+  const D2 = { f, ...(v.kor ? { kor: 1 } : {}), e: v.e, t: v.t, w: v.w, hl: v.hl, ar: v.ar, t0: v.t0, zs: v.zs, za: v.za, m, um: s(MOTOREN && MOTOREN.quelle), sh: teil('stunde', STUNDE, () => stunde(STUNDE, KENN)), pr: teil('profile', PROFILE, () => profile(PROFILE)), si: teil('signale', SIGNALE, () => signale(SIGNALE)), ab: teil('ablaeufe', ABLAEUFE, () => ablaeufe(ABLAEUFE)), ei: teil('einstellen', EINSTELLEN, () => einstellen(EINSTELLEN)) }
   if (VERLAUF && VERLAUF.abgeschnitten) ng.push(['verlauf', 'nur die letzten Einträge gelesen'])
   if (ng.length) D2.ng = ng
   return D2

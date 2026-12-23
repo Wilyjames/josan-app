@@ -166,7 +166,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
       // S118-1 : la piece est partie entre les mains de quelqu'un ; si le
       // registre ne l'a pas prise, l'ecran le DIT (K0 : la source qui n'a pas
       // pu lire se nomme) au lieu de laisser croire a un numero.
-      if (r.archivFehler) sagen(r.archivFehler, "warn");
+      if (r.archivFehler) sagen(r.archivFehler, "warn"); if (r.archivKundeFehler) sagen(tt("Die Fassung für den Kunden wurde nicht archiviert") + ": " + r.archivKundeFehler, "warn");
       // S115-5 : le telechargement archive la piece — la liste d'en dessous
       // doit la montrer tout de suite, pas au prochain changement d'Abteilung.
       ladeArchiv();
@@ -185,7 +185,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
       const { erzeugePremiumPdf } = await import("../../../lib/export/pdf.js");
       await erzeugePremiumPdf(r.varianten.kunde);
       sagen("Bautagebuch für den Auftraggeber heruntergeladen");
-      if (r.archivFehler) sagen(r.archivFehler, "warn");
+      if (r.archivFehler) sagen(r.archivFehler, "warn"); if (r.archivKundeFehler) sagen(tt("Die Fassung für den Kunden wurde nicht archiviert") + ": " + r.archivKundeFehler, "warn");
       ladeArchiv();   // S115-5
     } catch (e) { sagen(e.message, "err"); }
     setBusy("");
@@ -218,7 +218,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
       // S118-1 : l'envoi a eu lieu, mais le registre a peut-etre refuse la
       // piece. Elle est alors partie SANS numero : ca se dit, ca ne se tait
       // pas derriere un « gesendet » (n°158).
-      if (res.archivFehler) sagen(res.archivFehler, "warn");
+      if (res.archivFehler) sagen(res.archivFehler, "warn"); if (res.archivKundeFehler) sagen(tt("Die Fassung für den Kunden wurde nicht archiviert") + ": " + res.archivKundeFehler, "warn");
       ladeArchiv();
     } catch (e) { sagen(e.message, "err"); }
     setBusy("");
@@ -338,7 +338,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           contient (Anordnung 11.09.2026). */}
       {abteilungId === "einsatzleitung" &&
         <div className="dok-hinweis">
-          {tt("In dieser Abteilung zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als\" steht.")}
+          {tt("In dieser Abteilung zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als“ steht.")}
         </div>}
 
       {darfRegeln && regeln && (

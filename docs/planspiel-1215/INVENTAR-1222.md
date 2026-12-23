@@ -9,13 +9,13 @@ Fichier généré par `scripts/planspiel-inventar-1222/inventar.mjs` (ne pas éd
 - **73 dossiers** de `src/modules/` ont été lus pour le concept le 13.12 (58 avec des lignes du catalogue, 15 techniques).
 - **72 écrans** de l'app sont reliés au Zwilling dans `modulKarte.js`. Un dossier peut avoir plusieurs écrans (Fuhrpark), un seul, ou aucun (technique, app du Mitarbeiter).
 - Le 13.12 il y avait 75 dossiers : les 2 non comptés sont `zwillingMa` et `zwillingRegler`.
-- Aujourd'hui il y en a **84** : 9 nouveaux (`autopilotPlanung`, `autopilotRessourcen`, `planspiel1215`, `planspielFassung`, `signale1216`, `telPremium`, `v2`, `wochenplan`, `zwillingZustand`), aucun retiré, aucun renommé.
+- Aujourd'hui il y en a **86** : 11 nouveaux (`autopilotPlanung`, `autopilotRessourcen`, `planenSmart`, `planspiel1215`, `planspielFassung`, `signale1216`, `telPremium`, `v2`, `wochenplan`, `zwillingNeu`, `zwillingZustand`), aucun retiré, aucun renommé.
 
 ## Les nombres de la version livrée
 
 | Chose | Aujourd'hui | Concept |
 |---|---:|---:|
-| Dossiers de modules | 84 | 73 |
+| Dossiers de modules | 86 | 73 |
 | Écrans reliés | 72 | 72 |
 | Profils | 15 | 15 |
 | Fonctions | 17 | 17 |
@@ -91,6 +91,7 @@ Chaînes : `abwesenheit`, `baustellenende`, `neuer_auftrag`, `aufnahme`, `audit_
 | `papierkorb` | Papierkorb | im Konzept | `speicher` | 2 |  |
 | `pflichten` | Pflichten | im Konzept | `dokumente` | 1 |  |
 | `phasec` | Akten und Checklisten | im Konzept | `dokumente` | 6 |  |
+| `planenSmart` |  | neu seit dem 13.12. |  | 0 |  |
 | `planspiel1215` | Planspiel | neu seit dem 13.12. |  | 0 |  |
 | `planspielFassung` |  | neu seit dem 13.12. |  | 0 |  |
 | `postfachDomaenen` | Postfächer | im Konzept | `postfach` | 4 |  |
@@ -118,6 +119,7 @@ Chaînes : `abwesenheit`, `baustellenende`, `neuer_auftrag`, `aufnahme`, `audit_
 | `zeitbefund` | Zeitbefund | im Konzept | `durchfuehrung` | 25 | K1 (zeitbefund) |
 | `zeitMeldung` | Zeitmeldung | im Konzept | `durchfuehrung` | 7 | K1 (zeitMeldung) |
 | `zwillingMa` | Mein Zwilling der Mitarbeiter | am 13.12. da, nicht gezählt | `unbest` | 9 | K1 (ma_heute) |
+| `zwillingNeu` |  | neu seit dem 13.12. |  | 0 |  |
 | `zwillingRechner` | Rechner des Zwillings | im Konzept, technique |  | 0 |  |
 | `zwillingRegler` | Regler des Zwillings | am 13.12. da, nicht gezählt |  | 0 |  |
 | `zwillingZustand` | Zustand des Zwillings | neu seit dem 13.12. |  | 0 |  |

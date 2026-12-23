@@ -132,8 +132,9 @@ export function fuhrparkBefund1215(b, liste, view, flotte) {
     if (!b || !ressourcenAn()) return b;
     let aus = b;
     if (Array.isArray(liste) && liste.length) {
-      const tage = liste.reduce((s, x) => s + ((x && x.tage) || []).length, 0);
-      aus = { ...aus, titel: `${de(liste.length)} ${mehr(liste.length, "Fahrer braucht", "Fahrer brauchen")} eine Entscheidung vor der Schicht (${de(tage)} ${mehr(tage, "Fahrtag", "Fahrtage")})` };
+      const tage = liste.reduce((s, x) => s + ((x && (x.betroffen || x.tage)) || []).length, 0);   // A4 23.12 : les jours touchés, et chaque Fahrer une seule fois
+      const wer = new Set(liste.map((x, i) => (x && (x.maId || x.name)) || i)).size;
+      aus = { ...aus, titel: `${de(wer)} ${mehr(wer, "Fahrer braucht", "Fahrer brauchen")} eine Entscheidung vor der Schicht (${de(tage)} ${mehr(tage, "Fahrtag", "Fahrtage")})` };
     }
     if (view === "fzwartung" && aus.ruhig && flotte) {
       const teile = [];
@@ -202,7 +203,7 @@ export function wirtschaftBefund1215(b, mitErloes, alle) {
     if (!b || !ressourcenAn() || mitErloes > 0 || !(alle > 0)) return b;
     return { ...b, titel: `Prognose der nächsten 8 Wochen: ${NICHT_GEMESSEN} — kein Erlös erfasst (${de(alle)} ${mehr(alle, "Baustelle", "Baustellen")})`,
       zahlen: [
-        { n: "–", text: `Gewinn gemessen — ${NICHT_GEMESSEN}, kein Erlös`, ton: "info" },
+        { n: "–", text: `${(b.zahlen && b.zahlen[0] && b.zahlen[0].text) || "Gewinn bis heute"} — ${NICHT_GEMESSEN}, kein Erlös`, ton: "info" },
         { n: "–", text: `Prognose 8 Wochen — ${NICHT_GEMESSEN}`, ton: "info" },
         { n: "–", text: `Prognose im Minus — ${NICHT_GEMESSEN}`, ton: "info" },
       ] };

@@ -8,7 +8,7 @@
 // ============================================================
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
-import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden, fadenGlockenOffen, glockenLesen } from "./dispoFaden.js";
+import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden, fadenGlockenOffen, glockenLesen } from "./dispoFaden.js"; import { erledigtSiebenAn, problemGlockeWeg } from "../notifications/erledigtSieben1223.js"; import { maNachrichtLaeuten, maNachrichtWeg } from "../notifications/maNachrichtGlocke.js";
 import { frage } from "../../lib/frage.js"; import { dossierAuditGefallen } from "../../lib/dossierAudit1219.js";
 import { absageZurueckAn, istAbsageNachricht, absageGlockeZurueck } from "../notifications/absageZurueck1124.js";   // n°1065e (clé AUS)
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
@@ -58,6 +58,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
     if (!n || !setMsgs) return; if (sendet.current) return toast(tt("Die vorige Nachricht geht noch raus. Dein Text bleibt stehen, bitte gleich noch einmal senden."), "warn");
     // t-mateam PR-ma-c-02 : le verdict d'abord — sur refus le texte reste, et un seul « NICHT gespeichert »
     await dispoSenden({ n, setMsgs, sperre: sendet, nachher: () => {
+      maNachrichtLaeuten(n);   // A5 : cloche à l'Einsatzleitung (glocke:ma_nachricht_buero_1223, AUS : rien)
       setTxt((jetzt) => brouillonNachSenden(n.text, jetzt)); setZitat((z) => (z === zitat ? null : z));   // MA-TELEFON 23.12 : ce qui a été tapé pendant l'envoi reste, il était effacé sans être parti
       toast(themenSatz(offline() || wartetInSchlange("state:msgs") ? GESPEICHERT_OFFLINE : GESENDET_AN_STELLE, TOPICS[topic]));   // rev-mateam P007-4 · Q8 (13.12) : en file = « Gespeichert … sobald wieder Netz », jamais « Gesendet »
     } });
@@ -74,10 +75,11 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
     if (nurLesen || !setMsgs) return;
     if (!(await frage({ titel: tt("Diese Nachricht löschen?"), text: String(m.text || "").slice(0, 140) }))) return;
     // n°1065e (glocke:absage_zurueckziehen_1124, AUS) : une Absage supprimée retire sa cloche chez l'Einsatzleitung, après le verdict
-    const absage = absageZurueckAn() && istAbsageNachricht(m); const merk = {};
+    const absage = (absageZurueckAn() || erledigtSiebenAn()) && istAbsageNachricht(m); const merk = {};
     const r = aendernGeste(msgs, absage ? (u) => (merk.urteil = setMsgs(u)) : setMsgs, (p) => loeschen(p, m.id));
     if (!r.ok && r.grund) toast(tt(r.grund), "warn");
     if (r.ok && zitat && zitat.id === m.id) setZitat(null);   // mod-mateam 3 : on ne répond pas à un message qu'on vient de supprimer
+    if (r.ok) { maNachrichtWeg([m]); problemGlockeWeg(m); }
     if (r.ok && absage) void absageGlockeZurueck(m, { an: true, urteil: merk.urteil });
   };
   return (

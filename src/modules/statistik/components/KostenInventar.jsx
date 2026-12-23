@@ -15,7 +15,7 @@
 //  Une ligne par catégorie, triée par ce qu'elle coûte : on règle d'abord là où
 //  il y a de l'argent.
 // ============================================================
-import { useWurzelMarke } from "../../gemeinsam/wurzelMarke.js";
+import { controllingInfoAn } from "../wirtschaftLage.js"; import { inventarSatz } from "../zahlenLage.js"; import "./wirtschaftLageStil.js"; import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useWurzelMarke } from "../../gemeinsam/wurzelMarke.js";
 import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
@@ -153,7 +153,7 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
         <span className="ki-kat-sub">
           {z.anzahl
             ? `${z.anzahl} ${tt("Position(en)")}`
-            : tt("noch keine Position")}
+            : tt(oderLuecke("noch keine Position"))}
         </span>
       </div>
 
@@ -204,7 +204,7 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
       {/* 06.09.2026 — LA COLONNE DE L'ARGENT. Seule en gras de toute la ligne,
           à droite, en chiffres tabulaires : neuf montants qui s'alignent sur
           la virgule et se lisent en descendant. */}
-      <b className="ki-betrag" data-lbl={tt("Betrag")}>{euro(z.summe)}</b>
+      <b className="ki-betrag" data-lbl={tt("Betrag")}>{zahlOderStrich(euro(z.summe))}</b>
     </div>
   );
 }
@@ -255,11 +255,11 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
             la même hauteur, la même graisse et le même thème sombre. */}
         {periode && <span className="wchip slate">
           {periodenTitel(periodenKey(ankerIso || new Date(), periode), periode)}</span>}
-        <span className="wchip slate ki-summe">{euro(gesamt)}</span>
+        <span className="wchip slate ki-summe">{zahlOderStrich(euro(gesamt))}</span>
         {geregelt > 0 &&
           <span className="wchip gold">{geregelt} {tt("angepasst")}</span>}
       </div>
-      <div className="sec-b">
+      <div className="sec-b">{controllingInfoAn() && <p className="wl-satz">{inventarSatz(inv, periode ? periodenTitel(periodenKey(ankerIso || new Date(), periode), periode) : "")}</p>}
         {/* 06.09.2026 — L'AIDE COURAIT SUR TROIS LIGNES ET DEMIE (352 signes,
             quatre phrases). Elle redisait ce que le tableau montre déjà : la
             règle de chaque catégorie est dans sa colonne « Ergebnis », les
@@ -293,7 +293,7 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
             courtes. Le reste (l'A-Nr. qui prime sur le nom) est la règle du
             moteur, pas une consigne d'écran : elle vit dans `wirkungFuer`. */}
         <div className="hint">
-          {tt("« Nicht umlegen » belastet keine Baustelle. « Direkt » braucht ein Ziel: A-Nr. oder Baustelle.")}
+          {tt("„Nicht umlegen“ belastet keine Baustelle. „Direkt“ braucht ein Ziel: A-Nr. oder Baustelle.")}
         </div>
       </div>
     </section>

@@ -247,6 +247,6 @@ describe("⑤ Hausregeln", () => {
     const app = quelle();
     // Zeilenneutral, wie `wc -l` zählt: der Schirm bleibt in diesem Los ungeöffnet.
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
-    expect(app).toMatch(/maMeldungSenden\(notificationsRepository,"notfall",\{msgId:m\.id,text:m\.text\}\)/);
+    expect(app).toMatch(/maMeldungSenden\(notificationsRepository,"notfall",\{msgId:m\.id,text:m\.text, von: name\}\)/);
   });
 });

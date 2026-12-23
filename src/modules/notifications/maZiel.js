@@ -1,4 +1,5 @@
-import { schalterAn } from "../../data/backendFlag.js";   // NUIT-1121 : notifications:ma_ziel_unterkunft_1121 (plus bas) ======================
+import { postfachZielMerken } from "../dateien/postfachZiel.js";
+import { glockenFaden } from "../chat/privatFaeden.js"; import { zustandNeuLesen } from "../../lib/leseFehler.js"; import { schalterAn } from "../../data/backendFlag.js";   // NUIT-1121 : notifications:ma_ziel_unterkunft_1121 (plus bas) ======================
 //  05.11.2026 · Lot E5 — LE LIEN PROFOND D'UNE CLOCHE DU MITARBEITER OUVRE
 //  TOUJOURS UN ONGLET QUI EXISTE.
 //  L'app du salarié a six onglets dans sa barre (App.jsx, tabbar `ma-tabbar`) et deux écrans hors barre. Le clic de
@@ -26,9 +27,21 @@ export function maZielTab(z) {
   return "heute";
 }
 
+/** A5 (23.12) — le clic d'une cloche de message RELIT le fil qu'il ouvre. La cloche peut être là avant le message (temps réel coupé :
+ *  le relevé passe toutes les 20 s) : le fil s'ouvrait alors sans le message annoncé. Les deux portes existent déjà ; rien n'est écrit. */
+export function glockeNeuLesen(n, { zustand = zustandNeuLesen, abfragen = null } = {}) {
+  postfachZielMerken(n && n.ziel);   // A5 : « Foto hinzugefügt » ouvre SA Baustelle, plus la première de la semaine
+  if (n && (n.typ === "mitteilung" || String(n.id || "").startsWith("ma-nachricht:"))) return void zustand(["state:msgs"]);
+  const f = glockenFaden(n);
+  if (f && abfragen) abfragen.invalidateQueries({ queryKey: ["chat", f.konvId] });
+}
+
 // 18.11 HF-GLOCKE-ZIEL : la cible de départ de Team (teamZiel.js, teamStartUnter) pour une cloche de groupe ou d'Alle —
 // { gruppe: <id> } ouvre LE groupe, { alle: true } le fil Alle ; toute autre cloche : null (Team s'ouvre sur sa liste). Pur.
-export function maTeamStart(z) {
+export function maTeamStart(z, n = null) {
+  const f = glockenFaden(n); if (f) return f;   // A5 (23.12) : « Neue Nachricht » ouvre LE fil (avant : la liste de Team, la personne cherchait)
+  if (n && n.typ === "mitteilung") return { dispo: true };   // « Neue Mitteilung » : le fil de la Disposition
+  if (n && /^anschlag(_|$)/.test(String(n.typ || ""))) return { brett: true };   // A5 : « Neuer Aushang am Schwarzen Brett » ouvre le Brett, plus la liste
   const t = z && typeof z === "object" ? z.team : null;
   if (!t || typeof t !== "object") return null;
   if (t.art === "gruppe" && t.gruppeId) return { gruppe: String(t.gruppeId) };

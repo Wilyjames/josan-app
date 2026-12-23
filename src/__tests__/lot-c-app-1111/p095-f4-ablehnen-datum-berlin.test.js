@@ -15,7 +15,7 @@ describe("LOT C · P095-F4 — les dates d'un refus se lisent à l'allemande", (
   });
   it("le message de refus envoyé au Mitarbeiter", async () => {
     const t = await text('ttFor(L,"Dein Antrag wurde abgelehnt")', { a: A, L: "de", ttFor: (_l, x) => x, grund: "Besetzung" });
-    expect(t).toBe("❌ Dein Antrag wurde abgelehnt · 20.11.2026 → 24.11.2026: Besetzung");
+    expect(t).toBe("❌ Dein Antrag wurde abgelehnt · 20.11.2026 → 24.11.2026 — Grund steht im Antrag")   /* Entscheid 23.12 : kein Grund im Chat */;
     expect(t).not.toMatch(/2026-11-/);
     expect(await text('ttFor(L,"Dein Antrag wurde abgelehnt")', { a: {}, L: "de", ttFor: (_l, x) => x, grund: "" })).toBe("❌ Dein Antrag wurde abgelehnt · ");
   });
