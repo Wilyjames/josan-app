@@ -26,6 +26,7 @@ export const SAGT = Object.freeze({
   FAELLE: ['Fälle', 'Karte, Häuser'], VERLAUF: ['Verlauf', 'Fälle'], SACHEN: ['Namen im Verlauf', 'Verlauf'], SIGNALE: ['Signale', 'Leitstelle'], ABLAEUFE: ['Abläufe', 'Ablauf-Haus'], STUNDE: ['diese Stunde', 'Karte'], STUNDEOUT: ['diese Stunde', 'Karte'],
   MOTOREN: ['Motoren', 'Zwilling'], PROFILE: ['Aufgaben der Profile', 'Häuser der Profile'], EINSTELLEN: ['Einstellungen', 'Einstellungen'],
   QM: ['Aufgaben der Profile', 'Häuser der Profile'], QM2: ['Aufgaben der Profile', 'Häuser der Profile'],   // dasselbe Wort wie PROFILE: für die anderen Profile keine zweite Zeile
+  LOHN: ['Lohn-Monat', 'Haus Lohn'],
   D1: ['Häuser und Dinge der Stadt', 'ganze Stadt'], D2: ['Fälle, Profile, Signale und Abläufe', 'ganze Stadt'],
   Z_kern: ['Welt des Rechenkerns', 'Proben'], Z_vorab: ['Ausgangslage der Probe', 'Proben'], Z_kom: ['Vergleich von Plan und Ergebnis', 'Zwilling'], FRISTWERK: ['Fristen, eingestellt und gemessen', 'Übersicht'], Z_ged: ['frühere Entscheidungen', 'Gedächtnis'], Z_betr: ['Betriebswerte', 'Zwilling'], Z_bew: ['Führung an der nächsten Schicht', 'Bezugsfall'], Z_einst: ['Regler', 'Einstellungen'], Z_profil: ['Startfall des Profils', 'Profile'], Z_zeit: ['Zeitachse', 'Zeit'],
 })

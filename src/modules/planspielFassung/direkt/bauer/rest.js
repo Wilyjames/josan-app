@@ -5,7 +5,8 @@
 import { FOLGE_SCHALTER } from '../wegeFolge.js'
 import { schalterAn } from '../../../../lib/schalterKarte.js'
 import { berlin } from '../kontext.js'
-const GERN = ['BAU', 'VERLAUF', 'FAELLE', 'MOTOREN', 'STUNDEOUT', 'PROFILE', 'SIGNALE', 'ABLAEUFE', 'EINSTELLEN', 'KOMMTBAU', 'SZENBAU', 'DRAN', 'FRISTWERK', 'QM', 'QM2']
+import { darf as lohnDarf } from '../teile/lohn.js'
+const GERN = ['LOHN', 'BAU', 'VERLAUF', 'FAELLE', 'MOTOREN', 'STUNDEOUT', 'PROFILE', 'SIGNALE', 'ABLAEUFE', 'EINSTELLEN', 'KOMMTBAU', 'SZENBAU', 'DRAN', 'FRISTWERK', 'QM', 'QM2']
 export const teil = {
   name: 'rest', braucht: ['D1', 'KENN', 'IQ'], gern: GERN, liefert: ['D2'], tabellen: ['uhr'],   // Tag und Woche; alles andere kommt durch die Teile
  
@@ -21,6 +22,10 @@ export const teil = {
     if (da('DRAN') == null) (D2.ng ||= []).push(['wer ist dran', 'nicht gelesen: es steht das zuständige Profil da'])
     if (schalterAn(FOLGE_SCHALTER) === true) D2.wf = 1   // die Seite empfiehlt dann wie App und Josan: zuerst der Weg ohne Hindernis (wegeFolge.js)
     if (K.erst || folgen) D2.wird = 1   // auch ohne die Ereignisse ist die Öffnung nicht zu Ende: sonst meldete die Seite ihr Kommen als Änderung ; erster Schritt einer Öffnung (oeffnen.js): die Seite sagt „wird gelesen“ statt „nicht gelesen“
-    return { D2: d2Fuer(D2, K.profil) }   // Beträge nur mit dem Recht der App darauf (ich.js)
+    const aus = d2Fuer(D2, K.profil)
+    /* Der Lohn-Monat (teile/lohn.js), nach dem Verdecken der Beträge: Sein Recht hat er schon geprüft, und nur er selbst nennt Beträge je Person */
+    const LOHN = da('LOHN'); if (LOHN) { const [{ lohnForm }, { finder }, { s }, { schirmName, pfad }, { menueVon }] = await Promise.all([import('../form/lohn.js'), import('../form/rest.js'), import('../form/worte.js'), import('../gesten/tabelle.js'), import('../gesten/menue.js')]), m = menueVon(K.wer ?? K.profil); aus.lohn = lohnForm(LOHN, { s, ...finder(K.D1, K.IQ.mitarbeiter || []), schirm: schirmName, weg: pfad, offen: (v) => m.has(v) }) }
+    else if (K.spaet && K.spaet.has('LOHN') && lohnDarf(K)) aus.lohn = { ng: 'wird gelesen' }
+    return { D2: aus }   // Beträge nur mit dem Recht der App darauf (ich.js)
   },
 }
