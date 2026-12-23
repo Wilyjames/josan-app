@@ -167,4 +167,6 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "4bcf4f4c8538ac2baf084eb2a76a74d701ae9f93",   // Z2 : Réunion : c4/app-gesamt-1223 @ 493e00334e5 (h99) dans la version d'après
   "047f983f331e37eea8a739adcb364da74fb00741",   // Z2 : Réunion : c4/app-gesamt-next-1223 @ c19350329b8 (la porte Ersatz garde sa cible, les cartes sans code gardent les points 6 et 8)
   "3bbd118fa74284126dfeb97cbb7882e960e7a7c6",   // Z2 : Réunion : a1-lot6 @ 808fe6fa995
+  "07ac95105029555f5e621ba6b02a8057265edfc8",   // Z5 : une Absage n'est plus une confirmation (planung:absage_im_plan_1223, éteinte)
+  "d57545500c426b379e62dbe59fbbc5cb407a1438",   // LOTS-RESTES : Réunion : KRANK-MORGEN, suite de Z5
 ]);
