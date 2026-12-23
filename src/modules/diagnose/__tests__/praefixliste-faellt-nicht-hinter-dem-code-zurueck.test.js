@@ -205,6 +205,8 @@ const DYNAMISCHE_STELLEN = [
   //  « diag: » et « josan-chunk-neuladung » (sammler.js). Il lit, n'écrit rien,
   //  n'invente aucun nom — lu, sain (et vérifié plus bas).
   "lib/neuLadenNachDeploy.js  k",
+  // 23.12.2026 (MA-TELEFON) : `k` vient de la liste nommée ORTE du même fichier (les listes d'attente), lue seulement, jamais écrite — lu, sain.
+  "lib/netzTraegtWieder.js  k",
   // 28.10.2026 (EXT-31, Audit P06, Schalter `v2:outbox_idb`) : `hooks.key` vaut
   //  AUSSTAND_KEY (« ausstand:schreiben »), `ziel` sa sauvegarde
   //  « ausstand:schreiben:migriert[:<ms>] » — préfixe admis « ausstand: » — lu, sain.
