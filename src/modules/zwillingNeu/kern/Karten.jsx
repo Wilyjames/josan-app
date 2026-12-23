@@ -9,6 +9,8 @@ import { tonVon } from "./ton.js";
 import { bisKopf } from "./zeit.js";
 import { sucheVon, zeigen } from "./zeigen.js";
 import { kurzGeste, kurzTag, kurzTitel, ortVon } from "./zeile.js";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
+import { bildVon } from "./bild.js";
 import "./stil.css";
 
 // une adresse avec un Kasten ou un ancrage : l'app s'y pose elle-même ; `such` : la carte connaît l'objet, c'est lui qui vient sous les yeux
@@ -28,7 +30,7 @@ export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null }) {
   // le titre d'un cas du Planspiel dit déjà le lieu et le nombre : ils ne s'écrivent pas deux fois
   const [mehr, setMehr] = useState(false), id = useId();   // « Mehr dazu » : wen, seit wann, warum, wer dran ist, woher
   const nur = e.nurBekannt ? mehrBekannt(e) : mehrDa(e);   // que du connu ; rien de plus, pas de bouton
-  const ort = [ortVon(e), e.wann].filter(Boolean).join(" · ");
+  const ort = [e.wer, e.wo === e.wer ? null : ortVon(e), e.wann].filter(Boolean).join(" · ");
   return (
     <div className="zn-karte" data-ton={tonVon(e)}>
       <div>
@@ -64,9 +66,10 @@ export function ZnBlatt({ eintrag: e, tun, tunTeil = null, onZu }) {
 /** Une chose à faire, en UNE ligne (Chef, 23.12., 19:40 : rien n'encombre la page) : le titre court, dessous le jour (toujours entier) et le lieu ; trait rouge = urgent ; un bouton court.
  *  Toucher la ligne ouvre la feuille avec la grande carte. `erste` : son bouton est le bouton principal de l'écran. */
 export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
-  const [auf, setAuf] = useState(false), tunTeil = (x) => (x.tun ? x.tun() : hin(oeffnen, x, sucheVon(x))), tun = () => tunTeil(e), tag = tt(kurzTag(e)), wo = e.wo && !kurzTitel(e).includes(e.wo) ? e.wo : "", titel = tt(kurzTitel(e));
+  const [auf, setAuf] = useState(false), tunTeil = (x) => (x.tun ? x.tun() : hin(oeffnen, x, sucheVon(x))), tun = () => tunTeil(e), tag = tt(kurzTag(e)), wo = [e.wer, e.wo !== e.wer && e.wo && !kurzTitel(e).includes(e.wo) ? e.wo : ""].filter(Boolean).join(" · "), titel = tt(kurzTitel(e));
   return (
     <li className="zn-zeile" data-ton={tonVon(e)} data-eintrag={e.id}>
+      <i className="zn-symbol" aria-hidden="true"><LinienIcon name={bildVon(e)} size={18} /></i>
       <button type="button" className="zn-zeile-text" aria-haspopup="dialog" onClick={() => setAuf(true)}><strong>{titel}</strong>{tag || wo ? <small>{tag ? <b>{tag}</b> : null}{wo ? <span>{tag ? "· " : ""}{wo}</span> : null}</small> : null}</button>
       {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : <ZnKnopf haupt={erste} aria-label={[`${tt(e.geste)}: ${titel}`, tag, wo].filter(Boolean).join(" · ")} onClick={tun}>{kurzGeste(tt(e.geste))}</ZnKnopf>}
       {auf ? <ZnBlatt eintrag={e} tun={tun} tunTeil={tunTeil} onZu={() => setAuf(false)} /> : null}

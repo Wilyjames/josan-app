@@ -28,7 +28,7 @@ async function rpc(name, args) {
 /** La fonction n'est pas (encore) posée sur ce serveur. */
 export const fehltNoch = (e) => !!e && (e.code === "PGRST202" || e.code === "42883");
 export const AUTOPILOT_LESER = Object.freeze({ faelle: () => faellePorten(rpc).faelle(TAGE), regler: () => reglerPorten().lesen(), seite: () => selbstPorten().lesen(),
-  seit: () => rpc("zwilling_autonomie_seit_lesen").catch((e) => { if (fehltNoch(e)) return { fehlt: true }; throw e; }) });
+  seit: () => rpc("zwilling_autonomie_seit_lesen").then((x) => x, (e) => { if (fehltNoch(e)) return { fehlt: true }; throw e; }) });
 const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null || r.fehler ? null : r), () => null);
 
 export async function autopilotLesen({ profil = "", schon = null, leser = AUTOPILOT_LESER, leitung = rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) } = {}) {

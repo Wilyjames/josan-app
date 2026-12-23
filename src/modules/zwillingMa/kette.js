@@ -20,6 +20,7 @@
 //  donnée de paie ; aucune rupture de chaîne (elles parlent de comptes et de profils).
 // ============================================================
 
+import { lohnFaeden } from "./lohnEigen.js";
 import { altWegAn, maAblaufZu } from "../../lib/altWeg1217.js";   // C8 K8b (hotfix:alt_weg_1217) : la carte des clés, rien d'autre
 
 export const NICHT_LESBAR = "nicht lesbar";
@@ -55,6 +56,8 @@ export const BEREICHE = Object.freeze([
   ["glocken", "Benachrichtigungen"],
   ["dokumente", "Dokumente"],
 ]);
+/** 23.12 (Chef) : son Lohn, dans SA vue seulement et seulement si l'hôte l'a lu (`quellen.lohn`) ; le bureau a son propre écran. */
+export const BEREICH_LOHN = Object.freeze(["lohn", "Lohn"]);
 
 /** L'Ablauf (modèle du netz) qui porte chaque sorte de fil — pour « étape sans destinataire ». */
 export const ABLAUF_ZU = Object.freeze({
@@ -561,7 +564,7 @@ export function aktiveSorten(quellen = {}, ma = null) {
  */
 export function ketteBauen({ ma, heute, sicht = "ma", quellen = {} } = {}) {
   const ctx = { sicht: sicht === "buero" ? "buero" : "ma", ma: ma || {}, heute: tagVon(heute) };
-  const bereiche = BEREICHE.map(([bereich, titel]) => {
+  const bereiche = [...BEREICHE.slice(0, 2), ...(ctx.sicht === "ma" && "lohn" in quellen ? [BEREICH_LOHN] : []), ...BEREICHE.slice(2)].map(([bereich, titel]) => {
     // Tausch et Ersatz : de la source des Anträge, rangés sous Schichten.
     if (bereich === "schichten") {
       const sc = lesung(quellen.schichten);
@@ -574,7 +577,7 @@ export function ketteBauen({ ma, heute, sicht = "ma", quellen = {} } = {}) {
     }
     const q = lesung(quellen[bereich]);
     if (!q.lesbar) return abschluss({ bereich, titel, lesbar: false, grund: q.grund, faeden: [] });
-    let faeden = BAUER[bereich](q.daten || {}, ctx);
+    let faeden = bereich === "lohn" ? lohnFaeden(q.daten || {}, ctx).map(faden) : BAUER[bereich](q.daten || {}, ctx);
     let teil = null;
     // Un sous-fil illisible dans une source lue (Bußgeld côté MA, Kaution côté MA) : dit, jamais tu.
     if (bereich === "fuhrpark" && q.daten && q.daten.bussgelder === undefined) teil = "Bußgeld/Lohnabzug nicht lesbar";

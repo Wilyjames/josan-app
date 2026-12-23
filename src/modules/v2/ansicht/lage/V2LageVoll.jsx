@@ -15,7 +15,7 @@ import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import 
 import { V2Dossier } from "../V2Dossier.jsx"; import { glossarDazu } from "../glossar/V2Glossar.jsx";   /* A30 (19.12) : le glossaire 19.2 sous « Experte » (concept:v2_glossar_1219 ; AUS : rien) */
 import { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from "../schalter.js"; import { fermetureAn } from "../fermeture.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
 import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js"; import { UeberfaelligMarke } from "./UeberfaelligMarke.jsx";
-import { v2LageFuerLeser } from "../../anschluss/lageTor.js"; import { useLaufRuhig } from "../../anschluss/laufRuhig1223.js";   /* perf:app_tempo_1223 : le calcul au Worker (AUS : l'état tel quel) */
+import { v2LageFuerLeser } from "../../anschluss/lageTor.js"; import { useLaufRuhig } from "../../anschluss/laufRuhig1223.js";   /* perf:app_tempo_1223 : le calcul au Worker (AUS : l'état tel quel) */ import { ohnePersonen } from "../../anschluss/lageTor.js";   /* C4 23.12 : Stammdaten nicht gelesen, also kein Urteil */
 import { useLeser } from "../../anschluss/leserHook.js"; import { lageFuerTafelMelden } from "../tafelBestaetigung1221/relais.js";   /* C2-NICHT-GELESEN P2 : fix:v2_tafel_bestaetigung_lage_1221 (AUS : rien gardé) */
 import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx"; import { useSelbstStand, selbstQuellen } from "../../anschluss/selbstHook.js";   /* fix:v2_selbst_lesen_1219 */   import { appStandZeiten } from "../../anschluss/appStand.js"; import { lageWidersprueche } from "../../quellen/widerspruchLage.js"; import { widerspruchBandDazu } from "../../quellen/WiderspruchBand.jsx";   /* A42 QUELLEN 19.12 : fix:quellen_widerspruch_1219 (AUS : rien) */
 import { MODI, SIMULATION_BAND, perimeterListe, einsatzListe, entscheidung, kette7, offeneSchichten, kennzahlen, zeitleiste, experte } from "./modell.js"; import { useLeisteHorizont } from "./horizont1221.js";   // C2-NICHT-GELESEN P7 : fix:v2_lage_horizont_1221 (AUS : rien lu, la même frise)
@@ -87,7 +87,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
       <div className="v2l-raster">
         <div className="v2e-karte" data-v2l-einsaetze="">
           <div className="v2l-kopf"><h3>{tt("Einsätze")}</h3>{quellenPruefenDazu(alle, setWahl, { gelesen: lageGelesen })}<span className="v2e-leise" data-v2l-gesamt="">{lageGelesen ? liste.gesamt : tt("nicht gelesen")} · {tt(MODI.find((m) => m.key === modus).text)}</span>{lk.knopf}</div>
-          {liste.leer ? <p className="v2l-leer">{tt(!lageGelesen ? "Einsätze nicht gelesen: der Wochenplan ist noch nicht geladen." : modus === "festgestellt" ? "Noch kein Einsatz begonnen in diesem Umfang." : "Kein Einsatz in diesem Umfang.")}</p> : null}
+          {liste.leer ? <p className="v2l-leer">{tt(q.ungelesen === "Stammdaten" ? "Einsätze nicht beurteilt: Die Mitarbeiter sind gerade nicht geladen." : !lageGelesen ? "Einsätze nicht gelesen: der Wochenplan ist noch nicht geladen." : modus === "festgestellt" ? "Noch kein Einsatz begonnen in diesem Umfang." : "Kein Einsatz in diesem Umfang.")}</p> : null}
           {lk.karte ? lk.ansicht(liste, { gewaehlt, waehle: setWahl }) : liste.gruppen.map((g) => (
             <div key={g.key} className="v2l-gruppe" data-gruppe={g.key}>
               <h4>{tt(g.text)} <span className="v2l-zahl" data-v2l-zaehler={g.key}>{lageGelesen ? (g.gemessen === false ? tt("nicht gemessen") : g.eintraege.length) : tt("nicht gelesen")}</span></h4>
@@ -152,6 +152,6 @@ export function V2LageVoll({ lage, heute, onGehZu = null }) {
     fiktiv: () => ({ verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: null, stand: KOPIE_STAND, kopf: null, quellen: {} }),
     echt: () => { const tag = heuteIso(); const l = v2LageFuerLeser(stand, { heute: tag, leser }); const jetzt = Math.floor(Date.now() / 60000);
       const w = lageWidersprueche({ stand, zeiten: appStandZeiten(), leser, jetzt }); return { verdikte: l.verdikte, kopie: false, jetzt, bis: null, stand: l.kopf ? l.kopf.datum : null, kopf: l.kopf, quellen: (selbst && selbstQuellen(selbst, leser, { heute: tag })) || l.quellen || {}, ...(w ? { widerspruch: w } : {}), ...vertragFelderDazu(l), ...rueckkehrDazu(l) }; },
-  }).daten, [an, stand, leser, selbst]);
+  }).daten, [an, stand, leser, selbst]); if (quelle && !quelle.kopie && ohnePersonen(stand)) { quelle.verdikte = []; quelle.ungelesen = "Stammdaten"; }   // C4 23.12 : ohne Mitarbeiter kein Urteil (quelle gehört nur dieser Anzeige)
   return <LageVollAnsicht quelle={quelle} kette={r ? r.kette : null} einsaetze={r && Array.isArray(r.einsaetze) ? r.einsaetze : null} heute={heute} onGehZu={onGehZu} dossierAn={v2SichtbarFuerIch(V2_ECRAN_DOSSIER)} profil={leser && leser.profil} />;
 }

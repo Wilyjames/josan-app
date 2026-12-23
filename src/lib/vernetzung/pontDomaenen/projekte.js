@@ -36,7 +36,7 @@ export const PROJEKTE = Object.freeze([
   { ablauf: "projekte.ablauf.projektModusSetzen", lader: PROJEKTE_MODUL, objekt: "projekteRepository", methode: "aendern",
     wenn: (a) => !!a[1] && typeof a[1] === "object" && LN_MODUS_FELDER.some((k) => k in a[1]), ref: (a) => String(a[0] || "") },
 ]);
-export const PROJEKTE_EXPLIZIT = Object.freeze(["D2.anschlaege.erinnern", "D2.projektierung.schichtAusPlan", "D2.projektierung.planLesen"]);
+export const PROJEKTE_EXPLIZIT = Object.freeze(["D2.anschlaege.erinnern", "D2.projektierung.schichtAusPlan", "D2.projektierung.planLesen", "projekte.ablauf.projektAufsetzen"]);   // projektAufsetzen (23.12) : son pas 7, projekte/vertragsdaten.js · vertragsdatenSpeichern ; avant, sa fin était un retour (« verwerfen »)
 const AUTO = "fin automatique (gardien ou calcul de l'écran, pas un geste)";
 export const PROJEKTE_NICHT = Object.freeze({
   "D2.projektierung.erinnerungen": `${AUTO} : cloches de SchichtProjektierung (tor.lauf)`,
