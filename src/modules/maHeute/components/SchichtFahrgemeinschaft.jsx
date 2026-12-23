@@ -12,13 +12,13 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
-import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgemeinschaft/repository.js";
+import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgemeinschaft/repository.js"; import { useMitHandfahrten } from "../../fahrgemeinschaft/handfahrtenHeute1223.js";
 import { fgDerSchicht } from "../logic.js"; import { absageWeiterAn, eigeneAbsageWeiterText } from "../../fahrgemeinschaft/absageWeiter.js"; const KOMMEN_LAEUFT = new Set();   // rev-maheute 1 : « Ich komme » en cours, par Fahrgemeinschaft — un double tap n'envoie qu'une fois
 
 export default function SchichtFahrgemeinschaft({ me, name, datum, baustelle, toast, nurLesen = false }) {
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
   const maId = (me && me.id) || "";
-  const f = fgDerSchicht(fgQ.data, { maId, name, datum, baustelle });
+  const [fgAlle] = useMitHandfahrten(fgQ.data), f = fgDerSchicht(fgAlle, { maId, name, datum, baustelle });
   if (!f) return null;
   const sperre = () => { toast && toast(tt(MA_ANSICHT_SPERRWORT), "warn"); };
   const gesperrt = nurLesen ? { disabled: true, title: tt(MA_ANSICHT_SPERRWORT) } : {};
@@ -51,11 +51,11 @@ export default function SchichtFahrgemeinschaft({ me, name, datum, baustelle, to
         {(f.fg.abfahrtZeit || f.fg.uhrzeit) ? ` · ${tt("Abfahrt")} ${f.fg.abfahrtZeit || f.fg.uhrzeit}` : ""}</div>
       {f.abgesagt ? <div className="warnrow" data-anker="ma-fg-absage-weiter">↩ {tt("Du hast abgesagt")} — {tt((absageWeiterAn() && eigeneAbsageWeiterText(fgQ.data, f.fg, { maId, name })) || "Die Einsatzleitung organisiert neu.")}</div>
         : f.zugesagt ? <div className="hint">✓ {tt("Du hast zugesagt")}</div> : null}
-      <div className="mc-acts">
+      {f.fg.hand ? null : <div className="mc-acts">
         {!f.zugesagt && !f.abgesagt && <button type="button" className="mc-btn gold" data-anker="ma-plan-fg-komme" {...gesperrt} onClick={kommen}>✓ {tt("Ich komme")}</button>}
         {!f.binFahrer && !f.abgesagt && <button type="button" className="mc-btn" data-anker="ma-plan-fg-absage" {...gesperrt} onClick={absagen}>✗ {tt("Kann nicht mitfahren")}</button>}
         <button type="button" className="mc-btn" data-anker="ma-plan-fg-problem" {...gesperrt} onClick={problem}>⚠ {tt("Problem")}</button>
-      </div>
+      </div>}
     </div>
   );
 }

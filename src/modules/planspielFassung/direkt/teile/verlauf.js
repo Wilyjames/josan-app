@@ -29,14 +29,14 @@ const plus = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).to
 export function montagAusTag(t) { const m = /^(\d\d)\.(\d\d)-(\d\d)\.(\d\d)\.(\d\d)$/.exec(t || ''); return m ? `${2000 + +m[5] - (m[2] === '12' && m[4] === '01' ? 1 : 0)}-${m[2]}-${m[1]}` : null }
 
 /** Ce qui change le rang des Baustellen d'une semaine. Une ligne qui n'a que ce rang ne garde son nom que si rien de cela n'est venu après elle (COORD4, 23.12.). */
-const RANG = /^(kasten_angelegt|kasten_dupliziert|kasten_neu_zugeordnet|baustelle_geloescht|baustelle_teilweise_geloescht|plan_woche_ersetzt|plan_zusammengefuehrt|woche_angelegt|woche_kopiert|backup_wiederhergestellt|backup_wiederherstellung_(abgebrochen|rueckgaengig)|werksreset)$/, NAMENSAKT = /^baustelle_(benannt|umbenannt|name_entfernt)$/
+const RANG = /^(kasten_dupliziert|kasten_neu_zugeordnet|baustelle_geloescht|baustelle_teilweise_geloescht|plan_woche_ersetzt|plan_zusammengefuehrt|woche_angelegt|woche_kopiert|backup_wiederhergestellt|backup_wiederherstellung_(abgebrochen|rueckgaengig)|werksreset)$/, NAMENSAKT = /^baustelle_(benannt|umbenannt|name_entfernt)$/
 /** Rein: die Einträge → { sicher(i, woche), damals(i, woche, b) } : le rang de la ligne i vaut-il encore, et le nom d'avant un changement de nom (undefined : aucun). */
 export function rangFolge(eintraege) {
   const je = new Map(), namen = new Map(); let alle = -1
   eintraege.forEach((z, i) => {
     const d = z.details && typeof z.details === 'object' ? z.details : {}, r = z.ref && typeof z.ref === 'object' ? z.ref : {}
     if (z.domaene === 'plan' && NAMENSAKT.test(z.aktion) && Number.isInteger(d.block)) { const k = `${d.woche || z.ref}|${d.block}`; namen.set(k, [...(namen.get(k) || []), [i, z.vorher || null]]); return }
-    if (!(RANG.test(z.aktion) || (z.aktion === 'bestaetigungen_verschoben' && Number.isInteger(d.abBlock)) || (z.aktion === 'tag_dupliziert' && d.neu) || (z.aktion === 'tag_duplizieren_zurueck'))) return
+    if (!(RANG.test(z.aktion) || (z.aktion === 'bestaetigungen_verschoben' && Number.isInteger(d.abBlock)) ) || (z.aktion === 'kasten_dupliziert' && d.ansEnde)) return   // posée à la FIN de la semaine (kasten_angelegt, copie d'un jour, copie « ans Ende ») : le rang des autres ne change pas (COORD4)
     const l = [d.woche, d.ziel, d.tag, r.weekTag, z.ref, ...(Array.isArray(r.tags) ? r.tags : []), ...(Array.isArray(d.wochen) ? d.wochen : [])].filter((x) => montagAusTag(typeof x === 'string' ? x : '')); if (l.length) for (const w of l) je.set(w, i); else alle = i
   })
   return { sicher: (i, w) => i >= alle && i >= (je.get(w) ?? -1), damals: (i, w, b) => { const f = (namen.get(`${w}|${b}`) || []).find((x) => x[0] > i); return f ? f[1] : undefined } }

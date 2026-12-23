@@ -112,12 +112,17 @@ export const PAARE_C_BOX = Object.freeze([
   "        {box.needsLn && boxHatUpload(box) &&"
  ]
 ]);
+// C4 (23.12.2026) : « Keine Woche vorhanden. » seulement si le plan est lu (planUngelesen.js). Paires exactes [aujourd'hui, avant].
+const C4_NULL_1223 = [
+  ['import LnwTab from "./LnwTab.jsx"; import { keineWocheText } from "../../../lib/planUngelesen.js";', 'import LnwTab from "./LnwTab.jsx";'],
+  ["{tt(keineWocheText())}", '{tt("Keine Woche vorhanden.")}'],
+];
 /** La vue d'avant C, à l'octet. */
 /** 23.12.2026 (C2-BAUSTELLE-GANZ) : la phrase nomme qui a envoyé le LN (pas toujours le Sakra) ; les mots d'avant, remis. */
 export const vorPerson1223 = (s) => s.split("Der Haken wird auf der Baustelle gesetzt. Wer den Nachweis geschickt hat, wird benachrichtigt.").join("Der Haken wird auf der Baustelle gesetzt und der Sakra benachrichtigt.")
   .split("Wer den Nachweis geschickt hat, wird benachrichtigt und kann ihn korrigiert neu hochladen.").join("Der Sakra wird benachrichtigt und kann den Nachweis korrigiert neu hochladen.")
   .split("Notiz an die Person (was genau korrigieren?)").join("Notiz an den Sakra (was genau korrigieren?)");
-export const lmvVorC = (vue) => ohne(vorM13(vorLn1208(vorParcours("src/modules/ln/components/LnManagementView.jsx", vorPerson1223(vorZielA2(vue))))), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
+export const lmvVorC = (vue) => ohne(vorM13(vorLn1208(vorParcours("src/modules/ln/components/LnManagementView.jsx", vorPerson1223(vorZielA2(ohne(vue, C4_NULL_1223, "C4 1223")))))), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
 /** BoxKarte d'avant C, à l'octet. */
 /** 23.12.2026 (C2-BAUSTELLE-GANZ) : un LN reçu, pas encore accepté, n'est pas « ohne LN ». */
 export const PAARE_BAUSTELLE_1223 = [
