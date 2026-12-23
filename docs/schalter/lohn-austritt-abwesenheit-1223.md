@@ -29,6 +29,9 @@ Qui : seulement les personnes sorties dont la fiche est retirée. Sens : **plus*
 | ② janvier (clôture du compte AZK) | 752,00 € | 624,00 € | 752,00 € |
 | ④ décembre, entrée le 05.12, Krank du 14 au 18, sortie le 24.12 | 384,00 € | non mesuré ici | 384,00 € |
 
+## Mois clos
+Un mois clos et jamais rouvert garde sa photo, et le mois suivant ne porte rien. Un mois clos qui a été ROUVERT une fois suit la règle « Ausgleich » de la maison : si la clé change son montant, l'écart passe sur le mois suivant s'il est ouvert. Allumer cette clé peut donc payer là des absences perdues. À regarder avant d'allumer : requête E de `prets/P7-LOHN-lecture.sql` (bus), les mois rouverts. Banc ⑥.
+
 ## Banc
 `src/modules/lohn/__tests__/p7-austritt-abwesenheit-1223.test.js` (mesure : `P7_CLES=<fichier de clés> P7_MESURE=<sortie>`).
 
