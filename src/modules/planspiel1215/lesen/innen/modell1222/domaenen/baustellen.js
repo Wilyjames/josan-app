@@ -56,9 +56,9 @@ export function modell(opt = {}) {
   for (const s of S) { const k = s.bauId || `n:${s.baustelle.toLowerCase()}`; if (!je.has(k)) je.set(k, [s.baustelle, s.bauId, []]); je.get(k)[2].push(s); }
   const objekte = [...je.values()].map(([n, id, l]) => baustelleObjekt(K, n, id, l)).sort(nachDringlichkeit);
   const kommt = new Set([...je.values()].filter(([, , l]) => l.some((s) => !s.vorbei && !s.storniert && !s.ausfall && schichtUrteil(K, s).zustand === "blockiert")).map(([n]) => n));
-  const nein = objekte.filter((o) => kommt.has(o.name)), offen = objekte.filter((o) => o.zustand === "offen" || (o.zustand === "blockiert" && !kommt.has(o.name))).length;   // une Schicht passée n'empêche plus de travailler : elle a un point ouvert
+  const nein = objekte.filter((o) => kommt.has(o.name)), rest = objekte.filter((o) => o.zustand === "offen" || (o.zustand === "blockiert" && !kommt.has(o.name))), offen = rest.length;   // une Schicht passée n'empêche plus de travailler : elle a un point ouvert
   return modellBauen({ frage: FRAGE, ...bau, kw: K.g ? K.g.kw : null, objekte, nichtGelesen,
-    antwort: !objekte.length ? null : nein.length ? `${nein.slice(0, 3).map((o) => o.name).join(", ")}${nein.length > 3 ? ` und ${nein.length - 3} weitere` : ""}.` : offen ? `Keine, ${offen} ${offen === 1 ? "hat" : "haben"} noch offene Punkte.` : objekte.some((o) => o.zustand === "ohne") ? "Nicht sicher: es fehlt eine Lesung." : "Keine: alle stehen.",
+    antwort: !objekte.length ? null : nein.length ? `${nein.slice(0, 3).map((o) => o.name).join(", ")}${nein.length > 3 ? ` und ${nein.length - 3} weitere` : ""}.` : offen ? `Keine. Bei ${offen === 1 ? "1 Baustelle" : `${offen} Baustellen`} ist noch etwas zu tun${rest[0].grund ? `, ${offen > 1 ? "zuerst " : ""}${rest[0].name} (${rest[0].grund.replace(/\.$/, "")})` : ""}.` : objekte.some((o) => o.zustand === "ohne") ? "Nicht sicher: es fehlt eine Lesung." : "Keine: alle stehen.",
     leer: objekte.length ? null : `In der ${K.kwText} hat keine Baustelle eine Schicht.` });
 }
 export default modell;
