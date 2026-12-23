@@ -55,7 +55,7 @@ const CSS = `
 .zvr-knopf[data-haupt]:hover:not(:disabled){background:color-mix(in oklab,var(--tbd-ink) 86%,var(--tbd-gold));color:var(--tbd-card)}
 .zvr-knopf:disabled{opacity:.5;cursor:default}
 .zvr-knopf:focus-visible,.zvr-chip:focus-visible,.zvr-tab:focus-visible,.zvr-zu:focus-visible,.zvr-suche input:focus-visible{outline:2px solid var(--tbd-ring);outline-offset:2px}
-.zvr-ueber.tb-modul[data-design]{position:fixed;inset:0;z-index:2000;display:flex;justify-content:center;align-items:stretch;max-width:none;margin:0;padding:0;background:color-mix(in oklab,black 45%,transparent);backdrop-filter:blur(3px)}
+.zvr-ueber.tb-modul[data-design]{position:fixed;inset:0;z-index:2000;display:flex;justify-content:center;align-items:stretch;max-width:none;margin:0;padding:0;background:color-mix(in oklab,var(--tbd-ink) 38%,transparent);backdrop-filter:blur(3px)}
 .zvr-panel{display:flex;flex-direction:column;width:min(1180px,100%);height:100%;box-sizing:border-box;background:var(--tbd-bg);color:var(--tbd-ink);font-family:inherit;box-shadow:var(--tbd-schatten-hoch);overflow:hidden}
 @media(min-width:900px){.zvr-panel{height:calc(100% - 48px);margin:24px auto;border-radius:var(--tbd-r-xl);border:1px solid var(--tbd-line-weich)}}
 .zvr-kopf{display:flex;flex-direction:column;gap:var(--tbd-s3);padding:var(--tbd-s5) var(--tbd-s5) 0;border-bottom:1px solid var(--tbd-line-weich);background:var(--tbd-card)}
@@ -79,7 +79,7 @@ const CSS = `
 .zvr-chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 var(--tbd-s3);border:1px solid var(--tbd-line);border-radius:999px;background:var(--tbd-card);color:var(--tbd-body);font:inherit;font-size:var(--tbd-t-xs);font-weight:600;cursor:pointer;white-space:nowrap}
 .zvr-chip[aria-pressed=true]{border-color:var(--tbd-ink);background:var(--tbd-ink);color:var(--tbd-card)}
 .zvr-chip:disabled{opacity:.5;cursor:default}
-.zvr-chip small{font-weight:500;opacity:.9;font-variant-numeric:tabular-nums}
+.zvr-chip small{font-weight:500;opacity:.75;font-variant-numeric:tabular-nums}
 @media(pointer:coarse){.zvr-chip{min-height:40px}}
 .zvr-liste{display:flex;flex-direction:column;gap:var(--tbd-s3);margin:0;padding:0;list-style:none;min-width:0}
 .zvr-zeile{display:flex;flex-direction:column;gap:var(--tbd-s2);padding:var(--tbd-s4);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);min-width:0}

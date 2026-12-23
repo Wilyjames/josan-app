@@ -88,6 +88,9 @@ ${BAND} .zentrale-glied.an::after{content:"";position:absolute;left:12px;right:1
 .side .side-nav.side-nav .nav-fav-zeile>button:first-child>span:last-child{white-space:normal;line-height:1.25}
 /* ── 9 · dans une fenêtre : un bouton long passe à la ligne entier, une date se met sous son libellé comme les autres champs ── */
 .frage-box>.m-actions{flex-wrap:wrap}
+/* les deux grandes fenêtres du Zwilling : le voile prenait la couleur du texte, donc clair en sombre (leurs sources sont figées par des tests) */
+:is(.zvr-ueber,.zrg-ueber).tb-modul.tb-modul[data-design]:not([data-seite]){background:color-mix(in srgb,black 45%,transparent)}
+.zvr-ueber .zvr-chip.zvr-chip small{opacity:.9}
 .frage-box>.m-actions>button{flex:0 1 auto}
 .modal-bg>.modal label.lbl>.datum-feld{display:flex;width:100%;margin-top:4px}
 .side .side-foot.side-foot :is(.lang-sel,.side-out).lang-sel,.side .side-foot.side-foot .side-out.side-out{border-radius:12px}
