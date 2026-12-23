@@ -100,6 +100,6 @@ export const MOBIL_FEIN_CSS = `
  .maapp .mahead .ma-gruss{display:none}
  .maapp .mahead .ma-name{white-space:normal;text-overflow:clip;overflow:hidden;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
  .maapp .tabbar button>span{letter-spacing:0}
- .shell .main>.mainbar>.wp .jw .jw-wert{font-size:var(--fs-xl);letter-spacing:-.01em}
+ .shell .main>.mainbar>.wp .jw .jw-wert{font-size:min(var(--fs-xl),4.4vw);letter-spacing:-.01em}
 }
 ` + BUERO_ECRANS_CSS;
