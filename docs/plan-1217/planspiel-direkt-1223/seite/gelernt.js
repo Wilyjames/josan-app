@@ -243,7 +243,7 @@ const GED = (() => {
     if (v === 2) return kopfT + echt('gruende') + band('neu') + tAntw() + `<div class="tun">${zurueck}</div>`;
     if (v === 3) return kopfT + band('echt') + tVor() + `<div class="tun"><div class="paar">${kn('modus:3', 'Je Bahnhof', 'future', 'neben')}${zurueck}</div></div>`;
     if (v === 4) return kopfT + band('echt') + tDauer() + `<div class="tun"><div class="paar">${kn('gv:2', 'Wer gerade Abzug hat', 'memo', 'neben')}${zurueck}</div></div>`;
-    return kopfT + band('neu') + teil(`<div class="kz4">${kz(l0.vo, 'Vorschläge', C.blau)}${kz(l0.en, 'entschieden', C.soft)}${kz(l0.au, 'selbst ausgeführt', C.soft)}${kz(l0.ge[0], 'Störungen gelöst', C.mint)}</div><p>${l0.et}</p>`, 'eng')
+    return kopfT + band('neu') + teil(`<div class="kz4">${kz(l0.vo ?? '–', 'Vorschläge', C.blau)}${kz(l0.en ?? '–', 'entschieden', C.soft)}${kz(l0.au ?? '–', 'selbst ausgeführt', C.soft)}${kz(l0.ge[0] ?? '–', 'Störungen gelöst', C.mint)}</div>${[l0.vo, l0.en, l0.au].some(v => v == null) ? '<p class="kleinp">„–“: nicht gelesen oder für dein Profil nicht sichtbar.</p>' : ''}<p>${l0.et}</p>`, 'eng')
       + tWirkung()
       + teil('<h3>Lehren aus den echten Antworten</h3>' + lehren().map(t => `<div class="log oz" style="--t:${C.blau}"><i class="pkt" style="color:${C.blau}"></i><span>${t}</span></div>`).join(''), 'eng')
       + teil(`<h3>Was gelöst wurde${l0.ge[1] == null ? '' : `, im Mittel nach ${l0.ge[1]} Tagen`}</h3>` + (l0.ge[2].length ? '' : `<p class="kleinp">${typeof UNGELESEN !== 'undefined' && UNGELESEN.has('motor gelernt') ? 'Nicht gelesen.' : 'Bis jetzt noch keine gelöste Störung.'}</p>`) + l0.ge[2].map(([n, z]) => `<div class="balken" style="--p:${Math.round(z / l0.ge[2][0][1] * 100)}%;--t:${C.mint}"><span>${n}</span><i></i><span>${z}</span></div>`).join(''), 'eng')
@@ -361,6 +361,6 @@ LEGX.push(({ pk }) => `<h3 class="grp">Gedächtnis</h3><div class="lg">${pk(C.li
 (function gedAn() {
   try {
     const g = GED.daten.g || { n: 0, ab: 0 };
-    PRUEF.push(['Gedächtnis', [['Gelernt: was diese Probe und die echten Antworten an den Empfehlungen ändern', go(() => act('mgelernt:0'))], ['Entscheidungen dieser Probe: Wahl, Grund, andere Wege, Antwort, Ergebnis, Lehre', go(() => act('mgelernt:1'))], ['Echte Antworten: ' + g.n.toLocaleString('de-DE') + ' Antworten, ' + g.ab + ' Absagen, Antwortzeit', go(() => act('mgelernt:2'))], ['Vorhersage von damals gegen das Ergebnis von heute', go(() => act('mgelernt:3'))], ['Auf Dauer: jede Woche nachgespielt, Absagen mit und ohne Gedächtnis', go(() => act('mgelernt:4'))]]]);
+    PRUEF.push(['Gedächtnis', [['Gelernt: was diese Probe und die echten Antworten an den Empfehlungen ändern', go(() => act('mgelernt:0'))], ['Entscheidungen dieser Probe: Wahl, Grund, andere Wege, Antwort, Ergebnis, Lehre', go(() => act('mgelernt:1'))], [UNGELESEN.has('stück ged') ? 'Echte Antworten: nicht gelesen' : 'Echte Antworten: ' + g.n.toLocaleString('de-DE') + ' Antworten, ' + g.ab + ' Absagen, Antwortzeit', go(() => act('mgelernt:2'))], ['Vorhersage von damals gegen das Ergebnis von heute', go(() => act('mgelernt:3'))], ['Auf Dauer: jede Woche nachgespielt, Absagen mit und ohne Gedächtnis', go(() => act('mgelernt:4'))]]]);
   } catch (e) { if ((gedAn.n = (gedAn.n || 0) + 1) < 600) setTimeout(gedAn, 5); else console.error('Gedächtnis: Anmeldung bei „Prüfen“ gescheitert', e); }
 })();

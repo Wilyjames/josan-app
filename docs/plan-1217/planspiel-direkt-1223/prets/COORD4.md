@@ -16,7 +16,7 @@ PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ d056505f05e (base 3398
 
 **GRAVE POUR LE DIRECT (C2-VITESSE, C2-PLAN-QUELLEN) : une panne du serveur passe pour des données fraîches.** `app_state` en panne (503) : 49 Teile sur 50 se disent « fertig » avec une heure neuve, car l'app rend en silence la copie de l'appareil (essai de K7). Fermé pour l'autopilote seulement. K7 le ferme pour toute la page sur c4/direkt-frisch-1223, à reprendre ensuite. **À régler avant h96.**
 
-**DROITS, AVANT D'OUVRIR LA PAGE HORS DIRECTION (COORD2).** Avant le filtre de K12, 13 profils sans le droit reçoivent des montants : prix du carburant (`Z_betr`, `Z_kern`), loyer (`Z_kern/welt/betten`). Le filtre `fuerProfil` est branché dans l'hôte ca65e56a12f, mais il ne nomme pas le loyer (`kostenMonat`). K12 le ferme, C4-PROGNOSE en fait une épreuve. **Question pour h95 : la lecture du jour déposée est-elle filtrée par profil AVANT d'arriver dans le navigateur ?** Si non, h95 ne doit s'ouvrir qu'à la direction.
+**DROITS, AVANT D'OUVRIR LA PAGE HORS DIRECTION (COORD2).** Avant le filtre de K12, 13 profils sans le droit reçoivent des montants : prix du carburant (`Z_betr`, `Z_kern`), loyer (`Z_kern/welt/betten`). Le filtre `fuerProfil` est branché dans l'hôte ca65e56a12f, mais il ne nomme pas le loyer (`kostenMonat`). K12 le ferme, C4-PROGNOSE en fait une épreuve. **h95 : réglé, pas bloquant.** La lecture déposée est gardée par le serveur : table `planspiel_fassung`, une seule règle de lecture, `hat_recht('sonder.vollzugriff')` (20261223005900, h95 @ 6644c4b4d23 ; trouvé par K12, relu par COORD4). Ce droit est semé seulement pour Administrator et Geschäftsführung. **COORD2, avant d'allumer : regarder dans `role_permissions` de la prod qui porte ce droit aujourd'hui**, il est réglable. Conséquence à dire au Chef : en h95, les autres métiers ne voient pas encore le nouveau Planspiel.
 
 **AVIS DE COORD4 À COORD2 : ne pas allumer `planspiel:fassung_geste_1223` (« In der App übernehmen », c2/direkt-uebernehmen-1223 @ 5e018182ca1) avant correction.** Ce geste écrit vraiment dans l'app. C4-ABNAHME-2 l'a joué dans l'app montée, base inventée : l'app refuse bien le changement d'un collègue, le droit retiré, le double clic, le Rückgängig tardif, l'absence et le TÜV expiré. Mais, dans l'ordre de gravité (détail et endroit exact dans C4-ABNAHME-2.md) :
 1. lit manquant et trajet inconnu ne sont jamais transmis : la liste dit « bereit » et le plan part ;
@@ -31,7 +31,9 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 - Autopilote : 0 défaut, 1440 et 390 (K7).
 - **À corriger avant** : « Gefährdet » montre 225 Std. à l'ouverture, puis 157,5 une seconde après (`teile/b2-werte.js`, dernière ligne de `werte()`). K9 prépare un correctif prêt à appliquer, à côté de sa fiche.
 - Lire les données de h95 avec `fix:kette_ln_schirm_1223` allumée, sinon « Nachgewiesen » est faux (K9).
-- Verdicts attendus : départs, lits, trajets (C4-ABNAHME-2) ; chemin de chaque métier (C4-ABNAHME-3) ; montants par profil (K12).
+- **Départs, lits, trajets : BON POUR h95** (C4-ABNAHME-2, bus @ 01a38c9b73a, 1440 et 390, données inventées). Quatre défauts, d'après elle invisibles avec les données d'aujourd'hui : Material non lu dit « erfüllt » ; un article d'un autre chantier ferme le départ ; véhicule in Werkstatt reste vert ; visite réglée à 3 Std. ou plus sans lit laisse partir. K8 prépare un correctif prêt à appliquer.
+- **Attention à la pose : sans la nouvelle forme de `bew`, la visite disparaît de la page sans un mot.** Vérifier que les données de h95 la portent.
+- Verdict attendu : chemin de chaque métier (C4-ABNAHME-3) ; montants par profil : réglé pour h95 (K12).
 
 **À faire chez les autres**
 - **C2-PS-INNEN-W2** : Unterkunft dit « Hier wartet nichts. » chez 7 profils sous « 7 Personen untergebracht » ; Material pareil chez la Verwaltung. **C2-PS-INNEN-W1** : « Nichts zu tun. » sur des choses rouges quand le geste n'est pas permis ; « ohne Begründung » alors que la raison est cachée. **M2** : ajouter "uhr" aux `tabellen` de `bau`, `einzel` et `sakra`. Épreuves : `proben.mjs`, c4/direkt-abnahme3-1223 @ 6e63fac0afd.
@@ -87,7 +89,7 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 | 34 | K5 | Passation en direct | PRÊT, réuni ; chaîne entière dans l’app montée, avec l’hôte ca65e56a12f |
 | 35 | K6 | Propagation en direct | arrêtée ; ligne 35 passée à K5 |
 | 36 | K7 | Autopilote en direct | PRÊT, réuni ; **panne qui passe pour fraîche**, c4/direkt-frisch-1223 |
-| 37 | K8 | Bauer bew | page de 02:50 reçue : ne repose pas ses fichiers ; Bauer `bew` à la nouvelle forme, puis ses 18 épreuves |
+| 37 | K8 | Bauer bew | Bauer `bew` à la nouvelle forme, puis correctif des quatre défauts pour h95 |
 | 38 | K9 | Les chiffres | PRÊT, réuni ; 7 écarts sur 16 : cause et chiffre juste de chacun, d’abord sur la page de h95 |
 | 39 | K10 | Décisions en direct | PRÊT, réuni ; Réserve R1 (verlauf, signale, stunde, dran) |
 | 40 | K11 | Essai du temps réel | **saisie perdue : la correction tient dans l’app montée, derniers essais** ; ligne 40 ensuite |
@@ -95,5 +97,5 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 | 42 | C4-PLAN-SOFORT | Rouges de la réunion | au travail |
 | 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | PRÊT, réuni ; page qui s’ouvre même si une pièce manque, c4/direkt-start-1223 |
 | 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | PRÊT, réuni ; gardien de la chaîne : 73 modules sur 73 pour la direction ; épreuve des montants, écritures du premier passage |
-| 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | **verdict sur la page de 02:50, pour h95** |
+| 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | **page de 02:50 bonne pour h95** ; contrôle h95 dans l’app montée |
 | 46 | C4-ABNAHME-3 | Le chemin de chaque métier | **chemin de chaque métier sur la page de 02:50, pour h95** |
