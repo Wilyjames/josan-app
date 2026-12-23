@@ -45,3 +45,31 @@ Morceaux 1 à 4 sur 8 joués (8 555 tests) ; 5 à 8 en cours. Aucun défaut de l
 - `mission20-stufe3-vorschlag-1206-aus` (1), `zwilling-qv2-entlastung-1203-aus` (2), `zwilling-signal-regler-1204-aus` (2), `zwilling-kette-fusion-1204-aus` (3) : même cause, l'année ajoutée à une échéance (8dbed0ad4d3). Version de P1 reprise (`_datumMitJahr1223.js`), verts.
 - `agenten-konf2-s37-die-tuer-des-mitarbeiter-portals` (1) : texte figé, la liste des profils passe par la suppléance du jour (7ce792859cb). Lu : un compte sans profil n'en gagne pas. Version de P1 reprise, vert.
 - `integration-josan-reiter-1213-browser`, `integration-fristen-held-1213-browser` : pas des rouges de l'app, le navigateur demandé (1248) n'est pas sur la machine. Avec `PLAYWRIGHT_BROWSERS_PATH` vers un dossier où 1248 mène au navigateur installé : verts (11 tests).
+
+## Part 5/6 (A4), sur 425c6f4b61d : 1 857 fichiers, 18 129 tests verts, 27 rouges dans 23 fichiers
+
+**Trouvés 23 fichiers · réparés 23 (19 verts sur ma tête, 4 dans app-gardes et bancs-rouges) · restants 0**, une fois ces branches réunies.
+
+Corrections : `c4/rouges-5-1223` @ 16f7368c0a5, posée sur h99-konto (8cfcc14bd57). Tous rejoués.
+
+| Banc | Cause | État |
+|---|---|---|
+| `start-ma-leicht` (hors part) | **vrai défaut** : la réserve hors ligne du téléphone MA tirait un gros morceau du bureau (6,1 Mo bruts, environ 1,6 Mo compressés) | corrigé ; P1 a la même ligne dans app-gardes, garder l'une des deux |
+| `t40-regel-graph-rein` | **vrai défaut** : la règle du congé au prorata tirait le client du navigateur dans la fonction du serveur | corrigé par P1 (app-gardes) |
+| `terrain-1218`, `ecrans-echt-1218` | texte figé : la ligne S5-LAGE | corrigé |
+| `ouverture-1219-browser`, `blatt-layout-1219-browser` (hors part) | empreintes : « Planspiel » devenu « Leitwerk », dessin identique | corrigé ; P1 l'a fait autrement (trois mots nommés, a22b7c61549), garder l'une des deux |
+| `lot5-bas-du-fichier`, `audit1011-personal-pastille` (hors part) | textes figés | corrigés |
+| `m3-fix-tranche3/gesten-an` | texte figé : « Uploader informiert » vient maintenant après la réponse du serveur ; un test de plus le vérifie | corrigé |
+| `perf-0311/brouillon-et-minute` | texte figé : la Lage en deux parties | corrigé |
+| `p069-kunde-anlegen` (3) | le banc n'assemblait plus l'écran ; l'app est juste | corrigé |
+| `entlasten-1215` | la ligne nommée de `MaKopfTor.jsx` n'avait pas suivi 624f0cf1932 | corrigé, base toujours à 154 lignes : **ne pas prendre le 161 de rouges-1** |
+| `ma-karten-1222`, `titel-normal-ma-1222` (hors part) | `MaKopfTor.jsx` nommé dans deux listes | corrigé : une seule liste, `_komplementeMaKopf1223.js` ; ses lignes sont **retirées** de `_komplemente.js`, ne pas les y remettre |
+| `ma-optionen-1219` (hors part) | 9ef50f12b7a et la fusion bc6e82bf3f2 pas nommés ; fusion relue, les deux côtés gardés | corrigé ; chaque nouvelle fusion en conflit sur `App.jsx` sera à nommer |
+| `v10.loi` | document calculé, périmé | recalculé ; à refaire à la fin de la réunion : `node scripts/v10/loi/wortlaut-abdeckung.mjs` |
+| `audit-schirm-rendu` | ErsatzPlanSenden1223 déclaré muet | corrigé dans bancs-rouges |
+| `rev-ma-profil-mutiere-stammdaten` | texte figé | corrigé dans app-gardes |
+| `rundgang-recette-1221` | relevé calculé, périmé | corrigé dans app-gardes et bancs-rouges |
+| `gesten-und-lesungen`, `waechter-bank-parameter-an-toren`, `replis-statique`, `sim5-plan-speicher`, `ma-telefon-netz-zurueck-1223`, `n447`, `audit2-f2`, `zwilling-signal-schwelle-1204-aus` (3), `ueberwachung-r8` | rouges sur 425c6f4b61d | verts depuis h99 |
+| `chiffres-ressourcen-1215-chromium`, `ziele-porte-1219-chromium`, `team-ecran-1219-chromium` (2), `terrain-1218-chromium` | la machine chargée pendant la série | verts rejoués seuls |
+
+Les trois « corrigé dans… » et `t40` : vus verts en réunissant app-gardes, bancs-rouges, rouges-1 et ma branche dans un arbre d'essai, jamais poussé. Pas joué : la part 5/6 entière sur la nouvelle tête.

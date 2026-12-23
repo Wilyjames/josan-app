@@ -153,5 +153,6 @@ Deux défauts vus à 01:30, corrigés dans ad4a85e5b5a : à 1440, la moitié dro
 ## Ouverture, remesurée (22:35, processeur ×4, trois passages, sans la clé de Z4)
 
 Schicht de la coque à 0,9 s ; Plan à 3,3 à 3,7 s (but 3 s) ; processeur normal : 0,3 s et 1,8 s.
+Remesuré le 24.12. à 00:00 : 2,5 à 2,9 s sans attente réseau ; avec 150 ms par fichier, 2,9 à 3,6 s, et 2,8 à 3,1 s avec les quatre réglages de build de Z4 (détail : prets/MA-1-ARBEIT.md).
 **Défaut vu dans les images :** la carte de la Schicht part après 0,8 s. Viennent ensuite un écran blanc « Wird geladen … », puis le logo sombre une deuxième fois, puis le Plan.
 Le remède existe chez Z4 : `perf:ma_heute_sofort_1223` (`c4/app-start-tete-1223`) garde la carte devant l'app. Je n'ai rien changé ; pas essayé par moi. À allumer avec sa tête.

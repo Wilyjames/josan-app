@@ -394,3 +394,8 @@ Même clé `ressourcen:platz_1223`, éteinte. Pas de migration.
 - **Trouvé, pas touché** : Fahrgemeinschaft et Einsatzleiter voient « Szenario A … » et reçoivent « Dafür fehlt dir das Recht » après l'avoir touché. Le refus du serveur est juste ou non : à décider. Si le droit reste ainsi, le bouton ne devrait pas leur être offert (`zwillingRegler/q6/FgSzenarioUebernehmen.jsx`).
 
 Image : `a4/platz-drei-360.jpg` (Material avant et après, Kraftstoff, Ja, übernommen).
+
+## Lot 16 : le bouton du Szenario suit le droit (23.12., 8fd04c0f34c)
+
+- Fahrgemeinschaft et Einsatzleiter voyaient « Szenario A … », puis lisaient « Dafür fehlt dir das Recht ». Le bouton ne leur est plus offert ; chefin l'a toujours. Si la question du droit reste sans réponse (panne), il reste et le serveur juge.
+- Reste ouvert, pour le Chef : faut-il donner ce droit à ces deux profils ? Aujourd'hui : non.
