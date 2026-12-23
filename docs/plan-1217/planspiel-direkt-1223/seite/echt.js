@@ -1,7 +1,7 @@
 /* Echte Daten der App → Häuser, Fälle, Verlauf und Motoren der Stadt. Reine Umformung, nichts Erfundenes. */
 /* OP: Die Schichten der Woche sind nicht gelesen (App: form/haeuser.js, ohnePlan). Dann sagt jeder leere Raum, der von ihnen lebt, „Nicht gelesen.“, nie „keine Schicht“. */
 const OP = DATEN.ohnePlan ? 'Nicht gelesen.' : '';
-const OBJ = DATEN.o, NAM = DATEN.n, BS = DATEN.bs, MA = DATEN.ma, RE = REST, EVT = REST.e || [], HAUS = {};
+const OBJ = DATEN.o, NAM = DATEN.n, BS = DATEN.bs, MA = DATEN.ma, RE = REST, EVT = (REST.e || []).filter(e => !/saat/i.test(REST.ar[e[6]] || '')) /* was die App nur für sich tut, ist keine Nachricht für Menschen */, HAUS = {};
 /* Eine stornierte oder ausgefallene Schicht zählt an keinem Bahnhof (wie im Wochenplan) ; sie steht weiter in der Einsatzleitung. Neuere Daten bringen sie hier gar nicht mehr mit. */
 DATEN.bahn.forEach(r => r.forEach((l, i) => { r[i] = l.filter(d => !(OBJ[d].a === 'schicht' && /^(storniert|Ausfall)$/.test((OBJ[d].w[0] || [])[1]))); }));
 /* Freigegeben: Hat die App die Freigaben nicht gelesen, steht das da und keine 0 */
