@@ -14,10 +14,8 @@ export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = []
   const gesendet = useRef("");   // 07-B-04 : la signature du dernier lot parti
   // §16 — l'alerte carburant part chez Kraftstoff, id déterministe :
   // elle se remplace au fil des jours, elle ne s'empile pas. 07-B-04 : et seulement d'une session qui ÉCRIT, une fois par contenu.
-  const karteDa = useKarteGelesen();   // 23.12.2026 : app_config pas lu = clés fausses ; rien ne part tout seul avant la carte
-  useEffect(() => {
-    if (!karteDa) return;
-    const { senden, signatur } = konfliktGlocken(konflikte, { darf: darfIchSchreiben, zuletzt: gesendet.current }); if (!senden) return; gesendet.current = signatur;
+  const karteDa = useKarteGelesen(); useEffect(() => {   // 23.12.2026 : app_config pas lu = clés fausses ; rien ne part tout seul avant la carte
+    if (!karteDa) return; const { senden, signatur } = konfliktGlocken(konflikte, { darf: darfIchSchreiben, zuletzt: gesendet.current }); if (!senden) return; gesendet.current = signatur;
     // Un LOT : une lecture pour tous les conflits, pas une par conflit.
     notificationsRepository.sendeAlle(konflikte.map((k) => ({
       id: `fg-kstoff:${k.datum}:${String(k.baustelle).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,

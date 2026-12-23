@@ -295,8 +295,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   [zahlungen, tag]);
 
   // §11.4 — contrats : fin ET deadline de résiliation dans la fenêtre réglée.
-  const karteDa = useKarteGelesen();   // 23.12.2026 : app_config pas lu = clés fausses ; rien ne part tout seul avant la carte
-  const vertragsAlarm = useMemo(() => {
+  const karteDa = useKarteGelesen(); const vertragsAlarm = useMemo(() => {   // karteDa, 23.12.2026 : app_config pas lu = clés fausses ; rien ne part tout seul avant la carte
     // BUGS-947 · S197-1 — UN ZÉRO RÉGLÉ EST UN RÉGLAGE, PAS UN SILENCE.
     // `+x || 60` ramenait à 60 jours tout ce qui vaut faux : le 0 que la
     // chefin pose pour ÉTEINDRE l'avertissement rallumait la fenêtre la plus

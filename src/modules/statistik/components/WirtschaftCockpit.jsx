@@ -235,13 +235,11 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
 
   // §P — chaque alerte part en cloche à id DÉTERMINISTE : elle se
   // remplace au fil des recalculs, elle ne s'empile jamais.
-  const karteDa = useKarteGelesen();   // 23.12.2026 : app_config pas lu = clés fausses ; aucun avis ne se prépare avant la carte
-  useEffect(() => {
+  const karteDa = useKarteGelesen(); useEffect(() => {   // 23.12.2026 : app_config pas lu = clés fausses ; aucun avis ne se prépare avant la carte
     // n°60 : ces alarmes ouvrent `view: "rentab"` — « Rentabilität je
     // Baustelle », le premier écran du Statistiker — et ne partaient qu'à la
     // Geschäftsführung. Celui dont c'est le métier ne les recevait pas.
-    if (!karteDa) return;
-    const lot = [];   // La GF tranche, le Statistiker instruit : les deux comptent. — R3.3.1 : les MÊMES avis, rassemblés…
+    if (!karteDa) return; const lot = [];   // La GF tranche, le Statistiker instruit : les deux comptent. — R3.3.1 : les MÊMES avis, rassemblés…
     for (const a of alarmLotWennGelesen(alarme, qE.data, qR.data).slice(0, 12))   // mod-statistik 9 (11.11.2026) : aucun avis tant que décisions et règles ne sont pas LUES
       for (const drole of STATISTIK_ALARM_EMPFAENGER)
         lot.push({
