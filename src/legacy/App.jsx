@@ -2384,7 +2384,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // S97 (05.09.2026) : la phrase de la maison, PUIS l'état du serveur
       // quand on a pu le lire (heure et valeur). `schreibFehlerText` n'est
       // pas touchée — deux bancs l'épinglent mot pour mot.
-      toast([schreibFehlerSatz(e,tt(schreibFehlerText(e))),zurueck].filter(Boolean).join(" "),"err");}});
+      toast(schreibFehlerSatz(e,tt(schreibFehlerText(e))),"err");if(zurueck)toast(zurueck,"warn");}});
   const saveWeekDebounced=(w)=>saveT.current.plane(w.tag,w);const wocheFertig=(tag)=>saveT.current&&saveT.current.fertig?saveT.current.fertig(tag):Promise.resolve(true);   // K4-PLUS : wann das Schreiben einer Woche durch ist (die Doppelklick-Sperre hält so lange)
   // LE DERNIER SOUFFLE. `pagehide` couvre le rechargement, la fermeture et
   // le retour arrière ; `visibilitychange` couvre le téléphone qui passe
