@@ -77,7 +77,7 @@ const KOMACT = {
     toast(`Nachgeholt: ${zahl(n, 'Eintrag', 'Einträge')} bis ${tagZeit(bis)}. Die Stadt zeigt wieder den neuesten Stand.`); },
   livehalt() { const L = S.live; if (!L) return; if (L.aus) return toast(L.aus.da ? 'Es gibt Neueres. Tippe auf „nachholen“, dann läuft die Wiedergabe weiter.' : 'Der Datenstrom ist unterbrochen (Probe). Tippe auf „Wieder verbinden“.'); L.halt = !L.halt; tafelR(); takt(); return wecken(); },
   zstand() { const z = zustand(); return fenster('Welche Zeit sehe ich?', `<p>Dieser Entwurf ist <b>nicht verbunden</b>. Er zeigt eine Kopie der App vom <b>${KOPIE()}</b>. Alles, was du siehst, gehört zu einem von drei Zuständen. Sie sehen überall gleich aus.</p><div class="zerkl">${[['best', UM + ' Uhr', 'So stand es in der Kopie. Linie durchgezogen, voller Punkt.'], ['wdg', 'Vergangenes', 'Echte Einträge der Kopie laufen noch einmal ab. Es passiert nichts Neues.'], ['vor', 'noch nicht passiert', 'Gerechnet aus Plan, Fristen und gemessenen Wochen. Linie gepunktet, die Uhr steht.']].map(([k, t, x]) => `<div>${zchip(k, t)}<p>${x}</p></div>`).join('')}</div><p>Gerade siehst du: ${zchip(z.k, z.t)}</p><p class="hinw">${ico('info')}<span>Reißt der Datenstrom ab, bleibt die letzte empfangene Angabe stehen und wird so genannt. Eine Probe ist lila und ändert nichts.</span></p><div class="paar" style="margin-top:14px">${kn('legende', 'Ganze Legende', 'info', 'neben')}${kn('zu', 'Schließen', 'check')}</div>`); },
-  vk(n) { S.vk = n ? 1 : 0; return malen({ oben: true }); }, vkw(n) { S.vkw = n; return tafelR(); }, vka(n) { S.vka = n ? 1 : 0; return tafelR(); }, vkh(n) { S.vkh = n; return tafelR(); },
+  vk(n) { S.vk = n ? 1 : 0; return malen({ oben: true }); }, vkw(n) { S.vkw = n; return tafelR(); }, vka(n) { S.vka = n ? 1 : 0; return tafelR(); }, vkh(n) { S.vkh = n; return tafelR(); }, vreg(n) { return fensterReg(n); }, vkost() { S.vk = 1; if (S.modus !== 3) modus(3); else malen({ oben: true }); setTimeout(() => { const e = document.querySelector('#tafelR .zkostT'); if (e) e.scrollIntoView({ block: 'start' }); }, 60); },
   vwarn() { return fensterWarn(); }, vmeld() { return fensterMeld(); }, vfest() { return fensterFest(); },
   /* „Wege ansehen“: derselbe Fall in der Simulation (dieselbe Tür wie im Autopilot). Führt das Profil den Fall nicht selbst, zeigt ihn die Geschäftsführung. */
   /* „Im besten Plan ansehen“: der Plan der ganzen Woche in der Simulation (Plan A), derselbe Rechner und dieselben Annahmen */
@@ -108,6 +108,134 @@ function rueck(montag, damals) {
     return { nr, w, sp, ist, abw: w != null && ist != null ? Math.round((ist - w) * 10) / 10 : null, einf: w != null && ist != null && dav ? Math.round((ist - dav.stunden) * 10) / 10 : null, lage: w != null && ist != null && sp ? (ist > sp.bis ? 1 : ist < sp.von ? -1 : 0) : null, satz: vorh(p ? p.satz : G.satz), gelesen: G.wochen || 0 }; });
   const paar = g.filter(q => q.abw != null);
   return { montag, kw: kwNr(montag), lauf, damals: !!damals, regel: r.regel, vor: [...new Set(Z.filter(z => z.montag < montag).map(z => z.montag))].sort(), spaeterDa: KWOCHEN.filter(m => m < montag && KOM.erst[m] > T), berichtigt: KOM.korr.filter(q => q[0] < montag && q[4] > T), g, n: paar.length, mittel: mitte(paar.map(q => Math.abs(q.abw))), einfach: mitte(paar.filter(q => q.einf != null).map(q => Math.abs(q.einf))), ausser: paar.filter(q => q.lage).length };
+}
+/* ---------- Motor 6 · Register der Vorhersagen: 7, 30 und 90 Tage (Audit vom 23.12., Kontrolle 4) ----------
+   Vier Arten von Einträgen. Sie werden nie gemischt und tragen überall ihr eigenes Wort:
+     fest   = „festgehalten“: Die App hat die Vorhersage an ihrem Tag geschrieben (ZUSATZ.kom: fest). Verglichen wird erst nach der Fälligkeit.
+     rueck  = „Rückrechnung“: Die Regel der App (KERN.prognoseJeGare) rechnet für einen vergangenen Montag noch einmal, nur mit den Wochen davor,
+              UND die Kopie belegt, dass diese Wochen an dem Montag schon so in der App standen (keine Zeile danach angelegt oder geändert).
+              Nur das zählt als Vergleich. Damals hat diese Zahl niemand gesehen.
+     probe  = „Probe der Regel“: dieselbe Rechnung, aber die Wochen davor kamen erst später in die App oder wurden danach geändert.
+              Das prüft die Regel am letzten Stand der Daten. Es ist kein Vergleich von damals und wird nie als Vergleich gezählt.
+     heute  = was dieselbe Regel jetzt ansagt. Der Entwurf speichert nichts: Diese Zeile muss die App festhalten.
+   Messreihen (ZUSATZ.zeit, gebaut von kern/zeit/zeit-bauen.py, nur Zähler und Indizes):
+     plan = geplante Stunden je Woche (Wochenplan der Kopie, an den Wochen der App geprüft) · ist = gemeldete Ist-Stunden je Woche
+     tank = freigegebene Tankanfragen je Woche (Beträge: nur für die Geschäftsführung) · bhf1…7 = die Wochen, die die App selbst festgehalten hat
+   Gibt es für eine Frist keinen Vergleich, steht „0 Vergleiche“ da, mit dem Grund und dem Tag des ersten möglichen Vergleichs. Nie eine erfundene Zahl. */
+const ZEITD = (typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.zeit) || null;
+const FRIST = [{ key: '7t', n: 1, t: '7 Tage' }, { key: '30t', n: 4, t: '30 Tage' }, { key: '90t', n: 13, t: '90 Tage' }], REGEL_MIN = 3, IST_AB = .8, TANK_AB = 10;
+const zr1 = v => Math.round(v * 10) / 10, zr2 = v => Math.round(v * 100) / 100, montagVon = t => plusT(t, -((new Date(t + 'T12:00:00Z').getUTCDay() + 6) % 7));
+/* Wissen von damals: Wie viele Zeilen der Woche W wurden am oder nach dem Montag T noch angelegt oder geändert? null = nicht belegbar. */
+const znach = (M, W, T) => { const a = M && M[W]; if (!a) return null; const k = Math.round((new Date(T + 'T12:00:00Z') - new Date(W + 'T12:00:00Z')) / 6048e5); return k < 1 || k > a.length ? null : a[k - 1]; };
+const zmittel = l => l.length ? l.reduce((a, b) => a + b, 0) / l.length : null, zmed = l => { const s = [...l].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+/* Kraftstoff je Woche: Summe der freigegebenen Beträge nach dem Tag der Anfrage. Die Reihe beginnt mit der ersten Woche mit mindestens TANK_AB Anfragen. */
+function tankWochen() {
+  const m = new Map(); for (const q of ZEITD.tank.zeilen) { const w = montagVon(q[0]), e = m.get(w) || { n: 0, f: 0, offen: 0 }; e.n++; if (q[6][2] != null) e.f += q[6][2]; else e.offen++; m.set(w, e); }
+  const alle = [...m.keys()].sort(), start = alle.find(w => m.get(w).n >= TANK_AB) || null, l = [];
+  if (start) for (let w = start; w < KOM.montagHeute; w = plusT(w, 7)) { const e = m.get(w) || { n: 0, f: 0, offen: 0 }; l.push([w, zr2(e.f), e.n, e.offen]); }
+  return { l, start, davor: alle.filter(w => start && w < start).reduce((n, w) => n + m.get(w).n, 0), laufend: m.get(KOM.montagHeute) || { n: 0, f: 0, offen: 0 } };
+}
+/* Eine Reihe mit der Regel der App nachrechnen: für jeden Montag T die Vorhersage aus den Wochen vor T, daneben das, was danach eingetroffen ist. */
+function reiheRechnen(r) {
+  const zeilen = r.wochen.map(([montag, v]) => ({ montag, glied: 1, stunden: v })), wert = new Map(r.wochen), mh = KOM.montagHeute, l = [];
+  const voll = KERN.prognoseJeGare(zeilen, { heute: KOM.heute }), G = voll && voll.gelesen ? voll.gares[0] : null;
+  if (r.wochen.length) for (let T = r.wochen[0][0]; T <= mh; T = plusT(T, 7)) {
+    const K = KERN.prognoseJeGare(zeilen.filter(z => z.montag < T), { heute: T }), g = K && K.gelesen ? K.gares[0] : null; if (!g) continue;
+    const basis = r.wochen.filter(q => q[0] < T).slice(-8).map(q => q[0]);
+    /* die Grundlage am Vorhersagetag: Zeilen dieser Wochen, die erst am oder nach T angelegt oder geändert wurden. 0 = gesichert. null = nicht belegbar. */
+    const sp = r.nach ? basis.map(W => r.nach(W, T)) : null, belegt = !!sp && sp.every(v => v != null), spaet = belegt ? sp.reduce((a, b) => a + b, 0) : null, gesichert = belegt && spaet === 0;
+    const zeilenB = r.zeilenN ? basis.reduce((n, W) => n + (r.zeilenN(W) || 0), 0) : null, spaetW = belegt ? sp.filter(v => v > 0).length : null;
+    if (gesichert && T < mh && !r.gesichertAb) r.gesichertAb = T;
+    FRIST.forEach((F, j) => {
+      const p = (g.horizonte || [])[j]; if (!p || p.wert == null) return;
+      const ws = Array.from({ length: F.n }, (_, k) => plusT(T, 7 * k)), faellig = plusT(T, 7 * F.n), w = ws.map(m => wert.get(m)), vorbei = faellig <= mh, da = vorbei && w.every(v => v != null), ist = da ? zr1(w.reduce((a, b) => a + b, 0)) : null;
+      l.push({ art: T === mh ? 'heute' : gesichert ? 'rueck' : 'probe', gesichert, spaet, spaetW, zeilen: zeilenB, reihe: r.id, tag: T, j, basis, angesagt: p.wert, spanne: p.spanne, von: T, bis: ws[F.n - 1], faellig, ist, abw: ist == null ? null : zr1(ist - p.wert), stand: da ? 'verglichen' : vorbei ? 'luecke' : 'offen' });
+    });
+  }
+  r.l = l; r.regel = voll ? voll.regel : ''; r.seit = r.wochen.length ? r.wochen[0][0] : null; r.bis = r.wochen.length ? r.wochen[r.wochen.length - 1][0] : null;
+  r.luecken = 0; if (r.seit) for (let T = r.seit; T < mh; T = plusT(T, 7)) if (!wert.has(T)) r.luecken++;   // abgeschlossene Wochen ohne Wert: Die Regel überspringt sie, erfunden wird nichts
+  r.sum = FRIST.map((F, j) => {
+    const alle = l.filter(e => e.j === j && e.art !== 'heute'), vg = alle.filter(e => e.stand === 'verglichen'), ges = vg.filter(e => e.art === 'rueck'), k = G ? (G.horizonte || [])[j] : null, off = alle.filter(e => e.stand === 'offen' && e.art === 'rueck');
+    /* n, mittel … = nur Rückrechnungen mit gesicherter Grundlage. probe = alle nachgerechneten Fälle am letzten Stand der Daten (so zählt auch der Rechenkern). */
+    return Object.assign(zstat(ges), { probe: Object.assign(zstat(vg), { ungesichert: vg.length - ges.length, einfach: k ? k.fehlerEinfach : null, besser: k ? k.besser : null, offen: alle.filter(e => e.stand === 'offen' && e.art === 'probe').length }),
+      kernN: k ? k.geprueft : 0, kernFehler: k ? k.fehler : null, erster: k && !k.geprueft ? k.ersterVergleich : null, offen: off.length, offenAb: off.length ? off.map(e => e.faellig).sort()[0] : null,
+      luecke: alle.filter(e => e.stand === 'luecke' && e.art === 'rueck').length, heute: l.find(e => e.j === j && e.art === 'heute') || null });
+  });
+  return r;
+}
+/* Kennzahlen einer Liste verglichener Einträge: Anzahl, mittlere und größte Abweichung, in der Einheit und in Prozent der Ansage */
+function zstat(v) {
+  const a = v.map(e => Math.abs(e.abw)), gr = v.reduce((m, e) => !m || Math.abs(e.abw) > Math.abs(m.abw) ? e : m, null), mi = zmittel(v.map(e => e.angesagt));
+  return { n: v.length, mittel: a.length ? zr1(zmittel(a)) : null, max: gr ? zr1(Math.abs(gr.abw)) : null, maxTag: gr ? gr.tag : null, richtung: v.length ? zr1(zmittel(v.map(e => e.abw))) : null, pct: a.length && mi ? zr1(zmittel(a) / mi * 100) : null, maxPct: gr && gr.angesagt ? zr1(Math.abs(gr.abw) / gr.angesagt * 100) : null };
+}
+let ZREIHEN = null;
+function zreihen() {
+  if (ZREIHEN) return ZREIHEN; if (!ZEITD || !KOM || !kernDa()) return (ZREIHEN = []);
+  const mh = KOM.montagHeute, l = [], P = ZEITD.plan.wochen.filter(q => q[0] < mh), IA = ZEITD.ist.wochen.filter(q => q[0] < mh), I = IA.filter(q => q[5] && q[2] / q[5] >= IST_AB), TK = tankWochen();
+  const beleg = (M, N, was) => M ? { nach: (W, T) => znach(M, W, T), zeilenN: W => (N || {})[W] || 0, was, spaetVoll: Object.keys(M).filter(W => W < mh && (N || {})[W] && M[W][0] === N[W]).length } : { was };
+  l.push(Object.assign({ id: 'plan', n: 'Geplante Stunden', q: 'Wochenplan der Kopie: Personen mal Dauer der Schicht', e: 'Std.', geld: false, wochen: P.map(q => [q[0], q[1]]) }, beleg(ZEITD.plan.nach, ZEITD.plan.zeilen, ['Schicht', 'Schichten'])));
+  l.push(Object.assign({ id: 'ist', n: 'Gemeldete Ist-Stunden', q: 'Ist-Zeiten der Mitarbeiter, von Beginn bis Ende, ohne Pause', e: 'Std.', geld: false, wochen: I.map(q => [q[0], q[1]]) }, beleg(ZEITD.ist.nach, ZEITD.ist.zeilen, ['Meldung', 'Meldungen'])));
+  l.push(Object.assign({ id: 'tank', n: 'Kraftstoff', q: 'freigegebene Tankanfragen je Woche', e: '€', geld: true, wochen: TK.l.map(q => [q[0], q[1]]), tank: TK }, beleg(ZEITD.tank.nach, ZEITD.tank.zeilenJeWoche, ['Anfrage', 'Anfragen'])));
+  for (let nr = 1; nr <= 7; nr++) { const w = KETTE.filter(z => z.glied === nr && z.stunden != null && z.montag < mh).map(z => [z.montag, z.stunden]).sort((a, b) => a[0] < b[0] ? -1 : 1); if (w.length) l.push({ id: 'bhf' + nr, n: nr + ' ' + BHFN(nr - 1), q: 'Wochen, die die App selbst festgehalten hat', e: 'Std.', geld: false, app: nr, wochen: w, was: ['Woche', 'Wochen'], zeilenN: () => 1,
+      /* die Woche W war am Montag T bekannt, wenn die App sie bis dahin geschrieben und danach nicht berichtigt hat (dieselbe Regel wie ketteDamals) */
+      nach: (W, T) => (KOM.erst[W] > T + 'T23:59' ? 1 : 0) + KOM.korr.filter(q => q[0] === W && q[1] === nr && q[4] > T + 'T23:59').length }); }
+  l.forEach(reiheRechnen); return (ZREIHEN = l);
+}
+/* Von der App festgehalten: jede Zeile mit ihrem Tag. Verglichen wird, sobald die Woche vorbei und in der Kette gemessen ist. */
+function zfest() {
+  if (!KOM) return []; const mh = KOM.montagHeute;
+  return KOM.fest.map(([montag, glied, stunden, am]) => { const tage = Math.round((new Date(montag + 'T12:00:00Z') - new Date(am.slice(0, 10) + 'T12:00:00Z')) / 864e5), z = KETTE.find(q => q.montag === montag && q.glied === glied), vorbei = montag < mh, ist = vorbei && z && z.stunden != null ? z.stunden : null;
+    return { art: 'fest', reihe: 'bhf' + glied, glied, tag: am.slice(0, 10), am, j: 0, vorlauf: tage, angesagt: stunden, von: montag, bis: montag, faellig: plusT(montag, 7), ist, abw: ist == null || stunden == null ? null : zr1(ist - stunden), stand: ist != null ? 'verglichen' : vorbei ? 'luecke' : 'offen' }; });
+}
+/* Zusammenfassung einer Frist (j = 0, 1, 2): festgehalten und Rückrechnung getrennt. Die Bahnhöfe der App stehen zusammen in einer Zeile. */
+function zfrist(j) {
+  const R = zreihen(), F = FRIST[j], fest = zfest().filter(e => e.j === j), fv = fest.filter(e => e.stand === 'verglichen'), app = R.filter(r => r.app), ae = app.flatMap(r => r.l.filter(e => e.j === j && e.art !== 'heute')), av = ae.filter(e => e.stand === 'verglichen'), ag = av.filter(e => e.art === 'rueck'), ao = ae.filter(e => e.stand === 'offen' && e.art === 'rueck');
+  const einzel = R.filter(r => !r.app).map(r => Object.assign({ id: r.id, name: r.n, quelle: r.q, e: r.e, geld: r.geld, wochen: r.wochen.length, seit: r.seit, bis: r.bis, luecken: r.luecken || 0, gesichertAb: r.gesichertAb || null, spaetVoll: r.spaetVoll || 0, was: r.was }, r.sum[j]));
+  const mitV = app.filter(r => r.wochen.length >= REGEL_MIN), gruppe = app.length ? Object.assign({ id: 'app', name: 'Bahnhöfe der App' + (mitV.length ? ' (' + mitV.map(r => r.app).join(', ') + ')' : ''), quelle: 'Wochen, die die App selbst festgehalten hat', e: 'Std.', geld: false, luecken: 0, wochen: Math.max(...app.map(r => r.wochen.length)), seit: app[0].seit, bis: app[0].bis, was: ['Woche', 'Wochen'],
+    gesichertAb: app.map(r => r.gesichertAb).filter(Boolean).sort()[0] || null, spaetVoll: 0 }, zstat(ag), { probe: Object.assign(zstat(av), { ungesichert: av.length - ag.length, einfach: null, besser: null, offen: ae.filter(e => e.stand === 'offen' && e.art === 'probe').length }), kernN: app.reduce((n, r) => n + r.sum[j].kernN, 0),
+    erster: av.length ? null : app.map(r => r.sum[j].erster).filter(Boolean).sort()[0] || null, offen: ao.length, offenAb: ao.length ? ao.map(e => e.faellig).sort()[0] : null, luecke: ae.filter(e => e.stand === 'luecke' && e.art === 'rueck').length }) : null;
+  const zeilen = [...einzel, ...(gruppe ? [gruppe] : [])], su = (l, f) => l.reduce((n, q) => n + f(q), 0);
+  return { j, frist: F, fest: { n: fest.length, vergleiche: fv.length, faellig: fest.length ? fest.map(e => e.faellig).sort()[0] : null, am: fest.length ? fest[0].am : null, mittel: fv.length ? zr1(zmittel(fv.map(e => Math.abs(e.abw)))) : null, max: fv.length ? zr1(Math.max(...fv.map(e => Math.abs(e.abw)))) : null, l: fest },
+    rueck: zeilen, stunden: su(zeilen.filter(q => !q.geld), q => q.n), kosten: su(zeilen.filter(q => q.geld), q => q.n), probe: su(zeilen, q => q.probe.n), probeUngesichert: su(zeilen, q => q.probe.ungesichert), vergleiche: fv.length + su(zeilen, q => q.n) };
+}
+/* Der Grund, wenn eine Reihe für eine Frist keinen Vergleich hat: wie viele Wochen da sind, wie viele nötig sind, ab wann es geht. */
+function zgrund(q, j) {
+  const F = FRIST[j], P = q.probe || { n: 0, ungesichert: 0 }, t = [];
+  if (!P.n) t.push(`${zahl(q.wochen, 'gemessene Woche', 'gemessene Wochen')}, nötig sind ${REGEL_MIN + F.n} (${REGEL_MIN} davor, ${F.n} danach)`);
+  else t.push(`An ${P.ungesichert === 1 ? 'dem einen Vorhersagetag' : 'allen ' + P.ungesichert + ' Vorhersagetagen'}, die sich nachrechnen lassen, standen die Wochen davor noch nicht so in der App: Sie wurden später eingetragen oder danach geändert. Einen älteren Stand bewahrt die App nicht auf`);
+  if (q.luecke) t.push(`${zahl(q.luecke, 'Rückrechnung hat', 'Rückrechnungen haben')} eine gesicherte Grundlage, aber kein Ergebnis: Für die Zielwoche fehlen die Meldungen`);
+  if (q.offen) t.push(`${zahl(q.offen, 'Rückrechnung', 'Rückrechnungen')} mit gesicherter Grundlage ${q.offen === 1 ? 'ist' : 'sind'} noch nicht fällig. Erster Vergleich ab ${deT(q.offenAb)}`);
+  else t.push(q.gesichertAb ? `Gesichert ist die Grundlage erst ab dem Vorhersagetag ${deT(q.gesichertAb)}` : 'Noch kein Vorhersagetag hat eine gesicherte Grundlage');
+  return t.join('. ');
+}
+/* Alle Einträge des Registers, neueste zuerst: festgehalten, Rückrechnung, heute. */
+function zregister() { const R = zreihen(); return [...zfest(), ...R.flatMap(r => r.l)].sort((a, b) => a.tag < b.tag ? 1 : a.tag > b.tag ? -1 : a.j - b.j); }
+const zreihe = id => zreihen().find(r => r.id === id) || null;
+
+/* ---------- Motor 7 · Kosten: Schätzung gegen Ist, an denselben Fahrten ----------
+   Ist = der freigegebene Betrag der Tankanfrage (den Betrag auf dem Beleg hält die App nicht als Zahl fest).
+   A  Schätzung der App: der Vorschlag, der in der Anfrage steht.
+   B  Schätzung des Entwurfs mit den Kilometern derselben Anfrage: einfache Strecke × 2 × Tarif (dieselbe Formel wie KOSTEN.von).
+   C  Schätzung wie in den Wegen der Simulation, aber ehrlich nach der Zeit: Entfernung nur aus FRÜHEREN Anfragen
+      (eigene Fahrten zur selben Baustelle, sonst die Mitte der Kollegen, sonst fehlt sie). */
+let ZKOST = null;
+function kostenVergleich() {
+  if (ZKOST) return ZKOST; if (!ZEITD || typeof KOSTEN === 'undefined' || !KOSTEN.T) return null;
+  const T = KOSTEN.T, bet = km => zr2(km * (1 + T.toleranz / 100) * T.verbrauch / 100 * T.preis), Z = ZEITD.tank.zeilen, hat = (m, k) => { if (!m.has(k)) m.set(k, []); return m.get(k); };
+  const A = Z.filter(q => q[6][1] != null && q[6][2] != null).map(q => ({ tag: q[0], est: q[6][1], ist: q[6][2] }));
+  const B = Z.filter(q => q[3] > 0 && q[6][2] != null).map(q => ({ tag: q[0], est: bet(q[3] * 2), ist: q[6][2] }));
+  const eigen = new Map(), je = new Map(), Cl = []; let ohneKm = 0, ohneOrt = 0;
+  for (const tag of [...new Set(Z.map(q => q[0]))].sort()) {                                    // Tag für Tag: Geschätzt wird nur mit dem, was an den Tagen davor da war
+    const heute = Z.filter(q => q[0] === tag);
+    for (const q of heute) { if (q[6][2] == null) continue; if (q[2] < 0) { ohneOrt++; continue; } const e = eigen.get(q[1] + '|' + q[2]), k = je.get(q[2]), w = e ? { km: zmed(e), art: 'eigen' } : k ? { km: zmed(k), art: 'geschaetzt' } : null; if (!w) { ohneKm++; continue; } Cl.push({ tag, est: bet(w.km * 2), ist: q[6][2], art: w.art }); }
+    for (const q of heute) if (q[3] > 0 && q[2] >= 0) { hat(eigen, q[1] + '|' + q[2]).push(q[3]); hat(je, q[2]).push(q[3]); }
+  }
+  const sum = l => { const a = l.map(x => Math.abs(x.ist - x.est)), si = l.reduce((n, x) => n + x.ist, 0), se = l.reduce((n, x) => n + x.est, 0), gr = l.reduce((m, x) => !m || Math.abs(x.ist - x.est) > Math.abs(m.ist - m.est) ? x : m, null), rel = l.filter(x => x.est > 0).map(x => Math.abs(x.ist - x.est) / x.est * 100);
+    return { n: l.length, mittel: l.length ? zr2(zmittel(a)) : null, pct: l.length && se ? zr1(a.reduce((x, y) => x + y, 0) / se * 100) : null, mitte: rel.length ? zr1(zmed(rel)) : null, max: gr ? zr2(Math.abs(gr.ist - gr.est)) : null, maxPct: gr && gr.est ? zr1((gr.ist - gr.est) / gr.est * 100) : null, maxTag: gr ? gr.tag : null,
+      richtung: l.length && se ? zr1((si - se) / se * 100) : null, nah: l.filter(x => Math.abs(x.ist - x.est) <= Math.max(1, x.est * .05)).length, est: zr2(se), ist: zr2(si), von: l.length ? l[0].tag : null, bis: l.length ? l[l.length - 1].tag : null }; };
+  const mitIst = Z.filter(q => q[6][2] != null).length;
+  return (ZKOST = { A: sum(A), B: sum(B), C: Object.assign(sum(Cl), { eigen: Cl.filter(x => x.art === 'eigen').length, geschaetzt: Cl.filter(x => x.art === 'geschaetzt').length, ohneKm, ohneOrt }), alle: ZEITD.tank.alle, mitBetrag: Z.length, mitIst, ohneIst: Z.length - mitIst,
+    ohneKmB: Z.filter(q => q[6][2] != null && !(q[3] > 0)).length, belege: ZEITD.tank.belege, belegeMitZahl: ZEITD.tank.belegeMitZahl, bett: ZEITD.bett, tarif: T, von: Z.length ? Z[0][0] : null, bis: Z.length ? Z[Z.length - 1][0] : null });
 }
 /* Die Annahmen der Probe (geteilter Stand, stand.js). R.kette() rechnet die laufende Woche mit dem Rechenkern der App und den Annahmen:
    je Bahnhof die Minuten, die durch die Annahmen wegfallen, dazu die Lage der Woche vorher (v, Ausgangsplan) und danach (d). null = es wird gerechnet. */
@@ -153,7 +281,7 @@ function stundeZeile(q) {
   const n = AN.zahl(), g = typeof NEHMEN !== 'undefined' && NEHMEN.von ? NEHMEN.von(id) : null, kz = { id, oi, n, mein: faelle().some(f => f.id === id), grund: String(q[1]).split(APP_SATZ)[0].trim() };
   /* in der Probe übernommen: Es gilt der übernommene Weg, bis er zurückgenommen oder verfallen ist */
   const gw = g && !g.verfallen && g.o && g.o.x ? g.o.x.wahl.find(w => w.o === oi && !(g.weg || []).includes(w.id)) : null;
-  if (gw) return { ...kz, art: 'genommen', w: gw, g, sicher: typeof NEHMEN.sicherIds === 'function' && NEHMEN.sicherIds().has(gw.id) };
+  if (gw) return { ...kz, art: 'genommen', w: gw, g, sicher: typeof NEHMEN.sicherIds === 'function' && NEHMEN.sicherIds().has(gw.id), zugesagt: (g.per || []).every(q => !(q.ids || []).includes(gw.id) || q.stand === 'ja') };
   const z = schichtIn(R.fall(id), oi, () => ratVon(id)); let vor = null;
   /* mit Annahmen: dieselbe Schicht im Ausgangsplan, nur wenn sie dort anders steht */
   if (n && z.art !== 'rechnet' && z.art !== 'ungelesen') { const z0 = schichtIn(R.basis({ art: 'fall', id }), oi, null); if (z0.art !== 'rechnet' && z0.art !== 'ungelesen' && !schichtGleich(z, z0)) vor = z0; }
@@ -176,6 +304,20 @@ function fensterWarn() { const W = KOM.warn; if (!W) return fenster('Warnungen: 
 function fensterMeld() { const M = KOM.meld, P = { kritisch: 'dringend', wichtig: 'wichtig', info: 'zur Kenntnis' }; if (!M) return fenster('Mitteilungen: gelesen oder nicht?', '<p>Für dein Profil nicht sichtbar.</p>'); return fenster('Mitteilungen: gelesen oder nicht?', `<p>${M.n.toLocaleString('de-DE')} Mitteilungen vom ${deT(M.von)} bis ${deT(M.bis)}, ohne Unterhaltungen und ohne Lohn. Gezählt wird nur, was eingetragen ist: gelesen, zurückgezogen (nicht mehr nötig) oder keins von beiden.</p>${SCHIEB}<div class="breit"><table class="tab ztab"><thead><tr><th>Art der Mitteilung</th><th>Stufe</th><th>Gesendet</th><th>Gelesen</th><th>Zurückgezogen</th><th>Keins von beiden</th><th>Std. bis gelesen</th></tr></thead><tbody>${M.arten.map(q => `<tr><td>${q[0]}</td><td style="color:${q[1] === 'kritisch' ? C.rot : q[1] === 'wichtig' ? C.gelb : C.soft}">${P[q[1]] || q[1]}</td><td>${q[2].toLocaleString('de-DE')}</td><td>${q[3]}</td><td>${q[4]}</td><td>${q[5].toLocaleString('de-DE')}</td><td>${q[3] ? nn(q[6]) : '–'}</td></tr>`).join('')}</tbody></table></div><p class="kleinp">Bestätigt: ${M.bestaetigt}. Abgelehnt: ${M.abgelehnt}. Mit eigener Frist: ${M.mitFrist}. In der Kopie ist bei keiner Mitteilung eine Bestätigung, eine Ablehnung oder eine Frist eingetragen. Ob jemand ohne Lesezeichen gehandelt hat: nicht gelesen.</p><div class="paar" style="margin-top:14px">${kn('vwarn', 'Warnungen ansehen', 'warn', 'neben')}${kn('zu', 'Schließen', 'check')}</div>`); }
 function fensterFest() { const N = KOM.n3, AW = ['sicher abwesend', 'Tage', 'beantragt', 'Tage', 'Schichten betroffen'], AD = ['Bedarf', 'eingeplant', 'Lücke', 'unsicher']; return fenster('Festgehaltene Vorhersagen', `<p>Die App hält jede Vorhersage mit ihrem Datum fest. Eine neue Vorhersage kommt als neue Zeile dazu. Eine alte Zeile wird nie überschrieben und nie gelöscht.</p><p>${N.n} Aufnahmen vom ${deT(N.von)} bis ${deT(N.bis)}, für ${N.wochen} Wochen. Fällig zum Vergleich: ${N.faellig}. Ausgewertet: ${N.auswertbar}.</p>${SCHIEB}${N.reihen.map(([m, kw, art, ab, l]) => `<h3 class="grp">KW ${kw} · Woche ab ${deT(m)} · ${art === 'abwesenheit' ? 'Abwesenheit' : 'Abdeckung'}</h3><div class="breit"><table class="tab ztab"><thead><tr><th>Festgehalten am</th>${(art === 'abwesenheit' ? AW : AD).map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${l.map((q, i) => `<tr><td>${deT(q[0])}</td>${q.slice(1).map((v, j) => `<td class="${i && v !== l[i - 1][j + 1] ? 'zneu' : ''}">${v == null ? 'nicht gelesen' : v}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="kleinp">${ab <= KOM.heute ? 'Die Woche ist vorbei. ' : ''}Vergleich mit dem Ist: ab ${deT(ab)}.${art === 'abdeckung' ? ' Lücke und Bedarf in Schichten.' : ' Personen und Tage.'} Hell markiert: Der Wert hat sich gegenüber dem Tag davor geändert.</p>`).join('')}<p class="hinw">${ico('info')}<span>${N.app.abwesenheit === N.app.abdeckung ? vorh(N.app.abwesenheit) : vorh(N.app.abwesenheit) + ' ' + vorh(N.app.abdeckung)} ${N.app.istFest ? '' : 'Womit später verglichen wird (das Ist), ist in der Kopie noch nicht festgelegt: nicht gelesen.'}</span></p><div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`); }
 
+/* Das Register einer Frist als Tabelle: jeder Eintrag mit Tag, Art, Grundlage, Ansage, Ergebnis. Beträge sieht nur die Geschäftsführung. */
+const ARTW = { fest: 'festgehalten', rueck: 'Rückrechnung', probe: 'Probe der Regel', heute: 'heute angesagt' }, zart = k => `<em class="zart a-${k}">${ARTW[k]}</em>`;
+const zgeld = v => (typeof KOSTEN !== 'undefined' && KOSTEN.darf() ? KOSTEN.zahlE(v) : '<span class="ngl">Betrag verdeckt</span>'), zwertT = (geld, v) => v == null ? '<span class="ngl">nicht gelesen</span>' : geld ? zgeld(v) : std(v), zpct = v => v == null ? '' : komma(v) + ' %';
+function fensterReg(j) {
+  j = Math.max(0, Math.min(2, j | 0)); const F = FRIST[j], R = zreihen(), von = id => R.find(r => r.id === id) || { n: 'Bahnhof ' + id.slice(3), geld: false, e: 'Std.' }, l = zregister().filter(e => e.j === j), gf = typeof KOSTEN !== 'undefined' && KOSTEN.darf();
+  const kwT = e => e.von === e.bis ? 'KW ' + kwNr(e.von) : 'KW ' + kwNr(e.von) + ' bis ' + kwNr(e.bis), zeile = e => { const r = von(e.reihe), verd = r.geld && !gf, pc = e.abw != null && e.angesagt ? (e.abw > 0 ? '+' : e.abw < 0 ? '−' : '±') + zpct(Math.abs(zr1(e.abw / e.angesagt * 100))) : '';
+    return `<tr data-art="${e.art}" data-stand="${e.stand}" data-reihe="${e.reihe}"><td>${e.art === 'fest' ? deT(e.tag) + '<br><small>' + e.am.slice(11, 16) + ' Uhr</small>' : deT(e.tag)}</td><td>${zart(e.art)}<br><small>${r.n}</small></td><td>${kwT(e)}<br><small>fällig ${deT(e.faellig)}</small></td><td><span class="zv">${zwertT(r.geld, e.angesagt)}</span></td><td>${e.stand === 'verglichen' ? zwertT(r.geld, e.ist) : e.stand === 'offen' ? '<span class="ngl">läuft noch</span>' : '<span class="ngl">nicht gelesen</span>'}</td><td>${e.abw == null ? '<span class="ngl">–</span>' : verd ? `<b>${pc}</b>` : `<b>${r.geld ? (e.abw > 0 ? '+' : e.abw < 0 ? '−' : '±') + KOSTEN.zahlE(Math.abs(e.abw)) : vz(e.abw)}</b><br><small>${pc}</small>`}</td><td>${e.art === 'fest' ? '<span class="ngl">von der App nicht festgehalten</span>' : e.basis.length ? 'KW ' + kwNr(e.basis[0]) + (e.basis.length > 1 ? ' bis ' + kwNr(e.basis[e.basis.length - 1]) : '') + ' · ' + zahl(e.basis.length, 'Woche', 'Wochen') + (e.art === 'heute' ? '' : '<br><small class="zbel" data-spaet="' + (e.spaet == null ? '' : e.spaet) + '">' + (e.gesichert ? 'am Vorhersagetag schon so in der App' : e.spaet == null ? 'nicht belegbar, wann sie in die App kamen' : `${e.spaet} von ${zahl(e.zeilen, (r.was || ['Zeile'])[0], (r.was || ['', 'Zeilen'])[1])} später eingetragen oder geändert`) + '</small>') : ''}</td></tr>`; };
+  const n = k => l.filter(e => e.art === k).length, vg = k => l.filter(e => e.art === k && e.stand === 'verglichen').length;
+  return fenster('Register der Vorhersagen: ' + F.t, `<p>Jede Zeile ist eine Vorhersage mit ihrem Tag. ${zart('fest')} hat die App an diesem Tag geschrieben. ${zart('rueck')} ist heute nachgerechnet, nur mit den Wochen vor diesem Tag, und diese Wochen standen an dem Tag schon so in der App. ${zart('probe')} ist dieselbe Rechnung, aber die Wochen davor kamen später in die App oder wurden danach geändert: Das ist kein Vergleich von damals. ${zart('heute')} sagt die Regel jetzt an: Der Entwurf speichert nichts, diese Zeile muss die App festhalten.</p>`
+    + `<p class="kleinp" id="zregZahl">${F.t}: ${n('fest')} festgehalten, davon ${vg('fest')} verglichen · ${n('rueck')} ${n('rueck') === 1 ? 'Rückrechnung' : 'Rückrechnungen'} mit gesicherter Grundlage, davon ${vg('rueck')} verglichen · ${n('probe')} ${n('probe') === 1 ? 'Probe' : 'Proben'} der Regel, davon ${vg('probe')} nachgerechnet (kein Vergleich) · ${n('heute')} heute angesagt.</p>`
+    + `<p class="kleinp">Regel: ${R.length ? R[0].regel : 'nicht gelesen'}, mindestens ${REGEL_MIN} Wochen. Annahme der Regel: Die nächsten Wochen laufen wie die Mitte der letzten Wochen. Feiertage, neue Aufträge und Ausfälle rechnet sie nicht ein. Gesichert heißt: Keine Zeile der Wochen davor wurde am Vorhersagetag oder später angelegt oder geändert. Einen älteren Stand bewahrt die App nicht auf, gelöschte Zeilen sind nicht zu sehen.</p>${SCHIEB}`
+    + `<div class="breit"><table class="tab ztab zregtab" data-j="${j}"><thead><tr><th>Vorhersagetag</th><th>Art und Reihe</th><th>Für</th><th>Angesagt</th><th>Eingetroffen</th><th>Abweichung</th><th>Grundlage</th></tr></thead><tbody>${l.map(zeile).join('')}</tbody></table></div>`
+    + `<p class="kleinp">Abweichung in Prozent: gemessen an der Ansage. ${gf ? '' : 'Beträge sieht nur die Geschäftsführung: Hier steht die Abweichung in Prozent.'}</p><div class="paar" style="margin-top:12px">${kn('zu', 'Schließen', 'check')}</div>`);
+}
 /* ---------- Anmelden: erst beim ersten Kopf, weil die Verteiler (ACT, TAFEL, SIGX, TAKTE, LEGX, PRUEF) später im Entwurf stehen ---------- */
 let KOMAN = false;
 function komStart() {
@@ -183,10 +325,18 @@ function komStart() {
   $('flaeche').insertAdjacentHTML('afterbegin', '<div id="zband" role="status"></div>'); $('werte').insertAdjacentHTML('afterend', '<button id="zst" data-do="zstand" title="Welche Zeit zeigen diese Zahlen?"></button>');
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.id = 'komK'; document.querySelector('#welt svg').appendChild(g);
   SIGX.push(komSig); TAKTE.push(komTakt); Object.assign(ACT, KOMACT);
-  LEGX.push(({ li, pk }) => `<h3 class="grp">Zeit: Was war, was ist, was kommt?</h3><div class="lg">${li(C.mint, '', ZST.best, 'So stand es in der Kopie von ' + UM + ' Uhr. Linie durchgezogen.')}${li(C.blau, '', ZST.wdg, 'Vergangenes läuft noch einmal ab. Blau, durchgezogen.')}${li(C.gelb, 'stroke-dasharray="1 9"', ZST.vor, 'Gerechnet, noch nicht passiert. Gelb, gepunktet. Die Uhr steht auf dem Weg.')}${pk(C.gelb, ZST.aus, 'Der Datenstrom ist unterbrochen. Neueres kann fehlen.')}</div>`);
-  PRUEF.push(['Zeit: Wiedergabe, Stand, Vorhersage', [['Über der Karte: „Nicht verbunden“, Datum der Kopie und was du gerade siehst', () => { profil('gf'); act('zstand'); }], ['Datenstrom unterbrechen (Probe): Die letzte empfangene Angabe bleibt stehen', () => { profil('gf'); act('live'); act('trennen'); }], ['Vorschau: +1 Std., heute, 7, 30, 90 Tage, mit Grundlage, Annahmen und Unbekanntem', () => { profil('gf'); S.vk = 0; modus(3); }], ['+1 Std.: Stunden und frühester Beginn wie in der Simulation, mit „Wege ansehen“', () => { profil('gf'); S.vk = 0; S.hor = 0; modus(3); }], ['Vorhersage gegen Ist: eine gemessene Woche noch einmal vorhersagen', () => { profil('gf'); S.vk = 1; modus(3); }]]]);
+  LEGX.push(({ li, pk }) => `<h3 class="grp">Zeit: Was war, was ist, was kommt?</h3><div class="lg">${li(C.mint, '', ZST.best, 'So stand es in der Kopie von ' + UM + ' Uhr. Linie durchgezogen.')}${li(C.blau, '', ZST.wdg, 'Vergangenes läuft noch einmal ab. Blau, durchgezogen.')}${li(C.gelb, 'stroke-dasharray="1 9"', ZST.vor, 'Gerechnet, noch nicht passiert. Gelb, gepunktet. Die Uhr steht auf dem Weg.')}${pk(C.gelb, ZST.aus, 'Der Datenstrom ist unterbrochen. Neueres kann fehlen.')}</div><h3 class="grp">Vorhersage gegen Ist</h3><div class="lg">${pk(C.gelb, 'festgehalten', 'Die App hat die Vorhersage an ihrem Tag geschrieben. Verglichen wird nach der Frist.')}${pk(C.blau, 'Rückrechnung', 'Heute nachgerechnet. Die Wochen davor standen am Vorhersagetag schon so in der App. Zählt als Vergleich.')}${pk(C.soft, 'Probe der Regel', 'Dieselbe Rechnung, aber die Wochen davor kamen später oder wurden geändert. Kein Vergleich von damals.')}${pk(C.gelb, 'heute angesagt', 'Das sagt die Regel jetzt. Der Entwurf speichert nichts: Die App muss es festhalten.')}${pk(C.lila, 'Kosten: Schätzung gegen Ist', 'Dieselbe Fahrt, zwei Zahlen. Beträge sieht nur die Geschäftsführung.')}</div>`);
+  PRUEF.push(['Zeit: Wiedergabe, Stand, Vorhersage', [['Über der Karte: „Nicht verbunden“, Datum der Kopie und was du gerade siehst', () => { profil('gf'); act('zstand'); }], ['Datenstrom unterbrechen (Probe): Die letzte empfangene Angabe bleibt stehen', () => { profil('gf'); act('live'); act('trennen'); }], ['Vorschau: +1 Std., heute, 7, 30, 90 Tage, mit Grundlage, Annahmen und Unbekanntem', () => { profil('gf'); S.vk = 0; modus(3); }], ['+1 Std.: Stunden und frühester Beginn wie in der Simulation, mit „Wege ansehen“', () => { profil('gf'); S.vk = 0; S.hor = 0; modus(3); }], ['Vorhersage gegen Ist: eine gemessene Woche noch einmal vorhersagen', () => { profil('gf'); S.vk = 1; modus(3); }], ['Vergleiche nach Frist (7, 30, 90 Tage): festgehalten, Rückrechnung und Probe der Regel getrennt, „0 Vergleiche“ mit Grund', () => { profil('gf'); S.vk = 1; S.vkh = 0; modus(3); setTimeout(() => { const e = document.querySelector('#tafelR .zregT'); if (e) e.scrollIntoView({ block: 'start' }); }, 300); }], ['Register: jede Vorhersage mit Tag, Frist, Grundlage und Ergebnis', () => { profil('gf'); S.vk = 1; modus(3); act('vreg:0'); }], ['Kosten: Schätzung gegen Ist an denselben Fahrten, und was für Nächte fehlt', () => { profil('gf'); S.vk = 1; modus(3); act('vkost'); }]]]);
   new MutationObserver(komKarteBald).observe($('welt'), { attributes: true, attributeFilter: ['style'] });
 }
 /* Motor 6 im Fenster „Die neun Motoren“: der Satz von jetzt, mit dem Ergebnis des Nachrechnens */
-if (typeof MSATZ !== 'undefined') MSATZ.kommt = () => { const J = jeHeute(), g7 = J ? J.gares.map(g => (g.horizonte || [])[0]).filter(p => p && p.geprueft) : [], n = g7.reduce((m, p) => Math.max(m, p.geprueft), 0); return RE.m.kommt.satz + (!J ? '' : n ? ` Nachgerechnet: ${zahl(n, 'Woche', 'Wochen')}, im Mittel ${std(mitte(g7.map(p => p.fehler)))} daneben. 30 und 90 Tage: noch nie nachgerechnet.` : ' Noch nie nachgerechnet.'); };
-const KOMMT = { zustand, zahlenZustand, rueck, jeHeute, annahmen, ketteDamals, UHR_BEI, wochen: KWOCHEN, stundeZeile, kfall }; window.KOMMT = KOMMT;
+if (typeof MSATZ !== 'undefined') {
+  /* Vergleiche je Frist: festgehalten und Rückrechnung (gesicherte Grundlage) getrennt gezählt. Proben der Regel zählen nicht. */
+  MSATZ.kommt = () => { let F = null; try { F = ZEITD ? [0, 1, 2].map(zfrist) : null; } catch (x) { F = null; }
+    if (!F) return RE.m.kommt.satz + ' Vergleiche nach Frist: nicht gelesen.';
+    return RE.m.kommt.satz + ` Vergleiche: ${F.map(q => q.vergleiche + ' auf ' + q.frist.t).join(', ')}. Davon festgehalten: ${F.reduce((n, q) => n + q.fest.vergleiche, 0)}. ${F[0].probe ? `Dazu ${zahl(F[0].probe + F[1].probe + F[2].probe, 'Probe', 'Proben')} der Regel am letzten Stand: kein Vergleich von damals.` : ''}`; };
+  /* Motor 7: Schätzung gegen Ist, nur Anzahl und Prozent (Beträge stehen im Bildschirm „Kosten und Erlöse“) */
+  if (!MSATZ.kosten) MSATZ.kosten = () => { let K = null; try { K = kostenVergleich(); } catch (x) { K = null; }
+    return RE.m.kosten.satz + (K && K.A.n ? ` Schätzung gegen Ist: ${K.A.n} Fahrten verglichen, im Mittel ${komma(K.A.pct)} % daneben. Nächte: 0 Vergleiche.` : ' Schätzung gegen Ist: 0 Vergleiche.'); };
+}
+const KOMMT = { zustand, zahlenZustand, rueck, jeHeute, annahmen, ketteDamals, UHR_BEI, wochen: KWOCHEN, stundeZeile, kfall, zreihen, zreihe, zfest, zfrist, zregister, zgrund, kostenVergleich, fensterReg, FRIST, REGEL_MIN, IST_AB, TANK_AB, zeit: ZEITD }; window.KOMMT = KOMMT;

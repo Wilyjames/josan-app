@@ -2,7 +2,18 @@
 
 PRÊT · ligne 18 : `einst_pult` (PULT), Bauer `einst` (Z_einst) · c2/direkt-einstellen-1223 @ 44af49fab06 · égalité 73600/73600 (lignes 17 et 18 ensemble) · 13 + 206 ms
 
-EN COURS · L1 « Régler pour de vrai »
+PRÊT · L1 « Régler pour de vrai » · app : c2/direkt-einstellen-1223 @ 8e93759eb17 (contient c2/direkt-uebernehmen-1223) · page : `seite/einst-app.js` · clé `planspiel:fassung_einstellen_1223`, livrée AUS
+
+- **Le geste** : « In der App übernehmen » (« Alle Einstellungen » et les réglages d'une maison) envoie la clé, la valeur et la raison. L'app relit valeur et droit, montre l'ancienne et la nouvelle valeur avec l'effet ; « Übernehmen » écrit par les fonctions d'« Einstellen » ; « Rückgängig » remet la valeur d'avant. Rien n'est écrit au chargement ni à la fermeture.
+- **Essai** : `node scripts/planspiel-direkt-1223/einstellen-wirklich.mjs <dossier public> <dossier d1..d3>` : 40/40 à 1440 et 390, vraie page dans sa scène, vraie feuille de l'app, serveur **inventé** en mémoire. Vitest `planspielFassung` : 129/129.
+- **Pas vérifié** : la vraie base, l'app entière montée (l'essai monte la feuille seule, pas App.jsx), le retour par le vrai Realtime (l'essai renvoie la nouvelle valeur lui-même).
+- **La raison** n'est demandée que pour les Abläufe et les limites du réseau : pour les Fristen, Ziele, Vertretungen, etc., les fonctions d'aujourd'hui n'en gardent aucune de la personne. En garder une demanderait de changer ces fonctions.
+- **Seulement en Probe** : l'Ausführer d'un domaine et les Betriebswerte (`betrieb.js`).
+- **Réglage d'une maison** : D2 n'a pas sa clé, la page la retrouve par le nom s'il est unique ; sinon elle dit « Nur in der App selbst einstellbar ».
+- **Fichiers partagés touchés, peu de lignes** : `teile/d3-act.js` (fenêtre `einstJa`), `teile/e1-direkt.js` (`EINST.putzen()`), `bauen.py` (EINAPP dans GLOB), `reihenfolge.txt`. Dans `einstell.js` : uhr, netz, key, selbst, Aufträge non lus → « gerade nicht gelesen » ; aucun Auftrag → « Im Moment wartet nichts ».
+- **Page réunie du 23.12. (015a703d74a)** : « Alle Einstellungen » plantait à l'ouverture (`R.basis is not a function`, `einstell.js` : dans EINST, `R` est la liste des réglages). Corrigé (`EINST_HALT`). Rejoué dessus : L1 40/40. `pruefen-direkt.mjs` 145/145, joué juste avant cette correction d'une ligne.
+
+## Ligne 18
 
 - **Migration à poser : `20261223023000_planspiel_regler_zahlen_1223.sql`** + inverse. Une fonction de lecture, direction seule, aucun texte d'Auftrag : horloges, limites du Netz, niveaux posés à la main avec leur raison, nombres d'Aufträge. Raison : ces tables sont fermées à toute session, et `zwilling_auftraege_lesen` s'arrête à 200. Sans elle : ces parts valent null et sont dites « nicht gelesen » ; le reste se livre.
 - Le script Python est rejoué tel quel sur le même monde. À nombre égal d'Aufträge il laissait l'ordre au hasard ; ici l'ordre est par nom. Sans aucun Auftrag il tombe ; le Bauer rend 0.

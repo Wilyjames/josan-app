@@ -3,7 +3,8 @@
 import { createRequire } from 'node:module'; import path from 'node:path'; import fs from 'node:fs'; import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 export const HIER = path.dirname(fileURLToPath(import.meta.url)), WURZEL = path.dirname(HIER);
-export const GROESSEN = [[1440, 900], [390, 844]];
+// PS_NUR=1440 oder PS_NUR=390: nur diese eine Größe (zwei kurze Läufe nebeneinander statt eines langen). Das Ergebnis steht dann in <test>.<breite>.teil.json und wird mit dem anderen Teil zusammengelegt.
+const NUR = +(process.env.PS_NUR || 0); export const GROESSEN = [[1440, 900], [390, 844]].filter(g => !NUR || g[0] === NUR);
 // Dieselben Proben an der Fassung der App (Programm als Dateien unter den Regeln der App, Daten wie von der App nach der Anmeldung gelegt):
 //   PS_APP_URL=http://127.0.0.1:<port>/planspiel-fassung/ PS_APP_DATEN=<daten.json> PS_BILDER=<ordner> node abnahme/test-0X.mjs
 const APP_URL = process.env.PS_APP_URL || '', APP_DATEN = APP_URL ? fs.readFileSync(process.env.PS_APP_DATEN, 'utf8') : '';
@@ -39,7 +40,13 @@ export async function probe(test, datei, lauf) {
     };
     await lauf(T); alles.push({ breite: w, fassung, proben: ok.length, erfuellt: ok.filter(q => q[0]).length, fehler, liste: ok.map(q => [q[0], q[1]]) }); await p.close();
   }
-  await b.close(); fs.writeFileSync(path.join(aus, test + '.json'), JSON.stringify({ test, datei: path.basename(html), am: new Date().toISOString(), ergebnis: alles }, null, 1));
+  await b.close(); const bericht = l => JSON.stringify({ test, datei: path.basename(html), am: new Date().toISOString(), ergebnis: l }, null, 1);
+  if (!NUR) fs.writeFileSync(path.join(aus, test + '.json'), bericht(alles));
+  else {
+    const teil = w => path.join(aus, test + '.' + w + '.teil.json'); fs.writeFileSync(teil(NUR), bericht(alles));
+    /* der andere Teil derselben Fassung ist schon da: zusammenlegen */
+    const l = [1440, 390].map(w => { try { return JSON.parse(fs.readFileSync(teil(w), 'utf8')).ergebnis[0]; } catch (e) { return null; } }); if (l.every(Boolean) && l[0].fassung === l[1].fassung) fs.writeFileSync(path.join(aus, test + '.json'), bericht(l));
+  }
   for (const r of alles) console.log(test, r.breite, r.fassung, r.erfuellt + '/' + r.proben, r.fehler.length ? 'FEHLER ' + JSON.stringify(r.fehler.slice(0, 6)) : 'in Ordnung');
   return alles.every(r => !r.fehler.length);
 }
