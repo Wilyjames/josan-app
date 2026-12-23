@@ -3,20 +3,22 @@
    Haken: zband() und werte() (Funktionen, werden hier umhüllt) · ACT.dstand, ACT.dneu, ACT.dnimm, ACT.dwas · BUEHNE (direkt-bauen.py setzt sie an den Anfang).
    Neues in S braucht nichts: sicht() nimmt alles mit, was sich als Text schreiben lässt. Wer eine STELLE in einer Liste merkt (Person, Baustelle, Ding), trägt sie in STELLEN ein. */
 if (typeof BUEHNE !== 'undefined' && BUEHNE) {
-  const K = DIREKTKERN, ICH = window; let M = BUEHNE.meta(ICH), NEUES = null, WAS = null, FEHL = null, tasten = 0, hellBis = 0, hellZahl = [];
+  const K = DIREKTKERN, ICH = window; let M = BUEHNE.meta(ICH), VOR = null, NEUES = null, WAS = null, FEHL = null, GESUCHT = null, tasten = 0, hellBis = 0, hellZahl = [];
   /* ---------- Stellen in den Listen: über den Namen wiederfinden ---------- */
   const SL = { ma: K.schluessel(MA, m => m.n), bs: K.schluessel(BS, b => b.n), obj: K.schluessel(OBJ, o => o.a + '|' + o.n + '|' + o.u), fakt: K.schluessel(FAKT, f => f.tag + '|' + f.z + '|' + f.l) };
   const WO = {}; for (const k in SL) WO[k] = new Map(SL[k].map((q, i) => [q, i]));
   const raus = (k, i) => (SL[k][+i] == null ? null : SL[k][+i]), rein = (k, s) => (s != null && WO[k].has(s) ? WO[k].get(s) : -1);
   const ortRaus = h => { const m = /^(bs|ma)\.(\d+)$/.exec(h || ''); return m ? m[1] + '=' + raus(m[1], m[2]) : h || ''; }, ortRein = h => { const m = /^(bs|ma)=([^]*)$/.exec(h || ''); if (!m) return h && (O[h] || HAUS[h]) ? h : ''; const i = rein(m[1], m[2]); return i < 0 ? '' : m[1] + '.' + i; };
   const kopie = x => { try { return JSON.parse(JSON.stringify(x)); } catch (e) { return undefined; } };
+  /* Ohne gelesene Fälle ist die Liste leer, aber niemand hat einen Fall erledigt: Das sagt die Seite, und den gesuchten Fall gibt sie an die nächste Lesung weiter. */
+  const ohneFaelle = () => (typeof UNGELESEN !== 'undefined' && UNGELESEN.has('faelle')) || M.ng.some(q => /^Fälle\b/.test(q.was));
   /* ---------- Die Ansicht mitgeben ---------- */
   const NICHT = new Set(['scale', 'ox', 'oy', 'live', 'tour', 'bezug', 'merk', 'fall', 'haus', 'ding', 'karte', 'vf', 'tag', 't', 'ein', 'opt', 'wert', 'schock', 'zi', 'zk', 'fv', 'woche', 'wo']);
   function sicht() {
     const s = {}; for (const k in S) if (!NICHT.has(k)) { const x = kopie(S[k]); if (x !== undefined) s[k] = x; }
     const f = FALLE(S.fall), d = /^(\d+):(\d+)$/.exec(S.ding || ''), rd = S.haus && HAUS[S.haus] ? HAUS[S.haus].r : null, a = document.activeElement;
     const mb = (o, k) => Object.keys(o).map(i => raus(k, i)).filter(q => q != null);
-    return { s, fall: S.fall, fallN: f ? f.karte[0] : '', stufe: f ? stufe() : 0, bei: f ? S.t - stufe() * DAU : 0, jetzt: !!f && stufe() === f.j, haus: ortRaus(S.haus), ding: d && rd && rd[d[1]] && rd[d[1]][3][d[2]] != null ? raus('obj', rd[d[1]][3][d[2]]) : null, karte: S.karte >= 0 ? raus('obj', S.karte) : null,
+    return { s, ...(!f && GESUCHT || { fall: S.fall, fallN: f ? f.karte[0] : '', stufe: f ? stufe() : 0, bei: f ? S.t - stufe() * DAU : 0, jetzt: !!f && stufe() === f.j }), haus: ortRaus(S.haus), ding: d && rd && rd[d[1]] && rd[d[1]][3][d[2]] != null ? raus('obj', rd[d[1]][3][d[2]]) : null, karte: S.karte >= 0 ? raus('obj', S.karte) : null,
       vf: S.vf >= NF - 1 ? null : raus('fakt', S.vf), merk: kopie(S.merk), kam: { an: KAM.an, hand: KAM.hand },
       an: { ab: mb(AN.ab, 'ma'), aus: mb(AN.aus, 'ma'), fz: mb(AN.fz, 'obj'), kmh: AN.kmh === TEMPO() ? null : AN.kmh, ohnePreis: AN.ohnePreis, bett: AN.geld.bett, km: Object.entries(AN.geld.km).map(([k, v]) => { const [m, b] = k.split('|'); return [raus('ma', m), raus('bs', b), v]; }), weg: AN.genommen.length, titel: AN.genommen.map(g => g.kurz + ': ' + g.titel) }, prot: kopie(PROT.l) || [],
       einst: typeof EINST !== 'undefined' && EINST.st ? { st: kopie(EINST.st), P: kopie(EINST.P) } : null,
@@ -26,7 +28,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   function stelle(v) {
     let hin = ''; Object.assign(S, v.s); const f = FALLE(v.fall);
     if (f && (S.profil === 'lo' || faelle().includes(f))) { S.fall = f.id; const n = v.jetzt ? f.j : Math.min(v.stufe, f.s.length - 1); S.t = n * DAU + Math.min(v.bei, DAU - .03); }
-    else { const l = faelle(); S.folgen = 0; if (l.length) { S.fall = l[0].id; S.t = l[0].j * DAU + .02; } if (v.fallN) hin = `„${v.fallN}“ steht nicht mehr in der Liste der offenen Fälle. Hier ist der nächste.`; }
+    else { const l = faelle(); S.folgen = 0; if (l.length) { S.fall = l[0].id; S.t = l[0].j * DAU + .02; } if (v.fallN && ohneFaelle()) { hin = `Die Fälle sind gerade nicht gelesen. Wie es mit „${v.fallN}“ steht, ist im Moment nicht bekannt.`; if (!l.length) GESUCHT = { fall: v.fall, fallN: v.fallN, stufe: v.stufe, bei: v.bei, jetzt: v.jetzt }; } else if (v.fallN) hin = `„${v.fallN}“ steht nicht mehr in der Liste der offenen Fälle.` + (l.length ? ' Hier ist der nächste.' : ''); }
     S.vf = v.vf == null || rein('fakt', v.vf) < 0 ? NF - 1 : rein('fakt', v.vf); { const i = TAGL.findIndex((q, k) => k === TAGL.length - 1 || TAGL[k + 1].i > S.vf); S.tag = i; }
     S.haus = ortRein(v.haus); if (v.haus && !S.haus) { S.nah = 0; hin = hin || 'Der Ort, den du offen hattest, steht nicht mehr im Plan.'; }
     if (S.haus) { const r = HAUS[S.haus].r; S.raum = Math.max(0, Math.min(S.raum, r.length - 1)); const d = v.ding == null ? -1 : rein('obj', v.ding); S.ding = ''; if (d >= 0) for (let i = 0; i < r.length && !S.ding; i++) { const q = (S.raum + i) % r.length, k = r[q][3].indexOf(d); if (k >= 0) { S.raum = q; S.ding = q + ':' + k; S.seite = Math.floor(k / 60); } } if (!S.ding) S.seite = Math.min(S.seite, Math.floor(Math.max(0, r[S.raum][3].length - 1) / 60)); }
@@ -43,7 +45,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   function abdruck() {
     const z = r => r.map(q => { const n = { ok: 0, w: 0, x: 0, s: 0 }; for (const d of q[3]) n[OBJ[d].z] = (n[OBJ[d].z] || 0) + 1; return n.ok + '.' + n.w + '.' + n.x + '.' + n.s; }).join('/');
     const a = { bald: BALD, fall: {}, haus: {}, ding: {}, fakt: FAKT.map((f, i) => ({ k: f.tag + '|' + f.z + '|' + f.l, l: f.l, z: f.tag + ' ' + f.z + ' Uhr', ort: ortRaus(f.b >= 0 ? 'bs.' + f.b : HORT(f.nach)) })), zahl: {} };
-    for (const f of FALL) a.fall[f.id] = { n: f.karte[0], z: f.z, w: f.wer, s: f.j + '/' + f.s.length, ort: ortRaus(f.f.b >= 0 ? 'bs.' + f.f.b : oid(f.ort)) };
+    if (ohneFaelle()) a.fall = null; else for (const f of FALL) a.fall[f.id] = { n: f.karte[0], z: f.z, w: f.wer, s: f.j + '/' + f.s.length, ort: ortRaus(f.f.b >= 0 ? 'bs.' + f.f.b : oid(f.ort)) };
     for (const h in HAUS) { if (HAUS[h].modul) continue; const k = ortRaus(/^(bs|ma)\./.test(h) ? h : HAUS[h].o); a.haus[k] = (a.haus[k] || '') + h.replace(/\.\d+$/, '') + ':' + z(HAUS[h].r) + ';'; }
     OBJ.forEach((o, i) => { const w = WOLIEGT.get(i); a.ding[SL.obj[i]] = { n: o.n, u: o.u, z: o.z, ort: ortRaus(w ? (/^(bs|ma)\./.test(w[0]) ? w[0] : HAUS[w[0]].o) : ''), i: SL.obj[i] }; });
     document.querySelectorAll('#werte .wert').forEach(w => { a.zahl[w.querySelector('small').textContent] = w.querySelector('b').textContent; }); return a;
@@ -56,27 +58,41 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
       g.innerHTML = orte.slice(0, 40).map(i => { const o = O[i], r = Math.max(14, o.aa * 1.35) * k; return `<g transform="translate(${o.x} ${o.y})"><ellipse class="dg1" rx="${f3(r)}" ry="${f3(r * .5)}"/><ellipse class="dg2" rx="${f3(r)}" ry="${f3(r * .5)}"/></g>`; }).join(''); document.querySelector('#welt svg').appendChild(g); }
     clearTimeout(leuchten.t); leuchten.t = setTimeout(() => { const g = $('dglanz'); if (g) g.remove(); hellZahl = []; document.querySelectorAll('#werte .dneu').forEach(w => w.classList.remove('dneu')); }, 4200);
   }
-  const werteAlt = werte; werte = function () { werteAlt(); if (hellZahl.length && Date.now() < hellBis) document.querySelectorAll('#werte .wert').forEach(w => { if (hellZahl.includes(w.querySelector('small').textContent)) w.classList.add('dneu'); }); };
+  const werteAlt = werte; werte = function () { werteAlt(); if (hellZahl.length && Date.now() < hellBis) document.querySelectorAll('#werte .wert').forEach(w => { if (hellZahl.includes(w.querySelector('small').textContent)) w.classList.add('dneu'); });
+    if (!S.live && (S.modus === 3 || S.modus === 0 && S.profil !== 'gf') && nachHier()) document.querySelectorAll('#werte .wert').forEach(w => { w.classList.add('dalt'); w.title = 'Wird nachgerechnet. Du siehst noch die Zahl von vorher.'; if (!w.querySelector('em')) w.insertAdjacentHTML('beforeend', '<em>' + K.NACH + '</em>'); }); };
   /* ---------- Ist gerade frei? '' = ja · 'hand' = gleich wieder · 'probe' = erst, wenn du es sagst ---------- */
   ['pointerdown', 'pointermove', 'wheel', 'keydown', 'input', 'touchmove', 'scroll'].forEach(n => ICH.addEventListener(n, e => { if (n !== 'pointermove' || e.buttons) tasten = performance.now(); }, { capture: true, passive: true }));
   const probe = () => S.modus === 2 || AN.zahl() + AN.geldZahl() > 0 || S.live || S.tour || S.bezug || S.auto || (typeof AUTO !== 'undefined' && AUTO.st && AUTO.st.lauf > 0) || Object.values(S.ein || {}).some(e => Object.keys(e).length) || (typeof EINST !== 'undefined' && EINST.P && (Object.keys(EINST.P.w).length || Object.keys(EINST.P.ausf).length || EINST.P.fest.length));
   function frei() { if (probe()) return 'probe'; const a = document.activeElement; return $('fenster').open || FING.size || performance.now() - tasten < 1200 || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox' && a.id !== 'zug') || $('welt').classList.contains('flug') ? 'hand' : ''; }
+  /* ---------- Wird nachgerechnet (zwei Wellen): Die alte Zahl bleibt stehen, und an ihrer Stelle steht, dass sie noch kommt ---------- */
+  const HAUSWORT = { zwilling: ['Motoren', 'Antworten und Entscheidungen', 'Regler'], sakra: ['Einsätze der Sakra'], unterkunft: ['Einsätze der Sakra'], finanzen: ['Kosten'], statistiker: ['Kosten'] };
+  function nachHier() {
+    const l = K.nach(M.ng); if (!l.length) return null; const da = w => l.find(q => w.includes(q.was)) || null;
+    if (S.einst) return da(['Regler', 'Einstellungen']); if (S.auto) return da(['Motoren']); if (S.live) return null;
+    if (S.haus) { const h = S.haus; if (/^bs\./.test(h)) return da(['Baustellen und Personen einzeln', 'frühere Wochen der Baustellen']); if (/^ma\./.test(h)) return da(['Baustellen und Personen einzeln']); if (/^(g\d|bed\.)/.test(h)) return null;
+      const z = DATEN.def[h] ? l.find(q => q.was === 'Zahlen der Häuser' && !(q.ausser || []).includes(h)) : null; return z || da(HAUSWORT[h] || (DATEN.def[h] ? [] : ['Abläufe', 'Motoren', 'Signale'])); }
+    if (S.modus === 3) return da(['Motoren']); if (S.modus === 2) return da(['Ausgangslage der Probe', 'Kosten']); if (S.modus === 1) return da(['Verlauf', 'Zeitreise']);
+    return da(S.profil === 'gf' ? ['Fälle'] : ['Aufgaben der Profile', 'Fälle']);
+  }
+  const tafelAlt = tafelR; tafelR = function (oben) { tafelAlt(oben); const q = nachHier(); if (q) $('tafelR').insertAdjacentHTML('afterbegin', `<p class="dnach" role="status"><i></i><span><b>${q.was}: ${K.NACH}</b>${q.stand ? ' Du siehst noch den Stand von ' + K.stand(q.stand) + ' Uhr.' : ''}</span></p>`); };
   /* ---------- Das Band ---------- */
-  const ZU = 'für dein Profil nicht sichtbar', fehlt = () => M.ng.filter(q => q.grund !== ZU), zuP = () => M.ng.filter(q => q.grund === ZU);   // kein Recht ist kein Ausfall: das Band warnt nur vor Ausfällen, das Fenster nennt beides
+  const ZU = 'für dein Profil nicht sichtbar', fehlt = () => K.ohneNach(M.ng).filter(q => q.grund !== ZU), zuP = () => M.ng.filter(q => q.grund === ZU);   // kein Recht ist kein Ausfall: das Band warnt nur vor Ausfällen, das Fenster nennt beides
   /* Alles, was fehlt, ist schon unterwegs (erste Öffnung) */
   const wird = () => { const F = fehlt(); return F.length > 0 && F.every(q => q.grund === 'wird gelesen'); };
   const zbandAlt = zband; zband = function () {
     const b = $('zband'); if (!b) return; if (S.live && S.live.aus) { b._h = ''; return zbandAlt(); }   // die Probe „Verbindung trennen“ behält ihr eigenes Band
-    const l = K.lage(M), z = zustand(), F = fehlt(), n = F.length, da = NEUES && probe(), w = WAS && WAS.l.length;
+    const l = K.lage(M), z = zustand(), F = fehlt(), n = F.length, nr = K.nach(M.ng).length, da = NEUES && probe(), w = WAS && WAS.l.length;
     const h = `<button class="zb1" data-do="dstand" title="${l.x}"><i class="dpkt"></i><b>${l.n}</b><span>${l.s}</span></button>`
       + (n ? `<button class="dng" data-do="dstand">${ico('warn')}${wird() ? 'Der Rest wird gelesen' : n === 1 ? F[0].was + ': nicht gelesen' : n + ' Teile nicht gelesen'}</button>` : '')
+      + (nr ? `<button class="dnb" data-do="dstand"><i></i>Rest wird nachgerechnet</button>` : '')
       + (FEHL ? `<span class="dng">${ico('warn')}Stand ${K.stand(FEHL)} konnte nicht gezeigt werden</span>` : '')
       + (da ? `<span class="dda">${ico('bell')}<b>Neue Daten sind da</b><button class="zbk" data-do="dneu">Jetzt zeigen</button></span>` : w ? `<button class="dwas" data-do="dwas">${zahl(w, 'Änderung', 'Änderungen')} ansehen</button>` : '')
       + `<button class="zb3" data-do="zstand" title="Welche Zeit sehe ich?"><small>Du siehst</small>${zchip(z.k, z.t)}</button>`;
     if (b._h !== h) { b.innerHTML = h; b._h = h; } b.className = 'direkt d-' + l.k + (da ? ' dwartet' : '');
   };
   ACT.dstand = () => { const l = K.lage(M), z = zustand(); return fenster('Woher kommen die Daten?', `<div class="dzeile d-${l.k}"><i class="dpkt"></i><span><b>${l.n}</b><small>${M.quelle === 'direkt' || l.k === 'aus' ? 'Gelesen am ' : 'Zuletzt gelesen am '}${K.tag(M.gelesen)}, ${K.uhr(M.gelesen)} Uhr</small></span></div><p>${l.x}</p>`
-    + (fehlt().length ? `<h3 class="grp">${wird() ? 'Wird gerade gelesen' : 'Nicht gelesen'}</h3>${fehlt().map(q => `<div class="dzeile d-alt"><i class="dpkt"></i><span><b>${q.was}</b><small>${q.grund === 'wird gelesen' ? 'Kommt in wenigen Sekunden.' : [q.grund && q.grund.replace(/\.?$/, '.'), q.stand ? 'Du siehst dort den Stand von ' + K.stand(q.stand) + ' Uhr.' : 'Dort steht „nicht gelesen“.'].filter(Boolean).join(' ')}</small></span></div>`).join('')}` : `<p>${zuP().length ? 'Alles, was dein Profil sehen darf, ist gelesen.' : 'Alle Teile sind gelesen.'}</p>`)
+    + (K.nach(M.ng).length ? `<h3 class="grp">Wird nachgerechnet</h3><p>Eine Änderung ist gerade angekommen. Diese Teile zeigen noch die Zahlen von vorher, bis sie fertig gerechnet sind:</p><p>${K.nach(M.ng).map(q => q.was).join(' · ')}</p>` : '')
+    + (fehlt().length ? `<h3 class="grp">${wird() ? 'Wird gerade gelesen' : 'Nicht gelesen'}</h3>${fehlt().map(q => `<div class="dzeile d-alt"><i class="dpkt"></i><span><b>${q.was}</b><small>${q.grund === 'wird gelesen' ? 'Kommt in wenigen Sekunden.' : [q.grund && q.grund.replace(/\.?$/, '.'), q.stand ? 'Du siehst dort den Stand von ' + K.stand(q.stand) + ' Uhr.' : 'Dort steht „nicht gelesen“.'].filter(Boolean).join(' ')}</small></span></div>`).join('')}` : K.nach(M.ng).length ? '' : `<p>${zuP().length ? 'Alles, was dein Profil sehen darf, ist gelesen.' : 'Alle Teile sind gelesen.'}</p>`)
     + (zuP().length ? `<h3 class="grp">Für dein Profil nicht sichtbar</h3><p>${zuP().map(q => q.was).join(', ')}.</p>` : '')
     + `<p class="hinw">${ico('info')}<span>Hier wird nur gelesen. Eine Probe rechnet mit diesem Stand und ändert in der App nichts. Gerade siehst du: ${ZST[z.k]}, ${z.t}.</span></p><div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`); };
   ACT.dneu = () => { const l = []; if (AN.genommen.length) l.push(AN.genommen.length === 1 ? 'Dein übernommener Weg wird gelöst: Er war mit dem alten Stand geprüft.' : AN.genommen.length + ' übernommene Wege werden gelöst: Sie waren mit dem alten Stand geprüft.'); if (typeof AUTO !== 'undefined' && AUTO.st && AUTO.st.lauf > 0) l.push('Die Probe des Autopiloten beginnt von vorn.'); if (S.live) l.push('Die Wiedergabe endet.'); if (S.tour || S.bezug) l.push('Die Führung endet.');
@@ -88,10 +104,11 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
     const f = () => { if (!ICH.parent) return D.removeEventListener('fullscreenchange', f); document.dispatchEvent(new Event('fullscreenchange')); }; ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => { D.addEventListener(n, f); ICH.addEventListener('pagehide', () => D.removeEventListener(n, f)); }); }
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('#zurApp'); if (a) { e.preventDefault(); BUEHNE.anApp({ art: 'zurueck' }); } }, true);
   const API = {
-    alterSetzen: () => alterSetzen(), frei, sicht, abdruck,
-    lage: (m, neues) => { M = m; NEUES = neues; if (window.FERTIG) zband(); },
+    /* Nach der zweiten Welle vergleicht „Was sich geändert hat“ mit dem Stand VOR der Änderung ; leuchten soll nur, was jetzt neu ist (neu). */
+    alterSetzen: () => alterSetzen(), frei, sicht, abdruck: () => { const a = abdruck(); return VOR && K.nach(M.ng).length ? { ...VOR, neu: a } : a; },
+    lage: (m, neues) => { const vor = K.nach(M.ng).length; M = m; NEUES = neues; if (!window.FERTIG) return; zband(); if (vor !== K.nach(m.ng).length) { werte(); tafelR(); } },
     zeig: (v, war) => { M = BUEHNE.meta(ICH); let hin = ''; if (v) { hin = stelle(v); if (typeof VOLL !== 'undefined' && VOLL.echt()) VOLL.war = true;   /* Escape führt auch nach dem Tausch hinaus */ kopf(); malen({ alles: true });
-      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (war && !war.bald) { /* was beim Öffnen nachkommt, ist keine Änderung */ const u = K.unterschied(war, abdruck()); WAS = u; if (u.hell.length || u.zahl.length) leuchten(u); } zband(); if (hin) toast(hin); wecken(); },
+      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (war && !war.bald) { /* was beim Öffnen nachkommt, ist keine Änderung */ const { neu, ...alt } = war, n = abdruck(), u = K.unterschied(alt, n), h = neu ? K.unterschied(neu, n) : u; VOR = alt; WAS = u; if (h.hell.length || h.zahl.length) leuchten(h); } zband(); if (hin) toast(hin, null, ohneFaelle() ? 'w' : undefined); wecken(); },
     fokus: q => { const x = q && document.querySelector(q); if (x) x.focus({ preventScroll: true }); },
     gescheitert: g => { FEHL = g; zband(); }, nachricht: d => {
       if (d.art === 'autopilot' && typeof AUTO !== 'undefined' && AUTO.lesung) { AUTO.fragen = () => { BUEHNE.anApp({ art: 'lesen' }); }; if (d.mensch) AUTO.mensch(d.mensch); if (d.lesung) AUTO.lesung(d.lesung); return; }

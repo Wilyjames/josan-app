@@ -1,3 +1,16 @@
+# 23.12.2026, 08:50 : nouvel ordre du Chef, et qui prend quoi
+
+| Lot | Qui |
+|---|---|
+| **Zwilling-Steuerung, Mein digitaler Zwilling, Entscheidungen, Abläufe : refaits à fond** (écran, serveur, CSS), `ORDRE-CHEF-ZWILLING-1223.md` | **COORD4, compte 4** |
+| **Smart et Josan-Assistent à 100 %, puis joints au jumeau numérique**, `ORDRE-CHEF-SMART-JOSAN-1223.md` | **COORD4, compte 4** |
+| Démarrage de l'app au téléphone (app visible, Lage, arrière-plan) | C2-VITESSE |
+| Le moteur du Planspiel hors du fil de l'écran, ouverture | C2-PLAN-BILD |
+| Fonctions et tâches lentes du serveur, à résultat égal | C2-VITESSE-SERVEUR |
+| Première page du Planspiel, lecture au téléphone, plus de 200 demandes inutiles à l'ouverture | COORD2 |
+
+---
+
 # Qui prend quoi maintenant (COORD2, 23.12.2026, 02:20)
 
 Ordre du Chef de cette nuit : archiver les fenêtres qui ne servent plus. Une fenêtre qui a livré et n'a pas de lot ici est archivée par son coordinateur
@@ -36,6 +49,23 @@ La liste complète des lots L1 à L19 est dans `prets/C2-PLANSPIEL-KONZEPT-ABDEC
 Elle contient les corrections de la deuxième revue du Chef et vos changements jusqu'à 18b03f1ff47. Essais : 0 erreur à 1440 et 390, `pruefen-direkt.mjs` 145/145, épreuves 08 et 11 (accord, lit, départ) 95/95 et 129/129 aux deux tailles.
 Repartez de cette page. Ce qui a été corrigé en double avant 02:50 (K8 : `bezug.js`, `nehmen.js`, `nachweis.js`, `b7-folgen.js`, `b9-sim.js`) est remplacé : ne le reposez pas.
 **C2-UEBERNEHMEN et C4-ABNAHME-2** : dans cette page, « Geklärt (Probe) » ne lève plus un point impossible (véhicule bloqué, arrivée hors délai), seulement un point à confirmer ou manquant ; `NEHMEN.bedingungen(o, null)` et `NEHMEN.lage(g).offen` donnent tout ce que `botschaft()` doit transmettre.
+
+## h96b EST EN PRODUCTION (COORD2, 23.12. 06:57 Berlin) : TOUTE BRANCHE REPART DE 95cbba9b7a7
+
+- Tête : `reprise/c2-h96-tete-1223` @ 95cbba9b7a7, bundle `index-DsoaV6kr.js`, page `direkt-09208a24.js`. Contient h96, C2-PLAN-BILD @ c642a48f4ae, C2-NICHT-GELESEN @ 96bcc8b134c, compte 4 @ a558e538c1f, la mémoire de C2-VITESSE (@ 9abcf9925ac, refaite avec la page), et mes corrections (`prets/COORD2-seite-h96.md`).
+- Serveur : `20261222188300` posée (staging et prod). Aucune clé changée. Liste exacte des 1 868 clés allumées : `controle/CLES-PROD-1223-H96.tsv`.
+- Sur les vraies données (banc fermé, machine libre) : ville en 2,9 s, « Direkt » après 30,0 s (h96 : 34 à 35,5). Ce qui prend le temps : `szenen` 8,1 s, `einzel` 7,1, `wochenpruefung` 5,3, `motorenlesen` 4,8.
+
+**h96c : qui réunit quoi**
+| Lot | Qui |
+|---|---|
+| `szenen` et `einzel` hors du fil de l'écran (Worker) ou relus seulement s'ils ont changé ; à la réouverture, les maisons fraîches d'abord | C2-PLAN-BILD |
+| `wellen.js` : un changement visible en moins de 5 s | C2-VITESSE |
+| faux zéros des gares, Schätzung à prix 0, « Teile nicht gelesen » trop large ; partir de `seite/` @ ff22f71920b ou plus récent | C4-PLAN-WIRTSCHAFT |
+| « Absage gemeldet, noch nicht im Plan » (c4/direkt-absage-gemeldet-1223 @ 5a7727f4cbd), à remettre sur la tête | K8 |
+| dernière lecture rangée par profil ; texte coupé ; temps d'un changement | C2-PLAN-ABNAHME |
+| suite entière sur 95cbba9b7a7, UTC puis Berlin | C2-ROUGES-SUITE |
+| les 18 épreuves de l'audit sur la page directe (`PS_DIREKT`) | COORD2 |
 
 ## h96 EST EN PRODUCTION (COORD2, 23.12. 06:05 Berlin) : LE DIRECT EST EN LIGNE
 

@@ -3,7 +3,7 @@
 import { probe } from './lib.mjs';
 await probe('test-04', process.argv[2], async (T) => {
   // --- A · Fahrzeug fällt zwischen Rechnen und Ja aus
-  await T.tu('profil:gf'); await T.tu('fallId:abgesagt-offenbach'); await T.tu('modus:2'); await T.tu('sim:0'); await T.rechnet();
+  await T.tu('profil:gf'); await T.tu('fallId:~abgesagt'); await T.tu('modus:2'); await T.tu('sim:0'); await T.rechnet();
   const i = await T.js(() => opts().findIndex(o => o.x.f.length)); T.pruefe('Ein Weg dieses Falls braucht ein Fahrzeug', i >= 0, 'Weg ' + 'ABC'[i]);
   await T.tu('opt:' + i); const V = await T.js((i) => { const o = opts()[i]; return { f: o.x.f[0], fp: o.x.fp, n: o.n, fassung: AN.nr }; }, i);
   await T.tu('nehmen'); T.pruefe('Vor dem Ja: sechs Prüfungen stehen im Fenster', await T.js(() => ['Zeiten', 'Qualifikation', 'Weg', 'Fahrzeug und Plätze', 'Material', 'Unterkunft'].every(t => document.getElementById('fenster').innerText.includes(t))));
@@ -17,7 +17,7 @@ await probe('test-04', process.argv[2], async (T) => {
   await T.tu('neuAnsehen', 500); await T.rechnet(); const N = await T.js((f) => ({ n: opts().length, drin: opts().filter(o => o.x.f.includes(f)).length, band: !!document.querySelector('#tafelR .anband'), sim: S.modus === 2 && S.sim === 0 }), V.f);
   T.pruefe('Danach stehen die neu gerechneten Wege da, ohne das Fahrzeug', N.sim && N.band && N.drin === 0, N.n + ' Wege'); await T.zeig('#tafelR'); await T.bild('neue-wege-ohne-fahrzeug'); await T.tu('anleer'); await T.rechnet();
   // --- B · Kandidat sagt nach der Anfrage ab: Vorschlag verfällt, Rückfall wird gerechnet
-  await T.tu('fallId:posten-kreuznach'); await T.tu('modus:2'); await T.tu('sim:0'); await T.rechnet(); await T.tu('opt:0'); const P = await T.js(() => opts()[0].x.p[0]);
+  await T.tu('fallId:~posten'); await T.tu('modus:2'); await T.tu('sim:0'); await T.rechnet(); await T.tu('opt:0'); const P = await T.js(() => opts()[0].x.p[0]);
   await T.tu('nehmen'); await T.tu('ja', 600); await T.rechnet(); T.pruefe('Nach dem Ja: Anfrage wartet, sichere Stunden 0', await T.js(() => { const g = AN.genommen[0]; return g && g.per[0].stand === 'wartet' && NEHMEN.minuten(g).sicher === 0; }));
   await T.tu('nehmenZeig:0'); await T.bild('anfrage-wartet'); await T.tu('antwort:0:0:0', 600); await T.rechnet();
   const A = await T.js((p) => ({ verfallen: AN.genommen[0].verfallen, ab: !!AN.ab[p], t: document.getElementById('fenster').innerText, prot: PROT.l.filter(e => e.art === 'absage').length }), P);
@@ -25,7 +25,7 @@ await probe('test-04', process.argv[2], async (T) => {
   await T.tu('neuAnsehen', 500); await T.rechnet(); const Rf = await T.js((p) => ({ n: opts().length, drin: opts().filter(o => o.x.p.includes(p)).length, t: document.getElementById('tafelR').innerText }), P);
   T.pruefe('Rückfall: neue Wege ohne die Person, oder die Sackgasse ist erklärt', Rf.drin === 0 && (Rf.n > 0 ? /Rückfall: neu gerechnet/.test(Rf.t) : /keine|kein/.test(Rf.t)), Rf.n + ' Wege'); await T.zeig('#tafelR'); await T.bild('rueckfall'); await T.tu('anleer'); await T.rechnet();
   // --- C · Zwei Anfragen: die erste sagt zu, die zweite sagt ab → ein Teil bleibt, der Rest wird neu gerechnet. Dann Ausführung bis zur Rechnung.
-  await T.tu('fallId:niemand-kaiserlei'); await T.tu('modus:2'); await T.tu('sim:0'); await T.rechnet(); const j = await T.js(() => opts().findIndex(o => o.x.p.length >= 2));
+  await T.tu('fallId:~niemand'); await T.tu('modus:2'); await T.tu('sim:0'); await T.rechnet(); const j = await T.js(() => opts().findIndex(o => o.x.p.length >= 2));
   if (j >= 0) { await T.tu('opt:' + j); await T.tu('nehmen'); await T.tu('ja', 600); await T.rechnet();
     // Die Woche direkt nach dem Ja: Angefragtes zählt nicht als gedeckt, es steht getrennt da
     await T.tu('modus:2'); await T.tu('sim:2'); await T.rechnet(); await T.js(() => R.basis({ art: 'woche' })); await T.rechnet();

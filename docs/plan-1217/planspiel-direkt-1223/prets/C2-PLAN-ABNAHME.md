@@ -1,4 +1,69 @@
-EN COURS · ligne 29, recette du direct · c2/direkt-abnahme-1223 @ 1c8b5bbdb07 · **sur h96 @ 57437778d44, tel quel, le direct marche de bout en bout, en 8 à 14 s au lieu de 5 ; c'est le seul point encore rouge** · quatre autres mondes inventés 11/11 chacun · gestes de la page seule 18/18 à 1440 et 390
+EN COURS · ligne 29, recette du direct · c2/direkt-abnahme-1223 @ a94d2b11cd8 · **h96d EN PRODUCTION (3ad4ba9ac80) : fuite de la dernière lecture fermée (6/6) ; changement → ville en 4,7 à 5,7 s, quatre mesures sur huit sous 5 s** · ouverts : D3 (de peu), D6, D9 à D12
+
+## h96d EN PRODUCTION @ 3ad4ba9ac80, clés de CLES-PROD-1223-H96.tsv (23.12., 09:21 à 09:55)
+| Quoi | 1440 (14/16, puis 15/16) | 390 (14/16, puis 15/16) |
+|---|---|---|
+| Zusage → lisible | **4,7 s**, puis 5,7 s | **4,8 s à 4,9 s** aux deux passages |
+| Absage → lisible | 5,5 s, puis **5,0 s** (4970 ms) | 5,4 s, puis 5,4 s |
+| « Neue Daten sind da » pendant une Probe, en moins de 5 s | vert, vert | vert, vert |
+| Panne dite par la page | 2,2 s, 3,3 s | 2,3 s, 2,6 s |
+| Tête de la ville libre pendant la panne | rouge, puis vert (voir plus bas) | rouge, puis vert |
+
+- **Les deux vagues ont divisé le délai par deux environ** (h96b : 7,8 à 10,8 s). Il manque au plus 0,7 s sur ce banc. Moteur seul : 24,2 s, 78 Teile, 238 requêtes ; une Zusage est relue en entier en 25,2 s, l'image change bien avant.
+- **Dernière lecture par compte : 6/6** dans les deux sens. Deuxième ouverture de la Geschäftsführung : 6,4 s (4,2 s sur ma branche, un seul passage chacune).
+- **Textes coupés : 0** à 1440, 820 et 390.
+- **D4 n'est pas revenu** : la page se replace sous le bandeau une fois par seconde (`host/band.js`), et mon essai regardait juste avant. Il attend maintenant 2,5 s au plus. La tête de la ville peut donc rester couverte jusqu'à une seconde environ.
+- **Fermés, vus à l'écran : D7 et D8** (carte du cas), et l'étiquette de version sur les boutons.
+- **Toujours là : D9** (« für Fuhrpark » absent), **D10, D11, D12** (comptes et phrase des pièces). D6 n'a pas été recherché.
+
+## h96b EN PRODUCTION @ 95cbba9b7a7 (23.12., 07:10 à 07:45)
+**1 · Texte coupé** : aucun texte tronqué par sa boîte à 1440, 820 et 390 (quatre vues, cas, 22 maisons à chaque taille). La mesure ne voit pas ce qu'un autre élément couvre : l'étiquette de version sur les boutons, à 1440, est vue à l'œil et corrigée sur la branche de page.
+
+**2 · Dernière lecture montrée à un autre profil** (`ablage.mjs`, app montée)
+| | h96b tel quel (3/6) | avec c2/direkt-lesung-je-konto-1223 (6/6) |
+|---|---|---|
+| Geschäftsführung sans droits Unterkunft : donnée lue par l'Administrator | **visible, 12 s, à chaque ouverture** | jamais |
+| La même par la table planspiel_fassung | **rendue** | refusée |
+| « nur die Geschäftsführung » dans ce que reçoit la Geschäftsführung | **22 fois** (réglages bloqués de l'Administrator) | 1 fois, comme dans sa propre lecture |
+| L'Administrator retrouve sa propre lecture | oui | oui, même si la Geschäftsführung a lu après lui |
+| Deuxième ouverture | rapide, mais avec la lecture d'un autre | rapide (4,2 s), la sienne, la source fermée est nommée |
+
+À savoir avant la pose : après la migration et la page, la ligne simple rangée à la main n'est plus lue par le direct ; chaque compte a UNE première ouverture sans ville gardée, puis la sienne.
+
+**3 · Changement → ville**
+| Quoi | 1440 (13/16) | 390 (13/16) |
+|---|---|---|
+| Zusage | **8,6 s** | **7,8 s** |
+| Absage | **10,8 s** | **8,7 s** |
+| « Neue Daten sind da » pendant une Probe, en moins de 5 s | ROUGE | ROUGE |
+| Panne dite par la page | 1,9 s | 10,2 s |
+
+C'est le meilleur passage jusqu'ici (h96 : 9,7 à 11,6 s), mais un seul passage. Le délai n'a pas été mesuré à 820. Moteur seul : 25,2 s, 77 Teile, 238 requêtes.
+
+## h96 EN PRODUCTION @ a1829afc77b, avec les clés de la production (23.12., 06:15 à 07:05)
+**1 · Texte coupé.** Mesuré dans les quatre vues, 7 cas et toutes les maisons, à 1440 et 390 : aucun texte tronqué par sa boîte. Vu sur les images :
+- à 1440, l'étiquette de version couvrait le bas des derniers boutons (« Hineingehen », « Einstellen », « Zurück zu Jetzt ») → **corrigé** (page @ 100f10f18cc) ;
+- à 390, un titre sur deux lignes passe à moitié derrière les boutons fixes ; il se lit en faisant défiler → non corrigé, à décider ;
+- sur la carte, un nom long est raccourci : « XX-UE 107 · Kleinwagen 8 … » → non corrigé.
+
+**2 · Dernière lecture partagée : fuite réelle, corrigée.** Une Geschäftsführung sans droits Unterkunft recevait une donnée de « Probleme der Unterkunft » lue par l'Administrator : dans la page pendant environ 15 s, à chaque ouverture, et aussi par la table elle-même. `ablage.mjs` : 2/4 avant, 5/5 après.
+- Le serveur calcule la place « fassung.compte.droits ». Un droit retiré rend l'ancienne lecture invisible, même à son auteur. `unter()` seul n'aurait pas fermé la table.
+- Une source fermée au compte n'empêche plus de garder sa lecture ; elle revient nommée « für dein Profil nicht sichtbar ». Une panne l'empêche toujours.
+- **À poser : 20261223120000** (inverse écrite). Ordre libre : sans elle, la page n'a plus d'ouverture rapide, mais rien ne fuit par la page.
+- **À décider : la ligne simple `f4cacc33` déjà en base.** Elle reste lisible à toute la direction (ancienne page statique) et peut contenir une lecture directe d'un autre compte. La migration ne l'efface pas.
+- Non rejoué : `fassung-ablegen-pglite.test.js`, adapté aux places par compte, mais la configuration l'exclut. `scripts/pglite-ausschluss-1219.json` et son `.txt` sont à régénérer (mon clone n'a pas `docs/`).
+
+**3 · Changement → ville**
+| Quoi | 1440 (13/16) | 390 (13/16) |
+|---|---|---|
+| Zusage | **10,3 s** | **11,5 s** |
+| Absage | **11,6 s** | **9,7 s** |
+| « Neue Daten sind da » pendant une Probe, en moins de 5 s | ROUGE | ROUGE |
+| Panne dite par la page | 3,9 s | 5,7 s |
+
+Moteur seul : 26,1 s, 77 Teile, 241 requêtes.
+
+**Autres corrections, page** (c2/direkt-abnahme-seite-1223, un commit chacune) : D7 et D8 ; « seit Mi 23.12.. » avec deux points. Gestes sur la page de h96b corrigée : 18/18 à 1440 et 390. Pas encore jouées dans l'app montée.
 
 ## Dernier passage (23.12., 05:51 à 06:09) : h96 @ 57437778d44 tel quel, aucune fusion de ma part
 | Quoi | 1440 (14/16) | 390 (14/16) |
@@ -13,6 +78,16 @@ EN COURS · ligne 29, recette du direct · c2/direkt-abnahme-1223 @ 1c8b5bbdb07 
 - Pas de gain mesurable sur 95a507a0713 pour Zusage et Absage (9 à 13 s alors, 8 à 14 s maintenant) : l'écart entre deux passages reste plus grand que la différence.
 - Quatre autres mondes (R1) rejoués : 11/11 chacun, passage complet en 21 à 27 s.
 - D7, D8 et D9 sont toujours là.
+
+## Réserve R4 · la maison Unterkunft (h96b 95cbba9b7a7, `haus.mjs`)
+Les six pièces s'ouvrent à 1440 et à 390, avec le même contenu.
+
+| Pièce | Base inventée (`state:unterkunft`) | Écran |
+|---|---|---|
+| 1 Bedarf klären | 6 personnes au plan sans lit | 6, noms justes |
+| 2 Bett zuweisen | 2 lits libres | 2, les bons lits (**D12**) |
+| 3 Bewohnt + 4 Aufenthalt bestätigen | 7 lits occupés | 6 lits + 1 lit, les bons ; mais la pièce 3 affiche « 9 » (**D11**) |
+| 5 Problem klären, 6 Auszug | 0 | leer |
 
 ## Réserve R4 · la maison Kraftstoff, pièce par pièce, comparée à la base inventée (h96 @ 57437778d44)
 | Pièce | Base (`state:fuelreq`) | Écran |
@@ -101,11 +176,14 @@ Réunion d'ESSAI, locale, jamais poussée : h96 @ f0f9ce72ec4 + hôte c2/direkt-
 - D5 · Bestätigt 337,5 Std. sur la carte : même cause que l'écart 3 de K9 (heures comptées seulement si toute l'équipe a confirmé), à vérifier après sa correction.
 - D6 · Vollbild à 390 : une fois, le premier appui est resté sans effet ; pas reproduit en 24 appuis et 4 passages.
 
-- **D7 · une phrase s'arrête sur « : » dans la carte du cas** (« TÜV abgelaufen am …: », « Übernahme nicht unterschrieben: », « Heute gültig: »), à chaque condition sans texte. Cause : `seite/teile/b4-meldung.js` ligne 5 écrit toujours `${q[0]}: ${q[1]}`, même si `q[1]` est vide ; même chose dans `title` → page (C2-PLAN-DESIGN).
-- **D8 · les pictogrammes au-dessus ne correspondent pas à la condition** : même ligne, `BEDIC[i]` prend l'image par la place dans la liste. Un TÜV passé montre une PERSONNE en rouge, et la voiture est grise ; le bouton « TÜV abgelaufen » mène à `bed.person_regel`, « Führerschein gültig » à `bed.material` (lu sur la page ouverte) → page (C2-PLAN-DESIGN).
+- (FERMÉ, h96d) **D7 · une phrase s'arrête sur « : » dans la carte du cas** (« TÜV abgelaufen am …: », « Übernahme nicht unterschrieben: », « Heute gültig: »), à chaque condition sans texte. Cause : `seite/teile/b4-meldung.js` ligne 5 écrit toujours `${q[0]}: ${q[1]}`, même si `q[1]` est vide ; même chose dans `title` → page (C2-PLAN-DESIGN).
+- (FERMÉ, h96d) **D8 · les pictogrammes au-dessus ne correspondent pas à la condition** : même ligne, `BEDIC[i]` prend l'image par la place dans la liste. Un TÜV passé montre une PERSONNE en rouge, et la voiture est grise ; le bouton « TÜV abgelaufen » mène à `bed.person_regel`, « Führerschein gültig » à `bed.material` (lu sur la page ouverte) → page (C2-PLAN-DESIGN).
 - D9 · « Dran: Materialwirtschaft » pour un cas du Fuhrpark est juste (le Fuhrpark est absent, Material le remplace), mais « (für Fuhrpark) » ne s'affiche pas alors que `seite/uebergabe.js` sait l'écrire. Pistes non vérifiées : `dran` envoyé avant que les cas soient lus, ou au cadre qui va être échangé → hôte (C2-VITESSE).
 
 - D10 · Kraftstoff, pièce 2 : « Hier liegt das freigegebene Geld bis zur Fahrt. 1 Fahrzeug », sans dire lequel ni pourquoi, alors qu'aucune demande n'y attend. Le compte « 1 » se lit comme de l'argent en attente → contenu des maisons (`bau`, C2-PLAN-BILD).
+
+- **D11 · Unterkunft, pièce 3 : « Wer heute Nacht untergebracht ist. 9 »**, alors que 6 lits y sont occupés (7 personnes dans la maison, et l'en-tête dit bien 7). Les 3 logements entiers sont comptés avec les lits. Même famille que D10 : un compte de pièce mélange deux sortes de choses → `bau` (C2-PLAN-BILD).
+- D12 · Unterkunft, pièce 2 : « Der Bedarf steht fest, das Bett fehlt » au-dessus de deux lits LIBRES. La phrase dit le contraire de ce qui est montré → `bau` (C2-PLAN-BILD).
 
 ## Défauts fermés
 - D1 · onglets de pièces couverts par l'ombre : corrigé par C2-PLAN-DESIGN, vérifié ici.

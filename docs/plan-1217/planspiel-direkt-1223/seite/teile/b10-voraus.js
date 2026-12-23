@@ -78,7 +78,7 @@ function stundeH(q, z, A) {
   const marke = z.art === 'genommen' ? `<em class="zprobe">Probe</em><span class="zvm">in der Probe übernommen</span>`
     : z.n ? `<em class="zprobe">Probe</em><span class="zvm">${z.art === 'rechnet' ? A.text + ': wird neu gerechnet' : z.art === 'ungelesen' ? A.text : A.text + ' neu gerechnet · im Ausgangsplan' + (z.vor ? ': ' + vorT(z.vor) : z.art === 'weg' ? ' dieselbe Zahl' : ' gleich')}</span>`
       : `<span class="zvm ger">nachgerechnet · ${z.art === 'weg' ? 'dieselbe Zahl wie' : 'wie'} in der Simulation</span>`;
-  return `<div class="wahl zvk zger${kl}" data-art="${z.art}" data-fall="${z.id}" data-o="${z.oi}"${w ? ` data-std="${hh}" data-ab="${ab}"` : ''}><div class="split"><b>${titel}</b>${zahl1}</div>${p2}<p class="zvq">${marke}</p><div class="zvkn"><button class="mini zvweg" data-do="vfall:${z.id}">Wege ansehen${z.mein ? '' : ' (Profil ' + PN.gf + ')'}${ico('next')}</button>${wo}${sch}</div></div>`;
+  return `<div class="wahl zvk zger${kl}" data-art="${z.art}" data-fall="${z.id}" data-o="${z.oi}"${w ? ` data-std="${hh}" data-ab="${ab}"` : ''}><div class="split"><b>${titel}</b>${zahl1}</div>${p2}<p class="zvq">${marke}</p><div class="zvkn"><button class="mini zvweg" data-do="vfall:${z.id}">Wege ansehen${z.mein ? '' : WER.da && FALLE(z.id) ? ' (dran: ' + FALLE(z.id).wer + ')' : ' (Profil ' + PN.gf + ')'}${ico('next')}</button>${wo}${sch}</div></div>`;
 }
 /* ---------- Reiter 2, neu (Audit vom 23.12.): Register der Vorhersagen nach Frist · Verlauf in der Kopie · Kosten: Schätzung gegen Ist ----------
    Gerechnet wird in kommt.js (zreihen, zfrist, kostenVergleich). Hier steht nur, was davon gezeigt wird.

@@ -1,7 +1,21 @@
 # C2-ROUGES-SUITE (ligne 4) : RÉUNION h96
 
-EN COURS · **`reprise/c2-h96-direkt-1223` @ 8c9ac8ed55188889e411521c540b403a95fd7519** = la tête de COORD2 (`reprise/c2-h96-tete-1223` @ 9b12a1519aa) et quatre petites choses, plus bas · build vert, aucun hôte réel dedans · rien posé par moi
-État 05:57 : contrôle court vert (1 633 tests de planspielFassung, diagnose, tests/ablaeufe-1216 et maisons, UTC). Preuve à deux navigateurs, juste avant les deux derniers commits (registres et diagnostic) : ouverture 18,3 s, rien « nicht gelesen », Zusage à la base en 1,1 s, dans l'autre navigateur en 13,0 s. La suite entière part sur ce sha, UTC puis Berlin.
+EN COURS · suite entière de **h96b @ 95cbba9b7a7** (en production d'après COORD2), UTC puis Berlin · corrections sur `reprise/c2-h96-direkt-1223` (part de cette tête, ne touche ni `public/` ni `seite/`)
+État 09:20 : h96b en UTC, parts 16 à 35 sur 40 jouées. **Aucun défaut de l'app.** 5 rouges d'épreuve, tous corrigés et rejoués verts sur `reprise/c2-h96-direkt-1223` @ bd0a6e15ea6 (contient la tête h96c @ c8df5beecde). Sur a1829afc77b (h96) avant : 15 parts, 37 690 verts, 4 rouges de poste. Reste : parts 36 à 40, 1 à 15, puis Berlin.
+
+| Rouge (UTC) | Cause | Rejoué seul |
+|---|---|---|
+| r355-css-kommentare-build ⑧ | poste : adresses factices absentes | vert avec elles, sur a1829afc77b |
+| garde-p015, « le cas réel » | poste : exige son lanceur `lanceur-sur.sh` | vert avec lui, 23/23, 0 tentative sortante |
+| register-spalten ⑦ | poste : trop lent sous la charge de la suite | vert sur h96b |
+| tagesbericht-ablauf-faul | poste : trop lent sous la charge de la suite | vert sur h96b |
+| referenzen20 | épreuve : une référence avait bougé d'une ligne | relevé refait, vert |
+| lauf4/liens ⑦ | épreuve : relevé des liens en retard sur le code | relevé refait (8 538 liens), vert 11/11 |
+| b6bis (state:wa) | épreuve : cinq fichiers nomment la clé pour savoir quand relire, un sixième depuis h96c ; aucun ne lit la valeur | classés, vert |
+| k436 (« gemeldet ») | épreuve : bauer/zeit.js nomme un champ de même nom, deux dates | nommé, vert |
+| k713 | code : une ligne de commentaire ajoutée dans leitstandPremium/modell.js, le dossier demande de compléter les lignes | réunie à la précédente, vert |
+| waechter-bank-parameter ① | poste : trop lent sous la charge de la suite | vert |
+| verw-c-sondes | poste : exige un build fait par `bauen-sondes.mjs`, qui n'est pas dans le dépôt | impossible ici |
 
 ## En plus de la tête de COORD2
 1. **Protection de K12, un trou fermé** : quand le serveur tombe pendant qu'un autre compte s'est connecté, `gibAusfall` (host/buehne.js) relit maintenant aussi le compte avant d'envoyer quoi que ce soit.

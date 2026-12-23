@@ -1,4 +1,126 @@
-EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ efdb0c9ff11 · **h95b en ligne (d34c380c434) : BON** · **h96, réunion d'essai 31d3d7ef1dd : direction et Einsatzleiter joués, rien ne bloque** ; à corriger : G1, G2 (direction), P1 à P3 (Einsatzleiter, avant de lui ouvrir la page)
+EN COURS · c4/direkt-abnahme3-1223 · **h96c (c8df5beecde) : rien contre la pose jusqu'ici** · **fausses cloches : 8b711216d6e (COORD2) comme base, plus la relance de K5** · mesure « avant » du Zwilling faite en images, temps en cours
+
+# Fausses cloches : deux corrections jugées (schreibt-in-der-panne.mjs, app montée, clés H96, base inventée)
+
+| Cas | 8b711216d6e (COORD2) | 1461f6e7c38 (K5) |
+|---|---|---|
+| app_config coupée | Direction, Projektmanager, Verwaltung, Mitarbeiter : 0 cloche, 0 document | Direction, Mitarbeiter : pareil |
+| pareil, sur cinq écrans de modules | Direction, Material : pareil | Material : pareil |
+| serveur muet 20 s, puis « Erneut versuchen » | Direction : 0 ; ensuite 11 appels, la carte n'est pas redemandée | Direction : 0 ; ensuite 106 appels, l'app travaille |
+| app_config revient après 25 s, sans recharger | Direction : 0 ; les automates restent muets | Direction : ils repartent ; 64 ordres du Zwilling |
+
+- Les 64 ordres ne sont pas un défaut : une ouverture normale de 7 minutes, sans panne, en crée aussi 64, à la 291e seconde (passage voulu toutes les 5 minutes).
+- À ajouter à COORD2 : redemander la carte après 15 à 30 s, et au clic. Lu dans le code, pas vu à l'écran : MaterialVerfolgung.jsx n'attend pas la carte.
+- Non fini : les autres profils sur 8b711216d6e.
+
+# Écrans du Zwilling, mesure « avant » (zwilling-mass.mjs, h96c, clés H96, base inventée)
+
+Place en px du premier bouton utile (dans une carte qui nomme une Baustelle, une personne, un véhicule ou un jour ; pour la Steuerung, aussi un bouton qui règle ou arrête). **Gras** = visible sans défiler. « – » = pas d'accès.
+
+| Mein Zwilling (Mitarbeiter : Heute) | 360 × 780 | 768 × 1024 | 1440 × 900 | hauteur à 360 |
+|---|---|---|---|---|
+| master | 2690 | 2125 | 2185 | 3533 |
+| chefin | 3637 | 2740 | 2650 | 7229 |
+| teamleiter | 2267 | 1830 | 1644 | 5721 |
+| einsatzleiter | 3877 | 2859 | 2866 | 7999 |
+| statistiker | 4513 | 3109 | 2760 | 5540 |
+| kraftstoff | 2763 | 2130 | 2136 | 3790 |
+| fuhrpark | 891 | **766** | **511** | 4475 |
+| verwaltung | 857 | **766** | **540** | 4535 |
+| lohn | 1937 | 1514 | 1543 | 3031 |
+| material | 941 | **766** | **540** | 7755 |
+| lnb | 5453 | 3825 | 3112 | 6547 |
+| projektmanager | 2319 | 1821 | 1626 | 6363 |
+| unterkunft | 881 | **789** | **534** | 7411 |
+| fahrgemeinschaft | 2146 | 1717 | 1554 | 3790 |
+| qm | 2603 | 2049 | 1985 | 3697 |
+| mitarbeiter | **345** | **343** | **185** | 4033 |
+
+| Écran | 360 × 780 | 768 × 1024 | 1440 × 900 | hauteur à 360 | appels au serveur |
+|---|---|---|---|---|---|
+| master · steuerung | aucun | aucun | aucun | 7195 | 34 |
+| chefin · steuerung | aucun | aucun | aucun | 7195 | 34 |
+| master · entscheidungen | 1001 | **640** | **472** | 1187 | 8 |
+| chefin · entscheidungen | 1041 | **656** | **472** | 1187 | 8 |
+| qm · entscheidungen | aucun | aucun | aucun | 780 | 6 |
+| master · ablaeufe | 2037 | 1533 | 1221 | 10667 | 35 |
+| chefin · ablaeufe | 2037 | 1533 | 1221 | 10667 | 35 |
+
+Images : compte4/captures/zwilling-1223/VOR-*.jpg. Temps (processeur ×4) : non fait, en cours.
+
+# h96c, c8df5beecde (23.12.2026, 08:55), direction, base inventée
+
+- 24 maisons à 1440 et 390 : 144 pièces, 108 choses, 0 erreur de page ; 21 manques d'explication connus (« Was beweist es? » et autres), pas de nouveau défaut.
+- Trois cas de manque (gruen.mjs) : 0 vert faux ; 22 maisons vertes quand tout est lu.
+- Huit Brücken (bruecken.mjs, manque simulé) : non lu, en partie, vide, caché : quatre phrases justes, sur les huit.
+- Stufen dans les 14 cas, lues dans les données de la page : chaque cas a UNE étape « jetzt ». TÜV : le rendez-vous ; Zusage : la relance ; Stelle unbesetzt : le remplaçant. **À revoir, petit** : « 2 Aufgaben sind überfällig » dit « jetzt : Aufgabe an eine Abteilung zuweisen », alors qu'elles sont déjà données. (C2, faelle)
+- « Bei wem » : TÜV et Fahrzeug sont chez Material, pas chez Fuhrpark ; c'est la Vertretung enregistrée dans la base du banc, pas un défaut.
+
+# Serveur muet 20 s à l'ouverture (server-stumm.mjs)
+
+h95, h96b et h96c : pareil, donc pas nouveau. 8 s : « Keine Verbindung zum Server » ; toujours là à 201 s, aucun appel ; « Erneut versuchen » : l'app est là en 1,4 à 1,9 s.
+**Mais après ce clic**, serveur revenu : 95cbba9b7a7 (en ligne) écrit les 9 documents et les 13 notifications ; 84bcfdff1c5 : 0 document, 13 notifications. Cause lue : app_config n'est relue que toutes les 5 minutes, même après un échec (backendFlag.js, ladeKonfig).
+
+# app_config illisible : l'app écrit toute seule (23.12.2026, 08:15)
+
+L'app entière, pas le Planspiel. Base inventée. `ohne-schalter.mjs`, `schreibt-in-der-panne.mjs` (deux mondes neufs, appels et toutes les tables avant et après), `checkliste-knopf.mjs`.
+
+Écrit **seulement** quand app_config tombe (comparé à six ouvertures saines ; état de state:notifv2 et de toutes les tables avant et après) :
+
+| Profil (95cbba9b7a7, en ligne) | Documents | Notifications neuves |
+|---|---|---|
+| Direction | 9 (3 LNW-FWD, 6 Checklisten) | 13 : aufgabe_eskaliert 10, lv_alarm 2, au_fehlt 1 |
+| Administrator | 9 | 13 : les mêmes |
+| Projektmanager | 0 | 21 : aufgabe_eskaliert 10, fz_tuev 5, material_bestand_niedrig 3, material_rueckgabe_faellig 1, lv_alarm 2 |
+| Verwaltung | 0 | 20 : aufgabe_eskaliert 10, fz_tuev 5, material_bestand_niedrig 3, material_rueckgabe_faellig 1, au_fehlt 1 |
+| QM | 0 | 19 : aufgabe_eskaliert 10, fz_tuev 5, material_bestand_niedrig 3, material_rueckgabe_faellig 1 |
+| Einsatzleiter | 0 | 16 : aufgabe_eskaliert 10, fz_tuev 5, au_fehlt 1 |
+| Fuhrpark | 0 | 14 : aufgabe_eskaliert 10, material_bestand_niedrig 3, material_rueckgabe_faellig 1 |
+| Mitarbeiter (écran d'accueil seulement) | 0 | 0 |
+
+Vont à un Mitarbeiter : au_fehlt et une des fz_tuev. Plusieurs appareils en même temps : pas joué.
+
+**Correction 84bcfdff1c5, direction** : 0 document, 0 au retour de la carte ; les 13 notifications restent (K5). Carte lente de 6 s : rien de plus qu'une ouverture saine. Serveur muet 20 s : voir plus haut.
+
+- Mémoire du navigateur vidée : pareil. Seul le premier GET échoue : rien ne s'écrit, dans les deux versions.
+- Bouton « Entwurf in das Baustellen-Postfach legen » : crée la Checkliste au nom de la personne, carte lue et en panne. « Vorbereitung anlegen » (LN) : pas joué.
+- Cause : `ln:auf_kommando` pour les documents ; pour les notifications, probablement les clés « le serveur s'en charge » (lu dans le code).
+- **Pas prouvé** : que ce soit arrivé en production. Rien n'y a été regardé.
+
+# Sources coupées une à une, 326f3049fcc : 190 sur 190
+
+| Résultat | Combien |
+|---|---|
+| Faux « Alles in Ordnung. » | 0 (le vert est jugé à part, tableau plus bas) |
+| Faux vide « Hier liegt gerade nichts. » | 4 : planspiel_signale_zahlen, zwilling_autonomie_lesen, zwilling_fakten_lesen, zwilling_katalog_lesen ; corrigés dans h96b |
+| Faux « nichts eingetragen » | 1 : client_fehler_uebersicht, Brücke · System (K3) |
+| La ville ne s'ouvre pas, et le dit | 36 clés, même secondaires (state:kundenkataloge) ; avec une ville gardée, elle reste sur l'ancienne (essayé avec deux clés) |
+| Le Planspiel n'est pas atteint | 2 tables : app_config, profiles |
+
+Trois autres rouges (n3_prognose_ist, role_permissions, unterkunft_kandidaten) étaient une suite de la coupure de app_config ; rejoués seuls : rien.
+
+# « Alles in Ordnung. » alors qu'une source n'est pas lue (23.12.2026, 06:50)
+
+App montée, tête 326f3049fcc, direction, base inventée. Essai : `scripts/planspiel-direkt-wege-1223/gruen.mjs`. Les manques sont **simulés** dans les données que reçoit la page ; toutes les choses sont mises sur « ok ».
+
+| Dans chaque maison | Page de h96 : maisons vertes | Avec les deux patchs |
+|---|---|---|
+| tout est lu | 22 sur 24 | 22 sur 24 |
+| une source non lue | 22, puis « Nicht gelesen: X. » derrière | 0 : « Was gelesen ist, ist in Ordnung. Nicht gelesen: X. » |
+| une valeur gardée d'avant | 22, sans rien dire en haut | 0 |
+| une source cachée au profil (P1) | 22 | 0 |
+
+- **Pas besoin de panne** pour le défaut des Baustellen : sans chantier bloqué, la page de h96 dit « Keine und 2 haben noch offene Punkte können diese Woche nicht wie geplant arbeiten. » ; une semaine vide : « Heute liegt hier nichts kann diese Woche nicht wie geplant arbeiten. » Corrigé dans le premier patch.
+- **Vraies coupures (503), une source à la fois** (`panne.mjs`) : 190 sources, essai en cours. Aucun faux « Alles in Ordnung. » jusqu'ici, mais le monde du banc a presque partout une chose ouverte : ce n'est pas une preuve d'absence. Vu en vrai : « Fenster der App » (69 → 0) et « Katalog der Signale » disaient « Hier liegt gerade nichts. » (P2) ; corrigé dans le deuxième patch, rejoué.
+- **Ouvert** : `client_fehler_uebersicht` en panne → « Brücke · System » dit « Für keine Schicht dieser Woche eingetragen. » au lieu de « nicht gelesen » (`form/haeuser.js`, bruecke).
+- Mon premier essai (« 87 sources, aucun faux vert ») était **nul** : il lisait la dernière ville gardée, pas le direct.
+
+# h96 sur tablette (23.12.2026, 06:50)
+
+326f3049fcc avec sa page, 820×1180 et 1180×820, Chromium complet : 24 maisons avec et sans plein écran, 0 erreur de page ; doigt, plein écran et Retour bons ; 23 Handgriffe sur 23 dans chaque sens. Pas essayé : une vraie tablette, un iPad.
+
+- **G1 levé** : « An den Tagesbericht erinnern » ouvre « Tagesbericht · Stand » (8ab3a813d1a, réuni par COORD4), rejoué à 390.
+- **Sans le droit `sonder.tagesbericht_stand`** : l'Einsatzleiter (porte ouverte dans ma copie seulement) ne voit pas ce geste dans la ville du banc. L'adresse tapée à la main le ramène sur « Mein Zwilling », sans explication. Le clic du geste sans le droit n'est pas joué. Pour plus tard, h96 étant réservée à la direction.
 
 # h96, tête 31d3d7ef1dd : l'Einsatzleiter en entier (23.12.2026, 05:40)
 

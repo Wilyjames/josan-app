@@ -28,11 +28,19 @@ const BETR = (() => {
   /* ----- Bausteine (gleiche Form wie die Zeilen in einstell.js) ----- */
   const balken = (t, v, max, farbe) => `<div class="balken hoch ebal" style="--p:${Math.max(v ? 2 : 0, Math.round(v / (max || 1) * 100))}%;--t:${C[farbe] || farbe}"><span>${t}</span><i></i><span>${n0(v)}</span></div>`;
   const neben = w => (w[5] === 1 || w[5] === 3 || w[5] === 4) && w[4] ? ` · Standard der App: ${esc(w[4])}` : '';
+  /* Die Folge der Entfernungsregel rechnet die Seite aus den Entfernungen des Rechenkerns: Der Leser der Betriebswerte kennt die Baustellen nicht, weil das Adressbuch der App leer ist. */
+  const kmT = v => v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  function folge(w) {
+    if (w[6] || w[0] !== 'uk.kandidatAbKm' || w[5] !== 3) return w[6] || '';
+    const l = ((ZUSATZ.kern || {}).km || []).map(q => q[2]), q = w[8]; if (!l.length || !q || q.app == null || q.std == null) return '';
+    const ab = g => l.filter(x => x >= g).length, n = ab(q.app), s = ab(q.std);
+    return `Die weiteste bekannte Fahrt ist ${kmT(Math.max(...l))} km (${l.length === 1 ? '1 bekannte Entfernung' : l.length + ' bekannte Entfernungen'}). Ab ${n0(q.app)} km wird über die Entfernung ${n ? n + ' Mal jemand' : 'niemand'} Kandidat. Mit dem Standard (${n0(q.std)} km) ${s === 1 ? 'wäre es 1 Fahrt' : `wären es ${s} Fahrten`}.`;
+  }
   function detail(w, i) {
     const q = w[8], versch = q && q.app != null && q.std != null && q.app !== q.std, h = G[w[1]][2];
     return `<div class="ezd"><dl class="edl"><dt>In der App</dt><dd><b>${esc(w[3])}</b>${w[7] ? ' · seit ' + w[7] : ''}</dd>`
       + `<dt>Standard der App</dt><dd>${w[5] === 5 ? 'Lohn stellst du im Lohnbereich ein, nicht hier.' : w[4] ? esc(w[4]) : 'Dafür hat die App keinen Standard.'}</dd>`
-      + (w[6] ? `<dt>Folge</dt><dd>${esc(w[6])}</dd>` : '')
+      + (folge(w) ? `<dt>Folge</dt><dd>${esc(folge(w))}</dd>` : '')
       + (versch ? `<dt>Die Probe rechnet mit</dt><dd><b style="color:${C[P.app ? 'gelb' : 'mint']}">${P.app ? 'dem Wert der App' : 'dem Standard der App'}</b></dd>` : '')
       + `</dl>${w[5] === 3 ? `<p class="kleinp">Einen eigenen Wert setzt die Geschäftsführung in der App, im Bereich ${esc(typeof HAUS !== 'undefined' && HAUS[h] ? HAUS[h].n : 'Unterkunft')}. Im Planspiel wird nichts gespeichert.</p>` : ''}`
       + (typeof HAUS !== 'undefined' && HAUS[h] ? `<button class="mini" data-do="haus:${h}">Zum Gebäude ${esc(HAUS[h].n)}${ico('next')}</button>` : '') + `</div>`;

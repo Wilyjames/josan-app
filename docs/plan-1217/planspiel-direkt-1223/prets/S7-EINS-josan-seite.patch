@@ -1,0 +1,29 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/josan.js b/docs/plan-1217/planspiel-direkt-1223/seite/josan.js
+index 8b319dc83df..27e4e4529e0 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/josan.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/josan.js
+@@ -34,8 +34,23 @@ const JOSAN = (() => {
+     if (parent === window) return sagt('Josan antwortet in der App. Diese Seite ist ohne die App geöffnet.');
+     clearTimeout(WART); const nr = ++NR; sagt('Josan wird geöffnet …');
+     WART = setTimeout(() => { if (nr === NR) sagt('Die App hat nicht geantwortet. Deine Frage wurde nicht gestellt.'); }, 3000);
+-    parent.postMessage({ art: 'josan-frage', nr, text: t }, location.origin);
++    parent.postMessage({ art: 'josan-frage', nr, text: t, ...offenerFall() }, location.origin);
+   }
++  /* Der offene Fall reist mit der Frage: Josans Antwort spricht dann auch über ihn. */
++  const offenerFall = () => (hatFall() && FALLE(S.fall) && (S.modus === 0 || S.modus === 2) ? { fall: { id: S.fall, titel: String(F().f.ti || '').slice(0, 200) } } : {});
++  /* Josan öffnet genau einen Fall, einen Ausfall in der Simulation oder ein Haus: { fall } | { ausfall: { wie, name } } | { haus, raum? }. Gleich quittiert, damit die App es nicht noch einmal schickt. */
++  let SUCHT = null;
++  function ziel(z) {
++    clearInterval(SUCHT); zuF();
++    if (z.fall) return act('fallId:' + z.fall);
++    if (z.haus) { if (!HAUS[z.haus]) return toast('Dieses Haus gibt es hier nicht.', null, 'w'); const r = z.raum ? HAUS[z.haus].r.findIndex(x => x[0] === z.raum) : -1; return oeffnen(z.haus, r < 0 ? null : r); }
++    if (!z.ausfall) return;
++    S.haus = ''; modus(2); S.sim = 4; S.art4 = 0; S.ph = 0; malen({ alles: true, oben: true });
++    const { wie, name } = z.ausfall, n = x => (x.art === 'fahrzeug' ? FZN(x.i) : NM(x.i)); let mal = 0;
++    const suche = () => { const h = R.halt(); if (!h && ++mal < 240) return; clearInterval(SUCHT); if (!h || S.modus !== 2 || S.sim !== 4) return; const i = h.gelesen ? h.p.findIndex(x => x.art === wie && n(x) === name) : -1; if (i < 0) return toast(h.gelesen ? name + ': Dieser Ausfall kostet diese Woche keine Schicht.' : h.grund, null, 'w'); S.schock = i; malen({ alles: true }); };
++    SUCHT = setInterval(suche, 250); suche();
++  }
++  addEventListener('ps-app', e => { const d = e.detail; if (!d || d.art !== 'josan-ziel' || !d.ziel) return; parent.postMessage({ art: 'josan-ziel-da' }, location.origin); if (window.FERTIG) ziel(d.ziel); else setTimeout(() => ziel(d.ziel), 400); });
+   addEventListener('message', e => { if (parent === window || e.source !== parent || e.origin !== location.origin || !e.data || e.data.art !== 'josan-antwort' || e.data.nr !== NR) return; clearTimeout(WART); if (e.data.ok) { sagt(''); zuF(); } else sagt('Josan ließ sich nicht öffnen. Deine Frage wurde nicht gestellt.'); });
+   BEW.push(() => {
+     /* „J“ gibt es nur auf dem großen Schirm: Auf dem Telefon steht Josan im Menü der Karte. */

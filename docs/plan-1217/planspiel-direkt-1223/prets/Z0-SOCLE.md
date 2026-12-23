@@ -1,0 +1,69 @@
+PRÊT · socle 6b · c4/zwilling-neu-socle-1223 @ e96d44d20c4 · contient h96d @ 3ad4ba9ac80 · clé éteinte
+Et un correctif à part, à poser APRÈS la branche de C2-PLAN-BILD (c2/direkt-oeffnen-1223) : `prets/Z0-eingang-worker.patch`.
+
+**Pas recalculé pour rien** (`kern/faelle.js`)
+- Tous les écrans ouverts partagent un seul calcul par compte et profil.
+- Un résultat entier de moins de 5 minutes, sans changement signalé : montré tel quel, aucun calcul. Écran caché, ou personne ne regarde : le changement est noté, rien n'est calculé.
+- Quitter l'écran et revenir : résultat complet en 0,2 à 0,3 s, aucun blocage de plus de 200 ms (vu dans l'app construite, trois profils).
+- Limite : pour un résultat gardé au serveur, un changement arrivé AVANT l'ouverture n'est pas signalé. Il peut donc rester jusqu'à 5 minutes, avec son heure affichée.
+- Un autre compte se connecte pendant le calcul : rien n'est montré ni rangé.
+
+**« Wird geladen … »** : `liste.laedt` donne ce qui est encore en route. À passer à la carte : `<ZnUngelesen nichtGelesen={l.nichtGelesen} laedt={l.laedt} />`. Sans `laedt`, rien ne change pour l'écran.
+
+**Blocages** (`eingang` et `faelle_a` en morceaux ; 360, processeur ×4, 3 essais ; la machine varie beaucoup d'un essai à l'autre)
+| | h96d, 1 essai | socle 6 | avec le Worker de C2 et mon correctif |
+|---|---|---|---|
+| recherche dans `eingang` | 499 à 666 ms | 346 à 654 ms | hors de l'écran |
+| plus long bloc de `faelle_a` | 487 à 490 ms | 210 à 234 ms | 270 à 330 ms d'ordinaire, une fois 657 |
+**PAS TENU : 200 ms.** Un appel du moteur dans `faelle_a` ne se coupe pas de l'extérieur : il faut le moteur entier dans le Worker (étape 2 de C2). D'autres blocs, 200 à 370 ms, viennent de l'ancienne page qui se redessine quand `appstand` dépose l'état.
+**PAS TENU : une lecture par écran.** Un premier calcul fait encore 54 à 89 demandes ; un retour dans les 5 minutes, aucun calcul.
+
+**Même résultat** : `faelle_a` et `eingang` de h96d contre les découpés, 20 cas, égaux au caractère (avant la dernière coupe de `faelle_a`) ; après elle, et avec le Worker : FAELLE et DRAN de deux profils dans l'app, égaux hors heures posées par le banc.
+**Tests** : kern et planspielFassung 979/979 en UTC. Suite complète : en cours sur ce sha.
+
+---
+
+PRÊT · socle 5 · c4/zwilling-neu-socle-1223 @ 5671be67b37 · retours de S5, Z1 et Z2 · clé éteinte
+
+**Changé** : les « Später » se lisent là où le Kompass les garde (par compte si `smart.auftragsbuch_server` est allumé) et la liste se refait quand ils arrivent ; dix événements du serveur ont leurs mots (« Schicht ohne Besetzung », panne, Sperrpause…), et une Schicht vide passe devant une signature à heure égale ; « Bis » et « pourquoi toi » sur deux lignes ; `onClick` écrit sur le bouton (garde audit-gesten vert).
+**Tests** : kern 53/53 en UTC et en Europe/Berlin. Pas refait depuis : la mesure et les images dans l'app construite.
+**Reste possible** : une même Schicht vide peut donner deux lignes, l'événement du serveur et le cas calculé ; la référence du serveur est brouillée et ne dit pas laquelle.
+
+---
+
+PRÊT · socle 4 · c4/zwilling-neu-socle-1223 @ 3efb0a2df91 · FAELLE et DRAN hors du Planspiel · clé éteinte
+
+**Pour un écran** : `const liste = useListe(profil, { personId, dazu })` (`kern/useListe.js`). `dazu` doit rester le même objet d'un rendu à l'autre. Nouveau dans la liste : `stand` (« Stand 08:52 »), `hinweis` (« Heute vertritt dich … »), `andere` (« Eilig bei anderen », direction seulement), `einheit` d'un groupe (« offene Punkte »), `meins`.
+**Pour Z5, deux fonctions attendues** (absentes : 404, l'écran attend simplement le calcul) :
+- `zwilling_neu_berechnet_lesen()` → `{ inhalt: { FAELLE, DRAN }, gelesen: timestamptz }` ou null ; seulement la ligne du compte connecté, sous ses droits d'aujourd'hui (comme planspiel_fassung_platz) ;
+- `zwilling_neu_berechnet_ablegen(p_gelesen timestamptz, p_inhalt jsonb)` ; au plus un envoi toutes les 5 minutes par écran ouvert. L'app ne montre rien de plus vieux que 24 heures.
+
+**Mesuré dans l'app montée** (banc PGlite, monde inventé, clés h96 de la prod, 360 × 780, processeur ×4, sans rien de gardé) : direction 8 à 9 s et environ 90 demandes, Einsatzleitung environ 6 s et 60 à 65, Fuhrpark 4,5 s et 54. La file de la Lage n'attend pas ce calcul.
+**PAS TENU : « aucun blocage de plus de 200 ms »**. 3 à 6 blocages par calcul, le plus long 691 ms ; 0 dans les 5 s d'avant. Les deux gros viennent du moteur, dans `eingang` (570 à 775 ms) et `faelle_a` (320 à 625 ms), que je n'ai pas changés. Remède proposé : ces deux calculs dans le Worker du Planspiel, ou le moteur par tranches.
+**PAS TENU : « une lecture par écran »** pour ce calcul d'arrière-plan.
+
+**Correction** : au premier envoi (e8165aba67e), cette fiche disait « vert » alors que le banc de useListe ne démarrait pas. Corrigé ici, prendre ce sha et pas l'autre.
+**Vu dans l'app construite** (3efb0a2df91, vrai `useListe` et vraies cartes montés dans un cadre d'essai, même banc) : liste visible en 0,03 à 0,12 s ; calcul fini après 8,9 s et 87 demandes (direction), 6,5 s et 60 (Einsatzleitung), 4,9 s et 54 (Fuhrpark) ; plus long blocage 665 ms ; rien ne déborde à 360. La direction voit « Eilig bei anderen ». Les 404 des deux fonctions de Z5 ne gênent pas l'écran.
+**Tests** : kern 50/50 en UTC et en Europe/Berlin, dont useListe dans Chromium ; planspielFassung 910/910 et style du dépôt 137/137, joués avant ce sha. Suite complète : en cours. Pas vu : un vrai écran Zwilling branché dessus, le direct entre deux appareils, le rangement de Z5, de vraies données.
+**Correction chez un voisin** : `direkt/teile/faelle_b.js`, une sorte illisible disait « T » ou « E » dans l'app construite. À reprendre par COORD2 : le défaut est dans le code de h96.
+
+---
+Lots d'avant :
+
+PRÊT · socle 3 · c4/zwilling-neu-socle-1223 @ ad7ab93f362 · « Später » (teile.SPAETER, vertagt), ziel.text, échéance courte · kern 34/34 en UTC et Europe/Berlin ; suite complète et app montée non jouées
+
+PRÊT · socle 1 et 2 · c4/zwilling-neu-socle-1223 @ 4c7e87b72e8 · base c8df5beecde · clé `zwilling:nach_planspiel_1223` éteinte, encore lue par aucun écran
+
+**Dedans** (`src/modules/zwillingNeu/kern/`) : `schalter.js`, `liste.js` (wasLiegtBei), `teile.js` (listeAusApp : la liste depuis ce que l'app tient déjà, aucune lecture de plus), `worte.js` (une phrase, une conséquence et un bouton par sujet), `listeMitarbeiter.js`, `stil.css`, `Karten.jsx`, `beispiel.js` (monde inventé).
+**Touché ailleurs** : `planspielFassung/direkt/teile/profil.js`, le comptage est sorti vers `direkt/profile/zaehlen.js`, même résultat voulu.
+
+**Tests joués** : le dossier kern 31/31 en UTC et en Europe/Berlin, dont 15 profils où la liste = la Lage (kompassFuerProfil) = le comptage du Planspiel sur la même file inventée ; profile, nichts-festes et ich du direct, verts en UTC ; contrôles de style du dépôt 137/137 sur le socle 1.
+**Pas joué** : la suite complète, le banc PGlite, l'app montée, les vraies données. Les captures montrent les pièces seules, sur le monde inventé, pas un écran de l'app.
+**Captures** : `compte4/captures/zwilling-1223/Z0-karten-*.png` (360 clair et sombre, 768, 1440 sombre) ; aucun débordement, aucun bouton sous 44.
+
+**À savoir**
+- L'ordre n'est pas celui du Planspiel mot pour mot : une Schicht d'un jour passé compte comme un retard et ne passe plus devant celle de ce soir.
+- `offen + lohn` = la Lage. L'écran doit dire que la paie est comptée à part.
+- Sans FAELLE et DRAN, la liste ne contient que la file de la Lage et nomme le reste dans `nichtGelesen`. « Niemand eingeteilt » n'existe que dans FAELLE : il manque tant que personne ne le fournit aux écrans hors du Planspiel. À régler avec Z5 et COORD2.
+- Le titre d'un cas du Planspiel et le groupe du même sujet peuvent porter deux nombres (Schichten à venir d'un côté, faits ouverts de l'autre). Pas encore réglé.
+- La direction ne voit pas les cas « Niemand eingeteilt » des autres profils dans sa liste.
