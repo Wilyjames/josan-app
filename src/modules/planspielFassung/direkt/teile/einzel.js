@@ -4,7 +4,7 @@
 import { innenViele, atemNeu } from '../innenViele.js'
 import { merkVon, quellenVon, tankZeuge, vorlesen } from '../hilfe/innenLauf.js'
 
-const KEYS = ['conf', 'conf2', 'durchfuehrung', 'ln', 'wa', 'wa_ohne', 'antraege', 'sonstige_antraege', 'msgs', 'fuhrpark', 'fuelreq', 'fahrgemeinschaft', 'unterkunft', 'unterkunft_zuordnungen', 'verwaltung', 'dokumente', 'datencenter', 'dateien_status', 'baustellenfotos', 'rechnungzuordnung']
+const KEYS = ['conf', 'conf2', 'durchfuehrung', 'ln', 'wa', 'wa_ohne', 'antraege', 'sonstige_antraege', 'msgs', 'fuhrpark', 'fuelreq', 'fahrgemeinschaft', 'unterkunft', 'unterkunft_zuordnungen', 'verwaltung', 'dokumente', 'datencenter', 'dateien_status', 'baustellenfotos', 'rechnungzuordnung', 'psaq', 'buero']
 
 /** Ceux de la semaine en cours d'abord ; l'ordre de départ sinon. */
 export function zuerst(liste, schichten, montag, feld) {
@@ -17,7 +17,7 @@ export const teil = {
   name: 'einzel', braucht: ['Q', 'IQ'], liefert: ['EINZEL', 'STAMM'],
   // relevé sur le banc, requête par requête : les clés du magasin (« state:… », la sonnette du serveur les nomme), puis les tables où elles vivent
   // uhr : une Schicht finie devient passée sans qu'aucune table ne change (C4-ABNAHME-3, M2)
-  tabellen: ['uhr', ...KEYS.map((k) => 'app_state#state:' + k), 'plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'wochen_bestaetigungen', 'wochenplan_versand',
+  tabellen: ['uhr', ...KEYS.map((k) => 'app_state#state:' + k), 'app_state#app:stammdaten', 'psa_quittungen', 'plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'wochen_bestaetigungen', 'wochenplan_versand',
     ...['bestaetigung', 'durchfuehrung', 'antraege', 'fahrgemeinschaft', 'unterkunft', 'rechnung', 'dateien', 'kraftstoff', 'fuhrpark'].map((k) => k + '_kv_eintraege'), 'ln_kv_nachweise', 'chat_kv_nachrichten',
     'fahrzeuge', 'ausgangsdokumente', 'notifications', 'tagesbericht_tage', 'tagesbericht_eintraege', 'tagesbericht_zuordnungen'],
   kopieSelbst: ['state:fuelreq'],   // les lecteurs de l'intérieur le disent eux-mêmes (tankZeuge)

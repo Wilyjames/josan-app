@@ -5,6 +5,7 @@ import path from "node:path";
 import { innenQuellenJe, INNEN_QUELLEN_SCHALTER } from "../innenQuellenJe.js";
 import { INNEN_MODELL_SCHALTER, innenModellAn } from "../../../../lib/planspielInnenModell1222.js";
 import { jeModellW2, jeModellW2Bauen, registerLesen, scheineLesen, autosAusWeeks, JE_MODELL_W2 } from "../innenModellW2Lesen1222.js";
+import { buchungLesen } from "../innenBuchung1223.js";
 import { FS_TYP_ID } from "../../../../lib/befaehigungen.js";
 import { modell as unterkunft } from "../../lesen/innen/modell1222/domaenen/unterkunft.js";
 import { modell as fahrgemeinschaft } from "../../lesen/innen/modell1222/domaenen/fahrgemeinschaft.js";
@@ -77,5 +78,12 @@ describe("planspiel:innen_modell_1222 — les lectures de Unterkunft, Fahrgemein
   it("aucune écriture, aucun rpc, aucune paie dans le fichier", () => {
     const code = fs.readFileSync(path.resolve(process.cwd(), "src/modules/planspiel1215/host/innenModellW2Lesen1222.js"), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
     expect(code).not.toMatch(/sSet|\.rpc\(|lohn|setInterval|repository/i);
+  });
+  it("la comptabilité des Tankbelege : sans le droit on ne demande pas ; un échec n'est pas une liste vide ; ni montant ni numéro", async () => {
+    let n = 0; const zeile = { beleg_id: "b1", status: "gesendet", gesendet_am: "2026-12-22T08:00:00Z", betrag_gesendet: 98765, lexoffice_voucher_id: "GEHEIM" }, holen = (r) => () => { n++; return Promise.resolve(r); };
+    expect(await buchungLesen({ profil: "x", recht: () => false, holen: holen({ data: [zeile] }) })).toEqual({ zu: true }); expect(n).toBe(0);
+    for (const recht of ["kraftstoff.bearbeiten", "lohn.select"]) { const r = await buchungLesen({ profil: "x", recht: (y) => y === recht, holen: holen({ data: [zeile] }) }); expect(r).toMatchObject({ ganz: true, zeilen: [{ beleg: "b1", status: "gesendet", versucht: true }] }); expect(JSON.stringify(r)).not.toMatch(/GEHEIM|98765/); }
+    expect(await buchungLesen({ recht: () => true, holen: holen({ data: null, error: { code: "x" } }) })).toBe(null);
+    expect((await buchungLesen({ recht: () => true, holen: holen({ data: Array(1000).fill(zeile) }) })).ganz).toBe(false);
   });
 });

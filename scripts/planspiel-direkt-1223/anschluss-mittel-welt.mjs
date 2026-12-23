@@ -1,0 +1,55 @@
+// Die erfundene Welt des Zählers anschluss-mittel.mjs : was die App füllt, und der Satz, an dem man es auf einer Karte erkennt. Kein echter Name, kein echter Betrag.
+const lies = async (db, key, leer) => { const r = (await db.query("select value from public.app_state where key=$1", [key])).rows[0]; const v = r && r.value; return typeof v === "string" ? JSON.parse(v) : v ?? leer; };
+const legen = async (db, key, wert) => { const t = (await db.query("select data_type t from information_schema.columns where table_schema='public' and table_name='app_state' and column_name='value'")).rows[0].t; await db.query(`insert into public.app_state(key,value) values($1,$2::${t}) on conflict (key) do update set value=excluded.value`, [key, JSON.stringify(wert)]); };
+const FUNKTION = { 100: "Sicherungsposten", 150: "Sakra", 300: "Schaltantragsteller", 325: "Bahnübergangsposten" };
+
+export async function weltMittel(db) {
+  const W = { personen: [], typen: [], psa: 0 }, sd = await lies(db, "app:stammdaten", {}), V = await lies(db, "state:verwaltung", {});
+  // Lot 1 : ein Vertrag für jede zweite Person, ein Urlaubskonto für jede dritte
+  sd.vertragsWochenstunden = {}; V.urlaubKonto = V.urlaubKonto || {};
+  sd.mitarbeiter.forEach((m, i) => { const p = { id: m.id, name: m.name, std: null, urlaub: null }; if (i % 2 === 0) { p.std = 31 + i / 2; sd.vertragsWochenstunden[m.id] = [{ ab: "2026-01-01", stunden: p.std }]; } if (i % 3 === 0) { p.urlaub = 21 + i; V.urlaubKonto[m.id] = { jahr: new Date().getFullYear(), anspruch: p.urlaub, genommen: 2, uebertrag: 0 }; } W.personen.push(p); });
+  W.typen = V.dokumentTypen.filter((t) => (t.voraussetzungFuerFunktionen || []).length).map((t) => ({ name: t.name, id: t.id, fuer: FUNKTION[t.voraussetzungFuerFunktionen[0].slice(0, 3)] || t.voraussetzungFuerFunktionen[0].slice(0, 3), n: V.maDokumente.filter((d) => d.typId === t.id && !d.deletedAt).length }));
+  W.dokumente = V.maDokumente.filter((d) => !d.deletedAt && W.typen.some((t) => t.id === d.typId)).map((d) => ({ typ: W.typen.find((t) => t.id === d.typId), wer: (sd.mitarbeiter.find((m) => m.id === d.mitarbeiterId) || {}).name })).filter((d) => d.wer);
+  // PSA : die ersten Plätze der laufenden Woche
+  const mo = new Date(); mo.setDate(mo.getDate() - ((mo.getDay() + 6) % 7)); const deTag = `${String(mo.getDate()).padStart(2, "0")}.${String(mo.getMonth() + 1).padStart(2, "0")}`;
+  const zeile = (await db.query("select key,value from public.app_state where key like 'plan:week:' || $1 || '-%'", [deTag])).rows[0], psaq = {}; W.psa = [];
+  if (zeile) { const w = typeof zeile.value === "string" ? JSON.parse(zeile.value) : zeile.value, tag = zeile.key.slice("plan:week:".length); (w.blocks || []).forEach((b, bi) => (b.p || []).forEach((r, pi) => (r || []).forEach((p, d) => { if (p && p[1] && W.psa.length < 12) { psaq[`${tag}_${bi}_${d}_${pi}`] = { ts: new Date().toISOString(), name: p[1] }; W.psa.push(p[1]); } }))); /* gepackt : lib/woche.js#packWeek */ }
+  // Lot 2 : Übergaben, Policen, Tankbelege und ihr Weg in die Buchhaltung
+  const vor = (n) => new Date(Date.now() - n * 86400000), iso = (n) => vor(n).toISOString(), tag = (n) => iso(n).slice(0, 10), de = (n) => tag(n).split("-").reverse().join(".");
+  const F = await lies(db, "state:fuhrpark", {}), K = await lies(db, "state:fuelreq", {}); W.wagen = []; W.tanken = [];
+  F.protokolle = []; F.versicherungen = [];
+  F.fahrzeuge.filter((f) => f.status !== "stillgelegt").forEach((f, i) => {
+    const x = { kz: f.kennzeichen, km: 41200 + i * 1311, mangel: i % 2 ? null : `Delle Nummer ${i} an der Tür`, schluessel: i % 3 ? 2 : null, nr: `PROBE-${700 + i}`, beitrag: 111 + i, tag: de(20 + i) };
+    F.protokolle.push({ id: `am-p${i}`, fahrzeugId: f.id, kennzeichen: f.kennzeichen, maId: f.mitarbeiterId, maName: "Probe", art: "uebernahme", km: x.km, tank: "3/4", zustand: "sauber", maengel: x.mangel, ts: `${tag(20 + i)}T10:00:00.000Z`, formular: { schluesselAnzahl: x.schluessel, zustand: { karosserie: "ok", reifen: "ok" } } });
+    F.versicherungen.push({ id: `am-v${i}`, fahrzeugId: f.id, versicherungsnummer: x.nr, von: "2026-01-01", bis: "2027-12-31", beitrag: x.beitrag, status: "aktiv" }); W.wagen.push(x);
+  });
+  const LEX = ["gesendet", "wartet_freigabe", "fehler", "aufgegeben"], WORT = { gesendet: "an die Buchhaltung übergeben", wartet_freigabe: "wartet auf die Freigabe", fehler: "Fehler bei der Übergabe", aufgegeben: "gescheitert" };
+  for (let i = 0; i < 12; i++) {   // die Hälfte diese Woche, die Hälfte vor Wochen abgeschlossen
+    const m = sd.mitarbeiter[i], n = i < 6 ? 1 : 30 + i, x = { wer: m.name, tankstelle: `Probetank ${i}x`, tag: de(n), km: 7 + i, grund: `Werkzeug ${i}x holen`, menge: 30 + i, lex: LEX[i % 4], wort: WORT[LEX[i % 4]] };
+    K.anfragen.push({ id: `am-a${i}`, maId: m.id, name: m.name, fahrzeugId: F.fahrzeuge[0].id, schichtInfo: { datum: tag(n), baustelle: "" }, umwege: [{ adresse: "GEHEIM Weg 1", grund: x.grund, km: x.km }], kmBerechnet: 50, betragFreigegeben: 5, status: "abgeschlossen", createdAt: iso(n + 1), updatedAt: iso(n) });
+    K.transaktionen.push({ id: `am-t${i}`, anfrageId: `am-a${i}`, betrag: 5, gesendetAm: iso(n) });
+    K.belege.push({ id: `am-b${i}`, transaktionId: `am-t${i}`, belegBetrag: 5, status: "geprueft", geprueftAm: iso(n), createdAt: iso(n), tankstelle: x.tankstelle, kmStand: 50000 + i, ocrTickets: [{ station: x.tankstelle, datum: tag(n), kraftstoff: "Diesel", menge: x.menge, unsicher: [] }] }); W.tanken.push(x);
+    await db.query("insert into public.kraftstoff_lexoffice_belege(beleg_id,voucher_nummer,status,beleg_datum,gesendet_am) values($1,$2,$3,$4,$5) on conflict do nothing", [`am-b${i}`, `TB-${String(i).padStart(10, "0")}`, x.lex, tag(n), x.lex === "gesendet" ? iso(n) : null]);
+  }
+  await legen(db, "state:fuhrpark", F); await legen(db, "state:fuelreq", K);
+  await legen(db, "state:psaq", psaq); await legen(db, "app:stammdaten", sd); await legen(db, "state:verwaltung", V);
+  return W;
+}
+const h = (x) => String(Math.round(x * 10) / 10).replace(".", ",");
+export const FELDER = [
+  { lot: 1, name: "Vertragsstunden der Person", soll: (W) => W.personen.filter((p) => p.std).map((p) => [p.name, new RegExp(`von ${h(p.std)} Vertragsstunden`)]) },
+  { lot: 1, name: "für welche Funktion ein Nachweis verlangt ist", soll: (W) => W.dokumente.map((d) => [d.wer, new RegExp(`Verlangt für [^.]*${d.typ.fuer}`)]) },
+  { lot: 1, name: "wie viele Schichten er betrifft", soll: (W) => W.dokumente.map((d) => [`${d.typ.name} – ${d.wer}`, /betrifft \d+ Schicht|diese Woche keine Schicht damit/]) },
+  { lot: 1, name: "Urlaub: Anspruch und Rest", soll: (W) => W.personen.filter((p) => p.urlaub).map((p) => [p.name, new RegExp(`noch ${p.urlaub - 2} von ${p.urlaub} Tagen`)]) },
+  { lot: 1, name: "PSA vor der Schicht bestätigt", soll: (W) => [...new Set(W.psa)].map((n) => [n, /PSA vor der Schicht: bei [1-9]/]) },
+  { lot: 2, name: "Kilometer bei der Übergabe", soll: (W) => W.wagen.map((x) => [x.kz, `${String(x.km).replace(/(\d{3})$/, ".$1")} km bei der Übergabe am ${x.tag}`]) },
+  { lot: 2, name: "Mangel bei der Übergabe", soll: (W) => W.wagen.filter((x) => x.mangel).map((x) => [x.kz, `Mangel notiert am ${x.tag}: ${x.mangel}`]) },
+  { lot: 2, name: "Zustand des Fahrzeugs", soll: (W) => W.wagen.map((x) => [x.kz, /Zustand in Ordnung/]) },
+  { lot: 2, name: "Zahl der Schlüssel", soll: (W) => W.wagen.filter((x) => x.schluessel).map((x) => [x.kz, `Übergeben mit ${x.schluessel} Schlüsseln`]) },
+  { lot: 2, name: "Versicherung: Ende und Vertrag", soll: (W) => W.wagen.map((x) => [x.kz, `Versichert bis 31.12.2027, Vertrag ${x.nr}`]) },
+  { lot: 2, name: "Versicherung: Beitrag", soll: (W) => W.wagen.map((x) => [x.kz, `Beitrag der Versicherung: ${x.beitrag},00`]) },
+  { lot: 2, name: "Tankstelle", soll: (W) => W.tanken.map((x) => [x.wer, `Getankt bei ${x.tankstelle} am ${x.tag}`]) },
+  { lot: 2, name: "Umweg und sein Grund", soll: (W) => W.tanken.map((x) => [x.wer, `${x.km} km Umweg, Grund: ${x.grund}`]) },
+  { lot: 2, name: "Artikel und Menge vom Beleg", soll: (W) => W.tanken.map((x) => [x.wer, `Auf dem Beleg: Diesel, ${x.menge} Liter`]) },
+  { lot: 2, name: "Übergabe an die Buchhaltung", soll: (W) => W.tanken.map((x) => [x.wer, new RegExp(`${x.tankstelle}.*${x.wort}`)]) },
+];
