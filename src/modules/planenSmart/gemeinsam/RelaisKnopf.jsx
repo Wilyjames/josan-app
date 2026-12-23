@@ -30,7 +30,7 @@ export default function RelaisKnopf({ an, relais = null, frage, fakten = [] }) {
       {!offen && !(stand && stand.ok) ? <button type="button" className="pa2-btn" onClick={() => { setStand(null); setOffen(true); }}>{tt("Schick das an")} {tt(profilWort(an))}</button> : null}
       {offen ? (<>
         <p className="psg-satz">{frage}</p>{fakten.length ? <ul className="psg-liste">{fakten.map((f) => <li key={f}>{f}</li>)}</ul> : null}
-        <div className="psg-akt"><button type="button" className="pa2-btn pa2-btn-stark" data-anker="josan.relais-senden" disabled={laeuft} onClick={senden}>{laeuft ? tt("Wird gesendet …") : tt("Jetzt senden")}</button><button type="button" className="pa2-btn" disabled={laeuft} onClick={() => setOffen(false)}>{tt("Abbrechen")}</button></div>
+        <div className="psg-akt"><button type="button" className="pa2-btn pa2-btn-stark" data-anker="josan.relais-senden" disabled={laeuft} onClick={senden}>{laeuft ? tt("Wird gesendet …") : tt("Senden")}</button><button type="button" className="pa2-btn" disabled={laeuft} onClick={() => setOffen(false)}>{tt("Abbrechen")}</button></div>
       </>) : null}
       {stand ? <p role="status" className={"psg-satz" + (stand.ok ? "" : " psg-offen")}>{stand.ok ? `${tt("Gesendet an")}: ${tt(profilWort(an))}` : tt(stand.text)}</p> : null}
     </div>
