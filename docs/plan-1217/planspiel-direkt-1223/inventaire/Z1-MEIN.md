@@ -2,13 +2,13 @@
 
 | Écran | Code | Qui | Aujourd'hui | État |
 |---|---|---|---|---|
-| Page « Mein digitaler Zwilling » | `tagesbericht/components/MeinZwilling.jsx` | bureau | quatre rendus possibles selon les clés : Fokus, D1, Premium, premier rendu | MANQUE : les trois parties |
-| Autour de la page | `tagesbericht/index.js:19` | bureau | quatre enveloppes : Planspiel, liste commune, « Heute zuerst », bloc V2 | à remplacer sous la clé, sans rien supprimer |
-| Les étapes de la personne | `premium/MeinZwillingD1.jsx` | bureau | quatre chiffres, puis étapes, ordres, signaux, suppléance | à passer au deuxième niveau |
-| Ordres du Zwilling | `zwillingRegler/vernetzung/ZwillingAuftraege.jsx` | bureau | une ligne par ordre, 200 au plus, le compte dit 200 quand il y en a plus | MANQUE : groupes (calcul écrit, écran non) |
-| Fait par le Zwilling, « Rückgängig » | même fichier | bureau | mêlé aux ordres ouverts, sans limite de jour | MANQUE : la partie du jour, par personne |
-| Carte dans Heute | `maHeute/components/MeinZwillingPlatz.jsx` | Mitarbeiter | dit que le bureau gère les fonctions ; retirée si `ma:zwilling_einfach_1213` est allumée | MANQUE |
-| Page du Mitarbeiter | `zwillingMa/ZwillingMaAnsicht.jsx`, `beiDir1222.js` | Mitarbeiter | une prochaine action, puis la liste ; ni conséquence, ni « pourquoi toi » | EN PARTIE |
+| Page « Mein digitaler Zwilling » | `tagesbericht/components/MeinZwilling.jsx` | bureau | quatre rendus possibles selon les clés : Fokus, D1, Premium, premier rendu | ÉCRIT, clé éteinte : les trois parties (`z1-lot6-chefin-360.jpg`) |
+| Autour de la page | `tagesbericht/index.js:19` | bureau | quatre enveloppes : Planspiel, liste commune, « Heute zuerst », bloc V2 | ÉCRIT, clé éteinte : remplacées, encore là sous « Alle Funktionen und Abläufe » |
+| Les étapes de la personne | `premium/MeinZwillingD1.jsx` | bureau | quatre chiffres, puis étapes, ordres, signaux, suppléance | ÉCRIT, clé éteinte : au deuxième niveau |
+| Ordres du Zwilling | `zwillingRegler/vernetzung/ZwillingAuftraege.jsx` | bureau | une ligne par ordre, 200 au plus, le compte dit 200 quand il y en a plus | ÉCRIT, clé éteinte : groupes, un geste (`z1-lot6-gruppe-frage-360.jpg`) |
+| Fait par le Zwilling, « Rückgängig » | même fichier | bureau | mêlé aux ordres ouverts, sans limite de jour | ÉCRIT, clé éteinte : la partie du jour, par profil |
+| Carte dans Heute | `maHeute/components/MeinZwillingPlatz.jsx` | Mitarbeiter | dit que le bureau gère les fonctions ; retirée si `ma:zwilling_einfach_1213` est allumée (c'est le cas en production) | sans objet : la carte de Heute la remplace |
+| Page du Mitarbeiter | `zwillingMa/ZwillingMaAnsicht.jsx`, `beiDir1222.js` | Mitarbeiter | une prochaine action, puis la liste ; ni conséquence, ni « pourquoi toi » | ÉCRIT, clé éteinte (`z1-lot6-mitarbeiter-360.jpg`) |
 
 **À ne pas casser :** ouvrir la page lance aujourd'hui les ordres arrivés à échéance (`ZwillingAuftraege.jsx`, à l'ouverture). `laufTakt1221.js` fait le même passage toutes les 5 minutes au plus, seulement si `planspiel:ablaeufe_takt_1221` est allumée. Si le nouvel écran ne monte plus la carte et que cette clé est éteinte, ces ordres ne partent plus.
 

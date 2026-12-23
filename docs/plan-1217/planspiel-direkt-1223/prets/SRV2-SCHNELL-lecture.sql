@@ -16,11 +16,17 @@ select (select pg_column_size(value) from public.app_config where key = 'read_fr
        (select count(*) from public.netz_motor_aktionen) actions, (select count(*) from public.netz_motor_vorgaenge) vorgaenge, (select count(*) from public.tagesbericht_netz_vorschlaege) vorschlaege;
 select schluessel, count(*) lignes, pg_size_pretty(sum(pg_column_size(daten))) taille from public.kv_zeilen group by 1 order by sum(pg_column_size(daten)) desc nulls last limit 12;
 
+-- S2b · les portes, et la taille de ce que lisent les fonctions du Netz (des nombres, aucun nom)
+select tuer, scharf from public.app_state_c15_schalter order by 1;
+select (select count(*) from public.tagesbericht_ablaeufe where archiviert_am is null) ablaeufe, (select count(*) from public.netz_schutz_klassen) klassen,
+       (select count(distinct (ablauf_id, nr, quelle)) from public.tagesbericht_netz_vorschlaege where erstellt_am > now() - interval '28 days') sujets_vorschlaege,
+       (select count(distinct (ablauf_id, nr, signal)) from public.netz_motor_vorgaenge) sujets_vorgaenge, (select count(distinct (ablauf_id, nr, signal)) from public.netz_motor_aktionen) sujets_aktionen;
+
 -- S3 · le temps passé DANS la base (à comparer aux 212 / 905 ms vus par l'API : la différence est de l'attente, pas du calcul)
 select calls, round(mean_exec_time::numeric, 1) ms, round(stddev_exec_time::numeric, 1) ecart, round(max_exec_time::numeric) pire, shared_blks_hit / greatest(calls, 1) blocs,
        shared_blks_read / greatest(calls, 1) blocs_disque, left(regexp_replace(query, '\s+', ' ', 'g'), 110) q
   from extensions.pg_stat_statements
- where query ~* '(plan_wochen_lesen|zwilling_fakten_lesen|zwilling_fakten_melden|kv_zeilen_lesen|kv_tabellen_lesen|netz_zwilling_verlauf|netz_eskalation_lesen|planspiel_lese_sicht)'
+ where query ~* '(plan_wochen_lesen|zwilling_fakten_lesen|zwilling_fakten_melden|kv_zeilen_lesen|kv_tabellen_lesen|netz_zwilling_verlauf|netz_eskalation_lesen|planspiel_lese_sicht|netz_automatik_heute|netz_dossier_profil_lesen|zwilling_autonomie_lesen|ereignisse_plan)'
  order by total_exec_time desc limit 25;
 
 -- S4 · le bassin et les réglages
