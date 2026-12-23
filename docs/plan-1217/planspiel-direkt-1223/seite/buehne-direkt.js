@@ -19,6 +19,8 @@
     if (!neu || neu.el !== el) return; const r = neu; neu = null; weg(r); console.error('Planspiel, direkte Daten: ' + grund); if (offen === r.p) offen = null; zwang = 0;
     if (jetzt) { jetzt.api.gescheitert(r.meta.gelesen); melde(); } else sag('Die Daten konnten nicht angezeigt werden. Bitte lade das Planspiel noch einmal.'); anApp({ art: 'fehler', gelesen: r.meta.gelesen, grund: String(grund).slice(0, 200) });
   }
+  /* Das Alter für den Autopiloten nennt die App selbst (die älteste Lesung der ganzen Kette). Nur wenn sie dazu schweigt, gilt die Uhrzeit dieser Lesung: nie vorschnell jünger. */
+  let schweigt = 0; const ersatz = r => { if (auto) return; if (schweigt === 2) return r.api.alterSetzen(); if (!schweigt) { schweigt = 1; setTimeout(() => { schweigt = 2; if (!auto && jetzt) jetzt.api.alterSetzen(); }, 5000); } };
   function tausche() {
     const a = jetzt, n = neu; let sicht = null, war = null;
     if (a) { try { sicht = a.api.sicht(); war = a.api.abdruck(); } catch (e) { console.error('Planspiel: Ansicht nicht übernommen', e); } }
@@ -27,7 +29,7 @@
     n.el.className = ''; n.el.removeAttribute('aria-hidden'); n.el.removeAttribute('tabindex'); if (offen === n.p) offen = null; zuletzt = Date.now(); zwang = 0; sag('');
     if (fokus || !a) n.el.contentWindow.focus(); if (fokus && sicht) n.api.fokus(sicht.fokus);
     if (a) { a.el.className = 'geht'; setTimeout(() => weg(a), SAUM); }
-    if (dran) n.api.nachricht({ ...dran, h: [], dran: { ...dran.dran, h: [] } }); if (auto) n.api.nachricht(auto);
+    if (dran) n.api.nachricht({ ...dran, h: [], dran: { ...dran.dran, h: [] } }); if (auto) n.api.nachricht(auto); else ersatz(n);
     melde(); anApp({ art: 'gezeigt', gelesen: n.meta.gelesen, ms: Math.round(performance.now() - n.ab) }); schau();
   }
   /* Eine Runde: Was ist zu tun? */
@@ -51,7 +53,7 @@
     const vor = offen || jetzt && jetzt.p; if (vor && K.ms(m.gelesen) < K.ms(vor.meta.gelesen)) return;       // eine ältere Lesung überholt nie eine neuere
     const b = { ...(bl || {}), ...m.b }; if (!K.BLOECKE.every(k => b[k])) { if (!jetzt) sag('Es fehlt noch ein Teil der Daten …'); return; }
     bl = b; meta.verbunden = true; meta.laeuft = false; const p = { nr: ++nr, b, meta: { gelesen: m.gelesen, quelle: m.quelle, ng: m.ng } };
-    if (jetzt && K.gleich(jetzt.p.b, b)) { offen = null; jetzt.p.b = b; jetzt.p.meta = p.meta; jetzt.meta = p.meta; melde(); if (auto) jetzt.api.nachricht(auto); anApp({ art: 'gezeigt', gelesen: m.gelesen, ms: 0 }); return schau(); }
+    if (jetzt && K.gleich(jetzt.p.b, b)) { offen = null; jetzt.p.b = b; jetzt.p.meta = p.meta; jetzt.meta = p.meta; melde(); if (auto) jetzt.api.nachricht(auto); else ersatz(jetzt); anApp({ art: 'gezeigt', gelesen: m.gelesen, ms: 0 }); return schau(); }
     offen = p; melde(); schau();
   });
   const von = w => [neu, jetzt].find(r => r && r.el.contentWindow === w);

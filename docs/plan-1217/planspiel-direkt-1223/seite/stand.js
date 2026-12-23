@@ -41,19 +41,21 @@ const PROT = {
 const R = (() => {
   const cache = new Map(), wartet = new Map(), fort = new Map(), hoerer = []; let VOR = (typeof ZUSATZ !== 'undefined' && ZUSATZ.vorab) || {}, stand = 0;
   const DAT = { kern: ZUSATZ.kern, ma: MA.map(m => m.n), bs: BS.map(b => b.n) }; let W = null, raf = 0;
-  RECHNER.los(DAT);
+  /* Die Welt des Rechenkerns ist nicht gelesen (ungelesen.js): Jede Frage bekommt diese Antwort, es wird nichts gerechnet und nichts geraten. */
+  const OHNEW = { gelesen: false, grund: 'Der Wochenplan für den Rechenkern ist nicht gelesen.', opt: [], schichten: [], ng: ['Wochenplan'] }, ohne = () => !!(DAT.kern && DAT.kern.ohne);
+  if (!ohne()) RECHNER.los(DAT);
   const zeige = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; hoerer.forEach(f => f()); }); };
   const da = d => { if (d.bereit || d.vorabFertig || (d.s != null && d.s !== stand)) return; if (d.vor && !wartet.has(d.k)) { cache.set(d.k, d.r); return; } if (d.fort) { fort.set(d.k, d.fort); return zeige(); } if (!wartet.has(d.k)) return; wartet.delete(d.k); fort.delete(d.k); if (!d.weg) cache.set(d.k, d.r); zeige(); };
   const vornRechnen = k => { const s = stand; setTimeout(() => { const q = s === stand ? wartet.get(k) : null; if (q) da({ k, s, r: (() => { try { return RECHNER.frage(q.f, q.an, (a, b) => fort.set(k, [a, b])); } catch (x) { return { gelesen: false, grund: 'Die Rechnung ist abgebrochen: ' + String((x && x.message) || x).slice(0, 160) }; } })() }); }, 30); };
   const schicke = k => { const q = wartet.get(k); if (W) W.postMessage({ k, f: q.f, an: q.an, nr: AN.nr, halten: q.halten, s: stand }); else vornRechnen(k); };
-  try { W = new Worker(URL.createObjectURL(new Blob([document.getElementById('kq').textContent], { type: 'text/javascript' }))); W.onmessage = e => da(e.data); W.onerror = e => { if (e && e.preventDefault) e.preventDefault(); W = null; [...wartet.keys()].forEach(vornRechnen); }; W.postMessage({ los: DAT, s: stand, vorab: !Object.keys(VOR).some(k => k !== '#') }); } catch (x) { W = null; }
+  try { W = new Worker(URL.createObjectURL(new Blob([document.getElementById('kq').textContent], { type: 'text/javascript' }))); W.onmessage = e => da(e.data); W.onerror = e => { if (e && e.preventDefault) e.preventDefault(); W = null; [...wartet.keys()].forEach(vornRechnen); }; if (!ohne()) W.postMessage({ los: DAT, s: stand, vorab: !Object.keys(VOR).some(k => k !== '#') }); } catch (x) { W = null; }
   /* Neue Daten aus der App. Gibt zurück, ob neu gerechnet wird: Ging nur die Uhr weiter, bleibt alles Gerechnete stehen (false). Offene Fragen werden mit den neuen Daten noch einmal gestellt.
      Annahmen und übernommene Wege rührt das nicht an: Wer das ruft, fragt vorher, ob gerade eine Probe läuft. */
   function neu(kern, ma, bs) {
-    if (RECHNER.gleicheLage(DAT.kern, kern) && String(ma) === String(DAT.ma) && String(bs) === String(DAT.bs)) return false;
-    DAT.kern = kern; DAT.ma = ma; DAT.bs = bs; stand++; VOR = {}; cache.clear(); fort.clear(); RECHNER.los(DAT); if (W) W.postMessage({ los: DAT, s: stand, vorab: true }); for (const k of wartet.keys()) schicke(k); zeige(); return true;
+    kern = kern || { ohne: 1 }; if (ohne() ? kern.ohne : !kern.ohne && RECHNER.gleicheLage(DAT.kern, kern) && String(ma) === String(DAT.ma) && String(bs) === String(DAT.bs)) return false;
+    DAT.kern = kern; DAT.ma = ma; DAT.bs = bs; stand++; VOR = {}; cache.clear(); fort.clear(); if (ohne()) { wartet.clear(); zeige(); return true; } RECHNER.los(DAT); if (W) W.postMessage({ los: DAT, s: stand, vorab: true }); for (const k of wartet.keys()) schicke(k); zeige(); return true;
   }
-  function hole(f, an, halten) { an = an || AN.s(); const k = RECHNER.schluessel(f, an); if (cache.has(k)) return cache.get(k); if (k in VOR) { cache.set(k, VOR[k]); return VOR[k]; } if (!wartet.has(k)) { wartet.set(k, { f, an, halten: halten ? 1 : 0 }); schicke(k); } return null; }
+  function hole(f, an, halten) { if (ohne()) return OHNEW; an = an || AN.s(); const k = RECHNER.schluessel(f, an); if (cache.has(k)) return cache.get(k); if (k in VOR) { cache.set(k, VOR[k]); return VOR[k]; } if (!wartet.has(k)) { wartet.set(k, { f, an, halten: halten ? 1 : 0 }); schicke(k); } return null; }
   return {
     hole, neu, hoerer, AN0: RECHNER.AN0,
     fall: id => hole({ art: 'fall', id }), woche: () => hole({ art: 'woche' }), einzeln: () => hole({ art: 'einzeln' }), gegen: id => hole({ art: 'gegen', id }), ziel: zid => hole({ art: 'ziel', zid: zid || 'woche' }), halt: () => hole({ art: 'halt' }), punkt: (wie, i) => hole({ art: 'punkt', wie, i }),
