@@ -369,11 +369,6 @@ export const A3_APP = Object.freeze([
 ]);
 // A6-LEITUNG (23.12, c4/app-a6-leitung-1223) : corrections SANS clé de Trend, Monat & Statistik, Kosten & Erlöse et Wochenbilanz, prouvées par a6-leitung-1223/.
 // Même règle que A1 : absente, rien ; deux fois, elle lève.
-// RECHTE-1223 (23.12, clé planspiel:rechte_1223, AUS : les mêmes menus) : la vue « Wer darf was? », sa porte sous « Stammdaten », le menu qui la porte.
-export const RECHTE_APP = Object.freeze([
-  Object.freeze(["import{useProjektierungSchalter}from\"../modules/projektierung/schalter.js\";const PlanspielFreigabe=faul(()=>import(\"../modules/planspielFassung/freigabe/PlanspielFreigabe.jsx\"));import FreigabeTuer from \"../modules/planspielFassung/freigabe/FreigabeTuer.jsx\";import{menueMitFreigabe as projektierungMenue,navMitFreigabe as projektierungNav}from\"../modules/planspielFassung/freigabe/schalter.js\";", "import{useProjektierungSchalter,projektierungMenue,projektierungNav}from\"../modules/projektierung/schalter.js\";"]),
-  Object.freeze(["{view===\"planspiel_freigabe\"&&<PlanspielFreigabe tt={tt}/>}{view===\"stamm\"&&<FreigabeTuer drole={drole} onZiel={oeffneZiel} tt={tt}/>}", ""]),
-]);
 export const A6_APP = Object.freeze([
   Object.freeze(["uroTausend, prozent, fmtH, stunde", "uroTausend, fmtH, stunde"]),
   Object.freeze(["natIst.js\"; import { letzteBegonneneWochen } from \"../modules/statistik/trendWochen.js\";   /* R17 : l", "natIst.js\";   /* R17 : l"]),
@@ -498,6 +493,8 @@ const MA3_SUITE = Object.freeze({
 /** Z5 · le nouveau Mitarbeiter (23.12.) : paires exactes [aujourd'hui, avant] ; au plus une fois. */
 export const Z5_NEUER_MA = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    // Z5 (23.12, ketten:ersatz_plan_senden_1223, AUS : rien) : de quoi envoyer son plan au remplaçant
+    Object.freeze([" senden={nurLesen?null:{wi,hinweise,stammdaten:data.stammdaten,wochen:data.weeks,setMsgs,setWaState,waState,statusMap:best.statusMap,...(mae?{freigabenStand:vw.urlaubFreigabenStand}:{})}}", ""]),
     Object.freeze(["mappe:maMappe,onDokument:setMaDokId,ist,", "mappe:maMappe,onDokument:setMaDokId,"]),
     Object.freeze(["<button data-anker=\"mitarbeiter-erstlogin\" className=\"fl-cta\" onClick={()=>{const roh=String(nfTel||\"\").trim(),nt=normTel(nfTel);if(roh&&(nt.length<6||nt.length>15))return toast(tt(\"Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567\"),\"warn\");/* Z5 23.12 : un numéro illisible se dit et reste dans le champ ; il partait vide, sous « Profil eingerichtet ✓ » */save();}}>", "<button data-anker=\"mitarbeiter-erstlogin\" className=\"fl-cta\" onClick={save}>"]),
     Object.freeze(["  return(<div className=\"modal-bg fl-bg\"><style>{\".wtoast{display:none}\"}</style><div className=\"fl-card\">", "  return(<div className=\"modal-bg fl-bg\"><div className=\"fl-card\">"]),

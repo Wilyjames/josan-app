@@ -56,13 +56,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/ln/rechnungRepository.js:66",
+     "ou": "src/modules/ln/rechnungRepository.js:70",
      "quoi": "« Rechnung einer Baustelle zugeordnet » an dispo:chefin, dispo:projektmanager",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/rechnungRepository.js:224",
+     "ou": "src/modules/ln/rechnungRepository.js:228",
      "quoi": "logEreignis rechnung_zuordnung (bestaetigen) / aufgehoben",
      "devrait": false
     }
@@ -100,7 +100,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/ln/rechnungRepository.js:66",
+     "ou": "src/modules/ln/rechnungRepository.js:70",
      "quoi": "Rechnung zugeordnet an chefin/projektmanager, une par Kasten",
      "devrait": false
     }

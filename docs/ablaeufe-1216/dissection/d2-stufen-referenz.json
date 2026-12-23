@@ -245,7 +245,7 @@
    },
    {
     "lot": "ln1",
-    "text": "Seules automatisations réelles du lot : fermeture de la demande au dépôt (src/modules/ln/hooks.js:827), cloches abrechenbar (abrechenbarGlocke.js) et fermeture de l'entrée Koordination (abgelehntSchliesst.js:45)."
+    "text": "Seules automatisations réelles du lot : fermeture de la demande au dépôt (src/modules/ln/hooks.js:826), cloches abrechenbar (abrechenbarGlocke.js) et fermeture de l'entrée Koordination (abgelehntSchliesst.js:45)."
    },
    {
     "lot": "ln2",
@@ -265,7 +265,7 @@
    },
    {
     "lot": "ln2",
-    "text": "Seul exécuteur de niveau 4 touchant le lot : la Freigabe d'une Zuordnung de Tankbeleg par le Geld-Autopilot (src/modules/kraftstoff/geldAutopilotLauf1214.js:94, appelé par src/modules/kraftstoff/repository.js:199, sous geldAutopilotDarf(4) src/modules/kraftstoff/geldAutopilot1214.js:22), qui passe ohneGlocke (src/modules/ln/managementRepository.js:1141) — domaine geld, pas leistung."
+    "text": "Seul exécuteur de niveau 4 touchant le lot : la Freigabe d'une Zuordnung de Tankbeleg par le Geld-Autopilot (src/modules/kraftstoff/geldAutopilotLauf1214.js:94, appelé par src/modules/kraftstoff/repository.js:199, sous geldAutopilotDarf(4) src/modules/kraftstoff/geldAutopilot1214.js:22), qui passe ohneGlocke (src/modules/ln/managementRepository.js:1143) — domaine geld, pas leistung."
    },
    {
     "lot": "ln2",
@@ -273,7 +273,7 @@
    },
    {
     "lot": "ln2",
-    "text": "bandKontextSetzen('ln','ln_fehlt') (src/modules/ln/hooks.js:1353) prépare la porte « LN anfordern » pour la bande du Zwilling — premier point d'accroche existant pour un niveau 3 (Ja dans la bande), éteint sous zwilling:band_handeln_1213."
+    "text": "bandKontextSetzen('ln','ln_fehlt') (src/modules/ln/hooks.js:1358) prépare la porte « LN anfordern » pour la bande du Zwilling — premier point d'accroche existant pour un niveau 3 (Ja dans la bande), éteint sous zwilling:band_handeln_1213."
    },
    {
     "lot": "ln3",
@@ -285,7 +285,7 @@
    },
    {
     "lot": "ln3",
-    "text": "La Rechnungs-Zuordnung (Vorschlag 1:1) n'est lue par aucun niveau : ni leistung, ni geld (RESTE HUMAIN, supabase/migrations/20261214160100_geld_autopilot_lot2.sql:36) ; le seul automatisme réel est le retour arrière quand le plan refuse (src/modules/ln/rechnungInsPlan.js:51-56)."
+    "text": "La Rechnungs-Zuordnung (Vorschlag 1:1) n'est lue par aucun niveau : ni leistung, ni geld (RESTE HUMAIN, supabase/migrations/20261214160100_geld_autopilot_lot2.sql:36) ; le seul automatisme réel est le retour arrière quand le plan refuse (src/modules/ln/rechnungInsPlan.js:138-56)."
    },
    {
     "lot": "ln3",
@@ -323,7 +323,7 @@
    },
    {
     "lot": "tagesbericht3",
-    "text": "Le Netz a DEUX échelles : la Steuerung 0–3 par élément (signal, Ablauf, étape, fonction : src/modules/tagesbericht/netzSteuerung.js:23 — 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) et le curseur 1–5 « Selbstständigkeit » (bereich ablaeufe). Correspondance lue dans le code du Cockpit : Stufe 1 = « fragt vorher » (src/modules/tagesbericht/netzCockpit.js:72), Pause = tout ramené à « fragt vorher » (netzCockpit.js:100). La référence d2-stufen-referenz.json devrait dire comment 1–5 se projette sur 0–3 : 1–2 → 1, 3 → 1 avec Ja (carte Stufe 3), 4 → 2 (Einspruch, einspruch_stunden 1–168 : netzSteuerung.js:225), 5 → 3 ?"
+    "text": "Le Netz a DEUX échelles : la Steuerung 0–3 par élément (signal, Ablauf, étape, fonction : src/modules/tagesbericht/netzSteuerung.js:23 — 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) et le curseur 1–5 « Selbstständigkeit » (bereich ablaeufe). Correspondance lue dans le code du Cockpit : Stufe 1 = « fragt vorher » (src/modules/tagesbericht/netzCockpit.js:61), Pause = tout ramené à « fragt vorher » (netzCockpit.js:100). La référence d2-stufen-referenz.json devrait dire comment 1–5 se projette sur 0–3 : 1–2 → 1, 3 → 1 avec Ja (carte Stufe 3), 4 → 2 (Einspruch, einspruch_stunden 1–168 : netzSteuerung.js:225), 5 → 3 ?"
    },
    {
     "lot": "tagesbericht3",
@@ -410,7 +410,7 @@
    {
     "lot": "projekte1",
     "text": "La détection la plus complète (Entwürfe Nachtrag ln_stand_1211, candidats nachtragKandidaten, unbekannteNummern) est calculée et jamais écrite ni sonnée : niveau 2 (proposition) serait atteignable sans risque.",
-    "ou": "src/modules/projekte/lnStandMassgeblich.js:362 ; src/modules/projekte/logic.js:414,639"
+    "ou": "src/modules/projekte/lnStandMassgeblich.js:362 ; src/modules/projekte/logic.js:419,639"
    },
    {
     "lot": "projekte1",
@@ -435,7 +435,7 @@
    },
    {
     "lot": "projekte2",
-    "text": "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1760)."
+    "text": "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1773)."
    },
    {
     "lot": "projekte2",
@@ -451,7 +451,7 @@
    },
    {
     "lot": "projektierung2",
-    "text": "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:701, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:222, clé zwilling:alle_sinne_1213) touchent le jumeau."
+    "text": "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:711, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:222, clé zwilling:alle_sinne_1213) touchent le jumeau."
    },
    {
     "lot": "projektierung2",

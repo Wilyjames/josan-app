@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 93952
+  "lignes": 94157
  },
  "gestes": [
   {
@@ -223,7 +223,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/planspiel1215/gesten/soll.js:162",
-    "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:99",
+    "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:102",
     "src/modules/zwillingRegler/eineSeite/sollZiele.js:28",
     "src/modules/zwillingRegler/leitstand/Leitstand.jsx:171",
     "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:124",
@@ -278,7 +278,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:93",
+    "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:96",
     "src/modules/zwillingRegler/eineSeite/sollZiele.js:26"
    ]
   },
@@ -792,7 +792,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/Leitstand.jsx:178",
-    "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:100",
+    "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:101",
     "src/modules/zwillingRegler/leitstand/laden.js:57",
     "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:119",
     "src/modules/zwillingRegler/premium/LeitstandPremium.jsx:62"
@@ -3201,7 +3201,7 @@
    "ecran": "Planspiel › Einstellen",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:130",
+   "recht": "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:142",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3209,10 +3209,10 @@
    "notiz": "Der Server urteilt ; die Seite liest den Wert vorher neu.",
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:66",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:73",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:76",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:77"
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:78",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:85",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:88",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:89"
    ]
   },
   {
@@ -3278,11 +3278,11 @@
   {
    "id": "plan1222.autopilot_stufe",
    "titel": "Autopilot-Stufe in der Stadt setzen",
-   "schreibt": "RPC zwilling_autonomie_setzen über reglerPorten().autonomieSetzen",
+   "schreibt": "RPC zwilling_autonomie_setzen über reglerPorten().autonomieSetzen ; Verlauf « zwilling_autonomie »",
    "ecran": "Planspiel › Stadt › Autopilot",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:37",
+   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3290,8 +3290,9 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:57",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:37"
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:58",
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52",
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:42"
    ]
   },
   {
@@ -4109,7 +4110,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:85",
+   "recht": "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:86",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4808,7 +4809,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "wie Auslöser",
-   "recht": "src/modules/zwillingRegler/verhalten/bandHandeln.js:160",
+   "recht": "src/modules/zwillingRegler/verhalten/bandHandeln.js:162",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4865,7 +4866,7 @@
    "ausloeser": "lecture",
    "profil": "system",
    "profil_text": "system/Zwilling im Namen des Nutzers",
-   "recht": "src/modules/zwillingRegler/verhalten/bandHandeln.js:147",
+   "recht": "src/modules/zwillingRegler/verhalten/bandHandeln.js:149",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4873,7 +4874,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/bandHandeln.js:157"
+    "src/modules/zwillingRegler/verhalten/bandHandeln.js:159"
    ]
   },
   {
@@ -5150,7 +5151,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "Absender der Glocke",
-   "recht": "src/modules/zwillingRegler/ueberall.js:150",
+   "recht": "src/modules/zwillingRegler/ueberall.js:194",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5158,7 +5159,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/ueberall.js:169"
+    "src/modules/zwillingRegler/ueberall.js:214"
    ]
   },
   {
@@ -5280,7 +5281,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "Profil des Schirms",
-   "recht": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46",
+   "recht": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5288,7 +5289,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47"
+    "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48"
    ]
   },
   {
@@ -5324,7 +5325,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "supabase/functions/admin-accounts/index.ts:790"
+    "supabase/functions/admin-accounts/index.ts:792"
    ]
   },
   {
@@ -5408,7 +5409,7 @@
    "ausloeser": "lecture",
    "profil": "system",
    "profil_text": "sonder.ln_mail_senden oder system",
-   "recht": "supabase/functions/ln-mail/index.ts:413",
+   "recht": "supabase/functions/ln-mail/index.ts:511",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5416,7 +5417,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:153"
+    "supabase/functions/ln-mail/index.ts:177"
    ]
   },
   {
@@ -5426,7 +5427,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/ln-mail/index.ts:400",
+   "recht": "supabase/functions/ln-mail/index.ts:498",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5445,7 +5446,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "sonder.ln_mail_senden",
-   "recht": "supabase/functions/ln-mail/index.ts:413",
+   "recht": "supabase/functions/ln-mail/index.ts:511",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5453,7 +5454,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:438"
+    "supabase/functions/ln-mail/index.ts:537"
    ]
   },
   {
@@ -5464,7 +5465,7 @@
    "ausloeser": "lecture",
    "profil": "system",
    "profil_text": "system / sonder.ln_mail_senden",
-   "recht": "supabase/functions/ln-mail/index.ts:413",
+   "recht": "supabase/functions/ln-mail/index.ts:511",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5472,7 +5473,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:353"
+    "supabase/functions/ln-mail/index.ts:447"
    ]
   },
   {
@@ -6480,11 +6481,11 @@
    "id": "leitstand.bilanzAnzeigen",
    "titel": "Urteil, Prognose und Plafond je Woche zeigen",
    "schreibt": "nichts",
-   "ecran": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:37",
+   "ecran": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:44",
    "ausloeser": "lecture",
    "profil": "chefin",
    "profil_text": "Leitung mit Leitstand-Ansicht",
-   "recht": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45 (kein eigenes Recht im Code: Profil des Aufrufers)",
+   "recht": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52 (kein eigenes Recht im Code: Profil des Aufrufers)",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -6492,7 +6493,7 @@
    "notiz": "D5bis, D5.bilanz.nachtragNoetig",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45"
+    "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52"
    ]
   },
   {
@@ -6604,7 +6605,7 @@
    "notiz": "D5bis, D5.fahrgemeinschaft.neuZusammensetzen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:67"
+    "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:85"
    ]
   },
   {
@@ -7784,7 +7785,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/ln-mail/index.ts:400",
+   "recht": "supabase/functions/ln-mail/index.ts:498",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -7792,7 +7793,7 @@
    "notiz": "D5bis, D5.ln.lnMailVersand",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:264"
+    "supabase/functions/ln-mail/index.ts:338"
    ]
   },
   {
@@ -7802,7 +7803,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/ln-mail/index.ts:400",
+   "recht": "supabase/functions/ln-mail/index.ts:498",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -7810,7 +7811,7 @@
    "notiz": "D5bis, D5.ln.lnMailVersand",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:305"
+    "supabase/functions/ln-mail/index.ts:392"
    ]
   },
   {
@@ -9570,10 +9571,10 @@
    "ereignis": {
     "art": "signal",
     "text_de": "Ein Fakt der Warteschlange steht als beste Aktion in der Modul-Bande und hat eine Modul-Schreibung mit Rückweg.",
-    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:52"
+    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:53"
    },
    "erkennung": {
-    "heute": "useBandHandeln (useEffect beim Anzeigen der Bande) src/modules/zwillingRegler/verhalten/useBandHandeln.js:57",
+    "heute": "useBandHandeln (useEffect beim Anzeigen der Bande) src/modules/zwillingRegler/verhalten/useBandHandeln.js:58",
     "fehlt_de": "Ausführung ohne offenen Schirm (Server-Worker); heute handelt der Zwilling nur, wenn ein Mensch den Modul-Schirm öffnet."
    },
    "signal": {
@@ -9582,7 +9583,7 @@
    },
    "endSignal": {
     "name": "Verlauf band_handeln gehandelt",
-    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:28"
+    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:29"
    },
    "schritte": [
     {
@@ -9591,10 +9592,10 @@
      "ecran": "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx:null",
      "nr": 1,
      "titel_de": "Modul-Schreibung einmal ausführen, im Verlauf mit Rückgängig",
-     "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+     "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
      "schreibt": "Modul-Schreibung der Handlung + Verlauf (logEreignis)",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
      "stufen": {
       "1": "Regler ohne Wirkung: Nichts läuft selbst; Fakt nur angezeigt (Stufe < 3 → grund 'stufe').",
       "2": "Regler ohne Wirkung: Nichts läuft selbst; Aktion bleibt Knopf.",
@@ -9605,14 +9606,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
-      "4": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+      "3": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
+      "4": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
       "5": null
      },
      "regler": {
       "wo": "Regler",
       "ebene": "ablauf",
-      "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:44"
+      "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45"
      },
      "schutz": "band_verbotene_bereiche"
     }
@@ -9623,12 +9624,12 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+     "schreibt": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
      "liest": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:94",
      "signal": "bandHandelnAusfuehren für Fakt regel ln_fehlt → Handlung lnAnfordern"
     },
     {
-     "schreibt": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+     "schreibt": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
      "liest": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:23",
      "signal": "bandHandelnAusfuehren für Fakt regel ln_unterschrift_fehlt → Handlung unterschriftAnfordern"
     }
@@ -9644,7 +9645,7 @@
    ],
    "verkettung_stufe": {
     "art": "eigen",
-    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45"
+    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46"
    },
    "katalog_alt": []
   },
@@ -9868,10 +9869,10 @@
      "geste": "leitstand.bilanzAnzeigen",
      "profil": "chefin",
      "profil_text": "Leitung mit Leitstand-Ansicht",
-     "ecran": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:37",
+     "ecran": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:44",
      "nr": 1,
      "titel_de": "Urteil, Prognose und Plafond je Woche zeigen",
-     "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
+     "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52",
      "schreibt": "nichts",
      "auch": [],
      "rechtZeile": null,
@@ -9883,7 +9884,7 @@
       "5": "Regler ohne Wirkung: kein Lernen"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
+      "1": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52",
       "2": null,
       "3": null,
       "4": null,
@@ -10825,10 +10826,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Absage 'kann nicht mitfahren' oder Person nicht mehr eingeplant in bestätigter Gruppe (14 Tage)",
-    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:36"
+    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:54"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:26 (beim Rendern Fahrgemeinschaft)",
+    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:44 (beim Rendern Fahrgemeinschaft)",
     "fehlt_de": "Kein Trigger bei Planänderung; die übrigen Mitfahrer werden nur genannt, nicht informiert."
    },
    "signal": {
@@ -10847,7 +10848,7 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Gruppe neu, zu informierende Mitfahrer, bester km-Vorschlag",
-     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:67",
+     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:85",
      "schreibt": "nichts",
      "auch": [],
      "rechtZeile": "src/modules/zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx:12",
@@ -10859,8 +10860,8 @@
       "5": "Regler ohne Wirkung: kein Lernen codiert"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:67",
-      "2": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:77",
+      "1": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:85",
+      "2": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:95",
       "3": null,
       "4": null,
       "5": null
@@ -15079,7 +15080,7 @@
     {
      "geste": "leitstand.vorwarnungMelden",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:188",
+     "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:189",
      "nr": 1,
      "titel_de": "Server meldet Vorwarnungen",
      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:190",
@@ -15472,7 +15473,7 @@
    },
    "endSignal": {
     "name": "zwilling_band_gehandelt (Verlauf)",
-    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157"
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:159"
    },
    "schritte": [
     {
@@ -15496,9 +15497,9 @@
      "ausfuehrung": {
       "1": "src/modules/zwillingRegler/verhalten/bandHandeln.js:134",
       "2": null,
-      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
-      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
-      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154"
+      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
+      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
+      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156"
      },
      "regler": {
       "wo": "Regler",
@@ -15545,19 +15546,19 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
-    "beleg": "supabase/functions/ln-mail/index.ts:423"
+    "beleg": "supabase/functions/ln-mail/index.ts:521"
    },
    "erkennung": {
-    "heute": "faellig() supabase/functions/ln-mail/index.ts:216 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:400)",
+    "heute": "faellig() supabase/functions/ln-mail/index.ts:287 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:498)",
     "fehlt_de": null
    },
    "signal": {
     "name": "aktion faellig",
-    "beleg": "supabase/functions/ln-mail/index.ts:423"
+    "beleg": "supabase/functions/ln-mail/index.ts:521"
    },
    "endSignal": {
     "name": "ln_mail_versand.status gesendet / ln_mail_eingang",
-    "beleg": "supabase/functions/ln-mail/index.ts:163"
+    "beleg": "supabase/functions/ln-mail/index.ts:187"
    },
    "schritte": [
     {
@@ -15566,12 +15567,12 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Offene freigegebene LN der Periode senden (Termin oder Nachtrag)",
-     "beleg": "supabase/functions/ln-mail/index.ts:270",
+     "beleg": "supabase/functions/ln-mail/index.ts:348",
      "schreibt": "RPC ln_mail_versand_beginnen, ln_mail_versand_ergebnis, ln_mail_verlauf_eintragen; Microsoft Graph sendMail",
      "auch": [
       "sonder.ln_mail_senden (aktion senden/erneut)"
      ],
-     "rechtZeile": "supabase/functions/ln-mail/index.ts:413",
+     "rechtZeile": "supabase/functions/ln-mail/index.ts:511",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
       "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
@@ -15583,13 +15584,13 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "supabase/functions/ln-mail/index.ts:271",
+      "4": "supabase/functions/ln-mail/index.ts:349",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/index.ts:420"
+      "beleg": "supabase/functions/ln-mail/index.ts:518"
      },
      "schutz": "ln_goldregel_freigabe"
     },
@@ -15599,10 +15600,10 @@
      "ecran": null,
      "nr": 2,
      "titel_de": "Verpasster Termin älter als eine Periode: nur Glocke « LN-Versand nachholen? »",
-     "beleg": "supabase/functions/ln-mail/index.ts:264",
+     "beleg": "supabase/functions/ln-mail/index.ts:338",
      "schreibt": "RPC ln_mail_glocke (art nachholen), ln_mail_termin_markieren verpasst",
      "auch": [],
-     "rechtZeile": "supabase/functions/ln-mail/index.ts:400",
+     "rechtZeile": "supabase/functions/ln-mail/index.ts:498",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
       "2": "Schlägt das Nachholen vor (Glocke), sendet nicht selbst; Mensch löst « Jetzt senden » aus",
@@ -15612,7 +15613,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "supabase/functions/ln-mail/index.ts:265",
+      "2": "supabase/functions/ln-mail/index.ts:339",
       "3": null,
       "4": null,
       "5": null
@@ -15630,10 +15631,10 @@
      "ecran": null,
      "nr": 3,
      "titel_de": "Erinnerung « Unterschrift Bauüberwacher fehlt » nach N Werktagen",
-     "beleg": "supabase/functions/ln-mail/index.ts:305",
+     "beleg": "supabase/functions/ln-mail/index.ts:392",
      "schreibt": "RPC ln_mail_glocke (art erinnerung)",
      "auch": [],
-     "rechtZeile": "supabase/functions/ln-mail/index.ts:400",
+     "rechtZeile": "supabase/functions/ln-mail/index.ts:498",
      "stufen": {
       "1": "Informiert das LN-Management per Glocke; kein automatischer Erneut-Versand",
       "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
@@ -15642,7 +15643,7 @@
       "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
      },
      "ausfuehrung": {
-      "1": "supabase/functions/ln-mail/index.ts:306",
+      "1": "supabase/functions/ln-mail/index.ts:393",
       "2": null,
       "3": null,
       "4": null,
@@ -15651,7 +15652,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/kern.js:261"
+      "beleg": "supabase/functions/ln-mail/kern.js:245"
      },
      "schutz": null
     },
@@ -15661,12 +15662,12 @@
      "ecran": null,
      "nr": 4,
      "titel_de": "Rückläufe (PDF) aus den Absender-Postfächern lesen und Zuordnung vorschlagen",
-     "beleg": "supabase/functions/ln-mail/index.ts:316",
+     "beleg": "supabase/functions/ln-mail/index.ts:403",
      "schreibt": "RPC ln_mail_eingang_ablegen, ln_mail_eingang_seit",
      "auch": [
       "sonder.ln_mail_senden (aktion eingang)"
      ],
-     "rechtZeile": "supabase/functions/ln-mail/index.ts:413",
+     "rechtZeile": "supabase/functions/ln-mail/index.ts:511",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
       "2": "Legt ab und schlägt die LN-Zuordnung vor; Übernahme bleibt menschlich",
@@ -15676,7 +15677,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "supabase/functions/ln-mail/index.ts:353",
+      "2": "supabase/functions/ln-mail/index.ts:447",
       "3": null,
       "4": null,
       "5": null
@@ -15684,7 +15685,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/index.ts:420"
+      "beleg": "supabase/functions/ln-mail/index.ts:518"
      },
      "schutz": null
     },
@@ -15821,7 +15822,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "supabase/functions/ln-mail/index.ts:353",
+     "schreibt": "supabase/functions/ln-mail/index.ts:447",
      "liest": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:150",
      "signal": "RPC ln_mail_eingang_ablegen → INSERT ln_mail_eingang → Trigger trg_ln_mail_eingang_signal_ins"
     }
@@ -16053,7 +16054,7 @@
    },
    "endSignal": {
     "name": "zwilling_band_gehandelt (Verlauf)",
-    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157"
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:159"
    },
    "schritte": [
     {
@@ -16077,9 +16078,9 @@
      "ausfuehrung": {
       "1": "src/modules/zwillingRegler/verhalten/bandHandeln.js:134",
       "2": null,
-      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
-      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
-      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154"
+      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
+      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
+      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156"
      },
      "regler": {
       "wo": "Regler",
@@ -22496,7 +22497,7 @@
    "titel": "localStorage planspiel:ville_modi_besuch_1222 (ville-modi/stadt.jsx)",
    "grund": "Abdruck « seit deinem letzten Besuch » dieses Geräts, ohne fachliche Wirkung",
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx:28"
+    "src/modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx:31"
    ]
   },
   {
@@ -22689,9 +22690,9 @@
    "ablauf": "D5.band.bandHandeln",
    "art": "signal",
    "text_de": "Ein Fakt der Warteschlange steht als beste Aktion in der Modul-Bande und hat eine Modul-Schreibung mit Rückweg.",
-   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:52",
+   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:53",
    "erkennung": {
-    "heute": "useBandHandeln (useEffect beim Anzeigen der Bande) src/modules/zwillingRegler/verhalten/useBandHandeln.js:57",
+    "heute": "useBandHandeln (useEffect beim Anzeigen der Bande) src/modules/zwillingRegler/verhalten/useBandHandeln.js:58",
     "fehlt_de": "Ausführung ohne offenen Schirm (Server-Worker); heute handelt der Zwilling nur, wenn ein Mensch den Modul-Schirm öffnet."
    },
    "signal": {
@@ -22871,9 +22872,9 @@
    "ablauf": "D5.fahrgemeinschaft.neuZusammensetzen",
    "art": "db_schreiben",
    "text_de": "Absage 'kann nicht mitfahren' oder Person nicht mehr eingeplant in bestätigter Gruppe (14 Tage)",
-   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:36",
+   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:54",
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:26 (beim Rendern Fahrgemeinschaft)",
+    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:44 (beim Rendern Fahrgemeinschaft)",
     "fehlt_de": "Kein Trigger bei Planänderung; die übrigen Mitfahrer werden nur genannt, nicht informiert."
    },
    "signal": {
@@ -23389,14 +23390,14 @@
    "ablauf": "D5.ln.lnMailVersand",
    "art": "frist_cron",
    "text_de": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
-   "beleg": "supabase/functions/ln-mail/index.ts:423",
+   "beleg": "supabase/functions/ln-mail/index.ts:521",
    "erkennung": {
-    "heute": "faellig() supabase/functions/ln-mail/index.ts:216 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:400)",
+    "heute": "faellig() supabase/functions/ln-mail/index.ts:287 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:498)",
     "fehlt_de": null
    },
    "signal": {
     "name": "aktion faellig",
-    "beleg": "supabase/functions/ln-mail/index.ts:423"
+    "beleg": "supabase/functions/ln-mail/index.ts:521"
    }
   },
   {
@@ -24887,7 +24888,7 @@
    "id": "RoW.profilziel.soll",
    "art": "gelesen_ohne_wirkung",
    "regler": "Profilziel-Soll (zwilling_profilziel_soll_setzen)",
-   "beleg": "src/modules/zwillingRegler/conceptReste/reglerZiele.js:31",
+   "beleg": "src/modules/zwillingRegler/conceptReste/reglerZiele.js:34",
    "anschluss_de": "Soll ändert nur den Stand erreicht/abweichung (eineSeite/sollZieleRein.js:33); Abweichung sollte eine Aktion/Glocke auslösen.",
    "lot": 4
   },
@@ -24895,7 +24896,7 @@
    "id": "RoW.bedingung.soll",
    "art": "gelesen_ohne_wirkung",
    "regler": "Bedingungs-Soll (bedingung:<key> über zwilling_leitstand_soll_setzen)",
-   "beleg": "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:99",
+   "beleg": "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:102",
    "anschluss_de": "In Lot 04 nur Anzeige (bedingungSollKarte); Überschreitung der zulässigen blockierten Stunden sollte den Bedingungs-Halter alarmieren.",
    "lot": 4
   },
@@ -25119,7 +25120,7 @@
    "id": "row.lot09.bandStufe4",
    "art": "gelesen_ohne_wirkung",
    "regler": "Stufe 4 'Selbst in Grenzen' der Bande",
-   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45",
+   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46",
    "anschluss_de": "Band-Schwelle ist >= 3; Stufe 4 verhält sich wie 3. Grenze (z. B. Stunden, Betrag) für Stufe 4 einführen bzw. HAND_NOETIG_ALLEIN nutzen.",
    "lot": 9
   },
@@ -25127,7 +25128,7 @@
    "id": "row.lot09.bandStufe5",
    "art": "nie_gelesen",
    "regler": "Stufe 5 'Lernt selbst' der Bande",
-   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
    "anschluss_de": "Rückgängig-Quote und Verlauf als Lernsignal auswerten.",
    "lot": 9
   },
@@ -25167,7 +25168,7 @@
    "id": "Zwilling-Stufe in Server-Läufen",
    "art": "nie_gelesen",
    "regler": "STUFEN 1–5 (Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen)",
-   "beleg": "supabase/functions/ln-mail/index.ts:420",
+   "beleg": "supabase/functions/ln-mail/index.ts:518",
    "anschluss_de": "Keine Edge Function und kein Cron dieses Lots liest eine Autonomiestufe; Verhalten ist fest verdrahtet (nur read_from-Schalter AN/AUS). Je Lauf die Stufe des Ablaufs lesen (z. B. ln-mail: 2 = nur Vorschau-Glocke, 4 = senden).",
    "lot": 10
   },
@@ -25794,7 +25795,7 @@
    "id": "D5.schutz.lohnSchrittNieSelbst",
    "art": "lohn_nach_ja",
    "deckel": 3,
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:257",
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:264",
    "text_de": "Ereignisstart in einen Lohn-Schritt (nicht_anwendbar grund lohn) wird als 'grau, startet nie von selbst, nur mit Ja' ausgewiesen (signale.js:276).",
    "als_regler_de": "Höchststufe je Lohn-Schritt, Standard 3.",
    "lot": 4
@@ -26750,7 +26751,7 @@
    "lot": 6
   },
   {
-   "beleg": "src/modules/zwillingRegler/leitstand/ziele.js:211",
+   "beleg": "src/modules/zwillingRegler/leitstand/ziele.js:212",
    "text_de": "Quelle vorschuss liest Vorschuss-Antraege (nur Status/Datum, Betrag nie) fuer lohn:vorschuss_2t.",
    "marke": "Lohn — D-LOHN",
    "lot": 6
@@ -27135,10 +27136,10 @@
    "id": "fahrgemeinschaft_ausfall",
    "urteil": "ersetzt",
    "durch": "D5.fahrgemeinschaft.neuZusammensetzen",
-   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:26",
+   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:44",
    "lot": 8,
    "belege": [
-    "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:26"
+    "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:44"
    ],
    "urteile_der_lots": [
     "Lot 8: ersetzt → D5.fahrgemeinschaft.neuZusammensetzen"
