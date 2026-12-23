@@ -3,7 +3,7 @@
 //  les équipes sont prêtes, fragiles, empêchées OU À VÉRIFIER, avec un chemin de résolution.
 //  ① clé AN : quatre groupes (blockiert, zu prüfen, fragil, bereit) ; un état inconnu ou non lu tombe en « zu prüfen » (avant :
 //     dans AUCUN groupe) ; la somme des groupes = le total ; le volet dit le « Lösungsweg », sans id technique ;
-//  ② sans aucune mesure des points isolés : « fragil » dit « nicht gemessen », jamais 0 ;
+//  ② sans aucune mesure des points isolés : « fragil » n'est pas montré, jamais 0 (LAGE KLAR 23.12) ;
 //  ③ le moteur pur dienstGruppen / wegText ;
 //  ④ clé AUS (absente, « aus », « AN », « ») × fermeture AN/AUS  : la référence = le même écran, clé ABSENTE, dans le même processus (aucun git,
 //     aucun fichier) ; « aus », « AN », « », un lecteur qui lève et une clé qui lève lui sont égaux À L'OCTET ; preuve pure (AUS = même
@@ -58,10 +58,10 @@ describe("① clé AN : quatre groupes et le chemin de résolution", () => {
     const html = bild({ [K]: "an" }, { quelle: echt([], { quellen: {} }) });
     expect(zaehler(html)).toEqual({ blockiert: "nicht gelesen", zu_pruefen: "nicht gelesen", fragil: "nicht gelesen", bereit: "nicht gelesen" });
   });
-  it("copie : les quatre groupes, la somme = le total", () => {
+  it("copie (points isolés non mesurés : sans « fragil », LAGE KLAR 23.12) : la somme = le total", () => {
     const html = bild({ [K]: "an" }, { quelle: kopie(), startModus: "simulation" });
     const z = zaehler(html);
-    expect(Object.keys(z)).toEqual(["blockiert", "zu_pruefen", "fragil", "bereit"]);
+    expect(Object.keys(z)).toEqual(["blockiert", "zu_pruefen", "bereit"]);
     const n = Number((html.match(/data-v2l-gesamt="">(\d+) ·/) || [])[1]);
     expect(Object.values(z).filter((x) => x !== "nicht gemessen").reduce((s, x) => s + Number(x), 0)).toBe(n);
   });
@@ -75,9 +75,9 @@ describe("① clé AN : quatre groupes et le chemin de résolution", () => {
 });
 
 describe("② points isolés non mesurés", () => {
-  it("aucun Einsatz ne porte einzelpunkte : « fragil » = « nicht gemessen »", () => {
+  it("aucun Einsatz ne porte einzelpunkte : le groupe « fragil » n'est pas montré, jamais 0 (LAGE KLAR 23.12)", () => {
     const html = bild({ [K]: "an" }, { quelle: echt(VERDIKTE.map(({ einzelpunkte, ...v }) => v)) });
-    expect(zaehler(html)).toEqual({ blockiert: "1", zu_pruefen: "2", fragil: "nicht gemessen", bereit: "2" });
+    expect(zaehler(html)).toEqual({ blockiert: "1", zu_pruefen: "2", bereit: "2" });
   });
 });
 

@@ -16,7 +16,7 @@ import { zpStunden } from "./zahl.js"; import { STD } from "./zahlen.js"; import
 import { ruheText } from "../messung/ziele.js";   // MESURE (13.12) : seulement quand r.messung (clé zwilling:messung_alles_1213)
 
 const ZIEL = { erreicht: "ok", abweichung: "gefahr", nicht_gemessen: "ungemessen", nicht_messbar: "offen" };
-const ZIEL_WORT = { erreicht: "erreicht", nicht_gemessen: "nicht gemessen", nicht_messbar: "noch nicht messbar" };
+const ZIEL_WORT = { erreicht: "erreicht", nicht_gemessen: "noch ohne Zahl", nicht_messbar: "noch nicht messbar" };
 const ungefaehr = (art) => (art === "geschaetzt" ? "≈ " : "");
 const menge = (x) => (x.stunden != null ? `${ungefaehr(x.stundenArt)}${zpStunden(x.stunden)} ${STD}` : `${x.spaet} ${tt(x.spaet === 1 ? "Fall" : "Fälle")}`);
 const OHNE_ZIEL = "Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.";
