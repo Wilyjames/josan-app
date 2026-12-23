@@ -25,7 +25,7 @@ requête, l'écran « Die Sitzung ließ sich noch nicht laden » reste, même se
 | Deux onglets, suspendu 25 s (1440) | les deux bloqués, 100 s attendues | ouverts en 19 et 20 s, jamais deux envois ensemble |
 | Deux onglets, réponse perdue (1440) | les deux bloqués | ouverts en 18 et 19 s, un seul renouvellement, aucun refus |
 
-Aucune déconnexion dans aucun essai. Attente la plus longue après le retour : une échéance entière, donc jusqu'à environ une minute après une longue panne.
+Aucune déconnexion dans aucun essai. Rejoué sur h96e ; à deux onglets, cinq passages de plus avec l'origine de chaque envoi notée : jamais plus d'une demande ouverte. Attente la plus longue après le retour : une échéance entière, donc jusqu'à environ une minute après une longue panne.
 
 **Pas essayé** : vrai serveur Supabase, vrai téléphone, Safari, onglet réellement gelé par le navigateur (tests seulement), deux onglets à 390.
 
