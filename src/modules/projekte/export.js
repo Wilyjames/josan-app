@@ -13,7 +13,7 @@ const oder = (x) => (x && String(x).trim()) || "—"; const clean = (x) => (x ==
 // R34 (27.10.2026) : un document remis au Kunde parle allemand — « 01.10.2026 »
 // et « 12,50 », jamais l'ISO brut ni le point décimal.
 const tagDe = (x) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(x || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : oder(x); };
-const mengeDe = (x) => (Number(x) || 0).toLocaleString("de-DE", { maximumFractionDigits: 2 }); const betreffKunde = (n) => { const b = clean(n && n.betreff); if (!b || (n.typ !== "zeitraum" && n.typ !== "ausfall")) return b || "—"; const [kopf, ...rest] = b.split(" — "); const teile = kopf.split(" · "); if (teile.length >= 3) teile.splice(2, 1); if (/^\d{4}-\d{2}-\d{2}$/.test(teile[0])) teile[0] = tagDe(teile[0]); return [teile.join(" · "), ...rest].join(" — "); };   // revue 11.11 (P-16, TRANCHÉ) : au Kunde, le jour en allemand et PAS le nom du salarié — le Betreff enregistré (clé anti-doublon) ne change pas
+/** P1 23.12 : un Nachtrag sans prix ne part pas au Kunde avec « 0,00 € ». */ const betragKunde = (n) => (+n.betrag > 0 ? exEuro(n.betrag) : tt("noch nicht beziffert")); const mengeDe = (x) => (Number(x) || 0).toLocaleString("de-DE", { maximumFractionDigits: 2 }); const betreffKunde = (n) => { const b = clean(n && n.betreff); if (!b || (n.typ !== "zeitraum" && n.typ !== "ausfall")) return b || "—"; const [kopf, ...rest] = b.split(" — "); const teile = kopf.split(" · "); if (teile.length >= 3) teile.splice(2, 1); if (/^\d{4}-\d{2}-\d{2}$/.test(teile[0])) teile[0] = tagDe(teile[0]); return [teile.join(" · "), ...rest].join(" — "); };   // revue 11.11 (P-16, TRANCHÉ) : au Kunde, le jour en allemand et PAS le nom du salarié — le Betreff enregistré (clé anti-doublon) ne change pas
 
 /** Le PDF d'UN Nachtrag — prêt à envoyer au Kunde. */
 export function nachtragDokument({ projekt, nachtrag, ohneNamen = schalterAn(P16_SCHALTER) }) {
@@ -36,7 +36,7 @@ export function nachtragDokument({ projekt, nachtrag, ohneNamen = schalterAn(P16
       kpiBlock([
         { label: tt("Nachtrag"), wert: n.nr || "—" },
         { label: tt("Menge"), wert: `${mengeDe(n.menge)} ${n.einheit || ""}`.trim() },
-        { label: tt("Betrag"), wert: exEuro(n.betrag || 0) },
+        { label: tt("Betrag"), wert: betragKunde(n) },
         ...(n.betragBeantragt != null && +n.betragBeantragt !== +(n.betrag || 0) ? [{ label: tt("Beantragt"), wert: exEuro(n.betragBeantragt) }] : []),   // M10-B3 (04.12) : accord partiel — le montant demandé, à part
       ]),
       tabelleBlock({
@@ -44,8 +44,8 @@ export function nachtragDokument({ projekt, nachtrag, ohneNamen = schalterAn(P16
         kopf: [tt("Art"), tt("Betreff"), tt("Menge"), tt("Betrag")],
         ausrichtung: ["l", "l", "r", "r"],
         zeilen: [[n.typLabel || n.typ || "—", ohneNamen ? betreffKunde(n) : (n.betreff || "—"),
-          `${mengeDe(n.menge)} ${n.einheit || ""}`.trim(), exEuro(n.betrag || 0)]],
-        summe: [tt("Summe"), "", "", exEuro(n.betrag || 0)],
+          `${mengeDe(n.menge)} ${n.einheit || ""}`.trim(), betragKunde(n)]],
+        summe: [tt("Summe"), "", "", betragKunde(n)],
       }),
       textBlock((tt("Begründung") + ": " + oder(n.begruendung)), "hinweis"),
       // AUD-D14-008 : « automatisch erkannt » n'est vrai que pour un candidat de la machine (typ ≠ frei).
@@ -60,7 +60,7 @@ export function nachtragDokument({ projekt, nachtrag, ohneNamen = schalterAn(P16
 export function projektDokument({ projekt, ist, budget, ansicht = "kw" }) {
   const p = projekt || {};
   const reihen = ((ist && ist.perioden && ist.perioden[ansicht]) || []).map((z) => [
-    z.label, z.schichten, exZahl(z.stunden, 2), exEuro(z.verbraucht),
+    z.label, z.schichten, exZahl(z.stunden, 2), budget && budget.ohnePreis ? "—" : exEuro(z.verbraucht),
   ]);
   return neuesDokument({
     titel: tt("Projekt") + " — " + oder(p.titel || p.pnr),
@@ -86,7 +86,7 @@ export function projektDokument({ projekt, ist, budget, ansicht = "kw" }) {
         ausrichtung: ["l", "r", "r", "r"],
         zeilen: reihen,
         summe: [tt("Summe"), (ist && ist.schichten) || 0,
-          exZahl((ist && ist.gesamtStunden) || 0, 2), exEuro((ist && ist.verbraucht) || 0)],
+          exZahl((ist && ist.gesamtStunden) || 0, 2), budget && budget.ohnePreis ? "—" : exEuro((ist && ist.verbraucht) || 0)],
       }),
       ...(budget && budget.ohnePreis ? [textBlock(tt("Kein Preis hinterlegt — Budgetverbrauch nicht messbar"), "hinweis")] : []),
       ...(ist && ist.korrigiert ? [textBlock(tt(schalterAn("projekte:ist_korrektur_perioden") ? "Das Ist wurde von Hand korrigiert — Summe, Budget und Zeilen folgen der Korrektur (verteilt nach den Stunden im Plan)." : "Das Ist wurde von Hand korrigiert — Summe und Budget folgen der Korrektur; die Zeilen zeigen den Plan."), "hinweis")] : []),   // m1/ba-04 (revue F7) : la phrase de l'écran — sans elle, Summe ≠ lignes sans explication
@@ -127,7 +127,7 @@ export function ntAntragDokument({ projekt, antrag }) {
       ...(clean(k.nrKunde) ? [[tt("Nr. beim Auftraggeber"), clean(k.nrKunde)]] : []),
       [tt("Datum"), tagDe(k.datum) + (entwurf ? " (" + tt("Entwurf") + ")" : "")],
     ],
-    dateiname: dateiName("Nachtragsantrag", "pdf", [nameVon(projekt), clean(k.projektNr), clean(k.nachtragNr)].filter(Boolean).join("-")),
+    dateiname: dateiName("Nachtragsantrag", "pdf", [...new Set([nameVon(projekt), clean(k.projektNr), clean(k.nachtragNr)].filter(Boolean))].join("-")),
     bloecke: [
       kpiBlock([
         { label: tt("Budget bisher netto"), wert: exEuro(b.bisher || 0) },

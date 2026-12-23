@@ -916,7 +916,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📈")}</span>
           {/* n°89 (a) : le même en-tête portait la même contradiction. */}
-          <span className="sec-t" data-anker="projekte.verlauf">{tt("VERLAUF")}<span className="pj-sec-zahl"> <IstKopf ist={ist} /> · {euro(ist.verbraucht)}</span></span>{planLaedt && <span className="fns" data-anker="projekte.verlauf.plan-laedt"> {tt(PLAN_LAEDT_TEXT)}</span>}
+          <span className="sec-t" data-anker="projekte.verlauf">{tt("VERLAUF")}<span className="pj-sec-zahl"> <IstKopf ist={ist} /> · {stand.ohnePreis ? "—" : euro(ist.verbraucht)}</span></span>{planLaedt && <span className="fns" data-anker="projekte.verlauf.plan-laedt"> {tt(PLAN_LAEDT_TEXT)}</span>}
           <div className="sec-act no-print"><div className="pj-tabs pj-seg" role="group" aria-label={tt("Zeitraum")}>
             {[["kw", "KW"], ["monat", tt("Monat")], ["jahr", tt("Jahr")]].map(([k, l]) => (
               <button key={k} className={ansicht === k ? "on" : ""} onClick={() => { setAnsicht(k); setAufgeklappt(null); }}>{l}</button>))}
@@ -939,7 +939,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <td className="b" data-lbl={tt("Zeitraum")}>{z.label}</td>
                   <td className="r tnum" data-lbl={tt("Schichten")}>{z.schichten}</td>
                   <td className="r tnum" data-lbl={tt("Stunden")}>{stunden(z.stunden)}</td>
-                  <td className="r tnum" data-lbl={tt("Verbraucht")}>{euro(z.verbraucht)}</td>
+                  <td className="r tnum" data-lbl={tt("Verbraucht")}>{stand.ohnePreis ? "—" : euro(z.verbraucht)}</td>
                   <td className="c no-print"><button className="linkbtn"
                     onClick={() => setAufgeklappt(aufgeklappt === z.key ? null : z.key)}>
                     <span className="pj-rg-chev" aria-hidden="true" />{aufgeklappt === z.key ? tt("zu") : zw(z.baustellen.length, "Baustelle", "Baustellen")}</button></td>

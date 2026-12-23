@@ -14,7 +14,7 @@ import { STAMMDATEN_SCHALTER, stammdatenAn, stammdatenForm, stammdatenPatch } fr
 import { nachtragModell } from "../nachtragModell.js";
 import { BUDGET_BESTELLT_SCHALTER } from "../trackerSchalter1204.js";
 import * as zentrale from "../alarmZentrale.js";
-import { projektDokument } from "../export.js";
+import { projektDokument, nachtragDokument } from "../export.js";
 import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
 import { nachtragAutorGlocke } from "../nachtragAutor.js";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -173,5 +173,18 @@ describe("LV einstellen", () => {
     await queryClient.fetchQuery({ queryKey: qk, queryFn: () => { throw new Error("Netz weg (erfunden)"); }, retry: false }).catch(() => null);
     const html = zeige(); queryClient.setQueryDefaults(qk, {}); queryClient.clear();
     expect(html).toContain("nicht gelesen"); expect(html).not.toContain("nm-cockpit-register");
+  });
+});
+
+describe("PDF : sans prix, pas de « 0,00 € »", () => {
+  const nr = (x) => JSON.stringify(x).replace(/\u00a0/g, " ");
+  it("Nachtrag sans montant : « noch nicht beziffert » ; avec montant : le montant", () => {
+    const d = (betrag) => nr(nachtragDokument({ projekt: { titel: "P" }, nachtrag: { nr: "N-1", typ: "frei", betreff: "x", menge: 7.5, einheit: "h", status: "erfasst", betrag } }));
+    expect(d(0)).toContain("noch nicht beziffert"); expect(d(0)).not.toContain("0,00 €"); expect(d(12.5)).toContain("12,50 €"); expect(d(12.5)).not.toContain("beziffert");
+  });
+  it("Projekt sans prix : « — » dans chaque ligne ; avec prix : les montants", () => {
+    const ist = { perioden: { kw: [{ label: "KW 1", schichten: 1, stunden: 8, verbraucht: 0 }] }, schichten: 1, gesamtStunden: 8, verbraucht: 0 };
+    const d = (ohnePreis) => nr(projektDokument({ projekt: { titel: "P" }, ist, budget: { gesamt: 100, verbraucht: 0, rest: 100, ohnePreis } }));
+    expect(d(true)).not.toContain("0,00 €\"]"); expect(d(false)).toContain("0,00 €");
   });
 });
