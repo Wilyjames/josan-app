@@ -38,7 +38,7 @@ export const VERLUST_TEXTE = Object.freeze({
   artikelPflicht: "Artikel wählen",
   mengeNull: "Menge muss größer 0 sein",
   mehrAlsLager: "So viel ist nicht im Lager — höchstens {max}",
-  offen: "Auf dieser Baustelle ist noch {menge} draußen — der Verlust wird über diese Ausgabe gebucht.",
+  offen: "Auf dieser Baustelle noch draußen: {menge} — der Verlust wird über diese Ausgabe gebucht.",
   nachtraeglich: "Keine offene Ausgabe auf dieser Baustelle — der Verlust wird nachträglich gebucht: der Lagerbestand sinkt, keine vergangene Woche wird geändert.",
   datumZukunft: "Das Datum liegt in der Zukunft",
   bereitsStorniert: "Dieser Verlust ist bereits storniert",

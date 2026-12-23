@@ -22,7 +22,7 @@
 // ============================================================
 import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
 import { tt } from "../../../i18n.js";
-import { anrufHref } from "../../../lib/kontakt.js"; import { abHeute } from "../../../lib/abHeute1223.js";
+import { anrufHref } from "../../../lib/kontakt.js"; import { abHeute } from "../../../lib/abHeute1223.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { UNTERKUNFT_KEY } from "../repository.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
 import { optionenAus, datumDe, zahlDe, einheitFuer } from "../../gemeinsam/modulNavigation.js";
@@ -62,6 +62,7 @@ export function BedarfLegende() {
 export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], baustellenAdr = {}, regeln = null, onOeffnen, max = 8 }) {
   const liste = useMemo(() => neueAnfragen({ weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln, wochen: 4 }),
     [weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln]);
+  const lf = useLeseFehler(UNTERKUNFT_KEY); if (lf && !unterkuenfte.length) return null;   // A4 (23.12) : Häuser nicht gelesen ≠ alle ohne Bett — das Banner des Bereichs sagt es
   const n = liste.length;
   const gezeigt = liste.slice(0, max);
   const gruppen = [];
@@ -208,7 +209,7 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
     [nav.kw, weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln]);
   const personen = nav.treffer(lage.personen, BEDARF_PERSON_SUCHFELDER, { pruefer: BEDARF_PERSON_PRUEFER });
   const darf = darfSchreiben("unterkunft", drole, schreibRechte);   // UK-07 (08-B7) : la surcharge des Stammdaten
-  const [gewaehlt, setGewaehlt] = useState(() => new Set());
+  const [gewaehlt, setGewaehlt] = useState(() => new Set()); const lf = useLeseFehler(UNTERKUNFT_KEY);
   const [laeuft, setLaeuft] = useState(false);
   const rufe = useRef({});
   const umschalten = (id) => setGewaehlt((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
@@ -236,7 +237,7 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
     ? [{ schluessel: "", label: "", anzahl: personen.length, eintraege: personen }]
     : nav.gruppieren(personen, gruppe === "status" ? (p) => p.status : "baustelle",
       { label: gruppe === "status" ? (s) => `${STATUS_ZEICHEN[s] || ""} ${tt(BEDARF_STATUS[s] || s)}` : undefined, ohne: "Ohne Baustelle" });
-  const S = lage.summe;
+  const S = lage.summe; if (lf && !unterkuenfte.length) return null;   // A4 (23.12) : ohne gelesene Häuser wäre jeder « offen » — das Banner des Bereichs sagt es
 
   return (
     <div className="stk ukb" data-anker="unterkunft.bedarf">
