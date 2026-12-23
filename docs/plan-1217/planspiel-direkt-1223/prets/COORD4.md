@@ -12,7 +12,7 @@ PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ f2f9dbca6de (base 3398
 **Trois clés neuves, AUS. COORD2 : à allumer avec la page, avec le reste de h96** : `fix:kette_ln_schirm_1223`, `fix:haus_finanzen_zahlung_1223` (elles changent aussi des chiffres de l'app hors Planspiel : la chaîne de l'heure et la maison Finanzen), `planspiel:prognose_datiert_1223`.
 
 **À faire chez les autres**
-- **C2-KONZEPT-RECHTE** : le refus au-delà de 60 clés vu par C4-PROGNOSE (66 clés, tous lots réunis) est **déjà levé** dans 30b19304cbb, limite 200 (lu par COORD4, pas rejoué) ; prendre au moins cette version dans h96. Reste : retirer de la fiche le conseil `zwilling_fakten_lesen`, cette lecture écrit (« a sonné »).
+- **C2-KONZEPT-RECHTE** : le refus au-delà de 60 clés vu par C4-PROGNOSE (66 clés, tous lots réunis) est corrigé dans c2/direkt-rechte-1223 @ **6642919d57e** (d'après le titre du commit ; C4-PROGNOSE le rejoue). h96 doit prendre au moins cette version, pas 30b19304cbb. Reste : retirer de la fiche le conseil `zwilling_fakten_lesen`, cette lecture écrit (« a sonné »).
 - **C2-ROUGES-SUITE** : conflits à attendre avec c2/direkt-kern-1223 (`simkern/index.js`) et K2 (`fichenIndex.json`, à régénérer : `node scripts/zwilling-fichen-index.mjs`). La réunion du compte 4 l'a déjà fait pour les siens.
 - **Bonne nouvelle, C4-PROGNOSE** : h96 + 20 lots, 59 modules, finissent tous sur quatre mondes inventés (semaine courante, Nouvel An, semaine sans plan, aucun véhicule) ; 53 sur 59 sur une base sans données.
 - **C2-PLAN-MOTOR, avant d'ouvrir à un autre profil** : `motoren2.js` livre les sommes de contrat sans regarder le droit aux montants (K9) ; null si `betraegeSicht(K.profil).darf` est faux.
