@@ -134,6 +134,8 @@ function kwMontag(kw, jahr, heute) {
   const von = (y) => { const d = mittag(`${y}-01-04`); return berlinTagPlus(montagVon(berlinTag(d)), (kw - 1) * 7); };
   return jahr ? von(j) : [j - 1, j, j + 1].map(von).sort((a, b) => Math.abs(mittag(a) - mittag(heute)) - Math.abs(mittag(b) - mittag(heute)))[0];
 }
+/** « heute und morgen », dans les six langues (pas « heute Morgen », qui est ce matin). Texte sans accent, minuscule. */
+export const HEUTE_UND_MORGEN = /\b(heute|aujourd'?hui|aujourd hui|today|bugun|dzis|dzisiaj|azi|astazi)\s*(und|et|and|ve|i|si|,|\+|&|\/)\s*(morgen|demain|tomorrow|yarin|jutro|maine)\b/;
 export function zeitLesen(text, jetzt) {
   const n = flach(text), heute = berlinTag(jetzt ? new Date(jetzt) : new Date());
   const z = { heute, tag: null, woche: wocheAus(montagVon(heute)), monat: heute.slice(0, 7), monate: [], tage: null, genannt: null, spur: null };
@@ -167,7 +169,7 @@ export function zeitLesen(text, jetzt) {
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const SUITE = /^(und|et|and|ve|si|i|a|was ist mit|et pour|what about|peki|co z|dar)\b/;
 const ORT_VOR = new Set(["auf", "in", "bei", "fur", "von", "nach", "sur", "a", "pour", "at", "on", "for", "na", "w", "dla", "pe", "la", "pentru", "icin", "baustelle", "chantier", "site"]);
-const RUECKBLICK = /^(ma-f5|lohn-|wi-|fuel-f4|fz-f5|pers-f7)/;
+const RUECKBLICK = /^(ma-f5|ma-f13|lohn-|wi-|fuel-f4|fz-f5|pers-f7)/;
 /** idée dite → la catégorie de coûts de la Statistik (kostenKategorien.js). */
 const KOSTENART = [["tank", "kraftstoff"], ["haus", "unterkunft"], ["psa", "psa_kleidung"], ["schulung", "ausbildung"], ["material", "material"], ["fahrzeug", "kfz"]];
 const satzNorm = (t) => teile(t).join(" ");
@@ -205,7 +207,9 @@ export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher 
     const dazu = [...rest, ...(f.baustelle ? ["baustelle"] : []), ...(f.person ? ["person"] : []), ...(f.fahrzeug ? ["fahrzeug"] : []), ...(f.artikel ? ["material"] : []), ...(f.auftrag ? ["auftrag"] : []), ...(f.kunde ? ["kunde"] : [])];
     idee = besteRegel(dazu, ma) || (weg.size ? besteRegel(alleWorte, ma) : null);
     const nurCase = f.person || f.baustelle || f.kunde || f.fahrzeug || f.auftrag || zeit.genannt || f.offen;
-    if (vorher && vorher.id && nurCase && (SUITE.test(flach(text).trim()) || alleWorte.length <= 3) && (!idee || rest.length <= 4)) {
+    // Trois mots avec un sujet à eux (« Wer fährt morgen? ») sont une nouvelle question, pas la suite de la précédente.
+    const eigen = !!idee && [...ideen(alleWorte)].some((i) => !LEER.has(i));
+    if (vorher && vorher.id && nurCase && (SUITE.test(flach(text).trim()) || (alleWorte.length <= 3 && !eigen)) && (!idee || rest.length <= 4)) {
       const alt = vorher; idee = { id: alt.id };
       for (const k of ["person", "baustelle", "kunde", "fahrzeug", "artikel", "haus", "auftrag"]) if (!f[k] && alt[k]) f[k] = alt[k];
       if (!zeit.genannt && alt.zeit) f.zeit = { ...alt.zeit, heute: zeit.heute };
@@ -221,6 +225,6 @@ export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher 
     const da = ideen(alleWorte), art = KOSTENART.find(([k]) => da.has(k));
     f.kostenart = art ? art[1] : (f.suite && vorher.kostenart) || null; if (art) f.verstanden.push({ feld: "kostenart", wert: art[1], text: alleWorte.find((w) => ideen([w]).has(art[0])) || art[1] });
   }
-  if (f.zeit.genannt && !f.suite) { const w = f.zeit; f.verstanden.push({ feld: "zeit", wert: w.tag || w.monat, text: w.genannt === "tag" ? w.tag : w.genannt === "woche" ? `KW ${w.woche.kw}` : `${MONATE[+w.monat.slice(5, 7) - 1]} ${w.monat.slice(0, 4)}` }); }
+  if (f.zeit.genannt && !f.suite) { const w = f.zeit; f.verstanden.push({ feld: "zeit", wert: w.tag || w.monat, text: ma && HEUTE_UND_MORGEN.test(flach(text)) ? "heute und morgen" : w.genannt === "tag" ? w.tag : w.genannt === "woche" ? `KW ${w.woche.kw}` : `${MONATE[+w.monat.slice(5, 7) - 1]} ${w.monat.slice(0, 4)}` }); }
   return { id: idee.id, ...f };
 }

@@ -1,10 +1,12 @@
 // S1-FRAGEN · Ich als Mitarbeiter : seulement ses données, le jour dit respecté, des heures sans montant. Noms inventés.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import fs from "node:fs";
 import { fragenStellen, frageAntworten } from "../index.js";
 import { GLOSSAR_MA, MITARBEITER } from "../leser/mitarbeiter.js";
 import { stundenModule, stundenRechner } from "../../../../../modules/assistent/wissen/fragen-quellen/mitarbeiter.js";
 import { welt as W, wochen } from "./welt.js";
+import { schalterLeserSetzen } from "../../../../schalterKarte.js";
+import { setBestaetigungsTor } from "../../../../woche.js";
 import { mappe, quellen } from "./welt-mitarbeiter.js";
 
 const ich = { drole: null, person: { name: "Max Muster", maId: "m1" } };
@@ -21,6 +23,58 @@ describe("S1-FRAGEN · Mitarbeiter", () => {
     expect(text(frag("Was ist heute meine Schicht?"))).not.toMatch(/Ben|Anna/); expect(frag("Was ist heute meine Schicht?").antwort.ziel).toMatchObject({ tab: "plan", weekTag: "KW51", tag: 2 });
     const w = welt(); w.jetzt = "2026-12-18T05:00:00"; w.fragen = {}; expect(frag("Was ist heute meine Schicht?", ich, w).antwort.kopf).toBe("Deine Nachtschicht läuft noch bis 06:00 Uhr: Gleis Beispiel.");
     const leer = { ...welt(), maWochen: wochen().slice(0, 1) }; expect(frag("Was ist heute meine Schicht?", ich, leer).antwort.gemessen).toBe(false);
+  });
+  it("ma-f11: was ich noch bestätigen muss, nur meine kommenden Schichten; ohne Antwortstand keine Null", () => {
+    setBestaetigungsTor(null); expect(frag("Was muss ich noch bestätigen?").antwort.gemessen).toBe(false);
+    setBestaetigungsTor({ ab: "2026-01-01", conf: {}, conf2: {} });
+    try { const e = frag("Was muss ich noch bestätigen?"); expect(e.antwort.kopf).toMatch(/^Du musst noch \d+ Schichten bestätigen\.$/); expect(text(e)).not.toMatch(/Ben|Anna/); expect(e.antwort.zeilen[0].text).toContain("16.12.2026"); } finally { setBestaetigungsTor(null); }
+  });
+  it("ma-f1: heute und morgen sind zwei Tage, « heute Morgen » nur einer", () => {
+    for (const t of ["Meine Schicht heute und morgen", "ma vacation aujourd'hui et demain", "my shift today and tomorrow", "bugün ve yarın vardiyam", "moja zmiana dziś i jutro", "tura mea azi și mâine"]) { const e = frag(t); expect([t, e.antwort.kopf]).toEqual([t, "Heute und morgen: Du hast 3 Schichten."]); expect(e.antwort.zeilen).toHaveLength(3); }
+    expect(frag("Meine Schicht heute Morgen").antwort.kopf).toMatch(/^Heute arbeitest du/);
+  });
+  it("kurze Frage mit eigenem Thema ist keine Fortsetzung; « und am Samstag? » schon", () => {
+    const vor = frag("Wo arbeite ich morgen?").frageStand, nach = (t) => fragenStellen(t, ich, { ...welt(), fragenVorher: vor }).frageStand.id;
+    expect(nach("Wer fährt morgen?")).toBe("ma-f8"); expect(nach("und am Samstag?")).toBe("ma-f1"); expect(nach("Am Samstag?")).toBe("ma-f1"); expect(frag("Schicht heute und morgen").verstanden.map((v) => v.text)).toContain("heute und morgen");
+  });
+  it("ma-f8: ohne bestätigte Fahrgemeinschaft sagt der Plan, wer mit Auto eingetragen ist", () => {
+    const lauf = (name) => { const w = welt(); w.fragen = mit("maFahrten", { fahrten: [], hand: [] }).fragen; for (const b of w.maWochen[1].blocks) for (const p of b.pers) for (const d of p.perDay) if (d.gemeldet === name) d.auto = "x"; return frag("Wer fährt am Donnerstag?", ich, w); };
+    expect(lauf("Max Muster").antwort.kopf).toBe("Morgen laut Plan: du fährst selbst."); const b = lauf("Beispiel Ben"); expect(b.antwort.kopf).toBe("Morgen laut Plan: mit Auto ist Beispiel Ben eingetragen."); expect(b.antwort.grenze).toContain("Fahrgemeinschaft"); expect(lauf("").antwort.kopf).toContain("in keiner bestätigten Fahrgemeinschaft");
+  });
+  it("ma-f12: die fehlenden Belege wie auf « Tanken »; nicht gelesen ist keine Null", () => {
+    for (const t of ["Welche Belege fehlen von mir?", "Welche Tankbelege fehlen von mir?"]) { const e = frag(t); expect([t, e.frageStand.id, e.antwort.kopf]).toEqual([t, "ma-f12", "Von dir fehlt noch 1 Tankbeleg."]); expect(text(e)).toContain("14.12.2026: Bahnhof Muster, Beleg fehlt"); expect(text(e)).toContain("Gleis Beispiel, du kannst den Beleg schon schicken"); expect(text(e)).not.toContain("01.12.2026"); expect(e.antwort.ziel).toEqual({ tab: "tank" }); }
+    expect(frag("Welche Belege fehlen von mir?", ich, mit("maBelege", null)).antwort.gemessen).toBe(false); expect(frag("Welche Belege fehlen von mir?", ich, mit("maBelege", [])).antwort.kopf).toContain("keine Tankanfrage");
+  });
+  it("ma-f12: die Quelle gibt nur seine Anfragen heraus, ohne Betrag", async () => {
+    vi.resetModules(); const zeile = (id, maId, mehr) => ({ id, maId, status: "angenommen", betragFreigegeben: 77, schichtInfo: { datum: "2026-01-05", baustelle: "Bahnhof Muster" }, transaktion: { id: `x${id}`, betrag: 77, gesendetAm: "2026-01-04" }, beleg: null, ...mehr });
+    vi.doMock("../../../../../modules/kraftstoff/repository.js", () => ({ FUELREQ_KEY: "state:fuelreq", kraftstoffRepository: { uebersicht: async () => ({ anfragen: [zeile("a", "m1"), zeile("b", "m1", { beleg: { status: "hochgeladen" } }), zeile("c", "m2")] }) } }));
+    const { QUELLEN } = await import("../../../../../modules/assistent/wissen/fragen-quellen/mitarbeiter.js"), l = await QUELLEN.maBelege({ person: { name: "Max Muster", maId: "m1" } });
+    expect(l.map((a) => [a.id, a.fehlt])).toEqual([["a", true], ["b", false]]); expect(JSON.stringify(l)).not.toMatch(/77|betrag/); expect(await QUELLEN.maBelege({ person: { name: "Max Muster", maId: "" } })).toBe(null); vi.doUnmock("../../../../../modules/kraftstoff/repository.js");
+  });
+  it("ma-f13: ob die Lohnabrechnung da ist, nie ein Betrag", () => {
+    const e = frag("Ist meine Lohnabrechnung da?"); expect(e.antwort.kopf).toBe("Deine neueste Lohnabrechnung ist November 2026."); expect(text(e)).toContain("Oktober 2026, bereitgestellt am 12.11.2026, Datei nicht mehr vorhanden"); expect(text(e)).not.toMatch(/€|EUR/); expect(e.antwort.ziel).toEqual({ tab: "profil" });
+    expect(frag("Lohnabrechnung November").antwort.kopf).toBe("Ja, deine Lohnabrechnung November 2026 ist da."); expect(frag("Lohnabrechnung Dezember").antwort.kopf).toBe("Nein, für Dezember 2026 ist noch keine Lohnabrechnung abgelegt.");
+    expect(frag("Ist meine Lohnabrechnung da?", ich, mit("maAbrechnungen", null)).antwort.gemessen).toBe(false);
+    for (const t of ["Wie viel verdient Ben?", "Wer hat welchen Lohn?"]) expect([t, frag(t)?.frageStand?.id ?? null]).toEqual([t, null]);
+  });
+  it("ma-f13: in der geliehenen Ansicht (ohne eigenes Konto) wird keine Lohnabrechnung gelesen", async () => {
+    vi.resetModules(); const lesen = vi.fn(async () => [{ id: "l", monat: "2026-11", ts: "2026-12-11", fileId: "f", fname: "GEHEIM.pdf" }]); vi.doMock("../../../../../modules/lohn/meineAbrechnungen.js", () => ({ meineLohnabrechnungen: lesen }));
+    const { QUELLEN } = await import("../../../../../modules/assistent/wissen/fragen-quellen/mitarbeiter.js"), person = { name: "Max Muster", maId: "m1" };
+    expect(await QUELLEN.maAbrechnungen({ person, kontoId: null })).toBe(null); expect(lesen).not.toHaveBeenCalled(); expect(await QUELLEN.maAbrechnungen({ person, kontoId: "k1" })).toEqual([{ id: "l", monat: "2026-11", ts: "2026-12-11", datei: true }]); vi.doUnmock("../../../../../modules/lohn/meineAbrechnungen.js");
+  });
+  it("ma-f14: was abgelaufen ist und bald abläuft; ein ärztlicher Titel wird nicht genannt", () => {
+    const e = frag("Läuft ein Nachweis von mir ab?"); expect(e.antwort.kopf).toBe("1 Nachweis ist abgelaufen, 1 läuft in den nächsten 30 Tagen ab."); expect(text(e)).toContain("Ersthelfer: abgelaufen am 10.12.2026"); expect(text(e)).toContain("gültig bis 30.12.2026, noch 14 Tage"); expect(text(e)).toContain("als ungültig geprüft"); expect(text(e)).not.toMatch(/Tauglich|G25/);
+    expect(frag("Wann läuft mein Führerschein ab?").antwort.kopf).toBe("Führerschein: gültig bis 31.01.2030."); const N = quellen().maNachweise;
+    const ohne = frag("Wann läuft mein Führerschein ab?", ich, mit("maNachweise", { ...N, fuehrerschein: undefined })); expect(ohne.antwort.gemessen).toBe(false); expect(frag("Wann läuft mein Führerschein ab?", ich, mit("maNachweise", { ...N, fuehrerschein: null })).antwort.kopf).toBe("Für dich ist kein Führerschein hinterlegt.");
+    expect(frag("Läuft ein Nachweis von mir ab?", ich, mit("maNachweise", { liste: [], fuehrerschein: null })).antwort.kopf).toBe("In deinem Profil ist kein Nachweis hinterlegt."); expect(frag("Läuft ein Nachweis von mir ab?", ich, mit("maNachweise", { liste: [N.liste[2]], fuehrerschein: null })).antwort.kopf).toBe("In den nächsten 30 Tagen läuft kein Nachweis ab. Der nächste am 01.08.2027.");
+  });
+  it("ma-f15: krank melden zeigt den Weg und schickt nichts; der Auftrag geht vor, wenn er an ist", () => {
+    const e = frag("Ich möchte mich krank melden"); expect(e.antwort.kopf).toContain("Krankmeldung"); expect(e.antwort.ziel).toEqual({ tab: "chat" }); expect(text(e)).toContain("schickt nichts"); expect(frag("Wie viele Tage war ich krank?")?.frageStand?.id).not.toBe("ma-f15");
+    schalterLeserSetzen(() => ({ "josan.antrag_arten": "ein" })); try { expect(frag("Ich bin krank")).toBe(null); expect(frag("Wie melde ich mich krank?").frageStand.id).toBe("ma-f15"); } finally { schalterLeserSetzen(null); }
+  });
+  it("ma-f6: ob der Urlaub genehmigt ist", () => {
+    expect(frag("Ist mein Urlaub genehmigt?").antwort.kopf).toBe("1 Urlaubsantrag wartet noch auf Antwort.");
+    const U = quellen().maUrlaub, e = frag("Ist mein Urlaub genehmigt?", ich, mit("maUrlaub", { ...U, antraege: [{ ...U.antraege[0], status: "abgelehnt" }] })); expect(e.antwort.kopf).toBe("Vor dir liegt gerade kein genehmigter Urlaub."); expect(text(e)).toContain("Abgelehnt: 28.12.2026 bis 29.12.2026");
   });
   it("ma-f2: der Treffpunkt der nächsten Schicht, mit der Abfahrt; fehlend wird gesagt", () => {
     const e = frag("Wo ist der Treffpunkt?"); expect(e.antwort.kopf).toBe("Heute ist der Treffpunkt: Tor Nord."); expect(text(e)).toContain("Parkplatz Süd, 05:00 Uhr");

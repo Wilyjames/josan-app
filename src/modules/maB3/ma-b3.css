@@ -108,9 +108,12 @@
 .maapp .mx-tk-verlust-haken{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--mx-ziel);cursor:pointer}
 /* AUDIT 08.12 (a, clé fuhrpark:audit_fix_1208) — Notfall-Tankung « Getankt am » : `.maapp .mx-fld input` repeignait
    l'encre de l'input natif de DatumFeld (la règle de la maison la rend transparente sous le calque) : le gabarit du
-   navigateur et le calque « Datum wählen » se superposaient. Ici seulement : l'input redevient transparent, lisible au focus. */
-.maapp .mx-fld .datum-feld.fp1208-datum input[type=date]{color:transparent;caret-color:transparent}
-.maapp .mx-fld .datum-feld.fp1208-datum input[type=date]:focus{color:var(--tinte);caret-color:auto}
+   navigateur et le calque « Datum wählen » se superposaient. CSS-TELEFON 23.12 : même défaut sous « Tag nachmelden » (Stunden) : la règle vaut pour chaque date du MA. L'input redevient transparent, lisible au focus. */
+.maapp .mx-fld .datum-feld input[type=date]{color:transparent;caret-color:transparent}
+.maapp .mx-fld .datum-feld input[type=date]:focus{color:var(--tinte);caret-color:auto}
+
+/* CSS-TELEFON 23.12 : « Neue Anfrage » et la carte « Nach deinem Plan » se touchaient */
+.maapp .mx-tkh [data-anker="tank.plan-vorschlag"]{margin-top:var(--sp-3)}
 
 /* 18.11.2026 · HOTFIX DESIGN (propriétaire, capture de l'écran Tank au téléphone) — « Ohne Anfrage getankt? »
    (TankMa.jsx, `mx-btn line mx-hcta`, data-a="tkNotfall") n'est plus un 2e bloc BLANC dans le héros sombre .mx-tkh :

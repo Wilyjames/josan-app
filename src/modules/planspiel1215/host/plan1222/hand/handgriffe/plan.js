@@ -92,6 +92,16 @@ export const ersatz = {
   ziel: planZiel, zielName: "Wochenplan",
 };
 
+/** Ce que les pas d'avant changent dans cette semaine : [case, personne qui y entre]. */
+const eintritte = (w, p) => ((p && p.davor) || []).filter((a) => a && (a.art === ART.ersatz || a.art === ART.besetzen) && (a.werte || {}).weekTag === w.weekTag)
+  .map((a) => ({ ...ort(a.werte), name: txt(a.art === ART.ersatz ? a.werte.ersatz : a.werte.name), id: txt(a.art === ART.ersatz ? a.werte.ersatzMaId : a.werte.maId) })).filter((e) => e.name);
+/** La semaine telle qu'elle sera à l'envoi (rien n'est écrit) : l'app compte ALORS qui reçoit le plan. Lue telle quelle, la liste disait « geht an 1 Person » en nommant
+ *  quelqu'un d'autre que la personne choisie ; et qui n'a plus aucune Schicht après le remplacement ne reçoit rien (les deux vus en Staging le 23.12.2026). */
+export const wocheNachher = (woche, rein) => rein.reduce((x, e) => ({ ...x, blocks: (x.blocks || []).map((b, bi) => (bi !== e.block || !b ? b : { ...b, pers: (b.pers || []).map((z, i) => (i !== e.pi || !z || !z.perDay ? z : { ...z, perDay: z.perDay.map((c, d) => {
+  if (d !== e.tag || !c) return c;
+  const steht = txt(c.abgerechnet) || txt(c.gemeldet);
+  return gleich(steht, e.name) ? c : steht ? { ...c, abgerechnet: e.name, abMaId: e.id } : { ...c, gemeldet: e.name, maId: e.id };
+}) })) })) }), woche);
 export const planSenden = {
   art: ART.planSenden, titel: "Plan senden", bereich: "plan", neu: [["whatsapp"]],
   async lesen(w, p) {
@@ -100,13 +110,20 @@ export const planSenden = {
     const s = (await p.senden()).lage({ week: woche, waState: f.waState, stammdaten: f.stammdaten });
     return { offen: s.zuSenden.length, namen: [...s.zuSenden].sort().join(", ") };
   },
+  /** Qui recevra le plan au moment de l'envoi, après les pas d'avant ; aucun pas d'avant → null (l'état lu suffit). Jamais dans `lesen` : au « Ja » l'état est relu SANS ces pas et doit être le même. */
+  async vorschau(w, l, p) {
+    const rein = eintritte(w, p), f = p.fenster(), woche = wocheApp(p, w.weekTag);
+    if (!rein.length || !woche) return null;
+    const s = (await p.senden()).lage({ week: wocheNachher(woche, rein), waState: f.waState, stammdaten: f.stammdaten });
+    return rein.reduce((x, e) => (x.some((n) => gleich(n, e.name)) ? x : [...x, e.name]), [...s.zuSenden]).sort();   // qui entre par un pas d'avant a toujours un plan nouveau
+  },
   pruefen(w, l, p) {
-    if (!l.offen && !(p.davor || []).some((a) => (a.art === ART.ersatz || a.art === ART.besetzen) && (a.werte || {}).weekTag === w.weekTag)) return "Alle Eingeplanten haben den aktuellen Plan schon.";
+    if (!l.offen && !eintritte(w, p).length) return "Alle Eingeplanten haben den aktuellen Plan schon.";
     const f = p.fenster();
     return typeof f.setMsgs === "function" && typeof f.setWaState === "function" ? "" : { schirm: "Das Senden geht nur im Wochenplan." };
   },
-  satz: (w, l) => (l && !l.offen ? `Danach geht der neue Plan für die ${wocheText(w.weekTag)} an alle, bei denen sich etwas ändert. Die App fragt vor dem Senden noch einmal.` : `Der Plan für die ${wocheText(w.weekTag)} geht an ${l ? l.offen : "nicht gelesen"} ${l && l.offen === 1 ? "Person" : "Personen"}. Die App fragt vor dem Senden noch einmal.`),
-  betroffen: (w, l) => (l && l.namen ? l.namen.split(", ") : []),
+  satz: (w, l, p, an) => { const n = an ? an.length : l ? l.offen : null; return n === 0 ? `Danach geht der neue Plan für die ${wocheText(w.weekTag)} an alle, bei denen sich etwas ändert. Die App fragt vor dem Senden noch einmal.` : `Der Plan für die ${wocheText(w.weekTag)} geht an ${n === null ? "nicht gelesen" : n} ${n === 1 ? "Person" : "Personen"}. Die App fragt vor dem Senden noch einmal.`; },
+  betroffen: (w, l, p, an) => an || (l && l.namen ? l.namen.split(", ") : []),
   zurueck: { moeglich: false, satz: "Nicht rückgängig: eine gesendete Nachricht bleibt gesendet." },
   async tun(w, l, p) {
     const f = p.fenster(), woche = wocheApp(p, w.weekTag), s = await p.senden();

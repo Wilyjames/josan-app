@@ -3,6 +3,7 @@ import { supabase } from "../../../supabase.js";
 import { kontextNeu } from "../../planspielFassung/direkt/kontext.js";
 import { dauerlaufNeu } from "../../planspielFassung/direkt/dauerlauf.js";
 import { horchen } from "../../planspielFassung/host/horchen.js";
+import { konto, werVon } from "./konto.js";
 import { zwillingEchtzeit } from "../../zwillingZustand/echtzeit.js";
 
 /** La garde de Z5 : une lecture et un rangement, par compte et par droits. Fonction absente ou refusée : rien de gardé, et l'écran attend le calcul. */
@@ -12,14 +13,13 @@ const ablage = (wer) => ({
   async holen() { const { data, error } = await supabase.rpc(LESEN, {}); return error || !data || !data.inhalt ? null : { ...data.inhalt, gelesen: Date.parse(data.gelesen) }; },
   async ablegen({ FAELLE, DRAN, gelesen }) { if (zuletzt.wer === wer && gelesen - zuletzt.am < ABSTAND_MS) return; zuletzt = { wer, am: gelesen }; await supabase.rpc(ABLEGEN, { p_gelesen: new Date(gelesen).toISOString(), p_inhalt: { FAELLE, DRAN } }); },
 });
-const konto = () => { try { return window.storage.kontoId() || ""; } catch { return ""; } };
 /** Les maisons que les Fälle ouvrent (faelle_a, faelle_b, faelle/*.js : `haus`, `hausVon`, `linkHaus`) ou vers lesquelles leurs liens mènent. */
 export const HAEUSER = Object.freeze(["wochenplan", "mitarbeiter", "baustelle", "fuhrpark", "unterkunft", "material", "kraftstoff", "berichte", "verwaltung", "qm", "antraege", "profil/einsatzleiter"]);
 export function berechnetPorten(profil) {
-  const k = konto(), wer = `${k}|${profil}`;
+  const k = konto(), wer = werVon(profil);
   return {
     wer, gilt: () => konto() === k, ablage: ablage(wer),
-    lauf: (o) => dauerlaufNeu({ ...o, gleichzeitig: 2, ruheMs: 2000, ruheMaxMs: 10000,
+    lauf: (o) => dauerlaufNeu({ ...o, gleichzeitig: 3, ruheMs: 2000, ruheMaxMs: 10000,
       // erst : « bau » lit seulement les maisons dont les cas ont besoin, pas les 34 ; Finanzen et Projekte n'y donnent qu'un lien
       kontext: (alt) => Object.assign(kontextNeu({ sb: supabase, profil, alt }), { erst: HAEUSER }) }),
     // sans « uhr » : elle ferait tout relire chaque minute ; horchen.js redemande de lui-même ce qui ne sonne pas, toutes les 5 minutes

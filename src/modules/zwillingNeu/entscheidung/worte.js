@@ -61,15 +61,14 @@ export function wegTitel(titel, personen, fahrzeuge, auto = false) {
   if (t && !/^\d+ (Person|Fahrzeug|Bett)|^(Neu einteilen|Nacharbeiten)$/.test(t)) return t;
   const wer = da.length ? `${da.length > 2 ? `${da.slice(0, 2).join(", ")} und ${da.length - 2} weitere` : und(da)} ${da.length === 1 ? "springt ein" : "springen ein"}` : "";
   const wagen = fz.length === 1 ? (auto ? `${ohneKlammer(fz[0].name)} nehmen${fz[0].fahrer ? `, ${fz[0].fahrer} fährt` : ""}` : `${ohneKlammer(fz[0].name)} kommt dazu`) : fz.length ? (auto ? `${fz.length} andere Fahrzeuge nehmen` : `${fz.length} Fahrzeuge kommen dazu`) : "";
-  return (auto ? [wagen, wer, da.length && !fz.length ? "Fahrzeug nicht gelesen" : ""] : [wer, wagen]).filter(Boolean).join(", ") || t || "Neu einteilen";
+  return (auto ? [wagen, wer] : [wer, wagen]).filter(Boolean).join(", ") || t || "Neu einteilen";
 }
-/**
- * Ce qui se perd si rien n'est fait : « 22,5 Std., morgen ». Le Fall compte parfois une seule personne (« 7,5 Std. dieser Stelle »), un Weg toute l'équipe :
- * ce qu'un Weg peut sauver est perdu sans lui, le plus grand des deux est donc le vrai. Sans jours connus : "", jamais un nombre d'heures seul.
- */
-export function verlustVon(stunden, zeitraum, wege) {
-  const w = wege.filter((x) => x.gerettet != null).sort((a, b) => b.gerettet - a.gerettet)[0], [h, z] = w && w.zeitraum && w.gerettet > (stunden ?? 0) ? [w.gerettet, w.zeitraum] : [stunden, zeitraum];
-  return h && z ? `${zahl(h)} Std., ${z}` : "";
+/** Ce qui se perd si rien n'est fait : « 22,5 Std., morgen ». Le Fall compte la Schicht entière, comme ses Wege (faelle_a.js). Sans jours connus : "", jamais un nombre d'heures seul. */
+export const verlustVon = (stunden, zeitraum) => (stunden && zeitraum ? `${zahl(stunden)} Std., ${zeitraum}` : "");
+/** À quoi tient ce Weg, en une phrase ; "" = à rien. `bett` : aucun lit n'est libre. `offen` : ce que l'app n'a pas pu vérifier pour les personnes. */
+export function bedingungVon(bett, offen) {
+  const l = [...new Set(offen.map(fkt))], rest = l.length > 2 ? `${l.slice(0, 2).join(", ")} und ${l.length - 2} weitere` : l.join(", ");
+  return [bett ? "Nur, wenn ein Bett gefunden wird." : "", rest ? `Noch zu klären: ${rest}.` : ""].filter(Boolean).join(" ");
 }
 /** Les jours d'un nombre d'heures : « heute und morgen », « heute bis Fr 25.12.2026 ». */
 export const tageVon = (tage, heute) => (tage.length ? tageWort(tage.map((tag) => ({ tag })), heute) : "");
@@ -83,8 +82,10 @@ export function zeitraumVon(f, o, heute) {
 export const griffWort = (name) => (/^(Schicht besetzen|Fehlende Person einteilen)$/.test(txt(name)) ? "Selbst einteilen" : txt(name));
 const ZUERST = { "TÜV abgelaufen": ["Anderes Fahrzeug zuordnen", "fzzuord"], Unterkunft: ["Bett zuweisen", "unterkunft"], "Fahrzeug benötigt": ["Fahrzeug zuordnen", "fzzuord"], "Kein passendes Fahrzeug": ["Fahrzeug zuordnen", "fzzuord"] };
 /** Les boutons d'un Fall (trois au plus). Avec un Vorschlag, le premier fait ce que le Vorschlag dit : la Schicht d'une personne qui a annulé, un autre véhicule (s'il est nommé), un lit. */
-export function zieleVon(f, griffe, mitWeg, mitWagen = true) {
+export function zieleVon(f, griffe, mitWeg, mitWagen = true, auto = false) {
   const l = [...L(f.gesten).filter((g) => g && g.ziel), ...griffe].map((g) => ({ ...g, name: griffWort(g.name) })), s = txt(f.sorte), z = mitWeg && (mitWagen || s !== "TÜV abgelaufen") && ZUERST[s];
+  // aucun véhicule ne convient : le parc, pas une affectation impossible
+  if (auto && !mitWeg && s !== "TÜV abgelaufen") return [{ name: "Fuhrpark öffnen", ziel: "/?ort=%2Ffzliste" }, ...l.filter((g) => !/zuordnen$/.test(g.name))].slice(0, 3);
   if (z) l.unshift({ name: z[0], ziel: `/?ort=%2F${z[1]}` });
   if (s === "Absage gemeldet" && l[0]) l[0] = { ...l[0], name: "Ersatz einteilen" };
   if (mitWeg && s === "Pflicht vor dem Einsatz") l.sort((a, b) => (b.name === "Ersatz einteilen") - (a.name === "Ersatz einteilen"));

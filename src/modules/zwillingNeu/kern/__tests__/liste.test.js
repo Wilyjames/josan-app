@@ -8,7 +8,8 @@ import { zwillingNeuAn } from "../schalter.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { aufschubNeu } from "../../../../lib/smart/aufschub.js";
 import * as EN from "../../../../lib/entscheidungen.js";
-import { DROLE_LABEL } from "../../../../lib/roles.js";
+import { ansichtenVon, DROLE_LABEL } from "../../../../lib/roles.js";
+import { ruheNeu, ruhigeVorn } from "../ruhig.js";
 
 const el = (t = teile) => wasLiegtBei({ profil: "einsatzleiter", teile: t, jetzt });
 const FELDER = ["id", "art", "was", "wo", "wann", "warumDu", "folge", "bis", "dringend", "ziel", "quelle"];
@@ -50,6 +51,62 @@ describe("die Reihenfolge und die Fälle", () => {
     expect(el({ FILES: { einsatzleiter: { faelle: viele.FILES.einsatzleiter.faelle.slice(0, 9) } } }).vorn.length).toBe(5);
   });
   it("was weit weg ist, kommt danach und bleibt gezählt", () => { const r = el(); expect(r.danach.map((e) => e.id)).toEqual(["t5", "nachweis_laeuft_ab:p8"]); expect(r.danach[0].warumDu).toBe("Du vertrittst heute Projektmanager."); });
+});
+
+// C4-ABNAHME-3, 23.12. : un Schritt disait « Deine Aufgabe » à des profils qui ne le portent pas ; la même facture manquante prenait trois des cinq places.
+describe("was man trägt und was man nur mitsieht", () => {
+  const schritt = { id: "netz:funktion_folge:fahrzeug_schaden:bus_x#2", regel: "kette_schritt_wartet", schwere: "info", text: "Fahrzeugausfall in der Einsatzplanung berücksichtigen", ursache: "Panne mit einem Fahrzeug (Ergänzung zur Kette) · Schritt 2/7", frist: "2030-01-09" };
+  const re = (i) => ({ id: `rechnung_fehlt:w|${i}`, regel: "rechnung_fehlt", schwere: "orange", text: "Rechnung fehlt", baustelle: `Musterort ${i}`, tag: "2030-01-09", frist: `2030-01-${11 + i}`, anzahl: 1 });
+  const lauf = (profil, dran, faelle = [schritt], v = {}) => wasLiegtBei({ profil, jetzt, teile: { FILES: { [profil]: { faelle } }, FAELLE: { faelle: [], nichtGelesen: [] }, DRAN: dran === null ? null : { vorgaenge: [{ id: "funktion_folge:fahrzeug_schaden:bus_x", art: "ablauf", rolle: dran, dran, fuer: null, ...v }], vertretung: {}, nichtGelesen: [] } } });
+  it("ein Schritt ist nur bei dem „Deine Aufgabe“, der ihn trägt, wie auf dem Schirm Abläufe; der Ablauf wird genannt", () => {
+    expect(lauf("einsatzleiter", "einsatzleiter").vorn[0]).toMatchObject({ warumDu: "Deine Aufgabe als Einsatzleitung.", folge: "Der Ablauf bleibt bei dir stehen.", wo: "Panne mit einem Fahrzeug", meins: true });
+    for (const p of ["material", "fuhrpark", "statistiker"]) expect(lauf(p, "einsatzleiter").vorn[0]).toMatchObject({ warumDu: `Zuständig ist Einsatzleitung. Du siehst es als ${DROLE_LABEL[p]}.`, folge: "Der Ablauf wartet auf Einsatzleitung.", meins: false });
+    expect(lauf("fuhrpark", "fuhrpark", [schritt], { rolle: "einsatzleiter", fuer: "einsatzleiter" }).vorn[0]).toMatchObject({ warumDu: "Du vertrittst heute Einsatzleitung.", meins: true });
+  });
+  it("ist der Träger nicht gelesen, wird er nicht geraten", () => { for (const d of [null, ""]) expect(lauf("material", d).vorn[0]).toMatchObject({ warumDu: "Wer dran ist: nicht gelesen.", folge: "Der Ablauf geht nicht weiter." }); });
+  it("sechs fremde Rechnungen nehmen einen Platz, die ganze Liste und die Zahlen bleiben; wer sie trägt, sieht sie einzeln", () => {
+    const l = [0, 1, 2, 3, 4, 5].map(re), r = lauf("lohn", "einsatzleiter", l), eigen = lauf("lnb", "einsatzleiter", l);
+    expect(r.vorn.length).toBe(1); expect(r.vorn[0]).toMatchObject({ was: "Fehlende Rechnungen: 6", wo: "Musterort 0 und 5 weitere Stellen", anzahl: 6, meins: false }); expect(r.vorn[0].ids.length).toBe(6);
+    expect(r.eintraege.map((e) => e.anzahl)).toEqual([1, 1, 1, 1, 1, 1]); expect(r.eintraege[0].ids.length).toBe(1); expect(r.zahlen.offen).toBe(6);
+    expect(eigen.vorn.length).toBeGreaterThan(1); expect(eigen.vorn.every((e) => e.anzahl === 1 && e.meins)).toBe(true);
+  });
+});
+
+describe("ein Knopf führt nie vor eine geschlossene Tür", () => {
+  const alle = (p, T = teile) => { const r = wasLiegtBei({ profil: p, teile: T, jetzt }); return [...r.eintraege, ...r.danach, ...r.gruppen, ...(r.andere || [])]; };
+  it("jedes Ziel jedes Profils ist eine Ansicht, die es öffnen darf", () => {
+    const viele = EN.ENTSCHEIDUNG_REGELN ? EN.ENTSCHEIDUNG_REGELN.map((r) => r.regel) : Object.keys(WORTE);
+    for (const p of Object.keys(DROLE_LABEL)) for (const e of alle(p, { ...teile, FILES: { [p]: { faelle: viele.map((r) => ({ id: `${r}:x`, regel: r, schwere: "orange", text: r, tag: "2030-01-09" })) } } })) expect([p, e.regel, ansichtenVon(p).includes(e.ziel.view)]).toEqual([p, e.regel, true]);
+  });
+  it("„Alle Aufgaben“ geschlossen: die eigenen Aufgaben ; sonst die Lage, und wer es öffnen kann", () => {
+    const r = alle("lnb", { FILES: { lnb: { faelle: [{ id: "aufgabe_ueberfaellig:t9", regel: "aufgabe_ueberfaellig", schwere: "orange", text: "LN nachfordern", tag: "2030-01-08" }] } } })[0]; expect(r).toMatchObject({ geste: "Meine Aufgaben öffnen", ziel: { view: "todos", pfad: "/todos", text: "Meine Aufgaben öffnen" } });
+    const f = alle("material", { FILES: { material: { faelle: [{ id: "fahrzeug_tuev_laeuft_ab:f1", regel: "fahrzeug_tuev_laeuft_ab", schwere: "rot", text: "TÜV", tag: "2030-01-09" }] } } })[0]; expect(f).toMatchObject({ geste: "Zur Lage", ziel: { pfad: "/lage" } }); expect(f.warumDu).toMatch(/Öffnen kann es: (?!Geschäftsführung|Administrator)/);
+  });
+});
+
+describe("die Karten bleiben liegen", () => {
+  const e = (id, ...mehr) => ({ id, ids: [id, ...mehr] }), l = (...x) => ({ vorn: x.slice(0, 5), eintraege: x });
+  it("was kommt, geht darunter oder wird gezählt ; ein berechneter Fall nimmt den Platz seiner Meldung ; Erledigtes geht", () => {
+    const A = ["a", "b", "c", "d", "e"].map((x) => e(x)), r = ruhigeVorn(A, l(e("neu1"), e("fall", "B"), e("neu2"), ...A.filter((x) => x.id !== "b")));
+    expect(r.vorn.map((x) => x.id)).toEqual(["a", "fall", "c", "d", "e"]); expect(r.neue).toBe(2);
+    expect(ruhigeVorn([e("a"), e("b")], l(e("neu"), e("a"), e("b")))).toMatchObject({ vorn: [{ id: "a" }, { id: "b" }, { id: "neu" }], neue: 0 });
+    expect(ruhigeVorn([e("a"), e("b")], l(e("b"))).vorn.map((x) => x.id)).toEqual(["b"]);
+    expect(ruhigeVorn([e("a"), e("b"), e("c")], l(e("a", "b", "c"))).vorn.length).toBe(1);   // drei fremde, jetzt eine Zeile
+  });
+  it("solange zum ersten Mal gerechnet wird, hält nur Eigenes einen Platz ; Fremdes kommt darunter, ein gemeinsamer Platz bleibt einer", () => {
+    const re = (i) => ({ id: `rechnung_fehlt:w|${i}`, regel: "rechnung_fehlt", schwere: "orange", text: "Rechnung fehlt", baustelle: `Musterort ${i}`, tag: "2030-01-09", anzahl: 1 }), F = { FILES: { einsatzleiter: { faelle: [re(1), re(2), re(3), { id: "schicht_unbestaetigt:s1", regel: "schicht_unbestaetigt", schwere: "orange", text: "x", tag: "2030-01-09" }] } } };
+    const erst = ruhigeVorn([], el({ ...F, BERECHNET: { gelesen: null, frisch: false, rechnet: true } })), dann = el({ ...F, FAELLE: teile.FAELLE, DRAN: teile.DRAN, BERECHNET: { gelesen: jetzt, frisch: true, rechnet: false } }), r = ruhigeVorn(erst.vorn, dann);
+    expect(erst.vorn.map((x) => x.regel)).toEqual(["schicht_unbestaetigt"]); expect(erst.neue).toBe(0); expect(r.vorn[0].regel).toBe("schicht_unbestaetigt"); expect(r.vorn.length).toBeGreaterThan(1);
+    const zu = el(F), z = ruhigeVorn([], zu).vorn.find((x) => x.regel === "rechnung_fehlt"); expect(z.anzahl).toBe(3); expect(ruhigeVorn([z], { ...zu, vorn: [] }).vorn[0].was).toBe("Fehlende Rechnungen: 3");
+  });
+  it("„neue anzeigen“ oder ein anderes Profil: die Reihenfolge von jetzt", () => {
+    const R = ruheNeu(), A = ["a", "b", "c", "d", "e"].map((x) => e(x)), neu = l(e("n"), ...A); R.zeigen("qm", l(...A)); expect(R.zeigen("qm", neu)).toMatchObject({ neue: 1 }); expect(R.zeigen("qm", neu).vorn[0].id).toBe("a");
+    R.neu(); expect(R.zeigen("qm", neu)).toMatchObject({ neue: 0, vorn: [{ id: "n" }, {}, {}, {}, {}] }); expect(R.zeigen("lohn", l(e("z"))).vorn.map((x) => x.id)).toEqual(["z"]);
+  });
+  it("hat dieses Gerät noch nicht mit dem Plan verglichen, sagt die Liste es", () => {
+    const f = (abgeglichen, START) => wasLiegtBei({ profil: "qm", jetzt, teile: { START, FILES: { qm: { faelle: [], abgeglichen } } } });
+    expect(f(false).nichtGelesen).toContain("Abgleich mit dem Wochenplan"); expect(f(false, true).laedt).toContain("Abgleich mit dem Wochenplan"); expect(f(true).nichtGelesen).not.toContain("Abgleich mit dem Wochenplan");
+  });
 });
 
 describe("die Direktion und der Stand", () => {
@@ -100,7 +157,7 @@ describe("gesehen in der montierten App (23.12.)", () => {
   it("vorn steht zuerst, was die Person selbst trägt", () => { const r = liste([f("pflicht_vor_einsatz", { schwere: "rot", tag: "2030-01-09" }), f("tausch_offen")]); expect(r.eintraege[0].regel).toBe("pflicht_vor_einsatz"); expect(r.vorn.map((e) => e.regel)).toEqual(["tausch_offen", "pflicht_vor_einsatz"]); });
   it("wer heute vertreten wird, liest es, statt eine leere Liste für „nichts zu tun“ zu halten", () => {
     const D = { ...teile.DRAN, vertretung: { fuhrpark: "material" } }, r = (p) => wasLiegtBei({ profil: p, teile: { ...teile, FILES: { [p]: { faelle: [] } }, DRAN: D }, jetzt });
-    expect(r("fuhrpark").eintraege).toEqual([]); expect(r("fuhrpark").hinweis).toBe("Heute vertritt dich Materialwirtschaft. Dort liegt 1 Sache von dir."); expect(r("material")).toMatchObject({ hinweis: null, eintraege: [{ id: "tuev-mu-st-1", warumDu: "Du vertrittst heute Fuhrpark." }] });
+    expect(r("fuhrpark").eintraege).toEqual([]); expect(r("fuhrpark").hinweis).toBe("Heute vertritt dich Materialwirtschaft. Dort liegt 1 Sache von dir."); expect(r("material")).toMatchObject({ hinweis: null, eintraege: [{ id: "tuev-mu-st-1", warumDu: "Du vertrittst heute Fuhrpark. Öffnen kann es: Einsatzleitung oder Kraftstoff." }] });
   });
   it("nicht gelesen steht nur bei dem, den es betrifft, und bei der Direktion", () => { const F = { FAELLE: { faelle: [], nichtGelesen: [{ sorte: "Tankanfrage offen" }] }, DRAN: teile.DRAN }, ng = (p) => wasLiegtBei({ profil: p, teile: { ...F, FILES: { [p]: { faelle: [] } } }, jetzt }).nichtGelesen; expect(ng("kraftstoff")).toEqual(["Tankanfrage offen"]); expect(ng("chefin")).toEqual(["Tankanfrage offen"]); expect(ng("fuhrpark")).toEqual([]); });
   it("mehrere sagen ihre Zahl, eine Frist sagt welche, ein fremder Titel wird kurz", () => {

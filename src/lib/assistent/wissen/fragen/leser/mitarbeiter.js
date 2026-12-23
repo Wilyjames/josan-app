@@ -1,9 +1,9 @@
-// JOSAN · Fragen des Katalogs : ICH ALS MITARBEITER (ma-f1 … ma-f10). Seulement SES données : par son maId sous la clé ma:sicht_nur_ich_1219, sinon par la règle des écrans d'hier.
+// JOSAN · Fragen des Katalogs : ICH ALS MITARBEITER (ma-f1 … ma-f15). Seulement SES données : par son maId sous la clé ma:sicht_nur_ich_1219, sinon par la règle des écrans d'hier.
 // Les calculs sont ceux de ses écrans (Heute, Stunden, Mein Urlaub, Meine Unterkunft, Meine Fahrgemeinschaft, Zur Unterschrift). Heures : des heures, jamais un montant.
-import { nextShifts, allEinsaetze, weekEinsaetze } from "../../../../woche.js";
+import { nextShifts, allEinsaetze, weekEinsaetze, bestaetigungsStand } from "../../../../woche.js";
 import { schichtModell } from "../../../../planNachricht.js";
 import { treffpunktTeile } from "../../../../treffpunkt.js";
-import { isoDay, dayDate } from "../../../../dates.js";
+import { isoDay, dayDate, berlinTageDiff } from "../../../../dates.js";
 import { gleicherName } from "../../../../format.js";
 import { FUNKTIONS_KATALOG, funktionsCode, funktionsLabel } from "../../../../funktionen.js";
 import { ZU_ART } from "../../../../sakra-mappe.js";
@@ -18,9 +18,10 @@ import { urlaubAnspruchStandardFest } from "../../../../../modules/verwaltung/ur
 import { urlaubMaKonto } from "../../../../../modules/verwaltung/urlaubMaAnzeige.js";
 import { handbuchSuche } from "../../../handbuch.js";
 import { kapitelFuer } from "../../../../tutorial/kapitel/index.js";
-import { satz, zahlWort, datum, tagWort, txt, liste, einmal, plusTage, stunden, zahl, uhr, zeitraum, wochenIn, schichtenIn, rueckfrage, nichtGelesen } from "../werkzeug.js";
+import { HEUTE_UND_MORGEN } from "../erkennen.js";
+import { satz, zahlWort, datum, tagWort, monatWort, txt, liste, einmal, plusTage, stunden, zahl, uhr, zeitraum, wochenIn, schichtenIn, rueckfrage, nichtGelesen } from "../werkzeug.js";
 
-const HEUTE = { tab: "heute" }, PLAN = { tab: "plan" }, STUNDEN = { tab: "stunden" }, PROFIL = { tab: "profil" };
+const HEUTE = { tab: "heute" }, PLAN = { tab: "plan" }, STUNDEN = { tab: "stunden" }, PROFIL = { tab: "profil" }, TANK = { tab: "tank" }, ANTRAEGE = { tab: "chat" };
 const maId = (x) => txt(x.person.maId), name = (x) => txt(x.person.name);
 const ohneAkte = (x, titel, ziel) => (nurIchAn() && !maId(x) ? nichtGelesen(titel, "Dein Konto ist mit keiner Akte verbunden. Sag es der Verwaltung.", ziel) : null);
 const meine = (x, l) => eigeneEinsaetze(l, maId(x)) || [];
@@ -43,6 +44,9 @@ const glatt = (s) => txt(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u03
 const LEER = new Set(("was bedeutet bedeuten heisst heissen ist sind ein eine einen der die das den dem des und oder aus meiner meine mein meinen unterweisung fachbegriff begriff wort wie mache macht man ich kann geht das hier fur mit von zu zum zur im in auf erklare erklar mir bitte wo finde stelle melde "
   + "que veut dire signifie le la les un une mon ma mes comment faire je fais pour est ce "
   + "what does mean the my how do can to is of nasil yaparim ne demek nedir bir jak co oznacza zrobic moge cum fac ce inseamna pot sa").split(" "));
+/** Un titre médical (Tauglichkeit, Sehtest, G25 …) garde son nom pour son Profil : Josan dit la date, pas la sorte. */
+const GESUND = /tauglich|sehtest|hortest|gesund|arzt|medizin|untersuchung|impf|drogen|\bg ?\d{2}\b/;
+const beide = (x) => (HEUTE_UND_MORGEN.test(glatt(x.f.text)) ? { art: "tage", von: x.heute, bis: plusTage(x.heute, 1), wort: "Heute und morgen" } : null);
 const worte = (t) => glatt(t).split(/[^a-z0-9-]+/).filter((w) => w.length > 1 && !LEER.has(w));
 
 /** Le glossaire du Handbuch Mitarbeiter (docs/handbuch/mitarbeiter-de.html, Abschnitt 16), mot pour mot ; le banc compare. */
@@ -87,7 +91,7 @@ export const MITARBEITER = {
     titel: "Meine Schicht", quelle: "Mein Wochenplan", braucht: ["plan"],
     leser(x) {
       const zu = ohneAkte(x, this.titel, PLAN); if (zu) return zu;
-      const z = zeitraum(x.f, "tag"), l = ort(x, amTag(x, z)), n = kommende(x).find((e) => e.iso > z.bis), wort = z.art === "tag" ? wann(x, z.von) : `${z.wort}:`;
+      const z = beide(x) || zeitraum(x.f, "tag"), l = ort(x, amTag(x, z)), n = kommende(x).find((e) => e.iso > z.bis), wort = z.art === "tag" ? wann(x, z.von) : `${z.wort}:`;
       if (!wochenIn(x, z).length) return nichtGelesen(this.titel, FEHLT_WOCHE, PLAN);
       const nacht = z.von === x.heute && z.art === "tag" ? amTag(x, { von: plusTage(x.heute, -1), bis: plusTage(x.heute, -1) }).find((e) => e.von && e.bis && e.bis <= e.von && x.jetzt < new Date(`${x.heute}T${e.bis}:00`)) : null;
       const danach = n ? [{ text: `Danach: ${tagWort(n.iso)}, ${schicht(n)}`, ziel: zielTag(n) }] : [];
@@ -135,6 +139,58 @@ export const MITARBEITER = {
       return satz(n ? `${wann(x, tag)} (${schicht(e)}) ${n === 1 ? "ist" : "sind"} noch ${zahlWort(n, "Punkt", "Punkte")} offen.` : `${wann(x, tag)} (${schicht(e)}) fehlt dir nichts, soweit eingetragen.`, zeilen, { ziel: HEUTE, grenze });
     },
   },
+  "ma-f11": {
+    titel: "Meine Bestätigungen", quelle: "Mein Wochenplan und meine Antworten", braucht: ["plan"],
+    leser(x) {
+      const l = ort(x, kommende(x)).map((e) => ({ e, st: bestaetigungsStand(e) }));
+      if (!l.length) return satz("Es ist keine kommende Schicht für dich geplant.", [], { ziel: PLAN });
+      if (l.every((y) => y.st === null)) return nichtGelesen("Meine Bestätigungen", "Für deine kommenden Schichten ist keine Antwort lesbar. Das heißt nicht, dass nichts offen ist.", PLAN);
+      const offen = l.filter((y) => y.st === false).map((y) => y.e);
+      return satz(offen.length ? `Du musst noch ${zahlWort(offen.length, "Schicht", "Schichten")} bestätigen.` : "Alle deine kommenden Schichten sind bestätigt.", offen.map((e) => ({ text: `${tagWort(e.iso)}: ${schicht(e)}`, ziel: zielTag(e) })), { ziel: PLAN });
+    },
+  },
+  "ma-f12": {
+    titel: "Meine Tankbelege", quelle: "Meine Tankanfragen", braucht: ["maBelege"],
+    leser(x) {
+      const l = liste(x.q.maBelege), tag = (a) => (datum(a.datum) ? `${tagWort(a.datum)}: ` : a.datum ? `${a.datum}: ` : ""), was = (a) => `${tag(a)}${a.ort || (a.besonderheit ? "Besonderheit" : "Schicht ohne Baustelle")}`;
+      const fehlt = l.filter((a) => a.fehlt), kann = l.filter((a) => a.moeglich && !a.fehlt), zeilen = [...fehlt.map((a) => ({ text: `${was(a)}, Beleg fehlt`, ziel: TANK })), ...kann.map((a) => ({ text: `${was(a)}, du kannst den Beleg schon schicken`, ziel: TANK }))];
+      if (!l.length) return satz("Du hast keine Tankanfrage, also fehlt auch kein Beleg.", [], { ziel: TANK });
+      return satz(fehlt.length ? `Von dir ${fehlt.length === 1 ? "fehlt" : "fehlen"} noch ${zahlWort(fehlt.length, "Tankbeleg", "Tankbelege")}.` : "Von dir fehlt kein Tankbeleg.", zeilen, { ziel: TANK, ...(fehlt.length ? { grenze: "Beim Tanken öffnest du die Anfrage und schickst ein Foto vom Beleg." } : {}) });
+    },
+  },
+  "ma-f13": {
+    titel: "Meine Lohnabrechnungen", quelle: "Meine Lohnabrechnungen (Profil)", braucht: ["maAbrechnungen"],
+    leser(x) {
+      const l = [...liste(x.q.maAbrechnungen)].sort((a, b) => txt(b.monat).localeCompare(txt(a.monat))), wort = (m) => (/^\d{4}-\d{2}/.test(txt(m)) ? monatWort(txt(m).slice(0, 7)) : txt(m) || "ohne Monat");
+      const zeile = (a) => ({ text: `${wort(a.monat)}${datum(a.ts) ? `, bereitgestellt am ${datum(a.ts)}` : ""}${a.datei ? "" : ", Datei nicht mehr vorhanden"}`, ziel: PROFIL }), opt = { ziel: PROFIL, grenze: "Einen Betrag nenne ich nicht. Er steht in der Datei." };
+      if (!l.length) return satz("Für dich ist noch keine Lohnabrechnung abgelegt.", [], { ziel: PROFIL, grenze: "Fragen dazu beantwortet die Lohnabteilung." });
+      const m = x.f.zeit.genannt === "monat" ? x.f.zeit.monat : null; if (!m) return satz(`Deine neueste Lohnabrechnung ist ${wort(l[0].monat)}.`, l.map(zeile), opt);
+      const da = l.filter((a) => txt(a.monat).slice(0, 7) === m);
+      return satz(da.length ? `Ja, deine Lohnabrechnung ${wort(m)} ist da.` : `Nein, für ${wort(m)} ist noch keine Lohnabrechnung abgelegt.`, (da.length ? da : l).map(zeile), opt);
+    },
+  },
+  "ma-f14": {
+    titel: "Meine Nachweise", quelle: "Meine Nachweise (Profil)", braucht: ["maNachweise"],
+    leser(x) {
+      const { liste: roh, fuehrerschein: fs } = x.q.maNachweise, hatFs = roh.some((n) => /fuhrerschein/.test(glatt(n.name)));
+      const wort = (n) => (GESUND.test(glatt(n.name)) ? "Ein Nachweis (der Name steht in deinem Profil)" : n.name || "Nachweis ohne Namen");
+      const alle = [...roh, ...(fs && fs.nummer && !hatFs ? [{ name: "Führerschein", ablauf: fs.gueltigBis, pruefung: null }] : [])].map((n) => ({ ...n, tage: /^\d{4}-\d{2}-\d{2}$/.test(n.ablauf) ? berlinTageDiff(x.heute, n.ablauf) : null })).sort((a, b) => txt(a.ablauf || "9999").localeCompare(txt(b.ablauf || "9999")));
+      const stand = (n) => (n.tage === null ? "ohne Ablaufdatum" : n.tage < 0 ? `abgelaufen am ${datum(n.ablauf)}` : n.tage === 0 ? "läuft heute ab" : `gültig bis ${datum(n.ablauf)}${n.tage <= 30 ? `, noch ${zahlWort(n.tage, "Tag", "Tage")}` : ""}`);
+      const zeile = (n) => ({ text: `${wort(n)}: ${stand(n)}${n.pruefung === "ungueltig" ? ", von der Verwaltung als ungültig geprüft" : n.pruefung === "unklar" ? ", bei der Verwaltung noch unklar" : ""}`, ziel: PROFIL });
+      const grenze = fs === undefined ? "Dein Führerschein im Fuhrpark: nicht gelesen." : "", t = glatt(x.f.text), genannt = alle.filter((n) => glatt(n.name).length > 3 && t.includes(glatt(n.name).split(/[ (]/)[0]) && glatt(n.name).split(/[ (]/)[0].length > 3 && !/^nachweis/.test(glatt(n.name)));
+      if (/fuhrerschein|permis|driving licen|ehliyet|prawo jazdy|prawa jazdy|permis/.test(t) && !alle.some((n) => /fuhrerschein/.test(glatt(n.name)))) return fs === undefined ? nichtGelesen("Mein Führerschein", "Das heißt nicht, dass er fehlt.", PROFIL) : satz("Für dich ist kein Führerschein hinterlegt.", [], { ziel: PROFIL });
+      const einer = genannt.length === 1 ? genannt[0] : /fuhrerschein|permis|driving licen|ehliyet|jazdy/.test(t) ? alle.find((n) => /fuhrerschein/.test(glatt(n.name))) : null;
+      if (einer) return satz(`${wort(einer)}: ${stand(einer)}.`, alle.filter((n) => n !== einer && n.tage !== null && n.tage <= 30).map(zeile), { ziel: PROFIL });
+      if (!alle.length) return satz("In deinem Profil ist kein Nachweis hinterlegt.", [], { ziel: PROFIL, grenze });
+      const weg = alle.filter((n) => n.tage !== null && n.tage < 0), bald = alle.filter((n) => n.tage !== null && n.tage >= 0 && n.tage <= 30), naechster = alle.find((n) => n.tage !== null && n.tage > 30), satzWeg = `${zahlWort(weg.length, "Nachweis ist", "Nachweise sind")} abgelaufen`;
+      const kopf = weg.length && bald.length ? `${satzWeg}, ${bald.length} ${bald.length === 1 ? "läuft" : "laufen"} in den nächsten 30 Tagen ab.` : weg.length ? `${satzWeg}.` : bald.length ? `${zahlWort(bald.length, "Nachweis läuft", "Nachweise laufen")} in den nächsten 30 Tagen ab.` : `In den nächsten 30 Tagen läuft kein Nachweis ab.${naechster ? ` Der nächste am ${datum(naechster.ablauf)}.` : ""}`;
+      return satz(kopf, alle.map(zeile), { ziel: PROFIL, grenze });
+    },
+  },
+  "ma-f15": {
+    titel: "Krank melden", quelle: "Anträge & Belege", braucht: [],
+    leser: () => satz("So meldest du dich krank: im Bereich Team auf « Anträge & Belege », dann « Krankmeldung ».", ["1. Trag den ersten Tag ein, und den letzten, wenn du ihn schon weißt.", "2. Häng ein Foto der Bescheinigung an, wenn du sie schon hast.", "3. Schick die Krankmeldung selbst ab. Die Antwort kommt im Chat."].map((text) => ({ text, ziel: ANTRAEGE })), { ziel: ANTRAEGE, grenze: "Josan schickt nichts für dich ab. Den Grund musst du mir nicht sagen." }),
+  },
   "ma-f4": {
     titel: "Zum Unterschreiben", quelle: "Meine Mappe (Zur Unterschrift)", braucht: ["plan"],
     leser(x) {
@@ -167,6 +223,10 @@ export const MITARBEITER = {
       const { konto, yr } = urlaubMaKonto(roh, x.jetzt, { standard: std, belegt }), r = urlaubRestAnzeige(konto, x.jetzt, std, belegt);
       const kommt = Object.entries(belegt).filter(([d, k]) => k === "Urlaub" && d > x.heute && d.startsWith(String(yr))).map(([d]) => d).sort(), offen = antraege.filter((a) => a.typ === "urlaub" && ["eingereicht", "beantragt", "offen"].includes(txt(a.status)));
       const zeilen = [...(kommt.length ? [{ text: `Schon genehmigt und noch vor dir: ${tage(kommt.length)}, ab ${datum(kommt[0])}`, ziel: STUNDEN }] : []), ...offen.map((a) => ({ text: `Wartet auf Antwort: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}`, ziel: STUNDEN }))];
+      if (/genehmig|bewillig|accept|approuv|approved|onaylan|zatwierdz|aprobat/.test(glatt(x.f.text))) {
+        const nein = antraege.filter((a) => a.typ === "urlaub" && txt(a.status) === "abgelehnt" && txt(a.bis || a.von).slice(0, 10) >= x.heute).map((a) => ({ text: `Abgelehnt: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}`, ziel: STUNDEN }));
+        return satz(offen.length ? `${zahlWort(offen.length, "Urlaubsantrag wartet", "Urlaubsanträge warten")} noch auf Antwort.` : kommt.length ? `Ja, ${tage(kommt.length)} Urlaub ${kommt.length === 1 ? "ist" : "sind"} genehmigt, ab ${datum(kommt[0])}.` : "Vor dir liegt gerade kein genehmigter Urlaub.", [...zeilen, ...nein], { ziel: STUNDEN });
+      }
       if (r.unbekannt) return satz("Dein Urlaubsanspruch ist noch nicht eingetragen, deshalb gibt es keinen Rest.", zeilen, { ziel: STUNDEN, grenze: "Frag bei der Verwaltung nach." });
       return satz(`Du hast ${yr} noch ${tage(r.wert)} Urlaub.`, zeilen, { ziel: STUNDEN });
     },
@@ -189,8 +249,13 @@ export const MITARBEITER = {
     titel: "Meine Fahrgemeinschaft", quelle: "Meine Fahrgemeinschaft", braucht: ["maFahrten"], gern: ["plan"],
     leser(x) {
       const zu = ohneAkte(x, this.titel, PROFIL); if (zu) return zu;
-      const ich = (p) => !!p && ((maId(x) && txt(p.maId) === maId(x)) || (!nurIchAn() && gleicherName(p.name, name(x)))), z = x.f.zeit.genannt ? zeitraum(x.f) : null, { fahrten, hand } = x.q.maFahrten;
+      const ich = (p) => !!p && ((maId(x) && txt(p.maId) === maId(x)) || (!nurIchAn() && gleicherName(p.name, name(x)))), z = beide(x) || (x.f.zeit.genannt ? zeitraum(x.f) : null), { fahrten, hand } = x.q.maFahrten;
       const F = ort(x, [...liste(fahrten).map((f) => ({ ...f, art: "fg" })), ...liste(hand).map((f) => ({ ...f, art: "hand" }))].filter((f) => f.datum >= x.heute && (!z || (f.datum >= z.von && f.datum <= z.bis)))).sort((a, b) => a.datum.localeCompare(b.datum) || a.art.localeCompare(b.art));
+      if (!F.length) {   // keine bestätigte Fahrt : ce que sa carte du plan dit de la voiture (planNachricht.js)
+        const tag = z ? z : kommende(x)[0] ? { von: kommende(x)[0].iso, bis: kommende(x)[0].iso } : null;
+        const auto = (tag ? ort(x, amTag(x, tag)) : []).map((e) => { try { const v = schichtModell(e, { week: e.week, eins: weekEinsaetze(e.week), name: name(x), sd: x.sd, wochen: x.weeks }).fahrzeug, n = liste(v && v.mit).map((m) => m.name).filter(Boolean); return v && v.du ? { e, w: "du fährst selbst" } : n.length ? { e, w: `mit Auto ${n.length === 1 ? "ist" : "sind"} ${n.join(", ")} eingetragen` } : null; } catch { return null; } }).filter(Boolean);
+        if (auto.length) return satz(`${wann(x, auto[0].e.iso)} laut Plan: ${auto[0].w}.`, auto.map(({ e, w }) => ({ text: `${tagWort(e.iso)}: ${schicht(e)}, ${w}`, ziel: zielTag(e) })), { ziel: zielTag(auto[0].e), grenze: "Eine bestätigte Fahrgemeinschaft ist dafür nicht eingetragen." });
+      }
       if (!F.length) return satz(z ? `${z.art === "tag" ? wann(x, z.von) : z.wort} bist du in keiner bestätigten Fahrgemeinschaft.` : "Du bist gerade in keiner bestätigten Fahrgemeinschaft.", [], { ziel: PROFIL });
       const abgesagt = (f) => Object.values(f.absagen || {}).some((a) => a && (ich(a) || txt(a.maId) === maId(x))) || (maId(x) && Object.keys(f.absagen || {}).includes(maId(x)));
       const weg = (f) => einmal([...Object.values(f.absagen || {}), ...Object.values(f.empfangZurueckgezogen || {})].filter((a) => a && !ich(a)).map((a) => a.name));

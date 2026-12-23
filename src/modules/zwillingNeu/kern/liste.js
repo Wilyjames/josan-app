@@ -13,6 +13,7 @@
 //  Rend { eintraege, vorn, gruppen, danach, zahlen, nichtGelesen } :
 //    eintraege  tout ce qui attend maintenant, le plus urgent d'abord ;
 //    vorn       les cinq premiers à montrer : au plus deux du même sujet, pour qu'un sujet ne cache pas les autres ;
+//    karten     `eintraege` comme `vorn` les montre : ce qui est à un autre et se répète, en une ligne ;
 //    gruppen    [{ thema, anzahl, geste, ziel, regel, rot, ids }] ; anzahl = le compte du Planspiel (PROFILE.dran.jeArt) ;
 //    vertagt    ce que la personne a remis (« Später »), avec `spaeterBis` ; revient à l'heure dite ou dès que le fait change ;
 //    andere     direction seulement : « Eilig bei anderen », ce qui presse chez un autre et que personne n'a pris ; à montrer après les cinq, jamais mêlé ;
@@ -29,7 +30,7 @@
 // ============================================================
 import { entscheidungRang, zielFuer, ENTSCHEIDUNG_ANKER, reiterFuer, regelVon } from "../../../lib/entscheidungen.js";
 import { aufschubFuer } from "../../../lib/kompass.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { ansichtenVon, DROLE_LABEL, istProfil, profileMitAnsicht } from "../../../lib/roles.js";
 import { isoWeek, isoJahr } from "../../../lib/dates.js";
 import { schichtKetteAusSchluessel } from "../../zwillingZustand/objektSchluessel1213.js";
 import { kurzHash } from "../../zwillingZustand/kurzHash.js";
@@ -51,9 +52,11 @@ export const DANACH_TAGE = 7;
 
 const nameVon = (p) => DROLE_LABEL[p] || p;
 
+/** Des événements sans règle dans lib/entscheidungen.js arrivent avec « lage » : l'écran où la chose se traite, s'il est ouvert à ce profil. */
+const GENAUER = Object.freeze({ panne: "fzereignis", lv_waechter: "projekte" });
 /** L'endroit exact dans l'app : { view, anker, reiter, pfad }. Une Schicht nommée ouvre son Kasten dans le Wochenplan. */
 export function zielVon(f, profil) {
-  const view = zielFuer(f.regel, profil) || f.ziel || "lage";
+  const eigen = GENAUER[f.regel], view = eigen && istProfil(profil) && ansichtenVon(profil).includes(eigen) ? eigen : zielFuer(f.regel, profil) || f.ziel || "lage";
   const m = /^(\d{2})\.(\d{2})[-.].*?(\d{2})_(\d+)_\d+_\d+$/.exec(s(f.sid)), tag = isoTag(f.tag);
   let pfad = `/${view}`;
   if (view === "plan" && m && tag) { const d = new Date(`${tag}T12:00:00`); pfad = `/plan/kw${isoWeek(d)}-${isoJahr(d)}/kasten-${m[4]}`; }
@@ -64,6 +67,17 @@ export function zielAusGeste(g) {
   let pfad = null; try { pfad = new URL(s(g && g.ziel), "https://app.invalid").searchParams.get("ort"); } catch { /* pas une adresse */ }
   if (!pfad || !/^\/[a-z]/.test(pfad)) return null;
   return { view: pfad.split("/")[1], anker: null, reiter: null, pfad };
+}
+
+const ABGLEICH = "Abgleich mit dem Wochenplan";
+const EIGENE_AUFGABEN = Object.freeze({ view: "todos", pfad: "/todos", anker: null, reiter: null });
+/** Un bouton n'ouvre jamais un écran fermé à ce profil (`ansichtenVon`, la porte de l'app ; aucun droit n'est élargi). « Alle Aufgaben » fermé : « Meine Aufgaben ».
+ *  Sinon la Lage, et la carte dit qui peut ouvrir l'écran : d'abord un métier, présent aujourd'hui, avant la direction. */
+function offenesZiel(e, profil, vertretung, satz = true) {
+  const view = e.ziel && e.ziel.view, auf = istProfil(profil) ? ansichtenVon(profil) : null; if (!auf || !view || auf.includes(view)) return null;
+  if (view === "todosall" && auf.includes("todos")) return { ziel: { ...EIGENE_AUFGABEN }, geste: "Meine Aufgaben öffnen" };
+  const weg = new Set(Object.keys(vertretung || {})), wer = profileMitAnsicht(view).filter((q) => q !== "master" && q !== profil && !weg.has(q)).sort((a, b) => istLeitung(a) - istLeitung(b)).slice(0, 2).map(nameVon);
+  return { ziel: { view: "lage", anker: null, reiter: null, pfad: "/lage" }, geste: "Zur Lage", ...(satz ? { warumDu: `${e.warumDu} ${wer.length ? `Öffnen kann es: ${wer.join(" oder ")}.` : "Dein Profil kann es nicht öffnen."}` } : {}) };
 }
 
 /** Le rang d'une chose. Un jour déjà passé n'est plus un départ : il compte comme un retard, et ne passe pas devant la Schicht de ce soir. */
@@ -85,19 +99,27 @@ function warumDu(profil, { fuer = null, traeger = null }) {
 /** Ces événements du serveur n'ont pas de règle dans lib/entscheidungen.js : sans poids, une Schicht vide passerait après une signature. */
 const EREIGNIS_IMPAKT = Object.freeze({ ausfall: "sicherheit", arbeitsunfall: "sicherheit", sicherheitsrisiko: "sicherheit", panne: "termin", sperrpause: "termin" });
 
-function ausFakt(f, profil, vertretung, heute, jetzt) {
+/** Le fait « Ein Schritt wartet » va aussi à des profils qui ne portent pas l'étape, sans le dire. Le porteur est celui de l'écran Abläufe (DRAN) ; pas lu : cela se dit. */
+const ohneSchritt = (x) => s(x).replace(/ · Schritt \d+\/\d+$/, "").replace(/ \(Ergänzung zur Kette\)$/, "");
+function schrittVon(f, profil, dran, nenne) {
+  const id = s(f.id).toLowerCase(), v = L(dran && dran.vorgaenge).find((x) => x && s(x.id) && id.startsWith(`netz:${s(x.id).toLowerCase()}#`)) || null, bei = v ? s(v.dran) || null : null, mein = bei === profil;
+  return { wo: v && v.rolle === "lohn" ? null : nenne, warumDu: !bei ? "Wer dran ist: nicht gelesen." : warumDu(profil, { fuer: mein ? v.fuer : null, traeger: bei }), folge: !bei ? "Der Ablauf geht nicht weiter." : mein ? wortVon("kette_schritt_wartet").folge : `Der Ablauf wartet auf ${nameVon(bei)}.`, meins: bei ? mein : null };
+}
+function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
   // un préavis parle avec les mots de la chose dont l'échéance approche ; il garde sa règle, son numéro et son compte
   const vor = f.regel === VORWARNUNG && f.quelle && f.quelle.regel ? f.quelle.regel : null, sache = vor || f.regel;
   const w = wortVon(sache), r = regelVon(sache), schutz = SCHUTZ.has(sache) || istLohn(sache), n = wieViel(f), netz = f.regel === "kette_schritt_wartet", impakt = f.impakt || (r && r.impakt) || EREIGNIS_IMPAKT[sache] || null, fahrt = !ohneAbfahrt(impakt);
   const tag = isoTag(f.beginn) || isoTag(f.tag), frist = isoTag(f.frist), rang = rangVon({ ...f, impakt }, heute, jetzt) + (f.regel === "ausfall" ? 1 : 0);   // à poids égal, une Schicht vide passe devant une signature
   const traeger = r && r.besitzer ? r.besitzer : null, fuer = traeger && traeger !== profil && vertretung && vertretung[traeger] === profil ? traeger : null;
   const titelRoh = vor ? s(f.text).replace(/^Frist (heute|morgen): /, "") : s(f.text), titel = kurzText(titelRoh), lv = sache === "lv_waechter" && !schutz ? lvSatz(titelRoh) : null, was = lv ? lv.was : !schutz && EIGENER_TEXT.has(sache) && titel ? titel : n > 1 && w.was ? `${w.thema}: ${n}` : w.was || titel;
+  const schritt = netz ? schrittVon(f, profil, dran, ohneSchritt(f.ursache) || null) : null;
   return {
     id: s(f.id), art: netz ? "ablauf" : f.regel === "aufgabe_ueberfaellig" || f.regel === "aufgabe_blockiert" ? "aufgabe" : "meldung",
     was, wo: schutz ? null : (lv && lv.wo) || s(f.baustelle) || s(f.person) || L(f.objekte).slice(0, 2).map(s).filter(Boolean).join(", ") || null, wann: wannText(f.beginn, f.tag),
-    warumDu: warumDu(profil, { fuer, traeger: netz ? null : traeger }), folge: w.folge, bis: frist ? bisText(frist, heute) : fahrt && tag && tag >= heute ? bisText(f.beginn || f.tag, heute) : null,
+    warumDu: warumDu(profil, { fuer, traeger }), folge: w.folge, bis: frist ? bisText(frist, heute) : fahrt && tag && tag >= heute ? bisText(f.beginn || f.tag, heute) : null,
     dringend: f.schwere === "rot" || (!!frist && frist < heute) || (fahrt && !!tag && tag >= heute && tag <= tagePlus(heute, 1)), ziel: zielVon(vor ? { ...f, regel: vor } : f, profil), quelle: "Lage",
-    geste: (lv && lv.geste) || w.geste, regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : (LEERE_URSACHE.test(s(f.ursache)) ? null : s(f.ursache)) || (r && r.ursache) || null, fall: null, vor: vor ? f.quelle.id : null, meins: netz || EIGENER_TEXT.has(f.regel) || !traeger || traeger === profil || !!fuer, spaeter: [{ id: s(f.id), stand: f.stand ?? null, anzahl: f.anzahl ?? null, schwere: f.schwere ?? null }],
+    geste: (lv && lv.geste) || w.geste, regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : (LEERE_URSACHE.test(s(f.ursache)) ? null : s(f.ursache)) || (r && r.ursache) || null, fall: null, vor: vor ? f.quelle.id : null, meins: EIGENER_TEXT.has(f.regel) || !traeger || traeger === profil || !!fuer, spaeter: [{ id: s(f.id), stand: f.stand ?? null, anzahl: f.anzahl ?? null, schwere: f.schwere ?? null }],
+    ...(schritt || {}),
   };
 }
 
@@ -142,6 +164,21 @@ export function vorneVon(eintraege, n = VORN, je = VORN_JE_THEMA) {
   const wahl = new Set([...a, ...rest].slice(0, n)); return reihe.filter((e) => wahl.has(e));
 }
 
+/** Six fois « la facture manque » chez quelqu'un qui n'y peut rien : une seule des cinq places, avec le nombre et le premier lieu. La liste entière (`eintraege`) garde chaque fait ; ce que la personne porte elle-même n'est jamais réuni. */
+function fremdesZusammen(liste) {
+  const g = new Map(), aus = [];
+  for (const e of liste) {
+    const k = e.meins === false && e.art === "meldung" && !e.fall ? `${e.regel}|${e.warumDu}` : null, z = k && g.get(k);
+    if (!z) { const n = k ? { ...e, ids: [...e.ids], spaeter: [...e.spaeter], orte: e.wo ? [e.wo] : [] } : e; if (k) g.set(k, n); aus.push(n); continue; }
+    z.ids.push(...e.ids); z.spaeter.push(...e.spaeter); z.anzahl += e.anzahl; z.dringend = z.dringend || e.dringend; if (e.schwere === "rot") z.schwere = "rot"; z.mehr = true; if (e.wo) z.orte.push(e.wo);
+  }
+  for (const z of g.values()) {
+    const orte = [...new Set(z.orte)]; delete z.orte; if (!z.mehr) continue; delete z.mehr;
+    z.was = `${wortVon(z.regel).thema || z.was}: ${z.anzahl}`; z.wann = null; z.person = null; if (orte.length > 1) z.wo = `${orte[0]} und ${orte.length === 2 ? "1 weitere Stelle" : `${orte.length - 1} weitere Stellen`}`;
+  }
+  return aus;
+}
+
 const MA = "mitarbeiter";
 export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const p = s(profil), T = teile && typeof teile === "object" ? teile : {}, ms = jetzt instanceof Date ? jetzt.getTime() : Number.isFinite(jetzt) ? jetzt : Date.parse(jetzt);
@@ -152,6 +189,8 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const nicht = [], laedt = [], rechnet = !!(T.BERECHNET && T.BERECHNET.rechnet), file = T.FILES && T.FILES[p], alle = file && Array.isArray(file.faelle) ? file.faelle.filter(Boolean) : null;
   if (!alle) { const fremd = file && file.grund && file.grund !== "nicht gelesen", wort = fremd ? `Offene Fälle: ${file.grund}` : "Offene Fälle"; nicht.push(wort); if (T.START === true && !fremd) laedt.push(wort); }
   else if (file.ungeprueft) nicht.push(`${file.ungeprueft === 1 ? "1 weiterer Fall" : `${file.ungeprueft} weitere Fälle`}: Stand nicht gelesen`);
+  // la file du serveur ne contient que ce qu'un poste a comparé au plan ; tant que celui-ci ne l'a pas fait, elle peut être courte sans être complète
+  if (alle && file.abgeglichen === false) { nicht.push(ABGLEICH); if (T.START === true) laedt.push(ABGLEICH); }
   // une règle que personne n'a mesurée n'est pas un zéro : elle est nommée
   for (const f of alle || []) if (f.nichtGemessen) nicht.push(wortVon(f.regel).thema || s(f.text));
   const D = T.DRAN || null, F = T.FAELLE ? (Array.isArray(T.FAELLE) ? { faelle: T.FAELLE, nichtGelesen: [] } : T.FAELLE) : null, vertretung = (D && D.vertretung) || null;
@@ -166,7 +205,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const spaeterL = Array.isArray(T.SPAETER) ? T.SPAETER : null; if (T.SPAETER === null) nicht.push("Was du auf später gelegt hast");
   const vertagtBis = (x) => { const a = spaeterL && aufschubFuer(x, spaeterL, zeit); return a && a.vertagt ? a.vertagt.bis : null; };
   const lohnF = lohnVon(alle || []).filter((f) => !f.nichtGemessen && !vertagtBis(f)), gezaehlt = offeneVon(alle || []), offen = gezaehlt.filter((f) => !vertagtBis(f));
-  const bauen = (f) => ausFakt(f, p, vertretung, heute, zeit), jede = offen.map(bauen), vertagt = gezaehlt.filter((f) => vertagtBis(f)).map((f) => ({ ...bauen(f), spaeterBis: vertagtBis(f) }));
+  const bauen = (f) => ausFakt(f, p, vertretung, heute, zeit, D), jede = offen.map(bauen), vertagt = gezaehlt.filter((f) => vertagtBis(f)).map((f) => ({ ...bauen(f), spaeterBis: vertagtBis(f) }));
 
   // les cas du Planspiel qui sont chez ce profil : chacun prend la place du fait qu'il raconte, jamais une deuxième ligne
   const weg = new Set(), faelle = [];
@@ -208,12 +247,13 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
     const z = (F ? L(F.faelle) : []).filter((x) => x && x.zustand !== "geschlossen" && (SORTE[x.sorte] || [])[0] === e.regel && s(x.baustelle)).sort((a, b) => s(a.fristIso || "9").localeCompare(s(b.fristIso || "9")))[0];
     if (z) e.wo = `zuerst: ${[s(z.baustelle), isoTag(z.fristIso) ? `bis ${tagWort(isoTag(z.fristIso))}` : ""].filter(Boolean).join(", ")}`;
   }
-  for (const e of [...faelle, ...jede, ...vorgaenge, ...vertagt, ...(andere || [])]) e.ziel = { ...e.ziel, text: e.geste };
+  for (const e of [...faelle, ...jede, ...vorgaenge, ...vertagt, ...(andere || [])]) { Object.assign(e, offenesZiel(e, p, vertretung)); e.ziel = { ...e.ziel, text: e.geste }; }
+  for (const g of gruppen) Object.assign(g, offenesZiel(g, p, vertretung, false));
   const alles = [...faelle, ...jede.filter((f) => !weg.has(f)), ...vorgaenge].sort(nachRang);
   const eintraege = alles.filter((e) => !spaeter(e, heute)), danach = alles.filter((e) => spaeter(e, heute)).sort((a, b) => a.tag.localeCompare(b.tag) || nachRang(a, b));
-  const lohn = lohnF.length;
+  const lohn = lohnF.length, karten = fremdesZusammen(eintraege);
   return {
-    eintraege, vorn: vorneVon(eintraege), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), danach, vertagt: vertagt.sort(nachRang),
+    eintraege, karten, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), danach, vertagt: vertagt.sort(nachRang),
     zahlen: { offen: alle ? offen.length : null, rot: alle ? offen.filter((f) => f.schwere === "rot").length : null, lohn: alle ? lohn : null, faelle: F && Array.isArray(F.faelle) ? faelle.length : null, vorgaenge: D && !L(D.nichtGelesen).length ? vorgaenge.length : null },
     nichtGelesen: [...new Set(nicht.filter(Boolean))], laedt,
   };

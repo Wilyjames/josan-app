@@ -40,8 +40,8 @@ async function pasBauen(aktion, i, p0) {
   const pas = { id, art: a.art || "", aktion: { ...a, id, werte: w }, ruf, titel: h ? h.titel : txt(a.titel) || "Unbekannte Aktion", satz: "", betroffen: [], zurueck: { moeglich: false, satz: "" }, stand: STAND.unbekannt, grund: "Diese Aktion kennt die App nicht.", lage: null, schirm: null, basisFehlt: false };
   if (!h) return pas;
   const fehlt = pflichtVon(a.art).filter((k) => txt(w[k]) === "");
-  const satzSetzen = (lage) => {
-    try { pas.satz = h.satz(w, lage, p); pas.betroffen = [...new Set(wertVon(h.betroffen, w, lage, p).map(txt).filter(Boolean))]; pas.zurueck = { ...wertVon(h.zurueck, w, lage, p) }; } catch { pas.satz = h.titel; }
+  const satzSetzen = (lage, vor = null) => {   // `vor` : ce que les pas d'avant auront changé quand celui-ci viendra (facultatif, jamais dans `lage`)
+    try { pas.satz = h.satz(w, lage, p, vor); pas.betroffen = [...new Set(wertVon(h.betroffen, w, lage, p, vor).map(txt).filter(Boolean))]; pas.zurueck = { ...wertVon(h.zurueck, w, lage, p) }; } catch { pas.satz = h.titel; }
     pas.schirm = { ziel: h.ziel(w, lage), name: h.zielName };
   };
   const setzen = (stand, grund) => { pas.stand = stand; pas.grund = grund; return pas; };
@@ -49,7 +49,7 @@ async function pasBauen(aktion, i, p0) {
   const bereich = h.bereichVon ? h.bereichVon(w) : h.bereich;
   if (bereich && !p.darf(bereich, p.wer().drole)) { satzSetzen(null); return setzen(STAND.ohneRecht, `Dein Profil darf « ${p.bereichName(bereich)} » nicht ändern.`); }
   const lage = await lesenSicher(h, w, p);
-  satzSetzen(lage); pas.lage = lage;
+  satzSetzen(lage, lage && h.vorschau ? await h.vorschau(w, lage, p).catch(() => null) : null); pas.lage = lage;
   if (!lage) return setzen(STAND.nichtGelesen, "Der Stand ist nicht gelesen. Ohne ihn wird nichts geändert.");
   if (a.basis) { const x = abweichung(a.basis, lage); if (x.length && p0.accord) { pas.aenderungen = aenderungenVon(a.art, Object.fromEntries(Object.keys(a.basis).map((k) => [k, a.basis[k]])), lage); pas.accord = accordVon(pas.aenderungen); } else if (x.length) { pas.geaendert = x; return setzen(STAND.veraltet, "Der Stand hat sich seit der Probe geändert."); } } else pas.basisFehlt = true;
   const u = urteilen(h, w, lage, p);

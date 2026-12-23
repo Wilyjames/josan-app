@@ -197,4 +197,30 @@ ${r([".kpis>.kpi", ".kpis>:not(.kpi)"], "flex-basis:calc(50% - 1px)")}}
 
 export const REFONTE_CONTROLLING_CSS = `
 /* REFONTE 2026-11 · Controlling (planches 12-17) — racines : .co-monat, .co-finanzen, .wis, et les racines kf-lt stk de la Statistik reconnues par :has */
-${KARTEN}${ERLOES}${TABELLEN}${KPI}${KNOEPFE}${FORM}${MONAT}${FINANZEN}${WIRTSCHAFT}${SCHMAL}${KARTENLISTE}${LESBAR}${BANDE}`;
+${KARTEN}${ERLOES}${TABELLEN}${KPI}${KNOEPFE}${FORM}${MONAT}${FINANZEN}${WIRTSCHAFT}${SCHMAL}${KARTENLISTE}${LESBAR}${BANDE}
+/* 23.12 · CSS-BUERO lot 3. Kosten-Zuordnung et Kostenmodell : la valeur choisie se lit en entier (elle va à la ligne),
+   les libellés d'une rangée sont à la même hauteur, le texte de « Speichern » au milieu, les notes décollées. */
+.kf-lt.stk :is(.ki-tabelle,.st-form) .jw-wert{white-space:normal;overflow-wrap:break-word;overflow:visible;text-overflow:clip}
+.kf-lt.stk :is(.ki-tabelle,.st-form) .jw-knopf{padding-top:5px;padding-bottom:5px}
+.kf-lt.stk .hint+:is(.ki-tabelle,.st-massen){margin-top:10px}
+@media(min-width:641px){
+.kf-lt.stk .st-form{align-items:start}
+.kf-lt.stk .st-form>label input.inp{min-height:44px}
+.kf-lt.stk .st-form>.btn{justify-content:center}}
+/* Wirtschaft : le texte au milieu de sa pastille ; le champ « Frist » a son cadre ; boutons, liste de choix et tableaux décollés ;
+   une cause « non comptée » se distingue par son fond, plus par un texte pâle (2,92 → au-dessus de 4,5). */
+.wis .wis-chip{padding:5px 13px}
+.wis .field>.datum-feld{border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche)}
+.wis .wis-sim+.btn,.wis .wis-aktionen+.wis-leer{margin-top:var(--sp-3)}
+.wis .wis-rang-z.wis-stumm{opacity:1;background:var(--grund)}
+@media(min-width:641px){
+.wis .wis-form>.field>input:not([type=checkbox]){min-height:44px}
+.wis ~ .sec .sec-b>.jw+*,.wis ~ .sec .table-scroll+.table-scroll,.wis ~ .sec [data-anker="erloes-mehrfach"]+.table-scroll{margin-top:var(--sp-3)}
+.wis ~ .sec [data-anker="erloes-mehrfach"]>.table-scroll:first-child td>.btn{margin-left:8px}}
+/* 23.12 · CSS-BUERO lot 4. Kosten & Erlöse : la note du Kraftstoff ne colle plus à la bande de chiffres. */
+.co-finanzen .kpis:has(+.hint){margin-bottom:var(--sp-3)}
+/* 23.12 · CSS-BUERO lot 5. Rentabilität : « Kunde » et « Sortierung » à côté de leur liste ; au-dessus, le mot touchait le filet de la carte. */
+@media(min-width:641px){
+.stk .sec-h .st-sortl{flex-direction:row;align-items:center;gap:var(--sp-2)}
+.stk .sec-h .st-sortl>.jw{padding:0}}
+`;
