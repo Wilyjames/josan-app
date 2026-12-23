@@ -78,3 +78,8 @@ Montants : les Tankanfragen seulement pour kraftstoff, lohn, qm ; aucun pour les
 
 ## État
 Les 13 profils sont jugés. La clé peut être `an`. Le seul rouge qui reste est chez le teamleiter (écran Rentabilität).
+
+## Section G, ligne 11 : les nombres de la tête, joués pour les autres profils
+App réunie en local (`c2/profile13-1223` 4f5b385371a + `c2/antworten-1223` 7a1e30f5c43, non poussée), page du bus, base inventée, 1440. `kopfzahlen-live.mjs` est vert pour chaque profil, mais il ne compare pas les profils entre eux.
+**Défaut trouvé** : chefin et einsatzleiter lisent 202,5 Std. offen ; teamleiter, projektmanager, statistiker, lnb et unterkunft lisent 45 pour la même semaine. Vérifié pour le teamleiter : Person et Fahrzeug sont « nicht gelesen » sur les 22 Schichten, et le calcul les compte comme rien. Il faut « mindestens » et le nom de ce qui manque. Signalé à C2-ANTWORTEN et C2-UEBERBLICK, pas corrigé par moi.
+Fusion des deux branches : trois conflits, tous dans des fichiers générés (`garde-pglite-1219-bancs.txt`, `pglite-ausschluss-1219.json`, `fichenIndex.json`) ; les régénérer après la fusion.
