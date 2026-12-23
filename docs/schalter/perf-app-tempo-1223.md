@@ -18,6 +18,7 @@ La Lage entière (33 000 points de haut au téléphone) était montée et calcul
 5. Les signaux V2 de « Mein Zwilling » dans la Lage lisent le dernier état compté et se redessinent quand le nouveau est prêt (`signalStand`, `src/modules/tagesbericht/ruhigeSignale1223.jsx`), au lieu de recompter la semaine à chaque dessin.
 6. Une même lecture part une fois (`src/lib/startTeilen1223.js`, sous le client Supabase) : semaines du plan, leurs copies `plan:week:*`, index, et cinq portes sans argument. Règle de `lesen:frische_15s` : partagée en vol, 15 s au plus depuis le départ, même jeton, oubliée par le temps réel, par toute écriture de ce client et au retour au premier plan. Seul ce qui manque part.
 7. La Tafel relit les Nachweise quand la Lage s'est posée (0,6 s, 3 s au plus), les destinataires de la Glocke partent en une demande, le journal entier de la semaine passée (exercice « Vorwoche », tout en bas) part quand on s'en approche, l'abgleich de fond de l'assistant et l'ordre du menu partent après les chiffres (ou au premier geste).
+8. Lohn & Gehalt, Lohn-Monat, Kosten & Erlöse, Controlling : le mois de paie, l'AZK-Geld, l'aperçu des Entscheide et le geld du plan se calculent une fois, sources lues, une personne ou 50 Schichten par étape (`MonatRuhig1223.jsx`, `monatVorab1223.js`, `GeldRuhig1223.jsx`). Jusque-là les barres de chargement ; la sous-vue Lohn-Monat se montre d'abord sans AZK-Geld, comme sans la clé tant que ses sources arrivent.
 
 Rien n'est retiré : la page finie est la même, nœud pour nœud (comparée au banc).
 
