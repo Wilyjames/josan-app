@@ -10,15 +10,14 @@ const GRENZE = Object.freeze({ rechnung_fehlt: OHNE_LN });
 const klein = (id) => String(id || "").toLowerCase().replace(/^kompass:/, "");
 
 /**
- * @param faelle   la file du serveur pour ce profil (null : pas lue)
+ * @param fakten   la file du serveur, brute (zwillingZustand) ; un préavis (daten.quelle_regel) suit la chose qu'il annonce
  * @param messung  { gemessen: [regel], fakten: [{ id, regel }] } de ce navigateur ; null : rien encore
- * @returns { faelle, teilweise: [regel], offen: [regel] } — `offen` : le serveur en connaît, mais ce navigateur ne les a pas encore mesurés
+ * @returns { fakten, teilweise: [regel], offen: [regel] } — `offen` : le serveur en connaît, mais ce navigateur ne les a pas encore mesurés
  */
-export function eigeneSicht(profil, faelle, messung) {
-  const regeln = Array.isArray(faelle) ? Object.keys(GRENZE).filter((r) => GRENZE[r](profil)) : [];
-  if (!regeln.length) return { faelle, teilweise: [], offen: [] };
+export function eigeneSicht(profil, fakten, messung) {
+  const regeln = Object.keys(GRENZE).filter((r) => GRENZE[r](profil)); if (!regeln.length) return { fakten, teilweise: [], offen: [] };
   const da = new Set(((messung && messung.fakten) || []).filter((f) => regeln.includes(f.regel)).map((f) => klein(f.id)));
-  const von = (f) => (regeln.includes(f.regel) ? [f.regel, f.id] : f.quelle && regeln.includes(f.quelle.regel) ? [f.quelle.regel, f.quelle.id] : null);   // un préavis suit la chose qu'il annonce
-  const bleibt = faelle.filter((f) => { const x = f && von(f); return !x || da.has(klein(x[1])); }), kennt = new Set((messung && messung.gemessen) || []);
-  return { faelle: bleibt, teilweise: regeln.filter((r) => bleibt.some((f) => f && f.regel === r)), offen: regeln.filter((r) => !kennt.has(r) && faelle.some((f) => f && f.regel === r)) };
+  const von = (f) => (!f ? null : regeln.includes(f.regel) ? [f.regel, f.id] : f.daten && regeln.includes(f.daten.quelle_regel) ? [f.daten.quelle_regel, f.daten.quelle_fakt] : null);
+  const bleibt = fakten.filter((f) => { const x = von(f); return !x || da.has(klein(x[1])); }), kennt = new Set((messung && messung.gemessen) || []);
+  return { fakten: bleibt, teilweise: regeln.filter((r) => bleibt.some((f) => f && f.regel === r)), offen: regeln.filter((r) => !kennt.has(r) && fakten.some((f) => f && f.regel === r)) };
 }
