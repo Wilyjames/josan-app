@@ -109,4 +109,4 @@ Aucun nouvel échec causé par l'Überblick. 04, 07, 09, 14, 20, 22b, 24 et 26 o
 - Ordinateur 1440 : premier affichage 438 → 428 ms, clics de 33 à 145 ms, sans différence nette.
 - Reste le plus lent : le premier affichage au téléphone et l'ouverture d'une maison. Les deux passent surtout par la carte (`a3-karte.js`, à C2-PLAN-BILD), où je n'écris pas.
 - À relire, fichier commun : `abnahme/lib.mjs`. Dans les essais, tout l'Überblick est calculé d'emblée, sinon le texte pas encore affiché serait lu vide.
-- Essais : 02, 22b, 23, 24, 28, 35-haustakt, 36-liegt, 37, 41-hundert au téléphone ; 24, 28, 37, 41 à 1440 : tous passent sur la fusion du soir.
+- Essais sur la fusion du soir : 02, 22b, 24, 28, 35-haustakt, 36-liegt, 37, 41-hundert au téléphone et 24, 28, 37, 41 à 1440 passent. test-23 reste à 25/28 (A1, A2, A3), exactement pareil sans ce changement, à 1440 et 390. Attention : test-23 sort avec le code 0 même quand il est rouge, il faut lire le décompte.
