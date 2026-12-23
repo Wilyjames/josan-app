@@ -861,7 +861,7 @@ export const AKTION_LABEL = {
   // La copie d'une consigne sur d'autres jours est un acte À PART : elle
   // touche d'autres cellules que celle qu'on avait sous les yeux.
   schicht_zusatz_kopiert: "Hinweis auf weitere Tage kopiert",
-  schreibrechte_geaendert: "Schreibrechte geändert", planspiel_freigabe_geaendert: "Leitwerk: Freigabe geändert",
+  schreibrechte_geaendert: "Schreibrechte geändert", planspiel_freigabe_geaendert: "Leitwerk: Freigabe geändert", zwilling_autonomie: "Zwilling: Selbstständigkeit geändert",
   schuldfrage_entschieden: "Schuldfrage entschieden",
   schulung_angelegt: "Schulung angelegt",
   // 05.09.2026 · S23 — le paiement d'une formation est une DÉCISION D'ARGENT,
