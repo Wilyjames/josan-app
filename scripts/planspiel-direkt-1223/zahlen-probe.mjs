@@ -1,7 +1,9 @@
 // L'épreuve des chiffres (contrat 1223, ligne 38) : sur le monde inventé, à la même minute gelée, chaque compteur de la page face à sa source.
 //  Le côté « page » suit les scripts d'origine (s2, s3, f/g3, f/stunde) et les formules de bauer/bauen.mjs et de seite/teile ; le côté « app » vient du Teil `zahlen`.
-//   node scripts/planspiel-direkt-1223/zahlen-probe.mjs --ausfuhr <bus>/docs/plan-1217/planspiel-direkt-1223/ausfuhr --welt <welt.tar> --karte <CLES.tsv> [--jetzt 2026-12-23T10:00:00Z] [--konstat]
+//   node scripts/planspiel-direkt-1223/zahlen-probe.mjs --ausfuhr <bus>/docs/plan-1217/planspiel-direkt-1223/ausfuhr --welt <welt.tar> --karte <CLES.tsv> [--jetzt 2026-12-23T10:00:00Z] [--konstat] [--korrigiert]
+//  --korrigiert : --konstat, plus les quatre règles proposées aux fenêtres propriétaires (annulées dehors, heures par personne, nenner compté, passé hors de « Gefährdet »).
 //  --konstat : pose d'abord les constats de Durchführung lus par `quellen` (la correction proposée). Lecture seule, PGlite, aucun réseau.
+import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
 const arg = (n) => { const i = process.argv.indexOf("--" + n); return i < 0 ? null : path.resolve(process.argv[i + 1]); };
 const AUS = arg("ausfuhr"), WELT = arg("welt"), KARTE = arg("karte"), WT = path.resolve(import.meta.dirname, "../.."); process.chdir(WT); process.env.TZ = "Europe/Berlin";
 const HOST = "https://bank.supabase.co"; Object.assign(process.env, { VITE_SUPABASE_URL_STAGING: HOST, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank", VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "bidon", VITE_SUPABASE_URL: HOST, VITE_SUPABASE_KEY: "sb_publishable_bank", VITE_SUPABASE_ANON_KEY: "sb_publishable_bank" });
@@ -28,18 +30,23 @@ const ST = await L("/src/modules/planspiel1215/host/plan1222/stunde/anschluss.js
 g.FILES = { chefin: ST.faelleDesProfils("chefin") }; g.PROFIL15 = Object.entries(DROLE_LABEL).map(([id, name]) => ({ id, name, personen: { traeger: ["erfunden"] } })); g.MOTTEIL2 = { kommt: { ergebnis: { horizonte: [{ key: "7", prognose: ["g1", "g3"].map((bahnhof) => ({ bahnhof, wert: 100, spanne: [90, 110], satz: "erfunden" })) }] } } };
 const plus = (m, n) => new D0(D0.parse(m + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10), f = g.FILES.chefin; EF._uhrSetzen(() => new D0(K.jetzt));
 g.WSTAND = Object.fromEntries([-3, -2, -1].map((i) => [i, plus(K.montag, 7 * i)]).map(([i, m]) => [m, B.standBauen({ daten: g.Q.leitstand, faelle: f.faelle, faelleAm: f.am, regelStand: f.regelStand, bestaetigungen: true, wirdGelesen: [], heute: K.heute, jetzt: new D0(K.jetzt), zeitraum: i === -1 ? "vorwoche" : "woche:" + m, conf2: g.CONF2, wa: g.WA })])); g.WSTAND[K.montag] = g.STUNDE; EF._uhrSetzen(null);
-const konstat = process.argv.includes("--konstat"), WO = await L("/src/lib/woche.js");
+const neu = process.argv.includes("--korrigiert"), konstat = neu || process.argv.includes("--konstat"), WO = await L("/src/lib/woche.js");
 if (konstat) { WO.setDurchfuehrung(g.Q.leitstand.wahr.durch || {}); await skript("s2.js"); K.werte.set("BAU", g.BAU); }
 await skript("s3.js");
 for (const n of ["AS", "Q", "STUNDE", "CONF2", "WA", "BAU", "FILES", "PROFIL15", "MOTTEIL2"]) K.werte.set(n, g[n]);
 const { teil: tZ } = await L("/src/modules/planspielFassung/direkt/teile/zahlen.js"), P = await L("/src/modules/planspielFassung/direkt/pruefung/zahlen.js");
 EF._uhrSetzen(() => new D0(K.jetzt)); const so = (await tS.rechne(K)).STUNDEOUT; let t = D0.now(); const Z = (await tZ.rechne(K)).ZAHLEN, ms = D0.now() - t; EF._uhrSetzen(null);
 // côté page : bauer/bauen.mjs (bahn, bs.j), bauer/rest.mjs (sh), seite (GES), le Vorschlag à la place de Z_kern
-const EL = g.BAU["profil/einsatzleiter"].m.objekte.filter((o) => o.art === "schicht"), bahn = Array.from({ length: 7 }, (_, i) => { const r = [[], [], []]; for (const o of EL) { const w = o.weg || [], z = (w[i] || {}).zustand, vor = i === 0 || (w[i - 1] || {}).zustand === "ja"; r[z === "ja" ? 2 : z === "nein" || z === "ng" || vor ? 1 : 0].push(o.id); } return r; });
+const EL = g.BAU["profil/einsatzleiter"].m.objekte.filter((o) => o.art === "schicht" && !(neu && o.weg[0].zustand === "entfaellt")), bahn = Array.from({ length: 7 }, (_, i) => { const r = [[], [], []]; for (const o of EL) { const w = o.weg || [], z = (w[i] || {}).zustand, vor = i === 0 || (w[i - 1] || {}).zustand === "ja"; r[z === "ja" ? 2 : z === "nein" || z === "ng" || vor ? 1 : 0].push(o.id); } return r; });
 const bs = Object.values(g.EINZEL.bs).map((m) => ({ j: (m.objekte || []).some((o) => o.art === "schicht") ? 1 : 0 })), sh = { wo: so.woche52 || so.woche, b: so.bahnhoefe.map((b) => ({ wo: Object.entries(b.woche).map(([k, v]) => [k, v.schichten, v.stunden]) })) };
 const lk = (l) => ({ gef: l.minutenGefordert, ged: l.minutenGedeckt, off: l.minutenOffen, n: l.schichten, no: l.schichtenOffen }), VL = g.VORSCHLAG.lage, WI = await (await L("/src/modules/planspiel1215/host/wirtschaftLesen1222.js")).wirtschaftLesen({ heute: K.heute }), G = WI.bild.gesamt;
 const seite = P.zahlenSeite({ d1: { bahn, bs }, d2: { sh, m: { kosten: { c: { g: { vertraege: G.lv, erloes: G.erloes, kostenBekannt: G.kostenBekannt } } } } }, lage: { gelesen: true, lage: { v: lk(VL.vorher), d: lk(VL.vorher) } }, teiler: 121 });
+ if (neu) { const M = await L("/src/modules/planspiel1215/host/innenModellEinsatz1222.js"), wo = g.Q.leitstand.weeks.find((w) => EF.montagDer(w) === K.montag), PO = { weekEinsaetze: WO.weekEinsaetze, bestaetigungsStand: WO.bestaetigungsStand, bestaetigungsTorLesen: WO.bestaetigungsTorLesen, sollNormalisieren: () => null };
+  // par personne, dans la semaine de K.montag (jamais par STUNDE : le lundi, l'état commun montre la semaine d'avant)
+  const ein = M.einsaetzeAus(wo, PO), da = new Set(EL.map((o) => o.id.slice(8))), zu = ein.einsaetze.filter((x) => da.has(`${x.kasten}-${x.tag}`) && x.name && x.bestaetigt !== false).reduce((n, x) => n + (ein.nettoJeSchicht[`${x.kasten}-${x.tag}`] || 0) / 60, 0), jetzt = Math.floor(K.jetzt / 60000);
+  seite["woche.schichten"] = EL.length; seite["woche.teiler"] = bahn[0].reduce((n, r) => n + r.length, 0); seite["bestaetigt.stunden"] = Math.round(zu * 10) / 10;
+  if (!Array.isArray(g.VORSCHLAG.woche)) throw new Error("Vorschlag ohne Woche"); seite["lage.gefaehrdet"] = g.VORSCHLAG.woche.filter((x) => x.segment.bis > jetzt).reduce((n, x) => n + x.minutenOffen, 0) / 60; }
 const T = P.vergleichen(Z.werte, seite, { gelesenApp: Z.gelesen, gelesenSeite: K.jetzt });
 console.log(`\nStand ${K.heute} ${K.uhr} · Teil zahlen ${ms} ms · nicht gelesen: ${Z.nichtGelesen.join(", ") || "nichts"}${konstat ? " · mit Konstaten" : ""}`);
 for (const z of T) console.log([z.stand.padEnd(18), z.name.padEnd(30), "Seite", String(z.seite).padStart(8), "App", String(z.app).padStart(8), z.einheit, z.abstand ? `Abstand ${z.abstand}` : "", z.grund || ""].join(" "));
-console.log("Lage gegen Plan:", JSON.stringify(Z.plan)); console.log("HTTP-Fehler", JSON.stringify(boese), "· Schreibversuche", schreiben.length, "· gleich", T.filter((z) => z.stand === "gleich").length, "von", T.length); process.exit(0);
+console.log("Lage gegen Plan:", JSON.stringify(Z.plan)); console.log("HTTP-Fehler", JSON.stringify(boese), "· Schreibversuche (abgelehnt)", schreiben.length, JSON.stringify(Object.entries(schreiben.reduce((a, x) => ((a[x] = (a[x] || 0) + 1), a), {}))), "· gleich", T.filter((z) => z.stand === "gleich").length, "von", T.length); process.exit(0);

@@ -26,11 +26,10 @@ export const ZAHLEN_LISTE = Object.freeze([
   ...[1, 2, 3, 4, 5].map((n) => [`bahnhof.${n}`, `Bahnhof ${n} · ${BAHNHOEFE[n - 1]}`, 'Schichten', 'Wochenplan']),
   ['geld.vertraege', 'Verträge', '€', 'Finanzen'],
   ['geld.erloese', 'Gestellte Rechnungen', '€', 'Finanzen'],
-  ['geld.kosten', 'Bekannte Kosten', '€', 'Finanzen'],
 ].map(Object.freeze))
 
 /** Les Schichten du Wochenplan : un Kasten et un jour. Une Schicht annulée n'est pas à faire, elle ne compte nulle part. */
-export function schichtenAus(einsaetze, { zaehlt = (e) => !!(e.wirk && e.wirk.zaehlt), bestaetigt = () => null, durch = () => null, lnState = null } = {}) {
+export function schichtenAus(einsaetze, { zaehlt = (e) => !!(e.wirk && e.wirk.zaehlt), bestaetigt = () => null, durch = () => null, belegt = null } = {}) {
   const m = new Map()
   for (const e of L(einsaetze)) {
     if (!e || !zaehlt(e) || !String(e.name || '').trim()) continue
@@ -39,16 +38,15 @@ export function schichtenAus(einsaetze, { zaehlt = (e) => !!(e.wirk && e.wirk.za
     const s = m.get(k); if (String(e.anr || '').trim()) s.auftrag = true
     s.leute.push({ minuten: Number(e.net) || 0, bestaetigt: bestaetigt(e), durch: durch(e) })
   }
-  const LN = new Set(['akzeptiert', 'unterschrieben', 'abgeleitet'])
   return [...m.values()].map((s) => {
-    const [b, t] = s.id.split('-'), wt = (L(einsaetze)[0] || {}).weekTag, ln = lnState ? (lnState[`${wt}|${b}|${t}`] || {}).st || null : null
-    return { ...s, minuten: s.leute.reduce((n, l) => n + l.minuten, 0), zugesagt: s.leute.every((l) => l.bestaetigt !== false), gearbeitet: s.leute.every((l) => l.durch === true), belegt: lnState ? LN.has(ln) : null }
+    const [b, t] = s.id.split('-')
+    return { ...s, minuten: s.leute.reduce((n, l) => n + l.minuten, 0), zugesagt: s.leute.every((l) => l.bestaetigt !== false), gearbeitet: s.leute.every((l) => l.durch === true), belegt: belegt ? belegt(Number(b), Number(t)) : null }
   })
 }
 
-/** Ce que dit l'app. `lage` = lageVon(…) (minutes) ; `geld` = bild.gesamt de la Wirtschaft. Ce qui manque reste null. */
-export function zahlenApp({ einsaetze = null, zaehlt = undefined, bestaetigt = null, durch = null, lnState = null, lage = null, vergangenOffen = null, geld = null } = {}) {
-  const z = {}, s = einsaetze ? schichtenAus(einsaetze, { zaehlt, bestaetigt: bestaetigt || (() => null), durch: durch || (() => null), lnState }) : null
+/** Ce que dit l'app. `lage` = lageVon(…) (minutes) ; `geld` = geldAus(…), recompté dans le registre des Rechnungen et les Lose des projets. Ce qui manque reste null. */
+export function zahlenApp({ einsaetze = null, zaehlt = undefined, bestaetigt = null, durch = null, belegt = null, lage = null, vergangenOffen = null, geld = null } = {}) {
+  const z = {}, s = einsaetze ? schichtenAus(einsaetze, { zaehlt, bestaetigt: bestaetigt || (() => null), durch: durch || (() => null), belegt }) : null
   if (s) {
     const leute = s.flatMap((x) => x.leute)
     z['woche.stunden'] = std(leute.reduce((n, l) => n + l.minuten, 0)); z['woche.schichten'] = s.length; z['woche.teiler'] = s.length
@@ -57,7 +55,7 @@ export function zahlenApp({ einsaetze = null, zaehlt = undefined, bestaetigt = n
     z['bahnhof.1'] = s.filter((x) => x.auftrag).length; z['bahnhof.2'] = s.length
     z['bahnhof.3'] = bestaetigt ? s.filter((x) => x.zugesagt).length : null
     z['bahnhof.4'] = durch ? s.filter((x) => x.gearbeitet).length : null
-    z['bahnhof.5'] = lnState ? s.filter((x) => x.belegt).length : null
+    z['bahnhof.5'] = belegt ? s.filter((x) => x.belegt).length : null
   }
   if (lage) {
     z['lage.gefordert'] = std(lage.minutenGefordert); z['lage.gedeckt'] = std(lage.minutenGedeckt); z['lage.offen'] = std(lage.minutenOffen)
@@ -65,8 +63,16 @@ export function zahlenApp({ einsaetze = null, zaehlt = undefined, bestaetigt = n
     z['lage.gefaehrdet'] = istZahl(vergangenOffen) ? std(lage.minutenOffen - vergangenOffen) : null
     z['lage.schichten'] = lage.schichten; z['lage.schichtenOffen'] = lage.schichtenOffen
   }
-  if (geld) { z['geld.vertraege'] = geld.lv; z['geld.erloese'] = geld.erloes; z['geld.kosten'] = geld.kostenBekannt }
+  if (geld) { z['geld.vertraege'] = geld.vertraege; z['geld.erloese'] = geld.erloese }
   return Object.fromEntries(ZAHLEN_LISTE.map(([id]) => [id, istZahl(z[id]) ? z[id] : null]))
+}
+
+/** Les deux montants de Finanzen, recomptés à la source : Σ netto du registre (sans les annulées), Σ prix × quantité des Lose. Un montant illisible → null. */
+export function geldAus({ rechnungen = null, projekte = null } = {}) {
+  const ct = (l) => (l.every(istZahl) ? Math.round(l.reduce((n, x) => n + Math.round(x * 100), 0)) / 100 : null)
+  const re = Array.isArray(rechnungen) ? rechnungen.filter((r) => r && r.status !== 'storniert') : null
+  const pos = Array.isArray(projekte) ? projekte.flatMap((p) => L(p && p.lose)).flatMap((l) => L(l && l.positionen)) : null
+  return { rechnungen: re ? re.length : null, erloese: re ? ct(re.map((r) => (r.netto == null || r.netto === '' ? null : Number(r.netto)))) : null, vertraege: pos ? ct(pos.map((p) => Number(p.preis) * ((Number(p.mengeLV) || 0) + (Number(p.mengeNT) || 0)))) : null }
 }
 
 /** Ce que montre la page. `lage` : résultat de RECHNER pour { art: 'woche' } ; `teiler` : la constante GES de a3-karte.js. */
@@ -84,7 +90,7 @@ export function zahlenSeite({ d1 = null, d2 = null, lage = null, teiler = null }
   if (lage && lage.gelesen && lage.lage) {
     const { v, d } = lage.lage; z['lage.gefordert'] = std(d.gef); z['lage.gedeckt'] = std(d.ged); z['lage.offen'] = std(d.off); z['lage.gefaehrdet'] = std(v.off); z['lage.schichten'] = d.n; z['lage.schichtenOffen'] = d.no
   }
-  if (g) { z['geld.vertraege'] = g.vertraege; z['geld.erloese'] = g.erloes; z['geld.kosten'] = g.kostenBekannt }
+  if (g) { z['geld.vertraege'] = g.vertraege; z['geld.erloese'] = g.erloes }
   return Object.fromEntries(ZAHLEN_LISTE.map(([id]) => [id, istZahl(z[id]) ? z[id] : null]))
 }
 
