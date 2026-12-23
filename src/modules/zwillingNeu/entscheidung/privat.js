@@ -8,15 +8,13 @@
 /** Qui tient le dossier du personnel : la même liste que GESUNDHEIT_REPLI (medizinSicht.js), recopiée pour ne pas charger la Verwaltung ici ; le banc compare. */
 export const LESEN = Object.freeze(["master", "chefin", "verwaltung"]);
 
+import { geheim } from "../kern/nachweisName.js";
 import { grundText } from "../../planspielFassung/direkt/entschieden.js";
 
 export const WORT = "Pflichtnachweis";
-const MED = /untersuch|arzt|ärzt|medizin|psych|tauglich|eignung|attest|krank|gesund|impf|befund|sehtest|hörtest|drogen|alkohol|schwanger|behinder|reha\b|\bG\s?\d{2}\b|\bAU\b/i;
-const HARMLOS = /schein|unterweisung|lehrgang|ausbildung|schulung|erste.?hilfe|befähig|qualifikation|führer|zertifikat|ausweis|einweisung|prüfung|nachweis/i;
 /** Un nom d'examen, où qu'il soit écrit : « Psychologische Untersuchung », « Bahnarzt-Untersuchung », « Attest ». */
 const IM_TEXT = /(?:[A-ZÄÖÜ][a-zäöüß]+(?:sche|sches|scher|che|ches)\s)?[\wäöüÄÖÜß-]*(?:[Uu]ntersuchung|[Aa]ttest|[Tt]auglichkeit)[\wäöüß-]*/g;
 export const siehtMedizin = (profil) => LESEN.includes(profil);
-const geheim = (name, streng) => MED.test(name) || (streng && !HARMLOS.test(name));
 
 /** Les noms de pièces qu'un Fall nomme et que ce profil ne doit pas lire. */
 function namen(f) {
