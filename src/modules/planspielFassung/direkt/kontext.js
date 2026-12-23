@@ -47,6 +47,8 @@ export function kontextNeu({ sb = null, jetzt = Date.now(), profil = 'chefin', a
     letzte,
     /** Par Teil : l'empreinte de ce qu'il pose dans l'app sans le livrer (voir `spur`, lauf.js). */
     spuren,
+    /** Le premier temps d'une ouverture (oeffnen.js) : un Teil lent ne livre que ce qui ouvre la ville. */
+    erst: false,
     atmen: durchatmen, inScheiben,
     /** Un calcul partagé par plusieurs Teile, fait une seule fois par passage. Un échec n'est pas gardé : le suivant réessaie. */
     einmal(name, fn) { if (!merk.has(name)) { const p = Promise.resolve().then(fn); merk.set(name, p); p.catch(() => { if (merk.get(name) === p) merk.delete(name) }) } return merk.get(name) },

@@ -127,6 +127,11 @@ describe('bühne', () => {
     W.G.gibAusfall({ nichtGelesen: [{ was: 'Kosten' }, { was: 'Fälle' }], weg: true }); expect(W.post.at(-1)).toMatchObject({ art: 'puls', verbunden: false }); vi.advanceTimersByTime(PULS_MS); expect(W.art('puls').at(-1).verbunden).toBe(false)
     W.pass(voll(2), 60000); expect(W.post.at(-1)).toMatchObject({ art: 'puls', verbunden: true }); W.B.stop()
   })
+  it('erste Öffnung in zwei Schritten: die Stadt steht, aber nur die ganze Lesung wird aufbewahrt', async () => {
+    const W = welt(); await W.B.los(); expect(W.G.inZweiZeiten()).toBe(true); W.von('bereit'); const erst = { gelesen: 5, werte: new Map([['D1', {}], ['D2', { wird: 1 }], ['Z_kern', {}]]), nichtGelesen: [{ was: 'Fälle', grund: 'wird gelesen' }], lesung: null, erst: true }; W.G.gib(erst)
+    expect(W.art('stand')).toHaveLength(1); expect(W.art('stand')[0].nichtGelesen[0]).toEqual({ was: 'Fälle', grund: 'wird gelesen' }); expect(W.ablegen).not.toHaveBeenCalled(); expect(W.G.inZweiZeiten()).toBe(false)
+    W.G.gib({ ...erst, gelesen: 4 }); expect(W.art('stand')).toHaveLength(1); W.pass(voll(), 5); expect(W.art('stand')).toHaveLength(2); expect(W.ablegen).toHaveBeenCalledTimes(1); expect(JSON.stringify(W.art('stand')[1].nichtGelesen)).not.toMatch(/wird gelesen/); W.B.stop()
+  })
   it('ohne Recht auf Beträge: kein Betrag verlässt den Host, und die Lesung der Geschäftsführung wird nicht einmal geholt', async () => {
     const W = welt({ letzte: L, k: 'el' }); await W.B.los(); expect(W.holen).not.toHaveBeenCalled(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.pass(voll(), 5); expect(W.ablegen).not.toHaveBeenCalled(); expect(W.art('stand')).toHaveLength(1); expect(JSON.stringify(W.post)).not.toMatch(/1\.250/); expect(W.art('stand')[0].d1).toContain('••• €'); W.B.stop()
     const G = welt({ letzte: null }); await G.B.los(); G.von('bereit'); expect(G.art('stand')).toEqual([]); G.B.stop()   // dasselbe Konto, anderes Profil: nichts von vorher
