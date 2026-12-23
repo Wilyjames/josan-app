@@ -36,9 +36,11 @@ async function schreiben(plan, d, P, grund) {
   const b = plan.bereiche[0], a = plan.ablaeufe[0];
   if (b && (gruppeVon(d.pult, b.domaene) || {}).autopilot !== b.von) return nein(GEAENDERT);
   if (a && (ablaufVon(d.pult, a.id) || {}).stufe !== a.von) return nein(GEAENDERT);
-  const r = await planAnwenden(plan, a ? grund : "Zwilling-Steuerung", P); if (P.fertig) await P.fertig();   // un Bereich n'a pas de raison à donner : sa porte n'en garde aucune
+  let eigen;   // la valeur propre du Bereich avant le geste, dite par le serveur ; null = « wie überall » : le retour la rend telle quelle
+  const Q = { ...P, bereich: async (x) => { const v = await P.bereich(x); if (v && !v.fehler && "vorher" in v) eigen = v.vorher; return v; } };
+  const r = await planAnwenden(plan, a ? grund : "Zwilling-Steuerung", Q); if (P.fertig) await P.fertig();   // un Bereich n'a pas de raison à donner : sa porte n'en garde aucune
   if (r.fehler) return nein(fehlerText(r.fehler));
-  return { ok: true, text: `${b ? BEREICH_NAME[b.domaene] : a.titel}: eingestellt.`, zurueck: { art: "plan", plan: rueckPlan(r.gemacht), grund } };
+  return { ok: true, text: `${b ? BEREICH_NAME[b.domaene] : a.titel}: eingestellt.`, zurueck: b && eigen !== undefined ? { art: "bereich", domaene: b.domaene, bereich: b.bereich, von: b.nach, nach: eigen } : { art: "plan", plan: rueckPlan(r.gemacht), grund } };
 }
 
 /** Le retour : du dernier geste (`zurueck` ci-dessus) ou d'une ligne du Verlauf (modell.verlaufSicht). */

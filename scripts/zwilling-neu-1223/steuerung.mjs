@@ -1,0 +1,42 @@
+// Z2-STEUERUNG — « Zwilling-Steuerung » dans l'APP MONTÉE : build local, base PGlite INVENTÉE, clés de la prod. Aucun hôte réel.
+//  node scripts/zwilling-neu-1223/steuerung.mjs --karte <CLES-PROD.tsv> --aus <dossier> [--dist <build>] [--schluessel aus]
+//  Vrais clics : ouvrir, choisir un niveau, lire l'effet, übernehmen, rückgängig, alles anhalten, wieder starten ; relu dans la base après chaque geste.
+import fs from "node:fs";
+import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
+const arg = (n, v = null) => { const i = process.argv.indexOf("--" + n); return i < 0 ? v : process.argv[i + 1]; };
+const an = arg("schluessel") !== "aus", aus = arg("aus"), mal = Number(arg("langsam", 1));
+// La semaine INVENTÉE du Zwilling : 9 cas de Planung que leur pas laisse aller jusqu'à « allein », 5 qui s'arrêtent au Ja ; deux faits aujourd'hui.
+const GEN = JSON.parse(fs.readFileSync("src/modules/planspiel1215/lesen/pupitre.gen.json", "utf8")).ablaeufe;
+const pas = (deckel) => { for (const [id, a] of Object.entries(GEN)) if (a.d === "plan" && !a.p) { const x = a.s.find((y) => y[1] && y[2] === deckel); if (x) return [id, x[0]]; } throw new Error("aucun pas"); };
+const weltFertig = async (db) => { let i = 0; for (const [deckel, stufe, n] of [[4, 4, 9], [3, 3, 5]]) for (let k = 0; k < n; k++) { const [a, sch] = pas(deckel), getan = k === 0; i++;
+  await db.query("insert into public.zwilling_auftraege (schluessel, geste, ablauf, schritt, stufe, status, ausgefuehrt_am) values ($1, $2, $3, $4, $5, $6, $7)", [`bank-${i}`, sch, a, sch, stufe, getan ? "ausgefuehrt" : stufe === 4 ? "einspruch_frist" : "wartet_ja", getan ? new Date().toISOString() : null]); } };
+const b = await bankStarten({ weltFertig, karte: arg("karte"), dist: arg("dist") || undefined, an: an ? ["zwilling:nach_planspiel_1223"] : [], ohne: an ? [] : ["zwilling:nach_planspiel_1223"] });
+let gut = 0, rot = 0; const pruefe = (n, ok, mehr = "") => { if (ok) gut++; else rot++; console.log(`${ok ? "OK " : "ROT"} ${n}${mehr ? ` · ${mehr}` : ""}`); };
+const eins = async (sql) => (await b.db.query(sql)).rows;
+for (const [breite, hoehe] of [[360, 780], [1440, 900]]) {
+  const s = await b.sitzung({ breite, hoehe, planspiel: false }), p = s.page, n0 = s.rufe.length;
+  if (mal > 1) await (await s.ctx.newCDPSession(p)).send("Emulation.setCPUThrottlingRate", { rate: mal });
+  const t = Date.now(); await p.evaluate(() => { history.pushState({ josanOrt: "/zwilling_regler" }, "", "/zwilling_regler"); dispatchEvent(new PopStateEvent("popstate", { state: { josanOrt: "/zwilling_regler" } })); });
+  if (!an) { await s.ruhig(); pruefe(`${breite} clé éteinte : la page d'hier`, !(await p.$(".zst"))); await s.bild(`${aus}/app-gestern-${breite}.png`); await s.zu(); continue; }
+  const da = await p.waitForSelector("[data-anker='zst.lage']", { timeout: 40000 }).then(() => true, () => false); pruefe(`${breite} l'écran s'ouvre`, da, `${Date.now() - t} ms, processeur ×${mal}`);
+  if (!da) { console.log((await p.evaluate(() => document.body.innerText)).slice(0, 600)); await s.bild(`${aus}/app-rot-${breite}.png`); await s.zu(); continue; }
+  console.log("   lectures :", s.rufe.slice(n0).map((r) => `${r[1].split("/").pop()} ${r[2]}`).join(", "));
+  await s.ruhig(); await s.bild(`${aus}/app-${breite}.png`);
+  pruefe(`${breite} rien ne dépasse`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  pruefe(`${breite} l'arrêt est visible sans défiler`, await p.evaluate(() => { const k = document.querySelector("[data-geste=zst-alles]"); if (!k) return false; const r = k.getBoundingClientRect(), o = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return k === o || k.contains(o); }));
+  const stufe = async () => ((await eins("select public.zwilling_selbst_wert('planung') w"))[0] || {}).w;
+  const vor = await stufe(), jetzt = await p.evaluate(() => { document.querySelector("[data-bereich=plan]").click(); return new Promise((r) => setTimeout(() => { const e = document.querySelector("[data-bereich=plan] + .zst-auf input:checked + span"); r(e ? Number(e.dataset.stufe) : null); }, 200)); });
+  const nach = 3; pruefe(`${breite} le départ est « allein »`, jetzt === 4); await p.click(`[data-bereich=plan] + .zst-auf [data-stufe='${nach}']`);
+  const w = await p.textContent("[data-anker='zst.wirkung']"); pruefe(`${breite} l'effet est dit avant`, /9 von 14 Fällen anders gelaufen/.test(w) && /9 Fälle: „Nach deinem Ja“ statt „Macht er allein“/.test(w), w.slice(0, 160)); pruefe(`${breite} aujourd'hui : 2 faits, 4 attendent`, /2 Schritte erledigt, 4 warten/.test(await p.textContent(".zst-lage"))); pruefe(`${breite} rien n'est écrit avant`, (await stufe()) === vor);
+  await s.bild(`${aus}/app-wirkung-${breite}.png`);
+  await p.click("[data-geste=zst-uebernehmen]"); await p.waitForSelector(".zst-meldung"); pruefe(`${breite} Übernehmen écrit`, (await stufe()) === nach, await p.textContent(".zst-meldung"));
+  if (await p.$("[data-geste=zst-eben-zurueck]")) { await p.click("[data-geste=zst-eben-zurueck]"); await p.waitForFunction(() => /Zurückgenommen|Nicht|gerade/.test((document.querySelector(".zst-meldung") || {}).textContent || "")); }
+  pruefe(`${breite} Rückgängig rend le niveau`, (await stufe()) === vor, `${vor} → ${nach} → ${await stufe()}`);
+  const steht = async () => (await eins("select count(*)::int n from public.zwilling_bereich_stopp"))[0].n;
+  await p.click("[data-geste=zst-alles]"); await p.click("[data-geste=zst-alles-ja]"); await p.waitForSelector("[data-geste=zst-alles-start]", { timeout: 15000 }).catch(() => {}); pruefe(`${breite} Alles anhalten`, (await steht()) === 10, await p.textContent(".zst-lage h2")); await s.bild(`${aus}/app-angehalten-${breite}.png`);
+  await p.click("[data-geste=zst-alles-start]"); await p.waitForSelector("[data-geste=zst-alles]", { timeout: 15000 }).catch(() => {}); pruefe(`${breite} Wieder starten`, (await steht()) === 0);
+  await p.click("[data-geste=zst-mehr]"); pruefe(`${breite} les pages d'hier, un clic plus loin`, await p.waitForSelector(".zrg-panel", { timeout: 15000 }).then(() => true, () => false));
+  pruefe(`${breite} aucun hôte étranger, aucune erreur de page`, !s.fremd.length && !s.konsole.some((x) => x.startsWith("pageerror")), s.konsole.filter((x) => x.startsWith("pageerror")).join(" | "));
+  await s.zu();
+}
+await b.zu(); console.log(`${gut} OK, ${rot} ROT`); process.exit(rot ? 1 : 0);

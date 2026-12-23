@@ -1,4 +1,4 @@
-// DONNÉES INVENTÉES pour la scène et les essais. La forme est celle de zwilling_steuerung_lesen ; les Abläufe sont ceux du catalogue.
+// DONNÉES INVENTÉES pour la scène et les essais. La forme est celle de lesen.js (ausServer) ; les Abläufe sont ceux du catalogue.
 import GEN from "../../../planspiel1215/lesen/pupitre.gen.json";
 import { ausServer } from "../lesen.js";
 export const JETZT = "2026-12-23T09:12:00Z";

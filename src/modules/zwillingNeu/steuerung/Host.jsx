@@ -11,6 +11,7 @@ import { rueckgaengigMachen } from "../../../lib/vernetzung/ausfuehren.js";
 import { steuerungLesen } from "./lesen.js";
 import { uebernehmen, zurueck, alles, vonAllem } from "./tun.js";
 import { STOPP_BEREICHE } from "../../planspiel1215/host/pupitre/stopp.js";
+import { Zn, ZnKnopf } from "../kern/Karten.jsx";
 import Steuerung from "./Steuerung.jsx";
 
 export const NEU_MS = 60000;
@@ -38,7 +39,7 @@ export default function Host({ lesen = steuerungLesen, porten = null, hoeren = h
     let r; try { r = await f(); } catch { r = { ok: false, text: "Nicht gespeichert. Bitte noch einmal versuchen." }; }
     await frisch(); besetzt.current = false; setLaeuft(false); setMeldung(r); return r.ok;
   };
-  if (alt) return <><button type="button" className="zst-knopf" data-art="text" onClick={() => setAlt(false)}>{tt("Zurück zur Zwilling-Steuerung")}</button>{bisher}</>;
+  if (alt) return <><Zn className="zn zst"><ZnKnopf onClick={() => setAlt(false)}>{tt("Zurück zur Zwilling-Steuerung")}</ZnKnopf></Zn>{bisher}</>;
   return <Steuerung d={d} jetzt={jetzt()} laeuft={laeuft} meldung={meldung} meinsAuf={meinsAuf} onNeu={frisch} onMehr={bisher ? () => setAlt(true) : null} kannZurueck={auftraege.kann}
     onUebernehmen={(p, grund) => geste(() => uebernehmen(p, { porten: P, frisch, grund }))} onAlles={(tun) => geste(() => alles(tun, { porten: P }))} onZurueck={(z) => geste(() => zurueck(z, { porten: P, frisch }))}
     onAuftragZurueck={(a) => geste(async () => { const r = await auftraege.zurueck(a); return r && r.lief ? { ok: true, text: "Zurückgenommen." } : { ok: false, text: RUECK[r && r.grund] || "Nicht zurückgenommen. Bitte noch einmal versuchen." }; })} />;

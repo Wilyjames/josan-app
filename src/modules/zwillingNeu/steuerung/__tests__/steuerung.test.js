@@ -6,7 +6,6 @@ import { bereiche, planFuer, wirkung, wirkungSaetze, verlaufSicht, heuteSicht, g
 import { BEREICH_NAME, satzVon } from "../namen.js";
 import { ausListe, steuerungLesen } from "../lesen.js";
 import { uebernehmen, zurueck, alles, GEAENDERT } from "../tun.js";
-import { steuerungNeuAn } from "../schalter.js";
 import { montagVon, wann } from "../zeit.js";
 import { daten, ROH, KARTE, JETZT, pas } from "./beispiel.js";
 
@@ -14,7 +13,6 @@ const W = (d, ziel, n) => wirkung(d, planFuer(d, ziel, n));
 const bereich = (d, id) => bereiche(d).find((b) => b.id === id);
 
 describe("Zwilling-Steuerung : les mots", () => {
-  it("la clé : exactement « an »", () => { expect(steuerungNeuAn(() => true)).toBe(true); expect(steuerungNeuAn(() => "an")).toBe(false); expect(steuerungNeuAn(() => { throw new Error("x"); })).toBe(false); });
   it("les niveaux 0 à 4 : les phrases du Planspiel", () => { for (const n of [0, 1, 2, 3, 4]) expect(satzVon(n)).toBe(STUFEN_TEXT[n]); expect(satzVon(null)).toBe("nicht gelesen"); });
   it("les Bereiche : les noms de la page du Planspiel posée dans public/", () => {
     const dir = "public/planspiel-fassung", txt = readdirSync(dir).filter((f) => /\.(js|html)$/.test(f)).map((f) => readFileSync(`${dir}/${f}`, "utf8")).join("\n");
@@ -69,8 +67,10 @@ describe("Zwilling-Steuerung : lire", () => {
     expect(ausListe(z(3, "2026-12-22T09:00:00Z"), JETZT).woche.faelle).toEqual([{ ablauf: "a", schritt: "s", stufe: 3, status: "wartet_ja", n: 3 }]);
   });
   it("une seule demande au serveur ; la fonction absente : les lectures d'hier ; refusée : dit", async () => {
-    const rpc = vi.fn(async () => ROH()), alt = vi.fn(async () => ({ alt: true })), o = { karte: () => KARTE, alt };
-    expect((await steuerungLesen({ rpc, ...o })).darf).toBe(true); expect(rpc).toHaveBeenCalledTimes(1);
+    const { gelesen_am, stufen, stopp, darf, ...pult } = ROH(), form = { form: 1, gelesen_am, ich: { leitung: darf ? "chefin" : null }, teile: { stopp, stufen: { stufen, darf }, pult } };
+    const rpc = vi.fn(async () => form), alt = vi.fn(async () => ({ alt: true })), o = { karte: () => KARTE, alt };
+    const d = await steuerungLesen({ rpc, ...o }); expect(d.darf).toBe(true); expect(bereich(d, "plan")).toMatchObject({ stufe: 3, faelle: 14 }); expect(rpc).toHaveBeenCalledTimes(1);
+    const ohne = await steuerungLesen({ rpc: async () => ({ ...form, teile: { stopp: null, stufen: null, pult: null } }), ...o }); expect(ohne.stopp.gelesen).toBe(false); expect(bereich(ohne, "plan").faelle).toBe(null); expect(ohne.verlauf).toBe(null);
     expect(await steuerungLesen({ rpc: async () => ({ fehler: true, code: "PGRST202" }), ...o })).toEqual({ alt: true });
     expect(await steuerungLesen({ rpc: async () => ({ fehler: true, code: "42501" }), ...o })).toEqual({ fehler: true, code: "42501" }); expect(alt).toHaveBeenCalledTimes(1);
   });
@@ -90,6 +90,10 @@ describe("Zwilling-Steuerung : les gestes et leur retour", () => {
   it("un Bereich : écrit, puis rendu exactement", async () => {
     const s = server(), a = await uebernehmen(planFuer(daten(), { bereich: "plan" }, 4), s); expect(a.ok).toBe(true); expect(s.r.bereiche.plan).toBe(4);
     expect((await zurueck(a.zurueck, s)).ok).toBe(true); expect(s.r.bereiche.plan).toBe(3);
+  });
+  it("un Bereich « wie überall » le redevient, sans niveau propre", async () => {
+    const s = server(), alt = s.porten.bereich; s.porten.bereich = async (x) => { await alt(x); return { vorher: null }; };
+    const a = await uebernehmen(planFuer(daten(), { bereich: "plan" }, 4), s); await zurueck(a.zurueck, s); expect(s.rufe.map((x) => x[1].stufe)).toEqual([4, null]);
   });
   it("la valeur a bougé entre-temps : rien n'est écrit", async () => { const p = planFuer(daten(), { bereich: "plan" }, 4), s = server({ bereiche: { ...ROH().bereiche, plan: 1 } }); expect(await uebernehmen(p, s)).toEqual({ ok: false, text: GEAENDERT }); expect(s.rufe).toEqual([]); });
   it("un Ablauf garde sa raison ; sans raison, le serveur n'est pas appelé", async () => {
