@@ -5,7 +5,7 @@ PRÊT · lots 1 à 4 · `c4/app-a2-terrain-1223` @ e713c4d36a5 · base 3ad4ba9ac
 **À relire en priorité (RECETTE) :** `DurchfuehrungBoard.jsx` (ce qui est caché quand la lecture tombe) et `PraesenzKontrolle.jsx` (gestes retirés avant le jour de la Schicht). Aucun calcul de paie, aucun droit et aucune écriture au serveur ne changent.
 
 **Tests :**
-- UTC, lots 1 à 3 : 377 fichiers du domaine (durchfuehrung, audit, zeitbefund, zeitMeldung, zwillingRegler, arbeitsunfall et leurs voisins), 3 932 verts, 3 rouges. Les trois ont dépassé le délai de 20 s sous charge ; rejoués seuls, à Berlin : verts.
+- UTC, lots 1 à 3 : 376 fichiers du domaine (durchfuehrung, audit, zeitbefund, zeitMeldung, zwillingRegler, arbeitsunfall et leurs voisins), 3 932 verts, 3 rouges. Les trois ont dépassé le délai de 20 s sous charge ; rejoués seuls, à Berlin : verts.
 - Berlin, lot 2 : 307 fichiers, 3 864 verts, 4 rouges : 1 texte cité (corrigé), 2 délais, 1 mesure de vitesse (80 ms pour 50 sous charge) ; rejoués seuls, verts.
 - Berlin, lot 3 : 60 fichiers, 624 verts. Lot 4 : 85 fichiers, 4 rouges : 2 gardes de `ZentraleBand.jsx` (retouche retirée), 2 délais ; rejoués, verts.
 - Trois bancs neufs, 16 cas ; sur la base, 15 échouent, et le 16e vérifie que rien ne change dès le jour de la Schicht.
