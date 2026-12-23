@@ -1,7 +1,7 @@
 // C2-PLAN-QUELLEN 1222 — pourquoi une lecture de host/quellen.js rend null SANS échec : le droit du profil, ou une clé éteinte.
 // Les règles sont celles des lectures elles-mêmes (quellen.js LESER, ereignisStart.js, freigabe1216.js) : aucun droit décidé ici.
 import { rechtOderListe1219 } from "../../../../../lib/rollenRecht1219.js";
-import { lesenDarf } from "../../../../../lib/planspielRecht1223.js";
+import { lesenDarf } from "../../../../../lib/planspielRechtPult1223.js";
 import { PLANSPIEL_LEITUNG } from "../../schalter.js";
 import { ereignisStartAn, ereignisStartDarf } from "../../../../zwillingRegler/q2rest/ereignisStart.js";
 import { verteilungAn } from "../../../../zwillingRegler/stand.js";

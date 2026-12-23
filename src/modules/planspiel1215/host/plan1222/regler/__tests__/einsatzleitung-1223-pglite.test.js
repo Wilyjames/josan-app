@@ -1,6 +1,6 @@
 // S2-HANDELN (23.12.2026) — « Übernehmen » de l'Einsatzleitung dans le Leitwerk (ordre du Chef, 14:53 : « la il peut parametrer… mais seul l admin peut
 //  parametrer les soll , les ablauf et les parametres profond des moteurs »). Le catalogue de l'app contre les VRAIES fonctions du serveur, clé
-//  planspiel:rechte_1223 allumée : Fristen, Vertretung, Zuständigkeit et Verteilung s'écrivent et reviennent ; le reste reste fermé, aussi au serveur.
+//  planspiel:rechte_1223 et planspiel:rechte_pult_1223 allumées : Fristen, Vertretung, Zuständigkeit et Verteilung s'écrivent et reviennent ; le reste reste fermé, aussi au serveur.
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../../../../__tests__/m2-s-droits/_welt.js";
 
@@ -21,7 +21,7 @@ import { reglerPorten } from "../../../../../zwillingRegler/etape7/stand.js";
 const AN = ["zwilling:regler_1213", "zwilling:stundenkette_1213", "zwilling:leitstand_voll_1213", "zwilling:katalog_verteilung_1213", "zwilling:autopilot_1214",
   "zwilling:stufe5_1213", "zwilling:q1_konzept_1213", "zwilling:q6_konzept_1213", "zwilling:f2b_fristen_1213", "zwilling:fristen_wirken_1213", "fix:nur_hauptprofil_1213",
   "zwilling:concept_reste_1213", "vernetzung:leser_1217", "vernetzung:kette_1217", "tagesbericht:modul", "tagesbericht:ablauf", "tagesbericht:netz", "netz:motor_1201", "netz:zwilling_verlauf_1201", "netz:steuerung_1201"];
-AN.push("planspiel:rechte_1223");
+AN.push("planspiel:rechte_1223", "planspiel:rechte_pult_1223");
 let W, WER = "einsatzleiter";
 const J = (x) => JSON.stringify(x);
 const alsWert = (v) => (v && typeof v === "object" && !Array.isArray(v) ? J(v) : v);
