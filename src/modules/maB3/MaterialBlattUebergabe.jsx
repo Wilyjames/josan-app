@@ -55,9 +55,9 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
     try {
       let fotoId = null;
       if (foto) { const g = fotoIdRef.current; fotoId = g && g.foto === foto ? g.id : "matan-" + uid(); fotoIdRef.current = { foto, id: fotoId }; await saveFile(fotoId, foto); }
-      await onBestaetigen(b.id, maName, { zustand, notiz: grund.trim(), maengel: maengel.trim(), fotoId, fotoName: foto ? foto.name : null,
+      const r = await onBestaetigen(b.id, maName, { zustand, notiz: grund.trim(), maengel: maengel.trim(), fotoId, fotoName: foto ? foto.name : null,
         annahme: UEB_ARTEN[art], ...(art === "teil" ? { mengeErhalten: n } : {}) });
-      toast && toast(wortOderWartet(art === "voll" ? tt("Empfang bestätigt — alles angenommen ✓")
+      toast && toast(r && r.wartet ? tt(WARTET_TEXT) : wortOderWartet(art === "voll" ? tt("Empfang bestätigt — alles angenommen ✓")
         : art === "teil" ? (strittigAuf ? `${tt("Teilannahme bestätigen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}` : tt("Teilannahme dokumentiert — der Rest geht zurück ✓"))
           : (strittigAuf ? `${tt("Ablehnen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}` : tt("Ablehnung dokumentiert — Material geht zurück")), "state:material", tt(WARTET_TEXT)));
       onClose && onClose();

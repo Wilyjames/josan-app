@@ -1253,7 +1253,7 @@ const kv = {
    *  refus, ou réception partielle documentée ». Le refus et le reliquat d'une
    *  réception partielle REVIENNENT au Lager par un mouvement compensatoire ;
    *  l'écriture d'origine reste, marquée — un statut ne disparaît pas. */
-  async uebergabeBestaetigen(id, maName, { zustand, notiz, annahme = "voll", mengeErhalten, maengel, fotoId, fotoName, restFehlt = false } = {}) {
+  async uebergabeBestaetigen(id, maName, { zustand, notiz, annahme = "voll", mengeErhalten, maengel, fotoId, fotoName, restFehlt = false, am = null } = {}) {
     if (!["voll", "teilweise", "abgelehnt"].includes(annahme)) throw new Error("Unbekannte Annahme");
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.bewegungen.find((b) => b.id === id);
@@ -1268,7 +1268,7 @@ const kv = {
     const draussen = uebergabeUnterwegsMenge(alt, S.bewegungen);   if (schalterAn(UEBERGABE_NUR_EMPFAENGER) && clean(alt.empfaenger) && normName(maName) !== normName(alt.empfaenger)) throw new Error("Diese Übergabe ist nicht für dich");   // audit ba-16 MA-02 : seul le DESTINATAIRE répond (AUS par défaut, docs/schalter/material-uebergabe-nur-empfaenger.md)
     if (!(draussen > 0))
       throw new Error("Das Material dieser Übergabe ist bereits zurück im Lager — nichts mehr zu bestätigen");
-    const ts = new Date().toISOString();
+    const ts = am || new Date().toISOString();   // MA-TELEFON 23.12 : l'heure du geste, si la réponse a attendu le réseau
     const gesamt = zahl(alt.menge);
     const erhalten = annahme === "voll" ? gesamt
       : annahme === "abgelehnt" ? 0

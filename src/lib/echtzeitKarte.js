@@ -294,6 +294,7 @@ export const ECHTZEIT_KARTE_PRAEFIX = {
 export const ECHTZEIT_OHNE_LESER = [
   "app:demoglobal",
   "app:fix_tranche3_1208",
+  "app:installieren_menue_1223",
   "app:planspiel-1215:motor",
   "app:planspiel-1215:seite",
   "app:ui",

@@ -23,7 +23,7 @@ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D09-301 (04.11.2
 // il était exporté, traduit, et ce fichier ne le lisait pas.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { MA_GRUND_PFLICHT } from "../maWorte.js";   // BA-05 · mitarbeiter-1 : une seule autorité
 import { teilannahmeFehltAn } from "../repository.js";   // BA-05 : la case « Der Rest fehlt » n'existe que sous sa clé (AUS), dont le magasin est l'autorité
-import { useMaterial } from "../hooks.js";
+import { useMaterial } from "../hooks.js"; import { WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { uebergabeWarten } from "../uebergabeWarten.js"; import { useWartende } from "../../../lib/wartelisteHook.js"; import UebergabeWartet from "./UebergabeWartet.jsx";   // MA-TELEFON 23.12
 import { meinMaterial, meinMaterialOhneUnterwegs, istAblehnungsGegenbuchung, maVerlaufWort, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT, mengenJeEinheit, stueckGanzFehler, normName } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
 import MaterialScan from "./MaterialScan.jsx"; import { dialogA11y } from "../../../lib/dialogFokus.js";
 import { auditFix1208An } from "../../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (G13 Material, C8)
@@ -169,7 +169,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
   // l'inviter à refuser, et un refus rembourse la quantité une seconde fois.
   // BUGS-947 · S171-5 — meme garde que pour les Pruefungen ci-dessus : sans id
   // ni nom, aucune remise n'est « la mienne ».
-  const uebergaben = useMemo(()=>bewegungen.filter((b)=>uebergabeNochUnterwegs(b, bewegungen)
+  const antwortWartet = useWartende(uebergabeWarten, mat.refresh); const uebergaben = useMemo(()=>bewegungen.filter((b)=>uebergabeNochUnterwegs(b, bewegungen)
     && mirZugeordnet(b.empfaengerId, b.empfaenger)),[bewegungen,mirZugeordnet]);
 
   // ============================================================
@@ -298,7 +298,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                 donc du bloc et gouverne la carte entière, comme
                 « Mängel beschreiben (Pflicht) » trois lignes plus haut. */}
             <span className="fns">{tt(MA_GRUND_PFLICHT)}</span>
-            <div className="kf-lt-akt no-print" style={{gap:6,flexWrap:"wrap"}}>
+            {antwortWartet.some((x)=>x.id===b.id)?<UebergabeWartet e={antwortWartet.find((x)=>x.id===b.id)}/>:<div className="kf-lt-akt no-print" style={{gap:6,flexWrap:"wrap"}}>
               {/* n°310 (famille (ii), Wortlaut 162) — « les contrôles sont
                   masqués ou inertes, AVEC UN MOT QUI DIT POURQUOI ». Ces
                   trois issues de la remise étaient inertes SANS le mot :
@@ -345,8 +345,8 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                 const d=uebergabeDetails[b.id]||{};
                 if(!await frage({titel:tt("Material geprüft und ALLES erhalten?"),gefahr:false,okLabel:tt("Ja, alles erhalten")}))return;
                 try{let fotoId=null;if(d.foto){fotoId=fotoIdFuer(b.id);await saveFile(fotoId,d.foto);}
-                  await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"voll"});
-                  toast&&toast(tt("Empfang bestätigt — alles angenommen ✓"));}catch(err){toast&&toast(err.message,"err");}})}>✓ {tt("Alles annehmen")}</button>
+                  const r=await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"voll"});
+                  toast&&toast(r&&r.wartet?tt(WARTET_TEXT):tt("Empfang bestätigt — alles angenommen ✓"));}catch(err){toast&&toast(err.message,"err");}})}>✓ {tt("Alles annehmen")}</button>
               {!uebergabeDetails[b.id]?.teil
                 ?<button className="btn-ghost sm" data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="teil" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={()=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),teil:true}}))}>◐ {tt("Nur teilweise …")}</button>
                 :<button className="btn-ghost sm" data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="teilweise" disabled={nurLesen} aria-busy={!!kartenBusy[b.id]||undefined} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={()=>karteGeste(b.id,async()=>{
@@ -375,7 +375,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   // banc n291 ⑨ se révise alors expressément, pas en silence.
                   // Le verrou du magasin reste l'autorité dans les deux cas.
                   try{let fotoId=null;if(d.foto){fotoId=fotoIdFuer(b.id);await saveFile(fotoId,d.foto);}
-                    await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"teilweise",mengeErhalten:d.mengeErhalten,restFehlt:!!d.restFehlt});   /* BA-05 · la case ; sous AUS la porte ne la lit pas */
+                    const r=await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"teilweise",mengeErhalten:d.mengeErhalten,restFehlt:!!d.restFehlt});   /* BA-05 · la case ; sous AUS la porte ne la lit pas */
                     // 06.09.2026 · S42, 2e CONFIRMATION — LA TEILANNAHME N'A PAS
                     // DE FEUILLE : ce toast est LA SEULE phrase que l'homme lit
                     // sur le reliquat. « der Rest geht zurück » ne dit pas OÙ, et
@@ -385,7 +385,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                     // et même forme que le toast du Fehlschlag côté Dispo
                     // (MaterialVerfolgung, l.~1345). Sortie DU LAGER : inchangé.
                     const strittigAuf=transferQuelle(b, bewegungen);
-                    toast&&toast(strittigAuf
+                    toast&&toast(r&&r.wartet?tt(WARTET_TEXT):strittigAuf
                       ?`${tt("Teilannahme bestätigen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}`
                       :tt("Teilannahme dokumentiert — der Rest geht zurück ✓"));}catch(err){toast&&toast(err.message,"err");}})}>◐ {tt("Teilannahme bestätigen")}</button>}
               <button className="btn-ghost sm" disabled={nurLesen} aria-busy={!!kartenBusy[b.id]||undefined}
@@ -411,17 +411,17 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                 if(!await frage({titel:tt("Material wirklich KOMPLETT ablehnen?"),gefahr:false,
                   okLabel:tt("Ja, komplett ablehnen"),details:wohinStrittig(b)||tt("Es geht zurück ins Lager.")}))return;
                 try{let fotoId=null;if(d.foto){fotoId=fotoIdFuer(b.id);await saveFile(fotoId,d.foto);}
-                  await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"abgelehnt"});
+                  const r=await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"abgelehnt"});
                   // 06.09.2026 · S42, 2e CONFIRMATION — LA FEUILLE DIT OÙ, LE
                   // TOAST NE LE DISAIT PAS. La feuille du refus nomme A depuis
                   // le 05.09 (l.292) ; la phrase qui CONFIRME le geste, elle,
                   // annonçait encore « Material geht zurück » — sans destination,
                   // et c'est celle qui reste à l'écran une fois la boîte fermée.
                   const strittigAuf=transferQuelle(b, bewegungen);
-                  toast&&toast(strittigAuf
+                  toast&&toast(r&&r.wartet?tt(WARTET_TEXT):strittigAuf
                     ?`${tt("Ablehnen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}`
                     :tt("Ablehnung dokumentiert — Material geht zurück"));}catch(err){toast&&toast(err.message,"err");}})}>✗ {tt("Ablehnen")}</button>
-            </div>
+            </div>}
           </article>;})}</div></div></section>}
 
       <section className="sec ma-mat-open">
