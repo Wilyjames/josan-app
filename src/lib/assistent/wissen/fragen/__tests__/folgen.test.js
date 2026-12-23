@@ -5,6 +5,7 @@ import { LESER } from "../leser/index.js";
 import { ALLE_FRAGEN, frageAntworten, darfFrage } from "../index.js";
 import { erkennen } from "../erkennen.js";
 import { formulieren } from "../../../formulierung.js";
+import { gliedern } from "../../../lesart.js";
 import { DROLE_LABEL } from "../../../../roles.js";
 
 const VERBOTEN = /\b(Problem|Hinweis|Details|Sonstiges|blockiert)\b|^(Prüfen|Offen)\.?$/i;
@@ -26,5 +27,6 @@ describe("Was jetzt?", () => {
   it("la suite vient avant la liste, et la tête reste la première phrase", () => {
     const f = formulieren({ erkannt: true, refus: null, antwort: { art: "wissen", katalog: "fz-f3", titel: "TÜV", quelle: "Fuhrpark", domain: "x", gemessen: true, kopf: "Bei 1 Fahrzeug ist der TÜV abgelaufen.", zeilen: [{ text: "MU-ST 1: bis 01.12.2026" }], jetzt: wasJetzt("fz-f3", { gemessen: true, zeilen: [1] }) } }, "de");
     expect(f.saetze.map((s) => [!!s.kopf, s.block || null])).toEqual([[true, null], [false, "was_jetzt"], [false, "was_jetzt"], [false, true]]);
+    const b = gliedern(f).bloecke[0]; expect([b.titel, b.zahl, b.quellen, b.karten.length]).toEqual(["Was jetzt?", 0, [], 2]);   // deux cartes, pas un nombre à lire
   });
 });

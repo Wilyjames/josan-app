@@ -85,7 +85,7 @@ export function gliedern(f) {
       b = { id, titel: BLOCK_TITEL[id] || BLOCK_TITEL.fakten, zahl: 0, karten: [], liste: [], saetze: [], quellen: [] };
       nachId.set(id, b); bloecke.push(b);
     }
-    if (s.karte) { b.karten.push(s.karte); b.zahl += 1; }
+    if (s.karte) { b.karten.push(s.karte); if (id !== "was_jetzt") b.zahl += 1; }
     else if (Array.isArray(s.liste)) { b.liste.push(...s.liste); b.zahl += s.liste.length; }
     else b.saetze.push(s);
     if (s.quelleText && !b.quellen.includes(s.quelleText)) b.quellen.push(s.quelleText);
