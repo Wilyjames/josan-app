@@ -343,7 +343,8 @@ function planSchritt(oi) {
 }
 /* was zu tun ist, mit den Worten der App, aus dem gerechneten Schritt */
 const stundeTun = w => [w.bes.length ? 'Ersatz einteilen (' + w.bes.map(b => b.fn).join(', ') + ')' : '', w.fz && ['uebergabe', 'neu'].includes(w.fz.art) ? w.fz.text : '', w.bes.some(b => b.uk && ['frei', 'suchen'].includes(b.uk.art)) ? 'Bett klären' : ''].filter(Boolean).join('; ');
-const fahrtOffen = w => w.bes.some(b => !b.fahrt || b.fahrt.min == null);
+/* Fahrzeit nicht gelesen: weder von der App noch aus der Entfernung noch von dir (dieselbe Regel wie in der Simulation, anfahrt.js) */
+const fahrtOffen = w => ANFAHRT.schicht(w).wartet > 0;
 
 /* ---------- Fenster: alle Arten von Warnungen, alle Arten von Mitteilungen, alle festgehaltenen Aufnahmen ---------- */
 const nn = v => v == null ? '<span class="ngl">nicht gemessen</span>' : komma(v), SCHIEB = `<p class="kleinp znurk">${ico('arrow')}Die Tabelle ist breiter als das Telefon: zur Seite schieben.</p>`;
