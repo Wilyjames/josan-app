@@ -33,7 +33,10 @@ function server() {
     lesen: async ({ p_status }) => l.filter((a) => p_status.includes(a.status)).map((a) => ({ ...a })),
     ja: async ({ p_id }) => nach(p_id, ["wartet_ja"], "faellig"), erledigt: async ({ p_id, p_ok, p_ergebnis }) => nach(p_id, ["faellig"], p_ok ? "ausgefuehrt" : "fehler", p_ergebnis),
     rueckgaengig: async ({ p_id }) => nach(p_id, ["ausgefuehrt"], "rueckgaengig"),
-    reservieren: async ({ p_id }) => { const a = z(p_id); if (!a || a.status !== "faellig" || a.res) return { fehler: true, code: "22023" }; a.res = true; return { ...a }; } };
+    // la forme de 20261223205000 (Z5-SERVER)
+    reservieren: async ({ p_id }) => { const a = z(p_id); if (!a || a.status !== "faellig") return { reserviert: false, grund: "schon" }; if (a.marke && !a.abgelaufen) return { reserviert: false, grund: "laeuft" };
+      a.mal = (a.mal || 0) + 1; a.marke = `m${a.mal}`; a.abgelaufen = false; return { reserviert: true, marke: a.marke, wiederholt: a.mal > 1 }; },
+    abschliessen: async ({ p_id, p_marke, p_ok, p_ergebnis }) => (z(p_id).marke === p_marke ? nach(p_id, ["faellig"], p_ok ? "ausgefuehrt" : "fehler", p_ergebnis) : { fehler: true, code: "PT409" }) };
 }
 const ML = { id: "m1", status: "gemeldet", projektId: "p1", baustelle: "Bf Test", menge: 4, einheit: "h", beschreibung: "Zusatzposten", fotoIds: [] };
 const nachtraege = () => S.kv["state:nachtraege"] || [];
@@ -171,4 +174,27 @@ describe("P3 lot 3 · un Nachtrag qui dort est dit, rien n'est écrit", () => {
     S.kv["state:nachtraege"][2] = N("c", "genehmigt", 10); await vernetzungLauf(s); expect(liegt(s).filter((a) => a.entwurf.id === "c")).toHaveLength(2);
   });
   it("sans le droit → rien", async () => { S.kv["state:nachtraege"] = [N("a", "genehmigt", 8)]; S.drole = "unterkunft"; const s = server(); await vernetzungLauf(s); expect(s.l).toEqual([]); });
+});
+
+describe("P3 · une seule réservation, celle de Z5-SERVER", () => {
+  const einAuftrag = async () => { const s = server(); await vernetzungLauf(s); s.frist(); return s; };
+  it("deux postes ensemble → un seul Nachtrag ; l'autre n'est pas une erreur", async () => {
+    const s = await einAuftrag(); const [a, b] = await Promise.all([faelligeAusfuehren({}, s), faelligeAusfuehren({}, s)]);
+    expect(nachtraege()).toHaveLength(1); expect([a.ausgefuehrt + b.ausgefuehrt, a.fehler + b.fehler]).toEqual([1, 0]);
+  });
+  it("poste mort APRÈS avoir écrit, réservation expirée → refait sans second Nachtrag", async () => {
+    const s = await einAuftrag(); await faelligeAusfuehren({}, { ...s, abschliessen: async () => ({ fehler: true, code: "" }) }).catch(() => {});
+    expect(nachtraege()).toHaveLength(1); expect(s.l[0].status).toBe("faellig"); s.l[0].abgelaufen = true;
+    await faelligeAusfuehren({}, s); expect(nachtraege()).toHaveLength(1); expect(s.l[0].status).toBe("ausgefuehrt");
+  });
+  it("mort ENTRE les deux écritures (Nachtrag posé, Mehrleistung encore « gemeldet ») → le même Nachtrag, puis marquée", async () => {
+    const s = await einAuftrag(); await faelligeAusfuehren({}, { ...s, abschliessen: async () => ({ fehler: true, code: "" }) });
+    S.kv["state:mehrleistungen"] = [structuredClone(ML)]; s.l[0].abgelaufen = true;
+    await faelligeAusfuehren({}, s); expect(nachtraege()).toHaveLength(1); expect(ml()).toMatchObject({ status: "uebernommen", nachtragId: nachtraege()[0].id });
+  });
+  it("seuls les trois gestes vérifiés se refont ; tout geste avec un effet exige la réservation", () => {
+    const pj = gestenAlle().filter((g) => g.id.startsWith("pj."));
+    expect(pj.filter((g) => g.wiederholbar).map((g) => g.id.split(".").pop()).sort()).toEqual(["mehrleistungAlsNachtrag", "nachtragAusLosBeantragen", "nachtragStatusSetzen"]);
+    expect(pj.filter((g) => g.ausfuehren && !g.reservieren)).toEqual([]);
+  });
 });

@@ -68,6 +68,9 @@ function vollstaendig(g, ctx) {
 /** Les suites qui peuvent faire une proposition (leur plafond fixe est 2). */
 const SUITE_VORSCHLAG = new Set(["pj.bautagebuch.freigabe.freigeben"]);
 
+/** Vérifiés un par un : refaits après un poste mort en route, ils n'écrivent rien de plus (clientRequestId, état relu, Nachtrag en cours relu). */
+const WIEDERHOLBAR = new Set([ML_GESTE, STATUS_GESTE, "pj.projekte.ablauf.nachtragBeantragen.nachtragAusLosBeantragen"]);
+
 /** Le geste tel qu'il est enregistré : plafonds sûrs, droit de la session, un seul poste à la fois. */
 export function projekteSichern(g) {
   if (!g) return g;
@@ -76,7 +79,7 @@ export function projekteSichern(g) {
   const vorher = g.deckelFuer;
   const deckelFuer = (ctx) => ((ctx && ctx.ereignis && !SUITE_VORSCHLAG.has(g.id)) || !vollstaendig(g, ctx || {}) ? 1 : vorher ? vorher(ctx) : 4);
   const nachtrag = g.ablauf === "projekte.ablauf.nachtragKreislauf" ? { darf: darfNachtrag } : {};
-  return Object.freeze({ ...g, ...fest, deckelFuer, ...nachtrag, ...(g.ausfuehren ? { reservieren: true } : {}) });
+  return Object.freeze({ ...g, ...fest, deckelFuer, ...nachtrag, ...(g.ausfuehren ? { reservieren: true } : {}), ...(WIEDERHOLBAR.has(g.id) ? { wiederholbar: true } : {}) });
 }
 
 // ---------- les deux gestes que leurs Auslöser appellent ----------

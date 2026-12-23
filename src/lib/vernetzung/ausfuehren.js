@@ -13,6 +13,7 @@ import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
 import { gesteVon, gesteDeckel } from "./gesten.js"; import { alsZwilling } from "./pontHoerer.js";   // LOT 56
 import { stufe5An, stufe5Pruefen, stufe5Messen, STUFE5_TEXT } from "./stufe5.js";   // concept:v2_stufe5_messung_1220 (AUS : rien)
 import { jaVeraltetAn, entwurfGleich, JA_VERALTET_TEXT, OHNE_MIGRATION } from "./jaVeraltet1220.js";   // fix:v2_ja_veraltet_1220 (AUS : rien)
+import { schalterAn } from "../schalterKarte.js";   // fix:vernetzung_einmal_1223
 import { ablaufEndeMelden } from "./ereignis.js"; import { vernetzungRueckReserviertAn } from "../zweiTabs1218/schalter.js"; import { rueckVerweigert } from "../zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2 (fix:vernetzung_rueckgaengig_1218)   // V7 : import statique (règle de la pose : aucun import dynamique)
 
 async function rpc(name, args) {
@@ -34,9 +35,10 @@ export const AUFTRAG_PORTEN = Object.freeze({
   rueckgaengig: (a) => rpc("zwilling_auftrag_rueckgaengig", a),
   rueckReservieren: (a) => rpc("zwilling_auftrag_rueckgaengig_reservieren", a),   // RACCORD C1 §2 : appelées seulement clé AN
   rueckAbschliessen: (a) => rpc("zwilling_auftrag_rueckgaengig_abschliessen", a),
-  reservieren: (a) => rpc("zwilling_auftrag_reservieren", a),   // P3 (23.12) : gestes `reservieren` seulement (projekte)
   jaVersion: (a) => rpc("zwilling_auftrag_ja_version", a),   // fix:v2_ja_veraltet_1220 : appelées seulement clé AN (migration écrite)
   jaEntwerten: (a) => rpc("zwilling_auftrag_ja_entwerten", a),
+  reservieren: (a) => rpc("zwilling_auftrag_einmal_reservieren", a),   // fix:vernetzung_einmal_1223 : appelées seulement clé AN (20261223205000)
+  abschliessen: (a) => rpc("zwilling_auftrag_einmal_abschliessen", a),
 });
 const EFFEKT = Object.freeze({ 2: "vorschlag", 3: "wartet_ja", 4: "einspruch_frist" });
 const flach = (o) => (o && typeof o === "object" && !Array.isArray(o)
@@ -77,18 +79,30 @@ function mitStufe5(o, s5, vorher, nachher) {
   return { ...o, stufe5 };
 }
 
+/** fix:vernetzung_einmal_1223 (AUS : rien) : réserver au serveur AVANT d'écrire ; une seule session gagne. RPC absente : le chemin d'hier. */
+export const EINMAL_SCHALTER = "fix:vernetzung_einmal_1223";
+const einmalAn = () => { try { return schalterAn(EINMAL_SCHALTER) === true; } catch { return false; } };
+const NICHT_DRAN = Object.freeze(["laeuft", "schon", "stopp"]);   // une autre session l'a, il est déjà fait, ou le Bereich est arrêté : rien d'écrit, pas une erreur
 /** Exécute un ordre « faellig » par le geste enregistré, puis le marque. → { lief, status, grund? } */
 export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
   if (!auftrag || auftrag.status !== "faellig") return { lief: false, grund: "nicht_faellig" };
   const g = gesteVon(auftrag.geste);
-  if (!g || !g.ausfuehren) { await porten.erledigt({ p_id: auftrag.id, p_ok: false, p_ergebnis: { fehler: "ohne_ausfuehrer" } }); return { lief: false, grund: "ohne_ausfuehrer" }; }
-  if (g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3 : l'ordre reste « faellig » pour une session qui a le droit
-  if (g.reservieren) { const v = typeof porten.reservieren === "function" ? await porten.reservieren({ p_id: auftrag.id }) : null; if (!v || v.fehler) return { lief: false, grund: "vergeben", code: v ? v.code : "" }; }   // P3 : deux postes ouverts → un seul exécute ; migration absente → rien
+  if (g && g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3 : l'ordre reste « faellig » pour une session qui a le droit ; AVANT de réserver
+  const pflicht = !!(g && g.reservieren);   // P3 : ce geste ne s'exécute JAMAIS sans réservation, même clé éteinte
+  const res = (pflicht || einmalAn()) && typeof porten.reservieren === "function" ? await porten.reservieren({ p_id: auftrag.id }) : null;
+  if (res && res.fehler && !OHNE_MIGRATION.includes(res.code)) return { lief: false, grund: "server", code: res.code };
+  if (res && !res.fehler && !res.reserviert) return { lief: false, grund: res.grund };
+  const marke = res && !res.fehler ? res.marke : null;
+  if (pflicht && !marke) return { lief: false, grund: "vergeben", code: res ? res.code : "" };   // migration absente : l'ordre reste « faellig »
+  const melden = (p_ok, p_ergebnis) => (marke ? porten.abschliessen({ p_id: auftrag.id, p_marke: marke, p_ok, p_ergebnis }) : porten.erledigt({ p_id: auftrag.id, p_ok, p_ergebnis }));
+  // un appareil l'avait pris et n'a rien dit : il a peut-être déjà écrit. Pas une seconde fois tout seul : une personne regarde. `wiederholbar` : le geste supporte d'être répété.
+  if (marke && res.wiederholt && !(g && g.wiederholbar)) { await melden(false, { fehler: "unklar" }); return { lief: false, grund: "unklar" }; }
+  if (!g || !g.ausfuehren) { await melden(false, { fehler: "ohne_ausfuehrer" }); return { lief: false, grund: "ohne_ausfuehrer" }; }
   let ergebnis;
   try { ergebnis = await alsZwilling(() => g.ausfuehren(auftrag.entwurf || {}, ctx)); }   // LOT 56 : ce que fait le Zwilling ne repasse pas par le pont
-  catch { await porten.erledigt({ p_id: auftrag.id, p_ok: false, p_ergebnis: { fehler: "ausfuehren" } }); return { lief: false, grund: "fehler" }; }
-  const r = await porten.erledigt({ p_id: auftrag.id, p_ok: true, p_ergebnis: flach(ergebnis) });
+  catch { await melden(false, { fehler: "ausfuehren" }); return { lief: false, grund: "fehler" }; }
+  const r = await melden(true, flach(ergebnis));
   if (r && !r.fehler) endeMelden(auftrag, porten);   // V7 : clé vernetzung:ereignis_1217 AUS → rien
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
 }
@@ -163,6 +177,6 @@ export async function faelligeAusfuehren(ctx = {}, porten = AUFTRAG_PORTEN) {
   const l = await porten.lesen({ p_status: ["faellig"] });
   if (!Array.isArray(l)) return { gelesen: 0, ausgefuehrt: 0, fehler: 0 };
   let ok = 0; let ko = 0;
-  for (const a of l) { const r = await auftragAusfuehren(a, ctx, porten); if (r.lief) ok += 1; else ko += 1; }
+  for (const a of l) { const r = await auftragAusfuehren(a, ctx, porten); if (r.lief) ok += 1; else if (!NICHT_DRAN.includes(r.grund)) ko += 1; }
   return { gelesen: l.length, ausgefuehrt: ok, fehler: ko };
 } import { appTorSetzen } from "../../modules/v2/kern/appTor.js"; appTorSetzen({ vernetzungGesten: Object.freeze({ stufeHandeln, jaSagen: (a, ctx = {}) => jaSagen(a, ctx, AUFTRAG_PORTEN), neinSagen: (a, grund = "") => neinSagen(a, grund, AUFTRAG_PORTEN), rueckgaengigMachen: (a, ctx = {}) => rueckgaengigMachen(a, ctx, AUFTRAG_PORTEN), auftraegeLesen: (f = {}) => AUFTRAG_PORTEN.lesen(f) }) });   // A61 (DOSSIER) : les gestes de l'exécuteur unique déposés pour la V2 (kern/appTor.js) — A2 et Lot E n'importent plus ce fichier

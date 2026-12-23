@@ -28,7 +28,7 @@ export function gesteRegistrieren(g) {
   const f = Object.freeze({ id: txt(g.id), ablauf: txt(g.ablauf) || null, schritt: txt(g.schritt) || null, text: txt(g.text),
     entwurf: g.entwurf, ausfuehren: g.ausfuehren || null, rueckgaengig: g.rueckgaengig || null, einspruchStunden: h,
     deckel, deckelGrund: deckel != null ? txt(g.deckelGrund) || null : null, deckelFuer: g.deckelFuer || null,
-    ...(typeof g.darf === "function" ? { darf: g.darf } : {}), ...(g.reservieren === true ? { reservieren: true } : {}) });   // P3 (23.12) : le droit de la session, un seul poste à la fois (ausfuehren.js)
+    ...(typeof g.darf === "function" ? { darf: g.darf } : {}), ...(g.reservieren === true ? { reservieren: true } : {}), ...(g.wiederholbar === true ? { wiederholbar: true } : {}) });   // P3 (23.12) : le droit de la session ; jamais sans réservation ; rejouable sans second effet (ausfuehren.js)
   registre.set(f.id, f);
   return f;
 }
