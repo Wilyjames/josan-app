@@ -287,7 +287,7 @@ lot	c2/plan-fragen-1222	CHEF	La fiche « cinq questions » de l'ancienne ville :
 clé	fix:plan_funkloch_1223	À POSER	À ALLUMER, oui du Chef donné. Staging d'abord ; production seulement après le prochain sha de K11 (page rechargée pendant la coupure), prets/COORD4.md point 1.	C2-REGISTRE	23.12.
 clé	planspiel:wenn_geld_frisch_1223	CHEF	Attend son oui ; sans effet seule : « Wenn? » (planspiel:wenn_eins_1222) est éteint (prets/C4-PLAN-WIRTSCHAFT.md l.15).	C2-REGISTRE	23.12.
 annonce	c2/rattrapage-1223	À POSER	Réunion H97, ligne 1.	C2-REGISTRE	23.12.
-annonce	c4/controlling-jahreslohn-h96d-1223	À POSER	Manquait dans la liste H97 : ajouté, ligne 14. À réunir clé éteinte ; l'allumage attend le oui du Chef.	C2-REGISTRE	23.12.
+annonce	c4/controlling-jahreslohn-h96d-1223	À POSER	Manquait dans la liste H97 : ajouté, ligne 16. À réunir clé éteinte ; l'allumage attend le oui du Chef.	C2-REGISTRE	23.12.
 annonce	c4/app-srv-fehler-1223	À POSER	Réunion H97, ligne 2.	C2-REGISTRE	23.12.
 annonce	c4/app-mail-ln-1223	À POSER	Réunion H97, ligne 6.	C2-REGISTRE	23.12.
 annonce	c4/app-mail-konto-1223	À POSER	Réunion H97, ligne 8.	C2-REGISTRE	23.12.
@@ -295,3 +295,7 @@ annonce	c4/app-projekt-auto-1223	À POSER	Réunion H97, ligne 11.	C2-REGISTRE	23
 annonce	c4/smart-josan-eins-1223	À POSER	Compte 4 : déjà dans c4/zwilling-smart-tete-1223 (merge-base), qui entre par la réunion H97 quand COORD4 la dit prête.	C2-REGISTRE	23.12.
 annonce	c4/zwilling-neu-mein-1223	À POSER	Compte 4 : entre par c4/zwilling-smart-tete-1223 (réunion H97). À 10:30, 10 commit(s) de la branche n'y sont pas encore.	C2-REGISTRE	23.12.
 annonce	c4/zwilling-neu-ablaeufe-1223	À POSER	Compte 4 : entre par c4/zwilling-smart-tete-1223 (réunion H97). À 10:30, 1 commit(s) de la branche n'y sont pas encore.	C2-REGISTRE	23.12.
+annonce	c2/fix-app-config-ungelesen-1223	À POSER	Réunion H97, ligne 3.	C2-REGISTRE	23.12.
+annonce	c4/app-entiere-tete-1223	À POSER	Compte 4 : la tête qui réunit ses lots P1 à P6 et SRV1 ; ils entrent un par un par la réunion H97 (lignes 2 et 6 à 11). Ordre de pose des LN par e-mail : prets/COORD4.md point 2.	C2-REGISTRE	23.12.
+annonce	c4/app-css-socle-1223	À POSER	Compte 4 : annoncé dans prets/CSS-SOCLE.md, pas encore dans la réunion H97 ; signalé à COORD2 et COORD4.	C2-REGISTRE	23.12.
+annonce	c4/app-lohn-1223	À POSER	Compte 4 : annoncé dans prets/P7-LOHN.md, pas encore dans la réunion H97 ; signalé à COORD2 et COORD4. Ses clés de paie restent éteintes : le Chef les décide lui-même.	C2-REGISTRE	23.12.
