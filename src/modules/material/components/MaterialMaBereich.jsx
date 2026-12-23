@@ -24,7 +24,7 @@ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D09-301 (04.11.2
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { MA_GRUND_PFLICHT } from "../maWorte.js";   // BA-05 · mitarbeiter-1 : une seule autorité
 import { teilannahmeFehltAn } from "../repository.js";   // BA-05 : la case « Der Rest fehlt » n'existe que sous sa clé (AUS), dont le magasin est l'autorité
 import { useMaterial } from "../hooks.js"; import { WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { uebergabeWarten } from "../uebergabeWarten.js"; import { useWartende } from "../../../lib/wartelisteHook.js"; import UebergabeWartet from "./UebergabeWartet.jsx";   // MA-TELEFON 23.12
-import { meinMaterial, meinMaterialOhneUnterwegs, istAblehnungsGegenbuchung, maVerlaufWort, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT, mengenJeEinheit, stueckGanzFehler, normName } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
+import { meinMaterial, meinMaterialOhneUnterwegs, istAblehnungsGegenbuchung, maVerlaufWort, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT, mengenJeEinheit, stueckGanzFehler, normName } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, mitWartenden, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
 import MaterialScan from "./MaterialScan.jsx"; import { dialogA11y } from "../../../lib/dialogFokus.js";
 import { auditFix1208An } from "../../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (G13 Material, C8)
 import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx"; import VerlustMaMelden from "./VerlustMaMelden.jsx";   // H-MAT volet MA : rien sans les deux clés
@@ -449,7 +449,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
             : <div className="ma-mat-grid">
                 {mein.map((m) => {
                   const a = inventar.find((x) => x.id === m.artikelId);
-                  const anz = maRueckgabeAnzeige({ rueckgaben, ungesendet, hinweis, artikelId: m.artikelId, baustelle: m.baustelle, maId, maName, menge: m.menge, offeneMenge: (l) => offeneRueckgabeMenge(l, { artikelId: m.artikelId, baustelle: m.baustelle, maId, maName }) }); const pending = anz.pending;   // K1-MATERIAL-FIX-2 : garée ≠ « wird geprüft »
+                  const anz = maRueckgabeAnzeige({ rueckgaben: mitWartenden(rueckgaben), ungesendet, hinweis, wartend: new Set(wartendeRueckgabeIds()), artikelId: m.artikelId, baustelle: m.baustelle, maId, maName, menge: m.menge, offeneMenge: (l) => offeneRueckgabeMenge(l, { artikelId: m.artikelId, baustelle: m.baustelle, maId, maName }) }); const pending = anz.pending;   // K1-MATERIAL-FIX-2 : garée ≠ « wird geprüft »
                   return (
                     <article key={m.artikelId + "|" + m.baustelle} className="ma-mat-card">
                       <div className="ma-mat-card-top"><span className="ma-mat-card-icon">{matKategorieIcon(m.kategorie)}</span>
@@ -457,14 +457,14 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                         <strong className="ma-mat-qty">{m.menge}{einheitWortAuf(a)}</strong></div>
                       <div className="ma-mat-meta"><span>🚧 {m.baustelle}</span><span>🕒 {tt("seit")} {zeit(m.seit)}</span>
                         {kartenPuces(m).map((c) => <span key={c.art} className={"ma-mat-puce " + c.art} data-anker={"material-ma-puce-" + c.art}>{c.art === "frist" ? "🔔" : "🚗"} {tt(c.text)}</span>)}</div>
-                      {anz.ungesendet > 0 && <div className="ma-mat-ungesendet" role="status"><span className="ma-mat-ungesendet-ico" aria-hidden="true">⚠</span><span><b>{anz.ungesendet} · {tt(NICHT_GESENDET_WORT)}</b><small>{tt("Bitte erneut zurückgeben — der Server hat diese Rückgabe nie erhalten.")}</small></span></div>}
+                      {anz.ungesendet > 0 && <div className="ma-mat-ungesendet" role="status"><span className="ma-mat-ungesendet-ico" aria-hidden="true">⚠</span><span><b>{anz.ungesendet} · {tt(NICHT_GESENDET_WORT)}</b><small>{tt("Bitte erneut zurückgeben — der Server hat diese Rückgabe nie erhalten.")}</small></span></div>}{anz.wartet > 0 && <div className="okrow warte" data-anker="material-ma-rueckgabe-wartet">⏳ <span><b>{anz.wartet.toLocaleString("de-DE")} · {tt("wartet auf Netz")}</b> — {tt("geht von allein raus, du musst nichts tun.")}</span></div>}
                       {pending > 0 && <div className="okrow warte">⏳ <span>{pending.toLocaleString("de-DE")} {tt("zur Prüfung eingereicht — Bestand noch unverändert")}</span></div>}
                       {a && <button className="ma-mat-qr-preview no-print" onClick={() => setAktiv(a)}
                         aria-label={`${tt("QR-Code")} ${m.name}`}>
                         <QrCode value={matDeepLink(a.id, undefined, null, matQrKennung(a))} size={92} label={matArtikelCode(a)} badge={matKategorieIcon(a.kategorie)} />
                         <span><b>{tt("Material-QR-Code")}</b><small>{tt("Antippen zum Öffnen oder Zurückbringen")}</small></span>
                       </button>}
-                      {a && <button className="ma-mat-return no-print" data-anker="material-ma-rueckgabe-einreichen" data-id={a.id} disabled={nurLesen || pending >= m.menge}
+                      {a && <button className="ma-mat-return no-print" data-anker="material-ma-rueckgabe-einreichen" data-id={a.id} disabled={nurLesen || anz.gesperrt}
                         title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
                         onClick={() => { if (nurLesen) return; setAktiv(a); }}>↩ {tt(anz.knopf)}</button>}
                     </article>
@@ -505,7 +505,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
         </section>}
 
       {aktiv && (
-        <MaMaterialSheet artikel={aktiv} bewegungen={bewegungen} rueckgaben={ohneUngesendete(rueckgaben, ungesendet)} maName={maName} maId={maId} baustellen={baustellen}
+        <MaMaterialSheet artikel={aktiv} bewegungen={bewegungen} rueckgaben={mitWartenden(ohneUngesendete(rueckgaben, ungesendet))} maName={maName} maId={maId} baustellen={baustellen}
           mein={meinRoh} mat={mat} toast={toast} einheitNr={aktivEinheit} vorgabe={geplanteAusgabe(aktiv,weeks,bewegungen)} nurLesen={nurLesen}
           onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await materialPlanMonatStopp(weeks,v,(k)=>abschlussRepository.istGeschlossen(k));if(motiv){toast&&toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=planMengeNachEntnahme(m.menge,v.menge,menge);});}}
           onClose={() => {setAktiv(null);setAktivEinheit(null);}} />
