@@ -22,7 +22,7 @@ export function gleicheZahlen(W, { jetzt, naechste = null } = {}) {
     ['woche.schichten', 'Schichten dieser Woche', ['Wochenplan', Z['woche.schichten']], ['Einsatzleitung', n(el, lebt)], ['Stunde', (so.woche52 || {}).schichten], ['Motor „Geht das?“', geht.sch], ['Lage', V && V.lage && V.lage.vorher.schichten]],
     ['woche.stunden', 'Stunden dieser Woche', ['Wochenplan', Z['woche.stunden']], ['Stunde', (so.woche52 || {}).stunden]],
     ['bestaetigt.schichten', 'Schichten bestätigt', ['Wochenplan', Z['bahnhof.3']], ['Bahnhof', bahn(2)], ['Stunde', woche(2, 'erledigt', 1)]],
-    ['bestaetigt.stunden', 'Stunden bestätigt', ['Wochenplan', Z['bestaetigt.stunden']], ['Stunde', (so.woche52 || {}).bestaetigt]],
+    ['bestaetigt.stunden', 'Stunden bestätigt', ['Wochenplan', Z['bestaetigt.stunden']], ['Stunde', woche(2, 'erledigt', 2)]],
     ['durchgefuehrt.schichten', 'Schichten durchgeführt', ['Wochenplan', Z['bahnhof.4']], ['Bahnhof', bahn(3)], ['Stunde', woche(3, 'erledigt', 1)]],
     ['nachgewiesen.schichten', 'Schichten nachgewiesen', ['Wochenplan', Z['bahnhof.5']], ['Bahnhof', bahn(4)], ['Stunde', woche(4, 'erledigt', 1)], ['LN und Geld', (G.nachgewiesen || {}).schichten], ['Haus Berichte', zahl(haus('berichte'))]],
     ['nachgewiesen.stunden', 'Stunden nachgewiesen, bis jetzt', ['LN und Geld', (G.nachgewiesen || {}).stundenVorbei], ['Bahnhof der Stunde', L((L((D2.sh || {}).b)[4] || {}).j)[1]]],
