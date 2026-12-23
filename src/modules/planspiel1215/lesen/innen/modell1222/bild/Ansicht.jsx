@@ -98,7 +98,8 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
     const e = rahmen.current; if (!e) return undefined;
     const m = () => { setWeite(e.clientWidth); setHoch(e.clientHeight); }; m();
     if (typeof ResizeObserver !== "function") return undefined;
-    const o = new ResizeObserver(m); o.observe(e); return () => o.disconnect();
+    // à l'image suivante : redessiner dans le rappel même fait dire au navigateur « ResizeObserver loop », que le journal d'erreurs enregistre
+    let bald = 0; const o = new ResizeObserver(() => { cancelAnimationFrame(bald); bald = requestAnimationFrame(m); }); o.observe(e); return () => { cancelAnimationFrame(bald); o.disconnect(); };
   }, []);
   // au début : la première chose arrêtée (sinon l'entrée) ; ensuite, ce qu'on touche
   const anfang = useRef(false);

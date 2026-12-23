@@ -52,13 +52,16 @@ export function ergebnisObjekt(k, e, { stufe = null, alle = false } = {}) {
   const s = stufe || (minus ? "defizit" : e.erloesFehlt ? "ohne_rechnung" : null);
   if (!s && !alle) return null;
   const bid = k.bau(e.baustelle), monat = txt(e.monat);
+  // des coûts que personne n'a rangés, ou un projet aux coûts incomplets : « vollständig » ne se coche pas, et le montant peut encore bouger
+  const ohneOrt = liste(quelle(k.q, "kostenOffen")).length, projektLuecke = !!bid && liste(quelle(k.q, "wirtschaft")).some((p) => p.kostenFehlen && liste(p.baustellen).some((b) => k.bau(b) === bid));
+  const nochOffen = !e.kostenFehlen && [ohneOrt > 0 && (ohneOrt === 1 ? "1 Kostenposten ist noch keiner Baustelle zugeordnet" : `${ohneOrt} Kostenposten sind noch keiner Baustelle zugeordnet`), projektLuecke && "Kosten des Projekts unvollständig"].filter(Boolean);
   return objekt({
     id: `ergebnis:${bid ? bid.slice(10) : txt(e.baustelle)}`, art: "baustelle", name: txt(e.baustelle), stufe: s,
     zustand: e.urteil === "defizit" ? "blockiert" : minus || e.erloesFehlt || e.kostenFehlen ? "offen" : e.urteil === "kein_defizit" ? "ok" : "ohne",
-    grund: minus ? [`${e.urteil === "defizit" ? "Defizit bestätigt" : "Defizit vermutet"}${euro(e.gewinn) ? `: ${euro(e.gewinn)}` : ""}`, e.erloesFehlt && "Rechnung fehlt noch", e.kostenFehlen && "Kosten unvollständig"]
+    grund: minus ? [`${e.urteil === "defizit" ? "Defizit bestätigt" : "Defizit vermutet"}${euro(e.gewinn) ? `: ${euro(e.gewinn)}` : ""}`, e.erloesFehlt && "Rechnung fehlt noch", e.kostenFehlen && "Kosten unvollständig", ...(nochOffen || [])]
       : e.erloesFehlt ? "Leistung erbracht, noch keine Rechnung" : e.kostenFehlen ? "Kosten unvollständig" : e.urteil === "kein_defizit" ? "Kein Defizit" : "Ergebnis unbekannt",
     verantwortlich: e.erloesFehlt ? "Statistik und Rechnung" : minus ? "Geschäftsführung" : null, links: [bid],
-    bedingungen: [bedingung("erloes", "Rechnung vorhanden", e.erloesFehlt == null ? null : !e.erloesFehlt), bedingung("kosten", "Kosten vollständig", e.kostenFehlen == null ? null : !e.kostenFehlen),
+    bedingungen: [bedingung("erloes", "Rechnung vorhanden", e.erloesFehlt == null ? null : !e.erloesFehlt), bedingung("kosten", "Kosten vollständig", e.kostenFehlen == null ? null : e.kostenFehlen || projektLuecke ? false : ohneOrt ? null : true),
       bedingung("ergebnis", "Ergebnis nicht im Minus", e.urteil === "kein_defizit" ? true : e.urteil === "defizit" ? "blockiert" : minus ? false : null)],
     fuenf: { geplant: euro(e.erloes) ? `Erlös ${euro(e.erloes)}` : null, getan: euro(e.kosten) ? `Kosten ${euro(e.kosten)}` : null, beweise: monat ? `Kosten & Erlöse, ${monat}` : "Kosten & Erlöse",
       fehlt: [e.erloesFehlt && "Rechnung", e.kostenFehlen && "vollständige Kosten", minus && "Entscheidung zum Defizit"].filter(Boolean) },
@@ -92,6 +95,14 @@ export function wirtschaftObjekt(k, p) {
 }
 const stundenText = (n) => `${String(Math.round(n * 10) / 10).replace(".", ",")} Std.`;
 
+/** Un projet dont la prestation n'est pas facturée attend AUSSI dans la pièce « Rechnung fehlt », sauf si sa Baustelle y est déjà. */
+function rechnungFehlt(k, p) {
+  const orte = liste(p.baustellen).map((b) => k.bau(b)).filter(Boolean);
+  return objekt({ id: `rechnungfehlt:${txt(p.id)}`, art: "rechnung", name: `Rechnung fehlt – ${txt(p.titel) || "Projekt"}`, stufe: "ohne_rechnung", zustand: "offen", grund: ["Leistung erbracht, noch keine Rechnung", p.jahr], verantwortlich: "Statistik und Rechnung", links: [`projekt:${txt(p.id)}`, ...orte],
+    bedingungen: [bedingung("erloes", "Rechnung vorhanden", false)], fuenf: { getan: p.vertrag && typeof p.vertrag.stundenIst === "number" ? `${stundenText(p.vertrag.stundenIst)} geleistet` : null, beweise: "Wochenplan und Rechnungen", fehlt: "Rechnung" },
+    gesten: [k.geste("rechnung", "Leistung abrechnen", "ln", { bereich: "ln" }), k.geste("projekt", "Projekt öffnen", "projekte")] });
+}
+
 export function modell(ein = {}) {
   const k = kontext(ein), W = k.lies("wirtschaft");
   const R = k.lies("rechnreg", "objekt"), E = k.lies("ergebnisse");
@@ -102,12 +113,14 @@ export function modell(ein = {}) {
   const inWoche = (r) => { const d = isoTag(r.datum), f = isoTag(r.faellig), w = k.woche; return !!w && [d, f].some((x) => x && x >= w.von && x <= w.bis); };
   const nrWort = (v) => txt(v).toLowerCase().replace(/\s+/g, ""), nummern = new Set(rechnungen.map((r) => nrWort(r.nr))), B = quelle(k.q, "belege", "objekt");
   const dateien = new Map(liste(B && B.zeilen).filter((z) => z && z.kategorie === "rechnung" && txt(z.schluessel)).map((z) => [nrWort(z.schluessel), z.datei === true || z.freigegeben === true]));
+  const ergebnisObjekte = liste(E).filter((e) => txt(e.baustelle)).map((e) => ergebnisObjekt(k, e)).filter(Boolean), schonDa = new Set(liste(E).filter((e) => e.erloesFehlt).map((e) => k.bau(e.baustelle)).filter(Boolean));
   const objekte = [
     ...rechnungen.map((r) => ({ r, o: rechnungObjekt(k, r) })).filter(({ r, o }) => o.zustand !== "ok" || inWoche(r)).map(({ o }) => o),
     ...liste(W).filter((p) => txt(p.id)).map((p) => wirtschaftObjekt(k, p)),
-    ...liste(E).filter((e) => txt(e.baustelle)).map((e) => ergebnisObjekt(k, e)),
+    ...liste(W).filter((p) => txt(p.id) && p.erloesFehlt && !liste(p.baustellen).some((b) => schonDa.has(k.bau(b)))).map((p) => rechnungFehlt(k, p)),
+    ...ergebnisObjekte,
     // la datei d'une Rechnung du registre est dite dans sa Rechnung ; une datei sans ligne au registre attend dans le Posteingang
     ...belegObjekte(k, { neu: "offen", pruefung: "offen", fertig: "offen" }, { nimm: (z) => !R || !nummern.has(nrWort(z.schluessel)), mit: (z) => (R ? { ...z, luecke: "Steht nicht im Rechnungsausgang" } : z) }),
   ].filter(Boolean).map((o) => (o.id.startsWith("rechnung:") && dateien.has(nrWort(o.id.slice(9))) ? { ...o, bedingungen: [...o.bedingungen, bedingung("datei", "Rechnungsdatei erhalten", dateien.get(nrWort(o.id.slice(9))))] } : o));
-  return modellBauen(k, { frage: "Welches Geld fehlt noch, und wo verlieren wir?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
+  return modellBauen(k, { frage: "Welches Geld fehlt noch, und wo verlieren wir?", stufen: STUFEN, leer: "finanzen", ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

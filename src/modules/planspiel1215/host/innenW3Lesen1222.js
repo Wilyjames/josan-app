@@ -12,7 +12,7 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { darfInnen, baustellenIndex, isoTag } from "../lesen/innen/_innen.js";
-import { kwGrenzen } from "../lesen/innen/kw.js";
+import { kwGrenzen, kwVon } from "../lesen/innen/kw.js";
 import * as A from "./innenW3Auszug1222.js";
 
 export const INNEN_MODELL_1222_SCHALTER = "planspiel:innen_modell_1222";   // littérale : scripts/messung-schalter-manifest.mjs la lit
@@ -20,14 +20,14 @@ export function innenModell1222An(an = schalterAn) { try { return an(INNEN_MODEL
 
 /** Ce que lit chaque lieu ; un profil lit la réunion de ses domaines. */
 const DOM = {
-  antraege: ["antraege", "abwesenheiten", "belege"], finanzen: ["rechnreg", "ergebnisse", "wirtschaft", "belege"], kommunikation: ["post", "belege", "meldungen"], verwaltung: ["verwaltung", "personen", "belege"],
+  antraege: ["antraege", "abwesenheiten", "belege"], finanzen: ["rechnreg", "ergebnisse", "wirtschaft", "kostenOffen", "belege"], kommunikation: ["post", "postfach", "vonMitarbeitern", "antraege", "abwesenheiten", "unbestaetigt", "belege", "meldungen"], verwaltung: ["verwaltung", "personen", "belege"],
   qm: ["abweichungen", "einweisungen", "schulungen", "unfaelle", "auditmappen", "belege"], signale: ["meldungen"],
   statistiker: ["kostenOffen", "ergebnisse", "befunde"], projektmanager: ["projekte", "nachtraege"], administrator: ["konten", "meldungen"],
 };
 export const W3_QUELLEN = Object.freeze({ ...DOM, master: DOM.administrator, chefin: [...DOM.antraege, ...DOM.finanzen, ...DOM.qm, ...DOM.signale, "nachtraege"].filter((n) => n !== "belege") });   // le Chefbüro décide ; les pièces sont dans leurs bâtiments
 /** L'écran qui ouvre chaque source (un seul suffit) ; null = la lecture juge elle-même. */
 //  Rechnungen : seulement les écrans qui montrent vraiment des factures ; Bilanz, Monat et Quartal n'en montrent aucune.
-export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab"], ergebnisse: ["rentab", "defizit"], wirtschaft: ["projekte"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null,
+export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab"], ergebnisse: ["rentab", "defizit"], wirtschaft: ["projekte"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null, postfach: ["showroom"], vonMitarbeitern: ["showroom"], unbestaetigt: ["unbest"],
   verwaltung: ["dokumente"], personen: ["stamm", "dokumente"], abweichungen: ["abweichungen", "qmcockpit"], einweisungen: ["plan"], schulungen: ["schulungen"], unfaelle: null, auditmappen: ["auditmappe"], konten: ["stamm"], projekte: ["projekte"], nachtraege: ["projekte"], meldungen: null });
 /** Les droits d'écrire que les gestes demandent. */
 export const W3_BEREICHE = Object.freeze(["antraege", "abwesenheit", "nichtkonformitaet", "nichtkonformitaet_massnahme", "nichtkonformitaet_abschluss", "audit_mappe", "kosten", "ln", "nachtrag", "nachtrag_entscheiden", "projekte", "verwaltung", "plan", "nachrichten", "dateien"]);
@@ -66,6 +66,13 @@ export const W3_LESER = Object.freeze({
   rechnreg: async () => { const { JE_FINANZEN_1220 } = await import("./innenFinanzenLesen1220.js"); return JE_FINANZEN_1220.rechnreg(); },
   tauschDaten: async (antrag) => { const { tauschPruefungDaten } = await import("../../antraege/tauschPruefungLesen1213.js"); return tauschPruefungDaten(antrag); },
   async post() { const m = await import("./kommunikationQuelle.js"); if (!(await m.darfLesen())) return null; const ich = await m.sitzungsIch(); return ich ? { roh: await m.rohLesen(), ich } : null; },
+  // le Postfach de l'Abteilung : ce que l'app a déjà lu pour la pastille du menu (chat/hooks.js#useAbteilungPosteingang), le même nombre. Repris, jamais relu :
+  // la lecture elle-même répare un index en base, et la ville n'écrit rien. Pas encore lu : null, « nicht gelesen »
+  async postfach(profil) {
+    const { queryClient } = await import("../../../data/queryClient.js");
+    const da = queryClient.getQueryCache().findAll({ queryKey: ["chat-abt-buero", profil] }).filter((x) => x.queryKey[3] === 0 && Array.isArray(x.state.data)).sort((a, b) => b.state.dataUpdatedAt - a.state.dataUpdatedAt);
+    return da.length ? da[0].state.data : null;
+  },
   async konten() { const { supabase } = await import("../../../supabase.js"), { data, error } = await supabase.functions.invoke("admin-accounts", { body: { action: "list" } }); return error || !data || !Array.isArray(data.profiles) ? null : data.profiles; },
   belege: async (nur) => { const { belegeLesen } = await import("./innenW3Belege1222.js"); return belegeLesen(nur); },
   meldungen: async (profil) => { const { innenMeldungenLesen, sitzungsWer } = await import("./innenMeldungen1220.js"); return innenMeldungenLesen(sitzungsWer(profil)); },
@@ -115,6 +122,24 @@ const LADEN = {
     if (!p) return null;
     const [H, R] = await Promise.all([import("../../dispoteam/logic.js"), import("../../../lib/roles.js")]);
     return A.postAuszug(p.roh, p.ich, c.jetzt, { ...H, nameAusEmail: R.nameAusEmail });
+  },
+  async postfach(c) {
+    const f = await c.L.postfach(c.profil); if (!f) return null;
+    return A.postfachAuszug(f, c.profil, (await import("../../chat/abteilungLesen.js")).nurGelesenVon);
+  },
+  async vonMitarbeitern(c) {
+    const l = await c.L.schluessel("state:msgs", []); if (!Array.isArray(l)) return null;
+    const [R, N] = await Promise.all([import("../../../lib/roles.js"), import("../../notifications/stichtag.js")]);
+    return A.vonMitarbeiternAuszug(l, { themen: R.themenVon(c.profil), themaVon: R.msgTopic, wort: R.TOPICS, alt: N.vorStichtag });
+  },
+  // qui n'a pas encore répondu à son plan : la liste de l'écran « Bestätigungen » (bestaetigung/rueck.js#unbestaetigteZeilen), la même règle, la semaine montrée
+  async unbestaetigt(c) {
+    const g = c.kw || (c.tag ? kwGrenzen(kwVon(c.tag)) : null), w = g && Array.isArray(c.quellen.weeks) ? c.quellen.weeks.find((x) => A.istObj(x) && isoTag(x.monday) >= g.von && isoTag(x.monday) <= g.bis) : null;
+    if (!w) return Array.isArray(c.quellen.weeks) && g ? [] : null;
+    const [conf, conf2, wa, erinner] = await Promise.all(["state:conf", "state:conf2", "state:wa", "state:erinner"].map((x) => c.L.schluessel(x, {})));
+    if (!conf || !conf2 || !wa) return null;
+    const [K, R] = await Promise.all([import("../../../lib/schichtKern.js"), import("../../bestaetigung/rueck.js")]);
+    return A.unbestaetigtAuszug(R.unbestaetigteZeilen(w, K.wochenStatusOhnePaie(w, conf, conf2), { waState: wa, erinnerungen: erinner || {}, jetzt: new Date(c.jetzt) }));
   },
   verwaltung: async (c) => { const v = await c.verwaltung(); return v ? { typen: v.typen, dokumente: v.dokumente } : null; },
   schulungen: async (c) => { const v = await c.verwaltung(); return v && Array.isArray(v.schulungen) ? v.schulungen : null; },
@@ -168,7 +193,7 @@ export async function innenW3Quellen1222(domaene, quellen, { rechte = null, prof
   const L = { ...W3_LESER, ...(leser || {}) }, merk = new Map();
   const einmal = (name, f) => () => { if (!merk.has(name)) merk.set(name, Promise.resolve().then(f)); return merk.get(name); };
   const spanne = tag ? monatVon(tag) : null;
-  const c = { domaene, quellen, rechte, profil, tag: h || tag, jetzt, L, plan: einmal("plan", () => planAus(quellen)), statistik: einmal("statistik", () => (spanne ? L.statistik(spanne) : null)), projekte: einmal("projekte", () => (spanne ? L.projekte(spanne) : null)),
+  const c = { domaene, quellen, rechte, profil, kw: g || null, tag: h || tag, jetzt, L, plan: einmal("plan", () => planAus(quellen)), statistik: einmal("statistik", () => (spanne ? L.statistik(spanne) : null)), projekte: einmal("projekte", () => (spanne ? L.projekte(spanne) : null)),
     verwaltung: einmal("verwaltung", () => L.verwaltung()), stammdaten: einmal("stammdaten", () => L.schluessel("app:stammdaten")) };
   const namen = [...new Set(W3_QUELLEN[domaene])], neu = {};
   const werte = await Promise.all(namen.map((n) => {

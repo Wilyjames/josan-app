@@ -1,9 +1,12 @@
 // C2-PS-INNEN-W3 · 22.12.2026 — KOMMUNIKATION : « Welche Nachricht wartet auf mich? » (CONTRAT-INNEN-1222). PUR.
 // Placement : ce que la Nachricht demande encore — lire, répondre, faire. Seulement les fils de la personne connectée ; jamais le texte.
 // Source `post` (hôte) : [{ id, art, kollege, ts, dringend, vonMir, gelesen, frage: { offen, wer }, aufgabe: { titel, faellig, erledigt, erledigtAm, wer } }].
+// Sources `postfach` (les fils de ses Abteilungen) et `vonMitarbeitern` (messages non lus) : ce que compte la pastille « Kommunikation » du menu.
+// Sources `antraege`, `abwesenheiten` et `unbestaetigt` : les réponses attendues (une demande sans décision, un plan envoyé sans confirmation) ; mêmes objets que leurs écrans.
 // Source `meldungen` (hôte, la Glocke de la personne connectée) : seulement ses Anforderungen ouvertes, celles qu'un rappel lui a transmises comprises.
 import { txt, liste, isoTag, istObj, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen, quelle } from "./_w3.js";
 import { belegObjekte } from "./_belege.js";
+import { modell as antraegeModell } from "./antraege.js";
 
 /** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
@@ -14,6 +17,8 @@ export const STUFEN = Object.freeze([
 ]);
 /** Le bâtiment suivant. */
 export const AUSGANG = Object.freeze({ name: "Signale", domaene: "signale" });
+/** Autant de messages de Mitarbeitern montrés un à un ; les autres sont comptés dans un paquet. */
+export const EINZELN = 12;
 /** La pièce des contenus d'aujourd'hui (Abläufe, gestes, signaux, objets d'avant) : la première règle qui convient, sinon la dernière. */
 export const INHALT_ORT = Object.freeze([[/aufgabe|erledig|problem/i, "aufgabe"], [/frage|antwort|umfrage|abstimm|senden|schreib|anfrag/i, "frage"], [/archiv|anheft|l[öo]sch|stumm|keine offene/i, "erledigt"], [/./, "ungelesen"]]);
 const ART_WORT = Object.freeze({ nachricht: "Nachricht", frage: "Frage", aufgabe: "Aufgabe", empfehlung: "Empfehlung", erinnerung: "Erinnerung" });
@@ -43,6 +48,39 @@ function nachricht(k, m) {
   });
 }
 
+const mehrzahl = (n, eins, viele) => `${n.toLocaleString("de-DE")} ${n === 1 ? eins : viele}`;
+const seitWort = (n) => (n > 0 ? `seit ${n === 1 ? "1 Tag" : `${n} Tagen`}` : null);
+/** Un fil entre un Mitarbeiter et une Abteilung du profil : non lu, puis sans réponse, puis répondu. */
+function faden(k, f) {
+  const neu = f.ungelesen > 0, wartet = !neu && !f.vomBuero, stufe = neu ? "ungelesen" : wartet ? "frage" : "erledigt", wer = txt(f.wer) || "Mitarbeiter";
+  return objekt({
+    id: `postfach:${f.id.replace(/:/g, "_")}`, art: "nachricht", name: `${wer} an ${txt(f.abteilung) || "die Abteilung"}`, stufe, zustand: stufe === "erledigt" ? "ok" : "offen",
+    grund: stufe === "erledigt" ? "Zuletzt hat das Büro geantwortet" : [neu ? `${mehrzahl(f.ungelesen, "Nachricht", "Nachrichten")} noch nicht gelesen` : "Zuletzt hat der Mitarbeiter geschrieben, das Büro noch nicht", seitWort(tageBis(f.ts, k.tag))],
+    verantwortlich: stufe === "erledigt" ? null : txt(f.abteilung) || "Du", bedingungen: [bedingung("gelesen", "Gelesen", !neu), bedingung("antwort", "Beantwortet", f.vomBuero === true)],
+    fuenf: { geplant: "Jeder Mitarbeiter bekommt eine Antwort", getan: deDatum(f.ts) ? `Letzte Nachricht am ${deDatum(f.ts)}` : null, beweise: f.vomBuero ? "Antwort liegt vor" : null },
+    gesten: stufe === "erledigt" ? [] : [k.geste("postfach", neu ? "Im Postfach lesen" : "Im Postfach antworten", "showroom")],
+  });
+}
+/** Un message d'un Mitarbeiter que personne n'a encore lu. */
+const vonMa = (k, m) => objekt({
+  id: `mitteilung:${m.id.replace(/:/g, "_")}`, art: "nachricht", name: `${m.thema === "problem" ? "Problem gemeldet von" : "Nachricht von"} ${txt(m.wer) || "einem Mitarbeiter"}`, stufe: "ungelesen", zustand: "offen",
+  grund: ["Noch nicht gelesen", m.thema !== "problem" && m.themaWort && `Thema ${m.themaWort}`, seitWort(tageBis(m.ts, k.tag))], verantwortlich: "Du", bedingungen: [bedingung("gelesen", "Gelesen", false)],
+  fuenf: { geplant: "Jede Nachricht wird gelesen", getan: deDatum(m.ts) ? `Gesendet am ${deDatum(m.ts)}` : null }, gesten: [k.geste("mitteilung", "Nachricht lesen", "showroom")],
+});
+
+/** Quelqu'un n'a pas encore répondu à son plan (l'écran « Bestätigungen »). */
+function bestaetigung(k, z) {
+  const wer = k.wer(z.maId, z.wer) || "Mitarbeiter", n = z.abgesagt, sch = (x) => mehrzahl(x, "Schicht", "Schichten");
+  return objekt({
+    id: `bestaetigung:${z.id}`, art: "nachricht", name: `Bestätigung von ${wer}`, stufe: "frage", zustand: n || z.vorbei ? "blockiert" : "offen",
+    grund: [n ? `${sch(n)} abgesagt, Ersatz fehlt` : null, z.wartend ? `${sch(z.wartend)} noch nicht bestätigt` : null, !n && z.vorbei ? `Antwort war fällig am ${deDatum(z.bis)}` : null, !z.gesendet && z.wartend ? "Plan noch nicht gesendet" : null],
+    verantwortlich: n || !z.gesendet ? "Einsatzleitung" : wer, frist: z.bis || null, links: [k.sieht(z.maId) && z.maId && `mitarbeiter:${z.maId}`],
+    bedingungen: [bedingung("gesendet", "Plan gesendet", !!z.gesendet), bedingung("antwort", "Alle Schichten bestätigt", n ? "blockiert" : false)],
+    fuenf: { geplant: `${sch(z.gesamt)} in dieser Woche`, getan: z.gesendet ? `Plan gesendet am ${deDatum(z.gesendet)}` : null, beweise: `${z.gesamt - z.wartend - n} von ${sch(z.gesamt)} bestätigt` },
+    gesten: [k.geste("bestaetigung", "Bestätigungen öffnen", "unbest")],
+  });
+}
+
 /** Concept 4.1 : un rappel transmis à qui remplace commence ainsi (migration 20261222160000) ; seul ce début est jugé, le texte ne sort pas. */
 const VERTRITT = /^In Vertretung · /;
 /** Une Anforderung qui attend, chez la bonne personne. Réglée ou retirée, sa Glocke n'est plus dans la liste. */
@@ -63,6 +101,16 @@ export function modell(ein = {}) {
   const objekte = liste(P).filter((m) => txt(m.id)).map((m) => ({ m, o: nachricht(k, m) }))
     .filter(({ m, o }) => o.zustand !== "ok" || (k.woche && isoTag(m.ts) >= k.woche.von && isoTag(m.ts) <= k.woche.bis)).map(({ o }) => o);
   for (const m of liste(G)) if (txt(m.typ) === "team_anforderung" && txt(m.id) && !m.bestaetigt_am) objekte.push(anforderung(k, m));
+  const F = k.lies("postfach"), V = k.lies("vonMitarbeitern"), zeit = (a, b) => txt(a.ts).localeCompare(txt(b.ts));
+  for (const f of liste(F).filter((x) => txt(x.id))) { const o = faden(k, f); if (o.zustand !== "ok" || (k.woche && isoTag(f.ts) >= k.woche.von && isoTag(f.ts) <= k.woche.bis)) objekte.push(o); }
+  const neu = liste(V).filter((m) => txt(m.id)).sort((a, b) => (b.thema === "problem") - (a.thema === "problem") || zeit(a, b)), mehr = neu.length - EINZELN;   // les problèmes d'abord, puis les plus vieux
+  objekte.push(...neu.slice(0, EINZELN).map((m) => vonMa(k, m)));
+  if (mehr > 0) objekte.push(objekt({ id: "mitteilung:rest", art: "nachricht", name: `${mehrzahl(mehr, "weitere Nachricht", "weitere Nachrichten")} von Mitarbeitern`, stufe: "ungelesen", zustand: "offen", grund: "Noch nicht gelesen", verantwortlich: "Du",
+    fuenf: { geplant: "Jede Nachricht wird gelesen", fehlt: "Lesen" }, gesten: [k.geste("mitteilung", "Nachrichten lesen", "showroom")] }));
+  for (const z of liste(k.lies("unbestaetigt"))) objekte.push(bestaetigung(k, z));
+  const AN = antraegeModell({ ...ein, gelesen: { ...(istObj(ein.gelesen) ? ein.gelesen : {}), belege: { zeilen: [] } } });   // les demandes sans réponse finie, telles que dans leur bâtiment
+  objekte.push(...AN.objekte.filter((o) => o.zustand !== "ok").map(({ tuer, ...o }) => { void tuer; return { ...o, stufe: o.stufe === "eintragen" ? "aufgabe" : "frage" }; }));
+  for (const w of AN.nichtGelesen) k.fehlt(w);
   objekte.push(...belegObjekte(k, { neu: "ungelesen", pruefung: "aufgabe", fertig: "erledigt" }));
-  return modellBauen(k, { frage: "Welche Nachricht wartet auf mich?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
+  return modellBauen(k, { frage: "Welche Nachricht wartet auf mich?", stufen: STUFEN, leer: "kommunikation", ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

@@ -14,6 +14,7 @@ export const NACHBARN = Object.freeze({
   unterkunft: { von: null, nach: N("Einsatzleitung", "profil:einsatzleiter") },
   material: { von: null, nach: N("Einsatzleitung", "profil:einsatzleiter") },
   antraege: { von: null, nach: N("Einsatzleitung", "profil:einsatzleiter") },
+  kommunikation: { von: N("Anträge", "innen:antraege"), nach: N("Signale", "innen:signale") },   // AU-4.2j : le bâtiment Anträge n'est pas un lieu de la ville, on y entre par ici
 });
 export const ortSchluessel = (domaene, ziel = null) => (domaene === "profil" ? `profil:${ziel}` : domaene);
 export const nachbarn = (domaene, ziel) => NACHBARN[ortSchluessel(domaene, ziel)] || { von: null, nach: null };

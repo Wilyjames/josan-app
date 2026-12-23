@@ -130,6 +130,17 @@ export function postAuszug(roh, ich, jetzt, H) {
   });
 }
 
+/** Les fils du Postfach de ses Abteilungen (la pastille du menu) → qui, quelle Abteilung, combien de non lus, qui a écrit en dernier ; jamais le texte.
+ *  Un fil seulement lu (Abteilung d'un autre) ou archivé n'attend personne ici, comme dans la pastille. */
+export const postfachAuszug = (faeden, profil, nurGelesen) => (Array.isArray(faeden)
+  ? liste(faeden).filter((f) => txt(f.konvId) && !f.archiviert && !(f.abteilungId && nurGelesen(profil, f.abteilungId)))
+    .map((f) => ({ id: txt(f.konvId), wer: txt(f.wer) || null, abteilung: txt(f.abteilung) || null, ungelesen: Number(f.ungelesen) > 0 ? Number(f.ungelesen) : 0, ts: tag(f.letzteTs), vomBuero: f.vomBuero === true })) : null);
+/** Les lignes de l'écran « Bestätigungen » → qui, combien de Schichten attendent, combien sont refusées, depuis quand le plan est parti. */
+export const unbestaetigtAuszug = (zeilen) => liste(zeilen).map((z, i) => ({ id: txt(z.maId) || `zeile${i + 1}`, maId: txt(z.maId) || null, wer: txt(z.name) || null, wartend: z.wartend, gesamt: z.gesamt, abgesagt: liste(z.abgelehnt).length, gesendet: tag(z.gesendetAm), bis: tag(z.deadline), vorbei: z.ueberfaellig === true }));
+/** Les messages des Mitarbeiter non lus, dans les sujets du profil (la règle de la pastille, App.jsx) → qui, quel sujet, quand ; jamais le texte. */
+export const vonMitarbeiternAuszug = (l, { themen, themaVon, wort, alt }) => liste(l).filter((m) => m.from === "ma" && !m.rd && txt(m.id) && themen.includes(themaVon(m)) && !alt(m.ts))
+  .map((m) => ({ id: txt(m.id), wer: txt(m.name) || null, thema: themaVon(m), themaWort: wort[themaVon(m)] || null, ts: tag(m.ts) }));
+
 /** Stammdaten → les dates d'entrée et de sortie, rien d'autre. */
 export const personenAuszug = (sd) => (istObj(sd) && Array.isArray(sd.mitarbeiter)
   ? liste(sd.mitarbeiter).filter((m) => txt(m.id) && (tag(m.eintritt) || tag(m.austritt))).map((m) => ({ id: txt(m.id), name: txt(m.name) || null, eintritt: tag(m.eintritt), austritt: tag(m.austritt) })) : null);
