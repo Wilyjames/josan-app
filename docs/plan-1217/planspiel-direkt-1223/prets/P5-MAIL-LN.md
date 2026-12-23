@@ -1,6 +1,6 @@
 # P5-MAIL-LN · envoi des LN par e-mail et retours signés
 
-## PRÊT, lots 1 à 3 : `c4/app-mail-ln-1223` @ 9e6a4f4bba8 (base `reprise/c2-h96-tete-1223` @ c8df5beecde)
+## PRÊT, lots 1 à 4 : `c4/app-mail-ln-1223` @ cda03d08355 (base `reprise/c2-h96-tete-1223` @ c8df5beecde)
 
 **Pourquoi 0 mail est parti.** « gelaufen » veut dire « le lundi a été regardé », pas « envoyé ». Le passage pose cette marque avant de savoir s'il y a un LN à envoyer. Sans LN « freigegeben », il n'envoie rien et ne le dit nulle part. Rejoué dans le banc : trois lundis, trois « gelaufen », 0 envoi.
 Les 12 passages collent avec 3 semaines × 4 projets. **C'est une déduction** (code et nombres de l'ordre) : je n'ai pas lu la production. La requête plus bas le confirme.
@@ -18,6 +18,8 @@ Les 12 passages collent avec 3 semaines × 4 projets. **C'est une déduction** (
 
 8. Lot 3 (signalé par P4) : un retour signé que l'app refuse de ranger était marqué « bestätigt ». Il ne l'est plus, et la raison s'affiche. La version rangée est celle de l'envoi auquel on a répondu.
 
+9. Lot 4 (demandé par COORD4) : l'écran nomme chaque LN qui bloque sa semaine et l'ouvre d'un clic. « Nummer ziehen » se fait sur place ; un projet sans LN-Buchstabe s'ouvre d'un clic.
+
 **Sans clé, exprès** : le oui est une protection. Derrière une clé éteinte, les mails pourraient partir sans lui.
 
 ## À poser par COORD2, dans cet ordre
@@ -29,19 +31,16 @@ Edge sans migration : rien ne part tout seul. App sans la nouvelle Edge : l'écr
 **Tant que l'Edge n'est pas posée, l'ancienne règle vaut** : un LN libéré, dans un projet bien réglé, partirait seul au prochain Termin (lundi 28.12. à 08:00 avec le réglage par défaut). À poser avant, ou avant que P4 ne débloque la libération.
 Retour en arrière : remettre l'ancienne Edge remet aussi l'envoi sans oui. Éteindre d'abord `ln:mail_ms_1203`.
 
-## Requête de contrôle (lecture seule, nombres seulement)
-```sql
-select freigegeben, projekt is not null as mit_projekt, nummer is not null as mit_nummer, count(*)
-  from public.ln_mail_lns(current_date - 70, current_date) group by 1, 2, 3;
-select periode_schluessel, art, count(*) from public.ln_mail_termin_lauf group by 1, 2 order by 1;
-select status, count(*) from public.ln_mail_versand group by 1;
-```
-Attendu si la cause est la bonne : aucune ligne `freigegeben = true`, et rien dans `ln_mail_versand`.
+## Contrôle avant et après la pose (lecture seule, nombres seulement, joué au banc)
+| Quand | Fichier (dans la branche) | Attendu |
+|---|---|---|
+| Avant la migration | `scripts/p5-mail-ln-1223/1-vor-der-pose.sql` | 0 mail, 12 « gelaufen », **0 LN freigegeben** (c'est la cause). Ligne 7 au-dessus de 0 : des LN attendent déjà, poser l'Edge avant le prochain Termin |
+| 15 minutes après l'Edge | `scripts/p5-mail-ln-1223/2-nach-der-pose.sql` | lignes 1, 2 et 4 « true », 0 projet avec oui, **ligne 7 à 0** (rien parti seul sans oui). Ligne 4 « false » : l'ancienne Edge tourne encore, ne pas poser le lot de P4 |
 
 ## Tests
-- Joués, verts : tous les bancs de `lnVersand/__tests__` (PGlite compris), le nouveau banc de bout en bout (16, Edge livrée et faux Microsoft), l'écran dans Chromium à 390 et 1440, le banc d'écran voisin (31, avant la dernière retouche de mise en page), of3-einladung, circuit Offenbach PGlite (5 échecs déjà attendus par ce banc), gardes des migrations, eslint des fichiers du lot, build avec adresses factices.
+- Joués, verts : tous les bancs de `lnVersand/__tests__` (PGlite compris), le nouveau banc de bout en bout (18, Edge livrée et faux Microsoft), l'écran dans Chromium à 390 et 1440, le banc d'écran voisin (31), 69 fichiers de bancs voisins de Projekte (552), of3-einladung, circuit Offenbach PGlite (5 échecs déjà attendus par ce banc), gardes des migrations, eslint des fichiers du lot, build avec adresses factices.
 - Trois anciens bancs comparent l'écran à l'octet : ils mettent la nouvelle carte à part, leurs empreintes ne sont pas réécrites. Le décor commun part de projets déjà confirmés. Un test attendait la phrase fausse de la cloche : il attend la vraie.
-- **Pas joués** : la suite entière, `offenbach-circuit-1204-browser` jusqu'au bout (en cours sur le lot 1, résultat à suivre ici), le vrai Microsoft, staging, la vérification de types Deno, une mesure de durée de « lage » sur de vraies données.
+- **Pas joués** : la suite entière, `offenbach-circuit-1204-browser` sur les lots 2 à 4 (sur le lot 1 : 30 verts, 12 échecs déjà attendus par ce banc), le vrai Microsoft, staging, la vérification de types Deno, une mesure de durée de « lage » sur de vraies données.
 
 Images : `compte4/captures/p5-mail-ln/`.
 
