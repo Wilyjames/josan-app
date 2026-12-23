@@ -18,7 +18,7 @@ import { nachweisMonat, nachweisAufteilung, ohneEigenenSollFuer, azkVormonatAuto
 import { azkEinstellungenFuer } from "./azkEinstellungenRegel.js";
 import { azkAuszahlungGilt, azkAuszahlungEinstellungen, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js";
 import { namensSchluessel } from "../../lib/format.js"; import { ausgeschiedenerStamm } from "../../lib/stammdaten.js"; import { lohnFicheSchluessel, lohnGruppeResolver } from "./lohnGruppeMaId.js"; import { nachweisFicheSicht } from "./nachweisFiche.js";   /* lohn:gruppe_maid_1122 (T3) */
-import { ausgetretenesPersonal, bisAustritt } from "./ausgetretenePersonal.js"; import { baustellenPersonal } from "../../lib/einsatzbereich.js";
+import { ausgetretenesPersonal, monatsPersonal, bisAustritt } from "./ausgetretenePersonal.js"; import { baustellenPersonal } from "../../lib/einsatzbereich.js";
 import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkImKontoGilt } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ①
 import { azkMonatsentscheidAm, ohneEntscheideDesMonats, monatVerschieben, aufbauAuszahlungStunden } from "./azkMonatsentscheidRegel.js";
 
@@ -169,7 +169,7 @@ export function azkKategorienJeMaBauer({ antraege = null, schulungen = [], sd, e
     if (jeMonat.has(monat)) return jeMonat.get(monat);
     const map = new Map();
     const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
-    for (const ma of [...baustellenPersonal((sd && sd.mitarbeiter) || []), ...ausgetretenesPersonal({ sd, abMonat: monat, einsaetze })]) {   // lohn:austritt_abwesenheit_1223, comme kategorienJeMaBauer
+    for (const ma of monatsPersonal(sd, monat, einsaetze)) {
       const kats = bisAustritt(ma, kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], feiertage, einsaetze, sd, ist, befund }));
       if (kats.length) map.set(lohnFicheSchluessel(sd, ma), kats);   // lohn:gruppe_maid_1122 (T3) : AUS = namensSchluessel(ma.name), comme kategorienJeMaBauer
     }

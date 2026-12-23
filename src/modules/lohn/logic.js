@@ -27,7 +27,7 @@
 // catégories payées du mois, celles du Verlauf) passent par `lohnStamm` —
 // la porte unique de la paie, qui connaît aussi celui qui vient de partir.
 import { lohnEinstellungWert } from "../../lib/lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) */ import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_TAG_MINUTEN, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen, mitUezTagesVorlauf } from "../../lib/lohn.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
-import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { lohnGruppeResolver, lohnStammZeile, lohnSonderfallName } from "./lohnGruppeMaId.js"; import { abzuegeJeFiche } from "./lohnGruppeAbzuege.js";   /* lohn:gruppe_maid_1122 (AUS = null : le regroupement par nom d'aujourd'hui) */ import { doppelzeilenVon } from "./doppelzeile.js"; import { refusSignalAn } from "./istGilt.js"; import { tagImEndeFenster } from "./nachtGestern.js";
+import { schalterAn } from "../../lib/schalterKarte.js"; import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { lohnGruppeResolver, lohnStammZeile, lohnSonderfallName } from "./lohnGruppeMaId.js"; import { abzuegeJeFiche } from "./lohnGruppeAbzuege.js";   /* lohn:gruppe_maid_1122 (AUS = null : le regroupement par nom d'aujourd'hui) */ import { doppelzeilenVon } from "./doppelzeile.js"; import { refusSignalAn } from "./istGilt.js"; import { tagImEndeFenster } from "./nachtGestern.js";
 import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { vmaAussendienstSatz } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑦
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js"; import { a22LesenAn } from "../../lib/wochenEintrag.js";   // HF 19.11 (homonym-lesen) : clé A22, lue sans backendFlag
 import { wochenStatus, schichtEnde } from "../bestaetigung/logic.js"; import { confKartenDerPaie, zweiRichterAbweichung } from "./bestaetigtRichter.js";   // DÉFAUT 1 (12.11) : deux juges de « bestätigt », lohn:bestaetigt_ein_richter
@@ -1276,6 +1276,9 @@ function csvMonatKern(res, sd, abschluss, { istFrei = null, gesamt = false, abge
 // vient chaque euro. 1000 = Grundlohn Baustelle, 1010/1011 = Büro (export
 // séparé, n°143) ; les absences payées du document Baustelle : 1001..1004.
 // Exportée : le DATEV legacy écrit les MÊMES numéros (deux portes, une table).
+/** P7-LOHN (23.12.2026) : la ligne DATEV d'une absence porte les heures PAYÉES (AUS par défaut : toutes, comme hier). */
+export const DATEV_STUNDEN_BEZAHLT_SCHALTER = "lohn:datev_stunden_bezahlt_1223";
+const datevStundenBezahltAn = () => { try { return schalterAn(DATEV_STUNDEN_BEZAHLT_SCHALTER) === true; } catch { return false; } };
 export const KATEGORIE_LOHNART = { up: 1001, krank: 1002, urlaub: 1003, feiertag: 1004 };
 
 /** BEFUND LNS-005 : les deux colonnes du VMA au CSV du mois, dans l'ordre de
@@ -1573,7 +1576,7 @@ export function datevZeilen(res, sd, { istFrei = null } = {}) {
       if (!KATEGORIE_LOHNART[id] || !(k && k.summe > 0)) continue;
       zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat,
         lohnart: KATEGORIE_LOHNART[id], bezeichnung: k.kuerzel,
-        stunden: rund2(k.stunden), betrag: rund2(k.summe) });
+        stunden: rund2(k.stunden - (datevStundenBezahltAn() ? +k.stundenUnbezahlt || 0 : 0)), betrag: rund2(k.summe) });   // P7-LOHN : AN, seulement les heures payées
     }
     for (const z of Object.values(A.zuschlaege)) {
       zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: laFor(z),

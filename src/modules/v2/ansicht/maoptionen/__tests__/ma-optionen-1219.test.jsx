@@ -148,7 +148,9 @@ describe("concept 10.5 · ④ gardes", () => {
     const LOT_DIR = "src/modules/v2/ansicht/maoptionen";
     if (git("rev-parse", "--is-shallow-repository").trim() !== "false") throw new Error("NON PROUVÉ : clone superficiel (histoire incomplète)");
     expect(git("diff", "--name-only", "HEAD", "--", ...EPINGLES, p).trim(), "MaHeute.jsx / App.jsx / hôte non commités : lignes inattribuables (NON PROUVÉ)").toBe("");
-    const lot = git("log", "--no-merges", "--format=%H", "--", LOT_DIR).split("\n").filter(Boolean);
+    const lot = git("log", "--no-merges", "--format=%H", "--", LOT_DIR, `:(exclude)${LOT_DIR}/__tests__`).split("\n").filter(Boolean);
+    // P7-LOHN 23.12 : le CODE du lot, comme pour les fusions plus bas — un commit qui ne complète que ce banc n'est pas un commit du lot ;
+    // s'il touche App.jsx, la règle ④ (fenêtre) le juge.
     if (lot.length === 0) throw new Error("NON PROUVÉ : aucun commit du lot trouvé dans l'histoire");
     for (const c of lot) {
       let eltern;

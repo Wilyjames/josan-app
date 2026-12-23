@@ -9,6 +9,7 @@
 //  Fiche : docs/schalter/lohn-austritt-abwesenheit-1223.md
 // ============================================================
 import { namensSchluessel } from "../../lib/format.js";
+import { baustellenPersonal } from "../../lib/einsatzbereich.js";
 import { austritte, ausgeschiedenerStamm, austrittAbwesenheitAn } from "../../lib/stammdaten.js";
 
 const tag = (v) => String(v || "").slice(0, 10);
@@ -27,6 +28,9 @@ export function ausgetretenesPersonal({ sd, abMonat, einsaetze = [] }) {
     .map(([id, e]) => ({ id, name: e.name, vertrag: e.vertrag || "", austritt: tag(e.datum), ausgeschieden: true,
       ...(e.eintritt ? { eintritt: e.eintritt } : {}), ...(Array.isArray(e.vertragVerlauf) && e.vertragVerlauf.length ? { vertragVerlauf: e.vertragVerlauf } : {}) }));
 }
+
+/** Le personnel de chantier d'un mois : les fiches vivantes, puis (clé AN) les sortis encore là ce mois-là. */
+export const monatsPersonal = (sd, monat, einsaetze) => [...baustellenPersonal((sd && sd.mitarbeiter) || []), ...ausgetretenesPersonal({ sd, abMonat: monat, einsaetze })];
 
 /** Aucun jour d'absence payé après la sortie. Une fiche vivante passe telle quelle. */
 export const bisAustritt = (ma, kategorien) => (ma && ma.ausgeschieden && ma.austritt
