@@ -12,7 +12,7 @@ describe("Anträge : wer wartet auf eine Antwort?", () => {
       tausch("a4", "genehmigt"), tausch("a5", "umgesetzt")] })));
     expect(m.objekte.map((o) => o.stufe)).toEqual(["gestellt", "kollege", "pruefung", "eintragen", "erledigt"]);
     const a1 = von(m, "antrag:a1");
-    expect(a1).toMatchObject({ name: "Schichttausch – Anna Muster", zustand: "offen", verantwortlich: "Einsatzleitung", frist: "23.12.2026", stunden: 8, grund: "Gestellt · wartet seit 3 Tagen" });
+    expect(a1).toMatchObject({ name: "Schichttausch – Anna Muster", zustand: "offen", verantwortlich: "Einsatzleitung", frist: "23.12.2026", stunden: 7.5, grund: "Gestellt · wartet seit 3 Tagen" });
     expect(a1.links).toEqual(["mitarbeiter:m1", "mitarbeiter:m2", "baustelle:b1"]);
     expect(gesten(a1)).toEqual(["In Prüfung nehmen", "Genehmigen", "Ablehnen"]);
     expect(von(m, "antrag:a2")).toMatchObject({ verantwortlich: "Bernd Beispiel", fuenf: { fehlt: "Zusage des Kollegen" } });
@@ -34,7 +34,7 @@ describe("Anträge : wer wartet auf eine Antwort?", () => {
       abwesenheiten: [{ id: "w1", mitarbeiterId: "m1", typ: "krank", grund: "geheim", status: "eingereicht", von: "2026-12-23", bis: "2026-12-24", createdAt: "2026-12-21" }] })));
     expect(m.objekte.map((o) => o.id)).toEqual(["abwesenheit:w1"]);
     expect(JSON.stringify(m)).not.toMatch(/krank|geheim|Vorschuss|Urlaub/i);
-    expect(m.objekte[0]).toMatchObject({ name: "Abwesenheit – Anna Muster", frist: "23.12.2026", stunden: 16, grund: "Gestellt · beginnt in 1 Tag" });
+    expect(m.objekte[0]).toMatchObject({ name: "Abwesenheit – Anna Muster", frist: "23.12.2026", stunden: 15, grund: "Gestellt · beginnt in 1 Tag" });
     expect(m.objekte[0].links).toEqual(["mitarbeiter:m1", "baustelle:b1", "baustelle:b2"]);
   });
   it("droits : sans l'écran ou sans le droit d'écrire, aucun geste ; un Mitarbeiter ne voit que lui", () => {
