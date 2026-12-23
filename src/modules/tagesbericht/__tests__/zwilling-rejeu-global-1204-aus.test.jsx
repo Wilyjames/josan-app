@@ -13,7 +13,7 @@ import process from "node:process";
 import { createHash } from "node:crypto";
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToStaticMarkup } from "react-dom/server"; import { fristOhneJahr } from "./_feste-zeit.js";
 import AblaufVerwaltung from "../components/AblaufVerwaltung.jsx";
 import NetzVorschlaege from "../components/NetzVorschlaege.jsx";
 import NetzRegelTest from "../components/NetzRegelTest.jsx";
@@ -26,7 +26,7 @@ import { GLOBAL_SCHALTER_NAME, FIXTURE, KARTE_R, AUS_WERTE, VERLAUF, REGLAGE, EN
 const md5 = (s) => createHash("md5").update(s).digest("hex");
 const START = { modelle: M, funktionen: F, laufend: LAUFEND, vorschlaege: VORSCHLAEGE, leitstand: GF, cockpit: { vorschlaege: VORSCHLAEGE, leitung: LEITUNG, echt: ECHT, versionen: VERSIONEN } };
 const mit = (karte, f) => { schalterLeserSetzen(() => karte); try { return f(); } finally { schalterLeserSetzen(null); } };
-const cockpit = (karte, drole) => mit(karte, () => renderToStaticMarkup(createElement(AblaufVerwaltung, { ich: { name: "Leitung", drole }, repo: {}, gesten: {}, stamm: {}, start: START, jetzt: JETZT })));
+const cockpit = (karte, drole) => fristOhneJahr(mit(karte, () => renderToStaticMarkup(createElement(AblaufVerwaltung, { ich: { name: "Leitung", drole }, repo: {}, gesten: {}, stamm: {}, start: START, jetzt: JETZT }))));
 const steuerung = (karte) => mit(karte, () => renderToStaticMarkup(createElement(NetzVorschlaege, { darfEntscheiden: true, modelle: M, start: VORSCHLAEGE, startStand: { lauf: "x" }, jetzt: JETZT })));
 const karteOffen = (karte, e) => mit(karte, () => {
   _bancEntwurfZuruecksetzen();
