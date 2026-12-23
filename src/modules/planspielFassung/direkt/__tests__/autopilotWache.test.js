@@ -61,7 +61,7 @@ describe('Autopilot · Wache', () => {
 
 describe('Autopilot · die wirkliche letzte Lesung hinter den Bauern', () => {
   const T = (name, braucht, liefert, tabellen, fn) => ({ name, braucht, liefert, tabellen, rechne: fn || (async () => Object.fromEntries(liefert.map((w) => [w, name]))) })
-  const teile = () => [T('plan', [], ['PLAN'], ['schichten']), T('rechte', [], ['RECHTE'], ['regeln']), T('rest', ['PLAN', 'RECHTE'], ['D2'], []), T('kern', ['PLAN'], ['Z_kern'], []), T('ged', ['RECHTE'], ['Z_ged'], [])]
+  const teile = () => [T('plan', [], ['PLAN'], ['schichten']), T('rechte', [], ['RECHTE'], ['regeln']), T('faelle', ['PLAN'], ['FAELLE'], []), T('ablaeufe', ['RECHTE'], ['ABLAEUFE'], []), { ...T('rest', ['PLAN', 'RECHTE'], ['D2'], []), gern: ['FAELLE', 'VERLAUF'] }, T('kern', ['PLAN'], ['Z_kern'], []), T('ged', ['RECHTE'], ['Z_ged'], [])]
   it('ein Bauer, der wegen EINER Tabelle neu rechnet, macht die anderen Zutaten nicht jünger', async () => {
     const t = teile(), K1 = kontextNeu({ jetzt: T0 }); await laufen(K1, t); expect(lesungFuerAutopilot(K1, t)).toEqual({ gelesen: T0, fehlt: [] })
     const K2 = kontextNeu({ jetzt: T0 + 50 * M, alt: K1 }); await laufen(K2, t, { nur: betroffen(t, ['schichten']) }); expect(K2.zeiten.get('D2')).toBe(T0 + 50 * M); expect(wahreLesung(K2, t, 'D2')).toBe(T0); expect(wahreLesung(K2, t, 'Z_kern')).toBe(T0 + 50 * M); expect(lesungFuerAutopilot(K2, t).gelesen).toBe(T0)
@@ -69,7 +69,11 @@ describe('Autopilot · die wirkliche letzte Lesung hinter den Bauern', () => {
   })
   it('ein Teil scheitert: genannt, und der Rest gibt sich nicht als vollständig aus', async () => {
     const t = teile(), K1 = kontextNeu({ jetzt: T0 }); await laufen(K1, t); t[1].rechne = async () => { throw new Error('nicht lesbar') }; const K2 = kontextNeu({ jetzt: T0 + M, alt: K1 }); await laufen(K2, t)
-    expect(lesungFuerAutopilot(K2, t)).toEqual({ gelesen: T0 + M, fehlt: ['Fälle und Abläufe', 'Rechte und Regeln'] }); expect(lesungFuerAutopilot(null, t).fehlt).toHaveLength(3)
+    expect(lesungFuerAutopilot(K2, t)).toEqual({ gelesen: T0 + M, fehlt: ['Abläufe', 'Stand der Seite', 'Rechte und Regeln'] }); expect(lesungFuerAutopilot(null, t).fehlt).toHaveLength(5)
+  })
+  it('was ein Bauer nur „gern“ nimmt: da zählt sein Alter mit, fehlt es, bleibt der Bauer lesbar, aber die fehlenden Fälle werden genannt', async () => {
+    const t = teile(), K = kontextNeu({ jetzt: T0 }); await laufen(K, t); K.zeiten.set('FAELLE', T0 - 9 * M); expect(wahreLesung(K, t, 'D2')).toBe(T0 - 9 * M)
+    K.werte.delete('FAELLE'); K.zeiten.delete('FAELLE'); expect(wahreLesung(K, t, 'D2')).toBe(T0); expect(lesungFuerAutopilot(K, t).fehlt).toEqual(['Fälle'])
   })
 })
 

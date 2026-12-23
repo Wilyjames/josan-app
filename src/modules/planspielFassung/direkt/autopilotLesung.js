@@ -4,19 +4,19 @@
 // Deshalb zählt die älteste Lesung in der ganzen Kette seines Bedarfs, nicht die Uhr des letzten Bauers.
 import { ordnen } from './lauf.js'
 
-/** Worauf er steht: die Fälle und Abläufe (D2), der Rechenkern (Z_kern), Rechte und Regeln des Autopiloten (Z_ged). */
-export const AUTOPILOT_BRAUCHT = Object.freeze({ D2: 'Fälle und Abläufe', Z_kern: 'Rechenkern', Z_ged: 'Rechte und Regeln' })
+/** Worauf er steht. Fälle und Abläufe sind eigens genannt: Der Bauer „rest“ liefert D2 auch ohne sie (`gern`), dann fehlt dem Autopiloten trotzdem der Boden. */
+export const AUTOPILOT_BRAUCHT = Object.freeze({ FAELLE: 'Fälle', ABLAEUFE: 'Abläufe', D2: 'Stand der Seite', Z_kern: 'Rechenkern', Z_ged: 'Rechte und Regeln' })
 
-/** Älteste Lesung (ms) hinter einem gelieferten Namen ; null, sobald etwas in der Kette nicht gelesen ist. */
+/** Älteste Lesung (ms) hinter einem gelieferten Namen ; null, sobald etwas aus `braucht` nicht gelesen ist. Was ein Bauer nur `gern` nimmt, zählt mit seinem Alter mit, wenn es da ist. */
 export function wahreLesung(K, teile, name, { von } = ordnen(teile)) {
   const gesehen = new Set(); let alt = Infinity, luecke = false
-  const geh = (w) => {
-    if (gesehen.has(w)) return; gesehen.add(w)
+  const geh = (w, muss) => {
+    if (gesehen.has(w)) return; if (!muss && !K.werte.has(w)) return; gesehen.add(w)
     const z = K.werte.has(w) ? K.zeiten.get(w) : null
     if (typeof z !== 'number') { luecke = true; return }
-    alt = Math.min(alt, z); const t = von.get(w); if (t) for (const b of t.braucht || []) geh(b)
+    alt = Math.min(alt, z); const t = von.get(w); if (t) { for (const b of t.braucht || []) geh(b, true); for (const b of t.gern || []) geh(b, false) }
   }
-  geh(name); return luecke || alt === Infinity ? null : alt
+  geh(name, true); return luecke || alt === Infinity ? null : alt
 }
 /** Was die Seite bekommt, NACHDEM sie die neuen Daten zeigt: AUTO.lesung(lesungFuerAutopilot(K, teile)). Nur Zeiten und Wörter, keine Daten. */
 export function lesungFuerAutopilot(K, teile, braucht = AUTOPILOT_BRAUCHT) {
