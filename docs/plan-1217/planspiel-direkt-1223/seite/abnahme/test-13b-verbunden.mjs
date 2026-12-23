@@ -4,7 +4,8 @@
 // Geprüft wird: zu alt → unterbrochen ; dieselbe Lesung → bleibt unterbrochen ; jüngere Lesung → bleibt unterbrochen ; Freigabe nur durch einen Berechtigten ;
 //   die Spur nennt wer, wann, welche Lesung, wie alt ; verbunden gibt es keine Annahme „neuere Kopie“ ; was bindet, braucht das Ja eines Menschen ; Neuladen gibt nichts frei.
 // Kein Netz, keine Datenbank: Die Lesungen dieser Probe sind nur Zeitpunkte. In der Ausgabe steht nie ein Name aus dem Betrieb.
-import { probe } from './lib.mjs';
+import { probe, direktDa } from './lib.mjs';
+const GLEICH = direktDa ? 'gleiche Lesung' : 'gleiche Kopie';   /* die Spur nennt es in der App beim Wort der Lesung */
 
 const gut = await probe('test-13b-verbunden', process.argv[2], async (T) => {
   let netz = 0; T.p.on('request', (r) => { if (!/^(file|data|blob):/.test(r.url())) netz++; });
@@ -27,7 +28,7 @@ const gut = await probe('test-13b-verbunden', process.argv[2], async (T) => {
 
   /* ----- dieselbe Lesung, und die Annahme von außen ----- */
   await T.js((g) => AUTO.lesung({ gelesen: g, fehlt: [] }), g1); let m = await frei(); s = await stand();
-  T.pruefe('V4 Dieselbe Lesung noch einmal: Das Alter bleibt, er bleibt unterbrochen, die Freigabe wird abgelehnt', s.z === 2 && s.alter === 72 && s.freigaben.length === 0 && /^Noch nicht: Die Daten sind 72 Min\. alt/.test(m) && s.spur.some((e) => e.was === 'gleiche Kopie') && s.spur[s.spur.length - 1].was === 'Freigabe abgelehnt');
+  T.pruefe('V4 Dieselbe Lesung noch einmal: Das Alter bleibt, er bleibt unterbrochen, die Freigabe wird abgelehnt', s.z === 2 && s.alter === 72 && s.freigaben.length === 0 && /^Noch nicht: Die Daten sind 72 Min\. alt/.test(m) && s.spur.some((e) => e.was === GLEICH) && s.spur[s.spur.length - 1].was === 'Freigabe abgelehnt');
   const n0 = s.spur.length; await T.js(() => AUTO.kopieNeu()); m = await T.js(() => AUTO.st.meld); s = await stand();
   T.pruefe('V5 Die Annahme einer neueren Kopie wirkt verbunden nicht: Alter, Zustand und Spur bleiben', s.z === 2 && s.alter === 72 && s.spur.length === n0 && s.kopieProbe === false && /nur eine wirkliche, jüngere Lesung/.test(m));
 
@@ -48,7 +49,7 @@ const gut = await probe('test-13b-verbunden', process.argv[2], async (T) => {
   await wer(GF); await frei(); s = await stand(); const F = s.freigaben[0] || {}, E = s.spur[s.spur.length - 1];
   T.pruefe('V10 Jüngere Lesung UND Freigabe eines Berechtigten: Er führt wieder aus', s.z === 1 && !s.selbst && !s.hand && s.freigaben.length === 1);
   T.pruefe('V11 Die Freigabe nennt wer, wann, welche Lesung, wie alt und nach welcher Unterbrechung', E.was === 'freigegeben' && E.wer === 'Geschäftsführung' && E.lesung === g3 && typeof E.um === 'number' && F.wer === 'Geschäftsführung' && /\d\d:\d\d$/.test(F.um) && /\d\d:\d\d$/.test(F.kopie) && F.kopieNr === null && F.alter === s.alter && F.nach === 'veraltet', `${F.alter} Min. alt, nach „${F.nach}“`);
-  const folge = s.spur.map((e) => e.was), i = [folge.indexOf('ausgesetzt'), folge.indexOf('gleiche Kopie'), folge.indexOf('Freigabe abgelehnt'), folge.lastIndexOf('gelesen'), folge.lastIndexOf('Freigabe abgelehnt'), folge.lastIndexOf('freigegeben')];
+  const folge = s.spur.map((e) => e.was), i = [folge.indexOf('ausgesetzt'), folge.indexOf(GLEICH), folge.indexOf('Freigabe abgelehnt'), folge.lastIndexOf('gelesen'), folge.lastIndexOf('Freigabe abgelehnt'), folge.lastIndexOf('freigegeben')];
   T.pruefe('V12 Die Spur ist vollständig und in der richtigen Reihenfolge, jeder Eintrag hat Zeit und Urheber', i[0] === 0 && i.every((k, j) => k >= 0 && (!j || k > i[j - 1])) && s.spur.every((e, j) => e.wer && typeof e.um === 'number' && (!j || e.nr === s.spur[j - 1].nr + 1)), folge.length + ' Einträge');
   await T.tu('apT:3'); t = await tafel();
   T.pruefe('V13 Die Tafel „Protokoll“ zeigt die Spur und die Freigabe', /Freigaben: wer, wann, welche Lesung/.test(t) && /Geschäftsführung hat freigegeben\./.test(t) && /Lesung von \d\d:\d\d Uhr/.test(t) && /Unterbrochen und freigegeben/.test(t) && /Von einem Menschen freigegeben/.test(t) && !/Kopie \d+ von/.test(t));

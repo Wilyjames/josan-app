@@ -11,10 +11,10 @@
 //                D  Motor 9: Neu lesen ändert das Alter der Kopie nicht ; weiter geht es nur mit einer neueren Kopie UND der Freigabe einer
 //                   berechtigten Person ; die Freigabe nennt wer, wann, welche Kopie ; der Autopilot bindet allein nichts und lässt niemanden losfahren.
 // In der Ausgabe steht nie ein Name und nie ein Betrag: nur Anzahl, Prozent, Stunden, Index.
-import { probe, probeUhr } from './lib.mjs';
+import { probe, probeUhr, wieKopie, direktDa } from './lib.mjs';
 
 const gut = await probe('test-13-zeit', process.argv[2], async (T) => {
-  const k1 = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE'), tafel = () => T.text('#tafelR'), flach = (t) => String(t || '').replace(/\s+/g, ' ');
+  const k1 = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE'), tafel = async () => wieKopie(await T.text('#tafelR')), flach = (t) => String(t || '').replace(/\s+/g, ' ');
   const bild = async (name, sel, wo = 'start') => { if (sel) await T.hin(sel, wo); await T.p.waitForTimeout(200); return T.bild(name); };
   const vorschau = async (pr = 'gf') => { await T.js((p) => { profil(p); S.vk = 1; modus(3); }, pr); await T.p.waitForTimeout(500); };
 

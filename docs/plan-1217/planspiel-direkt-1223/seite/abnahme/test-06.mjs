@@ -10,7 +10,7 @@
 //    Variante 1 (so steht es in der App, keine Fahrt bestätigt): Die Person wartet, nichts fährt, kein Nachweis.
 //    Variante 2 (mit machbarer Fahrt, in der laufenden Tour gesetzt): Fahrt 36–45 s, zu Fuß 45–49 s, Nachweis 54–60 s.
 //    Halte, Uhr des Hefts und 88 Sekunden sind in beiden dieselben. Die Einzelheiten der Ausgänge prüft abnahme/test-12-bezug.mjs.
-import fs from 'node:fs'; import path from 'node:path'; import { probe, HIER } from './lib.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import { probe, HIER, direktDa } from './lib.mjs';
 /* die Bilder des letzten Laufs dieser Probe wegräumen (nur die eigenen: test-06-<breite>-<nn>-<name>.png) */
 { const d = path.join(HIER, 'bilder'); if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (/^test-06-\d+-\d\d-[a-z0-9-]+\.png$/.test(f)) fs.unlinkSync(path.join(d, f)); }
 const gut = await probe('test-06', process.argv[2], async (T) => {
@@ -30,7 +30,7 @@ const gut = await probe('test-06', process.argv[2], async (T) => {
   const bis = async (f, t = 30000) => { try { await T.warte(f, t); return true; } catch (e) { return false; } };
   const vorher = () => T.js(() => ({ modus: S.modus, fall: S.fall, t: S.t, zoom: S.zoom, px: S.px, py: S.py, haus: S.haus, profil: S.profil, tour: !!S.tour, bezug: !!S.bezug }));
   const gleich = (a, b) => a.modus === b.modus && a.fall === b.fall && Math.abs(a.t - b.t) < 1e-6 && Math.abs(a.zoom - b.zoom) < 1e-6 && Math.abs(a.px - b.px) < .6 && Math.abs(a.py - b.py) < .6 && a.haus === b.haus && a.profil === b.profil && !b.tour && !b.bezug;
-  const B = await T.js(() => (ZUSATZ.bew ? { halte: ZUSATZ.bew.halte, uhr: ZUSATZ.bew.uhr, fz: ZUSATZ.bew.fahrzeug } : null));
+  const B = await T.js(() => (ZUSATZ.bew ? { halte: ZUSATZ.bew.halte, uhr: ZUSATZ.bew.uhr, fz: ZUSATZ.bew.fahrzeug, von: ZUSATZ.bew.zeit.von, bis: ZUSATZ.bew.zeit.bis } : null));
   T.pruefe('Die Bezugsminute ist in der Datei (ZUSATZ.bew mit sechs Halten)', !!B && B.halte.length === 6, B ? B.halte.map(q => q[0]).join(' · ') : 'fehlt');
   if (!B) return schreib();
   await T.tu('profil:gf', 500); await T.rechnet();
@@ -52,7 +52,7 @@ const gut = await probe('test-06', process.argv[2], async (T) => {
   T.pruefe('Vorher: eigene Ansicht mit eigenem Ausschnitt', v0.zoom > 1.2 && !v0.tour, `Zoom ${v0.zoom.toFixed(2)}, Zeit ${v0.t.toFixed(2)}`);
 
   /* ---------- B · Tour „Dieser Fall“: dieselbe Uhr (Audit, Versuch 04) ---------- */
-  await T.tu('tour', 350); T.pruefe('Das Fenster „Geführte Tour“ bietet vier Touren, auch die Bezugsminute', await T.js(() => document.querySelectorAll('#fenster .pl button').length === 4 && !!document.querySelector('#fenster [data-do="tourBezug"]')));
+  await T.tu('tour', 350); { const tl = await T.js(() => [...document.querySelectorAll('#fenster .pl button')].map(e => e.dataset.do)); T.pruefe('Das Fenster „Geführte Tour“ bietet die vier Touren, auch die Bezugsminute' + (direktDa ? ', und einen Ablauf zum Durchspielen' : ''), ['tourFall', 'tourAlle', 'tourMot', 'tourBezug'].every(q => tl.includes(q)) && tl.length === (direktDa ? 5 : 4), tl.join(' · ')); }
   await T.bild('touren-zur-wahl'); await T.tu('tourFall', 500); const b1 = await lage(); await bis(`!S.tour || S.tour.z >= ${b1.z + 1.2}`, 9000); const b2 = await lage();
   T.pruefe('Tour: Die Figur bewegt sich', b1.art === 'fall' && weit(b1.akt[0], b2.akt[0]) > 3, `${Math.round(weit(b1.akt[0], b2.akt[0]))} Einheiten in ${(b2.z - b1.z).toFixed(1).replace('.', ',')} s der Tour`);
   T.pruefe('Tour: Zähler und Szene haben EINE Uhr', b2.z > b1.z + .5 && Math.abs(b2.z - b2.t) < 1e-6 && b1.zaehler !== b2.zaehler, `Tour ${b1.z.toFixed(2)} → ${b2.z.toFixed(2)}, Szene ${b2.t.toFixed(2)}, Zähler „${b1.zaehler}“ → „${b2.zaehler}“`);
@@ -88,7 +88,9 @@ const gut = await probe('test-06', process.argv[2], async (T) => {
   T.pruefe('Bezugsminute: Start bei 4,98 s, sechs Halte, zusammen 88 s', s0.art === 'bezug' && s0.z0 === 4.98 && s0.bt >= 4.98 && s0.bt < 5.4 && s0.n === 6 && Math.abs(s0.dauer - 88.02) < .01 && /1:28/.test(s0.zaehler), `Start ${s0.z0} s (erste Messung kurz danach: ${s0.bt.toFixed(2)} s), ${s0.n} Halte, ${s0.dauer.toFixed(2)} s, Zähler „${s0.zaehler}“`);
   T.pruefe('Bezugsminute: Regler von 0 bis 60 in Schritten von 0,05', regler[0] === 0 && regler[1] === 60 && Math.abs(regler[2] - .05) < 1e-9, regler.join(' · '));
   const mk = await T.js(() => [...document.querySelectorAll('.marken [data-do^="bezugT:"]')].map(b => b.textContent.trim()));
-  T.pruefe('Bezugsminute: fünf Marken an der Zeitleiste wie im Heft', mk.join(' · ') === '05:39 · 05:43 · 05:48 · 05:52 · 13:32', mk.join(' · '));
+  /* Heft: 05:39 bis 05:52 Uhr vor einem Beginn um 06:00 Uhr, der Nachweis zwei Minuten nach dem Ende. Direkt ist es die nächste echte Schicht, mit denselben Abständen. */
+  const hm = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'), ZEITEN = direktDa ? [...[-21, -17, -12, -8].map(m => hm(B.von + m)), hm(B.bis + 2)] : ['05:39', '05:43', '05:48', '05:52', '13:32'];
+  T.pruefe('Bezugsminute: fünf Marken an der Zeitleiste ' + (direktDa ? 'mit den Abständen des Hefts zur echten Schicht' : 'wie im Heft'), mk.join(' · ') === ZEITEN.join(' · '), mk.join(' · '));
   T.pruefe('Bezugsminute: Sie ist als Probe gekennzeichnet', s0.modus === 2 && s0.uhrT === 'Probe' && /Probe/.test(await T.text('#tafelR')), `Ansicht ${s0.modus}, Uhr „${s0.uhrT} ${s0.uhr}“`);
   await ms(700); const d1 = await lage(); await bis(`!S.bezug || S.bezug.t >= ${d1.bt + 1.2}`, 9000); const d2 = await lage();
   T.pruefe('Bezugsminute: Die Figur bewegt sich mit dem Zähler', weit(d1.akt[0], d2.akt[0]) > 3 && d2.bt > d1.bt + .5 && Math.abs(d2.zug - d2.bt) < .1 && d1.zaehler !== d2.zaehler, `${Math.round(weit(d1.akt[0], d2.akt[0]))} Einheiten, Zeit ${d1.bt.toFixed(2)} → ${d2.bt.toFixed(2)} s, Uhr ${d2.uhr}`);
@@ -125,8 +127,8 @@ const gut = await probe('test-06', process.argv[2], async (T) => {
   }
   T.pruefe('Sechs Halte gezählt, bei Tempo 4 wird keiner übersprungen', gez.length === 6 && gez.every((q, n) => Math.abs(q[1] - B.halte[n][0]) < 1e-6 && q[2] === B.halte[n][1]), gez.map(q => `${q[0]}: ${q[1]} s ${q[3]}`).join(' · '));
   T.pruefe('An jedem Halt steht die Uhr der Karte und der Halt zählt', gez.slice(1).every(q => q[4]));
-  const HEFT = ['05:41', '05:44', '05:44', '05:48', '05:52', '13:30'];   /* Abnahme 06 und Heft, Tabelle D */
-  T.pruefe('Die Uhr der Probe folgt der Tabelle des Hefts: 05:41 · 05:44 · 05:44 · 05:48 · 05:52 · 13:30', gez.every((q, n) => q[3] === HEFT[n] && q[3] === (B.uhr.filter(u => u[0] <= B.halte[n][0]).pop() || [])[1]), gez.map(q => q[3]).join(' · '));
+  const HEFT = direktDa ? [...[-19, -16, -16, -12, -8].map(m => hm(B.von + m)), hm(B.bis)] : ['05:41', '05:44', '05:44', '05:48', '05:52', '13:30'];   /* Abnahme 06 und Heft, Tabelle D */
+  T.pruefe('Die Uhr der Probe folgt der Tabelle des Hefts: ' + HEFT.join(' · '), gez.every((q, n) => q[3] === HEFT[n] && q[3] === (B.uhr.filter(u => u[0] <= B.halte[n][0]).pop() || [])[1]), gez.map(q => q[3]).join(' · '));
   /* jede Sache mit ihrem eigenen Takt ; dieselbe Sache auf der Straße und im Raum */
   const funkDa = await T.js(() => ZUSATZ.bew.funk.lager.length > 0), alleS = sach.flatMap(q => q.akt), hatS = (L, f, g, v, b) => L.some(a => a.fig === f && (!g || a.gang === g) && a.von === v && a.bis === b), beinA = a => Math.abs(+(/L(-?[\d.]+) 0/.exec(a.bein) || [])[1] + 5);
   /* Variante 1 (so steht es in der App): Bett und Funkgerät laufen wie immer. Die Person hat zugesagt, aber sie wartet: nichts fährt, niemand geht, kein Nachweis ist unterwegs. */
@@ -134,9 +136,9 @@ const gut = await probe('test-06', process.argv[2], async (T) => {
   T.pruefe('Variante 1: Bett und Funkgerät haben ihren eigenen Takt ; nach der Zusage fährt nichts, niemand geht, kein Nachweis ist unterwegs', hatS(alleS, 'bett', '', 28, 34) && (!funkDa || hatS(alleS, 'funk', '', 30, 42)) && !alleS.some(a => a.fig === 'wagen' || a.fig === 'blatt' || a.gang === 'gang'), `Bett 28–34 s · Funkgerät ${funkDa ? '30–42 s' : 'keins im Lager'} · Sachen an den Halten: ${[...new Set(alleS.map(a => a.fig))].join(', ')}`);
   T.pruefe('Variante 1: Die Person wartet an ihrem Ort (bei 36,5 s und bei 46 s dieselbe Stelle), die Beine stehen still', !!w4 && !!w5 && w4.ort === w5.ort && beinA(w4) < 1e-9 && beinA(w5) < 1e-9, w4 && w5 ? `Ort ${w4.ort} = ${w5.ort}, Ausschlag ${beinA(w5).toFixed(1)}` : 'keine wartende Figur');
   const selbe = sach.filter(q => q.zf).map(q => [q.h.startsWith('bs.') ? 'Baustelle' : q.h, q.zf, q.akt.some(a => a.fig === q.zf)]);
-  T.pruefe('Bezugsminute: Dieselbe Sache auf der Straße und im Raum', selbe.length >= 3 && selbe.every(q => q[2]), selbe.map(q => `${q[0]}: ${q[1]}`).join(' · '));
+  T.pruefe('Bezugsminute: Dieselbe Sache auf der Straße und im Raum', selbe.length >= (funkDa ? 3 : 2) && selbe.every(q => q[2]), selbe.map(q => `${q[0]}: ${q[1]}`).join(' · '));
   const fertig = await bis('S.tour && S.tour.fertig', 15000), f1 = await lage(), fn1 = await T.js(() => BEZUG.stand().X.n);
-  T.pruefe('Ende bei 60 s: Die Uhr zeigt 13:32. Variante 1: kein Nachweis, nichts ist angekommen', fertig && f1.bt === 60 && f1.uhr === '13:32' && f1.uhr === B.uhr[8][1] && fn1 === 'Kein Nachweis' && f1.akt.length === 0, `${f1.bt} s, ${f1.uhr} Uhr, Schritt „${fn1}“, ${f1.akt.length} Figuren`); await T.bild('bezug-ende');
+  T.pruefe('Ende bei 60 s: Die Uhr zeigt ' + ZEITEN[4] + '. Variante 1: kein Nachweis, nichts ist angekommen', fertig && f1.bt === 60 && f1.uhr === ZEITEN[4] && f1.uhr === B.uhr[8][1] && fn1 === 'Kein Nachweis' && f1.akt.length === 0, `${f1.bt} s, ${f1.uhr} Uhr, Schritt „${fn1}“, ${f1.akt.length} Figuren`); await T.bild('bezug-ende');
   const zurueck = await bis('!S.tour && !S.bezug', 9000); await ms(350); const v2 = await vorher();
   T.pruefe('Am Ende der Bezugsminute sind Ansicht, Auswahl und Ausschnitt wie vorher', zurueck && gleich(v0, v2), `Ansicht ${v2.modus}, Zoom ${v2.zoom.toFixed(2)}, Ausschnitt ${Math.round(v2.px)},${Math.round(v2.py)}, Zeit ${v2.t.toFixed(2)}`);
   const tp = await T.js(() => S.tempo); T.pruefe('Auch das Tempo ist wieder das von vorher (in der Tour war es 4)', tp === 1, `Tempo ${tp}`);
@@ -144,8 +146,10 @@ const gut = await probe('test-06', process.argv[2], async (T) => {
 
   /* ---------- C2 · dieselbe Tour mit Variante 2 (mit machbarer Fahrt): Die Annahme wird in der laufenden Tour gesetzt ---------- */
   await tempo(1); await T.tu('tourBezug', 400); await T.klick('#tafelR [data-do="bezugVar:2"]', 400);
-  const c0 = await T.js(() => ({ v: BEZUG.variante(), a: BEZUG.lauf().ausgang, tour: !!S.tour && S.tour.art === 'bezug', n: S.tour ? S.tour.l.length : 0, d: S.tour ? S.tour.dauer : 0, prot: PROT.l.filter(e => /^Bezugsminute · Variante 2 gesetzt/.test(e.titel)).length }));
-  T.pruefe('Variante 2 in der laufenden Tour gesetzt: Die Tour läuft weiter (sechs Halte, 88 s), die Annahme steht im Protokoll', c0.v === 2 && c0.a === 'gelungen' && c0.tour && c0.n === 6 && Math.abs(c0.d - 88.02) < .01 && c0.prot === 1, `Variante ${c0.v}, Ausgang „${c0.a}“, ${c0.n} Halte, ${c0.d.toFixed(2)} s, ${c0.prot} Zeile im Protokoll`);
+  const c0 = await T.js(() => ({ L: { N: BEZUG.lauf().N, tA: BEZUG.lauf().tA }, aA: ZUSATZ.bew.zeit.antwortA, v: BEZUG.variante(), a: BEZUG.lauf().ausgang, tour: !!S.tour && S.tour.art === 'bezug', n: S.tour ? S.tour.l.length : 0, d: S.tour ? S.tour.dauer : 0, prot: PROT.l.filter(e => /^Bezugsminute · Variante 2 gesetzt/.test(e.titel)).length }));
+  /* ob die kürzeste gemeldete Strecke rechtzeitig ankommt, entscheiden die Daten */
+  const zuMin = u => +u.slice(0, 2) * 60 + +u.slice(3, 5), SOLL2 = zuMin(c0.aA) + c0.L.N <= B.von ? 'gelungen' : 'verspaetet', tA = c0.L.tA;
+  T.pruefe('Variante 2 in der laufenden Tour gesetzt: Die Tour läuft weiter (sechs Halte, 88 s), die Annahme steht im Protokoll', c0.v === 2 && c0.a === SOLL2 && c0.tour && c0.n === 6 && Math.abs(c0.d - 88.02) < .01 && c0.prot === 1, `Variante ${c0.v}, Ausgang „${c0.a}“, ${c0.n} Halte, ${c0.d.toFixed(2)} s, ${c0.prot} Zeile im Protokoll`);
   await tempo(4); const gez2 = [], sach2 = [];
   for (let n = 0; n < 6; n++) {
     const da = await bis(`S.tour && S.tour.in && S.tour.i === ${n}`, 25000); if (!da) break; await ms(120); const x1 = await lage(); gez2.push([n + 1, x1.bt, x1.haus, x1.uhr]); sach2.push(await sachen());
@@ -154,15 +158,16 @@ const gut = await probe('test-06', process.argv[2], async (T) => {
   }
   T.pruefe('Variante 2: wieder sechs Halte an denselben Stellen, die Uhr folgt dem Heft', gez2.length === 6 && gez2.every((q, n) => Math.abs(q[1] - B.halte[n][0]) < 1e-6 && q[2] === B.halte[n][1] && q[3] === HEFT[n]), gez2.map(q => `${q[0]}: ${q[1]} s ${q[3]}`).join(' · '));
   const alle2 = sach2.flatMap(q => q.akt);
-  T.pruefe('Variante 2: Jede Sache hat ihren eigenen Takt: Bett, Funkgerät, Fahrt, Schritt, Nachweis', hatS(alle2, 'bett', '', 28, 34) && (!funkDa || hatS(alle2, 'funk', '', 30, 42)) && hatS(alle2, 'wagen', '', 36, 45) && hatS(alle2, 'helm', 'gang', 45, 49) && hatS(alle2, 'blatt', '', 54, 60), `Bett 28–34 s · Funkgerät ${funkDa ? '30–42 s' : 'keins im Lager'} · Fahrt mit dem Auto 36–45 s · zu Fuß 45–49 s · Nachweis 54–60 s`);
-  const geher = ((sach2.find(q => /^bs\./.test(q.h)) || { akt: [] }).akt.find(a => a.gang === 'gang')) || null, ausschlag = geher ? beinA(geher) : NaN;
-  T.pruefe('Zu Fuß schwingen die Beine, Ausschlag höchstens 4', !!geher && ausschlag > 0 && ausschlag <= 4.001, geher ? `Ausschlag ${ausschlag.toFixed(1)} bei 46 s` : 'keine Figur zu Fuß');
+  T.pruefe('Variante 2: Jede Sache hat ihren eigenen Takt: Bett, Funkgerät, Fahrt, Schritt, Nachweis', hatS(alle2, 'bett', '', 28, 34) && (!funkDa || hatS(alle2, 'funk', '', 30, 42)) && hatS(alle2, 'wagen', '', 36, tA - 4) && (tA - 4 > 46 || hatS(alle2, 'helm', 'gang', tA - 4, tA)) && hatS(alle2, 'blatt', '', 54, 60), `Bett 28–34 s · Funkgerät ${funkDa ? '30–42 s' : 'keins im Lager'} · Fahrt mit dem Auto 36–${tA - 4} s · zu Fuß ${tA - 4}–${tA} s · Nachweis 54–60 s`);
   const selbe2 = sach2.filter(q => q.zf).map(q => [q.h.startsWith('bs.') ? 'Baustelle' : q.h, q.zf, q.akt.some(a => a.fig === q.zf)]);
   T.pruefe('Variante 2: Dieselbe Sache auf der Straße und im Raum', selbe2.length >= 4 && selbe2.every(q => q[2]), selbe2.map(q => `${q[0]}: ${q[1]}`).join(' · '));
   const fertig2 = await bis('S.tour && S.tour.fertig', 15000), f2 = await lage(), fn2 = await T.js(() => BEZUG.stand().X.n);
-  T.pruefe('Variante 2: Ende bei 60 s, die Uhr zeigt 13:32, der Nachweis ist eingegangen', fertig2 && f2.bt === 60 && f2.uhr === '13:32' && fn2 === 'Nachweis eingegangen' && f2.akt.length > 0, `${f2.bt} s, ${f2.uhr} Uhr, Schritt „${fn2}“`); await T.bild('bezug-v2-ende');
+  T.pruefe('Variante 2: Ende bei 60 s, die Uhr zeigt ' + ZEITEN[4] + ', der Nachweis ist eingegangen', fertig2 && f2.bt === 60 && f2.uhr === ZEITEN[4] && fn2 === 'Nachweis eingegangen' && f2.akt.length > 0, `${f2.bt} s, ${f2.uhr} Uhr, Schritt „${fn2}“`); await T.bild('bezug-v2-ende');
   const zurueck2 = await bis('!S.tour && !S.bezug', 9000); await ms(350);
   T.pruefe('Auch nach der Tour mit Variante 2 sind Ansicht, Auswahl und Ausschnitt wie vorher', zurueck2 && gleich(v0, await vorher()));
+  /* zu Fuß: die letzten vier Sekunden vor der Ankunft, gemessen eine Sekunde davor */
+  await T.tu('bezugFrei:0', 500); await T.tu('bezugT:' + (tA - 1), 400); const geher = (await sachen()).akt.find(q => q.gang === 'gang') || null, ausschlag = geher ? beinA(geher) : NaN;
+  T.pruefe('Zu Fuß schwingen die Beine, Ausschlag höchstens 4', !!geher && geher.von === tA - 4 && geher.bis === tA && ausschlag > 0 && ausschlag <= 4.001, geher ? `Ausschlag ${ausschlag.toFixed(1)} bei ${tA - 1} s` : 'keine Figur zu Fuß'); await T.tu('bezugEnde', 400);
   await T.tu('bezugApp', 300); const c9 = await T.js(() => { document.getElementById('toast').hidden = true; return { v: BEZUG.variante(), a: BEZUG.lauf().ausgang }; });   /* der Hinweis „Annahmen gelöst“ soll nicht in den nächsten Bildern stehen */
   T.pruefe('„Zurück auf den Stand der App“: Es gilt wieder Variante 1', c9.v === 1 && c9.a === 'gescheitert', `Variante ${c9.v}, Ausgang „${c9.a}“`);
 
