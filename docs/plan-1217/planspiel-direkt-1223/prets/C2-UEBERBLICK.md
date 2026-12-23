@@ -131,7 +131,7 @@ Aucun nouvel échec causé par l'Überblick. 04, 07, 09, 14, 20, 22b, 24 et 26 o
 - **Une phrase relie les nombres** : « 8 Fälle betreffen dich: Bei 4 bist du dran, bei 4 andere. Dazu 15 Einträge in deinem Haus. » Le 8 est « Deine Fälle », le 4 est « Du bist dran », le 15 est la somme des lignes du Haus sous « Zuerst bei dir ». Je n'écris pas « haben Zeit » : la page ne le sait pas.
 - **Bester Vorschlag** (C2-PLAN-ABNAHME) : pour un cas de voiture, l'autre voiture est nommée d'abord, puis la personne (« XX-UE 107 fährt stattdessen, … springt ein »). Un TÜV abgelaufen sans autre voiture ne s'appelle plus « Vorschlag ».
 - `abnahme/test-49-ein-bild.mjs`, 16 profils (tous sauf Lohn, qui n'a pas de cas) : 84/84 en 1440 et 390, sur `muster/` et `muster-bew/`. test-28 : 485, 488, 454, 457 sur autant.
-- **Reste ouvert** : la ligne du moteur 2 elle-même. Son « Ja » ne regarde toujours pas les Schichten arrêtées par une voiture, un lit ou du matériel. Proposée à C2-MOTOREN-VORNE, dont c'est le fichier. Les deux jeux d'essai ne montrent pas ce « Ja » : le point N4 de test-49 passe donc sans l'avoir vraiment éprouvé.
+- La ligne du moteur 2 est corrigée par C2-MOTOREN-VORNE (6e79967d032) : « Ja » seulement si aucune Schicht n'est en danger et qu'aucune Zusage ne manque. Lu dans le code ; les deux jeux d'essai n'arrivent pas à ce cas, parce que le plan proposé y a encore des points ouverts.
 
 ## Chaque maison à chacun des neuf instants (liste G, n° 26)
 
@@ -149,3 +149,18 @@ Comparées à l'œil : `maquette-1222/JOSAN-Planspiel-interactif.html` et la pag
   - Carte : la maquette montre environ 28 noms et un seul trajet rouge. Chez nous il y a en plus des points rouges, trois étiquettes d'état et des trajets de plusieurs couleurs : on cherche plus longtemps ce qui presse.
   - Téléphone : la maquette laisse plus de place à la ville ; chez nous la bande des moteurs et les trois nombres prennent le haut.
 - Pas comparé : les vues Historique, Simulation, Prévision, la visite et l'intérieur des maisons.
+
+## FINI (23.12., 17:55)
+
+État réuni 100ee908c82, rejoué sur deux jeux de données inventées, 1440 et 390 : test-28, 35-haustakt, 36-liegt, 37-zuerst, 41-hundert, 49-ein-bild, 50-neun-uhrzeiten, 20 passages, tous complets. Rien de cela n'est rejoué avec de vraies données.
+
+Reste ouvert, une ligne par point :
+
+- Premier dessin au téléphone ralenti 4 fois : 1,5 s pour 1,2 s voulu (mesuré vers 17:00) ; ouvrir une maison par commande prend 240 à 335 ms.
+- test-23-stadt : A2 et A3 rouges avec les données d'essai, déjà avant ce lot ; sort avec le code 0 même rouge.
+- test-12-bezug et test-27-proben : ne passent pas avec `muster-bew/` (l'essai suppose d'autres données).
+- La même personne est proposée dans plusieurs cas ; chaque cas le dit, mais pas le haut de la page.
+- « Kein anderes Auto gefunden » pour un TÜV sans autre voiture : écrit, jamais vu à l'écran.
+- La barre grise vide du Fuhrpark : pas reproduite ici ; C2-PLAN-ABNAHME ne la voit plus.
+- Maquette du Chef : seule la première vue est comparée ; ligne de temps « Schritt 1 à 5 » sans heure, carte plus chargée.
+- Le nom « Leitwerk » : mes textes à l'écran n'écrivent pas « Planspiel » ; le reste est à SEITE.
