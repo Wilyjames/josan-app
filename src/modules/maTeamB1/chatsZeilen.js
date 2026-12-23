@@ -15,7 +15,7 @@
 // ============================================================
 import { gruppenKurz } from "./gesendetGruppen.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
-import { trifft } from "../chat/teamHeld.js";
+import { trifft } from "../chat/teamHeld.js"; import { glockenFaden } from "../chat/privatFaeden.js";
 
 export const STELLEN_REIHE = Object.freeze(["ln", "disposition", "sakra", "kraftstoff", "qm", "brett", "einsatzleitung", "material", "verwaltung",
   "lohn", "fuhrpark", "unterkunft", "fahrgemeinschaft", "chefin"]);
@@ -58,7 +58,7 @@ const mitVon = (von, text) => (text ? (von ? `${von}: ${text}` : text) : "");
 const zeit = (x) => (x ? new Date(x).getTime() || 0 : 0);
 
 /** Les lignes de la liste Chats. Chaque ligne : { id, art, titel, vorschau, ts, zeit, ungelesen, dringend,
- *  kurz?, farbe?, konvId?, archiviert }. `art` : bau | alle | gruppe | unterweisung | abt | dispo. */
+ *  kurz?, farbe?, konvId?, archiviert }. `art` : bau | direkt | alle | gruppe | unterweisung | abt | dispo. */
 /** B1-r4 · coche BLEUE « lu par tous » (API B.k7-s, team_alle_lesen) : seulement MON message, et seulement si
  *  leser >= dispo + baustelle − 1 (l'auteur exclu des lecteurs). Sans `leser` ou sans `zaehler` (serveur pas posé) : faux,
  *  la coche reste simple. Sous viewAs rien n'est lu (teamLeser : alleLesen = nichts), il n'y a donc pas de ligne. */
@@ -78,7 +78,7 @@ const kollegen = (team) => {
 // (src/lib/abteilungIkonen.js, lue aussi par la Dispo) — plus d'initiales ni de teinte pâle. `farbe` reste la donnée --c de la ligne.
 const ikonFelder = (id, label) => { const ik = abteilungIkone(id); const k = ik.label ? ik : abteilungIkone(label); return { farbe: k.farbe, ikone: k.pfad, motiv: k.motiv }; };
 
-export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = null, gruppen = [], abtFaeden = [], dispo = null, sakra = null, brett = null, glocke = [], jetzt = new Date() } = {}) {
+export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = null, gruppen = [], abtFaeden = [], privat = [], dispo = null, sakra = null, brett = null, glocke = [], jetzt = new Date() } = {}) {
   const uGlocke = unterweisungGlocke(glocke, gruppen);
   const team = [], stellen = [];
   for (const b of baustellen || []) {
@@ -86,7 +86,18 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     const l = letzte[b.id] || null;
     team.push({ id: "bau:" + b.id, art: "bau", konvId: b.id, titel: String(b.baustelle || b.block || "Baustelle") + (b.zeitraumLabel ? " · " + b.zeitraumLabel : ""),   // BA09-F1 (P6, ba-01) : un fil par Schicht/semaine se distingue par sa période
       vorschau: l ? mitVon(l.von, l.text) : kollegen(b.teamOhneMich), ts: l ? l.ts : null, ungelesen: Number(unread[b.id]) || 0, archiviert: !!b.archiviert,
+      ...((b.fragmente || []).length ? { fragmente: b.fragmente } : {}),   // A5 : une cloche d'un ancien fragment ouvre ce fil
       team: (b.teamOhneMich || []).map((t) => t && t.name).filter(Boolean) });   // FIX-TEAM 09.11 (B1) : les collègues du fil, pour « Privat schreiben »
+  }
+  // A5 (23.12) : les fils privés. Le même collègue sur deux chantiers a deux fils : la période les distingue, comme pour les Baustellen.
+  const mal = new Map(); for (const p of privat || []) mal.set(p.partner, (mal.get(p.partner) || 0) + 1);
+  for (const p of privat || []) {
+    if (!p || !p.konvId) continue;
+    const s = p.schicht || {};
+    team.push({ id: "privat:" + p.konvId, art: "direkt", konvId: p.konvId, schicht: p.schicht || null, partner: p.partner,
+      titel: p.partner + (mal.get(p.partner) > 1 && s.zeitraumLabel ? " · " + s.zeitraumLabel : ""),
+      vorschau: mitVon(p.letzterVon && p.letzterVon !== p.partner ? "Du" : "Privat", p.letzterText || "Datei"), ts: p.letzteTs, ungelesen: Number(p.ungelesen) || 0,
+      archiviert: !!s.archiviert && !(Number(p.ungelesen) > 0) });   // un mot non lu ne se cache pas dans « Archiviert »
   }
   if (alle && Array.isArray(alle.nachrichten)) {
     const ns = alle.nachrichten.filter(Boolean), l = ns[ns.length - 1] || null;
@@ -177,7 +188,7 @@ export function hinweisStelle(n) {
 const STELLE_ZIEL = Object.freeze({ disposition: { tab: "plan" }, kraftstoff: { tab: "tank" }, material: { tab: "material" },
   ln: { bereich: "ln" }, verwaltung: { ansicht: "sent" }, lohn: { tab: "profil" }, brett: { team: { art: "brett" } } });
 export function hinweisZiel(n) {
-/* AUDIT2-1113 A2-ma-12 : un avis de MESSAGE (« Neue Nachricht: <Stelle> », ziel.tab « chat », notifications/ereignisse.js */ /* chatNachrichtNotifs) mène aux Chats de Team — jamais à l'écran que le NOM de la Stelle évoque (Lohn → Profil, Einsatz → Plan…). */ if (n && n.ziel && n.ziel.tab === "chat") return { ansicht: "list" };   const st = hinweisStelle(n);
+/* AUDIT2-1113 A2-ma-12 : un avis de MESSAGE (« Neue Nachricht: <Stelle> », ziel.tab « chat », notifications/ereignisse.js */ /* chatNachrichtNotifs) mène aux Chats de Team — jamais à l'écran que le NOM de la Stelle évoque (Lohn → Profil, Einsatz → Plan…). */ const f = glockenFaden(n); if (f) return { team: { art: "faden", ...f } }; if (n && n.typ === "mitteilung") return { team: { art: "dispo" } }; /* A5 : LE fil, plus la liste */ if (n && n.ziel && n.ziel.tab === "chat") return { ansicht: "list" };   const st = hinweisStelle(n);
   if (st && STELLE_ZIEL[st]) return STELLE_ZIEL[st];
   const tab = n && n.ziel && typeof n.ziel.tab === "string" ? n.ziel.tab : "";
   if (tab === "antr") return { ansicht: "sent" };

@@ -14,7 +14,7 @@
 // ============================================================
 import { useContext, useMemo } from "react";
 import { useKraftstoff } from "../../kraftstoff/hooks.js";
-import { useMaBaustellen, useSchichtUnread, useMeineAbteilungsFaeden } from "../../chat/hooks.js";
+import { useMaBaustellen, useSchichtUnread, useMeineAbteilungsFaeden } from "../../chat/hooks.js"; import { usePrivatFaeden } from "../../chat/privatFaeden.js";
 import { useBestaetigung } from "../../bestaetigung/hooks.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js"; import { naechsteVeroeffentlichteWoche } from "../planPastilleN1.js";   // n°150
 import { wochenplanListe } from "../../bestaetigung/wochenplanBestaetigen.js";
 import { weekIndexForDate } from "../../../lib/woche.js";
@@ -35,13 +35,14 @@ export function TankPastille({ me }) {
   return <Pastille n={n} anker="ma-tab-tank-badge" />;
 }
 
-export function TeamPastille({ data, name, me, dispo = 0 }) {
+export function TeamPastille({ data, name, me, dispo = 0, nurLesen = false }) {
   const michId = (me && me.id) || null;
   const baustellen = useMaBaustellen(data, name);
   const konvIds = useMemo(() => (baustellen || []).map((s) => s.id), [baustellen]);
   const unread = useSchichtUnread(konvIds, michId);
-  const abt = useMeineAbteilungsFaeden(name, michId, 0); const rest = useTeamRest();
-  return <Pastille n={teamUngelesenSumme({ dispo, schichten: unread, abteilungen: abt, rest })} anker="ma-tab-chat-badge" />;
+  const abt = useMeineAbteilungsFaeden(name, michId, 0); const privat = usePrivatFaeden(baustellen, name, michId, { aus: !!nurLesen });   // A5 : un message privé non lu compte aussi
+  const rest = useTeamRest();
+  return <Pastille n={teamUngelesenSumme({ dispo, schichten: unread, privat: privat.liste, abteilungen: abt, rest })} anker="ma-tab-chat-badge" />;
 }
 
 export function PlanPastille({ data, name, me = null, ausser = null, freigegeben = null }) {
